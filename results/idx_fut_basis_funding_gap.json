@@ -1,0 +1,210 @@
+{
+ "face": "idx_fut_basis_funding_gap",
+ "why": "the published basis-timing GO is gross of funding and of the strategy's own turnover",
+ "card": "research/WORK-BANK-PROPOSAL-bm-c-r2238.json#basis_timing_funding_impact",
+ "inputs": {
+  "repo": "data/repo_daily/GC001.csv",
+  "impact": "results/bench_impact_curve.json",
+  "capital": "results/idx_fut_carry_open_capital.json",
+  "published": "results/bench_basis_timing_size.json",
+  "futures": "data/futures_daily/<code>.csv"
+ },
+ "config": {
+  "margin_rate": 0.12,
+  "k_mid": 0.3,
+  "k_grid": [
+   0.1,
+   0.3,
+   0.5
+  ],
+  "card_target_pp": 5.0,
+  "card_share_limit_pct": 50.0
+ },
+ "products": {
+  "IC": {
+   "bars": 2392,
+   "first": "2017-01-18",
+   "last": "2026-11-27",
+   "full_years": 9.8,
+   "avg_weight": 0.497,
+   "turnover_per_year": 46.69,
+   "repo": {
+    "n": 2392,
+    "mean_pct": 2.3823,
+    "median_pct": 2.07,
+    "p90_pct": 3.49,
+    "max_pct": 17.695,
+    "days_unmeasured": 0
+   },
+   "gross_carry_ann_pct": 11.02,
+   "published_assumption_ann_pct": 10.25,
+   "funding_pp": 0.0897,
+   "net_vol_ann_pct": 3.277,
+   "readings": {
+    "k01": {
+     "edge_total_bp": 0.209,
+     "impact_pp": 0.0976,
+     "net_ann_pct": 10.82,
+     "net_ann_full_notional_funding_pct": 10.09,
+     "days_funding_unmeasured": 0
+    },
+    "k03": {
+     "edge_total_bp": 0.31,
+     "impact_pp": 0.1447,
+     "net_ann_pct": 10.76,
+     "net_ann_full_notional_funding_pct": 10.04,
+     "days_funding_unmeasured": 0
+    },
+    "k05": {
+     "edge_total_bp": 0.412,
+     "impact_pp": 0.1924,
+     "net_ann_pct": 10.71,
+     "net_ann_full_notional_funding_pct": 9.99,
+     "days_funding_unmeasured": 0
+    }
+   },
+   "funding_full_notional_pp": 0.7473,
+   "mde_pp": 2.052,
+   "target_above_mde": true,
+   "cost_share_of_gross_pct": 2.13,
+   "checks": {
+    "H1_net_weighted_pp": true,
+    "H2_net_positive": true,
+    "H3_cost_share_le_limit": true
+   },
+   "verdict": "GO_SURVIVES_FUNDING_AND_IMPACT"
+  },
+  "IM": {
+   "bars": 1054,
+   "first": "2022-07-25",
+   "last": "2026-11-27",
+   "full_years": 4.32,
+   "avg_weight": 0.5303,
+   "turnover_per_year": 35.74,
+   "repo": {
+    "n": 1054,
+    "mean_pct": 1.8125,
+    "median_pct": 1.755,
+    "p90_pct": 2.345,
+    "max_pct": 7.825,
+    "days_unmeasured": 0
+   },
+   "gross_carry_ann_pct": 10.19,
+   "published_assumption_ann_pct": 9.6,
+   "funding_pp": 0.0776,
+   "net_vol_ann_pct": 3.402,
+   "readings": {
+    "k01": {
+     "edge_total_bp": 0.211,
+     "impact_pp": 0.0754,
+     "net_ann_pct": 10.02,
+     "net_ann_full_notional_funding_pct": 9.4,
+     "days_funding_unmeasured": 0
+    },
+    "k03": {
+     "edge_total_bp": 0.296,
+     "impact_pp": 0.1058,
+     "net_ann_pct": 9.99,
+     "net_ann_full_notional_funding_pct": 9.37,
+     "days_funding_unmeasured": 0
+    },
+    "k05": {
+     "edge_total_bp": 0.382,
+     "impact_pp": 0.1365,
+     "net_ann_pct": 9.96,
+     "net_ann_full_notional_funding_pct": 9.33,
+     "days_funding_unmeasured": 0
+    }
+   },
+   "funding_full_notional_pp": 0.6468,
+   "mde_pp": 3.208,
+   "target_above_mde": true,
+   "cost_share_of_gross_pct": 1.8,
+   "checks": {
+    "H1_net_weighted_pp": true,
+    "H2_net_positive": true,
+    "H3_cost_share_le_limit": true
+   },
+   "verdict": "GO_SURVIVES_FUNDING_AND_IMPACT"
+  }
+ },
+ "capital": {
+  "IC": {
+   "notional_cny_per_contract": 1265040.0,
+   "capital_cny": 1000000.0,
+   "ladder_first_rung_cny": 1159598.62,
+   "margin_rate": 0.12,
+   "margin_per_lot_cny": 151804.8,
+   "ladder_over_margin": 7.64,
+   "lots_postable_by_margin_on_capital": 6.59,
+   "one_sigma_day_cny_per_lot": 24529.13,
+   "one_sigma_day_pct_of_capital_at_that_many_lots": 16.16,
+   "ladder_gap_cny": 159598.62,
+   "ladder_gap_pct_of_capital": 15.9599
+  },
+  "IM": {
+   "notional_cny_per_contract": 1191800.0,
+   "capital_cny": 1000000.0,
+   "ladder_first_rung_cny": 1169997.12,
+   "margin_rate": 0.12,
+   "margin_per_lot_cny": 143016.0,
+   "ladder_over_margin": 8.18,
+   "lots_postable_by_margin_on_capital": 6.99,
+   "one_sigma_day_cny_per_lot": 23103.04,
+   "one_sigma_day_pct_of_capital_at_that_many_lots": 16.15,
+   "ladder_gap_cny": 169997.12,
+   "ladder_gap_pct_of_capital": 16.9997
+  }
+ },
+ "verdict": "GO_SURVIVES_THE_TWO_COSTS",
+ "published": {
+  "IC": {
+   "weighted": {
+    "carry_ann_pct": 10.25,
+    "net_ann_pct": 10.25,
+    "carry_mdd_pct": -1.89,
+    "halves_pct": [
+     12.11,
+     8.42
+    ],
+    "oos_carry_ann_pct": 9.8,
+    "turnover_per_year": 46.69,
+    "avg_weight": 0.497,
+    "days_flat_pct": 22.2
+   }
+  },
+  "IM": {
+   "weighted": {
+    "carry_ann_pct": 9.6,
+    "net_ann_pct": 9.6,
+    "carry_mdd_pct": -3.05,
+    "halves_pct": [
+     5.69,
+     13.66
+    ],
+    "oos_carry_ann_pct": 12.05,
+    "turnover_per_year": 35.74,
+    "avg_weight": 0.53,
+    "days_flat_pct": 21.8
+   }
+  }
+ },
+ "reconciliation_pp": {
+  "IC": 0.0,
+  "IM": 0.0
+ },
+ "evidence_cutoff": "2026-11-27",
+ "ruler_note": "两把尺子答的不是同一个问题，本面都印出来、不互相顶掉：**交易所保证金**（一手 151,805 元）只回答「你的钱够不够被冻结」——按它算，100 万可以挂 6.59 手 IC；**资本阶梯**（首档 1,159,599 元）回答「一天之内不会被变动保证金打出去」，是风险缓冲口径。一眼可见的岔口在这里：真按 6.59 手上满，一个 1σ 的交易日就是资本的 16.16%——所以**起决定作用的是阶梯（风险缓冲），不是保证金**；保证金口径不是资本尺子，本面不据此翻案已发布的「差 159,599 元到首档」。",
+ "power_note": "功效（同一个 `bench_power.mde`，不另造尺子）：IC 净序列年化波动 3.28pp / 样本 9.80 年 → MDE 2.05pp（卡上 5.0pp 在分辨率之上）；IM 净序列年化波动 3.40pp / 样本 4.32 年 → MDE 3.21pp（卡上 5.0pp 在分辨率之上）。这条不是可选项——一张目标边际低于自己 MDE 的卡是永远开不了火的卡。",
+ "limits": [
+  "保证金率 12% 是卡上冻结的值，不是交易所当期公告值——它只影响资金项的尺度，不影响「谁在起决定作用」。",
+  "资金成本只算保证金那一块停止生息：一手全额现金抵押的打法（资本阶梯的口径）不会有更大的资金项，反过来若按保证金口径上杠杆，变动保证金才是真正的约束，本面用 1σ 日变动把它印出来。",
+  "冲击面在 1M 书上定价（每腿 0.79/0.84 手），更大规模的成本不会线性放大（平方根律），本面不复述它的规模表。",
+  "GC001 是隔夜，本面按年化/365 摊到每个交易日；节假日的实际占用久期会让资金项略高。",
+  "carry 是期货减指数，beta 与分红都不计入——这条与已发布面同口径，没有改进。",
+  "IF/IH 没有跑：它们的贴水更薄，规则是否适用是另一格（已发布面同样列着）。"
+ ],
+ "headline": "扣掉保证金资金成本（GC001，12% 保证金率）与本策略自己的年换手冲击之后：IC 毛 +11.02% → 净 +10.76%（资金 -0.090% / 冲击 -0.145%）；IM 毛 +10.19% → 净 +9.99%（资金 -0.078% / 冲击 -0.106%）。两项成本合计只吃掉毛收成的 +2.1%——**卡住的不是成本，是资本**：100 万离 IC 首档 1,159,599 元还差 159,599 元。",
+ "funding_pp_text": "-0.090%",
+ "funding_full_text": "-0.747%"
+}
