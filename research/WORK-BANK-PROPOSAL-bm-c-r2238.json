@@ -1,0 +1,68 @@
+{
+ "face": "work_bank_proposal",
+ "round": "bm-c r2238",
+ "why": "块看板 W1_supply 是唯一「人能清」的红块，而它红的意思是「没人写下第 21 张卡」。r2233 写过三张（results/work_bank_candidates.r2233.json）却一直没合入银行。本文件做两件事：①把 r2233 的三张逐张对到之后的轮次上——两张已经被答掉，合进去就是给银行灌已答的题；②写下真正还缺的那一张，也就是 research/BENCH-VERDICT-BOOK.md 自己点名的缺口「按 1.5 bp/边计；无冲击曲线、无保证金资金成本」。合入动作归 scripts/work_bank_apply.py --apply（它自带竞争门），本文件只陈述。",
+ "schema_ref": "research/WORK-BANK.json",
+ "items": [
+  {
+   "id": "basis_timing_funding_impact",
+   "question": "基差择时 GO（IC 加权 10.09pp vs 常开 2.73pp，1.5 bp/边，见 results/bench_basis_timing_size.json）在计入保证金资金成本（GC001 年化，data/repo_daily 在盘）与冲击成本（按各品种成交额比例）之后，净收成还守得住首档门槛吗？",
+   "type": "futures",
+   "rule": "basis_timing_net_costs",
+   "products": [
+    "IC",
+    "IF",
+    "IM",
+    "IH"
+   ],
+   "params": {
+    "basis_rule": "wide_band_entry",
+    "band_pct": 20.0,
+    "funding_rate_source": "data/repo_daily/GC001.csv",
+    "impact_model": "adv_bps",
+    "impact_bps_frac_of_adv": 0.1,
+    "margin_rate": 0.12
+   },
+   "cost_bp_side": 1.5,
+   "target_vol": 0.06,
+   "split": "2024-01-01",
+   "sample_years": 9.4,
+   "crit": {
+    "H1_net_weighted_pp": 5.0,
+    "H2_net_positive": true,
+    "H3_impact_share_of_carry_pct": 50.0
+   },
+   "target_edge_pp": 5.0,
+   "decides": "basis_timing_size 的 GO 能不能直接下单；不能则订单面必须先把保证金资金成本与冲击写进去，再谈 100 万够不够首档",
+   "blocked_on": "none — 期货日线带 volume（data/futures_daily/IC.csv 2,393 bar）、GC001 在盘（data/repo_daily）、已发布面 results/bench_basis_timing_size.json 与 results/idx_fut_carry_open_capital.json 都在",
+   "raised_by": "research/BENCH-VERDICT-BOOK.md「成本：按 1.5 bp/边计；无冲击曲线、无保证金资金成本」行 + results/bench_basis_timing_size.json",
+   "status": "proposed"
+  }
+ ],
+ "superseded_proposals": [
+  {
+   "proposal": "results/work_bank_candidates.r2233.json",
+   "card": "etf_loss_odds_cash_rate",
+   "answered_by": "results/etf_book_cash_odds.json",
+   "evidence_page": "research/ETF_BOOK_CASH_ODDS.md",
+   "note": "r2233 提案后 13 分钟，r2234 就用 GC001 腿把同一问题答完（一年亏钱起点 93 → 76），合进去只会买第二个答案",
+   "quote": "CASH_CLOSES_SOME_LOSING_YEARS"
+  },
+  {
+   "proposal": "results/work_bank_candidates.r2233.json",
+   "card": "etf_loss_odds_prehistory",
+   "answered_by": "results/etf_book_pre2020.json",
+   "evidence_page": "research/ETF_BOOK_PRE2020_VOLTARGET.md",
+   "note": "2015-2019 前史已经跑过（判词 OVERLAY_PAYS_PRE_2020，裸跑 0.73% vs 覆盖 5.12%）",
+   "quote": "OVERLAY_PAYS_PRE_2020"
+  },
+  {
+   "proposal": "results/work_bank_candidates.r2233.json",
+   "card": "etf_loss_start_onset_visible",
+   "answered_by": "results/etf_book_dip_entry_odds.json",
+   "evidence_page": "research/ETF_BOOK_DIP_ENTRY_ODDS.md",
+   "note": "三特征里的回撤深度已被 r2235 判 UNPOWERED_TO_TELL_AT_THIS_SAMPLE；其余状态变量归 results/etf_book_excess_predictability.json 那一侧，重复提案等于把同一张尺子再买一次",
+   "quote": "UNPOWERED_TO_TELL_AT_THIS_SAMPLE"
+  }
+ ]
+}

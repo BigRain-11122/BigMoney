@@ -1,0 +1,113 @@
+{
+ "face": "work_bank_apply",
+ "evidence_cutoff": "2026-11-29",
+ "bank_sha256": "1a5215c2b82b336999513391af6ff887c376e0db9a1d3794dfc737508f40aa7d",
+ "bank_items": 20,
+ "proposal_file": "research/WORK-BANK-PROPOSAL-bm-c-r2238.json",
+ "cards": [
+  {
+   "id": "basis_timing_funding_impact",
+   "problems": [],
+   "power": {
+    "years": 9.4,
+    "years_source": "sample_years",
+    "vol_pct": 6.0,
+    "mde_pp": 3.836,
+    "target_edge_pp": 5.0,
+    "verdict": "POWERED",
+    "underpowered_criteria": [],
+    "marginal_criteria": []
+   }
+  }
+ ],
+ "merge": {
+  "added": [
+   "basis_timing_funding_impact"
+  ],
+  "skipped": [],
+  "bank_items_after": 21
+ },
+ "supply_before": {
+  "bank_items": 20,
+  "queue_cells": 31,
+  "counts": {
+   "ANSWERED": 18,
+   "BLOCKED": 2
+  },
+  "supply": {
+   "has_work_to_take": false,
+   "untaken": 0,
+   "in_flight": 0,
+   "answered": 18,
+   "read_as_in_flight_if_naive": 18
+  },
+  "evidence_cutoff": "2026-11-29"
+ },
+ "supply_after": {
+  "bank_items": 21,
+  "queue_cells": 31,
+  "counts": {
+   "ANSWERED": 18,
+   "BLOCKED": 2,
+   "UNTAKEN": 1
+  },
+  "supply": {
+   "has_work_to_take": true,
+   "untaken": 1,
+   "in_flight": 0,
+   "answered": 18,
+   "read_as_in_flight_if_naive": 18
+  },
+  "evidence_cutoff": "2026-11-29"
+ },
+ "flip": {
+  "has_work_to_take_before": false,
+  "has_work_to_take_after": true,
+  "untaken_before": 0,
+  "untaken_after": 1
+ },
+ "superseded": [
+  {
+   "proposal": "results/work_bank_candidates.r2233.json",
+   "card": "etf_loss_odds_cash_rate",
+   "answered_by": "results/etf_book_cash_odds.json",
+   "evidence_page": "research/ETF_BOOK_CASH_ODDS.md",
+   "quote": "CASH_CLOSES_SOME_LOSING_YEARS",
+   "face_exists": true,
+   "page_exists": true,
+   "quote_found_in": "face"
+  },
+  {
+   "proposal": "results/work_bank_candidates.r2233.json",
+   "card": "etf_loss_odds_prehistory",
+   "answered_by": "results/etf_book_pre2020.json",
+   "evidence_page": "research/ETF_BOOK_PRE2020_VOLTARGET.md",
+   "quote": "OVERLAY_PAYS_PRE_2020",
+   "face_exists": true,
+   "page_exists": true,
+   "quote_found_in": "page"
+  },
+  {
+   "proposal": "results/work_bank_candidates.r2233.json",
+   "card": "etf_loss_start_onset_visible",
+   "answered_by": "results/etf_book_dip_entry_odds.json",
+   "evidence_page": "research/ETF_BOOK_DIP_ENTRY_ODDS.md",
+   "quote": "UNPOWERED_TO_TELL_AT_THIS_SAMPLE",
+   "face_exists": true,
+   "page_exists": true,
+   "quote_found_in": "face"
+  }
+ ],
+ "contention": {
+  "verdict": "CONTENTION",
+  "age_min": 9.6,
+  "probe_verdict": "CONTENTION",
+  "clean": false,
+  "why": "probe says CONTENTION"
+ },
+ "blockers": [
+  "contention guard: probe says CONTENTION"
+ ],
+ "mergeable_now": false,
+ "apply_command": "python scripts/work_bank_apply.py --apply"
+}
