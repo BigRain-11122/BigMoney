@@ -1,0 +1,75 @@
+{
+ "schema": "contention-provenance/v1",
+ "machine_id": "bm-c",
+ "probed_at": "2026-11-29T03:42:52",
+ "payload": "results/_repo_write_contention.bm-c.json",
+ "payload_verdict": "CONTENTION",
+ "window_s": 20.0,
+ "tasks_seen": 371,
+ "scheduler_error": null,
+ "verdict": "HOST_WRITES_PRESENT",
+ "why": "6 of 8 write(s) have no scheduler owner",
+ "scheduler_owned": [
+  {
+   "path": "results/quant_block_board.json",
+   "mtime": "2026-11-29T03:21:08",
+   "mtime_epoch": 1795893668.062112,
+   "bytes": 11253,
+   "task": "Bigmoney-BlockBoard",
+   "lag_s": 1.1
+  },
+  {
+   "path": "research/QUANT-BLOCK-BOARD.md",
+   "mtime": "2026-11-29T03:21:08",
+   "mtime_epoch": 1795893668.062112,
+   "bytes": 6046,
+   "task": "Bigmoney-BlockBoard",
+   "lag_s": 1.1
+  }
+ ],
+ "unattributed": [
+  {
+   "path": "results/cpu_fill/STATE.json",
+   "mtime": "2026-11-29T03:37:44",
+   "mtime_epoch": 1795894664.1167066,
+   "bytes": 665,
+   "why": "no task ran in the window"
+  },
+  {
+   "path": "research/ARBITER-BOARD.md",
+   "mtime": "2026-11-29T03:31:38",
+   "mtime_epoch": 1795894298.8639407,
+   "bytes": 2368,
+   "why": "no task ran in the window"
+  },
+  {
+   "path": "results/arbiter/STATE.json",
+   "mtime": "2026-11-29T03:31:38",
+   "mtime_epoch": 1795894298.862942,
+   "bytes": 3434,
+   "why": "no task ran in the window"
+  },
+  {
+   "path": "fleet/machines/bm-c.json",
+   "mtime": "2026-11-29T03:26:00",
+   "mtime_epoch": 1795893960.2200198,
+   "bytes": 39156,
+   "why": "no task ran in the window"
+  },
+  {
+   "path": "results/minute_feed_status.bm-c.json",
+   "mtime": "2026-11-29T03:21:32",
+   "mtime_epoch": 1795893692.9628618,
+   "bytes": 1739,
+   "why": "no task ran in the window"
+  },
+  {
+   "path": "results/minute_feed_status.json",
+   "mtime": "2026-11-29T03:21:32",
+   "mtime_epoch": 1795893692.961353,
+   "bytes": 1739,
+   "why": "no task ran in the window"
+  }
+ ],
+ "note": "Evidence only. It cannot relax r1907 by itself: a round that reads ALL_WRITES_SCHEDULER still needs the rule changed before it may re-derive shared faces."
+}

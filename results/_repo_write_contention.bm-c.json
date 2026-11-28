@@ -1,50 +1,61 @@
 {
  "schema": "repo-write-contention/v1",
  "machine_id": "bm-c",
- "probed_at": "2026-11-29T00:15:27",
- "lookback_min": 45.0,
+ "probed_at": "2026-11-29T03:39:21",
+ "lookback_min": 20.0,
  "verdict": "CONTENTION",
- "why": "2 hosts alive; 13 shared face(s) written before this round started (strictly another host), 0 written inside the overlap (unattributable)",
+ "why": "2 hosts alive; 5 shared face(s) written before this round started (strictly another host), 3 written inside the overlap (unattributable)",
  "hosts": [
   {
    "pid": 52748,
    "kind": "interactive",
    "started_epoch": 1795877905.5457842,
    "started": "2026-11-28T22:58:25",
-   "age_min": 77.0,
+   "age_min": 280.9,
    "exempt_from_cloud_cap": true,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
   },
   {
-   "pid": 40972,
+   "pid": 54016,
    "kind": "other",
-   "started_epoch": 1795882503.031752,
-   "started": "2026-11-29T00:15:03",
-   "age_min": 0.4,
+   "started_epoch": 1795894202.3347402,
+   "started": "2026-11-29T03:30:02",
+   "age_min": 9.3,
    "exempt_from_cloud_cap": false,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe -y -p 无人值守执行 Bigmoney 量化公司 10 分钟自迭代一轮（2026-09-23 CEO "
   }
  ],
- "my_host_pid": 40972,
- "my_host_started": "2026-11-29T00:15:03",
+ "my_host_pid": 54016,
+ "my_host_started": "2026-11-29T03:30:02",
  "host_probe_error": null,
- "overlap_windows": [],
+ "overlap_windows": [
+  {
+   "pair": [
+    52748,
+    54016
+   ],
+   "kinds": [
+    "interactive",
+    "other"
+   ],
+   "from": "2026-11-29T03:30:02",
+   "to": "2026-11-29T03:39:21",
+   "minutes": 9.3,
+   "lo": 1795894202.3347402
+  }
+ ],
  "peer_only_writes": [
   "fleet/machines/bm-c.json",
-  "research/ARBITER-BOARD.md",
-  "research/ETF_BOOK_EXCESS_CAPTURE.md",
-  "research/ETF_FORWARD_EXPECTATION.md",
-  "results/arbiter/PROPOSALS.json",
-  "results/arbiter/STATE.json",
-  "results/cpu_fill/STATE.json",
-  "results/etf_book_excess/capture.json",
-  "results/etf_book_forward/expectation.json",
-  "results/post_review.jsonl",
-  "results/post_review/REPORT-20261129.md",
-  "scripts/etf_book_excess_capture.py",
-  "scripts/etf_book_forward_expectation.py"
+  "research/QUANT-BLOCK-BOARD.md",
+  "results/minute_feed_status.bm-c.json",
+  "results/minute_feed_status.json",
+  "results/quant_block_board.json"
  ],
- "ambiguous_writes": [],
+ "ambiguous_writes": [
+  "research/ARBITER-BOARD.md",
+  "results/arbiter/STATE.json",
+  "results/cpu_fill/STATE.json"
+ ],
  "ignored_patterns": [
   "results/saturation_engine/",
   "results/watermark_red.json",
@@ -58,87 +69,57 @@
  "declared_own_patterns": [],
  "declared_own_write_count": 0,
  "declared_own_writes": [],
- "writes_scanned_files": 35830,
+ "writes_scanned_files": 35863,
  "recent_writes": [
   {
    "path": "results/cpu_fill/STATE.json",
-   "mtime": "2026-11-29T00:12:43",
-   "mtime_epoch": 1795882363.7948184,
+   "mtime": "2026-11-29T03:37:44",
+   "mtime_epoch": 1795894664.1167066,
    "bytes": 665
   },
   {
    "path": "research/ARBITER-BOARD.md",
-   "mtime": "2026-11-29T00:11:38",
-   "mtime_epoch": 1795882298.726988,
-   "bytes": 2110
+   "mtime": "2026-11-29T03:31:38",
+   "mtime_epoch": 1795894298.8639407,
+   "bytes": 2368
   },
   {
    "path": "results/arbiter/STATE.json",
-   "mtime": "2026-11-29T00:11:38",
-   "mtime_epoch": 1795882298.711812,
-   "bytes": 3215
+   "mtime": "2026-11-29T03:31:38",
+   "mtime_epoch": 1795894298.862942,
+   "bytes": 3434
   },
   {
    "path": "fleet/machines/bm-c.json",
-   "mtime": "2026-11-29T00:11:36",
-   "mtime_epoch": 1795882296.207276,
-   "bytes": 37004
+   "mtime": "2026-11-29T03:26:00",
+   "mtime_epoch": 1795893960.2200198,
+   "bytes": 39156
   },
   {
-   "path": "research/ETF_BOOK_EXCESS_CAPTURE.md",
-   "mtime": "2026-11-29T00:07:30",
-   "mtime_epoch": 1795882050.1666782,
-   "bytes": 4289
+   "path": "results/minute_feed_status.bm-c.json",
+   "mtime": "2026-11-29T03:21:32",
+   "mtime_epoch": 1795893692.9628618,
+   "bytes": 1739
   },
   {
-   "path": "results/etf_book_excess/capture.json",
-   "mtime": "2026-11-29T00:07:20",
-   "mtime_epoch": 1795882040.104753,
-   "bytes": 4606
+   "path": "results/minute_feed_status.json",
+   "mtime": "2026-11-29T03:21:32",
+   "mtime_epoch": 1795893692.961353,
+   "bytes": 1739
   },
   {
-   "path": "scripts/etf_book_excess_capture.py",
-   "mtime": "2026-11-29T00:06:09",
-   "mtime_epoch": 1795881969.3145707,
-   "bytes": 31365
+   "path": "results/quant_block_board.json",
+   "mtime": "2026-11-29T03:21:08",
+   "mtime_epoch": 1795893668.062112,
+   "bytes": 11253
   },
   {
-   "path": "results/post_review/REPORT-20261129.md",
-   "mtime": "2026-11-29T00:00:37",
-   "mtime_epoch": 1795881637.1282465,
-   "bytes": 7333
-  },
-  {
-   "path": "results/post_review.jsonl",
-   "mtime": "2026-11-29T00:00:37",
-   "mtime_epoch": 1795881637.0420759,
-   "bytes": 22454605
-  },
-  {
-   "path": "results/etf_book_forward/expectation.json",
-   "mtime": "2026-11-28T23:46:53",
-   "mtime_epoch": 1795880813.170303,
-   "bytes": 11988
-  },
-  {
-   "path": "research/ETF_FORWARD_EXPECTATION.md",
-   "mtime": "2026-11-28T23:46:53",
-   "mtime_epoch": 1795880813.170303,
-   "bytes": 3495
-  },
-  {
-   "path": "scripts/etf_book_forward_expectation.py",
-   "mtime": "2026-11-28T23:45:31",
-   "mtime_epoch": 1795880731.6464577,
-   "bytes": 35952
-  },
-  {
-   "path": "results/arbiter/PROPOSALS.json",
-   "mtime": "2026-11-28T23:40:01",
-   "mtime_epoch": 1795880401.347914,
-   "bytes": 753
+   "path": "research/QUANT-BLOCK-BOARD.md",
+   "mtime": "2026-11-29T03:21:08",
+   "mtime_epoch": 1795893668.062112,
+   "bytes": 6046
   }
  ],
- "recent_write_count": 13,
+ "recent_write_count": 8,
  "advisory": "Probe only: it never blocks, kills or defers production. A round that reads CONTENTION must land new files only, never re-derive shared faces or re-run the chain (r1907)."
 }
