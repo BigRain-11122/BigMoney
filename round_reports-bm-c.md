@@ -3086,3 +3086,5 @@ otes_archive 指针；**280,230B → 36,293B（−87%）**，零丢失用 HEAD:f
 - 当前活：冲击曲线面落地——假设 3 bp/边 的真实成本只有 0.41 bp，成本不是这本书的问题，资本门槛才是
 - 最近实物：results/bench_impact_curve.json + research/BENCH-IMPACT-CURVE.md + scripts/bench_impact_curve.py（2026-11-29T04:0x+08:00，自检 10/10、run/check 双 rc0、负控 rc4 点名后还原 rc0）
 - 下个里程碑：非 CONTENTION 窗接 S6 链尾与冒烟腿 + 清掉 W1 红块与 C5 债（窗 ≤48h）
+
+**r2241 tail（送达自证）**：commit `ebfab9d7df` 已推 origin/main（`881fb63a53..ebfab9d7df  HEAD -> main`）；`git ls-tree -r origin/main` 四件在位（scripts/bench_impact_curve.py / results/bench_impact_curve.json / research/BENCH-IMPACT-CURVE.md / qa/impact-curve-r2241.md），轮报告本行随同一 commit 更新；`rev-list --count origin/main..HEAD` = **0**（本地未达 origin commit 数=0）；`rev-parse HEAD == origin/main` = ebfab9d7df。peer（同机 Cowork 会话 pid52748）未提交的 100+ 项共享面改动全程未暂存、未触碰；本轮只定向 add 上述五件。
