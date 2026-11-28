@@ -3077,3 +3077,5 @@ otes_archive 指针；**280,230B → 36,293B（−87%）**，零丢失用 HEAD:f
 - 当前活：七轮 CONTENTION 的真实结构——不是循环双开，是 GUI 会话与循环轮体互判退让，谁都不写共享面
 - 最近实物：Tools/contention_provenance.py + research/CONTENTION-PROVENANCE.md + results/contention_provenance.bm-c.json（2026-11-29T03:5x+08:00，selftest 12/12、实跑 2/8 归因）
 - 下个里程碑：关闭 GUI 会话后一轮内跑完三条已备好命令，共享面刷新到当日（窗 ≤48h）
+
+**r2240 tail（送达自证）**：commit `d83f500d4f` 已推 origin/main（`1c037e7b21..d83f500d4f  main -> main`）；`git ls-tree -r origin/main` 三件在位（Tools/contention_provenance.py / research/CONTENTION-PROVENANCE.md / results/contention_provenance.bm-c.json）；`rev-list --count origin/main..HEAD` = **0**（本地未达 origin commit 数=0）；`rev-parse HEAD == origin/main` = d83f500d4f。peer（同机 Cowork 会话 pid52748）未提交的 100+ 项共享面改动全程未暂存、未触碰；分离冒烟进程随会话结束而止（371 腿 0 FAIL 处中断，未宣称全绿）。
