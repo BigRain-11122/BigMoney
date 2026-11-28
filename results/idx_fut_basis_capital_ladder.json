@@ -1,0 +1,450 @@
+{
+ "face": "idx_fut_basis_capital_ladder",
+ "why": "two published faces give two first-rung numbers for the same lot and neither says what the other assumes",
+ "inputs": {
+  "funding_gap": "results/idx_fut_basis_funding_gap.json (read-only)",
+  "carry_capital": "results/idx_fut_carry_open_capital.json (read-only)",
+  "impact": "results/bench_impact_curve.json (read-only, notional only)"
+ },
+ "config": {
+  "margin_rate": 0.12,
+  "k_mid": 0.3,
+  "base_target_pct": 8.0,
+  "target_grid": [
+   0.08,
+   0.1,
+   0.12,
+   0.16,
+   0.2
+  ],
+  "capital_grid": [
+   500000.0,
+   1000000.0,
+   1500000.0,
+   2000000.0,
+   3000000.0,
+   5000000.0,
+   10000000.0
+  ]
+ },
+ "products": {
+  "IC": {
+   "status": "ok",
+   "ann_ret_pct": 10.76,
+   "ann_vol_pct": 3.277,
+   "avg_weight": 0.497,
+   "bars": 2392,
+   "full_years": 9.8,
+   "per_lot": {
+    "notional_cny": 1265040.0,
+    "units_of_book_notional": 1.26504,
+    "ann_ret_cny": 136118.3,
+    "ann_vol_cny": 41455.36,
+    "ann_ret_pct_of_notional": 10.76,
+    "ann_vol_pct_of_notional": 3.277,
+    "sharpe_like": 3.2835
+   },
+   "margin_per_lot_cny": 151804.8,
+   "first_lot_capital_by_target": {
+    "8%": 518192.0,
+    "10%": 414553.6,
+    "12%": 345461.33,
+    "16%": 259096.0,
+    "20%": 207276.8
+   },
+   "grid": [
+    {
+     "capital_cny": 500000.0,
+     "lots_by_margin": 3,
+     "lots_by_vol_at_base": 0,
+     "lots": 0,
+     "binding": "vol_target",
+     "leverage_vs_book": 0.0,
+     "ann_ret_cny": 0.0,
+     "ann_ret_pct_of_capital": 0.0,
+     "ann_vol_cny": 0.0,
+     "ann_vol_pct_of_capital": 0.0,
+     "margin_used_cny": 0.0,
+     "lots_at_each_target": {
+      "8%": 0,
+      "10%": 1,
+      "12%": 1,
+      "16%": 1,
+      "20%": 2
+     }
+    },
+    {
+     "capital_cny": 1000000.0,
+     "lots_by_margin": 6,
+     "lots_by_vol_at_base": 1,
+     "lots": 1,
+     "binding": "vol_target",
+     "leverage_vs_book": 1.265,
+     "ann_ret_cny": 136118.3,
+     "ann_ret_pct_of_capital": 13.6118,
+     "ann_vol_cny": 41455.36,
+     "ann_vol_pct_of_capital": 4.1455,
+     "margin_used_cny": 151804.8,
+     "lots_at_each_target": {
+      "8%": 1,
+      "10%": 2,
+      "12%": 2,
+      "16%": 3,
+      "20%": 4
+     }
+    },
+    {
+     "capital_cny": 1500000.0,
+     "lots_by_margin": 9,
+     "lots_by_vol_at_base": 2,
+     "lots": 2,
+     "binding": "vol_target",
+     "leverage_vs_book": 1.6867,
+     "ann_ret_cny": 272236.6,
+     "ann_ret_pct_of_capital": 18.1491,
+     "ann_vol_cny": 82910.72,
+     "ann_vol_pct_of_capital": 5.5274,
+     "margin_used_cny": 303609.6,
+     "lots_at_each_target": {
+      "8%": 2,
+      "10%": 3,
+      "12%": 4,
+      "16%": 5,
+      "20%": 7
+     }
+    },
+    {
+     "capital_cny": 2000000.0,
+     "lots_by_margin": 13,
+     "lots_by_vol_at_base": 3,
+     "lots": 3,
+     "binding": "vol_target",
+     "leverage_vs_book": 1.8976,
+     "ann_ret_cny": 408354.9,
+     "ann_ret_pct_of_capital": 20.4177,
+     "ann_vol_cny": 124366.08,
+     "ann_vol_pct_of_capital": 6.2183,
+     "margin_used_cny": 455414.4,
+     "lots_at_each_target": {
+      "8%": 3,
+      "10%": 4,
+      "12%": 5,
+      "16%": 7,
+      "20%": 9
+     }
+    },
+    {
+     "capital_cny": 3000000.0,
+     "lots_by_margin": 19,
+     "lots_by_vol_at_base": 5,
+     "lots": 5,
+     "binding": "vol_target",
+     "leverage_vs_book": 2.1084,
+     "ann_ret_cny": 680591.5,
+     "ann_ret_pct_of_capital": 22.6864,
+     "ann_vol_cny": 207276.8,
+     "ann_vol_pct_of_capital": 6.9092,
+     "margin_used_cny": 759024.0,
+     "lots_at_each_target": {
+      "8%": 5,
+      "10%": 7,
+      "12%": 8,
+      "16%": 11,
+      "20%": 14
+     }
+    },
+    {
+     "capital_cny": 5000000.0,
+     "lots_by_margin": 32,
+     "lots_by_vol_at_base": 9,
+     "lots": 9,
+     "binding": "vol_target",
+     "leverage_vs_book": 2.2771,
+     "ann_ret_cny": 1225064.7,
+     "ann_ret_pct_of_capital": 24.5013,
+     "ann_vol_cny": 373098.24,
+     "ann_vol_pct_of_capital": 7.462,
+     "margin_used_cny": 1366243.2,
+     "lots_at_each_target": {
+      "8%": 9,
+      "10%": 12,
+      "12%": 14,
+      "16%": 19,
+      "20%": 24
+     }
+    },
+    {
+     "capital_cny": 10000000.0,
+     "lots_by_margin": 65,
+     "lots_by_vol_at_base": 19,
+     "lots": 19,
+     "binding": "vol_target",
+     "leverage_vs_book": 2.4036,
+     "ann_ret_cny": 2586247.7,
+     "ann_ret_pct_of_capital": 25.8625,
+     "ann_vol_cny": 787651.84,
+     "ann_vol_pct_of_capital": 7.8765,
+     "margin_used_cny": 2884291.2,
+     "lots_at_each_target": {
+      "8%": 19,
+      "10%": 24,
+      "12%": 28,
+      "16%": 38,
+      "20%": 48
+     }
+    }
+   ],
+   "rulers": {
+    "own_measured_risk_first_lot_cny": 518192.0,
+    "carry_ladder_first_rung_cny": 1159598.62,
+    "carry_over_own": 2.2378,
+    "cheaper_ruler": "own_measured_risk",
+    "own_ruler_assumes": "按本策略自己的时变仓位算风险：空仓那半天风险真是零，所以实测 sigma 里已经把空仓剔掉了",
+    "carry_ruler_assumes": "按 carry 账本自己的每手对冲波动算：一手全年都在场",
+    "why_they_differ": "差的那一截就是空仓时间——自测尺的 sigma 量在平均在场约 0.5 的序列上，carry 尺不是",
+    "verdict": "TWO_RULERS_DISAGREE_AT_ONE_LOT"
+   },
+   "carry_rung_capital_for_n_lots": [
+    {
+     "lots": 1,
+     "capital_cny": 1159598.62
+    },
+    {
+     "lots": 2,
+     "capital_cny": 2319197.24
+    },
+    {
+     "lots": 3,
+     "capital_cny": 3478795.86
+    },
+    {
+     "lots": 5,
+     "capital_cny": 5797993.1
+    }
+   ]
+  },
+  "IM": {
+   "status": "ok",
+   "ann_ret_pct": 9.99,
+   "ann_vol_pct": 3.402,
+   "avg_weight": 0.5303,
+   "bars": 1054,
+   "full_years": 4.32,
+   "per_lot": {
+    "notional_cny": 1191800.0,
+    "units_of_book_notional": 1.1918,
+    "ann_ret_cny": 119060.82,
+    "ann_vol_cny": 40545.04,
+    "ann_ret_pct_of_notional": 9.99,
+    "ann_vol_pct_of_notional": 3.402,
+    "sharpe_like": 2.9365
+   },
+   "margin_per_lot_cny": 143016.0,
+   "first_lot_capital_by_target": {
+    "8%": 506813.0,
+    "10%": 405450.4,
+    "12%": 337875.33,
+    "16%": 253406.5,
+    "20%": 202725.2
+   },
+   "grid": [
+    {
+     "capital_cny": 500000.0,
+     "lots_by_margin": 3,
+     "lots_by_vol_at_base": 0,
+     "lots": 0,
+     "binding": "vol_target",
+     "leverage_vs_book": 0.0,
+     "ann_ret_cny": 0.0,
+     "ann_ret_pct_of_capital": 0.0,
+     "ann_vol_cny": 0.0,
+     "ann_vol_pct_of_capital": 0.0,
+     "margin_used_cny": 0.0,
+     "lots_at_each_target": {
+      "8%": 0,
+      "10%": 1,
+      "12%": 1,
+      "16%": 1,
+      "20%": 2
+     }
+    },
+    {
+     "capital_cny": 1000000.0,
+     "lots_by_margin": 6,
+     "lots_by_vol_at_base": 1,
+     "lots": 1,
+     "binding": "vol_target",
+     "leverage_vs_book": 1.1918,
+     "ann_ret_cny": 119060.82,
+     "ann_ret_pct_of_capital": 11.9061,
+     "ann_vol_cny": 40545.04,
+     "ann_vol_pct_of_capital": 4.0545,
+     "margin_used_cny": 143016.0,
+     "lots_at_each_target": {
+      "8%": 1,
+      "10%": 2,
+      "12%": 2,
+      "16%": 3,
+      "20%": 4
+     }
+    },
+    {
+     "capital_cny": 1500000.0,
+     "lots_by_margin": 10,
+     "lots_by_vol_at_base": 2,
+     "lots": 2,
+     "binding": "vol_target",
+     "leverage_vs_book": 1.5891,
+     "ann_ret_cny": 238121.64,
+     "ann_ret_pct_of_capital": 15.8748,
+     "ann_vol_cny": 81090.08,
+     "ann_vol_pct_of_capital": 5.406,
+     "margin_used_cny": 286032.0,
+     "lots_at_each_target": {
+      "8%": 2,
+      "10%": 3,
+      "12%": 4,
+      "16%": 5,
+      "20%": 7
+     }
+    },
+    {
+     "capital_cny": 2000000.0,
+     "lots_by_margin": 13,
+     "lots_by_vol_at_base": 3,
+     "lots": 3,
+     "binding": "vol_target",
+     "leverage_vs_book": 1.7877,
+     "ann_ret_cny": 357182.46,
+     "ann_ret_pct_of_capital": 17.8591,
+     "ann_vol_cny": 121635.12,
+     "ann_vol_pct_of_capital": 6.0818,
+     "margin_used_cny": 429048.0,
+     "lots_at_each_target": {
+      "8%": 3,
+      "10%": 4,
+      "12%": 5,
+      "16%": 7,
+      "20%": 9
+     }
+    },
+    {
+     "capital_cny": 3000000.0,
+     "lots_by_margin": 20,
+     "lots_by_vol_at_base": 5,
+     "lots": 5,
+     "binding": "vol_target",
+     "leverage_vs_book": 1.9863,
+     "ann_ret_cny": 595304.1,
+     "ann_ret_pct_of_capital": 19.8435,
+     "ann_vol_cny": 202725.2,
+     "ann_vol_pct_of_capital": 6.7575,
+     "margin_used_cny": 715080.0,
+     "lots_at_each_target": {
+      "8%": 5,
+      "10%": 7,
+      "12%": 8,
+      "16%": 11,
+      "20%": 14
+     }
+    },
+    {
+     "capital_cny": 5000000.0,
+     "lots_by_margin": 34,
+     "lots_by_vol_at_base": 9,
+     "lots": 9,
+     "binding": "vol_target",
+     "leverage_vs_book": 2.1452,
+     "ann_ret_cny": 1071547.38,
+     "ann_ret_pct_of_capital": 21.4309,
+     "ann_vol_cny": 364905.36,
+     "ann_vol_pct_of_capital": 7.2981,
+     "margin_used_cny": 1287144.0,
+     "lots_at_each_target": {
+      "8%": 9,
+      "10%": 12,
+      "12%": 14,
+      "16%": 19,
+      "20%": 24
+     }
+    },
+    {
+     "capital_cny": 10000000.0,
+     "lots_by_margin": 69,
+     "lots_by_vol_at_base": 19,
+     "lots": 19,
+     "binding": "vol_target",
+     "leverage_vs_book": 2.2644,
+     "ann_ret_cny": 2262155.58,
+     "ann_ret_pct_of_capital": 22.6216,
+     "ann_vol_cny": 770355.76,
+     "ann_vol_pct_of_capital": 7.7036,
+     "margin_used_cny": 2717304.0,
+     "lots_at_each_target": {
+      "8%": 19,
+      "10%": 24,
+      "12%": 29,
+      "16%": 39,
+      "20%": 49
+     }
+    }
+   ],
+   "rulers": {
+    "own_measured_risk_first_lot_cny": 506813.0,
+    "carry_ladder_first_rung_cny": 1169997.12,
+    "carry_over_own": 2.3085,
+    "cheaper_ruler": "own_measured_risk",
+    "own_ruler_assumes": "按本策略自己的时变仓位算风险：空仓那半天风险真是零，所以实测 sigma 里已经把空仓剔掉了",
+    "carry_ruler_assumes": "按 carry 账本自己的每手对冲波动算：一手全年都在场",
+    "why_they_differ": "差的那一截就是空仓时间——自测尺的 sigma 量在平均在场约 0.5 的序列上，carry 尺不是",
+    "verdict": "TWO_RULERS_DISAGREE_AT_ONE_LOT"
+   },
+   "carry_rung_capital_for_n_lots": [
+    {
+     "lots": 1,
+     "capital_cny": 1169997.12
+    },
+    {
+     "lots": 2,
+     "capital_cny": 2339994.24
+    },
+    {
+     "lots": 3,
+     "capital_cny": 3509991.36
+    },
+    {
+     "lots": 5,
+     "capital_cny": 5849985.6
+    }
+   ]
+  }
+ },
+ "book": {
+  "cheapest_own_ruler_lot_cny": 506813.0,
+  "cheapest_product": "IM",
+  "cheapest_carry_rung_cny": 1159598.62
+ },
+ "verdict": "OWN_RULER_CHEAPER_THAN_CARRY_LADDER",
+ "headline": "一手到底要多少钱，取决于用哪把尺子 —— IC：自测尺 518,192 元/手（8%目标）vs carry 阶梯 1,159,599 元/手，差 2.24×；IM：自测尺 506,813 元/手（8%目标）vs carry 阶梯 1,169,997 元/手，差 2.31×。差的那一截是空仓时间：本策略平均在场 IC 0.497, IM 0.530，carry 阶梯假设手常年满仓。",
+ "limits": [
+  "净收益与净波动都取自已发布面（read-only），本面不重算引擎，也不改上游任何一个数。",
+  "波动目标是账户参数的选项（8/10/12/16/20% 全印），不是本面发现的常数；8% 只是 carry 阶梯拿来对比的那一档。",
+  "整手不可分：一手 = 1.265 个策略名义基座，比策略自身 0.79 手的目标多一点，这一步取整的放大已印在 per_lot.units_of_book_notional，不做平滑。",
+  "杠杆行按「资本只作保证金」算，收益与回撤同时放大；实际要留追缴缓冲，1σ 日变动金额见 per_lot.ann_vol_cny/sqrt(244)。",
+  "保证金率 12% 是卡上冻结值，不是交易所当期公告；它只决定保证金那条线，不改变波动目标那条线。",
+  "平均在场 0.497 是权重路径的时间平均，不是「一半时间满仓」的字面事实（权重连续 0..1）。",
+  "上游 idx_fut_basis_funding_gap.json 不带 generated 字段，本面用它的文件字节 sha256 当身份（时间戳恒 None 的 STALE 腿等于没有腿）。",
+  "每次资本档上都是波动目标先绑（保证金从未成为约束：策略风险约 3.3% 名义 < 保证金 12%），所以能加仓的旋钮是波动目标，不是保证金档；后者只是物理下限。"
+ ],
+ "upstream": {
+  "gap_generated": null,
+  "gap_cutoff": "2026-11-27",
+  "carry_generated": "2026-11-28T09:13:00+08:00",
+  "impact_generated": "2026-11-29T03:58:00+08:00",
+  "gap_sha256": "a529f9f0f65b2886",
+  "carry_sha256": "cc670e81f80bd59a",
+  "impact_sha256": "678f71001583b1da"
+ },
+ "evidence_cutoff": "2026-11-27",
+ "generated": "2026-11-29T05:22:00"
+}
