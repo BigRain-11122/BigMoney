@@ -1,0 +1,505 @@
+{
+ "face": "paper_guard_mode_drift",
+ "why": "live.paper picks its regime-guard mode from the environment; the ledger is a full-window replay, so a run that forgets BIGMONEY_REGIME_GUARD=enforce silently re-prices every published bar",
+ "generated": "2026-11-29T04:14:25+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "env_name": "BIGMONEY_REGIME_GUARD",
+ "env_default": "shadow",
+ "mask": {
+  "active_from": "2026-10-01",
+  "blocked_exec_days": 0,
+  "yellow_exec_days": 30,
+  "universe": 48
+ },
+ "traders": [
+  {
+   "trader": "COMPOSITE-CE-01",
+   "level": "INTERN",
+   "anchor_ok": true,
+   "head_equity": 982830.47,
+   "disk_equity": 979634.08,
+   "head_mode": "enforce",
+   "disk_mode": "shadow",
+   "shadow_equity": 979634.08,
+   "enforce_equity": 982830.47,
+   "shadow_matches_disk": true,
+   "enforce_matches_head": true,
+   "shadow_matches_head": false,
+   "enforce_matches_disk": false,
+   "months_changed": [
+    {
+     "month": "2026-10",
+     "a": -0.0167,
+     "b": -0.0134
+    },
+    {
+     "month": "2026-11",
+     "a": -0.0047,
+     "b": -0.0048
+    }
+   ],
+   "n_trades_shadow": 7,
+   "n_trades_enforce": 7,
+   "fills_differing": [
+    {
+     "date": "2026-11-10",
+     "symbol": "513500",
+     "a": [
+      2.655,
+      70869.08
+     ],
+     "b": [
+      2.655,
+      35434.54
+     ]
+    },
+    {
+     "date": "2026-11-12",
+     "symbol": "513100",
+     "a": [
+      2.248,
+      82933.22
+     ],
+     "b": [
+      2.248,
+      41466.61
+     ]
+    }
+   ],
+   "no_positions": false,
+   "bars": 42,
+   "head_stamp": "2026-11-27 15:35:24",
+   "disk_stamp": "2026-11-28 22:20:04",
+   "restated": true,
+   "restated_by": -3196.39,
+   "mode_delta": 3196.39,
+   "n_fills_halved": 2,
+   "n_fills_price_moved": 0,
+   "verdict": "ATTRIBUTED_TO_GUARD_MODE"
+  },
+  {
+   "trader": "COMPOSITE-CE-02",
+   "level": "INTERN",
+   "anchor_ok": true,
+   "head_equity": 977953.38,
+   "disk_equity": 966466.47,
+   "head_mode": "enforce",
+   "disk_mode": "shadow",
+   "shadow_equity": 966466.47,
+   "enforce_equity": 977953.38,
+   "shadow_matches_disk": true,
+   "enforce_matches_head": true,
+   "shadow_matches_head": false,
+   "enforce_matches_disk": false,
+   "months_changed": [
+    {
+     "month": "2026-10",
+     "a": -0.0207,
+     "b": -0.0164
+    },
+    {
+     "month": "2026-11",
+     "a": -0.0138,
+     "b": -0.0064
+    }
+   ],
+   "n_trades_shadow": 17,
+   "n_trades_enforce": 17,
+   "fills_differing": [
+    {
+     "date": "2026-11-04",
+     "symbol": "513100",
+     "a": [
+      2.185,
+      53157.19
+     ],
+     "b": [
+      2.185,
+      26578.59
+     ]
+    },
+    {
+     "date": "2026-11-09",
+     "symbol": "513520",
+     "a": [
+      2.046,
+      52290.75
+     ],
+     "b": [
+      2.046,
+      26145.37
+     ]
+    },
+    {
+     "date": "2026-11-12",
+     "symbol": "159980",
+     "a": [
+      2.05,
+      55649.32
+     ],
+     "b": [
+      2.05,
+      27824.66
+     ]
+    },
+    {
+     "date": "2026-11-12",
+     "symbol": "513100",
+     "a": [
+      2.248,
+      52943.8
+     ],
+     "b": [
+      2.248,
+      26471.9
+     ]
+    },
+    {
+     "date": "2026-11-20",
+     "symbol": "513500",
+     "a": [
+      2.485,
+      44028.19
+     ],
+     "b": [
+      2.485,
+      22014.09
+     ]
+    }
+   ],
+   "no_positions": false,
+   "bars": 42,
+   "head_stamp": "2026-11-27 15:35:25",
+   "disk_stamp": "2026-11-28 22:20:06",
+   "restated": true,
+   "restated_by": -11486.91,
+   "mode_delta": 11486.91,
+   "n_fills_halved": 5,
+   "n_fills_price_moved": 0,
+   "verdict": "ATTRIBUTED_TO_GUARD_MODE"
+  },
+  {
+   "trader": "DROUGHT-CE-01",
+   "level": "INTERN",
+   "anchor_ok": true,
+   "head_equity": 994450.43,
+   "disk_equity": 988900.87,
+   "head_mode": "enforce",
+   "disk_mode": "shadow",
+   "shadow_equity": 988900.87,
+   "enforce_equity": 994450.43,
+   "shadow_matches_disk": true,
+   "enforce_matches_head": true,
+   "shadow_matches_head": false,
+   "enforce_matches_disk": false,
+   "months_changed": [
+    {
+     "month": "2026-10",
+     "a": -0.0157,
+     "b": -0.0078
+    },
+    {
+     "month": "2026-11",
+     "a": 0.0046,
+     "b": 0.0023
+    }
+   ],
+   "n_trades_shadow": 4,
+   "n_trades_enforce": 4,
+   "fills_differing": [
+    {
+     "date": "2026-10-16",
+     "symbol": "512400",
+     "a": [
+      1.528,
+      60753.34
+     ],
+     "b": [
+      1.528,
+      30376.67
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "symbol": "512400",
+     "a": [
+      1.397,
+      65876.15
+     ],
+     "b": [
+      1.397,
+      32938.08
+     ]
+    },
+    {
+     "date": "2026-11-05",
+     "symbol": "512400",
+     "a": [
+      1.48,
+      23929.17
+     ],
+     "b": [
+      1.48,
+      11964.58
+     ]
+    },
+    {
+     "date": "2026-11-06",
+     "symbol": "512400",
+     "a": [
+      1.45,
+      47858.34
+     ],
+     "b": [
+      1.45,
+      23929.17
+     ]
+    }
+   ],
+   "no_positions": true,
+   "bars": 42,
+   "head_stamp": "2026-11-27 15:35:28",
+   "disk_stamp": "2026-11-28 22:20:08",
+   "restated": true,
+   "restated_by": -5549.56,
+   "mode_delta": 5549.56,
+   "n_fills_halved": 4,
+   "n_fills_price_moved": 0,
+   "verdict": "ATTRIBUTED_TO_GUARD_MODE"
+  },
+  {
+   "trader": "ENGULF-CE-01",
+   "level": "INTERN",
+   "anchor_ok": true,
+   "head_equity": 988834.31,
+   "disk_equity": 977668.61,
+   "head_mode": "enforce",
+   "disk_mode": "shadow",
+   "shadow_equity": 977668.61,
+   "enforce_equity": 988834.31,
+   "shadow_matches_disk": true,
+   "enforce_matches_head": true,
+   "shadow_matches_head": false,
+   "enforce_matches_disk": false,
+   "months_changed": [
+    {
+     "month": "2026-10",
+     "a": -0.027,
+     "b": -0.0135
+    },
+    {
+     "month": "2026-11",
+     "a": 0.0048,
+     "b": 0.0024
+    }
+   ],
+   "n_trades_shadow": 7,
+   "n_trades_enforce": 7,
+   "fills_differing": [
+    {
+     "date": "2026-10-28",
+     "symbol": "512480",
+     "a": [
+      0.782,
+      119331.74
+     ],
+     "b": [
+      0.782,
+      59665.87
+     ]
+    },
+    {
+     "date": "2026-10-30",
+     "symbol": "515000",
+     "a": [
+      0.937,
+      94696.97
+     ],
+     "b": [
+      0.937,
+      47348.48
+     ]
+    },
+    {
+     "date": "2026-11-02",
+     "symbol": "512480",
+     "a": [
+      0.729,
+      127226.46
+     ],
+     "b": [
+      0.729,
+      63613.23
+     ]
+    },
+    {
+     "date": "2026-11-05",
+     "symbol": "512480",
+     "a": [
+      0.76,
+      68775.79
+     ],
+     "b": [
+      0.76,
+      34387.9
+     ]
+    },
+    {
+     "date": "2026-11-06",
+     "symbol": "512480",
+     "a": [
+      0.761,
+      34387.9
+     ],
+     "b": [
+      0.761,
+      17193.95
+     ]
+    },
+    {
+     "date": "2026-11-12",
+     "symbol": "512480",
+     "a": [
+      0.808,
+      34387.9
+     ],
+     "b": [
+      0.808,
+      17193.95
+     ]
+    },
+    {
+     "date": "2026-11-17",
+     "symbol": "515000",
+     "a": [
+      0.871,
+      107874.87
+     ],
+     "b": [
+      0.871,
+      53937.43
+     ]
+    }
+   ],
+   "no_positions": false,
+   "bars": 42,
+   "head_stamp": "2026-11-27 15:35:30",
+   "disk_stamp": "2026-11-28 22:20:10",
+   "restated": true,
+   "restated_by": -11165.7,
+   "mode_delta": 11165.7,
+   "n_fills_halved": 7,
+   "n_fills_price_moved": 0,
+   "verdict": "ATTRIBUTED_TO_GUARD_MODE"
+  },
+  {
+   "trader": "NEEDLE-DE-01",
+   "level": "INTERN",
+   "anchor_ok": true,
+   "head_equity": 1000000.0,
+   "disk_equity": 1000000.0,
+   "head_mode": "enforce",
+   "disk_mode": "shadow",
+   "shadow_equity": 1000000.0,
+   "enforce_equity": 1000000.0,
+   "shadow_matches_disk": true,
+   "enforce_matches_head": true,
+   "shadow_matches_head": true,
+   "enforce_matches_disk": true,
+   "months_changed": [],
+   "n_trades_shadow": 0,
+   "n_trades_enforce": 0,
+   "fills_differing": [],
+   "no_positions": true,
+   "bars": 42,
+   "head_stamp": "2026-11-27 15:35:32",
+   "disk_stamp": "2026-11-28 22:20:13",
+   "restated": false,
+   "restated_by": null,
+   "mode_delta": 0.0,
+   "n_fills_halved": 0,
+   "n_fills_price_moved": 0,
+   "verdict": "MODE_INVISIBLE_NO_POSITIONS"
+  },
+  {
+   "trader": "VOLATILITY-CE-01",
+   "level": "INTERN",
+   "anchor_ok": true,
+   "head_equity": 990675.4,
+   "disk_equity": 987835.14,
+   "head_mode": "enforce",
+   "disk_mode": "shadow",
+   "shadow_equity": 987835.14,
+   "enforce_equity": 990675.4,
+   "shadow_matches_disk": true,
+   "enforce_matches_head": true,
+   "shadow_matches_head": false,
+   "enforce_matches_disk": false,
+   "months_changed": [
+    {
+     "month": "2026-10",
+     "a": -0.006,
+     "b": -0.0045
+    },
+    {
+     "month": "2026-11",
+     "a": -0.003,
+     "b": -0.0016
+    }
+   ],
+   "n_trades_shadow": 7,
+   "n_trades_enforce": 7,
+   "fills_differing": [
+    {
+     "date": "2026-11-19",
+     "symbol": "159980",
+     "a": [
+      1.928,
+      46882.33
+     ],
+     "b": [
+      1.928,
+      23441.16
+     ]
+    },
+    {
+     "date": "2026-11-20",
+     "symbol": "510050",
+     "a": [
+      2.852,
+      34530.39
+     ],
+     "b": [
+      2.852,
+      17265.19
+     ]
+    }
+   ],
+   "no_positions": false,
+   "bars": 42,
+   "head_stamp": "2026-11-27 15:35:33",
+   "disk_stamp": "2026-11-28 22:20:14",
+   "restated": true,
+   "restated_by": -2840.26,
+   "mode_delta": 2840.26,
+   "n_fills_halved": 2,
+   "n_fills_price_moved": 0,
+   "verdict": "ATTRIBUTED_TO_GUARD_MODE"
+  }
+ ],
+ "n_traders": 6,
+ "n_restated": 5,
+ "n_attributed": 5,
+ "restated_total_cny": -34238.82,
+ "n_fills_differing": 20,
+ "n_fills_halved": 20,
+ "n_fills_price_moved": 0,
+ "verdict": "MODE_IS_THE_RESTATEMENT",
+ "limits": [
+  "This prices the MODE, not the policy: whether enforce is the right rule belongs to REGIME_GUARD s3 / T-21.",
+  "shadow is the shipped default on purpose; the defect is that the ledger's identity does not include the mode, so a default and a deliberate choice print two books under one name.",
+  "A book with no open positions cannot show the mode (sizing scales nothing); it is reported MODE_INVISIBLE, never counted as agreement.",
+  "Both historical printings being reproduced from TODAY's panel is what rules out a price-panel change; if only one pairs, the cause is mixed and this face refuses the attribution.",
+  "anchor_gate is reported, not applied: a book whose anchor drifted would not be rewritten by live.paper, so its disk number is old for a second reason."
+ ]
+}
