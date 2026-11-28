@@ -3057,3 +3057,5 @@ otes_archive 指针；**280,230B → 36,293B（−87%）**，零丢失用 HEAD:f
 - 当前活：把「守卫已放行却没人刷」变成驱动命令清单——12 面全过期，8 面可跑，6 条去重命令，今天不许跑
 - 最近实物：research/STALE-FACE-DRIVERS.md + results/stale_face_drivers.json（2026-11-29T02:53+08:00，自检 23/23、run/check 双 rc0、负控 3/3）
 - 下个里程碑：非 CONTENTION 窗执行 6 条驱动命令（面刷新到当日）+ 清单接进 S6 链尾（窗 ≤48h）
+
+**r2237 tail（送达自证）**：commit `0ea984828e` 已推 origin/main（push 输出 `7b2b7add01..0ea984828e  HEAD -> main`）；`git ls-tree -r origin/main` 三件在位（Tools/stale_face_drivers.py / results/stale_face_drivers.json / research/STALE-FACE-DRIVERS.md）；`rev-list --count origin/main..HEAD` = **0**（本地未达 origin commit 数=0）。peer 未提交的 100+ 项共享面改动全程未暂存、未触碰。
