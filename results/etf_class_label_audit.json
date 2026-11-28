@@ -1,0 +1,306 @@
+{
+ "evidence_cutoff": "2026-11-27",
+ "cell": "N5_R20_10bp",
+ "execution": "decision at close t, execute at open t+1, hold to next open",
+ "inputs": {
+  "etf_list_sha16": "3e16c597b8193c78",
+  "panel_inputs": [
+   1725,
+   93545070,
+   1795781735498100100
+  ]
+ },
+ "panel_digest": {
+  "digest": "612e4257cd37fe8c",
+  "dates": 5290,
+  "columns": 1648,
+  "first": "2005-02-23",
+  "last": "2026-11-27",
+  "blocks": [
+   "close",
+   "open",
+   "amount"
+  ],
+  "amount_columns": 1648
+ },
+ "n_symbols": 1648,
+ "n_bars": 5290,
+ "flips_repaired": 169,
+ "rules_live": {
+  "convertible": [
+   "转债"
+  ],
+  "bond": [
+   "债"
+  ],
+  "money": [
+   "货币",
+   "现金"
+  ],
+  "commodity": [
+   "黄金",
+   "白银",
+   "原油",
+   "豆粕",
+   "有色",
+   "商品",
+   "能源化工"
+  ],
+  "equity": []
+ },
+ "rules_fix_v2": {
+  "convertible": [
+   "转债"
+  ],
+  "bond": [
+   "债"
+  ],
+  "money": [
+   "货币",
+   "现金",
+   "天天金"
+  ],
+  "commodity": [
+   "黄金",
+   "白银",
+   "原油",
+   "豆粕",
+   "有色",
+   "商品",
+   "能源化工",
+   "金ETF",
+   "上海金"
+  ],
+  "equity": []
+ },
+ "defects": [
+  {
+   "symbol": "518600",
+   "listed_name": "金ETF广发",
+   "published_class": "equity",
+   "repaired_class": "commodity",
+   "gross_log_pct": 6.0739
+  },
+  {
+   "symbol": "518680",
+   "listed_name": "金ETF富国",
+   "published_class": "equity",
+   "repaired_class": "commodity",
+   "gross_log_pct": 5.5544
+  },
+  {
+   "symbol": "518860",
+   "listed_name": "上海金ETF建信",
+   "published_class": "equity",
+   "repaired_class": "commodity",
+   "gross_log_pct": -1.1242
+  },
+  {
+   "symbol": "518890",
+   "listed_name": "上海金ETF中银",
+   "published_class": "equity",
+   "repaired_class": "commodity",
+   "gross_log_pct": -1.3281
+  },
+  {
+   "symbol": "159830",
+   "listed_name": "金ETF天弘",
+   "published_class": "equity",
+   "repaired_class": "commodity",
+   "gross_log_pct": -0.0007
+  },
+  {
+   "symbol": "159831",
+   "listed_name": "金ETF嘉实",
+   "published_class": "equity",
+   "repaired_class": "commodity",
+   "gross_log_pct": -1.1105
+  },
+  {
+   "symbol": "159834",
+   "listed_name": "金ETF南方",
+   "published_class": "equity",
+   "repaired_class": "commodity",
+   "gross_log_pct": -1.4449
+  }
+ ],
+ "defect_n": 7,
+ "wrong_repair_v1": [
+  {
+   "symbol": "511670",
+   "listed_name": "华泰天天金ETF",
+   "published_class": "money",
+   "v1_would_say": "commodity"
+  }
+ ],
+ "wrong_repair_v1_n": 1,
+ "class_counts_now": {
+  "equity": 1496,
+  "money": 59,
+  "bond": 50,
+  "commodity": 41,
+  "convertible": 2
+ },
+ "class_counts_fix": {
+  "equity": 1489,
+  "money": 59,
+  "bond": 50,
+  "commodity": 48,
+  "convertible": 2
+ },
+ "attribution_now": {
+  "gross_cum_log_by_class": {
+   "equity": 0.4393,
+   "bond": 0.0643,
+   "money": 0.0144,
+   "commodity": 0.2241,
+   "convertible": 0.0017,
+   "unclassified": 0.0
+  },
+  "gross_share_pct": {
+   "equity": 59.1,
+   "bond": 8.6,
+   "money": 1.9,
+   "commodity": 30.1,
+   "convertible": 0.2,
+   "unclassified": 0.0
+  },
+  "cost_drag_cum": 0.1058
+ },
+ "attribution_fix": {
+  "gross_cum_log_by_class": {
+   "equity": 0.3448,
+   "bond": 0.0643,
+   "money": 0.0144,
+   "commodity": 0.3186,
+   "convertible": 0.0017,
+   "unclassified": 0.0
+  },
+  "gross_share_pct": {
+   "equity": 46.4,
+   "bond": 8.6,
+   "money": 1.9,
+   "commodity": 42.8,
+   "convertible": 0.2,
+   "unclassified": 0.0
+  },
+  "cost_drag_cum": 0.1058
+ },
+ "attribution_delta_pp": {
+  "bond": 0.0,
+  "commodity": 12.7,
+  "convertible": 0.0,
+  "equity": -12.7,
+  "money": 0.0,
+  "unclassified": 0.0
+ },
+ "curve_max_abs_diff": 0.0,
+ "turnover_now": 1.2595,
+ "turnover_fix": 1.2595,
+ "equity_sleeve_now": {
+  "n_cols": 1496,
+  "cagr": 0.1192,
+  "sharpe": 0.754,
+  "maxdd": -0.2768,
+  "turnover": 1.569
+ },
+ "equity_sleeve_fix": {
+  "n_cols": 1489,
+  "cagr": 0.1224,
+  "sharpe": 0.772,
+  "maxdd": -0.2795,
+  "turnover": 1.5881
+ },
+ "equity_sleeve_delta": {
+  "cagr_pp": 0.32,
+  "sharpe": 0.018,
+  "maxdd_pp": -0.27
+ },
+ "no_bond_mix_now": {
+  "n_cols": 1539,
+  "cagr": 0.149,
+  "sharpe": 0.966,
+  "maxdd": -0.1604,
+  "turnover": 1.531
+ },
+ "no_bond_mix_fix": {
+  "n_cols": 1539,
+  "cagr": 0.149,
+  "sharpe": 0.966,
+  "maxdd": -0.1604,
+  "turnover": 1.531
+ },
+ "published": {
+  "attribution": {
+   "gross_cum_log_by_class": {
+    "equity": 0.4393,
+    "bond": 0.0643,
+    "money": 0.0144,
+    "commodity": 0.2241,
+    "convertible": 0.0017,
+    "unclassified": 0.0
+   },
+   "gross_share_pct": {
+    "equity": 59.1,
+    "bond": 8.6,
+    "money": 1.9,
+    "commodity": 30.1,
+    "convertible": 0.2,
+    "unclassified": 0.0
+   },
+   "cost_drag_cum": 0.1058,
+   "bars": 1672
+  },
+  "equity_only": {
+   "label": "equity_only",
+   "years": 6.9,
+   "start_level": 1.0108,
+   "cagr": 0.1192,
+   "vol": 0.1762,
+   "sharpe": 0.754,
+   "maxdd": -0.2768,
+   "worst_year": -0.175,
+   "neg_years": 1,
+   "worst_month": -0.0949,
+   "pos_months_pct": 0.598,
+   "cagr_is": 0.0989,
+   "sharpe_is": 0.617,
+   "maxdd_is": -0.2768,
+   "cagr_oos": 0.149,
+   "sharpe_oos": 0.985,
+   "maxdd_oos": -0.1767,
+   "turnover": 1.57,
+   "n_cols": 1496,
+   "caliber": {
+    "entry_lag0_cagr": 0.1192,
+    "entry_lag1_cagr": 0.1144,
+    "entry_lag1_sharpe": 0.724,
+    "entry_lag1_maxdd": -0.2913,
+    "cagr_penalty_pp": 0.48,
+    "turnover_lag1": 1.57
+   }
+  },
+  "class_counts": {
+   "equity": 1496,
+   "money": 59,
+   "bond": 50,
+   "commodity": 41,
+   "convertible": 2
+  }
+ },
+ "published_matches": {
+  "attribution": true,
+  "equity_only_cagr": true,
+  "n_cols": true
+ },
+ "verdict": {
+  "code": "LABEL_WRONG_MONEY_SAME",
+  "equity_share_now_pct": 59.1,
+  "equity_share_fix_pct": 46.4,
+  "commodity_share_now_pct": 30.1,
+  "commodity_share_fix_pct": 42.8,
+  "curve_identical": true,
+  "sentence": "the published equity/commodity split is a labelling error, not a measurement error: the book's equity curve is identical bar for bar"
+ },
+ "generated": "2026-11-29T07:17:06+08:00"
+}
