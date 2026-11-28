@@ -1,0 +1,186 @@
+{
+  "generated": "2026-11-29T05:57:31",
+  "evidence_cutoff": "2026-11-26",
+  "inputs": {
+    "zt": "fa0d8f5248d9178e",
+    "zbgc": "049c5a82708c5830",
+    "per_dir_files": 5221
+  },
+  "window": {
+    "first_session": "2026-10-08",
+    "last_session": "2026-11-26",
+    "sessions_in_calendar": 1673
+  },
+  "cost_bp": {
+    "side": 13.041,
+    "round_trip": 26.082
+  },
+  "seal": {
+    "pairs": 2047,
+    "A_close_to_close": {
+      "n_sessions": 36,
+      "n_pairs": 2047,
+      "mean_bp": 143.69,
+      "t": 3.5,
+      "mde_bp": 115.17,
+      "win_share": 0.6667
+    },
+    "GAP_close_to_open": {
+      "n_sessions": 36,
+      "n_pairs": 2047,
+      "mean_bp": 183.57,
+      "t": 8.79,
+      "mde_bp": 58.5,
+      "win_share": 0.8889
+    },
+    "B_open_to_close": {
+      "n_sessions": 36,
+      "n_pairs": 2047,
+      "mean_bp": -34.75,
+      "t": -1.04,
+      "mde_bp": 94.0,
+      "win_share": 0.4444
+    },
+    "gap_share_of_edge": 1.278
+  },
+  "seal_buyable": {
+    "pairs": 1837,
+    "share_of_pairs": 0.8974,
+    "B_open_to_close": {
+      "n_sessions": 36,
+      "n_pairs": 1837,
+      "mean_bp": -7.64,
+      "t": -0.2,
+      "mde_bp": 106.35,
+      "win_share": 0.5
+    },
+    "B_after_cost_bp": -33.72,
+    "by_boards": {
+      "1": {
+        "n_sessions": 36,
+        "n_pairs": 1504,
+        "mean_bp": -9.34,
+        "t": -0.22,
+        "mde_bp": 118.38,
+        "win_share": 0.5,
+        "names": 1504
+      },
+      "2": {
+        "n_sessions": 35,
+        "n_pairs": 229,
+        "mean_bp": -61.84,
+        "t": -1.21,
+        "mde_bp": 143.63,
+        "win_share": 0.4,
+        "names": 229
+      },
+      "3": {
+        "n_sessions": 27,
+        "n_pairs": 55,
+        "mean_bp": -96.41,
+        "t": -1.04,
+        "mde_bp": 258.5,
+        "win_share": 0.2593,
+        "names": 55
+      },
+      "4+": {
+        "n_sessions": 27,
+        "n_pairs": 49,
+        "mean_bp": 221.94,
+        "t": 1.9,
+        "mde_bp": 326.7,
+        "win_share": 0.6667,
+        "names": 49
+      }
+    },
+    "by_seal_time": {
+      "10:30 前完成封板": {
+        "n_sessions": 36,
+        "n_pairs": 985,
+        "mean_bp": -35.85,
+        "t": -1.0,
+        "mde_bp": 100.31,
+        "win_share": 0.4167,
+        "names": 985
+      },
+      "10:30 及以后才封板": {
+        "n_sessions": 36,
+        "n_pairs": 852,
+        "mean_bp": 53.83,
+        "t": 1.18,
+        "mde_bp": 127.97,
+        "win_share": 0.5,
+        "names": 852
+      }
+    }
+  },
+  "broke": {
+    "pairs": 982,
+    "A_close_to_close": {
+      "n_sessions": 36,
+      "n_pairs": 982,
+      "mean_bp": -150.63,
+      "t": -3.15,
+      "mde_bp": 134.1,
+      "win_share": 0.2778
+    },
+    "GAP_close_to_open": {
+      "n_sessions": 36,
+      "n_pairs": 982,
+      "mean_bp": -199.69,
+      "t": -8.13,
+      "mde_bp": 68.83,
+      "win_share": 0.0833
+    },
+    "B_open_to_close": {
+      "n_sessions": 36,
+      "n_pairs": 982,
+      "mean_bp": 52.49,
+      "t": 1.15,
+      "mde_bp": 127.67,
+      "win_share": 0.5
+    },
+    "B_after_cost_bp": 26.41
+  },
+  "capacity": {
+    "seal_buyable": {
+      "participation": 0.01,
+      "per_name_median_cny": 6754789.0,
+      "per_session_median_cny": 417127655.0,
+      "per_session_min_cny": 214825380.0,
+      "per_session_max_cny": 2188926781.0
+    },
+    "queue_median_cny": 48805780.0,
+    "queue_p25_cny": 26050756.0,
+    "queue_p75_cny": 83696153.0,
+    "turnover_day_median_cny": 389665328.0
+  },
+  "reconcile": {
+    "available": true,
+    "zt": {
+      "n_pairs": 1663,
+      "n_sessions": 31,
+      "mean_bp": 104.33,
+      "t": 2.69
+    },
+    "zbgc": {
+      "n_pairs": 810,
+      "n_sessions": 31,
+      "mean_bp": -192.9,
+      "t": -4.47
+    },
+    "matches_published": true
+  },
+  "verdict": {
+    "state": "SEAL_PREMIUM_IS_THE_OPEN_NOT_THE_DAY",
+    "decider": "封住的可买子集，次日开盘→次日收盘，扣 26.082 bp 往返成本",
+    "gross_bp": -7.64,
+    "net_bp": -33.72,
+    "unbuyable_gap_bp": 183.57,
+    "cannot_be_claimed": [
+      "不能读成「封住就能赚」：封板时封板资金中位 48.8 百万排在买家前面，那个价不是能成交的价",
+      "不能说「扣成本后还能做」：可买子集只有 -7.64 bp，MDE 106.35bp，会话级 t=-0.20",
+      "不能改成「反着做炸板」：炸板次日开盘→收盘 52.49 bp 但会话级 t 只有 1.15，样本还分不开"
+    ]
+  }
+}
