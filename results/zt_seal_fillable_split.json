@@ -1,0 +1,191 @@
+{
+  "classes": {
+    "EARLY_SEALED": {
+      "buy_rule": "次日开盘价",
+      "day_amount_median_cny": 596713906.0,
+      "mde_bp": 75.24,
+      "mean_bp": 589.73,
+      "n_pairs": 294,
+      "n_pairs_all_seals": 294,
+      "n_sessions": 36,
+      "share_pairs": 0.1436,
+      "t": 21.96,
+      "win_share": 1.0
+    },
+    "FAILED": {
+      "buy_rule": "次日开盘价",
+      "day_amount_median_cny": 689492584.0,
+      "mde_bp": 104.09,
+      "mean_bp": -123.47,
+      "n_pairs": 1543,
+      "n_pairs_all_seals": 1543,
+      "n_sessions": 36,
+      "share_pairs": 0.7538,
+      "t": -3.32,
+      "win_share": 0.25
+    },
+    "OPENED_INTRADAY": {
+      "buy_rule": "涨停价（破板区间内最差价）",
+      "day_amount_median_cny": 754591462.0,
+      "mde_bp": 163.15,
+      "mean_bp": -414.5,
+      "n_pairs": 113,
+      "n_pairs_all_seals": 113,
+      "n_sessions": 35,
+      "share_pairs": 0.0552,
+      "t": -7.12,
+      "win_share": 0.0
+    },
+    "SEALED_WHOLE_DAY": {
+      "buy_rule": "无成交价（次低=涨停价）",
+      "day_amount_median_cny": 71147846.0,
+      "mde_bp": null,
+      "mean_bp": null,
+      "n_pairs": 97,
+      "n_pairs_all_seals": 97,
+      "n_sessions": 34,
+      "share_pairs": 0.0474,
+      "t": null,
+      "win_share": null
+    }
+  },
+  "conditional": {
+    "boards": {
+      "1": {
+        "mde_bp": 118.38,
+        "mean_bp": -9.34,
+        "n_pairs": 1504,
+        "n_sessions": 36,
+        "reseal_share": 0.1463,
+        "t": -0.22,
+        "win_share": 0.5
+      },
+      "2": {
+        "mde_bp": 143.63,
+        "mean_bp": -61.84,
+        "n_pairs": 229,
+        "n_sessions": 35,
+        "reseal_share": 0.2009,
+        "t": -1.21,
+        "win_share": 0.4
+      },
+      "3": {
+        "mde_bp": 258.5,
+        "mean_bp": -96.41,
+        "n_pairs": 55,
+        "n_sessions": 27,
+        "reseal_share": 0.2182,
+        "t": -1.04,
+        "win_share": 0.2593
+      },
+      "4+": {
+        "mde_bp": 326.7,
+        "mean_bp": 221.94,
+        "n_pairs": 49,
+        "n_sessions": 27,
+        "reseal_share": 0.3265,
+        "t": 1.9,
+        "win_share": 0.6667
+      }
+    },
+    "seal_time": {
+      "<=10:30": {
+        "mde_bp": 100.31,
+        "mean_bp": -35.85,
+        "n_pairs": 985,
+        "n_sessions": 36,
+        "reseal_share": 0.2,
+        "t": -1.0,
+        "win_share": 0.4167
+      },
+      ">10:30": {
+        "mde_bp": 127.97,
+        "mean_bp": 53.83,
+        "n_pairs": 852,
+        "n_sessions": 36,
+        "reseal_share": 0.1138,
+        "t": 1.18,
+        "win_share": 0.5
+      }
+    }
+  },
+  "cost_round_trip_bp": 26.082,
+  "cost_side_bp": 13.041,
+  "evidence_cutoff": "2026-11-26",
+  "generated": "2026-11-29T06:17:36",
+  "inputs": {
+    "cost_multiplier": 1.0,
+    "news_multiplier": 1.0,
+    "per_files": 5221,
+    "per_newest_mtime": 1795851250.0,
+    "poll_multiplier": 1.0,
+    "stocks_multiplier": 1.0,
+    "zt_parquet_sha16": "fa0d8f5248d9178e"
+  },
+  "n_pairs": 2047,
+  "n_sessions": 36,
+  "open_rule_vs_low_rule": {
+    "mean_bp_of_reclaimed_open_to_close": -437.48,
+    "mean_bp_open_rule_buyable": -7.64,
+    "pairs_low_rule_calls_buyable": 1950,
+    "pairs_open_rule_calls_buyable": 1837,
+    "pairs_reclaimed_by_low_rule": 113,
+    "reclaimed_uses_limit_as_buy": true,
+    "sessions_open_rule_buyable": 36,
+    "share_reclaimed": 0.0552,
+    "t_open_rule_buyable": -0.2
+  },
+  "sessions": [
+    "2026-10-08",
+    "2026-10-09",
+    "2026-10-12",
+    "2026-10-13",
+    "2026-10-14",
+    "2026-10-15",
+    "2026-10-16",
+    "2026-10-19",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28",
+    "2026-10-29",
+    "2026-10-30",
+    "2026-11-02",
+    "2026-11-03",
+    "2026-11-04",
+    "2026-11-05",
+    "2026-11-06",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26"
+  ],
+  "verdict": {
+    "code": "NO_FILLABLE_EDGE",
+    "plain": "能买的那一支毛收益 -35.29 bp，扣往返 26.082 bp 后 -61.37 bp（t=-1.00）——这条道在可成交的一端没有收益。"
+  },
+  "weighted_buyable": {
+    "gross_bp": -35.29,
+    "mde_bp": 99.3,
+    "mean_bp": -35.29,
+    "n_pairs": 1950,
+    "n_sessions": 36,
+    "net_bp": -61.37,
+    "share_of_all_pairs": 0.9526,
+    "t": -1.0,
+    "win_share": 0.4444
+  }
+}
