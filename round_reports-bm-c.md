@@ -3065,3 +3065,5 @@ otes_archive 指针；**280,230B → 36,293B（−87%）**，零丢失用 HEAD:f
 - 当前活：银行该补的不是那三张——两张已被之后的轮次答掉，补的是看板自己写成待办的那条缺口（融资＋冲击）
 - 最近实物：research/WORK_BANK_APPLY.md + results/work_bank_apply.json + scripts/work_bank_apply.py（2026-11-29T03:11+08:00，自检 25/25、run/check 双 rc0、负控 4/4）
 - 下个里程碑：非 CONTENTION 窗一条命令 `--apply` 清掉 W1 红块（可取题 0→1）+ 本面接 S6 链尾（窗 ≤48h）
+
+**r2238 tail（送达自证）**：commit `d7af09fa5e` 已推 origin/main（`56540f8d67..d7af09fa5e  main -> main`）；`git ls-tree -r origin/main` 五件在位（scripts/work_bank_apply.py、research/WORK_BANK_APPLY.md、research/WORK-BANK-PROPOSAL-bm-c-r2238.json、results/work_bank_apply.json、results/_work_bank_preview.bm-c.json）；`rev-list --count origin/main..HEAD` = **0**（本地未达 origin commit 数=0）。`research/WORK-BANK.json` 全程零字节改动（`git status --porcelain` 对该件为空），peer 未提交的共享面改动未暂存、未触碰。
