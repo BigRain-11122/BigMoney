@@ -1,0 +1,142 @@
+{
+ "face": "idx_fut_basis_funding_daycount",
+ "why": "the published funding line is 8.6%/2.5% away from the naive reading and nobody can rebuild it: the page omits the same-day covariance and the TRADING_DAYS/365 trading-day accrual",
+ "reads": "results/idx_fut_basis_funding_gap.json (read-only) + data/repo_daily/GC001.csv",
+ "products": {
+  "IC": {
+   "state": "ok",
+   "bars": 2392,
+   "first": "2017-01-18",
+   "last": "2026-11-27",
+   "funding": {
+    "state": "ok",
+    "bars": 2392,
+    "bars_with_repo": 2392,
+    "days_covered_total": 3601,
+    "days_covered_mean": 1.5054,
+    "weight_days_last_bar": 1,
+    "funding_published_pp": 0.0897,
+    "funding_calendar_pp": 0.1275,
+    "calendar_over_published": 1.4217,
+    "daycount_factor": 0.6685,
+    "shape": {
+     "mean_a": 0.497027,
+     "mean_b": 2.382337,
+     "mean_ab": 1.11789658,
+     "naive_product": 1.18408612,
+     "cov_term": -0.06618954,
+     "ratio": 0.9441
+    }
+   },
+   "readings": {
+    "k10": {
+     "net_ann_pct": 10.83,
+     "gross_ann_pct": 11.02,
+     "cost_share_of_gross_pct": 1.58,
+     "checks": {
+      "H1_net_ge_target": true,
+      "H2_net_positive": true,
+      "H3_cost_share_le_limit": true
+     },
+     "impact_pp": 0.0467
+    },
+    "k30": {
+     "net_ann_pct": 10.73,
+     "gross_ann_pct": 11.02,
+     "cost_share_of_gross_pct": 2.43,
+     "checks": {
+      "H1_net_ge_target": true,
+      "H2_net_positive": true,
+      "H3_cost_share_le_limit": true
+     },
+     "impact_pp": 0.1401
+    },
+    "k50": {
+     "net_ann_pct": 10.62,
+     "gross_ann_pct": 11.02,
+     "cost_share_of_gross_pct": 3.28,
+     "checks": {
+      "H1_net_ge_target": true,
+      "H2_net_positive": true,
+      "H3_cost_share_le_limit": true
+     },
+     "impact_pp": 0.2335
+    }
+   },
+   "reproduce_gross_gap_pp": 0.0,
+   "reproduces_author_gross": true,
+   "author_funding_pp": 0.0897,
+   "funding_delta_pp": 0.0378,
+   "verdict_calendar": "GO_SURVIVES_CALENDAR_FUNDING"
+  },
+  "IM": {
+   "state": "ok",
+   "bars": 1054,
+   "first": "2022-07-25",
+   "last": "2026-11-27",
+   "funding": {
+    "state": "ok",
+    "bars": 1054,
+    "bars_with_repo": 1054,
+    "days_covered_total": 1587,
+    "days_covered_mean": 1.5057,
+    "weight_days_last_bar": 1,
+    "funding_published_pp": 0.0776,
+    "funding_calendar_pp": 0.112,
+    "calendar_over_published": 1.443,
+    "daycount_factor": 0.6685,
+    "shape": {
+     "mean_a": 0.530293,
+     "mean_b": 1.812543,
+     "mean_ab": 0.96753736,
+     "naive_product": 0.96117867,
+     "cov_term": 0.0063587,
+     "ratio": 1.0066
+    }
+   },
+   "readings": {
+    "k10": {
+     "net_ann_pct": 10.03,
+     "gross_ann_pct": 10.19,
+     "cost_share_of_gross_pct": 1.45,
+     "checks": {
+      "H1_net_ge_target": true,
+      "H2_net_positive": true,
+      "H3_cost_share_le_limit": true
+     },
+     "impact_pp": 0.0357
+    },
+    "k30": {
+     "net_ann_pct": 9.95,
+     "gross_ann_pct": 10.19,
+     "cost_share_of_gross_pct": 2.15,
+     "checks": {
+      "H1_net_ge_target": true,
+      "H2_net_positive": true,
+      "H3_cost_share_le_limit": true
+     },
+     "impact_pp": 0.1072
+    },
+    "k50": {
+     "net_ann_pct": 9.87,
+     "gross_ann_pct": 10.19,
+     "cost_share_of_gross_pct": 2.85,
+     "checks": {
+      "H1_net_ge_target": true,
+      "H2_net_positive": true,
+      "H3_cost_share_le_limit": true
+     },
+     "impact_pp": 0.1787
+    }
+   },
+   "reproduce_gross_gap_pp": 0.0,
+   "reproduces_author_gross": true,
+   "author_funding_pp": 0.0776,
+   "funding_delta_pp": 0.0344,
+   "verdict_calendar": "GO_SURVIVES_CALENDAR_FUNDING"
+  }
+ },
+ "inputs_sha256": "5b3b0f4de5333348be12c47770ded77a9a2f88e7f6a97baf9fd7fc9ca83dc117",
+ "evidence_cutoff": "2026-11-27",
+ "generated": "2026-11-29T05:08:41+08:00"
+}
