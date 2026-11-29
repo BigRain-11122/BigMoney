@@ -3804,3 +3804,5 @@ decisions.md origin blob 250,586B sha `79e3083b85c1` == 水位（零新）；ord
 **收口注记**：本轮不新增手工判据；
 esults/compute_audit*.json、cpu_fill/STATE.json、
 esearch/*-BOARD.md 等自动面改动属调度器/审计自写面，随同一次提交落库。.bak 两枚与 _contention_retreat*/_repo_write_contention.*probe2|latest6 探索件不入库（treasure_guard 红线：该改≠该删，留盘边不动）。
+
+**S7 自愈实况**：Bigmoney-IterationLoop 幂等重注册 phase ok（pin=0 no-op）；Bigmoney-LoopWatchdog 已重建但 **S4U 转换被拒（拒绝访问）→ 任务停在默认 principal（InteractiveToken 回归面）**，S4U 需管理员提权、非无人值守可解，如实留痕待有提权窗重跑 Tools\register_watchdog_task.ps1；pre-commit / pre-push 两爪均已 LF-归一重装。commit b698c93c93 已推，fetch 后 HEAD...origin/main=0/0，git ls-tree origin/main Tools/card_text_hygiene.py 在位。
