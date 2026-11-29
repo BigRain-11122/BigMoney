@@ -3608,3 +3608,5 @@ esults/bench_cmdty_impact_funding.json、
 esearch/BENCH-CMDTY-IMPACT-FUNDING.md、qa/cmdty-impact-funding-r2305.md。
 
 **未做（CONTENTION 让路，如实）**：S6 链、全量冒烟、attrition tripwire、心跳、共享派生面写入（含把本面接进判决书的成本行）。下轮指针：①竞争解除后把「已测 0.213 pp/年」接进 ench_verdict_book 商品两行的成本注记（共享面，本窗不动）②方法论候选：「一项『没算的成本』只有在它比缺口还大时才可能改变结论——先量缺口，再量成本」（共享面，未写）。
+
+**r2305 送达自证**：commit **5ed66d7b09** 已推 origin/main（1e589cda99..5ed66d7b09，push rc0，未用 --no-verify，pre-push 爪在岗）；git rev-list --left-right --count origin/main...HEAD = **0 0**；git ls-tree -r --name-only origin/main 四件产物全部在位（scripts/bench_cmdty_impact_funding.py / results/bench_cmdty_impact_funding.json / research/BENCH-CMDTY-IMPACT-FUNDING.md / qa/cmdty-impact-funding-r2305.md）→ **本地未达 origin commit 数=0**。定向 add 六件（state 2+/2- 为轮号翻面），peer 未提交的 30+ 张共享面脏件全程未暂存。
