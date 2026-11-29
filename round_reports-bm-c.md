@@ -3704,3 +3704,38 @@ esults/etf_book_instrument_concentration.json.bak 两个残留备份**未删**�
 **S7 收尾**：Bigmoney-IterationLoop **正在运行**（下次 04:15）／Bigmoney-LoopWatchdog **就绪**（下次 04:12），经 Tools/Invoke-SilentExe.ps1 零窗查询；pre-commit / pre-push 爪均在岗（本次提交与推送未被拦）。
 
 **捕获律（本轮方法论）**：一条「产品」如果只存在于本机盘上、作者宿主已经死了，它就不是产品——**下一轮开工第一件事应该是先判断这批脏面是「在写的半成品」还是「写完忘了提交的成品」**，判据是作者活性（CPU 采样 + repo 子进程 + 近期写入三面，r2307 已焊）与产物自洽性（--verify/--check/selftest 能否 byte-for-byte 重 derive）。两者都过就该收，而不是继续让债务滚动、每轮被同一批脏面污染 git status。已入卡 knowledge/METHODOLOGY_ASSETS.md。
+
+## r2309 | 2026-11-30T04:32 | bm-c | dept:工程/舰队
+
+**本轮第一问·CEO 能看到什么新实物**：`Tools/mem_cpu_face.py`（可跑脚本，selftest 8/8）＋一个已被修好的心跳面——
+2026-11-30 04:1x 之前，bm-c 的心跳把「空闲内存」写了五个数：`free_ram_mb` 3639、`ram_free_gb` 17100.8、`free_ram_gb` 21544.96、`ram_free_gib` 25528.32、`ram_free_mb` 29252。**同一台机，读哪个拼写就得出相反结论**：3639 MB 是「内存要爆了」（低于 40% 空闲门），29252 MB 是「内存闲得很」（64%）。CPU 负载同理四个拼写跨 12.0–25.4。
+
+**为什么不只是本机的事**：全队审计 `Tools/heartbeat_alias_audit.py` 当时报 3 台机全部分歧、7 处量级分歧、1 处单位错标。这类面孔会让任何按别名读心跳的调度做反向决策，且 merge-only 写入器**永远治不好它**——每轮写一个新拼写，旧拼写保留旧数字（r1388 同病）。
+
+**做法（照 GPU 那条路走）**：`Tools/gpu_face.py` 早在 r1284 就治好了 GPU 的同一类病（一个探针、一张拼写表、审计是纯函数）。本轮把 CPU/RAM 做成同构的孪生：
+1. **拼写表不是新发明**——直接 `import` 审计器的 `QUANTITIES`，写入器与审计器不可能各说一套（r1788：用产出那个数的尺子去判）；
+2. **一个探针**：psutil 一次采样，cpu%／RAM 可用／RAM 总量三者按构造自洽；GB 类拼写 = MiB/1024，单位错标在自检里被钉（r1311）；
+3. **审计纯函数** `audit(face)`；探针失败=rc2 且**一个字都不写**（新鲜的 ts 配编造的 RAM 比旧数字更坏）；
+4. **接进写入器**：`Tools/heartbeat_write.py` 新增 (1c) 段——任何一次心跳写入只要发现该面已有分歧，就用一个探针把**已存在的**拼写全部重述成同一个值（不新增键、不删键，r1388 同款）。稳态零成本（只有一次比较），分歧时才付 0.4 秒。
+
+**验证证据**
+- `python Tools/mem_cpu_face.py selftest` → **8/8 PASS**（含负控：把今天那个 3639 vs 29252 的分歧喂进去必须被判出、探针抛异常必须 rc2 且面不变、GB 拼写必须等于 MiB/1024）
+- 本机实修：`audit` DISAGREE_ALIASES（cpu spread 13.4 / ram spread 25613 MB）→ `apply` → `audit` **AGREE**
+- 全队复审计：`quantity_disagreements` **7 → 5**、`machines_with_disagreeing_aliases` **3 → 2**（bm-c 清零；bm-a/bm-b 是他机属主面，本机不改）
+- 写入器没被我改坏：`Tools/heartbeat_write.py selftest` **16/16 PASS**
+- **(1c) 实弹**：临时工程里放一份分歧面，只让写入器合并一个无关字段 → 自动重述 9 个键，`audit` → `[]`，无关字段与原 ts 原样保留（原文：free_ram_mb 3639→22164.6、ram_free_gb 17100.8→21.645、cpu_pct 25.4→10.2）
+- `Tools/machine_health_face.py write/check` → machines=3、fields=8/8
+
+**轮首遗留脏面处置（上一轮留下的指针）**：上一轮要求「先判这批脏面是在写的半成品还是写完忘提交的成品」。判据两面都过——①作者活性：同宿主探针 rc=0 PEER_IDLE_ALIVE（peer pid 52748 空闲、0 写入、0 子进程指向本仓）；②产物自洽：68 个脏面里带时间戳的 41 个**全部向前**（35 newer / 0 older），无一回退。于是按「该收」执行：62 个再生面 + 上一轮 r2227 的冒烟腿（`scripts/bench_cmdty_open_capital.py` 自检 17/17 rc0）一并收口。
+
+**未完成（如实记）**
+- 全量冒烟**没跑完**：`python -m smoke_test` 经管道无输出 5 分钟被工具自动取消（日志停在 product 腿 30 KB 处，0 FAIL）。只单独验证了新增腿与本轮改到的三个脚本。
+- S6 链（292 腿）未跑——本轮时长已超窗，留给下一轮；`--only=` 未用。
+- 5 个未跟踪 scratch（两份 `.bak`、三个 contention 探针残留）**没敢动**：`treasure_guard prescan` 对 `research/ETF-BOOK-INSTRUMENT-CONCENTRATION.md.bak` **硬拒 rc3**（登记簿命中），按法不绕过、不删不入库，留在树上。
+- 两个计划任务仍是 InteractiveToken（需一次提权重注册，carried，非本轮引入）。
+
+**订单回执**：`orders_ack_scan` CLEAN（119 令 / 337 回执 / unacked **0** / 124 条 9 月历史 stale 注记）。
+**孤儿面=0**（`orphan_face_probe` py_faces=4 orphans=0）。
+**送达自证**：`git push origin main` rc0（08e9ff3fd2..cd72dcb31b，未用 --no-verify）；`git rev-list --left-right --count HEAD...origin/main` = **0 0** → **本地未达 origin commit 数=0**。
+
+**捕获律（本轮方法论）**：**「同一个量有五个名字」不是冗余，是五个随时会打架的答案**——merge-only 的面（心跳/池面/账本）只要允许每个写者自带拼写，就必然在时间上分叉，而读者挑哪个名字取决于他自己，不取决于真相。正法不是删键（merge-only 禁），而是**一次采样重述全部已存在拼写**，并把拼写表借自审计器，让「谁写」与「谁判」共用一把尺子。已入卡 knowledge/METHODOLOGY_ASSETS.md。
