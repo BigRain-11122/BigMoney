@@ -1,0 +1,300 @@
+{
+ "face": "cb_gate_dial_oos",
+ "generated_at": "2026-11-29T21:07:36+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "parent": "results/cb_gate_dial.json",
+  "parent_generated_at": "2026-11-29T20:47:44+08:00",
+  "common_window_start": "2013-03-21",
+  "bars": 3326,
+  "bars_full": 4711,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "legs_run_inside": "the common window only -- the parent face reads every number there too"
+ },
+ "rule": {
+  "question": "keep=0.25 的夏普优势是真的，还是「五档里挑最高」挑出来的？",
+  "gate_tested": "prem80",
+  "gate_not_tested": "ma200（单调下降、无中间峰，没有可检验的对象）",
+  "keeps": [
+   1.0,
+   0.75,
+   0.5,
+   0.25,
+   0.0
+  ],
+  "frozen_at": "before the first run: MIN_SEG_BARS=250, SHARPE_TIE=0.010, WF anchor years=[3, 4, 5, 6, 7, 8, 9, 10, 11], L4 segments=4, BOOT_N=2000",
+  "reuse": "replay=cb_gate_dial.replay_dial, metrics=cb_injury_insurance._metrics, bootstrap=cb_dual_low_legs.paired_ci (零重实现)"
+ },
+ "hard_legs": {
+  "keep_1_00_vs_parent_book_max_dev": 1.2212453270876722e-15,
+  "keep_0_00_vs_parent_prem80_max_dev": 0.0,
+  "tolerance": 1e-09,
+  "passed": true
+ },
+ "common_window_sharpe": {
+  "1.00": 0.8764218883394073,
+  "0.75": 0.9273311234626492,
+  "0.50": 0.9685197697727622,
+  "0.25": 0.9870189788644245,
+  "0.00": 0.9681616653461207
+ },
+ "L1_two_halves": {
+  "ok": true,
+  "split_date": "2020-01-16",
+  "first_half_sharpe": {
+   "1.00": 1.295223521534917,
+   "0.75": 1.32572881651907,
+   "0.50": 1.3417784246499818,
+   "0.25": 1.32938697504873,
+   "0.00": 1.2712477745055684
+  },
+  "second_half_sharpe": {
+   "1.00": 0.5469809555651757,
+   "0.75": 0.6035345637851331,
+   "0.50": 0.6578176411682672,
+   "0.25": 0.6990234545710767,
+   "0.00": 0.7141272399190611
+  },
+  "pick": 0.5,
+  "oos_best": 0.0,
+  "pick_oos_rank": 3,
+  "pick_oos_of": 5,
+  "pick_oos_sharpe": 0.6578176411682672,
+  "no_gate_oos_sharpe": 0.5469809555651757,
+  "oos_gap_vs_no_gate": 0.11083668560309157,
+  "beats_no_gate": true,
+  "verdict": "THE_PICK_MOVES_BUT_STILL_PAYS"
+ },
+ "L2_walk_forward": {
+  "anchors": [
+   {
+    "anchor": "2016-01-04",
+    "years_before": 3,
+    "pick": 0.25,
+    "pick_sharpe_after": 0.7745767990085701,
+    "no_gate_sharpe_after": 0.6522123019637839,
+    "gap": 0.12236449704478625,
+    "still_pays": true
+   },
+   {
+    "anchor": "2017-01-03",
+    "years_before": 4,
+    "pick": 0.25,
+    "pick_sharpe_after": 0.8144775240589969,
+    "no_gate_sharpe_after": 0.6886699198627523,
+    "gap": 0.1258076041962446,
+    "still_pays": true
+   },
+   {
+    "anchor": "2018-01-02",
+    "years_before": 5,
+    "pick": 0.25,
+    "pick_sharpe_after": 0.8989709999232947,
+    "no_gate_sharpe_after": 0.7589752044596231,
+    "gap": 0.13999579546367158,
+    "still_pays": true
+   },
+   {
+    "anchor": "2019-01-02",
+    "years_before": 6,
+    "pick": 0.5,
+    "pick_sharpe_after": 0.9877219564091441,
+    "no_gate_sharpe_after": 0.8499243720827605,
+    "gap": 0.13779758432638356,
+    "still_pays": true
+   },
+   {
+    "anchor": "2020-01-02",
+    "years_before": 7,
+    "pick": 0.5,
+    "pick_sharpe_after": 0.6685676491698672,
+    "no_gate_sharpe_after": 0.5565261779104348,
+    "gap": 0.11204147125943242,
+    "still_pays": true
+   },
+   {
+    "anchor": "2021-01-04",
+    "years_before": 8,
+    "pick": 0.5,
+    "pick_sharpe_after": 0.6471173989054219,
+    "no_gate_sharpe_after": 0.5262999265907568,
+    "gap": 0.12081747231466511,
+    "still_pays": true
+   },
+   {
+    "anchor": "2022-01-04",
+    "years_before": 9,
+    "pick": 0.75,
+    "pick_sharpe_after": 0.18567192590973428,
+    "no_gate_sharpe_after": 0.07899114249400326,
+    "gap": 0.10668078341573102,
+    "still_pays": true
+   },
+   {
+    "anchor": "2023-01-03",
+    "years_before": 10,
+    "pick": 0.5,
+    "pick_sharpe_after": 0.4190995891625624,
+    "no_gate_sharpe_after": 0.1823264731228642,
+    "gap": 0.2367731160396982,
+    "still_pays": true
+   },
+   {
+    "anchor": "2024-01-02",
+    "years_before": 11,
+    "pick": 0.5,
+    "pick_sharpe_after": 0.5702161787005028,
+    "no_gate_sharpe_after": 0.2532314265480915,
+    "gap": 0.3169847521524113,
+    "still_pays": true
+   }
+  ],
+  "same_pick_always": false,
+  "distinct_picks": [
+   "0.25",
+   "0.50",
+   "0.75"
+  ],
+  "pays": 9,
+  "of": 9,
+  "verdict": "MOST_PICKS_STILL_PAY"
+ },
+ "L3_paired_ci": {
+  "pairs": {
+   "0.25_vs_1.00": {
+    "return_diff": {
+     "n_bars": 3325,
+     "ann_diff": -0.010884411023221463,
+     "ci_lo": -0.04212509402355269,
+     "ci_hi": 0.018939661598115,
+     "separated": false
+    },
+    "sharpe_diff": {
+     "n_bars": 3325,
+     "obs": 0.1105970905250172,
+     "lo": -0.14943661093202298,
+     "hi": 0.35955629987431714,
+     "separated": false
+    }
+   },
+   "0.50_vs_1.00": {
+    "return_diff": {
+     "n_bars": 3325,
+     "ann_diff": -0.007202430428454143,
+     "ci_lo": -0.02786694206463214,
+     "ci_hi": 0.012319861398943921,
+     "separated": false
+    },
+    "sharpe_diff": {
+     "n_bars": 3325,
+     "obs": 0.09209788143335496,
+     "lo": -0.06886397023505164,
+     "hi": 0.2430345622938379,
+     "separated": false
+    }
+   },
+   "0.25_vs_0.50": {
+    "return_diff": {
+     "n_bars": 3325,
+     "ann_diff": -0.0037085825271332418,
+     "ci_lo": -0.014683390045587275,
+     "ci_hi": 0.00649716323802485,
+     "separated": false
+    },
+    "sharpe_diff": {
+     "n_bars": 3325,
+     "obs": 0.01849920909166225,
+     "lo": -0.08291655417407406,
+     "hi": 0.11841043435556076,
+     "separated": false
+    }
+   }
+  },
+  "verdict": "THE_MIDDLE_IS_NOT_PRICED_VERSUS_DOING_NOTHING",
+  "decision_variable": "sharpe (the parent face picks a keep by sharpe); the return difference is printed alongside because a lower exposure trades CAGR for a smaller denominator",
+  "sharpe_separated_025_vs_100": false,
+  "sharpe_separated_025_vs_050": false,
+  "return_separated_025_vs_100": false,
+  "threshold": "separated = the 20-bar block bootstrap of the daily series puts 0 outside the 95% band of the statistic (BOOT_N=2000)"
+ },
+ "L4_rank_stability": {
+  "ok": true,
+  "full_window_sharpe": {
+   "1.00": 0.8764218883394073,
+   "0.75": 0.9273311234626492,
+   "0.50": 0.9685197697727622,
+   "0.25": 0.9870189788644245,
+   "0.00": 0.9681616653461207
+  },
+  "segments": [
+   {
+    "from": "2013-03-21",
+    "to": "2016-08-17",
+    "bars": 832,
+    "sharpe": {
+     "1.00": 1.530369662480682,
+     "0.75": 1.6095009589620126,
+     "0.50": 1.6826222541672804,
+     "0.25": 1.7100060290293795,
+     "0.00": 1.617412801484588
+    },
+    "best_keep": 0.25,
+    "rank_spearman_vs_full": 0.9999999999999998
+   },
+   {
+    "from": "2016-08-18",
+    "to": "2020-01-15",
+    "bars": 831,
+    "sharpe": {
+     "1.00": 1.0365621740867168,
+     "0.75": 1.0403772291306237,
+     "0.50": 1.038818616636015,
+     "0.25": 1.0315289540506078,
+     "0.00": 1.0183506177075716
+    },
+    "best_keep": 0.75,
+    "rank_spearman_vs_full": -0.29999999999999993
+   },
+   {
+    "from": "2020-01-16",
+    "to": "2023-06-21",
+    "bars": 831,
+    "sharpe": {
+     "1.00": 0.7871401529929394,
+     "0.75": 0.7904118887921906,
+     "0.50": 0.7742057370981763,
+     "0.25": 0.7218856209017701,
+     "0.00": 0.6209448591936866
+    },
+    "best_keep": 0.75,
+    "rank_spearman_vs_full": -0.5999999999999999
+   },
+   {
+    "from": "2023-06-26",
+    "to": "2026-11-27",
+    "bars": 832,
+    "sharpe": {
+     "1.00": 0.28573224324716445,
+     "0.75": 0.4176696108303552,
+     "0.50": 0.5591291489420414,
+     "0.25": 0.7015917732953019,
+     "0.00": 0.8329381119561394
+    },
+    "best_keep": 0.0,
+    "rank_spearman_vs_full": 0.6999999999999998
+   }
+  ],
+  "spearman_median": 0.6999999999999998,
+  "distinct_best_keeps": [
+   "0.00",
+   "0.25",
+   "0.75"
+  ],
+  "verdict": "RANK_ORDER_UNSTABLE"
+ },
+ "verdict": {
+  "verdict": "THE_DIAL_IS_NOT_PROVEN",
+  "why": "L3 说 0.25 与不设闸的夏普差在 95% 带里跨 0（自助），L4 说各段最优档是 0.00, 0.25, 0.75 -- 中间档的优势在统计上分不出来，回父面当观察。"
+ }
+}
