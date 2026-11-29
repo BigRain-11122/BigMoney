@@ -1,0 +1,108 @@
+{
+ "schema": "etf_book_pool_origin/v1",
+ "evidence_cutoff": "2026-11-27",
+ "generated": "2026-11-29T15:24:24+08:00",
+ "cell": {
+  "rule": "composite-6",
+  "rebal": 20,
+  "n_hold": 5,
+  "cost_bp_side": 10.0,
+  "start": "2020-01-01"
+ },
+ "universe": {
+  "tapes": 1648,
+  "listed_before_2020_01_02": 225,
+  "listed_after_2020_01_02": 1423,
+  "new_in_2025": 355,
+  "tapes_stopped_before_newest": 6,
+  "newest_bar": "2026-11-27 00:00:00",
+  "sessions_from_start": 1673
+ },
+ "pool_curve": [
+  {
+   "month": "2020-06-30",
+   "trading": 277,
+   "ever_listed": 277
+  },
+  {
+   "month": "2021-06-30",
+   "trading": 433,
+   "ever_listed": 433
+  },
+  {
+   "month": "2022-06-30",
+   "trading": 635,
+   "ever_listed": 635
+  },
+  {
+   "month": "2023-06-30",
+   "trading": 765,
+   "ever_listed": 765
+  },
+  {
+   "month": "2024-06-30",
+   "trading": 947,
+   "ever_listed": 947
+  },
+  {
+   "month": "2025-06-30",
+   "trading": 1190,
+   "ever_listed": 1190
+  },
+  {
+   "month": "2026-06-30",
+   "trading": 1576,
+   "ever_listed": 1576
+  }
+ ],
+ "arms": {
+  "A_full": {
+   "label": "arm",
+   "bars": 1673,
+   "years": 6.9,
+   "start_level": 1.0,
+   "total_ret": 0.6074,
+   "cagr": 0.0712,
+   "vol": 0.1027,
+   "sharpe": 0.748,
+   "maxdd": -0.1314,
+   "turnover_per_rebal": 1.2595,
+   "open_gapfill": 3,
+   "maxdd_date": "2020-03-17"
+  },
+  "B_lock2020": {
+   "label": "arm",
+   "bars": 1673,
+   "years": 6.9,
+   "start_level": 1.0,
+   "total_ret": 0.5333,
+   "cagr": 0.0639,
+   "vol": 0.1089,
+   "sharpe": 0.647,
+   "maxdd": -0.1314,
+   "turnover_per_rebal": 1.2167,
+   "open_gapfill": 1,
+   "maxdd_date": "2020-03-17"
+  },
+  "C_width262": {
+   "cagr": 0.0708,
+   "sharpe": 0.7285,
+   "maxdd": -0.1314
+  }
+ },
+ "delta_A_minus_B": {
+  "cagr": 0.0073,
+  "sharpe": 0.101,
+  "maxdd": 0.0
+ },
+ "leak_check": {
+  "decision_days": 253,
+  "picks": 1169,
+  "future_picks": 0
+ },
+ "limits": [
+  "survivorship cannot be corrected from inside the panel: only 6/1648 tapes stop before the newest bar, which is itself the evidence that delisted funds were never written down",
+  "the frozen-pool arm keeps each name's rank from the wider board; it answers 'what if only these 225 were ever eligible', not 'how did these 225 rank among themselves in 2020'",
+  "all three arms ride run_next_open (the leg engine). The published book rides etf_robust_pf.open_to_open_equity, whose N5/R20/10bp bare cell prints a different absolute level (9.13% vs this face's 7.12%); only the A-B-C *relative* differences are same-ruler here. Do not quote this face's A as the book's published return."
+ ]
+}
