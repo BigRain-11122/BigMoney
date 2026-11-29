@@ -1,0 +1,547 @@
+{
+ "face": "cb_gate_dial",
+ "generated_at": "2026-11-29T20:47:44+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "panel": {
+   "path": "data/cb_panel.csv.gz",
+   "bytes": 25443561,
+   "mtime": 1795816534,
+   "sha256_16": "48f901258817a326"
+  },
+  "index": {
+   "path": "data/daily/sh510300.csv",
+   "bytes": 210679,
+   "mtime": 1795781701,
+   "sha256_16": "8a7f4301f31d5176"
+  },
+  "index_name": "510300 (CSI300 ETF)",
+  "bars": 4711,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "common_window_start": "2013-03-21"
+ },
+ "rule": {
+  "book": "双低 = close + conv_premium(%), n_hold=20, rebal=20, phase=0",
+  "band": [
+   80.0,
+   200.0
+  ],
+  "itm_filter": [
+   130.0,
+   1.0
+  ],
+  "cost": "10bp per side",
+  "dial": "on a blocked rebalance the book is re-targeted to `keep` of equity; the rest sits in cash earning zero (same convention as the parent face). On an open rebalance it is re-targeted to 100%.",
+  "keeps": [
+   1.0,
+   0.75,
+   0.5,
+   0.25,
+   0.0
+  ],
+  "gates": {
+   "prem80": "block when the pool-median converted premium is in the top 20% of its own trailing 250 observations (bar before the rebalance)",
+   "ma200": "block when 510300 (CSI300 ETF) closes below its own 200-observation mean"
+  },
+  "no_lookahead": "every gate value is the bar before the rebalance (allow[i-1])",
+  "endpoints": "keep=1.00 must equal the published book, keep=0.00 must equal the published gate arm, to 1e-12",
+  "frozen_at": "before the first run (LIN_CAGR_TOL_PP=0.10, LIN_SHARPE_TOL=0.010)"
+ },
+ "book": {
+  "metrics": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940392,
+   "maxdd": -0.22588481873937416,
+   "vol": 0.10069972208308624,
+   "bars": 4711,
+   "years": 19.378507871321013
+  },
+  "engine_match_max_dev": 0.0
+ },
+ "gates": {
+  "prem80": {
+   "gated_bars_allow_sha16": "c041bce5fbc71b5f",
+   "blocked_bars": 1209,
+   "blocked_rebalances": 64,
+   "warmup_bars_always_allowed": 250,
+   "rows": {
+    "1.00": {
+     "keep": 1.0,
+     "metrics_full_window": {
+      "cagr": 0.07420217603337487,
+      "sharpe": 0.7639846764940392,
+      "maxdd": -0.22588481873937416,
+      "vol": 0.10069972208308624,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.10149593229016451,
+      "sharpe": 0.8764218883394055,
+      "maxdd": -0.22588481873937416,
+      "vol": 0.11885485769283735,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 0,
+     "mean_exposure_bars": null,
+     "cost_paid_equity": 0.0,
+     "bend_vs_line": {
+      "cagr_pp": 0.0,
+      "sharpe": 0.0,
+      "maxdd_pp": 0.0
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": 0.0,
+      "sharpe": 0.0,
+      "maxdd_pp": 0.0
+     },
+     "sharpe_per_pp_paid": null
+    },
+    "0.75": {
+     "keep": 0.75,
+     "metrics_full_window": {
+      "cagr": 0.07231883495245017,
+      "sharpe": 0.807537841074419,
+      "maxdd": -0.20993904521676154,
+      "vol": 0.09205117118003002,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.09888160181806027,
+      "sharpe": 0.9273311234626492,
+      "maxdd": -0.20993904521676154,
+      "vol": 0.10847945114399533,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 64,
+     "mean_exposure_bars": 0.5451233932441716,
+     "cost_paid_equity": 0.25044117456492765,
+     "bend_vs_line": {
+      "cagr_pp": 0.06290066334076472,
+      "sharpe": 0.02797429087156489,
+      "maxdd_pp": 1.195933014195949
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -0.26143304721042426,
+      "sharpe": 0.050909235123243746,
+      "maxdd_pp": 1.5945773522612616
+     },
+     "sharpe_per_pp_paid": 0.19473144526471256
+    },
+    "0.50": {
+     "keep": 0.5,
+     "metrics_full_window": {
+      "cagr": 0.07014204807167101,
+      "sharpe": 0.8425517557591875,
+      "maxdd": -0.20993904521676154,
+      "vol": 0.0850683126962846,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.09584448963950032,
+      "sharpe": 0.9685197697727622,
+      "maxdd": -0.20993904521676154,
+      "vol": 0.10008945172272904,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 64,
+     "mean_exposure_bars": 0.4958619126604496,
+     "cost_paid_equity": 0.2194425420243366,
+     "bend_vs_line": {
+      "cagr_pp": 0.08352315603595839,
+      "sharpe": 0.04622799292999913,
+      "maxdd_pp": 0.7972886761306364
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -0.5651442650664196,
+      "sharpe": 0.09209788143335673,
+      "maxdd_pp": 1.5945773522612616
+     },
+     "sharpe_per_pp_paid": 0.16296348937121882
+    },
+    "0.25": {
+     "keep": 0.25,
+     "metrics_full_window": {
+      "cagr": 0.06768039014018612,
+      "sharpe": 0.8580897781249609,
+      "maxdd": -0.20993904521676132,
+      "vol": 0.08038028436249557,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.09239684464990239,
+      "sharpe": 0.9870189788644242,
+      "maxdd": -0.20993904521676132,
+      "vol": 0.09444921187421106,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 64,
+     "mean_exposure_bars": 0.44621874286662383,
+     "cost_paid_equity": 0.19102385053745072,
+     "bend_vs_line": {
+      "cagr_pp": 0.06309236762735426,
+      "sharpe": 0.04179225776998241,
+      "maxdd_pp": 0.39864433806534594
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -0.9099087640262127,
+      "sharpe": 0.11059709052501876,
+      "maxdd_pp": 1.5945773522612838
+     },
+     "sharpe_per_pp_paid": 0.12154745057695991
+    },
+    "0.00": {
+     "keep": 0.0,
+     "metrics_full_window": {
+      "cagr": 0.06492201954281196,
+      "sharpe": 0.8418913994062978,
+      "maxdd": -0.20993904521676165,
+      "vol": 0.07868067243395978,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.08852258386811696,
+      "sharpe": 0.9681616653461207,
+      "maxdd": -0.20993904521676165,
+      "vol": 0.09240427279087521,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 64,
+     "mean_exposure_bars": null,
+     "cost_paid_equity": null,
+     "bend_vs_line": {
+      "cagr_pp": 0.0,
+      "sharpe": 0.0,
+      "maxdd_pp": 0.0
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -1.297334842204756,
+      "sharpe": 0.0917397770067152,
+      "maxdd_pp": 1.5945773522612505
+     },
+     "sharpe_per_pp_paid": 0.07071403158401884
+    }
+   },
+   "verdict": "BENDS_ABOVE_THE_LINE",
+   "bend_keep": 0.5,
+   "middle_verdict": "THE_MIDDLE_BEATS_BOTH_ENDS",
+   "middle_peak_keep": 0.25,
+   "middle_peak_sharpe": 0.9870189788644242,
+   "floors": {
+    "1.00": {
+     "maxdd": -0.22588481873937416,
+     "peak_date": "2024-12-12",
+     "trough_date": "2026-11-26",
+     "peak_i": 4236,
+     "trough_i": 4709
+    },
+    "0.75": {
+     "maxdd": -0.20993904521676154,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    },
+    "0.50": {
+     "maxdd": -0.20993904521676154,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    },
+    "0.25": {
+     "maxdd": -0.20993904521676132,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    },
+    "0.00": {
+     "maxdd": -0.20993904521676165,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    }
+   },
+   "shared_floor": {
+    "gated_rows_same_maxdd": true,
+    "no_gate_maxdd": -0.22588481873937416,
+    "peak_date": "2020-10-26",
+    "trough_date": "2021-02-08",
+    "maxdd": -0.20993904521676165,
+    "blocked_rebalances_in_window": 0,
+    "why": "every gated row is 100% in the same book through that window -- the gate did not fire there, so the floor is the same by construction"
+   },
+   "best_efficiency_keep": 0.75
+  },
+  "ma200": {
+   "gated_bars_allow_sha16": "71e6340d03e434f1",
+   "blocked_bars": 1546,
+   "blocked_rebalances": 78,
+   "warmup_bars_always_allowed": 1385,
+   "rows": {
+    "1.00": {
+     "keep": 1.0,
+     "metrics_full_window": {
+      "cagr": 0.07420217603337487,
+      "sharpe": 0.7639846764940392,
+      "maxdd": -0.22588481873937416,
+      "vol": 0.10069972208308624,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.10149593229016451,
+      "sharpe": 0.8764218883394055,
+      "maxdd": -0.22588481873937416,
+      "vol": 0.11885485769283735,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 0,
+     "mean_exposure_bars": null,
+     "cost_paid_equity": 0.0,
+     "bend_vs_line": {
+      "cagr_pp": 0.0,
+      "sharpe": 0.0,
+      "maxdd_pp": 0.0
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": 0.0,
+      "sharpe": 0.0,
+      "maxdd_pp": 0.0
+     },
+     "sharpe_per_pp_paid": null
+    },
+    "0.75": {
+     "keep": 0.75,
+     "metrics_full_window": {
+      "cagr": 0.06677774003548675,
+      "sharpe": 0.7517559611485045,
+      "maxdd": -0.2099390452167621,
+      "vol": 0.09195723094918427,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.09073221465313308,
+      "sharpe": 0.8592615267968897,
+      "maxdd": -0.2099390452167621,
+      "vol": 0.10836375856091017,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 78,
+     "mean_exposure_bars": 0.5271516092456702,
+     "cost_paid_equity": 0.23829757155820047,
+     "bend_vs_line": {
+      "cagr_pp": 0.07710935869534863,
+      "sharpe": 0.043914033313707135,
+      "maxdd_pp": 1.195933014195902
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -1.0763717637031434,
+      "sharpe": -0.017160361542515767,
+      "maxdd_pp": 1.5945773522612061
+     },
+     "sharpe_per_pp_paid": -0.015942783080334026
+    },
+    "0.50": {
+     "keep": 0.5,
+     "metrics_full_window": {
+      "cagr": 0.05892145436490037,
+      "sharpe": 0.7190269212771268,
+      "maxdd": -0.20993904521676154,
+      "vol": 0.08496191132399533,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.07937629415119818,
+      "sharpe": 0.8175923676610541,
+      "maxdd": -0.20993904521676154,
+      "vol": 0.09995755185432481,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 78,
+     "mean_exposure_bars": 0.4600435254371062,
+     "cost_paid_equity": 0.19788776914238726,
+     "bend_vs_line": {
+      "cagr_pp": 0.09499843090035043,
+      "sharpe": 0.06331926903409446,
+      "maxdd_pp": 0.797288676130653
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -2.2119638138966335,
+      "sharpe": -0.058829520678351344,
+      "maxdd_pp": 1.5945773522612616
+     },
+     "sharpe_per_pp_paid": -0.026596059261347612
+    },
+    "0.25": {
+     "keep": 0.25,
+     "metrics_full_window": {
+      "cagr": 0.050635219007814536,
+      "sharpe": 0.6575414084338292,
+      "maxdd": -0.20993904521676165,
+      "vol": 0.08032853347196084,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.06743681221535791,
+      "sharpe": 0.7417445082894208,
+      "maxdd": -0.20993904521676165,
+      "vol": 0.09438416340121798,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 78,
+     "mean_exposure_bars": 0.3927055473048454,
+     "cost_paid_equity": 0.162667802776694,
+     "bend_vs_line": {
+      "cagr_pp": 0.0545313597148156,
+      "sharpe": 0.04854580451868418,
+      "maxdd_pp": 0.3986443380653376
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -3.4059120074806604,
+      "sharpe": -0.13467738004998464,
+      "maxdd_pp": 1.5945773522612505
+     },
+     "sharpe_per_pp_paid": -0.039542237073119504
+    },
+    "0.00": {
+     "keep": 0.0,
+     "metrics_full_window": {
+      "cagr": 0.042223620457975564,
+      "sharpe": 0.5672675987712291,
+      "maxdd": -0.209939045216762,
+      "vol": 0.07864810470744275,
+      "bars": 4711,
+      "years": 19.378507871321013
+     },
+     "metrics_common_window": {
+      "cagr": 0.055356687394224835,
+      "sharpe": 0.6321243089145138,
+      "maxdd": -0.209939045216762,
+      "vol": 0.09236549449532841,
+      "bars": 3326,
+      "years": 13.686516084873375
+     },
+     "gated_rebalances": 78,
+     "mean_exposure_bars": null,
+     "cost_paid_equity": null,
+     "bend_vs_line": {
+      "cagr_pp": 0.0,
+      "sharpe": 0.0,
+      "maxdd_pp": 0.0
+     },
+     "delta_vs_no_gate_common": {
+      "cagr_pp": -4.613924489593968,
+      "sharpe": -0.24429757942489172,
+      "maxdd_pp": 1.5945773522612172
+     },
+     "sharpe_per_pp_paid": -0.052947892835235856
+    }
+   },
+   "verdict": "BENDS_ABOVE_THE_LINE",
+   "bend_keep": 0.5,
+   "middle_verdict": "THE_MIDDLE_BEATS_BUYING_IT_ALL_ONLY",
+   "middle_peak_keep": 0.75,
+   "middle_peak_sharpe": 0.8592615267968897,
+   "floors": {
+    "1.00": {
+     "maxdd": -0.22588481873937416,
+     "peak_date": "2024-12-12",
+     "trough_date": "2026-11-26",
+     "peak_i": 4236,
+     "trough_i": 4709
+    },
+    "0.75": {
+     "maxdd": -0.2099390452167621,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    },
+    "0.50": {
+     "maxdd": -0.20993904521676154,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    },
+    "0.25": {
+     "maxdd": -0.20993904521676165,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    },
+    "0.00": {
+     "maxdd": -0.209939045216762,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "peak_i": 3232,
+     "trough_i": 3306
+    }
+   },
+   "shared_floor": {
+    "gated_rows_same_maxdd": true,
+    "no_gate_maxdd": -0.22588481873937416,
+    "peak_date": "2020-10-26",
+    "trough_date": "2021-02-08",
+    "maxdd": -0.209939045216762,
+    "blocked_rebalances_in_window": 0,
+    "why": "every gated row is 100% in the same book through that window -- the gate did not fire there, so the floor is the same by construction"
+   },
+   "best_efficiency_keep": 0.75
+  }
+ },
+ "parent_control": {
+  "source": "results/cb_injury_insurance.json",
+  "evidence_cutoff": "2026-11-27",
+  "prem80": {
+   "cagr": 0.06492201954281196,
+   "sharpe": 0.8418913994062978,
+   "maxdd": -0.20993904521676165
+  },
+  "ma200": {
+   "cagr": 0.042223620457975564,
+   "sharpe": 0.5672675987712291,
+   "maxdd": -0.209939045216762
+  },
+  "none": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940398,
+   "maxdd": -0.22588481873937383
+  }
+ },
+ "verdict": {
+  "prem80": {
+   "bend": "BENDS_ABOVE_THE_LINE",
+   "bend_keep": 0.5,
+   "middle": "THE_MIDDLE_BEATS_BOTH_ENDS",
+   "middle_peak_keep": 0.25
+  },
+  "ma200": {
+   "bend": "BENDS_ABOVE_THE_LINE",
+   "bend_keep": 0.5,
+   "middle": "THE_MIDDLE_BEATS_BUYING_IT_ALL_ONLY",
+   "middle_peak_keep": 0.75
+  }
+ }
+}
