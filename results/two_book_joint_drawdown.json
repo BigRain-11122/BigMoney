@@ -1,0 +1,155 @@
+{
+  "books": {
+    "cb": {
+      "bars": 1671,
+      "cagr": 0.063726,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 651,
+      "longest_underwater_days": 980,
+      "maxdd": -0.225885,
+      "sharpe": 0.554344,
+      "start": "2020-01-06",
+      "underwater_bars": 1591,
+      "underwater_share": 0.952124,
+      "vol": 0.131449,
+      "years": 6.891
+    },
+    "etf": {
+      "bars": 1671,
+      "cagr": 0.100435,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 209,
+      "longest_underwater_days": 309,
+      "maxdd": -0.101085,
+      "sharpe": 0.989342,
+      "start": "2020-01-06",
+      "underwater_bars": 1561,
+      "underwater_share": 0.934171,
+      "vol": 0.106341,
+      "years": 6.891
+    }
+  },
+  "combo": {
+    "30_70": {
+      "bars": 1671,
+      "cagr": 0.076671,
+      "cost_paid_total": 0.001047,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 549,
+      "longest_underwater_days": 830,
+      "maxdd": -0.168894,
+      "rebalance_cost_bp": 10.0,
+      "rebalance_period": "M",
+      "resets": 82,
+      "sharpe": 0.814734,
+      "start": "2020-01-06",
+      "underwater_bars": 1544,
+      "underwater_share": 0.923998,
+      "vol": 0.100497,
+      "years": 6.891
+    },
+    "50_50": {
+      "bars": 1671,
+      "cagr": 0.084404,
+      "cost_paid_total": 0.001247,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 240,
+      "longest_underwater_days": 361,
+      "maxdd": -0.13186,
+      "rebalance_cost_bp": 10.0,
+      "rebalance_period": "M",
+      "resets": 82,
+      "sharpe": 0.994355,
+      "start": "2020-01-06",
+      "underwater_bars": 1514,
+      "underwater_share": 0.906044,
+      "vol": 0.088715,
+      "years": 6.891
+    },
+    "70_30": {
+      "bars": 1671,
+      "cagr": 0.091394,
+      "cost_paid_total": 0.001048,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 207,
+      "longest_underwater_days": 307,
+      "maxdd": -0.093386,
+      "rebalance_cost_bp": 10.0,
+      "rebalance_period": "M",
+      "resets": 82,
+      "sharpe": 1.080938,
+      "start": "2020-01-06",
+      "underwater_bars": 1517,
+      "underwater_share": 0.90784,
+      "vol": 0.087714,
+      "years": 6.891
+    }
+  },
+  "constants": {
+    "DIVERSIFIES_BELOW": 0.3,
+    "REBAL_COST_BP": 10.0,
+    "SAME_BET_ABOVE": 0.7
+  },
+  "correlation": {
+    "daily_bars": 1671,
+    "daily_pearson": 0.090202,
+    "daily_spearman": 0.071898,
+    "judged": "daily_pearson",
+    "monthly_bars": 82,
+    "monthly_pearson": 0.136379
+  },
+  "drawdown": {
+    "cb_maxdd": -0.225885,
+    "cb_trough": "2026-11-26",
+    "days_both_underwater": 1490,
+    "days_either_underwater": 1662,
+    "etf_maxdd": -0.101085,
+    "etf_trough": "2024-09-12",
+    "share_of_days_both_underwater": 0.891682,
+    "share_of_days_either_underwater": 0.994614,
+    "troughs_on_the_same_day": false
+  },
+  "evidence_cutoff": "2026-11-27",
+  "generated": "2026-11-29T09:51:58+08:00",
+  "inputs": {
+    "cb": {
+      "codes": 1051,
+      "cost_bp": 10.0,
+      "first_bar": "2007-07-12",
+      "full_window_cagr": 0.074202,
+      "full_window_maxdd": -0.225885,
+      "full_window_sharpe": 0.763985,
+      "last_bar": "2026-11-27",
+      "n_hold": 20,
+      "panel_rows": 791526,
+      "rebal": 20
+    },
+    "etf": {
+      "entry_lag": 1,
+      "flips_repaired": 169,
+      "universe": 1539,
+      "vol_target": 0.08
+    }
+  },
+  "inputs_digest": {
+    "cb_panel_bytes": 25443561,
+    "cb_panel_mtime": 1795816534,
+    "etf_digest16": "209e2bdc8d3a96a3",
+    "etf_dir_files": 1725
+  },
+  "verdict": "THE_SECOND_BOOK_IS_A_SEPARATE_BET_AND_THE_WALLET_PAYS_MORE",
+  "weights_alone_average": {
+    "best_alone_maxdd": -0.101085,
+    "best_alone_sharpe": 0.989342,
+    "combo_50_50_maxdd_minus_best_alone_pp": -3.0775,
+    "combo_50_50_minus_wavg_pp": 0.2324,
+    "combo_70_30_maxdd_minus_best_alone_pp": 0.7699,
+    "note": "combo_maxdd - shallower_alone_maxdd in pp; POSITIVE = the combo is shallower (better)",
+    "wavg_50_50_cagr": 0.082081
+  },
+  "window": {
+    "end": "2026-11-27",
+    "return_bars": 1671,
+    "start": "2020-01-06"
+  }
+}
