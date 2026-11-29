@@ -1,0 +1,51 @@
+{
+ "face": "work_bank_proposal",
+ "round": "bm-c r2300",
+ "why": "Commodity capacity left two questions unanswered in its own words (research/BENCH-CMDTY-CAPACITY.md, section 没有回答的问题): impact is a fixed share of median volume rather than a market-impact curve, and margin funding is not charged. The index-futures counterpart was closed in r~2240 (results/idx_fut_basis_funding_gap.json, GO_SURVIVES_THE_TWO_COSTS) using the recipe in research/BENCH-IMPACT-CURVE.md -- that recipe is per-product arithmetic and has never been applied to AU/RB/SC. So this card is not a second answer to a closed question: it imports a solved ruler onto a book that still reads gross. It also replaces r2238's card, which was answered (results/idx_fut_basis_funding_gap.json names the card in its `card` field); merging r2238 now would pour an answered question back into the bank.",
+ "schema_ref": "research/WORK-BANK.json",
+ "power_note": "Not an iid daily test: each of the three legs contributes one product-level impact/funding number at a known k-grid, so the run is a deterministic cost synthesis (like idx_fut_basis_funding_gap), not a new signal. The thing that can be wrong is the ruler, which is why the criterion carries three k values and requires the verdict not to flip across them (H3). A second error axis is the margin rate, kept as a band (10/12/15%) rather than a point, same as research/BENCH-CMDTY-MARGIN-BOOK.md.",
+ "items": [
+  {
+   "id": "cmdty_impact_funding_curve",
+   "question": "商品 TSMOM 三腿（AU/RB/SC）在计入市场冲击曲线（半价差 + k·σ_日·√(手数/ADV)，k∈{0.1,0.3,0.5}）与保证金资金成本（GC001 年化 × 保证金占用，率带 10/12/15%）之后，净收成是否仍跑赢同篮子买入持有 ≥2pp/年，并且判决在三个 k 下不翻转？",
+   "type": "futures",
+   "rule": "cmdty_tsmom_net_costs",
+   "products": ["AU", "RB", "SC"],
+   "params": {
+    "tsmom_lookback_d": 250,
+    "skip_d": 21,
+    "target_vol": 0.08,
+    "k_grid": [0.1, 0.3, 0.5],
+    "half_spread_source": "tick size from the contract spec already printed in research/BENCH-IMPACT-CURVE.md, applied per product",
+    "funding_rate_source": "data/repo_daily/GC001.csv",
+    "margin_rate_band": [0.10, 0.12, 0.15]
+   },
+   "cost_bp_side": 3.0,
+   "target_vol": 0.08,
+   "split": "2024-01-01",
+   "crit": {
+    "H1_net_vs_buyhold_pp": 2.0,
+    "H2_impact_share_of_gross_carry_pct": 50.0,
+    "H3_verdict_stable_across_k": true
+   },
+   "target_edge_pp": 2.0,
+   "decides": "商品 TSMOM 这条线报出来的收益是不是毛数：如果计入冲击与保证金资金成本后掉到买入持有之下（或 k 一抖判决就翻），那么页面上所有商品净年化都要重标为 gross-of-cost，并且这条线不能按现有配方下单。",
+   "blocked_on": "none — data/futures_daily/{AU,RB,SC}.csv carry volume (BENCH-CMDTY-CAPACITY read 120-bar median), data/repo_daily/GC001.csv is on disk, and the per-product nominal + margin band are already published in research/BENCH-CMDTY-MARGIN-BOOK.md, so this run copies no contract table.",
+   "raised_by": "research/BENCH-CMDTY-CAPACITY.md section 没有回答的问题 (两条) + research/BENCH-IMPACT-CURVE.md 配方 + results/idx_fut_basis_funding_gap.json (同配方在股指上的先例)",
+   "status": "proposed"
+  }
+ ],
+ "superseded_proposals": [
+  {
+   "proposal": "research/WORK-BANK-PROPOSAL-bm-c-r2238.json",
+   "card": "basis_timing_funding_impact",
+   "answered_by": "results/idx_fut_basis_funding_gap.json",
+   "answer_verdict": "GO_SURVIVES_THE_TWO_COSTS",
+   "note": "那张面自己的 `card` 字段就写着 research/WORK-BANK-PROPOSAL-bm-c-r2238.json#basis_timing_funding_impact -- 合入即第二个答案"
+  }
+ ],
+ "not_claimed": [
+  "Does not re-derive the TSMOM signal; reads the netted-by-cost comparison the same way idx_fut_basis_funding_gap read bench_basis_timing_size.",
+  "Does not price lot-size floor (that is the open-capital face's job, results/bench_cmdty_open_capital.json)."
+ ]
+}
