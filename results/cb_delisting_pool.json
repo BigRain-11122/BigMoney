@@ -1,0 +1,366 @@
+{
+ "face": "cb_delisting_pool",
+ "generated_at": "2026-11-29T19:04:31+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "rows": 791526,
+  "codes": 1051,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "panel": {
+   "bytes_bytes": 25443561,
+   "mtime": 1795816534,
+   "path": "data/cb_panel.csv.gz"
+  },
+  "bond_list": "data/cb_bond_list.json"
+ },
+ "rule": {
+  "book": "双低 = close + conv_premium(%), n_hold=20, rebal=20, phase=0, cost=10bp/side",
+  "band": [
+   80.0,
+   200.0
+  ],
+  "itm_filter": [
+   130.0,
+   1.0
+  ],
+  "published_filter_reads": "price only -- it never reads whether the bond is leaving",
+  "exclusion_rule": "name contains 退, or underlying on 400/420 (NEEQ 老三板)"
+ },
+ "marks": {
+  "123099": {
+   "code": "123099",
+   "name": "普利转退",
+   "stock_code": "300630",
+   "why": [
+    "name-carries-退"
+   ],
+   "list_date": "2021-03-08"
+  },
+  "404004": {
+   "code": "404004",
+   "name": "汇车退债",
+   "stock_code": "400245",
+   "why": [
+    "name-carries-退",
+    "underlying-on-neeq-400"
+   ],
+   "list_date": "2024-11-01"
+  },
+  "404002": {
+   "code": "404002",
+   "name": "搜特退债",
+   "stock_code": "400198",
+   "why": [
+    "name-carries-退",
+    "underlying-on-neeq-400"
+   ],
+   "list_date": "2023-10-20"
+  },
+  "404003": {
+   "code": "404003",
+   "name": "鸿达退债",
+   "stock_code": "400207",
+   "why": [
+    "name-carries-退",
+    "underlying-on-neeq-400"
+   ],
+   "list_date": "2024-05-24"
+  },
+  "404001": {
+   "code": "404001",
+   "name": "蓝盾退债",
+   "stock_code": "400194",
+   "why": [
+    "name-carries-退",
+    "underlying-on-neeq-400"
+   ],
+   "list_date": "2023-09-18"
+  },
+  "123015": {
+   "code": "123015",
+   "name": "蓝盾转退",
+   "stock_code": "300297",
+   "why": [
+    "name-carries-退"
+   ],
+   "list_date": "2018-09-13"
+  }
+ },
+ "counts": {
+  "123099": {
+   "panel_rows": 1019,
+   "in_band_rows": 911,
+   "first_bar": "2021-03-08",
+   "last_bar": "2025-05-21",
+   "in_band_span": [
+    "2021-03-08",
+    "2025-05-16"
+   ]
+  },
+  "404004": {
+   "panel_rows": 440,
+   "in_band_rows": 0,
+   "first_bar": "2024-11-01",
+   "last_bar": "2026-08-21",
+   "in_band_span": null
+  },
+  "404002": {
+   "panel_rows": 752,
+   "in_band_rows": 0,
+   "first_bar": "2023-10-20",
+   "last_bar": "2026-11-27",
+   "in_band_span": null
+  },
+  "404003": {
+   "panel_rows": 345,
+   "in_band_rows": 0,
+   "first_bar": "2024-07-23",
+   "last_bar": "2025-12-22",
+   "in_band_span": null
+  },
+  "404001": {
+   "panel_rows": 200,
+   "in_band_rows": 5,
+   "first_bar": "2023-10-13",
+   "last_bar": "2024-08-19",
+   "in_band_span": [
+    "2024-04-19",
+    "2024-04-25"
+   ]
+  },
+  "123015": {
+   "panel_rows": 1181,
+   "in_band_rows": 609,
+   "first_bar": "2018-09-13",
+   "last_bar": "2023-07-28",
+   "in_band_span": [
+    "2018-09-13",
+    "2023-07-07"
+   ]
+  }
+ },
+ "slot_census": {
+  "book_slots_total": 2820,
+  "book_slots_marked": 7,
+  "book_slots_marked_bought": 7,
+  "by_code": {
+   "123015": 3,
+   "123099": 4
+  },
+  "events": [
+   {
+    "signal_bar": "2018-12-11",
+    "exec_bar": "2018-12-12",
+    "code": "123015",
+    "bought": true,
+    "hold_to_last_print_pct": -71.76527327818492,
+    "last_bar": "2023-07-28",
+    "name": "蓝盾转退"
+   },
+   {
+    "signal_bar": "2019-01-10",
+    "exec_bar": "2019-01-11",
+    "code": "123015",
+    "bought": true,
+    "hold_to_last_print_pct": -72.65962090985695,
+    "last_bar": "2023-07-28",
+    "name": "蓝盾转退"
+   },
+   {
+    "signal_bar": "2019-02-14",
+    "exec_bar": "2019-02-15",
+    "code": "123015",
+    "bought": true,
+    "hold_to_last_print_pct": -73.23593718942556,
+    "last_bar": "2023-07-28",
+    "name": "蓝盾转退"
+   },
+   {
+    "signal_bar": "2024-11-20",
+    "exec_bar": "2024-11-21",
+    "code": "123099",
+    "bought": true,
+    "hold_to_last_print_pct": -24.400956937799034,
+    "last_bar": "2025-05-21",
+    "name": "普利转退"
+   },
+   {
+    "signal_bar": "2024-12-18",
+    "exec_bar": "2024-12-19",
+    "code": "123099",
+    "bought": true,
+    "hold_to_last_print_pct": -3.0674470251898733,
+    "last_bar": "2025-05-21",
+    "name": "普利转退"
+   },
+   {
+    "signal_bar": "2025-03-21",
+    "exec_bar": "2025-03-24",
+    "code": "123099",
+    "bought": true,
+    "hold_to_last_print_pct": -15.551208457599763,
+    "last_bar": "2025-05-21",
+    "name": "普利转退"
+   },
+   {
+    "signal_bar": "2025-04-21",
+    "exec_bar": "2025-04-22",
+    "code": "123099",
+    "bought": true,
+    "hold_to_last_print_pct": -15.551208457599763,
+    "last_bar": "2025-05-21",
+    "name": "普利转退"
+   }
+  ]
+ },
+ "books": {
+  "as_published": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940404,
+   "maxdd": -0.22588481873937383,
+   "vol": 0.10069972208308621,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "min_price": 80.0,
+   "max_price": 200.0,
+   "max_premium": null,
+   "itm_price": 130.0,
+   "itm_premium": 1.0,
+   "bench": false,
+   "avg_turnover_per_rebal": 0.6317832140725179,
+   "rebalances": 141,
+   "annual_turnover": 4.596919111406922,
+   "avg_holds": 20.0,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "yearly": {
+    "2007": 0.0,
+    "2008": 0.0,
+    "2009": 0.0,
+    "2010": 0.0,
+    "2011": 0.0,
+    "2012": -0.005624044458833688,
+    "2013": 0.042253318925090655,
+    "2014": 0.4582288191515236,
+    "2015": 0.2463449385478731,
+    "2016": -0.006174688755729907,
+    "2017": -0.04506331911277173,
+    "2018": -0.009610532221684065,
+    "2019": 0.4490107284567766,
+    "2020": 0.12101798876256664,
+    "2021": 0.3482987216706266,
+    "2022": -0.030052243569579695,
+    "2023": -0.014470363774501283,
+    "2024": 0.28880600536018153,
+    "2025": 0.03867965794455408,
+    "2026": -0.19320193967264365
+   }
+  },
+  "without_marked": {
+   "cagr": 0.07606573155102847,
+   "sharpe": 0.7821668686255601,
+   "maxdd": -0.22369141711571494,
+   "vol": 0.10056736428038902,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "min_price": 80.0,
+   "max_price": 200.0,
+   "max_premium": null,
+   "itm_price": 130.0,
+   "itm_premium": 1.0,
+   "bench": false,
+   "avg_turnover_per_rebal": 0.6299060361553458,
+   "rebalances": 141,
+   "annual_turnover": 4.5832605733977605,
+   "avg_holds": 20.0,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "yearly": {
+    "2007": 0.0,
+    "2008": 0.0,
+    "2009": 0.0,
+    "2010": 0.0,
+    "2011": 0.0,
+    "2012": -0.005624044458833688,
+    "2013": 0.042253318925090655,
+    "2014": 0.4582288191515236,
+    "2015": 0.2463449385478731,
+    "2016": -0.006174688755729907,
+    "2017": -0.04506331911277173,
+    "2018": -0.008621736743433472,
+    "2019": 0.4442265682462665,
+    "2020": 0.12101798876256775,
+    "2021": 0.34829872167062637,
+    "2022": -0.030052243569580472,
+    "2023": -0.014470363774501172,
+    "2024": 0.2967132531495087,
+    "2025": 0.07007875492405491,
+    "2026": -0.19320193967264343
+   }
+  }
+ },
+ "delta_all_marked": {
+  "cagr_pp": 0.18635555176536034,
+  "sharpe": 0.018182192131519614,
+  "maxdd_pp": 0.2193401623658886,
+  "vol_pp": -0.013235780269718611
+ },
+ "leave_one_out": {
+  "123015": {
+   "cagr_pp": -0.012799987514733324,
+   "sharpe": -0.00012013522001885768,
+   "maxdd_pp": 1.1102230246251565e-14,
+   "moves_equity": true
+  },
+  "123099": {
+   "cagr_pp": 0.19917927310100225,
+   "sharpe": 0.01827332099256518,
+   "maxdd_pp": 0.2193401623658109,
+   "moves_equity": true
+  },
+  "404001": {
+   "cagr_pp": 0.0,
+   "sharpe": 0.0,
+   "maxdd_pp": 0.0,
+   "moves_equity": false
+  },
+  "404002": {
+   "cagr_pp": 0.0,
+   "sharpe": 0.0,
+   "maxdd_pp": 0.0,
+   "moves_equity": false
+  },
+  "404003": {
+   "cagr_pp": 0.0,
+   "sharpe": 0.0,
+   "maxdd_pp": 0.0,
+   "moves_equity": false
+  },
+  "404004": {
+   "cagr_pp": 0.0,
+   "sharpe": 0.0,
+   "maxdd_pp": 0.0,
+   "moves_equity": false
+  }
+ },
+ "controls": {
+  "published_cell": {
+   "want_cagr": 0.07420217603337487,
+   "got_cagr": 0.07420217603337487,
+   "want_sharpe": 0.7639846764940392,
+   "got_sharpe": 0.7639846764940404,
+   "ok": true
+  }
+ },
+ "verdict": "THE_POOL_BUYS_BONDS_THAT_ARE_LEAVING",
+ "verdict_frozen_at": "before the first run (DELTA_MEANINGFUL_PP=0.10)"
+}
