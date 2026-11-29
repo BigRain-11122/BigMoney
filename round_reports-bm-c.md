@@ -3557,3 +3557,5 @@ esults\watermark_red.json red=false·lane healthy，未写面） ｜ 做了什�
 **诚实边界**：五个 episode 是同一本书在五次重启（不是五本独立的书）；真实热车是一个 2020 年的冬天；`const_pin` 的倍率是父面**样本内**比值（反事实尺度，不是可下场规则）；本面只评分、不动生产卡（生产仍 `standing_8`）。
 
 **记忆/方法论落点（提交纪律说明）**：本轮教训「任何『更早/更聪明地学』的结论必须先超过一个零学习的同尺对照」本应入 `knowledge/METHODOLOGY_ASSETS.md` 与 CODELY，但两者都是共享面，CONTENTION 窗只许新增文件面（r1907），且 repo CODELY.md 已在 49.6KB 近 50KB 水位——**推迟到 CLEAN 窗整编**，教训已完整写进 `qa/vol-causal-seed-r2303.md` §七。`本地未达 origin commit 数=` 见收口自证。
+
+**收口自证（r2303）**：push `6389966abf` 落 origin/main；`git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree -r origin/main` 四件产物 **4/4** 在远端树 → `本地未达 origin commit 数=0`。S7 只读面（争用窗不写共享面）：`.git/hooks/pre-commit`、`pre-push` 与 `Tools/git-hooks/` 归一后逐字节一致（未重装、未用 `--no-verify`）；`Bigmoney-IterationLoop` 正在运行（下次 02:40）、`Bigmoney-LoopWatchdog` 就绪 → 均免 re-register（no-op）。`attrition_ledger_guard`、全量冒烟、S6 链**均未跑**：三者都写共享面，本轮按 r1907 让路，如实记为未验证。
