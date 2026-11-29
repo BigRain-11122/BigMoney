@@ -1,0 +1,230 @@
+{
+ "schema": "two-book-cb-beta-stability/v1",
+ "generated": "2026-11-29T13:45:27+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "window": {
+  "first": "2021-07-29",
+  "last": "2026-11-27",
+  "factor_first": "2021-07-29",
+  "factor_last": "2026-07-14",
+  "bars": 480,
+  "book_bars": 1672
+ },
+ "constants": {
+  "wallet_w_etf": 0.7,
+  "roll_window": 60,
+  "state_window": 60,
+  "state_min_bars": 120,
+  "boot_block": 20,
+  "boot_draws": 1000,
+  "z95": 1.959963985,
+  "min_bucket_n": 40,
+  "thin_se": 0.1,
+  "money_pp": 0.5,
+  "state_line": 1.0,
+  "noise_share": 0.75
+ },
+ "parent": {
+  "face": "results/two_book_cb_factor_overlap.json",
+  "sha16": "df5d17df59b2e63f",
+  "beta": 0.516789,
+  "r2": 0.532715,
+  "n": 480,
+  "window_last": "2026-11-27",
+  "rolling": {
+   "min": 0.278896,
+   "median": 0.541603,
+   "max": 0.804151
+  }
+ },
+ "pooled": {
+  "n": 480,
+  "beta": 0.516789,
+  "se": 0.022138,
+  "r2": 0.532715,
+  "rho": 0.729873,
+  "s_a": 0.111176,
+  "s_b": 0.078718,
+  "ci_lo": 0.473399,
+  "ci_hi": 0.560179,
+  "ci_half_width": 0.04339,
+  "first": "2021-07-29",
+  "last": "2026-07-14"
+ },
+ "boot": {
+  "draws": 1000,
+  "block": 20,
+  "block_ci_lo": 0.431975,
+  "block_ci_hi": 0.596406,
+  "block_half_width": 0.082216,
+  "iid_ci_lo": 0.457093,
+  "iid_ci_hi": 0.576156,
+  "iid_half_width": 0.059532,
+  "width_ratio": 1.381047,
+  "share_below_one": 1.0
+ },
+ "states": {
+  "key": "cb_book_trailing_vol_60d_lag1",
+  "n_states": 3,
+  "labelled_bars": 480,
+  "buckets": [
+   {
+    "name": "低波动",
+    "n": 271,
+    "beta": 0.511035,
+    "se": 0.032885,
+    "rest_n": 209,
+    "rest_beta": 0.521143,
+    "rest_se": 0.030515,
+    "gap_vs_rest": -0.010108,
+    "gap_vs_pooled": -0.005754,
+    "z": -0.2253,
+    "inside": true,
+    "first": "2021-07-29",
+    "last": "2026-01-12"
+   },
+   {
+    "name": "中波动",
+    "n": 158,
+    "beta": 0.537369,
+    "se": 0.03739,
+    "rest_n": 322,
+    "rest_beta": 0.503445,
+    "rest_se": 0.027717,
+    "gap_vs_rest": 0.033924,
+    "gap_vs_pooled": 0.02058,
+    "z": 0.7289,
+    "inside": true,
+    "first": "2021-09-27",
+    "last": "2026-07-14"
+   },
+   {
+    "name": "高波动",
+    "n": 51,
+    "beta": 0.485258,
+    "se": 0.052902,
+    "rest_n": 429,
+    "rest_beta": 0.523599,
+    "rest_se": 0.024444,
+    "gap_vs_rest": -0.03834,
+    "gap_vs_pooled": -0.031531,
+    "z": -0.6579,
+    "inside": true,
+    "first": "2022-03-09",
+    "last": "2024-12-16"
+   }
+  ],
+  "spread": 0.052111,
+  "max_abs_gap": 0.03834
+ },
+ "halves": {
+  "first": {
+   "n": 240,
+   "beta": 0.539764,
+   "se": 0.028753,
+   "first": "2021-07-29",
+   "last": "2022-08-23"
+  },
+  "second": {
+   "n": 240,
+   "beta": 0.473994,
+   "se": 0.035545,
+   "first": "2022-08-24",
+   "last": "2026-07-14"
+  },
+  "gap": -0.06577,
+  "z": -1.4386
+ },
+ "years": [
+  {
+   "year": 2021,
+   "n": 85,
+   "beta": 0.482136,
+   "se": 0.050362
+  },
+  {
+   "year": 2022,
+   "n": 195,
+   "beta": 0.578775,
+   "se": 0.032137
+  },
+  {
+   "year": 2023,
+   "n": 60,
+   "beta": 0.626466,
+   "se": 0.080016
+  },
+  {
+   "year": 2024,
+   "n": 80,
+   "beta": 0.344216,
+   "se": 0.033104
+  },
+  {
+   "year": 2025,
+   "n": 34,
+   "beta": 0.460819,
+   "se": 0.104514
+  },
+  {
+   "year": 2026,
+   "n": 26,
+   "beta": 1.257088,
+   "se": 0.354132
+  }
+ ],
+ "time": {
+  "n_hold_windows": 441,
+  "roll_min": 0.278896,
+  "roll_median": 0.541603,
+  "roll_max": 0.804151,
+  "sd_roll": 0.149922,
+  "min": 0.278896,
+  "max": 0.804151,
+  "mean_roll_se": 0.061031,
+  "noise_var": 0.0039419,
+  "true_sd": 0.136142,
+  "noise_share": 0.1754,
+  "parent_gate": 4.3e-07
+ },
+ "money": {
+  "w_cb_etf_mean": 0.066803,
+  "one_se_pp": 0.103524,
+  "ci_half_pp": 0.202903,
+  "days_compared": 441,
+  "mean_abs_err_pp": 2.288805,
+  "max_abs_err_pp": 8.0461,
+  "share_days_over_1pp": 0.702948
+ },
+ "today": {
+  "date": "2026-07-14",
+  "rolling_beta": 0.649831,
+  "distance_sigmas": 6.009617,
+  "holding_days": 480,
+  "w_cb_etf_on_that_day": 0.289706
+ },
+ "books": {
+  "etf": {
+   "bars": 1672,
+   "universe": 1539,
+   "hook_match_rel": 0.0
+  },
+  "cb": {
+   "panel_rows": 791526,
+   "codes": 1051,
+   "rebalances": 236
+  }
+ },
+ "judge": [
+  "THE_STATE_BETAS_CANNOT_BE_TOLD_APART_FROM_ONE_NUMBER",
+  "THE_BETA_REALLY_MOVES_OVER_TIME",
+  "THE_BETA_UNCERTAINTY_IS_WORTH_LESS_THAN_HALF_A_POINT_OF_SLEEVE",
+  "THE_FIXED_NUMBER_MIS_STATES_THE_SLEEVE_BY_MORE_THAN_A_POINT",
+  "TODAYS_READING_IS_OUTSIDE_THE_POOLED_INTERVAL"
+ ],
+ "verdict": "THE_STATE_BETAS_CANNOT_BE_TOLD_APART_FROM_ONE_NUMBER",
+ "time_verdict": "THE_BETA_REALLY_MOVES_OVER_TIME",
+ "money_verdict": "THE_BETA_UNCERTAINTY_IS_WORTH_LESS_THAN_HALF_A_POINT_OF_SLEEVE",
+ "sleeve_verdict": "THE_FIXED_NUMBER_MIS_STATES_THE_SLEEVE_BY_MORE_THAN_A_POINT",
+ "today_verdict": "TODAYS_READING_IS_OUTSIDE_THE_POOLED_INTERVAL"
+}
