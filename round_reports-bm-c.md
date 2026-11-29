@@ -3559,3 +3559,22 @@ esults\watermark_red.json red=false·lane healthy，未写面） ｜ 做了什�
 **记忆/方法论落点（提交纪律说明）**：本轮教训「任何『更早/更聪明地学』的结论必须先超过一个零学习的同尺对照」本应入 `knowledge/METHODOLOGY_ASSETS.md` 与 CODELY，但两者都是共享面，CONTENTION 窗只许新增文件面（r1907），且 repo CODELY.md 已在 49.6KB 近 50KB 水位——**推迟到 CLEAN 窗整编**，教训已完整写进 `qa/vol-causal-seed-r2303.md` §七。`本地未达 origin commit 数=` 见收口自证。
 
 **收口自证（r2303）**：push `6389966abf` 落 origin/main；`git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree -r origin/main` 四件产物 **4/4** 在远端树 → `本地未达 origin commit 数=0`。S7 只读面（争用窗不写共享面）：`.git/hooks/pre-commit`、`pre-push` 与 `Tools/git-hooks/` 归一后逐字节一致（未重装、未用 `--no-verify`）；`Bigmoney-IterationLoop` 正在运行（下次 02:40）、`Bigmoney-LoopWatchdog` 就绪 → 均免 re-register（no-op）。`attrition_ledger_guard`、全量冒烟、S6 链**均未跑**：三者都写共享面，本轮按 r1907 让路，如实记为未验证。
+
+
+## r2304 · 2026-11-30 02:4x–03:1x · bm-c · 冷启动只能打折，不能删（新增面）
+
+**S0**：`fleet/machine.json` = bm-c；`Tools/orphan_face_probe.py` py_faces=5 **orphans=0**（resident_servers=1）；`Tools/repo_write_contention.py --lookback-min 45` = **rc3 CONTENTION**（同树对端 pid 52748 interactive 存活 1667min，24 张共享面在本轮开始前由对端写过、重叠窗不可归因 0；证据 `results/_repo_write_contention.bm-c.json`）→ 按 r1907/r1927 **只落新增文件面**：未跑 S6 链、未跑全量冒烟、未改共享派生面、未写心跳。`git rev-list --left-right --count origin/main...HEAD` = 0 0（轮首已与 origin 同步，tip=7ba3cdfe55）；`fleet/inbox` 无待处理件；集团 `docs/decisions.md` 原生字节 250,586B sha256 `79e3083b…` == 自持水位 → 零新决策零动作；`fleet/orders` 119 件 vs 心跳 orders_ack 337 → **未回执 0**；`results/watermark_red.json` red=false（healthy）。
+
+**本轮产品：回答 r2303 自己钉下的诚实边界**——「能压掉热车窗的那个常数是样本内反事实，a deployable constant needs its own calibration」。新面 `etf_book_vol_causal_pin` 只问一件事：起跑当天真正拿得到的数，是**上一段书自己学到的倍率**；带上它，热车窗守不守得住 8%，代价是什么。六臂 × 五起跑日（同一本书、同一成本、同一协方差窗、同一 8% 目标、cap 1.0 不加杠杆）：`standing_8`/`warm6_rms`（现行，复现钉）、`const_insample`（事后天花板，非候选）、`pin_last`/`pin_6`/`pin_mean`（一律只用 `date < 起跑日` 的倍率行）。
+
+**读数（四个「有上一段可继承」的起跑日，pp = 热车窗波动 − 8%）**：现行 1.79pp，事后常数 0.62pp；**pin_last 1.19pp（改善 0.60pp = 事后常数所买的 51%）**、pin_mean 1.23pp、pin_6 1.38pp。判词 **THE_COLD_START_MUST_BE_RE_MEASURED_AT_EACH_LAUNCH**：没跨过冻结的 1.0pp 门槛，旧倍率只能给冷启动打个折。
+
+**为什么是「重测」而不是「可继承」的第二条证据（本轮新发现）**：继承不是不够，是**方向反了**——2021 起跑带上 m=1.6566（上一段最后值），热车窗跑到 6.03%（−2.34pp）；2022 也负；四个再起跑窗平均 7.48%，比 8% 还低。**上一段 realized/estimated 的比值不是下一段的比值**，仓位是 regime 属性，这正是「旧答案只能打五折」的实锚。
+
+**验证**：selftest **12/12 PASS**（含「起跑日自己那一行对它不可见」、无历史→1.0 不是缺失、三个摘要算术、乘数越大仓位越小、|偏离| 不用带符号均值、三判决可达且互斥、偏好序、K 腿真能拦、页面由面派生）；`--check` **rc0**（页逐字节重渲染 + 11 条腿重算，6 arms × 5 episodes）；P1/P2/P3 三臂对父面 cagr/vol/sharpe/maxdd **1e-09**；P4 首起跑日三候选与 `standing_8` 逐位相同；实弹负控（手改 JSON 一位 → rc3 STALE_PAGE_MISMATCH → 字节复原 sha 恒等 → rc0）。
+
+**自我纠错一行**：首跑后 V/C 读的是基准起跑窗，而该窗里所有候选的 m 都是 1.0（P4 已钉死）——等于拿 `standing_8` 自己的数字判候选，是尺子的缺陷不是读数。改成在四个再起跑各自的整段上量（容差 1.5pp/夏普 0.020），并新增只印不设门的 `share_of_the_ceiling_closed`；两处都写进文档字符串与页面正文，首跑判决不变（MEASURE 由 O 腿决定，与 V/C 无关）。
+
+**产物（全部新增文件面）**：`scripts/etf_book_vol_causal_pin.py`、`results/etf_book_vol_causal_pin.json`、`research/ETF-BOOK-VOL-CAUSAL-PIN.md`、`qa/vol-causal-pin-r2304.md`。
+
+**未做（CONTENTION 让路，如实）**：S6 链、全量冒烟、attrition tripwire、心跳、state 轮号翻面之外的共享面写入。下轮指针：①竞争解除后跑混合臂（起跑穿旧倍率 → 现行规则攒够 6 个走完持仓后交棒），本轮只测「整段穿旧常数」②方法论卡候选（共享面，未写）：**「可继承的数」必须在起跑日之前就存在——否则你测的是「更聪明地学」，不是「带着旧答案起跑」**。
