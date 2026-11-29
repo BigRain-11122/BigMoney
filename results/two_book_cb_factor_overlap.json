@@ -1,0 +1,113 @@
+{
+ "schema": "two-book-cb-factor-overlap/v1",
+ "generated": "2026-11-29T12:50:48+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "window": {
+  "first": "2020-01-03",
+  "last": "2026-11-27",
+  "bars": 1672
+ },
+ "constants": {
+  "wallet_w_etf": 0.7,
+  "n_hold_etf": 5,
+  "roll_window": 60,
+  "material_beta_gap": 0.15,
+  "same_bet_r2": 0.5,
+  "material_alpha": 0.02,
+  "eq_proxy": "510300"
+ },
+ "books": {
+  "etf": {
+   "bars": 1672,
+   "universe": 1539,
+   "flips_repaired": 169,
+   "hook_match_rel": 0.0
+  },
+  "cb": {
+   "panel_rows": 791526,
+   "codes": 1051,
+   "rebalances": 236
+  }
+ },
+ "cb_etfs": {
+  "codes": [
+   "511180",
+   "511380"
+  ],
+  "decision_days_holding": 24,
+  "decision_days_total": 84,
+  "holding_days": 480,
+  "holding_share": 0.287081,
+  "w_in_etf_book_mean": 0.066803,
+  "w_in_etf_book_max": 0.4,
+  "w_in_etf_book_median_on_holding_days": 0.19424,
+  "first_holding": "2021-07-29",
+  "last_holding": "2026-07-14",
+  "basket_coverage_min": 1.0,
+  "basket_coverage_mean": 1.0
+ },
+ "factor": {
+  "n": 480,
+  "first": "2021-07-29",
+  "last": "2026-07-14",
+  "s_a": 0.111176,
+  "s_b": 0.078718,
+  "rho": 0.729873,
+  "beta": 0.516789,
+  "r2": 0.532715,
+  "alpha_ann": 0.017015,
+  "mean_a_ann": 0.10779,
+  "mean_b_ann": 0.07272
+ },
+ "equity_contrast": {
+  "n": 480,
+  "rho": 0.705699,
+  "beta": 0.324372,
+  "r2": 0.498011,
+  "s_a": 0.171258
+ },
+ "duplicate": {
+  "nominal_dup_pp": 0.046762,
+  "beta_weighted_dup_pp": 0.024166,
+  "over_cut_pp": 0.022596,
+  "wallet_cb_loading_nominal": 0.3,
+  "wallet_cb_loading_beta": 0.324166,
+  "parent_wallet_exposure_mean": 0.346762,
+  "parent_gap": 0.0
+ },
+ "rule": {
+  "nominal_sleeve": 0.3,
+  "nominal_min": 0.02,
+  "corrected_min": 0.155299,
+  "days_needing_cut": 480,
+  "today_sleeve_nominal": 0.3,
+  "today_sleeve_corrected": 0.3,
+  "today_date": "2026-11-27"
+ },
+ "rolling": {
+  "n": 441,
+  "min": 0.278896,
+  "median": 0.541603,
+  "max": 0.804151,
+  "today": 0.649831,
+  "today_date": "2026-07-14",
+  "share_below_one": 1.0
+ },
+ "today": {
+  "date": "2026-11-27",
+  "w_cb_etf": 0.0,
+  "cb_etfs_held": []
+ },
+ "inputs": {
+  "parent_exposure": "f4d309010bfc05c2",
+  "parent_risk": "e884f4f997f3b833"
+ },
+ "judge": [
+  "THE_CB_ETFS_ARE_THE_SAME_BET_AT_A_FRACTION_OF_THE_SIZE",
+  "THE_BETA_ONE_RULE_OVER_CUTS",
+  "TODAY_THERE_IS_NO_CB_OVERLAP"
+ ],
+ "verdict": "THE_CB_ETFS_ARE_THE_SAME_BET_AT_A_FRACTION_OF_THE_SIZE",
+ "rule_verdict": "THE_BETA_ONE_RULE_OVER_CUTS",
+ "today_verdict": "TODAY_THERE_IS_NO_CB_OVERLAP"
+}
