@@ -1011,3 +1011,20 @@ Open (honest):
 | **r1940 `etf_sign_prior`（本轮）**：把「符号是抄答案还是抄教科书」变成机器判词。六个生产符号逐字=各因子 docstring 里的教科书方向（先验臂=生产臂）；64 臂实测先验臂 IS +2.12%(8/64)/OOS +12.27%(9/64)、两半均前 25%，IS-best 臂 OOS **−8.49%(50/64)**、中位臂 +0.17% → `peeking_loses_to_the_textbook`。selftest 13/13、run/check 双 rc0、S6 新腿 0.1s | 已发布（commit 34be83dc22 / 补记 811a36d3da / 卡 187b3dad01） |
 
 **完成状态**：本线 `signs_in_sample` 指控的杀伤力已定价（对该书为零）；`etf_sign_prior` 已在 S6 链上与冒烟套件各有腿，但**全量套件本轮未跑**、1940 整链由 IterationLoop 自己的执行体推进（本会话只做新增文件面）。
+
+## 5x 幂等快照 · r2310（2026-11-30 05:0x · bm-c）
+
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no`/`r231x` 键；本块只做「产物清单与完成状态」核对与指针，不复述轮报告正文。
+> 覆盖 r2306→r2310（上一条 5x 快照停在 r1940；r1941→r2305 的正文只在轮报告行与 state 键里，本块不补写=如实记缺口）。
+
+| 产物 | 状态 |
+|---|---|
+| r2306 商品的实测成本（0.2488 pp/yr）登上判决书成本行——页面不再在 r2305 已定价的卡上说「无影响无资金」 | 已发布 |
+| r2307 竞争判据从「进程还在不在」换成「它在不在动」（CPU 实采样／指进本仓的子进程／轮首 180s 内写面），新判词 `PEER_IDLE_ALIVE`(rc0)，selftest 6→14 | 已发布 |
+| r2308 商品卡不再借指数期货的道；11-30 的 CEO 页进 git | 已发布 |
+| r2309 一个量五个名字的根治：`Tools/mem_cpu_face.py`（selftest 8/8）+ `heartbeat_write.py` (1c) 段；全队分歧 7→5、bm-c 三面转 AGREE；写入器 selftest 16/16 | 已发布（commit cd72dcb31b） |
+| r2310 红块 5→3：C1 重 derive 1.6s（unexplained 0）；C5 的 BREACH 是 reader 早账本 127 秒印刷（合法 stale-takeover 重发后 PASS，34,238.82 元关到分）；G6 交接探针只读跨机面并追问**对端清单自身的时间戳**（对端沉默 125.4h／落后 482 提交／unexplained 0），selftest 21/21 与 24/24 | 已发布（commit 2210ef0060） |
+
+**完成状态**：块面 23 绿/3 红，剩余三红全部 `HUMAN_GAP`（W1 无待跑预注册问题／G6 对端沉默／P1 无 CPU 活可排），本机无可清项=机器算出来的结论而非自述。
+**未完成（如实）**：全量冒烟分离跑至 325 腿 0 FAIL 后仍在后台（`results/_smoke_r2310.out.txt`），本轮不宣称全绿；S6 链（388 腿）未跑；
+对端 12 张单写面只接管了 `strategy_scorecard` 一张；两个计划任务仍是 InteractiveToken（S4U 需提权，carried）。
