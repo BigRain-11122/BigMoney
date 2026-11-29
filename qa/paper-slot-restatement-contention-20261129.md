@@ -64,10 +64,22 @@ Negative controls in the selftest: a doubled holding whose average cost moved mu
 
 ## Not done, and why
 
-- **`python -m smoke_test` did not finish.** It produced no output within 5 minutes and was
-  cancelled; no `results/_smoke_r2243_aux.out.txt` was written. Reported as unrun, not as
-  green. Re-running the suite also re-derives shared faces, which this round is barred from
-  doing while the peer is live (r1907).
+- **`python -m smoke_test` did not finish.** The suite has no fast/partial mode (17,805 lines;
+  its own notes put two single legs at 161.9s and 125.8s), so it cannot complete inside this
+  turn's 5-minute command budget. It was killed mid-run at 294.8s having published
+  **232 legs, 232 PASS, 0 FAIL, 0 UNVERIFIED** (`results\_smoke_r2243_aux.out.txt`, 29,187 B,
+  last leg `product: etf_book_permission_persistence (how long a trim survives)`). That is a
+  *partial* run, not a verdict for the suite, and it is reported as such. Re-running it also
+  re-derives shared faces, which this round is barred from doing while the peer is live
+  (r1907).
+- **Stale progress face found and corrected.** Killing the run left `logs/smoke_progress.json`
+  claiming `state="running"` on a dead pid (64408 — CIM and `Get-Process` both empty). Any
+  reader would have believed a suite was in flight. Rewritten to `state="aborted"` keeping the
+  run's own measured numbers and adding why; the file is untracked and gitignored
+  (`.gitignore:19 logs/*`), a local runtime artifact.
+- **My change cannot be what stops the suite:** `smoke_test.py` contains zero references to
+  `paper_slot_restatement` (`rg -c` → no match), and the new face's own gates re-ran green
+  after the commit (`CHECK OK`, rc0).
 - **`C5_paper_recon` is not cleared by this round.** Its documented clear sequence is
   `strategy_scorecard.py` then `paper_equity_recheck.py`; `strategy_scorecard.py` carries the
   bm-a single-writer guard, so this box cannot re-derive it. The red stands until bm-a
