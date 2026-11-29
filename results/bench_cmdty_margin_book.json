@@ -1,0 +1,140 @@
+{
+ "cell": "cmdty_margin_book",
+ "kind": "bench_cmdty_margin_book",
+ "evidence_cutoff": "2026-11-27",
+ "book_cny": 1000000.0,
+ "target_vol": 0.08,
+ "rate_ladder": [
+  0.1,
+  0.12,
+  0.15
+ ],
+ "headline_rate": 0.12,
+ "maintenance_fraction": 0.8,
+ "source_face": "results/bench_cmdty_open_capital.json",
+ "source_generated": "2026-11-28T22:25:45+08:00",
+ "form_one_lot_each": {
+  "gross_notional_cny": 1518460.0,
+  "gross_multiple_of_book": 1.5185,
+  "daily_sigma_independent_cny": 26284.0,
+  "daily_sigma_perfect_correlation_cny": 36277.0,
+  "one_limit_move_all_legs_cny": 75616.0,
+  "legs": {
+   "AU": {
+    "unit": "元/克 x 1000 克",
+    "notional_cny": 901750.0,
+    "annual_vol": 0.2382,
+    "daily_sigma_cny": 13533.0,
+    "limit_move_pct": 5.0,
+    "one_limit_move_cny": 45088.0,
+    "margin_cny_by_rate": {
+     "0.10": 90175.0,
+     "0.12": 108210.0,
+     "0.15": 135262.0
+    }
+   },
+   "RB": {
+    "unit": "元/吨 x 10 吨",
+    "notional_cny": 30760.0,
+    "annual_vol": 0.1099,
+    "daily_sigma_cny": 213.0,
+    "limit_move_pct": 4.0,
+    "one_limit_move_cny": 1230.0,
+    "margin_cny_by_rate": {
+     "0.10": 3076.0,
+     "0.12": 3691.0,
+     "0.15": 4614.0
+    }
+   },
+   "SC": {
+    "unit": "元/桶 x 1000 桶",
+    "notional_cny": 585950.0,
+    "annual_vol": 0.6104,
+    "daily_sigma_cny": 22531.0,
+    "limit_move_pct": 5.0,
+    "one_limit_move_cny": 29298.0,
+    "margin_cny_by_rate": {
+     "0.10": 58595.0,
+     "0.12": 70314.0,
+     "0.15": 87892.0
+    }
+   }
+  },
+  "margin_rungs": [
+   {
+    "rate": 0.1,
+    "total_margin_cny": 151846.0,
+    "occupancy_of_book": 0.1518,
+    "maintenance_margin_cny": 121477.0,
+    "cushion_cny": 848154.0,
+    "cushion_after_one_limit_move_cny": 772538.0,
+    "sigma_days_to_call_indep": 32.3,
+    "sigma_days_to_call_worst": 23.4
+   },
+   {
+    "rate": 0.12,
+    "total_margin_cny": 182215.0,
+    "occupancy_of_book": 0.1822,
+    "maintenance_margin_cny": 145772.0,
+    "cushion_cny": 817785.0,
+    "cushion_after_one_limit_move_cny": 742169.0,
+    "sigma_days_to_call_indep": 31.1,
+    "sigma_days_to_call_worst": 22.5
+   },
+   {
+    "rate": 0.15,
+    "total_margin_cny": 227769.0,
+    "occupancy_of_book": 0.2278,
+    "maintenance_margin_cny": 182215.0,
+    "cushion_cny": 772231.0,
+    "cushion_after_one_limit_move_cny": 696615.0,
+    "sigma_days_to_call_indep": 29.4,
+    "sigma_days_to_call_worst": 21.3
+   }
+  ]
+ },
+ "form_scaled_to_target": {
+  "scale_multiple_of_book": 7.7437,
+  "scaled_notional_cny": 11758514.0,
+  "margin_rungs": [
+   {
+    "rate": 0.1,
+    "total_margin_cny": 1175851.0,
+    "occupancy_of_book": 1.1759,
+    "cushion_cny": -175851.0,
+    "margin_call_at_once": true
+   },
+   {
+    "rate": 0.12,
+    "total_margin_cny": 1411022.0,
+    "occupancy_of_book": 1.411,
+    "cushion_cny": -411022.0,
+    "margin_call_at_once": true
+   },
+   {
+    "rate": 0.15,
+    "total_margin_cny": 1763777.0,
+    "occupancy_of_book": 1.7638,
+    "cushion_cny": -763777.0,
+    "margin_call_at_once": true
+   }
+  ]
+ },
+ "checks": {
+  "C1_source_has_live_legs": true,
+  "C2_book_positive": true,
+  "C3_notional_reconciles_with_source": true,
+  "C4_margin_occupancy_monotone_in_rate": true,
+  "C5_cushion_positive_at_min_form": true
+ },
+ "verdict": "MARGIN_CHEAP_AT_ONE_LOT_LETHAL_AT_TARGET_SIZE",
+ "sentence": "各 1 手的最小形态只要 182,215 元保证金（本金的 18.2%），要 31.1 个日 sigma 才被打穿——所以「7.74 倍本书」是波动线不是现金线；但把这本书放大到 8% 目标的忠实规模，保证金就占本金 141.1%，缓冲 -411,022 元，保证金在目标规模下才咬人。",
+ "limits": [
+  "margin ratios are a policy dial (holidays / one-sided markets / position limits move them); three rungs printed, no single truth asserted",
+  "maintenance margin taken at 0.8x initial by exchange convention, not from a per-product exchange file (none in repo)",
+  "daily sigma assumes i.i.d. returns; the independence row flatters, the perfect-correlation row is the worst case, both printed",
+  "limit-move cash is a sizing device, not a forecast; tonight's bands may differ from the 4-5% written in LIMIT_MOVE",
+  "mark-to-market intraday calls are not modelled: only end-of-day cushion",
+  "the scaled form reuses road-A's multiple arithmetically; it is the same book the volatility ruler asks for, not a recommendation to fund it"
+ ]
+}
