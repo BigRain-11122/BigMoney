@@ -3808,3 +3808,28 @@ esearch/*-BOARD.md 等自动面改动属调度器/审计自写面，随同一次
 **S7 自愈实况**：Bigmoney-IterationLoop 幂等重注册 phase ok（pin=0 no-op）；Bigmoney-LoopWatchdog 已重建但 **S4U 转换被拒（拒绝访问）→ 任务停在默认 principal（InteractiveToken 回归面）**，S4U 需管理员提权、非无人值守可解，如实留痕待有提权窗重跑 Tools\register_watchdog_task.ps1；pre-commit / pre-push 两爪均已 LF-归一重装。commit b698c93c93 已推，fetch 后 HEAD...origin/main=0/0，git ls-tree origin/main Tools/card_text_hygiene.py 在位。
 
 **收窗勘误（r2217 同族自捕）**：本轮我先后两次 Start-Process python -u -m smoke_test，两条都活着（pid 68252 @05:47:43、68872 @05:49:09），我中途用 Get-Process -Id 68872 得空就写成「进程已消失」——错的正是判例里那一条（Get-Process 按 Id 返回空 ≠ 进程死，存活判定一律 CIM）。实况是两条并发跑同一套腿、互相抢同一批阻塞型子进程，进度面停在 323 腿、两边 CPU 均近乎 0 达 12 分钟。处置：两条按去重原则一起收掉，logs/smoke_progress.json 诚实重置为 borted_duplicate_launch（不留「state=running」的幽灵面），裁决仍以 logs/smoke_legs.json 的 821/821 @05:39:55（晚于 05:16:56 代码改动）为准；另在真实语料上跑 card_text_hygiene.py scan 553 文件 0 控制字符 rc0，作为该工具的端到端实证。
+
+## r2312-c2 (2026-11-30 06:30-06:55 bm-c) — watermark: GREEN (results/watermark_red.json red=false lane=healthy, 沿用 00:15 采样未重扫) · 孤儿面=0 · 本地未达 origin commit 数=0
+
+**当前活**：同树另一宿主（pid 52748 interactive）正在跑 r2312（06:08-06:33 分批跑 S6 腿 + 两轮冒烟，`smoke_test.py` 到 06:14 仍是它改脏的），本轮按 r1907/r1927 只落**新增文件面**，不改共享面、不重跑 S6 链、不动它手上的测试文件。
+**最近实物**：`scripts/smoke_negcontrol_vacuity.py`（selftest 13/13 rc0，`run`/`check` 双 rc0）＋ `results/smoke_negcontrol_vacuity.json`（verdict=`VACUOUS_AND_FIX_SPEAKS`）＋ `qa/smoke-negcontrol-vacuity-r2312c2.md` @2026-11-30T06:5x。
+**下个里程碑**：拥有 `smoke_test.py` 的那一轮把产物面里的补丁一步落下，两条答案簿负控转绿且从此不怕答案簿换判词（≤48h，若对端不接则由下一无竞争窗接手）。
+
+**轮首事实**：contention `rc=3 CONTENTION`（对端 pid 52748 alive 1893min、本轮开始前 131 张共享面是它写的、重叠窗 0 张——证据 `results/_repo_write_contention.bm-c.json`）；孤儿面=0（py_faces 5, resident 1）；水位 `red=false lane=healthy`；`fleet/orders` 119 件 / ack 337 → **未回执 0**；集团 `docs/decisions.md` origin blob 250,586B sha `79e3083b…` == 水位 → 零新决策；`fetch` 后 HEAD vs origin/main = 0/0。
+
+**本轮唯一的真发现（有测量）**：06:33 那次冒烟 822 腿 / 6 红，其中两条是答案簿负控——
+`negative control: []`。它们不是"谓词坏了"（正向腿同次是绿的），而是**两条负控都跑不到自己问的那一步**：
+①整对代次错开：页面 JSON 引的是 `2026-11-30T03:27:24`，答案簿已是 `06:22:29`，谓词按设计在代次不等时直接返回，
+活树里这是常态（答案簿在链尾重建）→ 负控变成与行为无关的常绿；
+②控制项只覆盖 `to_order` 而 `rows` 沿用活面的当前判词，某张卡一旦没有 `CANDIDATE` 行，`if not live: continue` 同样静默。
+把 `rows` 换空表实测更坏：`census_commodity` 漏出来的是 `section does not print today's orderable count (1)`——一句与这张卡无关的话，
+而套件第一条负控的断言是 `len(...) >= 1`，**这句话就能让它判绿**（假绿，比静默更坏）。
+
+**落地**：新探针把三件事做成测量（跑原样的两条控制／从两面文件点出沉默成因／跑修正后的控制并打印一步补丁），
+修正控制的断言从"至少一条"收紧到"点名的句子＋点名的对象"。产物面带 `silent_without_candidate_rows` 与
+`expected_sentence_survives_without_candidate_rows` 两列，把"雷"按每周判词变化持续测下去，而不是断言它今天会爆。
+
+**没做（如实记）**：①没改 `smoke_test.py`（属对端，06:14 仍脏）；②另两条红（idle cash / carry 0 的 r1781 自印戳）是页面落后一趟，
+正解是重画 CEO 页＝共享面，本轮按律不碰；③第六条 `chain contract-word audit` STALE 属链表变更，同上；
+④新面**未接链**（禁改 `Tools/s6_chain_bmc.py`），下一可改链的窗口应加一腿 `smoke_negcontrol_vacuity.py check`；
+⑤全量冒烟未由本轮重跑（对端 06:33 的结果即证据源，未采信任何自述）。
