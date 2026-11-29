@@ -3323,3 +3323,6 @@ esults/ceo_page_two_vintages.json + qa/ceo-page-two-vintages-r2277.md（2026-11-
 **r2279 过程可见面（三行）**：当前活＝本轮已收口（转债筛子全史印刷坏率面已发布；peer pid=52748 持有共享面，S6/心跳/state 轮号仍由它持有）；最近实物＝`research/CB-PRINT-DRAG-HISTORY.md` + `scripts/cb_print_drag_history.py` + `results/cb_print_drag_history.json` + `qa/cb-print-drag-history-r2279.md`（2026-11-29 17:4x）；下个里程碑＝把「印刷可用」做成选券前闸并接 S6 链腿（共享面，需让路窗；窗 ≤48h）。
 
 记账 4 处（脚本 1／JSON 1／研究页 1／QA 卡 1；轮报告 1 行、纯记账类仅此 1 行）。
+
+
+**r2279 tail（送达自证）**: commit `e685f5e739` 已推 origin/main（`d846ae3e0c..e685f5e739`，push rc0，**未用 --no-verify**）；`git rev-list --left-right --count origin/main...HEAD` = **0	0**（本地未达 origin commit 数=**0**）；定向 add 五件（脚本/JSON/研究页/QA 卡/轮报告行），`git diff --cached --numstat` = 4,335 行全部为 +、**零删行**；peer 未提交的 100+ 项共享面改动全程未暂存、未触碰。
