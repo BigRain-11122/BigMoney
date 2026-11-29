@@ -3857,3 +3857,36 @@ esearch/*-BOARD.md 等自动面改动属调度器/审计自写面，随同一次
 
 **S7 收口实况**：`register_loop_task` phase ok（pin=0 no-op，下次 07:10）；`Bigmoney-LoopWatchdog` 已重建、S4U 拒（carried）；pre-commit / pre-push 两爪 LF 归一后 **MATCH**；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；`pool_dualrun_reconcile` ZERO-DRIFT streak 51（cutoff 2026-11-26）；`compute_audit` rc0 flags=pool_starvation,supply_floor（既有 standing：calendar cause、4 候选全被拒，非本轮引入）；孤儿面=0。
 **送达核验**：commit `b0b7cc8c4c` 已推，`fetch` 后 HEAD vs origin/main = **0/0**，`ls-tree origin/main` 三件在位；心跳由规范写手 `Tools/heartbeat_write.py apply` 写（merge-only，ack 337 未缩，62 条 heartbeat-only 保留）。本地未达 origin commit 数=**0**。
+
+## r2314 (2026-11-30 07:20-07:50 bm-c) — watermark: GREEN (results/watermark_red.json red=false lane=healthy) · 孤儿面=0 · 本地未达 origin commit 数=0
+
+**当前活**：把「已实测的成本」接到读者那一页——决策书 `research/BENCH-VERDICT-BOOK.md` 里基差择时那两行成本，
+从「无冲击曲线、无保证金资金成本」换成 11-29 就已测出的两腿数字。
+**最近实物**：`research/BENCH-VERDICT-BOOK.md` 成本行 @2026-11-30T07:37（IC 资金 -0.0897/冲击 -0.1447 → 毛 11.02 净 10.76；IM -0.0776/-0.1058 → 毛 10.19 净 9.99；面判 GO_SURVIVES_THE_TWO_COSTS）＋ `qa/verdict-book-two-legs-r2314.md`。
+**下个里程碑**：第 22 张真卡（须配可跑脚本；本轮已证「无脚本的卡会被 tick 取走然后 failed」）——≤48h。
+
+**轮首事实**：contention rc0 `PEER_IDLE_ALIVE`（对端 pid 52748 存活 27.6h、0 repo 子进程、重叠窗内 0 写）；孤儿面=0（py_faces 5, resident 1）；`fleet/orders` 未回执 **0**；集团 `docs/decisions.md` origin blob sha `79e3083b…` == 水位 → 零新决策；`fetch` 后 HEAD vs origin/main = 0/0；轮首脏树 9 件（对端 11-28 的面改动，未提交）。
+
+**本轮的真发现（两条，都是「证据在盘、读者那页不知道」）**：
+① `results/idx_fut_basis_funding_gap.json` 在 2026-11-29 就实测了保证金资金成本与冲击、并直接回答了首档门槛，
+而 06:22 生成的决策书仍写「无冲击曲线、无保证金资金成本」——商品卡早在 r2306 接过这机制，基差两卡没接。
+根因是结构性的：`bench_face_verdict_cost` 按设计把活票词（GO/SIGNIFICANT）过滤出 `faces`，
+于是 `basis_timing_*` 从来不在 faces 里、成本注记永远取不到它。
+② 第 21 张卡 `basis_timing_funding_impact`（r2238 起草）**在 11-29 就已被上面那张面答掉**，
+07:34 的 tick 把它取走跑成 failed（卡里只挂 `bench_generic.py`、没有实现）。
+这正是 r2233 那三张卡的同一根：**补卡前没有扫盘上已有答案**。
+
+**落地**（全部实跑，证据 `qa/verdict-book-two-legs-r2314.md`）：
+- `bench_face_verdict_cost.py` 新增 `basis_cost_index`（两腿各自点名，不取平均）＋ 面里新发 `card_cost_notes`（按卡 id，不进 faces）；
+- `bench_verdict_book.py` 成本行优先印面给的 `sentence`，`face_cost_index` 读 `card_cost_notes`；
+- `work_bank_apply.py` 竞争守卫改按探针自己的 rc0 两态（`CLEAN`/`PEER_IDLE_ALIVE`）判干净——此前本机常驻 idle 宿主=永远「不干净」，第 21 张卡从 r2238 起合不进去；
+- 银行项标 `answered`（带 `answered_by`/`answered_quote`/`answered_at` 与一段说明），队列里那个 failed 格标 `done` + `ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP`（明写「本格从未跑过」）；
+- `work_bank_supply_truth.py` 新增证据校验：命名了不存在的面、或引词已不在面上 → 回落 UNTAKEN（不把故事读成答案）。
+
+**自检**：`bench_face_verdict_cost` **28/28**、`bench_verdict_book` **43/43**、`work_bank_apply` **30/30**、`work_bank_supply_truth` **15/15**；
+S6 `--only=bench_face_verdict_cost,bench_verdict_book` **2/2 rc0**（两面逐字节可再生，modulo generated）；`work_bank_apply check` **CHECK OK**。
+
+**没做（如实记）**：①全量冒烟 07:37 起（改动之后），轮末 **233 腿 / 0 FAIL** 仍在跑，未等到 summary；②S6 全链未跑（只跑两条相关腿）；③供给判词仍为**无题可取**（bank 21 / untaken 0）——第 22 张卡本轮没写，因为写卡必须配可跑脚本，否则就是 07:34 那种假供给；④`Bigmoney-LoopWatchdog` 的 S4U 仍被拒（`拒绝访问`），r2311 起 carried。
+
+**S7 收口实况**：`register_loop_task` phase ok（pin=0 no-op、下次 07:40）；`Bigmoney-LoopWatchdog` 重建、S4U 拒（carried）；pre-commit / pre-push 两爪 LF 归一后重装 **MATCH**；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；孤儿面=0。
+**本地未达 origin commit 数=0**。

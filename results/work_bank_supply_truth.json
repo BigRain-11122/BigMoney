@@ -1,19 +1,19 @@
 {
  "schema": "work-bank-supply-truth/v1",
- "evidence_cutoff": "2026-11-28",
- "generated": "2026-11-28T17:01:22+08:00",
- "bank_items": 20,
- "queue_cells": 31,
+ "evidence_cutoff": "2026-11-30",
+ "generated": "2026-11-30T07:41:05+08:00",
+ "bank_items": 21,
+ "queue_cells": 32,
  "counts": {
-  "ANSWERED": 18,
+  "ANSWERED": 19,
   "BLOCKED": 2
  },
  "supply": {
   "has_work_to_take": false,
   "untaken": 0,
   "in_flight": 0,
-  "answered": 18,
-  "read_as_in_flight_if_naive": 18
+  "answered": 19,
+  "read_as_in_flight_if_naive": 19
  },
  "rows": [
   {
@@ -215,6 +215,16 @@
    "finished": null,
    "result": null,
    "question": "分钟级日内反转（A股/ETF）是否有收成？"
+  },
+  {
+   "id": "basis_timing_funding_impact",
+   "bank_status": "answered",
+   "cell_status": "done",
+   "state": "ANSWERED",
+   "verdict": "ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP",
+   "finished": "2026-11-30T07:37:15+08:00",
+   "result": "results/idx_fut_basis_funding_gap.json",
+   "question": "基差择时 GO（IC 加权 10.09pp vs 常开 2.73pp，1.5 bp/边，见 results/bench_basis_timing_size.json）在计入保证金资金成本（GC001 年化，data/repo_daily 在盘）与冲击成本（按各品种成交额比例）之后，净收成还守得住首档门槛吗？"
   }
  ],
  "off_bank": [
@@ -269,7 +279,7 @@
    "id": "revalidate",
    "cell_status": "done",
    "verdict": "ALL_HOLD",
-   "finished": "2026-11-28T00:22:36+08:00",
+   "finished": "2026-11-30T02:22:55+08:00",
    "result": "results/bench_revalidate.json"
   },
   {

@@ -442,6 +442,15 @@ def face_cost_index(path=None):
                 "measured_costs": r.get("measured_costs"),
                 "rel": "results/bench_face_verdict_cost.json",
             }
+    # r2314: a live ticket word (GO/SIGNIFICANT) is filtered out of `faces`, so its
+    # measured-charge note would never be seen here.  The same face publishes those
+    # notes keyed by card id; read them without touching any face row.
+    for cell, note in (d.get("card_cost_notes") or {}).items():
+        if not isinstance(note, dict):
+            continue
+        row = out.setdefault(cell, {"rel": "results/bench_face_verdict_cost.json"})
+        if row.get("measured_costs") is None:
+            row["measured_costs"] = note
     return out
 
 
@@ -478,7 +487,12 @@ def to_order_blockers(card_id, row_verdict, payload, loader=None, face_rel=None,
             break
     if cost is not None:
         mc = ((cost_index or {}).get(card_id) or {}).get("measured_costs") or {}
-        if isinstance(mc.get("total_ann_pp"), (int, float)):
+        if isinstance(mc.get("sentence"), str) and mc["sentence"]:
+            # a face that prices more than one book supplies its own sentence --
+            # folding IC and IM into the one-book template would invent a third book
+            text = f"按 {cost:g} bp/边计；{mc['sentence']}"
+            src = (face_rel or "") + "；成本取自 " + str(mc.get("rel"))
+        elif isinstance(mc.get("total_ann_pp"), (int, float)):
             text = (f"按 {cost:g} bp/边计；另两项已实测：价差 {mc['spread_ann_pp']:g} + 冲击 "
                     f"{mc['impact_ann_pp']:g} + 资金 {mc['funding_ann_pp']:g} = "
                     f"{mc['total_ann_pp']:g} pp/年（{mc.get('variant')} 臂）；"

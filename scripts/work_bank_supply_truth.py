@@ -45,6 +45,8 @@ STRANDED = "STRANDED"
 
 IN_FLIGHT_CELL_STATES = ("pending", "running", "failed")
 OPEN_BANK_STATES = ("open",)
+# a card whose answer was published on another face before it was ever queued
+ANSWERED_STATE = "answered"
 
 
 def _load(path):
@@ -52,7 +54,25 @@ def _load(path):
         return json.load(f)
 
 
-def classify(item, cell):
+def _evidence_holds(rel, quote, root=None):
+    """A card claiming "a face already answered me" is worth exactly as much as the
+    token that closes it: the file must be on disk and must carry that token.
+    Anything less reads as still untaken -- a story is not an answer."""
+    if not rel or not quote:
+        return False
+    base = root or ROOT
+    p = os.path.join(base, rel)
+    if not os.path.exists(p):
+        return False
+    try:
+        with io.open(p, encoding="utf-8") as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        return False
+    return quote in json.dumps(d, ensure_ascii=False)
+
+
+def classify(item, cell, root=None):
     """One card -> one state. The order matters: a done cell always wins,
     because that is the whole point -- a card cannot be 'in flight' once its
     cell has a verdict."""
@@ -64,6 +84,13 @@ def classify(item, cell):
             return IN_FLIGHT, None
         return IN_FLIGHT, None  # unknown cell state: treat as still moving
     status = (item.get("status") or "").lower()
+    # a card that names the face which already answered it is answered -- but only
+    # if that face is on disk and still says so (r2314: the funding/impact card was
+    # merged into the bank after its own answer had been published)
+    if status == ANSWERED_STATE:
+        if _evidence_holds(item.get("answered_by"), item.get("answered_quote"), root):
+            return ANSWERED, item.get("answered_quote")
+        return UNTAKEN, None          # the evidence lapsed: it is a candidate again
     if status in OPEN_BANK_STATES:
         return UNTAKEN, None
     if status == "blocked":
@@ -74,13 +101,13 @@ def classify(item, cell):
     return STRANDED, None
 
 
-def build(bank, queue):
+def build(bank, queue, root=None):
     cells = {c.get("id"): c for c in (queue.get("cells") or [])}
     rows = []
     for item in bank.get("items") or []:
         cid = item.get("id")
         cell = cells.get(cid)
-        state, verdict = classify(item, cell)
+        state, verdict = classify(item, cell, root=root)
         rows.append({
             "id": cid,
             "bank_status": item.get("status"),
@@ -228,6 +255,31 @@ def selftest():
                    rep2["supply"]["has_work_to_take"] is False))
     checks.append(("the red is not caused by the answered card",
                    rep2["counts"].get(ANSWERED) == 1))
+
+    # r2314: a card can name the face that already answered it -- but the token has
+    # to be on disk.  A story is not an answer, and neither is a token that lapsed.
+    import tempfile
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "results"), exist_ok=True)
+    with io.open(os.path.join(d, "results", "fake_face.json"), "w", encoding="utf-8") as f:
+        json.dump({"verdict": "GO_SURVIVES_THE_TWO_COSTS"}, f)
+    pre = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                      "answered_by": "results/fake_face.json",
+                      "answered_quote": "GO_SURVIVES_THE_TWO_COSTS"}]}
+    rp = build(pre, {"cells": []}, root=d)
+    checks.append(("a card answered by a face on disk reads answered",
+                   rp["rows"][0]["state"] == ANSWERED))
+    lapsed = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                         "answered_by": "results/fake_face.json",
+                         "answered_quote": "NOT_THIS_TOKEN"}]}
+    rl = build(lapsed, {"cells": []}, root=d)
+    checks.append(("a lapsed evidence token drops the card back to untaken",
+                   rl["rows"][0]["state"] == UNTAKEN))
+    missing = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                          "answered_by": "results/no_such_face.json",
+                          "answered_quote": "GO_SURVIVES_THE_TWO_COSTS"}]}
+    checks.append(("a card naming a face that is not on disk is untaken",
+                   build(missing, {"cells": []}, root=d)["rows"][0]["state"] == UNTAKEN))
 
     bad = [n for n, ok in checks if not ok]
     for n, ok in checks:

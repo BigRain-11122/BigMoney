@@ -63,6 +63,13 @@ CMDTY_COST = os.path.join(ROOT, "results", "bench_cmdty_impact_funding.json")
 # the card that face re-prices (its 250d arm reproduces this cell's published arm)
 CMDTY_COST_CELL = "robust_tsmom_commodity"
 
+# r2314: the same two charges were measured for the basis-timing GO on 2026-11-29
+# (idx_fut_basis_funding_gap).  That face prices two books (IC/IM), so the note
+# prints both legs instead of blending them into one total.
+BASIS_COST = os.path.join(ROOT, "results", "idx_fut_basis_funding_gap.json")
+BASIS_COST_CELLS = ("basis_timing_perm", "basis_timing_size")
+BASIS_COST_PRODUCTS = ("IC", "IM")
+
 # words this book treats as "already a ticket word"
 ALIVE_WORDS = ("GO", "SIGNIFICANT")
 # words that describe a population rather than a ticket
@@ -215,6 +222,75 @@ def cmdty_cost_index(path=None):
         "net_excess_mid_pp": excess.get("m0.12_k0.3"),
         "face_verdict": d.get("verdict"),
     }}
+
+
+def basis_cost_index(path=None):
+    """cell -> the two charges the basis-timing GO used to declare missing.
+
+    Read-only over the published face; nothing is re-derived.  Two products, two
+    legs: the sentence names each leg's own numbers rather than averaging two
+    books that are not the same book (r2217 family).  Missing leg data -> {}
+    and the caller keeps printing what it does not know.
+    """
+    p = path or BASIS_COST
+    if not os.path.exists(p):
+        return {}
+    try:
+        d = _load(p)
+    except (OSError, ValueError):
+        return {}
+    prods = d.get("products") or {}
+    cfg = d.get("config") or {}
+    kmid = float(cfg.get("k_mid", 0.3))
+    # readings are keyed k01/k03/k05 = 0.1/0.3/0.5
+    key = "k%02d" % int(round(kmid * 10))
+    legs = {}
+    for acct in BASIS_COST_PRODUCTS:
+        leg = prods.get(acct) or {}
+        rd = (leg.get("readings") or {}).get(key) or {}
+        fund = leg.get("funding_pp")
+        imp = rd.get("impact_pp")
+        if fund is None or imp is None or leg.get("gross_carry_ann_pct") is None:
+            return {}
+        legs[acct] = {
+            "funding_pp": fund,
+            "impact_pp": imp,
+            "turnover_per_year": leg.get("turnover_per_year"),
+            "gross_ann_pct": leg.get("gross_carry_ann_pct"),
+            "net_ann_pct": rd.get("net_ann_pct"),
+            "cost_share_of_gross_pct": leg.get("cost_share_of_gross_pct"),
+            "leg_verdict": leg.get("verdict"),
+        }
+    names = "/".join(BASIS_COST_PRODUCTS)
+    fund_s = "/".join("%g" % (-legs[a]["funding_pp"]) for a in BASIS_COST_PRODUCTS)
+    imp_s = "/".join("%g" % (-legs[a]["impact_pp"]) for a in BASIS_COST_PRODUCTS)
+    turn_s = "/".join("%g" % legs[a]["turnover_per_year"] for a in BASIS_COST_PRODUCTS)
+    gross_s = "/".join("%g" % legs[a]["gross_ann_pct"] for a in BASIS_COST_PRODUCTS)
+    net_s = "/".join("%g" % legs[a]["net_ann_pct"] for a in BASIS_COST_PRODUCTS)
+    share_s = "/".join("%g" % legs[a]["cost_share_of_gross_pct"] for a in BASIS_COST_PRODUCTS)
+    sentence = (
+        "另两项已实测（%s 两腿）：资金 %s pp（GC001 年化·%g%% 保证金率）"
+        "+ 冲击 %s pp（按本策略自测年换手 %s 次）→ 毛 %s → 净 %s；"
+        "两项合计吃掉毛收成 %s%%，面判 %s——成本不是缺口，卡住的是资本"
+        % (names, fund_s, float(cfg.get("margin_rate", 0.12)) * 100.0,
+           imp_s, turn_s, gross_s, net_s, share_s, d.get("verdict"))
+    )
+    # the sentence above already names each leg; keep the raw legs for whoever
+    # wants the numbers without parsing prose
+    out = {}
+    for cell in BASIS_COST_CELLS:
+        out[cell] = {
+            "rel": "results/idx_fut_basis_funding_gap.json",
+            "digest": digest_of("results/idx_fut_basis_funding_gap.json"),
+            "cutoff": d.get("evidence_cutoff"),
+            "variant": "k_mid=%s" % key,
+            "sentence": sentence,
+            "legs": legs,
+            "total_ann_pp": round(sum(legs[a]["funding_pp"] + legs[a]["impact_pp"]
+                                      for a in BASIS_COST_PRODUCTS), 4),
+            "face_verdict": d.get("verdict"),
+        }
+    return out
 
 
 def price_cell(payload, cell=None, contra=None, cost_index=None):
@@ -373,16 +449,24 @@ def price_cell(payload, cell=None, contra=None, cost_index=None):
     note = (cost_index or {}).get(row["cell"])
     if note:
         row["measured_costs"] = note
-        exc = note.get("net_excess_mid_pp")
-        exc_s = f"{exc:g}" if isinstance(exc, (int, float)) else "未印"
-        row["reading"] += (
-            f"（另：这条卡上的成本行曾写着「无冲击曲线、无保证金资金成本」——"
-            f"{note['rel']} 已在 {note['variant']} 臂上把两项实测："
-            f"价差 {note['spread_ann_pp']:g} + 冲击 {note['impact_ann_pp']:g}"
-            f" + 资金 {note['funding_ann_pp']:g} = {note['total_ann_pp']:g} pp/年；"
-            f"补上后 8% 目标下超额 {exc_s} pp/年、面判 {note['face_verdict']}——"
-            f"成本不是缺口，这条注记只让成本行不再说谎）"
-        )
+        if note.get("sentence"):
+            # a face that prices more than one book supplies its own sentence:
+            # blending IC and IM into one total would invent a third book
+            row["reading"] += (
+                "（另：这条卡上的成本行曾写着「无冲击曲线、无保证金资金成本」——"
+                + note["sentence"] + "）"
+            )
+        else:
+            exc = note.get("net_excess_mid_pp")
+            exc_s = f"{exc:g}" if isinstance(exc, (int, float)) else "未印"
+            row["reading"] += (
+                f"（另：这条卡上的成本行曾写着「无冲击曲线、无保证金资金成本」——"
+                f"{note['rel']} 已在 {note['variant']} 臂上把两项实测："
+                f"价差 {note['spread_ann_pp']:g} + 冲击 {note['impact_ann_pp']:g}"
+                f" + 资金 {note['funding_ann_pp']:g} = {note['total_ann_pp']:g} pp/年；"
+                f"补上后 8% 目标下超额 {exc_s} pp/年、面判 {note['face_verdict']}——"
+                f"成本不是缺口，这条注记只让成本行不再说谎）"
+            )
     row["price_line"] = _price_line(row)
     return row
 
@@ -440,7 +524,8 @@ def _candidates():
 
 def build():
     contra = contradiction_index()
-    costs = cmdty_cost_index()
+    costs = dict(cmdty_cost_index())
+    costs.update(basis_cost_index())
     rows = []
     for fn, payload in _candidates():
         rel = "results/" + fn
@@ -462,6 +547,10 @@ def build():
         "evidence_cutoff": cutoffs[-1] if cutoffs else None,
         "n_faces": len(rows),
         "faces": rows,
+        # which cards have a measured-charge note, keyed by card id.  Kept beside
+        # `faces` because a live ticket word (GO/SIGNIFICANT) is filtered out of the
+        # face rows -- its cost note still belongs to the card that owns it.
+        "card_cost_notes": {k: v for k, v in costs.items()},
         "worth_another_burn": worth,
         "not_worth_another_burn": not_worth,
         "cannot_be_priced_here": unpriced,
@@ -661,6 +750,25 @@ def selftest():
         "measured_costs" not in r9 and "pp/年；补上后" not in r9["reading"])
     add("an absent cost face reads as unmeasured, never as a free cost",
         cmdty_cost_index(path=os.path.join(ROOT, "results", "__no_such_cost_face__.json")) == {})
+
+    # 10. two books priced on one face print each leg, never a blended total
+    b_cost = basis_cost_index()
+    add("the basis-timing face prices both its cards",
+        all(c in b_cost for c in BASIS_COST_CELLS))
+    sent = (b_cost.get(BASIS_COST_CELLS[0]) or {}).get("sentence") or ""
+    add("the two-book sentence names each leg's own numbers",
+        all(s in sent for s in ("IC/IM", "0.0897", "0.0776", "0.1447", "0.1058",
+                                "GO_SURVIVES_THE_TWO_COSTS")))
+    add("the two-book sentence never prints one blended average over both books",
+        "平均" not in sent and "毛 11.02/10.19" in sent and "净 10.76/9.99" in sent)
+    add("an absent basis-cost face reads as unmeasured",
+        basis_cost_index(path=os.path.join(ROOT, "results", "__no_such_cost_face__.json")) == {})
+    p10 = {"cell": BASIS_COST_CELLS[0], "verdict": "SIGNIFICANT",
+           "config": {"type": "robust", "cost_bp_side": 1.5},
+           "arms": [_arm("IC", 10.76, 2.05, "GO")]}
+    r10 = price_cell(p10, cell=BASIS_COST_CELLS[0], cost_index=b_cost)
+    add("a supplied sentence is used verbatim and the one-book wording stays out",
+        "0.0897" in r10["reading"] and "价差" not in r10["reading"])
 
     passed = sum(1 for _, ok in checks if ok)
     for name, ok in checks:

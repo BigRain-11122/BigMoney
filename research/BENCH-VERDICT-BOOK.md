@@ -1,7 +1,7 @@
-generated 2026-11-30T06:22:29+08:00
+generated 2026-11-30T07:38:18+08:00
 evidence_cutoff 2026-11-30
 
-门票面 33 张 → 判词行 96 行
+门票面 34 张 → 判词行 97 行
 
 | 处置 | 行数 | 意思 |
 |---|---|---|
@@ -9,7 +9,7 @@ evidence_cutoff 2026-11-30
 | CANDIDATE | 6 | 还活着，值得往钱的方向推 |
 | DATA_GAP | 2 | 没算，缺面板 |
 | REVALIDATED | 1 | 复验通行证，不是策略 |
-| OTHER | 12 | 判词不在这四类里，按原词读 |
+| OTHER | 13 | 判词不在这四类里，按原词读 |
 
 ## 还活着的结论（6 行压成 4 个问题）
 
@@ -25,14 +25,14 @@ evidence_cutoff 2026-11-30
 ## 离下单还差什么（每个活结论一行）
 
 **basis_timing_perm**
-- 成本：按 1.5 bp/边计；无冲击曲线、无保证金资金成本（results/bench_basis_timing_perm.json）
+- 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_perm.json；成本取自 results/idx_fut_basis_funding_gap.json）
 - 资本线 IC：首档 1 手要 ￥1,159,599，本金 ￥1,000,000，差 ￥159,599（15.96%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
 - 资本线 IM：首档 1 手要 ￥1,169,997，本金 ￥1,000,000，差 ￥169,997（17.00%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
 - 容量：CAPACITY_OK_AND_SIZED·总容量 4330.1× 本书（results/bench_basis_capacity.json @2026-11-29T01:22:32+08:00）
 - 可下单条件：成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM
 
 **basis_timing_size**
-- 成本：按 1.5 bp/边计；无冲击曲线、无保证金资金成本（results/bench_basis_timing_size.json）
+- 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_size.json；成本取自 results/idx_fut_basis_funding_gap.json）
 - 资本线 IC：首档 1 手要 ￥1,159,599，本金 ￥1,000,000，差 ￥159,599（15.96%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
 - 资本线 IM：首档 1 手要 ￥1,169,997，本金 ￥1,000,000，差 ￥169,997（17.00%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
 - 容量：CAPACITY_OK_AND_SIZED·总容量 4330.1× 本书（results/bench_basis_capacity.json @2026-11-29T01:22:32+08:00）
@@ -67,10 +67,11 @@ evidence_cutoff 2026-11-30
 | astock_resid_industry_reuse | arm2 | ONE_YEAR_STORY | OTHER | 3.76% | - | - | - | - | results/astock_rankind_stability.json @6507fdcbb65b |
 | astock_resid_industry_reuse | arm3 | ONE_YEAR_STORY | OTHER | 3.76% | - | - | - | - | results/astock_rankind_stability.json @6507fdcbb65b |
 
-## basis（basis）· 3 行
+## basis（basis）· 4 行
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
+| basis_timing_funding_impact | - | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | OTHER | - | - | - | - | - | results/idx_fut_basis_funding_gap.json @a529f9f0f65b |
 | basis_capacity | - | CAPACITY_OK_AND_SIZED | OTHER | - | - | - | - | 3/3 | results/bench_basis_capacity.json @46fcd3b4f0b0 |
 | basis_timing_size | - | GO | CANDIDATE | 10.25% | - | - | -1.89% | - | results/bench_basis_timing_size.json @a98d1ae5a965 |
 | basis_timing_perm | - | SIGNIFICANT | CANDIDATE | 10.25% | 7.31pp | - | - | - | results/bench_basis_timing_perm.json @d0586700aafc |

@@ -913,8 +913,12 @@
    "decides": "basis_timing_size 的 GO 能不能直接下单；不能则订单面必须先把保证金资金成本与冲击写进去，再谈 100 万够不够首档",
    "blocked_on": "none — 期货日线带 volume（data/futures_daily/IC.csv 2,393 bar）、GC001 在盘（data/repo_daily）、已发布面 results/bench_basis_timing_size.json 与 results/idx_fut_carry_open_capital.json 都在",
    "raised_by": "research/BENCH-VERDICT-BOOK.md「成本：按 1.5 bp/边计；无冲击曲线、无保证金资金成本」行 + results/bench_basis_timing_size.json",
-   "status": "open",
-   "queued_at": "r2238 proposal"
+   "status": "answered",
+   "queued_at": "2026-11-30T07:34:05+08:00",
+   "answered_by": "results/idx_fut_basis_funding_gap.json",
+   "answered_quote": "GO_SURVIVES_THE_TWO_COSTS",
+   "answered_at": "2026-11-30T07:36:50+08:00",
+   "answered_note": "2026-11-29 的 funding_gap 面已把保证金资金成本（GC001，12%）与本策略年换手冲击在 IC/IM 两腿上实测，并直接回答首档门槛（成本非缺口，卡在资本）。卡在 r2314 才被合入，属补卡前的证据扫描漏项。"
   }
  ]
 }

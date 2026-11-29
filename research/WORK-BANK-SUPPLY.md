@@ -1,11 +1,11 @@
-generated 2026-11-28T17:01:22+08:00
-evidence_cutoff 2026-11-28
+generated 2026-11-30T07:41:05+08:00
+evidence_cutoff 2026-11-30
 
-银行 20 张卡 · 队列 31 格 · 已答 18 / 在飞 0 / 未取 0 / 数据阻塞 2 / 悬空 0
+银行 21 张卡 · 队列 32 格 · 已答 19 / 在飞 0 / 未取 0 / 数据阻塞 2 / 悬空 0
 
-供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 21 张卡」。
+供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 22 张卡」。
 
-朴素读法会把 18 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 18 张。
+朴素读法会把 19 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 19 张。
 
 | 卡 | 银行状态 | 格状态 | 判词 | 完成 |
 |---|---|---|---|---|
@@ -29,6 +29,7 @@ evidence_cutoff 2026-11-28
 | paper_basis_timing | queued | done | TRACKING | 2026-11-24T21:43:53 |
 | options_vol_premium | blocked | - | - | - |
 | minute_intraday_reversal | blocked | - | - | - |
+| basis_timing_funding_impact | answered | done | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | 2026-11-30T07:37:15 |
 
 队列里不属于银行的格 13 个——赚钱线（基差 carry/容量/时点）全在这一侧，银行里一张都没有，所以银行答完 18 张也不等于研究面见底。
 
@@ -38,7 +39,7 @@ evidence_cutoff 2026-11-28
 | bond_curve | done | {"T-TF:zrev": "NO_EDGE", "T-TF:trend": "NO_EDGE", "T-TS:zrev": "NO_EDGE", "T-TS:trend": "NO_EDGE", "TF-TS:zrev": "NO_EDGE", "TF-TS:trend": "NO_EDGE"} | 2026-11-22T23:10:26 |
 | astock_lowvol | done | {"verdict": "NO_EDGE", "H5_excess_ge_2pp": false, "ann_pct": 6.12, "excess_pp": 0.93, "excess_t": 0.45} | - |
 | bond_defensive | done | NO_EDGE | 2026-11-22T23:10:28 |
-| revalidate | done | ALL_HOLD | 2026-11-28T00:22:36 |
+| revalidate | done | ALL_HOLD | 2026-11-30T02:22:55 |
 | idx_fut_basis_reuse | done | {"kind": "reuse", "IC_net_carry_pp": 4.15, "IM_net_carry_pp": 5.89, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)"} | - |
 | cb_dual_low_reuse | done | {"verdict": "NO_EDGE", "ann_pct": 7.64, "vs_equal_weight_pp": 0.83} | - |
 | astock_resid_industry_reuse | done | {"verdict": "ONE_YEAR_STORY", "ann_pct": 3.76, "ex_best_year_pct": 0.14} | - |

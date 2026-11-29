@@ -2,6 +2,78 @@
  "cannot_be_priced_here": [
   "bench_cmdty_impact_funding"
  ],
+ "card_cost_notes": {
+  "basis_timing_perm": {
+   "cutoff": "2026-11-27",
+   "digest": "a529f9f0f65b",
+   "face_verdict": "GO_SURVIVES_THE_TWO_COSTS",
+   "legs": {
+    "IC": {
+     "cost_share_of_gross_pct": 2.13,
+     "funding_pp": 0.0897,
+     "gross_ann_pct": 11.02,
+     "impact_pp": 0.1447,
+     "leg_verdict": "GO_SURVIVES_FUNDING_AND_IMPACT",
+     "net_ann_pct": 10.76,
+     "turnover_per_year": 46.69
+    },
+    "IM": {
+     "cost_share_of_gross_pct": 1.8,
+     "funding_pp": 0.0776,
+     "gross_ann_pct": 10.19,
+     "impact_pp": 0.1058,
+     "leg_verdict": "GO_SURVIVES_FUNDING_AND_IMPACT",
+     "net_ann_pct": 9.99,
+     "turnover_per_year": 35.74
+    }
+   },
+   "rel": "results/idx_fut_basis_funding_gap.json",
+   "sentence": "另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本",
+   "total_ann_pp": 0.4178,
+   "variant": "k_mid=k03"
+  },
+  "basis_timing_size": {
+   "cutoff": "2026-11-27",
+   "digest": "a529f9f0f65b",
+   "face_verdict": "GO_SURVIVES_THE_TWO_COSTS",
+   "legs": {
+    "IC": {
+     "cost_share_of_gross_pct": 2.13,
+     "funding_pp": 0.0897,
+     "gross_ann_pct": 11.02,
+     "impact_pp": 0.1447,
+     "leg_verdict": "GO_SURVIVES_FUNDING_AND_IMPACT",
+     "net_ann_pct": 10.76,
+     "turnover_per_year": 46.69
+    },
+    "IM": {
+     "cost_share_of_gross_pct": 1.8,
+     "funding_pp": 0.0776,
+     "gross_ann_pct": 10.19,
+     "impact_pp": 0.1058,
+     "leg_verdict": "GO_SURVIVES_FUNDING_AND_IMPACT",
+     "net_ann_pct": 9.99,
+     "turnover_per_year": 35.74
+    }
+   },
+   "rel": "results/idx_fut_basis_funding_gap.json",
+   "sentence": "另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本",
+   "total_ann_pp": 0.4178,
+   "variant": "k_mid=k03"
+  },
+  "robust_tsmom_commodity": {
+   "cutoff": "2026-11-27",
+   "digest": "3569af0b5d0f",
+   "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
+   "funding_ann_pp": 0.2087,
+   "impact_ann_pp": 0.0045,
+   "net_excess_mid_pp": 1.766,
+   "rel": "results/bench_cmdty_impact_funding.json",
+   "spread_ann_pp": 0.0356,
+   "total_ann_pp": 0.2488,
+   "variant": "250d"
+  }
+ },
  "cutoff_rule": "the newest evidence_cutoff among the faces read",
  "evidence_cutoff": "2026-11-27",
  "faces": [
@@ -117,8 +189,8 @@
    "cell": "bench_cmdty_impact_funding",
    "evidence_cutoff": "2026-11-27",
    "face": "bench_cmdty_impact_funding",
-   "face_digest": "5f0cae2f691d",
-   "face_generated": "2026-11-30T03:07:57+08:00",
+   "face_digest": "3569af0b5d0f",
+   "face_generated": "2026-11-30T06:22:57+08:00",
    "face_path": "results/bench_cmdty_impact_funding.json",
    "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
    "kind": "range",
@@ -450,7 +522,7 @@
    "kind": "range",
    "measured_costs": {
     "cutoff": "2026-11-27",
-    "digest": "5f0cae2f691d",
+    "digest": "3569af0b5d0f",
     "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
     "funding_ann_pp": 0.2087,
     "impact_ann_pp": 0.0045,
@@ -663,7 +735,7 @@
    "years_to_resolve": null
   }
  ],
- "generated": "2026-11-30T03:26:32+08:00",
+ "generated": "2026-11-30T07:35:21+08:00",
  "n_faces": 18,
  "not_claimed": [
   "不复算任何臂，不改任何判词；读数全部取自面自己已发布的字段",

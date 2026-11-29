@@ -1,13 +1,15 @@
 {
  "face": "work_bank_apply",
- "evidence_cutoff": "2026-11-29",
- "bank_sha256": "1a5215c2b82b336999513391af6ff887c376e0db9a1d3794dfc737508f40aa7d",
- "bank_items": 20,
+ "evidence_cutoff": "2026-11-30",
+ "bank_sha256": "65ee403930101f967fd2e6c1d524d35fbb5e6aff233bf4a43f6573c61618d0ff",
+ "bank_items": 21,
  "proposal_file": "research/WORK-BANK-PROPOSAL-bm-c-r2238.json",
  "cards": [
   {
    "id": "basis_timing_funding_impact",
-   "problems": [],
+   "problems": [
+    "duplicate-id-in-bank:basis_timing_funding_impact"
+   ],
    "power": {
     "years": 9.4,
     "years_source": "sample_years",
@@ -21,50 +23,52 @@
   }
  ],
  "merge": {
-  "added": [
-   "basis_timing_funding_impact"
+  "added": [],
+  "skipped": [
+   {
+    "id": "basis_timing_funding_impact",
+    "why": "already in bank"
+   }
   ],
-  "skipped": [],
   "bank_items_after": 21
  },
  "supply_before": {
-  "bank_items": 20,
-  "queue_cells": 31,
+  "bank_items": 21,
+  "queue_cells": 32,
   "counts": {
-   "ANSWERED": 18,
+   "ANSWERED": 19,
    "BLOCKED": 2
   },
   "supply": {
    "has_work_to_take": false,
    "untaken": 0,
    "in_flight": 0,
-   "answered": 18,
-   "read_as_in_flight_if_naive": 18
+   "answered": 19,
+   "read_as_in_flight_if_naive": 19
   },
-  "evidence_cutoff": "2026-11-29"
+  "evidence_cutoff": "2026-11-30"
  },
  "supply_after": {
   "bank_items": 21,
-  "queue_cells": 31,
+  "queue_cells": 32,
   "counts": {
-   "ANSWERED": 18,
-   "BLOCKED": 2,
-   "UNTAKEN": 1
+   "ANSWERED": 19,
+   "BLOCKED": 2
   },
   "supply": {
-   "has_work_to_take": true,
-   "untaken": 1,
+   "has_work_to_take": false,
+   "untaken": 0,
    "in_flight": 0,
-   "answered": 18,
-   "read_as_in_flight_if_naive": 18
+   "answered": 19,
+   "read_as_in_flight_if_naive": 19
   },
-  "evidence_cutoff": "2026-11-29"
+  "evidence_cutoff": "2026-11-30"
  },
  "flip": {
   "has_work_to_take_before": false,
-  "has_work_to_take_after": true,
+  "has_work_to_take_after": false,
   "untaken_before": 0,
-  "untaken_after": 1
+  "untaken_after": 0
  },
  "superseded": [
   {
@@ -99,14 +103,14 @@
   }
  ],
  "contention": {
-  "verdict": "CONTENTION",
-  "age_min": 4.3,
-  "probe_verdict": "CONTENTION",
-  "clean": false,
-  "why": "probe says CONTENTION"
+  "verdict": "CLEAN",
+  "age_min": 18.1,
+  "probe_verdict": "PEER_IDLE_ALIVE",
+  "clean": true,
+  "why": "probe clean and fresh"
  },
  "blockers": [
-  "contention guard: probe says CONTENTION"
+  "card(s) not mergeable: basis_timing_funding_impact"
  ],
  "mergeable_now": false,
  "apply_command": "python scripts/work_bank_apply.py --apply"

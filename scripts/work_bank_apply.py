@@ -193,6 +193,17 @@ def supply_of(bank, queue):
             "evidence_cutoff": rep.get("evidence_cutoff")}
 
 
+# The probe defines rc=0 as "no shared face is being written": CLEAN (one host) and
+# PEER_IDLE_ALIVE (a second host holds a pid but is not working) both mean a write here
+# does not race. Reading only the word CLEAN makes this guard permanently red on any
+# machine that keeps an interactive second host alive -- the r1789 family.
+WORKABLE_VERDICTS = ("CLEAN", "PEER_IDLE_ALIVE")
+
+
+def _verdict_is_workable(v):
+    return v in WORKABLE_VERDICTS
+
+
 def contention_state(path=CONTENTION, now_epoch=None):
     """Verdict + age of the round's contention probe. Missing/old probe is not 'clean'."""
     if not os.path.exists(path):
@@ -206,12 +217,12 @@ def contention_state(path=CONTENTION, now_epoch=None):
     except Exception as exc:                       # unreadable probe is not clean either
         return {"verdict": "PROBE_UNREADABLE", "age_min": round(age, 1), "probe_verdict": None,
                 "clean": False, "why": str(exc)[:120]}
-    clean = bool(v == "CLEAN" and age <= MAX_CONTENTION_AGE_MIN)
+    clean = bool(_verdict_is_workable(v) and age <= MAX_CONTENTION_AGE_MIN)
     return {"verdict": "CLEAN" if clean else (v or "UNKNOWN"), "age_min": round(age, 1),
             "probe_verdict": v, "clean": clean,
             "why": ("probe clean and fresh" if clean else
-                    ("probe says %s" % v if v != "CLEAN" else "probe older than %d min"
-                     % MAX_CONTENTION_AGE_MIN))}
+                    ("probe says %s" % v if not _verdict_is_workable(v) else
+                     "probe says %s but older than %d min" % (v, MAX_CONTENTION_AGE_MIN)))}
 
 
 def evidence_check(superseded):
@@ -356,6 +367,27 @@ def selftest():
     clean = contention_state()
     chk("contention-shape", set(clean) >= {"verdict", "clean", "why"})
     chk("contention-not-assumed-clean", isinstance(clean["clean"], bool))
+    # 10b. the probe's own rc=0 states are workable; rc3/rc4 are not (r1789 family)
+    import time as _t
+    import tempfile
+
+    def _probe(verdict, age_min=1.0):
+        fd, tp = tempfile.mkstemp(suffix=".json")
+        os.close(fd)
+        try:
+            dump_json(tp, {"verdict": verdict})
+            old = _t.time() - age_min * 60.0
+            os.utime(tp, (old, old))
+            return contention_state(tp)
+        finally:
+            os.remove(tp)
+
+    chk("contention-clean-workable", _probe("CLEAN")["clean"] is True)
+    chk("contention-peer-idle-workable", _probe("PEER_IDLE_ALIVE")["clean"] is True)
+    chk("contention-rc3-blocked", _probe("CONTENTION")["clean"] is False)
+    chk("contention-rc4-blocked", _probe("MULTI_HOST_QUIET")["clean"] is False)
+    chk("contention-stale-workable-blocked",
+        _probe("PEER_IDLE_ALIVE", age_min=MAX_CONTENTION_AGE_MIN + 5)["clean"] is False)
     # 11. quote_of survives a face with no verdict token
     chk("quote-fallback", "face on disk" in quote_of({"foo": 1}))
     chk("quote-verdict", quote_of({"verdict": "REPRODUCED"}) == "REPRODUCED")
