@@ -3181,3 +3181,24 @@ ank_blend 的 IC 在 IC 子样本内重排分位（已披露 subsample_ranked）
 **收口**：`b4401eb09d..5c6b061213  main -> main` 快进推送，`git ls-tree origin/main` 四件在位，ahead/behind=0 · orphan_face_probe py_faces=4 orphans=0 resident_servers=2 · 同宿主竞争探针 rc=3 CONTENTION（peer pid=52748 age 607m，14 共享面在他宿主本轮前写入）→ 本轮只做新增文件面，证据 `results/_repo_write_contention.bm-c.json` · 本地未达 origin commit 数=0
 
 **r2259 S7（复验·正确参数）**：`Bigmoney-IterationLoop` 与 `Bigmoney-LoopWatchdog` 两任务**都在位且已启用**——前者每 5 分钟、模式=正在运行、上次 9:10:01；后者每 2 分钟、模式=就绪、上次结果 0；两者动作均走 `wscript //B //nologo InvisibleRunner.vbs`（零窗链合规）→ `register_loop_task` / `register_watchdog_task` 本轮为幂等 no-op，无需重建。git 钩子 `pre-commit` / `pre-push` 与仓内正本 CR 归一后 **MATCH**（无需重装）。**坑（复犯面，供给下轮）**：`schtasks /query ... | Select-String "TaskName"` 在本机中文 Windows 上恒返回空——字段名是「任务名／状态／下次运行时间」，英文过滤会把我骗成「任务不存在」；且 `Tools\Invoke-SilentExe.ps1` 的参数是 `-Exe/-ArgString`（不是 `-FilePath/-Arguments`），传错=PowerShell 参数绑定失败 exit 1。判「任务在不在」一律读 rc + 原样首行，勿只信英文关键词过滤结果。**已知未解（非本轮新增）**：两任务 `登录状态=只使用交互方式`（InteractiveToken），违「车道任务一律 S4U」律，转 S4U 需管理员提权（前轮已如实记录，仍未获提权）。
+
+## 2026-11-29T09:3x+08:00 ｜ r2260-contention（未占 state 轮号：并发宿主 pid=52748 存活并持有 state/heartbeat）｜ watermark verdict=**绿**（results/watermark_red.json red=false·lane healthy）｜ **PRODUCT（产品优先律）**：工作底稿 `options_vol_premium` 挂着 `blocked_reason: 本机无期权面板`——面板在不在、能读出什么、这张卡为什么两个月没动，三问一次答完。
+
+**CEO 三行**：当前活＝把期权面从「无面板」翻成「有面板、缺采集腿」，并给出第一份 ATM 隐含波动的读数｜最近实物=**K:\Fluxgroup\FluxGroup\quant\bigmoney\research\OPTIONS-ATM-IV-VRP.md**（09:33·数据截止 2026-09-30）｜下个里程碑＝期权采集腿在 bm-a 续采（属 R31 车道待办），续采后每多月度到期积累一格，凑满 12 个月度到期才准判「卖波动率值不值」（≤48h 只做前一件）。
+
+**为什么这是一张面而不是一句话**：仓内 `data/options/` 有 254 张合约日线（date/open/high/low/close/volume）+ 200 张合约的行权价/方向映射 + 四个月份的到期表，从 2026-01-29 就开始逐日积累，而**从来没有人在这上面算过一个数**。本面把可算性、水平、期限结构、以及「为什么不能下判词」四件事分开印。
+
+**读出来的数**：
+1. **车道**：期权面板 2026-01-29 → **2026-09-30**，标的日线到 **2026-11-27** → 落后 **37 个交易日**。判词 `LANE_STOPPED_37TD_BEHIND`。卡住的不是市场没数据，是没有人去拿。
+2. **能定价的部分**：8 个（标的×月份）序列、163 个日期、**674 个 ATM 定价观测**。隐含波动中位：九月 17.6%/18.7%、十月 15.0%/17.5%、十二月 18.1%/19.2%、次年三月 16.0%/17.9%（510050/510300）。
+3. **隐含 vs 之后实际**（只有走完生命期的九月序列可结算，两个标的同时到期=**1 个到期日**）：平均隐含 **18.35%** vs 平均之后实际 **16.35%** → 差 **+2.00 个波动点**，块自助（块 20/2000 次）区间 **+0.65~+3.37**（不含 0）；换 20 日同窗横截面 **+2.20**（+0.80~+3.48）。非重叠网格 8 点显示溢价**不均匀**：1-06 月五个点在 −0.22~+3.92 摆动，7-08 月三点是 +5.18/+6.85/+4.62。
+4. **期限结构**：短端向上（+0.47~+1.20 个波动点，84~100% 的日子如此），**十二月→次年三月反向**（−0.28/−0.49，只有 8~12% 的日子向上）。
+5. **判词三件**：`LANE_STOPPED_37TD_BEHIND` / `IV_ABOVE_SUBSEQUENT_RV_BY_2.00PP` / `NOT_TRADEABLE_YET`——区间不含 0，但它是**同一个终点**上的区间；`T-67 §2` 要 12 个月前向史，现在只有 1 个走完的到期，差的是时间不是算力。
+
+**独立复现锚**：2026-06-15 用 12 个双向报价取中位得 parity 远期 **3.0226**，同日标的收盘 **3.0240**，差 **−0.047%**——证明「不动分红假设、只靠认沽认购平价读远期」读出的是真远期。
+
+**验证证据**：`--selftest` **31/31 PASS**（含 Black-76 往返、内在值以下必须 None、单腿不得当远期用、块自助必须比 iid 宽 1.5 倍、常数序列区间为零、行数不足诚实拒绝、到期规则逐日复现三个元数据月份、「一个走完的到期永不许判 TRADEABLE」）；`--write` rc0；`--check` **rc0**；**四条行为负控实跑**（页面数字改一位 → rc3 `DOC_DRIFT` 点名新旧两行；面 verdict 篡改 → rc3 `VERDICT_DRIFT`；伪造 inputs 摘要 → rc3 `STALE FACE_BEHIND_INPUT`；未动副本 → rc0），全部在**副本**上做，已发布两面未被写坏。QA 卡=`qa/options-atm-iv-face-r2260.md`（七节全过）。
+
+**三枚自捕**：①首版完全相信元数据到期日，而 202609 那一行是坏的（`None`）→ 唯一走完生命期的序列被静默排除，判词落到 `NO_COMPLETE_EXPIRY_IN_TAPE`（错的结论来自我的表，不是面板）；改用交易所规则（到期月第四个周三）生成、元数据逐日对账 **6/6 全同**，规则正好补上缺的那一格。②首版把到期日超出标的日历的序列整条 `continue` 掉 → 202612/202703 定价观测是 0、页面上会印「定价观测 0」像没数据，实际是代码在背后跳过；改为日历按标的日线建、缺口按工作日外延 **83 天**并披露（外延只用于 T，不产生任何实现波动）。③块自助自检第一条腿本身是空转：拿严格交替序列去测「块自助必须比 iid 宽」，而交替序列块内均值恒定 → 宽度≈0 当场红；改成四段不同均值的面板型序列才真正测到变宽（r2257 那个坑的缩小版：**测宽度的腿必须用有聚簇的序列**）。
+
+**S0**：`fleet/machine.json`=**bm-c**｜`orphan_face_probe` py_faces=4 **orphans=0** resident_servers=2｜`repo_write_contention` **rc=3 CONTENTION**（peer pid=52748 interactive 起 11-28 22:58、age 623m；13 张共享面在本轮开工前由 peer 写入、2 张重叠窗内不可归属）→ 按 r1907/r1927 **只落新增文件面**：未改任何既有脚本/面/链/冒烟腿，未跑 S6 链 / 全量 smoke / compute_audit / dualrun / attrition / watermark 写面。证据 `results/_repo_write_contention.bm-c.json`。｜**S0.5**：`Tools\orders_ack_scan.py` 正典口径 **orders 119 / acks 337 / unacked=[]（CLEAN）**，124 条 stale note 为 9 月历史件；集团 `origin/main:docs/decisions.md` 原字节（`git cat-file blob` 直重定向、不带 `2>&1`、不经 PS 字符串往返）**250,586B / sha16 79e3083b85c130b8 == 自持水位 `last_decisions_sha`** → 零新决策零动作；`fleet/inbox` 无新件。｜**未做／未验证（如实）**：S6 链腿与冒烟腿未接（共享面，rc=3）；state 轮号与心跳未写（peer 持有）；不判「卖波动率能不能赚钱」（1 个走完的到期）；只覆盖快照认得的四个月份/两个标的，09-24 后挂牌的 54 张合约未用；IV 由收盘价反解非官方隐波，无冲击成本/保证金/交割摩擦，卖方的资金占用与尾部风险在面板上完全看不见。｜记账 5 处（脚本 1 / JSON 1 / 页面 1 / QA 1 / 轮报告 1，预算 ≤5）
