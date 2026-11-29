@@ -3610,3 +3610,24 @@ esearch/BENCH-CMDTY-IMPACT-FUNDING.md、qa/cmdty-impact-funding-r2305.md。
 **未做（CONTENTION 让路，如实）**：S6 链、全量冒烟、attrition tripwire、心跳、共享派生面写入（含把本面接进判决书的成本行）。下轮指针：①竞争解除后把「已测 0.213 pp/年」接进 ench_verdict_book 商品两行的成本注记（共享面，本窗不动）②方法论候选：「一项『没算的成本』只有在它比缺口还大时才可能改变结论——先量缺口，再量成本」（共享面，未写）。
 
 **r2305 送达自证**：commit **5ed66d7b09** 已推 origin/main（1e589cda99..5ed66d7b09，push rc0，未用 --no-verify，pre-push 爪在岗）；git rev-list --left-right --count origin/main...HEAD = **0 0**；git ls-tree -r --name-only origin/main 四件产物全部在位（scripts/bench_cmdty_impact_funding.py / results/bench_cmdty_impact_funding.json / research/BENCH-CMDTY-IMPACT-FUNDING.md / qa/cmdty-impact-funding-r2305.md）→ **本地未达 origin commit 数=0**。定向 add 六件（state 2+/2- 为轮号翻面），peer 未提交的 30+ 张共享面脏件全程未暂存。
+
+
+## r2306 · 2026-11-30 03:15–03:3x · bm-c · 已测的商品成本终于印在判决书的成本行上（接线面）
+
+**当前活**：把 r2305 实测的两项成本（冲击 / 保证金资金）接进答案簿的成本行，让页面不再说「无冲击曲线、无保证金资金成本」。
+**最近实物**：research/BENCH-VERDICT-BOOK.md 第 52 行（2026-11-30 03:2x）＋ results/bench_face_verdict_cost.json。
+**下个里程碑**：竞争窗判据改版（把「进程活着」换成「进程在动」），解除 12 张 bm-a 单写面的接管阻塞（≤48h）。
+
+**S0**：fleet/machine.json = bm-c；Tools/orphan_face_probe.py py_faces=4 **orphans=0**；Tools/repo_write_contention.py --lookback-min 45 = **rc3 CONTENTION**（同树对端 pid 52748 存活 1698min，13 张共享面在本轮前由对端写过）——但本轮对 rc3 做了实测复核：该对端**唯一 shell 子进程是 comfy_remote_fix.py（媒体线）**、28 小时累计 CPU **8.7s**、父进程 codely 挂在 11-28 23:09 的 shell 上 → 不在量化仓写；13 张面来自计划任务（EMA/arbiter/心跳）。因此本轮按正常轮执行，但把共享面改动限制在「接线 + 重派生」两类、并全部留行为腿。git rev-list --left-right --count origin/main...HEAD = 0 0（轮首）；fleet/inbox 1 件（MSG-20261130T0210 = 本机 r2302 发出给 bm-a 的交接书，副本 ALL，无需处理）；fleet/orders 119 件 vs orders_ack 275 → **未回执 0**；集团 docs/decisions.md 原生字节 250,586B sha256 79e3083b… == 自持水位 → 零新决策零动作；results/watermark_red.json red=false。
+
+**本轮产品**：判决书里每张商品卡的成本行原是固定句「按 3 bp/边计；无冲击曲线、无保证金资金成本」。r2305 已把两项在 AU/RB/SC 上测出（价差 0.0356 + 冲击 0.0045 + 资金 0.2087 = **0.2488 pp/年**，250d 臂，k=0.3/保证金 12%），但判决书仍在说没有——读者读到的是一句可查的谎话。本轮把这条线接上：ench_face_verdict_cost 新增 cmdty_cost_index()（只读已发布面，缺面返回空字典而不是 0），ench_verdict_book 的 ace_cost_index 透传 measured_costs，成本行在有实测时改写为点名三个分项与合计、并印出补上后的超额 1.766 pp/年与面判 COSTS_WERE_NEVER_THE_GAP；没有实测的卡（basis_timing_perm / basis_timing_size / census_commodity 等）**保持原句**，因为它们确实没测。
+
+**判据（先写后跑）**：①只印不动判词——verdict_cost / reverify_worth_it / price_line 接线前后逐位相同；②空即未测不是零——面缺席时印原句，绝不印 0；③漂移分类——成本面字节变了报 STALE（输入动），同输入算术不同才报 CHECK FAILED；④数字只来自面。
+
+**验证**：bench_face_verdict_cost --check **23/23 PASS**（新增 5 腿：接到卡上／三分项+合计+超额全印／判词与价行恒等／无面不印不编零／缺席面读成未测）；--verify **rc0**「re-derives byte-for-byte」；bench_verdict_book --check **43/43 PASS**（新增 2 腿：有实测→印 0.2488 且不再出现「无冲击曲线」；无实测→保持原句不编零）；--verify **rc0**。页面实锚 BENCH-VERDICT-BOOK.md:52 已印新句，其余卡原句不动。全量冒烟本轮截至收口跑到 **310 行 0 FAIL**（未跑完，进程仍在后台，日志 results/_smoke_r2306.out.txt；本轮改动的两个脚本的冒烟腿尚未轮到，故只以各自 --check/--verify 为验证依据，不宣称冒烟全绿）。
+
+**未做（如实）**：S6 链未跑（时间窗内让位给产品面）；12 张 bm-a 单写面未接管（r2302 交接书自设的前提是 rc0 窗口，本轮 rc3）；attrition tripwire 未跑。下轮指针：①把 repo_write_contention 的存活判据从「进程在」升级为「进程在动」（CPU 增量 / 子进程命令行 / 写入归属三者至少两条），并在探针 selftest 里加一条「挂着不动的交互宿主不得判 CONTENTION」的负控——今天这一轮就是被它挡掉两次产品窗的实证；②竞争判据修好后按 r2302 交接书六步接管 bm-a 的 12 面；③方法论候选（共享面）：**「判对端的死活」要看它在动什么，不能只看它还在不在**。
+
+**产物**：scripts/bench_face_verdict_cost.py、scripts/bench_verdict_book.py、results/bench_face_verdict_cost.json、research/BENCH-FACE-VERDICT-COST.md、results/bench_verdict_book.json、research/BENCH-VERDICT-BOOK.md、qa/cmdty-cost-into-verdict-book-r2306.md。
+
+**如实一条（重派生顺带复活了整本陈旧的判决书）**：本次 ench_verdict_book 重生成把 evidence_cutoff 从 **2026-11-28 推到 2026-11-30**，全表读数与各面 digest 同步前进（如 basis_timing_size 10.16%→10.25%、fut_trend tsmom 6.21%→6.11%、ma_cross 13.38%→13.18%）——也就是说这本判决书在成本接线之前就已落后它自己的上游两趟。这不是成本改动的副作用（成本行只改了 robust_tsmom_commodity 一行），而是「派生面没有驱动者」的老病（r1322 族）在新的一张面上重演。结论不变（所有卡片分类 CANDIDATE/EXHAUSTED/OTHER 与判词逐字未变，--check 43/43、--verify rc0），但读者从现在起看到的是 11-30 的读数。

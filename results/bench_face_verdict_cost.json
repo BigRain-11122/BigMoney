@@ -1,7 +1,9 @@
 {
- "cannot_be_priced_here": [],
+ "cannot_be_priced_here": [
+  "bench_cmdty_impact_funding"
+ ],
  "cutoff_rule": "the newest evidence_cutoff among the faces read",
- "evidence_cutoff": "2026-11-26",
+ "evidence_cutoff": "2026-11-27",
  "faces": [
   {
    "arms": 5,
@@ -105,6 +107,32 @@
    "years_covered": 9.86,
    "years_covered_source": "coverage.start/end",
    "years_to_resolve": 22.8
+  },
+  {
+   "arms": 2,
+   "arms_clear_h1": 0,
+   "arms_go": 0,
+   "backed": null,
+   "backed_by": null,
+   "cell": "bench_cmdty_impact_funding",
+   "evidence_cutoff": "2026-11-27",
+   "face": "bench_cmdty_impact_funding",
+   "face_digest": "5f0cae2f691d",
+   "face_generated": "2026-11-30T03:07:57+08:00",
+   "face_path": "results/bench_cmdty_impact_funding.json",
+   "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
+   "kind": "range",
+   "price_line": "本面定不了价（臂与分辨率线不齐），不猜",
+   "reading": "面判 **COSTS_WERE_NEVER_THE_GAP**：盘上没有能给它定价的读数（臂与分辨率线不齐），所以这里不猜「值得/不值得」",
+   "resolution": "NO_READING",
+   "reverify_worth_it": null,
+   "target_edge_pp": null,
+   "target_edge_source": null,
+   "verdict_cost": "FACE_WORD_CANNOT_BE_PRICED_HERE",
+   "weakest": null,
+   "years_covered": 18.88,
+   "years_covered_source": "coverage.start/end",
+   "years_to_resolve": null
   },
   {
    "arms": 1,
@@ -420,8 +448,20 @@
    "face_path": "results/bench_robust_tsmom_commodity.json",
    "face_verdict": "UNSTABLE_ACROSS_PARAMS",
    "kind": "range",
+   "measured_costs": {
+    "cutoff": "2026-11-27",
+    "digest": "5f0cae2f691d",
+    "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
+    "funding_ann_pp": 0.2087,
+    "impact_ann_pp": 0.0045,
+    "net_excess_mid_pp": 1.766,
+    "rel": "results/bench_cmdty_impact_funding.json",
+    "spread_ann_pp": 0.0356,
+    "total_ann_pp": 0.2488,
+    "variant": "250d"
+   },
    "price_line": "不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge",
-   "reading": "面判 **UNSTABLE_ACROSS_PARAMS**，最弱的未过臂 60d 年化 1.52%、它自己的分辨率线 3.86pp 已细于目标 5pp —— 分辨率已经够，读出来就是没有；再烧一遍同样的配方只会得到第二个负数",
+   "reading": "面判 **UNSTABLE_ACROSS_PARAMS**，最弱的未过臂 60d 年化 1.52%、它自己的分辨率线 3.86pp 已细于目标 5pp —— 分辨率已经够，读出来就是没有；再烧一遍同样的配方只会得到第二个负数（另：这条卡上的成本行曾写着「无冲击曲线、无保证金资金成本」——results/bench_cmdty_impact_funding.json 已在 250d 臂上把两项实测：价差 0.0356 + 冲击 0.0045 + 资金 0.2087 = 0.2488 pp/年；补上后 8% 目标下超额 1.766 pp/年、面判 COSTS_WERE_NEVER_THE_GAP——成本不是缺口，这条注记只让成本行不再说谎）",
    "resolution": "MEASURED_AND_EMPTY",
    "reverify_worth_it": false,
    "target_edge_pp": 5.0,
@@ -623,8 +663,8 @@
    "years_to_resolve": null
   }
  ],
- "generated": "2026-11-28T20:06:42+08:00",
- "n_faces": 17,
+ "generated": "2026-11-30T03:26:32+08:00",
+ "n_faces": 18,
  "not_claimed": [
   "不复算任何臂，不改任何判词；读数全部取自面自己已发布的字段",
   "years_to_resolve 是 1/sqrt(T) 的算术外推，不是承诺：数据质量不变、edge 不变的前提下才成立",
@@ -652,6 +692,6 @@
   "trend_single_T_long"
  ],
  "schema": "bench_face_verdict_cost.v1",
- "sentence": "17 张面判词里 17 张不值得再烧（其中 1 张根本不是在说这张票）、0 张值得、0 张本面定不了价",
+ "sentence": "18 张面判词里 17 张不值得再烧（其中 1 张根本不是在说这张票）、0 张值得、1 张本面定不了价",
  "worth_another_burn": []
 }

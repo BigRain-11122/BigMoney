@@ -55,6 +55,13 @@ ROOT = os.path.dirname(HERE)
 
 OUT_JSON = os.path.join(ROOT, "results", "bench_face_verdict_cost.json")
 CONTRADICTION = os.path.join(ROOT, "results", "bench_census_arm_contradiction.json")
+# r2305 priced the two charges the verdict book's cost line used to declare
+# missing (market impact, margin funding).  Reading that face here is how this
+# book stops printing "no impact model, no funding charge" over a card that now
+# has both measured.
+CMDTY_COST = os.path.join(ROOT, "results", "bench_cmdty_impact_funding.json")
+# the card that face re-prices (its 250d arm reproduces this cell's published arm)
+CMDTY_COST_CELL = "robust_tsmom_commodity"
 
 # words this book treats as "already a ticket word"
 ALIVE_WORDS = ("GO", "SIGNIFICANT")
@@ -173,7 +180,44 @@ def contradiction_index(path=CONTRADICTION):
     return out
 
 
-def price_cell(payload, cell=None, contra=None):
+def cmdty_cost_index(path=None):
+    """cell -> the measured charges r2305 already priced for that card.
+
+    Read-only over the published face; nothing is re-derived.  Absent or
+    incomplete face -> {} and the caller must print "not measured", never a
+    zero (a missing cost is not a free one).
+    """
+    p = path or CMDTY_COST
+    if not os.path.exists(p):
+        return {}
+    try:
+        d = _load(p)
+    except (OSError, ValueError):
+        return {}
+    arms = [a for a in (d.get("arms") or []) if isinstance(a, dict)]
+    if not arms:
+        return {}
+    arm = next((a for a in arms if (a.get("tags") or {}).get("variant") == "250d"), arms[0])
+    cm = arm.get("costs_mid") or {}
+    parts = {k: cm.get(k) for k in ("spread_ann_pp", "impact_ann_pp", "funding_ann_pp")}
+    if any(v is None for v in parts.values()):
+        return {}
+    excess = arm.get("excess_vs_bh_scaled_to_8pct_pp") or {}
+    return {CMDTY_COST_CELL: {
+        "rel": "results/bench_cmdty_impact_funding.json",
+        "digest": digest_of("results/bench_cmdty_impact_funding.json"),
+        "cutoff": d.get("evidence_cutoff"),
+        "variant": (arm.get("tags") or {}).get("variant"),
+        "spread_ann_pp": parts["spread_ann_pp"],
+        "impact_ann_pp": parts["impact_ann_pp"],
+        "funding_ann_pp": parts["funding_ann_pp"],
+        "total_ann_pp": round(sum(parts.values()), 4),
+        "net_excess_mid_pp": excess.get("m0.12_k0.3"),
+        "face_verdict": d.get("verdict"),
+    }}
+
+
+def price_cell(payload, cell=None, contra=None, cost_index=None):
     """One card's face word, priced. Read-only over the published face."""
     payload = payload or {}
     word = payload.get("verdict")
@@ -323,6 +367,22 @@ def price_cell(payload, cell=None, contra=None):
             f"面判 **{word}**：盘上没有能给它定价的读数（臂与分辨率线不齐），"
             "所以这里不猜「值得/不值得」"
         )
+    # --- the charges this card used to declare missing --------------------
+    # Printed beside the reading, never folded into the verdict: the word was
+    # decided on its own arithmetic, and a cost line is not a re-judgement.
+    note = (cost_index or {}).get(row["cell"])
+    if note:
+        row["measured_costs"] = note
+        exc = note.get("net_excess_mid_pp")
+        exc_s = f"{exc:g}" if isinstance(exc, (int, float)) else "未印"
+        row["reading"] += (
+            f"（另：这条卡上的成本行曾写着「无冲击曲线、无保证金资金成本」——"
+            f"{note['rel']} 已在 {note['variant']} 臂上把两项实测："
+            f"价差 {note['spread_ann_pp']:g} + 冲击 {note['impact_ann_pp']:g}"
+            f" + 资金 {note['funding_ann_pp']:g} = {note['total_ann_pp']:g} pp/年；"
+            f"补上后 8% 目标下超额 {exc_s} pp/年、面判 {note['face_verdict']}——"
+            f"成本不是缺口，这条注记只让成本行不再说谎）"
+        )
     row["price_line"] = _price_line(row)
     return row
 
@@ -380,10 +440,12 @@ def _candidates():
 
 def build():
     contra = contradiction_index()
+    costs = cmdty_cost_index()
     rows = []
     for fn, payload in _candidates():
         rel = "results/" + fn
-        r = price_cell(payload, cell=payload.get("cell") or fn[:-5], contra=contra)
+        r = price_cell(payload, cell=payload.get("cell") or fn[:-5], contra=contra,
+                       cost_index=costs)
         r["face_path"] = rel
         r["face_digest"] = digest_of(rel)
         r["evidence_cutoff"] = payload.get("evidence_cutoff")
@@ -442,6 +504,15 @@ def verify():
                      != (next((x for x in b["faces"] if x["cell"] == c), {}) or {}).get("face_digest")]
     if digests_moved:
         print("STALE: input faces moved since this pricing was published (" + ", ".join(digests_moved) + ")")
+        return 3
+    # a cost face that moved is an input move too, not an arithmetic error --
+    # the row's own word is unchanged, only the charges printed beside it.
+    costs_moved = [c for c in moved
+                   if (next((x for x in a["faces"] if x["cell"] == c), {}) or {}).get("measured_costs")
+                   != (next((x for x in b["faces"] if x["cell"] == c), {}) or {}).get("measured_costs")]
+    if costs_moved:
+        print("STALE: measured cost face moved since this pricing was published ("
+              + ", ".join(costs_moved) + ")")
         return 3
     print("CHECK FAILED: same inputs, different arithmetic on " + (", ".join(moved) or "(summary)"))
     return 3
@@ -562,6 +633,34 @@ def selftest():
     r7 = price_cell(p7, cell="empty")
     add("a face with no arms is priced as unknown, not worth-it",
         r7["verdict_cost"] == FACE_WORD_UNMEASURED and r7["reverify_worth_it"] is None)
+
+    # 8. a measured cost face lands beside the reading, never inside the word
+    p8 = {"cell": CMDTY_COST_CELL, "verdict": "UNSTABLE_ACROSS_PARAMS",
+          "config": {"type": "robust", "target_edge_pp": 5.0},
+          "coverage": {"start": "2008-01-01", "end": "2026-11-26"},
+          "arms": [_arm("60d", 1.52, 3.86), _arm("250d", 5.19, 3.66, "GO")]}
+    cost_bag = {CMDTY_COST_CELL: {
+        "rel": "results/bench_cmdty_impact_funding.json", "digest": "d" * 12,
+        "cutoff": "2026-11-26", "variant": "250d",
+        "spread_ann_pp": 0.0356, "impact_ann_pp": 0.0045, "funding_ann_pp": 0.2087,
+        "total_ann_pp": 0.2488, "net_excess_mid_pp": 1.775,
+        "face_verdict": "COSTS_WERE_NEVER_THE_GAP"}}
+    r8 = price_cell(p8, cell=CMDTY_COST_CELL, cost_index=cost_bag)
+    add("a measured cost face is attached to its card",
+        (r8.get("measured_costs") or {}).get("total_ann_pp") == 0.2488)
+    add("the reading prints the three parts, the total and the net excess",
+        all(s in r8["reading"] for s in ("0.0356", "0.0045", "0.2087", "0.2488", "1.775",
+                                         "COSTS_WERE_NEVER_THE_GAP")))
+    add("the cost line does not move the verdict word or the price line",
+        r8["verdict_cost"] == FACE_WORD_MEASURED
+        and r8["price_line"] == price_cell(p8, cell=CMDTY_COST_CELL)["price_line"])
+
+    # 9. absent cost face -> nothing printed, and no zero invented
+    r9 = price_cell(p8, cell=CMDTY_COST_CELL, cost_index={})
+    add("a card with no measured cost face prints no cost sentence and no zero",
+        "measured_costs" not in r9 and "pp/年；补上后" not in r9["reading"])
+    add("an absent cost face reads as unmeasured, never as a free cost",
+        cmdty_cost_index(path=os.path.join(ROOT, "results", "__no_such_cost_face__.json")) == {})
 
     passed = sum(1 for _, ok in checks if ok)
     for name, ok in checks:

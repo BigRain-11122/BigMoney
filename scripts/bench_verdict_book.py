@@ -97,8 +97,15 @@ TO_ORDER_FACES = {
     # r2222: the commodity pair's size was the one line this page could only fill with
     # "未测". scripts/bench_cmdty_capacity.py now prices it from the contracts' own volume
     # and open interest, on the card's own vol-target notional (not the raw book).
-    "census_commodity": {"capital": None, "capacity": "results/bench_cmdty_capacity.json", "accounts": ()},
-    "robust_tsmom_commodity": {"capital": None, "capacity": "results/bench_cmdty_capacity.json", "accounts": ()},
+    # r2227: and the "资本" half of "今天卡在：证据与资本" now has a face too -- the same
+    # ruler the index pair uses (one lot's annualised vol / 8%), applied per commodity leg,
+    # with margin printed as unpriced instead of free.
+    "census_commodity": {"capital": "results/bench_cmdty_open_capital.json",
+                         "capacity": "results/bench_cmdty_capacity.json",
+                         "accounts": ("AU", "RB", "SC")},
+    "robust_tsmom_commodity": {"capital": "results/bench_cmdty_open_capital.json",
+                               "capacity": "results/bench_cmdty_capacity.json",
+                               "accounts": ("AU", "RB", "SC")},
 }
 
 # the two words this book treats as "still alive"
@@ -432,6 +439,7 @@ def face_cost_index(path=None):
                 "line": r["price_line"],
                 "verdict_cost": r.get("verdict_cost"),
                 "worth": r.get("reverify_worth_it"),
+                "measured_costs": r.get("measured_costs"),
                 "rel": "results/bench_face_verdict_cost.json",
             }
     return out
@@ -469,8 +477,18 @@ def to_order_blockers(card_id, row_verdict, payload, loader=None, face_rel=None,
             cost = bag["cost_bp_side"]
             break
     if cost is not None:
-        out.append({"what": "成本", "text": f"按 {cost:g} bp/边计；无冲击曲线、无保证金资金成本",
-                    "source": face_rel})
+        mc = ((cost_index or {}).get(card_id) or {}).get("measured_costs") or {}
+        if isinstance(mc.get("total_ann_pp"), (int, float)):
+            text = (f"按 {cost:g} bp/边计；另两项已实测：价差 {mc['spread_ann_pp']:g} + 冲击 "
+                    f"{mc['impact_ann_pp']:g} + 资金 {mc['funding_ann_pp']:g} = "
+                    f"{mc['total_ann_pp']:g} pp/年（{mc.get('variant')} 臂）；"
+                    f"补上后 8% 目标下超额 {mc.get('net_excess_mid_pp')} pp/年，面判 "
+                    f"{mc.get('face_verdict')}——成本不是缺口")
+            src = (face_rel or "") + "；成本取自 " + str(mc.get("rel"))
+        else:
+            text = f"按 {cost:g} bp/边计；无冲击曲线、无保证金资金成本"
+            src = face_rel
+        out.append({"what": "成本", "text": text, "source": src})
 
     cap_rel = spec.get("capital")
     if cap_rel:
@@ -487,11 +505,22 @@ def to_order_blockers(card_id, row_verdict, payload, loader=None, face_rel=None,
                 if not fund:
                     continue
                 state = (a.get("executable_ticket") or {}).get("state")
+                first = fund.get("first_rung_cny")
+                gap = fund.get("gap_cny")
+                pct = fund.get("gap_pct_of_capital")
+                # r2227: a leg whose one lot already fits prints the money left over, not
+                # "差 -26,787" -- a negative gap read as a deficit is how a fitting leg gets
+                # counted as a blocker.
+                if isinstance(gap, (int, float)) and gap <= 0:
+                    head = (f"首档 1 手要 ￥{first:,.0f}，本金 ￥{a.get('capital_cny'):,.0f} 够，"
+                            f"余 ￥{abs(gap):,.0f}（{abs(pct or 0.0):.2f}%）")
+                else:
+                    head = (f"首档 1 手要 ￥{first:,.0f}，"
+                            f"本金 ￥{a.get('capital_cny'):,.0f}，差 ￥{gap:,.0f}"
+                            f"（{pct:.2f}%）")
                 out.append({
                     "what": f"资本线 {acct}",
-                    "text": (f"首档 1 手要 ￥{fund.get('first_rung_cny'):,.0f}，"
-                             f"本金 ￥{a.get('capital_cny'):,.0f}，差 ￥{fund.get('gap_cny'):,.0f}"
-                             f"（{fund.get('gap_pct_of_capital'):.2f}%）；可执行票状态 {state}"),
+                    "text": f"{head}；可执行票状态 {state}",
                     "source": f"{cap_rel} @{cap.get('generated')}",
                     "stamp": f"{cap_rel}#{digest_of(os.path.join(ROOT, cap_rel))}",
                 })
@@ -932,6 +961,30 @@ def selftest():
         loader=_missing, cost_index={})
     checks.append(("an unpriced obstacle prints no price (silence is not 'free to clear')",
                    not any("复验的价" in b["text"] for b in unpriced)))
+
+    # r2306: the cost line used to say "no impact model, no funding charge" over a card
+    # whose charges have since been measured. The reading now carries the measured total;
+    # the word and the row are untouched, and a card without a measured face still says
+    # what it does not know.
+    mc = {"rel": "results/bench_cmdty_impact_funding.json", "variant": "250d",
+          "spread_ann_pp": 0.0356, "impact_ann_pp": 0.0045, "funding_ann_pp": 0.2087,
+          "total_ann_pp": 0.2488, "net_excess_mid_pp": 1.766,
+          "face_verdict": "COSTS_WERE_NEVER_THE_GAP"}
+    b_cost = to_order_blockers("robust_tsmom_commodity", "GO",
+                               {"verdict": "UNSTABLE_ACROSS_PARAMS", "criteria": {"cost_bp_side": 3.0}},
+                               loader=_missing,
+                               cost_index={"robust_tsmom_commodity": {"line": "-", "measured_costs": mc}})
+    checks.append(("a card with measured charges prints them instead of 'no impact, no funding'",
+                   any(b["what"] == "成本" and "0.2488" in b["text"]
+                       and "无冲击曲线" not in b["text"]
+                       and "bench_cmdty_impact_funding.json" in (b.get("source") or "")
+                       for b in b_cost)))
+    b_nocost = to_order_blockers("robust_tsmom_commodity", "GO",
+                                 {"verdict": "UNSTABLE_ACROSS_PARAMS", "criteria": {"cost_bp_side": 3.0}},
+                                 loader=_missing,
+                                 cost_index={"robust_tsmom_commodity": {"line": "-"}})
+    checks.append(("a card with no measured charges keeps the plain cost line, no invented zero",
+                   any(b["what"] == "成本" and "无冲击曲线" in b["text"] for b in b_nocost)))
     cap_fake = {"generated": "2026-11-28T09:13:00+08:00",
                 "accounts": {"IC": {"capital_cny": 1000000.0,
                                     "funding": {"first_rung_cny": 1159598.62, "gap_cny": 159598.62,
