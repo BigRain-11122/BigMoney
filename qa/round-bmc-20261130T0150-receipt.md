@@ -50,6 +50,7 @@ so the stale-takeover window is open on all 12 registered face(s)
 | 块面 | 判 | 本机动作 |
 |---|---|---|
 | C1_book_positions | **FIXABLE_HERE** | `python scripts/etf_book_positions.py` → `results/etf_book_positions.json`（无指定单写手，fail-open）。**下一轮 P0** |
+| — | 复算 | 上两行的机械证据可原地重跑：`lane_io.C_SINGLE_WRITER_HOSTS["results/strategy_scorecard.json"]=="bm-a"`、`.get("results/etf_book_positions.json") is None`；`strategy_scorecard.py:1880-1881` 导入并以 `shared_derive_write_allowed("results/strategy_scorecard.json")` 守卫；`paper_equity_recheck.py:338` 读该面（本轮断言 True，rc=0） |
 | C5_paper_recon | STALE_UPSTREAM_COPY | 读者面 `results/strategy_scorecard.json` 属 `C_SINGLE_WRITER_HOSTS=bm-a`（`scripts/strategy_scorecard.py:1880` → `config.lane_io.shared_derive_write_allowed`）；账面差 34,238.82 CNY 全额由 11-28 22:20 台账重述解释。清法＝bm-a 重 derive，或接管窗内 bm-c 接管 |
 | W1_supply | HUMAN_GAP | 补预注册问题进 WORK-BANK（对端 r2300 已查：171 行 answered 仍读 queued，翻转不清红） |
 | G6_ingest | PRODUCER_DEFECT | 探针自比自（`FLUXGROUP vs FLUXGROUP`），重 derive 不能清，须改探针输入 |
