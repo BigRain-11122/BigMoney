@@ -1,0 +1,167 @@
+{
+ "face": "etf_book_effective_bets",
+ "generated": "2026-11-29T08:59:10+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "inputs": {
+  "panel_names": 1648,
+  "bars": 5290,
+  "flips_repaired": 169,
+  "cost_per_side": 0.0008,
+  "rebal": 20,
+  "n_hold": 5,
+  "start": "2020-01-03"
+ },
+ "arms": {
+  "A_published": {
+   "cagr": 0.092798,
+   "vol": 0.103707,
+   "sharpe": 0.9427,
+   "maxdd": -0.125438,
+   "worst_year": -0.009392,
+   "years": 6.8994,
+   "bars": 1672,
+   "turnover": 1.2595,
+   "is": {
+    "cagr": 0.05373,
+    "vol": 0.107266,
+    "sharpe": 0.5605,
+    "maxdd": -0.125438,
+    "worst_year": -0.009392,
+    "years": 3.9863,
+    "bars": 969
+   },
+   "oos": {
+    "cagr": 0.149466,
+    "vol": 0.098647,
+    "sharpe": 1.5208,
+    "maxdd": -0.091339,
+    "worst_year": 0.010681,
+    "years": 2.9021,
+    "bars": 703
+   },
+   "same_vol_cagr": 0.092798,
+   "same_vol_k": 1.0
+  },
+  "B_cap2": {
+   "cagr": 0.07746,
+   "vol": 0.077612,
+   "sharpe": 1.0392,
+   "maxdd": -0.097431,
+   "worst_year": -0.038266,
+   "years": 6.8994,
+   "bars": 1672,
+   "turnover": 1.2643,
+   "is": {
+    "cagr": 0.042034,
+    "vol": 0.075,
+    "sharpe": 0.6073,
+    "maxdd": -0.097431,
+    "worst_year": -0.038266,
+    "years": 3.9863,
+    "bars": 969
+   },
+   "oos": {
+    "cagr": 0.128653,
+    "vol": 0.081081,
+    "sharpe": 1.5959,
+    "maxdd": -0.073947,
+    "worst_year": -0.012335,
+    "years": 2.9021,
+    "bars": 703
+   },
+   "same_vol_cagr": 0.103387,
+   "same_vol_k": 1.3362
+  },
+  "C_cap1": {
+   "cagr": 0.068971,
+   "vol": 0.076987,
+   "sharpe": 0.94,
+   "maxdd": -0.131799,
+   "worst_year": -0.09293,
+   "years": 6.8994,
+   "bars": 1672,
+   "turnover": 1.2452,
+   "is": {
+    "cagr": 0.052352,
+    "vol": 0.07455,
+    "sharpe": 0.7477,
+    "maxdd": -0.112403,
+    "worst_year": -0.040002,
+    "years": 3.9863,
+    "bars": 969
+   },
+   "oos": {
+    "cagr": 0.092296,
+    "vol": 0.080312,
+    "sharpe": 1.1855,
+    "maxdd": -0.131799,
+    "worst_year": -0.09293,
+    "years": 2.9021,
+    "bars": 703
+   },
+   "same_vol_cagr": 0.092544,
+   "same_vol_k": 1.3471
+  }
+ },
+ "census": {
+  "class_bets": {
+   "n": 84,
+   "median": 1.9231,
+   "p10": 1.4706,
+   "p90": 2.7778,
+   "min": 1.0,
+   "max": 2.7778
+  },
+  "ret_bets": {
+   "n": 84,
+   "median": 1.2324,
+   "p10": 1.013,
+   "p90": 1.9351,
+   "min": 1.0008,
+   "max": 2.6499
+  },
+  "div_ratio": {
+   "n": 84,
+   "median": 1.1768,
+   "p10": 1.0171,
+   "p90": 1.4388,
+   "min": 1.0004,
+   "max": 2.0924
+  },
+  "class_bets_are_one": 6,
+  "class_bets_are_one_pct": 0.0714,
+  "n_rebalances": 84,
+  "backfilled_rebalances": 0
+ },
+ "current_book": {
+  "date": "2026-11-11",
+  "n_slots": 5,
+  "classes": {
+   "bond": 4,
+   "money": 1
+  },
+  "class_bets": 1.4706,
+  "top_class_share": 0.8,
+  "ret_bets": 1.9888,
+  "div_ratio": 1.286,
+  "window_vol": 0.002833,
+  "backfilled": false
+ },
+ "criteria": {
+  "same_vol_tol": 0.002,
+  "dd_gain_min": 0.01,
+  "same_vol_costly": 0.01
+ },
+ "verdict": "FREE_DIVERSIFICATION",
+ "verdict_reason": "B_cap2 at the book's own volatility earns +1.06 pp CAGR and buys back +2.80 pp of drawdown (sharpe +0.096) -- capping slots costs nothing a holder can feel",
+ "honest": [
+  "return bets and the diversification ratio are close-to-close while the book trades open-to-open; one bar of difference, the covariance structure is the question",
+  "the 'at book vol' column is constant daily leverage with zero financing cost and no leverage cap -- both omissions favour the diversifying arms, so a reading that still loses there is a real loss",
+  "class labels come from a keyword map plus a realised-vol cut: a Chinese ETF whose name carries no class word is bucketed by its own 60-bar vol, so the count is a measurement not a fact",
+  "the arms share one price history: three readings of one sample, not three independent experiments",
+  "the universe is today's listing (survivors); a name the source never served could not have been picked",
+  "back-filled rebalances are counted and printed -- a capped rule that quietly refilled its slots would read as more diverse than it is"
+ ],
+ "elapsed_sec": null,
+ "page_block_sha256": "464f88eb62bfbd0e"
+}
