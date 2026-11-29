@@ -3631,3 +3631,6 @@ esearch/BENCH-CMDTY-IMPACT-FUNDING.md、qa/cmdty-impact-funding-r2305.md。
 **产物**：scripts/bench_face_verdict_cost.py、scripts/bench_verdict_book.py、results/bench_face_verdict_cost.json、research/BENCH-FACE-VERDICT-COST.md、results/bench_verdict_book.json、research/BENCH-VERDICT-BOOK.md、qa/cmdty-cost-into-verdict-book-r2306.md。
 
 **如实一条（重派生顺带复活了整本陈旧的判决书）**：本次 ench_verdict_book 重生成把 evidence_cutoff 从 **2026-11-28 推到 2026-11-30**，全表读数与各面 digest 同步前进（如 basis_timing_size 10.16%→10.25%、fut_trend tsmom 6.21%→6.11%、ma_cross 13.38%→13.18%）——也就是说这本判决书在成本接线之前就已落后它自己的上游两趟。这不是成本改动的副作用（成本行只改了 robust_tsmom_commodity 一行），而是「派生面没有驱动者」的老病（r1322 族）在新的一张面上重演。结论不变（所有卡片分类 CANDIDATE/EXHAUSTED/OTHER 与判词逐字未变，--check 43/43、--verify rc0），但读者从现在起看到的是 11-30 的读数。
+
+
+**r2306 送达自证**：commit **82637a036d** 已推 origin/main（96fc7c3ac2..82637a036d，push rc0，未用 --no-verify，pre-commit/pre-push 爪均在岗——第一次 commit 被 pre-commit 爪拦下：心跳 GPU 面 25 键互相矛盾（free 与 gpu_free_vram_gb 差 204.8MiB），按 r1413 律用 Tools/gpu_face.py apply 以单次 nvidia-smi 探针重写 40 个键（4% / 1846 MiB used of 16384 MiB），复审计 findings=[] 后重提）；git rev-list --left-right --count origin/main...HEAD = **0 0** → 本地未达 origin commit 数=0；全量冒烟收口时跑到 **339 行 0 FAIL**（未跑完，进程仍在后台；本轮改动的两个脚本的冒烟腿尚未轮到，故不宣称全绿）。
