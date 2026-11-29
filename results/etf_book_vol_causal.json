@@ -1,0 +1,294 @@
+{
+ "arms": [
+  "reference_no_target",
+  "standing_8",
+  "causal_median",
+  "causal_rms",
+  "in_sample_const"
+ ],
+ "book": {
+  "cost_bp_side": 10.0,
+  "is_end": "2023-12-31",
+  "n_flip_repairs": 169,
+  "n_hold": 5,
+  "n_names": 1539,
+  "rebal": 20,
+  "target_vol": 0.08
+ },
+ "cell": "etf_book_vol_causal",
+ "checks": {
+  "C1_standing_arm_reproduces_the_parent": true,
+  "C2_const_ratio_pin_reproduces_the_parent_calibrated_arm": true,
+  "C3_no_arm_levers_up": true,
+  "C4_multiplier_is_finite_and_sane": true,
+  "C5_causal_arms_shrink_the_book": true,
+  "C6_verdict_follows_from_the_legs": true
+ },
+ "decision": {
+  "adopted": "causal_rms",
+  "because": "a causal multiplier (rms/median of realised/estimated over completed holds) is the only sizing change that could keep the label true without fitting; it is adopted only if all four legs pass",
+  "failed_legs": {
+   "causal_median": [
+    "inside_the_band_full",
+    "inside_the_band_oos"
+   ],
+   "causal_rms": []
+  },
+  "production_effect": "none: the production card's sizing stays standing_8 until its own face adopts the change and prices it; this face answers only whether the label can be made true without fitting",
+  "verdict": "THE_RULE_CAN_KEEP_ITS_OWN_PROMISE_CAUSALLY"
+ },
+ "evidence_cutoff": "2026-11-27",
+ "kind": "etf_book_vol_causal",
+ "limits": [
+  "the multiplier is learned from completed holds only; it cannot see the hold it is sizing, so it lags a regime break by one settlement interval",
+  "m is estimated on the equal-weight book the engine actually holds; a weight scheme that changes mid-hold would need its own settlement logic",
+  "the causal arms can only de-lever (cap 1.0); a rule allowed to lever up is a different, unpriced risk",
+  "delivered vol is measured on open-to-open equity; intraday vol is not in this face",
+  "the parent's in-sample arm is reproduced only as a pin -- it remains a counterfactual, never a target to run blind"
+ ],
+ "parent": {
+  "calibrated_target": 0.060894386298763085,
+  "const_ratio": 1.31375,
+  "face": "results/etf_book_vol_promise.json",
+  "standing_60_vol": 0.1051,
+  "standing_calibrated_vol": 0.0821
+ },
+ "results": {
+  "causal_median": {
+   "delivered_over_target": 1.2625,
+   "desc": "vol_target=8%, m = median(realised/estimated) over COMPLETED holds",
+   "gap_pp": 2.1000000000000005,
+   "legs": {
+    "active_enough": true,
+    "inside_the_band_full": false,
+    "inside_the_band_oos": false,
+    "m_does_not_drift": true,
+    "passed": false,
+    "sharpe_not_worse": true
+   },
+   "mean_scale": 0.6638733563789708,
+   "multiplier": {
+    "active_share": 0.9285714285714286,
+    "decisions": 84,
+    "drift_ratio": 0.1092847626583839,
+    "final_m": 1.0299018294825517,
+    "first_obs_at_decision": 1,
+    "implied_target": 0.07887399449463892,
+    "mean_m_first_half": 1.1372115615488083,
+    "mean_m_second_half": 1.0129316659525767,
+    "median_m": 1.0142760045636794
+   },
+   "stats": {
+    "cagr": 0.1098,
+    "cagr_is": 0.0597,
+    "cagr_oos": 0.1829,
+    "maxdd": -0.1044,
+    "maxdd_is": -0.088,
+    "maxdd_oos": -0.1044,
+    "neg_years": 1,
+    "sharpe": 1.124,
+    "sharpe_is": 0.67,
+    "sharpe_oos": 1.698,
+    "vol": 0.101,
+    "vol_is": 0.0968,
+    "vol_oos": 0.1064,
+    "worst_year": -0.0069
+   },
+   "turnover": 1.0303835014418081,
+   "vs_standing": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": 0.6153947828442917,
+     "lo_pp": -0.5440786276098313,
+     "n": 1671,
+     "point_pp": 0.03758953766045733,
+     "share_negative": 0.48
+    },
+    "cagr_pp": 0.03999999999999976,
+    "maxdd_pp": 0.11999999999999927,
+    "sharpe_delta": 0.04400000000000004,
+    "vol_pp": -0.40999999999999925
+   }
+  },
+  "causal_rms": {
+   "delivered_over_target": 1.01,
+   "desc": "vol_target=8%, m = rms(realised/estimated) over COMPLETED holds",
+   "gap_pp": 0.07999999999999952,
+   "legs": {
+    "active_enough": true,
+    "inside_the_band_full": true,
+    "inside_the_band_oos": true,
+    "m_does_not_drift": true,
+    "passed": true,
+    "sharpe_not_worse": true
+   },
+   "mean_scale": 0.5183526288032125,
+   "multiplier": {
+    "active_share": 0.9285714285714286,
+    "decisions": 84,
+    "drift_ratio": 0.0736697992237413,
+    "final_m": 1.353828516377261,
+    "first_obs_at_decision": 1,
+    "implied_target": 0.05820676587610373,
+    "mean_m_first_half": 1.4690431165144833,
+    "mean_m_second_half": 1.360819005069842,
+    "median_m": 1.3744106685172022
+   },
+   "stats": {
+    "cagr": 0.0834,
+    "cagr_is": 0.0411,
+    "cagr_oos": 0.1445,
+    "maxdd": -0.088,
+    "maxdd_is": -0.088,
+    "maxdd_oos": -0.078,
+    "neg_years": 1,
+    "sharpe": 1.072,
+    "sharpe_is": 0.561,
+    "sharpe_oos": 1.77,
+    "vol": 0.0808,
+    "vol_is": 0.0805,
+    "vol_oos": 0.0813,
+    "worst_year": -0.0053
+   },
+   "turnover": 0.8083594603030942,
+   "vs_standing": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": -0.5045895945916492,
+     "lo_pp": -4.916180572000837,
+     "n": 1671,
+     "point_pp": -2.4694145537505565,
+     "share_negative": 0.99
+    },
+    "cagr_pp": -2.5999999999999996,
+    "maxdd_pp": 1.7600000000000005,
+    "sharpe_delta": -0.008000000000000007,
+    "vol_pp": -2.43
+   }
+  },
+  "in_sample_const": {
+   "delivered_over_target": 1.02625,
+   "desc": "vol_target=8 pct, m = 1.313750 (the parent's own in-sample ratio; pin, not a rule)",
+   "gap_pp": 0.21000000000000046,
+   "legs": {
+    "active_enough": false,
+    "inside_the_band_full": true,
+    "inside_the_band_oos": true,
+    "m_does_not_drift": false,
+    "passed": false,
+    "sharpe_not_worse": true
+   },
+   "mean_scale": 0.5497565682425223,
+   "multiplier": null,
+   "stats": {
+    "cagr": 0.0867,
+    "cagr_is": 0.0444,
+    "cagr_oos": 0.148,
+    "maxdd": -0.0812,
+    "maxdd_is": -0.067,
+    "maxdd_oos": -0.0812,
+    "neg_years": 1,
+    "sharpe": 1.096,
+    "sharpe_is": 0.599,
+    "sharpe_oos": 1.756,
+    "vol": 0.0821,
+    "vol_is": 0.0807,
+    "vol_oos": 0.0839,
+    "worst_year": -0.0049
+   },
+   "turnover": 0.8575454280073534,
+   "vs_standing": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": -0.4397003917858984,
+     "lo_pp": -4.125459732958719,
+     "n": 1671,
+     "point_pp": -2.1467140767712163,
+     "share_negative": 0.993
+    },
+    "cagr_pp": -2.2699999999999996,
+    "maxdd_pp": 2.4400000000000004,
+    "sharpe_delta": 0.016000000000000014,
+    "vol_pp": -2.2999999999999994
+   }
+  },
+  "reference_no_target": {
+   "delivered_over_target": 2.045,
+   "desc": "vol_target=None, the un-de-levered book",
+   "gap_pp": 8.36,
+   "mean_scale": 1.0,
+   "multiplier": null,
+   "stats": {
+    "cagr": 0.149,
+    "cagr_is": 0.1022,
+    "cagr_oos": 0.2172,
+    "maxdd": -0.1604,
+    "maxdd_is": -0.1418,
+    "maxdd_oos": -0.1604,
+    "neg_years": 0,
+    "sharpe": 0.966,
+    "sharpe_is": 0.685,
+    "sharpe_oos": 1.383,
+    "vol": 0.1636,
+    "vol_is": 0.1683,
+    "vol_oos": 0.157,
+    "worst_year": 0.0139
+   },
+   "turnover": 1.5309523809523808
+  },
+  "standing_8": {
+   "delivered_over_target": 1.31375,
+   "desc": "vol_target=8%, 60-bar covariance (published)",
+   "gap_pp": 2.51,
+   "mean_scale": 0.6982960809616301,
+   "multiplier": null,
+   "stats": {
+    "cagr": 0.1094,
+    "cagr_is": 0.0581,
+    "cagr_oos": 0.1843,
+    "maxdd": -0.1056,
+    "maxdd_is": -0.088,
+    "maxdd_oos": -0.1056,
+    "neg_years": 1,
+    "sharpe": 1.08,
+    "sharpe_is": 0.621,
+    "sharpe_oos": 1.688,
+    "vol": 0.1051,
+    "vol_is": 0.1031,
+    "vol_oos": 0.1079,
+    "worst_year": -0.0072
+   },
+   "turnover": 1.082465217182492
+  }
+ },
+ "rule": {
+  "active_share": 0.5,
+  "drift_tol": 0.5,
+  "min_obs": 6,
+  "preference": [
+   "causal_rms",
+   "causal_median"
+  ],
+  "sharpe_tol": 0.02,
+  "vol_tol_full_pp": 1.0,
+  "vol_tol_oos_pp": 1.5
+ },
+ "sentence": "这本书承诺 8% 波动、交付 10.51%。只用「已经走完的持仓」学到倍率后，rms 臂交付 8.08%（差 0.08pp），median 臂交付 10.10%（差 2.10pp）——causal_rms 四条腿全过，年化代价 -2.60pp（对 standing_8），所以标签可以改成真话。",
+ "verdicts": {
+  "adopted_arm": "causal_rms",
+  "delivered_vol_pct": {
+   "causal_median": 10.100000000000001,
+   "causal_rms": 8.08,
+   "in_sample_const": 8.21,
+   "reference_no_target": 16.36,
+   "standing_8": 10.51
+  },
+  "promise": "THE_RULE_CAN_KEEP_ITS_OWN_PROMISE_CAUSALLY",
+  "standing_costs_pp": -2.5999999999999996
+ },
+ "zeros": {
+  "engine_runs_outside_book": 0,
+  "ledger_trials_added": 0,
+  "network": "zero"
+ }
+}
