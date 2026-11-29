@@ -3886,7 +3886,9 @@ esearch/*-BOARD.md 等自动面改动属调度器/审计自写面，随同一次
 **自检**：`bench_face_verdict_cost` **28/28**、`bench_verdict_book` **43/43**、`work_bank_apply` **30/30**、`work_bank_supply_truth` **15/15**；
 S6 `--only=bench_face_verdict_cost,bench_verdict_book` **2/2 rc0**（两面逐字节可再生，modulo generated）；`work_bank_apply check` **CHECK OK**。
 
-**没做（如实记）**：①全量冒烟 07:37 起（改动之后），轮末 **233 腿 / 0 FAIL** 仍在跑，未等到 summary；②S6 全链未跑（只跑两条相关腿）；③供给判词仍为**无题可取**（bank 21 / untaken 0）——第 22 张卡本轮没写，因为写卡必须配可跑脚本，否则就是 07:34 那种假供给；④`Bigmoney-LoopWatchdog` 的 S4U 仍被拒（`拒绝访问`），r2311 起 carried。
+**收尾追加（同轮，第二次提交）**：`work_bank_supply_truth` 原来**有读者没写者**——`block_red_triage` 数它的行来判供给红，但 S6 链里没有一条腿刷新它，它停在最后一次手跑的状态（r1282 孤儿面）。补 `--verify`（真漂移检查：用今天的 bank+queue 字节重建再逐字比对，`generated` 不算读数）并接链，负控实弹=把卡状态改回 `open` → `STALE ... : rows` rc3，`git checkout` 还原 → `OK` rc0，银行零残留。自检 15→**18/18**，链 `--only=work_bank_supply_truth,bench_verdict_book` **2/2 rc0**。
+
+**没做（如实记）**：①全量冒烟 07:37 起（改动之后），轮末 **274 腿 / 0 FAIL** 仍在跑，未等到 summary；②S6 全链未跑（只跑点名腿）；③供给判词仍为**无题可取**（bank 21 / untaken 0）——第 22 张卡本轮没写，因为写卡必须配可跑脚本，否则就是 07:34 那种假供给；④`Bigmoney-LoopWatchdog` 的 S4U 仍被拒（`拒绝访问`），r2311 起 carried。
 
 **S7 收口实况**：`register_loop_task` phase ok（pin=0 no-op、下次 07:40）；`Bigmoney-LoopWatchdog` 重建、S4U 拒（carried）；pre-commit / pre-push 两爪 LF 归一后重装 **MATCH**；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；孤儿面=0。
 **本地未达 origin commit 数=0**。

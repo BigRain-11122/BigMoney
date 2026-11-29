@@ -281,6 +281,27 @@ def selftest():
     checks.append(("a card naming a face that is not on disk is untaken",
                    build(missing, {"cells": []}, root=d)["rows"][0]["state"] == UNTAKEN))
 
+    # r2314: the face has a reader in block_red_triage but no writer in the chain,
+    # so its drift check must actually compare against a fresh build (r1282/r1850).
+    import tempfile as _tf
+    d2 = _tf.mkdtemp()
+    pub = build(bank, queue)
+    pub["generated"] = "2026-01-01T00:00:00+08:00"
+    p_ok = os.path.join(d2, "same.json")
+    with io.open(p_ok, "w", encoding="utf-8") as f:
+        json.dump(pub, f, ensure_ascii=False)
+    checks.append(("a face matching a fresh build verifies (generated is not a reading)",
+                   verify(p_ok, bank, queue) == 0))
+    pub2 = json.loads(json.dumps(pub))
+    pub2["supply"]["untaken"] = 7
+    p_bad = os.path.join(d2, "moved.json")
+    with io.open(p_bad, "w", encoding="utf-8") as f:
+        json.dump(pub2, f, ensure_ascii=False)
+    checks.append(("a face whose supply count moved verifies STALE",
+                   verify(p_bad, bank, queue) == 3))
+    checks.append(("a missing face verifies STALE, not OK",
+                   verify(os.path.join(d2, "nope.json"), bank, queue) == 3))
+
     bad = [n for n, ok in checks if not ok]
     for n, ok in checks:
         print(("PASS " if ok else "FAIL ") + n)
@@ -288,14 +309,62 @@ def selftest():
     return 0 if not bad else 3
 
 
+def verify(out_json=None, bank=None, queue=None, root=None):
+    """Published face vs a fresh build from the bank+queue bytes on disk.
+
+    A check that only re-runs its own selftest can never say "I am out of date"
+    (r1850): this one re-derives from today's inputs and compares.  The face has a
+    reader (`block_red_triage` counts its rows) but had no writer in the S6 chain,
+    so it used to sit on whatever state the last manual run left behind (r1282).
+    """
+    out = out_json or OUT_JSON
+
+    def _show(p):
+        try:
+            return os.path.relpath(p, root or ROOT)
+        except ValueError:          # a temp face on another drive is still a face
+            return p
+
+    if not os.path.exists(out):
+        print("STALE face missing: %s" % _show(out))
+        return 3
+    try:
+        with io.open(out, encoding="utf-8") as f:
+            pub = json.load(f)
+    except (OSError, ValueError) as exc:
+        print("STALE face unreadable: %s" % exc)
+        return 3
+    fresh = build(bank if bank is not None else _load(BANK),
+                  queue if queue is not None else _load(QUEUE),
+                  root=root)
+
+    def _strip(d):
+        return {k: v for k, v in (d or {}).items() if k != "generated"}
+
+    if json.dumps(_strip(fresh), sort_keys=True, ensure_ascii=False) == \
+            json.dumps(_strip(pub), sort_keys=True, ensure_ascii=False):
+        print("OK supply face matches a fresh build of the bank+queue")
+        return 0
+    moved = [k for k in ("bank_items", "queue_cells", "counts", "supply", "rows", "off_bank")
+             if json.dumps(_strip(fresh).get(k), sort_keys=True) !=
+                json.dumps(_strip(pub).get(k), sort_keys=True)]
+    print("STALE supply face differs from a fresh build (bank or queue moved): %s"
+          % ", ".join(moved))
+    return 3
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check", action="store_true", help="offline selftest")
+    ap.add_argument("--verify", action="store_true",
+                    help="drift check: published face vs a fresh build (rc3 = STALE)")
     ap.add_argument("--quiet", action="store_true")
     a = ap.parse_args(argv)
 
     if a.check:
         return selftest()
+    if a.verify:
+        return verify()
 
     report = build(_load(BANK), _load(QUEUE))
     import datetime

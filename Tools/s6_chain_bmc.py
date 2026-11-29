@@ -3028,6 +3028,14 @@ LEGS = [
     ("bench_verdict_book",
      ["python", "scripts/bench_verdict_book.py", "--verify"],
      ["python", "scripts/bench_verdict_book.py"]),
+    # r2314: the bank-supply face has a reader (`block_red_triage` counts its rows to
+    # decide the supply red) but had no writer here, so it kept whatever state the last
+    # manual run left behind -- the r1282 orphan shape.  Its --check is a selftest (green
+    # by construction); --verify is the drift check that compares the published rows
+    # against a fresh build of the bank+queue bytes and says STALE when they part.
+    ("work_bank_supply_truth",
+     ["python", "scripts/work_bank_supply_truth.py", "--verify"],
+     ["python", "scripts/work_bank_supply_truth.py"]),
     # r2223: the CEO page's ⑪ section quotes the answer book above, but the page leg runs
     # EARLIER in this chain -- so on the trip where the book (or the capacity face the book
     # quotes) actually rewrites, the page a reader opens still carries the previous book.
