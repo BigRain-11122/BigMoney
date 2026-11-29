@@ -63,5 +63,5 @@ def _iso_t(ts):
 ## 下轮指针
 
 1. 无竞争窗：把 `_iso_t` 换成 `STRICT_ISO` + 跑一次 `--write` 复验 `ALL_CLEAN`（同时顺手把 `bm-c.json` 的 `ts` 写正）。
-2. 找到那个丢 `+` 的写入路径（不是 `heartbeat_write.py`，它只读不拼）——grep 全仓 `"T" +` / `strftime` 拼接点。
+2. **丢 `+` 的写入路径已查明不在脚本里**：`heartbeat_write.py` 从不自造 `ts`（它只把调用方 `fields` 的键 merge 进 `hb`，第 264/278/296 行），校验在第 306 行；对全仓 143 个带 `+08:00` 字面量的文件扫过拼接构造点（`strftime(...) + "08:00"`、f-string 尾接偏移），**0 命中** —— 所以坏值是**会话内联一行 python 手写的**，这正是三轮三种形态的成因。修法不是改某个脚本，而是：`ts` 只允许由 `heartbeat_write.write()` 自取（在写手内部补 `hb.setdefault("ts", now)` 并拒绝调用方传入不同形态），或至少把调用方传的 `ts` 一律覆盖。
 3. 审计器接一条冒烟腿（共享面，等窗）。
