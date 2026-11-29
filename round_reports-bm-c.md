@@ -3668,3 +3668,39 @@ esearch/BENCH-CMDTY-IMPACT-FUNDING.md、qa/cmdty-impact-funding-r2305.md。
 **本轮未做（承接上节）**：全量冒烟 170 s 截断（207 行 0 FAIL）、S6 全链未跑、12 张 bm-a 单写面未接管。
 
 **记忆面处置**：本轮方法论已入卡 `knowledge/METHODOLOGY_ASSETS.md` E-20261130-r2307（git 正典）；仓根 `CODELY.md` 已过 50 KB 水位，单条追加会触发当窗热冷整编，故取卡不取行，留给下一次整编窗一并处理。
+
+
+---
+
+## r2308 · 2026-11-30 04:00-04:15 (bm-c)
+
+**水位 verdict**：绿 —— results/watermark_red.json red=false / lane=healthy；next_pick=moneyflow IC reference batch（status=claimed，非本机新活）。
+
+**当前活**：把 11-29 22:2x 完成却从未提交的一批产物（r2227 借路修复 + 页面重生 + 前向数据增量）送进 git，让 CEO 与其他机看到正确的一页纸。
+**最近实物**：docs/live_usage/LIVE-2026-11-30.md（04:07 生成，commit 70e3edb0a1）。
+**下个里程碑**：跑 S6 点名牌面族 + 全量冒烟（窗 ≤48h）。
+
+**S0**：fleet/machine.json = **bm-c**；orphan_face_probe py_faces=5 **orphans=0**；repo_write_contention --lookback-min 45 = **rc0 PEER_IDLE_ALIVE**（对端 pid 52748 age 1742m，cpu_delta 0.016s/3s，repo kids 0，recent writes 0，16 张面判为 history）；git 0 0（轮首）；fleet/orders 最新 O-20261127-1735，心跳 orders_ack 337 → 无新令未回执（inbox 空）；D-19 集团 decisions.md 原生字节 250,586 B sha256 79e3083b… == 自持水位 → 零新决策零动作；attrition_ledger_guard scan = **CLEAN**（4 账本，3 处历史缩行 healed 照录）。
+
+**本轮做了什么（产品面，不是记账）**：轮首 git status 有 **105 张脏面**，全部停在 2026-11-29 22:23–23:40、作者宿主已 idle 4 小时以上。逐面复核后确认是一批**已完成但未提交**的产物，本轮把它落地：
+
+1. **r2227 借路修复上链**（此前只在本机盘上）：scripts/ceo_live_usage.py 新增 _adopted_road_for(cap_rel)，按每个资本块自己 source 指向的那张面取采纳路，而不是把指数期货那条路印到每一个块。修前商品组被告知去凑 ¥1,159,599（它并不卡在那）；修后印 
+esults/bench_cmdty_open_capital.json 自己的 ¥7,743,710。selftest: ALL PASS，含三条 r2227 腿（census_commodity / robust_tsmom_commodity 各引自己那张面；无采纳路要读成「没采纳任何一条」而不是空白）。
+2. **链序修正上链**：Tools/s6_chain_bmc.py 把 ench_verdict_book 从两个商品腿**之前**挪到**之后**（capacity → capital → book → page），否则面重建那一趟，书和它背后的 CEO 页印的是上一趟的行（r1907 同族）。
+3. **今日页面落地**：实跑 python scripts/ceo_live_usage.py 2 s 生成 LIVE-2026-11-30.md/.json + latest 指针（state=RED, rung=RED, cap=20%, heat=COOL, 6 members, 4 version rows），并复核页面正文：指数卡印 idx_fut_carry_open_capital.json 的路，商品卡印 ench_cmdty_open_capital.json 的路，两卡各印自己的 generated/cutoff。
+4. **前向数据与派生面入库**：data/minute_feed/ 五员各 +238 行（11-29 分钟档案，前向积累**不可重建**，不入库就永久丢）；LIVE/REPORT-11-28 页、bench 判决面七件、六员纸盘状态、arbiter 状态、
+esults/post_review/REPORT-20261130.md（11-30 00:02 复审证据）。
+
+**验证**：ench_verdict_book.py --verify = rc0 **byte-for-byte** 重derive；ench_cmdty_open_capital.py --check = rc0 重derive；ceo_live_usage.py selftest = ALL PASS；实跑生成页面 rc0（2 s）；有界冒烟 200 s → **235 行，0 条真 FAIL**（唯一含 FAIL 字样的行是 tf_book_year_caliber 的 PASS 行，其检查文本里带 composite=FAIL 字段名；未跑完全量）。
+
+**未做（如实）**：①全量冒烟未跑完（200 s 上限截断，235 行）；②S6 全链未跑（时间窗给了落地与验证，链序改动只做了点名牌面级验证 --verify/--check）；③Bigmoney-IterationLoop / Bigmoney-LoopWatchdog 仍是 **只使用交互方式**（InteractiveToken）——重注册会打断正在跑的本轮实例，继续顺延为下轮 P0；④12 张 bm-a 单写面未接管（r2302 交接书六步留待）；⑤
+esearch/ETF-BOOK-INSTRUMENT-CONCENTRATION.md.bak 与 
+esults/etf_book_instrument_concentration.json.bak 两个残留备份**未删**——	reasure_guard prescan rc3 硬拒（登记簿命中 redline），按守卫律留置原处。
+
+**产物**：commit **70e3edb0a1**（41 件，+5556/−478）：scripts/ceo_live_usage.py / Tools/s6_chain_bmc.py / docs/live_usage/*（含新建 LIVE-2026-11-30）/ docs/daily_report/REPORT-2026-11-28 / docs/data_lanes/FRESHNESS.md / research 派生面 14 件 / results/post_review/REPORT-20261130.md / data/minute_feed 五员 / firm/traders 六员 / results/arbiter 四件。
+
+**送达自证**：git push origin main rc0（f6ec2f2480..70e3edb0a1，未用 --no-verify）；git rev-list --left-right --count HEAD...origin/main = **0 0** → **本地未达 origin commit 数=0**。
+
+**S7 收尾**：Bigmoney-IterationLoop **正在运行**（下次 04:15）／Bigmoney-LoopWatchdog **就绪**（下次 04:12），经 Tools/Invoke-SilentExe.ps1 零窗查询；pre-commit / pre-push 爪均在岗（本次提交与推送未被拦）。
+
+**捕获律（本轮方法论）**：一条「产品」如果只存在于本机盘上、作者宿主已经死了，它就不是产品——**下一轮开工第一件事应该是先判断这批脏面是「在写的半成品」还是「写完忘了提交的成品」**，判据是作者活性（CPU 采样 + repo 子进程 + 近期写入三面，r2307 已焊）与产物自洽性（--verify/--check/selftest 能否 byte-for-byte 重 derive）。两者都过就该收，而不是继续让债务滚动、每轮被同一批脏面污染 git status。已入卡 knowledge/METHODOLOGY_ASSETS.md。

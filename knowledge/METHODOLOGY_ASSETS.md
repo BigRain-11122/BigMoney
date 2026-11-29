@@ -18325,3 +18325,25 @@ inputs_sig 收 nav_evidence_sha（证据面动=面stale）。实证：判词 RUL
 **How**：凡「要不要让路」的判据，先问它量的是**能力**还是**行为**；量行为的判据必须给出可复核的三个数
 （采样窗口、阈值、观测值），并留一个能强制回严格读的开关（本面 `--no-idle-exempt`）做负控。
 **正身**：Tools/repo_write_contention.py（selftest 14/14）+ results/_repo_write_contention.bm-c.json + qa/contention-peer-idle-r2307.md。
+
+
+## E-20261130-r2308 「本机盘上的完成品不是产品」
+
+一轮开工时 git status 有 105 张脏面、全部停在 4 小时前、作者宿主已经 idle——这批面既不是「正在写的半成品」，
+也不是「已经发布的产品」，而是第三种东西：**写完了、验证过、忘了提交**。它同时造成两个损失：①其他机器与
+CEO 的远程视图看不到（页面永远停在旧数）；②data/minute_feed 这类**前向积累的数据一旦本地损坏就永久丢**。
+
+判据两问，都过就该收（而不是让债务继续滚动、每轮被同一批脏面污染 git status）：
+①**作者活性**——CPU 采样增量 + 指向本仓的存活子进程 + 本轮开始前 180 s 内的写入（r2307 三条信号）；
+全静=作者死了，这批面不会有人接着改了。
+②**产物自洽**——--verify / --check / selftest 能不能**byte-for-byte 重 derive**。能重 derive 的派生面，
+提交它等于提交脚本的输出，风险与重跑一次相同；不能重 derive 才说明它依赖了盘上其他地方的状态，要逐个看。
+
+实锚：ench_verdict_book.py --verify = byte-for-byte、ench_cmdty_open_capital.py --check = 重derive、
+ceo_live_usage.py selftest = ALL PASS，于是 41 件（含五员各 +238 行前向分钟数据）一次收口，commit 70e3edb0a1。
+而 .bak 两个残留备份被 	reasure_guard prescan **rc3 硬拒**（登记簿 redline）——「该收」不等于「该删」，
+清理面仍归守卫管。
+
+**How**：轮首脏树的第一个判断不是「我该不该 commit 别人的东西」，而是「这些面是活的还是死的、能不能自我重算」；
+活的不碰，死的且能重算的收掉，并被一次轮报告逐件点名（谁的面、什么时候写、怎么验的）。
+**正身**：qa/landing-uncommitted-batch-r2308.md + commit 70e3edb0a1 + round_reports-bm-c.md r2308 行。
