@@ -1,0 +1,867 @@
+{
+ "arms": [
+  "standing_8",
+  "warm6_rms",
+  "warm3_rms",
+  "warm2_rms",
+  "shrink_k6",
+  "shrink_k3",
+  "const_pin"
+ ],
+ "book": {
+  "base_start": "2020-01-01",
+  "cost_bp_side": 10.0,
+  "n_flip_repairs": 169,
+  "n_hold": 5,
+  "n_names": 1539,
+  "rebal": 20,
+  "target_vol": 0.08
+ },
+ "cell": "etf_book_vol_causal_seed",
+ "checks": {
+  "C1_every_arm_is_scored_on_the_same_calendar": true,
+  "C2_no_arm_levers_up": true,
+  "C3_the_history_rules_really_differ_up_front": true,
+  "C4_verdict_follows_from_the_legs": true,
+  "C5_warmup_measured_on_every_episode": true,
+  "C6_the_control_is_not_a_candidate": true,
+  "P1_standing_arm_reproduces_the_parent": true,
+  "P2_reference_arm_reproduces_the_published_rule": true,
+  "P3_constant_size_control_reproduces_the_parent": true
+ },
+ "decision": {
+  "adopted": null,
+  "because": "the history rule is the only thing that changes; the evidence the rule is built from is the same completed-hold settlement in every arm, so a shorter warm-start is a statement about the prior, not about the estimator",
+  "best_history_arm": null,
+  "preference": "least aggressive history rule wins: a rule that needs more completed holds is preferred over one that needs fewer, and a shrunk prior is preferred last",
+  "production_effect": "none: the production card keeps standing_8 until its own face adopts a history rule and prices it",
+  "size_control": {
+   "arm": "const_pin",
+   "because": "the control has no history at all -- it is the same constant size every day. Whatever warm-up gap it closes is size; the difference between the adopted arm and the control is what learning earlier actually buys",
+   "const_m": 1.31375,
+   "disclosure": "this control was added AFTER the first run of this face, and it can only weaken the claim, never strengthen it",
+   "gap_closed_by_learning_pp": null,
+   "gap_closed_by_size_alone_pp": 1.6560000000000001,
+   "learning_over_size_pp": null,
+   "size_leg_pp": 1.0,
+   "warm_gap_pp": 1.1759999999999997
+  },
+  "size_leg_pp": 1.0,
+  "verdict": "THE_WARMUP_GAP_IS_SIZE_NOT_HISTORY"
+ },
+ "episodes": [
+  {
+   "first_live": "2020-07-06",
+   "n_decisions": 84,
+   "start": "2020-01-01",
+   "warm_bars": 119
+  },
+  {
+   "first_live": "2021-07-05",
+   "n_decisions": 72,
+   "start": "2021-01-04",
+   "warm_bars": 119
+  },
+  {
+   "first_live": "2022-07-06",
+   "n_decisions": 60,
+   "start": "2022-01-04",
+   "warm_bars": 119
+  },
+  {
+   "first_live": "2023-07-05",
+   "n_decisions": 48,
+   "start": "2023-01-03",
+   "warm_bars": 119
+  },
+  {
+   "first_live": "2024-07-04",
+   "n_decisions": 36,
+   "start": "2024-01-02",
+   "warm_bars": 119
+  }
+ ],
+ "evidence_cutoff": "2026-11-27",
+ "kind": "etf_book_vol_causal_seed",
+ "limits": [
+  "five episodes are five re-starts of the SAME book on the same panel: they share names, cost and regime history, so they are not five independent books",
+  "the real episode's warm-up is one historical winter (2020); the benefit leg is a statement about that winter, not a law about all winters",
+  "the arms differ only in the history rule; picks, weights, covariance window and cost are identical, so a Sharpe difference is the history rule's price",
+  "the shrunk arms are active from the first completed hold, so their 'warm-up gap' is measured against a promise they are already trying to keep -- that is the point of including them, not a defect of the measurement",
+  "no arm is allowed to lever up (cap 1.0), so 'the promise' here always means de-levering, never borrowing",
+  "the size control's multiplier is the parent's IN-SAMPLE ratio: it is a counterfactual size, not a deployable rule, so the honest reading is 'the gap is shaped like size', not 'run this constant tomorrow' -- a deployable constant needs its own calibration",
+  "the warm-up is score-only: it changes no production card, and the 8% label keeps its current meaning on the card until a face adopts something and prices it"
+ ],
+ "parent": {
+  "adopted_arm": "causal_rms",
+  "evidence_cutoff": "2026-11-27",
+  "face": "results/etf_book_vol_causal.json"
+ },
+ "reference_arm": "warm6_rms",
+ "results": {
+  "const_pin": {
+   "desc": "m = the parent's in-sample ratio (constant, no history): size control",
+   "first_live": null,
+   "full": {
+    "cagr": 0.0867,
+    "cagr_is": 0.0444,
+    "cagr_oos": 0.148,
+    "maxdd": -0.0812,
+    "maxdd_is": -0.067,
+    "maxdd_oos": -0.0812,
+    "neg_years": 1,
+    "sharpe": 1.096,
+    "sharpe_is": 0.599,
+    "sharpe_oos": 1.756,
+    "vol": 0.0821,
+    "vol_is": 0.0807,
+    "vol_oos": 0.0839,
+    "worst_year": -0.0049
+   },
+   "is_control": true,
+   "legs": {
+    "beats_size_control": false,
+    "benefit": true,
+    "benefit_pp": 1.6560000000000001,
+    "inside_band_full": true,
+    "inside_band_oos": true,
+    "m_does_not_drift": true,
+    "passed": false,
+    "passed_no_size": true,
+    "sharpe_not_worse": true,
+    "size_gap_vs_control_pp": 0.0
+   },
+   "mean_scale": 0.5497565682425223,
+   "multiplier": {
+    "active_share": 1.0,
+    "decisions": 84,
+    "drift_ratio": 0.0,
+    "final_m": 1.31375,
+    "first_live": null,
+    "mean_m_first_half": 1.31375,
+    "mean_m_second_half": 1.31375,
+    "median_m": 1.31375
+   },
+   "spec": {
+    "const_m": 1.31375,
+    "min_obs": null,
+    "mode": null,
+    "prior_k": 0.0
+   },
+   "turnover": 0.8575454280073534,
+   "vs_warm6": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": 0.908918042360226,
+     "lo_pp": -0.2522220427838211,
+     "n": 1671,
+     "point_pp": 0.3227004769793396,
+     "share_negative": 0.128
+    },
+    "cagr_pp": 0.32999999999999974,
+    "maxdd_pp": 0.68,
+    "sharpe_delta": 0.02400000000000002,
+    "vol_pp": 0.13000000000000095,
+    "warm_gap_pp": -1.6560000000000001
+   },
+   "warm": {
+    "definition": "bars strictly before the first decision at which warm6_rms has n_obs >= 6",
+    "episodes_measured": 5,
+    "mean_abs_gap_pp": 1.1759999999999997,
+    "mean_gap_pp": 0.3399999999999998,
+    "per_episode": [
+     {
+      "bars": 119,
+      "first_live": "2020-07-06",
+      "gap_pp": 3.4099999999999993,
+      "start": "2020-01-01",
+      "vol": 0.1141
+     },
+     {
+      "bars": 119,
+      "first_live": "2021-07-05",
+      "gap_pp": -0.8599999999999997,
+      "start": "2021-01-04",
+      "vol": 0.0714
+     },
+     {
+      "bars": 119,
+      "first_live": "2022-07-06",
+      "gap_pp": -0.3600000000000006,
+      "start": "2022-01-04",
+      "vol": 0.0764
+     },
+     {
+      "bars": 119,
+      "first_live": "2023-07-05",
+      "gap_pp": 0.3799999999999998,
+      "start": "2023-01-03",
+      "vol": 0.0838
+     },
+     {
+      "bars": 119,
+      "first_live": "2024-07-04",
+      "gap_pp": -0.8699999999999999,
+      "start": "2024-01-02",
+      "vol": 0.0713
+     }
+    ],
+    "worst_abs_gap_pp": 3.4099999999999993
+   }
+  },
+  "shrink_k3": {
+   "desc": "m=(n*rms + 3)/(n + 3): active at once, prior worth three holds",
+   "first_live": "2020-02-07",
+   "full": {
+    "cagr": 0.0828,
+    "cagr_is": 0.0389,
+    "cagr_oos": 0.1464,
+    "maxdd": -0.0836,
+    "maxdd_is": -0.0836,
+    "maxdd_oos": -0.0791,
+    "neg_years": 1,
+    "sharpe": 1.073,
+    "sharpe_is": 0.544,
+    "sharpe_oos": 1.771,
+    "vol": 0.0801,
+    "vol_is": 0.0785,
+    "vol_oos": 0.0823,
+    "worst_year": -0.0053
+   },
+   "is_control": false,
+   "legs": {
+    "beats_size_control": false,
+    "benefit": true,
+    "benefit_pp": 1.0760000000000003,
+    "inside_band_full": true,
+    "inside_band_oos": true,
+    "m_does_not_drift": true,
+    "passed": false,
+    "passed_no_size": true,
+    "sharpe_not_worse": true,
+    "size_gap_vs_control_pp": -0.5799999999999998
+   },
+   "mean_scale": 0.5214962287626032,
+   "multiplier": {
+    "active_share": 0.9880952380952381,
+    "decisions": 84,
+    "drift_ratio": 0.0923360621325077,
+    "final_m": 1.3414856611547985,
+    "first_live": "2020-07-06",
+    "mean_m_first_half": 1.4804074205713436,
+    "mean_m_second_half": 1.3437124290040425,
+    "median_m": 1.3630507639238838
+   },
+   "spec": {
+    "const_m": null,
+    "min_obs": 1,
+    "mode": "rms",
+    "prior_k": 3.0
+   },
+   "turnover": 0.8164446551141066,
+   "vs_warm6": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": 0.3569552906705207,
+     "lo_pp": -0.5687025097933495,
+     "n": 1671,
+     "point_pp": -0.0590131612789783,
+     "share_negative": 0.567
+    },
+    "cagr_pp": -0.06000000000000033,
+    "maxdd_pp": 0.4400000000000001,
+    "sharpe_delta": 0.0009999999999998899,
+    "vol_pp": -0.06999999999999923,
+    "warm_gap_pp": -1.0760000000000003
+   },
+   "warm": {
+    "definition": "bars strictly before the first decision at which warm6_rms has n_obs >= 6",
+    "episodes_measured": 5,
+    "mean_abs_gap_pp": 1.7559999999999996,
+    "mean_gap_pp": 1.7559999999999996,
+    "per_episode": [
+     {
+      "bars": 119,
+      "first_live": "2020-07-06",
+      "gap_pp": 4.989999999999998,
+      "start": "2020-01-01",
+      "vol": 0.1299
+     },
+     {
+      "bars": 119,
+      "first_live": "2021-07-05",
+      "gap_pp": 0.39000000000000007,
+      "start": "2021-01-04",
+      "vol": 0.0839
+     },
+     {
+      "bars": 119,
+      "first_live": "2022-07-06",
+      "gap_pp": 0.8199999999999998,
+      "start": "2022-01-04",
+      "vol": 0.0882
+     },
+     {
+      "bars": 119,
+      "first_live": "2023-07-05",
+      "gap_pp": 1.6500000000000001,
+      "start": "2023-01-03",
+      "vol": 0.0965
+     },
+     {
+      "bars": 119,
+      "first_live": "2024-07-04",
+      "gap_pp": 0.9300000000000003,
+      "start": "2024-01-02",
+      "vol": 0.0893
+     }
+    ],
+    "worst_abs_gap_pp": 4.989999999999998
+   }
+  },
+  "shrink_k6": {
+   "desc": "m=(n*rms + 6)/(n + 6): active at once, prior worth six holds",
+   "first_live": "2020-02-07",
+   "full": {
+    "cagr": 0.0847,
+    "cagr_is": 0.0411,
+    "cagr_oos": 0.1479,
+    "maxdd": -0.0836,
+    "maxdd_is": -0.0836,
+    "maxdd_oos": -0.0801,
+    "neg_years": 1,
+    "sharpe": 1.072,
+    "sharpe_is": 0.555,
+    "sharpe_oos": 1.77,
+    "vol": 0.0821,
+    "vol_is": 0.0813,
+    "vol_oos": 0.0832,
+    "worst_year": -0.0053
+   },
+   "is_control": false,
+   "legs": {
+    "beats_size_control": false,
+    "benefit": false,
+    "benefit_pp": 0.7639999999999998,
+    "inside_band_full": true,
+    "inside_band_oos": true,
+    "m_does_not_drift": true,
+    "passed": false,
+    "passed_no_size": false,
+    "sharpe_not_worse": true,
+    "size_gap_vs_control_pp": -0.8920000000000003
+   },
+   "mean_scale": 0.5343175610949161,
+   "multiplier": {
+    "active_share": 0.9880952380952381,
+    "decisions": 84,
+    "drift_ratio": 0.05191850575094956,
+    "final_m": 1.329974908531603,
+    "first_live": "2020-07-06",
+    "mean_m_first_half": 1.4009420382958853,
+    "mean_m_second_half": 1.3282072210238733,
+    "median_m": 1.3462243856081195
+   },
+   "spec": {
+    "const_m": null,
+    "min_obs": 1,
+    "mode": "rms",
+    "prior_k": 6.0
+   },
+   "turnover": 0.835621549077608,
+   "vs_warm6": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": 0.5466738493806064,
+     "lo_pp": -0.3187372433894257,
+     "n": 1671,
+     "point_pp": 0.12851388316232232,
+     "share_negative": 0.274
+    },
+    "cagr_pp": 0.12999999999999956,
+    "maxdd_pp": 0.4400000000000001,
+    "sharpe_delta": 0.0,
+    "vol_pp": 0.13000000000000095,
+    "warm_gap_pp": -0.7639999999999998
+   },
+   "warm": {
+    "definition": "bars strictly before the first decision at which warm6_rms has n_obs >= 6",
+    "episodes_measured": 5,
+    "mean_abs_gap_pp": 2.068,
+    "mean_gap_pp": 2.068,
+    "per_episode": [
+     {
+      "bars": 119,
+      "first_live": "2020-07-06",
+      "gap_pp": 5.439999999999999,
+      "start": "2020-01-01",
+      "vol": 0.1344
+     },
+     {
+      "bars": 119,
+      "first_live": "2021-07-05",
+      "gap_pp": 0.7199999999999998,
+      "start": "2021-01-04",
+      "vol": 0.0872
+     },
+     {
+      "bars": 119,
+      "first_live": "2022-07-06",
+      "gap_pp": 1.1300000000000003,
+      "start": "2022-01-04",
+      "vol": 0.0913
+     },
+     {
+      "bars": 119,
+      "first_live": "2023-07-05",
+      "gap_pp": 1.9900000000000002,
+      "start": "2023-01-03",
+      "vol": 0.0999
+     },
+     {
+      "bars": 119,
+      "first_live": "2024-07-04",
+      "gap_pp": 1.0599999999999998,
+      "start": "2024-01-02",
+      "vol": 0.0906
+     }
+    ],
+    "worst_abs_gap_pp": 5.439999999999999
+   }
+  },
+  "standing_8": {
+   "desc": "vol_target=8%, no multiplier (the published arm)",
+   "first_live": null,
+   "full": {
+    "cagr": 0.1094,
+    "cagr_is": 0.0581,
+    "cagr_oos": 0.1843,
+    "maxdd": -0.1056,
+    "maxdd_is": -0.088,
+    "maxdd_oos": -0.1056,
+    "neg_years": 1,
+    "sharpe": 1.08,
+    "sharpe_is": 0.621,
+    "sharpe_oos": 1.688,
+    "vol": 0.1051,
+    "vol_is": 0.1031,
+    "vol_oos": 0.1079,
+    "worst_year": -0.0072
+   },
+   "is_control": false,
+   "legs": {
+    "beats_size_control": false,
+    "benefit": false,
+    "benefit_pp": 0.0,
+    "inside_band_full": false,
+    "inside_band_oos": false,
+    "m_does_not_drift": false,
+    "passed": false,
+    "passed_no_size": false,
+    "sharpe_not_worse": true,
+    "size_gap_vs_control_pp": -1.6560000000000001
+   },
+   "mean_scale": 0.6982960809616301,
+   "multiplier": null,
+   "spec": {
+    "const_m": null,
+    "min_obs": null,
+    "mode": null,
+    "prior_k": 0.0
+   },
+   "turnover": 1.082465217182492,
+   "vs_warm6": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": 4.916180572000836,
+     "lo_pp": 0.5045895945916482,
+     "n": 1671,
+     "point_pp": 2.4694145537505565,
+     "share_negative": 0.01
+    },
+    "cagr_pp": 2.5999999999999996,
+    "maxdd_pp": -1.7600000000000005,
+    "sharpe_delta": 0.008000000000000007,
+    "vol_pp": 2.43,
+    "warm_gap_pp": 0.0
+   },
+   "warm": {
+    "definition": "bars strictly before the first decision at which warm6_rms has n_obs >= 6",
+    "episodes_measured": 5,
+    "mean_abs_gap_pp": 2.832,
+    "mean_gap_pp": 2.832,
+    "per_episode": [
+     {
+      "bars": 119,
+      "first_live": "2020-07-06",
+      "gap_pp": 6.99,
+      "start": "2020-01-01",
+      "vol": 0.1499
+     },
+     {
+      "bars": 119,
+      "first_live": "2021-07-05",
+      "gap_pp": 1.3799999999999992,
+      "start": "2021-01-04",
+      "vol": 0.0938
+     },
+     {
+      "bars": 119,
+      "first_live": "2022-07-06",
+      "gap_pp": 1.8199999999999994,
+      "start": "2022-01-04",
+      "vol": 0.0982
+     },
+     {
+      "bars": 119,
+      "first_live": "2023-07-05",
+      "gap_pp": 2.5999999999999996,
+      "start": "2023-01-03",
+      "vol": 0.106
+     },
+     {
+      "bars": 119,
+      "first_live": "2024-07-04",
+      "gap_pp": 1.3700000000000003,
+      "start": "2024-01-02",
+      "vol": 0.0937
+     }
+    ],
+    "worst_abs_gap_pp": 6.99
+   }
+  },
+  "warm2_rms": {
+   "desc": "same, but the first value arrives after 2 completed holds",
+   "first_live": "2020-03-06",
+   "full": {
+    "cagr": 0.081,
+    "cagr_is": 0.0373,
+    "cagr_oos": 0.1445,
+    "maxdd": -0.0836,
+    "maxdd_is": -0.0836,
+    "maxdd_oos": -0.078,
+    "neg_years": 1,
+    "sharpe": 1.077,
+    "sharpe_is": 0.539,
+    "sharpe_oos": 1.77,
+    "vol": 0.0782,
+    "vol_is": 0.0758,
+    "vol_oos": 0.0813,
+    "worst_year": -0.0053
+   },
+   "is_control": false,
+   "legs": {
+    "beats_size_control": false,
+    "benefit": true,
+    "benefit_pp": 1.3600000000000005,
+    "inside_band_full": true,
+    "inside_band_oos": true,
+    "m_does_not_drift": true,
+    "passed": false,
+    "passed_no_size": true,
+    "sharpe_not_worse": true,
+    "size_gap_vs_control_pp": -0.2959999999999996
+   },
+   "mean_scale": 0.5071804560628649,
+   "multiplier": {
+    "active_share": 0.9761904761904762,
+    "decisions": 84,
+    "drift_ratio": 0.15232089509917277,
+    "final_m": 1.353828516377261,
+    "first_live": "2020-07-06",
+    "mean_m_first_half": 1.6053468785561829,
+    "mean_m_second_half": 1.360819005069842,
+    "median_m": 1.3795636316774078
+   },
+   "spec": {
+    "const_m": null,
+    "min_obs": 2,
+    "mode": "rms",
+    "prior_k": 0.0
+   },
+   "turnover": 0.7944728019779862,
+   "vs_warm6": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": 0.3429333589220553,
+     "lo_pp": -0.87542252092084,
+     "n": 1671,
+     "point_pp": -0.22399653452826152,
+     "share_negative": 0.764
+    },
+    "cagr_pp": -0.23999999999999994,
+    "maxdd_pp": 0.4400000000000001,
+    "sharpe_delta": 0.004999999999999893,
+    "vol_pp": -0.2599999999999991,
+    "warm_gap_pp": -1.3600000000000005
+   },
+   "warm": {
+    "definition": "bars strictly before the first decision at which warm6_rms has n_obs >= 6",
+    "episodes_measured": 5,
+    "mean_abs_gap_pp": 1.4719999999999993,
+    "mean_gap_pp": 1.4719999999999993,
+    "per_episode": [
+     {
+      "bars": 119,
+      "first_live": "2020-07-06",
+      "gap_pp": 4.839999999999998,
+      "start": "2020-01-01",
+      "vol": 0.1284
+     },
+     {
+      "bars": 119,
+      "first_live": "2021-07-05",
+      "gap_pp": 0.5999999999999992,
+      "start": "2021-01-04",
+      "vol": 0.086
+     },
+     {
+      "bars": 119,
+      "first_live": "2022-07-06",
+      "gap_pp": 0.23999999999999994,
+      "start": "2022-01-04",
+      "vol": 0.0824
+     },
+     {
+      "bars": 119,
+      "first_live": "2023-07-05",
+      "gap_pp": 1.02,
+      "start": "2023-01-03",
+      "vol": 0.0902
+     },
+     {
+      "bars": 119,
+      "first_live": "2024-07-04",
+      "gap_pp": 0.6599999999999995,
+      "start": "2024-01-02",
+      "vol": 0.0866
+     }
+    ],
+    "worst_abs_gap_pp": 4.839999999999998
+   }
+  },
+  "warm3_rms": {
+   "desc": "same, but the first value arrives after 3 completed holds",
+   "first_live": "2020-04-03",
+   "full": {
+    "cagr": 0.0786,
+    "cagr_is": 0.0332,
+    "cagr_oos": 0.1445,
+    "maxdd": -0.088,
+    "maxdd_is": -0.088,
+    "maxdd_oos": -0.078,
+    "neg_years": 1,
+    "sharpe": 1.019,
+    "sharpe_is": 0.465,
+    "sharpe_oos": 1.77,
+    "vol": 0.0805,
+    "vol_is": 0.0798,
+    "vol_oos": 0.0813,
+    "worst_year": -0.0053
+   },
+   "is_control": false,
+   "legs": {
+    "beats_size_control": false,
+    "benefit": false,
+    "benefit_pp": 0.6219999999999999,
+    "inside_band_full": true,
+    "inside_band_oos": true,
+    "m_does_not_drift": true,
+    "passed": false,
+    "passed_no_size": false,
+    "sharpe_not_worse": false,
+    "size_gap_vs_control_pp": -1.0340000000000003
+   },
+   "mean_scale": 0.5115923040813543,
+   "multiplier": {
+    "active_share": 0.9642857142857143,
+    "decisions": 84,
+    "drift_ratio": 0.12983294034619097,
+    "final_m": 1.353828516377261,
+    "first_live": "2020-07-06",
+    "mean_m_first_half": 1.5638594795937646,
+    "mean_m_second_half": 1.360819005069842,
+    "median_m": 1.3786599554820917
+   },
+   "spec": {
+    "const_m": null,
+    "min_obs": 3,
+    "mode": "rms",
+    "prior_k": 0.0
+   },
+   "turnover": 0.8032964980149647,
+   "vs_warm6": {
+    "cagr_ci": {
+     "blocks": 83,
+     "hi_pp": -0.042775487860475934,
+     "lo_pp": -1.0682847272154439,
+     "n": 1671,
+     "point_pp": -0.46032405962575856,
+     "share_negative": 0.984
+    },
+    "cagr_pp": -0.47999999999999987,
+    "maxdd_pp": 0.0,
+    "sharpe_delta": -0.05300000000000016,
+    "vol_pp": -0.02999999999999947,
+    "warm_gap_pp": -0.6219999999999999
+   },
+   "warm": {
+    "definition": "bars strictly before the first decision at which warm6_rms has n_obs >= 6",
+    "episodes_measured": 5,
+    "mean_abs_gap_pp": 2.21,
+    "mean_gap_pp": 2.21,
+    "per_episode": [
+     {
+      "bars": 119,
+      "first_live": "2020-07-06",
+      "gap_pp": 6.710000000000001,
+      "start": "2020-01-01",
+      "vol": 0.1471
+     },
+     {
+      "bars": 119,
+      "first_live": "2021-07-05",
+      "gap_pp": 1.02,
+      "start": "2021-01-04",
+      "vol": 0.0902
+     },
+     {
+      "bars": 119,
+      "first_live": "2022-07-06",
+      "gap_pp": 1.0099999999999998,
+      "start": "2022-01-04",
+      "vol": 0.0901
+     },
+     {
+      "bars": 119,
+      "first_live": "2023-07-05",
+      "gap_pp": 1.55,
+      "start": "2023-01-03",
+      "vol": 0.0955
+     },
+     {
+      "bars": 119,
+      "first_live": "2024-07-04",
+      "gap_pp": 0.7599999999999996,
+      "start": "2024-01-02",
+      "vol": 0.0876
+     }
+    ],
+    "worst_abs_gap_pp": 6.710000000000001
+   }
+  },
+  "warm6_rms": {
+   "desc": "vol_target=8%, m=rms over completed holds, first value after 6",
+   "first_live": "2020-07-06",
+   "full": {
+    "cagr": 0.0834,
+    "cagr_is": 0.0411,
+    "cagr_oos": 0.1445,
+    "maxdd": -0.088,
+    "maxdd_is": -0.088,
+    "maxdd_oos": -0.078,
+    "neg_years": 1,
+    "sharpe": 1.072,
+    "sharpe_is": 0.561,
+    "sharpe_oos": 1.77,
+    "vol": 0.0808,
+    "vol_is": 0.0805,
+    "vol_oos": 0.0813,
+    "worst_year": -0.0053
+   },
+   "is_control": false,
+   "mean_scale": 0.5183526288032125,
+   "multiplier": {
+    "active_share": 0.9285714285714286,
+    "decisions": 84,
+    "drift_ratio": 0.0736697992237413,
+    "final_m": 1.353828516377261,
+    "first_live": "2020-07-06",
+    "mean_m_first_half": 1.4690431165144833,
+    "mean_m_second_half": 1.360819005069842,
+    "median_m": 1.3744106685172022
+   },
+   "spec": {
+    "const_m": null,
+    "min_obs": 6,
+    "mode": "rms",
+    "prior_k": 0.0
+   },
+   "turnover": 0.8083594603030942,
+   "warm": {
+    "definition": "bars strictly before the first decision at which warm6_rms has n_obs >= 6",
+    "episodes_measured": 5,
+    "mean_abs_gap_pp": 2.832,
+    "mean_gap_pp": 2.832,
+    "per_episode": [
+     {
+      "bars": 119,
+      "first_live": "2020-07-06",
+      "gap_pp": 6.99,
+      "start": "2020-01-01",
+      "vol": 0.1499
+     },
+     {
+      "bars": 119,
+      "first_live": "2021-07-05",
+      "gap_pp": 1.3799999999999992,
+      "start": "2021-01-04",
+      "vol": 0.0938
+     },
+     {
+      "bars": 119,
+      "first_live": "2022-07-06",
+      "gap_pp": 1.8199999999999994,
+      "start": "2022-01-04",
+      "vol": 0.0982
+     },
+     {
+      "bars": 119,
+      "first_live": "2023-07-05",
+      "gap_pp": 2.5999999999999996,
+      "start": "2023-01-03",
+      "vol": 0.106
+     },
+     {
+      "bars": 119,
+      "first_live": "2024-07-04",
+      "gap_pp": 1.3700000000000003,
+      "start": "2024-01-02",
+      "vol": 0.0937
+     }
+    ],
+    "worst_abs_gap_pp": 6.99
+   }
+  }
+ },
+ "rule": {
+  "benefit_pp": 1.0,
+  "drift_tol": 0.5,
+  "episodes": [
+   "2020-01-01",
+   "2021-01-04",
+   "2022-01-04",
+   "2023-01-03",
+   "2024-01-02"
+  ],
+  "preference": [
+   "warm6_rms",
+   "warm3_rms",
+   "warm2_rms",
+   "shrink_k6",
+   "shrink_k3"
+  ],
+  "ref_live_obs": 6,
+  "repro_tol": 1e-09,
+  "sharpe_tol": 0.02,
+  "vol_tol_full_pp": 1.0,
+  "vol_tol_oos_pp": 1.5
+ },
+ "sentence": "现行规则要 6 个走完的持仓才有倍率，这 119 个 bar 里书按满仓走、标签仍写 8%。五个起跑日一起量：现行规则的热车窗平均偏离 2.83pp（最差 6.99pp）；没有任何早学规则比「换成常数倍率、根本不用历史」更接近承诺：最好的一条（—）把偏离压到 0.00pp，而常数臂是 1.18pp —— 这段空窗欠的是**仓位**，不是**历史**，把倍率换成常数就能关掉它，而且全窗夏普 1.096（比现行 1.072 还高）。",
+ "zeros": {
+  "engine_runs_outside_book": 0,
+  "ledger_trials_added": 0,
+  "network": "zero",
+  "shared_faces_written": 0
+ }
+}

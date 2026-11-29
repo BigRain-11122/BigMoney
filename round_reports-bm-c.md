@@ -3541,3 +3541,19 @@ esults\watermark_red.json red=false·lane healthy，未写面） ｜ 做了什�
 **验证**：selftest **9/9 PASS**（含 1e-9 差异必判红的负控腿、三态判词计数、容差算术）；`run` rc0 55s；`check` rc0 `CHECK_OK 3 cells`；C0 基准格逐位复现父面 `etf_book_vol_causal.json` 两臂（cagr/vol/sharpe 1e-09）= PASS。产物：scripts/etf_book_vol_causal_warmup.py + results/etf_book_vol_causal_warmup.json + research/ETF-BOOK-VOL-CAUSAL-WARMUP.md + qa/vol-causal-warmup-r2301.md（全部新增文件面，零共享面写入）。
 
 **S6/冒烟**：S6 链未跑（CONTENTION 共享面让路）；全量冒烟未跑（写 logs/smoke_legs.json）。`本地未达 origin commit 数=0`（收口前）；state round_no 2297→2301（与报告序号对齐，本窗 heal）。
+
+## r2303 · 2026-11-30 02:1x–02:5x · bm-c · 暖启动的倍率该继承多少历史（新增面）
+
+**S0**：`fleet/machine.json` = bm-c；`Tools/orphan_face_probe.py` 沿用 02:01 扫描件 orphans=0（本轮未重跑，共享面让路）；`Tools/repo_write_contention.py --lookback-min 45` = **rc3 CONTENTION**（同树另一宿主 pid 52748 存活 1637min，45 分钟内 12 个共享面为对端写入、0 在重叠窗）→ 本轮**只落新增文件面**，未改共享派生面、未跑 S6 链、未跑全量冒烟。fleet/inbox 有一封对端（本机前会话 pid 38592）写给 bm-a 的交接书 `MSG-20261130T0210-bm-a-C5-stale-takeover-and-book-refresh.md`（非动作项，已读，不催不抢）。
+
+**本轮产品（r2301 自己留下的未答问题）**：`etf_book_vol_causal_seed` —— 允许倍率从更少的走完持仓开始有值（或从收缩先验开始），热车窗内的 8% 承诺守不守得住、后面付不付代价。五个起跑日（2020-01-01 真实起跑 + 2021/2022/2023/2024 各 1/4 初），热车窗**由参考臂自己定义**（5 个 episode 各 119 bar），六条臂 + 一条尺度对照臂按同一日历评分。
+
+**读数**：热车平均偏离（pp）现行 `warm6` 2.83 / `warm3` 2.21 / `warm2` 1.47 / `shrink_k6` 2.07 / `shrink_k3` 1.76 / **无历史的常数臂 `const_pin` 1.18**。`warm2` 与 `shrink_k3` 过了 B/V/C/D 四条腿（热车改善 1.36/1.08pp、全窗 7.82%/8.01%、夏普 +0.005/+0.001），但都没超过零学习对照 → 新增 **S 腿**（必须比尺度对照再低 ≥1.0pp，首跑之后加入、只能削弱、页面已披露）把它们否掉。
+
+判词 **THE_WARMUP_GAP_IS_SIZE_NOT_HISTORY**：**这段空窗欠的是仓位，不是历史**——把倍率换成常数就把偏离压到 1.18pp，而且全窗夏普 1.096 比现行 1.072 还高；任何「更早学会」都没超过它。附带证据：现行规则与无倍率臂的热车偏离在 5 个起跑日上逐字相同（+6.99/+1.38/+1.82/+2.60/+1.37），把 r2301 用单个 episode 得到的恒等式扩到 5 个。
+
+**验证**：selftest **13/13 PASS**（尺度算术/因果性/结算节奏/min_obs 静默六个决策/更短历史更早生效/热车窗不含首个生效决策/四态判词机械判定/偏好顺序/篡改必红负控）；`run` rc0 ~80s；`--check` rc0 `CHECK_OK: 7 arms x 5 episodes`；复现钉三条（`standing_8`=父面 standing、`warm6_rms`=父面 `causal_rms`、`const_pin`=父面 `in_sample_const`，1e-09）；实弹负控（改 JSON 一位 → rc4 点名两条腿 → 字节复原 sha 恒等 → rc0）。产物全部新增文件面：`scripts/etf_book_vol_causal_seed.py` + `results/etf_book_vol_causal_seed.json` + `research/ETF-BOOK-VOL-CAUSAL-SEED.md` + `qa/vol-causal-seed-r2303.md`。
+
+**诚实边界**：五个 episode 是同一本书在五次重启（不是五本独立的书）；真实热车是一个 2020 年的冬天；`const_pin` 的倍率是父面**样本内**比值（反事实尺度，不是可下场规则）；本面只评分、不动生产卡（生产仍 `standing_8`）。
+
+**记忆/方法论落点（提交纪律说明）**：本轮教训「任何『更早/更聪明地学』的结论必须先超过一个零学习的同尺对照」本应入 `knowledge/METHODOLOGY_ASSETS.md` 与 CODELY，但两者都是共享面，CONTENTION 窗只许新增文件面（r1907），且 repo CODELY.md 已在 49.6KB 近 50KB 水位——**推迟到 CLEAN 窗整编**，教训已完整写进 `qa/vol-causal-seed-r2303.md` §七。`本地未达 origin commit 数=` 见收口自证。
