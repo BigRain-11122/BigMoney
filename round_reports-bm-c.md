@@ -3578,3 +3578,5 @@ esults\watermark_red.json red=false·lane healthy，未写面） ｜ 做了什�
 **产物（全部新增文件面）**：`scripts/etf_book_vol_causal_pin.py`、`results/etf_book_vol_causal_pin.json`、`research/ETF-BOOK-VOL-CAUSAL-PIN.md`、`qa/vol-causal-pin-r2304.md`。
 
 **未做（CONTENTION 让路，如实）**：S6 链、全量冒烟、attrition tripwire、心跳、state 轮号翻面之外的共享面写入。下轮指针：①竞争解除后跑混合臂（起跑穿旧倍率 → 现行规则攒够 6 个走完持仓后交棒），本轮只测「整段穿旧常数」②方法论卡候选（共享面，未写）：**「可继承的数」必须在起跑日之前就存在——否则你测的是「更聪明地学」，不是「带着旧答案起跑」**。
+
+**r2304 送达自证**：commit **df78b9eb70** 已推 origin/main（7ba3cdfe55..df78b9eb70，push rc0，未用 --no-verify，pre-push 爪在岗）；`git rev-list --left-right --count origin/main...HEAD` = **0 0**；`git ls-tree -r --name-only origin/main` 三件抽验在位（scripts/etf_book_vol_causal_pin.py / research/ETF-BOOK-VOL-CAUSAL-PIN.md / qa/vol-causal-pin-r2304.md），另两件（results/etf_book_vol_causal_pin.json、round_reports-bm-c.md）同批入树 → **本地未达 origin commit 数=0**；定向 add 2,002 行全部为 +（state 面 3+/2- 为轮号翻面），peer 未提交的 30+ 张共享面脏件全程未暂存、未触碰；`.git/hooks/pre-commit`、`pre-push` 与 `Tools/git-hooks/` 归一后逐字节一致（未重装）。
