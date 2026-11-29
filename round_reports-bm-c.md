@@ -3788,3 +3788,5 @@ decisions.md origin blob 250,586B sha `79e3083b85c1` == 水位（零新）；ord
 **捕获律（本轮方法论）**：「文件是新的」不等于「证据是新的」——把对端六天前的清单重算一遍，得到的差异面文件 mtime 是 0.1 小时、判词是 COMPLETE、
 每个数字都"对"，唯一的错是它把「对方没说话」翻译成了「交接已验证」。新鲜度必须问**产出那个结论的那张面自己的戳**，而不是我们什么时候重算的。
 同族：r1850（自检只重算自己）、r1880（滞后要按到货钟判）、r1311。
+
+**收口行（05:0x）**：分离冒烟跑到 **325 腿 / 0 FAIL**（全程无红），全量约 814 腿、仍在后台跑（`results/_smoke_r2310.out.txt`），本轮**不宣称**冒烟全绿；最后一条=[PASS] product: lane task survival (a re-enable switched off again inside the window is not a heal) | exit=0 |。
