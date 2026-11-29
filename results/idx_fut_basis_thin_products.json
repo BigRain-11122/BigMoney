@@ -1,0 +1,163 @@
+{
+ "face": "idx_fut_basis_thin_products",
+ "why": "the funding face ran IC/IM only and named IF/IH as an open cell; the timing face says all four pairs pass the rule, so the cost question for the two thin-discount contracts was the last unanswered half",
+ "upstream": {
+  "timing": "results/idx_fut_basis_timing.json (verdict RULE, IF/IC/IH/IM)",
+  "funding": "results/idx_fut_basis_funding_gap.json (IC/IM, the split this closes)",
+  "impact": "results/bench_impact_curve.json (by_size@1M row, re-priced for IF/IH)",
+  "size_rule": "bench_basis_timing_size.weights (imported, not re-typed)",
+  "repo": "data/repo_daily/GC001.csv"
+ },
+ "config": {
+  "margin_rate": 0.12,
+  "k_grid": [
+   0.1,
+   0.3,
+   0.5
+  ],
+  "k_mid": 0.3,
+  "card_target_pp": 5.0,
+  "card_share_limit_pct": 50.0,
+  "book_cny": 1000000.0
+ },
+ "recomputation": {
+  "IC": {
+   "mine_net_ann_pct": 10.76,
+   "published_net_ann_pct": 10.76,
+   "diff_pp": 0.0,
+   "within_tol": true
+  },
+  "IM": {
+   "mine_net_ann_pct": 9.99,
+   "published_net_ann_pct": 9.99,
+   "diff_pp": 0.0,
+   "within_tol": true
+  }
+ },
+ "products": {
+  "IF": {
+   "bars": 2392,
+   "first": "2017-01-18",
+   "last": "2026-11-27",
+   "full_years": 9.8,
+   "avg_weight": 0.5026,
+   "turnover_per_year": 42.77,
+   "repo": {
+    "n": 2392,
+    "mean_pct": 2.3823,
+    "median_pct": 2.07,
+    "p90_pct": 3.49,
+    "max_pct": 17.695,
+    "days_unmeasured": 0
+   },
+   "gross_carry_ann_pct": 7.59,
+   "published_assumption_ann_pct": 6.9,
+   "funding_pp": 0.0876,
+   "net_vol_ann_pct": 2.499,
+   "readings": {
+    "k01": {
+     "edge_total_bp": 0.286,
+     "impact_pp": 0.1223,
+     "net_ann_pct": 7.36,
+     "net_ann_full_notional_funding_pct": 6.67,
+     "days_funding_unmeasured": 0
+    },
+    "k03": {
+     "edge_total_bp": 0.368,
+     "impact_pp": 0.1574,
+     "net_ann_pct": 7.32,
+     "net_ann_full_notional_funding_pct": 6.64,
+     "days_funding_unmeasured": 0
+    },
+    "k05": {
+     "edge_total_bp": 0.449,
+     "impact_pp": 0.192,
+     "net_ann_pct": 7.29,
+     "net_ann_full_notional_funding_pct": 6.6,
+     "days_funding_unmeasured": 0
+    }
+   },
+   "funding_full_notional_pp": 0.7302,
+   "mde_pp": 1.565,
+   "target_above_mde": true,
+   "cost_share_of_gross_pct": 3.23,
+   "checks": {
+    "H1_net_weighted_pp": true,
+    "H2_net_positive": true,
+    "H3_cost_share_le_limit": true
+   },
+   "verdict": "GO_SURVIVES_FUNDING_AND_IMPACT",
+   "impact_size_source": "by_size@1M",
+   "impact_contract": "IF2612"
+  },
+  "IH": {
+   "bars": 2392,
+   "first": "2017-01-18",
+   "last": "2026-11-27",
+   "full_years": 9.8,
+   "avg_weight": 0.5058,
+   "turnover_per_year": 43.44,
+   "repo": {
+    "n": 2392,
+    "mean_pct": 2.3823,
+    "median_pct": 2.07,
+    "p90_pct": 3.49,
+    "max_pct": 17.695,
+    "days_unmeasured": 0
+   },
+   "gross_carry_ann_pct": 6.42,
+   "published_assumption_ann_pct": 5.73,
+   "funding_pp": 0.0878,
+   "net_vol_ann_pct": 2.289,
+   "readings": {
+    "k01": {
+     "edge_total_bp": 0.41,
+     "impact_pp": 0.1781,
+     "net_ann_pct": 6.14,
+     "net_ann_full_notional_funding_pct": 5.46,
+     "days_funding_unmeasured": 0
+    },
+    "k03": {
+     "edge_total_bp": 0.524,
+     "impact_pp": 0.2276,
+     "net_ann_pct": 6.09,
+     "net_ann_full_notional_funding_pct": 5.4,
+     "days_funding_unmeasured": 0
+    },
+    "k05": {
+     "edge_total_bp": 0.638,
+     "impact_pp": 0.2771,
+     "net_ann_pct": 6.03,
+     "net_ann_full_notional_funding_pct": 5.35,
+     "days_funding_unmeasured": 0
+    }
+   },
+   "funding_full_notional_pp": 0.7315,
+   "mde_pp": 1.433,
+   "target_above_mde": true,
+   "cost_share_of_gross_pct": 4.91,
+   "checks": {
+    "H1_net_weighted_pp": true,
+    "H2_net_positive": true,
+    "H3_cost_share_le_limit": true
+   },
+   "verdict": "GO_SURVIVES_FUNDING_AND_IMPACT",
+   "impact_size_source": "by_size@1M",
+   "impact_contract": "IH2612"
+  }
+ },
+ "capital": {
+  "IF": {
+   "state": "NOT_MEASURED",
+   "why": "no account for this contract in results/idx_fut_carry_open_capital.json -- capital line left blank, not guessed"
+  },
+  "IH": {
+   "state": "NOT_MEASURED",
+   "why": "no account for this contract in results/idx_fut_carry_open_capital.json -- capital line left blank, not guessed"
+  }
+ },
+ "recomputation_ok": true,
+ "verdict": "GO_SURVIVES_FUNDING_AND_IMPACT",
+ "evidence_cutoff": "2026-11-27",
+ "generated": "2026-11-29T22:46:03+0800"
+}
