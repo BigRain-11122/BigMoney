@@ -1093,6 +1093,38 @@ def _idle_cash_face():
     }
 
 
+def _adopted_road_for(cap_rel):
+    """Which road the group's own capital face adopted, in one normalised shape.
+
+    r2227: ⑪ used to print the index-futures face's adopted road under *every* capital
+    block, so the commodity group was told to fund 1,159,599 to "get a lot back" of a
+    book it is not blocked on.  Two faces decide a road and they do not share a key name
+    (`roads_that_bring_it_back` on the index face, `roads` here), so read either shape
+    instead of re-typing the numbers.  No decision on that face -> None, and the caller
+    says so: a group must not borrow its neighbour's road.
+    """
+    if not cap_rel:
+        return None
+    try:
+        d = _read_json(os.path.join(ROOT, cap_rel))
+    except (OSError, ValueError):
+        return None
+    for r in (d.get("roads_that_bring_it_back") or []) + (d.get("roads") or []):
+        if not r.get("adopted"):
+            continue
+        return {
+            "path": cap_rel,
+            "road": r.get("road"),
+            "product": r.get("product"),
+            "needs_cny": r.get("needs_cny"),
+            "needs_pct": r.get("needs_pct"),
+            "gets": r.get("gets") or r.get("keeps"),
+            "source_generated": d.get("generated"),
+            "evidence_cutoff": d.get("evidence_cutoff"),
+        }
+    return None
+
+
 def _carry_book_face():
     """v2.2: what it costs to open the index-futures carry book (pure readout).
 
@@ -2946,7 +2978,8 @@ def _answer_book_face():
         # r2225: the condition sentence names the capital gate but stops at the name.
         # Lift every 资本线 row verbatim (it already carries 首档 / 本金 / 差 / 票态), so
         # the reader learns what the gate costs instead of only that it bites.
-        capital = [{"what": i.get("what"), "text": i.get("text")}
+        capital = [{"what": i.get("what"), "text": i.get("text"),
+                    "source": i.get("source")}
                    for i in items
                    if str(i.get("what") or "").startswith("资本线")]
         heads = [r.get("headline") or {} for r in live]
@@ -6000,21 +6033,25 @@ def render_md(p: dict) -> str:
                         continue
                     _seen_cap.add(_c.get("what"))
                     L.append(f"    - {_c.get('what')}：{_c.get('text')}")
-                _cb = p.get("carry_book") or {}
-                _roads = [r for r in (_cb.get("roads") or []) if r.get("adopted")]
-                if _roads:
-                    _r = _roads[0]
-                    _need = (f"补到首档 ￥{_r['needs_cny']:,.0f}"
-                             if _r.get("needs_cny") is not None
-                             else (f"目标波动降到 {_r['needs_pct']:.2f}% 以内"
-                                   if _r.get("needs_pct") is not None
+                _cap_rel = None
+                for _c in _cap_rows:
+                    _rel = str(_c.get("source") or "").split(" @", 1)[0].strip()
+                    if _rel.endswith(".json"):
+                        _cap_rel = _rel
+                        break
+                _road = _adopted_road_for(_cap_rel)
+                if _road:
+                    _need = (f"补到首档 ￥{_road['needs_cny']:,.0f}"
+                             if _road.get("needs_cny") is not None
+                             else (f"目标波动降到 {_road['needs_pct']:.2f}% 以内"
+                                   if _road.get("needs_pct") is not None
                                    else "一条已采纳但本面没有定价的路"))
-                    L.append(f"    - 回到能下单的那条路（`{_cb.get('path')}` 自己采纳的）："
-                             f"{_need} → 拿回 {_r.get('gets') or '未标'}；"
-                             f"出处 generated {_cb.get('source_generated')}｜"
-                             f"cutoff {_cb.get('evidence_cutoff')}")
+                    L.append(f"    - 回到能下单的那条路（`{_road['path']}` 自己采纳的）："
+                             f"{_need} → 拿回 {_road.get('gets') or '未标'}；"
+                             f"出处 generated {_road.get('source_generated')}｜"
+                             f"cutoff {_road.get('evidence_cutoff')}")
                 else:
-                    L.append("  - 回到能下单的那条路：**资金线面没有采纳任何一条**"
+                    L.append(f"  - 回到能下单的那条路：**`{_cap_rel or '资金线面'}` 没有采纳任何一条**"
                              "（缺面不读 0，先看那张面为什么全否）")
         L.append(f"- 出处：`{ab.get('path')}`｜cutoff {ab.get('cutoff')}"
                  f"｜generated {ab.get('generated')}——**答案簿在链尾重建，"
@@ -7812,28 +7849,49 @@ def selftest() -> int:
         _cap_rows = [c for q in _qs_ab for c in (q.get("capital") or [])]
         if _cap_rows:
             _gaps = [c.get("text") or "" for c in _cap_rows]
-            check("answer book: the capital gate prints the gap, not only its name (r2225)",
-                  all("差 ￥" in t for t in _gaps)
+            # r2227: a leg whose one lot already fits prints the money left over ("够，余 ￥"),
+            # so the old all-"差 ￥" form was a rule about two-object pages, not about money.
+            check("answer book: the capital gate prints its money, not only its name (r2225/r2227)",
+                  all(("差 ￥" in t) or ("余 ￥" in t) for t in _gaps)
                   and all((t.split("；")[0] if "；" in t else t) in _sec_ab
                           for t in _gaps))
+            _fit = [t for t in _gaps if "OPEN" in t.upper()]
+            check("answer book: a leg that fits prints what is left over, not a deficit (r2227)",
+                  all("余 ￥" in t and "差 ￥-" not in t for t in _fit))
             _names = {c.get("what") for c in _cap_rows}
             check("answer book: a shared capital row is printed once per group (r1911)",
                   all(_sec_ab.count(f"{n}：") == 1 for n in _names))
             _p_cap = json.loads(json.dumps(p1))
             _c0 = next(c for q in _p_cap["answer_book"]["questions"]
-                       for c in (q.get("capital") or []))
+                       for c in (q.get("capital") or [])
+                       if "差 ￥" in (c.get("text") or ""))
             _orig = _c0["text"]
             _c0["text"] = _orig.replace("差 ￥", "差 ￥0#", 1)
             _sec_cap = _answer_sec(render_md(_p_cap))
             check("answer book: the printed gap follows the book's number (r2225)",
                   "差 ￥0#" in _sec_cap
                   and (_orig.split("；")[0] not in _sec_cap))
+        # ---- r2227: ⑪ printed the index-futures face's adopted road under every capital
+        # block, so the commodity group was told to fund the IC first rung.  Each group now
+        # reads the road of the face its own rows quote.
+        for _q in _qs_ab:
+            _caps = _q.get("capital") or []
+            if not _caps:
+                continue
+            _rel = str(_caps[0].get("source") or "").split(" @", 1)[0].strip()
+            if not _rel:
+                continue
+            check(f"answer book: {_q.get('id')} quotes the road of the face that owns its gap (r2227)",
+                  f"`{_rel}` 自己采纳的" in _sec_ab or
+                  f"`{_rel}` 没有采纳任何一条" in _sec_ab)
         _p_nor = json.loads(json.dumps(p1))
-        _cb = _p_nor.get("carry_book") or {}
-        _cb["roads"] = []
+        for _q in _p_nor["answer_book"]["questions"]:
+            for _c in (_q.get("capital") or []):
+                _c["source"] = "results/__no_such_capital_face.json"
         _sec_nor = _answer_sec(render_md(_p_nor))
-        check("answer book: no adopted road reads as such, never as a blank (r2225)",
-              ("资金线面没有采纳任何一条" in _sec_nor)
+        check("answer book: no adopted road reads as such, never as a blank (r2225/r2227)",
+              ("没有采纳任何一条" in _sec_nor
+               and "results/__no_such_capital_face.json" in _sec_nor)
               if any(q.get("capital") for q in (_p_nor["answer_book"]["questions"] or []))
               else True)
     # ---- r2226: the ticket carries three words owned by three objects.  The page used

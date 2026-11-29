@@ -2996,9 +2996,10 @@ LEGS = [
     # probe re-derives the whole book offline (~1s) and speaks STALE when an evidence
     # file or the bank moves, FAILED only when the same inputs stop reproducing the
     # printed numbers (r1850/r1934: the word is the contract that pays for the rebuild).
-    ("bench_verdict_book",
-     ["python", "scripts/bench_verdict_book.py", "--verify"],
-     ["python", "scripts/bench_verdict_book.py"]),
+    # r2227: this leg used to sit here, BEFORE the two commodity legs whose faces the book
+    # quotes -- so on the trip where either face rebuilt, the book (and the CEO page behind
+    # it) printed the previous trip's line. Moved below them, keeping its reading order:
+    # capacity -> capital -> book -> page.
     # r2222: the size of the commodity TSMOM pair -- the one line the answer book could only
     # print as "未测". Prices it from the contracts' own volume and open interest against the
     # card's own vol-target notional. Same contract as every face: --check speaks
@@ -3007,6 +3008,17 @@ LEGS = [
     ("bench_cmdty_capacity",
      ["python", "scripts/bench_cmdty_capacity.py", "--check"],
      ["python", "scripts/bench_cmdty_capacity.py"]),
+    # r2227: the other half of "今天卡在：证据与资本" for the same commodity pair. Same ruler
+    # as the index-futures capital face (one lot's annualised vol / 8%), applied per leg, so
+    # the answer book can print what the rule costs to hold instead of the word 资本. Sits
+    # AFTER the capacity face it reads (weights + per-lot notionals) and BEFORE the book that
+    # quotes it -- a book that runs first would quote last trip's capital line (r1907).
+    ("bench_cmdty_open_capital",
+     ["python", "scripts/bench_cmdty_open_capital.py", "--check"],
+     ["python", "scripts/bench_cmdty_open_capital.py"]),
+    ("bench_verdict_book",
+     ["python", "scripts/bench_verdict_book.py", "--verify"],
+     ["python", "scripts/bench_verdict_book.py"]),
     # r2223: the CEO page's ⑪ section quotes the answer book above, but the page leg runs
     # EARLIER in this chain -- so on the trip where the book (or the capacity face the book
     # quotes) actually rewrites, the page a reader opens still carries the previous book.

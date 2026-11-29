@@ -1,10 +1,10 @@
-# Data lane freshness -- 2026-11-28
+# Data lane freshness -- 2026-11-29
 
 Official reference: last day that must exist by 15:30 = **2026-11-27** (8797 calendar days loaded).
 
-Verdict: **attention** -- 11/16 lanes in sync, 15/16 auditable from this machine, worst = `marks`.
+Verdict: **attention** -- 13/16 lanes in sync, 15/16 auditable from this machine, worst = `marks`.
 
-Built on **bm-c** at 2026-11-28T11:33:25: every tail and period below is a reading of that machine's disk. A copy of this file on another machine says nothing about that machine's panels -- run the board there to read its own bytes.
+Built on **bm-c** at 2026-11-29T18:21:08: every tail and period below is a reading of that machine's disk. A copy of this file on another machine says nothing about that machine's panels -- run the board there to read its own bytes.
 
 
 ## Whose disk these numbers are on
@@ -17,8 +17,6 @@ Built on **bm-c** at 2026-11-28T11:33:25: every tail and period below is a readi
 | `moneyflow` | bm-c | 2026-11-20 | 5: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27 | in_sync (own window 5/20) | host_envelope |
 | `sina_mf` | bm-c | 2026-11-24 | 3: 2026-11-25, 2026-11-26, 2026-11-27 | in_sync (own window 3/20) | host_envelope |
 | `marks` | bm-b | 2026-11-26 | 1: 2026-11-27 | behind_1d | declared_takeover |
-| `minute_feed` | bm-c | 2026-11-26 | 1: 2026-11-27 | behind_1d | host_copy |
-| `ths_panel` | bm-c | 2026-11-26 | 1: 2026-11-27 | behind_1d | host_envelope |
 | `ah_panel` | bm-c | -- | 0 | absent | host_copy |
 | `astock_daily` | bm-b | 2026-11-27 | 0 | in_sync | declared_takeover |
 | `cb_panel` | bm-c | 2026-11-27 | 0 | in_sync | host_copy |
@@ -27,13 +25,14 @@ Built on **bm-c** at 2026-11-28T11:33:25: every tail and period below is a readi
 | `heat` | bm-a | 2026-11-27 | 0 | in_sync | declared_takeover |
 | `lhb` | bm-a | 2026-11-27 | 0 | in_sync | declared_takeover |
 | `lhb_inst` | bm-c | 2026-11-27 | 0 | in_sync | host_envelope |
+| `minute_feed` | bm-c | 2026-11-27 | 0 | in_sync | host_copy |
 | `repo` | bm-a | 2026-11-27 | 0 | in_sync | declared_takeover |
+| `ths_panel` | bm-c | 2026-11-27 | 0 | in_sync | host_envelope |
 | `zt_pool` | bm-c | 2026-11-27 | 0 | in_sync | host_copy |
 
 ## Lanes where a missed day cannot be recovered
 
 - `marks`: an intraday tick capture: a day with no marks file cannot be rebuilt by any machine -- the file is append-only and the ticks it would have held are gone
-- `minute_feed`: a minute bar outside the source's rolling window is gone
 
 ## Lanes judged against their own window
 
@@ -52,9 +51,9 @@ Each missing day below is classified by its own collector. `takeover_possible` m
 
 A different question from the section above: these machines have written no heartbeat for more than 24.0h, so the lanes they own are being judged from whatever was last committed. A lane here can still read `in_sync` -- the number is old, the owner is gone, and nobody would notice the day the file stops being written.
 
-- `bm-a`: last seen 2026-11-18T19:53:03+08:00 (231.67h ago) -- owns futures, heat, lhb, repo
+- `bm-a`: last seen 2026-11-18T19:53:03+08:00 (262.47h ago) -- owns futures, heat, lhb, repo
   - already covered by a declared stand-in: futures <- bm-c, heat <- bm-c, lhb <- bm-c, repo <- bm-c (nothing to wait for)
-- `bm-b`: last seen 2026-10-30T12:43:06+08:00 (694.84h ago) -- owns astock_daily, marks
+- `bm-b`: last seen 2026-10-30T12:43:06+08:00 (725.63h ago) -- owns astock_daily, marks
   - already covered by a declared stand-in: astock_daily <- bm-c, marks <- bm-c (nothing to wait for)
 
 ## Members sitting outside the active cohort
