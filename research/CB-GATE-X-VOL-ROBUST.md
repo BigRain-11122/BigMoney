@@ -1,6 +1,6 @@
 # q=0.40 那一格：换了成本、相位、波动窗和时段之后，还有没有优势？
 
-> **判词：`THE_EDGE_OVER_A_FLAT_HAIRCUT_SURVIVES_EVERY_DECLARED_PERTURBATION`** —— 9 个扰动格里 9 格仍为正（判词 THE_EDGE_OVER_A_FLAT_HAIRCUT_SURVIVES_EVERY_DECLARED_PERTURBATION）；基线复现父面 q=0.40 逐位一致（最大偏差 2.8e-15），最弱一格 phase_10 的 d_flat +0.0183、区间 [-0.1477,+0.1829]
+> **判词：`THE_EDGE_OVER_A_FLAT_HAIRCUT_SURVIVES_EVERY_DECLARED_PERTURBATION`** —— 9 个扰动格里 9 格仍为正（判词 THE_EDGE_OVER_A_FLAT_HAIRCUT_SURVIVES_EVERY_DECLARED_PERTURBATION）；基线复现父面 q=0.40 逐位一致（最大偏差 3.8e-15），最弱一格 phase_10 的 d_flat +0.0183、区间 [-0.1477,+0.1829]
 
 被测对象：`results/cb_gate_x_vol.json` 里的 q=0.40 格（父面判词 `AN_INTERIOR_MIX_BEATS_ONLY_ONE_ALONE_ARM`）。父面自己说它是**点估计最高**、不是规则，并且点名要先过「换窗 / 换相位 / 成本 x3」再谈候选。本页就是那一步。
 
@@ -10,9 +10,11 @@
 |---|---|
 | 父面已发布的 q=0.40 对平剪发差 | **+0.1665** |
 | 本面同路径复算 | **+0.1665** |
-| 三条臂逐项偏差（cagr/sharpe/maxdd/vol） | 1.7e-15 |
-| 配对区间两端的偏差 | 2.8e-15 |
+| 三条臂逐项偏差（cagr/sharpe/maxdd/vol） | 3.1e-15 |
+| 配对区间两端的偏差 | 3.7e-15 |
 | 结论 | **逐位复现**（容差 1e-09） |
+
+说明：这一列的偏差在**不同进程之间会在 0 ~ 4e-15 之间浮动**——`cb_gate_dial.replay_dial` 用 `set(...)` 遍历持仓，进程哈希序一换，浮点求和顺序就换。所以「逐位」指的是**容差 1e-9 内的位级一致**，3.8e-15 是这个仓的浮点噪声地板，不是漂移。
 
 ## 2. 九个扰动格
 

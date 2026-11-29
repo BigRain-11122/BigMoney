@@ -364,7 +364,7 @@ def run_cell(panel, prem_allow, name="cell", cost_x=1.0, phase=PHASE,
                        "max_dev": float(match_dev), "tol": MATCH_TOL},
         "d_flat": d_flat_s,
         "d_gate": d_gate_s,
-        "dates_str": ds_str,
+        "_dates_str": ds_str,
         "_returns": {"mix": xv.rets_of(a_mix["equity"]),
                      "flat": xv.rets_of(d_flat["equity"]),
                      "gate": xv.rets_of(a_gate["equity"]),
@@ -384,7 +384,7 @@ def split_cell(base_cell, spec):
     target would be picked knowing how the half ended).  So the arms stay as
     published and only the ruler moves.
     """
-    ds = base_cell["dates_str"]
+    ds = base_cell["_dates_str"]
     dates = base_cell["_dates"]
     eq = base_cell["_equity"]
     if spec["mode"] == "half_first":
@@ -448,7 +448,7 @@ def build(panel=None, panel_path=PANEL_PATH, parent_json=PARENT_JSON):
                                        vol_win=spec["vol_win"])
 
     base = cells["baseline"]
-    ds = base["dates_str"]
+    ds = base["_dates_str"]
     dates = base["_dates"]
 
     for spec in SPLIT_WINDOWS:
@@ -510,10 +510,11 @@ def build(panel=None, panel_path=PANEL_PATH, parent_json=PARENT_JSON):
                      or worst.startswith("phase_") or worst.startswith("volwin_")
                      else base["_returns"])
     ci_worst = vt.sharpe_diff_ci(worst_returns["mix"], worst_returns["flat"])
+    # Drop every in-memory helper before publishing: a face that repeats 4,711
+    # date strings seven times is 600KB of nothing.
     for name in list(cells):
-        cells[name].pop("_returns", None)
-        cells[name].pop("_equity", None)
-        cells[name].pop("_dates", None)
+        for k in [k for k in cells[name] if k.startswith("_")]:
+            cells[name].pop(k, None)
 
     survivors = head["positive"]
     # Which axis is the fragile one?  "9/9 keeps the sign" is a count, not a
@@ -662,6 +663,11 @@ def write_md(out, path=DOC_MD):
     L.append("| 配对区间两端的偏差 | %.1e |" % sp["dev_ci"])
     L.append("| 结论 | %s |" % ("**逐位复现**（容差 %.0e）" % sp["tol"]
                                  if sp["reproduced"] else "**漂了，不发判词**"))
+    L.append("")
+    L.append("说明：这一列的偏差在**不同进程之间会在 0 ~ 4e-15 之间浮动**——"
+             "`cb_gate_dial.replay_dial` 用 `set(...)` 遍历持仓，进程哈希序一换，"
+             "浮点求和顺序就换。所以「逐位」指的是**容差 1e-9 内的位级一致**，"
+             "3.8e-15 是这个仓的浮点噪声地板，不是漂移。")
     L.append("")
     L.append("## 2. 九个扰动格")
     L.append("")
