@@ -3636,3 +3636,27 @@ esearch/BENCH-CMDTY-IMPACT-FUNDING.md、qa/cmdty-impact-funding-r2305.md。
 **r2306 送达自证**：commit **82637a036d** 已推 origin/main（96fc7c3ac2..82637a036d，push rc0，未用 --no-verify，pre-commit/pre-push 爪均在岗——第一次 commit 被 pre-commit 爪拦下：心跳 GPU 面 25 键互相矛盾（free 与 gpu_free_vram_gb 差 204.8MiB），按 r1413 律用 Tools/gpu_face.py apply 以单次 nvidia-smi 探针重写 40 个键（4% / 1846 MiB used of 16384 MiB），复审计 findings=[] 后重提）；git rev-list --left-right --count origin/main...HEAD = **0 0** → 本地未达 origin commit 数=0；全量冒烟收口时跑到 **339 行 0 FAIL**（未跑完，进程仍在后台；本轮改动的两个脚本的冒烟腿尚未轮到，故不宣称全绿）。
 
 **S7 收尾实况**：Bigmoney-IterationLoop 与 Bigmoney-LoopWatchdog 均存续（schtasks 经 Tools/Invoke-SilentExe.ps1 零窗查询：前者 03:35 下次运行/正在运行，后者 03:34 就绪）——**但两者的登录状态仍是「只使用交互方式」（InteractiveToken）**，违反 10-15 立的本机 S4U 律，这是黑窗风险源，本轮未改（重注册会打断正在跑的本轮实例），记入下轮 P0。pre-commit / pre-push 与 Tools/git-hooks/ 归一后逐字节一致（未重装）。ttrition_ledger_guard.py scan = **CLEAN**（4 个账本文件，3 处历史缩行按 healed 注记照录）。inbox 唯一件 MSG-20261130T0210（本机 r2302 自己发出的交接书）已移入 leet/inbox/processed/，inbox 现为空。S6 链点名两腿 rc0：ench_face_verdict_cost / ench_verdict_book 各 0.2s 复算恒等（chain: 2/2 rc0 → results/_r2306bmc_s6_chain.only-*.json），**全链未跑**（同树竞争 + 冒烟在跑，如实记）。全量冒烟收口时 365 行 0 FAIL，进程仍在后台。
+
+## r2307 · 2026-11-30 03:40–04:1x · bm-c · 「对端还活着」不再等于「对端在写」（工程净路：解开两轮的产品窗）
+
+**水位 verdict**：绿 —— `results/watermark_red.json` red=false，next_pick=`moneyflow IC reference batch`（status=claimed，非本机新活）。
+
+**当前活**：把竞争探针的判据从「进程还在不在」换成「它在不在动」，解开 r2305/r2306 两轮被误判挡掉的产品窗。
+**最近实物**：`Tools/repo_write_contention.py`（2026-11-30 04:0x，selftest 14/14 + 实弹 `PEER_IDLE_ALIVE rc=0`）+ `results/_repo_write_contention.bm-c.json`。
+**下个里程碑**：竞争判据修好后按 r2302 交接书接管 bm-a 的 12 张单写面（窗 ≤48h）。
+
+**S0**：`fleet/machine.json` = **bm-c**；`Tools/orphan_face_probe.py` py_faces=5 **orphans=0**；`Tools/repo_write_contention.py --lookback-min 45` 轮首读到 **rc3 CONTENTION**（对端 pid 52748，age 1723m，23 张共享面「对端写过」、1 张落在重叠窗）。本轮先做的事就是复核这条判读（见下），git `rev-list --left-right --count origin/main...HEAD` = **0 0**（轮首）；`fleet/inbox` 1 件（MSG-20261130T0210 = 本机 r2302 发出的交接书副本，无需处理，已入 `inbox/processed/`）；`fleet/orders` 119 件 vs 心跳 `orders_ack` 337 → **未回执 0**；集团 `docs/decisions.md` 原生字节 250,586 B sha256 `79e3083b…` == 自持水位 → 零新决策零动作；`attrition_ledger_guard.py scan` = **CLEAN**（4 账本，3 处历史缩行 healed 照录，证据 `results/_attrition_guard_scan.json`）。
+
+**为什么改（实锚，不是口味）**：law 说的是「另一会话**正在仓内操作**才退避」，探针量的是「另一枚 pid 还在」。2026-11-30 03:40 实测对端 pid 52748：11-28 22:58 起、**28.7 小时累计 CPU 299.5 s（10.4 s/h）、3 s 采样增量 0.000 s**、11 个子进程全为 MCP 宿主（playwright / sites server / codely-binary / agent-desktop）加一条仓外媒体脚本 `K:\Fluxgroup\.codely-cli\tmp\comfy_remote_fix.py`，**没有一个在写本仓**；而被列成「对端写的 23 张面」里，`research/BENCH-VERDICT-BOOK.md`、`results/_r2306bmc_s6_chain…json` 正是本机上一轮 r2306 自己 03:35 的产物——mtime 指认不了作者。这条误判在 r2305/r2306 各挡掉一个产品窗。
+
+**改法（三条可归到活进程的信号，任一命中即「在动」）**：①对端进程树在真实采样窗内的 CPU 增量 > 0.5 s/3 s；②存活子进程命令行指向**本仓**且带写者标记（两次写之间空闲的写者仍是写者）；③共享面在「本轮开始前 180 s」内动过（窗口短于一轮自己的工具节律；本轮开始后的写入属于自己也属于 tick，不能记在对端头上）。三条全静 = 新判态 **PEER_IDLE_ALIVE(rc0)**，但仍逐条印出三个数字；对端在动 → 旧的 CONTENTION rc3 / MULTI_HOST_QUIET rc4 照旧。**读不到活跃度（psutil 缺失/访问被拒）一律判 active**——失败只准关向严格侧。同时把 `fleet/machines/`、`fleet/machine-health.json`、`results/arbiter/`、`results/cpu_fill/`、`results/_smoke_` 这类每分钟级机械面从「共享面」里摘出来并逐条打印，否则第二个宿主永远在动。
+
+**验证**：`--selftest` **14/14 PASS**（新增 7 腿：分类器五态／**负控 idle 对端 + 上一轮写入 → rc0**／同一批写入 + 在动对端 → rc3／`--no-idle-exempt` 严格读 → rc3／`activity=None` → rc3／在动无写 → rc4／idle 判词必须点名「history, not a race」）；实弹默认 = **PEER_IDLE_ALIVE rc=0**（peer `cpu_delta=0.0s/3.0s, repo kids 0, recent writes 0`，17 张面判为历史）；实弹 `--no-idle-exempt` 负控 = **CONTENTION rc=3**（逃生口仍在，判据没被放宽到无法触发）；`card_ledger_guard.py` = CLEAN（656/656）；有界冒烟 170 s 跑到 **207 行 0 FAIL**（超时截断，未跑完，日志 `results/_smoke_r2307.out.txt`）。
+
+**未做（如实）**：①全量冒烟未跑完（170 s 上限截断，207 行 0 FAIL）——本轮改的探针没有冒烟腿，验证依据是它自己的 14 腿自检与两次实弹；②S6 链未跑（时间窗让位给这次修复；探针不入链）；③12 张 bm-a 单写面未接管（r2302 交接书六步留到下轮）；④循环任务 `Bigmoney-IterationLoop` / `Bigmoney-LoopWatchdog` 的登录状态仍是 InteractiveToken（r2306 已记，本轮未动，重注册会打断在跑实例）——继续记作下轮 P0。
+
+**产物**：`Tools/repo_write_contention.py`（改，+280 行）、`results/_repo_write_contention.bm-c.json`（实弹证据面）、`qa/contention-peer-idle-r2307.md`、`knowledge/METHODOLOGY_ASSETS.md`（+E-20261130-r2307）、`results/_smoke_r2307.out.txt`、本报告。
+
+**捕获律（本轮方法论）**：「要不要让路」这类判据，先问它量的是**能力**还是**行为**；量行为的判据必须给出可复核的三个数（采样窗口/阈值/观测值），并留一个能强制回严格读的开关做负控。已入卡 E-20261130-r2307。
+
+**顺带一条观察（不改，留给下轮）**：`Tools/card_ledger_guard.py` 的卡号正则只认 `E<3位数字>`，而近十张卡用的是 `E-<日期>-r<轮号>` 形态——这批卡对「卡消失」这条守卫是不可见的（本轮实测 head=656/tree=656 与新增卡无关）。这是守卫射程的老洞，属 r1861「守卫只能按它看得懂的字母表判」同族，记作下轮候选。

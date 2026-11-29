@@ -20,9 +20,15 @@ This probe answers the one question a round actually needs:
 
 Verdicts (exit code):
     0  CLEAN              fewer than two codely hosts alive
-    3  CONTENTION         >=2 hosts alive AND a shared face was written inside
-                          a window where two of them were alive together
-    4  MULTI_HOST_QUIET   >=2 hosts alive, no shared-face write in the overlap
+    0  PEER_IDLE_ALIVE    >=2 hosts alive but no peer is measurably working
+                          (r2307: a live pid is not a writer -- CPU burned over
+                          a real sample, a child pointing into THIS repo, and a
+                          recent peer-only face write are the three signals)
+    3  CONTENTION         >=2 hosts alive, a shared face was written inside a
+                          window where two of them were alive together, AND a
+                          peer is working (or its activity could not be read =
+                          fail-closed on the strict side)
+    4  MULTI_HOST_QUIET   >=2 hosts alive and working, no shared-face write
     2  mechanism failure  (probe itself broke -- never silently CLEAN)
 
 Advisory only: nothing here blocks, kills or gates production (a probe that
@@ -66,7 +72,35 @@ DEFAULT_IGNORE = (
     "results/_orphan_face_probe",
     "results/_repo_write_contention",
     "results/_host_contention",
+    # mechanical faces: heartbeats/health are written by watchdog ticks every few
+    # minutes and by whichever round is running -- they are bookkeeping, not the
+    # shared analysis faces this probe is about (printed in the exclusion line).
+    "fleet/machines/",
+    "fleet/machine-health.json",
+    "results/arbiter/",
+    "results/cpu_fill/",
+    "results/_smoke_",
 )
+
+# r2307. "A pid is not a writer." The law defers a round when the other host is
+# *writing this repo*, and on 2026-11-30 the pid-only criterion cost two product
+# windows to a 28-hour-old interactive window that had burned 8.7 s in total and
+# whose only child ran a media-side script outside this tree. Three signals, any
+# one is enough to call a peer active (the thresholds lean toward "active",
+# because a false CONTENTION costs a window while a false CLEAN costs a race):
+#   * CPU burned by the peer's process tree during a real sample interval;
+#   * a live child whose command line points into THIS repo (a writer that is
+#     idle between two writes still counts);
+#   * a shared face that changed inside RECENT_PEER_WRITE_S and predates this
+#     round (strictly the peer's work, not mine).
+IDLE_CPU_DELTA_S = 0.5
+SAMPLE_S = 3.0
+# mtime cannot say WHO wrote a file, so the write signal is a "the face moved
+# just before I started" window, deliberately shorter than one round's tool
+# cadence: at 600 s it read this machine's own previous round (03:35 writes)
+# as the peer's work and kept the verdict red -- the r2307 misattribution.
+RECENT_PEER_WRITE_S = 180.0
+WRITER_CMD_MARKS = ("python", "pythonw", "pwsh", "powershell", "git", "node")
 
 
 def machine_id() -> str:
@@ -129,6 +163,100 @@ def my_host_pid():
     return None, None
 
 
+def _path_text(value):
+    return str(value).replace("\\", "/").lower()
+
+
+def classify_activity(cpu_delta_s, repo_descendants, recent_peer_writes_n,
+                      cpu_delta_limit=IDLE_CPU_DELTA_S):
+    """Pure: is a live peer host doing work, or merely holding a pid? (r2307)
+
+    Unknown CPU (None) is "active": the probe fails closed, never open.
+    """
+    if cpu_delta_s is None:
+        return "active"
+    if cpu_delta_s > cpu_delta_limit:
+        return "active"
+    if repo_descendants:
+        return "active"
+    if recent_peer_writes_n:
+        return "active"
+    return "idle"
+
+
+def peer_activity(hosts, my_pid, my_start, writes, now=None, sample_s=SAMPLE_S):
+    """Measure each live peer: CPU over a real interval + repo-referencing kids."""
+    now = time.time() if now is None else now
+    out = {}
+    try:
+        import psutil
+    except ImportError:
+        return out, "psutil-missing"
+    peers = [h for h in hosts if h["pid"] != my_pid]
+    if not peers:
+        return out, None
+    repo_text = _path_text(REPO)
+    trees, before = {}, {}
+    for h in peers:
+        try:
+            proc = psutil.Process(h["pid"])
+            tree = [proc] + proc.children(recursive=True)
+        except Exception:
+            continue
+        trees[h["pid"]] = tree
+        for p in tree:
+            try:
+                before[p.pid] = sum(p.cpu_times()[:2])
+            except Exception:
+                pass
+    time.sleep(sample_s)
+    recent_lo = now - RECENT_PEER_WRITE_S
+    for h in peers:
+        tree = trees.get(h["pid"])
+        rec = {"cpu_delta_s": None, "cpu_total_s": None, "cpu_per_hour_s": None,
+               "child_n": 0, "repo_descendants": [], "recent_peer_writes_n": 0,
+               "status": "active"}
+        if tree is None:
+            rec["note"] = "peer process vanished or access denied -> fail-closed"
+            out[h["pid"]] = rec
+            continue
+        delta = total = 0.0
+        seen = 0
+        for p in tree:
+            try:
+                cur = sum(p.cpu_times()[:2])
+            except Exception:
+                continue
+            seen += 1
+            total += cur
+            if p.pid in before:
+                delta += max(0.0, cur - before[p.pid])
+        if seen:
+            age_h = max(1.0 / 60.0, (now - h["started_epoch"]) / 3600.0)
+            rec.update({"cpu_delta_s": round(delta, 3),
+                        "cpu_total_s": round(total, 1),
+                        "cpu_per_hour_s": round(total / age_h, 2)})
+        for p in tree[1:]:
+            try:
+                cmd = " ".join(p.cmdline())
+            except Exception:
+                continue
+            low = _path_text(cmd)
+            if repo_text in low and any(m in low for m in WRITER_CMD_MARKS):
+                rec["repo_descendants"].append({"pid": p.pid, "cmd": cmd[:160]})
+        rec["child_n"] = max(0, len(tree) - 1)
+        # strictly BEFORE this round: anything at/after my start may be my own
+        # write (or a scheduler tick) and cannot be attributed to the peer.
+        write_hi = my_start if my_start is not None else now
+        rec["recent_peer_writes_n"] = sum(
+            1 for w in writes
+            if recent_lo <= w["mtime_epoch"] < write_hi)
+        rec["status"] = classify_activity(rec["cpu_delta_s"], rec["repo_descendants"],
+                                          rec["recent_peer_writes_n"])
+        out[h["pid"]] = rec
+    return out, None
+
+
 def is_ignored(path, patterns):
     return any(pat in path for pat in patterns)
 
@@ -187,7 +315,7 @@ def overlap_windows(hosts, now, min_overlap_s=60.0):
     return spans
 
 
-def verdict(hosts, writes, spans, my_start=None):
+def verdict(hosts, writes, spans, my_start=None, activity=None, idle_exempt=False):
     """Pure decision so the selftest can drive every branch offline.
 
     Two kinds of evidence, kept apart because they mean different things:
@@ -196,9 +324,14 @@ def verdict(hosts, writes, spans, my_start=None):
       * writes at/after my start inside an overlap -> unattributable, and an
         unattributable shared-face write is the race r1854 called "the face
         moved".
+
+    r2307 adds the activity gate: `activity` is the measured per-peer record.
+    Without it (None) the read stays fail-closed on the strict side, so every
+    caller that cannot measure keeps the old, louder verdict.
     """
     if len(hosts) < 2:
-        return "CLEAN", 0, "fewer than two codely hosts alive", {"peer_only": [], "ambiguous": []}
+        return ("CLEAN", 0, "fewer than two codely hosts alive",
+                {"peer_only": [], "ambiguous": [], "peer_activity": None})
     peer_only, ambiguous = [], []
     earliest = min(h["started_epoch"] for h in hosts)
     for w in writes:
@@ -215,18 +348,40 @@ def verdict(hosts, writes, spans, my_start=None):
         "ambiguous": sorted(set(ambiguous))[:20],
         "peer_only_n": len(set(peer_only)),
         "ambiguous_n": len(set(ambiguous)),
+        "peer_activity": activity,
     }
+    if activity is None:
+        any_active = True
+        active_note = "peer activity unmeasured -> fail-closed (strict verdict)"
+    else:
+        statuses = [rec.get("status") for rec in activity.values()]
+        any_active = (not statuses) or any(s != "idle" for s in statuses)
+        active_note = ("peer activity: " + ", ".join(
+            f"pid {pid} {rec.get('status')} (cpu {rec.get('cpu_delta_s')}s/"
+            f"{SAMPLE_S:.0f}s, repo kids {len(rec.get('repo_descendants') or [])}, "
+            f"recent writes {rec.get('recent_peer_writes_n')})"
+            for pid, rec in activity.items())) if activity else "no peer record"
+    detail["peer_any_active"] = any_active
+    detail["activity_note"] = active_note
+    if idle_exempt and activity is not None and not any_active:
+        return ("PEER_IDLE_ALIVE", 0,
+                f"{len(hosts)} hosts alive, none doing work ({active_note}); "
+                f"{detail['peer_only_n']} face write(s) predate this round "
+                f"(history, not a race), {detail['ambiguous_n']} inside the overlap",
+                detail)
     if detail["peer_only_n"] or detail["ambiguous_n"]:
         return ("CONTENTION", 3,
                 f"{len(hosts)} hosts alive; {detail['peer_only_n']} shared face(s) "
                 f"written before this round started (strictly another host), "
                 f"{detail['ambiguous_n']} written inside the overlap "
-                f"(unattributable)", detail)
+                f"(unattributable)... {active_note}", detail)
     return ("MULTI_HOST_QUIET", 4,
-            f"{len(hosts)} hosts alive, no shared-face write in the window", detail)
+            f"{len(hosts)} hosts alive and working, no shared-face write in the "
+            f"window... {active_note}", detail)
 
 
-def report(lookback_min, json_out, ignore=None, mine=None):
+def report(lookback_min, json_out, ignore=None, mine=None, idle_exempt=True,
+           sample_s=SAMPLE_S):
     now = time.time()
     since = now - lookback_min * 60.0
     hosts, host_err = list_hosts()
@@ -240,7 +395,10 @@ def report(lookback_min, json_out, ignore=None, mine=None):
               and not is_ignored(w["path"], mine_patterns)]
     ignored_n = len(raw_writes) - len(writes)
     spans = overlap_windows(hosts, now)
-    state, rc, why, detail = verdict(hosts, writes, spans, my_start)
+    activity, act_err = peer_activity(hosts, my_pid, my_start, writes, now=now,
+                                      sample_s=sample_s)
+    state, rc, why, detail = verdict(hosts, writes, spans, my_start,
+                                     activity=activity, idle_exempt=idle_exempt)
     payload = {
         "schema": "repo-write-contention/v1",
         "machine_id": machine_id(),
@@ -256,6 +414,14 @@ def report(lookback_min, json_out, ignore=None, mine=None):
         "overlap_windows": spans,
         "peer_only_writes": detail["peer_only"],
         "ambiguous_writes": detail["ambiguous"],
+        "peer_activity": activity,
+        "peer_activity_error": act_err,
+        "peer_any_active": detail.get("peer_any_active"),
+        "activity_note": detail.get("activity_note"),
+        "activity_sample_s": sample_s,
+        "idle_exempt": bool(idle_exempt),
+        "idle_cpu_delta_limit_s": IDLE_CPU_DELTA_S,
+        "recent_peer_write_window_s": RECENT_PEER_WRITE_S,
         "ignored_patterns": list(patterns),
         "ignored_write_count": ignored_n,
         "declared_own_patterns": list(mine_patterns),
@@ -266,7 +432,10 @@ def report(lookback_min, json_out, ignore=None, mine=None):
         "recent_write_count": len(writes),
         "advisory": ("Probe only: it never blocks, kills or defers production. "
                      "A round that reads CONTENTION must land new files only, "
-                     "never re-derive shared faces or re-run the chain (r1907)."),
+                     "never re-derive shared faces or re-run the chain (r1907). "
+                     "PEER_IDLE_ALIVE means the second host holds a pid but is "
+                     "not measurably writing this tree (r2307); --no-idle-exempt "
+                     "restores the old strict read."),
     }
     print(f"REPO-WRITE-CONTENTION {state} rc={rc} machine={payload['machine_id']}")
     print(f"  why: {why}")
@@ -282,6 +451,19 @@ def report(lookback_min, json_out, ignore=None, mine=None):
         print(f"  peer-only write {p}")
     for p in detail["ambiguous"][:8]:
         print(f"  ambiguous write {p}")
+    for pid, rec in (activity or {}).items():
+        print(f"  peer activity pid={pid} status={rec.get('status')} "
+              f"cpu_delta={rec.get('cpu_delta_s')}s/{sample_s}s "
+              f"cpu_total={rec.get('cpu_total_s')}s ({rec.get('cpu_per_hour_s')}/h) "
+              f"children={rec.get('child_n')} "
+              f"repo_writers={len(rec.get('repo_descendants') or [])} "
+              f"recent_writes={rec.get('recent_peer_writes_n')}")
+        for kid in (rec.get("repo_descendants") or [])[:3]:
+            print(f"    repo writer pid={kid['pid']} {kid['cmd']}")
+    if act_err:
+        print(f"  activity probe error: {act_err}")
+    if not idle_exempt:
+        print("  idle-exempt disabled: strict read (pid count alone can contend)")
     if ignored_n:
         print(f"  excluded {ignored_n} write(s): scheduler/self patterns "
               f"{', '.join(patterns)}"
@@ -342,11 +524,80 @@ def selftest():
     # declared exclusions: the scheduler's own faces never make a verdict
     assert is_ignored("results/saturation_engine/face_bm-c.json", DEFAULT_IGNORE)
     assert not is_ignored("docs/data_lanes/FRESHNESS.md", DEFAULT_IGNORE)
+    # heartbeats/health/tick faces are bookkeeping, not analysis faces
+    assert is_ignored("fleet/machines/bm-c.json", DEFAULT_IGNORE)
+    assert is_ignored("fleet/machine-health.json", DEFAULT_IGNORE)
+    assert is_ignored("results/arbiter/STATE.json", DEFAULT_IGNORE)
+    assert is_ignored("results/cpu_fill/STATE.json", DEFAULT_IGNORE)
+    # ...but a real analysis face is still a face
+    assert not is_ignored("research/QUANT-BLOCK-BOARD.md", DEFAULT_IGNORE)
     ok += 1
 
     # the interactive host is exactly the one the cloud cap exempts
     assert two[1]["kind"] == "interactive"
-    print(f"selftest: {ok}/6 PASS", flush=True)
+    ok += 1
+
+    # ---- r2307: a live pid is not a writer ---------------------------------
+    # classifier: idle means all three signals are quiet
+    assert classify_activity(0.0, [], 0) == "idle"
+    assert classify_activity(0.01, [], 0) == "idle"
+    # a writer that is idling between two writes still counts
+    assert classify_activity(0.0, [{"pid": 1, "cmd": "python scripts/x.py"}], 0) == "active"
+    # a face that changed in the last window and predates my round = work
+    assert classify_activity(0.0, [], 1) == "active"
+    # CPU burned during the sample = computing
+    assert classify_activity(2.5, [], 0) == "active"
+    # unreadable CPU fails closed, never open
+    assert classify_activity(None, [], 0) == "active"
+    ok += 1
+
+    idle_peer = {20: {"status": "idle", "cpu_delta_s": 0.0, "cpu_per_hour_s": 10.4,
+                      "repo_descendants": [], "recent_peer_writes_n": 0}}
+    busy_peer = {20: {"status": "active", "cpu_delta_s": 2.1,
+                      "repo_descendants": [], "recent_peer_writes_n": 1}}
+    peer_write = [{"path": "docs/x.md", "mtime_epoch": base + 700}]
+
+    # NEGATIVE CONTROL (the reason this round exists): a 28-hour-old interactive
+    # window that holds a pid but has not written since before my round must not
+    # be read as a race -- two product windows were lost to that on 11-30.
+    state, rc, why, det = verdict(two, peer_write, spans, my_start=base + 900,
+                                  activity=idle_peer, idle_exempt=True)
+    assert (state, rc) == ("PEER_IDLE_ALIVE", 0), (state, rc, why)
+    assert det["peer_any_active"] is False and det["peer_only_n"] == 1, det
+    ok += 1
+
+    # true positive preserved: the same writes WITH a working peer stay red
+    state, rc, _, _ = verdict(two, peer_write, spans, my_start=base + 900,
+                              activity=busy_peer, idle_exempt=True)
+    assert (state, rc) == ("CONTENTION", 3), (state, rc)
+    ok += 1
+
+    # the escape hatch keeps the old strict read on purpose
+    state, rc, _, _ = verdict(two, peer_write, spans, my_start=base + 900,
+                              activity=idle_peer, idle_exempt=False)
+    assert (state, rc) == ("CONTENTION", 3), (state, rc)
+    ok += 1
+
+    # unmeasured activity (psutil missing / process denied) is never a pass
+    state, rc, _, _ = verdict(two, peer_write, spans, my_start=base + 900,
+                              activity=None, idle_exempt=True)
+    assert (state, rc) == ("CONTENTION", 3), (state, rc)
+    ok += 1
+
+    # a working peer with no writes is quiet, not clean-by-default
+    state, rc, _, _ = verdict(two, [], spans, my_start=base + 900,
+                              activity=busy_peer, idle_exempt=True)
+    assert (state, rc) == ("MULTI_HOST_QUIET", 4), (state, rc)
+    ok += 1
+
+    # the idle read still names the history it is forgiving
+    assert "history, not a race" in why, why
+    ok += 1
+
+    # a hand-typed total is exactly the number that drifts; assert it instead
+    total = 14
+    assert ok == total, ("leg count drifted", ok, total)
+    print(f"selftest: {ok}/{total} PASS", flush=True)
     return 0
 
 
@@ -358,12 +609,17 @@ def main(argv=None):
                     help="extra path substring to treat as not-a-host write")
     ap.add_argument("--mine", action="append", default=[],
                     help="path substring this round wrote itself (declared, printed)")
+    ap.add_argument("--no-idle-exempt", action="store_true",
+                    help="strict read: a live peer pid alone can produce CONTENTION")
+    ap.add_argument("--sample-s", type=float, default=SAMPLE_S,
+                    help="CPU sample interval used to tell working from sleeping")
     ap.add_argument("--selftest", action="store_true")
     args = ap.parse_args(argv)
     if args.selftest:
         return selftest()
     try:
-        return report(args.lookback_min, args.json, args.ignore, args.mine)
+        return report(args.lookback_min, args.json, args.ignore, args.mine,
+                      idle_exempt=not args.no_idle_exempt, sample_s=args.sample_s)
     except Exception as exc:                      # never fail open into CLEAN
         print(f"REPO-WRITE-CONTENTION PROBE_FAULT {type(exc).__name__}: {exc}")
         return 2
