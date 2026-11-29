@@ -1,0 +1,162 @@
+{
+ "generated": "2026-11-29T12:35:57+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "window": [
+  "2020-01-06",
+  "2026-11-27"
+ ],
+ "bars": 1671,
+ "years": 6.891,
+ "constants": {
+  "wa_etf": 0.7,
+  "rebal_cost_bp": 10.0,
+  "cash_rate_annual": 0.0,
+  "material_gap": 0.1,
+  "similar_vol_rel": 0.1,
+  "roll_window": 60,
+  "min_roll_bars": 40,
+  "material_sharpe": 0.05
+ },
+ "books": {
+  "etf": {
+   "universe": 1539,
+   "flips_repaired": 169,
+   "vol_target": 0.08,
+   "entry_lag": 1
+  },
+  "cb": {
+   "n_hold": 20,
+   "rebal": 20,
+   "cost_bp": 10.0,
+   "panel_rows": 791526,
+   "codes": 1051,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "full_window_cagr": 0.074202,
+   "full_window_sharpe": 0.763985,
+   "full_window_maxdd": -0.225885
+  }
+ },
+ "risk": {
+  "s_a": 0.106353,
+  "s_b": 0.131438,
+  "rho": 0.090202,
+  "rho_monthly": 0.136379,
+  "vol_rel_gap": 0.235866,
+  "w_a": 0.7,
+  "w_b": 0.30000000000000004,
+  "rc_a": 0.0058071214,
+  "rc_b": 0.0018196162,
+  "rc_total": 0.0076267376,
+  "portfolio_vol_from_parts": 0.087331,
+  "risk_share_a": 0.761416,
+  "risk_share_b": 0.238584,
+  "capital_share_b": 0.30000000000000004,
+  "gap_pp": -0.061416,
+  "dollar_per_100k_risk_b": 23858.38,
+  "dollar_per_100k_capital_b": 30000.0,
+  "share_at_rho_one": 0.346259,
+  "share_at_rho_zero": 0.219077
+ },
+ "weights": {
+  "capital_70_30": 0.7,
+  "risk_parity": 0.552746,
+  "risk_equals_capital": 0.662572,
+  "move_to_parity_pp": -0.147254,
+  "move_to_match_pp": -0.037428,
+  "parity_risk_share_b": 0.5
+ },
+ "priced": {
+  "capital_70_30": {
+   "bars": 1671,
+   "start": "2020-01-06",
+   "end": "2026-11-27",
+   "years": 6.891,
+   "cagr": 0.091394,
+   "sharpe": 1.080938,
+   "maxdd": -0.093386,
+   "vol": 0.087714,
+   "underwater_bars": 1517,
+   "underwater_share": 0.90784,
+   "longest_underwater_bars": 207,
+   "longest_underwater_days": 307,
+   "w_etf": 0.7,
+   "w_cb": 0.3,
+   "resets": 82,
+   "cost_paid_total": 0.001048,
+   "risk_share_b": 0.238584
+  },
+  "risk_parity": {
+   "bars": 1671,
+   "start": "2020-01-06",
+   "end": "2026-11-27",
+   "years": 6.891,
+   "cagr": 0.086321,
+   "sharpe": 1.029927,
+   "maxdd": -0.121855,
+   "vol": 0.087316,
+   "underwater_bars": 1509,
+   "underwater_share": 0.903052,
+   "longest_underwater_bars": 238,
+   "longest_underwater_days": 357,
+   "w_etf": 0.552746,
+   "w_cb": 0.447254,
+   "resets": 82,
+   "cost_paid_total": 0.001233,
+   "risk_share_b": 0.5
+  },
+  "risk_equals_capital": {
+   "bars": 1671,
+   "start": "2020-01-06",
+   "end": "2026-11-27",
+   "years": 6.891,
+   "cagr": 0.090143,
+   "sharpe": 1.075301,
+   "maxdd": -0.100698,
+   "vol": 0.087007,
+   "underwater_bars": 1518,
+   "underwater_share": 0.908438,
+   "longest_underwater_bars": 207,
+   "longest_underwater_days": 307,
+   "w_etf": 0.662572,
+   "w_cb": 0.337428,
+   "resets": 82,
+   "cost_paid_total": 0.001116,
+   "risk_share_b": 0.3
+  }
+ },
+ "delta_parity_vs_capital": {
+  "cagr": -0.005073,
+  "sharpe": -0.051011,
+  "maxdd": -0.028469,
+  "vol": -0.000398
+ },
+ "delta_match_vs_capital": {
+  "cagr": -0.001251,
+  "sharpe": -0.005637,
+  "maxdd": -0.007312,
+  "vol": -0.000707
+ },
+ "rolling": {
+  "bars": 1612,
+  "today": 0.12325,
+  "today_bar": "2026-11-27",
+  "min": -0.006614,
+  "max": 0.864726,
+  "median": 0.210562,
+  "share_bars_above_capital_plus_gap": 192,
+  "share_bars_below_capital_minus_gap": 762,
+  "gap_vs_full": -0.115334,
+  "today_s_a": 0.090512,
+  "today_s_b": 0.073245,
+  "today_rho": 0.068093,
+  "today_parity_w_a": 0.447279
+ },
+ "verdict": "THE_THIRTY_IS_WITHIN_TEN_POINTS_OF_THIRTY_OF_THE_RISK",
+ "parity_verdict": "RISK_PARITY_COSTS_SHARPE",
+ "roll_verdict": "TODAYS_RISK_SHARE_IS_NOT_THE_WINDOWS",
+ "inputs": {
+  "parent_sweep": "baf00c72e3418ff2",
+  "parent_parity": "efb0b10d9bea5d9c"
+ }
+}
