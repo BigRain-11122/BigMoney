@@ -1,0 +1,415 @@
+{
+ "face": "cb_gate_x_vol",
+ "generated_at": null,
+ "evidence_cutoff": "2026-11-27",
+ "rule": {
+  "gate": {
+   "name": "prem80",
+   "q": 0.8,
+   "lookback_bars": 250,
+   "keep_on_blocked_parent": 0.25,
+   "published_face": "results/cb_gate_dial.json",
+   "warmup_bars": 250
+  },
+  "vol": {
+   "window_bars": 60,
+   "min_obs": 20,
+   "cap": 1.0,
+   "only_reduce": true,
+   "reads_own_bar_close": true
+  },
+  "family": {
+   "parameter": "gate keep q on blocked rebalances",
+   "q_grid": [
+    0.25,
+    0.4,
+    0.55,
+    0.7,
+    1.0
+   ],
+   "interior_q": [
+    0.4,
+    0.55,
+    0.7
+   ],
+   "per_cell_internal_vol_target_solved": true,
+   "calibrated_to": "gate-alone overlay mean effective exposure"
+  },
+  "solved_target_vol_only": 0.07840281180772352,
+  "cost_bp_per_side": 10.0,
+  "rebal": 20,
+  "phase": 0,
+  "cash_return": 0.0,
+  "bootstrap": {
+   "n_boot": 2000,
+   "block_bars": 20,
+   "kind": "paired circular block, same indices both sides"
+  },
+  "match_tol": 0.001,
+  "flat_tol": 0.01,
+  "replay_dev_tol": 0.02
+ },
+ "data": {
+  "panel": "data/cb_panel.csv.gz",
+  "panel_bytes": 25443561,
+  "panel_digest": {
+   "bytes_bytes": 25443561,
+   "mtime": 1795816534,
+   "sha256_12": "48f901258817"
+  },
+  "panel_digest_alg": "sha256-16",
+  "rows": 791526,
+  "codes": 1051,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "bars": 4711,
+  "rebalances": 236
+ },
+ "book": {
+  "metrics": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940398,
+   "maxdd": -0.22588481873937383,
+   "vol": 0.10069972208308622,
+   "bars": 4711,
+   "years": 19.378507871321013
+  },
+  "exposure_mirror": {
+   "equity_max_dev": 0.0,
+   "mean_exposure_dev": 0.0,
+   "mean_exposure": 0.5940562349654656,
+   "parent_mean_exposure": 0.5940562349654656
+  }
+ },
+ "arms": {
+  "no_gate": {
+   "metrics": {
+    "cagr": 0.07420217603337487,
+    "sharpe": 0.7639846764940398,
+    "maxdd": -0.22588481873937383,
+    "vol": 0.10069972208308622,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "mean_effective_exposure": 0.5940562349654656,
+   "mean_h": 1.0,
+   "cost_paid_equity": 0.28514864993791267,
+   "traded_notional": 0.0,
+   "n_trades": 0,
+   "bars_with_h_below_one_share": 0.0
+  },
+  "gate_only": {
+   "metrics": {
+    "cagr": 0.07376766899939446,
+    "sharpe": 0.8764411292731784,
+    "maxdd": -0.20993904521676243,
+    "vol": 0.08571621967272451,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "mean_effective_exposure": 0.45536586792085176,
+   "mean_h": 0.7979299363057325,
+   "cost_paid_equity": 0.05998667496813473,
+   "traded_notional": 27.75,
+   "n_trades": 37,
+   "bars_with_h_below_one_share": 0.2694267515923567,
+   "keep_on_blocked": 0.25,
+   "replay_crosscheck": {
+    "metrics": {
+     "cagr": 0.06768039014018612,
+     "sharpe": 0.8580897781249609,
+     "maxdd": -0.20993904521676132,
+     "vol": 0.08038028436249557,
+     "bars": 4711,
+     "years": 19.378507871321013
+    },
+    "mean_effective_exposure": 0.44621874286662383,
+    "gated_rebalances": 64,
+    "max_dev": 0.01835135114821751
+   }
+  },
+  "vol_only": {
+   "metrics": {
+    "cagr": 0.04902356463284052,
+    "sharpe": 0.7389882342984031,
+    "maxdd": -0.21004637109646962,
+    "vol": 0.06816568365779863,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "mean_effective_exposure": 0.45536586792085176,
+   "mean_h": 0.8469693757334816,
+   "cost_paid_equity": 0.02478562850595467,
+   "traded_notional": 12.022991417467368,
+   "n_trades": 113,
+   "bars_with_h_below_one_share": 0.445859872611465,
+   "target_ann_vol_solved": 0.07840281180772352
+  },
+  "flat_haircut": {
+   "metrics": {
+    "cagr": 0.0573434478917616,
+    "sharpe": 0.7638274360419925,
+    "maxdd": -0.1771271557134223,
+    "vol": 0.07719008237453395,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "mean_effective_exposure": 0.4554625485722149,
+   "mean_h": 0.7665862035521381,
+   "cost_paid_equity": 0.0002334633640410766,
+   "traded_notional": 0.2334633640410766,
+   "n_trades": 1,
+   "bars_with_h_below_one_share": 0.9997876857749469,
+   "h_const": 0.7665366359589234
+  },
+  "family": {
+   "0.25": {
+    "metrics": {
+     "cagr": 0.07376766899939446,
+     "sharpe": 0.8764411292731784,
+     "maxdd": -0.20993904521676243,
+     "vol": 0.08571621967272451,
+     "bars": 4711,
+     "years": 19.378507871321013
+    },
+    "mean_effective_exposure": 0.45536586792085165,
+    "mean_h": 0.7979299363057325,
+    "cost_paid_equity": 0.05998667496813476,
+    "traded_notional": 27.750000000000007,
+    "n_trades": 39,
+    "bars_with_h_below_one_share": 0.2694267515923567,
+    "gate_keep": 0.25,
+    "target_ann_vol_solved": 0.2823120632010776,
+    "vol_cuts_at_trade_bars": 0,
+    "cut_accounting": {
+     "trade_bars": 236,
+     "gate_cut": 64,
+     "vol_cut": 0,
+     "both_cut": 0,
+     "gate_only": 64,
+     "vol_only": 0,
+     "neither": 172
+    }
+   },
+   "0.40": {
+    "metrics": {
+     "cagr": 0.07347605968932935,
+     "sharpe": 0.9303335069162078,
+     "maxdd": -0.17642459936614852,
+     "vol": 0.07994417438917767,
+     "bars": 4711,
+     "years": 19.378507871321013
+    },
+    "mean_effective_exposure": 0.45536586792085165,
+    "mean_h": 0.8063867065977752,
+    "cost_paid_equity": 0.0606887967663545,
+    "traded_notional": 26.27829566813487,
+    "n_trades": 78,
+    "bars_with_h_below_one_share": 0.37983014861995756,
+    "gate_keep": 0.4,
+    "target_ann_vol_solved": 0.13758102768881114,
+    "vol_cuts_at_trade_bars": 40,
+    "cut_accounting": {
+     "trade_bars": 236,
+     "gate_cut": 64,
+     "vol_cut": 40,
+     "both_cut": 14,
+     "gate_only": 50,
+     "vol_only": 26,
+     "neither": 146
+    }
+   },
+   "0.55": {
+    "metrics": {
+     "cagr": 0.06538361893529165,
+     "sharpe": 0.8953568321743397,
+     "maxdd": -0.1538073677242463,
+     "vol": 0.07408135074517161,
+     "bars": 4711,
+     "years": 19.378507871321013
+    },
+    "mean_effective_exposure": 0.45536586792085176,
+    "mean_h": 0.8162168587848899,
+    "cost_paid_equity": 0.04747552132902357,
+    "traded_notional": 21.68543520995464,
+    "n_trades": 96,
+    "bars_with_h_below_one_share": 0.42229299363057327,
+    "gate_keep": 0.55,
+    "target_ann_vol_solved": 0.1086548155156325,
+    "vol_cuts_at_trade_bars": 58,
+    "cut_accounting": {
+     "trade_bars": 236,
+     "gate_cut": 64,
+     "vol_cut": 58,
+     "both_cut": 22,
+     "gate_only": 42,
+     "vol_only": 36,
+     "neither": 136
+    }
+   },
+   "0.70": {
+    "metrics": {
+     "cagr": 0.0582583412675699,
+     "sharpe": 0.837428470737143,
+     "maxdd": -0.1721570361788083,
+     "vol": 0.07088585458133874,
+     "bars": 4711,
+     "years": 19.378507871321013
+    },
+    "mean_effective_exposure": 0.45536586792085165,
+    "mean_h": 0.8265572932655406,
+    "cost_paid_equity": 0.03771524895167051,
+    "traded_notional": 18.024549681330093,
+    "n_trades": 121,
+    "bars_with_h_below_one_share": 0.4902335456475584,
+    "gate_keep": 0.7,
+    "target_ann_vol_solved": 0.09411477250446393,
+    "vol_cuts_at_trade_bars": 81,
+    "cut_accounting": {
+     "trade_bars": 236,
+     "gate_cut": 64,
+     "vol_cut": 81,
+     "both_cut": 29,
+     "gate_only": 35,
+     "vol_only": 52,
+     "neither": 120
+    }
+   },
+   "1.00": {
+    "metrics": {
+     "cagr": 0.04902356463284052,
+     "sharpe": 0.7389882342984031,
+     "maxdd": -0.21004637109646962,
+     "vol": 0.06816568365779863,
+     "bars": 4711,
+     "years": 19.378507871321013
+    },
+    "mean_effective_exposure": 0.45536586792085176,
+    "mean_h": 0.8469693757334816,
+    "cost_paid_equity": 0.02478562850595467,
+    "traded_notional": 12.022991417467368,
+    "n_trades": 113,
+    "bars_with_h_below_one_share": 0.445859872611465,
+    "gate_keep": 1.0,
+    "target_ann_vol_solved": 0.07840281180772352,
+    "vol_cuts_at_trade_bars": 105,
+    "cut_accounting": {
+     "trade_bars": 236,
+     "gate_cut": 0,
+     "vol_cut": 105,
+     "both_cut": 0,
+     "gate_only": 0,
+     "vol_only": 105,
+     "neither": 131
+    }
+   }
+  }
+ },
+ "head_to_head": {
+  "verdict": "AN_INTERIOR_MIX_BEATS_ONLY_ONE_ALONE_ARM",
+  "flat_verdict": "THE_BEST_MIX_BEATS_A_FLAT_HAIRCUT",
+  "interior_vs_endpoints": {
+   "0.40": {
+    "vs_gate": {
+     "n_bars": 4710,
+     "sharpe_diff": 0.05389237764302934,
+     "ci_lo": -0.03959473873632513,
+     "ci_hi": 0.159887448858699,
+     "separated": false
+    },
+    "vs_vol": {
+     "n_bars": 4710,
+     "sharpe_diff": 0.19134527261780465,
+     "ci_lo": 0.009009800661914591,
+     "ci_hi": 0.35318545047126093,
+     "separated": true
+    }
+   },
+   "0.55": {
+    "vs_gate": {
+     "n_bars": 4710,
+     "sharpe_diff": 0.01891570290116129,
+     "ci_lo": -0.12436610340396681,
+     "ci_hi": 0.17246723704010752,
+     "separated": false
+    },
+    "vs_vol": {
+     "n_bars": 4710,
+     "sharpe_diff": 0.1563685978759366,
+     "ci_lo": 0.02989395460102251,
+     "ci_hi": 0.26630918820867644,
+     "separated": true
+    }
+   },
+   "0.70": {
+    "vs_gate": {
+     "n_bars": 4710,
+     "sharpe_diff": -0.039012658536035416,
+     "ci_lo": -0.2219808569697329,
+     "ci_hi": 0.15838405372066222,
+     "separated": false
+    },
+    "vs_vol": {
+     "n_bars": 4710,
+     "sharpe_diff": 0.09844023643873989,
+     "ci_lo": 0.023612252375746934,
+     "ci_hi": 0.165846034205116,
+     "separated": true
+    }
+   }
+  },
+  "gate_minus_vol": {
+   "sharpe": {
+    "n_bars": 4710,
+    "sharpe_diff": 0.1374528949747753,
+    "ci_lo": -0.12759101805712325,
+    "ci_hi": 0.366208562869333,
+    "separated": false
+   }
+  },
+  "best_point_estimate": {
+   "q": 0.4,
+   "sharpe": 0.9303335069162078,
+   "minus_flat": {
+    "sharpe": {
+     "n_bars": 4710,
+     "sharpe_diff": 0.1665060708742152,
+     "ci_lo": 0.008126121189168556,
+     "ci_hi": 0.31727084923296334,
+     "separated": true
+    }
+   }
+  },
+  "degenerate_end": {
+   "q": 0.25,
+   "max_dev_vs_gate_arm": 0.0,
+   "claim": "at the parent's keep the vol side has no budget left"
+  },
+  "cut_accounting_vol_only": {
+   "trade_bars": 236,
+   "gate_cut": 0,
+   "vol_cut": 105,
+   "both_cut": 0,
+   "gate_only": 0,
+   "vol_only": 105,
+   "neither": 131
+  }
+ },
+ "verdict": {
+  "token": "AN_INTERIOR_MIX_BEATS_ONLY_ONE_ALONE_ARM",
+  "flat_token": "THE_BEST_MIX_BEATS_A_FLAT_HAIRCUT",
+  "one_line": "同一条减仓预算里，中间格没有一格能同时赢过两个端点（判词 AN_INTERIOR_MIX_BEATS_ONLY_ONE_ALONE_ARM）；闸单独夏普 0.8764、波动单独 0.7390、最好那一格 q=0.40 是 0.9303，平剪发 0.7638；q=0.25 一端与闸臂逐位重合（波动旋钮没有余量）"
+ },
+ "limits": [
+  "一个 60 根 bar 波动窗、一个 20 根 bar 调仓节奏；窗没扫网格（扫了再挑最高＝r2289 纪律问题）",
+  "**多重比较**：中间 3 格各对 2 个端点 = 6 条 95% 区间比较，名义区间偏松；判词只认「同时赢过两个端点」，就是为压这条",
+  "每条臂内部的波动目标是**重新解出来**的（为了让平均有效暴露与闸对齐），所以 q 变大时波动那一半会替闸扛下更多减仓——这不是「闸 + 上一张面的波动臂」",
+  "闸臂在这里走叠加账（h×书收益），与 cb_gate_dial 的自营 replay（按真实权重再平衡）只差成本记账；两者偏差逐项印在 arms.gate_only.replay_crosscheck 里",
+  "波动率只来自这本书自己的日收益；它包含这本书的选券动作，不是纯市场波动率",
+  "旋钮只在调仓日动作，月内更深的回撤各臂都接不住",
+  "现金零收益，不是国债 carry；成本每边 10bp、只算一次",
+  "面板是收盘价空间，不含成交量——各臂都按印刷价成交，不可当成可成交规模证据",
+  "匹配的是平均仓位不是实现波动：各臂的实现波动不同，夏普是在不同实现风险上算的",
+  "q 网格只有 5 格、且网格是在看过父面结果之后才定的；本面只把它当「分预算的形状」，不当「最优 q」"
+ ]
+}
