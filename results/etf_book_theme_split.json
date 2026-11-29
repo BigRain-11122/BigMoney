@@ -1,0 +1,193 @@
+{
+ "face": "etf_book_theme_split",
+ "generated": "2026-11-29T08:20:21",
+ "cell": "N5_R20_10bp",
+ "execution": "decide at close t, own from open t+1, hold to next open",
+ "panel_bars": 5290,
+ "panel_names": 1648,
+ "panel_tail": "2026-11-27",
+ "sleeves": {
+  "broad_equity": 567,
+  "style_equity": 126,
+  "sector_equity": 803,
+  "other_asset_class": 152,
+  "broad_examples": [
+   "深证100ETF易方达",
+   "创业板ETF易方达",
+   "沪深300ETF嘉实",
+   "恒生ETF华夏",
+   "创业板50ETF华安",
+   "上证50ETF华夏",
+   "沪深300ETF华泰柏瑞",
+   "沪深300ETF易方达"
+  ],
+  "style_examples": [
+   "180治理ETF交银",
+   "价值ETF华宝",
+   "央企ETF工银",
+   "责任ETF建信",
+   "国企ETF中银",
+   "红利国企ETF国泰",
+   "上海国企ETF汇添富",
+   "红利ETF华泰柏瑞"
+  ],
+  "sector_examples": [
+   "消费ETF汇添富",
+   "创新药ETF银华",
+   "芯片ETF华夏",
+   "家电ETF国泰",
+   "券商ETF华宝",
+   "医药ETF易方达",
+   "医疗ETF华宝",
+   "房地产ETF南方"
+  ]
+ },
+ "arms": [
+  {
+   "label": "full_book",
+   "years": 6.9,
+   "start_level": 1.0106,
+   "cagr": 0.0895,
+   "vol": 0.1037,
+   "sharpe": 0.912,
+   "maxdd": -0.1254,
+   "worst_year": -0.0117,
+   "neg_years": 1,
+   "worst_month": -0.0496,
+   "pos_months_pct": 0.659,
+   "turnover": 1.26,
+   "n_cols": 1648,
+   "cagr_at_full_vol": 0.0895
+  },
+  {
+   "label": "full_minus_themed",
+   "years": 6.9,
+   "start_level": 1.0118,
+   "cagr": 0.0767,
+   "vol": 0.0946,
+   "sharpe": 0.861,
+   "maxdd": -0.1059,
+   "worst_year": -0.0127,
+   "neg_years": 3,
+   "worst_month": -0.0414,
+   "pos_months_pct": 0.61,
+   "turnover": 1.16,
+   "n_cols": 719,
+   "cagr_at_full_vol": 0.0843813709175969
+  },
+  {
+   "label": "sector_only",
+   "years": 6.9,
+   "start_level": 1.0162,
+   "cagr": 0.1764,
+   "vol": 0.2209,
+   "sharpe": 0.875,
+   "maxdd": -0.3465,
+   "worst_year": -0.1954,
+   "neg_years": 2,
+   "worst_month": -0.0941,
+   "pos_months_pct": 0.561,
+   "turnover": 1.37,
+   "n_cols": 803,
+   "cagr_at_full_vol": 0.07924879266038376
+  },
+  {
+   "label": "style_only",
+   "years": 6.9,
+   "start_level": 1.0,
+   "cagr": 0.0406,
+   "vol": 0.1638,
+   "sharpe": 0.334,
+   "maxdd": -0.2453,
+   "worst_year": -0.0511,
+   "neg_years": 2,
+   "worst_month": -0.0893,
+   "pos_months_pct": 0.378,
+   "turnover": 1.0,
+   "n_cols": 126,
+   "cagr_at_full_vol": 0.025515430990382226
+  }
+ ],
+ "control": {
+  "source_face": "results\\etf_equity_alpha.json",
+  "published_all_classes_cagr": 0.0895,
+  "recomputed_cagr": 0.0895,
+  "gap_pp": 0.0,
+  "tolerance_pp": 0.05,
+  "verdict": "CONTROL_REPRODUCED"
+ },
+ "holdings": {
+  "rebalances": 84,
+  "slots": 420,
+  "slots_by_sleeve": {
+   "broad": 61,
+   "style": 11,
+   "sector": 17,
+   "other": 331
+  },
+  "themed_slots": 28,
+  "themed_slot_pct": 6.67,
+  "style_slot_pct": 2.62,
+  "sector_slot_pct": 4.05,
+  "rebalances_holding_a_theme": 15,
+  "rebalances_holding_a_theme_pct": 17.9,
+  "sector_slot_counts": {
+   "other-sector": 12,
+   "银行": 2,
+   "医药生物": 1,
+   "互联中概": 1,
+   "金融综合": 1
+  },
+  "latest_rebalance": "2026-11-11",
+  "latest_picks": [
+   {
+    "code": "511160",
+    "name": "国债ETF东财",
+    "class": "bond",
+    "sleeve": "other"
+   },
+   {
+    "code": "511580",
+    "name": "国债政金债ETF招商",
+    "class": "bond",
+    "sleeve": "other"
+   },
+   {
+    "code": "159650",
+    "name": "国开债ETF博时",
+    "class": "bond",
+    "sleeve": "other"
+   },
+   {
+    "code": "159651",
+    "name": "国开债ETF平安",
+    "class": "bond",
+    "sleeve": "other"
+   },
+   {
+    "code": "511360",
+    "name": "短融ETF海富通",
+    "class": "money",
+    "sleeve": "other"
+   }
+  ]
+ },
+ "drop": {
+  "full_cagr": 0.0895,
+  "minus_themed_cagr": 0.0767,
+  "sector_only_cagr": 0.1764,
+  "style_only_cagr": 0.0406,
+  "drop_pp": 1.28,
+  "drop_tol_pp": 0.3,
+  "stand_tol_pp": 1.0,
+  "sharpe_tol": 0.05,
+  "maxdd_tol_pp": 5.0
+ },
+ "risk_swap": {
+  "cagr_given_up_pp": 1.28,
+  "sharpe_gained": -0.051,
+  "maxdd_improved_pp": 1.95,
+  "vol_lowered_pp": 0.91
+ },
+ "verdict": "SECTOR_PAYS_MORE_FOR_MORE_RISK"
+}
