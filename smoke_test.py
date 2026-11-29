@@ -2812,6 +2812,14 @@ def main() -> int:
             # still claims it took the smaller of two rules.
             ("product: commodity TSMOM capacity (exit-code contract)",
              "scripts/bench_cmdty_capacity.py", ["--selftest"]),
+            # r2227: the other half of that pair's blocker. The book's page could say "卡在资本"
+            # without ever pricing it, and the naive reading (one lot's notional vs the book)
+            # gets a different answer from the ruler the index face already uses (one lot's
+            # annualised vol / 8%). Its legs pin the ruler, the max-over-legs arithmetic, the
+            # fitting leg printing its leftover instead of a negative gap, and margin reading
+            # unpriced rather than free.
+            ("product: commodity open capital (exit-code contract)",
+             "scripts/bench_cmdty_open_capital.py", ["--selftest"]),
             # r2224: the answer book names "脸级判词" as an obstacle; this face prices it
             # (mde vs target edge, the arms that passed, the contradiction face) so the
             # page can say whether clearing it is worth another burn. Its own selftest
@@ -4000,6 +4008,14 @@ def main() -> int:
              "scripts/monthly_exam_prep.py", ["selftest"]),
             ("product: gpu_face canonical GPU face (exit-code contract)",
              "Tools/gpu_face.py", ["--selftest"]),
+            # r2309: the CPU/RAM twin of the face gpu_face cured in r1284. On 2026-11-30
+            # bm-c published RAM free five ways between 3.6 GB and 29.3 GB, so the same
+            # machine read as "RAM critical" or "RAM idle" depending on which alias a
+            # consumer knew. Its legs pin the borrowed spelling table (writer and auditor
+            # cannot drift), the GB/MiB conversion, merge-only, and "a probe failure
+            # writes nothing" -- plus a negative control on that live 25.6 GB split.
+            ("product: mem_cpu_face canonical CPU/RAM face (exit-code contract)",
+             "Tools/mem_cpu_face.py", ["selftest"]),
             # r1188: an autostash rebase put a 62-file revert of another machine's
             # work into this tree, and the only thing that noticed was the pre-push
             # ownership claw -- i.e. after the commit already existed. This leg keeps
@@ -8136,6 +8152,14 @@ def main() -> int:
              "scripts/monthly_exam_prep.py", ["selftest"]),
             ("product: gpu_face canonical GPU face (exit-code contract)",
              "Tools/gpu_face.py", ["--selftest"]),
+            # r2309: the CPU/RAM twin of the face gpu_face cured in r1284. On 2026-11-30
+            # bm-c published RAM free five ways between 3.6 GB and 29.3 GB, so the same
+            # machine read as "RAM critical" or "RAM idle" depending on which alias a
+            # consumer knew. Its legs pin the borrowed spelling table (writer and auditor
+            # cannot drift), the GB/MiB conversion, merge-only, and "a probe failure
+            # writes nothing" -- plus a negative control on that live 25.6 GB split.
+            ("product: mem_cpu_face canonical CPU/RAM face (exit-code contract)",
+             "Tools/mem_cpu_face.py", ["selftest"]),
             # r1188: an autostash rebase put a 62-file revert of another machine's
             # work into this tree, and the only thing that noticed was the pre-push
             # ownership claw -- i.e. after the commit already existed. This leg keeps

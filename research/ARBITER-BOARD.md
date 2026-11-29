@@ -1,12 +1,12 @@
 # 资源共享仲裁看板（量化 × 自媒体）
 
-generated 2026-11-30T04:01:41+08:00 | 契约 v1.0
+generated 2026-11-30T04:21:41+08:00 | 契约 v1.0
 
 | 资源 | 实测 | 谁在用 | 规则 |
 |---|---|---|---|
-| GPU | util 3% · VRAM 1846/16384MB · Comfy 队列 0/0 | media（本机 GPU 归自媒体） | 量化永不申请 GPU |
-| CPU | load 26.3% | media 3 个活 · quant 2 个 | heavy 要求 media 空且 load<50 |
-| RAM | free 21.57GB | media 占 9.16GB | heavy 需 ≥6GB · light 需 ≥2GB |
+| GPU | util 8% · VRAM 1821/16384MB · Comfy 队列 0/0 | media（本机 GPU 归自媒体） | 量化永不申请 GPU |
+| CPU | load 9.5% | media 3 个活 · quant 4 个 | heavy 要求 media 空且 load<50 |
+| RAM | free 21.15GB | media 占 8.81GB | heavy 需 ≥6GB · light 需 ≥2GB |
 | 自媒体排队 | 清单 0 单 · None 已有 None 个产物 · 最近推进 Noneh 前 | media 产线 | 自媒体有活时量化 heavy 让路 |
 
 ## 当前在跑
@@ -19,8 +19,10 @@ generated 2026-11-30T04:01:41+08:00 | 契约 v1.0
 - media pid 44868 · 42MB · `git-remote-https https://gh-proxy.com/https://github.com/capitan01R/ComfyUI-Krea2T-Enhancer.git https://gh-pro`
 - media pid 46204 · 29MB · `git.exe ls-remote https://gh-proxy.com/https://github.com/capitan01R/ComfyUI-Krea2T-Enhancer.git HEAD`
 - media pid 48556 · 29MB · `git.exe ls-remote https://gh-proxy.com/https://github.com/capitan01R/ComfyUI-Krea2T-Enhancer.git HEAD`
-- quant pid 46440 · 24MB · `wscript.exe //B //nologo K:\Fluxgroup\FluxGroup\quant\bigmoney\Tools\InvisibleRunner.vbs powershell.exe -NoPro`
-- quant pid 59264 · 100MB · `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\Fluxgrou`
+- quant pid 15876 · 94MB · `C:\Users\Dasheng\AppData\Local\Programs\Python\Python313\python.exe -m smoke_test`
+- quant pid 69220 · 96MB · `C:\Program Files\PowerShell\7\pwsh.exe -NoProfile -Command $env:PYTHONIOENCODING='utf-8'; python -m smoke_test`
+- quant pid 69776 · 303MB · `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\Fluxgrou`
+- quant pid 71668 · 74MB · `wscript.exe //B //nologo K:\Fluxgroup\FluxGroup\quant\bigmoney\Tools\InvisibleRunner.vbs powershell.exe -NoPro`
 
 ## 最近一次裁决
 

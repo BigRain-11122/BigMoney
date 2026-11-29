@@ -3,7 +3,7 @@
  "why": "four reader faces copy one capital block; this face recomputes from the raw position fields and anchors every mark on data/daily",
  "evidence_cutoff": "2026-11-27",
  "n_traders": 6,
- "total_equity_cny": 5934743.99,
+ "total_equity_cny": 5900505.17,
  "identities": [
   "L1 positions_value",
   "L2 market_value fields",
@@ -20,7 +20,7 @@
    "trader": "COMPOSITE-CE-01",
    "cutoff": "2026-11-27",
    "n_positions": 5,
-   "equity_cny": 982830.47,
+   "equity_cny": 979634.08,
    "problems": [],
    "price_lags": [],
    "prices_unverified": [],
@@ -33,20 +33,20 @@
    "trader": "COMPOSITE-CE-02",
    "cutoff": "2026-11-27",
    "n_positions": 8,
-   "equity_cny": 977953.38,
+   "equity_cny": 966466.47,
    "problems": [],
    "price_lags": [],
    "prices_unverified": [],
-   "positions_value_recalc": 780577.8,
-   "positions_value_field": 780577.8,
-   "unrealized_recalc": 9026.82,
-   "unrealized_field": 9026.83
+   "positions_value_recalc": 902629.42,
+   "positions_value_field": 902629.42,
+   "unrealized_recalc": 12378.45,
+   "unrealized_field": 12378.45
   },
   {
    "trader": "DROUGHT-CE-01",
    "cutoff": "2026-11-27",
    "n_positions": 0,
-   "equity_cny": 994450.43,
+   "equity_cny": 988900.87,
    "problems": [],
    "price_lags": [],
    "prices_unverified": [],
@@ -59,14 +59,14 @@
    "trader": "ENGULF-CE-01",
    "cutoff": "2026-11-27",
    "n_positions": 2,
-   "equity_cny": 988834.31,
+   "equity_cny": 977668.61,
    "problems": [],
    "price_lags": [],
    "prices_unverified": [],
-   "positions_value_recalc": 102110.56,
-   "positions_value_field": 102110.57,
-   "unrealized_recalc": 2110.56,
-   "unrealized_field": 2110.56
+   "positions_value_recalc": 204221.11,
+   "positions_value_field": 204221.11,
+   "unrealized_recalc": 4221.11,
+   "unrealized_field": 4221.11
   },
   {
    "trader": "NEEDLE-DE-01",
@@ -85,14 +85,14 @@
    "trader": "VOLATILITY-CE-01",
    "cutoff": "2026-11-27",
    "n_positions": 5,
-   "equity_cny": 990675.4,
+   "equity_cny": 987835.14,
    "problems": [],
    "price_lags": [],
    "prices_unverified": [],
-   "positions_value_recalc": 401513.82,
-   "positions_value_field": 401513.83,
-   "unrealized_recalc": 1514.71,
-   "unrealized_field": 1514.71
+   "positions_value_recalc": 504622.61,
+   "positions_value_field": 504622.62,
+   "unrealized_recalc": 4623.52,
+   "unrealized_field": 4623.53
   }
  ],
  "readers": {
@@ -100,23 +100,23 @@
    "n_traders": 6,
    "per_trader": {
     "COMPOSITE-CE-01": {
-     "equity": 982830.47,
+     "equity": 979634.08,
      "positions_value": 943225.96,
      "export_date": "2026-11-27"
     },
     "COMPOSITE-CE-02": {
-     "equity": 977953.38,
-     "positions_value": 780577.8,
+     "equity": 966466.47,
+     "positions_value": 902629.42,
      "export_date": "2026-11-27"
     },
     "DROUGHT-CE-01": {
-     "equity": 994450.43,
+     "equity": 988900.87,
      "positions_value": 0.0,
      "export_date": "2026-11-27"
     },
     "ENGULF-CE-01": {
-     "equity": 988834.31,
-     "positions_value": 102110.57,
+     "equity": 977668.61,
+     "positions_value": 204221.11,
      "export_date": "2026-11-27"
     },
     "NEEDLE-DE-01": {
@@ -125,28 +125,34 @@
      "export_date": "2026-11-27"
     },
     "VOLATILITY-CE-01": {
-     "equity": 990675.4,
-     "positions_value": 401513.83,
+     "equity": 987835.14,
+     "positions_value": 504622.62,
      "export_date": "2026-11-27"
     }
    },
-   "rows_sum": 5934743.99,
-   "summary": 5934743.99
+   "rows_sum": 5900505.17,
+   "summary": 5900505.17
   },
   "strategy_scorecard": {
    "n_cards_checked": 6,
-   "generated": "2026-11-28T09:06:01",
+   "generated": "2026-11-28T22:18:07",
    "latest_cutoff": "2026-11-27",
    "bar_close_local": "15:30",
-   "state": "AGREES",
+   "state": "BREACH",
    "n_stale": 0,
    "stale": []
   }
  },
  "price_lags": [],
  "prices_unverified": [],
- "problems": [],
- "verdict": "PASS",
+ "problems": [
+  "R3 COMPOSITE-CE-01 scorecard equity: 982830.47 vs ledger 979634.08 (d +3196.39)",
+  "R3 COMPOSITE-CE-02 scorecard equity: 977953.38 vs ledger 966466.47 (d +11486.91)",
+  "R3 DROUGHT-CE-01 scorecard equity: 994450.43 vs ledger 988900.87 (d +5549.56)",
+  "R3 ENGULF-CE-01 scorecard equity: 988834.31 vs ledger 977668.61 (d +11165.70)",
+  "R3 VOLATILITY-CE-01 scorecard equity: 990675.40 vs ledger 987835.14 (d +2840.26)"
+ ],
+ "verdict": "BREACH",
  "zeros": {
   "engine_runs": 0,
   "ledger_trials_added": 0,

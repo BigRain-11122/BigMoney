@@ -300,6 +300,27 @@ def write(project, fields, state_path=None, heart_path=None, heal=True):
         except Exception as ex:
             v["warnings"].append("gpu restate skipped: %s" % str(ex)[:120])
 
+    # (1c) restate every CPU/RAM spelling the face ALREADY carries from one probe
+    #      (r2309; the same reasoning as the GPU restate above, r1388). Merge-only never
+    #      deletes, so on 2026-11-30 bm-c published RAM free five ways -- free_ram_mb
+    #      3639 beside ram_free_mb 29252, a 25.6 GB spread: the same machine read as
+    #      "RAM critical" or "RAM idle" depending on which alias the reader knew. Keys
+    #      the face does not already carry are not invented. The probe is only paid for
+    #      when the face already disagrees, so the steady state costs one comparison.
+    try:
+        import mem_cpu_face as _mf
+        _mem_bad = _mf.audit(hb)
+        if _mem_bad:
+            _moved = []
+            for _k, _val in _mf.fields_from(_mf.probe()).items():
+                if _k in hb and hb[_k] != _val:
+                    hb[_k] = _val
+                    _moved.append(_k)
+            if _moved:
+                v["mem_cpu_restated"] = _moved
+    except Exception as ex:
+        v["warnings"].append("mem/cpu restate skipped: %s" % str(ex)[:120])
+
     # (3) invariants
     if not isinstance(hb.get("heartbeat_epoch_utc"), int):
         return dict(v, error="heartbeat_epoch_utc must be JSON int (R170/R178)"), 3

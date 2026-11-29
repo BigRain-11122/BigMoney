@@ -368,38 +368,17 @@
   },
   {
    "machine_file": "bm-c.json",
-   "key_count": 613,
+   "key_count": 343,
    "duplicate_case_keys": [],
    "unit_mislabels": [],
    "quantities": {
     "cpu_load_pct": {
-     "verdict": "DISAGREE_ALIASES",
-     "canonical_median": 23.0,
-     "spread": 33.0,
+     "verdict": "AGREE",
+     "canonical_median": 10.8,
+     "spread": 0.0,
      "tolerance": 2.0,
      "unit_mislabels": [],
-     "named": [
-      {
-       "key": "cpu_pct",
-       "value": 56.0,
-       "distance_from_median": 33.0
-      },
-      {
-       "key": "cpu_load_pct",
-       "value": 23.0,
-       "distance_from_median": 0.0
-      },
-      {
-       "key": "cpu_util_pct",
-       "value": 23.0,
-       "distance_from_median": 0.0
-      },
-      {
-       "key": "cpu_total_pct",
-       "value": 23.0,
-       "distance_from_median": 0.0
-      }
-     ],
+     "named": [],
      "keys_read": [
       "cpu_load_pct",
       "cpu_util_pct",
@@ -408,38 +387,12 @@
      ]
     },
     "ram_free_mb": {
-     "verdict": "DISAGREE_ALIASES",
-     "canonical_median": 5918.72,
-     "spread": 26523.16,
-     "tolerance": 118.37440000000001,
+     "verdict": "AGREE",
+     "canonical_median": 22155.264,
+     "spread": 0.021000000000640284,
+     "tolerance": 443.10528,
      "unit_mislabels": [],
-     "named": [
-      {
-       "key": "ram_free_gb",
-       "value": 26972.16,
-       "distance_from_median": 21053.44
-      },
-      {
-       "key": "free_ram_gb",
-       "value": 20633.6,
-       "distance_from_median": 14714.88
-      },
-      {
-       "key": "ram_free_mb",
-       "value": 449.0,
-       "distance_from_median": -5469.72
-      },
-      {
-       "key": "free_ram_mb",
-       "value": 449.0,
-       "distance_from_median": -5469.72
-      },
-      {
-       "key": "ram_free_gib",
-       "value": 5918.72,
-       "distance_from_median": 0.0
-      }
-     ],
+     "named": [],
      "keys_read": [
       "ram_free_mb",
       "free_ram_mb",
@@ -450,21 +403,22 @@
     },
     "ram_total_mb": {
      "verdict": "AGREE",
-     "canonical_median": 57262.08,
-     "spread": 0.08000000000174623,
-     "tolerance": 1145.2416,
+     "canonical_median": 57257.984,
+     "spread": 0.04299999999784632,
+     "tolerance": 1145.15968,
      "unit_mislabels": [],
      "named": [],
      "keys_read": [
       "ram_total_mb",
-      "ram_total_gb"
+      "ram_total_gb",
+      "memory_total_gb"
      ]
     },
     "vram_free_mb": {
      "verdict": "AGREE",
-     "canonical_median": 13632.0,
-     "spread": 12.799999999999272,
-     "tolerance": 272.64,
+     "canonical_median": 14538.0,
+     "spread": 2.7999999999992724,
+     "tolerance": 290.76,
      "unit_mislabels": [],
      "named": [],
      "keys_read": [
@@ -504,14 +458,14 @@
      ]
     }
    },
-   "verdict": "DISAGREEING_ALIASES"
+   "verdict": "AGREE"
   }
  ],
  "read_errors": [],
  "summary": {
   "machines_with_duplicate_case_keys": 0,
-  "machines_with_disagreeing_aliases": 3,
-  "quantity_disagreements": 7,
+  "machines_with_disagreeing_aliases": 2,
+  "quantity_disagreements": 5,
   "quantity_missing": 0,
   "machines_with_unit_mislabels": 1,
   "unit_mislabel_keys": 1

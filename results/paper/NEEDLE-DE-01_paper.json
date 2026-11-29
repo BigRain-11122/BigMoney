@@ -75,8 +75,7 @@
       "buy_dropped": 0,
       "sell_deferred": 0,
       "violations": 0
-    },
-    "scaled_entries": 0
+    }
   },
   "cost_x2_check": {
     "status": "ok",
@@ -94,40 +93,20 @@
     "source": "paper_window"
   },
   "cutoff": "2026-11-27",
-  "updated": "2026-11-27 15:35:32",
+  "updated": "2026-11-28 22:20:13",
   "risk_regime": {
     "is_major_bear": false,
     "position_cap": 0.8,
     "as_of": "2026-11-27"
   },
   "regime_guard": {
-    "mode": "enforce",
-    "active": true,
-    "active_from": "2026-10-01",
-    "gate_note": null,
-    "v3_state_tail": {
-      "2026-11-16": "YELLOW",
-      "2026-11-17": "YELLOW",
-      "2026-11-18": "YELLOW",
-      "2026-11-19": "YELLOW",
-      "2026-11-20": "YELLOW",
-      "2026-11-23": "YELLOW",
-      "2026-11-24": "YELLOW",
-      "2026-11-25": "YELLOW",
-      "2026-11-26": "YELLOW",
-      "2026-11-27": "YELLOW"
-    },
-    "enforced": {
-      "active_from": "2026-10-01",
-      "days_enforced": 37,
-      "entries_blocked": 0,
-      "entries_halved": 0
-    },
-    "shadow_ref": {
-      "state": "RED",
-      "asof": "2026-11-27"
-    },
-    "note": "v3-enforced paper window (T-21); exits never forced; RED new-cash parking is structurally inert in paper (fixed INITIAL_CASH) -- live-gate concern, disclosed"
+    "mode": "shadow",
+    "state": "RED",
+    "state_cn": "红·危机",
+    "asof": "2026-11-27",
+    "raw_level": "ORANGE",
+    "days_in_state": 18,
+    "note": "shadow = log-only; enforce needs calibration PASS + GM approval (T-05)"
   },
   "forward_guard": {
     "enabled": true,
@@ -137,8 +116,7 @@
     "deferred_days_total": 0,
     "first_deferred_date": null,
     "window_semantics": "guarded",
-    "as_of": "2026-11-27 15:35:32",
-    "note": "composition: buy_rejected_n may include T-21 regime-matrix drops (guard faces ANDed on the buy leg)",
+    "as_of": "2026-11-28 22:20:13",
     "consolidation": {
       "enabled": true,
       "source": "t19_paper_guard (registry 21ev/19sym bit-exact, read-only)",
