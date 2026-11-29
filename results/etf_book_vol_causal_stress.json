@@ -1,0 +1,669 @@
+{
+ "book": {
+  "cost_bp_side": 10.0,
+  "is_end": "2023-12-31",
+  "n_flip_repairs": 169,
+  "n_hold": 5,
+  "n_names": 1539,
+  "rebal": 20,
+  "target_vol": 0.08
+ },
+ "cell": "etf_book_vol_causal_stress",
+ "cells": {
+  "baseline": {
+   "axis": "reference",
+   "causal_rms": {
+    "decisions": 84,
+    "multiplier": {
+     "active_share": 0.9285714285714286,
+     "decisions": 84,
+     "drift_ratio": 0.0736697992237413,
+     "final_m": 1.353828516377261,
+     "first_obs_at_decision": 1,
+     "implied_target": 0.05820676587610373,
+     "mean_m_first_half": 1.4690431165144833,
+     "mean_m_second_half": 1.360819005069842,
+     "median_m": 1.3744106685172022
+    },
+    "stats": {
+     "cagr": 0.0834,
+     "cagr_is": 0.0411,
+     "cagr_oos": 0.1445,
+     "maxdd": -0.088,
+     "maxdd_is": -0.088,
+     "maxdd_oos": -0.078,
+     "neg_years": 1,
+     "sharpe": 1.072,
+     "sharpe_is": 0.561,
+     "sharpe_oos": 1.77,
+     "vol": 0.0808,
+     "vol_is": 0.0805,
+     "vol_oos": 0.0813,
+     "worst_year": -0.0053
+    },
+    "turnover": 0.8083594603030942
+   },
+   "cost_of_the_promise_pp": -2.5999999999999996,
+   "cost_x": 1.0,
+   "gap_pp": 0.07999999999999952,
+   "legs": {
+    "in_band": true,
+    "passed": true,
+    "sharpe_not_worse": true
+   },
+   "min_margin": 0.011999999999999993,
+   "phase": 0,
+   "rms_vol": 0.0808,
+   "sharpe_margin": 0.011999999999999993,
+   "standing": {
+    "decisions": 84,
+    "stats": {
+     "cagr": 0.1094,
+     "cagr_is": 0.0581,
+     "cagr_oos": 0.1843,
+     "maxdd": -0.1056,
+     "maxdd_is": -0.088,
+     "maxdd_oos": -0.1056,
+     "neg_years": 1,
+     "sharpe": 1.08,
+     "sharpe_is": 0.621,
+     "sharpe_oos": 1.688,
+     "vol": 0.1051,
+     "vol_is": 0.1031,
+     "vol_oos": 0.1079,
+     "worst_year": -0.0072
+    },
+    "turnover": 1.082465217182492
+   },
+   "standing_vol": 0.1051,
+   "start": "2020-01-02",
+   "vol_margin_pp": 0.9200000000000005
+  },
+  "cost_x2": {
+   "axis": "cost",
+   "causal_rms": {
+    "decisions": 84,
+    "multiplier": {
+     "active_share": 0.9285714285714286,
+     "decisions": 84,
+     "drift_ratio": 0.0736697992237413,
+     "final_m": 1.353828516377261,
+     "first_obs_at_decision": 1,
+     "implied_target": 0.05820676587610373,
+     "mean_m_first_half": 1.4690431165144833,
+     "mean_m_second_half": 1.360819005069842,
+     "median_m": 1.3744106685172022
+    },
+    "stats": {
+     "cagr": 0.0729,
+     "cagr_is": 0.0315,
+     "cagr_oos": 0.1326,
+     "maxdd": -0.0896,
+     "maxdd_is": -0.0896,
+     "maxdd_oos": -0.0795,
+     "neg_years": 1,
+     "sharpe": 0.945,
+     "sharpe_is": 0.44,
+     "sharpe_oos": 1.637,
+     "vol": 0.0809,
+     "vol_is": 0.0806,
+     "vol_oos": 0.0813,
+     "worst_year": -0.015
+    },
+    "turnover": 0.8083594603030942
+   },
+   "cost_of_the_promise_pp": -2.2099999999999995,
+   "cost_x": 2.0,
+   "gap_pp": 0.0899999999999998,
+   "legs": {
+    "in_band": true,
+    "passed": true,
+    "sharpe_not_worse": true
+   },
+   "min_margin": 0.014999999999999996,
+   "phase": 0,
+   "rms_vol": 0.0809,
+   "sharpe_margin": 0.014999999999999996,
+   "standing": {
+    "decisions": 84,
+    "stats": {
+     "cagr": 0.095,
+     "cagr_is": 0.0449,
+     "cagr_oos": 0.1679,
+     "maxdd": -0.1076,
+     "maxdd_is": -0.0896,
+     "maxdd_oos": -0.1076,
+     "neg_years": 1,
+     "sharpe": 0.95,
+     "sharpe_is": 0.493,
+     "sharpe_oos": 1.554,
+     "vol": 0.1052,
+     "vol_is": 0.1033,
+     "vol_oos": 0.1078,
+     "worst_year": -0.0206
+    },
+    "turnover": 1.082465217182492
+   },
+   "standing_vol": 0.1052,
+   "start": "2020-01-02",
+   "vol_margin_pp": 0.9100000000000001
+  },
+  "cost_x3": {
+   "axis": "cost",
+   "causal_rms": {
+    "decisions": 84,
+    "multiplier": {
+     "active_share": 0.9285714285714286,
+     "decisions": 84,
+     "drift_ratio": 0.0736697992237413,
+     "final_m": 1.353828516377261,
+     "first_obs_at_decision": 1,
+     "implied_target": 0.05820676587610373,
+     "mean_m_first_half": 1.4690431165144833,
+     "mean_m_second_half": 1.360819005069842,
+     "median_m": 1.3744106685172022
+    },
+    "stats": {
+     "cagr": 0.0625,
+     "cagr_is": 0.022,
+     "cagr_oos": 0.1208,
+     "maxdd": -0.0912,
+     "maxdd_is": -0.0912,
+     "maxdd_oos": -0.0811,
+     "neg_years": 1,
+     "sharpe": 0.818,
+     "sharpe_is": 0.32,
+     "sharpe_oos": 1.501,
+     "vol": 0.0811,
+     "vol_is": 0.0809,
+     "vol_oos": 0.0814,
+     "worst_year": -0.0247
+    },
+    "turnover": 0.8083594603030942
+   },
+   "cost_of_the_promise_pp": -1.8199999999999994,
+   "cost_x": 3.0,
+   "gap_pp": 0.11000000000000038,
+   "legs": {
+    "in_band": true,
+    "passed": true,
+    "sharpe_not_worse": true
+   },
+   "min_margin": 0.019,
+   "phase": 0,
+   "rms_vol": 0.0811,
+   "sharpe_margin": 0.019,
+   "standing": {
+    "decisions": 84,
+    "stats": {
+     "cagr": 0.0807,
+     "cagr_is": 0.0319,
+     "cagr_oos": 0.1518,
+     "maxdd": -0.1096,
+     "maxdd_is": -0.0912,
+     "maxdd_oos": -0.1096,
+     "neg_years": 1,
+     "sharpe": 0.819,
+     "sharpe_is": 0.366,
+     "sharpe_oos": 1.418,
+     "vol": 0.1055,
+     "vol_is": 0.1036,
+     "vol_oos": 0.108,
+     "worst_year": -0.0337
+    },
+    "turnover": 1.082465217182492
+   },
+   "standing_vol": 0.1055,
+   "start": "2020-01-02",
+   "vol_margin_pp": 0.8899999999999997
+  },
+  "phase_10": {
+   "axis": "phase",
+   "causal_rms": {
+    "decisions": 84,
+    "multiplier": {
+     "active_share": 0.9285714285714286,
+     "decisions": 84,
+     "drift_ratio": 0.07882081500835088,
+     "final_m": 1.4388138413373466,
+     "first_obs_at_decision": 1,
+     "implied_target": 0.055601901653503906,
+     "mean_m_first_half": 1.5529514744023483,
+     "mean_m_second_half": 1.430546573521535,
+     "median_m": 1.4387997104584387
+    },
+    "stats": {
+     "cagr": 0.0481,
+     "cagr_is": 0.0354,
+     "cagr_oos": 0.0663,
+     "maxdd": -0.1209,
+     "maxdd_is": -0.1079,
+     "maxdd_oos": -0.1209,
+     "neg_years": 2,
+     "sharpe": 0.616,
+     "sharpe_is": 0.45,
+     "sharpe_oos": 0.873,
+     "vol": 0.0855,
+     "vol_is": 0.0892,
+     "vol_oos": 0.0803,
+     "worst_year": -0.0544
+    },
+    "turnover": 0.7585174427422599
+   },
+   "cost_of_the_promise_pp": -1.8900000000000008,
+   "cost_x": 1.0,
+   "gap_pp": 0.5500000000000005,
+   "legs": {
+    "in_band": true,
+    "passed": false,
+    "sharpe_not_worse": false
+   },
+   "min_margin": -0.02500000000000004,
+   "phase": 10,
+   "rms_vol": 0.0855,
+   "sharpe_margin": -0.02500000000000004,
+   "standing": {
+    "decisions": 84,
+    "stats": {
+     "cagr": 0.067,
+     "cagr_is": 0.0482,
+     "cagr_oos": 0.094,
+     "maxdd": -0.17,
+     "maxdd_is": -0.1079,
+     "maxdd_oos": -0.17,
+     "neg_years": 2,
+     "sharpe": 0.661,
+     "sharpe_is": 0.501,
+     "sharpe_oos": 0.876,
+     "vol": 0.1117,
+     "vol_is": 0.1098,
+     "vol_oos": 0.1143,
+     "worst_year": -0.0779
+    },
+    "turnover": 1.078030471878331
+   },
+   "standing_vol": 0.1117,
+   "start": "2020-01-16",
+   "vol_margin_pp": 0.4499999999999995
+  },
+  "phase_5": {
+   "axis": "phase",
+   "causal_rms": {
+    "decisions": 84,
+    "multiplier": {
+     "active_share": 0.9285714285714286,
+     "decisions": 84,
+     "drift_ratio": 0.07203382408398973,
+     "final_m": 1.4155381956801332,
+     "first_obs_at_decision": 1,
+     "implied_target": 0.056999074845689154,
+     "mean_m_first_half": 1.5013202618552595,
+     "mean_m_second_half": 1.3931744222190483,
+     "median_m": 1.403531552338001
+    },
+    "stats": {
+     "cagr": 0.0713,
+     "cagr_is": 0.0469,
+     "cagr_oos": 0.1058,
+     "maxdd": -0.1051,
+     "maxdd_is": -0.1014,
+     "maxdd_oos": -0.1051,
+     "neg_years": 2,
+     "sharpe": 0.9,
+     "sharpe_is": 0.616,
+     "sharpe_oos": 1.281,
+     "vol": 0.0836,
+     "vol_is": 0.083,
+     "vol_oos": 0.0845,
+     "worst_year": -0.0307
+    },
+    "turnover": 0.7765904124352386
+   },
+   "cost_of_the_promise_pp": -1.8699999999999994,
+   "cost_x": 1.0,
+   "gap_pp": 0.3599999999999992,
+   "legs": {
+    "in_band": true,
+    "passed": true,
+    "sharpe_not_worse": true
+   },
+   "min_margin": 0.04900000000000003,
+   "phase": 5,
+   "rms_vol": 0.0836,
+   "sharpe_margin": 0.04900000000000003,
+   "standing": {
+    "decisions": 84,
+    "stats": {
+     "cagr": 0.09,
+     "cagr_is": 0.0544,
+     "cagr_oos": 0.1409,
+     "maxdd": -0.1453,
+     "maxdd_is": -0.1453,
+     "maxdd_oos": -0.1446,
+     "neg_years": 2,
+     "sharpe": 0.871,
+     "sharpe_is": 0.572,
+     "sharpe_oos": 1.249,
+     "vol": 0.11,
+     "vol_is": 0.106,
+     "vol_oos": 0.1153,
+     "worst_year": -0.0498
+    },
+    "turnover": 1.0586203770930442
+   },
+   "standing_vol": 0.11,
+   "start": "2020-01-09",
+   "vol_margin_pp": 0.6400000000000008
+  }
+ },
+ "checks": {
+  "C0_baseline_reproduces_the_parent_standing": true,
+  "C0b_baseline_reproduces_the_parent_causal_rms": true,
+  "C1_same_cutoff_as_parent": true,
+  "C2_rms_never_exceeds_standing_vol": true,
+  "C3_legs_rederive_from_stored_numbers": true,
+  "C4_verdict_follows_from_the_count": true,
+  "C5_multiplier_finite_and_sane": true,
+  "C6_phase_cells_start_later": true,
+  "C7_higher_cost_lowers_standing_cagr": true
+ },
+ "decision": {
+  "axis_weakest": {
+   "cost": {
+    "axis": "cost",
+    "cost_of_the_promise_pp": -2.2099999999999995,
+    "gap_pp": 0.0899999999999998,
+    "min_margin": 0.014999999999999996,
+    "name": "cost_x2",
+    "passed": true
+   },
+   "phase": {
+    "axis": "phase",
+    "cost_of_the_promise_pp": -1.8900000000000008,
+    "gap_pp": 0.5500000000000005,
+    "min_margin": -0.02500000000000004,
+    "name": "phase_10",
+    "passed": false
+   }
+  },
+  "because": "the promise is a claim about delivered vol under a causal multiplier; this face asks whether the claim and the Sharpe-neutrality of its cost hold when the path it was measured on is perturbed, not which cell is best",
+  "n_cells": 4,
+  "n_cells_pass": 3,
+  "splits_scored": false,
+  "verdict": "THE_CAUSAL_PROMISE_SURVIVES_ONLY_SOME_DECLARED_PERTURBATIONS",
+  "weakest_axis": "phase"
+ },
+ "evidence_cutoff": "2026-11-27",
+ "kind": "etf_book_vol_causal_stress",
+ "limits": [
+  "phase shifts move the decision grid but not the estimator: the multiplier is still learned from a from-scratch pending set in each cell, so a phase cell starts with m=1.0 and warms up on its own",
+  "the sample splits read the same baseline path; they describe where in time the promise holds, they are not independent perturbations and are not scored",
+  "cost is a per-side haircut applied to the same turnover; a real cost that scales with the de-levered book (scale-dependent impact) is a different model",
+  "the causal arms may only de-lever (cap 1.0); the promise is not tested against a rule allowed to lever up",
+  "delivered vol is open-to-open; intraday vol and gap risk are outside this face",
+  "this face does not re-price the production card and does not adopt anything: the label decision stays with r2298"
+ ],
+ "parent": {
+  "causal_rms_vol": 0.0808,
+  "evidence_cutoff": "2026-11-27",
+  "face": "results/etf_book_vol_causal.json",
+  "parent_adopted": "causal_rms",
+  "parent_verdict": "THE_RULE_CAN_KEEP_ITS_OWN_PROMISE_CAUSALLY",
+  "standing_vol": 0.1051
+ },
+ "rule": {
+  "cells": [
+   "baseline",
+   "cost_x2",
+   "cost_x3",
+   "phase_5",
+   "phase_10"
+  ],
+  "exact_tol": 1e-09,
+  "legs": [
+   "G1 |rms_vol-8%| <= vol_tol_pp",
+   "G2 rms_sharpe >= standing_sharpe - sharpe_tol"
+  ],
+  "scored_cells": [
+   "cost_x2",
+   "cost_x3",
+   "phase_5",
+   "phase_10"
+  ],
+  "sharpe_tol": 0.02,
+  "splits": [
+   "split_is",
+   "split_oos",
+   "split_first_half",
+   "split_second_half"
+  ],
+  "vol_tol_pp": 1.0
+ },
+ "sentence": "因果倍率在基准格交付 8.08%（承诺 8%、差 +0.08pp），代价 -2.60pp/年、夏普与 standing_8 持平。4 格中只有 3 格过关；最弱的是「phase」轴（phase_10 格，余量 -0.025），那里承诺与夏普的持平同时变薄——这条判词只在被点名的格上成立。",
+ "splits": {
+  "split_first_half": {
+   "axis": "sample_split",
+   "causal_rms": {
+    "cagr": 0.0536,
+    "cagr_is": 0.0536,
+    "cagr_oos": null,
+    "maxdd": -0.088,
+    "maxdd_is": -0.088,
+    "maxdd_oos": null,
+    "neg_years": 0,
+    "sharpe": 0.709,
+    "sharpe_is": 0.709,
+    "sharpe_oos": null,
+    "vol": 0.0813,
+    "vol_is": 0.0813,
+    "vol_oos": null,
+    "worst_year": 0.0203
+   },
+   "cost_of_the_promise_pp": -2.1700000000000004,
+   "gap_pp": 0.12999999999999956,
+   "hi": "2023-06-16",
+   "legs": {
+    "in_band": true,
+    "passed": false,
+    "sharpe_not_worse": false
+   },
+   "lo": null,
+   "measured": true,
+   "min_margin": -0.03900000000000005,
+   "rms_vol": 0.0813,
+   "sharpe_margin": -0.03900000000000005,
+   "standing": {
+    "cagr": 0.0753,
+    "cagr_is": 0.0753,
+    "cagr_oos": null,
+    "maxdd": -0.088,
+    "maxdd_is": -0.088,
+    "maxdd_oos": null,
+    "neg_years": 0,
+    "sharpe": 0.768,
+    "sharpe_is": 0.768,
+    "sharpe_oos": null,
+    "vol": 0.1055,
+    "vol_is": 0.1055,
+    "vol_oos": null,
+    "worst_year": 0.0284
+   },
+   "standing_vol": 0.1055,
+   "vol_margin_pp": 0.8700000000000004
+  },
+  "split_is": {
+   "axis": "sample_split",
+   "causal_rms": {
+    "cagr": 0.0411,
+    "cagr_is": 0.0411,
+    "cagr_oos": null,
+    "maxdd": -0.088,
+    "maxdd_is": -0.088,
+    "maxdd_oos": null,
+    "neg_years": 0,
+    "sharpe": 0.561,
+    "sharpe_is": 0.561,
+    "sharpe_oos": null,
+    "vol": 0.0805,
+    "vol_is": 0.0805,
+    "vol_oos": null,
+    "worst_year": 0.0203
+   },
+   "cost_of_the_promise_pp": -1.7000000000000002,
+   "gap_pp": 0.050000000000000044,
+   "hi": "2023-12-31",
+   "legs": {
+    "in_band": true,
+    "passed": false,
+    "sharpe_not_worse": false
+   },
+   "lo": null,
+   "measured": true,
+   "min_margin": -0.03999999999999994,
+   "rms_vol": 0.0805,
+   "sharpe_margin": -0.03999999999999994,
+   "standing": {
+    "cagr": 0.0581,
+    "cagr_is": 0.0581,
+    "cagr_oos": null,
+    "maxdd": -0.088,
+    "maxdd_is": -0.088,
+    "maxdd_oos": null,
+    "neg_years": 0,
+    "sharpe": 0.621,
+    "sharpe_is": 0.621,
+    "sharpe_oos": null,
+    "vol": 0.1031,
+    "vol_is": 0.1031,
+    "vol_oos": null,
+    "worst_year": 0.0284
+   },
+   "standing_vol": 0.1031,
+   "vol_margin_pp": 0.95
+  },
+  "split_oos": {
+   "axis": "sample_split",
+   "causal_rms": {
+    "cagr": 0.1445,
+    "cagr_is": null,
+    "cagr_oos": 0.1445,
+    "maxdd": -0.078,
+    "maxdd_is": null,
+    "maxdd_oos": -0.078,
+    "neg_years": 1,
+    "sharpe": 1.77,
+    "sharpe_is": null,
+    "sharpe_oos": 1.77,
+    "vol": 0.0813,
+    "vol_is": null,
+    "vol_oos": 0.0813,
+    "worst_year": -0.0053
+   },
+   "cost_of_the_promise_pp": -3.9800000000000004,
+   "gap_pp": 0.12999999999999956,
+   "hi": null,
+   "legs": {
+    "in_band": true,
+    "passed": true,
+    "sharpe_not_worse": true
+   },
+   "lo": "2023-12-31",
+   "measured": true,
+   "min_margin": 0.10200000000000008,
+   "rms_vol": 0.0813,
+   "sharpe_margin": 0.10200000000000008,
+   "standing": {
+    "cagr": 0.1843,
+    "cagr_is": null,
+    "cagr_oos": 0.1843,
+    "maxdd": -0.1056,
+    "maxdd_is": null,
+    "maxdd_oos": -0.1056,
+    "neg_years": 1,
+    "sharpe": 1.688,
+    "sharpe_is": null,
+    "sharpe_oos": 1.688,
+    "vol": 0.1079,
+    "vol_is": null,
+    "vol_oos": 0.1079,
+    "worst_year": -0.0072
+   },
+   "standing_vol": 0.1079,
+   "vol_margin_pp": 0.8700000000000004
+  },
+  "split_second_half": {
+   "axis": "sample_split",
+   "causal_rms": {
+    "cagr": 0.1141,
+    "cagr_is": -0.0369,
+    "cagr_oos": 0.1445,
+    "maxdd": -0.078,
+    "maxdd_is": -0.0544,
+    "maxdd_oos": -0.078,
+    "neg_years": 2,
+    "sharpe": 1.438,
+    "sharpe_is": -0.469,
+    "sharpe_oos": 1.77,
+    "vol": 0.0804,
+    "vol_is": 0.0754,
+    "vol_oos": 0.0813,
+    "worst_year": -0.0197
+   },
+   "cost_of_the_promise_pp": -3.070000000000002,
+   "gap_pp": 0.03999999999999976,
+   "hi": null,
+   "legs": {
+    "in_band": true,
+    "passed": true,
+    "sharpe_not_worse": true
+   },
+   "lo": "2023-06-16",
+   "measured": true,
+   "min_margin": 0.06400000000000004,
+   "rms_vol": 0.0804,
+   "sharpe_margin": 0.06400000000000004,
+   "standing": {
+    "cagr": 0.1448,
+    "cagr_is": -0.0477,
+    "cagr_oos": 0.1843,
+    "maxdd": -0.1056,
+    "maxdd_is": -0.0708,
+    "maxdd_oos": -0.1056,
+    "neg_years": 2,
+    "sharpe": 1.394,
+    "sharpe_is": -0.533,
+    "sharpe_oos": 1.688,
+    "vol": 0.1048,
+    "vol_is": 0.0863,
+    "vol_oos": 0.1079,
+    "worst_year": -0.0255
+   },
+   "standing_vol": 0.1048,
+   "vol_margin_pp": 0.9600000000000002
+  }
+ },
+ "verdicts": {
+  "cost_of_the_promise_pp": {
+   "baseline": -2.5999999999999996,
+   "cost_x2": -2.2099999999999995,
+   "cost_x3": -1.8199999999999994,
+   "phase_10": -1.8900000000000008,
+   "phase_5": -1.8699999999999994
+  },
+  "n_cells_pass": "3/4",
+  "promise": "THE_CAUSAL_PROMISE_SURVIVES_ONLY_SOME_DECLARED_PERTURBATIONS",
+  "rms_vol_pct": {
+   "baseline": 8.08,
+   "cost_x2": 8.09,
+   "cost_x3": 8.110000000000001,
+   "phase_10": 8.55,
+   "phase_5": 8.36
+  },
+  "weakest_axis": "phase"
+ },
+ "zeros": {
+  "engine_runs_outside_book": 0,
+  "ledger_trials_added": 0,
+  "network": "zero"
+ }
+}
