@@ -1,0 +1,96 @@
+{
+ "face": "cb_gate_dial_perm",
+ "generated_at": "2026-11-29T21:28:04+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "parent": "results/cb_gate_dial_oos.json",
+  "parent_generated_at": "2026-11-29T21:07:36+08:00",
+  "common_window_start": "2013-03-21",
+  "bars": 3326,
+  "bars_full": 4711,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "warm_bars": 250,
+  "rebalance_grid": 236,
+  "blocked_rebalances_conserved": 64,
+  "legs_run_inside": "the common window only, same bars as r2289"
+ },
+ "rule": {
+  "question": "keep 的优势是真的降暴露在付钱，还是只有这些被闸的日子才付钱？",
+  "null": "同样数量的调仓被闸，但日期随机（预热期闸位固定，计数逐 bar 守恒）",
+  "arms": {
+   "test": 0.25,
+   "control": 0.5,
+   "base": 1.0
+  },
+  "alpha": 0.05,
+  "n_perm": 128,
+  "seed": 20261129,
+  "frozen_at": "before the first run",
+  "reuse": "replay=cb_gate_dial.replay_dial, metrics=cb_injury_insurance._metrics, allow=cb_drawdown_anatomy.gate_allow (零重实现)",
+  "verdict_basis": "three states keyed on (observed_delta, p_high, null_median sign); null median < 0 means random dates lose on average, so a high p is 'not proven yet', never 'dates do not matter'"
+ },
+ "base": {
+  "sharpe": 0.876421888339407,
+  "source": "engine equity (keep=1.00)"
+ },
+ "observed": {
+  "0.25": {
+   "sharpe": 0.9870189788644242,
+   "gated": 64
+  },
+  "0.5": {
+   "sharpe": 0.9685197697727622,
+   "gated": 64
+  }
+ },
+ "parent_cross_check": {
+  "r2289_common_window_sharpe_0.25": 0.9870189788644245,
+  "note": "只作交叉引用，不参与判定"
+ },
+ "L1_timing_permutation": {
+  "observed_delta": 0.1105970905250172,
+  "observed_sharpe": 0.9870189788644242,
+  "null_median": -0.0881102548844025,
+  "null_mean": -0.09002195076630094,
+  "null_p05": -0.28164687839623276,
+  "null_p95": 0.1261286949430959,
+  "null_min": -0.41776375750122474,
+  "null_max": 0.2329591970405993,
+  "share_null_positive": 0.21875,
+  "p_high": 0.07751937984496124,
+  "verdict": "THE_EDGE_LEANS_ON_THESE_DATES_BUT_DOES_NOT_CLEAR_5_PCT",
+  "n_perm": 128
+ },
+ "L2_control_arm": {
+  "observed_delta": 0.09209788143335518,
+  "observed_sharpe": 0.9685197697727622,
+  "null_median": -0.042135785393019876,
+  "null_mean": -0.0395211396828767,
+  "null_p05": -0.15863083860007052,
+  "null_p95": 0.0978840430556143,
+  "null_min": -0.22480500581942708,
+  "null_max": 0.16269908933604915,
+  "share_null_positive": 0.28125,
+  "p_high": 0.06976744186046512,
+  "verdict": "THE_EDGE_LEANS_ON_THESE_DATES_BUT_DOES_NOT_CLEAR_5_PCT",
+  "n_perm": 128
+ },
+ "verdict": "THE_EDGE_LEANS_ON_THESE_DATES_BUT_DOES_NOT_CLEAR_5_PCT",
+ "control_verdict": "THE_EDGE_LEANS_ON_THESE_DATES_BUT_DOES_NOT_CLEAR_5_PCT",
+ "reading": "两条腿读同一批置换；p 高＝优势不依赖具体日期（降暴露普遍付钱），p 低＝优势只在已发布闸位出现（脆弱）。对照腿用于判断这不是本臂的特异现象。",
+ "rejudge_log": [
+  {
+   "at": "2026-11-29T21:29:30+08:00",
+   "before": [
+    "THE_EDGE_DOES_NOT_NEED_THESE_PARTICULAR_DATES",
+    "THE_EDGE_DOES_NOT_NEED_THESE_PARTICULAR_DATES"
+   ],
+   "after": [
+    "THE_EDGE_LEANS_ON_THESE_DATES_BUT_DOES_NOT_CLEAR_5_PCT",
+    "THE_EDGE_LEANS_ON_THESE_DATES_BUT_DOES_NOT_CLEAR_5_PCT"
+   ],
+   "numbers_untouched": true
+  }
+ ]
+}
