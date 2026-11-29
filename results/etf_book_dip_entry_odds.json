@@ -1,0 +1,165 @@
+{
+  "face": "etf_book_dip_entry_odds",
+  "evidence_cutoff": "2026-11-27",
+  "caliber": {
+    "entry_lag": 1,
+    "horizon_bars": 244,
+    "rebalance": 20,
+    "n_hold": 5,
+    "cost_per_side": 0.001,
+    "vol_target": 0.08,
+    "series_builder": "etf_book_losing_odds.build_series"
+  },
+  "bars": 1672,
+  "first_bar": "2020-01-03",
+  "today": {
+    "bar": "2026-11-27",
+    "depth": -0.05356156034388149,
+    "bucket": "MID",
+    "since_bar": "2026-08-04",
+    "bars_underwater": 1565,
+    "bars": 1672,
+    "peak_level": 2.0265894512069744,
+    "level": 1.9180421580238785,
+    "new_high_bars": 107,
+    "median_depth": -0.030032339555737586,
+    "p10_depth": -0.06307545126695123,
+    "worst_depth": -0.10108547282064384
+  },
+  "conditional": {
+    "horizon_bars": 244,
+    "n_starts": 1428,
+    "buckets": {
+      "NEAR_HIGH": {
+        "n": 423,
+        "share_losing": 0.09219858156028368,
+        "count_losing": 39,
+        "median": 0.10955155880978373,
+        "p10": 0.0015132336307583933,
+        "p90": 0.32282189761409036,
+        "worst": -0.06466531614346982,
+        "best": 0.4404665497199274,
+        "median_cny": 109551.55880978373,
+        "worst_cny": -64665.31614346982,
+        "best_cny": 440466.54971992737,
+        "independent": {
+          "n": 2,
+          "count_losing": 0
+        },
+        "spells": 42,
+        "edge_le": -0.02,
+        "measured": true
+      },
+      "SHALLOW": {
+        "n": 642,
+        "share_losing": 0.06697819314641744,
+        "count_losing": 43,
+        "median": 0.05640360491151386,
+        "p10": 0.010799888371565522,
+        "p90": 0.3080849532682676,
+        "worst": -0.0495072734775589,
+        "best": 0.47245970247739466,
+        "median_cny": 56403.60491151386,
+        "worst_cny": -49507.2734775589,
+        "best_cny": 472459.70247739466,
+        "independent": {
+          "n": 3,
+          "count_losing": 0
+        },
+        "spells": 73,
+        "edge_le": -0.05,
+        "measured": true
+      },
+      "MID": {
+        "n": 335,
+        "share_losing": 0.03283582089552239,
+        "count_losing": 11,
+        "median": 0.10960754768964631,
+        "p10": 0.04046747245229745,
+        "p90": 0.4384939105880564,
+        "worst": -0.012130943177836473,
+        "best": 0.5282881078329971,
+        "median_cny": 109607.54768964631,
+        "worst_cny": -12130.943177836472,
+        "best_cny": 528288.1078329971,
+        "independent": {
+          "n": 2,
+          "count_losing": 0
+        },
+        "spells": 36,
+        "edge_le": -0.08,
+        "measured": true
+      },
+      "DEEP": {
+        "n": 28,
+        "share_losing": 0.0,
+        "count_losing": 0,
+        "median": 0.3521989723630763,
+        "p10": 0.15901699983622264,
+        "p90": 0.46025673623815344,
+        "worst": 0.0889157890821275,
+        "best": 0.5003046204473787,
+        "median_cny": 352198.9723630763,
+        "worst_cny": 88915.78908212749,
+        "best_cny": 500304.62044737866,
+        "independent": {
+          "n": 1,
+          "count_losing": 0
+        },
+        "spells": 5,
+        "edge_le": null,
+        "measured": true
+      }
+    },
+    "depth": {
+      "NEAR_HIGH": {
+        "starts": 423,
+        "share_of_starts": 0.296218487394958
+      },
+      "SHALLOW": {
+        "starts": 642,
+        "share_of_starts": 0.4495798319327731
+      },
+      "MID": {
+        "starts": 335,
+        "share_of_starts": 0.234593837535014
+      },
+      "DEEP": {
+        "starts": 28,
+        "share_of_starts": 0.0196078431372549
+      }
+    },
+    "timing_test": {
+      "spearman_depth_vs_forward": -0.08159105750808117,
+      "gate_abs_rho": 0.4175304730626647,
+      "significant": false,
+      "effective_blocks": 5,
+      "nulls": {
+        "draws": 1000,
+        "block_bars": 244,
+        "iid_p95": 0.04982723013008062,
+        "block_p95": 0.4175304730626647,
+        "block_wider_than_iid": true
+      },
+      "verdict": "UNPOWERED_TO_TELL_AT_THIS_SAMPLE"
+    }
+  },
+  "repro": {
+    "prior_face": "results/etf_book_losing_odds.json",
+    "prior": {
+      "count_losing": 93,
+      "n": 1428
+    },
+    "rebuilt": {
+      "n": 1428,
+      "count_losing": 93,
+      "share_losing": 0.06512605042016807
+    },
+    "match": true
+  },
+  "policy": {
+    "turnover": 1.082465217182492,
+    "flips_repaired": 169,
+    "n_names_in_universe": 1539
+  }
+}
