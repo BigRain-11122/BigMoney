@@ -3806,3 +3806,5 @@ esults/compute_audit*.json、cpu_fill/STATE.json、
 esearch/*-BOARD.md 等自动面改动属调度器/审计自写面，随同一次提交落库。.bak 两枚与 _contention_retreat*/_repo_write_contention.*probe2|latest6 探索件不入库（treasure_guard 红线：该改≠该删，留盘边不动）。
 
 **S7 自愈实况**：Bigmoney-IterationLoop 幂等重注册 phase ok（pin=0 no-op）；Bigmoney-LoopWatchdog 已重建但 **S4U 转换被拒（拒绝访问）→ 任务停在默认 principal（InteractiveToken 回归面）**，S4U 需管理员提权、非无人值守可解，如实留痕待有提权窗重跑 Tools\register_watchdog_task.ps1；pre-commit / pre-push 两爪均已 LF-归一重装。commit b698c93c93 已推，fetch 后 HEAD...origin/main=0/0，git ls-tree origin/main Tools/card_text_hygiene.py 在位。
+
+**收窗勘误（r2217 同族自捕）**：本轮我先后两次 Start-Process python -u -m smoke_test，两条都活着（pid 68252 @05:47:43、68872 @05:49:09），我中途用 Get-Process -Id 68872 得空就写成「进程已消失」——错的正是判例里那一条（Get-Process 按 Id 返回空 ≠ 进程死，存活判定一律 CIM）。实况是两条并发跑同一套腿、互相抢同一批阻塞型子进程，进度面停在 323 腿、两边 CPU 均近乎 0 达 12 分钟。处置：两条按去重原则一起收掉，logs/smoke_progress.json 诚实重置为 borted_duplicate_launch（不留「state=running」的幽灵面），裁决仍以 logs/smoke_legs.json 的 821/821 @05:39:55（晚于 05:16:56 代码改动）为准；另在真实语料上跑 card_text_hygiene.py scan 553 文件 0 控制字符 rc0，作为该工具的端到端实证。
