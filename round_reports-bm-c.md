@@ -3790,3 +3790,17 @@ decisions.md origin blob 250,586B sha `79e3083b85c1` == 水位（零新）；ord
 同族：r1850（自检只重算自己）、r1880（滞后要按到货钟判）、r1311。
 
 **收口行（05:0x）**：分离冒烟跑到 **325 腿 / 0 FAIL**（全程无红），全量约 814 腿、仍在后台跑（`results/_smoke_r2310.out.txt`），本轮**不宣称**冒烟全绿；最后一条=[PASS] product: lane task survival (a re-enable switched off again inside the window is not a heal) | exit=0 |。
+
+## r2311 (2026-11-30 05:40-06:00 bm-c) — watermark: GREEN (results/watermark_red.json red=false, lane=insufficient_history; next_pick claimed, moneyflow IC batch waiting on panel completeness) · 孤儿面=0 · 本地未达 origin commit 数=0
+
+**当前活**：接手上一宿主（pid 52748 interactive, idle 30.7h）05:16-05:26 留下的 r2311 未提交切片，逐条重跑门后落库。
+**最近实物**：Tools/card_text_hygiene.py precheck（卡片文本出生站闸，selftest 17/17 PASS）＋ knowledge/METHODOLOGY_ASSETS.md E-20261130-r2311 ＋ docs/lane_ownership/DECLARATION-2026-11-29.md（链腿 --check rc0, OWNERSHIP_UNIQUE 16 lanes 0 conflicts）。
+**下个里程碑**：下一轮把 Tools/s6_chain_bmc.py 全链逐腿跑一遍取全腿读数（本轮只跑 lane_ownership 单腿）。
+
+**为什么这不是「替人收作业」而是判例执行**：接手脏树先查竞争探针（CLEAN: 2 hosts alive, peer idle, 0 writes inside overlap 45m/6m 双窗），再按 r2223 三步「不采信它的自述验证表，逐条重跑门」：hygiene selftest 17/17 PASS（含新 L17 出生站腿）、lane 声明 --check rc0、前宿主改完代码后自己跑的全量冒烟 logs/smoke_legs.json 停在 **821/821 pass, 0 fail, 0 unverified @2026-11-30T05:39:55**（晚于其 05:16 的代码改动 → 覆盖该工作），故三面俱在，落库不靠它的轮报告。
+
+**这是什么东西**：r1383 那类「控制字符吃掉脚本名首字母」的错误（\x08ench_verdict_book.py、\x09treasure_guard）第二次复发（r2311），因为旧规则只在扫描面（已经进登记簿的字节）上生效、出生站没有门。precheck <file|-> 把闸挪到写盘之前：rc3=会注入控制字符，rc0=干净，selftest 增 L17 腿用真形（0x08 吃 'b'、0x09 吃空白）正反双向钉死。
+
+**收口注记**：本轮不新增手工判据；
+esults/compute_audit*.json、cpu_fill/STATE.json、
+esearch/*-BOARD.md 等自动面改动属调度器/审计自写面，随同一次提交落库。.bak 两枚与 _contention_retreat*/_repo_write_contention.*probe2|latest6 探索件不入库（treasure_guard 红线：该改≠该删，留盘边不动）。

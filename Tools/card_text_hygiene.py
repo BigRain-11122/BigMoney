@@ -36,6 +36,8 @@ USAGE
   python Tools/card_text_hygiene.py scan    # read-only; exit 1 if any control char
   python Tools/card_text_hygiene.py scan --verbose
   python Tools/card_text_hygiene.py fix     # apply the frozen table; exit 2 on mismatch
+  python Tools/card_text_hygiene.py precheck <file|->   # birth station: card body BEFORE it is
+                                   # appended; exit 3 if it would inject a control character
   python Tools/card_text_hygiene.py selftest
 """
 import io
@@ -226,6 +228,47 @@ def findings(root=ROOT):
                 hits.append({"path": rel, "line": line,
                              "byte": "0x%02x" % ord(ch), "context": ctx})
     return hits
+
+
+def precheck(src, root=ROOT):
+    """Birth-station gate (r2311): check a card body BEFORE an appender writes it.
+
+    `src` is a path or "-" for stdin. The corpus scan above only fires AFTER the
+    bytes are in the registry, which is how the r1383 class (seven characters)
+    came back as the r2311 class (three more: two 0x08 that ate the "b" of
+    `bench_verdict_book.py` / `bench_cmdty_open_capital.py`, one tab that ate
+    nothing visible before `treasure_guard`). An appender that cannot be asked
+    to be careful can at least be asked to ask this question.
+
+    Exit contract: 0 = clean, 3 = would inject a control character, 2 = unreadable.
+    Tab counts, for the reason spelled out under CTRL: `\\t` eats the letter
+    behind it exactly like `\\b`, so the tab itself is the fingerprint of the bug.
+    """
+    if src == "-":
+        text = io.open(sys.stdin.fileno(), encoding="utf-8", closefd=False).read()
+        name = "<stdin>"
+    else:
+        name = src
+        if not os.path.exists(src):
+            print("[hygiene] precheck: cannot read %s" % src)
+            return 2
+        text = _read(src)
+    hits = []
+    for i, ch in enumerate(text):
+        if ord(ch) in CTRL:
+            hits.append({"path": name, "line": text.count("\n", 0, i) + 1,
+                         "byte": "0x%02x" % ord(ch),
+                         "context": text[max(0, i - 40):i + 25].replace("\n", "\\n")})
+    if hits:
+        print("[hygiene] precheck REFUSED: %d control character(s) in %s"
+              % (len(hits), name))
+        for h in hits[:8]:
+            print("  %s:%d %s  ... %s" % (h["path"], h["line"], h["byte"],
+                                          h["context"]))
+        return 3
+    print("[hygiene] precheck clean: %d bytes, %d line(s) in %s"
+          % (len(text.encode("utf-8")), text.count("\n") + 1, name))
+    return 0
 
 
 def prefix_proof(root, tok):
@@ -569,6 +612,24 @@ def selftest():
             and prefix_findings(tmp) == [],
             "rc=%d sites=%d %s" % (rc, len(pf2), rec.get("error", "")))
 
+        # L17 r2311: the birth station. Every rule above reads bytes that are
+        #     ALREADY in the registry, which is why the class came back twice
+        #     (r1383 seven characters, r2311 three more). precheck must refuse
+        #     the exact shapes r2311 found -- `\b` in a script name, `\t` before
+        #     the guard -- and must stay quiet on the repaired prose.
+        _pt = tempfile.mkdtemp()
+        _bad = os.path.join(_pt, "card.md")
+        with io.open(_bad, "w", encoding="utf-8") as _f:
+            _f.write(u"\u5b9e\u951a\uff1a\x08ench_verdict_book.py --verify\n"
+                     u"\u88ab \x09treasure_guard prescan \u786c\u62d2\n")
+        _good = os.path.join(_pt, "ok.md")
+        with io.open(_good, "w", encoding="utf-8") as _f:
+            _f.write(u"\u5b9e\u951a\uff1abench_verdict_book.py --verify\n"
+                     u"\u88ab treasure_guard prescan \u786c\u62d2\n")
+        leg("L17 precheck refuses a card that would inject a control character",
+            precheck(_bad) == 3 and precheck(_good) == 0,
+            "bad=%d good=%d" % (precheck(_bad), precheck(_good)))
+
     print("[card_text_hygiene] selftest %s" % ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -577,6 +638,8 @@ def main(argv):
     cmd = argv[1] if len(argv) > 1 else "scan"
     if cmd == "scan":
         return scan(verbose="--verbose" in argv)
+    if cmd == "precheck":
+        return precheck(argv[2] if len(argv) > 2 else "-")
     if cmd == "fix":
         rc, rec = fix(apply="--dry-run" not in argv)
         print(json.dumps(rec, ensure_ascii=False, indent=1))

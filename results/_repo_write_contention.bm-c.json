@@ -1,53 +1,62 @@
 {
  "schema": "repo-write-contention/v1",
  "machine_id": "bm-c",
- "probed_at": "2026-11-30T04:40:29",
+ "probed_at": "2026-11-30T05:40:25",
  "lookback_min": 45.0,
  "verdict": "PEER_IDLE_ALIVE",
- "why": "2 hosts alive, none doing work (peer activity: pid 52748 idle (cpu 0.031s/3s, repo kids 0, recent writes 0)); 11 face write(s) predate this round (history, not a race), 0 inside the overlap",
+ "why": "2 hosts alive, none doing work (peer activity: pid 52748 idle (cpu 0.0s/3s, repo kids 0, recent writes 0)); 28 face write(s) predate this round (history, not a race), 0 inside the overlap",
  "hosts": [
   {
    "pid": 52748,
    "kind": "interactive",
    "started_epoch": 1795877905.5457842,
    "started": "2026-11-28T22:58:25",
-   "age_min": 1782.1,
+   "age_min": 1842.0,
    "exempt_from_cloud_cap": true,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
   },
   {
-   "pid": 58636,
+   "pid": 69432,
    "kind": "other",
-   "started_epoch": 1795984802.9777768,
-   "started": "2026-11-30T04:40:02",
+   "started_epoch": 1795988403.676039,
+   "started": "2026-11-30T05:40:03",
    "age_min": 0.4,
    "exempt_from_cloud_cap": false,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe -y -p 无人值守执行 Bigmoney 量化公司 10 分钟自迭代一轮（2026-09-23 CEO "
   }
  ],
- "my_host_pid": 58636,
- "my_host_started": "2026-11-30T04:40:02",
+ "my_host_pid": 69432,
+ "my_host_started": "2026-11-30T05:40:03",
  "host_probe_error": null,
  "overlap_windows": [],
  "peer_only_writes": [
-  "Tools/heartbeat_write.py",
-  "Tools/mem_cpu_face.py",
-  "docs/live_usage/LIVE-2026-11-30.json",
-  "docs/live_usage/LIVE-2026-11-30.md",
-  "docs/live_usage/LIVE-latest.json",
-  "docs/live_usage/LIVE-latest.md",
+  "Tools/card_text_hygiene.py",
+  "docs/lane_ownership/DECLARATION-2026-11-29.md",
+  "docs/lane_ownership/DECLARATION-latest.json",
   "research/ARBITER-BOARD.md",
+  "research/HANDOVER.md",
   "research/QUANT-BLOCK-BOARD.md",
   "results/_attrition_guard_scan.json",
-  "results/heartbeat_alias_audit.json",
-  "results/quant_block_board.json"
+  "results/_r2310_card.py",
+  "results/_r2310_closeout2.py",
+  "results/_r2310_closeout_state.py",
+  "results/_r2310_handover.py",
+  "results/_r2310_hb_close.json",
+  "results/_r2310_heartbeat_fields.json",
+  "results/_r2310_round_report.py",
+  "results/_r2311_card.txt",
+  "results/_r2311_ctrlfix.py",
+  "results/_r2311_legcheck.json",
+  "results/_r2311_legcheck.py",
+  "results/_r2311bmc_s6_chain.only-lane_ownership_declaration.json",
+  "results/_s6chain_progress.bm-c.jsonl"
  ],
  "ambiguous_writes": [],
  "peer_activity": {
   "52748": {
-   "cpu_delta_s": 0.031,
-   "cpu_total_s": 309.0,
-   "cpu_per_hour_s": 10.4,
+   "cpu_delta_s": 0.0,
+   "cpu_total_s": 318.6,
+   "cpu_per_hour_s": 10.38,
    "child_n": 11,
    "repo_descendants": [],
    "recent_peer_writes_n": 0,
@@ -56,7 +65,7 @@
  },
  "peer_activity_error": null,
  "peer_any_active": false,
- "activity_note": "peer activity: pid 52748 idle (cpu 0.031s/3s, repo kids 0, recent writes 0)",
+ "activity_note": "peer activity: pid 52748 idle (cpu 0.0s/3s, repo kids 0, recent writes 0)",
  "activity_sample_s": 3.0,
  "idle_exempt": true,
  "idle_cpu_delta_limit_s": 0.5,
@@ -75,79 +84,181 @@
   "results/cpu_fill/",
   "results/_smoke_"
  ],
- "ignored_write_count": 13,
+ "ignored_write_count": 15,
  "declared_own_patterns": [],
  "declared_own_write_count": 0,
  "declared_own_writes": [],
- "writes_scanned_files": 36073,
+ "writes_scanned_files": 36091,
  "recent_writes": [
   {
-   "path": "results/_attrition_guard_scan.json",
-   "mtime": "2026-11-30T04:35:56",
-   "mtime_epoch": 1795984556.1361392,
-   "bytes": 2154
+   "path": "results/paper_equity_recheck.json",
+   "mtime": "2026-11-30T05:35:52",
+   "mtime_epoch": 1795988152.1788845,
+   "bytes": 3846
+  },
+  {
+   "path": "results/allocation/alloc_backtest.log",
+   "mtime": "2026-11-30T05:35:34",
+   "mtime_epoch": 1795988134.7736058,
+   "bytes": 555120
+  },
+  {
+   "path": "results/zh_page_prose_census.json",
+   "mtime": "2026-11-30T05:34:51",
+   "mtime_epoch": 1795988091.8780138,
+   "bytes": 2254
   },
   {
    "path": "research/ARBITER-BOARD.md",
-   "mtime": "2026-11-30T04:31:41",
-   "mtime_epoch": 1795984301.7680779,
-   "bytes": 2371
+   "mtime": "2026-11-30T05:31:41",
+   "mtime_epoch": 1795987901.9938726,
+   "bytes": 2486
   },
   {
-   "path": "Tools/heartbeat_write.py",
-   "mtime": "2026-11-30T04:27:58",
-   "mtime_epoch": 1795984078.0833118,
-   "bytes": 26867
+   "path": "results/_r2311_card.txt",
+   "mtime": "2026-11-30T05:31:08",
+   "mtime_epoch": 1795987868.5710208,
+   "bytes": 1379
   },
   {
-   "path": "results/heartbeat_alias_audit.json",
-   "mtime": "2026-11-30T04:27:47",
-   "mtime_epoch": 1795984067.8380983,
-   "bytes": 11497
+   "path": "results/watermark.jsonl",
+   "mtime": "2026-11-30T05:26:22",
+   "mtime_epoch": 1795987582.0881965,
+   "bytes": 1181
   },
   {
-   "path": "Tools/mem_cpu_face.py",
-   "mtime": "2026-11-30T04:27:05",
-   "mtime_epoch": 1795984025.8198154,
-   "bytes": 11028
+   "path": "results/compute_audit.bm-c.json",
+   "mtime": "2026-11-30T05:26:06",
+   "mtime_epoch": 1795987566.3952155,
+   "bytes": 2032643
+  },
+  {
+   "path": "results/compute_audit.json",
+   "mtime": "2026-11-30T05:26:06",
+   "mtime_epoch": 1795987566.2812636,
+   "bytes": 1980331
+  },
+  {
+   "path": "results/_s6chain_progress.bm-c.jsonl",
+   "mtime": "2026-11-30T05:24:58",
+   "mtime_epoch": 1795987498.5954325,
+   "bytes": 1222413
+  },
+  {
+   "path": "results/_r2311bmc_s6_chain.only-lane_ownership_declaration.json",
+   "mtime": "2026-11-30T05:24:58",
+   "mtime_epoch": 1795987498.594427,
+   "bytes": 245
+  },
+  {
+   "path": "docs/lane_ownership/DECLARATION-2026-11-29.md",
+   "mtime": "2026-11-30T05:24:58",
+   "mtime_epoch": 1795987498.5779037,
+   "bytes": 3021
+  },
+  {
+   "path": "docs/lane_ownership/DECLARATION-latest.json",
+   "mtime": "2026-11-30T05:24:58",
+   "mtime_epoch": 1795987498.5769045,
+   "bytes": 7619
+  },
+  {
+   "path": "results/_attrition_guard_scan.json",
+   "mtime": "2026-11-30T05:24:27",
+   "mtime_epoch": 1795987467.2066703,
+   "bytes": 2154
+  },
+  {
+   "path": "results/pool_dualrun.bm-c.jsonl",
+   "mtime": "2026-11-30T05:23:14",
+   "mtime_epoch": 1795987394.5894113,
+   "bytes": 15862
   },
   {
    "path": "research/QUANT-BLOCK-BOARD.md",
-   "mtime": "2026-11-30T04:21:12",
-   "mtime_epoch": 1795983672.0714774,
-   "bytes": 6200
+   "mtime": "2026-11-30T05:21:12",
+   "mtime_epoch": 1795987272.351191,
+   "bytes": 6422
   },
   {
    "path": "results/quant_block_board.json",
-   "mtime": "2026-11-30T04:21:12",
-   "mtime_epoch": 1795983672.0709727,
-   "bytes": 11258
+   "mtime": "2026-11-30T05:21:12",
+   "mtime_epoch": 1795987272.3501925,
+   "bytes": 11511
   },
   {
-   "path": "docs/live_usage/LIVE-latest.json",
-   "mtime": "2026-11-30T04:04:35",
-   "mtime_epoch": 1795982675.980587,
-   "bytes": 94918
+   "path": "Tools/card_text_hygiene.py",
+   "mtime": "2026-11-30T05:16:56",
+   "mtime_epoch": 1795987016.88634,
+   "bytes": 32646
   },
   {
-   "path": "docs/live_usage/LIVE-latest.md",
-   "mtime": "2026-11-30T04:04:35",
-   "mtime_epoch": 1795982675.9748693,
-   "bytes": 59654
+   "path": "results/_r2311_legcheck.json",
+   "mtime": "2026-11-30T05:16:11",
+   "mtime_epoch": 1795986971.5124886,
+   "bytes": 66
   },
   {
-   "path": "docs/live_usage/LIVE-2026-11-30.json",
-   "mtime": "2026-11-30T04:04:35",
-   "mtime_epoch": 1795982675.9738684,
-   "bytes": 94918
+   "path": "results/_r2311_legcheck.py",
+   "mtime": "2026-11-30T05:16:06",
+   "mtime_epoch": 1795986966.054816,
+   "bytes": 4212
   },
   {
-   "path": "docs/live_usage/LIVE-2026-11-30.md",
-   "mtime": "2026-11-30T04:04:35",
-   "mtime_epoch": 1795982675.9688656,
-   "bytes": 59654
+   "path": "results/_r2311_ctrlfix.py",
+   "mtime": "2026-11-30T05:15:17",
+   "mtime_epoch": 1795986917.5952983,
+   "bytes": 1317
+  },
+  {
+   "path": "research/HANDOVER.md",
+   "mtime": "2026-11-30T05:04:52",
+   "mtime_epoch": 1795986292.764625,
+   "bytes": 1233559
+  },
+  {
+   "path": "results/_r2310_handover.py",
+   "mtime": "2026-11-30T05:04:40",
+   "mtime_epoch": 1795986280.4413142,
+   "bytes": 2470
+  },
+  {
+   "path": "results/_r2310_hb_close.json",
+   "mtime": "2026-11-30T05:02:10",
+   "mtime_epoch": 1795986130.3337376,
+   "bytes": 366
+  },
+  {
+   "path": "results/_r2310_closeout2.py",
+   "mtime": "2026-11-30T05:02:02",
+   "mtime_epoch": 1795986122.252272,
+   "bytes": 1713
+  },
+  {
+   "path": "results/_r2310_card.py",
+   "mtime": "2026-11-30T04:56:39",
+   "mtime_epoch": 1795985799.528015,
+   "bytes": 2276
+  },
+  {
+   "path": "results/_r2310_round_report.py",
+   "mtime": "2026-11-30T04:56:21",
+   "mtime_epoch": 1795985781.1572526,
+   "bytes": 5935
+  },
+  {
+   "path": "results/_r2310_heartbeat_fields.json",
+   "mtime": "2026-11-30T04:55:57",
+   "mtime_epoch": 1795985757.3964412,
+   "bytes": 2110
+  },
+  {
+   "path": "results/_r2310_closeout_state.py",
+   "mtime": "2026-11-30T04:55:47",
+   "mtime_epoch": 1795985747.17327,
+   "bytes": 3136
   }
  ],
- "recent_write_count": 11,
+ "recent_write_count": 28,
  "advisory": "Probe only: it never blocks, kills or defers production. A round that reads CONTENTION must land new files only, never re-derive shared faces or re-run the chain (r1907). PEER_IDLE_ALIVE means the second host holds a pid but is not measurably writing this tree (r2307); --no-idle-exempt restores the old strict read."
 }

@@ -18339,9 +18339,9 @@ CEO 的远程视图看不到（页面永远停在旧数）；②data/minute_feed
 ②**产物自洽**——--verify / --check / selftest 能不能**byte-for-byte 重 derive**。能重 derive 的派生面，
 提交它等于提交脚本的输出，风险与重跑一次相同；不能重 derive 才说明它依赖了盘上其他地方的状态，要逐个看。
 
-实锚：ench_verdict_book.py --verify = byte-for-byte、ench_cmdty_open_capital.py --check = 重derive、
+实锚：bench_verdict_book.py --verify = byte-for-byte、bench_cmdty_open_capital.py --check = 重derive、
 ceo_live_usage.py selftest = ALL PASS，于是 41 件（含五员各 +238 行前向分钟数据）一次收口，commit 70e3edb0a1。
-而 .bak 两个残留备份被 	reasure_guard prescan **rc3 硬拒**（登记簿 redline）——「该收」不等于「该删」，
+而 .bak 两个残留备份被 treasure_guard prescan **rc3 硬拒**（登记簿 redline）——「该收」不等于「该删」，
 清理面仍归守卫管。
 
 **How**：轮首脏树的第一个判断不是「我该不该 commit 别人的东西」，而是「这些面是活的还是死的、能不能自我重算」；
@@ -18391,3 +18391,10 @@ bm-c 的心跳在 2026-11-30 同时把「空闲内存」写成：`free_ram_mb` 3
 **How**：凡「A 面由 B 面的产物算出来」的面，先问三句——B 的最后一次自报是什么时候？B 落后多少？我这份是何时重算的？
 三者不同轴时，判词必须把最旧的那根轴印出来，并且用最旧的那根轴决定能不能判绿。
 同族：r1850（自检只重算自己）、r1880（滞后按到货钟不按日历）、r1311（记输入指纹的面 rebase 后一律当陈旧）。
+
+## E-20261130-r2311 「只在链里活着的写者」与卡片文本的出生站
+- 症状：`docs/lane_ownership/DECLARATION-2026-11-29.md` 不存在，而冒烟腿重算出的 as_of 已经是 11-29 —— 写者上次运行 11-28 09:05（S6 链自 11-28 未跑）。判词印 `who_named=False`，读者读成「页面没点名谁欠证据」，其实是写者没跑。
+- 正法：点名跑链腿 `python Tools/s6_chain_bmc.py --round <N> --only=lane_ownership_declaration`（0.2s 幂等；`--only=` 必须带等号），文档重生、`--check` rc0、冒烟腿转绿。凡是「按天出一份文档」的写者都挂在链上，链不跑=文档断代，而冒烟会把它印成内容缺陷。
+- 第二类（同病二犯）：卡片文本被非 raw 字面量吃掉首字母——`\bench_verdict_book.py` 变 `\x08ench_...`、`\treasure_guard` 变 `\x09treasure_guard`。旧规则只在扫描面（已经在登记簿里的字节）上生效，出生站没有门。
+- 修：`Tools/card_text_hygiene.py` 增 `precheck <file|->`（rc3=会注入控制字符）+ 自检第 L17 腿；appender 写盘前可自问一句。
+- How：①修红先问「这是内容错，还是写者没跑」——后者点名跑链腿一秒治；②任何卡片/摘要文本 append 前先过 `precheck`；③控制字符是第二次犯的类，闸要挪到写入之前，而不是只留在扫描之后。
