@@ -1,0 +1,1286 @@
+{
+ "face": "cb_drawdown_anatomy",
+ "generated_at": "2026-11-29T20:04:46+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "rows": 791526,
+  "codes": 1051,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "panel": {
+   "bytes_bytes": 25443561,
+   "mtime": 1795816534,
+   "sha256_12": "48f901258817"
+  },
+  "panel_path": "data/cb_panel.csv.gz"
+ },
+ "rule": {
+  "book": "双低 = close + conv_premium(%), n_hold=20, rebal=20, phase=0",
+  "band": [
+   80.0,
+   200.0
+  ],
+  "itm_filter": [
+   130.0,
+   1.0
+  ],
+  "cost": "10bp per side, charged to the action that incurred it",
+  "event": "peak -> trough -> recovery; a dip must lose >= 2% to print",
+  "legs": "r = r_cv + r_q + r_cv*r_q (same split as cb_book_return_ladder)",
+  "gate": "block a rebalance when the pool-median conv_premium sits in the top band of its own past 250 observations; read on the bar before the rebalance"
+ },
+ "book": {
+  "metrics": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940398,
+   "maxdd": -0.22588481873937383,
+   "vol": 0.10069972208308622,
+   "bars": 4711,
+   "years": 19.378507871321013
+  },
+  "engine_match_max_dev": 0.0
+ },
+ "drawdowns": {
+  "count": 33,
+  "shallow_dips_ignored": 41,
+  "max_drawdown": -0.22588481873937383,
+  "max_drawdown_date": "2026-11-26",
+  "deepest": {
+   "peak_i": 4236,
+   "trough_i": 4709,
+   "recovery_i": null,
+   "peak_date": "2024-12-12",
+   "trough_date": "2026-11-26",
+   "recovery_date": null,
+   "peak_equity": 5.109580227381226,
+   "trough_equity": 3.955403623884929,
+   "depth": -0.22588481873937383,
+   "bars_to_trough": 473,
+   "underwater_bars": 474,
+   "recovered": false,
+   "rank": 1,
+   "parts": {
+    "equity": -0.4725142138721436,
+    "premium": 0.513358775857055,
+    "cross": -0.27247139440415113,
+    "undecodable": 0.00016784174334269229,
+    "cost": -0.017300374375235232
+   },
+   "parts_sum": -0.24875936505113225,
+   "compounded_in_window": -0.22588481873937383,
+   "shares": {
+    "equity": 1.8994831160427619,
+    "premium": -2.0636761785894358,
+    "cross": 1.0953211524243314,
+    "undecodable": -0.0006747152747724395,
+    "cost": 0.06954662539711483
+   },
+   "n": 33
+  },
+  "longest_underwater": {
+   "peak_i": 1914,
+   "trough_i": 2742,
+   "recovery_i": 2833,
+   "peak_date": "2015-05-27",
+   "trough_date": "2018-10-18",
+   "recovery_date": "2019-03-05",
+   "peak_equity": 2.1301224094540774,
+   "trough_equity": 1.6723817465403137,
+   "depth": -0.2148893701517729,
+   "bars_to_trough": 828,
+   "underwater_bars": 919,
+   "recovered": true,
+   "rank": 2,
+   "parts": {
+    "equity": -0.5040202975443253,
+    "premium": 0.38159232507509244,
+    "cross": -0.10279433145674725,
+    "undecodable": 0.0,
+    "cost": -0.009468933672982073
+   },
+   "parts_sum": -0.2346912375989622,
+   "compounded_in_window": -0.2148893701517729,
+   "shares": {
+    "equity": 2.1475889031936917,
+    "premium": -1.6259334135309866,
+    "cross": 0.43799816519950807,
+    "undecodable": -0.0,
+    "cost": 0.04034634513778688
+   },
+   "n": 12
+  },
+  "unrecovered": [
+   "2024-12-12"
+  ],
+  "printed_by_depth": 12,
+  "events": [
+   {
+    "peak_i": 1239,
+    "trough_i": 1316,
+    "recovery_i": 1340,
+    "peak_date": "2012-08-10",
+    "trough_date": "2012-12-04",
+    "recovery_date": "2013-01-10",
+    "peak_equity": 1.0060976786879796,
+    "trough_equity": 0.9626001273116453,
+    "depth": -0.04323392479451704,
+    "bars_to_trough": 77,
+    "underwater_bars": 101,
+    "recovered": true,
+    "rank": 19,
+    "parts": {
+     "equity": -0.03223365886166887,
+     "premium": 0.022084965891646074,
+     "cross": -0.033740912719170374,
+     "undecodable": 0.0,
+     "cost": -0.00014495286610818496
+    },
+    "parts_sum": -0.04403455855530135,
+    "compounded_in_window": -0.04323392479451704,
+    "shares": {
+     "equity": 0.7320082207974863,
+     "premium": -0.5015371248450327,
+     "cross": 0.7662371061764235,
+     "undecodable": -0.0,
+     "cost": 0.0032917978711230656
+    },
+    "n": 1
+   },
+   {
+    "peak_i": 1361,
+    "trough_i": 1406,
+    "recovery_i": 1421,
+    "peak_date": "2013-02-08",
+    "trough_date": "2013-04-23",
+    "recovery_date": "2013-05-17",
+    "peak_equity": 1.087506634538157,
+    "trough_equity": 1.0421126022334604,
+    "depth": -0.04174138424817486,
+    "bars_to_trough": 45,
+    "underwater_bars": 60,
+    "recovered": true,
+    "rank": 21,
+    "parts": {
+     "equity": -0.043586357256610024,
+     "premium": 0.014250175605998444,
+     "cross": -0.011993189942485756,
+     "undecodable": 0.0,
+     "cost": -0.0003756316927378395
+    },
+    "parts_sum": -0.04170500328583517,
+    "compounded_in_window": -0.04174138424817486,
+    "shares": {
+     "equity": 1.0451109896306816,
+     "premium": -0.34168983295197153,
+     "cross": 0.2875719697295687,
+     "undecodable": -0.0,
+     "cost": 0.009006873591721315
+    },
+    "n": 2
+   },
+   {
+    "peak_i": 1432,
+    "trough_i": 1586,
+    "recovery_i": 1712,
+    "peak_date": "2013-06-03",
+    "trough_date": "2014-01-20",
+    "recovery_date": "2014-07-28",
+    "peak_equity": 1.1052534849520081,
+    "trough_equity": 0.9888129845899524,
+    "depth": -0.10535185090785926,
+    "bars_to_trough": 154,
+    "underwater_bars": 280,
+    "recovered": true,
+    "rank": 7,
+    "parts": {
+     "equity": -0.07432009250636001,
+     "premium": 0.010589871293762182,
+     "cross": -0.04425433559436379,
+     "undecodable": 0.0,
+     "cost": -0.0010583494325724764
+    },
+    "parts_sum": -0.1090429062395341,
+    "compounded_in_window": -0.10535185090785926,
+    "shares": {
+     "equity": 0.6815674221219066,
+     "premium": -0.09711655401498064,
+     "cross": 0.40584332461893924,
+     "undecodable": -0.0,
+     "cost": 0.009705807274134868
+    },
+    "n": 3
+   },
+   {
+    "peak_i": 1781,
+    "trough_i": 1787,
+    "recovery_i": 1792,
+    "peak_date": "2014-11-10",
+    "trough_date": "2014-11-18",
+    "recovery_date": "2014-11-25",
+    "peak_equity": 1.3333347387029764,
+    "trough_equity": 1.2737983167609606,
+    "depth": -0.04465226939180389,
+    "bars_to_trough": 6,
+    "underwater_bars": 11,
+    "recovered": true,
+    "rank": 17,
+    "parts": {
+     "equity": -0.027241812648319805,
+     "premium": -0.016058112513226423,
+     "cross": -0.0016027989386698698,
+     "undecodable": 0.0,
+     "cost": -0.00044267557022754786
+    },
+    "parts_sum": -0.04534539967044365,
+    "compounded_in_window": -0.04465226939180389,
+    "shares": {
+     "equity": 0.6007624333737244,
+     "premium": 0.35412881196178275,
+     "cross": 0.035346450804679574,
+     "undecodable": -0.0,
+     "cost": 0.00976230385981328
+    },
+    "n": 4
+   },
+   {
+    "peak_i": 1801,
+    "trough_i": 1802,
+    "recovery_i": 1807,
+    "peak_date": "2014-12-08",
+    "trough_date": "2014-12-09",
+    "recovery_date": "2014-12-16",
+    "peak_equity": 1.4149521462444299,
+    "trough_equity": 1.3523714037941748,
+    "depth": -0.04422816885811798,
+    "bars_to_trough": 1,
+    "underwater_bars": 6,
+    "recovered": true,
+    "rank": 18,
+    "parts": {
+     "equity": -0.035599511984049904,
+     "premium": -0.007680702524464518,
+     "cross": -0.00032242165336802573,
+     "undecodable": 0.0,
+     "cost": -0.0006255326962603556
+    },
+    "parts_sum": -0.044228168858142805,
+    "compounded_in_window": -0.04422816885811798,
+    "shares": {
+     "equity": 0.8049058530601072,
+     "premium": 0.17366087547281378,
+     "cross": 0.007289961617044541,
+     "undecodable": -0.0,
+     "cost": 0.014143309850034395
+    },
+    "n": 5
+   },
+   {
+    "peak_i": 1810,
+    "trough_i": 1812,
+    "recovery_i": 1814,
+    "peak_date": "2014-12-19",
+    "trough_date": "2014-12-23",
+    "recovery_date": "2014-12-25",
+    "peak_equity": 1.4718847063066118,
+    "trough_equity": 1.4390516049012878,
+    "depth": -0.022306843236187923,
+    "bars_to_trough": 2,
+    "underwater_bars": 4,
+    "recovered": true,
+    "rank": 29,
+    "parts": {
+     "equity": -0.05394636811569536,
+     "premium": 0.03407596622279023,
+     "cross": -0.002557089662015658,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.022427491554920784,
+    "compounded_in_window": -0.022306843236187923,
+    "shares": {
+     "equity": 2.405367893399521,
+     "premium": -1.519383750043757,
+     "cross": 0.11401585664423583,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 6
+   },
+   {
+    "peak_i": 1823,
+    "trough_i": 1829,
+    "recovery_i": 1831,
+    "peak_date": "2015-01-09",
+    "trough_date": "2015-01-19",
+    "recovery_date": "2015-01-21",
+    "peak_equity": 1.6143261060589342,
+    "trough_equity": 1.5592891756919833,
+    "depth": -0.03409282062675234,
+    "bars_to_trough": 6,
+    "underwater_bars": 8,
+    "recovered": true,
+    "rank": 23,
+    "parts": {
+     "equity": -0.04370155923087457,
+     "premium": 0.013274824159737294,
+     "cross": -0.0032780857897908694,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.033704820860928145,
+    "compounded_in_window": -0.03409282062675234,
+    "shares": {
+     "equity": 1.2965966919448906,
+     "premium": -0.39385535423883394,
+     "cross": 0.09725866229394341,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 7
+   },
+   {
+    "peak_i": 1832,
+    "trough_i": 1843,
+    "recovery_i": 1865,
+    "peak_date": "2015-01-22",
+    "trough_date": "2015-02-06",
+    "recovery_date": "2015-03-17",
+    "peak_equity": 1.6326007261452045,
+    "trough_equity": 1.505731002488542,
+    "depth": -0.07771019675840729,
+    "bars_to_trough": 11,
+    "underwater_bars": 33,
+    "recovered": true,
+    "rank": 9,
+    "parts": {
+     "equity": -0.04869204770199933,
+     "premium": -0.028952681071981148,
+     "cross": -0.0023811076437932985,
+     "undecodable": 0.0,
+     "cost": -0.0002621123466298128
+    },
+    "parts_sum": -0.0802879487644036,
+    "compounded_in_window": -0.07771019675840729,
+    "shares": {
+     "equity": 0.6064677009607126,
+     "premium": 0.36061054638398715,
+     "cross": 0.02965709898481034,
+     "undecodable": -0.0,
+     "cost": 0.00326465367048987
+    },
+    "n": 8
+   },
+   {
+    "peak_i": 1879,
+    "trough_i": 1885,
+    "recovery_i": 1889,
+    "peak_date": "2015-04-07",
+    "trough_date": "2015-04-15",
+    "recovery_date": "2015-04-21",
+    "peak_equity": 1.7268875614267039,
+    "trough_equity": 1.6776596856967723,
+    "depth": -0.02850670583860193,
+    "bars_to_trough": 6,
+    "underwater_bars": 10,
+    "recovered": true,
+    "rank": 26,
+    "parts": {
+     "equity": -0.011191740587882873,
+     "premium": -0.016018459548743837,
+     "cross": -0.0010613958866277824,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.02827159602325449,
+    "compounded_in_window": -0.02850670583860193,
+    "shares": {
+     "equity": 0.39586518492543643,
+     "premium": 0.5665919792985168,
+     "cross": 0.03754283577604684,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 9
+   },
+   {
+    "peak_i": 1897,
+    "trough_i": 1900,
+    "recovery_i": 1903,
+    "peak_date": "2015-05-04",
+    "trough_date": "2015-05-07",
+    "recovery_date": "2015-05-12",
+    "peak_equity": 1.8323008467435398,
+    "trough_equity": 1.7476370716671967,
+    "depth": -0.046206263140036175,
+    "bars_to_trough": 3,
+    "underwater_bars": 6,
+    "recovered": true,
+    "rank": 15,
+    "parts": {
+     "equity": -0.025627746853029185,
+     "premium": -0.019046619064670398,
+     "cross": -0.002169215309555595,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.04684358122725518,
+    "compounded_in_window": -0.046206263140036175,
+    "shares": {
+     "equity": 0.547091963970468,
+     "premium": 0.4066004042745654,
+     "cross": 0.04630763175496651,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 10
+   },
+   {
+    "peak_i": 1905,
+    "trough_i": 1906,
+    "recovery_i": 1909,
+    "peak_date": "2015-05-14",
+    "trough_date": "2015-05-15",
+    "recovery_date": "2015-05-20",
+    "peak_equity": 1.977143736078572,
+    "trough_equity": 1.8857815877044786,
+    "depth": -0.046209158548735196,
+    "bars_to_trough": 1,
+    "underwater_bars": 4,
+    "recovered": true,
+    "rank": 14,
+    "parts": {
+     "equity": 0.006814172824814551,
+     "premium": -0.04799745448690155,
+     "cross": -0.005025876886673131,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.04620915854876013,
+    "compounded_in_window": -0.046209158548735196,
+    "shares": {
+     "equity": -0.14746368552944333,
+     "premium": 1.0387000325109665,
+     "cross": 0.10876365301847687,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 11
+   },
+   {
+    "peak_i": 1914,
+    "trough_i": 2742,
+    "recovery_i": 2833,
+    "peak_date": "2015-05-27",
+    "trough_date": "2018-10-18",
+    "recovery_date": "2019-03-05",
+    "peak_equity": 2.1301224094540774,
+    "trough_equity": 1.6723817465403137,
+    "depth": -0.2148893701517729,
+    "bars_to_trough": 828,
+    "underwater_bars": 919,
+    "recovered": true,
+    "rank": 2,
+    "parts": {
+     "equity": -0.5040202975443253,
+     "premium": 0.38159232507509244,
+     "cross": -0.10279433145674725,
+     "undecodable": 0.0,
+     "cost": -0.009468933672982073
+    },
+    "parts_sum": -0.2346912375989622,
+    "compounded_in_window": -0.2148893701517729,
+    "shares": {
+     "equity": 2.1475889031936917,
+     "premium": -1.6259334135309866,
+     "cross": 0.43799816519950807,
+     "undecodable": -0.0,
+     "cost": 0.04034634513778688
+    },
+    "n": 12
+   },
+   {
+    "peak_i": 2835,
+    "trough_i": 2836,
+    "recovery_i": 2837,
+    "peak_date": "2019-03-07",
+    "trough_date": "2019-03-08",
+    "recovery_date": "2019-03-11",
+    "peak_equity": 2.2776063573767242,
+    "trough_equity": 2.222479993417056,
+    "depth": -0.024203639834919022,
+    "bars_to_trough": 1,
+    "underwater_bars": 2,
+    "recovered": true,
+    "rank": 28,
+    "parts": {
+     "equity": -0.031028511169681562,
+     "premium": 0.009351168105657726,
+     "cross": -0.0025262967708254355,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.024203639834849272,
+    "compounded_in_window": -0.024203639834919022,
+    "shares": {
+     "equity": 1.2819770654910174,
+     "premium": -0.3863537951095098,
+     "cross": 0.10437672961849244,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 13
+   },
+   {
+    "peak_i": 2838,
+    "trough_i": 2840,
+    "recovery_i": 2843,
+    "peak_date": "2019-03-12",
+    "trough_date": "2019-03-14",
+    "recovery_date": "2019-03-19",
+    "peak_equity": 2.3315766438638703,
+    "trough_equity": 2.2046093181755753,
+    "depth": -0.054455565946091244,
+    "bars_to_trough": 2,
+    "underwater_bars": 5,
+    "recovered": true,
+    "rank": 13,
+    "parts": {
+     "equity": -0.0581406290831849,
+     "premium": 0.00344023423111589,
+     "cross": -0.00021430424867172987,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.05491469910074074,
+    "compounded_in_window": -0.054455565946091244,
+    "shares": {
+     "equity": 1.0587443805624104,
+     "premium": -0.06264687392358824,
+     "cross": 0.00390249336117803,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 14
+   },
+   {
+    "peak_i": 2845,
+    "trough_i": 2848,
+    "recovery_i": 2852,
+    "peak_date": "2019-03-21",
+    "trough_date": "2019-03-26",
+    "recovery_date": "2019-04-01",
+    "peak_equity": 2.3702310222104086,
+    "trough_equity": 2.2689869590700944,
+    "depth": -0.042714850236791224,
+    "bars_to_trough": 3,
+    "underwater_bars": 7,
+    "recovered": true,
+    "rank": 20,
+    "parts": {
+     "equity": -0.04839292972774725,
+     "premium": 0.006636548771705793,
+     "cross": -0.001514759591739963,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.043271140547781424,
+    "compounded_in_window": -0.042714850236791224,
+    "shares": {
+     "equity": 1.118365014536887,
+     "premium": -0.15337124669449137,
+     "cross": 0.03500623215760434,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 15
+   },
+   {
+    "peak_i": 2855,
+    "trough_i": 2896,
+    "recovery_i": 2962,
+    "peak_date": "2019-04-04",
+    "trough_date": "2019-06-06",
+    "recovery_date": "2019-09-09",
+    "peak_equity": 2.429937418836405,
+    "trough_equity": 2.169754679506823,
+    "depth": -0.10707384367708228,
+    "bars_to_trough": 41,
+    "underwater_bars": 107,
+    "recovered": true,
+    "rank": 6,
+    "parts": {
+     "equity": -0.171439353764234,
+     "premium": 0.08195014330730425,
+     "cross": -0.019508333869496165,
+     "undecodable": 0.0,
+     "cost": -0.0020646333691360552
+    },
+    "parts_sum": -0.11106217769556197,
+    "compounded_in_window": -0.10707384367708228,
+    "shares": {
+     "equity": 1.5436340014345378,
+     "premium": -0.7378762510126701,
+     "cross": 0.17565236225577555,
+     "undecodable": -0.0,
+     "cost": 0.018589887322356707
+    },
+    "n": 16
+   },
+   {
+    "peak_i": 2963,
+    "trough_i": 3016,
+    "recovery_i": 3025,
+    "peak_date": "2019-09-10",
+    "trough_date": "2019-12-02",
+    "recovery_date": "2019-12-13",
+    "peak_equity": 2.46521908175499,
+    "trough_equity": 2.3922037405442023,
+    "depth": -0.029618195701620276,
+    "bars_to_trough": 53,
+    "underwater_bars": 62,
+    "recovered": true,
+    "rank": 25,
+    "parts": {
+     "equity": -0.0620908028307024,
+     "premium": 0.05232385412183009,
+     "cross": -0.0179512617358726,
+     "undecodable": 0.0,
+     "cost": -0.0015331256782359867
+    },
+    "parts_sum": -0.0292513361229809,
+    "compounded_in_window": -0.029618195701620276,
+    "shares": {
+     "equity": 2.1226655278123054,
+     "premium": -1.7887680036852263,
+     "cross": 0.6136903169277605,
+     "undecodable": -0.0,
+     "cost": 0.052412158945160395
+    },
+    "n": 17
+   },
+   {
+    "peak_i": 3046,
+    "trough_i": 3054,
+    "recovery_i": 3064,
+    "peak_date": "2020-01-14",
+    "trough_date": "2020-02-03",
+    "recovery_date": "2020-02-17",
+    "peak_equity": 2.6523762840715035,
+    "trough_equity": 2.468064846500863,
+    "depth": -0.06948917417091172,
+    "bars_to_trough": 8,
+    "underwater_bars": 18,
+    "recovered": true,
+    "rank": 10,
+    "parts": {
+     "equity": -0.13927649139488457,
+     "premium": 0.07436360297448996,
+     "cross": -0.006129192235468596,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.0710420806558632,
+    "compounded_in_window": -0.06948917417091172,
+    "shares": {
+     "equity": 1.9604787769316252,
+     "premium": -1.046754293905279,
+     "cross": 0.08627551697365363,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 18
+   },
+   {
+    "peak_i": 3069,
+    "trough_i": 3073,
+    "recovery_i": 3084,
+    "peak_date": "2020-02-24",
+    "trough_date": "2020-02-28",
+    "recovery_date": "2020-03-16",
+    "peak_equity": 2.797390169204691,
+    "trough_equity": 2.6719049699241904,
+    "depth": -0.044857953910725556,
+    "bars_to_trough": 4,
+    "underwater_bars": 15,
+    "recovered": true,
+    "rank": 16,
+    "parts": {
+     "equity": -0.07769829386276447,
+     "premium": 0.03608027122667189,
+     "cross": -0.0038990098182804978,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.04551703245437309,
+    "compounded_in_window": -0.044857953910725556,
+    "shares": {
+     "equity": 1.70701580645993,
+     "premium": -0.7926762638324293,
+     "cross": 0.0856604573724994,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 19
+   },
+   {
+    "peak_i": 3086,
+    "trough_i": 3130,
+    "recovery_i": 3178,
+    "peak_date": "2020-03-18",
+    "trough_date": "2020-05-25",
+    "recovery_date": "2020-08-03",
+    "peak_equity": 2.9219029294989936,
+    "trough_equity": 2.5708998227506985,
+    "depth": -0.12012825724107135,
+    "bars_to_trough": 44,
+    "underwater_bars": 92,
+    "recovered": true,
+    "rank": 5,
+    "parts": {
+     "equity": -0.04909660076766122,
+     "premium": -0.057303712185444985,
+     "cross": -0.01563308982292744,
+     "undecodable": 0.0,
+     "cost": -0.0014828529696992838
+    },
+    "parts_sum": -0.12351625574573294,
+    "compounded_in_window": -0.12012825724107135,
+    "shares": {
+     "equity": 0.3974910061128318,
+     "premium": 0.4639366036435624,
+     "cross": 0.12656706381311683,
+     "undecodable": -0.0,
+     "cost": 0.012005326430488978
+    },
+    "n": 20
+   },
+   {
+    "peak_i": 3204,
+    "trough_i": 3218,
+    "recovery_i": 3230,
+    "peak_date": "2020-09-08",
+    "trough_date": "2020-09-28",
+    "recovery_date": "2020-10-22",
+    "peak_equity": 3.042536897127382,
+    "trough_equity": 2.869544714329954,
+    "depth": -0.05685787507154261,
+    "bars_to_trough": 14,
+    "underwater_bars": 26,
+    "recovered": true,
+    "rank": 12,
+    "parts": {
+     "equity": -0.08097271129549774,
+     "premium": 0.033992045393697545,
+     "cross": -0.011040599410959133,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.05802126531275933,
+    "compounded_in_window": -0.05685787507154261,
+    "shares": {
+     "equity": 1.3955695529737304,
+     "premium": -0.5858549483618798,
+     "cross": 0.1902853953881495,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 21
+   },
+   {
+    "peak_i": 3230,
+    "trough_i": 3231,
+    "recovery_i": 3232,
+    "peak_date": "2020-10-22",
+    "trough_date": "2020-10-23",
+    "recovery_date": "2020-10-26",
+    "peak_equity": 3.12601609432172,
+    "trough_equity": 3.0588406484128368,
+    "depth": -0.02148915548800434,
+    "bars_to_trough": 1,
+    "underwater_bars": 2,
+    "recovered": true,
+    "rank": 31,
+    "parts": {
+     "equity": -0.017175249524366804,
+     "premium": -0.004195984511204869,
+     "cross": -0.00011792145229300173,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.021489155487864675,
+    "compounded_in_window": -0.02148915548800434,
+    "shares": {
+     "equity": 0.7992519545063549,
+     "premium": 0.19526055891653907,
+     "cross": 0.005487486577106028,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 22
+   },
+   {
+    "peak_i": 3232,
+    "trough_i": 3306,
+    "recovery_i": 3377,
+    "peak_date": "2020-10-26",
+    "trough_date": "2021-02-08",
+    "recovery_date": "2021-05-31",
+    "peak_equity": 3.2428302548029633,
+    "trough_equity": 2.562033567309601,
+    "depth": -0.20993904521676165,
+    "bars_to_trough": 74,
+    "underwater_bars": 145,
+    "recovered": true,
+    "rank": 3,
+    "parts": {
+     "equity": -0.19607313392679582,
+     "premium": 0.005751693795885466,
+     "cross": -0.03660914160312119,
+     "undecodable": 0.0,
+     "cost": -0.00486733095911974
+    },
+    "parts_sum": -0.23179791269315128,
+    "compounded_in_window": -0.20993904521676165,
+    "shares": {
+     "equity": 0.8458796356218828,
+     "premium": -0.024813397709492858,
+     "cross": 0.15793559647615776,
+     "undecodable": -0.0,
+     "cost": 0.02099816561145225
+    },
+    "n": 23
+   },
+   {
+    "peak_i": 3381,
+    "trough_i": 3390,
+    "recovery_i": 3394,
+    "peak_date": "2021-06-04",
+    "trough_date": "2021-06-18",
+    "recovery_date": "2021-06-24",
+    "peak_equity": 3.2711660088790375,
+    "trough_equity": 3.1987447721959095,
+    "depth": -0.022139272811759647,
+    "bars_to_trough": 9,
+    "underwater_bars": 13,
+    "recovered": true,
+    "rank": 30,
+    "parts": {
+     "equity": -0.01882949158275074,
+     "premium": -0.0007293754392185194,
+     "cross": -0.0018664795349827385,
+     "undecodable": 0.0,
+     "cost": -0.0008837188863560746
+    },
+    "parts_sum": -0.022309065443308074,
+    "compounded_in_window": -0.022139272811759647,
+    "shares": {
+     "equity": 0.8440287035151854,
+     "premium": 0.03269412791279906,
+     "cross": 0.08366462233596683,
+     "undecodable": -0.0,
+     "cost": 0.039612546236048575
+    },
+    "n": 24
+   },
+   {
+    "peak_i": 3415,
+    "trough_i": 3418,
+    "recovery_i": 3421,
+    "peak_date": "2021-07-23",
+    "trough_date": "2021-07-28",
+    "recovery_date": "2021-08-02",
+    "peak_equity": 3.490895000761528,
+    "trough_equity": 3.3535942050585503,
+    "depth": -0.0393311158522458,
+    "bars_to_trough": 3,
+    "underwater_bars": 6,
+    "recovered": true,
+    "rank": 22,
+    "parts": {
+     "equity": -0.04433253080627659,
+     "premium": 0.00726987871577986,
+     "cross": -0.0027889355216024784,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.039851587612099205,
+    "compounded_in_window": -0.0393311158522458,
+    "shares": {
+     "equity": 1.1124407699335155,
+     "premium": -0.18242381675084576,
+     "cross": 0.0699830468173303,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 25
+   },
+   {
+    "peak_i": 3431,
+    "trough_i": 3435,
+    "recovery_i": 3438,
+    "peak_date": "2021-08-16",
+    "trough_date": "2021-08-20",
+    "recovery_date": "2021-08-25",
+    "peak_equity": 3.6276774126370106,
+    "trough_equity": 3.5545590814912282,
+    "depth": -0.020155687187365268,
+    "bars_to_trough": 4,
+    "underwater_bars": 7,
+    "recovered": true,
+    "rank": 33,
+    "parts": {
+     "equity": -0.029326102846489177,
+     "premium": 0.009815732075168629,
+     "cross": -0.0006883924029260306,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.020198763174246577,
+    "compounded_in_window": -0.020155687187365268,
+    "shares": {
+     "equity": 1.451876166550631,
+     "premium": -0.48595708511913677,
+     "cross": 0.034080918568505765,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 26
+   },
+   {
+    "peak_i": 3449,
+    "trough_i": 3477,
+    "recovery_i": 3524,
+    "peak_date": "2021-09-09",
+    "trough_date": "2021-10-28",
+    "recovery_date": "2022-01-04",
+    "peak_equity": 3.8803888171303003,
+    "trough_equity": 3.5627896694518104,
+    "depth": -0.08184724847067437,
+    "bars_to_trough": 28,
+    "underwater_bars": 75,
+    "recovered": true,
+    "rank": 8,
+    "parts": {
+     "equity": -0.1234499518313624,
+     "premium": 0.04706170260111828,
+     "cross": -0.00693705696740405,
+     "undecodable": 0.0,
+     "cost": -0.0005635023375932266
+    },
+    "parts_sum": -0.0838888085352414,
+    "compounded_in_window": -0.08184724847067437,
+    "shares": {
+     "equity": 1.4715902393523863,
+     "premium": -0.5610009657169921,
+     "cross": 0.08269347352203502,
+     "undecodable": -0.0,
+     "cost": 0.006717252842570785
+    },
+    "n": 27
+   },
+   {
+    "peak_i": 3530,
+    "trough_i": 3532,
+    "recovery_i": 3535,
+    "peak_date": "2022-01-12",
+    "trough_date": "2022-01-14",
+    "recovery_date": "2022-01-19",
+    "peak_equity": 4.080602718921788,
+    "trough_equity": 3.9680488178877678,
+    "depth": -0.02758266579397861,
+    "bars_to_trough": 2,
+    "underwater_bars": 5,
+    "recovered": true,
+    "rank": 27,
+    "parts": {
+     "equity": -0.02064659117282644,
+     "premium": -0.006849541203751894,
+     "cross": -0.0002794013066546913,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.027775533683233024,
+    "compounded_in_window": -0.02758266579397861,
+    "shares": {
+     "equity": 0.7433373345150145,
+     "premium": 0.24660340578394313,
+     "cross": 0.010059259701042385,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 28
+   },
+   {
+    "peak_i": 3536,
+    "trough_i": 4164,
+    "recovery_i": 4188,
+    "peak_date": "2022-01-20",
+    "trough_date": "2024-08-23",
+    "recovery_date": "2024-09-30",
+    "peak_equity": 4.130043073011302,
+    "trough_equity": 3.537437311654755,
+    "depth": -0.14348658134561898,
+    "bars_to_trough": 628,
+    "underwater_bars": 652,
+    "recovered": true,
+    "rank": 4,
+    "parts": {
+     "equity": -0.28068290295960935,
+     "premium": 0.37538596520231776,
+     "cross": -0.2168042212408299,
+     "undecodable": 0.0,
+     "cost": -0.020401073899926445
+    },
+    "parts_sum": -0.14250223289804792,
+    "compounded_in_window": -0.14348658134561898,
+    "shares": {
+     "equity": 1.9696737184491817,
+     "premium": -2.634246197888595,
+     "cross": 1.5214092918525757,
+     "undecodable": -0.0,
+     "cost": 0.14316318758683752
+    },
+    "n": 29
+   },
+   {
+    "peak_i": 4189,
+    "trough_i": 4192,
+    "recovery_i": 4198,
+    "peak_date": "2024-10-08",
+    "trough_date": "2024-10-11",
+    "recovery_date": "2024-10-21",
+    "peak_equity": 4.416850201840753,
+    "trough_equity": 4.1293823038395185,
+    "depth": -0.06508436665600081,
+    "bars_to_trough": 3,
+    "underwater_bars": 9,
+    "recovered": true,
+    "rank": 11,
+    "parts": {
+     "equity": -0.08929013900323876,
+     "premium": 0.030075514383461163,
+     "cross": -0.006148185727676981,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.06536281034745457,
+    "compounded_in_window": -0.06508436665600081,
+    "shares": {
+     "equity": 1.366069459507504,
+     "premium": -0.4601319041146828,
+     "cross": 0.09406244460717883,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 30
+   },
+   {
+    "peak_i": 4203,
+    "trough_i": 4207,
+    "recovery_i": 4211,
+    "peak_date": "2024-10-28",
+    "trough_date": "2024-11-01",
+    "recovery_date": "2024-11-07",
+    "peak_equity": 4.708555483105717,
+    "trough_equity": 4.609655514761724,
+    "depth": -0.021004311980361234,
+    "bars_to_trough": 4,
+    "underwater_bars": 8,
+    "recovered": true,
+    "rank": 32,
+    "parts": {
+     "equity": -0.04567064485930425,
+     "premium": 0.026422516147966077,
+     "cross": -0.001822593297799547,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.02107072200913772,
+    "compounded_in_window": -0.021004311980361234,
+    "shares": {
+     "equity": 2.1674931138808775,
+     "premium": -1.2539919674564284,
+     "cross": 0.08649885357555118,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 31
+   },
+   {
+    "peak_i": 4215,
+    "trough_i": 4218,
+    "recovery_i": 4228,
+    "peak_date": "2024-11-13",
+    "trough_date": "2024-11-18",
+    "recovery_date": "2024-12-02",
+    "peak_equity": 4.88890616154382,
+    "trough_equity": 4.723145239735593,
+    "depth": -0.03390552330746366,
+    "bars_to_trough": 3,
+    "underwater_bars": 13,
+    "recovered": true,
+    "rank": 24,
+    "parts": {
+     "equity": -0.04829382871103966,
+     "premium": 0.015383581322643194,
+     "cross": -0.0013781310269647311,
+     "undecodable": 0.0,
+     "cost": 0.0
+    },
+    "parts_sum": -0.0342883784153612,
+    "compounded_in_window": -0.03390552330746366,
+    "shares": {
+     "equity": 1.4084605613604644,
+     "premium": -0.4486529265481784,
+     "cross": 0.0401923651877141,
+     "undecodable": -0.0,
+     "cost": -0.0
+    },
+    "n": 32
+   },
+   {
+    "peak_i": 4236,
+    "trough_i": 4709,
+    "recovery_i": null,
+    "peak_date": "2024-12-12",
+    "trough_date": "2026-11-26",
+    "recovery_date": null,
+    "peak_equity": 5.109580227381226,
+    "trough_equity": 3.955403623884929,
+    "depth": -0.22588481873937383,
+    "bars_to_trough": 473,
+    "underwater_bars": 474,
+    "recovered": false,
+    "rank": 1,
+    "parts": {
+     "equity": -0.4725142138721436,
+     "premium": 0.513358775857055,
+     "cross": -0.27247139440415113,
+     "undecodable": 0.00016784174334269229,
+     "cost": -0.017300374375235232
+    },
+    "parts_sum": -0.24875936505113225,
+    "compounded_in_window": -0.22588481873937383,
+    "shares": {
+     "equity": 1.8994831160427619,
+     "premium": -2.0636761785894358,
+     "cross": 1.0953211524243314,
+     "undecodable": -0.0006747152747724395,
+     "cost": 0.06954662539711483
+    },
+    "n": 33
+   }
+  ]
+ },
+ "leg_drag": {
+  "depth_weighted_parts": {
+   "equity": -0.17645249015959522,
+   "premium": 0.12214112579164382,
+   "cross": -0.06195655778014379,
+   "undecodable": 1.7152224627849556e-05,
+   "cost": -0.004797066274706347
+  },
+  "weight_sum": 2.21037810514133,
+  "events_with_premium_drag": 10,
+  "events_with_equity_drag": 32,
+  "events_counted": 33,
+  "main_share_threshold": 0.6
+ },
+ "gate_arms": {
+  "0.60": {
+   "gate_quantile": 0.6,
+   "metrics": {
+    "cagr": 0.039690890395849054,
+    "sharpe": 0.63197690383404,
+    "maxdd": -0.13188317638632585,
+    "vol": 0.06519414957919974,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "blocked_bars": 1903,
+   "blocked_share": 0.4039482063256209,
+   "gated_rebalances": 95,
+   "warmup_obs_always_allowed": 250,
+   "liquidated_bars_sample": [
+    "2012-10-16",
+    "2014-11-10",
+    "2018-07-17",
+    "2020-02-12",
+    "2021-01-04",
+    "2021-05-07",
+    "2023-04-26",
+    "2023-06-28",
+    "2023-08-23",
+    "2024-01-19",
+    "2024-09-19",
+    "2025-12-16"
+   ]
+  },
+  "0.70": {
+   "gate_quantile": 0.7,
+   "metrics": {
+    "cagr": 0.05143112792891391,
+    "sharpe": 0.7478086107655442,
+    "maxdd": -0.1826226458472301,
+    "vol": 0.07067062654227822,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "blocked_bars": 1576,
+   "blocked_share": 0.33453619189131817,
+   "gated_rebalances": 82,
+   "warmup_obs_always_allowed": 250,
+   "liquidated_bars_sample": [
+    "2015-01-07",
+    "2018-08-14",
+    "2020-02-12",
+    "2021-02-01",
+    "2021-06-04",
+    "2023-06-28",
+    "2023-08-23",
+    "2024-01-19",
+    "2024-09-19",
+    "2025-12-16"
+   ]
+  },
+  "0.80": {
+   "gate_quantile": 0.8,
+   "metrics": {
+    "cagr": 0.06492201954281196,
+    "sharpe": 0.8418913994062978,
+    "maxdd": -0.20993904521676165,
+    "vol": 0.07868067243395978,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "blocked_bars": 1209,
+   "blocked_share": 0.25663341116535765,
+   "gated_rebalances": 64,
+   "warmup_obs_always_allowed": 250,
+   "liquidated_bars_sample": [
+    "2015-01-07",
+    "2018-09-11",
+    "2020-02-12",
+    "2021-06-04",
+    "2022-08-26",
+    "2023-06-28",
+    "2023-08-23",
+    "2024-02-26",
+    "2025-12-16",
+    "2026-11-16"
+   ]
+  }
+ },
+ "verdict": "THE_DRAWDOWNS_ARE_THE_STOCKS_UNDER_THE_BONDS",
+ "verdict_frozen_at": "before the first run (MAIN_SHARE=0.60, GATE_GRID on the wire)",
+ "controls": {
+  "published_cell": {
+   "want_cagr": 0.07420217603337487,
+   "got_cagr": 0.07420217603337487,
+   "want_sharpe": 0.7639846764940392,
+   "got_sharpe": 0.7639846764940398,
+   "ok": true
+  },
+  "replay_engine_match": 0.0
+ }
+}
