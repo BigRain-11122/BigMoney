@@ -1,0 +1,1978 @@
+{
+ "face": "cb_print_usable_book",
+ "generated_at": "2026-11-29T18:00:06+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "rows": 791526,
+  "codes": 1051,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "panel": {
+   "bytes_bytes": 25443561,
+   "mtime": 1795816534,
+   "path": "data/cb_panel.csv.gz"
+  }
+ },
+ "rules": {
+  "book": "双低 = close + conv_premium ; n_hold=20 ; rebal=20 日 ; 10.0bp/边",
+  "execution": "t 收盘出信号，t+1 收盘成交（与 cb_dual_low 同一条线）",
+  "veto": "买入侧禁止 print-trust 不可用印刷（frozen-run>=2 / par-pinned>=80% / blank / no-row）",
+  "veto_does_not_touch": "history-<60（新股史短）不否决；卖出侧仍按冻结价成交（故意保留，让差异只归买入规则）",
+  "refill_depth": 1000000
+ },
+ "transcription_cross_check": {
+  "cell": {
+   "n_hold": 20,
+   "rebal": 20,
+   "cost_bp": 10.0
+  },
+  "published": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940392,
+   "maxdd": -0.22588481873937416,
+   "vol": 0.10069972208308624,
+   "rebalances": 141
+  },
+  "replay": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940389,
+   "maxdd": -0.22588481873937416,
+   "vol": 0.10069972208308625
+  },
+  "abs_diff": {
+   "cagr": 0.0,
+   "sharpe": 3.3306690738754696e-16,
+   "maxdd": 0.0,
+   "vol": 1.3877787807814457e-17
+  },
+  "tolerance": 1e-09,
+  "ok": true
+ },
+ "books": {
+  "as_published": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940389,
+   "maxdd": -0.22588481873937416,
+   "vol": 0.10069972208308625,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "rebalances": 141,
+   "avg_turnover_per_rebal": 0.631783214072518,
+   "annual_turnover": 4.5969191114069226,
+   "avg_holds": 20.0,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "final_equity": 4.003140512940766
+  },
+  "print_usable_only": {
+   "cagr": 0.07008417628537789,
+   "sharpe": 0.7161165865703936,
+   "maxdd": -0.23261202105788226,
+   "vol": 0.10226580594425125,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "rebalances": 141,
+   "avg_turnover_per_rebal": 0.6417187295189092,
+   "annual_turnover": 4.669210935279204,
+   "avg_holds": 19.893617021276597,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "final_equity": 3.7160009928471927
+  },
+  "print_usable_cash_fill": {
+   "cagr": 0.0689283473408413,
+   "sharpe": 0.7123495781317318,
+   "maxdd": -0.23261202105788215,
+   "vol": 0.1011196969399573,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "rebalances": 141,
+   "avg_turnover_per_rebal": 0.6372300775138919,
+   "annual_turnover": 4.6365510454202905,
+   "avg_holds": 19.893617021276597,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "final_equity": 3.6389875142628862
+  }
+ },
+ "delta": {
+  "cagr_pp": -0.4117999747996981,
+  "sharpe": -0.04786808992364533,
+  "vol_pp": 0.15660838611649963,
+  "maxdd_pp": -0.6727202318508096,
+  "final_equity_ratio": -0.07172856390260351,
+  "parked": {
+   "mean_share": 0.027136186994747076,
+   "max_share": 0.2947839197297399,
+   "bars_with_parked": 1496,
+   "bars": 4711
+  }
+ },
+ "delta_cash_fill": {
+  "cagr_pp": -0.5273828692533566,
+  "sharpe": -0.051635098362307064,
+  "vol_pp": 0.041997485687104985,
+  "maxdd_pp": -0.6727202318507985,
+  "final_equity_ratio": -0.09096682904352194,
+  "parked": {
+   "mean_share": null,
+   "max_share": null,
+   "bars_with_parked": 0,
+   "bars": 0
+  }
+ },
+ "cross_face": {
+  "our_bad_slots": 101,
+  "their_bad_slots": 101,
+  "our_bars": 141,
+  "their_bars": 236,
+  "their_last_bar": "2026-11-27",
+  "compared": true,
+  "ok": true,
+  "why": "same cut-off, same frozen rule -> counts must match"
+ },
+ "yearly": {
+  "2007": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "print_usable_cash_fill": 0.0,
+   "diff_pp": 0.0,
+   "diff_cash_pp": 0.0
+  },
+  "2008": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "print_usable_cash_fill": 0.0,
+   "diff_pp": 0.0,
+   "diff_cash_pp": 0.0
+  },
+  "2009": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "print_usable_cash_fill": 0.0,
+   "diff_pp": 0.0,
+   "diff_cash_pp": 0.0
+  },
+  "2010": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "print_usable_cash_fill": 0.0,
+   "diff_pp": 0.0,
+   "diff_cash_pp": 0.0
+  },
+  "2011": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "print_usable_cash_fill": 0.0,
+   "diff_pp": 0.0,
+   "diff_cash_pp": 0.0
+  },
+  "2012": {
+   "as_published": -0.005624044458833688,
+   "print_usable_only": -0.008395043766359911,
+   "print_usable_cash_fill": -0.004937161070206031,
+   "diff_pp": -0.2770999307526223,
+   "diff_cash_pp": 0.06868833886276571
+  },
+  "2013": {
+   "as_published": 0.042253318925090655,
+   "print_usable_only": 0.030553566323658243,
+   "print_usable_cash_fill": 0.029246231310845472,
+   "diff_pp": -1.1699752601432412,
+   "diff_cash_pp": -1.3007087614245183
+  },
+  "2014": {
+   "as_published": 0.4582288191515236,
+   "print_usable_only": 0.48893860077245543,
+   "print_usable_cash_fill": 0.4786163153652603,
+   "diff_pp": 3.0709781620931853,
+   "diff_cash_pp": 2.03874962137367
+  },
+  "2015": {
+   "as_published": 0.2463449385478731,
+   "print_usable_only": 0.163597471446157,
+   "print_usable_cash_fill": 0.14410330062504073,
+   "diff_pp": -8.274746710171609,
+   "diff_cash_pp": -10.224163792283235
+  },
+  "2016": {
+   "as_published": -0.006174688755729907,
+   "print_usable_only": -0.014002103771727281,
+   "print_usable_cash_fill": -0.012741743845108955,
+   "diff_pp": -0.7827415015997374,
+   "diff_cash_pp": -0.6567055089379048
+  },
+  "2017": {
+   "as_published": -0.04506331911277173,
+   "print_usable_only": -0.03553449039037537,
+   "print_usable_cash_fill": -0.036093405946582835,
+   "diff_pp": 0.9528828722396354,
+   "diff_cash_pp": 0.8969913166188892
+  },
+  "2018": {
+   "as_published": -0.009610532221684065,
+   "print_usable_only": -0.011164030955161386,
+   "print_usable_cash_fill": -0.011164030928564661,
+   "diff_pp": -0.1553498733477321,
+   "diff_cash_pp": -0.1553498706880596
+  },
+  "2019": {
+   "as_published": 0.4490107284567766,
+   "print_usable_only": 0.428869752037389,
+   "print_usable_cash_fill": 0.42886975203738853,
+   "diff_pp": -2.0140976419387613,
+   "diff_cash_pp": -2.0140976419388057
+  },
+  "2020": {
+   "as_published": 0.12101798876256664,
+   "print_usable_only": 0.10917340905285933,
+   "print_usable_cash_fill": 0.10917340905286,
+   "diff_pp": -1.1844579709707315,
+   "diff_cash_pp": -1.1844579709706649
+  },
+  "2021": {
+   "as_published": 0.3482987216706266,
+   "print_usable_only": 0.3523717975109477,
+   "print_usable_cash_fill": 0.35237179751094794,
+   "diff_pp": 0.40730758403211276,
+   "diff_cash_pp": 0.40730758403213496
+  },
+  "2022": {
+   "as_published": -0.030052243569579806,
+   "print_usable_only": -0.03427203325447781,
+   "print_usable_cash_fill": -0.034272033254477585,
+   "diff_pp": -0.4219789684898001,
+   "diff_cash_pp": -0.4219789684897779
+  },
+  "2023": {
+   "as_published": -0.014470363774501727,
+   "print_usable_only": -0.01640704460924003,
+   "print_usable_cash_fill": -0.01640704460924025,
+   "diff_pp": -0.19366808347383024,
+   "diff_cash_pp": -0.19366808347385245
+  },
+  "2024": {
+   "as_published": 0.2888060053601811,
+   "print_usable_only": 0.273057035670909,
+   "print_usable_cash_fill": 0.2730570356709079,
+   "diff_pp": -1.5748969689272085,
+   "diff_cash_pp": -1.5748969689273196
+  },
+  "2025": {
+   "as_published": 0.0386796579445543,
+   "print_usable_only": 0.07037193200124614,
+   "print_usable_cash_fill": 0.07037193200124636,
+   "diff_pp": 3.169227405669184,
+   "diff_cash_pp": 3.169227405669206
+  },
+  "2026": {
+   "as_published": -0.19320193967264399,
+   "print_usable_only": -0.19543882817850888,
+   "print_usable_cash_fill": -0.19543882817850866,
+   "diff_pp": -0.2236888505864898,
+   "diff_cash_pp": -0.2236888505864676
+  }
+ },
+ "rebalances": [
+  {
+   "bar": "2012-07-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 19,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 1,
+   "pool_size": 20,
+   "cap_hit": false
+  },
+  {
+   "bar": "2012-08-13",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 18,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 2,
+   "pool_size": 20,
+   "cap_hit": false
+  },
+  {
+   "bar": "2012-09-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 18,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 2,
+   "pool_size": 20,
+   "cap_hit": false
+  },
+  {
+   "bar": "2012-10-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 3,
+   "usable_picks": 17,
+   "usable_dropped": 3,
+   "usable_replaced": 3,
+   "usable_refill_short": 3,
+   "pool_size": 20,
+   "cap_hit": false
+  },
+  {
+   "bar": "2012-11-12",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 21,
+   "cap_hit": false
+  },
+  {
+   "bar": "2012-12-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 19,
+   "usable_dropped": 2,
+   "usable_replaced": 1,
+   "usable_refill_short": 1,
+   "pool_size": 21,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-01-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 22,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-02-07",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 23,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-03-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 22,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-04-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 23,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-05-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 21,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-06-18",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 22,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-07-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 19,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 1,
+   "pool_size": 21,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-09-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 3,
+   "usable_picks": 19,
+   "usable_dropped": 3,
+   "usable_replaced": 3,
+   "usable_refill_short": 1,
+   "pool_size": 22,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-10-17",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 23,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-11-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 23,
+   "cap_hit": false
+  },
+  {
+   "bar": "2013-12-12",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 25,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-01-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 26,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-02-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 24,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-03-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 26,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-04-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 26,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-05-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 27,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-06-12",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 26,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-07-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 28,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-08-07",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 29,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-09-04",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 28,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-10-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 27,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-11-07",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 29,
+   "cap_hit": false
+  },
+  {
+   "bar": "2014-12-05",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 3,
+   "usable_picks": 18,
+   "usable_dropped": 3,
+   "usable_replaced": 3,
+   "usable_refill_short": 2,
+   "pool_size": 21,
+   "cap_hit": false
+  },
+  {
+   "bar": "2015-01-06",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 22,
+   "cap_hit": false
+  },
+  {
+   "bar": "2015-02-03",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 4,
+   "usable_picks": 18,
+   "usable_dropped": 4,
+   "usable_replaced": 4,
+   "usable_refill_short": 2,
+   "pool_size": 22,
+   "cap_hit": false
+  },
+  {
+   "bar": "2017-11-17",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 21,
+   "cap_hit": false
+  },
+  {
+   "bar": "2017-12-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 31,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-01-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 42,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-02-12",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 54,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-03-19",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 57,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-04-18",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 61,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-05-18",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 67,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-06-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 67,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-07-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 70,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-08-13",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 76,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-09-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 89,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-10-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 92,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-11-13",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 94,
+   "cap_hit": false
+  },
+  {
+   "bar": "2018-12-11",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 103,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-01-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 112,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-02-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 116,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-03-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 113,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-04-12",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 127,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-05-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 148,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-06-13",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 155,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-07-11",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 162,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-08-08",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 168,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-09-05",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 160,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-10-11",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 171,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-11-08",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 175,
+   "cap_hit": false
+  },
+  {
+   "bar": "2019-12-06",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 178,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-01-06",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 179,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-02-11",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 201,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-03-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 194,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-04-08",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 212,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-05-11",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 228,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-06-08",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 228,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-07-08",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 231,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-08-05",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 225,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-09-02",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 228,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-09-30",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 264,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-11-05",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 256,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-12-03",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 279,
+   "cap_hit": false
+  },
+  {
+   "bar": "2020-12-31",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 290,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-01-29",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 304,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-03-05",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 318,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-04-02",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 320,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-05-06",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 328,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-06-03",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 334,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-07-02",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 326,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-07-30",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 323,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-08-27",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 328,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-09-28",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 323,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-11-02",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 321,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-11-30",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 323,
+   "cap_hit": false
+  },
+  {
+   "bar": "2021-12-28",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 332,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-01-26",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 344,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-03-02",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 346,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-03-30",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 356,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-04-29",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 384,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-06-01",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 380,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-06-30",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 372,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-07-28",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 375,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-08-25",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 391,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-09-23",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 3,
+   "usable_picks": 20,
+   "usable_dropped": 3,
+   "usable_replaced": 3,
+   "usable_refill_short": 0,
+   "pool_size": 410,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-10-28",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 417,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-11-25",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 433,
+   "cap_hit": false
+  },
+  {
+   "bar": "2022-12-23",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 445,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-01-30",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 444,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-02-27",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 443,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-03-27",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 448,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-04-25",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 467,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-05-26",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 472,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-06-27",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 470,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-07-25",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 474,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-08-22",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 499,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-09-19",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 520,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-10-25",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 524,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-11-22",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 521,
+   "cap_hit": false
+  },
+  {
+   "bar": "2023-12-20",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 524,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-01-18",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 528,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-02-23",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 525,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-03-22",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 518,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-04-23",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 522,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-05-24",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 519,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-06-24",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 494,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-07-22",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 497,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-08-19",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 497,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-09-18",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 506,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-10-23",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 496,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-11-20",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 497,
+   "cap_hit": false
+  },
+  {
+   "bar": "2024-12-18",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 493,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-01-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 493,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-02-21",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 468,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-03-21",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 450,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-04-21",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 457,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-05-22",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 444,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-06-20",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 440,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-07-18",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 431,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-08-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 402,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-09-12",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 385,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-10-20",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 380,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-11-17",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 363,
+   "cap_hit": false
+  },
+  {
+   "bar": "2025-12-15",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 355,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-01-14",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 3,
+   "usable_picks": 20,
+   "usable_dropped": 3,
+   "usable_replaced": 3,
+   "usable_refill_short": 0,
+   "pool_size": 323,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-02-11",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 309,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-03-19",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 0,
+   "usable_picks": 20,
+   "usable_dropped": 0,
+   "usable_replaced": 0,
+   "usable_refill_short": 0,
+   "pool_size": 315,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-04-17",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 291,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-05-20",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 270,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-06-17",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 263,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-07-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 273,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-08-13",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 275,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-09-10",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 280,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-10-16",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 2,
+   "usable_picks": 20,
+   "usable_dropped": 2,
+   "usable_replaced": 2,
+   "usable_refill_short": 0,
+   "pool_size": 289,
+   "cap_hit": false
+  },
+  {
+   "bar": "2026-11-13",
+   "as_published_picks": 20,
+   "as_published_bad_picks": 1,
+   "usable_picks": 20,
+   "usable_dropped": 1,
+   "usable_replaced": 1,
+   "usable_refill_short": 0,
+   "pool_size": 290,
+   "cap_hit": false
+  }
+ ],
+ "unfreeze_events": [
+  {
+   "code": "128043",
+   "bar": "2019-04-25",
+   "prev_frozen_sessions": 10,
+   "day_return": 0.5059251468139188,
+   "book_weight_before": 0.050679835979248175,
+   "book_contribution_pp": 2.5640203458306456,
+   "book": "as-published"
+  },
+  {
+   "code": "128040",
+   "bar": "2019-04-22",
+   "prev_frozen_sessions": 10,
+   "day_return": 0.38455122520829876,
+   "book_weight_before": 0.04958753866897922,
+   "book_contribution_pp": 1.906894875021985,
+   "book": "as-published"
+  },
+  {
+   "code": "128007",
+   "bar": "2015-04-28",
+   "prev_frozen_sessions": 65,
+   "day_return": 0.3545856943062704,
+   "book_weight_before": 0.04275359017051216,
+   "book_contribution_pp": 1.5159811454696792,
+   "book": "as-published"
+  },
+  {
+   "code": "113003",
+   "bar": "2013-09-11",
+   "prev_frozen_sessions": 80,
+   "day_return": 0.21125478054999114,
+   "book_weight_before": 0.0490046543688324,
+   "book_contribution_pp": 1.0352467504615852,
+   "book": "as-published"
+  },
+  {
+   "code": "113596",
+   "bar": "2024-10-15",
+   "prev_frozen_sessions": 5,
+   "day_return": 0.20000000000000018,
+   "book_weight_before": 0.04719926347593415,
+   "book_contribution_pp": 0.9439852695186839,
+   "book": "as-published"
+  },
+  {
+   "code": "128127",
+   "bar": "2021-12-23",
+   "prev_frozen_sessions": 5,
+   "day_return": 0.1778798163306048,
+   "book_weight_before": 0.04967334255338499,
+   "book_contribution_pp": 0.8835885049923338,
+   "book": "as-published"
+  },
+  {
+   "code": "123007",
+   "bar": "2018-05-15",
+   "prev_frozen_sessions": 49,
+   "day_return": 0.1490815890645023,
+   "book_weight_before": 0.0496503930502646,
+   "book_contribution_pp": 0.7401959493610568,
+   "book": "as-published"
+  },
+  {
+   "code": "113595",
+   "bar": "2020-11-10",
+   "prev_frozen_sessions": 5,
+   "day_return": 0.14798291409587105,
+   "book_weight_before": 0.049358142459119105,
+   "book_contribution_pp": 0.7304161755459588,
+   "book": "as-published"
+  },
+  {
+   "code": "128005",
+   "bar": "2015-03-25",
+   "prev_frozen_sessions": 47,
+   "day_return": 0.15297783933518017,
+   "book_weight_before": 0.04585894342411148,
+   "book_contribution_pp": 0.7015402079214843,
+   "book": "as-published"
+  },
+  {
+   "code": "110030",
+   "bar": "2015-04-28",
+   "prev_frozen_sessions": 12,
+   "day_return": 0.11944992599901338,
+   "book_weight_before": 0.043578617022127446,
+   "book_contribution_pp": 0.5205462578432468,
+   "book": "as-published"
+  },
+  {
+   "code": "110011",
+   "bar": "2015-03-09",
+   "prev_frozen_sessions": 23,
+   "day_return": 0.10336004309474123,
+   "book_weight_before": 0.049044722722625424,
+   "book_contribution_pp": 0.5069264654180198,
+   "book": "as-published"
+  }
+ ],
+ "unfreeze_count": 11,
+ "unfreeze_contribution_pp_sum": 12.04934194738468,
+ "verdict": "PRINT_HYGIENE_DOES_NOT_MOVE_THE_BOOK",
+ "verdict_cash_fill": "PRINT_HYGIENE_DOES_NOT_MOVE_THE_BOOK",
+ "post_run_read": {
+  "written_after": "first run -- the frozen verdict stays as computed; this block was added once the yearly table existed",
+  "word": "FROZEN_NAMES_BEHAVE_LIKE_CASH",
+  "why": "a frozen print earns exactly 0% while frozen; the name it displaces is the next cheapest, which in this pool can earn less than 0%. So the 'contamination' is an accidental cash sleeve, and 2015 -- the year the book needed one -- carries the whole gap.",
+  "largest_year": {
+   "year": "2015",
+   "diff_pp": -8.274746710171609,
+   "diff_cash_pp": -10.224163792283235
+  },
+  "years_over_1pp": [
+   "2013",
+   "2014",
+   "2015",
+   "2019",
+   "2020",
+   "2024",
+   "2025"
+  ],
+  "years": 20
+ },
+ "caveats": [
+  "面板无成交量/额/笔数：「印刷不新鲜」≠「买不进量」，本面只测印刷，不测成交。",
+  "as-published 持有冻结名时按冻结价估值：那段 0% 不是亏损，是资金停在一个不存在的价位上。",
+  "冻结名同时不贡献波动——它机械地压低 vol、抬高 Sharpe，而不抬高收益。",
+  "usable 书仍可把冻结名按冻结价卖出（真实世界可能卖不掉）；这条虚构对 usable 书有利，仍留下，使差异只归买入规则。",
+  "只测一条规则带（80..200、剔深实值）与一档成本（10bp/边）；这是成分问题，不是参数问题。"
+ ],
+ "not_measured": [
+  "没有回答「对的价格是多少」——解冻跳动的原始打印只列事件，不修复。",
+  "没有扫成本网格、没有换相位（字节级对位用相位 0 与已发布格）。",
+  "没有把「印刷可用」做成选券前置闸（cb_book_ticket_floor / cb_dual_low 是共享面，本轮 contention 让路）。"
+ ]
+}
