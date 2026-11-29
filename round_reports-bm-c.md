@@ -3739,3 +3739,52 @@ esults/etf_book_instrument_concentration.json.bak 两个残留备份**未删**�
 **送达自证**：`git push origin main` rc0（08e9ff3fd2..cd72dcb31b，未用 --no-verify）；`git rev-list --left-right --count HEAD...origin/main` = **0 0** → **本地未达 origin commit 数=0**。
 
 **捕获律（本轮方法论）**：**「同一个量有五个名字」不是冗余，是五个随时会打架的答案**——merge-only 的面（心跳/池面/账本）只要允许每个写者自带拼写，就必然在时间上分叉，而读者挑哪个名字取决于他自己，不取决于真相。正法不是删键（merge-only 禁），而是**一次采样重述全部已存在拼写**，并把拼写表借自审计器，让「谁写」与「谁判」共用一把尺子。已入卡 knowledge/METHODOLOGY_ASSETS.md。
+
+## r2310 · 2026-11-30 04:40–05:0x · bm-c · dept:工程/舰队
+
+**本轮第一问·CEO 能看到什么新实物**：块面看板从 **21 绿/5 红 → 23 绿/3 红**（`research/QUANT-BLOCK-BOARD.md`，2026-11-30T04:53），
+且剩下三个红块里**没有一个是我们能在这里修的**——这句话现在是机器算出来的，不是我们说的。
+
+**产品一：两个红块不是账算错，是别人停了没跟上**
+- `C1_book_positions`（42.1h 未刷）→ 重 derive **1.6 秒**，`verdict=PRINTED_ROWS_REBUILD_THE_BOOK unexplained_cny=0 rows=0`（证明印刷行确实能把书重建出来）。
+- `C5_paper_recon`（verdict=BREACH）→ 它不是资金洞：`results/strategy_scorecard.json` 是 **22:18:07** 印的，纸盘账本 **22:20:14** 才重述，
+  读者比账本早 127 秒。按 `lane_io` 的 STALE_MIN 法（bm-a 心跳已静 **16,371 分钟**）走**合法接管**重发 reader（47s，输出自带
+  `host=bm-a heartbeat stale 16371min -> stale-takeover derive by bm-c`），再跑 `paper_equity_recheck`：
+  **PASS，6 员，总权益 5,900,505.17 元，problems=0 / price_lags=0 / unverified=0 / reader_stale=0**。
+  原先那 **34,238.82 元**的差额，逐笔关到分（all_closed=true）——差额是旧印刷，不是亏空。
+
+**产品二：交接红块的判词从「不可信」变成「可读」，并堵住一个正在成型的假绿**
+`G6_ingest` 原判词是 "self-diff (FLUXGROUP vs FLUXGROUP) -- not a handover"：块面读的是旧工具写的 `DIFF-latest.json`，
+那份是**一台机跟自己比**，永远 COMPLETE。本轮：
+1. 用 `ingest_inventory.py --hash` 重新清点本机（3,051 文件带哈希口径，188s），再用 `ingest_crossdiff.py` 与对端最后一份清单算差异（14s），
+   得到真跨机面 `DIFF-DASHENG-20261124.json`：共享 35,051 / 哈希比对 35,049 / 内容不同 9,636 / 本机缺 1 / 仅本机有 2,263 /
+   **unexplained 0**（差异全部由「对端落后 482 个提交」解释，其中 7,248 条属 filter-only，抽检 60/60 命中）。
+2. `probe_ingest_diff` 改成只读**跨机面**（glob 排除 `*-latest`）＋**追问对端清单自己的时间戳**。为什么必须追问：
+   今天重算出的差异面**文件 mtime 是新的**、判词又是 COMPLETE，只看文件年龄会把「一台六天没说话的机器」判成交接已验证。
+3. 判词现在这样印（原文）：`peer has not spoken in 125.4h (max 48h) (their tree 482 commits behind): nothing is unexplained,
+   but a silent machine is not a verified handover -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 125.4h old, diff 0.1h old`。
+   读法三段：unexplained=0（本机没有要补的东西）｜对端沉默 125.4h（超过 cadence 24h×2=48h 的门）｜对端树落后 482 提交。
+4. 注册面同步：`QUANT-BLOCKS.json` G6 改为 `path_glob=research/INGEST/DIFF-*.json` + `max_peer_age_h=48`；
+   `block_red_ownership.py` 不再把 ingest_diff 归为 PRODUCER_DEFECT（生产者已修好），改判 HUMAN_GAP 并写明「对端必须重新出清单，本机造不出交接」。
+
+**验证证据**
+- `python scripts/block_board.py --selftest` → **21/21 PASS**（新增交接探针 8 腿：新鲜对端→绿／文件新但对端 138h 旧→红并点名／自比→红／
+  COMPLETE 但有 unexplained→红／GAPS_FOUND→红／戳不可读→红／更新的 `DIFF-latest` 不会被选／没有跨机面→红不当作通过）
+- `python scripts/block_red_ownership.py --selftest` → **24/24 legs pass**（第 12 腿期望同步改成 ingest_diff→HUMAN_GAP）
+- `python scripts/block_red_ownership.py` → `NO_RED_ROW_IS_THIS_MACHINES_TO_CLEAR`，3 个红块全 HUMAN_GAP
+- 红块清单：W1_supply（没有待跑预注册问题）、G6_ingest（对端沉默）、P1_cpu_fill（没有 CPU 活可排）
+
+**未完成（如实记）**
+- 全量冒烟：本轮用 `pythonw Tools/run_smoke_detached.py results/_smoke_r2310.out.txt` **分离跑**（14 分钟装不进一轮，直跑会被工具取消）。
+  收轮时进度见下方收口行；本轮**不宣称**冒烟全绿。
+- S6 链（388 腿）**未跑**。
+- 对端 12 张单写面已在 stale-takeover 窗口内（bm-a 静 11.4 天），本轮只接管了 `strategy_scorecard` 一张，其余按 r2302 交接书分批。
+- 本机清单 `INVENTORY-FLUXGROUP-20261130.json` 7.98MB 入 git（与既有 11-24/11-25 两份同制）；**下一轮起只保留最新一份**，旧份按 quarantine 走，防每轮 8MB 累积。
+
+**轮首事实**：contention `rc=0 PEER_IDLE_ALIVE`（对端 pid 52748 空闲 1782min／0 写入／0 前 180s 写面）；孤儿面=0（py_faces 4, resident 1）；
+水位 `red=false lane=healthy`；饱和引擎 `engine_alive=true`（heartbeat 22s, queue 0）；`fleet/inbox` 空；
+decisions.md origin blob 250,586B sha `79e3083b85c1` == 水位（零新）；orders.md 115,550B sha `9ff2f31c4d38`（未变）；119 令 / 337 回执 → **unacked 0**。
+
+**捕获律（本轮方法论）**：「文件是新的」不等于「证据是新的」——把对端六天前的清单重算一遍，得到的差异面文件 mtime 是 0.1 小时、判词是 COMPLETE、
+每个数字都"对"，唯一的错是它把「对方没说话」翻译成了「交接已验证」。新鲜度必须问**产出那个结论的那张面自己的戳**，而不是我们什么时候重算的。
+同族：r1850（自检只重算自己）、r1880（滞后要按到货钟判）、r1311。

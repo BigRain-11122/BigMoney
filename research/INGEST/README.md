@@ -19,11 +19,19 @@ CEO 令：**生产力电脑把金融相关资料与文件交给传家宝，整�
 python scripts/ingest_inventory.py --hash
 #   产出 research/INGEST/INVENTORY-<机名>-<日期>.{json,md}
 
-# 收到对方的清单后：算差异
-python scripts/ingest_diff.py research/INGEST/INVENTORY-<对方机名>-<日期>.json
-#   产出 research/INGEST/DIFF-latest.{json,md}
-#   verdict=COMPLETE 才算交接完整；GAPS_FOUND 会列出缺哪些、哪条车道更新
+# 收到对方的清单后：算差异（r2310 起用它，不用 ingest_diff）
+python scripts/ingest_crossdiff.py research/INGEST/INVENTORY-<对方机名>-<日期>.json
+#   产出 research/INGEST/DIFF-<对方机名>-<日期>.{json,md}（不写 DIFF-latest）
+#   verdict=COMPLETE 只表示「没有解释不了的差异」；判词还须带上各自的戳
 ```
+
+**读法（r2310 血泪）**：
+- `DIFF-latest.*` 是旧工具写的，2026-11-24 那份是「本机 vs 本机」= 自比，永远 COMPLETE，不算交接。
+  块面 G6 现在只读 `DIFF-<机名>-<日期>.json`，且**要求对方清单自身的时间戳 ≤48h**——
+  拿六天前的对方快照重算一遍，文件 mtime 是新的、判词是 COMPLETE，但对方已经六天没说话，那叫沉默不叫验证。
+- 读判词看三个数：`unexplained`（本机要补的东西）、`peer statement N h old`（对方多久没出清单）、
+  `their tree N commits behind`（对方落后多少提交）。前一个数决定有没有活，后两个数决定这话还算不算数。
+
 
 ## 清单里有什么
 

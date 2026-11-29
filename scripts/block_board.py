@@ -22,6 +22,7 @@ Exit code: 0 = no red, 1 = at least one red (so a scheduled tick can act on it).
 """
 import argparse
 import fnmatch
+import glob
 import json
 import os
 import subprocess
@@ -207,6 +208,78 @@ def _selftest_git_reach():
     return fails, "git reach 2/2"
 
 
+def _selftest_ingest_probe():
+    """A fresh file mtime must not launder a silent peer (r2310).
+
+    Every leg is a shape this probe has actually been fooled by or could be: a
+    legit handover must still pass, and each false-green route must be red.
+    """
+    import tempfile
+
+    fails = []
+    legs = []
+
+    def leg(name, ok, note=""):
+        legs.append(name)
+        if not ok:
+            fails.append("%s%s" % (name, (" -- " + note) if note else ""))
+
+    def face(their_machine, their_gen, verdict="COMPLETE", behind="482", unexplained=None):
+        return {"theirs": {"machine": their_machine, "generated": their_gen},
+                "ours": {"machine": "FLUXGROUP", "generated": now().isoformat()},
+                "verdict": verdict,
+                "repo": {"missing_here_count": 0, "missing_here": [],
+                         "content_differs_count": 0, "content_differs": [],
+                         "unverified_count": 0, "only_here_count": 0},
+                "attribution": {"unexplained": unexplained or []},
+                "their_git": {"behind_origin": behind}}
+
+    tmp = tempfile.mkdtemp(prefix="blockboard_ingest_")
+    q = os.path.join(tmp, "DIFF-PEER-20261130.json")
+
+    def write(d):
+        with open(q, "w", encoding="utf-8") as f:
+            json.dump(d, f)
+        os.utime(q, None)          # file mtime is fresh in every leg below
+        return {"path": q, "max_age_h": 168, "max_peer_age_h": 48}
+
+    ok, why = probe_ingest_diff(write(face("PEER", now().isoformat())))
+    leg("I1 fresh peer statement -> green", ok, why)
+
+    ok, why = probe_ingest_diff(write(face("PEER", (now() - timedelta(hours=138)).isoformat())))
+    leg("I2 fresh file mtime + 138h-old peer stamp -> red naming the peer",
+        (not ok) and ("138" in why) and ("not spoken" in why), why)
+
+    ok, why = probe_ingest_diff(write(face("FLUXGROUP", now().isoformat())))
+    leg("I3 same machine -> red self-diff", (not ok) and ("self-diff" in why), why)
+
+    ok, why = probe_ingest_diff(write(face("PEER", now().isoformat(), unexplained=["a.py"])))
+    leg("I4 COMPLETE + unexplained rows -> red", (not ok) and ("unexplained" in why), why)
+
+    ok, why = probe_ingest_diff(write(face("PEER", now().isoformat(), verdict="GAPS_FOUND")))
+    leg("I5 GAPS_FOUND -> red", (not ok) and ("GAPS" in why), why)
+
+    ok, why = probe_ingest_diff(write(face("PEER", "not-a-date")))
+    leg("I6 unreadable peer stamp -> red", (not ok) and ("stamp" in why), why)
+
+    legacy = os.path.join(tmp, "DIFF-latest.json")
+    with open(legacy, "w", encoding="utf-8") as f:
+        json.dump(face("FLUXGROUP", now().isoformat()), f)
+    os.utime(legacy, (time.time() + 60, time.time() + 60))   # newest file on disk
+    write(face("PEER", now().isoformat()))
+    ok, why = probe_ingest_diff({"path_glob": os.path.join(tmp, "DIFF-*.json"),
+                                 "max_age_h": 168, "max_peer_age_h": 48})
+    leg("I7 the newer legacy self-diff face is never chosen over a peer diff", ok, why)
+
+    empty = tempfile.mkdtemp(prefix="blockboard_ingest_empty_")
+    ok, why = probe_ingest_diff({"path_glob": os.path.join(empty, "DIFF-*.json"),
+                                 "max_age_h": 168, "max_peer_age_h": 48})
+    leg("I8 no cross-machine face -> red (absence is not a pass)",
+        (not ok) and ("no cross-machine diff" in why), why)
+
+    return fails, len(legs)
+
+
 def cost_stamp_problem(d):
     """Return a reason string when a result face cannot say what its cost was, else None.
 
@@ -353,28 +426,80 @@ def probe_no_raw_subprocess(spec):
     return True, f"{len(spec.get('files', []))} automation script(s) clean"
 
 
-def probe_ingest_diff(spec):
-    """A handover is only verified when the diff is between two DIFFERENT machines.
+def _newest_handover(pat):
+    """Newest cross-machine diff face, or None.
 
-    A self-diff always says COMPLETE and would be a false green -- the first run
-    of this block proved it (FLUXGROUP vs FLUXGROUP, 0 missing). Green therefore
-    requires: their machine != ours, verdict COMPLETE, and the file is recent.
+    The legacy writer publishes ``DIFF-latest.*``, and on 2026-11-24 that face
+    held a machine compared with itself.  A handover probe therefore reads the
+    cross-machine faces (``DIFF-<machine>-<date>.json``) and picks the newest.
     """
-    d = read_json_any(p(spec["path"]))
+    cands = [q for q in glob.glob(p(pat))
+             if "latest" not in os.path.basename(q).lower()
+             and q.lower().endswith(".json")]
+    return max(cands, key=os.path.getmtime) if cands else None
+
+
+def _parse_stamp(s):
+    if not s:
+        return None
+    try:
+        d = datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except Exception:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=TZ)
+
+
+def probe_ingest_diff(spec):
+    """A handover is only verified when a DIFFERENT machine's own statement is recent.
+
+    Two false greens were caught here before this rule was written:
+    1. 2026-11-24 -- the face held FLUXGROUP vs FLUXGROUP; a machine cannot
+       disagree with itself, so "COMPLETE / 0 missing" proved nothing.
+    2. 2026-11-30 -- re-diffing today against the peer's six-day-old inventory
+       produces a face with a FRESH file mtime and verdict COMPLETE (every
+       difference is attributed to the 482-commit gap), so a file-age test alone
+       would call a silent peer a verified handover.  Freshness has to be asked
+       of the peer's own statement, not of when we last recomputed.
+    """
+    path = _newest_handover(spec["path_glob"]) if spec.get("path_glob") else p(spec["path"])
+    if not path or not os.path.exists(path):
+        return False, "no cross-machine diff yet -- no handover received"
+    name = os.path.basename(path)
+    d = read_json_any(path)
     if not d:
-        return False, "no diff file yet -- no handover received"
+        return False, f"{name} is unreadable"
     theirs = (d.get("theirs") or {}).get("machine")
     ours = (d.get("ours") or {}).get("machine")
-    if not theirs or not ours or theirs == ours:
+    if not theirs or not ours or str(theirs).upper() == str(ours).upper():
         return False, f"self-diff ({ours} vs {theirs}) -- not a handover"
-    age = age_h(p(spec["path"]))
-    if age is None or ("max_age_h" in spec and age > float(spec["max_age_h"])):
-        return False, f"diff is {age:.1f}h old" if age else "age unknown"
+    peer = _parse_stamp((d.get("theirs") or {}).get("generated"))
+    if peer is None:
+        return False, (f"{theirs} statement carries no readable stamp -- its age cannot be "
+                       "asked, so the handover cannot be verified")
+    peer_age = (now() - peer).total_seconds() / 3600.0
+    face_age = age_h(path)
+    unexplained = (d.get("attribution") or {}).get("unexplained")
+    n_unexp = len(unexplained) if isinstance(unexplained, list) else 0
+    behind = (d.get("their_git") or {}).get("behind_origin")
+    rear = f" (their tree {behind} commits behind)" if behind not in (None, "", "0") else ""
+    face_txt = f"diff {face_age:.1f}h old" if face_age is not None else "diff age unreadable"
+    head = (f"{theirs} -> {ours}: {d.get('verdict')}, {n_unexp} unexplained row(s), "
+            f"peer statement {peer_age:.1f}h old, {face_txt}")
     if d.get("verdict") != "COMPLETE":
         miss = (d.get("repo") or {}).get("missing_here_count")
-        newer = (d.get("repo") or {}).get("newer_there_count")
-        return False, f"GAPS: missing {miss} / newer {newer}"
-    return True, f"{theirs} -> {ours} COMPLETE, {age:.1f}h old"
+        diff = (d.get("repo") or {}).get("content_differs_count")
+        return False, f"GAPS: missing here {miss} / content differs {diff} -- {head}"
+    if n_unexp:
+        return False, f"verdict says COMPLETE but {n_unexp} difference(s) are unexplained -- {head}"
+    max_face = float(spec.get("max_age_h", 168))
+    if face_age is None or face_age > max_face:
+        return False, f"diff is {face_age:.1f}h old (max {max_face:.0f}h) -- {head}"
+    max_peer = float(spec.get("max_peer_age_h", max_face))
+    if peer_age > max_peer:
+        return False, (f"peer has not spoken in {peer_age:.1f}h (max {max_peer:.0f}h){rear}: "
+                       f"nothing is unexplained, but a silent machine is not a verified "
+                       f"handover -- {head}")
+    return True, head
 
 
 def probe_supply(spec):
@@ -563,13 +688,15 @@ def main():
     if a.selftest:
         fails = _selftest_cost_stamp()
         git_fails, git_note = _selftest_git_reach()
-        fails += git_fails
+        ingest_fails, n_ingest = _selftest_ingest_probe()
+        fails += git_fails + ingest_fails
         if fails:
             print("SELFTEST FAILED (%d):" % len(fails))
             for x in fails:
                 print("  -", x)
             return 3
-        print("SELFTEST 11/11 PASS (cost stamp guard: 4 green shapes, 7 red shapes) + %s" % git_note)
+        print("SELFTEST %d/%d PASS (cost stamp guard 11, git reach 2, handover probe %d) + %s"
+              % (11 + 2 + n_ingest, 11 + 2 + n_ingest, n_ingest, git_note))
         return 0
 
     payload = build()

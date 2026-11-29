@@ -18373,3 +18373,21 @@ bm-c 的心跳在 2026-11-30 同时把「空闲内存」写成：`free_ram_mb` 3
 并把拼写表钉在同一个仓库文件里供写者与判者共用。
 **正身**：Tools/mem_cpu_face.py（selftest 8/8）+ Tools/heartbeat_write.py (1c) + results/heartbeat_alias_audit.json
 （全队 7→5、bm-c 3 面转 AGREE）+ smoke_test.py 新腿 + round_reports-bm-c.md r2309 行。
+
+## E-20261130-r2310 · 文件新不等于证据新：新鲜度要问产出结论的那张面自己的戳
+
+**坑**：交接块 `G6_ingest` 读的是旧工具写的 `DIFF-latest.json`，而那份脸是「本机 vs 本机」——一台机跟自己比永远 COMPLETE，
+判词因此既不能判绿也不能判红（`self-diff -- not a handover`）。修的时候差点造出第二个假绿：
+拿对端**六天前**的清单在今天重算一遍，差异面文件 mtime 是 0.1 小时、判词是 COMPLETE、每个数都对，
+唯一的错是它把「对方没说话」翻译成了「交接已验证」。**文件是新的 ≠ 证据是新的**。
+
+**正法三条**（正身 `scripts/block_board.py::probe_ingest_diff`，selftest 21/21）：
+①**只许读跨机面**：glob `DIFF-*.json` 并排除 `*-latest`，旧写入器出的自比面永远不被选；
+②**追问被检对象的戳**：新鲜度不看「我们什么时候重算」，看 `theirs.generated`（对端清单自报的时间戳）。
+   门槛按 cadence 关心跳：cadence 24h → 允许 2 拍 48h（`max_peer_age_h`）；
+③**判词把两个维度分印**：`unexplained`（有没有活要干）＋`peer statement N h old / their tree N commits behind`
+   （这句话还算不算数）。只印前者会让「没活干」读成「已核对」，只印后者会让「对方沉默」读成「我方欠账」。
+
+**How**：凡「A 面由 B 面的产物算出来」的面，先问三句——B 的最后一次自报是什么时候？B 落后多少？我这份是何时重算的？
+三者不同轴时，判词必须把最旧的那根轴印出来，并且用最旧的那根轴决定能不能判绿。
+同族：r1850（自检只重算自己）、r1880（滞后按到货钟不按日历）、r1311（记输入指纹的面 rebase 后一律当陈旧）。

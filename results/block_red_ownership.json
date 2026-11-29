@@ -1,86 +1,19 @@
 {
  "face": "block_red_ownership",
  "why": "a red row is an instruction; this face says whether the instruction can be carried out on this machine, and whether it is about the money or about a copy printed before the ledger moved",
- "generated": "2026-11-30T01:57:38+08:00",
+ "generated": "2026-11-30T04:54:00+08:00",
  "machine_id": "bm-c",
  "stale_min": 20.0,
- "board_generated": "2026-11-30T01:21:08+08:00",
+ "board_generated": "2026-11-30T04:53:49+08:00",
  "board_line_state": "STARVING",
  "class_counts": {
-  "FIXABLE_HERE": 1,
-  "STALE_UPSTREAM_COPY": 1,
-  "HUMAN_GAP": 2,
-  "PRODUCER_DEFECT": 1
+  "HUMAN_GAP": 3
  },
- "n_red": 5,
- "n_clearable_here": 2,
- "verdict": "PARTLY_CLEARABLE_HERE",
- "statement": "2 of 5 red row(s) clearable from bm-c; 1 because an upstream reader printed before the ledger moved; the rest: HUMAN_GAP=2, PRODUCER_DEFECT=1; designated writers silent >= 20 min (bm-a 16204 min, bm-a 16205 min), so the stale-takeover window is open on all 12 registered face(s); 8 of the registry's files on disk have not been refreshed in over an hour",
+ "n_red": 3,
+ "n_clearable_here": 0,
+ "verdict": "NO_RED_ROW_IS_THIS_MACHINES_TO_CLEAR",
+ "statement": "0 of 3 red row(s) clearable from bm-c; the rest: HUMAN_GAP=3; designated writers silent >= 20 min (bm-a 16381 min, bm-a 16381 min), so the stale-takeover window is open on all 12 registered face(s); 6 of the registry's files on disk have not been refreshed in over an hour",
  "reds": [
-  {
-   "id": "C1_book_positions",
-   "group": "构造",
-   "seat": "组合席",
-   "artefact": "results/etf_book_positions.json",
-   "board_detail": "39.1h old > 30h",
-   "probe_type": "file_fresh",
-   "writer_status": "UNREGISTERED",
-   "writer_owner": null,
-   "writer_note": "no designated writer -- legacy write behaviour (fail-open by design)",
-   "clear_command": "python scripts/etf_book_positions.py",
-   "would_read": "UNMEASURED",
-   "class": "FIXABLE_HERE",
-   "why": "artefact writable here and no stale upstream copy was found"
-  },
-  {
-   "id": "C5_paper_recon",
-   "group": "风控",
-   "seat": "对账席",
-   "artefact": "results/paper_equity_recheck.json",
-   "board_detail": "verdict=BREACH != PASS",
-   "probe_type": "json_predicate",
-   "writer_status": "UNREGISTERED",
-   "writer_owner": null,
-   "writer_note": "no designated writer -- legacy write behaviour (fail-open by design)",
-   "clear_command": [
-    "python scripts/strategy_scorecard.py",
-    "python scripts/paper_equity_recheck.py"
-   ],
-   "would_read": "PASS",
-   "class": "STALE_UPSTREAM_COPY",
-   "copies": [
-    {
-     "reader": "strategy_scorecard",
-     "path": "results/strategy_scorecard.json",
-     "stamp": "2026-11-28T22:18:07",
-     "n_traders_compared": 6,
-     "ledger_stamp_max": "2026-11-28T22:20:14",
-     "reader_older_sec": 127.0,
-     "n_behind": 5,
-     "n_gap_closed_by_restatement": 5,
-     "gap_sum_cny": 34238.82,
-     "closed_sum_cny": 34238.82,
-     "all_closed": true
-    }
-   ],
-   "closure": {
-    "measured": true,
-    "n_readers_behind": 1,
-    "n_readers_consistent": 1,
-    "consistent_readers": [
-     {
-      "reader": "paper_export",
-      "path": "results/paper_export/latest.json",
-      "stamp": "2026-11-28 22:20:14",
-      "n_traders_compared": 6
-     }
-    ],
-    "gap_sum_cny": 34238.82,
-    "closed_sum_cny": 34238.82,
-    "all_closed": true
-   },
-   "why": "1 reader face holds a pre-restatement printing (34,238.82 CNY of gaps, 34,238.82 CNY of it closes to the cent against the restatement arithmetic -- all gaps closed); refreshing the reader clears the row"
-  },
   {
    "id": "W1_supply",
    "group": "治理",
@@ -100,16 +33,16 @@
    "id": "G6_ingest",
    "group": "治理",
    "seat": "数据管道席",
-   "artefact": "research/INGEST/DIFF-latest.json",
-   "board_detail": "self-diff (FLUXGROUP vs FLUXGROUP) -- not a handover",
+   "artefact": "research/INGEST/DIFF-<machine>-<date>.json",
+   "board_detail": "peer has not spoken in 125.4h (max 48h) (their tree 482 commits behind): nothing is unexplained, but a silent machine is not a verified handover -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 125.4h old, diff 0.1h old",
    "probe_type": "ingest_diff",
-   "writer_status": "UNREGISTERED",
+   "writer_status": null,
    "writer_owner": null,
-   "writer_note": "no designated writer -- legacy write behaviour (fail-open by design)",
+   "writer_note": "artefact missing on disk",
    "clear_command": null,
    "would_read": null,
-   "class": "PRODUCER_DEFECT",
-   "why": "the probe compares the producer's output with itself, so its verdict cannot be trusted -- a re-derive cannot clear it"
+   "class": "HUMAN_GAP",
+   "why": "the peer must re-inventory -- this machine cannot manufacture a handover (the probe now names how long the peer has been silent)"
   },
   {
    "id": "P1_cpu_fill",
@@ -131,63 +64,63 @@
   {
    "face": "results/daily_scorecard.html",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.5,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1654.4,
+   "age_min": 1830.8,
    "mtime": "2026-11-28T22:23:09",
    "verdict_from_here": "WINDOW_OPEN"
   },
   {
    "face": "results/daily_scorecard.json",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1654.4,
+   "age_min": 1830.8,
    "mtime": "2026-11-28T22:23:09",
    "verdict_from_here": "WINDOW_OPEN"
   },
   {
    "face": "results/dashboard_status.js",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1653.0,
+   "age_min": 1829.4,
    "mtime": "2026-11-28T22:24:37",
    "verdict_from_here": "WINDOW_OPEN"
   },
   {
    "face": "results/dashboard_status.json",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1653.0,
+   "age_min": 1829.4,
    "mtime": "2026-11-28T22:24:37",
    "verdict_from_here": "WINDOW_OPEN"
   },
   {
    "face": "results/market_clock/l3_activation_table.json",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1659.1,
+   "age_min": 1835.5,
    "mtime": "2026-11-28T22:18:30",
    "verdict_from_here": "WINDOW_OPEN"
   },
   {
    "face": "results/paper/*",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "family",
    "files_on_disk": 6,
    "verdict_from_here": null
@@ -195,8 +128,8 @@
   {
    "face": "results/paper_export/*",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "family",
    "files_on_disk": 42,
    "verdict_from_here": null
@@ -204,8 +137,8 @@
   {
    "face": "results/prospect_paper/*",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "family",
    "files_on_disk": 23,
    "verdict_from_here": null
@@ -213,8 +146,8 @@
   {
    "face": "results/prospect_promotion/*",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16380.9,
    "kind": "family",
    "files_on_disk": 23,
    "verdict_from_here": null
@@ -222,33 +155,33 @@
   {
    "face": "results/scorecard_v1.json",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16380.9,
+   "owner_age_origin_min": 16381.0,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1659.7,
-   "mtime": "2026-11-28T22:17:53",
+   "age_min": 9.1,
+   "mtime": "2026-11-30T04:44:56",
    "verdict_from_here": "WINDOW_OPEN"
   },
   {
    "face": "results/strategy_scorecard.json",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16381.0,
+   "owner_age_origin_min": 16381.0,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1659.5,
-   "mtime": "2026-11-28T22:18:07",
+   "age_min": 8.9,
+   "mtime": "2026-11-30T04:45:08",
    "verdict_from_here": "WINDOW_OPEN"
   },
   {
    "face": "results/t35_open_fill_verify.json",
    "owner": "bm-a",
-   "owner_age_local_min": 16204.6,
-   "owner_age_origin_min": 16204.6,
+   "owner_age_local_min": 16381.0,
+   "owner_age_origin_min": 16381.0,
    "kind": "exact",
    "on_disk": true,
-   "age_min": 1657.4,
+   "age_min": 1833.8,
    "mtime": "2026-11-28T22:20:15",
    "verdict_from_here": "WINDOW_OPEN"
   }
@@ -380,7 +313,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T01:22:47"
+   "artefact_mtime": "2026-11-30T02:22:55"
   },
   {
    "id": "R2_bench_executor",
@@ -396,7 +329,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T01:22:47"
+   "artefact_mtime": "2026-11-30T02:22:55"
   },
   {
    "id": "R3_gate_power",
@@ -412,7 +345,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T01:22:47"
+   "artefact_mtime": "2026-11-30T02:22:55"
   },
   {
    "id": "R4_revalidate",
@@ -428,7 +361,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T01:22:47"
+   "artefact_mtime": "2026-11-30T02:22:55"
   },
   {
    "id": "R5_independent_audit",
@@ -451,7 +384,7 @@
    "group": "构造",
    "name": "生产书持仓与 k 值",
    "artefact": "results/etf_book_positions.json",
-   "board_status": "RED",
+   "board_status": "GREEN",
    "probe_type": "file_fresh",
    "exists": true,
    "registered_owner": null,
@@ -460,7 +393,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-28T10:13:23"
+   "artefact_mtime": "2026-11-30T04:44:14"
   },
   {
    "id": "C2_cost_model",
@@ -476,7 +409,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T01:22:47"
+   "artefact_mtime": "2026-11-30T02:22:55"
   },
   {
    "id": "C3_capacity",
@@ -515,7 +448,7 @@
    "group": "风控",
    "name": "纸盘净值对账",
    "artefact": "results/paper_equity_recheck.json",
-   "board_status": "RED",
+   "board_status": "GREEN",
    "probe_type": "json_predicate",
    "exists": true,
    "registered_owner": null,
@@ -524,7 +457,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T16:58:49"
+   "artefact_mtime": "2026-11-30T04:45:16"
   },
   {
    "id": "G1_ledger",
@@ -540,7 +473,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T01:22:47"
+   "artefact_mtime": "2026-11-30T02:22:55"
   },
   {
    "id": "G2_round_report",
@@ -572,7 +505,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-29T01:22:47"
+   "artefact_mtime": "2026-11-30T02:22:55"
   },
   {
    "id": "G4_ceo_page",
@@ -588,7 +521,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-28T22:26:08"
+   "artefact_mtime": "2026-11-30T04:04:35"
   },
   {
    "id": "G5_idle_sentinel",
@@ -604,7 +537,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-30T01:21:08"
+   "artefact_mtime": "2026-11-30T04:53:49"
   },
   {
    "id": "S1_silence",
@@ -620,7 +553,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-30T01:21:08"
+   "artefact_mtime": "2026-11-30T04:53:49"
   },
   {
    "id": "W1_supply",
@@ -636,23 +569,19 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-30T01:21:08"
+   "artefact_mtime": "2026-11-30T04:53:49"
   },
   {
    "id": "G6_ingest",
    "group": "治理",
    "name": "金融资料交接（清单+差异）",
-   "artefact": "research/INGEST/DIFF-latest.json",
+   "artefact": "research/INGEST/DIFF-<machine>-<date>.json",
    "board_status": "RED",
    "probe_type": "ingest_diff",
-   "exists": true,
+   "exists": false,
    "registered_owner": null,
-   "writer_status": "UNREGISTERED",
-   "writer_note": "no designated writer -- legacy write behaviour (fail-open by design)",
-   "guard_agrees": null,
-   "owner_age_local_min": null,
-   "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-24T22:59:35"
+   "writer_status": null,
+   "writer_note": "artefact missing on disk"
   },
   {
    "id": "P1_cpu_fill",
@@ -668,7 +597,7 @@
    "guard_agrees": null,
    "owner_age_local_min": null,
    "owner_age_origin_min": null,
-   "artefact_mtime": "2026-11-30T01:52:44"
+   "artefact_mtime": "2026-11-30T04:52:43"
   }
  ]
 }

@@ -8,9 +8,9 @@
  },
  "ours": {
   "machine": "FLUXGROUP",
-  "generated": "2026-11-25T00:28:09+08:00",
-  "path": "research/INGEST/INVENTORY-FLUXGROUP-20261125.json",
-  "head": "e9e94573092e4645a545ea175a1a63f8b7b1d198"
+  "generated": "2026-11-30T04:46:42+08:00",
+  "path": "research/INGEST/INVENTORY-FLUXGROUP-20261130.json",
+  "head": "566bbcee8b9cca9006e27ba3b83d68d22d2dfd78"
  },
  "repo": {
   "shared": 35051,
@@ -19,7 +19,7 @@
   "missing_here": [
    "results/_selftest_sub/c_arm_metrics.json"
   ],
-  "content_differs_count": 9621,
+  "content_differs_count": 9636,
   "content_differs": [
    ".gitattributes",
    ".gitignore",
@@ -49,35 +49,35 @@
   ],
   "unverified_count": 0,
   "unverified": [],
-  "only_here_count": 921,
+  "only_here_count": 2263,
   "only_here_sample": [
    ".codely-cli/_r2026bmc_hb_fields.json",
    ".codely-cli/_r2026bmc_round_report.py",
    "Tools/cap_family_wiring_check.py",
    "Tools/child_rc.py",
+   "Tools/contention_provenance.py",
+   "Tools/gpu_alias_writer_census.py",
+   "Tools/heartbeat_alias_audit.py",
+   "Tools/heartbeat_ts_audit.py",
+   "Tools/mem_cpu_face.py",
+   "Tools/money_rounding_gap.py",
+   "Tools/money_rounding_gap_fix.py",
+   "Tools/page_fmt_guard.py",
+   "Tools/page_fmt_guard_v2.py",
    "Tools/pre_reg_lint.py",
+   "Tools/probe_ceo_page_wallet_ride.py",
    "Tools/register_bench_task.ps1",
    "Tools/repo_write_contention.py",
-   "data/etf_premium/snap/2026-11-19.csv",
-   "data/etf_premium/snap/2026-11-19.navok.json",
-   "data/etf_premium/snap/2026-11-20.csv",
-   "data/etf_premium/snap/2026-11-20.navok.json",
-   "data/fut_kx/A0.csv",
-   "data/fut_kx/AG0.csv",
-   "data/fut_kx/AL0.csv",
-   "data/fut_kx/AU0.csv",
-   "data/fut_kx/B0.csv",
-   "data/fut_kx/BU0.csv",
-   "data/fut_kx/C0.csv",
-   "data/fut_kx/CF0.csv",
-   "data/fut_kx/CS0.csv",
-   "data/fut_kx/CU0.csv",
-   "data/fut_kx/EB0.csv",
-   "data/fut_kx/EG0.csv",
-   "data/fut_kx/FG0.csv",
-   "data/fut_kx/FU0.csv"
+   "Tools/run_atlas_arms_reburn_bmc.ps1",
+   "Tools/run_smoke_detached.py",
+   "Tools/stale_face_drivers.py",
+   "Tools/unpublished_face_ledger.py",
+   "data/etf_dividend/159207.csv",
+   "data/etf_dividend/159263.csv",
+   "data/etf_dividend/159281.csv",
+   "data/etf_dividend/159307.csv"
   ],
-  "mtime_not_comparable_count": 16960,
+  "mtime_not_comparable_count": 16927,
   "mtime_ruler": "mtime is checkout time, not content age -- printed for audit, never used as a gap"
  },
  "lanes": {
@@ -92,12 +92,12 @@
    "ours": {
     "state": "present",
     "files": 5221,
-    "bytes": 1210442715,
-    "last_bar": "2026-11-24",
-    "modified": "2026-11-24T22:48:25+08:00"
+    "bytes": 1212231198,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-28T15:34:10+08:00"
    },
    "file_delta": 1,
-   "byte_delta": 25918375,
+   "byte_delta": 24129892,
    "newer_bar_side": "ours"
   },
   "moneyflow": {
@@ -130,12 +130,12 @@
    "ours": {
     "state": "present",
     "files": 2,
-    "bytes": 3921486,
+    "bytes": 3933736,
     "last_bar": null,
-    "modified": "2026-11-22T10:40:00+08:00"
+    "modified": "2026-11-28T05:53:58+08:00"
    },
    "file_delta": 0,
-   "byte_delta": -13548,
+   "byte_delta": -25798,
    "newer_bar_side": "same"
   },
   "options": {
@@ -168,12 +168,12 @@
    "ours": {
     "state": "present",
     "files": 418,
-    "bytes": 1482672,
-    "last_bar": "2026-11-24",
-    "modified": "2026-11-24T16:13:37+08:00"
+    "bytes": 1483462,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-28T06:11:56+08:00"
    },
    "file_delta": -83,
-   "byte_delta": -4102,
+   "byte_delta": -4892,
    "newer_bar_side": "ours"
   },
   "futures_daily": {
@@ -187,12 +187,12 @@
    "ours": {
     "state": "present",
     "files": 10,
-    "bytes": 1349957,
-    "last_bar": "2026-11-24",
-    "modified": "2026-11-24T16:10:09+08:00"
+    "bytes": 1352025,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-28T06:07:27+08:00"
    },
    "file_delta": 0,
-   "byte_delta": -1641,
+   "byte_delta": -3709,
    "newer_bar_side": "ours"
   },
   "index_daily": {
@@ -206,12 +206,12 @@
    "ours": {
     "state": "present",
     "files": 4,
-    "bytes": 413864,
-    "last_bar": "2026-11-23",
-    "modified": "2026-11-24T14:13:57+08:00"
+    "bytes": 414197,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-28T06:11:34+08:00"
    },
    "file_delta": 0,
-   "byte_delta": -249,
+   "byte_delta": -582,
    "newer_bar_side": "ours"
   },
   "daily": {
@@ -225,12 +225,12 @@
    "ours": {
     "state": "present",
     "files": 1725,
-    "bytes": 93252073,
-    "last_bar": "2026-11-24",
-    "modified": "2026-11-24T16:16:50+08:00"
+    "bytes": 93545070,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-27T20:15:35+08:00"
    },
    "file_delta": 0,
-   "byte_delta": -388558,
+   "byte_delta": -681555,
    "newer_bar_side": "ours"
   },
   "cb_daily": {
@@ -244,12 +244,12 @@
    "ours": {
     "state": "present",
     "files": 1051,
-    "bytes": 76535687,
-    "last_bar": "2026-11-20",
-    "modified": "2026-11-23T09:25:25+08:00"
+    "bytes": 76683002,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-28T05:55:24+08:00"
    },
    "file_delta": -1051,
-   "byte_delta": -76535687,
+   "byte_delta": -76683002,
    "newer_bar_side": "ours"
   },
   "repo_daily": {
@@ -263,12 +263,12 @@
    "ours": {
     "state": "present",
     "files": 11,
-    "bytes": 1523457,
-    "last_bar": "2026-11-20",
-    "modified": "2026-11-22T10:09:40+08:00"
+    "bytes": 1525677,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-28T06:16:53+08:00"
    },
    "file_delta": 0,
-   "byte_delta": -886,
+   "byte_delta": -3106,
    "newer_bar_side": "ours"
   },
   "zt_pool": {
@@ -281,13 +281,13 @@
    },
    "ours": {
     "state": "present",
-    "files": 5,
-    "bytes": 618898,
+    "files": 6,
+    "bytes": 705195,
     "last_bar": null,
-    "modified": "2026-11-24T14:08:25+08:00"
+    "modified": "2026-11-28T06:04:16+08:00"
    },
-   "file_delta": 0,
-   "byte_delta": -58858,
+   "file_delta": -1,
+   "byte_delta": -145155,
    "newer_bar_side": "same"
   },
   "fundamental": {
@@ -301,12 +301,12 @@
    "ours": {
     "state": "present",
     "files": 3,
-    "bytes": 1422260,
+    "bytes": 1422584,
     "last_bar": null,
-    "modified": "2026-11-24T19:06:00+08:00"
+    "modified": "2026-11-28T22:18:23+08:00"
    },
    "file_delta": 0,
-   "byte_delta": 1253,
+   "byte_delta": 929,
    "newer_bar_side": "same"
   },
   "heat": {
@@ -319,13 +319,13 @@
    },
    "ours": {
     "state": "present",
-    "files": 2,
-    "bytes": 25328,
+    "files": 3,
+    "bytes": 38008,
     "last_bar": null,
-    "modified": "2026-11-20T02:14:02+08:00"
+    "modified": "2026-11-28T06:04:47+08:00"
    },
-   "file_delta": 123,
-   "byte_delta": 4159635,
+   "file_delta": 122,
+   "byte_delta": 4146955,
    "newer_bar_side": "same"
   },
   "ext_slots": {
@@ -358,19 +358,19 @@
    "ours": {
     "state": "present",
     "files": 10,
-    "bytes": 4143904,
-    "last_bar": "2026-11-24",
-    "modified": "2026-11-24T19:02:03+08:00"
+    "bytes": 4379327,
+    "last_bar": "2026-11-27",
+    "modified": "2026-11-29T03:21:32+08:00"
    },
    "file_delta": 0,
-   "byte_delta": -344735,
+   "byte_delta": -580158,
    "newer_bar_side": "ours"
   }
  },
  "attribution": {
   "their_head": "203419437e4e94a0b30d0d60d7b29763a8c9c6e6",
-  "commit_gap_paths": 3258,
-  "committed_versions_differ": 2336,
+  "commit_gap_paths": 4638,
+  "committed_versions_differ": 2374,
   "their_uncommitted": [
    "docs/daily_report/REPORT-2026-11-18.json",
    "docs/daily_report/REPORT-2026-11-18.md",
@@ -388,14 +388,14 @@
    "results/etf_book_live_quote/QUOTE-2026-11-18.json"
   ],
   "our_uncommitted": [],
-  "filter_only": 7271,
+  "filter_only": 7248,
   "filter_only_checked": 60,
   "filter_only_matched": 60,
   "we_deleted_after_their_head": [
    "results/_selftest_sub/c_arm_metrics.json"
   ],
   "unexplained": [],
-  "caveat": "their dirty list is capped at 200 -- a path outside it is not proof of clean · our dirty list is capped at 200 -- same caveat · filter-only proof sampled 60 of 7271"
+  "caveat": "their dirty list is capped at 200 -- a path outside it is not proof of clean · filter-only proof sampled 60 of 7248"
  },
  "imports": {
   "machine_owned": [

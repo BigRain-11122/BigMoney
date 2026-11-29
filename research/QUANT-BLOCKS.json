@@ -583,15 +583,16 @@
     "fleet-ops"
    ],
    "input": "生产力机清单 research/INGEST/INVENTORY-DASHENG-*.json",
-   "artifact": "research/INGEST/DIFF-latest.json",
+   "artifact": "research/INGEST/DIFF-<machine>-<date>.json",
    "cadence_h": 24,
    "probe": {
     "type": "ingest_diff",
-    "path": "research/INGEST/DIFF-latest.json",
-    "max_age_h": 168
+    "path_glob": "research/INGEST/DIFF-*.json",
+    "max_age_h": 168,
+    "max_peer_age_h": 48
    },
-   "acceptance": "最近一次差异 verdict=COMPLETE 且 ≤7 天",
-   "on_red": "看 DIFF-latest.md：缺哪些文件、哪条车道对方更新；按契约索取或分包",
+   "acceptance": "最近一次跨机差异 verdict=COMPLETE、本机重算 ≤7 天，且对端清单自身时间戳 ≤48h（cadence 24h×2）——用六天前的对端快照算出的 COMPLETE 不算交接",
+   "on_red": "读 reason：GAPS=按契约索取；peer has not spoken N h=对端沉默、本机无活可清，等对端重新出清单（禁把旧快照重算当验证）",
    "closed_loop": "清单→差异→索取/分包→复核 COMPLETE",
    "auto_fix": null
   },

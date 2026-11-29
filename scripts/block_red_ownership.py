@@ -88,9 +88,13 @@ HUMAN_PROBE_TYPES = {
     "supply": "write new pre-registered questions into WORK-BANK (bank=cards "
               "that already carry verdicts; 0 unconsumed)",
     "duty": "enqueue CPU work -- a re-derive cannot raise duty",
-    "ingest_diff": None,  # handled as PRODUCER_DEFECT
+    # r2310: the producer was fixed (block_board now asks the peer's own stamp and
+    # never reads the legacy self-diff face), so what is left is the peer's
+    # silence -- no command on this machine can manufacture a handover.
+    "ingest_diff": "the peer must re-inventory -- this machine cannot manufacture "
+                   "a handover (the probe now names how long the peer has been silent)",
 }
-PRODUCER_DEFECT_PROBE_TYPES = {"ingest_diff"}
+PRODUCER_DEFECT_PROBE_TYPES = set()
 
 
 # --------------------------------------------------------------------------
@@ -932,7 +936,7 @@ def selftest():
 
     # 12 supply/duty/ingest rows are never called clearable
     for ptype, want in (("supply", "HUMAN_GAP"), ("duty", "HUMAN_GAP"),
-                        ("ingest_diff", "PRODUCER_DEFECT")):
+                        ("ingest_diff", "HUMAN_GAP")):
         cc = classify_row({"detail": "x"}, _mkface(probe={"type": ptype}),
                           {"status": "UNREGISTERED", "owner": None, "note": ""}, [], {},
                           None)
