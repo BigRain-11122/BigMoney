@@ -1,0 +1,164 @@
+{
+ "face": "etf_book_passive_same_vol",
+ "generated": "2026-11-29T08:45:43",
+ "evidence_cutoff": "2026-11-27",
+ "cell": "N5_R20_10bp",
+ "execution": "decide at close t, own from open t+1, hold to next open",
+ "panel": {
+  "bars": 5290,
+  "names": 1648,
+  "tail": "2026-11-27",
+  "flips_repaired": 169
+ },
+ "risk_match": {
+  "method": "constant leverage on daily net returns, k = book_vol / arm_vol",
+  "target_vol": 0.1037,
+  "assumption": "margin is free and the arm could be geared this way; both errors favour the passive arms"
+ },
+ "arms": [
+  {
+   "label": "book",
+   "years": 6.9,
+   "start_level": 1.0106,
+   "cagr": 0.0895,
+   "vol": 0.1037,
+   "sharpe": 0.912,
+   "maxdd": -0.1254,
+   "worst_year": -0.0117,
+   "neg_years": 1,
+   "worst_month": -0.0496,
+   "pos_months_pct": 0.659,
+   "k": 1.0001,
+   "matched_cagr": 0.0895,
+   "matched_sharpe": 0.912,
+   "matched_maxdd": -0.1255,
+   "matched_vol": 0.1037,
+   "turnover": 1.26
+  },
+  {
+   "label": "passive_two_fund",
+   "years": 6.9,
+   "start_level": 1.0042,
+   "cagr": 0.0044,
+   "vol": 0.1201,
+   "sharpe": 0.098,
+   "maxdd": -0.2962,
+   "worst_year": -0.1317,
+   "neg_years": 4,
+   "worst_month": -0.0484,
+   "pos_months_pct": 0.476,
+   "k": 0.8637,
+   "matched_cagr": 0.0046,
+   "matched_sharpe": 0.098,
+   "matched_maxdd": -0.2603,
+   "matched_vol": 0.1037,
+   "turnover": 0.06
+  },
+  {
+   "label": "passive_three_fund",
+   "years": 6.9,
+   "start_level": 1.0033,
+   "cagr": 0.0313,
+   "vol": 0.0917,
+   "sharpe": 0.395,
+   "maxdd": -0.1629,
+   "worst_year": -0.1101,
+   "neg_years": 4,
+   "worst_month": -0.0416,
+   "pos_months_pct": 0.524,
+   "k": 1.1306,
+   "matched_cagr": 0.0348,
+   "matched_sharpe": 0.395,
+   "matched_maxdd": -0.1827,
+   "matched_vol": 0.1037,
+   "turnover": 0.06
+  },
+  {
+   "label": "passive_all_eq",
+   "years": 6.9,
+   "start_level": 1.0077,
+   "cagr": -0.0065,
+   "vol": 0.2006,
+   "sharpe": 0.065,
+   "maxdd": -0.4668,
+   "worst_year": -0.2165,
+   "neg_years": 4,
+   "worst_month": -0.0819,
+   "pos_months_pct": 0.439,
+   "k": 0.5169,
+   "matched_cagr": 0.0014,
+   "matched_sharpe": 0.065,
+   "matched_maxdd": -0.2694,
+   "matched_vol": 0.1037,
+   "turnover": 0.01
+  },
+  {
+   "label": "passive_ew_pool",
+   "years": 6.9,
+   "start_level": 1.0082,
+   "cagr": 0.0243,
+   "vol": 0.191,
+   "sharpe": 0.226,
+   "maxdd": -0.3726,
+   "worst_year": -0.1788,
+   "neg_years": 3,
+   "worst_month": -0.109,
+   "pos_months_pct": 0.537,
+   "k": 0.5428,
+   "matched_cagr": 0.0175,
+   "matched_sharpe": 0.226,
+   "matched_maxdd": -0.2173,
+   "matched_vol": 0.1037,
+   "turnover": 0.2
+  }
+ ],
+ "best_passive": "passive_three_fund",
+ "pair": {
+  "against": "passive_three_fund",
+  "daily_mean_diff_bp": 2.1275,
+  "annualised_mean_diff_pct": 5.3614,
+  "ci_bp_per_day": [
+   -1.0996,
+   5.1865
+  ],
+  "ci_annualised_pct": [
+   -2.771,
+   13.07
+  ],
+  "block": 20,
+  "draws": 2000,
+  "seed": 20261129,
+  "se_daily_bp_iid": 1.7921,
+  "se_daily_bp_block": 1.6036,
+  "serial_correlation_inflation": 0.895,
+  "years_this_data_needs_to_prove_it": 29.6,
+  "verdict": "NOT_SEPARABLE",
+  "note": "difference of DAILY NET returns of the two RISK-MATCHED curves; the level gap is what the table prints, this is only the noise test"
+ },
+ "control": {
+  "source_face": "results\\etf_equity_alpha.json",
+  "published_all_classes_cagr": 0.0895,
+  "recomputed_cagr": 0.0895,
+  "gap_pp": 0.0,
+  "tolerance_pp": 0.05,
+  "verdict": "CONTROL_REPRODUCED"
+ },
+ "verdict": "BOOK_BEATS_THE_DUMB_BOOK",
+ "gold_leg": {
+  "mode": "named",
+  "members": [
+   "159934",
+   "518880",
+   "518800",
+   "159937"
+  ],
+  "n": 4
+ },
+ "honesty": [
+  "全窗只有 2020-2026 一段历史；五臂是同一批 K 线的五种切法，不是五次独立实验",
+  "池子=今天的 ETF 名单，幸存者偏差对这本书和傻瓜组合的债腿/金腿一样成立",
+  "债篮子也是今天的名单，所以它不是「当年在册」的债篮子",
+  "同波动是按日收益乘一个常数杠杆实现的，不是能交易的覆盖层；也没有借券成本",
+  "换手：这本书 1.26、傻瓜组合 0.01~0.20，成本都在各自序列里；这本书付得更多"
+ ]
+}
