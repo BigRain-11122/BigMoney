@@ -1,0 +1,1801 @@
+{
+ "face": "cb_print_locked_exit",
+ "generated_at": "2026-11-29T18:14:49+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "rows": 791526,
+  "codes": 1051,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "panel": {
+   "bytes_bytes": 25443561,
+   "mtime": 1795816534,
+   "path": "data/cb_panel.csv.gz"
+  }
+ },
+ "rules": {
+  "book": "双低 = close + conv_premium ; n_hold=20 ; rebal=20 日 ; 10.0bp/边 ; 相位 0",
+  "execution": "t 收盘出信号，t+1 收盘成交（与 cb_dual_low 同一条线）",
+  "buy_veto": "print-trust 不可用印刷不买（frozen-run>=2 / par-pinned>=80% / blank / no-row）",
+  "sell_lock": "同一判据：成交 bar 上不可信印刷卖不掉，仓位留到下次可卖",
+  "funding": "买入只花现金；锁仓饿住现金时按比例缩量，不借钱（缩量事件逐笔记账）"
+ },
+ "controls": {
+  "published_cell": {
+   "cell": {
+    "n_hold": 20,
+    "rebal": 20,
+    "cost_bp": 10.0
+   },
+   "published": {
+    "cagr": 0.07420217603337487,
+    "sharpe": 0.7639846764940392,
+    "maxdd": -0.22588481873937416,
+    "vol": 0.10069972208308624
+   },
+   "replay": {
+    "cagr": 0.07420217603337487,
+    "sharpe": 0.7639846764940401,
+    "maxdd": -0.22588481873937383,
+    "vol": 0.10069972208308622
+   },
+   "abs_diff": {
+    "cagr": 0.0,
+    "sharpe": 8.881784197001252e-16,
+    "maxdd": 3.3306690738754696e-16,
+    "vol": 1.3877787807814457e-17
+   },
+   "tolerance": 1e-09,
+   "ok": true
+  },
+  "r2280_books": {
+   "compared": true,
+   "ok": true,
+   "diff": {
+    "as_published.cagr": 0.0,
+    "as_published.sharpe": 1.2212453270876722e-15,
+    "as_published.maxdd": 3.3306690738754696e-16,
+    "as_published.vol": 2.7755575615628914e-17,
+    "print_usable_only.cagr": 0.0,
+    "print_usable_only.sharpe": 0.0,
+    "print_usable_only.maxdd": 0.0,
+    "print_usable_only.vol": 0.0
+   },
+   "why": "same cut-off, same rule -> both controls must match"
+  },
+  "funding_cap_noop": {
+   "as_published": 0,
+   "print_usable_only": 0,
+   "ok": true
+  }
+ },
+ "books": {
+  "as_published": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940401,
+   "maxdd": -0.22588481873937383,
+   "vol": 0.10069972208308622,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "arm": "as_published",
+   "veto_buy": false,
+   "lock_sell": false,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "rebalances": 141,
+   "avg_turnover_per_rebal": 0.6317832140725179,
+   "avg_holds": 20.0,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "final_equity": 4.00314051294077,
+   "cash_short_events": 0,
+   "book_years_locked": 0.0
+  },
+  "print_usable_only": {
+   "cagr": 0.07008417628537789,
+   "sharpe": 0.7161165865703936,
+   "maxdd": -0.23261202105788226,
+   "vol": 0.10226580594425125,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "arm": "print_usable_only",
+   "veto_buy": true,
+   "lock_sell": false,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "rebalances": 141,
+   "avg_turnover_per_rebal": 0.6417187295189092,
+   "avg_holds": 19.893617021276597,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "final_equity": 3.7160009928471927,
+   "cash_short_events": 0,
+   "book_years_locked": 0.0
+  },
+  "published_locked": {
+   "cagr": 0.07367257428488805,
+   "sharpe": 0.7622151271760693,
+   "maxdd": -0.22027577878564963,
+   "vol": 0.10022097984403171,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "arm": "published_locked",
+   "veto_buy": false,
+   "lock_sell": true,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "rebalances": 141,
+   "avg_turnover_per_rebal": 0.6159083883447657,
+   "avg_holds": 20.0,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "final_equity": 3.96506742046396,
+   "cash_short_events": 21,
+   "book_years_locked": 0.09645356501095778
+  },
+  "usable_locked": {
+   "cagr": 0.07649155301604904,
+   "sharpe": 0.7712932889191313,
+   "maxdd": -0.23219544282918847,
+   "vol": 0.10279336915766621,
+   "bars": 4711,
+   "years": 19.378507871321013,
+   "arm": "usable_locked",
+   "veto_buy": true,
+   "lock_sell": true,
+   "n_hold": 20,
+   "rebal": 20,
+   "phase": 0,
+   "cost_bp": 10.0,
+   "rebalances": 141,
+   "avg_turnover_per_rebal": 0.6106269718678115,
+   "avg_holds": 19.893617021276597,
+   "first_bar": "2007-07-12",
+   "last_bar": "2026-11-27",
+   "final_equity": 4.171749042539224,
+   "cash_short_events": 48,
+   "book_years_locked": 0.24819704882146393
+  }
+ },
+ "delta_buy_rule_unlocked": {
+  "cagr_pp": -0.4117999747996981,
+  "sharpe": -0.04786808992364655,
+  "vol_pp": 0.1566083861165024,
+  "maxdd_pp": -0.672720231850843,
+  "final_equity_ratio": -0.07172856390260463,
+  "parked": {
+   "mean_share": null,
+   "max_share": null,
+   "bars_with_parked": 0,
+   "bars": 0
+  }
+ },
+ "delta_buy_rule_locked": {
+  "cagr_pp": 0.28189787311609926,
+  "sharpe": 0.009078161743061974,
+  "vol_pp": 0.25723893136345016,
+  "maxdd_pp": -1.1919664043538836,
+  "final_equity_ratio": 0.052125626164278405,
+  "parked": {
+   "mean_share": null,
+   "max_share": null,
+   "bars_with_parked": 0,
+   "bars": 0
+  }
+ },
+ "delta_lock_on_dirty_book": {
+  "cagr_pp": -0.052960174848681874,
+  "sharpe": -0.0017695493179707977,
+  "vol_pp": -0.04787422390545165,
+  "maxdd_pp": 0.5609039953724193,
+  "final_equity_ratio": -0.009510805916937648,
+  "parked": {
+   "mean_share": null,
+   "max_share": null,
+   "bars_with_parked": 0,
+   "bars": 0
+  }
+ },
+ "verdict": "HONEST_EXITS_DO_NOT_MOVE_THE_HYGIENE_VERDICT",
+ "verdict_unlocked_control": "HONEST_EXITS_DO_NOT_MOVE_THE_HYGIENE_VERDICT",
+ "verdict_r2280_as_published": "PRINT_HYGIENE_DOES_NOT_MOVE_THE_BOOK",
+ "verdict_lock_word": "LOCKING_THE_BOX_DOES_NOT_MOVE_THE_BOOK",
+ "sign_flips_between_books": true,
+ "yearly": {
+  "2007": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "published_locked": 0.0,
+   "usable_locked": 0.0,
+   "buy_delta_unlocked_pp": 0.0,
+   "buy_delta_locked_pp": 0.0,
+   "lock_delta_pp": 0.0
+  },
+  "2008": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "published_locked": 0.0,
+   "usable_locked": 0.0,
+   "buy_delta_unlocked_pp": 0.0,
+   "buy_delta_locked_pp": 0.0,
+   "lock_delta_pp": 0.0
+  },
+  "2009": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "published_locked": 0.0,
+   "usable_locked": 0.0,
+   "buy_delta_unlocked_pp": 0.0,
+   "buy_delta_locked_pp": 0.0,
+   "lock_delta_pp": 0.0
+  },
+  "2010": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "published_locked": 0.0,
+   "usable_locked": 0.0,
+   "buy_delta_unlocked_pp": 0.0,
+   "buy_delta_locked_pp": 0.0,
+   "lock_delta_pp": 0.0
+  },
+  "2011": {
+   "as_published": 0.0,
+   "print_usable_only": 0.0,
+   "published_locked": 0.0,
+   "usable_locked": 0.0,
+   "buy_delta_unlocked_pp": 0.0,
+   "buy_delta_locked_pp": 0.0,
+   "lock_delta_pp": 0.0
+  },
+  "2012": {
+   "as_published": -0.005624044458833688,
+   "print_usable_only": -0.008395043766359911,
+   "published_locked": -0.005624044458833688,
+   "usable_locked": -0.006920679894024451,
+   "buy_delta_unlocked_pp": -0.2770999307526223,
+   "buy_delta_locked_pp": -0.12966354351907627,
+   "lock_delta_pp": 0.0
+  },
+  "2013": {
+   "as_published": 0.042253318925090655,
+   "print_usable_only": 0.030553566323658243,
+   "published_locked": 0.03753285648570959,
+   "usable_locked": 0.03918726644217729,
+   "buy_delta_unlocked_pp": -1.1699752601432412,
+   "buy_delta_locked_pp": 0.16544099564677062,
+   "lock_delta_pp": -0.4720462439381068
+  },
+  "2014": {
+   "as_published": 0.4582288191515236,
+   "print_usable_only": 0.48893860077245543,
+   "published_locked": 0.46400974114108573,
+   "usable_locked": 0.49475716129088343,
+   "buy_delta_unlocked_pp": 3.0709781620931853,
+   "buy_delta_locked_pp": 3.07474201497977,
+   "lock_delta_pp": 0.5780921989562149
+  },
+  "2015": {
+   "as_published": 0.2463449385478731,
+   "print_usable_only": 0.163597471446157,
+   "published_locked": 0.24634493854787265,
+   "usable_locked": 0.27024661063383215,
+   "buy_delta_unlocked_pp": -8.274746710171609,
+   "buy_delta_locked_pp": 2.39016720859595,
+   "lock_delta_pp": -4.440892098500626e-14
+  },
+  "2016": {
+   "as_published": -0.006174688755729907,
+   "print_usable_only": -0.014002103771727281,
+   "published_locked": -0.006174688755729907,
+   "usable_locked": -0.007942389792624183,
+   "buy_delta_unlocked_pp": -0.7827415015997374,
+   "buy_delta_locked_pp": -0.17677010368942758,
+   "lock_delta_pp": 0.0
+  },
+  "2017": {
+   "as_published": -0.04506331911277173,
+   "print_usable_only": -0.03553449039037537,
+   "published_locked": -0.045063319112771616,
+   "usable_locked": -0.03490870073107899,
+   "buy_delta_unlocked_pp": 0.9528828722396354,
+   "buy_delta_locked_pp": 1.0154618381692626,
+   "lock_delta_pp": 1.1102230246251565e-14
+  },
+  "2018": {
+   "as_published": -0.009610532221684065,
+   "print_usable_only": -0.011164030955161386,
+   "published_locked": -0.013208109116295108,
+   "usable_locked": -0.01593619911263955,
+   "buy_delta_unlocked_pp": -0.1553498733477321,
+   "buy_delta_locked_pp": -0.27280899963444405,
+   "lock_delta_pp": -0.3597576894611043
+  },
+  "2019": {
+   "as_published": 0.4490107284567766,
+   "print_usable_only": 0.428869752037389,
+   "published_locked": 0.4490107284567766,
+   "usable_locked": 0.46051336163002965,
+   "buy_delta_unlocked_pp": -2.0140976419387613,
+   "buy_delta_locked_pp": 1.1502633173253063,
+   "lock_delta_pp": 0.0
+  },
+  "2020": {
+   "as_published": 0.12101798876256664,
+   "print_usable_only": 0.10917340905285933,
+   "published_locked": 0.12101798876256775,
+   "usable_locked": 0.11131250602230391,
+   "buy_delta_unlocked_pp": -1.1844579709707315,
+   "buy_delta_locked_pp": -0.9705482740263838,
+   "lock_delta_pp": 1.1102230246251565e-13
+  },
+  "2021": {
+   "as_published": 0.3482987216706266,
+   "print_usable_only": 0.3523717975109477,
+   "published_locked": 0.34271469178114367,
+   "usable_locked": 0.34281348850529136,
+   "buy_delta_unlocked_pp": 0.40730758403211276,
+   "buy_delta_locked_pp": 0.009879672414769836,
+   "lock_delta_pp": -0.5584029889482922
+  },
+  "2022": {
+   "as_published": -0.030052243569579695,
+   "print_usable_only": -0.03427203325447781,
+   "published_locked": -0.030088988325714716,
+   "usable_locked": -0.03708429248510692,
+   "buy_delta_unlocked_pp": -0.4219789684898112,
+   "buy_delta_locked_pp": -0.6995304159392202,
+   "lock_delta_pp": -0.003674475613502093
+  },
+  "2023": {
+   "as_published": -0.014470363774501283,
+   "print_usable_only": -0.01640704460924003,
+   "published_locked": -0.017084620307687093,
+   "usable_locked": -0.015043271818994342,
+   "buy_delta_unlocked_pp": -0.19366808347387465,
+   "buy_delta_locked_pp": 0.20413484886927513,
+   "lock_delta_pp": -0.26142565331858103
+  },
+  "2024": {
+   "as_published": 0.28880600536018153,
+   "print_usable_only": 0.273057035670909,
+   "published_locked": 0.2831710393967801,
+   "usable_locked": 0.2726027130063131,
+   "buy_delta_unlocked_pp": -1.574896968927253,
+   "buy_delta_locked_pp": -1.0568326390467009,
+   "lock_delta_pp": -0.5634965963401406
+  },
+  "2025": {
+   "as_published": 0.03867965794455408,
+   "print_usable_only": 0.07037193200124614,
+   "published_locked": 0.03679334222999864,
+   "usable_locked": 0.05522656014521621,
+   "buy_delta_unlocked_pp": 3.169227405669206,
+   "buy_delta_locked_pp": 1.843321791521757,
+   "lock_delta_pp": -0.1886315714555442
+  },
+  "2026": {
+   "as_published": -0.19320193967264365,
+   "print_usable_only": -0.19543882817850888,
+   "published_locked": -0.18695798620079207,
+   "usable_locked": -0.18594870653670126,
+   "buy_delta_unlocked_pp": -0.2236888505865231,
+   "buy_delta_locked_pp": 0.1009279664090812,
+   "lock_delta_pp": 0.6243953471851582
+  }
+ },
+ "locked_accounting": {
+  "as_published": {
+   "blocked_events": 0,
+   "blocked_rebalances": 0,
+   "rebalances": 141,
+   "book_years_locked": 0.0,
+   "mean_stuck_share": 0.027136186994747076,
+   "max_stuck_share": 0.2947839197297399,
+   "bars_with_stuck": 1496,
+   "cash_short_events": 0,
+   "delist_exits": 0,
+   "releases": {
+    "n": 0,
+    "with_return": 0
+   }
+  },
+  "print_usable_only": {
+   "blocked_events": 0,
+   "blocked_rebalances": 0,
+   "rebalances": 141,
+   "book_years_locked": 0.0,
+   "mean_stuck_share": 0.011551683335108701,
+   "max_stuck_share": 0.28748166626081145,
+   "bars_with_stuck": 773,
+   "cash_short_events": 0,
+   "delist_exits": 0,
+   "releases": {
+    "n": 0,
+    "with_return": 0
+   }
+  },
+  "published_locked": {
+   "blocked_events": 23,
+   "blocked_rebalances": 21,
+   "rebalances": 141,
+   "book_years_locked": 0.09645356501095778,
+   "mean_stuck_share": 0.02951529306153016,
+   "max_stuck_share": 0.2956660916877711,
+   "bars_with_stuck": 1595,
+   "cash_short_events": 21,
+   "delist_exits": 10,
+   "releases": {
+    "n": 7,
+    "with_return": 7,
+    "mean_return_pct": -0.14550816819216392,
+    "median_return_pct": 0.0,
+    "n_up": 1,
+    "n_flat": 5,
+    "n_down": 1,
+    "mean_sessions_locked": 42.714285714285715,
+    "median_sessions_locked": 31,
+    "max_sessions_locked": 63,
+    "worst": [
+     {
+      "code": "113502",
+      "since": "2018-03-20",
+      "released": "2018-05-21",
+      "sessions_locked": 62,
+      "return_pct": -3.4444331881268275,
+      "book": "published_locked"
+     },
+     {
+      "code": "110009",
+      "since": "2013-01-11",
+      "released": "2013-03-15",
+      "sessions_locked": 63,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     },
+     {
+      "code": "110009",
+      "since": "2013-04-16",
+      "released": "2013-05-17",
+      "sessions_locked": 31,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     },
+     {
+      "code": "113502",
+      "since": "2018-01-16",
+      "released": "2018-02-13",
+      "sessions_locked": 28,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     },
+     {
+      "code": "127033",
+      "since": "2025-10-21",
+      "released": "2025-12-16",
+      "sessions_locked": 56,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     }
+    ],
+    "best": [
+     {
+      "code": "128002",
+      "since": "2014-02-17",
+      "released": "2014-03-17",
+      "sessions_locked": 28,
+      "return_pct": 2.42587601078168,
+      "book": "published_locked"
+     },
+     {
+      "code": "110009",
+      "since": "2013-01-11",
+      "released": "2013-03-15",
+      "sessions_locked": 63,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     },
+     {
+      "code": "110009",
+      "since": "2013-04-16",
+      "released": "2013-05-17",
+      "sessions_locked": 31,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     },
+     {
+      "code": "113502",
+      "since": "2018-01-16",
+      "released": "2018-02-13",
+      "sessions_locked": 28,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     },
+     {
+      "code": "127033",
+      "since": "2025-10-21",
+      "released": "2025-12-16",
+      "sessions_locked": 56,
+      "return_pct": 0.0,
+      "book": "published_locked"
+     }
+    ]
+   }
+  },
+  "usable_locked": {
+   "blocked_events": 61,
+   "blocked_rebalances": 48,
+   "rebalances": 141,
+   "book_years_locked": 0.24819704882146393,
+   "mean_stuck_share": 0.020101382884070398,
+   "max_stuck_share": 0.2924298490210669,
+   "bars_with_stuck": 1195,
+   "cash_short_events": 48,
+   "delist_exits": 22,
+   "releases": {
+    "n": 10,
+    "with_return": 10,
+    "mean_return_pct": 7.257433510833357,
+    "median_return_pct": 3.6734693877551017,
+    "n_up": 6,
+    "n_flat": 0,
+    "n_down": 4,
+    "mean_sessions_locked": 56.5,
+    "median_sessions_locked": 57,
+    "max_sessions_locked": 125,
+    "worst": [
+     {
+      "code": "128022",
+      "since": "2018-05-21",
+      "released": "2018-06-19",
+      "sessions_locked": 29,
+      "return_pct": -11.214953271028039,
+      "book": "usable_locked"
+     },
+     {
+      "code": "113502",
+      "since": "2018-01-16",
+      "released": "2018-05-21",
+      "sessions_locked": 125,
+      "return_pct": -3.4444331881268275,
+      "book": "usable_locked"
+     },
+     {
+      "code": "110007",
+      "since": "2014-05-15",
+      "released": "2014-07-11",
+      "sessions_locked": 57,
+      "return_pct": -0.7571508693213658,
+      "book": "usable_locked"
+     },
+     {
+      "code": "110012",
+      "since": "2012-08-14",
+      "released": "2012-11-13",
+      "sessions_locked": 91,
+      "return_pct": -0.545454545454549,
+      "book": "usable_locked"
+     },
+     {
+      "code": "128002",
+      "since": "2014-02-17",
+      "released": "2014-03-17",
+      "sessions_locked": 28,
+      "return_pct": 2.42587601078168,
+      "book": "usable_locked"
+     }
+    ],
+    "best": [
+     {
+      "code": "128043",
+      "since": "2019-04-15",
+      "released": "2019-05-16",
+      "sessions_locked": 31,
+      "return_pct": 41.248137435358046,
+      "book": "usable_locked"
+     },
+     {
+      "code": "113003",
+      "since": "2013-06-19",
+      "released": "2013-09-11",
+      "sessions_locked": 84,
+      "return_pct": 21.125478054999114,
+      "book": "usable_locked"
+     },
+     {
+      "code": "128007",
+      "since": "2014-12-08",
+      "released": "2015-01-07",
+      "sessions_locked": 30,
+      "return_pct": 14.296599754199102,
+      "book": "usable_locked"
+     },
+     {
+      "code": "123007",
+      "since": "2018-03-20",
+      "released": "2018-05-21",
+      "sessions_locked": 62,
+      "return_pct": 5.766766339171303,
+      "book": "usable_locked"
+     },
+     {
+      "code": "113595",
+      "since": "2020-11-06",
+      "released": "2020-12-04",
+      "sessions_locked": 28,
+      "return_pct": 3.6734693877551017,
+      "book": "usable_locked"
+     }
+    ]
+   }
+  }
+ },
+ "worst_blocks": [
+  {
+   "bar": "2022-12-26",
+   "code": "128022",
+   "value": 0.24043523163206637,
+   "share": 0.06465658484403695,
+   "since": "2022-12-26",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2014-02-17",
+   "code": "128002",
+   "value": 0.0658420105992013,
+   "share": 0.06258249022538796,
+   "since": "2014-02-17",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2026-06-18",
+   "code": "127026",
+   "value": 0.2624532112885064,
+   "share": 0.059978652927875034,
+   "since": "2026-06-18",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2024-04-24",
+   "code": "127063",
+   "value": 0.21700380151688387,
+   "share": 0.059126995918098925,
+   "since": "2024-04-24",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2026-11-16",
+   "code": "127033",
+   "value": 0.21923889717454126,
+   "share": 0.05404953526384756,
+   "since": "2026-09-11",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2021-02-01",
+   "code": "113008",
+   "value": 0.1414171632216482,
+   "share": 0.05282519256892737,
+   "since": "2021-02-01",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2026-10-19",
+   "code": "127033",
+   "value": 0.21923889717454126,
+   "share": 0.05226950581124089,
+   "since": "2026-09-11",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2026-03-20",
+   "code": "127033",
+   "value": 0.245828527364508,
+   "share": 0.05215291075028154,
+   "since": "2026-03-20",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2026-09-11",
+   "code": "127033",
+   "value": 0.21923889717454126,
+   "share": 0.050734166655982765,
+   "since": "2026-09-11",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2025-10-21",
+   "code": "127033",
+   "value": 0.2417624271278112,
+   "share": 0.05068621692994435,
+   "since": "2025-10-21",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2025-07-21",
+   "code": "127043",
+   "value": 0.2413837920925035,
+   "share": 0.05059423970511408,
+   "since": "2025-07-21",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2013-04-16",
+   "code": "110009",
+   "value": 0.05268114174896854,
+   "share": 0.05010756117334308,
+   "since": "2013-04-16",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2025-11-18",
+   "code": "127033",
+   "value": 0.2417624271278112,
+   "share": 0.04963897264619877,
+   "since": "2025-10-21",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2018-01-16",
+   "code": "113502",
+   "value": 0.0902516315198383,
+   "share": 0.04947253685164906,
+   "since": "2018-01-16",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2026-02-12",
+   "code": "127039",
+   "value": 0.24100937749766949,
+   "share": 0.04901981476305783,
+   "since": "2026-02-12",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2018-04-19",
+   "code": "113502",
+   "value": 0.09186401010275475,
+   "share": 0.04855916544363646,
+   "since": "2018-03-20",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2018-03-20",
+   "code": "113502",
+   "value": 0.09186401010275475,
+   "share": 0.04851015473244712,
+   "since": "2018-03-20",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2013-01-11",
+   "code": "110009",
+   "value": 0.0487137473685732,
+   "share": 0.04841649787506184,
+   "since": "2013-01-11",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2025-07-21",
+   "code": "123204",
+   "value": 0.2256058292458763,
+   "share": 0.047287165823307116,
+   "since": "2025-07-21",
+   "book": "published_locked"
+  },
+  {
+   "bar": "2013-02-08",
+   "code": "110009",
+   "value": 0.0487137473685732,
+   "share": 0.045011083783441805,
+   "since": "2013-01-11",
+   "book": "published_locked"
+  }
+ ],
+ "rebalances": [
+  {
+   "bar": "2012-07-17",
+   "signal_bar": "2012-07-16",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2012-08-14",
+   "signal_bar": "2012-08-13",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2012-09-11",
+   "signal_bar": "2012-09-10",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2012-10-16",
+   "signal_bar": "2012-10-15",
+   "published_picks": 20,
+   "published_bad_in_top": 3,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2012-11-13",
+   "signal_bar": "2012-11-12",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2012-12-11",
+   "signal_bar": "2012-12-10",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-01-11",
+   "signal_bar": "2013-01-10",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2013-02-08",
+   "signal_bar": "2013-02-07",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2013-03-15",
+   "signal_bar": "2013-03-14",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-04-16",
+   "signal_bar": "2013-04-15",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2013-05-17",
+   "signal_bar": "2013-05-16",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-06-19",
+   "signal_bar": "2013-06-18",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-07-17",
+   "signal_bar": "2013-07-16",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-09-11",
+   "signal_bar": "2013-09-10",
+   "published_picks": 20,
+   "published_bad_in_top": 3,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-10-18",
+   "signal_bar": "2013-10-17",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-11-15",
+   "signal_bar": "2013-11-14",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2013-12-13",
+   "signal_bar": "2013-12-12",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-01-13",
+   "signal_bar": "2014-01-10",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-02-17",
+   "signal_bar": "2014-02-14",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2014-03-17",
+   "signal_bar": "2014-03-14",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-04-15",
+   "signal_bar": "2014-04-14",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-05-15",
+   "signal_bar": "2014-05-14",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-06-13",
+   "signal_bar": "2014-06-12",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-07-11",
+   "signal_bar": "2014-07-10",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-08-08",
+   "signal_bar": "2014-08-07",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-09-05",
+   "signal_bar": "2014-09-04",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-10-13",
+   "signal_bar": "2014-10-10",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-11-10",
+   "signal_bar": "2014-11-07",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2014-12-08",
+   "signal_bar": "2014-12-05",
+   "published_picks": 20,
+   "published_bad_in_top": 3,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2015-01-07",
+   "signal_bar": "2015-01-06",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2015-02-04",
+   "signal_bar": "2015-02-03",
+   "published_picks": 20,
+   "published_bad_in_top": 4,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2017-11-20",
+   "signal_bar": "2017-11-17",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2017-12-18",
+   "signal_bar": "2017-12-15",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-01-16",
+   "signal_bar": "2018-01-15",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2018-02-13",
+   "signal_bar": "2018-02-12",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-03-20",
+   "signal_bar": "2018-03-19",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2018-04-19",
+   "signal_bar": "2018-04-18",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2018-05-21",
+   "signal_bar": "2018-05-18",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-06-19",
+   "signal_bar": "2018-06-15",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-07-17",
+   "signal_bar": "2018-07-16",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-08-14",
+   "signal_bar": "2018-08-13",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-09-11",
+   "signal_bar": "2018-09-10",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-10-17",
+   "signal_bar": "2018-10-16",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-11-14",
+   "signal_bar": "2018-11-13",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2018-12-12",
+   "signal_bar": "2018-12-11",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-01-11",
+   "signal_bar": "2019-01-10",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-02-15",
+   "signal_bar": "2019-02-14",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-03-15",
+   "signal_bar": "2019-03-14",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-04-15",
+   "signal_bar": "2019-04-12",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-05-16",
+   "signal_bar": "2019-05-15",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-06-14",
+   "signal_bar": "2019-06-13",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-07-12",
+   "signal_bar": "2019-07-11",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-08-09",
+   "signal_bar": "2019-08-08",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-09-06",
+   "signal_bar": "2019-09-05",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-10-14",
+   "signal_bar": "2019-10-11",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-11-11",
+   "signal_bar": "2019-11-08",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2019-12-09",
+   "signal_bar": "2019-12-06",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-01-07",
+   "signal_bar": "2020-01-06",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-02-12",
+   "signal_bar": "2020-02-11",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-03-11",
+   "signal_bar": "2020-03-10",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-04-09",
+   "signal_bar": "2020-04-08",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-05-12",
+   "signal_bar": "2020-05-11",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-06-09",
+   "signal_bar": "2020-06-08",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-07-09",
+   "signal_bar": "2020-07-08",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-08-06",
+   "signal_bar": "2020-08-05",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-09-03",
+   "signal_bar": "2020-09-02",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-10-09",
+   "signal_bar": "2020-09-30",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-11-06",
+   "signal_bar": "2020-11-05",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2020-12-04",
+   "signal_bar": "2020-12-03",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-01-04",
+   "signal_bar": "2020-12-31",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-02-01",
+   "signal_bar": "2021-01-29",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2021-03-08",
+   "signal_bar": "2021-03-05",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-04-06",
+   "signal_bar": "2021-04-02",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-05-07",
+   "signal_bar": "2021-05-06",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-06-04",
+   "signal_bar": "2021-06-03",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-07-05",
+   "signal_bar": "2021-07-02",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-08-02",
+   "signal_bar": "2021-07-30",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-08-30",
+   "signal_bar": "2021-08-27",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-09-29",
+   "signal_bar": "2021-09-28",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-11-03",
+   "signal_bar": "2021-11-02",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-12-01",
+   "signal_bar": "2021-11-30",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2021-12-29",
+   "signal_bar": "2021-12-28",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-01-27",
+   "signal_bar": "2022-01-26",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-03-03",
+   "signal_bar": "2022-03-02",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-03-31",
+   "signal_bar": "2022-03-30",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-05-05",
+   "signal_bar": "2022-04-29",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-06-02",
+   "signal_bar": "2022-06-01",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-07-01",
+   "signal_bar": "2022-06-30",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-07-29",
+   "signal_bar": "2022-07-28",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-08-26",
+   "signal_bar": "2022-08-25",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-09-26",
+   "signal_bar": "2022-09-23",
+   "published_picks": 20,
+   "published_bad_in_top": 3,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-10-31",
+   "signal_bar": "2022-10-28",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-11-28",
+   "signal_bar": "2022-11-25",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2022-12-26",
+   "signal_bar": "2022-12-23",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2023-01-31",
+   "signal_bar": "2023-01-30",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-02-28",
+   "signal_bar": "2023-02-27",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-03-28",
+   "signal_bar": "2023-03-27",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-04-26",
+   "signal_bar": "2023-04-25",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-05-29",
+   "signal_bar": "2023-05-26",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-06-28",
+   "signal_bar": "2023-06-27",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-07-26",
+   "signal_bar": "2023-07-25",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-08-23",
+   "signal_bar": "2023-08-22",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-09-20",
+   "signal_bar": "2023-09-19",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-10-26",
+   "signal_bar": "2023-10-25",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-11-23",
+   "signal_bar": "2023-11-22",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2023-12-21",
+   "signal_bar": "2023-12-20",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-01-19",
+   "signal_bar": "2024-01-18",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-02-26",
+   "signal_bar": "2024-02-23",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-03-25",
+   "signal_bar": "2024-03-22",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-04-24",
+   "signal_bar": "2024-04-23",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2024-05-27",
+   "signal_bar": "2024-05-24",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-06-25",
+   "signal_bar": "2024-06-24",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-07-23",
+   "signal_bar": "2024-07-22",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-08-20",
+   "signal_bar": "2024-08-19",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-09-19",
+   "signal_bar": "2024-09-18",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-10-24",
+   "signal_bar": "2024-10-23",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-11-21",
+   "signal_bar": "2024-11-20",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2024-12-19",
+   "signal_bar": "2024-12-18",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-01-17",
+   "signal_bar": "2025-01-16",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-02-24",
+   "signal_bar": "2025-02-21",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-03-24",
+   "signal_bar": "2025-03-21",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-04-22",
+   "signal_bar": "2025-04-21",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 2
+  },
+  {
+   "bar": "2025-05-23",
+   "signal_bar": "2025-05-22",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-06-23",
+   "signal_bar": "2025-06-20",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-07-21",
+   "signal_bar": "2025-07-18",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 2
+  },
+  {
+   "bar": "2025-08-18",
+   "signal_bar": "2025-08-15",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-09-15",
+   "signal_bar": "2025-09-12",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2025-10-21",
+   "signal_bar": "2025-10-20",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2025-11-18",
+   "signal_bar": "2025-11-17",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2025-12-16",
+   "signal_bar": "2025-12-15",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2026-01-15",
+   "signal_bar": "2026-01-14",
+   "published_picks": 20,
+   "published_bad_in_top": 3,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2026-02-12",
+   "signal_bar": "2026-02-11",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2026-03-20",
+   "signal_bar": "2026-03-19",
+   "published_picks": 20,
+   "published_bad_in_top": 0,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2026-04-20",
+   "signal_bar": "2026-04-17",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2026-05-21",
+   "signal_bar": "2026-05-20",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2026-06-18",
+   "signal_bar": "2026-06-17",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2026-07-17",
+   "signal_bar": "2026-07-16",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2026-08-14",
+   "signal_bar": "2026-08-13",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 0
+  },
+  {
+   "bar": "2026-09-11",
+   "signal_bar": "2026-09-10",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2026-10-19",
+   "signal_bar": "2026-10-16",
+   "published_picks": 20,
+   "published_bad_in_top": 2,
+   "published_blocked_sells": 1
+  },
+  {
+   "bar": "2026-11-16",
+   "signal_bar": "2026-11-13",
+   "published_picks": 20,
+   "published_bad_in_top": 1,
+   "published_blocked_sells": 1
+  }
+ ],
+ "caveats": [
+  "面板无成交量/额/笔数：「不可信印刷」是从不动的收盘推出来的，不是观测到的停牌。",
+  "锁仓臂的冻结名仍按最后印刷估值（0% 变动）——本面量的是「卖不掉」，不是「该值多少」。",
+  "退市仓仍按最后收盘清算（cb_dual_low 原规则），并单列计数；未把它当免费出场。",
+  "一条规则带（80..200、剔深实值）、一档成本（10bp/边）、相位 0：这是流动性记账问题，不是参数搜索。",
+  "usable_locked 与 published_locked 的差仍含权重效应（1/17 vs 1/20 之类），r2280 的 cash_fill 变体已单独量过。"
+ ],
+ "not_measured": [
+  "没有回答「停牌期间该按什么价估值」——只问卖得掉卖不掉。",
+  "没有量「买不进量」（面板无成交额），只量「卖不掉价」。",
+  "没有把流动性闸接进 cb_book_ticket_floor / cb_dual_low（共享面，本轮 contention 让路）。"
+ ]
+}
