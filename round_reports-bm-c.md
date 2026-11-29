@@ -3660,3 +3660,11 @@ esearch/BENCH-CMDTY-IMPACT-FUNDING.md、qa/cmdty-impact-funding-r2305.md。
 **捕获律（本轮方法论）**：「要不要让路」这类判据，先问它量的是**能力**还是**行为**；量行为的判据必须给出可复核的三个数（采样窗口/阈值/观测值），并留一个能强制回严格读的开关做负控。已入卡 E-20261130-r2307。
 
 **顺带一条观察（不改，留给下轮）**：`Tools/card_ledger_guard.py` 的卡号正则只认 `E<3位数字>`，而近十张卡用的是 `E-<日期>-r<轮号>` 形态——这批卡对「卡消失」这条守卫是不可见的（本轮实测 head=656/tree=656 与新增卡无关）。这是守卫射程的老洞，属 r1861「守卫只能按它看得懂的字母表判」同族，记作下轮候选。
+
+**r2307 送达自证**：commit **cbdceca96b** 已推 origin/main（b9ef4f2c65..cbdceca96b，push rc0，未用 `--no-verify`）；`git rev-list --left-right --count origin/main...HEAD` = **0 0**；`git ls-tree -r --name-only origin/main` 四件产物全部在位（Tools/repo_write_contention.py / results/_repo_write_contention.bm-c.json / qa/contention-peer-idle-r2307.md / knowledge/METHODOLOGY_ASSETS.md）→ **本地未达 origin commit 数=0**。定向 add 8 件（peer 未提交的 30+ 张共享面脏件全程未暂存；`results/_smoke_r2307.out.txt` 被 .gitignore 挡下，属本地证据日志）。
+
+**S7 收尾实况**：`Bigmoney-IterationLoop` **正在运行**（下次 03:55）／`Bigmoney-LoopWatchdog` **就绪**（下次 03:56），两者经 `Tools/Invoke-SilentExe.ps1` 零窗查询；**登录状态仍是 InteractiveToken**（r2306 已记，本轮未动——重注册会打断正在跑的本轮实例，P0 顺延）。pre-commit / pre-push 爪在岗（本次提交未被拦）。`Tools/gpu_face.py apply` 用单次 nvidia-smi 探针统一了 40 个 GPU 键（6% / 1846 MiB used of 16384 MiB），`audit` findings=[]。
+
+**本轮未做（承接上节）**：全量冒烟 170 s 截断（207 行 0 FAIL）、S6 全链未跑、12 张 bm-a 单写面未接管。
+
+**记忆面处置**：本轮方法论已入卡 `knowledge/METHODOLOGY_ASSETS.md` E-20261130-r2307（git 正典）；仓根 `CODELY.md` 已过 50 KB 水位，单条追加会触发当窗热冷整编，故取卡不取行，留给下一次整编窗一并处理。
