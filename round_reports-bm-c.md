@@ -3836,3 +3836,24 @@ esearch/*-BOARD.md 等自动面改动属调度器/审计自写面，随同一次
 
 **S7 收口实况**：`register_loop_task` phase ok（pin=0 no-op，下次 06:45）；`Bigmoney-LoopWatchdog` 就绪、下次 06:46，**登录状态仍是「只使用交互方式」(InteractiveToken)**——S4U 需一次管理员提权，属 r2311 起 carried 的 P0，非本轮引入；pre-commit / pre-push 两爪 LF 归一后 **MATCH**；`attrition_ledger_guard scan` CLEAN（4 账本，2 处历史缩行 healed）；孤儿面=0。
 **送达核验**：commit `0b164f9bde` 已推，`fetch` 后 HEAD vs origin/main = **0/0**，`ls-tree origin/main` 三件在位；heartbeat 由规范写手 `Tools/heartbeat_write.py apply` 写（merge-only，ack 面 337 未缩），`heartbeat_epoch_utc` int、`clock_read`/`ts` 均 T 分隔 ISO8601。本地未达 origin commit 数=**0**。
+
+## r2313 (2026-11-30 06:50-07:15 bm-c) — watermark: GREEN (results/watermark_red.json red=false lane=healthy, 07:04 采样 py 0.1%/CPU 91%=冒烟在跑) · 孤儿面=0 · 本地未达 origin commit 数=0
+
+**当前活**：无竞争窗（contention rc0 `PEER_IDLE_ALIVE`：对端 pid 52748 存活 31.9h、0 repo 子进程、重叠窗内 0 张共享面写）内做产品——把 r2312 建了却没接线、且自己那条冒烟腿一直读红的面收干净。
+**最近实物**：`scripts/ceo_live_usage.py` 三条 CLI 出生站腿（selftest ALL PASS）＋ `scripts/bench_cmdty_impact_funding.py` 16 腿 ＋ 两片面接链（`bench_cmdty_impact_funding`、`smoke_negcontrol_vacuity`）4/4 rc0 @2026-11-30T07:09:33。
+**下个里程碑**：全量冒烟在新树上跑完清零（pid 68760 是在改动之前起的，见下「没做」）——≤48h。
+
+**轮首事实**：contention `rc=0`（证据 `results/_repo_write_contention.bm-c.json`）；孤儿面=0（py_faces 4, resident 1）；`fleet/orders` 121 件 / ack 337 → **未回执 0**；集团 `docs/decisions.md` origin blob 250,586B sha `79e3083b…` == 水位 → 零新决策；`fetch` 后 HEAD vs origin/main = 0/0；轮首脏树 112 件（对端 06:14 的代码改动 + 06:22 的再生面，从未提交）。
+
+**本轮的真发现（两条，都是「面在、腿在、词不通」）**：
+① `python scripts/ceo_live_usage.py --selftest` **把 CEO 页重发了**（07:01，state=RED 那一版）——`main()` 只认两个裸词，其余一律落到 `run()`，而 `run()` 就是发布。仓库里十来个脚本用 `--selftest` 这个拼法，于是任何链腿/冒烟腿拼错一个词，都会静默改共享面而不是当场红。
+② r2312 那条红腿不是面坏：`bench_cmdty_impact_funding` 的冒烟腿传 `--selftest`、脚本只认 `selftest`，面自 06:22 起一直带着 `check OK / 2 arm(s) / COSTS_WERE_NEVER_THE_GAP`，却连着两轮被判红。
+
+**落地**（全部实跑，证据 `qa/ceo-page-cli-contract-r2313.md`）：两条命令面归一破折号 + 白名单（不认识的词 usage + rc2）；`ceo_live_usage` 加三条出生站腿（把 `run`/`selftest` 换成哨兵，`finally` 复原，钉死「打字错→拒／`--selftest`→测／裸调用→发」三路分派）；两片面接链（前者=r1282 孤儿面：答案簿自 r2306 引用它却无人再 derive；后者排在 `ceo_page_answer_book` 之后，因为它同时读页和簿）。
+
+**一条诚实推论**：07:01 那次重画把 `smoke_negcontrol_vacuity` 的判词从 `VACUOUS_AND_FIX_SPEAKS` 翻成 `PUBLISHED_CONTROLS_SPEAK`（`page_generation == book_generation == 06:22:29`）——**r2312 那两条「negative control: []」红的病根是页比簿老一趟，不是谓词坏**。这不是我「修好了负控」，是判据今天真的成立了；面按 STALE 契约重出，风险类别由它每周继续量。
+
+**没做（如实记）**：①全量冒烟 pid 68760 于 06:58 启动（改动之前），341→376 腿持续前进、单条腿全部 PASS，但它的第 140 腿（impact+funding）是用**旧脚本**跑的，属陈旧红，已由 `--selftest` 16/16 单点复验；**下一轮禁再起第二条冒烟**，等它 tail 或收掉再跑；②`Bigmoney-LoopWatchdog` 的 S4U 仍被拒（`拒绝访问`）→ 停在 InteractiveToken，r2311 起 carried，需一次提权窗；③S6 链本轮只跑 `--only` 两批（1 腿 + 4 腿 rc0），全链未跑——对端 06:21 那次也只跑到 `cash_shelf_build_out_plan`。
+
+**S7 收口实况**：`register_loop_task` phase ok（pin=0 no-op，下次 07:10）；`Bigmoney-LoopWatchdog` 已重建、S4U 拒（carried）；pre-commit / pre-push 两爪 LF 归一后 **MATCH**；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；`pool_dualrun_reconcile` ZERO-DRIFT streak 51（cutoff 2026-11-26）；`compute_audit` rc0 flags=pool_starvation,supply_floor（既有 standing：calendar cause、4 候选全被拒，非本轮引入）；孤儿面=0。
+**送达核验**：commit `b0b7cc8c4c` 已推，`fetch` 后 HEAD vs origin/main = **0/0**，`ls-tree origin/main` 三件在位；心跳由规范写手 `Tools/heartbeat_write.py apply` 写（merge-only，ack 337 未缩，62 条 heartbeat-only 保留）。本地未达 origin commit 数=**0**。
