@@ -3016,6 +3016,15 @@ LEGS = [
     ("bench_cmdty_open_capital",
      ["python", "scripts/bench_cmdty_open_capital.py", "--check"],
      ["python", "scripts/bench_cmdty_open_capital.py"]),
+    # r2312: the commodity book's two decided-but-never-charged costs (impact curve +
+    # margin funding) were priced by this face at 03:07 today and the answer book has
+    # quoted its numbers since r2306 -- but nothing re-derived it, so a new futures bar
+    # would leave the book printing yesterday's charges with every other leg green (the
+    # r1282 orphan class). Its check now speaks STALE when the panel runs past the bar it
+    # priced, so the rebuild is paid for exactly on the trip a bar lands.
+    ("bench_cmdty_impact_funding",
+     ["python", "scripts/bench_cmdty_impact_funding.py", "check"],
+     ["python", "scripts/bench_cmdty_impact_funding.py", "run"]),
     ("bench_verdict_book",
      ["python", "scripts/bench_verdict_book.py", "--verify"],
      ["python", "scripts/bench_verdict_book.py"]),
@@ -3028,6 +3037,16 @@ LEGS = [
     ("ceo_page_answer_book",
      ["python", "scripts/ceo_live_usage.py", "check"],
      ["python", "scripts/ceo_live_usage.py"]),
+    # r2313: the vacuity probe (built r2312-c2) asks whether the answer book's published
+    # negative controls actually reach their predicate. It reads BOTH the page and the
+    # book, so it can only be judged after those two were settled above -- and it earned
+    # its keep on its first chance: re-rendering the page today flipped its verdict
+    # VACUOUS_AND_FIX_SPEAKS -> PUBLISHED_CONTROLS_SPEAK. Its check already speaks STALE
+    # when a judgement moves since the face was written, so `run` is paid on exactly the
+    # trip a verdict changes and nothing on a settled face (r1850 contract).
+    ("smoke_negcontrol_vacuity",
+     ["python", "scripts/smoke_negcontrol_vacuity.py", "check"],
+     ["python", "scripts/smoke_negcontrol_vacuity.py", "run"]),
 ]
 
 

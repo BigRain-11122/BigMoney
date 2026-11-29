@@ -1,12 +1,12 @@
 # 资源共享仲裁看板（量化 × 自媒体）
 
-generated 2026-11-30T05:51:40+08:00 | 契约 v1.0
+generated 2026-11-30T07:01:42+08:00 | 契约 v1.0
 
 | 资源 | 实测 | 谁在用 | 规则 |
 |---|---|---|---|
-| GPU | util 10% · VRAM 1826/16384MB · Comfy 队列 0/0 | media（本机 GPU 归自媒体） | 量化永不申请 GPU |
-| CPU | load 19.5% | media 3 个活 · quant 4 个 | heavy 要求 media 空且 load<50 |
-| RAM | free 18.93GB | media 占 8.81GB | heavy 需 ≥6GB · light 需 ≥2GB |
+| GPU | util 8% · VRAM 1821/16384MB · Comfy 队列 0/0 | media（本机 GPU 归自媒体） | 量化永不申请 GPU |
+| CPU | load 32.6% | media 3 个活 · quant 3 个 | heavy 要求 media 空且 load<50 |
+| RAM | free 18.55GB | media 占 8.81GB | heavy 需 ≥6GB · light 需 ≥2GB |
 | 自媒体排队 | 清单 0 单 · None 已有 None 个产物 · 最近推进 Noneh 前 | media 产线 | 自媒体有活时量化 heavy 让路 |
 
 ## 当前在跑
@@ -19,10 +19,9 @@ generated 2026-11-30T05:51:40+08:00 | 契约 v1.0
 - media pid 44868 · 42MB · `git-remote-https https://gh-proxy.com/https://github.com/capitan01R/ComfyUI-Krea2T-Enhancer.git https://gh-pro`
 - media pid 46204 · 29MB · `git.exe ls-remote https://gh-proxy.com/https://github.com/capitan01R/ComfyUI-Krea2T-Enhancer.git HEAD`
 - media pid 48556 · 29MB · `git.exe ls-remote https://gh-proxy.com/https://github.com/capitan01R/ComfyUI-Krea2T-Enhancer.git HEAD`
-- quant pid 68252 · 180MB · `C:\Users\Dasheng\AppData\Local\Programs\Python\Python313\python.exe -u -m smoke_test`
-- quant pid 68872 · 207MB · `C:\Users\Dasheng\AppData\Local\Programs\Python\Python313\python.exe -u -m smoke_test`
-- quant pid 70804 · 74MB · `wscript.exe //B //nologo K:\Fluxgroup\FluxGroup\quant\bigmoney\Tools\InvisibleRunner.vbs powershell.exe -NoPro`
-- quant pid 72592 · 317MB · `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\Fluxgrou`
+- quant pid 64364 · 74MB · `wscript.exe //B //nologo K:\Fluxgroup\FluxGroup\quant\bigmoney\Tools\InvisibleRunner.vbs powershell.exe -NoPro`
+- quant pid 65104 · 324MB · `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\Fluxgrou`
+- quant pid 68760 · 171MB · `C:\Users\Dasheng\AppData\Local\Programs\Python\Python313\python.exe -m smoke_test`
 
 ## 最近一次裁决
 

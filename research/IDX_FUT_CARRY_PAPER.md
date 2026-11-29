@@ -1,6 +1,6 @@
 # the carry sleeve, booked forward
 
-evidence cutoff: **2026-11-27** | contract bars to **2026-11-27** | generated 2026-11-28T09:11:00 | source judgement: `results/idx_fut_desk_sheet.json`
+evidence cutoff: **2026-11-27** | contract bars to **2026-11-27** | generated 2026-11-30T06:15:34 | source judgement: `results/idx_fut_desk_sheet.json`
 
 The two dates are printed because they are two dates: the ticket is judged on the continuous panel and the contract cache can lag it by a few sessions, so a ticket stamped with the judgement date is not a fill at that date.
 
@@ -48,13 +48,13 @@ Basis risk is printed as the daily-return correlation of the two indices: a cros
 
 | product | budget at the target | vol of 1 lot (hedged) | lots if the target is a ceiling | nearest integer | the ticket's lots | verdict |
 |---|---|---|---|---|---|---|
-| IC | 80,000 CNY | 91,029 CNY | 0 | 1 | 4 | THE_RULER_DECIDES_THE_LOTS |
-| IM | 80,000 CNY | 93,260 CNY | 0 | 1 | 4 | THE_RULER_DECIDES_THE_LOTS |
+| IC | 80,000 CNY | 92,768 CNY | 0 | 1 | 4 | THE_RULER_DECIDES_THE_LOTS |
+| IM | 80,000 CNY | 93,600 CNY | 0 | 1 | 4 | THE_RULER_DECIDES_THE_LOTS |
 
 **Read this beside the fraction above.**  The same sentence -- "8% vol target" -- names three positions: 0 / 1 / 4 lots at 1,000,000 CNY.  Each way out has a price, and the page prints it whole:
 
-- **IC**  A keep 8%: one lot needs 1,137,862 CNY; B keep 1,000,000 CNY: one lot needs 9.1029%; C keep both: 0 lot.
-- **IM**  A keep 8%: one lot needs 1,165,749 CNY; B keep 1,000,000 CNY: one lot needs 9.3260%; C keep both: 0 lot.
+- **IC**  A keep 8%: one lot needs 1,159,599 CNY; B keep 1,000,000 CNY: one lot needs 9.2768%; C keep both: 0 lot.
+- **IM**  A keep 8%: one lot needs 1,169,997 CNY; B keep 1,000,000 CNY: one lot needs 9.3600%; C keep both: 0 lot.
 
 ### the road this book runs on: A_keep_target_raise_capital
 
@@ -62,23 +62,23 @@ Target **8%**, read as **hard_cap_vol_le_target** (decided 2026-11-17 in bm-c ro
 
 | product | lots the adopted ruler allows now | first executable rung (CNY) | gap to that rung (CNY) | the desk's lots | the desk's lots against the ruler | capital those lots would need (CNY) |
 |---|---|---|---|---|---|---|
-| IC | **0** | 1,137,862 | 137,862 | 4 | OUT_OF_RULER (4.55x the budget) | 4,551,450 |
-| IM | **0** | 1,165,749 | 165,749 | 4 | OUT_OF_RULER (4.66x the budget) | 4,662,996 |
+| IC | **0** | 1,159,599 | 159,599 | 4 | OUT_OF_RULER (4.64x the budget) | 4,638,394 |
+| IM | **0** | 1,169,997 | 169,997 | 4 | OUT_OF_RULER (4.68x the budget) | 4,679,988 |
 
 Zero lots at this capital is the rule's answer, not a missing measurement: one hedged lot's annualised vol is larger than the whole budget, so the sleeve sits below its first rung. The desk's size is printed beside the ruler and **not rewritten** -- it is an input to this book, and a conformance flag is the honest way to carry a disagreement.
 
 ### what it costs to open this book
 
-To open this book at all needs 1,137,862 CNY of capital (IC account). IC is 137,862 CNY short of its first lot (capital 1,000,000, gap 13.79%). IM is 165,749 CNY short of its first lot (capital 1,000,000, gap 16.57%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.
+To open this book at all needs 1,159,599 CNY of capital (IC account). IC is 159,599 CNY short of its first lot (capital 1,000,000, gap 15.96%). IM is 169,997 CNY short of its first lot (capital 1,000,000, gap 17.00%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.
 
-Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-11-28T06:11:58+08:00, cutoff 2026-11-27), so a reader can see which pass it came from.
+Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-11-28T09:13:00+08:00, cutoff 2026-11-27), so a reader can see which pass it came from.
 
 | product | executable lots | desk lots withdrawn | forward paper lots (relabelled) | first rung (CNY) | gap at this capital (CNY) | capital those desk lots would need (CNY) |
 |---|---|---|---|---|---|---|
-| IC | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,137,862 | 137,862 | 4,551,450 |
-| IM | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,165,749 | 165,749 | 4,662,996 |
+| IC | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,159,599 | 159,599 | 4,638,394 |
+| IM | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,169,997 | 169,997 | 4,679,988 |
 
-Cheapest way in: **IC** at 1,137,862 CNY; both legs together 2,303,612 CNY. Decision **WITHDRAW_FROM_TICKET** (2026-11-17, bm-c round 1780). Fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve
+Cheapest way in: **IC** at 1,159,599 CNY; both legs together 2,329,596 CNY. Decision **WITHDRAW_FROM_TICKET** (2026-11-17, bm-c round 1780). Fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve
 
 Scope of the withdrawal: the executable ticket only. The forward paper series is an append-only evidence line: it is re-labelled FUNDED_BY_A_LARGER_CAPITAL, never rewritten, truncated or deleted
 

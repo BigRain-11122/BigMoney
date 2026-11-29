@@ -7929,17 +7929,56 @@ def selftest() -> int:
     check("answer book: a missing book reads as missing, never as 'none standing' (r2223)",
           "读不到「哪些结论还活着」" in _sec_missing
           and "今天能下单" not in _sec_missing)
+
+    # r2313: the CLI contract. This script's `run` republishes the CEO page, so a word it
+    # does not understand used to be read as "publish" -- `--selftest` was doing exactly
+    # that (it re-stamped the page at 07:01 instead of testing). Patch both branches with
+    # sentinels and prove the dispatch: nothing unrecognised reaches the writer, the dashed
+    # spelling still tests, and a bare call still publishes.
+    _real_run, _real_self = globals()["run"], globals()["selftest"]
+    _calls = []
+    globals()["run"] = lambda *a, **k: (_calls.append("run"), 0)[1]
+    globals()["selftest"] = lambda *a, **k: (_calls.append("selftest"), 0)[1]
+    try:
+        import contextlib as _ctx
+        import io as _io
+        _buf = _io.StringIO()
+        with _ctx.redirect_stdout(_buf):
+            _rc_bogus = main(["x", "--nonsense"])
+            _after_bogus = list(_calls)
+            _rc_dash = main(["x", "--selftest"])
+            _after_dash = list(_calls)
+            _rc_bare = main(["x"])
+            _after_bare = list(_calls)
+        check("cli: an unrecognised word is refused with usage, never published (r2313)",
+              _rc_bogus == 2 and "usage" in _buf.getvalue().lower()
+              and _after_bogus == [])
+        check("cli: the dashed spelling runs the test, not the writer (r2313)",
+              _rc_dash == 0 and _after_dash == ["selftest"])
+        check("cli: a bare call is still the publish path (r2313)",
+              _rc_bare == 0 and _after_bare == ["selftest", "run"])
+    finally:
+        globals()["run"], globals()["selftest"] = _real_run, _real_self
     print(f"selftest: {'ALL PASS' if not fails else f'FAIL {fails}'}")
     return 0 if not fails else 1
 
 
 def main(argv):
-    if len(argv) > 1 and argv[1] == "selftest":
+    # An unrecognised word must never fall through to the writer: this script's `run`
+    # republishes the CEO page, so a typo in a chain or smoke leg (`--selftest`, `chek`)
+    # would silently re-stamp the page instead of failing where the mistake is (r2313:
+    # `--selftest` did exactly that). Accept the dashed spelling this repo's other
+    # scripts use, and refuse anything else with the usage line.
+    cmd = (argv[1].lower().lstrip("-") if len(argv) > 1 else "run")
+    if cmd == "selftest":
         print("=== ceo_live_usage selftest (read-only, no network) ===")
         return selftest()
-    if len(argv) > 1 and argv[1] == "check":
+    if cmd == "check":
         return answer_book_check()
-    return run()
+    if cmd in ("run", "write", "publish"):
+        return run()
+    print("usage: python scripts/ceo_live_usage.py [run|check|selftest]")
+    return 2
 
 
 if __name__ == "__main__":

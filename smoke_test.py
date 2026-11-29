@@ -2820,6 +2820,16 @@ def main() -> int:
             # unpriced rather than free.
             ("product: commodity open capital (exit-code contract)",
              "scripts/bench_cmdty_open_capital.py", ["--selftest"]),
+            # r2312: that pair's remaining caveat -- "3 bp/边, no impact curve, no margin
+            # funding" -- was priced at 03:07 today and the answer book has quoted it since
+            # r2306, while the face itself had no leg here and no leg in the chain (r1282
+            # orphan). Its legs pin the charger's arithmetic (k=0 is zero impact, spread is
+            # |dw| x half-spread, funding scales with the margin dial, a missing repo day is
+            # unmeasured) and the five freshness answers, including the one this class
+            # always forgets: a guard that only re-computes itself can never say "I priced
+            # an older bar than my panel holds".
+            ("product: commodity impact+funding charges (exit-code contract)",
+             "scripts/bench_cmdty_impact_funding.py", ["--selftest"]),
             # r2224: the answer book names "脸级判词" as an obstacle; this face prices it
             # (mde vs target edge, the arms that passed, the contradiction face) so the
             # page can say whether clearing it is worth another burn. Its own selftest

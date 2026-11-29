@@ -578,9 +578,48 @@ def write_doc(p):
 
 
 # --------------------------------------------------------------- check
+def panel_tail():
+    """Newest bar the futures panel actually holds for this book's three legs."""
+    panel = bc.load_futures_products(PRODUCTS)
+    dates, _closes, _rets, _vols = bc.align_futures(panel)
+    return str(pd.Timestamp(dates[-1]).date())
+
+
+def freshness_problem(p, tail_fn=None):
+    """Does this face still price the newest bar its own input holds?
+
+    Nothing else in this file can answer that: ``check`` re-derives from the face it
+    reads, so a face priced on 2026-11-27 keeps passing every arithmetic leg while the
+    panel walks forward and ``bench_verdict_book`` quotes the old charges (r1850/r1935:
+    a guard that only re-computes itself never has the state "I am out of date").
+    """
+    tail_fn = tail_fn or panel_tail
+    cutoff = str(p.get("evidence_cutoff") or "")[:10]
+    if not cutoff:
+        return "CHECK FAILED: face carries no evidence_cutoff, so it cannot be dated"
+    try:
+        tail = tail_fn()
+    except Exception as exc:                                    # noqa: BLE001
+        # an unreadable panel is not "up to date": refusing beats printing yesterday's
+        # charges under today's verdict book
+        return "CHECK FAILED: cannot read the futures panel (%r)" % (exc,)
+    if tail > cutoff:
+        return ("STALE: the futures panel holds bars through %s but this face priced %s -- "
+                "the verdict book quotes these charges" % (tail, cutoff))
+    return None
+
+
 def check():
+    if not os.path.exists(JSON_PATH):
+        print("STALE: face missing: %s" % os.path.relpath(JSON_PATH, ROOT))
+        return 3
     p = read_json(JSON_PATH)
     problems = []
+    stale = freshness_problem(p)
+    if stale:
+        print(stale)
+        if stale.startswith("STALE"):
+            return 3
     if (p.get("rules") or {}).get("baseline_cost_bp_side") != BASE_COST_BP:
         problems.append("baseline cost drifted from %.1f bp" % BASE_COST_BP)
     for arm in p.get("arms") or []:
@@ -678,16 +717,39 @@ def selftest():
     leg("mixed cells are UNSTABLE_ACROSS_K", verdict_of(arm)["verdict"] == "UNSTABLE_ACROSS_K")
     leg("fake verdict did not raise", flip is not None)
 
+    # freshness legs (r1850/r1935): the face also has to be able to say "I am out of date"
+    same = freshness_problem({"evidence_cutoff": "2026-11-27"},
+                             tail_fn=lambda: "2026-11-27")
+    leg("a face priced on the panel's newest bar is fresh", same is None)
+    ahead = freshness_problem({"evidence_cutoff": "2026-11-27"},
+                              tail_fn=lambda: "2026-11-28")
+    leg("a newer bar makes the face STALE, in the word the chain pays for",
+        bool(ahead) and ahead.startswith("STALE") and "2026-11-28" in ahead)
+    behind = freshness_problem({"evidence_cutoff": "2026-11-27"},
+                               tail_fn=lambda: "2026-11-26")
+    leg("a panel behind the face is not called stale", behind is None)
+
+    def _boom():
+        raise RuntimeError("panel unreadable")
+    broken = freshness_problem({"evidence_cutoff": "2026-11-27"}, tail_fn=_boom)
+    leg("an unreadable panel is a failure, not a pass and not a stale",
+        bool(broken) and broken.startswith("CHECK FAILED") and "STALE" not in broken)
+    undated = freshness_problem({}, tail_fn=lambda: "2026-11-27")
+    leg("a face with no cutoff is refused, not read as fresh",
+        bool(undated) and undated.startswith("CHECK FAILED"))
+
     if fails:
         for f in fails:
             print("SELFTEST FAILED:", f)
         return 3
-    print("SELFTEST OK: 11 legs")
+    print("SELFTEST OK: %d legs" % (11 + 5))
     return 0
 
 
 def main():
-    cmd = (sys.argv[1] if len(sys.argv) > 1 else "run").lower()
+    # both `selftest` and `--selftest` are in use across this repo's scripts and smoke
+    # legs; accepting either spelling keeps the new leg honest instead of failing on a dash
+    cmd = (sys.argv[1] if len(sys.argv) > 1 else "run").lower().lstrip("-")
     if cmd == "run":
         p = build()
         path = write_doc(p)

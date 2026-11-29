@@ -1,21 +1,21 @@
 {
-  "ts": "2026-11-28T15:34:52",
+  "ts": "2026-11-30T06:25:41",
   "mode": "refresh incomplete (checkpoint preserved)",
   "panel": {
     "complete": false,
     "cutoff": "2026-11-27",
     "cutoff_is": "max tail across all per/*.csv -- read coverage_pct/coverage_90 before calling the panel current",
-    "coverage_pct": 99.6,
+    "coverage_pct": 99.9,
     "coverage_90": "2026-11-27",
     "coverage_floor_pct": 90,
     "dates_tail": [
       [
         "2026-11-27",
-        5201
+        5214
       ],
       [
         "2026-11-26",
-        17
+        4
       ],
       [
         "2026-10-28",
@@ -30,7 +30,7 @@
         1
       ]
     ],
-    "universe_n": 5317,
+    "universe_n": 5227,
     "per_files": 5221
   },
   "claim": "T-2026-09-26-87-bm-b-astock-daily-collector",
@@ -45,55 +45,37 @@
     "9": 392
   },
   "last_refresh": {
-    "todo": 5285,
-    "fetched": 5206,
-    "appended": 5211,
-    "readjusted": 14,
-    "readjusted_tail": [
-      "301199@2021-12-07",
-      "301299@2022-10-19",
-      "301689@2026-09-10",
-      "600099@1997-07-04",
-      "600103@1997-07-03",
-      "600131@1998-04-02",
-      "600882@1995-12-06",
-      "600998@2010-11-02"
-    ],
+    "todo": 20,
+    "fetched": 17,
+    "appended": 13,
+    "readjusted": 0,
+    "readjusted_tail": [],
     "failures_tail": [
-      "603133:JSONDecodeError:No value to decode",
-      "603388:JSONDecodeError:No value to decode",
-      "603555:JSONDecodeError:No value to decode",
-      "603603:JSONDecodeError:No value to decode",
-      "603628:conn:TimeoutError",
-      "603963:JSONDecodeError:No value to decode",
-      "605081:JSONDecodeError:No value to decode",
-      "605100:conn:TimeoutError",
-      "688068:conn:TimeoutError",
-      "688084:conn:TimeoutError",
-      "688119:conn:TimeoutError",
-      "688287:JSONDecodeError:No value to decode"
+      "002219:conn:TimeoutError",
+      "002565:conn:TimeoutError",
+      "002717:conn:TimeoutError"
     ],
-    "failures_n": 79,
+    "failures_n": 3,
     "conn_stopped": false,
-    "elapsed_min": 557.9,
-    "vwap_anchor_max": 0.14678,
+    "elapsed_min": 5.3,
+    "vwap_anchor_max": 0.119501,
     "repull": false
   },
   "quarantined_n": 96,
-  "last_spawn_attempt": "2026-11-28T06:16:55",
+  "last_spawn_attempt": "2026-11-30T06:20:17",
   "settled_n": 0,
   "settled": [],
   "per_files_on_disk": 5221,
   "validation": {
-    "suspended_rows": 3,
-    "bracket_tolerated_rows": 1,
+    "suspended_rows": 0,
+    "bracket_tolerated_rows": 0,
     "defect_rows": 0
   },
   "takeover": {
     "owner": "bm-b",
     "by": "bm-c",
-    "reason": "owner bm-b silent 689.6h >= 120min",
-    "ts": "2026-11-28T06:16:55"
+    "reason": "owner bm-b silent 737.6h >= 120min",
+    "ts": "2026-11-30T06:20:17"
   },
   "authority": {
     "lane_owner": "bm-b",
@@ -101,8 +83,8 @@
     "data_face_machine": "bm-c",
     "declared_takeover": true,
     "took_over_by": "bm-c",
-    "took_over_at": "2026-11-28T06:16:55",
-    "reason": "owner bm-b silent 689.6h >= 120min"
+    "took_over_at": "2026-11-30T06:20:17",
+    "reason": "owner bm-b silent 737.6h >= 120min"
   },
   "machine": "bm-c",
   "quarantined": [
@@ -203,6 +185,6 @@
     "688845",
     "689009"
   ],
-  "spawn_reason": "panel incomplete at cutoff 2026-11-26 (coverage 99.5%, expected 2026-11-27) -> continuation refresh, not a first pull",
+  "spawn_reason": "panel incomplete at cutoff 2026-11-27 (coverage 99.6%, expected 2026-11-27) -> continuation refresh, not a first pull",
   "spawn_mode": "continuation"
 }
