@@ -3580,3 +3580,31 @@ esults\watermark_red.json red=false·lane healthy，未写面） ｜ 做了什�
 **未做（CONTENTION 让路，如实）**：S6 链、全量冒烟、attrition tripwire、心跳、state 轮号翻面之外的共享面写入。下轮指针：①竞争解除后跑混合臂（起跑穿旧倍率 → 现行规则攒够 6 个走完持仓后交棒），本轮只测「整段穿旧常数」②方法论卡候选（共享面，未写）：**「可继承的数」必须在起跑日之前就存在——否则你测的是「更聪明地学」，不是「带着旧答案起跑」**。
 
 **r2304 送达自证**：commit **df78b9eb70** 已推 origin/main（7ba3cdfe55..df78b9eb70，push rc0，未用 --no-verify，pre-push 爪在岗）；`git rev-list --left-right --count origin/main...HEAD` = **0 0**；`git ls-tree -r --name-only origin/main` 三件抽验在位（scripts/etf_book_vol_causal_pin.py / research/ETF-BOOK-VOL-CAUSAL-PIN.md / qa/vol-causal-pin-r2304.md），另两件（results/etf_book_vol_causal_pin.json、round_reports-bm-c.md）同批入树 → **本地未达 origin commit 数=0**；定向 add 2,002 行全部为 +（state 面 3+/2- 为轮号翻面），peer 未提交的 30+ 张共享面脏件全程未暂存、未触碰；`.git/hooks/pre-commit`、`pre-push` 与 `Tools/git-hooks/` 归一后逐字节一致（未重装）。
+
+
+## r2305 · 2026-11-30 03:0x–03:2x · bm-c · 商品线补上两项成本后达成的是什么（新增面）
+
+**当前活**：把判决书上「无冲击曲线、无保证金资金成本」这行注释在 AU/RB/SC 上算出价钱。
+**最近实物**：
+esults/bench_cmdty_impact_funding.json（2026-11-30 03:07）＋ 
+esearch/BENCH-CMDTY-IMPACT-FUNDING.md。
+**下个里程碑**：竞争窗解除后把这张面接进 ench_verdict_book 的成本行（≤48h）。
+
+**S0**：leet/machine.json = bm-c；Tools/orphan_face_probe.py py_faces=5 **orphans=0**；Tools/repo_write_contention.py --lookback-min 45 = **rc3 CONTENTION**（同树对端 pid 52748 interactive 存活 1682min，24 张共享面在本轮开始前由对端写过、重叠窗不可归因 0；证据 
+esults/_repo_write_contention.bm-c.json）→ 按 r1907/r1927 **只落新增文件面**：未跑 S6 链、未跑全量冒烟、未改共享派生面、未写心跳。git rev-list --left-right --count origin/main...HEAD = 0 0；leet/inbox 无待处理件；集团 docs/decisions.md 原生字节 250,586B sha256 79e3083b… == 自持水位 → 零新决策零动作；leet/orders 119 件 vs orders_ack 337 → **未回执 0**；
+esults/watermark_red.json red=false。
+
+**本轮产品**：ench_verdict_book 里每条商品活结论都挂着「成本按 3 bp/边计；无冲击曲线、无保证金资金成本」。指数那条已由 
+esults/idx_fut_basis_funding_gap.json 收口，同一套尺子从未套到 AU/RB/SC。新面 ench_cmdty_impact_funding 就做这件事：冲击 = 半价差 + k·σ_日·√(手数/ADV)（k∈{0.1,0.3,0.5}），资金 = 保证金率(10/12/15%) × GC001 年化 × 持仓占用；策略本体复用 ench_generic 的 TSMOM 与 ench_core 的波动配权，不另写引擎；每手名义/倍数/中位成交直读容量面，报价格子从 tape 自解（0.02／1.00／0.10）。
+
+**读数（250d 主相，k=0.3、保证金 12%、100 万本金）**：毛收成 5.37%/年；价差 0.036 pp（全日价差悲观界 0.071）、冲击 **0.004 pp**（参与率 2.8e-07/1.9e-06/2.7e-07）、资金 **0.209 pp**（820 天 GC001 未测按 0 计，方向偏小）。九格（k×保证金）同尺度超额落在 **1.75–1.77 pp**：**H3 成立（不翻转），H1（≥2.0pp）九格全不过**。判词 **COSTS_WERE_NEVER_THE_GAP**：补上两项成本后超额反而从 1.71 微升到 1.77（买入持有长期满仓、这本书有时空仓，是省下的持仓成本不是多赚的），两个数都远低于 2pp 线——**这张卡不该再补成本尺子，缺口本来就在**。120d 第二相同判。
+
+**验证**：selftest **11/11 PASS**（k=0 冲击恒 0／冲击随 k 增／价差=|Δw|×半价差绝对量／资金随保证金比值 1.5／缺回购日=未测而非 0%／归一到 8% 算术能拒缺 vol／三种判词可达）；check **rc0**（重算 H1/H3 与九格自洽、复算腿容差、页标记、三块非空）；复现腿 250d 5.22 vs 已发布 5.19（+0.030pp）、120d 4.95 vs 4.99（−0.040pp）→ 同一本书；实弹负控（手改 H1_net_excess_ge_2pp_mid←True → rc3 H1 disagrees with the mid cell，复原后 rc0）。
+
+**自我纠错一行**：首版把「全样本求和」又乘了一次年化因子，价差印成 163.6 pp/年、资金 959.9 pp/年（差 2000 倍量级）；另把参与率的均值写成手数均值（峰值<均值自曝）。两处改成「样本内日均×年化」与真参与率，并在 selftest 留绝对量腿防再犯——页面与面已按修正重生成。
+
+**产物（全部新增文件面）**：scripts/bench_cmdty_impact_funding.py、
+esults/bench_cmdty_impact_funding.json、
+esearch/BENCH-CMDTY-IMPACT-FUNDING.md、qa/cmdty-impact-funding-r2305.md。
+
+**未做（CONTENTION 让路，如实）**：S6 链、全量冒烟、attrition tripwire、心跳、共享派生面写入（含把本面接进判决书的成本行）。下轮指针：①竞争解除后把「已测 0.213 pp/年」接进 ench_verdict_book 商品两行的成本注记（共享面，本窗不动）②方法论候选：「一项『没算的成本』只有在它比缺口还大时才可能改变结论——先量缺口，再量成本」（共享面，未写）。
