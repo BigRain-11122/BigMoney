@@ -9,16 +9,16 @@ digit.
 <!-- round-identity:begin -->
 | source | value | reads it |
 |---|---|---|
-| commit series (`round N:`) | 2281 | the round driver |
-| round report headers | 2282 | the human face |
-| `state-bm-c.json` round_no | 2275 (lag -6) | chain fallback, smoke |
+| commit series (`round N:`) | 2283 | the round driver |
+| round report headers | 2283 | the human face |
+| `state-bm-c.json` round_no | 2275 (lag -8) | chain fallback, smoke |
 | heartbeat round / round_no | 2275 / 2275 | fleet audit |
 | heartbeat current task | r2240：竞争归属面——把「谁写的共享面」变成可核的表 | any reader of what we are doing |
 | chain progress last start | 2227 | the chain's own record |
 
 verdict: **DAMAGE**
 
-a chain run that omits the round number would stamp its record `_r2275...` while this round is 2282 -- 7 round(s) of evidence under the wrong name.
+a chain run that omits the round number would stamp its record `_r2275...` while this round is 2284 -- 9 round(s) of evidence under the wrong name.
 
 chain records on disk: 814 -- ok 633 / stale 76 / ahead 105 / undatable 0.
 
