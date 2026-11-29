@@ -1,0 +1,837 @@
+{
+  "alone": {
+    "cb": {
+      "bars": 1671,
+      "cagr": 0.063726,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 651,
+      "longest_underwater_days": 980,
+      "maxdd": -0.225885,
+      "sharpe": 0.554344,
+      "start": "2020-01-06",
+      "underwater_bars": 1591,
+      "underwater_share": 0.952124,
+      "vol": 0.131449,
+      "years": 6.891
+    },
+    "etf": {
+      "bars": 1671,
+      "cagr": 0.100435,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 209,
+      "longest_underwater_days": 309,
+      "maxdd": -0.101085,
+      "sharpe": 0.989342,
+      "start": "2020-01-06",
+      "underwater_bars": 1561,
+      "underwater_share": 0.934171,
+      "vol": 0.106341,
+      "years": 6.891
+    }
+  },
+  "books_meta": {
+    "cb": {
+      "codes": 1051,
+      "cost_bp": 10.0,
+      "first_bar": "2007-07-12",
+      "full_window_cagr": 0.074202,
+      "full_window_maxdd": -0.225885,
+      "full_window_sharpe": 0.763985,
+      "last_bar": "2026-11-27",
+      "n_hold": 20,
+      "panel_rows": 791526,
+      "rebal": 20
+    },
+    "etf": {
+      "entry_lag": 1,
+      "flips_repaired": 169,
+      "universe": 1539,
+      "vol_target": 0.08
+    }
+  },
+  "combo": {
+    "30_70": {
+      "bars": 1671,
+      "cagr": 0.076671,
+      "cost_paid_total": 0.001047,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 549,
+      "longest_underwater_days": 830,
+      "maxdd": -0.168894,
+      "rebalance_cost_bp": 10.0,
+      "resets": 82,
+      "sharpe": 0.814734,
+      "start": "2020-01-06",
+      "underwater_bars": 1544,
+      "underwater_share": 0.923998,
+      "vol": 0.100497,
+      "years": 6.891
+    },
+    "50_50": {
+      "bars": 1671,
+      "cagr": 0.084404,
+      "cost_paid_total": 0.001247,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 240,
+      "longest_underwater_days": 361,
+      "maxdd": -0.13186,
+      "rebalance_cost_bp": 10.0,
+      "resets": 82,
+      "sharpe": 0.994355,
+      "start": "2020-01-06",
+      "underwater_bars": 1514,
+      "underwater_share": 0.906044,
+      "vol": 0.088715,
+      "years": 6.891
+    },
+    "70_30": {
+      "bars": 1671,
+      "cagr": 0.091394,
+      "cost_paid_total": 0.001048,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 207,
+      "longest_underwater_days": 307,
+      "maxdd": -0.093386,
+      "rebalance_cost_bp": 10.0,
+      "resets": 82,
+      "sharpe": 1.080938,
+      "start": "2020-01-06",
+      "underwater_bars": 1517,
+      "underwater_share": 0.90784,
+      "vol": 0.087714,
+      "years": 6.891
+    },
+    "oracle_rp": {
+      "bars": 1671,
+      "cagr": 0.086322,
+      "cost_paid_total": 0.001233,
+      "end": "2026-11-27",
+      "longest_underwater_bars": 238,
+      "longest_underwater_days": 357,
+      "maxdd": -0.121846,
+      "rebalance_cost_bp": 10.0,
+      "resets": 82,
+      "sharpe": 1.029956,
+      "start": "2020-01-06",
+      "underwater_bars": 1509,
+      "underwater_share": 0.903052,
+      "vol": 0.087315,
+      "years": 6.891
+    }
+  },
+  "constants": {
+    "candidate": [
+      0.7,
+      0.3
+    ],
+    "cash_rate_annual": 0.0,
+    "matched_advantage_pp": 0.01,
+    "money_equal_tol": 0.1,
+    "rebal_cost_bp": 10.0,
+    "trail_lookback": 60
+  },
+  "dynamic": {
+    "bars": 1671,
+    "cagr": 0.079776,
+    "cost_paid_total": 0.00726,
+    "end": "2026-11-27",
+    "label": "trailing_rp_60",
+    "longest_underwater_bars": 282,
+    "longest_underwater_days": 420,
+    "lookback_bars": 60,
+    "maxdd": -0.138529,
+    "rebalance_cost_bp": 10.0,
+    "resets": 82,
+    "sharpe": 0.978291,
+    "start": "2020-01-06",
+    "underwater_bars": 1498,
+    "underwater_share": 0.896469,
+    "vol": 0.085325,
+    "w_etf_max": 0.7817,
+    "w_etf_mean": 0.5292,
+    "w_etf_min": 0.2966,
+    "w_etf_series": [
+      {
+        "month": "2020-01",
+        "w_etf": 0.5
+      },
+      {
+        "month": "2020-02",
+        "w_etf": 0.5
+      },
+      {
+        "month": "2020-03",
+        "w_etf": 0.5
+      },
+      {
+        "month": "2020-04",
+        "w_etf": 0.5
+      },
+      {
+        "month": "2020-05",
+        "w_etf": 0.639
+      },
+      {
+        "month": "2020-06",
+        "w_etf": 0.6439
+      },
+      {
+        "month": "2020-07",
+        "w_etf": 0.6917
+      },
+      {
+        "month": "2020-08",
+        "w_etf": 0.6316
+      },
+      {
+        "month": "2020-09",
+        "w_etf": 0.5551
+      },
+      {
+        "month": "2020-10",
+        "w_etf": 0.5215
+      },
+      {
+        "month": "2020-11",
+        "w_etf": 0.629
+      },
+      {
+        "month": "2020-12",
+        "w_etf": 0.6888
+      },
+      {
+        "month": "2021-01",
+        "w_etf": 0.7817
+      },
+      {
+        "month": "2021-02",
+        "w_etf": 0.613
+      },
+      {
+        "month": "2021-03",
+        "w_etf": 0.5935
+      },
+      {
+        "month": "2021-04",
+        "w_etf": 0.5645
+      },
+      {
+        "month": "2021-05",
+        "w_etf": 0.59
+      },
+      {
+        "month": "2021-06",
+        "w_etf": 0.5854
+      },
+      {
+        "month": "2021-07",
+        "w_etf": 0.5651
+      },
+      {
+        "month": "2021-08",
+        "w_etf": 0.5701
+      },
+      {
+        "month": "2021-09",
+        "w_etf": 0.6202
+      },
+      {
+        "month": "2021-10",
+        "w_etf": 0.5483
+      },
+      {
+        "month": "2021-11",
+        "w_etf": 0.5292
+      },
+      {
+        "month": "2021-12",
+        "w_etf": 0.4905
+      },
+      {
+        "month": "2022-01",
+        "w_etf": 0.5389
+      },
+      {
+        "month": "2022-02",
+        "w_etf": 0.652
+      },
+      {
+        "month": "2022-03",
+        "w_etf": 0.6731
+      },
+      {
+        "month": "2022-04",
+        "w_etf": 0.5683
+      },
+      {
+        "month": "2022-05",
+        "w_etf": 0.5301
+      },
+      {
+        "month": "2022-06",
+        "w_etf": 0.5071
+      },
+      {
+        "month": "2022-07",
+        "w_etf": 0.5914
+      },
+      {
+        "month": "2022-08",
+        "w_etf": 0.5982
+      },
+      {
+        "month": "2022-09",
+        "w_etf": 0.5601
+      },
+      {
+        "month": "2022-10",
+        "w_etf": 0.5826
+      },
+      {
+        "month": "2022-11",
+        "w_etf": 0.5856
+      },
+      {
+        "month": "2022-12",
+        "w_etf": 0.5886
+      },
+      {
+        "month": "2023-01",
+        "w_etf": 0.5629
+      },
+      {
+        "month": "2023-02",
+        "w_etf": 0.5477
+      },
+      {
+        "month": "2023-03",
+        "w_etf": 0.5207
+      },
+      {
+        "month": "2023-04",
+        "w_etf": 0.486
+      },
+      {
+        "month": "2023-05",
+        "w_etf": 0.4549
+      },
+      {
+        "month": "2023-06",
+        "w_etf": 0.4225
+      },
+      {
+        "month": "2023-07",
+        "w_etf": 0.4148
+      },
+      {
+        "month": "2023-08",
+        "w_etf": 0.4259
+      },
+      {
+        "month": "2023-09",
+        "w_etf": 0.3556
+      },
+      {
+        "month": "2023-10",
+        "w_etf": 0.361
+      },
+      {
+        "month": "2023-11",
+        "w_etf": 0.3938
+      },
+      {
+        "month": "2023-12",
+        "w_etf": 0.5119
+      },
+      {
+        "month": "2024-01",
+        "w_etf": 0.545
+      },
+      {
+        "month": "2024-02",
+        "w_etf": 0.4799
+      },
+      {
+        "month": "2024-03",
+        "w_etf": 0.4792
+      },
+      {
+        "month": "2024-04",
+        "w_etf": 0.4699
+      },
+      {
+        "month": "2024-05",
+        "w_etf": 0.4569
+      },
+      {
+        "month": "2024-06",
+        "w_etf": 0.4757
+      },
+      {
+        "month": "2024-07",
+        "w_etf": 0.5493
+      },
+      {
+        "month": "2024-08",
+        "w_etf": 0.5558
+      },
+      {
+        "month": "2024-09",
+        "w_etf": 0.5726
+      },
+      {
+        "month": "2024-10",
+        "w_etf": 0.6563
+      },
+      {
+        "month": "2024-11",
+        "w_etf": 0.7754
+      },
+      {
+        "month": "2024-12",
+        "w_etf": 0.7797
+      },
+      {
+        "month": "2025-01",
+        "w_etf": 0.7544
+      },
+      {
+        "month": "2025-02",
+        "w_etf": 0.6564
+      },
+      {
+        "month": "2025-03",
+        "w_etf": 0.5694
+      },
+      {
+        "month": "2025-04",
+        "w_etf": 0.4998
+      },
+      {
+        "month": "2025-05",
+        "w_etf": 0.4331
+      },
+      {
+        "month": "2025-06",
+        "w_etf": 0.4434
+      },
+      {
+        "month": "2025-07",
+        "w_etf": 0.4347
+      },
+      {
+        "month": "2025-08",
+        "w_etf": 0.4169
+      },
+      {
+        "month": "2025-09",
+        "w_etf": 0.3921
+      },
+      {
+        "month": "2025-10",
+        "w_etf": 0.3475
+      },
+      {
+        "month": "2025-11",
+        "w_etf": 0.3041
+      },
+      {
+        "month": "2025-12",
+        "w_etf": 0.2966
+      },
+      {
+        "month": "2026-01",
+        "w_etf": 0.3478
+      },
+      {
+        "month": "2026-02",
+        "w_etf": 0.4527
+      },
+      {
+        "month": "2026-03",
+        "w_etf": 0.4498
+      },
+      {
+        "month": "2026-04",
+        "w_etf": 0.455
+      },
+      {
+        "month": "2026-05",
+        "w_etf": 0.5259
+      },
+      {
+        "month": "2026-06",
+        "w_etf": 0.5706
+      },
+      {
+        "month": "2026-07",
+        "w_etf": 0.5447
+      },
+      {
+        "month": "2026-08",
+        "w_etf": 0.4921
+      },
+      {
+        "month": "2026-09",
+        "w_etf": 0.4091
+      },
+      {
+        "month": "2026-10",
+        "w_etf": 0.4199
+      },
+      {
+        "month": "2026-11",
+        "w_etf": 0.4253
+      }
+    ],
+    "years": 6.891
+  },
+  "estimation_cost": {
+    "cagr_gap_pp": -0.006546,
+    "dynamic_w_etf_mean": 0.5292,
+    "maxdd_gap_pp": -0.016683,
+    "oracle_w_etf": 0.552794,
+    "sharpe_gap": -0.051665,
+    "weight_gap_pp": -0.023594
+  },
+  "generated": "2026-11-29T10:20:44+08:00",
+  "headline": {
+    "candidate": "combo_70_30",
+    "production_8pct": {
+      "advantage_pp": -0.008565,
+      "cagr_cost_pp": 0.007385,
+      "combo_cagr_matched": 0.083112,
+      "combo_maxdd": -0.085404,
+      "combo_sharpe_matched": 1.077941,
+      "etf_alone_cagr_matched": 0.075727,
+      "etf_alone_maxdd": -0.076839,
+      "etf_alone_sharpe_matched": 0.988962,
+      "sharpe_gap": 0.088979
+    },
+    "reachable_common": {
+      "advantage_pp": -0.009137,
+      "cagr_cost_pp": 0.007914,
+      "combo_cagr_matched": 0.088643,
+      "combo_maxdd": -0.090918,
+      "combo_sharpe_matched": 1.077941,
+      "etf_alone_cagr_matched": 0.080729,
+      "etf_alone_maxdd": -0.081781,
+      "etf_alone_sharpe_matched": 0.988962,
+      "sharpe_gap": 0.088979
+    }
+  },
+  "inputs": {
+    "cb_panel_bytes": 25443561,
+    "cb_panel_mtime": 1795816534,
+    "etf_digest16": "209e2bdc8d3a96a3",
+    "etf_dir_files": 1725
+  },
+  "matched": {
+    "production_8pct": {
+      "rows": {
+        "cb_alone": {
+          "bars": 1670,
+          "cagr": 0.039894,
+          "end": "2026-11-27",
+          "k": 0.6086,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 651,
+          "longest_underwater_days": 980,
+          "maxdd": -0.142801,
+          "sharpe": 0.548462,
+          "start": "2020-01-07",
+          "target_vol": 0.08,
+          "underwater_bars": 1589,
+          "underwater_share": 0.951497,
+          "vol": 0.080015,
+          "years": 6.888
+        },
+        "combo_30_70": {
+          "bars": 1670,
+          "cagr": 0.060959,
+          "end": "2026-11-27",
+          "k": 0.796047,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 549,
+          "longest_underwater_days": 830,
+          "maxdd": -0.136695,
+          "sharpe": 0.809223,
+          "start": "2020-01-07",
+          "target_vol": 0.08,
+          "underwater_bars": 1544,
+          "underwater_share": 0.924551,
+          "vol": 0.080016,
+          "years": 6.888
+        },
+        "combo_50_50": {
+          "bars": 1670,
+          "cagr": 0.07579,
+          "end": "2026-11-27",
+          "k": 0.901763,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 240,
+          "longest_underwater_days": 361,
+          "maxdd": -0.1196,
+          "sharpe": 0.989753,
+          "start": "2020-01-07",
+          "target_vol": 0.08,
+          "underwater_bars": 1514,
+          "underwater_share": 0.906587,
+          "vol": 0.080019,
+          "years": 6.888
+        },
+        "combo_70_30": {
+          "bars": 1670,
+          "cagr": 0.083112,
+          "end": "2026-11-27",
+          "k": 0.912057,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 207,
+          "longest_underwater_days": 307,
+          "maxdd": -0.085404,
+          "sharpe": 1.077941,
+          "start": "2020-01-07",
+          "target_vol": 0.08,
+          "underwater_bars": 1517,
+          "underwater_share": 0.908383,
+          "vol": 0.080022,
+          "years": 6.888
+        },
+        "etf_alone": {
+          "bars": 1670,
+          "cagr": 0.075727,
+          "end": "2026-11-27",
+          "k": 0.7523,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 209,
+          "longest_underwater_days": 309,
+          "maxdd": -0.076839,
+          "sharpe": 0.988962,
+          "start": "2020-01-07",
+          "target_vol": 0.08,
+          "underwater_bars": 1561,
+          "underwater_share": 0.934731,
+          "vol": 0.080024,
+          "years": 6.888
+        },
+        "oracle_rp": {
+          "bars": 1670,
+          "cagr": 0.07877,
+          "end": "2026-11-27",
+          "k": 0.916222,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 238,
+          "longest_underwater_days": 357,
+          "maxdd": -0.112131,
+          "sharpe": 1.025719,
+          "start": "2020-01-07",
+          "target_vol": 0.08,
+          "underwater_bars": 1509,
+          "underwater_share": 0.903593,
+          "vol": 0.08002,
+          "years": 6.888
+        },
+        "trailing_rp_60": {
+          "bars": 1670,
+          "cagr": 0.074443,
+          "end": "2026-11-27",
+          "k": 0.937596,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 282,
+          "longest_underwater_days": 420,
+          "maxdd": -0.130397,
+          "sharpe": 0.973492,
+          "start": "2020-01-07",
+          "target_vol": 0.08,
+          "underwater_bars": 1498,
+          "underwater_share": 0.897006,
+          "vol": 0.080018,
+          "years": 6.888
+        }
+      },
+      "target_vol": 0.08
+    },
+    "reachable_common": {
+      "rows": {
+        "cb_alone": {
+          "bars": 1670,
+          "cagr": 0.042378,
+          "end": "2026-11-27",
+          "k": 0.649107,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 651,
+          "longest_underwater_days": 980,
+          "maxdd": -0.15171,
+          "sharpe": 0.548462,
+          "start": "2020-01-07",
+          "target_vol": 0.085325,
+          "underwater_bars": 1589,
+          "underwater_share": 0.951497,
+          "vol": 0.085341,
+          "years": 6.888
+        },
+        "combo_30_70": {
+          "bars": 1670,
+          "cagr": 0.064912,
+          "end": "2026-11-27",
+          "k": 0.84903,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 549,
+          "longest_underwater_days": 830,
+          "maxdd": -0.145166,
+          "sharpe": 0.809223,
+          "start": "2020-01-07",
+          "target_vol": 0.085325,
+          "underwater_bars": 1544,
+          "underwater_share": 0.924551,
+          "vol": 0.085342,
+          "years": 6.888
+        },
+        "combo_50_50": {
+          "bars": 1670,
+          "cagr": 0.080796,
+          "end": "2026-11-27",
+          "k": 0.961782,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 240,
+          "longest_underwater_days": 361,
+          "maxdd": -0.127108,
+          "sharpe": 0.989753,
+          "start": "2020-01-07",
+          "target_vol": 0.085325,
+          "underwater_bars": 1514,
+          "underwater_share": 0.906587,
+          "vol": 0.085345,
+          "years": 6.888
+        },
+        "combo_70_30": {
+          "bars": 1670,
+          "cagr": 0.088643,
+          "end": "2026-11-27",
+          "k": 0.972761,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 207,
+          "longest_underwater_days": 307,
+          "maxdd": -0.090918,
+          "sharpe": 1.077941,
+          "start": "2020-01-07",
+          "target_vol": 0.085325,
+          "underwater_bars": 1517,
+          "underwater_share": 0.908383,
+          "vol": 0.085348,
+          "years": 6.888
+        },
+        "etf_alone": {
+          "bars": 1670,
+          "cagr": 0.080729,
+          "end": "2026-11-27",
+          "k": 0.802371,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 209,
+          "longest_underwater_days": 309,
+          "maxdd": -0.081781,
+          "sharpe": 0.988962,
+          "start": "2020-01-07",
+          "target_vol": 0.085325,
+          "underwater_bars": 1561,
+          "underwater_share": 0.934731,
+          "vol": 0.08535,
+          "years": 6.888
+        },
+        "oracle_rp": {
+          "bars": 1670,
+          "cagr": 0.083989,
+          "end": "2026-11-27",
+          "k": 0.977204,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 238,
+          "longest_underwater_days": 357,
+          "maxdd": -0.119211,
+          "sharpe": 1.025719,
+          "start": "2020-01-07",
+          "target_vol": 0.085325,
+          "underwater_bars": 1509,
+          "underwater_share": 0.903593,
+          "vol": 0.085346,
+          "years": 6.888
+        },
+        "trailing_rp_60": {
+          "bars": 1670,
+          "cagr": 0.079352,
+          "end": "2026-11-27",
+          "k": 1.0,
+          "k_capped_at_one": false,
+          "longest_underwater_bars": 282,
+          "longest_underwater_days": 420,
+          "maxdd": -0.138529,
+          "sharpe": 0.973492,
+          "start": "2020-01-07",
+          "target_vol": 0.085325,
+          "underwater_bars": 1498,
+          "underwater_share": 0.897006,
+          "vol": 0.085344,
+          "years": 6.888
+        }
+      },
+      "target_vol": 0.085325
+    }
+  },
+  "oracle": {
+    "note": "upper bound only: the weight is computed from the whole window it is judged on",
+    "uses_full_window_vol": true,
+    "w_cb": 0.447206,
+    "w_etf": 0.552794
+  },
+  "unreachable_ruler": {
+    "needs_leverage": {
+      "cb_alone": {
+        "k_needed": 0.809,
+        "leverage_refused": false,
+        "realized_vol": 0.131449
+      },
+      "combo_30_70": {
+        "k_needed": 1.0582,
+        "leverage_refused": true,
+        "realized_vol": 0.100497
+      },
+      "combo_50_50": {
+        "k_needed": 1.1987,
+        "leverage_refused": true,
+        "realized_vol": 0.088715
+      },
+      "combo_70_30": {
+        "k_needed": 1.2124,
+        "leverage_refused": true,
+        "realized_vol": 0.087714
+      },
+      "etf_alone": {
+        "k_needed": 1.0,
+        "leverage_refused": false,
+        "realized_vol": 0.106341
+      },
+      "oracle_rp": {
+        "k_needed": 1.2179,
+        "leverage_refused": true,
+        "realized_vol": 0.087315
+      },
+      "trailing_rp_60": {
+        "k_needed": 1.2463,
+        "leverage_refused": true,
+        "realized_vol": 0.085325
+      }
+    },
+    "target_vol": 0.106341
+  },
+  "verdicts": {
+    "estimation": "ESTIMATING_THE_WEIGHT_COSTS_RETURN",
+    "money_vs_risk": "MONEY_EQUAL_IS_ALREADY_ROUGH_RISK_EQUAL",
+    "production_8pct": "THE_SHALLOWNESS_WAS_MOSTLY_LESS_RISK",
+    "reachable_common": "THE_SHALLOWNESS_WAS_MOSTLY_LESS_RISK"
+  },
+  "window": {
+    "bars": 1672,
+    "end": "2026-11-27",
+    "return_bars": 1671,
+    "start": "2020-01-06"
+  }
+}
