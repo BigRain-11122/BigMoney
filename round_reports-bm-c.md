@@ -3525,3 +3525,19 @@ esults\watermark_red.json red=false·lane healthy，未写面） ｜ 做了什�
 **r2300 tail（S0 竞争门 + 定向收口）**：S0 同宿主竞争探针 **rc=3 CONTENTION**（2 hosts alive：peer pid 52748 interactive age 1583min，01:21:40 刚写过 research/ARBITER-BOARD.md 与 results/arbiter/STATE.json；本机 pid 60868 01:20:02 起；重叠窗 pids 双见、14 面 peer-only 写、2 面不可归因；证据 results/_repo_write_contention.bm-c.json）→ 按 r1907/r1927 **只做新增文件面**：四个新增件（scripts/work_bank_page_audit.py、results/work_bank_page_audit.json、research/WORK-BANK-PAGE-AUDIT.md、research/WORK-BANK-PROPOSAL-bm-c-r2300.json）+ 本报告块，其余共享面零触碰。轮号避让：对端 r2299 已登记并已推（84e83b1174），本轮取 **2300**（state-bm-c.json 的 round_no 在轮首解析为 2297、对端亦自认未翻面，按轮报告序列让路，未改该文件）。
 
 **r2300 送达自证**：commit **9f5ceb799f** 已推 origin/main（`9bfbb4999a..9f5ceb799f`，push rc0，未用 --no-verify，pre-push 爪在岗）；`git ls-tree -r --name-only origin/main` 逐件在位 5/5（scripts/work_bank_page_audit.py / results/work_bank_page_audit.json / research/WORK-BANK-PAGE-AUDIT.md / research/WORK-BANK-PROPOSAL-bm-c-r2300.json / qa/work-bank-page-audit-r2300.md）；`git rev-list --left-right --count origin/main...HEAD` = **0 0** → **本地未达 origin commit 数=0**；定向 add 651 行全部为 +、零删行；peer 未提交的共享面脏件全程未暂存、未触碰。
+
+**r2301（S0 竞争门 + 相位格归因：红是冷启动不是相位）**：S0 锚定 machine.json=bm-c；`Tools/orphan_face_probe.py` py_faces=4 **orphans=0**；`Tools/repo_write_contention.py --lookback-min 45` **rc=3 CONTENTION**（2 hosts alive：peer pid 52748 interactive age 1597min；本机 pid 69032 01:35:02 起；20 面 peer-only 写、重叠窗 0 面不可归因；证据 results/_repo_write_contention.bm-c.json）→ 按 r1907/r1927 只做**新增文件面**，禁改共享面、禁跑 S6 链。
+
+**本轮只回答 r2299 自己写下的未回答问题**（`phase shifts ... a phase cell starts with m=1.0 and warms up on its own`）：因果倍率要 6 个已完成持有期（6×20 bar）才有值，在之前 `rms` 臂**恒等于** `standing` 臂。新面 `scripts/etf_book_vol_causal_warmup.py`（三格 × 两臂重跑，同一本书/同一 60 日协方差/同一 10bp 边/同一 8% 目标）：
+
+| 格 | 起跑 | 首个有倍率决策 | 热车 bar | 热车期两臂最大差 | 整窗夏普余量 | 热车后夏普余量 |
+|---|---|---|---|---|---|---|
+| baseline | 2020-01-02 | 2020-07-06 | 119 | 0.000e+00 | -0.008 | **+0.055** |
+| phase_5 | 2020-01-09 | 2020-07-13 | 119 | 0.000e+00 | +0.029 | **+0.052** |
+| phase_10 | 2020-01-16 | 2020-07-20 | 119 | 0.000e+00 | **-0.045** | **-0.016** |
+
+判词 **THE_PHASE_MARGIN_IS_THE_ESTIMATORS_COLD_START**：热车期两臂逐点差恰好 0.0（这半年 8% 承诺在账本上不存在），把两臂切到热车之后同一段日历（同尺子、同日历），三格余量全部转正、phase_10 的 -0.045 收窄到 -0.016（冻结容差 -0.02 内）→ r2299 的 phase 轴 FAIL **在去掉共同热车后不再成立**，用它否掉 8% 因果承诺没有依据。边界：不主张无相位敏感（phase_10 仍是三格最薄）、不给暖启动规则、不改 r2298 生产卡。
+
+**验证**：selftest **9/9 PASS**（含 1e-9 差异必判红的负控腿、三态判词计数、容差算术）；`run` rc0 55s；`check` rc0 `CHECK_OK 3 cells`；C0 基准格逐位复现父面 `etf_book_vol_causal.json` 两臂（cagr/vol/sharpe 1e-09）= PASS。产物：scripts/etf_book_vol_causal_warmup.py + results/etf_book_vol_causal_warmup.json + research/ETF-BOOK-VOL-CAUSAL-WARMUP.md + qa/vol-causal-warmup-r2301.md（全部新增文件面，零共享面写入）。
+
+**S6/冒烟**：S6 链未跑（CONTENTION 共享面让路）；全量冒烟未跑（写 logs/smoke_legs.json）。`本地未达 origin commit 数=0`（收口前）；state round_no 2297→2301（与报告序号对齐，本窗 heal）。
