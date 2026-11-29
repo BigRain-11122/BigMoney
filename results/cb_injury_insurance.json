@@ -1,0 +1,1857 @@
+{
+ "face": "cb_injury_insurance",
+ "generated_at": "2026-11-29T20:23:25+08:00",
+ "evidence_cutoff": "2026-11-27",
+ "data": {
+  "panel": {
+   "path": "data/cb_panel.csv.gz",
+   "bytes": 25443561,
+   "mtime": 1795816534,
+   "sha256_16": "48f901258817a326"
+  },
+  "index": {
+   "path": "data/daily/sh510300.csv",
+   "bytes": 210679,
+   "mtime": 1795781701,
+   "sha256_16": "8a7f4301f31d5176"
+  },
+  "index_name": "510300 (CSI300 ETF)",
+  "index_first_bar": "2012-05-28",
+  "index_last_bar": "2026-11-27",
+  "bars": 4711,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-11-27",
+  "common_window_start": "2013-03-21"
+ },
+ "rule": {
+  "book": "双低 = close + conv_premium(%), n_hold=20, rebal=20, phase=0",
+  "band": [
+   80.0,
+   200.0
+  ],
+  "itm_filter": [
+   130.0,
+   1.0
+  ],
+  "cost": "10bp per side",
+  "gates": {
+   "prem80": "block when the pool-median converted premium is in the top 20% of its own trailing 250 observations (bar before the rebalance)",
+   "ma200": "block when 510300 (CSI300 ETF) closes below its own 200-observation mean",
+   "dd10": "block when 510300 (CSI300 ETF) sits -10% or more below its trailing 250-bar peak",
+   "both": "block when either index gate blocks"
+  },
+  "no_lookahead": "every gate value is the bar before the rebalance (allow[i-1] for a rebalance at i)",
+  "warmup": "index gates are allowed before the index exists / before the window is full; those bars are counted and printed"
+ },
+ "book": {
+  "metrics": {
+   "cagr": 0.07420217603337487,
+   "sharpe": 0.7639846764940398,
+   "maxdd": -0.22588481873937383,
+   "vol": 0.10069972208308622,
+   "bars": 4711,
+   "years": 19.378507871321013
+  },
+  "engine_match_max_dev": 0.0
+ },
+ "drawdowns": {
+  "count": 33,
+  "shallow_dips_ignored": 41,
+  "max_drawdown": -0.22588481873937383,
+  "max_drawdown_date": "2026-11-26",
+  "events": [
+   {
+    "n": 1,
+    "peak_date": "2012-08-10",
+    "trough_date": "2012-12-04",
+    "depth": -0.04323392479451704
+   },
+   {
+    "n": 2,
+    "peak_date": "2013-02-08",
+    "trough_date": "2013-04-23",
+    "depth": -0.04174138424817486
+   },
+   {
+    "n": 3,
+    "peak_date": "2013-06-03",
+    "trough_date": "2014-01-20",
+    "depth": -0.10535185090785926
+   },
+   {
+    "n": 4,
+    "peak_date": "2014-11-10",
+    "trough_date": "2014-11-18",
+    "depth": -0.04465226939180389
+   },
+   {
+    "n": 5,
+    "peak_date": "2014-12-08",
+    "trough_date": "2014-12-09",
+    "depth": -0.04422816885811798
+   },
+   {
+    "n": 6,
+    "peak_date": "2014-12-19",
+    "trough_date": "2014-12-23",
+    "depth": -0.022306843236187923
+   },
+   {
+    "n": 7,
+    "peak_date": "2015-01-09",
+    "trough_date": "2015-01-19",
+    "depth": -0.03409282062675234
+   },
+   {
+    "n": 8,
+    "peak_date": "2015-01-22",
+    "trough_date": "2015-02-06",
+    "depth": -0.07771019675840729
+   },
+   {
+    "n": 9,
+    "peak_date": "2015-04-07",
+    "trough_date": "2015-04-15",
+    "depth": -0.02850670583860193
+   },
+   {
+    "n": 10,
+    "peak_date": "2015-05-04",
+    "trough_date": "2015-05-07",
+    "depth": -0.046206263140036175
+   },
+   {
+    "n": 11,
+    "peak_date": "2015-05-14",
+    "trough_date": "2015-05-15",
+    "depth": -0.046209158548735196
+   },
+   {
+    "n": 12,
+    "peak_date": "2015-05-27",
+    "trough_date": "2018-10-18",
+    "depth": -0.2148893701517729
+   },
+   {
+    "n": 13,
+    "peak_date": "2019-03-07",
+    "trough_date": "2019-03-08",
+    "depth": -0.024203639834919022
+   },
+   {
+    "n": 14,
+    "peak_date": "2019-03-12",
+    "trough_date": "2019-03-14",
+    "depth": -0.054455565946091244
+   },
+   {
+    "n": 15,
+    "peak_date": "2019-03-21",
+    "trough_date": "2019-03-26",
+    "depth": -0.042714850236791224
+   },
+   {
+    "n": 16,
+    "peak_date": "2019-04-04",
+    "trough_date": "2019-06-06",
+    "depth": -0.10707384367708228
+   },
+   {
+    "n": 17,
+    "peak_date": "2019-09-10",
+    "trough_date": "2019-12-02",
+    "depth": -0.029618195701620276
+   },
+   {
+    "n": 18,
+    "peak_date": "2020-01-14",
+    "trough_date": "2020-02-03",
+    "depth": -0.06948917417091172
+   },
+   {
+    "n": 19,
+    "peak_date": "2020-02-24",
+    "trough_date": "2020-02-28",
+    "depth": -0.044857953910725556
+   },
+   {
+    "n": 20,
+    "peak_date": "2020-03-18",
+    "trough_date": "2020-05-25",
+    "depth": -0.12012825724107135
+   },
+   {
+    "n": 21,
+    "peak_date": "2020-09-08",
+    "trough_date": "2020-09-28",
+    "depth": -0.05685787507154261
+   },
+   {
+    "n": 22,
+    "peak_date": "2020-10-22",
+    "trough_date": "2020-10-23",
+    "depth": -0.02148915548800434
+   },
+   {
+    "n": 23,
+    "peak_date": "2020-10-26",
+    "trough_date": "2021-02-08",
+    "depth": -0.20993904521676165
+   },
+   {
+    "n": 24,
+    "peak_date": "2021-06-04",
+    "trough_date": "2021-06-18",
+    "depth": -0.022139272811759647
+   },
+   {
+    "n": 25,
+    "peak_date": "2021-07-23",
+    "trough_date": "2021-07-28",
+    "depth": -0.0393311158522458
+   },
+   {
+    "n": 26,
+    "peak_date": "2021-08-16",
+    "trough_date": "2021-08-20",
+    "depth": -0.020155687187365268
+   },
+   {
+    "n": 27,
+    "peak_date": "2021-09-09",
+    "trough_date": "2021-10-28",
+    "depth": -0.08184724847067437
+   },
+   {
+    "n": 28,
+    "peak_date": "2022-01-12",
+    "trough_date": "2022-01-14",
+    "depth": -0.02758266579397861
+   },
+   {
+    "n": 29,
+    "peak_date": "2022-01-20",
+    "trough_date": "2024-08-23",
+    "depth": -0.14348658134561898
+   },
+   {
+    "n": 30,
+    "peak_date": "2024-10-08",
+    "trough_date": "2024-10-11",
+    "depth": -0.06508436665600081
+   },
+   {
+    "n": 31,
+    "peak_date": "2024-10-28",
+    "trough_date": "2024-11-01",
+    "depth": -0.021004311980361234
+   },
+   {
+    "n": 32,
+    "peak_date": "2024-11-13",
+    "trough_date": "2024-11-18",
+    "depth": -0.03390552330746366
+   },
+   {
+    "n": 33,
+    "peak_date": "2024-12-12",
+    "trough_date": "2026-11-26",
+    "depth": -0.22588481873937383
+   }
+  ]
+ },
+ "arms": {
+  "none": {
+   "metrics_full_window": {
+    "cagr": 0.07420217603337487,
+    "sharpe": 0.7639846764940398,
+    "maxdd": -0.22588481873937383,
+    "vol": 0.10069972208308622,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "metrics_common_window": {
+    "cagr": 0.10149593229016451,
+    "sharpe": 0.8764218883394065,
+    "maxdd": -0.22588481873937383,
+    "vol": 0.11885485769283731,
+    "bars": 3326,
+    "years": 13.686516084873375
+   },
+   "blocked_bars": 0,
+   "blocked_share": 0.0,
+   "gated_rebalances": 0,
+   "warmup_bars_always_allowed": 0,
+   "allow": {
+    "len": 4711,
+    "blocked": 0,
+    "sha256_16": null
+   }
+  },
+  "prem80": {
+   "metrics_full_window": {
+    "cagr": 0.06492201954281196,
+    "sharpe": 0.8418913994062978,
+    "maxdd": -0.20993904521676165,
+    "vol": 0.07868067243395978,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "metrics_common_window": {
+    "cagr": 0.08852258386811696,
+    "sharpe": 0.9681616653461207,
+    "maxdd": -0.20993904521676165,
+    "vol": 0.09240427279087521,
+    "bars": 3326,
+    "years": 13.686516084873375
+   },
+   "blocked_bars": 1209,
+   "blocked_share": 0.25663341116535765,
+   "gated_rebalances": 64,
+   "warmup_bars_always_allowed": 250,
+   "allow": {
+    "len": 4711,
+    "blocked": 1209,
+    "sha256_16": "c041bce5fbc71b5f"
+   },
+   "delta_vs_none_common": {
+    "cagr_pp": -1.297334842204756,
+    "sharpe": 0.09173977700671421,
+    "maxdd_pp": 1.5945773522612172
+   }
+  },
+  "ma200": {
+   "metrics_full_window": {
+    "cagr": 0.042223620457975564,
+    "sharpe": 0.5672675987712291,
+    "maxdd": -0.209939045216762,
+    "vol": 0.07864810470744275,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "metrics_common_window": {
+    "cagr": 0.055356687394224835,
+    "sharpe": 0.6321243089145138,
+    "maxdd": -0.209939045216762,
+    "vol": 0.09236549449532841,
+    "bars": 3326,
+    "years": 13.686516084873375
+   },
+   "blocked_bars": 1546,
+   "blocked_share": 0.3281681171725748,
+   "gated_rebalances": 78,
+   "warmup_bars_always_allowed": 1385,
+   "allow": {
+    "len": 4711,
+    "blocked": 1546,
+    "sha256_16": "71e6340d03e434f1"
+   },
+   "delta_vs_none_common": {
+    "cagr_pp": -4.613924489593968,
+    "sharpe": -0.24429757942489272,
+    "maxdd_pp": 1.594577352261184
+   }
+  },
+  "dd10": {
+   "metrics_full_window": {
+    "cagr": 0.02953366785212319,
+    "sharpe": 0.4117696072674086,
+    "maxdd": -0.2358996668422283,
+    "vol": 0.07843694175219953,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "metrics_common_window": {
+    "cagr": 0.039414175862119594,
+    "sharpe": 0.4668115482919607,
+    "maxdd": -0.2358996668422283,
+    "vol": 0.09230776513467842,
+    "bars": 3326,
+    "years": 13.686516084873375
+   },
+   "blocked_bars": 1719,
+   "blocked_share": 0.3648906813839949,
+   "gated_rebalances": 87,
+   "warmup_bars_always_allowed": 1186,
+   "allow": {
+    "len": 4711,
+    "blocked": 1719,
+    "sha256_16": "c3f8d3b42b0c9b65"
+   },
+   "delta_vs_none_common": {
+    "cagr_pp": -6.208175642804492,
+    "sharpe": -0.4096103400474458,
+    "maxdd_pp": -1.0014848102854468
+   }
+  },
+  "both": {
+   "metrics_full_window": {
+    "cagr": 0.03275020992355193,
+    "sharpe": 0.4615227922754765,
+    "maxdd": -0.20993904521676188,
+    "vol": 0.07643133106499068,
+    "bars": 4711,
+    "years": 19.378507871321013
+   },
+   "metrics_common_window": {
+    "cagr": 0.044015116428522516,
+    "sharpe": 0.526275392956782,
+    "maxdd": -0.20993904521676188,
+    "vol": 0.08989051406957327,
+    "bars": 3326,
+    "years": 13.686516084873375
+   },
+   "blocked_bars": 1946,
+   "blocked_share": 0.413075780089153,
+   "gated_rebalances": 95,
+   "warmup_bars_always_allowed": 0,
+   "allow": {
+    "len": 4711,
+    "blocked": 1946,
+    "sha256_16": "b9aadea62d1b8d0a"
+   },
+   "delta_vs_none_common": {
+    "cagr_pp": -5.7480815861642,
+    "sharpe": -0.35014649538262443,
+    "maxdd_pp": 1.594577352261195
+   }
+  }
+ },
+ "visibility": {
+  "prem80": {
+   "counts": {
+    "SAW_IT_BEFORE_THE_PEAK": 11,
+    "GOT_OUT_INSIDE_THE_FALL": 2,
+    "BLIND": 20,
+    "NOT_EVALUABLE": 0
+   },
+   "evaluable": 33,
+   "shares": {
+    "SAW_IT_BEFORE_THE_PEAK": 0.3333333333333333,
+    "GOT_OUT_INSIDE_THE_FALL": 0.06060606060606061,
+    "BLIND": 0.6060606060606061
+   },
+   "events": [
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 62,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 77,
+     "peak_date": "2012-08-10",
+     "trough_date": "2012-12-04",
+     "depth": -0.04323392479451704
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 69,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 45,
+     "peak_date": "2013-02-08",
+     "trough_date": "2013-04-23",
+     "depth": -0.04174138424817486
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 72,
+     "rebalances_inside_fall": 8,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 154,
+     "peak_date": "2013-06-03",
+     "trough_date": "2014-01-20",
+     "depth": -0.10535185090785926
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 90,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2014-11-10",
+     "trough_date": "2014-11-18",
+     "depth": -0.04465226939180389
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2014-12-08",
+     "trough_date": "2014-12-09",
+     "depth": -0.04422816885811798
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2014-12-19",
+     "trough_date": "2014-12-23",
+     "depth": -0.022306843236187923
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-01-09",
+     "trough_date": "2015-01-19",
+     "depth": -0.03409282062675234
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 11,
+     "peak_date": "2015-01-22",
+     "trough_date": "2015-02-06",
+     "depth": -0.07771019675840729
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 94,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-04-07",
+     "trough_date": "2015-04-15",
+     "depth": -0.02850670583860193
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 95,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2015-05-04",
+     "trough_date": "2015-05-07",
+     "depth": -0.046206263140036175
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2015-05-14",
+     "trough_date": "2015-05-15",
+     "depth": -0.046209158548735196
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 42,
+     "first_block_index_lag_bars": 27,
+     "fall_bars": 828,
+     "peak_date": "2015-05-27",
+     "trough_date": "2018-10-18",
+     "depth": -0.2148893701517729
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2019-03-07",
+     "trough_date": "2019-03-08",
+     "depth": -0.024203639834919022
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2019-03-12",
+     "trough_date": "2019-03-14",
+     "depth": -0.054455565946091244
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2019-03-21",
+     "trough_date": "2019-03-26",
+     "depth": -0.042714850236791224
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 41,
+     "peak_date": "2019-04-04",
+     "trough_date": "2019-06-06",
+     "depth": -0.10707384367708228
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 149,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 53,
+     "peak_date": "2019-09-10",
+     "trough_date": "2019-12-02",
+     "depth": -0.029618195701620276
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 153,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 8,
+     "peak_date": "2020-01-14",
+     "trough_date": "2020-02-03",
+     "depth": -0.06948917417091172
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 154,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2020-02-24",
+     "trough_date": "2020-02-28",
+     "depth": -0.044857953910725556
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 155,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 44,
+     "peak_date": "2020-03-18",
+     "trough_date": "2020-05-25",
+     "depth": -0.12012825724107135
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 161,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 14,
+     "peak_date": "2020-09-08",
+     "trough_date": "2020-09-28",
+     "depth": -0.05685787507154261
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2020-10-22",
+     "trough_date": "2020-10-23",
+     "depth": -0.02148915548800434
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 74,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "depth": -0.20993904521676165
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 170,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 9,
+     "peak_date": "2021-06-04",
+     "trough_date": "2021-06-18",
+     "depth": -0.022139272811759647
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 171,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2021-07-23",
+     "trough_date": "2021-07-28",
+     "depth": -0.0393311158522458
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 172,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2021-08-16",
+     "trough_date": "2021-08-20",
+     "depth": -0.020155687187365268
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 173,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 28,
+     "peak_date": "2021-09-09",
+     "trough_date": "2021-10-28",
+     "depth": -0.08184724847067437
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2022-01-12",
+     "trough_date": "2022-01-14",
+     "depth": -0.02758266579397861
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 32,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 628,
+     "peak_date": "2022-01-20",
+     "trough_date": "2024-08-23",
+     "depth": -0.14348658134561898
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 210,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-10-08",
+     "trough_date": "2024-10-11",
+     "depth": -0.06508436665600081
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2024-10-28",
+     "trough_date": "2024-11-01",
+     "depth": -0.021004311980361234
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-11-13",
+     "trough_date": "2024-11-18",
+     "depth": -0.03390552330746366
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 212,
+     "rebalances_inside_fall": 24,
+     "first_block_index_lag_bars": 245,
+     "fall_bars": 473,
+     "peak_date": "2024-12-12",
+     "trough_date": "2026-11-26",
+     "depth": -0.22588481873937383
+    }
+   ],
+   "verdict": "IT_MISSES_MOST_OF_THESE_FALLS_ENTIRELY"
+  },
+  "ma200": {
+   "counts": {
+    "SAW_IT_BEFORE_THE_PEAK": 8,
+    "GOT_OUT_INSIDE_THE_FALL": 4,
+    "BLIND": 21,
+    "NOT_EVALUABLE": 0
+   },
+   "evaluable": 33,
+   "shares": {
+    "SAW_IT_BEFORE_THE_PEAK": 0.24242424242424243,
+    "GOT_OUT_INSIDE_THE_FALL": 0.12121212121212122,
+    "BLIND": 0.6363636363636364
+   },
+   "events": [
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 62,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 77,
+     "peak_date": "2012-08-10",
+     "trough_date": "2012-12-04",
+     "depth": -0.04323392479451704
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 69,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 45,
+     "peak_date": "2013-02-08",
+     "trough_date": "2013-04-23",
+     "depth": -0.04174138424817486
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 72,
+     "rebalances_inside_fall": 8,
+     "first_block_index_lag_bars": 9,
+     "fall_bars": 154,
+     "peak_date": "2013-06-03",
+     "trough_date": "2014-01-20",
+     "depth": -0.10535185090785926
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 90,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2014-11-10",
+     "trough_date": "2014-11-18",
+     "depth": -0.04465226939180389
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2014-12-08",
+     "trough_date": "2014-12-09",
+     "depth": -0.04422816885811798
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2014-12-19",
+     "trough_date": "2014-12-23",
+     "depth": -0.022306843236187923
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-01-09",
+     "trough_date": "2015-01-19",
+     "depth": -0.03409282062675234
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 11,
+     "peak_date": "2015-01-22",
+     "trough_date": "2015-02-06",
+     "depth": -0.07771019675840729
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 94,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-04-07",
+     "trough_date": "2015-04-15",
+     "depth": -0.02850670583860193
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 95,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2015-05-04",
+     "trough_date": "2015-05-07",
+     "depth": -0.046206263140036175
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2015-05-14",
+     "trough_date": "2015-05-15",
+     "depth": -0.046209158548735196
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 42,
+     "first_block_index_lag_bars": 67,
+     "fall_bars": 828,
+     "peak_date": "2015-05-27",
+     "trough_date": "2018-10-18",
+     "depth": -0.2148893701517729
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2019-03-07",
+     "trough_date": "2019-03-08",
+     "depth": -0.024203639834919022
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2019-03-12",
+     "trough_date": "2019-03-14",
+     "depth": -0.054455565946091244
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2019-03-21",
+     "trough_date": "2019-03-26",
+     "depth": -0.042714850236791224
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 41,
+     "peak_date": "2019-04-04",
+     "trough_date": "2019-06-06",
+     "depth": -0.10707384367708228
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 149,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 53,
+     "peak_date": "2019-09-10",
+     "trough_date": "2019-12-02",
+     "depth": -0.029618195701620276
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 153,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 8,
+     "peak_date": "2020-01-14",
+     "trough_date": "2020-02-03",
+     "depth": -0.06948917417091172
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 154,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2020-02-24",
+     "trough_date": "2020-02-28",
+     "depth": -0.044857953910725556
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 155,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": 15,
+     "fall_bars": 44,
+     "peak_date": "2020-03-18",
+     "trough_date": "2020-05-25",
+     "depth": -0.12012825724107135
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 161,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 14,
+     "peak_date": "2020-09-08",
+     "trough_date": "2020-09-28",
+     "depth": -0.05685787507154261
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2020-10-22",
+     "trough_date": "2020-10-23",
+     "depth": -0.02148915548800434
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 74,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "depth": -0.20993904521676165
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 170,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 9,
+     "peak_date": "2021-06-04",
+     "trough_date": "2021-06-18",
+     "depth": -0.022139272811759647
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 171,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2021-07-23",
+     "trough_date": "2021-07-28",
+     "depth": -0.0393311158522458
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 172,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2021-08-16",
+     "trough_date": "2021-08-20",
+     "depth": -0.020155687187365268
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 173,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 28,
+     "peak_date": "2021-09-09",
+     "trough_date": "2021-10-28",
+     "depth": -0.08184724847067437
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2022-01-12",
+     "trough_date": "2022-01-14",
+     "depth": -0.02758266579397861
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 32,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 628,
+     "peak_date": "2022-01-20",
+     "trough_date": "2024-08-23",
+     "depth": -0.14348658134561898
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 210,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-10-08",
+     "trough_date": "2024-10-11",
+     "depth": -0.06508436665600081
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2024-10-28",
+     "trough_date": "2024-11-01",
+     "depth": -0.021004311980361234
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-11-13",
+     "trough_date": "2024-11-18",
+     "depth": -0.03390552330746366
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 212,
+     "rebalances_inside_fall": 24,
+     "first_block_index_lag_bars": 125,
+     "fall_bars": 473,
+     "peak_date": "2024-12-12",
+     "trough_date": "2026-11-26",
+     "depth": -0.22588481873937383
+    }
+   ],
+   "verdict": "IT_MISSES_MOST_OF_THESE_FALLS_ENTIRELY"
+  },
+  "dd10": {
+   "counts": {
+    "SAW_IT_BEFORE_THE_PEAK": 6,
+    "GOT_OUT_INSIDE_THE_FALL": 7,
+    "BLIND": 20,
+    "NOT_EVALUABLE": 0
+   },
+   "evaluable": 33,
+   "shares": {
+    "SAW_IT_BEFORE_THE_PEAK": 0.18181818181818182,
+    "GOT_OUT_INSIDE_THE_FALL": 0.21212121212121213,
+    "BLIND": 0.6060606060606061
+   },
+   "events": [
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 62,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": 22,
+     "fall_bars": 77,
+     "peak_date": "2012-08-10",
+     "trough_date": "2012-12-04",
+     "depth": -0.04323392479451704
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 69,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": 40,
+     "fall_bars": 45,
+     "peak_date": "2013-02-08",
+     "trough_date": "2013-04-23",
+     "depth": -0.04174138424817486
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 72,
+     "rebalances_inside_fall": 8,
+     "first_block_index_lag_bars": 9,
+     "fall_bars": 154,
+     "peak_date": "2013-06-03",
+     "trough_date": "2014-01-20",
+     "depth": -0.10535185090785926
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 90,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2014-11-10",
+     "trough_date": "2014-11-18",
+     "depth": -0.04465226939180389
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2014-12-08",
+     "trough_date": "2014-12-09",
+     "depth": -0.04422816885811798
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2014-12-19",
+     "trough_date": "2014-12-23",
+     "depth": -0.022306843236187923
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-01-09",
+     "trough_date": "2015-01-19",
+     "depth": -0.03409282062675234
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 11,
+     "peak_date": "2015-01-22",
+     "trough_date": "2015-02-06",
+     "depth": -0.07771019675840729
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 94,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-04-07",
+     "trough_date": "2015-04-15",
+     "depth": -0.02850670583860193
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 95,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2015-05-04",
+     "trough_date": "2015-05-07",
+     "depth": -0.046206263140036175
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2015-05-14",
+     "trough_date": "2015-05-15",
+     "depth": -0.046209158548735196
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 42,
+     "first_block_index_lag_bars": 27,
+     "fall_bars": 828,
+     "peak_date": "2015-05-27",
+     "trough_date": "2018-10-18",
+     "depth": -0.2148893701517729
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2019-03-07",
+     "trough_date": "2019-03-08",
+     "depth": -0.024203639834919022
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2019-03-12",
+     "trough_date": "2019-03-14",
+     "depth": -0.054455565946091244
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2019-03-21",
+     "trough_date": "2019-03-26",
+     "depth": -0.042714850236791224
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 41,
+     "peak_date": "2019-04-04",
+     "trough_date": "2019-06-06",
+     "depth": -0.10707384367708228
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 149,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 53,
+     "peak_date": "2019-09-10",
+     "trough_date": "2019-12-02",
+     "depth": -0.029618195701620276
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 153,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 8,
+     "peak_date": "2020-01-14",
+     "trough_date": "2020-02-03",
+     "depth": -0.06948917417091172
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 154,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2020-02-24",
+     "trough_date": "2020-02-28",
+     "depth": -0.044857953910725556
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 155,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": 15,
+     "fall_bars": 44,
+     "peak_date": "2020-03-18",
+     "trough_date": "2020-05-25",
+     "depth": -0.12012825724107135
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 161,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 14,
+     "peak_date": "2020-09-08",
+     "trough_date": "2020-09-28",
+     "depth": -0.05685787507154261
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2020-10-22",
+     "trough_date": "2020-10-23",
+     "depth": -0.02148915548800434
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 74,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "depth": -0.20993904521676165
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 170,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 9,
+     "peak_date": "2021-06-04",
+     "trough_date": "2021-06-18",
+     "depth": -0.022139272811759647
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 171,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2021-07-23",
+     "trough_date": "2021-07-28",
+     "depth": -0.0393311158522458
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 172,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2021-08-16",
+     "trough_date": "2021-08-20",
+     "depth": -0.020155687187365268
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 173,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 28,
+     "peak_date": "2021-09-09",
+     "trough_date": "2021-10-28",
+     "depth": -0.08184724847067437
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2022-01-12",
+     "trough_date": "2022-01-14",
+     "depth": -0.02758266579397861
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 32,
+     "first_block_index_lag_bars": 5,
+     "fall_bars": 628,
+     "peak_date": "2022-01-20",
+     "trough_date": "2024-08-23",
+     "depth": -0.14348658134561898
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 210,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-10-08",
+     "trough_date": "2024-10-11",
+     "depth": -0.06508436665600081
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2024-10-28",
+     "trough_date": "2024-11-01",
+     "depth": -0.021004311980361234
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-11-13",
+     "trough_date": "2024-11-18",
+     "depth": -0.03390552330746366
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 212,
+     "rebalances_inside_fall": 24,
+     "first_block_index_lag_bars": 25,
+     "fall_bars": 473,
+     "peak_date": "2024-12-12",
+     "trough_date": "2026-11-26",
+     "depth": -0.22588481873937383
+    }
+   ],
+   "verdict": "IT_MISSES_MOST_OF_THESE_FALLS_ENTIRELY"
+  },
+  "both": {
+   "counts": {
+    "SAW_IT_BEFORE_THE_PEAK": 8,
+    "GOT_OUT_INSIDE_THE_FALL": 6,
+    "BLIND": 19,
+    "NOT_EVALUABLE": 0
+   },
+   "evaluable": 33,
+   "shares": {
+    "SAW_IT_BEFORE_THE_PEAK": 0.24242424242424243,
+    "GOT_OUT_INSIDE_THE_FALL": 0.18181818181818182,
+    "BLIND": 0.5757575757575758
+   },
+   "events": [
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 62,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": 22,
+     "fall_bars": 77,
+     "peak_date": "2012-08-10",
+     "trough_date": "2012-12-04",
+     "depth": -0.04323392479451704
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 69,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": 40,
+     "fall_bars": 45,
+     "peak_date": "2013-02-08",
+     "trough_date": "2013-04-23",
+     "depth": -0.04174138424817486
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 72,
+     "rebalances_inside_fall": 8,
+     "first_block_index_lag_bars": 9,
+     "fall_bars": 154,
+     "peak_date": "2013-06-03",
+     "trough_date": "2014-01-20",
+     "depth": -0.10535185090785926
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 90,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2014-11-10",
+     "trough_date": "2014-11-18",
+     "depth": -0.04465226939180389
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2014-12-08",
+     "trough_date": "2014-12-09",
+     "depth": -0.04422816885811798
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 91,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2014-12-19",
+     "trough_date": "2014-12-23",
+     "depth": -0.022306843236187923
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-01-09",
+     "trough_date": "2015-01-19",
+     "depth": -0.03409282062675234
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 92,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 11,
+     "peak_date": "2015-01-22",
+     "trough_date": "2015-02-06",
+     "depth": -0.07771019675840729
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 94,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 6,
+     "peak_date": "2015-04-07",
+     "trough_date": "2015-04-15",
+     "depth": -0.02850670583860193
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 95,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2015-05-04",
+     "trough_date": "2015-05-07",
+     "depth": -0.046206263140036175
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2015-05-14",
+     "trough_date": "2015-05-15",
+     "depth": -0.046209158548735196
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 96,
+     "rebalances_inside_fall": 42,
+     "first_block_index_lag_bars": 27,
+     "fall_bars": 828,
+     "peak_date": "2015-05-27",
+     "trough_date": "2018-10-18",
+     "depth": -0.2148893701517729
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2019-03-07",
+     "trough_date": "2019-03-08",
+     "depth": -0.024203639834919022
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 142,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2019-03-12",
+     "trough_date": "2019-03-14",
+     "depth": -0.054455565946091244
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2019-03-21",
+     "trough_date": "2019-03-26",
+     "depth": -0.042714850236791224
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 143,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 41,
+     "peak_date": "2019-04-04",
+     "trough_date": "2019-06-06",
+     "depth": -0.10707384367708228
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 149,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 53,
+     "peak_date": "2019-09-10",
+     "trough_date": "2019-12-02",
+     "depth": -0.029618195701620276
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 153,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 8,
+     "peak_date": "2020-01-14",
+     "trough_date": "2020-02-03",
+     "depth": -0.06948917417091172
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 154,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2020-02-24",
+     "trough_date": "2020-02-28",
+     "depth": -0.044857953910725556
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 155,
+     "rebalances_inside_fall": 2,
+     "first_block_index_lag_bars": 15,
+     "fall_bars": 44,
+     "peak_date": "2020-03-18",
+     "trough_date": "2020-05-25",
+     "depth": -0.12012825724107135
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 161,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 14,
+     "peak_date": "2020-09-08",
+     "trough_date": "2020-09-28",
+     "depth": -0.05685787507154261
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 1,
+     "peak_date": "2020-10-22",
+     "trough_date": "2020-10-23",
+     "depth": -0.02148915548800434
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 162,
+     "rebalances_inside_fall": 4,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 74,
+     "peak_date": "2020-10-26",
+     "trough_date": "2021-02-08",
+     "depth": -0.20993904521676165
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 170,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 9,
+     "peak_date": "2021-06-04",
+     "trough_date": "2021-06-18",
+     "depth": -0.022139272811759647
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 171,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2021-07-23",
+     "trough_date": "2021-07-28",
+     "depth": -0.0393311158522458
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 172,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2021-08-16",
+     "trough_date": "2021-08-20",
+     "depth": -0.020155687187365268
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 173,
+     "rebalances_inside_fall": 1,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 28,
+     "peak_date": "2021-09-09",
+     "trough_date": "2021-10-28",
+     "depth": -0.08184724847067437
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 2,
+     "peak_date": "2022-01-12",
+     "trough_date": "2022-01-14",
+     "depth": -0.02758266579397861
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 177,
+     "rebalances_inside_fall": 32,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 628,
+     "peak_date": "2022-01-20",
+     "trough_date": "2024-08-23",
+     "depth": -0.14348658134561898
+    },
+    {
+     "state": "SAW_IT_BEFORE_THE_PEAK",
+     "rebalances_before_peak": 210,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-10-08",
+     "trough_date": "2024-10-11",
+     "depth": -0.06508436665600081
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 4,
+     "peak_date": "2024-10-28",
+     "trough_date": "2024-11-01",
+     "depth": -0.021004311980361234
+    },
+    {
+     "state": "BLIND",
+     "rebalances_before_peak": 211,
+     "rebalances_inside_fall": 0,
+     "first_block_index_lag_bars": null,
+     "fall_bars": 3,
+     "peak_date": "2024-11-13",
+     "trough_date": "2024-11-18",
+     "depth": -0.03390552330746366
+    },
+    {
+     "state": "GOT_OUT_INSIDE_THE_FALL",
+     "rebalances_before_peak": 212,
+     "rebalances_inside_fall": 24,
+     "first_block_index_lag_bars": 25,
+     "fall_bars": 473,
+     "peak_date": "2024-12-12",
+     "trough_date": "2026-11-26",
+     "depth": -0.22588481873937383
+    }
+   ],
+   "verdict": "IT_MISSES_MOST_OF_THESE_FALLS_ENTIRELY"
+  }
+ },
+ "deepest_event": {
+  "peak_date": "2024-12-12",
+  "trough_date": "2026-11-26",
+  "depth": -0.22588481873937383,
+  "rebalances_before_peak": 212,
+  "rebalances_inside_fall": 24,
+  "arms": {
+   "prem80": {
+    "saw_it_before_peak": false,
+    "blocked_rebalances_inside": 11,
+    "first_block_date": "2025-12-16"
+   },
+   "ma200": {
+    "saw_it_before_peak": false,
+    "blocked_rebalances_inside": 5,
+    "first_block_date": "2025-06-23"
+   },
+   "dd10": {
+    "saw_it_before_peak": false,
+    "blocked_rebalances_inside": 5,
+    "first_block_date": "2025-01-17"
+   },
+   "both": {
+    "saw_it_before_peak": false,
+    "blocked_rebalances_inside": 7,
+    "first_block_date": "2025-01-17"
+   }
+  }
+ },
+ "pay_verdicts": {
+  "prem80": "TRADES_CAGR_FOR_SHARPE",
+  "ma200": "COSTS_CAGR_AND_BUYS_NO_SHARPE",
+  "dd10": "COSTS_CAGR_AND_BUYS_NO_SHARPE",
+  "both": "COSTS_CAGR_AND_BUYS_NO_SHARPE"
+ },
+ "parent_control": {
+  "prem80_published_cagr": 0.06492201954281196,
+  "prem80_published_sharpe": 0.8418913994062978,
+  "prem80_published_maxdd": -0.20993904521676165,
+  "source": "results/cb_drawdown_anatomy.json"
+ },
+ "verdict": {
+  "index_gate_pays": "COSTS_CAGR_AND_BUYS_NO_SHARPE",
+  "index_gate_visibility": "IT_MISSES_MOST_OF_THESE_FALLS_ENTIRELY",
+  "premium_gate_pays": "TRADES_CAGR_FOR_SHARPE",
+  "frozen_at": "before the first run (MA_WIN=200, DD_THRESH=-0.10, PREM_Q=0.80, PAY_SHARPE=0.05, PAY_CAGR_PP=-0.5pp)"
+ }
+}
