@@ -1,0 +1,154 @@
+{
+ "schema": "ceo-page-two-vintages/v1",
+ "inputs": {
+  "cash_face": {
+   "path": "results/paper_cash_value.json",
+   "sha256": "8aabe81cc574398860925bcae08de337c13ea2440b372fcb7b90c5f8b7d0a0f6"
+  },
+  "export": {
+   "path": "results/paper_export/latest.json",
+   "sha256": "fd4b590b5349445e972559c99d49ea110bf6593095dcb7407e1a43a613acb925"
+  },
+  "page_json": {
+   "path": "docs/live_usage/LIVE-latest.json",
+   "sha256": "ae6e4fc5a614f737e603f3f95768c4c683d4757a99295ce81d3d88a91a70b273"
+  }
+ },
+ "missing": [],
+ "evidence_cutoff": "2026-11-27",
+ "pair": {
+  "upper_line": {
+   "name": "六员合计 · 现金",
+   "source": "results/paper_export/latest.json",
+   "vintage": "2026-11-28 22:20:14",
+   "cash_cny": 3345806.06,
+   "equity_cny": 5900505.17,
+   "positions_cny": 2554699.11
+  },
+  "lower_line": {
+   "name": "这笔现金按已发布的车值多少 · 现金",
+   "source": "results/paper_cash_value.json",
+   "vintage": "2026-11-28T11:33:45+08:00",
+   "export_date": "2026-11-27",
+   "cash_cny": 3707315.83,
+   "equity_cny": 5934743.99,
+   "share_pct": 62.468,
+   "cny_per_year": 65582.42
+  }
+ },
+ "sha_probe": {
+  "recorded_export_sha256": "0aceacd2520fa9e87777308da767a769d0f632c7af8c4275af802d0037dfff82",
+  "current_export_sha256": "fd4b590b5349445e972559c99d49ea110bf6593095dcb7407e1a43a613acb925",
+  "match": false
+ },
+ "deltas": {
+  "cash_cny": -361509.77,
+  "positions_cny": 327270.95,
+  "equity_cny": -34238.82
+ },
+ "ratio": {
+  "printed_share_pct": 62.468,
+  "share_of_printed_equity_pct": 56.7,
+  "gap_pp": -5.77
+ },
+ "idle_cash": {
+  "rate_pct_per_year": 1.769,
+  "printed_cny_per_year": 65582.42,
+  "corrected_cny_per_year": 59187.31,
+  "overstated_cny_per_year": 6395.11
+ },
+ "moved": [
+  {
+   "trader": "COMPOSITE-CE-01",
+   "readable": true,
+   "cash_old_cny": 39604.51,
+   "cash_new_cny": 36408.12,
+   "cash_delta_cny": -3196.39,
+   "positions_old_cny": 943225.96,
+   "positions_new_cny": 943225.96,
+   "equity_delta_cny": -3196.39
+  },
+  {
+   "trader": "COMPOSITE-CE-02",
+   "readable": true,
+   "cash_old_cny": 197375.58,
+   "cash_new_cny": 63837.05,
+   "cash_delta_cny": -133538.53,
+   "positions_old_cny": 780577.8,
+   "positions_new_cny": 902629.42,
+   "equity_delta_cny": -11486.91
+  },
+  {
+   "trader": "DROUGHT-CE-01",
+   "readable": true,
+   "cash_old_cny": 994450.43,
+   "cash_new_cny": 988900.87,
+   "cash_delta_cny": -5549.56,
+   "positions_old_cny": 0.0,
+   "positions_new_cny": 0.0,
+   "equity_delta_cny": -5549.56
+  },
+  {
+   "trader": "ENGULF-CE-01",
+   "readable": true,
+   "cash_old_cny": 886723.74,
+   "cash_new_cny": 773447.5,
+   "cash_delta_cny": -113276.24,
+   "positions_old_cny": 102110.57,
+   "positions_new_cny": 204221.11,
+   "equity_delta_cny": -11165.7
+  },
+  {
+   "trader": "NEEDLE-DE-01",
+   "readable": true,
+   "cash_old_cny": 1000000.0,
+   "cash_new_cny": 1000000.0,
+   "cash_delta_cny": 0.0,
+   "positions_old_cny": 0.0,
+   "positions_new_cny": 0.0,
+   "equity_delta_cny": 0.0
+  },
+  {
+   "trader": "VOLATILITY-CE-01",
+   "readable": true,
+   "cash_old_cny": 589161.57,
+   "cash_new_cny": 483212.52,
+   "cash_delta_cny": -105949.05,
+   "positions_old_cny": 401513.83,
+   "positions_new_cny": 504622.62,
+   "equity_delta_cny": -2840.26
+  }
+ ],
+ "crosscheck": {
+  "face": "results/paper_slot_restatement_audit.json",
+  "present": true,
+  "pair_cutoff": "2026-11-27",
+  "n_pairs": 6,
+  "positions_delta_sum_cny": 327270.95,
+  "equity_delta_sum_cny": -34238.82,
+  "slot_verdict": "HALF_SLOTS_WERE_FILLED_IN",
+  "agrees": true
+ },
+ "page_text": {
+  "section_found": true,
+  "prints_upper_amount": true,
+  "prints_lower_amount": true,
+  "prints_lower_ratio": true
+ },
+ "verdict": "ONE_PAGE_TWO_VINTAGES",
+ "readings": "同一节同一种「六员现金」印了两个数：上行 3,345,806（2026-11-28 22:20:14），下行 3,707,316（2026-11-28T11:33:45+08:00），差 361,510 元。下行的输入指纹已不是今天的导出（不同 vs 已换面），它量的是 2026-11-28T11:33:45+08:00 那次打印。",
+ "honest": [
+  "本面只判「页面上这两行是不是同一次打印」，不判哪一次打印是对的——那次升级（半仓补满）的 adjudication 归 results/paper_slot_restatement_audit.json。",
+  "券商实际可做逆回购的最小申报金额属交易规则，本面未核验；折算按同一条已发布的车。",
+  "「占权益」的百分比在页面里是下行面自己算的；本面另算一遍是为了指出它与上行两个数对不上，不是要用本面的算法替换那一行的口径。",
+  "改页面的动作（把下行换成当日面或给两行各自点名年代）属共享面，本面只测量。"
+ ],
+ "moved_closure": {
+  "n_traders": 6,
+  "n_readable": 6,
+  "cash_delta_sum_cny": -361509.77,
+  "positions_delta_sum_cny": 327270.95,
+  "equity_delta_sum_cny": -34238.82
+ },
+ "generated": "2026-11-29T17:04:07+08:00"
+}
