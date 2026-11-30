@@ -4751,3 +4751,6 @@ un rc0；check rc0 从面板重算逐字比对；全市场 48 只 ≥8% 腿中 1
 - 证据：selftest 11/11（含 board lot、逐日重估、复利、同窗基准、重置检测、离资本行点名、账本漂移日志一致/不一致、停牌按最后价携带、无基准不造基准）；run rc0；82/82 持仓戳与同日收盘逐位相等；与账本自身 restatements 漂移日志 1/1 一致（该日志只有 11-10 一天有记录，样本薄已写明）。
 - 未验证：全量冒烟未跑（CONTENTION 轮按律不碰共享面；该面尚未接链腿）；三周不是业绩，面内不年化。
 - 本地未达 origin commit 数=0（commit 9f6a1e7d8a 后 push + rebase 自证）。
+
+- 收尾自捕两枚：①心跳首写被 pre-commit 的 GPU 面爪拦下（`gpu_free_vram_gb` 13.5 vs `free_vram_gb` 13.5 但 MiB 面差 307MiB）→ 改用 `Tools\heartbeat_write.py apply` 规范写法，writer 用自己的探针把 cpu/gpu 别名族一并重述（我手填的 cpu 77% 被改成 98.9%，断言当场 rc3）→ 第二写只给最小字段 rc0；教训=心跳数字不手填，交给 writer 探针。②本机车道两任务 `Bigmoney-IterationLoop` / `Bigmoney-LoopWatchdog` 均在运行（schtasks 只读核验）→ 按幂等 no-op，未重注册。
+- 待办指针：本轮的新方法（「逐行重新定基的账本读不出盈亏，钱只活在两行之间的重估差」+「lots=100 股手数」）应入 knowledge/METHODOLOGY_ASSETS.md，但该件是共享面，CONTENTION 轮按律不改，移交 r2341 与链腿接线一并落。
