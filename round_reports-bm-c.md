@@ -4019,3 +4019,83 @@ S6 `--only=bench_face_verdict_cost,bench_verdict_book` **2/2 rc0**（两面逐�
 - pre-commit 爪**实弹拦截一次**：心跳 GPU 面 25 键自相矛盾（14,357 与 14,538 两个 free 并存）→ 走 `Tools/gpu_face.py apply` 重写（audit `[]`）再提交，**没有用 --no-verify 逃生**。
 - `Bigmoney-LoopWatchdog` 的 S4U 提权面未动（carried，非本轮缺陷）。
 - **本地未达 origin commit 数=0**（`git rev-list --count origin/main..HEAD` = 0；`git ls-tree origin/main` 三件在树；push 5ea40ec027..ac9f6ebb26）。
+
+
+## r2317 bm-c · 2026-11-30 09:05-09:3x · 银行第 22 张卡：这本书开始亏钱时，事前看得出来吗
+
+- **当前活**：tf_book_loss_onset 新面落地并答完——赔率面的下一句问话有了机器判词（赔率不随开始日子变）。
+- **最近实物**：
+esearch/ETF-BOOK-LOSS-ONSET.md + 
+esults/etf_book_loss_onset.json（09:2x，NOT_PREDICTABLE_STATE_IS_LUCK），
+  脚本 scripts/etf_book_loss_onset.py（selftest 14/14 · run rc0 · check rc0）。
+- **下个里程碑**：把这张卡合入 
+esearch/WORK-BANK.json（本轮 CONTENTION rc3 禁改共享面），银行从「18 答 / 2 堵 / 1 常设」变成 19 答，W1 红转为正常轮询。
+
+### 起点与量测
+
+W1_supply 连红多轮，根因只有一个：银行 21 张卡里 18 张已答完、2 张堵数据、1 张常设纸盘，
+**没有下一个问题了**。r2233 留下三张候选卡，其中第一张已被 tf_book_cash_odds（现金腿按 GC001 生息）做掉，
+第二张已被 prehistory 族消费，第三张 tf_loss_start_onset_visible 至今没有任何脚本——本轮做掉它。
+
+问法：这本书在 t-1 收盘时**自己的曲线**在说什么（回撤深度 / 距前高天数 / 20-60 日涨跌 / 60 日波动 /
+距 200 日均线 / 上涨 bar 占比，全部 shift(1)），能不能分辨「接下来一年会亏钱」的起点。
+
+### 改了什么
+
+新增 scripts/etf_book_loss_onset.py（run / check / selftest 三腿），复用 tf_book_losing_odds.build_series(1)
+同一引擎、同一持仓几何，标签就是赔率面发布的那把尺（244 bar 前瞻、亏钱为 1）：
+
+1. 七个状态变量一个共同掩码，两向 AUC（本面不预设「回撤是坏还是折扣」的方向）；
+2. 族门 = 七个特征 max(auc, 1-auc) 的最大值，零分布 **三套**：i.i.d. 打乱、20 bar 块打乱（门）、244 bar 块打乱（标签自己的重叠长度，诊断）；
+3. 判词：过 0.60 可动手线 **且** i.i.d. 与 20 bar 块两套门都过 → PREDICTABLE_ENOUGH_TO_WARN，否则 NOT_PREDICTABLE_STATE_IS_LUCK；
+4. 读者面给的是**权衡表**不是建议：按最好的特征挡掉最差一成起点，抓到多少亏钱起点、误挡多少赚钱起点；
+5. check 逐字比对面上的 marker 块，手改一位即 rc3（本轮实测：改 93→39 → STALE rc3，再跑自动复原 rc0）。
+
+### 读数
+
+| 项 | 值 |
+|---|---|
+| 有完整一年的起点 | 1428（其中 93 个一年后仍亏，基准 6.51%） |
+| 进入判定的 bar（七个变量齐备） | 1228 |
+| 最好的状态变量 | ol_60，AUC **0.6419**（两向同值） |
+| 族置换 p | i.i.d. **0.002**（看上去像信号）/ 20 bar 块 **0.7752** / 244 bar 块 **0.8222** |
+| 零分布 95 分位 | 0.5906 / 0.8354 / 0.9770 |
+| 互不重叠的起点（唯一独立观测） | 6 个（亏 1 个） |
+| 按 ol_60 挡一成起点的本样本内效果 | 抓到 7/73 亏钱起点 = **9.6%**，而随手挡一成也是 10%；标记组亏钱率 5.7% 低于未标记组 6.0% |
+
+判词 NOT_PREDICTABLE_STATE_IS_LUCK。**方法论读数比结论更值钱**：一年期窗口重叠 244 个 bar 里的 243 个，
+i.i.d. 置换门（p=0.002）会把纯噪声读成「有信号」，20 bar 块门（p=0.775）才是这条标签该用的门——
+这与 r2232 的「i.i.d. 门太窄」同一根，但这次差距是 0.59 vs 0.84，不是 0.56 vs 0.59。
+
+对账：与 
+esults/etf_book_losing_odds.json honest_lag1 **REPRODUCED**（93/1428、中位 0.0924037…、最差 -0.0646653…，逐位相等，容差 1e-9 写明在面里）。
+自捕：首版把 levels 全长喂给被截断的 dates（1672 vs 1428 直接 ValueError）；第二版 
+ound(...,6) 之后再比 1e-9
+→ 自己造出假 MISMATCH（r1852 族：容差要对着数字，不是对着打印）。
+
+### 证据
+
+| 命令 | 结果 |
+|---|---|
+| python scripts/etf_book_loss_onset.py selftest | **14/14** rc0（含 shift 保留行数、两向族统计、置换零分布均值≈0.5、真信号过 95 分位、p 永不为 0） |
+| python scripts/etf_book_loss_onset.py run | rc0，NOT_PREDICTABLE_STATE_IS_LUCK，cutoff 2026-11-27 |
+| python scripts/etf_book_loss_onset.py check | rc0（逐字比对面）；负控手改一位 → rc3 STALE → 复原 rc0 |
+| python scripts/attrition_ledger_guard.py scan | CLEAN（4 账本，3 处历史缩行 healed） |
+| Tools/register_loop_task.ps1 | phase ok（machine=bm-c pin=0 no-op，首触发 09:25） |
+| 集团面 D-19 | docs/decisions.md 250,586B sha256 79e3083b85c1… == 自持水位 → 零新决策；docs/orders.md 115,550B sha256 9ff2f31c4d38… == 水位 → 零新行 |
+| 令台账差集 | leet/orders 119 件 vs ack 275 → **未回执 0** |
+
+### 没做（如实记）
+
+- **S6 链未跑**：轮首竞争探针 CONTENTION rc3（对端 pid 52748 交互宿主活着，45 分钟窗内 146 个共享面前它先写），
+  且本机 Tools/s6_chain_bmc.py 2315（pid 7068，08:44 起）**此刻仍在跑**——链与其余数据腿归它，本轮按 r1907 只做不相交面。
+- **冒烟未跑**：新面在 smoke_test.py 里零腿，跑全量既不为它背书也不因它变红；缺的是「谁驱动这张面」的链腿，记为欠账。
+- **银行未合入**：
+esearch/WORK-BANK.json 是共享面（对端 08:31 写过），本轮的答卷以 
+esults/work_bank_candidates.r2317.json
+  形态交付，持有该面写权的轮次一行合入即可（卡 id tf_loss_start_onset_visible，status=answered，判词与读数在件内）。
+- 剩下三红未动：W1_supply（本轮的卡已答，但合入要靠写权轮）、G6_ingest（生产者拿自己跟自己比）、P1_cpu_fill（本机 duty 0%）。
+
+**孤儿面=0**（Tools/orphan_face_probe.py：py 面 7 / 孤儿 0 / 驻留服务 1）；**同宿主竞争** CONTENTION rc3
+（证据 
+esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无清扫/归档动作）。

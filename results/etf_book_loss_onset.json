@@ -1,0 +1,165 @@
+{
+ "face": "etf_book_loss_onset",
+ "why": "the odds are published; whether a bad year can be seen coming is not",
+ "question": "把这本书自己的曲线在 t-1 收盘可见的状态（回撤深度/距前高天数/20-60日涨跌/60日波动/距200日均线/上涨bar占比）拿来分辨「接下来一年会亏钱」的起点，分辨力够不够撑起一句读者能用的提醒？",
+ "book": {
+  "config": {
+   "rebal": 20,
+   "n_hold": 5,
+   "cost_bp_side": 10.0,
+   "vol_target": 0.08,
+   "sleeves": [
+    "equity",
+    "commodity",
+    "convertible"
+   ]
+  },
+  "entry_lag": 1,
+  "universe": 1539,
+  "flips_repaired": 169,
+  "turnover": 1.082465217182492,
+  "bars": 1672,
+  "first_bar": "2020-01-03",
+  "last_bar": "2026-11-27"
+ },
+ "criteria": {
+  "H1_auc_either_direction": 0.6,
+  "H2_family_p_iid": 0.05,
+  "H2b_family_p_block": 0.05,
+  "block_bars": 20,
+  "permutations": 1000,
+  "horizon_bars": 244,
+  "top_share_flagged": 0.1
+ },
+ "measurement": {
+  "horizon_bars": 244,
+  "starts_with_horizon": 1428,
+  "losing_starts": 93,
+  "base_rate": 0.0651,
+  "features": {
+   "bars_since_high": {
+    "auc": 0.4,
+    "auc_either_direction": 0.6,
+    "warning_direction": "lower",
+    "median_on_losing_starts": 28.0,
+    "median_on_winning_starts": 45.0,
+    "bars": 1228
+   },
+   "dd_depth": {
+    "auc": 0.6123,
+    "auc_either_direction": 0.6123,
+    "warning_direction": "higher",
+    "median_on_losing_starts": -0.024081,
+    "median_on_winning_starts": -0.034601,
+    "bars": 1228
+   },
+   "ma_gap_200": {
+    "auc": 0.5109,
+    "auc_either_direction": 0.5109,
+    "warning_direction": "higher",
+    "median_on_losing_starts": 0.024219,
+    "median_on_winning_starts": 0.027047,
+    "bars": 1228
+   },
+   "ret_20": {
+    "auc": 0.569,
+    "auc_either_direction": 0.569,
+    "warning_direction": "higher",
+    "median_on_losing_starts": 0.012676,
+    "median_on_winning_starts": 0.00645,
+    "bars": 1228
+   },
+   "ret_60": {
+    "auc": 0.5898,
+    "auc_either_direction": 0.5898,
+    "warning_direction": "higher",
+    "median_on_losing_starts": 0.028062,
+    "median_on_winning_starts": 0.018678,
+    "bars": 1228
+   },
+   "up_share_20": {
+    "auc": 0.5384,
+    "auc_either_direction": 0.5384,
+    "warning_direction": "higher",
+    "median_on_losing_starts": 0.55,
+    "median_on_winning_starts": 0.55,
+    "bars": 1228
+   },
+   "vol_60": {
+    "auc": 0.6419,
+    "auc_either_direction": 0.6419,
+    "warning_direction": "higher",
+    "median_on_losing_starts": 0.104033,
+    "median_on_winning_starts": 0.089392,
+    "bars": 1228
+   }
+  },
+  "family": {
+   "observed_max_auc": 0.6419,
+   "iid_p95": 0.5906,
+   "iid_p": 0.002,
+   "block_p95": 0.8354,
+   "block_p": 0.7752,
+   "block_horizon_p95": 0.977,
+   "block_horizon_p": 0.8222,
+   "auc_min": 0.6,
+   "alpha": 0.05,
+   "block": 20,
+   "block_horizon": 244,
+   "permutations": 1000,
+   "features_in_family": 7
+  },
+  "missed_warning": {
+   "feature": "vol_60",
+   "direction": "higher",
+   "cut": 0.131931,
+   "flagged_bars": 123,
+   "flagged_share_of_starts": 0.1002,
+   "losing_starts_caught": 7,
+   "losing_starts_total": 73,
+   "capture_rate": 0.0959,
+   "losing_share_when_flagged": 0.0569,
+   "losing_share_when_clear": 0.0597,
+   "winning_starts_refused": 116,
+   "winning_starts_total": 1155,
+   "in_sample": true
+  },
+  "verdict": "NOT_PREDICTABLE_STATE_IS_LUCK",
+  "bars_judged": 1228,
+  "losing_judged": 73,
+  "label": {
+   "share_losing": 0.0594,
+   "clustering": {
+    "bars": 1228,
+    "positive_bars": 73,
+    "mean_gap": 15.736,
+    "expected_gap": 16.822,
+    "ratio": 0.9355
+   },
+   "independent_blocks": 6
+  },
+  "best_feature": "vol_60",
+  "best_auc_either_direction": 0.6419,
+  "nonoverlapping": {
+   "starts": 6,
+   "losing": 1,
+   "auc_best_feature": 0.8
+  }
+ },
+ "evidence_cutoff": "2026-11-27",
+ "reconciliation": {
+  "prior_face": "results/etf_book_losing_odds.json caliber honest_lag1",
+  "have_losing": 93,
+  "have_starts": 1428,
+  "prior_losing": 93,
+  "prior_starts": 1428,
+  "prior_median": 0.09240369965360817,
+  "prior_worst": -0.06466531614346982,
+  "have_median": 0.09240369965360817,
+  "have_worst": -0.06466531614346982,
+  "tolerance": 1e-09,
+  "verdict": "REPRODUCED"
+ },
+ "verdict": "NOT_PREDICTABLE_STATE_IS_LUCK",
+ "headline": "看不出：家族里最好的状态变量 `vol_60` AUC 0.642，过了 0.60 的可动手线，i.i.d. 置换 p=0.002 也像有信号——但把 20 bar 整块打乱后 p=0.775（零分布 95 分位 0.835）：一年期窗口本来就彼此重叠，i.i.d. 零分布是假的窄。独立观测只有 6 个，所以赔率就是基准 6.5%，换个日子开始持有还是同一个赔率"
+}

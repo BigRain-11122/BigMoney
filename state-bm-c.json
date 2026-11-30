@@ -3004,9 +3004,14 @@
  "round_r2307_next": "1) take over bm-a 12 single-writer faces per r2302 handover (contention now rc0); 2) card_ledger_guard regex only sees E<3 digits> -- the E-date-r cards are invisible to it (r1861 family); 3) loop tasks still InteractiveToken (P0)",
  "round_r2310_note": "contention rc0 PEER_IDLE_ALIVE (peer pid 52748 idle 1782min, 0 writes) · orphans=0 · board 21/5 -> 23/3 · C1 etf_book_positions PRINTED_ROWS_REBUILD_THE_BOOK unexplained=0 · C5 strategy_scorecard stale-takeover 47s then paper_equity_recheck PASS · G6 ingest_diff probe rewritten (path_glob + peer stamp gate), selftest 21/21, block_red_ownership selftest 24/24 and no longer calls the producer defective",
  "round_r2310_next": "1) full smoke result lands in results/_smoke_r2310.out.txt (detached pythonw run); 2) the 12 stale-takeover single-writer faces (bm-a silent 11.4 days) -- refresh what this machine can re-derive; 3) W1_supply still HUMAN_GAP (no open pre-registered question); 4) P1_cpu_fill STARVED (no CPU work to enqueue); 5) EXACTLY the opportunity: G6 will go green the moment DASHENG re-inventories -- nothing else can clear it",
- "last_orchestrator_round": 2313,
- "round_no_bm_c": 2315,
+ "last_orchestrator_round": 2317,
+ "round_no_bm_c": 2317,
  "round_r2315_note": "W1 supply red measured three ways: board read a word the bank never writes (open), 17 rows were answered but never flipped, and one face wrote its page under its own name so the audit called it unrun. Fixed all three; smoke 820/820 PASS 0 FAIL.",
  "round_r2315_next": "W1 is now a REAL red: 18 answered / 2 data-blocked / 1 live row. Card #22 must land with a runnable script and its own criteria, else it is the same fake supply as before.",
- "round_r2315_at": "2026-11-30T08:45:32+08:00"
+ "round_r2315_at": "2026-11-30T08:45:32+08:00",
+ "round_r2317_note": "work bank card #22 executed: etf_book_loss_onset. verdict NOT_PREDICTABLE_STATE_IS_LUCK -- best state variable (vol_60) AUC 0.642 passes the 0.60 floor and the i.i.d. family gate (p=0.002) but sits behind the 20-bar block null (p95 0.8354, p=0.7752) and the 244-bar block null (p95 0.977). One-year windows overlap 243 of 244 bars, so the i.i.d. null is fake-narrow; the sub-top-decile flag catches 9.6% of losing starts, i.e. no better than flagging 10% at random. Reconciliation against etf_book_losing_odds honest_lag1 REPRODUCED (93/1428, median .0924037, worst -.0646653). selftest 14/14, run rc0, check rc0 with a hand-edited-digit negative control rc3. Card handed off as results/work_bank_candidates.r2317.json because WORK-BANK.json is a shared face under contention rc3.",
+ "round_r2317_next": "1) merge the card into research/WORK-BANK.json from a non-contended window (status answered) so W1_supply stops being a fake red; 2) the smoke/chain leg that drives this face is still owed; 3) block-permutation should be the default null for every overlapping-label face from now on (the i.i.d. gate reads noise as signal on 244/243 overlap).",
+ "round_r2317_at": "2026-11-30T09:27:07+08:00",
+ "decisions_watermark_r2317": "docs/decisions.md origin raw-byte sha256 79e3083b85c1... == self watermark (250,586B) -> zero new decision rows; docs/orders.md 9ff2f31c4d38... (115,550B) unchanged",
+ "watermark_note_r2317": "watermark red=false lane=healthy; contention rc3 (peer pid 52748 interactive alive, 146 peer-only shared writes, 0 in overlap); S6 chain pid 7068 still running from 08:44 -> shared faces left alone"
 }

@@ -1,0 +1,65 @@
+{
+ "face": "work_bank_candidates",
+ "round": "bm-c r2317",
+ "why": "W1_supply 红的根因是银行里没有可取的新题（21 张：18 已答 / 2 堵数据 / 1 常设纸盘）。本轮把 r2233 候选清单里的第三张真实做掉（前两张在 r2234/r2304 已被 etf_book_cash_odds 与 prehistory 族消费），并附上可跑的脚本、判据与判词，供持有 research/WORK-BANK.json 写权的轮次一行合入（本轮竞争窗 rc3，禁改共享面）。",
+ "schema_ref": "research/WORK-BANK.json",
+ "items": [
+  {
+   "id": "etf_loss_start_onset_visible",
+   "question": "这本书开始亏钱的那一年，在起点当天能不能用 t-1 可见的自身状态看出来（回撤深度/距前高天数/20-60日涨跌/60日波动/距200日均线/上涨bar占比）？",
+   "type": "book_money",
+   "rule": "onset_classifier",
+   "script": "scripts/etf_book_loss_onset.py",
+   "result": "results/etf_book_loss_onset.json",
+   "page": "research/ETF-BOOK-LOSS-ONSET.md",
+   "params": {
+    "features": [
+     "dd_depth",
+     "bars_since_high",
+     "ret_20",
+     "ret_60",
+     "vol_60",
+     "ma_gap_200",
+     "up_share_20"
+    ],
+    "shift_bars": 1,
+    "horizon_bars": 244,
+    "permutations": 1000,
+    "block_bars": 20,
+    "seed": 20261130
+   },
+   "cost_bp_side": 0.0,
+   "crit": {
+    "H1_auc_either_direction": 0.6,
+    "H2_family_p_iid": 0.05,
+    "H2b_family_p_block": 0.05,
+    "H3_independent_block_size": 244
+   },
+   "target_edge_pp": 0.0,
+   "decides": "赔率面要不要加一句「什么状态下开始持有最容易亏」；不过线则页面只印历史事实、不给状态提示",
+   "status": "answered",
+   "verdict": "NOT_PREDICTABLE_STATE_IS_LUCK",
+   "answer": {
+    "best_feature": "vol_60",
+    "best_auc": 0.6419,
+    "iid_p": 0.002,
+    "iid_p95": 0.5906,
+    "block20_p": 0.7752,
+    "block20_p95": 0.8354,
+    "block244_p": 0.8222,
+    "block244_p95": 0.977,
+    "base_rate": 0.0651,
+    "independent_observations": 6,
+    "in_sample_capture_at_top_decile": 0.0959,
+    "in_sample_flag_share": 0.1002,
+    "reconciliation": "REPRODUCED against results/etf_book_losing_odds.json honest_lag1 (93/1428, median 0.0924037, worst -0.0646653)"
+   },
+   "evidence_cutoff": "2026-11-27",
+   "blocked_on": "none",
+   "answered_at": "2026-11-30T09:2x+08:00",
+   "answered_by": "bm-c r2317",
+   "raised_by": "results/etf_book_losing_odds.json losing_start_years = {2020: 20, 2021: 67, 2023: 5, 2025: 1}",
+   "why_it_matters": "这条判词把赔率面的读法钉死：赔率不随开始日子变，页面不该暗示「等一个好的起点」。同时给出方法论读数：一年期窗口重叠 244/243 时，i.i.d. 置换门（p=0.002）会把噪声读成信号，块置换门（p=0.775）才是这条标签该用的门。"
+  }
+ ]
+}
