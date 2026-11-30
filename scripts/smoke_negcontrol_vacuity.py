@@ -44,6 +44,13 @@ WHAT IT MEASURES
   4. prints the patch the owner of smoke_test.py can apply in one step (this face is a
      measurement, not an edit: smoke_test.py is another host's working face this round).
 
+2026-11-30 r2315: THE PATCH WAS APPLIED.  Both controls now pass the generation the page
+stamped plus their own CANDIDATE row, and assert the sentence they mean instead of
+"len >= 1".  This face therefore reads the suite's own call shape (fix_fingerprint) and
+runs the published controls that way: a control that carries the fix and still speaks is
+PUBLISHED_CONTROLS_SPEAK, and if the fix is ever removed the face goes back to
+VACUOUS_AND_FIX_SPEAKS -- so the regression is red here, not silently green.
+
 verdicts
   VACUOUS_AND_FIX_SPEAKS   both published controls silent, both corrected ones speak
   PUBLISHED_CONTROLS_SPEAK both already speak -- nothing to fix, keep the suite as is
@@ -85,6 +92,11 @@ PUBLISHED = [
         "text": "成本按声明的 bp 计。今天卡在：券商专线没通",
         # must survive verbatim in smoke_test.py, else this face is STALE (r1311)
         "fingerprint": "今天卡在：券商专线没通",
+        # r2315: the patch this face prescribed has been applied.  A control is only
+        # "published as written" when the suite passes its own CANDIDATE row (the shape
+        # that keeps it reachable); the fingerprint below is what that looks like in the
+        # suite text, so this face keeps measuring the live call, not a stale copy of it.
+        "fix_fingerprint": '"rows": [{"id": "basis_timing_size", "disposition": "CANDIDATE"}]',
         "expect": ("does not say", "券商专线没通"),
         "leg_name": "product: the answer-book predicate speaks when a blocker moves",
     },
@@ -94,6 +106,7 @@ PUBLISHED = [
         "text": ("这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**。"
                  "复验的价：要 5 年数据才拉进目标分辨率→在计划窗内，值得一次复验"),
         "fingerprint": "复验的价：要 5 年数据才拉进目标分辨率",
+        "fix_fingerprint": '"id": "census_commodity", "disposition": "CANDIDATE"',
         "expect": ("drops its price", "值得一次复验"),
         "leg_name": "product: the answer-book predicate speaks when a price is dropped from the page",
     },
@@ -170,16 +183,26 @@ def compute(root=None):
     for ctl in PUBLISHED:
         card = ctl["card"]
         carried = suite_still_carries(ctl["fingerprint"], suite_text)
-        published, pub_exc = control_run(pred, card, ctl["what"], ctl["text"], None)
+        # r2315: if the suite already passes the generation + its own CANDIDATE row, that
+        # IS the published shape -- run it that way, or this face keeps charging the old
+        # defect against a fixed suite (and would call a working control vacuous forever).
+        carried_fix = suite_still_carries(ctl.get("fix_fingerprint") or "", suite_text)
+        published, pub_exc = control_run(
+            pred, card, ctl["what"], ctl["text"],
+            {"generated": page_gen or book_gen,
+             "rows": [{"id": card, "disposition": "CANDIDATE"}]} if carried_fix else None)
         live_n = sum(1 for r in rows if r.get("id") == card and r.get("disposition") == "CANDIDATE")
         total_n = sum(1 for r in rows if r.get("id") == card)
         cause = []
-        if page_gen and book_gen and page_gen != book_gen:
-            cause.append("generation short-circuit: page quotes %s, book is %s"
-                         % (page_gen, book_gen))
-        if live_n == 0:
-            cause.append("no CANDIDATE row for %s in the book (%d rows, all other dispositions)"
-                         % (card, total_n))
+        # r2315: a cause for a silence that did not happen reads as a second verdict on
+        # the same line -- only name why the control was quiet when it was quiet.
+        if not published:
+            if page_gen and book_gen and page_gen != book_gen:
+                cause.append("generation short-circuit: page quotes %s, book is %s"
+                             % (page_gen, book_gen))
+            if live_n == 0:
+                cause.append("no CANDIDATE row for %s in the book (%d rows, all other dispositions)"
+                             % (card, total_n))
         fixed, fix_exc = control_run(
             pred, card, ctl["what"], ctl["text"],
             {"generated": page_gen or book_gen,
@@ -193,6 +216,7 @@ def compute(root=None):
             "card": card,
             "leg": ctl["leg_name"],
             "suite_still_carries": carried,
+            "suite_carries_fix": carried_fix,
             "published_problems": published,
             "published_silent": not published,
             "published_exception": pub_exc,
@@ -367,6 +391,23 @@ def selftest():
     leg("fingerprint test passes on the real sentence",
         suite_still_carries("今天卡在：券商专线没通",
                             "text='成本按声明的 bp 计。今天卡在：券商专线没通'"))
+
+    # 5b r2315: the fix fingerprint must not match the pre-fix shape, and it must match
+    #    the suite as it stands -- otherwise this face silently goes back to charging a
+    #    defect that no longer exists (or claims a fix that was never written).
+    _pre_fix = ('_neg105 = ceo_page_answer_book_problems(face_override={\n'
+                '            "to_order": {"basis_timing_size": [\n')
+    leg("fix fingerprint does not match the pre-fix call",
+        not any(suite_still_carries(c["fix_fingerprint"], _pre_fix) for c in PUBLISHED))
+    _suite_path = os.path.join(ROOT, SUITE)
+    _suite_text = ""
+    if os.path.exists(_suite_path):
+        with io.open(_suite_path, encoding="utf-8") as fh:
+            _suite_text = fh.read()
+    leg("the suite on disk carries the fix this face prescribed",
+        bool(_suite_text) and all(suite_still_carries(c["fix_fingerprint"], _suite_text)
+                                  for c in PUBLISHED),
+        "smoke_test.py missing" if not _suite_text else "")
 
     # 6 the verdict -> rc contract is pinned (an unpinned rc is how exit=2 shows up as a red)
     leg("verdict to rc contract", rc_for("VACUOUS_AND_FIX_SPEAKS") == 0

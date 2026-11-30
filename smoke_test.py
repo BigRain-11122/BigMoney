@@ -16932,15 +16932,34 @@ def _legs_supply_and_book():
               not _bad105, "; ".join(_bad105)[:240]
               or "⑪ names every live card, the gate that blocks it, the capacity and the "
                  "book generation it quoted")
+        # r2315: both controls below were silent for a reason that had nothing to do with
+        # the predicate.  The page is drawn BEFORE the book is rebuilt (r1781), so on a
+        # live tree the generation guard returned early and the walk these controls exist
+        # to prove never ran; and the override replaced only `to_order`, so a card that
+        # re-adjudicates away from CANDIDATE would silence them again.  Each control now
+        # quotes the generation the page actually stamped and carries its own CANDIDATE
+        # row (patch measured by scripts/smoke_negcontrol_vacuity.py, 2026-11-30).
+        _pg105 = (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                             "docs", "live_usage", "LIVE-latest.json"),
+                                 encoding="utf-8")).get("answer_book") or {}).get("generated")
         _neg105 = ceo_page_answer_book_problems(face_override={
+            "generated": _pg105,
+            "rows": [{"id": "basis_timing_size", "disposition": "CANDIDATE"}],
             "to_order": {"basis_timing_size": [
                 {"what": "可下单条件",
                  "text": "成本按声明的 bp 计。今天卡在：券商专线没通"}]}})
+        # the assertion names the sentence it wants: "something was said" would have been
+        # satisfied by an unrelated problem (r2312-c2).
         check("product: the answer-book predicate speaks when a blocker moves",
-              len(_neg105) >= 1, "negative control: %r" % (_neg105,))
+              any("does not say" in p and "券商专线没通" in p for p in _neg105),
+              "negative control: %r" % (_neg105,))
         # r2224: the price of clearing a face word travels inside the same line. A page
         # that quotes the obstacle but drops the price leaves the reader deciding again.
+        # (if a future page prints "值得一次复验" for another card this control goes loud
+        # rather than quiet: the sentence it asks for stops appearing.)
         _neg105b = ceo_page_answer_book_problems(face_override={
+            "generated": _pg105,
+            "rows": [{"id": "census_commodity", "disposition": "CANDIDATE"}],
             "to_order": {"census_commodity": [
                 {"what": "脸级判词",
                  "text": "这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**。"

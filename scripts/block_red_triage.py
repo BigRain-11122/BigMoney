@@ -120,9 +120,17 @@ def sessions_between(a, b, sessions):
     return sum(1 for d in sessions if a < d <= b)
 
 
-def claimable_under_reader(bank, reader_words=("open",)):
-    """How many bank items the *shipped* reader counts."""
-    return sum(1 for i in (bank.get("items") or []) if i.get("status") in reader_words)
+def claimable_under_reader(bank, reader_words=("open", "queued")):
+    """How many bank items the *shipped* reader counts.
+
+    r2315: the shipped reader (block_board.probe_supply) now reads the bank's own
+    vocabulary (queued) and skips rows that keep their state in a live face.  This
+    helper must mirror that reader, or the triage keeps describing a reader that no
+    longer ships.
+    """
+    return sum(1 for i in (bank.get("items") or [])
+               if i.get("status") in reader_words
+               and not (i.get("recurring") or i.get("recur_hours")))
 
 
 def claimable_true(bank, answered=()):
@@ -653,10 +661,19 @@ def selftest():
         assert sessions_between(dt.date(2026, 11, 24), dt.date(2026, 11, 20), SESS) == 0
 
     # --- supply vocabulary -------------------------------------------------------------
-    def t_reader_misses_queued():
+    def t_reader_sees_queued():
+        # r2315: the shipped reader reads the bank's own vocabulary, so a queued bank
+        # is supply -- the old expectation (reader counts 0) described a reader that
+        # no longer ships.
         bank = {"items": [{"status": "queued"}] * 18 + [{"status": "blocked"}] * 2}
-        assert claimable_under_reader(bank) == 0
+        assert claimable_under_reader(bank) == 18
         assert claimable_true(bank) == 18
+
+    def t_reader_misses_queued_with_old_words():
+        # the historical shape is pinned here so a reader rolled back to ("open",)
+        # still classifies as the word-face defect it is
+        bank = {"items": [{"status": "queued"}] * 18 + [{"status": "blocked"}] * 2}
+        assert claimable_under_reader(bank, reader_words=("open",)) == 0
 
     def t_reader_sees_open():
         bank = {"items": [{"status": "open"}, {"status": "done"}]}
@@ -666,11 +683,15 @@ def selftest():
         assert claimable_true({"items": [{"status": "blocked"}]}) == 0
 
     def t_vocab_flip_changes_colour():
-        # the same four facts, two spellings, two colours
+        # r2315: the reader now reads both spellings, so the same four facts have the
+        # same colour -- this leg guards against the split coming back unnoticed.
         before = {"items": [{"status": "open"}] * 4}
         after = {"items": [{"status": "queued"}] * 4}
-        assert claimable_under_reader(before) == 4 and claimable_under_reader(after) == 0
+        assert claimable_under_reader(before) == 4 and claimable_under_reader(after) == 4
         assert claimable_true(before) == claimable_true(after) == 4
+        # ... and a recurring row is never supply in either spelling
+        live = {"items": [{"status": "queued", "recurring": True}] * 2}
+        assert claimable_under_reader(live) == 0
 
     # --- ingest provenance -------------------------------------------------------------
     def _lanes(n, same=True):
@@ -705,11 +726,13 @@ def selftest():
 
     # --- classification contract (the three rows this round) ----------------------------
     def t_class_false_red_reader():
+        # r2315: the shipped reader now agrees a queued bank is supply, so the same
+        # facts make the row drift (a stale face), not a wrong-word red.
         bank = {"items": [{"status": "queued"}] * 3}
         ctx = {"bank": bank, "queue_pending": 0, "diff": {}, "cash": {}}
         row = {"id": "W1_supply", "status": "RED", "detail": "no open question left"}
         r = triage_row(row, {}, ctx)
-        assert r["class"] == "FALSE_RED_READER", r["class"]
+        assert r["class"] == "DRIFT", r["class"]
         assert r["true_state"]["row_would_be"] == "GREEN"
 
     def t_class_real_when_bank_empty():
@@ -733,13 +756,15 @@ def selftest():
         assert r["producer_wrote"]["claimable_but_already_answered"] == 2
 
     def t_class_false_red_when_one_queued_is_unanswered():
+        # r2315: reader and truth both see the two queued rows, so one unconsumed card
+        # makes the row green in both readings -- the red that remains is drift.
         bank = {"items": [{"id": "q1", "status": "queued"},
                           {"id": "q2", "status": "queued"}]}
         ctx = {"bank": bank, "queue_pending": 0, "diff": {}, "cash": {},
                "answered": {"q1"}}
         row = {"id": "W1_supply", "status": "RED", "detail": "no open question left"}
         r = triage_row(row, {}, ctx)
-        assert r["class"] == "FALSE_RED_READER", r["class"]
+        assert r["class"] == "DRIFT", r["class"]
         assert r["true_state"]["claimable_now"] == 1
 
     def t_class_ingest():
@@ -794,7 +819,8 @@ def selftest():
         ("the horizon skips a non-session", t_horizon_skips_holiday),
         ("two sessions between Friday and Tuesday", t_sessions_two),
         ("a backwards range has no sessions", t_sessions_zero_when_future),
-        ("shipped reader counts zero on a queued bank", t_reader_misses_queued),
+        ("shipped reader sees queued as supply", t_reader_sees_queued),
+        ("the old open-only word face is still catchable", t_reader_misses_queued_with_old_words),
         ("shipped reader counts open", t_reader_sees_open),
         ("blocked is not claimable work", t_blocked_is_not_work),
         ("same facts, two spellings, two colours", t_vocab_flip_changes_colour),

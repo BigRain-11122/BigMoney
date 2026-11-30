@@ -510,14 +510,31 @@ def probe_supply(spec):
     failure, because the machine has nothing to do only when nobody wrote down
     the next question. Refill cannot invent questions, so this is the one red a
     person must clear (add to research/WORK-BANK.json).
+
+    r2315: the bank has never used the word "open" -- its items are written as
+    ``queued`` / ``blocked`` / ``answered``.  Reading only "open" made this row
+    red no matter what the bank held (the red's own reason, "no open question
+    left", was produced by the reader, not measured from the bank).  A row that
+    keeps its state in a live face (``recurring``) is not a question waiting to
+    be run -- work_bank_page_audit calls that state ``live`` -- so it is not
+    counted as supply either.
     """
     q = read_json_any(p(spec["queue"])) or {}
     b = read_json_any(p(spec["bank"])) or {}
     pending = sum(1 for c in q.get("cells", []) if c.get("status") in ("pending", "failed"))
-    open_items = sum(1 for i in b.get("items", []) if i.get("status") == "open")
+    open_items = sum(1 for i in b.get("items", [])
+                     if i.get("status") in ("open", "queued")
+                     and not (i.get("recurring") or i.get("recur_hours")))
     if pending or open_items:
         return True, f"pending={pending} · bank_open={open_items}"
+    running = [i.get("id") for i in b.get("items", [])
+               if i.get("status") in ("open", "queued")]
     blocked = [i.get("id") for i in b.get("items", []) if i.get("status") == "blocked"]
+    if running:
+        return False, ("no question left to run; %d live row(s) keep their state in their "
+                       "own results dir: %s · blocked on data: %s"
+                       % (len(running), ", ".join(running),
+                          ", ".join(blocked) if blocked else "none documented"))
     return False, ("no open question left; blocked on data: "
                    + (", ".join(blocked) if blocked else "none documented"))
 
@@ -678,6 +695,58 @@ def fix_safe(payload):
     return done
 
 
+def _selftest_supply_probe():
+    """The bank's own vocabulary is queued / blocked / answered -- it never writes "open".
+
+    r2315: reading only "open" made this row red no matter what the bank held, and the
+    red's stated reason ("no open question left") was produced by the reader instead of
+    measured from the bank (r1788: the sentence must come from the face that owns the
+    number).  These legs pin the vocabulary, the live-row carve-out, and that the red
+    still names the rows it excluded.
+    """
+    fails = []
+    orig = globals()["read_json_any"]
+    spec = {"queue": "research/BENCH-QUEUE.json", "bank": "research/WORK-BANK.json"}
+
+    def install(bank, queue=None):
+        def fake(path):
+            return ({"items": bank} if "WORK-BANK" in str(path)
+                    else (queue if queue is not None else {"cells": []}))
+        globals()["read_json_any"] = fake
+
+    try:
+        install([{"id": "q1", "status": "queued"}])
+        green, detail = probe_supply(spec)
+        if not green:
+            fails.append("a queued question must count as supply (the bank never writes "
+                         "'open'): %s" % detail)
+
+        install([{"id": "live1", "status": "queued", "recurring": True},
+                 {"id": "b1", "status": "blocked"}])
+        green, detail = probe_supply(spec)
+        if green:
+            fails.append("a recurring row keeps its state in its own results dir -- it is "
+                         "not a question waiting to be run and must not turn supply green")
+        if "live1" not in detail:
+            fails.append("the red must name the live row it excluded: %s" % detail)
+
+        install([{"id": "b1", "status": "blocked"}, {"id": "a1", "status": "answered"}])
+        green, detail = probe_supply(spec)
+        if green:
+            fails.append("answered + blocked is still a shortage")
+        if "no open question left" not in detail:
+            fails.append("with no queued and no live row the old wording is the honest "
+                         "one: %s" % detail)
+
+        install([], {"cells": [{"status": "pending"}]})
+        green, _ = probe_supply(spec)
+        if not green:
+            fails.append("a pending queue cell is supply even with an empty bank")
+    finally:
+        globals()["read_json_any"] = orig
+    return fails
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fix-safe", action="store_true")
@@ -689,14 +758,16 @@ def main():
         fails = _selftest_cost_stamp()
         git_fails, git_note = _selftest_git_reach()
         ingest_fails, n_ingest = _selftest_ingest_probe()
-        fails += git_fails + ingest_fails
+        supply_fails = _selftest_supply_probe()
+        fails += git_fails + ingest_fails + supply_fails
         if fails:
             print("SELFTEST FAILED (%d):" % len(fails))
             for x in fails:
                 print("  -", x)
             return 3
-        print("SELFTEST %d/%d PASS (cost stamp guard 11, git reach 2, handover probe %d) + %s"
-              % (11 + 2 + n_ingest, 11 + 2 + n_ingest, n_ingest, git_note))
+        print("SELFTEST %d/%d PASS (cost stamp guard 11, git reach 2, handover probe %d, "
+              "supply vocabulary 4) + %s"
+              % (11 + 2 + n_ingest + 4, 11 + 2 + n_ingest + 4, n_ingest, git_note))
         return 0
 
     payload = build()

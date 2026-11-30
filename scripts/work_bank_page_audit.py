@@ -48,11 +48,26 @@ def load(path):
         return json.load(fh)
 
 
-def page_of(item_id):
-    return os.path.join(ROOT, "research", "BENCH-%s.md" % item_id.upper())
+def page_of(item):
+    """Where this row's reader page lives.
+
+    r2315: a row may declare its own page.  The bench family writes
+    ``research/BENCH-<ID>.md``, but a face that already publishes a page under its
+    own name (``research/IDX-FUT-BASIS-FUNDING.md``) must not be sent off to
+    re-run a line that is already written -- this audit used to read only the
+    family default and called that page "unrun" (r98: missing != absent).
+    """
+    declared = (item.get("page") or "").strip()
+    if declared:
+        return os.path.join(ROOT, declared.replace("/", os.sep))
+    return os.path.join(ROOT, "research", "BENCH-%s.md" % item["id"].upper())
 
 
-def result_of(item_id):
+def result_of(item):
+    declared = (item.get("result") or "").strip()
+    if declared and os.path.exists(os.path.join(ROOT, declared.replace("/", os.sep))):
+        return declared
+    item_id = item["id"]
     for rel in ("results/%s.json" % item_id,
                 "results/bench_%s.json" % item_id,
                 "results/bench_%s.json" % item_id.lower()):
@@ -73,9 +88,10 @@ def classify(item):
     if item.get("recurring") or item.get("recur_hours"):
         return {"state": "live", "why": "recurring row: state lives in its own results dir"}
 
-    pg = page_of(item["id"])
+    pg = page_of(item)
     if not os.path.exists(pg):
-        return {"state": "unrun", "why": "no research page at research/BENCH-%s.md" % item["id"].upper()}
+        return {"state": "unrun",
+                "why": "no research page at %s" % os.path.relpath(pg, ROOT).replace("\\", "/")}
 
     with io.open(pg, encoding="utf-8", errors="replace") as fh:
         text = fh.read()
@@ -91,7 +107,7 @@ def classify(item):
         "cutoff": m.group(1),
         "verdict": m.group(2),
         "page": os.path.relpath(pg, ROOT).replace("\\", "/"),
-        "result": result_of(item["id"]),
+        "result": result_of(item),
     }
 
 
@@ -210,6 +226,18 @@ def selftest():
     # a face that already accrues daily
     legs.append(("recurring_is_live_not_unrun",
                  classify({"id": "zz_no_such_cell", "status": "queued", "recurring": True})["state"] == "live"))
+    # r2315: a row that declares its own page is read there, and a row whose page lives
+    # under its own name must not be reported against the bench family default
+    _declared = page_of({"id": "zz_row", "page": "research/IDX-FUT-BASIS-FUNDING.md"})
+    legs.append(("declared_page_is_used",
+                 _declared.replace("\\", "/").endswith("research/IDX-FUT-BASIS-FUNDING.md")))
+    legs.append(("undeclared_page_is_family_default",
+                 page_of({"id": "pool_row"}).replace("\\", "/").endswith("research/BENCH-POOL_ROW.md")))
+    # the two names must be different, or the leg above would pass for the wrong reason
+    legs.append(("declared_page_differs_from_default",
+                 page_of({"id": "basis_timing_funding_impact",
+                          "page": "research/IDX-FUT-BASIS-FUNDING.md"}).replace("\\", "/")
+                 != page_of({"id": "basis_timing_funding_impact"}).replace("\\", "/")))
     for n, ok in legs:
         print("%-26s %s" % (n, "PASS" if ok else "FAIL"))
     print("%d/%d legs PASS" % (sum(1 for _, ok in legs if ok), len(legs)))

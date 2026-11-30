@@ -2,8 +2,8 @@
   "verdict": "PUBLISHED_CONTROLS_SPEAK",
   "evidence_cutoff": "2026-11-30",
   "page_generation": "2026-11-30T06:22:29+08:00",
-  "book_generation": "2026-11-30T06:22:29+08:00",
-  "generation_mismatch": false,
+  "book_generation": "2026-11-30T07:38:18+08:00",
+  "generation_mismatch": true,
   "page_prints_its_own_stamp": true,
   "base_money": 1000000.0,
   "controls": [
@@ -11,6 +11,7 @@
       "card": "basis_timing_size",
       "leg": "product: the answer-book predicate speaks when a blocker moves",
       "suite_still_carries": true,
+      "suite_carries_fix": true,
       "published_problems": [
         "section does not say '券商专线没通' is what blocks basis_timing_size"
       ],
@@ -37,6 +38,7 @@
       "card": "census_commodity",
       "leg": "product: the answer-book predicate speaks when a price is dropped from the page",
       "suite_still_carries": true,
+      "suite_carries_fix": true,
       "published_problems": [
         "section quotes the obstacle for census_commodity but drops its price ('值得一次复验')",
         "section does not print today's orderable count (1)"
@@ -65,5 +67,5 @@
     }
   ],
   "patch": "# in smoke_test.py, both controls gain the book generation the page actually quotes\n# plus their own CANDIDATE row, so they cannot rot with a live face's verdict:\n_pg = (json.load(open(os.path.join(PATHS.root,'docs','live_usage','LIVE-latest.json'),\n                      encoding='utf-8')).get('answer_book') or {}).get('generated')\n_neg105 = ceo_page_answer_book_problems(face_override={\n    'generated': _pg,\n    'rows': [{'id': 'basis_timing_size', 'disposition': 'CANDIDATE'}],\n    'to_order': {'basis_timing_size': [{'what': '可下单条件',\n                  'text': '成本按声明的 bp 计。今天卡在：券商专线没通'}]}})\ncheck('product: the answer-book predicate speaks when a blocker moves',\n      any('does not say' in p and '券商专线没通' in p for p in _neg105),\n      'negative control: %r' % (_neg105,))\n",
-  "generated": "2026-11-30T07:02:26+08:00"
+  "generated": "2026-11-30T10:06:31+08:00"
 }
