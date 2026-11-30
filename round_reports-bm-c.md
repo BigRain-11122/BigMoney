@@ -4012,3 +4012,10 @@ S6 `--only=bench_face_verdict_cost,bench_verdict_book` **2/2 rc0**（两面逐�
 
 **孤儿面=0**（`Tools/orphan_face_probe.py`：py 面 5 / 孤儿 0 / 驻留服务 1）；**同宿主竞争** `CONTENTION rc3`
 （证据 `results/_repo_write_contention.bm-c.json`）。**登记簿零命中**（本轮无清扫/归档动作）。
+
+### S7 收口实况
+
+- `register_loop_task` phase ok（machine=bm-c pin=0 no-op，首次触发 09:05）；`attrition_ledger_guard scan` **CLEAN**（4 账本，3 处历史缩行 healed）。
+- pre-commit 爪**实弹拦截一次**：心跳 GPU 面 25 键自相矛盾（14,357 与 14,538 两个 free 并存）→ 走 `Tools/gpu_face.py apply` 重写（audit `[]`）再提交，**没有用 --no-verify 逃生**。
+- `Bigmoney-LoopWatchdog` 的 S4U 提权面未动（carried，非本轮缺陷）。
+- **本地未达 origin commit 数=0**（`git rev-list --count origin/main..HEAD` = 0；`git ls-tree origin/main` 三件在树；push 5ea40ec027..ac9f6ebb26）。
