@@ -1,12 +1,12 @@
 {
- "ts": "2026-11-28 11:09:59",
+ "ts": "2026-11-30 16:28:28",
  "evidence_cutoff": "2026-11-27",
  "feed_status": {
   "ticket_bar": "2026-11-27",
-  "expected_bar": "2026-11-27",
-  "lag_days": 0,
-  "status": "current",
-  "detail": "the ticket is priced on the newest official bar that must exist"
+  "expected_bar": "2026-11-30",
+  "lag_days": 1,
+  "status": "stale_feed",
+  "detail": "the bar this ticket is priced on is 1 official day(s) behind the market; the signal is that old"
  },
  "price_basis": {
   "panel": "repaired (flip prints neutralised before any measurement)",
@@ -33,12 +33,10 @@
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
   "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 4 different panels (608916d7, 612e4257, 706c06e0, fdb64c20): per-cell deltas across worlds are world differences, not rule effects",
+  "detail": "11 faces priced 2 different panels (612e4257, 706c06e0): per-cell deltas across worlds are world differences, not rule effects",
   "panels": [
-   "608916d78932cf89",
    "612e4257cd37fe8c",
-   "706c06e09a2cc87d",
-   "fdb64c20030d2fb9"
+   "706c06e09a2cc87d"
   ],
   "arms": 10,
   "evidence_cutoff": "2026-11-27",
@@ -58,7 +56,14 @@
     "faces": [
      "baseline",
      "buffer_k02",
-     "buffer_k05"
+     "buffer_k05",
+     "buffer_k05_cost20",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40",
+     "cost0",
+     "cost05",
+     "cost20"
     ],
     "last": "2026-11-27",
     "bars": 5290,
@@ -66,33 +71,8 @@
     "bars_fewer_than_newest": 0
    },
    {
-    "digest": "fdb64c20030d2fb9",
-    "faces": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40"
-    ],
-    "last": "2026-11-26",
-    "bars": 5289,
-    "columns": 1645,
-    "bars_fewer_than_newest": 1
-   },
-   {
-    "digest": "608916d78932cf89",
-    "faces": [
-     "cost0"
-    ],
-    "last": "2026-11-25",
-    "bars": 5288,
-    "columns": 1641,
-    "bars_fewer_than_newest": 2
-   },
-   {
     "digest": "706c06e09a2cc87d",
     "faces": [
-     "buffer_k05_cost20",
-     "cost05",
-     "cost20",
      "cost40"
     ],
     "last": "2026-11-24",
@@ -104,28 +84,21 @@
   "priced_same_panel": false,
   "comparable": [
    "buffer_k02",
-   "buffer_k05"
-  ],
-  "withheld": [
+   "buffer_k05",
    "buffer_k05_cost20",
    "buffer_k10",
    "buffer_k20",
    "buffer_k40",
    "cost0",
    "cost05",
-   "cost20",
+   "cost20"
+  ],
+  "withheld": [
    "cost40"
   ],
   "cost_axis": {
    "readable": false,
    "withheld": [
-    "buffer_k05_cost20",
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40",
-    "cost0",
-    "cost05",
-    "cost20",
     "cost40"
    ],
    "arms": [
@@ -143,44 +116,44 @@
     },
     {
      "arm": "buffer_k05_cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.05 at 20bp/side -- the interaction neither family tested: does a buffer that is harmless at 10bp recover any of the -1.41pp the 20bp toll costs?"
     },
     {
      "arm": "buffer_k10",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)"
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
      "arm": "cost0",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "0bp/side on the whole grid (no toll at all) -- if the ordering only appears here, the ordering is bought with the toll and the 10bp reading stands"
     },
     {
      "arm": "cost05",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "5bp/side on the whole grid (half the production toll)"
     },
     {
      "arm": "cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
@@ -194,13 +167,13 @@
   "null_calibration": {
    "artifact": "results/etf_book_rule_null.json",
    "status": "ok",
-   "detail": "an effect-free panel reads REJECT 96.5% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.5%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.5x smaller than one sigma (2.02pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
+   "detail": "an effect-free panel reads REJECT 96.5% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.5%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.5x smaller than one sigma (2.03pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
    "reject_share": 0.9647,
    "not_separable_share": 0.0353,
    "adopt_share": null,
    "trials": 20000,
    "label": "REJECT_IS_THE_DEFAULT",
-   "evidence_cutoff": "2026-11-26",
+   "evidence_cutoff": "2026-11-27",
    "bar_now": "2026-11-27"
   },
   "signflip": {
@@ -215,12 +188,12 @@
     "cost40"
    ],
    "overturned": [
-    "buffer_k05",
+    "buffer_k10",
     "cost0",
     "cost05"
    ],
    "overstated": [
-    "buffer_k05"
+    "buffer_k10"
    ],
    "understated": [
     "cost0",
@@ -236,10 +209,10 @@
     },
     {
      "arm": "buffer_k05",
-     "frozen_label": "REJECT",
+     "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 5
+     "cells_positive": 9
     },
     {
      "arm": "buffer_k05_cost20",
@@ -250,10 +223,10 @@
     },
     {
      "arm": "buffer_k10",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 11,
-     "cells_positive": 7
+     "cells_positive": 6
     },
     {
      "arm": "buffer_k20",
@@ -267,7 +240,7 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 8
+     "cells_positive": 10
     },
     {
      "arm": "cost0",
@@ -299,7 +272,7 @@
     }
    ],
    "verdict": "SOME_REJECTS_STAND",
-   "evidence_cutoff": "2026-11-26",
+   "evidence_cutoff": "2026-11-27",
    "bar_now": "2026-11-27"
   },
   "receipt": {
@@ -314,37 +287,29 @@
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
-     "cost0",
-     "cost05",
-     "cost20",
-     "cost40",
-     "buffer_k05_cost20"
+     "cost40"
     ],
     "total": 11
    },
-   "detail": "the run itself left 4 panels across its own faces (608916d7, 612e4257, 706c06e0, fdb64c20)",
+   "detail": "the run itself left 2 panels across its own faces (612e4257, 706c06e0)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-11-28T11:08:52+0800",
-   "elapsed_sec": 931.7,
+   "generated": "2026-11-30T16:27:05+0800",
+   "elapsed_sec": 920.7,
    "rebuilt": [
-    "base",
-    "buffer_k02",
-    "buffer_k05"
+    "cost20",
+    "buffer_k05_cost20"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.319pp at k=0.30 (slope +1.217, intercept -0.046); the harvested arm's own 12 cells say +0.740pp (median); gap +0.421pp against tolerance 0.209pp = 3.0x the fit's largest in-sample residual (0.070pp, floored at 0.05); cell spread of the same arm: -0.285 .. +1.950pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
-   "verdict": "REFUTED",
+   "detail": "the fit says +0.280pp at k=0.30 (slope +0.423, intercept +0.153); the harvested arm's own 12 cells say +0.740pp (median); gap +0.460pp against tolerance 1.112pp = 3.0x the fit's largest in-sample residual (0.371pp, floored at 0.05); cell spread of the same arm: -0.285 .. +1.950pp (12 cells), i.e. the median is not the book; the line predicts a point it never saw, on the widest gap it spans -- the ",
+   "verdict": "HOLDS",
    "buffer_k": 0.3,
-   "predicted_pp": 0.319,
+   "predicted_pp": 0.28,
    "observed_pp": 0.74,
-   "gap_pp": 0.421,
-   "tolerance_pp": 0.209,
+   "gap_pp": 0.46,
+   "tolerance_pp": 1.112,
    "evidence_cutoff": "2026-10-29"
   }
  },
@@ -369,7 +334,7 @@
   "ticket_k": 0.435003,
   "ticket_is_prefix_of_card": true,
   "same_priced_bar": true,
-  "gap_pp": -0.68,
+  "gap_pp": -0.75,
   "source": "results/etf_book_order/latest.json",
   "card_bar": "2026-11-27"
  },
@@ -847,6 +812,7 @@
  "caveats": [
   "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -25.7% and -21.3% and the share of resamples worse than -20% between 7.1% and 18.9%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-11-27.json.",
   "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.95%/yr (Sharpe -0.42) against +5.97%/yr (+0.63) for the fixed signs -- and reversing the trailing sign does not recover it (-0.74%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
+  "FEED IS BEHIND: this card is priced on the 2026-11-27 bar, 1 official trading day(s) short of the 2026-11-30 bar the market has already published. The names are that old, not a fresh call.",
   "ONE REGIME, NOT A VERIFIED EDGE: on the 224 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +3.89%/yr equal weight = -8.86pp excess, worse in 6 of 6 grid cells, random-score p=0.96. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.",
   "THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.",
   "ETF pool is today's listed set: survivorship inflates the equity sleeve.",

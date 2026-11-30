@@ -4619,3 +4619,18 @@ _keys_live_only 1647→1646 → **rc3 点名** key-count 规则，字节复原 �
 esults/methodology_candidate_universe_leg.json）同因未接。
 - 送达核验：commit `ab2864249d` 已推 origin/main（push 后 fetch：origin=HEAD=ab2864249d，ahead 0 / behind 0；ls-tree 见 `scripts/etf_book_universe_leg_impact.py`、`results/etf_book_universe_leg_impact.json`、`research/ETF_BOOK_UNIVERSE_LEG_IMPACT.md`、`qa/universe-leg-impact-r2330.md`、`results/methodology_candidate_universe_leg.json` 五件全在 origin 树）。**本地未达 origin commit 数=0**。
 - 爪/任务面：pre-commit 爪先拦下心跳 GPU 面自相矛盾（`vram_free_mb` 与 24 个同族键差 255 MiB）→ 按爪指引走 `Tools/gpu_face.py apply`（一次 nvidia-smi 探针统一 39 键，audit findings=[]）后重提交；attrition guard **CLEAN**（4 账本，3 处历史缩行已 heal）；Bigmoney-IterationLoop 与 Bigmoney-LoopWatchdog 均在位（schtasks 零窗查询：loop「正在运行」、watchdog「就绪」）——**本轮不做重注册**：loop 正跑的是对端窗口的轮体，重注册会打断在飞轮，留待其收轮后的空窗。两任务 LogonType 仍是 InteractiveToken（P0，需管理员提权，沿用）。
+
+
+### r2331 · bm-c · 2026-11-30T19:12:00+08:00
+- **当前活**：把 r2329/r2330 查出的「冻结切片冒充成员」在源头修掉——面板边界开始拒收非活码，并把拒收写在面上。
+- **最近实物**：`scripts/etf_composite_pf.py`（LIVE_STEM + REFUSED_MEMBERS 门）+ 主书重定 `results/etf_nobond_vt.json` + 今日票面 `results/etf_book_order/TICKET-2026-11-30.json`（2026-11-30 19:01，五只 ETF / k=0.4350 / ¥435,003 / within_permission）。
+- **下个里程碑**：把 190 个吃面板的脚本拉一次链跑收敛（≤48h），并给 sz159650 陈旧可选腿写预注册。
+
+- watermark verdict：绿（red=false lane=healthy）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；orders.md `9ff2f31c4d38`（115,550B）未变；fleet/orders 119 件 vs 心跳 ack 337 → **未回执 0**。
+- 竞争探针：**rc0 PEER_IDLE_ALIVE**（3 个宿主存活但都 idle：pid 52748 cpu 0.016s/3s、pid 83848 cpu 0.0s/3s、本窗 82648；peer 写入 4 面全在本轮开始前）→ 本轮**允许碰共享面**（与上三轮的 CONTENTION 处置不同，如实记差别）。孤儿面=0（11 py 面 / 1 常驻服务）。
+- **修法**：`_dedupe()` 以文件 stem 为键，`510880_t73`（T-73 冻结切片，与 sh510880 逐日同价）因此以自己为键进入横截面——r2329 量出它过双闸 2850 个 session，r2330 定价 **+0.35pp 年化**（2021-08-25 五席里两席押同一只）。改法：面板边界加 `LIVE_STEM` 门（`^(?:sh|sz)?\d{6}$`），非活码记入 `REFUSED_MEMBERS` 并跳过；`_stem_key` 语义不动（审计工具仍在用它命名这类文件）；主书面新增 `refused_members: ["510880_t73"]` 自证拒收（r1243：读不到的拒收 = 干净文件）。
+- **读数（cutoff 2026-11-30，universe 1538）**：nobond_base 15.70%/vol 16.38%/SR 1.010/MDD -15.77%；**nobond_vt08（生产候选）11.37%/10.50%/1.121/-10.21%/最差年 +0.38%/负年 0/OOS 18.98%**；nobond_vt12 13.26%/13.88%/1.004/-14.72%。注意这组数同时含「去假成员」与「数据推进到 11-30」两件事，单看修复价用 r2330 的同数据对照 +0.35pp。
+- **今日票面**：TICKET-2026-11-30 = 510760(678 手)/512040(729)/159655(451)/513690(784)/159519(509)，k_now 0.435003 vs ceiling 0.747086，trim=null，conflicts=[]，判词 within_permission。
+- 验证：`etf_composite_pf --selftest` **PASS 4/4**（新腿：拒收切片且保留活码，全拒不能过）；`etf_nobond_vt run` rc0 57s；`check` rc0；链 `--round 2331 --only=` 五腿 **5/5 rc0**（292s，含 etf_book_production / etf_book_order / k_grid / etf_nobond_vt / etf_nobond_ticket TRADABLE_AT_1M scale 0.8592）；消费面 check：do_or_wait 13/13、width_fit CHECK_OK、ticket_floor TRADABLE_AT_1000000、ceo_page check-ticket-days AGREE。
+- **未做（如实）**：190 个 import etf_composite_pf 的脚本未逐一重 derive（只收敛链上五腿；自带 parity 腿的面下次 check 会点名）；`etf_book_cap_policy_arms`/`etf_book_universe_leg_impact` check 现报 `STALE: panel 2026-11-27 behind daily lane 2026-11-30`（数据推进，非本次改动）；sz159650 陈旧可选腿未处置（策略口径变更，须预注册）；S6 全链 429 腿未跑；全量冒烟未跑。
+- 台账：两文件水位不变→零动作；fleet 任务板 open=0；inbox 无未读。

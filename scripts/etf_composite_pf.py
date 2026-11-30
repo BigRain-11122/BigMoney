@@ -24,6 +24,7 @@ Outputs results/etf_composite_pf.json and a printed table (full / 2020-2023 / 20
 import os
 import sys
 import json
+import re
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import numpy as np
@@ -58,11 +59,27 @@ def _stem_key(stem):
     return stem
 
 
+LIVE_STEM = re.compile(r"^(?:sh|sz)?\d{6}$")
+
+# r2331: a frozen research slice is not a member. data/daily/510880_t73.csv is the
+# T-73 history slice (2007-01-18..2026-09-22, same prices as sh510880 day for day);
+# keyed by its own stem it sat in the cross-section beside its live twin, held two of
+# five slots on 2021-08-25, and was priced at +0.35pp CAGR of aggregate (r2329 upper
+# bound / r2330 double-weight impact). _stem_key keeps its own semantics for the audit
+# tools that name such files, so the refusal lives here at the panel boundary, and it
+# is recorded: r1243 -- a refusal nobody can read looks like a clean file.
+REFUSED_MEMBERS = []
+
+
 def _dedupe(prices):
     """Collapse bare/prefixed twins, preferring the prefixed wide face (the one
-    the wide refresher maintains and that now carries the live tail)."""
+    the wide refresher maintains and that now carries the live tail). Stems that
+    are not a live 6-digit instrument code are refused, not keyed."""
     out = {}
     for stem in sorted(prices, key=lambda s: (len(s), s)):
+        if not LIVE_STEM.match(stem):
+            REFUSED_MEMBERS.append(stem)
+            continue
         out[_stem_key(stem)] = prices[stem]
     return out
 
@@ -534,7 +551,20 @@ def selftest():
         ok = False
         print("  FAIL: NaN open not counted")
 
-    print("selftest:", "PASS 3/3" if ok else "FAIL")
+    # ---- 4) a frozen slice is refused, its live twin is kept ------------------
+    # r2331: the panel boundary must refuse stems that are not live codes. The
+    # control checks both sides -- the slice stays out AND the live twin survives,
+    # so "refuse everything" cannot pass this leg.
+    del REFUSED_MEMBERS[:]
+    toy = pd.DataFrame({"open": [1.0], "close": [1.0], "volume": [1.0]},
+                       index=pd.to_datetime(["2021-01-04"]))
+    got = _dedupe({"sh510880": toy, "510880_t73": toy, "510880": toy})
+    print("leg4 keys=%s refused=%s" % (sorted(got), REFUSED_MEMBERS))
+    if sorted(got) != ["510880"] or REFUSED_MEMBERS != ["510880_t73"]:
+        ok = False
+        print("  FAIL: frozen slice not refused, or live twin lost")
+
+    print("selftest:", "PASS 4/4" if ok else "FAIL")
     return 0 if ok else 1
 
 

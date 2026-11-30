@@ -85,6 +85,9 @@ def main():
         "runs": out,
         "universe": len(cols),
         "flips_repaired": n_flip,
+        # r2331: the panel boundary now refuses frozen research slices; printing which
+        # stems were refused is what makes the fix readable from the face itself.
+        "refused_members": list(getattr(E, "REFUSED_MEMBERS", [])),
         "arms": [a for a, _ in ARMS],
         "live_picks": {"as_of": str(last.date()),
                        "picks": [{"symbol": a_, "score": b_, "class": c_}
