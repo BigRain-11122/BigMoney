@@ -4343,3 +4343,5 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 **本地未达 origin commit 数=0**（开工实测 `git rev-list --count origin/main..HEAD`=0；本轮提交将再增 1，push 后复测）。
 
 **下轮指针**：①写权窗 → 给本面接链腿与冒烟腿；②`state-<id>.json` 的双轮号要有写者规则（收口脚本两把一起写或直接删掉死键），别再靠人工 heal；③合入 r2321 两张卡 + 仍挂着的 r2317/r2320 候选卡与 work-bank 卡；④r2318 那条结构发现仍未动：91 分钟的链把共享面占了 4.5 个轮预算。
+
+**送达回执**：主提交 `4ebb0d4ef9` + 收口提交 `360dfed000` 均已 ff-push 到 origin/main（第一次 push 遇 SSH 传输失败 rc128、`ssh -T` 复核鉴权正常后一次重试成）；`rev-list --count origin/main..HEAD`=0；四件新面在 origin 树上 ls-tree 全命中。
