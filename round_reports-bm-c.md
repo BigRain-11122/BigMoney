@@ -4690,3 +4690,15 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - 卫生腿：`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）rc0；`py_watermark probe` verdict `py_low_with_work_cands`（py 3.7%，但 astock_daily refresh 锁在途+本地批在飞=§四白名单内的合法 idle）。
 - 竞争探针：**rc3 CONTENTION**（对端 pid 52748 存活 2867min、81 处 peer-only 共享面写入、重叠窗 0）→ 本轮只落地新增文件面。孤儿面=6（13 个 py 面里的 multiprocessing spawn 子进程，父 DEAD、CPU 增量 0，按 r340 只报不收）。
 - watermark verdict：绿（red=false）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；fleet/orders 119 件 vs 心跳 ack → **未回执 0**；inbox 无未读。
+
+- **2026-11-30 23:2x · r2337（bm-c）**｜做了什么：把 r2336 发布却没有链腿、也没有冒烟腿的 `etf_book_holder_patience_pre2020` 接上线，补掉 r1282 孤儿面这一类。
+- 接线：`Tools/s6_chain_bmc.py` 新增 `holder_patience_pre2020`（check 1.3s 纯面重算、零面板零网络；上游动一格才付 ~58s `run` 重算两窗），位置紧跟其姊妹 `holder_patience`、且在两份上游（`etf_book_pre2020_vt_arms` / `etf_book_nobond_vt`）之后；`smoke_test.py` 新增两条腿（`selftest` / `check`）。
+- 验证：`--only=holder_patience_pre2020` **1/1 rc0**（`chain: 1/1 rc0 -> results/_r2337bmc_s6_chain.only-holder_patience_pre2020.json`）；`selftest 7/7 PASS`（1.46s）；`check` rc0（`OK: two windows, controls reproduced, page block matches`）。
+- **STALE 负控（链腿契约 r1850/r1934 必须被证明会说话）**：把面里 `evidence_cutoff` 从 2026-11-30 改成 2026-11-27 → `rc 3` 并打印 `STALE: the panel moved under this face -- it priced 2026-11-27, the disk tail is 2026-11-30`；从备份还原后 sha256 逐位相等（`fe6b6176f05f711f…`，22,358B）、check 复绿 rc0。
+- 三行：当前活=`r2336 的 pre-2020 止损面已接线（链腿+冒烟腿），孤儿面关闭`／最近实物=`Tools/s6_chain_bmc.py:holder_patience_pre2020 + smoke_test.py 两条腿 @2026-11-30T23:2x`／下个里程碑=`全量冒烟收口 + CEO 页「怎么拿」一节，≤48h`。
+- 未做（如实）：全量冒烟本轮以分离进程在跑（pythonw pid 80996 → `results/_smoke_r2337_bmc.out.txt`，截至 23:2x **188 PASS / 10 FAIL**，未收口、不宣称好坏）；CEO 一页纸「怎么拿」一节未改（16.8k 行共享面，需单独一窗）。
+- 卫生腿：`attrition_ledger_guard scan` **CLEAN**（4 账本，3 处历史缩行 healed）rc0；`pool_dualrun_reconcile run` **ZERO-DRIFT**（747 条，streak 51，cutoff 2026-11-26T10:24:50+0800）rc0；`py_watermark probe` verdict `py_low_with_work_cands`（CPU 71% / py 10.8%，`astock_daily` refresh 锁在途 + 本地批在飞 = §四白名单内合法 idle）。
+- 竞争探针：**rc0 PEER_IDLE_ALIVE**（对端 pid 52748 interactive 存活 2888min，44 处共享面写入全在本轮开始前，重叠窗内 0）→ 本轮允许碰共享面。孤儿面=6（13 个 py 面里的 multiprocessing spawn 子进程，父 DEAD、CPU 增量 0，按 r340 只报不收）。
+- S7：`Bigmoney-IterationLoop`（下拍 23:20，正在运行）与 `Bigmoney-LoopWatchdog`（就绪）均在位 → no-op（轮体在飞，重注册会掐断）；git 钩子在位（pre-commit 5631B / pre-push 1893B）。
+- watermark verdict：绿（red=false）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；fleet/orders 119 件 vs 心跳 ack → **未回执 0**；inbox 无未读。
+- 本地未达 origin commit 数=0（轮首 fetch 后 AHEAD=0/BEHIND=0；轮末由送达核验行自证）。

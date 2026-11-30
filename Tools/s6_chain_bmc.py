@@ -2818,6 +2818,15 @@ LEGS = [
     ("holder_patience",
      ["python", "scripts/etf_book_holder_patience.py", "check"],
      ["python", "scripts/etf_book_holder_patience.py", "run"]),
+    # r2337: r2336 answered "does the hold-don't-stop verdict flip on the pre-2020 path" and
+    # published it with no chain leg -- the same r1282 orphan class r2335 had just closed for
+    # its sibling. It quotes two published numbers (pre_vt08 from etf_book_pre2020_vt_arms and
+    # nobond_vt08's cagr as its post-window control), so it sits after both writers. check is a
+    # face-only recompute (~1.5s, no panel, no network); a moved upstream prints STALE and pays
+    # ~60s for `run` (both windows rebuilt through the production engine, still no network).
+    ("holder_patience_pre2020",
+     ["python", "scripts/etf_book_holder_patience_pre2020.py", "check"],
+     ["python", "scripts/etf_book_holder_patience_pre2020.py", "run"]),
     # r2174: the blend face printed a split and a minimum wallet, but no order list -- and
     # its printed minimum (86,167) is one yuan short: at that wallet the CB sleeve budgets
     # 25,850.10 against a 25,850.20 lot rung and silently drops a name. This leg prices one

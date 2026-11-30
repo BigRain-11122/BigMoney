@@ -3093,6 +3093,16 @@ def main() -> int:
              "scripts/etf_book_holder_patience.py", ["selftest"]),
             ("product: etf_book_holder_patience (every rule and window re-derived)",
              "scripts/etf_book_holder_patience.py", ["check"]),
+            # r2337: r2336 asked whether the same verdict survives on this book's pre-2020
+            # path (5.98%/yr, -16.06% deep) instead of only the 2020+ one, and published it
+            # with no legs -- an orphan face. These pin that a window's own reader is
+            # reconstructed from that window's start (the path-dependence number it prints
+            # is 0.40pp, so a sliced reader really is a different book) and that both
+            # windows' controls still reproduce what they were published against.
+            ("product: etf_book_holder_patience_pre2020 (each window is its own book)",
+             "scripts/etf_book_holder_patience_pre2020.py", ["selftest"]),
+            ("product: etf_book_holder_patience_pre2020 (both windows re-derived)",
+             "scripts/etf_book_holder_patience_pre2020.py", ["check"]),
             # r1868: the admission section printed the three-veto ADMIT beside a phase face
             # that was still reading a demoted ruler, and told the reader those two verdicts
             # were not adjudicating the same thing. The face now puts the SAME three rulers
