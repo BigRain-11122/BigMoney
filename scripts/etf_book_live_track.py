@@ -30,6 +30,7 @@ zero repo on the cash leg. 16 transitions is not a track record; nothing is annu
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 
@@ -344,6 +345,57 @@ def selftest():
           out_nb["stats"]["bench_cum_pct"] is None and "510300 n/a" in out_nb["sentence"],
           out_nb["sentence"])
 
+    # r2341: the guard must be shown to speak. A check that only re-derives its own rows
+    # stays green while the ledger adds a bar, so drive the real check() on a fixture:
+    # matching bytes -> 0, moved ledger -> STALE(3), byte-identical inputs with a doctored
+    # number -> 1 and the word STALE must NOT appear (that is a defect, not a refresh).
+    global OUT, LEDGER, ETF_DIR
+    import contextlib as _ctx
+    import io as _io
+    import shutil as _shutil
+    import tempfile as _tf
+    _saved = (OUT, LEDGER, ETF_DIR)
+    _tmp = _tf.mkdtemp(prefix="live_track_check_")
+
+    def _quiet(fn):
+        _buf = _io.StringIO()
+        with _ctx.redirect_stdout(_buf):
+            _rc = fn()
+        return _rc, _buf.getvalue().strip()
+
+    try:
+        _panel_dir = os.path.join(_tmp, "daily")
+        os.makedirs(_panel_dir)
+        for _sym in (a, b, bench):
+            pd.DataFrame({"date": days.strftime("%Y-%m-%d"), "close": closes[_sym].values}) \
+                .to_csv(os.path.join(_panel_dir, "sh" + _sym + ".csv"), index=False)
+        ETF_DIR = _panel_dir
+        LEDGER = os.path.join(_tmp, "LEDGER.json")
+        OUT = os.path.join(_tmp, "face.json")
+        _write = lambda obj: open(LEDGER, "w", encoding="utf-8").write(json.dumps(obj))
+        _write(_ledger(rows))
+        _write_rc, _ = _quiet(main)
+        _rc, _txt = _quiet(check_face)
+        check("check_passes_on_matching_inputs",
+              _write_rc == 0 and _rc == 0, (_rc, _txt[:80]))
+        _write(_ledger(rows + [{"bar": "2026-01-08", "cash_cny": 450.0,
+                                "holdings": [{"symbol": a, "lots": 5, "price": 1.21,
+                                              "amount_cny": 605.0}]}]))
+        _rc, _txt = _quiet(check_face)
+        check("moved_ledger_is_called_stale",
+              _rc == 3 and "STALE" in _txt and "ledger" in _txt, (_rc, _txt[:110]))
+        _write(_ledger(rows))
+        _face = json.load(open(OUT, encoding="utf-8"))
+        _face["stats"]["cum_pct"] = (_face["stats"]["cum_pct"] or 0.0) + 1.0
+        json.dump(_face, open(OUT, "w", encoding="utf-8"))
+        _rc, _txt = _quiet(check_face)
+        check("doctored_number_is_not_called_stale",
+              _rc == 1 and "CHECK FAILED" in _txt and "stale" not in _txt.lower(),
+              (_rc, _txt[:110]))
+    finally:
+        OUT, LEDGER, ETF_DIR = _saved
+        _shutil.rmtree(_tmp, ignore_errors=True)
+
     failed = [leg for leg in legs if not leg["ok"]]
     for leg in legs:
         print(f"  [{'OK ' if leg['ok'] else 'FAIL'}] {leg['leg']} {leg['detail']}")
@@ -351,11 +403,82 @@ def selftest():
     return 0 if not failed else 1
 
 
+def _symbols(ledger):
+    return sorted({h["symbol"] for r in ledger["rows"] for h in r.get("holdings", [])} | {BENCH})
+
+
+def inputs_fingerprint(ledger_path, symbols):
+    """sha256 of the exact bytes this face is priced from.
+
+    r2341 (r1311/E-series kin): a face whose check only re-derives itself can never say
+    "I am stale" -- the ledger adds a bar or a panel close gets revised and the face
+    keeps printing yesterday's chain, self-consistent. Recording the bytes lets the
+    guard ask the one question it cannot answer from its own rows: are the inputs still
+    the ones I priced?
+
+    The whole CSV is hashed rather than its tail row: a revision *inside* the priced
+    window (a re-adjusted close) moves the chain just as much as a new bar does.
+    """
+    out = {}
+    with open(ledger_path, "rb") as fh:
+        out["ledger"] = hashlib.sha256(fh.read()).hexdigest()
+    for sym in symbols:
+        with open(_panel_path(sym), "rb") as fh:
+            out["panel:" + sym] = hashlib.sha256(fh.read()).hexdigest()
+    return out
+
+
+_STABLE_KEYS = ("window", "stats", "integrity", "chain", "sentence")
+
+
+def _stable_view(payload):
+    return {k: payload.get(k) for k in _STABLE_KEYS}
+
+
+def check_face():
+    """0 = the published face still re-derives from its own inputs; 3 = STALE; 1 = FAILED.
+
+    The two non-zero answers are different repairs, so they must not share a word: a
+    STALE face is one whose inputs moved (the chain's declared refresh command is paid),
+    a CHECK FAILED face disagrees with inputs that are byte-identical to the ones it was
+    priced from -- that is a defect and must stay red (r1345/r1850/r1935).
+    """
+    if not os.path.exists(OUT):
+        print("STALE face missing: %s" % OUT)
+        return 3
+    with open(OUT, encoding="utf-8") as fh:
+        published = json.load(fh)
+    with open(LEDGER, encoding="utf-8") as fh:
+        ledger = json.load(fh)
+    symbols = _symbols(ledger)
+    now = inputs_fingerprint(LEDGER, symbols)
+    recorded = published.get("inputs_sha256") or {}
+    if not recorded:
+        print("STALE the published face carries no input fingerprint; rerun it to publish one")
+        return 3
+    moved = [k for k in sorted(set(now) | set(recorded)) if now.get(k) != recorded.get(k)]
+    if moved:
+        print("STALE input moved since this face was priced: %s" % ", ".join(moved))
+        return 3
+    fresh = build(ledger, load_closes(symbols))
+    a, b = _stable_view(published), _stable_view(fresh)
+    diff = [k for k in a if a[k] != b[k]]
+    if diff:
+        print("CHECK FAILED the published face no longer re-derives from byte-identical "
+              "inputs: %s" % ", ".join(diff))
+        return 1
+    w, s = fresh["window"], fresh["stats"]
+    print("OK %d rows, %d transitions, last bar %s, cum %s%% vs bench %s%%"
+          % (w["ledger_rows"], w["transitions"], w["last_bar"], s["cum_pct"], s["bench_cum_pct"]))
+    return 0
+
+
 def main():
     with open(LEDGER, encoding="utf-8") as fh:
         ledger = json.load(fh)
-    symbols = sorted({h["symbol"] for r in ledger["rows"] for h in r.get("holdings", [])} | {BENCH})
+    symbols = _symbols(ledger)
     payload = build(ledger, load_closes(symbols))
+    payload["inputs_sha256"] = inputs_fingerprint(LEDGER, symbols)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
     print(payload["sentence"])
@@ -374,4 +497,6 @@ if __name__ == "__main__":
 
     if "--selftest" in sys.argv:
         raise SystemExit(selftest())
+    if len(sys.argv) > 1 and sys.argv[1] == "check":
+        raise SystemExit(check_face())
     raise SystemExit(main())

@@ -4754,3 +4754,22 @@ un rc0；check rc0 从面板重算逐字比对；全市场 48 只 ≥8% 腿中 1
 
 - 收尾自捕两枚：①心跳首写被 pre-commit 的 GPU 面爪拦下（`gpu_free_vram_gb` 13.5 vs `free_vram_gb` 13.5 但 MiB 面差 307MiB）→ 改用 `Tools\heartbeat_write.py apply` 规范写法，writer 用自己的探针把 cpu/gpu 别名族一并重述（我手填的 cpu 77% 被改成 98.9%，断言当场 rc3）→ 第二写只给最小字段 rc0；教训=心跳数字不手填，交给 writer 探针。②本机车道两任务 `Bigmoney-IterationLoop` / `Bigmoney-LoopWatchdog` 均在运行（schtasks 只读核验）→ 按幂等 no-op，未重注册。
 - 待办指针：本轮的新方法（「逐行重新定基的账本读不出盈亏，钱只活在两行之间的重估差」+「lots=100 股手数」）应入 knowledge/METHODOLOGY_ASSETS.md，但该件是共享面，CONTENTION 轮按律不改，移交 r2341 与链腿接线一并落。
+
+- [2026-12-01 00:58] r2341 bm-c · watermark：无红牌（lane 无 red=false 之外的活；bandit next_pick 空）· 孤儿面=7（探针只读，未 --kill）· 同宿主竞争探针 rc0 PEER_IDLE_ALIVE（对端 pid 52748 闲置 0 写）
+  - 当前活：把 r2340 的赛道面接进 S6 链，并给它的 check 装上输入字节指纹（0.8s 结算，真漂移才付重建）
+  - 最近实物：`results/etf_book_live_track.json`（00:49 重发，含 inputs_sha256）＋ `results/paper_export/export-2026-11-30.json`（00:53 重发）＋ `results/paper_equity_recheck.json` 判定 PASS（problems=0）
+  - 下个里程碑：S6 链可续跑（433 腿在任何会话窗内都跑不完，见下面第 3 条）——48 小时内出最小可行版（`--from=<leg>`＋进度面续跑语义）
+
+**做了什么**
+
+1. 赛道面（r2340 产出）接进链：新增 `etf_book_live_track` 腿（`check` + 漂移才跑的 `run`），位置紧随 `positions_ledger_write`（写者先于读者）。`check` 的判据是**输入字节指纹**（账本 + 它实际读的那几只面板 CSV 整文件哈希），三条答案分开：指纹不符=STALE(3)、字节相同而数字对不上=CHECK FAILED(1)、一致=0。
+   - 证据：selftest 14/14（新增三腿钉死三态：一致=0 / 账本加一根 bar=STALE / 手改数字=1 且句子里没有 STALE 字样）；单腿实跑 `0 etf_book_live_track 0.8s OK 17 rows, 16 transitions, last bar 2026-11-30`；链契约审计面重发 rc0（434 腿、0 永久红）。
+2. 纸面对账面第 2 处锈：`paper_equity_recheck` 的 R1 拿**导出面**与**账本最新 bar** 硬比（r1311 族：两个不同代的面互比）。11-30 时导出面仍写 11-27（链上 `t35_export` 腿排在导出之后没跑到），8 行 R1 印的是钱差，其实是**一代差**。
+   - 改法：先问便宜的——导出面标的 bar 与账本不同时，先看它是不是「上一根 bar 的复现」（`prior_bar_positions_value` 与 `prior_bar_equity` 同时命中才认 STALE_BY_GENERATION，不静默：页面照印 lag 的两端 bar）；不复现才红，并在句子里点名两个 bar。
+   - 证据：selftest 19/19→21/21（新增两腿：复现上一根=按代差记且不计问题；同 bar 差却不复现=BREACH 并点名 `2026-11-13`）；先按代差记 1 例（NEEDLE-DE-01 未交易书复现 1,000,000），跑 `t35_export` 链腿把导出面推进到 11-30 后复跑 → `verdict=PASS problems=0 export_stale=0`。
+3. **结构性发现（本轮最重要，未修）**：S6 链 433 腿在单会话窗内跑不完——本轮链从头跑到腿 48 就花了 14 分钟，此前 r2334 那次跑到腿 200/433 被会话边界杀。后果是**链尾的面永久落一代**（导出面、CEO 页的若干节、`capital_union_decision` 等），r2337 全量冒烟 72 红里大部分是同这一根因（面不是算错，是没跑到）。链只有 per-leg 进度 jsonl，**没有续跑语义**。这是下轮/48h 的实体活。
+   - 佐证：本轮把 `t35_export` 与 `paper_equity_recheck` 单独补跑，红项当场转绿（PASS 0 problems），不是代码缺陷。
+4. 方法论卡两张（r2340 遗留指针）落 `knowledge/METHODOLOGY_ASSETS.md`：E-20261201-r2341a「逐行重新定基的账本读不出盈亏，钱活在两行之间的重估差」、E-20261201-r2341b「`lots` 是 100 股手数，按 1 股读会把风险低报 100 倍」。
+5. 收尾自检：循环任务 pin=0 无操作；看门狗 S4U 切换被拒（access denied，仍留 LogonType 回归面，需提权时人工 S4U 重注册）；pre-commit / pre-push 爪重装；attrition 账本 CLEAN（4 件、无 active loss）；pool 双跑 ZERO-DRIFT（747 条、连绿 51）；py_watermark=py_low_with_work_cands（py 15.3%，原因是本轮主线=串行链一次一腿 + CPU 63% 被其它进程占着，属「有活但跑不快」，非空转）。
+
+**未做/未验证**：全量冒烟未跑（18 分钟量级，且 72 红里绝大多数要靠跑完链才能真转绿；本轮只把能独立证的两条红修到绿并各自自检）。链仍在后台跑到腿 ~50/433，会话结束即停。

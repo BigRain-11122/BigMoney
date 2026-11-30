@@ -191,6 +191,23 @@ def prior_bar_equity(root: str, book: dict):
     return total + cash
 
 
+def prior_bar_positions_value(root: str, book: dict):
+    """The risk book rebuilt from the previous bar's closes, or None.
+
+    Same arithmetic as prior_bar_equity minus cash: an export that predates this bar's
+    close can only reproduce yesterday's marks, and the equity and the position value
+    have to be excused together -- excusing one and red-flagging the other is how a
+    one-generation lag gets read as a breach.
+    """
+    total = 0.0
+    for row in book.get("open_positions") or []:
+        close = prior_bar_close(root, str(row.get("symbol")))
+        if close is None:
+            return None
+        total += float(row.get("quantity") or 0.0) * close
+    return total
+
+
 def check_trader(root: str, ledger: dict) -> dict:
     tid = ledger.get("trader")
     cap = ledger.get("capital") or {}
@@ -286,8 +303,17 @@ def check_readers(root: str, books: dict) -> tuple[dict, list]:
     export_path = os.path.join(root, "results", "paper_export", "latest.json")
     if os.path.exists(export_path):
         exp = _load(export_path)
+        # r2341: the export stamps the bar it was built on (`evidence_cutoff`). Comparing it
+        # against the ledger's NEWEST bar is comparing two different bars -- on 2026-11-30 the
+        # export still said 2026-11-27 (its state was last written 11-28) while the ledger had
+        # moved to 11-30, and eight R1 rows printed money deltas that were really one
+        # generation of lag. Per-reader: same bar -> strict compare; different bar -> ask the
+        # cheap question first (is it simply yesterday's marks?) and, only if that fails, red.
+        exp_cutoff = str(exp.get("evidence_cutoff") or exp.get("export_date") or "")[:10]
         per = {}
         total = 0.0
+        export_stale = []
+        export_fresh_mismatch = 0
         for row in exp.get("traders") or []:
             tid = row.get("trader")
             cap = row.get("capital_cny") or {}
@@ -311,11 +337,39 @@ def check_readers(root: str, books: dict) -> tuple[dict, list]:
             except (TypeError, ValueError):
                 problems.append(f"R1 ledger capital unreadable: {tid}")
                 continue
+            book_cut = str(book.get("cutoff") or "")[:10]
+            if exp_cutoff and book_cut and exp_cutoff != book_cut:
+                prev_eq = prior_bar_equity(root, book)
+                prev_pv = prior_bar_positions_value(root, book)
+                if prev_eq is not None and prev_pv is not None:
+                    rel = max(abs(equity - prev_eq) / max(1.0, abs(prev_eq)),
+                              abs(pv - prev_pv) / max(1.0, abs(prev_pv)))
+                    if rel <= STALE_COPY_REL_TOL:
+                        export_stale.append({
+                            "trader": tid, "export_cutoff": exp_cutoff,
+                            "ledger_cutoff": book_cut,
+                            "export_equity_cny": round(equity, 2),
+                            "prior_bar_equity_cny": round(prev_eq, 2),
+                            "export_positions_value_cny": round(pv, 2),
+                            "prior_bar_positions_value_cny": round(prev_pv, 2),
+                            "rel_vs_prior_bar": round(rel, 10),
+                            "state": "STALE_BY_GENERATION"})
+                        continue
+                export_fresh_mismatch += 1
+                problems.append(
+                    "R1 %s export is priced on %s but the ledger on %s, and it does not "
+                    "reproduce the prior bar: equity %.2f vs %.2f / positions %.2f vs %.2f"
+                    % (tid, exp_cutoff, book_cut, equity,
+                       prev_eq if prev_eq is not None else float("nan"), pv,
+                       prev_pv if prev_pv is not None else float("nan")))
+                continue
             if abs(equity - b_eq) > _tol(b_eq):
+                export_fresh_mismatch += 1
                 problems.append(
                     "R1 %s equity: export %.2f vs ledger %.2f (d %+.2f)"
                     % (tid, equity, b_eq, equity - b_eq))
             if abs(pv - b_pv) > _tol(b_pv):
+                export_fresh_mismatch += 1
                 problems.append(
                     "R1 %s positions_value: export %.2f vs ledger %.2f (d %+.2f)"
                     % (tid, pv, b_pv, pv - b_pv))
@@ -330,8 +384,16 @@ def check_readers(root: str, books: dict) -> tuple[dict, list]:
             problems.append(
                 "R2 export total: rows sum %.2f vs summary %.2f (d %+.2f)"
                 % (total, stated, total - stated))
-        readers["paper_export"] = {"n_traders": len(per), "per_trader": per,
-                                   "rows_sum": round(total, 2), "summary": stated}
+        book_cutoffs = sorted({str((b.get("cutoff") or ""))[:10] for b in books.values()})
+        readers["paper_export"] = {
+            "n_traders": len(per), "per_trader": per,
+            "rows_sum": round(total, 2), "summary": stated,
+            "export_cutoff": exp_cutoff,
+            "ledger_cutoffs": book_cutoffs,
+            "state": ("STALE_BY_GENERATION" if export_stale and not export_fresh_mismatch
+                      else "BREACH" if export_fresh_mismatch else "AGREES"),
+            "n_stale": len(export_stale),
+            "stale": export_stale}
     else:
         problems.append("R0 results/paper_export/latest.json missing")
 
@@ -469,10 +531,16 @@ def main(argv: list) -> int:
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     print("paper_equity_recheck: verdict=%s traders=%d total_equity=%.2f problems=%d "
-          "price_lags=%d unverified=%d reader_stale=%d -> results/paper_equity_recheck.json"
+          "price_lags=%d unverified=%d reader_stale=%d export_stale=%d "
+          "-> results/paper_equity_recheck.json"
           % (out["verdict"], out["n_traders"], out["total_equity_cny"],
              len(out["problems"]), len(out["price_lags"]), len(out["prices_unverified"]),
-             int((out["readers"].get("strategy_scorecard") or {}).get("n_stale") or 0)))
+             int((out["readers"].get("strategy_scorecard") or {}).get("n_stale") or 0),
+             int((out["readers"].get("paper_export") or {}).get("n_stale") or 0)))
+    for row in (out["readers"].get("paper_export") or {}).get("stale") or []:
+        print("  STALE-COPY %s: export (%s) equity %.2f = prior bar %.2f "
+              "(ledger %s)" % (row["trader"], row["export_cutoff"], row["export_equity_cny"],
+                               row["prior_bar_equity_cny"], row["ledger_cutoff"]))
     for row in (out["readers"].get("strategy_scorecard") or {}).get("stale") or []:
         print("  STALE-COPY %s: scorecard %.2f = prior bar %.2f (ledger %.2f, d %+.2f)"
               % (row["trader"], row["scorecard_cny"], row["prior_bar_equity_cny"],
@@ -570,6 +638,41 @@ def selftest() -> int:
     leg("L1 the clean fixture passes every identity", base["verdict"] == "PASS", base["verdict"])
     leg("L1b the fixture books two positions", base["n_traders"] == 1
         and base["traders"][0]["n_positions"] == 2)
+
+    # r2341: a reader priced on an EARLIER bar is not a money breach -- but it is not
+    # silence either. Two legs, because the two answers take different repairs.
+    def export_one_bar_behind(reproduce_prior: bool):
+        def mutate(tmp):
+            path = os.path.join(tmp, "results", "paper_export", "latest.json")
+            exp = _load(path)
+            exp["export_date"] = "2026-11-13"
+            exp["evidence_cutoff"] = "2026-11-13"
+            row = exp["traders"][0]
+            if reproduce_prior:
+                # the fixture's 2026-11-13 panel row prints 1.0 for both codes
+                prev_pv = 1000.0 * 1.0 + 10.0 * 1.0
+                prev_eq = prev_pv + (1000000.0 - 2780.0)
+                row["capital_cny"]["positions_value"] = prev_pv
+                row["capital_cny"]["equity"] = prev_eq
+                exp["summary"]["total_equity_cny"] = prev_eq
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump(exp, fh, ensure_ascii=False)
+        return case(mutate)
+
+    out = export_one_bar_behind(True)
+    leg("R1y an export that reproduces the prior bar is named as a generation lag",
+        out["verdict"] == "PASS"
+        and (out["readers"]["paper_export"].get("state") == "STALE_BY_GENERATION")
+        and out["readers"]["paper_export"].get("n_stale") == 1
+        and not any("R1 FIX-01" in p for p in out["problems"]),
+        out["readers"]["paper_export"].get("stale"))
+
+    out = export_one_bar_behind(False)
+    leg("R1z an export on an earlier bar that fits nothing is a breach naming both bars",
+        out["verdict"] == "BREACH"
+        and any("does not reproduce the prior bar" in p and "2026-11-13" in p
+                for p in out["problems"]),
+        out["problems"][:1])
 
     def bump_pv(tmp):
         led = _load(os.path.join(tmp, "results", "paper", "FIX-01_paper.json"))

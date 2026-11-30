@@ -1052,6 +1052,16 @@ LEGS = [
     # became the base" failure r1471's guard refuses to print. Write it first, check it below.
     ("positions_ledger_write",
      ["python", "scripts/etf_book_positions.py", "run"]),
+    # r2341: the track-record face (r2340) reads the ledger above and the close panel, and
+    # until now had no leg at all -- so it kept printing whatever bar it was hand-run on
+    # (r1282 orphan class: six other faces ask shape questions about this ledger and every
+    # one of them reads a column that is constant by construction). Its check hashes the
+    # ledger bytes and the exact panel CSVs it priced from (r1311: a guard that only
+    # re-derives itself can never say "I am stale"), so the 0.4s check is all a normal pass
+    # pays; the refresh runs only when a bar lands or a close is revised inside the window.
+    ("etf_book_live_track",
+     ["python", "scripts/etf_book_live_track.py", "check"],
+     ["python", "scripts/etf_book_live_track.py", "run"]),
     # r1587: the ticket embeds its own percentile block and `premium_percentile`'s
     # ticket-check demands it be the face THIS session published -- but the percentile face
     # only had a `check` leg ~1000 legs later, so every first cycle after `etf_premium`
