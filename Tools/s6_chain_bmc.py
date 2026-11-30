@@ -2407,7 +2407,8 @@ LEGS = [
     # sheet at all. This leg writes the post-execution book down (one ledger row per decision
     # bar) and re-derives both the reconciliation and the base divergence (0.1s, JSON reads).
     ("positions_ledger",
-     ["python", "scripts/etf_book_positions.py", "check"]),
+     ["python", "scripts/etf_book_positions.py", "check"],
+     ["python", "scripts/etf_book_positions.py", "run"]),
     # r1483 (T29): the ledger used to record an execution bar the price panel had no closes for,
     # and the replay then marked the lots on an older close -- printing the fill-to-close
     # distance as an "engine identity gap" that turned a smoke leg red. Each bar is now either

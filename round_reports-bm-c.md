@@ -4878,3 +4878,29 @@ esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条�
 
 ### 全链状态（诚实披露）
 本窗**没有**重跑 431 腿全链：`results/_s6chain_progress.bm-c.jsonl` 显示 02:12:35 已有一次 `chain_done`（round 2334，431/431，另一宿主跑的，21 条非零）。本窗只跑被修的那一条（`--only=reader_text_audit`）。修后链红数按 02:12:35 的 nonzero 清单计 **21 → 20**，剩余 20 条未在本轮复跑验证。
+
+# r2345 · 2026-12-01T02:55:24+08:00 · bm-c
+
+**当前活**：把「持仓账簿」这条链腿从「永远自愈不了」修成会自愈——它上一轮红的原因不是数据错，是没人给它写 refresh。
+**最近实物**：`results/etf_book_positions.json` + `.md`（asof 2026-11-30，判词 `PRINTED_ROWS_OVERSELL_THE_BOOK`：5 只未印买单合计 **-3,357.2 元**）@2026-12-01T02:55:24+08:00。
+**下个里程碑**：CEO 页 11 行裸「今天」句落到具体日期（producer=`scripts/ceo_live_usage.py`），窗 ≤48h。
+
+### 做了什么（dept:工程 / 风控）
+- **先看红在哪**：链 2334 记录里 01:21:23 的 `positions_ledger` 只报一句 `CHECK_FAIL: verdict, unexplained_total_cny, unexplained_rows disagree with a fresh derivation`，1.1s 就死。单跑 `scripts/etf_book_positions.py check` 复现；链条腿表里这条腿**只有 check、没有 run**（`Tools/s6_chain_bmc.py` 该条是二元组）。
+- **重派生把它救活，也把它的判词翻过来了**：面停在 `asof 2026-11-27`（`PRINTED_ROWS_REBUILD_THE_BOOK`，差额 0）→ 重派生到 `2026-11-30` 后是 `PRINTED_ROWS_OVERSELL_THE_BOOK`，5 只（159519 / 159655 / 510760 / 512040 / 513690）合计 **-3,357.2 元**，逐条读数写着「印出来的行比声明的账少买了这几只」。也就是说：**这一面落后一个 bar 的这段时间里，页面上是一句「差额 0」的假干净**。
+- **根因修在出生地**（r1850/r1934 合同）：`check()` 过去把「别人把我的 bar 推过去了」和「我自己算错了」印成同一句，而链只在文本含 `stale` / `face missing` 时才付钱补写——于是这条腿只会红、不会好。现改为 `drift_kind(published_asof, fresh_asof)`：bar 变了 → `STALE FACE ... re-derive` 并 rc3；同一 bar 仍不等 → `CHECK_FAIL` 且**不带** STALE 字样。链腿补上 `["python","scripts/etf_book_positions.py","run"]`。
+
+### 验证证据
+- `etf_book_positions.py selftest` **94/94**（新增 3 腿：一 bar 之外=STALE / 同 bar 不等=非 STALE / 面无 asof=对已定 bar 算 STALE）。
+- 负控两向都跑了并复原：手改 `asof` → `rc3 STALE FACE ... (asof, ledger_row_drift)`；同 bar 手改 `unexplained_total_cny` → `rc1 CHECK_FAIL`（无 STALE 字样）；复原 → `rc0 CHECK_OK`。
+- 链腿实弹：`s6_chain_bmc.py --only=positions_ledger` → **1/1 rc0，1.0s**；`s6_chain_bmc.py --selftest` **17/17 PASS**。
+
+### 未完成 / 下轮指针
+(a) `live_usage_day_words` / `live_book_day_words` / `daily_report_day_words` 三腿仍红，同一根：CEO 页有 **11 行**裸「今天/今日」却没有自己的日期（两处在「ETF 复账簿·前瞻实况」「⑨ 今天哪条结论能下单」节）。producer=`scripts/ceo_live_usage.py`，而另一宿主本窗刚写过 `docs/live_usage/LIVE-2026-12-01.*`，故本窗**不动该生产面**，只留精确指针。
+(b) `etf_book_atlas_family` 单腿 1084s 仍是最大浪费源（上一轮指针未动）。
+(c) 本窗无新方法卡落盘（改动属既有 r1850/r1934 合同的接线补齐）。
+
+- watermark：绿（red=false, lane=healthy）；决策水位 origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；集团 `docs/orders.md` 115,550B / sha 9ff2f31c4d38 == 自持水位（零新行）。fleet/orders 119 件 vs ack 337 → **unacked=0**。fleet/inbox 空。**孤儿面=0**（py_faces=5）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 idle，overlap 内 0 写入）。attrition_ledger_guard scan CLEAN（4 账本，3 处历史缩行 healed）。S7：循环任务 pin=0 no-op、看门狗已注册（**S4U XML 翻转仍被拒=需提权**，如实披露）、pre-commit / pre-push 爪均重装 MATCH。本地未达 origin commit 数=0。
+
+### 全链状态（诚实披露）
+本窗**没有**重跑 431 腿全链：只跑了被修的 `positions_ledger`（`results/_s6chain_progress.bm-c.jsonl` 里 2334 轮的 chain_done 仍是 21 条非零的旧账）。按本轮修法计红数 **20 → 19**，其余 18 条未在本轮复跑验证。

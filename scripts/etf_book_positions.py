@@ -1402,6 +1402,13 @@ def run():
     return 0
 
 
+def drift_kind(published_asof, fresh_asof):
+    """Which red is this? A newer input bar means someone else's work is ahead of mine."""
+    if (published_asof or None) != (fresh_asof or None):
+        return "STALE"
+    return "INCONSISTENT"
+
+
 def check():
     if not os.path.exists(OUT_JSON):
         print("CHECK_FAIL: no face at %s" % rel(OUT_JSON))
@@ -1511,6 +1518,14 @@ def check():
             bad.append("settlement_" + key)
 
     if bad:
+        # r2345: a face priced on an older bar is STALE, not wrong -- and the chain only pays
+        # for a writer when the probe says so (r1850/r1934). Same bar, same inputs, still
+        # disagreeing is a real defect and must stay red without claiming STALE.
+        _kind = drift_kind(published.get("asof"), fresh.get("asof"))
+        if _kind == "STALE":
+            print("STALE FACE: priced on bar %s, the live inputs are at %s -- re-derive (%s)"
+                  % (published.get("asof"), fresh.get("asof"), ", ".join(bad)))
+            return 3
         print("CHECK_FAIL: %s disagree with a fresh derivation" % ", ".join(bad))
         return 1
     print("CHECK_OK: %s (%s, %d gap row(s), ledger %d bar(s))"
@@ -1933,6 +1948,14 @@ def selftest():
     _f19 = assess(_tk18, _s19, _l19)
     chk("the same bar WITH its trades printed is an execution, not a declaration",
         (_f19.get("next_order_base") or {}).get("arrival") != "declared")
+
+    # r2345: the chain pays for a refresh only when the probe says STALE, so the classifier
+    # that decides between "my face is one bar behind" and "my face disagrees with itself"
+    # has to be proved to speak -- both directions, plus the empty case.
+    chk("a face one bar behind the inputs is STALE", drift_kind("2026-11-27", "2026-11-30") == "STALE")
+    chk("same bar still disagreeing is NOT stale", drift_kind("2026-11-30", "2026-11-30") == "INCONSISTENT")
+    chk("a face with no bar recorded is stale against a dated derivation",
+        drift_kind(None, "2026-11-30") == "STALE")
 
     print("selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1
