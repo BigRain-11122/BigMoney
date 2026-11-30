@@ -4875,3 +4875,6 @@ esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条�
 (a) `etf_book_atlas_family` 仍是最大浪费源（13125s 红耗时、11 连红、单腿 median 930s）——先把 `refresh --budget` 压进腿超时或抬 `LEG_TIMEOUT`，别让单腿每次烧 17 分钟；(b) `s6_chain_resume.py status` 在「本轮零腿完成」时 `ZeroDivisionError`（`estimate_tail` 拿 seconds_paid/len(done) 分母为 0）——分片器最该能回答「刚开始跑要多久」，这是它的第一个问题；(c) 剩余红腿 20 条（`live_usage_day_words` 8 连红、`group_root_sweep` 11 连红、`etf_book_phase_atlas_arms` 11 连红）按 waste_audit 的 red_seconds 排序逐个收。
 
 - watermark：绿（red=false, lane=healthy）；饱和引擎活着（heartbeat_age 55s, engine_alive=true）。决策水位：origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；集团 `docs/orders.md` 115,550B / sha 9ff2f31c == last_orders_sha（零新行）。fleet/orders 119 件 vs ack 337 → **unacked=0**。fleet/inbox 空。孤儿面=0（py_faces=5）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 idle, 0 writes in overlap）。本地未达 origin commit 数=0。
+
+### 全链状态（诚实披露）
+本窗**没有**重跑 431 腿全链：`results/_s6chain_progress.bm-c.jsonl` 显示 02:12:35 已有一次 `chain_done`（round 2334，431/431，另一宿主跑的，21 条非零）。本窗只跑被修的那一条（`--only=reader_text_audit`）。修后链红数按 02:12:35 的 nonzero 清单计 **21 → 20**，剩余 20 条未在本轮复跑验证。
