@@ -260,15 +260,33 @@ def plan_slice(pending, paid_seconds, budget_sec, budget_of_leg):
 
 
 def estimate_tail(done_legs, pending, budget_sec, budget_of_leg, seconds_paid):
-    """Rounds needed to finish, using the measured mean of legs already paid."""
+    """Rounds needed to finish, using the measured mean of legs already paid.
+
+    A journal that has not timed a single leg yet has no mean. That used to divide by
+    an unmeasured zero and kill `status` exactly when it is most needed (a fresh run),
+    and printing 0.0s/leg would read as a measurement anyway (r1850/r1935 family). So
+    the unmeasured case is a named third state: plan the slice off the declared per-leg
+    budget and say DECLARED_BUDGET_NOT_MEASURED instead of inventing a rate.
+    """
     if not pending:
-        return {"mean_sec": 0.0, "rounds": 0, "est_sec": 0.0}
-    n_paid = max(1, len(done_legs))
-    mean = float(seconds_paid or 0) / n_paid
-    per_slice = max(1, int(float(budget_sec) / mean)) if budget_sec else len(pending)
-    rounds = (len(pending) + per_slice - 1) // per_slice
-    return {"mean_sec": round(mean, 1), "per_slice": per_slice,
-            "rounds": rounds, "est_sec": round(mean * len(pending), 1)}
+        return {"mean_sec": 0.0, "per_slice": 0, "rounds": 0, "est_sec": 0.0,
+                "measured": False, "basis": "NOTHING_PENDING"}
+    paid = float(seconds_paid or 0)
+    n_paid = len(done_legs)
+    if paid > 0 and n_paid > 0:
+        mean = paid / n_paid
+        per_slice = max(1, int(float(budget_sec) / mean)) if budget_sec else len(pending)
+        rounds = (len(pending) + per_slice - 1) // per_slice
+        return {"mean_sec": round(mean, 1), "per_slice": per_slice,
+                "rounds": rounds, "est_sec": round(mean * len(pending), 1),
+                "measured": True, "basis": "MEASURED"}
+    sl = plan_slice(pending, [], budget_sec, budget_of_leg)
+    per_slice = max(1, len(sl["legs"]))
+    declared = sum(float(budget_of_leg(n)) for n in pending)
+    return {"mean_sec": None, "per_slice": per_slice,
+            "rounds": (len(pending) + per_slice - 1) // per_slice,
+            "est_sec": round(declared, 1), "measured": False,
+            "basis": "DECLARED_BUDGET_NOT_MEASURED"}
 
 
 # ---------------------------------------------------------------- machine helpers
@@ -355,9 +373,12 @@ def cmd_status(round_no=None, json_out=None):
                          res["seconds_paid"])
     res["tail_est_480s"] = tail
     print("round=%s verdict=%s" % (res["round"], res["verdict"]))
-    print("  done=%d/%d resident_red=%d paid=%.1fs mean=%.1fs/leg"
+    print("  done=%d/%d resident_red=%d paid=%.1fs %s"
           % (len(res["done"]), res["n"], len(res["resident_red"]),
-             res["seconds_paid"], tail["mean_sec"]))
+             res["seconds_paid"],
+             ("mean=%.1fs/leg" % tail["mean_sec"]) if tail["mean_sec"] is not None
+             else "mean=UNMEASURED (no leg timed in this journal; slice planned off "
+                  "the declared per-leg budget)"))
     if res.get("minutes_since_last_leg") is not None:
         print("  last leg written %.1f min ago" % res["minutes_since_last_leg"])
     if res.get("journal_n") is not None and res["journal_n"] != res["n"]:
@@ -366,8 +387,9 @@ def cmd_status(round_no=None, json_out=None):
     for nt in res.get("notes") or []:
         print("  note %s" % json.dumps(nt, ensure_ascii=False))
     if res["pending"]:
-        print("  at 480s/slice: %d legs per slice -> %d more slice(s), ~%.0f min left"
-              % (tail["per_slice"], tail["rounds"], tail["est_sec"] / 60.0))
+        print("  at %ss/slice: %d legs per slice -> %d more slice(s), ~%.0f min left%s"
+              % (480, tail["per_slice"], tail["rounds"], tail["est_sec"] / 60.0,
+                 "" if tail["measured"] else " (by the declared per-leg budget, not measured)"))
     for p in res["problems"]:
         print("  PROBLEM %s" % json.dumps(p, ensure_ascii=False))
     for r in res["resident_red"]:
@@ -388,9 +410,11 @@ def cmd_run(round_no, budget_sec, max_legs, dry_run=False):
         take = res["pending"][:tail["per_slice"]] if res["pending"] else []
         if max_legs:
             take = take[:int(max_legs)]
-        print("  dry-run: mean=%.1fs/leg, %d leg(s) would run in a %ss slice (~%.0fs): %s"
-              % (tail["mean_sec"], len(take), budget_sec, len(take) * tail["mean_sec"],
-                 ", ".join(take) or "-"))
+        print("  dry-run: %s, %d leg(s) would run in a %ss slice (~%.0fs): %s"
+              % ("mean=%.1fs/leg" % tail["mean_sec"] if tail["mean_sec"] is not None
+                 else "UNMEASURED (declared per-leg budget)",
+                 len(take), budget_sec,
+                 len(take) * (tail["mean_sec"] or 0.0), ", ".join(take) or "-"))
         print("  would leave %d leg(s) for the next slice" % (len(res["pending"]) - len(take)))
         return 0
     if res["verdict"] in ("COMPLETE", "COMPLETE_WITH_RED"):
@@ -568,6 +592,26 @@ def selftest():
     plan = estimate_tail(["a"] * 10, ["x"] * 40, 480, lambda n: 900, seconds_paid=600.0)
     check("measured mean 60s/leg at 480s -> 8/slice, 5 slices",
           plan["mean_sec"] == 60.0 and plan["per_slice"] == 8 and plan["rounds"] == 5, json.dumps(plan))
+
+    # 13b a journal with no timed leg has no mean: it must be named, never divided by zero
+    # (this used to raise ZeroDivisionError and kill `status` on exactly the cold start)
+    try:
+        cold = estimate_tail([], ["x"] * 40, 480, lambda n: 900, seconds_paid=0.0)
+        raised = None
+    except Exception as exc:  # noqa: BLE001 - the point is that nothing is raised
+        cold, raised = None, repr(exc)
+    check("no timing -> no crash, mean named UNMEASURED, slice off the declared budget",
+          raised is None and cold["mean_sec"] is None and cold["measured"] is False
+          and cold["basis"] == "DECLARED_BUDGET_NOT_MEASURED"
+          and cold["per_slice"] == 1 and cold["rounds"] == 40
+          and cold["est_sec"] == round(900.0 * 40, 1), str(raised or cold))
+
+    # 13c the control: the same journal WITH timing must still report a measurement,
+    # so 13b is not passing by way of a constant
+    warm = estimate_tail(["a"], ["x"] * 2, 480, lambda n: 900, seconds_paid=60.0)
+    check("the measured branch still reports a rate (13b is not a constant)",
+          warm["measured"] is True and warm["mean_sec"] == 60.0 and warm["per_slice"] == 8,
+          json.dumps(warm))
 
     # 14 slice never empty when budget is tiny (always at least one leg)
     sl = plan_slice(["x", "y"], 100.0, 1, lambda n: 900)

@@ -5154,6 +5154,13 @@ def render_md(p: dict) -> str:
                     "      - 第三条路（先不买、拿现金）：省 ¥{}，但放弃整段敞口"
                     "——它比孪生那条省得多，也把这本书的仓位改小了".format(
                         _fmt_cny(_lg.get("drop_to_cash_saving_cny"))))
+        # r2349: the branches below answer "swap this leg?", but the question itself
+        # was only printed on the unreadable / other-ticket paths -- so on a present
+        # face the page answered a question it never asked, and a reader scanning for
+        # it found nothing. Print the question once, then let the branches answer it.
+        L.append(
+            "  - **这一腿要不要换成更便宜的**（换腿面 `{}`·判词 **{}**）："
+            .format(ETF_PREMIUM_CHOICE_REL, _pc.get("verdict") or "未印"))
         if not (_pc.get("stretched") or []):
             # r2347: the sentence below used to say "both rulers give opposite answers
             # on this ticket" no matter what the face held.  On 2026-11-30 the face
@@ -7846,10 +7853,15 @@ def selftest() -> int:
             _pg_line = [ln for ln in md1.splitlines()
                         if "这张票会不会被自己的规矩喊停" in ln]
             _pg_txt = "\n".join(_pg_line)
+            # r2349: the gate grew a third honest answer -- "不作判断" when the
+            # uncertainty is wider than the threshold can hold (verdict unproven).
+            # The leg still only knew 不提示/提示停手, so it read the honest state as
+            # a missing sentence.
+            _pg_want = ("提示停手" if _pg1.get("breached")
+                        else "不作判断" if str(_pg1.get("verdict") or "").lower()
+                        == "unproven" else "不提示")
             check("the page says whether the ticket gets stopped by its own rule (r2218)",
-                  bool(_pg_line)
-                  and (("不提示" in _pg_txt) if not _pg1.get("breached")
-                       else ("提示停手" in _pg_txt)))
+                  bool(_pg_line) and (_pg_want in _pg_txt))
             check("the gate block prints its own leg coverage, not just an amount (r2218)",
                   "可定价" in md1
                   and str(_pg1.get("n_priced")) in md1

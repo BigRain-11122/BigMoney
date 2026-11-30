@@ -4967,3 +4967,36 @@ esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条�
 
 - watermark：绿（red=false, lane=healthy）；决策水位 origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；`fleet/orders` 119 件 vs ack 337 → **unacked=0**；inbox 空。**孤儿面=0**（py_faces=6）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 idle，overlap 内 0 写入）。attrition_ledger_guard **CLEAN**（4 账本，3 处历史缩行 healed）。S7：`Bigmoney-IterationLoop` / `Bigmoney-LoopWatchdog` 均 ABSENT，按 CEO 2026-10-17「清理本机所有自动化任务」直令**不重建**（恢复走备份），如实披露。本地未达 origin commit 数=0（提交后自证）。
 - py_watermark：`py_low_with_work_cands`——py CPU 0.0% 而整机 85%，同时 `local_batch_running=true`、`refresh_lock_lanes=[astock_daily]`：这是**另一条数据车道在跑**（不是本仓闲转），本仓算力面 = 本轮无双跑。
+
+## r2349 · 2026-12-01T05:2x+08:00 · bm-c
+
+**当前活**：让涨停池四面板真的往前跑——它们停在 2026-11-27 不是没采集，是 overlap 守卫把「源自相矛盾的回复」读成了「源改史」，于是永久冻结。
+**最近实物**：`data/zt_pool/*.parquet` 四面板补到 **2026-11-30**（涨停 226 / 炸板 34 / 跌停 0 / 强势 266，+8,814 行）+ `docs/live_usage/LIVE-2026-12-01.md` 市场节（杀跌日从「未判」变「否·bar 2026-11-30」）+ `scripts/update_zt_pool.py` 守卫修复与自检腿。
+**下个里程碑**：`ths_panel` 用同一把尺子补 11-30（窗 ≤48h）。
+
+### 一句话结论（可核）
+CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集器懒，而在守卫把一次**自相矛盾的上游回复**当成了数据源改史：2026-11-27 同一日期连拉三次得到 417 行/332 唯一码、417/417、417/273——同一个接口三次给自己不同的答案，而守卫每次都判「源改史·本地不动·exit 3」，四个端点（zt/zbgc/dtgc/strong）因此在第一次检查处就整批退出，11-30（源当时就能干净给出 226 行）永远进不来。
+
+### 做了什么
+1. `scripts/update_zt_pool.py`：新增 `reference_rows_consistent()`——一次回复内部重复代码即判「不可作参照」，重试两次（2.5s 间隔），仍花则记 `OVERLAP REFERENCE GARBLED`、**exit 2（源失败）**，不再冒充 `exit 3（源改史）`；真失配仍 exit 3，并把 `only_local / only_source / 是否同码集` 写进 status（此前只有一句「kept local」）。自检加一条腿：花回复→重试→源失败；干净回复→放行；同码集值改史→仍然拦（三个方向各钉一次）。
+2. `scripts/daily_report.py` `_zt_panel_day`：零行日读法。跌停池 2026-11-30 **已问、源返回 0 行**（当天没有跌停），旧读法只认有行的日子，于是 cutoff 停在 11-26 的 5，页面把「涨停 11-30 对 跌停 11-26」读成「两池不同日·未判」——答案就在账本里，却被读成缺口。现在：账本问过且为空的尾日接成 cutoff、count=0、带 `zero_row_day / zero_row_note` 明写「不是没人采集」；没问过的日子仍只算缺口（r1149 不破）。
+3. `scripts/ceo_live_usage.py`：换腿一节此前只在「面读不到／换票面」时印问题句，面在时只印答案——现在先把「这一腿要不要换成更便宜的」问出来再答；闸面第三态「不作判断（不确定度大到阈值里放不下）」被自检腿认领（旧腿只认 不提示／提示停手）。
+4. `Tools/s6_chain_resume.py`：`status` 在「日志里还没量过任何一条腿」时除以零直接崩（`estimate_tail`），而这正是每次全新 434 腿链启动时的状态。改为第三态 `UNMEASURED`（mean=None、按声明单价预算排片、行内明说「按声明预算不是实测」），并补一条冒烟腿（该工具 r2342 建了却没有任何腿看着它，r1282 孤儿）。
+5. 重发受影响面与页面：`data_lane_freshness run` → `daily_report run` → `ceo_live_usage`；页面车道板从「12 追平 / 2 落后」变「14 追平 / 0 落后」。
+
+### 验证
+* `python scripts/update_zt_pool.py selftest` → `all guard cases PASS`（含新腿）；正式采集 `+8,814 rows`，四池 cutoffs 全 `2026-11-30`（33s）。
+* `python scripts/daily_report.py selftest` → PASS（新增两腿：问过且为空 → cutoff 前移且 count=0 带注记；问过为空但两池仍不同日 → 不判）。
+* `python scripts/ceo_live_usage.py selftest` → `ALL PASS`（改前 3 红：risk-tape parity / r2218 闸面 / r1835 换腿问题句）。
+* `python Tools/s6_chain_resume.py selftest` → `19/19`（原 17）；`status --round 2349` 不再崩，印 `mean=UNMEASURED`。
+* `python scripts/etf_book_swap_freshness.py run` → 10/10 面到 2026-11-30（本轮开工时 3/10 停在 11-27）。
+* `python Tools/s6_chain_bmc.py --round 2349 --only=update_zt_pool,data_lane_freshness,daily_report,ceo_live_usage` → `4/4 rc0`。
+
+### 红面处置（诚实）
+* 全量冒烟未跑（~950s，单轮装不下）；本轮只跑了改动面自己的 check/selftest 与四条链腿，**不宣称红数下降**。
+* 11-27 那 417 行**不是我们采错**：干净重拉同样 417 行、同码集、同涨跌幅，是源当日本身如此；未改动。
+* `dtgc` 的 `rows_face` 仍会印「rows trail the ledger {dtgc: 2026-11-26}」——这是 asked-vs-holds 的如实口径（11-27/11-30 均为零行日），不是缺陷。
+* `ths_panel` 仍停 2026-11-27（另一条车道、另一把尺子），本轮未动。
+* 本轮清了一次采集器 30min 节流：05:06:42 那次尝试是被**自家守卫的缺陷**吃掉的（没有写入、没有压源），在 `results/zt_pool_update_status.json` 写 `throttle_cleared` 留痕后再试一次，未静默绕过。
+
+- watermark：绿（red=false）。决策水位 origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；`fleet/orders` 119 件 vs ack 337 → **unacked=0**；inbox 空。**孤儿面=0**（py_faces=5, resident=2）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 在但 0 重叠写）。本地未达 origin commit 数=0（提交后自证）。

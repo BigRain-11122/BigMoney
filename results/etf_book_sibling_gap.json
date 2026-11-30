@@ -1,7 +1,7 @@
 {
  "artifact": "etf_book_sibling_gap",
- "session": "2026-11-27",
- "ticket": "TICKET-2026-11-27.json",
+ "session": "2026-11-30",
+ "ticket": "TICKET-2026-11-30.json",
  "source_face": "results\\etf_book_sibling_entry.json",
  "criteria": {
   "min_days": 120,
@@ -13,56 +13,60 @@
  "pairs": [
   {
    "leg_symbol": "510760",
-   "sibling_symbol": "510210",
-   "sibling_name": "上证指数ETF富国",
+   "sibling_symbol": "530060",
+   "sibling_name": "上证指数ETF易方达",
    "index": "LBL:上证指数ETF",
-   "amount_cny": 86996.9,
-   "source_verdict": "GAP_IMMATERIAL",
-   "today_gain_cny": 103.1,
-   "gap_today_pp": 0.1191,
+   "amount_cny": 86278.6,
+   "source_verdict": "SWAP_SAVES",
+   "today_gain_cny": 682.8,
+   "gap_today_pp": 0.7907,
    "daily_files": [
     "data\\daily\\sh510760.csv",
-    "data\\daily\\sh510210.csv"
+    "data\\daily\\sh530060.csv"
    ],
-   "verdict": "NO_GAP",
+   "verdict": "EPISODIC_GAP",
    "why": "",
    "stats": {
-    "days": 1505,
-    "first_date": "2020-09-09",
-    "last_date": "2026-11-27",
-    "today_gap_pp": 0.1191,
-    "mean_pp": -19.7445,
-    "median_pp": -4.5702,
-    "sd_pp": 42.7994,
-    "min_pp": -187.6595,
-    "max_pp": 7.1474,
-    "share_days_positive": 0.1874,
-    "today_percentile": 82.46,
-    "today_z": 0.464,
-    "last_year_mean_pp": -2.1186,
+    "days": 193,
+    "first_date": "2026-02-10",
+    "last_date": "2026-11-30",
+    "today_gap_pp": 0.7907,
+    "mean_pp": -2.4322,
+    "median_pp": -2.5563,
+    "sd_pp": 1.5591,
+    "min_pp": -6.3214,
+    "max_pp": 0.7907,
+    "share_days_positive": 0.1088,
+    "today_percentile": 100.0,
+    "today_z": 2.067,
+    "last_year_mean_pp": -2.4322,
     "half_split_mean_pp": [
-     -38.7421,
-     -0.7722
+     -3.2174,
+     -1.6552
     ],
-    "nav_base_offset_pp": 28.9939,
-    "gap_change_median_pp": 0.1692
+    "nav_base_offset_pp": 31.201,
+    "gap_change_median_pp": 0.187
    },
-   "repeatable_gain_cny": null,
-   "one_off_gain_cny": null,
+   "repeatable_gain_cny": -2170.0,
+   "one_off_gain_cny": 2852.8,
    "steps": [
     {
-     "date": "2021-01-25",
-     "jump_pp": 160.7249
+     "date": "2026-07-13",
+     "jump_pp": -1.1049
+    },
+    {
+     "date": "2026-07-14",
+     "jump_pp": 1.1836
     }
    ],
    "flags": {
     "mean_clears_materiality": false,
-    "today_is_tail": false
+    "today_is_tail": true
    },
-   "advice": "today's gap is under the 0.5 pp materiality line: nothing to swap",
+   "advice": "today's 0.7907 pp sits at the 100.0 percentile of 193 sessions whose average is -2.4322 pp: swap for today and re-rank the sheet next session -- most of this saving is a one-off, not a rate",
    "family_basis": "board_label",
    "label": "上证指数ETF",
-   "label_gap_median_pp": 0.1692
+   "label_gap_median_pp": 0.187
   }
  ],
  "skipped_legs": [
@@ -70,7 +74,7 @@
    "leg_symbol": "512040",
    "label": "价值ETF",
    "verdict": "CANNOT_VERIFY",
-   "why": "the board writes the same label, but the gap's median day change is 0.388 pp (> 0.30): these are not the same basket, so no swap is priced"
+   "why": "the board writes the same label, but the gap's median day change is 0.392 pp (> 0.30): these are not the same basket, so no swap is priced"
   },
   {
    "leg_symbol": "159655",
@@ -92,14 +96,14 @@
   }
  ],
  "verdict_counts": {
-  "NO_GAP": 1,
+  "EPISODIC_GAP": 1,
   "CANNOT_VERIFY": 4
  },
- "today_gain_cny": 0,
- "immaterial_gain_cny": 103.1,
- "repeatable_gain_cny": 0.0,
- "one_off_gain_cny": 0.0,
- "sentence": "no pair carries a gap that can be read: 1 pair(s) unverifiable or immaterial",
+ "today_gain_cny": 682.8,
+ "immaterial_gain_cny": 0,
+ "repeatable_gain_cny": -2170.0,
+ "one_off_gain_cny": 2852.8,
+ "sentence": "today the swap is worth 683 CNY of which -2,170 is repeatable at the historical average gap and 2,853 is a one-off: 1 pair(s) episodic (today's gap is a tail of its own history)",
  "caveats": [
   "the reconstructed gap is anchored on ONE session's IOPV pair; every earlier value inherits the assumption that the two funds' NAV-per-unit ratio has not moved, and steps are published as the evidence against that assumption",
   "closes are as-traded, not total-return: a distribution to one fund only lands as a step and is flagged, not corrected",
@@ -114,20 +118,20 @@
    "label": "上证指数ETF",
    "same_label_tickers": 5,
    "live_alternatives": 4,
-   "gap_median_pp": 0.1692,
+   "gap_median_pp": 0.187,
    "state": "LABEL_IS_A_BASKET",
-   "why": "the board writes the same label and the gap's median day change is 0.169 pp (<= 0.30): the price history agrees these hold the same basket",
-   "sibling_symbol": "510210",
-   "inner_verdict": "NO_GAP"
+   "why": "the board writes the same label and the gap's median day change is 0.187 pp (<= 0.30): the price history agrees these hold the same basket",
+   "sibling_symbol": "530060",
+   "inner_verdict": "EPISODIC_GAP"
   },
   {
    "leg_symbol": "512040",
    "label": "价值ETF",
    "same_label_tickers": 3,
    "live_alternatives": 1,
-   "gap_median_pp": 0.3883,
+   "gap_median_pp": 0.3917,
    "state": "LABEL_NOT_A_BASKET",
-   "why": "the board writes the same label, but the gap's median day change is 0.388 pp (> 0.30): these are not the same basket, so no swap is priced",
+   "why": "the board writes the same label, but the gap's median day change is 0.392 pp (> 0.30): these are not the same basket, so no swap is priced",
    "sibling_symbol": "159263",
    "inner_verdict": "NO_GAP"
   },
@@ -159,7 +163,7 @@
    "why": "no other live ticker writes this label on the board"
   }
  ],
- "label_family_board_session": "2026-11-27",
+ "label_family_board_session": "2026-11-30",
  "label_family_sensitivity": [
   {
    "line_pp": 0.25,

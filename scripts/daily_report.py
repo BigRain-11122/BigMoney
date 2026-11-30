@@ -774,6 +774,25 @@ def _zt_panel_day(key, root=None):
         out["asked_through"] = asked[-1]
         out["empty_days"] = empty[-5:]
         out["empty_days_count"] = len(empty)
+        # r2349: a day the collector asked about and the exchange answered with
+        # zero rows is a measured zero, not a gap. dtgc on 2026-11-30 had no
+        # limit-downs, and the page kept printing 11-26's 5 as the newest reading,
+        # so 涨停(11-30) vs 跌停(11-26) fell through to "两池不同日, 未判" on a bar
+        # whose answer was sitting in the ledger. Only days the ledger asked for
+        # may carry a zero (r1149: an uncollected day is never 0 members).
+        tail = [d for d in asked if d > cutoff]
+        if tail and all(d in empty for d in tail):
+            newest = max(tail)
+            prev_asked = max([d for d in asked if d < newest], default=None)
+            out["prev_cutoff"] = prev_asked
+            out["prev_count"] = counts.get(prev_asked, 0) if prev_asked else None
+            out["cutoff"], out["count"] = newest, 0
+            out["zero_row_day"] = True
+            out["zero_row_note"] = f"{newest} 已问、源返回 0 行（不是没人采集）"
+            merged = dict(out["series"])
+            merged[newest] = 0
+            out["series"] = {d: merged[d]
+                             for d in sorted(merged)[-ZT_SERIES_DAYS:]}
     if key == "zt":
         row = df[days == cutoff]
         ladder = {}
@@ -1889,16 +1908,35 @@ def selftest():
     with open(os.path.join(_tmp2, "data", "zt_pool",
                            "collected_days.json"), "w", encoding="utf-8") as _f:
         json.dump({"zt": ["2026-11-09", "2026-11-10", "2026-11-11"],
-                   "dtgc": ["2026-11-09", "2026-11-10", "2026-11-11"]}, _f)
+                   "dtgc": ["2026-11-09", "2026-11-10"]}, _f)
     f2 = _zt_risk_face(root=_tmp2)
     assert f2["kill_day"] is None, f2                  # two days, no verdict
-    assert f2["kill_day_unavailable"]["dtgc_cutoff"] == "2026-11-09", f2
-    assert f2["panels"]["dtgc"]["asked_through"] == "2026-11-11", f2
-    assert f2["panels"]["dtgc"]["empty_days"] == ["2026-11-10", "2026-11-11"], f2
+    assert f2["kill_day_unavailable"]["dtgc_cutoff"] == "2026-11-10", f2
+    assert f2["panels"]["dtgc"]["asked_through"] == "2026-11-10", f2
+    assert f2["panels"]["dtgc"]["empty_days"] == ["2026-11-10"], f2
     assert f2["panels"]["zbgc"].get("empty_days") is None, f2   # no ledger row
+    # ---- r2349: a day the exchange ANSWERED with zero rows is a measured zero,
+    # not a gap -- and it belongs to that day. Live 2026-12-01 the CEO page kept
+    # printing dtgc 11-26's 5 as the newest reading while the ledger said 11-30
+    # was asked and answered zero, so 涨停(11-30) vs 跌停(11-26) read "未判" on a
+    # bar whose answer was already in the ledger. The two legs below pin both
+    # sides: asked-and-empty moves the cutoff and carries a named 0; unasked
+    # (the leg above) stays a gap and still blocks the comparison.
+    with open(os.path.join(_tmp2, "data", "zt_pool",
+                           "collected_days.json"), "w", encoding="utf-8") as _f:
+        json.dump({"zt": ["2026-11-09", "2026-11-10", "2026-11-11"],
+                   "dtgc": ["2026-11-09", "2026-11-10", "2026-11-11"]}, _f)
+    f2z = _zt_risk_face(root=_tmp2)
+    _dz = f2z["panels"]["dtgc"]
+    assert _dz["cutoff"] == "2026-11-11" and _dz["count"] == 0, _dz
+    assert _dz.get("zero_row_day") is True and _dz.get("zero_row_note"), _dz
+    assert _dz["prev_cutoff"] == "2026-11-10", _dz        # the day before it, asked
+    assert f2z["cutoffs"] == ["2026-11-11"], f2z        # all captured panels, one day
+    assert f2z["kill_day"] is False, f2z                  # 0 跌停 vs 2 涨停
     _mk2("dtgc", [{"日期": "2026-11-11"}])              # same session again
     f3 = _zt_risk_face(root=_tmp2)
     assert f3["kill_day"] is False and "kill_day_unavailable" not in f3, f3
+    assert f3["panels"]["dtgc"].get("zero_row_day") is None, f3   # real rows, no note
     # ---- r1279 freshness leg: a replica that stopped advancing must read stale,
     # not "ok".  Hermetic calendar injected (days/now), so the leg pins the rule
     # rather than today's date; emptiness/doubt reads unknown, never "current".

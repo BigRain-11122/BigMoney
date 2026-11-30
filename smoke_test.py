@@ -3854,6 +3854,13 @@ def main() -> int:
             # every suite instead of once in a digest.
             ("product: S6 chain refresh branch (stale pays, inconsistent does not)",
              "Tools/s6_chain_bmc.py", ["--selftest"]),
+            # r2349: the chain resume runner (r2342) had a smoke leg for none of its own
+            # numbers, and `status` divided by an unmeasured zero on exactly a cold start --
+            # the state every fresh 434-leg run begins in. The leg prices the planner both
+            # ways: no timing -> no crash and the mean is NAMED unmeasured, with timing ->
+            # a real rate (so the first cannot pass by way of a constant).
+            ("product: chain resume planner (unmeasured mean is named, never divided by zero)",
+             "Tools/s6_chain_resume.py", ["selftest"]),
             # r1199: an empty pool has two causes needing opposite responses.
             # The exit-code leg keeps the counter callable; the --check leg
             # refuses a published verdict that does not follow from its own

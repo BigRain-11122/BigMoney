@@ -339,6 +339,41 @@ def day_rows_match(old_day, new_day):
     return True
 
 
+def reference_rows_consistent(df):
+    """Is this pull usable as an overlap reference?  -> (ok, dup_rows, dup_codes)
+
+    EM intermittently answers with the right row count but repeats codes inside one
+    reply. Live 2026-12-01, three pulls of 2026-11-27: 417 rows / 332 unique codes
+    (85 rows repeated a code, and the repeats carried a *different* 涨跌幅), then
+    417/417 clean, then 417/273. The gate read the garbled reply as "the source
+    restated 11-27" and refused every endpoint on every run -- so the panel could
+    never advance to 11-30, which the source was serving cleanly (226 rows / 226
+    codes) the whole time. A reply that contradicts itself says nothing about the
+    panel: retry it, and if it stays garbled report a SOURCE failure (exit 2) --
+    never a restatement (exit 3), which is reserved for a reply that is internally
+    sound and still disagrees with what we stored.
+    """
+    if df is None or len(df) == 0:
+        return True, 0, 0
+    codes = df["代码"].astype(str)
+    dup = codes.duplicated(keep=False)
+    n_dup_rows = int(dup.sum())
+    if not n_dup_rows:
+        return True, 0, 0
+    return False, n_dup_rows, int(codes[dup].nunique())
+
+
+def day_rows_diff(old_day, new_day):
+    """Name what a blocked day actually disagreed about (counts, not a verdict)."""
+    if len(old_day) == 0 or len(new_day) == 0:
+        return {"only_local": int(len(old_day)), "only_source": int(len(new_day)),
+                "membership_same": False}
+    oc = set(old_day["代码"].astype(str))
+    nc = set(new_day["代码"].astype(str))
+    return {"only_local": len(oc - nc), "only_source": len(nc - oc),
+            "membership_same": bool(oc == nc)}
+
+
 def fetch_day(ak_fn, date_compact, invariant_cols):
     """One source call. Returns (df, shape_ok). Connection-level
     exceptions propagate to the caller's fuse; shape drift -> shape_ok
@@ -475,18 +510,48 @@ def main():
             print(f"SHAPE DRIFT {key} ({fn_name}) invariant cols missing "
                   "-- blocked, exit 3", flush=True)
             return 3
+        # a self-contradicting reply is not evidence about the panel (r2349):
+        # retry it twice, then call it a source failure instead of a restatement
+        ref_ok, ref_dup, ref_dup_codes = reference_rows_consistent(df_ref)
+        ref_tries = 1
+        while not ref_ok and ref_tries < 3:
+            time.sleep(2.5)
+            try:
+                df_ref, shape_ok = fetch_day(getattr(ak, fn_name),
+                                             day.replace("-", ""), inv)
+            except Exception:                                  # noqa: BLE001
+                break
+            ref_tries += 1
+            if not shape_ok:
+                break
+            ref_ok, ref_dup, ref_dup_codes = reference_rows_consistent(df_ref)
+        if not ref_ok:
+            save_status({"verdict": f"overlap reference garbled {key} {day}: "
+                                     f"{ref_dup} row(s) repeat a code inside one "
+                                     "reply (source failure, panel untouched)",
+                         "last_attempt": now.isoformat(timespec="seconds")})
+            print(f"OVERLAP REFERENCE GARBLED {key} {day}: {ref_dup} of "
+                  f"{len(df_ref)} row(s) repeat one of {ref_dup_codes} code(s) "
+                  f"after {ref_tries} pull(s) -- source failure, panel "
+                  "untouched, exit 2", flush=True)
+            return 2
         path = os.path.join(PANEL_DIR, f"{key}.parquet")
         if os.path.exists(path):
             old = pd.read_parquet(path)
             old_day = old[old["日期"] == day] if "日期" in old.columns \
                 else old.iloc[0:0]
             if not day_rows_match(old_day, df_ref):
+                _d = day_rows_diff(old_day, df_ref)
                 save_status({"verdict": "overlap_mismatch: source restated "
                                          f"{key} {day}, local untouched",
+                             "overlap_detail": {"key": key, "day": day, **_d},
                              "last_attempt":
                              now.isoformat(timespec="seconds")})
-                print(f"OVERLAP MISMATCH {key} {day} - kept local, "
-                      "no write", flush=True)
+                print(f"OVERLAP MISMATCH {key} {day} - kept local, no write "
+                      f"(only_local={_d['only_local']} "
+                      f"only_source={_d['only_source']}"
+                      + ("; same codes, values restated"
+                         if _d["membership_same"] else "") + ")", flush=True)
                 return 3
 
     # ---- collect missing days (per-day checkpoint: each landed day
@@ -792,6 +857,30 @@ def selftest():
     except ImportError:
         print("[SKIP] akshare absent on this node -- ENDPOINTS check "
               "skipped (import-time only, no network)", flush=True)
+
+    # ---- r2349: a reply that repeats a code inside one pull is not evidence
+    # about the panel. Live 2026-12-01 all three pulls of 2026-11-27 disagreed
+    # with each other (417/332, 417/417, 417/273) while the gate kept calling it
+    # a restatement and refused every endpoint -- 11-30, served cleanly, could
+    # never land. Garbled -> retry -> exit 2; a sound reply that disagrees -> 3.
+    _garbled = pd.DataFrame({"代码": ["000001", "000001", "000002"],
+                             NUM_COMPARE_COL: [10.0, 3.5, 9.9]})
+    _clean = pd.DataFrame({"代码": ["000001", "000002"],
+                           NUM_COMPARE_COL: [10.0, 9.9]})
+    _ok_g, _dup_g, _cd_g = reference_rows_consistent(_garbled)
+    _ok_c, _dup_c, _cd_c = reference_rows_consistent(_clean)
+    assert _ok_g is False and _dup_g == 2 and _cd_g == 1, (_ok_g, _dup_g, _cd_g)
+    assert _ok_c is True and _dup_c == 0 and _cd_c == 0, (_ok_c, _dup_c, _cd_c)
+    assert reference_rows_consistent(pd.DataFrame()) == (True, 0, 0)
+    # the negative control for the verdict itself: the SAME garbled frame must
+    # also fail the row matcher, so "garbled" and "restated" are two readings of
+    # one frame -- the fix is which exit code and which word, not which pass
+    assert day_rows_match(_clean, _garbled) is False
+    _d = day_rows_diff(_clean, _garbled)
+    assert _d["membership_same"] is True and _d["only_local"] == 0, _d
+    print("[PASS] garbled reference is named, retried and left as a source "
+          "failure (controls: clean reply passes; sound restatement still blocks)",
+          flush=True)
 
     print("selftest: all guard cases PASS", flush=True)
     return 0
