@@ -4585,3 +4585,17 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 
 **本地未达 origin commit 数**：1（本轮提交；提交后复测）
 **送达核验**：`git fetch` + `ls-tree` 实证 origin/main tip=`3a27f1a61f`，本轮四件（scripts/etf_book_cap_policy_arms.py / results/etf_book_cap_policy_arms.json / research/ETF_BOOK_CAP_POLICY_ARMS.md / qa/cap-policy-arms-r2328.md）俱在 origin 树；**本地未达 origin commit 数=0**（上行为提交前读数，此行=推送后复测）。
+
+### r2329 · bm-c · 2026-11-30T17:10:01+08:00
+- watermark verdict：绿（red=false lane=healthy；竞争窗沿用 11-30 00:15 采样，不重采样）。
+- 竞争探针：**rc3 CONTENTION**（peer pid 52748 interactive 存活，本轮前写 181 共享面、重叠窗 0）→ 本轮只落**新增文件面**，不改共享面、不跑 S6 链/冒烟/dualrun/compute_audit（r1907 同树多宿主律）。孤儿面=0。
+- **产品**（新增文件面四件）：宇宙成员腿审计 scripts/etf_book_universe_leg_audit.py + 
+esults/etf_book_universe_leg_audit.json + 
+esearch/ETF-BOOK-UNIVERSE-LEG-AUDIT.md + qa/universe-leg-audit-r2329.md。判词 **FAKE_MEMBERS_RANKED**。
+- 读数：_stem_key 只归一 sh/sz+6位 前缀、非标准 stem 保留自身为键——510880_t73（T-73 冻结切片，2007-01-18→2026-09-22）以自身为键进横截面，过 min_hist≥120 且 20d 额≥20M **2850 个 session**，与活版 sh510880.csv **双计**（五名簿可能两席押同一 ETF）。5 只活码落后 11-27 尾，其中 sz159650（last 2026-11-25，20d 额 132.8M）**仍过双闸**＝旧价可选风险。48 twin 组（benign，_dedupe 已合并）。心跳「未查」三只 159655/513650/513500 尾 bar=2026-11-27 **新鲜**→「未查」关掉。
+- 诚实：exposure_days 是**上界**（「可被选中 N 天」非「已被选」）；当前选股日 fake 冻结后 amt=NaN 不选（风险在历史回测窗）；laggard 按自身尾 bar 判、非「是否在簿」。
+- 验证：selftest **OK**（本地 _stem_key 对 loader 的 parity 九 stem + fake 点名 + twin 分组 + laggard + 负控降级）；run rc0（1725 文件/1724 活 stem/tail 2026-11-27）；check rc0（新扫逐字复现）；负控篡改 exposure 2850→2849 → **rc3 点名**，字节复原 → rc0。
+- 台账：decisions.md origin blob 250,586B sha 79e3083b == 自持水位（零新行）；orders 119 件 vs ack 337 → **未回执 0**。
+- 未做（如实）：_stem_key/uild_panel 修法（改共享面 etf_composite_pf，候无竞争窗）；链腿/冒烟腿/方法论卡未接；S6 链让路未跑。
+- 本地未达 origin commit 数=1（提交前）；送达核验后=0。
+
