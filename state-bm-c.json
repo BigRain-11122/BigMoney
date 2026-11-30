@@ -1,10 +1,10 @@
 {
  "?λ": "healthy",
  "CEO 三行": "当前活＝把「拿住别停损」放到这本书 2020 年前那条路径上重放，看它是书的性格还是行情的性格｜最近实物＝research/ETF_BOOK_HOLDER_PATIENCE_PRE2020.md + results/etf_book_holder_patience_pre2020.json（selftest 8/8·check rc0·控制臂两窗复现 0.0000pp，2026-11-30T22:54）｜下个里程碑＝接 S6 链腿+冒烟腿并在干净轮把「停损可以、never 不行」写进 CEO 页「怎么拿」一节（≤48h）",
- "active_lane": "product: risk/behaviour -- is 'hold, do not stop' a property of the book or of 2020+?",
+ "active_lane": "engineering: S6 chain cost",
  "activity": "r2334 (contention, new-file-only): landed etf_book_holder_patience -- the first face that prices the reader's own rule instead of the book. Control arm reproduces published nobond_vt08 (11.3747% vs 11.37%, same cutoff). 8 of 20 rules fire; all fired arms lose; the 12 never-firing arms simply mean this book never gave a -12% reader a reason to sell.",
- "activity_now": "etf_book_live_track (ledger P&L recovered from the re-levelling gap)",
- "activity_now_round": 2340,
+ "activity_now": "round 2343: priced the chain itself -- 55.0h of leg time, 5.5h (10.0%) of it red; etf_book_atlas_family alone burned 3.65h over 11 consecutive reds at 16.8 min each",
+ "activity_now_round": 2343,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -44,7 +44,9 @@
   "page": "results/carry_entry_window_yield.md",
   "qa": "qa/carry-entry-window-yield-r2196.md",
   "research": "research/CARRY_ENTRY_WINDOW_YIELD.md",
-  "script": "scripts/carry_entry_window_yield.py"
+  "script": "scripts/carry_entry_window_yield.py",
+  "s6_chain_waste_audit": "results/s6_chain_waste_audit.bm-c.json",
+  "s6_chain_waste_audit_page": "research/S6-CHAIN-WASTE-AUDIT.md"
  },
  "attrition": "scan r2334: CLEAN (4 ledger files, healed rows historical) -> results/_attrition_guard_scan.json",
  "batch": "none (chain 2209 owns the shared tree; new-file-only round)",
@@ -1866,7 +1868,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2342,
+ "round_no": 2343,
  "round_no_bm_c": 2330,
  "round_no_label": "r2176",
  "round_no_landed": 2028,

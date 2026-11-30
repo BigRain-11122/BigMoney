@@ -4819,3 +4819,35 @@ un ... --dry-run 对活链点名下一片 12 腿（etf_book_live_track, weight_p
 **下轮指针**：(a) clean 窗首轮跑一次 
 un --round <当轮> --budget-sec 480，把链尾面按片补齐并逐片记入 
 esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条冒烟腿（共享面，需自有窗口）；(c) CEO 页「怎么拿住」节补 hold-don't-stop 句子（共享面，≤48h）。
+
+## r2343 · 2026-12-01T02:12:00 · bm-c
+
+- **当前活**：把「链为什么跑不完」从形容词变成账 —— 新面 `Tools/s6_chain_waste_audit.py` 从链进度件逐腿算成本与浪费。
+- **最近实物**：`research/S6-CHAIN-WASTE-AUDIT.md` + `results/s6_chain_waste_audit.bm-c.json`（2026-12-01T02:12:00，selftest 15/15）。
+- **下个里程碑**：把 `etf_book_atlas_family` 的写手预算压到腿超时以内（改共享面，需自有窗；≤48h）。
+
+### 一句话结论（可核）
+链历史累计 **55.0 小时**，其中 **5.5 小时（10.0%）花在返回非零的腿上**；按每腿中位耗时重建一次全链 **2.1 小时**，而最贵的 20 条腿就吃掉可复现成本的 **44.9%**（均匀分布只该是 4.6%）——成本是集中的，不是均匀的。
+
+### 本轮性质（先判后做）
+竞争探针 rc=3 CONTENTION：peer 交互宿主 pid=52748 仍活着，且链正由它在跑（进度件 02:07 仍在写，round 2334 已到 417/431）。按 r1927/r1907：**本轮只做新增文件面**，不碰共享面、不重跑链、不跑全量冒烟。孤儿面探针 py_faces=8 / orphans=1（只读报告，未 kill）。
+
+### 做了什么
+1. 新工具 `Tools/s6_chain_waste_audit.py`（只读进度件，零执行零杀进程）：逐腿=运行次数/中位耗时/红次数/红耗时/尾部连红；判词=UNMEASURABLE（无日志）/ NONE / CONCENTRATED；**集中度用「超出均匀分布的比例」而不是裸 top-20 占比**（40 条腿时 top-20 天然占 50%，裸占比会把平链误判成热点——这条是自检逼出来的，见下）。
+2. 产物两张：机器面 `results/s6_chain_waste_audit.bm-c.json`、人读面 `research/S6-CHAIN-WASTE-AUDIT.md`（一句话+成本形态+烧钱表+停摆表+最贵 20 条+判读）。
+3. **最重的发现**：`etf_book_atlas_family` 一个腿 21 次跑 13 次红、每次红烧 **1010 秒≈16.8 分钟**、**尾部已连红 11 次**（最后一次 12-01 00:26 rc=2），累计 3.65 小时——占全部红耗时的 66%。它是「检查说世界不齐→预算 1100s 重建→腿在 900s 量级被杀→工作白丢→下次照付」的自持循环，正好是 r2341「链跑不完」的一个可命名原因。
+4. 第二枚：`reader_text_audit` 14/22 红、连红 12 次（每次 133 秒），`group_root_sweep`/`etf_book_phase_atlas_arms` 各连红 11 次——停摆腿共 8 条，其中 5 条红耗时 < 6 秒（是缺陷不是浪费，词要分开：本工具只把红耗时 ≥300s 的叫 sink）。
+
+### 验证证据
+- `python Tools\s6_chain_waste_audit.py selftest` → **15/15**（空日志=UNMEASURABLE 不判干净／红绿拆分／便宜红腿不算 sink 但停摆可见／尾部连红只数尾／平链不算热点／单一巨腿算热点／两条等长腿不算热点／坏行计数／只有 chain_start 仍 UNMEASURABLE／无名腿不丢）。
+- `report` 真跑（读 9,430 条 leg_done / 348 次起跑 / 0 坏行）：verdict=OK，legs=435，sinks=5，stalled=8，hotspot=CONCENTRATED（top-20 44.9% vs 均匀 4.6%）。
+- 自检负控实弹：首版用裸 top-20 占比，40 条等长腿被判成热点（FAIL），改成「超出均匀分布的份额」后真数据仍判 CONCENTRATED、平链判 NONE——**判据同时被真数据与反例压过一遍才算数**（r2157 族）。
+
+### 未做/未验证（如实）
+- **一个字节的修法都没做**：atlas_family 的预算/超时不匹配、reader_text_audit 的红、另外 6 条停摆腿——全部落在共享面（`Tools/s6_chain_bmc.py`、各 writer 脚本），contention 下不碰。本轮产出是「账」不是「修」。
+- 未接链腿/冒烟腿（共享面）；未写方法论卡（`knowledge/METHODOLOGY_ASSETS.md` 共享面）；全量冒烟未跑（链正在被 peer 跑到 417/431，跑了也读不到终态）。
+- 红耗时只是浪费**上界**：一次红运行失败前可能已经写了部分面。
+
+**下轮指针**：(a) clean 窗第一件事=把 `etf_book_atlas_family` 的 `refresh --budget=1100` 压到腿超时以内（或抬 `LEG_TIMEOUT`），目标是**单腿不再每次烧 17 分钟**——这一条比续跑器更直接地缩短链；(b) 用 `s6_chain_waste_audit.py` 作为「修后复跑」的判据面（sinks 里 atlas_family 应消失）；(c) `reader_text_audit` 连红 12 次要看它到底在报什么，可能是一条真缺陷被链反复撞。
+
+- watermark：绿（red=false, lane=healthy）；idle green_idle=false（原因 s6_chain_running=1），backlog 可领 0。决策水位：origin docs/decisions.md 250,586B / sha 79e3083b85c1 == 自持水位（零新行）。orders 119 件 / 回执差集 unacked=0。fleet/inbox 空。孤儿面=1。
