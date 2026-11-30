@@ -4152,3 +4152,58 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 - **计划任务**：`Bigmoney-IterationLoop`、`Bigmoney-LoopWatchdog` 均在位（`register_loop_task.ps1` 幂等 no-op：machine=bm-c pin=0，下次触发 09:45）。**两者登录状态仍是「只使用交互方式」（InteractiveToken），S4U 需提权，已挂 `fleet/task-s4u-backlog.md`，本轮不动。**
 - 自捕第二条（r1911/r2048 同族第三次）：收尾核对 origin 版 state 时用 git show origin/main:state-bm-c.json | python（PowerShell 字符串管道）读，json 解析在 2252 行报错，看着像上链坏件；改用 git cat-file blob … > 文件 直接落原字节后：**1,486,011 字节与工作树逐字节相同、1819 键、round=2318、5 个 r2318 键齐全、sha256 3eddd969…、与 cat-file -s 长度一致**——坏的是我的读法，不是文件。
 - 心跳经正典写入器 `Tools/heartbeat_write.py apply` 落盘（rc0；writers 自算内存/GPU 面，调用方再送那两个键会撞它自己的后置断言——本轮第一次撞了，rc3，去掉后 rc0）。
+
+## r2319 · 2026-11-30T10:11:46+08:00
+
+**水位绿**（`results/watermark_red.json` red=false lane=healthy，板 0 池 0；`next_pick` 仍是 claimed 的 moneyflow IC 批，等面板自愈）。
+
+### 本轮主产出（2 分实物）
+
+**把 r2315 那批「改了脚本、写了 qa、三轮没进 git」的修复收口了**——14 件，commit `370c806ed5` 已推 origin/main。
+
+起因：树上有 167 个脏件。查 mtime 后发现脚本改动（`block_board.py` / `block_red_triage.py` /
+`smoke_negcontrol_vacuity.py` / `work_bank_page_audit.py` / `smoke_test.py`）停在 84–122 分钟前，
+配两份已写完的 qa（`qa/answer-book-negcontrols-landed-r2315.md`、`qa/work-bank-supply-word-face-r2315.md`）
+——正是 r2223 那个形状：活干完了、验证表写了、会话停了、东西没进 git。r1783 的老话：
+「接线进了 git、被接的脚本没进 git」；这次是反过来的「改了脚本、脚本没进 git」，对任何新克隆
+这两条负控与供给词表都不存在。
+
+按 r2223 不采信它的 qa 表，逐条重跑了门：
+
+| 门 | 结果 |
+|---|---|
+| `scripts/smoke_negcontrol_vacuity.py selftest` | 15/15 |
+| `scripts/smoke_negcontrol_vacuity.py run` / `check` | `PUBLISHED_CONTROLS_SPEAK`，两卡 `published_silent=false`、`cause=[]`，check 一致 |
+| `scripts/block_board.py --selftest` | 25/25（含 supply vocabulary 4 腿） |
+| `scripts/block_red_triage.py --selftest` | 28/28 |
+| `scripts/work_bank_page_audit.py --selftest` / `--check` | 10/10 / rc0 `SUPPLY_RED_IS_REAL_NO_BACKLOG` stale_rows=0 |
+| 两条负控**手工直调**（`logs/_verify_r2319_negcontrols.py`） | 各自点名它要的那句：`section does not say '券商专线没通' is what blocks basis_timing_size` / `section quotes the obstacle for census_commodity but drops its price ('值得一次复验')`；空覆盖 → 零问题（rc0） |
+| `scripts/chain_contract_word_audit.py --check` | rc0 `STRUCTURAL_RISK_ONLY` n_current=14 → r2315 冒烟里那条唯一的红（819/820）已自愈 |
+
+自捕一条：第一次直调第二条负控时我给截短的 text（只留「值得一次复验」，丢掉「复验的价：要 5 年数据…」那半句），
+谓词走了另一条路（`does not print today's orderable count`）判 False——**控制要的原样句子不能靠记忆复述**，
+把 `smoke_test.py` 里那条腿的 text 逐字取出来重跑才绿。这是 r1789「自造判据算出来的红」的镜像。
+
+### 没做（如实记）
+
+- **S6 链本轮不跑**：本机链 2315（pid 7068，08:44:33 起）仍在写共享面，10:08 走到 200/425 腿（rc 全 0）。
+  双跑即抢共享面（r1907）。167 脏件里的 `results/*` 与 `research/*` 大部分是它的写入，所以本轮只**定向**提交本批自有件，
+  其余留给链收口后的写权轮。
+- **全量冒烟未跑完**：950s，本轮跑到 5 分钟被 CPU 竞争拖住中断（链 + `etf_book_atlas_arms_rebuild` 20+ 进程）。
+  中断前唯一可见红是 `r1603 prefetch timing` 腿：`prefetched-leg=1.18s` 撞 `_waited < 0.6` 阈值——
+  高负载下 prefetch 子进程赶不上 1.5s 睡眠窗，是机器被占不是代码错（r1861「面在动 ≠ 面算错」同族），
+  且 `_paid=2.01s` / `marked=True` / `edited-reran=2.70s` 三条同腿判据都过。**不认这条为红，也不改它**（`smoke_test.py` 是共享面，另有宿主在改）。
+- **r2317 的 `results/work_bank_candidates.r2317.json` 合入**：仍欠，要写权轮。
+
+### 自愈与收尾
+
+- `Tools/register_loop_task.ps1`：no-op（machine=bm-c pin=0 对位，下次 10:10）。
+- `Tools/register_watchdog_task.ps1`：任务在位，**S4U 翻转仍是拒绝访问**（需提权，已挂 `fleet/task-s4u-backlog.md`），本轮不动。
+- 钩子：`pre-push` 原始字节一致；`pre-commit` 原始字节不等但 **CR 归一后 5631B 逐字节相同**——r2318 那条自捕正面复用，不再误重装。
+- `scripts/attrition_ledger_guard.py scan`：CLEAN rc0（4 账本，3 处历史缩行已 healed）。
+- `Tools/saturation_engine.py status`：rc0 活。`fleet/inbox` 0 件。`fleet/orders` 未回执 0（最新 `O-20261127-1735-bm-c` 已在 ack）。
+- 集团面 D-19：`docs/decisions.md` origin blob 250,586B sha16 `79e3083b85c130b8` == 自持水位 → 零新决策行，零动作。
+
+**孤儿面=0**；**同宿主竞争** rc=0 `PEER_IDLE_ALIVE`（证据 `results/_repo_write_contention.bm-c.json`：对端 pid 52748 空闲、0 次近期写；**真正占着 CPU 的是本机链 pid 7068 与它的 atlas 重活**）；**登记簿零命中**（本轮无清扫/归档，treasure_guard 未触发）。
+
+**下轮指针**：等链 2315 跑完（425 腿）→ 跑全量冒烟拿真红单 → 合入 r2317 work_bank_candidates → 把 `results/*` 与 `research/*` 那批链产物一并收口提交。
