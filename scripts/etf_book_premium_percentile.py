@@ -473,10 +473,27 @@ def gate(ticket, face, prices_by_code):
                                 rel * 100.0))
             checked_price += 1
         if leg.get("price") and leg.get("iopv") and leg.get("premium_pct") is not None:
-            recomputed = (float(leg["price"]) / float(leg["iopv"]) - 1.0) * 100.0
+            # r2325: a leg the producer re-based onto this session (r2215) keeps the
+            # *prior* session's NAV in `iopv` and carries its own same-day divisor in
+            # `denominator_nav`. Dividing by `iopv` then measures the distance between
+            # two sessions, not a defect -- the producer already said which one it
+            # used, so the reader must not judge it again on the other (r1852).
+            denom = leg.get("denominator_nav")
+            raw_session = str((leg.get("board_reading") or {}).get("raw_nav_session") or "")[:10]
+            rebased = bool(str(leg.get("trust") or "") == "nav-rebased-same-day"
+                           and denom and raw_session and raw_session != session)
+            basis = float(denom) if rebased else float(leg["iopv"])
+            recomputed = (float(leg["price"]) / basis - 1.0) * 100.0
             if abs(recomputed - float(leg["premium_pct"])) > PREM_TOL_PP + 1e-9:
-                fails.append("published premium %s %.4f vs price/iopv %.4f"
-                             % (code, float(leg["premium_pct"]), recomputed))
+                fails.append("published premium %s %.4f vs price/%s %.4f"
+                             % (code, float(leg["premium_pct"]),
+                                "denominator_nav" if rebased else "iopv", recomputed))
+            elif rebased:
+                notes.append("premium %s is priced on its own same-day NAV "
+                             "(denominator_nav, re-based from the %s stamp); "
+                             "price/iopv would read %.4f and is not the check"
+                             % (code, raw_session,
+                                (float(leg["price"]) / float(leg["iopv"]) - 1.0) * 100.0))
             checked_prem += 1
         if leg.get("over_nav_cny") is not None and leg.get("amount_cny") \
                 and leg.get("premium_pct") is not None:
@@ -1149,6 +1166,31 @@ def selftest():
     finally:
         globals()["HIST"] = _saved_hist
         shutil.rmtree(_tmpdir, ignore_errors=True)
+
+    # r2325: the gate must read a re-based leg on the divisor that leg declares, and
+    # must still go red when that divisor disagrees. Three directions pinned, because
+    # the live board on 2026-11-27 refused to publish on exactly the direction this
+    # leg fixes (159519: -0.9406 on its own same-day NAV vs -0.7305 on the prior
+    # stamp's iopv).
+    _px = {"159519": {"2026-11-27": 1.685}}
+    _face = {"session": "2026-11-27", "legs": [
+        {"symbol": "159519", "price": 1.685, "iopv": 1.6974,
+         "premium_pct": -0.9406, "trust": "nav-rebased-same-day",
+         "denominator_nav": 1.701,
+         "board_reading": {"raw_nav": 1.6974, "raw_nav_session": "2026-11-26"}}]}
+    _g = gate({}, _face, _px)
+    chk(_g["ok"], "a leg that declares its same-day re-base is read on denominator_nav")
+    chk(any("denominator_nav" in n for n in _g["notes"]),
+        "and the note names the divisor it used instead of the stale iopv")
+    _off = json.loads(json.dumps(_face))
+    _off["legs"][0]["denominator_nav"] = 1.60
+    chk(not gate({}, _off, _px)["ok"],
+        "the same leg with a divisor that disagrees is still red")
+    _plain = json.loads(json.dumps(_face))
+    _plain["legs"][0].pop("denominator_nav")
+    _plain["legs"][0].pop("trust")
+    chk(not gate({}, _plain, _px)["ok"],
+        "a leg that does not declare a re-base is still judged on iopv")
 
     print("selftest %d/%d" % (ok, tot))
     for e in errs:

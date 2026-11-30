@@ -668,7 +668,10 @@ LEGS = [
      ["python", "scripts/etf_book_cap_beta_power.py", "run"]),
     ("capital_marginal_road",
      ["python", "scripts/capital_marginal_road.py", "--check"],
-     ["python", "scripts/capital_marginal_road.py", "run"]),
+     # r2325: the refresh used to say "run", a subcommand this script has never had
+     # (its CLI is --check/--selftest, the bare call is the run) -- so every STALE
+     # leg paid a 0.1s rc=2 and stayed red (r1850: the repair contract is the word).
+     ["python", "scripts/capital_marginal_road.py"]),
     ("etf_book_dividend_credit",
      ["python", "scripts/etf_book_dividend_credit.py", "--check"],
      ["python", "scripts/etf_book_dividend_credit.py"]),

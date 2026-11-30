@@ -28,7 +28,7 @@
   "source": "scripts/etf_book_premium_subscription.py (closure_kind / hk_closure_kind; single producer for both calendars)",
   "us": "rule-derived (New York)",
   "hk": "measured (HSI series)",
-  "hk_status": "cache-stale",
+  "hk_status": "cache",
   "error": null
  },
  "legs": [
@@ -968,7 +968,8 @@
   "notes": [
    "CNY figure 510760 is the linear amt*p form; at 0.31% the exact amt*p/(1+p) differs by CNY 0.84",
    "CNY figure 513690 is the linear amt*p form; at -0.96% the exact amt*p/(1+p) differs by CNY 8.10",
-   "CNY figure 159519 is the linear amt*p form; at -0.73% the exact amt*p/(1+p) differs by CNY 4.67"
+   "premium 159519 is priced on its own same-day NAV (denominator_nav, re-based from the 2026-11-26 stamp); price/iopv would read -0.7305 and is not the check",
+   "CNY figure 159519 is the linear amt*p form; at -0.94% the exact amt*p/(1+p) differs by CNY 7.77"
   ],
   "cny_identity_forms": {
    "510760": "linear",
