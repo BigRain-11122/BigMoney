@@ -4717,3 +4717,7 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - 卫生腿：`attrition_ledger_guard scan` **CLEAN**（4 账本，3 处历史缩行 healed）rc0；`pool_dualrun_reconcile run` **ZERO-DRIFT**（747 条，streak 51，cutoff 2026-11-26T10:24:50+0800）rc0；`py_watermark probe` verdict `py_low_with_work_cands`（CPU 76% / py 4.2%，`astock_daily` refresh 锁在途 + 本地批在飞 = §四白名单内合法 idle）。
 - 竞争探针：**rc3 CONTENTION**（对端 pid 52748 interactive 存活 2906.9min、85 处 peer-only 共享面写入、重叠窗内 0）→ 本轮只落新增文件面。孤儿面=**7**（py_faces 14、orphans 7、cleared 1、resident_servers 1；multiprocessing spawn 子进程，父 DEAD、CPU 增量 0，按 r340 只报不收）。
 - watermark verdict：绿（red=false）。decisions.md origin blob **250,586B / sha256 `79e3083b85c1`** == 自持水位 → 零新决策行；fleet/orders 119 件 vs 心跳 ack 337 → **未回执 0**；inbox 无未读。
+
+- 自捕二（预提交爪抓到的，不是我发现的）：我先手写 `vram_free_gb/vram_free_mb`，散文键 `GPU空闲VRAM` 仍是上一轮的 13.4 GB；`PRE-COMMIT CLAW` 判 `spread_mib 358.4` 并拦下提交——r1909「同一测量在一张面上有几个拼写/几层嵌套」的老账。正法＝`python Tools\gpu_face.py apply` 一次探针重述整族（39 键 + 散文 + cpu/ram 族一起），accepted 后 GPU 面 12% / 2817 MiB used / 13.2 GB free 全族一致。教训：**手写心跳里的 GPU/RAM 数字等于自己造一张无主面，一律走 gpu_face/heartbeat_write 正门**。
+- S7：`Bigmoney-IterationLoop`（下次 23:45）与 `Bigmoney-LoopWatchdog`（下次 23:42）均在位 → no-op（轮体在飞，重注册会掐断）；pre-commit 爪在工作（本轮拦下一次真缺陷，见上），pre-push 爪放行。
+- 送达核验：commit `4419c9c84a` 已推 origin/main（`bc40fe557a..4419c9c84a`），fetch 后 **AHEAD=0 / BEHIND=0**；`git ls-tree -r origin/main` 见 `scripts/paper_recon_reader_clock.py`、`results/paper_recon_reader_clock.json`、`research/PAPER_RECON_READER_CLOCK.md`、`results/paper_export/export-2026-11-30.json`。**本地未达 origin commit 数=0**。
