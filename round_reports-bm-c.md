@@ -4634,3 +4634,7 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - 验证：`etf_composite_pf --selftest` **PASS 4/4**（新腿：拒收切片且保留活码，全拒不能过）；`etf_nobond_vt run` rc0 57s；`check` rc0；链 `--round 2331 --only=` 五腿 **5/5 rc0**（292s，含 etf_book_production / etf_book_order / k_grid / etf_nobond_vt / etf_nobond_ticket TRADABLE_AT_1M scale 0.8592）；消费面 check：do_or_wait 13/13、width_fit CHECK_OK、ticket_floor TRADABLE_AT_1000000、ceo_page check-ticket-days AGREE。
 - **未做（如实）**：190 个 import etf_composite_pf 的脚本未逐一重 derive（只收敛链上五腿；自带 parity 腿的面下次 check 会点名）；`etf_book_cap_policy_arms`/`etf_book_universe_leg_impact` check 现报 `STALE: panel 2026-11-27 behind daily lane 2026-11-30`（数据推进，非本次改动）；sz159650 陈旧可选腿未处置（策略口径变更，须预注册）；S6 全链 429 腿未跑；全量冒烟未跑。
 - 台账：两文件水位不变→零动作；fleet 任务板 open=0；inbox 无未读。
+- 任务面（S7）：`schtasks /query` 零窗实查——Bigmoney-IterationLoop **正在运行**（下次 19:15）、Bigmoney-LoopWatchdog **就绪**（下次 19:12），两者登录方式仍为「只使用交互方式」（InteractiveToken，承前 P0 待提权）。**本轮不重注册**：loop 正跑对端窗口的轮体，重注册会掐断在飞轮。
+- `pool_dualrun_reconcile run`：**ZERO-DRIFT**（747 条，连绿 streak 51，cutoff 2026-11-26T10:24:50+0800）rc0。
+- attrition 守卫：**CLEAN**（4 账本，3 处历史缩行 healed）rc0。
+- 送达核验：push 后 fetch，origin/main tip = HEAD = `12e93b8ff6`（ahead 0 / behind 0）；`ls-tree` 见 `qa/panel-refuses-slices-r2331.md`、`results/etf_book_order/TICKET-2026-11-30.json`、`results/etf_nobond_vt.json`、`scripts/etf_composite_pf.py` 四件在 origin 树。**本地未达 origin commit 数=0**。
