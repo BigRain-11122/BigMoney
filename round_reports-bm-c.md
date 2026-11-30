@@ -4253,6 +4253,7 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 | 负控（手工直调） | 把面上 10.76% 改成 10.77% → check rc3「doc marker block drifted from the face」；复原 → rc0 |
 
 ### 没做（如实记）
+- **HANDOVER 5x 快照未更新（2320 是 5 的倍数）**：只读核对已完成——`research/HANDOVER.md` 本日 05:04 已更新、覆盖到 r2310；r2311→r2320 的正文全行在册于本文件与 state，快照块更新延至写权窗（1.23MB 共享面）。
 
 - **S6 链未跑**：本机链 r2315（pid 7068，08:44:33 起）仍在写共享面，10:23:41 走到 262/425 腿（rc 全 0）。双跑即抢共享面（r1907）。
 - **全量冒烟未跑**：链在写共享面 + 本面跑时 CPU 竞争。本面三条腿（selftest/run/check）自足且带负控。
