@@ -4150,4 +4150,5 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 - **本地未达 origin commit 数=0**：`d727867825` 已推上 origin/main（`git ls-tree origin/main` 自证 `scripts/chain_runtime_audit.py` 与 `research/CHAIN_RUNTIME.md` 两件在远端）。
 - **钩子**：`pre-commit` / `pre-push` 与 `Tools/git-hooks/` **CR 归一后逐字节一致**。自捕一条：本轮先拿原始字节比哈希判了「pre-commit 漂移」并触发了一次重装——正法是 CR 归一后比（安装器头部就写着），重装本身无害（`.git/hooks` 不入库），但判据用错一次记在此。
 - **计划任务**：`Bigmoney-IterationLoop`、`Bigmoney-LoopWatchdog` 均在位（`register_loop_task.ps1` 幂等 no-op：machine=bm-c pin=0，下次触发 09:45）。**两者登录状态仍是「只使用交互方式」（InteractiveToken），S4U 需提权，已挂 `fleet/task-s4u-backlog.md`，本轮不动。**
+- 自捕第二条（r1911/r2048 同族第三次）：收尾核对 origin 版 state 时用 git show origin/main:state-bm-c.json | python（PowerShell 字符串管道）读，json 解析在 2252 行报错，看着像上链坏件；改用 git cat-file blob … > 文件 直接落原字节后：**1,486,011 字节与工作树逐字节相同、1819 键、round=2318、5 个 r2318 键齐全、sha256 3eddd969…、与 cat-file -s 长度一致**——坏的是我的读法，不是文件。
 - 心跳经正典写入器 `Tools/heartbeat_write.py apply` 落盘（rc0；writers 自算内存/GPU 面，调用方再送那两个键会撞它自己的后置断言——本轮第一次撞了，rc3，去掉后 rc0）。
