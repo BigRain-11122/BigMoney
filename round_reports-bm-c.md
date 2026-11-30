@@ -4657,3 +4657,4 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - **未做（如实）**：S6 全链 429 腿未跑；`etf_book_width_return` 重derive 超 150s 未完成（仍留在 stale 名单）；`etf_book_size_rulers_decision` 重derive 后自相矛盾——收据写 `IDENTITY_BROKEN` 而它自己的 check 复算 `SIZE_IS_A_RULER_CHOICE`（r2207/r2208 关过的 band_ruler/k_grid 身份族被 11-30 面板变更重新打开），属缺陷不属漂移，未修；3 个无标签 check 的措辞与 8 个慢 check 的便宜问法留待下轮。
 - 任务面（S7）：未重注册循环任务（对端窗口轮体在飞，重注册会掐断在飞轮）；两任务登录方式仍是 InteractiveToken（P0 待提权，承前）。
 - 送达核验：commit 后 push 并 fetch 自证（见下轮 addendum 行）。
+- 送达核验：commit `0180e61a4b` 已推 origin/main，fetch 后 **AHEAD=0 / BEHIND=0**；`git ls-tree -r origin/main` 见五件新产物（panel_consumer_staleness.py、panel_consumer_staleness.json、panel_consumer_staleness.md、PANEL_CONSUMER_STALENESS.md、panel-consumer-staleness-r2332.md）。**本地未达 origin commit 数=0**。
