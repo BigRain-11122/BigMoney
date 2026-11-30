@@ -4904,3 +4904,36 @@ esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条�
 
 ### 全链状态（诚实披露）
 本窗**没有**重跑 431 腿全链：只跑了被修的 `positions_ledger`（`results/_s6chain_progress.bm-c.jsonl` 里 2334 轮的 chain_done 仍是 21 条非零的旧账）。按本轮修法计红数 **20 → 19**，其余 18 条未在本轮复跑验证。
+
+## r2346 · 2026-12-01T03:14+08:00 · bm-c
+
+**当前活**：把 CEO 一页纸上 8 句裸「今天」换成它们自己那根 bar——读者在 12-01 早上读到的「今天能下单 0 条」其实是 11-30 的账。
+**最近实物**：`docs/live_usage/LIVE-2026-12-01.md`（重发，166 处日期逐句对上字段）+ `results/live_usage_day_words.json`（verdict=PRINTED_DATES_AGREE）；证据 `qa/ceo-page-bar-stamp-r2346.md`。
+**下个里程碑**：同族另两张纸 `live_book_day_words` / `daily_report_day_words` 的裸「今天」清零（窗 ≤48h）。
+
+### 一句话结论（可核）
+审计面从 **11 行读不出日期 + 20 处日期无规则可核** 修到 **0 + 0**，166 处日期全部读回页面自己 JSON 的字段（166/166 ok，0 mismatch，0 unverifiable）；链腿 `live_usage_day_words` 由红转绿（1/1 rc0，0.1s）。
+
+### 本轮性质（先判后做）
+竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid=52748 活着但空转：cpu 0.016s/3s、repo_writers=0、overlap 内 0 写入）→ 按 r1927 判为**可写共享面**，故本轮动生产面（上一轮同一缺陷因 rc3 CONTENTION 只留指针）。
+孤儿面探针 py_faces=5 / orphans=0 / resident_servers=1。
+
+### 做了什么
+1. 生产面 `scripts/ceo_live_usage.py`：§⑩b 两处、§⑪ 标题+目录+分组+计数共 8 处裸「今天」去掉；⑪ 引用答案簿原句时把引文自带的那句 `今天卡在：` 归一为 `卡在：`（那个日子属于答案簿，不属于本页）；相应改 3 条自检腿断言（其中一条原为整节子串断言，标题改了以后变成假红，改判计数形态）。
+2. 审计面 `scripts/live_usage_day_words.py`：新增诚实形态「今天不印数」（带语义护栏，防「印了数又说今天不印数」借道）、9 条日期映射规则 + 1 条 quoted-producer 桶、以及**判词点名**（r2226：只报个数不点名=读者无从下手）；自检 28→35 腿。
+3. 冒烟同步 `smoke_test.py`：答案簿那条断言从「今天能下单 N 条」改为「能下单 N 条」（跟随页面措辞，判据不变）。
+
+### 验证证据
+- `live_usage_day_words.py --selftest` **35/35 PASS**；负控两向都跑了：印了数又说「今天不印数」→ 判债（L16c）；`pair_rebalance.bar_last` 换成另一天 → 判 mismatch（L16e）。
+- `live_usage_day_words.py check`：**PRINTED_DATES_AGREE**（claims 166 / ok 166 / mismatch 0 / unverifiable 0 / unmapped 0 / rules 122；printed 19 行，self-dated 12，undated 0，honest 7）。
+- 链腿实弹：`Tools/s6_chain_bmc.py --only=live_usage_day_words` → **1/1 rc0，0.1s**。
+- 生产面自检 `ceo_live_usage.py --selftest`：**与 HEAD 版逐项相同**（A/B 实测：HEAD 同样只剩那 6 条 swap/premium 面红），本轮 **0 新增红**。
+- 冒烟判据直跑：`ceo_page_answer_book_problems()=[]`、`ceo_page_wallet_ride_problems()=[]`。
+
+### 未完成 / 下轮指针
+(a) 同族另两腿仍红：`live_book_day_words` 与 `daily_report_day_words`——同一根：另两张纸上有裸「今天」不自带日期。
+(b) 全量冒烟**未跑**（~950s），红数不声称下降；本轮只证明这 1 条腿转绿、0 新增红。
+(c) 6 条 `swap/premium` 面红（`the swap answer reaches the page` 等）是**环境态**（`results/etf_premium_choice.json` 缺/票面不符），HEAD 版同样红，未修。
+(d) `etf_book_atlas_family` 单腿 1084s 的预算收口仍未动（上两轮指针延续）。
+
+- watermark：绿（red=false, lane=healthy）。决策水位 origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；集团 `docs/orders.md` 115,550B / sha 9ff2f31c4d38 == 自持水位（零新行）。fleet/orders 119 件 vs ack 275 → **unacked=0**。fleet/inbox 空。**孤儿面=0**。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**。本地未达 origin commit 数=0（提交后自证）。

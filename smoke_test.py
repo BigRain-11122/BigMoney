@@ -17095,7 +17095,7 @@ def ceo_page_answer_book_problems(face_override=None, root=None):
     blocked = sum(1 for items in to_order.values()
                   if any("今天卡在：" in (i.get("text") or "") for i in items))
     want_n = len(to_order) - blocked
-    if to_order and ("今天能下单 %d 条" % want_n) not in sec:
+    if to_order and ("能下单 %d 条" % want_n) not in sec:
         problems.append("section does not print today's orderable count (%d)" % want_n)
     return problems
 

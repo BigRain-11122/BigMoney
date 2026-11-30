@@ -340,6 +340,73 @@ CLAIM_RULES = [
      ["cb_book.floor.cutoff", "cb_book.floor.generated"]),
     (re.compile(r"cb_dual_low\.json`｜cutoff " + _D + r"｜generated " + _D),
      ["cb_book.cutoff", "cb_book.generated"]),
+    # r2346: the rest of the 2026-12-01 page.  With the ⑩b/⑪ bare today-words removed at the
+    # producer (r1849's pattern: name the bar instead of saying 今天), the undated debt went
+    # to zero and these twenty dates were the whole remaining bill: every one of them is
+    # printed by a sentence that already carries the field, so each is a mapping rule rather
+    # than a content change (r1671: an unmapped date is a debt, not a decoration).  Rules are
+    # anchored on the sentence's own words -- never on row order -- so a re-ordered page reads
+    # as a mismatch instead of quietly checking a different line.
+    (re.compile(r"上次换仓 " + _D + r" · \*\*在它的月度节律内\*\*"),
+     ["freshness.monthly[0].cutoff"]),
+    (re.compile(r"\*\*市场时钟\*\*：`[A-Z_]+`（asof " + _D + r"）"), ["market.clock_asof"]),
+    # The kill-day read prints the bar it was judged on, then the two pools it refused to judge
+    # from (they are one trading day apart).  Each date names its own field, so the refusal
+    # stays checkable instead of being prose.
+    (re.compile(r"读法（机械口径）：bar " + _D + r" \*\*未判\*\*"), ["risk_tape.cutoff"]),
+    (re.compile(r"（涨停池 " + _D + r"、跌停池 " + _D + r"）"),
+     ["risk_tape.kill_day_unavailable.zt_cutoff",
+      "risk_tape.kill_day_unavailable.dtgc_cutoff"]),
+    (re.compile(r"zt=" + _D + r"、zbgc=" + _D + r"、dtgc=" + _D + r"（[^）]*）、strong=" + _D),
+     ["risk_tape.panels.zt.cutoff", "risk_tape.panels.zbgc.cutoff",
+      "risk_tape.panels.dtgc.cutoff", "risk_tape.panels.strong.cutoff"]),
+    # ③'s cadence sentence counts from the page's own reference bar -- that is the bar the
+    # monthly grid has to be past, so the field it quotes is freshness.expected_bar.
+    (re.compile(r"下一次换仓在 " + _D + r" 之后的下一个月首交易日"),
+     ["freshness.expected_bar"]),
+    (re.compile(r"book_pair_rebalance\.json`?｜cutoff " + _D + r"｜generated " + _D +
+                r"T[\d:+]+｜窗口 " + _D + "~" + _D),
+     ["pair_rebalance.cutoff", "pair_rebalance.generated",
+      "pair_rebalance.bar_first", "pair_rebalance.bar_last"]),
+    # ⑩ prints the label's own three days (the month-end it was read at, the bar it governs,
+    # the next拍板日).  They are fields on the face, not free text.
+    (re.compile(r"上一个月底（" + _D + r"）读到的标签 \*\*[a-z]+\*\*，它管到 " + _D +
+                r"；下一次拍板 " + _D),
+     ["cb_sleeve_today.decided_at", "cb_sleeve_today.applies_to",
+      "cb_sleeve_today.next_decision_day"]),
+    (re.compile(r"可转债市场转股溢价率中位数 \*\*[\d.]+%\*\*（" + _D + r"）"),
+     ["cb_sleeve_today.premium_asof"]),
+    (re.compile(r"book_pair_cushion_regime\.json`?｜cutoff " + _D + r"｜generated " + _D +
+                r"T[\d:+]+｜窗口 " + _D + "~" + _D),
+     ["cb_sleeve_today.cutoff", "cb_sleeve_today.generated",
+      "cb_sleeve_today.window_first", "cb_sleeve_today.window_last_bar"]),
+    # r2346 (second batch): the ⑩b/⑩c blocks.  Both print a face's own provenance plus the
+    # bars it is describing, and every one of those days is a field on this page's JSON -- so
+    # they are mapping rules, not content changes (r1671).  The ⑩c "position" sentence is the
+    # one that matters to a reader: it names the bar it priced AND the bar of the worst
+    # drawdown, which are two different days on 2026-12-01 (11-30 vs 11-26).
+    (re.compile(r"book_pair_sleeve_turnover\.json`?｜cutoff " + _D + r"｜generated " + _D),
+     ["sleeve_ruler_second_opinion.swap_step.cutoff",
+      "sleeve_ruler_second_opinion.swap_step.generated"]),
+    (re.compile(r"book_pair_sleeve_premium\.json`?｜cutoff " + _D + r"｜generated " + _D),
+     ["sleeve_ruler_second_opinion.cutoff", "sleeve_ruler_second_opinion.generated"]),
+    (re.compile(r"最后一根 bar（" + _D + r"）比自己的历史最高点低"),
+     ["wallet_ride.today.last_bar"]),
+    (re.compile(r"整窗最深的一次是 \*\*[-\d.]+%\*\*（" + _D + r"）"),
+     ["wallet_ride.underwater.deepest_on"]),
+    (re.compile(r"最长的一段连续 \*\*\d+ 根 bar（\d+ 天，" + _D + " → " + _D + r"）\*\*"),
+     ["wallet_ride.underwater.longest_spell_from",
+      "wallet_ride.underwater.longest_spell_to"]),
+    (re.compile(r"这是 " + _D + "~" + _D + r" 一个窗口的"),
+     ["wallet_ride.window.first", "wallet_ride.window.last"]),
+    (re.compile(r"three_book_wallet_ride\.json`?｜cutoff " + _D + r"｜generated " + _D +
+                r"T[\d:+]+｜窗口 " + _D + "~" + _D),
+     ["wallet_ride.cutoff", "wallet_ride.generated",
+      "wallet_ride.window.first", "wallet_ride.window.last"]),
+    # The answer book prints its own face's provenance at the end of ⑪; that face IS this
+    # page's `answer_book` block, so the two dates are readable here.
+    (re.compile(r"bench_verdict_book\.json`?｜cutoff " + _D + r"｜generated " + _D),
+     ["answer_book.cutoff", "answer_book.generated"]),
 ]
 
 # A date that rides inside a file name (`TICKET-2026-11-17.json`) names a paper; it does not
@@ -371,6 +438,12 @@ def _unmapped_classifier(rec):
         return "receipt_ledger"
     if "读数陈旧" in line or "帽子的价目表" in line:
         return "quoted_producer_sentence"
+    # r2346: the answer book quotes each card's own capacity / open-capital sentence verbatim,
+    # build stamp included.  This page carries that sentence, not the stamp's field, so the
+    # dates inside it are a producer's own words (r1471) -- counted and printed beside the
+    # checked dates, never passed as checked.
+    if "自己采纳的" in line or re.search(r"（results/bench_[a-z0-9_]+\.json @", line):
+        return "quoted_producer_sentence"
     return None
 
 # Dates that are rule constants, not data claims: 月界（2026-10-01）is when a gate opens, and
@@ -397,6 +470,20 @@ DAY_CLAIM_RULES = [
 DAY_HONEST_RULES = [
     re.compile(r"今日尚未有 ?bar"),
     re.compile(r"今日 09:15 起随源点亮"),
+    # r2346: "I am not printing a number today" is the cure in the same family as
+    # "今日尚未有 bar" -- the sentence promises no number, so there is nothing for a reader
+    # to mis-date.  Three lines on the 2026-12-01 page (empty premium face, missing gate
+    # face, premium leg that cannot be priced) were counted as debt only because no rule
+    # existed, so the reader was shown "11 lines nobody can date" instead of "3 faces that
+    # honestly have nothing to print".  The lookaheads keep the escape narrow: a line that
+    # carries a yen figure or a percentage BEFORE the words cannot borrow it (a number plus
+    # "今天不印数" is a contradiction, not an honest form) -- see selftest L3b.
+    # r2346: the honest "no number today" form.  The guard is semantic, not punctuation:
+    # a line may print a threshold ("多付到 ¥500 就提示停手") — the old ¥ lookahead threw that
+    # honest sentence into the debt bucket — but it must also name a face that has nothing to
+    # give (未产出 / 读不到 / 零行 / 缺面 / 不冒充).  A line that just prints a reading and then
+    # says "今天不印数" is a contradiction and stays debt (selftest L16c).
+    re.compile(r"^(?!.*\d\.\d+%).*(?:未产出|读不到|零行|缺面|不冒充).*—+今天不印数\s*$"),
     # r1299: a quoted description of what a number IS (「这段现金按今天的利率值多少」 in a
     # sentence that says it is not folded into NAV) states the reading's nature, not a number
     # about a day. Anchored on the quote itself, so the same words outside 「」 stay unanchored.
@@ -554,9 +641,17 @@ def sentence(c):
                 "核不了的不算对上，这一面不给绿。"
                 % (pr.get("n_lines", 0), dc.get("n_unmapped", 0), dc.get("n_unverifiable", 0)))
     if c["verdict"] == "PRINTED_BUT_UNANCHORED":
+        # r2346: the verdict used to say only how many lines it could not read.  A count with
+        # no names is the r2226 defect -- the reader cannot tell which sentences to fix, and
+        # the next round re-derives the same number.  Name them, heading first.
+        named = "；".join("「%s」%s" % (r.get("heading") or "?",
+                                       (r.get("line") or "")[:46])
+                         for r in (pr.get("undated") or [])[:5])
         return ("**一页纸上 %d 行日词、%d 行读不出是哪一天**——规则还没覆盖这些句子，"
-                "所以这一面说不出它们对不对。"
-                % (pr.get("n_lines", 0), pr.get("n_undated", 0)))
+                "所以这一面说不出它们对不对。读不出的是：%s%s。"
+                % (pr.get("n_lines", 0), pr.get("n_undated", 0), named,
+                   "（还有 %d 行没列出）" % (pr.get("n_undated", 0) - 5)
+                   if pr.get("n_undated", 0) > 5 else ""))
     return c["sentence"] or "**这一面没有结论**。"
 
 
@@ -931,6 +1026,82 @@ def selftest():
         "%s mismatches=%s" % (c15b["verdict"],
                               [(r.get("field"), r.get("date"), r.get("expected"))
                                for r in c15b["date_claims"].get("mismatches") or []]))
+
+    # L16 (r2346) the honest "no number today" form and the twenty dates the 2026-12-01 page
+    # printed with no rule to read them. Three legs, each pinning one failure mode this round
+    # touched: (a) the honest form is counted apart from debt, (b) a line that contradicts
+    # itself -- a percentage AND the words 今天不印数 -- is debt, not honest, (c) the unread
+    # lines are NAMED in the sentence (r2226: a count with no names is the defect), and
+    # (d) the new mapping rules read the field instead of merely matching the shape: a date
+    # the face does not carry comes back as a mismatch.
+    d16 = doc(day="2026-11-30", bar="2026-11-30", prior="2026-11-29")
+    d16["risk_tape"]["panels"] = {"zt": {"cutoff": "2026-11-30"},
+                                  "zbgc": {"cutoff": "2026-11-30"},
+                                  "dtgc": {"cutoff": "2026-11-27"},
+                                  "strong": {"cutoff": "2026-11-30"}}
+    d16["risk_tape"]["kill_day_unavailable"] = {"zt_cutoff": "2026-11-30",
+                                                "dtgc_cutoff": "2026-11-27"}
+    d16["pair_rebalance"] = {"cutoff": "2026-11-30", "generated": "2026-12-01T00:45:29+08:00",
+                             "bar_first": "2020-01-03", "bar_last": "2026-11-30"}
+    d16["cb_sleeve_today"] = {"cutoff": "2026-11-30", "generated": "2026-12-01T00:47:49+08:00",
+                              "window_first": "2020-02-29", "window_last_bar": "2026-11-30",
+                              "decided_at": "2026-10-31", "applies_to": "2026-11-30",
+                              "next_decision_day": "2026-11-30", "premium_asof": "2026-11-30"}
+    d16["freshness"]["monthly"] = [{"face": "recommendation", "cutoff": "2026-11-02"}]
+    _p16_extra = "\n".join([
+        "- **两边的读数**：市场中位溢价 62.84%（自己的贵线 32.66%，贵）",
+        "- **这一格的档位有多少是「挂着哪 20 只」**：袖读数离最近的档位线只有 **1.24pp**",
+        "  - 配置参考名单（DIVLOWVOL·月度）：上次换仓 2026-11-02 · **在它的月度节律内**",
+        "- **市场时钟**：`RED_HOT`（asof 2026-11-30）· 温度计 LHB 当日 101 行",
+        "- **市场风险面**：截止 2026-11-30 · 涨停池 417 · 读法（机械口径）：bar 2026-11-30 "
+        "**未判** —— 两池不在同一交易日（涨停池 2026-11-30、跌停池 2026-11-27）",
+        "  - 四面板截止日不一致：zt=2026-11-30、zbgc=2026-11-30、dtgc=2026-11-27"
+        "（11-30 已问·当日零行）、strong=2026-11-30（如实标注）",
+        "  - 名单在它的节律内：月度网格，下一次换仓在 2026-11-30 之后的下一个月首交易日。",
+        "  - 出处：`results/book_pair_rebalance.json`｜cutoff 2026-11-30"
+        "｜generated 2026-12-01T00:45:29+08:00｜窗口 2020-01-03~2026-11-30（1673 bar·两书重叠段）",
+        "- **结论先行**：规则说转债那半边该待在现金 —— 依据是上一个月底（2026-10-31）读到的"
+        "标签 **rich**，它管到 2026-11-30；下一次拍板 2026-11-30",
+        "  - 今天的读数：可转债市场转股溢价率中位数 **62.84%**（2026-11-30），处在第 97.3 百分位",
+        "  - 出处：`results/book_pair_cushion_regime.json`｜cutoff 2026-11-30"
+        "｜generated 2026-12-01T00:47:49+08:00｜窗口 2020-02-29~2026-11-30",
+        "- **这笔钱里有多少是溢价**：溢价面零行（空面不冒充有读数）——今天不印数",
+        "- **这一腿要不要换成更便宜的**：溢价面今天读不到——今天不印数",
+        "- **这张票会不会被自己的规矩喊停**：执行闸面未产出（缺面不读 0）——今天不印数",
+    ])
+    p16 = page(day="2026-11-30", bar="2026-11-30", prior="2026-11-29", amount="0") + "\n" + _p16_extra
+    c16 = census(d16, p16)
+    dc16 = c16["date_claims"]
+    _f16 = sorted({r.get("field") for r in dc16.get("claims") or []})
+    leg("L16 the 2026-12-01 page's dates are read, not left unmapped (r2346)",
+        dc16.get("n_unmapped") == 0 and dc16.get("n_mismatch") == 0
+        and "pair_rebalance.cutoff" in _f16 and "cb_sleeve_today.decided_at" in _f16
+        and "risk_tape.panels.dtgc.cutoff" in _f16,
+        "unmapped=%s mismatch=%s fields=%s"
+        % (dc16.get("n_unmapped"), dc16.get("n_mismatch"), _f16[:12]))
+    leg("L16b the honest no-number form is counted apart, and the page is green",
+        c16["printed"]["n_honest"] >= 3 and c16["printed"]["n_undated"] == 0
+        and c16["verdict"] == "PRINTED_DATES_AGREE",
+        "%s honest=%s undated=%s"
+        % (c16["verdict"], c16["printed"].get("n_honest"), c16["printed"].get("n_undated")))
+    _p16_liar = p16 + "\n- 我算到 62.84%——今天不印数"
+    c16b = census(d16, _p16_liar)
+    leg("L16c a line that prints a number AND says 今天不印数 is debt, not honest (r2346)",
+        c16b["verdict"] == "PRINTED_BUT_UNANCHORED"
+        and c16b["printed"]["n_undated"] == 1,
+        "%s undated=%s" % (c16b["verdict"], c16b["printed"].get("n_undated")))
+    leg("L16d the unread line is NAMED in the sentence, not only counted (r2226)",
+        "我算到 62.84%" in c16b["sentence"], c16b["sentence"][:120])
+    d16c = dict(d16)
+    d16c["pair_rebalance"] = dict(d16["pair_rebalance"], bar_last="2026-11-27")
+    c16c = census(d16c, p16)
+    leg("L16e a date the face does not carry is a mismatch, not a silent pass (r1471)",
+        c16c["verdict"] == "PRINTED_DATE_MISMATCH"
+        and any(r.get("field") == "pair_rebalance.bar_last"
+                for r in c16c["date_claims"].get("mismatches") or []),
+        "%s mismatches=%s" % (c16c["verdict"],
+                              [(r.get("field"), r.get("date"), r.get("expected"))
+                               for r in c16c["date_claims"].get("mismatches") or []]))
 
     print("live_usage_day_words selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1

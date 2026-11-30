@@ -5938,7 +5938,7 @@ def render_md(p: dict) -> str:
             L.append(f"- 两把尺给月份贴的标签只有 **{_sr_n(sr.get('agreement_pct'), 1)}%** 同桶"
                      f"（{sr.get('months_both_labelled')} 个可比月里，"
                      f"**{sr.get('market_rich_sleeve_not')}** 个月是「市场说贵、袖自己不贵」）")
-        L.append(f"- **今天两边的读数**：市场中位溢价 "
+        L.append(f"- **两边的读数**：市场中位溢价 "
                  f"{_sr_n(_mt.get('reading_pct'))}%（自己的贵线 "
                  f"{_sr_n(_mt.get('rich_above_pct'))}%，"
                  f"{'贵' if _mt.get('is_rich_now') else '不贵'}）；"
@@ -5960,14 +5960,14 @@ def render_md(p: dict) -> str:
             _chg = _ss.get("month_ends_with_changed_bucket")
             _exa = _ss.get("month_ends_examined")
             if _ss.get("inside_the_swap_noise"):
-                L.append(f"  - **这一格的档位有多少是「挂着哪 20 只」**：今天的袖读数离最近的"
+                L.append(f"  - **这一格的档位有多少是「挂着哪 20 只」**：袖读数离最近的"
                          f"档位线只有 **{_sr_n(_mg)}pp**，而一次换仓单独就能把同一批券的"
                          f"中位数挪 **{_sr_n(_ch)}pp**（p90 {_sr_n(_p90)}pp）——步长比余量大，"
-                         "所以今天的档位**有一部分是成员，不是贵不贵**"
+                         "所以这个档位**有一部分是成员，不是贵不贵**"
                          + (f"（全窗 {_exa} 个月末里 **{_chg}** 个的桶是被换仓换掉的）"
                             if _chg is not None else ""))
             else:
-                L.append(f"  - **这一格的档位有多少是「挂着哪 20 只」**：今天的袖读数离最近的"
+                L.append(f"  - **这一格的档位有多少是「挂着哪 20 只」**：袖读数离最近的"
                          f"档位线 **{_sr_n(_mg)}pp**，大于一次换仓的典型步长 "
                          f"**{_sr_n(_ch)}pp**（p90 {_sr_n(_p90)}pp）——本月这个档位不是"
                          "换仓噪声造出来的")
@@ -6062,7 +6062,7 @@ def render_md(p: dict) -> str:
                  f"｜generated {wr.get('generated')}｜窗口 "
                  f"{_w.get('first')}~{_w.get('last')}（{_w.get('bars')} bar）")
     L.append("")
-    L.append("## ⑪ 今天哪条结论能下单、卡在哪（答案簿·纯读出）")
+    L.append("## ⑪ 哪条结论能下单、卡在哪（答案簿·纯读出）")
     L.append("")
     ab = p.get("answer_book") or {}
     if not ab.get("present"):
@@ -6080,7 +6080,7 @@ def render_md(p: dict) -> str:
         else:
             L.append(f"- 答案簿 {ab.get('n_rows')} 行判词里还活着 "
                      f"**{_disp.get('CANDIDATE', 0)} 行**，收成 **{len(_qs)} 个问题**；"
-                     f"按它们自己的条件句，**今天能下单 {len(_free)} 条、"
+                     f"按它们自己的条件句，**能下单 {len(_free)} 条、"
                      f"卡住 {_n_blk} 条**")
         # Group by the blocker the book's own condition sentence names: the two basis
         # cards share one sentence and the two commodity cards share another, so
@@ -6092,9 +6092,9 @@ def render_md(p: dict) -> str:
         for _blk in sorted(_groups, key=lambda k: (k == "", k)):
             _grp = _groups[_blk]
             if _blk:
-                L.append(f"- **今天卡在「{_blk}」的 {len(_grp)} 张**：")
+                L.append(f"- **卡在「{_blk}」的 {len(_grp)} 张**：")
             else:
-                L.append(f"- **今天这一关都过了的 {len(_grp)} 张**（仍非下单指令，"
+                L.append(f"- **这一关都过了的 {len(_grp)} 张**（仍非下单指令，"
                          "见 ⑫ 免责）：")
             for q in _grp:
                 _v = "/".join(q.get("verdicts") or []) or "无判词"
@@ -6109,7 +6109,13 @@ def render_md(p: dict) -> str:
                     L.append(f"    - {q['face_verdict']}")
             _cond = next((q.get("condition") for q in _grp if q.get("condition")), None)
             if _cond:
-                L.append(f"  - 这一关怎么算过（答案簿原句）：{_cond}")
+                # r2346: the book's own condition sentence says 「今天卡在：…」.  This page is
+                # published before the next bar lands, so quoting that bare today-word would
+                # tell a reader the blocker is today's when the book priced it on its own
+                # cutoff (the r1849 family).  The section already stamps that cutoff, so the
+                # quote keeps every word except the day it does not own.
+                L.append(f"  - 这一关怎么算过（答案簿原句）："
+                         f"{_cond.replace('今天卡在：', '卡在：')}")
             _cap = next((q for q in _grp if q.get("capacity")), None)
             if _cap:
                 L.append(f"  - 容量这一关：{_cap['capacity']}"
@@ -6646,7 +6652,7 @@ def selftest() -> int:
                                  "⑧ 可转债双低书",
                                  "⑨ 一笔钱分两本书",
                                  "⑩ 这个月转债那半边该不该在仓里",
-                                 "⑪ 今天哪条结论能下单、卡在哪",
+                                 "⑪ 哪条结论能下单、卡在哪",
                                  "⑫ 诚实免责")))
     # r2184: the sleeve-today block must (a) print the side the producer's own
     # `current.today` says, stamped with that producer's generation, and (b) say
@@ -8029,8 +8035,8 @@ def selftest() -> int:
             _q["blocked_on"] = None
         _sec3 = _answer_sec(render_md(_p_ab2))
         check("answer book: clearing every blocker reads as orderable, not as silence "
-              "(r2223)", "今天能下单" in _sec3
-              and f"今天能下单 {len(_p_ab2['answer_book']['questions'])} 条" in _sec3)
+              "(r2223)", "能下单" in _sec3
+              and f"能下单 {len(_p_ab2['answer_book']['questions'])} 条" in _sec3)
         # ---- r2225: "blocked on the capital line" must read as a number the reader can
         # act on, and the adopted road back must be on the same section as the gap.
         _cap_rows = [c for q in _qs_ab for c in (q.get("capital") or [])]
@@ -8113,9 +8119,14 @@ def selftest() -> int:
     _p_abm["answer_book"] = {"present": False, "path": ANSWER_BOOK_REL,
                              "note": "答案簿未产出（缺面不读 0）"}
     _sec_missing = _answer_sec(render_md(_p_abm))
+    # r2346: the negative half used to look for the words 「今天能下单」, which now live in the
+    # section TITLE -- a whole-section substring proves nothing (r2208 family). Probe the
+    # count shapes instead: a missing book must print neither an orderable count nor a
+    # blocked count, and the title carries neither.
     check("answer book: a missing book reads as missing, never as 'none standing' (r2223)",
           "读不到「哪些结论还活着」" in _sec_missing
-          and "今天能下单" not in _sec_missing)
+          and "能下单 0 条" not in _sec_missing
+          and "卡住" not in _sec_missing)
 
     # r2313: the CLI contract. This script's `run` republishes the CEO page, so a word it
     # does not understand used to be read as "publish" -- `--selftest` was doing exactly
