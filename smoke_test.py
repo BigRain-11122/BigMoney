@@ -3085,6 +3085,14 @@ def main() -> int:
              "scripts/etf_book_year_gate.py", ["selftest"]),
             ("product: etf_book_year_gate (published verdicts re-derived)",
              "scripts/etf_book_year_gate.py", ["check"]),
+            # r2335: the holder-patience face prices the reader's own stop-loss on the frozen
+            # path, and now also replays it on the book's own IS/OOS split. The legs pin that
+            # the window reader is its own reader (a window's hold arm must equal the hold arm
+            # of that slice) and that each published rule still closes its own arithmetic.
+            ("product: etf_book_holder_patience (a window is its own reader)",
+             "scripts/etf_book_holder_patience.py", ["selftest"]),
+            ("product: etf_book_holder_patience (every rule and window re-derived)",
+             "scripts/etf_book_holder_patience.py", ["check"]),
             # r1868: the admission section printed the three-veto ADMIT beside a phase face
             # that was still reading a demoted ruler, and told the reader those two verdicts
             # were not adjudicating the same thing. The face now puts the SAME three rulers

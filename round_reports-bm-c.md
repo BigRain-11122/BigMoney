@@ -4665,3 +4665,18 @@ esults/methodology_candidate_universe_leg.json）同因未接。
   - 孤儿面=6（`Tools/orphan_face_probe.py`：13 个 python 面，未 kill，按 r340 活性律只报不收）；attrition guard CLEAN（4 账本，历史缩行 healed）。
   - 本地未达 origin commit 数=0（轮首 fetch 后 AHEAD=0/BEHIND=0；轮末由送达核验行自证）。
   - 下轮指针：把这句写进 CEO 页的「怎么拿」一节并与 BEHAVIOR_GUARDRAILS 的 -7.43% 并列；或把同一重放放到 2020 前窗（去债宇宙）看判词是否翻转。
+
+- **2026-11-30 22:39 · r2335（bm-c）**｜做了什么：把 r2334 那句「全长判词是平均」变成一次真去切——把同一条冻结路径按这本书自己的 IS/OOS 分成两段，每段当成一个新读者（在该段第一根 bar 买入、高水位从那天起算）重放同一张 20 条规则网。
+- 当前活：holder-patience 面加「分段窗口」一维（`scripts/etf_book_holder_patience.py`）+ 接进 S6 链与冒烟腿。
+- 最近实物：`research/ETF_BOOK_HOLDER_PATIENCE.md` 新增「同一条路径切成两段：判词会翻吗」表 + `results/etf_book_holder_patience.json`（2026-11-30 22:33）。
+- 下个里程碑：把这句写进 CEO 一页纸的「怎么拿」一节（16.8k 行页面 + 475 条自检腿，需单独一窗），≤48h。
+
+- 读数（cutoff 2026-11-30，全路径 1673 bar）：lag0 平盘段 2020-01-03..2023-12-29（969 bar）机械持有 6.15%/最深 -8.80%/4 条规则触发/最差 stop5_never -7.92pp；快涨段 2024-01-02..2026-11-30（704 bar）18.98%/-10.21%/8 条/**stop10_never -15.96pp**。两段判词与全长一致 = `EVERY_RULE_IN_THE_GRID_COSTS`，**判词没翻**（lag0/lag1 的 verdict_flips 都是 []）——「拿住」不是靠快涨段撑出来的平均；平盘段赔钱的方式是 −5% 线反复进出（不是止损后踏空，那一段最深只跌 8.80%，−10% 及更宽的线一次都没触发）。
+- 第二口径（lag1 次日开盘，可执行）：平盘段 4.55%/-9.86%/4 条/stop5_never -6.32pp；快涨段 18.84%/-9.79%/4 条/stop5_never -15.33pp；判词同样没翻。
+- 验证：`selftest 23/23 PASS`（新增 5 腿：切片 hold 年化必须等于该切片自己的 hold 年化、两窗 bar 数相加等于全长、窗口过短必须 UNMEASURED 并带原因、与全长一致的窗口不许叫 flip、不一致的必须点名）；`run` rc0（控制臂 CONTROL_REPRODUCED，11.3747% vs 已发布 11.37%，同截止，差 0.0047pp）；`check` rc0；**负控 2 枚**（窗口 gap +5pp → rc3 并点名到规则；cutoff 改 11-27 → rc3 且 STALE 分支真的说话），两次都从备份还原后复绿。
+- 接线：`Tools/s6_chain_bmc.py` 新增 `holder_patience`（check 0.1s，只在 STALE 时付 ~2min 重跑）——`--only=holder_patience` **1/1 rc0**；与上游同跑 **3/3 rc0**（etf_nobond_vt 重跑 59s 后本面控制臂仍 REPRODUCED）；`smoke_test.py` 新增两条腿（selftest/check）。此前 r2334 把它发布到 results/ 却没有链腿也没有冒烟腿 = r1282 孤儿面，本窗一并补上。
+- 卫生腿：`pool_dualrun_reconcile run` **ZERO-DRIFT**（747 条，streak 51，cutoff 2026-11-26T10:24:50+0800）rc0；`attrition_ledger_guard scan` **CLEAN**（4 账本，3 处历史缩行 healed）rc0；`py_watermark probe` verdict `insufficient_history`（py 4.3%，但 astock_daily refresh 锁在途、本地批在飞，故不判低水位）。
+- 未做（如实）：全量冒烟未跑（820 腿 ~1170s，超本窗；上次全量=21:11 对端窗 768/820 PASS）；全链 429 腿未跑；CEO 一页纸未改（下一轮指针）。S7：未重注册循环任务/看门狗（对端窗轮体在飞，重注册会掐断）。
+- 竞争探针：**rc0 PEER_IDLE_ALIVE**（对端 pid 52748 idle，168 处共享面写入全在本轮开始前，重叠窗 0）→ 本轮允许碰共享面。孤儿面=6（13 个 py 面里的 multiprocessing spawn 子进程，父 DEAD、CPU 增量 0，按 r340 只报不收）。
+- watermark verdict：绿（red=false）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；fleet/orders 119 件 vs 心跳 ack → **未回执 0**；inbox 无未读。
+- 本地未达 origin commit 数=0（轮首 fetch 后 AHEAD=0/BEHIND=0；轮末由送达核验行自证）。

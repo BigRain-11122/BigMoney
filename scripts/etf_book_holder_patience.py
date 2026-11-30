@@ -33,6 +33,13 @@ Two entry lags are published side by side because they are two different
 objects: lag0 (the published caliber, `results/etf_nobond_vt.json`) and lag1
 (next open, the executable one). Their numbers must not be exchanged.
 
+One verdict over 6.9 years averages two very different books: a flat one
+(2020-2023, ~5%/yr) and a fast one (2024+, ~15%/yr). A stop-loss is bought
+against the flat one -- that is when a reader panics. So the same grid is
+replayed on declared sub-windows, each read as a different reader who bought on
+that window's first bar (their own high starts there). If the verdict flips
+inside a window, the full-path verdict is an average, not an answer.
+
 Usage:
   python scripts/etf_book_holder_patience.py run
   python scripts/etf_book_holder_patience.py check
@@ -70,6 +77,13 @@ TOL_PP = 0.30                  # the firm's free line: below this the difference
 STOPS = (0.05, 0.10, 0.12, 0.15, 0.20)
 COOLS = (21, 63)               # one month, one quarter, in bars
 MODES = (("never", None), ("cool21", 21), ("cool63", 63), ("newhigh", "high"))
+
+# Declared before the run, not chosen after looking: the two stretches the book's own
+# published calibers already split on (IS 2020-2023 vs OOS 2024+). Every window is closed
+# on the left and on the right, so no bar is counted in two readers' paths.
+WINDOWS = (("is_2020_2023", "2020-01-01", "2023-12-31"),
+           ("oos_2024_plus", "2024-01-01", None))
+MIN_WINDOW_BARS = 30           # below this a window is UNMEASURED, never a silent empty row
 
 
 # ---------------------------------------------------------------- engine reuse
@@ -203,6 +217,49 @@ def grid(ser):
     return rows
 
 
+def windowed(ser, windows=WINDOWS, min_bars=MIN_WINDOW_BARS):
+    """Replay the same grid on declared sub-windows of the same path.
+
+    Each window is a different reader: they bought on that window's first bar, so their
+    high-water mark starts there and their annualisation only covers their own bars.
+    A window too short to say anything is reported as unmeasured with its reason -- an
+    absent row would read as "no rule fired", which is a different claim.
+    """
+    out = {}
+    for name, lo, hi in windows:
+        sub = ser.loc[ser.index >= lo]
+        if hi:
+            sub = sub.loc[sub.index <= hi]
+        if len(sub) < min_bars:
+            out[name] = {"window": [lo, hi], "bars": int(len(sub)), "measured": False,
+                         "why": "fewer than %d bars" % min_bars}
+            continue
+        rows = grid(sub)
+        hold = rows[0]
+        fired = [r for r in rows if r["rule"] != "hold" and r["fires"] > 0]
+        worst = min(fired, key=lambda r: r["gap_pp"]) if fired else None
+        out[name] = {
+            "window": [lo, hi], "bars": int(len(sub)),
+            "start": str(sub.index[0].date()), "end": str(sub.index[-1].date()),
+            "measured": True,
+            "hold_cagr": hold["hold_cagr"],
+            "hold_maxdd": hold["follower_maxdd"],
+            "years": hold["years"],
+            "verdict": verdict_of(rows),
+            "n_rules": len(rows) - 1, "n_fired": len(fired),
+            "worst_rule": worst["rule"] if worst else None,
+            "worst_gap_pp": worst["gap_pp"] if worst else None,
+            "grid": rows,
+        }
+    return out
+
+
+def verdict_flips(full_verdict, wins):
+    """Windows whose own grid says something the full-path verdict does not."""
+    return sorted(n for n, w in (wins or {}).items()
+                  if w.get("measured") and w.get("verdict") != full_verdict)
+
+
 # ---------------------------------------------------------------- verdict
 def verdict_of(rows, tol_pp=TOL_PP):
     """What the grid says -- including the honest 'the stop helped' answers."""
@@ -288,10 +345,15 @@ def run():
         packed[name]["hold_cagr"] = rows[0]["hold_cagr"]
         packed[name]["hold_maxdd"] = rows[0]["follower_maxdd"]
         packed[name]["verdict"] = verdict_of(rows)
-        print(name, "hold %.4f  verdict %s  rules fired %d/%d"
+        packed[name]["windows"] = windowed(ser)
+        packed[name]["verdict_flips"] = verdict_flips(packed[name]["verdict"],
+                                                      packed[name]["windows"])
+        print(name, "hold %.4f  verdict %s  rules fired %d/%d  windows %s"
               % (rows[0]["hold_cagr"], packed[name]["verdict"],
                  sum(1 for r in rows if r["rule"] != "hold" and r["fires"] > 0),
-                 len(rows) - 1), flush=True)
+                 len(rows) - 1,
+                 ", ".join("%s=%s" % (n, w.get("verdict") if w.get("measured") else "UNMEASURED")
+                           for n, w in packed[name]["windows"].items())), flush=True)
 
     ctrl = _control(packed["lag0"])
     out = {
@@ -318,6 +380,15 @@ def run():
         "calibers": packed,
         "control": ctrl,
         "verdict": packed["lag0"]["verdict"],
+        "window_question": "把同一条路径按这本书自己的 IS/OOS 切两段，每段当成一个新读者"
+                           "重新入场：判词会翻吗？",
+        "windows_definition": {
+            "windows": [{"name": n, "from": lo, "to": hi} for n, lo, hi in WINDOWS],
+            "reader": "在该窗第一根 bar 买入；高水位从那天起算；年化只按该窗自己的 bar 算",
+            "min_bars": MIN_WINDOW_BARS,
+            "why": "全长判词是平盘段与快涨段的平均；止损是买给平盘段的",
+        },
+        "verdict_flips": {name: packed[name]["verdict_flips"] for name in packed},
         "readings": _readings(packed),
         "industry_reference": {
             "source": "research/BEHAVIOR_GUARDRAILS.md §0 / R1（机构台账⑦·盈米 2025）",
@@ -334,6 +405,8 @@ def run():
             "更差一点，本面未修正",
             "读者高水位从入场算起；同一条路径上换个入场日，触发次数和深度都会变——"
             "本面只报「从第一根 bar 入场」这一种，不做全起点的分布",
+            "分段窗口的读者与全长读者不是同一个人：分段年化不能相加，也不能拿去和全长"
+            "年化比大小，只能比判词",
             "池子=今天的 ETF 名单，幸存者偏差与其它 ETF 面同源",
             "同一批 K 线的多种切法，不是多次独立实验",
         ],
@@ -377,6 +450,42 @@ def _pct(x):
 
 def _pp(x):
     return "—" if x is None else "%+.2f pp" % x
+
+
+def _window_lines(out):
+    """The sub-window section: one row per declared window, then the flip sentence."""
+    L = []
+    L.append("## 同一条路径切成两段：判词会翻吗")
+    L.append("")
+    L.append("全长判词是平盘段与快涨段的平均；止损是买给平盘段的。每段当成一个新读者"
+             "（在该段第一根 bar 买入、高水位从那天起算、年化只按该段的 bar 算）：")
+    L.append("")
+    L.append("| 口径 | 窗口 | 起止 | bar 数 | 机械持有 | 最深回撤 | 触发规则 | 最差那条 | 判词 |")
+    L.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    for caliber in ("lag0", "lag1"):
+        blk = (out.get("calibers") or {}).get(caliber) or {}
+        for name, w in (blk.get("windows") or {}).items():
+            if not w.get("measured"):
+                L.append("| %s | %s | — | %d | — | — | — | — | UNMEASURED（%s） |"
+                         % (caliber, name, w.get("bars") or 0, w.get("why") or "不可测"))
+                continue
+            L.append("| %s | %s | %s..%s | %d | %s | %s | %d/%d | %s | %s |"
+                     % (caliber, name, w.get("start"), w.get("end"), w.get("bars") or 0,
+                        _pct(w.get("hold_cagr")), _pct(w.get("hold_maxdd")),
+                        w.get("n_fired") or 0, w.get("n_rules") or 0,
+                        ("%s %s" % (w.get("worst_rule"), _pp(w.get("worst_gap_pp"))))
+                        if w.get("worst_rule") else "—",
+                        w.get("verdict")))
+    L.append("")
+    flips = (out.get("verdict_flips") or {}).get("lag0") or []
+    if flips:
+        L.append("**判词翻了**：lag0 在 %s 里给出的判词与全长不同——全长那句是全窗平均，"
+                 "不是这一段读者的答案。" % "、".join(flips))
+    else:
+        L.append("**判词没翻**：两个窗口各自重放的判词都与全长一致——"
+                 "「拿住」这句不是靠快涨段撑出来的平均。")
+    L.append("")
+    return L
 
 
 def _render(out):
@@ -479,6 +588,7 @@ def _render_text(out):
     L.append("两个口径不可互换：lag0 是印在别处的那个数，lag1 是读者能成交的那个数。"
              "两条路径上重放同一张规则网，判词若一致，结论就不靠成交口径撑着。")
     L.append("")
+    L.extend(_window_lines(out))
     L.append("## 与行业读数对账")
     L.append("")
     L.append("行业台账：%s —— %s。" % (out["industry_reference"]["figure"],
@@ -568,6 +678,51 @@ def check():
                        % (caliber, block.get("verdict"), v))
         if caliber == "lag0" and v != out.get("verdict"):
             bad.append("top verdict %s != lag0 grid verdict %s" % (out.get("verdict"), v))
+
+    # 3b. each declared window is its own reader: same arithmetic, same verdict rule, and
+    # the recorded flip list must be what the windows themselves derive
+    for caliber, block in (out.get("calibers") or {}).items():
+        wins = block.get("windows") or {}
+        if not wins:
+            bad.append("%s: no window block" % caliber)
+            continue
+        for name, w in wins.items():
+            if not w.get("measured"):
+                if (w.get("bars") or 0) >= MIN_WINDOW_BARS:
+                    bad.append("%s/%s: UNMEASURED with %d bars >= %d"
+                               % (caliber, name, w.get("bars") or 0, MIN_WINDOW_BARS))
+                continue
+            g2 = w.get("grid") or []
+            if len(g2) < 2:
+                bad.append("%s/%s: window grid missing" % (caliber, name))
+                continue
+            if g2[0].get("rule") != "hold":
+                bad.append("%s/%s: first row is not the hold arm" % (caliber, name))
+            if abs(g2[0]["follower_cagr"] - (w.get("hold_cagr") or 0.0)) > 1e-9:
+                bad.append("%s/%s: window hold cagr disagrees with its own grid"
+                           % (caliber, name))
+            for r in g2[1:]:
+                want_w = r["follower_cagr"] - r["hold_cagr"]
+                if abs(r["gap_pp"] - round(want_w * 100.0, 4)) > 1e-6:
+                    bad.append("%s/%s/%s: gap_pp %r != follower-hold %r"
+                               % (caliber, name, r["rule"], r["gap_pp"],
+                                  round(want_w * 100.0, 4)))
+            v2 = verdict_of(g2)
+            if v2 != w.get("verdict"):
+                bad.append("%s/%s: recorded verdict %s but the window grid derives %s"
+                           % (caliber, name, w.get("verdict"), v2))
+            if (w.get("bars") or 0) > (block.get("bars") or 0):
+                bad.append("%s/%s: window has more bars than the whole path"
+                           % (caliber, name))
+        rec = set(block.get("verdict_flips") or [])
+        der = set(verdict_flips(block.get("verdict"), wins))
+        if rec != der:
+            bad.append("%s: recorded flips %s but the windows derive %s"
+                       % (caliber, sorted(rec), sorted(der)))
+        if (out.get("verdict_flips") or {}).get(caliber) is not None and \
+                set(out["verdict_flips"][caliber]) != der:
+            bad.append("top-level flips for %s say %s but the windows derive %s"
+                       % (caliber, sorted(out["verdict_flips"][caliber]), sorted(der)))
 
     # 4. the page must be exactly what the face renders
     page = None
@@ -683,6 +838,25 @@ def selftest():
            "arm": {"label": ARM_LABEL}, "universe": {"names": 1, "flips_repaired": 0},
            "calibers": {
                "lag0": {"bars": 2, "cutoff": "d", "verdict": "A_WASH_INSIDE_THE_FREE_LINE",
+                        "verdict_flips": [],
+                        "windows": {
+                            "w1": {"window": ["x", "y"], "bars": 2, "start": "x", "end": "y",
+                                   "measured": True, "hold_cagr": 0.1, "hold_maxdd": -0.1,
+                                   "years": 1.0, "verdict": "A_WASH_INSIDE_THE_FREE_LINE",
+                                   "n_rules": 1, "n_fired": 1, "worst_rule": "stop10_never",
+                                   "worst_gap_pp": -5.0,
+                                   "grid": [{"rule": "hold", "stop": None, "fires": 0,
+                                             "bars_out": 0, "share_out_pct": 0.0,
+                                             "hold_cagr": 0.1, "follower_cagr": 0.1,
+                                             "gap_pp": 0.0, "follower_maxdd": -0.1,
+                                             "years": 1.0},
+                                            {"rule": "stop10_never", "stop": 0.1, "fires": 1,
+                                             "bars_out": 1, "share_out_pct": 50.0,
+                                             "hold_cagr": 0.1, "follower_cagr": 0.05,
+                                             "gap_pp": -5.0, "follower_maxdd": -0.12,
+                                             "years": 1.0}]},
+                            "w2": {"window": ["y", None], "bars": 1, "measured": False,
+                                   "why": "fewer than 30 bars"}},
                         "grid": [{"rule": "hold", "stop": None, "fires": 0, "bars_out": 0,
                                   "share_out_pct": 0.0, "hold_cagr": 0.1,
                                   "follower_cagr": 0.1, "gap_pp": 0.0,
@@ -692,6 +866,9 @@ def selftest():
                                   "follower_cagr": 0.05, "gap_pp": -5.0,
                                   "follower_maxdd": -0.12, "years": 1.0}]},
                "lag1": {"bars": 2, "cutoff": "d", "verdict": "NO_RULE_IN_THE_GRID_EVER_FIRES",
+                        "verdict_flips": [],
+                        "windows": {"w1": {"window": ["x", None], "bars": 1,
+                                           "measured": False, "why": "fewer than 30 bars"}},
                         "grid": [{"rule": "hold", "stop": None, "fires": 0, "bars_out": 0,
                                   "share_out_pct": 0.0, "hold_cagr": 0.1,
                                   "follower_cagr": 0.1, "gap_pp": 0.0,
@@ -700,6 +877,7 @@ def selftest():
                        "recomputed_cagr": 0.1, "recomputed_cutoff": "d", "gap_pp": 0.0,
                        "verdict": "CONTROL_REPRODUCED"},
            "verdict": "A_WASH_INSIDE_THE_FREE_LINE",
+           "verdict_flips": {"lag0": [], "lag1": []},
            "readings": {"n_rules": 1, "n_fired": 1, "worst_rule": "stop10_never",
                         "worst_gap_pp": -5.0, "best_rule": "stop10_never", "best_gap_pp": -5.0,
                         "deepest_follower_maxdd_pct": -12.0, "hold_maxdd_pct": -10.0,
@@ -712,6 +890,39 @@ def selftest():
 
     # 9. the 'newhigh' mode cannot re-enter on a falling book
     ok(patience(ser, 0.10, mode="newhigh")["bars_out"] > 0, "newhigh re-entered on a fall")
+
+    # 10. a window is its own reader: the slice must reproduce hold_of on that slice, and
+    # the declared windows must partition the path without counting a bar twice
+    idx = _synth_path(np.zeros(120)).index
+    full = _synth_path(np.concatenate([np.linspace(1.0, 1.10, 60),
+                                       np.linspace(1.10, 1.40, 60)]))
+    wins = windowed(full, (("a", str(idx[0].date()), str(idx[59].date())),
+                           ("b", str(idx[60].date()), None)))
+    ok(set(wins) == {"a", "b"} and all(w.get("measured") for w in wins.values()),
+       "declared windows not both measured: %r" % (list(wins),))
+    ok(sum(w["bars"] for w in wins.values()) == len(full),
+       "windows do not partition the path: %r" % ([w["bars"] for w in wins.values()],))
+    sub_a = full.loc[full.index <= idx[59]]
+    ok(abs(wins["a"]["hold_cagr"] - hold_of(sub_a)["hold_cagr"]) < 1e-12,
+       "window hold cagr is not the slice's own hold cagr")
+
+    # 11. a window that agrees with the full verdict is not a flip; one that disagrees is
+    flatish = _synth_path(np.concatenate([np.ones(40), [0.80] * 5,
+                                          np.linspace(0.81, 0.84, 40)]))
+    idxf = flatish.index
+    w2 = windowed(flatish, (("flat", str(idxf[0].date()), str(idxf[39].date())),
+                            ("rest", str(idxf[40].date()), None)))
+    ok(w2["flat"]["measured"] and w2["flat"]["verdict"] == "NO_RULE_IN_THE_GRID_EVER_FIRES",
+       "flat window verdict wrong: %r" % (w2["flat"].get("verdict"),))
+    ok("flat" in verdict_flips("EVERY_RULE_IN_THE_GRID_COSTS", w2),
+       "a disagreeing window must be named a flip")
+    ok(verdict_flips("NO_RULE_IN_THE_GRID_EVER_FIRES", {"flat": w2["flat"]}) == [],
+       "an agreeing window must not be called a flip")
+
+    # 12. too short is UNMEASURED with its reason, never a silent empty row
+    w3 = windowed(full, (("tiny", str(idx[0].date()), str(idx[2].date())),))
+    ok(w3["tiny"]["measured"] is False and "bars" in (w3["tiny"].get("why") or ""),
+       "short window not reported as unmeasured with a reason: %r" % (w3["tiny"],))
 
     print("selftest %d/%d PASS" % (ok_n, ok_n + len(fail)))
     for f in fail:

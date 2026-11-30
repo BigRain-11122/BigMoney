@@ -2502,6 +2502,17 @@ LEGS = [
      ["python", "scripts/etf_book_live_size_provenance.py", "run"]),
     ("live_size_provenance",
      ["python", "scripts/etf_book_live_size_provenance.py", "--check"]),
+    # r2333: this face reproduces the book's beta on two panel sims and publishes the graded
+    # arm that `etf_book_size_rulers_decision` copies its identity from -- but no leg ever
+    # wrote it, and its `--check` used to print the receipt and return 0 no matter what was
+    # on disk. On 2026-11-30 it still read `published_path_beta` 0.43624 for 2026-11-27 while
+    # the ticket in force was priced on 0.437991, so the size-rulers face published
+    # IDENTITY_BROKEN that its own check could not reproduce (two smoke reds, r1850 family).
+    # It now sits right after the provenance writer it reads, with a 0.2s ticket probe in
+    # front of the ~60s rebuild (r1345: pay the writer only when the probe says STALE).
+    ("etf_book_class_beta_split",
+     ["python", "scripts/etf_book_class_beta_split.py", "--check"],
+     ["python", "scripts/etf_book_class_beta_split.py", "run"]),
     # r1480: every sheet this book publishes assumes it is filled at the open of the very
     # bar it was decided on, and nothing had ever priced being late. This leg re-derives
     # the published delay/punctuality receipt from its own cells (control reproduces the
@@ -2798,6 +2809,15 @@ LEGS = [
     ("etf_nobond_ticket",
      ["python", "scripts/etf_book_nobond_ticket.py", "check"],
      ["python", "scripts/etf_book_nobond_ticket.py", "run"]),
+    # r2335: r2334 priced the reader's own stop-loss on this book's frozen path and published
+    # it with no chain leg -- the r1282 orphan class from birth: the face would keep quoting
+    # one bar's path while the book reprices on every panel advance. It reads etf_nobond_vt's
+    # published cagr as its control, so it sits after that writer. check is a face-only
+    # recompute (~0.1s, no panel, no network); a moved upstream prints STALE and pays for
+    # `run` (both calibers rebuilt through the production engine, ~2 min, no network).
+    ("holder_patience",
+     ["python", "scripts/etf_book_holder_patience.py", "check"],
+     ["python", "scripts/etf_book_holder_patience.py", "run"]),
     # r2174: the blend face printed a split and a minimum wallet, but no order list -- and
     # its printed minimum (86,167) is one yuan short: at that wallet the CB sleeve budgets
     # 25,850.10 against a 25,850.20 lot rung and silently drops a name. This leg prices one
