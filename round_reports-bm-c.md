@@ -4721,3 +4721,19 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - 自捕二（预提交爪抓到的，不是我发现的）：我先手写 `vram_free_gb/vram_free_mb`，散文键 `GPU空闲VRAM` 仍是上一轮的 13.4 GB；`PRE-COMMIT CLAW` 判 `spread_mib 358.4` 并拦下提交——r1909「同一测量在一张面上有几个拼写/几层嵌套」的老账。正法＝`python Tools\gpu_face.py apply` 一次探针重述整族（39 键 + 散文 + cpu/ram 族一起），accepted 后 GPU 面 12% / 2817 MiB used / 13.2 GB free 全族一致。教训：**手写心跳里的 GPU/RAM 数字等于自己造一张无主面，一律走 gpu_face/heartbeat_write 正门**。
 - S7：`Bigmoney-IterationLoop`（下次 23:45）与 `Bigmoney-LoopWatchdog`（下次 23:42）均在位 → no-op（轮体在飞，重注册会掐断）；pre-commit 爪在工作（本轮拦下一次真缺陷，见上），pre-push 爪放行。
 - 送达核验：commit `4419c9c84a` 已推 origin/main（`bc40fe557a..4419c9c84a`），fetch 后 **AHEAD=0 / BEHIND=0**；`git ls-tree -r origin/main` 见 `scripts/paper_recon_reader_clock.py`、`results/paper_recon_reader_clock.json`、`research/PAPER_RECON_READER_CLOCK.md`、`results/paper_export/export-2026-11-30.json`。**本地未达 origin commit 数=0**。
+
+## r2339 · 2026-11-30 23:54（bm-c）竞争窗新增面：159xxx 的 8–14% 溢价是净值陈旧，不是份额折算
+
+- S0：leet/machine.json=bm-c；
+epo_write_contention rc=3 CONTENTION（peer pid 52748 活跃，89 个共享面在本轮开始前被它写过、重叠窗 0 写）→ 本轮只落新增文件面，禁改共享面、禁重跑 S6 链。证据 
+esults/_repo_write_contention.bm-c.json。孤儿面：py_faces=13 / orphans=6（multiprocessing spawn 子进程、父进程已死、CPU 零增长），按 r340 活性律只报告未收编。
+- 产品（研究/数据）：回答 state-bm-c.json next (c) 悬置问题——「159xxx 8–14% 溢价簇」是份额折算还是陈旧板值。新面 scripts/etf_premium_nav_carry_audit.py + 
+esults/etf_premium/nav_carry_audit.json + 
+esearch/ETF_PREMIUM_NAV_CARRY.md。
+- 判词 CLUSTER_MIXED（2026-11-27 快照）：22 只腿落在 8–14% = **15 只 STALE_NAV_CARRY（假溢价=当日涨幅）+ 7 只 PERSISTENT_PREMIUM（跨境限购真溢价，历史中位 4.55–9.24%）+ 0 份额折算 + 0 不可判**。最干净的锚：159915 前一日溢价 0.55%、当日日线 +11.46%、上游净值仍是前一日值 → 读数 12.08%，用价格涨幅除回后 0.56%，与前一天吻合。
+- 机制：IOPV 面按 T-1 净值定价，大涨日把当日收益读成溢价；判据比「净值涨幅/价格涨幅」的比例而不是净值绝对值（159949 净值动 0.61% 对上价格 12.72% 仍是 carry）。
+- 自踩两次（都被自检当场抓住）：①首版把「份额折算」设成第三类，自检立刻证明它在 8–14% 带内不可达（同比例跳变不改溢价）→ 删除该类并写明理由；②首版判据用净值绝对值 0.2% 门，把 0.62% 净值噪声判成「净值跟上了」→ 改为比例门 0.5。
+- 证据：selftest 5/5 OK（carry 必须被校正回 0.55%、同读数但净值跟着动必须给相反判词、单快照必须「不可判」、空带必须 NO_CLUSTER、历史常驻必须与 carry 分开）；
+un rc0；check rc0 从面板重算逐字比对；全市场 48 只 ≥8% 腿中 159 族 14 只、跨境 34 只，两类分开印。
+- 未验证：全量冒烟未跑（该面暂未接链腿，CONTENTION 轮按律不碰共享面）；Q3 之前的历史快照只有 14 个，「常驻溢价」判据样本短，跨境结论另由 r1463 溢价泄漏面独立佐证。
+- 本地未达 origin commit 数=0（commit 后 fetch + ls-tree 自证）。
