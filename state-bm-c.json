@@ -1,10 +1,10 @@
 {
  "?λ": "healthy",
- "CEO 三行": "当前活＝把「读者自己那条止损」定价：机械持有 11.37%/年，止损族全为负差，-5% 线来回 11 次反而更深｜最近实物＝research/ETF_BOOK_HOLDER_PATIENCE.md + results/etf_book_holder_patience.json（selftest 16/16·check rc0·控制臂复现 0.0047pp，2026-11-30T22:2x）｜下个里程碑＝把这句写进 CEO 页的「怎么拿」一节，并与 BEHAVIOR_GUARDRAILS 的 -7.43% 行业读数并列（≤48h）",
- "active_lane": "product: the commodity book's capital line -- what it costs to hold the rule",
+ "CEO 三行": "当前活＝把「拿住别停损」放到这本书 2020 年前那条路径上重放，看它是书的性格还是行情的性格｜最近实物＝research/ETF_BOOK_HOLDER_PATIENCE_PRE2020.md + results/etf_book_holder_patience_pre2020.json（selftest 8/8·check rc0·控制臂两窗复现 0.0000pp，2026-11-30T22:54）｜下个里程碑＝接 S6 链腿+冒烟腿并在干净轮把「停损可以、never 不行」写进 CEO 页「怎么拿」一节（≤48h）",
+ "active_lane": "product: risk/behaviour -- is 'hold, do not stop' a property of the book or of 2020+?",
  "activity": "r2334 (contention, new-file-only): landed etf_book_holder_patience -- the first face that prices the reader's own rule instead of the book. Control arm reproduces published nobond_vt08 (11.3747% vs 11.37%, same cutoff). 8 of 20 rules fire; all fired arms lose; the 12 never-firing arms simply mean this book never gave a -12% reader a reason to sell.",
- "activity_now": "PRODUCT(risk/behaviour): the book's frozen path replayed through a holder who redeems at -X% from their OWN high -- every rule that fires costs money, the -10% line fires once and costs 0.11pp/yr at best and 6.56pp/yr if they never come back, and the -5% line churns 11 times for -4.17pp/yr while ending DEEPER (-14.49% vs -10.21%)",
- "activity_now_round": 2334,
+ "activity_now": "PRODUCT(risk/behaviour): the published 'hold, do not stop' verdict replayed on the pre-2020 book -- it FLIPS. 2015-2019 (5.98%/yr, -16.06% dd) 16/20 rules fire and the best (stop10_cool63) is +0.48pp/yr with a shallower -15.12% dd, while stop5_cool63 cuts the drawdown to -11.74% for only -0.25pp -> SOME_STOP_HELPS. 2020+ (11.37%/yr) 8/20 fire and every one of them costs -> EVERY_RULE_IN_THE_GRID_COSTS. Read together: what kills the reader is not the stop, it is NEVER COMING BACK (never-mode is -4.71..-6.18pp pre and -6.56..-12.40pp post; the worst sits out 99.1% of the path). Both windows are native runs (2015 and 2020): slicing the 2015 run at 2020 prices a different book by 0.40pp, published as path_dependence. Controls reproduce pre_vt08 5.9787% vs 5.98% and nobond_vt08 11.3747% vs 11.3747% (0.0000pp). selftest 8/8, check rc0, two negative controls (hand-edited page digit rc3, cutoff 11-27 rc3 STALE). NOT wired to the S6 chain or smoke (contention rc3: peer pid 52748 alive, shared faces off-limits this round).",
+ "activity_now_round": 2336,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -1866,7 +1866,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2335,
+ "round_no": 2336,
  "round_no_bm_c": 2330,
  "round_no_label": "r2176",
  "round_no_landed": 2028,
@@ -3056,6 +3056,21 @@
   "consequence": "new-file-only; S6 chain and full smoke not run"
  },
  "orphan_face_r2334": {
+  "py_faces": 13,
+  "orphans": 6,
+  "report": "results/_orphan_face_probe.bm-c.json"
+ },
+ "通过_r2336": "machine.json=bm-c - contention rc=3 CONTENTION (peer interactive pid=52748 alive 2867min, 81 peer-only shared writes, 0 in overlap) -> new-file faces only. PRODUCT: etf_book_holder_patience_pre2020 -- the published verdict EVERY_RULE_IN_THE_GRID_COSTS does NOT survive the pre-2020 book. 2015-2019 (pre_vt08, 5.98%/yr, -16.06% dd): 16 of 20 rules fire, best is stop10_cool63 +0.48pp/yr at -15.12% dd (hold -16.06%), stop5_cool63 cuts the drawdown to -11.74% for -0.25pp -> SOME_STOP_HELPS. 2020+ (nobond_vt08, 11.37%/yr, -10.21%): 8 of 20 fire, every one costs, worst stop5_never -12.40pp sitting out 99.1% of the path -> EVERY_RULE_IN_THE_GRID_COSTS. Verdict VERDICT_DEPENDS_ON_THE_WINDOW. The transferable reading: never-coming-back is the destructive rule in BOTH windows (-4.71..-6.18 / -6.56..-12.40pp), while stop-plus-cooling is mildly positive in the flat book and mildly negative in the trending one. Two native runs, not one sliced: the vol target is path dependent -- post-window read off the 2015 run is 11.77% vs 11.3747% native (0.40pp), published as path_dependence so the control arm cannot go false-red. Controls: pre 0.059787 vs published 0.0598 (-0.0013pp); post 0.113747 vs published 0.113747 (0.0000pp). Evidence: selftest 8/8, run rc0, check rc0, two negative controls (page digit -> rc3 names the block; cutoff 11-27 -> rc3 STALE) both restored. NOT done: no S6 chain leg and no smoke leg (both are shared faces; contention) -- the r1282 orphan gap is recorded here, wiring is the next clean round's job; full smoke and the 429-leg chain not run; CEO page 'how to hold it' section untouched (shared face). attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed) - py_watermark py_low_with_work_cands (py 3.7% but astock_daily refresh lock in flight + local batch running = white-listed idle) - orphans=6 (spawn children, DEAD parents, r340 report only) - decisions.md 250,586B sha 79e3083b85c1 == watermark (zero new) - orders 119 vs ack 337 -> 0 unacked - fleet/inbox empty.",
+ "contention_r2336": {
+  "verdict": "CONTENTION",
+  "rc": 3,
+  "evidence": "results/_repo_write_contention.bm-c.json",
+  "peer_pids": [
+   52748
+  ],
+  "consequence": "new-file-only; S6 chain and full smoke not run"
+ },
+ "orphan_face_r2336": {
   "py_faces": 13,
   "orphans": 6,
   "report": "results/_orphan_face_probe.bm-c.json"

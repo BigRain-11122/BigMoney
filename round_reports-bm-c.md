@@ -4680,3 +4680,13 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - 竞争探针：**rc0 PEER_IDLE_ALIVE**（对端 pid 52748 idle，168 处共享面写入全在本轮开始前，重叠窗 0）→ 本轮允许碰共享面。孤儿面=6（13 个 py 面里的 multiprocessing spawn 子进程，父 DEAD、CPU 增量 0，按 r340 只报不收）。
 - watermark verdict：绿（red=false）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；fleet/orders 119 件 vs 心跳 ack → **未回执 0**；inbox 无未读。
 - 本地未达 origin commit 数=0（轮首 fetch 后 AHEAD=0/BEHIND=0；轮末由送达核验行自证）。
+
+- **2026-11-30 23:02 · r2336（bm-c）**｜做了什么：把「拿住别停损」这句判词放到这本书 2020 年前的那条路径上重放一次，看它是书的性格还是行情的性格。两窗各原生起跑（2015-01 / 2020-01，vol target 路径依赖，切片会量错书：11.77% vs 11.37% 差 0.40pp 已随面发布）。
+- 判词：**VERDICT_DEPENDS_ON_THE_WINDOW**。2020 前（5.98%/年、最深 -16.06%）16/20 条规则被触发，最好 `stop10_cool63` +0.48pp/年、`stop5_cool63` 把最深压到 -11.74% 只付 -0.25pp → `SOME_STOP_HELPS`；2020 后（11.37%/年、最深 -10.21%）8/20 条触发、每条都扣钱 → `EVERY_RULE_IN_THE_GRID_COSTS`。
+- 两段并排得到的、比原来更准的一句：**致命的不是停损，是「割了就不回来」**——`never` 模式两段都灾（-4.71~-6.18pp / -6.56~-12.40pp，最惨者 99.1% 时间在场外），而冷却后回来在 2018 那种年份小赚、2020 后小亏。
+- 最近实物：`research/ETF_BOOK_HOLDER_PATIENCE_PRE2020.md`（渲染块 + 读数 + 用法）+ `results/etf_book_holder_patience_pre2020.json`（2026-11-30T22:54）+ `scripts/etf_book_holder_patience_pre2020.py`。
+- 验证：`selftest 8/8 PASS`（四分支可达 + 端到端点火 + 窗切片不重叠不遗漏 + 短窗 UNMEASURED + 各窗吃自己路径 + 判词句三分支 + 手改一位必须红 + 控制臂越线必须红）；`run` rc0（控制臂 2020 前 5.9787% vs 已发布 5.98%、2020 后 11.3747% vs 已发布 11.3747%，差 0.0000pp）；`check` rc0；**负控 2 枚**（页改一位 → rc3 点名页块；cutoff 改 11-27 → rc3 且 STALE 分支真的说话），两次都从备份还原后复绿。
+- 未做（如实）：**未接 S6 链腿与冒烟腿**——本轮竞争探针 rc3 CONTENTION（对端 pid 52748 interactive 存活、81 处共享面写入全在本轮开始前），按 r1907/r1927 同树多宿主律只做新增文件面，`Tools/s6_chain_bmc.py` 与 `smoke_test.py` 都是共享面，留待下一个干净轮接线（r1282 孤儿面缺口已如实登记）。全量冒烟/全链未跑；CEO 一页纸「怎么拿」一节未改（同属共享面）。
+- 卫生腿：`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）rc0；`py_watermark probe` verdict `py_low_with_work_cands`（py 3.7%，但 astock_daily refresh 锁在途+本地批在飞=§四白名单内的合法 idle）。
+- 竞争探针：**rc3 CONTENTION**（对端 pid 52748 存活 2867min、81 处 peer-only 共享面写入、重叠窗 0）→ 本轮只落地新增文件面。孤儿面=6（13 个 py 面里的 multiprocessing spawn 子进程，父 DEAD、CPU 增量 0，按 r340 只报不收）。
+- watermark verdict：绿（red=false）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；fleet/orders 119 件 vs 心跳 ack → **未回执 0**；inbox 无未读。
