@@ -4497,3 +4497,10 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 3. `etf_book_atlas_family` + `etf_book_phase_atlas_arms` 是同一件事的两面（3 臂停在旧世界）——一次重烧解决两红，预算 ~20 分钟，放无冒烟窗
 
 **本地未达 origin commit 数**：0（开工 `git rev-list --count HEAD..origin/main` = 0；本轮提交后 push 成功 `579046817f`）
+
+**冒烟终局（首段写完之后才收的，如实补齐）**
+- `results/_smoke_r2325.out.txt` → **818/820 PASS, 2 FAIL**，墙钟 1898.9s（15:0x 完成，收轮时先按「未完成」记，此处更正）
+- 两条红**都是本轮自己跑链造成的面移动/机器忙，重跑即绿**，不认领为缺陷：
+  1. `toll-ladder verdict is recomputable from the arm faces` —— 链里 `etf_book_atlas_family` 跑了 1184s 并重烧了 `cost0`(14:25) / `cost05`(14:32) 两个臂面，而阶梯面还是 10:07 的旧版，前两档复算得 7.38/6.03 而面里记 6.84/6.005（r1311 族「面记的字节不是盘上的字节」）。重跑 `etf_book_atlas_toll_ladder.py run`（0 秒）后逐档复算**逐位一致**，判据 FINAL True；新读数 **break-even 从 0.657bp 抬到 2.245bp**，spread@8bp 5.541 vs band 6.693，判词仍 `ORDERING_IS_A_TOLL_ARTEFACT`
+  2. `e97 sign-growth gate (crossing detection contract)` —— 冒烟里 300.2s 超时（腿 ceiling 180s），单独跑 **62s rc0、129/129 PASS**。超时来自本轮冒烟与 1184s 链腿同机并行
+- 教训（写进下轮）：**别在有 19 分钟重烧链腿在跑的时候同时起全量冒烟**——两条假红都出自这一次叠加
