@@ -3076,6 +3076,16 @@ LEGS = [
     ("divlowvol_rebalance_gap",
      ["python", "scripts/divlowvol_rebalance_gap.py", "check"],
      ["python", "scripts/divlowvol_rebalance_gap.py", "run"]),
+    # r2324: r2323's own next-pointer said the same hole would reopen on 2026-12-01 --
+    # `data/cache/p1c_local` is materialised by hand (186s) and `materialize` treats
+    # "meta present" as done, so new daily bars would leave the picks ranking old
+    # prices while their as_of looked current.  `divlowvol_panel_freshness` answers
+    # that from outside the cache (source's newest bar vs the panel's own cutoff);
+    # its check is a JSON read plus one progress file (sub-second), so the 186s
+    # rebuild is paid on exactly the trips where a bar actually landed.
+    ("divlowvol_panel_freshness",
+     ["python", "scripts/divlowvol_panel_freshness.py", "check"],
+     ["python", "scripts/divlowvol_panel_freshness.py", "run"]),
 ]
 
 

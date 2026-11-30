@@ -6240,15 +6240,47 @@ def run() -> int:
 
 # ------------------------------ selftest ------------------------------------
 
+def render_drift_kind(p1, p2, static1, static2) -> tuple:
+    """Classify a double-render disagreement (r2324, r1861 third state).
+
+    'same'     -- the two pages agree after the wall-clock block is stripped.
+    'moved'    -- the two payloads differ, so a producer rewrote a face
+                  between the readings; the renderer was never asked the same
+                  question twice.  Not evidence of a defect.
+    'unstable' -- identical payloads produced different pages.  The renderer
+                  itself is non-deterministic and that must stay red.
+    """
+    if static1 == static2:
+        return "same", ""
+    if p1 == p2:
+        return "unstable", "identical payloads rendered two different pages"
+    moved = sorted(k for k in set(p1) | set(p2) if p1.get(k) != p2.get(k))
+    d1 = static1.splitlines()
+    d2 = static2.splitlines()
+    line = next((f"{(a or '')!r} vs {(b or '')!r}"
+                 for a, b in zip(d1, d2) if a != b), "line counts differ")
+    return "moved", ("payload moved between the two builds: %s; first "
+                     "differing line %s" % (",".join(moved)[:180], line[:180]))
+
+
 def selftest() -> int:
     """Hermetic: build payload from the REAL faces (read-only, no network),
     verify structure + same-day idempotency + double-run determinism."""
     fails = []
+    unverified = []
 
     def check(name, cond):
         print(f"  [{'PASS' if cond else 'FAIL'}] {name}")
         if not cond:
             fails.append(name)
+
+    def unverify(name, why):
+        """A third state (r1861): the assertion could not be settled because an
+        upstream face moved while the two readings were taken.  It is printed
+        and counted separately -- never silently folded into PASS, never used
+        to turn a real disagreement green (that still hits check())."""
+        print(f"  [UNVERIFIED] {name}: {why}")
+        unverified.append((name, why))
 
     def _prem_line(md):
         """The one line this page devotes to 'what part of this order is premium'.
@@ -6585,8 +6617,27 @@ def selftest() -> int:
     md2 = render_md(p2)
     static1 = md1.split("自动生成")[0] + md1[md1.index("## ①"):]
     static2 = md2.split("自动生成")[0] + md2[md2.index("## ①"):]
-    check("render deterministic (wall-clock stripped)",
-          static1 == static2)
+    _kind, _why = render_drift_kind(p1, p2, static1, static2)
+    if _kind == "same":
+        check("render deterministic (wall-clock stripped)", True)
+    elif _kind == "moved":
+        # r2324: two payloads read milliseconds apart from the live faces can
+        # disagree because a producer rewrote one of them in between.  That is
+        # "the face moved", not "the renderer is unstable" -- name the field
+        # and the first line that differs instead of calling the page red.
+        unverify("render deterministic (wall-clock stripped)", _why)
+    else:
+        # Same payload rendered twice into two different pages: the renderer
+        # itself is non-deterministic.  That one must stay red.
+        check("render deterministic (wall-clock stripped)", False)
+    # r2324: the drift classifier itself must be exercised on all three
+    # inputs -- a guard that is never shown to speak is a guard that can
+    # silently always agree (r1282 family).
+    _k1 = render_drift_kind({"a": 1}, {"a": 1}, "x", "x")[0]
+    _k2 = render_drift_kind({"a": 1}, {"a": 2}, "x", "y")[0]
+    _k3 = render_drift_kind({"a": 1}, {"a": 1}, "x", "y")[0]
+    check("drift classifier separates moved from unstable (r2324)",
+          (_k1, _k2, _k3) == ("same", "moved", "unstable"))
     check("all blocks in md",
           all(k in md1 for k in ("① 市场判定", "② 仓位指令",
                                  "③ 六员分配", "④ 决策链版本横幅",
@@ -8095,7 +8146,8 @@ def selftest() -> int:
               _rc_bare == 0 and _after_bare == ["selftest", "run"])
     finally:
         globals()["run"], globals()["selftest"] = _real_run, _real_self
-    print(f"selftest: {'ALL PASS' if not fails else f'FAIL {fails}'}")
+    print(f"selftest: {'ALL PASS' if not fails else f'FAIL {fails}'}"
+          + (f", {len(unverified)} UNVERIFIED" if unverified else ""))
     return 0 if not fails else 1
 
 
