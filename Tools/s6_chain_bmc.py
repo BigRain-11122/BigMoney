@@ -2969,6 +2969,16 @@ LEGS = [
     ("import_git_coverage",
      ["python", "scripts/import_git_coverage.py", "check"],
      ["python", "scripts/import_git_coverage.py", "run"]),
+    # r2332: r2331 changed the panel boundary and could only promise that "faces with their
+    # own parity legs will name themselves on the next check". That is a promise, not a
+    # measurement, and nobody had ever asked the family at once. This leg asks: 199 committed
+    # scripts import the panel builder, 81 of them expose a cheap `check`, and the face prints
+    # what each one says -- stale / ok / failed-without-a-drift-word / too slow to answer.
+    # The probe is the face's own check (~0.2s); the writer costs ~100s (81 subprocesses, no
+    # network, no panel build) and only runs when the census no longer describes the tree.
+    ("panel_consumer_staleness",
+     ["python", "scripts/panel_consumer_staleness.py", "check"],
+     ["python", "scripts/panel_consumer_staleness.py", "run"]),
     # r2213: the premium book's NAV board is one batch stamp for 1,676 rows with no per-row
     # date, so "which day is this number from" used to be answered by trusting a label. This
     # face asks each instrument's own price path instead. The probe is local (~2s, re-derives

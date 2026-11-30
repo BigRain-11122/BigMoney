@@ -4638,3 +4638,22 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - `pool_dualrun_reconcile run`：**ZERO-DRIFT**（747 条，连绿 streak 51，cutoff 2026-11-26T10:24:50+0800）rc0。
 - attrition 守卫：**CLEAN**（4 账本，3 处历史缩行 healed）rc0。
 - 送达核验：push 后 fetch，origin/main tip = HEAD = `12e93b8ff6`（ahead 0 / behind 0）；`ls-tree` 见 `qa/panel-refuses-slices-r2331.md`、`results/etf_book_order/TICKET-2026-11-30.json`、`results/etf_nobond_vt.json`、`scripts/etf_composite_pf.py` 四件在 origin 树。**本地未达 origin commit 数=0**。
+
+### r2332 · bm-c · 2026-11-30T20:30:00+08:00
+- **当前活**：把 r2331 留下的那句「自带 parity 腿的面下次 check 会点名」变成一次真的逐个去问——199 个吃面板的脚本，逐个跑它自己的 check。
+- **最近实物**：`scripts/panel_consumer_staleness.py` + `results/panel_consumer_staleness.json` + `results/panel_consumer_staleness.md` + `research/PANEL_CONSUMER_STALENESS.md` + `qa/panel-consumer-staleness-r2332.md`（2026-11-30 19:30，面板尾 bar 2026-11-30）。
+- **下个里程碑**：把 20 个陈旧面中 13 个有链腿的收掉 + 修 3 个不喊 STALE 的 check 措辞（≤48h）。
+
+- watermark verdict：绿（red=false lane=healthy）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；orders.md `9ff2f31c4d38`（115,550B）未变；fleet/orders 119 件 vs 心跳 ack 337 → **未回执 0**（按正典口径逐件核，非自造键比较）。inbox 无未读。
+- 竞争探针：**rc0 PEER_IDLE_ALIVE**（3 宿主存活但都 idle：pid 52748 cpu 0.016s/3s、pid 75628 起于 19:04、本窗 75524；peer 的 47 处共享面写入**全在本轮开始前**，重叠窗 0）→ 本轮允许碰共享面。孤儿面=**6**（十个 py 面里六个 multiprocessing spawn 子进程：父进程 DEAD、20 秒 CPU 增量 0.0、龄 35 分钟）——按探针默认只读上报，未击杀。
+- **产品（新面 + 链腿）**：`scripts/panel_consumer_staleness.py`（run / check / selftest）——不问 mtime（r1311 邻坑：写过不等于对、没动不等于错），逐个跑消费者**自己的 check**，按链真正认的词汇分桶（r1850/r1934：只有 `STALE` / `face missing` 才算漂移、才配拿到重derive）。
+- **读数（cutoff 2026-11-30，101.4s，零网络零面板构建）**：199 个 importer / **81 个能问** / 73 个在 45s 内答 / **ok 50 · stale 20 · 三无标签 3 · 太慢 8**；118 个 importer 根本没有 check 分支（如实印成 consumers_without_check，不当成干净）。20 个陈旧面里 13 个在链文本里被点到，7 个**一次都没被链提到**（defensive_ruler_flip_subperiods / entry_window_yield / instrument_concentration / k_identity_bar / universe_leg_impact / class_label_audit / paper_marks）。
+- **三个陈旧面永远不会被自愈**：`bootstrap_ci`（"maxdd does not match the reference face"）、`capacity_at_size`（中文措辞 + 乱码 `闈㈠洖绛旂殑鏄?`——子进程按控制台代码页编码，读者读不出来的漂移句等于没有）、`universe_leg_audit`（"evidence_tail '2026-11-27' -> '2026-11-30'"）——都因为上游动了而红，却都不喊 `STALE`，`run_leg` 不会付重derive。修法在句子不在数据。
+- **八个 check 贵得像一次 run**（45s 内不答）：bench_cash_window_sensitivity / bench_defensive_sleeve_vehicle / band_ruler / cadence_start_dates / calendar_book / cost_tape / permission_persistence / skip_the_exit——r1935 再现：问一句「你过期了吗」的价钱等于重derive，链就没有便宜的问题可问。
+- **本轮真修的一个面**：`etf_book_year_gate` 在 2026-11-30 面板上重derive（56s）→ **ADMIT**，OOS 夏普 1.7317（线 0.7）、扣费后 CAGR 11.37%（线 6.0%）、caliber `CALIBER_KEEPS_Y4`（lag0 top2 71.35 / lag1 74.56 / gap 3.21pp）。
+- **接了链腿**：`Tools/s6_chain_bmc.py` 新增 `panel_consumer_staleness`（probe=本面自己的 check 0.6s，writer=101s 家族走查只在普查不再描述这棵树时才付钱），`--only` 跑 **1/1 rc0**。
+- **自检 15/15 PASS**（含负控：lane 尾推进→rc3、桶表与自身行矛盾→rc3、面板模块哈希变→rc3；另有「GBK 子句能解码」腿，正是为 capacity_at_size 的乱码写的）。
+- **S1 全量冒烟（本轮真跑完）**：`results/_smoke_r2332.log`，**820 腿 1171.5s，60 FAIL**，其中 25 条明写 2026-11-27/stale 原因——正是本面量到的那一族；红数**未宣称下降**。
+- **未做（如实）**：S6 全链 429 腿未跑；`etf_book_width_return` 重derive 超 150s 未完成（仍留在 stale 名单）；`etf_book_size_rulers_decision` 重derive 后自相矛盾——收据写 `IDENTITY_BROKEN` 而它自己的 check 复算 `SIZE_IS_A_RULER_CHOICE`（r2207/r2208 关过的 band_ruler/k_grid 身份族被 11-30 面板变更重新打开），属缺陷不属漂移，未修；3 个无标签 check 的措辞与 8 个慢 check 的便宜问法留待下轮。
+- 任务面（S7）：未重注册循环任务（对端窗口轮体在飞，重注册会掐断在飞轮）；两任务登录方式仍是 InteractiveToken（P0 待提权，承前）。
+- 送达核验：commit 后 push 并 fetch 自证（见下轮 addendum 行）。
