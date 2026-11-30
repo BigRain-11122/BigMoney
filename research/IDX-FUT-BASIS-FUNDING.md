@@ -10,6 +10,8 @@
 
 <!-- IDX-FUT-BASIS-FUNDING:BEGIN -->
 
+> 工作银行行：cell `basis_timing_funding_impact` · type `futures` · rule `basis_timing_net_costs` · cutoff 2026-11-27 · **GO_SURVIVES_THE_TWO_COSTS**
+
 ## 一句话
 
 扣掉保证金资金成本（GC001，12% 保证金率）与本策略自己的年换手冲击之后：IC 毛 +11.02% → 净 +10.76%（资金 -0.090% / 冲击 -0.145%）；IM 毛 +10.19% → 净 +9.99%（资金 -0.078% / 冲击 -0.106%）。两项成本合计只吃掉毛收成的 +2.1%——**卡住的不是成本，是资本**：100 万离 IC 首档 1,159,599 元还差 159,599 元。
@@ -22,6 +24,8 @@
 | IM | +10.19% | +9.60% | -0.078% | -0.106% | **+9.99%** | 1.8% | **GO_SURVIVES_FUNDING_AND_IMPACT** |
 
 读法：资金成本按 `保证金率 × GC001 年化 × 持仓权重` 计，口径是**占名义的 pp/年**，所以能和同样按名义计的 carry 直接相减；冲击成本用 `results/bench_impact_curve.json` 已在 1M 书上定好价的每边 bp（半价差+冲击），乘以本策略自己的年换手。
+
+**成本率**（佣金／资金／冲击，pp·年⁻¹）：IC -0.700%／-0.090%／-0.145% → -0.935%；IM -0.536%／-0.078%／-0.106% → -0.720%。佣金侧 1.5 bp/边，来源 `bench_basis_timing_size.COST_BP_SIDE -- the rate the published GO was charged (cell card cost_bp_side = 1.5)`。
 
 ## 2. 每边的钱到底花在哪（k 的三档全印）
 

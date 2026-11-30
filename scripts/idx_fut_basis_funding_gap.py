@@ -218,6 +218,7 @@ def price_product(code, ser, impact):
     out["published_assumption_ann_pct"] = annualise(
         [gross[k] - pub_cost[k] for k in range(len(gross))])
     out["funding_pp"] = per_year_pp([x or 0.0 for x in funding])
+    out["commission_pp"] = per_year_pp(pub_cost)
 
     rows = {}
     full_funding = funding_series_full_notional(ser)
@@ -293,13 +294,53 @@ def capital_block(code, impact, capital_face):
     return blk
 
 
+def cost_block(p):
+    """The cost rate in the shape a guard can read and in the units a reader needs.
+
+    ``scripts/block_board.py::cost_stamp_problem`` accepts a ``cost`` block whose ``basis``
+    names its unit.  This face charges three different things, and only one of them is a
+    fixed per-side bp (the commission the published GO was already charged).  So the block
+    names that unit honestly and prints the funding and impact lines beside it instead of
+    dressing them up as bp -- the row was red for a year because the number existed one
+    level down and no reader could find it (r1782 family).
+    """
+    per = {}
+    for code, v in (p.get("products") or {}).items():
+        if not v.get("readings"):
+            continue
+        mid = v["readings"].get("k" + str(K_MID).replace(".", "")) or {}
+        com, fund, imp = v.get("commission_pp"), v.get("funding_pp"), mid.get("impact_pp")
+        per[code] = {"commission_pp": com, "funding_pp": fund,
+                     "impact_pp_at_k_mid": imp,
+                     "total_pp": (round((com or 0.0) + (fund or 0.0) + (imp or 0.0), 4)
+                                  if com is not None and imp is not None else None),
+                     "share_of_gross_pct": v.get("cost_share_of_gross_pct")}
+    return {"basis": "per_side_bp",
+            "side_bp": float(bts.COST_BP_SIDE),
+            "side_bp_source": "bench_basis_timing_size.COST_BP_SIDE -- the rate the published "
+                              "GO was charged (cell card cost_bp_side = 1.5)",
+            "per_product": per,
+            "measured_here": {"funding": "margin_rate x GC001 x weight, pp of notional per year",
+                              "impact": "bench_impact_curve per-edge bp x this strategy's own "
+                                        "turnover, pp of notional per year"},
+            "not_in_side_bp": "the three lines are different units that all reduce to pp of "
+                              "notional per year, so total_pp may add them and side_bp may not"}
+
+
 # ---------------------------------------------------------------- rendering
 def pct(x, nd=2):
     return "—" if x is None else ("%+." + str(nd) + "f%%") % x
 
 
 def render(p):
-    L = [BEGIN, "", "## 一句话", "", p["headline"], "",
+    # r2315: this page is the reader face of work-bank row `basis_timing_funding_impact`.
+    # The row used to read "unrun" because that audit looks for a cutoff+verdict line,
+    # and this page printed neither in one place -- the answer existed and could not be
+    # found (r98).  The verdict below is the face's own top-level word, not a new one.
+    card_line = ("cell `basis_timing_funding_impact` · type `futures` · rule "
+                 "`basis_timing_net_costs` · cutoff %s · **%s**"
+                 % (p.get("evidence_cutoff") or "—", p.get("verdict") or "—"))
+    L = [BEGIN, "", "> 工作银行行：%s" % card_line, "", "## 一句话", "", p["headline"], "",
          "## 1. 逐品种：毛 carry → 扣资金 → 扣冲击", "",
          "| 品种 | 毛 carry/年 | 按 1.5bp/边（已发布口径） | 资金成本 | 冲击成本(k=%.1f) | **净 carry** | 成本吃掉的毛收成 | 判决 |"
          % K_MID,
@@ -316,8 +357,17 @@ def render(p):
                     v["verdict"]))
     L += ["", "读法：资金成本按 `保证金率 × GC001 年化 × 持仓权重` 计，口径是**占名义的 pp/年**，"
               "所以能和同样按名义计的 carry 直接相减；冲击成本用 `results/bench_impact_curve.json` "
-              "已在 1M 书上定好价的每边 bp（半价差+冲击），乘以本策略自己的年换手。", "",
-          "## 2. 每边的钱到底花在哪（k 的三档全印）", "",
+              "已在 1M 书上定好价的每边 bp（半价差+冲击），乘以本策略自己的年换手。", ""]
+    cost = p.get("cost") or {}
+    bits = ["%s %s／%s／%s → %s" % (
+                code, pct(-(v.get("commission_pp") or 0.0), 3),
+                pct(-(v.get("funding_pp") or 0.0), 3),
+                pct(-(v.get("impact_pp_at_k_mid") or 0.0), 3), pct(-(v.get("total_pp") or 0.0), 3))
+            for code, v in (cost.get("per_product") or {}).items()]
+    if bits:
+        L += ["**成本率**（佣金／资金／冲击，pp·年⁻¹）：%s。佣金侧 %.1f bp/边，来源 `%s`。"
+              % ("；".join(bits), cost.get("side_bp") or 0.0, cost.get("side_bp_source") or "—"), ""]
+    L += ["## 2. 每边的钱到底花在哪（k 的三档全印）", "",
           "| 品种 | k | 每边总成本 bp | 冲击 pp/年 | 净 carry（保证金口径） | 净 carry（整额口径） | 资金未测日 |",
           "|---|---|---|---|---|---|---|"]
     for code, v in p["products"].items():
@@ -504,6 +554,7 @@ def build(write=True):
         "IF/IH 没有跑：它们的贴水更薄，规则是否适用是另一格（已发布面同样列着）。",
     ]
     payload["headline"] = headline(payload)
+    payload["cost"] = cost_block(payload)
     ic = payload["products"].get("IC") or {}
     payload["funding_pp_text"] = pct(-(ic.get("funding_pp") or 0.0), 3)
     payload["funding_full_text"] = pct(-(ic.get("funding_full_notional_pp") or 0.0), 3)
@@ -592,6 +643,22 @@ def check():
         print("have:", cur[max(0, i - 80):i + 80].replace("\n", "\\n"))
         print("want:", want[max(0, i - 80):i + 80].replace("\n", "\\n"))
         return 4
+    # the cost rate must sit where the block board reads it, and its total must be exactly
+    # the sum of the lines it claims: a named unit with a number the parts do not add up to
+    # is worse than the red it replaces (r2157 family -- the verdict and the arithmetic)
+    cb = p.get("cost") or {}
+    if not isinstance(cb.get("side_bp"), (int, float)) or isinstance(cb.get("side_bp"), bool):
+        print("CHECK FAILED: cost block has no numeric side_bp")
+        return 4
+    for code, v in (cb.get("per_product") or {}).items():
+        parts = [v.get("commission_pp"), v.get("funding_pp"), v.get("impact_pp_at_k_mid")]
+        if v.get("total_pp") is None or any(x is None for x in parts):
+            print("CHECK FAILED: %s cost lines incomplete (%r)" % (code, parts))
+            return 4
+        if abs(v["total_pp"] - sum(parts)) > 1e-4:
+            print("CHECK FAILED: %s cost total %.4f != sum of parts %.4f"
+                  % (code, v["total_pp"], sum(parts)))
+            return 4
     # the series must still be the published one: re-derive and compare, and a cost can
     # only ever subtract from the gross -- both directions are asserted here, not in prose
     live = build(write=False)
@@ -700,6 +767,22 @@ def selftest():
     leg(abs(sum(funding_series_full_notional(ser_two))
             - sum(funding_series(ser_two)) / MARGIN_RATE) < 1e-15,
         "full-notional funding is not exactly repo / margin_rate of the posted-margin one")
+
+    # 10 the cost block must name its unit, carry the published per-side rate (not a
+    #    number invented for the guard), and add up to its own three lines
+    vx = price_product("X", ser_ok, {"edge_total_bp": {"k01": 0.0, "k03": 0.0, "k05": 0.0}})
+    cb = cost_block({"products": {"X": vx}})
+    leg(cb["basis"] == "per_side_bp" and abs(cb["side_bp"] - bts.COST_BP_SIDE) < 1e-12,
+        "cost block does not carry the published per-side rate")
+    px = cb["per_product"]["X"]
+    leg(px["total_pp"] is not None
+        and abs(px["total_pp"] - (px["commission_pp"] + px["funding_pp"]
+                                  + px["impact_pp_at_k_mid"])) < 1e-4,
+        "cost total is not the sum of its own three lines")
+    leg(px["commission_pp"] is not None and px["commission_pp"] > 0,
+        "commission was never charged on a book that turns over")
+    leg(px["share_of_gross_pct"] == vx.get("cost_share_of_gross_pct"),
+        "the block's share line drifted from the face's own reading")
 
     total = ok + len(fails)
     print("selftest %d/%d" % (ok, total))

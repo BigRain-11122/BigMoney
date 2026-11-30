@@ -431,7 +431,7 @@
  "last_push_at": "2026-11-30T03:55:01+08:00",
  "last_pushed": true,
  "last_round": 2242,
- "last_round_at": "2026-11-30T06:40:38+08:00",
+ "last_round_at": "2026-11-30T09:00:04+08:00",
  "last_round_at_legacy": "2026-10-19T15:34:21+08:00",
  "last_round_closed": 1941,
  "last_round_closed_at": "2026-11-22T19:21:00+08:00",
@@ -444,7 +444,7 @@
  "last_round_note": "book_pair_rebalance（新面）：父面 book_pair_blend 的 caliber 行承认两书之间搬钱成本没建模，本轮把它定价——六种日历节拍（从不/每20bar/月/季/半年/年）× 每边 5/10/20bp × 0.1-0.9 权重网格。从不搬 8.87%/SR1.043/MDD-8.9%（6.9 年后 30/70 漂成 25.4/74.6，最大偏离 8.9pp）；最优付费节拍=季频 9.12%/SR1.065/MDD-9.3%，27 次搬运、单边换手 0.05/年、成本拖累 0.01pp；本面每日零成本臂 SR 1.0662 == 父面 1.0662（差 0.0000）→ 再平衡买回的是纸面数，不是第二个收益来源。判词 REBALANCE_PAYS（对持有 +0.022 Sharpe）；权重网格加成本后最优仍是 0.30。",
  "last_round_product": "Tools/repo_write_contention.py + results/_repo_write_contention.bm-c.json + qa/contention-peer-idle-r2307.md",
  "last_round_report": "fleet/round_reports-bm-c.md",
- "last_round_result": "MODE_IS_THE_RESTATEMENT: the 2026-11-27 bar was printed twice because live.paper picks its regime-guard mode from BIGMONEY_REGIME_GUARD (default shadow); enforce halves YELLOW entries (30 exec days) and paper_run replays the whole window, so 5/6 books restated -34,238.82 CNY. Both printings reproduce from today's panel (shadow==disk, enforce==HEAD); 20/20 differing fills are same-price half-size.",
+ "last_round_result": "r2316: C2_cost_model 翻绿 -- 唯一 GO 策略的三项成本（1.5bp/边佣金/12%保证金GC001资金/冲击）印进面顶层 cost 块与读者页，看板 4 红->3 红",
  "last_round_summary": "r2307: peer-alive != peer-writing; probe measures activity, two lost product windows unblocked",
  "last_round_summary_at": "2026-11-24T11:14:31+08:00",
  "last_round_tag": "r1586",
@@ -1858,7 +1858,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2314,
+ "round_no": 2316,
  "round_no_label": "r2176",
  "round_no_landed": 2028,
  "round_no_note": "r2312-c2: this tree had a live peer running its own r2312; this window landed only new-file faces and logged itself as r2312-c2 in round_reports-bm-c.md. The owning round may reuse 2312 (idempotent).",
@@ -2743,7 +2743,7 @@
   "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
  },
  "ˮλ": "healthy",
- "下个里程碑": "在飞链 2209 收口后复跑全量冒烟核实红数（≤24h）；同期下一缺陷候选=513690 同日两个净值（板 1.1161 vs sina 1.1137）",
+ "下个里程碑": "W1 第 22 张预注册卡（须配可跑脚本+判据+目标边际），48h 内",
  "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
  "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
  "下个里程碑_r2203": "共享面回落补 CEO 页小节（ceo_live_usage.py 三面新节 + 冒烟腿），窗 ≤48h",
@@ -2760,7 +2760,7 @@
  "孤儿面_note": "round-zero orphan_face_probe: py_faces=4, orphans=0, resident_servers=1",
  "当前任务": "R2181 两书组合缓冲的置信区间（精确月度链式读数 + 循环块自助）",
  "当前任务_en": "r2044: the wait is not a price offset but a cost -- park the unspent cash in the published cash leg and the five-session build-out nets 166.6 CNY at p95 instead of 264.5",
- "当前活": "溢价面分母语义修复（159519 换基到 11-27 官方净值 1.7010）",
+ "当前活": "W1供给红三层根因已修（词面/翻面/页契约）+ 全量冒烟 820/820",
  "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
  "新判词_r2196": {
   "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -2770,7 +2770,7 @@
   "spread_pp_hedged": 11.25
  },
  "最新判词": "HIGH_PREMIUM_PAYS",
- "最新实物": "scripts/etf_book_vol_causal_seed.py + results/etf_book_vol_causal_seed.json + research/ETF-BOOK-VOL-CAUSAL-SEED.md + qa/vol-causal-seed-r2303.md (2026-11-30T02:5x+08:00, selftest 13/13)",
+ "最新实物": "research/IDX-FUT-BASIS-FUNDING.md + qa/work-bank-supply-word-face-r2315.md @2026-11-30T08:3x",
  "最近实物": "results/etf_premium/PREMIUM-2026-11-27.md（2026-11-28T10:2x+08:00 重渲染·159519 -0.9406%/-818 元） + qa/premium-denominator-rebasis-r2211.md",
  "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
  "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
@@ -3005,5 +3005,8 @@
  "round_r2310_note": "contention rc0 PEER_IDLE_ALIVE (peer pid 52748 idle 1782min, 0 writes) · orphans=0 · board 21/5 -> 23/3 · C1 etf_book_positions PRINTED_ROWS_REBUILD_THE_BOOK unexplained=0 · C5 strategy_scorecard stale-takeover 47s then paper_equity_recheck PASS · G6 ingest_diff probe rewritten (path_glob + peer stamp gate), selftest 21/21, block_red_ownership selftest 24/24 and no longer calls the producer defective",
  "round_r2310_next": "1) full smoke result lands in results/_smoke_r2310.out.txt (detached pythonw run); 2) the 12 stale-takeover single-writer faces (bm-a silent 11.4 days) -- refresh what this machine can re-derive; 3) W1_supply still HUMAN_GAP (no open pre-registered question); 4) P1_cpu_fill STARVED (no CPU work to enqueue); 5) EXACTLY the opportunity: G6 will go green the moment DASHENG re-inventories -- nothing else can clear it",
  "last_orchestrator_round": 2313,
- "round_no_bm_c": 2314
+ "round_no_bm_c": 2315,
+ "round_r2315_note": "W1 supply red measured three ways: board read a word the bank never writes (open), 17 rows were answered but never flipped, and one face wrote its page under its own name so the audit called it unrun. Fixed all three; smoke 820/820 PASS 0 FAIL.",
+ "round_r2315_next": "W1 is now a REAL red: 18 answered / 2 data-blocked / 1 live row. Card #22 must land with a runnable script and its own criteria, else it is the same fake supply as before.",
+ "round_r2315_at": "2026-11-30T08:45:32+08:00"
 }

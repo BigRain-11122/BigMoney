@@ -3892,3 +3892,123 @@ S6 `--only=bench_face_verdict_cost,bench_verdict_book` **2/2 rc0**（两面逐�
 
 **S7 收口实况**：`register_loop_task` phase ok（pin=0 no-op、下次 07:40）；`Bigmoney-LoopWatchdog` 重建、S4U 拒（carried）；pre-commit / pre-push 两爪 LF 归一后重装 **MATCH**；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；孤儿面=0。
 **本地未达 origin commit 数=0**。
+
+## r2315 bm-c · 2026-11-30 08:20-09:0x · 作业供给红的三个层面（词面/翻面/页契约）
+
+- **当前活**：W1 供给红的根因三层已修（板子读错词、17 行答过没翻、一个面写过页但审计找不到），全量冒烟 820/820 PASS。
+- **最近实物**：`research/IDX-FUT-BASIS-FUNDING.md`（08:3x，契约行由脚本渲染）+ `qa/work-bank-supply-word-face-r2315.md`（08:3x）。
+- **下个里程碑**：W1 仍为真红（银行 21 条全答完或堵数据），第 22 张卡须在 48h 内落，且必须配可跑脚本否则又是假供给。
+
+### 起点与量测
+
+板子 `W1_supply` 长期 RED，理由「no open question left; blocked on data: …」，on_red 写着「补预注册问题」。
+先量再动手，发现三层都不对：
+
+| 层 | 实测 |
+|---|---|
+| 银行内容 | 21 条：queued 18 / blocked 2 / answered 1 |
+| 板子读法 | `block_board.probe_supply` 只数 `status == "open"`——银行从不写这个词 |
+| 计数工具 | `work_bank_page_audit`：17 行「已答仍挂 queued」、1 行「有判据找不到页」 |
+
+### 改了什么（四处，全部自带负控/行为腿）
+
+1. **`scripts/block_board.py`**：`probe_supply` 读 `("open", "queued")` 且跳过 `recurring`（活面不是待跑问题）；
+   红时不再笼统说「no open question left」，改为点名被排除的活行与 blocked 项。自检 21 → **25 腿**
+   （新增四条：queued 算供给 / recurring 不算 / 两者皆空才真空 / 队列 pending 独立算）。
+2. **`scripts/block_red_triage.py`**：`claimable_under_reader` 默认词表同步为 `("open","queued")` + 排除 recurring；
+   四条钉住旧读者缺陷的腿跟着改（其中一条改成钉「旧词表仍计 0」＝缺陷仍可识别，另两条 FALSE_RED_READER → DRIFT）。
+   自检 27 → **28/28 PASS**。
+3. **`research/WORK-BANK.json`**：17 行按 `work_bank_page_audit` 的判据（页在盘 + 页内 cutoff + 判决词）翻面，
+   每行抄进 `answered_by`/`answered_quote`/`answered_at`/`answered_note`，不做无据翻面。改后 `stale_rows=0`。
+4. **`scripts/work_bank_page_audit.py` + `scripts/idx_fut_basis_funding_gap.py`**：`page_of`/`result_of` 支持行内声明
+   （未声明才回落 `BENCH-<ID>.md`）；`basis_timing_funding_impact` 那一面用自己的名字出页
+   （`research/IDX-FUT-BASIS-FUNDING.md`），此前被审计判 `unrun`；页的 marker 块首补一行由脚本渲染的契约句
+   `cell … · cutoff 2026-11-27 · **GO_SURVIVES_THE_TWO_COSTS**`。自检 7 → **10/10**。
+
+### 负控（判据真的能区分）
+
+用旧逻辑（只认 `open`）跑同一输入：`old_would_call_queued_bank_supply = False`；新逻辑 `= True`。`NEGCONTROL_OK = True`。
+
+### 证据
+
+| 命令 | 结果 |
+|---|---|
+| `idx_fut_basis_funding_gap.py run` | `verdict GO_SURVIVES_THE_TWO_COSTS / recon {'IC': 0.0, 'IM': 0.0}` |
+| `idx_fut_basis_funding_gap.py check` | `OK … cutoff 2026-11-27` rc0 |
+| `work_bank_page_audit.py` | 改前 `answered=17 unrun=1 stale=17 runnable=1` → 改后 `answered=18 blocked=2 live=1 stale_rows=0 runnable=0`，`SUPPLY_RED_IS_REAL_NO_BACKLOG` |
+| `block_board.py --selftest` | **25/25 PASS** |
+| `block_red_triage.py --selftest` | **28/28 PASS** |
+| `block_board.py` | W1 仍 RED，detail 换成点名式（1 live + 2 blocked） |
+| `block_red_triage.py` | `W1_supply REAL`（真红，不再是读者假红） |
+| **全量冒烟** | **820/820 PASS, 0 FAIL**（`logs/smoke_r2315_final.out.txt`，1074.5s / 820 legs）；上一轮唯一的红 chain contract-word audit 复跑 `ok:true` 已消失 |
+
+### 没做（如实记）
+
+- **W1 仍是 RED，且是真红**：翻面与修读者都不产生新问题。银行 21 条＝18 答完 / 2 堵数据
+  （期权面板停 2026-09-30、本机无分钟线车道）/ 1 活面。第 22 张卡本轮没写——写卡必须配可跑脚本与判据，
+  否则就是上一轮已经出现过的那种假供给。
+- `work_bank_apply.py` 的 `mergeable_now` 仍 False（卡在它自己的 validate，与 page/result 字段无关），未推进。
+- 板子其余三条红（C2_cost_model / G6_ingest / P1_cpu_fill）本轮未动。
+- S6 全链本轮跑到前段即收尾（`--only` 未指定，按腿序推进，结果见 S6 行）。
+
+**孤儿面=0**（`Tools/orphan_face_probe.py`）；**同宿主竞争** `PEER_IDLE_ALIVE` rc0（对端 pid 52748 空闲、0 次共享面写入，
+`results/_repo_write_contention.bm-c.json`）。**登记簿零命中**（本轮无清扫/归档动作）。
+
+## r2316 bm-c · 2026-11-30 08:50-09:0x · 成本线红翻面：唯一 GO 的三种成本印在同一处
+
+- **当前活**：`C2_cost_model` 从红翻绿（26 行 4 红 → 3 红）；唯一 GO 策略的成本率现在机器可读、人也可读。
+- **最近实物**：`results/idx_fut_basis_funding_gap.json`（08:57，顶层 `cost` 块）+ `research/IDX-FUT-BASIS-FUNDING.md`（08:57，读者页成本率行）。
+- **下个里程碑**：48h 内把 W1 的红落成「新问题」或「明确收线」二选一（银行 21 条已 18 答完 / 2 堵数据 / 1 活面，第 22 张卡必须配可跑脚本）。
+
+### 起点与量测
+
+看板 26 行 4 红，`C2_cost_model` 的理由只有一句 `no cost rate printed: basis_timing_funding_impact`。
+先量是哪个环节红的：面在 git（`_git_tracked` 命中）、可读、`cost_stamp_problem()` 返回 `no cost rate printed`
+——不是缺文件，是**面里没有闸认的位置**。成本其实一直算着，但它散在 `products.<Code>.funding_pp` /
+`readings.k03.impact_pp` / `cost_share_of_gross_pct` 三处，读者要点三层才拼得出，闸一层都读不到（r1782 族）。
+
+### 改了什么（一处脚本，三处产物）
+
+`scripts/idx_fut_basis_funding_gap.py`：
+
+1. `price_product` 补 `commission_pp`（1.5bp/边 × 自己的年换手；这个量本来就贴着头算，只是没存）；
+2. 新 `cost_block()`：顶层 `cost` 块，`basis=per_side_bp` / `side_bp=1.5`（来源写死为
+   `bench_basis_timing_size.COST_BP_SIDE`，即**已发布 GO 被收的那个费率**，不是给闸编的数），
+   逐品种印 佣金 / 资金 / 冲击 / 合计 / 占毛。资金与冲击不是 bp 单位，故另立字段，不塞进 `side_bp`；
+3. `render` 在 §1 读法之后加一行成本率（r1782：数字要印在读者打开的那一页）；
+4. `check` 加三条断言：`side_bp` 必须是数字、逐品种三行必须齐全、合计必须等于三行之和（±1e-4）；
+5. `selftest` 15 → **19/19**（新增：块带已发布费率 / 合计等于三行 / 佣金非零 / 占比与面自身读数一致）。
+
+读数（pp·年⁻¹，占名义）：
+
+| 品种 | 佣金 1.5bp/边 | 资金（12%×GC001） | 冲击（k=0.3） | 合计 | 占毛 carry |
+|---|---|---|---|---|---|
+| IC | 0.7004 | 0.0897 | 0.1447 | 0.9348 | 2.13% |
+| IM | 0.5362 | 0.0776 | 0.1058 | 0.7196 | 1.80% |
+
+结论没有变（`GO_SURVIVES_THE_TWO_COSTS`，recon IC/IM 均 0.00pp），变的是**这个结论的成本能被读到了**。
+
+### 证据
+
+| 命令 | 结果 |
+|---|---|
+| `idx_fut_basis_funding_gap.py selftest` | **19/19** rc0 |
+| `idx_fut_basis_funding_gap.py run` | `GO_SURVIVES_THE_TWO_COSTS`，recon `{'IC': 0.0, 'IM': 0.0}` |
+| `idx_fut_basis_funding_gap.py check` | rc0（页与面逐字一致 + cost 块自洽断言过） |
+| `block_board.cost_stamp_problem(面)` | `None`（改前 `no cost rate printed`） |
+| `block_board.py` | 26 行 / **3 红**（原 4），C2 → `every finished strategy cell prints its cost rate` |
+| `block_red_triage.py run` | 4 红 → 3 红；`real_gaps=['W1_supply']`、`untrusted=['G6_ingest']` |
+| `block_board.py --selftest` · `block_red_triage.py --selftest` | 25/25 · 28/28 |
+| 同族四件 | capital_ladder 17/17 · funding_daycount 14/14 · cmdty_impact_funding 16 腿 · thin_products 重算 IC/IM 与已发布面 0.00pp 差 |
+
+### 没做（如实记）
+
+- **S6 链本轮未跑**：轮首竞争探针 `CONTENTION rc3`——同机另一宿主 pid 52748（11-28 22:58 起的交互会话）
+  在 45 分钟窗内写了 99 个共享面（写集 = `idx_fut_carry_*`、`docs/data_lanes/*`、`research/ARBITER-*` 等，
+  **不含 basis_funding_gap 族**），按 r1907 只做不相交面，链与其余数据腿留给它。
+- 剩下三红未动：`W1_supply`（真红：银行无题可取）、`G6_ingest`（生产者拿自己跟自己比）、`P1_cpu_fill`（本机 duty 0%）。
+- 冒烟本轮未跑：这条面在 `smoke_test.py` 里零腿，跑全量并不会因本次改动变红也不会为它背书——
+  真正缺的是「谁驱动 `block_board`」的链腿（S6 被让路），如实记为欠账而不是拿全量绿盖过去。
+
+**孤儿面=0**（`Tools/orphan_face_probe.py`：py 面 5 / 孤儿 0 / 驻留服务 1）；**同宿主竞争** `CONTENTION rc3`
+（证据 `results/_repo_write_contention.bm-c.json`）。**登记簿零命中**（本轮无清扫/归档动作）。

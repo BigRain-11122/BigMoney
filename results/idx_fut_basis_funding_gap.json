@@ -39,6 +39,7 @@
    "gross_carry_ann_pct": 11.02,
    "published_assumption_ann_pct": 10.25,
    "funding_pp": 0.0897,
+   "commission_pp": 0.7004,
    "net_vol_ann_pct": 3.277,
    "readings": {
     "k01": {
@@ -92,6 +93,7 @@
    "gross_carry_ann_pct": 10.19,
    "published_assumption_ann_pct": 9.6,
    "funding_pp": 0.0776,
+   "commission_pp": 0.5362,
    "net_vol_ann_pct": 3.402,
    "readings": {
     "k01": {
@@ -205,6 +207,32 @@
   "IF/IH 没有跑：它们的贴水更薄，规则是否适用是另一格（已发布面同样列着）。"
  ],
  "headline": "扣掉保证金资金成本（GC001，12% 保证金率）与本策略自己的年换手冲击之后：IC 毛 +11.02% → 净 +10.76%（资金 -0.090% / 冲击 -0.145%）；IM 毛 +10.19% → 净 +9.99%（资金 -0.078% / 冲击 -0.106%）。两项成本合计只吃掉毛收成的 +2.1%——**卡住的不是成本，是资本**：100 万离 IC 首档 1,159,599 元还差 159,599 元。",
+ "cost": {
+  "basis": "per_side_bp",
+  "side_bp": 1.5,
+  "side_bp_source": "bench_basis_timing_size.COST_BP_SIDE -- the rate the published GO was charged (cell card cost_bp_side = 1.5)",
+  "per_product": {
+   "IC": {
+    "commission_pp": 0.7004,
+    "funding_pp": 0.0897,
+    "impact_pp_at_k_mid": 0.1447,
+    "total_pp": 0.9348,
+    "share_of_gross_pct": 2.13
+   },
+   "IM": {
+    "commission_pp": 0.5362,
+    "funding_pp": 0.0776,
+    "impact_pp_at_k_mid": 0.1058,
+    "total_pp": 0.7196,
+    "share_of_gross_pct": 1.8
+   }
+  },
+  "measured_here": {
+   "funding": "margin_rate x GC001 x weight, pp of notional per year",
+   "impact": "bench_impact_curve per-edge bp x this strategy's own turnover, pp of notional per year"
+  },
+  "not_in_side_bp": "the three lines are different units that all reduce to pp of notional per year, so total_pp may add them and side_bp may not"
+ },
  "funding_pp_text": "-0.090%",
  "funding_full_text": "-0.747%"
 }
