@@ -1,0 +1,18 @@
+{
+ "ts": "2026-11-30T10:35:00+08:00",
+ "round": 2320,
+ "machine": "bm-c",
+ "why_unmerged": "CONTENTION rc3 this round (peer pid 52748 alive, 78 shared faces written before round start). knowledge/METHODOLOGY_ASSETS.md is a shared face; only new-file landing is legal this round. Merge on the next write-owner round.",
+ "candidates": [
+  {
+   "id": "E-20261130-r2320-block-bootstrap-puts-the-point-inside-a-distribution",
+   "title": "A point estimate is one path; block-bootstrap it before quoting a tail",
+   "body": "The production candidate's headline (10.94%/yr, Sharpe 1.08, max DD -10.56%) is a single realised equity path. Resampling its own daily returns in 20-bar circular blocks (20 bars = one rebalancing period, so the block keeps the month-scale autocorrelation the vol-target sizing rule creates) over 2000 paths says: P5 CAGR 4.37%, median 10.76%, P95 18.22%; P(CAGR<=0)=0.3%; P(Sharpe<0.70)=15.2%; and critically P(maxDD deeper than -15%)=32.5% with P5 -21.0%. The realised -10.56% drawdown is therefore a *lucky* path, not the risk floor -- any page that quotes it as 'the worst it got' is understating risk by roughly a factor of two in the tail. Second leg: censor the k best bars (never happened) -- k=10 costs 4.36pp of annual return, k=20 flips it to +3.68%. So the return is genuinely concentrated in a few days (normal for trend/momentum), and a reader who plans to 'skip the bad days' must be told the same days are where the money is. Rule: never quote a realised maximum drawdown as a risk budget without a resampled distribution beside it, and never say a concentration/luck question is answered by P(profit)>0 -- 0.3% rounds to 0% and must be printed at 1dp. Positive control: hand-flipping one digit in the published table must turn `check` red (it did, rc3), and restoring it must turn it green (rc0).",
+   "face": "results/etf_book_bootstrap_ci.json",
+   "doc": "research/ETF-BOOK-BOOTSTRAP-CI.md",
+   "script": "scripts/etf_book_bootstrap_ci.py",
+   "selftest": "10/10",
+   "check": "rc0"
+  }
+ ]
+}

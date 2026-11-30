@@ -4207,3 +4207,68 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 **孤儿面=0**；**同宿主竞争** rc=0 `PEER_IDLE_ALIVE`（证据 `results/_repo_write_contention.bm-c.json`：对端 pid 52748 空闲、0 次近期写；**真正占着 CPU 的是本机链 pid 7068 与它的 atlas 重活**）；**登记簿零命中**（本轮无清扫/归档，treasure_guard 未触发）。
 
 **下轮指针**：等链 2315 跑完（425 腿）→ 跑全量冒烟拿真红单 → 合入 r2317 work_bank_candidates → 把 `results/*` 与 `research/*` 那批链产物一并收口提交。
+
+## r2320 bm-c · 2026-11-30 10:20–10:40 · 历史 -10.6% 回撤是一条幸运的路：生产候选的下尾第一次被定价
+
+- **watermark**：GREEN（`results/watermark_red.json` red=false lane=healthy，10:23 采样；next_pick claimed=moneyflow IC 批）
+- **当前活**：给生产候选（`nobond_vt08`，去债+8%波动目标）配一条下尾分布，回答「10.9% 里有多少能指望」
+- **最近实物**：`results/etf_book_bootstrap_ci.json` + `research/ETF-BOOK-BOOTSTRAP-CI.md` + `scripts/etf_book_bootstrap_ci.py`（10:35，commit 0abb94073c）
+- **下个里程碑**：≤48h 写权窗合入 r2320 方法论卡 + r2317 work-bank 候选；再做一年期子窗回撤分布
+
+### 起点：所有读数都押在一条路径上
+
+这本书已发布的每个数（年化 10.94%、夏普 1.08、最大回撤 -10.56%）都来自**同一条实现路径**（2020-01→2026-11 的净值曲线）。CEO 的问题是「有多少把握」，而一条路径只是这一类路径里的一个样本。全库按主题词查过（`scripts/*bootstrap*`、`*ci_*`、`*confidence*` 零命中），所以这是真缺口，不是重复造轮。
+
+### 怎么算的
+
+复用 `etf_nobond_vt.py` 的同一条链（同 `build_panel` / `repair_flips` / `classify` / `build_score` / `open_to_open_equity`，`vol_target=0.08`），取这本书自己的日收益，做 **20 根 bar 的循环块自助**（20 bar = 一个调仓周期，块长保住波动目标规则制造的月尺度自相关），2000 次重采样重建 2000 条净值曲线，每条算年化/夏普/最大回撤。
+
+对账硬腿：点估计必须与 `etf_nobond_vt.json` 的 `nobond_vt08` 行逐位相等 → 实测 `REPRODUCED`（cagr/sharpe/maxdd 差全为 0.0）。要是面板推进过那个面的截止日，就印 `CUTOFF_ADVANCED` 加差额，而不是假装一致（r1311/r1850 族）。
+
+### 读数
+
+| 读数 | 历史这一条路 | P5 | P25 | 中位 | P75 | P95 |
+|---|---|---|---|---|---|---|
+| 年化 | 10.94% | 4.37% | 8.06% | 10.76% | 13.59% | 18.22% |
+| 夏普 | 1.080 | 0.479 | 0.821 | 1.066 | 1.323 | 1.681 |
+| 最大回撤 | -10.56% | -21.02% | -15.89% | -13.19% | -11.20% | -8.95% |
+
+- 整段年化 <= 0 的概率 **0.3%**（按 1 位小数印 0.3%，不四舍五入成 0%——把 0.3% 印成 0% 就是凭空印出一个「不可能亏」）
+- 夏普 < 0.70 的概率 **15.2%**
+- 最大回撤深于 -15% 的概率 **32.5%**，P5 到 **-21.0%**
+
+**本条最重要：历史的 -10.56% 不是风险地板，是这条路径运气好。** 重采样里三分之一的路比 -15% 更深，最坏 5% 到 -21%。任何把 -10.56% 当「最坏会怎样」的地方，都在低估尾部风险约一倍。
+
+集中度（去掉最好的 k 根 bar 后的年化）：k=5 → 8.49%（-2.45pp）；k=10 → 6.58%（-4.36pp）；k=20 → 3.68%（-7.26pp）。收益确实集中在少数几天——对动量/趋势类是正常的，但读者必须知道「想躲开坏日子的人，躲的正是赚钱的日子」。
+
+判词 **LOWER_TAIL_IS_ABOVE_ZERO**。
+
+### 验证
+
+| 腿 | 结果 |
+|---|---|
+| selftest | 10 passed, 0 failed |
+| run | rc0，57 秒 |
+| check | rc0 `LOWER_TAIL_IS_ABOVE_ZERO entries=2000` |
+| 负控（手工直调） | 把面上 10.76% 改成 10.77% → check rc3「doc marker block drifted from the face」；复原 → rc0 |
+
+### 没做（如实记）
+
+- **S6 链未跑**：本机链 r2315（pid 7068，08:44:33 起）仍在写共享面，10:23:41 走到 262/425 腿（rc 全 0）。双跑即抢共享面（r1907）。
+- **全量冒烟未跑**：链在写共享面 + 本面跑时 CPU 竞争。本面三条腿（selftest/run/check）自足且带负控。
+- **方法论卡未合入** `knowledge/METHODOLOGY_ASSETS.md`：它是共享面，竞争窗禁改 → 已落候选 `results/methodology_candidates.r2320.json`（新增文件），等写权窗合入。
+- **没做一年期子窗回撤**：本面的回撤分布是对整段 6.9 年路径算的，读者会误读成「一年最坏」。这留为下个里程碑（已在报告「读法边界」里写明）。
+
+### 自愈与收尾
+
+- `Tools/register_loop_task.ps1`：no-op（machine=bm-c pin=0 current=0 对位，下次 10:40）。
+- `Tools/register_watchdog_task.ps1`：任务在位，**S4U 翻转仍是拒绝访问**（需管理员提权，非本轮引入，已挂 `fleet/task-s4u-backlog.md`）。
+- 钩子：`pre-commit` / `pre-push` **CR 归一后与 `Tools/git-hooks/` 逐字节一致**，不重装。
+- `scripts/attrition_ledger_guard.py scan`：CLEAN rc0（4 账本，3 处历史缩行已 healed）。
+- `Tools/saturation_engine.py status`：rc0 活（last_verdict=idle）。`fleet/inbox` 0 件。
+- `fleet/orders`：119 件 · ack 337 → 未回执差集 **0**（按 `<id>` 与 `<id>.md` 两形态精确比对；先按单形态扫出 104 是自造口径的假红，r2223 判例再犯一次已当场纠正）。
+- 集团面 D-19：`docs/decisions.md` origin blob **250,586B sha256 `79e3083b85c1`** == 自持水位 → 零新决策行，零动作。
+
+**孤儿面=0**（py_faces=10, orphans=0, orphans_cleared=1）；**同宿主竞争** rc=3 CONTENTION（证据 `results/_repo_write_contention.bm-c.json`：peer pid 52748 interactive alive age 2122min，本轮开始前写 78 个共享面、重叠窗内 0 不可归因；真正占 CPU 的是本机链 pid 7068）；**登记簿零命中**（本轮无清扫/归档，treasure_guard 未触发）。
+
+**下轮指针**：写权窗 → 合入 r2320 方法论卡 + r2317 work-bank 候选 → 一年期子窗回撤分布 → 把本面接进 S6 链与 CEO 页（需写权）。
