@@ -448,7 +448,7 @@
  "last_round_summary": "r2307: peer-alive != peer-writing; probe measures activity, two lost product windows unblocked",
  "last_round_summary_at": "2026-11-24T11:14:31+08:00",
  "last_round_tag": "r1586",
- "last_round_ts": "2026-11-30T03:52:59+08:00",
+ "last_round_ts": "2026-11-30T15:57:42+08:00",
  "last_round_utc": "2026-11-24T07:28:27+08:00",
  "last_run": "2026-11-24 10:41:49",
  "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -1858,7 +1858,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2325,
+ "round_no": 2326,
  "round_no_label": "r2176",
  "round_no_landed": 2028,
  "round_no_note": "r2312-c2: this tree had a live peer running its own r2312; this window landed only new-file faces and logged itself as r2312-c2 in round_reports-bm-c.md. The owning round may reuse 2312 (idempotent).",
@@ -3028,5 +3028,6 @@
  "round_r2323_at": "2026-11-30T13:05:00+08:00",
  "round_r2323_note": "PRODUCT round (contention rc0 PEER_IDLE_ALIVE). The CEO page printed 欠 1 次调仓 for four weeks and the cause was mechanical: divlowvol_live_picks reads data/cache/p1c_local, a panel that had never been materialised on this machine (picks exit 3; sidecars ABSENT). Rebuilt both locally from the lane this machine actually owns -- stagestyle_combo_p1_backtest.py materialize (8,774 days x 5,221 syms, 186s) + sscombo_sidecar_local.py materialize (5,118 files / 59,492 event steps) -- then produced the missing 2026-11-02 rotation: 20 names, 6 in / 6 out, one-way turnover 30.0%. NEW FACE for the money question the count never answered: scripts/divlowvol_rebalance_gap.py prices the delay by measuring both lists on the SAME bars 2026-11-02..2026-11-27 (20 sessions): new -1.7546% vs held -2.5849% -> gap +0.83pp DELAY_COST_PP (the four-week delay cost 0.83pp); market EW -5.4771%, so both lists still beat the market (+3.72 / +2.89pp). Swapped-in names -1.51% vs swapped-out -4.28%. Two clocks printed separately (signal bar 11-02 vs reader entry = first bar after as_of, still absent) and the face declares counts_for_reader=false -- the window is a counterfactual, not forward performance. WIRING: chain leg divlowvol_rebalance_gap (check = 0.5-0.7s content probe: panel last bar + picks sha16; the ~45s rebuild is paid only when a bar lands or a list is published). divlowvol_live_track gained AWAITING_FIRST_BAR (a list published on the panel's own last bar is not a mechanism fault; no numbers, no 0%): selftest 15/15. CEO page gained three states -- awaiting new list, previous generation's archived record labelled (results/divlowvol_live/tracks/TRACK-2026-10-19.json: 10-20 -> 11-27, -4.12%, +6.88pp), never merged into one sentence; page selftest ALL PASS. portfolio_recommend.py re-run so the visible row flips 欠 1 次调仓 -> 在它的月度节律内 (上次换仓 2026-11-02) and 面板 p1c_local 在位. S1: full smoke 821 PASS / 1 FAIL = etf_book_supply_gate_decision STALE 9/10 (moved=ticket_permission) -> re-derived, CHECK OK 10/10. S6 point runs 3/3 rc0. decisions sha 79e3083b85c1 == watermark, orders 9ff2f31c4d38 unchanged -> zero new rows. Loop + watchdog tasks present (both still InteractiveToken = P0, needs elevation).",
  "round_r2323_next": "1) 2026-12-01 the first bar after this list's as_of lands -> divlowvol_live_track turns from AWAITING_FIRST_BAR into a real forward record; the chain leg already drives it, so nothing to do but read it; 2) the Dec rotation (2026-12-01 month-start) fires on the rebuilt panel -- but the panel materialize (186s) is NOT in the chain, so a new bar does not rebuild it: add a chain leg for stagestyle_combo_p1_backtest.py materialize, or make the picks face speak STALE when the panel lags the daily lane -- otherwise the same four-week gap returns in December; 3) divlowvol_live_track check is 15-45s inside the chain and its run 18-64s: still more than a settled face should cost; 4) ceo_live_usage selftest leg 'render deterministic (wall-clock stripped)' is genuinely flaky (passed then failed inside a minute) -- name what moves instead of stripping only the prefix; 5) loop/watchdog still InteractiveToken (P0, needs admin elevation).",
- "round_closed_at": "2026-11-30T14:37:56+08:00"
+ "round_closed_at": "2026-11-30T14:37:56+08:00",
+ "updated_by": "session r2326 (contention window)"
 }

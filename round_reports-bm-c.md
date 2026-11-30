@@ -4504,3 +4504,24 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
   1. `toll-ladder verdict is recomputable from the arm faces` —— 链里 `etf_book_atlas_family` 跑了 1184s 并重烧了 `cost0`(14:25) / `cost05`(14:32) 两个臂面，而阶梯面还是 10:07 的旧版，前两档复算得 7.38/6.03 而面里记 6.84/6.005（r1311 族「面记的字节不是盘上的字节」）。重跑 `etf_book_atlas_toll_ladder.py run`（0 秒）后逐档复算**逐位一致**，判据 FINAL True；新读数 **break-even 从 0.657bp 抬到 2.245bp**，spread@8bp 5.541 vs band 6.693，判词仍 `ORDERING_IS_A_TOLL_ARTEFACT`
   2. `e97 sign-growth gate (crossing detection contract)` —— 冒烟里 300.2s 超时（腿 ceiling 180s），单独跑 **62s rc0、129/129 PASS**。超时来自本轮冒烟与 1184s 链腿同机并行
 - 教训（写进下轮）：**别在有 19 分钟重烧链腿在跑的时候同时起全量冒烟**——两条假红都出自这一次叠加
+
+## r2326 · 2026-11-30 15:5x（bm-c）竞争窗见证轮：把「链跑没跑」变成判词，顺手抓出在飞链里一条 rc≠0 的腿
+
+- **watermark**：未取（本轮禁跑 S6 链，见下）· **孤儿面=0**（py_faces 7 / resident 1）· **竞争探针 rc3 CONTENTION**（peer-only write `docs/live_usage/LIVE-2026-11-30.*`、`research/ARBITER-BOARD.md`、`results/etf_book_*.json`；证据 `results/_repo_write_contention.bm-c.json`）= 本轮按 r1907/r1927 只做**新增文件面**，禁改共享面、禁重跑 S6 链
+- **当前活**：同仓另一宿主正在跑 429 腿全量链（`results/_s6chain_progress.bm-c.jsonl` 15:54 时 158/429），本轮不再起第二条链，改为交付一个此前缺失的读链工具
+- **最近实物**：`Tools/chain_progress_witness.py`（selftest **8/8**）+ `results/_r2326bmc_chain_witness.json`（2026-11-30T15:56）
+- **下个里程碑**：等 r2325 那条在飞链自然收口后，用同一工具出 COMPLETED 判词并复报 rc≠0 腿清单（≤48h，不抢跑）
+
+**做了什么（产品优先·能跑/能看实物）**
+
+1. 新工具 `Tools/chain_progress_witness.py`：读 `results/_s6chain_progress.<机器>.jsonl`，输出五态判词 `NEVER_RAN / IN_FLIGHT / DIED_MIDWAY / COMPLETED / UNREADABLE`，逐条点名 `rc!=0` 腿。来历是 r2157 的实锚——一次空 glob 曾被读成「链没跑」，真相是 64/388 腿被杀；「一次都没跑」与「跑一半死掉」在汇总件层面长得一样，只在进度面里分得开。自检 8 腿覆盖五态翻面 + 坏行计数 + 失败腿点名 + 活面判决必须落在词表内（`--selftest`）。
+2. 实跑（`--all`）：`bm-a`/`bm-b` 本轮无进度面（判 `NEVER_RAN`＝本机没跑，不是链坏了）；`bm-c` 判 `IN_FLIGHT`——轮 2325 **158/429** 腿、最后事件 0.9 分钟前、`rc!=0` 腿 1 条：**`year_gate_write` rc=2（56.3s）**。
+3. 该 rc=2 不属本轮可修面（共享面 + 链在飞），如实登记为下一无竞争窗的 P0 候选；同轮历史子链另有 `regime_cap_compliance_cost`(3) / `regime_cap_binding_days`(3) / `reader_text_audit`(1) / `live_usage_day_words`(1) / `bench_face_verdict_cost`(3)，已在 r2325 轮报告在册，本轮不重复认领。
+
+**S4/S7 面**
+
+- `scripts/attrition_ledger_guard.py scan` → **CLEAN**（4 个账本；shrink 仅 healed 注记，无 active loss）
+- `Tools/register_loop_task.ps1` 幂等 → pin=0 在位 no-op；`Tools/register_watchdog_task.ps1` → 注册成功但 **S4U 转换被拒（拒绝访问）**，落 task-s4u-backlog 等提权（承 10-15 判据：交互会话内无法提权，非新缺陷）
+- 提交面：轮首 281 件脏（另一宿主在途），按纪律只**定向** add 本轮产出件
+
+**本地未达 origin commit 数**：见下一轮首行（本轮开工时 HEAD=origin/main，提交后复核）
