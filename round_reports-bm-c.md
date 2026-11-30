@@ -4775,3 +4775,47 @@ un rc0；check rc0 从面板重算逐字比对；全市场 48 只 ≥8% 腿中 1
 **未做/未验证**：全量冒烟未跑（18 分钟量级，且 72 红里绝大多数要靠跑完链才能真转绿；本轮只把能独立证的两条红修到绿并各自自检）。链仍在后台跑到腿 ~50/433，会话结束即停。
 
 - 本地未达 origin commit 数=0（commit 9a5d1f63ad 后 push 6d7a5fd546..9a5d1f63ad + fetch 自证 0/0）；S7 双扫 fleet/orders 未回执=0（共 119 件）
+
+---
+
+## r2342 · 2026-12-01 01:33 · bm-c
+
+- **当前活**：S6 链续跑器（Tools/s6_chain_resume.py）——把 434 腿从「必须一次跑完」改成「按预算切片、跨轮接着跑」。
+- **最近实物**：Tools/s6_chain_resume.py（2026-12-01 01:32，selftest 17/17；对活链只读实读 round 2334 done=341/434，480s 切片=12 腿，干跑点名下一片 12 腿）。
+- **下个里程碑**：clean 窗首轮实跑一次切片把链尾面补齐（≤48h）；随后把它接成链腿 + 一条冒烟腿。
+
+### 本轮性质（先判后做）
+contention 探针 rc=3 CONTENTION：peer 交互宿主 pid=52748 仍活着（本轮开工前已写 337 个共享面、重叠窗内 3 个），且 
+esults/_s6chain_progress.bm-c.jsonl 尾部显示那条链正由另一宿主跑到 354/431（本会话开工同一分钟内还在写）。按 r1927/r1907：**本轮只做新增文件面**，不重跑 S6 链、不跑全量冒烟、不改共享面。孤儿面探针 py_faces=21 / orphans=6（r340 只读报告，未 kill）。
+
+### 做了什么（解决 r2341 记录的结构性缺口）
+r2341 的诊断是「链在单会话窗内跑不完、而链只有 per-leg 进度件、没有续跑语义」，后果是链尾面（t35_export、CEO 页若节、capital_union）永久落一代——r2337 全量冒烟 72 红里多数是这个根因，不是算错。
+
+本轮把它做成可跑工具：读同一份 r1858 进度件，算出**从未跑过的腿**，只付这些腿。
+- 判词六态：NO_RUN / IN_FLIGHT / INTERRUPTED / COMPLETE / COMPLETE_WITH_RED / COMPLETE_INCOMPLETE。
+- **IN_FLIGHT 拒绝（rc3）**：别人 15 分钟内还写过腿，就说明链很可能还在跑，绝不允许两个宿主对同一片腿双花。
+- 三种「进度件腐坏」点名而不是吞掉：ORDER_MISMATCH（腿表被重排）、GAP（序号倒走）、JOURNAL_N_DIFFERS（那次跑的是 433 腿、现表 434——索引校验自动关闭而不是刷 400 条假 mismatch，新增腿按名字进待跑）。
+- --only 子跑的腿算「跑过」（活是真干了），但它的 i=1..k 不当全链序号读。
+- 跑过且返回红的腿保留判决、不重跑（r1345：否则切片就成了「把红改绿」的机器）。
+- 实测锚：卷 2334 已付 13,557s／341 腿（3.8 小时），这是「一轮跑不完」的第一个量化数字（此前只有「14 分钟跑 48 腿」的样本）。
+
+### 验证证据
+- python Tools\s6_chain_resume.py selftest → **17/17**，每条规则都带负控（红腿/腿表重排/序号倒走/无起跑/flags-only/重跑重启/预算极小仍出一腿）。
+- 真进度件只读诊断：status（round 2341, 116/434, 2 条 resident red）与 status --round 2334（341/434, mean 39.8s/腿, 480s 切片 12 腿 → 还需 7 片约 49 分钟）。
+- 拒绝路径实弹：
+un --round 9999 → NO_RUN rc3；
+un --round 2334 → IN_FLIGHT rc3；两次都**零腿执行、零账本落地**（
+esults/_s6chain_resume* 不存在）。
+- 
+un ... --dry-run 对活链点名下一片 12 腿（etf_book_live_track, weight_provenance_write, ... beta_paths），剩 60 腿。
+
+### 未做/未验证（如实）
+- **本轮没有真的续跑任何一腿**——链写的是共享面，contention 下不碰。这是给下一个 clean 窗用的工具，不能读成「链已补齐」。
+- 未接链腿、未接冒烟腿（Tools/s6_chain_bmc.py 是本轮他机/他宿主的共享面）。
+- 未写方法论卡（knowledge/METHODOLOGY_ASSETS.md 是共享面）。
+- 全量冒烟未跑；水位 verdict=绿（red=false, lane=healthy, py 15.3% 有活但不快）；idle green_idle=false（原因 s6_chain_running=1），backlog 可领 0。
+- 决策水位：origin docs/decisions.md 250,586B / sha 79e3083b85c1 == 自持水位（零新行）。orders 119 件 / 回执扫描 unacked=0。leet/inbox 空。
+
+**下轮指针**：(a) clean 窗首轮跑一次 
+un --round <当轮> --budget-sec 480，把链尾面按片补齐并逐片记入 
+esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条冒烟腿（共享面，需自有窗口）；(c) CEO 页「怎么拿住」节补 hold-don't-stop 句子（共享面，≤48h）。

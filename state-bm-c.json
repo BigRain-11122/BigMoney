@@ -1866,7 +1866,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2341,
+ "round_no": 2342,
  "round_no_bm_c": 2330,
  "round_no_label": "r2176",
  "round_no_landed": 2028,
@@ -3076,5 +3076,21 @@
   "report": "results/_orphan_face_probe.bm-c.json"
  },
  "round_t2337_note": "wired r2336's orphan face: s6_chain_bmc holder_patience_pre2020 + two smoke legs; --only 1/1 rc0, STALE negative control fired",
- "round_t2337_next": "(a) collect the background full smoke (pid 80996 -> results/_smoke_r2337_bmc.out.txt) and compare the 820-leg baseline; (b) put the hold-don't-stop sentence into the CEO page 'how to hold' section (shared face, own window, <=48h)"
+ "round_t2337_next": "(a) collect the background full smoke (pid 80996 -> results/_smoke_r2337_bmc.out.txt) and compare the 820-leg baseline; (b) put the hold-don't-stop sentence into the CEO page 'how to hold' section (shared face, own window, <=48h)",
+ "contention_r2342": {
+  "verdict": "CONTENTION",
+  "rc": 3,
+  "evidence": "results/_repo_write_contention.bm-c.json",
+  "peer_pids": [
+   52748
+  ],
+  "consequence": "new-file-only; S6 chain and full smoke not run"
+ },
+ "orphan_face_r2342": {
+  "py_faces": 21,
+  "orphans": 6,
+  "report": "results/_orphan_face_probe.bm-c.json"
+ },
+ "通过_r2342": "machine.json=bm-c - contention rc=3 CONTENTION (peer interactive pid=52748 alive, 337 shared writes before this round, 3 inside the overlap) -> new-file faces only. PRODUCT: Tools/s6_chain_resume.py -- the S6 chain finally has a resume semantics. r2341 measured the break (one session covers ~48 legs in 14 min; the live round-2334 run paid 13,557s = 3.8h for 341 legs), so the tail faces stayed one generation old because nothing ever reached them. The runner reads results/_s6chain_progress.bm-c.jsonl (the r1858 journal) and derives what never ran instead of re-running from leg 1: NO_RUN / IN_FLIGHT / INTERRUPTED / COMPLETE / COMPLETE_WITH_RED / COMPLETE_INCOMPLETE, and IN_FLIGHT (another host wrote a leg inside 15 min) is refused rc3 so two sessions cannot double-spend a slice. Three kinds of journal rot are named rather than absorbed: ORDER_MISMATCH (LEGS reordered), GAP (index goes backwards), JOURNAL_N_DIFFERS (that run was against 433 legs, the live table has 434 -- index checks switch off instead of printing 400 false mismatches, and the new leg enters pending by name). --only sub-runs count their legs as done (the work is real) while their i=1..k are not read as chain positions. A red leg keeps its verdict and is not re-run (r1345). Evidence: selftest 17/17 with a negative control for every rule; live read-only status on the in-flight chain: round 2334 done=341/434, mean 39.8s/leg, at a 480s slice 12 legs -> 7 slices ~49 min to finish; dry-run names the next 12 legs (etf_book_live_track, weight_provenance_write, ... beta_paths) and leaves 60; both refusal paths exercised with zero legs run and no side effect (round 9999 -> NO_RUN rc3, round 2334 -> IN_FLIGHT rc3). NOT done: no leg actually resumed this round (contention: the chain writes shared faces -- this is the tool for the next clean window, not a claim the chain is complete), no S6/smoke leg wired (Tools/s6_chain_bmc.py is a peer-written shared face), no methodology card (knowledge/METHODOLOGY_ASSETS.md is shared). decisions.md 250,586B sha 79e3083b85c1 == watermark (zero new) - orders 119 / ack -> unacked 0 - fleet/inbox empty - 本地未达 origin commit 数=0",
+ "round_r2342_next": "(a) first clean-window round: run Tools/s6_chain_resume.py run --round <current> --budget-sec 480 once and let the slices finish the tail faces; (b) wire it as a check-only chain leg + one smoke leg (shared faces, own window); (c) hold-don-t-stop sentence into the CEO page section (shared face, <=48h)."
 }

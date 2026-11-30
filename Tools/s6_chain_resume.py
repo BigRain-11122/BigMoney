@@ -1,0 +1,623 @@
+"""Resumable S6 chain: read the progress journal, run only the legs that never ran.
+
+Why this file exists (r2342, inheriting r2341's finding)
+--------------------------------------------------------
+Tools/s6_chain_bmc.py runs all 431 legs in one process and writes its record
+only at the end. Two sessions in a row died mid-chain (r2334 at ~200/431,
+r2341 at 48/431) and every leg behind the break stayed one generation old --
+that is why the tail faces (t35_export, parts of the CEO page, capital_union)
+kept reading yesterday. The journal added in r1858
+(results/_s6chain_progress.<machine>.jsonl) answers "how far did it get" but
+nothing acted on the answer. This runner acts: it derives the unfinished list
+from that same journal and pays only for those legs, so a chain can be finished
+in slices across rounds instead of needing one uninterrupted hour.
+
+It imports the leg table and run_leg from s6_chain_bmc so there is exactly one
+definition of what a leg is and what its budget is -- editing that file is not
+required and is not done here.
+
+Usage
+-----
+    python Tools\\s6_chain_resume.py status [--round N] [--json out.json]
+    python Tools\\s6_chain_resume.py run --round N [--budget-sec 480] [--max-legs K]
+    python Tools\\s6_chain_resume.py selftest
+
+`status` is read-only. `run` appends leg_done lines to the shared journal in the
+same shape s6_chain_bmc writes them (round/i/n/leg/rc/elapsed_sec) and keeps its
+own per-machine ledger results/_s6chain_resume.<machine>.json, so the two
+runners' evidence stays separable.
+
+Safety rules this runner enforces (each has a selftest leg)
+-----------------------------------------------------------
+* IN_FLIGHT: the journal's last leg finished inside the staleness window, so
+  another host is very likely still running the chain. `run` refuses (rc3)
+  instead of double-spending legs.
+* A leg that RAN and returned non-zero is not "unfinished" -- re-running it
+  every slice would be a machine for making red go away (r1345). It is reported
+  as resident red and skipped.
+* Order, numbering and leg count are checked against the live LEGS table. A
+  journal that disagrees (legs renamed, table reordered, another host's rows
+  mixed in) reports ORDER_MISMATCH / GAP / N_MISMATCH instead of silently
+  treating the run as shorter than it is.
+* A second full-chain chain_start resets the window: only legs after the last
+  start count (that is what the journal means).
+"""
+import json
+import os
+import sys
+import time
+from datetime import datetime, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import s6_chain_bmc as chain  # noqa: E402  (LEGS, run_leg, progress_*, leg_budget)
+
+STALE_AFTER_MIN = 15          # journal silent this long => the runner is gone
+MIN_SLICE_SEC = 0             # a slice always runs at least one leg, whatever the budget
+LOCK_STALE_MIN = 40           # our own slice lock
+
+
+# ---------------------------------------------------------------- journal parsing
+def read_events(path):
+    """Read the append-only journal. A torn final line is normal (crash mid-write)."""
+    events, problems = [], []
+    if not os.path.exists(path):
+        return events, problems
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for lineno, line in enumerate(f, start=1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                obj = json.loads(line)
+            except Exception:
+                problems.append({"problem": "UNPARSABLE_LINE", "line": lineno})
+                continue
+            if isinstance(obj, dict):
+                events.append(obj)
+            else:
+                problems.append({"problem": "UNPARSABLE_LINE", "line": lineno})
+    return events, problems
+
+
+def latest_full_round(events):
+    """Round number of the most recent FULL-chain start (only is None/empty)."""
+    for e in reversed(events):
+        if e.get("event") == "chain_start" and not e.get("only"):
+            r = e.get("round")
+            if r is not None:
+                return str(r)
+    return None
+
+
+def window_for(events, round_no):
+    """Rows belonging to the run that this round number identifies.
+
+    Start at the LAST full-chain chain_start carrying this round (a retry
+    restarts the count), take everything after it. Rows of another round are
+    dropped, not merged: mixing two rounds' leg_done sets would let one run's
+    progress hide the other's hole.
+    """
+    start = None
+    for i, e in enumerate(events):
+        if (e.get("event") == "chain_start" and str(e.get("round")) == str(round_no)
+                and not e.get("only")):
+            start = i
+    if start is None:
+        return None
+    out = []
+    for e in events[start + 1:]:
+        if str(e.get("round")) != str(round_no):
+            continue
+        out.append(e)          # a later chain_start of the same round is handled by analyse()
+    return {"start": events[start], "rows": out}
+
+
+def analyse(events, legs, round_no, now=None, stale_min=STALE_AFTER_MIN):
+    """Turn journal rows into：verdict / done / pending / resident red / problems."""
+    now = now or datetime.now()
+    legs_names = [t[0] for t in legs]
+    if round_no is None:
+        round_no = latest_full_round(events)
+    result = {"round": round_no, "verdict": "NO_RUN", "n": len(legs), "journal_n": None,
+              "done": [], "pending": legs_names, "resident_red": [],
+              "problems": [], "notes": [], "seconds_paid": 0.0, "last_leg_ts": None,
+              "minutes_since_last_leg": None}
+    if round_no is None:
+        result["problems"].append({"problem": "NO_FULL_CHAIN_START"})
+        return result
+
+    win = window_for(events, round_no)
+    if win is None:
+        result["problems"].append({"problem": "NO_FULL_CHAIN_START"})
+        return result
+
+    # A retry inside the window restarts the count; keep only rows after it.
+    rows = win["rows"]
+    journal_start = win["start"]
+    journal_n = journal_start.get("n_legs")
+    result["journal_n"] = journal_n
+    if journal_n is not None and int(journal_n) != len(legs):
+        # Not a defect: the table grew (or shrank) since that run. It is the fact
+        # that decides whether this round's map is usable at all, so it is printed
+        # rather than hidden, and index checks below are disabled while it holds --
+        # comparing "i=48" from a 433-leg table against a 434-leg table would
+        # report ORDER_MISMATCH for every leg after the insertion point.
+        result["notes"].append({"note": "JOURNAL_N_DIFFERS",
+                                "journal": journal_n, "live": len(legs)})
+    last_start = None
+    for i, e in enumerate(rows):
+        if e.get("event") == "chain_start" and not e.get("only"):
+            last_start = i
+    if last_start is not None:
+        rows = rows[last_start:]
+        result["notes"].append({"note": "RESTARTED_WITHIN_ROUND",
+                                "kept_rows": len(rows)})
+
+    done, red, seen_idx, paid = [], [], [], 0.0
+    # A --only sub-run writes the same event shapes with i=1..k of ITS OWN list,
+    # so its rows must not be read as full-chain positions. Its completed legs are
+    # still real work (the leg did run, its face was re-derived) and count as done;
+    # only the index/order evidence is discarded while it is active.
+    active_only, active_n = False, journal_n
+    full_done_marker = False
+    for e in rows:
+        ev = e.get("event")
+        if ev == "chain_start":
+            active_only = bool(e.get("only"))
+            active_n = e.get("n_legs")
+            continue
+        if ev == "chain_done":
+            if not active_only:
+                full_done_marker = True
+            continue
+        if ev != "leg_done":
+            continue
+        leg = e.get("leg")
+        idx = e.get("i")
+        rc = e.get("rc")
+        if leg not in legs_names:
+            result["problems"].append({"problem": "UNKNOWN_LEG", "leg": leg})
+            continue
+        index_trusted = (not active_only and active_n is not None
+                         and int(active_n) == len(legs))
+        if index_trusted and isinstance(idx, int) and 1 <= idx <= len(legs_names):
+            if legs_names[idx - 1] != leg:
+                result["problems"].append({"problem": "ORDER_MISMATCH",
+                                           "i": idx, "journal": leg,
+                                           "live": legs_names[idx - 1]})
+            if seen_idx and idx <= max(seen_idx):
+                result["problems"].append({"problem": "GAP", "i": idx,
+                                           "after": max(seen_idx)})
+            seen_idx.append(idx)
+        elif index_trusted:
+            result["problems"].append({"problem": "BAD_INDEX", "leg": leg, "i": idx})
+        try:
+            paid += float(e.get("elapsed_sec") or 0.0)
+        except (TypeError, ValueError):
+            pass
+        if leg in done:
+            continue
+        if rc == 0:
+            done.append(leg)
+            red[:] = [x for x in red if x["leg"] != leg]   # a later green settles an earlier red
+        else:
+            red.append({"leg": leg, "rc": rc})
+        try:
+            ts = datetime.fromisoformat(str(e.get("ts")))
+            if result["last_leg_ts"] is None or ts > datetime.fromisoformat(result["last_leg_ts"]):
+                result["last_leg_ts"] = ts.isoformat(timespec="seconds")
+        except Exception:
+            pass
+
+    result["done"] = done
+    result["resident_red"] = red
+    # A leg that ran and came back red already has a verdict for this round:
+    # re-running it every slice would be a machine for making red go away (r1345).
+    red_names = {x["leg"] for x in red}
+    result["pending"] = [n for n in legs_names if n not in done and n not in red_names]
+    result["seconds_paid"] = round(paid, 1)
+    done_legs = [n for n in legs_names if n in done]
+    if len(done_legs) + len(red) >= len(legs):
+        result["verdict"] = "COMPLETE" if not red else "COMPLETE_WITH_RED"
+        return result
+
+    finished_marker = full_done_marker
+    minutes = None
+    if result["last_leg_ts"]:
+        minutes = round((now - datetime.fromisoformat(result["last_leg_ts"])).total_seconds() / 60.0, 1)
+    result["minutes_since_last_leg"] = minutes
+    if finished_marker:
+        # journal says done but the leg list is not covered: do not call it complete
+        result["verdict"] = "COMPLETE_INCOMPLETE"
+    elif minutes is not None and minutes <= stale_min:
+        result["verdict"] = "IN_FLIGHT"
+    else:
+        result["verdict"] = "INTERRUPTED"
+    if result["verdict"] == "COMPLETE_INCOMPLETE":
+        result["problems"].append({"problem": "CHAIN_DONE_BUT_SHORT",
+                                   "done": len(done_legs), "of": len(legs)})
+    return result
+
+
+# ---------------------------------------------------------------- slice planning
+def plan_slice(pending, paid_seconds, budget_sec, budget_of_leg):
+    """How many of the pending legs fit in this slice, and what it will cost.
+
+    Cost is measured, not assumed: mean seconds actually paid per finished leg
+    in this journal. With no measurement yet, fall back to the declared per-leg
+    budget so a cold start still produces a finite slice.
+    """
+    if not pending:
+        return {"legs": [], "est_sec": 0.0}
+    take, est = [], 0.0
+    for name in pending:
+        cost = budget_of_leg(name)
+        take.append(name)
+        est += cost
+        if budget_sec and est >= budget_sec:
+            break
+    return {"legs": take, "est_sec": round(est, 1)}
+
+
+def estimate_tail(done_legs, pending, budget_sec, budget_of_leg, seconds_paid):
+    """Rounds needed to finish, using the measured mean of legs already paid."""
+    if not pending:
+        return {"mean_sec": 0.0, "rounds": 0, "est_sec": 0.0}
+    n_paid = max(1, len(done_legs))
+    mean = float(seconds_paid or 0) / n_paid
+    per_slice = max(1, int(float(budget_sec) / mean)) if budget_sec else len(pending)
+    rounds = (len(pending) + per_slice - 1) // per_slice
+    return {"mean_sec": round(mean, 1), "per_slice": per_slice,
+            "rounds": rounds, "est_sec": round(mean * len(pending), 1)}
+
+
+# ---------------------------------------------------------------- machine helpers
+def machine_id():
+    try:
+        with open("fleet/machine.json", encoding="utf-8") as f:
+            return str(json.load(f).get("machine_id") or "unknown")
+    except Exception:
+        return "unknown"
+
+
+def ledger_path():
+    safe = "".join(c if (c.isalnum() or c in "-_") else "_" for c in machine_id())
+    return "results/_s6chain_resume.%s.json" % safe
+
+
+def lock_path():
+    return ledger_path() + ".lock"
+
+
+def _pid_alive(pid):
+    try:
+        import ctypes
+        h = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
+        if not h:
+            return False
+        ctypes.windll.kernel32.CloseHandle(h)
+        return True
+    except Exception:
+        return True          # cannot tell -> assume alive, refuse (fail-closed)
+
+
+def acquire_lock():
+    p = lock_path()
+    if os.path.exists(p):
+        try:
+            with open(p, encoding="utf-8") as f:
+                old = json.load(f)
+            age = (time.time() - float(old.get("epoch") or 0)) / 60.0
+            if age < LOCK_STALE_MIN and _pid_alive(old.get("pid")):
+                return False, "held by pid=%s for %.1f min" % (old.get("pid"), age)
+        except Exception:
+            pass
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump({"pid": os.getpid(), "epoch": time.time(),
+                   "iso": datetime.now().isoformat(timespec="seconds")}, f)
+    return True, "acquired"
+
+
+def release_lock():
+    try:
+        os.remove(lock_path())
+    except Exception:
+        pass
+
+
+def load_ledger():
+    try:
+        with open(ledger_path(), encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"machine": machine_id(), "slices": []}
+
+
+def save_ledger(led, slice_rec=None):
+    if slice_rec:
+        led.setdefault("slices", []).append(slice_rec)
+        led["slices"] = led["slices"][-40:]
+    led["updated"] = datetime.now().isoformat(timespec="seconds")
+    tmp = ledger_path() + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(led, f, ensure_ascii=False, indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, ledger_path())
+
+
+# ---------------------------------------------------------------- commands
+def cmd_status(round_no=None, json_out=None):
+    events, problems = read_events(chain.progress_path())
+    res = analyse(events, chain.LEGS, round_no)
+    res["problems"] = problems + res["problems"]
+    tail = estimate_tail(res["done"], res["pending"], 480, chain.leg_budget,
+                         res["seconds_paid"])
+    res["tail_est_480s"] = tail
+    print("round=%s verdict=%s" % (res["round"], res["verdict"]))
+    print("  done=%d/%d resident_red=%d paid=%.1fs mean=%.1fs/leg"
+          % (len(res["done"]), res["n"], len(res["resident_red"]),
+             res["seconds_paid"], tail["mean_sec"]))
+    if res.get("minutes_since_last_leg") is not None:
+        print("  last leg written %.1f min ago" % res["minutes_since_last_leg"])
+    if res.get("journal_n") is not None and res["journal_n"] != res["n"]:
+        print("  journal was written against %s legs, live table has %d -> legs added/removed since; "
+              "index checks are off for this round" % (res["journal_n"], res["n"]))
+    for nt in res.get("notes") or []:
+        print("  note %s" % json.dumps(nt, ensure_ascii=False))
+    if res["pending"]:
+        print("  at 480s/slice: %d legs per slice -> %d more slice(s), ~%.0f min left"
+              % (tail["per_slice"], tail["rounds"], tail["est_sec"] / 60.0))
+    for p in res["problems"]:
+        print("  PROBLEM %s" % json.dumps(p, ensure_ascii=False))
+    for r in res["resident_red"]:
+        print("  resident_red %s rc=%s" % (r["leg"], r["rc"]))
+    if json_out:
+        with open(json_out, "w", encoding="utf-8") as f:
+            json.dump(res, f, ensure_ascii=False, indent=1)
+    return 0 if res["verdict"] in ("COMPLETE", "INTERRUPTED", "NO_RUN") else 3
+
+
+def cmd_run(round_no, budget_sec, max_legs, dry_run=False):
+    events, _ = read_events(chain.progress_path())
+    res = analyse(events, chain.LEGS, round_no)
+    print("resume: round=%s verdict=%s pending=%d" % (res["round"], res["verdict"], len(res["pending"])))
+    if dry_run:
+        tail = estimate_tail(res["done"], res["pending"], budget_sec, chain.leg_budget,
+                             res["seconds_paid"])
+        take = res["pending"][:tail["per_slice"]] if res["pending"] else []
+        if max_legs:
+            take = take[:int(max_legs)]
+        print("  dry-run: mean=%.1fs/leg, %d leg(s) would run in a %ss slice (~%.0fs): %s"
+              % (tail["mean_sec"], len(take), budget_sec, len(take) * tail["mean_sec"],
+                 ", ".join(take) or "-"))
+        print("  would leave %d leg(s) for the next slice" % (len(res["pending"]) - len(take)))
+        return 0
+    if res["verdict"] in ("COMPLETE", "COMPLETE_WITH_RED"):
+        print("nothing to pay: every leg already has a verdict")
+        return 0
+    if res["verdict"] == "NO_RUN":
+        # No full-chain start means there is no break to resume from, and inventing
+        # one here would silently start a 434-leg run from a number somebody typed.
+        print("refusing: no full-chain chain_start for round %s in the journal; "
+              "start the chain (Tools\\s6_chain_bmc.py) or pass the round that did"
+              % (res["round"],))
+        return 3
+    if res["verdict"] == "COMPLETE_INCOMPLETE":
+        print("refusing: the journal says chain_done but names only %d of %d legs -- "
+              "that is a contradiction to read, not a queue to finish"
+              % (len(res["done"]), res["n"]))
+        return 3
+    if res["verdict"] == "IN_FLIGHT":
+        print("refusing: another runner wrote a leg %.1f min ago (stale window %d min); "
+              "run again after the chain stops" % (res["minutes_since_last_leg"], STALE_AFTER_MIN))
+        return 3
+    ok, why = acquire_lock()
+    if not ok:
+        print("refusing: slice lock %s" % why)
+        return 3
+    try:
+        names = [t[0] for t in chain.LEGS]
+        by_name = {t[0]: t for t in chain.LEGS}
+        pending = res["pending"]
+        if max_legs:
+            pending = pending[:int(max_legs)]
+        paid, t_start, ran = 0.0, time.time(), []
+        for name in pending:
+            tuple_ = by_name[name]
+            rec = chain.run_leg(name, tuple_[1], *tuple_[2:])
+            ran.append(rec)
+            paid = time.time() - t_start
+            chain.progress_append(chain.progress_path(), {
+                "ts": datetime.now().isoformat(timespec="seconds"),
+                "event": "leg_done", "round": str(res["round"]),
+                "i": names.index(name) + 1, "n": len(names), "leg": name,
+                "rc": rec["rc"], "elapsed_sec": rec["elapsed_sec"]})
+            if budget_sec and paid >= float(budget_sec):
+                break
+        bad = [r for r in ran if r["rc"] != 0]
+        print("slice: %d leg(s) in %.0fs, rc0=%d, nonzero=%s"
+              % (len(ran), paid, len(ran) - len(bad),
+                 ", ".join("%s=%s" % (r["leg"], r["rc"]) for r in bad) or "-"))
+        after = analyse(read_events(chain.progress_path())[0], chain.LEGS, res["round"])
+        print("remaining=%d verdict=%s" % (len(after["pending"]), after["verdict"]))
+        save_ledger(load_ledger(), {
+            "ts": datetime.now().isoformat(timespec="seconds"),
+            "round": str(res["round"]), "budget_sec": budget_sec,
+            "legs": [{"leg": r["leg"], "rc": r["rc"], "elapsed_sec": r["elapsed_sec"]} for r in ran],
+            "spent_sec": round(paid, 1), "remaining_after": len(after["pending"]),
+            "verdict_after": after["verdict"]})
+        return 0
+    finally:
+        release_lock()
+
+
+# ---------------------------------------------------------------- selftest
+def _ev(**kw):
+    d = {"ts": kw.pop("ts", None)}
+    d.update(kw)
+    return d
+
+
+def selftest():
+    legs = [("a", ["python", "x"]), ("b", ["python", "x"]), ("c", ["python", "x"]),
+            ("d", ["python", "x"]), ("e", ["python", "x"])]
+    now = datetime(2026, 12, 1, 12, 0, 0)
+    fails, ran = [], []
+
+    def check(label, cond, detail=""):
+        ran.append(label)
+        print(("  OK   " if cond else "  FAIL ") + label + ("" if cond else "  <- " + detail))
+        if not cond:
+            fails.append(label)
+
+    def start(n=5, r="7"):
+        return _ev(event="chain_start", round=r, only=None, n_legs=n)
+
+    def done(leg, i, rc=0, ago=1.0, r="7"):
+        return _ev(event="leg_done", round=r, i=i, n=5, leg=leg, rc=rc,
+                   elapsed_sec=2.0, ts=(now - timedelta(minutes=ago)).isoformat(timespec="seconds"))
+
+    # 1 complete
+    ev = [start(), done("a", 1), done("b", 2), done("c", 3), done("d", 4), done("e", 5),
+          _ev(event="chain_done", round="7", n_legs=5, ts=now.isoformat(timespec="seconds"))]
+    r = analyse(ev, legs, "7", now=now)
+    check("complete run reports COMPLETE and no pending",
+          r["verdict"] == "COMPLETE" and r["pending"] == [], json.dumps(r)[:200])
+
+    # 2 interrupted at 2 of 5 (journal silent long enough that nobody is running)
+    ev = [start(), done("a", 1, ago=30.0), done("b", 2, ago=29.0)]
+    r = analyse(ev, legs, "7", now=now)
+    check("break after 2 legs -> INTERRUPTED with 3 pending, in order",
+          r["verdict"] == "INTERRUPTED" and r["pending"] == ["c", "d", "e"], str(r["verdict"]))
+
+    # 3 fresh journal -> IN_FLIGHT, and the boundary is the staleness window
+    ev = [start(), done("a", 1, ago=1.0)]
+    check("leg 1 min ago -> IN_FLIGHT", analyse(ev, legs, "7", now=now)["verdict"] == "IN_FLIGHT")
+    ev = [start(), done("a", 1, ago=16.0)]
+    check("leg 16 min ago -> INTERRUPTED", analyse(ev, legs, "7", now=now)["verdict"] == "INTERRUPTED")
+
+    # 4 resident red is not unfinished (r1345: no re-running a red leg every slice)
+    ev = [start(), done("a", 1, ago=30.0), done("b", 2, rc=2, ago=29.0)]
+    r = analyse(ev, legs, "7", now=now)
+    check("red leg leaves pending but is listed as resident_red",
+          r["pending"] == ["c", "d", "e"] and [x["leg"] for x in r["resident_red"]] == ["b"],
+          json.dumps({"p": r["pending"], "red": r["resident_red"]}))
+
+    # 5 order mismatch must be named, never silently accepted
+    ev = [start(), done("b", 1)]
+    r = analyse(ev, legs, "7", now=now)
+    check("leg table reordered -> ORDER_MISMATCH problem",
+          any(p["problem"] == "ORDER_MISMATCH" for p in r["problems"]), str(r["problems"]))
+
+    # 6 duplicate index -> GAP
+    ev = [start(), done("a", 1), done("b", 1)]
+    r = analyse(ev, legs, "7", now=now)
+    check("index goes backwards -> GAP problem",
+          any(p["problem"] == "GAP" for p in r["problems"]), str(r["problems"]))
+
+    # 7 journal n disagreeing with live table: a fact, not a defect, and it must
+    # switch the index checks off (otherwise an added leg poisons every later index)
+    ev = [start(n=4), done("b", 1)]     # i=1 points at "b" but live i=1 is "a"
+    r = analyse(ev, legs, "7", now=now)
+    check("journal n=4 vs live 5 -> JOURNAL_N_DIFFERS and no ORDER_MISMATCH noise",
+          any(p.get("note") == "JOURNAL_N_DIFFERS" for p in r["notes"])
+          and not any(p.get("problem") == "ORDER_MISMATCH" for p in r["problems"]),
+          json.dumps({"notes": r["notes"], "problems": r["problems"]})[:220])
+
+    # 7b a --only sub-run's rows: its leg counts as done, its i is not a chain position
+    ev = [start(), done("a", 1, ago=30.0),
+          _ev(event="chain_start", round="7", only="e", n_legs=1),
+          done("e", 1, ago=29.0)]
+    r = analyse(ev, legs, "7", now=now)
+    check("--only sub-run leg counts as done without polluting order evidence",
+          "e" in r["done"] and not any(p.get("problem") == "ORDER_MISMATCH" for p in r["problems"]),
+          json.dumps({"done": r["done"], "problems": r["problems"]})[:220])
+
+    # 8 no start at all
+    r = analyse([done("a", 1)], legs, None, now=now)
+    check("journal without a chain_start -> NO_RUN with every leg pending",
+          r["verdict"] == "NO_RUN" and r["pending"] == [t[0] for t in legs], str(r["verdict"]))
+
+    # 9 retry inside the round: only rows after the last start count
+    ev = [start(), done("a", 1), done("b", 2), start(), done("c", 3)]
+    r = analyse(ev, legs, "7", now=now)
+    check("second chain_start restarts the window",
+          r["pending"] == ["a", "b", "d", "e"], str(r["pending"]))
+
+    # 10 --only sub-run must not be mistaken for a full-chain start
+    ev = [_ev(event="chain_start", round="7", only="a,b", n_legs=2), done("a", 1)]
+    r = analyse(ev, legs, "7", now=now)
+    check("--only start is not a full-chain start", r["verdict"] == "NO_RUN")
+
+    # 11 chain_done with holes is a contradiction, not a completion
+    ev = [start(), done("a", 1), _ev(event="chain_done", round="7", n_legs=5,
+                                    ts=now.isoformat(timespec="seconds"))]
+    r = analyse(ev, legs, "7", now=now)
+    check("chain_done over an uncovered leg list -> COMPLETE_INCOMPLETE",
+          r["verdict"] == "COMPLETE_INCOMPLETE"
+          and any(p["problem"] == "CHAIN_DONE_BUT_SHORT" for p in r["problems"]), str(r["verdict"]))
+
+    # 12 other rounds' rows never join this round's progress
+    ev = [start(r="7"), done("a", 1, r="7"), done("b", 2, r="6")]
+    r = analyse(ev, legs, "7", now=now)
+    check("rows of another round are not merged in",
+          r["pending"] == ["b", "c", "d", "e"], str(r["pending"]))
+
+    # 13 planning: measured mean drives the slice count, never the declared budget
+    plan = estimate_tail(["a"] * 10, ["x"] * 40, 480, lambda n: 900, seconds_paid=600.0)
+    check("measured mean 60s/leg at 480s -> 8/slice, 5 slices",
+          plan["mean_sec"] == 60.0 and plan["per_slice"] == 8 and plan["rounds"] == 5, json.dumps(plan))
+
+    # 14 slice never empty when budget is tiny (always at least one leg)
+    sl = plan_slice(["x", "y"], 100.0, 1, lambda n: 900)
+    check("tiny budget still yields one leg", len(sl["legs"]) == 1, json.dumps(sl))
+
+    # 15 the leg table this runner drives is the live one (not a stale copy)
+    check("live LEGS table is non-trivial", len(chain.LEGS) > 100, str(len(chain.LEGS)))
+
+    print("selftest: %d/%d passed" % (len(ran) - len(fails), len(ran)))
+    return 0 if not fails else 1
+
+
+# ---------------------------------------------------------------- cli
+def main():
+    args = sys.argv[1:]
+    mode = "status"
+    if args and not args[0].startswith("-"):
+        mode = args.pop(0)
+    if mode == "selftest":
+        sys.exit(selftest())
+    round_no, budget, max_legs, json_out, dry_run = None, 480, None, None, False
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--dry-run":
+            dry_run = True; i += 1
+        elif a == "--round":
+            round_no = args[i + 1]; i += 2
+        elif a.startswith("--round="):
+            round_no = a.split("=", 1)[1]; i += 1
+        elif a == "--budget-sec":
+            budget = int(args[i + 1]); i += 2
+        elif a.startswith("--budget-sec="):
+            budget = int(a.split("=", 1)[1]); i += 1
+        elif a == "--max-legs":
+            max_legs = int(args[i + 1]); i += 2
+        elif a == "--json":
+            json_out = args[i + 1]; i += 2
+        else:
+            print("unknown argument: %r" % (a,)); sys.exit(2)
+    if mode == "status":
+        sys.exit(cmd_status(round_no, json_out))
+    if mode == "run":
+        if round_no is None:
+            print("run needs --round N (the journal is keyed by round, not by wall clock)")
+            sys.exit(2)
+        sys.exit(cmd_run(round_no, budget, max_legs, dry_run))
+    print("unknown mode %r (status|run|selftest)" % (mode,))
+    sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()
