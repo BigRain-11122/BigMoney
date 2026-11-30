@@ -18398,3 +18398,11 @@ bm-c 的心跳在 2026-11-30 同时把「空闲内存」写成：`free_ram_mb` 3
 - 第二类（同病二犯）：卡片文本被非 raw 字面量吃掉首字母——`\bench_verdict_book.py` 变 `\x08ench_...`、`\treasure_guard` 变 `\x09treasure_guard`。旧规则只在扫描面（已经在登记簿里的字节）上生效，出生站没有门。
 - 修：`Tools/card_text_hygiene.py` 增 `precheck <file|->`（rc3=会注入控制字符）+ 自检第 L17 腿；appender 写盘前可自问一句。
 - How：①修红先问「这是内容错，还是写者没跑」——后者点名跑链腿一秒治；②任何卡片/摘要文本 append 前先过 `precheck`；③控制字符是第二次犯的类，闸要挪到写入之前，而不是只留在扫描之后。
+
+## E-20261130-r2319 计时腿在满载机器上会假红；树上的「写完没进 git」要靠 mtime 分窗认出来
+- 症状：全量冒烟与 S6 链（pid 7068）＋ `etf_book_atlas_arms_rebuild` 20 多个子进程同时跑时，`r1603 prefetch` 腿红：`prefetched-leg=1.18s` 撞 `_waited < 0.6` 阈值。同一条腿的另外三条判据全过（control 2.01s / marked=True / edited-reran 2.70s），说明机制没坏，是 prefetch 子进程在 CPU 满载时 1.5s 睡眠窗内跑不完。
+- 误判代价：把它当代码错去改共享面 `smoke_test.py`（而另一个宿主正在改它）＝在争用下制造第二个缺陷。
+- 正法：计时类腿的红，先看同腿其他判据是否全过 + 机器被谁占着（水位、probe、进程数）。全过且被占＝记「机器被占不是代码错」如实入轮报告，不改判据；真要改就等无竞争窗单独来，且先问这条腿买的是什么——它买的是 prefetch 真的提前启动并省下等待，0.6s 是 1.5s 窗减去启动余量，不是随手定的。
+- 第二枚（同窗）：树上 167 个脏件时，靠 mtime 分窗认出「别人的活」与「链的写入」——脚本改动停在 84–122 分钟前、qa 文件名带轮号 r2315 且正文已写完、链起于 08:44 之后写的是 results/research 面。前者＝r1783 的反面（改了脚本、脚本没进 git），按 r2223 重跑门后定向收口；后者留给链收口后的写权轮。
+- 第三枚（复核卡文本时自捕）：PowerShell 双引号 here-string `@"..."@` 会解释**反引号**，于是 markdown 行内代码 `` `etf_book...` `` 里的 `` `e `` 变成 ESC(0x1b)、`` `t `` 变成 TAB、`` `r `` 变成 CR 断行——退化成乱码卡片且 `card_text_hygiene precheck` 报 rc3 才拦住。正法＝卡片/代码类文本一律 `write_file` 直写，禁经 PS here-string 往返（r2311「非 raw 字面量吃掉首字母」的 PS 层姊妹面）。
+- How：①任何 timing 腿红先问「同腿其他判据过了吗、机器被谁占着」；②脏树里认领别人的活，看 mtime 窗口与 qa 轮号，不看文件新旧；③收口只定向 add 本批自有件，链正在写的 results/research 面一律不碰，禁 `git add -A`；④卡片文本落地一律 write_file，落地后必过 `precheck`。
