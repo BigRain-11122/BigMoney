@@ -4134,6 +4134,7 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 | Tools/orphan_face_probe.py | 孤儿面=0（py 面 6 / 驻留服务 1） |
 | tools/repo_write_contention.py | CONTENTION rc3（证据 `results/_repo_write_contention.bm-c.json`）——对端交互宿主 45 分钟窗内零仓库子进程，149 张共享面的写入时间戳 29/40 落在链腿事件 8 秒内、其余是本机上一轮自己的产物：**真正占着共享面的是本机这条链（pid 7068，08:44 起）**，不是另一个 LLM 宿主 |
 | python scripts/py_watermark.py probe | insufficient_history（cpu_total 48%、py_cpu 1.3%、板 0/池 0——低因为链在 IO/等待，不是空转） |
+| 集团面 D-19 / 令台账（本轮原字节重取） | docs/decisions.md 250,586B sha256 79e3083b85c1… == 自持水位（零新决策行）；docs/orders.md 115,550B sha256 9ff2f31c4d38…（零新行）；fleet/orders 119 件 vs 心跳 ack 337 → **未回执 0**；fleet/inbox 0 件 |
 
 ### 没做（如实记）
 
