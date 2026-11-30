@@ -4658,3 +4658,10 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - 任务面（S7）：未重注册循环任务（对端窗口轮体在飞，重注册会掐断在飞轮）；两任务登录方式仍是 InteractiveToken（P0 待提权，承前）。
 - 送达核验：commit 后 push 并 fetch 自证（见下轮 addendum 行）。
 - 送达核验：commit `0180e61a4b` 已推 origin/main，fetch 后 **AHEAD=0 / BEHIND=0**；`git ls-tree -r origin/main` 见五件新产物（panel_consumer_staleness.py、panel_consumer_staleness.json、panel_consumer_staleness.md、PANEL_CONSUMER_STALENESS.md、panel-consumer-staleness-r2332.md）。**本地未达 origin commit 数=0**。
+
+- **2026-11-30 22:22 · r2334（bm-c·CONTENTION 只落新增面）**｜做了什么：第一条把「读者自己那条规则」定价的面——`scripts/etf_book_holder_patience.py` 把 nobond_vt08 的冻结路径（lag0 11.37%／最深 -10.21%，1673 bar／6.91 年）塞进一个「跌过自己高水位 X% 就赎回」的读者手里，20 条规则（-5/-10/-12/-15/-20% × 不回来/21bar/63bar/等创新高）× 2 个成交口径。结果：8 条被触发、全部为负差（判词 `EVERY_RULE_IN_THE_GRID_COSTS`，lag1 同判词）；-10% 线只触发一次：不回来 -6.56pp/年、一个月后回来 -0.73pp、等创新高回来 -0.11pp；-5% 线 7 年触发 11 次，年化 -4.17pp 且最深回撤 -14.49%（比机械持有 -10.21% 更深）；-12/-15/-20% 全族一次未触发（=读者没有这条规则，不是规则赚钱）。
+  - 验证证据：`selftest 16/16 PASS`（含高峰重置/冷却回来/永不回来/判词阶梯/渲染幂等）；`run` rc0（输出 results/_r2334_holder_patience.out.txt）；`check` rc0（控制臂 0.113747 vs 已发布 0.1137，同截止 2026-11-30，差 0.0047pp；20 规则 × 2 口径；page==face）；三条负控实测会红（改 gap +5.0 → 算术腿抓出并连带判词不符 rc3；改 cutoff → DOC_DRIFT rc3；改记的上游 cagr → rc3 且 **STALE 分支确实说话**）；三次均从 %TEMP% 备份还原后 CHECK OK。
+  - 本轮未做（如实）：CONTENTION rc3（对端 pid 52748/85600 在动共享面 + 10 个 peer-only 写面）→ S6 全链 429 腿与全量冒烟（~1130s）未跑、未重注册循环任务/看门狗（会掐断在飞轮）；最近一次全量冒烟仍是对端 21:11 的 `results/_smoke_bmc_r2325.out.txt`（768/820 PASS）。
+  - 孤儿面=6（`Tools/orphan_face_probe.py`：13 个 python 面，未 kill，按 r340 活性律只报不收）；attrition guard CLEAN（4 账本，历史缩行 healed）。
+  - 本地未达 origin commit 数=0（轮首 fetch 后 AHEAD=0/BEHIND=0；轮末由送达核验行自证）。
+  - 下轮指针：把这句写进 CEO 页的「怎么拿」一节并与 BEHAVIOR_GUARDRAILS 的 -7.43% 并列；或把同一重放放到 2020 前窗（去债宇宙）看判词是否翻转。
