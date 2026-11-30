@@ -132,6 +132,63 @@ def measure_name(bars, entry, cutoff, dates):
     return entry_date, exit_date, p1 / p0 - 1.0
 
 
+def _awaiting_face(picks, as_of, cutoff, dates):
+    """The list is published, the sensor bar has not printed yet.  No numbers.
+
+    Every measurement field is None or 0 and the status says why, so a reader
+    cannot read a missing return as a flat one.  The rule's firing date travels
+    with the list (`entry_date`) because that is when the sleeve should have
+    rotated -- printing it is what tells the reader how late the list is.
+    """
+    holdings = picks.get("picks") or picks.get("holdings") or []
+    return {
+        "face": "DIVLOWVOL-LIVE-TRACK",
+        "status": "AWAITING_FIRST_BAR",
+        "sleeve": picks.get("rule"),
+        "list_as_of": as_of,
+        "entry_bar": None,
+        "cutoff": cutoff,
+        "window_sessions": 0,
+        "n_picks": len(holdings),
+        "n_measured": 0,
+        "n_unbuyable": 0,
+        "unbuyable": [],
+        "n_measured_to_earlier_bar": 0,
+        "measured_to_earlier_bar": [],
+        "weights_sum": round(sum(float(h.get("weight") or 0.0) for h in holdings), 6),
+        "portfolio_ret_pct": None,
+        "benchmark": {
+            "what": "equal weight of every symbol with a bar on both entry_bar and cutoff",
+            "n": 0,
+            "ret_pct": None,
+        },
+        "excess_pp": None,
+        "best": None,
+        "worst": None,
+        "list_age": {
+            "next_rule_entry": picks.get("entry_date"),
+            "rebalance_due": False,
+            "awaiting_first_bar": True,
+            "why_no_new_list": (
+                "这份名单本身是新的（2026-11-02 的发射月，靠本地重建的 p1c_local 面板才产出来）；"
+                "它之后还没有新的 bar，所以前向实绩从下一根 bar 起算"),
+            "why_no_new_list_id": (
+                "this list IS the new one; the panel ends on its own as_of bar, so the "
+                "first tradeable bar has not printed yet"),
+        },
+        "caliber": {
+            "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
+            "entry": "first bar strictly after list_as_of (no same-bar entry)",
+            "exit": "last bar at or before cutoff, per name",
+            "unbuyable": "no bar inside the fill window -> carried as cash 0%, counted",
+            "cost": "none applied (this is a readout of the published list, not a backtest)",
+        },
+        "rows": [{"code": str(h.get("code")), "weight": float(h.get("weight") or 0.0),
+                  "entry": None, "exit": None, "ret_pct": None, "unbuyable": False}
+                 for h in holdings],
+    }
+
+
 def build(picks_path=PICKS, per_dir=PER, cutoff=None):
     with io.open(picks_path, encoding="utf-8") as fh:
         picks = json.load(fh)
@@ -145,7 +202,12 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
     as_of = picks.get("as_of")
     entry = entry_bar_after(as_of, dates)
     if entry is None:
-        raise RuntimeError("no bar after as_of=%s" % as_of)
+        # A list published on the panel's own last bar has no next bar yet.  That is
+        # the normal state for a day or two after a rotation (r2323: the locally
+        # rebuilt panel finally produced the 2026-11-02 list on 2026-11-30), not a
+        # mechanism fault -- the honest face is "the forward clock has not started",
+        # and inventing a same-bar entry would book money no reader could have had.
+        return _awaiting_face(picks, as_of, cutoff, dates), dates
 
     holdings = picks.get("picks") or picks.get("holdings") or []
     rows, missing, partial = [], [], []
@@ -239,6 +301,48 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
 
 
 def render_md(face):
+    if face.get("status") == "AWAITING_FIRST_BAR":
+        lines = [
+            "# DIVLOWVOL 名单前向实绩 · 尚未开跑（名单 as_of %s）" % face["list_as_of"],
+            "",
+            "> 机械读数（零判据零记账）· **前向时钟还没开始**：面板最后一根 bar 就是名单的 as_of，"
+            "名单公布后还没有可成交的 bar",
+            "",
+            "## 一句话",
+            "",
+            "- 名单已公布 **%d 只**（等权 %.2f%%/只），规则发射月是 **%s**；"
+            "按「名单公布后的第一根 bar」口径进场，这一天还没到，所以**这段没有收益可报**——"
+            "不是 0%%，是还没开始。"
+            % (face["n_picks"], (face["weights_sum"] / face["n_picks"] * 100.0) if face["n_picks"] else 0.0,
+               face["list_age"]["next_rule_entry"] or "（未载）"),
+            "",
+            "## 名单（%d 只）" % len(face["rows"]),
+            "",
+            "| 代码 | 权重 |",
+            "|---|---|",
+        ]
+        for row in sorted(face["rows"], key=lambda r: r["code"]):
+            lines.append("| %s | %.1f%% |" % (row["code"], row["weight"] * 100))
+        lines += [
+            "",
+            "## 为什么是「还没开始」而不是「0%」",
+            "",
+            "- 名单 as_of **%s**、面板最后 bar **%s**：两者同一天，说明名单是在面板尾部生成的，"
+            "它之后没有任何 bar 可以定价。" % (face["list_as_of"], face["cutoff"]),
+            "- 进场口径是「名单公布后的第一根 bar」（不能拿自己公布当天的收盘价进场），"
+            "下一根 bar 一落地，本页自动变成实绩读数。",
+            "",
+            "## 口径（读数字前先读这段）",
+            "",
+        ]
+        for key, val in face["caliber"].items():
+            lines.append("- `%s`：%s" % (key, val))
+        lines += [
+            "",
+            "出处：`results/divlowvol_live/track_latest.json`（本页由 `scripts/divlowvol_live_track.py run` 生成）。",
+            "",
+        ]
+        return "\n".join(lines)
     band = face["benchmark"]["ret_pct"]
     lines = [
         "# DIVLOWVOL 名单前向实绩 · %s" % face["cutoff"],
@@ -313,7 +417,12 @@ def write_outputs(face, out_json=OUT_JSON, out_md_dir=OUT_MD):
         fh.write(json.dumps(face, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
         fh.write("")
     os.makedirs(out_md_dir, exist_ok=True)
-    md_path = os.path.join(out_md_dir, "TRACK-%s.md" % face["cutoff"])
+    if face.get("status") == "AWAITING_FIRST_BAR":
+        # never overwrite the dated page of a list that DID run (r2323: TRACK-<cutoff>.md
+        # for the previous generation still names the same cutoff bar)
+        md_path = os.path.join(out_md_dir, "AWAITING-%s.md" % face["list_as_of"])
+    else:
+        md_path = os.path.join(out_md_dir, "TRACK-%s.md" % face["cutoff"])
     with io.open(md_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(render_md(face) + "\n")
     return out_json, md_path
@@ -345,6 +454,12 @@ def cmd_check(face):
         bench_note = (" BENCH_PANEL_MOVED n %s->%s ret %s->%s"
                       % (pub_bench.get("n"), face["benchmark"]["n"],
                          pub_bench.get("ret_pct"), face["benchmark"]["ret_pct"]))
+    if face.get("status") == "AWAITING_FIRST_BAR":
+        # r2323: no numbers exist yet, so the settled sentence must not try to print one
+        print("CHECK_OK %s awaiting first bar after as_of %s (cutoff %s, %d names)%s"
+              % (face["face"], face["list_as_of"], face["cutoff"], face["n_picks"],
+                 bench_note))
+        return 0
     print("CHECK_OK %s window %s..%s n=%d ret=%+.2f%% bench=%+.2f%%%s"
           % (face["face"], face["entry_bar"], face["cutoff"], face["n_measured"],
              face["portfolio_ret_pct"], face["benchmark"]["ret_pct"] or float("nan"),
@@ -452,6 +567,33 @@ def _selftest():
         OUT_JSON = keep
     leg("md page states the caliber and the stale-list cause",
         "口径" in render_md(face) and "为什么是" in render_md(face))
+
+    # r2323: a list published ON the panel's last bar has no next bar. That is the
+    # normal state for a day after a rotation, so it must read AWAITING_FIRST_BAR
+    # (rc0, no numbers) instead of a mechanism fault.
+    await_picks = os.path.join(tmp, "picks_awaiting.json")
+    with io.open(await_picks, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps({"as_of": "2026-11-19", "rule": "fixture rule",
+                             "picks": [{"code": "A", "weight": 1.0}]}))
+    af, _ad = build(await_picks, per)
+    leg("a list on the panel's last bar reads AWAITING_FIRST_BAR, not a fault",
+        af["status"] == "AWAITING_FIRST_BAR" and af["entry_bar"] is None
+        and af["portfolio_ret_pct"] is None and af["n_picks"] == 1, af["status"])
+    leg("the awaiting page says the clock has not started and prints no return",
+        "还没开始" in render_md(af) and "%+" not in render_md(af), render_md(af)[:80])
+    af_json = os.path.join(tmp, "await.json")
+    af_md_dir = os.path.join(tmp, "docs_await")
+    write_outputs(af, af_json, af_md_dir)
+    leg("an awaiting page never overwrites the dated page of a list that ran",
+        os.path.exists(os.path.join(af_md_dir, "AWAITING-2026-11-19.md"))
+        and not os.path.exists(os.path.join(af_md_dir, "TRACK-2026-11-19.md")))
+    _keep_out = OUT_JSON
+    try:
+        globals()["OUT_JSON"] = af_json
+        leg("--check on an awaiting face settles green (no number to print)",
+            cmd_check(af) == 0)
+    finally:
+        globals()["OUT_JSON"] = _keep_out
 
     shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(legs))

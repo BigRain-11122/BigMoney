@@ -1,0 +1,182 @@
+{
+ "face": "DIVLOWVOL-LIVE-PICKS",
+ "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
+ "as_of": "2026-11-27",
+ "panel": {
+  "path": "data/cache/p1c_local",
+  "shape": [
+   8774,
+   5221
+  ]
+ },
+ "prereg": "research\\FUND-DIVLOWVOL-P1.md",
+ "nulls_evidence": "results\\divlowvol_nulls\\NULLS-CONSUME-2026-09-22.json",
+ "rule": "Top-20 by yield_ttm desc within low-vol half, EW, monthly",
+ "census_window_frozen": "1992-09-01..2026-03-02 (FUND-DIVLOWVOL-P1 §2)",
+ "signal_window": "1990-12-19..2026-11-27 (forward extension, live only)",
+ "t0_date": "2003-11-03",
+ "n_firing_months": 277,
+ "n_holdings": 20,
+ "holdings": [
+  {
+   "code": "000513",
+   "weight": 0.05,
+   "yield_ttm": 0.086818,
+   "sigma_daily_pct": 1.856
+  },
+  {
+   "code": "000915",
+   "weight": 0.05,
+   "yield_ttm": 0.103734,
+   "sigma_daily_pct": 1.748
+  },
+  {
+   "code": "002170",
+   "weight": 0.05,
+   "yield_ttm": 0.080797,
+   "sigma_daily_pct": 2.3733
+  },
+  {
+   "code": "002233",
+   "weight": 0.05,
+   "yield_ttm": 0.080581,
+   "sigma_daily_pct": 1.8304
+  },
+  {
+   "code": "002441",
+   "weight": 0.05,
+   "yield_ttm": 0.088608,
+   "sigma_daily_pct": 2.1909
+  },
+  {
+   "code": "002572",
+   "weight": 0.05,
+   "yield_ttm": 0.10596,
+   "sigma_daily_pct": 1.9303
+  },
+  {
+   "code": "002749",
+   "weight": 0.05,
+   "yield_ttm": 0.094103,
+   "sigma_daily_pct": 1.7154
+  },
+  {
+   "code": "002763",
+   "weight": 0.05,
+   "yield_ttm": 0.111732,
+   "sigma_daily_pct": 2.3245
+  },
+  {
+   "code": "002867",
+   "weight": 0.05,
+   "yield_ttm": 0.083721,
+   "sigma_daily_pct": 1.7546
+  },
+  {
+   "code": "300406",
+   "weight": 0.05,
+   "yield_ttm": 0.082742,
+   "sigma_daily_pct": 1.8024
+  },
+  {
+   "code": "301283",
+   "weight": 0.05,
+   "yield_ttm": 0.084586,
+   "sigma_daily_pct": 2.5405
+  },
+  {
+   "code": "600153",
+   "weight": 0.05,
+   "yield_ttm": 0.080552,
+   "sigma_daily_pct": 1.7074
+  },
+  {
+   "code": "600329",
+   "weight": 0.05,
+   "yield_ttm": 0.1126,
+   "sigma_daily_pct": 1.8884
+  },
+  {
+   "code": "600866",
+   "weight": 0.05,
+   "yield_ttm": 0.092683,
+   "sigma_daily_pct": 1.8684
+  },
+  {
+   "code": "600983",
+   "weight": 0.05,
+   "yield_ttm": 0.084596,
+   "sigma_daily_pct": 2.0807
+  },
+  {
+   "code": "601216",
+   "weight": 0.05,
+   "yield_ttm": 0.082609,
+   "sigma_daily_pct": 2.0792
+  },
+  {
+   "code": "601717",
+   "weight": 0.05,
+   "yield_ttm": 0.084345,
+   "sigma_daily_pct": 2.0494
+  },
+  {
+   "code": "603165",
+   "weight": 0.05,
+   "yield_ttm": 0.177323,
+   "sigma_daily_pct": 2.6412
+  },
+  {
+   "code": "603551",
+   "weight": 0.05,
+   "yield_ttm": 0.093458,
+   "sigma_daily_pct": 1.8156
+  },
+  {
+   "code": "605266",
+   "weight": 0.05,
+   "yield_ttm": 0.090974,
+   "sigma_daily_pct": 1.7778
+  }
+ ],
+ "weight": 0.05,
+ "entry_date": "2026-11-02",
+ "next_entry_date": null,
+ "turnover": {
+  "added": [
+   "000513",
+   "301283",
+   "600153",
+   "600983",
+   "601216",
+   "605266"
+  ],
+  "removed": [
+   "002027",
+   "300770",
+   "300994",
+   "600742",
+   "600750",
+   "603569"
+  ],
+  "n_held": 20,
+  "n_changed": 12,
+  "one_way_turnover": 0.3
+ },
+ "universe": {
+  "n_active": 5215,
+  "n_base": 5092,
+  "n_cand": 3422,
+  "floor_skipped": false
+ },
+ "disclosures": [
+  "面板=本地重建 qfq 面板（data/cache/p1c_local），非 P1 判决批所用的 Money02 宿主面板；同一冻结规则、不同面板基座，如实并列不做等价宣称。",
+  "规则冻结自 research\\FUND-DIVLOWVOL-P1.md §2/§3：基础资格掩码→股息门 yield_ttm>0→可筛波幅→低波半区（sigma<=截面中位）→按 yield_ttm 降序取 Top-20 等权。",
+  "零成本模型（此处不扣费）：judged 面另载 x1/x2 双边成本；本表只给换手只数供成本自算。",
+  "月度换仓（T-22 census 月起点枚举）；非发射月不动作、原持仓延续。",
+  "信号窗向前延伸至面板末 bar（census 冻结窗止于 2026-03-02）：延伸只去掉「起点需 63 个前向 bar」的测量要求，不改规则、不重判任何 census 月。",
+  "零收益宣称：本件是研究读数，不构成投资建议；公司自动实盘开闸仍须月界窗 + CEO 唯一门。",
+  "零空头、T+1 成交口径与 P1 一致；一字板/停牌不可成交面不在此剔除。"
+ ],
+ "sha16": "7f6fc12fd3c4cdf2"
+}

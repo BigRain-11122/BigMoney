@@ -18417,3 +18417,22 @@ bm-c 的心跳在 2026-11-30 同时把「空闲内存」写成：`free_ram_mb` 3
 - 症状：r2310/r2315/r2321 连续三轮记「全量冒烟未跑/未跑完」，此前归因为「缺载体（detached pythonw 随壳死）」。真因是**驱动方式**：把 `python -m smoke_test` 的整段 transcript 塞进管道（`> file 2>&1 | Select -Last N`），结束前一行不吐 → 宿主工具层 5 分钟静默自动取消 → 子进程连坐被杀。同一症状还让 `logs/smoke_progress.json` 落到别处（相对路径的 cwd 不是仓根），于是「链没跑」和「跑了一半被杀」在汇总件层面长得一样。
 - 正法 `Tools/smoke_driver.py`：固定 `cwd=ROOT`、每 20s 吐一行心跳、FAIL 即时打印、全量落盘、只用 `sys.stdout.reconfigure(errors='replace')` 处理 GBK（父进程 `sys.stdout.write` 遇 U+FFFD 会 UnicodeEncodeError 直接崩驱动）。判进度读 `logs/smoke_progress.json` 的 `legs/fail/last_leg`，不读自己那次查询的返回值。
 - How：①无头长活一律「定期心跳 + 落盘」双通道，禁整段 transcript 走管道；②相对路径产物显式 `cwd` 到仓根；③「跑没跑」看当事工具自写的进度面（`_s6chain_progress` 族同律），不看目录列举的空。
+
+## E-20261130-r2323 页面上的「计数」不是钱：四星期的「欠 1 次调仓」要落成一张价目表
+
+- 症状：CEO 页连续四周印 `配置参考名单：上次换仓 2026-10-08 · 欠 1 次调仓`。读者拿到的是一个计数，没有钱、没有原因，也没有「要不要紧」。同一时期换仓面其实一直 `exit 3`（它吃的 `data/cache/p1c_local` 面板在本机从未物化），而跟踪面每天早上照常出页，把缺件写成一句「等那面面板回到本机」。
+- 正法两段：①先让缺位可清——`stagestyle_combo_p1_backtest.py materialize` + `sscombo_sidecar_local.py materialize` 从本机真有的车道（`data/astock_daily/per` 5,221 只）重建输入，186s+8s，换仓名单当场产出；②再把计数换成价目表——两张名单在同一批 bar 上各算一次（`divlowvol_rebalance_gap.py`），差值就是这段延误的价码：新 -1.75% vs 旧 -2.58% → **延误 0.83pp**；同时印全市场等权 -5.48%，说明两张名单都跑赢市场（+3.72/+2.89pp），所以这个价是「换与不换」的差，不是「赚与亏」的差。
+- How：①任何「欠 N 次」类读数都要配对一条「这次延误值多少钱」的算术，否则它只是提醒；②缺位先查「输入面在本机有没有」——`exit 3` 常常不是数据没了，是从来没在这里建过；③延误代价必须在**同一个窗口**上比两张名单，不能拿两张各自窗口的收益相减。
+
+## E-20261130-r2323b 一张按面板尾部定价的名单，前向起算点不是名单里的 entry_date
+
+- 症状：换仓件带 `as_of=2026-11-27`、`entry_date=2026-11-02`。两个日期都是真的，但含义不同：`entry_date` 是**规则发射的 bar**（排序只用这一天及以前的数据，无前视），`as_of` 是**面板最后 bar**。名单是今天生成的，所以按「公布后的第一根 bar」口径，前向时钟一天都还没走。若拿 `entry_date` 当起点，会把 11-02→11-27 这 20 个交易日算成读者赚到的钱——那是**反事实**。
+- 正法：面里两个时钟分开印（规则发射 bar / 读者进场 bar），并把这段窗口显式标 `counts_for_reader: false`；跟踪面遇到「as_of 就是面板最后一根 bar」不许 `exit 2 MECHANISM_FAULT`（这是换仓后一两天的常态），改出 `AWAITING_FIRST_BAR` 态：没有数字、也不印 0%，页名另起 `AWAITING-<as_of>.md` 以免覆盖上一代已跑过的 `TRACK-<cutoff>.md`。
+- 姊妹面：发布新一代名单会**静默抹掉上一代的前向记录**（CEO 页只认「list_as_of 相同」的 track，新名单一出旧记录当场消失，而那是这条袖唯一的前向证据）。正法=`results/divlowvol_live/tracks/TRACK-<list_as_of>.json` 代际归档 + 页面上带标签并列印「上一代 X pp｜新一代还没开始」，并写死一句「两件事不要相加」。
+- How：①任何「公布时间 ≠ 信号时间」的面，两个时钟都要有名字；②新起点的面不许把「没开始」写成 0；③换代类记录一律按代归档，读者要能同时看到「新的没跑」和「旧的赚了多少」。
+
+## E-20261130-r2323c 链上 check 的输入签名不要用 mtime
+
+- 症状：给新面写 `check` 时先用了「文件数 + 最新 mtime」当陈旧判据。它能抓「新 bar 落地」，但 `git checkout`/rebase 换一遍 mtime 就全变——同一批字节在另一台机或下一次 rebase 之后恒判 STALE，链每轮白烧一次 45s 重建（r1311 族：记录输入指纹的面，rebase 之后一律当陈旧）。
+- 正法：签名取数据自己说的话——面板=「文件数 + 任一 symbol 的最新 bar 日」（尾读 400 字节 × 5,221 只，1.7s），名单=PICKS 面自己的 `sha16`（几只小 JSON）。`check` 只做 stat/尾读，不重算面板：settled 面 0.5s 结算，真漂移才付 45s 重建。同一张 check 里必须同时留三条腿：手改数字=CHECK FAILED（不带 STALE 字样）、新 bar 落地=STALE、深度重算=一致。
+- How：任何上链的 `check`，先问「这个签名在 checkout/rebase 之后还一样吗」；不一样就换成从数据内容派生的量，并在每条腿上钉一个行为测试。

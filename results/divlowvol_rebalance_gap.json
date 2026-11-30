@@ -1,0 +1,134 @@
+{
+ "benchmark": {
+  "n": 5212,
+  "ret_pct": -5.4771,
+  "what": "equal weight of every symbol with a bar on both ends"
+ },
+ "caliber": {
+  "cost": "none applied (readout of two published lists, not a backtest)",
+  "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
+  "timing": "the rule ranks on the signal bar only; no data after it enters the order",
+  "weights": "as published, equal weight, unbuyable names carried as cash 0%",
+  "window": "signal bar of the newer list .. panel cutoff, same bars for both lists"
+ },
+ "evidence_cutoff": "2026-11-27",
+ "face": "DIVLOWVOL-REBALANCE-GAP",
+ "gap_pp": 0.8303,
+ "inputs": {
+  "per": {
+   "last_bar": "2026-11-27",
+   "n": 5221
+  },
+  "picks": {
+   "as_of": [
+    "2026-10-19",
+    "2026-11-27"
+   ],
+   "n": 2,
+   "sha16": {
+    "2026-10-19": "86542e2580b62276",
+    "2026-11-27": "7f6fc12fd3c4cdf2"
+   }
+  }
+ },
+ "new_excess_pp": 3.7225,
+ "new_list": {
+  "as_of": "2026-11-27",
+  "n_holdings": 20,
+  "n_measured": 20,
+  "published_entry_for_reader": null,
+  "ret_pct": -1.7546,
+  "sha16": "7f6fc12fd3c4cdf2",
+  "signal_bar": "2026-11-02",
+  "source": "results\\divlowvol_live\\PICKS-2026-11-27.json",
+  "unbuyable": []
+ },
+ "old_excess_pp": 2.8923,
+ "previous_list": {
+  "as_of": "2026-10-19",
+  "n_holdings": 20,
+  "n_measured": 20,
+  "ret_pct": -2.5849,
+  "signal_bar": "2026-10-08",
+  "unbuyable": []
+ },
+ "question": "月度换仓拖了，代价是多少（新旧两张名单在同一个窗口上比）",
+ "sha16": "9b66b29e69606fac",
+ "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
+ "swapped": {
+  "added": {
+   "mean_ret_pct": -1.5116,
+   "n": 6,
+   "rows": [
+    {
+     "code": "000513",
+     "ret_pct": 4.6067
+    },
+    {
+     "code": "301283",
+     "ret_pct": 2.5376
+    },
+    {
+     "code": "600153",
+     "ret_pct": -8.6306
+    },
+    {
+     "code": "600983",
+     "ret_pct": 1.8939
+    },
+    {
+     "code": "601216",
+     "ret_pct": 4.3478
+    },
+    {
+     "code": "605266",
+     "ret_pct": -13.8252
+    }
+   ],
+   "unpriced": []
+  },
+  "n_changed": 12,
+  "one_way_turnover": 0.3,
+  "removed": {
+   "mean_ret_pct": -4.2792,
+   "n": 6,
+   "rows": [
+    {
+     "code": "002027",
+     "ret_pct": -2.9466
+    },
+    {
+     "code": "300770",
+     "ret_pct": -0.3719
+    },
+    {
+     "code": "300994",
+     "ret_pct": -13.2663
+    },
+    {
+     "code": "600742",
+     "ret_pct": -10.7652
+    },
+    {
+     "code": "600750",
+     "ret_pct": 6.6929
+    },
+    {
+     "code": "603569",
+     "ret_pct": -5.0179
+    }
+   ],
+   "unpriced": []
+  }
+ },
+ "verdict": "DELAY_COST_PP",
+ "why": "CEO 页只印「欠 1 次调仓」这个计数，不印钱。两张名单可以在同一个窗口上各算一次，差值就是这段延误的价码；正=延误让这本书少赚，负=旧名单恰好赢了、延误是免费的",
+ "window": {
+  "counts_for_reader": false,
+  "end": "2026-11-27",
+  "sessions": 20,
+  "start": "2026-11-02",
+  "why_not_forward": "新一代名单是今天才生成的；[signal, cutoff] 这段它并不存在于读者手里，所以这段是「准时换仓会怎样」的反事实，不是前向实绩",
+  "why_this_window": "规则在这个 bar 发射新一代名单，延后期间旧名单继续持有"
+ }
+}

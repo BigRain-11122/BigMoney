@@ -680,6 +680,10 @@ def _recommendation_face() -> dict:
         # is read from the track face only when that face is about THIS list
         # (same list_as_of) -- a newer list with an older track would be a lie.
         "track": _divlowvol_track((picks or {}).get("as_of")),
+        # r2323: a new list has no numbers yet, and that must not take the previous
+        # generation's record off the page -- it is the only forward evidence the
+        # sleeve has.  It travels as its own labelled fact, never merged in.
+        "track_previous": _previous_divlowvol_track((picks or {}).get("as_of")),
     }
 
 
@@ -689,6 +693,14 @@ def _divlowvol_track(list_as_of):
     Returns a small dict or None.  None means "we cannot say" (face missing, or the
     face tracks a different list) -- the page prints that absence rather than
     borrowing numbers from another list.
+
+    r2323 adds two states that are not "no number":
+      * `awaiting` -- the list was published on the panel's own last bar, so its
+        forward clock has not started.  That is not a 0% return and not a missing
+        face; the page must say which firing bar it waits for.
+      * `is_previous` -- the generation that HAS a completed record.  It travels
+        labelled (about=its own as_of) so the reader sees the previous list's
+        money without it being read as this list's.
     """
     if not list_as_of:
         return None
@@ -696,19 +708,69 @@ def _divlowvol_track(list_as_of):
         track = _read_json(os.path.join(ROOT, "results", "divlowvol_live",
                                         "track_latest.json"))
     except (OSError, ValueError):
+        track = None
+    if track and track.get("list_as_of") == list_as_of:
+        if track.get("status") == "AWAITING_FIRST_BAR":
+            return {
+                "awaiting": True,
+                "about": list_as_of,
+                "firing_bar": (track.get("list_age") or {}).get("next_rule_entry"),
+                "cutoff": track.get("cutoff"),
+                "n_picks": track.get("n_picks"),
+            }
+        bench = track.get("benchmark") or {}
+        return {
+            "about": list_as_of,
+            "entry_bar": track.get("entry_bar"),
+            "cutoff": track.get("cutoff"),
+            "sessions": track.get("window_sessions"),
+            "n_measured": track.get("n_measured"),
+            "ret_pct": track.get("portfolio_ret_pct"),
+            "bench_n": bench.get("n"),
+            "bench_ret_pct": bench.get("ret_pct"),
+            "excess_pp": track.get("excess_pp"),
+        }
+    return _previous_divlowvol_track(list_as_of)
+
+
+def _previous_divlowvol_track(list_as_of):
+    """The newest completed generation record that is NOT this list.
+
+    r2323: publishing a new list used to make the CEO page drop the previous
+    generation's forward record entirely -- the only forward evidence this sleeve
+    has.  The record is kept under results/divlowvol_live/tracks/ and returned with
+    `is_previous`, so the page can print "this is the previous list's money".
+    """
+    d = os.path.join(ROOT, "results", "divlowvol_live", "tracks")
+    if not os.path.isdir(d):
         return None
-    if not track or track.get("list_as_of") != list_as_of:
+    best = None
+    for name in sorted(os.listdir(d)):
+        if not (name.startswith("TRACK-") and name.endswith(".json")):
+            continue
+        try:
+            t = _read_json(os.path.join(d, name))
+        except (OSError, ValueError):
+            continue
+        about = (t or {}).get("list_as_of")
+        if not about or about == list_as_of or t.get("portfolio_ret_pct") is None:
+            continue
+        if best is None or about > best.get("list_as_of"):
+            best = dict(t)
+    if best is None:
         return None
-    bench = track.get("benchmark") or {}
+    bench = best.get("benchmark") or {}
     return {
-        "entry_bar": track.get("entry_bar"),
-        "cutoff": track.get("cutoff"),
-        "sessions": track.get("window_sessions"),
-        "n_measured": track.get("n_measured"),
-        "ret_pct": track.get("portfolio_ret_pct"),
+        "about": best.get("list_as_of"),
+        "is_previous": True,
+        "entry_bar": best.get("entry_bar"),
+        "cutoff": best.get("cutoff"),
+        "sessions": best.get("window_sessions"),
+        "n_measured": best.get("n_measured"),
+        "ret_pct": best.get("portfolio_ret_pct"),
         "bench_n": bench.get("n"),
         "bench_ret_pct": bench.get("ret_pct"),
-        "excess_pp": track.get("excess_pp"),
+        "excess_pp": best.get("excess_pp"),
     }
 
 
@@ -3918,7 +3980,27 @@ def render_md(p: dict) -> str:
                          f"{(p.get('freshness') or {}).get('expected_bar')} 之后"
                          "的下一个月首交易日。")
         _trk = rec.get("track")
-        if _trk and _trk.get("ret_pct") is not None:
+        if _trk and _trk.get("awaiting"):
+            L.append("  - **这份新名单的前向时钟还没开始**：它是规则在 **{}** 这个 bar 上"
+                     "发射的那一代，而面板最后一根 bar 就是它自己的 as_of（{}）——"
+                     "名单公布后还没有第一根可成交的 bar，所以这段**不是 0%，是还没开始**"
+                     "（进场口径=名单公布后的第一根 bar）。".format(
+                         _trk.get("firing_bar") or "（未载）", _trk.get("cutoff") or "（未载）"))
+            L.append("    - 出处：`results/divlowvol_live/track_latest.json`"
+                     "（status=AWAITING_FIRST_BAR，前向实绩面在位、无收益可报）")
+        elif _trk and _trk.get("ret_pct") is not None and _trk.get("is_previous"):
+            L.append("  - **上一代名单（{} 发布）的前向实绩**：{} 进、{} 出（{} 个交易日），"
+                     "{} 只按发布权重等权 **{:+.2f}%**；同一窗口全市场等权"
+                     "（{} 只有价）**{:+.2f}%** → 超额 **{:+.2f}pp**"
+                     "——这是**上一代那批名字**的事，新一代还没开跑".format(
+                         _trk.get("about"), _trk.get("entry_bar"), _trk.get("cutoff"),
+                         _trk.get("sessions"), _trk.get("n_measured"),
+                         _trk["ret_pct"], _trk.get("bench_n"),
+                         _trk.get("bench_ret_pct") or 0.0,
+                         _trk.get("excess_pp") or 0.0))
+            L.append("    - 出处：`results/divlowvol_live/tracks/TRACK-{}.json`"
+                     "（上一代记录已归档；每代名单各自一份，不混算）".format(_trk.get("about")))
+        elif _trk and _trk.get("ret_pct") is not None:
             L.append("  - **这份名单这段到底赚了多少**：{} 进、{} 出（{} 个交易日），"
                      "{} 只按发布权重等权 **{:+.2f}%**；同一窗口全市场等权"
                      "（{} 只有价）**{:+.2f}%** → 超额 **{:+.2f}pp**"
@@ -3933,6 +4015,23 @@ def render_md(p: dict) -> str:
         else:
             L.append("  - 这份名单这段赚了多少：**读不到**"
                      "（前向实绩面缺，或它追的是另一份名单）——不借用别份名单的数")
+        _trkp = rec.get("track_previous")
+        if (_trkp and _trkp.get("ret_pct") is not None
+                and not (_trk or {}).get("is_previous")
+                and not ((_trk or {}).get("ret_pct") is not None)):
+            # the current list has no numbers yet; the previous generation's record is
+            # still the only forward evidence, so it is printed -- labelled as its own
+            L.append("  - **上一代名单（{} 发布）的前向实绩**：{} 进、{} 出（{} 个交易日），"
+                     "{} 只按发布权重等权 **{:+.2f}%**；同一窗口全市场等权（{} 只有价）"
+                     "**{:+.2f}%** → 超额 **{:+.2f}pp**——这是上一代那批名字的事，"
+                     "与上面新一代的「还没开始」是两件事，不要相加".format(
+                         _trkp.get("about"), _trkp.get("entry_bar"), _trkp.get("cutoff"),
+                         _trkp.get("sessions"), _trkp.get("n_measured"),
+                         _trkp["ret_pct"], _trkp.get("bench_n"),
+                         _trkp.get("bench_ret_pct") or 0.0,
+                         _trkp.get("excess_pp") or 0.0))
+            L.append("    - 出处：`results/divlowvol_live/tracks/TRACK-{}.json`"
+                     "（上一代记录已归档；每代名单各自一份，不混算）".format(_trkp.get("about")))
         L.append("  - 本机可再生性：面板 "
                  f"`{rec['picks_panel']}` "
                  + ("**在位**" if rec["picks_panel_present"] else
@@ -7645,7 +7744,44 @@ def selftest() -> int:
               "读不到" in _mdm4 and "不借用别份名单的数" in _mdm4)
         check("a track about another list is refused (r1864)",
               _divlowvol_track.__doc__ is not None
-              and _divlowvol_track("1999-01-01") is None)
+              and ((_divlowvol_track("1999-01-01") or {}).get("about") != "1999-01-01")
+              and ((_divlowvol_track("1999-01-01") or {}).get("is_previous") is True
+                   or _divlowvol_track("1999-01-01") is None))
+        # r2323: publishing a new list must not silently drop the previous
+        # generation's forward record -- and a list published on the panel's own
+        # last bar must read "the clock has not started", not "read it nowhere".
+        _degm["recommendation"]["track"] = {
+            "awaiting": True, "about": "2026-11-27",
+            "firing_bar": "2026-11-02", "cutoff": "2026-11-27", "n_picks": 20}
+        _mdm_a = render_md(_degm)
+        check("a list with no bar to trade yet says the clock has not started (r2323)",
+              "前向时钟还没开始" in _mdm_a and "2026-11-02" in _mdm_a
+              and "还没开始" in _mdm_a)
+        _degm["recommendation"]["track"] = {
+            "about": "2026-10-19", "is_previous": True,
+            "entry_bar": "2026-10-20", "cutoff": "2026-11-27", "sessions": 29,
+            "n_measured": 20, "ret_pct": -4.1153, "bench_n": 5210,
+            "bench_ret_pct": -11.0, "excess_pp": 6.8845}
+        _mdm_p = render_md(_degm)
+        check("the previous generation's record prints labelled, never borrowed (r2323)",
+              "-4.12%" in _mdm_p and "+6.88pp" in _mdm_p
+              and "上一代" in _mdm_p and "2026-10-19" in _mdm_p
+              and "tracks/TRACK-2026-10-19.json" in _mdm_p)
+        # and it must ALSO print when the current list has no numbers yet (awaiting):
+        # "not started" and "the last generation earned X" are two facts, both needed.
+        _degm["recommendation"]["track"] = {
+            "awaiting": True, "about": "2026-11-27",
+            "firing_bar": "2026-11-02", "cutoff": "2026-11-27", "n_picks": 20}
+        _degm["recommendation"]["track_previous"] = {
+            "about": "2026-10-19", "is_previous": True,
+            "entry_bar": "2026-10-20", "cutoff": "2026-11-27", "sessions": 29,
+            "n_measured": 20, "ret_pct": -4.1153, "bench_n": 5210,
+            "bench_ret_pct": -11.0, "excess_pp": 6.8845}
+        _mdm_both = render_md(_degm)
+        check("a new list that has not started still shows the last one's record (r2323)",
+              "前向时钟还没开始" in _mdm_both and "上一代名单（2026-10-19 发布）" in _mdm_both
+              and "+6.88pp" in _mdm_both and "不要相加" in _mdm_both)
+        _degm["recommendation"]["track_previous"] = None
         # ---- r1835: ⑥ names the leg standing at the top decile of its own year and
         # stopped there.  The swap question is priced on another face; the page must
         # print BOTH rulers that answer it (they disagree) and must not print a number

@@ -3068,6 +3068,14 @@ LEGS = [
     ("smoke_negcontrol_vacuity",
      ["python", "scripts/smoke_negcontrol_vacuity.py", "check"],
      ["python", "scripts/smoke_negcontrol_vacuity.py", "run"]),
+    # r2323: the monthly rotation was 4 weeks overdue because its input panel was
+    # never rebuilt on this machine.  `divlowvol_rebalance_gap` prices that delay
+    # (new list vs held list over the same bars).  Its check is a 1s content probe
+    # (panel last bar + the picks' own sha16), so a settled face costs a glob; the
+    # ~45s rebuild is paid only when a bar lands or a list is published.
+    ("divlowvol_rebalance_gap",
+     ["python", "scripts/divlowvol_rebalance_gap.py", "check"],
+     ["python", "scripts/divlowvol_rebalance_gap.py", "run"]),
 ]
 
 

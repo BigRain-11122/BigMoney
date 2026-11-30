@@ -39,19 +39,19 @@
 
 ## 4. 当前持仓面（冻结规则导出的 live 名单）
 
-- 来源 `results/divlowvol_live/latest.json`｜as_of 2026-10-19｜入场月 2026-10-08｜20 只×5% 等权｜单向换手 35%
-- 名单：000915, 002027, 002170, 002233, 002441, 002572, 002749, 002763, 002867, 300406, 300770, 300994, 600329, 600742, 600750, 600866, 601717, 603165, 603551, 603569
+- 来源 `results/divlowvol_live/latest.json`｜as_of 2026-11-27｜入场月 2026-11-02｜20 只×5% 等权｜单向换手 30%
+- 名单：000513, 000915, 002170, 002233, 002441, 002572, 002749, 002763, 002867, 300406, 301283, 600153, 600329, 600866, 600983, 601216, 601717, 603165, 603551, 605266
 
 ## 5. 证据链（文件 + sha16）
 
 - `results/stagestyle_combo_p1/FINALIZE-SSCOMBO-P1.json` — 59af2b6215a5ccf3
-- `results/fund_divlowvol_p1/fund_divlowvol_p1_results.json` — 5a3940c87777a494
-- `results/fund_value_p1/fund_value_p1_results.json` — 94f1552af1280381
-- `results/fund_quality_p1/fund_quality_p1_results.json` — 7b4484bb00bd0122
-- `results/divlowvol_live/latest.json` — 0df6316af5c809ae
+- `results/fund_divlowvol_p1/fund_divlowvol_p1_results.json` — 3164a14b01349937
+- `results/fund_value_p1/fund_value_p1_results.json` — c3e712383c3a2cca
+- `results/fund_quality_p1/fund_quality_p1_results.json` — 708f2041b9ebf70e
+- `results/divlowvol_live/latest.json` — 1ee04083e53a827b
 - `results/divlowvol_nulls/NULLS-CONSUME-2026-09-22.json` — 40077b280f8d7613
 - `results/regime5_labels/REGIME5-2026-10-19.json` — 4058160df3373a73
-- `results/stagestyle_combo_p1/STAGE-STYLE-MATRIX-v1.json` — c568e968f32e9b36
+- `results/stagestyle_combo_p1/STAGE-STYLE-MATRIX-v1.json` — b9bac771b8f4d7bf
 
 ## 6. 诚实边界
 
@@ -61,4 +61,4 @@
 - 三族 P1 判决 verdict 均为 insufficient-sample，如实携带。
 - P2 复活批（盈利质量过滤+出场轴）仍在冻结窗，面板重投为结构等待；本页不预设其结论。
 
-sha16=04f8fce9856cb2e1
+sha16=f5114da8069e282c

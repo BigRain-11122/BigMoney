@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-11-30",
- "generated": "2026-11-30T07:01:23",
+ "generated": "2026-11-30T12:51:33",
  "market": {
   "state": "RED",
   "asof": "2026-11-27",
@@ -378,17 +378,17 @@
  "cap_vs_book": {
   "status": "ok",
   "source": "results/regime_cap_vs_book.json",
-  "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 80%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 96.0%（超 76.0pp，是帽子的 4.80 倍）。该户上一交易日 95.9%。按帽子折算，已能折算的 3 户合计高出 1535026 元（其中 COMPOSITE-CE-01 一户 746660 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 80% 单户总仓位帽重判：还有 1/6 户在上方（最高 COMPOSITE-CE-01 仓位 96.0%，超 16.0pp）。按同一算法折算，已能折算的 1 户合计高出 156962 元（其中 COMPOSITE-CE-01 一户 156962 元）。",
+  "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 80%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 4/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 96.3%（超 76.3pp，是帽子的 4.81 倍）。该户上一交易日 95.9%。按帽子折算，已能折算的 4 户合计高出 1772378 元（其中 COMPOSITE-CE-01 一户 747299 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 80% 单户总仓位帽重判：还有 2/6 户在上方（最高 COMPOSITE-CE-01 仓位 96.3%，超 16.3pp）。按同一算法折算，已能折算的 2 户合计高出 288975 元（其中 COMPOSITE-CE-01 一户 159519 元）。",
   "cap": 0.2,
   "cap_verdict": "CAP_SOURCES_AGREE",
   "book_verdict": "ABOVE_CAP",
   "n_compared": 6,
-  "n_above": 3,
+  "n_above": 4,
   "widest_above": {
    "name": "COMPOSITE-CE-01",
-   "deployed_weight": 0.9597,
-   "gap_pp": 75.97,
-   "multiple_of_cap": 4.8
+   "deployed_weight": 0.9628,
+   "gap_pp": 76.28,
+   "multiple_of_cap": 4.81
   },
   "state": "RED",
   "priced_on": "2026-11-27",
@@ -397,7 +397,7 @@
    "source": "results/etf_book_cap_trim_toll.json",
    "sentence": "帽子的价目表：沿 β 面 69 个窗里 24 个超帽、累计多拿 2,582,213 元，严格跟着帽子卖光再买回付 4,132 元，净值的 0.41%；今天这笔要卖 19,543 元（144 手整手·往返 31 元），还不到帽子自己的噪声带 58,920 元（±5.9pp），按日读数属尺子分辨率以内（trim 账截止 2026-11-24）",
    "evidence_cutoff": "2026-11-24",
-   "generated": "2026-11-27T01:26:53",
+   "generated": "2026-11-30T08:55:53",
    "verdict_day": "TRIM_IS_INSIDE_THE_RULER",
    "verdict_path": "CAP_BINDS_SOME_WINDOWS",
    "trim_cny": 19543.03,
@@ -429,10 +429,10 @@
  "paper_cash": {
   "present": true,
   "path": "results/paper_cash_value.json",
-  "cash_cny": 3707315.83,
-  "equity_cny": 5934743.99,
-  "share_pct": 62.468,
-  "cny_per_year": 65582.42,
+  "cash_cny": 3345806.06,
+  "equity_cny": 5900505.17,
+  "share_pct": 56.704,
+  "cny_per_year": 59187.31,
   "n_priced": 6,
   "vehicle": {
    "rate_pct_per_year": 1.769,
@@ -446,7 +446,7 @@
  "intraday": {
   "feed": "T-104 minute_feed (rolling 1m archive, bm-b lane)",
   "today": "2026-11-30",
-  "asof": null,
+  "asof": "2026-11-30 10:19:00",
   "n_held_with_feed": 2,
   "n_live": 0,
   "rows": [
@@ -462,12 +462,12 @@
    },
    {
     "symbol": "510050",
-    "status": "PREV_SESSION",
-    "latest_bar": null,
-    "latest_close": 2.962,
+    "status": "LAGGED",
+    "latest_bar": "2026-11-30 10:19:00",
+    "latest_close": 2.941,
     "prev_session_close": 2.962,
-    "day_change_pct": null,
-    "note": "上一场收盘档（今日 09:15 起随源点亮）"
+    "day_change_pct": -0.71,
+    "age_min": 152.6
    },
    {
     "symbol": "510330",
@@ -530,12 +530,12 @@
   "margin_sharpe": -0.125557,
   "p4_pass": false,
   "n_holdings": 20,
-  "entry_date": "2026-10-08",
+  "entry_date": "2026-11-02",
   "weight": 0.05,
-  "turnover": 0.35,
+  "turnover": 0.3,
   "codes": [
+   "000513",
    "000915",
-   "002027",
    "002170",
    "002233",
    "002441",
@@ -544,30 +544,39 @@
    "002763",
    "002867",
    "300406",
-   "300770",
-   "300994",
+   "301283",
+   "600153",
    "600329",
-   "600742",
-   "600750",
    "600866",
+   "600983",
+   "601216",
    "601717",
    "603165",
    "603551",
-   "603569"
+   "605266"
   ],
-  "sha16": "04f8fce9856cb2e1",
-  "picks_asof": "2026-10-19",
+  "sha16": "f5114da8069e282c",
+  "picks_asof": "2026-11-27",
   "picks_panel": "data/cache/p1c_local",
-  "picks_panel_present": false,
+  "picks_panel_present": true,
   "track": {
+   "awaiting": true,
+   "about": "2026-11-27",
+   "firing_bar": "2026-11-02",
+   "cutoff": "2026-11-27",
+   "n_picks": 20
+  },
+  "track_previous": {
+   "about": "2026-10-19",
+   "is_previous": true,
    "entry_bar": "2026-10-20",
    "cutoff": "2026-11-27",
    "sessions": 29,
    "n_measured": 20,
    "ret_pct": -4.1153,
-   "bench_n": 5198,
-   "bench_ret_pct": -10.9835,
-   "excess_pp": 6.8683
+   "bench_n": 5210,
+   "bench_ret_pct": -10.9998,
+   "excess_pp": 6.8845
   }
  },
  "judgment_burns": {
@@ -581,7 +590,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 77619.6
+    "last_append_age_min": 77969.8
    },
    {
     "family": "FUND-VALUE-P1",
@@ -589,7 +598,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 78464.1
+    "last_append_age_min": 78814.2
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -597,7 +606,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 75257.4
+    "last_append_age_min": 75607.5
    }
   ]
  },
@@ -685,7 +694,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-11-28T21:30:48",
+  "generated": "2026-11-30T10:34:08",
   "cutoff": "2026-11-27",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -752,7 +761,7 @@
   "file": "TICKET-2026-11-27.json",
   "bar": "2026-11-27",
   "decision_bar": "2026-11-27",
-  "generated": "2026-11-28T11:10:44+08:00",
+  "generated": "2026-11-30T10:07:48+08:00",
   "rows": [
    {
     "symbol": "510760",
@@ -1235,7 +1244,7 @@
   "input_order": {
    "derived": "results/etf_book_order/latest.json",
    "sentence": "",
-   "generated": "2026-11-28T11:33:57+08:00",
+   "generated": "2026-11-30T10:25:41+08:00",
    "lag_sec": null,
    "state": "FRESH",
    "pairs_compared": 2
@@ -1939,7 +1948,7 @@
   "cash_vehicle_net_pct": 1.769,
   "gap_bp": 0.0049,
   "evidence_cutoff": "2026-11-27",
-  "source_generated": "2026-11-30T06:15:31"
+  "source_generated": "2026-11-30T08:49:58"
  },
  "book_identity": {
   "path_ledger": "results/etf_book_forward/LEDGER.json",
@@ -2080,7 +2089,7 @@
   "scope": "the executable ticket only. The forward paper series is an append-only evidence line: it is re-labelled FUNDED_BY_A_LARGER_CAPITAL, never rewritten, truncated or deleted",
   "reversal": "fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve",
   "sentence": "To open this book at all needs 1,159,599 CNY of capital (IC account). IC is 159,599 CNY short of its first lot (capital 1,000,000, gap 15.96%). IM is 169,997 CNY short of its first lot (capital 1,000,000, gap 17.00%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.",
-  "source_generated": "2026-11-30T06:16:54+08:00",
+  "source_generated": "2026-11-30T08:50:21+08:00",
   "evidence_cutoff": "2026-11-27",
   "source_face": "results/idx_fut_carry_sizing_spec.json",
   "ladder_face": "results/idx_fut_carry_capital_ladder.json"
@@ -2088,7 +2097,7 @@
  "carry_dial": {
   "present": true,
   "path": "results/carry_risk_dial_vs_book.json",
-  "generated": "2026-11-28T12:11:46+08:00",
+  "generated": "2026-11-30T10:53:08+08:00",
   "cutoff": "2026-11-27",
   "rung": "1/1",
   "verdict": "DIAL_FITS_EVERY_SESSION",
@@ -2166,7 +2175,7 @@
    }
   },
   "evidence_cutoff": "2026-11-27",
-  "source_generated": "2026-11-30T06:10:47+08:00"
+  "source_generated": "2026-11-30T08:47:02+08:00"
  },
  "carry_membership": {
   "present": true,
@@ -2213,7 +2222,7 @@
   "book_ann_compound_pct": 11.025,
   "vol_target_pct": 8.0,
   "evidence_cutoff": "2026-11-27",
-  "source_generated": "2026-11-30T06:10:57"
+  "source_generated": "2026-11-30T08:47:12"
  },
  "carry_margin": {
   "present": true,
@@ -2263,7 +2272,7 @@
    15.0
   ],
   "evidence_cutoff": "2026-11-27",
-  "source_generated": "2026-11-30T06:16:55+0800"
+  "source_generated": "2026-11-30T08:50:22+0800"
  },
  "futures_panel": {
   "present": true,
@@ -2314,8 +2323,8 @@
   "window_cut": "2026-11-18",
   "writer_script": "scripts/update_futures_contracts.py",
   "writer_verdict": "ALREADY_CURRENT",
-  "writer_generated": "2026-11-30T06:15:35+0800",
-  "source_generated": "2026-11-30T06:16:53+08:00",
+  "writer_generated": "2026-11-30T08:50:01+0800",
+  "source_generated": "2026-11-30T08:50:21+08:00",
   "evidence_cutoff": "2026-11-27"
  },
  "futures_gaps": {
@@ -2355,8 +2364,8 @@
    ]
   ],
   "control_held": true,
-  "carried_from": "2026-11-28T09:13:00+0800",
-  "source_generated": "2026-11-30T06:16:54+0800",
+  "carried_from": "2026-11-30T06:16:54+0800",
+  "source_generated": "2026-11-30T08:50:21+0800",
   "evidence_cutoff": "2026-09-21"
  },
  "carry_roll_cost": {
@@ -2401,7 +2410,7 @@
    }
   },
   "evidence_cutoff": "2026-11-27",
-  "source_generated": "2026-11-30T06:10:57"
+  "source_generated": "2026-11-30T08:47:12"
  },
  "carry_marks": {
   "present": true,
@@ -2431,7 +2440,7 @@
    "unbacked_abs_pnl_cny": 0.0
   },
   "evidence_cutoff": "2026-11-27",
-  "source_generated": "2026-11-30T06:16:54"
+  "source_generated": "2026-11-30T08:50:21"
  },
  "cb_book": {
   "present": true,
@@ -2781,7 +2790,7 @@
  "wallet_ride": {
   "present": true,
   "path": "results/three_book_wallet_ride.json",
-  "generated": "2026-11-28T12:38:26+08:00",
+  "generated": "2026-11-30T11:00:09+08:00",
   "cutoff": "2026-11-27",
   "window": {
    "first": "2020-01-06",
@@ -2860,15 +2869,15 @@
  "answer_book": {
   "present": true,
   "path": "results/bench_verdict_book.json",
-  "generated": "2026-11-30T06:22:29+08:00",
+  "generated": "2026-11-30T11:05:58+08:00",
   "cutoff": "2026-11-30",
-  "n_rows": 96,
+  "n_rows": 97,
   "n_questions": 4,
   "dispositions": {
    "CANDIDATE": 6,
    "DATA_GAP": 2,
    "EXHAUSTED": 75,
-   "OTHER": 12,
+   "OTHER": 13,
    "REVALIDATED": 1
   },
   "questions": [
@@ -2887,12 +2896,12 @@
      {
       "what": "资本线 IC",
       "text": "首档 1 手要 ￥1,159,599，本金 ￥1,000,000，差 ￥159,599（15.96%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T08:50:21+08:00"
      },
      {
       "what": "资本线 IM",
       "text": "首档 1 手要 ￥1,169,997，本金 ￥1,000,000，差 ￥169,997（17.00%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T08:50:21+08:00"
      }
     ],
     "face_verdict": null,
@@ -2914,12 +2923,12 @@
      {
       "what": "资本线 IC",
       "text": "首档 1 手要 ￥1,159,599，本金 ￥1,000,000，差 ￥159,599（15.96%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T08:50:21+08:00"
      },
      {
       "what": "资本线 IM",
       "text": "首档 1 手要 ￥1,169,997，本金 ￥1,000,000，差 ￥169,997（17.00%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-11-30T08:50:21+08:00"
      }
     ],
     "face_verdict": null,
@@ -3127,12 +3136,10 @@
    {
     "face": "recommendation",
     "label": "配置参考名单（DIVLOWVOL·月度）",
-    "cutoff": "2026-10-08",
-    "dues": [
-     "2026-11-02"
-    ],
-    "owed_firings": 1,
-    "state": "behind"
+    "cutoff": "2026-11-02",
+    "dues": [],
+    "owed_firings": 0,
+    "state": "current"
    }
   ],
   "worst_face": null,
@@ -3142,36 +3149,20 @@
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-11-30T06:09:52",
+  "as_of": "2026-11-30T10:25:00",
   "verdict": "attention",
   "counts": {
    "retired": 1,
-   "in_sync": 13,
-   "behind_1d": 1,
+   "in_sync": 14,
    "absent": 1
   },
   "n_lanes": 16,
   "machine": "bm-c",
   "expected": "2026-11-27",
-  "rows": [
-   {
-    "lane": "marks",
-    "host": "bm-b",
-    "host_alive": false,
-    "host_age_h": 737.45,
-    "state": "behind_1d",
-    "tail": "2026-11-26",
-    "expected": "2026-11-27",
-    "missing_days": [
-     "2026-11-27"
-    ],
-    "loss_mode": "an intraday tick capture: a day with no marks file cannot be rebuilt by any machine -- the file is append-only and the ticks it would have held are gone",
-    "takeover_capable": true
-   }
-  ],
+  "rows": [],
   "hosts": {
    "bm-a": {
-    "age_h": 274.28,
+    "age_h": 278.53,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3182,7 +3173,7 @@
     }
    },
    "bm-b": {
-    "age_h": 737.45,
+    "age_h": 741.7,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {

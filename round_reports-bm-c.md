@@ -4412,3 +4412,37 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 **本地未达 origin commit 数=0**（开工 `git rev-list --count origin/main..HEAD`=0；本轮提交后复测）。
 
 **下轮指针**：①无竞争窗给本面加冒烟腿并跑一遍干净全量（两个副本互相覆盖的教训）；②`state-<id>.json` 双轮号本轮已手写对齐（两个键都 2322），写者规则仍未立；③心跳 278KB 瘦身（900+ 累积键）；④r2318 结构发现未动：长链占共享面 4.5 个轮预算。
+
+---
+
+## r2323 · 2026-11-30 13:0x（bm-c）DIVLOWVOL 换仓缺位：先补建输入，再把「欠 1 次调仓」换成价目表
+
+- **watermark**：绿（`red=false`，lane healthy）· **孤儿面=0**（py_faces 14 / resident 1）· 竞争探针 rc0 `PEER_IDLE_ALIVE`（peer pid 52748 interactive idle 2233min，0 recent writes）
+- **当前活**：月度换仓缺位（输入面板从未在本机物化 → 名单面 exit 3 → CEO 页连印四周「欠 1 次调仓」）的补建与定价
+- **最近实物**：`research/DIVLOWVOL-REBALANCE-GAP.md` + `results/divlowvol_rebalance_gap.json`（12:59 生成）；`docs/divlowvol_live/PICKS-2026-11-27.md`（12:23 生成，20 只 / 换入 6 出 6 / 单边换手 30.0%）
+- **下个里程碑**：2026-12-01 第一根新 bar 落地后 `divlowvol_live_track` 自动由 `AWAITING_FIRST_BAR` 转为真前向记录（链腿已在驱动，无需人工）
+
+**做了什么（产品优先·计分=能看/能用实物）**
+1. 复原因果：`divlowvol_live_picks` 吃 `data/cache/p1c_local`，该目录在本机根本不存在（`status` rc3、sidecar ABSENT），而跟踪面每天照常出页，把缺件写成「等那面面板回到本机」。本机其实握有原料（`data/astock_daily/per` 5,221 只，尾 bar 2026-11-27）。
+2. 本地补建输入（单源复用，零重实现）：`stagestyle_combo_p1_backtest.py materialize` → 8,774 bar × 5,221 syms（186s）；`sscombo_sidecar_local.py materialize` → 5,118 件 / 59,492 event steps，cutoff 2026-11-27。
+3. 产出缺位名单：`divlowvol_live_picks.py run` → `PICKS-2026-11-27.json/.md`，发射月 2026-11-02，20 只等权 5%，换入 000513/301283/600153/600983/601216/605266，换出 002027/300770/300994/600742/600750/603569。
+4. 新面 `scripts/divlowvol_rebalance_gap.py`（+`research/DIVLOWVOL-REBALANCE-GAP.md`）：两张名单在同一批 bar（2026-11-02→11-27，20 个交易日）上各算一次 —— 新 **-1.7546%** vs 持有 **-2.5849%** → **延误 0.83pp**（`DELAY_COST_PP`）；全市场等权 **-5.4771%**，故两张名单仍超额 +3.72 / +2.89pp。换入组平均 -1.51%、换出组 -4.28%（延误这笔钱主要来自换出的名字）。
+5. 两个时钟分开印：规则发射 bar 2026-11-02（排序只看到这天，无前视）vs 读者进场 bar（名单公布后的第一根 bar，尚未出现），窗口显式标 `counts_for_reader: false`。
+
+**验证证据**
+- `divlowvol_rebalance_gap.py selftest` **16/16 PASS**（含：手改一位数字→`CHECK FAILED` 且不含 STALE 字样；新 bar 落地→STALE；两张名单不跨一次换仓→拒绝推演）
+- `divlowvol_rebalance_gap.py run` rc0 43s；`check` rc0 **0.5–0.7s**（内容签名：面板最新 bar 日 + picks sha16，不用 mtime）
+- `divlowvol_live_track.py selftest` **15/15 PASS**；新增 `AWAITING_FIRST_BAR` 态（名单 as_of 就是面板尾 bar 时不再 rc2，无数字也不印 0%；页名 `AWAITING-<as_of>.md` 不覆盖上一代 `TRACK-<cutoff>.md`）
+- `ceo_live_usage.py selftest` **ALL PASS**；页面三态并列：新名单「前向时钟还没开始」+ 上一代（2026-10-19 发布）归档记录 **-4.12% / +6.88pp** + 明写「两件事不要相加」；`⓪` 行由「欠 1 次调仓」翻成「在它的月度节律内（上次换仓 2026-11-02）」、面板 `p1c_local` **在位**
+- 链腿点名跑：`divlowvol_live_track` / `_check` / `divlowvol_rebalance_gap` **3/3 rc0**（新腿已入 `Tools/s6_chain_bmc.py`）
+- S1 全量冒烟（`Tools` 之外，`python -m smoke_test` 落 `results/_smoke_r2323.out.txt`）：**821 PASS / 1 FAIL** —— 唯一红 `etf_book_supply_gate_decision` = `STALE 9/10 moved=ticket_permission`（漂移类非缺陷）→ `run` 重生后 `CHECK OK 10/10`
+- 集团面：`docs/decisions.md` origin blob sha **79e3083b85c1**（250,586B）== 水位 → 零新决策行；`docs/orders.md` **9ff2f31c4d38**（115,550B）未变 → 零新令
+- 计划任务：`Bigmoney-IterationLoop` / `Bigmoney-LoopWatchdog` 均在位且在跑（两者仍 `InteractiveToken` = 已知 P0，需提权改 S4U，本轮未动）
+
+**下轮指针**
+1. 2026-12-01 第一根新 bar 落地后读 `divlowvol_live_track` 是否自动转真记录（链腿已驱动，不用手工）；
+2. **12 月换仓会重犯同一个坑**：面板物化（186s）不在链上，新 bar 不会自动重建它 —— 给 `stagestyle_combo_p1_backtest.py materialize` 加一条链腿，或让 picks 面在面板落后日车道时报 STALE；
+3. `divlowvol_live_track` 的 check 15–45s、run 18–64s，对一张 settled 面仍偏贵；
+4. `ceo_live_usage` 自检腿 `render deterministic (wall-clock stripped)` 是真抖动（一分钟内先过后败），要像 age 字段那样点名「什么在动」，不是只剥前缀。
+
+**本地未达 origin commit 数**：开工 0（`origin/main..HEAD` = 0）；本轮提交后复测见交付回执行。
