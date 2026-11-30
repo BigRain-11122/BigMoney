@@ -305,7 +305,7 @@ def run(panels=None) -> int:
             "against a return that will still move",
             "a cell that passes the share can still fail capacity: this page moves the "
             "selection width, and a 3-name book concentrates the same money into fewer "
-            "slots -- capacity at 5%% participation is printed on the gate face, not here",
+            "slots -- capacity at 5% participation is printed on the gate face, not here",
         ],
         "elapsed_sec": round(time.time() - t0, 1),
     }

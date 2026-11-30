@@ -299,7 +299,7 @@ def build_face(rows, close, openp, nflip=None, elapsed=None):
             "backtest, it only shows what happened after the book started recording"
             % len(live),
             "weights are treated as constant inside a period; the live book re-scales daily "
-            "on the 8%% vol target, so a long gap between ledger rows is approximated",
+            "on the 8% vol target, so a long gap between ledger rows is approximated",
             "no dividends beyond the ETF's own price series; no commission modelled here "
             "(the ticket face already prices friction)",
         ],

@@ -4851,3 +4851,27 @@ esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条�
 **下轮指针**：(a) clean 窗第一件事=把 `etf_book_atlas_family` 的 `refresh --budget=1100` 压到腿超时以内（或抬 `LEG_TIMEOUT`），目标是**单腿不再每次烧 17 分钟**——这一条比续跑器更直接地缩短链；(b) 用 `s6_chain_waste_audit.py` 作为「修后复跑」的判据面（sinks 里 atlas_family 应消失）；(c) `reader_text_audit` 连红 12 次要看它到底在报什么，可能是一条真缺陷被链反复撞。
 
 - watermark：绿（red=false, lane=healthy）；idle green_idle=false（原因 s6_chain_running=1），backlog 可领 0。决策水位：origin docs/decisions.md 250,586B / sha 79e3083b85c1 == 自持水位（零新行）。orders 119 件 / 回执差集 unacked=0。fleet/inbox 空。孤儿面=1。
+
+
+## r2344 · 2026-12-01T02:15+08:00 · bm-c
+
+**当前活**：清 S6 链红腿——把 `reader_text_audit` 从「连红 12 轮」修到绿（链 21 红 → 20）。
+**最近实物**：`scripts/reader_text_audit.py` 射程修复 + 6 张面重生，链腿 `1/1 rc0`（105.1s）@2026-12-01T02:36+08:00。
+**下个里程碑**：`etf_book_atlas_family`（单腿烧 17 分钟、连红 11 次）的 refresh 预算/超时收口，窗 ≤48h。
+
+### 做了什么
+- 先看证据面：`results/s6_chain_waste_audit.bm-c.json` 给出 9429 腿次里 10.04% 是红、`reader_text_audit` 红 14 次/尾连红 12 次/累计 1867s，是排在 `atlas_family` 之后第二贵的红。
+- 跑它看红在哪：15722 文件 1450 命中，其中 **154 条来自 `results/check_drift_precedence_audit.json` 的 `drift_test`/`value_test` 键**，9 条来自 `page_fmt_guard_v2.scan.json` 的 `suppressed_rules`/`hazards`。这两张面的活儿就是**引用别的检查器红的时候会说什么话**（`STALE face missing: %s`、`CHECK FAILED: %d field(s) drift`），把它当读者页来闸，等于要求一个普查面不能说出它抓的形状。
+- 修射程（`scripts/reader_text_audit.py`）：新增 `CONTRACT_KEY_SUFFIXES=("_test",)` → `contract-template` 桶（advisory、计数、不丢）；新增 `SELF_CENSUS_SUFFIXES=(".scan.json",)` → `self-census` 桶；`patch`/`diff` 并入 `CODE_KEYS`（补丁是代码）。三条自检腿钉住反向：同一个 `%s` 落在同面的 prose 键上仍判红、落在 `docs/` 的 md 上也仍判红。
+- 修真缺陷 + 面代差：`etf_paper_marks.py`（`8%% vol target`）、`three_book_wallet_ladder.py`（`8%% target`）、`etf_book_year_line_reach.py`（`5%% participation`）源改单 `%` 并重生；`astock_veto_hedgeable_beta`、`idx_fut_carry_portfolio`、`money_band_blind_spot` 三张面**脚本已修但面是旧的一代**（mtime 新 ≠ 内容新，r1311 族），重生后归零。
+
+### 验证证据
+- `reader_text_audit.py selftest` **31/31 PASS**（新增 3 腿，含两条负控）。
+- `reader_text_audit.py check` **verdict PASS**（live-face 172 → 9 → 0；命中 1450 → 1118，其余全在 advisory 桶里逐类计数）。
+- 链腿实弹：`s6_chain_bmc.py --round 2344 --only=reader_text_audit` → **1/1 rc0，105.1s**（`results/_r2344bmc_s6_chain.only-reader_text_audit.json`）。
+- 重生面同时把 CEO 侧读数推进了一代：`three_book_wallet_ladder`（判词仍 1.107→1.443 Sharpe，8% 预算）、`etf_book_year_line_reach`（REACHED_BY_A_CELL，N5_R10 top2 0.6685）、`money_band_blind_spot`（THE_BAND_LEAVES_A_TAIL，中位让价 6.45bp）。
+
+### 未完成 / 下轮指针
+(a) `etf_book_atlas_family` 仍是最大浪费源（13125s 红耗时、11 连红、单腿 median 930s）——先把 `refresh --budget` 压进腿超时或抬 `LEG_TIMEOUT`，别让单腿每次烧 17 分钟；(b) `s6_chain_resume.py status` 在「本轮零腿完成」时 `ZeroDivisionError`（`estimate_tail` 拿 seconds_paid/len(done) 分母为 0）——分片器最该能回答「刚开始跑要多久」，这是它的第一个问题；(c) 剩余红腿 20 条（`live_usage_day_words` 8 连红、`group_root_sweep` 11 连红、`etf_book_phase_atlas_arms` 11 连红）按 waste_audit 的 red_seconds 排序逐个收。
+
+- watermark：绿（red=false, lane=healthy）；饱和引擎活着（heartbeat_age 55s, engine_alive=true）。决策水位：origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；集团 `docs/orders.md` 115,550B / sha 9ff2f31c == last_orders_sha（零新行）。fleet/orders 119 件 vs ack 337 → **unacked=0**。fleet/inbox 空。孤儿面=0（py_faces=5）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 idle, 0 writes in overlap）。本地未达 origin commit 数=0。

@@ -17,64 +17,64 @@
   "matrix": [
    [
     1.0,
-    0.771,
-    0.5649,
-    0.3119
+    0.7743,
+    0.5658,
+    0.3133
    ],
    [
-    0.771,
+    0.7743,
     1.0,
-    0.3749,
-    0.2242
+    0.3822,
+    0.2292
    ],
    [
-    0.5649,
-    0.3749,
+    0.5658,
+    0.3822,
     1.0,
-    0.7045
+    0.7054
    ],
    [
-    0.3119,
-    0.2242,
-    0.7045,
+    0.3133,
+    0.2292,
+    0.7054,
     1.0
    ]
   ],
-  "median_pairwise": 0.4699,
+  "median_pairwise": 0.474,
   "structural": false
  },
  "cost_bp_side": 1.5,
  "criteria": {
   "P1_identity": "portfolio daily == capital-weighted sum of member dailies (|residual| < 1e-12), and on days where exactly one member trades the portfolio equals that member exactly",
   "P2_correlation_is_printed_not_hidden": "the 4x4 same-day return correlation matrix is published; a median pairwise rho >= 0.85 is named as structural co-movement on the page",
-  "P3_the_drawdown_actually_diversifies": "in the window where all four members trade, the equal-weight portfolio's max drawdown is at least 20%% better than the worst single member's",
+  "P3_the_drawdown_actually_diversifies": "in the window where all four members trade, the equal-weight portfolio's max drawdown is at least 20% better than the worst single member's",
   "P4_inverse_vol_earns_its_keep": "the trailing-60-day inverse-volatility book beats equal weight by >= 0.05 Sharpe, otherwise the extra machinery is not worth carrying",
   "P5_the_money_is_not_one_year": "the equal-weight book is positive in >= 60% of calendar years and its worst year is better than -5.0%",
   "P6_dispersion_is_not_arithmetic": "dispersion_capture = (worst_single_mdd - real_mdd) / (worst_single_mdd - shift_null_mdd_median) must be >= 0.50; below that the four arms are one line"
  },
  "dispersion": {
-  "dispersion_capture": 0.5749,
+  "dispersion_capture": 0.5761,
   "drawdown_improvement_frac": 0.4567,
   "real_portfolio_mdd_common": -1.657,
   "shift_null": {
-   "mdd_best": -0.356,
-   "mdd_median": -0.627,
-   "mdd_p05": -0.854,
-   "mdd_p95": -0.462,
-   "mdd_worst": -1.098,
+   "mdd_best": -0.338,
+   "mdd_median": -0.632,
+   "mdd_p05": -0.848,
+   "mdd_p95": -0.484,
+   "mdd_worst": -1.212,
    "n": 400,
    "seed": 20261123
   },
   "worst_single_mdd_common": -3.05
  },
  "equal_weight_common": {
-  "ann_pct": 6.946,
-  "bars": 1049,
+  "ann_pct": 7.071,
+  "bars": 1055,
   "first": "2022-07-25",
-  "last": "2026-11-20",
+  "last": "2026-11-30",
   "mdd_pct": -1.657,
-  "sharpe": 3.122,
-  "vol_pct": 2.159,
+  "sharpe": 3.131,
+  "vol_pct": 2.19,
   "years": {
    "2022": {
     "ann_pct": 5.491,
@@ -97,20 +97,20 @@
     "sum": 0.104569
    },
    "2026": {
-    "ann_pct": 7.304,
-    "bars": 213,
-    "sum": 0.06187
+    "ann_pct": 7.901,
+    "bars": 219,
+    "sum": 0.068617
    }
   }
  },
  "equal_weight_full": {
-  "ann_pct": 7.938,
-  "bars": 2387,
+  "ann_pct": 7.991,
+  "bars": 2393,
   "first": "2017-01-18",
-  "last": "2026-11-20",
+  "last": "2026-11-30",
   "mdd_pct": -1.657,
-  "sharpe": 3.412,
-  "vol_pct": 2.246,
+  "sharpe": 3.414,
+  "vol_pct": 2.259,
   "years": {
    "2017": {
     "ann_pct": 4.942,
@@ -158,13 +158,13 @@
     "sum": 0.104569
    },
    "2026": {
-    "ann_pct": 7.304,
-    "bars": 213,
-    "sum": 0.06187
+    "ann_pct": 7.901,
+    "bars": 219,
+    "sum": 0.068617
    }
   }
  },
- "evidence_cutoff": "2026-11-20",
+ "evidence_cutoff": "2026-11-30",
  "frozen": {
   "corr_structural": 0.85,
   "disperse_capture_min": 0.5,
@@ -176,19 +176,19 @@
   "shift_seed": 20261123,
   "worst_year_floor": -5.0
  },
- "generated": "2026-11-23T17:25:58+08:00",
+ "generated": "2026-12-01T02:31:54+08:00",
  "identity": {
   "reconstruction_max_abs_resid": 0.0,
   "single_member_day_max_abs_resid": 0.0
  },
  "inverse_vol_full": {
-  "ann_pct": 7.541,
-  "bars": 2387,
+  "ann_pct": 7.603,
+  "bars": 2393,
   "first": "2017-01-18",
-  "last": "2026-11-20",
+  "last": "2026-11-30",
   "mdd_pct": -1.396,
-  "sharpe": 3.378,
-  "vol_pct": 2.159,
+  "sharpe": 3.381,
+  "vol_pct": 2.175,
   "years": {
    "2017": {
     "ann_pct": 5.012,
@@ -236,78 +236,78 @@
     "sum": 0.093514
    },
    "2026": {
-    "ann_pct": 6.953,
-    "bars": 213,
-    "sum": 0.058993
+    "ann_pct": 7.653,
+    "bars": 219,
+    "sum": 0.066546
    }
   }
  },
  "kind": "idx_fut_carry_portfolio",
  "members": {
   "IC": {
-   "avg_weight": 0.4965,
-   "bars": 2387,
+   "avg_weight": 0.4968,
+   "bars": 2393,
    "first": "2017-01-18",
-   "last": "2026-11-20"
+   "last": "2026-11-30"
   },
   "IF": {
-   "avg_weight": 0.5019,
-   "bars": 2387,
+   "avg_weight": 0.5023,
+   "bars": 2393,
    "first": "2017-01-18",
-   "last": "2026-11-20"
+   "last": "2026-11-30"
   },
   "IH": {
-   "avg_weight": 0.5049,
-   "bars": 2387,
+   "avg_weight": 0.5056,
+   "bars": 2393,
    "first": "2017-01-18",
-   "last": "2026-11-20"
+   "last": "2026-11-30"
   },
   "IM": {
    "avg_weight": 0.5298,
-   "bars": 1049,
+   "bars": 1055,
    "first": "2022-07-25",
-   "last": "2026-11-20"
+   "last": "2026-11-30"
   }
  },
  "note": "Four basis-carry arms priced as one book. Reading the correlation matrix and dispersion_capture together answers whether 'portfolio' means anything here; the inverse-vol book only earns its keep if it beats equal weight by a visible Sharpe margin.",
  "singles_common": {
   "IC": {
-   "ann_pct": 8.043,
-   "bars": 1049,
+   "ann_pct": 8.394,
+   "bars": 1055,
    "mdd_pct": -1.89,
-   "sharpe": 2.613,
-   "vol_pct": 2.977
+   "sharpe": 2.667,
+   "vol_pct": 3.04
   },
   "IF": {
-   "ann_pct": 5.913,
-   "bars": 1049,
-   "mdd_pct": -1.239,
-   "sharpe": 2.378,
-   "vol_pct": 2.428
+   "ann_pct": 5.884,
+   "bars": 1055,
+   "mdd_pct": -1.472,
+   "sharpe": 2.346,
+   "vol_pct": 2.45
   },
   "IH": {
-   "ann_pct": 4.521,
-   "bars": 1049,
-   "mdd_pct": -2.179,
-   "sharpe": 1.988,
-   "vol_pct": 2.237
+   "ann_pct": 4.423,
+   "bars": 1055,
+   "mdd_pct": -2.654,
+   "sharpe": 1.94,
+   "vol_pct": 2.244
   },
   "IM": {
-   "ann_pct": 9.304,
-   "bars": 1049,
+   "ann_pct": 9.592,
+   "bars": 1055,
    "mdd_pct": -3.05,
-   "sharpe": 2.66,
-   "vol_pct": 3.367
+   "sharpe": 2.71,
+   "vol_pct": 3.401
   }
  },
  "state": "ok",
  "subsets": {
   "all_four": {
-   "ann_pct": 6.946,
-   "bars": 1049,
-   "dispersion_capture": 0.5749,
+   "ann_pct": 7.071,
+   "bars": 1055,
+   "dispersion_capture": 0.5761,
    "first": "2022-07-25",
-   "last": "2026-11-20",
+   "last": "2026-11-30",
    "mdd_pct": -1.657,
    "members": [
     "IC",
@@ -315,91 +315,91 @@
     "IF",
     "IH"
    ],
-   "sharpe": 3.122,
-   "shift_null_mdd_median": -0.627,
-   "vol_pct": 2.159,
+   "sharpe": 3.131,
+   "shift_null_mdd_median": -0.632,
+   "vol_pct": 2.19,
    "worst_single_mdd": -3.05
   },
   "cross_pair_IC_IF": {
-   "ann_pct": 8.499,
-   "bars": 2387,
-   "dispersion_capture": 0.5381,
+   "ann_pct": 8.567,
+   "bars": 2393,
+   "dispersion_capture": 0.5408,
    "first": "2017-01-18",
-   "last": "2026-11-20",
+   "last": "2026-11-30",
    "mdd_pct": -1.353,
    "members": [
     "IC",
     "IF"
    ],
-   "sharpe": 3.217,
-   "shift_null_mdd_median": -0.892,
-   "vol_pct": 2.546,
+   "sharpe": 3.221,
+   "shift_null_mdd_median": -0.897,
+   "vol_pct": 2.562,
    "worst_single_mdd": -1.89
   },
   "cross_pair_IM_IH": {
-   "ann_pct": 6.904,
-   "bars": 1049,
+   "ann_pct": 6.994,
+   "bars": 1055,
    "dispersion_capture": 0.6359,
    "first": "2022-07-25",
-   "last": "2026-11-20",
+   "last": "2026-11-30",
    "mdd_pct": -2.051,
    "members": [
     "IM",
     "IH"
    ],
-   "sharpe": 3.018,
+   "sharpe": 3.027,
    "shift_null_mdd_median": -1.479,
-   "vol_pct": 2.22,
+   "vol_pct": 2.242,
    "worst_single_mdd": -3.05
   },
   "large_pair_IF_IH": {
-   "ann_pct": 6.344,
-   "bars": 2387,
-   "dispersion_capture": 0.6654,
+   "ann_pct": 6.313,
+   "bars": 2393,
+   "dispersion_capture": 0.5579,
    "first": "2017-01-18",
-   "last": "2026-11-20",
-   "mdd_pct": -1.326,
+   "last": "2026-11-30",
+   "mdd_pct": -1.729,
    "members": [
     "IF",
     "IH"
    ],
-   "sharpe": 2.801,
-   "shift_null_mdd_median": -0.897,
-   "vol_pct": 2.205,
-   "worst_single_mdd": -2.179
+   "sharpe": 2.78,
+   "shift_null_mdd_median": -0.996,
+   "vol_pct": 2.211,
+   "worst_single_mdd": -2.654
   },
   "small_pair_IC_IM": {
-   "ann_pct": 8.678,
-   "bars": 1049,
-   "dispersion_capture": 0.3498,
+   "ann_pct": 8.998,
+   "bars": 1055,
+   "dispersion_capture": 0.3503,
    "first": "2022-07-25",
-   "last": "2026-11-20",
+   "last": "2026-11-30",
    "mdd_pct": -2.471,
    "members": [
     "IC",
     "IM"
    ],
-   "sharpe": 2.803,
-   "shift_null_mdd_median": -1.395,
-   "vol_pct": 2.986,
+   "sharpe": 2.856,
+   "shift_null_mdd_median": -1.397,
+   "vol_pct": 3.034,
    "worst_single_mdd": -3.05
   },
   "three_IC_IF_IH": {
-   "ann_pct": 7.589,
-   "bars": 2387,
-   "dispersion_capture": 0.5722,
+   "ann_pct": 7.618,
+   "bars": 2393,
+   "dispersion_capture": 0.6794,
    "first": "2017-01-18",
-   "last": "2026-11-20",
+   "last": "2026-11-30",
    "mdd_pct": -1.283,
    "members": [
     "IC",
     "IF",
     "IH"
    ],
-   "sharpe": 3.327,
-   "shift_null_mdd_median": -0.613,
-   "vol_pct": 2.206,
-   "worst_single_mdd": -2.179
+   "sharpe": 3.322,
+   "shift_null_mdd_median": -0.636,
+   "vol_pct": 2.218,
+   "worst_single_mdd": -2.654
   }
  },
  "verdict": "FOUR_ARMS_DO_DISPERSIFY",

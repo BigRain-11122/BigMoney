@@ -63,10 +63,21 @@ CODE_KEYS = frozenset((
     # placeholder the next process fills (`...var%20_F={sym}/...symbol={sym}`). "endpoint"
     # is "url" under another name -- both name a call shape, neither is prose for a reader.
     "endpoint",
+    # r2344: a face may store the diff it applied as evidence. A patch is code that was
+    # pasted somewhere, so a token inside it is source text -- same class as "snippet".
+    "patch", "diff",
 ))
 
 # A key whose whole job is to hold a template (a filename pattern) is machine text.
 CODE_KEY_SUFFIXES = ("_pattern", "_tmpl", "_template", "_glob", "_fmt", "_format")
+
+# r2344: a census of other checks records the sentence each one says when it goes red --
+# `drift_test` = "STALE face missing: %s", `value_test` = "CHECK FAILED: %d field(s) drift".
+# Those are the chain contract's words (r1934: the trigger word is a contract, not prose),
+# quoted so the next host recognises them; they are not sentences a reader was meant to
+# read. Eleven straight red rounds on this leg came from gating that quote as a page.
+# Advisory and COUNTED, never dropped -- a real `%%` in a prose key beside it still fails.
+CONTRACT_KEY_SUFFIXES = ("_test",)
 
 # Append-only record faces: named, never rewritten.
 RECORD_FACES = ("runnable_pool",)
@@ -91,6 +102,12 @@ MARKUP_KEYS = ("formula_latex", "latex", "tex", "formula", "expression_latex")
 
 # This census must quote the shapes it hunts; it cannot gate on itself.
 SELF = "results/reader_text_audit.json"
+
+# r2344: a format-guard's own scan report is a census too -- it must be able to quote the
+# shapes it hunts (`'%%'` as a detector literal, `%.f` as a legal precision, a page phrase
+# that carries a stray `%%`). Gating that quote would force the guard to stop naming what
+# it suppressed. Same reason SELF is exempt; the bucket is advisory and counted.
+SELF_CENSUS_SUFFIXES = (".scan.json",)
 
 
 def walk_strings(obj, key=None, path=""):
@@ -139,11 +156,19 @@ def _is_code_key(key):
     return k in CODE_KEYS or any(k.endswith(s) for s in CODE_KEY_SUFFIXES)
 
 
+def _is_contract_key(key):
+    """A key that quotes another check's red-line words, not a sentence for a reader."""
+    k = (key or "").lower()
+    return any(k.endswith(s) for s in CONTRACT_KEY_SUFFIXES)
+
+
 def bucket_for(rel, key, kinds):
     """Classify one string hit. Gate buckets come out of live-observer only."""
     parts = rel.split("/")
     name = os.path.splitext(parts[-1])[0]
     if rel == SELF:
+        return "self-census"
+    if parts[-1].endswith(SELF_CENSUS_SUFFIXES):
         return "self-census"
     if len(parts) > 1 and parts[1].startswith("_"):
         return "frozen-evidence"
@@ -155,6 +180,8 @@ def bucket_for(rel, key, kinds):
         return "machine-status"
     if kinds and _is_code_key(key):
         return "code-string"
+    if kinds and _is_contract_key(key):
+        return "contract-template"
     if not _is_live_rel(rel):
         return "closed-round-evidence"
     return "live-face"
@@ -394,6 +421,17 @@ def selftest():
             "%s %s" % (res["verdict"], res["offender_files"]))
         leg("the clean face with a real command string passes",
             "results/clean.json" not in res["offender_files"], str(res["offender_files"]))
+
+    # r2344: a census of other checks quotes their red-line words; that is contract text.
+    leg("a check's own red-line words are contract text, not a reader sentence",
+        bucket_for("results/check_drift_precedence_audit.json", "drift_test",
+                   [("printf-token", "%s")]) == "contract-template")
+    leg("a prose key beside it in the same face is still gated",
+        bucket_for("results/check_drift_precedence_audit.json", "note",
+                   [("printf-token", "%s")]) == "live-face")
+    leg("a contract word inside a doc a reader opens is still a gated defect",
+        bucket_for_md("docs/live_usage/LIVE-2026-12-01.md",
+                      [("printf-token", "%s")]) == "doc-prose")
 
     passed = sum(1 for _, ok, _ in legs if ok)
     for name, ok, detail in legs:

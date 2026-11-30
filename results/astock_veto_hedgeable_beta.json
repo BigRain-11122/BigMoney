@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-24T03:29:09+08:00",
+ "generated": "2026-12-01T02:31:43+08:00",
  "evidence_cutoff": "2026-11-20",
  "machine": "bm-c",
  "kind": "astock_veto_hedgeable_beta",
- "family_faces_before": 18,
+ "family_faces_before": 34,
  "fills_the_hole_of": "r2003 fitted beta 0.976 / R^2 0.857 on index levels and said in print that the beta leg is an attribution device, not a hedge anyone can buy; r2014 printed 27.34% vol. Nobody priced the other side on a tradable instrument.",
  "prereg": {
   "question": "how much of the veto book's 27.34% volatility is a shortable index beta, and what does the record look like once that beta is actually shorted, rolled every 20 bars, net of cost, on the part of the window the beta was not fitted on?",
@@ -20,8 +20,8 @@
    "secondary": "IM CSI1000 stock-index future (main continuous), its own listing window"
   },
   "beta_estimation": "OLS of the book's own net per-period return on the hedge's per-period return; headline uses dates <= 2023-12-31 only",
-  "cost_model": "two sides x 8.00 bp per roll on the shorted notional; short-finance carry printed as a 0/2/5 %%/yr axis, not assumed; IM arm carries its roll inside the traded price and prints the realised basis",
-  "verdict_rule": "three states, strict comparison of Sharpe (excess over 0%%) at k=1: OUT_OF_SAMPLE = k=1 beats k=0 on the not-fitted part AND earns >0 there; IN_SAMPLE_ONLY = full window better but out-of-sample not; COSTS = not better even in window. No margin invented.",
+  "cost_model": "two sides x 8.00 bp per roll on the shorted notional; short-finance carry printed as a 0/2/5 %/yr axis, not assumed; IM arm carries its roll inside the traded price and prints the realised basis",
+  "verdict_rule": "three states, strict comparison of Sharpe (excess over 0%) at k=1: OUT_OF_SAMPLE = k=1 beats k=0 on the not-fitted part AND earns >0 there; IN_SAMPLE_ONLY = full window better but out-of-sample not; COSTS = not better even in window. No margin invented.",
   "rule_frozen_before_run": true
  },
  "spec": {
@@ -47,7 +47,7 @@
    "symbol": "512100",
    "csv": "data/daily/sh512100.csv",
    "first": "2016-11-04",
-   "last": "2026-11-20",
+   "last": "2026-11-30",
    "repaired_prints": 1,
    "repairs": [
     {
@@ -55,14 +55,14 @@
      "raw_move": 1.7627291242362526
     }
    ],
-   "last_price": 2.3
+   "last_price": 2.548
   },
   "im": {
    "csv": "data/futures_daily/IM.csv",
    "first": "2022-07-22",
-   "last": "2026-11-20",
-   "basis_median": -0.006286703184891995,
-   "basis_days": 1050,
+   "last": "2026-11-30",
+   "basis_median": -0.006307277615236084,
+   "basis_days": 1056,
    "basis_note": "IM close over CSI1000 index close, median across the overlapping days; a negative number is the discount a short pays for"
   },
   "span_note": "one of the 76 spans covers 19 ETF bars instead of 20 because 512100 has no bar on one panel date"
@@ -447,93 +447,93 @@
  "executability": {
   "etf": {
    "unit": "one lot = 100 shares",
-   "one_lot_notional": 229.99999999999997,
+   "one_lot_notional": 254.8,
    "by_capital": {
     "1000000": {
      "capital": 1000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 901331.2810692592,
-     "one_lot_notional": 229.99999999999997,
-     "lots_needed": 3918.8316568228665,
+     "one_lot_notional": 254.8,
+     "lots_needed": 3537.4069115748002,
      "executable": true,
-     "size_multiple_of_needed": 3918.8316568228665,
-     "capital_for_one_lot_at_this_beta": 255.17809581306048
+     "size_multiple_of_needed": 3537.4069115748002,
+     "capital_for_one_lot_at_this_beta": 282.6929513615992
     },
     "3000000": {
      "capital": 3000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 2703993.8432077775,
-     "one_lot_notional": 229.99999999999997,
-     "lots_needed": 11756.494970468599,
+     "one_lot_notional": 254.8,
+     "lots_needed": 10612.2207347244,
      "executable": true,
-     "size_multiple_of_needed": 11756.494970468599,
-     "capital_for_one_lot_at_this_beta": 255.17809581306048
+     "size_multiple_of_needed": 10612.2207347244,
+     "capital_for_one_lot_at_this_beta": 282.6929513615992
     },
     "10000000": {
      "capital": 10000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 9013312.810692592,
-     "one_lot_notional": 229.99999999999997,
-     "lots_needed": 39188.31656822866,
+     "one_lot_notional": 254.8,
+     "lots_needed": 35374.069115748,
      "executable": true,
-     "size_multiple_of_needed": 39188.31656822866,
-     "capital_for_one_lot_at_this_beta": 255.17809581306048
+     "size_multiple_of_needed": 35374.069115748,
+     "capital_for_one_lot_at_this_beta": 282.6929513615992
     },
     "20000000": {
      "capital": 20000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 18026625.621385183,
-     "one_lot_notional": 229.99999999999997,
-     "lots_needed": 78376.63313645733,
+     "one_lot_notional": 254.8,
+     "lots_needed": 70748.138231496,
      "executable": true,
-     "size_multiple_of_needed": 78376.63313645733,
-     "capital_for_one_lot_at_this_beta": 255.17809581306048
+     "size_multiple_of_needed": 70748.138231496,
+     "capital_for_one_lot_at_this_beta": 282.6929513615992
     }
    }
   },
   "im": {
    "unit": "one contract = 200 CNY per index point",
-   "one_lot_notional": 1109120.0,
+   "one_lot_notional": 1247760.0,
    "by_capital": {
     "1000000": {
      "capital": 1000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 901331.2810692592,
-     "one_lot_notional": 1109120.0,
-     "lots_needed": 0.8126544297003563,
+     "one_lot_notional": 1247760.0,
+     "lots_needed": 0.7223594930669833,
      "executable": false,
-     "size_multiple_of_needed": 0.8126544297003563,
-     "capital_for_one_lot_at_this_beta": 1230535.3462094855
+     "size_multiple_of_needed": 0.7223594930669833,
+     "capital_for_one_lot_at_this_beta": 1384352.2644856712
     },
     "3000000": {
      "capital": 3000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 2703993.8432077775,
-     "one_lot_notional": 1109120.0,
-     "lots_needed": 2.4379632891010687,
+     "one_lot_notional": 1247760.0,
+     "lots_needed": 2.16707847920095,
      "executable": true,
-     "size_multiple_of_needed": 2.4379632891010687,
-     "capital_for_one_lot_at_this_beta": 1230535.3462094855
+     "size_multiple_of_needed": 2.16707847920095,
+     "capital_for_one_lot_at_this_beta": 1384352.2644856712
     },
     "10000000": {
      "capital": 10000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 9013312.810692592,
-     "one_lot_notional": 1109120.0,
-     "lots_needed": 8.126544297003562,
+     "one_lot_notional": 1247760.0,
+     "lots_needed": 7.223594930669834,
      "executable": true,
-     "size_multiple_of_needed": 8.126544297003562,
-     "capital_for_one_lot_at_this_beta": 1230535.3462094855
+     "size_multiple_of_needed": 7.223594930669834,
+     "capital_for_one_lot_at_this_beta": 1384352.2644856712
     },
     "20000000": {
      "capital": 20000000.0,
      "beta": 0.9013312810692592,
      "shorted_notional": 18026625.621385183,
-     "one_lot_notional": 1109120.0,
-     "lots_needed": 16.253088594007124,
+     "one_lot_notional": 1247760.0,
+     "lots_needed": 14.447189861339668,
      "executable": true,
-     "size_multiple_of_needed": 16.253088594007124,
-     "capital_for_one_lot_at_this_beta": 1230535.3462094855
+     "size_multiple_of_needed": 14.447189861339668,
+     "capital_for_one_lot_at_this_beta": 1384352.2644856712
     }
    }
   }

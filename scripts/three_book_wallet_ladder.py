@@ -419,7 +419,7 @@ def build(write=True, quiet=False):
             "Sharpe is compared ACROSS rungs, but every rung also prints its own vol: the first "
             "rung sits at 8.00% against 6.12% at 1,000,000, so part of the jump is a shift in the "
             "risk taken, not only in the odds",
-            "the rungs are the 8%% target's arithmetic, not a law: moving the target moves every "
+            "the rungs are the 8% target's arithmetic, not a law: moving the target moves every "
             "rung in proportion (see entry.target_sensitivity, and section 5b of the page)",
         ],
         "provenance": {
