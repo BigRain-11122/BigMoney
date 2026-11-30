@@ -4617,4 +4617,5 @@ esearch/ETF_BOOK_UNIVERSE_LEG_IMPACT.md + qa/universe-leg-impact-r2330.md。把 
 _keys_live_only 1647→1646 → **rc3 点名** key-count 规则，字节复原 → rc0。新鲜度问 data/daily/510300.csv 自身尾 bar，不问本面算术（r1850）。
 - 未做（如实）：loader 修法（_stem_key 拒非活码 / build_panel 过滤）与 sz159650 陈旧可选处置＝共享面，候无竞争窗；链腿/冒烟腿/方法论卡合并（含本轮候选 
 esults/methodology_candidate_universe_leg.json）同因未接。
-- 本地未达 origin commit 数=PENDING（提交前）。
+- 送达核验：commit `ab2864249d` 已推 origin/main（push 后 fetch：origin=HEAD=ab2864249d，ahead 0 / behind 0；ls-tree 见 `scripts/etf_book_universe_leg_impact.py`、`results/etf_book_universe_leg_impact.json`、`research/ETF_BOOK_UNIVERSE_LEG_IMPACT.md`、`qa/universe-leg-impact-r2330.md`、`results/methodology_candidate_universe_leg.json` 五件全在 origin 树）。**本地未达 origin commit 数=0**。
+- 爪/任务面：pre-commit 爪先拦下心跳 GPU 面自相矛盾（`vram_free_mb` 与 24 个同族键差 255 MiB）→ 按爪指引走 `Tools/gpu_face.py apply`（一次 nvidia-smi 探针统一 39 键，audit findings=[]）后重提交；attrition guard **CLEAN**（4 账本，3 处历史缩行已 heal）；Bigmoney-IterationLoop 与 Bigmoney-LoopWatchdog 均在位（schtasks 零窗查询：loop「正在运行」、watchdog「就绪」）——**本轮不做重注册**：loop 正跑的是对端窗口的轮体，重注册会打断在飞轮，留待其收轮后的空窗。两任务 LogonType 仍是 InteractiveToken（P0，需管理员提权，沿用）。
