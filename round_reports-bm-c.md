@@ -4273,3 +4273,73 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 **孤儿面=0**（py_faces=10, orphans=0, orphans_cleared=1）；**同宿主竞争** rc=3 CONTENTION（证据 `results/_repo_write_contention.bm-c.json`：peer pid 52748 interactive alive age 2122min，本轮开始前写 78 个共享面、重叠窗内 0 不可归因；真正占 CPU 的是本机链 pid 7068）；**登记簿零命中**（本轮无清扫/归档，treasure_guard 未触发）。
 
 **下轮指针**：写权窗 → 合入 r2320 方法论卡 + r2317 work-bank 候选 → 一年期子窗回撤分布 → 把本面接进 S6 链与 CEO 页（需写权）。
+
+
+---
+
+## r2321 — 一个 -21% 的回撤，对我的一年意味着什么（2026-11-30 11:0x）
+
+**当前活**：把 r2320 那条「整段 6.9 年 P5 -21%」的回撤分布翻译成「持有期多长才扛多深」——新增面 `etf_book_drawdown_horizon`（竞争 rc3，只落新增文件面）。
+**最近实物**：`research/ETF_BOOK_DRAWDOWN_HORIZON.md` + `results/etf_book_drawdown_horizon.json`（2026-11-30 11:00）。
+**下个里程碑**：把这面接进链腿/冒烟腿，并把三张候选卡并库（需写权窗，≤48h）。
+
+上一轮自己在「没做」里留了一句：*回撤分布是对整段 6.9 年路径算的，读者会误读成「一年最坏」*。这一轮就是去结这一句，不是再开一个新题目。
+
+### 判词与数字
+
+**FULL_PATH_DEPTH_IS_MOSTLY_TIME。** 同一条路重采样 2000 次（20 根 bar 一块、种子 20261130，与 r2320 同一把），每次造到整段长度、只量它的**前 H 根 bar** 的回撤：
+
+| 持有期 | 自助 P50 | 自助 P5 | 自助 P95 | 深于 -15% 的路 | 真实路径 中位 | 真实路径 P10 |
+|---|---|---|---|---|---|---|
+| 1y | -7.54% | -13.65% | -4.13% | 2.7% | -7.58% | -10.56% |
+| 2y | -9.52% | -16.27% | -5.73% | 8.6% | -7.85% | -10.56% |
+| 3y | -10.76% | -18.09% | -6.86% | 14.1% | -10.56% | -10.56% |
+| 5y | -12.24% | -20.10% | -8.36% | 25.1% | -10.56% | -10.56% |
+| full | -13.19% | -21.02% | -8.95% | 32.5% | -10.56% | -10.56% |
+
+**r2320 印的 -21.0% P5，有 7.37pp 只是「6.9 年」这个长度给的，不是这一年里会发生的深度。** 拿满一年要在重采样里扛的 P5 是 **-13.65%**，「深于 -15%」的路只占 **2.7%**（整段是 32.5%）。持有期越长回撤只会更深、绝不会更浅，所以那个 -21% 对一年而言是**上界**，不是描述。
+
+两条独立测法在同一年档上互证：滑动窗（真实路径每个起点，1,420 个）中位 **-7.58%** vs 块自助中位 **-7.54%**，差 **-0.04pp**；滑动窗里最差的一年正好等于整段最大回撤 **-10.56%**（说明窗口切法没把最深的那个坑切短）。
+
+水下时长（lag0，既没有面印过）：**93.0% 的 bar 都在前高之下**，最长一次水下 **207 根 bar（全路的 12.4%）**，水下段中位数 5 根，截止日仍在坑里、距前高 **-6.78%**。
+
+### 三条重现腿（都 REPRODUCED）
+
+| 腿 | 参考面 | 判 |
+|---|---|---|
+| 整段最大回撤（lag0） | `results/etf_nobond_vt.json` 的 -0.1056 | REPRODUCED（容差取该面自己的 4 位存储精度，原始差 4.1e-5 一并印出） |
+| 整段自助分布 P5/P50/P95 | `results/etf_book_bootstrap_ci.json` | REPRODUCED（三档差全为 0.0 —— 同一把重采样器） |
+| 一年内最大回撤（lag1）中位/最差 | `results/etf_book_entry_window_yield.json` -6.71 / -10.11 | REPRODUCED（两条腿口径不同，各自点名：lag1=次日开盘持有，不可与 lag0 互换） |
+
+### 验证
+
+| 腿 | 结果 |
+|---|---|
+| selftest | 16 passed, 0 failed（含前缀单调性、手算回撤、水下段、判词地板、文档漂移负控） |
+| run | rc0，68 秒 |
+| check | rc0 `FULL_PATH_DEPTH_IS_MOSTLY_TIME n_boot=2000 cutoff=2026-11-27` |
+| 负控（改盘上文档） | 把表里 -7.54% 改成 -7.64% → check rc3「doc marker block drifted from the face」；`render` 复原 → rc0 |
+
+### 没做（如实记）
+
+- **链腿/冒烟腿未接**：两者都是共享面（`Tools/s6_chain_bmc.py`、`smoke_test.py`），本轮竞争 rc3 禁改 → 这面暂时没有驱动者（r1282 孤儿族），已写进下轮指针第一条。
+- **S6 链、全量冒烟、算力水位、双跑对账未跑**：全部写共享面/抢 CPU；本机链自 08:44 起在飞（pid 7068），r2320 报告记的是 10:23 走到 262/425 腿。本面三条腿自足且带负控。
+- **两张方法论卡未合入** `knowledge/METHODOLOGY_ASSETS.md`（共享面）→ 落候选 `results/methodology_candidates.r2321.json`：①同一个 state 文件里两个轮号，看起来更「正」的那个没人维护；②一个问题族用它自己的全长度路径的前缀来答，重现腿与单调性都白捡。
+- **HANDOVER 未更新**：本轮非 5 的倍数（2321）；r2320 已记过 5x 只读核对完成、快照块待写权窗。
+
+### 自愈与收尾
+
+- `Tools/register_loop_task.ps1`：no-op（machine=bm-c pin=0 current=0，下次 11:10）。
+- `Tools/register_watchdog_task.ps1`：任务在位，**S4U 翻转仍是「拒绝访问」**（需管理员提权，非本轮引入，已挂 `fleet/task-s4u-backlog.md`）。
+- 钩子：`pre-commit` / `pre-push` CR 归一后与 `Tools/git-hooks/` 逐字节一致，不重装。
+- `scripts/attrition_ledger_guard.py scan`：CLEAN rc0（4 账本，3 处历史缩行 healed）。
+- `Tools/saturation_engine.py status`：engine_alive=true（rc0）。`fleet/inbox` 0 件。
+- `fleet/orders`：119 件 · ack 337 → 未回执差集 **0**（两形态精确比对）。
+- 集团面 D-19：按集团树 `K:\Fluxgroup\FluxGroup` 用 `git cat-file blob` 取原字节（不带 `2>&1`、不经 PS 字符串往返）——`docs/decisions.md` **250,586B sha256 `79e3083b85c1`** == 自持水位 → 零新决策行；`docs/orders.md` `9ff2f31c4d38`（115,550B）未动。
+- **state 轮号两把键已对齐到 2321**：`round_no=2321`（收口脚本维护的那把）与 `round_no_bm_c=2321`（r2318 后冻结的那把）。本轮开局正是按文件名猜键先读到 2318，与 git log 的 round 2320 对不上才揪出来。
+
+**孤儿面=0**（py_faces=6, orphans=0, orphans_cleared=1）；**同宿主竞争** rc=3 CONTENTION（证据 `results/_repo_write_contention.bm-c.json`：peer pid 52748 interactive alive age 2148min，本轮开始前写 171 个共享面、重叠窗内 3 个不可归因 → 只落新增文件面）；**登记簿零命中**（本轮无清扫/归档，treasure_guard 未触发）。
+
+**本地未达 origin commit 数=0**（开工实测 `git rev-list --count origin/main..HEAD`=0；本轮提交将再增 1，push 后复测）。
+
+**下轮指针**：①写权窗 → 给本面接链腿与冒烟腿；②`state-<id>.json` 的双轮号要有写者规则（收口脚本两把一起写或直接删掉死键），别再靠人工 heal；③合入 r2321 两张卡 + 仍挂着的 r2317/r2320 候选卡与 work-bank 卡；④r2318 那条结构发现仍未动：91 分钟的链把共享面占了 4.5 个轮预算。

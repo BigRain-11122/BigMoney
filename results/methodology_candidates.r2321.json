@@ -1,0 +1,33 @@
+{
+ "schema": "methodology-candidates/v1",
+ "round": 2321,
+ "machine": "bm-c",
+ "note": "candidates only: knowledge/METHODOLOGY_ASSETS.md is a shared face under contention rc=3 this round, so the cards land here until a write-owner window merges them",
+ "cards": [
+  {
+   "card_id": "E-20261130-r2321-a",
+   "title": "同一个 state 文件里有两个轮号，看起来更「正」的那个是没人维护的",
+   "claim": "state-<id>.json 同时挂着 round_no 与 round_no_<id>。收口脚本与循环器维护的是 round_no；带机器名的那把键在 r2318 之后冻结，于是任何按文件名就近取键的会话（文件名就叫 state-bm-c）会读到一个落后两轮的轮号，并去开一张已经用过的号。",
+   "evidence": [
+    "HEAD 的 state-bm-c.json：round_no=2320，round_no_bm_c=2318（同一文件里两个不同的现在时）",
+    "r2319/r2320 的收口提交各写一次 round_no；a2c33b14d7 的 diff 只动 round_no，round_no_bm_c 原样未动",
+    "Tools/ 与 scripts/ 全树没有任何读者取 round_no_bm_c（grep round_no_ 只命中 state-<id> 路径拼接与 round_no 本体）",
+    "本窗开局正是按文件名猜键，先读到 2318，再与 git log 的 round 2320 对不上才发现"
+   ],
+   "how": "轮首取轮号一律读 round_no，并与最新 round_reports 行 / git log 的 'round N' 交叉验证；写的时候两把键一起写，让那把死键没有机会再说谎。文件名里的机器名不是键名的证据。",
+   "status": "candidate"
+  },
+  {
+   "card_id": "E-20261130-r2321-b",
+   "title": "一个问题族用它自己的全长度路径的前缀来答，顺便白捡两条腿",
+   "claim": "「持有期变短会怎样」不需要为每个持有期各重采样一次。按最长持有期造一条路径，再读它的前缀：全长度那一档与已发布的分佈逐位相等（重现腿免费），「短的绝不会比长的深」也从一句期望变成构造不变量。分开重采样则两条都拿不到——4 把不同的随机流既对不上已发布面，也让单调性只能靠运气。",
+   "evidence": [
+    "results/etf_book_drawdown_horizon.json：reproduction.bootstrap_full_horizon 的 p5/p50/p95 与 results/etf_book_bootstrap_ci.json 的差 = 0.0 / 0.0 / 0.0",
+    "selftest 腿「nested prefixes never get shallower」在随机路径上钉住前缀单调性",
+    "check 腿按已发布的分位梯度再验一次，两档之间出现更浅即判红"
+   ],
+   "how": "凡「如果持有期/窗口更短会怎样」这类问题挂在已有自助面上：一条路径一个抽样，读前缀；绝不按档位各抽一次。重现腿与单调不变量是这条做法的副产品，不是额外工作。",
+   "status": "candidate"
+  }
+ ]
+}
