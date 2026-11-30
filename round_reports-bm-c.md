@@ -4141,3 +4141,10 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 - **没印到 CEO 页**：这条读数目前只在 `research/CHAIN_RUNTIME.md`，上页要共享面写权。
 
 **孤儿面=0**；**同宿主竞争** CONTENTION rc3（证据 `results/_repo_write_contention.bm-c.json`）；**登记簿零命中**（本轮无清扫/归档动作，treasure_guard 未触发）。
+
+### r2318 收尾（S7 事实）
+
+- **本地未达 origin commit 数=0**：`d727867825` 已推上 origin/main（`git ls-tree origin/main` 自证 `scripts/chain_runtime_audit.py` 与 `research/CHAIN_RUNTIME.md` 两件在远端）。
+- **钩子**：`pre-commit` / `pre-push` 与 `Tools/git-hooks/` **CR 归一后逐字节一致**。自捕一条：本轮先拿原始字节比哈希判了「pre-commit 漂移」并触发了一次重装——正法是 CR 归一后比（安装器头部就写着），重装本身无害（`.git/hooks` 不入库），但判据用错一次记在此。
+- **计划任务**：`Bigmoney-IterationLoop`、`Bigmoney-LoopWatchdog` 均在位（`register_loop_task.ps1` 幂等 no-op：machine=bm-c pin=0，下次触发 09:45）。**两者登录状态仍是「只使用交互方式」（InteractiveToken），S4U 需提权，已挂 `fleet/task-s4u-backlog.md`，本轮不动。**
+- 心跳经正典写入器 `Tools/heartbeat_write.py apply` 落盘（rc0；writers 自算内存/GPU 面，调用方再送那两个键会撞它自己的后置断言——本轮第一次撞了，rc3，去掉后 rc0）。
