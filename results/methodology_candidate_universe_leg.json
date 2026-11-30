@@ -1,0 +1,27 @@
+{
+ "round": "r2330",
+ "machine": "bm-c",
+ "ts": "2026-11-30T17:4x",
+ "status": "candidate -- merge into knowledge/METHODOLOGY_ASSETS.md in a non-contended window",
+ "title": "An upper bound is not a price: count what the book held, not what it could have held",
+ "cards": [
+  {
+   "id": "E-20261130-r2330",
+   "claim": "A defect census that reports 'could be affected on N days' must be followed by the same measurement done on the realised book (picks/per-decision record), because rankable and held are different quantities and only the second one has a money number.",
+   "evidence": "r2329 printed 2850 gate-passing sessions for 510880_t73; the realised book spent a slot on it on exactly 1 decision (2021-08-25), where it sat beside its live twin = 0.4 of the book on one ETF. Priced on the same engine/score/cost, the shipped panel delivers 9.28%/SR 0.943/MDD -12.54% vs 8.93%/0.918/-12.54% live-only: +0.35 pp CAGR, +0.00 pp drawdown, all of it inside the IS half.",
+   "how": "Any 'exposure' number derived from eligibility (days over a gate) must be paired with a per-decision held count from the engine's own selection record; print both, never one."
+  },
+  {
+   "id": "E-20261130-r2330b",
+   "claim": "When a second arm reuses the first arm's factor frames to save compute, the legality is a measured column-independence proof on real files, not a claim about the factor bodies.",
+   "evidence": "column_independence_proof(): 6 ranked factors recomputed on a random 40-column sub-panel, max absolute difference 0.0 -> bit-identical; a non-identical result is wired to CHECK FAILED and invalidates that arm.",
+   "how": "Subset-vs-superset factor reuse only with a bit-level proof leg in the same face; otherwise pay for the second compute."
+  },
+  {
+   "id": "E-20261130-r2330c",
+   "claim": "Two lists that hold the same five names in a different order are the same decision -- counting them as differences inflates a defect with bookkeeping (r1788 family).",
+   "evidence": "First render of this face printed '4 decision bars differ (2 name-slots)' while the real composition difference was 1 bar; 3 of the 4 were order-only. Split into n_dates_differ / n_names_differ_total / n_dates_order_only and print the differing dates themselves.",
+   "how": "Any 'the decision changed' counter compares sets first; order-only changes get their own column and their own sentence."
+  }
+ ]
+}

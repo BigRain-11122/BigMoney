@@ -4599,3 +4599,22 @@ esearch/ETF-BOOK-UNIVERSE-LEG-AUDIT.md + qa/universe-leg-audit-r2329.md。判词
 - 未做（如实）：_stem_key/uild_panel 修法（改共享面 etf_composite_pf，候无竞争窗）；链腿/冒烟腿/方法论卡未接；S6 链让路未跑。
 - 本地未达 origin commit 数=1（提交前）；送达核验后=0。
 
+
+
+### r2330 · bm-c · 2026-11-30T17:52:00+08:00
+- watermark verdict：绿（red=false lane=healthy）。decisions.md origin 原字节 sha256 79e3083b85c1 == 自持水位（250,586B）→ 零新决策行；orders.md 9ff2f31c4d38（115,550B）未变；fleet/orders 119 件 vs 心跳 ack → **未回执 0**；inbox 空。
+- 竞争探针：**rc3 CONTENTION**（peer pid 52748 存活 42h + pid 75832 本轮前起 5min；peer 的 r2325 长链跑到 415/429 腿）→ 本轮只落**新增文件面**，不改共享面、不跑 S6 链/冒烟/dualrun/compute_audit（r1907）。孤儿面=0（7 py 面 / 1 常驻服务）。
+- **产品（新增文件面四件）**：scripts/etf_book_universe_leg_impact.py + 
+esults/etf_book_universe_leg_impact.json + 
+esearch/ETF_BOOK_UNIVERSE_LEG_IMPACT.md + qa/universe-leg-impact-r2330.md。把 r2329 的**上界**（510880_t73 过双闸 2850 个 session）换成**价格**：同引擎/同分数/同格子（r20/n5/8bp）两面板——A=build_panel 原样（1648 键）、B=去掉非活码键（1647 键）。
+- 读数（cutoff 2026-11-27，1672 bar，84 次决策）：A 9.28%/波动 10.37%/SR 0.943/回撤 -12.54%/最差年 -0.94%/换手 1.260；B 8.93%/10.27%/0.918/-12.54%/-0.94%/1.255。**gap +0.35pp 年化、回撤 +0.00pp、换手 +0.005**；全部落在 IS 半段（+0.59pp），OOS 两臂逐位相同。
+- **关键普查**：切片只在 **1 次**决策被持有（2021-08-25），且与其活码孪生同持＝5 席里 2 席（0.4 仓位）押同一只 ETF；只有那一天的成分不同（{511880,515450,513500,510880_t73,510880} vs {511880,515450,513500,510880,511010}）——重复席挤掉了一只货币基金。另有 3 天只是**名字顺序**不同（同一组五名），单独计数、不算决策差异。
+- **孪生同价校验**：切片与活码标的价格逐日相同（4784 个共同日期 2007-01-18..2026-09-22，最大相对差 **0**）→ 缺陷是**双权重**，不是不同复权序列。判词 **DOUBLE_SEAT_MOVED_MONEY**（材料性线赛前固定 0.2pp）。
+- **陈旧腿（另一因，两臂都有）**：最后一次换仓（2026-11-11）持有 159650，其自身尾 bar 2026-11-25 比面板尾 2026-11-27 落后 2 个 session——去掉 fake 不解决它，单独一句陈述。
+- 方法护栏：B 臂复用 A 臂因子前先证列独立——column_independence_proof() 在随机 40 列子面板上重算 6 个排序因子，最大绝对差 **0.0**；不等即 CHECK FAILED 并使 B 臂失效。
+- **自捕**：首版把「同成分不同顺序」计成决策差异（印 4 天/2 席，真实成分变化只有 1 天）；已拆成 n_dates_differ / n_names_differ_total / n_dates_order_only 并把差异日逐行印出。
+- 验证：selftest **21/21 PASS**；run rc0；check rc0（1648 keys -> 1647 live, 84 decisions, 1 double-held, gap +0.35 pp, cutoff 2026-11-27 (anchor 2026-11-27)）；负控篡改 
+_keys_live_only 1647→1646 → **rc3 点名** key-count 规则，字节复原 → rc0。新鲜度问 data/daily/510300.csv 自身尾 bar，不问本面算术（r1850）。
+- 未做（如实）：loader 修法（_stem_key 拒非活码 / build_panel 过滤）与 sz159650 陈旧可选处置＝共享面，候无竞争窗；链腿/冒烟腿/方法论卡合并（含本轮候选 
+esults/methodology_candidate_universe_leg.json）同因未接。
+- 本地未达 origin commit 数=PENDING（提交前）。
