@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-01",
- "generated": "2026-12-01T03:11:40",
+ "generated": "2026-12-01T04:22:51",
  "market": {
   "state": "RED",
   "asof": "2026-11-30",
@@ -573,7 +573,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 78829.9
+    "last_append_age_min": 78901.1
    },
    {
     "family": "FUND-VALUE-P1",
@@ -581,7 +581,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 79674.4
+    "last_append_age_min": 79745.5
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -589,7 +589,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 76467.7
+    "last_append_age_min": 76538.9
    }
   ]
  },
@@ -2675,6 +2675,80 @@
   },
   "identity_ok": true,
   "not_claimed_n": 5
+ },
+ "holder_patience": {
+  "present": true,
+  "path": "results/etf_book_holder_patience.json",
+  "generated": "2026-11-30T22:33:01+08:00",
+  "cutoff": "2026-11-30",
+  "grid_size": 5,
+  "lag0": {
+   "verdict": "EVERY_RULE_IN_THE_GRID_COSTS",
+   "hold_cagr": 0.113747,
+   "hold_maxdd": -0.102129,
+   "bars": 1673,
+   "n_rules": 20,
+   "n_fired": 8,
+   "light": {
+    "rule": "stop10_newhigh",
+    "gap_pp": -0.1109,
+    "follower_maxdd": -0.102129
+   },
+   "worst": {
+    "rule": "stop5_never",
+    "gap_pp": -12.4,
+    "share_out_pct": 99.1
+   },
+   "deepest_follower": {
+    "rule": "stop5_newhigh",
+    "follower_maxdd": -0.147462
+   }
+  },
+  "lag1": {
+   "verdict": "EVERY_RULE_IN_THE_GRID_COSTS",
+   "hold_cagr": 0.103457,
+   "hold_maxdd": -0.098561,
+   "bars": 1673,
+   "n_rules": 20,
+   "n_fired": 4,
+   "light": {
+    "rule": "stop5_cool63",
+    "gap_pp": -2.4064,
+    "follower_maxdd": -0.096403
+   },
+   "worst": {
+    "rule": "stop5_never",
+    "gap_pp": -11.371,
+    "share_out_pct": 99.1
+   },
+   "deepest_follower": {
+    "rule": "stop5_cool21",
+    "follower_maxdd": -0.133444
+   }
+  },
+  "pre2020": {
+   "window": [
+    "2015-01-01",
+    "2019-12-31"
+   ],
+   "start": "2015-01-06",
+   "end": "2019-12-31",
+   "years": 4.98,
+   "hold_cagr": 0.059787,
+   "hold_maxdd": -0.160649,
+   "verdict": "SOME_STOP_HELPS",
+   "n_rules": 20,
+   "n_fired": 16,
+   "best_rule": "stop10_cool63",
+   "best_gap_pp": 0.4813,
+   "worst_rule": "stop12_never",
+   "worst_gap_pp": -6.1751,
+   "path": "results/etf_book_holder_patience_pre2020.json",
+   "generated": "2026-11-30T23:08:45",
+   "cutoff": "2026-11-30"
+  },
+  "pre2020_present": true,
+  "pre2020_note": null
  },
  "answer_book": {
   "present": true,

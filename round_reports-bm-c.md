@@ -4937,3 +4937,33 @@ esults/_s6chain_resume.bm-c.json；(b) 把它接成 check-only 链腿 + 一条�
 (d) `etf_book_atlas_family` 单腿 1084s 的预算收口仍未动（上两轮指针延续）。
 
 - watermark：绿（red=false, lane=healthy）。决策水位 origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；集团 `docs/orders.md` 115,550B / sha 9ff2f31c4d38 == 自持水位（零新行）。fleet/orders 119 件 vs ack 275 → **unacked=0**。fleet/inbox 空。**孤儿面=0**。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**。本地未达 origin commit 数=0（提交后自证）。
+
+## r2348 · 2026-12-01T04:2x+08:00 · bm-c
+
+**当前活**：把「止损不是免费保险」从研究档搬上 CEO 一页纸，并给它装一道闸——句子在、数字来自面、面缺了必须留理由。
+**最近实物**：`docs/live_usage/LIVE-2026-12-01.md` ⑩d 两段（2020 后 20 条全扣钱 / 2020 前只有 `stop10_cool63` 赚回 +0.48pp）+ `scripts/ceo_live_usage.py` 三条 r2348 自检腿 + `research/BEHAVIOR_GUARDRAILS.md` 附注；证据 `qa/ceo-page-stoploss-guard-r2348.md`。
+**下个里程碑**：同一句限定同步进 `daily_report` 的「怎么拿」一节（窗 ≤48h）。
+
+### 一句话结论（可核）
+两张耐心面（r2344/r2345）一直在仓里，但读者那一页只印了 2020 后那半句。本轮把两段并排印上页面，并加三条自检腿把「面缺了怎么办」也钉死——否则读者文案会在下一次改版悄悄退回「止损免费」。
+
+### 做了什么
+1. `scripts/ceo_live_usage.py` ⑩d 增三条腿：`the page prints the 2020 replay that turns a verdict into a period`（面在→句子必须在，含起止日期与最好规则名）/ `a missing pre-2020 replay prints a reason, never the lived verdict`（面缺→必须写「这一问本节不印数（缺面不读 0）」，且不许把 2020 后句子留下顶替）/ `a missing patience face drops the 2020 replay too`。后两条是负控：同一个判据喂被改坏的 payload，输入变则答案变。
+2. `research/BEHAVIOR_GUARDRAILS.md` 附注：护栏四条不动，只关掉一个读法——「本书 8/10/15% 止损一次没触发」量的是**书的高水位**，跟单者量的是**他的入场价**。
+3. 重发页面（`python scripts/ceo_live_usage.py` → LIVE-2026-12-01 + twins）。
+
+### 验证
+* `python scripts/ceo_live_usage.py selftest` → `selftest: ALL PASS`（含三条 r2348 腿）。
+* `etf_book_holder_patience.py check` → `CHECK OK ... page==face`；`etf_book_holder_patience_pre2020.py check` → `OK: two windows, controls reproduced, page block matches`。
+* `python Tools/s6_chain_bmc.py --round 2347 --only=holder_patience,holder_patience_pre2020,ceo_live_usage` → `chain: 3/3 rc0`。
+
+### 红面处置（诚实）
+对端窗 04:11 的全量冒烟 = 824 腿 / 812 PASS / **12 FAIL**（`results/_smoke_r2347b.out.txt`）。本窗**未重跑全量**（两条全量并发=重复烧，且对端结果只差 3 分钟）。12 条按原因分桶，本轮治愈 3 条：
+* `etf_book_supply_gate_decision` STALE 9/10 → `run` 后 `CHECK OK 10/10`；
+* `etf_book_day_delta` 「LIVE-BOOK moved」→ `run` 后 `check` rc0（DATA_ADVANCED 是合法判词，不是红）；
+* `etf_book_year_gate_vote` STALE 14 字段 → `run` 后 `CHECK_OK readings=153 books=42`。
+
+剩 9 条未修，原因逐条点名：`etf_book_swap_stack`（真 CHECK_FAIL：k_after/floor_k/risk_book_after_cny 与重导不符）、`etf_book_premium_leak`（NO_IOPV_SNAPSHOT）、`etf_book_premium_swap`/`etf_book_premium_choice`（2026-11-30 快照缺）、以及 5 条页面腿（账本重述/前瞻句/期望尺/溢价段/容量下限）继承上游移动——均未在本轮复跑验证。
+
+- watermark：绿（red=false, lane=healthy）；决策水位 origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；`fleet/orders` 119 件 vs ack 337 → **unacked=0**；inbox 空。**孤儿面=0**（py_faces=6）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 idle，overlap 内 0 写入）。attrition_ledger_guard **CLEAN**（4 账本，3 处历史缩行 healed）。S7：`Bigmoney-IterationLoop` / `Bigmoney-LoopWatchdog` 均 ABSENT，按 CEO 2026-10-17「清理本机所有自动化任务」直令**不重建**（恢复走备份），如实披露。本地未达 origin commit 数=0（提交后自证）。
+- py_watermark：`py_low_with_work_cands`——py CPU 0.0% 而整机 85%，同时 `local_batch_running=true`、`refresh_lock_lanes=[astock_daily]`：这是**另一条数据车道在跑**（不是本仓闲转），本仓算力面 = 本轮无双跑。

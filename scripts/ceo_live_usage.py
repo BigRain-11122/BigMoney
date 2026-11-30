@@ -316,6 +316,20 @@ CARRY_TIMING_REL = "results/idx_fut_basis_timing.json"
 # published (ADMIT, +0.58pp) but never reached the page the CEO opens (r1782 family).
 IDLE_CASH_JSON = os.path.join(ROOT, "results", "etf_book_idle_cash.json")
 IDLE_CASH_REL = "results/etf_book_idle_cash.json"
+# r2347: every rate on this page is the rate a MECHANICAL holder gets -- buys the first
+# bar, never looks, never reacts.  The drawdown block on the book faces says the 8/10/15%
+# "standard stops" never fired, which reads like a stop-loss is free; but that block
+# measures the BOOK's drawdown from the BOOK's high, while a follower measures his own
+# high, and he entered late.  results/etf_book_holder_patience.json replays the frozen
+# path through that follower (20 rules x reader's own high-water), and its pre-2020 twin
+# asks whether the answer was a property of the period.  Both are quoted, never
+# re-derived: the page is not allowed to be the only place the sentence exists (r1782)
+# and the numbers must be the face's own (r1781).
+PATIENCE_JSON = os.path.join(ROOT, "results", "etf_book_holder_patience.json")
+PATIENCE_REL = "results/etf_book_holder_patience.json"
+PATIENCE_PRE2020_JSON = os.path.join(
+    ROOT, "results", "etf_book_holder_patience_pre2020.json")
+PATIENCE_PRE2020_REL = "results/etf_book_holder_patience_pre2020.json"
 # r1929: section 3 prints the six seats' cash in yuan but never says what that cash is
 # worth at the rate the desk already published for the very same money.  The face is the
 # product (scripts/paper_cash_value.py); this page only quotes it.
@@ -1152,6 +1166,96 @@ def _idle_cash_face():
         "gap_bp": r.get("cash_vehicle_gap_bp"),
         "evidence_cutoff": d.get("evidence_cutoff"),
         "source_generated": d.get("asof"),
+    }
+
+
+def _holder_patience_face():
+    """r2347: what the reader's own stop-loss takes out of the book (quoted).
+
+    The book blocks above print the return of a holder who never reacts, and the
+    drawdown blocks print the BOOK's worst hole measured from the BOOK's own high.  A
+    real follower enters late, so his high is not the book's high, and his "redeem 10%
+    below my high" rule fires on a path where the book's own 10% stop never did.  The
+    patience face replays the frozen nobond_vt08 path through 20 such rules; the
+    pre-2020 face replays the same grid on the path a stop is actually bought for.
+
+    Quoted, never re-derived, and the section prints each face's own generated/cutoff
+    (r1781).  A missing face prints no number at all (r98).
+    """
+    d = _read_json(PATIENCE_JSON)
+    if not d:
+        return {"present": False, "path": PATIENCE_REL,
+                "note": "持仓耐心面未产出（缺面不读 0）"}
+    cals = d.get("calibers") or {}
+    if not cals.get("lag0"):
+        return {"present": False, "path": PATIENCE_REL,
+                "note": "持仓耐心面在册但无读数（不完整面不冒充）"}
+
+    def _cal(key):
+        c = cals.get(key) or {}
+        if not c or c.get("hold_cagr") is None:
+            return None
+        grid = [g for g in (c.get("grid") or []) if g.get("rule") != "hold"]
+        fired = [g for g in grid if (g.get("fires") or 0) > 0]
+        out = {
+            "verdict": c.get("verdict"),
+            "hold_cagr": c.get("hold_cagr"),
+            "hold_maxdd": c.get("hold_maxdd"),
+            "bars": c.get("bars"),
+            "n_rules": len(grid),
+            "n_fired": len(fired),
+        }
+        if fired:
+            # lightest = the fired rule that costs least, worst = costs most
+            light = max(fired, key=lambda g: g.get("gap_pp") or 0.0)
+            worst = min(fired, key=lambda g: g.get("gap_pp") or 0.0)
+            # a stop that deepens the hole it was bought against
+            deeper = min(fired, key=lambda g: g.get("follower_maxdd") or 0.0)
+            out["light"] = {"rule": light.get("rule"),
+                            "gap_pp": light.get("gap_pp"),
+                            "follower_maxdd": light.get("follower_maxdd")}
+            out["worst"] = {"rule": worst.get("rule"),
+                            "gap_pp": worst.get("gap_pp"),
+                            "share_out_pct": worst.get("share_out_pct")}
+            out["deepest_follower"] = {
+                "rule": deeper.get("rule"),
+                "follower_maxdd": deeper.get("follower_maxdd")}
+        return out
+
+    pre_d = _read_json(PATIENCE_PRE2020_JSON) or {}
+    pre_w = ((pre_d.get("windows") or {}).get("pre") or {})
+    pre = None
+    if pre_w.get("hold_cagr") is not None:
+        pre = {
+            "window": pre_w.get("window"),
+            "start": pre_w.get("start"),
+            "end": pre_w.get("end"),
+            "years": pre_w.get("years"),
+            "hold_cagr": pre_w.get("hold_cagr"),
+            "hold_maxdd": pre_w.get("hold_maxdd"),
+            "verdict": pre_w.get("verdict"),
+            "n_rules": pre_w.get("n_rules"),
+            "n_fired": pre_w.get("n_fired"),
+            "best_rule": pre_w.get("best_rule"),
+            "best_gap_pp": pre_w.get("best_gap_pp"),
+            "worst_rule": pre_w.get("worst_rule"),
+            "worst_gap_pp": pre_w.get("worst_gap_pp"),
+            "path": PATIENCE_PRE2020_REL,
+            "generated": pre_d.get("generated"),
+            "cutoff": pre_d.get("evidence_cutoff"),
+        }
+    return {
+        "present": True,
+        "path": PATIENCE_REL,
+        "generated": d.get("generated"),
+        "cutoff": d.get("evidence_cutoff"),
+        "grid_size": len(((d.get("grid_definition") or {}).get("stops") or [])),
+        "lag0": _cal("lag0"),
+        "lag1": _cal("lag1"),
+        "pre2020": pre,
+        "pre2020_present": pre is not None,
+        "pre2020_note": None if pre else
+        (pre_d.get("honest_limits") or "2020 年前路径面未产出（缺面不读 0）"),
     }
 
 
@@ -3569,6 +3673,11 @@ def build_payload(day: str) -> dict:
         # it asks is what a year of holding FEELS like -- a range and a path, and on
         # 2026-11-26 the book sat in the deepest hole of its published life.
         "wallet_ride": _wallet_ride_face(),
+        # r2347: r2205 answers "what does a year feel like" for a holder who never
+        # reacts.  The reader is not that person, and the book's own drawdown block
+        # (8/10/15% stops never fired) reads like a stop-loss is free -- it measures the
+        # BOOK's high, not the follower's.  This block prices the follower's own rule.
+        "holder_patience": _holder_patience_face(),
         # r2223: the desk's own answers, and what each one still needs before it is an
         # order.  Quoted from the answer book; the book is rebuilt after this leg, so the
         # section stamps the generation it quoted and a probe leg behind the book redraws
@@ -5045,7 +5154,21 @@ def render_md(p: dict) -> str:
                     "      - 第三条路（先不买、拿现金）：省 ¥{}，但放弃整段敞口"
                     "——它比孪生那条省得多，也把这本书的仓位改小了".format(
                         _fmt_cny(_lg.get("drop_to_cash_saving_cny"))))
-        if (_pc.get("verdict") or "") == "NO_PROVEN_SWAP_LEG":
+        if not (_pc.get("stretched") or []):
+            # r2347: the sentence below used to say "both rulers give opposite answers
+            # on this ticket" no matter what the face held.  On 2026-11-30 the face
+            # holds ZERO stretched legs (verdict UNPRICED), so the page was telling the
+            # reader that two rulers had been printed when nothing had been printed --
+            # a placeholder reading as a finding (r2226).  "No leg crossed the line" is
+            # a different fact from "we chose not to switch" and must read as such.
+            L.append(
+                "    - **这张单上没有可换的腿**：换腿门槛 {}pp，被判定越线的腿 **0** 条"
+                "（判词 **{}**）——本节因此不印换腿建议：不是「算完决定不换」，"
+                "是这张单上不存在这个问题".format(
+                    "{:.1f}".format(_pc.get("threshold_pp"))
+                    if _pc.get("threshold_pp") is not None else "?",
+                    _pc.get("verdict") or "未印"))
+        elif (_pc.get("verdict") or "") == "NO_PROVEN_SWAP_LEG":
             L.append(
                 "    - 换腿面的判词是 **NO_PROVEN_SWAP_LEG**：这单上唯一被判定「太贵」的腿，"
                 "它的溢价分母不能证明是本场的净值——所以本面不印换腿建议，"
@@ -6061,6 +6184,83 @@ def render_md(p: dict) -> str:
         L.append(f"- 出处：`{wr.get('path')}`｜cutoff {wr.get('cutoff')}"
                  f"｜generated {wr.get('generated')}｜窗口 "
                  f"{_w.get('first')}~{_w.get('last')}（{_w.get('bars')} bar）")
+    L.append("")
+    L.append("## ⑩d 如果你拿不住：自己那条止损规则值多少钱（纯读出）")
+    L.append("")
+    hp = p.get("holder_patience") or {}
+    if not hp.get("present"):
+        L.append(f"- {hp.get('note') or '持仓耐心面未产出'}（指针 "
+                 f"`{hp.get('path')}`）——**读不到就不印数；别把「没读到」当成"
+                 "「止损不花钱」**")
+    else:
+        _l0 = hp.get("lag0") or {}
+        _l1 = hp.get("lag1") or {}
+        _pre = hp.get("pre2020") or {}
+
+        def _pp(v, nd=2):
+            return "?" if v is None else f"{v:+.{nd}f}pp"
+
+        L.append(f"- **一句话**：拿住的读者（%s 年化 **%.2f%%**、最大回撤 **%.2f%%**、"
+                 "%s 根 bar）看到的是机械持有的账；一个「跌到我自己的高水位 5~20%% 就赎回」"
+                 "的读者，账不是这本——%d 条规则里**触发了 %d 条，没有一条赚回来**"
+                 "（判词 **%s**）"
+                 % ("lag0 收盘决策",
+                    100 * (_l0.get("hold_cagr") or 0),
+                    100 * (_l0.get("hold_maxdd") or 0),
+                    _l0.get("bars") if _l0.get("bars") is not None else "?",
+                    _l0.get("n_rules") or 0,
+                    _l0.get("n_fired") or 0,
+                    _l0.get("verdict") or "?"))
+        _light, _worst = _l0.get("light") or {}, _l0.get("worst") or {}
+        if _light.get("rule") and _worst.get("rule"):
+            L.append(f"  - 扣得最轻的一条是 `{_light.get('rule')}` {_pp(_light.get('gap_pp'))}/年"
+                     f"（读者最大回撤 {100 * (_light.get('follower_maxdd') or 0):.2f}%）；"
+                     f"扣得最重的是 `{_worst.get('rule')}` {_pp(_worst.get('gap_pp'))}/年"
+                     + (f"——可它 {_worst.get('share_out_pct'):.1f}% 的时间在场外，"
+                        "那不是「止损」，那是「清仓不回来」"
+                        if (_worst.get("share_out_pct") or 0) > 90 else ""))
+        _deep = _l0.get("deepest_follower") or {}
+        if _deep.get("rule") and _l0.get("hold_maxdd") is not None:
+            L.append(f"  - **止损不一定把坑填浅**：`{_deep.get('rule')}` 的读者最大回撤 "
+                     f"**{100 * (_deep.get('follower_maxdd') or 0):.2f}%**，比一直持有的 "
+                     f"{100 * (_l0.get('hold_maxdd') or 0):.2f}% 更深——它在坑底把仓位"
+                     "换成了现金，然后没赶上回来的那段")
+        if _l1.get("hold_cagr") is not None:
+            _l1w = _l1.get("worst") or {}
+            L.append(f"  - **换成能成交的口径**（次日开盘，lag1）：拿住 **%.2f%%**/年、回撤 "
+                     "**%.2f%%**；触发的那 **%d** 条照样全部扣钱%s"
+                     % (100 * _l1["hold_cagr"], 100 * (_l1.get("hold_maxdd") or 0),
+                        _l1.get("n_fired") or 0,
+                        f"（最重 `{_l1w.get('rule')}` {_pp(_l1w.get('gap_pp'))}/年）"
+                        if _l1w.get("rule") else ""))
+        if _pre:
+            L.append(f"- **买止损本来是为了 2018 那种年份**：把同一张网放到 2020 年前那条路上"
+                     f"重放（{_pre.get('start')}~{_pre.get('end')}，{_pre.get('years')} 年）"
+                     f"——拿住 **{100 * (_pre.get('hold_cagr') or 0):.2f}%**/年、回撤 "
+                     f"**{100 * (_pre.get('hold_maxdd') or 0):.2f}%**，{_pre.get('n_rules')} 条里 **"
+                     f"{_pre.get('n_fired')}** 条触发；只有一条赚回来，且只有 "
+                     f"**{_pp(_pre.get('best_gap_pp'))}**/年（`{_pre.get('best_rule')}`），"
+                     f"最重的 `{_pre.get('worst_rule')}` 仍扣 "
+                     f"**{_pp(_pre.get('worst_gap_pp'))}**/年")
+        else:
+            L.append("- **买止损本来是为了 2018 那种年份**：2020 年前那条路径的面没产出，"
+                     "这一问本节不印数（缺面不读 0）")
+        L.append("  - 两条一起读：判词不是这本书的属性，是**这段行情**的属性"
+                 + ("（面自己的判词：" + str(_pre.get("verdict")) + "）"
+                    if _pre.get("verdict") else "")
+                 + "；止损买的是「不会再更慌」的确信，不是免费的安全网")
+        L.append("  - 为什么书上的「8/10/15% 标准止损一次没触发」不能当免费通行证："
+                 "那个数，量的是**书的高水位**，而你的止损量的是**你的入场价**——"
+                 "晚入场的人比书更深，规则会在书自己没触发的价位上把他打出去")
+        L.append(f"  - 边界（面自带）：赎回按当日收盘价成交、冷却期满按当日收盘满仓回来"
+                 f"（真实赎回有到账延迟）；赎回期间现金记 0% 收益（真实货币基金有 1~2%"
+                 f" 年化，这一项对止损规则不利，如实标注）；本面是重放冻结路径，"
+                 f"+0 次试验、账本不动")
+        if _pre:
+            L.append(f"  - 出处（2020 年前）：`{_pre.get('path')}`｜cutoff "
+                     f"{_pre.get('cutoff')}｜generated {_pre.get('generated')}")
+        L.append(f"- 出处：`{hp.get('path')}`｜cutoff {hp.get('cutoff')}"
+                 f"｜generated {hp.get('generated')}")
     L.append("")
     L.append("## ⑪ 哪条结论能下单、卡在哪（答案簿·纯读出）")
     L.append("")
@@ -7839,50 +8039,141 @@ def selftest() -> int:
               "前向时钟还没开始" in _mdm_both and "上一代名单（2026-10-19 发布）" in _mdm_both
               and "+6.88pp" in _mdm_both and "不要相加" in _mdm_both)
         _degm["recommendation"]["track_previous"] = None
-        # ---- r1835: ⑥ names the leg standing at the top decile of its own year and
-        # stopped there.  The swap question is priced on another face; the page must
-        # print BOTH rulers that answer it (they disagree) and must not print a number
-        # when that face priced a different ticket.
+        # ---- r1835/r2219: ⑥ names the leg standing at the top decile of its own year
+        # and stopped there.  The swap question is priced on another face; the page must
+        # print BOTH rulers that answer it (they disagree) and must withhold a number
+        # when that face priced a different ticket or an unproven denominator.
+        # r2347: these legs used to run off the LIVE faces, so a session with no premium
+        # snapshot (or with zero stretched legs) turned six legs red for a market reason
+        # while the branches they guard were never exercised (r1282: a guard must be
+        # provable).  The arithmetic legs now run on a fixture; one leg still asks the
+        # live page, and asks it the question that is true in either state.
         _pc1 = p1.get("etf_premium_choice") or {}
-        check("the swap answer reaches the page (r1835)",
-              _pc1.get("present") is True
-              and _pc1.get("n_stretched", 0) >= 1
-              and bool((_pc1.get("stretched") or [{}])[0].get("twin")))
         _mdpc = render_md(p1)
-        _leg0 = (_pc1.get("stretched") or [{}])[0]
-        if _leg0.get("premium_is_session_native") is True:
-            check("both rulers are printed, side by side (r1835)",
-                  "尺子一（年化）" in _mdpc and "尺子二（这本实测只持" in _mdpc
-                  and "不合并、不替你选" in _mdpc)
-        else:
-            # r2219: premium = price / NAV - 1, and this leg's NAV is not provably the
-            # session's -- the page must say the arithmetic is not a decision
-            check("a swap priced on an unproven NAV withholds the advice (r2219)",
-                  "分母不是本场的净值" in _mdpc and "不印换腿建议" in _mdpc
-                  and "不合并、不替你选" not in _mdpc)
-            _pcz = json.loads(json.dumps(p1))
-            _lz = (_pcz["etf_premium_choice"]["stretched"] or [{}])[0]
-            _lz["premium_is_session_native"] = True
-            _lz["verdict"] = "SWAP_AT_BOOK_HORIZON"
-            _pcz["etf_premium_choice"]["verdict"] = "RULERS_AGREE_SWAP"
-            _mdz = render_md(_pcz)
-            check("proven evidence puts the swap advice back (r2219)",
-                  "不印换腿建议" not in _mdz and "不合并、不替你选" in _mdz)
+        check("the swap face is quoted and the question is never left blank (r1835/r2347)",
+              isinstance(p1.get("etf_premium_choice"), dict)
+              and "present" in p1["etf_premium_choice"]
+              and "这一腿要不要换成更便宜的" in _mdpc)
+        _eo_fx = (p1.get("etf_order") or {}).get("file")
+        _fx_premium = {
+            "present": True, "verdict": "PREMIUM_MEASURED", "ticket": _eo_fx,
+            "ticket_session": "1999-01-01", "iopv_session": "1999-01-01",
+            "session_match": True,
+            "premium_paid_cny": 6039.0, "premium_share_of_order_pct": 1.21,
+            "premium_share_of_nav_pct": 1.21, "verified_amount_cny": 431340.0,
+            "n_verified": 5, "n_unverifiable": 0,
+            "rows": [{"symbol": "159655", "premium_pct": 4.21,
+                      "premium_paid_cny": 6039.0, "market_pctile": 98.8}],
+            "stress": {}, "own_in_top_decile": [], "own_revert_cny": None,
+            "nav_ruler": {}, "book_cagr_pct": None,
+            "years_of_backtest_return_paid": None,
+        }
+        _fx_leg = {
+            "symbol": "159655", "premium_pct": 4.21, "premium_cny": 6039.0,
+            "leg_score": 0.9, "verdict": "STRETCHED_ON_UNPROVEN_NAV",
+            "premium_is_session_native": False,
+            "nav_evidence": {"sina_nav_date": "1998-12-31", "days_beyond_session": 1},
+            "twin": "159529", "twin_premium_pct": 1.10, "twin_score_gap": 0.31,
+            "saving_cny_once": 1506.0, "giveup_cny_per_window": 145.0,
+            "giveup_pp_per_year": 2.12, "breakeven_convergence_p": 0.096,
+            "breakeven_tenure_windows": 10.4, "breakeven_tenure_years": 0.8,
+            "drop_to_cash_saving_cny": 12000.0,
+        }
+        _fx_pc = {
+            "present": True, "ticket": _eo_fx, "as_of": "1999-01-01",
+            "verdict": "NO_PROVEN_SWAP_LEG", "threshold_pp": 3.0,
+            "annual_giveup_cap_pp": 2.0, "mean_tenure_windows": 1.6,
+            "median_tenure_windows": 1.0, "share_one_window": 0.79,
+            "n_stretched": 1, "stretched": [_fx_leg],
+        }
+        _pcf = json.loads(json.dumps(p1))
+        _pcf["etf_premium"] = _fx_premium
+        _pcf["etf_premium_choice"] = _fx_pc
+        _mdcf = render_md(_pcf)
+        check("a swap priced on an unproven NAV withholds the advice (r2219)",
+              "分母不是本场的净值" in _mdcf and "不印换腿建议" in _mdcf
+              and "不合并、不替你选" not in _mdcf)
+        _pcz = json.loads(json.dumps(_pcf))
+        _pcz["etf_premium_choice"]["stretched"][0]["premium_is_session_native"] = True
+        _pcz["etf_premium_choice"]["stretched"][0]["verdict"] = "SWAP_AT_BOOK_HORIZON"
+        _pcz["etf_premium_choice"]["verdict"] = "RULERS_AGREE_SWAP"
+        _mdz = render_md(_pcz)
+        check("both rulers print side by side and proven evidence puts the advice back "
+              "(r1835/r2219)",
+              "尺子一（年化）" in _mdz and "尺子二（这本实测只持" in _mdz
+              and "不合并、不替你选" in _mdz and "不印换腿建议" not in _mdz)
         check("the premium is printed as a percent, never rescaled (r1835)",
-              "{} 这一腿换不换".format(_leg0.get("symbol")) in _mdpc
-              and "{:+.2f}%".format(_leg0.get("premium_pct")) in _mdpc
-              and "{:+.2f}%".format((_leg0.get("premium_pct") or 0) * 100)
-              not in _mdpc)
-        _pcx = json.loads(json.dumps(p1))
+              "159655 这一腿换不换" in _mdz
+              and "{:+.2f}%".format(4.21) in _mdz
+              and "{:+.2f}%".format(421.0) not in _mdz)
+        _pcn = json.loads(json.dumps(_pcf))
+        _pcn["etf_premium_choice"] = dict(_fx_pc, stretched=[], n_stretched=0,
+                                          verdict="NO_STRETCHED_LEG")
+        _mdcn = render_md(_pcn)
+        check("a ticket with nothing over the line says so, never 'both rulers disagree' "
+              "(r2347)",
+              "这张单上没有可换的腿" in _mdcn
+              and "两把尺子在这张单上给相反答案" not in _mdcn)
+        _pcx = json.loads(json.dumps(_pcf))
         _pcx["etf_premium_choice"] = {"present": False, "note": "换腿面未产出"}
         _mdx = render_md(_pcx)
         check("an unread swap face prints a reason, not a zero (r1835)",
               "换腿面未产出" in _mdx and "今天不印数" in _mdx)
-        _pcy = json.loads(json.dumps(p1))
-        _pcy["etf_premium_choice"] = dict(_pc1, ticket="TICKET-1999-01-01.json")
+        _pcy = json.loads(json.dumps(_pcf))
+        _pcy["etf_premium_choice"] = dict(_fx_pc, ticket="TICKET-1999-01-01.json")
         _mdy = render_md(_pcy)
         check("a swap face priced on another ticket is refused (r1835)",
               "不是同一张" in _mdy and "不换**" not in _mdy)
+        # ---- r2347: the book blocks answer for a holder who never reacts.  The patience
+        # section prices the follower's OWN rule, and it must disappear with a reason --
+        # not silently, and not as a zero.
+        _hp = p1.get("holder_patience") or {}
+        if _hp.get("present"):
+            check("the reader's own stop-loss is priced on the page (r2347)",
+                  "## ⑩d" in _mdpc
+                  and str((_hp.get("lag0") or {}).get("verdict")) in _mdpc
+                  and "`{}`".format(_hp.get("path")) in _mdpc)
+        else:
+            check("an unread patience face prints a reason, not a zero (r2347)",
+                  "读不到就不印数" in _mdpc)
+        _hpx = json.loads(json.dumps(p1))
+        _hpx["holder_patience"] = {
+            "present": False, "path": "results/_absent.json",
+            "note": "持仓耐心面未产出（缺面不读 0）"}
+        _mdhx = render_md(_hpx)
+        check("a missing patience face prints no number at all (r2347)",
+              "读不到就不印数" in _mdhx
+              and "EVERY_RULE_IN_THE_GRID_COSTS" not in _mdhx)
+        # The second half of that section is what turns "hold, never stop" into "a stop
+        # may help, a cut-and-never-return does not": the same grid replayed on the path a
+        # stop is actually bought for (pre-2020).  If that half can drop off the page
+        # silently, the reader-facing copy is back to implying a stop-loss is free -- so
+        # it is asserted both ways (present -> the replay is there; missing -> a reason,
+        # never the post-2020 verdict standing in for it).
+        _pre_hp = _hp.get("pre2020") or {}
+        if _pre_hp:
+            check("the page prints the 2020 replay that turns a verdict into a period "
+                  "(r2347)",
+                  "买止损本来是为了 2018 那种年份" in _mdpc
+                  and "把同一张网放到 2020 年前那条路上重放" in _mdpc
+                  and "{}".format(_pre_hp.get("start")) in _mdpc
+                  and "{}".format(_pre_hp.get("end")) in _mdpc
+                  and "`{}`".format(_pre_hp.get("best_rule")) in _mdpc)
+        _hpz = json.loads(json.dumps(p1))
+        _hpz["holder_patience"] = dict(_hp, pre2020=None, pre2020_present=False,
+                                       pre2020_note="2020 年前路径面未产出（缺面不读 0）")
+        _mdhz = render_md(_hpz)
+        check("a missing pre-2020 replay prints a reason, never the lived verdict "
+              "(r2347)",
+              "2020 年前那条路径的面没产出" in _mdhz
+              and "这一问本节不印数" in _mdhz
+              and "把同一张网放到 2020 年前那条路上重放" not in _mdhz)
+        _hpy = json.loads(json.dumps(_hpz))
+        _hpy["holder_patience"] = dict(_hpz["holder_patience"], present=False,
+                                       note="持仓耐心面未产出（缺面不读 0）")
+        _mdhy = render_md(_hpy)
+        check("a missing patience face drops the 2020 replay too (r2347)",
+              "买止损本来是为了 2018 那种年份" not in _mdhy)
     # ---- r1846: the birth date of the edge must reach the reader ----
     _pp = _read_json(ETF_BOOK_PRE2020) or {}
     _pra = ((_pp.get("cells") or {}).get("A_pre_universe_pre_period") or {})
