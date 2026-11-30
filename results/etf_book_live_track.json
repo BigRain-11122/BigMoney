@@ -1,0 +1,208 @@
+{
+ "schema": "etf-book-live-track/v2",
+ "artifact": "etf_book_live_track",
+ "evidence_cutoff": "2026-11-30",
+ "inputs": {
+  "ledger": "results/etf_book_positions/LEDGER.json",
+  "panel": "data/daily/<sym>.csv",
+  "benchmark": "510300"
+ },
+ "question": "the published ledger re-levels every row to the same capital, so its cash and NAV can never show a track record; what did the book earn?",
+ "window": {
+  "first_bar": "2026-11-06",
+  "last_bar": "2026-11-30",
+  "ledger_rows": 17,
+  "transitions": 16,
+  "capital_cny": 1000000.0
+ },
+ "stats": {
+  "cum_pct": 0.076,
+  "mdd_pct": -2.313,
+  "best_day": {
+   "bar": "2026-11-10",
+   "ret_pct": 0.744
+  },
+  "worst_day": {
+   "bar": "2026-11-20",
+   "ret_pct": -0.81
+  },
+  "bench_cum_pct": 1.431,
+  "excess_vs_bench_pp": -1.355,
+  "mean_exposure_pct": 42.6,
+  "nav_index_last": 1.000761,
+  "gross_basket_return": "cash leg earns no repo and the ticket's costs are absorbed by the re-levelling: this chain is gross of both",
+  "not_annualised": "16 transitions: nothing is annualised, by design"
+ },
+ "integrity": {
+  "relevel": {
+   "verdict": "NOT_LEVELLED",
+   "rows_checked": 17,
+   "rows_off_capital": [
+    {
+     "bar": "2026-11-23",
+     "dev_cny": -1400.5
+    }
+   ],
+   "tolerance_cny": 0.01
+  },
+  "stamps_checked": 82,
+  "stamp_mismatches": [],
+  "risk_drift_crosscheck": {
+   "n": 1,
+   "n_agree": 1,
+   "disagreements": [],
+   "tolerance_cny": 1.0
+  }
+ },
+ "chain": [
+  {
+   "bar": "2026-11-09",
+   "exp_prev_pct": 39.24,
+   "ret_pct": -0.054,
+   "bench_ret_pct": 0.145,
+   "nav_index": 0.999463,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-10",
+   "exp_prev_pct": 39.26,
+   "ret_pct": 0.744,
+   "bench_ret_pct": 0.121,
+   "nav_index": 1.006895,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": {
+    "ledger_risk_cny": 400023.3,
+    "my_risk_cny": 400023.3,
+    "agrees": true
+   }
+  },
+  {
+   "bar": "2026-11-11",
+   "exp_prev_pct": 39.24,
+   "ret_pct": 0.335,
+   "bench_ret_pct": 0.363,
+   "nav_index": 1.01027,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-12",
+   "exp_prev_pct": 43.17,
+   "ret_pct": -0.276,
+   "bench_ret_pct": -0.867,
+   "nav_index": 1.007477,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-13",
+   "exp_prev_pct": 43.19,
+   "ret_pct": -0.088,
+   "bench_ret_pct": -0.754,
+   "nav_index": 1.006587,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-16",
+   "exp_prev_pct": 43.18,
+   "ret_pct": -0.034,
+   "bench_ret_pct": -0.71,
+   "nav_index": 1.006248,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-17",
+   "exp_prev_pct": 43.17,
+   "ret_pct": -0.194,
+   "bench_ret_pct": -0.296,
+   "nav_index": 1.004297,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-18",
+   "exp_prev_pct": 43.19,
+   "ret_pct": -0.101,
+   "bench_ret_pct": 0.396,
+   "nav_index": 1.003279,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-19",
+   "exp_prev_pct": 43.19,
+   "ret_pct": -0.22,
+   "bench_ret_pct": 0.049,
+   "nav_index": 1.001076,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-20",
+   "exp_prev_pct": 43.19,
+   "ret_pct": -0.81,
+   "bench_ret_pct": -1.034,
+   "nav_index": 0.992963,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-23",
+   "exp_prev_pct": 43.48,
+   "ret_pct": -0.14,
+   "bench_ret_pct": 0.124,
+   "nav_index": 0.991572,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-24",
+   "exp_prev_pct": 43.4,
+   "ret_pct": 0.119,
+   "bench_ret_pct": 0.249,
+   "nav_index": 0.992753,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-25",
+   "exp_prev_pct": 43.47,
+   "ret_pct": -0.589,
+   "bench_ret_pct": -1.562,
+   "nav_index": 0.986902,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-26",
+   "exp_prev_pct": 43.47,
+   "ret_pct": 0.327,
+   "bench_ret_pct": -0.277,
+   "nav_index": 0.990126,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-27",
+   "exp_prev_pct": 43.47,
+   "ret_pct": 0.689,
+   "bench_ret_pct": 5.128,
+   "nav_index": 0.996949,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-11-30",
+   "exp_prev_pct": 43.47,
+   "ret_pct": 0.382,
+   "bench_ret_pct": 0.505,
+   "nav_index": 1.000761,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
+  }
+ ],
+ "sentence": "the ledger re-levels every bar to 1,000,000 CNY (NOT_LEVELLED), so its own cash column cannot show P&L; marking the held basket across 16 bars, 2026-11-06 -> 2026-11-30 earned +0.08% vs 510300 +1.43% (excess -1.35pp), max drawdown -2.31% at mean 42.6% exposure -- gross of costs and of cash carry."
+}
