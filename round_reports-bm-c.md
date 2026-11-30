@@ -4702,3 +4702,5 @@ esults/methodology_candidate_universe_leg.json）同因未接。
 - S7：`Bigmoney-IterationLoop`（下拍 23:20，正在运行）与 `Bigmoney-LoopWatchdog`（就绪）均在位 → no-op（轮体在飞，重注册会掐断）；git 钩子在位（pre-commit 5631B / pre-push 1893B）。
 - watermark verdict：绿（red=false）。decisions.md origin 原字节 sha256 `79e3083b85c1` == 自持水位（250,586B）→ 零新决策行；fleet/orders 119 件 vs 心跳 ack → **未回执 0**；inbox 无未读。
 - 本地未达 origin commit 数=0（轮首 fetch 后 AHEAD=0/BEHIND=0；轮末由送达核验行自证）。
+- 送达核验：commit `21a432c10e` 已推 origin/main（`aef1caf6a0..21a432c10e`），fetch 后 **AHEAD=0 / BEHIND=0**；`git ls-tree -r origin/main` 见 `scripts/etf_book_holder_patience_pre2020.py`、`results/etf_book_holder_patience_pre2020.json`、`research/ETF_BOOK_HOLDER_PATIENCE_PRE2020.md` 与改动的 `Tools/s6_chain_bmc.py`／`smoke_test.py`。**本地未达 origin commit 数=0**。
+- 记账自捕：本轮首次 commit 用 `json.dumps(indent=2)` 重写了 `state-bm-c.json`／`fleet/machines/bm-c.json`，整档 3067/741 行伪差异（字节身份被 fleet 用于算 age，r1102 族）；已 `reset --soft` 退掉并改行级手术（CRLF 保真、只动 9＋4 行），复验 `json.load` 通过、`heartbeat_epoch_utc` 为 int、`clock_read` 为 T 分隔 ISO。
