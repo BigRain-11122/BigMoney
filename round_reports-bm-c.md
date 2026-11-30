@@ -4525,3 +4525,43 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 - 提交面：轮首 281 件脏（另一宿主在途），按纪律只**定向** add 本轮产出件
 
 **本地未达 origin commit 数**：0（开工 git rev-list --count HEAD..origin/main = 0；本轮提交后 push 成功 73fb74fbe9，再 fetch 复核仍为 0）
+
+
+---
+
+## r2327 · 2026-11-30 16:2x-17:0x（bm-c）把「历史平均免费」换成「今天这一笔交易」换成多少钱——并当场抓到一次撞车
+
+- **水位**：绿（results/watermark_red.json red=false lane=healthy）· **孤儿面=0**（py_faces 6 / resident 1）· 竞争探针 **rc3 CONTENTION**（peer pid 52748 interactive 存活）= 只做新增文件面，禁改共享面、禁跑 S6 链/冒烟/dualrun
+- **当前活**：r2258 证了每类≤2 只在 6.9 年同波动口径下免费，但没人印过「信了它今天要换掉哪几只、一次性多少钱」
+- **最近实物**：`scripts/etf_book_cap_switch_ticket.py`（selftest **8/8**）+ `results/etf_book_cap_switch_ticket.json` + `research/ETF-BOOK-CAP-SWITCH-TICKET.md`（2026-11-30T16:5x 生成，决策 bar 2026-11-11）
+- **下个里程碑**：无竞争窗内给该面接链腿+冒烟腿；两张方法论卡（本轮 + r2317/r2320/r2321 遗留）并入 `knowledge/METHODOLOGY_ASSETS.md`（≤48h）
+
+**做了什么（产品优先·计分=能看/能用实物）**
+
+1. **一张首笔交易票面**。在最新决策 bar（**2026-11-11**，与 r2258 `current_book` 同一根）并排印两个名单：
+   - 无上限（书上现在持有的）：`511160 511580 159650 159651 511360` → 类别 bond bond bond bond money（**100% 防守**）；
+   - 每类≤2：`511160 511580 511360 511880 510760` → bond bond money money equity；
+   - **换出 159650 159651，换入 511880 510760**，一次性换手 **0.80**，成本 **¥64 / 每 10 万 @8bp**、**¥80 / 每 10 万 @10bp**（生产卡实配 10bp）。
+2. **页面自己把历史的平均值与眼前的单笔分开**：明确写出「这根 bar 上无上限书是 100% 防守，套上限必须离开防守——它卖掉两个防守槽、买回一个货币和一个权益。r2258 的免费分散读数是对 6.9 年的平均，而这是持有人眼前的**一笔**，两者不是同一个对象」。这一步是本轮真正的内容：把「免费」这件事在它不免费的那一根 bar 上说破。
+3. **选择器不是重写，是 import + parity 断言**：名单一律出自 r2258 自己的 `make_select`；parity 腿在与方面 `current_book.date` 同一根 bar 上重跑无上限选择器，类别计数必须逐项相等——实测 `{'bond':4,'money':1}` **逐项相等 → CLAIMED**。选择器若漂移，页面印 NOT CLAIMED + 原因，而不是默认可信。
+
+**一次自捕（本轮当场抓到，如实登记）**
+
+- 本轮第一版我另起了同名面 `etf_book_effective_bets`（协方差量独立赌注数），写到提交前查 `git log -- <path>` 才发现 **r2258 已交付同名同题面**（且多做了一件事：把 per-class 上限的三臂定价）。已从 HEAD `git restore` 完整还原原脚本与原结果面，并把第一版的页面（research/ETF_BOOK_EFFECTIVE_BETS.md）删除，未提交任何覆盖件。根因=我按「最近 12 个 etf_book_* 文件」看饱和度，恰好把这个 11-28 的件漏在列表外，也没有先 `git log` 查同名。教训入卡：**新建面之前先按「同题关键词」而不是「文件名列表」查一遍仓**（族：r1787 同域先查全族）。
+
+**验证**
+
+- `selftest` **8/8**：上限真的成立、无上限=纯 top-5（含回填声明）、diff 名与方向、换手=w×(出+入)、成本随费率线性、同一名单→0 成本、回填被记录。
+- `run` rc0（决策 bar 2026-11-11 / 换 2 名 / 换手 0.80 / parity CLAIMED）；`check` rc0。
+- **两条负控**：改换手 0.80→0.41 → `CHECK FAILED: turnover does not follow the diff`（rc3）；把 capped 名单改成三个 bond → `CHECK FAILED: cap violated: class bond has 3 slots`（rc3）。
+- 与上游面的**跨面 parity** 是本面的核心断言（类别计数逐项相等），不是人工核对。
+
+**秩序面**
+
+- S0.5 双扫：orders **119 件 / ack 337 / 未回执 0**；集团 `docs/decisions.md` origin 原字节 **250,586B / sha 79e3083b85c1** 与自持水位逐位相等（零新决策行），`docs/orders.md` **9ff2f31c** 亦相等。
+- attrition 守卫 **CLEAN**（4 账本，3 处历史缩行 healed）；饱和引擎 **alive**（queue 0 / claimable 0 / last_verdict idle）。
+- 两任务在位（IterationLoop 运行中 / LoopWatchdog 就绪），登录方式仍=**只使用交互方式（InteractiveToken，承 P0 待提权）**。
+- 未跑：S6 链 / 全量冒烟 / pool_dualrun_reconcile（竞争窗纪律）。方法论卡按 r2321 先例落 `results/methodology_candidate_cap_switch.json`，并入共享面留给无竞争窗。
+
+**本地未达 origin commit 数**：0（开工 0；本轮提交后复测）
+

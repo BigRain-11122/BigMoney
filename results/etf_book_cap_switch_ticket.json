@@ -1,0 +1,81 @@
+{
+ "evidence_cutoff": "2026-11-27",
+ "generated": "2026-11-30T16:32:55",
+ "script": "scripts/etf_book_cap_switch_ticket.py",
+ "cell": {
+  "rebal": 20,
+  "n_hold": 5,
+  "cap": 2,
+  "shelf_cost": 0.0008,
+  "delivered_cost": 0.001
+ },
+ "flips_repaired": 169,
+ "decision_bar": "2026-11-11",
+ "next_bar_after": "2026-11-27",
+ "ticket": {
+  "uncapped": [
+   "511160",
+   "511580",
+   "159650",
+   "159651",
+   "511360"
+  ],
+  "capped": [
+   "511160",
+   "511580",
+   "511360",
+   "511880",
+   "510760"
+  ],
+  "uncapped_classes": [
+   "bond",
+   "bond",
+   "bond",
+   "bond",
+   "money"
+  ],
+  "capped_classes": [
+   "bond",
+   "bond",
+   "money",
+   "money",
+   "equity"
+  ],
+  "leave": [
+   "159650",
+   "159651"
+  ],
+  "enter": [
+   "511880",
+   "510760"
+  ],
+  "n_changed": 2,
+  "one_off_turnover": 0.8,
+  "one_off_cost_cny_per_100k": {
+   "shelf_8bp": 64.0,
+   "delivered_10bp": 80.0
+  },
+  "identical": false
+ },
+ "parity": {
+  "claimed": true,
+  "date": "2026-11-11",
+  "mine": {
+   "bond": 4,
+   "money": 1
+  },
+  "theirs": {
+   "bond": 4,
+   "money": 1
+  },
+  "why": "class counts match"
+ },
+ "upstream_current_book": {
+  "date": "2026-11-11",
+  "classes": {
+   "bond": 4,
+   "money": 1
+  },
+  "class_bets": 1.4706
+ }
+}
