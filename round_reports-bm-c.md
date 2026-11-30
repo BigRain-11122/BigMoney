@@ -4448,3 +4448,52 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 **本地未达 origin commit 数**：开工 0（`origin/main..HEAD` = 0）；本轮提交后复测见交付回执行。
 
 **交付回执（r2323 收口）**：`07bc888c1e` 已在 `origin/main`；开工→收口 `git rev-list --left-right --count HEAD...origin/main` = `0  0`（本地未达 origin commit 数=0）；`git ls-tree origin/main` 三件点名在位 —— `scripts/divlowvol_rebalance_gap.py`、`research/DIVLOWVOL-REBALANCE-GAP.md`、`results/divlowvol_live/tracks/TRACK-2026-10-19.json`（+`.md`）。钩子一致（pre-commit / pre-push 与 `Tools/git-hooks/` 逐字相符）；`register_loop_task.ps1` = 幂等 no-op（pin=0 与 machine pin 相符，首次触发 13:00）；`attrition_ledger_guard scan` = CLEAN（4 账本，无 active loss）。
+
+
+## r2325 · 2026-11-30 14:0x-14:4x（bm-c）
+
+- **当前活**：本轮收在「两条活红已修 + 三条链红如实披露」——溢价分位面被自己声明过的换基规则判死，资本路面的修复词根本不存在
+- **最近实物**：`scripts/etf_book_premium_percentile.py`（gate 换基分支 + 3 条行为自检腿，selftest **52/52**）+ `Tools/s6_chain_bmc.py`（`capital_marginal_road` 的 refresh 改为裸调用）@2026-11-30T14:35
+- **下个里程碑**：剩余三条链红的处置（`etf_book_atlas_family` 3/11 臂停在旧世界 612e4257，refresh 实测 1184s；`etf_book_phase_atlas_arms` MIXED_WORLDS 3 臂待重烧；`regime_cap_compliance_cost` 4/4 账户对上而已发布合计对不上）≤48h
+
+**首行判词**
+- 水位 **绿**（`results/watermark_red.json` red=false lane=healthy）
+- **孤儿面=0**（`Tools/orphan_face_probe.py` py_faces=5 orphans=0；resident_servers=1 = Comfy 8188 豁免）
+- 同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（对端 pid 52748 interactive idle，45 分钟重叠窗内 0 次写；49 个面写发生在开轮之前）→ 按常态下序，不触发只读退避
+- 机器锚定 `fleet/machine.json` = **bm-c**；订单差集 **0**（119 件令 vs ack 337，两形态精确比对）；集团 `docs/decisions.md` 原字节 sha **79e3083b**、`docs/orders.md` **9ff2f31c** 与自持水位逐位相等 → 零新决策行、零新令，零动作
+
+**做了什么（产品优先·计分=能看/能用实物）**
+
+1. **换基腿被自己的规则判死（r1852 同族，真缺陷）**：`etf_book_premium_percentile` 的 gate 拿 `price/iopv` 校验已发布溢价，而 159519 这条腿自己写着 `trust=nav-rebased-same-day`、`denominator_nav=1.701`、`board_reading.raw_nav_session=2026-11-26` —— `iopv` 里装的是**上一场**的净值（1.6974），已发布溢价 -0.9406 是按本场自己的分母算的。用 iopv 除出来得 -0.7305，差的 0.21pp 是「两场之间的距离」，不是缺陷，于是整张面板拒绝发布（rc2）。
+   修法：gate 只读这条腿自己声明的除数，未声明换基时才退回 iopv；换基但分母对不上仍红；不声明换基的腿仍按 iopv 判。三条行为自检腿钉死这三个方向（含一条「note 必须点名它用的是哪个除数」）。
+2. **修复契约里那个词不存在（r1850 同族，真缺陷）**：链里 `capital_marginal_road` 的 refresh 写成 `python scripts/capital_marginal_road.py run`，而这个脚本的 CLI 从来只有 `--check`/`--selftest`（裸调用才是 run）—— 每次 STALE 都付 0.1s 的 rc=2，腿永远红。改成裸调用后 `CHECK OK`。姊妹腿 `etf_book_dividend_credit` 早就是裸调用，范式在仓内，只是这一条抄错。
+
+**本轮跑出来 / 重生的面**
+- `capital_marginal_road`：**THE_STEP_IS_PRICED_WORSE_BUT_THE_RICHER_BOOK_HAS_ROOM** —— 同一笔 ¥1,159,599 资本：ETF 126,860 / carry 79,953（tape 79,299）/ 现金 20,534；补这一步 ¥159,598.62，超出 ETF 容量线 -3,774,883.23，但 60/60 个会话都在线内
+- `regime_cap_binding_days`：**40 会话 / 9 个熊市 / 17 个 RED**，而 r1983 报的「唯一合规日 2026-11-09」不在大熊市里 → 按规则原文，真正合规日 **0 天**；`CHECK OK: all derivation keys agree`
+- `etf_premium/PREMIUM-PERCENTILE.json`：门放行后重生（159519 分位读数 ORDINARY，退到自己中位的代价 -0.701 vs 中位 0.222）
+- `results/chain_writer_audit.json`：**429 腿 / 209 面 / 205 有写者 / 0 红 / 4 披露**（`card_ledger_guard`、`tree_shrink_guard`、`py_watermark`、`smoke_red_recheck` 是检查型无写者）
+
+**验证证据**
+- `etf_book_premium_percentile selftest` **52/52 PASS**（新增 4 腿：换基按 denominator_nav 通过 / note 点名除数 / 分母对不上仍红 / 未声明换基仍按 iopv 判）
+- `etf_book_premium_percentile run` rc0 → `check: OK (5 legs, 6541 observations)` rc0；链腿 `premium_percentile_write` **9.0s rc0**
+- 链腿点名复验：`capital_marginal_road` rc0（0.3s）、`regime_cap_binding_days` rc0（1.0s）、`premium_percentile_write` rc0
+- `pool_dualrun_reconcile run` → **ZERO-DRIFT**（747 entries，连绿 streak 51，cutoff 2026-11-26T10:24:50）
+- `attrition_ledger_guard scan` → **CLEAN**（4 账本，3 处历史缩行 healed）
+- `compute_audit` → `FLAG: cap_violation, pool_starvation, supply_floor`（cap_violation = 冒烟与链同机并行把 CPU 顶到 93%；pool_starvation = 板面已空 13,292 分钟，真实供给债）
+- push：`a3032dbd22..579046817f` 落到 origin/main
+
+**未完成 / 如实记（禁宣称完成）**
+- **全量冒烟未跑完**：`results/_smoke_r2325.out.txt` 以 detached 进程（pid 71096）在收轮时仍在跑，本轮不认领任何 PASS/FAIL 数
+- 三条链红**未修**（超本轮窗口，已披露不掩盖）：
+  1. `etf_book_atlas_family` rc2 —— 11 臂里 3 臂不在世界 `612e4257cd37fe8c`（bar 2026-11-27），refresh 实测 **1184.4s** 后仍 rc2
+  2. `etf_book_phase_atlas_arms` rc2 —— **MIXED_WORLDS**，3 臂定在另一张面板（`612e4257`,`706c06e0`）；refresh rc0/0.2s 并不解决
+  3. `regime_cap_compliance_cost` rc1 —— 控制臂 4/4 账户逐一对上，但 `total_excess 1,772,378.25` vs 已发布 `288,974.94`（4/4 都高于已发布）→ 上游 cap 面该重生，本轮未动
+- 全链 429 腿未跑（本机长链 + 冒烟同时占核会互相拖；按规则以 `--only` 点名族分批，未跑部分不静默跳过、在此点名）
+
+**下轮指针**
+1. 先读 `results/_smoke_r2325.out.txt` 的终局 verdict（若红，按出生站分类，漂移类 r1934 语法 `STALE` 才算可付费修复）
+2. `regime_cap_compliance_cost` 的上游 cap 面重生（先问是谁把它写成 288,974.94 的口径），再复跑控制臂
+3. `etf_book_atlas_family` + `etf_book_phase_atlas_arms` 是同一件事的两面（3 臂停在旧世界）——一次重烧解决两红，预算 ~20 分钟，放无冒烟窗
+
+**本地未达 origin commit 数**：0（开工 `git rev-list --count HEAD..origin/main` = 0；本轮提交后 push 成功 `579046817f`）
