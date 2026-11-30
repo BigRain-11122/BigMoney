@@ -4345,3 +4345,70 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 **下轮指针**：①写权窗 → 给本面接链腿与冒烟腿；②`state-<id>.json` 的双轮号要有写者规则（收口脚本两把一起写或直接删掉死键），别再靠人工 heal；③合入 r2321 两张卡 + 仍挂着的 r2317/r2320 候选卡与 work-bank 卡；④r2318 那条结构发现仍未动：91 分钟的链把共享面占了 4.5 个轮预算。
 
 **送达回执**：主提交 `4ebb0d4ef9` + 收口提交 `360dfed000` 均已 ff-push 到 origin/main（第一次 push 遇 SSH 传输失败 rc128、`ssh -T` 复核鉴权正常后一次重试成）；`rev-list --count origin/main..HEAD`=0；四件新面在 origin 树上 ls-tree 全命中。
+
+## r2322 — 买进去之后，要等多久才回到自己的买入价（2026-11-30 11:5x）
+
+**当前活**：把「回撤有多深」（r2320 整段 P5 -21.0%）与「拿一年要扛多深」（r2321 P5 -13.65%）之后没人回答的第三问做成面：**买入后要等几根 bar 才回到自己的成本线**。新面 `etf_book_recovery_wait`。
+**最近实物**：`results/etf_book_recovery_wait.json` + `research/ETF_BOOK_RECOVERY_WAIT.md`（2026-11-30 11:5x）+ `qa/recovery-wait-r2322.md`。
+**下个里程碑**：给该面加冒烟腿（本轮冒烟在飞未改测试文件，≤48h 的无竞争窗）；心跳 278KB 瘦身。
+
+### 判词与数字（lag0 `nobond_vt08`，cutoff 2026-11-27，1,672 个起点）
+
+**TYPICALLY_WEEKS_WITH_ONE_LONG_TAIL。** 每个交易日都当一次买入，问「第一次收盘不低于买入那天」要几根 bar：
+
+| 量 | 值 |
+|---|---|
+| 等待中位 / P75 / P90 / P95 | **1 / 4 / 14 / 35** 根 bar |
+| 最长一次等待 | **208 根 bar**（2022-03-09 买入 → 2023-01-12 回到成本线） |
+| 60 bar 内回本 / 252 bar 内回本 | 95.57% / 98.80% |
+| 到截止日仍没回本（右删失） | 20 个起点（1.20%，全是最近 240 bar 的买入），照原样计数不剔除 |
+| 重采样 2,000 条路（起点入场） | 中位 1 / P90 17 / 最长 **1,122** 根 bar / 删失 0 |
+
+**中位 1 根 bar 不是安慰**：这条路 54.9% 的相邻交易日持平或上涨（长期上行 2.05 倍），所以一半以上的买入日下一根 bar 就在成本线上。按 60 日实现波动分三档，**三档中位全是 1**，差别全在尾部：压力档（≥10% 波动，占 41% 的起点）P95 **54** 根、最长 **161** 根。若只记一个数，记压力档 P95，不要记中位。
+
+### 三句话各自点名（这轮真正想钉住的东西）
+
+| 问法 | 这条路上 | 已发布面对账 |
+|---|---|---|
+| 第一次回到买入价要等几根 bar（本面 `wait`） | 中位 1、P90 14 | 新面 |
+| 252 根 bar 之后那天是否还低于买入日（r2233 的 `one_year_close`） | 44 / 1,420 = **3.10%** | `etf_book_losing_odds` 印 51 / 1,428 = 3.57%，share 差 0.47pp（容差 1pp；起点数差 8 是窗口边界）→ REPRODUCED |
+| 整段里低于前高的 bar 占比 / 最长水下段（r2321） | 93.0% / 207 根 | 复现 207，且「最长等待 = 207+1 = 208」是硬腿 |
+
+**「一年内 98.8% 回过本」与「93.0% 的 bar 低于前高」可以同时为真**：前者量「回到我付的价」，后者量「回到历史最高」。这本书大部分时间处在「赚了，但还没回到最高点」。更硬的一条：那 44 个「一年后仍低于入场」的起点**全部**在一年内回过本（先回本、后跌破）——两个量在这条路上没有分歧样本，所以「两个量不同」是定义上的不同，不是这批数据里的裂缝。
+
+### 三条对账腿（`run` 与 `check` 都跑，全 REPRODUCED）
+
+| 腿 | 参考面 | 结果 |
+|---|---|---|
+| 整段最大回撤 | `results/etf_nobond_vt.json` | -10.5559% vs -10.56%（diff 4.13e-5 ≤ 5e-5） |
+| 一年后低于买入日 | `results/etf_book_losing_odds.json` | 3.10% vs 3.57%（share 差 0.47pp） |
+| 最长水下段 | `results/etf_book_drawdown_horizon.json` | 207 vs 207；最长等待 208 = 207+1 |
+
+### 验证（证据入 qa/）
+
+- selftest **22/22**（单调栈 vs 暴力扫描 5 条随机路逐位对拍；严格递减路全删失；`share_within_20` 只数 ≤20；两读法分歧的最小构造；判词四档翻转；页漂移检查器能抓到被改的一位）。
+- `run` rc0（~60s：build_arms + 2,000 条重采样路）；`check` rc0（逐字比对 marker 块 + 三条对账腿 + 新鲜度探针）。
+- **负控**：手改页内一位数字 → `check` rc3 并点名「doc marker block drifted」→ `render` 复原 → rc0。
+- 接线：`Tools/s6_chain_bmc.py` 新增两条腿（`etf_book_drawdown_horizon` → `etf_book_recovery_wait`，后者读前者的面），`--only` 实跑 **2/2 rc0（1.6s / 1.7s）**；链契约词审计因链表改动而红，已重生（**427 腿 / 170 写者 / STRUCTURAL_RISK_ONLY / 0 永久红**）。
+
+### 全量冒烟第一次端到端跑完（附带的工程件）
+
+r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「缺载体」。真因是驱动方式：整段 transcript 走管道 → 结束前一行不吐 → 宿主 5 分钟静默取消 → 子进程连坐。新增 `Tools/smoke_driver.py`（固定 cwd 仓根、每 20s 心跳、FAIL 即时打印、全量落盘、GBK 用 `errors=replace` 收口）。
+
+本轮结果：**820 腿 / 819 PASS / 1 红**（发布面 `logs/smoke_legs.json` 11:59:34：pass 821 / fail 1 / unverified 0）。唯一红 = `product: etf_book_ticket_band`，`detail = exit=1 | selftest 17/18`——其自检里有一条断言「票面没有在面定价之后被重写」，而 `TICKET-2026-11-27-card.json` 确实在冒烟跑动中被重写（面在动族 r1861）。该面本轮已重建（`run` 派生新面 → `check` rc0、`moved_inputs` 空），**单腿级复验：selftest 18/18 rc0 + check rc0**——未再跑一次全量（29 分钟），如实记这一层。链契约词那条腿在同一跑内因审计面重生（427 腿）而转绿。
+
+（另：本轮误起了两个冒烟副本，互相覆盖 `logs/smoke_progress.json` 与 transcript——第一份 11:59:34 finished 并被本报告采信；第二份在收口时被终止，其红是同一批「面在动」，不作为新证据。`results/_smoke_r2322.out.txt` 因此是被第二份部分覆盖的转录，终态以 `logs/smoke_legs.json` 为准。教训已入卡 E-20261130-r2322b。）
+
+### 秩序面
+
+- 竞争探针 rc0 `PEER_IDLE_ALIVE`（peer pid 52748 交互宿体 idle、重叠窗 0 写；84 个共享面写入早于本轮）→ 本轮只落新增文件面 + 自己重建的两个过期面（ticket_band / chain_contract_word_audit）。
+- 孤儿面 **0**（round-zero `Tools/orphan_face_probe.py`：py_faces 15 / orphans 0）。
+- S0.5 双扫：orders **119 件 / ack 337 / 未回执 0**；集团 `docs/decisions.md` origin blob **250,586B / sha 79e3083b** 与自持水位逐位相等（零新决策行），`docs/orders.md` sha 9ff2f31c 亦相等。
+- 饱和引擎 alive（`Tools/saturation_engine.py status` exit 0：queue 0 / claimable 0 / last_verdict idle）；attrition 守卫 **CLEAN**（4 账本，3 处历史缩行 healed）；循环任务 pin=0 no-op、看门狗在位（S4U 翻转仍被拒=提权面 carried）。
+- 水位 green（`watermark_red.json` red=false lane=healthy）；`py_watermark probe` rc0（verdict insufficient_history，首次采样窗）。
+- `update_daily` rc0：0 new rows、cutoff 2026-11-27（15:30 前合法 no-op）。
+- 方法论卡两张已 append 并过 `card_text_hygiene precheck`（E-20261130-r2322 / -r2322b）。
+
+**本地未达 origin commit 数=0**（开工 `git rev-list --count origin/main..HEAD`=0；本轮提交后复测）。
+
+**下轮指针**：①无竞争窗给本面加冒烟腿并跑一遍干净全量（两个副本互相覆盖的教训）；②`state-<id>.json` 双轮号本轮已手写对齐（两个键都 2322），写者规则仍未立；③心跳 278KB 瘦身（900+ 累积键）；④r2318 结构发现未动：长链占共享面 4.5 个轮预算。

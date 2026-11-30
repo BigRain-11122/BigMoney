@@ -3045,6 +3045,19 @@ LEGS = [
     ("ceo_page_answer_book",
      ["python", "scripts/ceo_live_usage.py", "check"],
      ["python", "scripts/ceo_live_usage.py"]),
+    # r2322: two drawdown faces were published and neither had a driver -- the
+    # r1282 orphan shape the r2321 closeout named as the next step. `horizon` must
+    # run BEFORE `recovery_wait` because the wait face reproduces the stretch length
+    # out of the horizon face (reproduction leg (c)); the wait face in turn speaks
+    # STALE on its own panel anchor, so a landed bar pays for exactly one rebuild
+    # (~60s build_arms + 2,000 bootstrap paths on each). Both checks are local and
+    # cheap (wait ~1s, horizon re-reads its own face).
+    ("etf_book_drawdown_horizon",
+     ["python", "scripts/etf_book_drawdown_horizon.py", "check"],
+     ["python", "scripts/etf_book_drawdown_horizon.py", "run"]),
+    ("etf_book_recovery_wait",
+     ["python", "scripts/etf_book_recovery_wait.py", "check"],
+     ["python", "scripts/etf_book_recovery_wait.py", "run"]),
     # r2313: the vacuity probe (built r2312-c2) asks whether the answer book's published
     # negative controls actually reach their predicate. It reads BOTH the page and the
     # book, so it can only be judged after those two were settled above -- and it earned

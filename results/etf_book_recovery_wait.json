@@ -1,0 +1,235 @@
+{
+ "schema": "etf-book-recovery-wait/v1",
+ "face": "etf_book_recovery_wait",
+ "machine": "bm-c",
+ "evidence_cutoff": "2026-11-27",
+ "script": "scripts/etf_book_recovery_wait.py",
+ "arm": "nobond_vt08",
+ "universe": 1539,
+ "flips_repaired": 169,
+ "question": "我已经买了这本书，多久能回到我的买入价？",
+ "method": {
+  "wait_definition": "bars from a buy day's close until the first close at or above it; right-censored when there is none",
+  "next_ge_algorithm": "monotone stack, O(n) per path",
+  "resampler": "r2320's circular block bootstrap, same block/seed/path count",
+  "block_bars": 20,
+  "n_boot": 2000,
+  "seed": 20261130,
+  "one_year_bars": 252,
+  "bars": 1672,
+  "overlap": "every bar is a start; starts overlap by construction",
+  "calibers": {
+   "wait": "first return to the buy day's own close (this face)",
+   "one_year_close": "NAV 252 bars later vs the buy day (r2233's object)"
+  },
+  "freshness_anchor": "data/daily/sh510300.csv last dated row",
+  "panel_tail_at_run": "2026-11-27"
+ },
+ "reproduction": {
+  "whole_path_maxdd": {
+   "face": "results/etf_nobond_vt.json",
+   "published_maxdd": -0.1056,
+   "mine_maxdd": -0.105559,
+   "diff": 4.1308e-05,
+   "same_cutoff": true,
+   "verdict": "REPRODUCED"
+  },
+  "one_year_close": {
+   "face": "results/etf_book_losing_odds.json",
+   "object": "one_year_close (denominator = start count, not wait)",
+   "published": {
+    "n": 1428,
+    "count": 51,
+    "share": 0.035714
+   },
+   "mine": {
+    "n": 1420,
+    "count": 44,
+    "share": 0.030986
+   },
+   "share_gap": 0.004728,
+   "count_gap": -7,
+   "same_cutoff": true,
+   "tolerance_share": 0.01,
+   "verdict": "REPRODUCED"
+  },
+  "longest_stretch": {
+   "face": "results/etf_book_drawdown_horizon.json",
+   "object": "longest underwater stretch vs longest wait",
+   "published_longest_bars": 207,
+   "mine_longest_bars": 207,
+   "same_cutoff": true,
+   "verdict": "REPRODUCED",
+   "worst_wait_equals_longest_stretch_plus_one": true
+  }
+ },
+ "realised": {
+  "n_starts": 1672,
+  "n_recovered": 1652,
+  "n_censored": 20,
+  "share_censored": 0.011962,
+  "recovered": {
+   "mean": 7.444,
+   "p10": 1,
+   "p25": 1,
+   "p50": 1,
+   "p75": 4,
+   "p90": 14,
+   "p95": 35,
+   "worst": 208,
+   "median_months_at_20_bar": 0.05
+  },
+  "share_within_20_bar": 0.914474,
+  "share_within_60_bar": 0.955742,
+  "share_within_120_bar": 0.976675,
+  "share_within_252_bar": 0.988038,
+  "worst_wait": {
+   "bars": 208,
+   "buy_date": "2022-03-09",
+   "back_date": "2023-01-12",
+   "buy_level": 1.201269
+  },
+  "censored": {
+   "n": 20,
+   "mean_gap_at_cutoff_pct": -3.65,
+   "oldest_buy_date": "2026-08-04",
+   "buys_inside_last_240_bar": 20
+  },
+  "one_year_close": {
+   "bars": 252,
+   "n_starts": 1420,
+   "n_below_entry": 44,
+   "share_below_entry": 0.030986,
+   "note": "252 bars after the buy day the NAV sits below the buy day -- this is r2233's object, not the wait",
+   "recovered_then_slid_back": 44
+  },
+  "by_vol_regime": {
+   "quiet_under_6pct_vol": {
+    "n_starts": 120,
+    "share_of_starts": 0.0718,
+    "n_recovered": 118,
+    "n_censored": 2,
+    "share_censored": 0.016667,
+    "recovered": {
+     "mean": 5.0,
+     "p10": 1,
+     "p25": 1,
+     "p50": 1,
+     "p75": 4,
+     "p90": 13,
+     "p95": 19,
+     "worst": 49,
+     "median_months_at_20_bar": 0.05
+    },
+    "share_within_20_bar": 0.933333,
+    "share_within_60_bar": 0.983333,
+    "share_within_120_bar": 0.983333,
+    "share_within_252_bar": 0.983333,
+    "bars_share": 0.0718
+   },
+   "normal_6_to_10pct_vol": {
+    "n_starts": 805,
+    "share_of_starts": 0.4815,
+    "n_recovered": 787,
+    "n_censored": 18,
+    "share_censored": 0.02236,
+    "recovered": {
+     "mean": 5.592,
+     "p10": 1,
+     "p25": 1,
+     "p50": 1,
+     "p75": 3,
+     "p90": 11,
+     "p95": 20,
+     "worst": 208,
+     "median_months_at_20_bar": 0.05
+    },
+    "share_within_20_bar": 0.929193,
+    "share_within_60_bar": 0.961491,
+    "share_within_120_bar": 0.971429,
+    "share_within_252_bar": 0.97764,
+    "bars_share": 0.4815
+   },
+   "stress_10pct_and_up": {
+    "n_starts": 687,
+    "share_of_starts": 0.4109,
+    "n_recovered": 687,
+    "n_censored": 0,
+    "share_censored": 0.0,
+    "recovered": {
+     "mean": 9.24,
+     "p10": 1,
+     "p25": 1,
+     "p50": 1,
+     "p75": 4,
+     "p90": 19,
+     "p95": 54,
+     "worst": 161,
+     "median_months_at_20_bar": 0.05
+    },
+    "share_within_20_bar": 0.90393,
+    "share_within_60_bar": 0.950509,
+    "share_within_120_bar": 0.979622,
+    "share_within_252_bar": 1.0,
+    "bars_share": 0.4109
+   }
+  },
+  "longest_underwater_bars": 207,
+  "share_of_bars_underwater": 0.93,
+  "share_of_steps_flat_or_up": 0.5494,
+  "share_of_steps_up": 0.5494,
+  "gap_to_previous_high_pct": -6.78,
+  "bars": 1672
+ },
+ "bootstrap": {
+  "n_starts": 2000,
+  "n_recovered": 2000,
+  "n_censored": 0,
+  "share_censored": 0.0,
+  "recovered": {
+   "mean": 9.629,
+   "p10": 1,
+   "p25": 1,
+   "p50": 1,
+   "p75": 4,
+   "p90": 17,
+   "p95": 42,
+   "worst": 1122,
+   "median_months_at_20_bar": 0.05
+  },
+  "share_within_20_bar": 0.912,
+  "share_within_60_bar": 0.967,
+  "share_within_120_bar": 0.987,
+  "share_within_252_bar": 0.996,
+  "entry": "first bar of each resampled path (not every water depth)",
+  "n_paths": 2000
+ },
+ "readings": {
+  "n_starts": 1672,
+  "n_recovered": 1652,
+  "share_censored": 0.011962,
+  "median_wait_bars": 1,
+  "median_wait_months": 0.05,
+  "p75_wait_bars": 4,
+  "p90_wait_bars": 14,
+  "p95_wait_bars": 35,
+  "worst_wait_bars": 208,
+  "worst_wait_buy_date": "2022-03-09",
+  "worst_wait_back_date": "2023-01-12",
+  "share_back_within_60_bar": 0.955742,
+  "share_back_within_252_bar": 0.988038,
+  "bootstrap_median_wait_bars": 1,
+  "bootstrap_p90_wait_bars": 17,
+  "bootstrap_worst_wait_bars": 1122,
+  "bootstrap_share_censored": 0.0,
+  "one_year_below_entry_share": 0.030986,
+  "one_year_below_entry_count": 44,
+  "one_year_below_entry_n": 1420,
+  "recovered_then_slid_back_under_at_one_year": 44,
+  "longest_underwater_bars": 207,
+  "share_of_bars_underwater": 0.93,
+  "gap_to_previous_high_pct": -6.78,
+  "level_multiple": 2.0468
+ },
+ "verdict": "TYPICALLY_WEEKS_WITH_ONE_LONG_TAIL"
+}
