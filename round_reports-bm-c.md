@@ -4446,3 +4446,5 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 4. `ceo_live_usage` 自检腿 `render deterministic (wall-clock stripped)` 是真抖动（一分钟内先过后败），要像 age 字段那样点名「什么在动」，不是只剥前缀。
 
 **本地未达 origin commit 数**：开工 0（`origin/main..HEAD` = 0）；本轮提交后复测见交付回执行。
+
+**交付回执（r2323 收口）**：`07bc888c1e` 已在 `origin/main`；开工→收口 `git rev-list --left-right --count HEAD...origin/main` = `0  0`（本地未达 origin commit 数=0）；`git ls-tree origin/main` 三件点名在位 —— `scripts/divlowvol_rebalance_gap.py`、`research/DIVLOWVOL-REBALANCE-GAP.md`、`results/divlowvol_live/tracks/TRACK-2026-10-19.json`（+`.md`）。钩子一致（pre-commit / pre-push 与 `Tools/git-hooks/` 逐字相符）；`register_loop_task.ps1` = 幂等 no-op（pin=0 与 machine pin 相符，首次触发 13:00）；`attrition_ledger_guard scan` = CLEAN（4 账本，无 active loss）。
