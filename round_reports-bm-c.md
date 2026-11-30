@@ -4099,3 +4099,45 @@ esults/work_bank_candidates.r2317.json
 **孤儿面=0**（Tools/orphan_face_probe.py：py 面 7 / 孤儿 0 / 驻留服务 1）；**同宿主竞争** CONTENTION rc3
 （证据 
 esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无清扫/归档动作）。
+
+---
+
+### 轮 r2318（2026-11-30T09:37 快照）— 链跑一轮到底要多久：链自己的进度件第一次被整本读
+
+**当前活**：测链的运行时长与腿级耗时分布（新增面，不动共享面）·
+**最近实物**：`research/CHAIN_RUNTIME.md` + `results/chain_runtime_audit.json`（09:37:20 快照）·
+**下个里程碑**：把「链超预算」这条读法接进轮首竞争探针/轮报告（要共享面写权，等链收口）≤48h
+
+| 项 | 读数 |
+|---|---|
+| 完整一轮的链（中位，n=4） | **91.06 分钟**，而一轮预算线 20 分钟 → **CHAIN_OVER_BUDGET** |
+| 310 次 chain_start / 42 次没有 chain_done | 中断率 13.5% |
+| 正在跑的 2315 轮 | 162/425 腿（38.1%），已 52.8 分钟，3.07 腿/分，**还要约 86 分钟** |
+| 慢腿分布 | 近 10 轮 403 条不同腿；最慢 10 条合计只占一轮 **14.58%** |
+
+**为什么这条读数值得占一轮**：链在跑的那 91 分钟里，它持有约 150 张共享面，于是窗内每一轮
+按 r1907 只能落新增文件——这不是某一轮的偶发让步，而是**结构性吞吐**：一轮 10 分钟 / 一条链 91 分钟
+≈ 4.5 轮里只有约 1 轮能碰共享面。把它测出来之前，每一轮都在重新猜「今天能不能动共享面」。
+
+**否掉的直觉**：404 条腿、最慢 10 条只占 14.58%，所以「剪掉两条最慢的腿就把链砍半」是错的——
+成本散在 400 条腿的每条开销上（中位腿耗时在秒级，叠加成 91 分钟）。这条结论是量出来的，不是推出来的。
+
+### 证据
+
+| 命令 | 结果 |
+|---|---|
+| python scripts/chain_runtime_audit.py selftest | **15/15** rc0（含：起点前的腿不串轮、两次 start 分轮、无 chain_done 无时长、少于地板腿数不算整链、ETA=剩余/实测速率、份额算术、翻一个腿的耗时读数跟着翻、断行跳过并计数、**源一动就叫 STALE / 数字被改叫 CHECK FAILED 且不带 STALE 字样**、判词词表闭合） |
+| python scripts/chain_runtime_audit.py --write-doc | rc0，判词 CHAIN_OVER_BUDGET，快照 2026-11-30T09:37:20 |
+| python scripts/chain_runtime_audit.py --check | rc0（源未动时逐字对账）；自检里的行为腿证明源一动即 rc3 STALE |
+| Tools/orphan_face_probe.py | 孤儿面=0（py 面 6 / 驻留服务 1） |
+| tools/repo_write_contention.py | CONTENTION rc3（证据 `results/_repo_write_contention.bm-c.json`）——对端交互宿主 45 分钟窗内零仓库子进程，149 张共享面的写入时间戳 29/40 落在链腿事件 8 秒内、其余是本机上一轮自己的产物：**真正占着共享面的是本机这条链（pid 7068，08:44 起）**，不是另一个 LLM 宿主 |
+| python scripts/py_watermark.py probe | insufficient_history（cpu_total 48%、py_cpu 1.3%、板 0/池 0——低因为链在 IO/等待，不是空转） |
+
+### 没做（如实记）
+
+- **S6 链未跑**：本机链 2315（pid 7068，08:44:33 起）此刻仍在跑，双跑即抢共享面。
+- **冒烟未跑**：全量约 950 s；新面在 `smoke_test.py` 里零腿，跑全量既不为它背书也不因它变红。欠一条链腿/冒烟腿，须在无竞争轮接线。
+- **WORK-BANK 合入仍欠账**（共享面）：r2317 的 `results/work_bank_candidates.r2317.json` 仍在等写权轮合入。
+- **没印到 CEO 页**：这条读数目前只在 `research/CHAIN_RUNTIME.md`，上页要共享面写权。
+
+**孤儿面=0**；**同宿主竞争** CONTENTION rc3（证据 `results/_repo_write_contention.bm-c.json`）；**登记簿零命中**（本轮无清扫/归档动作，treasure_guard 未触发）。
