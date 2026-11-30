@@ -1,22 +1,15 @@
-"""Production-card arms for the pre-2020 window (extends cell A; it does not repeat it).
+"""Pre-2020 window, equal-weight control addendum (NOT a new study -- read this first).
 
-`scripts/etf_book_pre2020.py` (already in the repo) prices the six-factor composite on
-U_pre -- the 224 ETFs that existed before 2020 -- over 2015-2019, on a n_hold x rebal
-grid, in cells A/B/C. It answers "does the composite pay before the boom" for the
-ALL-CLASS book.
+Two faces already own this window and this question:
+  * results/etf_book_pre2020.json         all-class composite on U_pre, raw only, 3x2 grid
+  * results/etf_book_pre2020_voltarget.json  10 cells x vt20/60/120, verdict
+                                          OVERLAY_PAYS_PRE_2020 (raw vs overlay)
 
-What that face cannot answer, and the only thing this one adds (nothing is
-re-implemented -- every number rides etf_composite_pf + etf_robust_pf + etf_equity_alpha):
-
-  * the PRODUCTION CARD's universe: bond-free (equity/commodity/convertible), which is
-    what the published 2020+ candidate actually holds (bonds were shown to be a drag on
-    the book, not a defence for it);
-  * the PRODUCTION CARD's sizing arm: the 8% vol target, which the existing grid does not
-    run at all -- so "is the vol target a 2020s artefact?" had no pre-2020 answer;
-  * a same-universe equal-weight control plus a 510300 reference in the same window, so
-    the pre-2020 number is read against something instead of in isolation (r2157: a
-    verdict may not measure one dimension and speak for the other -- the selection arm
-    and the sizing arm are therefore reported separately).
+Neither prices a benchmark: they answer "does the overlay pay versus not having it", which
+can be true while BOTH lose to a dumb equal-weight basket of the same universe. That is the
+one dimension added here -- plus the bond-free universe the 2020+ production card actually
+holds, and a convergence check on N5_R20 vt60 that is read off the shipped face at run time
+rather than asserted.
 
 Honesty surfaces printed, not buried:
   * universe thinness: eligible names per rebalance (min/median/max) inside the window;
@@ -172,14 +165,49 @@ def main():
         else:
             verdict = "NEITHER_ARM_BEATS_EW_PRE2020"
 
+    # convergence, computed from the shipped face rather than asserted: the same cell must
+    # price the same here, because "we agree" is only worth something if it is measured.
+    convergence = {"shipped_face": "results/etf_book_pre2020_voltarget.json", "cell": "N5_R20_vt60"}
+    shipped = os.path.join("results", "etf_book_pre2020_voltarget.json")
+    if os.path.exists(shipped):
+        try:
+            with open(shipped, encoding="utf-8") as fh:
+                sf = json.load(fh)
+            cell = [c for c in sf.get("cells", []) if c.get("cell") == "N5_R20"]
+            if cell:
+                shipped_cagr = cell[0].get("vt60", {}).get("cagr")
+                mine = vt.get("cagr")
+                convergence["shipped_cagr"] = shipped_cagr
+                convergence["this_face_cagr"] = mine
+                if shipped_cagr is not None and mine is not None:
+                    convergence["diff_pp"] = round((mine - shipped_cagr) * 100.0, 4)
+                    convergence["identical"] = convergence["diff_pp"] == 0.0
+                    convergence["note"] = ("different universe (bond-free vs U_pre) still lands the "
+                                           "same N5_R20 vt60 number" if convergence["identical"]
+                                           else "universes differ, so a non-zero gap needs its own read")
+        except Exception as exc:  # a broken comparison must say so, not vanish
+            convergence["error"] = str(exc)
+    else:
+        convergence["error"] = "shipped face missing"
+
     face = {
         "evidence_cutoff": PRE_END,
         "window": [PRE_START, PRE_END],
         "extends": {
-            "face": "results/etf_book_pre2020.json",
-            "why_not_a_repeat": "that face tests the all-class composite on U_pre with no vol "
-                                 "target; this one tests the production card's bond-free universe "
-                                 "and its 8% sizing arm, with its own controls",
+            "faces_already_in_repo": [
+                "results/etf_book_pre2020.json",
+                "results/etf_book_pre2020_voltarget.json",
+            ],
+            "what_is_NOT_new_here": "the pre-2020 window, the raw-vs-overlay comparison and the "
+                                    "N5_R20 vt60 cell are all already published by those two faces; "
+                                    "this face re-prices N5_R20 only as a convergence check and "
+                                    "reports the difference rather than claiming a discovery",
+            "residual_increment": "an equal-weight control of the SAME universe in the SAME window "
+                                  "(neither shipped face prices a benchmark: they compare raw vs "
+                                  "overlay, so 'overlay pays vs raw' could still mean 'both lose to a "
+                                  "dumb basket'), plus the bond-free restriction the 2020+ production "
+                                  "card actually holds",
+            "convergence": convergence,
         },
         "rule": {"rebal_days": REBAL, "n_hold": N_HOLD, "cost_per_side": COST,
                  "factors": E.SIGNS, "min_amt": E.MIN_AMT, "min_hist": E.MIN_HIST},
@@ -210,9 +238,12 @@ def main():
     for r in runs + [ew_m, bm_m]:
         rows.append("| %s | %s | %s | %s | %s | %s |" % (
             r.get("label"), r.get("cagr"), r.get("sharpe"), r.get("maxdd"), r.get("vol"), r.get("years")))
-    md = ["# ETF 复合书 · 2020 年前窗·生产卡两臂（%s..%s）" % (PRE_START, PRE_END), "",
-          "增量面：`results/etf_book_pre2020.json` 已在（全类复合书 × U_pre × 无波动目标）。",
-          "本面只补它没有的两件：生产卡的去债宇宙 + 8% 波动目标臂，外加同窗等权/510300 对照。", "",
+    md = ["# ETF 复合书 · 2020 前窗·**等权对照**附加面（%s..%s）" % (PRE_START, PRE_END), "",
+          "先说实话：2020 前窗与「raw vs 波动目标」这个比较**已经在仓里**——",
+          "`results/etf_book_pre2020.json`（全类复合书 × U_pre × 3 窗）与 "
+          "`results/etf_book_pre2020_voltarget.json`（10 格 × vt20/60/120，判词 OVERLAY_PAYS_PRE_2020）。",
+          "本面唯一尚缺的一维=**同宇宙等权对照**：那两张面只比「加波动目标 vs 不加」，没有回答",
+          "「两个都跑不跑得赢一个什么都不选的等权篮子」。另外把宇宙收窄到生产卡实际持有的去债口径。", "",
           "| arm | cagr | sharpe | maxdd | vol | years |", "|---|---|---|---|---|---|"] + rows + [
           "", "判词：**%s**" % verdict,
           "- 裸选股臂（无波动目标）vs 同宇宙等权：年化 %s pp，夏普 %s vs %s" % (
@@ -222,6 +253,9 @@ def main():
               dims.get("sizing_arm_vs_ew_pp"), dims.get("sharpe_vt_vs_ew", [None, None])[0],
               dims.get("sharpe_vt_vs_ew", [None, None])[1],
               dims.get("maxdd_vt_vs_ew_pp", [None, None])[0], dims.get("maxdd_vt_vs_ew_pp", [None, None])[1]),
+          "- 收敛核对（N5_R20 vt60）：本面 %s vs 已发布面 %s，差 %s pp（identical=%s）——宇宙不同（去债 vs U_pre）却落在同一个数上。" % (
+              convergence.get("this_face_cagr"), convergence.get("shipped_cagr"),
+              convergence.get("diff_pp"), convergence.get("identical")),
           "", "宇宙：%d 只去债标的，其中 %d 只在 %s 之前已有 bar；重平衡决策 %d 次，可选名数 min/median/max = %d/%d/%d，不足 %d 名的决策 %d 次。"
           % (len(cols), n_pre, PRE_START, thin["n_rebalance_decisions"], thin["eligible_min"],
              thin["eligible_median"], thin["eligible_max"], N_HOLD, thin["decisions_with_fewer_than_n_hold"]),

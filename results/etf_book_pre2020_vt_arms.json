@@ -5,8 +5,21 @@
   "2019-12-31"
  ],
  "extends": {
-  "face": "results/etf_book_pre2020.json",
-  "why_not_a_repeat": "that face tests the all-class composite on U_pre with no vol target; this one tests the production card's bond-free universe and its 8% sizing arm, with its own controls"
+  "faces_already_in_repo": [
+   "results/etf_book_pre2020.json",
+   "results/etf_book_pre2020_voltarget.json"
+  ],
+  "what_is_NOT_new_here": "the pre-2020 window, the raw-vs-overlay comparison and the N5_R20 vt60 cell are all already published by those two faces; this face re-prices N5_R20 only as a convergence check and reports the difference rather than claiming a discovery",
+  "residual_increment": "an equal-weight control of the SAME universe in the SAME window (neither shipped face prices a benchmark: they compare raw vs overlay, so 'overlay pays vs raw' could still mean 'both lose to a dumb basket'), plus the bond-free restriction the 2020+ production card actually holds",
+  "convergence": {
+   "shipped_face": "results/etf_book_pre2020_voltarget.json",
+   "cell": "N5_R20_vt60",
+   "shipped_cagr": 0.0598,
+   "this_face_cagr": 0.0598,
+   "diff_pp": 0.0,
+   "identical": true,
+   "note": "different universe (bond-free vs U_pre) still lands the same N5_R20 vt60 number"
+  }
  },
  "rule": {
   "rebal_days": 20,
