@@ -4584,3 +4584,4 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 - 未做（如实）：链腿/冒烟腿未接、方法论卡未并入 `knowledge/METHODOLOGY_ASSETS.md`、r2317 工件未并入 `research/WORK-BANK.json`（均为共享面，候无竞争窗）；r2318 的 91 分钟链窗结构问题仍未处置。
 
 **本地未达 origin commit 数**：1（本轮提交；提交后复测）
+**送达核验**：`git fetch` + `ls-tree` 实证 origin/main tip=`3a27f1a61f`，本轮四件（scripts/etf_book_cap_policy_arms.py / results/etf_book_cap_policy_arms.json / research/ETF_BOOK_CAP_POLICY_ARMS.md / qa/cap-policy-arms-r2328.md）俱在 origin 树；**本地未达 origin commit 数=0**（上行为提交前读数，此行=推送后复测）。
