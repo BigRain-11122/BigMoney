@@ -1,0 +1,23 @@
+{
+ "schema": "methodology-candidate/v1",
+ "round": "r2328",
+ "machine": "bm-c",
+ "generated": "2026-11-30T16:58:00+08:00",
+ "status": "candidate -- knowledge/METHODOLOGY_ASSETS.md is a shared face and this round ran under contention rc3, so the append owes a writer window",
+ "cards": [
+  {
+   "id": "E-20261130-r2328",
+   "title": "A rule's edge and a rule's clause are two different measurements",
+   "claim": "Capping slots per asset class is free on average (+1.06pp same-vol CAGR, -2.80pp drawdown vs plain, reproduced digit for digit against r2258), but the clause 'does the cap apply on a bar whose uncapped book is fully defensive' is not free: 37 of 84 rebalances (44%) were fully defensive and the always-cap arm forced a mean turnover of 0.61 of the book on every one of them. Skipping the cap on those bars is worth +0.35pp same-vol CAGR with an identical drawdown (-9.74%) and lower total turnover (1.245 vs 1.264), and the gap is positive in both halves (+0.36pp IS, +1.34pp OOS).",
+   "how": "When a rule has an 'always vs only-when-X' fork, price the fork at the decisions where it binds, not at the aggregate: count the bars, print the forced turnover, and print the arm difference both raw and at the plain book's own volatility. An aggregate edge can be entirely independent of the clause a pre-registration has to write.",
+   "evidence": "results/etf_book_cap_policy_arms.json + research/ETF_BOOK_CAP_POLICY_ARMS.md (verdict CAP_ONLY_ON_RISK_ON_BETTER)"
+  },
+  {
+   "id": "E-20261130-r2328b",
+   "title": "Reusing an upstream selector obliges you to reproduce its published arms digit for digit",
+   "claim": "This face imports r2258's engine, selector and panel to build two derived arms. Before either policy comparison is readable, the two arms it shares with the published face (plain, cap-always) must land on the published cagr/vol/sharpe/maxdd/worst_year/turnover/same_vol_cagr with zero deviation at 6dp. Measured deviation: 0.0 on all 14 cells. The parity block is also a check leg: an existing upstream face plus parity-not-claimed is a CHECK FAILED, not a footnote.",
+   "how": "When a new face re-derives an old face's arm as a control, assert equality against the old face's stored numbers inside check() (tolerance = that face's storage precision). A drifted control makes every comparison that follows meaningless while still printing plausible numbers.",
+   "evidence": "results/etf_book_cap_policy_arms.json parity.rows[*].dev == 0.0; selftest legs 'parity claims when the arms equal the published ones' / 'parity refuses an arm that drifted'"
+  }
+ ]
+}

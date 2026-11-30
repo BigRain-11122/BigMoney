@@ -4565,3 +4565,22 @@ r2310/r2315/r2321 连续三轮记「全量冒烟未跑完」，此前归因「�
 
 **本地未达 origin commit 数**：0（开工 0；本轮提交后复测）
 
+
+## r2328 — 2026-11-30 16:55 +08:00 (bm-c, PRODUCT round, contention window)
+
+**当前活**：per-class 槽帽的「防御条款」定价（帽永远开 vs 只在有风险仓时开）——把 r2327 留下的预注册问题用钱回答，落在 r2258 同一引擎/选择器/面板上。
+**最近实物**：`scripts/etf_book_cap_policy_arms.py` + `results/etf_book_cap_policy_arms.json` + `research/ETF_BOOK_CAP_POLICY_ARMS.md`（2026-11-30 16:52，check rc0，selftest 21/21）
+**下个里程碑**：在无竞争窗给该面接链腿+冒烟腿（≤48h）并写出预注册（帽2/防御bar跳过）。
+
+- watermark verdict：绿（red=false lane=healthy；next_pick=claimed moneyflow IC 批）。
+- 竞争探针：**rc3 CONTENTION**（本树 3 个宿主存活：pid 52748/78896 codely + 本窗 74140；100 个共享面在本轮开始前被他宿主写过、9 个落在重叠窗）→ 本轮只落**新增文件面**，不改共享面、不重跑 S6 链/冒烟/dualrun/compute_audit（r1907 同树多宿主律）。
+- 孤儿面=0（9 个 py 面、1 个常驻服务在役）；饱和引擎活（status exit 0，idle）；py_watermark=`py_low_with_work_cands`（py_cpu 3.9%、board 0 / pool 0）→ 竞争窗内链禁跑、无可点火批，属合法 idle 白名单。
+- 本轮实物读数：cutoff 2026-11-27（1672 bar，84 次调仓，8bp/边）——plain 9.28%/波动 10.37%/SR 0.943/MDD -12.54%；帽-永远 7.75%/7.76%/1.039/-9.74%（同波动 10.34%，对 plain +1.06pp、回撤 +2.80pp）；帽-仅风险仓 7.80%/7.56%/1.071/-9.74%（同波动 10.69%，对帽-永远 +0.35pp、回撤完全相同、换手 1.245 vs 1.264）。判词 `CAP_ONLY_ON_RISK_ON_BETTER`。
+- 条款代价账：84 次调仓中 **37 次（44.0%）无帽清单全防御**，帽-永远在这 37 次上**全部**改单，平均强平换手 0.61 本书（6.9 年合计 22.40 本）；两政策差异恰好=这 37 根。分段同波动：B−A 样本内 +5.32pp / 样本外 +0.82pp，C−B 样本内 +0.36pp / 样本外 +1.34pp。
+- 对齐腿：本面重 derive r2258 的 plain 与 cap-always 两臂，14 个字段（6dp）偏差 **0.0**，且写进 check()——上游面在位而 parity 未认领=CHECK FAILED；新鲜度问外部锚（`data/daily/510300.csv` 尾 bar=2026-11-27），不问自己的算术（r1850）。
+- 验证：selftest 21/21；run rc0 52.9s；check rc0；负控（篡改 forced bar 计数 37→36）rc3 后字节复原 rc0。
+- 台账：decisions.md origin blob 250,586B sha `79e3083b85c1` == 自持水位（零新行）；orders.md `9ff2f31c4d38` 未变（115,550B）；orders 119 件 vs acks 337 → **未回执 0**；fleet 任务板 open=0；inbox 无未读。
+- 任务存续：Bigmoney-IterationLoop（Running）/Bigmoney-LoopWatchdog（Ready）俱在，**均仍为 InteractiveToken**（承 r2327 的 P0，需管理员提权；本轮不重注册，避免重注册回归 Interactive 的老坑）。
+- 未做（如实）：链腿/冒烟腿未接、方法论卡未并入 `knowledge/METHODOLOGY_ASSETS.md`、r2317 工件未并入 `research/WORK-BANK.json`（均为共享面，候无竞争窗）；r2318 的 91 分钟链窗结构问题仍未处置。
+
+**本地未达 origin commit 数**：1（本轮提交；提交后复测）

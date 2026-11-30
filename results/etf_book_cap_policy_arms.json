@@ -1,0 +1,340 @@
+{
+ "evidence_cutoff": "2026-11-27",
+ "generated": "2026-11-30T16:50:36",
+ "script": "scripts/etf_book_cap_policy_arms.py",
+ "cell": {
+  "rebal": 20,
+  "n_hold": 5,
+  "cap": 2,
+  "cost_per_side": 0.0008,
+  "defensive_classes": [
+   "bond",
+   "money"
+  ],
+  "same_vol_tol": 0.002,
+  "dd_tol": 0.01
+ },
+ "flips_repaired": 169,
+ "arms": {
+  "A_plain": {
+   "cagr": 0.092798,
+   "vol": 0.103707,
+   "sharpe": 0.9427,
+   "maxdd": -0.125438,
+   "worst_year": -0.009392,
+   "years": 6.8994,
+   "bars": 1672,
+   "turnover": 1.2595,
+   "same_vol_cagr": 0.092798,
+   "same_vol_k": 1.0,
+   "is": {
+    "cagr": 0.05373,
+    "vol": 0.107266,
+    "sharpe": 0.5605,
+    "maxdd": -0.125438,
+    "worst_year": -0.009392,
+    "years": 3.9863,
+    "bars": 969
+   },
+   "oos": {
+    "cagr": 0.149466,
+    "vol": 0.098647,
+    "sharpe": 1.5208,
+    "maxdd": -0.091339,
+    "worst_year": 0.010681,
+    "years": 2.9021,
+    "bars": 703
+   },
+   "rule": "no cap (published book)",
+   "equity_first": 1.01075231,
+   "equity_last": 1.86443058,
+   "first_bar": "2020-01-03",
+   "last_bar": "2026-11-27"
+  },
+  "B_cap_always": {
+   "cagr": 0.07746,
+   "vol": 0.077612,
+   "sharpe": 1.0392,
+   "maxdd": -0.097431,
+   "worst_year": -0.038266,
+   "years": 6.8994,
+   "bars": 1672,
+   "turnover": 1.2643,
+   "same_vol_cagr": 0.103387,
+   "same_vol_k": 1.3362,
+   "is": {
+    "cagr": 0.042034,
+    "vol": 0.075,
+    "sharpe": 0.6073,
+    "maxdd": -0.097431,
+    "worst_year": -0.038266,
+    "years": 3.9863,
+    "bars": 969
+   },
+   "oos": {
+    "cagr": 0.128653,
+    "vol": 0.081081,
+    "sharpe": 1.5959,
+    "maxdd": -0.073947,
+    "worst_year": -0.012335,
+    "years": 2.9021,
+    "bars": 703
+   },
+   "rule": "cap 2 per class at every rebalance",
+   "equity_first": 1.00667904,
+   "equity_last": 1.68437934,
+   "first_bar": "2020-01-03",
+   "last_bar": "2026-11-27"
+  },
+  "C_cap_risk_on": {
+   "cagr": 0.07799,
+   "vol": 0.075648,
+   "sharpe": 1.0709,
+   "maxdd": -0.097431,
+   "worst_year": -0.040866,
+   "years": 6.8994,
+   "bars": 1672,
+   "turnover": 1.2452,
+   "same_vol_cagr": 0.106882,
+   "same_vol_k": 1.3709,
+   "is": {
+    "cagr": 0.038202,
+    "vol": 0.073092,
+    "sharpe": 0.5689,
+    "maxdd": -0.097431,
+    "worst_year": -0.040866,
+    "years": 3.9863,
+    "bars": 969
+   },
+   "oos": {
+    "cagr": 0.135705,
+    "vol": 0.079011,
+    "sharpe": 1.7178,
+    "maxdd": -0.073947,
+    "worst_year": 0.014056,
+    "years": 2.9021,
+    "bars": 703
+   },
+   "rule": "cap 2 per class only when the uncapped picks are not all defensive",
+   "equity_first": 1.00667904,
+   "equity_last": 1.6900984,
+   "first_bar": "2020-01-03",
+   "last_bar": "2026-11-27"
+  }
+ },
+ "sub_period": {
+  "is": {
+   "plain": {
+    "cagr": 0.05373,
+    "vol": 0.107266,
+    "sharpe": 0.5605,
+    "maxdd": -0.125438,
+    "worst_year": -0.009392,
+    "years": 3.9863,
+    "bars": 969
+   },
+   "rows": {
+    "A_plain": {
+     "cagr": 0.05373,
+     "vol": 0.107266,
+     "sharpe": 0.5605,
+     "maxdd": -0.125438,
+     "worst_year": -0.009392,
+     "years": 3.9863,
+     "bars": 969,
+     "same_vol_cagr": 0.095926,
+     "same_vol_k": 1.0343
+    },
+    "B_cap_always": {
+     "cagr": 0.042034,
+     "vol": 0.075,
+     "sharpe": 0.6073,
+     "maxdd": -0.097431,
+     "worst_year": -0.038266,
+     "years": 3.9863,
+     "bars": 969,
+     "same_vol_cagr": 0.106914,
+     "same_vol_k": 1.3821
+    },
+    "C_cap_risk_on": {
+     "cagr": 0.038202,
+     "vol": 0.073092,
+     "sharpe": 0.5689,
+     "maxdd": -0.097431,
+     "worst_year": -0.040866,
+     "years": 3.9863,
+     "bars": 969,
+     "same_vol_cagr": 0.110541,
+     "same_vol_k": 1.418
+    }
+   },
+   "same_vol_B_minus_A": 0.053184,
+   "same_vol_C_minus_B": 0.003627
+  },
+  "oos": {
+   "plain": {
+    "cagr": 0.149466,
+    "vol": 0.098647,
+    "sharpe": 1.5208,
+    "maxdd": -0.091339,
+    "worst_year": 0.010681,
+    "years": 2.9021,
+    "bars": 703
+   },
+   "rows": {
+    "A_plain": {
+     "cagr": 0.149466,
+     "vol": 0.098647,
+     "sharpe": 1.5208,
+     "maxdd": -0.091339,
+     "worst_year": 0.010681,
+     "years": 2.9021,
+     "bars": 703,
+     "same_vol_cagr": 0.149466,
+     "same_vol_k": 1.0
+    },
+    "B_cap_always": {
+     "cagr": 0.128653,
+     "vol": 0.081081,
+     "sharpe": 1.5959,
+     "maxdd": -0.073947,
+     "worst_year": -0.012335,
+     "years": 2.9021,
+     "bars": 703,
+     "same_vol_cagr": 0.157665,
+     "same_vol_k": 1.2166
+    },
+    "C_cap_risk_on": {
+     "cagr": 0.135705,
+     "vol": 0.079011,
+     "sharpe": 1.7178,
+     "maxdd": -0.073947,
+     "worst_year": 0.014056,
+     "years": 2.9021,
+     "bars": 703,
+     "same_vol_cagr": 0.171095,
+     "same_vol_k": 1.2485
+    }
+   },
+   "same_vol_B_minus_A": 0.008199,
+   "same_vol_C_minus_B": 0.01343
+  }
+ },
+ "parity": {
+  "claimed": true,
+  "upstream_cutoff": "2026-11-27",
+  "rows": {
+   "A_plain": {
+    "theirs": "A_published",
+    "dev": {
+     "cagr": 0.0,
+     "vol": 0.0,
+     "sharpe": 0.0,
+     "maxdd": 0.0,
+     "worst_year": 0.0,
+     "turnover": 0.0,
+     "same_vol_cagr": 0.0
+    },
+    "mismatch": {}
+   },
+   "B_cap_always": {
+    "theirs": "B_cap2",
+    "dev": {
+     "cagr": 0.0,
+     "vol": 0.0,
+     "sharpe": 0.0,
+     "maxdd": 0.0,
+     "worst_year": 0.0,
+     "turnover": 0.0,
+     "same_vol_cagr": 0.0
+    },
+    "mismatch": {}
+   }
+  },
+  "why": "both arms reproduce r2258 digit for digit"
+ },
+ "census_cap_always": {
+  "n_rebalances": 84,
+  "n_full_defence_bars": 37,
+  "full_defence_share": 0.4405,
+  "n_bars_cap_changed_list_on_defence": 37,
+  "forced_defence_turnover_mean": 0.6054,
+  "forced_defence_turnover_total": 22.4,
+  "n_risk_on_bars_cap_applied": 47,
+  "n_bars_cap_changed_list_total": 70,
+  "n_unclassified_slots_seen": 0
+ },
+ "census_cap_risk_on": {
+  "n_rebalances": 84,
+  "n_full_defence_bars": 37,
+  "full_defence_share": 0.4405,
+  "n_bars_cap_changed_list_on_defence": 0,
+  "forced_defence_turnover_mean": 0.0,
+  "forced_defence_turnover_total": 0,
+  "n_risk_on_bars_cap_applied": 47,
+  "n_bars_cap_changed_list_total": 33,
+  "n_unclassified_slots_seen": 0
+ },
+ "policy_diff": {
+  "plain_vs_always": {
+   "aligned": true,
+   "n_differ": 70,
+   "bars": [
+    "2020-01-02",
+    "2020-02-07",
+    "2020-04-03",
+    "2020-05-07",
+    "2020-06-04",
+    "2020-07-06",
+    "2020-08-31",
+    "2020-09-28",
+    "2020-11-03",
+    "2020-12-01",
+    "2020-12-29",
+    "2021-01-27"
+   ],
+   "n_bars": 84
+  },
+  "plain_vs_risk_on": {
+   "aligned": true,
+   "n_differ": 33,
+   "bars": [
+    "2020-01-02",
+    "2020-02-07",
+    "2020-04-03",
+    "2020-05-07",
+    "2020-06-04",
+    "2020-07-06",
+    "2020-08-31",
+    "2020-11-03",
+    "2020-12-01",
+    "2021-01-27",
+    "2021-03-03",
+    "2021-06-01"
+   ],
+   "n_bars": 84
+  },
+  "always_vs_risk_on": {
+   "aligned": true,
+   "n_differ": 37,
+   "bars": [
+    "2020-09-28",
+    "2020-12-29",
+    "2021-03-31",
+    "2022-04-27",
+    "2022-07-26",
+    "2022-08-23",
+    "2022-09-21",
+    "2022-10-26",
+    "2022-12-21",
+    "2023-02-23",
+    "2023-03-23",
+    "2023-04-21"
+   ],
+   "n_bars": 84
+  }
+ },
+ "verdict": "CAP_ONLY_ON_RISK_ON_BETTER",
+ "verdict_reason": "cap-always vs cap-only-when-risk-on: same-vol CAGR +0.35 pp, drawdown +0.00 pp, at 37 of 37 decisions where the uncapped book was fully defensive -- skipping the cap on defensive bars is the better rule, and the cap-always arm's own reading vs plain (same-vol +1.06 pp, drawdown +2.80 pp) is the price of ignoring that.",
+ "anchor_tail_bar": "2026-11-27"
+}
