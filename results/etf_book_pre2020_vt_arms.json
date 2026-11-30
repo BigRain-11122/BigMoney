@@ -1,0 +1,149 @@
+{
+ "evidence_cutoff": "2019-12-31",
+ "window": [
+  "2015-01-01",
+  "2019-12-31"
+ ],
+ "extends": {
+  "face": "results/etf_book_pre2020.json",
+  "why_not_a_repeat": "that face tests the all-class composite on U_pre with no vol target; this one tests the production card's bond-free universe and its 8% sizing arm, with its own controls"
+ },
+ "rule": {
+  "rebal_days": 20,
+  "n_hold": 5,
+  "cost_per_side": 0.001,
+  "factors": {
+   "mom_12_1": 1.0,
+   "price_position": 1.0,
+   "drawdown_60": 1.0,
+   "adx_14": 1.0,
+   "vol_60": -1.0,
+   "intraday_range": -1.0
+  },
+  "min_amt": 20000000.0,
+  "min_hist": 120
+ },
+ "universe": {
+  "bond_free_symbols": 1538,
+  "alive_before_start": 60
+ },
+ "arms": [
+  {
+   "label": "pre_base",
+   "years": 4.98,
+   "start_level": 1.0143,
+   "cagr": 0.0317,
+   "vol": 0.1892,
+   "sharpe": 0.266,
+   "maxdd": -0.4395,
+   "worst_year": -0.1111,
+   "neg_years": 3,
+   "worst_month": -0.1811,
+   "pos_months_pct": 0.644,
+   "turnover_per_year": 1.31,
+   "yearly": {
+    "2015": -0.0778,
+    "2016": -0.09,
+    "2017": 0.1465,
+    "2018": -0.1111,
+    "2019": 0.3719
+   },
+   "first_pick_date": "2015-01-06"
+  },
+  {
+   "label": "pre_vt08",
+   "years": 4.98,
+   "start_level": 1.0033,
+   "cagr": 0.0598,
+   "vol": 0.0866,
+   "sharpe": 0.735,
+   "maxdd": -0.1606,
+   "worst_year": -0.0928,
+   "neg_years": 2,
+   "worst_month": -0.0656,
+   "pos_months_pct": 0.644,
+   "turnover_per_year": 0.91,
+   "yearly": {
+    "2015": 0.0376,
+    "2016": -0.0141,
+    "2017": 0.1348,
+    "2018": -0.0928,
+    "2019": 0.2632
+   },
+   "first_pick_date": "2015-01-06"
+  }
+ ],
+ "control_ew_universe": {
+  "label": "pre_ew_universe",
+  "years": 4.99,
+  "start_level": 1.0,
+  "cagr": 0.0567,
+  "vol": 0.2131,
+  "sharpe": 0.374,
+  "maxdd": -0.3905,
+  "worst_year": -0.235,
+  "neg_years": 2,
+  "worst_month": -0.1899,
+  "pos_months_pct": 0.61,
+  "yearly": {
+   "2015": 0.1664,
+   "2016": -0.0168,
+   "2017": 0.1421,
+   "2018": -0.235,
+   "2019": 0.3743
+  }
+ },
+ "control_510300": {
+  "label": "pre_510300",
+  "years": 4.99,
+  "start_level": 1.0,
+  "cagr": 0.0213,
+  "vol": 0.2632,
+  "sharpe": 0.215,
+  "maxdd": -0.4631,
+  "worst_year": -0.2604,
+  "neg_years": 2,
+  "worst_month": -0.2245,
+  "pos_months_pct": 0.627,
+  "yearly": {
+   "2015": 0.0244,
+   "2016": -0.0501,
+   "2017": 0.2002,
+   "2018": -0.2604,
+   "2019": 0.3576
+  },
+  "column": "510300"
+ },
+ "thinness": {
+  "n_rebalance_decisions": 61,
+  "eligible_min": 9,
+  "eligible_median": 17,
+  "eligible_max": 42,
+  "decisions_with_fewer_than_n_hold": 0,
+  "first_decision": "2015-01-05"
+ },
+ "excess_cagr_pp_vs_ew": 0.31,
+ "two_dimensions": {
+  "selection_arm_vs_ew_pp": -2.5,
+  "sizing_arm_vs_ew_pp": 0.31,
+  "sharpe_base_vs_ew": [
+   0.266,
+   0.374
+  ],
+  "sharpe_vt_vs_ew": [
+   0.735,
+   0.374
+  ],
+  "maxdd_vt_vs_ew_pp": [
+   -16.06,
+   -39.05
+  ]
+ },
+ "verdict": "EDGE_IS_RISK_CONTROL_NOT_SELECTION_PRE2020",
+ "caveats": [
+  "universe is today's listing: restricting to symbols with pre-2020 bars removes 'recently listed' look-ahead but does not recover delisted ETFs",
+  "mom_12_1 requires 12 months of prior bars, so early-window picks are thinner than the printed first_decision implies",
+  "bench file data/basic/csi300.csv starts 2020-01-02; index reference is the 510300 ETF column and is named as such",
+  "same engine/factors/costs as the published 2020+ face; no parameter is re-tuned on this window"
+ ]
+}
