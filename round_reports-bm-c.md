@@ -4104,6 +4104,8 @@ esults/_repo_write_contention.bm-c.json）。**登记簿零命中**（本轮无�
 
 ### 轮 r2318（2026-11-30T09:37 快照）— 链跑一轮到底要多久：链自己的进度件第一次被整本读
 
+**水位**：watermark_red red=false（lane healthy）· py_watermark insufficient_history（cpu_total 48%、py_cpu 1.3%、板 0/池 0——链在 IO/等待，不是空转）· 本地未达 origin commit 数=0（见本节收尾）
+
 **当前活**：测链的运行时长与腿级耗时分布（新增面，不动共享面）·
 **最近实物**：`research/CHAIN_RUNTIME.md` + `results/chain_runtime_audit.json`（09:37:20 快照）·
 **下个里程碑**：把「链超预算」这条读法接进轮首竞争探针/轮报告（要共享面写权，等链收口）≤48h
