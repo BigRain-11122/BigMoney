@@ -4773,3 +4773,5 @@ un rc0；check rc0 从面板重算逐字比对；全市场 48 只 ≥8% 腿中 1
 5. 收尾自检：循环任务 pin=0 无操作；看门狗 S4U 切换被拒（access denied，仍留 LogonType 回归面，需提权时人工 S4U 重注册）；pre-commit / pre-push 爪重装；attrition 账本 CLEAN（4 件、无 active loss）；pool 双跑 ZERO-DRIFT（747 条、连绿 51）；py_watermark=py_low_with_work_cands（py 15.3%，原因是本轮主线=串行链一次一腿 + CPU 63% 被其它进程占着，属「有活但跑不快」，非空转）。
 
 **未做/未验证**：全量冒烟未跑（18 分钟量级，且 72 红里绝大多数要靠跑完链才能真转绿；本轮只把能独立证的两条红修到绿并各自自检）。链仍在后台跑到腿 ~50/433，会话结束即停。
+
+- 本地未达 origin commit 数=0（commit 9a5d1f63ad 后 push 6d7a5fd546..9a5d1f63ad + fetch 自证 0/0）；S7 双扫 fleet/orders 未回执=0（共 119 件）
