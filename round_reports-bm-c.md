@@ -5156,3 +5156,21 @@ esearch/LIMITUP_EDGE_LOCALIZATION.md（page CHECK OK）（2026-12-01T15:29+0800�
   - 面内 `fill_rate_measurable=false`：拒绝估计成交率，只给条件线。
 - 坑律（新，面向一切「用日线代理盘口」的面）：**代理量的标尺必须先算出来再看桶**。dip=(收盘−最低)/收盘 的直觉读法是「打开越深越大」，但一只平开→+10% 封板的股票 dip≈9.1%，所以 dip>5% 是**常态桶（79.7%）**而不是异常桶；不先印标尺，任何按 dip 读「打开深度」的结论都会把常态读成极端。同族：一字板桶（dip=0）只占 11.9% 却被直觉当成主体。
 - 未做（如实）：本面**未接 S6 链腿与冒烟腿**（两者都是共享面，本轮 contention 禁写，r1282 孤儿缺口照记，下一干净窗补）；全量冒烟未跑（~950s）；py_watermark 本轮未复探；census/定位面本身也仍未接线。
+
+
+## r2362 2026-12-01T16:02+0800 (bm-c)
+
+- 首行 watermark verdict：绿（red=false lane=healthy；board open=0 / bandit next_pick=claimed「moneyflow IC reference batch，面板被源阻塞 30min 自愈中」）
+- 当前活：把 r2361 的 15% 成交率线拆到年份与市场方向，问「这条线在哪一年、哪一类夜晚成立」
+- 最近实物：results/limitup_fill_breakeven_regime_stability.json + scripts/limitup_fill_breakeven_regime_stability.py（selftest 12/12）+ research/LIMITUP_FILL_BREAKEVEN_REGIME_STABILITY.md（page CHECK OK）（2026-12-01T16:02+0800）
+- 下个里程碑：找/排除一个可观测的收盘成交代理（L2 队列或逐笔），窗 <=48h
+
+- 身份/现场：machine.json=bm-c；contention **rc=3 CONTENTION**（peer pid 52748 存活 3892min + pid 89632 新起 6.6min；开工前 171 个共享面被他方写过、3 个落在重叠窗）→ 本轮**只做新增文件面**，禁改共享面、禁重跑 S6 链；S6 链 r2360 仍在飞（pythonw 88392，102min，CPU 持续满载）；orphans=1（pid 94280 etf_book_premium_percentile，146min 父死 CPU 停滞，report only 未击杀）；本地未达 origin commit 数=0。
+- 集团面：decisions.md 水位本轮未重读（S6 链正在写共享面，按 r1907 保守跳过，水位键沿用 79e3083b）；fleet/orders 沿用上轮 15:48 扫描 unacked=0；fleet/inbox 空。
+- PRODUCT（可跑可验，新面）：同一批 213,806 个事件对，三个维度重算 f\*：
+  - **全样本 15.0%，但近 6 年（2021+）中位 21.3%**（差 +6.3pp）→ 判词 **FILL_BAR_FULL_SAMPLE_UNDERSTATES_TODAY**。15% 被 2007-2017 的白送年拉低（2009 年 f\*=1.0%、2013 年 0.6%、2008 年 2.2%），2018 以后回到 19.6%-25.5%。
+  - **门槛随次日市场方向单调抬升**：跳空下跌夜 f\*=59.0%（W1 +1.59%）、平跌 30.0%、平涨 9.6%；跳空上涨夜两个窗都赚（W1 +2.99 / W2 +1.08）→ 根本不需要条件线。
+  - **反直觉读数**：跳空下跌夜 W1 仍为正 → 涨停过夜不是单纯的隔夜 beta 多头，它的问题是门槛而非方向。
+  - 逐年极差 88.4pp，33 年有测（n>=200），16 年 f\*<20%，2 年无根。
+- 坑律（新，面向一切「条件线」类面）：**「无根」是四种不同的读数，印成同一个词就是假话**。blend(f)=0 在 [0,1] 无解可能因为 ①两腿都赚（不需要条件线）②两腿都亏（怎么都不划算）③根 >100% ④根 <0%。首版本面把 gap-up 桶（两腿都赚）印成「无根(双负)」，与数据恰好相反——r2157「沉默被读成达标」的姊妹面：占位串必须是一次判断，不能是套话。
+- 未做（如实）：未接 S6 链腿与冒烟腿（共享面，CONTENTION 禁写）；全量冒烟未跑；r2360/r2361 三张面仍未接线（r1282 孤儿缺口照记，下一干净窗一并补）。
