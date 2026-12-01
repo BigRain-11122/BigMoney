@@ -307,13 +307,78 @@ def lock_path():
     return ledger_path() + ".lock"
 
 
-def _pid_alive(pid):
+def _proc_start_epoch(pid):
+    """Creation time of whichever process holds `pid` right now, or None.
+
+    A dead owner's pid gets recycled by the OS, and OpenProcess then succeeds
+    against the newcomer. That is how this slice lock kept refusing for 35 min
+    while Get-CimInstance and Get-Process both showed no such pid (r2355) --
+    three readings of "is the owner alive", two of them blind to recycling.
+    """
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class FILETIME(ctypes.Structure):
+            _fields_ = [("lo", wintypes.DWORD), ("hi", wintypes.DWORD)]
+
+        k = ctypes.windll.kernel32
+        h = k.OpenProcess(0x1000, False, int(pid))
+        if not h:
+            return None
+        try:
+            c, e, kt, ut = FILETIME(), FILETIME(), FILETIME(), FILETIME()
+            if not k.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(e),
+                                     ctypes.byref(kt), ctypes.byref(ut)):
+                return None
+            ft = (c.hi << 32) | c.lo
+            return (ft - 116444736000000000) / 1e7   # 100ns since 1601 -> unix sec
+        finally:
+            k.CloseHandle(h)
+    except Exception:
+        return None
+
+
+def _pid_listed(pid):
+    """Is `pid` in the kernel's live process list, or None if unreadable.
+
+    OpenProcess alone is not that question: while any handle to a dead process
+    stays open, the kernel keeps the object, OpenProcess succeeds and
+    GetProcessTimes still hands back the original creation time. That is exactly
+    the 09:39:30 owner this round chased for 37 minutes -- OpenProcess said yes,
+    psutil.NoSuchProcess and both PowerShell readers said no, and the slice kept
+    refusing. EnumProcesses reads the list, not the object.
+    """
+    try:
+        import ctypes
+        from ctypes import wintypes
+        psapi = ctypes.WinDLL("psapi.dll")
+        arr = (wintypes.DWORD * 4096)()
+        needed = wintypes.DWORD()
+        if not psapi.EnumProcesses(ctypes.byref(arr), ctypes.sizeof(arr),
+                                   ctypes.byref(needed)):
+            return None
+        n = needed.value // ctypes.sizeof(wintypes.DWORD)
+        return int(pid) in arr[:n]
+    except Exception:
+        return None
+
+
+def _pid_alive(pid, lock_epoch=None):
     try:
         import ctypes
         h = ctypes.windll.kernel32.OpenProcess(0x1000, False, int(pid))
         if not h:
             return False
         ctypes.windll.kernel32.CloseHandle(h)
+        if _pid_listed(pid) is False:
+            return False     # a zombie object still answers OpenProcess, never EnumProcesses
+        if lock_epoch:
+            # the owner cannot have been born after the lock it wrote; a process
+            # that was is a recycled pid wearing the owner's number
+            started = _proc_start_epoch(pid)
+            if started is not None and started > float(lock_epoch) + 2.0:
+                return False
         return True
     except Exception:
         return True          # cannot tell -> assume alive, refuse (fail-closed)
@@ -326,7 +391,7 @@ def acquire_lock():
             with open(p, encoding="utf-8") as f:
                 old = json.load(f)
             age = (time.time() - float(old.get("epoch") or 0)) / 60.0
-            if age < LOCK_STALE_MIN and _pid_alive(old.get("pid")):
+            if age < LOCK_STALE_MIN and _pid_alive(old.get("pid"), old.get("epoch")):
                 return False, "held by pid=%s for %.1f min" % (old.get("pid"), age)
         except Exception:
             pass
@@ -619,6 +684,15 @@ def selftest():
 
     # 15 the leg table this runner drives is the live one (not a stale copy)
     check("live LEGS table is non-trivial", len(chain.LEGS) > 100, str(len(chain.LEGS)))
+
+    # 16 a lock whose pid has been recycled by the OS is stale, not held (r2355:
+    # the owner died, the number came back on another process, and OpenProcess
+    # alone kept the slice refusing for 35 minutes)
+    check("a pid born after the lock it wrote is not the owner",
+          _pid_alive(os.getpid(), time.time() - 86400) is False)
+    # ...and the control: the same live pid against its own (later) lock epoch is alive
+    check("the same pid with its own lock epoch is still alive (16 is not a constant)",
+          _pid_alive(os.getpid(), time.time()) is True)
 
     print("selftest: %d/%d passed" % (len(ran) - len(fails), len(ran)))
     return 0 if not fails else 1
