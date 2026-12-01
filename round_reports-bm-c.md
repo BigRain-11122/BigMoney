@@ -5041,3 +5041,24 @@ CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集�
 
 - watermark：绿（red=false）。饱和引擎 status exit 0（engine_alive=true, queue_depth=0）。**孤儿面=0**（py_faces=5, resident=1）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 空闲，0 重叠写；07:24/08:01 那批 ORDER/LIVE 是历史写，本轮只落新增文件面）。`fleet/orders` 119 件 vs ack 337 → **unacked=0**（stale_acks 124 条为历史注记）。决策水位 `79e3083b…` 与 state 自持水位一致=零新行。**未跑全量冒烟**（~950s 单窗装不下），本轮以 `--selftest 5/5` + 定点复算代替。
 - S7 收尾核实：饱和引擎 status rc0（engine_alive=true, queue_depth=0, py_cpu_pct=0.0）；Bigmoney-IterationLoop 幂等注册通过（pin=0, time-limit=PT5H）；Bigmoney-LoopWatchdog 重建成功但 **S4U XML 翻转被拒（拒绝访问）→ 任务停在默认 principal = LogonType 回归面，需管理员提权重过**（已知坑，非本轮新增）；py_watermark verdict=insufficient_history（n=1 窗，不构成违令）。全量冒烟仍未跑（~950s），如实记未完成。
+
+
+## r2352 2026-12-01T09:09:59+08:00 (bm-c)
+
+- 当前活：接手 r2351 之后死窗遗留的脏树（另一宿主 pid 52748 已 58h 零写），按 r2223 逐条重跑门后落地。
+- 最近实物：\docs/daily_report/REPORT-2026-12-01.md\（2026-12-01T09:09:59+08:00）——执行单溢价改为带号印（折价买入 **￥+918.56**，旧版把折价印成收费），新增「如果你拿不住」段。
+- 下个里程碑：把 S6 链剩下未跑的族分批补跑（--only 分批，48h 内），并确认全量冒烟（~950s）。
+
+### 本轮做了什么（2 分·可跑面）
+
+* 12 个脚本的改动落地（ceo_live_usage / daily_report / 8 个 etf_book 族 / etf_premium_sina / treasury_curve_page / smoke_test）。全部是读者面缺陷修复：溢价 P&L 二次取负（\溢价归零 -￥-918.56\ 实况）、读者自己的止损在日报里没有价格、国债页读数手抄。
+* **新读数（钱）**：持仓耐心网格 \EVERY_RULE_IN_THE_GRID_COSTS\——一直拿住 11.37%/年、回撤 -10.21%（1673 bar）；20 条「跌到我高水位 X% 就赎回」规则触发了 8 条，**没有一条赚回来**。扣得最轻 \stop10_newhigh\ -0.11pp/年，最重 \stop5_never\ -12.40pp/年（99.1% 时间在场外）。**止损不一定把坑填浅**：\stop5_newhigh\ 读者回撤 -14.75%，比一直持有 -10.21% 更深。
+
+### 验证证据
+
+* selftest 逐条：ceo_live_usage ALL PASS；daily_report PASS（含 r2350 patience legs）；etf_book_class_beta_split 31/31、exec_delta 54/54、permission_persistence 19/19、size_rulers 26/26、swap_toll PASS、ticket_band 18/18、premium_choice 34/34、etf_premium_sina 10/10；treasury_curve_page --check CHECK_OK。
+* 编码门：12 件全部 UTF-8 有效、U+FFFD=0、AST 通过（r1909 族）。
+* 日报实跑：\daily report written: REPORT-2026-12-01.md/.json faces=5 token=1\；落盘核对「压力读数 … ￥+918.56」与「EVERY_RULE_IN_THE_GRID_COSTS」两处均在场。
+
+- watermark：绿（red=false）。**孤儿面=0**（py_faces=4, resident=2）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 空闲 0 重叠写）→ 按 r2223 接手其遗产。S6 链本轮未跑全量（388 腿，单窗装不下）；死窗遗留的 S6 再生面与 2026-11-30 bar 一并收敛提交（2408 件，剔除 .bak/_probe/临时件 9 枚）。
+- 未完成（如实记）：全量冒烟未跑（~950s）；Money02/data/lhb 与 firm/traders 仍有未提交改动（Money02 属铁律不动面，traders 待下轮随 S6 提交）。
