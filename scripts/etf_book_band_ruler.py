@@ -662,6 +662,14 @@ def read_published(path=OUT_JSON):
             # tell a moved panel from a stale face (r1624's vol-window pair added the same key).
             "panel": doc.get("panel"),
             "evidence_cutoff": ((doc.get("panels") or {}).get("card") or {}).get("last_bar"),
+            # r2365: both freshness gates below (`check`'s ledger gate from r1557 and the added
+            # panel gate) read `doc["panels"]["card"]["last_bar"]`, and this reader did not
+            # carry the block -- so `_pb` was always None and neither gate could ever fire.
+            # The face then sat on 2026-11-30 for a whole session while the panel printed
+            # 2026-12-01, and every face priced off it (ticket, swap family, premium board)
+            # inherited that bar. A reader that drops the field its own checks need is how a
+            # freshness assertion becomes decoration.
+            "panels": doc.get("panels"),
             # r1660: the face already publishes which bar its control arms were re-priced on,
             # and says in its own words that the dial prices then explain this face's rows
             # rather than the rows printed on the page that day. A consumer cannot honour a
@@ -679,7 +687,7 @@ def _ledger_last_bar():
     return max(d) if d else None
 
 
-def check(path=OUT_JSON, stamp=None):
+def check(path=OUT_JSON, stamp=None, panel_bar=None):
     doc = read_published(path)
     if doc.get("status") != "ok":
         # r1625: a drifted face is not a moved panel -- keep the chain from paying a rebuild
@@ -699,6 +707,19 @@ def check(path=OUT_JSON, stamp=None):
     if _lb and _pb and str(_pb) < str(_lb):
         print("CHECK FAILED: priced panel reaches %s, the ledger's last bar is %s -- stale, "
               "rerun reprices it on the ledger's bar" % (_pb, _lb))
+        return 2
+    # r2365: the ledger only advances when an order is recorded, so it is not a clock. On a
+    # bar where the book does nothing it stayed on 2026-11-30 while the core48 panel had
+    # already printed 2026-12-01, and this face -- which the ticket prices off -- read green
+    # (r1850/r1935 family). Ask the panel itself; `panel_bar` lets the selftest fire it.
+    if panel_bar is None:
+        try:
+            panel_bar = FW.panel_last_bar()
+        except Exception:                                      # noqa: BLE001
+            panel_bar = None
+    if panel_bar and _pb and str(_pb) < str(panel_bar):
+        print("CHECK FAILED: priced panel reaches %s, the core48 panel is on %s -- stale, "
+              "rerun reprices it on the panel's bar" % (_pb, panel_bar))
         return 2
     print("check OK: %s | %s"
           % (doc["verdict"]["state"],
@@ -826,6 +847,29 @@ def selftest():
             check(path=_face({"digest": "aaaa"}), stamp={"digest": "bbbb"}) == 2)
         chk("a face that carries no stamp cannot pass as fresh",
             check(path=_face(None), stamp={"digest": "aaaa"}) == 2)
+
+        # r2365: the ledger gate cannot see a panel that moved on a bar the book did nothing
+        # on, and `read_published` used to drop the `panels` block so neither gate could read
+        # the bar at all. Pin both halves: the bar is carried, and a face priced before it is
+        # stale. The fixture sits exactly ON the live ledger's bar, so the older gate passes
+        # and only the panel gate can fire.
+        _lb_now = _ledger_last_bar()
+
+        def _face_on_ledger_bar(seed):
+            d = dict(_base)
+            d["panels"] = dict(_base["panels"],
+                               card=dict(_base["panels"]["card"], last_bar=_lb_now or "2099-01-01"))
+            d["verdict"] = decide(dict(d, dial_prices=dial_prices(d)))
+            d["panel"] = seed
+            with open(_fx, "w", encoding="utf-8") as fh:
+                json.dump(d, fh)
+            return _fx
+
+        _fx2 = _face_on_ledger_bar({"digest": "aaaa"})
+        chk("r2365: the reader carries the panel block its own gates read",
+            ((read_published(_fx2).get("panels") or {}).get("card") or {}).get("last_bar") == _lb_now)
+        chk("r2365: a face priced before the panel's last bar is stale, not green",
+            check(path=_fx2, stamp={"digest": "aaaa"}, panel_bar="2099-01-01") == 2)
 
     # r1651: the control arm must be readable across a feed lag, and it must not pay for a
     # second pricing when the page and the panel already sit on the same bar. Both halves

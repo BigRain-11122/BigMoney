@@ -319,7 +319,7 @@ def read_published(path=OUT_JSON):
 
 
 def behind_rc(doc, upstream_panel=None, ticket_artifact=None, ledger_bar=None,
-              label="window label"):
+              panel_bar=None, label="window label"):
     """rc 2 (and the word `stale`) = this face is behind the world; rc 0 = it is not.
 
     Three ways a copied face can be behind, and all three are "the inputs moved", never "the
@@ -350,12 +350,31 @@ def behind_rc(doc, upstream_panel=None, ticket_artifact=None, ledger_bar=None,
               "stale: the cells under this row were measured on an older bar (rerun)"
               % (label, cut, ledger_bar))
         return 2
+    # r2365: the ledger is the wrong clock. It only advances when an order is recorded, so on
+    # a bar where the book does nothing it stays put and this face read green while the core48
+    # panel had already printed 2026-12-01 -- which then kept the ticket, the swap family and
+    # the premium board one generation behind (r1850/r1935 family: a check that only
+    # re-derives its own rows can never say "I am behind"). The cheap outside question is the
+    # panel's own tail, ~0.3s.
+    if panel_bar and cut and str(cut) < str(panel_bar):
+        print("%s: CHECK FAIL: evidence_cutoff %s is behind the core48 panel's last bar %s -- "
+              "stale: the cells under this row were measured on an older bar (rerun)"
+              % (label, cut, panel_bar))
+        return 2
     return 0
 
 
 def _ledger_bar():
     try:
         return max(O.ledger_dates() or [])
+    except Exception:                                            # noqa: BLE001
+        return None
+
+
+def _panel_bar():
+    """The core48 panel's own last bar (0.3s, r2166's reader) -- the clock a bar-face keeps."""
+    try:
+        return FW.panel_last_bar()
     except Exception:                                            # noqa: BLE001
         return None
 
@@ -387,7 +406,7 @@ def check():
         _tk = None
     rc = behind_rc(doc, upstream_panel=(_br or {}).get("panel"),
                    ticket_artifact=(_tk or {}).get("artifact"),
-                   ledger_bar=_ledger_bar())
+                   ledger_bar=_ledger_bar(), panel_bar=_panel_bar())
     if rc:
         return rc
     print("check OK: %s | gap %+.2f pp/yr | full %.2f%% / 2020-2023 %s / 2024+ %.2f%% | %s"
@@ -510,6 +529,15 @@ def selftest():
     chk("a ledger ahead of the row's bar reads stale (rc 2)",
         behind_rc(_doc_ok, upstream_panel=_live,
                   ledger_bar="2026-11-13") == 2)
+    # r2365: the ledger only moves when an order is recorded, so on a bar the book does
+    # nothing it is not a clock. The panel is, and a row priced before the panel's last bar
+    # must say stale -- otherwise the ticket and everything priced off it inherit the old bar.
+    chk("r2365: a panel ahead of the row's bar reads stale even with a quiet ledger (rc 2)",
+        behind_rc(_doc_ok, upstream_panel=_live,
+                  ledger_bar="2026-11-12", panel_bar="2026-11-13") == 2)
+    chk("r2365: a panel on the row's own bar is not called stale",
+        behind_rc(_doc_ok, upstream_panel=_live,
+                  ledger_bar="2026-11-12", panel_bar="2026-11-12") == 0)
 
     print("selftest %d/%d" % (ok, ok + len(fail)))
     for f in fail:
