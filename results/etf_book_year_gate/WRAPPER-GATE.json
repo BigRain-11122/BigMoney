@@ -1,7 +1,7 @@
 {
  "face": "etf_book_wrapper_year_gate",
- "asof": "2026-11-27T21:27:47+0800",
- "evidence_cutoff": "2026-11-27",
+ "asof": "2026-12-01T00:57:25+0800",
+ "evidence_cutoff": "2026-11-30",
  "question": "does the object the desk executes (book + beta overlay + repo cash) face the same calendar verdict as the book the gate judges?",
  "wrapper": {
   "source": "scripts/etf_phase_beta_target.py + scripts/etf_phase_beta_window.py (both imported; the ticket in scripts/etf_book_order.py uses the same two)",
@@ -10,32 +10,32 @@
   "cost_bp_per_k_change": 8.0,
   "cash_leg": "GC001 observed close, accrued over the calendar gap",
   "cash_dates_missing": 0,
-  "k_mean_window": 0.9959,
+  "k_mean_window": 0.9958,
   "k_min_window": 0.8171,
   "n_decisions": 78
  },
  "window": {
   "first": "2020-07-17",
-  "last": "2026-11-27",
-  "bars": 1544,
+  "last": "2026-11-30",
+  "bars": 1545,
   "why": "the overlay only lives from the first beta estimate; both arms are judged on that same later window (no warm-up for the plain arm)"
  },
  "books": [
   {
    "verdict": "CONDITIONAL",
    "capacity_checked": false,
-   "cagr_pct": 11.07,
+   "cagr_pct": 11.54,
    "capacity_cny_1day_5pct": null,
    "year_metrics": {
     "years": 7,
-    "positive_years": 6,
+    "positive_years": 7,
     "median": 5.473,
-    "worst": -0.7232,
+    "worst": 0.3846,
     "best": 43.0627,
-    "annual_sum": 73.4465,
-    "top2_share": 0.7844,
+    "annual_sum": 76.2908,
+    "top2_share": 0.761,
     "worst_full_only": 2.8393,
-    "top2_share_full_only": 0.7833
+    "top2_share_full_only": 0.7879
    },
    "checks": {
     "Y1_positive_years_share": true,
@@ -47,19 +47,122 @@
    "years": [
     {
      "year": "2020",
-     "net_pct": 0.617060719669027,
+     "net_pct": 2.2267038254284888,
      "cohorts": 1,
      "partial": true
     },
     {
      "year": "2021",
-     "net_pct": 7.628116174581767,
+     "net_pct": 7.313244214551529,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2022",
-     "net_pct": 2.839274392400304,
+     "net_pct": 2.839274392400193,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 5.473011567332842,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 14.99133812493676,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 43.06268157181654,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.3845822334860527,
+     "cohorts": 3,
+     "partial": true
+    }
+   ],
+   "partial_years": [
+    {
+     "year": "2020",
+     "net_pct": 2.2267038254284888,
+     "cohorts": 1,
+     "approx_months_of_evidence": 2.9
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.3845822334860527,
+     "cohorts": 3,
+     "approx_months_of_evidence": 8.6
+    }
+   ],
+   "gate_conflict": null,
+   "book": "plain_book_n5_r20_vt08",
+   "note": "the adopted book as the year gate already judges it (r1429/r1435)",
+   "yearly_returns_pct": {
+    "2020": 2.2267,
+    "2021": 7.3132,
+    "2022": 2.8393,
+    "2023": 5.473,
+    "2024": 14.9913,
+    "2025": 43.0627,
+    "2026": 0.3846
+   },
+   "yearly_bars": {
+    "2020": 114,
+    "2021": 243,
+    "2022": 242,
+    "2023": 242,
+    "2024": 242,
+    "2025": 243,
+    "2026": 219
+   }
+  },
+  {
+   "verdict": "CONDITIONAL",
+   "capacity_checked": false,
+   "cagr_pct": 11.51,
+   "capacity_cny_1day_5pct": null,
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 7,
+    "median": 5.473,
+    "worst": 0.3846,
+    "best": 43.0627,
+    "annual_sum": 76.1308,
+    "top2_share": 0.7626,
+    "worst_full_only": 2.8393,
+    "top2_share_full_only": 0.7879
+   },
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 2.0666438831665523,
+     "cohorts": 1,
+     "partial": true
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.313244214551573,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": 2.8392743924001485,
      "cohorts": 4,
      "partial": false
     },
@@ -71,19 +174,19 @@
     },
     {
      "year": "2024",
-     "net_pct": 14.549563099483432,
+     "net_pct": 14.99133812493676,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2025",
-     "net_pct": 43.062681571816476,
+     "net_pct": 43.062681571816455,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2026",
-     "net_pct": -0.7232436561670386,
+     "net_pct": 0.3845822334860305,
      "cohorts": 3,
      "partial": true
     }
@@ -91,116 +194,13 @@
    "partial_years": [
     {
      "year": "2020",
-     "net_pct": 0.617060719669027,
+     "net_pct": 2.0666438831665523,
      "cohorts": 1,
      "approx_months_of_evidence": 2.9
     },
     {
      "year": "2026",
-     "net_pct": -0.7232436561670386,
-     "cohorts": 3,
-     "approx_months_of_evidence": 8.6
-    }
-   ],
-   "gate_conflict": null,
-   "book": "plain_book_n5_r20_vt08",
-   "note": "the adopted book as the year gate already judges it (r1429/r1435)",
-   "yearly_returns_pct": {
-    "2020": 0.6171,
-    "2021": 7.6281,
-    "2022": 2.8393,
-    "2023": 5.473,
-    "2024": 14.5496,
-    "2025": 43.0627,
-    "2026": -0.7232
-   },
-   "yearly_bars": {
-    "2020": 114,
-    "2021": 243,
-    "2022": 242,
-    "2023": 242,
-    "2024": 242,
-    "2025": 243,
-    "2026": 218
-   }
-  },
-  {
-   "verdict": "CONDITIONAL",
-   "capacity_checked": false,
-   "cagr_pct": 11.04,
-   "capacity_cny_1day_5pct": null,
-   "year_metrics": {
-    "years": 7,
-    "positive_years": 6,
-    "median": 5.473,
-    "worst": -0.7232,
-    "best": 43.0627,
-    "annual_sum": 73.3079,
-    "top2_share": 0.7859,
-    "worst_full_only": 2.8393,
-    "top2_share_full_only": 0.7833
-   },
-   "checks": {
-    "Y1_positive_years_share": true,
-    "Y2_median_positive": true,
-    "Y3_worst_year": true,
-    "Y4_top2_share": false,
-    "C1_capacity": null
-   },
-   "years": [
-    {
-     "year": "2020",
-     "net_pct": 0.47851042076778594,
-     "cohorts": 1,
-     "partial": true
-    },
-    {
-     "year": "2021",
-     "net_pct": 7.6281161745817005,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2022",
-     "net_pct": 2.8392743924001707,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2023",
-     "net_pct": 5.473011567332708,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2024",
-     "net_pct": 14.549563099483432,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2025",
-     "net_pct": 43.062681571816405,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2026",
-     "net_pct": -0.7232436561670164,
-     "cohorts": 3,
-     "partial": true
-    }
-   ],
-   "partial_years": [
-    {
-     "year": "2020",
-     "net_pct": 0.47851042076778594,
-     "cohorts": 1,
-     "approx_months_of_evidence": 2.9
-    },
-    {
-     "year": "2026",
-     "net_pct": -0.7232436561670164,
+     "net_pct": 0.3845822334860305,
      "cohorts": 3,
      "approx_months_of_evidence": 8.6
     }
@@ -209,13 +209,13 @@
    "book": "book_plus_execution_wrapper",
    "note": "THE JUDGED BOOK through the ticket's own wrapper: beta 0.20 overlay, k = target/beta clipped [0,1], observed GC001 cash on the remainder. k stays near 1 because the 8% vol target already held beta near 0.20",
    "yearly_returns_pct": {
-    "2020": 0.4785,
-    "2021": 7.6281,
+    "2020": 2.0666,
+    "2021": 7.3132,
     "2022": 2.8393,
     "2023": 5.473,
-    "2024": 14.5496,
+    "2024": 14.9913,
     "2025": 43.0627,
-    "2026": -0.7232
+    "2026": 0.3846
    },
    "yearly_bars": {
     "2020": 114,
@@ -224,10 +224,10 @@
     "2023": 242,
     "2024": 242,
     "2025": 243,
-    "2026": 218
+    "2026": 219
    },
    "sizing_scale_by_year": {
-    "2020": 0.9441,
+    "2020": 0.9435,
     "2021": 1.0,
     "2022": 1.0,
     "2023": 1.0,
@@ -236,7 +236,7 @@
     "2026": 1.0
    },
    "cash_carry_pp_per_year": {
-    "2020": 1.208,
+    "2020": 1.2087,
     "2021": 0.0,
     "2022": 0.0,
     "2023": 0.0,
@@ -248,18 +248,18 @@
   {
    "verdict": "ADMIT",
    "capacity_checked": true,
-   "cagr_pct": 7.01,
-   "capacity_cny_1day_5pct": 32609871.0,
+   "cagr_pct": 7.17,
+   "capacity_cny_1day_5pct": 53128926.0,
    "year_metrics": {
     "years": 7,
     "positive_years": 7,
-    "median": 3.1731,
-    "worst": 2.1025,
-    "best": 23.2517,
-    "annual_sum": 43.8508,
-    "top2_share": 0.6824,
-    "worst_full_only": 2.4042,
-    "top2_share_full_only": 0.7757
+    "median": 3.4817,
+    "worst": 2.4039,
+    "best": 23.1362,
+    "annual_sum": 44.913,
+    "top2_share": 0.6661,
+    "worst_full_only": 2.4039,
+    "top2_share_full_only": 0.7759
    },
    "checks": {
     "Y1_positive_years_share": true,
@@ -271,43 +271,43 @@
    "years": [
     {
      "year": "2020",
-     "net_pct": 2.1024938638609214,
+     "net_pct": 2.7628739059956553,
      "cohorts": 1,
      "partial": true
     },
     {
      "year": "2021",
-     "net_pct": 3.487727894282311,
+     "net_pct": 3.481744871484338,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2022",
-     "net_pct": 2.760928788279915,
+     "net_pct": 2.757122717702143,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2023",
-     "net_pct": 2.4041726614168812,
+     "net_pct": 2.4039429313259086,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2024",
-     "net_pct": 6.670682251589688,
+     "net_pct": 6.781954296814541,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2025",
-     "net_pct": 23.251700194608848,
+     "net_pct": 23.13618125233794,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2026",
-     "net_pct": 3.1731067787778233,
+     "net_pct": 3.5891884751311,
      "cohorts": 3,
      "partial": true
     }
@@ -315,13 +315,13 @@
    "partial_years": [
     {
      "year": "2020",
-     "net_pct": 2.1024938638609214,
+     "net_pct": 2.7628739059956553,
      "cohorts": 1,
      "approx_months_of_evidence": 2.9
     },
     {
      "year": "2026",
-     "net_pct": 3.1731067787778233,
+     "net_pct": 3.5891884751311,
      "cohorts": 3,
      "approx_months_of_evidence": 8.6
     }
@@ -330,13 +330,13 @@
    "book": "ticket_construction_plain_plus_overlay",
    "note": "the series scripts/etf_book_order.py actually accrues: untargeted book, same beta-0.20 overlay, repo cash -- this is what the money is in",
    "yearly_returns_pct": {
-    "2020": 2.1025,
-    "2021": 3.4877,
-    "2022": 2.7609,
-    "2023": 2.4042,
-    "2024": 6.6707,
-    "2025": 23.2517,
-    "2026": 3.1731
+    "2020": 2.7629,
+    "2021": 3.4817,
+    "2022": 2.7571,
+    "2023": 2.4039,
+    "2024": 6.782,
+    "2025": 23.1362,
+    "2026": 3.5892
    },
    "yearly_bars": {
     "2020": 115,
@@ -345,51 +345,51 @@
     "2023": 242,
     "2024": 242,
     "2025": 243,
-    "2026": 218
+    "2026": 219
    },
    "sizing_scale_by_year": {
-    "2020": 0.232,
-    "2021": 0.2498,
-    "2022": 0.3127,
-    "2023": 0.3532,
-    "2024": 0.3941,
-    "2025": 0.473,
-    "2026": 0.4594
+    "2020": 0.2314,
+    "2021": 0.2482,
+    "2022": 0.3104,
+    "2023": 0.3509,
+    "2024": 0.3918,
+    "2025": 0.4707,
+    "2026": 0.4574
    },
    "cash_carry_pp_per_year": {
-    "2020": 2.0885,
-    "2021": 1.8198,
-    "2022": 1.455,
-    "2023": 1.5972,
-    "2024": 1.2395,
-    "2025": 0.8985,
-    "2026": 0.7256
+    "2020": 2.0892,
+    "2021": 1.8238,
+    "2022": 1.4597,
+    "2023": 1.6029,
+    "2024": 1.2442,
+    "2025": 0.9025,
+    "2026": 0.7324
    },
-   "k_last": 0.462194,
-   "ticket_k_now": 0.435003,
-   "k_gap_vs_ticket": 0.027191
+   "k_last": 0.46033,
+   "ticket_k_now": 0.431646,
+   "k_gap_vs_ticket": 0.028684
   }
  ],
  "checks_flipped": [],
  "compression_note": "the wrapper owns 1-k of its own book; a pass that comes from owning less is a pass about exposure, not about the book",
  "data": {
   "flips_repaired": 169,
-  "bond_free_universe": 1539,
+  "bond_free_universe": 1538,
   "live_picks": [
-   "515020",
-   "512820",
-   "515290",
-   "515300",
-   "159887"
+   "512040",
+   "513140",
+   "515650",
+   "510980",
+   "510760"
   ],
-  "live_picks_asof": "2026-11-27",
+  "live_picks_asof": "2026-11-30",
   "market_column": "510300",
-  "turnover_per_side": 1.0825
+  "turnover_per_side": 1.0691
  },
  "honest": [
   "the plain arm here is judged on the wrapper's shorter window, so its verdict may differ from results/etf_book_year_gate/YEAR-GATE.json (2020 start)",
   "the wrapper is a de-risking overlay: beta 0.20 with an expanding beta estimate means k < 1 in most bars, and the cash leg is the published repo panel",
   "no ticket, ledger or order file is read or written here -- this prices the wrapper's shape with the same components, not this morning's fills"
  ],
- "elapsed_sec": 43.9
+ "elapsed_sec": 57.1
 }

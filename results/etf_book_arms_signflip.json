@@ -19,15 +19,15 @@
  "rules_source": "results/etf_book_phase_atlas_arms.json rows (labels imported, not recomputed)",
  "source": {
   "face": "results/etf_book_phase_atlas_arms.json",
-  "inputs_sha256": "2e3f0cb6ca3289a605b746ac49cabab61a46d0bd76597ad7dedb12b71fd329b8"
+  "inputs_sha256": "fe852962010a92e0e979ac1829e49ef90b84bfac0677cbfc2504352ae8f4f903"
  },
  "arms": [
   {
    "arm": "buffer_k02",
-   "frozen_label": "NOT-SEPARABLE",
-   "frozen_label_published": true,
-   "median_delta_pp": -0.01,
-   "mean_z": 0.001,
+   "frozen_label": "REJECT",
+   "frozen_label_published": false,
+   "median_delta_pp": -0.06,
+   "mean_z": -0.025,
    "cells": 12,
    "sign_cells": 12,
    "cells_positive": 5,
@@ -35,36 +35,36 @@
    "null_mode": "exact",
    "sign_p_worse": 0.38721,
    "sign_p_better": 0.80615,
-   "mag_p_worse": 0.52563,
-   "mag_p_better": 0.47461,
+   "mag_p_worse": 0.27539,
+   "mag_p_better": 0.72485,
    "null_mean_z_band": [
-    -0.028,
-    0.028
+    -0.066,
+    0.066
    ],
    "verdict_sign": "NOT-SEPARABLE",
    "verdict_magnitude": "NOT-SEPARABLE",
    "verdict": "NOT-SEPARABLE",
    "verdict_stable": true,
-   "frozen_label_stands": true
+   "frozen_label_stands": false
   },
   {
    "arm": "buffer_k05",
    "frozen_label": "NOT-SEPARABLE",
    "frozen_label_published": true,
-   "median_delta_pp": 0.545,
-   "mean_z": 0.466,
+   "median_delta_pp": 0.08,
+   "mean_z": 0.056,
    "cells": 12,
    "sign_cells": 12,
-   "cells_positive": 9,
-   "cells_negative": 3,
+   "cells_positive": 8,
+   "cells_negative": 4,
    "null_mode": "exact",
-   "sign_p_worse": 0.98071,
-   "sign_p_better": 0.073,
-   "mag_p_worse": 0.99316,
-   "mag_p_better": 0.00708,
+   "sign_p_worse": 0.927,
+   "sign_p_better": 0.19385,
+   "mag_p_worse": 0.92798,
+   "mag_p_better": 0.07227,
    "null_mean_z_band": [
-    -0.411,
-    0.41
+    -0.062,
+    0.062
    ],
    "verdict_sign": "NOT-SEPARABLE",
    "verdict_magnitude": "NOT-SEPARABLE",
@@ -76,8 +76,8 @@
    "arm": "buffer_k05_cost20",
    "frozen_label": "REJECT",
    "frozen_label_published": false,
-   "median_delta_pp": -1.533,
-   "mean_z": -0.995,
+   "median_delta_pp": -1.732,
+   "mean_z": -1.147,
    "cells": 12,
    "sign_cells": 12,
    "cells_positive": 0,
@@ -88,8 +88,8 @@
    "mag_p_worse": 0.00024,
    "mag_p_better": 1.0,
    "null_mean_z_band": [
-    -0.616,
-    0.615
+    -0.706,
+    0.706
    ],
    "verdict_sign": "WORSE",
    "verdict_magnitude": "WORSE",
@@ -99,72 +99,22 @@
   },
   {
    "arm": "buffer_k10",
-   "frozen_label": "REJECT",
-   "frozen_label_published": false,
-   "median_delta_pp": 0.048,
-   "mean_z": 0.091,
-   "cells": 12,
-   "sign_cells": 11,
-   "cells_positive": 6,
-   "cells_negative": 5,
-   "null_mode": "exact",
-   "sign_p_worse": 0.72559,
-   "sign_p_better": 0.5,
-   "mag_p_worse": 0.83154,
-   "mag_p_better": 0.16895,
-   "null_mean_z_band": [
-    -0.13,
-    0.13
-   ],
-   "verdict_sign": "NOT-SEPARABLE",
-   "verdict_magnitude": "NOT-SEPARABLE",
-   "verdict": "NOT-SEPARABLE",
-   "verdict_stable": true,
-   "frozen_label_stands": false
-  },
-  {
-   "arm": "buffer_k20",
-   "frozen_label": "REJECT",
-   "frozen_label_published": false,
-   "median_delta_pp": 0.16,
-   "mean_z": 0.135,
-   "cells": 12,
-   "sign_cells": 12,
-   "cells_positive": 7,
-   "cells_negative": 5,
-   "null_mode": "exact",
-   "sign_p_worse": 0.80615,
-   "sign_p_better": 0.38721,
-   "mag_p_worse": 0.90649,
-   "mag_p_better": 0.09375,
-   "null_mean_z_band": [
-    -0.155,
-    0.155
-   ],
-   "verdict_sign": "NOT-SEPARABLE",
-   "verdict_magnitude": "NOT-SEPARABLE",
-   "verdict": "NOT-SEPARABLE",
-   "verdict_stable": true,
-   "frozen_label_stands": false
-  },
-  {
-   "arm": "buffer_k40",
    "frozen_label": "NOT-SEPARABLE",
-   "frozen_label_published": false,
-   "median_delta_pp": 0.42,
-   "mean_z": 0.233,
+   "frozen_label_published": true,
+   "median_delta_pp": 0.23,
+   "mean_z": 0.223,
    "cells": 12,
    "sign_cells": 12,
-   "cells_positive": 8,
-   "cells_negative": 4,
+   "cells_positive": 9,
+   "cells_negative": 3,
    "null_mode": "exact",
-   "sign_p_worse": 0.927,
-   "sign_p_better": 0.19385,
-   "mag_p_worse": 0.97021,
-   "mag_p_better": 0.03003,
+   "sign_p_worse": 0.98071,
+   "sign_p_better": 0.073,
+   "mag_p_worse": 0.99463,
+   "mag_p_better": 0.00562,
    "null_mean_z_band": [
-    -0.211,
-    0.211
+    -0.183,
+    0.182
    ],
    "verdict_sign": "NOT-SEPARABLE",
    "verdict_magnitude": "NOT-SEPARABLE",
@@ -173,23 +123,73 @@
    "frozen_label_stands": true
   },
   {
+   "arm": "buffer_k20",
+   "frozen_label": "NOT-SEPARABLE",
+   "frozen_label_published": false,
+   "median_delta_pp": 0.1,
+   "mean_z": 0.135,
+   "cells": 12,
+   "sign_cells": 12,
+   "cells_positive": 7,
+   "cells_negative": 5,
+   "null_mode": "exact",
+   "sign_p_worse": 0.80615,
+   "sign_p_better": 0.38721,
+   "mag_p_worse": 0.92578,
+   "mag_p_better": 0.07446,
+   "null_mean_z_band": [
+    -0.145,
+    0.144
+   ],
+   "verdict_sign": "NOT-SEPARABLE",
+   "verdict_magnitude": "NOT-SEPARABLE",
+   "verdict": "NOT-SEPARABLE",
+   "verdict_stable": true,
+   "frozen_label_stands": true
+  },
+  {
+   "arm": "buffer_k40",
+   "frozen_label": "REJECT",
+   "frozen_label_published": false,
+   "median_delta_pp": 0.42,
+   "mean_z": 0.408,
+   "cells": 12,
+   "sign_cells": 12,
+   "cells_positive": 8,
+   "cells_negative": 4,
+   "null_mode": "exact",
+   "sign_p_worse": 0.927,
+   "sign_p_better": 0.19385,
+   "mag_p_worse": 0.98145,
+   "mag_p_better": 0.0188,
+   "null_mean_z_band": [
+    -0.354,
+    0.353
+   ],
+   "verdict_sign": "NOT-SEPARABLE",
+   "verdict_magnitude": "NOT-SEPARABLE",
+   "verdict": "NOT-SEPARABLE",
+   "verdict_stable": true,
+   "frozen_label_stands": false
+  },
+  {
    "arm": "cost0",
    "frozen_label": "NOT-SEPARABLE",
    "frozen_label_published": false,
-   "median_delta_pp": 1.438,
-   "mean_z": 1.131,
+   "median_delta_pp": 1.12,
+   "mean_z": 1.156,
    "cells": 12,
    "sign_cells": 12,
-   "cells_positive": 12,
-   "cells_negative": 0,
+   "cells_positive": 11,
+   "cells_negative": 1,
    "null_mode": "exact",
-   "sign_p_worse": 1.0,
-   "sign_p_better": 0.00024,
-   "mag_p_worse": 1.0,
-   "mag_p_better": 0.00024,
+   "sign_p_worse": 0.99976,
+   "sign_p_better": 0.00317,
+   "mag_p_worse": 0.99976,
+   "mag_p_better": 0.00049,
    "null_mean_z_band": [
-    -0.712,
-    0.71
+    -0.84,
+    0.84
    ],
    "verdict_sign": "BETTER",
    "verdict_magnitude": "BETTER",
@@ -201,8 +201,8 @@
    "arm": "cost05",
    "frozen_label": "NOT-SEPARABLE",
    "frozen_label_published": false,
-   "median_delta_pp": 0.758,
-   "mean_z": 0.615,
+   "median_delta_pp": 0.615,
+   "mean_z": 0.574,
    "cells": 12,
    "sign_cells": 12,
    "cells_positive": 12,
@@ -213,8 +213,8 @@
    "mag_p_worse": 1.0,
    "mag_p_better": 0.00024,
    "null_mean_z_band": [
-    -0.387,
-    0.386
+    -0.408,
+    0.405
    ],
    "verdict_sign": "BETTER",
    "verdict_magnitude": "BETTER",
@@ -226,33 +226,33 @@
    "arm": "cost20",
    "frozen_label": "REJECT",
    "frozen_label_published": false,
-   "median_delta_pp": -1.35,
-   "mean_z": -1.065,
+   "median_delta_pp": -0.54,
+   "mean_z": -0.618,
    "cells": 12,
    "sign_cells": 12,
-   "cells_positive": 0,
-   "cells_negative": 12,
+   "cells_positive": 2,
+   "cells_negative": 10,
    "null_mode": "exact",
-   "sign_p_worse": 0.00024,
-   "sign_p_better": 1.0,
-   "mag_p_worse": 0.00024,
-   "mag_p_better": 1.0,
+   "sign_p_worse": 0.01929,
+   "sign_p_better": 0.99683,
+   "mag_p_worse": 0.00757,
+   "mag_p_better": 0.99268,
    "null_mean_z_band": [
-    -0.675,
-    0.674
+    -0.533,
+    0.533
    ],
-   "verdict_sign": "WORSE",
-   "verdict_magnitude": "WORSE",
-   "verdict": "WORSE",
+   "verdict_sign": "NOT-SEPARABLE",
+   "verdict_magnitude": "NOT-SEPARABLE",
+   "verdict": "NOT-SEPARABLE",
    "verdict_stable": true,
-   "frozen_label_stands": true
+   "frozen_label_stands": false
   },
   {
    "arm": "cost40",
    "frozen_label": "REJECT",
    "frozen_label_published": false,
-   "median_delta_pp": -3.242,
-   "mean_z": -3.05,
+   "median_delta_pp": -3.41,
+   "mean_z": -3.296,
    "cells": 12,
    "sign_cells": 12,
    "cells_positive": 0,
@@ -263,8 +263,8 @@
    "mag_p_worse": 0.00024,
    "mag_p_better": 1.0,
    "null_mean_z_band": [
-    -2.023,
-    2.019
+    -2.214,
+    2.212
    ],
    "verdict_sign": "WORSE",
    "verdict_magnitude": "WORSE",
@@ -275,16 +275,17 @@
  ],
  "n_arms": 10,
  "n_reject": 5,
- "n_reject_standing": 3,
+ "n_reject_standing": 2,
  "labels_overturned": [
-  "buffer_k10",
-  "buffer_k20",
+  "buffer_k02",
+  "buffer_k40",
   "cost0",
-  "cost05"
+  "cost05",
+  "cost20"
  ],
  "verdict": "SOME_REJECTS_STAND",
  "verdict_reasons": [
-  "3 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost20, cost40); the rest are inside sign noise and must not be read as findings"
+  "2 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings"
  ],
- "evidence_cutoff": "2026-11-27"
+ "evidence_cutoff": "2026-11-30"
 }

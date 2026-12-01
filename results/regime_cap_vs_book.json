@@ -1,20 +1,20 @@
 {
- "evidence_cutoff": "2026-11-27",
+ "evidence_cutoff": "2026-11-30",
  "clock": {
-  "cell": "RED_COOL",
-  "asof": "2026-11-27",
+  "cell": "RED_HOT",
+  "asof": "2026-11-30",
   "regime_state": "RED",
-  "regime_asof": "2026-11-27",
-  "days_in_state": 18
+  "regime_asof": "2026-11-30",
+  "days_in_state": 19
  },
  "ladder_cap": 0.2,
  "ladder_rule": "REGIME_GUARD v3 政体阶梯（RED 20%/ORANGE 50%/YELLOW 65%/GREEN 80%/GREEN×HOT 95%）",
  "engine": {
   "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）",
-  "as_of": "2026-11-27",
-  "close": 4.162,
-  "ma250": 4.6436,
-  "dd_from_250d_high": -0.1825,
+  "as_of": "2026-11-30",
+  "close": 4.183,
+  "ma250": 4.6416,
+  "dd_from_250d_high": -0.1784,
   "below_ma250": true,
   "is_major_bear": false,
   "position_cap": 0.8
@@ -52,61 +52,61 @@
   {
    "name": "COMPOSITE-CE-01",
    "kind": "ladder",
-   "deployed_weight": 0.9597,
-   "deployed_cny": 943225.96,
-   "equity_cny": 982830.47,
+   "deployed_weight": 0.96,
+   "deployed_cny": 951073.79,
+   "equity_cny": 990678.3,
    "status": "above_cap",
-   "gap_pp": 75.97,
-   "headroom_pp": -75.97,
+   "gap_pp": 76.0,
+   "headroom_pp": -76.0,
    "multiple_of_cap": 4.8,
-   "excess_cny": 746659.87
+   "excess_cny": 752938.13
   },
   {
    "name": "COMPOSITE-CE-02",
    "kind": "ladder",
-   "deployed_weight": 0.7982,
-   "deployed_cny": 780577.8,
-   "equity_cny": 977953.38,
+   "deployed_weight": 0.7991,
+   "deployed_cny": 785302.72,
+   "equity_cny": 982678.28,
    "status": "above_cap",
-   "gap_pp": 59.82,
-   "headroom_pp": -59.82,
-   "multiple_of_cap": 3.99,
-   "excess_cny": 584987.12
+   "gap_pp": 59.91,
+   "headroom_pp": -59.91,
+   "multiple_of_cap": 4.0,
+   "excess_cny": 588767.06
   },
   {
    "name": "ETF-BOOK (beta x vol target, own rule)",
    "kind": "own_rule",
-   "deployed_weight": 0.435,
-   "deployed_cny": 434655.7,
+   "deployed_weight": 0.4316,
+   "deployed_cny": 431339.9,
    "equity_cny": 1000000.0,
    "status": "own_rule",
-   "gap_pp": 23.5,
-   "headroom_pp": -23.5,
-   "multiple_of_cap": 2.17,
-   "excess_cny": 234655.7
+   "gap_pp": 23.16,
+   "headroom_pp": -23.16,
+   "multiple_of_cap": 2.16,
+   "excess_cny": 231339.9
   },
   {
    "name": "VOLATILITY-CE-01",
    "kind": "ladder",
-   "deployed_weight": 0.4053,
-   "deployed_cny": 401513.83,
-   "equity_cny": 990675.4,
+   "deployed_weight": 0.3538,
+   "deployed_cny": 350861.33,
+   "equity_cny": 991771.35,
    "status": "above_cap",
-   "gap_pp": 20.53,
-   "headroom_pp": -20.53,
-   "multiple_of_cap": 2.03,
-   "excess_cny": 203378.75
+   "gap_pp": 15.38,
+   "headroom_pp": -15.38,
+   "multiple_of_cap": 1.77,
+   "excess_cny": 152507.06
   },
   {
    "name": "ENGULF-CE-01",
    "kind": "ladder",
-   "deployed_weight": 0.1033,
-   "deployed_cny": 102110.57,
-   "equity_cny": 988834.31,
+   "deployed_weight": 0.052,
+   "deployed_cny": 51597.87,
+   "equity_cny": 991641.82,
    "status": "inside_cap",
-   "gap_pp": -9.67,
-   "headroom_pp": 9.67,
-   "multiple_of_cap": 0.52,
+   "gap_pp": -14.8,
+   "headroom_pp": 14.8,
+   "multiple_of_cap": 0.26,
    "excess_cny": 0.0
   },
   {
@@ -138,37 +138,35 @@
   "cap": 0.8,
   "n_compared": 6,
   "n_above": 1,
-  "total_excess_cny": 156961.58,
+  "total_excess_cny": 158531.15,
   "n_excess_measured": 1,
   "worst_above": {
    "name": "COMPOSITE-CE-01",
-   "deployed_weight": 0.9597,
-   "gap_pp": 15.97,
-   "excess_cny": 156961.58
+   "deployed_weight": 0.96,
+   "gap_pp": 16.0,
+   "excess_cny": 158531.15
   },
   "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）",
   "verdict": "ABOVE_CAP"
  },
  "last_day_moves": {
-  "date": "2026-11-27",
-  "prev_date": "2026-11-26",
+  "date": "2026-11-30",
+  "prev_date": "2026-11-27",
   "accounts": {
    "COMPOSITE-CE-01": {
-    "prev_weight": 0.9594,
+    "prev_weight": 0.9628,
     "entries": []
    },
    "COMPOSITE-CE-02": {
-    "prev_weight": 0.7354,
-    "entries": [
-     "159920"
-    ]
+    "prev_weight": 0.9339,
+    "entries": []
    },
    "DROUGHT-CE-01": {
     "prev_weight": 0.0,
     "entries": []
    },
    "ENGULF-CE-01": {
-    "prev_weight": 0.096,
+    "prev_weight": 0.2089,
     "entries": []
    },
    "NEEDLE-DE-01": {
@@ -176,7 +174,7 @@
     "entries": []
    },
    "VOLATILITY-CE-01": {
-    "prev_weight": 0.4033,
+    "prev_weight": 0.5108,
     "entries": []
    }
   }
@@ -187,7 +185,7 @@
   "n_compared": 6,
   "n_above": 3
  },
- "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 80%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 96.0%（超 76.0pp，是帽子的 4.80 倍）。该户上一交易日 95.9%。按帽子折算，已能折算的 3 户合计高出 1535026 元（其中 COMPOSITE-CE-01 一户 746660 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 80% 单户总仓位帽重判：还有 1/6 户在上方（最高 COMPOSITE-CE-01 仓位 96.0%，超 16.0pp）。按同一算法折算，已能折算的 1 户合计高出 156962 元（其中 COMPOSITE-CE-01 一户 156962 元）。",
+ "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 80%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 96.0%（超 76.0pp，是帽子的 4.80 倍）。该户上一交易日 96.3%。按帽子折算，已能折算的 3 户合计高出 1494212 元（其中 COMPOSITE-CE-01 一户 752938 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 80% 单户总仓位帽重判：还有 1/6 户在上方（最高 COMPOSITE-CE-01 仓位 96.0%，超 16.0pp）。按同一算法折算，已能折算的 1 户合计高出 158531 元（其中 COMPOSITE-CE-01 一户 158531 元）。",
  "engine_caps_seen": {
   "COMPOSITE-CE-01_paper.json": 0.8,
   "COMPOSITE-CE-02_paper.json": 0.8,

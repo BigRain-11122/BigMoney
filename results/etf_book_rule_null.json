@@ -15,13 +15,13 @@
  "rules_source": "scripts/etf_book_phase_atlas_arms.py::judge (imported, not copied)",
  "source": {
   "face": "results/etf_book_phase_atlas_arms.json",
-  "inputs_sha256": "2e3f0cb6ca3289a605b746ac49cabab61a46d0bd76597ad7dedb12b71fd329b8"
+  "inputs_sha256": "fe852962010a92e0e979ac1829e49ef90b84bfac0677cbfc2504352ae8f4f903"
  },
  "null": {
   "trials": 20000,
   "label_frequency": {
-   "NOT-SEPARABLE": 0.0353,
-   "REJECT": 0.9647
+   "NOT-SEPARABLE": 0.0366,
+   "REJECT": 0.9634
   },
   "shift_pp": 0.0,
   "band_source": "results/etf_book_phase_atlas_arms.json rows"
@@ -29,88 +29,88 @@
  "observed": [
   {
    "arm": "buffer_k05",
-   "median_delta_pp": 0.545,
+   "median_delta_pp": 0.08,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0353
+   "null_p_same_or_worse": 0.0366
   },
   {
    "arm": "cost05",
-   "median_delta_pp": 0.758,
+   "median_delta_pp": 0.615,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.0353
+   "null_p_same_or_worse": 0.0366
   },
   {
    "arm": "cost20",
-   "median_delta_pp": -1.35,
+   "median_delta_pp": -0.54,
    "cells_beyond_own_band": 0,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9647
+   "null_p_same_or_worse": 0.9634
   },
   {
    "arm": "cost40",
-   "median_delta_pp": -3.242,
+   "median_delta_pp": -3.41,
    "cells_beyond_own_band": 4,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9647
+   "null_p_same_or_worse": 0.9634
   },
   {
    "arm": "buffer_k10",
-   "median_delta_pp": 0.048,
-   "cells_beyond_own_band": 0,
-   "verdict": "REJECT",
-   "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9647
-  },
-  {
-   "arm": "buffer_k20",
-   "median_delta_pp": 0.16,
-   "cells_beyond_own_band": 0,
-   "verdict": "REJECT",
-   "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9647
-  },
-  {
-   "arm": "buffer_k02",
-   "median_delta_pp": -0.01,
+   "median_delta_pp": 0.23,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0353
+   "null_p_same_or_worse": 0.0366
+  },
+  {
+   "arm": "buffer_k20",
+   "median_delta_pp": 0.1,
+   "cells_beyond_own_band": 0,
+   "verdict": "NOT-SEPARABLE",
+   "verdict_published_on_arms_face": false,
+   "null_p_same_or_worse": 0.0366
+  },
+  {
+   "arm": "buffer_k02",
+   "median_delta_pp": -0.06,
+   "cells_beyond_own_band": 0,
+   "verdict": "REJECT",
+   "verdict_published_on_arms_face": false,
+   "null_p_same_or_worse": 0.9634
   },
   {
    "arm": "buffer_k40",
    "median_delta_pp": 0.42,
    "cells_beyond_own_band": 0,
-   "verdict": "NOT-SEPARABLE",
+   "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.0353
+   "null_p_same_or_worse": 0.9634
   },
   {
    "arm": "buffer_k05_cost20",
-   "median_delta_pp": -1.533,
+   "median_delta_pp": -1.732,
    "cells_beyond_own_band": 0,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9647
+   "null_p_same_or_worse": 0.9634
   },
   {
    "arm": "cost0",
-   "median_delta_pp": 1.438,
+   "median_delta_pp": 1.12,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.0353
+   "null_p_same_or_worse": 0.0366
   }
  ],
  "verdict": "REJECT_IS_THE_DEFAULT",
  "verdict_reasons": [
-  "an effect-free panel reads REJECT 96.5% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.5%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.5x smaller than one sigma (2.03pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction"
+  "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.7x smaller than one sigma (2.06pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction"
  ],
- "evidence_cutoff": "2026-11-27"
+ "evidence_cutoff": "2026-11-30"
 }

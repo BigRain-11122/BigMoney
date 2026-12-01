@@ -1,11 +1,11 @@
 {
  "face": "etf_book_cash_caliber_band",
- "asof": "2026-11-30T06:15:33",
- "evidence_cutoff": "2026-11-27",
+ "asof": "2026-12-01T06:15:44",
+ "evidence_cutoff": "2026-11-30",
  "window": {
   "start": "2020-01-03",
-  "end": "2026-11-27",
-  "bars": 1672
+  "end": "2026-11-30",
+  "bars": 1673
  },
  "question": "the ticket prints -50.81bp between one session's quote and a net window roll, and calls them 'same caliber' within 1bp -- is that band a state the page can reach, and what is the gap made of?",
  "criteria_frozen": {
@@ -17,50 +17,50 @@
   "split_only": "commission and rate difference are printed side by side; they are never added into a single 'the market pays less' number"
  },
  "readings": {
-  "window_net_pct": 1.769,
-  "published_net_pct": 1.769,
-  "control_error_bp": 0.0001,
-  "window_gross_pct": 2.0156,
-  "commission_drag_pp": 0.2466,
-  "quote_pct": 1.47,
-  "quote_date": "2026-11-27",
+  "window_net_pct": 1.7685,
+  "published_net_pct": 1.7685,
+  "control_error_bp": 0.0008,
+  "window_gross_pct": 2.015,
+  "commission_drag_pp": 0.2464,
+  "quote_pct": 1.285,
+  "quote_date": "2026-11-30",
   "band": {
-   "bars": 1672,
-   "share_within_band_pct": 1.256,
-   "median_abs_gap_bp": 33.559,
-   "p10_abs_gap_bp": 6.059,
-   "p90_abs_gap_bp": 89.941,
-   "band_covering_50pct_bp": 33.559,
-   "band_covering_90pct_bp": 89.941,
-   "mean_signed_gap_bp": -4.366
+   "bars": 1673,
+   "share_within_band_pct": 1.375,
+   "median_abs_gap_bp": 33.495,
+   "p10_abs_gap_bp": 6.005,
+   "p90_abs_gap_bp": 90.003,
+   "band_covering_50pct_bp": 33.495,
+   "band_covering_90pct_bp": 90.003,
+   "mean_signed_gap_bp": -4.343
   },
   "band_net_basis": {
-   "bars": 1672,
-   "share_within_band_pct": 2.033,
-   "median_abs_gap_bp": 29.6,
-   "p10_abs_gap_bp": 5.6,
-   "p90_abs_gap_bp": 89.4,
-   "band_covering_50pct_bp": 29.6,
-   "band_covering_90pct_bp": 89.4,
-   "mean_signed_gap_bp": 20.293
+   "bars": 1673,
+   "share_within_band_pct": 2.032,
+   "median_abs_gap_bp": 29.649,
+   "p10_abs_gap_bp": 5.649,
+   "p90_abs_gap_bp": 89.351,
+   "band_covering_50pct_bp": 29.649,
+   "band_covering_90pct_bp": 89.351,
+   "mean_signed_gap_bp": 20.301
   },
   "band_last_60_bars": {
    "bars": 60,
    "share_within_band_pct": 0.0,
-   "median_abs_gap_bp": 64.309,
-   "p10_abs_gap_bp": 54.559,
-   "p90_abs_gap_bp": 100.059,
-   "band_covering_50pct_bp": 64.309,
-   "band_covering_90pct_bp": 100.059,
-   "mean_signed_gap_bp": -72.976
+   "median_abs_gap_bp": 64.245,
+   "p10_abs_gap_bp": 54.495,
+   "p90_abs_gap_bp": 99.995,
+   "band_covering_50pct_bp": 64.245,
+   "band_covering_90pct_bp": 99.995,
+   "mean_signed_gap_bp": -72.537
   },
   "split": {
    "readable": true,
-   "total_vs_net_bp": -29.9,
-   "commission_bp": 24.659,
-   "rate_difference_vs_gross_bp": -54.559,
+   "total_vs_net_bp": -48.351,
+   "commission_bp": 24.644,
+   "rate_difference_vs_gross_bp": -72.995,
    "recombines": true,
-   "commission_share_of_total_pct": 82.47,
+   "commission_share_of_total_pct": 50.97,
    "merged": false,
    "rule": "两个部分分别印，不相加：一个是车辆成本，一个是利率差"
   }
@@ -77,7 +77,7 @@
   "the band is measured against a FIXED reference (the window's own rate); a real forward ticket would compare against a trailing window that moves, which would narrow the daily gap for a drifting rate regime and is not measured here",
   "the quote is one session's close, gross; the reference is the same window's roll, so the rate part is like-for-like and the commission part is the vehicle's own fee schedule, not a broker bill",
   "the 1bp band is a frozen constant in the ticket; this face measures how often the asset reaches it, it does not change the ticket",
-  "1672 repo bars, 0 missing quotes on the window"
+  "1673 repo bars, 0 missing quotes on the window"
  ],
- "elapsed_sec": 0.52
+ "elapsed_sec": 0.49
 }

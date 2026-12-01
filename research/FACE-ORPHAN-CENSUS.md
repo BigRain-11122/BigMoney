@@ -1,20 +1,20 @@
 # Cited faces: what a clone can open, and what points nowhere
 
-generated 2026-11-28T06:23:36+08:00 | evidence_cutoff 2026-11-28 | machine bm-c
+generated 2026-12-01T06:22:25+08:00 | evidence_cutoff 2026-12-01 | machine bm-c
 
 **Verdict: `EVERY_CITED_FACE_IS_IN_GIT_OR_MACHINE_LOCAL_BY_DESIGN`**
 
-1583 face paths are literally named by a committed reader. 1410 are on disk and in git, 30 are machine-local by `.gitignore` policy, and **0 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
+1683 face paths are literally named by a committed reader. 1496 are on disk and in git, 32 are machine-local by `.gitignore` policy, and **0 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
 
-Citations live inside a `selftest` / `test_*` / `*_fixture` function are excluded (24 paths): those readers are exercising their own missing-input branch with a path that *must* not exist, and publishing it would be the wrong fix. Without that exclusion this census reported 167 "dead pointers", and the first draft counted `a.json` and `deadbeef.json` as evidence.
+Citations live inside a `selftest` / `test_*` / `*_fixture` function are excluded (27 paths): those readers are exercising their own missing-input branch with a path that *must* not exist, and publishing it would be the wrong fix. Without that exclusion this census reported 167 "dead pointers", and the first draft counted `a.json` and `deadbeef.json` as evidence.
 
 | state | count | reading |
 |---|---|---|
-| TRACKED | 1410 | clone opens it |
-| IGNORED | 30 | machine-local by policy, never published |
-| NEGATIVE_FIXTURE | 24 | named only by a test — must be missing |
-| DOCUMENTED_EXAMPLE | 10 | named only inside a usage line / docstring |
-| FIXTURE_LITERAL | 91 | a string inside a data literal, never an `open()` argument |
+| TRACKED | 1496 | clone opens it |
+| IGNORED | 32 | machine-local by policy, never published |
+| NEGATIVE_FIXTURE | 27 | named only by a test — must be missing |
+| DOCUMENTED_EXAMPLE | 12 | named only inside a usage line / docstring |
+| FIXTURE_LITERAL | 98 | a string inside a data literal, never an `open()` argument |
 | TEMPLATE_PLACEHOLDER | 14 | the *shape* of a name (`REPORT-YYYYMMDD.md`) |
 | ROUND_ARTIFACT | 0 | `_r####bm?` round bookkeeping |
 | MACHINE_SCOPED | 0 | another machine's local state |

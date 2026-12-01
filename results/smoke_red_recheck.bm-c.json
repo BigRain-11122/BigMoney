@@ -1,18 +1,18 @@
 {
  "schema": "smoke-red-recheck/v1",
  "machine_id": "bm-c",
- "generated": "2026-11-30T06:10:50+0800",
+ "generated": "2026-12-01T06:03:20+0800",
  "source_triage": "results/smoke_red_triage.json",
- "source_ts": "2026-11-30T05:39:55",
+ "source_ts": "2026-12-01T05:50:00",
  "budget_sec": 420.0,
- "elapsed_sec": 0.2,
- "legs": 0,
+ "elapsed_sec": 13.0,
+ "legs": 11,
  "still_red": 0,
- "now_green": 0,
+ "now_green": 3,
  "green_but_mapping_guessed": 0,
  "guessed_rows": 0,
  "counts": {
-  "GREEN": 0,
+  "GREEN": 3,
   "GREEN_ENTRY_GUESSED": 0,
   "RED_CONTRADICTION": 0,
   "RED_STALE": 0,
@@ -21,9 +21,161 @@
   "RED_OTHER": 0,
   "RED_SILENT": 0,
   "RED_MAPPING_GUESS": 0,
-  "NO_CHECK_ENTRY": 0,
+  "NO_CHECK_ENTRY": 8,
   "NOT_RUN": 0
  },
  "newly_dirty_paths": [],
- "rows": []
+ "rows": [
+  {
+   "leg": "product: the discount subset sits on the ledger's own line (r1528)",
+   "face": "etf_book_positions",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "r1528",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_positions.py",
+   "verdict": "GREEN",
+   "argv": [
+    "--check"
+   ],
+   "rc": 0,
+   "line": "CHECK_OK: PRINTED_ROWS_REBUILD_THE_BOOK (results/etf_book_positions.json, 0 gap row(s), ledger 17 bar(s))",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_positions (position ledger and base divergence re-derived)",
+   "face": "etf_book_positions",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "position ledger and base divergence re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_positions.py",
+   "verdict": "GREEN",
+   "argv": [
+    "check"
+   ],
+   "rc": 0,
+   "line": "CHECK_OK: PRINTED_ROWS_REBUILD_THE_BOOK (results/etf_book_positions.json, 0 gap row(s), ledger 17 bar(s))",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: the sheet's swap-section freshness is re-derived, not remembered",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the sheet's swap-section freshness is re-derived, not remembered",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: etf_book_promotion_provenance (census re-derives from the vote)",
+   "face": "etf_book_promotion_provenance",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "census re-derives from the vote",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_promotion_provenance.py",
+   "verdict": "GREEN",
+   "argv": [
+    "--check"
+   ],
+   "rc": 0,
+   "line": "CHECK_OK 13 promoted rows, 11 distinct things, 4 mechanisms, re-derived from results/etf_book_year_gate_vote.json",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the sheet prints what the price did after a reading like today's",
+   "face": null,
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "product: the sheet prints what the price did after a reading like today's",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the expectation table's rows name the ruler that priced each one",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the CEO page carries today's market risk tape",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the CEO page carries today's market risk tape",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the floor this cap is priced against is the one the ruler face and the ledger publish",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the floor this cap is priced against is the one the ruler face and the ledger publish",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page names the board session the premium section never captured",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the page names the board session the premium section never captured",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the trades between the target and the executed book reconcile to the sheet's cash",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the trades between the target and the executed book reconcile to the sheet's cash",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  }
+ ]
 }

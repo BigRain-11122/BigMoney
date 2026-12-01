@@ -4,13 +4,13 @@
  "conflicts": [],
  "row": {
   "decision_date": "2026-12-09",
-  "evidence_cutoff": "2026-11-27",
-  "order_k": 0.435003,
-  "permission_k": 0.435003,
+  "evidence_cutoff": "2026-11-30",
+  "order_k": 0.431646,
+  "permission_k": 0.431646,
   "cut_k": 0.0,
   "size_cny": {
-   "ordered": 434656.0,
-   "permitted": 434656.0,
+   "ordered": 431340.0,
+   "permitted": 431340.0,
    "refused": 0.0,
    "nav": 1000000.0
   },
@@ -29,22 +29,22 @@
   "gate": {
    "held_book": "nobond_vt08_adopted",
    "held_verdict": "CONDITIONAL",
-   "held_top2_share": 0.7345,
-   "held_top2_share_full_years_only": 0.7278,
+   "held_top2_share": 0.7135,
+   "held_top2_share_full_years_only": 0.7169,
    "held_note": "this is the overlay book the desk actually holds; the ticket arm below is a different object",
    "ticket_arm_verdict": "ADMIT",
-   "ticket_arm_top2_share": 0.6824,
-   "ticket_arm_top2_share_full_years_only": 0.7757,
+   "ticket_arm_top2_share": 0.6661,
+   "ticket_arm_top2_share_full_years_only": 0.7759,
    "capped_arm_verdict": "ADMIT",
-   "capped_arm_top2_share": 0.6679,
+   "capped_arm_top2_share": 0.6513,
    "implementable_arm_verdict": "ADMIT",
-   "cap_binding_share": 0.3269,
+   "cap_binding_share": 0.3273,
    "gate_flips": false,
-   "top2_share_delta_pp": -1.45,
-   "cagr_delta_pp": -0.31
+   "top2_share_delta_pp": -1.48,
+   "cagr_delta_pp": -0.32
   },
   "verdict": "NO_CUT_OWED",
-  "sentence": "on 2026-12-09 the ticket orders k=0.435003 under a permission of 0.435003: no cut is owed, so the only question left is whether the next decision bar re-sizes over the floor (it does unless the same trim is applied there); filling this sheet one open late costs about 929 CNY of NAV on 1,000,000 (median over 420 sheets; waiting helped on 41% of them, t=-4.56), and this sheet owes no trim at all, so being a day late is the only price on it; today-or-wait: NOTHING_OWED_TODAY (cheapest at k=0, +0 CNY vs today)",
+  "sentence": "on 2026-12-09 the ticket orders k=0.431646 under a permission of 0.431646: no cut is owed, so the only question left is whether the next decision bar re-sizes over the floor (it does unless the same trim is applied there); filling this sheet one open late costs about 1,113 CNY of NAV on 1,000,000 (median over 420 sheets; waiting helped on 41% of them, t=-4.56), and this sheet owes no trim at all, so being a day late is the only price on it; today-or-wait: NOTHING_OWED_TODAY (cheapest at k=0, +0 CNY vs today)",
   "late_sheet": {
    "status": "OK",
    "face": "results/etf_book_late_sheet_price.json",
@@ -52,11 +52,11 @@
    "verdict": "MEAN_IS_PRICED_EACH_SHEET_IS_NOT",
    "capital_cny": 1000000.0,
    "events": 420,
-   "median_cny_one_sheet": -929.1796775963032,
-   "mean_bps_one_sheet": -11.99754217734595,
-   "t": -4.562446075953977,
-   "share_late_helps": 0.4142857142857143,
-   "aggregate_pp_per_year": -1.8800000000000012,
+   "median_cny_one_sheet": -1113.0047813069878,
+   "mean_bps_one_sheet": -11.942497567073792,
+   "t": -4.555624751641298,
+   "share_late_helps": 0.40714285714285714,
+   "aggregate_pp_per_year": -1.9000000000000004,
    "note": "this is one sheet's price on the face's stated capital, not the aggregate arm; on this book the per-sheet prices add up to that arm exactly"
   },
   "do_or_wait": {
@@ -79,53 +79,53 @@
     },
     {
      "k": 1,
-     "mean_cny": -1786.0584921749241,
+     "mean_cny": -1784.1502247314684,
      "carry_cny": 0.0,
-     "cost_cny_vs_today": 1786.06,
-     "t": -4.562446075953962,
-     "share_late_helps": 0.4142857142857143,
+     "cost_cny_vs_today": 1784.15,
+     "t": -4.555624751641277,
+     "share_late_helps": 0.40714285714285714,
      "separable_from_zero": true
     },
     {
      "k": 2,
-     "mean_cny": -2592.2480834509765,
+     "mean_cny": -2572.4608109791607,
      "carry_cny": 0.0,
-     "cost_cny_vs_today": 2592.25,
-     "t": -4.783805305959656,
-     "share_late_helps": 0.41904761904761906,
+     "cost_cny_vs_today": 2572.46,
+     "t": -4.74372137120533,
+     "share_late_helps": 0.4119047619047619,
      "separable_from_zero": true
     },
     {
      "k": 3,
-     "mean_cny": -2789.5959654595636,
+     "mean_cny": -2811.6100826582933,
      "carry_cny": 0.0,
-     "cost_cny_vs_today": 2789.6,
-     "t": -4.13529726791177,
-     "share_late_helps": 0.4380952380952381,
+     "cost_cny_vs_today": 2811.61,
+     "t": -4.185340530798043,
+     "share_late_helps": 0.42857142857142855,
      "separable_from_zero": true
     },
     {
      "k": 5,
-     "mean_cny": -3922.0868668994003,
+     "mean_cny": -4026.598783512961,
      "carry_cny": 0.0,
-     "cost_cny_vs_today": 3922.09,
-     "t": -4.200576609638302,
-     "share_late_helps": 0.41904761904761906,
+     "cost_cny_vs_today": 4026.6,
+     "t": -4.32849506630079,
+     "share_late_helps": 0.4166666666666667,
      "separable_from_zero": true
     },
     {
      "k": 10,
-     "mean_cny": -3845.066102857964,
+     "mean_cny": -3933.4228882331267,
      "carry_cny": 0.0,
-     "cost_cny_vs_today": 3845.07,
-     "t": -2.1441181656972828,
-     "share_late_helps": 0.4473684210526316,
+     "cost_cny_vs_today": 3933.42,
+     "t": -2.252284546142598,
+     "share_late_helps": 0.44630071599045346,
      "separable_from_zero": true
     }
    ]
   }
  },
  "face": "etf_book_decision_line",
- "asof": "2026-11-28T11:28:52+0800",
+ "asof": "2026-12-01T01:50:31+0800",
  "elapsed_sec": 0.0
 }

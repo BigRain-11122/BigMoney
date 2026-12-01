@@ -1,6 +1,6 @@
 {
  "report_date": "2026-12-01",
- "generated_at": "2026-12-01 05:17:43",
+ "generated_at": "2026-12-01 09:04:05",
  "combat": {
   "paper_summary": {
    "traders": 6,
@@ -294,20 +294,20 @@
   "md_link": "../live_usage/LIVE-2026-12-01.md"
  },
  "rd": {
-  "commits_24h": 75,
-  "result_jsons_landed_24h": 409,
-  "digests_landed_24h": 1,
-  "prereg_md_touched_24h": 172,
+  "commits_24h": 69,
+  "result_jsons_landed_24h": 403,
+  "digests_landed_24h": 3,
+  "prereg_md_touched_24h": 168,
   "compute_audit_latest": {
-   "ts": "2026-12-01 04:20:58",
-   "py_cpu_pct": 0.0,
+   "ts": "2026-12-01 07:37:28",
+   "py_cpu_pct": 5.0,
    "flags": [
     "pool_starvation",
     "supply_floor"
    ],
    "verdict": "FLAG:pool_starvation,supply_floor"
   },
-  "watermark_verdict": "py_low_with_work_cands",
+  "watermark_verdict": "insufficient_history",
   "pool_keys_n": 6,
   "batch_in_flight": true
  },
@@ -829,29 +829,13 @@
     "supply_why": null
    },
    "bm-c": {
-    "latest_ts": "2026-12-01 04:20:58",
-    "py_pct": 0.0,
-    "cpu_pct": 74.0,
+    "latest_ts": "2026-12-01 07:37:28",
+    "py_pct": 5.0,
+    "cpu_pct": 44.0,
     "ready": 0,
-    "streak_min": 14118.4,
+    "streak_min": 14314.9,
     "verdict": "FLAG:pool_starvation,supply_floor",
     "py_series_tail": [
-     [
-      "06:15",
-      11.1
-     ],
-     [
-      "07:04",
-      5.1
-     ],
-     [
-      "08:44",
-      0.2
-     ],
-     [
-      "13:40",
-      6.8
-     ],
      [
       "14:35",
       5.2
@@ -883,9 +867,25 @@
      [
       "04:20",
       0.0
+     ],
+     [
+      "06:01",
+      0.1
+     ],
+     [
+      "06:06",
+      0.5
+     ],
+     [
+      "06:12",
+      0.1
+     ],
+     [
+      "07:37",
+      5.0
      ]
     ],
-    "today_samples": 3,
+    "today_samples": 7,
     "today_floor_ok": 0,
     "today_sla_flags": 0,
     "today_supply_gap_flags": 0,
@@ -1039,7 +1039,7 @@
      "readable": true,
      "window_min": 60.0,
      "audit_batches": 0,
-     "audit_ts": "2026-12-01 04:20:58"
+     "audit_ts": "2026-12-01 07:37:28"
     }
    }
   },
@@ -1874,7 +1874,7 @@
  },
  "lane_authority": {
   "present": true,
-  "as_of": "2026-12-01T05:17:41",
+  "as_of": "2026-12-01T06:12:26",
   "verdict": "attention",
   "observer": "bm-c",
   "sentence": "以本机 bm-c 的盘为基准：15 条在役车道的数字全都落在本机盘上，其中 15 条有署名可核实。",
@@ -1911,7 +1911,7 @@
  },
  "lane_window": {
   "present": true,
-  "as_of": "2026-12-01T05:17:41",
+  "as_of": "2026-12-01T06:12:26",
   "n": 2,
   "windows": [
    {
@@ -1946,10 +1946,10 @@
   "verdict": "OPEN_SILENCE",
   "threshold_min": 90,
   "window_days": 3,
-  "median_gap_min": 26.0,
-  "rounds_in_window": 51,
+  "median_gap_min": 27.0,
+  "rounds_in_window": 36,
   "rounds_in_ledger": 1624,
-  "gaps_over_threshold_count": 5,
+  "gaps_over_threshold_count": 4,
   "longest_silence": {
    "from": "2026-11-29T04:26",
    "gap_high_min": 1423.0,
@@ -1960,23 +1960,14 @@
    "unexplained_low_min": 1414.0
   },
   "open_gap": {
-   "gap_high_min": 1241.6,
-   "gap_low_min": 1232.6,
+   "gap_high_min": 1572.5,
+   "gap_low_min": 1563.5,
    "quiet_window_min": 0.0,
    "since": "2026-11-30T04:00",
-   "unexplained_high_min": 1241.6,
-   "unexplained_low_min": 1232.6
+   "unexplained_high_min": 1572.5,
+   "unexplained_low_min": 1563.5
   },
   "gaps_over_threshold": [
-   {
-    "from": "2026-11-28T03:32",
-    "gap_high_min": 96.9,
-    "gap_low_min": 87.9,
-    "quiet_window_min": 0.0,
-    "to": "2026-11-28T05:00",
-    "unexplained_high_min": 96.9,
-    "unexplained_low_min": 87.9
-   },
    {
     "from": "2026-11-28T13:00",
     "gap_high_min": 129.0,
@@ -2015,7 +2006,7 @@
    }
   ],
   "evidence_cutoff": "2026-11-30",
-  "generated": "2026-12-01T00:41:37",
+  "generated": "2026-12-01T06:12:28",
   "silence_verdict": "OPEN_SILENCE",
   "lane_tasks": {
    "absent": [],
@@ -2036,7 +2027,7 @@
    "verdict": "LANE_ENABLED",
    "why": "every probeable lane task is switched on; the silence (if any) is not a switch"
   },
-  "sentence": "bm-c：窗内 51 轮 / 3 天，相邻间隔中位数 26.0 分钟，超过 90 分钟且无解释的空档 5 处；最长静默 2026-11-29T04:26 → 2026-11-30T04:00（1414.0–1423.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-11-30T04:00 起（未解释 1232.6–1241.6 分钟）。"
+  "sentence": "bm-c：窗内 36 轮 / 3 天，相邻间隔中位数 27.0 分钟，超过 90 分钟且无解释的空档 4 处；最长静默 2026-11-29T04:26 → 2026-11-30T04:00（1414.0–1423.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-11-30T04:00 起（未解释 1563.5–1572.5 分钟）。"
  },
  "cap_vs_book": {
   "status": "ok",
@@ -2058,16 +2049,16 @@
   "trim_toll": {
    "status": "ok",
    "source": "results/etf_book_cap_trim_toll.json",
-   "sentence": "帽子的价目表：沿 β 面 69 个窗里 24 个超帽、累计多拿 2,582,213 元，严格跟着帽子卖光再买回付 4,132 元，净值的 0.41%；今天这笔要卖 19,543 元（144 手整手·往返 31 元），还不到帽子自己的噪声带 58,920 元（±5.9pp），按日读数属尺子分辨率以内（trim 账截止 2026-11-24）",
+   "sentence": "帽子的价目表：沿 β 面 69 个窗里 24 个超帽、累计多拿 2,631,404 元，严格跟着帽子卖光再买回付 4,210 元，净值的 0.42%；今天这笔要卖 19,543 元（144 手整手·往返 31 元），还不到帽子自己的噪声带 58,920 元（±5.9pp），按日读数属尺子分辨率以内（trim 账截止 2026-11-24）",
    "evidence_cutoff": "2026-11-24",
-   "generated": "2026-11-30T08:55:53",
+   "generated": "2026-12-01T06:20:14",
    "verdict_day": "TRIM_IS_INSIDE_THE_RULER",
    "verdict_path": "CAP_BINDS_SOME_WINDOWS",
    "trim_cny": 19543.03,
    "band_cny": 58920.0,
    "band_pp": 5.892,
    "round_trip_cny": 31.27,
-   "path_toll_cny": 4131.54,
+   "path_toll_cny": 4210.25,
    "lots_total": 144,
    "inside_band": true
   }
@@ -2312,7 +2303,81 @@
    }
   ],
   "feed_status": "current",
-  "feed_lag_days": 0
+  "feed_lag_days": 0,
+  "holder_patience": {
+   "present": true,
+   "path": "results/etf_book_holder_patience.json",
+   "generated": "2026-11-30T22:33:01+08:00",
+   "cutoff": "2026-11-30",
+   "grid_size": 5,
+   "lag0": {
+    "verdict": "EVERY_RULE_IN_THE_GRID_COSTS",
+    "hold_cagr": 0.113747,
+    "hold_maxdd": -0.102129,
+    "bars": 1673,
+    "n_rules": 20,
+    "n_fired": 8,
+    "light": {
+     "rule": "stop10_newhigh",
+     "gap_pp": -0.1109,
+     "follower_maxdd": -0.102129
+    },
+    "worst": {
+     "rule": "stop5_never",
+     "gap_pp": -12.4,
+     "share_out_pct": 99.1
+    },
+    "deepest_follower": {
+     "rule": "stop5_newhigh",
+     "follower_maxdd": -0.147462
+    }
+   },
+   "lag1": {
+    "verdict": "EVERY_RULE_IN_THE_GRID_COSTS",
+    "hold_cagr": 0.103457,
+    "hold_maxdd": -0.098561,
+    "bars": 1673,
+    "n_rules": 20,
+    "n_fired": 4,
+    "light": {
+     "rule": "stop5_cool63",
+     "gap_pp": -2.4064,
+     "follower_maxdd": -0.096403
+    },
+    "worst": {
+     "rule": "stop5_never",
+     "gap_pp": -11.371,
+     "share_out_pct": 99.1
+    },
+    "deepest_follower": {
+     "rule": "stop5_cool21",
+     "follower_maxdd": -0.133444
+    }
+   },
+   "pre2020": {
+    "window": [
+     "2015-01-01",
+     "2019-12-31"
+    ],
+    "start": "2015-01-06",
+    "end": "2019-12-31",
+    "years": 4.98,
+    "hold_cagr": 0.059787,
+    "hold_maxdd": -0.160649,
+    "verdict": "SOME_STOP_HELPS",
+    "n_rules": 20,
+    "n_fired": 16,
+    "best_rule": "stop10_cool63",
+    "best_gap_pp": 0.4813,
+    "worst_rule": "stop12_never",
+    "worst_gap_pp": -6.1751,
+    "path": "results/etf_book_holder_patience_pre2020.json",
+    "generated": "2026-11-30T23:08:45",
+    "cutoff": "2026-11-30"
+   },
+   "pre2020_present": true,
+   "pre2020_note": null
+  }
  },
  "canon_refs": [
   "T-75 ticket (O-20260926-0940)",

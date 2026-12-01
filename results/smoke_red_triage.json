@@ -1,17 +1,151 @@
 {
- "source_ts": "2026-11-30T05:39:55",
- "legs": 821,
- "pass": 821,
- "fail": 0,
+ "source_ts": "2026-12-01T05:50:00",
+ "legs": 827,
+ "pass": 816,
+ "fail": 11,
  "unverified": 0,
  "counts": {
   "EXCEPTION": 0,
   "SUBCHAIN_FAILED": 0,
-  "CONTRADICTION": 0,
-  "STALE_OR_MISSING": 0,
-  "UNCLASSIFIED": 0
+  "CONTRADICTION": 3,
+  "STALE_OR_MISSING": 1,
+  "UNCLASSIFIED": 7
  },
- "rows": [],
- "fix_order": [],
+ "rows": [
+  {
+   "leg": "product: the discount subset sits on the ledger's own line (r1528)",
+   "subject": "r1528",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=1 | CHECK_FAIL: base_divergence_total_cny, transition_status, transition_legs, trans"
+  },
+  {
+   "leg": "product: etf_book_positions (position ledger and base divergence re-derived)",
+   "subject": "position ledger and base divergence re-derived",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=1 | CHECK_FAIL: base_divergence_total_cny, transition_status, transition_legs, trans"
+  },
+  {
+   "leg": "product: the sheet's swap-section freshness is re-derived, not remembered",
+   "subject": "product: the sheet's swap-section freshness is re-derived, not remembered",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "section=True live=FRESH"
+  },
+  {
+   "leg": "product: etf_book_promotion_provenance (census re-derives from the vote)",
+   "subject": "census re-derives from the vote",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=2 | STALE results/etf_book_year_gate_vote.json bytes moved (39650bb358f1 -> d5d4b1be"
+  },
+  {
+   "leg": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "subject": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "ticket's restated bars are not the ledger's own restatements; sheet omits nav_published=0.98862169 for 2026-11-27; sheet omits nav_settled=0.98862317 for 2026-11-27"
+  },
+  {
+   "leg": "product: the sheet prints what the price did after a reading like today's",
+   "subject": "product: the sheet prints what the price did after a reading like today's",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "the producer's forward sentence is dropped or rewritten; 510760 bucket disagrees with its producer; 510760 bucket mean disagrees with its producer; 510760 forward mean is not printed; 510760 t is not printed; 512040 buck"
+  },
+  {
+   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "subject": "product: the expectation table's rows name the ruler that priced each one",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "an identity arm failed: {'ticket 12.78% reproduced on its own ruler': -0.01, 'card 9.60% reproduced on its own ruler': 0.36, 'card 18.35% (2024+) reproduced on its own ruler': 0.4}"
+  },
+  {
+   "leg": "product: the CEO page carries today's market risk tape",
+   "subject": "product: the CEO page carries today's market risk tape",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "dtgc recomputed bar 2026-11-26 not the published bar; dtgc page says 0 members, panel holds 5; dtgc publishes its own bar 2026-11-30 but the panel ends 2026-11-26"
+  },
+  {
+   "leg": "product: the floor this cap is priced against is the one the ruler face and the ledger publish",
+   "subject": "product: the floor this cap is priced against is the one the ruler face and the ledger publish",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "etf_book_size_rulers_decision.json says floor 0.435003, floor_memory priced 0.431646"
+  },
+  {
+   "leg": "product: the page names the board session the premium section never captured",
+   "subject": "product: the page names the board session the premium section never captured",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "page does not print the board hole; page freezes the numbers at a session that is not the board's newest"
+  },
+  {
+   "leg": "product: the trades between the target and the executed book reconcile to the sheet's cash",
+   "subject": "product: the trades between the target and the executed book reconcile to the sheet's cash",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "ticket's exec_delta is not what this bar's own faces produce: declaration {'bar': '2026-11-30', 'from_bar': '2026-11-27', 'actions': 0, 'status': 'UNEXPLAINED_TARGET_WITHOUT_TRADES', 'vanished': [], 'appeared': [], 'lots"
+  }
+ ],
+ "fix_order": [
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: the discount subset sits on the ledger's own line (r1528)",
+   "detail": "exit=1 | CHECK_FAIL: base_divergence_total_cny, transition_status, transition_legs, trans"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: etf_book_positions (position ledger and base divergence re-derived)",
+   "detail": "exit=1 | CHECK_FAIL: base_divergence_total_cny, transition_status, transition_legs, trans"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: the sheet prints what the price did after a reading like today's",
+   "detail": "the producer's forward sentence is dropped or rewritten; 510760 bucket disagrees with its producer; 510760 bucket mean disagrees with its producer; 510760 forward mean is not printed; 510760 t is not printed; 512040 buck"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_promotion_provenance (census re-derives from the vote)",
+   "detail": "exit=2 | STALE results/etf_book_year_gate_vote.json bytes moved (39650bb358f1 -> d5d4b1be"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the sheet's swap-section freshness is re-derived, not remembered",
+   "detail": "section=True live=FRESH"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "detail": "ticket's restated bars are not the ledger's own restatements; sheet omits nav_published=0.98862169 for 2026-11-27; sheet omits nav_settled=0.98862317 for 2026-11-27"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "detail": "an identity arm failed: {'ticket 12.78% reproduced on its own ruler': -0.01, 'card 9.60% reproduced on its own ruler': 0.36, 'card 18.35% (2024+) reproduced on its own ruler': 0.4}"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the CEO page carries today's market risk tape",
+   "detail": "dtgc recomputed bar 2026-11-26 not the published bar; dtgc page says 0 members, panel holds 5; dtgc publishes its own bar 2026-11-30 but the panel ends 2026-11-26"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the floor this cap is priced against is the one the ruler face and the ledger publish",
+   "detail": "etf_book_size_rulers_decision.json says floor 0.435003, floor_memory priced 0.431646"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the page names the board session the premium section never captured",
+   "detail": "page does not print the board hole; page freezes the numbers at a session that is not the board's newest"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the trades between the target and the executed book reconcile to the sheet's cash",
+   "detail": "ticket's exec_delta is not what this bar's own faces produce: declaration {'bar': '2026-11-30', 'from_bar': '2026-11-27', 'actions': 0, 'status': 'UNEXPLAINED_TARGET_WITHOUT_TRADES', 'vanished': [], 'appeared': [], 'lots"
+  }
+ ],
  "legs_face": "logs/smoke_legs.json"
 }

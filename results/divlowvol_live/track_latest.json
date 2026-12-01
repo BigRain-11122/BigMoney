@@ -1,10 +1,13 @@
 {
  "benchmark": {
-  "n": 0,
-  "ret_pct": null,
+  "n": 5036,
+  "ret_pct": 0.0,
   "what": "equal weight of every symbol with a bar on both entry_bar and cutoff"
  },
- "best": null,
+ "best": {
+  "code": "000513",
+  "ret_pct": 0.0
+ },
  "caliber": {
   "cost": "none applied (this is a readout of the published list, not a backtest)",
   "entry": "first bar strictly after list_as_of (no same-bar entry)",
@@ -12,190 +15,192 @@
   "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
   "unbuyable": "no bar inside the fill window -> carried as cash 0%, counted"
  },
- "cutoff": "2026-11-27",
- "entry_bar": null,
- "excess_pp": null,
+ "cutoff": "2026-11-30",
+ "entry_bar": "2026-11-30",
+ "excess_pp": 0.0,
  "face": "DIVLOWVOL-LIVE-TRACK",
  "list_age": {
-  "awaiting_first_bar": true,
-  "next_rule_entry": "2026-11-02",
+  "next_rule_entry": null,
   "rebalance_due": false,
-  "why_no_new_list": "这份名单本身是新的（2026-11-02 的发射月，靠本地重建的 p1c_local 面板才产出来）；它之后还没有新的 bar，所以前向实绩从下一根 bar 起算",
-  "why_no_new_list_id": "this list IS the new one; the panel ends on its own as_of bar, so the first tradeable bar has not printed yet"
+  "why_no_new_list": "名单面吃的是 data/cache/p1c_local 那面面板，它是 bm-b 车道的产物、本机没有；本面只追已发布名单的持有期收益，不替它编一份新名单",
+  "why_no_new_list_id": "the picks face builds from data/cache/p1c_local, a bm-b lane panel that does not exist on this machine; this face tracks the list as published instead of inventing a newer one"
  },
  "list_as_of": "2026-11-27",
  "measured_to_earlier_bar": [],
- "n_measured": 0,
+ "n_measured": 20,
  "n_measured_to_earlier_bar": 0,
  "n_picks": 20,
  "n_unbuyable": 0,
- "portfolio_ret_pct": null,
+ "portfolio_ret_pct": 0.0,
  "rows": [
   {
    "code": "000513",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "000915",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "002170",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "002233",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "002441",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "002572",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "002749",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "002763",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "002867",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "300406",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "301283",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "600153",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "600329",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "600866",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "600983",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "601216",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "601717",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "603165",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "603551",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "605266",
-   "entry": null,
-   "exit": null,
-   "ret_pct": null,
+   "entry": "2026-11-30",
+   "exit": "2026-11-30",
+   "ret_pct": 0.0,
    "unbuyable": false,
    "weight": 0.05
   }
  ],
  "sleeve": "Top-20 by yield_ttm desc within low-vol half, EW, monthly",
- "status": "AWAITING_FIRST_BAR",
+ "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
  "unbuyable": [],
  "weights_sum": 1.0,
- "window_sessions": 0,
- "worst": null
+ "window_sessions": 1,
+ "worst": {
+  "code": "000513",
+  "ret_pct": 0.0
+ }
 }

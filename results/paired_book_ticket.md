@@ -1,28 +1,28 @@
 # One wallet, two books -- the order list
 
-generated 2026-11-28T12:03:14+08:00 | priced on bar 2026-11-27 | split 30% CB / 70% ETF (from the blend face)
+generated 2026-12-01T01:44:16+08:00 | priced on bar 2026-11-30 | split 30% CB / 70% ETF (from the blend face)
 
 > with one wallet and the 30/70 split the blend face calls best, what exactly do I buy -- lots, fees, and the cash that is left?
 
 ## What the two sleeves are on this bar
 
-* ETF sleeve -- 5 names 515020, 512820, 515290, 515300, 159887, vol-target scale 0.5215, so 47.9% of *its own* budget sits in cash by design
-* CB sleeve -- 20 names, one board lot each costs 86253 CNY of wallet before the sleeve fits at all
+* ETF sleeve -- 5 names 512040, 513140, 515650, 510980, 510760, vol-target scale 0.8592, so 14.1% of *its own* budget sits in cash by design
+* CB sleeve -- 20 names, one board lot each costs 86400 CNY of wallet before the sleeve fits at all
 
 ## Wallet ladder
 
 | wallet CNY | verdict | ETF names | CB names | invested | cash | of which design cash | of which lot-grid cash |
 |---|---|---|---|---|---|---|---|
-| 50,000 | CB_SLEEVE_TOO_SMALL | 5/5 | 0/20 | 17,803 | 64.3% | 16748 | 30.9% |
-| 86,253 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 52,662 | 38.9% | 28892 | 5.4% |
-| 100,000 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 57,479 | 42.5% | 33496 | 9.0% |
-| 200,000 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 119,808 | 40.1% | 66992 | 6.6% |
-| 500,000 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 320,500 | 35.9% | 167481 | 2.4% |
-| 1,000,000 | HOLDS_THE_BLEND | 5/5 | 20/20 | 654,760 | 34.5% | 334962 | 1.0% |
+| 50,000 | CB_SLEEVE_TOO_SMALL | 5/5 | 0/20 | 29,625 | 40.7% | 4930 | 30.9% |
+| 86,400 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 73,376 | 15.0% | 8518 | 5.2% |
+| 100,000 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 81,397 | 18.6% | 9859 | 8.7% |
+| 200,000 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 166,575 | 16.7% | 19719 | 6.9% |
+| 500,000 | HOLDS_WITH_STRAND | 5/5 | 20/20 | 439,339 | 12.1% | 49296 | 2.3% |
+| 1,000,000 | HOLDS_THE_BLEND | 5/5 | 20/20 | 891,110 | 10.9% | 98593 | 1.0% |
 
 ### The published minimum is one yuan short
 
-`book_pair_blend` prints a minimum wallet of **86,253.00 CNY** (25875.80 / 0.30, rounded to the yuan). At that wallet the CB sleeve budgets 25,875.90 CNY against a 25,875.80 CNY lot rung, so **20 of 20 names are held** -- the book is not the backtested book. At **86,253 CNY** all 20 hold. The difference is 0 CNY, and it is the whole point of printing a ticket instead of a ratio.
+`book_pair_blend` prints a minimum wallet of **86,400.00 CNY** (25920.00 / 0.30, rounded to the yuan). At that wallet the CB sleeve budgets 25,920.00 CNY against a 25,920.00 CNY lot rung, so **20 of 20 names are held** -- the book is not the backtested book. At **86,400 CNY** all 20 hold. The difference is 0 CNY, and it is the whole point of printing a ticket instead of a ratio.
 
 ## How this page can be wrong
 

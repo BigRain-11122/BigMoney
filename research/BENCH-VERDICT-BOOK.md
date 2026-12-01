@@ -1,4 +1,4 @@
-generated 2026-11-30T07:38:18+08:00
+generated 2026-12-01T02:09:18+08:00
 evidence_cutoff 2026-11-30
 
 门票面 34 张 → 判词行 97 行
@@ -26,34 +26,34 @@ evidence_cutoff 2026-11-30
 
 **basis_timing_perm**
 - 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_perm.json；成本取自 results/idx_fut_basis_funding_gap.json）
-- 资本线 IC：首档 1 手要 ￥1,159,599，本金 ￥1,000,000，差 ￥159,599（15.96%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
-- 资本线 IM：首档 1 手要 ￥1,169,997，本金 ￥1,000,000，差 ￥169,997（17.00%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
+- 资本线 IC：首档 1 手要 ￥1,175,170，本金 ￥1,000,000，差 ￥175,170（17.52%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
+- 资本线 IM：首档 1 手要 ￥1,170,495，本金 ￥1,000,000，差 ￥170,495（17.05%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
 - 容量：CAPACITY_OK_AND_SIZED·总容量 4330.1× 本书（results/bench_basis_capacity.json @2026-11-29T01:22:32+08:00）
 - 可下单条件：成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM
 
 **basis_timing_size**
 - 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_size.json；成本取自 results/idx_fut_basis_funding_gap.json）
-- 资本线 IC：首档 1 手要 ￥1,159,599，本金 ￥1,000,000，差 ￥159,599（15.96%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
-- 资本线 IM：首档 1 手要 ￥1,169,997，本金 ￥1,000,000，差 ￥169,997（17.00%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-11-30T06:16:54+08:00）
+- 资本线 IC：首档 1 手要 ￥1,175,170，本金 ￥1,000,000，差 ￥175,170（17.52%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
+- 资本线 IM：首档 1 手要 ￥1,170,495，本金 ￥1,000,000，差 ￥170,495（17.05%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
 - 容量：CAPACITY_OK_AND_SIZED·总容量 4330.1× 本书（results/bench_basis_capacity.json @2026-11-29T01:22:32+08:00）
 - 可下单条件：成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM
 
 **census_commodity**
 - 脸级判词：这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：14 臂里 2 臂 GO，面判词描述的是空间、不下单，看臂；已 GO 的 tsmom lookback=120,skip=21 ls、tsmom lookback=250,skip=21 ls，最近的未过臂 tsmom lookback=250,skip=21 long 年化 4.54%，它的面没公布检查明细，只给读数：夏普 0.752、样本外年化 8.39%. 复验的价：不值得再烧——面的话由自家 2/14 臂 GO 支撑，缺的是票不是证据（results/bench_census_commodity.json；价取自 results/bench_face_verdict_cost.json）
 - 成本：按 3 bp/边计；无冲击曲线、无保证金资金成本（results/bench_census_commodity.json）
-- 资本线 AU：首档 1 手要 ￥4,651,094，本金 ￥1,000,000，差 ￥3,651,094（365.11%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-11-28T22:25:45+08:00）
-- 资本线 RB：首档 1 手要 ￥73,213，本金 ￥1,000,000 够，余 ￥926,787（92.68%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-11-28T22:25:45+08:00）
-- 资本线 SC：首档 1 手要 ￥7,743,710，本金 ￥1,000,000，差 ￥6,743,710（674.37%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-11-28T22:25:45+08:00）
-- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 4293.7× 本书（results/bench_cmdty_capacity.json @2026-11-28T17:51:53+08:00）
+- 资本线 AU：首档 1 手要 ￥4,635,466，本金 ￥1,000,000，差 ￥3,635,466（363.55%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
+- 资本线 RB：首档 1 手要 ￥73,620，本金 ￥1,000,000 够，余 ￥926,380（92.64%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
+- 资本线 SC：首档 1 手要 ￥7,698,107，本金 ￥1,000,000，差 ￥6,698,107（669.81%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
+- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 4461.9× 本书（results/bench_cmdty_capacity.json @2026-12-01T02:09:00+08:00）
 - 可下单条件：面认这个结论（未过） 且 成本按声明的 bp 计 且 AU/SC 首档 1 手买得起（未过） 且 RB 首档 1 手买得起 且 容量至少 1 倍本书。今天卡在：面判词、资本线 AU、资本线 SC
 
 **robust_tsmom_commodity**
 - 脸级判词：这张卡自己的证据面判 **UNSTABLE_ACROSS_PARAMS**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：3 臂里 2 臂 GO；已 GO 的 120d、250d，最近的未过臂 60d 年化 1.52%，低于它自己的分辨率线 3.86%（还差 2.34pp），挡它的检查 H1 全程、H2 样本外、H5 置换，置换 p=0.45. 复验的价：不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge（results/bench_robust_tsmom_commodity.json；价取自 results/bench_face_verdict_cost.json）
 - 成本：按 3 bp/边计；另两项已实测：价差 0.0356 + 冲击 0.0045 + 资金 0.2087 = 0.2488 pp/年（250d 臂）；补上后 8% 目标下超额 1.766 pp/年，面判 COSTS_WERE_NEVER_THE_GAP——成本不是缺口（results/bench_robust_tsmom_commodity.json；成本取自 results/bench_cmdty_impact_funding.json）
-- 资本线 AU：首档 1 手要 ￥4,651,094，本金 ￥1,000,000，差 ￥3,651,094（365.11%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-11-28T22:25:45+08:00）
-- 资本线 RB：首档 1 手要 ￥73,213，本金 ￥1,000,000 够，余 ￥926,787（92.68%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-11-28T22:25:45+08:00）
-- 资本线 SC：首档 1 手要 ￥7,743,710，本金 ￥1,000,000，差 ￥6,743,710（674.37%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-11-28T22:25:45+08:00）
-- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 4293.7× 本书（results/bench_cmdty_capacity.json @2026-11-28T17:51:53+08:00）
+- 资本线 AU：首档 1 手要 ￥4,635,466，本金 ￥1,000,000，差 ￥3,635,466（363.55%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
+- 资本线 RB：首档 1 手要 ￥73,620，本金 ￥1,000,000 够，余 ￥926,380（92.64%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
+- 资本线 SC：首档 1 手要 ￥7,698,107，本金 ￥1,000,000，差 ￥6,698,107（669.81%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
+- 容量：CAPACITY_OK_FOR_THIS_BOOK·总容量 4461.9× 本书（results/bench_cmdty_capacity.json @2026-12-01T02:09:00+08:00）
 - 可下单条件：面认这个结论（未过） 且 成本按声明的 bp 计 且 AU/SC 首档 1 手买得起（未过） 且 RB 首档 1 手买得起 且 容量至少 1 倍本书。今天卡在：面判词、资本线 AU、资本线 SC
 
 读法：这些行不是新的判词，是把「还差什么」从各自的面上取过来——写着「未测」的地方是没有人量过，不是量出来是零。
@@ -71,7 +71,7 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| basis_timing_funding_impact | - | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | OTHER | - | - | - | - | - | results/idx_fut_basis_funding_gap.json @a529f9f0f65b |
+| basis_timing_funding_impact | - | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | OTHER | - | - | - | - | - | results/idx_fut_basis_funding_gap.json @3d39a9ad3772 |
 | basis_capacity | - | CAPACITY_OK_AND_SIZED | OTHER | - | - | - | - | 3/3 | results/bench_basis_capacity.json @46fcd3b4f0b0 |
 | basis_timing_size | - | GO | CANDIDATE | 10.25% | - | - | -1.89% | - | results/bench_basis_timing_size.json @a98d1ae5a965 |
 | basis_timing_perm | - | SIGNIFICANT | CANDIDATE | 10.25% | 7.31pp | - | - | - | results/bench_basis_timing_perm.json @d0586700aafc |
@@ -92,7 +92,7 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| cb_dual_low_reuse | - | NO_EDGE | EXHAUSTED | 7.64% | - | - | - | - | results/cb_dual_low.json @f16b2a5b5190 |
+| cb_dual_low_reuse | - | NO_EDGE | EXHAUSTED | 7.64% | - | - | - | - | results/cb_dual_low.json @dd37f52af813 |
 | cb_floor | - | CLOSED_AT_POWER | OTHER | - | - | - | - | 0/5 缺 H1_excess_ge_2pp,H2_both_halves_positive,H3_mde_le_5pp,H4_beats_random_control,H5_survives_double_cost | results/bench_cb_floor.json @951d0cf1b532 |
 
 ## census（census）· 39 行
@@ -153,7 +153,7 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| idx_fut_basis_reuse | - | {"IC_net_carry_pp": 4.15, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "IM_net_carry_pp": 5.89, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)", "kind": "reuse"} | OTHER | - | - | - | - | - | results/idx_fut_basis.json @8c9eab72dff7 |
+| idx_fut_basis_reuse | - | {"IC_net_carry_pp": 4.15, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "IM_net_carry_pp": 5.89, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)", "kind": "reuse"} | OTHER | - | - | - | - | - | results/idx_fut_basis.json @92fe564a80dd |
 
 ## minute（minute）· 1 行
 

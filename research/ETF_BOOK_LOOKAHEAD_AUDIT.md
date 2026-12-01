@@ -1,19 +1,19 @@
 # The card's headline trades one bar of the future
 
-`2026-11-26T04:58:29+0800` · evidence cutoff **2026-11-25** · 1532 symbols · 5288 bars
+`2026-11-30T23:11:23+0800` · evidence cutoff **2026-11-30** · 1538 symbols · 5291 bars
 
 ## Verdict
 
-**LOOKAHEAD_PRESENT** — the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 0.97 pp/yr, and the whole ladder is monotone in delay (-2:+15.18, -1:+12.09, +0:+8.98, +1:+8.01, +5:+7.51, +20:+4.72)
+**LOOKAHEAD_PRESENT** — the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 1.33 pp/yr, and the whole ladder is monotone in delay (-2:+15.38, -1:+11.92, +0:+9.48, +1:+8.15, +5:+7.25, +20:+4.95)
 
 ## The three arms
 
 | arm | cagr | sharpe | maxdd | vol | bars |
 |---|---|---|---|---|---|
-| published (card) | 8.98% | 0.928 | -11.77% | 10.21% | 1670 |
-| causal (score shifted +1 bar) | 8.01% | 0.832 | -16.56% | 10.28% | 1670 |
-| ledger engine, no carry | 7.82% | 0.828 | -13.57% | 10.08% | 1671 |
-| ledger engine, ladder3 carry | 8.40% | 0.884 | -13.26% | 10.08% | 1671 |
+| published (card) | 9.48% | 0.979 | -11.32% | 10.16% | 1673 |
+| causal (score shifted +1 bar) | 8.15% | 0.849 | -16.64% | 10.22% | 1673 |
+| ledger engine, no carry | 8.59% | 0.905 | -12.90% | 10.03% | 1674 |
+| ledger engine, ladder3 carry | 9.17% | 0.961 | -12.59% | 10.04% | 1674 |
 
 ## The lag ladder — the same rule, moved in time
 
@@ -21,41 +21,46 @@ Negative lag = the score is given bars of the *future*; positive = the book is a
 
 | lag (bars) | cagr | sharpe | maxdd |
 |---|---|---|---|
-| -2 | 15.18% | 1.459 | -13.35% |
-| -1 | 12.09% | 1.238 | -11.02% |
-| +0 | 8.98% | 0.928 | -11.77% |
-| +1 | 8.01% | 0.832 | -16.56% |
-| +5 | 7.51% | 0.778 | -16.66% |
-| +20 | 4.72% | 0.509 | -17.64% |
+| -2 | 15.38% | 1.480 | -13.69% |
+| -1 | 11.92% | 1.229 | -11.30% |
+| +0 | 9.48% | 0.979 | -11.32% |
+| +1 | 8.15% | 0.849 | -16.64% |
+| +5 | 7.25% | 0.753 | -17.38% |
+| +20 | 4.95% | 0.534 | -17.82% |
 
 ## Decomposition
 
-- price of the one bar: **0.97 pp/yr**
-- mark basis (open-to-open vs close-to-close): 0.19 pp/yr
+- price of the one bar: **1.33 pp/yr**
+- mark basis (open-to-open vs close-to-close): -0.44 pp/yr
 - repo carry credited by the ledger, absent from the card: 0.58 pp/yr
 
 the three components are priced on separate arms: the first is information ordering, the second is open-to-open vs close-to-close marking around an open fill, the third is the repo ladder the ledger credits and the card does not
 
-Bar level — published vs causal: 1669 overlapping bars, max daily difference 0.0167 at 2025-08-25.
+Bar level — published vs causal: 1672 overlapping bars, max daily difference 0.0167 at 2025-08-25.
 
 ## What is affected
 
-Scripts that price through this ordering (mechanical scan, 115 files):
+Scripts that price through this ordering (mechanical scan, 140 files):
 
+- `scripts/_r2126bmc_control_probe.py`
 - `scripts/_tmp_blend_probe.py`
 - `scripts/bench_cash_window_sensitivity.py`
+- `scripts/book_pair_blend.py`
 - `scripts/candidate_year_gate_phases.py`
 - `scripts/etf_book_2025_repro.py`
 - `scripts/etf_book_admission_eta.py`
 - `scripts/etf_book_admit_cost_ladder.py`
 - `scripts/etf_book_bakeoff.py`
 - `scripts/etf_book_band_ruler.py`
+- `scripts/etf_book_bootstrap_ci.py`
 - `scripts/etf_book_bridge.py`
 - `scripts/etf_book_buffer_adoption.py`
 - `scripts/etf_book_cagr_reconcile.py`
 - `scripts/etf_book_calendar_book.py`
+- `scripts/etf_book_cap_policy_arms.py`
 - `scripts/etf_book_capacity_shortfall.py`
 - `scripts/etf_book_cash_lock_gap.py`
+- `scripts/etf_book_cash_odds.py`
 - `scripts/etf_book_cash_rate_flip.py`
 - `scripts/etf_book_causal_rebuild.py`
 - `scripts/etf_book_churn_hold.py`
@@ -67,11 +72,15 @@ Scripts that price through this ordering (mechanical scan, 115 files):
 - `scripts/etf_book_derisk_rule.py`
 - `scripts/etf_book_dividend_credit.py`
 - `scripts/etf_book_do_or_wait.py`
+- `scripts/etf_book_drawdown_horizon.py`
+- `scripts/etf_book_effective_bets.py`
 - `scripts/etf_book_entry_gate.py`
 - `scripts/etf_book_entry_lag.py`
+- `scripts/etf_book_entry_window_yield.py`
 - `scripts/etf_book_exit_liquidity.py`
 - `scripts/etf_book_exit_tax.py`
 - `scripts/etf_book_fill_venue.py`
+- `scripts/etf_book_flip_reach.py`
 - `scripts/etf_book_floor_memory.py`
 - `scripts/etf_book_forced_hold.py`
 - `scripts/etf_book_forward.py`
@@ -80,13 +89,18 @@ Scripts that price through this ordering (mechanical scan, 115 files):
 - `scripts/etf_book_gate_knobs.py`
 - `scripts/etf_book_gate_raise_noise.py`
 - `scripts/etf_book_gate_raise_price.py`
+- `scripts/etf_book_holder_patience.py`
+- `scripts/etf_book_holder_patience_pre2020.py`
 - `scripts/etf_book_hysteresis.py`
 - `scripts/etf_book_idle_cash.py`
+- `scripts/etf_book_instrument_concentration.py`
 - `scripts/etf_book_late_sheet_price.py`
+- `scripts/etf_book_leverage_budget.py`
 - `scripts/etf_book_liquidity_era.py`
 - `scripts/etf_book_liquidity_select.py`
 - `scripts/etf_book_live_size_provenance.py`
 - `scripts/etf_book_lookahead_audit.py`
+- `scripts/etf_book_losing_odds.py`
 - `scripts/etf_book_lot_ladder.py`
 - `scripts/etf_book_money_mde.py`
 - `scripts/etf_book_nav_envelope.py`
@@ -96,6 +110,7 @@ Scripts that price through this ordering (mechanical scan, 115 files):
 - `scripts/etf_book_passive_mix.py`
 - `scripts/etf_book_phase_atlas.py`
 - `scripts/etf_book_pre2020_voltarget.py`
+- `scripts/etf_book_pre2020_vt_arms.py`
 - `scripts/etf_book_pre2020_wf.py`
 - `scripts/etf_book_prehistory.py`
 - `scripts/etf_book_production.py`
@@ -122,7 +137,14 @@ Scripts that price through this ordering (mechanical scan, 115 files):
 - `scripts/etf_book_tsmom.py`
 - `scripts/etf_book_underwater.py`
 - `scripts/etf_book_underwater_ticket_book.py`
+- `scripts/etf_book_universe_leg_impact.py`
 - `scripts/etf_book_universe_lock.py`
+- `scripts/etf_book_vol_causal.py`
+- `scripts/etf_book_vol_causal_pin.py`
+- `scripts/etf_book_vol_causal_seed.py`
+- `scripts/etf_book_vol_causal_stress.py`
+- `scripts/etf_book_vol_causal_warmup.py`
+- `scripts/etf_book_vol_promise.py`
 - `scripts/etf_book_vol_target_gate.py`
 - `scripts/etf_book_vol_window_edge.py`
 - `scripts/etf_book_vol_window_phase.py`
@@ -146,6 +168,7 @@ Scripts that price through this ordering (mechanical scan, 115 files):
 - `scripts/etf_book_year_caliber.py`
 - `scripts/etf_book_year_gate.py`
 - `scripts/etf_book_year_gate_idlecarry.py`
+- `scripts/etf_book_year_line_reach.py`
 - `scripts/etf_equity_alpha.py`
 - `scripts/etf_nobond_cash_leg.py`
 - `scripts/etf_nobond_vt.py`
@@ -156,6 +179,8 @@ Scripts that price through this ordering (mechanical scan, 115 files):
 - `scripts/futures_tsmom_probe.py`
 - `scripts/idx_fut_carry_risk.py`
 - `scripts/two_book_blend.py`
+- `scripts/two_book_exposure_overlap.py`
+- `scripts/two_book_joint_drawdown.py`
 - `scripts/verified_lines_money_year.py`
 
 ## Honest limits

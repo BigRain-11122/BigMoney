@@ -1,6 +1,6 @@
 # 策略试验场状态（bench hub）
 
-updated 2026-11-30T02:22:55+08:00 | 细胞数 31
+updated 2026-12-01T03:22:04+08:00 | 细胞数 32
 
 | id | 状态 | 判决 | 最近跑 | 秒 | 问题 |
 |---|---|---|---|---|---|
@@ -8,7 +8,7 @@ updated 2026-11-30T02:22:55+08:00 | 细胞数 31
 | bond_curve | done | T-TF:zrev=NO_EDGE, T-TF:trend=NO_EDGE, T-TS:zrev=NO_EDGE, T-TS:trend=NO_EDGE, TF-TS:zrev=NO_EDGE, TF-TS:trend=NO_EDGE | 2026-11-22T23:10:26+08:00 | 2.8 | T/TF/TS 三对价差上，反转或趋势有没有净后仍为正的收成？ |
 | astock_lowvol | done | verdict=NO_EDGE, H5_excess_ge_2pp=False, ann_pct=6.12, excess_pp=0.93, excess_t=0.45 | 2026-11-22T22:20:29+08:00 | 172 | A股IC表里最干净的因子（低波动）用宽篮子、20日换手、10bp/边成本做，扣费后能不能跑赢同池等权2pp以上？ |
 | bond_defensive | done | NO_EDGE | 2026-11-22T23:10:28+08:00 | 2.3 | 把 T/TF/TS 当作防守腿（6%波动目标、周频再打、1.5bp/边），是不是比现金（GC001 1.38%）更好的防 |
-| revalidate | done | ALL_HOLD | 2026-11-30T02:22:55+08:00 | 102.5 | 新 bar 落地后，已发布的判决会不会翻转？翻转就是警报。 |
+| revalidate | done | ALL_HOLD | 2026-12-01T03:22:04+08:00 | 51.0 | 新 bar 落地后，已发布的判决会不会翻转？翻转就是警报。 |
 | idx_fut_basis_reuse | done | kind=reuse, IC_net_carry_pp=4.15, IM_net_carry_pp=5.89, IF_net_carry_pp=0.74, IH_net_carry_pp=1.74, booked=IC/IF/IM admi | — | — | IC/IF/IH/IM 的贴水是不是一项可下注的收成？ |
 | cb_dual_low_reuse | done | verdict=NO_EDGE, ann_pct=7.64, vs_equal_weight_pp=0.83 | — | — | 转债双低轮动是否值得投产？ |
 | astock_resid_industry_reuse | done | verdict=ONE_YEAR_STORY, ann_pct=3.76, ex_best_year_pct=0.14 | — | — | 行业内残差反转是不是一条能单独下注的腿？ |
@@ -35,6 +35,7 @@ updated 2026-11-30T02:22:55+08:00 | 细胞数 31
 | trend_single_SC_long | done | NO_EDGE | 2026-11-24T21:38:47+08:00 | 0.9 | 原油期货单品种均线趋势（只做多），净后是否有超额？ |
 | reversal_commodity_5d | done | NO_EDGE | 2026-11-24T21:38:47+08:00 | 1.2 | 商品三品种五日反转（多跌空涨），净后有无收成？ |
 | paper_basis_timing | done | TRACKING | 2026-11-24T21:43:53+08:00 | 0.9 | 唯一过判的基差定仓位线，每天按冻结规则记一次仓与盈亏：累计 carry 是否持续为正？ |
+| basis_timing_funding_impact | done | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | 2026-11-30T07:37:15+08:00 | 0.8 | 基差择时 GO（IC 加权 10.09pp vs 常开 2.73pp，1.5 bp/边，见 results/bench_ |
 
 ## 队列规则
 

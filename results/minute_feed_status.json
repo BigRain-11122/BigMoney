@@ -1,67 +1,113 @@
 {
  "face": "minute_feed_status",
  "lane_machine": "bm-c",
- "kind": "forced",
- "ts": "2026-11-29T03:20:38",
- "last_success_ts": "2026-11-29T03:20:38",
+ "kind": "gated",
+ "ts": "2026-11-30T16:40:11",
+ "last_success_ts": "2026-11-30T16:40:11",
  "archive_dir": "data/minute_feed",
  "symbols": {
   "510300": {
    "category": "broad-base",
    "t_settlement": "T+1",
-   "rows_total": 11252,
-   "rows_new": 238,
-   "oldest_fetched": "2026-11-17 13:53:00",
+   "rows_total": 11490,
+   "rows_new": 189,
+   "oldest_fetched": "2026-11-18 13:53:00",
    "gap_vs_local": false
   },
   "510050": {
    "category": "broad-base",
    "t_settlement": "T+1",
-   "rows_total": 11252,
-   "rows_new": 238,
-   "oldest_fetched": "2026-11-17 13:53:00",
+   "rows_total": 11490,
+   "rows_new": 189,
+   "oldest_fetched": "2026-11-18 13:53:00",
    "gap_vs_local": false
   },
   "510500": {
    "category": "broad-base",
    "t_settlement": "T+1",
-   "rows_total": 11252,
-   "rows_new": 238,
-   "oldest_fetched": "2026-11-17 13:53:00",
+   "rows_total": 11490,
+   "rows_new": 188,
+   "oldest_fetched": "2026-11-18 13:53:00",
    "gap_vs_local": false
   },
   "512100": {
    "category": "broad-base",
    "t_settlement": "T+1",
-   "rows_total": 11252,
-   "rows_new": 238,
-   "oldest_fetched": "2026-11-17 13:53:00",
+   "rows_total": 11490,
+   "rows_new": 187,
+   "oldest_fetched": "2026-11-18 13:53:00",
    "gap_vs_local": false
   },
   "588000": {
    "category": "broad-base",
    "t_settlement": "T+1",
-   "rows_total": 11252,
-   "rows_new": 238,
-   "oldest_fetched": "2026-11-17 13:53:00",
+   "rows_total": 11490,
+   "rows_new": 187,
+   "oldest_fetched": "2026-11-18 13:53:00",
    "gap_vs_local": false
   }
  },
- "rows_new_total": 1190,
+ "rows_new_total": 940,
  "coverage": {
   "last_completed_session": "2026-11-27",
   "settle_time": "15:30",
   "tail_day_by_symbol": {
-   "510300": "2026-11-27",
-   "510050": "2026-11-27",
-   "510500": "2026-11-27",
-   "512100": "2026-11-27",
-   "588000": "2026-11-27"
+   "510300": "2026-11-30",
+   "510050": "2026-11-30",
+   "510500": "2026-11-30",
+   "512100": "2026-11-30",
+   "588000": "2026-11-30"
   },
   "missing_sessions": {},
   "symbols_covering": 5,
   "symbols_total": 5,
   "law": "a completed session behind an archive's tail is a hole, not a no-op -- the sina 1m window is the only backfill channel and it slides away; named here rather than left to the freshness board"
  },
- "spec": "research/etf_ops/MINUTE_FEED.md v1.4"
+ "spec": "research/etf_ops/MINUTE_FEED.md v1.4",
+ "repairs": {
+  "512100": {
+   "kind": "tail_partial_capture",
+   "ts": "2026-11-30 10:21:00",
+   "old": [
+    "2026-11-30 10:21:00",
+    "2.464",
+    "2.466",
+    "2.462",
+    "2.466",
+    "17540500",
+    "43222622.8899"
+   ],
+   "new": [
+    "2026-11-30 10:21:00",
+    "2.464",
+    "2.466",
+    "2.462",
+    "2.466",
+    "17897200",
+    "44102245.1423"
+   ]
+  },
+  "588000": {
+   "kind": "tail_partial_capture",
+   "ts": "2026-11-30 10:21:00",
+   "old": [
+    "2026-11-30 10:21:00",
+    "1.435",
+    "1.437",
+    "1.434",
+    "1.437",
+    "35853700",
+    "51474218.6628"
+   ],
+   "new": [
+    "2026-11-30 10:21:00",
+    "1.435",
+    "1.438",
+    "1.434",
+    "1.437",
+    "36118900",
+    "51855410.1623"
+   ]
+  }
+ }
 }

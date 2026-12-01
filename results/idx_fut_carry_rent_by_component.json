@@ -1,7 +1,7 @@
 {
   "schema": "idx-fut-carry-rent-by-component/v1",
   "kind": "carry_rent_by_component",
-  "evidence_cutoff": "2026-11-27",
+  "evidence_cutoff": "2026-11-30",
   "inputs": {
     "lattice": {
       "path": "results/policy_return_lattice.json",
@@ -9,7 +9,7 @@
     },
     "l1_arm": {
       "path": "results/etf_nobond_vt.json",
-      "sha256": "e719648703faf1b035c851a98ee28a7ccdad741c44a85199868d165ea3425697"
+      "sha256": "d0e06881bd46106122a1cf5e76620ba4ff2a204425e8dbfb7453ba50a3df6365"
     },
     "ladder_risk": {
       "path": "results/idx_fut_carry_ladder_risk.json",
@@ -23,23 +23,23 @@
       "IC": {
         "span": [
           "2018-10-23",
-          "2026-11-27"
+          "2026-11-30"
         ],
-        "days": 1966,
+        "days": 1967,
         "index": "sh000905"
       },
       "IM": {
         "span": [
           "2022-07-25",
-          "2026-11-27"
+          "2026-11-30"
         ],
-        "days": 1054,
+        "days": 1055,
         "index": "sh000852"
       }
     },
     "equity_span": [
       "2020-01-06",
-      "2026-11-27"
+      "2026-11-30"
     ],
     "thresholds": {
       "rent_paid": 1.25,
@@ -60,54 +60,54 @@
         "IM_leg": 1.08688,
         "cash": 0.0
       },
-      "days": 1054,
+      "days": 1055,
       "span": [
         "2022-07-25",
-        "2026-11-27"
+        "2026-11-30"
       ],
       "components": [
         {
           "name": "equity_arm",
           "label": "equity sleeve (k x L1)",
           "weight_x_nav": 0.4347,
-          "ann_arith_pct": 6.236765,
-          "return_share": 0.239594,
-          "cov_with_total": 6.069097583850879e-06,
-          "risk_share": 0.074273,
-          "rent": 3.225861,
-          "vol_pct": 4.2564,
-          "corr_with_total": 0.24639
+          "ann_arith_pct": 6.382193,
+          "return_share": 0.246709,
+          "cov_with_total": 6.051586923439263e-06,
+          "risk_share": 0.074031,
+          "rent": 3.332524,
+          "vol_pct": 4.2644,
+          "corr_with_total": 0.24517
         },
         {
           "name": "IC_leg",
           "label": "IC basis leg",
           "weight_x_nav": 1.1538,
-          "ann_arith_pct": 8.415908,
-          "return_share": 0.323308,
-          "cov_with_total": 3.637578931378006e-05,
-          "risk_share": 0.445162,
-          "rent": 0.726271,
-          "vol_pct": 6.8877,
-          "corr_with_total": 0.91261
+          "ann_arith_pct": 8.124514,
+          "return_share": 0.31406,
+          "cov_with_total": 3.645070941078506e-05,
+          "risk_share": 0.445912,
+          "rent": 0.70431,
+          "vol_pct": 6.911,
+          "corr_with_total": 0.91123
         },
         {
           "name": "IM_leg",
           "label": "IM basis leg",
           "weight_x_nav": 1.08688,
-          "ann_arith_pct": 10.964428,
-          "return_share": 0.421213,
-          "cov_with_total": 3.9268750901859685e-05,
-          "risk_share": 0.480565,
-          "rent": 0.876495,
-          "vol_pct": 7.4304,
-          "corr_with_total": 0.91324
+          "ann_arith_pct": 10.949076,
+          "return_share": 0.423246,
+          "cov_with_total": 3.9241918499596916e-05,
+          "risk_share": 0.480057,
+          "rent": 0.881657,
+          "vol_pct": 7.4269,
+          "corr_with_total": 0.91287
         },
         {
           "name": "cash",
           "label": "cash arm (riskless)",
           "weight_x_nav": 0.0,
           "ann_arith_pct": 0.4135,
-          "return_share": 0.015885,
+          "return_share": 0.015984,
           "cov_with_total": 0.0,
           "risk_share": 0.0,
           "rent": null,
@@ -116,74 +116,74 @@
         }
       ],
       "book": {
-        "ann_compound_pct": 28.4424,
-        "ann_arith_pct": 26.0306,
-        "vol_pct": 14.1202,
-        "sharpe": 1.9155,
+        "ann_compound_pct": 28.2351,
+        "ann_arith_pct": 25.8693,
+        "vol_pct": 14.1229,
+        "sharpe": 1.9005,
         "mdd_pct": -10.964,
-        "days": 1054
+        "days": 1055
       },
       "leave_one_out": {
         "equity_arm": {
-          "ann_compound_pct": 20.7536,
-          "vol_pct": 13.707,
-          "sharpe": 1.4123,
-          "d_ann_pp": -7.6888
+          "ann_compound_pct": 20.3827,
+          "vol_pct": 13.7153,
+          "sharpe": 1.3844,
+          "d_ann_pp": -7.8524
         },
         "IC_leg": {
-          "ann_compound_pct": 18.8437,
-          "vol_pct": 8.3251,
-          "sharpe": 2.0959,
-          "d_ann_pp": -9.5988
+          "ann_compound_pct": 18.9981,
+          "vol_pct": 8.327,
+          "sharpe": 2.114,
+          "d_ann_pp": -9.2371
         },
         "IM_leg": {
-          "ann_compound_pct": 15.8906,
-          "vol_pct": 7.9348,
-          "sharpe": 1.8268,
-          "d_ann_pp": -12.5519
+          "ann_compound_pct": 15.7207,
+          "vol_pct": 7.9445,
+          "sharpe": 1.8032,
+          "d_ann_pp": -12.5144
         },
         "cash": {
-          "ann_compound_pct": 27.9129,
-          "vol_pct": 14.1202,
-          "sharpe": 1.878,
-          "d_ann_pp": -0.5295
+          "ann_compound_pct": 27.7065,
+          "vol_pct": 14.1229,
+          "sharpe": 1.863,
+          "d_ann_pp": -0.5286
         }
       },
       "carry_vs_equity": {
-        "beta": -0.182611,
-        "corr": -0.056706,
-        "r2": 0.003216,
-        "carry_ann_arith_pct": 19.380337,
-        "equity_vol_pct": 4.256402,
-        "beta_times_equity_vol_pp": -0.777267
+        "beta": -0.188041,
+        "corr": -0.058467,
+        "r2": 0.003418,
+        "carry_ann_arith_pct": 19.07359,
+        "equity_vol_pct": 4.264444,
+        "beta_times_equity_vol_pp": -0.801889
       },
       "equal_risk_share_capped": {
         "implied_notional_x_nav": {
           "equity_arm": 1.0,
-          "IC_leg": 0.442846,
-          "IM_leg": 0.386428
+          "IC_leg": 0.440661,
+          "IM_leg": 0.385577
         },
         "book": {
-          "ann_compound_pct": 23.7408,
-          "ann_arith_pct": 21.8892,
-          "vol_pct": 10.7653,
-          "sharpe": 2.0757,
-          "mdd_pct": -9.3078,
-          "days": 1054
+          "ann_compound_pct": 23.9798,
+          "ann_arith_pct": 22.0825,
+          "vol_pct": 10.7671,
+          "sharpe": 2.0976,
+          "mdd_pct": -8.965,
+          "days": 1055
         }
       },
       "judgment": {
         "rent": "MIXED_RENT",
         "rents": {
-          "equity_arm": 3.2259,
-          "IC_leg": 0.7263,
-          "IM_leg": 0.8765
+          "equity_arm": 3.3325,
+          "IC_leg": 0.7043,
+          "IM_leg": 0.8817
         },
         "biggest_risk_buyer": "IM_leg",
         "biggest_earner": "IM_leg",
         "neutrality": "CARRY_LEGS_MARKET_NEUTRAL",
         "rebudget": "REBUDGETING_WOULD_HELP",
-        "rebudget_sharpe_gain": 0.1602
+        "rebudget_sharpe_gain": 0.1971
       }
     },
     "0/1": {
@@ -195,23 +195,23 @@
         "IM_leg": 1.08688,
         "cash": 0.0
       },
-      "days": 1054,
+      "days": 1055,
       "span": [
         "2022-07-25",
-        "2026-11-27"
+        "2026-11-30"
       ],
       "components": [
         {
           "name": "equity_arm",
           "label": "equity sleeve (k x L1)",
           "weight_x_nav": 0.4347,
-          "ann_arith_pct": 6.236765,
-          "return_share": 0.350227,
-          "cov_with_total": 6.601236354507835e-06,
-          "risk_share": 0.232399,
-          "rent": 1.507009,
-          "vol_pct": 4.2564,
-          "corr_with_total": 0.45455
+          "ann_arith_pct": 6.382193,
+          "return_share": 0.355794,
+          "cov_with_total": 6.6321809016322905e-06,
+          "risk_share": 0.233383,
+          "rent": 1.524507,
+          "vol_pct": 4.2644,
+          "corr_with_total": 0.45572
         },
         {
           "name": "IC_leg",
@@ -229,20 +229,20 @@
           "name": "IM_leg",
           "label": "IM basis leg",
           "weight_x_nav": 1.08688,
-          "ann_arith_pct": 10.964428,
-          "return_share": 0.61571,
-          "cov_with_total": 2.1803568514947905e-05,
-          "risk_share": 0.767601,
-          "rent": 0.802121,
-          "vol_pct": 7.4304,
-          "corr_with_total": 0.86003
+          "ann_arith_pct": 10.949076,
+          "return_share": 0.610389,
+          "cov_with_total": 2.17853789131313e-05,
+          "risk_share": 0.766617,
+          "rent": 0.796211,
+          "vol_pct": 7.4269,
+          "corr_with_total": 0.85952
         },
         {
           "name": "cash",
           "label": "cash arm (riskless)",
           "weight_x_nav": 0.0,
           "ann_arith_pct": 0.6066,
-          "return_share": 0.034064,
+          "return_share": 0.033817,
           "cov_with_total": 0.0,
           "risk_share": 0.0,
           "rent": null,
@@ -251,54 +251,54 @@
         }
       ],
       "book": {
-        "ann_compound_pct": 19.0732,
-        "ann_arith_pct": 17.8078,
-        "vol_pct": 8.3251,
-        "sharpe": 2.1235,
+        "ann_compound_pct": 19.2279,
+        "ann_arith_pct": 17.9379,
+        "vol_pct": 8.327,
+        "sharpe": 2.1416,
         "mdd_pct": -5.7759,
-        "days": 1054
+        "days": 1055
       },
       "leave_one_out": {
         "equity_arm": {
-          "ann_compound_pct": 11.9569,
-          "vol_pct": 7.4304,
-          "sharpe": 1.4214,
-          "d_ann_pp": -7.1163
+          "ann_compound_pct": 11.94,
+          "vol_pct": 7.4269,
+          "sharpe": 1.4198,
+          "d_ann_pp": -7.2879
         },
         "IC_leg": {
-          "ann_compound_pct": 19.0732,
-          "vol_pct": 8.3251,
-          "sharpe": 2.1235,
+          "ann_compound_pct": 19.2279,
+          "vol_pct": 8.327,
+          "sharpe": 2.1416,
           "d_ann_pp": 0.0
         },
         "IM_leg": {
-          "ann_compound_pct": 6.9852,
-          "vol_pct": 4.2564,
-          "sharpe": 1.3134,
-          "d_ann_pp": -12.0881
+          "ann_compound_pct": 7.1404,
+          "vol_pct": 4.2644,
+          "sharpe": 1.3473,
+          "d_ann_pp": -12.0875
         },
         "cash": {
-          "ann_compound_pct": 18.3536,
-          "vol_pct": 8.3251,
-          "sharpe": 2.037,
-          "d_ann_pp": -0.7196
+          "ann_compound_pct": 18.5074,
+          "vol_pct": 8.327,
+          "sharpe": 2.055,
+          "d_ann_pp": -0.7205
         }
       },
       "carry_vs_equity": {
-        "beta": -0.110943,
-        "corr": -0.063552,
-        "r2": 0.004039,
-        "carry_ann_arith_pct": 10.964428,
-        "equity_vol_pct": 4.256402,
-        "beta_times_equity_vol_pp": -0.472216
+        "beta": -0.110141,
+        "corr": -0.063241,
+        "r2": 0.003999,
+        "carry_ann_arith_pct": 10.949076,
+        "equity_vol_pct": 4.264444,
+        "beta_times_equity_vol_pp": -0.469689
       },
       "equal_risk_share_capped": null,
       "judgment": {
         "rent": "MIXED_RENT",
         "rents": {
-          "equity_arm": 1.507,
+          "equity_arm": 1.5245,
           "IC_leg": null,
-          "IM_leg": 0.8021
+          "IM_leg": 0.7962
         },
         "biggest_risk_buyer": "IM_leg",
         "biggest_earner": "IM_leg",
@@ -314,22 +314,22 @@
     "engine": {
       "rent": "MIXED_RENT",
       "rents": {
-        "equity_arm": 3.2259,
-        "IC_leg": 0.7263,
-        "IM_leg": 0.8765
+        "equity_arm": 3.3325,
+        "IC_leg": 0.7043,
+        "IM_leg": 0.8817
       },
       "biggest_risk_buyer": "IM_leg",
       "biggest_earner": "IM_leg",
       "neutrality": "CARRY_LEGS_MARKET_NEUTRAL",
       "rebudget": "REBUDGETING_WOULD_HELP",
-      "rebudget_sharpe_gain": 0.1602
+      "rebudget_sharpe_gain": 0.1971
     },
     "band": {
       "rent": "MIXED_RENT",
       "rents": {
-        "equity_arm": 1.507,
+        "equity_arm": 1.5245,
         "IC_leg": null,
-        "IM_leg": 0.8021
+        "IM_leg": 0.7962
       },
       "biggest_risk_buyer": "IM_leg",
       "biggest_earner": "IM_leg",
@@ -343,9 +343,9 @@
     "sha256": "8e55395200d55ef8033b8eb0195e440f73da3a38d7f24072d678b1012ffc9323",
     "engine_rung": "1/1",
     "their_ann_pct": 26.667,
-    "my_book_without_cash_pct": 27.9129,
-    "delta_pp": 1.2459,
-    "with_cash_pct": 28.4424,
+    "my_book_without_cash_pct": 27.7065,
+    "delta_pp": 1.0395,
+    "with_cash_pct": 28.2351,
     "verdict": "CROSS_FACE_DIVERGES",
     "explanation": "that face prices the rung without the riskless cash arm; this face adds it as a fourth component, so the like-for-like comparison is with the leave-the-cash-out column"
   },
@@ -361,5 +361,5 @@
     "the futures leg spreads (check re-probes their presence, not their values)"
   ],
   "check_scope": "check re-probes the two input faces' digests and re-derives every share / rent / sign / verdict token from the stored component moments; it never re-derives the equity sleeve, and it does not gate on the cross_face snapshot (that face is another writer's surface)",
-  "generated": "2026-11-28T12:11:45+08:00"
+  "generated": "2026-12-01T01:52:35+08:00"
 }

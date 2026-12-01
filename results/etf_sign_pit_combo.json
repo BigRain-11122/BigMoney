@@ -1,6 +1,6 @@
 {
- "evidence_cutoff": "2026-11-27",
- "universe": 1648,
+ "evidence_cutoff": "2026-11-30",
+ "universe": 1647,
  "question": "E205 priced a per-factor IC sign; E208 priced all 64 vectors on one window. The operator's actual procedure is neither: pick one vector from history and run it. Does trailing-Sharpe re-selection of the 64 vectors earn anything point-in-time, on the declared cells, against the equal-weight control?",
  "declared": {
   "cells": [
@@ -138,17 +138,17 @@
    "rebal": 20,
    "n_hold": 12,
    "control": {
-    "cagr": 0.0144,
-    "sharpe": 0.173,
-    "maxdd": -0.3991,
-    "bars": 1672,
+    "cagr": 0.0182,
+    "sharpe": 0.194,
+    "maxdd": -0.4013,
+    "bars": 1673,
     "traded": true
    },
    "prod": {
-    "cagr": 0.0597,
-    "sharpe": 0.631,
-    "maxdd": -0.1284,
-    "bars": 1673,
+    "cagr": 0.0608,
+    "sharpe": 0.646,
+    "maxdd": -0.1207,
+    "bars": 1674,
     "traded": true,
     "signs": {
      "mom_12_1": 1.0,
@@ -161,80 +161,80 @@
    },
    "best": {
     "id": "mom_12_1-|price_position-|drawdown_60+|adx_14+|vol_60-|intraday_range-",
-    "cagr": 0.0828,
-    "sharpe": 0.379,
-    "maxdd": -0.2244,
-    "bars": 1673,
+    "cagr": 0.0842,
+    "sharpe": 0.384,
+    "maxdd": -0.225,
+    "bars": 1674,
     "traded": true
    },
    "variants": {
     "S60_L250": {
      "reselect": 60,
      "lookback": 250,
-     "cagr": -0.0524,
-     "sharpe": -0.327,
-     "maxdd": -0.4366,
-     "bars": 1424,
+     "cagr": -0.044,
+     "sharpe": -0.265,
+     "maxdd": -0.4022,
+     "bars": 1425,
      "beat_control": false,
      "positive": false,
      "n_events": 24,
      "picks_distinct": 13,
-     "mean_lift_per_bar": -4.634e-05,
-     "lift_positive_frac": 0.5417,
+     "mean_lift_per_bar": -3.598e-05,
+     "lift_positive_frac": 0.5833,
      "events": [
       {
        "date": "2021-01-13",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.2109,
+       "trailing_sharpe": 2.2414,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00010968,
-       "fwd_mean_all": -0.00153425
+       "fwd_mean_all": -0.00157349
       },
       {
        "date": "2021-04-15",
-       "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.9267,
+       "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
+       "trailing_sharpe": 3.0426,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00046819,
-       "fwd_mean_all": 0.00117656
+       "fwd_mean": 0.00032813,
+       "fwd_mean_all": 0.00117406
       },
       {
        "date": "2021-07-14",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.7633,
+       "trailing_sharpe": 2.9067,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00035173,
-       "fwd_mean_all": -0.00040515
+       "fwd_mean": 0.00023837,
+       "fwd_mean_all": -0.00042426
       },
       {
        "date": "2021-10-15",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.5372,
+       "trailing_sharpe": 2.2792,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00017158,
-       "fwd_mean_all": -0.00035607
+       "fwd_mean": -0.00010174,
+       "fwd_mean_all": -0.00035316
       },
       {
        "date": "2022-01-10",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7436,
+       "trailing_sharpe": 1.6199,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00053504,
-       "fwd_mean_all": -0.00239613
+       "fwd_mean_all": -0.00239587
       },
       {
        "date": "2022-04-13",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.2544,
+       "trailing_sharpe": 0.2292,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00053349,
-       "fwd_mean_all": 0.00080003
+       "fwd_mean_all": 0.00080279
       },
       {
        "date": "2022-07-12",
@@ -243,52 +243,52 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00320881,
-       "fwd_mean_all": -0.00153873
+       "fwd_mean_all": -0.001549
       },
       {
        "date": "2022-10-12",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.0962,
+       "trailing_sharpe": 0.1017,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00071952,
-       "fwd_mean_all": 0.00111617
+       "fwd_mean": -0.00076015,
+       "fwd_mean_all": 0.00111363
       },
       {
        "date": "2023-01-05",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.5045,
+       "trailing_sharpe": 0.5039,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00108903,
-       "fwd_mean_all": 0.0006636
+       "fwd_mean_all": 0.00065077
       },
       {
        "date": "2023-04-07",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
-       "trailing_sharpe": 1.6044,
+       "trailing_sharpe": 1.5649,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00117549,
-       "fwd_mean_all": -0.00070058
+       "fwd_mean_all": -0.00070077
       },
       {
        "date": "2023-07-07",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.8672,
+       "trailing_sharpe": 0.866,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00019815,
-       "fwd_mean_all": -0.00095333
+       "fwd_mean": 0.00013855,
+       "fwd_mean_all": -0.00095385
       },
       {
        "date": "2023-10-09",
-       "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.1146,
+       "pick": "mom_12_1-|price_position+|drawdown_60+|adx_14+|vol_60-|intraday_range-",
+       "trailing_sharpe": 1.0845,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00106522,
-       "fwd_mean_all": -0.00058789
+       "fwd_mean": -3.299e-05,
+       "fwd_mean_all": -0.00058702
       },
       {
        "date": "2024-01-02",
@@ -297,7 +297,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00047298,
-       "fwd_mean_all": -0.0003283
+       "fwd_mean_all": -0.00032601
       },
       {
        "date": "2024-04-03",
@@ -306,16 +306,16 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00044399,
-       "fwd_mean_all": -0.00095162
+       "fwd_mean_all": -0.00095444
       },
       {
        "date": "2024-07-04",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.6167,
+       "trailing_sharpe": 1.5659,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00048125,
-       "fwd_mean_all": 0.00143452
+       "fwd_mean_all": 0.00143189
       },
       {
        "date": "2024-09-30",
@@ -324,167 +324,167 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00040929,
-       "fwd_mean_all": 0.00138425
+       "fwd_mean_all": 0.00138392
       },
       {
        "date": "2024-12-30",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7977,
+       "trailing_sharpe": 1.8544,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00156986,
-       "fwd_mean_all": 0.00076292
+       "fwd_mean_all": 0.00076917
       },
       {
        "date": "2025-04-02",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.8477,
+       "trailing_sharpe": 2.85,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00120772,
-       "fwd_mean_all": 0.00058671
+       "fwd_mean": 0.00122201,
+       "fwd_mean_all": 0.00058448
       },
       {
        "date": "2025-07-02",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.7879,
+       "trailing_sharpe": 2.798,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00065431,
-       "fwd_mean_all": 0.0021063
+       "fwd_mean_all": 0.00210474
       },
       {
        "date": "2025-09-24",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 3.0367,
+       "trailing_sharpe": 3.0468,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 6.177e-05,
-       "fwd_mean_all": -7.341e-05
+       "fwd_mean_all": -7.297e-05
       },
       {
        "date": "2025-12-25",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.3365,
+       "trailing_sharpe": 2.3463,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00111607,
-       "fwd_mean_all": -6.702e-05
+       "fwd_mean_all": -6.684e-05
       },
       {
        "date": "2026-03-31",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.4036,
+       "trailing_sharpe": 2.3792,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 4.729e-05,
-       "fwd_mean_all": 0.00104671
+       "fwd_mean_all": 0.00104793
       },
       {
        "date": "2026-06-30",
        "pick": "mom_12_1-|price_position+|drawdown_60+|adx_14-|vol_60+|intraday_range-",
-       "trailing_sharpe": 2.7071,
+       "trailing_sharpe": 2.7017,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00044514,
-       "fwd_mean_all": -0.00138146
+       "fwd_mean_all": -0.00138154
       },
       {
        "date": "2026-09-22",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.5797,
+       "trailing_sharpe": 1.6598,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00127011,
-       "fwd_mean_all": -0.00338258
+       "fwd_mean": -0.00112811,
+       "fwd_mean_all": -0.00264695
       }
      ]
     },
     "S60_L500": {
      "reselect": 60,
      "lookback": 500,
-     "cagr": -0.1015,
-     "sharpe": -0.643,
-     "maxdd": -0.4681,
-     "bars": 1174,
+     "cagr": -0.0661,
+     "sharpe": -0.391,
+     "maxdd": -0.3513,
+     "bars": 1175,
      "beat_control": false,
      "positive": false,
      "n_events": 20,
-     "picks_distinct": 11,
-     "mean_lift_per_bar": -0.00031149,
-     "lift_positive_frac": 0.45,
+     "picks_distinct": 9,
+     "mean_lift_per_bar": -0.00020807,
+     "lift_positive_frac": 0.5,
      "events": [
       {
        "date": "2022-01-24",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.3755,
+       "trailing_sharpe": 1.3179,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00051416,
-       "fwd_mean_all": -0.00339709
+       "fwd_mean_all": -0.0033994
       },
       {
        "date": "2022-04-27",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.5739,
+       "trailing_sharpe": 1.5294,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00047283,
-       "fwd_mean_all": 0.00208984
+       "fwd_mean_all": 0.00209593
       },
       {
        "date": "2022-07-26",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.8365,
+       "trailing_sharpe": 0.7944,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 2.69e-06,
-       "fwd_mean_all": -0.00113212
+       "fwd_mean_all": -0.00114586
       },
       {
        "date": "2022-10-26",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.4909,
+       "trailing_sharpe": 0.4469,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00110328,
-       "fwd_mean_all": 0.00133898
+       "fwd_mean": -0.00115706,
+       "fwd_mean_all": 0.00133568
       },
       {
        "date": "2023-01-19",
-       "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range+",
-       "trailing_sharpe": 0.3621,
+       "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
+       "trailing_sharpe": 0.3521,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00198465,
-       "fwd_mean_all": 0.00025932
+       "fwd_mean": 0.00134349,
+       "fwd_mean_all": 0.00024814
       },
       {
        "date": "2023-04-21",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range+",
-       "trailing_sharpe": 0.768,
+       "trailing_sharpe": 0.7675,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.0023724,
-       "fwd_mean_all": -0.00074461
+       "fwd_mean_all": -0.00074467
       },
       {
        "date": "2023-07-21",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range+",
-       "trailing_sharpe": 0.2387,
+       "trailing_sharpe": 0.238,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00179032,
-       "fwd_mean_all": -0.00141085
+       "fwd_mean_all": -0.00141151
       },
       {
        "date": "2023-10-23",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.1419,
+       "trailing_sharpe": 0.1757,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00108336,
-       "fwd_mean_all": -0.00064023
+       "fwd_mean_all": -0.00064079
       },
       {
        "date": "2024-01-16",
@@ -493,79 +493,79 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00042446,
-       "fwd_mean_all": -0.00017801
+       "fwd_mean_all": -0.00017647
       },
       {
        "date": "2024-04-19",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.4527,
+       "trailing_sharpe": 0.4487,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.0005283,
-       "fwd_mean_all": -0.00037068
+       "fwd_mean_all": -0.00037011
       },
       {
        "date": "2024-07-18",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.2957,
+       "trailing_sharpe": 1.2669,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00042532,
-       "fwd_mean_all": 0.00245881
+       "fwd_mean_all": 0.00245447
       },
       {
        "date": "2024-10-21",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.9033,
+       "trailing_sharpe": 0.8704,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00015912,
-       "fwd_mean_all": -0.00068695
+       "fwd_mean_all": -0.00068528
       },
       {
        "date": "2025-01-14",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.9515,
+       "trailing_sharpe": 0.987,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00221298,
-       "fwd_mean_all": 0.00113845
+       "fwd_mean_all": 0.00114088
       },
       {
        "date": "2025-04-17",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.57,
+       "trailing_sharpe": 1.5976,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00079814,
-       "fwd_mean_all": 0.00139687
+       "fwd_mean": 0.00081243,
+       "fwd_mean_all": 0.0013966
       },
       {
        "date": "2025-07-16",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.8021,
+       "trailing_sharpe": 1.8359,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00058946,
-       "fwd_mean_all": 0.0019091
+       "fwd_mean_all": 0.00190757
       },
       {
        "date": "2025-10-16",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.8521,
+       "trailing_sharpe": 1.8841,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 3.756e-05,
-       "fwd_mean_all": 0.00066002
+       "fwd_mean_all": 0.00065997
       },
       {
        "date": "2026-01-12",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.029,
+       "trailing_sharpe": 2.0599,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00110108,
-       "fwd_mean_all": -0.00023658
+       "fwd_mean_all": -0.00023409
       },
       {
        "date": "2026-04-15",
@@ -574,68 +574,68 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00036569,
-       "fwd_mean_all": -0.00054303
+       "fwd_mean_all": -0.0005433
       },
       {
        "date": "2026-07-14",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 1.4389,
+       "trailing_sharpe": 1.4364,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00143878,
-       "fwd_mean_all": -0.00150909
+       "fwd_mean_all": -0.00150873
       },
       {
        "date": "2026-10-14",
-       "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.6,
+       "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
+       "trailing_sharpe": 1.6071,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00117005,
-       "fwd_mean_all": -0.00241428
+       "fwd_mean": -0.00149082,
+       "fwd_mean_all": -0.00149155
       }
      ]
     },
     "S120_L250": {
      "reselect": 120,
      "lookback": 250,
-     "cagr": -0.003,
-     "sharpe": 0.049,
-     "maxdd": -0.2414,
-     "bars": 1424,
+     "cagr": 0.0047,
+     "sharpe": 0.105,
+     "maxdd": -0.238,
+     "bars": 1425,
      "beat_control": false,
-     "positive": false,
+     "positive": true,
      "n_events": 12,
      "picks_distinct": 8,
-     "mean_lift_per_bar": 0.00015243,
+     "mean_lift_per_bar": 0.00016834,
      "lift_positive_frac": 0.6667,
      "events": [
       {
        "date": "2021-01-13",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.2109,
+       "trailing_sharpe": 2.2414,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00017925,
-       "fwd_mean_all": -0.00017885
+       "fwd_mean": 0.00016567,
+       "fwd_mean_all": -0.00019972
       },
       {
        "date": "2021-07-14",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.7633,
+       "trailing_sharpe": 2.9067,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 9.008e-05,
-       "fwd_mean_all": -0.00038061
+       "fwd_mean": 6.831e-05,
+       "fwd_mean_all": -0.00038871
       },
       {
        "date": "2022-01-10",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7436,
+       "trailing_sharpe": 1.6199,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00030064,
-       "fwd_mean_all": -0.00079805
+       "fwd_mean_all": -0.00079654
       },
       {
        "date": "2022-07-12",
@@ -643,26 +643,26 @@
        "trailing_sharpe": 0.0952,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00033342,
-       "fwd_mean_all": -0.00021128
+       "fwd_mean": -0.00029002,
+       "fwd_mean_all": -0.00021769
       },
       {
        "date": "2023-01-05",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.5045,
+       "trailing_sharpe": 0.5039,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00103399,
-       "fwd_mean_all": -1.849e-05
+       "fwd_mean_all": -2.5e-05
       },
       {
        "date": "2023-07-07",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.8672,
+       "trailing_sharpe": 0.866,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 9.323e-05,
-       "fwd_mean_all": -0.00077061
+       "fwd_mean": 6.343e-05,
+       "fwd_mean_all": -0.00077043
       },
       {
        "date": "2024-01-02",
@@ -671,104 +671,104 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 1.449e-05,
-       "fwd_mean_all": -0.00063996
+       "fwd_mean_all": -0.00064022
       },
       {
        "date": "2024-07-04",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.6167,
+       "trailing_sharpe": 1.5659,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -1.023e-05,
-       "fwd_mean_all": 0.00140939
+       "fwd_mean_all": 0.0014079
       },
       {
        "date": "2024-12-30",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7977,
+       "trailing_sharpe": 1.8544,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00138879,
-       "fwd_mean_all": 0.00067481
+       "fwd_mean": 0.00139593,
+       "fwd_mean_all": 0.00067682
       },
       {
        "date": "2025-07-02",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.7879,
+       "trailing_sharpe": 2.798,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00035804,
-       "fwd_mean_all": 0.00101644
+       "fwd_mean_all": 0.00101589
       },
       {
        "date": "2025-12-25",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.3365,
+       "trailing_sharpe": 2.3463,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00063176,
-       "fwd_mean_all": 0.00048985
+       "fwd_mean_all": 0.00049054
       },
       {
        "date": "2026-06-30",
        "pick": "mom_12_1-|price_position+|drawdown_60+|adx_14-|vol_60+|intraday_range-",
-       "trailing_sharpe": 2.7071,
+       "trailing_sharpe": 2.7017,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00087244,
-       "fwd_mean_all": -0.00221688
+       "fwd_mean": -0.0004068,
+       "fwd_mean_all": -0.00191691
       }
      ]
     },
     "S120_L500": {
      "reselect": 120,
      "lookback": 500,
-     "cagr": -0.0785,
-     "sharpe": -0.379,
-     "maxdd": -0.4129,
-     "bars": 1174,
+     "cagr": -0.0308,
+     "sharpe": -0.089,
+     "maxdd": -0.371,
+     "bars": 1175,
      "beat_control": false,
      "positive": false,
      "n_events": 10,
      "picks_distinct": 8,
-     "mean_lift_per_bar": -0.0002185,
-     "lift_positive_frac": 0.5,
+     "mean_lift_per_bar": -2.716e-05,
+     "lift_positive_frac": 0.6,
      "events": [
       {
        "date": "2022-01-24",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.3755,
+       "trailing_sharpe": 1.3179,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00027404,
-       "fwd_mean_all": -0.00065363
+       "fwd_mean_all": -0.00065174
       },
       {
        "date": "2022-07-26",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.8365,
+       "trailing_sharpe": 0.7944,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00055029,
-       "fwd_mean_all": 0.00010343
+       "fwd_mean": -0.00057718,
+       "fwd_mean_all": 9.491e-05
       },
       {
        "date": "2023-01-19",
-       "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range+",
-       "trailing_sharpe": 0.3621,
+       "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
+       "trailing_sharpe": 0.3521,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00150681,
-       "fwd_mean_all": -0.00024265
+       "fwd_mean": -7.413e-05,
+       "fwd_mean_all": -0.00024826
       },
       {
        "date": "2023-07-21",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range+",
-       "trailing_sharpe": 0.2387,
+       "trailing_sharpe": 0.238,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00114402,
-       "fwd_mean_all": -0.00102554
+       "fwd_mean_all": -0.00102615
       },
       {
        "date": "2024-01-16",
@@ -777,174 +777,174 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00022517,
-       "fwd_mean_all": -0.00027434
+       "fwd_mean_all": -0.00027329
       },
       {
        "date": "2024-07-18",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.2957,
+       "trailing_sharpe": 1.2669,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00029222,
-       "fwd_mean_all": 0.00088593
+       "fwd_mean_all": 0.0008846
       },
       {
        "date": "2025-01-14",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.9515,
+       "trailing_sharpe": 0.987,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00150556,
-       "fwd_mean_all": 0.00126766
+       "fwd_mean": 0.00151271,
+       "fwd_mean_all": 0.00126874
       },
       {
        "date": "2025-07-16",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.8021,
+       "trailing_sharpe": 1.8359,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00031351,
-       "fwd_mean_all": 0.00128456
+       "fwd_mean_all": 0.00128377
       },
       {
        "date": "2026-01-12",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.029,
+       "trailing_sharpe": 2.0599,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00040174,
-       "fwd_mean_all": -0.0003898
+       "fwd_mean_all": -0.00038869
       },
       {
        "date": "2026-07-14",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 1.4389,
+       "trailing_sharpe": 1.4364,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00173824,
-       "fwd_mean_all": -0.00183029
+       "fwd_mean": -0.00092172,
+       "fwd_mean_all": -0.00150252
       }
      ]
     },
     "S250_L250": {
      "reselect": 250,
      "lookback": 250,
-     "cagr": -0.0433,
-     "sharpe": -0.24,
+     "cagr": -0.0432,
+     "sharpe": -0.239,
      "maxdd": -0.5301,
-     "bars": 1424,
+     "bars": 1425,
      "beat_control": false,
      "positive": false,
      "n_events": 6,
      "picks_distinct": 6,
-     "mean_lift_per_bar": 1.881e-05,
+     "mean_lift_per_bar": -6.37e-06,
      "lift_positive_frac": 0.5,
      "events": [
       {
        "date": "2021-01-13",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.2109,
+       "trailing_sharpe": 2.2414,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 4.763e-05,
-       "fwd_mean_all": -0.00040671
+       "fwd_mean": 4.162e-05,
+       "fwd_mean_all": -0.00042018
       },
       {
        "date": "2022-01-24",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.0296,
+       "trailing_sharpe": 0.8875,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00081224,
-       "fwd_mean_all": -0.00024958
+       "fwd_mean_all": -0.00025264
       },
       {
        "date": "2023-02-09",
        "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range+",
-       "trailing_sharpe": 0.8767,
+       "trailing_sharpe": 0.8796,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00138278,
-       "fwd_mean_all": -0.00070155
+       "fwd_mean_all": -0.00070461
       },
       {
        "date": "2024-02-21",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.0382,
+       "trailing_sharpe": 0.9714,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00048846,
-       "fwd_mean_all": 0.00066581
+       "fwd_mean_all": 0.00066752
       },
       {
        "date": "2025-03-05",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.9099,
+       "trailing_sharpe": 1.9621,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00103718,
-       "fwd_mean_all": 0.00086215
+       "fwd_mean": 0.00104061,
+       "fwd_mean_all": 0.00086059
       },
       {
        "date": "2026-03-17",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.4998,
+       "trailing_sharpe": 2.4752,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00024989,
-       "fwd_mean_all": -0.00115462
+       "fwd_mean": -0.00024414,
+       "fwd_mean_all": -0.00098095
       }
      ]
     },
     "S250_L500": {
      "reselect": 250,
      "lookback": 500,
-     "cagr": -0.0352,
-     "sharpe": -0.143,
-     "maxdd": -0.4826,
-     "bars": 1174,
+     "cagr": -0.0361,
+     "sharpe": -0.153,
+     "maxdd": -0.4823,
+     "bars": 1175,
      "beat_control": false,
      "positive": false,
      "n_events": 5,
      "picks_distinct": 4,
-     "mean_lift_per_bar": 3.71e-05,
+     "mean_lift_per_bar": -1.09e-06,
      "lift_positive_frac": 0.4,
      "events": [
       {
        "date": "2022-01-24",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.3755,
+       "trailing_sharpe": 1.3179,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00081224,
-       "fwd_mean_all": -0.00024958
+       "fwd_mean_all": -0.00025264
       },
       {
        "date": "2023-02-09",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.2823,
+       "trailing_sharpe": 0.2744,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00074219,
-       "fwd_mean_all": -0.00070155
+       "fwd_mean_all": -0.00070461
       },
       {
        "date": "2024-02-21",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.0997,
+       "trailing_sharpe": 0.0805,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -9.802e-05,
-       "fwd_mean_all": 0.00066581
+       "fwd_mean": -0.00013297,
+       "fwd_mean_all": 0.00066752
       },
       {
        "date": "2025-03-05",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.3232,
+       "trailing_sharpe": 1.3002,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00110634,
-       "fwd_mean_all": 0.00086215
+       "fwd_mean_all": 0.00086059
       },
       {
        "date": "2026-03-17",
@@ -952,8 +952,8 @@
        "trailing_sharpe": 1.7758,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00015383,
-       "fwd_mean_all": -0.00115462
+       "fwd_mean": 0.00016554,
+       "fwd_mean_all": -0.00098095
       }
      ]
     }
@@ -963,17 +963,17 @@
    "rebal": 20,
    "n_hold": 5,
    "control": {
-    "cagr": 0.0144,
-    "sharpe": 0.173,
-    "maxdd": -0.3991,
-    "bars": 1672,
+    "cagr": 0.0182,
+    "sharpe": 0.194,
+    "maxdd": -0.4013,
+    "bars": 1673,
     "traded": true
    },
    "prod": {
-    "cagr": 0.0769,
-    "sharpe": 0.797,
+    "cagr": 0.0745,
+    "sharpe": 0.78,
     "maxdd": -0.1538,
-    "bars": 1673,
+    "bars": 1674,
     "traded": true,
     "signs": {
      "mom_12_1": 1.0,
@@ -985,63 +985,63 @@
     }
    },
    "best": {
-    "id": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range+",
-    "cagr": 0.1207,
-    "sharpe": 0.648,
-    "maxdd": -0.2108,
-    "bars": 1673,
+    "id": "mom_12_1-|price_position-|drawdown_60+|adx_14+|vol_60-|intraday_range-",
+    "cagr": 0.1221,
+    "sharpe": 0.341,
+    "maxdd": -0.2977,
+    "bars": 1674,
     "traded": true
    },
    "variants": {
     "S60_L250": {
      "reselect": 60,
      "lookback": 250,
-     "cagr": -0.0569,
-     "sharpe": -0.182,
+     "cagr": -0.0456,
+     "sharpe": -0.12,
      "maxdd": -0.5348,
-     "bars": 1424,
+     "bars": 1425,
      "beat_control": false,
      "positive": false,
      "n_events": 24,
-     "picks_distinct": 15,
-     "mean_lift_per_bar": -7.783e-05,
+     "picks_distinct": 14,
+     "mean_lift_per_bar": -3.095e-05,
      "lift_positive_frac": 0.5417,
      "events": [
       {
        "date": "2021-01-13",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.5362,
+       "trailing_sharpe": 2.4393,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00013713,
-       "fwd_mean_all": -0.00130854
+       "fwd_mean_all": -0.00136942
       },
       {
        "date": "2021-04-15",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.9421,
+       "trailing_sharpe": 2.9023,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00012735,
-       "fwd_mean_all": 0.00112021
+       "fwd_mean_all": 0.00112317
       },
       {
        "date": "2021-07-14",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 3.0393,
+       "trailing_sharpe": 2.9519,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00085972,
-       "fwd_mean_all": -0.00035381
+       "fwd_mean_all": -0.00036516
       },
       {
        "date": "2021-10-15",
        "pick": "mom_12_1-|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.2272,
+       "trailing_sharpe": 2.378,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00020599,
-       "fwd_mean_all": -0.0003394
+       "fwd_mean_all": -0.00032592
       },
       {
        "date": "2022-01-10",
@@ -1050,7 +1050,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00057732,
-       "fwd_mean_all": -0.00231538
+       "fwd_mean_all": -0.00230646
       },
       {
        "date": "2022-04-13",
@@ -1059,43 +1059,43 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00143646,
-       "fwd_mean_all": 0.00078743
+       "fwd_mean_all": 0.00078022
       },
       {
        "date": "2022-07-12",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.2494,
+       "trailing_sharpe": 1.1992,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -2.371e-05,
-       "fwd_mean_all": -0.00140687
+       "fwd_mean_all": -0.00142119
       },
       {
        "date": "2022-10-12",
-       "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.5649,
+       "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range+",
+       "trailing_sharpe": 0.5534,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00035447,
-       "fwd_mean_all": 0.00092968
+       "fwd_mean": -0.00077727,
+       "fwd_mean_all": 0.00094006
       },
       {
        "date": "2023-01-05",
-       "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.4697,
+       "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
+       "trailing_sharpe": 0.4421,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00024227,
-       "fwd_mean_all": 0.00058842
+       "fwd_mean": 0.00118251,
+       "fwd_mean_all": 0.00059718
       },
       {
        "date": "2023-04-07",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
-       "trailing_sharpe": 1.8341,
+       "trailing_sharpe": 1.6562,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.0011531,
-       "fwd_mean_all": -0.00064853
+       "fwd_mean_all": -0.00064959
       },
       {
        "date": "2023-07-07",
@@ -1104,16 +1104,16 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.0001469,
-       "fwd_mean_all": -0.00096229
+       "fwd_mean_all": -0.00096682
       },
       {
        "date": "2023-10-09",
-       "pick": "mom_12_1-|price_position+|drawdown_60+|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 1.1491,
+       "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
+       "trailing_sharpe": 1.2059,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0001019,
-       "fwd_mean_all": -0.00041125
+       "fwd_mean": -0.0006951,
+       "fwd_mean_all": -0.00040536
       },
       {
        "date": "2024-01-02",
@@ -1122,7 +1122,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00046188,
-       "fwd_mean_all": -0.00015895
+       "fwd_mean_all": -0.00016714
       },
       {
        "date": "2024-04-03",
@@ -1131,7 +1131,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 5.268e-05,
-       "fwd_mean_all": -0.0010635
+       "fwd_mean_all": -0.00106982
       },
       {
        "date": "2024-07-04",
@@ -1140,25 +1140,25 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00025157,
-       "fwd_mean_all": 0.00118026
+       "fwd_mean_all": 0.00117882
       },
       {
        "date": "2024-09-30",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 1.8563,
+       "trailing_sharpe": 1.8631,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00057809,
-       "fwd_mean_all": 0.00125716
+       "fwd_mean_all": 0.00125322
       },
       {
        "date": "2024-12-30",
        "pick": "mom_12_1+|price_position-|drawdown_60-|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 1.8398,
+       "trailing_sharpe": 1.7907,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00020681,
-       "fwd_mean_all": 0.0006825
+       "fwd_mean_all": 0.00067167
       },
       {
        "date": "2025-04-02",
@@ -1167,7 +1167,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00113324,
-       "fwd_mean_all": 0.00059907
+       "fwd_mean_all": 0.00060023
       },
       {
        "date": "2025-07-02",
@@ -1176,7 +1176,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00091844,
-       "fwd_mean_all": 0.00196107
+       "fwd_mean_all": 0.00196307
       },
       {
        "date": "2025-09-24",
@@ -1185,7 +1185,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 9.573e-05,
-       "fwd_mean_all": -0.00010667
+       "fwd_mean_all": -0.00010745
       },
       {
        "date": "2025-12-25",
@@ -1194,7 +1194,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.0011148,
-       "fwd_mean_all": 3.689e-05
+       "fwd_mean_all": 3.463e-05
       },
       {
        "date": "2026-03-31",
@@ -1203,7 +1203,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00022925,
-       "fwd_mean_all": 0.00131024
+       "fwd_mean_all": 0.00131596
       },
       {
        "date": "2026-06-30",
@@ -1212,7 +1212,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00416397,
-       "fwd_mean_all": -0.00106317
+       "fwd_mean_all": -0.00106441
       },
       {
        "date": "2026-09-22",
@@ -1220,105 +1220,105 @@
        "trailing_sharpe": 1.3168,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00472702,
-       "fwd_mean_all": -0.0034114
+       "fwd_mean": -0.00286891,
+       "fwd_mean_all": -0.00267894
       }
      ]
     },
     "S60_L500": {
      "reselect": 60,
      "lookback": 500,
-     "cagr": -0.0571,
-     "sharpe": -0.36,
-     "maxdd": -0.2698,
-     "bars": 1174,
+     "cagr": -0.0577,
+     "sharpe": -0.365,
+     "maxdd": -0.2727,
+     "bars": 1175,
      "beat_control": false,
      "positive": false,
      "n_events": 20,
      "picks_distinct": 8,
-     "mean_lift_per_bar": -0.00013846,
+     "mean_lift_per_bar": -0.00018424,
      "lift_positive_frac": 0.45,
      "events": [
       {
        "date": "2022-01-24",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7279,
+       "trailing_sharpe": 1.7529,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00045678,
-       "fwd_mean_all": -0.00314753
+       "fwd_mean_all": -0.00314987
       },
       {
        "date": "2022-04-27",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.6436,
+       "trailing_sharpe": 1.6669,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00066248,
-       "fwd_mean_all": 0.00200828
+       "fwd_mean_all": 0.00200348
       },
       {
        "date": "2022-07-26",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.9645,
+       "trailing_sharpe": 1.0106,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -1.105e-05,
-       "fwd_mean_all": -0.00103953
+       "fwd_mean_all": -0.00105385
       },
       {
        "date": "2022-10-26",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.5089,
+       "trailing_sharpe": 0.5134,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00023808,
-       "fwd_mean_all": 0.00100551
+       "fwd_mean_all": 0.00101589
       },
       {
        "date": "2023-01-19",
        "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.7708,
+       "trailing_sharpe": 0.7325,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00020203,
-       "fwd_mean_all": 0.00035624
+       "fwd_mean": -0.00020825,
+       "fwd_mean_all": 0.00036586
       },
       {
        "date": "2023-04-21",
        "pick": "mom_12_1-|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.9888,
+       "trailing_sharpe": 0.9886,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00129613,
-       "fwd_mean_all": -0.00070969
+       "fwd_mean": -0.0013548,
+       "fwd_mean_all": -0.00071492
       },
       {
        "date": "2023-07-21",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.0482,
+       "trailing_sharpe": 1.0305,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -4.212e-05,
-       "fwd_mean_all": -0.00133282
+       "fwd_mean_all": -0.00133334
       },
       {
        "date": "2023-10-23",
        "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.5001,
+       "trailing_sharpe": 0.5054,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00010518,
-       "fwd_mean_all": -0.0004205
+       "fwd_mean_all": -0.00041532
       },
       {
        "date": "2024-01-16",
        "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.3736,
+       "trailing_sharpe": 0.3725,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00149001,
-       "fwd_mean_all": -0.00011221
+       "fwd_mean_all": -0.00012529
       },
       {
        "date": "2024-04-19",
@@ -1327,7 +1327,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00032079,
-       "fwd_mean_all": -0.00055109
+       "fwd_mean_all": -0.00055252
       },
       {
        "date": "2024-07-18",
@@ -1336,7 +1336,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00024021,
-       "fwd_mean_all": 0.00216618
+       "fwd_mean_all": 0.00216474
       },
       {
        "date": "2024-10-21",
@@ -1345,7 +1345,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00013935,
-       "fwd_mean_all": -0.00060958
+       "fwd_mean_all": -0.00061946
       },
       {
        "date": "2025-01-14",
@@ -1354,25 +1354,25 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -6.948e-05,
-       "fwd_mean_all": 0.00101215
+       "fwd_mean_all": 0.00100853
       },
       {
        "date": "2025-04-17",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.6199,
+       "trailing_sharpe": 1.6762,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00047497,
-       "fwd_mean_all": 0.00128897
+       "fwd_mean_all": 0.00128888
       },
       {
        "date": "2025-07-16",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7613,
+       "trailing_sharpe": 1.8205,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00075657,
-       "fwd_mean_all": 0.00175875
+       "fwd_mean_all": 0.00176075
       },
       {
        "date": "2025-10-16",
@@ -1381,25 +1381,25 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00061413,
-       "fwd_mean_all": 0.00065981
+       "fwd_mean_all": 0.00065779
       },
       {
        "date": "2026-01-12",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.1698,
+       "trailing_sharpe": 2.1969,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00108379,
-       "fwd_mean_all": -0.00014472
+       "fwd_mean_all": -0.00014459
       },
       {
        "date": "2026-04-15",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.0256,
+       "trailing_sharpe": 2.0235,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00117475,
-       "fwd_mean_all": -0.00016149
+       "fwd_mean_all": -0.00015692
       },
       {
        "date": "2026-07-14",
@@ -1408,7 +1408,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00041432,
-       "fwd_mean_all": -0.00125549
+       "fwd_mean_all": -0.00125948
       },
       {
        "date": "2026-10-14",
@@ -1416,42 +1416,42 @@
        "trailing_sharpe": 1.6749,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00109588,
-       "fwd_mean_all": -0.00246566
+       "fwd_mean": -0.00105256,
+       "fwd_mean_all": -0.00154071
       }
      ]
     },
     "S120_L250": {
      "reselect": 120,
      "lookback": 250,
-     "cagr": -0.101,
-     "sharpe": -0.422,
+     "cagr": -0.0476,
+     "sharpe": -0.105,
      "maxdd": -0.6092,
-     "bars": 1424,
+     "bars": 1425,
      "beat_control": false,
      "positive": false,
      "n_events": 12,
      "picks_distinct": 9,
-     "mean_lift_per_bar": -0.00030808,
-     "lift_positive_frac": 0.5833,
+     "mean_lift_per_bar": -6.342e-05,
+     "lift_positive_frac": 0.6667,
      "events": [
       {
        "date": "2021-01-13",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.5362,
+       "trailing_sharpe": 2.4393,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00024086,
-       "fwd_mean_all": -9.416e-05
+       "fwd_mean_all": -0.00012312
       },
       {
        "date": "2021-07-14",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 3.0393,
+       "trailing_sharpe": 2.9519,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00040433,
-       "fwd_mean_all": -0.00034661
+       "fwd_mean_all": -0.00034554
       },
       {
        "date": "2022-01-10",
@@ -1460,25 +1460,25 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.0006336,
-       "fwd_mean_all": -0.00076397
+       "fwd_mean_all": -0.00076312
       },
       {
        "date": "2022-07-12",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.2494,
+       "trailing_sharpe": 1.1992,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -6.277e-05,
-       "fwd_mean_all": -0.00023859
+       "fwd_mean_all": -0.00024056
       },
       {
        "date": "2023-01-05",
-       "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.4697,
+       "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
+       "trailing_sharpe": 0.4421,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00064765,
-       "fwd_mean_all": -3.005e-05
+       "fwd_mean": 0.00165172,
+       "fwd_mean_all": -2.62e-05
       },
       {
        "date": "2023-07-07",
@@ -1487,7 +1487,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00011033,
-       "fwd_mean_all": -0.00068677
+       "fwd_mean_all": -0.00068609
       },
       {
        "date": "2024-01-02",
@@ -1496,7 +1496,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00024737,
-       "fwd_mean_all": -0.00061123
+       "fwd_mean_all": -0.00061848
       },
       {
        "date": "2024-07-04",
@@ -1505,16 +1505,16 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00014435,
-       "fwd_mean_all": 0.00121871
+       "fwd_mean_all": 0.00121602
       },
       {
        "date": "2024-12-30",
        "pick": "mom_12_1+|price_position-|drawdown_60-|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 1.8398,
+       "trailing_sharpe": 1.7907,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00019036,
-       "fwd_mean_all": 0.00064078
+       "fwd_mean_all": 0.00063595
       },
       {
        "date": "2025-07-02",
@@ -1523,7 +1523,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00050709,
-       "fwd_mean_all": 0.0009272
+       "fwd_mean_all": 0.00092781
       },
       {
        "date": "2025-12-25",
@@ -1532,7 +1532,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00070929,
-       "fwd_mean_all": 0.00067356
+       "fwd_mean_all": 0.00067529
       },
       {
        "date": "2026-06-30",
@@ -1540,69 +1540,69 @@
        "trailing_sharpe": 2.4249,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0062615,
-       "fwd_mean_all": -0.0020435
+       "fwd_mean": -0.00536595,
+       "fwd_mean_all": -0.00174748
       }
      ]
     },
     "S120_L500": {
      "reselect": 120,
      "lookback": 500,
-     "cagr": -0.0552,
+     "cagr": -0.0551,
      "sharpe": -0.217,
-     "maxdd": -0.3225,
-     "bars": 1174,
+     "maxdd": -0.3228,
+     "bars": 1175,
      "beat_control": false,
      "positive": false,
      "n_events": 10,
      "picks_distinct": 6,
-     "mean_lift_per_bar": -9.525e-05,
+     "mean_lift_per_bar": -0.00012606,
      "lift_positive_frac": 0.5,
      "events": [
       {
        "date": "2022-01-24",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7279,
+       "trailing_sharpe": 1.7529,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00055963,
-       "fwd_mean_all": -0.00056963
+       "fwd_mean_all": -0.00057319
       },
       {
        "date": "2022-07-26",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 0.9645,
+       "trailing_sharpe": 1.0106,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00157307,
-       "fwd_mean_all": -1.701e-05
+       "fwd_mean_all": -1.898e-05
       },
       {
        "date": "2023-01-19",
        "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.7708,
+       "trailing_sharpe": 0.7325,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00096345,
-       "fwd_mean_all": -0.00017673
+       "fwd_mean": 0.00096034,
+       "fwd_mean_all": -0.00017453
       },
       {
        "date": "2023-07-21",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14+|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.0482,
+       "trailing_sharpe": 1.0305,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -4.08e-06,
-       "fwd_mean_all": -0.00087666
+       "fwd_mean_all": -0.00087433
       },
       {
        "date": "2024-01-16",
        "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.3736,
+       "trailing_sharpe": 0.3725,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00119776,
-       "fwd_mean_all": -0.00033165
+       "fwd_mean_all": -0.00033891
       },
       {
        "date": "2024-07-18",
@@ -1611,7 +1611,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -5.043e-05,
-       "fwd_mean_all": 0.0007783
+       "fwd_mean_all": 0.00077264
       },
       {
        "date": "2025-01-14",
@@ -1620,25 +1620,25 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -5.201e-05,
-       "fwd_mean_all": 0.00115056
+       "fwd_mean_all": 0.0011487
       },
       {
        "date": "2025-07-16",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7613,
+       "trailing_sharpe": 1.8205,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00047694,
-       "fwd_mean_all": 0.00120928
+       "fwd_mean_all": 0.00120927
       },
       {
        "date": "2026-01-12",
        "pick": "mom_12_1+|price_position+|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.1698,
+       "trailing_sharpe": 2.1969,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00049409,
-       "fwd_mean_all": -0.0001531
+       "fwd_mean_all": -0.00015076
       },
       {
        "date": "2026-07-14",
@@ -1646,8 +1646,8 @@
        "trailing_sharpe": 1.7575,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00012156,
-       "fwd_mean_all": -0.0016849
+       "fwd_mean": -0.00011625,
+       "fwd_mean_all": -0.00136121
       }
      ]
     },
@@ -1656,23 +1656,23 @@
      "lookback": 250,
      "cagr": -0.0414,
      "sharpe": -0.127,
-     "maxdd": -0.3921,
-     "bars": 1424,
+     "maxdd": -0.3923,
+     "bars": 1425,
      "beat_control": false,
      "positive": false,
      "n_events": 6,
      "picks_distinct": 5,
-     "mean_lift_per_bar": 1.937e-05,
+     "mean_lift_per_bar": -5.71e-06,
      "lift_positive_frac": 0.5,
      "events": [
       {
        "date": "2021-01-13",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 2.5362,
+       "trailing_sharpe": 2.4393,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.0002027,
-       "fwd_mean_all": -0.0003709
+       "fwd_mean_all": -0.00038216
       },
       {
        "date": "2022-01-24",
@@ -1681,7 +1681,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00100759,
-       "fwd_mean_all": -0.00025938
+       "fwd_mean_all": -0.00026184
       },
       {
        "date": "2023-02-09",
@@ -1689,8 +1689,8 @@
        "trailing_sharpe": 0.867,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00010742,
-       "fwd_mean_all": -0.00058728
+       "fwd_mean": -0.00010892,
+       "fwd_mean_all": -0.00058552
       },
       {
        "date": "2024-02-21",
@@ -1699,16 +1699,16 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00039513,
-       "fwd_mean_all": 0.00055111
+       "fwd_mean_all": 0.00054549
       },
       {
        "date": "2025-03-05",
        "pick": "mom_12_1+|price_position-|drawdown_60-|adx_14-|vol_60-|intraday_range+",
-       "trailing_sharpe": 2.4466,
+       "trailing_sharpe": 2.3902,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00023129,
-       "fwd_mean_all": 0.00080408
+       "fwd_mean_all": 0.00080282
       },
       {
        "date": "2026-03-17",
@@ -1716,51 +1716,51 @@
        "trailing_sharpe": 2.4802,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00039802,
-       "fwd_mean_all": -0.00093773
+       "fwd_mean": -0.00039357,
+       "fwd_mean_all": -0.00076552
       }
      ]
     },
     "S250_L500": {
      "reselect": 250,
      "lookback": 500,
-     "cagr": -0.0476,
-     "sharpe": -0.134,
-     "maxdd": -0.469,
-     "bars": 1174,
+     "cagr": -0.0332,
+     "sharpe": -0.102,
+     "maxdd": -0.3694,
+     "bars": 1175,
      "beat_control": false,
      "positive": false,
      "n_events": 5,
      "picks_distinct": 5,
-     "mean_lift_per_bar": -4.435e-05,
+     "mean_lift_per_bar": -4.068e-05,
      "lift_positive_frac": 0.6,
      "events": [
       {
        "date": "2022-01-24",
        "pick": "mom_12_1+|price_position-|drawdown_60+|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.7279,
+       "trailing_sharpe": 1.7529,
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00100759,
-       "fwd_mean_all": -0.00025938
+       "fwd_mean_all": -0.00026184
       },
       {
        "date": "2023-02-09",
        "pick": "mom_12_1-|price_position-|drawdown_60-|adx_14+|vol_60+|intraday_range-",
-       "trailing_sharpe": 0.8103,
+       "trailing_sharpe": 0.7718,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00010742,
-       "fwd_mean_all": -0.00058728
+       "fwd_mean": -0.00010892,
+       "fwd_mean_all": -0.00058552
       },
       {
        "date": "2024-02-21",
-       "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60-|intraday_range+",
-       "trailing_sharpe": 0.4194,
+       "pick": "mom_12_1-|price_position+|drawdown_60+|adx_14+|vol_60-|intraday_range-",
+       "trailing_sharpe": 0.4154,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00019985,
-       "fwd_mean_all": 0.00055111
+       "fwd_mean": -1.981e-05,
+       "fwd_mean_all": 0.00054549
       },
       {
        "date": "2025-03-05",
@@ -1769,16 +1769,16 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00106192,
-       "fwd_mean_all": 0.00080408
+       "fwd_mean_all": 0.00080282
       },
       {
        "date": "2026-03-17",
        "pick": "mom_12_1+|price_position+|drawdown_60-|adx_14-|vol_60-|intraday_range-",
-       "trailing_sharpe": 1.9113,
+       "trailing_sharpe": 1.9222,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00039802,
-       "fwd_mean_all": -0.00093773
+       "fwd_mean": -0.00039357,
+       "fwd_mean_all": -0.00076552
       }
      ]
     }
@@ -1790,145 +1790,145 @@
    {
     "cell": "R20_N12",
     "variant": "S60_L250",
-    "cagr": -0.0524,
-    "sharpe": -0.327,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0597,
+    "cagr": -0.044,
+    "sharpe": -0.265,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": -4.634e-05
+    "mean_lift_per_bar": -3.598e-05
    },
    {
     "cell": "R20_N12",
     "variant": "S60_L500",
-    "cagr": -0.1015,
-    "sharpe": -0.643,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0597,
+    "cagr": -0.0661,
+    "sharpe": -0.391,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00031149
+    "mean_lift_per_bar": -0.00020807
    },
    {
     "cell": "R20_N12",
     "variant": "S120_L250",
-    "cagr": -0.003,
-    "sharpe": 0.049,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0597,
+    "cagr": 0.0047,
+    "sharpe": 0.105,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": 0.00015243
+    "mean_lift_per_bar": 0.00016834
    },
    {
     "cell": "R20_N12",
     "variant": "S120_L500",
-    "cagr": -0.0785,
-    "sharpe": -0.379,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0597,
+    "cagr": -0.0308,
+    "sharpe": -0.089,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": -0.0002185
+    "mean_lift_per_bar": -2.716e-05
    },
    {
     "cell": "R20_N12",
     "variant": "S250_L250",
-    "cagr": -0.0433,
-    "sharpe": -0.24,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0597,
+    "cagr": -0.0432,
+    "sharpe": -0.239,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": 1.881e-05
+    "mean_lift_per_bar": -6.37e-06
    },
    {
     "cell": "R20_N12",
     "variant": "S250_L500",
-    "cagr": -0.0352,
-    "sharpe": -0.143,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0597,
+    "cagr": -0.0361,
+    "sharpe": -0.153,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": 3.71e-05
+    "mean_lift_per_bar": -1.09e-06
    },
    {
     "cell": "R20_N5",
     "variant": "S60_L250",
-    "cagr": -0.0569,
-    "sharpe": -0.182,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0769,
+    "cagr": -0.0456,
+    "sharpe": -0.12,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0745,
     "beat_control": false,
-    "mean_lift_per_bar": -7.783e-05
+    "mean_lift_per_bar": -3.095e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S60_L500",
-    "cagr": -0.0571,
-    "sharpe": -0.36,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0769,
+    "cagr": -0.0577,
+    "sharpe": -0.365,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0745,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00013846
+    "mean_lift_per_bar": -0.00018424
    },
    {
     "cell": "R20_N5",
     "variant": "S120_L250",
-    "cagr": -0.101,
-    "sharpe": -0.422,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0769,
+    "cagr": -0.0476,
+    "sharpe": -0.105,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0745,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00030808
+    "mean_lift_per_bar": -6.342e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S120_L500",
-    "cagr": -0.0552,
+    "cagr": -0.0551,
     "sharpe": -0.217,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0769,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0745,
     "beat_control": false,
-    "mean_lift_per_bar": -9.525e-05
+    "mean_lift_per_bar": -0.00012606
    },
    {
     "cell": "R20_N5",
     "variant": "S250_L250",
     "cagr": -0.0414,
     "sharpe": -0.127,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0769,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0745,
     "beat_control": false,
-    "mean_lift_per_bar": 1.937e-05
+    "mean_lift_per_bar": -5.71e-06
    },
    {
     "cell": "R20_N5",
     "variant": "S250_L500",
-    "cagr": -0.0476,
-    "sharpe": -0.134,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0769,
+    "cagr": -0.0332,
+    "sharpe": -0.102,
+    "control_cagr": 0.0182,
+    "prod_cagr": 0.0745,
     "beat_control": false,
-    "mean_lift_per_bar": -4.435e-05
+    "mean_lift_per_bar": -4.068e-05
    }
   ],
   "verdict": "pit_combo_no_value",
   "n": 12,
   "n_beat": 0,
-  "n_positive": 0,
-  "median_cagr": -0.0538,
-  "median_d_cagr_vs_control": -0.0682,
+  "n_positive": 1,
+  "median_cagr": -0.0436,
+  "median_d_cagr_vs_control": -0.0618,
   "prod_cagr_by_cell": {
-   "R20_N12": 0.0597,
-   "R20_N5": 0.0769
+   "R20_N12": 0.0608,
+   "R20_N5": 0.0745
   },
   "best_cagr_by_cell": {
-   "R20_N12": 0.0828,
-   "R20_N5": 0.1207
+   "R20_N12": 0.0842,
+   "R20_N5": 0.1221
   },
   "control_cagr_by_cell": {
-   "R20_N12": 0.0144,
-   "R20_N5": 0.0144
+   "R20_N12": 0.0182,
+   "R20_N5": 0.0182
   },
-  "oracle_minus_pit_median_pp": 0.1221,
+  "oracle_minus_pit_median_pp": 0.11125,
   "n_trials_declared": 64,
-  "elapsed_s": 140.0
+  "elapsed_s": 134.4
  },
  "caveats": [
   "Both oracle arms (PROD, BEST) are in-sample by construction: their signs were read off this panel (E205/E208). Only the PIT arms are candidates for a live claim.",

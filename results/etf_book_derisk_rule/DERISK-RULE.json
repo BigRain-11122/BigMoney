@@ -1,7 +1,7 @@
 {
   "face": "etf_book_derisk_rule",
-  "asof": "2026-11-28T11:48:20+0800",
-  "evidence_cutoff": "2026-11-27",
+  "asof": "2026-12-01T01:26:10+0800",
+  "evidence_cutoff": "2026-11-30",
   "cell": "N5_R20_10bp",
   "question": "r1486 showed no vol-target rung both clears Y4 and buys drawdown; does a de-risking RULE that only acts in bad states (own drawdown, own trend, vol target conditioned on a loss regime) clear both",
   "frozen_parameters": {
@@ -22,11 +22,11 @@
     "positive_years_share_min": 0.7
   },
   "data": {
-    "bars": 5290,
+    "bars": 5291,
     "first": "2005-02-23",
-    "last": "2026-11-27",
+    "last": "2026-11-30",
     "flips_repaired": 169,
-    "bond_free_universe": 1539,
+    "bond_free_universe": 1538,
     "cell": {
       "rebalance_days": 20,
       "top_n": 5,
@@ -36,48 +36,48 @@
     "phase_offset_days": 0
   },
   "inputs": {
-    "panel_last_bar": "2026-11-27"
+    "panel_last_bar": "2026-11-30"
   },
   "panel": {
-    "digest": "612e4257cd37fe8c",
-    "bars": 5290,
-    "columns": 1539,
+    "digest": "9845cbf8755906f4",
+    "bars": 5291,
+    "columns": 1538,
     "note": "r1649: which panel this verdict priced. An empty digest means the input set moved under the read -- the chain rebuilds on a settled panel instead of quoting a mixture"
   },
   "control_gate": {
     "none": {
       "published": {
-        "cagr_pct": 0.1484,
-        "top2_share": 0.7112,
-        "maxdd_pct": -0.1604
-      },
-      "measured": {
         "cagr_pct": 0.149,
         "top2_share": 0.7083,
         "maxdd_pct": -0.1604
       },
+      "measured": {
+        "cagr_pct": 0.157,
+        "top2_share": 0.7061,
+        "maxdd_pct": -0.1577
+      },
       "gaps": {
-        "cagr_pp": 0.06,
-        "top2": 0.0029,
-        "mdd_pp": 0.0
+        "cagr_pp": 0.8,
+        "top2": 0.0022,
+        "mdd_pp": 0.27
       },
       "reproduces": false
     },
     "vt08": {
       "published": {
-        "cagr_pct": 0.1089,
-        "top2_share": 0.7378,
-        "maxdd_pct": -0.1056
-      },
-      "measured": {
         "cagr_pct": 0.1094,
         "top2_share": 0.7345,
         "maxdd_pct": -0.1056
       },
+      "measured": {
+        "cagr_pct": 0.1137,
+        "top2_share": 0.7135,
+        "maxdd_pct": -0.1021
+      },
       "gaps": {
-        "cagr_pp": 0.05,
-        "top2": 0.0033,
-        "mdd_pp": 0.0
+        "cagr_pp": 0.43,
+        "top2": 0.021,
+        "mdd_pp": 0.35
       },
       "reproduces": false
     },
@@ -98,54 +98,54 @@
       "year_metrics": {
         "years": 7,
         "positive_years": 7,
-        "median": 9.3091,
-        "worst": 1.3884,
+        "median": 9.5219,
+        "worst": 2.3313,
         "best": 53.7327,
-        "annual_sum": 107.1925,
-        "top2_share": 0.7083,
+        "annual_sum": 112.9102,
+        "top2_share": 0.7061,
         "worst_full_only": 2.3313,
-        "top2_share_full_only": 0.7176
+        "top2_share_full_only": 0.7236
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 22.194307431386928,
+          "net_pct": 25.990124543153527,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 9.309103492188854,
+          "net_pct": 9.521885183333145,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": 2.3313486840227604,
+          "net_pct": 2.331348684022605,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 5.267631844750698,
+          "net_pct": 5.267631844750542,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 12.968990956914773,
+          "net_pct": 13.335336095194016,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2025",
-          "net_pct": 53.73270259039889,
+          "net_pct": 53.73270259039869,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": 1.3884427097785812,
+          "net_pct": 2.7312055054887763,
           "cohorts": 3,
           "partial": true
         }
@@ -153,18 +153,18 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": 1.3884427097785812,
+          "net_pct": 2.7312055054887763,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.149,
-      "sharpe": 0.966,
-      "maxdd_pct": -0.1604,
-      "vol_realised_pct": 16.098,
-      "turnover_per_side": 1.531,
-      "annual_sum_pp": 107.1925,
-      "top2_sum_pp": 75.9244,
+      "cagr_pct": 0.157,
+      "sharpe": 1.01,
+      "maxdd_pct": -0.1577,
+      "vol_realised_pct": 16.113,
+      "turnover_per_side": 1.512,
+      "annual_sum_pp": 112.9102,
+      "top2_sum_pp": 79.7259,
       "scale_by_year": {
         "2020": 1.0,
         "2021": 1.0,
@@ -189,55 +189,55 @@
       },
       "year_metrics": {
         "years": 7,
-        "positive_years": 6,
-        "median": 5.6072,
-        "worst": -0.7232,
+        "positive_years": 7,
+        "median": 7.2967,
+        "worst": 0.3846,
         "best": 43.0627,
-        "annual_sum": 78.4366,
-        "top2_share": 0.7345,
+        "annual_sum": 81.3608,
+        "top2_share": 0.7135,
         "worst_full_only": 2.8393,
-        "top2_share_full_only": 0.7278
+        "top2_share_full_only": 0.7169
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 5.607211539627288,
+          "net_pct": 7.296685658205004,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 7.628116174581767,
+          "net_pct": 7.313244214551529,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": 2.839274392400304,
+          "net_pct": 2.839274392400193,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 5.473011567332664,
+          "net_pct": 5.473011567332842,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 14.549563099483432,
+          "net_pct": 14.99133812493676,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2025",
-          "net_pct": 43.062681571816476,
+          "net_pct": 43.06268157181654,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": -0.7232436561670386,
+          "net_pct": 0.3845822334860527,
           "cohorts": 3,
           "partial": true
         }
@@ -245,29 +245,29 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": -0.7232436561670386,
+          "net_pct": 0.3845822334860527,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1094,
-      "sharpe": 1.08,
-      "maxdd_pct": -0.1056,
-      "vol_realised_pct": 10.344,
-      "turnover_per_side": 1.082,
-      "annual_sum_pp": 78.4366,
-      "top2_sum_pp": 57.6117,
+      "cagr_pct": 0.1137,
+      "sharpe": 1.121,
+      "maxdd_pct": -0.1021,
+      "vol_realised_pct": 10.333,
+      "turnover_per_side": 1.069,
+      "annual_sum_pp": 81.3608,
+      "top2_sum_pp": 58.0509,
       "scale_by_year": {
-        "2020": 0.4553,
-        "2021": 0.7353,
+        "2020": 0.4486,
+        "2021": 0.7328,
         "2022": 0.7997,
         "2023": 0.8582,
-        "2024": 0.7121,
+        "2024": 0.7103,
         "2025": 0.6652,
         "2026": 0.6812
       },
       "de_risk_share": 0.8452,
-      "mean_scale": 0.6983
+      "mean_scale": 0.6967
     },
     {
       "rule": "dd_brake",
@@ -283,53 +283,53 @@
         "years": 7,
         "positive_years": 6,
         "median": 5.2676,
-        "worst": -3.5792,
+        "worst": -2.9407,
         "best": 45.2821,
-        "annual_sum": 86.4465,
-        "top2_share": 0.7691,
-        "worst_full_only": 2.0607,
-        "top2_share_full_only": 0.7385
+        "annual_sum": 87.8253,
+        "top2_share": 0.7783,
+        "worst_full_only": 1.9887,
+        "top2_share_full_only": 0.7531
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 21.19976658712137,
+          "net_pct": 23.074620500204745,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 3.310387235707557,
+          "net_pct": 1.9886682842771064,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": 2.060744962337435,
+          "net_pct": 2.060744962337502,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 5.267631844750542,
+          "net_pct": 5.267631844750609,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 12.90506232812838,
+          "net_pct": 13.092261569266084,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2025",
-          "net_pct": 45.282069011137985,
+          "net_pct": 45.28206901113763,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": -3.579211180813513,
+          "net_pct": -2.9407249564512905,
           "cohorts": 3,
           "partial": true
         }
@@ -337,29 +337,29 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": -3.579211180813513,
+          "net_pct": -2.9407249564512905,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1183,
-      "sharpe": 0.89,
+      "cagr_pct": 0.1199,
+      "sharpe": 0.898,
       "maxdd_pct": -0.1418,
-      "vol_realised_pct": 13.983,
-      "turnover_per_side": 1.232,
-      "annual_sum_pp": 86.4465,
-      "top2_sum_pp": 66.486,
+      "vol_realised_pct": 14.04,
+      "turnover_per_side": 1.235,
+      "annual_sum_pp": 87.8253,
+      "top2_sum_pp": 68.3544,
       "scale_by_year": {
         "2020": 0.8462,
-        "2021": 0.5417,
+        "2021": 0.5833,
         "2022": 0.5417,
         "2023": 1.0,
         "2024": 0.7917,
         "2025": 0.9167,
         "2026": 0.8182
       },
-      "de_risk_share": 0.4405,
-      "mean_scale": 0.7798
+      "de_risk_share": 0.4286,
+      "mean_scale": 0.7857
     },
     {
       "rule": "loss_cond_vt",
@@ -374,54 +374,54 @@
       "year_metrics": {
         "years": 7,
         "positive_years": 6,
-        "median": 7.7425,
-        "worst": -1.3947,
+        "median": 8.3691,
+        "worst": -0.2944,
         "best": 53.7327,
-        "annual_sum": 99.2295,
-        "top2_share": 0.7607,
+        "annual_sum": 104.0919,
+        "top2_share": 0.7512,
         "worst_full_only": 0.8726,
-        "top2_share_full_only": 0.7502
+        "top2_share_full_only": 0.749
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 21.754907186708273,
+          "net_pct": 24.4564116218174,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 7.7425102520481515,
+          "net_pct": 8.369066091734801,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": 0.8725534755885667,
+          "net_pct": 0.8725534755885,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 4.926288200940476,
+          "net_pct": 4.92628820094041,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 11.5952936122659,
+          "net_pct": 12.029210946481994,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2025",
-          "net_pct": 53.73270259039873,
+          "net_pct": 53.73270259039895,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": -1.394705566195975,
+          "net_pct": -0.2943724967683137,
           "cohorts": 3,
           "partial": true
         }
@@ -429,29 +429,29 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": -1.394705566195975,
+          "net_pct": -0.2943724967683137,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1365,
-      "sharpe": 0.929,
-      "maxdd_pct": -0.143,
-      "vol_realised_pct": 15.404,
-      "turnover_per_side": 1.419,
-      "annual_sum_pp": 99.2295,
-      "top2_sum_pp": 75.4839,
+      "cagr_pct": 0.1434,
+      "sharpe": 0.969,
+      "maxdd_pct": -0.1418,
+      "vol_realised_pct": 15.419,
+      "turnover_per_side": 1.404,
+      "annual_sum_pp": 104.0919,
+      "top2_sum_pp": 78.1938,
       "scale_by_year": {
-        "2020": 0.9202,
-        "2021": 0.9607,
+        "2020": 0.916,
+        "2021": 0.9628,
         "2022": 0.8856,
         "2023": 0.9532,
-        "2024": 0.8588,
+        "2024": 0.857,
         "2025": 1.0,
         "2026": 0.8684
       },
       "de_risk_share": 0.2143,
-      "mean_scale": 0.9216
+      "mean_scale": 0.921
     },
     {
       "rule": "trend_brake",
@@ -469,39 +469,39 @@
         "median": 4.3098,
         "worst": -1.8629,
         "best": 47.0813,
-        "annual_sum": 82.9866,
-        "top2_share": 0.8348,
+        "annual_sum": 89.212,
+        "top2_share": 0.8191,
         "worst_full_only": -1.8629,
-        "top2_share_full_only": 0.849
+        "top2_share_full_only": 0.8449
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 22.194307431386928,
+          "net_pct": 25.990124543153527,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 3.3649576841149553,
+          "net_pct": 4.106334512877474,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": -1.862863825008565,
+          "net_pct": -1.8628638250083762,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 4.309833602654578,
+          "net_pct": 4.3098336026546,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 6.510641809081452,
+          "net_pct": 6.856043281390334,
           "cohorts": 4,
           "partial": false
         },
@@ -513,7 +513,7 @@
         },
         {
           "year": "2026",
-          "net_pct": 1.3884427097783814,
+          "net_pct": 2.7312055054888207,
           "cohorts": 3,
           "partial": true
         }
@@ -521,18 +521,18 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": 1.3884427097783814,
+          "net_pct": 2.7312055054888207,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1146,
-      "sharpe": 0.81,
-      "maxdd_pct": -0.1604,
-      "vol_realised_pct": 15.159,
-      "turnover_per_side": 1.367,
-      "annual_sum_pp": 82.9866,
-      "top2_sum_pp": 69.2772,
+      "cagr_pct": 0.1232,
+      "sharpe": 0.861,
+      "maxdd_pct": -0.1577,
+      "vol_realised_pct": 15.204,
+      "turnover_per_side": 1.35,
+      "annual_sum_pp": 89.212,
+      "top2_sum_pp": 73.0735,
       "scale_by_year": {
         "2020": 1.0,
         "2021": 0.8333,
@@ -556,37 +556,37 @@
       {
         "rule": "vt08",
         "de_risk_share": 0.8452,
-        "annual_sum_pp": 78.4366,
-        "delta_annual_sum_pp": -28.7559,
-        "top2_share": 0.7345,
-        "delta_top2": 0.0262,
-        "delta_maxdd_pp": 5.48
+        "annual_sum_pp": 81.3608,
+        "delta_annual_sum_pp": -31.5494,
+        "top2_share": 0.7135,
+        "delta_top2": 0.0074,
+        "delta_maxdd_pp": 5.56
       },
       {
         "rule": "dd_brake",
-        "de_risk_share": 0.4405,
-        "annual_sum_pp": 86.4465,
-        "delta_annual_sum_pp": -20.746,
-        "top2_share": 0.7691,
-        "delta_top2": 0.0608,
-        "delta_maxdd_pp": 1.86
+        "de_risk_share": 0.4286,
+        "annual_sum_pp": 87.8253,
+        "delta_annual_sum_pp": -25.0849,
+        "top2_share": 0.7783,
+        "delta_top2": 0.0722,
+        "delta_maxdd_pp": 1.59
       },
       {
         "rule": "loss_cond_vt",
         "de_risk_share": 0.2143,
-        "annual_sum_pp": 99.2295,
-        "delta_annual_sum_pp": -7.963,
-        "top2_share": 0.7607,
-        "delta_top2": 0.0524,
-        "delta_maxdd_pp": 1.74
+        "annual_sum_pp": 104.0919,
+        "delta_annual_sum_pp": -8.8183,
+        "top2_share": 0.7512,
+        "delta_top2": 0.0451,
+        "delta_maxdd_pp": 1.59
       },
       {
         "rule": "trend_brake",
         "de_risk_share": 0.2738,
-        "annual_sum_pp": 82.9866,
-        "delta_annual_sum_pp": -24.2059,
-        "top2_share": 0.8348,
-        "delta_top2": 0.1265,
+        "annual_sum_pp": 89.212,
+        "delta_annual_sum_pp": -23.6982,
+        "top2_share": 0.8191,
+        "delta_top2": 0.113,
         "delta_maxdd_pp": 0.0
       }
     ],
@@ -595,7 +595,7 @@
     "closest_fails": [
       "Y4_top2_share"
     ],
-    "detail": "rules passing the gate: none | of those buying >=0.5pp drawdown vs control (-0.1604): none | closest vt08: top2 0.7345 vs 0.70, mdd -0.1056 vs control -0.1604, fails Y4_top2_share"
+    "detail": "rules passing the gate: none | of those buying >=0.5pp drawdown vs control (-0.1577): none | closest vt08: top2 0.7135 vs 0.70, mdd -0.1021 vs control -0.1577, fails Y4_top2_share"
   },
-  "elapsed_sec": 44.7
+  "elapsed_sec": 54.7
 }

@@ -17,17 +17,17 @@ r2179 found the 30/70 book cushions ETF drawdowns by an average of 0.43pp a mont
 
 | regime | months | mean month | falling months | cushion | better in | rising months | upside given up |
 |---|---|---|---|---|---|---|---|
-| cheap | 6 | +1.18% | 3 | +0.26 pp | 1/3 | 3 | +1.19 pp |
-| mid | 29 | +1.48% | 6 | +0.93 pp | 4/6 | 23 | -0.24 pp |
-| rich | 46 | +0.28% | 22 | +0.26 pp | 10/22 | 24 | -0.70 pp |
+| cheap | 6 | +1.37% | 3 | +0.14 pp | 1/3 | 3 | +1.15 pp |
+| mid | 29 | +1.47% | 6 | +0.93 pp | 4/6 | 23 | -0.24 pp |
+| rich | 46 | +0.31% | 22 | +0.25 pp | 10/22 | 24 | -0.70 pp |
 
-Rule vs always-on vs the same-exposure control: `1.391404` / `1.234035` / `1.281467` Sharpe, 11 switches, 0.33 pp of cost, average cb exposure 0.4321 -> rule verdict `THE_RULE_BEATS_ITS_OWN_EXPOSURE`.
+Rule vs always-on vs the same-exposure control: `1.452021` / `1.295134` / `1.35052` Sharpe, 11 switches, 0.33 pp of cost, average cb exposure 0.4321 -> rule verdict `THE_RULE_BEATS_ITS_OWN_EXPOSURE`.
 
 ## Reading
 
 The first thing the numbers say is about the sample, not the book: the CB market sat in the top tertile of its own premium history for almost the entire overlap, so the cheap side holds only **9** falling months against **22** on the rich side (gate: 8 each).
 
-The number that would make this actionable is the rich-minus-rest difference and its band: -0.44 pp (-1.34 .. +0.65). A negative band with the two sides on opposite signs is the only configuration that would justify switching the sleeve to cash; CUSHION_DIFFERENCE_NOT_SEPARABLE is what the sample actually supports.
+The number that would make this actionable is the rich-minus-rest difference and its band: -0.42 pp (-1.35 .. +0.68). A negative band with the two sides on opposite signs is the only configuration that would justify switching the sleeve to cash; CUSHION_DIFFERENCE_NOT_SEPARABLE is what the sample actually supports.
 
 ## Owed
 

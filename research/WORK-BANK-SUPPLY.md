@@ -1,4 +1,4 @@
-generated 2026-11-30T07:41:05+08:00
+generated 2026-11-30T12:14:32+08:00
 evidence_cutoff 2026-11-30
 
 银行 21 张卡 · 队列 32 格 · 已答 19 / 在飞 0 / 未取 0 / 数据阻塞 2 / 悬空 0
@@ -9,23 +9,23 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 银行状态 | 格状态 | 判词 | 完成 |
 |---|---|---|---|---|
-| pair_index_60d | queued | done | NO_EDGE | 2026-11-24T21:24:50 |
-| pair_all10_60d | queued | done | NO_EDGE | 2026-11-24T21:25:19 |
-| pair_commodity_60d | queued | done | NO_EDGE | 2026-11-24T21:25:26 |
-| trend_single_IC_long | queued | done | NO_EDGE | 2026-11-24T21:25:34 |
-| trend_single_AU_long | queued | done | NO_EDGE | 2026-11-24T21:25:43 |
-| trend_single_T_long | queued | done | NO_EDGE | 2026-11-24T21:25:51 |
-| reversal_index_5d | queued | done | NO_EDGE | 2026-11-24T21:25:59 |
-| robust_ma_index | queued | done | UNSTABLE_ACROSS_PARAMS | 2026-11-24T21:27:02 |
-| robust_tsmom_commodity | queued | done | UNSTABLE_ACROSS_PARAMS | 2026-11-24T21:27:12 |
-| robust_donchian_index | queued | done | UNSTABLE_ACROSS_PARAMS | 2026-11-24T21:27:22 |
-| census_index_futures | queued | done | CENSUS_UNPOWERED | 2026-11-24T21:29:06 |
-| census_commodity | queued | done | CENSUS_SIGN_MIXED | 2026-11-24T21:29:18 |
-| census_bond_futures | queued | done | CENSUS_LEANS_POSITIVE | 2026-11-24T21:33:19 |
-| pair_bond_curve_60d | queued | done | NO_EDGE | 2026-11-24T21:38:47 |
-| trend_single_RB_long | queued | done | NO_EDGE | 2026-11-24T21:38:47 |
-| trend_single_SC_long | queued | done | NO_EDGE | 2026-11-24T21:38:47 |
-| reversal_commodity_5d | queued | done | NO_EDGE | 2026-11-24T21:38:47 |
+| pair_index_60d | answered | done | NO_EDGE | 2026-11-24T21:24:50 |
+| pair_all10_60d | answered | done | NO_EDGE | 2026-11-24T21:25:19 |
+| pair_commodity_60d | answered | done | NO_EDGE | 2026-11-24T21:25:26 |
+| trend_single_IC_long | answered | done | NO_EDGE | 2026-11-24T21:25:34 |
+| trend_single_AU_long | answered | done | NO_EDGE | 2026-11-24T21:25:43 |
+| trend_single_T_long | answered | done | NO_EDGE | 2026-11-24T21:25:51 |
+| reversal_index_5d | answered | done | NO_EDGE | 2026-11-24T21:25:59 |
+| robust_ma_index | answered | done | UNSTABLE_ACROSS_PARAMS | 2026-11-24T21:27:02 |
+| robust_tsmom_commodity | answered | done | UNSTABLE_ACROSS_PARAMS | 2026-11-24T21:27:12 |
+| robust_donchian_index | answered | done | UNSTABLE_ACROSS_PARAMS | 2026-11-24T21:27:22 |
+| census_index_futures | answered | done | CENSUS_UNPOWERED | 2026-11-24T21:29:06 |
+| census_commodity | answered | done | CENSUS_SIGN_MIXED | 2026-11-24T21:29:18 |
+| census_bond_futures | answered | done | CENSUS_LEANS_POSITIVE | 2026-11-24T21:33:19 |
+| pair_bond_curve_60d | answered | done | NO_EDGE | 2026-11-24T21:38:47 |
+| trend_single_RB_long | answered | done | NO_EDGE | 2026-11-24T21:38:47 |
+| trend_single_SC_long | answered | done | NO_EDGE | 2026-11-24T21:38:47 |
+| reversal_commodity_5d | answered | done | NO_EDGE | 2026-11-24T21:38:47 |
 | paper_basis_timing | queued | done | TRACKING | 2026-11-24T21:43:53 |
 | options_vol_premium | blocked | - | - | - |
 | minute_intraday_reversal | blocked | - | - | - |

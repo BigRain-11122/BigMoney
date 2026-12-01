@@ -1,8 +1,8 @@
 {
- "ts": "2026-11-28 10:28:36",
+ "ts": "2026-11-30 23:43:34",
  "script": "scripts/etf_book_sleeve_gate.py",
  "face": "results/etf_book_sleeve_gate.json",
- "evidence_cutoff": "2026-11-27",
+ "evidence_cutoff": "2026-11-30",
  "criteria": {
   "sleeve_class": "commodity",
   "n_hold": 12,
@@ -26,11 +26,11 @@
  },
  "execution": "decide at close t -> fill at open t+1 -> hold to next decision",
  "panel": {
-  "columns": 1539,
-  "bars": 5290,
+  "columns": 1538,
+  "bars": 5291,
   "flips_repaired": 169,
   "sleeve_symbols": 41,
-  "digest": "612e4257cd37fe8c"
+  "digest": "9845cbf8755906f4"
  },
  "book": {
   "n_hold": 12,
@@ -38,14 +38,14 @@
   "vol_target": 0.08,
   "cost_bp_per_side": 10.0,
   "decisions": 84,
-  "turnover_per_decision": 0.938
+  "turnover_per_decision": 0.929
  },
  "identity": {
   "zero_gate_vs_baseline_max_abs": 0.0,
-  "bars_compared": 1672,
+  "bars_compared": 1673,
   "cross_face_delete_sleeve": {
-   "reference_delta_cagr_pp": -3.64,
-   "mine_delta_cagr_pp": -3.64,
+   "reference_delta_cagr_pp": -3.9,
+   "mine_delta_cagr_pp": -3.9,
    "gap_pp": 0.0,
    "same_cutoff": true,
    "reference_status": "ok",
@@ -56,237 +56,237 @@
  },
  "baseline": {
   "full": {
-   "cagr": 0.0894,
-   "sharpe": 0.925,
-   "maxdd": -0.1177,
-   "vol": 0.1021,
-   "years": 6.9
+   "cagr": 0.0948,
+   "sharpe": 0.979,
+   "maxdd": -0.1132,
+   "vol": 0.1016,
+   "years": 6.91
   },
   "is": {
-   "cagr": 0.0384,
-   "sharpe": 0.442,
-   "maxdd": -0.1177,
-   "vol": 0.0997,
+   "cagr": 0.0417,
+   "sharpe": 0.479,
+   "maxdd": -0.1132,
+   "vol": 0.0988,
    "years": 3.99
   },
   "oos": {
-   "cagr": 0.1644,
-   "sharpe": 1.561,
-   "maxdd": -0.107,
-   "vol": 0.1052,
-   "years": 2.9
+   "cagr": 0.1727,
+   "sharpe": 1.631,
+   "maxdd": -0.1031,
+   "vol": 0.1053,
+   "years": 2.91
   }
  },
  "arms": {
   "gate_trend": {
    "stats": {
     "full": {
-     "cagr": 0.0863,
-     "sharpe": 0.887,
-     "maxdd": -0.1454,
-     "vol": 0.1032,
-     "years": 6.9
+     "cagr": 0.0899,
+     "sharpe": 0.924,
+     "maxdd": -0.1459,
+     "vol": 0.1027,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.025,
+     "cagr": 0.0249,
      "sharpe": 0.307,
-     "maxdd": -0.1454,
-     "vol": 0.0998,
+     "maxdd": -0.1459,
+     "vol": 0.0992,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1767,
-     "sharpe": 1.63,
-     "maxdd": -0.107,
-     "vol": 0.1075,
-     "years": 2.9
+     "cagr": 0.1858,
+     "sharpe": 1.712,
+     "maxdd": -0.1031,
+     "vol": 0.1073,
+     "years": 2.91
     }
    },
    "off_decisions": 21,
    "off_share": 0.25,
-   "delta_cagr_pp": -0.31,
-   "delta_sharpe": -0.038,
-   "delta_maxdd_pp": -2.77
+   "delta_cagr_pp": -0.49,
+   "delta_sharpe": -0.055,
+   "delta_maxdd_pp": -3.27
   },
   "placebo_trend": {
    "stats": {
     "full": {
-     "cagr": 0.0852,
-     "sharpe": 0.886,
-     "maxdd": -0.1404,
-     "vol": 0.1019,
-     "years": 6.9
+     "cagr": 0.0883,
+     "sharpe": 0.919,
+     "maxdd": -0.139,
+     "vol": 0.1015,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0267,
-     "sharpe": 0.323,
-     "maxdd": -0.1404,
-     "vol": 0.1003,
+     "cagr": 0.0287,
+     "sharpe": 0.345,
+     "maxdd": -0.139,
+     "vol": 0.0994,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1712,
-     "sharpe": 1.634,
-     "maxdd": -0.1067,
-     "vol": 0.1041,
-     "years": 2.9
+     "cagr": 0.1756,
+     "sharpe": 1.672,
+     "maxdd": -0.106,
+     "vol": 0.1042,
+     "years": 2.91
     }
    },
    "off_decisions": 21,
    "off_share": 0.25,
-   "delta_cagr_pp": -0.42,
-   "delta_sharpe": -0.039,
-   "delta_maxdd_pp": -2.27
+   "delta_cagr_pp": -0.65,
+   "delta_sharpe": -0.06,
+   "delta_maxdd_pp": -2.58
   },
   "gate_vol": {
    "stats": {
     "full": {
-     "cagr": 0.0896,
-     "sharpe": 0.93,
-     "maxdd": -0.1091,
-     "vol": 0.1016,
-     "years": 6.9
+     "cagr": 0.0943,
+     "sharpe": 0.979,
+     "maxdd": -0.1053,
+     "vol": 0.1011,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0415,
-     "sharpe": 0.473,
-     "maxdd": -0.1075,
-     "vol": 0.0999,
+     "cagr": 0.045,
+     "sharpe": 0.512,
+     "maxdd": -0.1023,
+     "vol": 0.0988,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1602,
-     "sharpe": 1.54,
-     "maxdd": -0.1091,
-     "vol": 0.104,
-     "years": 2.9
+     "cagr": 0.1664,
+     "sharpe": 1.595,
+     "maxdd": -0.1053,
+     "vol": 0.1041,
+     "years": 2.91
     }
    },
    "off_decisions": 25,
    "off_share": 0.2976,
-   "delta_cagr_pp": 0.02,
-   "delta_sharpe": 0.005,
-   "delta_maxdd_pp": 0.86
+   "delta_cagr_pp": -0.05,
+   "delta_sharpe": 0.0,
+   "delta_maxdd_pp": 0.79
   },
   "placebo_vol": {
    "stats": {
     "full": {
-     "cagr": 0.0691,
-     "sharpe": 0.729,
-     "maxdd": -0.1697,
-     "vol": 0.1026,
-     "years": 6.9
+     "cagr": 0.074,
+     "sharpe": 0.779,
+     "maxdd": -0.1688,
+     "vol": 0.1021,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0198,
-     "sharpe": 0.253,
-     "maxdd": -0.1697,
-     "vol": 0.1006,
+     "cagr": 0.0224,
+     "sharpe": 0.281,
+     "maxdd": -0.1688,
+     "vol": 0.0996,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1412,
-     "sharpe": 1.358,
-     "maxdd": -0.107,
-     "vol": 0.1054,
-     "years": 2.9
+     "cagr": 0.1495,
+     "sharpe": 1.43,
+     "maxdd": -0.1031,
+     "vol": 0.1055,
+     "years": 2.91
     }
    },
    "off_decisions": 25,
    "off_share": 0.2976,
-   "delta_cagr_pp": -2.03,
-   "delta_sharpe": -0.196,
-   "delta_maxdd_pp": -5.2
+   "delta_cagr_pp": -2.08,
+   "delta_sharpe": -0.2,
+   "delta_maxdd_pp": -5.56
   },
   "gate_drawdown": {
    "stats": {
     "full": {
-     "cagr": 0.0877,
-     "sharpe": 0.903,
-     "maxdd": -0.1304,
-     "vol": 0.1027,
-     "years": 6.9
+     "cagr": 0.0922,
+     "sharpe": 0.949,
+     "maxdd": -0.1276,
+     "vol": 0.1022,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0346,
-     "sharpe": 0.403,
-     "maxdd": -0.1304,
-     "vol": 0.1001,
+     "cagr": 0.0374,
+     "sharpe": 0.434,
+     "maxdd": -0.1276,
+     "vol": 0.0991,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1657,
-     "sharpe": 1.558,
-     "maxdd": -0.1067,
-     "vol": 0.1062,
-     "years": 2.9
+     "cagr": 0.1727,
+     "sharpe": 1.616,
+     "maxdd": -0.106,
+     "vol": 0.1063,
+     "years": 2.91
     }
    },
    "off_decisions": 14,
    "off_share": 0.1667,
-   "delta_cagr_pp": -0.17,
-   "delta_sharpe": -0.022,
-   "delta_maxdd_pp": -1.27
+   "delta_cagr_pp": -0.26,
+   "delta_sharpe": -0.03,
+   "delta_maxdd_pp": -1.44
   },
   "placebo_drawdown": {
    "stats": {
     "full": {
-     "cagr": 0.0845,
-     "sharpe": 0.878,
-     "maxdd": -0.131,
-     "vol": 0.102,
-     "years": 6.9
+     "cagr": 0.0897,
+     "sharpe": 0.932,
+     "maxdd": -0.1265,
+     "vol": 0.1015,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0293,
-     "sharpe": 0.351,
-     "maxdd": -0.131,
-     "vol": 0.0998,
+     "cagr": 0.0328,
+     "sharpe": 0.389,
+     "maxdd": -0.1265,
+     "vol": 0.0989,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1651,
-     "sharpe": 1.57,
-     "maxdd": -0.107,
-     "vol": 0.1049,
-     "years": 2.9
+     "cagr": 0.1729,
+     "sharpe": 1.637,
+     "maxdd": -0.1031,
+     "vol": 0.1051,
+     "years": 2.91
     }
    },
    "off_decisions": 14,
    "off_share": 0.1667,
-   "delta_cagr_pp": -0.49,
+   "delta_cagr_pp": -0.51,
    "delta_sharpe": -0.047,
    "delta_maxdd_pp": -1.33
   },
   "delete_sleeve": {
    "stats": {
     "full": {
-     "cagr": 0.053,
-     "sharpe": 0.583,
-     "maxdd": -0.2226,
-     "vol": 0.1009,
-     "years": 6.9
+     "cagr": 0.0558,
+     "sharpe": 0.614,
+     "maxdd": -0.2221,
+     "vol": 0.1003,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0097,
-     "sharpe": 0.151,
-     "maxdd": -0.2226,
-     "vol": 0.1002,
+     "cagr": 0.0106,
+     "sharpe": 0.16,
+     "maxdd": -0.2221,
+     "vol": 0.0993,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1153,
-     "sharpe": 1.166,
-     "maxdd": -0.1086,
-     "vol": 0.1019,
-     "years": 2.9
+     "cagr": 0.1209,
+     "sharpe": 1.221,
+     "maxdd": -0.1078,
+     "vol": 0.1017,
+     "years": 2.91
     }
    },
    "off_decisions": 84,
    "off_share": 1.0,
-   "delta_cagr_pp": -3.64,
-   "delta_sharpe": -0.342,
-   "delta_maxdd_pp": -10.49
+   "delta_cagr_pp": -3.9,
+   "delta_sharpe": -0.365,
+   "delta_maxdd_pp": -10.89
   }
  },
  "gates": {
@@ -295,66 +295,66 @@
    "off_share": 0.25,
    "first_off": "2020-04-03",
    "last_off": "2026-11-11",
-   "turnover": 0.935,
-   "placebo_turnover": 0.976,
+   "turnover": 0.933,
+   "placebo_turnover": 0.968,
    "stats": {
     "full": {
-     "cagr": 0.0863,
-     "sharpe": 0.887,
-     "maxdd": -0.1454,
-     "vol": 0.1032,
-     "years": 6.9
+     "cagr": 0.0899,
+     "sharpe": 0.924,
+     "maxdd": -0.1459,
+     "vol": 0.1027,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.025,
+     "cagr": 0.0249,
      "sharpe": 0.307,
-     "maxdd": -0.1454,
-     "vol": 0.0998,
+     "maxdd": -0.1459,
+     "vol": 0.0992,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1767,
-     "sharpe": 1.63,
-     "maxdd": -0.107,
-     "vol": 0.1075,
-     "years": 2.9
+     "cagr": 0.1858,
+     "sharpe": 1.712,
+     "maxdd": -0.1031,
+     "vol": 0.1073,
+     "years": 2.91
     }
    },
    "placebo_stats": {
     "full": {
-     "cagr": 0.0852,
-     "sharpe": 0.886,
-     "maxdd": -0.1404,
-     "vol": 0.1019,
-     "years": 6.9
+     "cagr": 0.0883,
+     "sharpe": 0.919,
+     "maxdd": -0.139,
+     "vol": 0.1015,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0267,
-     "sharpe": 0.323,
-     "maxdd": -0.1404,
-     "vol": 0.1003,
+     "cagr": 0.0287,
+     "sharpe": 0.345,
+     "maxdd": -0.139,
+     "vol": 0.0994,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1712,
-     "sharpe": 1.634,
-     "maxdd": -0.1067,
-     "vol": 0.1041,
-     "years": 2.9
+     "cagr": 0.1756,
+     "sharpe": 1.672,
+     "maxdd": -0.106,
+     "vol": 0.1042,
+     "years": 2.91
     }
    },
    "judgement": {
     "verdict": "NO_GATE",
     "reasons": [
-     "drawdown gain -2.77 pp vs baseline (needs >= 1.0)",
-     "CAGR kept 0.965 of baseline (needs >= 0.95)",
-     "beats placebo by -0.5 pp drawdown / 0.11 pp CAGR (needs +0.5 or +0.5)"
+     "drawdown gain -3.27 pp vs baseline (needs >= 1.0)",
+     "CAGR kept 0.948 of baseline (needs >= 0.95)",
+     "beats placebo by -0.69 pp drawdown / 0.16 pp CAGR (needs +0.5 or +0.5)"
     ],
     "numbers": {
-     "dd_gain_pp": -2.77,
-     "cagr_keep": 0.9653,
-     "placebo_dd_edge_pp": -0.5,
-     "placebo_cagr_edge_pp": 0.11
+     "dd_gain_pp": -3.27,
+     "cagr_keep": 0.9483,
+     "placebo_dd_edge_pp": -0.69,
+     "placebo_cagr_edge_pp": 0.16
     }
    }
   },
@@ -363,66 +363,66 @@
    "off_share": 0.2976,
    "first_off": "2020-04-03",
    "last_off": "2026-04-15",
-   "turnover": 0.931,
-   "placebo_turnover": 0.979,
+   "turnover": 0.923,
+   "placebo_turnover": 0.974,
    "stats": {
     "full": {
-     "cagr": 0.0896,
-     "sharpe": 0.93,
-     "maxdd": -0.1091,
-     "vol": 0.1016,
-     "years": 6.9
+     "cagr": 0.0943,
+     "sharpe": 0.979,
+     "maxdd": -0.1053,
+     "vol": 0.1011,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0415,
-     "sharpe": 0.473,
-     "maxdd": -0.1075,
-     "vol": 0.0999,
+     "cagr": 0.045,
+     "sharpe": 0.512,
+     "maxdd": -0.1023,
+     "vol": 0.0988,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1602,
-     "sharpe": 1.54,
-     "maxdd": -0.1091,
-     "vol": 0.104,
-     "years": 2.9
+     "cagr": 0.1664,
+     "sharpe": 1.595,
+     "maxdd": -0.1053,
+     "vol": 0.1041,
+     "years": 2.91
     }
    },
    "placebo_stats": {
     "full": {
-     "cagr": 0.0691,
-     "sharpe": 0.729,
-     "maxdd": -0.1697,
-     "vol": 0.1026,
-     "years": 6.9
+     "cagr": 0.074,
+     "sharpe": 0.779,
+     "maxdd": -0.1688,
+     "vol": 0.1021,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0198,
-     "sharpe": 0.253,
-     "maxdd": -0.1697,
-     "vol": 0.1006,
+     "cagr": 0.0224,
+     "sharpe": 0.281,
+     "maxdd": -0.1688,
+     "vol": 0.0996,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1412,
-     "sharpe": 1.358,
-     "maxdd": -0.107,
-     "vol": 0.1054,
-     "years": 2.9
+     "cagr": 0.1495,
+     "sharpe": 1.43,
+     "maxdd": -0.1031,
+     "vol": 0.1055,
+     "years": 2.91
     }
    },
    "judgement": {
     "verdict": "NO_GATE",
     "reasons": [
-     "drawdown gain 0.86 pp vs baseline (needs >= 1.0)",
-     "CAGR kept 1.002 of baseline (needs >= 0.95)",
-     "beats placebo by 6.06 pp drawdown / 2.05 pp CAGR (needs +0.5 or +0.5)"
+     "drawdown gain 0.79 pp vs baseline (needs >= 1.0)",
+     "CAGR kept 0.995 of baseline (needs >= 0.95)",
+     "beats placebo by 6.35 pp drawdown / 2.03 pp CAGR (needs +0.5 or +0.5)"
     ],
     "numbers": {
-     "dd_gain_pp": 0.86,
-     "cagr_keep": 1.0022,
-     "placebo_dd_edge_pp": 6.06,
-     "placebo_cagr_edge_pp": 2.05
+     "dd_gain_pp": 0.79,
+     "cagr_keep": 0.9947,
+     "placebo_dd_edge_pp": 6.35,
+     "placebo_cagr_edge_pp": 2.03
     }
    }
   },
@@ -431,73 +431,73 @@
    "off_share": 0.1667,
    "first_off": "2021-12-24",
    "last_off": "2026-11-11",
-   "turnover": 0.949,
-   "placebo_turnover": 0.953,
+   "turnover": 0.942,
+   "placebo_turnover": 0.946,
    "stats": {
     "full": {
-     "cagr": 0.0877,
-     "sharpe": 0.903,
-     "maxdd": -0.1304,
-     "vol": 0.1027,
-     "years": 6.9
+     "cagr": 0.0922,
+     "sharpe": 0.949,
+     "maxdd": -0.1276,
+     "vol": 0.1022,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0346,
-     "sharpe": 0.403,
-     "maxdd": -0.1304,
-     "vol": 0.1001,
+     "cagr": 0.0374,
+     "sharpe": 0.434,
+     "maxdd": -0.1276,
+     "vol": 0.0991,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1657,
-     "sharpe": 1.558,
-     "maxdd": -0.1067,
-     "vol": 0.1062,
-     "years": 2.9
+     "cagr": 0.1727,
+     "sharpe": 1.616,
+     "maxdd": -0.106,
+     "vol": 0.1063,
+     "years": 2.91
     }
    },
    "placebo_stats": {
     "full": {
-     "cagr": 0.0845,
-     "sharpe": 0.878,
-     "maxdd": -0.131,
-     "vol": 0.102,
-     "years": 6.9
+     "cagr": 0.0897,
+     "sharpe": 0.932,
+     "maxdd": -0.1265,
+     "vol": 0.1015,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0293,
-     "sharpe": 0.351,
-     "maxdd": -0.131,
-     "vol": 0.0998,
+     "cagr": 0.0328,
+     "sharpe": 0.389,
+     "maxdd": -0.1265,
+     "vol": 0.0989,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1651,
-     "sharpe": 1.57,
-     "maxdd": -0.107,
-     "vol": 0.1049,
-     "years": 2.9
+     "cagr": 0.1729,
+     "sharpe": 1.637,
+     "maxdd": -0.1031,
+     "vol": 0.1051,
+     "years": 2.91
     }
    },
    "judgement": {
     "verdict": "NO_GATE",
     "reasons": [
-     "drawdown gain -1.27 pp vs baseline (needs >= 1.0)",
-     "CAGR kept 0.981 of baseline (needs >= 0.95)",
-     "beats placebo by 0.06 pp drawdown / 0.32 pp CAGR (needs +0.5 or +0.5)"
+     "drawdown gain -1.44 pp vs baseline (needs >= 1.0)",
+     "CAGR kept 0.973 of baseline (needs >= 0.95)",
+     "beats placebo by -0.11 pp drawdown / 0.25 pp CAGR (needs +0.5 or +0.5)"
     ],
     "numbers": {
-     "dd_gain_pp": -1.27,
-     "cagr_keep": 0.981,
-     "placebo_dd_edge_pp": 0.06,
-     "placebo_cagr_edge_pp": 0.32
+     "dd_gain_pp": -1.44,
+     "cagr_keep": 0.9726,
+     "placebo_dd_edge_pp": -0.11,
+     "placebo_cagr_edge_pp": 0.25
     }
    }
   }
  },
  "verdict": "NO_GATE",
  "adopting": [],
- "answer": "No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 30%, drawdown 17% of the decision grid is no better than switching it off on the same number of untimed decisions, so a gate here would buy a shorter holding period, not a signal. The closest arm is the vol gate: +0.86pp of drawdown against the frozen 1.0pp bar, and it does beat its own placebo by +6.06pp -- which is why it is named as the re-test candidate on new data, not re-thresholded here. Verdict NO_GATE.",
+ "answer": "No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 30%, drawdown 17% of the decision grid is no better than switching it off on the same number of untimed decisions, so a gate here would buy a shorter holding period, not a signal. The closest arm is the vol gate: +0.79pp of drawdown against the frozen 1.0pp bar, and it does beat its own placebo by +6.35pp -- which is why it is named as the re-test candidate on new data, not re-thresholded here. Verdict NO_GATE.",
  "names": {
   "159029": "有色ETF广发",
   "159032": "工业有色ETF易方达",

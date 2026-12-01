@@ -1,15 +1,15 @@
 {
  "face": "etf_book_liquidity_select",
- "generated": "2026-11-27T20:06:36+08:00",
- "evidence_cutoff": "2026-11-26",
+ "generated": "2026-11-30T21:08:12+08:00",
+ "evidence_cutoff": "2026-11-30",
  "inputs": {
-  "panel_last_bar": "2026-11-27",
+  "panel_last_bar": "2026-11-30",
   "gate": {
    "line_pct": 1.0,
    "line_frac": 0.01,
    "lens_cny": 1000000.0
   },
-  "data_end": "2026-11-26",
+  "data_end": "2026-11-30",
   "why": "what this face priced; check() ages the face against the live panel and the live gate instead of only re-deriving its own rows (r2167)"
  },
  "criteria": {
@@ -37,17 +37,17 @@
  },
  "arms": {
   "A_published": {
-   "turnover": 1.082,
+   "turnover": 1.069,
    "stats": {
-    "cagr": 0.1089,
-    "sharpe": 1.076,
-    "maxdd": -0.1056,
-    "cagr_is": 0.0581,
-    "sharpe_is": 0.621,
+    "cagr": 0.1137,
+    "sharpe": 1.121,
+    "maxdd": -0.1021,
+    "cagr_is": 0.0615,
+    "sharpe_is": 0.655,
     "maxdd_is": -0.088,
-    "cagr_oos": 0.183,
-    "sharpe_oos": 1.678,
-    "maxdd_oos": -0.1056
+    "cagr_oos": 0.1898,
+    "sharpe_oos": 1.732,
+    "maxdd_oos": -0.1021
    },
    "capacity": {
     "n_priced": 84,
@@ -58,17 +58,17 @@
    }
   },
   "B_floor": {
-   "turnover": 1.075,
+   "turnover": 1.06,
    "stats": {
-    "cagr": 0.11,
-    "sharpe": 1.087,
-    "maxdd": -0.1056,
-    "cagr_is": 0.0563,
-    "sharpe_is": 0.606,
+    "cagr": 0.1148,
+    "sharpe": 1.131,
+    "maxdd": -0.1021,
+    "cagr_is": 0.0599,
+    "sharpe_is": 0.643,
     "maxdd_is": -0.088,
-    "cagr_oos": 0.1887,
-    "sharpe_oos": 1.714,
-    "maxdd_oos": -0.1056
+    "cagr_oos": 0.1949,
+    "sharpe_oos": 1.763,
+    "maxdd_oos": -0.1021
    },
    "capacity": {
     "n_priced": 84,
@@ -79,22 +79,22 @@
    }
   },
   "R_random_fill": {
-   "turnover": 1.074,
+   "turnover": 1.069,
    "stats": {
-    "cagr": 0.1076,
-    "sharpe": 1.065,
-    "maxdd": -0.1056,
+    "cagr": 0.1136,
+    "sharpe": 1.122,
+    "maxdd": -0.1021,
     "cagr_is": 0.0628,
-    "sharpe_is": 0.669,
+    "sharpe_is": 0.672,
     "maxdd_is": -0.088,
-    "cagr_oos": 0.1725,
-    "sharpe_oos": 1.58,
-    "maxdd_oos": -0.1056
+    "cagr_oos": 0.1874,
+    "sharpe_oos": 1.702,
+    "maxdd_oos": -0.1021
    },
    "capacity": {
     "n_priced": 84,
     "median_cny": 1385307.37,
-    "min_cny": 278451.69,
+    "min_cny": 354207.3087500001,
     "share_below_lens": 0.13095238095238096,
     "n_rows": 84
    }
@@ -102,24 +102,24 @@
  },
  "substitution": {
   "rebalances": 84,
-  "rebalances_with_a_substitution": 15,
-  "share_of_rebalances": 0.1786,
-  "names_substituted": 20,
+  "rebalances_with_a_substitution": 14,
+  "share_of_rebalances": 0.1667,
+  "names_substituted": 19,
   "fallback_dates": []
  },
  "paired_ba": {
   "label": "B-A",
   "months": 82,
-  "mean_pp": 0.0083,
-  "t": 0.386,
-  "b_better_months": 31
+  "mean_pp": 0.0077,
+  "t": 0.367,
+  "b_better_months": 38
  },
  "paired_br": {
   "label": "B-R",
   "months": 82,
-  "mean_pp": 0.0183,
-  "t": 0.442,
-  "b_better_months": 28
+  "mean_pp": 0.0086,
+  "t": 0.287,
+  "b_better_months": 31
  },
  "capacity_uplift_median": 1.0826,
  "capacity_rows": {
@@ -1143,7 +1143,7 @@
   "the fallback dates are listed, not hidden: a book that could not fill five deep slots is a different animal from a wide one",
   "nothing here is adopted: this face prices the rule"
  ],
- "elapsed_sec": 47.77,
+ "elapsed_sec": 57.15,
  "verdict": "SUBSTITUTION_NOT_SEPARABLE",
- "sentence": "15/84 次调仓里，在印书的五个名字有一个装不下每名 20.0万 的名额；加闸后容量最薄日从 27.8万 抬到 100.1万，低于透镜的调仓从 17% 降到 0%；但收益差读不出（B-A 0.0083 pp/月 t=0.386，B-R 0.0183 pp/月 t=0.442）——容量是机械买到的，收益是中性的，别把它当 alpha 卖。"
+ "sentence": "14/84 次调仓里，在印书的五个名字有一个装不下每名 20.0万 的名额；加闸后容量最薄日从 27.8万 抬到 100.1万，低于透镜的调仓从 17% 降到 0%；但收益差读不出（B-A 0.0077 pp/月 t=0.367，B-R 0.0086 pp/月 t=0.287）——容量是机械买到的，收益是中性的，别把它当 alpha 卖。"
 }

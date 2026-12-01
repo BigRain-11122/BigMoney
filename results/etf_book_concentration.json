@@ -1,8 +1,8 @@
 {
- "ts": "2026-11-28 10:06:28",
+ "ts": "2026-11-30 23:14:19",
  "script": "scripts/etf_book_concentration.py",
  "face": "results/etf_book_concentration.json",
- "evidence_cutoff": "2026-11-27",
+ "evidence_cutoff": "2026-11-30",
  "criteria": {
   "n_hold": 12,
   "rebal": 20,
@@ -17,10 +17,10 @@
  },
  "execution": "decide at close t -> fill at open t+1 -> hold to next decision",
  "panel": {
-  "columns": 1539,
-  "bars": 5290,
+  "columns": 1538,
+  "bars": 5291,
   "flips_repaired": 169,
-  "digest": "612e4257cd37fe8c"
+  "digest": "9845cbf8755906f4"
  },
  "book": {
   "n_hold": 12,
@@ -28,116 +28,116 @@
   "vol_target": 0.08,
   "cost_bp_per_side": 10.0,
   "decisions": 84,
-  "turnover_per_decision": 0.938
+  "turnover_per_decision": 0.929
  },
  "identity": {
-  "replica_vs_engine_max_abs": 3.9968028886505635e-15,
-  "bars_compared": 1672,
+  "replica_vs_engine_max_abs": 4.440892098500626e-16,
+  "bars_compared": 1673,
   "passes": true
  },
  "return_sum": {
-  "gross": 0.712019,
-  "sum_of_symbol_contributions": 0.712019,
-  "fee_toll": 0.078808,
+  "gross": 0.745925,
+  "sum_of_symbol_contributions": 0.745925,
+  "fee_toll": 0.078041,
   "unit_note": "gross and contributions are sums of daily arithmetic returns; the net curve = compounded gross minus the fee charged at each decision, and is what `baseline` quotes"
  },
  "baseline": {
   "full": {
-   "cagr": 0.0894,
-   "sharpe": 0.925,
-   "maxdd": -0.1177,
-   "vol": 0.1021,
-   "years": 6.9
+   "cagr": 0.0948,
+   "sharpe": 0.979,
+   "maxdd": -0.1132,
+   "vol": 0.1016,
+   "years": 6.91
   },
   "is": {
-   "cagr": 0.0384,
-   "sharpe": 0.442,
-   "maxdd": -0.1177,
-   "vol": 0.0997,
+   "cagr": 0.0417,
+   "sharpe": 0.479,
+   "maxdd": -0.1132,
+   "vol": 0.0988,
    "years": 3.99
   },
   "oos": {
-   "cagr": 0.1644,
-   "sharpe": 1.561,
-   "maxdd": -0.107,
-   "vol": 0.1052,
-   "years": 2.9
+   "cagr": 0.1727,
+   "sharpe": 1.631,
+   "maxdd": -0.1031,
+   "vol": 0.1053,
+   "years": 2.91
   }
  },
  "concentration": {
   "computable": true,
-  "symbols_with_any_contribution": 189,
+  "symbols_with_any_contribution": 191,
   "top": [
    {
+    "symbol": "159937",
+    "contribution_sum": 0.056673,
+    "share_of_return_sum": 0.076
+   },
+   {
     "symbol": "159934",
-    "contribution_sum": 0.056005,
-    "share_of_return_sum": 0.0787
+    "contribution_sum": 0.056343,
+    "share_of_return_sum": 0.0755
    },
    {
     "symbol": "518800",
-    "contribution_sum": 0.055486,
-    "share_of_return_sum": 0.0779
-   },
-   {
-    "symbol": "159937",
-    "contribution_sum": 0.052608,
-    "share_of_return_sum": 0.0739
+    "contribution_sum": 0.05553,
+    "share_of_return_sum": 0.0744
    },
    {
     "symbol": "518880",
-    "contribution_sum": 0.05012,
-    "share_of_return_sum": 0.0704
+    "contribution_sum": 0.051503,
+    "share_of_return_sum": 0.069
    },
    {
     "symbol": "159980",
-    "contribution_sum": 0.034362,
-    "share_of_return_sum": 0.0483
+    "contribution_sum": 0.034399,
+    "share_of_return_sum": 0.0461
    },
    {
     "symbol": "513100",
-    "contribution_sum": 0.031747,
-    "share_of_return_sum": 0.0446
+    "contribution_sum": 0.031702,
+    "share_of_return_sum": 0.0425
    },
    {
     "symbol": "518850",
     "contribution_sum": 0.030415,
-    "share_of_return_sum": 0.0427
+    "share_of_return_sum": 0.0408
    },
    {
     "symbol": "518660",
     "contribution_sum": 0.03011,
-    "share_of_return_sum": 0.0423
+    "share_of_return_sum": 0.0404
    },
    {
     "symbol": "518600",
     "contribution_sum": 0.026506,
-    "share_of_return_sum": 0.0372
+    "share_of_return_sum": 0.0355
    },
    {
     "symbol": "518680",
     "contribution_sum": 0.025906,
-    "share_of_return_sum": 0.0364
+    "share_of_return_sum": 0.0347
    }
   ],
-  "top1_share": 0.0787,
-  "top3_share": 0.2305,
-  "positive_contribution_hhi": 0.0247,
+  "top1_share": 0.076,
+  "top3_share": 0.226,
+  "positive_contribution_hhi": 0.0245,
   "shares_sum_all_names": 1.0,
-  "names_above_1pct_share": 41,
-  "names_negative": 71,
-  "total_return_sum": 0.712019,
+  "names_above_1pct_share": 40,
+  "names_negative": 72,
+  "total_return_sum": 0.745925,
   "unit_note": "shares are of the SUM of daily arithmetic returns, not of log growth; they add to 100% by construction and are unit-free"
  },
  "exposure": {
-  "distinct_names_held": 189,
+  "distinct_names_held": 191,
   "top": [
    {
     "symbol": "518880",
-    "decisions_held": 39,
-    "share_of_decisions": 0.4643,
+    "decisions_held": 40,
+    "share_of_decisions": 0.4762,
     "first_held": "2020-03-06",
     "last_held": "2025-10-16",
-    "mean_weight_when_held": 0.0639
+    "mean_weight_when_held": 0.0642
    },
    {
     "symbol": "159934",
@@ -145,7 +145,15 @@
     "share_of_decisions": 0.4524,
     "first_held": "2020-03-06",
     "last_held": "2025-09-10",
-    "mean_weight_when_held": 0.0643
+    "mean_weight_when_held": 0.0646
+   },
+   {
+    "symbol": "159937",
+    "decisions_held": 37,
+    "share_of_decisions": 0.4405,
+    "first_held": "2020-03-06",
+    "last_held": "2025-10-16",
+    "mean_weight_when_held": 0.0663
    },
    {
     "symbol": "518800",
@@ -153,15 +161,7 @@
     "share_of_decisions": 0.4405,
     "first_held": "2020-02-07",
     "last_held": "2025-10-16",
-    "mean_weight_when_held": 0.0642
-   },
-   {
-    "symbol": "159937",
-    "decisions_held": 36,
-    "share_of_decisions": 0.4286,
-    "first_held": "2020-03-06",
-    "last_held": "2025-10-16",
-    "mean_weight_when_held": 0.0656
+    "mean_weight_when_held": 0.0643
    },
    {
     "symbol": "511180",
@@ -169,23 +169,23 @@
     "share_of_decisions": 0.4048,
     "first_held": "2021-08-25",
     "last_held": "2026-11-11",
-    "mean_weight_when_held": 0.0674
+    "mean_weight_when_held": 0.0677
    },
    {
     "symbol": "511380",
-    "decisions_held": 31,
-    "share_of_decisions": 0.369,
-    "first_held": "2021-06-01",
+    "decisions_held": 33,
+    "share_of_decisions": 0.3929,
+    "first_held": "2021-04-29",
     "last_held": "2026-06-15",
-    "mean_weight_when_held": 0.0671
+    "mean_weight_when_held": 0.0667
    },
    {
     "symbol": "510760",
-    "decisions_held": 29,
-    "share_of_decisions": 0.3452,
+    "decisions_held": 31,
+    "share_of_decisions": 0.369,
     "first_held": "2021-09-24",
     "last_held": "2026-11-11",
-    "mean_weight_when_held": 0.0652
+    "mean_weight_when_held": 0.0662
    },
    {
     "symbol": "513500",
@@ -193,7 +193,7 @@
     "share_of_decisions": 0.3452,
     "first_held": "2020-02-07",
     "last_held": "2026-11-11",
-    "mean_weight_when_held": 0.0593
+    "mean_weight_when_held": 0.0592
    },
    {
     "symbol": "159980",
@@ -201,7 +201,7 @@
     "share_of_decisions": 0.3214,
     "first_held": "2021-03-03",
     "last_held": "2026-09-08",
-    "mean_weight_when_held": 0.0654
+    "mean_weight_when_held": 0.0655
    },
    {
     "symbol": "510210",
@@ -209,7 +209,7 @@
     "share_of_decisions": 0.2857,
     "first_held": "2020-09-28",
     "last_held": "2026-11-11",
-    "mean_weight_when_held": 0.0607
+    "mean_weight_when_held": 0.0606
    },
    {
     "symbol": "513100",
@@ -217,7 +217,7 @@
     "share_of_decisions": 0.2738,
     "first_held": "2020-01-02",
     "last_held": "2026-10-14",
-    "mean_weight_when_held": 0.0584
+    "mean_weight_when_held": 0.0583
    },
    {
     "symbol": "515450",
@@ -225,7 +225,7 @@
     "share_of_decisions": 0.2262,
     "first_held": "2021-08-25",
     "last_held": "2026-07-14",
-    "mean_weight_when_held": 0.0671
+    "mean_weight_when_held": 0.0676
    }
   ]
  },
@@ -236,133 +236,133 @@
   "detail": "masking a name the book never held must be bit-identical"
  },
  "leave_one_out": {
-  "159934": {
+  "159937": {
    "solo": {
     "full": {
-     "cagr": 0.082,
-     "sharpe": 0.855,
-     "maxdd": -0.1489,
-     "vol": 0.102,
-     "years": 6.9
+     "cagr": 0.0882,
+     "sharpe": 0.918,
+     "maxdd": -0.1487,
+     "vol": 0.1015,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0321,
-     "sharpe": 0.379,
-     "maxdd": -0.1489,
-     "vol": 0.0996,
+     "cagr": 0.0334,
+     "sharpe": 0.396,
+     "maxdd": -0.1487,
+     "vol": 0.0987,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1552,
-     "sharpe": 1.482,
-     "maxdd": -0.1064,
-     "vol": 0.1052,
-     "years": 2.9
+     "cagr": 0.1684,
+     "sharpe": 1.598,
+     "maxdd": -0.1026,
+     "vol": 0.1051,
+     "years": 2.91
     }
    },
-   "turnover": 0.93,
+   "turnover": 0.923,
    "delta_vs_base": {
-    "cagr_pp": -0.74,
-    "sharpe": 0.855,
-    "maxdd": -0.1489
+    "cagr_pp": -0.66,
+    "sharpe": 0.918,
+    "maxdd": -0.1487
+   }
+  },
+  "159934": {
+   "solo": {
+    "full": {
+     "cagr": 0.0875,
+     "sharpe": 0.912,
+     "maxdd": -0.1475,
+     "vol": 0.1014,
+     "years": 6.91
+    },
+    "is": {
+     "cagr": 0.0345,
+     "sharpe": 0.406,
+     "maxdd": -0.1475,
+     "vol": 0.0988,
+     "years": 3.99
+    },
+    "oos": {
+     "cagr": 0.1651,
+     "sharpe": 1.571,
+     "maxdd": -0.1024,
+     "vol": 0.105,
+     "years": 2.91
+    }
+   },
+   "turnover": 0.921,
+   "delta_vs_base": {
+    "cagr_pp": -0.73,
+    "sharpe": 0.912,
+    "maxdd": -0.1475
    }
   },
   "518800": {
    "solo": {
     "full": {
-     "cagr": 0.0842,
-     "sharpe": 0.876,
-     "maxdd": -0.1429,
-     "vol": 0.102,
-     "years": 6.9
+     "cagr": 0.0886,
+     "sharpe": 0.923,
+     "maxdd": -0.1471,
+     "vol": 0.1014,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0335,
-     "sharpe": 0.394,
-     "maxdd": -0.1429,
-     "vol": 0.0994,
+     "cagr": 0.0343,
+     "sharpe": 0.404,
+     "maxdd": -0.1471,
+     "vol": 0.0986,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1585,
-     "sharpe": 1.507,
-     "maxdd": -0.1063,
-     "vol": 0.1054,
-     "years": 2.9
+     "cagr": 0.1683,
+     "sharpe": 1.596,
+     "maxdd": -0.1024,
+     "vol": 0.1051,
+     "years": 2.91
     }
    },
-   "turnover": 0.931,
+   "turnover": 0.92,
    "delta_vs_base": {
-    "cagr_pp": -0.52,
-    "sharpe": 0.876,
-    "maxdd": -0.1429
-   }
-  },
-  "159937": {
-   "solo": {
-    "full": {
-     "cagr": 0.0837,
-     "sharpe": 0.87,
-     "maxdd": -0.1496,
-     "vol": 0.1021,
-     "years": 6.9
-    },
-    "is": {
-     "cagr": 0.0325,
-     "sharpe": 0.383,
-     "maxdd": -0.1496,
-     "vol": 0.0996,
-     "years": 3.99
-    },
-    "oos": {
-     "cagr": 0.1586,
-     "sharpe": 1.509,
-     "maxdd": -0.1064,
-     "vol": 0.1053,
-     "years": 2.9
-    }
-   },
-   "turnover": 0.931,
-   "delta_vs_base": {
-    "cagr_pp": -0.57,
-    "sharpe": 0.87,
-    "maxdd": -0.1496
+    "cagr_pp": -0.62,
+    "sharpe": 0.923,
+    "maxdd": -0.1471
    }
   }
  },
  "leave_top_k_out": {
   "k": 3,
   "symbols": [
+   "159937",
    "159934",
-   "518800",
-   "159937"
+   "518800"
   ],
   "stats": {
    "full": {
-    "cagr": 0.0699,
-    "sharpe": 0.746,
-    "maxdd": -0.1868,
-    "vol": 0.1011,
-    "years": 6.9
+    "cagr": 0.0725,
+    "sharpe": 0.774,
+    "maxdd": -0.1894,
+    "vol": 0.1006,
+    "years": 6.91
    },
    "is": {
-    "cagr": 0.0237,
-    "sharpe": 0.294,
-    "maxdd": -0.1868,
-    "vol": 0.0996,
+    "cagr": 0.0227,
+    "sharpe": 0.286,
+    "maxdd": -0.1894,
+    "vol": 0.0987,
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1372,
-    "sharpe": 1.351,
-    "maxdd": -0.1083,
-    "vol": 0.103,
-    "years": 2.9
+    "cagr": 0.1449,
+    "sharpe": 1.421,
+    "maxdd": -0.1047,
+    "vol": 0.1031,
+    "years": 2.91
    }
   },
-  "turnover": 0.883,
-  "delta_cagr_pp": -1.95,
-  "delta_sharpe": -0.179
+  "turnover": 0.879,
+  "delta_cagr_pp": -2.23,
+  "delta_sharpe": -0.205
  },
  "leave_class_out": {
   "class": "commodity",
@@ -370,36 +370,36 @@
   "contains_top_k": true,
   "stats": {
    "full": {
-    "cagr": 0.053,
-    "sharpe": 0.583,
-    "maxdd": -0.2226,
-    "vol": 0.1009,
-    "years": 6.9
+    "cagr": 0.0558,
+    "sharpe": 0.614,
+    "maxdd": -0.2221,
+    "vol": 0.1003,
+    "years": 6.91
    },
    "is": {
-    "cagr": 0.0097,
-    "sharpe": 0.151,
-    "maxdd": -0.2226,
-    "vol": 0.1002,
+    "cagr": 0.0106,
+    "sharpe": 0.16,
+    "maxdd": -0.2221,
+    "vol": 0.0993,
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1153,
-    "sharpe": 1.166,
-    "maxdd": -0.1086,
-    "vol": 0.1019,
-    "years": 2.9
+    "cagr": 0.1209,
+    "sharpe": 1.221,
+    "maxdd": -0.1078,
+    "vol": 0.1017,
+    "years": 2.91
    }
   },
-  "turnover": 0.861,
-  "delta_cagr_pp": -3.64,
-  "delta_sharpe": -0.342,
+  "turnover": 0.857,
+  "delta_cagr_pp": -3.9,
+  "delta_sharpe": -0.365,
   "detail": "removing the whole commodity sleeve (41 ETFs); a top-k leave-out of names that share a class is partly a redundancy test, not a sleeve test"
  },
  "verdict": "BROAD|SURVIVES_WITHOUT_TOP3",
  "names": {
+  "159937": "黄金ETF博时",
   "159934": "黄金ETF易方达",
-  "518800": "黄金ETF国泰",
-  "159937": "黄金ETF博时"
+  "518800": "黄金ETF国泰"
  }
 }

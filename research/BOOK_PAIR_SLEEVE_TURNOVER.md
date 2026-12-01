@@ -19,7 +19,7 @@ date. Anything the market did cancels out, so what is left is membership.
 - ordinary (non-swap) day: median **0.78 pp**, p90 **2.71 pp**
 - ratio churn/ordinary **2.94**; biggest swap is **5.04x** an ordinary p90 day
 - month ends within 10 bars of a swap: **52**, of which a bucket changed: **16**
-- today: reading **11.420%**, nearest edge **2.17 pp** away, swap p90 **5.98 pp** → inside the swap step: **yes**
+- today: reading **10.486%**, nearest edge **1.24 pp** away, swap p90 **5.98 pp** → inside the swap step: **yes**
 
 ## How to use it
 

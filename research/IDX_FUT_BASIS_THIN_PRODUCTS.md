@@ -1,6 +1,6 @@
 # 薄贴水两个品种：站起身之后还站得住吗（IF/IH）
 
-generated 2026-11-29T22:46:03+0800 ｜ 判词 **GO_SURVIVES_FUNDING_AND_IMPACT**
+generated 2026-11-30T08:58:02+0800 ｜ 判词 **GO_SURVIVES_FUNDING_AND_IMPACT**
 
 上游缺口出处：`results/idx_fut_basis_funding_gap.json` 的 limits 原文点名「IF/IH 没跑：它们的贴水更薄，规则是否适用是另一格」。本面用同一套三条链（size 规则 / GC001 资金 / 1M 书冲击）把那一格补上，不新造阈值。
 

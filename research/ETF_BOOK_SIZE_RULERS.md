@@ -1,22 +1,22 @@
 # One size, three rulers
 
-ticket `TICKET-2026-11-27.json` | evidence cutoff 2026-11-27 | decision date 2026-12-09 | beta target 0.2
+ticket `TICKET-2026-11-30.json` | evidence cutoff 2026-11-30 | decision date 2026-12-09 | beta target 0.2
 
-**SIZE_IS_A_RULER_CHOICE** — the same rule priced on the same panel lands between k=0.343508 and k=0.747086 (40.36pp of range, widest mover=window +31.21pp); the money sits inside that range at k=0.435003 -- 1 readings below it, 3 above it, floor CNY 343,508 against CNY 435,003 deployed
+**SIZE_IS_A_RULER_CHOICE** — the same rule priced on the same panel lands between k=0.343508 and k=0.749008 (40.55pp of range, widest mover=window +31.74pp); the money sits inside that range at k=0.431646 -- 1 readings below it, 3 above it, floor CNY 343,508 against CNY 431,646 deployed
 
 | cell | universe | window | beta | k | vs money (pp) |
 |---|---|---|---|---|---|
-| baseline_published | all classes on the panel | full | 0.436240 | 0.458463 | +2.35 |
-| window | all classes on the panel | common (2023-09-01..2026-11-11) | 0.267707 | 0.747086 | +31.21 |
-| universe | graded (equity,commodity,convertible) | full | 0.459767 | 0.435003 | -0.00 |
-| window_x_universe | graded (equity,commodity,convertible) | common (2023-09-01..2026-11-11) | 0.299551 | 0.667665 | +23.27 |
-| denominator | today's 5 names, 100% invested | common | 0.582228 | 0.343508 | -9.15 |
+| baseline_published | all classes on the panel | full | 0.437991 | 0.456630 | +2.50 |
+| window | all classes on the panel | common (2023-09-01..2026-11-11) | 0.267020 | 0.749008 | +31.74 |
+| universe | graded (equity,commodity,convertible) | full | 0.463343 | 0.431646 | -0.00 |
+| window_x_universe | graded (equity,commodity,convertible) | common (2023-09-01..2026-11-11) | 0.299770 | 0.667178 | +23.55 |
+| denominator | today's 5 names, 100% invested | common | 0.582228 | 0.343508 | -8.81 |
 
-- range: k 0.343508 .. 0.747086 (40.36pp) = CNY 343,508 .. 747,086
-- money in force: CNY 435,003 at k=0.435003
-- widest mover: window +31.21pp
+- range: k 0.343508 .. 0.749008 (40.55pp) = CNY 343,508 .. 749,008
+- money in force: CNY 431,646 at k=0.431646
+- widest mover: window +31.74pp
 
-- denominator: the sized mix is 43.5% invested; dividing by covered weight puts it on the path's denominator (r1448 unit note)
+- denominator: the sized mix is 43.2% invested; dividing by covered weight puts it on the path's denominator (r1448 unit note)
 
 identity legs: 6 pass / 0 fail
 

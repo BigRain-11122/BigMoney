@@ -1,5 +1,5 @@
 {
- "ts": "2026-11-30 19:00:59",
+ "ts": "2026-12-01 06:33:48",
  "evidence_cutoff": "2026-11-30",
  "feed_status": {
   "ticket_bar": "2026-11-30",
@@ -33,14 +33,15 @@
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
   "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 2 different panels (612e4257, 706c06e0): per-cell deltas across worlds are world differences, not rule effects",
+  "detail": "11 faces priced 3 different panels (612e4257, 706c06e0, 9845cbf8): per-cell deltas across worlds are world differences, not rule effects",
   "panels": [
    "612e4257cd37fe8c",
-   "706c06e09a2cc87d"
+   "706c06e09a2cc87d",
+   "9845cbf8755906f4"
   ],
   "arms": 10,
-  "evidence_cutoff": "2026-11-27",
-  "priced_bar": "2026-11-27",
+  "evidence_cutoff": "2026-11-30",
+  "priced_bar": "2026-11-30",
   "pricing": {
    "mode": "engine",
    "reprices_bar": true,
@@ -52,13 +53,22 @@
   },
   "panels_detail": [
    {
-    "digest": "612e4257cd37fe8c",
+    "digest": "9845cbf8755906f4",
     "faces": [
      "baseline",
-     "buffer_k02",
      "buffer_k05",
+     "buffer_k10"
+    ],
+    "last": "2026-11-30",
+    "bars": 5291,
+    "columns": 1647,
+    "bars_fewer_than_newest": 0
+   },
+   {
+    "digest": "612e4257cd37fe8c",
+    "faces": [
+     "buffer_k02",
      "buffer_k05_cost20",
-     "buffer_k10",
      "buffer_k20",
      "buffer_k40",
      "cost0",
@@ -68,7 +78,7 @@
     "last": "2026-11-27",
     "bars": 5290,
     "columns": 1648,
-    "bars_fewer_than_newest": 0
+    "bars_fewer_than_newest": 1
    },
    {
     "digest": "706c06e09a2cc87d",
@@ -78,34 +88,41 @@
     "last": "2026-11-24",
     "bars": 5287,
     "columns": 1640,
-    "bars_fewer_than_newest": 3
+    "bars_fewer_than_newest": 4
    }
   ],
   "priced_same_panel": false,
   "comparable": [
-   "buffer_k02",
    "buffer_k05",
+   "buffer_k10"
+  ],
+  "withheld": [
+   "buffer_k02",
    "buffer_k05_cost20",
-   "buffer_k10",
    "buffer_k20",
    "buffer_k40",
    "cost0",
    "cost05",
-   "cost20"
-  ],
-  "withheld": [
+   "cost20",
    "cost40"
   ],
   "cost_axis": {
    "readable": false,
    "withheld": [
+    "buffer_k02",
+    "buffer_k05_cost20",
+    "buffer_k20",
+    "buffer_k40",
+    "cost0",
+    "cost05",
+    "cost20",
     "cost40"
    ],
    "arms": [
     {
      "arm": "buffer_k02",
-     "verdict": "NOT-SEPARABLE",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "buffer k=0.02 on every cell (the near-zero end -- a knob that reads the same at 0.02 and at 0.20 is flat, not merely small)"
     },
     {
@@ -116,8 +133,8 @@
     },
     {
      "arm": "buffer_k05_cost20",
-     "verdict": "REJECT",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "buffer k=0.05 at 20bp/side -- the interaction neither family tested: does a buffer that is harmless at 10bp recover any of the -1.41pp the 20bp toll costs?"
     },
     {
@@ -128,32 +145,32 @@
     },
     {
      "arm": "buffer_k20",
-     "verdict": "NOT-SEPARABLE",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "NOT-SEPARABLE",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
      "arm": "cost0",
-     "verdict": "NOT-SEPARABLE",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "0bp/side on the whole grid (no toll at all) -- if the ordering only appears here, the ordering is bought with the toll and the 10bp reading stands"
     },
     {
      "arm": "cost05",
-     "verdict": "NOT-SEPARABLE",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "5bp/side on the whole grid (half the production toll)"
     },
     {
      "arm": "cost20",
-     "verdict": "REJECT",
-     "readable": true,
+     "verdict": "WORLDS_NOT_COMPARABLE",
+     "readable": false,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
@@ -167,31 +184,35 @@
   "null_calibration": {
    "artifact": "results/etf_book_rule_null.json",
    "status": "ok",
-   "detail": "an effect-free panel reads REJECT 96.5% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.5%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.5x smaller than one sigma (2.03pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
-   "reject_share": 0.9647,
-   "not_separable_share": 0.0353,
+   "detail": "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.7x smaller than one sigma (2.06pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
+   "reject_share": 0.9634,
+   "not_separable_share": 0.0366,
    "adopt_share": null,
    "trials": 20000,
    "label": "REJECT_IS_THE_DEFAULT",
-   "evidence_cutoff": "2026-11-27",
-   "bar_now": "2026-11-27"
+   "evidence_cutoff": "2026-11-30",
+   "bar_now": "2026-11-30"
   },
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "2 of 3 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 3,
+   "detail": "2 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "n_reject": 5,
    "n_reject_standing": 2,
    "standing": [
     "buffer_k05_cost20",
     "cost40"
    ],
    "overturned": [
+    "buffer_k02",
+    "buffer_k40",
     "cost0",
     "cost05",
     "cost20"
    ],
    "overstated": [
+    "buffer_k02",
+    "buffer_k40",
     "cost20"
    ],
    "understated": [
@@ -201,7 +222,7 @@
    "arms": [
     {
      "arm": "buffer_k02",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
      "cells_positive": 5
@@ -211,7 +232,7 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 9
+     "cells_positive": 8
     },
     {
      "arm": "buffer_k05_cost20",
@@ -225,7 +246,7 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 8
+     "cells_positive": 9
     },
     {
      "arm": "buffer_k20",
@@ -236,17 +257,17 @@
     },
     {
      "arm": "buffer_k40",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 10
+     "cells_positive": 8
     },
     {
      "arm": "cost0",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "BETTER",
      "sign_cells": 12,
-     "cells_positive": 12
+     "cells_positive": 11
     },
     {
      "arm": "cost05",
@@ -260,7 +281,7 @@
      "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 3
+     "cells_positive": 2
     },
     {
      "arm": "cost40",
@@ -271,8 +292,8 @@
     }
    ],
    "verdict": "SOME_REJECTS_STAND",
-   "evidence_cutoff": "2026-11-27",
-   "bar_now": "2026-11-27"
+   "evidence_cutoff": "2026-11-30",
+   "bar_now": "2026-11-30"
   },
   "receipt": {
    "present": true,
@@ -281,33 +302,40 @@
    "group_arms": 11,
    "group_verdict": "SPLIT_WORLDS",
    "world": null,
-   "world_now": "612e4257cd37fe8c",
-   "bar": "2026-11-27",
+   "world_now": "9845cbf8755906f4",
+   "bar": "2026-11-30",
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "cost40"
+     "buffer_k02",
+     "buffer_k20",
+     "buffer_k40",
+     "cost0",
+     "cost05",
+     "cost20",
+     "cost40",
+     "buffer_k05_cost20"
     ],
     "total": 11
    },
-   "detail": "the run itself left 2 panels across its own faces (612e4257, 706c06e0)",
+   "detail": "the run itself left 3 panels across its own faces (612e4257, 706c06e0, 9845cbf8)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-11-30T16:27:05+0800",
-   "elapsed_sec": 920.7,
+   "generated": "2026-12-01T00:26:37+0800",
+   "elapsed_sec": 1083.5,
    "rebuilt": [
-    "cost20",
-    "buffer_k05_cost20"
+    "buffer_k05",
+    "buffer_k10"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.280pp at k=0.30 (slope +0.423, intercept +0.153); the harvested arm's own 12 cells say +0.740pp (median); gap +0.460pp against tolerance 1.112pp = 3.0x the fit's largest in-sample residual (0.371pp, floored at 0.05); cell spread of the same arm: -0.285 .. +1.950pp (12 cells), i.e. the median is not the book; the line predicts a point it never saw, on the widest gap it spans -- the ",
+   "detail": "the fit says +0.280pp at k=0.30 (slope +0.423, intercept +0.153); the harvested arm's own 12 cells say +0.780pp (median); gap +0.500pp against tolerance 1.112pp = 3.0x the fit's largest in-sample residual (0.371pp, floored at 0.05); cell spread of the same arm: -0.595 .. +1.665pp (12 cells), i.e. the median is not the book; the line predicts a point it never saw, on the widest gap it spans -- the ",
    "verdict": "HOLDS",
    "buffer_k": 0.3,
    "predicted_pp": 0.28,
-   "observed_pp": 0.74,
-   "gap_pp": 0.46,
+   "observed_pp": 0.78,
+   "gap_pp": 0.5,
    "tolerance_pp": 1.112,
    "evidence_cutoff": "2026-10-29"
   }
@@ -315,25 +343,25 @@
  "priced_faces": {
   "faces": {
    "card": "2026-11-30",
-   "ticket": "2026-11-27",
-   "page": "2026-11-27"
+   "ticket": "2026-11-30",
+   "page": "2026-11-30"
   },
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced on different bars: card 2026-11-30 / ticket 2026-11-27 / page 2026-11-27",
+  "verdict": "SAME_DAY",
+  "detail": "all three papers priced the 2026-11-30 bar",
   "missing": [],
-  "same_day": false
+  "same_day": true
  },
  "live_book": {
   "available": true,
-  "ticket_bar": "2026-11-27",
+  "ticket_bar": "2026-11-30",
   "ticket_names": 5,
   "card_names": 12,
   "ticket_rule": "beta",
   "card_rule": "vol",
-  "ticket_k": 0.435003,
+  "ticket_k": 0.431646,
   "ticket_is_prefix_of_card": true,
   "same_priced_bar": true,
-  "gap_pp": -0.75,
+  "gap_pp": -1.33,
   "source": "results/etf_book_order/latest.json",
   "card_bar": "2026-11-30"
  },
@@ -591,9 +619,9 @@
     "prereg": "research/CASE_PREREG_E25_CAUSAL_REBUILD.md",
     "state": "IRRECOVERABLE",
     "best_arm": "smooth_k2",
-    "best_pp": 0.25,
+    "best_pp": 0.31,
     "admissible": [],
-    "evidence_cutoff": "2026-11-27",
+    "evidence_cutoff": "2026-11-30",
     "readable": true
    },
    {
@@ -601,11 +629,11 @@
     "question": "is anything visible between the close and the fill worth that price",
     "artifact": "results/etf_book_overnight_gap.json",
     "prereg": "research/CASE_PREREG_E26_OVERNIGHT_GAP.md",
-    "state": "MIXED_ACROSS_PHASES",
+    "state": "NO_GAP_EDGE",
     "best_arm": "excl_upgap_q80",
-    "best_pp": 0.76,
+    "best_pp": 0.44,
     "admissible": [],
-    "evidence_cutoff": "2026-11-27",
+    "evidence_cutoff": "2026-11-30",
     "readable": true
    },
    {
@@ -615,9 +643,9 @@
     "prereg": "research/CASE_PREREG_E27_OPEN_SLICING.md",
     "state": "NO_SLICING_EDGE",
     "best_arm": "k5",
-    "best_pp": 0.05,
+    "best_pp": 0.06,
     "admissible": [],
-    "evidence_cutoff": "2026-11-27",
+    "evidence_cutoff": "2026-11-30",
     "readable": true
    }
   ],
@@ -629,12 +657,12 @@
   "missing": [],
   "levers": [],
   "cutoffs": [
-   "2026-11-27"
+   "2026-11-30"
   ],
   "faces_read": 3,
   "faces_total": 3,
   "verdict": "CLOSED",
-  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.25pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.76pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.05pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
+  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 NO_GAP_EDGE (+0.44pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.06pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
  },
  "vol_overlay_tail": {
   "artifact": "results/etf_book_bootstrap/etf_book_voltarget_tail.json",
@@ -809,9 +837,9 @@
   ]
  },
  "caveats": [
-  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -25.7% and -21.3% and the share of resamples worse than -20% between 7.1% and 18.9%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-11-27.json (band priced on the 2026-11-27 bar, older than this card's 2026-11-30 -- stale, its tail can only be too narrow).",
-  "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.95%/yr (Sharpe -0.42) against +5.97%/yr (+0.63) for the fixed signs -- and reversing the trailing sign does not recover it (-0.74%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
-  "ONE REGIME, NOT A VERIFIED EDGE: on the 224 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +3.89%/yr equal weight = -8.86pp excess, worse in 6 of 6 grid cells, random-score p=0.96. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.",
+  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.8% and -18.9% and the share of resamples worse than -20% between 2.9% and 17.1%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-11-30.json.",
+  "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.71%/yr (Sharpe -0.40) against +6.08%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-0.85%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
+  "ONE REGIME, NOT A VERIFIED EDGE: on the 223 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +4.05%/yr equal weight = -9.02pp excess, worse in 6 of 6 grid cells, random-score p=0.99. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.",
   "THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.",
   "ETF pool is today's listed set: survivorship inflates the equity sleeve.",
   "2020-2023 contributes ~5.8%/yr; most of the return sits in 2024+.",
@@ -825,114 +853,114 @@
   "artifact": "results/etf_book_pre2020.json",
   "grid_cell": "N5_R20",
   "window": "2015-01-01..2019-12-31",
-  "universe_size": 224,
+  "universe_size": 223,
   "book_cagr": -0.0497,
-  "ew_cagr": 0.0389,
-  "excess_pp": -8.86,
-  "null_p": 0.96,
+  "ew_cagr": 0.0405,
+  "excess_pp": -9.02,
+  "null_p": 0.995,
   "cells_negative": 6,
   "cells_total": 6
  },
  "concentration": {
   "status": "ok",
-  "sentence": "前三名只占毛收益 23.1%（第一 黄金ETF易方达 7.9%）；删掉这三只年化 -1.95pp；删掉整条 commodity 袖（41 只）年化 -3.64pp、回撤 -10.5pp（判 BROAD|SURVIVES_WITHOUT_TOP3）",
-  "evidence_cutoff": "2026-11-27",
+  "sentence": "前三名只占毛收益 22.6%（第一 黄金ETF博时 7.6%）；删掉这三只年化 -2.23pp；删掉整条 commodity 袖（41 只）年化 -3.90pp、回撤 -10.9pp（判 BROAD|SURVIVES_WITHOUT_TOP3）",
+  "evidence_cutoff": "2026-11-30",
   "verdict": "BROAD|SURVIVES_WITHOUT_TOP3",
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_concentration.json",
-  "top3_share": 0.2305,
-  "hhi": 0.0247,
-  "names_negative": 71,
-  "names_above_1pct": 41,
-  "distinct_names": 189,
+  "top3_share": 0.226,
+  "hhi": 0.0245,
+  "names_negative": 72,
+  "names_above_1pct": 40,
+  "distinct_names": 191,
   "top": [
+   {
+    "symbol": "159937",
+    "name": "黄金ETF博时",
+    "share": 0.076
+   },
    {
     "symbol": "159934",
     "name": "黄金ETF易方达",
-    "share": 0.0787
+    "share": 0.0755
    },
    {
     "symbol": "518800",
     "name": "黄金ETF国泰",
-    "share": 0.0779
-   },
-   {
-    "symbol": "159937",
-    "name": "黄金ETF博时",
-    "share": 0.0739
+    "share": 0.0744
    }
   ],
   "baseline": {
-   "cagr": 0.0894,
-   "sharpe": 0.925,
-   "maxdd": -0.1177,
-   "vol": 0.1021,
-   "years": 6.9
+   "cagr": 0.0948,
+   "sharpe": 0.979,
+   "maxdd": -0.1132,
+   "vol": 0.1016,
+   "years": 6.91
   },
   "top_k_out": {
    "k": 3,
    "symbols": [
+    "159937",
     "159934",
-    "518800",
-    "159937"
+    "518800"
    ],
-   "delta_cagr_pp": -1.95,
+   "delta_cagr_pp": -2.23,
    "stats": {
     "full": {
-     "cagr": 0.0699,
-     "sharpe": 0.746,
-     "maxdd": -0.1868,
-     "vol": 0.1011,
-     "years": 6.9
+     "cagr": 0.0725,
+     "sharpe": 0.774,
+     "maxdd": -0.1894,
+     "vol": 0.1006,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0237,
-     "sharpe": 0.294,
-     "maxdd": -0.1868,
-     "vol": 0.0996,
+     "cagr": 0.0227,
+     "sharpe": 0.286,
+     "maxdd": -0.1894,
+     "vol": 0.0987,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1372,
-     "sharpe": 1.351,
-     "maxdd": -0.1083,
-     "vol": 0.103,
-     "years": 2.9
+     "cagr": 0.1449,
+     "sharpe": 1.421,
+     "maxdd": -0.1047,
+     "vol": 0.1031,
+     "years": 2.91
     }
    }
   },
   "sleeve": {
    "class": "commodity",
    "symbols_removed": 41,
-   "delta_cagr_pp": -3.64,
+   "delta_cagr_pp": -3.9,
    "stats": {
     "full": {
-     "cagr": 0.053,
-     "sharpe": 0.583,
-     "maxdd": -0.2226,
-     "vol": 0.1009,
-     "years": 6.9
+     "cagr": 0.0558,
+     "sharpe": 0.614,
+     "maxdd": -0.2221,
+     "vol": 0.1003,
+     "years": 6.91
     },
     "is": {
-     "cagr": 0.0097,
-     "sharpe": 0.151,
-     "maxdd": -0.2226,
-     "vol": 0.1002,
+     "cagr": 0.0106,
+     "sharpe": 0.16,
+     "maxdd": -0.2221,
+     "vol": 0.0993,
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1153,
-     "sharpe": 1.166,
-     "maxdd": -0.1086,
-     "vol": 0.1019,
-     "years": 2.9
+     "cagr": 0.1209,
+     "sharpe": 1.221,
+     "maxdd": -0.1078,
+     "vol": 0.1017,
+     "years": 2.91
     }
    }
   }
  },
  "sleeve_gate": {
   "status": "ok",
-  "sentence": "No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 30%, drawdown 17% of the decision grid is no better than switching it off on the same number of untimed decisions, so a gate here would buy a shorter holding period, not a signal. The closest arm is the vol gate: +0.86pp of drawdown against the frozen 1.0pp bar, and it does beat its own placebo by +6.06pp -- which is why it is named as the re-test candidate on new data, not re-thresholded here. Verdict NO_GATE.",
-  "evidence_cutoff": "2026-11-27",
+  "sentence": "No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 30%, drawdown 17% of the decision grid is no better than switching it off on the same number of untimed decisions, so a gate here would buy a shorter holding period, not a signal. The closest arm is the vol gate: +0.79pp of drawdown against the frozen 1.0pp bar, and it does beat its own placebo by +6.35pp -- which is why it is named as the re-test candidate on new data, not re-thresholded here. Verdict NO_GATE.",
+  "evidence_cutoff": "2026-11-30",
   "verdict": "NO_GATE",
   "adopting": [],
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_sleeve_gate.json",
@@ -941,14 +969,14 @@
     "name": "trend",
     "off_decisions": 21,
     "off_share": 0.25,
-    "delta_cagr_pp": -0.31,
-    "delta_maxdd_pp": -2.77,
-    "placebo_delta_cagr_pp": -0.42,
-    "placebo_delta_maxdd_pp": -2.27,
-    "dd_gain_pp": -2.77,
-    "cagr_keep": 0.9653,
-    "placebo_dd_edge_pp": -0.5,
-    "placebo_cagr_edge_pp": 0.11,
+    "delta_cagr_pp": -0.49,
+    "delta_maxdd_pp": -3.27,
+    "placebo_delta_cagr_pp": -0.65,
+    "placebo_delta_maxdd_pp": -2.58,
+    "dd_gain_pp": -3.27,
+    "cagr_keep": 0.9483,
+    "placebo_dd_edge_pp": -0.69,
+    "placebo_cagr_edge_pp": 0.16,
     "beats_placebo": false,
     "verdict": "NO_GATE",
     "why": "no_gain_vs_baseline"
@@ -957,14 +985,14 @@
     "name": "vol",
     "off_decisions": 25,
     "off_share": 0.2976,
-    "delta_cagr_pp": 0.02,
-    "delta_maxdd_pp": 0.86,
-    "placebo_delta_cagr_pp": -2.03,
-    "placebo_delta_maxdd_pp": -5.2,
-    "dd_gain_pp": 0.86,
-    "cagr_keep": 1.0022,
-    "placebo_dd_edge_pp": 6.06,
-    "placebo_cagr_edge_pp": 2.05,
+    "delta_cagr_pp": -0.05,
+    "delta_maxdd_pp": 0.79,
+    "placebo_delta_cagr_pp": -2.08,
+    "placebo_delta_maxdd_pp": -5.56,
+    "dd_gain_pp": 0.79,
+    "cagr_keep": 0.9947,
+    "placebo_dd_edge_pp": 6.35,
+    "placebo_cagr_edge_pp": 2.03,
     "beats_placebo": true,
     "verdict": "NO_GATE",
     "why": "short_of_bar"
@@ -973,14 +1001,14 @@
     "name": "drawdown",
     "off_decisions": 14,
     "off_share": 0.1667,
-    "delta_cagr_pp": -0.17,
-    "delta_maxdd_pp": -1.27,
-    "placebo_delta_cagr_pp": -0.49,
+    "delta_cagr_pp": -0.26,
+    "delta_maxdd_pp": -1.44,
+    "placebo_delta_cagr_pp": -0.51,
     "placebo_delta_maxdd_pp": -1.33,
-    "dd_gain_pp": -1.27,
-    "cagr_keep": 0.981,
-    "placebo_dd_edge_pp": 0.06,
-    "placebo_cagr_edge_pp": 0.32,
+    "dd_gain_pp": -1.44,
+    "cagr_keep": 0.9726,
+    "placebo_dd_edge_pp": -0.11,
+    "placebo_cagr_edge_pp": 0.25,
     "beats_placebo": false,
     "verdict": "NO_GATE",
     "why": "no_gain_vs_baseline"
@@ -990,14 +1018,14 @@
    "name": "vol",
    "off_decisions": 25,
    "off_share": 0.2976,
-   "delta_cagr_pp": 0.02,
-   "delta_maxdd_pp": 0.86,
-   "placebo_delta_cagr_pp": -2.03,
-   "placebo_delta_maxdd_pp": -5.2,
-   "dd_gain_pp": 0.86,
-   "cagr_keep": 1.0022,
-   "placebo_dd_edge_pp": 6.06,
-   "placebo_cagr_edge_pp": 2.05,
+   "delta_cagr_pp": -0.05,
+   "delta_maxdd_pp": 0.79,
+   "placebo_delta_cagr_pp": -2.08,
+   "placebo_delta_maxdd_pp": -5.56,
+   "dd_gain_pp": 0.79,
+   "cagr_keep": 0.9947,
+   "placebo_dd_edge_pp": 6.35,
+   "placebo_cagr_edge_pp": 2.03,
    "beats_placebo": true,
    "verdict": "NO_GATE",
    "why": "short_of_bar"
@@ -1014,8 +1042,8 @@
    "sleeve_class": "commodity"
   },
   "baseline": {
-   "cagr": 0.0894,
-   "maxdd": -0.1177
+   "cagr": 0.0948,
+   "maxdd": -0.1132
   }
  },
  "commodity": {
@@ -1130,38 +1158,38 @@
  },
  "spanning": {
   "artifact": "results/etf_book_spanning.json",
-  "as_of": "2026-11-27",
-  "book_cagr": 0.0894,
-  "book_sharpe": 0.925,
-  "book_maxdd": -0.1177,
-  "basket_cagr": 0.0901,
-  "basket_sharpe": 0.878,
+  "as_of": "2026-11-30",
+  "book_cagr": 0.0948,
+  "book_sharpe": 0.979,
+  "book_maxdd": -0.1132,
+  "basket_cagr": 0.0934,
+  "basket_sharpe": 0.906,
   "basket_maxdd": -0.1519,
-  "alpha_annual": 0.0572,
-  "alpha_t": 1.915,
-  "r2": 0.4395,
-  "resid_vol_annual": 0.0765,
-  "is_alpha_t": 1.162,
-  "oos_alpha_t": 1.928,
+  "alpha_annual": 0.0594,
+  "alpha_t": 2.007,
+  "r2": 0.4448,
+  "resid_vol_annual": 0.0758,
+  "is_alpha_t": 1.251,
+  "oos_alpha_t": 1.999,
   "arms": {
    "gold": {
-    "cagr": 0.112,
-    "sharpe": 0.694,
+    "cagr": 0.117,
+    "sharpe": 0.719,
     "maxdd": -0.3953
    },
    "us_tech": {
-    "cagr": 0.1906,
-    "sharpe": 0.83,
+    "cagr": 0.1927,
+    "sharpe": 0.838,
     "maxdd": -0.2745
    },
    "csi300": {
-    "cagr": -0.0055,
-    "sharpe": 0.071,
+    "cagr": 0.0007,
+    "sharpe": 0.103,
     "maxdd": -0.4668
    },
    "bond": {
-    "cagr": 0.025,
-    "sharpe": 1.208,
+    "cagr": 0.0249,
+    "sharpe": 1.206,
     "maxdd": -0.0521
    }
   },
@@ -1174,26 +1202,26 @@
   "staggered_arm": {
    "window": [
     "2020-01-06",
-    "2026-11-27"
+    "2026-11-30"
    ],
-   "alpha_annual": 0.0697,
-   "alpha_t": 2.438,
-   "r2": 0.5013,
+   "alpha_annual": 0.0674,
+   "alpha_t": 2.36,
+   "r2": 0.4972,
    "resid_vol_annual": 0.0731,
-   "is_alpha_t": 1.26,
-   "oos_alpha_t": 2.401,
-   "cagr": 0.1021,
-   "sharpe": 1.029,
+   "is_alpha_t": 1.243,
+   "oos_alpha_t": 2.355,
+   "cagr": 0.1027,
+   "sharpe": 1.04,
    "maxdd": -0.1141,
-   "book_alpha_annual": 0.0572,
-   "book_alpha_t": 1.915,
+   "book_alpha_annual": 0.0594,
+   "book_alpha_t": 2.007,
    "crosses_two_sigma": true,
-   "book_crosses_two_sigma": false
+   "book_crosses_two_sigma": true
   },
   "stagger_control": {
-   "mine": 0.1021,
+   "mine": 0.1027,
    "published": 0.1041,
-   "delta_pp": 0.2,
+   "delta_pp": 0.14,
    "within_0p5pp": true,
    "source": "results/etf_book_stagger_publish.json:staggered.cagr"
   }
@@ -1252,7 +1280,7 @@
  },
  "hysteresis": {
   "artifact": "results/etf_book_hysteresis.json",
-  "evidence_cutoff": "2026-11-27",
+  "evidence_cutoff": "2026-11-30",
   "config": {
    "n_hold": 12,
    "rebal": 20,
@@ -1267,78 +1295,78 @@
    ]
   },
   "control": {
-   "published": 0.0894,
-   "measured": 0.0894,
+   "published": 0.0948,
+   "measured": 0.0948,
    "delta_pp": 0.0,
    "within_tol": true,
-   "published_turnover": 0.938,
-   "measured_turnover": 0.938
+   "published_turnover": 0.929,
+   "measured_turnover": 0.929
   },
   "census": {
    "n_decisions": 84,
-   "cut_score_median": 0.00486,
+   "cut_score_median": 0.0071,
    "share_within_0p10": 0.869,
-   "cut_sd_median": 0.0185
+   "cut_sd_median": 0.0222
   },
   "trades": {
-   "n_pairs": 599,
-   "gap_sd_median": 0.9748,
-   "share_under_0p10sd": 0.0284,
-   "share_under_0p25sd": 0.0902
+   "n_pairs": 590,
+   "gap_sd_median": 0.9708,
+   "share_under_0p10sd": 0.0271,
+   "share_under_0p25sd": 0.0915
   },
   "arms": [
    {
     "k": 0.0,
-    "turnover": 0.938,
-    "cagr": 0.0894,
-    "sharpe": 0.925,
-    "maxdd": -0.1177
+    "turnover": 0.929,
+    "cagr": 0.0948,
+    "sharpe": 0.979,
+    "maxdd": -0.1132
    },
    {
     "k": 0.05,
-    "turnover": 0.905,
-    "cagr": 0.0901,
-    "sharpe": 0.938,
+    "turnover": 0.891,
+    "cagr": 0.0944,
+    "sharpe": 0.983,
     "maxdd": -0.1159
    },
    {
     "k": 0.1,
-    "turnover": 0.891,
-    "cagr": 0.09,
-    "sharpe": 0.934,
-    "maxdd": -0.1258
+    "turnover": 0.878,
+    "cagr": 0.0956,
+    "sharpe": 0.991,
+    "maxdd": -0.127
    },
    {
     "k": 0.2,
-    "turnover": 0.848,
-    "cagr": 0.0909,
-    "sharpe": 0.947,
-    "maxdd": -0.1247
+    "turnover": 0.837,
+    "cagr": 0.096,
+    "sharpe": 1.0,
+    "maxdd": -0.1248
    },
    {
     "k": 0.35,
-    "turnover": 0.767,
-    "cagr": 0.0892,
-    "sharpe": 0.924,
-    "maxdd": -0.1257
+    "turnover": 0.766,
+    "cagr": 0.0948,
+    "sharpe": 0.978,
+    "maxdd": -0.1234
    },
    {
     "k": 0.5,
-    "turnover": 0.707,
-    "cagr": 0.0913,
-    "sharpe": 0.946,
-    "maxdd": -0.1348
+    "turnover": 0.706,
+    "cagr": 0.0975,
+    "sharpe": 1.006,
+    "maxdd": -0.1336
    }
   ],
-  "best_arm_k": 0.05,
+  "best_arm_k": null,
   "caveats": [
    "exploratory: no preregistration, no verdict, no ledger booking",
    "MEASURED (results/etf_book_buffer_adoption.json): that path-dependence test was run on 60 cells -- verdict REJECT. Read the arms above as one decision sequence, not an edge."
   ]
  },
  "drawdown_band": {
-  "artifact": "results/etf_book_bootstrap/BLOCKS-2026-11-27.json",
-  "evidence_cutoff": "2026-11-27",
+  "artifact": "results/etf_book_bootstrap/BLOCKS-2026-11-30.json",
+  "evidence_cutoff": "2026-11-30",
   "block_set": [
    1,
    5,
@@ -1353,74 +1381,74 @@
   "arm_rows": [
    {
     "block": 1,
-    "maxdd_p5": -0.2565564983270396,
-    "maxdd_p50": -0.14875761214634625,
-    "dd_break_share": 0.185,
-    "point_pctile_maxdd": 79.9
+    "maxdd_p5": -0.24815528640774367,
+    "maxdd_p50": -0.1475551336554225,
+    "dd_break_share": 0.161,
+    "point_pctile_maxdd": 82.0
    },
    {
     "block": 5,
-    "maxdd_p5": -0.2566619300554701,
-    "maxdd_p50": -0.1509859659193109,
-    "dd_break_share": 0.189,
-    "point_pctile_maxdd": 80.7
+    "maxdd_p5": -0.24455677530302458,
+    "maxdd_p50": -0.14711326830279453,
+    "dd_break_share": 0.171,
+    "point_pctile_maxdd": 82.5
    },
    {
     "block": 10,
-    "maxdd_p5": -0.23979165759330337,
-    "maxdd_p50": -0.14445597040768793,
-    "dd_break_share": 0.146,
-    "point_pctile_maxdd": 77.7
+    "maxdd_p5": -0.2286662700192377,
+    "maxdd_p50": -0.1405652603431422,
+    "dd_break_share": 0.115,
+    "point_pctile_maxdd": 78.0
    },
    {
     "block": 20,
-    "maxdd_p5": -0.22478722370399715,
-    "maxdd_p50": -0.13692475737308185,
-    "dd_break_share": 0.106,
-    "point_pctile_maxdd": 71.2
+    "maxdd_p5": -0.20477303896715474,
+    "maxdd_p50": -0.12876304518742687,
+    "dd_break_share": 0.064,
+    "point_pctile_maxdd": 69.0
    },
    {
     "block": 40,
-    "maxdd_p5": -0.23423620375091037,
-    "maxdd_p50": -0.1410889439144663,
-    "dd_break_share": 0.129,
-    "point_pctile_maxdd": 75.8
+    "maxdd_p5": -0.21190012728378213,
+    "maxdd_p50": -0.13056267239098257,
+    "dd_break_share": 0.071,
+    "point_pctile_maxdd": 70.8
    },
    {
     "block": 60,
-    "maxdd_p5": -0.24362548644560772,
-    "maxdd_p50": -0.14615338441184333,
-    "dd_break_share": 0.149,
-    "point_pctile_maxdd": 75.8
+    "maxdd_p5": -0.2173151823421295,
+    "maxdd_p50": -0.13458962519301276,
+    "dd_break_share": 0.088,
+    "point_pctile_maxdd": 72.0
    },
    {
     "block": 120,
-    "maxdd_p5": -0.24756160595049734,
-    "maxdd_p50": -0.15048543301953105,
-    "dd_break_share": 0.163,
-    "point_pctile_maxdd": 77.0
+    "maxdd_p5": -0.22234614651675022,
+    "maxdd_p50": -0.1366551986236818,
+    "dd_break_share": 0.089,
+    "point_pctile_maxdd": 74.0
    },
    {
     "block": 250,
-    "maxdd_p5": -0.21268575825451091,
-    "maxdd_p50": -0.14517026619084716,
-    "dd_break_share": 0.071,
-    "point_pctile_maxdd": 76.5
+    "maxdd_p5": -0.18897281533345328,
+    "maxdd_p50": -0.1299140947113815,
+    "dd_break_share": 0.029,
+    "point_pctile_maxdd": 75.3
    }
   ],
   "maxdd_p5_band": {
-   "min": -0.2566619300554701,
-   "max": -0.21268575825451091,
-   "range": 0.043976171800959196
+   "min": -0.24815528640774367,
+   "max": -0.18897281533345328,
+   "range": 0.059182471074290394
   },
   "maxdd_p50_band": {
-   "min": -0.1509859659193109,
-   "max": -0.13692475737308185,
-   "range": 0.014061208546229054
+   "min": -0.1475551336554225,
+   "max": -0.12876304518742687,
+   "range": 0.018792088467995627
   },
   "dd_break_band": {
-   "min": 0.071,
-   "max": 0.189
+   "min": 0.029,
+   "max": 0.171
   },
   "readings": {
    "headline_not_a_lucky_path": true,
@@ -1428,104 +1456,104 @@
    "ultra_tail_is_block_dependent": true,
    "median_cagr_stable": true
   },
-  "band_pp": 4.39761718009592
+  "band_pp": 5.918247107429039
  },
  "entry_gate": {
   "status": "ok",
   "artifact": "results\\etf_book_entry_gate.json",
-  "evidence_cutoff": "2026-11-27",
-  "panel_last_bar": "2026-11-27",
+  "evidence_cutoff": "2026-11-30",
+  "panel_last_bar": "2026-11-30",
   "verdict": "GATE_SITS_ON_PLATEAU",
-  "sentence": "halving or doubling the shipped cut moves the declared arm by at most 0.47pp and no gate beats it by more than 0.21pp, so 20M is a plateau -- the number is not load-bearing and any future line may inherit it safely",
+  "sentence": "halving or doubling the shipped cut moves the declared arm by at most 0.27pp and no gate beats it by more than 0.24pp, so 20M is a plateau -- the number is not load-bearing and any future line may inherit it safely",
   "shipped_cny": 20000000.0,
   "tol_pp": 1.0,
-  "near_max_pp": 0.47,
-  "best_delta_pp": 0.21,
+  "near_max_pp": 0.27,
+  "best_delta_pp": 0.24,
   "gates": [
    {
     "gate_m": 5.0,
     "gate_cny": 5000000.0,
-    "cagr": 0.082,
-    "sharpe": 0.847,
-    "maxdd": -0.1651,
-    "median_names": 463,
-    "min_names": 71,
-    "max_names": 1025,
-    "turnover": 0.964,
-    "delta_pp": 0.21
+    "cagr": 0.0839,
+    "sharpe": 0.869,
+    "maxdd": -0.1644,
+    "median_names": 462,
+    "min_names": 70,
+    "max_names": 1024,
+    "turnover": 0.95,
+    "delta_pp": 0.24
    },
    {
     "gate_m": 10.0,
     "gate_cny": 10000000.0,
-    "cagr": 0.082,
-    "sharpe": 0.847,
-    "maxdd": -0.1651,
-    "median_names": 367,
-    "min_names": 61,
-    "max_names": 873,
-    "turnover": 0.964,
-    "delta_pp": 0.21
+    "cagr": 0.0839,
+    "sharpe": 0.869,
+    "maxdd": -0.1644,
+    "median_names": 366,
+    "min_names": 60,
+    "max_names": 872,
+    "turnover": 0.95,
+    "delta_pp": 0.24
    },
    {
     "gate_m": 20.0,
     "gate_cny": 20000000.0,
-    "cagr": 0.0799,
-    "sharpe": 0.83,
-    "maxdd": -0.1656,
-    "median_names": 262,
-    "min_names": 51,
-    "max_names": 694,
-    "turnover": 0.959,
+    "cagr": 0.0815,
+    "sharpe": 0.849,
+    "maxdd": -0.1664,
+    "median_names": 261,
+    "min_names": 50,
+    "max_names": 693,
+    "turnover": 0.946,
     "delta_pp": 0.0
    },
    {
     "gate_m": 50.0,
     "gate_cny": 50000000.0,
-    "cagr": 0.0752,
-    "sharpe": 0.794,
-    "maxdd": -0.202,
-    "median_names": 154,
+    "cagr": 0.0788,
+    "sharpe": 0.828,
+    "maxdd": -0.2107,
+    "median_names": 153,
     "min_names": 32,
-    "max_names": 492,
-    "turnover": 0.883,
-    "delta_pp": -0.47
+    "max_names": 491,
+    "turnover": 0.864,
+    "delta_pp": -0.27
    },
    {
     "gate_m": 100.0,
     "gate_cny": 100000000.0,
-    "cagr": 0.0814,
-    "sharpe": 0.843,
-    "maxdd": -0.2066,
-    "median_names": 94,
+    "cagr": 0.0813,
+    "sharpe": 0.845,
+    "maxdd": -0.2171,
+    "median_names": 93,
     "min_names": 21,
-    "max_names": 357,
-    "turnover": 0.79,
-    "delta_pp": 0.15
+    "max_names": 356,
+    "turnover": 0.772,
+    "delta_pp": -0.02
    },
    {
     "gate_m": 200.0,
     "gate_cny": 200000000.0,
-    "cagr": 0.049,
-    "sharpe": 0.527,
-    "maxdd": -0.2269,
-    "median_names": 56,
+    "cagr": 0.0453,
+    "sharpe": 0.489,
+    "maxdd": -0.2607,
+    "median_names": 55,
     "min_names": 16,
-    "max_names": 231,
-    "turnover": 0.687,
-    "delta_pp": -3.09
+    "max_names": 230,
+    "turnover": 0.678,
+    "delta_pp": -3.62
    }
   ],
-  "widest_names": 463,
-  "narrowest_names": 56,
-  "width_ratio": 8.267857142857142,
-  "shipped_median_names": 262,
-  "shipped_min_names": 51,
+  "widest_names": 462,
+  "narrowest_names": 55,
+  "width_ratio": 8.4,
+  "shipped_median_names": 261,
+  "shipped_min_names": 50,
   "thinnest_day_names": 16,
-  "universe_measured": 1539,
-  "universe_published": 1539,
+  "universe_measured": 1538,
+  "universe_published": 1538,
   "control": {
-   "published_declared_cagr": 0.0799,
-   "arm_declared_cagr": 0.0799,
+   "published_declared_cagr": 0.0815,
+   "arm_declared_cagr": 0.0815,
    "delta_pp": 0.0,
    "tol_pp": 0.25
   }

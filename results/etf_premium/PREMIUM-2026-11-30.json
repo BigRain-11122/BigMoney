@@ -1,0 +1,300 @@
+{
+ "artifact": "etf_premium_face",
+ "machine": "bm-c",
+ "session": "2026-11-30",
+ "source": {
+  "view": "sina quoted tape + the session's published unit NAV (fallback: the IOPV board did not answer)",
+  "readers": [
+   "sina_nav_not_iopv"
+  ],
+  "reader_rows": {
+   "sina_nav_not_iopv": 1669
+  },
+  "mixed": false,
+  "denominator": "the session's published unit NAV, NOT an intraday IOPV",
+  "fetched_at": "2026-12-01T04:40:06+0800",
+  "rows": 1669,
+  "nav_board": "same-day unit NAV board (fund_etf_fund_daily_em) used as the second source"
+ },
+ "cross_check": {
+  "basis": "premium recomputed from price/IOPV; the board's own 折价率 column is only compared",
+  "compared_rows": 0,
+  "disagreeing_rows": 0,
+  "tolerance_pp": 0.1
+ },
+ "ticket": {
+  "path": "results/etf_book_order/TICKET-2026-11-30.json",
+  "bar": "2026-11-11"
+ },
+ "bands": {
+  "par_pct": 0.3,
+  "watch_pct": 1.0
+ },
+ "legs": [
+  {
+   "symbol": "510760",
+   "name": "上证指数ETF国泰",
+   "class": "equity",
+   "amount_cny": 86278.6,
+   "premium_pct": 0.3523,
+   "band": "watch",
+   "trust": "iopv+same-day-nav",
+   "date_proof": "evidence-face-other-session",
+   "date_move_pct": 4.1356,
+   "date_ambiguous_pp": null,
+   "over_nav_cny": 303.92,
+   "iopv": 1.2775,
+   "price": 1.282,
+   "source": "sina_nav_not_iopv",
+   "nav_session": "2026-11-30",
+   "denominator_nav": 1.2775,
+   "board_reading": null
+  },
+  {
+   "symbol": "512040",
+   "name": "价值ETF富国",
+   "class": "equity",
+   "amount_cny": 86300.8,
+   "premium_pct": 0.0504,
+   "band": "at-par",
+   "trust": "iopv+same-day-nav",
+   "date_proof": "evidence-face-other-session",
+   "date_move_pct": 1.9776,
+   "date_ambiguous_pp": null,
+   "over_nav_cny": 43.46,
+   "iopv": 1.1914,
+   "price": 1.192,
+   "source": "sina_nav_not_iopv",
+   "nav_session": "2026-11-30",
+   "denominator_nav": 1.1914,
+   "board_reading": null
+  },
+  {
+   "symbol": "159655",
+   "name": "标普ETF",
+   "class": "crossborder",
+   "amount_cny": 86226.3,
+   "premium_pct": 8.45,
+   "band": "unverified",
+   "trust": "iopv-only",
+   "date_proof": "evidence-face-other-session",
+   "date_move_pct": 2.8297,
+   "date_ambiguous_pp": null,
+   "over_nav_cny": null,
+   "iopv": 1.7787,
+   "price": 1.929,
+   "source": "sina_nav_not_iopv",
+   "nav_session": "2026-12-01",
+   "denominator_nav": 1.7787,
+   "board_reading": null
+  },
+  {
+   "symbol": "513690",
+   "name": "港股红利ETF博时",
+   "class": "crossborder",
+   "amount_cny": 86280.2,
+   "premium_pct": -0.9821,
+   "band": "watch",
+   "trust": "iopv+same-day-nav",
+   "date_proof": "evidence-face-other-session",
+   "date_move_pct": -0.7201,
+   "date_ambiguous_pp": null,
+   "over_nav_cny": -847.39,
+   "iopv": 1.12,
+   "price": 1.109,
+   "source": "sina_nav_not_iopv",
+   "nav_session": "2026-11-30",
+   "denominator_nav": 1.12,
+   "board_reading": null
+  },
+  {
+   "symbol": "159519",
+   "name": "港股国企",
+   "class": "crossborder",
+   "amount_cny": 86254.0,
+   "premium_pct": -0.472,
+   "band": "watch",
+   "trust": "iopv+same-day-nav",
+   "date_proof": "evidence-face-other-session",
+   "date_move_pct": -0.2959,
+   "date_ambiguous_pp": null,
+   "over_nav_cny": -407.12,
+   "iopv": 1.7161,
+   "price": 1.708,
+   "source": "sina_nav_not_iopv",
+   "nav_session": "2026-11-30",
+   "denominator_nav": 1.7161,
+   "board_reading": null
+  }
+ ],
+ "priced_legs": 4,
+ "unverified_legs": 1,
+ "over_hurdle": {
+  "hurdle_cny": 500.0,
+  "total_over_nav_cny": -907.13,
+  "priced_amount_cny": 345113.6,
+  "share_of_plan_pct": -0.2628,
+  "breached": false,
+  "verdict": "unproven",
+  "unproven": [
+   {
+    "symbol": "510760",
+    "date_proof": "evidence-face-other-session",
+    "move_pct": 4.1356,
+    "amount_cny": 86278.6,
+    "exposure_cny": 3568.14
+   },
+   {
+    "symbol": "512040",
+    "date_proof": "evidence-face-other-session",
+    "move_pct": 1.9776,
+    "amount_cny": 86300.8,
+    "exposure_cny": 1706.68
+   },
+   {
+    "symbol": "513690",
+    "date_proof": "evidence-face-other-session",
+    "move_pct": -0.7201,
+    "amount_cny": 86280.2,
+    "exposure_cny": 621.3
+   },
+   {
+    "symbol": "159519",
+    "date_proof": "evidence-face-other-session",
+    "move_pct": -0.2959,
+    "amount_cny": 86254.0,
+    "exposure_cny": 255.23
+   }
+  ],
+  "settled_by_rebase": [],
+  "exposure_cny": 6151.35,
+  "bounded_total_cny": 5244.22,
+  "basis": "sum over priced legs only; unverified legs carry no CNY figure and are excluded, never counted as zero. A priced leg whose date is only a label adds at most |its own move| x amount to the sum -- that move is the largest difference the two candidate NAV days can carry -- so the gate certifies a saving only when even that worst case stays under the threshold."
+ },
+ "denominator_rebasis": {
+  "n": 0,
+  "legs": [],
+  "cross_date_unpriced": [],
+  "basis": "a leg whose own denominator date is not this session is re-priced on the session's published unit NAV when the NAV board carries one; the board's own reading stays in board_reading. With no same-day NAV the leg is nav-cross-date: it keeps the percentage the board printed, carries no CNY, and never claims to be this session's premium."
+ },
+ "dispersion": {
+  "n": 683,
+  "amount_floor_cny": 20000000.0,
+  "median_pct": -0.0863,
+  "p10_pct": -1.1197,
+  "p90_pct": 1.169,
+  "share_at_par": 0.5271,
+  "share_stretched": 0.2562,
+  "top_premium": [
+   {
+    "symbol": "512220",
+    "name": "TMTETF景顺",
+    "pct": 8.6833
+   },
+   {
+    "symbol": "159770",
+    "name": "机器人AI",
+    "pct": 7.8306
+   },
+   {
+    "symbol": "560630",
+    "name": "机器人ETF万家",
+    "pct": 7.6972
+   },
+   {
+    "symbol": "159985",
+    "name": "豆粕ETF",
+    "pct": 7.6034
+   },
+   {
+    "symbol": "589280",
+    "name": "科创增强ETF华宝",
+    "pct": 7.5131
+   }
+  ],
+  "top_discount": [
+   {
+    "symbol": "560780",
+    "name": "半导体设备ETF广发",
+    "pct": -6.6438
+   },
+   {
+    "symbol": "562590",
+    "name": "半导体设备ETF华夏",
+    "pct": -6.5488
+   },
+   {
+    "symbol": "159327",
+    "name": "半导材料",
+    "pct": -6.4733
+   },
+   {
+    "symbol": "159558",
+    "name": "半导体E",
+    "pct": -6.3743
+   },
+   {
+    "symbol": "159516",
+    "name": "半导设备",
+    "pct": -6.192
+   }
+  ],
+  "cross_date": {
+   "n": 45,
+   "n_liquid": 40,
+   "mean_pct": 7.4785,
+   "max_pct": 41.7865,
+   "dates": [
+    "2026-11-16",
+    "2026-11-25",
+    "2026-11-28",
+    "2026-12-01"
+   ],
+   "amount_cny": 57838432721.0
+  }
+ },
+ "denominator": {
+  "basis": "each row carries the date its own denominator belongs to; never inferred",
+  "session": "2026-11-30",
+  "rows_total": 1669,
+  "rows_dated": 1544,
+  "rows_same_session": 1499,
+  "legs_dated": 5,
+  "legs_lagging": [
+   "159655"
+  ],
+  "verdict": "mixed"
+ },
+ "date_evidence": {
+  "available": true,
+  "face": "results/etf_nav/source_dating.json",
+  "board_session": "2026-11-27",
+  "generated": "2026-11-28T12:20:31+0800",
+  "min_move_pct": 1.0,
+  "n_legs": 5,
+  "by_proof": {
+   "evidence-face-other-session": 5
+  },
+  "overrules_label": [],
+  "label_only": [],
+  "rebased_onto_session": [],
+  "ambiguity_charged": [
+   "510760",
+   "512040",
+   "513690",
+   "159519"
+  ],
+  "ambiguity_settled_by_rebase": [],
+  "why": null,
+  "basis": "a batch stamp says which day the snapshot was fetched; the dating face says which day each instrument's denominator belongs to, from the move that instrument made. Where the two disagree the path wins and the leg is priced as cross-date; where the path cannot tell (|move| under its threshold) the leg keeps its number and is marked label-only with the ambiguity printed. A leg those two statements put in different sessions is re-priced on the NAV this session published -- its day is then decided by that repricing, so it stays on the label-only roster (how the original date was known) and off the gate's bill."
+ },
+ "caveats": [
+  "IOPV is a real-time estimate of the basket, not the fund's published NAV; a premium measured against it inherits that error.",
+  "the spot board publishes 折价率 (discount), the opposite sign of a premium -- this face recomputes from price/IOPV and reports any disagreement instead of choosing a side.",
+  "a cross-border leg publishes its NAV at T+n, so on the session itself its IOPV cannot be checked against anything. Those legs are marked unverified and carry NO CNY figure: an IOPV that has drifted from the basket looks exactly like a real premium from one snapshot.",
+  "the board is read at one moment: before the close these numbers move, and cross-border legs are the ones that move most (their underlying trades in another timezone).",
+  "a positive premium is a cost only to a buyer; it is income to a seller. This face says nothing about which side the book will be on tomorrow.",
+  "no historical premium series is long enough to build a percentile gate from: this face runs once per session on the daily chain from 2026-11-06, so a 'is today's premium high for this leg' reading has to wait for the series to accumulate.",
+  "this session's denominator is the fund's published unit NAV, not an intraday IOPV: the premium is measured against the day's official net asset value, so it carries no intraday basket drift -- and it is only coarsely comparable with an IOPV-based premium from an earlier session."
+ ]
+}

@@ -1,15 +1,15 @@
 {
   "book": {
-    "bars": 1597,
+    "bars": 1598,
     "first": "2020-01-06",
-    "last": "2026-11-27",
-    "series": "results\\etf_book_series\\NAV-2026-11-27.json"
+    "last": "2026-11-30",
+    "series": "results\\etf_book_series\\NAV-2026-11-30.json"
   },
   "bootstrap": {
     "beta_draws_ci": {
-      "hi": 0.13055081510872302,
-      "lo": 0.028910936176963553,
-      "median": 0.07239228011271473,
+      "hi": 0.12792945400887434,
+      "lo": 0.03024254412074562,
+      "median": 0.072722808788377,
       "n": 2000
     },
     "block_bars": 21,
@@ -22,9 +22,9 @@
     "unit": "bar pairs (book return, IH return)"
   },
   "deepest_tail": "ih_le_-2",
-  "elapsed_sec": 19.1,
-  "evidence_cutoff": "2026-11-27",
-  "generated": "2026-11-30T06:12:18",
+  "elapsed_sec": 15.6,
+  "evidence_cutoff": "2026-11-30",
+  "generated": "2026-12-01T06:14:22",
   "index": {
     "product": "IH",
     "splice_days_dropped": 85
@@ -37,31 +37,31 @@
     "this is arithmetic on published series, not a broker fill record"
   ],
   "perf_at_1beta": {
-    "base_sharpe": 0.9047516248842877,
-    "dmaxdd": -0.0005958958329568276,
+    "base_sharpe": 0.9591058777354591,
+    "dmaxdd": -0.0005193677653682061,
     "dmaxdd_ci": {
-      "hi": 0.02598442775473961,
-      "lo": -0.008006736797962322,
-      "median": 0.006286583866222328,
+      "hi": 0.02750291527212319,
+      "lo": -0.007117915944575115,
+      "median": 0.00723989518295004,
       "n": 2000
     },
-    "dsharpe": -0.025338320054317354,
+    "dsharpe": -0.024387236532113388,
     "dsharpe_ci": {
-      "hi": 0.06394323456983665,
-      "lo": -0.10132584916558028,
-      "median": -0.020623145196301262,
+      "hi": 0.06816207139961424,
+      "lo": -0.0972135101102891,
+      "median": -0.019360332952179427,
       "n": 2000
     },
-    "dvol": -0.0010219758772241766,
+    "dvol": -0.0010226782574029314,
     "dvol_ci": {
-      "hi": -0.00015781301340939206,
-      "lo": -0.002929004514955315,
-      "median": -0.0009652176560919212,
+      "hi": -0.0001653985762672547,
+      "lo": -0.002951671143184366,
+      "median": -0.000964685466214997,
       "n": 2000
     },
-    "full_sharpe": 0.8794133048299704,
+    "full_sharpe": 0.9347186412033457,
     "k": 1.0,
-    "share_dsharpe_positive": 0.3095
+    "share_dsharpe_positive": 0.319
   },
   "reading_rules": {
     "R1": "sampling interval conditional on this window's tail days, not a regime claim",
@@ -72,44 +72,44 @@
   },
   "tail": {
     "ih_le_-1": {
-      "beta": 0.3162210438958436,
+      "beta": 0.31238980392930826,
       "beta_ci": {
-        "hi": 0.5112802175318303,
-        "lo": 0.018525809775563527,
-        "median": 0.30199332285880487,
+        "hi": 0.5002454662643535,
+        "lo": 0.019522177589063067,
+        "median": 0.29587289028204067,
         "n": 2000
       },
-      "corr": 0.425707456426518,
+      "corr": 0.42442520247113996,
       "cut": -0.01,
       "median_tail_days": 236.0,
       "n": 236,
-      "share_above_uncond": 0.8915,
-      "share_above_zero": 0.9665
+      "share_above_uncond": 0.898,
+      "share_above_zero": 0.968
     },
     "ih_le_-2": {
-      "beta": 0.6126419583867959,
+      "beta": 0.6034608195118037,
       "beta_ci": {
-        "hi": 0.8370653846542734,
-        "lo": 0.12130417168156915,
-        "median": 0.6009951200324704,
+        "hi": 0.8181490377457602,
+        "lo": 0.1257445836622691,
+        "median": 0.5947514664425168,
         "n": 2000
       },
-      "corr": 0.752018480779259,
+      "corr": 0.7506901115494974,
       "cut": -0.02,
       "median_tail_days": 52.0,
       "n": 52,
-      "share_above_uncond": 0.964,
-      "share_above_zero": 0.979
+      "share_above_uncond": 0.9705,
+      "share_above_zero": 0.985
     }
   },
   "unconditional": {
-    "bars": 1597,
-    "beta": 0.0748807283087657,
-    "corr": 0.14205679704189456
+    "bars": 1598,
+    "beta": 0.07473592301877945,
+    "corr": 0.14246568556580896
   },
   "verdict": {
     "hedge": "HEDGE_NOT_MEASURABLE",
-    "sentence": "尾部 beta 0.613 建在 52 天上，90% 的抽样区间是 [0.121, 0.837]；按 beta 精确对冲的夏普变化 -0.025，区间 [-0.101, +0.064]。",
+    "sentence": "尾部 beta 0.603 建在 52 天上，90% 的抽样区间是 [0.126, 0.818]；按 beta 精确对冲的夏普变化 -0.024，区间 [-0.097, +0.068]。",
     "tail": "TAIL_BETA_IS_REAL"
   }
 }

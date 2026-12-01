@@ -1,0 +1,293 @@
+{
+ "generated": "2026-11-30T23:33:19+0800",
+ "script": "scripts/etf_book_volgate.py",
+ "question": "does zoo #96's volume state machine improve the production book?",
+ "evidence_cutoff": "2026-11-30",
+ "criteria": {
+  "call": "does the volume state machine improve the production book it is gated on?",
+  "passes": {
+   "net_excess": "gated CAGR minus the ungated book's > 0",
+   "beats_null": "circular-shift p < 0.05",
+   "drawdown": "gated max drawdown not worse than the book's",
+   "cost": "the 13.041bp-per-side leg keeps a positive excess",
+   "direction": "the mirror arm's excess is negative (otherwise it is a regime premium, not a signal)"
+  },
+  "verdicts": [
+   "ADOPT_AS_OVERLAY",
+   "REFUSE_AS_OVERLAY",
+   "UNDECIDABLE_NULL_THIN",
+   "INSUFFICIENT_BARS"
+  ],
+  "thresholds": {
+   "up": 1.15,
+   "down": 0.810874,
+   "fast": 5,
+   "slow": 100,
+   "n_hold": 5,
+   "rebal": 20,
+   "vol_target": 0.08
+  },
+  "cost": {
+   "per_side": 0.001,
+   "robustness_per_side": 0.0013041
+  }
+ },
+ "book": {
+  "cell": "n5_rebal20_vt0.08",
+  "panel_digest": "9845cbf8755906f4",
+  "flips_repaired": 169,
+  "series_first": "2020-01-03",
+  "series_last": "2026-11-30",
+  "published_cell": {
+   "full": {
+    "cagr": 0.1137,
+    "sharpe": 1.121,
+    "maxdd": -0.1021,
+    "vol": 0.105,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": 0.0615,
+    "sharpe": 0.655,
+    "maxdd": -0.088,
+    "vol": 0.1027,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.1898,
+    "sharpe": 1.732,
+    "maxdd": -0.1021,
+    "vol": 0.1081,
+    "years": 2.91
+   },
+   "turnover_per_decision": 1.069
+  },
+  "base_cell": {
+   "full": {
+    "cagr": 0.157,
+    "sharpe": 1.01,
+    "maxdd": -0.1577,
+    "vol": 0.1638,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": 0.1112,
+    "sharpe": 0.735,
+    "maxdd": -0.1418,
+    "vol": 0.1683,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.2234,
+    "sharpe": 1.415,
+    "maxdd": -0.1577,
+    "vol": 0.1574,
+    "years": 2.91
+   },
+   "turnover_per_decision": 1.512
+  }
+ },
+ "state": {
+  "rule": "HMA(amount_sum,5)/HMA(amount_sum,100) vs 1.150 / 0.810874",
+  "bars": 1674,
+  "coverage": {
+   "min": 812,
+   "median": 4857
+  },
+  "risk_on_share": 0.3838,
+  "last_bar": "2026-11-30",
+  "last_state": 1,
+  "last_volume_index": 0.709
+ },
+ "arms": {
+  "control": {
+   "full": {
+    "cagr": 0.1137,
+    "sharpe": 1.121,
+    "maxdd": -0.1021,
+    "vol": 0.105,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": 0.0615,
+    "sharpe": 0.655,
+    "maxdd": -0.088,
+    "vol": 0.1027,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.1898,
+    "sharpe": 1.732,
+    "maxdd": -0.1021,
+    "vol": 0.1081,
+    "years": 2.91
+   },
+   "exposure_share": 1.0,
+   "switches": 0,
+   "switches_per_year": 0.0,
+   "identity_max_abs_diff": 1.0658141036401503e-14
+  },
+  "gate_long": {
+   "full": {
+    "cagr": 0.0149,
+    "sharpe": 0.26,
+    "maxdd": -0.1856,
+    "vol": 0.0682,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": -0.0091,
+    "sharpe": -0.13,
+    "maxdd": -0.1476,
+    "vol": 0.0595,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.0488,
+    "sharpe": 0.671,
+    "maxdd": -0.1014,
+    "vol": 0.0787,
+    "years": 2.91
+   },
+   "exposure_share": 0.3838,
+   "switches": 294,
+   "switches_per_year": 42.55
+  },
+  "gate_mid": {
+   "full": {
+    "cagr": 0.0087,
+    "sharpe": 0.163,
+    "maxdd": -0.1465,
+    "vol": 0.0703,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": -0.0114,
+    "sharpe": -0.145,
+    "maxdd": -0.1465,
+    "vol": 0.0666,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.0368,
+    "sharpe": 0.539,
+    "maxdd": -0.1194,
+    "vol": 0.075,
+    "years": 2.91
+   },
+   "exposure_share": 0.3838,
+   "switches": 294,
+   "switches_per_year": 42.55
+  },
+  "gate_half": {
+   "full": {
+    "cagr": 0.0643,
+    "sharpe": 0.887,
+    "maxdd": -0.0756,
+    "vol": 0.0764,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": 0.0269,
+    "sharpe": 0.44,
+    "maxdd": -0.0716,
+    "vol": 0.0679,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.1178,
+    "sharpe": 1.383,
+    "maxdd": -0.0756,
+    "vol": 0.0868,
+    "years": 2.91
+   },
+   "exposure_share": 0.3838,
+   "switches": 294,
+   "switches_per_year": 42.55
+  },
+  "gate_long_x": {
+   "full": {
+    "cagr": 0.0018,
+    "sharpe": 0.061,
+    "maxdd": -0.2322,
+    "vol": 0.0684,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": -0.0215,
+    "sharpe": -0.347,
+    "maxdd": -0.1864,
+    "vol": 0.0596,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.0345,
+    "sharpe": 0.488,
+    "maxdd": -0.11,
+    "vol": 0.0788,
+    "years": 2.91
+   },
+   "exposure_share": 0.3838,
+   "switches": 294,
+   "switches_per_year": 42.55
+  },
+  "gate_long_base": {
+   "full": {
+    "cagr": 0.0477,
+    "sharpe": 0.499,
+    "maxdd": -0.2304,
+    "vol": 0.1093,
+    "years": 6.91
+   },
+   "is": {
+    "cagr": 0.0327,
+    "sharpe": 0.372,
+    "maxdd": -0.1657,
+    "vol": 0.1044,
+    "years": 3.99
+   },
+   "oos": {
+    "cagr": 0.0687,
+    "sharpe": 0.657,
+    "maxdd": -0.1435,
+    "vol": 0.1158,
+    "years": 2.91
+   },
+   "exposure_share": 0.3838,
+   "switches": 294,
+   "switches_per_year": 42.55
+  }
+ },
+ "excess_pp": {
+  "gate_long": -9.88,
+  "gate_mid": -10.5,
+  "gate_half": -4.94,
+  "gate_long_x": -11.19,
+  "gate_long_base": -6.6
+ },
+ "null": {
+  "draws": 200,
+  "mean_pp": -11.415,
+  "p95_pp": -8.938,
+  "p_value": 0.22
+ },
+ "null_mirror": {
+  "draws": 200,
+  "mean_pp": -8.905,
+  "p95_pp": -5.59,
+  "p_value": 0.79
+ },
+ "deviations": [
+  "the gated arm keeps paying the book's internal turnover while flat (the engine's curve already carries it), so every gated reading here is a floor",
+  "the volume axis is summed traded VALUE over the A-share archive; zoo #96 showed the share-count proxy disagrees in sign, and that caveat travels here",
+  "one bar of alignment: state at close t weights the book's t+1 return"
+ ],
+ "verdict": "REFUSE_AS_OVERLAY",
+ "verdict_reasons": [
+  "gated CAGR -9.88pp/yr is not above the book",
+  "phase null p=0.22 does not beat 5%",
+  "gated max drawdown -18.56% is worse than the book's -10.21%",
+  "at 13.041bp per side the gate gives the excess back (-11.19pp/yr)"
+ ],
+ "elapsed_sec": 115.8
+}

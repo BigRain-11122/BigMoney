@@ -21,7 +21,7 @@
 
 口径：同一 bond-free 宇宙 · N5/R20 调仓 · 收盘决策次开成交 · 10bp/边 · vol_target 0.08 · 每个窗口的第一根 bar 买入、高水位从那天起算 · 免费线 30bp（与 `etf_book_holder_patience` 同一常量）。
 
-读数时间 2026-11-30T22:54:20 · 耗时 54s · 证据 `results/etf_book_holder_patience_pre2020.json`
+读数时间 2026-11-30T23:08:45 · 耗时 58s · 证据 `results/etf_book_holder_patience_pre2020.json`
 <!-- HOLDER-PATIENCE-PRE2020:END -->
 
 ## 为什么这问题值得一问

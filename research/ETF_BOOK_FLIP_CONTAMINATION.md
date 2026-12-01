@@ -1,25 +1,25 @@
 # ETF book -- quote-flip contamination in its published numbers
 
-Evidence cutoff 2026-11-27 · production rule untouched · repair = `etf_equity_alpha.repair_flips` (imported, not re-written)
+Evidence cutoff 2026-11-30 · production rule untouched · repair = `etf_equity_alpha.repair_flips` (imported, not re-written)
 
 ## The answer
 
-169 flip prints on the panel move the book's own numbers by +1.16pp of annual return, +1.13pp of drawdown and +0.278 of Sharpe (full history) -- and the worst day it publishes, -4.70% on 2025-07-07, is one of them: on repaired prices the worst day is -2.88%
+169 flip prints on the panel move the book's own numbers by +1.15pp of annual return, +1.18pp of drawdown and +0.280 of Sharpe (full history) -- and the worst day it publishes, -4.68% on 2025-07-07, is one of them: on repaired prices the worst day is -2.87%
 
 Verdict: **MATERIAL** (band: 0.50pp CAGR / 0.50pp drawdown / 0.10 Sharpe).
 
 ## The panel
 
-1648 symbols x 5290 bars; **169** flip prints flattened (159 of 1648 symbols carry at least one, on 126 distinct days).
+1647 symbols x 5291 bars; **169** flip prints flattened (159 of 1647 symbols carry at least one, on 126 distinct days).
 
 | window | bars | | CAGR | Sharpe | max drawdown | worst day |
 | --- | --- | --- | --- | --- | --- | --- |
-| full_history | 1545 | raw | 6.28% | 1.015 | -6.91% | -4.70% (2025-07-07) |
-| full_history | 1545 | clean | 7.44% | 1.293 | -5.78% | -2.88% (2025-04-23) |
-| full_history | 1545 | **delta** | **+1.16pp** | **+0.278** | **+1.13pp** | |
-| since_inception | 575 | raw | 15.87% | 0.973 | -13.06% | -9.66% (2025-07-07) |
-| since_inception | 575 | clean | 21.13% | 1.317 | -13.06% | -6.07% (2025-04-23) |
-| since_inception | 575 | **delta** | **+5.26pp** | **+0.344** | **+0.00pp** | |
+| full_history | 1546 | raw | 6.45% | 1.046 | -6.85% | -4.68% (2025-07-07) |
+| full_history | 1546 | clean | 7.60% | 1.326 | -5.67% | -2.87% (2025-04-23) |
+| full_history | 1546 | **delta** | **+1.15pp** | **+0.280** | **+1.18pp** | |
+| since_inception | 576 | raw | 16.32% | 0.996 | -12.92% | -9.66% (2025-07-07) |
+| since_inception | 576 | clean | 21.57% | 1.340 | -12.92% | -6.07% (2025-04-23) |
+| since_inception | 576 | **delta** | **+5.25pp** | **+0.344** | **+0.00pp** | |
 
 ## The ten deepest prints on the panel
 

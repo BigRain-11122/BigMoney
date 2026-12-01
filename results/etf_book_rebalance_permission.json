@@ -1,47 +1,47 @@
 {
  "face": "etf_book_rebalance_permission",
  "decision_date": "2026-12-09",
- "ticket_file": "TICKET-2026-11-27.json",
- "evidence_cutoff": "2026-11-27",
+ "ticket_file": "TICKET-2026-11-30.json",
+ "evidence_cutoff": "2026-11-30",
  "beta_target": 0.2,
  "size_tol": 0.005,
- "k_now": 0.435003,
- "k_rule": 0.458463,
+ "k_now": 0.431646,
+ "k_rule": 0.45663,
  "nav_cny": 1000000.0,
- "book_amount_cny": 434655.7,
- "cash_amount_cny": 565344.3,
+ "book_amount_cny": 431339.9,
+ "cash_amount_cny": 568660.1,
  "readings": {
   "baseline_published": {
-   "k": 0.458463,
-   "delta_vs_now_pp": 2.35,
+   "k": 0.45663,
+   "delta_vs_now_pp": 2.5,
    "kind": "circular",
    "why": "the construction the ticket was priced from (k == k_now by identity)",
-   "bars": 1673
+   "bars": 1674
   },
   "window": {
-   "k": 0.747086,
-   "delta_vs_now_pp": 31.21,
+   "k": 0.749008,
+   "delta_vs_now_pp": 31.74,
    "kind": "path",
    "why": "measured on 771 bars",
    "bars": 771
   },
   "universe": {
-   "k": 0.435003,
+   "k": 0.431646,
    "delta_vs_now_pp": -0.0,
    "kind": "path",
-   "why": "measured on 1673 bars",
-   "bars": 1673
+   "why": "measured on 1674 bars",
+   "bars": 1674
   },
   "window_x_universe": {
-   "k": 0.667665,
-   "delta_vs_now_pp": 23.27,
+   "k": 0.667178,
+   "delta_vs_now_pp": 23.55,
    "kind": "path",
    "why": "measured on 771 bars",
    "bars": 771
   },
   "denominator": {
    "k": 0.343508,
-   "delta_vs_now_pp": -9.15,
+   "delta_vs_now_pp": -8.81,
    "kind": "static",
    "why": "static composition, not a path: only comparable with the path rows because it is divided by covered weight",
    "bars": 771
@@ -67,8 +67,8 @@
   "book_decided_at": "2026-11-11",
   "priced_bar": "2026-11-20"
  },
- "permitted_k": 0.435003,
- "permitted_book_cny": 434656.0,
+ "permitted_k": 0.431646,
+ "permitted_book_cny": 431340.0,
  "cut_k": 0.0,
  "cut_pp": 0.0,
  "cut_cny": 0.0,
@@ -85,27 +85,27 @@
  "supporters_static": [],
  "keep_allowed": true,
  "naive_max_over_all_readings": {
-  "k": 0.747086,
+  "k": 0.749008,
   "keep_allowed": true,
   "why": "a ruler that permits a LARGER size is read as permission for this one; the permitting reading need not be a decision path (E456: the rulers are not additive and not interchangeable)"
  },
  "verdict": "KEEP_SUPPORTED_BY_INDEPENDENT_PATH",
- "sentence": "keeping k=0.435003 is supported by 3 independent path reading(s) (universe, window, window_x_universe); the permitting floor over all path readings is k=0.435003",
+ "sentence": "keeping k=0.431646 is supported by 3 independent path reading(s) (universe, window, window_x_universe); the permitting floor over all path readings is k=0.431646",
  "supply_side": {
   "book": "nobond_vt08_adopted",
   "verdict": "CONDITIONAL",
   "failed_check": [
    "Y4_top2_share"
   ],
-  "top2_share": 0.7345,
+  "top2_share": 0.7135,
   "top2_line": 0.7,
-  "asof": "2026-11-27T20:53:33+0800"
+  "asof": "2026-11-30T20:57:49+0800"
  },
  "not_measured": [
   "the wrapper's yearly shape: beta overlay + GC001 cash leg have never been through the year gate (r1438), so a smaller k is not automatically a passing book",
   "which reading is the RIGHT measurement: the four-cell spread is a ruler choice and no caliber prereg has landed (r1446 four requirements)",
   "the cost of the cut: the ticket's own reprice delta (CNY 91.7 at the 11-06 bar) is not carried into the gate, and a 6.72pp cut pays one more round of 8bp"
  ],
- "elapsed_sec": 0.0,
- "generated": "2026-11-28T11:27:09+0800"
+ "elapsed_sec": 0.01,
+ "generated": "2026-12-01T00:54:13+0800"
 }

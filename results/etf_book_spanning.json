@@ -1,6 +1,6 @@
 {
  "schema": "etf_book_spanning/v1",
- "evidence_cutoff": "2026-11-27",
+ "evidence_cutoff": "2026-11-30",
  "span": [
   {
    "key": "gold",
@@ -30,121 +30,121 @@
   "cost_bp_per_side": 10.0
  },
  "book": {
-  "cagr": 0.0894,
-  "sharpe": 0.925,
-  "maxdd": -0.1177,
-  "vol": 0.1021,
-  "turnover_per_decision": 0.938,
+  "cagr": 0.0948,
+  "sharpe": 0.979,
+  "maxdd": -0.1132,
+  "vol": 0.1016,
+  "turnover_per_decision": 0.929,
   "obs": {
-   "full": 1669,
+   "full": 1670,
    "is": 966,
-   "oos": 703
+   "oos": 704
   }
  },
  "full": {
-  "alpha_annual": 0.0572,
-  "alpha_t": 1.915,
+  "alpha_annual": 0.0594,
+  "alpha_t": 2.007,
   "betas": {
-   "518880": 0.1516,
-   "513100": 0.0706,
-   "510300": 0.248,
-   "511010": -0.0273
+   "518880": 0.1509,
+   "513100": 0.0716,
+   "510300": 0.2471,
+   "511010": -0.0124
   },
   "beta_t": {
-   "518880": 14.709,
-   "513100": 9.251,
-   "510300": 24.27,
-   "511010": -0.299
+   "518880": 14.804,
+   "513100": 9.458,
+   "510300": 24.479,
+   "511010": -0.138
   },
-  "r2": 0.4395,
-  "n_obs": 1669,
-  "resid_vol_annual": 0.0765
+  "r2": 0.4448,
+  "n_obs": 1670,
+  "resid_vol_annual": 0.0758
  },
  "is": {
-  "alpha_annual": 0.0388,
-  "alpha_t": 1.162,
+  "alpha_annual": 0.041,
+  "alpha_t": 1.251,
   "betas": {
-   "518880": 0.1191,
-   "513100": 0.0288,
-   "510300": 0.3599,
-   "511010": -0.0473
+   "518880": 0.1189,
+   "513100": 0.0303,
+   "510300": 0.3588,
+   "511010": -0.0209
   },
   "beta_t": {
-   "518880": 8.198,
-   "513100": 3.339,
-   "510300": 29.805,
-   "511010": -0.513
+   "518880": 8.335,
+   "513100": 3.573,
+   "510300": 30.282,
+   "511010": -0.231
   },
-  "r2": 0.5774,
+  "r2": 0.5853,
   "n_obs": 966,
-  "resid_vol_annual": 0.065
+  "resid_vol_annual": 0.0638
  },
  "oos": {
-  "alpha_annual": 0.0967,
-  "alpha_t": 1.928,
+  "alpha_annual": 0.1,
+  "alpha_t": 1.999,
   "betas": {
-   "518880": 0.1773,
-   "513100": 0.1016,
-   "510300": 0.134,
-   "511010": 0.0613
+   "518880": 0.1771,
+   "513100": 0.1019,
+   "510300": 0.1338,
+   "511010": 0.0524
   },
   "beta_t": {
-   "518880": 12.448,
-   "513100": 7.902,
-   "510300": 8.241,
-   "511010": 0.336
+   "518880": 12.482,
+   "513100": 7.941,
+   "510300": 8.302,
+   "511010": 0.288
   },
-  "r2": 0.3753,
-  "n_obs": 703,
-  "resid_vol_annual": 0.0833
+  "r2": 0.3792,
+  "n_obs": 704,
+  "resid_vol_annual": 0.0832
  },
  "walkforward": {
-  "alpha_is_annual": 0.0388,
-  "oos_mean_resid_annual": 0.0724,
-  "oos_realised_annual": 0.1636,
-  "oos_predicted_annual": 0.0912,
-  "n_oos": 703
+  "alpha_is_annual": 0.041,
+  "oos_mean_resid_annual": 0.0701,
+  "oos_realised_annual": 0.1713,
+  "oos_predicted_annual": 0.1012,
+  "n_oos": 704
  },
  "span_portfolios": {
   "gold": {
    "code": "518880",
    "label": "gold ETF",
-   "cagr": 0.112,
+   "cagr": 0.117,
    "turnover_total": 1.0,
-   "sharpe": 0.694,
+   "sharpe": 0.719,
    "maxdd": -0.3953,
-   "vol": 0.1835,
-   "years": 6.89
+   "vol": 0.1838,
+   "years": 6.9
   },
   "us_tech": {
    "code": "513100",
    "label": "Nasdaq-100 QDII ETF",
-   "cagr": 0.1906,
+   "cagr": 0.1927,
    "turnover_total": 1.0,
-   "sharpe": 0.83,
+   "sharpe": 0.838,
    "maxdd": -0.2745,
    "vol": 0.2591,
-   "years": 6.89
+   "years": 6.9
   },
   "csi300": {
    "code": "510300",
    "label": "CSI 300 ETF",
-   "cagr": -0.0055,
+   "cagr": 0.0007,
    "turnover_total": 1.0,
-   "sharpe": 0.071,
+   "sharpe": 0.103,
    "maxdd": -0.4668,
-   "vol": 0.2006,
-   "years": 6.89
+   "vol": 0.2013,
+   "years": 6.9
   },
   "bond": {
    "code": "511010",
    "label": "treasury bond ETF",
-   "cagr": 0.025,
+   "cagr": 0.0249,
    "turnover_total": 1.0,
-   "sharpe": 1.208,
+   "sharpe": 1.206,
    "maxdd": -0.0521,
    "vol": 0.0214,
-   "years": 6.89
+   "years": 6.9
   },
   "equal_weight_basket": {
    "codes": [
@@ -153,95 +153,95 @@
     "510300",
     "511010"
    ],
-   "cagr": 0.0901,
+   "cagr": 0.0934,
    "turnover_total": 1.0,
-   "sharpe": 0.878,
+   "sharpe": 0.906,
    "maxdd": -0.1519,
-   "vol": 0.1089,
-   "years": 6.89
+   "vol": 0.1092,
+   "years": 6.9
   }
  },
  "arms": {
   "book": {
    "window": [
     "2020-01-06",
-    "2026-11-27"
+    "2026-11-30"
    ],
    "obs": {
-    "full": 1669,
+    "full": 1670,
     "is": 966,
-    "oos": 703
+    "oos": 704
    },
    "full": {
-    "alpha_annual": 0.0572,
-    "alpha_t": 1.915,
+    "alpha_annual": 0.0594,
+    "alpha_t": 2.007,
     "betas": {
-     "518880": 0.1516,
-     "513100": 0.0706,
-     "510300": 0.248,
-     "511010": -0.0273
+     "518880": 0.1509,
+     "513100": 0.0716,
+     "510300": 0.2471,
+     "511010": -0.0124
     },
     "beta_t": {
-     "518880": 14.709,
-     "513100": 9.251,
-     "510300": 24.27,
-     "511010": -0.299
+     "518880": 14.804,
+     "513100": 9.458,
+     "510300": 24.479,
+     "511010": -0.138
     },
-    "r2": 0.4395,
-    "n_obs": 1669,
-    "resid_vol_annual": 0.0765
+    "r2": 0.4448,
+    "n_obs": 1670,
+    "resid_vol_annual": 0.0758
    },
    "is": {
-    "alpha_annual": 0.0388,
-    "alpha_t": 1.162,
+    "alpha_annual": 0.041,
+    "alpha_t": 1.251,
     "betas": {
-     "518880": 0.1191,
-     "513100": 0.0288,
-     "510300": 0.3599,
-     "511010": -0.0473
+     "518880": 0.1189,
+     "513100": 0.0303,
+     "510300": 0.3588,
+     "511010": -0.0209
     },
     "beta_t": {
-     "518880": 8.198,
-     "513100": 3.339,
-     "510300": 29.805,
-     "511010": -0.513
+     "518880": 8.335,
+     "513100": 3.573,
+     "510300": 30.282,
+     "511010": -0.231
     },
-    "r2": 0.5774,
+    "r2": 0.5853,
     "n_obs": 966,
-    "resid_vol_annual": 0.065
+    "resid_vol_annual": 0.0638
    },
    "oos": {
-    "alpha_annual": 0.0967,
-    "alpha_t": 1.928,
+    "alpha_annual": 0.1,
+    "alpha_t": 1.999,
     "betas": {
-     "518880": 0.1773,
-     "513100": 0.1016,
-     "510300": 0.134,
-     "511010": 0.0613
+     "518880": 0.1771,
+     "513100": 0.1019,
+     "510300": 0.1338,
+     "511010": 0.0524
     },
     "beta_t": {
-     "518880": 12.448,
-     "513100": 7.902,
-     "510300": 8.241,
-     "511010": 0.336
+     "518880": 12.482,
+     "513100": 7.941,
+     "510300": 8.302,
+     "511010": 0.288
     },
-    "r2": 0.3753,
-    "n_obs": 703,
-    "resid_vol_annual": 0.0833
+    "r2": 0.3792,
+    "n_obs": 704,
+    "resid_vol_annual": 0.0832
    },
    "walkforward": {
-    "alpha_is_annual": 0.0388,
-    "oos_mean_resid_annual": 0.0724,
-    "oos_realised_annual": 0.1636,
-    "oos_predicted_annual": 0.0912,
-    "n_oos": 703
+    "alpha_is_annual": 0.041,
+    "oos_mean_resid_annual": 0.0701,
+    "oos_realised_annual": 0.1713,
+    "oos_predicted_annual": 0.1012,
+    "n_oos": 704
    },
    "stats": {
-    "cagr": 0.0906,
-    "sharpe": 0.935,
-    "maxdd": -0.1177,
-    "vol": 0.1021,
-    "years": 6.89
+    "cagr": 0.0961,
+    "sharpe": 0.99,
+    "maxdd": -0.1132,
+    "vol": 0.1016,
+    "years": 6.9
    },
    "config": {
     "n_hold": 12,
@@ -253,83 +253,83 @@
   "staggered": {
    "window": [
     "2020-01-06",
-    "2026-11-27"
+    "2026-11-30"
    ],
    "obs": {
-    "full": 1669,
+    "full": 1670,
     "is": 966,
-    "oos": 703
+    "oos": 704
    },
    "full": {
-    "alpha_annual": 0.0697,
-    "alpha_t": 2.438,
+    "alpha_annual": 0.0674,
+    "alpha_t": 2.36,
     "betas": {
-     "518880": 0.1735,
-     "513100": 0.0505,
-     "510300": 0.2834,
-     "511010": -0.011
+     "518880": 0.1705,
+     "513100": 0.0544,
+     "510300": 0.2766,
+     "511010": -0.0178
     },
     "beta_t": {
-     "518880": 17.609,
-     "513100": 6.917,
-     "510300": 29.016,
-     "511010": -0.127
+     "518880": 17.35,
+     "513100": 7.462,
+     "510300": 28.426,
+     "511010": -0.205
     },
-    "r2": 0.5013,
-    "n_obs": 1669,
+    "r2": 0.4972,
+    "n_obs": 1670,
     "resid_vol_annual": 0.0731
    },
    "is": {
-    "alpha_annual": 0.0411,
-    "alpha_t": 1.26,
+    "alpha_annual": 0.0404,
+    "alpha_t": 1.243,
     "betas": {
-     "518880": 0.1533,
-     "513100": 0.022,
-     "510300": 0.3575,
-     "511010": -0.0785
+     "518880": 0.1513,
+     "513100": 0.0235,
+     "510300": 0.3577,
+     "511010": -0.0765
     },
     "beta_t": {
-     "518880": 10.799,
-     "513100": 2.609,
-     "510300": 30.306,
-     "511010": -0.87
+     "518880": 10.688,
+     "513100": 2.795,
+     "510300": 30.41,
+     "511010": -0.85
     },
-    "r2": 0.5914,
+    "r2": 0.5934,
     "n_obs": 966,
-    "resid_vol_annual": 0.0635
+    "resid_vol_annual": 0.0633
    },
    "oos": {
-    "alpha_annual": 0.1177,
-    "alpha_t": 2.401,
+    "alpha_annual": 0.1148,
+    "alpha_t": 2.355,
     "betas": {
-     "518880": 0.1897,
-     "513100": 0.0712,
-     "510300": 0.2097,
-     "511010": 0.1775
+     "518880": 0.187,
+     "513100": 0.0772,
+     "510300": 0.1964,
+     "511010": 0.1528
     },
     "beta_t": {
-     "518880": 13.631,
-     "513100": 5.672,
-     "510300": 13.204,
-     "511010": 0.996
+     "518880": 13.546,
+     "513100": 6.179,
+     "510300": 12.515,
+     "511010": 0.863
     },
-    "r2": 0.4453,
-    "n_obs": 703,
-    "resid_vol_annual": 0.0814
+    "r2": 0.4405,
+    "n_obs": 704,
+    "resid_vol_annual": 0.081
    },
    "walkforward": {
-    "alpha_is_annual": 0.0411,
-    "oos_mean_resid_annual": 0.0901,
-    "oos_realised_annual": 0.1876,
-    "oos_predicted_annual": 0.0975,
-    "n_oos": 703
+    "alpha_is_annual": 0.0404,
+    "oos_mean_resid_annual": 0.0854,
+    "oos_realised_annual": 0.1896,
+    "oos_predicted_annual": 0.1042,
+    "n_oos": 704
    },
    "stats": {
-    "cagr": 0.1021,
-    "sharpe": 1.029,
+    "cagr": 0.1027,
+    "sharpe": 1.04,
     "maxdd": -0.1141,
-    "vol": 0.1035,
-    "years": 6.89
+    "vol": 0.103,
+    "years": 6.9
    },
    "config": {
     "n_total": 12,
@@ -352,7 +352,7 @@
    "offset_bars": 10,
    "source": "results/etf_book_stagger_publish.json:machinery"
   },
-  "bars": 1672
+  "bars": 1673
  },
  "caveats": [
   "daily OLS, no HAC correction (non-overlapping daily returns; autocorrelation in the residual would only widen the alpha interval, so a t below 2 is not rescued by it)",
@@ -362,16 +362,16 @@
  ],
  "config_source": "results/etf_book_production/latest.json",
  "stagger_control": {
-  "mine": 0.1021,
+  "mine": 0.1027,
   "published": 0.1041,
-  "delta_pp": 0.2,
+  "delta_pp": 0.14,
   "within_0p5pp": true,
   "source": "results/etf_book_stagger_publish.json:staggered.cagr"
  },
  "panel": {
-  "universe": 1539,
+  "universe": 1538,
   "flips_repaired": 169,
-  "last_bar": "2026-11-27"
+  "last_bar": "2026-11-30"
  },
- "verdict": "book 8.94%/yr SR 0.93 DD -11.8% vs EW span basket 9.01%/yr SR 0.88 DD -15.2% over 2026-11-27; span explains R2=0.44 of daily variance; alpha +5.72%/yr (t=1.92); alpha NOT distinguishable from a fixed loadings mix of the four span assets at 2 sigma; span arms with a higher Sharpe than the book: bond; staggered 6+6 arm: alpha +6.97%/yr (t=2.44) vs book +5.72%/yr (t=1.92), resid vol 7.3% vs 7.6% -- the split clock pushes the intercept over 2 sigma (+1.25pp/yr) where the single sleeve does not clear it -- a strategy difference, not a free lunch: one arm over a t of 2 is the threshold, not a proven edge"
+ "verdict": "book 9.48%/yr SR 0.98 DD -11.3% vs EW span basket 9.34%/yr SR 0.91 DD -15.2% over 2026-11-30; span explains R2=0.44 of daily variance; alpha +5.94%/yr (t=2.01); alpha survives the span at the full-window level; see IS/OOS columns; span arms with a higher Sharpe than the book: bond; staggered 6+6 arm: alpha +6.74%/yr (t=2.36) vs book +5.94%/yr (t=2.01), resid vol 7.3% vs 7.6% -- the arms do not share an intercept (+0.80pp/yr, t 2.36 vs 2.01) -- the clock split is not just a turnover change"
 }

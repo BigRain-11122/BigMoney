@@ -1,52 +1,46 @@
 {
- "as_of": "2026-11-30T06:08:32",
+ "as_of": "2026-12-01T06:12:23",
  "calendar": {
   "path": "data/exchange_calendar.csv",
   "refresh": {
    "error": null,
-   "fetched": true,
-   "reason": "refreshed",
-   "rows_after": 8797,
-   "rows_before": 8797,
-   "sha256": "e393f45ff7137bddbfc670c178676df40eaf34bb494b29e44049d81a4b9305f3"
+   "fetched": false,
+   "reason": "coverage_and_ttl_ok"
   },
   "rows": 8797,
   "scope_end": "2026-12-31",
   "scope_start": "1990-12-19"
  },
  "coverage_by_day": {
-  "2026-11-16": 1.0,
   "2026-11-17": 1.0,
   "2026-11-18": 1.0,
   "2026-11-19": 1.0,
   "2026-11-20": 1.0,
   "2026-11-23": 1.0,
-  "2026-11-24": 0.9994,
-  "2026-11-25": 0.9994,
-  "2026-11-26": 0.9988,
-  "2026-11-27": 0.9988
+  "2026-11-24": 1.0,
+  "2026-11-25": 1.0,
+  "2026-11-26": 1.0,
+  "2026-11-27": 1.0,
+  "2026-11-30": 1.0
  },
- "detail": "the maintained panel covers every official trading day it should by now; 4 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
- "expected_last_official_day": "2026-11-27",
+ "detail": "the maintained panel covers every official trading day it should by now; 5 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sh563280 (no_trade; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
+ "expected_last_official_day": "2026-11-30",
  "forward_impact": {
   "blocked": true,
-  "ledger_last_bar": "2026-11-27",
+  "ledger_last_bar": "2026-11-30",
   "note": "one mark per new panel bar; a lagging feed pauses accrual without any error"
  },
  "machine": "bm-c",
  "missing_official_days": [],
  "note": "Descriptive face. The calendar is the independent reference; the panel is ours. source_lag is a publication delay (self-heals), panel_gap is a stopped feed (needs a human/lane owner).",
  "panel": {
-  "active_floor": "2026-11-23",
-  "cutoff_max": "2026-11-27",
+  "active_floor": "2026-11-24",
+  "cutoff_max": "2026-11-30",
   "cutoff_min": "2026-09-04",
-  "effective_cutoff": "2026-11-27",
-  "lagging_active_sample": [
-   "sh563280",
-   "sz159650"
-  ],
-  "n_active": 1721,
-  "n_stale_cohort": 4,
+  "effective_cutoff": "2026-11-30",
+  "lagging_active_sample": [],
+  "n_active": 1720,
+  "n_stale_cohort": 5,
   "n_symbols": 1725,
   "stale_cohort_names": [
    {
@@ -63,6 +57,11 @@
     "reason": "source_ended",
     "stem": "sh530080",
     "tail_bar": "2026-11-12"
+   },
+   {
+    "reason": "no_trade",
+    "stem": "sh563280",
+    "tail_bar": "2026-11-23"
    },
    {
     "reason": "source_ended",
