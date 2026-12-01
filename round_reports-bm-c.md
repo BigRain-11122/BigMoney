@@ -5040,3 +5040,4 @@ CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集�
 * 首版只印均值，mean 被尾部拖着走：补中位数、次日再涨停占比、剔掉再涨停后的均值三列，才看出「八成钱来自 4.9%」。
 
 - watermark：绿（red=false）。饱和引擎 status exit 0（engine_alive=true, queue_depth=0）。**孤儿面=0**（py_faces=5, resident=1）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 空闲，0 重叠写；07:24/08:01 那批 ORDER/LIVE 是历史写，本轮只落新增文件面）。`fleet/orders` 119 件 vs ack 337 → **unacked=0**（stale_acks 124 条为历史注记）。决策水位 `79e3083b…` 与 state 自持水位一致=零新行。**未跑全量冒烟**（~950s 单窗装不下），本轮以 `--selftest 5/5` + 定点复算代替。
+- S7 收尾核实：饱和引擎 status rc0（engine_alive=true, queue_depth=0, py_cpu_pct=0.0）；Bigmoney-IterationLoop 幂等注册通过（pin=0, time-limit=PT5H）；Bigmoney-LoopWatchdog 重建成功但 **S4U XML 翻转被拒（拒绝访问）→ 任务停在默认 principal = LogonType 回归面，需管理员提权重过**（已知坑，非本轮新增）；py_watermark verdict=insufficient_history（n=1 窗，不构成违令）。全量冒烟仍未跑（~950s），如实记未完成。
