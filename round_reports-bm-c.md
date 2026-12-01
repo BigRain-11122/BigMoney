@@ -5118,3 +5118,22 @@ CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集�
 - PRODUCT 2（修红，冒烟 11:57:25 那两枚红清零）：swap 家族两腿按依赖序重 derive——先 stack（NOTHING_TO_NET，k_after 0.43134 < floor 0.431646，residue 0.0，actions 0）再 toll（NO_SWAP_ON_THIS_BAR，rows 0）；两枚 check 均 rc0（CHECK_OK）。读法：本轮这张票「不需要再换」，上一份 TOLL_PRICED 276.1 元是旧 stack 面（当时 1 行动作）的定价，已被零动作面取代——同一对面上先跑 toll 会被 stack 判陈旧（顺序不可反，r1907 族）。
 - 坑律（复证）：swap 面是**写者顺序敏感**的一对——toll 的 check 拿 stack 面字节当锚，任何次序颠倒都会制造 rc3 STALE 假红；正法=固定 stack→toll，且不要在两者之间跑别的改 stack 的腿。
 - 未做（如实）：全量冒烟本轮未重跑（~950s，单窗装不下，只有 11:57:25 那份 826/828 的记录，其中两红已由本轮修掉但未复跑证明）；S6 尾段仍 301 腿；fleet/machines/bm-c.json 等共享面有他窗未提交改动（research/ARBITER-BOARD.md、results/quant_block_board.json 等），本轮只定向 add 自有产出。
+
+## r2360 2026-12-01T15:29+0800 (bm-c)
+
+- 首行 watermark verdict：绿（red=false lane=healthy，板 open=0 / bandit next_pick claimed）
+- 当前活：把每个涨停事件拆成三个互斥买卖窗（W0 当日开→收 / W1 当日收→次开 / W2 次开→次收），量出「打板的钱到底在哪一窗、买不买得到」
+- 最近实物：
+esults/limitup_edge_localization.json + scripts/limitup_edge_localization.py（selftest 6/6）+ 
+esearch/LIMITUP_EDGE_LOCALIZATION.md（page CHECK OK）（2026-12-01T15:29+0800）
+- 下个里程碑：给 W1 隔夜窗写 prereg（成交率+滑点假设）并接冒烟腿，窗 ≤48h
+
+- 身份/现场：machine.json=bm-c；contention rc=0 CLEAN（peer pid 52748 idle，0 overlap 写）；orphans=1（py_faces 7；唯一孤儿=pid 52412 comfy_remote_fix.py，64h 老父死 CPU 停滞，属他域按只读处理）；**S6 链 r2360 在飞**（pythonw 88392，14:08 起，15:11 时 181/435 腿，本轮据此不重跑链）；本地未达 origin commit 数=0（开工 fetch 即 0）。
+- 集团面：fleet/orders 119 份 vs 心跳 orders_ack 337 → unacked=0；fleet/inbox 空；decisions.md 水位本轮未触发差异处理（S6 链在跑，共享面只读）。
+- PRODUCT（实物，可跑可验）：三个窗口 + 同日对照（20 万次抽样的非涨停股），每窗扣两次公司单边成本（13.041bp）：
+  - **W1 当日收→次开（隔夜）**：可达子集（当日曾跌破涨停价，占 88.1%）净 **+1.61%**（n=188,447，t=185），同日对照 **-0.30%** → 超额 **+1.91pp**；判词 **REACHABLE_EDGE_IN_W1**。
+  - **W2 次开→次收**：净 **-0.44%**（= census 那一窗），与 census 完全一致（两面对得上）。
+  - **W0 当日开→收**：可达子集 **+8.99%**，但它要你先知道今天会涨停（reach 条件用当日收盘），因此进 orward_looking_window、**不进判词**。
+  - 一句话读法：打板的钱在隔夜（当晚持有，次日开盘卖），不在次日盘中；census 的负结论正好是它选的那一窗。
+- 坑律（新，面向全部带 --check 的面）：**逐字比对的 marker 块里不许放运行时元数据**。generated 每次 build 都会变，于是 --write-page 刚写成功、下一次 --check-page 必红（本轮实弹一次）——把时间戳留在 JSON 里，块内只印 evidence_cutoff 与读数（r1860 姊妹面）。
+- 未做（如实）：本面**未接 S6 链腿与冒烟腿**（下一轮接；census 面本身也还没接）；W1 的 +1.61% 是 bar 级上限，成交率与滑点未建模（页面已写明）；S6 链尾段未推进（链在飞，避免双跑）；全量冒烟仍在跑（15:29 时 343 行全 PASS，未收尾，故本轮不宣称全绿）。

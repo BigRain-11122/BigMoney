@@ -1,0 +1,161 @@
+{
+ "face": "limitup_edge_localization",
+ "generated": "2026-12-01T15:29:05+08:00",
+ "evidence_cutoff": "2026-11-30",
+ "schema": "limitup-edge-localization/v1",
+ "panel": {
+  "path": "data/cache/p1c_local",
+  "bars": 8775,
+  "symbols": 5221,
+  "first_bar": "19901219",
+  "last_bar": "20261130"
+ },
+ "cost_one_side_bp": 13.041,
+ "windows": {
+  "W0_today_intraday": {
+   "requires_foreknowledge": true,
+   "all_events": {
+    "n": 213806,
+    "net_mean_pct": 7.4737,
+    "net_se_pct": 0.0108,
+    "net_t": 691.4,
+    "net_win_pct": 83.09,
+    "gross_mean_pct": 7.7345
+   },
+   "reachable_subset": {
+    "n": 178813,
+    "net_mean_pct": 8.9912,
+    "net_se_pct": 0.0094,
+    "net_t": 957.57,
+    "net_win_pct": 99.36,
+    "gross_mean_pct": 9.252,
+    "reachable_share_pct": 83.63
+   }
+  },
+  "W1_overnight_gap": {
+   "requires_foreknowledge": false,
+   "all_events": {
+    "n": 213806,
+    "net_mean_pct": 2.3945,
+    "net_se_pct": 0.0093,
+    "net_t": 256.71,
+    "net_win_pct": 67.3,
+    "gross_mean_pct": 2.6554
+   },
+   "reachable_subset": {
+    "n": 188447,
+    "net_mean_pct": 1.6129,
+    "net_se_pct": 0.0087,
+    "net_t": 185.09,
+    "net_win_pct": 63.62,
+    "gross_mean_pct": 1.8737,
+    "reachable_share_pct": 88.14
+   }
+  },
+  "W2_tomorrow_intraday": {
+   "requires_foreknowledge": false,
+   "all_events": {
+    "n": 213806,
+    "net_mean_pct": -0.423,
+    "net_se_pct": 0.0108,
+    "net_t": -39.09,
+    "net_win_pct": 40.61,
+    "gross_mean_pct": -0.1622
+   },
+   "reachable_subset": {
+    "n": 195038,
+    "net_mean_pct": -0.4386,
+    "net_se_pct": 0.0119,
+    "net_t": -36.98,
+    "net_win_pct": 44.51,
+    "gross_mean_pct": -0.1778,
+    "reachable_share_pct": 91.22
+   }
+  }
+ },
+ "control_random_nonlimit": {
+  "W0_today_intraday": {
+   "all_events": {
+    "n": 198033,
+    "net_mean_pct": 0.5855,
+    "net_se_pct": 0.0071,
+    "net_t": 82.35,
+    "net_win_pct": 55.62,
+    "gross_mean_pct": 0.8463
+   },
+   "reachable_subset": {
+    "n": 116608,
+    "net_mean_pct": 2.4103,
+    "net_se_pct": 0.0075,
+    "net_t": 323.34,
+    "net_win_pct": 94.46,
+    "gross_mean_pct": 2.6711,
+    "reachable_share_pct": 58.88
+   }
+  },
+  "W1_overnight_gap": {
+   "all_events": {
+    "n": 198033,
+    "net_mean_pct": -0.3046,
+    "net_se_pct": 0.0039,
+    "net_t": -77.6,
+    "net_win_pct": 27.76,
+    "gross_mean_pct": -0.0438
+   },
+   "reachable_subset": {
+    "n": 192197,
+    "net_mean_pct": -0.2972,
+    "net_se_pct": 0.0038,
+    "net_t": -77.48,
+    "net_win_pct": 27.67,
+    "gross_mean_pct": -0.0364,
+    "reachable_share_pct": 97.05
+   }
+  },
+  "W2_tomorrow_intraday": {
+   "all_events": {
+    "n": 198033,
+    "net_mean_pct": -0.1316,
+    "net_se_pct": 0.0072,
+    "net_t": -18.28,
+    "net_win_pct": 45.8,
+    "gross_mean_pct": 0.1292
+   },
+   "reachable_subset": {
+    "n": 197565,
+    "net_mean_pct": -0.1313,
+    "net_se_pct": 0.0072,
+    "net_t": -18.2,
+    "net_win_pct": 45.91,
+    "gross_mean_pct": 0.1295,
+    "reachable_share_pct": 99.76
+   }
+  }
+ },
+ "control_draws": 213806,
+ "control_seed": 20261201,
+ "verdict": "REACHABLE_EDGE_IN_W1",
+ "best_window": {
+  "window": "W1_overnight_gap",
+  "net_mean_pct": 1.6129,
+  "net_t": 185.09,
+  "control_net_pct": -0.2972,
+  "edge_vs_control_pct": 1.9101,
+  "se_pct": 0.0087
+ },
+ "forward_looking_window": {
+  "window": "W0_today_intraday",
+  "net_mean_pct": 8.9912,
+  "net_t": 957.57,
+  "control_net_pct": 2.4103,
+  "edge_vs_control_pct": 6.5809,
+  "se_pct": 0.0094
+ },
+ "sentence": "the money is the overnight gap on a board that opened today: buy while it is open, sell at tomorrow's open, and do not sit through tomorrow's session",
+ "caveats": [
+  "Reachable is a bar-level proxy, not a fill model: 'o0 < c0' says the tape traded below the limit price at some point, not that your order would have been filled there.",
+  "W1 is the only window that requires holding through the close, so it carries overnight gap risk in the other direction as well.",
+  "ST names trade a 5% band this panel cannot label; they are missing from the event set rather than mis-tagged, so the event count is a floor.",
+  "Survivorship: the panel holds the names that exist today."
+ ]
+}
