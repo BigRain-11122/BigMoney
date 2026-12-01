@@ -337,7 +337,9 @@ def compute(ticket):
         "current_book_from": {
             "bar": led.get("bar"),
             "kind": str(led.get("kind") or "execution"),
-            "source": "book_before_declaration" if declared else "ledger_row",
+            "source": ("book_before_declaration"
+                       if (declared and led.get("bar") and bar
+                           and str(led.get("bar")) != str(bar)) else "ledger_row"),
             "declared_bar": pos.get("ledger_bar") or bar,
         },
         # r1888: whether this subtraction is a one-bar question. When the subtractable book

@@ -593,8 +593,17 @@ def selftest():
             assert b["span_points"] >= b["n_points"], (tag, b)
             assert b["contiguous"] == (b["span_points"] == b["n_points"]), (tag, b)
 
-    def _check_on(mutator):
-        """Run the real check() against a poisoned copy of the published face."""
+    def _check_on(mutator, pin_inputs=True):
+        """Run the real check() against a poisoned copy of the published face.
+
+        r2331: the legs below claim "same inputs, one number off".  They borrowed
+        whatever pair of files the face happened to be pinned to, so a rewrite of
+        the live card upstream made that claim false and the leg went red for a
+        reason of its own making (r1984 family: a selftest that reads live state
+        is testing the world, not the code).  Re-pin the fingerprints from the
+        files on disk *now* before checking; l17 passes pin_inputs=False because
+        STALE is exactly what it is testing.
+        """
         import contextlib
         import copy
         import io as _io
@@ -603,6 +612,8 @@ def selftest():
         with open(OUT_JSON, "r", encoding="utf-8") as fh:
             poisoned = copy.deepcopy(json.load(fh))
         mutator(poisoned)
+        if pin_inputs:
+            poisoned["inputs"] = recorded_inputs(TF.newest_ticket(), CAP_FACE)
         old = OUT_JSON
         with tempfile.TemporaryDirectory() as d:
             tmp = os.path.join(d, "face.json")
@@ -659,7 +670,7 @@ def selftest():
                                       "sha256": "deadbeef"},
                            "capacity": (p.get("inputs") or {}).get("capacity")}
             p["impact_pct_at_signed"] = float(p["impact_pct_at_signed"]) + 0.02
-        rc, text = _check_on(poison)
+        rc, text = _check_on(poison, pin_inputs=False)
         assert rc == 1, (rc, text)
         assert "STALE" in text, text
         assert "CHECK FAILED" not in text, text

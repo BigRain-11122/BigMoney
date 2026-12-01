@@ -1046,6 +1046,30 @@ def _cap_vs_book_face():
         return {"status": "unreadable", "detail": str(exc)[:160]}
 
 
+def _patience_face():
+    """What the reader's OWN stop-loss costs (r2350), read through the CEO page's loader.
+
+    Section 十二 answers "hold what, expect what" out of the book's own path -- a holder
+    who never reacts.  A follower whose rule is "redeem once I am 10% below MY high"
+    is not on that path, because he entered late and his high is not the book's high.
+    The CEO page's ⑩d already prices that; this report quoted nothing, so a reader who
+    only opens the report got the free-stop-loss impression.
+
+    Same loader, not a second set of field picks on one JSON (r1911).  A face that
+    cannot be read prints a reason -- never the words "stop-loss is free" (r98)."""
+    scripts_dir = os.path.dirname(os.path.abspath(__file__))
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    _path = "results/etf_book_holder_patience.json"
+    try:
+        import ceo_live_usage as _live
+        return _live.holder_patience_face()
+    except Exception as exc:                                   # noqa: BLE001
+        return {"present": False, "path": _path,
+                "note": "持仓耐心面读取失败（%s）——读不到就不印数，"
+                        "别把「没读到」当成「止损不花钱」" % str(exc)[:120]}
+
+
 def _etf_book_face():
     """The ETF book, carried into the report by the producer that prices it.
 
@@ -1114,6 +1138,9 @@ def _etf_book_face():
                   for o in (payload.get("order") or [])],
         "feed_status": payload.get("feed_status"),
         "feed_lag_days": payload.get("feed_lag_days"),
+        # r2350: 十二 tells the reader what to hold; this is what his own rule would
+        # cost him if he cannot hold it.  Loader shared with the CEO page's ⑩d.
+        "holder_patience": _patience_face(),
     }
 
 
@@ -1701,13 +1728,25 @@ def render_md(rep):
                          "缺面禁读成 0" % (_ptot.get("n_names") or 0,
                                           _ptot.get("n_verified") or 0))
             else:
-                L.append(
-                    "- **这张执行单买入时，有 ￥{:,} 是高于基金净值付出去的**"
-                    "（买入金额的 {} · 本金的 {}）——溢价面 `{}` 判 `{}`".format(
-                        round(float(_paid), 2),
-                        _pct_given(_ptot.get("premium_share_of_order_pct")),
-                        _pct_given(_ptot.get("premium_share_of_nav_pct")),
-                        pr.get("artifact"), pr.get("verdict")))
+                # r2350 live case (2026-12-01): the total was -918.56 (the ticket was
+                # bought at a DISCOUNT) and the sentence still said "有 ￥-918.56 是高于
+                # 基金净值付出去的" -- a sign printed as a claim.  Say which way it went.
+                if float(_paid) < 0:
+                    L.append(
+                        "- **这张执行单买入时，比基金净值少付了 ￥{:,}**（折价买入：买入金额的 {} · "
+                        "本金的 {}）——溢价面 `{}` 判 `{}`".format(
+                            round(-float(_paid), 2),
+                            _pct_given(_ptot.get("premium_share_of_order_pct")),
+                            _pct_given(_ptot.get("premium_share_of_nav_pct")),
+                            pr.get("artifact"), pr.get("verdict")))
+                else:
+                    L.append(
+                        "- **这张执行单买入时，有 ￥{:,} 是高于基金净值付出去的**"
+                        "（买入金额的 {} · 本金的 {}）——溢价面 `{}` 判 `{}`".format(
+                            round(float(_paid), 2),
+                            _pct_given(_ptot.get("premium_share_of_order_pct")),
+                            _pct_given(_ptot.get("premium_share_of_nav_pct")),
+                            pr.get("artifact"), pr.get("verdict")))
                 _rows = [n for n in (pr.get("names") or [])
                          if n.get("premium_pct") is not None]
                 _dear = [n for n in _rows if float(n["premium_pct"]) > 0]
@@ -1729,17 +1768,19 @@ def render_md(rep):
                 _own = pr.get("own") or {}
                 if _st or _own:
                     _bits = []
+                    # r2350: the face's value IS the signed P&L effect; the old "-￥" prefix
+                    # negated it a second time ("溢价归零 -￥-918.56" live 2026-12-01).
                     if _st.get("if_premium_reverts_to_zero_cny") is not None:
-                        _bits.append("溢价归零 **-￥{:,.2f}**".format(
-                            round(-float(_st["if_premium_reverts_to_zero_cny"]), 2)))
+                        _bits.append("溢价归零 **￥{:+,.2f}**".format(
+                            round(float(_st["if_premium_reverts_to_zero_cny"]), 2)))
                     if _st.get("if_premium_reverts_to_own_median_cny") is not None:
-                        _bits.append("回落到各自中位 **-￥{:,.2f}**（只吐中位以上那段）".format(
-                            round(-float(_st["if_premium_reverts_to_own_median_cny"]), 2)))
+                        _bits.append("回落到各自中位 **￥{:+,.2f}**（只吐中位以上那段）".format(
+                            round(float(_st["if_premium_reverts_to_own_median_cny"]), 2)))
                     if _bits:
                         L.append("  - 压力读数（是压力，不是预测）：" + "；".join(_bits))
                 _yrs = _ptot.get("years_of_backtest_return_paid")
                 _cagr = _ptot.get("book_cagr_pct")
-                if _yrs is not None and _cagr is not None:
+                if _yrs is not None and _cagr is not None and float(_paid) > 0:
                     L.append("  - 白话：￥{:,.0f} ≈ 这本书 {}% 年化产出的 {} 年——**先垫出去的钱**，"
                              "不是手续费；票面与净值同为 {} 那天".format(
                                  round(float(_paid), 0), _cagr, _yrs,
@@ -1774,6 +1815,76 @@ def render_md(rep):
             L.append(f"- 对「四只等权」{vb.get('excess_pp')} pp（bar {vb.get('bar')}）"
                      + (f"；这个账本 6 个月能分辨的最小边际 {hz.get('6m')} pp/年"
                         "——此数只作健康检查，不构成判决" if hz.get("6m") is not None else ""))
+        # r2350: every number above is a holder who never reacts.  The reader's own rule
+        # ("redeem once I am X% below MY high") rides a different path -- he entered
+        # late, so his high is not the book's high.  Asked here because this is the
+        # section that answers "现在该不该动"; no number at all when the face is
+        # missing (a missing face is not a free stop-loss, r98).
+        hp = eb.get("holder_patience") or {}
+        if not hp.get("present"):
+            L.append("- **如果你拿不住**（自己的规则：跌到我自己的高水位就赎回）："
+                     f"{hp.get('note') or '持仓耐心面未产出'}（指针 `{hp.get('path')}`）"
+                     "——**读不到就不印数；别把「没读到」当成「止损不花钱」**")
+        else:
+            _l0p = hp.get("lag0") or {}
+            _l1p = hp.get("lag1") or {}
+            _prep = hp.get("pre2020") or {}
+
+            def _hpp(v, nd=2):
+                return "?" if v is None else f"{float(v):+.{nd}f}pp"
+
+            if _l0p.get("hold_cagr") is not None:
+                _stops = hp.get("grid_size") or 0
+                _nrul = _l0p.get("n_rules") or 0
+                L.append(
+                    "- **如果你拿不住**（一套「跌到我自己的高水位 X% 就赎回」的规则：{} 档止损 × "
+                    "{} 种回来方式）：一直拿住是 **{:.2f}%**/年、回撤 **{:.2f}%**（{} 根 bar）；"
+                    "同一段路径上 **{} 条里触发了 {} 条，没有一条赚回来**（判词 `{}`）".format(
+                        _stops, (_nrul // _stops) if _stops else 0,
+                        100 * float(_l0p["hold_cagr"]),
+                        100 * float(_l0p.get("hold_maxdd") or 0),
+                        _l0p.get("bars") if _l0p.get("bars") is not None else "?",
+                        _nrul, _l0p.get("n_fired") or 0, _l0p.get("verdict") or "?"))
+                _lightp = _l0p.get("light") or {}
+                _worstp = _l0p.get("worst") or {}
+                if _lightp.get("rule") and _worstp.get("rule"):
+                    L.append("  - 扣得最轻 `{}` **{}**/年；扣得最重 `{}` **{}**/年{}".format(
+                        _lightp["rule"], _hpp(_lightp.get("gap_pp")),
+                        _worstp["rule"], _hpp(_worstp.get("gap_pp")),
+                        "——它 {:.1f}% 的时间在场外，那不是「止损」，是「清仓不回来」".format(
+                            float(_worstp["share_out_pct"]))
+                        if (_worstp.get("share_out_pct") or 0) > 90 else ""))
+                _deepp = _l0p.get("deepest_follower") or {}
+                if _deepp.get("rule") and _l0p.get("hold_maxdd") is not None:
+                    L.append("  - **止损不一定把坑填浅**：`{}` 的读者回撤 **{:.2f}%**，比一直持有的 "
+                             "{:.2f}% 更深（它在坑底换成了现金，没赶上回来的那段）".format(
+                                 _deepp["rule"], 100 * float(_deepp.get("follower_maxdd") or 0),
+                                 100 * float(_l0p["hold_maxdd"])))
+            if _l1p.get("hold_cagr") is not None:
+                L.append("  - 换成能成交的口径（次日开盘）：拿住 **{:.2f}%**/年、回撤 **{:.2f}%**，"
+                         "触发的那 **{}** 条照样全部扣钱".format(
+                             100 * float(_l1p["hold_cagr"]),
+                             100 * float(_l1p.get("hold_maxdd") or 0),
+                             _l1p.get("n_fired") or 0))
+            if _prep.get("hold_cagr") is not None:
+                L.append("  - **买止损本来是为了 2018 那种年份**：把同一张网放到 2020 年前那条路上"
+                         "重放（{}~{}，{} 年）——拿住 **{:.2f}%**/年、回撤 **{:.2f}%**，{} 条里 "
+                         "{} 条触发，只有一条赚回来且只有 **{}**/年（`{}`），最重的 `{}` 仍扣 "
+                         "**{}**/年".format(
+                             _prep.get("start"), _prep.get("end"), _prep.get("years"),
+                             100 * float(_prep["hold_cagr"]),
+                             100 * float(_prep.get("hold_maxdd") or 0),
+                             _prep.get("n_rules") or 0, _prep.get("n_fired") or 0,
+                             _hpp(_prep.get("best_gap_pp")), _prep.get("best_rule"),
+                             _prep.get("worst_rule"), _hpp(_prep.get("worst_gap_pp"))))
+            else:
+                L.append("  - 买止损本来是为了 2018 那种年份：2020 年前那条路径的面没产出，"
+                         "这一问不印数（缺面不读 0）")
+            L.append("  - 为什么书上的「标准止损一次没触发」不能当免费通行证：那个数量的是"
+                     "**书的高水位**，你的止损量的是**你的入场价**——晚入场的人比书更深，"
+                     "规则会在书自己没触发的价位上把他打出去")
+            L.append("  - 出处：`{}`｜cutoff {}｜generated {}".format(
+                hp.get("path"), hp.get("cutoff"), hp.get("generated")))
         env = eb.get("envelope") or {}
         if env.get("status") == "ok":
             cg, md_, sh = env.get("cagr") or {}, env.get("maxdd") or {}, env.get("shares") or {}
@@ -2256,6 +2367,54 @@ def selftest():
                "今天：**不动**", "470208.47", "运气分布", "9.56%", "0.40%",
                "`ROWS_NOT_COMPARABLE`", "`same_object`"):
         assert _m in _md_eb, _m
+    # ---- r2350 patience legs: 十二 tells the reader what to hold, so it must also say
+    # what his OWN rule costs.  Three legs: numbers when the face is there; a reason
+    # (never the words "stop-loss is free") when it is not; and the pre-2020 half must
+    # not borrow the post-2020 verdict when it has not been computed.
+    _hp_present = {
+        "present": True, "path": "results/etf_book_holder_patience.json",
+        "generated": "2026-12-01T04:11:29+08:00", "cutoff": "2026-11-30", "grid_size": 5,
+        "lag0": {"verdict": "EVERY_RULE_IN_THE_GRID_COSTS", "hold_cagr": 0.113747,
+                 "hold_maxdd": -0.102129, "bars": 1673, "n_rules": 20, "n_fired": 8,
+                 "light": {"rule": "stop10_cool21", "gap_pp": -0.42},
+                 "worst": {"rule": "stop5_never", "gap_pp": -12.4, "share_out_pct": 99.1},
+                 "deepest_follower": {"rule": "stop8_never", "follower_maxdd": -0.153}},
+        "lag1": {"hold_cagr": 0.1102, "hold_maxdd": -0.1035, "n_fired": 8},
+        "pre2020": {"start": "2015-01-06", "end": "2019-12-31", "years": 5.0,
+                    "hold_cagr": 0.059787, "hold_maxdd": -0.14, "n_rules": 20,
+                    "n_fired": 16, "best_rule": "stop10_cool63", "best_gap_pp": 0.4813,
+                    "worst_rule": "stop12_never", "worst_gap_pp": -6.1751},
+        "pre2020_present": True}
+    _eb_base = _etf_book_face()
+    _etf_book_face = lambda: dict(_eb_base, holder_patience=_hp_present)
+    _md_hp = render_md(build_report(datetime(2026, 9, 26, 10, 0, 0)))
+    assert "如果你拿不住" in _md_hp, "the report never told the reader what his own rule costs"
+    assert "20 条里触发了 8 条，没有一条赚回来" in _md_hp, _md_hp[:600]
+    assert "11.37%" in _md_hp and "10.21%" in _md_hp, "the hold baseline was dropped"
+    assert "`stop5_never` **-12.40pp**/年" in _md_hp, "the worst rule's cost was dropped"
+    assert "`stop8_never` 的读者回撤 **-15.30%**" in _md_hp, "the deeper-hole reading was dropped"
+    assert "2015-01-06~2019-12-31" in _md_hp, "the pre-2020 window was dropped"
+    assert "`stop12_never` 仍扣 " in _md_hp, "the pre-2020 worst rule was dropped"
+    assert "书的高水位" in _md_hp and "你的入场价" in _md_hp, \
+        "the report dropped the reason a 'never fired' backtest stop is not free"
+    # a missing face prints a reason -- and never a number about stop-losses
+    _etf_book_face = lambda: dict(_eb_base, holder_patience={
+        "present": False, "path": "results/etf_book_holder_patience.json",
+        "note": "持仓耐心面未产出（缺面不读 0）"})
+    _md_hp_absent = render_md(build_report(datetime(2026, 9, 26, 10, 0, 0)))
+    assert "止损不花钱" in _md_hp_absent and "未产出" in _md_hp_absent, \
+        "an absent patience face was not labelled"
+    assert "没有一条赚回来" not in _md_hp_absent, "an absent patience face printed a verdict"
+    assert "-12.40pp" not in _md_hp_absent, "an absent patience face leaked a number"
+    # pre-2020 half missing: that question prints no number, and does not borrow the
+    # post-2020 verdict for itself
+    _etf_book_face = lambda: dict(_eb_base, holder_patience=dict(
+        _hp_present, pre2020=None, pre2020_present=False))
+    _md_hp_nopre = render_md(build_report(datetime(2026, 9, 26, 10, 0, 0)))
+    assert "2020 年前那条路径的面没产出" in _md_hp_nopre, "the missing pre-2020 half was silent"
+    assert "6.1751" not in _md_hp_nopre and "0.4813" not in _md_hp_nopre, \
+        "the missing pre-2020 half printed numbers anyway"
+    assert "没有一条赚回来" in _md_hp_nopre, "the post-2020 reading vanished with the pre-2020 half"
     # ---- r1823 premium legs: the reader's report says how much of the price is paid
     # above NAV, in percent-not-fraction, and refuses to quote a premium the payload
     # priced off a different ticket (r1820: equal fields, different trip).
@@ -2321,6 +2480,23 @@ def selftest():
     _etf_book_face = lambda: _eb_prem3
     _md_p3 = render_md(build_report(datetime(2026, 9, 26, 10, 0, 0)))
     assert "不印数" in _md_p3 and "5,215.43" not in _md_p3, "an unverified premium read as fine"
+    # r2350: a ticket bought at a DISCOUNT is not "paid above NAV". Live 2026-12-01 the
+    # total was -918.56 and the page said "有 ￥-918.56 是高于基金净值付出去的", then
+    # negated the stress lines a second time ("-￥-918.56"). Both are sign claims.
+    _prem_disc = dict(_prem_ok,
+                      totals={"n_names": 5, "n_verified": 5, "premium_paid_cny": -918.56,
+                              "premium_share_of_order_pct": -0.21,
+                              "premium_share_of_nav_pct": -0.09,
+                              "book_cagr_pct": 12.14, "years_of_backtest_return_paid": -0.02},
+                      stress={"if_premium_reverts_to_zero_cny": 918.56,
+                              "if_premium_reverts_to_own_median_cny": 946.70})
+    _etf_book_face = lambda: dict(_eb_prem, premium=_prem_disc)
+    _md_disc = render_md(build_report(datetime(2026, 9, 26, 10, 0, 0)))
+    assert "比基金净值少付了 ￥918.56" in _md_disc, "a discount was printed as an overpay"
+    assert "高于基金净值付出去" not in _md_disc, "a discount still read as paid above NAV"
+    assert "-￥-" not in _md_disc, "the stress lines were negated twice"
+    assert "溢价归零 **￥+918.56**" in _md_disc, "the signed stress reading was dropped"
+    assert "先垫出去的钱" not in _md_disc, "a discount was called money paid up front"
     _etf_book_face = _saved_eb
     _etf_book_face = lambda: {"status": "unreadable", "detail": "boom"}
     _md_eb_bad = render_md(build_report(datetime(2026, 9, 26, 10, 0, 0)))
@@ -2338,7 +2514,8 @@ def selftest():
     assert rep["live_usage"]["status"] == "ok"
     assert rep["pnl_attribution"]["grand_day_pnl_cny"] == 617.0
     print("daily_report selftest: PASS (5 faces + token line + clock cell "
-          "+ A2/G4 attribution ledger legs + r1823 premium-to-reader legs)")
+          "+ A2/G4 attribution ledger legs + r1823 premium-to-reader legs "
+          "+ r2350 patience legs)")
     return 0
 
 

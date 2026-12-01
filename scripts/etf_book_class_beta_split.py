@@ -30,7 +30,8 @@ next to every sum for the same reason.
 
 Run:
   python scripts/etf_book_class_beta_split.py run       # ~3 min (two panel sims)
-  python scripts/etf_book_class_beta_split.py --check   # 0.2s, published face only
+  python scripts/etf_book_class_beta_split.py --check   # 0.2s, is the receipt still the
+                                                        # ticket in force? (rc3 = STALE)
   python scripts/etf_book_class_beta_split.py selftest  # offline
 """
 import glob
@@ -590,8 +591,62 @@ def selftest():
     # published_face degrades honestly with no ticket
     leg(published_face()["face"] == "etf_book_class_beta_split", "published face names itself")
 
+    # the staleness gate must speak on every input it can be handed (r1850/r1935: a check
+    # that only ever prints its own receipt is not a question about the world)
+    rc, line = _check_words("TICKET-2026-11-27.json", "TICKET-2026-11-30.json", 0.43624, 0.437991)
+    leg(rc == 3 and "stale" in line.lower(), "a superseded ticket reads STALE (got %r)" % line)
+    rc, line = _check_words("TICKET-2026-11-30.json", "TICKET-2026-11-30.json", 0.43624, 0.437991)
+    leg(rc == 3 and "stale" in line.lower(), "a moved beta_hat reads STALE (got %r)" % line)
+    rc, line = _check_words(None, "TICKET-2026-11-30.json", None, None)
+    leg(rc == 2 and "face missing" in line.lower(), "no receipt reads face missing (got %r)" % line)
+    rc, line = _check_words("TICKET-2026-11-30.json", "TICKET-2026-11-30.json", 0.437991, 0.437991)
+    leg(rc == 0 and "in step" in line, "an in-step receipt reads clean (got %r)" % line)
+
     print("selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1
+
+
+def _check_words(priced, newest, pub_beta, prov_beta):
+    """The gate, as a pure function so selftest can prove it speaks (r1282/r1850).
+
+    Until 2026-11-30 `--check` printed the published face and returned 0 no matter what
+    was on disk -- a probe that can only restate its own receipt can never say STALE, so
+    the chain would never pay the three-minute writer and this face rotted one bar at a
+    time (its `published_path_beta` still read 0.43624 for 2026-11-27 while the ticket in
+    force was priced on 0.437991).  Downstream `etf_book_size_rulers_decision` copies its
+    graded k, so the rot surfaced there as MISMATCH receipt='IDENTITY_BROKEN'.
+    """
+    if priced is None:
+        return 2, ("face missing: %s names no ticket (run `python scripts/"
+                   "etf_book_class_beta_split.py run`)" % OUT_PATH)
+    if newest is None:
+        return 2, "face missing: no ticket on disk to split"
+    if priced != newest:
+        # A newer ticket carries its own beta_hat and its own five names, so both the
+        # published arm and the graded arm have to move with it: this is a re-derive,
+        # not a disagreement inside the receipt.
+        return 3, ("STALE: this face priced %s, the newest ticket is %s (rebuild it)"
+                   % (priced, newest))
+    if pub_beta is not None and prov_beta is not None and abs(pub_beta - prov_beta) > 1e-4:
+        return 3, ("STALE: SIZE-PROVENANCE beta_hat moved %.6f -> %.6f since this face was "
+                   "written (the leg divides by that number)" % (pub_beta, prov_beta))
+    return 0, ("[check] priced on %s (newest ticket), beta_hat %.6f -- in step"
+               % (priced, pub_beta if pub_beta is not None else float("nan")))
+
+
+def check():
+    """Cheap staleness probe for the chain: is this receipt still the ticket in force?"""
+    name, tk = latest_ticket()
+    path = os.path.join(BASE, OUT_PATH)
+    d = _read_json(OUT_PATH) if os.path.exists(path) else {}
+    prov = (_read_json(PROV_PATH) if os.path.exists(os.path.join(BASE, PROV_PATH)) else {})
+    pub = d.get("published_path_beta")
+    pv = prov.get("beta_hat")
+    rc, line = _check_words(d.get("ticket_file"), name if tk is not None else None,
+                            None if pub is None else float(pub),
+                            None if pv is None else float(pv))
+    print(line)
+    return rc
 
 
 def main(argv):
@@ -599,8 +654,7 @@ def main(argv):
     if cmd == "selftest":
         return selftest()
     if cmd == "--check":
-        print(json.dumps(published_face(), ensure_ascii=False, indent=1))
-        return 0
+        return check()
     t0 = None
     import time
     t0 = time.time()

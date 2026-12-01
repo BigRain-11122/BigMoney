@@ -123,11 +123,28 @@ def _span(text):
 
 def splice(text, face):
     i, j = _span(text)
-    return text[:i] + reading_block(face) + text[j:]
+    block = reading_block(face)
+    # r2343: this page is checked out through core.autocrlf, so pasting an LF block back
+    # into a CRLF file would leave one file with two conventions. Match the page.
+    if "\r\n" in text:
+        block = block.replace("\n", "\r\n")
+    return text[:i] + block + text[j:]
+
+
+def _lf(text):
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
 def compare(page_text, face):
-    """(ok, message): the block in the page must be byte-identical to the face's."""
+    """(ok, message): the block in the page must be byte-identical to the face's.
+
+    r2343: "identical" is about the readings, not about how git checked the file out.
+    On a core.autocrlf=true machine every page line comes back ending CRLF while the
+    renderer emits LF, so the byte comparison declared a block that agreed line for
+    line to be "block length differs: page=20 face=20 lines" -- a sentence that names
+    neither the difference nor its cause. Line endings are normalised first; when the
+    blocks really do differ the message says which of the two shapes it is.
+    """
     try:
         i, j = _span(page_text)
     except ValueError as exc:
@@ -136,11 +153,20 @@ def compare(page_text, face):
     found = page_text[i:j]
     if found == expected:
         return True, "block matches face (%d chars)" % len(expected)
+    found_n = _lf(found)
+    if found_n == expected:
+        return True, ("block matches face (%d chars, line endings normalised)"
+                      % len(expected))
     exp_lines = expected.splitlines()
-    got_lines = found.splitlines()
+    got_lines = found_n.splitlines()
     for n, (a, b) in enumerate(zip(exp_lines, got_lines), 1):
         if a != b:
             return False, "line %d drifted: page=%r face=%r" % (n, b[:120], a[:120])
+    if len(got_lines) == len(exp_lines):
+        return False, ("same %d lines, none drifted, yet the blocks differ (terminal "
+                       "newline or a line-splitting character inside a line): "
+                       "page=%d chars face=%d chars"
+                       % (len(exp_lines), len(found), len(expected)))
     return False, "block length differs: page=%d face=%d lines" % (len(got_lines),
                                                                   len(exp_lines))
 
@@ -229,6 +255,22 @@ def _selftest():
     moved = splice("head\n" + block + "\ntail\n", _mutate(face, -1.0))
     one("splice leaves prose outside the markers untouched",
         moved.startswith("head\n") and moved.endswith("\ntail\n"))
+
+    # r2343: this repo is checked out with core.autocrlf=true on bm-c, so the page on
+    # disk is CRLF while the renderer is LF. That is a checkout convention, not a
+    # disagreement -- and it must not become a place where a real edit can hide.
+    crlf_page = ("head\r\n" + block.replace("\n", "\r\n") + "\r\ntail\r\n")
+    ok, msg = compare(crlf_page, face)
+    one("a CRLF-checked-out page still matches (autocrlf is not a defect)", ok, msg)
+    crlf_tampered = crlf_page.replace(
+        "%s%%" % _sgn(c["C1_capital_ann_ge_3pct"]["value"]),
+        "%s%%" % _sgn(c["C1_capital_ann_ge_3pct"]["value"] + 1.0))
+    ok, msg = compare(crlf_tampered, face)
+    one("normalising line endings does not excuse a hand edit", not ok, msg)
+    crlf_spliced = splice(crlf_page, _mutate(face, -1.0))
+    one("splice writes back the page's own line endings",
+        "\n" not in crlf_spliced.replace("\r\n", "")
+        and crlf_spliced.startswith("head\r\n") and crlf_spliced.endswith("\r\ntail\r\n"))
 
     passed = sum(1 for _, okk, _ in checks if okk)
     for name, okk, detail in checks:

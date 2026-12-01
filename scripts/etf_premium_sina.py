@@ -213,6 +213,22 @@ def board_frame(codes, **kw):
     return out
 
 
+def target_only(df, target):
+    """Split one board into (the rows dated `target`, everything else).
+
+    r2349: sina prints a fund's LAST tape, so a name that did not trade on `target`
+    still carries an older date. Refusing the whole board over those rows kept the
+    2026-11-30 snapshot from ever being written (etf_book_premium_leak then printed
+    NO_IOPV_SNAPSHOT for that session). Keeping only the target's rows is the honest
+    repair: their premium on `target` is UNKNOWN, not stale, and the caller prints the
+    count so a smaller board is never read as a complete one.
+    """
+    if not len(df):
+        return df, df
+    mask = df["数据日期"].astype(str) == str(target)
+    return df[mask].copy(), df[~mask].copy()
+
+
 def board_for_session(target, **kw):
     """The board sina is printing, checked to be `target` -> (frame, source name).
 
@@ -226,16 +242,22 @@ def board_for_session(target, **kw):
         raise RuntimeError("no local snapshot to define the universe")
     codes = list(snap["code"].astype(str).str.zfill(6))
     df = board_frame(codes, **kw)
-    seen = sorted({str(d) for d in df["数据日期"].dropna()})
-    if seen != [str(target)]:
-        raise RuntimeError("sina reports %s, target session is %s" % (seen or "nothing", target))
+    df, off = target_only(df, target)
+    seen = (sorted({str(d) for d in off["数据日期"].dropna()})
+            if len(off) else [])
+    if seen:
+        print("fallback board: dropped %d row(s) still printing %s (no tape on %s)"
+              % (len(off), ", ".join(seen), target))
+    if not len(df):
+        raise RuntimeError("sina printed nothing dated %s (saw %s)"
+                           % (target, ", ".join(seen) or "nothing"))
     n_price = int(df["最新价"].notna().sum())
     n_nav = int(df["IOPV实时估值"].notna().sum())
     if n_price < max(50, len(codes) // 4) or n_nav < max(50, len(codes) // 4):
         raise RuntimeError("sina answered too little: %d prices, %d NAVs of %d"
                            % (n_price, n_nav, len(codes)))
     print("fallback board: sina prices %d/%d, NAVs %d/%d, session %s"
-          % (n_price, len(codes), n_nav, len(codes), seen[0]))
+          % (n_price, len(codes), n_nav, len(codes), target))
     return df, "sina.nav_not_iopv"
 
 
@@ -346,6 +368,20 @@ def _selftest():
         and pd.isna(df.loc[2, "premium_pct"]))
     leg("board: no NAV means no premium, never zero",
         pd.isna(df.loc[1, "premium_pct"]) and pd.isna(df.loc[1, "nav"]))
+
+    mixed = pd.DataFrame({"代码": ["510300", "159915"],
+                          "最新价": [4.114, 2.0],
+                          "数据日期": ["2026-11-30", "2026-11-27"]})
+    keep, off = target_only(mixed, "2026-11-30")
+    leg("target_only: the row that did not trade on the target is dropped, not renamed",
+        len(keep) == 1 and keep.iloc[0]["代码"] == "510300"
+        and len(off) == 1 and off.iloc[0]["数据日期"] == "2026-11-27")
+    same, other = target_only(mixed, "2026-11-27")
+    leg("target_only: the same board asked for the other date keeps the other row",
+        len(same) == 1 and same.iloc[0]["代码"] == "159915" and len(other) == 1)
+    empty_keep, all_off = target_only(mixed, "2026-12-01")
+    leg("target_only: a board with no target rows comes back empty (the caller refuses)",
+        len(empty_keep) == 0 and len(all_off) == 2)
 
     print("selftest: %d/%d PASS" % (ok, total))
     return 0 if ok == total else 1

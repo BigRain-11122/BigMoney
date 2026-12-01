@@ -1259,6 +1259,16 @@ def _holder_patience_face():
     }
 
 
+def holder_patience_face():
+    """Public reader for the same face (r2350): the daily report's 十二 quotes it.
+
+    The report and this page answer one question -- "what does MY stop-loss cost" --
+    so they must read one loader.  Two readers each picking their own fields out of
+    the same JSON is how one number becomes two sentences (r1911).
+    """
+    return _holder_patience_face()
+
+
 def _adopted_road_for(cap_rel):
     """Which road the group's own capital face adopted, in one normalised shape.
 
@@ -4627,6 +4637,17 @@ def render_md(p: dict) -> str:
         elif eod.get("no_action"):
             L.append("  - **今天要做的动作**（同一张票面里的换仓差量）："
                      f"{eod.get('verdict_cn')}——这一段不需要下单。")
+            # r2350: "今天不用下单" and "目标动过、但没有任何成交记录解释这次移动" are
+            # both true at once (live 2026-12-01: ALREADY_ON_TARGET + UNEXPLAINED_LOTS,
+            # because the account happened to sit on a target that had moved by itself).
+            # Printing only the first sentence told the reader his book agreed with the
+            # strategy -- but nothing had traded to make it agree.
+            if str(eod.get("declaration_status") or "").startswith("UNEXPLAINED"):
+                L.append("    - 但票面自己也标了另一句：**目标动过、没有成交记录解释这次移动**"
+                         "（{} → {}，账面零成交）。所以「今天和你手上的对上了」不是因为你照着"
+                         "策略交易过，而是两边各自漂到了同一个位置；下一次要动之前，这一段"
+                         "仍然是「把账面拉到今天这张单」，不是「策略叫你换仓」。".format(
+                             eod.get("mark_account_bar") or "上一交易日", eo.get("bar")))
         elif not eod.get("executable"):
             L.append("  - **今天要做的动作**（同一张票面里的换仓差量）："
                      f"{eod.get('verdict_cn')}——所以这一段不给买卖手数。")
@@ -6600,10 +6621,18 @@ def selftest() -> int:
         # "nothing to do" never shares wording with "could not read".
         _eod = _eo.get("delta") or {}
         if _eod.get("present"):
-            check("delta: page carries every face row, one per code (r1785)",
-                  all(r["symbol"] in _md_o for r in _eod.get("rows") or [])
-                  and len(_eod.get("rows") or [])
-                  == len(_eod.get("sells") or []) + len(_eod.get("buys") or []))
+            # r2350: these two legs describe the EXECUTABLE branch -- the rows and the
+            # cash direction are printed only when the page tells you what to trade.
+            # On ALREADY_ON_TARGET (live 2026-12-01) the face still carries five 0-lot
+            # rows and cash_before == cash_after, and the page prints none of it; the
+            # legs read that as a missing row and a missing direction.  Scope them to
+            # the branch that renders them instead of demanding sentences the page
+            # correctly does not print.
+            if _eod.get("executable"):
+                check("delta: page carries every face row, one per code (r1785)",
+                      all(r["symbol"] in _md_o for r in _eod.get("rows") or [])
+                      and len(_eod.get("rows") or [])
+                      == len(_eod.get("sells") or []) + len(_eod.get("buys") or []))
             _cb0 = _eod.get("cash_before_cny")
             _ca0 = _eod.get("cash_after_cny")
             _gs0 = _eod.get("gross_sell_cny") or 0.0
@@ -6614,7 +6643,7 @@ def selftest() -> int:
             # r1785: the printed direction must follow the two cash numbers.
             # The producer's net_cash_cny is positive when cash FALLS, so a
             # page that reads it as a signed change prints an outflow as "+".
-            if _cb0 is not None and _ca0 is not None:
+            if _cb0 is not None and _ca0 is not None and _eod.get("executable"):
                 _want = "净减" if _ca0 < _cb0 else "净增"
                 check("delta: money direction follows the cash numbers (r1785)",
                       _want in _md_o

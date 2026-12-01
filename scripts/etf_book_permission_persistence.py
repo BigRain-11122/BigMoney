@@ -52,6 +52,15 @@ VERDICT_ONE_CYCLE = "TRIM_ERASED_IN_ONE_CYCLE"
 VERDICT_SHORT = "TRIM_LASTS_A_FEW_CYCLES"
 VERDICT_PERSISTS = "TRIM_PERSISTS_BEYOND_A_QUARTER"
 VERDICT_NO_HISTORY = "NO_TRIM_SIZED_DROPS_IN_HISTORY"
+# r2343: a ticket that owes no cut has no trim whose lifetime can be measured.
+VERDICT_NO_TRIM = "NO_TRIM_TO_PERSIST"
+
+
+def _fmt(x, nd=6):
+    try:
+        return ("%.*f" % (nd, float(x)))
+    except (TypeError, ValueError):
+        return "--"
 
 
 # ------------------------------------------------------------------ pure arithmetic
@@ -280,12 +289,24 @@ def run():
         "events": ev,
         "verdict": verdict_of(sm),
     }
+    if slack <= 1e-9:
+        # r2343: on 2026-12-01 the ticket owed no cut (gap_k = 0.0). With a zero slack
+        # every step counts as an event, so verdict_of() published "the trim lasts a few
+        # cycles" about a trim that does not exist. A measurement of nothing is not a
+        # verdict (r1780 family): name the void, keep the numbers under it as grid output.
+        d["verdict"] = VERDICT_NO_TRIM
     d["sentence"] = _sentence(d)
     return d
 
 
 def _sentence(d):
     sm, ss, dv = d["lifetime"], d["step_stats"], d.get("derived_erasure") or {}
+    if d["verdict"] == VERDICT_NO_TRIM:
+        return ("今天这张票不欠任何减仓（cut receipt 的 gap_k=0，k_order %s 已在许可 %s 之"
+                "内），所以「这次减仓能撑几个决策日」没有对象可量；下面 %d 个事件、中位 %s "
+                "个决策日全是同一张网格在门槛 0 下的产物，不作判读。"
+                % (_fmt(d.get("k_order")), _fmt(d.get("k_permitted")),
+                   int(sm.get("events") or 0), sm.get("median_bars")))
     if d["verdict"] == VERDICT_NO_HISTORY:
         up_big = ss.get("up_steps_at_least_slack") or 0
         tail = ("the largest single upward step (%.2fpp over %d up-steps) %s the whole cut, so "
@@ -404,7 +425,25 @@ def check():
         return 1
     fails = []
     gap = _read_json(GAP_FACE)
+    if abs(float(gap["gap_k"])) <= 1e-9 and d.get("verdict") != VERDICT_NO_TRIM:
+        fails.append("published verdict %s while the receipt owes no trim (gap_k=0) -- "
+                     "the lifetime of a zero cut is not a finding (expects %s)"
+                     % (d.get("verdict"), VERDICT_NO_TRIM))
     if abs(float(d["slack_k"]) - float(gap["gap_k"])) > 1e-6:
+        # r2343: the trim receipt is an INPUT, and it is re-issued every time the
+        # ticket's floor moves (today it owed no cut, so gap_k went 0.003357 -> 0.0).
+        # Printing that as a plain CHECK_FAIL left the chain no word it is allowed to
+        # act on (r1850), so the face stayed red on a receipt it never re-read. A
+        # receipt re-issued after this face was priced is STALE (cheap repair = `run`);
+        # a receipt issued BEFORE it, or one with no issue time, stays a defect --
+        # re-pricing there would hide a number that never reproduced.
+        _pub_gen, _gap_gen = d.get("generated"), gap.get("generated")
+        if _gap_gen and _pub_gen and str(_gap_gen) > str(_pub_gen):
+            print("STALE: this face is priced from the cut receipt as issued %s "
+                  "(gap_k %s) but the receipt has been re-issued %s (gap_k %s) -- "
+                  "re-price it, do not edit it"
+                  % (_pub_gen, d["slack_k"], _gap_gen, gap["gap_k"]))
+            return 2
         fails.append("slack_k %s vs receipt %s" % (d["slack_k"], gap["gap_k"]))
     sched, meta = build_schedule()
     # r1640: the panel rolling forward is not an edit -- it is the input this face is
@@ -429,8 +468,12 @@ def check():
         fails.append("median_bars %s vs %s" % (d["lifetime"]["median_bars"], sm["median_bars"]))
     if meta["panel_last_bar"] != d["schedule"]["panel_last_bar"]:
         fails.append("panel_last_bar %s vs %s" % (d["schedule"]["panel_last_bar"], meta["panel_last_bar"]))
-    if verdict_of(sm) != d["verdict"]:
-        fails.append("verdict %s vs %s" % (d["verdict"], verdict_of(sm)))
+    # r2343: the same branch run() takes -- a zero cut has no lifetime to grade, so the
+    # expected verb is NO_TRIM_TO_PERSIST rather than whatever the grid says under it.
+    _expect_verdict = (VERDICT_NO_TRIM if abs(float(gap["gap_k"])) <= 1e-9
+                       else verdict_of(sm))
+    if _expect_verdict != d["verdict"]:
+        fails.append("verdict %s vs %s" % (d["verdict"], _expect_verdict))
     for f in fails:
         print("  FAIL " + f)
     print("[check] %s (%d leg(s) checked)"

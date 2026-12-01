@@ -471,8 +471,16 @@ def run():
              and pub_span.get("last") == span.get("last")
              and (pub_split.get("split") or {}).get("window_limited_by") == span.get("limited_by"))),
         "graded_k_reproduces_split_receipt": _b(
-            None if not (pub_split.get("graded_arm") or {}).get("k")
+            # r2333: only the split receipt priced on THIS ticket can judge this table.
+            # The split face reproduces the book's beta on its own panel sim, so when it is
+            # one bar behind its graded k is a number about yesterday's book -- comparing it
+            # here read IDENTITY_BROKEN for a reason that lives in the split's own gate
+            # (r2215: another session's proof cannot date today). The split now carries its
+            # own chain leg, so this leg says "not measured here" instead of accusing.
+            None if (pub_split.get("ticket_file") != name
+                     or not (pub_split.get("graded_arm") or {}).get("k"))
             else abs(float(pub_split["graded_arm"]["k"]) - arms["graded"]["k"]) <= 1e-6),
+
     }
     broken = [k for k, v in legs.items() if v is False]
 
@@ -499,6 +507,12 @@ def run():
                  for t, a in arms.items()},
         "identity_legs": legs,
         "identity_broken": broken,
+        # r1852: a leg that was not judged must say so, or the silence reads as clean.
+        "graded_split_receipt_ticket": pub_split.get("ticket_file"),
+        "graded_split_leg_note": (
+            None if pub_split.get("ticket_file") == name
+            else "graded k not judged here: the split receipt priced %s, this table %s "
+                 "(its own chain leg rebuilds it)" % (pub_split.get("ticket_file"), name)),
         # r1886: name the bar the ticket's k_rule was checked against, so a reader can tell
         # "the rule reproduces it" from "we compared it with the newest bar and they differ".
         "ticket_k_reproduced_on_bar": k_dec_bar,
@@ -563,6 +577,8 @@ def md_lines(d):
                    sum(1 for v in legs.values() if v is False),
                    "" if not d.get("identity_broken")
                    else " (" + ", ".join(d["identity_broken"]) + ")"), ""]
+    if d.get("graded_split_leg_note"):
+        out += ["- " + d["graded_split_leg_note"], ""]
     if d.get("prereg_requirements"):
         out.append("prereg requirements for %s:" % d.get("decision_date"))
         for r in d["prereg_requirements"]:

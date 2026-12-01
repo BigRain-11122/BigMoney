@@ -170,6 +170,47 @@ def _forgive_trip_only(bad: list, moved: list) -> bool:
     return bool(bad) and bool(moved) and all("hides which trip" in b for b in bad)
 
 
+def _risk_tape_panel_problems(k: str, row: dict, counts: dict) -> list:
+    """(r2351) One risk-tape panel row judged against that panel's own days.
+
+    The leg used to compare the face's count with whatever the panel's NEWEST bar
+    held, so a recorded zero-row day read as a lie: dtgc asked on 2026-11-30, the
+    exchange had nothing to report, no rows are written (r1520), and the face was
+    convicted of saying "0 members" while the panel held 5 from 2026-11-26 --
+    two different days compared (r1788/r1861 family). Same-day is the judgment:
+    the face's own bar must be a bar the panel wrote and carry that bar's count;
+    a bar the panel never wrote is honest only as a zero that the collector's own
+    empty-day ledger names. Both directions are pinned by a harness leg.
+    """
+    bad = []
+    for _ck, _kk in (("count", "cutoff"), ("prev_count", "prev_cutoff")):
+        cnt = row.get(_ck)
+        if cnt is None:
+            continue
+        bar = str(row.get(_kk) or "")[:10]
+        try:
+            n = int(cnt)
+        except (TypeError, ValueError):
+            bad.append("%s %s is not an integer (%r)" % (k, _ck, cnt))
+            continue
+        if not bar:
+            bad.append("%s publishes %s without the bar it was counted on" % (k, _ck))
+            continue
+        if bar in counts:
+            if counts[bar] != n:
+                bad.append("%s says %d on %s, the panel holds %d"
+                           % (k, n, bar, counts[bar]))
+            continue
+        empty = {str(d)[:10] for d in (row.get("empty_days") or [])}
+        if n != 0:
+            bad.append("%s publishes %d on %s, a bar the panel never wrote"
+                       % (k, n, bar))
+        elif bar not in empty:
+            bad.append("%s counts %s as zero rows but the collector's ledger does not "
+                       "list that day among the empties" % (k, bar))
+    return bad
+
+
 def _perf_summary(ceiling=None, top: int = 5):
     """What the suite cost, per leg, as text the summary and the log both carry.
 
@@ -987,6 +1028,31 @@ def main() -> int:
               "stamp+move=forgive | real gap=red | no move=red | clean=not forgiven")
     except Exception as _e:
         check("harness: the funding leg forgives a trip stamp, never a real gap",
+              False, repr(_e)[:160])
+    # r2351: the risk-tape day judgment must speak in both directions -- a recorded
+    # zero-row day stays green, an invented count on a bar the panel never wrote reads
+    # red, a zero with no ledger entry behind it reads red, and a same-day count that
+    # disagrees reads red. Without this leg the predicate above could quietly become
+    # "everything passes" and the CEO page would stop being checked at all (r1282).
+    try:
+        _rt_zero = {"count": 0, "cutoff": "2026-11-30", "prev_count": 0,
+                    "prev_cutoff": "2026-11-27",
+                    "empty_days": ["2026-11-27", "2026-11-30"]}
+        _rt_counts = {"2026-11-26": 5}
+        _rt_ok = _risk_tape_panel_problems("dtgc", _rt_zero, _rt_counts)
+        _rt_invented = _risk_tape_panel_problems(
+            "dtgc", dict(_rt_zero, count=3), _rt_counts)
+        _rt_unledgered = _risk_tape_panel_problems(
+            "dtgc", dict(_rt_zero, empty_days=[]), _rt_counts)
+        _rt_sameday = _risk_tape_panel_problems(
+            "zt", {"count": 226, "cutoff": "2026-11-30"}, {"2026-11-30": 225})
+        check("harness: the risk-tape leg judges the panel's own day, not its newest one",
+              not _rt_ok and bool(_rt_invented) and bool(_rt_unledgered)
+              and bool(_rt_sameday),
+              "zero-row day=%s | invented=%s | unledgered=%s | same-day=%s"
+              % (_rt_ok, _rt_invented[:1], _rt_unledgered[:1], _rt_sameday[:1]))
+    except Exception as _e:
+        check("harness: the risk-tape leg judges the panel's own day, not its newest one",
               False, repr(_e)[:160])
     # r1877: the cash-quote split is a guard that decides whether a page-vs-ticket
     # disagreement is a defect or a quote generation gap. r1876 wired it into the leg but
@@ -4403,6 +4469,16 @@ def main() -> int:
             if _t64.get("status") == "UNEXPLAINED_TARGET_WITHOUT_TRADES":
                 _want = "declared"
             elif _t64.get("status") == "EXPLAINED":
+                _want = "traded"
+            elif (str(_t64.get("status") or "").startswith("UNEXPLAINED")
+                  and (_t64.get("actions") or [])):
+                # r2350: UNEXPLAINED_LOTS is a third state -- the row IS an execution row
+                # (the transition counted printed actions onto the account) but the lots do
+                # not reconcile with those actions.  That difference has its own section;
+                # the arrival word must not fall to None, which read as "the face never said
+                # how this bar got here" and turned a reconciliation gap into a missing label
+                # (live 2026-12-01: base arrival 'traded', transition UNEXPLAINED_LOTS, 2
+                # actions).  Zero-action rows stay 'declared' -- that is the r1564 case.
                 _want = "traded"
         _bad64 = []
         if _b64 and (_b64.get("arrival") or None) != _want:
@@ -13663,25 +13739,23 @@ def main() -> int:
                     _df30 = _pd30.read_parquet(_p30)
                     _d30 = _df30[_dr30.ZT_DATE_COL].map(
                         lambda v: str(v)[:10])
-                    _cut30 = str(_d30.max())
-                    _n30 = int((_d30 == _cut30).sum())
-                    # r1520: the panel's own bar is published now, so it is an accepted
-                    # answer to "which day is this count from" -- dtgc legitimately ends
-                    # 2026-11-09 (a zero-row day is not written) while the block reads
-                    # 2026-11-10, which used to read as a stale page.
-                    _pc30 = (_row30 or {}).get("cutoff")
-                    _pc30s = str(_pc30)[:10] if _pc30 else ""
-                    if _cut30 != str(_row30.get("prev_cutoff") or _cut30) and \
-                            _cut30 != str(_rt30.get("cutoff")) and _cut30 != _pc30s:
-                        _bad30.append("%s recomputed bar %s not the published bar"
-                                      % (_k30, _cut30))
-                    if _n30 != int(_cnt30):
-                        _bad30.append("%s page says %s members, panel holds %d"
-                                      % (_k30, _cnt30, _n30))
-                    if _pc30 is not None and _pc30s != _cut30:
-                        _bad30.append("%s publishes its own bar %s but the panel ends %s"
-                                      % (_k30, _pc30s, _cut30))
-                    _rec30.append("%s %d" % (_k30, _n30))
+                    _counts30 = {str(_b30): int(_c30)
+                                 for _b30, _c30 in _d30.value_counts().items()}
+                    # r2351: same-day judgment (see _risk_tape_panel_problems). The
+                    # old code compared this face's count with the panel's newest bar,
+                    # so a recorded zero-row day (dtgc 2026-11-30) was convicted of
+                    # disagreeing with a count from 2026-11-26.
+                    _bad30.extend(_risk_tape_panel_problems(_k30, _row30, _counts30))
+                    _cut30 = max(_counts30) if _counts30 else ""
+                    _pc30s = str((_row30 or {}).get("cutoff") or "")[:10]
+                    if _pc30s and _pc30s not in _counts30 and \
+                            _pc30s not in {str(d)[:10] for d in
+                                           (_row30.get("empty_days") or [])}:
+                        _bad30.append("%s publishes bar %s, which the panel never wrote "
+                                      "and the ledger does not call empty"
+                                      % (_k30, _pc30s))
+                    _n30 = _counts30.get(_pc30s, 0)
+                    _rec30.append("%s %d on %s" % (_k30, int(_cnt30), _pc30s or _cut30))
                 _info30 = "cutoff %s | %s" % (_rt30.get("cutoff"),
                                               " / ".join(_rec30))
                 _md30p = os.path.join(PATHS.root, "docs", "live_usage",

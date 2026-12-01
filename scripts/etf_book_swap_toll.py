@@ -37,6 +37,15 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+# GBK console reconfigure entry law (r236 family): this script prints CNY
+# signs and the PS 5.1 console defaults to GBK.
+if hasattr(sys.stdout, "encoding") and sys.stdout.encoding \
+        and sys.stdout.encoding.lower().replace("-", "") not in ("utf8", "utf8mb4"):
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
 OUT_JSON = os.path.join(ROOT, "results", "etf_book_swap_toll.json")
 OUT_MD = os.path.join(ROOT, "results", "etf_book_swap_toll.md")
 STACK_FACE = os.path.join(ROOT, "results", "etf_book_swap_stack.json")

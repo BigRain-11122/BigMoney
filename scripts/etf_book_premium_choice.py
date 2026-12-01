@@ -541,6 +541,21 @@ def paths(sig=None, key=None):
     return payload
 
 
+def unproven_sentence(p, unproven):
+    """The closing line for legs whose denominator date is not this session.
+
+    r2349: nav_evidence can be PRESENT and None (a leg whose NAV date could not be
+    read at all). `row.get("nav_evidence", {})` hands back that None, so the sentence
+    raised AttributeError the first time a ticket priced a 2026-11-30 bar against the
+    2026-11-27 NAV evidence face -- and because the payload had already been computed,
+    the page kept publishing the previous face while the writer died. Read it the way
+    the per-leg block above does, and keep the sentence testable on its own.
+    """
+    nv = unproven[0].get("nav_evidence") or {}
+    return ("算术照印，建议不成立：一张票在 %s 做决定时看不到 %s 才发布的数。"
+            % (p.get("as_of"), nv.get("sina_nav_date") or "下一交易日"))
+
+
 def write_md(p, tpath):
     L = []
     A = L.append
@@ -612,8 +627,7 @@ def write_md(p, tpath):
                 ("晚 %d 天" % nv["days_beyond_session"]) if nv.get("days_beyond_session") else "同场/未知",
                 p.get("as_of"), nev.get("face") or "—"))
         A("")
-        A("算术照印，建议不成立：一张票在 %s 做决定时看不到 %s 才发布的数。" %
-          (p.get("as_of"), unproven[0].get("nav_evidence", {}).get("sina_nav_date") or "下一交易日"))
+        A(unproven_sentence(p, unproven))
         A("")
     A("## 逐腿三条路")
     A("")
@@ -982,6 +996,13 @@ def selftest():
             os.remove(os.path.join(tempfile.gettempdir(), "premium_choice_nav_fixture.json"))
         except OSError:
             pass
+
+    leg("下一交易日" in unproven_sentence(
+        {"as_of": "2026-11-30"}, [{"nav_evidence": None}]),
+        "L16 a leg whose NAV date could not be read still gets a sentence (nav_evidence=None)")
+    leg("2026-11-27" in unproven_sentence(
+        {"as_of": "2026-11-30"}, [{"nav_evidence": {"sina_nav_date": "2026-11-27"}}]),
+        "L16b when the NAV date IS readable the sentence names it")
 
     print("premium-choice selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1
