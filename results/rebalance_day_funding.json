@@ -1,0 +1,888 @@
+{
+ "cell": "rebalance_day_funding",
+ "evidence_cutoff": "2026-10-15",
+ "periods_end": "2026-11-12",
+ "book": {
+  "name": "nobond_vt08_adopted",
+  "universe": 1539,
+  "holdings": 5,
+  "cadence_days": 20,
+  "cost_bp_side": 10.0,
+  "vol_target": 0.08,
+  "flips_repaired": 169,
+  "mean_turnover": 1.0691,
+  "periods": 83
+ },
+ "rate": {
+  "source": "data/repo_daily/GC001.csv",
+  "window": 20,
+  "last_date": "2026-10-23",
+  "last_close": 1.015,
+  "unit": "annualised percent (the panel's own convention)"
+ },
+ "terciles": {
+  "measured_on": "in-sample periods (<= 2023-12-31), fixed quantiles",
+  "q1": 2.0375,
+  "q2": 2.4342,
+  "n_in_sample": 49
+ },
+ "buckets": {
+  "tight": {
+   "n": 18,
+   "mean_pp": 0.5727,
+   "median_pp": 0.5893,
+   "hit_rate": 0.6667,
+   "worst_pp": -2.1164,
+   "best_pp": 4.0682
+  },
+  "mid": {
+   "n": 18,
+   "mean_pp": 0.0243,
+   "median_pp": 0.2262,
+   "hit_rate": 0.6111,
+   "worst_pp": -4.4642,
+   "best_pp": 5.1707
+  },
+  "loose": {
+   "n": 47,
+   "mean_pp": 1.5129,
+   "median_pp": 0.9214,
+   "hit_rate": 0.5957,
+   "worst_pp": -4.8288,
+   "best_pp": 15.0465
+  }
+ },
+ "buckets_oos": {
+  "tight": {
+   "n": 1,
+   "mean_pp": 2.7901,
+   "median_pp": 2.7901,
+   "hit_rate": 1.0,
+   "worst_pp": 2.7901,
+   "best_pp": 2.7901
+  },
+  "mid": {
+   "n": 3,
+   "mean_pp": 1.6734,
+   "median_pp": 1.7456,
+   "hit_rate": 1.0,
+   "worst_pp": 1.154,
+   "best_pp": 2.1205
+  },
+  "loose": {
+   "n": 30,
+   "mean_pp": 1.5956,
+   "median_pp": 0.7266,
+   "hit_rate": 0.5333,
+   "worst_pp": -4.8288,
+   "best_pp": 15.0465
+  }
+ },
+ "buckets_causal": {
+  "tight": {
+   "n": 7,
+   "mean_pp": 0.5127,
+   "median_pp": 0.5218,
+   "hit_rate": 0.8571,
+   "worst_pp": -2.1164,
+   "best_pp": 2.7901
+  },
+  "mid": {
+   "n": 10,
+   "mean_pp": 0.6117,
+   "median_pp": 0.6472,
+   "hit_rate": 0.7,
+   "worst_pp": -3.8917,
+   "best_pp": 3.852
+  },
+  "loose": {
+   "n": 42,
+   "mean_pp": 1.3313,
+   "median_pp": 0.7956,
+   "hit_rate": 0.5476,
+   "worst_pp": -4.8288,
+   "best_pp": 15.0465
+  }
+ },
+ "gap_loose_minus_tight_pp": 0.9402,
+ "gap_causal_pp": 0.8186,
+ "ruler": {
+  "prereg": "in-sample fixed terciles (q1=2.0375 q2=2.4342)",
+  "causal": "expanding terciles over strictly past values (min 24)",
+  "causal_monotone": true,
+  "arms_agree_on_sign_and_monotonicity": false,
+  "oos_tight_periods": 1,
+  "note": "the pre-registered cut stopped binding out of sample: funding never got that tight again after 2024, so that arm effectively tests 2020-2023"
+ },
+ "null": {
+  "permutations": 300,
+  "seed": 20261201,
+  "p_gap_at_least_observed": 0.4533,
+  "null_gap_mean_pp": -5.2892,
+  "null_gap_p95_pp": 114.1221
+ },
+ "criteria": {
+  "H1_gap_pp_ge_1": false,
+  "H2_tight_n_ge_30": false,
+  "H3_monotone": false,
+  "thresholds": {
+   "gap_pp": 1.0,
+   "tight_n": 30
+  }
+ },
+ "verdict": "UNDERPOWERED_GAP_BELOW_LINE",
+ "decides": "keep the calendar fixed and close this line (no funding-day timing)",
+ "trials": {
+  "cells_in_batch": 1,
+  "null_draws": 300
+ },
+ "periods": [
+  {
+   "date": "2020-01-03",
+   "end": "2020-02-10",
+   "period_net_pp": -1.1037,
+   "gc001_20d_mean": 2.685,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-02-10",
+   "end": "2020-03-09",
+   "period_net_pp": 1.1551,
+   "gc001_20d_mean": 2.5852,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-03-09",
+   "end": "2020-04-07",
+   "period_net_pp": -1.6847,
+   "gc001_20d_mean": 2.1935,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-04-07",
+   "end": "2020-05-08",
+   "period_net_pp": 1.0794,
+   "gc001_20d_mean": 1.824,
+   "bucket": "loose",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-05-08",
+   "end": "2020-06-05",
+   "period_net_pp": 0.501,
+   "gc001_20d_mean": 1.5577,
+   "bucket": "loose",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-06-05",
+   "end": "2020-07-07",
+   "period_net_pp": 4.6869,
+   "gc001_20d_mean": 1.6755,
+   "bucket": "loose",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-07-07",
+   "end": "2020-08-04",
+   "period_net_pp": 4.0682,
+   "gc001_20d_mean": 2.5667,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-08-04",
+   "end": "2020-09-01",
+   "period_net_pp": 1.0047,
+   "gc001_20d_mean": 2.0023,
+   "bucket": "loose",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-09-01",
+   "end": "2020-09-29",
+   "period_net_pp": -3.514,
+   "gc001_20d_mean": 2.3563,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-09-29",
+   "end": "2020-11-04",
+   "period_net_pp": 0.7013,
+   "gc001_20d_mean": 2.5008,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-11-04",
+   "end": "2020-12-02",
+   "period_net_pp": 1.3746,
+   "gc001_20d_mean": 2.775,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-12-02",
+   "end": "2020-12-30",
+   "period_net_pp": -0.7912,
+   "gc001_20d_mean": 2.4342,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2020-12-30",
+   "end": "2021-01-28",
+   "period_net_pp": 3.609,
+   "gc001_20d_mean": 2.6993,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-01-28",
+   "end": "2021-03-04",
+   "period_net_pp": -1.3698,
+   "gc001_20d_mean": 2.7075,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-03-04",
+   "end": "2021-04-01",
+   "period_net_pp": 0.312,
+   "gc001_20d_mean": 2.1305,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-04-01",
+   "end": "2021-04-30",
+   "period_net_pp": 2.3283,
+   "gc001_20d_mean": 2.0617,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-04-30",
+   "end": "2021-06-02",
+   "period_net_pp": -0.3968,
+   "gc001_20d_mean": 1.9282,
+   "bucket": "loose",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-06-02",
+   "end": "2021-07-01",
+   "period_net_pp": -2.8408,
+   "gc001_20d_mean": 2.3058,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-07-01",
+   "end": "2021-07-29",
+   "period_net_pp": -0.736,
+   "gc001_20d_mean": 2.5545,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-07-29",
+   "end": "2021-08-26",
+   "period_net_pp": 1.5546,
+   "gc001_20d_mean": 2.1797,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-08-26",
+   "end": "2021-09-27",
+   "period_net_pp": 5.1707,
+   "gc001_20d_mean": 2.0705,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-09-27",
+   "end": "2021-11-01",
+   "period_net_pp": -1.4492,
+   "gc001_20d_mean": 2.451,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-11-01",
+   "end": "2021-11-29",
+   "period_net_pp": 1.3109,
+   "gc001_20d_mean": 2.3137,
+   "bucket": "mid",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-11-29",
+   "end": "2021-12-27",
+   "period_net_pp": 1.2611,
+   "gc001_20d_mean": 2.4345,
+   "bucket": "tight",
+   "bucket_causal": null,
+   "in_sample": true
+  },
+  {
+   "date": "2021-12-27",
+   "end": "2022-01-25",
+   "period_net_pp": -2.1164,
+   "gc001_20d_mean": 2.5427,
+   "bucket": "tight",
+   "bucket_causal": "tight",
+   "in_sample": true
+  },
+  {
+   "date": "2022-01-25",
+   "end": "2022-03-01",
+   "period_net_pp": 0.1221,
+   "gc001_20d_mean": 2.8037,
+   "bucket": "tight",
+   "bucket_causal": "tight",
+   "in_sample": true
+  },
+  {
+   "date": "2022-03-01",
+   "end": "2022-03-29",
+   "period_net_pp": 2.7593,
+   "gc001_20d_mean": 2.2492,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": true
+  },
+  {
+   "date": "2022-03-29",
+   "end": "2022-04-28",
+   "period_net_pp": -4.4642,
+   "gc001_20d_mean": 2.1735,
+   "bucket": "mid",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-04-28",
+   "end": "2022-05-31",
+   "period_net_pp": 0.7176,
+   "gc001_20d_mean": 1.9718,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-05-31",
+   "end": "2022-06-29",
+   "period_net_pp": 2.4663,
+   "gc001_20d_mean": 1.6532,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-06-29",
+   "end": "2022-07-27",
+   "period_net_pp": -1.1091,
+   "gc001_20d_mean": 1.9685,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-07-27",
+   "end": "2022-08-24",
+   "period_net_pp": 0.8735,
+   "gc001_20d_mean": 1.7355,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-08-24",
+   "end": "2022-09-22",
+   "period_net_pp": -1.4138,
+   "gc001_20d_mean": 1.5845,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-09-22",
+   "end": "2022-10-27",
+   "period_net_pp": -0.1232,
+   "gc001_20d_mean": 1.6623,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-10-27",
+   "end": "2022-11-24",
+   "period_net_pp": 3.6874,
+   "gc001_20d_mean": 2.0067,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-11-24",
+   "end": "2022-12-22",
+   "period_net_pp": 0.9214,
+   "gc001_20d_mean": 1.8823,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2022-12-22",
+   "end": "2023-01-20",
+   "period_net_pp": 3.852,
+   "gc001_20d_mean": 2.0375,
+   "bucket": "loose",
+   "bucket_causal": "mid",
+   "in_sample": true
+  },
+  {
+   "date": "2023-01-20",
+   "end": "2023-02-24",
+   "period_net_pp": 0.5218,
+   "gc001_20d_mean": 2.8862,
+   "bucket": "tight",
+   "bucket_causal": "tight",
+   "in_sample": true
+  },
+  {
+   "date": "2023-02-24",
+   "end": "2023-03-24",
+   "period_net_pp": -0.3635,
+   "gc001_20d_mean": 2.3345,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": true
+  },
+  {
+   "date": "2023-03-24",
+   "end": "2023-04-24",
+   "period_net_pp": 0.0417,
+   "gc001_20d_mean": 2.3887,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": true
+  },
+  {
+   "date": "2023-04-24",
+   "end": "2023-05-25",
+   "period_net_pp": 0.3824,
+   "gc001_20d_mean": 2.8483,
+   "bucket": "tight",
+   "bucket_causal": "tight",
+   "in_sample": true
+  },
+  {
+   "date": "2023-05-25",
+   "end": "2023-06-26",
+   "period_net_pp": 5.0425,
+   "gc001_20d_mean": 1.9015,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2023-06-26",
+   "end": "2023-07-24",
+   "period_net_pp": 1.5747,
+   "gc001_20d_mean": 2.0213,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2023-07-24",
+   "end": "2023-08-21",
+   "period_net_pp": -1.4413,
+   "gc001_20d_mean": 2.2977,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": true
+  },
+  {
+   "date": "2023-08-21",
+   "end": "2023-09-18",
+   "period_net_pp": -0.1245,
+   "gc001_20d_mean": 1.823,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": true
+  },
+  {
+   "date": "2023-09-18",
+   "end": "2023-10-24",
+   "period_net_pp": -3.8917,
+   "gc001_20d_mean": 2.0492,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": true
+  },
+  {
+   "date": "2023-10-24",
+   "end": "2023-11-21",
+   "period_net_pp": 0.6568,
+   "gc001_20d_mean": 2.581,
+   "bucket": "tight",
+   "bucket_causal": "tight",
+   "in_sample": true
+  },
+  {
+   "date": "2023-11-21",
+   "end": "2023-12-19",
+   "period_net_pp": 0.1403,
+   "gc001_20d_mean": 2.1665,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": true
+  },
+  {
+   "date": "2023-12-19",
+   "end": "2024-01-17",
+   "period_net_pp": 1.232,
+   "gc001_20d_mean": 2.6302,
+   "bucket": "tight",
+   "bucket_causal": "tight",
+   "in_sample": true
+  },
+  {
+   "date": "2024-01-17",
+   "end": "2024-02-22",
+   "period_net_pp": 2.7901,
+   "gc001_20d_mean": 2.481,
+   "bucket": "tight",
+   "bucket_causal": "tight",
+   "in_sample": false
+  },
+  {
+   "date": "2024-02-22",
+   "end": "2024-03-21",
+   "period_net_pp": 2.1205,
+   "gc001_20d_mean": 2.166,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": false
+  },
+  {
+   "date": "2024-03-21",
+   "end": "2024-04-22",
+   "period_net_pp": 8.0278,
+   "gc001_20d_mean": 1.979,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-04-22",
+   "end": "2024-05-23",
+   "period_net_pp": 1.154,
+   "gc001_20d_mean": 2.0962,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": false
+  },
+  {
+   "date": "2024-05-23",
+   "end": "2024-06-21",
+   "period_net_pp": 2.0328,
+   "gc001_20d_mean": 1.773,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-06-21",
+   "end": "2024-07-19",
+   "period_net_pp": -0.0028,
+   "gc001_20d_mean": 1.817,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-07-19",
+   "end": "2024-08-16",
+   "period_net_pp": -1.755,
+   "gc001_20d_mean": 1.9167,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-08-16",
+   "end": "2024-09-13",
+   "period_net_pp": -4.8288,
+   "gc001_20d_mean": 1.8725,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-09-13",
+   "end": "2024-10-22",
+   "period_net_pp": 3.9584,
+   "gc001_20d_mean": 1.8847,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-10-22",
+   "end": "2024-11-19",
+   "period_net_pp": -1.1442,
+   "gc001_20d_mean": 1.947,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-11-19",
+   "end": "2024-12-17",
+   "period_net_pp": 3.3151,
+   "gc001_20d_mean": 1.709,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2024-12-17",
+   "end": "2025-01-15",
+   "period_net_pp": -1.0411,
+   "gc001_20d_mean": 1.7625,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-01-15",
+   "end": "2025-02-20",
+   "period_net_pp": 5.0457,
+   "gc001_20d_mean": 1.8117,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-02-20",
+   "end": "2025-03-20",
+   "period_net_pp": 1.7456,
+   "gc001_20d_mean": 2.2225,
+   "bucket": "mid",
+   "bucket_causal": "mid",
+   "in_sample": false
+  },
+  {
+   "date": "2025-03-20",
+   "end": "2025-04-18",
+   "period_net_pp": 5.8274,
+   "gc001_20d_mean": 1.85,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-04-18",
+   "end": "2025-05-21",
+   "period_net_pp": -1.7868,
+   "gc001_20d_mean": 1.8213,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-05-21",
+   "end": "2025-06-19",
+   "period_net_pp": 1.0182,
+   "gc001_20d_mean": 1.5468,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-06-19",
+   "end": "2025-07-17",
+   "period_net_pp": 2.8468,
+   "gc001_20d_mean": 1.542,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-07-17",
+   "end": "2025-08-14",
+   "period_net_pp": 5.0468,
+   "gc001_20d_mean": 1.6015,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-08-14",
+   "end": "2025-09-11",
+   "period_net_pp": 5.8046,
+   "gc001_20d_mean": 1.3802,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-09-11",
+   "end": "2025-10-17",
+   "period_net_pp": 15.0465,
+   "gc001_20d_mean": 1.2465,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-10-17",
+   "end": "2025-11-14",
+   "period_net_pp": -1.9265,
+   "gc001_20d_mean": 1.447,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-11-14",
+   "end": "2025-12-12",
+   "period_net_pp": -3.6008,
+   "gc001_20d_mean": 1.3687,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2025-12-12",
+   "end": "2026-01-13",
+   "period_net_pp": 6.6943,
+   "gc001_20d_mean": 1.4203,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-01-13",
+   "end": "2026-02-10",
+   "period_net_pp": -0.1721,
+   "gc001_20d_mean": 1.5865,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-02-10",
+   "end": "2026-03-18",
+   "period_net_pp": -1.0257,
+   "gc001_20d_mean": 1.4877,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-03-18",
+   "end": "2026-04-16",
+   "period_net_pp": -2.5055,
+   "gc001_20d_mean": 1.4087,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-04-16",
+   "end": "2026-05-19",
+   "period_net_pp": 2.1079,
+   "gc001_20d_mean": 1.3108,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-05-19",
+   "end": "2026-06-16",
+   "period_net_pp": 2.3113,
+   "gc001_20d_mean": 1.1885,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-06-16",
+   "end": "2026-07-15",
+   "period_net_pp": -1.8096,
+   "gc001_20d_mean": 1.2643,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-07-15",
+   "end": "2026-08-12",
+   "period_net_pp": 2.1668,
+   "gc001_20d_mean": 1.4053,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-08-12",
+   "end": "2026-09-09",
+   "period_net_pp": 0.435,
+   "gc001_20d_mean": 1.3125,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-09-09",
+   "end": "2026-10-15",
+   "period_net_pp": -0.781,
+   "gc001_20d_mean": 1.2883,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  },
+  {
+   "date": "2026-10-15",
+   "end": "2026-11-12",
+   "period_net_pp": -1.4382,
+   "gc001_20d_mean": 1.3408,
+   "bucket": "loose",
+   "bucket_causal": "loose",
+   "in_sample": false
+  }
+ ]
+}
