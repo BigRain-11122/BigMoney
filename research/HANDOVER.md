@@ -1028,3 +1028,15 @@ Open (honest):
 **完成状态**：块面 23 绿/3 红，剩余三红全部 `HUMAN_GAP`（W1 无待跑预注册问题／G6 对端沉默／P1 无 CPU 活可排），本机无可清项=机器算出来的结论而非自述。
 **未完成（如实）**：全量冒烟分离跑至 325 腿 0 FAIL 后仍在后台（`results/_smoke_r2310.out.txt`），本轮不宣称全绿；S6 链（388 腿）未跑；
 对端 12 张单写面只接管了 `strategy_scorecard` 一张；两个计划任务仍是 InteractiveToken（S4U 需提权，carried）。
+
+## 5x 幂等快照 · r2370（2026-12-02 02:5x · bm-c）
+> 覆盖 r2311→r2370（上一条 5x 快照停在 r2310）。
+
+| 产物 | 状态 |
+|---|---|
+| r2370 premium 会话定日族一把修到底：12-01 溢价盘面盘中抓价（513690 记 1.110 vs 收盘 1.1170）被 reconcile 门以 0.63% 硬拒，六张读者面全 STALE → `etf_premium_face fetch --session 2026-12-01 --force` 重抓（NAV 1.1238→1.1313）→ percentile→premium_history(6551 行)→persistence/forward/choice/swap/source_dating 逐层重 derive | 已发布 |
+| r2370 票面重定价：`etf_book_order` 重发 `TICKET-2026-12-01.json`（原票引 11-30 百分位面）→ entry_price/ticket_band/capacity/floor/exec_delta 跟绿 | 已发布 |
+| r2370 `etf_premium_session_delta._basis_drift` 真缺陷：两板 basis 相同(均 CROSS)时无视 `excluded` 已具名直接判「named nowhere」→ 改「未具名才报」，selftest 18/18 | 已修 |
+| r2370 `live_usage_day_words` 补 4 条日词规则（⑩d 重放窗口 start~end + 两行出处、⑥ 时点面句），8 unmapped→0，158 处日期对上，selftest 35/35 | 已修 |
+| r2370 `import_git_coverage` 报两件链依赖脚本不在 git → `scripts/face_input_pin_census.py`、`scripts/limitup_broken_board_t1_legal.py` 入册（后者面 STALE 已 run+write-page） | 已修 |
+| r2370 冒烟同日五轮收敛 45→25→15→15→**12 FAIL（818/830 PASS）**；余 12 条=页面代差族 + verdict 重算族（长期结构性），已写入轮报告下轮指针 | 未完成·如实记 |
