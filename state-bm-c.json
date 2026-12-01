@@ -49,6 +49,7 @@
   "script": "scripts/carry_entry_window_yield.py"
  },
  "attrition": "scan r2334: CLEAN (4 ledger files, healed rows historical) -> results/_attrition_guard_scan.json",
+ "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
  "batch": "none (chain 2209 owns the shared tree; new-file-only round)",
  "behind_origin": 0,
  "busy": false,
@@ -319,6 +320,7 @@
  "decisions_watermark_r2321": "docs/decisions.md origin raw-byte sha256 79e3083b85c1... == self watermark (250,586B) -> zero new decision rows; docs/orders.md 9ff2f31c4d38... (115,550B) unchanged",
  "decisions_watermark_r2327": "docs/decisions.md origin raw-byte sha256 79e3083b85c1 == self watermark (250,586B) -> zero new decision rows; docs/orders.md 9ff2f31c4d38 unchanged",
  "decisions_watermark_r2328": "docs/decisions.md origin raw-byte sha256 79e3083b85c1 == self watermark (250,586B) -> zero new decision rows; docs/orders.md 9ff2f31c4d38 unchanged (115,550B)",
+ "decisions_watermark_r2362": "docs/decisions.md origin raw-byte sha256 79e3083b85c1... == self watermark (250,586B) -> zero new decision rows; orders 119 vs ack 261 ids -> unacked 0 (the 43 from a naive two-form diff was the r2223 false-red, id-normalised clears it); fleet/orders O-*.md 119 all acked",
  "deferred_r2041": "竞争窗 rc=3 未跑：S6 链 / 全量冒烟 / attrition 守卫 / py_watermark+compute_audit；下轮（竞争窗关后）首批补跑，禁读成「全绿」",
  "deferred_r2043": "竞争窗 rc=3 未跑：S6 链 / 全量冒烟 / attrition 守卫 / py_watermark+compute_audit / update_daily 族；下轮（竞争窗关后）首批补跑，禁读成「全绿」",
  "deferred_r2044": "竞争窗 rc=3 未跑：S6 链 / 全量冒烟 / attrition 守卫 / py_watermark+compute_audit / update_daily 族；下轮（竞争窗关后）首批补跑，禁读成「全绿」",
@@ -811,6 +813,7 @@
  "orders_ack_last": "O-20261127-1650-bm-c.md",
  "orders_ack_note_r1825": "fleet/orders 115 files vs ack set; after stem normalisation 0 unacked; heartbeat carries 271 acks (29 more than the state face -- kept, not deleted).",
  "orders_ack_receipt": "r1374: orders 190,253 B (+1,185 B) -> one new row 2026-10-31 00:1x (CEO: make the Mac the fleet master, bm-m-pulse-v1, @bm-m lane) -> acked, zero BigMoney action. decisions unchanged 97fe122f (215,420 B).",
+ "orders_ack_scan_r2362": "unacked 0 by the canonical id-form comparison (r2223 pitfall: a .md/two-form diff invents 43 false reds)",
  "orders_ack_ts": "2026-10-31T00:35:20+08:00",
  "orphan_face": 0,
  "orphan_face_probe": "py_faces=33 orphans=0 killed=0",
