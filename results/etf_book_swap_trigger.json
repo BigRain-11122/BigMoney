@@ -6,7 +6,7 @@
  "inputs": {
   "gap": {
    "path": "results/etf_book_sibling_gap.json",
-   "sha256": "5f4477b09110647b3ffb02e25ce7748abdc70641fe9dc3b8dc94082b3336f83a"
+   "sha256": "d95f4f1959bc695c0ce0730bc3061fa958e1e267172178bb8674b26c88b8157e"
   }
  },
  "criteria": {
@@ -35,12 +35,12 @@
    "sibling_symbol": "530060",
    "sibling_name": "上证指数ETF易方达",
    "index": "LBL:上证指数ETF",
-   "source_verdict": "SWAP_SAVES",
-   "today_gap_pp": 0.7907,
-   "mean_gap_pp": -2.4322,
+   "source_verdict": "GAP_IMMATERIAL",
+   "today_gap_pp": 0.232,
+   "mean_gap_pp": -2.9909,
    "toll_pp": 0.16,
    "today_excess_pp": 3.2229,
-   "window_share": 0.0829,
+   "window_share": 0.0052,
    "percentile": 100.0,
    "expiry": {
     "n_episodes": 1,
@@ -51,9 +51,9 @@
     "p75_sessions": null,
     "max_sessions": null
    },
-   "repeatable_gain_cny": -2170.0,
-   "one_off_gain_cny": 2852.8,
-   "verdict": "ACT_ON_THIS_BAR",
+   "repeatable_gain_cny": null,
+   "one_off_gain_cny": null,
+   "verdict": "NOT_ACTIONABLE",
    "toll_scope": {
     "name": "one_exchange",
     "sides": 2,
@@ -66,16 +66,16 @@
     "trip_is_not_the_threshold": true,
     "why": "the exchange this desk already made is paid whether it acts again or not; an unwind pays the same exchange once more, and that total is a different number"
    },
-   "advice": "this episode is a tail of the pair's own history and either heals inside one rebalancing grid or was never healed inside the panel -- the one-off part does not wait for the next decision bar",
+   "advice": "the gap does not clear the toll of making the exchange (0.16 pp, 2 sides): swapping would pay more to move than it saves, so the trigger is the gap itself (re-read on the next decision bar; the whole manoeuvre is 0.32 pp (4 sides -- the unwind pays the exchange again))",
    "why": ""
   }
  ],
  "verdict_counts": {
-  "ACT_ON_THIS_BAR": 1
+  "NOT_ACTIONABLE": 1
  },
- "repeatable_gain_cny": -2170.0,
- "one_off_gain_cny": 2852.8,
- "recheck_rule": "act on this bar: the one-off part of 2,853 CNY is unmeasured -- no comparable episode in the panel ever healed, so nothing here says the window waits. After execution the only number that can bring the decision back is the toll of the exchange it would have to make: re-read this face on the next decision bar, and act again only if a pair's gap exceeds 0.16 pp (2 sides x 8 bp). Getting the book back where it came from pays that same exchange once more, so the whole manoeuvre is 0.32 pp (4 sides) -- that number answers 'did the discount pay for the trip', never 'may I act'.",
+ "repeatable_gain_cny": 0.0,
+ "one_off_gain_cny": 0.0,
+ "recheck_rule": "nothing to act on: no pair clears the toll of the exchange. After execution the only number that can bring the decision back is the toll of the exchange it would have to make: re-read this face on the next decision bar, and act again only if a pair's gap exceeds 0.16 pp (2 sides x 8 bp). Getting the book back where it came from pays that same exchange once more, so the whole manoeuvre is 0.32 pp (4 sides) -- that number answers 'did the discount pay for the trip', never 'may I act'.",
  "caveats": [
   "the trigger is priced in pp of notional and compared against the toll of ONE exchange (0.16 pp, 2 sides) only; the whole manoeuvre (0.32 pp, 4 sides) is published next to it and is never the threshold. It does not price tracking difference, fee, size or FX-hedge policy between the two tickers",
   "episode lengths are measured on the reconstructed gap, which inherits the single IOPV anchor of the gap face; censored episodes are reported, never scored as zero",
