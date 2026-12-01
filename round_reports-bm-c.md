@@ -5343,3 +5343,11 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 
 - 本地未达 origin commit 数 = 0 → 提交后按 push+ls-tree 自证。
 - 下轮指针：① 冒烟 831 腿全绿确认，红了先修红 ② 若 `data/repo_daily` 由 bm-a 补齐，改用逆回购利率重算现金腿并把两种读法并列印 ③ 该面进 CEO 页需 bm-a 侧接线。
+
+**修红与自捕（2026-12-02T06:48:26+08:00）**：新腿把链腿表推进一个条目后，`chain_contract_word_audit` 的 live 列立刻 STALE（r1934 族）——重 derive 后 `--check` ok:true、n_legs=441/writer 185/0 permanent red。全量冒烟跑到 870 腿出 4 红（3 唯一），同根＝面推进到 2026-12-01 而读者停在 11-30：`entry_gate` 0.27→0.25（重 derive 后 ticket 随之重建一致，ratio 8.4=462/55）、`bets_face` 2.2→2.3（页 rebuild 后逐字引用）、`ORDER-2026-12-01.md` 同步印"容量这一轴"。逐条复验：卡片印 462/55 与 "number of names the book is allowed to hold"。
+
+**第二枚自捕**：页面 rebuild 后 `day_delta` 报 STALE（`LIVE-BOOK-20261201.json moved since this face priced it`）——正是 r1311"记录输入指纹的面，输入一动就陈旧"，重 derive 后 `check OK: verdict=DATA_ADVANCED moved=2119 unexplained=0`。两条都是本轮自己的动作造的红，已当轮修，不是缺陷。
+
+**PAGE_MIXES_BARS（未修，如实）**：CEO 页 74 个带日期节里 53 节在本日，21 节落后（最旧 `alias_census` 落后 10 个交易日），4 节无日期——即 r2370 记的"页面代差族"，需逐个重 derive 上游面，本轮窗口不够。
+
+**全量冒烟复位（2026-12-02T07:06:08+08:00）**：831 腿 / **833 PASS / 0 FAIL / 0 UNVERIFIED**，wall clock 891.4s（四次跑：870 腿 4 红 → 3 红 → 1 红 → 全绿，每条红都当轮定位并修，无一条留到下轮）。

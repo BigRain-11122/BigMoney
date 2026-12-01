@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-02T00:47:32+0800",
+ "generated": "2026-12-02T06:09:02+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "2fa604a126731984544f18ecb9a2c797015e08c0a616fd4c70e2a1c453c73993",
- "n_legs": 440,
- "n_writer_legs": 184,
+ "chain_sha256": "f4b35a77873e7cd0e1e82d2ecc1ad2eeb7110d40aae7c6e822dc25641b43aec8",
+ "n_legs": 441,
+ "n_writer_legs": 185,
  "n_candidates": 14,
  "n_probed": 14,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 22.8,
+ "elapsed_sec": 28.1,
  "rows": [
   {
    "leg": "etf_book_fill_venue",
@@ -130,7 +130,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "����Ҫ **0.456630**�����ֻ�� **0.431646**���� 2.50pp�������ŵ�������� **39 �� + 42 �� + 26 �� + 45 �� + 29 ��**�������Եļ��۳� **24,929.20 Ԫ**�� ���Ȳ���**һ��**������˵��� **513690**��513690 �Ķ���ϵ� **0.0075pp** �͹�������һ�֣�����ÿ����Ҫ 0.0198~0.0863pp��"
+   "first_line": "规则要 **0.456630**、额度只给 **0.431646**（差 2.50pp）：这张单因此少买 **39 手 + 42 手 + 26 手 + 45 手 + 29 手**，按各自的价折成 **24,929.20 元**。 想先补回**一手**，最便宜的是 **513690**：513690 的额度上调 **0.0075pp** 就够买它那一手，其余每名各要 0.0198~0.0863pp。"
   },
   {
    "leg": "sibling_entry",
