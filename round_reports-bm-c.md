@@ -5062,3 +5062,31 @@ CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集�
 
 - watermark：绿（red=false）。**孤儿面=0**（py_faces=4, resident=2）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 空闲 0 重叠写）→ 按 r2223 接手其遗产。S6 链本轮未跑全量（388 腿，单窗装不下）；死窗遗留的 S6 再生面与 2026-11-30 bar 一并收敛提交（2408 件，剔除 .bak/_probe/临时件 9 枚）。
 - 未完成（如实记）：全量冒烟未跑（~950s）；Money02/data/lhb 与 firm/traders 仍有未提交改动（Money02 属铁律不动面，traders 待下轮随 S6 提交）。
+
+## r2353 2026-12-01T09:28:44+0800 (bm-c)
+
+**当前活**：把 r2351 缺口面里最强的一格（涨停次日低开 >2%）放到 A股 T+1 与成本×3 下重算——那一格的钱到底能不能拿到手。
+**最近实物**：`research/LIMITUP_GAPDOWN_T1.md` + `results/limitup_gapdown_t1_rule.json` + `scripts/limitup_gapdown_t1_rule.py`（selftest 11/11·链腿 rc0·2026-12-01T09:28:44+0800）
+**下个里程碑**：回补 work bank 供货（新卡须过 bench_power 预判、不与已答卷重复），让调度器有活可领，窗 ≤48h。
+
+### 本轮做了什么（2 分·可跑面）
+
+* 新面 `scripts/limitup_gapdown_t1_rule.py`：同一批 20,413 个事件，三条腿 =「当日开→当日收」（census 原腿，**T+1 下不可执行**）/「开→次日开」（最早合法出场）/「开→次日收」（持一整个会话）；每腿两边各收一次成本，x1 与 x3 两臂；对照臂=同一交易日、同缺口桶、当天没涨停的普通票。判词五门前置冻结（G1 x1 净正 / G2 x3 净正 / G3 胜过对照 x3 / G4 正收益年 ≥60% / G5 剔掉最好年份仍正）。
+* **新读数（钱）**：`+0.90%`（同一会话往返，x1）**是拿不到的价格**。合法化之后：开→次日开 **-0.53%**（x1）/ **-1.05%**（x3），中位 -0.93%，胜率 42.55%；开→次日收 -0.03% / -0.55%。对照臂同腿 -1.56%，也就是涨停标签只值 +1.03pp——**它不是让这格赚钱，只是让它少亏一点**。
+* **统计口径纠偏**：逐事件 t=40.6 是把聚簇的票当成独立抽样；按交易日等权篮子的 t 是 **-0.72**（x1，开→次日开）。
+* **分代（20160101 为界·结构边界非调参，逐年表同页可自行挪线）**：2016 年前 5,393 个事件日 **+0.07%**（x1）/ -0.46%（x3），23 年里 17 年正；2016 年起 15,020 个事件日 **-0.74%**（x1）/ -1.26%（x3），**11 年 0 年正**。结论：低开反包的钱在 2016 ∉ 之后已经没有了，census 的头条是两个错误的合成——一个不可执行的出场 + 一个已经消失的年代。
+* **判词**：REJECT（未过 G1/G2/G4/G5；G3 过）。所以这一格**不进预注册**，省掉一次注定烧钱的批。
+
+### 验证证据
+
+* selftest 11/11：三腿几何（+1.2354/+3.8219/+4.1062 与 x3 3.4219 逐位可算）、T+1 位移负控（合法腿必须≠非法腿）、篮子落在买入会话（不是 t）、五门在单事件面板上的行为、页面漂移负控（手改 +3.82%→+3.92% 必被抓）。
+* `run` 3.1s；`--check` rc0；**面板毒化负控**：把面里的 last_bar 改成 20261127 → `STALE panel moved: face priced 20261127, panel is 20261130` rc3（承 r1935：守卫要问面板，不是问自己的页）。
+* 接线：`Tools/s6_chain_bmc.py` 新增腿 `limitup_gapdown_t1_rule`（check→run），`--only=limitup_gapdown_t1_rule 2353` = **1/1 rc0·0.9s**。
+* watermark 绿（red=false）；饱和引擎 rc0（engine_alive=true, queue_depth=0）；py_watermark verdict=insufficient_history 且四个工作桶全 0（板空=合法 idle）；attrition_ledger_guard CLEAN（4 账本·3 处历史缩行 healed）；**孤儿面=0**（py_faces=4, resident=2）；同宿主竞争探针 **rc0 CLEAN**（peer pid 52748 存活但空闲，0 重叠写）。
+* 决策水位：`docs/decisions.md` origin blob 250,586B sha `79e3083b85c1…` == state 自持水位（零新行）；`docs/orders.md` 115,550B sha `9ff2f31c4d38…` 未变。`fleet/orders` 119 件 vs ack 337 → **unacked=0**；`fleet/inbox` 空。
+* S7：Bigmoney-IterationLoop 幂等（pin=0 no-op）；Bigmoney-LoopWatchdog 重建但 **S4U 翻转仍被拒（拒绝访问）**＝已知需提权面；pre-commit / pre-push 两爪重装 MATCH。
+
+### 未完成（如实记）
+
+* work bank **供货仍空**：bank 21 张 = 19 已答 + 2 blocked，r2238 提案里唯一那张卡已在册，`--apply` 无可合并（mergeable_now=False）——补货是下一轮的主活。
+* S6 尾段本轮未推进（r2342 的 `Tools/s6_chain_resume.py` 是下次净窗的工具）；**全量冒烟未跑**（~950s 单窗装不下）。

@@ -1,0 +1,500 @@
+{
+ "face": "limitup_gapdown_t1_rule",
+ "evidence_cutoff": "2026-11-30",
+ "generated": "2026-12-01T09:24:14+0800",
+ "panel": {
+  "path": "data/cache/p1c_local",
+  "bars": 8775,
+  "symbols": 5221,
+  "first_bar": "19901219",
+  "last_bar": "20261130",
+  "meta_cutoff": "2026-11-30"
+ },
+ "event_rule": "close-at-limit at t, fillable open at t+1 (no one-word next day), gap open[t+1]/close[t]-1 < -2.0%",
+ "legs": [
+  "same_session",
+  "next_open",
+  "next_close"
+ ],
+ "executability": {
+  "same_session": "NOT_EXECUTABLE: A-share T+1 -- bought at the open, cannot be sold in the same session",
+  "next_open": "EXECUTABLE: buy open[t+1], sell open[t+2] (earliest legal exit)",
+  "next_close": "EXECUTABLE: buy open[t+1], sell close[t+2] (one session held)"
+ },
+ "cost_one_side_bp": 13.041,
+ "cost_round_trip_bp": 26.082,
+ "cost_arms": {
+  "x1": 1.0,
+  "x3": 3.0
+ },
+ "n_events": 20413,
+ "n_control": 20413,
+ "per_event": {
+  "same_session": {
+   "n": 20413,
+   "net_pct": 0.9046,
+   "se_pct": 0.0421,
+   "net_pct_x3": 0.3829,
+   "median_pct": -0.0056,
+   "win_pct": 49.97,
+   "share_exit_at_limit_pct": 4.91,
+   "net_pct_excl_limit_exit": 0.1713
+  },
+  "next_open": {
+   "n": 20330,
+   "net_pct": -0.5281,
+   "se_pct": 0.0501,
+   "net_pct_x3": -1.0498,
+   "median_pct": -0.9337,
+   "win_pct": 42.55,
+   "share_exit_at_limit_pct": 6.89,
+   "net_pct_excl_limit_exit": -0.955
+  },
+  "next_close": {
+   "n": 20330,
+   "net_pct": -0.0267,
+   "se_pct": 0.0602,
+   "net_pct_x3": -0.5484,
+   "median_pct": -0.617,
+   "win_pct": 46.32,
+   "share_exit_at_limit_pct": 6.89,
+   "net_pct_excl_limit_exit": -1.1442
+  }
+ },
+ "control": {
+  "same_session": {
+   "n": 20413,
+   "net_pct": -1.374,
+   "se_pct": 0.0371,
+   "net_pct_x3": -1.8957,
+   "median_pct": -1.2621,
+   "win_pct": 39.79,
+   "share_exit_at_limit_pct": 0.95,
+   "net_pct_excl_limit_exit": -1.5241
+  },
+  "next_open": {
+   "n": 20355,
+   "net_pct": -1.5598,
+   "se_pct": 0.0406,
+   "net_pct_x3": -2.0814,
+   "median_pct": -1.4274,
+   "win_pct": 39.77,
+   "share_exit_at_limit_pct": 2.96,
+   "net_pct_excl_limit_exit": -1.6879
+  },
+  "next_close": {
+   "n": 20355,
+   "net_pct": -1.1341,
+   "se_pct": 0.0486,
+   "net_pct_x3": -1.6557,
+   "median_pct": -1.273,
+   "win_pct": 41.95,
+   "share_exit_at_limit_pct": 2.96,
+   "net_pct_excl_limit_exit": -1.5464
+  }
+ },
+ "portfolio": {
+  "same_session": {
+   "x1": {
+    "days": 4151,
+    "sessions": 8775,
+    "mean_pct": 0.6306,
+    "annual_pct": 157.66,
+    "vol_annual_pct": 47.79,
+    "sharpe": 3.299,
+    "t_day": 19.54,
+    "max_drawdown_pct": -53.33
+   },
+   "x3": {
+    "days": 4151,
+    "sessions": 8775,
+    "mean_pct": 0.3839,
+    "annual_pct": 95.96,
+    "vol_annual_pct": 47.05,
+    "sharpe": 2.039,
+    "t_day": 12.08,
+    "max_drawdown_pct": -61.05
+   }
+  },
+  "same_session_control": {
+   "x1": {
+    "days": 2018,
+    "sessions": 8775,
+    "mean_pct": 0.0898,
+    "annual_pct": 22.45,
+    "vol_annual_pct": 28.65,
+    "sharpe": 0.784,
+    "t_day": 4.64,
+    "max_drawdown_pct": -46.74
+   },
+   "x3": {
+    "days": 2018,
+    "sessions": 8775,
+    "mean_pct": -0.0302,
+    "annual_pct": -7.54,
+    "vol_annual_pct": 28.55,
+    "sharpe": -0.264,
+    "t_day": -1.57,
+    "max_drawdown_pct": -99.1
+   }
+  },
+  "next_open": {
+   "x1": {
+    "days": 4138,
+    "sessions": 8775,
+    "mean_pct": -0.0263,
+    "annual_pct": -6.58,
+    "vol_annual_pct": 54.3,
+    "sharpe": -0.121,
+    "t_day": -0.72,
+    "max_drawdown_pct": -100.0
+   },
+   "x3": {
+    "days": 4138,
+    "sessions": 8775,
+    "mean_pct": -0.2723,
+    "annual_pct": -68.08,
+    "vol_annual_pct": 54.49,
+    "sharpe": -1.249,
+    "t_day": -7.4,
+    "max_drawdown_pct": -100.0
+   }
+  },
+  "next_open_control": {
+   "x1": {
+    "days": 2011,
+    "sessions": 8775,
+    "mean_pct": -0.0812,
+    "annual_pct": -20.3,
+    "vol_annual_pct": 32.6,
+    "sharpe": -0.623,
+    "t_day": -3.69,
+    "max_drawdown_pct": -99.99
+   },
+   "x3": {
+    "days": 2011,
+    "sessions": 8775,
+    "mean_pct": -0.2008,
+    "annual_pct": -50.19,
+    "vol_annual_pct": 33.03,
+    "sharpe": -1.52,
+    "t_day": -9.0,
+    "max_drawdown_pct": -100.0
+   }
+  },
+  "next_close": {
+   "x1": {
+    "days": 4138,
+    "sessions": 8775,
+    "mean_pct": 0.1994,
+    "annual_pct": 49.84,
+    "vol_annual_pct": 65.72,
+    "sharpe": 0.758,
+    "t_day": 4.49,
+    "max_drawdown_pct": -97.53
+   },
+   "x3": {
+    "days": 4138,
+    "sessions": 8775,
+    "mean_pct": -0.0466,
+    "annual_pct": -11.66,
+    "vol_annual_pct": 65.64,
+    "sharpe": -0.178,
+    "t_day": -1.05,
+    "max_drawdown_pct": -100.0
+   }
+  },
+  "next_close_control": {
+   "x1": {
+    "days": 2011,
+    "sessions": 8775,
+    "mean_pct": 0.005,
+    "annual_pct": 1.26,
+    "vol_annual_pct": 41.36,
+    "sharpe": 0.03,
+    "t_day": 0.18,
+    "max_drawdown_pct": -99.41
+   },
+   "x3": {
+    "days": 2011,
+    "sessions": 8775,
+    "mean_pct": -0.1145,
+    "annual_pct": -28.63,
+    "vol_annual_pct": 41.49,
+    "sharpe": -0.69,
+    "t_day": -4.09,
+    "max_drawdown_pct": -100.0
+   }
+  }
+ },
+ "years_next_open_x1": {
+  "1991": {
+   "event_days": 3,
+   "sum_pct": 15.884
+  },
+  "1992": {
+   "event_days": 12,
+   "sum_pct": 108.574
+  },
+  "1993": {
+   "event_days": 10,
+   "sum_pct": 31.523
+  },
+  "1994": {
+   "event_days": 52,
+   "sum_pct": -31.931
+  },
+  "1995": {
+   "event_days": 43,
+   "sum_pct": 72.001
+  },
+  "1996": {
+   "event_days": 82,
+   "sum_pct": 102.306
+  },
+  "1997": {
+   "event_days": 23,
+   "sum_pct": 84.096
+  },
+  "1998": {
+   "event_days": 11,
+   "sum_pct": -6.742
+  },
+  "1999": {
+   "event_days": 17,
+   "sum_pct": -19.274
+  },
+  "2000": {
+   "event_days": 19,
+   "sum_pct": 50.437
+  },
+  "2001": {
+   "event_days": 7,
+   "sum_pct": 12.257
+  },
+  "2002": {
+   "event_days": 13,
+   "sum_pct": -18.798
+  },
+  "2003": {
+   "event_days": 3,
+   "sum_pct": -22.169
+  },
+  "2004": {
+   "event_days": 17,
+   "sum_pct": -32.315
+  },
+  "2005": {
+   "event_days": 42,
+   "sum_pct": 8.757
+  },
+  "2006": {
+   "event_days": 59,
+   "sum_pct": 14.48
+  },
+  "2007": {
+   "event_days": 121,
+   "sum_pct": 175.617
+  },
+  "2008": {
+   "event_days": 156,
+   "sum_pct": 78.446
+  },
+  "2009": {
+   "event_days": 124,
+   "sum_pct": 94.039
+  },
+  "2010": {
+   "event_days": 117,
+   "sum_pct": -8.596
+  },
+  "2011": {
+   "event_days": 96,
+   "sum_pct": 29.611
+  },
+  "2012": {
+   "event_days": 110,
+   "sum_pct": 72.281
+  },
+  "2013": {
+   "event_days": 153,
+   "sum_pct": 27.784
+  },
+  "2014": {
+   "event_days": 152,
+   "sum_pct": 33.607
+  },
+  "2015": {
+   "event_days": 209,
+   "sum_pct": 134.392
+  },
+  "2016": {
+   "event_days": 194,
+   "sum_pct": -29.141
+  },
+  "2017": {
+   "event_days": 203,
+   "sum_pct": -39.402
+  },
+  "2018": {
+   "event_days": 221,
+   "sum_pct": -137.631
+  },
+  "2019": {
+   "event_days": 232,
+   "sum_pct": -94.53
+  },
+  "2020": {
+   "event_days": 235,
+   "sum_pct": -171.641
+  },
+  "2021": {
+   "event_days": 238,
+   "sum_pct": -77.85
+  },
+  "2022": {
+   "event_days": 241,
+   "sum_pct": -148.311
+  },
+  "2023": {
+   "event_days": 230,
+   "sum_pct": -130.993
+  },
+  "2024": {
+   "event_days": 239,
+   "sum_pct": -206.861
+  },
+  "2025": {
+   "event_days": 240,
+   "sum_pct": -119.66
+  },
+  "2026": {
+   "event_days": 214,
+   "sum_pct": -81.347
+  }
+ },
+ "gates": {
+  "gates": {
+   "G1_net_at_x1": false,
+   "G2_net_at_x3": false,
+   "G3_beats_control_x3": true,
+   "G4_year_share": false,
+   "G5_drop_best_year": false
+  },
+  "year_share_positive": 0.5,
+  "years_qualifying": 26,
+  "g3_note": null,
+  "g5_note": "best year 2007 removed (+175.617%)",
+  "passed": false,
+  "failed": [
+   "G1_net_at_x1",
+   "G2_net_at_x3",
+   "G4_year_share",
+   "G5_drop_best_year"
+  ]
+ },
+ "control_rule": "same sessions as the events, gap in the census bucket 0 (-inf,-2), did not limit up at t, next day not one-word; SEED 20261201",
+ "caveats": [
+  "Panel is today's listed universe: delisted names are absent, so the event count is a floor and the tail is cleaner than it was.",
+  "ST names' 5% band is invisible here; they are missing from the event set rather than mis-tagged.",
+  "The control is a same-session random draw, not a same-industry draw; a sector-wide gap-down day can still make the bucket look like skill.",
+  "next_open charges two sides for a one-session hold, which is conservative rather than exact (no stamp duty on ETFs, 5bp on the sell side for shares only).",
+  "The exit-at-limit split is hindsight: it measures how much of the mean is a lottery nobody can select at the open."
+ ],
+ "era_split": {
+  "split_ymd": 20160101,
+  "eras": {
+   "pre_2016": {
+    "event_days": 5393,
+    "next_open": {
+     "n": 5343,
+     "net_pct": 0.065,
+     "se_pct": 0.0954,
+     "net_pct_x3": -0.4566,
+     "median_pct": -0.2608,
+     "win_pct": 46.57,
+     "share_exit_at_limit_pct": 5.9,
+     "net_pct_excl_limit_exit": -0.2592
+    },
+    "next_open_portfolio": {
+     "days": 1651,
+     "sessions": 8775,
+     "mean_pct": 0.1147,
+     "annual_pct": 28.67,
+     "vol_annual_pct": 39.18,
+     "sharpe": 0.732,
+     "t_day": 4.33,
+     "max_drawdown_pct": -61.89
+    },
+    "next_open_years_positive": "17/23",
+    "next_close": {
+     "n": 5343,
+     "net_pct": 0.6515,
+     "se_pct": 0.1167,
+     "net_pct_x3": 0.1299,
+     "median_pct": 0.0553,
+     "win_pct": 50.33,
+     "share_exit_at_limit_pct": 5.9,
+     "net_pct_excl_limit_exit": -0.2939
+    },
+    "next_close_portfolio": {
+     "days": 1651,
+     "sessions": 8775,
+     "mean_pct": 0.1755,
+     "annual_pct": 43.88,
+     "vol_annual_pct": 49.03,
+     "sharpe": 0.895,
+     "t_day": 5.3,
+     "max_drawdown_pct": -76.97
+    },
+    "next_close_years_positive": "16/23"
+   },
+   "post_2016": {
+    "event_days": 15020,
+    "next_open": {
+     "n": 14987,
+     "net_pct": -0.7396,
+     "se_pct": 0.0587,
+     "net_pct_x3": -1.2612,
+     "median_pct": -1.1998,
+     "win_pct": 41.12,
+     "share_exit_at_limit_pct": 7.25,
+     "net_pct_excl_limit_exit": -1.2066
+    },
+    "next_open_portfolio": {
+     "days": 2487,
+     "sessions": 8775,
+     "mean_pct": -0.141,
+     "annual_pct": -35.25,
+     "vol_annual_pct": 37.49,
+     "sharpe": -0.94,
+     "t_day": -5.57,
+     "max_drawdown_pct": -100.0
+    },
+    "next_open_years_positive": "0/11",
+    "next_close": {
+     "n": 14987,
+     "net_pct": -0.2685,
+     "se_pct": 0.0701,
+     "net_pct_x3": -0.7902,
+     "median_pct": -0.9131,
+     "win_pct": 44.89,
+     "share_exit_at_limit_pct": 7.25,
+     "net_pct_excl_limit_exit": -1.4518
+    },
+    "next_close_portfolio": {
+     "days": 2487,
+     "sessions": 8775,
+     "mean_pct": 0.0238,
+     "annual_pct": 5.96,
+     "vol_annual_pct": 43.79,
+     "sharpe": 0.136,
+     "t_day": 0.81,
+     "max_drawdown_pct": -97.53
+    },
+    "next_close_years_positive": "8/11"
+   }
+  }
+ },
+ "summary": "The census bucket is real but not spendable as published: same-session round trip nets +0.90% (illegal under T+1). Held overnight to the next open it nets -0.53% at cost x1 and -1.05% at cost x3; held one full session it nets -0.03%. An ordinary name that gapped the same nets -1.56% on the same overnight leg, so the limit-up label is worth +1.03pp. Daily-basket t=-0.72 (the per-event t was inflated by clustering). Verdict REJECT on G1_net_at_x1, G2_net_at_x3, G4_year_share, G5_drop_best_year."
+}

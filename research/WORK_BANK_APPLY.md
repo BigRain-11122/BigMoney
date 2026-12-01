@@ -1,4 +1,4 @@
-# 银行补卡：可以补，但不是补这三张（2026-11-30）
+# 银行补卡：可以补，但不是补这三张（2026-12-01）
 
 面：`results/work_bank_apply.json` · 脚本：`scripts/work_bank_apply.py` · 数字由数据渲染，`--check` 逐字比对
 
@@ -40,7 +40,7 @@ r2233 在 01:14 写下三张卡后没有合入（当时本树有另一宿主在�
 
 ## 口径
 
-- 银行 `research/WORK-BANK.json`（sha256 `d9c1f013f343…`）· 队列 `research/BENCH-QUEUE.json`（32 格）
+- 银行 `research/WORK-BANK.json`（sha256 `f143ae46dc07…`）· 队列 `research/BENCH-QUEUE.json`（32 格）
 - 供给判词不是本面算的：直接调 `work_bank_supply_truth.build()`（该面自己的算术）。
 - MDE = 1.96 × 目标波动 / √样本年数（`scripts/bench_power.mde`，与本行其余闸同一块尺子）。
 - 卡的样本年数取卡自己声明的 `sample_years`；没声明就先从窗文里解，解不出判 `UNMEASURED_SAMPLE`——**不替它猜一个样本量**。

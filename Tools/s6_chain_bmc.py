@@ -617,6 +617,16 @@ LEGS = [
     ("astock_resid_veto_layer",
      ["python", "scripts/astock_resid_veto_layer.py", "check"],
      ["python", "scripts/astock_resid_veto_layer.py", "run"]),
+    # r2353: r2351 published the gap-cut census (the strongest bucket: a limit-up name
+    # that opens >2% below the previous close nets +0.90%/session) and stopped there.
+    # That leg is a same-session round trip, which an A-share T+1 account cannot own, and
+    # its per-event t=40.6 counts clustered names as independent draws. This face prices
+    # the legal exit, the daily basket and the era split, and its probe asks the PANEL
+    # (not its own page) whether it is old -- the r1935 shape, so a new bar re-runs it
+    # instead of leaving a stale verdict that reads like a fresh one.
+    ("limitup_gapdown_t1_rule",
+     ["python", "scripts/limitup_gapdown_t1_rule.py", "--check"],
+     ["python", "scripts/limitup_gapdown_t1_rule.py", "run"]),
     ("update_etf_daily", ["python", "scripts/update_etf_daily.py", "--takeover"]),
     # The wide panel (1,724 files) is the price universe of every ETF study and of
     # the production book, but its refresh leg was never wired in: r1257 pulled it
