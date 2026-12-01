@@ -313,8 +313,6 @@ def selftest() -> int:
     legs.append(("net = gross - cost + carry", abs(arm["net_cum_pp"] - (arm["gross_cum_pp"] - arm["cost_pp"] + arm["carry_pp"])) < SAVE_TOL))
     legs.append(("no actions means no toll", quiet["cost_pp"] == 0.0))
     legs.append(("an unpriced action is named, not charged", arm["chain"][0]["unpriced_actions"] == []))
-    bad = dir()
-    del bad
     ok = sum(1 for _, v in legs if v)
     for name, v in legs:
         print(("PASS " if v else "FAIL ") + name)
