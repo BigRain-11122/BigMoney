@@ -37,6 +37,7 @@ Usage:
     python scripts/etf_book_premium_percentile.py selftest
 """
 import argparse
+import datetime as _dt
 import json
 import os
 import sys
@@ -542,6 +543,33 @@ def gate(ticket, face, prices_by_code):
                            "prem_half_step_p": PREM_HALF_STEP_P}}
 
 
+# r2358: the board is a REALTIME print (scripts/etf_premium_face.py will not capture
+# today's board before the same 15:30 cutoff), while this panel is built from settled
+# closes. Between the open and the close the gate's only possible answer on today's
+# board is "no leg could be compared" -- so refusing here made the face red every
+# trading morning (12-01 13:19: rc=2), and publishing would print an intraday print as
+# a settled close. It is a WAIT. Only that one fail is waived: a panel that disagrees
+# on a settled session keeps its refusal.
+CLOSE_CUTOFF = (15, 30)
+
+
+def preclose_wait(g, now=None):
+    """(bool, why): the board prints today and the panel cannot have today's close yet."""
+    if not g or g.get("ok"):
+        return False, ""
+    fails = [str(x) for x in (g.get("fails") or [])]
+    if len(fails) != 1 or "no leg could be compared" not in fails[0]:
+        return False, ""
+    session = str(g.get("session") or "")
+    now = now or _dt.datetime.now()
+    today = str(os.environ.get("BIGMONEY_TODAY") or "") or now.strftime("%Y-%m-%d")
+    if session != today or (now.hour, now.minute) >= CLOSE_CUTOFF:
+        return False, ""
+    return True, ("the board is printing %s (a %02d:%02d intraday print) and the price "
+                  "panel has no settled close for that session yet"
+                  % (session, now.hour, now.minute))
+
+
 def build(ticket, face, fetch=True, today=None):
     order = (ticket.get("ticket") or {}).get("order") or []
     session, session_field = ticket_session(ticket)
@@ -786,6 +814,11 @@ def run(fetch=True):
     out["ticket"]["path"] = os.path.relpath(path, ROOT)
     out["premium_face"] = os.path.relpath(fpath, ROOT) if fpath else None
     if not out["gate"]["ok"]:
+        _wait, _why = preclose_wait(out["gate"])
+        if _wait:
+            print("WAIT: %s -- nothing published; the face keeps its last settled session"
+                  % _why)
+            return 0
         print(json.dumps({"gate": out["gate"]}, ensure_ascii=False, indent=1))
         print("REFUSING TO PUBLISH: the panel does not reconcile with the published board")
         return 2
@@ -1002,6 +1035,31 @@ def selftest():
         "a premium that is not price/iopv blocks publication")
     chk(not gate(ticket={}, face=None, prices_by_code={})["ok"],
         "no face at all blocks publication")
+
+    # r2358: a pre-close board cannot be reconciled with a panel of settled closes.
+    # That is a WAIT -- and only for that one reason, never for a disagreement.
+    _g0 = {"ok": False, "session": "2026-01-05",
+           "fails": ["no leg could be compared against the board (session 2026-01-05)"]}
+    _env_was = os.environ.get("BIGMONEY_TODAY")
+    os.environ["BIGMONEY_TODAY"] = "2026-01-05"
+    try:
+        chk(preclose_wait(_g0, _dt.datetime(2026, 1, 5, 10, 11))[0],
+            "a pre-close board with nothing to compare is a WAIT, not a refusal")
+        chk(not preclose_wait(_g0, _dt.datetime(2026, 1, 5, 15, 31))[0],
+            "the same board after the close is still a refusal")
+        _g1 = {"ok": False, "session": "2026-01-05",
+               "fails": ["price panel 159501 2026-01-05 = 1.1000 vs board 1.3000 (18.18%)",
+                         "no leg could be compared against the board (session 2026-01-05)"]}
+        chk(not preclose_wait(_g1, _dt.datetime(2026, 1, 5, 10, 11))[0],
+            "a disagreement on a settled leg is never waived into a wait")
+        _g2 = dict(_g0, session="2026-01-02")
+        chk(not preclose_wait(_g2, _dt.datetime(2026, 1, 5, 10, 11))[0],
+            "an older board session is not today's print, so it is still a refusal")
+    finally:
+        if _env_was is None:
+            os.environ.pop("BIGMONEY_TODAY", None)
+        else:
+            os.environ["BIGMONEY_TODAY"] = _env_was
 
     # The board publishes premium_pct to 4 decimals of a percent. A reader that
     # re-derives the CNY figure from that published number can be off by half of

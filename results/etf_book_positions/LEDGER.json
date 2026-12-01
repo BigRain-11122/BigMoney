@@ -724,9 +724,9 @@
    "bar": "2026-11-30",
    "kind": "execution",
    "ticket": "TICKET-2026-11-30.json",
-   "k": 0.431272,
-   "risk_book_cny": 431271.9,
-   "cash_cny": 568728.1,
+   "k": 0.43134,
+   "risk_book_cny": 431339.9,
+   "cash_cny": 568660.1,
    "holdings": [
     {
      "symbol": "159519",
@@ -741,6 +741,12 @@
      "amount_cny": 86226.3
     },
     {
+     "symbol": "510760",
+     "lots": 673,
+     "price": 1.282,
+     "amount_cny": 86278.6
+    },
+    {
      "symbol": "512040",
      "lots": 724,
      "price": 1.192,
@@ -751,28 +757,11 @@
      "lots": 778,
      "price": 1.109,
      "amount_cny": 86280.2
-    },
-    {
-     "symbol": "530060",
-     "lots": 926,
-     "price": 0.931,
-     "amount_cny": 86210.6
     }
    ],
-   "actions": [
-    {
-     "side": "SELL",
-     "symbol": "510760",
-     "lots": 673
-    },
-    {
-     "side": "BUY",
-     "symbol": "530060",
-     "lots": 926
-    }
-   ],
+   "actions": [],
    "source_face": "results/etf_book_swap_stack.json",
-   "written_ts": "2026-12-01T05:55:12+08:00"
+   "written_ts": "2026-12-01T12:44:25+08:00"
   }
  ],
  "restatements": [
@@ -2442,6 +2431,52 @@
      "symbol": "530060",
      "before": null,
      "after": 926
+    }
+   ]
+  },
+  {
+   "bar": "2026-11-30",
+   "previous_written_ts": "2026-12-01T05:55:12+08:00",
+   "written_ts": "2026-12-01T12:44:25+08:00",
+   "before": {
+    "k": 0.431272,
+    "risk_book_cny": 431271.9,
+    "cash_cny": 568728.1,
+    "lots": {
+     "159519": 505,
+     "159655": 447,
+     "512040": 724,
+     "513690": 778,
+     "530060": 926
+    }
+   },
+   "after": {
+    "k": 0.43134,
+    "risk_book_cny": 431339.9,
+    "cash_cny": 568660.1,
+    "lots": {
+     "159519": 505,
+     "159655": 447,
+     "510760": 673,
+     "512040": 724,
+     "513690": 778
+    }
+   },
+   "delta": {
+    "k": 6.8e-05,
+    "risk_book_cny": 68.0,
+    "cash_cny": -68.0
+   },
+   "lots_changed": [
+    {
+     "symbol": "510760",
+     "before": null,
+     "after": 673
+    },
+    {
+     "symbol": "530060",
+     "before": 926,
+     "after": null
     }
    ]
   }

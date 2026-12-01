@@ -29,6 +29,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -64,6 +65,46 @@ def rel(p):
     if not p:
         return None
     return os.path.relpath(p, ROOT).replace(os.sep, "/")
+
+
+# r2358: this face reads three files that other writers rewrite in place -- the netted sheet,
+# the units face, and the ledger it upserts into. A same-bar re-derive of any of them moves
+# the numbers while `asof` stays put, so a check that only compares bars reads "my inputs
+# moved" as "my arithmetic is wrong" (r1311 family: a face that records nothing about its
+# inputs can never say it is the stale one). Store the fingerprints; compare the bytes.
+def _sha256_file(path):
+    try:
+        with open(path, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest()
+    except OSError:
+        return None
+
+
+def inputs_digest():
+    return {
+        "swap_stack": _sha256_file(STACK_FACE),
+        "swap_units": _sha256_file(UNITS_FACE),
+        "ledger": _sha256_file(LEDGER),
+    }
+
+
+def moved_inputs(published_digest, current_digest):
+    """Which inputs were rewritten after this face was priced.
+
+    No fingerprint recorded -> nothing is claimed (an unreadable record is not a moved
+    input, r98); a fingerprint recorded but now missing counts as moved, because the
+    re-derive is the only thing that can price the face again.
+    """
+    if not published_digest or not isinstance(published_digest, dict):
+        return []
+    cur = current_digest or {}
+    moved = []
+    for key in sorted(published_digest):
+        was = published_digest.get(key)
+        now = cur.get(key)
+        if was and was != now:
+            moved.append(key)
+    return moved
 
 
 # --------------------------------------------------------------------------- arithmetic
@@ -1379,6 +1420,8 @@ def write_out(face, ledger):
     os.makedirs(LEDGER_DIR, exist_ok=True)
     with open(LEDGER, "w", encoding="utf-8") as fh:
         json.dump(ledger, fh, ensure_ascii=False, indent=1)
+    # after the ledger write, so the stored fingerprint is the bytes a later check will read
+    face["inputs_digest"] = inputs_digest()
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(face, fh, ensure_ascii=False, indent=1)
     with open(OUT_MD, "w", encoding="utf-8") as fh:
@@ -1402,8 +1445,11 @@ def run():
     return 0
 
 
-def drift_kind(published_asof, fresh_asof):
-    """Which red is this? A newer input bar means someone else's work is ahead of mine."""
+def drift_kind(published_asof, fresh_asof, inputs_moved=None):
+    """Which red is this? A newer input bar -- or a rewritten input on the same bar -- means
+    someone else's work is ahead of mine; only my own arithmetic can disagree with itself."""
+    if inputs_moved:
+        return "STALE"
     if (published_asof or None) != (fresh_asof or None):
         return "STALE"
     return "INCONSISTENT"
@@ -1521,10 +1567,13 @@ def check():
         # r2345: a face priced on an older bar is STALE, not wrong -- and the chain only pays
         # for a writer when the probe says so (r1850/r1934). Same bar, same inputs, still
         # disagreeing is a real defect and must stay red without claiming STALE.
-        _kind = drift_kind(published.get("asof"), fresh.get("asof"))
+        _moved = moved_inputs(published.get("inputs_digest"), inputs_digest())
+        _kind = drift_kind(published.get("asof"), fresh.get("asof"), inputs_moved=bool(_moved))
         if _kind == "STALE":
-            print("STALE FACE: priced on bar %s, the live inputs are at %s -- re-derive (%s)"
-                  % (published.get("asof"), fresh.get("asof"), ", ".join(bad)))
+            _why = ("priced before %s was rewritten" % ", ".join(_moved) if _moved else
+                    "priced on bar %s, the live inputs are at %s"
+                    % (published.get("asof"), fresh.get("asof")))
+            print("STALE FACE: %s -- re-derive (%s)" % (_why, ", ".join(bad)))
             return 3
         print("CHECK_FAIL: %s disagree with a fresh derivation" % ", ".join(bad))
         return 1
@@ -1956,6 +2005,21 @@ def selftest():
     chk("same bar still disagreeing is NOT stale", drift_kind("2026-11-30", "2026-11-30") == "INCONSISTENT")
     chk("a face with no bar recorded is stale against a dated derivation",
         drift_kind(None, "2026-11-30") == "STALE")
+
+    # r2358: the same bar can hide a moved input. A fingerprint recorded on the published face
+    # and a different one on disk is the cheap reading (re-derive), even when every bar agrees
+    # -- and the classifier has to say so in both directions.
+    chk("an input rewritten on the same bar is STALE",
+        drift_kind("2026-11-30", "2026-11-30", inputs_moved=True) == "STALE")
+    chk("the moved input is named", moved_inputs({"swap_stack": "a", "ledger": "b"},
+                                                 {"swap_stack": "a", "ledger": "c"}) == ["ledger"])
+    chk("identical fingerprints move nothing", moved_inputs({"ledger": "b"}, {"ledger": "b"}) == [])
+    chk("no fingerprint recorded claims nothing", moved_inputs(None, {"ledger": "b"}) == [])
+    chk("an empty fingerprint claims nothing", moved_inputs({}, {"ledger": "b"}) == [])
+    chk("an input that vanished counts as moved",
+        moved_inputs({"ledger": "b"}, {"ledger": None}) == ["ledger"])
+    chk("nothing rewritten means nothing moved",
+        moved_inputs(inputs_digest(), inputs_digest()) == [])
 
     print("selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1

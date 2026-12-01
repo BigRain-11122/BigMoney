@@ -112,8 +112,15 @@ def window_for(events, round_no):
     return {"start": events[start], "rows": out}
 
 
-def analyse(events, legs, round_no, now=None, stale_min=STALE_AFTER_MIN):
-    """Turn journal rows into：verdict / done / pending / resident red / problems."""
+def analyse(events, legs, round_no, now=None, stale_min=STALE_AFTER_MIN, lock_owner="read"):
+    """Turn journal rows into：verdict / done / pending / resident red / problems.
+
+    `lock_owner` is the slice lock's owner as ("read" from disk | (pid, epoch) | None).
+    A stopped runner leaves a fresh journal behind, so the clock alone cannot tell
+    "somebody is still paying legs" from "my own last run was killed" (r2358): the
+    last leg row carries the pid that wrote it, and that pid is asked whether it is
+    still there.
+    """
     now = now or datetime.now()
     legs_names = [t[0] for t in legs]
     if round_no is None:
@@ -121,7 +128,8 @@ def analyse(events, legs, round_no, now=None, stale_min=STALE_AFTER_MIN):
     result = {"round": round_no, "verdict": "NO_RUN", "n": len(legs), "journal_n": None,
               "done": [], "pending": legs_names, "resident_red": [],
               "problems": [], "notes": [], "seconds_paid": 0.0, "last_leg_ts": None,
-              "minutes_since_last_leg": None}
+              "minutes_since_last_leg": None, "last_leg_pid": None,
+              "last_leg_runner": None}
     if round_no is None:
         result["problems"].append({"problem": "NO_FULL_CHAIN_START"})
         return result
@@ -206,6 +214,7 @@ def analyse(events, legs, round_no, now=None, stale_min=STALE_AFTER_MIN):
             ts = datetime.fromisoformat(str(e.get("ts")))
             if result["last_leg_ts"] is None or ts > datetime.fromisoformat(result["last_leg_ts"]):
                 result["last_leg_ts"] = ts.isoformat(timespec="seconds")
+                result["last_leg_pid"] = e.get("pid")
         except Exception:
             pass
 
@@ -230,7 +239,20 @@ def analyse(events, legs, round_no, now=None, stale_min=STALE_AFTER_MIN):
         # journal says done but the leg list is not covered: do not call it complete
         result["verdict"] = "COMPLETE_INCOMPLETE"
     elif minutes is not None and minutes <= stale_min:
-        result["verdict"] = "IN_FLIGHT"
+        # r2358: a fresh leg row proves "somebody paid a leg a minute ago" -- it does
+        # not prove that somebody is still there. Both facts are asked: the slice lock
+        # (a live holder means a runner is in its window) and the pid stamped on the
+        # row itself. A killed slice leaves a 15-minute hole in which the guard used to
+        # refuse work that nobody was doing; unknown pid (rows from before this) stays
+        # IN_FLIGHT, which is the fail-closed side.
+        _lk = _lock_owner() if lock_owner == "read" else (lock_owner or (None, None))
+        if _lk[0] and _pid_alive(_lk[0], _lk[1]):
+            result["verdict"] = "IN_FLIGHT"
+        elif result["last_leg_pid"] and not _pid_alive(result["last_leg_pid"]):
+            result["verdict"] = "INTERRUPTED"
+            result["last_leg_runner"] = {"pid": result["last_leg_pid"], "state": "gone"}
+        else:
+            result["verdict"] = "IN_FLIGHT"
     else:
         result["verdict"] = "INTERRUPTED"
     if result["verdict"] == "COMPLETE_INCOMPLETE":
@@ -305,6 +327,19 @@ def ledger_path():
 
 def lock_path():
     return ledger_path() + ".lock"
+
+
+def _lock_owner():
+    """(pid, epoch) of the slice lock on disk, or (None, None) when there is none."""
+    p = lock_path()
+    if not os.path.exists(p):
+        return None, None
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        return d.get("pid"), d.get("epoch")
+    except Exception:
+        return None, None
 
 
 def _proc_start_epoch(pid):
@@ -521,7 +556,8 @@ def cmd_run(round_no, budget_sec, max_legs, dry_run=False):
                 "ts": datetime.now().isoformat(timespec="seconds"),
                 "event": "leg_done", "round": str(res["round"]),
                 "i": names.index(name) + 1, "n": len(names), "leg": name,
-                "rc": rec["rc"], "elapsed_sec": rec["elapsed_sec"]})
+                "rc": rec["rc"], "elapsed_sec": rec["elapsed_sec"],
+                "pid": os.getpid()})
             if budget_sec and paid >= float(budget_sec):
                 break
         bad = [r for r in ran if r["rc"] != 0]
@@ -563,9 +599,10 @@ def selftest():
     def start(n=5, r="7"):
         return _ev(event="chain_start", round=r, only=None, n_legs=n)
 
-    def done(leg, i, rc=0, ago=1.0, r="7"):
+    def done(leg, i, rc=0, ago=1.0, r="7", pid=None):
         return _ev(event="leg_done", round=r, i=i, n=5, leg=leg, rc=rc,
-                   elapsed_sec=2.0, ts=(now - timedelta(minutes=ago)).isoformat(timespec="seconds"))
+                   elapsed_sec=2.0, pid=pid,
+                   ts=(now - timedelta(minutes=ago)).isoformat(timespec="seconds"))
 
     # 1 complete
     ev = [start(), done("a", 1), done("b", 2), done("c", 3), done("d", 4), done("e", 5),
@@ -585,6 +622,21 @@ def selftest():
     check("leg 1 min ago -> IN_FLIGHT", analyse(ev, legs, "7", now=now)["verdict"] == "IN_FLIGHT")
     ev = [start(), done("a", 1, ago=16.0)]
     check("leg 16 min ago -> INTERRUPTED", analyse(ev, legs, "7", now=now)["verdict"] == "INTERRUPTED")
+
+    # 3b r2358: a fresh leg row written by a runner that is no longer there is a
+    # stopped slice, not work in flight. The dead pid is 2147483632 (never handed
+    # out by Windows), and the control uses this very process, which is alive.
+    _dead = 2147483632
+    ev = [start(), done("a", 1, ago=1.0, pid=_dead)]
+    check("leg 1 min ago whose runner is gone -> INTERRUPTED",
+          analyse(ev, legs, "7", now=now, lock_owner=None)["verdict"] == "INTERRUPTED")
+    ev = [start(), done("a", 1, ago=1.0, pid=os.getpid())]
+    r = analyse(ev, legs, "7", now=now, lock_owner=None)
+    check("the same row written by a live runner -> IN_FLIGHT",
+          r["verdict"] == "IN_FLIGHT", str(r["verdict"]))
+    ev = [start(), done("a", 1, ago=1.0)]
+    check("a row from before this change carries no pid -> IN_FLIGHT (fail-closed)",
+          analyse(ev, legs, "7", now=now, lock_owner=None)["verdict"] == "IN_FLIGHT")
 
     # 4 resident red is not unfinished (r1345: no re-running a red leg every slice)
     ev = [start(), done("a", 1, ago=30.0), done("b", 2, rc=2, ago=29.0)]
