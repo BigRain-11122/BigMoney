@@ -5206,3 +5206,25 @@ esearch/LIMITUP_EDGE_LOCALIZATION.md（page CHECK OK）（2026-12-01T15:29+0800�
 - 坑律（新）：**「不同标的数」不是分散度**。同一暴露在 13 只同质 ETF 上各算 1/5 等权，仪器层看着宽、暴露层是一次下注——凡是「我们持有 N 只」的分散宣称，必须再按底层暴露聚一次类；同样地，drop-单只（可去）与 drop-整类（不可去）是两个不同的稳健性问句，不能互相顶替。
 - PRODUCT 计分：2（可跑脚本 + 面 + 页面判词）。
 - 未做：S6 链本轮未跑——共享面 17:15-17:19 有同宿主新写入且未提交（7 分钟前），按 r1907 只做新增文件面，避免覆盖他人在飞面；冒烟腿/链腿未接（共享面）；问题银行两条判据已写进页面 §五。
+
+## r2367 · 2026-12-01T20:39 · bm-c
+- 当前活：ETF 复合书的唯一防守（8% 波动目标）到底有没有信息量——降杠杆的时点是不是坏日子的前一天
+- 最近实物：scripts/etf_book_derisk_timing.py + results/etf_book_derisk_timing.json（selftest 6/6、check rc0 含页面逐字比对，1s）+ research/ETF_BOOK_DERISK_TIMING.md（2026-12-01T20:31）
+- 下个里程碑：把「有信息量的降杠杆规则」做成同口径三臂对照（510300 200日线 / 自身回撤刹车 / 8% 目标加 0.5 地板），窗 ≤48h
+- 身份/现场：machine.json=bm-c；contention rc0 PEER_IDLE_ALIVE（对端 pid 52748/79120 皆空闲、0 近写、24 面写属历史）；orphans=0（py_faces 4，report only）；本地未达 origin commit 数=0。
+- 集团面：decisions.md origin blob 250,586B sha 79e3083b == 水位键（零新行）；fleet/orders 119 件按两形态口径差集 0；fleet/inbox 空。
+- 水位：red=false（next_pick=moneyflow IC 批 claimed/源阻塞）；idle: green_idle=false（RAM 33.9%<40%）；cpu 27%/py 0%/无批在飞。
+
+- PRODUCT（新面·可跑可复核）：把 8% 波动目标的成本拆成「缩仓」和「择时」两块。同一面板两次重放：带 vol_target 跑出 84 个决策的 scale 轨迹，不带 vol_target 用同一批选股（scale 从不影响选股）拿每期**未缩放**的前向 20 日收益。82 个决策可定价：
+  - scale 分档 → 后续 20 日均值：低仓(<0.5) 18 期 **+1.68pp** / 中仓 41 期 **+1.10pp** / 满仓(≥0.85) 23 期 **+1.74pp**；high−low = **+0.06pp**，不单调，Spearman **0.0217**。
+  - 成本拆账（82 期累计）：缩仓 **35.28pp** + 择时 **3.09pp** = 合计放弃 **32.19pp**（≈12 年）。
+  - 随机基线（300 次打乱 scale 标签，seed 20261201）：观测 spread 0.06pp 落在 null 中位 +0.10pp、5%..95% = −2.61..+2.28 的正中央，双侧 **p=0.9733**；Spearman p=0.86。
+  - 判词 **DERISK_TIMING_NOISE**：这本书的回撤从 −16.0% 修到 −10.6% 是**买来的，不是躲来的**——平均仓位 69%，年化 15.56%→11.45% 的差价几乎全是「持仓变小」，择时贡献 12 年只有 ~3pp（≈0.26pp/年）。
+- 诚实边界（页面 §What this says）：不否定 8% 目标作为**风险预算工具**（要 −10% 回撤它就照做）；只否定它作为**择时/防守信号**。也不推广成「降杠杆都没用」——只说明「用书自身 60 日波动当刹车点」在 20 日尺度上不含信息。
+- 修红（S1）：冒烟限时 170s 跑到 171 腿，169 PASS 2 FAIL——tf_book_year_gate 因 12-01 新 bar 落地后面停在 11-30（旧例子：面代差不是算法错）→ 
+un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre2020 STALE 未修——**该面正是同树另一会话 20:19 后在飞的工作**（research/ETF_BOOK_HOLDER_PATIENCE_PRE2020.md 在其 peer-only write 清单），按 r1907 不碰。
+- 让号：r2365/r2366 已被同树其他会话占用（痕迹 results/_crowd_r2365* 18:00-18:42；Tools/s6_chain_bmc.py 未提交注释自称 r2366），本窗后到让号取 **r2367**，state round_no 从 2364 直接置 2367。
+- S6 链本轮未跑：共享面 Tools/s6_chain_bmc.py 有他人在飞未提交改动（20:20:28，+11 行新增两条腿 limitup_broken_board_t1_legal / face_input_pin_census），跑链会与对方重 derive 打架；本窗新增面自带 check（1s），留待对方收口后接腿（其注释已在做这件事）。
+- 坑律（新）：**「平均仓位」不是控制变量，是一个隐藏的下注**。波动目标把仓位长期压在 0.69，等于任何时点都少下 31% 的注；这 31% 带来的回撤改善会被误读成「防守有效」。要分开两个问题：**(a) 仓位大小时点选对了吗**（timing 项，看 cov(scale, fwd)）；**(b) 仓位大小本身要不要这么大**（shrink 项，是风险偏好不是 alpha）。任何一个「降杠杆类」规则，只看回撤或只看收益都会得到相反的结论——必须把成本拆成这两项分别印。
+- PRODUCT 计分：2（可跑脚本 + 面 + 页面判词 + 随机基线）。
+- 未做：全量冒烟（套件自述单腿 240s 无法在一轮内闭合，限时 170s 已跑 171/全量）；holder_patience 面（peer 在飞）；S6 链（同上）。
