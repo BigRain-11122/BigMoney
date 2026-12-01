@@ -5351,3 +5351,21 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 **PAGE_MIXES_BARS（未修，如实）**：CEO 页 74 个带日期节里 53 节在本日，21 节落后（最旧 `alias_census` 落后 10 个交易日），4 节无日期——即 r2370 记的"页面代差族"，需逐个重 derive 上游面，本轮窗口不够。
 
 **全量冒烟复位（2026-12-02T07:06:08+08:00）**：831 腿 / **833 PASS / 0 FAIL / 0 UNVERIFIED**，wall clock 891.4s（四次跑：870 腿 4 红 → 3 红 → 1 红 → 全绿，每条红都当轮定位并修，无一条留到下轮）。
+
+## r2373 · 2026-12-02T07:24+08:00 · bm-c · dept:数据/工程
+
+**水位**：`watermark_red` 不可读（`py_watermark` verdict=insufficient_history，本轮首样本；open tickets 0 / pool ready 0 / bandit 0）。孤儿面 **0**（`Tools/orphan_face_probe.py` py_faces=4 resident_servers=2）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（对端 pid 52748 存活但 0 写入、本轮重叠窗内 0 争用）→ 共享面可写。决策水位 `79e3083b…` == `last_decisions_sha`（零新决策行）；O 令 119 条 / 回执 337 → **未回执 0**；fleet/inbox 空。
+
+| 当前活 | 最近实物 | 下个里程碑 |
+|---|---|---|
+| CEO 页代差族：把落后节的上游面重算到 2026-12-01 并原地重建定价日页 | `docs/live_book/LIVE-BOOK-20261201.md`（07:22 重建，55/73 节落在 12-01） | 剩 18 节：①`etf_book_phase_atlas_arms` 6 臂需 engine 重烧（rc=2 明说 remedy 不是重聚合）②其余 1 日差的腿本轮重算后节面不动，需查它们读的是哪张面板 —— 下一窗（≤48h） |
+
+
+**PRODUCT**：上一轮记录 `PAGE_MIXES_BARS`（21 节落后、最旧 `alias_census` 落后 10 个交易日）。本轮逐条把 `off_headline` 的守护腿拉出来重算：6 条面确实写到了 12-01（`alias_census` 18.4s、`etf_book_spanning` 67.4s、`etf_book_universe_lock_write` 102.9s、`etf_book_forced_hold` 50.0s、`etf_book_lookahead_write` 66.5s、`futures_sleeve_economics` 0.8s），另 5 条 check 自认新鲜（`harvest_census`/`alias_stability`/`era_capacity_write`/`etf_book_closed_axes`/`etf_book_width_fit` 0.1-0.9s 无动作）。然后 `etf_book_ceo_page.py rebuild` 原地重建定价日页（42-43s）：**落在 12-01 的节 53 → 55，落后节 21 → 18**，`sellability`/`universe_lock`/`lookahead` 三节真的从 11-30 走到 12-01。判词仍是 `PAGE_MIXES_BARS`（18 off），没有拿“少了几节”当修好。
+
+**未做（如实）**：①`etf_book_phase_atlas_arms` 腿 rc=2，面自己写明 `MIXED_WORLDS`——6 臂（`buffer_k05_cost20/buffer_k40/cost0/cost05/cost20/cost40`）定价在另一张面板（612e4257…/706c06e0…/9845cbf8…），remedy=engine 重烧，各约 5min×6 不在本轮窗口内（`family_coherence` 节因此仍停在 11-30）②`etf_book_spanning`/`etf_book_forced_hold` 重算 rc=0 但节面仍 11-30，说明它们自己就定价在 11-30 那张面板上，不是“没刷”而是“另一张世界”，判定留待下窗 ③全量冒烟未跑（上轮 07:06 已 833 PASS，本轮零代码改动；重建页只做两条守卫抽检：`page_repeat_guard scan` 4 面 0 重复句、`etf_book_day_delta check` rc0 DATA_ADVANCED explained=全）
+
+**验证**：链腿逐条 rc 原样入日志 `results/_s6chain_progress.bm-c.jsonl`（本轮 11 腿：10 rc0 + 1 rc2）；`results/_r2373bmc_s6_chain.*.json` 两份；`live_book_section_bars check` rc0 明文 18 off；attrition 守卫 CLEAN（4 账本、3 处历史缩行 healed）；饱和引擎 rc0（idle，struct_wait_idle=false）。
+
+- 本地未达 origin commit 数 = 0（本轮提交后 push + ls-tree 自证）。
+- 下轮指针：①`etf_book_phase_atlas_arms` 6 臂重烧（`--check` 的 MIXED_WORLDS 清单就是工单）②查 `etf_book_spanning`/`forced_hold` 的 panel_last_bar 是哪个面板的 11-30，若是本机不写的道就按 LOCAL_COPY_BEHIND 点名而不是判页面红 ③ 18 节里其余 1 日差的腿同法分诊。

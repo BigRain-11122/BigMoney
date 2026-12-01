@@ -2053,11 +2053,16 @@
    "group_arms": 11,
    "group_verdict": "SPLIT_WORLDS",
    "world": null,
-   "world_now": "9845cbf8755906f4",
-   "bar": "2026-11-30",
+   "world_now": null,
+   "bar": "2026-12-01",
    "covers_family": true,
    "family": {
     "stale_arms": [
+     "base",
+     "buffer_k02",
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
      "buffer_k40",
      "cost0",
      "cost05",
@@ -4529,127 +4534,127 @@
  "lookahead": {
   "status": "ok",
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_lookahead_audit.json",
-  "evidence_cutoff": "2026-11-30",
+  "evidence_cutoff": "2026-12-01",
   "verdict": {
    "state": "LOOKAHEAD_PRESENT",
-   "gap_pp_per_year": 1.33,
+   "gap_pp_per_year": 1.35,
    "score_reads_same_bar_close": true,
    "ladder_pp": {
-    "-2": 15.38,
-    "-1": 11.92,
-    "0": 9.48,
-    "1": 8.15,
-    "5": 7.25,
-    "20": 4.95
+    "-2": 15.41,
+    "-1": 11.97,
+    "0": 9.56,
+    "1": 8.21,
+    "5": 7.23,
+    "20": 5.0
    },
-   "ladder_spread_pp": 10.43,
+   "ladder_spread_pp": 10.41,
    "ladder_monotone": true,
    "rule": "LOOKAHEAD_PRESENT iff the published engine still takes its signal from bar d (`score.loc[d]`) while paying the book from bar d's open to the next bar's open -- a source pin read at run time -- AND pricing the same rule one bar later costs >= tol_pp_per_year; MECHANISM_ABSENT if the engine no longer reads its own bar (the pin flips, the claim must be re-derived); WITHIN_TOL if the pin holds but the one-bar price is under the line",
-   "why": "the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 1.33 pp/yr, and the whole ladder is monotone in delay (-2:+15.38, -1:+11.92, +0:+9.48, +1:+8.15, +5:+7.25, +20:+4.95)"
+   "why": "the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 1.35 pp/yr, and the whole ladder is monotone in delay (-2:+15.41, -1:+11.97, +0:+9.56, +1:+8.21, +5:+7.23, +20:+5.00)"
   },
   "arms": {
    "published": {
-    "cagr": 0.0948,
-    "sharpe": 0.979,
+    "cagr": 0.0956,
+    "sharpe": 0.986,
     "maxdd": -0.1132,
-    "cagr_pp": 9.48,
+    "cagr_pp": 9.56,
     "maxdd_pp": -11.32,
-    "bars": 1673
+    "bars": 1674
    },
    "causal": {
-    "cagr": 0.0815,
-    "sharpe": 0.849,
+    "cagr": 0.0821,
+    "sharpe": 0.855,
     "maxdd": -0.1664,
-    "cagr_pp": 8.15,
+    "cagr_pp": 8.21,
     "maxdd_pp": -16.64,
-    "bars": 1673
+    "bars": 1674
    },
    "ledger_no_carry": {
-    "cagr": 0.0859,
-    "sharpe": 0.905,
+    "cagr": 0.0858,
+    "sharpe": 0.904,
     "maxdd": -0.129,
-    "cagr_pp": 8.59,
+    "cagr_pp": 8.58,
     "maxdd_pp": -12.9,
-    "bars": 1674
+    "bars": 1675
    },
    "ledger_carry": {
-    "cagr": 0.0917,
-    "sharpe": 0.961,
+    "cagr": 0.0916,
+    "sharpe": 0.96,
     "maxdd": -0.1259,
-    "cagr_pp": 9.17,
+    "cagr_pp": 9.16,
     "maxdd_pp": -12.59,
-    "bars": 1674
+    "bars": 1675
    }
   },
   "lag_ladder": [
    {
     "lag": -2,
-    "cagr": 0.1538,
-    "sharpe": 1.48,
+    "cagr": 0.1541,
+    "sharpe": 1.483,
     "maxdd": -0.1369,
-    "vol": 0.1044,
-    "cagr_pp": 15.38,
+    "vol": 0.1043,
+    "cagr_pp": 15.41,
     "maxdd_pp": -13.69,
-    "bars": 1673
+    "bars": 1674
    },
    {
     "lag": -1,
-    "cagr": 0.1192,
-    "sharpe": 1.229,
+    "cagr": 0.1197,
+    "sharpe": 1.234,
     "maxdd": -0.113,
-    "vol": 0.0995,
-    "cagr_pp": 11.92,
+    "vol": 0.0994,
+    "cagr_pp": 11.97,
     "maxdd_pp": -11.3,
-    "bars": 1673
+    "bars": 1674
    },
    {
     "lag": 0,
-    "cagr": 0.0948,
-    "sharpe": 0.979,
+    "cagr": 0.0956,
+    "sharpe": 0.986,
     "maxdd": -0.1132,
     "vol": 0.1016,
-    "cagr_pp": 9.48,
+    "cagr_pp": 9.56,
     "maxdd_pp": -11.32,
-    "bars": 1673
+    "bars": 1674
    },
    {
     "lag": 1,
-    "cagr": 0.0815,
-    "sharpe": 0.849,
+    "cagr": 0.0821,
+    "sharpe": 0.855,
     "maxdd": -0.1664,
     "vol": 0.1022,
-    "cagr_pp": 8.15,
+    "cagr_pp": 8.21,
     "maxdd_pp": -16.64,
-    "bars": 1673
+    "bars": 1674
    },
    {
     "lag": 5,
-    "cagr": 0.0725,
-    "sharpe": 0.753,
+    "cagr": 0.0723,
+    "sharpe": 0.752,
     "maxdd": -0.1738,
-    "vol": 0.1039,
-    "cagr_pp": 7.25,
+    "vol": 0.1038,
+    "cagr_pp": 7.23,
     "maxdd_pp": -17.38,
-    "bars": 1673
+    "bars": 1674
    },
    {
     "lag": 20,
-    "cagr": 0.0495,
-    "sharpe": 0.534,
+    "cagr": 0.05,
+    "sharpe": 0.539,
     "maxdd": -0.1782,
     "vol": 0.1043,
-    "cagr_pp": 4.95,
+    "cagr_pp": 5.0,
     "maxdd_pp": -17.82,
-    "bars": 1673
+    "bars": 1674
    }
   ],
   "decomposition": {
-   "price_of_the_one_bar_pp": 1.33,
-   "mark_basis_pp": -0.44,
+   "price_of_the_one_bar_pp": 1.35,
+   "mark_basis_pp": -0.37,
    "carry_pp": 0.58,
    "note": "the three components are priced on separate arms: the first is information ordering, the second is open-to-open vs close-to-close marking around an open fill, the third is the repo ladder the ledger credits and the card does not"
   },
-  "affected_faces": 140,
+  "affected_faces": 143,
   "criteria": {
    "tol_pp_per_year": 0.25,
    "lags": [
@@ -5513,75 +5518,75 @@
  "universe_lock": {
   "status": "ok",
   "artifact": "results\\etf_book_universe_lock.json",
-  "evidence_cutoff": "2026-11-30",
+  "evidence_cutoff": "2026-12-01",
   "verdict": "MIXED_ACROSS_PHASES",
-  "delta_mean_pp": 0.0625,
-  "delta_min_pp": -1.57,
-  "delta_max_pp": 0.82,
+  "delta_mean_pp": 0.0925,
+  "delta_min_pp": -1.55,
+  "delta_max_pp": 0.79,
   "phases_lock_costs": 2,
   "phases": [
    {
     "phase": 0,
     "start": "2020-01-02",
-    "unlocked": 0.0815,
-    "locked": 0.0745,
-    "delta_pp": 0.7
+    "unlocked": 0.0821,
+    "locked": 0.0742,
+    "delta_pp": 0.79
    },
    {
     "phase": 1,
     "start": "2020-01-09",
-    "unlocked": 0.0743,
-    "locked": 0.0713,
-    "delta_pp": 0.3
+    "unlocked": 0.0744,
+    "locked": 0.071,
+    "delta_pp": 0.34
    },
    {
     "phase": 2,
     "start": "2020-01-16",
     "unlocked": 0.0766,
-    "locked": 0.0684,
-    "delta_pp": 0.82
+    "locked": 0.0687,
+    "delta_pp": 0.79
    },
    {
     "phase": 3,
     "start": "2020-01-23",
-    "unlocked": 0.0586,
-    "locked": 0.0743,
-    "delta_pp": -1.57
+    "unlocked": 0.059,
+    "locked": 0.0745,
+    "delta_pp": -1.55
    }
   ],
   "lock_date": "2019-12-31",
-  "full_n": 1538,
+  "full_n": 1539,
   "locked_n": 192,
   "ladder": [
    {
     "universe": "unlocked",
-    "n_funds": 1538,
-    "cagr": 0.0815,
-    "sharpe": 0.849,
+    "n_funds": 1539,
+    "cagr": 0.0821,
+    "sharpe": 0.855,
     "maxdd": -0.1664,
     "vol": 0.1022
    },
    {
     "universe": "2014-12-31",
     "n_funds": 60,
-    "cagr": 0.0483,
-    "sharpe": 0.527,
+    "cagr": 0.0479,
+    "sharpe": 0.522,
     "maxdd": -0.2015,
     "vol": 0.1034
    },
    {
     "universe": "2019-12-31",
     "n_funds": 192,
-    "cagr": 0.0745,
-    "sharpe": 0.796,
+    "cagr": 0.0742,
+    "sharpe": 0.794,
     "maxdd": -0.1661,
     "vol": 0.1003
    },
    {
     "universe": "2022-12-31",
     "n_funds": 662,
-    "cagr": 0.0867,
-    "sharpe": 0.88,
+    "cagr": 0.0872,
+    "sharpe": 0.885,
     "maxdd": -0.1664,
     "vol": 0.1045
    }
@@ -5602,8 +5607,8 @@
     "513630",
     "515300",
     "511180",
-    "510980",
-    "513140"
+    "513140",
+    "510980"
    ],
    "book_in_force_listed_after_lock": 10,
    "book_in_force_listing_dates": {
@@ -5617,22 +5622,22 @@
     "513630": "2023-12-08",
     "515300": "2019-09-19",
     "511180": "2020-08-26",
-    "510980": "2023-12-01",
-    "513140": "2023-01-12"
+    "513140": "2023-01-12",
+    "510980": "2023-12-01"
    }
   },
   "control": {
    "tol_pp": 0.5,
    "arms": {
     "as_coded": {
-     "published": 0.0948,
-     "recomputed": 0.0948,
+     "published": 0.0956,
+     "recomputed": 0.0956,
      "diff_pp": 0.0,
      "ok": true
     },
     "declared": {
-     "published": 0.0815,
-     "recomputed": 0.0815,
+     "published": 0.0821,
+     "recomputed": 0.0821,
      "diff_pp": 0.0,
      "ok": true
     }
@@ -5752,65 +5757,16 @@
   "artifact": "results\\etf_book_live_quote\\latest.json"
  },
  "sellability": {
-  "status": "ok",
+  "status": "drifted",
   "artifact": "results\\etf_book_forced_hold.json",
-  "sibling_artifact": "results\\etf_book_exit_liquidity.json",
-  "evidence_cutoff": "2026-11-30",
-  "sibling_cutoff": "2026-11-30",
-  "positions": 3972,
-  "below_gate": 168,
-  "share_below_gate": 0.0423,
-  "wait_pp": 0.2151,
-  "exit_verdict": "MIXED_ACROSS_PHASES",
-  "tail_total": 111,
-  "tail_share": 0.0279,
-  "tail_pp": 0.046,
-  "tail_pp_min": 0.0079,
-  "tail_pp_max": 0.0937,
-  "combined_pp": 0.2611,
-  "priced_total": 111,
-  "open_at_end_total": 0,
-  "ceiling_min": 18.7842,
-  "ceiling_max": 26.2764,
-  "material_pp": 0.57,
-  "verdict": "CENSORED_TAIL_IS_IMMATERIAL",
-  "phases": [
-   {
-    "phase": 0,
-    "start": "2020-01-02",
-    "positions": 996,
-    "tail": 25,
-    "share": 0.0251,
-    "pp": 0.0258,
-    "wait_bars": 1.0
-   },
-   {
-    "phase": 1,
-    "start": "2020-01-09",
-    "positions": 996,
-    "tail": 28,
-    "share": 0.0281,
-    "pp": 0.0937,
-    "wait_bars": 1.0
-   },
-   {
-    "phase": 2,
-    "start": "2020-01-16",
-    "positions": 996,
-    "tail": 34,
-    "share": 0.0341,
-    "pp": 0.0565,
-    "wait_bars": 1.0
-   },
-   {
-    "phase": 3,
-    "start": "2020-01-23",
-    "positions": 984,
-    "tail": 24,
-    "share": 0.0244,
-    "pp": 0.0079,
-    "wait_bars": 1.0
-   }
+  "detail": "a published verdict disagrees with its own rows",
+  "verdicts": [
+   "MIXED_ACROSS_PHASES",
+   "SIBLING_FACE_AT_ANOTHER_CUTOFF"
+  ],
+  "recomputed": [
+   "MIXED_ACROSS_PHASES",
+   "CENSORED_TAIL_IS_IMMATERIAL"
   ]
  },
  "capital": {
@@ -45214,10 +45170,10 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 322.6,
+  "owner_silent_h": 323.5,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 322.6 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 323.5 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
