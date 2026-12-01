@@ -59,7 +59,7 @@
     "pct": 1.7685,
     "annual_cny": 10057.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-01T00:59:40",
+    "asof": "2026-12-01T06:15:43",
     "book_cagr_without_pct": 11.37,
     "book_cagr_with_pct": 11.96,
     "basis": "as_coded",
@@ -4752,7 +4752,7 @@
    "turnover_arm": 0.9351,
    "turnover_declared": 0.9459
   },
-  "elapsed_sec": 104.2,
+  "elapsed_sec": 91.9,
   "evidence_cutoff": "2026-11-30",
   "gross_rows": [
    {
@@ -5129,7 +5129,7 @@
    }
   ],
   "script": "scripts\\etf_book_causal_rebuild.py",
-  "ts": "2026-11-30T22:56:39+0800",
+  "ts": "2026-12-01T06:36:14+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -6110,7 +6110,7 @@
    "up_quantile": 0.8,
    "verdict_rule": "ADOPT_GAP iff some gap arm beats `declared` on CAGR by >= gap_min_pp AND its Sharpe is >= this run's `declared` Sharpe AND its max drawdown is no deeper than declared - dd_tol_pp AND it beats declared on CAGR in >= phase_share_min of the phases; MIXED_ACROSS_PHASES if the return line is cleared but the phase share is not (or the reverse); NO_GAP_EDGE otherwise -- the gap stays information"
   },
-  "elapsed_sec": 97.4,
+  "elapsed_sec": 90.0,
   "evidence_cutoff": "2026-11-30",
   "gap_stats": {
    "entry_bars": 84,
@@ -6469,7 +6469,7 @@
    }
   ],
   "script": "scripts\\etf_book_overnight_gap.py",
-  "ts": "2026-11-30T22:58:18+0800",
+  "ts": "2026-12-01T06:37:45+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -6608,7 +6608,7 @@
   "permission_floor": 0.431646,
   "short_total_cny": 24965.3,
   "short_share_of_book_pct": 5.4673,
-  "account_base_gap_cny": 21932.9,
+  "account_base_gap_cny": 25358.1,
   "verdict": "FLOOR_CUT_THIS_SHEET",
   "cheapest_next_lot": {
    "lots_at_rule": 823,
@@ -7082,38 +7082,38 @@
     "sibling_name": "上证指数ETF易方达",
     "index": "LBL:上证指数ETF",
     "amount_cny": 86278.6,
-    "source_verdict": "SWAP_SAVES",
-    "today_gain_cny": 682.8,
-    "gap_today_pp": 0.7907,
+    "source_verdict": "GAP_IMMATERIAL",
+    "today_gain_cny": 200.4,
+    "gap_today_pp": 0.232,
     "daily_files": [
      "data\\daily\\sh510760.csv",
      "data\\daily\\sh530060.csv"
     ],
-    "verdict": "EPISODIC_GAP",
+    "verdict": "NO_GAP",
     "why": "",
     "stats": {
      "days": 193,
      "first_date": "2026-02-10",
      "last_date": "2026-11-30",
-     "today_gap_pp": 0.7907,
-     "mean_pp": -2.4322,
-     "median_pp": -2.5563,
+     "today_gap_pp": 0.232,
+     "mean_pp": -2.9909,
+     "median_pp": -3.115,
      "sd_pp": 1.5591,
-     "min_pp": -6.3214,
-     "max_pp": 0.7907,
-     "share_days_positive": 0.1088,
+     "min_pp": -6.8801,
+     "max_pp": 0.232,
+     "share_days_positive": 0.0104,
      "today_percentile": 100.0,
      "today_z": 2.067,
-     "last_year_mean_pp": -2.4322,
+     "last_year_mean_pp": -2.9909,
      "half_split_mean_pp": [
-      -3.2174,
-      -1.6552
+      -3.7761,
+      -2.2139
      ],
-     "nav_base_offset_pp": 31.201,
+     "nav_base_offset_pp": 31.7597,
      "gap_change_median_pp": 0.187
     },
-    "repeatable_gain_cny": -2170.0,
-    "one_off_gain_cny": 2852.8,
+    "repeatable_gain_cny": null,
+    "one_off_gain_cny": null,
     "steps": [
      {
       "date": "2026-07-13",
@@ -7128,7 +7128,7 @@
      "mean_clears_materiality": false,
      "today_is_tail": true
     },
-    "advice": "today's 0.7907 pp sits at the 100.0 percentile of 193 sessions whose average is -2.4322 pp: swap for today and re-rank the sheet next session -- most of this saving is a one-off, not a rate",
+    "advice": "today's gap is under the 0.5 pp materiality line: nothing to swap",
     "family_basis": "board_label",
     "label": "上证指数ETF",
     "label_gap_median_pp": 0.187
@@ -7160,11 +7160,11 @@
     "why": "no other live ticker writes this label on the board"
    }
   ],
-  "sentence": "today the swap is worth 683 CNY of which -2,170 is repeatable at the historical average gap and 2,853 is a one-off: 1 pair(s) episodic (today's gap is a tail of its own history)",
-  "today_gain_cny": 682.8,
-  "repeatable_gain_cny": -2170.0,
-  "one_off_gain_cny": 2852.8,
-  "immaterial_gain_cny": 0,
+  "sentence": "no pair carries a gap that can be read: 1 pair(s) unverifiable or immaterial",
+  "today_gain_cny": 0,
+  "repeatable_gain_cny": 0.0,
+  "one_off_gain_cny": 0.0,
+  "immaterial_gain_cny": 200.4,
   "criteria": {
    "min_days": 120,
    "step_sd": 3.0,
@@ -7185,12 +7185,12 @@
     "leg_symbol": "510760",
     "label": "上证指数ETF",
     "same_label_tickers": 5,
-    "live_alternatives": 4,
+    "live_alternatives": 3,
     "gap_median_pp": 0.187,
     "state": "LABEL_IS_A_BASKET",
     "why": "the board writes the same label and the gap's median day change is 0.187 pp (<= 0.30): the price history agrees these hold the same basket",
     "sibling_symbol": "530060",
-    "inner_verdict": "EPISODIC_GAP"
+    "inner_verdict": "NO_GAP"
    },
    {
     "leg_symbol": "512040",
@@ -7231,7 +7231,7 @@
     "why": "no other live ticker writes this label on the board"
    }
   ],
-  "label_family_board_session": "2026-11-30",
+  "label_family_board_session": "2026-12-01",
   "label_family_sensitivity": [
    {
     "line_pp": 0.25,
@@ -44415,7 +44415,7 @@
   "ledger_bar": "2026-11-30",
   "ticket_bar": "2026-11-30",
   "verdict": "PRINTED_ROWS_REBUILD_THE_BOOK",
-  "printed_rows": 2,
+  "printed_rows": 0,
   "book_rows": 5,
   "unexplained": [],
   "unexplained_total_cny": 0,
@@ -44425,9 +44425,9 @@
    "bar": "2026-11-30",
    "kind": "execution",
    "ticket": "TICKET-2026-11-30.json",
-   "k": 0.431272,
-   "risk_book_cny": 431271.9,
-   "cash_cny": 568728.1,
+   "k": 0.43134,
+   "risk_book_cny": 431339.9,
+   "cash_cny": 568660.1,
    "holdings": [
     {
      "symbol": "159519",
@@ -44442,6 +44442,12 @@
      "amount_cny": 86226.3
     },
     {
+     "symbol": "510760",
+     "lots": 673,
+     "price": 1.282,
+     "amount_cny": 86278.6
+    },
+    {
      "symbol": "512040",
      "lots": 724,
      "price": 1.192,
@@ -44452,36 +44458,19 @@
      "lots": 778,
      "price": 1.109,
      "amount_cny": 86280.2
-    },
-    {
-     "symbol": "530060",
-     "lots": 926,
-     "price": 0.931,
-     "amount_cny": 86210.6
     }
    ],
-   "actions": [
-    {
-     "side": "SELL",
-     "symbol": "510760",
-     "lots": 673
-    },
-    {
-     "side": "BUY",
-     "symbol": "530060",
-     "lots": 926
-    }
-   ],
+   "actions": [],
    "source_face": "results/etf_book_swap_stack.json"
   },
   "next_order_base": {
    "bar": "2026-11-30",
    "kind": "execution",
-   "arrival": "traded",
-   "arrival_actions": null,
+   "arrival": "declared",
+   "arrival_actions": 0,
    "source": "execution_row",
-   "risk_book_cny": 431271.9,
-   "cash_cny": 568728.1,
+   "risk_book_cny": 431339.9,
+   "cash_cny": 568660.1,
    "holdings": 5,
    "superseded_execution_bar": "2026-11-30"
   },
@@ -44506,10 +44495,10 @@
   "replay": {
    "start_bar": "2026-11-02",
    "bars": 20,
-   "legs_first_bar": 433465.3,
-   "legs_last_bar": 431271.9,
-   "legs_ret": -0.00506015,
-   "cash_interest_cny": 563.61,
+   "legs_first_bar": 432751.5,
+   "legs_last_bar": 431339.9,
+   "legs_ret": -0.00326192,
+   "cash_interest_cny": 563.55,
    "identity_delta_cny": 0.0,
    "identity_status": "PRICED_BAR",
    "identity_holds": true,
@@ -44527,11 +44516,11 @@
     "rf": 0.00012082
    },
    "divergence": {
-    "book_k": 0.431272,
+    "book_k": 0.43134,
     "engine_k": 0.45663,
     "book_nav_cny": 1000000.0,
-    "k_gap": 0.025358,
-    "notional_gap_cny": 25358.0
+    "k_gap": 0.02529,
+    "notional_gap_cny": 25290.0
    }
   },
   "caveats": [
@@ -44711,8 +44700,13 @@
   "status": "ok",
   "artifact": "results/etf_book_band_ruler.json",
   "verdict": {
-   "state": "IDENTITY_FAILED",
-   "why": "a control arm does not reproduce the face it is a control for; no dial price can be quoted",
+   "state": "ROWS_NOT_COMPARABLE",
+   "dials_that_move": [
+    "ordering",
+    "universe",
+    "window"
+   ],
+   "why": "the table's rows are not one ruler: window +4.52pp、universe +0.43pp、ordering -0.38pp per year on the book the operator actually holds. The gap between the top row and the card row is the sum of these dials, not a property of the strategy.",
    "criteria": "ROWS_NOT_COMPARABLE iff at least one dial moves the held config by >= tol_pp_per_year on at least one window; SAME_RULER if none does. The published gap between row 1 and row 3 is decomposed into these dials, and no dial's price is inferred from another."
   },
   "dial_prices": {
@@ -45081,25 +45075,25 @@
   },
   "identity": {
    "ticket 12.78% reproduced on its own ruler": {
-    "measured_pp": 12.02,
-    "published_pp": 12.03,
-    "delta_pp": -0.01,
+    "measured_pp": 12.14,
+    "published_pp": 12.14,
+    "delta_pp": 0.0,
     "pass": true,
-    "priced_bar": "2026-11-27"
+    "priced_bar": "2026-11-30"
    },
    "card 9.60% reproduced on its own ruler": {
-    "measured_pp": 9.3,
-    "published_pp": 8.94,
-    "delta_pp": 0.36,
-    "pass": false,
-    "priced_bar": "2026-11-27"
+    "measured_pp": 9.48,
+    "published_pp": 9.48,
+    "delta_pp": 0.0,
+    "pass": true,
+    "priced_bar": "2026-11-30"
    },
    "card 18.35% (2024+) reproduced on its own ruler": {
-    "measured_pp": 16.84,
-    "published_pp": 16.44,
-    "delta_pp": 0.4,
-    "pass": false,
-    "priced_bar": "2026-11-27"
+    "measured_pp": 17.27,
+    "published_pp": 17.27,
+    "delta_pp": 0.0,
+    "pass": true,
+    "priced_bar": "2026-11-30"
    }
   },
   "panel": {
@@ -45108,43 +45102,43 @@
   },
   "evidence_cutoff": "2026-11-30",
   "identity_scope": {
-   "page_priced_bar": "2026-11-27",
+   "page_priced_bar": "2026-11-30",
    "page_source": "docs/live_book/LIVE-BOOK-20261130.json",
    "ruler_bar": "2026-11-30",
    "priced_on": {
-    "card": "2026-11-27",
-    "ticket": "2026-11-27"
+    "card": "2026-11-30",
+    "ticket": "2026-11-30"
    },
    "note": "The control arms are re-priced on the bar the operator page priced; the dial cells are untouched and stay on this face's own panel. Comparing a face priced on today's bar against one priced on the feed's last complete bar measures the feed's lag, not the arm. Consequence, and it is a real limit: while the two bars differ, the dial prices explain this face's own three rows, not the three rows printed on the page that day."
   },
   "published_faces": {
    "source": "docs/live_book/LIVE-BOOK-20261130.json",
-   "priced_bar": "2026-11-27",
-   "evidence_cutoff": "2026-11-27",
+   "priced_bar": "2026-11-30",
+   "evidence_cutoff": "2026-11-30",
    "rows": [
     {
      "label": "5 名·可执行单口径（本单这份账）",
-     "full": 7.44,
-     "is": 3.71,
-     "oos": 12.03
+     "full": 7.6,
+     "is": 3.9,
+     "oos": 12.14
     },
     {
      "label": "5 名·beta 覆盖",
-     "full": 14.9,
-     "is": 10.22,
-     "oos": 21.72
+     "full": 15.7,
+     "is": 11.12,
+     "oos": 22.34
     },
     {
      "label": "12 名·8% 波动目标（生产卡片口径）",
-     "full": 8.94,
-     "is": 3.84,
-     "oos": 16.44
+     "full": 9.48,
+     "is": 4.17,
+     "oos": 17.27
     }
    ],
-   "ticket": 7.44,
-   "ticket_oos": 12.03,
-   "card_full": 8.94,
-   "card_oos": 16.44,
+   "ticket": 7.6,
+   "ticket_oos": 12.14,
+   "card_full": 9.48,
+   "card_oos": 17.27,
    "row_labels": [
     "5 名·可执行单口径（本单这份账）",
     "5 名·beta 覆盖",
@@ -45345,20 +45339,20 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 298.1,
+  "owner_silent_h": 305.2,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 298.1 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 305.2 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
-  "board_ts": "2026-12-01T05:17:41",
+  "board_ts": "2026-12-01T06:12:26",
   "verdict": "attention",
   "rows": [
    {
     "host": "bm-a",
     "last_seen": "2026-11-18T19:53:03+08:00",
-    "age_h": 297.41,
+    "age_h": 298.32,
     "alive": false,
     "lanes": [
      "futures",
@@ -45376,7 +45370,7 @@
    {
     "host": "bm-b",
     "last_seen": "2026-10-30T12:43:06+08:00",
-    "age_h": 760.58,
+    "age_h": 761.49,
     "alive": false,
     "lanes": [
      "astock_daily",
@@ -45389,8 +45383,8 @@
    },
    {
     "host": "bm-c",
-    "last_seen": "2026-12-01T04:24:52+08:00",
-    "age_h": 0.88,
+    "last_seen": "2026-12-01T05:19:11+08:00",
+    "age_h": 0.89,
     "alive": true,
     "lanes": [
      "moneyflow",

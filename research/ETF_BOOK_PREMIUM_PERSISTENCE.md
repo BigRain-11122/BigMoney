@@ -1,6 +1,6 @@
 # Premium persistence -- is today's cross-border premium a condition or a convention?
 
-Ticket: `results\etf_book_order\TICKET-2026-11-30.json` (session 2026-11-30, read from `base_bar`)
+Ticket: `results\etf_book_order\TICKET-2026-12-01.json` (session 2026-12-01, read from `base_bar`)
 
 ## Answer
 
@@ -8,11 +8,11 @@ Ticket: `results\etf_book_order\TICKET-2026-11-30.json` (session 2026-11-30, rea
 
 | leg | class | n | median % | today % | share>0 | half-life (sess) | crossings/100 | lag spread (today) | verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| 510760 | equity | 1507 | 0.04 | 2.12 | 0.526 | 0.3 | 52.1 | 3.72 | **LAG_DOMINATED** |
-| 512040 | equity | 1917 | 0.02 | 0.72 | 0.506 | 0.2 | 47.6 | 1.77 | **LAG_DOMINATED** |
-| 159655 | crossborder | 995 | 1.31 | 10.72 | 0.781 | 7.9 | 21.1 | 5.03 | **MIXED** |
-| 513690 | crossborder | 1342 | -0.02 | -0.64 | 0.490 | 1.3 | 35.5 | 1.49 | **LAG_DOMINATED** |
-| 159519 | crossborder | 785 | 0.22 | 0.41 | 0.563 | 0.7 | 34.2 | 2.31 | **LAG_DOMINATED** |
+| 510760 | equity | 1508 | 0.04 | -0.60 | 0.526 | 0.3 | 52.1 | 5.61 | **LAG_DOMINATED** |
+| 512040 | equity | 1918 | 0.02 | 0.13 | 0.506 | 0.2 | 47.6 | 2.23 | **LAG_DOMINATED** |
+| 159655 | crossborder | 996 | 1.31 | 7.76 | 0.781 | 7.7 | 21.1 | 2.33 | **MIXED** |
+| 513690 | crossborder | 1343 | -0.02 | -0.68 | 0.489 | 1.3 | 35.5 | 1.57 | **LAG_DOMINATED** |
+| 159519 | crossborder | 786 | 0.22 | -0.61 | 0.562 | 0.7 | 34.3 | 2.87 | **LAG_DOMINATED** |
 
 ## What this face will not say
 

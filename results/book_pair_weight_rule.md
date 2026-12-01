@@ -1,6 +1,6 @@
 # Would you have found the split without peeking? -- 2026-11-30
 
-*generated 2026-12-01T00:46:46+08:00 · window 2020-01-03 -> 2026-11-30 (1673 bars, the overlap of both books) · every arm scored from 2021-02-01 (1411 bars)*
+*generated 2026-12-01T18:26:33+08:00 · window 2020-01-03 -> 2026-11-30 (1673 bars, the overlap of both books) · every arm scored from 2021-02-01 (1411 bars)*
 
 **THE_RULE_LOSES_TO_HOLDING_THE_SPLIT** -- A rule that only knows the past picks monthly / expanding and earns Sharpe 1.126, against 1.258 for just holding the published 30/70 with the same quarterly move -- and against the 1.112 the page prints, which assumes the weight was known in advance and the wallet walked back to it every day for free. The rule held 50% convertible at the median, went all-in on one book 0% of the time, and sat 22pp away from the published split on average. It also loses to a plain 50/50, which needs no hindsight at all (that arm is scored below).
 

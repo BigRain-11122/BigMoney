@@ -1,5 +1,5 @@
-generated 2026-12-01T02:09:18+08:00
-evidence_cutoff 2026-11-30
+generated 2026-12-01T16:14:45+08:00
+evidence_cutoff 2026-12-01
 
 门票面 34 张 → 判词行 97 行
 
@@ -15,8 +15,8 @@ evidence_cutoff 2026-11-30
 
 | 问题卡 | 臂 | 判词 | 证据 |
 |---|---|---|---|
-| basis_timing_perm | - | SIGNIFICANT | results/bench_basis_timing_perm.json @d0586700aafc |
-| basis_timing_size | - | GO | results/bench_basis_timing_size.json @a98d1ae5a965 |
+| basis_timing_perm | - | SIGNIFICANT | results/bench_basis_timing_perm.json @01db66c9396a |
+| basis_timing_size | - | GO | results/bench_basis_timing_size.json @682d6c28f9b8 |
 | census_commodity | variant=tsmom|{'lookback': 120, 'skip': 21}|ls, variant=tsmom|{'lookback': 250, 'skip': 21}|ls | GO | results/bench_census_commodity.json @439853fc21b0 |
 | robust_tsmom_commodity | variant=120d, variant=250d | GO | results/bench_robust_tsmom_commodity.json @e0b474690ec9 |
 
@@ -26,16 +26,16 @@ evidence_cutoff 2026-11-30
 
 **basis_timing_perm**
 - 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_perm.json；成本取自 results/idx_fut_basis_funding_gap.json）
-- 资本线 IC：首档 1 手要 ￥1,175,170，本金 ￥1,000,000，差 ￥175,170（17.52%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
-- 资本线 IM：首档 1 手要 ￥1,170,495，本金 ￥1,000,000，差 ￥170,495（17.05%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
-- 容量：CAPACITY_OK_AND_SIZED·总容量 4330.1× 本书（results/bench_basis_capacity.json @2026-11-29T01:22:32+08:00）
+- 资本线 IC：首档 1 手要 ￥1,175,170，本金 ￥1,000,000，差 ￥175,170（17.52%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T14:15:14+08:00）
+- 资本线 IM：首档 1 手要 ￥1,170,495，本金 ￥1,000,000，差 ￥170,495（17.05%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T14:15:14+08:00）
+- 容量：CAPACITY_OK_AND_SIZED·总容量 4352.7× 本书（results/bench_basis_capacity.json @2026-12-01T03:21:46+08:00）
 - 可下单条件：成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM
 
 **basis_timing_size**
 - 成本：按 1.5 bp/边计；另两项已实测（IC/IM 两腿）：资金 -0.0897/-0.0776 pp（GC001 年化·12% 保证金率）+ 冲击 -0.1447/-0.1058 pp（按本策略自测年换手 46.69/35.74 次）→ 毛 11.02/10.19 → 净 10.76/9.99；两项合计吃掉毛收成 2.13/1.8%，面判 GO_SURVIVES_THE_TWO_COSTS——成本不是缺口，卡住的是资本（results/bench_basis_timing_size.json；成本取自 results/idx_fut_basis_funding_gap.json）
-- 资本线 IC：首档 1 手要 ￥1,175,170，本金 ￥1,000,000，差 ￥175,170（17.52%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
-- 资本线 IM：首档 1 手要 ￥1,170,495，本金 ￥1,000,000，差 ￥170,495（17.05%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T00:59:55+08:00）
-- 容量：CAPACITY_OK_AND_SIZED·总容量 4330.1× 本书（results/bench_basis_capacity.json @2026-11-29T01:22:32+08:00）
+- 资本线 IC：首档 1 手要 ￥1,175,170，本金 ￥1,000,000，差 ￥175,170（17.52%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T14:15:14+08:00）
+- 资本线 IM：首档 1 手要 ￥1,170,495，本金 ￥1,000,000，差 ￥170,495（17.05%）；可执行票状态 WITHDRAWN（results/idx_fut_carry_open_capital.json @2026-12-01T14:15:14+08:00）
+- 容量：CAPACITY_OK_AND_SIZED·总容量 4352.7× 本书（results/bench_basis_capacity.json @2026-12-01T03:21:46+08:00）
 - 可下单条件：成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM
 
 **census_commodity**
@@ -49,7 +49,7 @@ evidence_cutoff 2026-11-30
 
 **robust_tsmom_commodity**
 - 脸级判词：这张卡自己的证据面判 **UNSTABLE_ACROSS_PARAMS**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：3 臂里 2 臂 GO；已 GO 的 120d、250d，最近的未过臂 60d 年化 1.52%，低于它自己的分辨率线 3.86%（还差 2.34pp），挡它的检查 H1 全程、H2 样本外、H5 置换，置换 p=0.45. 复验的价：不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge（results/bench_robust_tsmom_commodity.json；价取自 results/bench_face_verdict_cost.json）
-- 成本：按 3 bp/边计；另两项已实测：价差 0.0356 + 冲击 0.0045 + 资金 0.2087 = 0.2488 pp/年（250d 臂）；补上后 8% 目标下超额 1.766 pp/年，面判 COSTS_WERE_NEVER_THE_GAP——成本不是缺口（results/bench_robust_tsmom_commodity.json；成本取自 results/bench_cmdty_impact_funding.json）
+- 成本：按 3 bp/边计；另两项已实测：价差 0.0366 + 冲击 0.0045 + 资金 0.2086 = 0.2497 pp/年（250d 臂）；补上后 8% 目标下超额 1.812 pp/年，面判 COSTS_WERE_NEVER_THE_GAP——成本不是缺口（results/bench_robust_tsmom_commodity.json；成本取自 results/bench_cmdty_impact_funding.json）
 - 资本线 AU：首档 1 手要 ￥4,635,466，本金 ￥1,000,000，差 ￥3,635,466（363.55%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
 - 资本线 RB：首档 1 手要 ￥73,620，本金 ￥1,000,000 够，余 ￥926,380（92.64%）；可执行票状态 OPEN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
 - 资本线 SC：首档 1 手要 ￥7,698,107，本金 ￥1,000,000，差 ￥6,698,107（669.81%）；可执行票状态 WITHDRAWN（results/bench_cmdty_open_capital.json @2026-12-01T02:09:02+08:00）
@@ -62,7 +62,7 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| astock_lowvol | - | NO_EDGE | EXHAUSTED | 6.12% | 0.93pp | - | - | 4/5 缺 H5_excess_ge_2pct_t_ge_1.5 | results/bench_astock_lowvol.json @6e27f67254a1 |
+| astock_lowvol | - | NO_EDGE | EXHAUSTED | 6.12% | 0.93pp | - | - | 4/5 缺 H5_excess_ge_2pct_t_ge_1.5 | results/bench_astock_lowvol.json @e523b8f36007 |
 | astock_resid_industry_reuse | arm1 | ONE_YEAR_STORY | OTHER | 3.76% | - | - | - | - | results/astock_rankind_stability.json @6507fdcbb65b |
 | astock_resid_industry_reuse | arm2 | ONE_YEAR_STORY | OTHER | 3.76% | - | - | - | - | results/astock_rankind_stability.json @6507fdcbb65b |
 | astock_resid_industry_reuse | arm3 | ONE_YEAR_STORY | OTHER | 3.76% | - | - | - | - | results/astock_rankind_stability.json @6507fdcbb65b |
@@ -72,21 +72,21 @@ evidence_cutoff 2026-11-30
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
 | basis_timing_funding_impact | - | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | OTHER | - | - | - | - | - | results/idx_fut_basis_funding_gap.json @3d39a9ad3772 |
-| basis_capacity | - | CAPACITY_OK_AND_SIZED | OTHER | - | - | - | - | 3/3 | results/bench_basis_capacity.json @46fcd3b4f0b0 |
-| basis_timing_size | - | GO | CANDIDATE | 10.25% | - | - | -1.89% | - | results/bench_basis_timing_size.json @a98d1ae5a965 |
-| basis_timing_perm | - | SIGNIFICANT | CANDIDATE | 10.25% | 7.31pp | - | - | - | results/bench_basis_timing_perm.json @d0586700aafc |
+| basis_capacity | - | CAPACITY_OK_AND_SIZED | OTHER | - | - | - | - | 3/3 | results/bench_basis_capacity.json @39ae191640c7 |
+| basis_timing_size | - | GO | CANDIDATE | 10.24% | - | - | -1.89% | - | results/bench_basis_timing_size.json @682d6c28f9b8 |
+| basis_timing_perm | - | SIGNIFICANT | CANDIDATE | 10.24% | 7.42pp | - | - | - | results/bench_basis_timing_perm.json @01db66c9396a |
 
 ## 国债/债券（bond）· 7 行
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| bond_curve | T-TF:zrev | NO_EDGE | EXHAUSTED | 1.77% | - | 0.445 | -12.6% | 1/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct | results/bench_bond_curve.json @ce148be16752 |
-| bond_curve | T-TF:trend | NO_EDGE | EXHAUSTED | -1.85% | - | -0.407 | -19.27% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @ce148be16752 |
-| bond_curve | T-TS:zrev | NO_EDGE | EXHAUSTED | -1.04% | - | -0.164 | -21.37% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @ce148be16752 |
-| bond_curve | T-TS:trend | NO_EDGE | EXHAUSTED | -1.98% | - | -0.335 | -27.96% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @ce148be16752 |
-| bond_curve | TF-TS:zrev | NO_EDGE | EXHAUSTED | -0.73% | - | -0.169 | -12.42% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @ce148be16752 |
-| bond_curve | TF-TS:trend | NO_EDGE | EXHAUSTED | -3.63% | - | -0.914 | -28.83% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @ce148be16752 |
-| bond_defensive | - | NO_EDGE | EXHAUSTED | - | - | - | - | 4/5 缺 H3_positive_in_both_bear_years | results/bench_bond_defensive.json @8fa702b75df5 |
+| bond_curve | T-TF:zrev | NO_EDGE | EXHAUSTED | 1.75% | - | 0.44 | -12.6% | 1/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct | results/bench_bond_curve.json @8014a633fec9 |
+| bond_curve | T-TF:trend | NO_EDGE | EXHAUSTED | -1.83% | - | -0.402 | -19.27% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @8014a633fec9 |
+| bond_curve | T-TS:zrev | NO_EDGE | EXHAUSTED | -1.09% | - | -0.172 | -21.37% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @8014a633fec9 |
+| bond_curve | T-TS:trend | NO_EDGE | EXHAUSTED | -1.93% | - | -0.327 | -27.96% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @8014a633fec9 |
+| bond_curve | TF-TS:zrev | NO_EDGE | EXHAUSTED | -0.75% | - | -0.175 | -12.42% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @8014a633fec9 |
+| bond_curve | TF-TS:trend | NO_EDGE | EXHAUSTED | -3.6% | - | -0.908 | -28.83% | 0/5 缺 H1_full_ge_4pct,H2_oos_ge_3pct_and_sr_ge_0.4,H3_both_halves_positive,H4_drop_best_year_ge_1.5pct,H5_control_p_lt_0.05 | results/bench_bond_curve.json @8014a633fec9 |
+| bond_defensive | - | NO_EDGE | EXHAUSTED | - | - | - | - | 4/5 缺 H3_positive_in_both_bear_years | results/bench_bond_defensive.json @9d1248eb2c1a |
 
 ## cb（cb）· 2 行
 
@@ -143,17 +143,17 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| fut_trend | tsmom | NO_EDGE | EXHAUSTED | 6.11% | - | 0.503 | -23.05% | 4/5 缺 H5_control_p_lt_0.05 | results/bench_fut_trend.json @b49ec9beaabe |
-| fut_trend | ma_cross | NO_EDGE_REPACKAGES_BETA | EXHAUSTED | 13.18% | - | 0.976 | -20.86% | 5/5 | results/bench_fut_trend.json @b49ec9beaabe |
-| fut_trend | donchian | NO_EDGE | EXHAUSTED | -2.38% | - | -0.106 | -39.7% | 0/5 缺 H1_full_ge_6pct,H2_oos_ge_4pct_and_sr_ge_0.5,H3_both_halves_positive,H4_drop_best_year_ge_2pct,H5_control_p_lt_0.05 | results/bench_fut_trend.json @b49ec9beaabe |
-| fut_trend | reversal | NO_EDGE | EXHAUSTED | -0.35% | - | 0.043 | -36.05% | 0/5 缺 H1_full_ge_6pct,H2_oos_ge_4pct_and_sr_ge_0.5,H3_both_halves_positive,H4_drop_best_year_ge_2pct,H5_control_p_lt_0.05 | results/bench_fut_trend.json @b49ec9beaabe |
-| fut_trend | xs_mom | NO_EDGE | EXHAUSTED | 3.58% | - | 0.306 | -30.9% | 3/5 缺 H1_full_ge_6pct,H5_control_p_lt_0.05 | results/bench_fut_trend.json @b49ec9beaabe |
+| fut_trend | tsmom | NO_EDGE | EXHAUSTED | 6.06% | - | 0.499 | -23.05% | 4/5 缺 H5_control_p_lt_0.05 | results/bench_fut_trend.json @9469aed67a01 |
+| fut_trend | ma_cross | NO_EDGE_REPACKAGES_BETA | EXHAUSTED | 13.19% | - | 0.977 | -20.86% | 5/5 | results/bench_fut_trend.json @9469aed67a01 |
+| fut_trend | donchian | NO_EDGE | EXHAUSTED | -2.35% | - | -0.104 | -39.7% | 0/5 缺 H1_full_ge_6pct,H2_oos_ge_4pct_and_sr_ge_0.5,H3_both_halves_positive,H4_drop_best_year_ge_2pct,H5_control_p_lt_0.05 | results/bench_fut_trend.json @9469aed67a01 |
+| fut_trend | reversal | NO_EDGE | EXHAUSTED | -0.18% | - | 0.055 | -36.05% | 0/5 缺 H1_full_ge_6pct,H2_oos_ge_4pct_and_sr_ge_0.5,H3_both_halves_positive,H4_drop_best_year_ge_2pct,H5_control_p_lt_0.05 | results/bench_fut_trend.json @9469aed67a01 |
+| fut_trend | xs_mom | NO_EDGE | EXHAUSTED | 3.51% | - | 0.302 | -30.9% | 3/5 缺 H1_full_ge_6pct,H5_control_p_lt_0.05 | results/bench_fut_trend.json @9469aed67a01 |
 
 ## idx（idx）· 1 行
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| idx_fut_basis_reuse | - | {"IC_net_carry_pp": 4.15, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "IM_net_carry_pp": 5.89, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)", "kind": "reuse"} | OTHER | - | - | - | - | - | results/idx_fut_basis.json @92fe564a80dd |
+| idx_fut_basis_reuse | - | {"IC_net_carry_pp": 4.15, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "IM_net_carry_pp": 5.89, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)", "kind": "reuse"} | OTHER | - | - | - | - | - | results/idx_fut_basis.json @dd621d74915e |
 
 ## minute（minute）· 1 行
 
@@ -180,7 +180,7 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| paper_basis_timing | - | TRACKING | OTHER | - | - | - | - | - | results/paper_basis_timing/STATE.json @e74de3e8d3c0 |
+| paper_basis_timing | - | TRACKING | OTHER | - | - | - | - | - | results/paper_basis_timing/STATE.json @f788dc6cf0d1 |
 
 ## repo（repo）· 11 行
 
@@ -202,7 +202,7 @@ evidence_cutoff 2026-11-30
 
 | 卡 | 臂 | 判词 | 处置 | 净年化 | 超额 | 夏普 | 回撤 | 关卡 | 证据 |
 |---|---|---|---|---|---|---|---|---|---|
-| revalidate | - | ALL_HOLD | REVALIDATED | - | - | - | - | - | results/bench_revalidate.json @b0a1e3e6e010 |
+| revalidate | - | ALL_HOLD | REVALIDATED | - | - | - | - | - | results/bench_revalidate.json @2da0d1fa9337 |
 
 ## reversal（reversal）· 2 行
 

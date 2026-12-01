@@ -1,21 +1,21 @@
 # 判决里的钱：三本候选的一年集中度（etf_book_year_concentration_money）
 
-证据截止 **2026-11-30**；源面 `results/etf_book_year_gate/YEAR-GATE.json`（asof 2026-11-30T20:57:49+0800）；本金 **1,000,000 元**；年集中线 **70%** 从 `candidate_year_gate.TOP2_SHARE_MAX` 导入。
+证据截止 **2026-12-01**；源面 `results/etf_book_year_gate/YEAR-GATE.json`（asof 2026-12-01T19:32:34+0800）；本金 **1,000,000 元**；年集中线 **70%** 从 `candidate_year_gate.TOP2_SHARE_MAX` 导入。
 
 ## 一句话
 
 - nobond_vt08_adopted: best year 2025 at 43.06% is worth 620,831 of the lifetime gain (58.4% of it); -3.67pp on that one year (-52,729 on the capital standing then) flips to a pass — top-2 share now 71.35% against the 70.00% line
 - nobond_base: best year 2025 at 53.73% is worth 929,924 of the lifetime gain (56.0% of it); -2.29pp on that one year (-38,503 on the capital standing then) flips to a pass — top-2 share now 70.61% against the 70.00% line
-- all_classes_published: best year 2025 at 36.34% is worth 481,009 of the lifetime gain (59.8% of it); -16.68pp on that one year (-219,095 on the capital standing then) flips to a pass — top-2 share now 77.60% against the 70.00% line
+- all_classes_published: best year 2025 at 36.34% is worth 469,909 of the lifetime gain (61.6% of it); -22.30pp on that one year (-286,525 on the capital standing then) flips to a pass — top-2 share now 80.55% against the 70.00% line
 - 最薄的那一本是 nobond_base：top-2 份额 70.61% 对 70.00% 的线，只差 0.61pp；换成钱，就是 2025 年那一年只要多印（或少印）2.29pp、当时本金上 38,503 元，判词就翻面。这不是能力测量，是一次舍入测量。
 
 ## 逐本读数
 
-| 书 | 已发布判词 | 全期倍数 | 年化(年桶重算/在印) | 百万本金到 2026-11-30 | 最好一年 | 该年值多少钱 | 占全期总赚 | 到线的距离 | 该距离值多少钱 |
+| 书 | 已发布判词 | 全期倍数 | 年化(年桶重算/在印) | 百万本金到 2026-12-01 | 最好一年 | 该年值多少钱 | 占全期总赚 | 到线的距离 | 该距离值多少钱 |
 |---|---|---|---|---|---|---|---|---|---|
 | nobond_vt08_adopted | CONDITIONAL | 2.0625× | 10.90% / 11.37% | 2,062,522 | 2025 43.06% | 620,831 | 58.4% | -3.671pp | -52,729 |
 | nobond_base | CONDITIONAL | 2.6606× | 15.00% / 15.70% | 2,660,572 | 2025 53.73% | 929,924 | 56.0% | -2.286pp | -38,503 |
-| all_classes_published | CONDITIONAL | 1.8046× | 8.80% / — | 1,804,643 | 2025 36.34% | 481,009 | 59.8% | -16.677pp | -219,095 |
+| all_classes_published | CONDITIONAL | 1.7630× | 8.44% / — | 1,763,000 | 2025 36.34% | 469,909 | 61.6% | -22.300pp | -286,525 |
 
 ## 去掉最好那一年还剩什么（leave-one-out·百万本金）
 
@@ -47,13 +47,13 @@
 
 | 去掉哪一年 | 保留比例 | 年化(其余年) | 百万本金剩 | 该年部分年 |
 |---|---|---|---|---|
-| 2020 | 0.8716 | 7.84% | 1,572,947 | 否 |
-| 2021 | 0.9568 | 9.53% | 1,726,765 | 否 |
-| 2022 | 1.0118 | 10.56% | 1,826,007 | 否 |
-| 2023 | 0.9734 | 9.85% | 1,756,685 | 否 |
-| 2024 | 0.9266 | 8.95% | 1,672,204 | 否 |
-| 2025 **（最好的一年）** | 0.7335 | 4.78% | 1,323,634 | 否 |
-| 2026 | 0.9926 | 10.20% | 1,791,209 | 是 |
+| 2020 | 0.8716 | 7.42% | 1,536,651 | 否 |
+| 2021 | 0.9784 | 9.51% | 1,724,880 | 否 |
+| 2022 | 1.0118 | 10.13% | 1,783,871 | 否 |
+| 2023 | 0.9734 | 9.42% | 1,716,149 | 否 |
+| 2024 | 0.9266 | 8.52% | 1,633,618 | 否 |
+| 2025 **（最好的一年）** | 0.7335 | 4.38% | 1,293,091 | 否 |
+| 2026 | 0.9936 | 9.79% | 1,751,789 | 是 |
 
 
 ## 这条线分不分得开「一年书」

@@ -24,10 +24,11 @@
     }
   },
   "paper_start": "2026-09-23",
-  "bars": 43,
-  "months_tracked": 1,
+  "bars": 44,
+  "months_tracked": 2,
   "monthly_returns": [
-    -0.0135
+    -0.0135,
+    0.0052
   ],
   "current_dd": -0.0191,
   "months_detail": [
@@ -51,14 +52,22 @@
       "month": "2026-11",
       "return": 0.0052,
       "bars": 21,
+      "month_ended": true,
+      "full_from_hire": true,
+      "counted": true
+    },
+    {
+      "month": "2026-12",
+      "return": -0.0017,
+      "bars": 1,
       "month_ended": false,
       "full_from_hire": true,
       "counted": false
     }
   ],
   "window_metrics": {
-    "annual_return": -0.048,
-    "sharpe": -1.1267,
+    "annual_return": -0.0564,
+    "sharpe": -1.3448,
     "max_drawdown": -0.0191,
     "win_rate": 0.5,
     "profit_factor": 0.4011,
@@ -84,25 +93,25 @@
   },
   "cost_x2_check": {
     "status": "ok",
-    "paper_window_sharpe_x2": -1.2067,
+    "paper_window_sharpe_x2": -1.4227,
     "skill_bar": 0.4004,
     "survive": false,
-    "margin": -1.6071,
+    "margin": -1.8231,
     "note": "rolling x2-cost safety on paper window to date"
   },
   "x2_watch": {
     "status": "probation",
     "probation": true,
-    "margin": -1.6071,
+    "margin": -1.8231,
     "survive": false,
     "source": "paper_window"
   },
-  "cutoff": "2026-11-30",
-  "updated": "2026-11-30 21:39:08",
+  "cutoff": "2026-12-01",
+  "updated": "2026-12-01 18:17:27",
   "risk_regime": {
     "is_major_bear": false,
     "position_cap": 0.8,
-    "as_of": "2026-11-30"
+    "as_of": "2026-12-01"
   },
   "regime_guard": {
     "mode": "enforce",
@@ -110,7 +119,6 @@
     "active_from": "2026-10-01",
     "gate_note": null,
     "v3_state_tail": {
-      "2026-11-17": "YELLOW",
       "2026-11-18": "YELLOW",
       "2026-11-19": "YELLOW",
       "2026-11-20": "YELLOW",
@@ -119,17 +127,18 @@
       "2026-11-25": "YELLOW",
       "2026-11-26": "YELLOW",
       "2026-11-27": "YELLOW",
-      "2026-11-30": "YELLOW"
+      "2026-11-30": "YELLOW",
+      "2026-12-01": "YELLOW"
     },
     "enforced": {
       "active_from": "2026-10-01",
-      "days_enforced": 38,
+      "days_enforced": 39,
       "entries_blocked": 0,
       "entries_halved": 7
     },
     "shadow_ref": {
       "state": "RED",
-      "asof": "2026-11-27"
+      "asof": "2026-11-30"
     },
     "note": "v3-enforced paper window (T-21); exits never forced; RED new-cash parking is structurally inert in paper (fixed INITIAL_CASH) -- live-gate concern, disclosed"
   },
@@ -141,7 +150,7 @@
     "deferred_days_total": 0,
     "first_deferred_date": null,
     "window_semantics": "guarded",
-    "as_of": "2026-11-30 21:39:08",
+    "as_of": "2026-12-01 18:17:27",
     "note": "composition: buy_rejected_n may include T-21 regime-matrix drops (guard faces ANDed on the buy leg)",
     "consolidation": {
       "enabled": true,
@@ -163,16 +172,16 @@
       "quantity": 66577.9,
       "cost_price": 0.751,
       "high_watermark": 0.775,
-      "hold_days": 5,
-      "last_close": 0.775,
-      "market_value_cny": 51597.87,
-      "unrealized_pnl_cny": 1597.87
+      "hold_days": 6,
+      "last_close": 0.749,
+      "market_value_cny": 49866.85,
+      "unrealized_pnl_cny": -133.16
     }
   ],
   "capital": {
     "initial_cash_cny": 1000000.0,
-    "equity_cny": 991641.82,
-    "positions_value_cny": 51597.87,
+    "equity_cny": 989910.8,
+    "positions_value_cny": 49866.85,
     "cash_cny": 940043.95,
     "cash_derivation": "equity - positions mark (paper plane runs no parking leg; T-09 cash_parking never wired here)",
     "denomination": "CNY"

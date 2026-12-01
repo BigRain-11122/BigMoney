@@ -19,33 +19,33 @@
  "rules_source": "results/etf_book_phase_atlas_arms.json rows (labels imported, not recomputed)",
  "source": {
   "face": "results/etf_book_phase_atlas_arms.json",
-  "inputs_sha256": "fe852962010a92e0e979ac1829e49ef90b84bfac0677cbfc2504352ae8f4f903"
+  "inputs_sha256": "6304b7afce525670853c8897fafd10bf152197c08156eb6a82eee407870cc772"
  },
  "arms": [
   {
    "arm": "buffer_k02",
-   "frozen_label": "REJECT",
-   "frozen_label_published": false,
-   "median_delta_pp": -0.06,
-   "mean_z": -0.025,
+   "frozen_label": "NOT-SEPARABLE",
+   "frozen_label_published": true,
+   "median_delta_pp": 0.007,
+   "mean_z": 0.012,
    "cells": 12,
-   "sign_cells": 12,
-   "cells_positive": 5,
-   "cells_negative": 7,
+   "sign_cells": 11,
+   "cells_positive": 6,
+   "cells_negative": 5,
    "null_mode": "exact",
-   "sign_p_worse": 0.38721,
-   "sign_p_better": 0.80615,
-   "mag_p_worse": 0.27539,
-   "mag_p_better": 0.72485,
+   "sign_p_worse": 0.72559,
+   "sign_p_better": 0.5,
+   "mag_p_worse": 0.68896,
+   "mag_p_better": 0.31152,
    "null_mean_z_band": [
-    -0.066,
-    0.066
+    -0.033,
+    0.033
    ],
    "verdict_sign": "NOT-SEPARABLE",
    "verdict_magnitude": "NOT-SEPARABLE",
    "verdict": "NOT-SEPARABLE",
    "verdict_stable": true,
-   "frozen_label_stands": false
+   "frozen_label_stands": true
   },
   {
    "arm": "buffer_k05",
@@ -125,27 +125,27 @@
   {
    "arm": "buffer_k20",
    "frozen_label": "NOT-SEPARABLE",
-   "frozen_label_published": false,
-   "median_delta_pp": 0.1,
-   "mean_z": 0.135,
+   "frozen_label_published": true,
+   "median_delta_pp": 0.715,
+   "mean_z": 0.58,
    "cells": 12,
    "sign_cells": 12,
-   "cells_positive": 7,
-   "cells_negative": 5,
+   "cells_positive": 12,
+   "cells_negative": 0,
    "null_mode": "exact",
-   "sign_p_worse": 0.80615,
-   "sign_p_better": 0.38721,
-   "mag_p_worse": 0.92578,
-   "mag_p_better": 0.07446,
+   "sign_p_worse": 1.0,
+   "sign_p_better": 0.00024,
+   "mag_p_worse": 1.0,
+   "mag_p_better": 0.00024,
    "null_mean_z_band": [
-    -0.145,
-    0.144
+    -0.352,
+    0.351
    ],
-   "verdict_sign": "NOT-SEPARABLE",
-   "verdict_magnitude": "NOT-SEPARABLE",
-   "verdict": "NOT-SEPARABLE",
+   "verdict_sign": "BETTER",
+   "verdict_magnitude": "BETTER",
+   "verdict": "BETTER",
    "verdict_stable": true,
-   "frozen_label_stands": true
+   "frozen_label_stands": false
   },
   {
    "arm": "buffer_k40",
@@ -274,10 +274,10 @@
   }
  ],
  "n_arms": 10,
- "n_reject": 5,
+ "n_reject": 4,
  "n_reject_standing": 2,
  "labels_overturned": [
-  "buffer_k02",
+  "buffer_k20",
   "buffer_k40",
   "cost0",
   "cost05",
@@ -285,7 +285,7 @@
  ],
  "verdict": "SOME_REJECTS_STAND",
  "verdict_reasons": [
-  "2 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings"
+  "2 of 4 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings"
  ],
  "evidence_cutoff": "2026-11-30"
 }

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-01T06:12:23",
+ "as_of": "2026-12-01T22:35:30",
  "calendar": {
   "path": "data/exchange_calendar.csv",
   "refresh": {
@@ -12,7 +12,6 @@
   "scope_start": "1990-12-19"
  },
  "coverage_by_day": {
-  "2026-11-17": 1.0,
   "2026-11-18": 1.0,
   "2026-11-19": 1.0,
   "2026-11-20": 1.0,
@@ -21,24 +20,46 @@
   "2026-11-25": 1.0,
   "2026-11-26": 1.0,
   "2026-11-27": 1.0,
-  "2026-11-30": 1.0
+  "2026-11-30": 1.0,
+  "2026-12-01": 0.9209
  },
  "detail": "the maintained panel covers every official trading day it should by now; 5 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sh563280 (no_trade; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
- "expected_last_official_day": "2026-11-30",
+ "expected_last_official_day": "2026-12-01",
  "forward_impact": {
   "blocked": true,
-  "ledger_last_bar": "2026-11-30",
+  "ledger_last_bar": "2026-12-01",
   "note": "one mark per new panel bar; a lagging feed pauses accrual without any error"
  },
  "machine": "bm-c",
  "missing_official_days": [],
  "note": "Descriptive face. The calendar is the independent reference; the panel is ours. source_lag is a publication delay (self-heals), panel_gap is a stopped feed (needs a human/lane owner).",
  "panel": {
-  "active_floor": "2026-11-24",
-  "cutoff_max": "2026-11-30",
+  "active_floor": "2026-11-25",
+  "cutoff_max": "2026-12-01",
   "cutoff_min": "2026-09-04",
-  "effective_cutoff": "2026-11-30",
-  "lagging_active_sample": [],
+  "effective_cutoff": "2026-12-01",
+  "lagging_active_sample": [
+   "sz159645",
+   "sz159647",
+   "sz159649",
+   "sz159650",
+   "sz159660",
+   "sz159661",
+   "sz159662",
+   "sz159663",
+   "sz159689",
+   "sz159690",
+   "sz159691",
+   "sz159692",
+   "sz159748",
+   "sz159750",
+   "sz159751",
+   "sz159752",
+   "sz159812",
+   "sz159813",
+   "sz159814",
+   "sz159816"
+  ],
   "n_active": 1720,
   "n_stale_cohort": 5,
   "n_symbols": 1725,

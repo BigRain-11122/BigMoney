@@ -1,6 +1,6 @@
 # ETF book -- the sibling premium gap: a price today, or a rule?
 
-session `2026-11-30` | ticket `TICKET-2026-11-30.json` | source `results\etf_book_sibling_entry.json`
+session `2026-12-01` | ticket `TICKET-2026-11-30.json` | source `results\etf_book_sibling_entry.json`
 
 **no pair carries a gap that can be read: 1 pair(s) unverifiable or immaterial**
 

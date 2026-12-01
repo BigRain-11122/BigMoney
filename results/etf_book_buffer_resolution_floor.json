@@ -6,7 +6,7 @@
   "slope_pp_per_k": "pp of median CAGR per unit k",
   "ruler_pp": "the baseline grid's median per-cell band (p95-p05)"
  },
- "evidence_cutoff": "2026-11-27",
+ "evidence_cutoff": "2026-11-30",
  "rule": {
   "degenerate_k": 1.0,
   "min_points": 4,
@@ -14,62 +14,62 @@
   "anchor_intercept_share_max": 0.05,
   "frozen": "written before the first read of the floor: the axis is fitted linearly on the published medians and the answer is a k, which only means anything inside [0,1]; amended 2026-11-18 (r1815) to state the intercept band as a share of the ruler"
  },
- "ruler_pp": 6.6768,
+ "ruler_pp": 6.7622,
  "arms": {
   "buffer_k02": {
    "buffer_k": 0.02,
-   "median_delta_pp": -0.01,
-   "median_band_pp": 7.141,
+   "median_delta_pp": 0.007,
+   "median_band_pp": 6.736,
    "resolvable_share": 0.0,
    "verdict": "NOT-SEPARABLE"
   },
   "buffer_k05": {
    "buffer_k": 0.05,
-   "median_delta_pp": 0.545,
-   "median_band_pp": 6.69,
+   "median_delta_pp": 0.08,
+   "median_band_pp": 6.696,
+   "resolvable_share": 0.0,
+   "verdict": "NOT-SEPARABLE"
+  },
+  "buffer_k10": {
+   "buffer_k": 0.1,
+   "median_delta_pp": 0.23,
+   "median_band_pp": 6.643,
    "resolvable_share": 0.0,
    "verdict": "NOT-SEPARABLE"
   },
   "buffer_k20": {
    "buffer_k": 0.2,
-   "median_delta_pp": 0.222,
-   "median_band_pp": 6.275,
-   "resolvable_share": 0.0,
-   "verdict": "NOT-SEPARABLE"
-  },
-  "buffer_k40": {
-   "buffer_k": 0.4,
-   "median_delta_pp": 0.292,
-   "median_band_pp": 6.31,
+   "median_delta_pp": 0.715,
+   "median_band_pp": 6.533,
    "resolvable_share": 0.0,
    "verdict": "NOT-SEPARABLE"
   }
  },
  "rungs_skipped": {
-  "buffer_k10": {
-   "panel_digest": "fdb64c20030d2fb9",
+  "buffer_k40": {
+   "panel_digest": "612e4257cd37fe8c",
    "why": "priced on another panel than the baseline"
   }
  },
  "fit": {
-  "slope_pp_per_k": 0.423,
-  "intercept_pp": 0.1533,
-  "intercept_share_of_ruler": 0.023,
-  "r2": 0.0956,
+  "slope_pp_per_k": 3.6734,
+  "intercept_pp": -0.0653,
+  "intercept_share_of_ruler": -0.0097,
+  "r2": 0.9636,
   "n_points": 5,
   "anchor": "k=0 (identity: the baseline's own delta is 0.0)"
  },
- "k_required": 15.422,
- "k_required_without_intercept": 15.784,
+ "k_required": 1.859,
+ "k_required_without_intercept": 1.841,
  "verdict_without_intercept": "UNREACHABLE_BY_CONSTRUCTION",
- "sweep_span_pp": 0.302,
- "sweep_share_of_ruler": 0.0453,
+ "sweep_span_pp": 0.708,
+ "sweep_share_of_ruler": 0.1046,
  "verdict": "UNREACHABLE_BY_CONSTRUCTION",
  "verdict_reasons": [
-  "slope +0.423pp per unit k, r2 0.096 on 4 arms + the k=0 identity",
-  "ruler = baseline median cell band 6.68pp (a median effect that size is the floor)",
-  "k required to reach the floor = 15.42",
-  "the whole axis spans 0.302pp = 0.045 of the ruler (flag if >= 0.25)",
-  "k=15.42 sits past k=1, which is 'never trade': this design cannot resolve the axis at any setting that is still a buffer"
+  "slope +3.673pp per unit k, r2 0.964 on 4 arms + the k=0 identity",
+  "ruler = baseline median cell band 6.76pp (a median effect that size is the floor)",
+  "k required to reach the floor = 1.86",
+  "the whole axis spans 0.708pp = 0.105 of the ruler (flag if >= 0.25)",
+  "k=1.86 sits past k=1, which is 'never trade': this design cannot resolve the axis at any setting that is still a buffer"
  ]
 }

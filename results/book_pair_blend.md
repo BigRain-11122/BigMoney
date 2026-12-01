@@ -1,6 +1,6 @@
 # Two books, one wallet -- 2026-11-30
 
-*generated 2026-12-01T00:43:32+08:00 · window 2020-01-03 -> 2026-11-30 (1673 bars, the overlap of both books)*
+*generated 2026-12-01T18:23:52+08:00 · window 2020-01-03 -> 2026-11-30 (1673 bars, the overlap of both books)*
 
 **DIVERSIFICATION_PAYS** -- Splitting the wallet beats either book on its own: 30% convertible / 70% ETF gives Sharpe 1.112 (vs 0.557 and 1.002), worst year -4.6%, max drawdown -9.3%; the two books move together on the daily tape (corr 0.0881) and go down in 23% of months together -- read the gain as +0.11 Sharpe, not as insurance
 
@@ -11,7 +11,7 @@
 | dual-low convertible | n_hold=20 rebal=20 cost=10bp phase=0 | 6.51% | 0.557 | -22.6% | 12.93% | -19.6% | 6.908 |
 | bond-free ETF | nobond_vt08 vol_target=8% n_hold=5 rebal=20 cost=10bp entry_lag=1 | 10.35% | 1.002 | -9.9% | 10.45% | 2.3% | 6.908 |
 
-Full-history, outside this window (printed so the overlap is not misread as the book): cb 7.43% / SR 0.765 over 2007-07-12..2026-11-30.
+Full-history, outside this window (printed so the overlap is not misread as the book): cb 7.45% / SR 0.767 over 2007-07-12..2026-12-01.
 
 Reconciliation: the edge weights land on the parents read here (w=0 -> 10.36% vs etf 10.35%, match); (w=1 -> 6.52% vs cb 6.51%, match).
 
@@ -37,7 +37,7 @@ Correlation: daily 0.0881, monthly 0.1204; both books fall in 19 of 82 months (2
 
 ## What it takes to hold this split
 
-- a 30% convertible sleeve needs the wallet to be at least 86,400 CNY before the twenty-name book fits in it at all (the cb book's own one-lot floor is 25,920 CNY for twenty names).
+- a 30% convertible sleeve needs the wallet to be at least 83,010 CNY before the twenty-name book fits in it at all (the cb book's own one-lot floor is 24,903 CNY for twenty names).
 - Today's ETF picks (2026-11-30): 512040, 513140, 515650, 510980, 510760.
 
 ## How to read it

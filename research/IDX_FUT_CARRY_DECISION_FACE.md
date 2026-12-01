@@ -3,7 +3,7 @@
 四张面各自回答了一个子问题，没有一张回答「今天这本书做什么」。本面把决定写在唯一一处，
 其余各面只读它（r1266：没有字面消费面的裁决不算裁决）。
 
-> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-01T06:15:58+0800，证据截止 2026-11-24。
+> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-01T22:45:59+0800，证据截止 2026-11-24。
 
 ## 判词
 
@@ -19,7 +19,7 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 
 - 为什么：会计口径已定，但本金买不到一手首档
 - 可报区间：**9.65% – 9.68%** 年化（区间内差 0.030pp）
-- 相对停车的净超额：**123,010 – 123,401 元/年**
+- 相对停车的净超额：**122,112 – 122,500 元/年**
 - 本金：一档 1,175,170 元，账面 1,000,000 元，差 175,170 元
 - 容量：468.45 手（1% ADV 线）
 - 准入前那张面给的区间：2.76% – 9.68%，差 6.92 pp
@@ -69,7 +69,7 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 
 ## 输入面
 
-- price: `results/idx_fut_carry_always_on_price.json` (digest 8fe62a5b02b25312)
-- capacity: `results/idx_fut_carry_capacity_lots.json` (digest 72a2e71233dd9bf3)
-- roll: `results/idx_fut_carry_roll_step_reversal.json` (digest e74b49426d92c7a9)
-- open_capital: `results/idx_fut_carry_open_capital.json` (digest 678364338659bfdb)
+- price: `results/idx_fut_carry_always_on_price.json` (digest cbec1cb5222305e4)
+- capacity: `results/idx_fut_carry_capacity_lots.json` (digest 8c8cfc5a44b73219)
+- roll: `results/idx_fut_carry_roll_step_reversal.json` (digest 9f813157e4c70c1b)
+- open_capital: `results/idx_fut_carry_open_capital.json` (digest 8e25332c9c259da3)

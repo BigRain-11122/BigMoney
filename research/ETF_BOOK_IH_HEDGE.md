@@ -1,6 +1,6 @@
 # IH as a hedge for the ETF book
 
-Cutoff 2026-11-30 | book bars 1598 (2020-01-06..2026-11-30) | IH IH, one lot 847740 CNY.
+Cutoff 2026-11-30 | book bars 1598 (2020-01-06..2026-11-30) | IH IH, one lot 846480 CNY.
 
 ## What the hedge would have to be
 
@@ -34,13 +34,13 @@ Cutoff 2026-11-30 | book bars 1598 (2020-01-06..2026-11-30) | IH IH, one lot 847
 
 | capital | unit/1beta target | 1x beta executable | capital for one lot at 1 beta |
 | --- | --- | --- | --- |
-| 1,000,000 | 11.34x | no | 11,343,139 |
-| 3,000,000 | 3.78x | no | 11,343,139 |
-| 5,000,000 | 2.27x | yes | 11,343,139 |
-| 10,000,000 | 1.13x | yes | 11,343,139 |
-| 20,000,000 | 0.57x | yes | 11,343,139 |
+| 1,000,000 | 11.33x | no | 11,326,280 |
+| 3,000,000 | 3.78x | no | 11,326,280 |
+| 5,000,000 | 2.27x | yes | 11,326,280 |
+| 10,000,000 | 1.13x | yes | 11,326,280 |
+| 20,000,000 | 0.57x | yes | 11,326,280 |
 
 ## Verdict
 
-**UNEXECUTABLE_AT_THIS_SIZE.** One IH lot is 11.34x the short beta asks for at 1,000,000 CNY, so the only tradeable version of this hedge is an oversized short, not a hedge.
+**UNEXECUTABLE_AT_THIS_SIZE.** One IH lot is 11.33x the short beta asks for at 1,000,000 CNY, so the only tradeable version of this hedge is an oversized short, not a hedge.
 

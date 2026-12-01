@@ -1,6 +1,6 @@
 # One size, three rulers
 
-ticket `TICKET-2026-11-30.json` | evidence cutoff 2026-11-30 | decision date 2026-12-09 | beta target 0.2
+ticket `TICKET-2026-12-01.json` | evidence cutoff 2026-12-01 | decision date 2026-12-09 | beta target 0.2
 
 **SIZE_IS_A_RULER_CHOICE** — the same rule priced on the same panel lands between k=0.343508 and k=0.749008 (40.55pp of range, widest mover=window +31.74pp); the money sits inside that range at k=0.431646 -- 1 readings below it, 3 above it, floor CNY 343,508 against CNY 431,646 deployed
 
@@ -18,7 +18,9 @@ ticket `TICKET-2026-11-30.json` | evidence cutoff 2026-11-30 | decision date 202
 
 - denominator: the sized mix is 43.2% invested; dividing by covered weight puts it on the path's denominator (r1448 unit note)
 
-identity legs: 6 pass / 0 fail
+identity legs: 5 pass / 0 fail
+
+- graded k not judged here: the split receipt priced TICKET-2026-11-30.json, this table TICKET-2026-12-01.json (its own chain leg rebuilds it)
 
 prereg requirements for 2026-12-09:
 - 1. fix the ruler before looking: which window (common vs full) and which universe (all vs graded) is the declared measurement universe

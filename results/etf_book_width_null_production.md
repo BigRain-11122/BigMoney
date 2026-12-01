@@ -1,19 +1,19 @@
 # ETF book: does the width sign survive a signal-free book on the same panel?
 
-Panel 5290 bars x 1539 names, 2005-02-23..2026-11-27, cadence 20, toll 10bp. Real score vs 6 seeded
+Panel 5292 bars x 1539 names, 2005-02-23..2026-12-01, cadence 20, toll 10bp. Real score vs 6 seeded
 random scores on the same eligibility mask.
 
 | width | real CAGR | null median (min..max) | real-null | real - best null | real Sharpe | real vol |
 |---|---|---|---|---|---|
-| 3 | 14.72% | 1.00% (13.72..-1.79) | +4.19pp | +10.53pp | 0.91 | 17.4% |
-| 5 | 14.90% | 0.09% (14.82..-2.55) | +4.77pp | +10.13pp | 0.97 | 16.4% |
-| 8 | 14.37% | 1.66% (12.71..-4.23) | +4.32pp | +10.05pp | 0.96 | 15.9% |
-| 12 | 13.45% | 0.11% (13.34..-2.94) | +2.70pp | +10.75pp | 0.94 | 15.3% |
+| 3 | 15.00% | 2.21% (12.80..-4.23) | +4.93pp | +10.07pp | 0.92 | 17.5% |
+| 5 | 15.79% | 1.00% (14.79..-2.75) | +5.19pp | +10.60pp | 1.01 | 16.4% |
+| 8 | 14.97% | 0.89% (14.09..-1.78) | +2.71pp | +12.26pp | 0.99 | 15.9% |
+| 12 | 14.34% | -0.01% (14.36..-1.11) | +2.39pp | +11.95pp | 0.99 | 15.2% |
 
-Verdict: **WIDTH_SIGN_DIFFERS_FROM_NOISE**
-rank corr(width, CAGR): real -0.8 / null 0.0
+Verdict: **WIDTH_SIGN_IS_THE_NOISE_SIGN**
+rank corr(width, CAGR): real -0.8 / null -1.0
 
-Reading: the real score's width direction differs from the signal-free book's, so the direction is not purely diversification arithmetic on this panel.
+Reading: the width direction here is the direction a signal-free book has, so this panel cannot credit it to the score; the honest output is 'needs its own null', never 'confirmed' (E276 rule 3).
 
 The null is an estimate: its per-seed range is published, and the last money column is the gap to its BEST draw (not its median).
 

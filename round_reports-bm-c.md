@@ -5252,3 +5252,29 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 - S7 自愈：attrition 台账守卫 4 文件 **CLEAN**（3 处历史 shrink 已 healed）；双跑对账 **ZERO-DRIFT** streak 51（747 entries，cutoff 2026-11-26T10:24）；算力审计 rc0，flags=pool_starvation,supply_floor（对应两条剩余红块，非新故障）；Bigmoney-IterationLoop/LoopWatchdog 的 S4U 翻转仍是需管理员提权的遗留面。
 - 坑律（本轮确认，不是新造）：**「红了就修判据」是错的，先读判据量的是什么**。W1_supply 红了两天，根因不是供给真断，而是银行里最后一条非 recurring 问题在 r2315 被归进 live 行后，读者（counts open/queued 且跳过 recurring）就再也数不到它——红块的 reason 字符串（"no question left to run"）是读者自己写的，不是从银行量出来的。所以修法是补一条真问题，不是放宽门槛。
 - PRODUCT 计分：2（可看实物 LIVE 页重发 + 可跑证据 10 腿；registry 增量为真问题非空行）。
+
+## r2369 · 2026-12-01T23:39 · bm-c
+
+**当前活**：把上轮预注册的 `rebalance_day_funding` 跑出判决，并把 12-01 新 bar 造成的面代差滚一轮。
+**最近实物**：`results/rebalance_day_funding.json` + `research/REBALANCE_DAY_FUNDING.md` + `scripts/rebalance_day_funding.py`（2026-12-01 22:26 落盘，链腿 22:26 首跑 OK）
+**下个里程碑**：premium 会话定日族（510760/159519）一次修好 —— 24h 内（≤2026-12-02 23:00）
+
+- 水位：`watermark_red=false`（next_pick 仍是 moneyflow IC，票 claimed、面板源阻结构等待；本轮不动它）。孤儿面 **0**；同宿主竞争探针 **rc0 CLEAN**（对端 pid 52748 交互宿主 idle 4268min，0 次重叠写）；未回执令 **0/119**；集团决策台账水位 **79e3083b 逐字节相等（250,586B）**，零新决策行。
+
+- PRODUCT（2 分，可跑+可看）：**上轮自己提的问题，本轮给出答案**。生产候选书（去债档 + 8% 波动目标、5 只等权、20 日调仓、8bp/边）83 个换仓期（2020-01→2026-10），按预注册把换仓日按 GC001 20 日均值分档：
+  - 预注册臂（样本内冻结三分位 q1=2.0375/q2=2.4342）：紧 18 期 **+0.57%/期**、中 18 期 **+0.02%**、松 47 期 **+1.51%**；松-紧差 **+0.94pp/期**，判据线 1.00pp → **差一线没过**；紧档 18 期 < 30（H2 不过）；三档不单调（紧 > 中，H3 不过）；300 次置换 seed=20261201 给 **p=0.45**（随机分组轻松拿到同样的差）。
+  - 诊断臂（随行情走的因果三分位，不参与判据）：紧 7 期 +0.51%、中 10 期 +0.61%、松 42 期 +1.33%，差 +0.82pp，同样不单调 —— **两条量尺不给同一个单调答案**。
+  - 判决 **UNDERPOWERED_GAP_BELOW_LINE**：换仓日保持固定，不按资金面挪日历，这条线按 no-edge 关掉（判据不是看过结果改的，跑前就在银行里）。
+  - 诚实面写进结果件：预注册阈值是样本内定的，而 2024 之后资金再没那么紧，样本外 34 期里只有 **1 期**落进紧档 —— 该臂实际只在 2020-2023 上做了检验，所以判词用「功效不足」而不是「已证无关」。
+  - 守卫：`check` 1.2s（只读两份 JSON/CSV + 页面对比），`selftest` 篡改一个分档均值必变红（rc3 实测）；已接链腿 `rebalance_day_funding`，面板再走一个完整 20 日周期才说 STALE 付费重算。
+
+- S6 链：先按规矩起了全链（439 腿），跑到 79 腿时判断全链需 3-5 小时（超过单轮窗），按「长活不入轮」停下，改为点名腿一遍（73 腿覆盖冒烟点名的病面）：**62/72 rc0、付费刷新 15 次**。10 条非零腿分两类如实记：
+  - 代差族（rc2/rc3，只是面比别人旧）：`premium_percentile_write=2`、`premium_choice=2`、`premium_persistence=2`、`paired_book_ticket=3`。
+  - 真缺陷（rc1 CHECK FAILED）：`etf_book_live_widths(_pre)` 各 1 处字段与重算不一致、`sibling_gap`/`swap_trigger` 的 510760 均值漂移（-2.9909 → -2.5164）、`premium_forward` 1 处失败。全部指向同一根：**510760/159519 的溢价面板换了场次，而读者面还按上一场定价**（r2215 判例族）。
+
+- 冒烟：本轮跑两次全量。第一次（刷新前）830 腿 **58 FAIL**，红项全是「面停在 2026-11-30、面板已到 12-01」；刷新后第二次 830 腿 **50 FAIL**（15 条仍是代差、35 条硬红，含上面 premium 族、index-futures proxy noise、day-words、lane board 等既有红）。**未达全绿，如实记未完成**。
+
+- 自捕（本轮自己造的，已修）：写心跳时把 24 个 GPU 空闲键中的 `gpu_free_vram_mb` 单独写成 12373，与同族 12259 差 114 MiB，冒烟 `GPU face self-consistent` 立刻变红（r1909 族：同一张面多个作者多个键）→ 改回同实测值，`Tools.gpu_face.audit()` 复验 `[]`。
+
+- 本地未达 origin commit 数 = 1（本轮提交后即 0，提交记录见下）。
+- 下轮指针：① 把 premium 会话定日族一把修到底（510760/159519：先让证据面认本场，再让 4 张读者面重定价）② 修完再跑一遍点名腿，消掉第二轮的代差红 ③ `index-futures proxy noise` 与 `roll tenor` 两条独立红各是一张面的事，不与 premium 族混做。

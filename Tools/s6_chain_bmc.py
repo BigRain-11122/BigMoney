@@ -3160,6 +3160,24 @@ LEGS = [
     ("etf_book_exposure_crowding",
      ["python", "scripts/etf_book_exposure_crowding.py", "check"],
      ["python", "scripts/etf_book_exposure_crowding.py", "run"]),
+    # r2366: two faces were published in r2365 with no leg at all (r1282 orphan class):
+    # the T+1 legality face and the input-pin census. Each check now asks a cheap
+    # question first (one JSON read / one listing hash) and only pays its 50s / 175s
+    # re-derivation when that answer moved; both say STALE on that branch, which is
+    # the only word the chain pays for (r1850).
+    ("limitup_broken_board_t1_legal",
+     ["python", "scripts/limitup_broken_board_t1_legal.py", "check"],
+     ["python", "scripts/limitup_broken_board_t1_legal.py", "write-page"]),
+    ("face_input_pin_census",
+     ["python", "scripts/face_input_pin_census.py", "check"],
+     ["python", "scripts/face_input_pin_census.py", "run"]),
+    # r2369: the rebalance-day/funding cell answered from WORK-BANK. Its check is 1.2s
+    # (two JSON/CSV reads plus a page compare) and says STALE when either panel has walked
+    # a whole further 20-bar period past the face, so the chain only pays the ~60s rebuild
+    # when the answer actually moved.
+    ("rebalance_day_funding",
+     ["python", "scripts/rebalance_day_funding.py", "check"],
+     ["python", "scripts/rebalance_day_funding.py", "run"]),
 ]
 
 

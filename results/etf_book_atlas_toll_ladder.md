@@ -27,17 +27,17 @@ verdict: **ORDERING_IS_A_TOLL_ARTEFACT**
 | buffer k | spread pp | band pp | clears |
 |---|---|---|---|
 | 0.00 | 4.86 | 6.76 | no |
-| 0.02 | 5.07 | 6.70 | no |
+| 0.02 | 4.67 | 6.71 | no |
 | 0.05 | 4.75 | 6.57 | no |
 | 0.10 | 5.58 | 6.52 | no |
-| 0.20 | 5.42 | 6.18 | no |
+| 0.20 | 5.45 | 6.07 | no |
 | 0.30 | 6.25 | 5.89 | yes |
 | 0.40 | 6.89 | 6.11 | yes |
 
 verdict: **BUFFER_WIDENS_THE_ORDERING**
 
 - 2 of 7 buffer strengths clear the band (one draw in 7 if the label were coin-flip)
-- spread has no dose: 4.86 / 5.07 / 4.75 / 5.58 / 5.42 / 6.25 / 6.89 across k=0.00 / 0.02 / 0.05 / 0.10 / 0.20 / 0.30 / 0.40 (rank corr 0.857)
+- spread has no dose: 4.86 / 4.67 / 4.75 / 5.58 / 5.45 / 6.25 / 6.89 across k=0.00 / 0.02 / 0.05 / 0.10 / 0.20 / 0.30 / 0.40 (rank corr 0.857)
 - band is flat (5.89 .. 6.76pp), so the label moves on spread alone
 
 ## Excluded (moves two knobs at once)

@@ -1,110 +1,666 @@
 {
  "schema": "smoke-red-recheck/v1",
  "machine_id": "bm-c",
- "generated": "2026-12-01T06:03:20+0800",
+ "generated": "2026-12-01T22:40:36+0800",
  "source_triage": "results/smoke_red_triage.json",
- "source_ts": "2026-12-01T05:50:00",
+ "source_ts": "2026-12-01T22:31:44",
  "budget_sec": 420.0,
- "elapsed_sec": 13.0,
- "legs": 11,
- "still_red": 0,
- "now_green": 3,
+ "elapsed_sec": 117.1,
+ "legs": 58,
+ "still_red": 36,
+ "now_green": 0,
  "green_but_mapping_guessed": 0,
  "guessed_rows": 0,
  "counts": {
-  "GREEN": 3,
+  "GREEN": 0,
   "GREEN_ENTRY_GUESSED": 0,
-  "RED_CONTRADICTION": 0,
-  "RED_STALE": 0,
+  "RED_CONTRADICTION": 3,
+  "RED_STALE": 27,
   "RED_SELFTEST": 0,
   "RED_EXCEPTION": 0,
-  "RED_OTHER": 0,
+  "RED_OTHER": 6,
   "RED_SILENT": 0,
   "RED_MAPPING_GUESS": 0,
-  "NO_CHECK_ENTRY": 8,
+  "NO_CHECK_ENTRY": 22,
   "NOT_RUN": 0
  },
  "newly_dirty_paths": [],
  "rows": [
   {
-   "leg": "product: the discount subset sits on the ledger's own line (r1528)",
-   "face": "etf_book_positions",
-   "triage_class": "CONTRADICTION",
-   "triage_subject": "r1528",
-   "mapping": "table",
-   "argv_tail": [
-    "--check"
-   ],
-   "script": "scripts/etf_book_positions.py",
-   "verdict": "GREEN",
-   "argv": [
-    "--check"
-   ],
-   "rc": 0,
-   "line": "CHECK_OK: PRINTED_ROWS_REBUILD_THE_BOOK (results/etf_book_positions.json, 0 gap row(s), ledger 17 bar(s))",
-   "check_wrote_face": false,
-   "restored": false,
-   "collateral_writes": [],
-   "collateral_restored": []
-  },
-  {
-   "leg": "product: etf_book_positions (position ledger and base divergence re-derived)",
-   "face": "etf_book_positions",
-   "triage_class": "CONTRADICTION",
-   "triage_subject": "position ledger and base divergence re-derived",
-   "mapping": "table",
-   "argv_tail": [
-    "check"
-   ],
-   "script": "scripts/etf_book_positions.py",
-   "verdict": "GREEN",
-   "argv": [
-    "check"
-   ],
-   "rc": 0,
-   "line": "CHECK_OK: PRINTED_ROWS_REBUILD_THE_BOOK (results/etf_book_positions.json, 0 gap row(s), ledger 17 bar(s))",
-   "check_wrote_face": false,
-   "restored": false,
-   "collateral_writes": [],
-   "collateral_restored": []
-  },
-  {
-   "leg": "product: the sheet's swap-section freshness is re-derived, not remembered",
-   "face": null,
-   "triage_class": "UNCLASSIFIED",
-   "triage_subject": "product: the sheet's swap-section freshness is re-derived, not remembered",
-   "mapping": null,
-   "argv_tail": [],
-   "script": null,
-   "verdict": "NO_CHECK_ENTRY",
-   "why": "inline leg -- only the suite itself can re-ask it"
-  },
-  {
-   "leg": "product: etf_book_promotion_provenance (census re-derives from the vote)",
-   "face": "etf_book_promotion_provenance",
+   "leg": "product: etf_book_holder_patience_pre2020 (both windows re-derived)",
+   "face": "etf_book_holder_patience_pre2020",
    "triage_class": "STALE_OR_MISSING",
-   "triage_subject": "census re-derives from the vote",
+   "triage_subject": "both windows re-derived",
    "mapping": "table",
    "argv_tail": [
-    "--check"
+    "check"
    ],
-   "script": "scripts/etf_book_promotion_provenance.py",
-   "verdict": "GREEN",
+   "script": "scripts/etf_book_holder_patience_pre2020.py",
+   "verdict": "RED_STALE",
    "argv": [
-    "--check"
+    "check"
    ],
-   "rc": 0,
-   "line": "CHECK_OK 13 promoted rows, 11 distinct things, 4 mechanisms, re-derived from results/etf_book_year_gate_vote.json",
+   "rc": 3,
+   "line": "STALE (1 problem(s))",
    "check_wrote_face": false,
    "restored": false,
    "collateral_writes": [],
    "collateral_restored": []
   },
   {
-   "leg": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "leg": "product: etf_book_phase_admission (verdicts re-derived from its rows)",
+   "face": "etf_book_phase_admission",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "verdicts re-derived from its rows",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_phase_admission.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "\"STALE FACE_BEHIND_GATE: this face priced 2026-11-30, the gate's panel is 2026-12-01\"",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_start_grid (refusals and steps re-derived from its rows)",
+   "face": "etf_book_start_grid",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "refusals and steps re-derived from its rows",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_start_grid.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "\"STALE FACE_BEHIND_GATE: this face priced 2026-11-30, the gate's panel is 2026-12-01\"",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "face": "etf_book_permission_vs_size",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "permission and lot words re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "verdict": "RED_CONTRADICTION",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "CHECK FAILED: size table row 250,000 moved; size table row 500,000 moved; size table row 1,000,000 moved; size table row 2,000,000 moved; size table row 4,000,000 moved",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_year_line_reach (verdict word re-derived from its own cells)",
+   "face": "etf_book_year_line_reach",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "verdict word re-derived from its own cells",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_year_line_reach.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "STALE: source face moved to 2026-12-01, this page is priced on 2026-11-30",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_live_size_provenance (figures re-derived)",
+   "face": "etf_book_live_size_provenance",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "figures re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_live_size_provenance.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "ok   money line re-derived from nav x k (lot rounding 0.2873/-0.1769 CNY printed)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_late_sheet_price (locals add up, verdict re-derived)",
+   "face": "etf_book_late_sheet_price",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "locals add up, verdict re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_late_sheet_price.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 2,
+   "line": "STALE: the panel's file set moved since this face priced it ([1725, 95200499, 1796120200333938100] -> [1725, 94000406, 1796125837988938300]); the chain reprices",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_premium_persistence (every verdict re-derives)",
+   "face": "etf_book_premium_persistence",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "every verdict re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_premium_persistence.py",
+   "verdict": "RED_OTHER",
+   "argv": [
+    "check"
+   ],
+   "rc": 2,
+   "line": "[persistence] CHECK_FAIL ticket_session 2026-11-30 vs the ticket's own 2026-12-01 (read from base_bar)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_premium_forward (every bucket re-derives)",
+   "face": "etf_book_premium_forward",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "every bucket re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_premium_forward.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "17 failure(s)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_cut_order_gap (gap and consumers re-derived)",
+   "face": "etf_book_cut_order_gap",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "gap and consumers re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_cut_order_gap.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "[check] 6/9 OK | FAILED: stale receipt; upstream receipt; sizing provenance",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_decision_line (row re-derived from the receipts)",
+   "face": "etf_book_decision_line",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "row re-derived from the receipts",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_decision_line.py",
+   "verdict": "RED_CONTRADICTION",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "CHECK_FAIL drift in: row",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_wrapper_year_gate (every arm re-derived)",
+   "face": "etf_book_wrapper_year_gate",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "every arm re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_wrapper_year_gate.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 3,
+   "line": "PASS book_plus_execution_wrapper Y4 flag agrees with its own top2_share",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_permission_persistence (lifetime re-derived)",
+   "face": "etf_book_permission_persistence",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "lifetime re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_permission_persistence.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 2,
+   "line": "STALE: this face is priced on the panel bar 2026-11-30 while the panel now ends 2026-12-01",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_floor_ledger (verdict re-derived from the receipts)",
+   "face": "etf_book_floor_ledger",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "verdict re-derived from the receipts",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_floor_ledger.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 2,
+   "line": "STALE: the ledger is priced on TICKET-2026-11-30.json while the newest ticket is TICKET-2026-12-01.json (2 field(s) moved with it)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_calendar_distance (published distances re-derived)",
+   "face": "etf_book_calendar_distance",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "published distances re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_calendar_distance.py",
+   "verdict": "RED_OTHER",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "CHECK_FAIL: nobond_base.distance_pp published=0.9788 now=0.3992",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_sibling_gap (history re-derived from the panels, anchor re-checked)",
+   "face": "etf_book_sibling_gap",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "history re-derived from the panels, anchor re-checked",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_sibling_gap.py",
+   "verdict": "RED_CONTRADICTION",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "[sibling_gap] CHECK_FAIL 510760 mean drifted: published -2.9909, now -2.5164",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_label_census (does the board's name survive the board's prices)",
+   "face": "etf_label_census",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "does the board's name survive the board's prices",
+   "mapping": "table",
+   "argv_tail": [
+    "selftest"
+   ],
+   "script": "scripts/etf_label_census.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "selftest"
+   ],
+   "rc": 1,
+   "line": "selftest 21/23 FAIL",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_label_census (face re-derived from its own pair table, ruler cross-checked)",
+   "face": "etf_label_census",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "face re-derived from its own pair table, ruler cross-checked",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_label_census.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "{\"ok\": false, \"problems\": [\"STALE the panel moved under 378 priced pair(s) and this face was not reburned since: 589680/589800 published 0.1371, panel now 0.1377; 589000/589800 published 0.1206, panel now 0.1209; 589630/",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_capacity_edge (ceiling re-derived from the published rows)",
+   "face": "etf_book_capacity_edge",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "ceiling re-derived from the published rows",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_capacity_edge.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "{\"ok\": false, \"problems\": [\"STALE FACE_BEHIND_GATE：面停在 2026-11-30，闸面已经到 2026-12-01（先跑 run 再来 check）\"]}",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: chain contract-word audit (live column still matches its scripts)",
+   "face": "chain_contract_word_audit",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "live column still matches its scripts",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/chain_contract_word_audit.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "{\"ok\": false, \"problems\": [\"STALE the chain's leg table changed since this face was written\", \"these moved with the sources: n_legs re-derives to 440, face says 437 | n_writer_legs re-derives to 184, face says 181\"], \"ve",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_open_gap (band re-derived from the ticket's own panels)",
+   "face": "etf_book_open_gap",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "band re-derived from the ticket's own panels",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_open_gap.py",
+   "verdict": "RED_OTHER",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "[FAIL] C5 same evidence cutoff",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_capacity_at_size (face still answers the newest ticket)",
+   "face": "etf_book_capacity_at_size",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "face still answers the newest ticket",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_capacity_at_size.py",
+   "verdict": "RED_OTHER",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "{\"ok\": false, \"problems\": [\"面回答的是 2026-11-30 的票面，盘上最新是 2026-12-01（陈旧面：先跑 run）\"], \"verdict\": \"ADMIT_AT_THIS_SIZE\", \"reading_pct\": 0.3421}",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_swap_trigger (when does the swap have to be looked at again)",
+   "face": "etf_book_swap_trigger",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "when does the swap have to be looked at again",
+   "mapping": "table",
+   "argv_tail": [
+    "selftest"
+   ],
+   "script": "scripts/etf_book_swap_trigger.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "selftest"
+   ],
+   "rc": 1,
+   "line": "FAIL published face re-derives :: 'check rc=1'",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_swap_trigger (trigger re-derived from the gap face's own panels)",
+   "face": "etf_book_swap_trigger",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "trigger re-derived from the gap face's own panels",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_swap_trigger.py",
+   "verdict": "RED_OTHER",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "CHECK_FAIL: 510760.mean_gap_pp, 510760.window_share",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_swap_stack (netted order re-derived from the sheet it patches)",
+   "face": "etf_book_swap_stack",
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "netted order re-derived from the sheet it patches",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_swap_stack.py",
+   "verdict": "RED_OTHER",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "CHECK_FAIL: k_after, risk_book_after_cny disagree with a fresh derivation",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: swap section freshness (every face on the calendar's close)",
+   "face": "etf_book_swap_freshness",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "every face on the calendar's close",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_swap_freshness.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 2,
+   "line": "[swap_freshness] every leg above is stale, not wrong: pay its producer in dependency order (python scripts/etf_book_swap_freshness.py run)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: the book re-levers off its own decision grid (every phase re-derives)",
+   "face": "etf_book_k_grid",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "every phase re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_k_grid.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "[check] STALE face cutoff 2026-11-30 is behind the ledger's last bar 2026-12-01",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: the ticket behind the page states the same two days (link walk)",
+   "face": "etf_book_ceo_page",
+   "triage_class": "SUBCHAIN_FAILED",
+   "triage_subject": "link walk",
+   "mapping": "table",
+   "argv_tail": [
+    "selftest"
+   ],
+   "script": "scripts/etf_book_ceo_page.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "selftest"
+   ],
+   "rc": 1,
+   "line": "Summary: 478/479 PASS -- 1 FAIL",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: swap trigger (a re-derived gap face reads STALE, a wrong toll stays a defect)",
+   "face": "etf_book_swap_trigger",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "a re-derived gap face reads STALE, a wrong toll stays a defect",
+   "mapping": "table",
+   "argv_tail": [
+    "selftest"
+   ],
+   "script": "scripts/etf_book_swap_trigger.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "selftest"
+   ],
+   "rc": 1,
+   "line": "FAIL published face re-derives :: 'check rc=1'",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: CEO one-pager (bars, dates and cash constraints agree)",
+   "face": "ceo_live_usage",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "bars, dates and cash constraints agree",
+   "mapping": "table",
+   "argv_tail": [
+    "selftest"
+   ],
+   "script": "scripts/ceo_live_usage.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "selftest"
+   ],
+   "rc": 1,
+   "line": "selftest: FAIL ['risk tape agrees with daily report §九 (cross-face parity)', 'the bar count reaches the page as the calendar date it is (r1825)', \"the order's own share of market turnover reaches the page (r1826)\", 'the ",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: the book envelope says whose book it describes",
    "face": null,
    "triage_class": "UNCLASSIFIED",
-   "triage_subject": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "triage_subject": "product: the book envelope says whose book it describes",
    "mapping": null,
    "argv_tail": [],
    "script": null,
@@ -112,10 +668,323 @@
    "why": "inline leg -- only the suite itself can re-ask it"
   },
   {
-   "leg": "product: the sheet prints what the price did after a reading like today's",
+   "leg": "product: the idle-cash money reaches the CEO page, same numbers",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the idle-cash money reaches the CEO page, same numbers",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the paper puts today-words on the page's own day",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the paper puts today-words on the page's own day",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: data lane freshness board agrees with the lanes and the calendar",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: data lane freshness board agrees with the lanes and the calendar",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the two adjudications on the sheet read the same panel",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the two adjudications on the sheet read the same panel",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: etf_book_day_delta (published verdict still re-derives)",
+   "face": "etf_book_day_delta",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "published verdict still re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_day_delta.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "check STALE: the newest two day pages are 20261130/20261201 but this face priced 20261128/20261130",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: year_concentration_money (top-2 year shares priced in yuan)",
+   "face": "etf_book_year_concentration_money",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "top-2 year shares priced in yuan",
+   "mapping": "table",
+   "argv_tail": [
+    "selftest"
+   ],
+   "script": "scripts/etf_book_year_concentration_money.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "selftest"
+   ],
+   "rc": 1,
+   "line": "FAIL L17 a number that disagrees while the source holds still stays a defect and must not be excused as stale",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: year_concentration_money (published money face re-derives from YEAR-GATE)",
+   "face": "etf_book_year_concentration_money",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "published money face re-derives from YEAR-GATE",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_year_concentration_money.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "STALE face behind its source: source face bytes moved: 3f831e6367ccaca4 -> 4481d7fbfa8f296e (8 value mismatch(es) held back until the face is republished)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
+   "face": "astock_resid_veto_layer",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "published cutoff still matches the panel frontier",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/astock_resid_veto_layer.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "STALE panel moved: face cutoff 2026-11-30, panel reaches 2026-12-01 (sample 40 files)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_premium_swap (verdicts still re-derive from the ticket)",
+   "face": "etf_book_premium_swap",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "verdicts still re-derive from the ticket",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_premium_swap.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 2,
+   "line": "{\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-01 (this face was priced on 2026-11-30)\", \"these followed the ticket: 510760 premium 0.352250 on the face but 0.070638 in the snapshot\", \"these followed the t",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_premium_choice (road arithmetic still re-derives)",
+   "face": "etf_book_premium_choice",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "road arithmetic still re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_premium_choice.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 2,
+   "line": "{\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-01 (this face was priced on 2026-11-30)\", \"these followed the ticket: STALE nav evidence is other session (source_dating.json)\", \"these followed the ticket: 5",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "config: no checked face was left without a writer leg",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "config: no checked face was left without a writer leg",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the live-quote section and the panel's own lane agree on tonight",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the live-quote section and the panel's own lane agree on tonight",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the dashboard says which bar the three papers were priced on",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the dashboard says which bar the three papers were priced on",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page answers whether the commodity sleeve needs its own gate",
+   "face": null,
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "product: the page answers whether the commodity sleeve needs its own gate",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the sleeve-gate answer survives a moved decision grid",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the sleeve-gate answer survives a moved decision grid",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the CEO page's sections each name the bar they were priced on",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the CEO page's sections each name the bar they were priced on",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: a de-levered book is told apart from a well-timed one",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: a de-levered book is told apart from a well-timed one",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: a fixed fraction is only an adoption if it survives out of sample",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: a fixed fraction is only an adoption if it survives out of sample",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the vol window is judged on more than one decision calendar",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the vol window is judged on more than one decision calendar",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the window grid's floor is the engine's, measured not assumed",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the window grid's floor is the engine's, measured not assumed",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page tells a de-levered book from a well-timed one",
+   "face": null,
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "product: the page tells a de-levered book from a well-timed one",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the printed cap is reconciled with the priced book on both faces",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the printed cap is reconciled with the priced book on both faces",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the CEO page says what part of the build order is premium",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the CEO page says what part of the build order is premium",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: a gate that flips on the decision phase is not a gate",
    "face": null,
    "triage_class": "CONTRADICTION",
-   "triage_subject": "product: the sheet prints what the price did after a reading like today's",
+   "triage_subject": "product: a gate that flips on the decision phase is not a gate",
    "mapping": null,
    "argv_tail": [],
    "script": null,
@@ -123,10 +992,10 @@
    "why": "inline leg -- only the suite itself can re-ask it"
   },
   {
-   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "leg": "product: what carrying the sibling costs per year is on the sheet",
    "face": null,
    "triage_class": "UNCLASSIFIED",
-   "triage_subject": "product: the expectation table's rows name the ruler that priced each one",
+   "triage_subject": "product: what carrying the sibling costs per year is on the sheet",
    "mapping": null,
    "argv_tail": [],
    "script": null,
@@ -134,10 +1003,10 @@
    "why": "inline leg -- only the suite itself can re-ask it"
   },
   {
-   "leg": "product: the CEO page carries today's market risk tape",
+   "leg": "product: the page's per-name floor cut reproduces the k_gap face row by row",
    "face": null,
    "triage_class": "UNCLASSIFIED",
-   "triage_subject": "product: the CEO page carries today's market risk tape",
+   "triage_subject": "product: the page's per-name floor cut reproduces the k_gap face row by row",
    "mapping": null,
    "argv_tail": [],
    "script": null,
@@ -145,32 +1014,10 @@
    "why": "inline leg -- only the suite itself can re-ask it"
   },
   {
-   "leg": "product: the floor this cap is priced against is the one the ruler face and the ledger publish",
+   "leg": "fleet: every script a leg names travels with the repo",
    "face": null,
    "triage_class": "UNCLASSIFIED",
-   "triage_subject": "product: the floor this cap is priced against is the one the ruler face and the ledger publish",
-   "mapping": null,
-   "argv_tail": [],
-   "script": null,
-   "verdict": "NO_CHECK_ENTRY",
-   "why": "inline leg -- only the suite itself can re-ask it"
-  },
-  {
-   "leg": "product: the page names the board session the premium section never captured",
-   "face": null,
-   "triage_class": "UNCLASSIFIED",
-   "triage_subject": "product: the page names the board session the premium section never captured",
-   "mapping": null,
-   "argv_tail": [],
-   "script": null,
-   "verdict": "NO_CHECK_ENTRY",
-   "why": "inline leg -- only the suite itself can re-ask it"
-  },
-  {
-   "leg": "product: the trades between the target and the executed book reconcile to the sheet's cash",
-   "face": null,
-   "triage_class": "UNCLASSIFIED",
-   "triage_subject": "product: the trades between the target and the executed book reconcile to the sheet's cash",
+   "triage_subject": "fleet: every script a leg names travels with the repo",
    "mapping": null,
    "argv_tail": [],
    "script": null,

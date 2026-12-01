@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-11-30",
  "capital_cny": 1000000.0,
- "generated": "2026-12-01T00:34:14+08:00",
+ "generated": "2026-12-01T15:28:47+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.9094,
  "config": {
@@ -205,7 +205,7 @@
   "same_scale_as_ledger": true,
   "ledger_book_bar": "2026-11-11",
   "ledger_last_bar": "2026-11-30",
-  "ledger_last_nav": 0.9952569003,
+  "ledger_last_nav": 0.9952583969,
   "ledger_status": "live",
   "ledger_last_cash": 0.090616,
   "ledger_pending": null,
@@ -281,7 +281,8 @@
    "2026-11-20",
    "2026-11-23",
    "2026-11-24",
-   "2026-11-26"
+   "2026-11-26",
+   "2026-11-27"
   ],
   "restatements": [
    {
@@ -378,6 +379,14 @@
     "nav_published": 0.9737473496,
     "nav_settled": 0.9737458854,
     "delta": 1.4642e-06,
+    "reason": "published while the panel for that date was still gaining symbols"
+   },
+   {
+    "bar": "2026-11-27",
+    "ts": "2026-12-01T01:06:21+0800",
+    "nav_published": 0.9886216877,
+    "nav_settled": 0.9886231743,
+    "delta": 1.4866e-06,
     "reason": "published while the panel for that date was still gaining symbols"
    }
   ],
@@ -628,8 +637,10 @@
     "digest": "9845cbf8755906f4",
     "faces": [
      "baseline",
+     "buffer_k02",
      "buffer_k05",
-     "buffer_k10"
+     "buffer_k10",
+     "buffer_k20"
     ],
     "last": "2026-11-30",
     "bars": 5291,
@@ -639,9 +650,7 @@
    {
     "digest": "612e4257cd37fe8c",
     "faces": [
-     "buffer_k02",
      "buffer_k05_cost20",
-     "buffer_k20",
      "buffer_k40",
      "cost0",
      "cost05",
@@ -665,13 +674,13 @@
   ],
   "priced_same_panel": false,
   "comparable": [
+   "buffer_k02",
    "buffer_k05",
-   "buffer_k10"
+   "buffer_k10",
+   "buffer_k20"
   ],
   "withheld": [
-   "buffer_k02",
    "buffer_k05_cost20",
-   "buffer_k20",
    "buffer_k40",
    "cost0",
    "cost05",
@@ -681,9 +690,7 @@
   "cost_axis": {
    "readable": false,
    "withheld": [
-    "buffer_k02",
     "buffer_k05_cost20",
-    "buffer_k20",
     "buffer_k40",
     "cost0",
     "cost05",
@@ -693,8 +700,8 @@
    "arms": [
     {
      "arm": "buffer_k02",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.02 on every cell (the near-zero end -- a knob that reads the same at 0.02 and at 0.20 is flat, not merely small)"
     },
     {
@@ -717,8 +724,8 @@
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
@@ -756,31 +763,35 @@
   "null_calibration": {
    "artifact": "results/etf_book_rule_null.json",
    "status": "ok",
-   "detail": "an effect-free panel reads REJECT 96.5% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.5%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.5x smaller than one sigma (2.03pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
-   "reject_share": 0.9647,
-   "not_separable_share": 0.0353,
+   "detail": "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.7x smaller than one sigma (2.06pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
+   "reject_share": 0.9634,
+   "not_separable_share": 0.0366,
    "adopt_share": null,
    "trials": 20000,
    "label": "REJECT_IS_THE_DEFAULT",
-   "evidence_cutoff": "2026-11-27",
+   "evidence_cutoff": "2026-11-30",
    "bar_now": "2026-11-30"
   },
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "2 of 3 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 3,
+   "detail": "2 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "n_reject": 5,
    "n_reject_standing": 2,
    "standing": [
     "buffer_k05_cost20",
     "cost40"
    ],
    "overturned": [
+    "buffer_k02",
+    "buffer_k40",
     "cost0",
     "cost05",
     "cost20"
    ],
    "overstated": [
+    "buffer_k02",
+    "buffer_k40",
     "cost20"
    ],
    "understated": [
@@ -790,7 +801,7 @@
    "arms": [
     {
      "arm": "buffer_k02",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
      "cells_positive": 5
@@ -800,7 +811,7 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 9
+     "cells_positive": 8
     },
     {
      "arm": "buffer_k05_cost20",
@@ -814,7 +825,7 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 8
+     "cells_positive": 9
     },
     {
      "arm": "buffer_k20",
@@ -825,17 +836,17 @@
     },
     {
      "arm": "buffer_k40",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 10
+     "cells_positive": 8
     },
     {
      "arm": "cost0",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "BETTER",
      "sign_cells": 12,
-     "cells_positive": 12
+     "cells_positive": 11
     },
     {
      "arm": "cost05",
@@ -849,7 +860,7 @@
      "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 3
+     "cells_positive": 2
     },
     {
      "arm": "cost40",
@@ -860,7 +871,7 @@
     }
    ],
    "verdict": "SOME_REJECTS_STAND",
-   "evidence_cutoff": "2026-11-27",
+   "evidence_cutoff": "2026-11-30",
    "bar_now": "2026-11-30"
   },
   "receipt": {
@@ -875,8 +886,6 @@
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k02",
-     "buffer_k20",
      "buffer_k40",
      "cost0",
      "cost05",
@@ -888,23 +897,23 @@
    },
    "detail": "the run itself left 3 panels across its own faces (612e4257, 706c06e0, 9845cbf8)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-01T00:26:37+0800",
-   "elapsed_sec": 1083.5,
+   "generated": "2026-12-01T15:26:29+0800",
+   "elapsed_sec": 810.0,
    "rebuilt": [
-    "buffer_k05",
-    "buffer_k10"
+    "buffer_k02",
+    "buffer_k20"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.280pp at k=0.30 (slope +0.423, intercept +0.153); the harvested arm's own 12 cells say +0.780pp (median); gap +0.500pp against tolerance 1.112pp = 3.0x the fit's largest in-sample residual (0.371pp, floored at 0.05); cell spread of the same arm: -0.595 .. +1.665pp (12 cells), i.e. the median is not the book; the line predicts a point it never saw, on the widest gap it spans -- the ",
-   "verdict": "HOLDS",
+   "detail": "the fit says +1.037pp at k=0.30 (slope +3.673, intercept -0.065); the harvested arm's own 12 cells say +0.780pp (median); gap -0.257pp against tolerance 0.216pp = 3.0x the fit's largest in-sample residual (0.072pp, floored at 0.05); cell spread of the same arm: -0.595 .. +1.665pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
+   "verdict": "REFUTED",
    "buffer_k": 0.3,
-   "predicted_pp": 0.28,
+   "predicted_pp": 1.037,
    "observed_pp": 0.78,
-   "gap_pp": 0.5,
-   "tolerance_pp": 1.112,
+   "gap_pp": -0.257,
+   "tolerance_pp": 0.216,
    "evidence_cutoff": "2026-10-29"
   }
  }

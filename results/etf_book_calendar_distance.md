@@ -1,15 +1,15 @@
 # Calendar distance: how far each refusal is from flipping
 
-asof 2026-12-01T01:18:12+08:00 | evidence_cutoff 2026
+asof 2026-12-01T23:17:16+08:00 | evidence_cutoff 2026
 
-**WAIT_ON_A_WATCHABLE_NUMBER** — nobond_base is 0.98pp of 2026 return away from ADMIT; the remaining 1 cohort(s) must return 0.95%
+**WAIT_ON_A_WATCHABLE_NUMBER** — nobond_base is 0.40pp of 2026 return away from ADMIT; the remaining 1 cohort(s) must return 0.39%
 
 | candidate | verdict now | failing | partial year now | flip at | distance | hurdle left |
 |---|---|---|---|---|---|---|
-| nobond_vt08_adopted | CONDITIONAL | Y4_top2_share | 0.38% | 1.96% | 1.58pp | 1.57% |
-| nobond_base | CONDITIONAL | Y4_top2_share | 2.73% | 3.71% | 0.98pp | 0.95% |
+| nobond_vt08_adopted | CONDITIONAL | Y4_top2_share | 0.86% | 1.96% | 1.10pp | 1.09% |
+| nobond_base | CONDITIONAL | Y4_top2_share | 3.31% | 3.71% | 0.40pp | 0.39% |
 | nobond_vt08_floor_050 | NO_YEARLY_BLOCK | — | — | — | — | — |
-| all_classes_published | CONDITIONAL | Y4_top2_share | 0.75% | 7.90% | 7.15pp | 7.10% |
+| all_classes_published | CONDITIONAL | Y4_top2_share | 0.64% | 10.20% | 9.56pp | 9.50% |
 
 ## What this does not say
 

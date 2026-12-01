@@ -1,7 +1,7 @@
 {
  "schema": "panel_consumer_staleness/v1",
- "generated": "2026-12-01T02:08:57",
- "generated_epoch": 1796062137,
+ "generated": "2026-12-01T16:14:41",
+ "generated_epoch": 1796112881,
  "evidence_cutoff": "2026-11-30",
  "daily_lane_tail": "2026-11-30",
  "n_daily_files": 1724,
@@ -14,23 +14,23 @@
   "consumers_with_check": 83,
   "consumers_without_check": 119,
   "asked_and_answered": 75,
-  "stale_named_by_a_chain_leg": 0,
-  "unlabeled_named_by_a_chain_leg": 1,
-  "elapsed_sec": 97.9,
+  "stale_named_by_a_chain_leg": 2,
+  "unlabeled_named_by_a_chain_leg": 0,
+  "elapsed_sec": 98.6,
   "per_check_budget_sec": 45,
   "total_budget_sec": 480
  },
  "buckets": {
   "timeout": 8,
-  "ok": 65,
-  "stale": 7,
-  "unlabeled": 3
+  "ok": 64,
+  "stale": 9,
+  "unlabeled": 2
  },
  "stale": [
   {
    "script": "scripts/defensive_ruler_flip_subperiods.py",
    "rc": 3,
-   "sec": 1.1,
+   "sec": 1.2,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE: source bytes moved: results/etf_nobond_vt.json",
@@ -39,7 +39,7 @@
   {
    "script": "scripts/etf_book_entry_window_yield.py",
    "rc": 1,
-   "sec": 1.1,
+   "sec": 1.2,
    "bucket": "stale",
    "word": "stale",
    "line": "- STALE: face cutoff 2026-11-27 != panel last bar 2026-11-30",
@@ -48,7 +48,7 @@
   {
    "script": "scripts/etf_book_instrument_concentration.py",
    "rc": 1,
-   "sec": 1.2,
+   "sec": 1.3,
    "bucket": "stale",
    "word": "stale",
    "line": "- STALE upstream etf_nobond_vt.json bytes moved (e719648703faf1b0 -> d0e06881bd461061)",
@@ -57,25 +57,43 @@
   {
    "script": "scripts/etf_book_k_identity_bar.py",
    "rc": 3,
-   "sec": 0.1,
+   "sec": 0.2,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE newest ticket moved: TICKET-2026-11-24.json -> TICKET-2026-11-30.json",
    "named_by_chain": false
   },
   {
+   "script": "scripts/etf_book_premium_leak.py",
+   "rc": 1,
+   "sec": 0.2,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "- STALE: snapshot panel is 28 files (sha ec1e7a153bd6e568) but this face was written against '8805b74e7aa32eaf'/27",
+   "named_by_chain": true
+  },
+  {
    "script": "scripts/etf_book_universe_leg_impact.py",
    "rc": 3,
-   "sec": 1.0,
+   "sec": 1.1,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE: panel 2026-11-27 behind daily lane 2026-11-30 -- re-run derive()",
    "named_by_chain": false
   },
   {
+   "script": "scripts/etf_book_year_gate.py",
+   "rc": 2,
+   "sec": 1.1,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "stale: gate panel is on 2026-11-30 while the official calendar expects 2026-12-01",
+   "named_by_chain": true
+  },
+  {
    "script": "scripts/etf_class_label_audit.py",
    "rc": 3,
-   "sec": 1.0,
+   "sec": 1.1,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE FACE_BEHIND_INPUT data/basic/etf_list.csv or data/daily moved since this face was written",
@@ -84,10 +102,10 @@
   {
    "script": "scripts/etf_paper_marks.py",
    "rc": 3,
-   "sec": 0.7,
+   "sec": 0.8,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE ledger bytes moved since this face was written (316f8246f2cf -> 8f915f7025c4)",
+   "line": "STALE ledger bytes moved since this face was written (8f915f7025c4 -> 354c66b30ee4)",
    "named_by_chain": false
   }
  ],
@@ -102,18 +120,9 @@
    "named_by_chain": false
   },
   {
-   "script": "scripts/etf_book_premium_leak.py",
-   "rc": 1,
-   "sec": 0.1,
-   "bucket": "unlabeled",
-   "word": "",
-   "line": "[check] FAIL face status 'NO_IOPV_SNAPSHOT'",
-   "named_by_chain": true
-  },
-  {
    "script": "scripts/etf_book_universe_leg_audit.py",
    "rc": 3,
-   "sec": 10.0,
+   "sec": 10.4,
    "bucket": "unlabeled",
    "word": "",
    "line": "- laggards moved: {'sh512390': '2026-09-04', 'sh530080': '2026-11-12', 'sz159528': '2026-11-18', 'sh563280': '2026-11-23', 'sz159650': '2026-11-25'} -> {'sh512390': '2026-09-04', 'sh530080': '2026-11-",
@@ -124,7 +133,7 @@
   {
    "script": "scripts/bench_cash_window_sensitivity.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.3,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -133,7 +142,7 @@
   {
    "script": "scripts/bench_defensive_sleeve_vehicle.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.3,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -142,7 +151,7 @@
   {
    "script": "scripts/etf_book_band_ruler.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.3,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -160,7 +169,7 @@
   {
    "script": "scripts/etf_book_calendar_book.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.3,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -169,7 +178,7 @@
   {
    "script": "scripts/etf_book_cost_tape.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.3,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -178,7 +187,7 @@
   {
    "script": "scripts/etf_book_permission_persistence.py",
    "rc": null,
-   "sec": 45.1,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -323,5 +332,5 @@
   "named_by_chain only means the chain text mentions that script; whether it is named as a reader or a writer is Tools/chain_writer_audit.py's question",
   "budget-capped entries are printed as timeout/not_covered rather than dropped silently"
  ],
- "verdict": "UNLABELED_DRIFT_OR_DEFECT:3"
+ "verdict": "UNLABELED_DRIFT_OR_DEFECT:2"
 }

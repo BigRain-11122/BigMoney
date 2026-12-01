@@ -32,10 +32,10 @@
 
 | 规则 \ 名数 | 5 | 12 |
 |---|---|---|
-| beta | +10.48pp | +9.14pp |
-| vol | +10.90pp | +11.23pp |
+| beta | +10.61pp | +9.47pp |
+| vol | +11.10pp | +11.94pp |
 
-对角差 +0.75pp，但宽度效应在 beta 规则下是 -1.34pp、在 vol 规则下是 +0.33pp，交互项 +1.67pp 大于任一主效应。两条分解路径分别得 +0.75 / +0.75（一致 = True）。
+对角差 +1.33pp，但宽度效应在 beta 规则下是 -1.14pp、在 vol 规则下是 +0.84pp，交互项 +1.98pp 大于任一主效应。两条分解路径分别得 +1.33 / +1.33（一致 = True）。
 
 
 Verdict: **COIN_FLIP_INSIDE_ENGINE_DISAGREEMENT**
@@ -48,4 +48,4 @@ Verdict: **COIN_FLIP_INSIDE_ENGINE_DISAGREEMENT**
 - gap is 7.6% of the engine disagreement and 1.8% of the atlas ruler 6.76pp
 - this pairing's own resolution is 0.803pp at 80% power (20 phases, sd 1.281), so a gap of -0.125pp is 16% of what it could have detected -- below its own ruler, so 'no difference' is not the finding either
 - the two live widths are not separated by their own phases AND the engine disagreement on the same rung is wider than the gap: no part of the difference between card and ticket is quotable as a width effect
-- as issued the two faces print 11.23pp vs 10.48pp (+0.75pp diagonal), but the 2x2 moves two knobs at once: width effect -1.34pp under the beta rule and +0.33pp under the vol rule, with an interaction of +1.67pp (bigger than both width effects = True)
+- as issued the two faces print 11.94pp vs 10.61pp (+1.33pp diagonal), but the 2x2 moves two knobs at once: width effect -1.14pp under the beta rule and +0.84pp under the vol rule, with an interaction of +1.98pp (bigger than both width effects = True)

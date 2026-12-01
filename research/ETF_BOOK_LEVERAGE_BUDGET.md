@@ -7,7 +7,7 @@ the published book delivers 10.45% vol against an 8% target (2.45 pp over) with 
 
 r2198 printed 'reaching 8% would take 1.31x leverage'. Two things are worth separating: the 1.31x belongs to the MIXED wallet (its 6.12% vol), not to this book, which runs at 10.45% vol on its own; and the production sizing rule is cap=1.0, so it can only lever down. This face prices both: what the rule could do at a higher cap, and what the mixed wallet's 1.31x costs to fund.
 
-generated 2026-12-01T02:04:47+08:00 | cutoff 2026-11-30 | borrow rate 6%/yr | target 8%
+generated 2026-12-01T16:10:33+08:00 | cutoff 2026-11-30 | borrow rate 6%/yr | target 8%
 
 | cap | gross cagr | gross Sharpe | net cagr | net Sharpe | net vol | net maxDD | financing pp | leverage days | max scale |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

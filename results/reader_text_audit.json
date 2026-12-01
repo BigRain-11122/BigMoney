@@ -5,23 +5,36 @@
   "results",
   "docs"
  ],
- "files_scanned": 15722,
- "n_hits": 1118,
+ "files_scanned": 15754,
+ "n_hits": 1111,
  "counts": {
   "closed-round-evidence": 303,
   "code-string": 46,
   "contract-template": 154,
   "frozen-evidence": 359,
+  "live-face": 1,
   "pool-record": 100,
-  "self-census": 156
+  "self-census": 148
  },
  "gated_buckets": [
   "live-face",
   "doc-prose"
  ],
- "verdict": "PASS",
- "offenders": [],
- "offender_files": [],
+ "verdict": "FAIL",
+ "offenders": [
+  {
+   "file": "results/dashboard_status.json",
+   "json_path": "/fleet/machines[2]/current_task",
+   "key": "current_task",
+   "kind": "doubled-percent",
+   "token": "%%",
+   "bucket": "live-face",
+   "text": "r2360 limitup edge localization (W0/W1/W2 split, W1 reachable +1.61%% vs control -0.30%%)"
+  }
+ ],
+ "offender_files": [
+  "results/dashboard_status.json"
+ ],
  "advisory": {
   "closed-round-evidence": {
    "n": 303,
@@ -342,7 +355,7 @@
    ]
   },
   "self-census": {
-   "n": 156,
+   "n": 148,
    "files": [
     "results/_r2112bmc_page_fmt_guard.scan.json",
     "results/page_fmt_guard.scan.json",

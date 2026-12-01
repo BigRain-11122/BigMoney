@@ -1,13 +1,13 @@
 # index-futures carry: what it is worth in risk units
 
-Generated 2026-12-01T06:13:22 · evidence cutoff 2026-11-30 · `scripts/idx_fut_carry_risk.py`
+Generated 2026-12-01T22:40:43 · evidence cutoff 2026-12-01 · `scripts/idx_fut_carry_risk.py`
 
 The roll book (hold the deepest-open-interest contract, switch at the same close) is the one `idx_fut_real_nav` publishes in rupees of carry per year. This page asks the only question that allocates money: at the desk's own 8% volatility target, does that carry buy anything the adopted book does not already buy, and does it move with it?
 
 ## the book it is compared against
 
-- nobond_vt08_adopted: 11.47% a year compounded, vol 10.33%, Sharpe 1.103, max drawdown -10.21%, worst year 0.94%, underwater run up to 207 bars
-- the last drawdown **has not healed**: still under water for 78 bars at the last bar (a censored duration is not a fast recovery)
+- nobond_vt08_adopted: 11.54% a year compounded, vol 10.33%, Sharpe 1.109, max drawdown -10.21%, worst year 1.47%, underwater run up to 207 bars
+- the last drawdown **has not healed**: still under water for 79 bars at the last bar (a censored duration is not a fast recovery)
 
 ## each product, in its own risk units
 
@@ -43,9 +43,9 @@ Which days count as roll days moves the annualised carry by more than this sleev
 | IH | x1.79 | 4.29 | -13.12 | 0.052 | 0.30 | +0.087 | REFUSE |
 
 - **IC**: carry 12.01% at target risk, corr -0.041, blend Sharpe +0.327
-- **IF**: at 8.0% vol the sleeve earns 6.48% against the book's 11.47%
+- **IF**: at 8.0% vol the sleeve earns 6.48% against the book's 11.54%
 - **IM**: carry 12.16% at target risk, corr -0.063, blend Sharpe +0.392
-- **IH**: at 8.0% vol the sleeve earns 4.29% against the book's 11.47%
+- **IH**: at 8.0% vol the sleeve earns 4.29% against the book's 11.54%
 
 ## the form this desk can actually hold
 

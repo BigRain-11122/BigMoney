@@ -1,6 +1,6 @@
 # 这本 carry 书最多能做多大：市场什么时候才会注意到
 
-generated 2026-12-01T06:15:57+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据截止 2026-11-30 | 约束腿=**roll_one_day** | 1% 线（与 ETF 容量面同一条 K1）
+generated 2026-12-01T22:45:58+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据截止 2026-12-01 | 约束腿=**roll_one_day** | 1% 线（与 ETF 容量面同一条 K1）
 
 上一轮（r2094）把一手 carry 折成元，结尾自己承认「一手以上未验证深度」。这页把那个洞补上：不问「能赚多少比例」，问「能放多大、放多大以后市场才开始在意」。
 
@@ -8,25 +8,25 @@ generated 2026-12-01T06:15:57+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据�
 
 | 品种 | 腿 | 读数日 | 成交量 | 1% 手数 | 说明 |
 |---|---|---|---|---|---|
-| IC | adv20_median | 2026-11-30 | 103,615 | **1,036** | 1% of the 20-bar median volume on the last session |
+| IC | adv20_median | 2026-12-01 | 103,615 | **1,036** | 1% of the 20-bar median volume on the last session |
 | IC | adv20_weakest | 2026-09-30 | 78,148 | **781** | 1% of the 20-bar median volume on the weakest session |
 | IC | roll_one_day | 2026-09-14 | 46,845 | **468** | 1% of the incoming contract's volume on the roll day |
 | IC | roll_three_day | 2026-09-14 | 163,989 | **1,640** | 1% of the incoming contract's first three sessions |
-| IC | 持仓量（参考，不是日成交） | 2026-11-30 | 172,420 | 1,724 | 站在场内的仓，不是一天能成交的量 |
-| IM | adv20_median | 2026-11-30 | 163,010 | **1,630** | 1% of the 20-bar median volume on the last session |
+| IC | 持仓量（参考，不是日成交） | 2026-12-01 | 172,420 | 1,724 | 站在场内的仓，不是一天能成交的量 |
+| IM | adv20_median | 2026-12-01 | 163,010 | **1,630** | 1% of the 20-bar median volume on the last session |
 | IM | adv20_weakest | 2026-09-30 | 129,369 | **1,294** | 1% of the 20-bar median volume on the weakest session |
 | IM | roll_one_day | 2026-09-14 | 75,215 | **752** | 1% of the incoming contract's volume on the roll day |
 | IM | roll_three_day | 2026-09-14 | 261,512 | **2,615** | 1% of the incoming contract's first three sessions |
-| IM | 持仓量（参考，不是日成交） | 2026-11-30 | 282,182 | 2,822 | 站在场内的仓，不是一天能成交的量 |
+| IM | 持仓量（参考，不是日成交） | 2026-12-01 | 286,203 | 2,862 | 站在场内的仓，不是一天能成交的量 |
 
 **采信的是成交类三条腿里最紧的一条**（不含持仓量：那是场内沉淀的仓，不是一天能成交的量）。
 
 ## 每个品种一句话
 
 - **IC**：约束腿 `roll_one_day` → 只能放 **468 手**；按每手资本 1,175,169 元算要 **550,508,211 元资本**；桌面上已发布的最大档位是 **2 手 / 2,350,339 元**，容量是它的 **234 倍**。
-  放满这一档的 carry 按尺子各印一遍：calendar 9.65% → 58,926,176 元/年；published 2.76% → 16,853,496 元/年；strictest 9.68% → 59,109,368 元/年。
+  放满这一档的 carry 按尺子各印一遍：calendar 9.65% → 58,495,820 元/年；published 2.76% → 16,730,411 元/年；strictest 9.68% → 58,677,672 元/年。
 - **IM**：约束腿 `roll_one_day` → 只能放 **752 手**；按每手资本 1,170,495 元算要 **880,388,096 元资本**；桌面上已发布的最大档位是 **2 手 / 2,340,990 元**，容量是它的 **376 倍**。
-  放满这一档的 carry 按尺子各印一遍：calendar 11.96% → 112,244,924 元/年；published 5.74% → 53,870,051 元/年；strictest 11.50% → 107,927,809 元/年。
+  放满这一档的 carry 按尺子各印一遍：calendar 11.96% → 111,104,266 元/年；published 5.74% → 53,322,614 元/年；strictest 11.50% → 106,831,024 元/年。
 
 ## 为什么「市场」不是今天的约束
 

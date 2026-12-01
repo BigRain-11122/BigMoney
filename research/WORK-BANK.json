@@ -1012,8 +1012,12 @@
    "decides": "换仓日是否该按资金面推迟 1-2 天；若 tight-loose 差 < 1.0pp/期 则换仓日保持固定，把这条线关掉，不再在日历上做花样",
    "data_ready": "data/repo_daily/GC001.csv 在盘（D6 绿）+ ETF 日线面板（D3 绿）+ results/etf_nobond_vt.json 的既有账本",
    "raised_by": "块面看板 W1_supply 红（队列与银行同时为空）；r2363-r2367 已把书的结构、集中度、杠杆拆解答完，剩下未被测的执行面问题就是换仓日的时点",
-   "status": "queued",
-   "queued_at": "2026-12-01T20:57:00+08:00"
+   "status": "answered",
+   "queued_at": "2026-12-01T20:57:00+08:00",
+   "answered_by": "research/REBALANCE_DAY_FUNDING.md",
+   "answered_quote": "UNDERPOWERED_GAP_BELOW_LINE",
+   "answered_at": "2026-12-01T22:26:46+08:00",
+   "answered_note": "r2369 bm-c: face=results/rebalance_day_funding.json (83 periods, 2020-01..2026-10). Loose-tight gap +0.94pp/period < the 1.0pp line; only 18 tight periods (H2 needs 30); not monotone (tight 0.57 > mid 0.02); 300-permutation null p=0.45. The pre-registered in-sample cut stopped binding after 2024 (1 tight period out of 34 OOS), so a causal expanding-tercile arm was run as a diagnostic: gap +0.82pp, also below the line. Calendar stays fixed; this line closes as a no-edge."
   }
  ]
 }

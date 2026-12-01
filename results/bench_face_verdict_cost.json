@@ -5,7 +5,7 @@
  "card_cost_notes": {
   "basis_timing_perm": {
    "cutoff": "2026-11-27",
-   "digest": "a529f9f0f65b",
+   "digest": "3d39a9ad3772",
    "face_verdict": "GO_SURVIVES_THE_TWO_COSTS",
    "legs": {
     "IC": {
@@ -34,7 +34,7 @@
   },
   "basis_timing_size": {
    "cutoff": "2026-11-27",
-   "digest": "a529f9f0f65b",
+   "digest": "3d39a9ad3772",
    "face_verdict": "GO_SURVIVES_THE_TWO_COSTS",
    "legs": {
     "IC": {
@@ -62,20 +62,20 @@
    "variant": "k_mid=k03"
   },
   "robust_tsmom_commodity": {
-   "cutoff": "2026-11-27",
-   "digest": "3569af0b5d0f",
+   "cutoff": "2026-11-30",
+   "digest": "e029f93a99eb",
    "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
-   "funding_ann_pp": 0.2087,
+   "funding_ann_pp": 0.2086,
    "impact_ann_pp": 0.0045,
-   "net_excess_mid_pp": 1.766,
+   "net_excess_mid_pp": 1.812,
    "rel": "results/bench_cmdty_impact_funding.json",
-   "spread_ann_pp": 0.0356,
-   "total_ann_pp": 0.2488,
+   "spread_ann_pp": 0.0366,
+   "total_ann_pp": 0.2497,
    "variant": "250d"
   }
  },
  "cutoff_rule": "the newest evidence_cutoff among the faces read",
- "evidence_cutoff": "2026-11-27",
+ "evidence_cutoff": "2026-11-30",
  "faces": [
   {
    "arms": 5,
@@ -187,10 +187,10 @@
    "backed": null,
    "backed_by": null,
    "cell": "bench_cmdty_impact_funding",
-   "evidence_cutoff": "2026-11-27",
+   "evidence_cutoff": "2026-11-30",
    "face": "bench_cmdty_impact_funding",
-   "face_digest": "3569af0b5d0f",
-   "face_generated": "2026-11-30T06:22:57+08:00",
+   "face_digest": "e029f93a99eb",
+   "face_generated": "2026-12-01T02:09:17+08:00",
    "face_path": "results/bench_cmdty_impact_funding.json",
    "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
    "kind": "range",
@@ -202,7 +202,7 @@
    "target_edge_source": null,
    "verdict_cost": "FACE_WORD_CANNOT_BE_PRICED_HERE",
    "weakest": null,
-   "years_covered": 18.88,
+   "years_covered": 18.89,
    "years_covered_source": "coverage.start/end",
    "years_to_resolve": null
   },
@@ -521,19 +521,19 @@
    "face_verdict": "UNSTABLE_ACROSS_PARAMS",
    "kind": "range",
    "measured_costs": {
-    "cutoff": "2026-11-27",
-    "digest": "3569af0b5d0f",
+    "cutoff": "2026-11-30",
+    "digest": "e029f93a99eb",
     "face_verdict": "COSTS_WERE_NEVER_THE_GAP",
-    "funding_ann_pp": 0.2087,
+    "funding_ann_pp": 0.2086,
     "impact_ann_pp": 0.0045,
-    "net_excess_mid_pp": 1.766,
+    "net_excess_mid_pp": 1.812,
     "rel": "results/bench_cmdty_impact_funding.json",
-    "spread_ann_pp": 0.0356,
-    "total_ann_pp": 0.2488,
+    "spread_ann_pp": 0.0366,
+    "total_ann_pp": 0.2497,
     "variant": "250d"
    },
    "price_line": "不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge",
-   "reading": "面判 **UNSTABLE_ACROSS_PARAMS**，最弱的未过臂 60d 年化 1.52%、它自己的分辨率线 3.86pp 已细于目标 5pp —— 分辨率已经够，读出来就是没有；再烧一遍同样的配方只会得到第二个负数（另：这条卡上的成本行曾写着「无冲击曲线、无保证金资金成本」——results/bench_cmdty_impact_funding.json 已在 250d 臂上把两项实测：价差 0.0356 + 冲击 0.0045 + 资金 0.2087 = 0.2488 pp/年；补上后 8% 目标下超额 1.766 pp/年、面判 COSTS_WERE_NEVER_THE_GAP——成本不是缺口，这条注记只让成本行不再说谎）",
+   "reading": "面判 **UNSTABLE_ACROSS_PARAMS**，最弱的未过臂 60d 年化 1.52%、它自己的分辨率线 3.86pp 已细于目标 5pp —— 分辨率已经够，读出来就是没有；再烧一遍同样的配方只会得到第二个负数（另：这条卡上的成本行曾写着「无冲击曲线、无保证金资金成本」——results/bench_cmdty_impact_funding.json 已在 250d 臂上把两项实测：价差 0.0366 + 冲击 0.0045 + 资金 0.2086 = 0.2497 pp/年；补上后 8% 目标下超额 1.812 pp/年、面判 COSTS_WERE_NEVER_THE_GAP——成本不是缺口，这条注记只让成本行不再说谎）",
    "resolution": "MEASURED_AND_EMPTY",
    "reverify_worth_it": false,
    "target_edge_pp": 5.0,
@@ -735,7 +735,7 @@
    "years_to_resolve": null
   }
  ],
- "generated": "2026-11-30T07:35:21+08:00",
+ "generated": "2026-12-01T16:14:42+08:00",
  "n_faces": 18,
  "not_claimed": [
   "不复算任何臂，不改任何判词；读数全部取自面自己已发布的字段",

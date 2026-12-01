@@ -2,19 +2,21 @@
 
 **Does 'the cb sleeve is expensive' mean the same thing on the market's median premium as on the premium of the 20 bonds the sleeve actually holds?**
 
-generated 2026-12-01T00:48:54+08:00 · cutoff 2026-11-30 · book 30.0% cb share
+generated 2026-12-01T21:41:10+08:00 · cutoff 2026-12-01 · book 30.0% cb share
 
 | verdict | |
 |---|---|
-| **THE_ANSWER_DEPENDS_ON_WHICH_RULER** | rules labelled same in 23 of 81 months (58 differ) |
+| **THE_ANSWER_DEPENDS_ON_WHICH_RULER** | rules labelled same in 23 of 82 months (59 differ) |
 
 ## Today, on each ruler
 
 | ruler | label in force | read at | sleeve | today's reading | its own rich line | expensive now? |
 |---|---|---|---|---|---|---|
-| market median | rich | 2026-10-31 | 收进现金 | 62.84% | 32.66% | 贵 |
-| our 20 bonds | rich | 2026-10-31 | 收进现金 | 10.49% | 15.23% | 不贵 |
-| our bonds, 3y window | rich | 2026-10-31 | 收进现金 | 10.49% | 12.28% | 不贵 |
+| market median | rich | 2026-11-30 | 收进现金 | 63.81% | 32.67% | 贵 |
+| our 20 bonds | mid | 2026-11-30 | 留在书里 | 9.49% | 15.23% | 不贵 |
+| our bonds, 3y window | mid | 2026-11-30 | 留在书里 | 9.49% | 12.28% | 不贵 |
+
+> 两把尺的滞后标签不同向：the page's cash call comes from the market ruler; on the sleeve's own premium the sleeve would stay in the book
 
 > 两把尺的**当日读数**不同向：the label in force was read at the previous month end; the bonds the sleeve holds today read differently, so the call is a month-old reading of a sleeve that has since re-picked
 
@@ -22,15 +24,15 @@ generated 2026-12-01T00:48:54+08:00 · cutoff 2026-11-30 · book 30.0% cb share
 
 | ruler | cash months | rule CAGR | rule Sharpe | rule MDD | always-on Sharpe | edge/mo | band | verdict |
 |---|---|---|---|---|---|---|---|---|
-| market median | 46/81 | 10.3% | +1.45 | -4.1% | +1.30 | +0.14 pp | +0.02 .. +0.27 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
-| our 20 bonds | 3/81 | 9.7% | +1.31 | -7.2% | +1.30 | +0.01 pp | -0.03 .. +0.04 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
-| our bonds, 3y window | 28/81 | 9.6% | +1.32 | -5.8% | +1.30 | +0.05 pp | -0.06 .. +0.16 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| market median | 47/82 | 10.3% | +1.45 | -4.1% | +1.30 | +0.14 pp | +0.02 .. +0.26 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
+| our 20 bonds | 3/82 | 9.7% | +1.31 | -7.2% | +1.30 | +0.01 pp | -0.03 .. +0.04 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| our bonds, 3y window | 28/82 | 9.6% | +1.32 | -5.8% | +1.30 | +0.05 pp | -0.06 .. +0.16 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
 
 ## Where the two rulers disagree
 
-- months both labelled: **81**
-- same bucket: **23** (28.4%)
-- market says rich, our bonds do not: **43**
+- months both labelled: **82**
+- same bucket: **23** (28.1%)
+- market says rich, our bonds do not: **44**
 - our bonds say rich, market does not: **0**
 
 | month ending | market | our bonds |
@@ -59,14 +61,14 @@ generated 2026-12-01T00:48:54+08:00 · cutoff 2026-11-30 · book 30.0% cb share
 | 2023-02-28 | rich | mid |
 | 2023-03-31 | rich | mid |
 | 2023-04-30 | rich | mid |
-| … | 34 more | |
+| … | 35 more | |
 
 ## What is not verified
 
 - membership is rebuilt from the parent's pick formula, not read from the parent's holdings -- the parent does not publish them, so a formula change on its side would move this face without either side failing
 - the sleeve's own premium jumps at rebalances (a pick turns over half the 20 bonds), so part of its month-end reading is 'which bonds we happen to hold', not only 'how expensive they are' -- the coverage gate cannot see that
-- the sleeve ruler still has only one premium cycle in it (81 labelled months); a second cycle is what would tell us whether the two rulers converge in a genuinely cheap market
-- an expanding-window tertile cannot call a structurally falling series rich: the sleeve reads rich in 3 of 81 months and the market in 46, so the two arms do not fire equally often -- the recent-window arm is published beside them for that reason, not as a tiebreak
+- the sleeve ruler still has only one premium cycle in it (82 labelled months); a second cycle is what would tell us whether the two rulers converge in a genuinely cheap market
+- an expanding-window tertile cannot call a structurally falling series rich: the sleeve reads rich in 3 of 82 months and the market in 47, so the two arms do not fire equally often -- the recent-window arm is published beside them for that reason, not as a tiebreak
 - premium on a held bond can be stale on its last quoted day; the coverage gate drops a month below 80% coverage, it does not correct the rest
 - the rule is priced on monthly switches only; intra-month runs are not modelled
 - the cb arm and the etf arm are the parents' published arms -- this face does not re-test them

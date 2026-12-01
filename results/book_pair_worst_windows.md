@@ -1,6 +1,6 @@
 # The books at their worst: does the split hold where the ETF book actually hurts?
 
-- generated: 2026-11-30T21:49:53+08:00 · evidence cutoff: **2026-11-30** · window 2020-01-06..2026-11-30 (1672 bars)
+- generated: 2026-12-01T18:27:26+08:00 · evidence cutoff: **2026-11-30** · window 2020-01-06..2026-11-30 (1672 bars)
 - sleeve: 30% convertible / 70% ETF (parent's own choice, not re-chosen)
 - verdict: **CUSHION_PARTIAL**
 

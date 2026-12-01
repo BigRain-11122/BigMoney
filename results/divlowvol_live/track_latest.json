@@ -1,12 +1,12 @@
 {
  "benchmark": {
-  "n": 5036,
-  "ret_pct": 0.0,
+  "n": 434,
+  "ret_pct": -0.2829,
   "what": "equal weight of every symbol with a bar on both entry_bar and cutoff"
  },
  "best": {
   "code": "000513",
-  "ret_pct": 0.0
+  "ret_pct": 0.7162
  },
  "caliber": {
   "cost": "none applied (this is a readout of the published list, not a backtest)",
@@ -15,37 +15,110 @@
   "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
   "unbuyable": "no bar inside the fill window -> carried as cash 0%, counted"
  },
- "cutoff": "2026-11-30",
+ "cutoff": "2026-12-01",
  "entry_bar": "2026-11-30",
- "excess_pp": 0.0,
+ "excess_pp": 0.3103,
  "face": "DIVLOWVOL-LIVE-TRACK",
  "list_age": {
-  "next_rule_entry": null,
-  "rebalance_due": false,
+  "next_rule_entry": "2026-12-01",
+  "rebalance_due": true,
   "why_no_new_list": "名单面吃的是 data/cache/p1c_local 那面面板，它是 bm-b 车道的产物、本机没有；本面只追已发布名单的持有期收益，不替它编一份新名单",
   "why_no_new_list_id": "the picks face builds from data/cache/p1c_local, a bm-b lane panel that does not exist on this machine; this face tracks the list as published instead of inventing a newer one"
  },
  "list_as_of": "2026-11-27",
- "measured_to_earlier_bar": [],
+ "measured_to_earlier_bar": [
+  {
+   "code": "002170",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "002233",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "002441",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "002572",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "002749",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "002763",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "002867",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "300406",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "301283",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "600153",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "600329",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "600866",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "600983",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "601216",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "601717",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "603165",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "603551",
+   "last_bar": "2026-11-30"
+  },
+  {
+   "code": "605266",
+   "last_bar": "2026-11-30"
+  }
+ ],
  "n_measured": 20,
- "n_measured_to_earlier_bar": 0,
+ "n_measured_to_earlier_bar": 18,
  "n_picks": 20,
  "n_unbuyable": 0,
- "portfolio_ret_pct": 0.0,
+ "portfolio_ret_pct": 0.0274,
  "rows": [
   {
    "code": "000513",
    "entry": "2026-11-30",
-   "exit": "2026-11-30",
-   "ret_pct": 0.0,
+   "exit": "2026-12-01",
+   "ret_pct": 0.7162,
    "unbuyable": false,
    "weight": 0.05
   },
   {
    "code": "000915",
    "entry": "2026-11-30",
-   "exit": "2026-11-30",
-   "ret_pct": 0.0,
+   "exit": "2026-12-01",
+   "ret_pct": -0.1689,
    "unbuyable": false,
    "weight": 0.05
   },
@@ -198,9 +271,9 @@
  "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
  "unbuyable": [],
  "weights_sum": 1.0,
- "window_sessions": 1,
+ "window_sessions": 2,
  "worst": {
-  "code": "000513",
-  "ret_pct": 0.0
+  "code": "000915",
+  "ret_pct": -0.1689
  }
 }

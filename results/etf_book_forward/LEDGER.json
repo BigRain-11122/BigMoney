@@ -779,14 +779,46 @@
   },
   {
    "bar": "2026-11-30",
-   "nav": 0.9952583969,
-   "dd": -0.020454,
+   "nav": 0.9952569003,
+   "dd": -0.020456,
    "cash": 0.090616,
    "carry": 1.03774e-05,
    "n_held": 12,
    "filled": false,
    "turn": 0.0,
    "panel_fp": "fa0ffc6cfdea8b8f",
+   "panel_fp_names": [
+    "159207",
+    "159519",
+    "159655",
+    "510210",
+    "510760",
+    "511180",
+    "512040",
+    "513500",
+    "513630",
+    "513650",
+    "513690",
+    "562060"
+   ],
+   "provisional": false,
+   "nav_published": 0.9952583969,
+   "dd_published": -0.020454,
+   "cash_published": 0.090616,
+   "nav_factor_applied": 0.99999849627,
+   "later_rows_rescaled": 1,
+   "restated_at": "2026-12-01T21:48:48+0800"
+  },
+  {
+   "bar": "2026-12-01",
+   "nav": 0.994565338,
+   "dd": -0.021136,
+   "cash": 0.090616,
+   "carry": 3.4591e-06,
+   "n_held": 12,
+   "filled": false,
+   "turn": 0.0,
+   "panel_fp": "6eb504bc90c2563c",
    "panel_fp_names": [
     "159207",
     "159519",
@@ -850,10 +882,9 @@
  "drift": {
   "faces": [],
   "max_abs": 1.000000082740371e-10,
-  "checked_bars": 27,
+  "checked_bars": 28,
   "gate": "settled_bars_only",
   "settled_bars": [
-   "2026-11-16",
    "2026-11-17",
    "2026-11-18",
    "2026-11-19",
@@ -862,17 +893,20 @@
    "2026-11-24",
    "2026-11-25",
    "2026-11-26",
-   "2026-11-27"
+   "2026-11-27",
+   "2026-11-30"
   ],
   "provisional_bars": [
-   "2026-11-30"
+   "2026-12-01"
   ],
   "carry_last_bar": "2026-11-30",
   "settled_faces": [],
   "provisional_faces": [],
   "benchmark_settled_faces": [],
   "benchmark_provisional_faces": [],
-  "restated_bars": [],
+  "restated_bars": [
+   "2026-11-30"
+  ],
   "withdrawn_bars": [],
   "panel_moved_bars": [],
   "panel_moved": {},
@@ -903,7 +937,8 @@
    "2026-11-25": "PANEL_SAME",
    "2026-11-26": "PANEL_SAME",
    "2026-11-27": "PANEL_SAME",
-   "2026-11-30": "PANEL_SAME"
+   "2026-11-30": "PANEL_SAME",
+   "2026-12-01": "PANEL_SAME"
   },
   "panel_fp_legacy_bars": [],
   "panel_fp_backfilled_bars": [
@@ -952,16 +987,6 @@
   }
  ],
  "runs": [
-  {
-   "ts": "2026-11-10T00:54:41+0800",
-   "new_bars": 1,
-   "last_bar": "2026-11-09"
-  },
-  {
-   "ts": "2026-11-10T04:02:11+0800",
-   "new_bars": 0,
-   "last_bar": "2026-11-09"
-  },
   {
    "ts": "2026-11-11T00:51:24+0800",
    "new_bars": 1,
@@ -1151,15 +1176,25 @@
    "ts": "2026-12-01T01:06:25+0800",
    "new_bars": 0,
    "last_bar": "2026-11-30"
+  },
+  {
+   "ts": "2026-12-01T21:45:54+0800",
+   "new_bars": 1,
+   "last_bar": "2026-12-01"
+  },
+  {
+   "ts": "2026-12-01T21:48:52+0800",
+   "new_bars": 0,
+   "last_bar": "2026-12-01"
   }
  ],
  "panel": {
-  "n_instruments": 1647,
+  "n_instruments": 1648,
   "flips_repaired": 169,
-  "digest": "9845cbf8755906f4",
-  "bars_named": 5291,
+  "digest": "10ae2fc535c3d7c2",
+  "bars_named": 5292,
   "first_bar": "2005-02-23",
-  "last_bar": "2026-11-30",
+  "last_bar": "2026-12-01",
   "covers": [
    "close",
    "open",
@@ -1167,10 +1202,10 @@
   ],
   "sibling_faces": {
    "priced_face": "prefixed (sh|sz<code>.csv; _dedupe prefers it)",
-   "priced_tail": "2026-11-30",
-   "bare_face_tail": "2026-11-30",
+   "priced_tail": "2026-12-01",
+   "bare_face_tail": "2026-12-01",
    "bare_face_symbols": 49,
-   "wide_face_tail": "2026-11-30",
+   "wide_face_tail": "2026-12-01",
    "wide_face_symbols": 1676,
    "priced_face_lags_bare_sessions": null
   }
@@ -1391,8 +1426,15 @@
     "bar": "2026-11-30",
     "nav": 0.9694406787,
     "filled": false,
-    "book_nav": 0.9952583969,
-    "excess": 0.0266315606
+    "book_nav": 0.9952569003,
+    "excess": 0.0266300168
+   },
+   {
+    "bar": "2026-12-01",
+    "nav": 0.9687967062,
+    "filled": false,
+    "book_nav": 0.994565338,
+    "excess": 0.0265985956
    }
   ],
   "rebalance_friction": {
@@ -1403,34 +1445,34 @@
   },
   "decisions": 84,
   "latest": {
-   "bar": "2026-11-30",
-   "book_nav": 0.9952583969,
-   "basket_nav": 0.9694406787,
-   "excess_pp": 2.6632
+   "bar": "2026-12-01",
+   "book_nav": 0.994565338,
+   "basket_nav": 0.9687967062,
+   "excess_pp": 2.6599
   },
   "significance": {
    "available": true,
-   "bars_used": 1673,
-   "windows": "2020-01-02..2026-11-30",
-   "daily_vol_pct": 0.53601,
-   "annual_vol_pct": 8.373,
+   "bars_used": 1674,
+   "windows": "2020-01-02..2026-12-01",
+   "daily_vol_pct": 0.53585,
+   "annual_vol_pct": 8.37,
    "noise_band_pp": {
-    "1m": 4.698,
-    "3m": 8.138,
-    "1y": 16.41,
-    "3y": 28.424
+    "1m": 4.697,
+    "3m": 8.135,
+    "1y": 16.406,
+    "3y": 28.415
    },
-   "noise_band_pp_at_published": 5.459,
-   "published_bars": 27,
+   "noise_band_pp_at_published": 5.557,
+   "published_bars": 28,
    "bars_needed_for_edge": {
-    "3pp/yr": 7603,
-    "5pp/yr": 2737,
-    "10pp/yr": 685
+    "3pp/yr": 7598,
+    "5pp/yr": 2736,
+    "10pp/yr": 684
    },
    "min_detectable_edge_pp": {
-    "1y": 16.745,
-    "3y": 9.668,
-    "5y": 7.489
+    "1y": 16.74,
+    "3y": 9.665,
+    "5y": 7.487
    },
    "power": {
     "units": {
@@ -1441,15 +1483,15 @@
     "power": 0.8,
     "alpha_two_sided": 0.05,
     "z": 2.802,
-    "annual_vol_pct": 8.373,
+    "annual_vol_pct": 8.37,
     "min_detectable_edge_pp": {
-     "6m": 33.178,
-     "1y": 23.46,
-     "2y": 16.589,
-     "3y": 13.545
+     "6m": 33.168,
+     "1y": 23.453,
+     "2y": 16.584,
+     "3y": 13.541
     },
     "years_for_80pct_power": {
-     "pre-2020 measured alpha (single arm)": 133.6,
+     "pre-2020 measured alpha (single arm)": 133.5,
      "in-window measured alpha (single arm)": 15.6
     },
     "candidate_sources": {
@@ -1467,7 +1509,7 @@
     "available": true,
     "read": "a spread inside these bands is not evidence either way: at 12 months this ledger can only resolve edges above its 1y band, and the two edges this book actually published need years, not months"
    },
-   "book_cagr_pct_on_same_window": 9.206,
+   "book_cagr_pct_on_same_window": 9.189,
    "read": "a spread smaller than the band at the bar count it was measured over is indistinguishable from noise; the band shrinks as sqrt(bars), not faster"
   }
  },
@@ -1784,10 +1826,33 @@
      "gate": 1.1010000000000002e-09
     }
    ]
+  },
+  {
+   "ts": "2026-12-01T21:48:48+0800",
+   "bar": "2026-11-30",
+   "reason": "published while the panel for that date was still gaining symbols",
+   "panel_last_date": "2026-12-01",
+   "nav_published": 0.9952583969,
+   "nav_settled": 0.9952569003,
+   "dd_published": -0.020454,
+   "cash_published": 0.090616,
+   "delta": 1.4966e-06,
+   "nav_factor_applied": 0.99999849627,
+   "later_rows_rescaled": 1,
+   "chain_checked_bars": 1,
+   "chain_intact": false,
+   "chain_breaks": [
+    {
+     "bar": "2026-12-01",
+     "expected_from_panel": 0.9945668336,
+     "ledger_after_rescale": 0.994565338,
+     "gate": 1.1010000000000002e-09
+    }
+   ]
   }
  ],
  "ledger_history": {
-  "bars": 27,
+  "bars": 28,
   "restated_bars": [
    {
     "bar": "2026-10-29",
@@ -1944,10 +2009,22 @@
     "rescaled_known": true,
     "restated_at": "2026-12-01T01:06:21+0800",
     "chain_intact": false
+   },
+   {
+    "bar": "2026-11-30",
+    "on_row": true,
+    "nav_published": 0.9952583969,
+    "nav_settled": 0.9952569003,
+    "delta": 1.4966e-06,
+    "nav_factor_applied": 0.99999849627,
+    "later_rows_rescaled": 1,
+    "rescaled_known": true,
+    "restated_at": "2026-12-01T21:48:48+0800",
+    "chain_intact": false
    }
   ],
-  "n_restated": 13,
-  "n_restated_on_row": 11,
+  "n_restated": 14,
+  "n_restated_on_row": 12,
   "withdrawn": [
    {
     "bar": "2026-11-02",
@@ -1955,7 +2032,7 @@
    }
   ],
   "n_withdrawn": 1,
-  "verdict": "13 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
+  "verdict": "14 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
  },
  "pending_fill": null,
  "fill_log": [
@@ -2011,7 +2088,7 @@
   "code": "no_pending",
   "problems": [],
   "checked": {
-   "head_bar": "2026-11-30",
+   "head_bar": "2026-12-01",
    "has_pending": false
   }
  },
