@@ -10,48 +10,21 @@
   "inputs": {
     "stack": {
       "path": "results/etf_book_swap_stack.json",
-      "sha256": "4d972a4d0404102617c3f8a98121bdc2416996a6bbfce4d74c94e247b76b7517"
+      "sha256": "e894106b5f60fed06c07064c0292b61f8f0ece181193773a66bea790e48f37bc"
     },
     "trigger": {
       "path": "results/etf_book_swap_trigger.json",
-      "sha256": "dc558692b5912c958495b777cf7c6671e16da1e6c5a47ca9e5b994ad9a8b0868"
+      "sha256": "cabc1e60397e33240d2758e2850af4a6faa82cb8afdde4860fbd6c1e9b018e58"
     }
   },
   "refused": null,
-  "rows": [
-    {
-      "entry_cost_cny": 138.05,
-      "entry_sides": 2,
-      "exit_cost_cny": 138.05,
-      "exit_sides": 2,
-      "lots": 673,
-      "mean_gap_pp": -2.4322,
-      "median_sessions": null,
-      "notional_cny": 86278.6,
-      "price": 1.282,
-      "round_trip_cny": 276.1,
-      "round_trip_pp": 0.32,
-      "share_of_mean_gap": -0.1316,
-      "share_of_today_gap": 0.4047,
-      "sibling": "530060",
-      "sibling_bought_this_bar": true,
-      "symbol": "510760",
-      "today_gap_pp": 0.7907,
-      "toll_pp_per_session": null,
-      "verdict": "ACT_ON_THIS_BAR"
-    }
-  ],
-  "sentence": "这次换票已经付了 ¥138 的过路费（每一对卖出+买入各 8bp），如果下一个决策 bar 换回来，同样的钱还要再付一遍 ¥138——往返合计 ¥276 = 0.32pp；占今天价差 40.5%、占各自平均价差 -13.2%。",
+  "rows": [],
+  "sentence": "这一单没有换票动作，所以没有「换回来」的过路费可报（不是 0 元：没有动作就没有第二个交易）。",
   "sources": {
     "swap_stack": "results/etf_book_swap_stack.json",
     "swap_trigger": "results/etf_book_swap_trigger.json"
   },
   "started_from": "2026-11-30",
-  "totals": {
-    "entry_cost_cny": 138.05,
-    "exit_cost_cny": 138.05,
-    "notional_cny": 86278.6,
-    "round_trip_cny": 276.1
-  },
-  "verdict": "TOLL_PRICED"
+  "totals": {},
+  "verdict": "NO_SWAP_ON_THIS_BAR"
 }
