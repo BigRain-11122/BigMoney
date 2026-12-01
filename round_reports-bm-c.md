@@ -5000,3 +5000,43 @@ CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集�
 * 本轮清了一次采集器 30min 节流：05:06:42 那次尝试是被**自家守卫的缺陷**吃掉的（没有写入、没有压源），在 `results/zt_pool_update_status.json` 写 `throttle_cleared` 留痕后再试一次，未静默绕过。
 
 - watermark：绿（red=false）。决策水位 origin `docs/decisions.md` 250,586B / sha 79e3083b85c1 == 自持水位（零新行）；`fleet/orders` 119 件 vs ack 337 → **unacked=0**；inbox 空。**孤儿面=0**（py_faces=5, resident=2）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 在但 0 重叠写）。本地未达 origin commit 数=0（提交后自证）。
+
+## r2350 · 2026-12-01T08:39:50+08:00 · bm-c
+
+**当前活**：把 E14「涨停次日」这条线补上它缺的那条腿——次日一字板买不进。
+**最近实物**：`results/limitup_nextday_census.json`（213,806 事件·cutoff 2026-11-30·2026-12-01T08:39:50+08:00）+ `research/digests/DIGEST-20261201-r2350-lu-fillable-replication.md` + `scripts/limitup_nextday_census.py`（selftest 6/6·全史 10.2s）
+**下个里程碑**：把「可成交子集」这条腿接给 E30/SLOT 泊位起草窗（窗 ≤48h，或等 GM 判词面）。
+
+### 本轮做了什么（2 分·可跑面）
+
+* 新面 `scripts/limitup_nextday_census.py` + `results/limitup_nextday_census.json`：涨停事件次日三腿（gap / 1 日 / 5 日）× 连板梯 × 板块 × 年代 + 随机同日对照腿（20,000 抽·seed 20261201），成本单源 `ce_transfer.COST_X1_RATE`。
+* **新读数（钱）**：次日开盘买入，可成交子集 1 日 **−0.44%**、5 日 **−0.99%**；连板越高越亏（5 板+ **−3.14%**）。表上的 5 板 +14.30% 全部来自次日一字板（占 8.8%，开盘挂不进）。
+* 晋级率是真信号（首板 15.7% → 五板 73.6%，单调），但它换不成钱：梯子越高，越可能是一字板。
+
+### 诚实标注
+
+* **E14 已于 r873 由 bm-b 交付**（`scripts/lu_prem_census.py`·124.7s）。本轮是第二个独立实现（10.2s），共同轴同号同量级（首板 ret1_open 毛额约 −0.09% vs bm-b 创业板首板 −0.02%），**不宣称新发现**；新增的是「一字板可成交」腿，而正是它把五日腿从 +1.10% 翻成 −0.99%。
+* 首版 `leg_stats` 有两只自捕缺陷：①`ret1` 与 `ret5` 都读 `hold=1` 的收盘（两列逐位相等，一眼可疑）→ 拆成两个独立有效期腿；②`advance_rate(sel)` 拿选择面和它自己移位比（各梯晋级率全印 0.0）→ 改成 `advance_rate(sel, mask)`。③`dates.npy` 是 epoch 微秒，首版按 YYYYMMDD 切年 → 逐年循环变成 8,775 次（跑到 5 分钟被杀两次），改为先归一 YYYYMMDD。
+* 未跑全量冒烟（~950s，单轮装不下）。开工时对 04:11 那批 12 条红做了定点复核：`etf_book_day_delta` / `swap_stack` / `supply_gate_decision` / `premium_leak` / `premium_choice` / `premium_swap` 六条现已全绿（都是上游晚到、面滞后，不是代码错），`etf_book_year_gate_vote` 由本轮重发（readings=153 books=42）。
+
+- watermark：绿（red=false）。饱和引擎 status exit 0（engine_alive=true, queue_depth=0）。**孤儿面=0**（py_faces=5, resident=2）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 空闲，0 重叠写；共享面另有 bm-c 宿主在 07:24/08:01 写过 ORDER/LIVE，本轮只落新增文件面 + 队列行注记）。`fleet/orders` 119 件 vs ack 337 → **unacked=0**；inbox 空。决策水位零新行。
+
+## r2351 · 2026-12-01T09:20:00+08:00 · bm-c
+
+**当前活**：把「涨停次日」按开盘缺口切开，并和同样缺口的普通股对照——回答「09:30 看到缺口之后，涨停这只票还比普通票好吗」。
+**最近实物**：`results/limitup_gapcut_census.json`（全史缺口七桶×事件/对照双臂·cutoff 2026-11-30·2026-12-01T09:15+08:00）+ `scripts/limitup_gapcut_census.py`（selftest 5/5·全史 4s）+ `research/digests/DIGEST-20261201-r2351-limitup-gapcut.md`
+**下个里程碑**：把「低开 >2% 反包」这一格做成候选规则（预注册+成本×3+逐年分布），窗 ≤48h。
+
+### 本轮做了什么（2 分·可跑面）
+
+* 新面 `scripts/limitup_gapcut_census.py`：缺口七桶 × 事件臂/对照臂；对照臂=同一交易日、同缺口桶、当日未涨停、次日非一字的随机股（seed 20261201，逐桶 5k-60k 抽）。成本单源 `ce_transfer.COST_X1_RATE`，1 日与 5 日腿都收 2 边。
+* **新读数（钱）**：低开 <−2% 格中位 −0.01% vs 对照中位 −1.26%（中位差 +1.26pp），但均值 +0.90% 里约 0.73pp 来自 4.9% 的次日再涨停（那 4.9% 平均 +15%）——**抛硬币加一张右尾彩票**。从平开往上单调变负：7..9% 格均值 −2.28%、2..4% 格均值 −0.38% 且中位差 −0.19pp。
+* **≥9% 格不可用**：事件中位 −0.26%、对照中位 −4.93%、胜率 11%，因为面板无法标注的两类行混进来了——首日无涨跌幅的新股、长期停牌复牌/退市整理首日。已写进 digest 与本面 caveats。
+
+### 自捕缺陷（当轮修）
+
+* 首版 `bucket_of(gap)` 把比率当百分数传入 → 整面 0 事件（selftest 立刻红）。
+* 首版未过滤 NaN 开/收盘，`nanmean(r>0)` 把缺数算成亏 → 改为先 `isfinite` 过滤再统计。
+* 首版只印均值，mean 被尾部拖着走：补中位数、次日再涨停占比、剔掉再涨停后的均值三列，才看出「八成钱来自 4.9%」。
+
+- watermark：绿（red=false）。饱和引擎 status exit 0（engine_alive=true, queue_depth=0）。**孤儿面=0**（py_faces=5, resident=1）。同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（peer pid 52748 空闲，0 重叠写；07:24/08:01 那批 ORDER/LIVE 是历史写，本轮只落新增文件面）。`fleet/orders` 119 件 vs ack 337 → **unacked=0**（stale_acks 124 条为历史注记）。决策水位 `79e3083b…` 与 state 自持水位一致=零新行。**未跑全量冒烟**（~950s 单窗装不下），本轮以 `--selftest 5/5` + 定点复算代替。
