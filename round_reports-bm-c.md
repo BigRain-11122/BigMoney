@@ -5228,3 +5228,5 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 - 坑律（新）：**「平均仓位」不是控制变量，是一个隐藏的下注**。波动目标把仓位长期压在 0.69，等于任何时点都少下 31% 的注；这 31% 带来的回撤改善会被误读成「防守有效」。要分开两个问题：**(a) 仓位大小时点选对了吗**（timing 项，看 cov(scale, fwd)）；**(b) 仓位大小本身要不要这么大**（shrink 项，是风险偏好不是 alpha）。任何一个「降杠杆类」规则，只看回撤或只看收益都会得到相反的结论——必须把成本拆成这两项分别印。
 - PRODUCT 计分：2（可跑脚本 + 面 + 页面判词 + 随机基线）。
 - 未做：全量冒烟（套件自述单腿 240s 无法在一轮内闭合，限时 170s 已跑 171/全量）；holder_patience 面（peer 在飞）；S6 链（同上）。
+
+- S7 自愈：Bigmoney-IterationLoop 针位 pin=0/current=0 no-op（首火 12/01 20:45）；Bigmoney-LoopWatchdog 已注册但 **S4U 转换失败（拒绝访问=需管理员提权）**，现停在默认 principal（InteractiveToken 黑窗回归面）——已知环境限制，留 backlog 待提权重注册；attrition 台账守卫 4 文件 CLEAN（3 处历史 shrink 已 healed）；S7 末次 orders 双扫差集仍 0。
