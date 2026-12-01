@@ -1,7 +1,7 @@
 {
  "artifact": "etf_book_positions",
  "asof": "2026-11-30",
- "ledger_bar": "2026-11-30",
+ "ledger_bar": "2026-12-01",
  "ticket_bar": "2026-11-30",
  "ticket": "TICKET-2026-11-30.json",
  "sources": {
@@ -144,12 +144,12 @@
   ]
  },
  "next_order_base": {
-  "bar": "2026-11-30",
-  "kind": "execution",
-  "arrival": "declared",
-  "arrival_actions": 0,
-  "source": "execution_row",
-  "risk_book_cny": 431339.9,
+  "bar": "2026-12-01",
+  "kind": "valuation",
+  "arrival": null,
+  "arrival_actions": null,
+  "source": "accrued_valuation",
+  "risk_book_cny": 430718.5,
   "cash_cny": 568660.1,
   "holdings": 5,
   "superseded_execution_bar": "2026-11-30"
@@ -165,26 +165,90 @@
   "159519": 505
  },
  "accrual": {
-  "status": "NO_NEW_BAR",
+  "status": "ACCRUED",
   "from_bar": "2026-11-30",
-  "rows": 0,
-  "written": 0,
+  "rows": 1,
+  "written": 1,
   "kept": 0,
   "skipped_execution_bars": [],
-  "rf_missing_bars": 0,
-  "last": null,
-  "rows_detail": [],
+  "rf_missing_bars": 1,
+  "last": {
+   "bar": "2026-12-01",
+   "kind": "valuation",
+   "from_bar": "2026-11-30",
+   "holdings": [
+    {
+     "symbol": "159519",
+     "lots": 505,
+     "price": 1.705,
+     "amount_cny": 86102.5
+    },
+    {
+     "symbol": "159655",
+     "lots": 447,
+     "price": 1.918,
+     "amount_cny": 85734.6
+    },
+    {
+     "symbol": "510760",
+     "lots": 673,
+     "price": 1.272,
+     "amount_cny": 85605.6
+    },
+    {
+     "symbol": "512040",
+     "lots": 724,
+     "price": 1.193,
+     "amount_cny": 86373.2
+    },
+    {
+     "symbol": "513690",
+     "lots": 778,
+     "price": 1.117,
+     "amount_cny": 86902.6
+    }
+   ],
+   "risk_book_cny": 430718.5,
+   "cash_cny": 568660.1,
+   "nav_cny": 999378.6,
+   "ret": -0.0006214,
+   "cum_ret": -0.0006214,
+   "rf_step": 0.0,
+   "stale_price_symbols": [],
+   "source_face": "results/etf_book_swap_stack.json"
+  },
+  "rows_detail": [
+   {
+    "bar": "2026-12-01",
+    "risk_book_cny": 430718.5,
+    "cash_cny": 568660.1,
+    "nav_cny": 999378.6,
+    "ret": -0.0006214,
+    "cum_ret": -0.0006214,
+    "rf_step": 0.0
+   }
+  ],
   "panel_missing_symbols": [],
   "repo_quotes": 3778,
   "rate_latest_bar": "2026-11-30",
   "rate_latest": 1.285,
-  "valued_upto_bar": "2026-11-30"
+  "valued_upto_bar": "2026-12-01"
  },
- "accrual_rows": [],
+ "accrual_rows": [
+  {
+   "bar": "2026-12-01",
+   "risk_book_cny": 430718.5,
+   "cash_cny": 568660.1,
+   "nav_cny": 999378.6,
+   "ret": -0.0006214,
+   "cum_ret": -0.0006214,
+   "rf_step": 0.0
+  }
+ ],
  "settlement": {
   "bar": "2026-11-30",
   "priced": true,
-  "last_fully_priced_bar": "2026-11-30",
+  "last_fully_priced_bar": "2026-12-01",
   "missing_closes_on_bar": [],
   "blocked_bars_after_boundary": {},
   "ledger_bars_past_boundary": [],
@@ -222,240 +286,15 @@
   }
  },
  "restatements": {
-  "bar": "2026-11-30",
-  "count": 4,
-  "records": [
-   {
-    "bar": "2026-11-30",
-    "previous_written_ts": "2026-11-30T20:02:21+08:00",
-    "written_ts": "2026-11-30T21:11:58+08:00",
-    "before": {
-     "k": null,
-     "risk_book_cny": 438479.7,
-     "cash_cny": 565344.3,
-     "lots": {
-      "159519": 516,
-      "159655": 451,
-      "510760": 691,
-      "512040": 733,
-      "513690": 788
-     }
-    },
-    "after": {
-     "k": 0.434697,
-     "risk_book_cny": 434697.1,
-     "cash_cny": 565302.9,
-     "lots": {
-      "159519": 509,
-      "159655": 451,
-      "510760": 678,
-      "512040": 729,
-      "513690": 784
-     }
-    },
-    "delta": {
-     "k": null,
-     "risk_book_cny": -3782.6,
-     "cash_cny": -41.4
-    },
-    "lots_changed": [
-     {
-      "symbol": "159519",
-      "before": 516,
-      "after": 509
-     },
-     {
-      "symbol": "510760",
-      "before": 691,
-      "after": 678
-     },
-     {
-      "symbol": "512040",
-      "before": 733,
-      "after": 729
-     },
-     {
-      "symbol": "513690",
-      "before": 788,
-      "after": 784
-     }
-    ]
-   },
-   {
-    "bar": "2026-11-30",
-    "previous_written_ts": "2026-11-30T21:11:58+08:00",
-    "written_ts": "2026-12-01T04:54:44+08:00",
-    "before": {
-     "k": 0.434697,
-     "risk_book_cny": 434697.1,
-     "cash_cny": 565302.9,
-     "lots": {
-      "159519": 509,
-      "159655": 451,
-      "510760": 678,
-      "512040": 729,
-      "513690": 784
-     }
-    },
-    "after": {
-     "k": 0.43134,
-     "risk_book_cny": 431339.9,
-     "cash_cny": 568660.1,
-     "lots": {
-      "159519": 505,
-      "159655": 447,
-      "510760": 673,
-      "512040": 724,
-      "513690": 778
-     }
-    },
-    "delta": {
-     "k": -0.003357,
-     "risk_book_cny": -3357.2,
-     "cash_cny": 3357.2
-    },
-    "lots_changed": [
-     {
-      "symbol": "159519",
-      "before": 509,
-      "after": 505
-     },
-     {
-      "symbol": "159655",
-      "before": 451,
-      "after": 447
-     },
-     {
-      "symbol": "510760",
-      "before": 678,
-      "after": 673
-     },
-     {
-      "symbol": "512040",
-      "before": 729,
-      "after": 724
-     },
-     {
-      "symbol": "513690",
-      "before": 784,
-      "after": 778
-     }
-    ]
-   },
-   {
-    "bar": "2026-11-30",
-    "previous_written_ts": "2026-12-01T04:54:44+08:00",
-    "written_ts": "2026-12-01T05:55:12+08:00",
-    "before": {
-     "k": 0.43134,
-     "risk_book_cny": 431339.9,
-     "cash_cny": 568660.1,
-     "lots": {
-      "159519": 505,
-      "159655": 447,
-      "510760": 673,
-      "512040": 724,
-      "513690": 778
-     }
-    },
-    "after": {
-     "k": 0.431272,
-     "risk_book_cny": 431271.9,
-     "cash_cny": 568728.1,
-     "lots": {
-      "159519": 505,
-      "159655": 447,
-      "512040": 724,
-      "513690": 778,
-      "530060": 926
-     }
-    },
-    "delta": {
-     "k": -6.8e-05,
-     "risk_book_cny": -68.0,
-     "cash_cny": 68.0
-    },
-    "lots_changed": [
-     {
-      "symbol": "510760",
-      "before": 673,
-      "after": null
-     },
-     {
-      "symbol": "530060",
-      "before": null,
-      "after": 926
-     }
-    ]
-   },
-   {
-    "bar": "2026-11-30",
-    "previous_written_ts": "2026-12-01T05:55:12+08:00",
-    "written_ts": "2026-12-01T12:44:25+08:00",
-    "before": {
-     "k": 0.431272,
-     "risk_book_cny": 431271.9,
-     "cash_cny": 568728.1,
-     "lots": {
-      "159519": 505,
-      "159655": 447,
-      "512040": 724,
-      "513690": 778,
-      "530060": 926
-     }
-    },
-    "after": {
-     "k": 0.43134,
-     "risk_book_cny": 431339.9,
-     "cash_cny": 568660.1,
-     "lots": {
-      "159519": 505,
-      "159655": 447,
-      "510760": 673,
-      "512040": 724,
-      "513690": 778
-     }
-    },
-    "delta": {
-     "k": 6.8e-05,
-     "risk_book_cny": 68.0,
-     "cash_cny": -68.0
-    },
-    "lots_changed": [
-     {
-      "symbol": "510760",
-      "before": null,
-      "after": 673
-     },
-     {
-      "symbol": "530060",
-      "before": 926,
-      "after": null
-     }
-    ]
-   }
-  ],
+  "bar": "2026-12-01",
+  "count": 0,
+  "records": [],
   "trail_starts_with_this_version": true,
-  "trail_covers_bar": true,
+  "trail_covers_bar": null,
   "page_block": {
    "bar": "2026-11-30",
-   "same_bar": true,
-   "lots": {
-    "159519": 505,
-    "159655": 447,
-    "510760": 673,
-    "512040": 724,
-    "513690": 778
-   },
-   "cash_cny": 568660.0
-  },
-  "page_vs_ledger_lots": [],
-  "page_vs_ledger_cash": {
-   "page": 568660.0,
-   "ledger": 568660.1,
-   "page_minus_ledger": -0.1
-  },
-  "page_vs_ledger_agree": false
+   "same_bar": false
+  }
  },
  "caveats": [
   "the reconciliation compares two documents, not two accounts: it says what the printed rows leave behind relative to the book the same face declares, and it cannot see whether the broker actually filled those lots",
@@ -490,6 +329,6 @@
  "inputs_digest": {
   "swap_stack": "e894106b5f60fed06c07064c0292b61f8f0ece181193773a66bea790e48f37bc",
   "swap_units": "bde1088ca40f4185154200a819eeac0c50646d93064e2bb57c25c4a2364bb62a",
-  "ledger": "c00019ab7bf5b001bf0adf219779f7bc15e4e9579733dbda7b13b072ab58795c"
+  "ledger": "056e291e87c865df92174fd46b336a5b7befce00daa9ed9c3c6b8da35c775ecf"
  }
 }

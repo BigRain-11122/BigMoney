@@ -989,6 +989,31 @@
    "answered_note": "2026-11-29 的 funding_gap 面已把保证金资金成本（GC001，12%）与本策略年换手冲击在 IC/IM 两腿上实测，并直接回答首档门槛（成本非缺口，卡在资本）。卡在 r2314 才被合入，属补卡前的证据扫描漏项。",
    "page": "research/IDX-FUT-BASIS-FUNDING.md",
    "result": "results/idx_fut_basis_funding_gap.json"
+  },
+  {
+   "id": "rebalance_day_funding",
+   "question": "生产候选书（去债档 + 8% 波动目标，20 日调仓）的换仓日是按固定节律排的，而资金面（GC001 年化）有紧松之分：换仓日落在资金紧的档（GC001 20 日均值处于全窗高分位）时，该换仓期前向 20 日的净收益是否系统性低于资金松档？",
+   "type": "etf",
+   "rule": "rebalance_day_funding_split",
+   "params": {
+    "book": "nobond_vt08_adopted (5 names, 20-day cadence, 8 bp/side)",
+    "rate_source": "data/repo_daily/GC001.csv",
+    "split_stat": "GC001 20-day mean, in-sample terciles (fixed quantiles, not absolute levels)",
+    "fwd_window_days": 20
+   },
+   "cost_bp_side": 8.0,
+   "crit": {
+    "H1_tight_minus_loose_pp": 1.0,
+    "H2_tight_periods": 30,
+    "H3_monotone_across_three_buckets": true
+   },
+   "target_edge_pp": 1.0,
+   "exit_axis": "strategy_owned (20-day rebalance; no engine default stops)",
+   "decides": "换仓日是否该按资金面推迟 1-2 天；若 tight-loose 差 < 1.0pp/期 则换仓日保持固定，把这条线关掉，不再在日历上做花样",
+   "data_ready": "data/repo_daily/GC001.csv 在盘（D6 绿）+ ETF 日线面板（D3 绿）+ results/etf_nobond_vt.json 的既有账本",
+   "raised_by": "块面看板 W1_supply 红（队列与银行同时为空）；r2363-r2367 已把书的结构、集中度、杠杆拆解答完，剩下未被测的执行面问题就是换仓日的时点",
+   "status": "queued",
+   "queued_at": "2026-12-01T20:57:00+08:00"
   }
  ]
 }

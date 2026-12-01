@@ -5230,3 +5230,25 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 - 未做：全量冒烟（套件自述单腿 240s 无法在一轮内闭合，限时 170s 已跑 171/全量）；holder_patience 面（peer 在飞）；S6 链（同上）。
 
 - S7 自愈：Bigmoney-IterationLoop 针位 pin=0/current=0 no-op（首火 12/01 20:45）；Bigmoney-LoopWatchdog 已注册但 **S4U 转换失败（拒绝访问=需管理员提权）**，现停在默认 principal（InteractiveToken 黑窗回归面）——已知环境限制，留 backlog 待提权重注册；attrition 台账守卫 4 文件 CLEAN（3 处历史 shrink 已 healed）；S7 末次 orders 双扫差集仍 0。
+
+## r2368 · 2026-12-01T21:05 · bm-c
+- 当前活：把 CEO 能读到的面全部刷到最新 bar（2026-11-30）并逐腿复核，同时补掉红了两天的作业供给缺口
+- 最近实物：docs/live_usage/LIVE-2026-12-01.md（重发，票面/持仓/带宽一起同 bar）+ research/WORK-BANK.json 新增预注册问题 rebalance_day_funding + 10 条 S6 链腿 rc0 证据（results/_r2368bmc_s6_chain.*.json）
+- 下个里程碑：跑新预注册 rebalance_day_funding（GC001 分档 × 换仓期前向 20 日净收成，判据 H1 1.0pp/期），窗 ≤48h；并把本轮 10 腿与 r2360-r2363 四张面接冒烟腿
+- 身份/现场：machine.json=bm-c；contention rc0 PEER_IDLE_ALIVE（对端 pid 52748 空闲 4187min、0 近写；25 面写属历史、0 在重叠窗内）；orphans=0（py_faces 4，resident_servers 2，report only）；本地未达 origin commit 数=0。
+- 集团面：decisions.md origin blob 250,586B sha256 **79e3083b85c1** == 自持水位键（原字节 cat-file 落地比对，不经 PS 字符串往返）→ 零新决策行零动作；fleet/orders 119 件 / ack 337 两形态口径差集 **0**；fleet/inbox 空。
+- 水位：red=false lane=healthy（next_pick=moneyflow IC 批 claimed/源阻塞）；idle green_idle=false（RAM 36.8% < 40% 不达档，故不进闲置自驱步）；py_cpu 0%、无批在飞。
+
+- PRODUCT（可看可跑）：CEO 面 10 条链腿全绿、全部落在同一个 bar（2026-11-30），把「页面读的不是同一个世界」这类假红一次性排除：
+  - `positions_ledger_write` 1.0s（重写 results/etf_book_positions.json + LEDGER.json）→ `positions_ledger` **CHECK_OK: PRINTED_ROWS_REBUILD_THE_BOOK**（0 gap row，ledger 18 bar）。
+  - `ceo_page_ticket_days` / `ceo_page_card_days` 双 1.1s，判词 **AGREE**：两张纸都按 2026-11-30 定价、数据 cutoff 同为 2026-11-30。
+  - `ceo_page_wallet_ride` 0.1s OK（页面至少与骑乘面同新，margin 10317s）；`ceo_page_answer_book` 0.2s OK。
+  - `etf_book_ceo_page` 43.8s：今日 2026-12-01 无新 bar，定价日 2026-11-30 的页已存在 → 不重烧（诚实 no-op）。
+  - `ceo_live_usage` 1.2s 重发 **docs/live_usage/LIVE-2026-12-01.md**（+ .json 孪生）。
+  - `etf_book_band_ruler` 190.3s（check STALE→refresh 101.3s）：四旋钮价 **window +4.50pp / universe +0.43pp / ordering −0.50pp / cost −0.15pp**，判词 **ROWS_NOT_COMPARABLE**（三行不是同一把尺子）。
+  - `ticket_band` 1.3s **BOTH_LINES_HOLD_AT_SIGNED**（容量线与整手线在签约资金上同时成立）。
+- PRODUCT（供给修复）：块面看板 **W1_supply 由红转绿**——green 23→**24**、red 3→**2**（余 G6_ingest 对端沉默 164.9h=需对端出清单、P1_cpu_fill STARVED=无有效活可排，两者都不是本机可独力清的面）。做法不是改判据，是往 research/WORK-BANK.json 真加了一条可执行预注册（status=queued，非 recurring，正是 block_board.py r2315 读的那种行）：`rebalance_day_funding` —— 生产候选书固定 20 日调仓，换仓日落在 GC001 紧档时前向 20 日净收成是否系统性更差；判据 H1 tight−loose ≥1.0pp/期、H2 紧档样本 ≥30 期、H3 三档单调；成本 8bp/边；出场轴=策略自有。
+- 未做（如实）：全量冒烟未跑（本轮链腿占去 ~240s，套件全量 ~1170s 一轮内闭不上；上一份全量=对端 21:11 的 768/820）；S6 链只跑 10 条点名腿，余 429 腿未动。
+- S7 自愈：attrition 台账守卫 4 文件 **CLEAN**（3 处历史 shrink 已 healed）；双跑对账 **ZERO-DRIFT** streak 51（747 entries，cutoff 2026-11-26T10:24）；算力审计 rc0，flags=pool_starvation,supply_floor（对应两条剩余红块，非新故障）；Bigmoney-IterationLoop/LoopWatchdog 的 S4U 翻转仍是需管理员提权的遗留面。
+- 坑律（本轮确认，不是新造）：**「红了就修判据」是错的，先读判据量的是什么**。W1_supply 红了两天，根因不是供给真断，而是银行里最后一条非 recurring 问题在 r2315 被归进 live 行后，读者（counts open/queued 且跳过 recurring）就再也数不到它——红块的 reason 字符串（"no question left to run"）是读者自己写的，不是从银行量出来的。所以修法是补一条真问题，不是放宽门槛。
+- PRODUCT 计分：2（可看实物 LIVE 页重发 + 可跑证据 10 腿；registry 增量为真问题非空行）。
