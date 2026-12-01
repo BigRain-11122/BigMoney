@@ -5326,3 +5326,20 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 - 本地未达 origin commit 数 = 0（push + ls-tree 自证：两文件在 origin/main）。
 - 下轮指针：① 把 `etf_book_live_net_track` 接成 (check, run) 链腿，禁 write-only（r1935）② 现金腿改用逆回购面板（本机 `data/repo_daily` 空·车道属 bm-a）后重算，两读法并列印 ③ 对端已把冒烟推到 830/830，接手轮勿重跑整链。
 
+
+## r2372 · 2026-12-02T06:05:27+08:00 · bm-c · 链腿接线轮
+
+**水位**：`watermark_red=false`（next_pick=moneyflow IC 票 claimed、面板源阻结构等待）。孤儿面 **0**；同宿主竞争探针 **rc0 PEER_IDLE_ALIVE**（对端 pid 52748 存活但 0 overlap writes，共享面可写）。
+
+| 当前活 | 最近实物 | 下个里程碑 |
+|---|---|---|
+| 把 r2371 留下的 `etf_book_live_net_track` 从手跑面接成 S6 链腿 + 冒烟守卫 | `Tools/s6_chain_bmc.py` 新腿（--check/run 对，1.0s）+ `smoke_test.py` 新腿（2026-12-02T06:05:27+08:00） | 全量冒烟 831 腿复跑确认（本轮在飞） |
+
+**PRODUCT**：r2371 下轮指针①落地——`etf_book_live_net_track` 原先是 write-only 手跑面（r1935 孤儿类）：链上没有腿，于是每个只查存在性的读者都把它读成"新鲜"。现接成 (check, run) 对：check 比对账本字节戳 + 每臂 1e-6，自己先说 STALE 才付费重建。实测 `--only=etf_book_live_net_track` **1/1 rc0**（1.0s），面读数 net(10bp) **+0.020%** / gross **+0.014%** / agree=True。
+
+**守卫**：新增冒烟腿断言该腿存在且为 (check, run) 三元组。正控 PASS；两条负控（摘掉整条腿 / 换成裸 run 二元组）均判 False——守卫被证明会说话（r1282）。
+
+**未做（如实）**：① 全量冒烟本轮在飞（改过 smoke_test.py 后用新代码重启，截至 06:1x 186 腿 0 FAIL），最终数下轮首行确认 ② 面进 CEO 页归 bm-a 单写守卫（r378），本机不改 ③ 指针②现金腿改逆回购面板仍阻：`data/repo_daily` 是空目录，采集车道属 bm-a。
+
+- 本地未达 origin commit 数 = 0 → 提交后按 push+ls-tree 自证。
+- 下轮指针：① 冒烟 831 腿全绿确认，红了先修红 ② 若 `data/repo_daily` 由 bm-a 补齐，改用逆回购利率重算现金腿并把两种读法并列印 ③ 该面进 CEO 页需 bm-a 侧接线。

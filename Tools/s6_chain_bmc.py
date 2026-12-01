@@ -1126,6 +1126,17 @@ LEGS = [
     # disclosed), and the check leg right after it re-derives what was just published.
     ("etf_book_exec_delta", ["python", "scripts/etf_book_exec_delta.py", "run"]),
     ("etf_book_exec_delta_check", ["python", "scripts/etf_book_exec_delta.py", "check"]),
+    # r2372: the live book's first month was only ever read by hand -- the ticket it holds and
+    # the ledger it accrues had no leg saying what the account actually earned net of the
+    # 10bp/edge it paid and the 511880 cash it parks. The face re-derives both arms from the
+    # ledger's own actions (no re-price, ~1.2s, offline) and prints the verdict its own sample
+    # size allows (TOO_SHORT_TO_JUDGE at 17 windows). It sits behind etf_book_order so it prices
+    # the ticket that exists; check compares the recorded ledger byte stamp and each arm to
+    # 1e-6, so a fresh face costs ~1.2s and only a moved ledger pays the rebuild (r1935: a leg
+    # that cannot say STALE is a leg that re-runs unconditionally).
+    ("etf_book_live_net_track",
+     ["python", "scripts/etf_book_live_net_track.py", "--check"],
+     ["python", "scripts/etf_book_live_net_track.py"]),
     # r1333: the ticket above is a 5-name beta-overlay book while the card and the ledger
     # run 12 names at an 8% vol target -- two published books with one operator. This leg
     # issues the ticket FOR the card's own config (names, weights and scale read off the

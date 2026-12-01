@@ -7075,6 +7075,20 @@ def main() -> int:
         check("fleet: GPU face self-consistent on heartbeat", False, str(e))
         check("fleet: GPU face leg wired into the S6 chain", False, str(e))
     try:
+        # r2372: the live-net face was hand-run only, so it read as current to every reader
+        # that checks existence (r1282 orphan class). The leg must be a (check, run) pair:
+        # a bare writer would re-derive 1.2s on every chain for a face that then cannot say
+        # "I am stale" (r1935), and a bare check would stay red on a moved ledger forever.
+        _legs = {t[0]: t for t in importlib.import_module("Tools.s6_chain_bmc").LEGS}
+        _lnt = _legs.get("etf_book_live_net_track")
+        check("product: the live book's net month rides the chain as a check/run pair",
+              bool(_lnt) and len(_lnt) == 3 and list(_lnt[1])[-1] == "--check",
+              f"leg={_lnt[0] if _lnt else None} arity={len(_lnt) if _lnt else 0} "
+              f"probe={list(_lnt[1])[-1] if _lnt and len(_lnt) > 1 else '-'}")
+    except Exception as e:
+        check("product: the live book's net month rides the chain as a check/run pair",
+              False, str(e))
+    try:
         _mf = importlib.import_module("Tools.machine_health_face")
         _mach, _st, _drop = _mf.read_face()
         check("fleet: machine-health face is machine-keyed, not a nesting generator",
