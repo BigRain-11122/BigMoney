@@ -3149,6 +3149,17 @@ LEGS = [
     ("divlowvol_panel_freshness",
      ["python", "scripts/divlowvol_panel_freshness.py", "check"],
      ["python", "scripts/divlowvol_panel_freshness.py", "run"]),
+    # r2365: the two attribution faces answer "which names paid" and "is that one bet?".
+    # Both were published without a leg (r2364 printed to a page nobody re-derived), so
+    # their pages could drift while their numbers stayed quoted. Each check is a face read
+    # plus a marker diff (<1s); the ~100s book re-derive is paid only when the page block
+    # no longer matches the face (the checks say STALE in that case, per r1850).
+    ("etf_book_return_attribution",
+     ["python", "scripts/etf_book_return_attribution.py", "check"],
+     ["python", "scripts/etf_book_return_attribution.py", "run"]),
+    ("etf_book_exposure_crowding",
+     ["python", "scripts/etf_book_exposure_crowding.py", "check"],
+     ["python", "scripts/etf_book_exposure_crowding.py", "run"]),
 ]
 
 

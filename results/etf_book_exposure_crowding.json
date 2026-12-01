@@ -1,0 +1,1687 @@
+{
+  "face": "etf_book_exposure_crowding",
+  "asof_bar": "2026-11-30",
+  "start_bar": "2020-01-02",
+  "evidence_cutoff": "2026-11-30",
+  "book": {
+    "universe": 1538,
+    "rebal": 20,
+    "n_hold": 5,
+    "cost_per_side": 0.001,
+    "vol_target": 0.08,
+    "flips_repaired": 169
+  },
+  "stats": {
+    "label": "nobond_vt08",
+    "years": 6.91,
+    "start_level": 1.008,
+    "cagr": 0.1137,
+    "vol": 0.105,
+    "sharpe": 1.121,
+    "maxdd": -0.1021,
+    "worst_year": 0.0038,
+    "neg_years": 0,
+    "worst_month": -0.043,
+    "pos_months_pct": 0.61
+  },
+  "drop_exposure": {
+    "exposure": "gold",
+    "n_instruments_removed": 20,
+    "n_instruments_ever_held": 13,
+    "removed": [
+      "159315",
+      "159321",
+      "159322",
+      "159562",
+      "159812",
+      "159830",
+      "159831",
+      "159834",
+      "159934",
+      "159937",
+      "517400",
+      "517520",
+      "518600",
+      "518660",
+      "518680",
+      "518800",
+      "518850",
+      "518860",
+      "518880",
+      "518890"
+    ],
+    "universe_before": 1538,
+    "universe_after": 1518,
+    "cagr_with": 0.1137,
+    "cagr_without": 0.0817,
+    "sharpe_with": 1.121,
+    "sharpe_without": 0.849,
+    "maxdd_with": -0.1021,
+    "maxdd_without": -0.1217,
+    "drag_pp": 3.2,
+    "drag_fraction_of_base": 0.2814,
+    "verdict": "MIXED"
+  },
+  "crowding": {
+    "n_rebalances": 84,
+    "median": 0.8,
+    "p90": 1.0,
+    "max": 1.0,
+    "min": 0.2,
+    "share_at_or_above_80pct": 0.5357,
+    "share_at_or_above_60pct": 0.7619,
+    "most_frequent_top": {
+      "exposure": "equity",
+      "n_rebalances": 36,
+      "share_of_rebalances": 0.4286
+    },
+    "n_names_median": 5,
+    "verdict": "CONCENTRATED_ENTRIES"
+  },
+  "correlation": {
+    "n_rebalances": 84,
+    "median": 0.5957,
+    "p10": 0.3315,
+    "p90": 0.8689,
+    "max": 0.9974,
+    "min": 0.123,
+    "share_at_or_above_0_80": 0.1905,
+    "verdict": "SEPARATE_BETS_BY_CORRELATION"
+  },
+  "corr_by_top_exposure": {
+    "equity": {
+      "n_rebalances": 36,
+      "median_top_share": 0.8,
+      "median_corr": 0.6967,
+      "share_corr_at_or_above_0_80": 0.25
+    },
+    "gold": {
+      "n_rebalances": 26,
+      "median_top_share": 0.8,
+      "median_corr": 0.5809,
+      "share_corr_at_or_above_0_80": 0.1923
+    },
+    "us_tech": {
+      "n_rebalances": 8,
+      "median_top_share": 0.4,
+      "median_corr": 0.475,
+      "share_corr_at_or_above_0_80": 0.125
+    },
+    "us_broad": {
+      "n_rebalances": 7,
+      "median_top_share": 0.4,
+      "median_corr": 0.5169,
+      "share_corr_at_or_above_0_80": 0.1429
+    },
+    "convertible": {
+      "n_rebalances": 6,
+      "median_top_share": 0.4,
+      "median_corr": 0.4325,
+      "share_corr_at_or_above_0_80": 0.0
+    },
+    "commodity": {
+      "n_rebalances": 1,
+      "median_top_share": 0.4,
+      "median_corr": 0.2623,
+      "share_corr_at_or_above_0_80": 0.0
+    }
+  },
+  "corr_by_pack": {
+    "single_label_pack": {
+      "n_rebalances": 21,
+      "median_corr": 0.835,
+      "p10": 0.665,
+      "p90": 0.9964,
+      "share_corr_at_or_above_0_80": 0.619
+    },
+    "mixed_pack": {
+      "n_rebalances": 63,
+      "median_corr": 0.4778,
+      "p10": 0.2889,
+      "p90": 0.7406,
+      "share_corr_at_or_above_0_80": 0.0476
+    }
+  },
+  "exposure_time_weight": {
+    "equity": 0.45,
+    "gold": 0.2619,
+    "us_broad": 0.0976,
+    "convertible": 0.081,
+    "us_tech": 0.0762,
+    "commodity": 0.0333
+  },
+  "rebalances": [
+    {
+      "date": "2020-01-02",
+      "scale": 0.7429,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "us_tech": 0.2,
+        "equity": 0.8
+      }
+    },
+    {
+      "date": "2020-02-07",
+      "scale": 0.3323,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.2,
+        "us_tech": 0.2,
+        "equity": 0.6
+      }
+    },
+    {
+      "date": "2020-03-06",
+      "scale": 0.5833,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2020-04-03",
+      "scale": 0.3559,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2020-05-07",
+      "scale": 0.3445,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.2,
+        "gold": 0.8
+      }
+    },
+    {
+      "date": "2020-06-04",
+      "scale": 0.2975,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2020-07-06",
+      "scale": 0.3842,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2020-08-03",
+      "scale": 0.5648,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.4,
+        "gold": 0.6
+      }
+    },
+    {
+      "date": "2020-08-31",
+      "scale": 0.3838,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.2,
+        "us_tech": 0.4,
+        "equity": 0.4
+      }
+    },
+    {
+      "date": "2020-09-28",
+      "scale": 0.4073,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.6,
+        "gold": 0.4
+      }
+    },
+    {
+      "date": "2020-11-03",
+      "scale": 0.3614,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2020-12-01",
+      "scale": 0.5471,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2020-12-29",
+      "scale": 0.5271,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2021-01-27",
+      "scale": 0.4786,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2021-03-03",
+      "scale": 0.5931,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.2,
+        "commodity": 0.2,
+        "equity": 0.4,
+        "us_tech": 0.2
+      }
+    },
+    {
+      "date": "2021-03-31",
+      "scale": 0.4762,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_tech": 0.4,
+        "us_broad": 0.2,
+        "equity": 0.2,
+        "commodity": 0.2
+      }
+    },
+    {
+      "date": "2021-04-29",
+      "scale": 0.4337,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.2,
+        "commodity": 0.2,
+        "us_tech": 0.4,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2021-06-01",
+      "scale": 0.7126,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2021-06-30",
+      "scale": 0.7229,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.2,
+        "us_tech": 0.4,
+        "equity": 0.4
+      }
+    },
+    {
+      "date": "2021-07-28",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "us_broad",
+      "top_share": 0.2,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.2,
+        "us_tech": 0.2,
+        "commodity": 0.2,
+        "convertible": 0.2,
+        "gold": 0.2
+      }
+    },
+    {
+      "date": "2021-08-25",
+      "scale": 0.8308,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2021-09-24",
+      "scale": 0.852,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.2,
+        "equity": 0.4,
+        "commodity": 0.2,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2021-10-29",
+      "scale": 0.9424,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_tech": 0.4,
+        "us_broad": 0.2,
+        "convertible": 0.2,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2021-11-26",
+      "scale": 0.7518,
+      "gross": 1.0,
+      "top_exposure": "convertible",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "equity": 0.4,
+        "us_tech": 0.2
+      }
+    },
+    {
+      "date": "2021-12-24",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "convertible",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.2,
+        "us_broad": 0.2,
+        "convertible": 0.4,
+        "gold": 0.2
+      }
+    },
+    {
+      "date": "2022-01-24",
+      "scale": 0.7384,
+      "gross": 1.0,
+      "top_exposure": "convertible",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "commodity": 0.4,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2022-02-28",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "commodity": 0.2,
+        "convertible": 0.2,
+        "gold": 0.6
+      }
+    },
+    {
+      "date": "2022-03-28",
+      "scale": 0.6299,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.6,
+        "convertible": 0.2,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2022-04-27",
+      "scale": 0.6734,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2022-05-30",
+      "scale": 0.4619,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "equity": 0.6
+      }
+    },
+    {
+      "date": "2022-06-28",
+      "scale": 0.4913,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2022-07-26",
+      "scale": 0.604,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2022-08-23",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "gold": 0.6
+      }
+    },
+    {
+      "date": "2022-09-21",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "gold": 0.6
+      }
+    },
+    {
+      "date": "2022-10-26",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2022-11-23",
+      "scale": 0.9968,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2022-12-21",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "commodity",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "commodity": 0.4,
+        "equity": 0.2,
+        "gold": 0.4
+      }
+    },
+    {
+      "date": "2023-01-19",
+      "scale": 0.8043,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.6,
+        "convertible": 0.2,
+        "gold": 0.2
+      }
+    },
+    {
+      "date": "2023-02-23",
+      "scale": 0.7329,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2023-03-23",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.6,
+        "equity": 0.4
+      }
+    },
+    {
+      "date": "2023-04-21",
+      "scale": 0.7088,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2023-05-24",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.2,
+        "us_tech": 0.4,
+        "gold": 0.4
+      }
+    },
+    {
+      "date": "2023-06-21",
+      "scale": 0.7551,
+      "gross": 1.0,
+      "top_exposure": "us_broad",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.4,
+        "us_tech": 0.4,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2023-07-21",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.4,
+        "gold": 0.6
+      }
+    },
+    {
+      "date": "2023-08-18",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "convertible",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.2,
+        "gold": 0.2,
+        "convertible": 0.4,
+        "commodity": 0.2
+      }
+    },
+    {
+      "date": "2023-09-15",
+      "scale": 0.8597,
+      "gross": 1.0,
+      "top_exposure": "us_broad",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "commodity": 0.2,
+        "us_broad": 0.4,
+        "us_tech": 0.2,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2023-10-23",
+      "scale": 0.8999,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2023-11-20",
+      "scale": 0.6528,
+      "gross": 1.0,
+      "top_exposure": "us_broad",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.4,
+        "equity": 0.4,
+        "us_tech": 0.2
+      }
+    },
+    {
+      "date": "2023-12-18",
+      "scale": 0.8851,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.2,
+        "us_broad": 0.2,
+        "gold": 0.6
+      }
+    },
+    {
+      "date": "2024-01-16",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.6,
+        "equity": 0.4
+      }
+    },
+    {
+      "date": "2024-02-21",
+      "scale": 0.623,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.4,
+        "equity": 0.6
+      }
+    },
+    {
+      "date": "2024-03-20",
+      "scale": 1.0,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2024-04-19",
+      "scale": 0.9409,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.6,
+        "equity": 0.2,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2024-05-22",
+      "scale": 0.9749,
+      "gross": 1.0,
+      "top_exposure": "convertible",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "us_broad": 0.2,
+        "us_tech": 0.4
+      }
+    },
+    {
+      "date": "2024-06-20",
+      "scale": 0.5786,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "us_tech": 1.0
+      }
+    },
+    {
+      "date": "2024-07-18",
+      "scale": 0.5973,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2024-08-15",
+      "scale": 0.6975,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2024-09-12",
+      "scale": 0.6663,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2024-10-21",
+      "scale": 0.4089,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.6,
+        "equity": 0.4
+      }
+    },
+    {
+      "date": "2024-11-18",
+      "scale": 0.5111,
+      "gross": 1.0,
+      "top_exposure": "us_broad",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.6,
+        "us_tech": 0.2,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2024-12-16",
+      "scale": 0.525,
+      "gross": 1.0,
+      "top_exposure": "us_broad",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "us_broad": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2025-01-14",
+      "scale": 0.5827,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "gold": 1.0
+      }
+    },
+    {
+      "date": "2025-02-19",
+      "scale": 0.5476,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "gold": 1.0
+      }
+    },
+    {
+      "date": "2025-03-19",
+      "scale": 0.7078,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "gold": 0.8,
+        "equity": 0.2
+      }
+    },
+    {
+      "date": "2025-04-17",
+      "scale": 0.431,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "gold": 1.0
+      }
+    },
+    {
+      "date": "2025-05-20",
+      "scale": 0.4474,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2025-06-18",
+      "scale": 0.6982,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "convertible": 0.2
+      }
+    },
+    {
+      "date": "2025-07-16",
+      "scale": 0.8472,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2025-08-13",
+      "scale": 0.9041,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2025-09-10",
+      "scale": 0.8459,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "gold": 1.0
+      }
+    },
+    {
+      "date": "2025-10-16",
+      "scale": 0.5065,
+      "gross": 1.0,
+      "top_exposure": "gold",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "gold": 1.0
+      }
+    },
+    {
+      "date": "2025-11-13",
+      "scale": 0.5939,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2025-12-11",
+      "scale": 0.8704,
+      "gross": 1.0,
+      "top_exposure": "convertible",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "commodity": 0.2,
+        "equity": 0.2,
+        "gold": 0.2
+      }
+    },
+    {
+      "date": "2026-01-12",
+      "scale": 0.7189,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2026-02-09",
+      "scale": 0.7734,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2026-03-17",
+      "scale": 0.825,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2026-04-15",
+      "scale": 0.4862,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2026-05-18",
+      "scale": 0.5049,
+      "gross": 1.0,
+      "top_exposure": "us_broad",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.2,
+        "us_broad": 0.6,
+        "us_tech": 0.2
+      }
+    },
+    {
+      "date": "2026-06-15",
+      "scale": 0.7243,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.6,
+      "n_names": 5,
+      "exposures": {
+        "convertible": 0.4,
+        "equity": 0.6
+      }
+    },
+    {
+      "date": "2026-07-14",
+      "scale": 0.7325,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2026-08-11",
+      "scale": 0.7029,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "commodity": 0.2
+      }
+    },
+    {
+      "date": "2026-09-08",
+      "scale": 0.4859,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 1.0,
+      "n_names": 5,
+      "exposures": {
+        "equity": 1.0
+      }
+    },
+    {
+      "date": "2026-10-14",
+      "scale": 0.6962,
+      "gross": 1.0,
+      "top_exposure": "us_tech",
+      "top_share": 0.4,
+      "n_names": 5,
+      "exposures": {
+        "us_tech": 0.4,
+        "equity": 0.4,
+        "us_broad": 0.2
+      }
+    },
+    {
+      "date": "2026-11-11",
+      "scale": 0.8426,
+      "gross": 1.0,
+      "top_exposure": "equity",
+      "top_share": 0.8,
+      "n_names": 5,
+      "exposures": {
+        "equity": 0.8,
+        "us_broad": 0.2
+      }
+    }
+  ],
+  "corr_rebalances": [
+    {
+      "date": "2020-01-02",
+      "mean_pairwise_corr": 0.6719,
+      "min_pairwise_corr": 0.2515,
+      "n_names": 5
+    },
+    {
+      "date": "2020-02-07",
+      "mean_pairwise_corr": 0.6399,
+      "min_pairwise_corr": 0.3436,
+      "n_names": 5
+    },
+    {
+      "date": "2020-03-06",
+      "mean_pairwise_corr": 0.4225,
+      "min_pairwise_corr": -0.446,
+      "n_names": 5
+    },
+    {
+      "date": "2020-04-03",
+      "mean_pairwise_corr": 0.5958,
+      "min_pairwise_corr": -0.0125,
+      "n_names": 5
+    },
+    {
+      "date": "2020-05-07",
+      "mean_pairwise_corr": 0.7094,
+      "min_pairwise_corr": 0.2667,
+      "n_names": 5
+    },
+    {
+      "date": "2020-06-04",
+      "mean_pairwise_corr": 0.8467,
+      "min_pairwise_corr": 0.7443,
+      "n_names": 5
+    },
+    {
+      "date": "2020-07-06",
+      "mean_pairwise_corr": 0.8776,
+      "min_pairwise_corr": 0.7126,
+      "n_names": 5
+    },
+    {
+      "date": "2020-08-03",
+      "mean_pairwise_corr": 0.3819,
+      "min_pairwise_corr": -0.0124,
+      "n_names": 5
+    },
+    {
+      "date": "2020-08-31",
+      "mean_pairwise_corr": 0.5749,
+      "min_pairwise_corr": 0.347,
+      "n_names": 5
+    },
+    {
+      "date": "2020-09-28",
+      "mean_pairwise_corr": 0.4699,
+      "min_pairwise_corr": 0.1581,
+      "n_names": 5
+    },
+    {
+      "date": "2020-11-03",
+      "mean_pairwise_corr": 0.6939,
+      "min_pairwise_corr": 0.4653,
+      "n_names": 5
+    },
+    {
+      "date": "2020-12-01",
+      "mean_pairwise_corr": 0.8799,
+      "min_pairwise_corr": 0.7362,
+      "n_names": 5
+    },
+    {
+      "date": "2020-12-29",
+      "mean_pairwise_corr": 0.584,
+      "min_pairwise_corr": 0.1165,
+      "n_names": 5
+    },
+    {
+      "date": "2021-01-27",
+      "mean_pairwise_corr": 0.9319,
+      "min_pairwise_corr": 0.8736,
+      "n_names": 5
+    },
+    {
+      "date": "2021-03-03",
+      "mean_pairwise_corr": 0.3606,
+      "min_pairwise_corr": 0.0628,
+      "n_names": 5
+    },
+    {
+      "date": "2021-03-31",
+      "mean_pairwise_corr": 0.4775,
+      "min_pairwise_corr": 0.2254,
+      "n_names": 5
+    },
+    {
+      "date": "2021-04-29",
+      "mean_pairwise_corr": 0.4992,
+      "min_pairwise_corr": 0.2436,
+      "n_names": 5
+    },
+    {
+      "date": "2021-06-01",
+      "mean_pairwise_corr": 0.6609,
+      "min_pairwise_corr": 0.1474,
+      "n_names": 5
+    },
+    {
+      "date": "2021-06-30",
+      "mean_pairwise_corr": 0.4725,
+      "min_pairwise_corr": 0.1316,
+      "n_names": 5
+    },
+    {
+      "date": "2021-07-28",
+      "mean_pairwise_corr": 0.2288,
+      "min_pairwise_corr": -0.0558,
+      "n_names": 5
+    },
+    {
+      "date": "2021-08-25",
+      "mean_pairwise_corr": 0.4253,
+      "min_pairwise_corr": 0.0825,
+      "n_names": 5
+    },
+    {
+      "date": "2021-09-24",
+      "mean_pairwise_corr": 0.3233,
+      "min_pairwise_corr": -0.0906,
+      "n_names": 5
+    },
+    {
+      "date": "2021-10-29",
+      "mean_pairwise_corr": 0.412,
+      "min_pairwise_corr": 0.0971,
+      "n_names": 5
+    },
+    {
+      "date": "2021-11-26",
+      "mean_pairwise_corr": 0.5294,
+      "min_pairwise_corr": 0.1351,
+      "n_names": 5
+    },
+    {
+      "date": "2021-12-24",
+      "mean_pairwise_corr": 0.2851,
+      "min_pairwise_corr": -0.2487,
+      "n_names": 5
+    },
+    {
+      "date": "2022-01-24",
+      "mean_pairwise_corr": 0.4073,
+      "min_pairwise_corr": 0.0895,
+      "n_names": 5
+    },
+    {
+      "date": "2022-02-28",
+      "mean_pairwise_corr": 0.3735,
+      "min_pairwise_corr": -0.2243,
+      "n_names": 5
+    },
+    {
+      "date": "2022-03-28",
+      "mean_pairwise_corr": 0.6789,
+      "min_pairwise_corr": 0.4198,
+      "n_names": 5
+    },
+    {
+      "date": "2022-04-27",
+      "mean_pairwise_corr": 0.4586,
+      "min_pairwise_corr": -0.3542,
+      "n_names": 5
+    },
+    {
+      "date": "2022-05-30",
+      "mean_pairwise_corr": 0.8487,
+      "min_pairwise_corr": 0.7116,
+      "n_names": 5
+    },
+    {
+      "date": "2022-06-28",
+      "mean_pairwise_corr": 0.7144,
+      "min_pairwise_corr": 0.4183,
+      "n_names": 5
+    },
+    {
+      "date": "2022-07-26",
+      "mean_pairwise_corr": 0.7883,
+      "min_pairwise_corr": 0.6534,
+      "n_names": 5
+    },
+    {
+      "date": "2022-08-23",
+      "mean_pairwise_corr": 0.3506,
+      "min_pairwise_corr": -0.0715,
+      "n_names": 5
+    },
+    {
+      "date": "2022-09-21",
+      "mean_pairwise_corr": 0.4539,
+      "min_pairwise_corr": 0.0501,
+      "n_names": 5
+    },
+    {
+      "date": "2022-10-26",
+      "mean_pairwise_corr": 0.5663,
+      "min_pairwise_corr": -0.0866,
+      "n_names": 5
+    },
+    {
+      "date": "2022-11-23",
+      "mean_pairwise_corr": 0.6192,
+      "min_pairwise_corr": 0.058,
+      "n_names": 5
+    },
+    {
+      "date": "2022-12-21",
+      "mean_pairwise_corr": 0.2623,
+      "min_pairwise_corr": -0.1422,
+      "n_names": 5
+    },
+    {
+      "date": "2023-01-19",
+      "mean_pairwise_corr": 0.4778,
+      "min_pairwise_corr": -0.0613,
+      "n_names": 5
+    },
+    {
+      "date": "2023-02-23",
+      "mean_pairwise_corr": 0.766,
+      "min_pairwise_corr": 0.6636,
+      "n_names": 5
+    },
+    {
+      "date": "2023-03-23",
+      "mean_pairwise_corr": 0.4078,
+      "min_pairwise_corr": 0.0163,
+      "n_names": 5
+    },
+    {
+      "date": "2023-04-21",
+      "mean_pairwise_corr": 0.6996,
+      "min_pairwise_corr": 0.5402,
+      "n_names": 5
+    },
+    {
+      "date": "2023-05-24",
+      "mean_pairwise_corr": 0.123,
+      "min_pairwise_corr": -0.3589,
+      "n_names": 5
+    },
+    {
+      "date": "2023-06-21",
+      "mean_pairwise_corr": 0.6888,
+      "min_pairwise_corr": 0.4243,
+      "n_names": 5
+    },
+    {
+      "date": "2023-07-21",
+      "mean_pairwise_corr": 0.261,
+      "min_pairwise_corr": -0.236,
+      "n_names": 5
+    },
+    {
+      "date": "2023-08-18",
+      "mean_pairwise_corr": 0.2808,
+      "min_pairwise_corr": -0.2553,
+      "n_names": 5
+    },
+    {
+      "date": "2023-09-15",
+      "mean_pairwise_corr": 0.3864,
+      "min_pairwise_corr": 0.0429,
+      "n_names": 5
+    },
+    {
+      "date": "2023-10-23",
+      "mean_pairwise_corr": 0.6506,
+      "min_pairwise_corr": 0.1229,
+      "n_names": 5
+    },
+    {
+      "date": "2023-11-20",
+      "mean_pairwise_corr": 0.5169,
+      "min_pairwise_corr": 0.2216,
+      "n_names": 5
+    },
+    {
+      "date": "2023-12-18",
+      "mean_pairwise_corr": 0.3927,
+      "min_pairwise_corr": 0.0006,
+      "n_names": 5
+    },
+    {
+      "date": "2024-01-16",
+      "mean_pairwise_corr": 0.3996,
+      "min_pairwise_corr": 0.0153,
+      "n_names": 5
+    },
+    {
+      "date": "2024-02-21",
+      "mean_pairwise_corr": 0.3041,
+      "min_pairwise_corr": -0.1718,
+      "n_names": 5
+    },
+    {
+      "date": "2024-03-20",
+      "mean_pairwise_corr": 0.5955,
+      "min_pairwise_corr": 0.001,
+      "n_names": 5
+    },
+    {
+      "date": "2024-04-19",
+      "mean_pairwise_corr": 0.3736,
+      "min_pairwise_corr": -0.0222,
+      "n_names": 5
+    },
+    {
+      "date": "2024-05-22",
+      "mean_pairwise_corr": 0.4586,
+      "min_pairwise_corr": 0.0798,
+      "n_names": 5
+    },
+    {
+      "date": "2024-06-20",
+      "mean_pairwise_corr": 0.9758,
+      "min_pairwise_corr": 0.9577,
+      "n_names": 5
+    },
+    {
+      "date": "2024-07-18",
+      "mean_pairwise_corr": 0.6567,
+      "min_pairwise_corr": 0.1387,
+      "n_names": 5
+    },
+    {
+      "date": "2024-08-15",
+      "mean_pairwise_corr": 0.734,
+      "min_pairwise_corr": 0.5302,
+      "n_names": 5
+    },
+    {
+      "date": "2024-09-12",
+      "mean_pairwise_corr": 0.7472,
+      "min_pairwise_corr": 0.3628,
+      "n_names": 5
+    },
+    {
+      "date": "2024-10-21",
+      "mean_pairwise_corr": 0.637,
+      "min_pairwise_corr": 0.3294,
+      "n_names": 5
+    },
+    {
+      "date": "2024-11-18",
+      "mean_pairwise_corr": 0.4191,
+      "min_pairwise_corr": -0.3484,
+      "n_names": 5
+    },
+    {
+      "date": "2024-12-16",
+      "mean_pairwise_corr": 0.6119,
+      "min_pairwise_corr": 0.1082,
+      "n_names": 5
+    },
+    {
+      "date": "2025-01-14",
+      "mean_pairwise_corr": 0.997,
+      "min_pairwise_corr": 0.9957,
+      "n_names": 5
+    },
+    {
+      "date": "2025-02-19",
+      "mean_pairwise_corr": 0.9961,
+      "min_pairwise_corr": 0.9926,
+      "n_names": 5
+    },
+    {
+      "date": "2025-03-19",
+      "mean_pairwise_corr": 0.5161,
+      "min_pairwise_corr": -0.2162,
+      "n_names": 5
+    },
+    {
+      "date": "2025-04-17",
+      "mean_pairwise_corr": 0.9948,
+      "min_pairwise_corr": 0.9913,
+      "n_names": 5
+    },
+    {
+      "date": "2025-05-20",
+      "mean_pairwise_corr": 0.8145,
+      "min_pairwise_corr": 0.6595,
+      "n_names": 5
+    },
+    {
+      "date": "2025-06-18",
+      "mean_pairwise_corr": 0.7889,
+      "min_pairwise_corr": 0.4458,
+      "n_names": 5
+    },
+    {
+      "date": "2025-07-16",
+      "mean_pairwise_corr": 0.5344,
+      "min_pairwise_corr": 0.242,
+      "n_names": 5
+    },
+    {
+      "date": "2025-08-13",
+      "mean_pairwise_corr": 0.665,
+      "min_pairwise_corr": 0.5047,
+      "n_names": 5
+    },
+    {
+      "date": "2025-09-10",
+      "mean_pairwise_corr": 0.9974,
+      "min_pairwise_corr": 0.996,
+      "n_names": 5
+    },
+    {
+      "date": "2025-10-16",
+      "mean_pairwise_corr": 0.9964,
+      "min_pairwise_corr": 0.9948,
+      "n_names": 5
+    },
+    {
+      "date": "2025-11-13",
+      "mean_pairwise_corr": 0.8151,
+      "min_pairwise_corr": 0.6511,
+      "n_names": 5
+    },
+    {
+      "date": "2025-12-11",
+      "mean_pairwise_corr": 0.4578,
+      "min_pairwise_corr": 0.1902,
+      "n_names": 5
+    },
+    {
+      "date": "2026-01-12",
+      "mean_pairwise_corr": 0.835,
+      "min_pairwise_corr": 0.6584,
+      "n_names": 5
+    },
+    {
+      "date": "2026-02-09",
+      "mean_pairwise_corr": 0.7145,
+      "min_pairwise_corr": 0.512,
+      "n_names": 5
+    },
+    {
+      "date": "2026-03-17",
+      "mean_pairwise_corr": 0.7125,
+      "min_pairwise_corr": 0.4378,
+      "n_names": 5
+    },
+    {
+      "date": "2026-04-15",
+      "mean_pairwise_corr": 0.8404,
+      "min_pairwise_corr": 0.7018,
+      "n_names": 5
+    },
+    {
+      "date": "2026-05-18",
+      "mean_pairwise_corr": 0.841,
+      "min_pairwise_corr": 0.6798,
+      "n_names": 5
+    },
+    {
+      "date": "2026-06-15",
+      "mean_pairwise_corr": 0.6939,
+      "min_pairwise_corr": 0.5583,
+      "n_names": 5
+    },
+    {
+      "date": "2026-07-14",
+      "mean_pairwise_corr": 0.5955,
+      "min_pairwise_corr": 0.0388,
+      "n_names": 5
+    },
+    {
+      "date": "2026-08-11",
+      "mean_pairwise_corr": 0.6527,
+      "min_pairwise_corr": 0.4889,
+      "n_names": 5
+    },
+    {
+      "date": "2026-09-08",
+      "mean_pairwise_corr": 0.7821,
+      "min_pairwise_corr": 0.6393,
+      "n_names": 5
+    },
+    {
+      "date": "2026-10-14",
+      "mean_pairwise_corr": 0.2376,
+      "min_pairwise_corr": -0.2203,
+      "n_names": 5
+    },
+    {
+      "date": "2026-11-11",
+      "mean_pairwise_corr": 0.3984,
+      "min_pairwise_corr": 0.0646,
+      "n_names": 5
+    }
+  ]
+}

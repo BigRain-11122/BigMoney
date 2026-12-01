@@ -14,8 +14,13 @@ Readings (per trader):
   L2  sum(market_value_cny)      == capital.positions_value_cny
   L3  sum(unrealized_pnl_cny)    == sum((last_close - cost_price) x quantity)
   L4  cash_cny + positions_value_cny == equity_cny
-  L5  every last_close           == the daily panel's latest close for that code
-  L6  every position mark's bar  is not newer than the ledger's own cutoff
+  L5  every last_close           == the daily panel's close ON the ledger's own cutoff
+                                     (the newest bar is used only when the ledger declares
+                                     no cutoff at all)
+  L6  the ledger must not price a bar the panel does not have yet (look-ahead).  A panel
+      that has moved PAST the ledger's cutoff is a lag, not a breach: the ledger is written
+      by live.paper when a bar lands, so in the minutes between the bar arriving and that
+      re-derive the two faces are one generation apart (r2365).
 
 Reader reconciliation:
   R1  results/paper_export equity/positions_value == the ledger
@@ -111,6 +116,36 @@ def resolve_mark(panel: dict):
         return None, None, None, "two families, same bar, different close"
     newest = max(panel.items(), key=lambda kv: kv[1]["date"])
     return newest[1]["date"], newest[1]["close"], newest[0], None
+
+
+def panel_closes_on(root: str, code: str, date: str) -> dict:
+    """Same two-family read as panel_closes(), but for ONE date: {family: {date, close}}.
+
+    A ledger declares the bar it was written on. Comparing its marks against the panel's
+    newest bar instead of that declared bar reads the minutes after a new bar lands as a
+    breach, when the two faces are simply one generation apart (r2365: 2.9710 is the
+    2026-11-30 close and the ledger said 2026-11-30; the panel had already moved to
+    2026-12-01).
+    """
+    out = {}
+    for name in (f"{code}.csv", f"sh{code}.csv", f"sz{code}.csv"):
+        path = os.path.join(root, "data", "daily", name)
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            for line in fh:
+                line = line.strip()
+                if not line or line.lower().startswith("date"):
+                    continue
+                parts = line.split(",")
+                if len(parts) < 5 or parts[0] != date:
+                    continue
+                try:
+                    out[name] = {"date": parts[0], "close": float(parts[4])}
+                except ValueError:
+                    continue
+                break
+    return out
 
 
 def _parse_iso(value):
@@ -252,10 +287,32 @@ def check_trader(root: str, ledger: dict) -> dict:
         pnl_recalc += (close - cost) * qty
         pnl_field += float(p.get("unrealized_pnl_cny") or 0.0)
 
-        panel = panel_closes(root, str(p["symbol"]))
-        bar, panel_close, source, why = resolve_mark(panel)
+        newest = panel_closes(root, str(p["symbol"]))
+        newest_bar, newest_close, newest_src, newest_why = resolve_mark(newest)
+        if cutoff:
+            # The ledger declares its bar. Price the mark against THAT bar; the panel's
+            # newest bar is only used to say whether the ledger is a generation behind.
+            on_bar = panel_closes_on(root, str(p["symbol"]), cutoff)
+            bar, panel_close, source, why = resolve_mark(on_bar)
+            if why and not on_bar:
+                why = "panel has no bar on the ledger cutoff %s" % cutoff
+        else:
+            bar, panel_close, source, why = (newest_bar, newest_close, newest_src,
+                                            newest_why)
         row = {"symbol": str(p["symbol"]), "last_close": close,
                "panel_close": panel_close, "panel_bar": bar, "panel_source": source}
+        # The cutoff question is asked whether or not the mark could be priced: a ledger
+        # that claims a bar the panel does not have is a look-ahead, and "no bar on that
+        # date" must not be allowed to swallow it into the unverified bucket (r2365).
+        if cutoff and newest_bar:
+            if newest_bar < cutoff:
+                res["problems"].append(
+                    "L6 ledger cutoff %s is newer than the panel bar %s (%s)"
+                    % (cutoff, newest_bar, row["symbol"]))
+            elif newest_bar > cutoff:
+                res["price_lags"].append({"symbol": row["symbol"], "panel_bar": newest_bar,
+                                          "ledger_bar": cutoff,
+                                          "why": "panel advanced past the ledger cutoff"})
         if why:
             res["prices_unverified"].append(dict(row, why=why))
         else:
@@ -263,14 +320,6 @@ def check_trader(root: str, ledger: dict) -> dict:
                 res["problems"].append(
                     "L5 mark %s: ledger %.4f vs panel %s %.4f (%s)"
                     % (row["symbol"], close, source, panel_close, bar))
-            if cutoff and bar > cutoff:
-                # The mark is newer than the ledger's own cutoff: the ledger is
-                # pricing a bar it did not claim to have seen.
-                res["problems"].append(
-                    "L6 mark %s priced on %s beyond cutoff %s" % (row["symbol"], bar, cutoff))
-            elif cutoff and bar < cutoff:
-                res["price_lags"].append({"symbol": row["symbol"], "panel_bar": bar,
-                                          "cutoff": cutoff})
 
     res["positions_value_recalc"] = round(mv_recalc, 2)
     res["positions_value_field"] = round(mv_field, 2)
@@ -717,22 +766,40 @@ def selftest() -> int:
     leg("L6 a mark that is not the panel's close is a breach, even when the book is self-consistent",
         any("L5 mark 159996" in p for p in out["problems"]), out["problems"][:1])
 
-    def newer_mark(tmp):
+    def older_cutoff(tmp):
+        # marks are 2026-11-16 closes but the ledger claims 2026-11-13: a look-ahead that
+        # must still be caught -- now by the value against the claimed bar, not by the
+        # accident that the panel is newer than the ledger (r2365).
         led = _load(os.path.join(tmp, "results", "paper", "FIX-01_paper.json"))
         led["cutoff"] = "2026-11-13"
         _rewrite(tmp, led)
-    out = case(newer_mark)
-    leg("L7 a mark priced on a bar newer than the ledger's cutoff is a breach",
-        any("L6 mark" in p for p in out["problems"]), out["problems"][:1])
+    out = case(older_cutoff)
+    leg("L7 a mark priced a bar ahead of its own cutoff is still a breach",
+        any("L5 mark 159996" in p for p in out["problems"]), out["problems"][:1])
+
+    def future_cutoff(tmp):
+        led = _load(os.path.join(tmp, "results", "paper", "FIX-01_paper.json"))
+        led["cutoff"] = "2026-11-20"
+        _rewrite(tmp, led)
+    out = case(future_cutoff)
+    leg("L7b a ledger that claims a bar the panel does not have is a breach",
+        any("is newer than the panel bar" in p for p in out["problems"]), out["problems"][:1])
 
     def lagging_panel(tmp):
+        # the panel has moved on to 2026-11-20 while the ledger still says 2026-11-16 and
+        # still prices that bar correctly: one generation apart, reported as a lag
         base_dir = os.path.join(tmp, "data", "daily")
-        with open(os.path.join(base_dir, "159996.csv"), "w", encoding="utf-8") as fh:
-            fh.write("date,open,high,low,close,volume,amount\n2026-11-13,1,1,1,1.3680,1,1\n")
+        for code, c16, c20 in (("159996", 1.3680, 1.4000), ("511010", 141.2, 143.0)):
+            with open(os.path.join(base_dir, f"{code}.csv"), "w", encoding="utf-8") as fh:
+                fh.write("date,open,high,low,close,volume,amount\n")
+                fh.write("2026-11-13,1.0,1.0,1.0,1.0,1,1\n")
+                fh.write(f"2026-11-16,1.0,1.0,1.0,{c16},1,1\n")
+                fh.write(f"2026-11-20,1.0,1.0,1.0,{c20},1,1\n")
     out = case(lagging_panel)
-    leg("L8 a panel bar behind the cutoff is disclosed as a lag, not called a wrong price",
-        out["verdict"] == "PASS" and any(x["symbol"] == "159996" for x in out["price_lags"]),
-        out["price_lags"][:1])
+    leg("L8 a panel that advanced past the ledger's cutoff is a lag, not a breach",
+        out["verdict"] == "PASS" and not out["problems"]
+        and any(x["symbol"] == "159996" for x in out["price_lags"]),
+        {"problems": out["problems"][:1], "lags": out["price_lags"][:1]})
 
     def two_families(tmp):
         with open(os.path.join(tmp, "data", "daily", "sh159996.csv"), "w", encoding="utf-8") as fh:

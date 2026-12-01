@@ -7979,6 +7979,19 @@ def main() -> int:
              "scripts/paper_equity_recheck.py", ["--selftest"]),
             ("product: paper_equity_recheck (every reader face still equals the ledger)",
              "scripts/paper_equity_recheck.py", ["run"]),
+            # r2364 published the name-level attribution of the same book and r2365 its
+            # cluster/crowding face, and neither had a leg: a face nobody re-derives is a
+            # face that can drift while its page keeps printing (r1282). The selftests pin
+            # the decomposition identity and the clustering arithmetic; the checks re-derive
+            # every published number from the face.
+            ("product: etf_book_return_attribution (decomposition sums to the recursion)",
+             "scripts/etf_book_return_attribution.py", ["selftest"]),
+            ("product: etf_book_return_attribution (published verdict still re-derives)",
+             "scripts/etf_book_return_attribution.py", ["check"]),
+            ("product: etf_book_exposure_crowding (drop-cluster and crowding arithmetic)",
+             "scripts/etf_book_exposure_crowding.py", ["selftest"]),
+            ("product: etf_book_exposure_crowding (published verdict still re-derives)",
+             "scripts/etf_book_exposure_crowding.py", ["check"]),
             # r1762: two faces both said "cannot separate" without saying how big a gap
             # WOULD have been separable. The MDE face puts both rulers on one difference
             # series and publishes the minimum detectable gap at 80% power per rung pair.
