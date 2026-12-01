@@ -98,6 +98,7 @@ def _refused(bar, why):
             "swap_bought": [], "entry_sheet_moved": {}, "entry_rows": 0,
             "entry_book_cny": 0.0, "swap_book_cny": None,
             "current_bar": None, "current_book_from": None, "declaration": None,
+            "row_unexplained": None,
             "ledger_row_risk_book_cny": None, "mark": None,
             "cash_recon_ex_mark_cny": None}
 
@@ -188,7 +189,28 @@ def compute(ticket):
     # r1563: so don't refuse and don't subtract the declaration -- subtract the newest row a
     # trade list can actually reach (positions.account_row), and name the row it came from.
     # The operator holding the last bought book is exactly who needs this table.
-    declared = declared_status
+    # r2356: "declaration" is reserved for the row that carries NO trades of its own
+    # (UNEXPLAINED_TARGET_WITHOUT_TRADES). An UNEXPLAINED_LOTS row did print trades -- it is
+    # the account's own execution print (r1887) -- but that list does not carry the previous
+    # book onto it. Calling such a row a declaration told the reader "this is not a bought
+    # book" on a bar where the row carried a trade list, and it put a same-bar book behind
+    # the word the smoke leg reserves for trade-less rows (2026-11-30: swap printed 2 trades
+    # while 4 names lost lots). The subtraction stays on the row the ledger holds and the gap
+    # is published beside it instead of being relabelled.
+    _tr_status = str(_tr.get("status") or "")
+    row_unexplained = None
+    declared = declared_status and _tr_status == "UNEXPLAINED_TARGET_WITHOUT_TRADES"
+    if declared_status and not declared:
+        row_unexplained = {
+            "bar": pos.get("ledger_bar") or bar,
+            "from_bar": _tr.get("from_bar"),
+            "status": _tr_status,
+            "actions": int(_tr.get("actions") or 0),
+            "vanished": list(_tr.get("vanished") or []),
+            "appeared": list(_tr.get("appeared") or []),
+            "lots_changed": list(_tr.get("lots_changed") or []),
+            "cny_moved": _tr.get("cny_moved"),
+        }
     declaration = None
     if declared:
         _acct = pos.get("account_row") or {}
@@ -353,6 +375,7 @@ def compute(ticket):
             "calendar_days": calendar_days(led.get("bar"), bar),
         },
         "declaration": declaration,
+        "row_unexplained": row_unexplained,
         "mark": mark,
         "cash_recon_ex_mark_cny": recon_ex,
         "ledger_row_risk_book_cny": None if (pos.get("ledger_row") or {}).get("risk_book_cny")
@@ -667,6 +690,18 @@ def md_lines(face, heading="## 这张单实际要下的动作（r1516）"):
         L.append("- 读法：这张表是「拿着 %s 那本真账的人今天该下的单」；"
                  "票面目标与账本那一行谁写错了不归本节裁定，本节只保证不拿目标减目标。"
                  % ((face.get("current_book_from") or {}).get("bar")))
+    _ru = face.get("row_unexplained") or {}
+    if _ru:
+        L.append("- **账本 %s 那一行自己的动作不闭合**（%s）：它印了 %d 条动作，"
+                 "却换出 %d 只（%s）、换进 %d 只（%s）、改了 %d 只的手数，约 %s 元没有动作支撑。"
+                 % (_ru.get("bar"), _ru.get("status"), int(_ru.get("actions") or 0),
+                    len(_ru.get("vanished") or []), "、".join(_ru.get("vanished") or []) or "无",
+                    len(_ru.get("appeared") or []), "、".join(_ru.get("appeared") or []) or "无",
+                    len(_ru.get("lots_changed") or []),
+                    "未知" if _ru.get("cny_moved") is None
+                    else _money(_ru.get("cny_moved"))))
+        L.append("- 读法：这一行**是账本自己的执行打印**（不是无动作的声明），所以本节照它相减；"
+                 "上面那几笔漂移因此不进本节的动作表，归账本/持仓面去解释，本节只把它说在明处。")
     if face.get("target_source") == SWAP:
         moved = face.get("entry_sheet_moved") or {}
         if moved:
@@ -1035,6 +1070,28 @@ def selftest():
     _fm_no.pop("cash_recon_ex_mark_cny", None)
     leg("L40 an unexplained gap of the same size is still refused",
         any("对不上" in b for b in verify(_fm_no)[0]))
+    # r2356: a row that DID print trades but whose list does not close the book
+    # (UNEXPLAINED_LOTS) is the account's own execution print -- it is subtracted as the
+    # ledger row (r1887), never called a declaration (that word belongs to trade-less rows),
+    # and the lot drift it carries is published instead of silently absorbed by a 0 turnover.
+    _lots = _fixture([("A", 10, 2.0)], [("A", 10, 2.0)], cash=80000.0)
+    _lots["positions"]["transition"] = {
+        "bar": "2026-01-01", "from_bar": "2025-12-31", "actions": 2,
+        "status": "UNEXPLAINED_LOTS", "vanished": [], "appeared": [],
+        "lots_changed": [{"symbol": "A", "expected_lots": 12, "target_lots": 10}],
+        "cny_moved": 400.0}
+    _fl = compute(_lots)
+    leg("L41 a traded row whose list does not close is subtracted, not called a declaration",
+        _fl["verdict"] != "CANNOT_SUBTRACT" and not (_fl.get("declaration")
+                                                    and _fl["declaration"].get("bar"))
+        and (_fl.get("current_book_from") or {}).get("source") == "ledger_row")
+    leg("L42 and the lot drift it carries is published, with its own size",
+        (_fl.get("row_unexplained") or {}).get("status") == "UNEXPLAINED_LOTS"
+        and (_fl.get("row_unexplained") or {}).get("lots_changed")
+        and abs(float((_fl.get("row_unexplained") or {}).get("cny_moved") or 0.0) - 400.0) <= SUM_TOL)
+    _flmd = "\n".join(md_lines(_fl))
+    leg("L43 the sheet prints that drift instead of claiming the row was never bought",
+        "自己的动作不闭合" in _flmd and "不是买进来的账" not in _flmd)
 
     # r1585: the ticket's embedded statement can be a bar behind the sheet (11-12 sheet
     # built 16:31 on the 11-11 statement; the account's 11-12 row settled at 16:53). The
