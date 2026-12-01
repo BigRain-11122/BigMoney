@@ -5137,3 +5137,22 @@ esearch/LIMITUP_EDGE_LOCALIZATION.md（page CHECK OK）（2026-12-01T15:29+0800�
   - 一句话读法：打板的钱在隔夜（当晚持有，次日开盘卖），不在次日盘中；census 的负结论正好是它选的那一窗。
 - 坑律（新，面向全部带 --check 的面）：**逐字比对的 marker 块里不许放运行时元数据**。generated 每次 build 都会变，于是 --write-page 刚写成功、下一次 --check-page 必红（本轮实弹一次）——把时间戳留在 JSON 里，块内只印 evidence_cutoff 与读数（r1860 姊妹面）。
 - 未做（如实）：本面**未接 S6 链腿与冒烟腿**（下一轮接；census 面本身也还没接）；W1 的 +1.61% 是 bar 级上限，成交率与滑点未建模（页面已写明）；S6 链尾段未推进（链在飞，避免双跑）；全量冒烟仍在跑（15:29 时 343 行全 PASS，未收尾，故本轮不宣称全绿）。
+
+## r2361 2026-12-01T15:48+0800 (bm-c)
+
+- 首行 watermark verdict：绿（red=false lane=healthy；board open=0 / bandit next_pick=claimed「moneyflow IC reference batch，面板被源阻塞 30min 自愈中」）；饱和引擎 engine_alive=true queue_depth=0
+- 当前活：把 r2360 的隔夜窗 +1.61% 翻译成一条可判的条件线——「收盘要买到多少比例，这条规则才不亏」
+- 最近实物：results/limitup_overnight_fill_breakeven.json + scripts/limitup_overnight_fill_breakeven.py（selftest 11/11）+ research/LIMITUP_OVERNIGHT_FILL_BREAKEVEN.md（page CHECK OK）（2026-12-01T15:47+0800）
+- 下个里程碑：找到/排除一个可观测的收盘成交代理（L2 队列或逐笔），窗 ≤48h；同时下一干净窗把这张面与 r2360 的 census/定位面一起接 S6 链腿+冒烟腿
+
+- 身份/现场：machine.json=bm-c；contention **rc=3 CONTENTION**（peer pid 52748 存活 3882min + pid 45816 新起 8min，开工前 88 个共享面被他方写过、29 个落在重叠窗）→ 本轮**只做新增文件面**，禁改共享面、禁重跑 S6 链；orphans=1（py_faces 10，report only 未击杀）；本地未达 origin commit 数=0。
+- 集团面：decisions.md origin blob 250,586B sha 79e3083b85c1 == 水位键（零新行，零动作）；fleet/orders 119 份 vs ack 337 → unacked=0；fleet/inbox 空；attrition_ledger_guard scan CLEAN（4 账本，3 处历史缩行 healed）。
+- PRODUCT（可跑可验，新面）：每条涨停事件按构造都**收在涨停价**，所以「收盘买入」永远是对封板的排队单，日线无法证明成交过。本面把问题反过来算：收盘成交概率 f 时赚 W1，没成交就次日开盘买（赚 W2=census 那一窗，负的），解 f·W1+(1−f)·W2=0，**f\* 就是必须达到的成交率下限**。213,806 个事件对（cutoff 2026-11-30）：
+  - **全体 f\* = 15.0%**（W1 净 +2.39%，W2 净 −0.42%）。
+  - **一字板（dip=0，11.9%）隔夜窗最大（+8.20%）且最买不到**，f\* 10.5%——越像能买到的不赚钱，这条规则靠排队稀缺赚钱。
+  - 盘中真打开过的 88.1%：按打开深度分桶 f\* 16.5%（dip>5%，常态桶，占 79.7%）/ 24.3%（dip 2-5%）；第三板以上最肥（+5.47%，f\* 11.3%），首板最薄（+1.81%，f\* 16.1%）。
+  - **x3 成本压力逐桶印在页内**：常态桶 f\* 从 16.5% 抬到 46.1%。
+  - **交叉校验**：dip>0 子集把 r2360 的 +1.61% 复现到 0.00pp（本面是其超集，不是复述）。
+  - 面内 `fill_rate_measurable=false`：拒绝估计成交率，只给条件线。
+- 坑律（新，面向一切「用日线代理盘口」的面）：**代理量的标尺必须先算出来再看桶**。dip=(收盘−最低)/收盘 的直觉读法是「打开越深越大」，但一只平开→+10% 封板的股票 dip≈9.1%，所以 dip>5% 是**常态桶（79.7%）**而不是异常桶；不先印标尺，任何按 dip 读「打开深度」的结论都会把常态读成极端。同族：一字板桶（dip=0）只占 11.9% 却被直觉当成主体。
+- 未做（如实）：本面**未接 S6 链腿与冒烟腿**（两者都是共享面，本轮 contention 禁写，r1282 孤儿缺口照记，下一干净窗补）；全量冒烟未跑（~950s）；py_watermark 本轮未复探；census/定位面本身也仍未接线。
