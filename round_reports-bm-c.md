@@ -5092,3 +5092,16 @@ CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集�
 * S6 尾段本轮未推进（r2342 的 `Tools/s6_chain_resume.py` 是下次净窗的工具）；**全量冒烟未跑**（~950s 单窗装不下）。
 
 - S7 收尾：**本地未达 origin commit 数=0**（commit 06679c09 已推 main；`git ls-tree origin/main` 自证 `scripts/limitup_gapdown_t1_rule.py`=b92b2c0f、`research/LIMITUP_GAPDOWN_T1.md`=a3f7b200 在远端正身）；收尾双扫 fleet/orders 仍 119/337 → unacked=0；`fleet/inbox` 空。
+
+## r2354 2026-12-01T09:57:42+0800 (bm-c)
+
+- 当前活：S6 链尾段分批推进（r2342 resume 工具 + 点名快腿），本轮只吃快腿。
+- 最近实物：8 条 S6 腿刷新到 2026-11-30 bar（2026-12-01T09:57:42+0800）——positions ledger 重写、etf_book_live_track 重算、year/phase/start/era 四闸面全部落在 2026-11-30；两枚链记录件 results/_r2353bmc_s6_chain.only-*.json。
+- 下个里程碑：链尾 pending 275 腿分批吃掉（每轮 1-2 批快腿），≤48h 内把 desk_sheet 族与 CEO 页尾段推到当前 bar。
+
+- 身份/现场：machine.json=bm-c；contention rc=0 PEER_IDLE_ALIVE（peer pid 52748 alive idle，0 overlap 写）→ 共享面可写；orphans=0（py_faces 4，resident 1）；**本地未达 origin commit 数=0**（开工 fetch 即 0）。
+- 集团面：decisions.md origin blob 250,586B sha 79e3083b85c1 == 水位（零新行）；orders.md 未动；fleet/orders 119 vs ack 337 → unacked=0；fleet/inbox 空。
+- PRODUCT（实物，可跑可验）：python Tools\\s6_chain_bmc.py --only target_price_write,deploy_price_write,positions_ledger_write,etf_book_live_track 4/4 rc0（target 5 行重推 0 mismatch / deploy 3 景 0 mismatch / ledger 写出 results/etf_book_positions.json+LEDGER.json / live_track 17 行 16 次换手，尾 bar 2026-11-30，累计 +0.076% vs 基准 +1.431%）；第二批 --only year_gate_write,phase_gate_write,start_grid_write,era_grid_write 4/4 rc0（27/27 PASS；phase 面与年闸同落 2026-11-30；start_grid REFUSED_AT_SOME_PHASE 25 起点；era_grid ADMIT_AT_EVERY_PHASE 11 锚 4 纪）——合计 8 腿，全部 evidence_cutoff=2026-11-30。
+- 坑律（新，harness 面）：**重活链不许接截断管道**——python ... | Select-Object -Last N 会把整条流缓冲到进程结束，工具端 5 分钟零输出即整树杀掉（本窗两犯：resume 切片与 --only 第二批各被杀一次，journal 停在 133/435、第二批零 leg_done，零数据污染可重跑）。正法=python -u ...（无缓冲）且不接 Select-Object/	ail 类管道，让每腿输出即时到达；配套判断=s6_chain_resume 的 IN_FLIGHT 只看 journal 时间戳，被杀后 15 分钟内会被正当拒跑（rc3），不要为此去动它的 stale 窗。
+- 未做（如实）：全量冒烟未跑（~950s 单窗装不下，本轮无 red 计数可宣称）；S6 尾段 pending 仍 275 腿未推（含 etf_book_min_capital 等单腿 >5min 的重腿，需另开长窗）；resume 切片本轮只推进 1 腿（i=86 limitup_gapdown_t1_rule）后被杀。
+- 守卫：attrition_ledger_guard scan CLEAN（4 账本，3 处历史缩行 healed）；orphan_face_probe 已跑落 results/_orphan_face_probe.bm-c.json。
