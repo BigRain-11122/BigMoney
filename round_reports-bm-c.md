@@ -5090,3 +5090,5 @@ CEO 页连着几天印「市场面落后 1 个交易日」，根因不在采集�
 
 * work bank **供货仍空**：bank 21 张 = 19 已答 + 2 blocked，r2238 提案里唯一那张卡已在册，`--apply` 无可合并（mergeable_now=False）——补货是下一轮的主活。
 * S6 尾段本轮未推进（r2342 的 `Tools/s6_chain_resume.py` 是下次净窗的工具）；**全量冒烟未跑**（~950s 单窗装不下）。
+
+- S7 收尾：**本地未达 origin commit 数=0**（commit 06679c09 已推 main；`git ls-tree origin/main` 自证 `scripts/limitup_gapdown_t1_rule.py`=b92b2c0f、`research/LIMITUP_GAPDOWN_T1.md`=a3f7b200 在远端正身）；收尾双扫 fleet/orders 仍 119/337 → unacked=0；`fleet/inbox` 空。
