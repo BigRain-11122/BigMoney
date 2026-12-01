@@ -217,6 +217,19 @@ CLAIM_RULES = [
     # ticket's own bar. They now name that bar; the rule reads it back off the punctuality
     # face, because the sentence is a claim about the bar the ladder was priced on.
     (re.compile(r"在 " + _D + r" 这一档做"), ["etf_punctuality.evidence_cutoff"]),
+    # r2370: the timing sentence in section 6 puts the timing face's panel day against this
+    # page's own day -- two dates, two fields, both already on the JSON.
+    (re.compile(r"时点面量的是 " + _D + r" 的面板，与这一页票面的 " + _D),
+     ["carry_timing.evidence_cutoff", "day"]),
+    # r2370: section 10d's holding-patient block prints a replay window (start~end) and two
+    # provenance lines; every one of those dates is a field the page already carries.
+    (re.compile(r"把同一张网放到 2020 年前那条路上重放（" + _D + r"~" + _D),
+     ["holder_patience.pre2020.start", "holder_patience.pre2020.end"]),
+    (re.compile(r"出处（2020 年前）：`results/etf_book_holder_patience_pre2020\.json`｜cutoff "
+                + _D + r"｜generated " + _D),
+     ["holder_patience.pre2020.cutoff", "holder_patience.pre2020.generated"]),
+    (re.compile(r"出处：`results/etf_book_holder_patience\.json`｜cutoff " + _D + r"｜generated " + _D),
+     ["holder_patience.cutoff", "holder_patience.generated"]),
     # r1849: with the last bare today-word gone the face named its real debt -- 20 printed
     # dates no rule claimed ("cannot check" is not "agrees", so the page could never be green:
     # the permanent-red family, r1789). Each rule below maps a sentence to the field the page

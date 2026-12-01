@@ -1,10 +1,10 @@
-# Data lane freshness -- 2026-12-01
+# Data lane freshness -- 2026-12-02
 
 Official reference: last day that must exist by 15:30 = **2026-12-01** (8797 calendar days loaded).
 
-Verdict: **attention** -- 9/16 lanes in sync, 15/16 auditable from this machine, worst = `futures`.
+Verdict: **attention** -- 12/16 lanes in sync, 15/16 auditable from this machine, worst = `marks`.
 
-Built on **bm-c** at 2026-12-01T22:35:37: every tail and period below is a reading of that machine's disk. A copy of this file on another machine says nothing about that machine's panels -- run the board there to read its own bytes.
+Built on **bm-c** at 2026-12-02T00:47:04: every tail and period below is a reading of that machine's disk. A copy of this file on another machine says nothing about that machine's panels -- run the board there to read its own bytes.
 
 
 ## Whose disk these numbers are on
@@ -16,25 +16,23 @@ Built on **bm-c** at 2026-12-01T22:35:37: every tail and period below is a readi
 | `options` | bm-c | 2026-09-30 | 39: 2026-10-08, 2026-10-09, 2026-10-12, 2026-10-13, 2026-10-14, 2026-10-15 … | retired (copy said `stalled`) | unattributed |
 | `moneyflow` | bm-c | 2026-11-20 | 7: 2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30 … | in_sync (own window 7/20) | host_envelope |
 | `sina_mf` | bm-c | 2026-11-24 | 5: 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01 | in_sync (own window 5/20) | host_envelope |
-| `futures` | bm-a | 2026-11-30 | 1: 2026-12-01 | today_pending | declared_takeover |
-| `heat` | bm-a | 2026-11-30 | 1: 2026-12-01 | today_pending | declared_takeover |
-| `marks` | bm-b | 2026-11-30 | 1: 2026-12-01 | today_pending | declared_takeover |
-| `repo` | bm-a | 2026-11-30 | 1: 2026-12-01 | today_pending | declared_takeover |
-| `ths_panel` | bm-c | 2026-11-30 | 1: 2026-12-01 | today_pending | host_envelope |
+| `marks` | bm-b | 2026-11-30 | 1: 2026-12-01 | behind_1d | declared_takeover |
+| `ths_panel` | bm-c | 2026-11-30 | 1: 2026-12-01 | behind_1d | host_envelope |
 | `ah_panel` | bm-c | -- | 0 | absent | host_copy |
 | `astock_daily` | bm-b | 2026-12-01 | 0 | in_sync | declared_takeover |
 | `cb_panel` | bm-c | 2026-12-01 | 0 | in_sync | host_copy |
 | `etf_panel` | bm-c | 2026-12-01 | 0 | in_sync | host_envelope |
+| `futures` | bm-a | 2026-12-01 | 0 | in_sync | declared_takeover |
+| `heat` | bm-a | 2026-12-01 | 0 | in_sync | declared_takeover |
 | `lhb` | bm-a | 2026-12-01 | 0 | in_sync | declared_takeover |
 | `lhb_inst` | bm-c | 2026-12-01 | 0 | in_sync | host_envelope |
 | `minute_feed` | bm-c | 2026-12-01 | 0 | in_sync | host_copy |
+| `repo` | bm-a | 2026-12-01 | 0 | in_sync | declared_takeover |
 | `zt_pool` | bm-c | 2026-12-01 | 0 | in_sync | host_copy |
 
-## Whose clock is the gap on
+## Lanes where a missed day cannot be recovered
 
-A lane that lands its bars after midnight reads `behind_1d` every ordinary afternoon. The arrival face measures that clock (days from a session to the commit that carries it, bulk imports excluded); a gap inside it is the writer's own schedule, and only a gap past it is a bar nobody fetched.
-
-- `repo`: verdict `today_pending`, gap 1 day(s) vs the collector's own clock (median 1 / p90 5 day(s), 73.2% next-day-or-later, n=41, face built 2026-12-01T15:41) -- inside the clock
+- `marks`: an intraday tick capture: a day with no marks file cannot be rebuilt by any machine -- the file is append-only and the ticks it would have held are gone
 
 ## Lanes judged against their own window
 
@@ -53,16 +51,16 @@ Each missing day below is classified by its own collector. `takeover_possible` m
 
 A different question from the section above: these machines have written no heartbeat for more than 24.0h, so the lanes they own are being judged from whatever was last committed. A lane here can still read `in_sync` -- the number is old, the owner is gone, and nobody would notice the day the file stops being written.
 
-- `bm-a`: last seen 2026-11-18T19:53:03+08:00 (314.71h ago) -- owns futures, heat, lhb, repo
+- `bm-a`: last seen 2026-11-18T19:53:03+08:00 (316.9h ago) -- owns futures, heat, lhb, repo
   - already covered by a declared stand-in: futures <- bm-c, heat <- bm-c, lhb <- bm-c, repo <- bm-c (nothing to wait for)
-- `bm-b`: last seen 2026-10-30T12:43:06+08:00 (777.88h ago) -- owns astock_daily, marks
+- `bm-b`: last seen 2026-10-30T12:43:06+08:00 (780.07h ago) -- owns astock_daily, marks
   - already covered by a declared stand-in: astock_daily <- bm-c, marks <- bm-c (nothing to wait for)
 
 ## Envelopes older than the panel they describe
 
 A status envelope is a committed file, so a branch switch or a rebase can restore an older copy of it. Where this host can read the panel itself the panel is the measurement: the staleness is printed here instead of being read as a stall.
 
-- `astock_daily`: envelope says 2026-11-30, panel holds 2026-12-01 (1 official days behind)
+- `futures`: envelope says 2026-11-30, panel holds 2026-12-01 (1 official days behind)
 
 ## Members sitting outside the active cohort
 
@@ -75,9 +73,9 @@ These are named by the face that audits the panel, with the reason the lane's ow
 The per-symbol panels hold thousands of files, so their tail is read through an evenly spaced sample rather than a full sweep. A sample can miss a single laggard symbol; it cannot miss a panel that stopped weeks ago. Each row below says how many symbols were read out of how many. Small panels read whole (marked `files`) are listed too whenever a full-scan certification exists for them: that scan can be older than the tail this board prints, and this section is where that older tail is named.
 
 - `moneyflow`: 40 of 5228 symbols read, tail 2026-11-20; the full scan holds it in 5,226 of 5,228 symbols (99.98%) (certified 2026-12-01T22:35:32)
-- `futures`: 10 of 10 files read, tail 2026-11-30; the full scan holds it in 10 of 10 symbols (100.00%) (certified 2026-12-01T22:35:32)
-- `repo`: 11 of 11 files read, tail 2026-11-30; the full scan holds it in 11 of 11 symbols (100.00%) (certified 2026-12-01T22:35:32)
 - `astock_daily`: 40 of 5221 symbols read, tail 2026-12-01; the full scan holds it in 362 of 5,221 symbols (6.93%) -- **thin tail**: that is a handful of symbols' bar, not the panel's state (certified 2026-12-01T22:35:32)
+- `futures`: 10 of 10 files read, tail 2026-12-01 (certification read 2026-11-30, this row reads 2026-12-01 -- this row is ahead of it, so its counts are not quoted here)
+- `repo`: 11 of 11 files read, tail 2026-12-01 (certification read 2026-11-30, this row reads 2026-12-01 -- this row is ahead of it, so its counts are not quoted here)
 
 Full-scan certification of exactly these rows: `scripts/data_lane_freshness.py certify` -> `docs/data_lanes/TAIL_CERTIFICATION.md` (it re-reads every file and names the symbols that sit behind the newest bar).
 

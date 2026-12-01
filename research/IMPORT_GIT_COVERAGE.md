@@ -5,18 +5,23 @@ Judge is `git ls-tree`, not `it runs here` (r1783 / r2202 class).
 
 | field | value |
 |---|---|
-| headline | `EVERY_IMPORTED_MODULE_AND_EVERY_NAMED_LEG_IS_IN_GIT` |
-| files scanned | 3089 |
-| imports parsed | 22328 |
-| local import edges | 3827 |
+| headline | `FRESH_CLONE_RUNS_BROKEN_LEGS` |
+| files scanned | 3097 |
+| imports parsed | 22380 |
+| local import edges | 3842 |
 | imports missing in git | 0 |
 | committed files that cannot be parsed | 0 broken / 1 templates |
-| chain legs named | 364 |
+| chain legs named | 369 |
 | chain legs missing on disk | 0 |
-| chain legs missing in git | 0 |
+| chain legs missing in git | 2 |
 | evidence cutoff | 2026-12-01 |
 
 ## Files that cannot be parsed
 
 - `_w231bmc_prereg_derive_tpl.py` -- carries an unsubstituted `@@SLOT@@`, so it is a generator template by content, not a broken script
+
+## Chain legs that are not runnable from a clone
+
+- `scripts/face_input_pin_census.py` -- on this disk, not in git
+- `scripts/limitup_broken_board_t1_legal.py` -- on this disk, not in git
 

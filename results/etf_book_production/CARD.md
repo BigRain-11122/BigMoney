@@ -9,7 +9,7 @@ Config: 12 names of a 1539-instrument bond-free pool, rebalance every 20 bars, 1
 | 2020-2023 -- as coded | 4.2% | 0.48 | -11.3% | 9.9% | 8% (1.24x) |
 | 2024 onwards -- as coded | 17.5% | 1.65 | -10.3% | 10.5% | 8% (1.32x) |
 
-**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-01 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.33pp/yr apart on the same panel, and the two are NOT on the same priced bar). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
+**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-01 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.33pp/yr apart on the same panel). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
 
 Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row 2 is the same rule with the score held one bar back -- the fill this card declares. Size off row 2.
 
@@ -22,9 +22,9 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Price basis:** 本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1648 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。
 
-**Panel digest:** `10ae2fc535c3d7c2` (5292 bars x 1648 symbols, 2005-02-23->2026-12-01, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
+**Panel digest:** `a12ba8e3bf192fcd` (5292 bars x 1648 symbols, 2005-02-23->2026-12-01, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-01 / ticket 2026-12-01 / page 2026-12-01 (compared at 2026-12-01 21:51:57); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-01 / ticket 2026-12-01 / page 2026-12-01 (compared at 2026-12-02 01:36:41); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: MIXED_WORLDS** -- 11 faces priced 3 different panels (612e4257, 706c06e0, 9845cbf8): per-cell deltas across worlds are world differences, not rule effects.
 4 of 10 arms priced the card's own panel and keep their labels (buffer_k02, buffer_k05, buffer_k10, buffer_k20); the 6 withheld one(s) still price another panel (buffer_k05_cost20, buffer_k40, cost0, cost05, cost20, cost40), so their verdicts are not part of this reading.
@@ -69,7 +69,7 @@ No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 
 |---|---|---|---|---|
 | trend | 21/84 decisions (25.0%) | -0.49pp | -3.27pp | NO_GATE |
 | vol | 25/84 decisions (29.8%) | -0.05pp | +0.79pp | NO_GATE |
-| drawdown | 14/84 decisions (16.7%) | -0.26pp | -1.44pp | NO_GATE |
+| drawdown | 14/84 decisions (16.7%) | -0.27pp | -1.44pp | NO_GATE |
 
 A positive drawdown delta is a *shallower* drawdown than this card's; the dose column is how much of the decision grid the gate kept the sleeve out of, and each arm is compared against its own placebo of the same dose.
 

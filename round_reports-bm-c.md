@@ -5278,3 +5278,34 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 
 - 本地未达 origin commit 数 = 1（本轮提交后即 0，提交记录见下）。
 - 下轮指针：① 把 premium 会话定日族一把修到底（510760/159519：先让证据面认本场，再让 4 张读者面重定价）② 修完再跑一遍点名腿，消掉第二轮的代差红 ③ `index-futures proxy noise` 与 `roll tenor` 两条独立红各是一张面的事，不与 premium 族混做。
+
+## r2370 · 2026-12-02T02:41:12+08:00 · bm-c
+
+**水位**：`watermark_red=false`（healthy；next_pick=moneyflow IC 票 claimed、面板源阻结构等待，本轮不动）。孤儿面 **0**；同宿主竞争探针 **rc0 CLEAN**（对端 pid 52748 交互宿主 idle 4402min、0 次重叠写）；未回执令 **0/119**；集团决策台账水位 **79e3083b 逐字节相等（250,586B）**，零新决策行。
+
+| 当前活 | 最近实物 | 下个里程碑 |
+|---|---|---|
+| S1 修红收口（premium 会话定日族 + S6 点名腿 5 批 78 腿） | `results/etf_premium/PREMIUM-2026-12-01.json`（02:04 重抓收盘盘面，5 腿重定价）+ `scripts/live_usage_day_words.py`（+4 条日词规则） | 剩余 12 条结构性红（页面代差族 + verdict 重算族）—— 24h 内（≤2026-12-03 02:00） |
+
+**PRODUCT（本轮主产出 = 上轮里程碑兑现）**：premium 会话定日族一把修到底。
+- 根因链：12-01 的溢价盘面是盘中抓的（513690 记 1.110，收盘 1.1170），`etf_book_premium_percentile` 的 reconcile 门以 0.63% 差值硬拒发布 → 下游 6 张读者面全部 STALE。
+- 正法：`etf_premium_face.py fetch --session 2026-12-01 --force` 重抓（sina 兜底 1669 腿，NAV 也从 1.1238 更新到 1.1313）→ render 重发；随后 `premium_percentile` → `premium_history.csv`（6546→6551 行）→ `persistence` / `forward` / `choice` / `swap` / `source_dating` 逐层重 derive 全绿。
+- 票面重定价：`etf_book_order` 重发 `TICKET-2026-12-01.json`（原票面仍引 11-30 百分位面）→ `entry_price` / `ticket_band` / `capacity_ticket` / `ticket_floor_write` / `exec_delta` 全部跟绿。
+
+**修红两处真缺陷（非代差）**：
+1. `etf_premium_session_delta._basis_drift`：两板 basis 相同（同为 CROSS）时直接判「named nowhere」，**不看 `excluded.cross_session` 是否已具名** —— 生产者 `build` 先归档到 cross 再落盘，读者却把它当未具名。改为「未具名才报」，selftest 18/18。
+2. `live_usage_day_words` 日词审计：⑩d 持有耐心节（重放窗口 start~end + 两行出处）与 ⑥ 时点面句共 8 处日期无规则可核 —— 按 r1849 正法只补规则（指向页面已有字段 `holder_patience.pre2020.*` / `carry_timing.evidence_cutoff` / `day`），不改页面。核数 8 unmapped → 0，158 处日期逐句对上，selftest 35/35。
+
+**S6**：点名腿 5 批共 78 腿（34+13+11+8+12），首轮 28/34 rc0、其后 13/13、11/11、8/8、12/12；非零腿 6 条全部当轮修完（live_widths / label_census / premium_choice / live_usage_day_words / sibling_gap / swap_trigger）。`pool_dualrun_reconcile` ZERO-DRIFT streak **51**；`compute_audit` flags=pool_starvation,supply_floor（日历口径：4 候选全 refused，非缺活）；`py_watermark` insufficient_history（正常，15min 窗）；`chain_writer_audit --check` rc0（5 known check-only，0 新增）；`import_git_coverage` 报 script 2 件不在 git → 已定向入册 `scripts/face_input_pin_census.py`、`scripts/limitup_broken_board_t1_legal.py`（后者面 STALE 已 run+write-page 转绿）。
+
+**冒烟（五轮，同一天连续收敛）**：830 腿 → **45 FAIL → 25 → 15 → 15 → 12 FAIL（818/830 PASS，0 UNVERIFIED）**。
+
+**剩余 12 条（如实记未完成，全为长期结构性红，非本轮引入）**：
+- 页面代差族（CEO 页已 `rebuild` 原地重渲，仍有 34/75 节来自落后面）：`declared starting book`、`page answers commodity sleeve gate`、`CEO page sections bar (carry_regime/research_arc behind)`、`page names which half refused carry product (r1910)`。
+- verdict 重算族（面判词不能从自己发布的 rows 重算出）：`de-levered book`、`fixed fraction adoption`、`window grid floor`、`sleeve-gate answer survives moved grid`、`gate flips on decision phase (floor=0 top-2)`、`expectation table ruler (identity arm 0.0)`。
+- 另三条：`three faces one book price one panel`（ticket/card/ledger 2 panels）、`two adjudications on the sheet read the same panel`（phase 11-30 vs gate 12-01）、`row the 11-08 enable decision (who_named=False)`。
+
+**自捕**：无（本轮未出现自己造红）。
+
+- 本地未达 origin commit 数 = 0 → 提交后按 push+ls-tree 自证。
+- 下轮指针：① 先跑 `etf_book_ceo_page rebuild` 再逐一重算四张「页面代差」节的上游面（alias_census 落后 10 个交易日是最旧的）② verdict 重算族逐个读 check 实现，判据要对到产出那个数的面（E685/r1935），禁改科学判线 ③ `three faces one panel` 与 `two adjudications` 两条属同一族的 ledger/页码一致性，先跑 `positions_ledger_write` + `day_delta`。

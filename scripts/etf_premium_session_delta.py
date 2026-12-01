@@ -535,12 +535,18 @@ def _basis_drift(p, faces=None):
             kind = "cross_session"
         else:
             kind = "convention_boundary"
-        if pa["basis"] == pb["basis"]:
-            bad.append("%s is priced on both boards under one basis but is named nowhere"
-                       % sym)
-        elif named.get(sym) != kind:
-            bad.append("%s is %s on the boards but the face names it %r"
-                       % (sym, kind, named.get(sym)))
+        if named.get(sym) != kind:
+            # r2370: both boards can strike the same rate against a NAV of another session
+            # (a QDII leg keeps yesterday's NAV on both days). `build` files that leg under
+            # `cross_session` first, so a face that names it there is correct; the old check
+            # only asked "are the two bases equal" and called that "named nowhere" even when
+            # the excluded block named it (producer and reader disagreeing about one leg).
+            if pa["basis"] == pb["basis"]:
+                bad.append("%s is priced on both boards under one basis but the face "
+                           "names it %r" % (sym, named.get(sym)))
+            else:
+                bad.append("%s is %s on the boards but the face names it %r"
+                           % (sym, kind, named.get(sym)))
     return bad
 
 

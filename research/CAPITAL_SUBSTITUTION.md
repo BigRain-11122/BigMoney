@@ -4,14 +4,14 @@
 - 证据时点：2026-11-30（逐面时点见 JSON `face_cutoffs`）
 - 问的人：1,000,000 元账户
 
-One hedged IM lot risks 93,640 CNY a year = 117.0% of the 8% budget on 1,000,000, the same risk as 89.2% of the ETF book. Per yuan it needs (1,170,495), the lot returns 10.80% against 8.00% risk (Sharpe 1.35) while the ETF book returns 11.37% against 10.50% (Sharpe 1.12). That rung is 1.17x this capital, so the swap is not buyable today.
+One hedged IM lot risks 93,640 CNY a year = 117.0% of the 8% budget on 1,000,000, the same risk as 89.2% of the ETF book. Per yuan it needs (1,170,495), the lot returns 10.82% against 8.00% risk (Sharpe 1.35) while the ETF book returns 11.37% against 10.50% (Sharpe 1.12). That rung is 1.17x this capital, so the swap is not buyable today.
 
 ## 三把尺（同一手，三种算法）
 
 | 产品 | 对冲后年波动(元) | 占 8% 预算 | 等价 ETF 仓位 | 首档资金(元) | 每元收益 | 每元波动 | 每元夏普 | 每元判 |
 |---|---|---|---|---|---|---|---|---|
-| IC | 94,014 | 117.5% | 89.5% | 1,175,170 | 9.35% | 8.00% | 1.17 | TIED |
-| IM | 93,640 | 117.0% | 89.2% | 1,170,495 | 10.80% | 8.00% | 1.35 | CARRY_BETTER |
+| IC | 94,014 | 117.5% | 89.5% | 1,175,170 | 9.40% | 8.00% | 1.17 | CARRY_BETTER |
+| IM | 93,640 | 117.0% | 89.2% | 1,170,495 | 10.82% | 8.00% | 1.35 | CARRY_BETTER |
 
 对照：ETF 复合书 None —— 年化 11.37% / 波动 10.50% / 夏普 1.12 / 最大回撤 -10.21%（时点 2026-11-30）。
 

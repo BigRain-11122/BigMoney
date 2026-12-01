@@ -765,49 +765,46 @@
   },
   {
    "bar": "2026-12-01",
-   "kind": "valuation",
-   "from_bar": "2026-11-30",
+   "kind": "execution",
+   "ticket": "TICKET-2026-12-01.json",
+   "k": 0.431311,
+   "risk_book_cny": 431310.9,
+   "cash_cny": 568689.1,
    "holdings": [
     {
      "symbol": "159519",
-     "lots": 505,
+     "lots": 506,
      "price": 1.705,
-     "amount_cny": 86102.5
+     "amount_cny": 86273.0
     },
     {
      "symbol": "159655",
-     "lots": 447,
+     "lots": 450,
      "price": 1.918,
-     "amount_cny": 85734.6
+     "amount_cny": 86310.0
     },
     {
      "symbol": "510760",
-     "lots": 673,
+     "lots": 678,
      "price": 1.272,
-     "amount_cny": 85605.6
+     "amount_cny": 86241.6
     },
     {
      "symbol": "512040",
-     "lots": 724,
+     "lots": 723,
      "price": 1.193,
-     "amount_cny": 86373.2
+     "amount_cny": 86253.9
     },
     {
      "symbol": "513690",
-     "lots": 778,
+     "lots": 772,
      "price": 1.117,
-     "amount_cny": 86902.6
+     "amount_cny": 86232.4
     }
    ],
-   "risk_book_cny": 430718.5,
-   "cash_cny": 568660.1,
-   "nav_cny": 999378.6,
-   "ret": -0.0006214,
-   "cum_ret": -0.0006214,
-   "rf_step": 0.0,
-   "stale_price_symbols": [],
+   "actions": [],
    "source_face": "results/etf_book_swap_stack.json",
-   "written_ts": "2026-12-01T20:50:29+08:00"
+   "written_ts": "2026-12-02T00:47:34+08:00"
   }
  ],
  "restatements": [
@@ -2523,6 +2520,67 @@
      "symbol": "530060",
      "before": 926,
      "after": null
+    }
+   ]
+  },
+  {
+   "bar": "2026-12-01",
+   "previous_written_ts": "2026-12-01T20:50:29+08:00",
+   "written_ts": "2026-12-02T00:47:34+08:00",
+   "before": {
+    "k": null,
+    "risk_book_cny": 430718.5,
+    "cash_cny": 568660.1,
+    "lots": {
+     "159519": 505,
+     "159655": 447,
+     "510760": 673,
+     "512040": 724,
+     "513690": 778
+    }
+   },
+   "after": {
+    "k": 0.431311,
+    "risk_book_cny": 431310.9,
+    "cash_cny": 568689.1,
+    "lots": {
+     "159519": 506,
+     "159655": 450,
+     "510760": 678,
+     "512040": 723,
+     "513690": 772
+    }
+   },
+   "delta": {
+    "k": null,
+    "risk_book_cny": 592.4,
+    "cash_cny": 29.0
+   },
+   "lots_changed": [
+    {
+     "symbol": "159519",
+     "before": 505,
+     "after": 506
+    },
+    {
+     "symbol": "159655",
+     "before": 447,
+     "after": 450
+    },
+    {
+     "symbol": "510760",
+     "before": 673,
+     "after": 678
+    },
+    {
+     "symbol": "512040",
+     "before": 724,
+     "after": 723
+    },
+    {
+     "symbol": "513690",
+     "before": 778,
+     "after": 772
     }
    ]
   }

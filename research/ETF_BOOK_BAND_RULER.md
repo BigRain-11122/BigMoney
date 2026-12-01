@@ -1,18 +1,18 @@
 # 那张「该期待什么」的表，三行不是一把尺子
 
-证据面：`results/etf_book_band_ruler.json` ｜ 定价截止 2026-12-01 ｜ 100.2 秒
+证据面：`results/etf_book_band_ruler.json` ｜ 定价截止 2026-12-01 ｜ 91.3 秒
 
 ## 判决
 
-**ROWS_NOT_COMPARABLE**
+**IDENTITY_FAILED**
 
-- the table's rows are not one ruler: window +4.50pp、universe +0.43pp、ordering -0.50pp per year on the book the operator actually holds. The gap between the top row and the card row is the sum of these dials, not a property of the strategy.
+- a control arm does not reproduce the face it is a control for; no dial price can be quoted
 
 ## 表里印的三行（原文，含各自的起点）
 
 | 行 | 全窗年化 | 2020-2023 | 2024 起 | 实际起点 |
 |---|---|---|---|---|
-| 5 名·可执行单口径（本单这份账） | **7.60%** | 3.90% | 12.14% | 2024-01-02 |
+| 5 名·可执行单口径（本单这份账） | **7.59%** | 3.90% | 12.11% | 2024-01-02 |
 | 5 名·beta 覆盖 | **15.70%** | 11.12% | 22.34% | 2020-01-01 |
 | 12 名·8% 波动目标（生产卡片口径） | **9.48%** | 4.17% | 17.27% | 2020-01-01 |
 
@@ -60,13 +60,9 @@
 
 | 对照臂 | 本面复现 | 上场发布 | 差 | 两边都按哪根 bar 计价 | 过门 |
 |---|---|---|---|---|---|
-| ticket 12.78% reproduced on its own ruler | 12.14% | 12.14% | +0.00% | 2026-11-30 | PASS |
-| card 9.60% reproduced on its own ruler | 9.48% | 9.48% | +0.00% | 2026-11-30 | PASS |
-| card 18.35% (2024+) reproduced on its own ruler | 17.27% | 17.27% | +0.00% | 2026-11-30 | PASS |
-
-对照臂按运营页那根 bar（2026-11-30）重算，本面自己的拨盘格仍按 2026-12-01 算：两边差一天时，拿今天的盘去比昨天的发布，量的是数据源的滞后，不是这本书。
-
-这也有一个真限制，写在这里免得读者自己补：两个 bar 不同的这一天，拨盘价解释的是**本面这一版**的三行，不是运营页当天印的三行——页面的写入方在自己那根 bar 上重生成后，两处的数才对得上。
+| ticket 12.78% reproduced on its own ruler | 12.11% | 12.11% | +0.00% | 2026-12-01 | PASS |
+| card 9.60% reproduced on its own ruler | 9.56% | 9.48% | +0.08% | 2026-12-01 | PASS |
+| card 18.35% (2024+) reproduced on its own ruler | 17.46% | 17.27% | +0.19% | 2026-12-01 | **FAIL** |
 
 ## 规则（跑之前冻结）
 

@@ -1,15 +1,15 @@
 {
-  "generated": "2026-11-28T23:22:25+0800",
-  "evidence_cutoff": "2026-11-26",
-  "n_snapshots": 23354,
+  "generated": "2026-12-02T00:35:56+0800",
+  "evidence_cutoff": "2026-11-27",
+  "n_snapshots": 26692,
   "summary": {
-    "n_measured": 6505,
-    "n_unmeasured": 119,
-    "n_same_day_prints": 13678,
+    "n_measured": 6509,
+    "n_unmeasured": 125,
+    "n_same_day_prints": 16759,
     "n_nav_events_excluded": 1,
     "by_nav_move": {
       "<0.5%": {
-        "n": 2885,
+        "n": 2887,
         "median_abs_error_pp": 0.22835320157389818
       },
       "0.5-1%": {
@@ -17,33 +17,33 @@
         "median_abs_error_pp": 0.696632709588592
       },
       "1-2%": {
-        "n": 1394,
-        "median_abs_error_pp": 1.322034087889485
+        "n": 1395,
+        "median_abs_error_pp": 1.3229596336044138
       },
       ">=2%": {
-        "n": 376,
-        "median_abs_error_pp": 2.474977128831276
+        "n": 377,
+        "median_abs_error_pp": 2.4750871771001757
       }
     },
     "median_abs_error_pp": 0.5761236089126145,
-    "mean_signed_error_pp": 0.0384493587995201,
-    "p90_abs_error_pp": 1.6300541103391872,
+    "mean_signed_error_pp": 0.039221128446883,
+    "p90_abs_error_pp": 1.6302142814070306,
     "max_abs_error_pp": 11.874772681987727,
-    "n_error_shares_printed_sign": 5396,
+    "n_error_shares_printed_sign": 5399,
     "identity_max_residual_pp": 5.000000125737758e-07,
-    "identity_rows_checked": 6505,
+    "identity_rows_checked": 6509,
     "by_lag_median_abs_pp": {
       "1": 0.5761236089126145
     },
     "by_lag_n": {
-      "1": 6505
+      "1": 6509
     },
     "per_code": {
       "159519": {
-        "n": 779,
-        "median_abs_error_pp": 0.629559695572802,
+        "n": 780,
+        "median_abs_error_pp": 0.6291040258666547,
         "max_abs_error_pp": 10.438801689628784,
-        "median_printed_premium": 0.00222456
+        "median_printed_premium": 0.00222416
       },
       "159655": {
         "n": 987,
@@ -52,22 +52,22 @@
         "median_printed_premium": 0.01309841
       },
       "510760": {
-        "n": 1499,
-        "median_abs_error_pp": 0.5130239991000972,
+        "n": 1500,
+        "median_abs_error_pp": 0.513554042394372,
         "max_abs_error_pp": 8.032972623262602,
-        "median_printed_premium": 0.00038737
+        "median_printed_premium": 0.000389075
       },
       "512040": {
-        "n": 1906,
-        "median_abs_error_pp": 0.5836629609744273,
+        "n": 1907,
+        "median_abs_error_pp": 0.5842972430026518,
         "max_abs_error_pp": 11.874772681987727,
-        "median_printed_premium": 0.00011142
+        "median_printed_premium": 0.00011378
       },
       "513690": {
-        "n": 1334,
-        "median_abs_error_pp": 0.6573506890176282,
+        "n": 1335,
+        "median_abs_error_pp": 0.6572049719547924,
         "max_abs_error_pp": 11.647949241003518,
-        "median_printed_premium": -0.00021315
+        "median_printed_premium": -0.00022391000000000002
       }
     },
     "worst": {
@@ -80,24 +80,24 @@
     },
     "per_source": {
       "premium_history": {
-        "n_measured": 6505,
-        "n_unmeasured": 20,
+        "n_measured": 6509,
+        "n_unmeasured": 21,
         "n_same_day_prints": 0,
         "n_nav_events": 1
       },
       "snapshot_series": {
         "n_measured": 0,
-        "n_unmeasured": 99,
-        "n_same_day_prints": 13678,
+        "n_unmeasured": 104,
+        "n_same_day_prints": 16759,
         "n_nav_events": 0
       }
     }
   },
   "band": {
-    "inside": 5141,
-    "outside": 1349,
+    "inside": 5143,
+    "outside": 1351,
     "no_band": 15,
-    "n": 6490,
+    "n": 6494,
     "outside_examples": [
       {
         "code": "512040",
@@ -151,7 +151,7 @@
       }
     ]
   },
-  "n_rows": 6505,
+  "n_rows": 6509,
   "rows": [
     {
       "source": "premium_history",
@@ -666,7 +666,7 @@
   ],
   "rows_note": "the 30 largest |error| rows; the aggregate in `summary` is derived over all rows, rerun `run` for the population",
   "verdict": "THE_DISPLACEMENT_IS_THE_NAV_DAY_AND_IT_IS_SMALL_ON_MEDIAN",
-  "statement": "6505 premium prints can be checked exactly, because a later print carries the NAV they were missing (119 lagging prints still cannot; 13678 prints needed no correction at all). Median misstatement 0.58 pp of premium, p90 1.63 pp, worst 11.87 pp. On all 6505 rows where the session's NAV return is known, the error equals that NAV return times (1+true premium) to within 5.0e-07 pp: the reading is not noisy, it is displaced by exactly one NAV day, in that day's direction. Worst case: 512040 on 2023-12-13 printed -11.65% against a stale denominator while the true premium was +0.23% -- the row was wrong by -11.87 pp. It is not uniform: on prints whose NAV barely moved (<0.5%) the median error is 0.23 pp, while on the >=2% moves it is 2.47 pp -- the reading is most wrong exactly on the days the fund moved most. 1 print(s) were excluded as share conversions or distributions (|NAV day move| > 35%), because a split is not a premium move. Checked against r2227's band on the 6490 rows where both exist: the band contained the truth 5141 times and missed it 1349 times.",
+  "statement": "6509 premium prints can be checked exactly, because a later print carries the NAV they were missing (125 lagging prints still cannot; 16759 prints needed no correction at all). Median misstatement 0.58 pp of premium, p90 1.63 pp, worst 11.87 pp. On all 6509 rows where the session's NAV return is known, the error equals that NAV return times (1+true premium) to within 5.0e-07 pp: the reading is not noisy, it is displaced by exactly one NAV day, in that day's direction. Worst case: 512040 on 2023-12-13 printed -11.65% against a stale denominator while the true premium was +0.23% -- the row was wrong by -11.87 pp. It is not uniform: on prints whose NAV barely moved (<0.5%) the median error is 0.23 pp, while on the >=2% moves it is 2.48 pp -- the reading is most wrong exactly on the days the fund moved most. 1 print(s) were excluded as share conversions or distributions (|NAV day move| > 35%), because a split is not a premium move. Checked against r2227's band on the 6494 rows where both exist: the band contained the truth 5143 times and missed it 1351 times.",
   "thresholds": {
     "big_error_pp": 1.0,
     "min_band_history": 3,

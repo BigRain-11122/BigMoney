@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T20:52:22+0800",
+ "generated": "2026-12-02T00:57:32+0800",
  "script": "scripts/etf_book_band_ruler.py",
  "criteria": {
   "tol_pp_per_year": 0.25,
@@ -393,29 +393,29 @@
  },
  "identity": {
   "ticket 12.78% reproduced on its own ruler": {
-   "measured_pp": 12.14,
-   "published_pp": 12.14,
+   "measured_pp": 12.11,
+   "published_pp": 12.11,
    "delta_pp": 0.0,
    "pass": true,
-   "priced_bar": "2026-11-30"
+   "priced_bar": "2026-12-01"
   },
   "card 9.60% reproduced on its own ruler": {
-   "measured_pp": 9.48,
+   "measured_pp": 9.56,
    "published_pp": 9.48,
-   "delta_pp": 0.0,
+   "delta_pp": 0.08,
    "pass": true,
-   "priced_bar": "2026-11-30"
+   "priced_bar": "2026-12-01"
   },
   "card 18.35% (2024+) reproduced on its own ruler": {
-   "measured_pp": 17.27,
+   "measured_pp": 17.46,
    "published_pp": 17.27,
-   "delta_pp": 0.0,
-   "pass": true,
-   "priced_bar": "2026-11-30"
+   "delta_pp": 0.19,
+   "pass": false,
+   "priced_bar": "2026-12-01"
   }
  },
  "panel": {
-  "digest": "10ae2fc535c3d7c2",
+  "digest": "a12ba8e3bf192fcd",
   "last_bar": "2026-12-01"
  },
  "alignment": {
@@ -432,25 +432,25 @@
   "reading": "a series labelled a bar early peaks at +1, not at 0; an overlay fitted to it sees a beta that is not the book's beta"
  },
  "identity_scope": {
-  "page_priced_bar": "2026-11-30",
-  "page_source": "docs/live_book/LIVE-BOOK-20261130.json",
+  "page_priced_bar": "2026-12-01",
+  "page_source": "docs/live_book/LIVE-BOOK-20261201.json",
   "ruler_bar": "2026-12-01",
   "priced_on": {
-   "card": "2026-11-30",
-   "ticket": "2026-11-30"
+   "card": "2026-12-01",
+   "ticket": "2026-12-01"
   },
   "note": "The control arms are re-priced on the bar the operator page priced; the dial cells are untouched and stay on this face's own panel. Comparing a face priced on today's bar against one priced on the feed's last complete bar measures the feed's lag, not the arm. Consequence, and it is a real limit: while the two bars differ, the dial prices explain this face's own three rows, not the three rows printed on the page that day."
  },
  "published_faces": {
-  "source": "docs/live_book/LIVE-BOOK-20261130.json",
-  "priced_bar": "2026-11-30",
-  "evidence_cutoff": "2026-11-30",
+  "source": "docs/live_book/LIVE-BOOK-20261201.json",
+  "priced_bar": "2026-12-01",
+  "evidence_cutoff": "2026-12-01",
   "rows": [
    {
     "label": "5 名·可执行单口径（本单这份账）",
-    "full": 7.6,
+    "full": 7.59,
     "is": 3.9,
-    "oos": 12.14
+    "oos": 12.11
    },
    {
     "label": "5 名·beta 覆盖",
@@ -465,8 +465,8 @@
     "oos": 17.27
    }
   ],
-  "ticket": 7.6,
-  "ticket_oos": 12.14,
+  "ticket": 7.59,
+  "ticket_oos": 12.11,
   "card_full": 9.48,
   "card_oos": 17.27,
   "row_labels": [
@@ -502,14 +502,9 @@
   }
  },
  "verdict": {
-  "state": "ROWS_NOT_COMPARABLE",
-  "dials_that_move": [
-   "ordering",
-   "universe",
-   "window"
-  ],
-  "why": "the table's rows are not one ruler: window +4.50pp、universe +0.43pp、ordering -0.50pp per year on the book the operator actually holds. The gap between the top row and the card row is the sum of these dials, not a property of the strategy.",
+  "state": "IDENTITY_FAILED",
+  "why": "a control arm does not reproduce the face it is a control for; no dial price can be quoted",
   "criteria": "ROWS_NOT_COMPARABLE iff at least one dial moves the held config by >= tol_pp_per_year on at least one window; SAME_RULER if none does. The published gap between row 1 and row 3 is decomposed into these dials, and no dial's price is inferred from another."
  },
- "elapsed_sec": 100.2
+ "elapsed_sec": 91.3
 }

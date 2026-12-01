@@ -2,9 +2,9 @@
  "artifact": "etf_label_census",
  "board": {
   "n_labels": 1171,
-  "n_labels_multi": 53,
-  "n_pairs": 291,
-  "n_pairs_priced": 280,
+  "n_labels_multi": 88,
+  "n_pairs": 464,
+  "n_pairs_priced": 444,
   "n_rows": 1669
  },
  "caveats": [
@@ -51,21 +51,32 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 6,
+   "basket_pairs": 21,
    "class": "ONE_BASKET",
    "label": "科创综指ETF",
    "live": [
     "589000",
+    "589080",
+    "589600",
     "589660",
     "589680",
-    "589800"
+    "589800",
+    "589860"
    ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
+   "n_live": 7,
+   "n_pairs": 21,
+   "n_priced": 21,
    "n_tickers": 13,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "589800",
+     "b": "589080",
+     "days": 425,
+     "median_pp": 0.1502,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "589800",
      "b": "589680",
@@ -84,9 +95,65 @@
     },
     {
      "a": "589800",
+     "b": "589600",
+     "days": 423,
+     "median_pp": 0.1717,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589800",
      "b": "589660",
      "days": 425,
      "median_pp": 0.1471,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589800",
+     "b": "589860",
+     "days": 425,
+     "median_pp": 0.148,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589680",
+     "days": 425,
+     "median_pp": 0.1469,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589000",
+     "days": 425,
+     "median_pp": 0.1108,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589600",
+     "days": 423,
+     "median_pp": 0.1473,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589660",
+     "days": 425,
+     "median_pp": 0.1229,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589080",
+     "b": "589860",
+     "days": 425,
+     "median_pp": 0.1235,
      "state": "BASKET",
      "why": ""
     },
@@ -100,9 +167,33 @@
     },
     {
      "a": "589680",
+     "b": "589600",
+     "days": 423,
+     "median_pp": 0.1607,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589680",
      "b": "589660",
      "days": 425,
      "median_pp": 0.1453,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589680",
+     "b": "589860",
+     "days": 425,
+     "median_pp": 0.1367,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589000",
+     "b": "589600",
+     "days": 423,
+     "median_pp": 0.1479,
      "state": "BASKET",
      "why": ""
     },
@@ -111,6 +202,38 @@
      "b": "589660",
      "days": 425,
      "median_pp": 0.1338,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589000",
+     "b": "589860",
+     "days": 425,
+     "median_pp": 0.1187,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589600",
+     "b": "589660",
+     "days": 423,
+     "median_pp": 0.1538,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589600",
+     "b": "589860",
+     "days": 423,
+     "median_pp": 0.1362,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589660",
+     "b": "589860",
+     "days": 425,
+     "median_pp": 0.1343,
      "state": "BASKET",
      "why": ""
     }
@@ -769,14 +892,15 @@
    "label": "银行ETF",
    "live": [
     "159887",
+    "512410",
     "512800",
     "512820",
     "515020",
     "515290",
     "516310"
    ],
-   "n_live": 6,
-   "n_pairs": 15,
+   "n_live": 7,
+   "n_pairs": 21,
    "n_priced": 15,
    "n_tickers": 11,
    "not_basket_pairs": 0,
@@ -804,6 +928,14 @@
      "median_pp": 0.1155,
      "state": "BASKET",
      "why": ""
+    },
+    {
+     "a": "512820",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
     },
     {
      "a": "512820",
@@ -839,6 +971,14 @@
     },
     {
      "a": "159887",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "159887",
      "b": "515290",
      "days": 1343,
      "median_pp": 0.1096,
@@ -863,6 +1003,14 @@
     },
     {
      "a": "512800",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "512800",
      "b": "515290",
      "days": 1436,
      "median_pp": 0.0984,
@@ -876,6 +1024,14 @@
      "median_pp": 0.1154,
      "state": "BASKET",
      "why": ""
+    },
+    {
+     "a": "515020",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
     },
     {
      "a": "515020",
@@ -894,6 +1050,22 @@
      "why": ""
     },
     {
+     "a": "512410",
+     "b": "515290",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "516310",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
      "a": "515290",
      "b": "516310",
      "days": 1337,
@@ -902,25 +1074,83 @@
      "why": ""
     }
    ],
-   "partial": false,
-   "unpriced": []
+   "partial": true,
+   "unpriced": [
+    {
+     "a": "512820",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "159887",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "512800",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "515020",
+     "b": "512410",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "515290",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    },
+    {
+     "a": "512410",
+     "b": "516310",
+     "days": 99,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "99 common days < 120"
+    }
+   ]
   },
   {
-   "basket_pairs": 6,
+   "basket_pairs": 10,
    "class": "ONE_BASKET",
    "label": "沪深300ETF",
    "live": [
     "510300",
     "510310",
     "510330",
+    "510360",
     "515390"
    ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
    "n_tickers": 11,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "515390",
+     "b": "510360",
+     "days": 1669,
+     "median_pp": 0.1049,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "515390",
      "b": "510300",
@@ -942,6 +1172,30 @@
      "b": "510330",
      "days": 1669,
      "median_pp": 0.0913,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510360",
+     "b": "510300",
+     "days": 2727,
+     "median_pp": 0.1087,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510360",
+     "b": "510310",
+     "days": 2727,
+     "median_pp": 0.118,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510360",
+     "b": "510330",
+     "days": 2727,
+     "median_pp": 0.1132,
      "state": "BASKET",
      "why": ""
     },
@@ -974,7 +1228,50 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 45,
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "光伏ETF",
+   "live": [
+    "159857",
+    "515370",
+    "515790"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 11,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "515370",
+     "b": "515790",
+     "days": 252,
+     "median_pp": 0.1543,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515370",
+     "b": "159857",
+     "days": 252,
+     "median_pp": 0.1608,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515790",
+     "b": "159857",
+     "days": 1400,
+     "median_pp": 0.1412,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 55,
    "class": "ONE_BASKET",
    "label": "科创芯片ETF",
    "live": [
@@ -983,18 +1280,99 @@
     "588750",
     "588810",
     "588890",
+    "588920",
     "588990",
     "589100",
     "589130",
     "589160",
     "589190"
    ],
-   "n_live": 10,
-   "n_pairs": 45,
-   "n_priced": 45,
+   "n_live": 11,
+   "n_pairs": 55,
+   "n_priced": 55,
    "n_tickers": 11,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "588920",
+     "b": "588990",
+     "days": 327,
+     "median_pp": 0.1104,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "588750",
+     "days": 327,
+     "median_pp": 0.1133,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "588810",
+     "days": 327,
+     "median_pp": 0.1073,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "589130",
+     "days": 217,
+     "median_pp": 0.1071,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "588290",
+     "days": 327,
+     "median_pp": 0.1071,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "589100",
+     "days": 327,
+     "median_pp": 0.1197,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "589160",
+     "days": 201,
+     "median_pp": 0.1327,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "588890",
+     "days": 327,
+     "median_pp": 0.1082,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "589190",
+     "days": 204,
+     "median_pp": 0.1338,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588920",
+     "b": "588200",
+     "days": 327,
+     "median_pp": 0.128,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "588990",
      "b": "588750",
@@ -1360,19 +1738,45 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 1,
+   "basket_pairs": 3,
    "class": "ONE_BASKET",
    "label": "科创芯片设计ETF",
    "live": [
     "589030",
-    "589070"
+    "589070",
+    "589210",
+    "589390"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 3,
    "n_tickers": 11,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "589390",
+     "b": "589030",
+     "days": 97,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "97 common days < 120"
+    },
+    {
+     "a": "589390",
+     "b": "589070",
+     "days": 97,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "97 common days < 120"
+    },
+    {
+     "a": "589390",
+     "b": "589210",
+     "days": 97,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "97 common days < 120"
+    },
     {
      "a": "589030",
      "b": "589070",
@@ -1380,25 +1784,67 @@
      "median_pp": 0.1335,
      "state": "BASKET",
      "why": ""
+    },
+    {
+     "a": "589030",
+     "b": "589210",
+     "days": 210,
+     "median_pp": 0.1614,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589070",
+     "b": "589210",
+     "days": 206,
+     "median_pp": 0.1416,
+     "state": "BASKET",
+     "why": ""
     }
    ],
-   "partial": false,
-   "unpriced": []
+   "partial": true,
+   "unpriced": [
+    {
+     "a": "589390",
+     "b": "589030",
+     "days": 97,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "97 common days < 120"
+    },
+    {
+     "a": "589390",
+     "b": "589070",
+     "days": 97,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "97 common days < 120"
+    },
+    {
+     "a": "589390",
+     "b": "589210",
+     "days": 97,
+     "median_pp": null,
+     "state": "SHORT_HISTORY",
+     "why": "97 common days < 120"
+    }
+   ]
   },
   {
-   "basket_pairs": 10,
+   "basket_pairs": 15,
    "class": "ONE_BASKET",
    "label": "科创100ETF",
    "live": [
     "588030",
     "588120",
     "588190",
+    "588210",
     "588220",
     "588800"
    ],
-   "n_live": 5,
-   "n_pairs": 10,
-   "n_priced": 10,
+   "n_live": 6,
+   "n_pairs": 15,
+   "n_priced": 15,
    "n_tickers": 11,
    "not_basket_pairs": 0,
    "pairs": [
@@ -1407,6 +1853,14 @@
      "b": "588220",
      "days": 775,
      "median_pp": 0.1273,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588190",
+     "b": "588210",
+     "days": 737,
+     "median_pp": 0.138,
      "state": "BASKET",
      "why": ""
     },
@@ -1436,6 +1890,14 @@
     },
     {
      "a": "588220",
+     "b": "588210",
+     "days": 737,
+     "median_pp": 0.1433,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588220",
      "b": "588030",
      "days": 775,
      "median_pp": 0.1286,
@@ -1455,6 +1917,30 @@
      "b": "588120",
      "days": 775,
      "median_pp": 0.1282,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588210",
+     "b": "588030",
+     "days": 737,
+     "median_pp": 0.1498,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588210",
+     "b": "588800",
+     "days": 737,
+     "median_pp": 0.1309,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588210",
+     "b": "588120",
+     "days": 737,
+     "median_pp": 0.1439,
      "state": "BASKET",
      "why": ""
     },
@@ -1487,25 +1973,61 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 3,
+   "basket_pairs": 21,
    "class": "ONE_BASKET",
    "label": "证券ETF",
    "live": [
     "159841",
     "512570",
-    "512880"
+    "512880",
+    "512900",
+    "515010",
+    "515850",
+    "560090"
    ],
-   "n_live": 3,
-   "n_pairs": 3,
-   "n_priced": 3,
+   "n_live": 7,
+   "n_pairs": 21,
+   "n_priced": 21,
    "n_tickers": 10,
    "not_basket_pairs": 0,
    "pairs": [
     {
      "a": "159841",
+     "b": "560090",
+     "days": 901,
+     "median_pp": 0.1066,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
+     "b": "515850",
+     "days": 1406,
+     "median_pp": 0.12,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
      "b": "512880",
      "days": 1406,
      "median_pp": 0.1048,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
+     "b": "515010",
+     "days": 1406,
+     "median_pp": 0.1008,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159841",
+     "b": "512900",
+     "days": 1406,
+     "median_pp": 0.1127,
      "state": "BASKET",
      "why": ""
     },
@@ -1518,10 +2040,122 @@
      "why": ""
     },
     {
+     "a": "560090",
+     "b": "515850",
+     "days": 901,
+     "median_pp": 0.1051,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560090",
+     "b": "512880",
+     "days": 901,
+     "median_pp": 0.1059,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560090",
+     "b": "515010",
+     "days": 901,
+     "median_pp": 0.1049,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560090",
+     "b": "512900",
+     "days": 901,
+     "median_pp": 0.1146,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560090",
+     "b": "512570",
+     "days": 901,
+     "median_pp": 0.1229,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515850",
+     "b": "512880",
+     "days": 1645,
+     "median_pp": 0.1181,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515850",
+     "b": "515010",
+     "days": 1645,
+     "median_pp": 0.1151,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515850",
+     "b": "512900",
+     "days": 1645,
+     "median_pp": 0.1223,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515850",
+     "b": "512570",
+     "days": 1645,
+     "median_pp": 0.1352,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512880",
+     "b": "515010",
+     "days": 1714,
+     "median_pp": 0.1145,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512880",
+     "b": "512900",
+     "days": 2337,
+     "median_pp": 0.1133,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
      "a": "512880",
      "b": "512570",
      "days": 2255,
      "median_pp": 0.1782,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515010",
+     "b": "512900",
+     "days": 1714,
+     "median_pp": 0.1143,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "515010",
+     "b": "512570",
+     "days": 1714,
+     "median_pp": 0.1351,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512900",
+     "b": "512570",
+     "days": 2255,
+     "median_pp": 0.1791,
      "state": "BASKET",
      "why": ""
     }
@@ -1530,21 +2164,54 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 6,
+   "basket_pairs": 10,
    "class": "ONE_BASKET",
    "label": "科创人工智能ETF",
    "live": [
     "588730",
     "588760",
     "588930",
-    "589010"
+    "589010",
+    "589520"
    ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
    "n_tickers": 10,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "589520",
+     "b": "589010",
+     "days": 401,
+     "median_pp": 0.139,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589520",
+     "b": "588930",
+     "days": 419,
+     "median_pp": 0.1336,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589520",
+     "b": "588760",
+     "days": 419,
+     "median_pp": 0.1354,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589520",
+     "b": "588730",
+     "days": 419,
+     "median_pp": 0.1271,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "589010",
      "b": "588930",
@@ -1598,24 +2265,99 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 1,
+   "basket_pairs": 10,
    "class": "ONE_BASKET",
    "label": "科创200ETF",
    "live": [
     "588230",
-    "588270"
+    "588240",
+    "588270",
+    "588820",
+    "589220"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
    "n_tickers": 10,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "589220",
+     "b": "588270",
+     "days": 205,
+     "median_pp": 0.1955,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589220",
+     "b": "588820",
+     "days": 205,
+     "median_pp": 0.162,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589220",
+     "b": "588230",
+     "days": 205,
+     "median_pp": 0.2181,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589220",
+     "b": "588240",
+     "days": 205,
+     "median_pp": 0.1821,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588270",
+     "b": "588820",
+     "days": 357,
+     "median_pp": 0.2073,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "588270",
      "b": "588230",
      "days": 357,
      "median_pp": 0.2251,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588270",
+     "b": "588240",
+     "days": 357,
+     "median_pp": 0.1989,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588820",
+     "b": "588230",
+     "days": 461,
+     "median_pp": 0.1978,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588820",
+     "b": "588240",
+     "days": 431,
+     "median_pp": 0.1783,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588230",
+     "b": "588240",
+     "days": 431,
+     "median_pp": 0.1687,
      "state": "BASKET",
      "why": ""
     }
@@ -1624,21 +2366,56 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 6,
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "货币ETF",
+   "live": [
+    "511620",
+    "511700"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 9,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "511700",
+     "b": "511620",
+     "days": 1371,
+     "median_pp": 0.003,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 10,
    "class": "ONE_BASKET",
    "label": "中证500ETF",
    "live": [
     "510500",
     "510510",
     "510580",
+    "510590",
     "512500"
    ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
    "n_tickers": 9,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "510580",
+     "b": "510590",
+     "days": 2082,
+     "median_pp": 0.1901,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "510580",
      "b": "512500",
@@ -1660,6 +2437,30 @@
      "b": "510510",
      "days": 2685,
      "median_pp": 0.1668,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510590",
+     "b": "512500",
+     "days": 2083,
+     "median_pp": 0.1549,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510590",
+     "b": "510500",
+     "days": 2083,
+     "median_pp": 0.143,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510590",
+     "b": "510510",
+     "days": 2083,
+     "median_pp": 0.1612,
      "state": "BASKET",
      "why": ""
     },
@@ -1940,10 +2741,37 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 15,
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "工程机械ETF",
+   "live": [
+    "515970",
+    "560280"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 8,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "515970",
+     "b": "560280",
+     "days": 192,
+     "median_pp": 0.1699,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 21,
    "class": "ONE_BASKET",
    "label": "A500ETF",
    "live": [
+    "512020",
     "512050",
     "560610",
     "563220",
@@ -1951,12 +2779,20 @@
     "563800",
     "563880"
    ],
-   "n_live": 6,
-   "n_pairs": 15,
-   "n_priced": 15,
+   "n_live": 7,
+   "n_pairs": 21,
+   "n_priced": 21,
    "n_tickers": 8,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "563220",
+     "b": "512020",
+     "days": 485,
+     "median_pp": 0.0988,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "563220",
      "b": "563360",
@@ -1994,6 +2830,46 @@
      "b": "560610",
      "days": 519,
      "median_pp": 0.1035,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "563360",
+     "days": 485,
+     "median_pp": 0.0979,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "563800",
+     "days": 485,
+     "median_pp": 0.0985,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "512050",
+     "days": 485,
+     "median_pp": 0.1058,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "563880",
+     "days": 485,
+     "median_pp": 0.1074,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512020",
+     "b": "560610",
+     "days": 485,
+     "median_pp": 0.1075,
      "state": "BASKET",
      "why": ""
     },
@@ -2219,19 +3095,61 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 1,
+   "basket_pairs": 6,
    "class": "ONE_BASKET",
    "label": "港股通信息技术ETF",
    "live": [
     "513240",
-    "526000"
+    "520710",
+    "526000",
+    "526050"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 6,
    "n_tickers": 6,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "526050",
+     "b": "520710",
+     "days": 125,
+     "median_pp": 0.1289,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "526050",
+     "b": "513240",
+     "days": 141,
+     "median_pp": 0.1409,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "526050",
+     "b": "526000",
+     "days": 144,
+     "median_pp": 0.1438,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "520710",
+     "b": "513240",
+     "days": 125,
+     "median_pp": 0.1439,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "520710",
+     "b": "526000",
+     "days": 125,
+     "median_pp": 0.1599,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "513240",
      "b": "526000",
@@ -2245,20 +3163,21 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 3,
+   "basket_pairs": 6,
    "class": "MIXED",
    "label": "卫星ETF",
    "live": [
     "159206",
     "512630",
     "563230",
-    "563530"
+    "563530",
+    "563790"
    ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
    "n_tickers": 6,
-   "not_basket_pairs": 3,
+   "not_basket_pairs": 4,
    "pairs": [
     {
      "a": "563530",
@@ -2273,6 +3192,14 @@
      "b": "512630",
      "days": 254,
      "median_pp": 0.1014,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "563530",
+     "b": "563790",
+     "days": 220,
+     "median_pp": 0.1628,
      "state": "BASKET",
      "why": ""
     },
@@ -2294,6 +3221,14 @@
     },
     {
      "a": "563230",
+     "b": "563790",
+     "days": 220,
+     "median_pp": 0.1339,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "563230",
      "b": "159206",
      "days": 290,
      "median_pp": 0.3971,
@@ -2302,9 +3237,25 @@
     },
     {
      "a": "512630",
+     "b": "563790",
+     "days": 220,
+     "median_pp": 0.1505,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512630",
      "b": "159206",
      "days": 271,
      "median_pp": 0.374,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "563790",
+     "b": "159206",
+     "days": 220,
+     "median_pp": 0.437,
      "state": "NOT_BASKET",
      "why": ""
     }
@@ -2339,21 +3290,106 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 6,
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "农业ETF",
+   "live": [
+    "159825",
+    "516810"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 5,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "516810",
+     "b": "159825",
+     "days": 1184,
+     "median_pp": 0.1521,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "消费ETF",
+   "live": [
+    "159928",
+    "510630"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 5,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "159928",
+     "b": "510630",
+     "days": 3208,
+     "median_pp": 0.3278,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 10,
    "class": "ONE_BASKET",
    "label": "上证指数ETF",
    "live": [
     "510210",
     "510760",
+    "510910",
     "510980",
     "530060"
    ],
-   "n_live": 4,
-   "n_pairs": 6,
-   "n_priced": 6,
+   "n_live": 5,
+   "n_pairs": 10,
+   "n_priced": 10,
    "n_tickers": 5,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "510910",
+     "b": "530060",
+     "days": 123,
+     "median_pp": 0.1581,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510910",
+     "b": "510760",
+     "days": 123,
+     "median_pp": 0.1948,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510910",
+     "b": "510980",
+     "days": 123,
+     "median_pp": 0.1745,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "510910",
+     "b": "510210",
+     "days": 123,
+     "median_pp": 0.2037,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "530060",
      "b": "510760",
@@ -2407,12 +3443,38 @@
    "unpriced": []
   },
   {
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "医药ETF",
+   "live": [
+    "159929",
+    "512010"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 5,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "512010",
+     "b": "159929",
+     "days": 2749,
+     "median_pp": 0.3068,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "化工ETF",
+   "label": "新能源ETF",
    "live": [
-    "159870",
-    "516020"
+    "516090",
+    "516160"
    ],
    "n_live": 2,
    "n_pairs": 1,
@@ -2421,10 +3483,53 @@
    "not_basket_pairs": 0,
    "pairs": [
     {
+     "a": "516090",
+     "b": "516160",
+     "days": 1382,
+     "median_pp": 0.1652,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "化工ETF",
+   "live": [
+    "159870",
+    "516020",
+    "516120"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 5,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "516020",
+     "b": "516120",
+     "days": 1391,
+     "median_pp": 0.146,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
      "a": "516020",
      "b": "159870",
      "days": 1392,
      "median_pp": 0.1589,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "516120",
+     "b": "159870",
+     "days": 1391,
+     "median_pp": 0.1625,
      "state": "BASKET",
      "why": ""
     }
@@ -2476,24 +3581,41 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 1,
+   "basket_pairs": 3,
    "class": "ONE_BASKET",
    "label": "港股通互联网ETF",
    "live": [
     "513040",
-    "520650"
+    "520650",
+    "520910"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
    "n_tickers": 5,
    "not_basket_pairs": 0,
    "pairs": [
     {
      "a": "513040",
+     "b": "520910",
+     "days": 200,
+     "median_pp": 0.1771,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513040",
      "b": "520650",
      "days": 258,
      "median_pp": 0.1774,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "520910",
+     "b": "520650",
+     "days": 200,
+     "median_pp": 0.1803,
      "state": "BASKET",
      "why": ""
     }
@@ -2731,17 +3853,18 @@
   },
   {
    "basket_pairs": 1,
-   "class": "ONE_BASKET",
+   "class": "MIXED",
    "label": "港股通红利ETF",
    "live": [
     "513530",
-    "513820"
+    "513820",
+    "520900"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
    "n_tickers": 4,
-   "not_basket_pairs": 0,
+   "not_basket_pairs": 2,
    "pairs": [
     {
      "a": "513820",
@@ -2749,6 +3872,22 @@
      "days": 619,
      "median_pp": 0.1654,
      "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513820",
+     "b": "520900",
+     "days": 581,
+     "median_pp": 0.3871,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "513530",
+     "b": "520900",
+     "days": 581,
+     "median_pp": 0.3388,
+     "state": "NOT_BASKET",
      "why": ""
     }
    ],
@@ -2758,10 +3897,10 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "科创创业ETF",
+   "label": "A500",
    "live": [
-    "588380",
-    "588400"
+    "159339",
+    "159360"
    ],
    "n_live": 2,
    "n_pairs": 1,
@@ -2769,6 +3908,101 @@
    "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "159339",
+     "b": "159360",
+     "days": 487,
+     "median_pp": 0.1048,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "港股通科技ETF",
+   "live": [
+    "513150",
+    "520980"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "513150",
+     "b": "520980",
+     "days": 345,
+     "median_pp": 0.4034,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "医疗ETF",
+   "live": [
+    "159828",
+    "512170"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159828",
+     "b": "512170",
+     "days": 1425,
+     "median_pp": 0.1851,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "科创创业ETF",
+   "live": [
+    "588360",
+    "588380",
+    "588400"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "588360",
+     "b": "588380",
+     "days": 1311,
+     "median_pp": 0.16,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588360",
+     "b": "588400",
+     "days": 1311,
+     "median_pp": 0.1542,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "588380",
      "b": "588400",
@@ -2784,10 +4018,10 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
-   "label": "军工ETF",
+   "label": "金融科技ETF",
    "live": [
-    "512660",
-    "512680"
+    "516100",
+    "516860"
    ],
    "n_live": 2,
    "n_pairs": 1,
@@ -2795,6 +4029,154 @@
    "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "516860",
+     "b": "516100",
+     "days": 1249,
+     "median_pp": 0.1891,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "电网设备ETF",
+   "live": [
+    "560390",
+    "561380"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "561380",
+     "b": "560390",
+     "days": 184,
+     "median_pp": 0.1553,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "新能源车ETF",
+   "live": [
+    "515030",
+    "515700"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "515700",
+     "b": "515030",
+     "days": 1637,
+     "median_pp": 0.1357,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "云计算ETF",
+   "live": [
+    "516510",
+    "516630"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "516510",
+     "b": "516630",
+     "days": 1268,
+     "median_pp": 0.1534,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "科创医药ETF",
+   "live": [
+    "588130",
+    "588700"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "588130",
+     "b": "588700",
+     "days": 369,
+     "median_pp": 0.1878,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 6,
+   "class": "ONE_BASKET",
+   "label": "军工ETF",
+   "live": [
+    "512560",
+    "512660",
+    "512680",
+    "512810"
+   ],
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 6,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "512660",
+     "b": "512560",
+     "days": 2265,
+     "median_pp": 0.2033,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512660",
+     "b": "512810",
+     "days": 2494,
+     "median_pp": 0.1503,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "512660",
      "b": "512680",
@@ -2802,30 +4184,28 @@
      "median_pp": 0.1433,
      "state": "BASKET",
      "why": ""
-    }
-   ],
-   "partial": false,
-   "unpriced": []
-  },
-  {
-   "basket_pairs": 1,
-   "class": "ONE_BASKET",
-   "label": "中证1000ETF",
-   "live": [
-    "512100",
-    "560010"
-   ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
-   "n_tickers": 4,
-   "not_basket_pairs": 0,
-   "pairs": [
+    },
     {
-     "a": "512100",
-     "b": "560010",
-     "days": 1046,
-     "median_pp": 0.0737,
+     "a": "512560",
+     "b": "512810",
+     "days": 2265,
+     "median_pp": 0.1913,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512560",
+     "b": "512680",
+     "days": 2265,
+     "median_pp": 0.2082,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512810",
+     "b": "512680",
+     "days": 2462,
+     "median_pp": 0.1474,
      "state": "BASKET",
      "why": ""
     }
@@ -2834,19 +4214,172 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 1,
+   "basket_pairs": 6,
+   "class": "ONE_BASKET",
+   "label": "纳指ETF",
+   "live": [
+    "159941",
+    "513100",
+    "513110",
+    "513870"
+   ],
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 6,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "513870",
+     "b": "513100",
+     "days": 747,
+     "median_pp": 0.1699,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513870",
+     "b": "513110",
+     "days": 747,
+     "median_pp": 0.0962,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513870",
+     "b": "159941",
+     "days": 747,
+     "median_pp": 0.1771,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513100",
+     "b": "513110",
+     "days": 898,
+     "median_pp": 0.1703,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513100",
+     "b": "159941",
+     "days": 2766,
+     "median_pp": 0.195,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "513110",
+     "b": "159941",
+     "days": 898,
+     "median_pp": 0.1618,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 6,
+   "class": "ONE_BASKET",
+   "label": "中证1000ETF",
+   "live": [
+    "512100",
+    "516300",
+    "560010",
+    "560110"
+   ],
+   "n_live": 4,
+   "n_pairs": 6,
+   "n_priced": 6,
+   "n_tickers": 4,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "512100",
+     "b": "516300",
+     "days": 1379,
+     "median_pp": 0.1438,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512100",
+     "b": "560010",
+     "days": 1046,
+     "median_pp": 0.0737,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "512100",
+     "b": "560110",
+     "days": 1045,
+     "median_pp": 0.1165,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "516300",
+     "b": "560010",
+     "days": 1047,
+     "median_pp": 0.1161,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "516300",
+     "b": "560110",
+     "days": 1046,
+     "median_pp": 0.1379,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560010",
+     "b": "560110",
+     "days": 1045,
+     "median_pp": 0.112,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
    "class": "ONE_BASKET",
    "label": "科创成长ETF",
    "live": [
     "588020",
-    "588110"
+    "588110",
+    "589700"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
    "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
+    {
+     "a": "589700",
+     "b": "588110",
+     "days": 364,
+     "median_pp": 0.191,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "589700",
+     "b": "588020",
+     "days": 364,
+     "median_pp": 0.1755,
+     "state": "BASKET",
+     "why": ""
+    },
     {
      "a": "588110",
      "b": "588020",
@@ -2860,16 +4393,17 @@
    "unpriced": []
   },
   {
-   "basket_pairs": 1,
+   "basket_pairs": 3,
    "class": "ONE_BASKET",
    "label": "科创新材料ETF",
    "live": [
     "588010",
-    "588160"
+    "588160",
+    "589180"
    ],
-   "n_live": 2,
-   "n_pairs": 1,
-   "n_priced": 1,
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
    "n_tickers": 4,
    "not_basket_pairs": 0,
    "pairs": [
@@ -2878,6 +4412,22 @@
      "b": "588010",
      "days": 995,
      "median_pp": 0.1737,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588160",
+     "b": "589180",
+     "days": 357,
+     "median_pp": 0.2095,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588010",
+     "b": "589180",
+     "days": 357,
+     "median_pp": 0.1871,
      "state": "BASKET",
      "why": ""
     }
@@ -2912,12 +4462,38 @@
    "unpriced": []
   },
   {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "央企红利ETF",
+   "live": [
+    "560700",
+    "561580"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "561580",
+     "b": "560700",
+     "days": 846,
+     "median_pp": 0.2322,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
    "basket_pairs": 0,
    "class": "NOT_A_BASKET",
-   "label": "港股通央企红利ETF",
+   "label": "港股通金融ETF",
    "live": [
-    "513910",
-    "520660"
+    "513140",
+    "513190"
    ],
    "n_live": 2,
    "n_pairs": 1,
@@ -2926,11 +4502,158 @@
    "not_basket_pairs": 1,
    "pairs": [
     {
+     "a": "513190",
+     "b": "513140",
+     "days": 763,
+     "median_pp": 0.3338,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "沪深300增强ETF",
+   "live": [
+    "561300",
+    "561990"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "561990",
+     "b": "561300",
+     "days": 1205,
+     "median_pp": 0.2021,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "MIXED",
+   "label": "港股通央企红利ETF",
+   "live": [
+    "513910",
+    "513920",
+    "520660"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 2,
+   "pairs": [
+    {
      "a": "520660",
      "b": "513910",
      "days": 581,
      "median_pp": 0.3582,
      "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "520660",
+     "b": "513920",
+     "days": 581,
+     "median_pp": 0.4453,
+     "state": "NOT_BASKET",
+     "why": ""
+    },
+    {
+     "a": "513910",
+     "b": "513920",
+     "days": 667,
+     "median_pp": 0.2571,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 0,
+   "class": "NOT_A_BASKET",
+   "label": "有色ETF",
+   "live": [
+    "159980",
+    "512940"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 1,
+   "pairs": [
+    {
+     "a": "159980",
+     "b": "512940",
+     "days": 188,
+     "median_pp": 1.4395,
+     "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "港股通消费ETF",
+   "live": [
+    "513070",
+    "513230"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "513230",
+     "b": "513070",
+     "days": 1137,
+     "median_pp": 0.1732,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "恒生ETF",
+   "live": [
+    "159920",
+    "513660"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "513660",
+     "b": "159920",
+     "days": 2876,
+     "median_pp": 0.1617,
+     "state": "BASKET",
      "why": ""
     }
    ],
@@ -3007,6 +4730,92 @@
    "unpriced": []
   },
   {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "传媒ETF",
+   "live": [
+    "159805",
+    "512980",
+    "516190"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "516190",
+     "b": "159805",
+     "days": 1258,
+     "median_pp": 0.2776,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "516190",
+     "b": "512980",
+     "days": 1258,
+     "median_pp": 0.2696,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159805",
+     "b": "512980",
+     "days": 1606,
+     "median_pp": 0.1817,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "科创50增强ETF",
+   "live": [
+    "588370",
+    "588450",
+    "588460"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "588370",
+     "b": "588460",
+     "days": 945,
+     "median_pp": 0.2841,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588370",
+     "b": "588450",
+     "days": 615,
+     "median_pp": 0.2653,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "588460",
+     "b": "588450",
+     "days": 615,
+     "median_pp": 0.2886,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
    "basket_pairs": 0,
    "class": "NOT_A_BASKET",
    "label": "通信ETF",
@@ -3043,6 +4852,92 @@
      "days": 1730,
      "median_pp": 0.4554,
      "state": "NOT_BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "机器人ETF",
+   "live": [
+    "560770",
+    "562360",
+    "562500"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "562500",
+     "b": "560770",
+     "days": 302,
+     "median_pp": 0.1109,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "562500",
+     "b": "562360",
+     "days": 1192,
+     "median_pp": 0.164,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "560770",
+     "b": "562360",
+     "days": 302,
+     "median_pp": 0.1255,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 3,
+   "class": "ONE_BASKET",
+   "label": "稀土ETF",
+   "live": [
+    "159713",
+    "516150",
+    "516780"
+   ],
+   "n_live": 3,
+   "n_pairs": 3,
+   "n_priced": 3,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "516780",
+     "b": "159713",
+     "days": 1282,
+     "median_pp": 0.154,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "516780",
+     "b": "516150",
+     "days": 1385,
+     "median_pp": 0.1425,
+     "state": "BASKET",
+     "why": ""
+    },
+    {
+     "a": "159713",
+     "b": "516150",
+     "days": 1282,
+     "median_pp": 0.1623,
+     "state": "BASKET",
      "why": ""
     }
    ],
@@ -3095,6 +4990,32 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
+   "label": "恒生生物科技ETF",
+   "live": [
+    "513280",
+    "513930"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "513930",
+     "b": "513280",
+     "days": 174,
+     "median_pp": 0.1362,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
    "label": "游戏ETF",
    "live": [
     "159869",
@@ -3111,6 +5032,84 @@
      "b": "159869",
      "days": 1393,
      "median_pp": 0.1433,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "科创新能源ETF",
+   "live": [
+    "588830",
+    "589960"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "588830",
+     "b": "589960",
+     "days": 287,
+     "median_pp": 0.1333,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "大数据ETF",
+   "live": [
+    "515400",
+    "516000"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 3,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "516000",
+     "b": "515400",
+     "days": 1397,
+     "median_pp": 0.1949,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "绿色电力ETF",
+   "live": [
+    "561170",
+    "562960"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "562960",
+     "b": "561170",
+     "days": 882,
+     "median_pp": 0.1685,
      "state": "BASKET",
      "why": ""
     }
@@ -3173,6 +5172,32 @@
   {
    "basket_pairs": 1,
    "class": "ONE_BASKET",
+   "label": "沙特ETF",
+   "live": [
+    "159329",
+    "520830"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "520830",
+     "b": "159329",
+     "days": 572,
+     "median_pp": 0.188,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
    "label": "影视ETF",
    "live": [
     "159855",
@@ -3189,6 +5214,32 @@
      "b": "159855",
      "days": 1230,
      "median_pp": 0.2208,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "旅游ETF",
+   "live": [
+    "159766",
+    "562510"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "159766",
+     "b": "562510",
+     "days": 1191,
+     "median_pp": 0.1462,
      "state": "BASKET",
      "why": ""
     }
@@ -3267,6 +5318,84 @@
      "b": "513030",
      "days": 622,
      "median_pp": 0.191,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "电子ETF",
+   "live": [
+    "159997",
+    "515260"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "515260",
+     "b": "159997",
+     "days": 1536,
+     "median_pp": 0.2288,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "标普500ETF",
+   "live": [
+    "513500",
+    "513650"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "513500",
+     "b": "513650",
+     "days": 887,
+     "median_pp": 0.1746,
+     "state": "BASKET",
+     "why": ""
+    }
+   ],
+   "partial": false,
+   "unpriced": []
+  },
+  {
+   "basket_pairs": 1,
+   "class": "ONE_BASKET",
+   "label": "房地产ETF",
+   "live": [
+    "512200",
+    "515060"
+   ],
+   "n_live": 2,
+   "n_pairs": 1,
+   "n_priced": 1,
+   "n_tickers": 2,
+   "not_basket_pairs": 0,
+   "pairs": [
+    {
+     "a": "515060",
+     "b": "512200",
+     "days": 1674,
+     "median_pp": 0.1858,
      "state": "BASKET",
      "why": ""
     }
@@ -3460,6 +5589,48 @@
  "groups": [
   {
    "labels": [
+    "沙特ETF"
+   ],
+   "members": [
+    "159329",
+    "520830"
+   ],
+   "money": {
+    "cheapest": "159329",
+    "cheapest_premium_pp": -0.6049,
+    "cost_cny": 689.0,
+    "dearest": "520830",
+    "dearest_premium_pp": 0.0841,
+    "material": true,
+    "spread_pp": 0.689
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "A500"
+   ],
+   "members": [
+    "159339",
+    "159360"
+   ],
+   "money": {
+    "cheapest": "159360",
+    "cheapest_premium_pp": -0.8085,
+    "cost_cny": 817.9,
+    "dearest": "159339",
+    "dearest_premium_pp": 0.0094,
+    "material": true,
+    "spread_pp": 0.8179
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
     "德国ETF"
    ],
    "members": [
@@ -3468,12 +5639,12 @@
    ],
    "money": {
     "cheapest": "159561",
-    "cheapest_premium_pp": -1.0866,
-    "cost_cny": 127.2,
+    "cheapest_premium_pp": -0.3856,
+    "cost_cny": 15.1,
     "dearest": "513030",
-    "dearest_premium_pp": -0.9594,
+    "dearest_premium_pp": -0.3705,
     "material": false,
-    "spread_pp": 0.1272
+    "spread_pp": 0.0151
    },
    "n": 2,
    "state": "GROUP",
@@ -3488,13 +5659,120 @@
     "561560"
    ],
    "money": {
-    "cheapest": "159611",
-    "cheapest_premium_pp": -0.0097,
-    "cost_cny": 49.6,
-    "dearest": "561560",
-    "dearest_premium_pp": 0.0399,
+    "cheapest": "561560",
+    "cheapest_premium_pp": -0.1749,
+    "cost_cny": 116.9,
+    "dearest": "159611",
+    "dearest_premium_pp": -0.0579,
     "material": false,
-    "spread_pp": 0.0496
+    "spread_pp": 0.1169
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "稀土ETF"
+   ],
+   "members": [
+    "159713",
+    "516150",
+    "516780"
+   ],
+   "money": {
+    "cheapest": "159713",
+    "cheapest_premium_pp": 1.1692,
+    "cost_cny": 56.5,
+    "dearest": "516780",
+    "dearest_premium_pp": 1.2257,
+    "material": false,
+    "spread_pp": 0.0565
+   },
+   "n": 3,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "旅游ETF"
+   ],
+   "members": [
+    "159766",
+    "562510"
+   ],
+   "money": {
+    "cheapest": "159766",
+    "cheapest_premium_pp": -0.1344,
+    "cost_cny": 59.0,
+    "dearest": "562510",
+    "dearest_premium_pp": -0.0754,
+    "material": false,
+    "spread_pp": 0.059
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "传媒ETF"
+   ],
+   "members": [
+    "159805",
+    "512980",
+    "516190"
+   ],
+   "money": {
+    "cheapest": "512980",
+    "cheapest_premium_pp": -0.1067,
+    "cost_cny": 73.7,
+    "dearest": "516190",
+    "dearest_premium_pp": -0.033,
+    "material": false,
+    "spread_pp": 0.0737
+   },
+   "n": 3,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "农业ETF"
+   ],
+   "members": [
+    "159825",
+    "516810"
+   ],
+   "money": {
+    "cheapest": "159825",
+    "cheapest_premium_pp": 0.0285,
+    "cost_cny": 150.7,
+    "dearest": "516810",
+    "dearest_premium_pp": 0.1791,
+    "material": false,
+    "spread_pp": 0.1507
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "医疗ETF"
+   ],
+   "members": [
+    "159828",
+    "512170"
+   ],
+   "money": {
+    "cheapest": "512170",
+    "cheapest_premium_pp": -0.1809,
+    "cost_cny": 84.2,
+    "dearest": "159828",
+    "dearest_premium_pp": -0.0968,
+    "material": false,
+    "spread_pp": 0.0842
    },
    "n": 2,
    "state": "GROUP",
@@ -3510,13 +5788,13 @@
     "518680"
    ],
    "money": {
-    "cheapest": "159834",
-    "cheapest_premium_pp": -1.8614,
-    "cost_cny": 3.6,
+    "cheapest": "518680",
+    "cheapest_premium_pp": -0.874,
+    "cost_cny": 22.8,
     "dearest": "518600",
-    "dearest_premium_pp": -1.8578,
+    "dearest_premium_pp": -0.8512,
     "material": false,
-    "spread_pp": 0.0036
+    "spread_pp": 0.0228
    },
    "n": 3,
    "state": "GROUP",
@@ -3529,18 +5807,22 @@
    "members": [
     "159841",
     "512570",
-    "512880"
+    "512880",
+    "512900",
+    "515010",
+    "515850",
+    "560090"
    ],
    "money": {
-    "cheapest": "512880",
-    "cheapest_premium_pp": 0.0,
-    "cost_cny": 80.3,
-    "dearest": "512570",
-    "dearest_premium_pp": 0.0803,
+    "cheapest": "159841",
+    "cheapest_premium_pp": -0.1454,
+    "cost_cny": 114.9,
+    "dearest": "512880",
+    "dearest_premium_pp": -0.0304,
     "material": false,
-    "spread_pp": 0.0803
+    "spread_pp": 0.1149
    },
-   "n": 3,
+   "n": 7,
    "state": "GROUP",
    "why": ""
   },
@@ -3553,13 +5835,13 @@
     "512000"
    ],
    "money": {
-    "cheapest": "159842",
-    "cheapest_premium_pp": -0.1378,
-    "cost_cny": 306.9,
-    "dearest": "512000",
-    "dearest_premium_pp": 0.1691,
+    "cheapest": "512000",
+    "cheapest_premium_pp": -0.1907,
+    "cost_cny": 10.0,
+    "dearest": "159842",
+    "dearest_premium_pp": -0.1807,
     "material": false,
-    "spread_pp": 0.3069
+    "spread_pp": 0.01
    },
    "n": 2,
    "state": "GROUP",
@@ -3576,12 +5858,12 @@
    ],
    "money": {
     "cheapest": "515230",
-    "cheapest_premium_pp": -0.1254,
-    "cost_cny": 316.3,
-    "dearest": "159852",
-    "dearest_premium_pp": 0.1908,
+    "cheapest_premium_pp": -0.0802,
+    "cost_cny": 344.0,
+    "dearest": "562930",
+    "dearest_premium_pp": 0.2639,
     "material": false,
-    "spread_pp": 0.3163
+    "spread_pp": 0.344
    },
    "n": 3,
    "state": "GROUP",
@@ -3596,15 +5878,37 @@
     "516620"
    ],
    "money": {
-    "cheapest": "159855",
-    "cheapest_premium_pp": 0.0854,
-    "cost_cny": 304.0,
-    "dearest": "516620",
-    "dearest_premium_pp": 0.3894,
+    "cheapest": "516620",
+    "cheapest_premium_pp": 0.0,
+    "cost_cny": 238.4,
+    "dearest": "159855",
+    "dearest_premium_pp": 0.2384,
     "material": false,
-    "spread_pp": 0.304
+    "spread_pp": 0.2384
    },
    "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "光伏ETF"
+   ],
+   "members": [
+    "159857",
+    "515370",
+    "515790"
+   ],
+   "money": {
+    "cheapest": "515370",
+    "cheapest_premium_pp": -0.1413,
+    "cost_cny": 123.7,
+    "dearest": "159857",
+    "dearest_premium_pp": -0.0176,
+    "material": false,
+    "spread_pp": 0.1237
+   },
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -3618,12 +5922,12 @@
    ],
    "money": {
     "cheapest": "159866",
-    "cheapest_premium_pp": 2.7481,
-    "cost_cny": 768.2,
+    "cheapest_premium_pp": 2.342,
+    "cost_cny": 1284.2,
     "dearest": "513520",
-    "dearest_premium_pp": 3.5163,
+    "dearest_premium_pp": 3.6261,
     "material": true,
-    "spread_pp": 0.7682
+    "spread_pp": 1.2842
    },
    "n": 2,
    "state": "GROUP",
@@ -3639,12 +5943,12 @@
    ],
    "money": {
     "cheapest": "516010",
-    "cheapest_premium_pp": -0.0643,
-    "cost_cny": 96.3,
+    "cheapest_premium_pp": -0.0655,
+    "cost_cny": 33.0,
     "dearest": "159869",
-    "dearest_premium_pp": 0.0319,
+    "dearest_premium_pp": -0.0325,
     "material": false,
-    "spread_pp": 0.0963
+    "spread_pp": 0.033
    },
    "n": 2,
    "state": "GROUP",
@@ -3656,18 +5960,19 @@
    ],
    "members": [
     "159870",
-    "516020"
+    "516020",
+    "516120"
    ],
    "money": {
     "cheapest": "516020",
-    "cheapest_premium_pp": -0.1422,
-    "cost_cny": 96.7,
+    "cheapest_premium_pp": -0.1856,
+    "cost_cny": 33.0,
     "dearest": "159870",
-    "dearest_premium_pp": -0.0456,
+    "dearest_premium_pp": -0.1527,
     "material": false,
-    "spread_pp": 0.0967
+    "spread_pp": 0.033
    },
-   "n": 2,
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -3685,14 +5990,35 @@
    ],
    "money": {
     "cheapest": "515020",
-    "cheapest_premium_pp": -0.4029,
-    "cost_cny": 595.0,
+    "cheapest_premium_pp": -0.0771,
+    "cost_cny": 310.4,
     "dearest": "515290",
-    "dearest_premium_pp": 0.1921,
-    "material": true,
-    "spread_pp": 0.595
+    "dearest_premium_pp": 0.2332,
+    "material": false,
+    "spread_pp": 0.3104
    },
    "n": 6,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "恒生ETF"
+   ],
+   "members": [
+    "159920",
+    "513660"
+   ],
+   "money": {
+    "cheapest": "159920",
+    "cheapest_premium_pp": -0.9399,
+    "cost_cny": 64.4,
+    "dearest": "513660",
+    "dearest_premium_pp": -0.8755,
+    "material": false,
+    "spread_pp": 0.0644
+   },
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -3708,15 +6034,38 @@
     "518880"
    ],
    "money": {
-    "cheapest": "159934",
-    "cheapest_premium_pp": -2.1423,
-    "cost_cny": 41.9,
-    "dearest": "518800",
-    "dearest_premium_pp": -2.1004,
+    "cheapest": "518800",
+    "cheapest_premium_pp": -1.148,
+    "cost_cny": 43.8,
+    "dearest": "518660",
+    "dearest_premium_pp": -1.1042,
     "material": false,
-    "spread_pp": 0.0419
+    "spread_pp": 0.0438
    },
    "n": 5,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "纳指ETF"
+   ],
+   "members": [
+    "159941",
+    "513100",
+    "513110",
+    "513870"
+   ],
+   "money": {
+    "cheapest": "513110",
+    "cheapest_premium_pp": 13.8239,
+    "cost_cny": 5454.8,
+    "dearest": "513100",
+    "dearest_premium_pp": 19.2786,
+    "material": true,
+    "spread_pp": 5.4548
+   },
+   "n": 4,
    "state": "GROUP",
    "why": ""
   },
@@ -3732,15 +6081,36 @@
     "516920"
    ],
    "money": {
-    "cheapest": "516920",
-    "cheapest_premium_pp": -1.2785,
-    "cost_cny": 1212.5,
-    "dearest": "516350",
-    "dearest_premium_pp": -0.0659,
+    "cheapest": "516350",
+    "cheapest_premium_pp": -2.9499,
+    "cost_cny": 3194.4,
+    "dearest": "516920",
+    "dearest_premium_pp": 0.2445,
     "material": true,
-    "spread_pp": 1.2125
+    "spread_pp": 3.1944
    },
    "n": 5,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "电子ETF"
+   ],
+   "members": [
+    "159997",
+    "515260"
+   ],
+   "money": {
+    "cheapest": "159997",
+    "cheapest_premium_pp": -0.0245,
+    "cost_cny": 283.9,
+    "dearest": "515260",
+    "dearest_premium_pp": 0.2594,
+    "material": false,
+    "spread_pp": 0.2839
+   },
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -3754,12 +6124,12 @@
    ],
    "money": {
     "cheapest": "510100",
-    "cheapest_premium_pp": -0.0515,
-    "cost_cny": 17.7,
+    "cheapest_premium_pp": -0.0754,
+    "cost_cny": 149.6,
     "dearest": "510050",
-    "dearest_premium_pp": -0.0339,
+    "dearest_premium_pp": 0.0743,
     "material": false,
-    "spread_pp": 0.0177
+    "spread_pp": 0.1496
    },
    "n": 2,
    "state": "GROUP",
@@ -3772,19 +6142,20 @@
    "members": [
     "510210",
     "510760",
+    "510910",
     "510980",
     "530060"
    ],
    "money": {
-    "cheapest": "530060",
-    "cheapest_premium_pp": -0.1614,
-    "cost_cny": 232.0,
-    "dearest": "510760",
-    "dearest_premium_pp": 0.0706,
+    "cheapest": "510210",
+    "cheapest_premium_pp": -0.0526,
+    "cost_cny": 90.9,
+    "dearest": "510980",
+    "dearest_premium_pp": 0.0383,
     "material": false,
-    "spread_pp": 0.232
+    "spread_pp": 0.0909
    },
-   "n": 4,
+   "n": 5,
    "state": "GROUP",
    "why": ""
   },
@@ -3796,18 +6167,19 @@
     "510300",
     "510310",
     "510330",
+    "510360",
     "515390"
    ],
    "money": {
-    "cheapest": "510300",
-    "cheapest_premium_pp": -0.1031,
-    "cost_cny": 86.6,
+    "cheapest": "510360",
+    "cheapest_premium_pp": -0.132,
+    "cost_cny": 239.1,
     "dearest": "515390",
-    "dearest_premium_pp": -0.0164,
+    "dearest_premium_pp": 0.1071,
     "material": false,
-    "spread_pp": 0.0866
+    "spread_pp": 0.2391
    },
-   "n": 4,
+   "n": 5,
    "state": "GROUP",
    "why": ""
   },
@@ -3819,18 +6191,19 @@
     "510500",
     "510510",
     "510580",
+    "510590",
     "512500"
    ],
    "money": {
-    "cheapest": "510580",
-    "cheapest_premium_pp": -0.1782,
-    "cost_cny": 49.6,
-    "dearest": "510500",
-    "dearest_premium_pp": -0.1286,
-    "material": false,
-    "spread_pp": 0.0496
+    "cheapest": "512500",
+    "cheapest_premium_pp": -1.26,
+    "cost_cny": 1184.7,
+    "dearest": "510510",
+    "dearest_premium_pp": -0.0753,
+    "material": true,
+    "spread_pp": 1.1847
    },
-   "n": 4,
+   "n": 5,
    "state": "GROUP",
    "why": ""
   },
@@ -3844,12 +6217,12 @@
    ],
    "money": {
     "cheapest": "510880",
-    "cheapest_premium_pp": 0.0591,
-    "cost_cny": 73.8,
+    "cheapest_premium_pp": -0.0059,
+    "cost_cny": 35.3,
     "dearest": "515180",
-    "dearest_premium_pp": 0.1329,
+    "dearest_premium_pp": 0.0294,
     "material": false,
-    "spread_pp": 0.0738
+    "spread_pp": 0.0353
    },
    "n": 2,
    "state": "GROUP",
@@ -3857,9 +6230,23 @@
   },
   {
    "labels": [
+    "货币ETF"
+   ],
+   "members": [
+    "511620",
+    "511700"
+   ],
+   "money": null,
+   "n": 2,
+   "state": "GROUP",
+   "why": "premium unobservable for at least two members"
+  },
+  {
+   "labels": [
     "A500ETF"
    ],
    "members": [
+    "512020",
     "512050",
     "560610",
     "563220",
@@ -3868,15 +6255,15 @@
     "563880"
    ],
    "money": {
-    "cheapest": "560610",
-    "cheapest_premium_pp": -0.1174,
-    "cost_cny": 72.0,
-    "dearest": "563220",
-    "dearest_premium_pp": -0.0454,
-    "material": false,
-    "spread_pp": 0.072
+    "cheapest": "563360",
+    "cheapest_premium_pp": -0.9362,
+    "cost_cny": 983.9,
+    "dearest": "512050",
+    "dearest_premium_pp": 0.0477,
+    "material": true,
+    "spread_pp": 0.9839
    },
-   "n": 6,
+   "n": 7,
    "state": "GROUP",
    "why": ""
   },
@@ -3886,16 +6273,39 @@
    ],
    "members": [
     "512100",
-    "560010"
+    "516300",
+    "560010",
+    "560110"
    ],
    "money": {
-    "cheapest": "512100",
-    "cheapest_premium_pp": -0.251,
-    "cost_cny": 25.2,
-    "dearest": "560010",
-    "dearest_premium_pp": -0.2258,
+    "cheapest": "516300",
+    "cheapest_premium_pp": -1.063,
+    "cost_cny": 988.4,
+    "dearest": "560110",
+    "dearest_premium_pp": -0.0746,
+    "material": true,
+    "spread_pp": 0.9884
+   },
+   "n": 4,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "房地产ETF"
+   ],
+   "members": [
+    "512200",
+    "515060"
+   ],
+   "money": {
+    "cheapest": "515060",
+    "cheapest_premium_pp": 0.0195,
+    "cost_cny": 55.7,
+    "dearest": "512200",
+    "dearest_premium_pp": 0.0752,
     "material": false,
-    "spread_pp": 0.0252
+    "spread_pp": 0.0557
    },
    "n": 2,
    "state": "GROUP",
@@ -3911,14 +6321,37 @@
    ],
    "money": {
     "cheapest": "512400",
-    "cheapest_premium_pp": -0.4671,
-    "cost_cny": 312.3,
+    "cheapest_premium_pp": 0.0,
+    "cost_cny": 189.3,
     "dearest": "516650",
-    "dearest_premium_pp": -0.1549,
+    "dearest_premium_pp": 0.1893,
     "material": false,
-    "spread_pp": 0.3123
+    "spread_pp": 0.1893
    },
    "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "军工ETF"
+   ],
+   "members": [
+    "512560",
+    "512660",
+    "512680",
+    "512810"
+   ],
+   "money": {
+    "cheapest": "512660",
+    "cheapest_premium_pp": -0.1856,
+    "cost_cny": 316.1,
+    "dearest": "512560",
+    "dearest_premium_pp": 0.1305,
+    "material": false,
+    "spread_pp": 0.3161
+   },
+   "n": 4,
    "state": "GROUP",
    "why": ""
   },
@@ -3929,39 +6362,19 @@
    "members": [
     "512630",
     "563230",
-    "563530"
+    "563530",
+    "563790"
    ],
    "money": {
-    "cheapest": "563530",
-    "cheapest_premium_pp": -0.7659,
-    "cost_cny": 66.0,
+    "cheapest": "563790",
+    "cheapest_premium_pp": -0.3143,
+    "cost_cny": 314.3,
     "dearest": "512630",
-    "dearest_premium_pp": -0.6999,
+    "dearest_premium_pp": 0.0,
     "material": false,
-    "spread_pp": 0.066
+    "spread_pp": 0.3143
    },
-   "n": 3,
-   "state": "GROUP",
-   "why": ""
-  },
-  {
-   "labels": [
-    "军工ETF"
-   ],
-   "members": [
-    "512660",
-    "512680"
-   ],
-   "money": {
-    "cheapest": "512680",
-    "cheapest_premium_pp": -0.3266,
-    "cost_cny": 42.6,
-    "dearest": "512660",
-    "dearest_premium_pp": -0.284,
-    "material": false,
-    "spread_pp": 0.0426
-   },
-   "n": 2,
+   "n": 4,
    "state": "GROUP",
    "why": ""
   },
@@ -3974,13 +6387,13 @@
     "563020"
    ],
    "money": {
-    "cheapest": "563020",
-    "cheapest_premium_pp": 0.1151,
-    "cost_cny": 22.1,
-    "dearest": "512890",
-    "dearest_premium_pp": 0.1372,
+    "cheapest": "512890",
+    "cheapest_premium_pp": 0.0161,
+    "cost_cny": 270.5,
+    "dearest": "563020",
+    "dearest_premium_pp": 0.2865,
     "material": false,
-    "spread_pp": 0.0221
+    "spread_pp": 0.2705
    },
    "n": 2,
    "state": "GROUP",
@@ -3996,12 +6409,12 @@
    ],
    "money": {
     "cheapest": "513880",
-    "cheapest_premium_pp": 0.7899,
-    "cost_cny": 2024.6,
+    "cheapest_premium_pp": 1.4933,
+    "cost_cny": 1790.9,
     "dearest": "513000",
-    "dearest_premium_pp": 2.8145,
+    "dearest_premium_pp": 3.2842,
     "material": true,
-    "spread_pp": 2.0246
+    "spread_pp": 1.7909
    },
    "n": 2,
    "state": "GROUP",
@@ -4023,12 +6436,12 @@
    ],
    "money": {
     "cheapest": "513380",
-    "cheapest_premium_pp": -2.9708,
-    "cost_cny": 2648.6,
+    "cheapest_premium_pp": -3.4499,
+    "cost_cny": 2993.1,
     "dearest": "520920",
-    "dearest_premium_pp": -0.3222,
+    "dearest_premium_pp": -0.4568,
     "material": true,
-    "spread_pp": 2.6486
+    "spread_pp": 2.9931
    },
    "n": 8,
    "state": "GROUP",
@@ -4040,16 +6453,38 @@
    ],
    "members": [
     "513040",
-    "520650"
+    "520650",
+    "520910"
    ],
    "money": {
-    "cheapest": "513040",
-    "cheapest_premium_pp": -0.8621,
-    "cost_cny": 130.6,
-    "dearest": "520650",
-    "dearest_premium_pp": -0.7315,
+    "cheapest": "520910",
+    "cheapest_premium_pp": -0.8085,
+    "cost_cny": 161.4,
+    "dearest": "513040",
+    "dearest_premium_pp": -0.6471,
     "material": false,
-    "spread_pp": 0.1306
+    "spread_pp": 0.1614
+   },
+   "n": 3,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "港股通消费ETF"
+   ],
+   "members": [
+    "513070",
+    "513230"
+   ],
+   "money": {
+    "cheapest": "513070",
+    "cheapest_premium_pp": -0.9964,
+    "cost_cny": 8.6,
+    "dearest": "513230",
+    "dearest_premium_pp": -0.9878,
+    "material": false,
+    "spread_pp": 0.0086
    },
    "n": 2,
    "state": "GROUP",
@@ -4065,12 +6500,12 @@
    ],
    "money": {
     "cheapest": "513200",
-    "cheapest_premium_pp": 0.0,
-    "cost_cny": 66.5,
+    "cheapest_premium_pp": -1.6167,
+    "cost_cny": 355.5,
     "dearest": "513700",
-    "dearest_premium_pp": 0.0665,
+    "dearest_premium_pp": -1.2612,
     "material": false,
-    "spread_pp": 0.0665
+    "spread_pp": 0.3555
    },
    "n": 2,
    "state": "GROUP",
@@ -4082,16 +6517,60 @@
    ],
    "members": [
     "513240",
-    "526000"
+    "520710",
+    "526000",
+    "526050"
    ],
    "money": {
-    "cheapest": "526000",
-    "cheapest_premium_pp": -2.0399,
-    "cost_cny": 163.7,
+    "cheapest": "520710",
+    "cheapest_premium_pp": -1.2016,
+    "cost_cny": 678.7,
     "dearest": "513240",
-    "dearest_premium_pp": -1.8763,
-    "material": false,
-    "spread_pp": 0.1637
+    "dearest_premium_pp": -0.5229,
+    "material": true,
+    "spread_pp": 0.6787
+   },
+   "n": 4,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "恒生生物科技ETF"
+   ],
+   "members": [
+    "513280",
+    "513930"
+   ],
+   "money": {
+    "cheapest": "513280",
+    "cheapest_premium_pp": -1.2876,
+    "cost_cny": 619.9,
+    "dearest": "513930",
+    "dearest_premium_pp": -0.6677,
+    "material": true,
+    "spread_pp": 0.6199
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "标普500ETF"
+   ],
+   "members": [
+    "513500",
+    "513650"
+   ],
+   "money": {
+    "cheapest": "513650",
+    "cheapest_premium_pp": 6.9108,
+    "cost_cny": 1718.9,
+    "dearest": "513500",
+    "dearest_premium_pp": 8.6297,
+    "material": true,
+    "spread_pp": 1.7189
    },
    "n": 2,
    "state": "GROUP",
@@ -4107,12 +6586,54 @@
    ],
    "money": {
     "cheapest": "513820",
-    "cheapest_premium_pp": -0.9148,
-    "cost_cny": 201.7,
+    "cheapest_premium_pp": -1.043,
+    "cost_cny": 268.9,
     "dearest": "513530",
-    "dearest_premium_pp": -0.713,
+    "dearest_premium_pp": -0.7741,
     "material": false,
-    "spread_pp": 0.2017
+    "spread_pp": 0.2689
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "港股通央企红利ETF"
+   ],
+   "members": [
+    "513910",
+    "513920"
+   ],
+   "money": {
+    "cheapest": "513910",
+    "cheapest_premium_pp": -0.8185,
+    "cost_cny": 25.9,
+    "dearest": "513920",
+    "dearest_premium_pp": -0.7926,
+    "material": false,
+    "spread_pp": 0.0259
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "新能源车ETF"
+   ],
+   "members": [
+    "515030",
+    "515700"
+   ],
+   "money": {
+    "cheapest": "515700",
+    "cheapest_premium_pp": -0.1896,
+    "cost_cny": 165.7,
+    "dearest": "515030",
+    "dearest_premium_pp": -0.0238,
+    "material": false,
+    "spread_pp": 0.1657
    },
    "n": 2,
    "state": "GROUP",
@@ -4128,14 +6649,183 @@
    ],
    "money": {
     "cheapest": "516080",
-    "cheapest_premium_pp": 0.0155,
-    "cost_cny": 34.2,
+    "cheapest_premium_pp": -0.126,
+    "cost_cny": 92.4,
     "dearest": "515120",
-    "dearest_premium_pp": 0.0498,
+    "dearest_premium_pp": -0.0337,
     "material": false,
-    "spread_pp": 0.0342
+    "spread_pp": 0.0924
    },
    "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "大数据ETF"
+   ],
+   "members": [
+    "515400",
+    "516000"
+   ],
+   "money": {
+    "cheapest": "516000",
+    "cheapest_premium_pp": -0.1986,
+    "cost_cny": 280.6,
+    "dearest": "515400",
+    "dearest_premium_pp": 0.082,
+    "material": false,
+    "spread_pp": 0.2806
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "工程机械ETF"
+   ],
+   "members": [
+    "515970",
+    "560280"
+   ],
+   "money": {
+    "cheapest": "560280",
+    "cheapest_premium_pp": -0.1192,
+    "cost_cny": 66.0,
+    "dearest": "515970",
+    "dearest_premium_pp": -0.0532,
+    "material": false,
+    "spread_pp": 0.066
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "新能源ETF"
+   ],
+   "members": [
+    "516090",
+    "516160"
+   ],
+   "money": {
+    "cheapest": "516090",
+    "cheapest_premium_pp": -0.0264,
+    "cost_cny": 0.1,
+    "dearest": "516160",
+    "dearest_premium_pp": -0.0263,
+    "material": false,
+    "spread_pp": 0.0001
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "金融科技ETF"
+   ],
+   "members": [
+    "516100",
+    "516860"
+   ],
+   "money": {
+    "cheapest": "516860",
+    "cheapest_premium_pp": -0.0105,
+    "cost_cny": 53.9,
+    "dearest": "516100",
+    "dearest_premium_pp": 0.0434,
+    "material": false,
+    "spread_pp": 0.0539
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "云计算ETF"
+   ],
+   "members": [
+    "516510",
+    "516630"
+   ],
+   "money": {
+    "cheapest": "516510",
+    "cheapest_premium_pp": -0.1576,
+    "cost_cny": 113.7,
+    "dearest": "516630",
+    "dearest_premium_pp": -0.0439,
+    "material": false,
+    "spread_pp": 0.1137
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "电网设备ETF"
+   ],
+   "members": [
+    "560390",
+    "561380"
+   ],
+   "money": {
+    "cheapest": "560390",
+    "cheapest_premium_pp": 0.0,
+    "cost_cny": 84.0,
+    "dearest": "561380",
+    "dearest_premium_pp": 0.084,
+    "material": false,
+    "spread_pp": 0.084
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "央企红利ETF"
+   ],
+   "members": [
+    "560700",
+    "561580"
+   ],
+   "money": {
+    "cheapest": "561580",
+    "cheapest_premium_pp": -0.0616,
+    "cost_cny": 69.8,
+    "dearest": "560700",
+    "dearest_premium_pp": 0.0082,
+    "material": false,
+    "spread_pp": 0.0698
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "机器人ETF"
+   ],
+   "members": [
+    "560770",
+    "562360",
+    "562500"
+   ],
+   "money": {
+    "cheapest": "560770",
+    "cheapest_premium_pp": -0.2202,
+    "cost_cny": 173.8,
+    "dearest": "562500",
+    "dearest_premium_pp": -0.0464,
+    "material": false,
+    "spread_pp": 0.1738
+   },
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -4148,13 +6838,13 @@
     "562590"
    ],
    "money": {
-    "cheapest": "562590",
-    "cheapest_premium_pp": -0.2182,
-    "cost_cny": 183.3,
-    "dearest": "560780",
-    "dearest_premium_pp": -0.0349,
+    "cheapest": "560780",
+    "cheapest_premium_pp": 0.0711,
+    "cost_cny": 3.1,
+    "dearest": "562590",
+    "dearest_premium_pp": 0.0741,
     "material": false,
-    "spread_pp": 0.1833
+    "spread_pp": 0.0031
    },
    "n": 2,
    "state": "GROUP",
@@ -4169,13 +6859,13 @@
     "562950"
    ],
    "money": {
-    "cheapest": "562950",
-    "cheapest_premium_pp": -0.144,
-    "cost_cny": 275.7,
-    "dearest": "561100",
-    "dearest_premium_pp": 0.1317,
+    "cheapest": "561100",
+    "cheapest_premium_pp": -0.0948,
+    "cost_cny": 4.8,
+    "dearest": "562950",
+    "dearest_premium_pp": -0.0901,
     "material": false,
-    "spread_pp": 0.2757
+    "spread_pp": 0.0048
    },
    "n": 2,
    "state": "GROUP",
@@ -4190,13 +6880,55 @@
     "561910"
    ],
    "money": {
-    "cheapest": "561160",
-    "cheapest_premium_pp": -0.3729,
-    "cost_cny": 157.6,
-    "dearest": "561910",
-    "dearest_premium_pp": -0.2154,
+    "cheapest": "561910",
+    "cheapest_premium_pp": 0.0182,
+    "cost_cny": 17.9,
+    "dearest": "561160",
+    "dearest_premium_pp": 0.0361,
     "material": false,
-    "spread_pp": 0.1576
+    "spread_pp": 0.0179
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "绿色电力ETF"
+   ],
+   "members": [
+    "561170",
+    "562960"
+   ],
+   "money": {
+    "cheapest": "562960",
+    "cheapest_premium_pp": -0.0175,
+    "cost_cny": 96.0,
+    "dearest": "561170",
+    "dearest_premium_pp": 0.0785,
+    "material": false,
+    "spread_pp": 0.096
+   },
+   "n": 2,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "沪深300增强ETF"
+   ],
+   "members": [
+    "561300",
+    "561990"
+   ],
+   "money": {
+    "cheapest": "561990",
+    "cheapest_premium_pp": 0.1723,
+    "cost_cny": 401.2,
+    "dearest": "561300",
+    "dearest_premium_pp": 0.5735,
+    "material": false,
+    "spread_pp": 0.4012
    },
    "n": 2,
    "state": "GROUP",
@@ -4212,12 +6944,12 @@
    ],
    "money": {
     "cheapest": "563300",
-    "cheapest_premium_pp": -0.0412,
-    "cost_cny": 396.4,
+    "cheapest_premium_pp": -0.2256,
+    "cost_cny": 467.7,
     "dearest": "562660",
-    "dearest_premium_pp": 0.3551,
+    "dearest_premium_pp": 0.2421,
     "material": false,
-    "spread_pp": 0.3964
+    "spread_pp": 0.4677
    },
    "n": 2,
    "state": "GROUP",
@@ -4241,13 +6973,13 @@
     "589150"
    ],
    "money": {
-    "cheapest": "588080",
-    "cheapest_premium_pp": -0.2859,
-    "cost_cny": 196.5,
-    "dearest": "588280",
-    "dearest_premium_pp": -0.0894,
+    "cheapest": "588940",
+    "cheapest_premium_pp": -0.1406,
+    "cost_cny": 282.2,
+    "dearest": "588090",
+    "dearest_premium_pp": 0.1415,
     "material": false,
-    "spread_pp": 0.1965
+    "spread_pp": 0.2822
    },
    "n": 11,
    "state": "GROUP",
@@ -4259,18 +6991,19 @@
    ],
    "members": [
     "588010",
-    "588160"
+    "588160",
+    "589180"
    ],
    "money": {
-    "cheapest": "588160",
-    "cheapest_premium_pp": -0.4198,
-    "cost_cny": 216.4,
-    "dearest": "588010",
-    "dearest_premium_pp": -0.2034,
+    "cheapest": "589180",
+    "cheapest_premium_pp": -0.3723,
+    "cost_cny": 491.6,
+    "dearest": "588160",
+    "dearest_premium_pp": 0.1193,
     "material": false,
-    "spread_pp": 0.2164
+    "spread_pp": 0.4916
    },
-   "n": 2,
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -4280,18 +7013,19 @@
    ],
    "members": [
     "588020",
-    "588110"
+    "588110",
+    "589700"
    ],
    "money": {
-    "cheapest": "588020",
-    "cheapest_premium_pp": -0.3431,
-    "cost_cny": 53.7,
+    "cheapest": "589700",
+    "cheapest_premium_pp": -0.0866,
+    "cost_cny": 408.0,
     "dearest": "588110",
-    "dearest_premium_pp": -0.2893,
+    "dearest_premium_pp": 0.3214,
     "material": false,
-    "spread_pp": 0.0537
+    "spread_pp": 0.408
    },
-   "n": 2,
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -4303,19 +7037,41 @@
     "588030",
     "588120",
     "588190",
+    "588210",
     "588220",
     "588800"
    ],
    "money": {
-    "cheapest": "588190",
-    "cheapest_premium_pp": -0.2449,
-    "cost_cny": 287.5,
+    "cheapest": "588220",
+    "cheapest_premium_pp": -0.2136,
+    "cost_cny": 402.3,
     "dearest": "588120",
-    "dearest_premium_pp": 0.0426,
+    "dearest_premium_pp": 0.1888,
     "material": false,
-    "spread_pp": 0.2875
+    "spread_pp": 0.4023
    },
-   "n": 5,
+   "n": 6,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "科创医药ETF"
+   ],
+   "members": [
+    "588130",
+    "588700"
+   ],
+   "money": {
+    "cheapest": "588130",
+    "cheapest_premium_pp": 0.1468,
+    "cost_cny": 71.8,
+    "dearest": "588700",
+    "dearest_premium_pp": 0.2186,
+    "material": false,
+    "spread_pp": 0.0718
+   },
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -4329,6 +7085,7 @@
     "588750",
     "588810",
     "588890",
+    "588920",
     "588990",
     "589100",
     "589130",
@@ -4337,14 +7094,14 @@
    ],
    "money": {
     "cheapest": "588890",
-    "cheapest_premium_pp": -0.3497,
-    "cost_cny": 223.0,
-    "dearest": "588810",
-    "dearest_premium_pp": -0.1267,
-    "material": false,
-    "spread_pp": 0.223
+    "cheapest_premium_pp": -3.9732,
+    "cost_cny": 4248.7,
+    "dearest": "589100",
+    "dearest_premium_pp": 0.2755,
+    "material": true,
+    "spread_pp": 4.2487
    },
-   "n": 10,
+   "n": 11,
    "state": "GROUP",
    "why": ""
   },
@@ -4354,18 +7111,21 @@
    ],
    "members": [
     "588230",
-    "588270"
+    "588240",
+    "588270",
+    "588820",
+    "589220"
    ],
    "money": {
-    "cheapest": "588270",
-    "cheapest_premium_pp": -0.1555,
-    "cost_cny": 155.5,
-    "dearest": "588230",
-    "dearest_premium_pp": 0.0,
+    "cheapest": "588230",
+    "cheapest_premium_pp": -0.1781,
+    "cost_cny": 367.6,
+    "dearest": "588270",
+    "dearest_premium_pp": 0.1895,
     "material": false,
-    "spread_pp": 0.1555
+    "spread_pp": 0.3676
    },
-   "n": 2,
+   "n": 5,
    "state": "GROUP",
    "why": ""
   },
@@ -4374,19 +7134,42 @@
     "科创创业ETF"
    ],
    "members": [
+    "588360",
     "588380",
     "588400"
    ],
    "money": {
-    "cheapest": "588380",
-    "cheapest_premium_pp": -1.4607,
-    "cost_cny": 57.3,
+    "cheapest": "588360",
+    "cheapest_premium_pp": -0.278,
+    "cost_cny": 91.5,
     "dearest": "588400",
-    "dearest_premium_pp": -1.4034,
+    "dearest_premium_pp": -0.1865,
     "material": false,
-    "spread_pp": 0.0573
+    "spread_pp": 0.0915
    },
-   "n": 2,
+   "n": 3,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "科创50增强ETF"
+   ],
+   "members": [
+    "588370",
+    "588450",
+    "588460"
+   ],
+   "money": {
+    "cheapest": "588370",
+    "cheapest_premium_pp": -0.4385,
+    "cost_cny": 900.6,
+    "dearest": "588460",
+    "dearest_premium_pp": 0.4621,
+    "material": true,
+    "spread_pp": 0.9006
+   },
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -4400,12 +7183,12 @@
    ],
    "money": {
     "cheapest": "588710",
-    "cheapest_premium_pp": -0.3632,
-    "cost_cny": 54.6,
+    "cheapest_premium_pp": -0.0372,
+    "cost_cny": 68.8,
     "dearest": "589020",
-    "dearest_premium_pp": -0.3086,
+    "dearest_premium_pp": 0.0316,
     "material": false,
-    "spread_pp": 0.0546
+    "spread_pp": 0.0688
    },
    "n": 2,
    "state": "GROUP",
@@ -4419,18 +7202,40 @@
     "588730",
     "588760",
     "588930",
-    "589010"
+    "589010",
+    "589520"
    ],
    "money": {
-    "cheapest": "588930",
-    "cheapest_premium_pp": -1.6098,
-    "cost_cny": 1458.5,
-    "dearest": "588760",
-    "dearest_premium_pp": -0.1513,
+    "cheapest": "588760",
+    "cheapest_premium_pp": -3.6252,
+    "cost_cny": 3691.5,
+    "dearest": "589010",
+    "dearest_premium_pp": 0.0662,
     "material": true,
-    "spread_pp": 1.4585
+    "spread_pp": 3.6915
    },
-   "n": 4,
+   "n": 5,
+   "state": "GROUP",
+   "why": ""
+  },
+  {
+   "labels": [
+    "科创新能源ETF"
+   ],
+   "members": [
+    "588830",
+    "589960"
+   ],
+   "money": {
+    "cheapest": "589960",
+    "cheapest_premium_pp": 0.0156,
+    "cost_cny": 50.8,
+    "dearest": "588830",
+    "dearest_premium_pp": 0.0664,
+    "material": false,
+    "spread_pp": 0.0508
+   },
+   "n": 2,
    "state": "GROUP",
    "why": ""
   },
@@ -4440,20 +7245,23 @@
    ],
    "members": [
     "589000",
+    "589080",
+    "589600",
     "589660",
     "589680",
-    "589800"
+    "589800",
+    "589860"
    ],
    "money": {
-    "cheapest": "589680",
-    "cheapest_premium_pp": -0.2192,
-    "cost_cny": 164.6,
-    "dearest": "589800",
-    "dearest_premium_pp": -0.0547,
-    "material": false,
-    "spread_pp": 0.1646
+    "cheapest": "589800",
+    "cheapest_premium_pp": -3.0561,
+    "cost_cny": 2856.3,
+    "dearest": "589600",
+    "dearest_premium_pp": -0.1998,
+    "material": true,
+    "spread_pp": 2.8563
    },
-   "n": 4,
+   "n": 7,
    "state": "GROUP",
    "why": ""
   },
@@ -4463,18 +7271,19 @@
    ],
    "members": [
     "589030",
-    "589070"
+    "589070",
+    "589210"
    ],
    "money": {
-    "cheapest": "589070",
-    "cheapest_premium_pp": -0.4109,
-    "cost_cny": 94.8,
-    "dearest": "589030",
-    "dearest_premium_pp": -0.3161,
+    "cheapest": "589030",
+    "cheapest_premium_pp": -0.2197,
+    "cost_cny": 219.7,
+    "dearest": "589210",
+    "dearest_premium_pp": 0.0,
     "material": false,
-    "spread_pp": 0.0948
+    "spread_pp": 0.2197
    },
-   "n": 2,
+   "n": 3,
    "state": "GROUP",
    "why": ""
   },
@@ -4487,13 +7296,13 @@
     "589720"
    ],
    "money": {
-    "cheapest": "589120",
-    "cheapest_premium_pp": 0.313,
-    "cost_cny": 146.6,
-    "dearest": "589720",
-    "dearest_premium_pp": 0.4596,
+    "cheapest": "589720",
+    "cheapest_premium_pp": -0.0269,
+    "cost_cny": 172.7,
+    "dearest": "589120",
+    "dearest_premium_pp": 0.1458,
     "material": false,
-    "spread_pp": 0.1466
+    "spread_pp": 0.1727
    },
    "n": 2,
    "state": "GROUP",
@@ -4501,17 +7310,38 @@
   }
  ],
  "label_class_counts": {
-  "MIXED": 4,
-  "NOT_A_BASKET": 6,
-  "ONE_BASKET": 43
+  "MIXED": 6,
+  "NOT_A_BASKET": 10,
+  "ONE_BASKET": 72
  },
  "lying_labels": [
+  {
+   "class": "NOT_A_BASKET",
+   "label": "有色ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 1.4395
+  },
   {
    "class": "NOT_A_BASKET",
    "label": "通信ETF",
    "n_live": 3,
    "n_priced": 3,
    "worst_pair": 0.5219
+  },
+  {
+   "class": "MIXED",
+   "label": "港股通央企红利ETF",
+   "n_live": 3,
+   "n_priced": 3,
+   "worst_pair": 0.4453
+  },
+  {
+   "class": "MIXED",
+   "label": "卫星ETF",
+   "n_live": 5,
+   "n_priced": 10,
+   "worst_pair": 0.437
   },
   {
    "class": "MIXED",
@@ -4528,11 +7358,11 @@
    "worst_pair": 0.4138
   },
   {
-   "class": "MIXED",
-   "label": "卫星ETF",
-   "n_live": 4,
-   "n_priced": 6,
-   "worst_pair": 0.3971
+   "class": "NOT_A_BASKET",
+   "label": "港股通科技ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 0.4034
   },
   {
    "class": "NOT_A_BASKET",
@@ -4540,6 +7370,13 @@
    "n_live": 2,
    "n_priced": 1,
    "worst_pair": 0.3929
+  },
+  {
+   "class": "MIXED",
+   "label": "港股通红利ETF",
+   "n_live": 3,
+   "n_priced": 3,
+   "worst_pair": 0.3871
   },
   {
    "class": "MIXED",
@@ -4564,49 +7401,59 @@
   },
   {
    "class": "NOT_A_BASKET",
-   "label": "港股通央企红利ETF",
-   "n_live": 2,
-   "n_priced": 1,
-   "worst_pair": 0.3582
-  },
-  {
-   "class": "NOT_A_BASKET",
    "label": "港股创新药ETF",
    "n_live": 2,
    "n_priced": 1,
    "worst_pair": 0.3357
+  },
+  {
+   "class": "NOT_A_BASKET",
+   "label": "港股通金融ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 0.3338
+  },
+  {
+   "class": "NOT_A_BASKET",
+   "label": "消费ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 0.3278
+  },
+  {
+   "class": "NOT_A_BASKET",
+   "label": "医药ETF",
+   "n_live": 2,
+   "n_priced": 1,
+   "worst_pair": 0.3068
   }
  ],
  "money": {
-  "groups_over_line": 6,
+  "groups_over_line": 17,
   "notional_cny": 100000.0,
-  "total_cost_cny": 8707.4,
+  "total_cost_cny": 34095.9,
   "worst_group": {
    "labels": [
-    "恒生科技ETF"
+    "纳指ETF"
    ],
    "members": [
-    "513010",
-    "513130",
-    "513180",
-    "513260",
-    "513380",
-    "513580",
-    "520570",
-    "520920"
+    "159941",
+    "513100",
+    "513110",
+    "513870"
    ],
    "money": {
-    "cheapest": "513380",
-    "cheapest_premium_pp": -2.9708,
-    "cost_cny": 2648.6,
-    "dearest": "520920",
-    "dearest_premium_pp": -0.3222,
+    "cheapest": "513110",
+    "cheapest_premium_pp": 13.8239,
+    "cost_cny": 5454.8,
+    "dearest": "513100",
+    "dearest_premium_pp": 19.2786,
     "material": true,
-    "spread_pp": 2.6486
+    "spread_pp": 5.4548
    }
   }
  },
- "sentence": "53 of 1171 labels are written on two or more live tickers; the price history calls 43 of those one basket, 4 a family and 6 none at all. 47 groups of true substitutes survive the clique test and 6 carry a premium spread over 0.50 pp (8707 CNY on a 100000 CNY swap)",
+ "sentence": "88 of 1171 labels are written on two or more live tickers; the price history calls 72 of those one basket, 6 a family and 10 none at all. 78 groups of true substitutes survive the clique test and 17 carry a premium spread over 0.50 pp (34096 CNY on a 100000 CNY swap)",
  "session": "2026-12-01",
  "source_faces": {
   "board": "results/etf_book_sibling_entry.json (latest snapshot)",

@@ -21,7 +21,7 @@ r2363 把涨停隔夜这一族收口了：能买到的只有摸板事件的 35.1
 ## 读数
 
 <!-- BEGIN READINGS -->
-- evidence_cutoff **2026-11-30** · panel freshness **OK** (collector settled exp=2026-11-30) · round-trip cost 0.26%
+- evidence_cutoff **2026-11-30** · panel freshness **STALE** (collector settled exp=2026-12-01) · round-trip cost 0.26%
 - verdict **T1_KILLS_THE_LEAD** — the legal exit is the t+2 open; buyable (broken) share of touched-limit events **35.0%**
 
 | window | cohort | events | dates | net | t | net @3x cost | t@3x |

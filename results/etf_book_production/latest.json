@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-01 21:51:57",
+ "ts": "2026-12-02 01:36:41",
  "evidence_cutoff": "2026-12-01",
  "feed_status": {
   "ticket_bar": "2026-12-01",
@@ -17,7 +17,7 @@
   "sentence": "本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1648 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
   "neutralised": true,
   "panel_digest": {
-   "digest": "10ae2fc535c3d7c2",
+   "digest": "a12ba8e3bf192fcd",
    "dates": 5292,
    "columns": 1648,
    "first": "2005-02-23",
@@ -356,7 +356,7 @@
   "card_rule": "vol",
   "ticket_k": 0.431646,
   "ticket_is_prefix_of_card": true,
-  "same_priced_bar": false,
+  "same_priced_bar": true,
   "gap_pp": -1.33,
   "source": "results/etf_book_order/latest.json",
   "card_bar": "2026-12-01"
@@ -956,7 +956,7 @@
  "sleeve_gate": {
   "status": "ok",
   "sentence": "No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 30%, drawdown 17% of the decision grid is no better than switching it off on the same number of untimed decisions, so a gate here would buy a shorter holding period, not a signal. The closest arm is the vol gate: +0.79pp of drawdown against the frozen 1.0pp bar, and it does beat its own placebo by +6.35pp -- which is why it is named as the re-test candidate on new data, not re-thresholded here. Verdict NO_GATE.",
-  "evidence_cutoff": "2026-11-30",
+  "evidence_cutoff": "2026-12-01",
   "verdict": "NO_GATE",
   "adopting": [],
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_sleeve_gate.json",
@@ -967,12 +967,12 @@
     "off_share": 0.25,
     "delta_cagr_pp": -0.49,
     "delta_maxdd_pp": -3.27,
-    "placebo_delta_cagr_pp": -0.65,
+    "placebo_delta_cagr_pp": -0.66,
     "placebo_delta_maxdd_pp": -2.58,
     "dd_gain_pp": -3.27,
-    "cagr_keep": 0.9483,
+    "cagr_keep": 0.9487,
     "placebo_dd_edge_pp": -0.69,
-    "placebo_cagr_edge_pp": 0.16,
+    "placebo_cagr_edge_pp": 0.17,
     "beats_placebo": false,
     "verdict": "NO_GATE",
     "why": "no_gain_vs_baseline"
@@ -983,12 +983,12 @@
     "off_share": 0.2976,
     "delta_cagr_pp": -0.05,
     "delta_maxdd_pp": 0.79,
-    "placebo_delta_cagr_pp": -2.08,
+    "placebo_delta_cagr_pp": -2.09,
     "placebo_delta_maxdd_pp": -5.56,
     "dd_gain_pp": 0.79,
-    "cagr_keep": 0.9947,
+    "cagr_keep": 0.9948,
     "placebo_dd_edge_pp": 6.35,
-    "placebo_cagr_edge_pp": 2.03,
+    "placebo_cagr_edge_pp": 2.04,
     "beats_placebo": true,
     "verdict": "NO_GATE",
     "why": "short_of_bar"
@@ -997,14 +997,14 @@
     "name": "drawdown",
     "off_decisions": 14,
     "off_share": 0.1667,
-    "delta_cagr_pp": -0.26,
+    "delta_cagr_pp": -0.27,
     "delta_maxdd_pp": -1.44,
     "placebo_delta_cagr_pp": -0.51,
     "placebo_delta_maxdd_pp": -1.33,
     "dd_gain_pp": -1.44,
-    "cagr_keep": 0.9726,
+    "cagr_keep": 0.9718,
     "placebo_dd_edge_pp": -0.11,
-    "placebo_cagr_edge_pp": 0.25,
+    "placebo_cagr_edge_pp": 0.24,
     "beats_placebo": false,
     "verdict": "NO_GATE",
     "why": "no_gain_vs_baseline"
@@ -1016,12 +1016,12 @@
    "off_share": 0.2976,
    "delta_cagr_pp": -0.05,
    "delta_maxdd_pp": 0.79,
-   "placebo_delta_cagr_pp": -2.08,
+   "placebo_delta_cagr_pp": -2.09,
    "placebo_delta_maxdd_pp": -5.56,
    "dd_gain_pp": 0.79,
-   "cagr_keep": 0.9947,
+   "cagr_keep": 0.9948,
    "placebo_dd_edge_pp": 6.35,
-   "placebo_cagr_edge_pp": 2.03,
+   "placebo_cagr_edge_pp": 2.04,
    "beats_placebo": true,
    "verdict": "NO_GATE",
    "why": "short_of_bar"
@@ -1038,7 +1038,7 @@
    "sleeve_class": "commodity"
   },
   "baseline": {
-   "cagr": 0.0948,
+   "cagr": 0.0956,
    "maxdd": -0.1132
   }
  },
