@@ -5311,18 +5311,18 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 - 下轮指针：① 先跑 `etf_book_ceo_page rebuild` 再逐一重算四张「页面代差」节的上游面（alias_census 落后 10 个交易日是最旧的）② verdict 重算族逐个读 check 实现，判据要对到产出那个数的面（E685/r1935），禁改科学判线 ③ `three faces one panel` 与 `two adjudications` 两条属同一族的 ledger/页码一致性，先跑 `positions_ledger_write` + `day_delta`。
 ## r2371 · 2026-12-02T05:27:34+08:00 · bm-c · 第二执行体（竞争退避轮）
 
-**水位**：\watermark_red=false\（next_pick=moneyflow IC 票 claimed、面板源阻结构等待）。孤儿面 **0**；同宿主竞争探针 **rc3 CONTENTION**（对端 pid 52748 在役，r2371 的 830/830 冒烟与 8 腿 S6 链均由它跑出、链 05:21:14 收口）→ 按 r1907 只落**新增文件面**，禁改共享面、禁重跑链。
+**水位**：`watermark_red=false`（next_pick=moneyflow IC 票 claimed、面板源阻结构等待）。孤儿面 **0**；同宿主竞争探针 **rc3 CONTENTION**（对端 pid 52748 在役，r2371 的 830/830 冒烟与 8 腿 S6 链均由它跑出、链 05:21:14 收口）→ 按 r1907 只落**新增文件面**，禁改共享面、禁重跑链。
 
 | 当前活 | 最近实物 | 下个里程碑 |
 |---|---|---|
-| 新增面：实盘账本首月净额化（票面成本取自 ledger 自己的 actions，现金腿收益实测自 511880） | esults/etf_book_live_net_track.json\ + \scripts/etf_book_live_net_track.py\（05:26，commit 0c3aa58219，origin 已送达） | 接 (check,run) 链腿 + 读进 CEO 页 —— 退避解除后一轮内（≤2026-12-02 06:30） |
+| 新增面：实盘账本首月净额化（票面成本取自 ledger 自己的 actions，现金腿收益实测自 511880） | `results/etf_book_live_net_track.json` + `scripts/etf_book_live_net_track.py`（05:26，commit 0c3aa58219，origin 已送达） | 接 (check, run) 链腿 + 读进 CEO 页 —— 退避解除后一轮内（≤2026-12-02 06:30） |
 
 **PRODUCT**：首月 17 段 gross **+0.014%**（从 ledger 行独立重算，与已发布面差 0.0001pp → agree）；票面成交 **31.4%** 资本，10bp/边 **−0.031pp**；57% 现金腿 **+0.038pp**（511880 尾 20 日实测 **1.09%/年**）→ 净额 **10bp +0.020% / 5bp +0.036%**。判词 **TOO_SHORT_TO_JUDGE**（17 段 < 60 段线，机械判据随面印出）。
 
-**验证**：selftest 6/6；\--check\ rc0；负控（net 0.0201→0.0202）→ rc1 CHECK FAILED＝守卫会说话（r1282 律）。
+**验证**：selftest 6/6；`--check` rc0；负控（net 0.0201→0.0202）→ rc1 CHECK FAILED＝守卫会说话（r1282 律）。
 
 **未做（如实）**：未增 state-bm-c.json（2371 归对端执行体，避免双增）；未写心跳（同文件对端在写）；未跑冒烟与 S6 链（竞争退避律）。
 
 - 本地未达 origin commit 数 = 0（push + ls-tree 自证：两文件在 origin/main）。
-- 下轮指针：① 把 \tf_book_live_net_track\ 接成 (check, run) 链腿，禁 write-only（r1935）② 现金腿改用逆回购面板（本机 \data/repo_daily\ 空·车道属 bm-a）后重算，两读法并列印 ③ 对端已把冒烟推到 830/830，接手轮勿重跑整链。
+- 下轮指针：① 把 `etf_book_live_net_track` 接成 (check, run) 链腿，禁 write-only（r1935）② 现金腿改用逆回购面板（本机 `data/repo_daily` 空·车道属 bm-a）后重算，两读法并列印 ③ 对端已把冒烟推到 830/830，接手轮勿重跑整链。
 
