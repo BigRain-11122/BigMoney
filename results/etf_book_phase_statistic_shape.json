@@ -1,0 +1,806 @@
+{
+ "face": "results/etf_book_phase_statistic_shape.json",
+ "script": "scripts/etf_book_phase_statistic_shape.py",
+ "question": "does the yearly-concentration line rank phases by concentration, or by how little that phase earned?",
+ "rule": {
+  "inputs": "results/etf_book_phase_depth.json per-phase rows (its own 3 arms x 40 weekly starts, each row carrying top2_share and cagr_pct); no repricing in this face",
+  "line": "candidate_year_gate.TOP2_SHARE_MAX, imported",
+  "ratio_definition": "years_metrics.top2_share = sum(best two yearly net %) / sum(all yearly net %) -- the denominator is the book's own total return on that phase",
+  "S1": "Spearman rho(top2_share, cagr_pct) over the 40 starts, permutation p by shuffling the cagr column (20000 shuffles, seed 20261202)",
+  "S2": "phases with top2_share > 1.0 (only reachable when the year sum is small) reported with their own CAGR",
+  "S3": "range and inter-quartile range of top2_share at depths 5/10/20/40; prefixes are nested, so range(d) is non-decreasing by construction while an IQR is not",
+  "verdicts": {
+   "Y4_TRACKS_WEAKNESS": "rho <= -0.60 and p < 0.01 on the adopted arm and the same sign on all arms",
+   "Y4_SHAPE_NOT_ESTABLISHED": "the bar above is not met; the numbers that failed it are printed beside the verdict",
+   "RANGE_GROWS_IQR_HOLDS": "range(40)/range(5) >= 2.0 on every arm and every arm's IQR ratio inside [0.5, 2.0]",
+   "DISPERSION_INCONCLUSIVE": "the dispersion bar above is not met"
+  },
+  "frozen_before_read": true
+ },
+ "evidence_cutoff": "2026-12-02",
+ "line_top2_share": 0.7,
+ "inputs": {
+  "source_face": "results/etf_book_phase_depth.json",
+  "source_sha256": "9c7f1f487ceceb21b5acc1cac6c29928d0e23b92c948e52760a8e0ab5048dbb7",
+  "source_evidence_cutoff": "2026-12-02",
+  "source_cells": 120
+ },
+ "control_leg": {
+  "depth_readings_reproduced": true,
+  "checked": 12
+ },
+ "arms": {
+  "nobond_vt08_adopted": {
+   "arm": "nobond_vt08_adopted",
+   "n": 40,
+   "line": 0.7,
+   "top2_min": 0.6091,
+   "top2_median": 0.7857,
+   "top2_max": 1.7711,
+   "phases_passing_Y4": 5,
+   "cagr_median": 9.275,
+   "spearman_top2_vs_cagr": -0.7548,
+   "spearman_perm_p": 5e-05,
+   "phases_ratio_over_1": {
+    "count": 4,
+    "starts": [
+     "2020-04-22",
+     "2020-07-22",
+     "2020-08-19",
+     "2020-09-16"
+    ],
+    "cagr_median_pct": 2.96
+   },
+   "cagr_median_pct_when_ratio_le_1": 10.065,
+   "depth": {
+    "5": {
+     "n": 5,
+     "range": 0.1161,
+     "iqr": 0.0714,
+     "median": 0.7913
+    },
+    "10": {
+     "n": 10,
+     "range": 0.2489,
+     "iqr": 0.086175,
+     "median": 0.79625
+    },
+    "20": {
+     "n": 20,
+     "range": 0.7494,
+     "iqr": 0.1083,
+     "median": 0.7791
+    },
+    "40": {
+     "n": 40,
+     "range": 1.162,
+     "iqr": 0.0922,
+     "median": 0.78575
+    }
+   },
+   "range_ratio_40_over_5": 10.009,
+   "iqr_ratio_40_over_5": 1.291,
+   "phases": [
+    {
+     "start": "2020-01-01",
+     "top2_share": 0.7071,
+     "cagr_pct": 11.48
+    },
+    {
+     "start": "2020-01-08",
+     "top2_share": 0.7745,
+     "cagr_pct": 11.22
+    },
+    {
+     "start": "2020-01-15",
+     "top2_share": 0.7913,
+     "cagr_pct": 8.23
+    },
+    {
+     "start": "2020-01-22",
+     "top2_share": 0.8012,
+     "cagr_pct": 7.18
+    },
+    {
+     "start": "2020-01-29",
+     "top2_share": 0.8232,
+     "cagr_pct": 8.34
+    },
+    {
+     "start": "2020-02-05",
+     "top2_share": 0.8035,
+     "cagr_pct": 9.81
+    },
+    {
+     "start": "2020-02-12",
+     "top2_share": 0.6687,
+     "cagr_pct": 12.0
+    },
+    {
+     "start": "2020-02-19",
+     "top2_share": 0.9176,
+     "cagr_pct": 7.07
+    },
+    {
+     "start": "2020-02-26",
+     "top2_share": 0.7372,
+     "cagr_pct": 7.35
+    },
+    {
+     "start": "2020-03-04",
+     "top2_share": 0.8134,
+     "cagr_pct": 9.8
+    },
+    {
+     "start": "2020-03-11",
+     "top2_share": 0.6539,
+     "cagr_pct": 12.43
+    },
+    {
+     "start": "2020-03-18",
+     "top2_share": 0.9268,
+     "cagr_pct": 8.03
+    },
+    {
+     "start": "2020-03-25",
+     "top2_share": 0.7521,
+     "cagr_pct": 7.86
+    },
+    {
+     "start": "2020-04-01",
+     "top2_share": 0.7837,
+     "cagr_pct": 10.32
+    },
+    {
+     "start": "2020-04-08",
+     "top2_share": 0.7019,
+     "cagr_pct": 14.15
+    },
+    {
+     "start": "2020-04-15",
+     "top2_share": 0.6773,
+     "cagr_pct": 12.45
+    },
+    {
+     "start": "2020-04-22",
+     "top2_share": 1.3585,
+     "cagr_pct": 4.42
+    },
+    {
+     "start": "2020-04-29",
+     "top2_share": 0.8058,
+     "cagr_pct": 8.75
+    },
+    {
+     "start": "2020-05-06",
+     "top2_share": 0.6091,
+     "cagr_pct": 13.0
+    },
+    {
+     "start": "2020-05-13",
+     "top2_share": 0.7454,
+     "cagr_pct": 12.35
+    },
+    {
+     "start": "2020-05-20",
+     "top2_share": 0.8044,
+     "cagr_pct": 8.54
+    },
+    {
+     "start": "2020-05-27",
+     "top2_share": 0.7895,
+     "cagr_pct": 7.17
+    },
+    {
+     "start": "2020-06-03",
+     "top2_share": 0.6146,
+     "cagr_pct": 13.04
+    },
+    {
+     "start": "2020-06-10",
+     "top2_share": 0.7505,
+     "cagr_pct": 12.41
+    },
+    {
+     "start": "2020-06-17",
+     "top2_share": 0.8065,
+     "cagr_pct": 8.62
+    },
+    {
+     "start": "2020-06-24",
+     "top2_share": 0.7821,
+     "cagr_pct": 7.04
+    },
+    {
+     "start": "2020-07-01",
+     "top2_share": 0.8441,
+     "cagr_pct": 8.54
+    },
+    {
+     "start": "2020-07-08",
+     "top2_share": 0.7558,
+     "cagr_pct": 13.54
+    },
+    {
+     "start": "2020-07-15",
+     "top2_share": 0.7703,
+     "cagr_pct": 11.3
+    },
+    {
+     "start": "2020-07-22",
+     "top2_share": 1.5173,
+     "cagr_pct": 3.11
+    },
+    {
+     "start": "2020-07-29",
+     "top2_share": 0.9371,
+     "cagr_pct": 7.66
+    },
+    {
+     "start": "2020-08-05",
+     "top2_share": 0.784,
+     "cagr_pct": 13.12
+    },
+    {
+     "start": "2020-08-12",
+     "top2_share": 0.7724,
+     "cagr_pct": 11.41
+    },
+    {
+     "start": "2020-08-19",
+     "top2_share": 1.573,
+     "cagr_pct": 2.81
+    },
+    {
+     "start": "2020-08-26",
+     "top2_share": 0.9263,
+     "cagr_pct": 7.86
+    },
+    {
+     "start": "2020-09-02",
+     "top2_share": 0.7717,
+     "cagr_pct": 13.55
+    },
+    {
+     "start": "2020-09-09",
+     "top2_share": 0.7875,
+     "cagr_pct": 11.31
+    },
+    {
+     "start": "2020-09-16",
+     "top2_share": 1.7711,
+     "cagr_pct": 2.44
+    },
+    {
+     "start": "2020-09-23",
+     "top2_share": 0.9035,
+     "cagr_pct": 8.2
+    },
+    {
+     "start": "2020-09-30",
+     "top2_share": 0.7422,
+     "cagr_pct": 14.44
+    }
+   ]
+  },
+  "nobond_base": {
+   "arm": "nobond_base",
+   "n": 40,
+   "line": 0.7,
+   "top2_min": 0.5615,
+   "top2_median": 0.8378,
+   "top2_max": 1.9814,
+   "phases_passing_Y4": 8,
+   "cagr_median": 14.925,
+   "spearman_top2_vs_cagr": -0.8695,
+   "spearman_perm_p": 5e-05,
+   "phases_ratio_over_1": {
+    "count": 4,
+    "starts": [
+     "2020-04-22",
+     "2020-07-22",
+     "2020-08-19",
+     "2020-09-16"
+    ],
+    "cagr_median_pct": 3.765
+   },
+   "cagr_median_pct_when_ratio_le_1": 15.64,
+   "depth": {
+    "5": {
+     "n": 5,
+     "range": 0.2126,
+     "iqr": 0.1846,
+     "median": 0.8467
+    },
+    "10": {
+     "n": 10,
+     "range": 0.2948,
+     "iqr": 0.19635,
+     "median": 0.7939
+    },
+    "20": {
+     "n": 20,
+     "range": 0.8669,
+     "iqr": 0.236575,
+     "median": 0.74475
+    },
+    "40": {
+     "n": 40,
+     "range": 1.4199,
+     "iqr": 0.17565,
+     "median": 0.8378
+    }
+   },
+   "range_ratio_40_over_5": 6.679,
+   "iqr_ratio_40_over_5": 0.952,
+   "phases": [
+    {
+     "start": "2020-01-01",
+     "top2_share": 0.7005,
+     "cagr_pct": 15.83
+    },
+    {
+     "start": "2020-01-08",
+     "top2_share": 0.6675,
+     "cagr_pct": 20.31
+    },
+    {
+     "start": "2020-01-15",
+     "top2_share": 0.8467,
+     "cagr_pct": 11.95
+    },
+    {
+     "start": "2020-01-22",
+     "top2_share": 0.8801,
+     "cagr_pct": 11.82
+    },
+    {
+     "start": "2020-01-29",
+     "top2_share": 0.8571,
+     "cagr_pct": 13.82
+    },
+    {
+     "start": "2020-02-05",
+     "top2_share": 0.7411,
+     "cagr_pct": 16.42
+    },
+    {
+     "start": "2020-02-12",
+     "top2_share": 0.6575,
+     "cagr_pct": 17.81
+    },
+    {
+     "start": "2020-02-19",
+     "top2_share": 0.9523,
+     "cagr_pct": 12.98
+    },
+    {
+     "start": "2020-02-26",
+     "top2_share": 0.9141,
+     "cagr_pct": 10.96
+    },
+    {
+     "start": "2020-03-04",
+     "top2_share": 0.7371,
+     "cagr_pct": 16.37
+    },
+    {
+     "start": "2020-03-11",
+     "top2_share": 0.6736,
+     "cagr_pct": 18.86
+    },
+    {
+     "start": "2020-03-18",
+     "top2_share": 0.9575,
+     "cagr_pct": 14.52
+    },
+    {
+     "start": "2020-03-25",
+     "top2_share": 0.92,
+     "cagr_pct": 11.8
+    },
+    {
+     "start": "2020-04-01",
+     "top2_share": 0.7484,
+     "cagr_pct": 17.31
+    },
+    {
+     "start": "2020-04-08",
+     "top2_share": 0.6632,
+     "cagr_pct": 20.96
+    },
+    {
+     "start": "2020-04-15",
+     "top2_share": 0.7405,
+     "cagr_pct": 19.65
+    },
+    {
+     "start": "2020-04-22",
+     "top2_share": 1.4284,
+     "cagr_pct": 7.0
+    },
+    {
+     "start": "2020-04-29",
+     "top2_share": 0.781,
+     "cagr_pct": 12.96
+    },
+    {
+     "start": "2020-05-06",
+     "top2_share": 0.5615,
+     "cagr_pct": 18.2
+    },
+    {
+     "start": "2020-05-13",
+     "top2_share": 0.6517,
+     "cagr_pct": 22.01
+    },
+    {
+     "start": "2020-05-20",
+     "top2_share": 0.8359,
+     "cagr_pct": 11.13
+    },
+    {
+     "start": "2020-05-27",
+     "top2_share": 0.8684,
+     "cagr_pct": 11.51
+    },
+    {
+     "start": "2020-06-03",
+     "top2_share": 0.5727,
+     "cagr_pct": 18.06
+    },
+    {
+     "start": "2020-06-10",
+     "top2_share": 0.6601,
+     "cagr_pct": 22.01
+    },
+    {
+     "start": "2020-06-17",
+     "top2_share": 0.8405,
+     "cagr_pct": 11.21
+    },
+    {
+     "start": "2020-06-24",
+     "top2_share": 0.8594,
+     "cagr_pct": 11.0
+    },
+    {
+     "start": "2020-07-01",
+     "top2_share": 0.8513,
+     "cagr_pct": 12.07
+    },
+    {
+     "start": "2020-07-08",
+     "top2_share": 0.7622,
+     "cagr_pct": 18.6
+    },
+    {
+     "start": "2020-07-15",
+     "top2_share": 0.8368,
+     "cagr_pct": 15.56
+    },
+    {
+     "start": "2020-07-22",
+     "top2_share": 1.7391,
+     "cagr_pct": 3.98
+    },
+    {
+     "start": "2020-07-29",
+     "top2_share": 0.9489,
+     "cagr_pct": 10.65
+    },
+    {
+     "start": "2020-08-05",
+     "top2_share": 0.8053,
+     "cagr_pct": 17.53
+    },
+    {
+     "start": "2020-08-12",
+     "top2_share": 0.8388,
+     "cagr_pct": 15.72
+    },
+    {
+     "start": "2020-08-19",
+     "top2_share": 1.8171,
+     "cagr_pct": 3.55
+    },
+    {
+     "start": "2020-08-26",
+     "top2_share": 0.9336,
+     "cagr_pct": 11.02
+    },
+    {
+     "start": "2020-09-02",
+     "top2_share": 0.7952,
+     "cagr_pct": 18.07
+    },
+    {
+     "start": "2020-09-09",
+     "top2_share": 0.8654,
+     "cagr_pct": 15.33
+    },
+    {
+     "start": "2020-09-16",
+     "top2_share": 1.9814,
+     "cagr_pct": 2.78
+    },
+    {
+     "start": "2020-09-23",
+     "top2_share": 0.8937,
+     "cagr_pct": 11.81
+    },
+    {
+     "start": "2020-09-30",
+     "top2_share": 0.7321,
+     "cagr_pct": 20.42
+    }
+   ]
+  },
+  "nobond_vt08_floor_050": {
+   "arm": "nobond_vt08_floor_050",
+   "n": 40,
+   "line": 0.7,
+   "top2_min": 0.5973,
+   "top2_median": 0.7909,
+   "top2_max": 1.8409,
+   "phases_passing_Y4": 7,
+   "cagr_median": 9.65,
+   "spearman_top2_vs_cagr": -0.7856,
+   "spearman_perm_p": 5e-05,
+   "phases_ratio_over_1": {
+    "count": 4,
+    "starts": [
+     "2020-04-22",
+     "2020-07-22",
+     "2020-08-19",
+     "2020-09-16"
+    ],
+    "cagr_median_pct": 2.845
+   },
+   "cagr_median_pct_when_ratio_le_1": 10.565,
+   "depth": {
+    "5": {
+     "n": 5,
+     "range": 0.1703,
+     "iqr": 0.1225,
+     "median": 0.7819
+    },
+    "10": {
+     "n": 10,
+     "range": 0.2893,
+     "iqr": 0.0986,
+     "median": 0.7837
+    },
+    "20": {
+     "n": 20,
+     "range": 0.785,
+     "iqr": 0.137825,
+     "median": 0.77875
+    },
+    "40": {
+     "n": 40,
+     "range": 1.2436,
+     "iqr": 0.118725,
+     "median": 0.79085
+    }
+   },
+   "range_ratio_40_over_5": 7.302,
+   "iqr_ratio_40_over_5": 0.969,
+   "phases": [
+    {
+     "start": "2020-01-01",
+     "top2_share": 0.6628,
+     "cagr_pct": 12.13
+    },
+    {
+     "start": "2020-01-08",
+     "top2_share": 0.7282,
+     "cagr_pct": 12.37
+    },
+    {
+     "start": "2020-01-15",
+     "top2_share": 0.7819,
+     "cagr_pct": 8.4
+    },
+    {
+     "start": "2020-01-22",
+     "top2_share": 0.8029,
+     "cagr_pct": 7.57
+    },
+    {
+     "start": "2020-01-29",
+     "top2_share": 0.8331,
+     "cagr_pct": 8.97
+    },
+    {
+     "start": "2020-02-05",
+     "top2_share": 0.7756,
+     "cagr_pct": 10.31
+    },
+    {
+     "start": "2020-02-12",
+     "top2_share": 0.6471,
+     "cagr_pct": 12.41
+    },
+    {
+     "start": "2020-02-19",
+     "top2_share": 0.9364,
+     "cagr_pct": 7.79
+    },
+    {
+     "start": "2020-02-26",
+     "top2_share": 0.795,
+     "cagr_pct": 7.34
+    },
+    {
+     "start": "2020-03-04",
+     "top2_share": 0.7855,
+     "cagr_pct": 10.3
+    },
+    {
+     "start": "2020-03-11",
+     "top2_share": 0.6281,
+     "cagr_pct": 12.94
+    },
+    {
+     "start": "2020-03-18",
+     "top2_share": 0.9434,
+     "cagr_pct": 8.8
+    },
+    {
+     "start": "2020-03-25",
+     "top2_share": 0.8072,
+     "cagr_pct": 7.86
+    },
+    {
+     "start": "2020-04-01",
+     "top2_share": 0.7678,
+     "cagr_pct": 10.82
+    },
+    {
+     "start": "2020-04-08",
+     "top2_share": 0.6848,
+     "cagr_pct": 14.66
+    },
+    {
+     "start": "2020-04-15",
+     "top2_share": 0.6614,
+     "cagr_pct": 12.93
+    },
+    {
+     "start": "2020-04-22",
+     "top2_share": 1.3823,
+     "cagr_pct": 4.48
+    },
+    {
+     "start": "2020-04-29",
+     "top2_share": 0.8015,
+     "cagr_pct": 9.0
+    },
+    {
+     "start": "2020-05-06",
+     "top2_share": 0.5973,
+     "cagr_pct": 13.15
+    },
+    {
+     "start": "2020-05-13",
+     "top2_share": 0.7061,
+     "cagr_pct": 13.49
+    },
+    {
+     "start": "2020-05-20",
+     "top2_share": 0.8177,
+     "cagr_pct": 8.47
+    },
+    {
+     "start": "2020-05-27",
+     "top2_share": 0.787,
+     "cagr_pct": 7.43
+    },
+    {
+     "start": "2020-06-03",
+     "top2_share": 0.6051,
+     "cagr_pct": 13.14
+    },
+    {
+     "start": "2020-06-10",
+     "top2_share": 0.7129,
+     "cagr_pct": 13.53
+    },
+    {
+     "start": "2020-06-17",
+     "top2_share": 0.8207,
+     "cagr_pct": 8.55
+    },
+    {
+     "start": "2020-06-24",
+     "top2_share": 0.7767,
+     "cagr_pct": 7.2
+    },
+    {
+     "start": "2020-07-01",
+     "top2_share": 0.8529,
+     "cagr_pct": 8.63
+    },
+    {
+     "start": "2020-07-08",
+     "top2_share": 0.7535,
+     "cagr_pct": 13.7
+    },
+    {
+     "start": "2020-07-15",
+     "top2_share": 0.7947,
+     "cagr_pct": 11.1
+    },
+    {
+     "start": "2020-07-22",
+     "top2_share": 1.5789,
+     "cagr_pct": 3.0
+    },
+    {
+     "start": "2020-07-29",
+     "top2_share": 0.9452,
+     "cagr_pct": 7.75
+    },
+    {
+     "start": "2020-08-05",
+     "top2_share": 0.785,
+     "cagr_pct": 13.2
+    },
+    {
+     "start": "2020-08-12",
+     "top2_share": 0.7971,
+     "cagr_pct": 11.21
+    },
+    {
+     "start": "2020-08-19",
+     "top2_share": 1.6429,
+     "cagr_pct": 2.69
+    },
+    {
+     "start": "2020-08-26",
+     "top2_share": 0.9337,
+     "cagr_pct": 7.96
+    },
+    {
+     "start": "2020-09-02",
+     "top2_share": 0.7748,
+     "cagr_pct": 13.59
+    },
+    {
+     "start": "2020-09-09",
+     "top2_share": 0.8162,
+     "cagr_pct": 11.05
+    },
+    {
+     "start": "2020-09-16",
+     "top2_share": 1.8409,
+     "cagr_pct": 2.31
+    },
+    {
+     "start": "2020-09-23",
+     "top2_share": 0.9056,
+     "cagr_pct": 8.36
+    },
+    {
+     "start": "2020-09-30",
+     "top2_share": 0.7323,
+     "cagr_pct": 14.78
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "shape": {
+   "word": "Y4_TRACKS_WEAKNESS",
+   "why": "on 40 phases the ratio ranks them by their own return: rho=-0.755 (permutation p=0.00005, all 3 arms negative)"
+  },
+  "dispersion": {
+   "word": "RANGE_GROWS_IQR_HOLDS",
+   "why": "range multiplies 10.0x/6.7x/7.3x while the IQR stays 1.29x/0.95x/0.97x -- the widening is the statistic"
+  }
+ },
+ "sentence": "nobond_vt08_adopted: over 40 weekly starts Y4 passes 5 of them; the ratio runs 0.6091..1.7711 around a median 0.7857, and it ranks phases by how little they earned (rho=-0.755, p=0.00005) -- so the phases refused as 'concentrated' are mostly the phases that earned least. The spread that makes the gate say UNADJUDICABLE_PHASE grows 10.0x from depth 5 to 40 (0.1161 -> 1.1620) while the IQR moves 1.29x, i.e. the widening is an extreme order statistic, not instability. Y4_TRACKS_WEAKNESS / RANGE_GROWS_IQR_HOLDS.",
+ "generated": "2026-12-02T20:05:22",
+ "elapsed_sec": 3.8
+}
