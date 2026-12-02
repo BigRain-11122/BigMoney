@@ -5369,3 +5369,23 @@ un 重 derive 44s，check **27/27 PASS** 转绿；tf_book_holder_patience_pre20
 
 - 本地未达 origin commit 数 = 0（本轮提交后 push + ls-tree 自证）。
 - 下轮指针：①`etf_book_phase_atlas_arms` 6 臂重烧（`--check` 的 MIXED_WORLDS 清单就是工单）②查 `etf_book_spanning`/`forced_hold` 的 panel_last_bar 是哪个面板的 11-30，若是本机不写的道就按 LOCAL_COPY_BEHIND 点名而不是判页面红 ③ 18 节里其余 1 日差的腿同法分诊。
+
+
+## r2374 · 2026-12-02T09:01+08:00 · bm-c · dept:研究/策略
+
+**当前活**：炸板股次日窗口的可执行性。**最近实物**：
+esearch/LIMITUP_BROKEN_BOARD_W2_TRADABLE.md + 
+esults/limitup_broken_board_w2_tradable.json（2026-12-01 收盘口径，2026-12-02T09:01+08:00）。**下个里程碑**：把 W2L 净边放进纸盘小规模前向跟踪（≤48h），或按容量上限给出可下单档位。
+
+**轮首状态**：机器身份 leet/machine.json=bm-c；
+epo_write_contention --lookback-min 45 = **rc3 CONTENTION**（peer interactive pid=52748 自 11-28 22:58 存活、本轮前已写 109 个共享面、重叠窗内 0 笔）→ 按 r1907 同树多宿主律，本轮**只落新增文件面**：未改共享面、未跑 S6 链、未改 CEO 页。orphan_face_probe 孤儿面=0（py_faces 7 / resident 1 / cleared 1）。orders 119 vs ack 337 → 未回执 0；fleet/inbox 空。decisions.md origin blob 250,586B sha 79e3083b… == 水位（零新）。
+
+**PRODUCT**：上一轮遗留的「次日窗口 +0.47%（t=14.8）」是 **T+1 违规**读数——那一格是 t+1 开盘买、t+1 收盘卖，同一天买同一天卖 A 股不允许（与 limitup_gapdown_t1_rule 自认 +0.90% 不可花同源）。本面把三种窗口一次算清：W2L（t+1 开盘→t+2 收盘，合法）毛 +0.528% t=12.57、净 x1 **+0.267% t=6.36**、x2 +0.006% t=0.15、x3 -0.255%；W2N（t+1 开盘→t+2 开盘，合法）毛 +0.268% t=8.25；W2（同日买卖，**禁**）毛 +0.692% t=24.37 只作对照。判词 **COST_KILLS_THE_WINDOW**：边存在但只在单边 13bp 成本下为正，成本翻倍即归零。可执行集先定义后定价：t+1 开盘一字涨停 523 例（买不到）、收盘跌停 5,699 例（卖不掉）、零成交 0 例，合计过滤 6,215 例（5.4%），这群毛 -7.06%（t=-48.2）——证明可执行集不是靠挑走好样本得到的。容量：事件当日成交额中位 2.54 亿、5% ADV 单票上限 1,271 万、每日期中位 11 只 → 每期约 1.40 亿，中小资金够用、亿级不够。**制度门**：涨跌停 1996-12-16 才有，之前 4,478 个「触及」事件被剔除并计数（否则 1991-1996 的伪事件会污染分年）。分年：2006 后大多为正但 2018 负、2023/2026 近零，只能当薄边信号。
+
+**未做（如实）**：①未接 S6 链腿与冒烟腿（Tools/s6_chain_bmc.py、smoke_test.py 均为共享面，CONTENTION）；②未写方法论卡（共享面）；③未跑全量冒烟（~950s，且会写共享面）；④未做 t+2 收盘跌停的可卖性惩罚（2,644 例按收盘价记账，已在页上披露为乐观）；⑤容量只到日线 amount，未做分钟级冲击成本。
+
+**验证**：selftest 26/26（含 W2L/W2N/W2 代数腿、t+1 三条件杂交腿、容量腿、判词六分支、负控：改一位页面数字 → --check rc3 并点名差异行，还原 rc0）；
+un --write rc0；--check rc0「2310 bytes of readings match」；面板新鲜度对采集器（settled exp 2026-12-01 == cache cutoff）而非对缓存自身。心跳写入工具 heartbeat_write apply 返回 rc3「field not persisted: free_ram_gb」但盘上 ree_ram_gb/
+am_free_gb 双面同值 17.476、heartbeat_epoch_utc int、clock_read 带 T —— 判为该工具 restate 后的时点比较假红，如实记录不掩盖。
+- 本地未达 origin commit 数 = 0（本轮提交后 push + ls-tree 自证）。
+- 下轮指针：①干净窗（contention rc0）时把本面接成 (check, run) 链腿 + 冒烟腿，补 r1282 孤儿缺口；②W2L 加 t+2 跌停惩罚与分钟级冲击，再定容量档；③若要做纸盘跟踪，先写 prereg（出场轴=持有到 t+2 收盘，显式声明）再入池。
