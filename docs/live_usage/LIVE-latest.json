@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-03",
- "generated": "2026-12-03T00:29:56",
+ "generated": "2026-12-03T01:04:56",
  "market": {
   "state": "RED",
   "asof": "2026-12-02",
@@ -14,10 +14,10 @@
   ],
   "bench_close": 4.151,
   "bench_ma200": 4.6139,
-  "clock_cell": "RED_HOT",
-  "clock_asof": "2026-12-01",
-  "heat": "HOT",
-  "heat_basis": "LHB 当日 104 行 · 净买 46.87 亿 vs 250日 p80=96.0 行（温度计=HOT）"
+  "clock_cell": "RED_COOL",
+  "clock_asof": "2026-12-02",
+  "heat": "COOL",
+  "heat_basis": "LHB 当日 87 行 · 净买 15.91 亿 vs 250日 p80=96.0 行（温度计=COOL）"
  },
  "national_team": {
   "status": "存量高控·近期无已验证增持动作",
@@ -620,7 +620,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 81548.2
+    "last_append_age_min": 81583.2
    },
    {
     "family": "FUND-VALUE-P1",
@@ -628,7 +628,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 82392.6
+    "last_append_age_min": 82427.6
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -636,7 +636,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 79185.9
+    "last_append_age_min": 79220.9
    }
   ]
  },
@@ -2172,32 +2172,32 @@
   "band_edge_pct": 20,
   "accounts": {
    "IC": {
-    "basis_pct": -0.406,
-    "percentile": 81.0,
+    "basis_pct": -1.032,
+    "percentile": 55.4,
     "in_band": false,
     "passes_rule": true
    },
    "IF": {
-    "basis_pct": -0.477,
-    "percentile": 74.6,
+    "basis_pct": -0.571,
+    "percentile": 70.6,
     "in_band": false,
     "passes_rule": true
    },
    "IH": {
-    "basis_pct": -0.709,
-    "percentile": 48.6,
+    "basis_pct": -0.599,
+    "percentile": 54.6,
     "in_band": false,
     "passes_rule": true
    },
    "IM": {
-    "basis_pct": -0.324,
-    "percentile": 89.4,
+    "basis_pct": -0.794,
+    "percentile": 67.8,
     "in_band": false,
     "passes_rule": true
    }
   },
-  "evidence_cutoff": "2026-12-01",
-  "source_generated": "2026-12-02T18:28:39+08:00"
+  "evidence_cutoff": "2026-12-02",
+  "source_generated": "2026-12-03T00:41:39+08:00"
  },
  "carry_cash_leg": {
   "present": true,
@@ -2263,46 +2263,46 @@
   "rows": {
    "IC": {
     "verdict": "SLEEVE_CANDIDATE",
-    "why": "carry 12.08% at target risk, corr -0.04, blend Sharpe +0.329",
-    "carry_at_target_pct": 12.082,
-    "corr_with_book": -0.04,
-    "blend_gain_sharpe": 0.329,
-    "caliber_spread_pp": 6.944
+    "why": "carry 11.95% at target risk, corr -0.041, blend Sharpe +0.325",
+    "carry_at_target_pct": 11.949,
+    "corr_with_book": -0.041,
+    "blend_gain_sharpe": 0.325,
+    "caliber_spread_pp": 6.937
    },
    "IF": {
     "verdict": "REFUSE",
-    "why": "at 8.0% vol the sleeve earns 6.55% against the book's 11.54%",
-    "carry_at_target_pct": 6.548,
+    "why": "at 8.0% vol the sleeve earns 6.52% against the book's 11.58%",
+    "carry_at_target_pct": 6.523,
     "corr_with_book": 0.049,
-    "blend_gain_sharpe": 0.136,
-    "caliber_spread_pp": 4.154
+    "blend_gain_sharpe": 0.135,
+    "caliber_spread_pp": 4.151
    },
    "IH": {
     "verdict": "REFUSE",
-    "why": "at 8.0% vol the sleeve earns 4.33% against the book's 11.54%",
-    "carry_at_target_pct": 4.328,
-    "corr_with_book": 0.052,
+    "why": "at 8.0% vol the sleeve earns 4.35% against the book's 11.58%",
+    "carry_at_target_pct": 4.352,
+    "corr_with_book": 0.053,
     "blend_gain_sharpe": 0.088,
-    "caliber_spread_pp": 4.132
+    "caliber_spread_pp": 4.13
    },
    "IM": {
     "verdict": "SLEEVE_CANDIDATE",
-    "why": "carry 12.18% at target risk, corr -0.063, blend Sharpe +0.392",
-    "carry_at_target_pct": 12.18,
+    "why": "carry 12.02% at target risk, corr -0.063, blend Sharpe +0.388",
+    "carry_at_target_pct": 12.02,
     "corr_with_book": -0.063,
-    "blend_gain_sharpe": 0.392,
-    "caliber_spread_pp": 6.217
+    "blend_gain_sharpe": 0.388,
+    "caliber_spread_pp": 6.206
    }
   },
   "candidates": [
    "IC",
    "IM"
   ],
-  "book_ann_pct": 11.46,
-  "book_ann_compound_pct": 11.541,
+  "book_ann_pct": 11.491,
+  "book_ann_compound_pct": 11.577,
   "vol_target_pct": 8.0,
-  "evidence_cutoff": "2026-12-01",
-  "source_generated": "2026-12-02T18:29:09"
+  "evidence_cutoff": "2026-12-02",
+  "source_generated": "2026-12-03T00:42:02"
  },
  "carry_margin": {
   "present": true,
@@ -2449,25 +2449,25 @@
     "floor_bp": 1.5,
     "rolls": 63,
     "drag_floor_pp": 0.117,
-    "drag_measured_pp": 2.41,
-    "gap_floor_pp": 9.063,
-    "gap_measured_pp": 6.77
+    "drag_measured_pp": 2.409,
+    "gap_floor_pp": 9.079,
+    "gap_measured_pp": 6.787
    },
    "IF": {
     "median_bp": 19.843,
     "floor_bp": 1.5,
     "rolls": 74,
     "drag_floor_pp": 0.138,
-    "drag_measured_pp": 1.824,
-    "gap_floor_pp": 2.397,
-    "gap_measured_pp": 0.711
+    "drag_measured_pp": 1.823,
+    "gap_floor_pp": 2.406,
+    "gap_measured_pp": 0.721
    },
    "IH": {
     "median_bp": 21.071,
     "floor_bp": 1.5,
     "rolls": 89,
     "drag_floor_pp": 0.166,
-    "drag_measured_pp": 2.33,
+    "drag_measured_pp": 2.329,
     "gap_floor_pp": null,
     "gap_measured_pp": null
    },
@@ -2476,13 +2476,13 @@
     "floor_bp": 1.5,
     "rolls": 23,
     "drag_floor_pp": 0.08,
-    "drag_measured_pp": 1.502,
-    "gap_floor_pp": 9.328,
-    "gap_measured_pp": 7.906
+    "drag_measured_pp": 1.5,
+    "gap_floor_pp": 9.371,
+    "gap_measured_pp": 7.951
    }
   },
-  "evidence_cutoff": "2026-12-01",
-  "source_generated": "2026-12-02T18:29:09"
+  "evidence_cutoff": "2026-12-02",
+  "source_generated": "2026-12-03T00:42:02"
  },
  "carry_marks": {
   "present": true,
@@ -3017,6 +3017,8 @@
   "path": "results/bench_verdict_book.json",
   "generated": "2026-12-02T22:54:58+08:00",
   "cutoff": "2026-12-02",
+  "frame_bridge_generated": "2026-12-02T22:57:49+08:00",
+  "frame_bridge_cutoff": "2026-12-02",
   "n_rows": 102,
   "n_questions": 4,
   "dispositions": {
@@ -3052,7 +3054,29 @@
     ],
     "face_verdict": null,
     "condition": "成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM",
-    "blocked_on": "资本线 IC、资本线 IM"
+    "blocked_on": "资本线 IC、资本线 IM",
+    "frame_bridge": {
+     "rows": [
+      {
+       "sym": "IC",
+       "carry": 10.247203637702462,
+       "account": 3.0486777281998334,
+       "account_with_cash": 4.36,
+       "breakeven": 7.2
+      },
+      {
+       "sym": "IM",
+       "carry": 9.572742951905887,
+       "account": 1.0065281940877746,
+       "account_with_cash": 1.79,
+       "breakeven": 8.57
+      }
+     ],
+     "path": "results/basis_timing_frames/FRAMES.json",
+     "cash_path": "results/basis_timing_cash/CASH.json",
+     "generated": "2026-12-02T22:57:49+08:00",
+     "cutoff": "2026-12-02"
+    }
    },
    {
     "id": "basis_timing_size",
@@ -3079,7 +3103,29 @@
     ],
     "face_verdict": null,
     "condition": "成本按声明的 bp 计 且 IC/IM 首档 1 手买得起（未过） 且 容量至少 1 倍本书。今天卡在：资本线 IC、资本线 IM",
-    "blocked_on": "资本线 IC、资本线 IM"
+    "blocked_on": "资本线 IC、资本线 IM",
+    "frame_bridge": {
+     "rows": [
+      {
+       "sym": "IC",
+       "carry": 10.247203637702462,
+       "account": 3.0486777281998334,
+       "account_with_cash": 4.36,
+       "breakeven": 7.2
+      },
+      {
+       "sym": "IM",
+       "carry": 9.572742951905887,
+       "account": 1.0065281940877746,
+       "account_with_cash": 1.79,
+       "breakeven": 8.57
+      }
+     ],
+     "path": "results/basis_timing_frames/FRAMES.json",
+     "cash_path": "results/basis_timing_cash/CASH.json",
+     "generated": "2026-12-02T22:57:49+08:00",
+     "cutoff": "2026-12-02"
+    }
    },
    {
     "id": "census_commodity",
@@ -3114,7 +3160,8 @@
     ],
     "face_verdict": "这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：14 臂里 2 臂 GO，面判词描述的是空间、不下单，看臂；已 GO 的 tsmom lookback=120,skip=21 ls、tsmom lookback=250,skip=21 ls，最近的未过臂 tsmom lookback=250,skip=21 long 年化 4.54%，它的面没公布检查明细，只给读数：夏普 0.752、样本外年化 8.39%. 复验的价：不值得再烧——面的话由自家 2/14 臂 GO 支撑，缺的是票不是证据",
     "condition": "面认这个结论（未过） 且 成本按声明的 bp 计 且 AU/SC 首档 1 手买得起（未过） 且 RB 首档 1 手买得起 且 容量至少 1 倍本书。今天卡在：面判词、资本线 AU、资本线 SC",
-    "blocked_on": "面判词、资本线 AU、资本线 SC"
+    "blocked_on": "面判词、资本线 AU、资本线 SC",
+    "frame_bridge": null
    },
    {
     "id": "robust_tsmom_commodity",
@@ -3149,7 +3196,8 @@
     ],
     "face_verdict": "这张卡自己的证据面判 **UNSTABLE_ACROSS_PARAMS**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：3 臂里 2 臂 GO；已 GO 的 120d、250d，最近的未过臂 60d 年化 1.52%，低于它自己的分辨率线 3.86%（还差 2.34pp），挡它的检查 H1 全程、H2 样本外、H5 置换，置换 p=0.45. 复验的价：不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge",
     "condition": "面认这个结论（未过） 且 成本按声明的 bp 计 且 AU/SC 首档 1 手买得起（未过） 且 RB 首档 1 手买得起 且 容量至少 1 倍本书。今天卡在：面判词、资本线 AU、资本线 SC",
-    "blocked_on": "面判词、资本线 AU、资本线 SC"
+    "blocked_on": "面判词、资本线 AU、资本线 SC",
+    "frame_bridge": null
    }
   ]
  },
@@ -3297,38 +3345,20 @@
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-12-02T21:33:37",
+  "as_of": "2026-12-03T00:40:39",
   "verdict": "attention",
   "counts": {
    "retired": 1,
-   "in_sync": 12,
-   "stalled": 1,
-   "today_pending": 1,
+   "in_sync": 14,
    "absent": 1
   },
   "n_lanes": 16,
   "machine": "bm-c",
   "expected": "2026-12-02",
-  "rows": [
-   {
-    "lane": "ths_panel",
-    "host": "bm-c",
-    "host_alive": true,
-    "host_age_h": 0.16,
-    "state": "stalled",
-    "tail": "2026-11-30",
-    "expected": "2026-12-02",
-    "missing_days": [
-     "2026-12-01",
-     "2026-12-02"
-    ],
-    "loss_mode": null,
-    "takeover_capable": false
-   }
-  ],
+  "rows": [],
   "hosts": {
    "bm-a": {
-    "age_h": 337.68,
+    "age_h": 340.79,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3339,7 +3369,7 @@
     }
    },
    "bm-b": {
-    "age_h": 800.84,
+    "age_h": 803.96,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {

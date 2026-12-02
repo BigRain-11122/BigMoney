@@ -121,6 +121,29 @@ CLAIM_RULES = [
     (re.compile(r"idx_fut_carry_open_capital\.json`?｜generated " + _D +
                 r"T[\d:+]*(?:[+\-]\d{2}:\d{2})?｜cutoff " + _D),
      ["carry_book.source_generated", "carry_book.evidence_cutoff"]),
+    # r2403: ⑪'s basis bridge prints the frames face's own stamp beside the book's, and the
+    # cash face's provenance sits in ⑦; both dates on each line come from fields the page
+    # already holds (r1912 family: a provenance line nobody mapped is a debt, not a pass).
+    (re.compile(r"basis_timing_frames/FRAMES\.json`?｜generated " + _D +
+                r"T[\d:+]*(?:[+\-]\d{2}:\d{2})?｜cutoff " + _D),
+     ["answer_book.frame_bridge_generated", "answer_book.frame_bridge_cutoff"]),
+    (re.compile(r"basis_timing_cash/CASH\.json`?｜generated " + _D +
+                r"T[\d:+]*(?:[+\-]\d{2}:\d{2})?｜cutoff " + _D),
+     ["carry_cash_leg.source_generated", "carry_cash_leg.evidence_cutoff"]),
+    # r2403: ⑨'s lag sentence stamps the cushion face's cutoff against the book's own bar;
+    # both are printed from fields the page already carries.
+    (re.compile(r"本面截止 " + _D + r" 落后本书 " + _D),
+     ["cb_sleeve_today.cutoff", "etf_book.last_bar"]),
+    # r2403: ⑥'s "the denominator is not this session's NAV" sentence names the BAR session
+    # it could not date -- the page is drawn after the close, so that session is the book's
+    # last bar, not the wall-clock day (r1849: a day word must print the day it owns).
+    (re.compile(r"本场 " + _D + r"）"), ["freshness.expected_bar"]),
+    # r2403: ③'s previous-generation line stamps three dates of its own (published /
+    # in / out) and every one of them is a field on the track record it quotes.
+    (re.compile(r"上一代名单（" + _D + r" 发布）的前向实绩\*\*：" + _D + r" 进、" + _D + r" 出"),
+     ["recommendation.track_previous.about",
+      "recommendation.track_previous.entry_bar",
+      "recommendation.track_previous.cutoff"]),
     # r2122: the 8 % dial block prints its own write stamp and its bar in one provenance
     # line (r1781: a cross-script section must stamp itself). Both dates come from fields
     # the page already holds, so this is a mapping rule, not a content change.

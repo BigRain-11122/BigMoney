@@ -316,6 +316,16 @@ CARRY_TIMING_REL = "results/idx_fut_basis_timing.json"
 # its "same average exposure" control almost alike -- so it moves money, not the ranking.
 CARRY_CASH_LEG_JSON = os.path.join(ROOT, "results", "basis_timing_cash", "CASH.json")
 CARRY_CASH_LEG_REL = "results/basis_timing_cash/CASH.json"
+# r2403: the answer book prints the two basis cards at +10.25%/yr, and that number is
+# the CARRY frame -- the frame the GO was judged on, with the index leg's own move
+# subtracted away.  The account that actually holds the lot reads 3.05%/yr, and the gap
+# is not a puzzle: it is the price of beta, measured on the same rule over the same
+# days in the frames face.  A reader who meets 10.25% under 「能不能下单」 will fund a
+# book on a number it will never collect, so section ⑪ must print both frames side by
+# side and name which one the gate was judged on (r1782: a number the reader cannot
+# connect to his own account is not a product).
+BASIS_FRAMES_JSON = os.path.join(ROOT, "results", "basis_timing_frames", "FRAMES.json")
+BASIS_FRAMES_REL = "results/basis_timing_frames/FRAMES.json"
 # r1908: the ETF book de-levers into cash about 30% of the time and the engine prices
 # that cash at 0, while the desk already prices the same cash at the repo rate.  The
 # face answers "what is the book worth with its idle sleeve paid" -- a number that was
@@ -3266,6 +3276,38 @@ def _wallet_ride_face():
     }
 
 
+def _basis_frame_bridge(cid):
+    """r2403: the two numbers the same frozen rule prints -- carry vs the held account.
+
+    Quoted from the frames face (carry / account / breakeven) and the cash face
+    (account once the idle half is paid), never re-typed: the line only works if both
+    faces move it, since its whole claim is that these are ONE rule over ONE set of days
+    read two ways.  Only the basis family has this problem -- every other card's
+    headline is already the account number.
+    """
+    if cid not in ("basis_timing_perm", "basis_timing_size"):
+        return None
+    fr = _read_json(BASIS_FRAMES_JSON) or {}
+    cs = _read_json(CARRY_CASH_LEG_JSON) or {}
+    prods_fr = fr.get("products") or {}
+    prods_cs = cs.get("products") or {}
+    rows = []
+    for sym in ("IC", "IM"):      # the two products the band admits
+        a = prods_fr.get(sym) or {}
+        b = prods_cs.get(sym) or {}
+        carry = (a.get("carry_on_notional") or {}).get("geo_pp")
+        acct = (a.get("account") or {}).get("geo_pp")
+        if carry is None or acct is None:
+            return None           # a half-read face prints nothing, not half a claim
+        rows.append({
+            "sym": sym, "carry": carry, "account": acct,
+            "account_with_cash": ((b.get("timing") or {}).get("with_cash") or {}).get("ann_pct"),
+            "breakeven": (fr.get("hedge_breakeven_pp") or {}).get(sym),
+        })
+    return {"rows": rows, "path": BASIS_FRAMES_REL, "cash_path": CARRY_CASH_LEG_REL,
+            "generated": fr.get("generated"), "cutoff": fr.get("evidence_cutoff")}
+
+
 def _answer_book_face():
     """r2223: what the desk's own verdict book says is still standing, and what blocks it.
 
@@ -3312,12 +3354,17 @@ def _answer_book_face():
             "condition": cond.get("text"),
             "blocked_on": ((cond.get("text") or "").split("今天卡在：")[-1]
                            if "今天卡在：" in (cond.get("text") or "") else None),
+            "frame_bridge": _basis_frame_bridge(cid),
         })
     return {
         "present": True,
         "path": ANSWER_BOOK_REL,
         "generated": d.get("generated"),
         "cutoff": d.get("evidence_cutoff"),
+        # r2403: the ⑪ bridge line prints the frames face's own stamp; publish it beside
+        # the book's so the page's date audit can read both dates off the payload.
+        "frame_bridge_generated": ((_read_json(BASIS_FRAMES_JSON) or {}).get("generated")),
+        "frame_bridge_cutoff": ((_read_json(BASIS_FRAMES_JSON) or {}).get("evidence_cutoff")),
         "n_rows": len(rows),
         "n_questions": len(d.get("to_order") or {}),
         "dispositions": d.get("dispositions") or {},
@@ -6555,6 +6602,28 @@ def render_md(p: dict) -> str:
                          + " · ".join(_bits))
                 if q.get("face_verdict"):
                     L.append(f"    - {q['face_verdict']}")
+            # r2403: the basis cards' headline is the CARRY frame; the reader would hold
+            # the account.  Both cards share one rule and one pair of faces, so the bridge
+            # prints once per group -- twice would be one measurement sold as two (r1911).
+            _fb = next((q.get("frame_bridge") for q in _grp if q.get("frame_bridge")), None)
+            if _fb:
+                _parts = []
+                for _r in _fb["rows"]:
+                    _s = (f"{_r['sym']} 归因 {_r['carry']:+.2f}%/年 vs 持有账户 "
+                          f"{_r['account']:+.2f}%/年")
+                    if _r.get("account_with_cash") is not None:
+                        _s += f"（补上现金腿 {_r['account_with_cash']:+.2f}%）"
+                    _parts.append(_s)
+                _be = "、".join(
+                    f"{_r['sym']} {_r['breakeven']:.2f}pp/年"
+                    for _r in _fb["rows"] if _r.get("breakeven") is not None)
+                L.append("    - 口径桥（同一条冻结规则、同一批日子）："
+                         + "；".join(_parts)
+                         + "——那是归因口径，不是账户；差的这一截是 beta 的价，"
+                         + (f"对冲平衡价 {_be}，超过就不如直接持有现在的账户"
+                            if _be else "本面没有量出对冲平衡价")
+                         + f"。出处：`{_fb['path']}`｜generated {_fb['generated']}"
+                         f"｜cutoff {_fb['cutoff']}；现金腿 `{_fb['cash_path']}`")
             _cond = next((q.get("condition") for q in _grp if q.get("condition")), None)
             if _cond:
                 # r2346: the book's own condition sentence says 「今天卡在：…」.  This page is
@@ -6640,7 +6709,12 @@ def answer_book_check() -> int:
                        os.path.join(ROOT, "results", "bench_cmdty_capacity.json")),
                       # r2225: the ⑪ section now prices the capital gate from this face,
                       # so a newer capital line makes the printed gap just as stale.
-                      (CARRY_OPEN_REL, CARRY_OPEN_JSON)):
+                      (CARRY_OPEN_REL, CARRY_OPEN_JSON),
+                      # r2403: the ⑪ bridge line quotes both frames; either one moving
+                      # makes the printed pair stale (r1850: a drift the probe cannot
+                      # name is a drift the chain never pays to heal).
+                      (BASIS_FRAMES_REL, BASIS_FRAMES_JSON),
+                      (CARRY_CASH_LEG_REL, CARRY_CASH_LEG_JSON)):
         if not os.path.exists(path):
             print(f"ceo_live_usage: face missing -- {rel} not on disk")
             return 3
@@ -8656,6 +8730,56 @@ def selftest() -> int:
             check("answer book: the printed gap follows the book's number (r2225)",
                   "差 ￥0#" in _sec_cap
                   and (_orig.split("；")[0] not in _sec_cap))
+        # ---- r2403: the basis cards' headline (+10.25%/yr) is the carry frame; the reader
+        # would hold the account.  The bridge line must lift both numbers from the two
+        # faces -- and it must move when either face moves, since its whole claim is that
+        # this is ONE rule over ONE set of days read two ways (r1911).
+        _fbr = next((q.get("frame_bridge") for q in _qs_ab
+                     if q.get("frame_bridge")), None)
+        _fr_f = _read_json(BASIS_FRAMES_JSON) or {}
+        _cs_f = _read_json(CARRY_CASH_LEG_JSON) or {}
+        _ok_fb = bool(_fbr)
+        for _r in (_fbr or {}).get("rows") or []:
+            _a = ((_fr_f.get("products") or {}).get(_r["sym"]) or {})
+            _b = ((_cs_f.get("products") or {}).get(_r["sym"]) or {})
+            _ca = (_a.get("carry_on_notional") or {}).get("geo_pp")
+            _ac = (_a.get("account") or {}).get("geo_pp")
+            _wc = (((_b.get("timing") or {}).get("with_cash") or {}).get("ann_pct"))
+            _ok_fb = (_ok_fb and _ca is not None and _ac is not None
+                      and abs(_r["carry"] - _ca) < 1e-9
+                      and abs(_r["account"] - _ac) < 1e-9
+                      and (_wc is None
+                           or abs((_r.get("account_with_cash") or 0) - _wc) < 1e-9))
+        check("answer book: the basis bridge quotes carry and account from the faces "
+              "(r2403)",
+              bool(_ok_fb) and f"{_fbr['rows'][0]['account']:+.2f}%" in _sec_ab
+              and f"{_fbr['rows'][0]['carry']:+.2f}%" in _sec_ab)
+        # negative control: move the carry reading by 1pp in a COPY of the face and the
+        # bridge must follow -- a hard-typed pair passes the check above, fails this one.
+        try:
+            _tmpd = tempfile.mkdtemp()
+            _fr2 = json.loads(json.dumps(_fr_f))
+            _fr2["products"][_fbr["rows"][0]["sym"]]["carry_on_notional"]["geo_pp"] += 1.0
+            _tmpp = os.path.join(_tmpd, "FRAMES.json")
+            with open(_tmpp, "w", encoding="utf-8") as _fh:
+                json.dump(_fr2, _fh)
+            _oldp = globals()["BASIS_FRAMES_JSON"]
+            globals()["BASIS_FRAMES_JSON"] = _tmpp
+            try:
+                _moved = _basis_frame_bridge("basis_timing_size") or {}
+            finally:
+                globals()["BASIS_FRAMES_JSON"] = _oldp
+            os.remove(_tmpp)
+            os.rmdir(_tmpd)
+            _mc0 = next((r["carry"] for r in (_moved.get("rows") or [])
+                         if r["sym"] == _fbr["rows"][0]["sym"]), None)
+            check("answer book: the bridge follows the face, not a typed number (r2403)",
+                  _mc0 is not None
+                  and abs(_mc0 - (_fbr["rows"][0]["carry"] + 1.0)) < 1e-9)
+        except Exception as exc:                                  # noqa: BLE001
+            check(f"answer book: bridge negative control raised ({exc})", False)
+        check("answer book: the basis bridge prints once per group, not per card (r1911)",
+              _sec_ab.count("口径桥（同一条冻结规则") == 1)
         # ---- r2227: ⑪ printed the index-futures face's adopted road under every capital
         # block, so the commodity group was told to fund the IC first rung.  Each group now
         # reads the road of the face its own rows quote.
