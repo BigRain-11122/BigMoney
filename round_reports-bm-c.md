@@ -5558,3 +5558,7 @@ PRODUCT（两件）：①**答案簿自己会说两种口径**——r2403 只在
 **未做（如实）**：`divlowvol_panel_freshness` rc2=PENDING_SOURCE（源 bar 仍在到：3,854/5,221 携 12-02，面板停在 12-01，此时重建会把半根 bar 烙进面板）；`update_astock_daily` 锁在飞=no-op；`data_lane_freshness` verdict=attention（retired 1=options 按 O-20261009-1105 退役，absent 1=ah_panel 已于本轮点火）；全链 452 腿未跑满，本轮只跑 4 条定向腿。
 
 QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py · research/BENCH-VERDICT-BOOK.md · results/bench_verdict_book.json · results/_r2404bmc_s6_chain.only-bench_verdict_book.json · results/capital_substitution.json | 下轮指针：①冒烟复跑收官（若再有红按出生站修）②divlowvol 落地率过 0.95 后链腿付重建 ③ah_panel 刷新回执核 progress。本地未达 origin commit 数=0（本轮提交后 push 并 fetch 自证）。
+2026-12-03T02:00 | r2404 勘误（当窗自捕）| 上文 PRODUCT②「AH 道从零点火…此前盘上零行」**是误读，按事实更正**：`data/ah_panel/ah_premium_panel.parquet` 实存 309,833 行（2015-01-05→2026-11-25），lane 判 `absent` 是因为状态面（`_progress.json` 的 `done=[]`、无 cutoff）没被写，不是数据不存在——r1311「看不见 ≠ 不存在 / 沉默被读成达标」同族。本轮 spawn 的 refresh 已结束但**没有延长面板**：`_progress.json` 留 `run_target 2026-12-02`、`done=[]`、多对 attempts=1/2、3 对（02249/02493/03986）因 crosscheck 差分超门被隔离；进程已不在（pid 35072 消失），面板仍停 2026-11-25（落后 5 个交易日）。**未修**，转下轮 P0：先定位对级失败是取数还是映射门，禁盲目重跑。
+
+**冒烟状态（如实）**：复跑两条通道都被会话收尾杀掉——Start-Process 通道跑到 01:39（332 腿 1 红）被杀、前台流式通道跑到 01:47（347 腿 0 红）被杀，均**无 Summary 行**，禁宣称全绿。已确证的只有一件事：实跑抓到的唯一红（`capital_substitution` check STALE ×2）已按 writer 重算治愈并复检 `check OK`。下轮第一动作=用不受会话收尾影响的通道（计划任务/InvisibleRunner 承载）把全量冒烟跑完拿 Summary。
+本地未达 origin commit 数=0（本条提交后 push 并 fetch 自证）。
