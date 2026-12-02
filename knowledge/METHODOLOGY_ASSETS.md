@@ -18516,7 +18516,7 @@ bm-c 的心跳在 2026-11-30 同时把「空闲内存」写成：`free_ram_mb` 3
 equired_session 在「收盘前」分支里共用了「不过滤」的写法，14:00 跑时把日历最后一天（未来日）当成应有会话。收盘前用 < today、收盘后用 <= today，两条分支各自过滤。
 - 实锚：scripts/ths_panel_landing.py（12 腿 selftest、
 un INCOMPLETE rc=3 点名三天、check CHECK OK rc=0、负控两态实跑 = 抹 holes→CHECK FAILED / 掰 digest→STALE），
-esults/ths_panel_landing.json。
+results/ths_panel_landing.json。
 - How：看到任何 complete / done / 100% 旗标，先问它检验的是哪一维；再问读者拿它当哪一维用。两者不是同一个维度，就自己重新数一遍。
 
 
