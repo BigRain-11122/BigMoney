@@ -1245,11 +1245,26 @@ def main() -> int:
                 if "etf_book_target_price.json" not in _norm(_c93) \
                         or "etf_book_target_price.json" not in _norm(_l93):
                     _bad93.append("the two pages do not name the same source face")
-        check("product: the price of waiting reaches the page the CEO opens (r1893)",
-              not _bad93, "; ".join(_bad93)[:220]
-              or "both %s and %s print years/forgone/saved/ratio/p*"
-              % (_cards93[-1] if _cards93 else "-",
-                 _lives93[-1] if _lives93 else "-"))
+        # r2406: the order page, the usage page and the target-price face all get
+        # republished by their own writer legs while this ~16-minute run is going
+        # (r2406 read the 02:48 face and the 21:05 page, and both were rewritten at
+        # 03:01/03:03). A token missing from a page that has since been rewritten is
+        # the clock, not the page -- the r1861 third state, counted apart from red.
+        _mv93 = _face_moved(*[p for p in (
+            os.path.join(_od, _cards93[-1]) if _cards93 else "",
+            os.path.join(_ld, _lives93[-1]) if _lives93 else "",
+            os.path.join("results", "etf_book_target_price.json"))
+            if p and os.path.exists(p)])
+        if _bad93 and _mv93:
+            check_unsettled(
+                "product: the price of waiting reaches the page the CEO opens (r1893)",
+                _mv93, "; ".join(_bad93)[:160])
+        else:
+            check("product: the price of waiting reaches the page the CEO opens (r1893)",
+                  not _bad93, "; ".join(_bad93)[:220]
+                  or "both %s and %s print years/forgone/saved/ratio/p*"
+                  % (_cards93[-1] if _cards93 else "-",
+                     _lives93[-1] if _lives93 else "-"))
     except Exception as _e93:
         check("product: the price of waiting reaches the page the CEO opens (r1893)",
               False, repr(_e93)[:160])
@@ -1264,6 +1279,7 @@ def main() -> int:
         _tks13 = sorted(glob.glob(os.path.join(_P13.results_dir, "etf_book_order",
                                                "TICKET-*.json")))
         _bad13 = []
+        _page13 = ""
         if not _tks13:
             _bad13.append("no TICKET-*.json on the order face")
         else:
@@ -1297,9 +1313,18 @@ def main() -> int:
                                    "{:.2f}%".format(_share13 * 100.0)):
                         if _tok13 not in _md13:
                             _bad13.append("page lacks %s" % _tok13)
-        check("product: the wait fee lands on the ticket's own size (r1913)",
-              not _bad13, "; ".join(_bad13)[:220]
-              or "page prints the book's share of the lens and both yearly fees at that size")
+        # r2406: same third state as r1893 above -- the ticket page and the deploy
+        # face it divides by are both republished during the run.
+        _mv13 = _face_moved(*[p for p in (_page13, _dpp13,
+                                          _tks13[-1] if _tks13 else "")
+                              if p and os.path.exists(p)])
+        if _bad13 and _mv13:
+            check_unsettled("product: the wait fee lands on the ticket's own size (r1913)",
+                            _mv13, "; ".join(_bad13)[:160])
+        else:
+            check("product: the wait fee lands on the ticket's own size (r1913)",
+                  not _bad13, "; ".join(_bad13)[:220]
+                  or "page prints the book's share of the lens and both yearly fees at that size")
     except Exception as _e13:
         check("product: the wait fee lands on the ticket's own size (r1913)",
               False, repr(_e13)[:160])
@@ -8337,6 +8362,16 @@ def main() -> int:
              "Tools/surgery_commit.py", ["selftest"]),
             ("product: machine-health face builder (exit-code contract)",
              "Tools/machine_health_face.py", ["selftest"]),
+            # r2412: r2411 was silence-killed mid-smoke. The kill reported zero
+            # survivors (Windows reparents children) and the smoke kept walking
+            # shared faces; the next round started a SECOND one and read 4 reds,
+            # 3 of which were already fixed in the tree. The probe answers the
+            # only question a round's S1 may ask first: is a suite already in
+            # flight, and is the pid on that stamp still the smoke it claims to
+            # be (a recycled pid is not)? The selftest drives all four states
+            # plus that pid-identity control, offline.
+            ("product: smoke reuse probe (an in-flight suite is reused, not restarted)",
+             "Tools/smoke_reuse_probe.py", ["--selftest"]),
             # D-20261028-04: a resident script must resolve the group root by
             # validated toplevel + newest ledger mtime, never by a `..\..` climb or
             # a hardcoded mirror. The selftest pins the rejection of a masquerading

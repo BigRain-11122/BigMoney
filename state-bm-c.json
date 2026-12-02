@@ -1,10 +1,10 @@
 {
  "?λ": "healthy",
- "CEO 三行": "当前活＝把四张红面按各自写者重发（读者面/资本联盟/费率梯/CEO 页），并发现轮被 silence-kill 后遗留的孤儿冒烟仍在跑、下一轮直接撞它的面｜最近实物＝K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-03.md（2026-12-03T07:1x 重发，账本 nav 0.996449 → 印 -3,551 元）+ results/capital_union_decision.json + results/etf_book_atlas_toll_ladder.json｜下个里程碑＝把「上一轮冒烟在跑就复用它、不重起」写进轮首检查（窗 ≤48h）",
+ "CEO 三行": "当前活＝S6 链 2412 全量在跑；本轮把「上一张冒烟还在跑就复用、禁重起」做成探针焊进轮首 S1｜最近实物＝K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\smoke_reuse_probe.py（07:31·selftest 6/6）+ 全量冒烟 831/832（07:36）+ supply_gate CHECK OK 10/10（07:33）｜下个里程碑＝链 2412 收口并用新 S1 条款跑通一轮（窗 ≤48h）",
  "active_lane": "engineering: ETF book faces x CEO page",
- "activity": "r2411: four red faces re-emitted by their own writers (reader faces / capital_union / toll ladder / CEO page); a silence-killed round left an orphan smoke still running",
- "activity_now": "r2411: four red faces re-emitted by their own writers (reader faces / capital_union / toll ladder / CEO page); a silence-killed round left an orphan smoke still running",
- "activity_now_round": 2411,
+ "activity": "r2412: smoke-reuse probe (S1 clause) + full smoke 831/832 + supply_gate re-derive + S6 chain 2412 in flight",
+ "activity_now": "r2412: smoke-reuse probe (S1 clause) + full smoke 831/832 + supply_gate re-derive + S6 chain 2412 in flight",
+ "activity_now_round": 2412,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -112,7 +112,7 @@
   "task": "HQ-ProductionClaim"
  },
  "cli_read": "2026-11-24T17:15:38+08:00",
- "clock_read": "2026-12-01T08:39:50+08:00",
+ "clock_read": "2026-12-03T07:39:17+08:00",
  "clock_read_source": "system clock at round close (bm-c)",
  "clock_tz": "+08:00",
  "codely_live_count": 2,
@@ -256,8 +256,8 @@
  "cpus": 32,
  "cur_task": "r2047 total-return audit of the five cash shelves",
  "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
- "current_round_note": "r2330 CONTENTION rc=3 (peer pid 52748 + pid 75832 alive; peer r2325 chain at 415/429 legs): new-file-only. Priced r2329 upper bound: is the non-live stem 510880_t73 actually held, and what did it cost? files: scripts/etf_book_universe_leg_impact.py, results/etf_book_universe_leg_impact.json, research/ETF_BOOK_UNIVERSE_LEG_IMPACT.md, qa/universe-leg-impact-r2330.md, results/methodology_candidate_universe_leg.json",
- "current_task": "r2405 seat_mde control: look-ahead universe filter + engine-generation rebaseline",
+ "current_round_note": "r2412: full smoke (pid 83692) closed 831/832 at 07:36; the single red (etf_book_supply_gate_decision --check) was STALE on a moved ticket_permission and re-derived to CHECK OK 10/10 at 07:33; the four reds r2411 chased are all green in this smoke (three PASS legs, the fourth is the one repaired here). NEW: Tools/smoke_reuse_probe.py (selftest 6/6; live verdict SMOKE_RUNNING rc1 while the suite was in flight) + Tools/iteration_prompt.txt S1 clause so a round reuses an in-flight suite instead of starting a second one. S6 chain 2412 started 07:43 (--all), in flight at closeout.",
+ "current_task": "r2412: smoke reuse probe, then S6 chain 2412",
  "current_task_at": "2026-11-27T09:24:38+08:00",
  "current_task_short": "r2009 nobond ticket",
  "current_task_ts": "2026-11-22T15:03:59+08:00",
@@ -492,7 +492,7 @@
  "last_round_utc": "2026-12-02T20:33:49+08:00",
  "last_run": "2026-11-24 10:41:49",
  "last_run_at": "2026-10-26T21:20:55+08:00",
- "last_seen": "2026-12-02T14:42:05+08:00",
+ "last_seen": "2026-12-03T07:39:17+08:00",
  "last_seen_at": "2026-11-29T04:17:42+08:00",
  "last_seen_round_utc": "2026-12-02T16:38:07Z",
  "last_task": "r2088 red-leg recovery: six faces re-derived to green, 29-leg recheck 14 GREEN, s6 4/4 rc0",
@@ -1922,7 +1922,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2411,
+ "round_no": 2412,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2711,7 +2711,7 @@
  "tasks_r2192": "Bigmoney-IterationLoop 上次 23:55:01 结果 -2147020576=0x80070020 共享冲突=上个实例持锁（进程面 23:40 与 23:56 两实例在活），非任务故障，下一轮勿当红；23:40 实例至 00:02 无新鲜产物写入，下一轮若仍无推进按停滞>20min 处置；本轮未注册未重启（D-20261116-12）；Bigmoney-LoopWatchdog 就绪",
  "timestamp": "2026-11-22T19:05:00+08:00",
  "total_ram_gb": 55.9,
- "ts": "2026-12-03T07:11:50+08:00",
+ "ts": "2026-12-03T07:39:17+08:00",
  "ts_epoch": 1794812499,
  "unverified": "full suite not run on new code this round (needs its own window)",
  "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
@@ -3116,5 +3116,52 @@
  "round_r2408_note": "work_bank_supply_truth: the face said 5 cards were never taken; all five were answered under three different field conventions (md answer / answer_pointer / inline answer+evidence). untaken 5->0, answered 19->24, ANSWERED_UNPROVEN is a named debt excluded from takeable work. selftest 18->25.",
  "round_r2408_next": "bank is dry (24 answered / 2 blocked / 0 takeable): author the next card (bench_power gate first, no duplicate of an answered card -- now reliable). S6 chain tail 113/453 via Tools/s6_chain_resume.py in <=230s slices.",
  "r2409": "etf_book_era_capacity: check() re-derived only its own rows, so the face quoted 2026-12-01 under a 2026-12-02 header for rounds; the freshness leg existed (L8/L8b) but was never called, and its anchor was a run-time snapshot. Now check() calls it against the gate bar read off disk NOW (fail-closed). selftest 22->24 (L15 stale negative control, L16 fresh positive), live negative/positive runs rc3/rc0, face repriced 12-01->12-02, page rebuilt, section_bars off 5->1 (width_fit is by design).",
- "section_bars_note": "r2409: off 5 -> 1 (width_fit 2026-11-11 = ticket_row pricing input, by design); unknown 3 = sources/authority/fleet (no bar by design)"
+ "section_bars_note": "r2409: off 5 -> 1 (width_fit 2026-11-11 = ticket_row pricing input, by design); unknown 3 = sources/authority/fleet (no bar by design)",
+ "smoke_r2412": {
+  "pid": 83692,
+  "legs": 832,
+  "pass": 831,
+  "fail": 1,
+  "failed": [
+   "product: etf_book_supply_gate_decision (verdict re-derived from receipts)"
+  ],
+  "state": "finished",
+  "elapsed_s": 838.7,
+  "ts": "2026-12-03T07:36:04",
+  "repair": "STALE on moved ticket_permission -> run -> --check CHECK OK 10/10 rc0 at 07:33",
+  "note": "the four reds from r2411 are green here: three legs PASS, the fourth is the one repaired this round"
+ },
+ "smoke_reuse_probe_face": {
+  "tool": "Tools/smoke_reuse_probe.py",
+  "selftest": "6/6 PASS",
+  "live": "SMOKE_RUNNING rc1 at 321/322 legs while the suite ran",
+  "wired": "Tools/iteration_prompt.txt S1 clause (r2412)",
+  "smoke_leg": "product: smoke reuse probe (an in-flight suite is reused, not restarted)"
+ },
+ "contention_r2412": {
+  "probe": "Tools/repo_write_contention.py --lookback-min 45",
+  "rc": 0,
+  "verdict": "CLEAN",
+  "why": "fewer than two codely hosts alive; this round IS the loop-launched round (parent pid 98248 = iteration_loop.ps1)",
+  "evidence": "results/_repo_write_contention.bm-c.json"
+ },
+ "orphan_python_faces_r2412": 0,
+ "d19_r2412": {
+  "decisions": {
+   "bytes": 250586,
+   "sha16": "79e3083b85c130b8",
+   "match": true
+  },
+  "orders": {
+   "bytes": 119454,
+   "sha16": "d4b7304f0461a158",
+   "match": true
+  },
+  "fleet_orders": {
+   "files": 119,
+   "acks": 337,
+   "unacked": 0
+  },
+  "action": "zero"
+ }
 }
