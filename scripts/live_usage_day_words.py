@@ -94,6 +94,14 @@ CLAIM_RULES = [
     (re.compile(r"结论：全部面都追到 " + _D), ["freshness.expected_bar"]),
     (re.compile(r"（as_of " + _D + "·RESEARCH_READOUT"), ["recommendation.as_of"]),
     (re.compile(r"入场 " + _D + "·单边换手"), ["recommendation.entry_date"]),
+    # r2407: the "forward clock has not started" sentence names two days of its own -- the
+    # bar the roster was fired on and the panel's own as_of -- and both come from the track
+    # face this page already carries. With no rule the line stayed unmapped and kept the
+    # audit red on every morning the roster regenerated; the dates are those two fields,
+    # in print order.
+    (re.compile(r"前向时钟还没开始\*\*：它是规则在 \*\*" + _D + r"\*\* 这个 bar 上"
+                r"发射的那一代，而面板最后一根 bar 就是它自己的 as_of（" + _D + r"）"),
+     ["recommendation.track.firing_bar", "recommendation.track.cutoff"]),
     (re.compile(r"账本 \d+ 名 · k [\d.]+ · vol_target [\d.]+% · 决策 bar " + _D),
      ["book_identity.ledger.bar"]),
     (re.compile(r"执行单 \d+ 名 · k [\d.]+ · beta_target [\d.]+ · 决策 bar " + _D),
@@ -385,6 +393,15 @@ CLAIM_RULES = [
     # as a mismatch instead of quietly checking a different line.
     (re.compile(r"上次换仓 " + _D + r" · \*\*在它的月度节律内\*\*"),
      ["freshness.monthly[0].cutoff"]),
+    # r2406: the premium leg whose NAV is not provably this session's prints the two
+    # dates it straddles; without a rule that pair was the page's last unmapped claim
+    # ("cannot check" is a debt, r1671).  Each printed date names the field that
+    # issued it -- if the sentence ever comes from a different leg the rule reads a
+    # mismatch instead of quietly checking the wrong one.
+    (re.compile(r"\*\*这句话的分母不是本场的净值\*\*：净值日期 " + _D
+                + r"（本场 " + _D + r"）"),
+     ["etf_premium_choice.stretched[0].nav_evidence.sina_nav_date",
+      "etf_premium_choice.as_of"]),
     (re.compile(r"\*\*市场时钟\*\*：`[A-Z_]+`（asof " + _D + r"）"), ["market.clock_asof"]),
     # The kill-day read prints the bar it was judged on, then the two pools it refused to judge
     # from (they are one trading day apart).  Each date names its own field, so the refusal

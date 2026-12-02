@@ -5584,3 +5584,13 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 
 **算力面（compute_audit）**：FLAG:pool_starvation,supply_floor——池 ready=0、地板 3、缺口 3，cause=calendar；4 个候选全被拒（3 个 UNADJUDICABLE_PHASE + 1 个 CONDITIONAL via Y4_top2_share），且「即使有候选过闸，已定价上限 13,794,151 也只有地板 20,000,000 的 69.0%」。py 水位 3.5%、本地批 1 个在飞 → verdict=insufficient_history（合法 idle）。
 本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
+
+2026-12-03T04:37 | r2407 | CEO 面族 12 腿 11 rc0 + 日词审计的「前向时钟」句补规则（unmapped 2->0，173/173 全对上）
+当前活：S6 链 r2402 代剩 361 腿未跑；本轮只跑 CEO 面族 12 腿（11 rc0），把页面族单独推进到 2026-12-02 bar。
+最近实物：scripts/live_usage_day_words.py 新增一条 CLAIM_RULE（「前向时钟还没开始」句的两个日期映射到 recommendation.track.firing_bar / .cutoff），docs/live_usage/LIVE-2026-12-03.md（04:34 重出）——改前该腿 rc=1（2 处日期无规则可核），改后 rc=0、173 处日期逐句对上、0 unmapped，selftest 35/35。
+下个里程碑：链剩余腿继续按片滚（每片 ~15 腿）；把 live_book_section_bars 的 off=5/unknown=3 逐节点掉（窗 <=48h）。
+
+**本轮做了什么**：① python -u Tools\s6_chain_bmc.py 2407 --only=<CEO 面族 12 腿> 一次跑完：etf_book_ceo_page 40.5s（无新 bar，页面已在 12-02）、day_delta 写+核（DATA_ADVANCED，moved=12907 unexplained=0）、page_repeat_guard 0 重复句、ceo_live_usage 重出 LIVE-2026-12-03、ticket_days/card_days 双面 AGREE（都是 priced 12-02 / cut 12-02）、live_book_section_bars CHECK_OK verdict=PAGE_MIXES_BARS headline=2026-12-02 off=5 unknown=3（心跳里记的 21 behind 已降到 5）、do_or_wait 13/13、wallet_ride 与 answer_book 都新于上游；唯一红=live_usage_day_words rc=1。② 修这个红不是放宽判据：页面那句「**这份新名单的前向时钟还没开始**：它是规则在 **2026-12-01** 这个 bar 上发射的那一代，而面板最后一根 bar 就是它自己的 as_of（2026-12-02）」是页面自己生成的、两个日期都来自 track 面字段，于是给审计器加一条规则把两处按印刷顺序映射到 recommendation.track.firing_bar / recommendation.track.cutoff；复跑 rc=0。③ 未跑全量冒烟、未跑整链（时间片不够），如实记录。
+
+**取证**：contention rc=0 CLEAN（单宿主 pid=40768）·孤儿面=0（py_faces=4/resident=1）·attrition_ledger_guard CLEAN（4 账本）·py_watermark verdict=insufficient_history（py 3.5%，本地批 1 个在飞=合法 idle）·watermark red=false。
+本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
