@@ -1,0 +1,173 @@
+{
+ "schema": "moneyflow_ic_census/v1",
+ "generated": "2026-12-02T10:22:44+0800",
+ "sampled_codes": 402,
+ "loaded_codes": 401,
+ "sample_step": 13,
+ "null_draws": 200,
+ "windows": {
+  "em_main_ratio": {
+   "fwd1": [
+    "2026-05-14",
+    "2026-11-20"
+   ],
+   "fwd5": [
+    "2026-05-14",
+    "2026-11-20"
+   ]
+  },
+  "em_super_ratio": {
+   "fwd1": [
+    "2026-05-14",
+    "2026-11-20"
+   ],
+   "fwd5": [
+    "2026-05-14",
+    "2026-11-20"
+   ]
+  },
+  "sina_net_share": {
+   "fwd1": [
+    "2025-11-13",
+    "2026-11-24"
+   ],
+   "fwd5": [
+    "2025-11-13",
+    "2026-11-24"
+   ]
+  },
+  "sina_r0_share": {
+   "fwd1": [
+    "2025-11-13",
+    "2026-11-24"
+   ],
+   "fwd5": [
+    "2025-11-13",
+    "2026-11-24"
+   ]
+  }
+ },
+ "factors": {
+  "em_main_ratio": {
+   "fwd1": {
+    "n_dates": 125,
+    "mean_ic": -0.010713,
+    "t": -1.411,
+    "pos_share": 0.456,
+    "ic_std": 0.084864,
+    "first_date": "2026-05-14",
+    "last_date": "2026-11-20",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.010545
+    },
+    "verdict": "WEAK"
+   },
+   "fwd5": {
+    "n_dates": 125,
+    "mean_ic": -0.011522,
+    "t": -1.562,
+    "pos_share": 0.44,
+    "ic_std": 0.082492,
+    "first_date": "2026-05-14",
+    "last_date": "2026-11-20",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.010761
+    },
+    "verdict": "WEAK"
+   }
+  },
+  "em_super_ratio": {
+   "fwd1": {
+    "n_dates": 125,
+    "mean_ic": -0.009268,
+    "t": -1.239,
+    "pos_share": 0.464,
+    "ic_std": 0.083658,
+    "first_date": "2026-05-14",
+    "last_date": "2026-11-20",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.010839
+    },
+    "verdict": "BELOW_NULL"
+   },
+   "fwd5": {
+    "n_dates": 125,
+    "mean_ic": -0.005671,
+    "t": -0.804,
+    "pos_share": 0.432,
+    "ic_std": 0.078857,
+    "first_date": "2026-05-14",
+    "last_date": "2026-11-20",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.011259
+    },
+    "verdict": "BELOW_NULL"
+   }
+  },
+  "sina_net_share": {
+   "fwd1": {
+    "n_dates": 250,
+    "mean_ic": -0.001393,
+    "t": -0.168,
+    "pos_share": 0.452,
+    "ic_std": 0.130937,
+    "first_date": "2025-11-13",
+    "last_date": "2026-11-24",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.005868
+    },
+    "verdict": "BELOW_NULL"
+   },
+   "fwd5": {
+    "n_dates": 250,
+    "mean_ic": 0.000795,
+    "t": 0.093,
+    "pos_share": 0.504,
+    "ic_std": 0.135401,
+    "first_date": "2025-11-13",
+    "last_date": "2026-11-24",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.007261
+    },
+    "verdict": "BELOW_NULL"
+   }
+  },
+  "sina_r0_share": {
+   "fwd1": {
+    "n_dates": 250,
+    "mean_ic": 0.003965,
+    "t": 0.633,
+    "pos_share": 0.496,
+    "ic_std": 0.099123,
+    "first_date": "2025-11-13",
+    "last_date": "2026-11-24",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.007268
+    },
+    "verdict": "BELOW_NULL"
+   },
+   "fwd5": {
+    "n_dates": 250,
+    "mean_ic": 0.001298,
+    "t": 0.198,
+    "pos_share": 0.516,
+    "ic_std": 0.103659,
+    "first_date": "2025-11-13",
+    "last_date": "2026-11-24",
+    "null": {
+     "draws": 200,
+     "abs_p975": 0.008397
+    },
+    "verdict": "BELOW_NULL"
+   }
+  }
+ },
+ "evidence_cutoff": "2026-12-01"
+}
