@@ -1,19 +1,34 @@
 {
- "ts": "2026-12-03T04:40:19",
+ "ts": "2026-12-03T05:25:19",
  "mode": "probe",
  "py_faces_seen": 3,
  "orphans": 0,
- "orphans_cleared": 1,
+ "orphans_cleared": 0,
  "killed": [],
  "idle_servers_exempt": 0,
- "resident_servers_exempt": 0,
+ "resident_servers_exempt": 1,
  "faces": [
   {
-   "pid": 43500,
+   "pid": 50764,
+   "name": "python.exe",
+   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -u -B D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-auto-laun",
+   "age_min": 1108.1,
+   "cpu_delta_20s": 20.016,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "freevideo.exe",
+    "freevideo.exe",
+    "DEAD"
+   ]
+  },
+  {
+   "pid": 61344,
    "name": "python.exe",
    "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\orphan_face_probe.py",
    "age_min": 0.5,
-   "cpu_delta_20s": 0.125,
+   "cpu_delta_20s": 0.156,
    "face1_parent_dead": false,
    "face2_no_hidden_host_ancestor": false,
    "face3_cpu_stalled": false,
@@ -25,58 +40,47 @@
    ]
   },
   {
-   "pid": 50764,
-   "name": "python.exe",
-   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -u -B D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-auto-laun",
-   "age_min": 1063.1,
-   "cpu_delta_20s": 19.875,
-   "face1_parent_dead": false,
-   "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": false,
-   "ancestor_chain": [
-    "freevideo.exe",
-    "freevideo.exe",
-    "DEAD"
-   ]
-  },
-  {
    "pid": 101912,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8189 --disable-smart-memory",
-   "age_min": 1064.4,
-   "cpu_delta_20s": 0.062,
+   "age_min": 1109.4,
+   "cpu_delta_20s": 0.031,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
    ],
-   "confirm_cpu_20s": 0.125,
+   "confirm_cpu_20s": 0.016,
    "confirm_new_children": 0,
-   "confirm": "working"
+   "listen_ports": [
+    8189
+   ]
   }
  ],
  "orphan_details": [],
- "orphan_cleared_details": [
+ "orphan_cleared_details": [],
+ "idle_server_details": [],
+ "resident_server_details": [
   {
    "pid": 101912,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8189 --disable-smart-memory",
-   "age_min": 1064.4,
-   "cpu_delta_20s": 0.062,
+   "age_min": 1109.4,
+   "cpu_delta_20s": 0.031,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
    ],
-   "confirm_cpu_20s": 0.125,
+   "confirm_cpu_20s": 0.016,
    "confirm_new_children": 0,
-   "confirm": "working"
+   "listen_ports": [
+    8189
+   ]
   }
  ],
- "idle_server_details": [],
- "resident_server_details": [],
  "sample_sec": 20.0,
  "stall_cpu_sec": 0.1,
  "grace_min": 30.0,

@@ -38,6 +38,16 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import silent_run  # noqa: E402  (child processes must never open a console)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from Tools.group_root import pick_or_default  # noqa: E402
+
+
+def _group_root():
+    """D-20261028-04: the candidate is a hint, the resolver's checks decide (r2410)."""
+    return pick_or_default(os.path.dirname(os.path.dirname(ROOT)))
+
+
 CONTRACT = os.path.join(ROOT, "research", "RESOURCE-CONTRACT.json")
 ARB = os.path.join(ROOT, "results", "arbiter")
 LEASES = os.path.join(ARB, "LEASES.json")
@@ -215,7 +225,7 @@ def tuning():
 
 def media_progress():
     """Media's own queue depth and last progress -- read-only, no touching."""
-    base = os.path.join(ROOT, "..", "..", "cph4", "fleet", "mv-album-001-jay")
+    base = os.path.join(_group_root(), "cph4", "fleet", "mv-album-001-jay")
     base = os.path.abspath(base)
     out = {"clips_dir": None, "clips": None, "newest_h": None, "manifest_units": None}
     for name in ("clips-hei-480", "clips-hei", "clips-local-768", "clips-packA-768"):

@@ -524,6 +524,37 @@ def run():
 # --------------------------------------------------------------------------
 # check
 # --------------------------------------------------------------------------
+def classify(face_pairs, live):
+    """Split "the panel advanced" from "the face disagrees with itself".
+
+    r2410: check printed one sentence for both, and the chain only pays the declared
+    refresh when the probe's text says STALE (Tools/s6_chain_bmc.py::run_leg). So a
+    face one bar behind the panel went red on every bar and was never re-derived --
+    exactly the r1850 defect, measured here on IF_vs_510300 (face 2378/2026-12-01
+    against live 2379/2026-12-02, NONZERO for two chain records). A same-bar
+    disagreement stays CHECK FAILED and is NOT repairable: rebuilding on top of it
+    would turn the gate into a machine for making red go away (r1345).
+    """
+    stale, problems = [], []
+    for key, a in live.items():
+        f = face_pairs.get(key, {})
+        if f.get("last") != a["last"]:
+            stale.append(f"{key}: face priced on {f.get('last')} (bars {f.get('usable_bars')}), "
+                         f"live bar {a['last']} (bars {a['usable_bars']})")
+            continue
+        if f.get("usable_bars") != a["usable_bars"]:
+            problems.append(f"{key}: same bar {a['last']} but face counts "
+                            f"{f.get('usable_bars')} bars vs live {a['usable_bars']}")
+            continue
+        for leg in ("overnight_leg", "intraday_leg"):
+            fo_ = (f.get("legs", {}).get(leg, {}).get("ols") or {})
+            ln_ = (a["legs"][leg].get("ols") or {})
+            if fo_.get("slope_bp_per_bp") != ln_.get("slope_bp_per_bp"):
+                problems.append(f"{key}/{leg}: face slope {fo_.get('slope_bp_per_bp')} "
+                                f"!= live {ln_.get('slope_bp_per_bp')}")
+    return stale, problems
+
+
 def check():
     if not os.path.exists(OUT):
         print("CHECK FAILED: face missing -- run first")
@@ -539,19 +570,12 @@ def check():
     if not live:
         print("CHECK FAILED (STALE?): no live pair to compare")
         return 2
-    problems = []
-    for key, a in live.items():
-        f = face.get("pairs", {}).get(key, {})
-        if f.get("usable_bars") != a["usable_bars"] or f.get("last") != a["last"]:
-            problems.append(f"{key}: face bars/last {f.get('usable_bars')}/{f.get('last')} "
-                            f"!= live {a['usable_bars']}/{a['last']}")
-            continue
-        for leg in ("overnight_leg", "intraday_leg"):
-            fo_ = (f.get("legs", {}).get(leg, {}).get("ols") or {})
-            ln_ = (a["legs"][leg].get("ols") or {})
-            if fo_.get("slope_bp_per_bp") != ln_.get("slope_bp_per_bp"):
-                problems.append(f"{key}/{leg}: face slope {fo_.get('slope_bp_per_bp')} "
-                                f"!= live {ln_.get('slope_bp_per_bp')}")
+    stale, problems = classify(face.get("pairs", {}), live)
+    if stale:
+        for p in stale:
+            print("  -", p)
+        print(f"STALE: {len(stale)} pair(s) behind the live bar -- run to re-derive")
+        return 3
     if problems:
         for p in problems:
             print("  -", p)
@@ -649,6 +673,30 @@ def selftest():
     a2 = ols(s2["fg"].to_numpy() * 1e4, b)["slope_bp_per_bp"]
     a3 = ols(s2["eg"].to_numpy() * 1e4, b)["slope_bp_per_bp"]
     ok.append(("spread slope == futures slope - cash slope", abs(a1 - (a2 - a3)) < 1e-6))
+
+    # L10: a face one bar behind the panel is STALE (the chain pays the rebuild);
+    # a same-bar disagreement stays CHECK FAILED (a rebuild would erase the evidence)
+    _live = {"IF_vs_510300": {"usable_bars": 2379, "last": "2026-12-02",
+                              "legs": {"overnight_leg": {"ols": {"slope_bp_per_bp": 0.1}},
+                                       "intraday_leg": {"ols": {"slope_bp_per_bp": 0.2}}}}}
+    _behind = {"IF_vs_510300": {"usable_bars": 2378, "last": "2026-12-01",
+                                "legs": {"overnight_leg": {"ols": {"slope_bp_per_bp": 0.1}},
+                                         "intraday_leg": {"ols": {"slope_bp_per_bp": 0.2}}}}}
+    _s, _p = classify(_behind, _live)
+    ok.append(("one bar behind -> STALE, not repairable-looking red",
+               len(_s) == 1 and not _p and "priced on 2026-12-01" in _s[0]))
+    _s, _p = classify({"IF_vs_510300": {"usable_bars": 2378, "last": "2026-12-02",
+                                        "legs": {"overnight_leg": {"ols": {"slope_bp_per_bp": 0.1}},
+                                                 "intraday_leg": {"ols": {"slope_bp_per_bp": 0.2}}}}},
+                      _live)
+    ok.append(("same bar, different bar count -> CHECK FAILED, no STALE word",
+               not _s and len(_p) == 1 and "same bar" in _p[0]))
+    _s, _p = classify({"IF_vs_510300": {"usable_bars": 2379, "last": "2026-12-02",
+                                        "legs": {"overnight_leg": {"ols": {"slope_bp_per_bp": 0.9}},
+                                                 "intraday_leg": {"ols": {"slope_bp_per_bp": 0.2}}}}},
+                      _live)
+    ok.append(("same bar, different slope -> CHECK FAILED",
+               not _s and len(_p) == 1 and "overnight_leg" in _p[0]))
 
     bad = [n for n, v in ok if not v]
     for n, v in ok:

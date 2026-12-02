@@ -57,10 +57,15 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# The group tree this repo sits inside (K:/Fluxgroup/FluxGroup).  Readers here
-# legitimately cite its canon (docs/decisions.md, docs/orders.md, ...), which is
-# absent from THIS repo by design and is therefore not a dead pointer.
-GROUP_ROOT = os.path.dirname(os.path.dirname(ROOT))
+# The group tree this repo sits inside.  Readers here legitimately cite its canon
+# (docs/decisions.md, docs/orders.md, ...), which is absent from THIS repo by
+# design and is therefore not a dead pointer.  Resolved the D-20261028-04 way
+# (r2410): the candidate is a hint and the resolver's three checks decide, so a
+# mirrored checkout on another machine cannot supply the canon.
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from Tools.group_root import pick_or_default  # noqa: E402
+GROUP_ROOT = pick_or_default(os.path.dirname(os.path.dirname(ROOT)))
 
 # Built by concatenation on purpose: a literal "results/<x>.json" in this file would
 # be read back by this very census as a citation of itself, and the face would flag

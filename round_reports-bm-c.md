@@ -5624,3 +5624,17 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 **未带走的工作树面（如实披露）**：树上有 866 项非本轮改动的脏面（data/* 数据刷新、docs/* 未跟踪产物，属此前窗口的采集腿产出），本轮按「只定向 add 本轮产出」不带走；state/heartbeat 只改本机键面。
 
 本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
+## 2026-12-03T05:50+08:00 | r2410 | watermark verdict=GREEN（results/watermark_red.json red=false lane=healthy；集团 decisions.md origin 原字节 sha256 79e3083b85c1 == 自持水位 250,586B → 零新决策行；docs/orders.md d4b7304f0461/119,454B 未变 → 零新令；fleet/orders 119 件 vs ack 337 → 未回执 0；inbox 空）
+
+当前活：S6 链 r2388 代尾巴 6 腿 ETF 书面刷新 + 三条红项真修（锯齿轮动 STALE 分类、group-root 2 缺陷、三书架与父面对账）
+最近实物：scripts/idx_fut_sawtooth_basis_attribution.py（check 分 STALE/CHECK FAILED，selftest 16→19）+ results/idx_fut_sawtooth_basis_attribution.json（12-01→12-02）+ scripts/face_orphan_census.py + scripts/line_arbiter.py（改走 Tools.group_root resolver，sweep PASS rc0）+ results/three_book_wallet.json（1674 bars @12-02，闸内 Sharpe 1.123）+ results/etf_book_bootstrap/BLOCKS-2026-12-02.json @2026-12-03T05:50+08:00
+下个里程碑：etf_book_phase_atlas_arms 重烧（budget 1100s）让 etf_book_buffer_floor 自愈；regime_cap_breach_timeline 两面隔代定位（窗 ≤48h）
+
+**本轮做了什么**：①S6 链 6 腿 rc0（etf_lowvol_book 36.2s / etf_sign_pit_combo 116.4s / etf_book_block_write 0.9s → BLOCKS-2026-12-02 / etf_book_production 51.6s / etf_book_causal_headline 48.3s / etf_book_causal_rebuild 86.9s），这 6 面自 r2388 起就没跑过、全停在 11-27 一带。②锯齿轮动面：check 把「面板前进一天」印成 CHECK FAILED（rc1），而 run_leg 只在文本含 STALE 时才付费 run —— 于是 IF_vs_510300 自 12-01 起每天红、每天不重算（链记录 NONZERO 两次）。抽出 classify() 把两件事分开：日期动=STALE rc3（可修复），同 bar 数值不等=CHECK FAILED rc1（重建会抹证据）；selftest 16→19（三条负控：一日落后必说 STALE、同 bar 不同计数必不说 STALE、斜率不等必红），实弹 check STALE rc3 → 链自愈刷新 1.0s → CHECK OK，面 12-01→12-02。③group_root_sweep 长期 rc1 的两个 DEFECT：face_orphan_census.py 注释里的裸集团根字面 + line_arbiter.py 的 ../../cph4 climb；按 D-20261028-04 改走 Tools.group_root.pick_or_default，sweep PASS（hits 802→800、defects 0），face_orphan_census --selftest 31/31、line_arbiter --selftest 6/6、--state 实读 media_ram_gb 28.41 正常。④三书架面报 etf/cb sharpe 不一致（1.012010 vs 1.008679；0.573695 vs 0.570818）——不是浮点：父面 book_pair_blend 的 in_window 停在 2026-12-01（bars 1674）而两面板已到 12-02；重算父面后两数逐位相等（1.0120097813 / 0.5736945491），钱包腿经链 check STALE → refresh 46.9s → rc0（1674 bars @12-02，闸内最优 Sharpe 1.123，ETF 65%/可转债 35%/carry 0%）。⑤face_orphan_census 自身 STALE（counts 漂移）→ run 后 CHECK_OK（cited 1711 / orphan 1 soft / hard 0）。
+
+**验证证据**：上面每条实跑输出原样；selftest 19/19、31/31、6/6；group_root_sweep PASS rc0；S6 链记录 results/_r2410bmc_s6_chain*.json 共 8 份（21 腿，rc0 17 / non-zero 4 全部点名）。
+
+**剩余红（下轮指针）**：①etf_book_buffer_floor rc2（floor 停在 cutoff 2026-11-30，一个源面更晚；其 refresh --floor rc2 未解）与父面 etf_book_phase_atlas_arms rc2、etf_book_atlas_family rc2 —— phase_atlas 重烧 budget 1100s 是主因；②regime_cap_breach_timeline rc3（refresh rc0 后仍 FACES_ARE_ONE_GENERATION_APART=两面隔代）；③bench_cmdty_impact_funding rc3（250d 我的 3bp 净不复现已发布的 0.060pp）；④etf_book_recovery_wait rc3、limitup_broken_board_w2_tradable / _sellability rc3；⑤compute_audit 的 capacity_sentence 有 GBK 乱码串（旧写者遗留，读不出的漂移句）。
+
+本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD）。孤儿面=0（py_faces=3 resident_servers=1）。同宿主竞争探针 rc0 CLEAN（single host pid=78900）。
+
