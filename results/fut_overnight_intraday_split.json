@@ -1,0 +1,1070 @@
+{
+ "generated": "2026-12-02T10:41:12+08:00",
+ "machine": "bm-c",
+ "kind": "pricing",
+ "evidence_cutoff": "2026-12-01",
+ "question": "futures money: overnight vs intraday, and can either half pay for its own daily flatten",
+ "not_a_repeat_of": "scripts/overnight_gap_census.py (A-share panel; no futures, no segmented cost)",
+ "mom_lookback": 20,
+ "cost_ladder_bp_per_side": [
+  1.5,
+  4.5
+ ],
+ "sides_per_segmented_day": 2,
+ "segmented_drag_ann_pct": {
+  "1.5": 7.32,
+  "4.5": 21.96
+ },
+ "products": [
+  {
+   "code": "AU",
+   "bars": 4602,
+   "first_bar": "2008-01-09",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 49,
+   "held_share": 0.9954,
+   "sig_flip_rate": 0.0993,
+   "unconditional": {
+    "overnight_ann_pct": -0.0018,
+    "overnight_t": 0.241,
+    "intraday_ann_pct": 9.777,
+    "intraday_t": 4.054
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2008": -12.224,
+     "2009": -4.876,
+     "2010": 12.735,
+     "2011": 19.478,
+     "2012": -5.355,
+     "2013": -29.667,
+     "2014": -0.929,
+     "2015": -15.844,
+     "2016": 2.394,
+     "2017": 3.121,
+     "2018": 5.609,
+     "2019": 8.436,
+     "2020": 8.142,
+     "2021": -4.785,
+     "2022": -1.801,
+     "2023": 6.197,
+     "2024": 9.485,
+     "2025": 13.417,
+     "2026": -0.664
+    },
+    "intraday": {
+     "2008": 14.377,
+     "2009": 29.466,
+     "2010": 10.78,
+     "2011": 4.648,
+     "2012": 8.437,
+     "2013": 13.82,
+     "2014": -2.777,
+     "2015": 6.836,
+     "2016": 7.558,
+     "2017": -0.721,
+     "2018": -1.886,
+     "2019": 11.324,
+     "2020": 9.447,
+     "2021": -0.367,
+     "2022": 11.623,
+     "2023": 10.438,
+     "2024": 17.455,
+     "2025": 47.213,
+     "2026": -2.64
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": 0.482,
+     "t": 0.429,
+     "n": 4602
+    },
+    "intraday_gross": {
+     "ann_pct": -0.5728,
+     "t": -0.007,
+     "n": 4602
+    },
+    "continuous_gross": {
+     "ann_pct": -0.0317,
+     "t": 0.319,
+     "n": 4602
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -6.8046,
+     "intraday_net_ann_pct": -7.8594,
+     "drag_ann_pct": 7.2866
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -21.3778,
+     "intraday_net_ann_pct": -22.4326,
+     "drag_ann_pct": 21.8598
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": -0.7588,
+     "drag_ann_pct": 0.7271
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -2.2129,
+     "drag_ann_pct": 2.1812
+    }
+   ]
+  },
+  {
+   "code": "IC",
+   "bars": 2395,
+   "first_bar": "2017-01-17",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 17,
+   "held_share": 0.9912,
+   "sig_flip_rate": 0.0877,
+   "unconditional": {
+    "overnight_ann_pct": 3.2777,
+    "overnight_t": 1.2,
+    "intraday_ann_pct": -0.0177,
+    "intraday_t": 0.302
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2017": -1.378,
+     "2018": 0.387,
+     "2019": 13.583,
+     "2020": 17.03,
+     "2021": -10.616,
+     "2022": -7.836,
+     "2023": 9.422,
+     "2024": 12.968,
+     "2025": 1.858,
+     "2026": 0.541
+    },
+    "intraday": {
+     "2017": 5.005,
+     "2018": -18.448,
+     "2019": 15.645,
+     "2020": 14.519,
+     "2021": 29.921,
+     "2022": -1.167,
+     "2023": -15.445,
+     "2024": -29.12,
+     "2025": 42.283,
+     "2026": -19.61
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": -1.6293,
+     "t": -0.385,
+     "n": 2395
+    },
+    "intraday_gross": {
+     "ann_pct": 2.9046,
+     "t": 0.766,
+     "n": 2395
+    },
+    "continuous_gross": {
+     "ann_pct": 1.3547,
+     "t": 0.53,
+     "n": 2395
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -8.8851,
+     "intraday_net_ann_pct": -4.3512,
+     "drag_ann_pct": 7.2558
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -23.3967,
+     "intraday_net_ann_pct": -18.8628,
+     "drag_ann_pct": 21.7674
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": 0.7126,
+     "drag_ann_pct": 0.6421
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -0.5716,
+     "drag_ann_pct": 1.9263
+    }
+   ]
+  },
+  {
+   "code": "IF",
+   "bars": 2395,
+   "first_bar": "2017-01-17",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 16,
+   "held_share": 0.9912,
+   "sig_flip_rate": 0.1036,
+   "unconditional": {
+    "overnight_ann_pct": 6.1635,
+    "overnight_t": 2.23,
+    "intraday_ann_pct": -3.1554,
+    "intraday_t": -0.383
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2017": 5.254,
+     "2018": 10.966,
+     "2019": 20.029,
+     "2020": 22.645,
+     "2021": 1.437,
+     "2022": -7.215,
+     "2023": 8.336,
+     "2024": 5.69,
+     "2025": 5.506,
+     "2026": -7.989
+    },
+    "intraday": {
+     "2017": 15.768,
+     "2018": -29.311,
+     "2019": 13.577,
+     "2020": 13.262,
+     "2021": -6.773,
+     "2022": -15.206,
+     "2023": -18.164,
+     "2024": -4.349,
+     "2025": 23.57,
+     "2026": -9.31
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": 0.4339,
+     "t": 0.291,
+     "n": 2395
+    },
+    "intraday_gross": {
+     "ann_pct": -2.7668,
+     "t": -0.305,
+     "n": 2395
+    },
+    "continuous_gross": {
+     "ann_pct": -2.2535,
+     "t": -0.128,
+     "n": 2395
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -6.8219,
+     "intraday_net_ann_pct": -10.0226,
+     "drag_ann_pct": 7.2558
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -21.3335,
+     "intraday_net_ann_pct": -24.5342,
+     "drag_ann_pct": 21.7674
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": -3.0118,
+     "drag_ann_pct": 0.7583
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -4.5284,
+     "drag_ann_pct": 2.2749
+    }
+   ]
+  },
+  {
+   "code": "IH",
+   "bars": 2395,
+   "first_bar": "2017-01-17",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 17,
+   "held_share": 0.9908,
+   "sig_flip_rate": 0.1094,
+   "unconditional": {
+    "overnight_ann_pct": 6.9987,
+    "overnight_t": 2.539,
+    "intraday_ann_pct": -4.8947,
+    "intraday_t": -0.761
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2017": 9.707,
+     "2018": 14.8,
+     "2019": 21.563,
+     "2020": 18.954,
+     "2021": 3.588,
+     "2022": -3.043,
+     "2023": 7.368,
+     "2024": 6.508,
+     "2025": 3.481,
+     "2026": -10.256
+    },
+    "intraday": {
+     "2017": 12.458,
+     "2018": -26.623,
+     "2019": 8.342,
+     "2020": -3.68,
+     "2021": -13.194,
+     "2022": -12.025,
+     "2023": -18.117,
+     "2024": -8.028,
+     "2025": 18.71,
+     "2026": 3.936
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": -5.2033,
+     "t": -1.757,
+     "n": 2395
+    },
+    "intraday_gross": {
+     "ann_pct": -4.5497,
+     "t": -0.691,
+     "n": 2395
+    },
+    "continuous_gross": {
+     "ann_pct": -9.2823,
+     "t": -1.517,
+     "n": 2395
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -12.4561,
+     "intraday_net_ann_pct": -11.8025,
+     "drag_ann_pct": 7.2528
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -26.9616,
+     "intraday_net_ann_pct": -26.308,
+     "drag_ann_pct": 21.7583
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": -10.0834,
+     "drag_ann_pct": 0.8011
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -11.6856,
+     "drag_ann_pct": 2.4033
+    }
+   ]
+  },
+  {
+   "code": "IM",
+   "bars": 1057,
+   "first_bar": "2022-07-22",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 9,
+   "held_share": 0.9801,
+   "sig_flip_rate": 0.1023,
+   "unconditional": {
+    "overnight_ann_pct": -2.6351,
+    "overnight_t": -0.362,
+    "intraday_ann_pct": -1.8797,
+    "intraday_t": 0.069
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2022": -10.801,
+     "2023": 2.564,
+     "2024": -3.89,
+     "2025": -0.751,
+     "2026": 2.072
+    },
+    "intraday": {
+     "2022": 1.298,
+     "2023": -8.565,
+     "2024": -6.367,
+     "2025": 42.237,
+     "2026": -25.331
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": -1.5276,
+     "t": -0.158,
+     "n": 1057
+    },
+    "intraday_gross": {
+     "ann_pct": 0.958,
+     "t": 0.324,
+     "n": 1057
+    },
+    "continuous_gross": {
+     "ann_pct": -0.2909,
+     "t": 0.224,
+     "n": 1057
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -8.7022,
+     "intraday_net_ann_pct": -6.2166,
+     "drag_ann_pct": 7.1746
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -23.0513,
+     "intraday_net_ann_pct": -20.5657,
+     "drag_ann_pct": 21.5237
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": -1.0395,
+     "drag_ann_pct": 0.7486
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -2.5368,
+     "drag_ann_pct": 2.2459
+    }
+   ]
+  },
+  {
+   "code": "RB",
+   "bars": 4293,
+   "first_bar": "2009-03-27",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 42,
+   "held_share": 0.9946,
+   "sig_flip_rate": 0.0867,
+   "unconditional": {
+    "overnight_ann_pct": 0.0962,
+    "overnight_t": 0.207,
+    "intraday_ann_pct": 1.6134,
+    "intraday_t": 0.752
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2009": 18.182,
+     "2010": 10.438,
+     "2011": -2.335,
+     "2012": -11.87,
+     "2013": 0.241,
+     "2014": -10.253,
+     "2015": 5.339,
+     "2016": -15.711,
+     "2017": 6.222,
+     "2018": -0.711,
+     "2019": -5.362,
+     "2020": -8.412,
+     "2021": -0.146,
+     "2022": -7.411,
+     "2023": 2.349,
+     "2024": 12.128,
+     "2025": 10.6,
+     "2026": 5.654
+    },
+    "intraday": {
+     "2009": -1.517,
+     "2010": -12.971,
+     "2011": -10.419,
+     "2012": 7.486,
+     "2013": -10.697,
+     "2014": -19.038,
+     "2015": -34.493,
+     "2016": 55.136,
+     "2017": 45.702,
+     "2018": 12.689,
+     "2019": 31.167,
+     "2020": 45.327,
+     "2021": 21.998,
+     "2022": 9.733,
+     "2023": -4.747,
+     "2024": -30.62,
+     "2025": -14.694,
+     "2026": -7.474
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": 1.1697,
+     "t": 0.831,
+     "n": 4293
+    },
+    "intraday_gross": {
+     "ann_pct": 4.3925,
+     "t": 1.344,
+     "n": 4293
+    },
+    "continuous_gross": {
+     "ann_pct": 5.6452,
+     "t": 1.559,
+     "n": 4293
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -6.1111,
+     "intraday_net_ann_pct": -2.8883,
+     "drag_ann_pct": 7.2808
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -20.6726,
+     "intraday_net_ann_pct": -17.4498,
+     "drag_ann_pct": 21.8423
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": 5.0108,
+     "drag_ann_pct": 0.6344
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": 3.7419,
+     "drag_ann_pct": 1.9033
+    }
+   ]
+  },
+  {
+   "code": "SC",
+   "bars": 2107,
+   "first_bar": "2018-03-26",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 13,
+   "held_share": 0.99,
+   "sig_flip_rate": 0.0921,
+   "unconditional": {
+    "overnight_ann_pct": 3.2369,
+    "overnight_t": 0.748,
+    "intraday_ann_pct": 0.9105,
+    "intraday_t": 0.534
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2018": 3.442,
+     "2019": 24.18,
+     "2020": 17.403,
+     "2021": 4.802,
+     "2022": 4.144,
+     "2023": -8.259,
+     "2024": 12.562,
+     "2025": -22.034,
+     "2026": -0.649
+    },
+    "intraday": {
+     "2018": -14.751,
+     "2019": 2.705,
+     "2020": -46.063,
+     "2021": 57.818,
+     "2022": 12.741,
+     "2023": 5.109,
+     "2024": -8.345,
+     "2025": -0.992,
+     "2026": 34.934
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": 1.5524,
+     "t": 0.532,
+     "n": 2107
+    },
+    "intraday_gross": {
+     "ann_pct": 7.0443,
+     "t": 1.106,
+     "n": 2107
+    },
+    "continuous_gross": {
+     "ann_pct": 9.6754,
+     "t": 1.28,
+     "n": 2107
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -5.6946,
+     "intraday_net_ann_pct": -0.2027,
+     "drag_ann_pct": 7.247
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -20.1887,
+     "intraday_net_ann_pct": -14.6968,
+     "drag_ann_pct": 21.7411
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": 9.0011,
+     "drag_ann_pct": 0.6743
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": 7.6525,
+     "drag_ann_pct": 2.0229
+    }
+   ]
+  },
+  {
+   "code": "T",
+   "bars": 2395,
+   "first_bar": "2017-01-17",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 8,
+   "held_share": 0.9912,
+   "sig_flip_rate": 0.0969,
+   "unconditional": {
+    "overnight_ann_pct": 0.5076,
+    "overnight_t": 1.065,
+    "intraday_ann_pct": 1.081,
+    "intraday_t": 1.329
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2017": -1.625,
+     "2018": 1.774,
+     "2019": -0.717,
+     "2020": -0.076,
+     "2021": 0.159,
+     "2022": -0.546,
+     "2023": 0.816,
+     "2024": 4.619,
+     "2025": 0.384,
+     "2026": 0.324
+    },
+    "intraday": {
+     "2017": -1.113,
+     "2018": 1.99,
+     "2019": 1.134,
+     "2020": 0.577,
+     "2021": 2.633,
+     "2022": 0.04,
+     "2023": 2.71,
+     "2024": 2.161,
+     "2025": -1.356,
+     "2026": 1.932
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": 0.5773,
+     "t": 1.213,
+     "n": 2395
+    },
+    "intraday_gross": {
+     "ann_pct": -0.5341,
+     "t": -0.617,
+     "n": 2395
+    },
+    "continuous_gross": {
+     "ann_pct": 0.0414,
+     "t": 0.09,
+     "n": 2395
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -6.6785,
+     "intraday_net_ann_pct": -7.7899,
+     "drag_ann_pct": 7.2558
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -21.1901,
+     "intraday_net_ann_pct": -22.3015,
+     "drag_ann_pct": 21.7674
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": -0.668,
+     "drag_ann_pct": 0.7094
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -2.0867,
+     "drag_ann_pct": 2.1281
+    }
+   ]
+  },
+  {
+   "code": "TF",
+   "bars": 2395,
+   "first_bar": "2017-01-17",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 11,
+   "held_share": 0.9908,
+   "sig_flip_rate": 0.104,
+   "unconditional": {
+    "overnight_ann_pct": 0.3599,
+    "overnight_t": 1.008,
+    "intraday_ann_pct": 0.5652,
+    "intraday_t": 1.016
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2017": -0.384,
+     "2018": 2.276,
+     "2019": -0.244,
+     "2020": -2.263,
+     "2021": 0.1,
+     "2022": 0.007,
+     "2023": 0.232,
+     "2024": 3.302,
+     "2025": 0.424,
+     "2026": 0.183
+    },
+    "intraday": {
+     "2017": -0.888,
+     "2018": -0.013,
+     "2019": 0.865,
+     "2020": 2.166,
+     "2021": 1.797,
+     "2022": -0.054,
+     "2023": 1.315,
+     "2024": 0.585,
+     "2025": -1.151,
+     "2026": 0.979
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": 0.1511,
+     "t": 0.435,
+     "n": 2395
+    },
+    "intraday_gross": {
+     "ann_pct": -0.8579,
+     "t": -1.511,
+     "n": 2395
+    },
+    "continuous_gross": {
+     "ann_pct": -0.7047,
+     "t": -1.115,
+     "n": 2395
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -7.1017,
+     "intraday_net_ann_pct": -8.1107,
+     "drag_ann_pct": 7.2528
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -21.6072,
+     "intraday_net_ann_pct": -22.6162,
+     "drag_ann_pct": 21.7583
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": -1.4661,
+     "drag_ann_pct": 0.7614
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -2.9888,
+     "drag_ann_pct": 2.2841
+    }
+   ]
+  },
+  {
+   "code": "TS",
+   "bars": 2009,
+   "first_bar": "2018-08-17",
+   "last_bar": "2026-12-01",
+   "roll_bars_zeroed": 4,
+   "held_share": 0.9871,
+   "sig_flip_rate": 0.0916,
+   "unconditional": {
+    "overnight_ann_pct": 0.1669,
+    "overnight_t": 0.76,
+    "intraday_ann_pct": 0.3435,
+    "intraday_t": 1.269
+   },
+   "unconditional_yearly": {
+    "overnight": {
+     "2018": 0.115,
+     "2019": -0.448,
+     "2020": 0.109,
+     "2021": -0.205,
+     "2022": -0.242,
+     "2023": 0.4,
+     "2024": 1.003,
+     "2025": 0.562,
+     "2026": 0.088
+    },
+    "intraday": {
+     "2018": 0.983,
+     "2019": 1.76,
+     "2020": -0.648,
+     "2021": 0.9,
+     "2022": 0.049,
+     "2023": 0.051,
+     "2024": 0.603,
+     "2025": -1.061,
+     "2026": 0.22
+    }
+   },
+   "tsmom20": {
+    "overnight_gross": {
+     "ann_pct": -0.122,
+     "t": -0.542,
+     "n": 2009
+    },
+    "intraday_gross": {
+     "ann_pct": 0.1931,
+     "t": 0.721,
+     "n": 2009
+    },
+    "continuous_gross": {
+     "ann_pct": 0.0712,
+     "t": 0.229,
+     "n": 2009
+    }
+   },
+   "segmented_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "overnight_net_ann_pct": -7.3473,
+     "intraday_net_ann_pct": -7.0322,
+     "drag_ann_pct": 7.2253
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "overnight_net_ann_pct": -21.7978,
+     "intraday_net_ann_pct": -21.4827,
+     "drag_ann_pct": 21.6758
+    }
+   ],
+   "continuous_cost": [
+    {
+     "cost_bp_per_side": 1.5,
+     "continuous_net_ann_pct": -0.5996,
+     "drag_ann_pct": 0.6708
+    },
+    {
+     "cost_bp_per_side": 4.5,
+     "continuous_net_ann_pct": -1.9411,
+     "drag_ann_pct": 2.0123
+    }
+   ]
+  }
+ ],
+ "pool": {
+  "gap": {
+   "ann_pct": 0.0269,
+   "t": 0.181,
+   "n": 4603,
+   "first": "2008-01-09",
+   "last": "2026-12-01",
+   "width_median": 7,
+   "yearly": {
+    "2008": -26.155,
+    "2009": 12.014,
+    "2010": 7.754,
+    "2011": 5.95,
+    "2012": 6.956,
+    "2013": 11.208,
+    "2014": 10.464,
+    "2015": -6.523,
+    "2016": -8.208,
+    "2017": -3.734,
+    "2018": -6.509,
+    "2019": 3.231,
+    "2020": -0.558,
+    "2021": 7.023,
+    "2022": -2.446,
+    "2023": -3.519,
+    "2024": -0.781,
+    "2025": -1.245,
+    "2026": 3.53
+   }
+  },
+  "intra": {
+   "ann_pct": 0.937,
+   "t": 0.661,
+   "n": 4603,
+   "first": "2008-01-09",
+   "last": "2026-12-01",
+   "width_median": 7,
+   "yearly": {
+    "2008": -7.861,
+    "2009": -3.314,
+    "2010": 1.559,
+    "2011": 1.218,
+    "2012": 3.516,
+    "2013": -5.292,
+    "2014": -9.314,
+    "2015": 14.027,
+    "2016": 12.482,
+    "2017": -5.957,
+    "2018": 6.699,
+    "2019": -5.583,
+    "2020": 6.534,
+    "2021": -5.884,
+    "2022": 8.364,
+    "2023": 0.231,
+    "2024": -4.3,
+    "2025": 6.997,
+    "2026": 8.079
+   }
+  },
+  "tot": {
+   "ann_pct": 1.0276,
+   "t": 0.639,
+   "n": 4603,
+   "first": "2008-01-09",
+   "last": "2026-12-01",
+   "width_median": 7,
+   "yearly": {
+    "2008": -31.606,
+    "2009": 8.132,
+    "2010": 9.461,
+    "2011": 7.184,
+    "2012": 10.601,
+    "2013": 5.497,
+    "2014": 0.1,
+    "2015": 6.719,
+    "2016": 3.327,
+    "2017": -9.416,
+    "2018": -0.329,
+    "2019": -2.527,
+    "2020": 6.562,
+    "2021": 0.704,
+    "2022": 5.654,
+    "2023": -3.189,
+    "2024": -5.026,
+    "2025": 5.731,
+    "2026": 11.877
+   }
+  }
+ },
+ "cross_check_cash_wrappers": [
+  {
+   "code": "518880",
+   "source": "data/daily/sh518880.csv",
+   "bars": 3244,
+   "first_bar": "2013-07-29",
+   "last_bar": "2026-12-01",
+   "mask_bars_zeroed": 26,
+   "overnight_ann_pct": 8.1178,
+   "overnight_t": 2.693,
+   "intraday_ann_pct": 0.8193,
+   "intraday_t": 0.568,
+   "total_ann_pct": 9.0036,
+   "yearly_intraday": {
+    "2013": -6.945,
+    "2014": -1.941,
+    "2015": 4.343,
+    "2016": 16.052,
+    "2017": -5.451,
+    "2018": -0.742,
+    "2019": 0.011,
+    "2020": -4.636,
+    "2021": 0.958,
+    "2022": 1.938,
+    "2023": 0.622,
+    "2024": 8.737,
+    "2025": 5.376,
+    "2026": -5.022
+   }
+  },
+  {
+   "code": "510300",
+   "source": "data/daily/sh510300.csv",
+   "bars": 3527,
+   "first_bar": "2012-05-28",
+   "last_bar": "2026-12-01",
+   "mask_bars_zeroed": 39,
+   "overnight_ann_pct": -8.5598,
+   "overnight_t": -3.816,
+   "intraday_ann_pct": 18.236,
+   "intraday_t": 4.072,
+   "total_ann_pct": 8.1152,
+   "yearly_intraday": {
+    "2012": 0.495,
+    "2013": -0.206,
+    "2014": 53.067,
+    "2015": 71.656,
+    "2016": 38.146,
+    "2017": 37.564,
+    "2018": -14.26,
+    "2019": 33.76,
+    "2020": 31.653,
+    "2021": 7.272,
+    "2022": -7.503,
+    "2023": -14.575,
+    "2024": 20.961,
+    "2025": 38.874,
+    "2026": 4.607
+   }
+  }
+ ],
+ "spread_probes": {
+  "IF_vs_510300": {
+   "aligned_bars": 2379,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "overnight_spread_ann_pct": 16.1046,
+   "overnight_spread_t": 11.789,
+   "intraday_spread_ann_pct": -13.9371,
+   "intraday_spread_t": -12.997,
+   "note": "futures minus cash, same clock; roll bars dropped"
+  },
+  "AU_vs_518880": {
+   "aligned_bars": 3220,
+   "first": "2013-07-29",
+   "last": "2026-12-01",
+   "overnight_spread_ann_pct": -8.111,
+   "overnight_spread_t": -2.839,
+   "intraday_spread_ann_pct": 8.258,
+   "intraday_spread_t": 3.006,
+   "note": "futures minus cash, same clock; roll bars dropped"
+  }
+ },
+ "reading_warnings": [
+  "A futures leg and its cash wrapper split with OPPOSITE signs because the two instruments carry the same information on different clocks (AU trades a 21:00 night open; 518880 opens 09:30), not because one of them is wrong.",
+  "The IF-vs-510300 spread is a ~6bp/day sawtooth: futures gain ~6bp overnight and give ~6bp back intraday, netting ~0. Read it as where the discount sits inside the day; do NOT read either leg's annualised number as that instrument's own drift.",
+  "510300's intraday +18.2%/yr is a property of the ETF price path (open auction vs 15:00 close), not of the index: index_daily/sh000300.csv carries close only, so the index cannot be split here and nobody should quote the ETF number as index drift."
+ ],
+ "verdict": "NO_HALF_SURVIVES_THE_DAILY_FLATTEN",
+ "cutoff_per_product": {
+  "AU": "2026-12-01",
+  "IC": "2026-12-01",
+  "IF": "2026-12-01",
+  "IH": "2026-12-01",
+  "IM": "2026-12-01",
+  "RB": "2026-12-01",
+  "SC": "2026-12-01",
+  "T": "2026-12-01",
+  "TF": "2026-12-01",
+  "TS": "2026-12-01"
+ }
+}

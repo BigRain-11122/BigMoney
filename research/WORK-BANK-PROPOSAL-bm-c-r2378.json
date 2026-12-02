@@ -1,0 +1,41 @@
+{
+ "face": "work_bank_proposal",
+ "round": "bm-c r2378",
+ "why": "research/WORK-BANK-SUPPLY.md reads 无题可取 (未取 0 + 在飞 0) and research/QUANT-BLOCK-BOARD.md carries W1 RED on the same sentence, so the only thing missing is the 22nd card. This one is not a new topic: it is the open end of the face just run (results/fut_overnight_intraday_split.json). That face measured a ~6bp/day sawtooth between IF and 510300 -- futures gain ~6bp overnight and give ~6bp back intraday, netting ~0 (overnight spread +16.10%/yr t=11.79, intraday spread -13.94%/yr t=-13.00, n=2379). A 16%/yr relative number is exactly the kind of reading that gets quoted without its caveat, so the next question is not 'is the sawtooth there' (measured) but 'can any expression of it be traded under A-share T+1'.",
+ "schema_ref": "research/WORK-BANK.json",
+ "power_note": "This is a decision card, not a signal hunt: the sawtooth magnitude is already measured at t~12, so the run is a feasibility/attribution pass whose expected answer is a closed door. The error axis is the two-leg leg (ETF intraday buy/sell is T+1 blocked; shorting the ETF needs a securities-loan leg with its own fee and availability), so the criterion is written as a single-leg hurdle rather than a spread P&L. A card that cannot lose power would be the wrong shape here; the falsifiable part is H1's +3pp/年 on a single leg, which the daily-flatten cost (7.32%/年 at 1.5bp/side) makes hard.",
+ "items": [
+  {
+   "id": "fut_cash_sawtooth_single_leg",
+   "question": "IF 与 510300 之间约 6bp/日 的「隔夜强、日内弱」锯齿，在 A 股 T+1 与融券约束下，是否存在一种**单腿**表达（只持 IF 或只持 510300，按时点切换），使其相对该腿买入持有的净年化 ≥ +3pp/年 且 t≥3，并且在 1.5bp/边 与 4.5bp/边 两档成本下判决不翻转？",
+   "type": "futures_plus_cash",
+   "rule": "cash_sawtooth_single_leg",
+   "products": ["IF", "510300"],
+   "params": {
+    "signal_source": "results/fut_overnight_intraday_split.json (spread_probes.IF_vs_510300), no re-derivation",
+    "switch_grid": "daily / 2-day / weekly resample of the sawtooth clock",
+    "cost_bp_per_side": [1.5, 4.5],
+    "two_leg_policy": "excluded when it needs an intraday round trip in the cash leg (T+1) or a securities-loan leg; if included, its fee and availability are printed, not assumed"
+   },
+   "cost_bp_side": 1.5,
+   "split": "2024-01-01",
+   "crit": {
+    "H1_single_leg_excess_pp": 3.0,
+    "H1_min_t": 3.0,
+    "H2_verdict_stable_across_cost": true,
+    "H3_two_leg_blocks_declared": true
+   },
+   "target_edge_pp": 3.0,
+   "decides": "这条线要么变成可下单的单腿规则（+3pp/年 以上），要么被正面关掉：如果单腿做不出来、两腿又被 T+1/融券挡住，那么页面上「IF 隔夜 +16%/年 vs ETF」只能作为解释贴水位置的口径说明，永远不能作为交易建议出现。",
+   "blocked_on": "none — data/futures_daily/IF.csv and data/daily/sh510300.csv are on disk; the spread probe is already in results/fut_overnight_intraday_split.json.",
+   "raised_by": "results/fut_overnight_intraday_split.json (spread_probes.IF_vs_510300) + research/FUT-OVERNIGHT-INTRADAY-SPLIT.md (怎么读: 锯齿净零) + research/WORK-BANK-SUPPLY.md (无题可取·第 22 张卡缺口)",
+   "status": "proposed"
+  }
+ ],
+ "superseded_proposals": [],
+ "not_claimed": [
+  "Does not claim the sawtooth is an alpha; the face that measured it printed net≈0.",
+  "Does not re-measure or extend the futures leg split (that is results/fut_overnight_intraday_split.json).",
+  "Does not price the securities-loan leg; if the run needs it, it is declared blocked rather than modelled."
+ ]
+}
