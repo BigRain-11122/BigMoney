@@ -50,6 +50,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -128,6 +129,73 @@ def load_close(path):
             except (TypeError, ValueError, KeyError):
                 continue
     return out
+
+
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def lane_tail(path=DAILY_DIR, settle_share=0.5):
+    """The price lane's own frontier, read from the tail bytes of the files.
+
+    Two dates, not one. `tail` is the newest bar any writer has landed; `settled` is the newest
+    bar that at least `settle_share` of the files agree on. r2380 taught the A-share panel the
+    same distinction -- a single file landing one bar early is not the lane moving on, and a
+    freshness probe that believes it re-derives the whole family all afternoon.
+
+    Cheap by construction: 4 KB per file, no parse of the body (~0.1 s for 1.7 k files).
+    """
+    tails = []
+    for name in os.listdir(path):
+        if not name.endswith(".csv") or not re.match(r"^(?:sh|sz)?\d{6}$", name[:-4]):
+            continue
+        p = os.path.join(path, name)
+        try:
+            with open(p, "rb") as fh:
+                fh.seek(0, os.SEEK_END)
+                back = min(fh.tell(), 4096)
+                fh.seek(-back, os.SEEK_END)
+                chunk = fh.read().decode("utf-8", "replace")
+        except OSError:
+            continue
+        for line in reversed(chunk.splitlines()):
+            d = line.split(",")[0].strip()
+            if DATE_RE.match(d):
+                tails.append(d)
+                break
+    n = len(tails)
+    if not n:
+        return {"tail": "", "settled": "", "n_files": 0, "n_at_tail": 0, "n_at_settled": 0,
+                "settle_share": settle_share}
+    counts = {}
+    for d in tails:
+        counts[d] = counts.get(d, 0) + 1
+    tail = max(counts)
+    need = max(1, int(settle_share * n))
+    settled = max(d for d, k in counts.items() if k >= need)
+    return {"tail": tail, "settled": settled, "n_files": n,
+            "n_at_tail": counts[tail], "n_at_settled": counts[settled],
+            "settle_share": settle_share}
+
+
+def lane_freshness(face_bar, lane=None, settle_share=0.5):
+    """One refusals-list: is `face_bar` still the bar the price lane has settled on?
+
+    The word STALE is a contract, not a description: the chain pays a re-derive only when a
+    check says 'stale' or 'face missing' (r1850). A face that re-derives its own rows can never
+    say "I am behind" (r1935), so this comparison is made against the lane, never against the
+    face. An unreadable lane is a third answer -- not fresh, but unmeasured -- and says so.
+    """
+    lane = lane if lane is not None else lane_tail(settle_share=settle_share)
+    if not lane["n_files"]:
+        return ["STALE: price lane under %s has no readable daily file -- freshness unmeasured"
+                % DAILY_DIR]
+    if not face_bar:
+        return ["STALE: face publishes no bar to compare with the lane (settled %s)"
+                % lane["settled"]]
+    if str(face_bar) < lane["settled"]:
+        return ["STALE: face bar %s is behind the settled lane bar %s (%d of %d files agree on it)"
+                % (face_bar, lane["settled"], lane["n_at_settled"], lane["n_files"])]
+    return []
 
 
 def common_series(a, b):
@@ -735,7 +803,28 @@ def selftest():
     eq("L23 ... while the same series carries a non-zero sd",
        describe(stepped, dates[:400], stepped[-1])["sd_pp"] > 0.0, True)
 
-    print("selftest: %d PASS, %d FAIL" % (23 - len(fails), len(fails)))
+    # --- the lane anchor (r2384): a face can only be told it is behind from outside itself
+    behind = {"tail": "2026-12-01", "settled": "2026-12-01", "n_files": 100,
+              "n_at_tail": 100, "n_at_settled": 100, "settle_share": 0.5}
+    eq("L24 a face one bar behind the settled lane says STALE",
+       lane_freshness("2026-11-28", behind)[0].startswith("STALE"), True)
+    eq("L25 a face on the settled bar says nothing",
+       lane_freshness("2026-12-01", behind), [])
+    early = dict(behind, tail="2026-12-02", n_at_tail=1)
+    eq("L26 one file landing a bar early is not the lane moving on",
+       lane_freshness("2026-12-01", early), [])
+    eq("L27 an unreadable lane is not fresh, and says so",
+       lane_freshness("2026-12-01", {"tail": "", "settled": "", "n_files": 0,
+                                     "n_at_tail": 0, "n_at_settled": 0})[0].startswith("STALE"), True)
+    eq("L28 a face with no bar is refused rather than assumed current",
+       lane_freshness(None, behind)[0].startswith("STALE"), True)
+    real = lane_tail()
+    eq("L29 the lane reader finds files and a settled bar",
+       bool(real["n_files"]) and real["settled"] <= real["tail"], True)
+    eq("L30 the settled bar is reached by at least half the files",
+       real["n_at_settled"] >= max(1, int(0.5 * real["n_files"])) if real["n_files"] else True, True)
+
+    print("selftest: %d PASS, %d FAIL" % (30 - len(fails), len(fails)))
     return 0 if not fails else 1
 
 

@@ -1,17 +1,17 @@
 {
  "script": "scripts/live_book_section_bars.py",
- "ts": "2026-12-02 13:08:39",
+ "ts": "2026-12-02 15:37:12",
  "page": {
   "path": "docs/live_book/LIVE-BOOK-20261201.md",
   "json": "docs/live_book/LIVE-BOOK-20261201.json"
  },
  "verdict": "PAGE_MIXES_BARS",
- "sentence": "页面头部写着按 2026-12-01 定价，但 75 个带日期的节里只有 68 节真在这一天；其余 6 节不在这一天（最旧停在 2026-11-17（最差 alias_census 落后 10 个交易日）），另外 3 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事。反过来有 1 节比页头更新（supply_capacity 已到 2026-12-02）：它们读的车道已经走完当天，而这本书自己的面板还停在前一根 bar 上——这两组数同样不能相减，也不能拿新的那组去替这本书定价。这 6 节的产物各自都有同名链腿在守，停在原来的 bar 是它们各自被评分的那一天，不是页面的错；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-02）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
+ "sentence": "页面头部写着按 2026-12-01 定价，但 75 个带日期的节里只有 70 节真在这一天；其余 4 节不在这一天（最旧停在 2026-11-18（最差 live_quote 落后 9 个交易日）），另外 3 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事。反过来有 1 节比页头更新（supply_capacity 已到 2026-12-02）：它们读的车道已经走完当天，而这本书自己的面板还停在前一根 bar 上——这两组数同样不能相减，也不能拿新的那组去替这本书定价。这 4 节的产物各自都有同名链腿在守，停在原来的 bar 是它们各自被评分的那一天，不是页面的错；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-02）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
  "evidence_cutoff": "2026-12-01",
  "headline_bar": "2026-12-01",
  "headline_field": "priced_bar",
  "n_sections": 75,
- "n_on_headline": 68,
+ "n_on_headline": 70,
  "unknown_sections": [
   "sources",
   "authority",
@@ -19,64 +19,22 @@
  ],
  "bars": {
   "2026-12-02": 1,
-  "2026-12-01": 68,
+  "2026-12-01": 70,
   "2026-11-26": 1,
   "2026-11-20": 1,
-  "2026-11-19": 2,
-  "2026-11-17": 2
+  "2026-11-19": 1,
+  "2026-11-18": 1
  },
- "n_off_headline": 6,
+ "n_off_headline": 4,
  "off_headline": [
   {
-   "key": "alias_census",
-   "bar": "2026-11-17",
-   "field": "session",
-   "lag_sessions": 10,
+   "key": "live_quote",
+   "bar": "2026-11-18",
+   "field": "panel_bar",
+   "lag_sessions": 9,
    "ahead_of_headline": false,
    "guarded_by": [
-    "alias_census"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "harvest_census",
-   "bar": "2026-11-17",
-   "field": "session",
-   "lag_sessions": 10,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "harvest_census"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "alias_stability",
-   "bar": "2026-11-19",
-   "field": "evidence_cutoff",
-   "lag_sessions": 8,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "alias_stability"
+    "etf_book_live_quote"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -154,8 +112,8 @@
    "panel_owner": null
   }
  ],
- "oldest": "2026-11-17",
- "max_lag_sessions": 10,
+ "oldest": "2026-11-18",
+ "max_lag_sessions": 9,
  "by_key": {
   "cash_yield": "2026-12-01",
   "cash_money": "2026-12-01",
@@ -204,7 +162,7 @@
   "sample_window": "2026-12-01",
   "universe_lock": "2026-12-01",
   "entry_gate": "2026-12-01",
-  "live_quote": "2026-12-01",
+  "live_quote": "2026-11-18",
   "sellability": "2026-12-01",
   "capital": "2026-12-01",
   "gap": "2026-12-01",
@@ -214,9 +172,9 @@
   "premium_forward": "2026-12-01",
   "sibling_gap": "2026-12-01",
   "label_census": "2026-12-01",
-  "alias_census": "2026-11-17",
-  "harvest_census": "2026-11-17",
-  "alias_stability": "2026-11-19",
+  "alias_census": "2026-12-01",
+  "harvest_census": "2026-12-01",
+  "alias_stability": "2026-12-01",
   "capacity_edge": "2026-12-01",
   "capacity_ticket": "2026-12-01",
   "width_fit": "2026-11-26",

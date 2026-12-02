@@ -56,6 +56,10 @@ PRIOR_WINDOWS = 4                      # four earlier years: enough to show a fl
 STABLE_MIN = 0.80                      # of today's accepted pairs, this share must hold every year
 PARTIAL_MIN = 0.50                     # below this the answer belongs to the window
 NOTIONAL_CNY = lc.NOTIONAL_CNY
+# Synthetic faces in the selftest are about arithmetic, not freshness: give them a bar the price
+# lane has not reached, so the lane anchor only refuses faces that are genuinely behind (L18
+# poisons the anchor on purpose).
+FUTURE_BAR = "2999-01-01"
 
 CRITERIA = {
     "year_days": YEAR_DAYS,
@@ -414,6 +418,10 @@ def sentence(stab, n_over, total_cny, stable_cny):
 def check(face):
     """Re-derive every published rate from the published rows."""
     problems = []
+    # r2384: the windows are cut from the price lane, so only the lane can say it has moved on
+    # (r1850/r1935 -- a reader that re-derives its own rows is never behind and never current).
+    problems.extend(gap.lane_freshness((face.get("panel") or {}).get("window_to")
+                                       or face.get("evidence_cutoff") or face.get("session")))
     stab = face.get("stability") or {}
     n = stab.get("n_pairs")
     if n != (face.get("board") or {}).get("n_accepted_today"):
@@ -690,6 +698,7 @@ def selftest():
         hist = _hist([("T-1y", {("A", "B"): "SAME_BASKET", ("A", "C"): "WALKS_APART"})])
         s = summarise(today, hist)
         face = {"artifact": "x", "board": {"n_accepted_today": 2}, "stability": s,
+                "panel": {"window_to": FUTURE_BAR},
                 "families": {"rows": [], "total_cost_cny": 0.0,
                              "cost_where_every_pair_held_cny": 0.0}}
         assert check(face)["ok"], "干净面应过检：%r" % (check(face)["problems"],)
@@ -702,7 +711,7 @@ def selftest():
 
     def L13_check_catches_family_arithmetic():
         face = {"artifact": "x", "board": {"n_accepted_today": 0},
-                "stability": summarise([], []),
+                "stability": summarise([], []), "panel": {"window_to": FUTURE_BAR},
                 "families": {"rows": [{"names": ["甲"], "money": {"cost_cny": 100.0},
                                        "pair_stability": {"n_pairs": 1, "n_held_every_window": 1,
                                                           "all_pairs_hold": True}}],
@@ -748,6 +757,7 @@ def selftest():
 
     def L17_crosscheck_refuses_rule_drift():
         base = {"artifact": "x", "board": {"n_accepted_today": 1, "n_in_screen": 5},
+                "panel": {"window_to": FUTURE_BAR},
                 "stability": summarise([("A", "B")], _hist([("T-1y", {("A", "B"): "SAME_BASKET"})])),
                 "families": {"rows": [], "total_cost_cny": 0.0,
                              "cost_where_every_pair_held_cny": 0.0},
@@ -761,6 +771,24 @@ def selftest():
         liars = json.loads(json.dumps(base))
         liars["crosscheck"]["census_n_in_screen"] = 6
         assert not check(liars)["ok"], "自称同一宇宙却票数不同必须被抓"
+
+    def L18_check_carries_the_lane_anchor():
+        # Poison the anchor and drive the real check(): a helper proven to speak is not a check
+        # that calls it (r1282/r1935).
+        face = {"panel": {"window_to": "2026-11-19"},
+                "stability": {"n_pairs": 0, "n_held_every_window": 0,
+                              "n_refused_somewhere": 0, "n_not_measurable": 0},
+                "board": {"n_accepted_today": 0}, "families": {"rows": []}, "crosscheck": {}}
+        real = gap.lane_freshness
+        try:
+            gap.lane_freshness = lambda *a, **k: ["STALE: poisoned anchor"]
+            poisoned = check(json.loads(json.dumps(face)))["problems"]
+            gap.lane_freshness = lambda *a, **k: []
+            silent = check(json.loads(json.dumps(face)))["problems"]
+        finally:
+            gap.lane_freshness = real
+        assert any(str(p).startswith("STALE") for p in poisoned), poisoned
+        assert not any(str(p).startswith("STALE") for p in silent), silent
 
     for name, fn in [
         ("L1 年度窗互不重叠且标签从新到旧", L1_windows_disjoint),
@@ -780,6 +808,7 @@ def selftest():
         ("L15 考试次数分档，不混算", L15_trials_are_counted_separately),
         ("L16 独立抽样期望按 p^次数", L16_independence_expectation),
         ("L17 同窗同宇宙规则漂移被抓", L17_crosscheck_refuses_rule_drift),
+        ("L18 check 带车道锚（毒化即红，静默即绿）", L18_check_carries_the_lane_anchor),
     ]:
         leg(name, fn)
 

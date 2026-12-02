@@ -393,6 +393,9 @@ def compute(ctx):
         nl["beats_null"] = nl["p_value"] <= NULL_ALPHA
         nl["alpha"] = NULL_ALPHA
     face["null"] = nl
+    # r2384: gross money alone is not the answer -- see face_verdict.
+    if face["verdict"] in ("PAYS", "DOES_NOT_PAY"):
+        face["verdict"] = face_verdict(face["totals"]["net_after_toll_cny"], nl)
     face["sentence"] = sentence(face)
     return face
 
@@ -523,9 +526,26 @@ def render_md(face):
     return "\n".join(head) + "\n"
 
 
+def face_verdict(net_cny, nl):
+    """The verdict word follows BOTH things this face measures: gross money and the null.
+
+    r2157: an aggregate verdict that reads only one dimension prints the same word for a real
+    edge and for an artefact of the ruler. The sentence has refused to call this an edge since
+    the null was added; until r2384 the verdict word said PAYS anyway, and a reader who stops at
+    the word gets the opposite answer from a reader who stops at the sentence.
+    """
+    if nl and nl.get("beats_null") is False:
+        return "PAYS_BELOW_THE_RULER" if net_cny > 0 else "DOES_NOT_PAY"
+    return "PAYS" if net_cny > 0 else "DOES_NOT_PAY"
+
+
 def check(face):
     """Re-derive the counts, the toll and the money from the published rows."""
     problems = []
+    # r2384: this face's bar comes from the price lane, so only the lane can tell it the lane
+    # has moved on (r1850/r1935 -- a check that re-derives only its own rows is never behind).
+    problems.extend(gap.lane_freshness(face.get("evidence_cutoff") or face.get("bar")))
+
     rows = face.get("pairs") or []
     toll = face.get("toll_pp")
     if toll is None:
@@ -586,6 +606,14 @@ def check(face):
                 problems.append("null 中位 ≠ 重排分布中位")
             if nl.get("pays_min") != srt[0] or nl.get("pays_max") != srt[-1]:
                 problems.append("null 最小/最大 ≠ 重排分布两端")
+    # r2384: the verdict word must follow the null it publishes, not the gross money alone
+    # (r2157 -- an aggregate verdict that reads one dimension prints the same word for a real
+    # edge and for the ruler's own noise).
+    v = face.get("verdict")
+    if v in ("PAYS", "DOES_NOT_PAY", "PAYS_BELOW_THE_RULER"):
+        want_v = face_verdict((face.get("totals") or {}).get("net_after_toll_cny") or 0.0, nl)
+        if v != want_v:
+            problems.append("判词 %r ≠ 由毛额与重排读数重推（%r）" % (v, want_v))
     return {"artifact": face.get("artifact"), "ok": not problems, "problems": problems,
             "rows": len(rows), "measured": len(measured)}
 
@@ -673,6 +701,9 @@ def selftest():
         face = {"artifact": "x", "pairs": rows, "toll_pp": 0.32, "cost_bp_per_side": 8.0,
                 "notional_cny": 100000.0, "material_gap_pp": 0.5,
                 "counts": {"measured": 3, "pays": 2, "does_not_pay": 1},
+                # a bar the lane has not reached yet: this leg is about arithmetic, and the lane
+                # anchor only refuses faces that are BEHIND it (L16 poisons it on purpose)
+                "evidence_cutoff": "2999-01-01",
                 "totals": {"net_after_toll_cny": 760.0, "material_pairs": 1}}
         res = check(face)
         assert res["ok"], "干净面应过检：%r" % (res["problems"],)
@@ -744,6 +775,42 @@ def selftest():
         s2 = sentence(face)
         assert "不是尺子自己缩出来的" in s2, "超过重排时要明说：%s" % s2
 
+    def L16_check_carries_the_lane_anchor():
+        # A helper proven to speak is not the same as the check being wired to it: poison the
+        # anchor and drive the real check() over a minimal face (r1282/r1935).
+        face = {"pairs": [], "toll_pp": 0.32, "cost_bp_per_side": 8.0,
+                "notional_cny": 100000.0,
+                "counts": {"measured": 0, "pays": 0, "does_not_pay": 0}, "totals": {}}
+        real = gap.lane_freshness
+        try:
+            gap.lane_freshness = lambda *a, **k: ["STALE: poisoned anchor"]
+            poisoned = check(dict(face))["problems"]
+            gap.lane_freshness = lambda *a, **k: []
+            silent = check(dict(face))["problems"]
+        finally:
+            gap.lane_freshness = real
+        assert any(str(p).startswith("STALE") for p in poisoned), poisoned
+        assert not any(str(p).startswith("STALE") for p in silent), silent
+
+    def L17_verdict_follows_the_null():
+        # gross money alone: PAYS, as before the null existed
+        assert face_verdict(97933.0, None) == "PAYS"
+        assert face_verdict(-1.0, None) == "DOES_NOT_PAY"
+        # a null the count does not beat: the word may not say PAYS
+        below = {"beats_null": False}
+        assert face_verdict(97933.0, below) == "PAYS_BELOW_THE_RULER", "未过重排不许印 PAYS"
+        assert face_verdict(-1.0, below) == "DOES_NOT_PAY"
+        assert face_verdict(-1.0, {"beats_null": True}) == "DOES_NOT_PAY", "过了重排也改不了负额"
+        # and the reader refuses a face whose word disagrees with its own null
+        face = {"pairs": [], "toll_pp": 0.32, "cost_bp_per_side": 8.0, "notional_cny": 100000.0,
+                "counts": {"measured": 0, "pays": 0, "does_not_pay": 0},
+                "totals": {"net_after_toll_cny": 97933.0}, "verdict": "PAYS",
+                "evidence_cutoff": "2999-01-01",
+                "null": {"counts": [0] * 5, "k": 5, "observed_pays": 0, "p_value": 1.0,
+                         "alpha": 0.1, "beats_null": False, "pays_median": 3,
+                         "pays_min": 0, "pays_max": 5}}
+        assert any("判词" in p for p in check(dict(face))["problems"]), "PAYS 与自己的 p 值冲突必须被抓"
+
     for name, fn in [
         ("L1 四边成本=4×单边", L1_toll),
         ("L2 平移不变（无溢价锚前提）", L2_shift_invariance),
@@ -760,6 +827,8 @@ def selftest():
         ("L13 无记忆路径不越尾", L13_random_walk_does_not_beat_the_ruler),
         ("L14 构造性收窄超过重排", L14_structure_beats_the_ruler),
         ("L15 判词带自己的重排读数", L15_sentence_carries_the_null),
+        ("L16 check 带车道锚（毒化即红，静默即绿）", L16_check_carries_the_lane_anchor),
+        ("L17 判词跟自己的重排走，不只跟毛额走", L17_verdict_follows_the_null),
     ]:
         leg(name, fn)
     passed = sum(1 for _, ok, _ in legs if ok)

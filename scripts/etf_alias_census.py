@@ -39,6 +39,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import os
 import sys
@@ -739,6 +741,12 @@ def check():
     with open(OUT_JSON, encoding="utf-8") as fh:
         face = json.load(fh)
 
+    # r2384: the face prints the last day of its own 250-day window, so nothing inside it can
+    # say the lane has traded on (r1850/r1935 -- a check that re-derives only its own rows is
+    # never wrong and never current). Ask the price lane, which is the bar axis this face quotes.
+    problems.extend(gap.lane_freshness((face.get("panel") or {}).get("window_to")
+                                       or face.get("session")))
+
     counts = {}
     for p in face.get("alias_families", []) + face.get("chains", []):
         for key in ("members",):
@@ -893,6 +901,33 @@ def selftest():
         and yl.get("2.0", {}).get("same_name_accepted") == 2
         and yl.get("1.0", {}).get("price_refused_accepted") == 1,
         str(yl))
+
+    # L18 r2384: the check itself must carry the lane anchor. Proven by poisoning the anchor and
+    #     re-running the real check() over the published face -- a guard that is never seen to
+    #     speak has not been shown to work (r1282/r1935), and a leg that only tests the helper
+    #     would stay green if the check stopped calling it.
+    real_anchor = gap.lane_freshness
+
+    def _run_check():
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = check()
+        return rc, buf.getvalue()
+
+    try:
+        gap.lane_freshness = lambda *a, **k: ["STALE: poisoned anchor"]
+        rc, out = _run_check()
+    finally:
+        gap.lane_freshness = real_anchor
+    leg("L18 the check prints the lane anchor's STALE and refuses the face",
+        rc == 1 and "STALE" in out, "rc=%s out=%s" % (rc, out[:120]))
+    try:
+        gap.lane_freshness = lambda *a, **k: []
+        rc2, out2 = _run_check()
+    finally:
+        gap.lane_freshness = real_anchor
+    leg("L19 ... and stays green when the anchor is silent",
+        rc2 == 0, "rc=%s out=%s" % (rc2, out2[:120]))
 
     passed = sum(1 for _, ok, _ in legs if ok)
     for name, ok, detail in legs:
