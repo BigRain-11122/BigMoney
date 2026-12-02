@@ -170,11 +170,12 @@ def _awaiting_face(picks, as_of, cutoff, dates):
             "rebalance_due": False,
             "awaiting_first_bar": True,
             "why_no_new_list": (
-                "这份名单本身是新的（2026-11-02 的发射月，靠本地重建的 p1c_local 面板才产出来）；"
-                "它之后还没有新的 bar，所以前向实绩从下一根 bar 起算"),
+                "这一份就是新一代名单（规则发射月 %s），面板最后一根 bar 就是它的 as_of，"
+                "名单之后还没有可成交的 bar" % (picks.get("entry_date") or as_of)),
             "why_no_new_list_id": (
-                "this list IS the new one; the panel ends on its own as_of bar, so the "
-                "first tradeable bar has not printed yet"),
+                "this IS the current generation (rule fired %s); the panel ends on its own "
+                "as_of bar, so the first tradeable bar has not printed yet"
+                % (picks.get("entry_date") or as_of)),
         },
         "caliber": {
             "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
@@ -187,6 +188,47 @@ def _awaiting_face(picks, as_of, cutoff, dates):
                   "entry": None, "exit": None, "ret_pct": None, "unbuyable": False}
                  for h in holdings],
     }
+
+
+def published_picks_dates(picks_dir=None):
+    """Every `PICKS-YYYY-MM-DD.json` on disk, oldest first.
+
+    Read from the directory rather than from `latest.json`: after a rotation the
+    newest file is the *new* list, and this face has to be able to say which
+    generation it is looking at (r2385 family -- a cause printed on a page must
+    be re-derived from the inputs that can move, never carried as prose).
+    """
+    picks_dir = picks_dir or os.path.dirname(PICKS)
+    out = []
+    for path in glob.glob(os.path.join(picks_dir, "PICKS-*.json")):
+        stem = os.path.basename(path)[len("PICKS-"):-len(".json")]
+        if len(stem) == 10 and stem[4] == "-" and stem[7] == "-":
+            out.append(stem)
+    return sorted(out)
+
+
+def list_gap_note(as_of, next_due, panel_last, newer=None):
+    """Why this page tracks the generation it tracks -- computed, not asserted.
+
+    The old wording said "the panel is a bm-b lane product and this machine does
+    not have it". That was true the day it was written and became false the day
+    the local panel reached the list date, but the sentence kept printing. Each
+    branch below is a fact about files on disk today.
+    """
+    if newer:
+        return ("换仓日 %s 之后已发布新一代名单（as_of %s）；本页只追 %s 那一代，"
+                "新一代开跑后由它自己的页面接管" % (next_due or as_of, newer, as_of),
+                "a newer list (as_of %s) has been published; this page keeps the %s "
+                "generation" % (newer, as_of))
+    if next_due:
+        return ("换仓日 %s 已过，而 results/divlowvol_live/PICKS-%s.json 不在盘上——"
+                "本机面板覆盖到 %s，缺的是那一次名单生成（scripts/divlowvol_live_picks.py run），"
+                "不是面板" % (next_due, next_due, panel_last),
+                "the rule should have re-fired on %s and results/divlowvol_live/PICKS-%s.json "
+                "is not on disk; the local panel reaches %s, so what is missing is the picks "
+                "run, not the panel" % (next_due, next_due, panel_last))
+    return ("还没有到下一个换仓日（本页截止 %s）" % panel_last,
+            "no month-start has passed since publication (cutoff %s)" % panel_last)
 
 
 def build(picks_path=PICKS, per_dir=PER, cutoff=None):
@@ -253,6 +295,11 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
     best = max(scored, key=lambda r: r["ret_pct"]) if scored else None
     worst = min(scored, key=lambda r: r["ret_pct"]) if scored else None
 
+    window_sessions = len([d for d in dates if entry <= d <= cutoff])
+    newer = [d for d in published_picks_dates(os.path.dirname(picks_path)) if d > as_of]
+    gap_zh, gap_en = list_gap_note(as_of, next_due, dates[-1],
+                                   newer=(newer[-1] if newer else None))
+
     out = {
         "face": "DIVLOWVOL-LIVE-TRACK",
         "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
@@ -260,7 +307,11 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
         "list_as_of": as_of,
         "entry_bar": entry,
         "cutoff": cutoff,
-        "window_sessions": len([d for d in dates if entry <= d <= cutoff]),
+        "window_sessions": window_sessions,
+        # Entry and mark bar are the same bar -> the number is buy-and-mark on one
+        # close, not a holding period.  Flagged so a reader cannot read 0.00% as
+        # "the list went nowhere" (it has not gone anywhere yet).
+        "degenerate_interval": window_sessions <= 1,
         "n_picks": len(holdings),
         "n_measured": len(scored),
         "n_unbuyable": len(missing),
@@ -280,13 +331,9 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
         "list_age": {
             "next_rule_entry": next_due,
             "rebalance_due": bool(next_due),
-            "why_no_new_list": (
-                "名单面吃的是 data/cache/p1c_local 那面面板，它是 bm-b 车道的产物、本机没有；"
-                "本面只追已发布名单的持有期收益，不替它编一份新名单"),
-            "why_no_new_list_id": (
-                "the picks face builds from data/cache/p1c_local, a bm-b lane panel that "
-                "does not exist on this machine; this face tracks the list as published "
-                "instead of inventing a newer one"),
+            "panel_last_bar": dates[-1],
+            "why_no_new_list": gap_zh,
+            "why_no_new_list_id": gap_en,
         },
         "caliber": {
             "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
@@ -344,18 +391,29 @@ def render_md(face):
         ]
         return "\n".join(lines)
     band = face["benchmark"]["ret_pct"]
-    lines = [
-        "# DIVLOWVOL 名单前向实绩 · %s" % face["cutoff"],
-        "",
-        "> 机械读数（零判据零记账）· 名单 as_of **%s** · 进场 **%s** · 出场 **%s**（%d 个交易日）"
-        % (face["list_as_of"], face["entry_bar"], face["cutoff"], face["window_sessions"]),
-        "",
-        "## 一句话",
-        "",
+    degenerate = bool(face.get("degenerate_interval"))
+    headline = (
+        "- 名单里的 **%d 只**都在**同一根 bar（%s）**上买与标：还没有持有间隔可报——"
+        "这不是「走平 0%%」，是「还没走」。全市场等权那条腿同理，超额此刻无意义。"
+        % (face["n_measured"], face["entry_bar"])
+        if degenerate else
         "- 名单里的 **%d 只**（按发布权重等权）这段赚 **%+.2f%%**；同一窗口里**全市场等权**（%s 只都有价的那批）"
         "是 **%+.2f%%** → 超额 **%+.2fpp**。"
         % (face["n_measured"], face["portfolio_ret_pct"], face["benchmark"]["n"],
-           band if band is not None else float("nan"), face["excess_pp"] or 0.0),
+           band if band is not None else float("nan"), face["excess_pp"] or 0.0))
+    lines = [
+        "# DIVLOWVOL 名单前向实绩 · %s" % face["cutoff"],
+        "",
+        ("> 机械读数（零判据零记账）· 名单 as_of **%s** · 进场 **%s** · 标记同一根 bar"
+         "（窗口只有 %d 根，没有持有间隔）"
+         % (face["list_as_of"], face["entry_bar"], face["window_sessions"]))
+        if degenerate else
+        ("> 机械读数（零判据零记账）· 名单 as_of **%s** · 进场 **%s** · 出场 **%s**（%d 个交易日）"
+         % (face["list_as_of"], face["entry_bar"], face["cutoff"], face["window_sessions"])),
+        "",
+        "## 一句话",
+        "",
+        headline,
         "",
         "## 逐只（%d 只）" % len(face["rows"]),
         "",
@@ -370,16 +428,19 @@ def render_md(face):
             lines.append("| %s | %.1f%% | %s | %s | %+.2f%% |"
                          % (row["code"], row["weight"] * 100, row["entry"], row["exit"], row["ret_pct"]))
     best, worst = face["best"], face["worst"]
+    degenerate = bool(face.get("degenerate_interval"))
     lines += [
         "",
-        "- 最好 **%s %+.2f%%** ｜ 最差 **%s %+.2f%%**"
-        % (best["code"], best["ret_pct"], worst["code"], worst["ret_pct"]) if best and worst else "",
+        ("- 这一行**没有持有间隔可报**：进场那根 bar 就是标记 bar（%s），所有名字都在同一根 bar 上"
+         "买与标，名次无意义" % face["entry_bar"]) if degenerate else
+        ("- 最好 **%s %+.2f%%** ｜ 最差 **%s %+.2f%%**"
+         % (best["code"], best["ret_pct"], worst["code"], worst["ret_pct"])
+         if best and worst else ""),
         "",
         "## 名单为什么是 %s 的" % face["list_as_of"],
         "",
-        "- 规则按月首换仓，**%s 该有新一代名单**；没生成的原因是 %s。"
-        % (face["list_age"]["next_rule_entry"] or "（无）", face["list_age"]["why_no_new_list"]),
-        "- 这一页追的是**已发布名单的持有期收益**，不是策略当期的信号；换仓日的真实名单要等那面面板回到本机。",
+        "- 规则按月首换仓；%s。" % face["list_age"]["why_no_new_list"],
+        "- 这一页追的是**已发布名单的持有期收益**，不是策略当期的信号。",
         "",
         "## 口径（读数字前先读这段）",
         "",
@@ -423,6 +484,16 @@ def write_outputs(face, out_json=OUT_JSON, out_md_dir=OUT_MD):
         md_path = os.path.join(out_md_dir, "AWAITING-%s.md" % face["list_as_of"])
     else:
         md_path = os.path.join(out_md_dir, "TRACK-%s.md" % face["cutoff"])
+        # track_latest.json belongs to whichever list is current, so a rotation
+        # overwrites the outgoing generation's numbers.  Keep every measured
+        # readout on disk under the bar it was marked on: the money a list earned
+        # is the one thing a forward lane must not be able to lose by rotating.
+        arch_dir = os.path.join(os.path.dirname(out_json), "tracks")
+        os.makedirs(arch_dir, exist_ok=True)
+        arch = os.path.join(arch_dir, "TRACK-%s.json" % face["cutoff"])
+        with io.open(arch, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(face, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
+            fh.write("")
     with io.open(md_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(render_md(face) + "\n")
     return out_json, md_path
@@ -594,6 +665,23 @@ def _selftest():
             cmd_check(af) == 0)
     finally:
         globals()["OUT_JSON"] = _keep_out
+
+    # r2386 (2026-12-01 rotation): three things a forward lane must not get wrong.
+    leg("a measured face keeps its own copy under the bar it was marked on",
+        os.path.exists(os.path.join(tmp, "tracks", "TRACK-%s.json" % face["cutoff"])))
+    note = face["list_age"]["why_no_new_list"]
+    leg("the stale-list cause names the missing picks file instead of claiming the panel is absent",
+        ("PICKS-2026-11-02.json" in note) and ("本机没有" not in note)
+        and ("换仓日 2026-11-02 已过" in note), note)
+    deg_picks = os.path.join(tmp, "picks_deg.json")
+    with io.open(deg_picks, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps({"as_of": "2026-11-18", "rule": "fixture rule",
+                             "picks": [{"code": "A", "weight": 1.0}]}))
+    df, _dd = build(deg_picks, per, cutoff="2026-11-19")
+    leg("entry bar == mark bar reads 'no holding interval', not a flat 0.00% with a ranking",
+        df["degenerate_interval"] is True and df["window_sessions"] == 1
+        and "还没有持有间隔可报" in render_md(df) and "最好" not in render_md(df),
+        (df["entry_bar"], df["window_sessions"]))
 
     shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(legs))

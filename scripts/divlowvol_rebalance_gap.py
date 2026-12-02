@@ -133,7 +133,16 @@ def _mean_block(panel, dates, codes, entry, cutoff):
             "rows": sorted(rows, key=lambda r: r["code"]), "unpriced": sorted(missing)}
 
 
-def verdict_token(gap_pp):
+def verdict_token(gap_pp, sessions=None):
+    """Name the state before naming the money.
+
+    A rotation priced on its own signal bar has one bar and no holding interval:
+    both lists "earn" 0.00% by construction, and calling that DELAY_FLAT_PP tells
+    the reader the delay was free when nothing has been held yet (r2386: the
+    2026-12-01 rotation printed exactly that sentence).
+    """
+    if sessions is not None and sessions < 2:
+        return "WINDOW_NOT_OPEN"
     if gap_pp is None:
         return "UNMEASURABLE"
     if abs(gap_pp) <= FLAT_BAND_PP:
@@ -207,6 +216,7 @@ def build(picks_dir=PICKS_DIR, per_dir=PER):
     added = sorted(str(c) for c in (turnover.get("added") or []))
     removed = sorted(str(c) for c in (turnover.get("removed") or []))
     reader_entry = TRACK.entry_bar_after(cur["as_of"], dates)
+    sessions = len([d for d in dates if signal <= d <= cutoff])
 
     face = {
         "face": "DIVLOWVOL-REBALANCE-GAP",
@@ -216,7 +226,8 @@ def build(picks_dir=PICKS_DIR, per_dir=PER):
         "window": {
             "start": signal,
             "end": cutoff,
-            "sessions": len([d for d in dates if signal <= d <= cutoff]),
+            "sessions": sessions,
+            "open": sessions >= 2,
             "why_this_window": "规则在这个 bar 发射新一代名单，延后期间旧名单继续持有",
             "counts_for_reader": False,
             "why_not_forward": (
@@ -238,7 +249,7 @@ def build(picks_dir=PICKS_DIR, per_dir=PER):
                                 else cur_path),
                      "sha16": cur.get("sha16")},
         "gap_pp": gap_pp,
-        "verdict": verdict_token(gap_pp),
+        "verdict": verdict_token(gap_pp, sessions),
         "benchmark": {"what": "equal weight of every symbol with a bar on both ends",
                       "n": bench_n,
                       "ret_pct": (round(bench_ret * 100.0, 4) if bench_ret is not None else None)},
@@ -273,6 +284,38 @@ def render_md(face):
     new, old, bench = face["new_list"], face["previous_list"], face["benchmark"]
     gap = face["gap_pp"]
     swapped = face["swapped"]
+    if face["verdict"] == "WINDOW_NOT_OPEN":
+        # One bar, no holding interval: both lists "earn" 0.00% by construction.
+        # Printing that as a comparison would answer a question nobody asked.
+        return "\n".join([
+            "# 换仓拖了，代价是多少 · %s" % face["evidence_cutoff"],
+            "",
+            "> 机械读数（零判据零记账）· **窗口还没开**：窗口 **%s → %s**（%d 个交易日）"
+            % (w["start"], w["end"], w["sessions"]),
+            "",
+            "## 一句话",
+            "",
+            "- 新一代名单的发射 bar（**%s**）就是面板最后一根 bar：两张名单只落在同一根 bar 上，"
+            "各自「赚 0.00%%」是定义出来的，不是走平。**这不是「延误免费」，是还没到能算的时候**——"
+            "下一根 bar 落地后这一页自动开始读数。" % w["start"],
+            "",
+            "## 两张名单（等下一根 bar 才可比）",
+            "",
+            "| | 旧名单（%s 发布） | 新名单（%s 发布） |" % (old["as_of"], new["as_of"]),
+            "|---|---|---|",
+            "| 规则发射 bar | %s | **%s** |" % (old["signal_bar"], new["signal_bar"]),
+            "| 持仓数 | %d | %d |" % (old["n_holdings"], new["n_holdings"]),
+            "| 这段收益 | — | **—** |",
+            "",
+            "## 口径（读数字前先读这段）",
+            "",
+            "- `window`：新名单发射 bar .. 面板截止 bar；窗口少于 2 根就判 WINDOW_NOT_OPEN。",
+            "- 两张名单的换手与持仓已落盘（见 `results/divlowvol_live/PICKS-%s.json`），"
+            "但持有期收益要等下一根 bar。" % new["as_of"],
+            "",
+            "出处：`results/divlowvol_rebalance_gap.json`（本页由 `scripts/divlowvol_rebalance_gap.py run` 生成）。",
+            "",
+        ])
     lines = [
         "# 换仓拖了，代价是多少 · %s" % face["evidence_cutoff"],
         "",
@@ -387,10 +430,10 @@ def _tamper_report(published):
         return problems
     if abs((new_ret - old_ret) - gap) > 5e-4:
         problems.append("gap %r != new-old %r" % (gap, new_ret - old_ret))
-    if published.get("verdict") != verdict_token(gap):
-        problems.append("verdict %r does not name the gap %r"
-                        % (published.get("verdict"), gap))
     window = published.get("window") or {}
+    if published.get("verdict") != verdict_token(gap, window.get("sessions")):
+        problems.append("verdict %r does not name the gap %r on a %r-session window"
+                        % (published.get("verdict"), gap, window.get("sessions")))
     if window.get("end") != published.get("evidence_cutoff"):
         problems.append("window end %r != evidence_cutoff %r"
                         % (window.get("end"), published.get("evidence_cutoff")))
@@ -604,6 +647,29 @@ def _selftest():
             ok = "not after the previous list" in str(exc)
         leg("two lists on the same rotation are refused (no invented rotation)",
             ok)
+
+        # r2386: a rotation priced on its own signal bar has no window yet, and
+        # "both lists earned 0.00%" must not be printed as "the delay was free".
+        open_dir = os.path.join(tmp, "open0")
+        os.makedirs(open_dir)
+        for name, doc in (("PICKS-2026-10-19.json",
+                           {"as_of": "2026-10-19", "entry_date": "2026-10-01",
+                            "holdings": [{"code": "A", "weight": 0.5},
+                                         {"code": "B", "weight": 0.5}]}),
+                          ("PICKS-2026-11-30.json",
+                           {"as_of": "2026-11-30", "entry_date": "2026-11-30",
+                            "holdings": [{"code": "A", "weight": 1.0}]})):
+            with io.open(os.path.join(open_dir, name), "w", encoding="utf-8",
+                         newline="\n") as fh:
+                fh.write(json.dumps(doc))
+        of, _od = build(open_dir, per)
+        page = render_md(of)
+        leg("a one-bar window is named WINDOW_NOT_OPEN, not DELAY_FLAT_PP",
+            of["verdict"] == "WINDOW_NOT_OPEN" and of["window"]["open"] is False,
+            (of["verdict"], of["window"]))
+        leg("the not-open page prints no comparison row and says so in words",
+            ("窗口还没开" in page) and ("这段收益 | — |" in page)
+            and ("+0.00" not in page) and ("延误的价码" not in page), page[:120])
     finally:
         OUT_JSON = keep_out
         shutil.rmtree(tmp, ignore_errors=True)
