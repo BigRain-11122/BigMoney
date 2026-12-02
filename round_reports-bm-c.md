@@ -5417,3 +5417,37 @@ ound_note 临时键已清（合并式工具不删键，手工定向删一个键�
 - 下轮指针：①干净窗（contention rc0）时把本面接 (check, run) 链腿 + 冒烟腿 ②把「对照组同规则」这条方法写进 knowledge/METHODOLOGY_ASSETS.md（本轮共享面禁写，已留） ③9 例超长封板与 2026 归零这一格，若要当信号用须先写 prereg（出场轴=持有到 t+2 收盘，显式声明）再入池。
 
 **补记（2026-12-02T09:24+08:00）· 机器面观察（未动手，如实记）**：`schtasks /query /tn Bigmoney-IterationLoop` 显示 **登录状态=只使用交互方式（InteractiveToken）**，与「本机车道任务一律 S4U」律不一致（bm-b 2026-10-15 同族回归）。本轮**不重注册**：该任务此刻正在运行（模式=正在运行·上次运行 09:20:01），`/create /f` 有杀当前实例（=杀本会话）的风险，留给干净窗或值守窗处理。缓解面已在位：`HKCU\Console\%%Startup` 的 DelegationConsole/DelegationTerminal 均为 `{B23D10C0-…}` 经典控制台宿主（10-25 黑窗根修），因此本机当前不因 InteractiveToken 弹窗。另记：上次结果码 -2147020576（实例被终止类），与 5 分钟重叠实例并存（「如果还在运行停止」=已禁用）的形态一致。
+
+## r2376 · 2026-12-02T10:05+08:00 · bm-c · dept:工程/数据（链腿接线轮·干净窗）
+
+**当前活**：把 r2374/r2375 两张炸板面接进 S6 链，并把它们「贵得像 run 的 check」换成两个便宜的室外问题。
+**最近实物**：`scripts/limitup_broken_board_w2_sellability.py` / `w2_tradable.py` 新 `--check`（0.3s / 2.0s），`Tools/s6_chain_bmc.py` 新增两条 (check, run) 腿（2026-12-02T10:05）。
+**下个里程碑**：三条裸日词红腿清零（`live_usage_day_words` 3 处不可核日期＋`daily_report_day_words` 1 处缺面行），窗 ≤48h。
+
+### 本轮做了什么
+
+- **孤儿面接线（r1282 类）**：`limitup_broken_board_w2_tradable`（r2374）与 `limitup_broken_board_w2_sellability`（r2375）发布时都没有链腿，也没人重算——上一轮指针原话「干净窗（contention rc0）时把本面接 (check, run) 链腿」。本轮竞争探针 rc0（PEER_IDLE_ALIVE，交互宿主 pid 52748 三天未动、0 repo writers），按指针执行。
+- **探针改造（r1850/r1935 合同的出生地修法）**：两张面的 `--check` 过去先 `measure()` 全量重算再去比一页自己刚算出的数字——**85s / 288s**。探针贵得像 run，链就只能无条件付全价或干脆不接，这正是上面那个孤儿状态的成因。新 `--check` 只问两件屋外的事：①采集器自报的已结算 bar（`_progress.json` settled exp，r2324 口径）是否越过本面定价的那根；②面里存着的**规则指纹**（脚本字节 sha256 前 16）是否还是当前这份。任一变了=STALE（链唯一付钱的那个词）；`_progress.json` 读不到=UNVERIFIED rc2（禁读成干净）；页面与自己的面对不上=CHECK FAILED 且**不带** STALE 字样（否则链付一次重算就把真分歧洗掉，r1345 陷阱）。
+
+### 验证证据
+
+- 耗时：sellability `--check` **84.8s → 0.3s**；tradable `--check` **287.6s(run) → 2.0s**。重 derive 后读数逐字未变（3067 bytes / 2310 bytes，verdict 仍 `SURVIVES_THINLY` / `COST_KILLS_THE_WINDOW`）。
+- 自检：两脚本各 **32/32**（原 26/26，新增 6 腿＝缺面=STALE／别套规则写的面=STALE／新鲜且页面对上=OK／同输入页面对不上=CHECK FAILED 且不含 STALE／定价 bar 落后采集器=STALE 且点名两个 bar／采集器不可读=UNVERIFIED rc2）。
+- 链：`s6_chain_bmc.py --selftest` **17/17 PASS**；`--only=limitup_broken_board_w2_tradable,limitup_broken_board_w2_sellability` → **2/2 rc0，各 0.3s**。
+- **端到端负控**：手改面里 `code_sha` 为 `0000000000000000` → 链腿 `rc0 +refresh(rc=0, 38.6s)` 自动重算并复检转绿——那个词真的接通了，不是写在文档里的承诺（r2332 族）。
+- 其它轮首项：孤儿面探针 **orphans=0**（resident_servers=2）；竞争探针 **rc0 PEER_IDLE_ALIVE**；水位红牌 `red=false lane=healthy`（py 5.1%）；`pool_dualrun` **ZERO-DRIFT**（747 条，连绿 streak 51）；`attrition_ledger_guard` **CLEAN**（4 面，两处历史缩行 healed 照录）；D-19 集团决策水位**零新行**。
+
+### 未做（如实）
+
+- **S6 全链未跑**（441 腿；本轮按「时间不够用 --only 分批」只跑了本轮相关的 5 腿：两张新面＋三条裸日词面）。余下腿留给后续轮/值守轮。
+- **两条裸日词腿仍红，且不是本轮能修的**（rc=1，refresh 后仍 rc=1，即非自愈面）：
+  - `live_usage_day_words` = `PRINTED_SELF_DATED`：**15 行日词全部自带日期、167/167 主张对上、0 处字段缺失，但有 3 处日期没有规则可核**——两处在 ⑥ 节「净值日期 2026-12-02（本场 2026-12-01）」这条按腿循环打印的句子上（字段在 `etf_premium_choice.stretched[].nav_evidence.sina_nav_date`，而**句子里没有 symbol**，r1893 的 `rows[key={k}]` 占位符无从取键），一处在「出处：`results/etf_premium/PREMIUM-2026-12-01.json`（场 2026-12-01·取价 2026-12-02T00:43:27+0800）」。
+  - `daily_report_day_words` = `PRINTED_SELF_DATED`：34/35 对上，1 处不可核＝「LIVE-2026-12-02.json 未生成」这句缺面行的日期（文件名指向一张不存在的面，结构上判不了；战报当日幂等、不会自愈）。
+  - 下轮正法（已确认机制，无需再调研）：让 ⑥ 节句子带上 symbol（生产面 `ceo_live_usage.py` L5130 一行），链腿规则改用 `etf_premium_choice.stretched[symbol={sym}].nav_evidence.sina_nav_date`；出处行加一条 `PREMIUM-(D).json`（场 D）＋`取价 (D)T` 的三日期规则。
+- **本地未达 origin commit 数 = 0**（本轮提交后 push + ls-tree 自证）。
+- 新方法卡两张已落 `knowledge/METHODOLOGY_ASSETS.md`（E-20261202-r2376 两条：check 比 run 还贵＝没有 check；对照组必须承受同一条规则）。
+
+### 机器面补记
+
+- `last_decisions_sha` 存的 40 位是 sha256 的**前 40 位**（不是 sha1：真 sha1=18f1a6d2…，前缀比对逐位相等），本轮内容零变化，但格式陷阱会让「零新行」读成「有新批」（r1911/r2048 同族），已改存完整 64 位。
+- `Bigmoney-IterationLoop` 仍为 `InteractiveToken`（S4U 律偏离，上一轮已记）：本轮它正在运行中（我在跑），不重注册；`HKCU\Console\%%Startup` 经典宿主委派在位，故不弹窗。

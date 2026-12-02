@@ -3182,6 +3182,18 @@ LEGS = [
     ("face_input_pin_census",
      ["python", "scripts/face_input_pin_census.py", "check"],
      ["python", "scripts/face_input_pin_census.py", "run"]),
+    # r2376: the two broken-board faces published in r2374/r2375 had no leg either, and their
+    # `--check` re-measured the whole panel (85s / 288s) before comparing a page with a number
+    # it had just recomputed -- so a 10-minute round could never ask, and both would have sat
+    # on the 2026-12-01 bar forever (r1850 / r1935).  check now asks two outside questions
+    # (collector's settled bar, and the sha of the rules that wrote the face) in 0.3-2.0s and
+    # says STALE only when one of them moved; the price of a rebuild is paid on that word.
+    ("limitup_broken_board_w2_tradable",
+     ["python", "scripts/limitup_broken_board_w2_tradable.py", "--check"],
+     ["python", "scripts/limitup_broken_board_w2_tradable.py", "--write"]),
+    ("limitup_broken_board_w2_sellability",
+     ["python", "scripts/limitup_broken_board_w2_sellability.py", "--check"],
+     ["python", "scripts/limitup_broken_board_w2_sellability.py", "--write"]),
     # r2369: the rebalance-day/funding cell answered from WORK-BANK. Its check is 1.2s
     # (two JSON/CSV reads plus a page compare) and says STALE when either panel has walked
     # a whole further 20-bar period past the face, so the chain only pays the ~60s rebuild

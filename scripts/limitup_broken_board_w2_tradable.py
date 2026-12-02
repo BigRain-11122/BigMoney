@@ -424,6 +424,63 @@ def check_page(res):
     return 0
 
 
+def code_sha():
+    """Identity of the rules that produced the face (short, and stable across whitespace)."""
+    import hashlib
+    with io.open(os.path.abspath(__file__), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:16]
+
+
+def cheap_meta():
+    """The panel's own stamp, without loading 5 arrays: this is all freshness needs."""
+    return json.load(io.open(os.path.join(census.PANEL, "meta.json"), encoding="utf-8"))
+
+
+def check_face():
+    """Two cheap outside questions first; the page is only compared against the stored face.
+
+    r2376: `--check` used to call measure() (~60s) purely to compare the page with a number
+    it had just recomputed, so the chain could never afford to ask it every round and this
+    face would sit on whichever bar it was born on (r1850 / r1935).  The questions that
+    actually move are answered without touching the panel:
+      (1) did the collector settle a later bar than the one this face priced  -> STALE
+      (2) was this face written by this file                                  -> STALE
+    STALE is the only word the chain pays a rebuild for, so a page that disagrees with its
+    own face on unchanged inputs stays CHECK FAILED and never buys a rewrite (r1345 trap).
+    """
+    if not os.path.exists(OUT):
+        try:
+            where = os.path.relpath(OUT, ROOT)
+        except ValueError:  # a temp face on another drive
+            where = OUT
+        print("STALE: face missing -- nothing priced yet (%s)" % where)
+        return 3
+    res = json.load(io.open(OUT, encoding="utf-8"))
+    cur = code_sha()
+    was = res.get("code_sha")
+    if was != cur:
+        print("STALE: face was written by code %s, this file is %s -- re-derive, the rule may "
+              "have moved" % (was or "(unrecorded)", cur))
+        return 3
+    try:
+        fr = bb.panel_freshness(cheap_meta())
+    except Exception as exc:  # noqa: BLE001 -- an unreadable cache is not a fresh one
+        print("CHECK UNVERIFIED: panel cache unreadable (%s) -- not called fresh" % exc)
+        return 2
+    if fr.get("state") == "STALE":
+        print("STALE: face priced cutoff %s, collector settled %s"
+              % (fr.get("cutoff"), fr.get("expected_settled")))
+        return 3
+    if fr.get("state") != "OK":
+        print("CHECK UNVERIFIED: freshness unmeasurable (%s) -- not called fresh"
+              % json.dumps(fr, ensure_ascii=False))
+        return 2
+    rc = check_page(res)
+    if rc == 0:
+        print("face cutoff %s = panel %s" % (res.get("evidence_cutoff"), fr.get("expected_settled")))
+    return rc
+
+
 # ---------------------------------------------------------------- selftest
 
 def selftest():
@@ -529,6 +586,65 @@ def selftest():
     o_bad[2, 0] = 0.0
     leg("W2L refuses a zero t+1 open", not np.isfinite(legal_returns(o_bad, c)["w2l"][1]))
 
+    # --- r2376: the check has to be able to SAY stale, and must not buy a rewrite when the
+    # page merely disagrees with its own face.  Behaviour legs on temp paths, collector stubbed.
+    import contextlib
+    import tempfile
+
+    global OUT, PAGE
+    keep_out, keep_page, real_fresh = OUT, PAGE, bb.panel_freshness
+    tmpdir = tempfile.mkdtemp(prefix="w2trad_selftest_")
+    try:
+        OUT = os.path.join(tmpdir, "face.json")
+        PAGE = os.path.join(tmpdir, "page.md")
+        bb.panel_freshness = lambda meta: {"cutoff": "2026-12-01",
+                                           "expected_settled": "2026-12-01", "state": "OK"}
+
+        def run_check():
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc_ = check_face()
+            return rc_, buf.getvalue()
+
+        rc_, out = run_check()
+        leg("a missing face is STALE, not a silent pass", rc_ == 3 and "STALE" in out)
+
+        io.open(OUT, "w", encoding="utf-8", newline="\n").write(
+            json.dumps({"code_sha": "deadbeefdeadbeef", "evidence_cutoff": "2026-12-01"}))
+        rc_, out = run_check()
+        leg("a face written by another rule set is STALE", rc_ == 3 and "STALE" in out)
+
+        fake["code_sha"] = code_sha()
+        io.open(OUT, "w", encoding="utf-8", newline="\n").write(json.dumps(fake))
+        block = render_block(fake)
+        io.open(PAGE, "w", encoding="utf-8", newline="\n").write("head\n\n" + block)
+        rc_, out = run_check()
+        leg("a fresh face whose page agrees is OK", rc_ == 0 and "CHECK OK" in out)
+
+        io.open(PAGE, "w", encoding="utf-8", newline="\n").write(
+            "head\n\n" + block.replace("| 8 |", "| 9 |", 1))
+        rc_, out = run_check()
+        leg("a page that disagrees on unchanged inputs is CHECK FAILED, never STALE",
+            rc_ == 3 and "CHECK FAILED" in out and "STALE" not in out)
+
+        bb.panel_freshness = lambda meta: {"cutoff": "2026-11-30",
+                                           "expected_settled": "2026-12-01", "state": "STALE"}
+        io.open(PAGE, "w", encoding="utf-8", newline="\n").write("head\n\n" + block)
+        rc_, out = run_check()
+        leg("a face priced on an older bar than the collector settled is STALE",
+            rc_ == 3 and "STALE" in out and "priced cutoff 2026-11-30" in out)
+
+        bb.panel_freshness = lambda meta: {"cutoff": "2026-12-01", "expected_settled": None,
+                                           "state": "UNMEASURABLE"}
+        rc_, out = run_check()
+        leg("an unreadable collector settles nothing -- unverified, not fresh",
+            rc_ == 2 and "UNVERIFIED" in out)
+    finally:
+        OUT, PAGE = keep_out, keep_page
+        bb.panel_freshness = real_fresh
+        import shutil
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
     print("selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1
 
@@ -541,11 +657,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.selftest:
         return selftest()
-    res = measure()
     if args.check:
-        rc = check_page(res)
-        print("verdict: %s" % res["verdict"])
-        return rc
+        return check_face()
+    res = measure()
+    res["code_sha"] = code_sha()
     if args.write:
         write_page(res)
     io.open(OUT, "w", encoding="utf-8", newline="\n").write(
