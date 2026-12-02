@@ -519,8 +519,8 @@
  "forward": {
   "bars": 29,
   "inception": "2026-10-23",
-  "nav": 0.9964479384,
-  "since_inception_pct": -0.3552,
+  "nav": 0.9964494368,
+  "since_inception_pct": -0.3551,
   "as_of": "2026-12-02",
   "book_bar": "2026-11-11",
   "book_n_hold": 12,
@@ -529,9 +529,9 @@
  },
  "vs_basket": {
   "bar": "2026-12-02",
-  "book_nav": 0.9964479384,
+  "book_nav": 0.9964494368,
   "basket_nav": 0.9648643052,
-  "excess_pp": 3.2734,
+  "excess_pp": 3.2735,
   "basket": {
    "518880": "gold ETF",
    "513100": "Nasdaq-100 QDII ETF",
@@ -548,7 +548,7 @@
    },
    "years_for_80pct_power": {
     "pre-2020 measured alpha (single arm)": 133.5,
-    "in-window measured alpha (single arm)": 15.1
+    "in-window measured alpha (single arm)": 14.9
    },
    "candidate_sources": {
     "pre-2020 measured alpha (single arm)": {
@@ -559,7 +559,7 @@
     "in-window measured alpha (single arm)": {
      "file": "results/etf_book_spanning.json",
      "field": "arms.book.full.alpha_annual",
-     "edge_pp_per_year": 6.04
+     "edge_pp_per_year": 6.08
     }
    }
   }
@@ -885,8 +885,8 @@
  },
  "era_capacity": {
   "present": true,
-  "evidence_cutoff": "2026-12-01",
-  "generated": "2026-12-02T16:05:38+08:00",
+  "evidence_cutoff": "2026-12-02",
+  "generated": "2026-12-03T05:12:45+08:00",
   "artifact": "results/etf_book_era_capacity.json"
  },
  "vt_ladder": {
@@ -1142,19 +1142,19 @@
    "need_days": null,
    "panel_span": null
   },
-  "evidence_cutoff": "2026-12-01",
-  "priced_bar": "2026-12-01",
+  "evidence_cutoff": "2026-12-02",
+  "priced_bar": "2026-12-02",
   "leg_bars": {
-   "IC": "2026-12-01",
-   "IF": "2026-12-01",
-   "IH": "2026-12-01",
-   "IM": "2026-12-01"
+   "IC": "2026-12-02",
+   "IF": "2026-12-02",
+   "IH": "2026-12-02",
+   "IM": "2026-12-02"
   },
   "legs_behind": [],
   "capital_cny": 1000000.0,
   "book": {
-   "ann_compound_pct": 11.541,
-   "sharpe": 1.109
+   "ann_compound_pct": 11.577,
+   "sharpe": 1.113
   },
   "candidates": [
    "IC",
@@ -1164,11 +1164,11 @@
    {
     "product": "IC",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 1294000.0,
+    "notional_per_lot_cny": 1301000.0,
     "cash_lots_at_stated_capital": 0.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 8.858,
-    "gap_net_pp": 6.77,
+    "carry_ann_compound_pct": 8.767,
+    "gap_net_pp": 6.787,
     "index_worst_drawdown_pct": 72.42,
     "verdict": "SLEEVE_CANDIDATE",
     "blend_gain_sharpe": 0.325,
@@ -1187,11 +1187,11 @@
    {
     "product": "IF",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 1218840.0,
+    "notional_per_lot_cny": 1215840.0,
     "cash_lots_at_stated_capital": 0.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 3.684,
-    "gap_net_pp": 0.711,
+    "carry_ann_compound_pct": 3.67,
+    "gap_net_pp": 0.721,
     "index_worst_drawdown_pct": 72.3,
     "verdict": "REFUSE",
     "blend_gain_sharpe": 0.135,
@@ -1210,10 +1210,10 @@
    {
     "product": "IH",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 846480.0,
+    "notional_per_lot_cny": 846600.0,
     "cash_lots_at_stated_capital": 1.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 2.481,
+    "carry_ann_compound_pct": 2.494,
     "gap_net_pp": null,
     "index_worst_drawdown_pct": 72.41,
     "verdict": "REFUSE",
@@ -1233,11 +1233,11 @@
    {
     "product": "IM",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 1235080.0,
+    "notional_per_lot_cny": 1246360.0,
     "cash_lots_at_stated_capital": 0.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 10.354,
-    "gap_net_pp": 7.906,
+    "carry_ann_compound_pct": 10.222,
+    "gap_net_pp": 7.951,
     "index_worst_drawdown_pct": 72.35,
     "verdict": "SLEEVE_CANDIDATE",
     "blend_gain_sharpe": 0.388,
@@ -2201,23 +2201,23 @@
   "status": "ok",
   "readable": true,
   "source": "results/etf_book_idle_cash.json",
-  "evidence_cutoff": "2026-12-01",
+  "evidence_cutoff": "2026-12-02",
   "verdict": "ADMIT",
-  "cagr_without_pct": 11.45,
-  "cagr_with_pct": 12.03,
-  "gain_pp": 0.58,
-  "sharpe_without": 1.127,
-  "sharpe_with": 1.179,
+  "cagr_without_pct": 11.48,
+  "cagr_with_pct": 12.07,
+  "gain_pp": 0.59,
+  "sharpe_without": 1.131,
+  "sharpe_with": 1.183,
   "maxdd_without_pct": -10.21,
   "maxdd_with_pct": -10.12,
-  "idle_share_mean": 0.3038,
-  "cny_per_year_on_1m": 5800.0,
-  "vehicle_net_pct": 1.7682,
+  "idle_share_mean": 0.3037,
+  "cny_per_year_on_1m": 5900.0,
+  "vehicle_net_pct": 1.7677,
   "vehicle_published_pct": 1.7733,
   "vehicle_gap_bp": 0.0049,
-  "control_max_rel_err": 2.6645352591003757e-15,
-  "bars_with_cash": 1414,
-  "bars": 1674,
+  "control_max_rel_err": 3.3306690738754696e-15,
+  "bars_with_cash": 1415,
+  "bars": 1675,
   "gates": {
    "C2_cagr_gain_pp": true,
    "C3_sharpe_must_not_fall": true,
@@ -2238,23 +2238,23 @@
   "arms": {
    "as_coded": {
     "lag": 0,
-    "cagr_without_pct": 11.45,
-    "cagr_with_pct": 12.03,
-    "sharpe_with": 1.179,
+    "cagr_without_pct": 11.48,
+    "cagr_with_pct": 12.07,
+    "sharpe_with": 1.183,
     "maxdd_with_pct": -10.12
    },
    "declared": {
     "lag": 1,
-    "cagr_without_pct": 9.17,
-    "cagr_with_pct": 9.75,
-    "sharpe_with": 0.933,
+    "cagr_without_pct": 9.23,
+    "cagr_with_pct": 9.81,
+    "sharpe_with": 0.938,
     "maxdd_with_pct": -11.93
    }
   },
   "arm_gap": {
-   "cagr_with_pct": -2.28,
-   "cagr_without_pct": -2.28,
-   "sharpe_with": -0.246,
+   "cagr_with_pct": -2.26,
+   "cagr_without_pct": -2.25,
+   "sharpe_with": -0.245,
    "maxdd_with_pct": -1.81,
    "note": "declared minus as-coded on the same rule, the same cash path and the same window; a negative cagr gap means the published headline was bought by filling the signal's own bar"
   }
@@ -2263,29 +2263,29 @@
   "status": "ok",
   "readable": true,
   "source": "results/etf_book_cash_caliber_band.json",
-  "evidence_cutoff": "2026-12-01",
+  "evidence_cutoff": "2026-12-02",
   "verdict": "CALIBER_BAND_IS_DECORATIVE",
   "fee_verdict": "PRINTED_GAP_IS_PARTLY_A_FEE",
   "band_bp": 1.0,
-  "share_in_band_pct": 1.374,
-  "bars": 1674,
-  "median_abs_bp": 33.466,
-  "band_50_bp": 33.466,
-  "band_90_bp": 90.034,
-  "window_net_pct": 1.7682,
-  "window_gross_pct": 2.0147,
-  "quote_pct": 1.045,
-  "quote_date": "2026-12-01",
-  "commission_bp": 24.649,
-  "rate_diff_bp": -96.966,
-  "total_bp": -72.317,
-  "commission_share_pct": 34.08,
+  "share_in_band_pct": 1.373,
+  "bars": 1675,
+  "median_abs_bp": 33.428,
+  "band_50_bp": 33.428,
+  "band_90_bp": 90.072,
+  "window_net_pct": 1.7677,
+  "window_gross_pct": 2.0143,
+  "quote_pct": 1.31,
+  "quote_date": "2026-12-02",
+  "commission_bp": 24.654,
+  "rate_diff_bp": -70.428,
+  "total_bp": -45.774,
+  "commission_share_pct": 53.86,
   "split_readable": true,
-  "control_error_bp": 0.0028,
+  "control_error_bp": 0.004,
   "window": {
    "start": "2020-01-03",
-   "end": "2026-12-01",
-   "bars": 1674
+   "end": "2026-12-02",
+   "bars": 1675
   }
  },
  "leg_split": {
@@ -6620,11 +6620,11 @@
   "k_rule": 0.45663,
   "dk_pp": 2.4984,
   "nav_sizing_cny": 1000000.0,
-  "nav_account_cny": 1000271.31,
+  "nav_account_cny": 1000000.0,
   "permission_floor": 0.431646,
   "short_total_cny": 24943.3,
   "short_share_of_book_pct": 5.4625,
-  "account_base_gap_cny": 25192.09,
+  "account_base_gap_cny": 25316.3,
   "verdict": "FLOOR_CUT_THIS_SHEET",
   "cheapest_next_lot": {
    "lots_at_rule": 712,
@@ -40866,23 +40866,23 @@
   "status": "ok",
   "artifact": "results/etf_book_closed_axes.json",
   "verdict": "NO_AXIS_REACHES_THE_FLOOR",
-  "sentence": "把 座数、成对去相关选股、对冲排名自身倾斜 各推到头，选股腿的地板从 8.82pp 最窄只到 **6.94pp**（30 座）（座数 6.94pp；成对去相关选股 7.03pp；对冲排名自身倾斜 7.92pp）——**没有一条路把 5.0pp 以下拿到手**。最快那条要付 3.16pp 年化。按这格自己的尺子，把 8.82pp 压到 5.0pp 要 5,213 根 bar（现 1,674 根）——这条路要再攒 3,539 根。",
+  "sentence": "把 座数、成对去相关选股、对冲排名自身倾斜 各推到头，选股腿的地板从 8.87pp 最窄只到 **6.99pp**（30 座）（座数 6.99pp；成对去相关选股 7.03pp；对冲排名自身倾斜 7.92pp）——**没有一条路把 5.0pp 以下拿到手**。最快那条要付 3.18pp 年化。按这格自己的尺子，把 8.87pp 压到 5.0pp 要 5,267 根 bar（现 1,675 根）——这条路要再攒 3,592 根。",
   "axes": [
    {
     "axis": "seats",
     "readable": true,
     "label": "座数（2~30 座全扫）",
-    "base_pp": 8.8231,
-    "best_pp": 6.9398,
+    "base_pp": 8.8656,
+    "best_pp": 6.9909,
     "best_cell": "30 座",
-    "move_pp": 1.8833,
-    "annual_cost_pp": 3.16,
+    "move_pp": 1.8747,
+    "annual_cost_pp": 3.18,
     "cost_label": "年化让掉",
-    "verdict": "CANNOT_JUDGE_CONTROL",
+    "verdict": "SEAT_TARGET_NOT_REACHED",
     "artifact": "results/etf_book_seat_mde.json",
-    "cutoff": "2026-12-01",
-    "bars_needed": 5213,
-    "bars_now": 1674
+    "cutoff": "2026-12-02",
+    "bars_needed": 5267,
+    "bars_now": 1675
    },
    {
     "axis": "corr",
@@ -40937,8 +40937,8 @@
   "target_pp": 5.0,
   "n_readable": 4,
   "n_priced": 3,
-  "generated": "2026-12-02T16:08:05+0800",
-  "evidence_cutoff": "2026-12-01"
+  "generated": "2026-12-03T02:48:39+0800",
+  "evidence_cutoff": "2026-12-02"
  },
  "floor_provenance": {
   "status": "ok",
@@ -42073,20 +42073,20 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 342.2,
+  "owner_silent_h": 345.4,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 342.2 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 345.4 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
-  "board_ts": "2026-12-03T01:35:44",
-  "verdict": "attention",
+  "board_ts": "2026-12-03T03:34:34",
+  "verdict": "all_fresh",
   "rows": [
    {
     "host": "bm-a",
     "last_seen": "2026-11-18T19:53:03+08:00",
-    "age_h": 341.71,
+    "age_h": 343.69,
     "alive": false,
     "lanes": [
      "futures",
@@ -42104,7 +42104,7 @@
    {
     "host": "bm-b",
     "last_seen": "2026-10-30T12:43:06+08:00",
-    "age_h": 804.88,
+    "age_h": 806.86,
     "alive": false,
     "lanes": [
      "astock_daily",
@@ -42117,8 +42117,8 @@
    },
    {
     "host": "bm-c",
-    "last_seen": "2026-12-03T01:10:35+08:00",
-    "age_h": 0.42,
+    "last_seen": "2026-12-03T02:34:15+08:00",
+    "age_h": 1.01,
     "alive": true,
     "lanes": [
      "moneyflow",

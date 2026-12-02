@@ -18534,3 +18534,10 @@ results/ths_panel_landing.json。
 - 实锚（2026-12-03 r2408）：改前 untaken=5 / answered=19；改后 untaken=0 / answered=24 / ANSWERED_UNPROVEN=0。被捞回来的两张是真金面上已定的题——rebalance_day_funding 12-01 就判 UNDERPOWERED_GAP_BELOW_LINE（宽松-紧缩差 0.94pp < 1.0pp 预注册线、因果口径 0.82pp → 换仓日历不动），fut_cash_sawtooth_single_leg 判 NO_SINGLE_LEG_EXPRESSION。y4_denominator_shape 的面里写着 GATE_ANSWER_DOES_NOT_SURVIVE_THE_DENOMINATOR，而行里没有判词字段 → 把判词补进行里（**不是**放宽闸）。selftest 18 → 25（md 证据、' + ' 多源、括号 QA、answer_pointer、inline answer 各一条，含「inline answer 但证据文件缺一个必须红」的负控）。
 - 正法三条：①读者要读「行自己写的那几个字段」，而不是读者以为的那个字段名——同一张台账里三种约定会同时存在，读一个就漏两个；②证据文件不必是 JSON，判词词形在 .md 里同样算数（判词全大写就是为了当 token 用；括号里的作者注解不要求逐字出现）；③证不出来的已答卡是**债**不是**空位**：单列 ANSWERED_UNPROVEN 并点名它的指针，且明确不计入「可取工作」——重做一道已答的题比修一个指针贵几个数量级，而把「证不出」折进 UNTAKEN 就是在按这个贵的方向下单。
 - How：看到任何「还剩多少活」的面，先问它认几个字段名、几种文件类型，再问「证不出」那一档被折到哪去了；凡被折进「没人做过」的桶，都会在下一次变成重复劳动。
+
+## E-20261203-r2409 「腿建好了」不等于「腿在这条路上」——一张面不会说自己过期，除非有人当场去问上游
+
+- 症状：etf_book_era_capacity 早就带着 freshness_problem() 和它的两条自检腿（L8/L8b 证明它会比较日期），但 check() 从未调用它。于是 check 只重算自己发布的那些年锚，算术永远自洽：面板走到 2026-12-02，面还停在 2026-12-01，链腿只在 check 说 STALE 时才付 `run`，所以它一次都不会重算。CEO 页同一天的两个节就这样各自念着不同的 bar（section_bars off=5 里它占一个，差 1 个交易日、连续多轮无人发现）。
+- 实锚（2026-12-03 r2409）：接线时还发现第二个坑——freshness_problem 读的 criteria.gate_panel_last 是 run 时抄下来的快照，闸面后来前进，两个数字仍然相等。改成当场 `load_gate().data.last` 才是真的外部锚。证据：selftest 22→24（L15 负控=把面板日钉到 2000-01-01 必须报 STALE、L16 正控=今天这根 bar 不许因为新鲜度变红）；实跑负控（改面上 panel_last→rc3 并印出两个日期）与正控（复原→rc0）各一次；重建页后 section_bars off 5→1（剩下的 width_fit 是按设计用票面那一行定价，重跑也是同一行）。
+- 正法三条：①新守卫必须有一条腿证明它**会在旧输入上变红**，并且那条腿要被 check 真的调用——只在 selftest 里被调用等于没接（r1282 孤儿族的第二形态）；②锚一律当场读：任何被抄进自己 payload 的「上游日期」都是 run 时刻的相片，不能拿来判今天；③fail-closed：读不到闸面就写 STALE 并点名，不许沉默地算干净。
+- How：看到「A 面落后 B 面」，先查 A 的 check 里有没有那个探针（不只是有没有那个函数）；再查探针的锚是盘上现在读的，还是 run 时抄的。

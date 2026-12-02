@@ -322,6 +322,18 @@ def check(payload):
     rows = payload.get("years") or []
     s = payload.get("summary") or {}
     crit = payload.get("criteria") or {}
+    # r2409: freshness first, against a bar read off the gate face NOW.  The criteria copy
+    # of gate_panel_last is a run-time snapshot, so a gate that moved afterwards left both
+    # numbers equal and this face quoted one bar while the page header quoted the next
+    # (r1850/r1935 family: a self-recompute can never say "I am behind").
+    try:
+        live_gate_last = (load_gate().get("data") or {}).get("last")
+    except Exception:
+        live_gate_last = None
+    drift = freshness_problem({"criteria": {"panel_last": crit.get("panel_last"),
+                                            "gate_panel_last": live_gate_last}})
+    if drift:
+        return {"ok": False, "problems": [drift], "stale": True, "verdict": "STALE"}
     line_pct = crit.get("line_pct")
     lens = crit.get("lens_cny")
     if line_pct is None or lens is None:
@@ -579,6 +591,13 @@ def selftest() -> int:
         if not ok:
             fails.append("%s %s" % (name, detail))
 
+    # r2409: every fixture below that goes through check() declares the bar it prices,
+    # because check() now asks the gate face on disk whether that bar is still today's.
+    try:
+        _live = (load_gate().get("data") or {}).get("last") or "d"
+    except Exception:
+        _live = "d"
+
     # L1 the ceiling identity: cap = line * adv * n
     line = 0.01
     adv = {"A": 1.0e7, "B": 2.0e7, "C": 3.0e7, "D": 4.0e7, "E": 5.0e7}
@@ -649,8 +668,8 @@ def selftest() -> int:
                                         "gate_panel_last": "2026-11-19"}}) is None)
 
     # L9 a year with no reading may not carry an admit flag through check
-    bad = {"criteria": {"line_pct": 1.0, "lens_cny": 1e6, "panel_last": "x",
-                        "gate_panel_last": "x"},
+    bad = {"criteria": {"line_pct": 1.0, "lens_cny": 1e6, "panel_last": _live,
+                        "gate_panel_last": _live},
            "years": [{"year": 2020, "reading_pct": None, "admit_at_lens": True}],
            "summary": {"n_years_total": 1, "n_years_measured": 0, "n_admit": 1,
                        "line_pct": 1.0, "lens_cny": 1e6,
@@ -662,8 +681,8 @@ def selftest() -> int:
         str(res["problems"])[:160])
 
     # L10 a tampered ceiling is caught by check
-    good = {"criteria": {"line_pct": 1.0, "lens_cny": 1e6, "panel_last": "d",
-                         "gate_panel_last": "d"},
+    good = {"criteria": {"line_pct": 1.0, "lens_cny": 1e6, "panel_last": _live,
+                         "gate_panel_last": _live},
             "years": [{"year": 2020, "reading_pct": 1.0, "admit_at_lens": True,
                        "capital_where_at_line_cny": 1e6, "n_measured": 5}],
             "summary": {"n_years_total": 1, "n_years_measured": 1, "n_admit": 1,
@@ -684,8 +703,8 @@ def selftest() -> int:
         and "one end is missing" in sentence_multiple(s_no))
 
     # L12-L14 the "today" row is the panel's last bar and it must reproduce the gate
-    plant = {"criteria": {"line_pct": 1.0, "lens_cny": 1e6, "panel_last": "d",
-                          "gate_panel_last": "d"},
+    plant = {"criteria": {"line_pct": 1.0, "lens_cny": 1e6, "panel_last": _live,
+                          "gate_panel_last": _live},
              "years": [{"year": 2025, "anchor": "2025-01-02", "reading_pct": 0.61,
                         "admit_at_lens": True,
                         "capital_where_at_line_cny": 0.01 * 1e6 / 0.0061,
@@ -718,6 +737,21 @@ def selftest() -> int:
     off = json.loads(json.dumps(plant))
     off["summary"]["today_reading_pct"] = 0.61
     leg("L14 today_reading must come from the latest bar", not check(off)["ok"])
+
+    # L15-L16 r2409: the freshness leg is finally on the path check() walks.  L15 is the
+    # negative control (a face pinned to an old bar must SAY STALE); L16 is the positive one
+    # (today's bar must not be red for saying so).
+    if _live and _live != "d":
+        behind = json.loads(json.dumps(plant))
+        behind["criteria"]["panel_last"] = "2000-01-01"
+        res_b = check(behind)
+        leg("L15 a face behind the gate says STALE",
+            (not res_b["ok"]) and any("STALE" in p for p in res_b["problems"]),
+            str(res_b["problems"])[:160])
+        leg("L16 today's bar is not red for freshness", check(plant)["ok"],
+            str(check(plant)["problems"])[:160])
+    else:
+        leg("L15-L16 freshness behaviour legs (skipped: no live gate bar)", True)
 
     print("era_capacity selftest %d/%d PASS" % (len(legs) - len(fails), len(legs)))
     for f in fails:

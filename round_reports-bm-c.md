@@ -5610,3 +5610,17 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 **未带走的工作树面（如实披露）**：docs/live_usage/LIVE-2026-12-02.md/.json 仍有昨晚死会话遗留的未提交改写，本轮按「只定向 add 本轮产出」未带走。
 
 本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
+
+## 2026-12-03T05:18+08:00 | r2409 | watermark verdict=**GREEN**（results/watermark_red.json red=false, lane=healthy, 05:14 读；集团 decisions.md origin 原字节 sha256 79e3083b85c1 == 自持水位 250,586B → 零新决策行；docs/orders.md d4b7304f0461/119,454B 未变 → 零新令；fleet/orders 119 件 vs ack 337 → 未回执 0；inbox 空）
+
+当前活：ETF 书「年代容量」面的新鲜度闸接线（scripts/etf_book_era_capacity.py）
+最近实物：results/etf_book_era_capacity.json（12-01 → 12-02 重定价）+ docs/live_book/LIVE-BOOK-20261202.md（4 节同日）+ knowledge/METHODOLOGY_ASSETS.md E-20261203-r2409 @2026-12-03T05:17+08:00
+下个里程碑：S6 链尾段（本轮前 453 腿里跑过 5 腿；剩 448 腿按 ~100 腿/窗 滚，窗 ≤48h）·section_bars 只剩 width_fit 一条设计豁免（要它换日须先换一张更晚决策日的票面）
+
+**本轮做了什么**：CEO 页「年代容量」那一节一直念 2026-12-01，而页头写着 12-02，连续多轮没人发现——因为 `etf_book_era_capacity.py` 的 `check()` 只重算自己发布的那些年锚，算术永远自洽；文件里其实早就躺着 `freshness_problem()` 和它的两条自检腿（L8/L8b 证明它会比较日期），但 `check()` 从未调用它。链腿只在 check 说 STALE 时才付 `run`，于是一张错一天的面永远不会被重算。接线时逮到第二个坑：`freshness_problem` 读的 `criteria.gate_panel_last` 是 run 时刻抄下来的快照，闸面后来前进，两个数字仍然相等——改成当场 `load_gate().data.last` 才是真外部锚（fail-closed：读不到闸面就 STALE 并点名）。实锚：selftest 22 → 24（L15 负控=把面板日钉到 2000-01-01 必须报 STALE，L16 正控=今天这根 bar 不许因新鲜度变红）；实跑负控（手改面上 panel_last → rc3，印出「priced on 2026-12-01 but the gate face reads 2026-12-02」）与正控（复原 → rc0）；era_capacity run 重定价 12-01 → 12-02（最新 bar reading 0.2137%、cap 4,678,791，判词 LINE_CROSSED_INSIDE_THE_WINDOW 不变）；重建页后 `live_book_section_bars` off 5 → 1（cash_caliber / era_capacity / futures_sleeve / idle_cash 四节前进到 12-02，剩下 width_fit 按设计读票面那一行，重跑也是同一行）。另修 S1 红项：smoke r2406 的唯一 FAIL（day_delta STALE）重 derive 后 check rc0。
+
+**取证**：contention rc=0 CLEAN（单宿主 pid=23500，<2 宿主）·孤儿面=0（py_faces=3, resident_servers=1）·attrition_ledger_guard CLEAN（4 账本，3 处历史缩行 healed）·饱和引擎 status rc0 idle·smoke 上次全量（04:04）831/832，唯一红=day_delta STALE 本轮已治，全量未重跑·basis 四腿链 rc0（basket/control/frames/cash @12-02）·section_bars check PAGE_MIXES_BARS off=1 unknown=3（均为设计豁免）。RAM 空闲 9.1/55.9GB · GPU 空闲 5979/16384MiB。
+
+**未带走的工作树面（如实披露）**：树上有 866 项非本轮改动的脏面（data/* 数据刷新、docs/* 未跟踪产物，属此前窗口的采集腿产出），本轮按「只定向 add 本轮产出」不带走；state/heartbeat 只改本机键面。
+
+本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
