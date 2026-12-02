@@ -5594,3 +5594,5 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 
 **取证**：contention rc=0 CLEAN（单宿主 pid=40768）·孤儿面=0（py_faces=4/resident=1）·attrition_ledger_guard CLEAN（4 账本）·py_watermark verdict=insufficient_history（py 3.5%，本地批 1 个在飞=合法 idle）·watermark red=false。
 本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
+
+**未带走的工作树面（如实披露）**：docs/live_usage/LIVE-2026-12-02.md/.json 有一处非本轮的未提交改动（18:54 版 -> 22:55 版，六员合计 5,945,896 -> 5,947,514），属昨晚死会话遗留，本轮按「只定向 add 本轮产出」未带走，留待下一窗判定是否按 r1311 族重生。
