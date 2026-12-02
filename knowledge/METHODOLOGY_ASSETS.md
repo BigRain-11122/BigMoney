@@ -18505,3 +18505,16 @@ bm-c 的心跳在 2026-11-30 同时把「空闲内存」写成：`free_ram_mb` 3
 - 正法三条：①凡是拿别人自报进度当判据的闸，先把被检物自己数一遍（尾 bar 计数；停牌票不进分母，它们本来就不该带新 bar）；②「尚在落地」是第三种答案，不是缺省判词——印出 `1673 of 5221` 且整句**不含**链会付费修的词（r1850 的 `stale`/`face missing`），否则任何人「修」一次就把毒面板固化下来；③源码一条行都读不到时仍按旧判词，**「看不见」不许读成「还没落地」**（r1311 族：沉默不是证据）。
 - 实锚：`scripts/divlowvol_panel_freshness.py`（`source_bar_coverage` + `LANDING_SHARE=0.95` + `PENDING_SOURCE` rc2），selftest 13/13（T7 部分落地 / T8 恰好 0.95 仍 STALE / T9 空源码仍 STALE 且 share=None），实弹 21:57 读数 1,673/5,221=32.0%、`run` 明写 rebuild declined；同轮对照观测：17 分钟只 +29 只 → 「今晚收齐再跑」这个计划本身不成立。
 - How：看到「X 声称 Y 已到位」，先问一句 Y 的落地件数是多少；看到「等它收齐再跑」，先量它收齐没有。
+
+
+## E-20261202-r2398 「complete」是单点陈述，不是连续性陈述
+
+- 症状：data/ths_ggzjl 采集器 status 面写 cutoff=2026-12-02, complete=true, rows=5218，CEO 页把它读成「供给面 12 条追平」。同一时刻盘上 19 个日历会话只有 16 片——2026-11-18 / 2026-11-23 / 2026-12-01 三天没有文件。两句话都对：complete 只陈述**最新那一个 bar 拉完了**，不陈述轴上有没有洞。
+- 这是 r2324 / r1788 族反过来的一面：那两轮是「面板不更新却自称新鲜」，这一面是「**新鲜是真的，连续性是假的**」——只查尾 bar 的守卫永远问不出这一问，因为它问的维度里根本没有「中间」。
+- 正法三条：①判连续的守卫必须以**外部日历**为尺，窗口=首片..自报 cutoff，逐会话点名缺日，禁用「文件数 / 最新日期」当代理；②「文件在」与「内容全」是两个缺陷，分开数（hole vs hollow，后者按中位行数一半挑截断片）；③缺尺子（日历读不到）必须判 UNMEASURABLE rc2——首版把无日历的 0 洞判成 CONTIGUOUS，被自检 L5 当场抓住。
+- 坑二：
+equired_session 在「收盘前」分支里共用了「不过滤」的写法，14:00 跑时把日历最后一天（未来日）当成应有会话。收盘前用 < today、收盘后用 <= today，两条分支各自过滤。
+- 实锚：scripts/ths_panel_landing.py（12 腿 selftest、
+un INCOMPLETE rc=3 点名三天、check CHECK OK rc=0、负控两态实跑 = 抹 holes→CHECK FAILED / 掰 digest→STALE），
+esults/ths_panel_landing.json。
+- How：看到任何 complete / done / 100% 旗标，先问它检验的是哪一维；再问读者拿它当哪一维用。两者不是同一个维度，就自己重新数一遍。
