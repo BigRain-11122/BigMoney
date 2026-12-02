@@ -5415,3 +5415,5 @@ ound_note 临时键已清（合并式工具不删键，手工定向删一个键�
 
 - 本地未达 origin commit 数 = 0（本轮提交后 push + ls-tree 自证）。
 - 下轮指针：①干净窗（contention rc0）时把本面接 (check, run) 链腿 + 冒烟腿 ②把「对照组同规则」这条方法写进 knowledge/METHODOLOGY_ASSETS.md（本轮共享面禁写，已留） ③9 例超长封板与 2026 归零这一格，若要当信号用须先写 prereg（出场轴=持有到 t+2 收盘，显式声明）再入池。
+
+**补记（2026-12-02T09:24+08:00）· 机器面观察（未动手，如实记）**：`schtasks /query /tn Bigmoney-IterationLoop` 显示 **登录状态=只使用交互方式（InteractiveToken）**，与「本机车道任务一律 S4U」律不一致（bm-b 2026-10-15 同族回归）。本轮**不重注册**：该任务此刻正在运行（模式=正在运行·上次运行 09:20:01），`/create /f` 有杀当前实例（=杀本会话）的风险，留给干净窗或值守窗处理。缓解面已在位：`HKCU\Console\%%Startup` 的 DelegationConsole/DelegationTerminal 均为 `{B23D10C0-…}` 经典控制台宿主（10-25 黑窗根修），因此本机当前不因 InteractiveToken 弹窗。另记：上次结果码 -2147020576（实例被终止类），与 5 分钟重叠实例并存（「如果还在运行停止」=已禁用）的形态一致。
