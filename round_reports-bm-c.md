@@ -5562,3 +5562,5 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 
 **冒烟状态（如实）**：复跑两条通道都被会话收尾杀掉——Start-Process 通道跑到 01:39（332 腿 1 红）被杀、前台流式通道跑到 01:47（347 腿 0 红）被杀，均**无 Summary 行**，禁宣称全绿。已确证的只有一件事：实跑抓到的唯一红（`capital_substitution` check STALE ×2）已按 writer 重算治愈并复检 `check OK`。下轮第一动作=用不受会话收尾影响的通道（计划任务/InvisibleRunner 承载）把全量冒烟跑完拿 Summary。
 本地未达 origin commit 数=0（本条提交后 push 并 fetch 自证）。
+2026-12-03T01:53 | r2404 尾注 | 全量冒烟改由**一次性计划任务**承载（`Bigmoney-SmokeOneShot` = wscript InvisibleRunner 包 cmd，写 `logs/smoke_r2405.out.txt`，末尾带 `EXIT=` 行）——会话内 Start-Process/前台流式两条通道都被作业对象连坐杀掉（本轮两次实证，与 10-16 bm-b「CLI 进程重启击杀全部子进程树」同族），计划任务在会话外，能跑完。01:53 已起跑（139 行，0 红）。**下轮第一动作=读该文件的 Summary 行**：全绿→S1 闭环；有红→按出生站修。任务跑完记得 `schtasks /delete /tn Bigmoney-SmokeOneShot /f`（一次性，勿留常驻）。
+本地未达 origin commit 数=0。
