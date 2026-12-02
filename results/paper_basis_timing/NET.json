@@ -1,0 +1,99 @@
+{
+ "face": "paper_basis_timing_net",
+ "question": "does the published carry leg equal what a holder of the same rule would have earned, or does the index beta eat it?",
+ "rule": {
+  "window": 250,
+  "min_obs": 60,
+  "weight": "clamp((80-percentile)/60,0,1)",
+  "cost_bp_side": 1.5,
+  "net_leg": "prev_w * futures close-to-close - turnover",
+  "carry_leg": "published paper_basis_timing marks (spread only)"
+ },
+ "evidence_cutoff": "2026-12-02",
+ "source": {
+  "ledger": "results/paper_basis_timing/LEDGER.json",
+  "state": "results/paper_basis_timing/STATE.json",
+  "page": "research/PAPER-BASIS-TIMING.md"
+ },
+ "control": {
+  "identity_max_abs": 6.938893903907228e-18,
+  "ledger_weight_mismatch": 0,
+  "ledger_carry_mismatch": 0
+ },
+ "products": {
+  "IC": {
+   "days": 2395,
+   "first": "2017-01-18",
+   "last": "2026-12-02",
+   "nav_net": 1.342823304976503,
+   "cum_net_pct": 34.282,
+   "cum_carry_pct": 160.533,
+   "ann_net_pct": 3.05,
+   "ann_carry_pct": 10.25,
+   "sharpe_net": 0.268,
+   "max_drawdown_pct": -27.66,
+   "days_in_market": 1863,
+   "avg_weight": 0.4967,
+   "years_net_pct": {
+    "2017": 3.41,
+    "2018": 1.4,
+    "2019": -2.75,
+    "2020": 18.83,
+    "2021": 13.31,
+    "2022": 6.49,
+    "2023": -6.45,
+    "2024": -10.21,
+    "2025": 24.81,
+    "2026": -6.65
+   },
+   "rolled_days": 22,
+   "always_on": {
+    "days": 2395,
+    "nav": 1.0725474031327287,
+    "cum_net_pct": 7.255,
+    "ann_net_pct": 0.72
+   },
+   "always_on_ann_net_pct": 0.72,
+   "delta_vs_always_on_pp": 2.33,
+   "verdict": {
+    "word": "TIMING_BEATS_ALWAYS_ON",
+    "why": "holder 3.05%/yr vs constant full weight 0.72%/yr (+2.33pp, clears the 1pp H1 margin)"
+   }
+  },
+  "IM": {
+   "days": 1057,
+   "first": "2022-07-25",
+   "last": "2026-12-02",
+   "nav_net": 1.0443393632271791,
+   "cum_net_pct": 4.434,
+   "cum_carry_pct": 48.59,
+   "ann_net_pct": 1.01,
+   "ann_carry_pct": 9.57,
+   "sharpe_net": 0.146,
+   "max_drawdown_pct": -31.89,
+   "days_in_market": 825,
+   "avg_weight": 0.529,
+   "years_net_pct": {
+    "2022": -0.36,
+    "2023": -4.9,
+    "2024": -9.61,
+    "2025": 30.26,
+    "2026": -3.91
+   },
+   "rolled_days": 18,
+   "always_on": {
+    "days": 1057,
+    "nav": 0.8958111721243136,
+    "cum_net_pct": -10.419,
+    "ann_net_pct": -2.51
+   },
+   "always_on_ann_net_pct": -2.51,
+   "delta_vs_always_on_pp": 3.52,
+   "verdict": {
+    "word": "TIMING_BEATS_ALWAYS_ON",
+    "why": "holder 1.01%/yr vs constant full weight -2.51%/yr (+3.52pp, clears the 1pp H1 margin)"
+   }
+  }
+ },
+ "generated": "2026-12-02T20:31:28+08:00"
+}
