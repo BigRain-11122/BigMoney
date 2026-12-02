@@ -5638,3 +5638,30 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 
 本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD）。孤儿面=0（py_faces=3 resident_servers=1）。同宿主竞争探针 rc0 CLEAN（single host pid=78900）。
 
+
+
+## 2026-12-03T07:2x+08:00 | r2411 | watermark verdict=GREEN（results/watermark_red.json red=false lane=healthy；集团 decisions.md origin 原字节 sha256 79e3083b85c1 == 自持水位 250,586B → 零新决策行；docs/orders.md d4b7304f0461/119,454B 未变 → 零新令；fleet/orders 120 件 vs ack 337 → 未回执 0；inbox 空）
+
+当前活：四张红面按各自写者重发（读者面 / 资本联盟 / 费率梯 / CEO 页），并把「上一轮被 silence-kill 后遗留的孤儿冒烟」这个真因说清楚
+最近实物：K:\Fluxgroup\FluxGroup\quant\bigmoney\docs\live_usage\LIVE-2026-12-03.md（07:1x 重发，账本 nav 0.996449 → 页上印 -3,551 元）+ results/capital_union_decision.json（ETF_BOOK_IS_THE_ONLY_ONE_THIS_ACCOUNT_CAN_OPEN_TODAY）+ results/etf_book_atlas_toll_ladder.json（5 rungs, break-even 2.233bp）
+下个里程碑：把「上一轮冒烟若仍在跑就复用其结果、不重起」写进轮首检查（窗 ≤48h）
+
+**本轮做了什么**
+
+① S1 冒烟不是我自己跑的：开工时 `python -m smoke_test`(pid 41468) 已在跑，`logs/smoke_progress.json` 显示 elapsed 1301s、348 腿 346 pass。查父进程链发现它的父(10776)已死——它是 **06:30 那轮 headless 被 SILENCE-KILL(06:55:49，root=30672，自称 descendants_killed=38 / 0 survivors) 时逃逸的孙进程**（Windows 上父死即 reparent，kill-tree 只按血缘走，于是漏掉）。等它跑完（27.8min，832 腿 828 pass / 4 fail）直接采用其结果，省掉一次重烧。
+
+② 四条红全部是「数据面代差」，不是代码错，逐条按各自写者重发：
+  - `etf_book_reader_faces` STALE（sheet -13182s）：跑它自己的 run → etf_book_production 52.8s / order run 44.3s / order card 1.1s → after: card +1420s、sheet +1465s，check rc0。
+  - `the book a person holds is priced in money (r1900)`：页 payload 的 book_nav=0.996448 停在 04:34，而账本 LEDGER.json 04:43 已更新到 0.9964494368 → 页印 -3,552、账本真值 -3,551。重发 `scripts/ceo_live_usage.py` 后 book_nav 0.996449、页上印 -3,551，一致。
+  - `capital_union_decision --check` STALE（union/carry_book/face_cutoffs 漂移）：无参重发布 → verdict=ETF_BOOK_IS_THE_ONLY_ONE_THIS_ACCOUNT_CAN_OPEN_TODAY（weakest_cutoff 2026-12-02），--check rc0。
+  - `toll-ladder verdict is recomputable from the arm faces`：源 phase_atlas 族前进而 ladder 面停在 12-02 21:05 → 重算 `etf_book_atlas_toll_ladder.py`（spread 7.38/6.14/4.815/3.57/3.49，break-even 2.233bp，spread@8bp 5.345 vs band 6.809，corr -1.0，buffer SINGLE_RUNG_CROSSING_IS_ONE_DRAW n_clearing=1），手工按源 per_cell 复算 spread 逐位相等。
+
+③ 链点名复验：`python Tools\s6_chain_bmc.py --round 2411 --only=etf_book_reader_faces,capital_union_decision,etf_book_atlas_toll_ladder,ceo_live_usage` → **4/4 rc0**，记录 results/_r2411bmc_s6_chain.only-capital_union_decision-ceo_live_usage+4-3cac8ea5.json。
+
+④ 顺带核出轮节拍病：Bigmoney-IterationLoop 每 5 分钟起一次（07:00/07:05/07:10…），而单轮实际耗时 >25min；round.lock 挡住后续轮是有效的（07:05/07:10 均无新 run 日志），但被 silence-kill 的轮会留下孤儿冒烟继续占 CPU 与改面，下一轮直接撞它。
+
+**验证证据**：冒烟 832 腿 828 pass 4 fail（旧态）；四条红逐条实跑 rc0（reader_faces check「ok reader faces newer than the family」/ LIVE-latest.md 含 -3,551 / capital_union --check「OK: face matches a fresh rebuild」/ toll ladder spread 逐位复算相等）；链 4/4 rc0；state round_no=2411；心跳 ts 2026-12-03T07:11:41+08:00、heartbeat_epoch_utc int、GPU 面按 nvidia-smi 重述 6.0 GB free / 16 GB。
+
+**剩余红（下轮指针）**：①轮首该先读 logs/smoke_progress.json：state=running 且 pid 活 → 等它/复用它，别重起冒烟（本轮手动做了一次，该焊进 iteration_loop 或轮提示）；②silence-kill 的 kill-tree 漏 reparent 后的孙进程（0 survivors 是假绿）——建议 kill 后补一条「命令行含 smoke_test|s6_chain 且父已死」的兜底扫描；③链全量 453 腿仍只跑到 119（06:58-07:01 那一批是死轮遗留的链），本轮只跑了点名 4 腿；④r2410 遗留：etf_book_buffer_floor/phase_atlas_arms/atlas_family rc2、regime_cap_breach_timeline rc3、bench_cmdty_impact_funding rc3、recovery_wait rc3、limitup_broken_board_w2_* rc3。
+
+本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD；本轮 commit 后待 push 自证）。孤儿面=0（py_faces=7，smoke 41468 在 27.8min 后自行完成退出）。同宿主竞争探针 rc0 CLEAN（single host pid=93348）。

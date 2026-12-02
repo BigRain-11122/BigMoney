@@ -1,21 +1,21 @@
 {
   "artifact": "capital_union_decision",
-  "evidence_cutoff": "2026-12-01",
+  "evidence_cutoff": "2026-12-02",
   "face_cutoffs": {
-    "carry_open_capital": "2026-12-01",
-    "etf_book_capacity_edge": "2026-12-01",
-    "etf_book_ticket_floor": "2026-12-01"
+    "carry_open_capital": "2026-12-02",
+    "etf_book_capacity_edge": "2026-12-02",
+    "etf_book_ticket_floor": "2026-12-02"
   },
   "lens_cny": 1000000.0,
   "etf_book": {
     "openable": true,
-    "one_lot_floor_cny": 14898.42,
-    "capital_multiple_vs_floor": 67.1,
+    "one_lot_floor_cny": 14967.02,
+    "capital_multiple_vs_floor": 66.8,
     "ticket_verdict": "TRADABLE_AT_1000000",
-    "capacity_reading_pct": 0.2118,
+    "capacity_reading_pct": 0.2137,
     "capacity_line_pct": 1.0,
-    "capital_at_line_today_cny": 4722073.02,
-    "headroom_cny": 3722073.0199999996,
+    "capital_at_line_today_cny": 4678791.78,
+    "headroom_cny": 3678791.7800000003,
     "capacity_verdict": "ABOVE_LINE_EVERY_SESSION",
     "sessions_measured": 60,
     "sessions_passing": 60
@@ -23,20 +23,20 @@
   "carry_book": {
     "openable": false,
     "cheapest_product": "IM",
-    "funding_cny": 1170495.38,
-    "short_cny": 170495.3799999999,
-    "short_pct": 0.1704953799999999,
-    "all_legs_funding_cny": 2345665.0,
+    "funding_cny": 1170280.62,
+    "short_cny": 170280.6200000001,
+    "short_pct": 0.1702806200000001,
+    "all_legs_funding_cny": 2349982.87,
     "executable_lots_total": 0,
     "decision": "WITHDRAW_FROM_TICKET"
   },
   "union": {
     "verdict": "ETF_BOOK_IS_THE_ONLY_ONE_THIS_ACCOUNT_CAN_OPEN_TODAY",
-    "both_books_best_day_cny": 5892568.399999999,
-    "both_books_median_day_cny": 6061640.38,
+    "both_books_best_day_cny": 5849072.4,
+    "both_books_median_day_cny": 6054219.24,
     "first_book_to_open": "etf_book"
   },
-  "sentence": "At 1,000,000 CNY the ETF book is open (one lot 14,898.42 CNY, 67.1x the floor) while the carry book prints 0 executable lot(s) and needs 1,170,495 CNY to open its cheapest leg (short 170,495 = 17.05%). Today's ETF capacity line sits at 4,722,073 CNY (reading 0.2118% of ADV against a 1.00% line), so this capital fits with 3,722,073 CNY of headroom on the best day of the last 60 sessions. Opening both at once needs 5,892,568 CNY on the best capacity day (6,061,640 on the median day).",
+  "sentence": "At 1,000,000 CNY the ETF book is open (one lot 14,967.02 CNY, 66.8x the floor) while the carry book prints 0 executable lot(s) and needs 1,170,281 CNY to open its cheapest leg (short 170,281 = 17.03%). Today's ETF capacity line sits at 4,678,792 CNY (reading 0.2137% of ADV against a 1.00% line), so this capital fits with 3,678,792 CNY of headroom on the best day of the last 60 sessions. Opening both at once needs 5,849,072 CNY on the best capacity day (6,054,219 on the median day).",
   "caveats": [
     "The ETF capacity reading is a 60-session ladder of 20-day median ADV, not an order-book measurement: it says how often this capital fits, not how much it costs to push.",
     "etf_book_ticket_floor is a whole-lot arithmetic face and its cutoff can lag the capacity face; every face's own cutoff is printed in face_cutoffs.",

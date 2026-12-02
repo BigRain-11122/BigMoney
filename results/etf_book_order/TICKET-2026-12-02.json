@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-02",
  "beta_target": 0.2,
- "generated": "2026-12-03T02:02:11+08:00",
+ "generated": "2026-12-03T07:06:00+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -512,24 +512,24 @@
    "spread_vs_tail_cny": -214.0,
    "spread_vs_window_cny": -4355.0,
    "book_rate": {
-    "pct": 1.7682,
-    "annual_cny": 10056.0,
+    "pct": 1.7677,
+    "annual_cny": 10053.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-02T18:32:14",
-    "book_cagr_without_pct": 11.45,
-    "book_cagr_with_pct": 12.03,
+    "asof": "2026-12-03T05:09:31",
+    "book_cagr_without_pct": 11.48,
+    "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
     "declared": {
-     "cagr_without_pct": 9.17,
-     "cagr_with_pct": 9.75,
-     "sharpe_with": 0.933,
+     "cagr_without_pct": 9.23,
+     "cagr_with_pct": 9.81,
+     "sharpe_with": 0.938,
      "maxdd_with_pct": -11.93,
      "lag": 1,
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
-    "declared_gap_pp": -2.28,
-    "gap_vs_spot_bp": -45.82,
-    "gap_vs_spot_cny": -2606.0,
+    "declared_gap_pp": -2.26,
+    "gap_vs_spot_bp": -45.77,
+    "gap_vs_spot_cny": -2603.0,
     "per_year_net_pct": {
      "2020": 2.335,
      "2021": 2.143,
@@ -540,7 +540,7 @@
      "2026": 1.064
     },
     "per_year_src": "etf_book_cash_vehicle.json",
-    "evidence_cutoff": "2026-12-01"
+    "evidence_cutoff": "2026-12-02"
    },
    "rolls_per_year": 243,
    "fee_bp_per_roll": 0.1,
@@ -551,7 +551,7 @@
   },
   "forward": {
    "verdict": "TWO_RATES",
-   "sentence": "从 2026-12-03（2026-12-02 之后的第一个交易日）到 2026-12-09（下一张单）共 **6 个日历天**：同一笔 ¥568,686 若利率停在 2026-12-02 的报价 1.31%，这段窗口**毛收** ¥122；这笔钱在这段窗口要逐交易日滚 **4 次**，每次佣金 0.1bp（≈ ¥6），共 **¥23**，所以按这个报价**入账 ¥100**（这段窗口年化 1.07%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥165，与**入账**数差 **70.15bp / ¥65**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 45.82bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
+   "sentence": "从 2026-12-03（2026-12-02 之后的第一个交易日）到 2026-12-09（下一张单）共 **6 个日历天**：同一笔 ¥568,686 若利率停在 2026-12-02 的报价 1.31%，这段窗口**毛收** ¥122；这笔钱在这段窗口要逐交易日滚 **4 次**，每次佣金 0.1bp（≈ ¥6），共 **¥23**，所以按这个报价**入账 ¥100**（这段窗口年化 1.07%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥165，与**入账**数差 **70.10bp / ¥65**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 45.77bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
    "start_session": "2026-12-03",
    "end_session": "2026-12-09",
    "calendar_days": 6,
@@ -571,10 +571,10 @@
    "fee_cny": 23.0,
    "fee_src": "scripts/etf_book_cash_ladder.py FEE_BP (one source for every rung)",
    "gap_cny": 65.0,
-   "gap_bp": 70.15,
-   "gap_bp_gross": 45.82,
+   "gap_bp": 70.1,
+   "gap_bp_gross": 45.77,
    "book": {
-    "pct": 1.7682,
+    "pct": 1.7677,
     "cny": 165.0,
     "source": "etf_book_idle_cash.json"
    }
@@ -588,7 +588,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-03 02:02:11",
+   "at": "2026-12-03 07:06:00",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -1646,7 +1646,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-03T02:02:11",
+  "generated": "2026-12-03T07:06:00",
   "evidence_cutoff": "2026-12-02",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1793,7 +1793,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-03T02:02:11",
+  "generated": "2026-12-03T07:06:00",
   "evidence_cutoff": "2026-12-02",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -2157,12 +2157,11 @@
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
   "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 4 different panels (0da5db6f, 612e4257, 706c06e0, 9845cbf8): per-cell deltas across worlds are world differences, not rule effects",
+  "detail": "11 faces priced 3 different panels (0da5db6f, 612e4257, 706c06e0): per-cell deltas across worlds are world differences, not rule effects",
   "panels": [
    "0da5db6fb52db845",
    "612e4257cd37fe8c",
-   "706c06e09a2cc87d",
-   "9845cbf8755906f4"
+   "706c06e09a2cc87d"
   ],
   "arms": 10,
   "evidence_cutoff": "2026-12-02",
@@ -2182,7 +2181,12 @@
     "faces": [
      "baseline",
      "buffer_k02",
-     "buffer_k05"
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40",
+     "cost05",
+     "cost20"
     ],
     "last": "2026-12-02",
     "bars": 5293,
@@ -2190,24 +2194,10 @@
     "bars_fewer_than_newest": 0
    },
    {
-    "digest": "9845cbf8755906f4",
-    "faces": [
-     "buffer_k10",
-     "buffer_k20"
-    ],
-    "last": "2026-11-30",
-    "bars": 5291,
-    "columns": 1647,
-    "bars_fewer_than_newest": 2
-   },
-   {
     "digest": "612e4257cd37fe8c",
     "faces": [
      "buffer_k05_cost20",
-     "buffer_k40",
-     "cost0",
-     "cost05",
-     "cost20"
+     "cost0"
     ],
     "last": "2026-11-27",
     "bars": 5290,
@@ -2228,28 +2218,23 @@
   "priced_same_panel": false,
   "comparable": [
    "buffer_k02",
-   "buffer_k05"
-  ],
-  "withheld": [
-   "buffer_k05_cost20",
+   "buffer_k05",
    "buffer_k10",
    "buffer_k20",
    "buffer_k40",
-   "cost0",
    "cost05",
-   "cost20",
+   "cost20"
+  ],
+  "withheld": [
+   "buffer_k05_cost20",
+   "cost0",
    "cost40"
   ],
   "cost_axis": {
    "readable": false,
    "withheld": [
     "buffer_k05_cost20",
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40",
     "cost0",
-    "cost05",
-    "cost20",
     "cost40"
    ],
    "arms": [
@@ -2273,20 +2258,20 @@
     },
     {
      "arm": "buffer_k10",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)"
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
@@ -2297,14 +2282,14 @@
     },
     {
      "arm": "cost05",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "5bp/side on the whole grid (half the production toll)"
     },
     {
      "arm": "cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
@@ -2443,25 +2428,18 @@
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
      "cost0",
-     "cost05",
-     "cost20",
-     "cost40",
-     "buffer_k05_cost20"
+     "cost40"
     ],
     "total": 11
    },
-   "detail": "the run itself left 4 panels across its own faces (0da5db6f, 612e4257, 706c06e0, 9845cbf8)",
+   "detail": "the run itself left 3 panels across its own faces (0da5db6f, 612e4257, 706c06e0)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-02T21:03:39+0800",
-   "elapsed_sec": 1083.9,
+   "generated": "2026-12-03T06:40:57+0800",
+   "elapsed_sec": 1079.9,
    "rebuilt": [
-    "base",
-    "buffer_k02",
-    "buffer_k05"
+    "cost05",
+    "cost20"
    ]
   },
   "floor_extrapolation": {
@@ -2666,9 +2644,9 @@
    "lens": "1M",
    "line_pct": 1.0,
    "latest": {
-    "bar": "2026-12-01",
-    "reading_pct": 0.2118,
-    "capacity_cny": 4722073.02,
+    "bar": "2026-12-02",
+    "reading_pct": 0.2137,
+    "capacity_cny": 4678791.78,
     "admits": true,
     "binding": "510980"
    },
@@ -2679,7 +2657,7 @@
    },
    "first_admit_year": 2016,
    "last_refuse_year": 2015,
-   "capacity_multiple": 7.84,
+   "capacity_multiple": 7.77,
    "capacity_multiple_years": [
     2015,
     2026
@@ -2687,8 +2665,8 @@
    "n_years_measured": 11,
    "n_admit": 10,
    "reproduces_published": true,
-   "evidence_cutoff": "2026-12-01",
-   "asof": "2026-12-02T16:05:38",
+   "evidence_cutoff": "2026-12-02",
+   "asof": "2026-12-03T05:12:45",
    "path": "results/etf_book_era_capacity.json"
   }
  },
@@ -2827,6 +2805,14 @@
     "nav_settled": 0.9952569003,
     "delta": 1.4966e-06,
     "reason": "published while the panel for that date was still gaining symbols"
+   },
+   {
+    "bar": "2026-12-01",
+    "ts": "2026-12-03T04:43:39+0800",
+    "nav_published": 0.994565338,
+    "nav_settled": 0.9945668336,
+    "delta": 1.4956e-06,
+    "reason": "published while the panel for that date was still gaining symbols"
    }
   ],
   "withdrawn": [
@@ -2851,7 +2837,8 @@
    "2026-11-24",
    "2026-11-26",
    "2026-11-27",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ],
   "bars_withdrawn": [
    "2026-11-02"

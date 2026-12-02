@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-03 05:36:33",
+ "ts": "2026-12-03 07:05:16",
  "evidence_cutoff": "2026-12-02",
  "feed_status": {
   "ticket_bar": "2026-12-02",
@@ -33,12 +33,11 @@
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
   "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 4 different panels (0da5db6f, 612e4257, 706c06e0, 9845cbf8): per-cell deltas across worlds are world differences, not rule effects",
+  "detail": "11 faces priced 3 different panels (0da5db6f, 612e4257, 706c06e0): per-cell deltas across worlds are world differences, not rule effects",
   "panels": [
    "0da5db6fb52db845",
    "612e4257cd37fe8c",
-   "706c06e09a2cc87d",
-   "9845cbf8755906f4"
+   "706c06e09a2cc87d"
   ],
   "arms": 10,
   "evidence_cutoff": "2026-12-02",
@@ -58,7 +57,12 @@
     "faces": [
      "baseline",
      "buffer_k02",
-     "buffer_k05"
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40",
+     "cost05",
+     "cost20"
     ],
     "last": "2026-12-02",
     "bars": 5293,
@@ -66,24 +70,10 @@
     "bars_fewer_than_newest": 0
    },
    {
-    "digest": "9845cbf8755906f4",
-    "faces": [
-     "buffer_k10",
-     "buffer_k20"
-    ],
-    "last": "2026-11-30",
-    "bars": 5291,
-    "columns": 1647,
-    "bars_fewer_than_newest": 2
-   },
-   {
     "digest": "612e4257cd37fe8c",
     "faces": [
      "buffer_k05_cost20",
-     "buffer_k40",
-     "cost0",
-     "cost05",
-     "cost20"
+     "cost0"
     ],
     "last": "2026-11-27",
     "bars": 5290,
@@ -104,28 +94,23 @@
   "priced_same_panel": false,
   "comparable": [
    "buffer_k02",
-   "buffer_k05"
-  ],
-  "withheld": [
-   "buffer_k05_cost20",
+   "buffer_k05",
    "buffer_k10",
    "buffer_k20",
    "buffer_k40",
-   "cost0",
    "cost05",
-   "cost20",
+   "cost20"
+  ],
+  "withheld": [
+   "buffer_k05_cost20",
+   "cost0",
    "cost40"
   ],
   "cost_axis": {
    "readable": false,
    "withheld": [
     "buffer_k05_cost20",
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40",
     "cost0",
-    "cost05",
-    "cost20",
     "cost40"
    ],
    "arms": [
@@ -149,20 +134,20 @@
     },
     {
      "arm": "buffer_k10",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)"
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
@@ -173,14 +158,14 @@
     },
     {
      "arm": "cost05",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "5bp/side on the whole grid (half the production toll)"
     },
     {
      "arm": "cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
@@ -319,25 +304,18 @@
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
      "cost0",
-     "cost05",
-     "cost20",
-     "cost40",
-     "buffer_k05_cost20"
+     "cost40"
     ],
     "total": 11
    },
-   "detail": "the run itself left 4 panels across its own faces (0da5db6f, 612e4257, 706c06e0, 9845cbf8)",
+   "detail": "the run itself left 3 panels across its own faces (0da5db6f, 612e4257, 706c06e0)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-02T21:03:39+0800",
-   "elapsed_sec": 1083.9,
+   "generated": "2026-12-03T06:40:57+0800",
+   "elapsed_sec": 1079.9,
    "rebuilt": [
-    "base",
-    "buffer_k02",
-    "buffer_k05"
+    "cost05",
+    "cost20"
    ]
   },
   "floor_extrapolation": {
