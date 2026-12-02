@@ -1123,8 +1123,19 @@
    "decides": "whether Y4 can carry an adoption decision at all. If a scale-free denominator puts every phase on one side, the gate has a real answer and the UNADJUDICABLE_PHASE sentence can be retired; if the phases still straddle the line, the concentration question is genuinely undecidable on this book and the adoption argument has to rest on the other checks.",
    "data_ready": "data/daily + data/futures_daily panels on disk; the per-phase rows of results/etf_book_phase_depth.json are the control; cost = repricing the adopted arm on 40 starts (~120 engine passes)",
    "raised_by": "r2392: Y4's denominator is the book's own total return, so the ratio ranks phases by how little they earned (rho=-0.755 over 40 starts, p=5e-05); the open question is whether a scale-free denominator has an answer at all",
-   "status": "queued",
-   "queued_at": "2026-12-02T20:11:06+08:00"
+   "status": "answered",
+   "queued_at": "2026-12-02T20:11:06+08:00",
+   "answered_at": "2026-12-02T21:10:02+08:00",
+   "answered_by": "r2394 bm-c",
+   "answer_pointer": "results/etf_book_y4_denominator.json + research/ETF_BOOK_Y4_DENOMINATOR.md (QA qa/etf-book-y4-denominator-r2394.md)"
+  },
+  {
+   "id": "basis_timing_timing_vs_exposure",
+   "status": "answered",
+   "question": "已发布的基差择时比「满仓常驻」好，这只是因为它平均只拿一半仓位吗？补两条对照——同平均仓位死拿、以及把权重序列按日轮换 1..250 天（分布保留、只破对齐）——四腿各自是否仍站得住？",
+   "answer": "IF +6.20% vs 1.48%（+4.72pp，移位 p=0.008）、IH +5.07% vs 1.42%（+3.65pp，p=0.056）两条腿过判；IC +3.05% vs 1.04%（+2.01pp，p=0.416）与 IM +1.01% vs -0.29%（+1.30pp，p=0.552）只是减仓，挑日子的信息量测不出来。当年过判的 IC/IM 恰是扛不住对照的两条。",
+   "evidence": "results/basis_timing_control/CONTROL.json · research/BASIS-TIMING-CONTROL.md · qa/basis-timing-control-r2399.md",
+   "round": "r2399 bm-c"
   }
  ]
 }
