@@ -65,6 +65,24 @@ MAX_ENTRY_LAG_SESSIONS = 10
 VOL_LOOKBACK = 60
 VOL_MIN_OBS = 20
 
+# The investable ruler (r2390): the company's own DIV_LOWVOL_P1 sleeve is two
+# dividend ETFs {512890, 510880} that a reader can buy on a phone.  Beating an
+# *uninvestable* ruler (5,213 equal-weighted stocks, or the low-vol half of them)
+# is not the same as beating what the reader could have owned instead.  The pair's
+# price face carries no distributions, so this ruler understates its own return --
+# the excess over it is an upper bound, and the page has to say so.
+DAILY_DIR = os.path.join(ROOT, "data", "daily")
+# (file stem, split date): 512890 split 1:2 on 2021-10-25 and the corpus is
+# unadjusted (DIV_LOWVOL_P1 section 2.3 froze that event), so earlier bars halve.
+PAIR_LEGS = (("sh512890", "2021-10-25"), ("sh510880", None))
+
+# A bar the collector is still filling is not a bar somebody could have traded,
+# and it is not evidence that a name was unbuyable (r2390: 19 of 20 names read as
+# unbuyable while the panel's last bar existed for one symbol).  The collector's
+# own settled dict cannot answer this -- `settled_no_new` only lists symbols that
+# settled with NO new bar -- so the face measures the bar's fill itself.
+PARTIAL_BAR_RATIO = 0.5
+
 COST_SOURCE = ("knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed "
                "per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer "
                "both sides, +5bp stamp tax sell-side only)")
@@ -210,6 +228,83 @@ def lowvol_half_bench(panel, as_of, entry, cutoff, dates,
                     "the low-vol half has no symbol priced on both bars")}
 
 
+def _leg_window(bars, entry, cutoff, dates, max_lag=MAX_ENTRY_LAG_SESSIONS):
+    """(entry_date, exit_date, ret) for one leg, on the sleeve's own date axis.
+
+    Both legs are priced over the same window the sleeve was priced over, and the
+    same fill window applies, so the comparison is a window comparison and not a
+    "pick the friendliest bar" exercise.
+    """
+    i0 = next((i for i, d in enumerate(dates) if d >= entry), None)
+    if i0 is None:
+        return None, None, None
+    e = None
+    for i in range(i0, min(i0 + max_lag + 1, len(dates))):
+        if dates[i] in bars:
+            e = dates[i]
+            break
+    if e is None:
+        return None, None, None
+    x = None
+    for d in reversed(dates):
+        if d <= cutoff and d in bars:
+            x = d
+            break
+    if x is None or x < e:
+        return None, None, None
+    p0, p1 = bars[e], bars[x]
+    if not p0 or p0 <= 0:
+        return None, None, None
+    return e, x, p1 / p0 - 1.0
+
+
+def etf_pair_bench(entry, cutoff, dates, daily_dir=None, legs=None):
+    """Equal weight of the dividend pair the company itself pre-registered.
+
+    The all-market and low-vol-half rulers are both impossible to own (thousands
+    of names), so a sleeve can beat them while still losing to the two ETFs on the
+    reader's phone.  This is that ruler.  Both legs must be priced on the same
+    window; a half-priced pair is reported unmeasurable, never as a one-legged
+    return dressed up as a pair.
+    """
+    daily_dir = daily_dir or DAILY_DIR
+    legs = PAIR_LEGS if legs is None else legs
+    priced, why = [], []
+    for stem, split_from in legs:
+        bars = _read_bars(os.path.join(daily_dir, stem + ".csv"))
+        if not bars:
+            why.append("%s: data/daily has no readable daily file" % stem)
+            continue
+        adjusted = False
+        if split_from and any(d < split_from for d in bars):
+            bars = {d: (p * 0.5 if d < split_from else p) for d, p in bars.items()}
+            adjusted = True
+        e, x, r = _leg_window(bars, entry, cutoff, dates)
+        if r is None:
+            why.append("%s: cannot be entered or exited inside the window" % stem)
+            continue
+        priced.append({"leg": stem, "entry": e, "exit": x,
+                       "ret_pct": round(r * 100.0, 4),
+                       "split_adjusted": adjusted})
+    sessions = len([d for d in dates if entry <= d <= cutoff])
+    out = {"what": ("dividend pair 50/50 equal weight (512890+510880, the instrument pair "
+                    "frozen by DIV_LOWVOL_P1), same entry/mark window"),
+           "n_legs": len(priced), "legs": priced, "sessions": sessions,
+           "ret_pct": None, "why": None}
+    if len(priced) != len(legs):
+        out["why"] = "; ".join(why) or "neither leg is priced on both window ends"
+        return out
+    out["ret_pct"] = round(sum(l["ret_pct"] for l in priced) / float(len(priced)), 4)
+    return out
+
+
+def _bar_coverage(panel, date, prev_date=None):
+    """(symbols with a bar on `date`, symbols with a bar on `prev_date`)."""
+    n = sum(1 for bars in panel.values() if date in bars)
+    m = sum(1 for bars in panel.values() if prev_date in bars) if prev_date else n
+    return n, m
+
+
 def _read_bars(path):
     """date -> (close) for one symbol file, in file order (already ascending)."""
     bars = {}
@@ -310,6 +405,8 @@ def _awaiting_face(picks, as_of, cutoff, dates):
         "n_measured": 0,
         "n_unbuyable": 0,
         "unbuyable": [],
+        "panel_bar_coverage": None,
+        "provisional_window": False,
         "n_measured_to_earlier_bar": 0,
         "measured_to_earlier_bar": [],
         "weights_sum": round(sum(float(h.get("weight") or 0.0) for h in holdings), 6),
@@ -330,6 +427,17 @@ def _awaiting_face(picks, as_of, cutoff, dates):
             "why": "no window has opened yet, so no style return exists",
         },
         "style_excess_pp": None,
+        "etf_pair_benchmark": {
+            "what": ("dividend pair 50/50 equal weight (512890+510880, the instrument pair "
+                     "frozen by DIV_LOWVOL_P1)"),
+            "n_legs": 0,
+            "legs": [],
+            "ret_pct": None,
+            "sessions": 0,
+            "why": "no window has opened yet, so no pair return exists",
+        },
+        "etf_pair_excess_pp": None,
+        "etf_pair_excess_net_pp": None,
         "cost": cost_block(picks, holdings),
         "portfolio_ret_net_pct": None,
         "excess_net_pp": None,
@@ -404,7 +512,7 @@ def list_gap_note(as_of, next_due, panel_last, newer=None):
             "no month-start has passed since publication (cutoff %s)" % panel_last)
 
 
-def build(picks_path=PICKS, per_dir=PER, cutoff=None):
+def build(picks_path=PICKS, per_dir=PER, cutoff=None, progress_path=None):
     with io.open(picks_path, encoding="utf-8") as fh:
         picks = json.load(fh)
     panel = load_panel(per_dir)
@@ -463,6 +571,9 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
     # sort earned this" is impossible against the all-market benchmark alone.
     style_bench = lowvol_half_bench(panel, as_of, entry, cutoff, dates)
 
+    # Third ruler and the only investable one: the pair a reader can buy today.
+    pair_bench = etf_pair_bench(entry, cutoff, dates)
+
     # The rule fires monthly on month-start; name the gap if a month-start has
     # passed since publication without a new list.
     month_starts = [d for i, d in enumerate(dates)
@@ -487,6 +598,15 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
     cost = cost_block(picks, holdings)
     port_net = port * 100.0 - cost["drag_pct"]
 
+    # Is the last bar still being filled?  Measured, not asked: if the cutoff bar
+    # exists for far fewer symbols than the bar before it, the day has not arrived
+    # yet and every "no bar" below is about the collector, not about the market.
+    prev_date = dates[-2] if len(dates) > 1 else None
+    cov_n, cov_prev = _bar_coverage(panel, cutoff, prev_date)
+    provisional = bool(prev_date) and cov_n < PARTIAL_BAR_RATIO * cov_prev
+    coverage = {"bar": cutoff, "n_symbols": cov_n,
+                "prev_bar": prev_date, "n_symbols_prev": cov_prev}
+
     out = {
         "face": "DIVLOWVOL-LIVE-TRACK",
         "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
@@ -503,6 +623,8 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
         "n_measured": len(scored),
         "n_unbuyable": len(missing),
         "unbuyable": missing,
+        "panel_bar_coverage": coverage,
+        "provisional_window": provisional,
         "n_measured_to_earlier_bar": len(partial),
         "measured_to_earlier_bar": partial,
         "weights_sum": round(w_total, 6),
@@ -516,11 +638,16 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
         "style_benchmark": style_bench,
         "style_excess_pp": (round((port - style_bench["ret_pct"] / 100.0) * 100.0, 4)
                             if style_bench.get("ret_pct") is not None else None),
+        "etf_pair_benchmark": pair_bench,
+        "etf_pair_excess_pp": (round(port * 100.0 - pair_bench["ret_pct"], 4)
+                               if pair_bench.get("ret_pct") is not None else None),
         "cost": cost,
         "portfolio_ret_net_pct": round(port_net, 4),
         "excess_net_pp": (round(port_net - bench * 100.0, 4) if bench is not None else None),
         "style_excess_net_pp": (round(port_net - style_bench["ret_pct"], 4)
                                 if style_bench.get("ret_pct") is not None else None),
+        "etf_pair_excess_net_pp": (round(port_net - pair_bench["ret_pct"], 4)
+                                   if pair_bench.get("ret_pct") is not None else None),
         "best": ({"code": best["code"], "ret_pct": best["ret_pct"]} if best else None),
         "worst": ({"code": worst["code"], "ret_pct": worst["ret_pct"]} if worst else None),
         "list_age": {
@@ -538,6 +665,10 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
             "cost": ("charged on the sleeve only (the two rulers stay gross, so the net "
                      "excess is the conservative reading); per-side rates from "
                      "knowledge.cost_spec routed per symbol -- see the `cost` block"),
+            "etf_pair": ("the only ruler the reader can actually buy: 512890+510880 equal "
+                         "weight, the pair frozen by DIV_LOWVOL_P1. Its price face carries "
+                         "no distributions, so its return is a lower bound and the excess "
+                         "over it is an upper bound -- discount it accordingly"),
         },
         "rows": rows,
     }
@@ -575,6 +706,7 @@ def render_md(face):
             "它之后没有任何 bar 可以定价。" % (face["list_as_of"], face["cutoff"]),
             "- 进场口径是「名单公布后的第一根 bar」（不能拿自己公布当天的收盘价进场），"
             "下一根 bar 一落地，本页自动变成实绩读数。",
+            "- 第三条尺子**能直接买到的对**（512890+510880 等权）同样还没开跑，所以这一页不印它。",
             "",
             "## 口径（读数字前先读这段）",
             "",
@@ -607,6 +739,23 @@ def render_md(face):
     if (not degenerate) and style_ret is not None and (face.get("window_sessions") or 0) < 10:
         style_line += ("　窗口只有 %d 根 bar：这两个数只说明「这段哪一类跌得少」，"
                        "不是选股能力的判决。" % face["window_sessions"])
+    # Third ruler: the pair the reader could actually buy instead.  Beating two
+    # uninvestable rulers is not the same as beating two ETFs on a phone.
+    pair = face.get("etf_pair_benchmark") or {}
+    pair_ret = pair.get("ret_pct")
+    if degenerate:
+        pair_line = ("- **能直接买到的对**（512890+510880 等权）同样只在同一根 bar 上买与标，"
+                     "此刻没有间隔可报。")
+    elif pair_ret is not None:
+        pair_line = (
+            "- 同一窗口里**能直接买到的对**（512890+510880 等权，公司自己 P1 冻结的器械对）是 "
+            "**%+.2f%%** → 相对它的超额 **%+.2fpp**（毛）/ **%+.2fpp**（扣成本）。"
+            "这个对的价面不含分红，所以它的收益是下界、这条超额是**上界**——要打折读。"
+            % (pair_ret, face.get("etf_pair_excess_pp") or 0.0,
+               face.get("etf_pair_excess_net_pp") or 0.0))
+    else:
+        pair_line = ("- **能直接买到的对这次不可测**：%s（不拿半条腿冒充一对）。"
+                     % (pair.get("why") or "no reason recorded"))
     # Cost line: the sleeve's own bill, named with the legs it was charged on.  The
     # old caliber said "no cost applied" -- true of the readout, false of the reader
     # who follows the list.
@@ -616,7 +765,7 @@ def render_md(face):
             "- 这一代名单换掉 **%d 只 / %d 只**（卖出 %.0f%%、买入 %.0f%%）：单边买 "
             "**%.2fbp**、卖 **%.2fbp**（含 5bp 印花税，只收卖出侧）→ 这次换仓的成本是 "
             "**%.2fbp = %.2fpp**；扣完成本这段是 **%+.2f%%**，对全市场 **%+.2fpp**、"
-            "对低波半区 **%+.2fpp**（两条尺子都没扣成本，所以这两个超额是保守读数）。"
+            "对低波半区 **%+.2fpp**（三条尺子都没扣成本，所以这些超额是保守读数）。"
             % (cost.get("n_sold") or 0, cost.get("n_held") or face["n_picks"],
                (cost.get("sold_weight") or 0.0) * 100, (cost.get("bought_weight") or 0.0) * 100,
                cost.get("per_side_buy_bp") or 0.0, cost.get("per_side_sell_bp") or 0.0,
@@ -650,11 +799,19 @@ def render_md(face):
         ("> 机械读数（零判据零记账）· 名单 as_of **%s** · 进场 **%s** · 出场 **%s**（%d 个交易日）"
          % (face["list_as_of"], face["entry_bar"], face["cutoff"], face["window_sessions"])),
         "",
+        "\u26a0 **%s \u8fd9\u4e00\u5929\u9762\u677f\u8fd8\u5728\u957f**\uff1a\u8fd9\u6839 bar \u53ea\u6709 %d \u53ea\u80a1\u7968\u6709\u4ef7"
+        "\uff08\u524d\u4e00\u6839 %d \u53ea\uff09\uff0c\u672c\u9875\u7684\u6570\u5b57\u662f\u534a\u6210\u54c1\u3001\u4e0d\u662f\u8bfb\u6570\u3002"
+        % (face["cutoff"], (face.get("panel_bar_coverage") or {}).get("n_symbols"),
+           (face.get("panel_bar_coverage") or {}).get("n_symbols_prev"))
+        if face.get("provisional_window") else "",
+        "",
         "## 一句话",
         "",
         headline,
         "",
         style_line,
+        "",
+        pair_line,
         "",
         cost_line,
         "",
@@ -665,8 +822,11 @@ def render_md(face):
     ]
     for row in sorted(face["rows"], key=lambda r: (r["ret_pct"] is None, -(r["ret_pct"] or 0))):
         if row["ret_pct"] is None:
-            lines.append("| %s | %.1f%% | — | — | 买不到（窗口内无价） |"
-                         % (row["code"], row["weight"] * 100))
+            lines.append("| %s | %.1f%% | — | — | %s |"
+                         % (row["code"], row["weight"] * 100,
+                            "面板还没有这一天的 bar"
+                            if face.get("provisional_window")
+                            else "买不到（窗口内无价）"))
         else:
             lines.append("| %s | %.1f%% | %s | %s | %+.2f%% |"
                          % (row["code"], row["weight"] * 100, row["entry"], row["exit"], row["ret_pct"]))
@@ -711,7 +871,9 @@ def _payload(face):
     accepted) instead of being part of the byte-identical core.
     """
     drop = {"benchmark", "excess_pp", "style_benchmark", "style_excess_pp",
-            "excess_net_pp", "style_excess_net_pp"}
+            "excess_net_pp", "style_excess_net_pp",
+            "etf_pair_benchmark", "etf_pair_excess_pp", "etf_pair_excess_net_pp",
+            "panel_bar_coverage"}
     return json.dumps({k: v for k, v in face.items() if k not in drop},
                       ensure_ascii=False, sort_keys=True)
 
@@ -775,6 +937,22 @@ def cmd_check(face):
                        % (pub_style.get("n_screened"),
                           face["style_benchmark"].get("n_screened"),
                           pub_style.get("n"), face["style_benchmark"].get("n")))
+    # the coverage count moves because the collector is writing the very bar it
+    # counts: name the movement instead of judging it (r1861 "the face is moving"
+    # is not "the face is wrong").
+    pub_cov = published.get("panel_bar_coverage") or {}
+    der_cov = face.get("panel_bar_coverage") or {}
+    if pub_cov.get("n_symbols") != der_cov.get("n_symbols"):
+        bench_note += (" COVERAGE_MOVED %s->%s of %s"
+                       % (pub_cov.get("n_symbols"), der_cov.get("n_symbols"),
+                          der_cov.get("n_symbols_prev")))
+    pub_pair = published.get("etf_pair_benchmark") or {}
+    if face.get("status") != "AWAITING_FIRST_BAR" and \
+            pub_pair.get("ret_pct") != face["etf_pair_benchmark"].get("ret_pct"):
+        # a leg file can be extended between run and check; name the movement
+        bench_note += (" ETF_PAIR_MOVED ret %s->%s"
+                       % (pub_pair.get("ret_pct"),
+                          face["etf_pair_benchmark"].get("ret_pct")))
     if face.get("status") == "AWAITING_FIRST_BAR":
         # r2323: no numbers exist yet, so the settled sentence must not try to print one
         print("CHECK_OK %s awaiting first bar after as_of %s (cutoff %s, %d names)%s"
@@ -1008,6 +1186,68 @@ def _selftest():
         and ("%.2fbp" % rf["cost"]["drag_bp"]) in render_md(rf), render_md(rf)[:120])
     leg("a dead-on waiting page prints the cost basis without any signed return",
         "印花税" in render_md(af) and "%+" not in render_md(af), render_md(af)[:80])
+
+    # --- investable ruler (r2390): the pair the reader could actually own ---
+    pd_dir = os.path.join(tmp, "daily")
+    os.makedirs(pd_dir, exist_ok=True)
+    pair_dates = ["2021-10-21", "2021-10-22", "2021-10-25", "2021-10-26"]
+    hdr = "date,open,high,low,close,volume,amount\n"
+    with io.open(os.path.join(pd_dir, "sh510880.csv"), "w", encoding="utf-8",
+                 newline="\n") as fh:
+        fh.write(hdr)
+        for d, p in zip(pair_dates, (100.0, 101.0, 102.0, 103.0)):
+            fh.write("%s,%.4f,%.4f,%.4f,%.4f,1,1\n" % (d, p, p, p, p))
+    with io.open(os.path.join(pd_dir, "sh512890.csv"), "w", encoding="utf-8",
+                 newline="\n") as fh:
+        fh.write(hdr)
+        for d, p in zip(pair_dates, (1.6390, 1.6300, 0.8010, 0.8000)):
+            fh.write("%s,%.4f,%.4f,%.4f,%.4f,1,1\n" % (d, p, p, p, p))
+    pb = etf_pair_bench(pair_dates[0], pair_dates[2], pair_dates, daily_dir=pd_dir)
+    exp_l1 = (0.8010 / (1.6390 * 0.5) - 1.0) * 100.0
+    exp_l2 = (102.0 / 100.0 - 1.0) * 100.0
+    leg("the pair ruler halves the pre-split leg so a 1:2 split is not read as a -51% day",
+        pb["n_legs"] == 2 and pb["legs"][0]["split_adjusted"] is True
+        and abs(pb["legs"][0]["ret_pct"] - exp_l1) < 5e-3
+        and abs(pb["ret_pct"] - (exp_l1 + exp_l2) / 2.0) < 5e-3, pb)
+    pb_cut = etf_pair_bench(pair_dates[0], pair_dates[1], pair_dates, daily_dir=pd_dir)
+    leg("the pair ruler prices to the cutoff bar, not to the newest bar on disk",
+        abs(pb_cut["legs"][0]["ret_pct"] - ((1.6300 / 1.6390) - 1.0) * 100.0) < 5e-3
+        and pb_cut["legs"][0]["exit"] == pair_dates[1], pb_cut["legs"])
+    pb_none = etf_pair_bench(pair_dates[0], pair_dates[2], pair_dates,
+                             daily_dir=os.path.join(tmp, "no_daily"))
+    leg("an unreadable leg makes the pair unmeasurable with a reason, never a one-legged number",
+        pb_none["ret_pct"] is None and pb_none["n_legs"] == 0 and bool(pb_none["why"]), pb_none)
+    leg("the page names the buyable pair and says its excess is an upper bound",
+        ("512890" in render_md(face))
+        and ("\u4e0a\u754c" in render_md(face) or "\u4e0d\u53ef\u6d4b" in render_md(face)),
+        face["etf_pair_benchmark"])
+    leg("the awaiting page says the buyable pair has not started either",
+        "\u80fd\u76f4\u63a5\u4e70\u5230\u7684\u5bf9" in render_md(af)
+        and "%+" not in render_md(af), render_md(af)[:80])
+
+    # --- half-filled panel (r2390) ---
+    leg("bar coverage counts symbols, not bars",
+        _bar_coverage({"A": {"d1": 1, "d2": 2}, "B": {"d1": 1}}, "d2", "d1") == (1, 2))
+    per_half = os.path.join(tmp, "per_half")
+    os.makedirs(per_half, exist_ok=True)
+    for code in ("A", "B", "C", "D"):
+        with io.open(os.path.join(per_half, code + ".csv"), "w", encoding="utf-8",
+                     newline="\n") as fh:
+            fh.write("date,open,high,low,close,volume,amount\n")
+            for i, d in enumerate(dates):
+                if code != "A" and i >= len(dates) - 1:
+                    continue
+                px = 10.0 + i
+                fh.write("%s,%.4f,%.4f,%.4f,%.4f,1,1\n" % (d, px, px, px, px))
+    pf, _pd = build(picks_path, per_half, cutoff=dates[-1])
+    pg, _pgd = build(picks_path, per_half, cutoff=dates[-4])
+    leg("a last bar that only one symbol has is labelled provisional, a full one is not",
+        pf["provisional_window"] is True and pg["provisional_window"] is False
+        and pf["panel_bar_coverage"]["n_symbols"] == 1, (pf["panel_bar_coverage"],
+                                                         pf["provisional_window"]))
+    leg("a name with no bar reads 'the panel is still growing', not 'unbuyable'",
+        "\u9762\u677f\u8fd8\u5728\u957f" in render_md(pf)
+        and "\u4e70\u4e0d\u5230" not in render_md(pf), render_md(pf)[:120])
 
     shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(legs))
