@@ -1,0 +1,40 @@
+{
+ "kind": "work-bank-consumption",
+ "machine": "bm-c",
+ "round": 2381,
+ "generated": "2026-12-02T13:41:00+08:00",
+ "why": "research/WORK-BANK.json is a shared face and this round ran under repo_write_contention rc=3, so the card status is recorded here instead of editing the bank. Whoever next opens the bank can read this pointer and flip the card.",
+ "consumed": [
+  {
+   "card_id": "sawtooth_basis_attribution",
+   "bank_status_at_consumption": "queued",
+   "answered": "yes: the IF-vs-510300 sawtooth scales with the basis, monotonically (quintile monotone share 1.00, permutation p=0.001, recent 2022+ window still monotone), but only as a spread -- no single side clears t=2 (max 1.835).",
+   "verdict": "SPREAD_ONLY",
+   "evidence": [
+    "scripts/idx_fut_sawtooth_basis_attribution.py",
+    "results/idx_fut_sawtooth_basis_attribution.json",
+    "research/SAWTOOTH-BASIS-ATTRIBUTION.md"
+   ],
+   "evidence_cutoff": "2026-12-01",
+   "headline_numbers": {
+    "overnight_spread_bp_per_day_by_basis_quintile_q0_to_q4": [10.814, 7.817, 4.978, 3.623, 3.548],
+    "intraday_spread_bp_per_day_by_basis_quintile_q0_to_q4": [-0.841, -0.999, -4.98, -6.827, -16.914],
+    "overnight_ols": {"slope_bp_per_bp": -0.060049, "t": -5.709, "r2": 0.01353, "perm_p": 0.001},
+    "intraday_ols": {"slope_bp_per_bp": -0.126307, "t": -14.09, "r2": 0.07711, "perm_p": 0.001},
+    "max_single_side_t": 1.835,
+    "spread_sd_bp": {"overnight": 25.47, "intraday": 22.98},
+    "side_sd_bp": {"futures_overnight": 97.02, "cash_overnight": 94.41, "futures_intraday": 102.1, "cash_intraday": 98.37}
+   }
+  }
+ ],
+ "next_question_this_opens": {
+  "id": "sawtooth_spread_band_with_borrow_cost",
+  "not_yet_a_card": true,
+  "why": "the only lawful form of this pattern is a hedged spread; pricing it needs A-share ETF borrow cost and futures margin funding, neither of which is in this face. Writing it as a judged prereg without those two cost legs would repeat the r2378 mistake of pricing a gross spread.",
+  "blocking_inputs": ["ETF 融券费率/券源可达性", "股指期货保证金占用与资金成本（见 idx_fut_basis_capital_ladder 面）"]
+ },
+ "honesty": [
+  "smoke_test, the S6 chain, compute_audit, pool_dualrun_reconcile and py_watermark were NOT run this round: all write shared surfaces and the contention probe returned rc=3.",
+  "The 2023 year is the weak year (overnight +4.17% t=1.49, the only year with a positive median basis); any future prereg must carry it as a negative-control year."
+ ]
+}

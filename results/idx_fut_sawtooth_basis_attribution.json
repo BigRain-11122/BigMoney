@@ -1,0 +1,498 @@
+{
+ "generated": "2026-12-02T13:36:35+08:00",
+ "machine": "bm-c",
+ "kind": "attribution",
+ "evidence_cutoff": "2026-12-01",
+ "question": "does the IF-vs-510300 overnight/intraday sawtooth scale with the basis it starts from? (WORK-BANK sawtooth_basis_attribution)",
+ "not_a_repeat_of": "scripts/fut_overnight_intraday_split.py (r2378) found the sawtooth; this face prices whether the discount explains it",
+ "method": {
+  "legs": "d_gap = futures overnight - cash overnight; d_intra = futures intraday - cash intraday",
+  "basis_at_leg_start": "overnight leg uses close_{t-1} basis, intraday leg uses open_t basis -- NOT the same-day close for both",
+  "basis_unit": "bp, futures/cash - 1 (negative = futures discount)",
+  "buckets": "5 quintiles of the leg's own basis",
+  "null": "1000 shuffles of the basis vector",
+  "recent_window_years": 5
+ },
+ "pairs": {
+  "IF_vs_510300": {
+   "aligned_bars": 2379,
+   "roll_bars_dropped": 16,
+   "usable_bars": 2378,
+   "first": "2017-01-18",
+   "last": "2026-12-01",
+   "basis_close_mean_bp": -30.374,
+   "basis_close_median_bp": -18.612,
+   "legs": {
+    "overnight_leg": {
+     "basis_column": "b_close_lag",
+     "ols": {
+      "slope_bp_per_bp": -0.060049,
+      "t": -5.709,
+      "r2": 0.01353,
+      "n": 2378
+     },
+     "perm_p": 0.001,
+     "quintiles": [
+      {
+       "bucket": 0,
+       "basis_mean_bp": -107.793,
+       "basis_min_bp": -292.977,
+       "basis_max_bp": -63.958,
+       "n": 476,
+       "leg_ann_pct": 30.099,
+       "leg_t": 10.556,
+       "leg_mean_bp": 10.814,
+       "futures_mean_bp": 7.215,
+       "futures_ann_pct": 18.6283,
+       "futures_sd_bp": 65.408,
+       "cash_mean_bp": -3.599,
+       "cash_ann_pct": -8.8021,
+       "cash_sd_bp": 59.636
+      },
+      {
+       "bucket": 1,
+       "basis_mean_bp": -45.313,
+       "basis_min_bp": -63.685,
+       "basis_max_bp": -30.41,
+       "n": 475,
+       "leg_ann_pct": 20.9158,
+       "leg_t": 6.912,
+       "leg_mean_bp": 7.817,
+       "futures_mean_bp": 1.654,
+       "futures_ann_pct": 3.5088,
+       "futures_sd_bp": 68.524,
+       "cash_mean_bp": -6.163,
+       "cash_ann_pct": -14.3102,
+       "cash_sd_bp": 56.909
+      },
+      {
+       "bucket": 2,
+       "basis_mean_bp": -19.136,
+       "basis_min_bp": -30.309,
+       "basis_max_bp": -9.788,
+       "n": 476,
+       "leg_ann_pct": 12.8067,
+       "leg_t": 3.932,
+       "leg_mean_bp": 4.978,
+       "futures_mean_bp": -0.786,
+       "futures_ann_pct": -2.6242,
+       "futures_sd_bp": 78.019,
+       "cash_mean_bp": -5.764,
+       "cash_ann_pct": -13.6754,
+       "cash_sd_bp": 72.157
+      },
+      {
+       "bucket": 3,
+       "basis_mean_bp": -0.913,
+       "basis_min_bp": -9.774,
+       "basis_max_bp": 7.433,
+       "n": 475,
+       "leg_ann_pct": 9.1441,
+       "leg_t": 2.928,
+       "leg_mean_bp": 3.623,
+       "futures_mean_bp": -5.183,
+       "futures_ann_pct": -12.2749,
+       "futures_sd_bp": 60.278,
+       "cash_mean_bp": -8.806,
+       "cash_ann_pct": -19.6385,
+       "cash_sd_bp": 54.753
+      },
+      {
+       "bucket": 4,
+       "basis_mean_bp": 21.348,
+       "basis_min_bp": 7.436,
+       "basis_max_bp": 91.915,
+       "n": 476,
+       "leg_ann_pct": 8.9611,
+       "leg_t": 3.13,
+       "leg_mean_bp": 3.548,
+       "futures_mean_bp": 10.127,
+       "futures_ann_pct": 24.3054,
+       "futures_sd_bp": 168.164,
+       "cash_mean_bp": 6.579,
+       "cash_ann_pct": 13.8758,
+       "cash_sd_bp": 171.678
+      }
+     ],
+     "quintile_monotone_share": 1.0,
+     "sides": {
+      "futures": {
+       "slope_bp_per_bp": -0.011892,
+       "t": -0.295,
+       "r2": 4e-05,
+       "n": 2378,
+       "sd_bp": 97.02
+      },
+      "cash": {
+       "slope_bp_per_bp": 0.048157,
+       "t": 1.227,
+       "r2": 0.00063,
+       "n": 2378,
+       "sd_bp": 94.41
+      }
+     },
+     "spread_sd_bp": 25.47,
+     "driver": "CASH_SIDE"
+    },
+    "intraday_leg": {
+     "basis_column": "b_open",
+     "ols": {
+      "slope_bp_per_bp": -0.126307,
+      "t": -14.09,
+      "r2": 0.07711,
+      "n": 2378
+     },
+     "perm_p": 0.001,
+     "quintiles": [
+      {
+       "bucket": 0,
+       "basis_mean_bp": -101.651,
+       "basis_min_bp": -378.066,
+       "basis_max_bp": -56.38,
+       "n": 476,
+       "leg_ann_pct": -2.143,
+       "leg_t": -0.6,
+       "leg_mean_bp": -0.841,
+       "futures_mean_bp": 4.22,
+       "futures_ann_pct": 9.4621,
+       "futures_sd_bp": 101.506,
+       "cash_mean_bp": 5.061,
+       "cash_ann_pct": 11.9544,
+       "cash_sd_bp": 93.022
+      },
+      {
+       "bucket": 1,
+       "basis_mean_bp": -39.817,
+       "basis_min_bp": -56.251,
+       "basis_max_bp": -26.239,
+       "n": 475,
+       "leg_ann_pct": -2.456,
+       "leg_t": -1.074,
+       "leg_mean_bp": -0.999,
+       "futures_mean_bp": -2.087,
+       "futures_ann_pct": -6.2062,
+       "futures_sd_bp": 103.818,
+       "cash_mean_bp": -1.088,
+       "cash_ann_pct": -3.8068,
+       "cash_sd_bp": 100.238
+      },
+      {
+       "bucket": 2,
+       "basis_mean_bp": -14.9,
+       "basis_min_bp": -26.195,
+       "basis_max_bp": -4.86,
+       "n": 476,
+       "leg_ann_pct": -11.4837,
+       "leg_t": -5.779,
+       "leg_mean_bp": -4.98,
+       "futures_mean_bp": -4.133,
+       "futures_ann_pct": -10.6676,
+       "futures_sd_bp": 98.878,
+       "cash_mean_bp": 0.847,
+       "cash_ann_pct": 0.9498,
+       "cash_sd_bp": 95.923
+      },
+      {
+       "bucket": 3,
+       "basis_mean_bp": 4.347,
+       "basis_min_bp": -4.827,
+       "basis_max_bp": 13.817,
+       "n": 475,
+       "leg_ann_pct": -15.3802,
+       "leg_t": -8.695,
+       "leg_mean_bp": -6.827,
+       "futures_mean_bp": -0.838,
+       "futures_ann_pct": -3.0879,
+       "futures_sd_bp": 94.689,
+       "cash_mean_bp": 5.989,
+       "cash_ann_pct": 14.5166,
+       "cash_sd_bp": 93.135
+      },
+      {
+       "bucket": 4,
+       "basis_mean_bp": 30.878,
+       "basis_min_bp": 13.832,
+       "basis_max_bp": 133.696,
+       "n": 476,
+       "leg_ann_pct": -33.8764,
+       "leg_t": -16.872,
+       "leg_mean_bp": -16.914,
+       "futures_mean_bp": -1.175,
+       "futures_ann_pct": -4.2746,
+       "futures_sd_bp": 111.118,
+       "cash_mean_bp": 15.74,
+       "cash_ann_pct": 44.7088,
+       "cash_sd_bp": 108.252
+      }
+     ],
+     "quintile_monotone_share": 1.0,
+     "sides": {
+      "futures": {
+       "slope_bp_per_bp": -0.076021,
+       "t": -1.835,
+       "r2": 0.00141,
+       "n": 2378,
+       "sd_bp": 102.1
+      },
+      "cash": {
+       "slope_bp_per_bp": 0.050286,
+       "t": 1.259,
+       "r2": 0.00067,
+       "n": 2378,
+       "sd_bp": 98.37
+      }
+     },
+     "spread_sd_bp": 22.98,
+     "driver": "FUTURES_SIDE"
+    }
+   },
+   "price_index_ratio": {
+    "first": 985.295,
+    "last": 981.55,
+    "note": "index close / ETF close on the same day; it steps down at each 510300 distribution, so it is used per-day and never as a constant"
+   },
+   "recent_window": {
+    "start": "2022-01-04",
+    "bars": 1181,
+    "legs": {
+     "overnight_leg": {
+      "ols": {
+       "slope_bp_per_bp": -0.053361,
+       "t": -4.138,
+       "r2": 0.01432,
+       "n": 1181
+      },
+      "quintiles": [
+       {
+        "bucket": 0,
+        "basis_mean_bp": -133.514,
+        "basis_min_bp": -292.977,
+        "basis_max_bp": -77.286,
+        "n": 237,
+        "leg_ann_pct": 28.8636,
+        "leg_t": 6.491,
+        "leg_mean_bp": 10.428
+       },
+       {
+        "bucket": 1,
+        "basis_mean_bp": -52.463,
+        "basis_min_bp": -77.111,
+        "basis_max_bp": -31.187,
+        "n": 236,
+        "leg_ann_pct": 12.0731,
+        "leg_t": 2.546,
+        "leg_mean_bp": 4.713
+       },
+       {
+        "bucket": 2,
+        "basis_mean_bp": -17.457,
+        "basis_min_bp": -31.105,
+        "basis_max_bp": -6.442,
+        "n": 236,
+        "leg_ann_pct": 10.4527,
+        "leg_t": 1.916,
+        "leg_mean_bp": 4.13
+       },
+       {
+        "bucket": 3,
+        "basis_mean_bp": 1.953,
+        "basis_min_bp": -6.341,
+        "basis_max_bp": 10.299,
+        "n": 236,
+        "leg_ann_pct": 5.9497,
+        "leg_t": 1.983,
+        "leg_mean_bp": 2.386
+       },
+       {
+        "bucket": 4,
+        "basis_mean_bp": 23.481,
+        "basis_min_bp": 10.335,
+        "basis_max_bp": 91.915,
+        "n": 236,
+        "leg_ann_pct": 7.1688,
+        "leg_t": 1.759,
+        "leg_mean_bp": 2.869
+       }
+      ],
+      "quintile_monotone_share": 0.75
+     },
+     "intraday_leg": {
+      "ols": {
+       "slope_bp_per_bp": -0.080902,
+       "t": -7.764,
+       "r2": 0.04864,
+       "n": 1181
+      },
+      "quintiles": [
+       {
+        "bucket": 0,
+        "basis_mean_bp": -128.381,
+        "basis_min_bp": -378.066,
+        "basis_max_bp": -69.466,
+        "n": 237,
+        "leg_ann_pct": -4.9699,
+        "leg_t": -1.024,
+        "leg_mean_bp": -2.042
+       },
+       {
+        "bucket": 1,
+        "basis_mean_bp": -47.49,
+        "basis_min_bp": -68.87,
+        "basis_max_bp": -28.994,
+        "n": 236,
+        "leg_ann_pct": -2.0284,
+        "leg_t": -0.658,
+        "leg_mean_bp": -0.821
+       },
+       {
+        "bucket": 2,
+        "basis_mean_bp": -14.397,
+        "basis_min_bp": -28.804,
+        "basis_max_bp": -3.423,
+        "n": 236,
+        "leg_ann_pct": -5.2527,
+        "leg_t": -1.92,
+        "leg_mean_bp": -2.196
+       },
+       {
+        "bucket": 3,
+        "basis_mean_bp": 5.823,
+        "basis_min_bp": -3.403,
+        "basis_max_bp": 15.556,
+        "n": 236,
+        "leg_ann_pct": -10.6704,
+        "leg_t": -4.23,
+        "leg_mean_bp": -4.609
+       },
+       {
+        "bucket": 4,
+        "basis_mean_bp": 31.081,
+        "basis_min_bp": 15.567,
+        "basis_max_bp": 96.908,
+        "n": 236,
+        "leg_ann_pct": -30.7745,
+        "leg_t": -11.311,
+        "leg_mean_bp": -15.042
+       }
+      ],
+      "quintile_monotone_share": 0.75
+     }
+    }
+   },
+   "yearly": [
+    {
+     "year": 2017,
+     "n": 232,
+     "basis_mean_bp": -28.91,
+     "overnight_spread_ann_pct": 20.0339,
+     "overnight_spread_t": 5.516,
+     "intraday_spread_ann_pct": -15.9048,
+     "intraday_spread_t": -5.555,
+     "sawtooth_ann_pct": 42.5071
+    },
+    {
+     "year": 2018,
+     "n": 240,
+     "basis_mean_bp": -25.16,
+     "overnight_spread_ann_pct": 22.7263,
+     "overnight_spread_t": 5.329,
+     "intraday_spread_ann_pct": -19.424,
+     "intraday_spread_t": -5.404,
+     "sawtooth_ann_pct": 51.9426
+    },
+    {
+     "year": 2019,
+     "n": 242,
+     "basis_mean_bp": -12.29,
+     "overnight_spread_ann_pct": 20.8819,
+     "overnight_spread_t": 4.852,
+     "intraday_spread_ann_pct": -15.2766,
+     "intraday_spread_t": -4.941,
+     "sawtooth_ann_pct": 42.3814
+    },
+    {
+     "year": 2020,
+     "n": 240,
+     "basis_mean_bp": -35.13,
+     "overnight_spread_ann_pct": 19.9169,
+     "overnight_spread_t": 3.881,
+     "intraday_spread_ann_pct": -17.7538,
+     "intraday_spread_t": -3.961,
+     "sawtooth_ann_pct": 45.1955
+    },
+    {
+     "year": 2021,
+     "n": 243,
+     "basis_mean_bp": -24.21,
+     "overnight_spread_ann_pct": 14.9217,
+     "overnight_spread_t": 4.398,
+     "intraday_spread_ann_pct": -13.1566,
+     "intraday_spread_t": -4.589,
+     "sawtooth_ann_pct": 32.1449
+    },
+    {
+     "year": 2022,
+     "n": 240,
+     "basis_mean_bp": -12.25,
+     "overnight_spread_ann_pct": 10.482,
+     "overnight_spread_t": 2.514,
+     "intraday_spread_ann_pct": -9.6261,
+     "intraday_spread_t": -2.777,
+     "sawtooth_ann_pct": 21.9878
+    },
+    {
+     "year": 2023,
+     "n": 242,
+     "basis_mean_bp": 5.75,
+     "overnight_spread_ann_pct": 4.1667,
+     "overnight_spread_t": 1.494,
+     "intraday_spread_ann_pct": -4.2375,
+     "intraday_spread_t": -1.911,
+     "sawtooth_ann_pct": 8.684
+    },
+    {
+     "year": 2024,
+     "n": 238,
+     "basis_mean_bp": -12.98,
+     "overnight_spread_ann_pct": 19.5314,
+     "overnight_spread_t": 4.632,
+     "intraday_spread_ann_pct": -17.3248,
+     "intraday_spread_t": -5.723,
+     "sawtooth_ann_pct": 44.3186
+    },
+    {
+     "year": 2025,
+     "n": 242,
+     "basis_mean_bp": -58.05,
+     "overnight_spread_ann_pct": 11.815,
+     "overnight_spread_t": 2.416,
+     "intraday_spread_ann_pct": -11.0448,
+     "intraday_spread_t": -3.557,
+     "sawtooth_ann_pct": 25.4691
+    },
+    {
+     "year": 2026,
+     "n": 219,
+     "basis_mean_bp": -107.35,
+     "overnight_spread_ann_pct": 18.4877,
+     "overnight_spread_t": 3.119,
+     "intraday_spread_ann_pct": -14.657,
+     "intraday_spread_t": -3.257,
+     "sawtooth_ann_pct": 38.4228
+    }
+   ],
+   "pair": "IF_vs_510300",
+   "verdict": {
+    "overnight_leg": "FOLLOWS_THE_DISCOUNT",
+    "intraday_leg": "FOLLOWS_THE_DISCOUNT"
+   },
+   "headline": "SPREAD_ONLY: the discount orders the spread, no single side clears t=2",
+   "max_single_side_t": 1.835
+  }
+ },
+ "reading_warnings": [
+  "A significant slope here does NOT make the sawtooth tradeable: each leg needs 2 sides/day to be taken alone (see fut_overnight_intraday_split segmented drag), so a bp-per-bp slope must first survive ~7.3%/yr of turnover.",
+  "Basis is measured against 510300, an ETF that pays dividends; its ex-div days push the basis and are not removed (the futures roll mask is). Count is in roll_bars_dropped and the ETF gap is part of the measured leg, so an ex-div day moves d_intra for both instruments equally and cancels.",
+  "2017-2018 carried a structural index-futures discount far wider than anything since; quintiles computed over the full window are therefore regime-weighted. The recent_window block exists because of this."
+ ]
+}
