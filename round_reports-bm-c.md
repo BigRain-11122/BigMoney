@@ -5596,3 +5596,17 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
 
 **未带走的工作树面（如实披露）**：docs/live_usage/LIVE-2026-12-02.md/.json 有一处非本轮的未提交改动（18:54 版 -> 22:55 版，六员合计 5,945,896 -> 5,947,514），属昨晚死会话遗留，本轮按「只定向 add 本轮产出」未带走，留待下一窗判定是否按 r1311 族重生。
+
+## __TS__ | r2408 bm-c
+
+当前活：研究银行供货面（scripts/work_bank_supply_truth.py）
+最近实物：results/work_bank_supply_truth.json + research/WORK-BANK-SUPPLY.md（__DAY__ 重生成，selftest 25/25）
+下个里程碑：银行已干（26 张卡 = 24 答 / 2 阻塞 / 0 可取），下一批题须新写且先过 bench_power 预判；S6 链尾段继续按片滚（113/453 腿），窗 ≤48h。
+
+**本轮做了什么**：研究银行的供货面一共 26 张卡，原先报「5 张没人做过」，逐张查下来 5 张全是早已答完的——答案写成三种互不通的格式，而供货面只认一种：①判词发布在 research/*.md（REBALANCE_DAY_FUNDING.md 里 UNDERPOWERED_GAP_BELOW_LINE 一字不差），闸却只接受能 json.loads 的文件；②指针字段叫 answer_pointer（还带括号里的 QA 件），闸只读 answered_by；③行把答案写在 answer 散文 + evidence 列表（· 分隔）里，闸只认 answered_quote。于是把闸改成「读这一行自己写的那几个字段、认判词词形在 md 里也算数、多源用 + / · / 括号拆开」，并新增第三态 ANSWERED_UNPROVEN：银行写着已答但证不出来的，点名它的指针、**不计入可取工作**（重做一道已答的题比修一个指针贵几个数量级）。实锚：untaken 5 → 0、answered 19 → 24；被捞回的两张是真金面已定的题（rebalance_day_funding 12-01 判 UNDERPOWERED_GAP_BELOW_LINE：宽松-紧缩差 0.94pp < 1.0pp 预注册线、因果口径 0.82pp → 换仓日历不动；fut_cash_sawtooth_single_leg 判 NO_SINGLE_LEG_EXPRESSION）。y4_denominator_shape 的面里写着 GATE_ANSWER_DOES_NOT_SURVIVE_THE_DENOMINATOR 而行里缺判词字段 → 把判词补进行里（不是放宽闸），WORK-BANK.json 38868 → 38937B 就地一字段。自检 18 → 25 腿（md 证据 / ' + ' 多源 / 括号 QA / answer_pointer / inline answer，含「inline answer 但证据文件缺一个必须红」负控）；--verify 与链腿 --only=work_bank_supply_truth 0.1s rc0；下游 block_red_triage 重跑后 W1_supply 判据词仍是 REAL，但读的是真数（0 claimable）。S6 链本轮用 Tools/s6_chain_resume.py 分三片推进 92 → 113/453（尾段腿 60-120s/腿），420s 切片因无输出被工具静默取消一次（改 python -u 后正常）。
+
+**取证**：contention rc=0 CLEAN（单宿主 pid=105052）·孤儿面=0（py_faces=3）·attrition_ledger_guard CLEAN（4 账本，3 处历史缩行 healed）·py_watermark verdict=py_low_with_work_cands（py 3.5%，本地批 1 个在飞=合法 idle 白名单）·smoke 上次全量 831/832 PASS 0 FAIL 1 UNVERIFIED（3:47，本轮未重跑全量）·treasure_guard prescan 临时脚本零命中后已删。RAM 空闲 9.0/55.9GB · GPU 空闲 5780/16384MiB。
+
+**未带走的工作树面（如实披露）**：docs/live_usage/LIVE-2026-12-02.md/.json 仍有昨晚死会话遗留的未提交改写，本轮按「只定向 add 本轮产出」未带走。
+
+本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。

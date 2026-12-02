@@ -3,24 +3,32 @@
   "ABSENT_LOCALLY": 0,
   "DEAD_POINTER": 1,
   "DELETED_LOCALLY": 0,
-  "DOCUMENTED_EXAMPLE": 12,
+  "DOCUMENTED_EXAMPLE": 13,
   "EXTERNAL_CANON": 3,
   "FIXTURE_LITERAL": 98,
   "IGNORED": 32,
   "MACHINE_SCOPED": 0,
   "NEGATIVE_FIXTURE": 27,
-  "ORPHAN": 0,
+  "ORPHAN": 1,
   "ROUND_ARTIFACT": 0,
   "TEMPLATE_PLACEHOLDER": 14,
-  "TRACKED": 1497,
-  "cited": 1684
+  "TRACKED": 1520,
+  "cited": 1709
  },
  "dead_pointers": 1,
- "evidence_cutoff": "2026-12-01",
- "generated": "2026-12-01T14:23:30+08:00",
+ "evidence_cutoff": "2026-12-03",
+ "generated": "2026-12-03T04:45:31+08:00",
  "hard_orphans": 0,
  "machine_id": "bm-c",
  "rows": [
+  {
+   "cited_by": [
+    "scripts/face_input_pin_census.py"
+   ],
+   "path": "results/face_input_pin_census.json",
+   "severity": "SOFT",
+   "state": "ORPHAN"
+  },
   {
    "cited_by": [
     "scripts/ingest_lanes_doc.py"
@@ -35,7 +43,7 @@
   "readers": "top-level *.py + scripts/** + Tools/** (no _-prefixed)",
   "test_context_excluded": true
  },
- "soft_orphans": 0,
+ "soft_orphans": 1,
  "tool": "face_orphan_census",
- "verdict": "EVERY_CITED_FACE_IS_IN_GIT_OR_MACHINE_LOCAL_BY_DESIGN"
+ "verdict": "CITED_FACES_A_FRESH_CLONE_CANNOT_OPEN"
 }

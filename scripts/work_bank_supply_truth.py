@@ -42,6 +42,8 @@ IN_FLIGHT = "IN_FLIGHT"
 UNTAKEN = "UNTAKEN"
 BLOCKED = "BLOCKED"
 STRANDED = "STRANDED"
+# bank row says `answered` but the token could not be read: a debt, not a gap
+ANSWERED_UNPROVEN = "ANSWERED_UNPROVEN"
 
 IN_FLIGHT_CELL_STATES = ("pending", "running", "failed")
 OPEN_BANK_STATES = ("open",)
@@ -54,51 +56,155 @@ def _load(path):
         return json.load(f)
 
 
-def _evidence_holds(rel, quote, root=None):
-    """A card claiming "a face already answered me" is worth exactly as much as the
-    token that closes it: the file must be on disk and must carry that token.
-    Anything less reads as still untaken -- a story is not an answer."""
-    if not rel or not quote:
-        return False
-    base = root or ROOT
-    p = os.path.join(base, rel)
-    if not os.path.exists(p):
-        return False
+def _split_sources(rel):
+    """`answered_by` is hand-written and comes in many shapes: one json path, a
+    json + md + qa triple joined with ' + ' or ' · ', a path with a parenthetical
+    QA note, or a prose pointer ('r2394 bm-c'). Only the path-shaped pieces can be
+    read; the rest are named, not guessed."""
+    if not isinstance(rel, str):
+        return []
+    text = rel
+    extra = []
+    for a, b in (("(", ")"), ("（", "）")):
+        while a in text and b in text:
+            i = text.index(a)
+            j = text.index(b, i)
+            extra.append(text[i + 1:j])
+            text = text[:i] + text[j + 1:]
+    parts = []
+    for chunk in [text] + extra:
+        for sep in (" + ", " · ", " | ", ", "):
+            chunk = chunk.replace(sep, "\x00")
+        parts.extend(chunk.split("\x00"))
+    return [p.strip().strip("`").strip() for p in parts if p.strip()]
+
+
+def _is_path_like(s):
+    return "/" in s or "\\" in s
+
+
+def _quote_candidates(quote):
+    """The row's `answered_quote` is sometimes the bare verdict word and sometimes the
+    verdict word plus the author's gloss ("SPREAD_ONLY (monotone with basis, ...)").
+    The gloss is not required to appear in the file verbatim -- the verdict word is
+    the token, and it is printed in capitals for exactly this reason."""
+    out = []
+    if isinstance(quote, str) and quote.strip():
+        out.append(quote.strip())
+        head = quote.strip().split()[0].strip("(:,")
+        if head and head != out[0]:
+            out.append(head)
+    return out
+
+
+def _paths_of(item):
+    raw = [item.get("answered_by"), item.get("answer_pointer"), item.get("evidence")]
+    paths = []
+    for r in raw:
+        for s in _split_sources(r):
+            if _is_path_like(s) and s not in paths:
+                paths.append(s)
+    return paths
+
+
+def _prose_pointer(item):
+    raw = [item.get("answered_by"), item.get("answer_pointer"), item.get("evidence")]
+    named = [r for r in raw if isinstance(r, str) and r.strip() and not _is_path_like(r)]
+    return " / ".join(named)
+
+
+def _read(path):
     try:
-        with io.open(p, encoding="utf-8") as f:
-            d = json.load(f)
-    except (OSError, ValueError):
-        return False
-    return quote in json.dumps(d, ensure_ascii=False)
+        with io.open(path, encoding="utf-8") as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError):
+        return None
+
+
+def _evidence_check(item, root=None):
+    """Can this card prove it was answered? Returns (ok, detail).
+
+    Three things had to be taught here, each from a real row in the bank:
+      * the token may live in a research .md, not only in a json face (r2369's
+        REBALANCE_DAY_FUNDING.md carries UNDERPOWERED_GAP_BELOW_LINE verbatim);
+      * the pointer may be `answer_pointer` or `evidence` rather than `answered_by`,
+        and several files may be joined with ' + ' / ' · ';
+      * a row may carry its own `answer` prose next to the files that support it --
+        then the audit trail is "those files are on disk", not "this sentence appears
+        in them", because a ledger row is itself the answer record.
+
+    Returning False never means "nobody did this"; it means the claim could not be
+    read, and the caller reports it as a named debt.
+    """
+    base = root or ROOT
+    paths = _paths_of(item)
+    quotes = _quote_candidates(item.get("answered_quote"))
+    inline = item.get("answer")
+    inline = inline.strip() if isinstance(inline, str) else ""
+    existing = [p for p in paths if os.path.exists(os.path.join(base, p))]
+
+    if paths and quotes:
+        for s in existing:
+            text = _read(os.path.join(base, s))
+            if text is None:
+                continue
+            try:
+                blob = json.dumps(json.loads(text), ensure_ascii=False)
+            except ValueError:
+                blob = text      # a .md answer is text, and its token still counts
+            for q in quotes:
+                if q in blob:
+                    return True, "verdict token '%s' in %s" % (q, s)
+    if inline and paths and existing and len(existing) == len(paths):
+        return True, "inline answer + %d/%d evidence file(s) on disk" % (len(existing), len(paths))
+    if not paths:
+        prose = _prose_pointer(item)
+        return False, ("evidence pointer is not a file path (%s)" % prose) if prose \
+            else "the card names no evidence file/token"
+    if quotes:
+        return False, "verdict token %s absent from %s" % (quotes[0], ", ".join(paths))
+    if inline:
+        missing = [p for p in paths if p not in existing]
+        return False, "inline answer but %d of %d evidence file(s) missing: %s" % (
+            len(missing), len(paths), ", ".join(missing))
+    return False, "the card names files (%s) but no verdict token" % ", ".join(paths)
 
 
 def classify(item, cell, root=None):
     """One card -> one state. The order matters: a done cell always wins,
     because that is the whole point -- a card cannot be 'in flight' once its
-    cell has a verdict."""
+    cell has a verdict.
+
+    Returns (state, verdict, evidence) where evidence is a one-line pointer for a
+    card whose bank row claims `answered`: either where the token was found, or why
+    it could not be read. An unreadable claim is a bookkeeping debt, and it is
+    reported as one -- it is NOT turned into "nobody has done this" (that bucket is
+    what makes a round re-derive a finished face, r2392 family).
+    """
     if cell is not None:
         st = (cell.get("status") or "").lower()
         if st == "done":
-            return ANSWERED, cell.get("verdict")
+            return ANSWERED, cell.get("verdict"), None
         if st in IN_FLIGHT_CELL_STATES:
-            return IN_FLIGHT, None
-        return IN_FLIGHT, None  # unknown cell state: treat as still moving
+            return IN_FLIGHT, None, None
+        return IN_FLIGHT, None, None  # unknown cell state: treat as still moving
     status = (item.get("status") or "").lower()
     # a card that names the face which already answered it is answered -- but only
     # if that face is on disk and still says so (r2314: the funding/impact card was
     # merged into the bank after its own answer had been published)
     if status == ANSWERED_STATE:
-        if _evidence_holds(item.get("answered_by"), item.get("answered_quote"), root):
-            return ANSWERED, item.get("answered_quote")
-        return UNTAKEN, None          # the evidence lapsed: it is a candidate again
+        ok, detail = _evidence_check(item, root)
+        if ok:
+            return ANSWERED, item.get("answered_quote") or item.get("answer"), detail
+        return ANSWERED_UNPROVEN, None, detail
     if status in OPEN_BANK_STATES:
-        return UNTAKEN, None
+        return UNTAKEN, None, None
     if status == "blocked":
-        return BLOCKED, None
+        return BLOCKED, None, None
     if status == "queued":
         # taken by refill, but its cell is gone -- not in flight, not answered
-        return STRANDED, None
-    return STRANDED, None
+        return STRANDED, None, None
+    return STRANDED, None, None
 
 
 def build(bank, queue, root=None):
@@ -107,7 +213,7 @@ def build(bank, queue, root=None):
     for item in bank.get("items") or []:
         cid = item.get("id")
         cell = cells.get(cid)
-        state, verdict = classify(item, cell, root=root)
+        state, verdict, evidence = classify(item, cell, root=root)
         rows.append({
             "id": cid,
             "bank_status": item.get("status"),
@@ -117,6 +223,7 @@ def build(bank, queue, root=None):
             "finished": (cell or {}).get("finished"),
             "result": (cell or {}).get("result"),
             "question": item.get("question") or item.get("title"),
+            "evidence": evidence,
         })
 
     bank_ids = {i.get("id") for i in bank.get("items") or []}
@@ -152,6 +259,9 @@ def build(bank, queue, root=None):
             "untaken": untaken,
             "in_flight": in_flight,
             "answered": counts.get(ANSWERED, 0),
+            # claims we could not read: excluded from "work to take" (re-deriving a
+            # finished face is the expensive mistake) but printed with its reason
+            "answered_unproven": counts.get(ANSWERED_UNPROVEN, 0),
             "read_as_in_flight_if_naive": counts.get(ANSWERED, 0) + counts.get(STRANDED, 0) + in_flight,
         },
         "rows": rows,
@@ -166,9 +276,10 @@ def render(report):
     lines.append("generated %s" % report["generated"])
     lines.append("evidence_cutoff %s" % report["evidence_cutoff"])
     lines.append("")
-    lines.append("银行 %d 张卡 · 队列 %d 格 · 已答 %d / 在飞 %d / 未取 %d / 数据阻塞 %d / 悬空 %d"
+    lines.append("银行 %d 张卡 · 队列 %d 格 · 已答 %d / 在飞 %d / 未取 %d / 数据阻塞 %d / 悬空 %d / 答了但证不出 %d"
                  % (report["bank_items"], report["queue_cells"], c.get(ANSWERED, 0),
-                    c.get(IN_FLIGHT, 0), c.get(UNTAKEN, 0), c.get(BLOCKED, 0), c.get(STRANDED, 0)))
+                    c.get(IN_FLIGHT, 0), c.get(UNTAKEN, 0), c.get(BLOCKED, 0), c.get(STRANDED, 0),
+                    c.get(ANSWERED_UNPROVEN, 0)))
     lines.append("")
     if not s["has_work_to_take"]:
         lines.append("供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是"
@@ -176,6 +287,15 @@ def render(report):
     else:
         lines.append("供给判词 = 有题可取（未取 %d + 在飞 %d）。" % (s["untaken"], s["in_flight"]))
     lines.append("")
+    unproven = [r for r in report["rows"] if r["state"] == ANSWERED_UNPROVEN]
+    if unproven:
+        lines.append("另有 %d 张卡在银行里写着「已答」但证据读不出来。它们**不算可取**——重做一遍"
+                     "已答的题比修一个指针贵得多——但也不是干净，逐张点名它的指针："
+                     % len(unproven))
+        lines.append("")
+        for r in unproven:
+            lines.append("* `%s` — %s" % (r["id"], r.get("evidence") or "no reason recorded"))
+        lines.append("")
     lines.append("朴素读法会把 %d 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），"
                  "差 %d 张。" % (s["read_as_in_flight_if_naive"], s["read_as_in_flight_if_naive"]))
     lines.append("")
@@ -273,13 +393,65 @@ def selftest():
                          "answered_by": "results/fake_face.json",
                          "answered_quote": "NOT_THIS_TOKEN"}]}
     rl = build(lapsed, {"cells": []}, root=d)
-    checks.append(("a lapsed evidence token drops the card back to untaken",
-                   rl["rows"][0]["state"] == UNTAKEN))
+    checks.append(("a lapsed token is a named debt, not 'nobody did this'",
+                   rl["rows"][0]["state"] == ANSWERED_UNPROVEN
+                   and "fake_face.json" in (rl["rows"][0]["evidence"] or "")))
+    checks.append(("an unproven claim is not counted as work to take",
+                   rl["supply"]["has_work_to_take"] is False
+                   and rl["supply"]["answered_unproven"] == 1))
     missing = {"items": [{"id": "pre", "status": ANSWERED_STATE,
                           "answered_by": "results/no_such_face.json",
                           "answered_quote": "GO_SURVIVES_THE_TWO_COSTS"}]}
-    checks.append(("a card naming a face that is not on disk is untaken",
-                   build(missing, {"cells": []}, root=d)["rows"][0]["state"] == UNTAKEN))
+    rm = build(missing, {"cells": []}, root=d)
+    checks.append(("a card naming a face that is not on disk is unproven, named",
+                   rm["rows"][0]["state"] == ANSWERED_UNPROVEN
+                   and "no_such_face.json" in (rm["rows"][0]["evidence"] or "")))
+
+    # r2369: five finished cards were re-offered as fresh work because their answer
+    # was published as a research .md and this gate only read json. A .md token counts.
+    with io.open(os.path.join(d, "results", "note.md"), "w", encoding="utf-8") as f:
+        f.write("# note\n\nverdict: UNDERPOWERED_GAP_BELOW_LINE\n")
+    md = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                     "answered_by": "results/note.md",
+                     "answered_quote": "UNDERPOWERED_GAP_BELOW_LINE"}]}
+    checks.append(("a research .md carrying the token closes the card",
+                   build(md, {"cells": []}, root=d)["rows"][0]["state"] == ANSWERED))
+    triple = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                         "answered_by": "results/gone.json + results/note.md + qa/x.md",
+                         "answered_quote": "UNDERPOWERED_GAP_BELOW_LINE"}]}
+    checks.append(("a ' + '-joined pointer is read source by source",
+                   build(triple, {"cells": []}, root=d)["rows"][0]["state"] == ANSWERED))
+    prose = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                        "answered_by": "r2394 bm-c",
+                        "answered_quote": "ANY"}]}
+    rpr = build(prose, {"cells": []}, root=d)
+    checks.append(("a prose pointer is unproven and names itself",
+                   rpr["rows"][0]["state"] == ANSWERED_UNPROVEN
+                   and "not a file path" in (rpr["rows"][0]["evidence"] or "")))
+
+    # two more real shapes from the bank: `answer_pointer` (+ parenthetical QA path)
+    # instead of `answered_by`, and a row that carries its own `answer` prose.
+    ptr = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                      "answered_by": "r2394 bm-c",
+                      "answer_pointer": "results/note.md + results/gone.json (QA qa/x.md)"}]}
+    checks.append(("an `answer_pointer` row reads its files, parenthetical included",
+                   build(ptr, {"cells": []}, root=d)["rows"][0]["state"] == ANSWERED_UNPROVEN
+                   and "results/note.md" in (build(ptr, {"cells": []}, root=d)["rows"][0]["evidence"] or "")))
+    inline = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                         "answer": "IF +6.20% vs 1.48% (+4.72pp, permutation p=0.008)",
+                         "evidence": "results/note.md · qa/x.md"}]}
+    os.makedirs(os.path.join(d, "qa"), exist_ok=True)
+    with io.open(os.path.join(d, "qa", "x.md"), "w", encoding="utf-8") as f:
+        f.write("# qa\n")
+    checks.append(("a row carrying its own answer needs its evidence files, not a token",
+                   build(inline, {"cells": []}, root=d)["rows"][0]["state"] == ANSWERED))
+    inline_bad = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                             "answer": "some prose answer that is long enough",
+                             "evidence": "results/note.md · qa/gone.md"}]}
+    rb = build(inline_bad, {"cells": []}, root=d)
+    checks.append(("an inline answer with a missing evidence file is unproven, named",
+                   rb["rows"][0]["state"] == ANSWERED_UNPROVEN
+                   and "qa/gone.md" in (rb["rows"][0]["evidence"] or "")))
 
     # r2314: the face has a reader in block_red_triage but no writer in the chain,
     # so its drift check must actually compare against a fresh build (r1282/r1850).
