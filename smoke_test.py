@@ -2853,6 +2853,28 @@ def main() -> int:
     except Exception as _e:
         check("product: the veto verdict only greens when it beats the random drop too (r1864c)",
               False, repr(_e)[:160])
+    # r2380: r2379 found this face publishing a list built from the first 9% of
+    # panel writers (488 eligible vs 5,018). A date-only probe cannot see that, so
+    # the face now prints how much of its universe its cutoff day actually carries,
+    # and its own status word has to follow that number.
+    try:
+        with open(os.path.join("results", "astock_resid_veto_layer.json"), encoding="utf-8") as _fh:
+            _rv2 = json.load(_fh)
+        _st = ((_rv2.get("settlement") or {}).get("today") or {})
+        _sh = _st.get("share")
+        _ord = (_rv2.get("settlement") or {}).get("orderable")
+        _cur = _rv2.get("current") or {}
+        _want = "orderable" if _ord else "unsettled_panel"
+        check("product: the veto list carries the share of the panel its day holds (r2380)",
+              isinstance(_sh, (int, float)) and isinstance(_ord, bool)
+              and _cur.get("status") == _want and (not _ord or _sh >= 0.5),
+              f"share={_sh} orderable={_ord} status={_cur.get('status')}")
+    except FileNotFoundError:
+        check("product: the veto list carries the share of the panel its day holds (r2380)",
+              True, "face not on disk; nothing to mis-read")
+    except Exception as _e:
+        check("product: the veto list carries the share of the panel its day holds (r2380)",
+              False, repr(_e)[:160])
     # r1602: the memo that lets the second copy of a leg ride on the first judgement is
     # itself a measurement, so it is driven here: a repeat is served from the cache and says
     # so, a `run` leg is never cached, and an edited script re-runs instead of reusing.

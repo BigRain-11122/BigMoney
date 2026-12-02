@@ -1,33 +1,31 @@
 {
  "script": "scripts/live_book_section_bars.py",
- "ts": "2026-12-02 07:22:42",
+ "ts": "2026-12-02 13:08:39",
  "page": {
   "path": "docs/live_book/LIVE-BOOK-20261201.md",
   "json": "docs/live_book/LIVE-BOOK-20261201.json"
  },
  "verdict": "PAGE_MIXES_BARS",
- "sentence": "页面头部写着按 2026-12-01 定价，但 73 个带日期的节里只有 55 节真在这一天；其余 18 节不在这一天（最旧停在 2026-11-17（最差 alias_census 落后 10 个交易日）），另外 5 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事；1 节欠一个日期（sellability）——这一桶才是可以催的。这 18 节里，18 节的产物有同名链腿在守；另外 1 节 sample_window（2020-01-01 至 2026-11-30） 讲的是一整段固定窗口，它印的日期就是那段窗口自己的终点，不是某一根 bar 没跟上——要它站到页头那根 bar 上，等于把整段窗口重新定价一遍；其中 2 节自己就带着两根以上的日期（research_arc：2026-11-30/2026-12-01、fleet：2026-10-30/2026-11-18/2026-12-01/2026-12-02）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
+ "sentence": "页面头部写着按 2026-12-01 定价，但 75 个带日期的节里只有 68 节真在这一天；其余 6 节不在这一天（最旧停在 2026-11-17（最差 alias_census 落后 10 个交易日）），另外 3 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事。反过来有 1 节比页头更新（supply_capacity 已到 2026-12-02）：它们读的车道已经走完当天，而这本书自己的面板还停在前一根 bar 上——这两组数同样不能相减，也不能拿新的那组去替这本书定价。这 6 节的产物各自都有同名链腿在守，停在原来的 bar 是它们各自被评分的那一天，不是页面的错；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-02）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
  "evidence_cutoff": "2026-12-01",
  "headline_bar": "2026-12-01",
  "headline_field": "priced_bar",
- "n_sections": 73,
- "n_on_headline": 55,
+ "n_sections": 75,
+ "n_on_headline": 68,
  "unknown_sections": [
   "sources",
-  "research_arc",
-  "sellability",
   "authority",
   "fleet"
  ],
  "bars": {
-  "2026-12-01": 55,
-  "2026-11-30": 12,
+  "2026-12-02": 1,
+  "2026-12-01": 68,
   "2026-11-26": 1,
   "2026-11-20": 1,
   "2026-11-19": 2,
   "2026-11-17": 2
  },
- "n_off_headline": 18,
+ "n_off_headline": 6,
  "off_headline": [
   {
    "key": "alias_census",
@@ -154,264 +152,6 @@
    "owner_machine": null,
    "owner_runner": null,
    "panel_owner": null
-  },
-  {
-   "key": "cost_tape",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_cost_tape"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "derisk",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "derisk_rule"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "family_coherence",
-   "bar": "2026-11-30",
-   "field": "priced_bar",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_phase_atlas_arms"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": "engine",
-   "refresh_reprices": true,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "floor_provenance",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "floor_provenance",
-    "floor_provenance_write"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "futures_hedge",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_ceo_page"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "futures_hedge_tail",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_ceo_page"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "futures_sleeve",
-   "bar": "2026-11-30",
-   "field": "priced_bar",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "futures_sleeve_economics"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "leg_split",
-   "bar": "2026-11-30",
-   "field": "priced_bar",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_leg_attribution"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "sample_window",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_spanning"
-   ],
-   "provenance": "chain_leg",
-   "window": [
-    "2020-01-01",
-    "2026-11-30"
-   ],
-   "window_bound": true,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "vol_target_gate",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "vol_target_gate"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "vt_ladder",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "vt_ladder",
-    "vt_ladder_check"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "vt_phases",
-   "bar": "2026-11-30",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "vt_phases",
-    "vt_phases_check"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
   }
  ],
  "oldest": "2026-11-17",
@@ -432,38 +172,40 @@
   "today_action": "2026-12-01",
   "admission": "2026-12-01",
   "era_capacity": "2026-11-19",
-  "vt_ladder": "2026-11-30",
-  "vt_phases": "2026-11-30",
-  "derisk": "2026-11-30",
-  "futures_sleeve": "2026-11-30",
+  "vt_ladder": "2026-12-01",
+  "vt_phases": "2026-12-01",
+  "derisk": "2026-12-01",
+  "futures_sleeve": "2026-12-01",
   "futures_ladder": "2026-12-01",
-  "futures_hedge": "2026-11-30",
-  "futures_hedge_tail": "2026-11-30",
+  "futures_hedge": "2026-12-01",
+  "futures_hedge_tail": "2026-12-01",
   "lot_floor": "2026-12-01",
   "roster_audit": "2026-12-01",
   "fill": "2026-12-01",
   "bets": "2026-12-01",
-  "family_coherence": "2026-11-30",
+  "family_coherence": "2026-12-01",
   "priced_faces": "2026-12-01",
   "cash_handshake": "2026-12-01",
   "carry_regime": "2026-12-01",
   "idle_cash": "2026-12-01",
   "cash_caliber": "2026-12-01",
-  "leg_split": "2026-11-30",
+  "leg_split": "2026-12-01",
   "concentration": "2026-12-01",
   "sleeve_gate": "2026-12-01",
   "sleeve_paths": "2026-12-01",
   "exposure_timing": "2026-12-01",
-  "cost_tape": "2026-11-30",
+  "cost_tape": "2026-12-01",
   "vol_window": "2026-12-01",
   "vol_window_edge": "2026-12-01",
   "lookahead": "2026-12-01",
   "causal_rebuild": "2026-12-01",
+  "research_arc": "2026-12-01",
   "underwater": "2026-12-01",
-  "sample_window": "2026-11-30",
+  "sample_window": "2026-12-01",
   "universe_lock": "2026-12-01",
   "entry_gate": "2026-12-01",
   "live_quote": "2026-12-01",
+  "sellability": "2026-12-01",
   "capital": "2026-12-01",
   "gap": "2026-12-01",
   "permission": "2026-12-01",
@@ -480,12 +222,12 @@
   "width_fit": "2026-11-26",
   "width_return": "2026-12-01",
   "closed_axes": "2026-11-20",
-  "floor_provenance": "2026-11-30",
-  "vol_target_gate": "2026-11-30",
+  "floor_provenance": "2026-12-01",
+  "vol_target_gate": "2026-12-01",
   "positions": "2026-12-01",
   "executed": "2026-12-01",
   "do_or_wait": "2026-12-01",
-  "supply_capacity": "2026-12-01",
+  "supply_capacity": "2026-12-02",
   "band_ruler": "2026-12-01",
   "window_label": "2026-12-01",
   "envelope": "2026-12-01",
@@ -503,36 +245,44 @@
  "no_writer": [],
  "n_engine_priced": 0,
  "engine_priced": [],
- "n_ahead_of_headline": 0,
- "ahead_of_headline": [],
- "ahead_keys": [],
- "n_undated_mixed": 2,
+ "n_ahead_of_headline": 1,
+ "ahead_of_headline": [
+  {
+   "key": "supply_capacity",
+   "bar": "2026-12-02",
+   "field": "generated",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [],
+   "provenance": "no_writer",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  }
+ ],
+ "ahead_keys": [
+  "supply_capacity"
+ ],
+ "n_undated_mixed": 1,
  "undated_mixed": {
-  "research_arc": {
-   "dates": [
-    "2026-11-30",
-    "2026-12-01"
-   ],
-   "where": [
-    "rows[0].evidence_cutoff=2026-12-01",
-    "rows[1].evidence_cutoff=2026-12-01",
-    "rows[2].evidence_cutoff=2026-11-30",
-    "cutoffs[0]=2026-11-30",
-    "cutoffs[1]=2026-12-01"
-   ]
-  },
   "fleet": {
    "dates": [
     "2026-10-30",
     "2026-11-18",
-    "2026-12-01",
     "2026-12-02"
    ],
    "where": [
     "board_ts=2026-12-02",
     "rows[0].last_seen=2026-11-18",
     "rows[1].last_seen=2026-10-30",
-    "rows[2].last_seen=2026-12-01"
+    "rows[2].last_seen=2026-12-02"
    ]
   }
  },
@@ -547,12 +297,8 @@
    "reason": "human_ages"
   }
  ],
- "n_stamp_missing": 1,
- "stamp_missing": [
-  "sellability"
- ],
- "n_window_bound": 1,
- "window_bound": [
-  "sample_window"
- ]
+ "n_stamp_missing": 0,
+ "stamp_missing": [],
+ "n_window_bound": 0,
+ "window_bound": []
 }
