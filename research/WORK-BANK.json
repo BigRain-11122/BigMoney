@@ -1018,6 +1018,110 @@
    "answered_quote": "UNDERPOWERED_GAP_BELOW_LINE",
    "answered_at": "2026-12-01T22:26:46+08:00",
    "answered_note": "r2369 bm-c: face=results/rebalance_day_funding.json (83 periods, 2020-01..2026-10). Loose-tight gap +0.94pp/period < the 1.0pp line; only 18 tight periods (H2 needs 30); not monotone (tight 0.57 > mid 0.02); 300-permutation null p=0.45. The pre-registered in-sample cut stopped binding after 2024 (1 tight period out of 34 OOS), so a causal expanding-tercile arm was run as a diagnostic: gap +0.82pp, also below the line. Calendar stays fixed; this line closes as a no-edge."
+  },
+  {
+   "id": "fut_cash_sawtooth_single_leg",
+   "question": "IF 与 510300 之间约 6bp/日 的「隔夜强、日内弱」锯齿，在 A 股 T+1 与融券约束下，是否存在一种**单腿**表达（只持 IF 或只持 510300，按时点切换），使其相对该腿买入持有的净年化 >= +3pp/年 且 t>=3，并且在 1.5bp/边 与 4.5bp/边 两档成本下判决不翻转？",
+   "type": "futures_plus_cash",
+   "rule": "cash_sawtooth_single_leg",
+   "products": [
+    "IF",
+    "510300"
+   ],
+   "params": {
+    "signal_source": "results/fut_overnight_intraday_split.json (spread_probes.IF_vs_510300), no re-derivation",
+    "switch_grid": "daily / 2-day / weekly resample of the sawtooth clock",
+    "cost_bp_per_side": [
+     1.5,
+     4.5
+    ],
+    "two_leg_policy": "excluded when it needs an intraday round trip in the cash leg (T+1) or a securities-loan leg; declared blocked, not modelled"
+   },
+   "cost_bp_side": 1.5,
+   "split": "2024-01-01",
+   "crit": {
+    "H1_single_leg_excess_pp": 3.0,
+    "H1_min_t": 3.0,
+    "H2_verdict_stable_across_cost": true,
+    "H3_two_leg_blocks_declared": true
+   },
+   "target_edge_pp": 3.0,
+   "exit_axis": "strategy_owned (overnight segments flatten at the next open; no engine default stops)",
+   "decides": "这条线要么变成可下单的单腿规则（+3pp/年 以上），要么被正面关掉：单腿做不出来、两腿又被 T+1/融券挡住，那么「IF 隔夜 +16%/年 vs ETF」只能作为解释贴水位置的口径说明，永远不能作为交易建议出现。",
+   "raised_by": "results/fut_overnight_intraday_split.json (spread_probes.IF_vs_510300)",
+   "status": "answered",
+   "queued_at": "2026-12-02T11:10:00+08:00",
+   "answered_by": "results/fut_cash_sawtooth_single_leg.json + research/FUT-CASH-SAWTOOTH-SINGLE-LEG.md + qa/single-leg-sawtooth-r2379.md",
+   "answered_quote": "NO_SINGLE_LEG_EXPRESSION",
+   "answered_at": "2026-12-02T11:45:00+08:00",
+   "answered_note": "r2379 bm-c: 2379 aligned bars 2017-01-17..2026-12-01, 16 bars masked (roll/ex-div). 1.5bp/side: best arm IF|2-day_overnight net +5.02%/yr, excess +2.91pp, t=0.28 (needs >=3pp and t>=3); at 4.5bp that same arm is -0.87pp. No arm clears H1 at either cost, so H2 is not-applicable rather than flipped. The 16pp/yr is the spread's significance (a two-leg cointegration), not any single leg's: IF overnight alone is +5.46%/yr t=1.31. Two-leg expressions declared blocked (ETF intraday T+1; securities-loan leg not on this desk)."
+  },
+  {
+   "id": "sawtooth_basis_attribution",
+   "question": "IF 相对 510300 的隔夜强/日内弱锯齿（差值 +16.10%/年，t=11.79），其幅度是否随 IF 的贴水深度扩大而扩大？把全窗按 IF 基差（期货收盘 / 指数收盘 − 1）样本内冻结三分位分档，各档的「隔夜差价年化」与「日内差价年化」是否单调，且宽贴水档的隔夜差价是否显著高于窄贴水档？",
+   "type": "futures_plus_cash",
+   "rule": "sawtooth_basis_attribution",
+   "products": [
+    "IF",
+    "510300"
+   ],
+   "params": {
+    "split_stat": "basis = IF close / index close - 1 (same session); in-sample (<=2023-12-31) fixed terciles",
+    "signal_source": "results/fut_overnight_intraday_split.json (legs, no re-derivation of the split)",
+    "buckets": 3,
+    "oos_rule": "same frozen cut points, not re-tuned"
+   },
+   "cost_bp_side": 1.5,
+   "split": "2024-01-01",
+   "crit": {
+    "H1_wide_minus_narrow_overnight_pp": 4.0,
+    "H1_min_t": 3.0,
+    "H2_monotone_across_three_buckets": true,
+    "H3_min_bars_per_bucket": 300
+   },
+   "target_edge_pp": 4.0,
+   "exit_axis": "not_applicable (attribution face; no positions are taken)",
+   "decides": "若锯齿幅度随贴水单调放大，则「16pp/年」要写成贴水的日内形状，并在基差极宽时加注；若不随贴水走，则它是结算时钟的结构性现象，与贴水故事无关，页面口径要分开写。两种情况都不产生交易规则，只决定这个数字怎么被引用。",
+   "data_ready": "data/futures_daily/IF.csv + data/daily/sh510300.csv 在盘；index_daily/sh000300.csv 用于基差分母；拆段腿已由 r2378 面给出",
+   "raised_by": "本卡判决 NO_SINGLE_LEG_EXPRESSION 的直接后果：16pp/年 是差值量，读者下一步必然问「它是什么」，而答案只有基差归因能提供",
+   "status": "answered",
+   "queued_at": "2026-12-02T11:46:00+08:00",
+   "answered_by": "research/SAWTOOTH-BASIS-ATTRIBUTION.md",
+   "answered_quote": "SPREAD_ONLY (monotone with basis, permutation p=0.001, but no single leg reaches t=2)",
+   "answered_at": "2026-12-02T20:2x+08:00",
+   "answered_note": "r2392 bm-c: the page (scripts/idx_fut_sawtooth_basis_attribution.py, selftest 16/16, cutoff 2026-12-01) was published in r2381 and the row was never flipped -- same family as r2315 (a research page existed with its own cutoff and verdict). Flipping only; no number is restated here."
+  },
+  {
+   "id": "y4_denominator_shape",
+   "question": "把年度集中度线的分母从「全部年度收益之和」换成不随书自身规模变化的量（只算已完成年度；或正收益年度之和），采用臂在 40 个周起点上的一侧性计数与 IQR 是否给出可判读的结论（而不是随深度必然变宽的极差）？",
+   "type": "attribution",
+   "rule": "y4_alternative_denominator",
+   "products": [
+    "nobond_vt08_adopted"
+   ],
+   "params": {
+    "starts": "the same 40 weekly starts as results/etf_book_phase_depth.json",
+    "denominators": [
+     "full_years_only",
+     "positive_years_sum"
+    ],
+    "line": "candidate_year_gate.TOP2_SHARE_MAX imported",
+    "aggregate": "one-sided count of phases above the line + IQR across phases; never the range"
+   },
+   "cost_bp_side": 10.0,
+   "split": "2024-01-01",
+   "crit": {
+    "H1_control_reproduces": "the published denominator must reproduce every published per-phase top2_share before any alternative is read",
+    "H2_decision": "an alternative denominator is usable only if the 40 phases land on one side of the line (or the share above the line has a binomial CI that excludes 50%)",
+    "H3_depth_stability": "the chosen statistic's IQR must not grow with depth the way the range does"
+   },
+   "target_edge_pp": null,
+   "exit_axis": "not_applicable (attribution face; no positions are taken)",
+   "decides": "whether Y4 can carry an adoption decision at all. If a scale-free denominator puts every phase on one side, the gate has a real answer and the UNADJUDICABLE_PHASE sentence can be retired; if the phases still straddle the line, the concentration question is genuinely undecidable on this book and the adoption argument has to rest on the other checks.",
+   "data_ready": "data/daily + data/futures_daily panels on disk; the per-phase rows of results/etf_book_phase_depth.json are the control; cost = repricing the adopted arm on 40 starts (~120 engine passes)",
+   "raised_by": "r2392: Y4's denominator is the book's own total return, so the ratio ranks phases by how little they earned (rho=-0.755 over 40 starts, p=5e-05); the open question is whether a scale-free denominator has an answer at all",
+   "status": "queued",
+   "queued_at": "2026-12-02T20:11:06+08:00"
   }
  ]
 }
