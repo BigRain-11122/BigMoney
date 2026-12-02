@@ -930,8 +930,11 @@
    "recur_hours": 24,
    "target_edge_pp": 5.0,
    "decides": "(c)(d) 这条线继续持有还是回退常驻；累计 carry 转负即失效",
-   "status": "queued",
-   "queued_at": "2026-11-24T21:43:27+08:00"
+   "status": "answered",
+   "queued_at": "2026-11-24T21:43:27+08:00",
+   "answered_by": "research/PAPER-BASIS-TIMING-NET.md",
+   "answered_at": "2026-12-02T20:35:00+08:00",
+   "answered_note": "r2393 bm-c: flipped from queued. The question asked whether cumulative carry stays positive; it does (the page records it daily), but the face that answers what a holder earns now exists: results/paper_basis_timing/NET.json separates the published spread leg from the holder leg (futures close-to-close minus turnover) and from a constant-full-weight book. Answer: the timing signal beats simply holding (both products clear the 1pp H1 margin) but the holder absolute level is far below the spread leg readout, and its drawdown is ~30%. Ongoing monitoring stays with research/PAPER-BASIS-TIMING.md and the NET face; the card itself no longer represents unqueued work."
   },
   {
    "id": "options_vol_premium",
