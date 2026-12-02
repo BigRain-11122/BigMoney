@@ -5571,3 +5571,16 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 本地未达 origin commit 数=0。
 2026-12-03T02:17 | r2404 校时更正 | 上面两条标题时间是我按推算写的、不是实测：`02:00 勘误` 与 `01:53 尾注` 实际落笔在 01:5x；`02:22 冒烟红项三态` 实际落笔 **02:15:4x**（此刻实测 02:17:30）。内容与证据不变，只更正时点——写时间戳前先 Get-Date 实测，禁按上一动作顺延推算。
 2026-12-03T02:35 | r2405 座数面控制臂修好：0.28pp 不是算术错，是引擎代数 | ①前视票池实测：60 根上市门槛用的是「今天文件长度」，固定 2026-11-13 重放时把 22 只 11-13 之后才够 60 根的新 ETF 放进切片（1541 vs 发布日 1520）→ 加 drop_lookahead_names，自检 48/48。②真因=代码代数：scripts/panel_restatement_probe.py 实测 1725 个面板文件在 11-13 及以前逐值零改写（数据没动），而 6 个共享引擎模块自发布提交 05761b83e2 动了 1630/-21 行 → 同一本书本代引擎 9.40%，发布日 9.12%。处置：面记引擎指纹+出版提交+模块变更清单；首次过渡落 results/etf_book_seat_mde_rebaseline.json（基准 9.40%，漂移 +0.28pp 单独印，不吞），之后只对本代复现，引擎再动=REFUSED（须删基准文件，禁自动原谅）。--check 17/17 rc0（新增 engine_generation_named / engine_not_moved_since_rebaseline / engine_drift_is_printed_not_hidden），三条负控（改数/改引擎态/改指纹）全 rc1、还原 rc0。接 S6 新腿（check 1.4s / run 90s）链跑 1/1 rc0。面结论方向未变：没有座数把 MDE80 压到 5pp 下，最好 30 座 6.99pp。冒烟：02:31 一次性任务在跑（smoke_r2404c.out.txt，下轮读 Summary）；02:10 那份 830/832 里 seat_mde 红已由本轮修，另一条 CEO 页红是 01:51 开跑时读到的旧页（02:05 已重出）。
+2026-12-03T04:25 | r2406 | S6 链续跑两片（40 腿全 rc0）+ 六条冒烟红项逐条复检转绿
+当前活：S6 链 r2402 代只剩 361 腿未跑（本轮跑完第 77→92 腿），派生面按 2026-12-02 bar 推进。
+最近实物：results/futures_overlay_fliprate.json + research/ETF_BOOK_FUTURES_FLIPRATE_PATHS.md（04:19 重算；tsmom60 强度持有臂在 3/5/10bp 下翻转少 71.9%、换手砍 83.5%、毛利 -0.4pp，仍过基准）；results/futures_overlay_sweep.json；cash_shelf_build_out_plan / cash_shelf_inflight_carry 两腿 CHECK OK（evidence_cutoff 2026-12-02）。
+下个里程碑：把剩余 361 腿按每片 ~15 腿滚完（约 24 片），让链尾那批面不再落后一整天。
+
+**取证**：contention rc=0 CLEAN（单宿主 pid=67380，04:10 起）·orphans=0（py_faces=3/resident=1）·decisions.md origin blob 250,586B sha 79e3083b85c1 == 水位（零新决策）·orders 119 条 vs 回执 337 → 未回执 0 ·fleet/inbox 空·attrition_ledger_guard CLEAN（4 账本，3 处历史缩行 healed）·hooks pre-commit/pre-push 与仓内正本 CR 归一后一致·Bigmoney-IterationLoop 针位 pin=0 零动作·**Bigmoney-LoopWatchdog 的 S4U 翻转仍被拒（需提权）**，如实记录。
+
+**S1 冒烟红项三态（重要）**：02:47 那次一次性任务跑出的 6 红（etf_book_target_price check / etf_book_deploy_price check / chain_contract_word_audit --check / etf_book_day_delta --check / astock_resid_veto_layer check / etf_book_closed_axes --check）本轮**逐条手工复跑，全部 rc=0**：target_price 5 行 0 mismatch；deploy_price 3 scenario 0 mismatch；chain_contract_word_audit ok:true n_current=13；day_delta check OK（moved=12907 unexplained=0）；resid_veto cutoff 2026-12-02 == 面板前沿；closed_axes verdict=NO_AXIS_REACHES_THE_FLOOR axes=4/4。判读：这 6 红属 r1861「面在动≠面算错」族（02:47 那一代链正在跑，上游面半途被重写），不是代码缺陷；本轮因此**不宣称全量冒烟全绿**——只有这 6 条有逐条证据。
+
+**链续跑**：Tools/s6_chain_resume.py run --round 2402——首片被工具自身 5 分钟静默限制打断（25 腿已落，全 rc0），次片 --budget-sec 200 跑满：15 腿 222s 全 rc0，其中 5 条是花钱写者（overlay_sweep 43.8s / fliprate 42.2s / fliprate_paths 49.1s / cash_shelf 37.1s / inflight_carry 39.6s）。remaining=361 → IN_FLIGHT。工具口径坑：--round 2406 被拒（该轮 journal 只有 --only 的 chain_start，不算整链位置），必须指向真正发起整链的 2402。
+
+**算力面（compute_audit）**：FLAG:pool_starvation,supply_floor——池 ready=0、地板 3、缺口 3，cause=calendar；4 个候选全被拒（3 个 UNADJUDICABLE_PHASE + 1 个 CONDITIONAL via Y4_top2_share），且「即使有候选过闸，已定价上限 13,794,151 也只有地板 20,000,000 的 69.0%」。py 水位 3.5%、本地批 1 个在飞 → verdict=insufficient_history（合法 idle）。
+本地未达 origin commit 数=0（本条提交后 push+fetch 自证）。
