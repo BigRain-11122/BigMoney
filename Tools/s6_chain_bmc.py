@@ -3201,6 +3201,20 @@ LEGS = [
     ("rebalance_day_funding",
      ["python", "scripts/rebalance_day_funding.py", "check"],
      ["python", "scripts/rebalance_day_funding.py", "run"]),
+    # r2382: two faces that explain the IF/510300 sawtooth had been published but
+    # never driven, so both would have gone stale silently the first time a bar
+    # landed (r1282 orphan class). The attribution face's check is a re-read of
+    # the pair's last bar; the orderable face recomputes its own verdict from the
+    # published arithmetic, so a face whose verdict stops following its numbers
+    # turns red instead of being re-derived on top of itself.
+    ("idx_fut_sawtooth_basis_attribution",
+     ["python", "scripts/idx_fut_sawtooth_basis_attribution.py", "--check"],
+     ["python", "scripts/idx_fut_sawtooth_basis_attribution.py", "run"]),
+    # The orderable face reads the same pair and adds the toll, the borrow and the
+    # break-even; it runs after the attribution it is a child of.
+    ("idx_fut_sawtooth_orderable",
+     ["python", "scripts/idx_fut_sawtooth_orderable.py", "--check"],
+     ["python", "scripts/idx_fut_sawtooth_orderable.py", "run"]),
 ]
 
 

@@ -1,0 +1,342 @@
+{
+  "tool": "idx_fut_sawtooth_orderable",
+  "evidence_cutoff": "2026-12-01",
+  "pair": {
+    "futures": "IF",
+    "cash": "510300"
+  },
+  "n_bars": 2378,
+  "n_rolls_dropped": 16,
+  "span": {
+    "first": "2017-01-18",
+    "last": "2026-12-01",
+    "years": 9.87
+  },
+  "days_per_year": 241.0,
+  "capital_multiple_assumed": 1.12,
+  "hurdle_pct_of_capital": 5.0,
+  "gate": {
+    "quantile": 0.8,
+    "min_obs": 250,
+    "rule": "expanding quantile of the leg's own start basis, prior data only"
+  },
+  "arms": {
+    "intraday": {
+      "unconditional": {
+        "retail": {
+          "arm": "intraday",
+          "gated": false,
+          "traded_days": 2378,
+          "gross": {
+            "n": 2378,
+            "mean_bp": 6.114,
+            "sd_bp": 22.98,
+            "t": 12.975,
+            "ann_pct_notional": 14.735
+          },
+          "net": {
+            "n": 2378,
+            "mean_bp": -5.346,
+            "sd_bp": 22.98,
+            "t": -11.344,
+            "ann_pct_notional": -12.883
+          },
+          "toll_bp_roundtrip": 11.46,
+          "borrow_pct_per_year": 0.0,
+          "net_ann_pct_notional": -12.883,
+          "net_ann_pct_capital": -11.503
+        },
+        "institutional": {
+          "arm": "intraday",
+          "gated": false,
+          "traded_days": 2378,
+          "gross": {
+            "n": 2378,
+            "mean_bp": 6.114,
+            "sd_bp": 22.98,
+            "t": 12.975,
+            "ann_pct_notional": 14.735
+          },
+          "net": {
+            "n": 2378,
+            "mean_bp": 2.654,
+            "sd_bp": 22.98,
+            "t": 5.632,
+            "ann_pct_notional": 6.397
+          },
+          "toll_bp_roundtrip": 3.46,
+          "borrow_pct_per_year": 0.0,
+          "net_ann_pct_notional": 6.397,
+          "net_ann_pct_capital": 5.712
+        }
+      },
+      "gated": {
+        "retail": {
+          "arm": "intraday",
+          "gated": true,
+          "traded_days": 403,
+          "gross": {
+            "n": 403,
+            "mean_bp": 17.842,
+            "sd_bp": 21.183,
+            "t": 16.909,
+            "ann_pct_notional": 8.976
+          },
+          "net": {
+            "n": 403,
+            "mean_bp": 6.382,
+            "sd_bp": 21.183,
+            "t": 6.049,
+            "ann_pct_notional": 3.211
+          },
+          "toll_bp_roundtrip": 11.46,
+          "borrow_pct_per_year": 0.0,
+          "net_ann_pct_notional": 3.211,
+          "net_ann_pct_capital": 2.867
+        },
+        "institutional": {
+          "arm": "intraday",
+          "gated": true,
+          "traded_days": 403,
+          "gross": {
+            "n": 403,
+            "mean_bp": 17.842,
+            "sd_bp": 21.183,
+            "t": 16.909,
+            "ann_pct_notional": 8.976
+          },
+          "net": {
+            "n": 403,
+            "mean_bp": 14.382,
+            "sd_bp": 21.183,
+            "t": 13.63,
+            "ann_pct_notional": 7.235
+          },
+          "toll_bp_roundtrip": 3.46,
+          "borrow_pct_per_year": 0.0,
+          "net_ann_pct_notional": 7.235,
+          "net_ann_pct_capital": 6.46
+        }
+      },
+      "per_year": {
+        "2017": null,
+        "2018": {
+          "net_ann_pct_capital": 9.028,
+          "n": 53
+        },
+        "2019": {
+          "net_ann_pct_capital": 8.267,
+          "n": 58
+        },
+        "2020": {
+          "net_ann_pct_capital": 8.2,
+          "n": 31
+        },
+        "2021": {
+          "net_ann_pct_capital": 3.062,
+          "n": 33
+        },
+        "2022": {
+          "net_ann_pct_capital": 7.596,
+          "n": 64
+        },
+        "2023": {
+          "net_ann_pct_capital": 4.85,
+          "n": 99
+        },
+        "2024": {
+          "net_ann_pct_capital": 8.86,
+          "n": 48
+        },
+        "2025": null,
+        "2026": null
+      },
+      "break_even_toll_bp": 4.131,
+      "robustness": {
+        "stale_open_days": 480,
+        "stale_open_share_pct": 20.19,
+        "alt_gate_prior_close_basis": {
+          "arm": "intraday",
+          "gated": true,
+          "traded_days": 455,
+          "gross": {
+            "n": 455,
+            "mean_bp": 8.27,
+            "sd_bp": 20.918,
+            "t": 8.433,
+            "ann_pct_notional": 4.692
+          },
+          "net": {
+            "n": 455,
+            "mean_bp": 4.81,
+            "sd_bp": 20.918,
+            "t": 4.905,
+            "ann_pct_notional": 2.729
+          },
+          "toll_bp_roundtrip": 3.46,
+          "borrow_pct_per_year": 0.0,
+          "net_ann_pct_notional": 2.729,
+          "net_ann_pct_capital": 2.437
+        },
+        "gated_ex_stale_open": {
+          "arm": "intraday",
+          "gated": true,
+          "traded_days": 314,
+          "gross": {
+            "n": 314,
+            "mean_bp": 17.716,
+            "sd_bp": 21.323,
+            "t": 14.722,
+            "ann_pct_notional": 6.944
+          },
+          "net": {
+            "n": 314,
+            "mean_bp": 14.256,
+            "sd_bp": 21.323,
+            "t": 11.847,
+            "ann_pct_notional": 5.588
+          },
+          "toll_bp_roundtrip": 3.46,
+          "borrow_pct_per_year": 0.0,
+          "net_ann_pct_notional": 5.588,
+          "net_ann_pct_capital": 4.989
+        }
+      }
+    },
+    "overnight": {
+      "unconditional": {
+        "retail": {
+          "arm": "overnight",
+          "gated": false,
+          "traded_days": 2378,
+          "gross": {
+            "n": 2378,
+            "mean_bp": 6.157,
+            "sd_bp": 25.466,
+            "t": 11.789,
+            "ann_pct_notional": 14.837
+          },
+          "net": {
+            "n": 2378,
+            "mean_bp": -9.197,
+            "sd_bp": 25.466,
+            "t": -17.611,
+            "ann_pct_notional": -22.164
+          },
+          "toll_bp_roundtrip": 11.46,
+          "borrow_pct_per_year": 9.5,
+          "net_ann_pct_notional": -22.164,
+          "net_ann_pct_capital": -19.789
+        },
+        "institutional": {
+          "arm": "overnight",
+          "gated": false,
+          "traded_days": 2378,
+          "gross": {
+            "n": 2378,
+            "mean_bp": 6.157,
+            "sd_bp": 25.466,
+            "t": 11.789,
+            "ann_pct_notional": 14.837
+          },
+          "net": {
+            "n": 2378,
+            "mean_bp": -1.197,
+            "sd_bp": 25.466,
+            "t": -2.292,
+            "ann_pct_notional": -2.884
+          },
+          "toll_bp_roundtrip": 3.46,
+          "borrow_pct_per_year": 9.5,
+          "net_ann_pct_notional": -2.884,
+          "net_ann_pct_capital": -2.575
+        }
+      },
+      "gated": {
+        "retail": {
+          "arm": "overnight",
+          "gated": true,
+          "traded_days": 529,
+          "gross": {
+            "n": 529,
+            "mean_bp": 9.57,
+            "sd_bp": 27.359,
+            "t": 8.045,
+            "ann_pct_notional": 5.744
+          },
+          "net": {
+            "n": 529,
+            "mean_bp": -5.784,
+            "sd_bp": 27.359,
+            "t": -4.862,
+            "ann_pct_notional": -3.472
+          },
+          "toll_bp_roundtrip": 11.46,
+          "borrow_pct_per_year": 9.5,
+          "net_ann_pct_notional": -3.472,
+          "net_ann_pct_capital": -3.1
+        },
+        "institutional": {
+          "arm": "overnight",
+          "gated": true,
+          "traded_days": 529,
+          "gross": {
+            "n": 529,
+            "mean_bp": 9.57,
+            "sd_bp": 27.359,
+            "t": 8.045,
+            "ann_pct_notional": 5.744
+          },
+          "net": {
+            "n": 529,
+            "mean_bp": 2.216,
+            "sd_bp": 27.359,
+            "t": 1.863,
+            "ann_pct_notional": 1.33
+          },
+          "toll_bp_roundtrip": 3.46,
+          "borrow_pct_per_year": 9.5,
+          "net_ann_pct_notional": 1.33,
+          "net_ann_pct_capital": 1.188
+        }
+      },
+      "per_year": {
+        "2017": null,
+        "2018": {
+          "net_ann_pct_capital": 4.097,
+          "n": 43
+        },
+        "2019": null,
+        "2020": {
+          "net_ann_pct_capital": 3.939,
+          "n": 70
+        },
+        "2021": {
+          "net_ann_pct_capital": 4.037,
+          "n": 41
+        },
+        "2022": null,
+        "2023": null,
+        "2024": null,
+        "2025": {
+          "net_ann_pct_capital": -0.979,
+          "n": 122
+        },
+        "2026": {
+          "net_ann_pct_capital": 0.962,
+          "n": 165
+        }
+      },
+      "break_even_toll_bp": -0.875
+    }
+  },
+  "verdict": "NOT_ORDERABLE_AFTER_TOLL",
+  "orderable_arms": [],
+  "recent_years": [
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ]
+}
