@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-02",
- "generated": "2026-12-02T15:01:15",
+ "generated": "2026-12-02T17:39:58",
  "market": {
   "state": "RED",
   "asof": "2026-12-01",
@@ -131,12 +131,15 @@
   "kill_day": false,
   "kill_day_unavailable": null,
   "freshness": {
-   "status": "current",
-   "expected_last_bar_day": "2026-12-01",
-   "behind_days": 0,
-   "behind": [],
+   "status": "stale",
+   "expected_last_bar_day": "2026-12-02",
+   "behind_days": 1,
+   "behind": [
+    "2026-12-02"
+   ],
    "lane_owner": "bm-c",
-   "read_on": "bm-c"
+   "read_on": "bm-c",
+   "note": "读到的是 2026-12-01 的副本：最后采集日 2026-12-01，比应有最新 bar 日 2026-12-02 落后 1 个交易日（车道宿主 bm-c）"
   }
  },
  "ladder": {
@@ -456,7 +459,7 @@
     "latest_close": 2.898,
     "prev_session_close": 2.965,
     "day_change_pct": -2.26,
-    "age_min": 301.3
+    "age_min": 460.0
    },
    {
     "symbol": "511010",
@@ -535,31 +538,31 @@
    "605266"
   ],
   "sha16": "f5114da8069e282c",
-  "picks_asof": "2026-11-27",
+  "picks_asof": "2026-12-01",
   "picks_panel": "data/cache/p1c_local",
   "picks_panel_present": true,
   "track": {
+   "awaiting": true,
+   "about": "2026-12-01",
+   "firing_bar": "2026-12-01",
+   "cutoff": "2026-12-01",
+   "n_picks": 20
+  },
+  "track_previous": {
    "about": "2026-11-27",
+   "is_previous": true,
    "entry_bar": "2026-11-30",
    "cutoff": "2026-12-01",
    "sessions": 2,
    "n_measured": 20,
    "ret_pct": -0.1782,
-   "bench_n": 5192,
-   "bench_ret_pct": -0.9626,
-   "excess_pp": 0.7844
-  },
-  "track_previous": {
-   "about": "2026-10-19",
-   "is_previous": true,
-   "entry_bar": "2026-10-20",
-   "cutoff": "2026-11-27",
-   "sessions": 29,
-   "n_measured": 20,
-   "ret_pct": -4.1153,
-   "bench_n": 5210,
-   "bench_ret_pct": -10.9998,
-   "excess_pp": 6.8845
+   "bench_n": 5213,
+   "bench_ret_pct": -0.9604,
+   "excess_pp": 0.7821,
+   "style_n": 2609,
+   "style_ret_pct": -0.3056,
+   "style_excess_pp": 0.1274,
+   "style_why": null
   }
  },
  "judgment_burns": {
@@ -573,7 +576,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 80979.5
+    "last_append_age_min": 81138.2
    },
    {
     "family": "FUND-VALUE-P1",
@@ -581,7 +584,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 81823.9
+    "last_append_age_min": 81982.7
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -589,7 +592,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 78617.3
+    "last_append_age_min": 78776.0
    }
   ]
  },
@@ -744,7 +747,7 @@
   "file": "TICKET-2026-12-01.json",
   "bar": "2026-12-01",
   "decision_bar": "2026-12-01",
-  "generated": "2026-12-02T09:47:33+08:00",
+  "generated": "2026-12-02T16:44:44+08:00",
   "rows": [
    {
     "symbol": "510760",
@@ -1199,11 +1202,11 @@
     "lens": "1M",
     "line_pct": 1.0,
     "latest": {
-     "bar": "2026-11-19",
-     "reading_pct": 0.997,
-     "capacity_cny": 1003004.42,
+     "bar": "2026-12-01",
+     "reading_pct": 0.2118,
+     "capacity_cny": 4722073.02,
      "admits": true,
-     "binding": "159549"
+     "binding": "510980"
     },
     "earliest": {
      "year": 2015,
@@ -1212,7 +1215,7 @@
     },
     "first_admit_year": 2016,
     "last_refuse_year": 2015,
-    "capacity_multiple": 1.66,
+    "capacity_multiple": 7.84,
     "capacity_multiple_years": [
      2015,
      2026
@@ -1220,7 +1223,7 @@
     "n_years_measured": 11,
     "n_admit": 10,
     "reproduces_published": true,
-    "evidence_cutoff": "2026-11-19",
+    "evidence_cutoff": "2026-12-01",
     "path": "results/etf_book_era_capacity.json"
    }
   },
@@ -1355,16 +1358,16 @@
  "precision_wait": {
   "verdict": "WAITING_COSTS_MORE_THAN_IT_INSURES",
   "target_pp": 5.0,
-  "wait_years": 13.606,
-  "forgo_cny": 1860099.6,
-  "avoided_cny": 781.4,
-  "ratio": 2380.4989,
-  "p_star": 10.7122,
+  "wait_years": 14.042,
+  "forgo_cny": 1833428.7,
+  "avoided_cny": 1503.7,
+  "ratio": 1219.2433,
+  "p_star": 10.3636,
   "p_star_above_one": true,
-  "mde80_now_pp": 8.7419,
-  "sentence": "把选股腿的尺子从 8.74pp 压到 5.0pp，要再攒 3,429 根 bar = 13.6 年（样本还要长 3.06 倍）：这期间这本书会换 171 次仓、账面翻 189 遍。若 edge 为真，等掉的是 1860100 元（每 100 万）；若这本书根本没有 edge，等它省下的成本只有 173644 元 × p=0.0045 = 781 元——差 2380 倍。等要划算，需要「这本书没有 edge」这一前提的概率高于 10.71——而概率最多 1.00，所以这条路在任何概率下都不划算。",
-  "evidence_cutoff": "2026-11-20",
-  "generated": "2026-11-21T06:49:00+0800",
+  "mde80_now_pp": 8.8231,
+  "sentence": "把选股腿的尺子从 8.82pp 压到 5.0pp，要再攒 3,539 根 bar = 14.0 年（样本还要长 3.11 倍）：这期间这本书会换 177 次仓、账面翻 193 遍。若 edge 为真，等掉的是 1833429 元（每 100 万）；若这本书根本没有 edge，等它省下的成本只有 176906 元 × p=0.0085 = 1504 元——差 1219 倍。等要划算，需要「这本书没有 edge」这一前提的概率高于 10.36——而概率最多 1.00，所以这条路在任何概率下都不划算。",
+  "evidence_cutoff": "2026-12-01",
+  "generated": "2026-12-02T16:39:40+0800",
   "path": "results/etf_book_target_price.json",
   "producer": "scripts/etf_book_target_price.py",
   "present": true
@@ -3163,28 +3166,28 @@
   "status": "ok",
   "source": "exchange_calendar_audit.load_calendar/expected_last_day",
   "calendar_last": "2026-12-31",
-  "expected_bar": "2026-12-01",
+  "expected_bar": "2026-12-02",
   "rows": [
    {
     "face": "etf_book",
     "label": "⑥ ETF 复合书",
     "cutoff": "2026-12-01",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    },
    {
     "face": "risk_tape",
     "label": "③ 风险带（zt 四面板）",
     "cutoff": "2026-12-01",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    },
    {
     "face": "market",
     "label": "① 市场政体态",
     "cutoff": "2026-12-01",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    }
   ],
   "monthly": [
@@ -3199,8 +3202,8 @@
     "state": "behind"
    }
   ],
-  "worst_face": null,
-  "worst_owed_sessions": 0,
+  "worst_face": "⑥ ETF 复合书",
+  "worst_owed_sessions": 1,
   "unreadable": [],
   "book_panel_last_bar": "2026-12-01"
  },

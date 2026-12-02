@@ -733,6 +733,7 @@ def _divlowvol_track(list_as_of):
                 "n_picks": track.get("n_picks"),
             }
         bench = track.get("benchmark") or {}
+        style = track.get("style_benchmark") or {}
         return {
             "about": list_as_of,
             "entry_bar": track.get("entry_bar"),
@@ -743,6 +744,10 @@ def _divlowvol_track(list_as_of):
             "bench_n": bench.get("n"),
             "bench_ret_pct": bench.get("ret_pct"),
             "excess_pp": track.get("excess_pp"),
+            "style_n": style.get("n"),
+            "style_ret_pct": style.get("ret_pct"),
+            "style_excess_pp": track.get("style_excess_pp"),
+            "style_why": style.get("why"),
         }
     return _previous_divlowvol_track(list_as_of)
 
@@ -774,6 +779,7 @@ def _previous_divlowvol_track(list_as_of):
     if best is None:
         return None
     bench = best.get("benchmark") or {}
+    style = best.get("style_benchmark") or {}
     return {
         "about": best.get("list_as_of"),
         "is_previous": True,
@@ -785,7 +791,32 @@ def _previous_divlowvol_track(list_as_of):
         "bench_n": bench.get("n"),
         "bench_ret_pct": bench.get("ret_pct"),
         "excess_pp": best.get("excess_pp"),
+        "style_n": style.get("n"),
+        "style_ret_pct": style.get("ret_pct"),
+        "style_excess_pp": best.get("style_excess_pp"),
+        "style_why": style.get("why"),
     }
+
+
+def _divlowvol_style_line(trk):
+    """The closer ruler, printed next to the market excess (never instead of it).
+
+    A sleeve that beat the market by +0.78pp in two sessions did not thereby prove
+    stock-picking: part of that is the low-volatility style simply losing less.  The
+    track face carries both rulers; a page that prints only the market one lets the
+    reader credit the sort with the style's fortnight.
+    """
+    if not trk:
+        return None
+    if trk.get("style_ret_pct") is not None:
+        return ("    - 同一窗口**低波半区等权**（名单日按 60 日收益波动率取中位数以下一半，"
+                "{} 只可定价）**{:+.2f}%** → 相对**风格**超额 **{:+.2f}pp**："
+                "全市场那条量「持有任何东西赚没赚」，这一条量「低波这个风格赚没赚」，"
+                "两者之差才是股息率排序自己的贡献。".format(
+                    trk.get("style_n"), trk["style_ret_pct"],
+                    trk.get("style_excess_pp") or 0.0))
+    return ("    - 低波半区尺子这次读不到（{}）——不拿全市场尺子冒充风格尺子。"
+            .format(trk.get("style_why") or "无原因记录"))
 
 
 def _prior_export_equity(day: str):
@@ -4119,6 +4150,9 @@ def render_md(p: dict) -> str:
                          _trk.get("excess_pp") or 0.0))
             L.append("    - 出处：`results/divlowvol_live/tracks/TRACK-{}.json`"
                      "（上一代记录已归档；每代名单各自一份，不混算）".format(_trk.get("about")))
+            _style = _divlowvol_style_line(_trk)
+            if _style:
+                L.append(_style)
         elif _trk and _trk.get("ret_pct") is not None:
             L.append("  - **这份名单这段到底赚了多少**：{} 进、{} 出（{} 个交易日），"
                      "{} 只按发布权重等权 **{:+.2f}%**；同一窗口全市场等权"
@@ -4131,6 +4165,9 @@ def render_md(p: dict) -> str:
                          _trk.get("excess_pp") or 0.0))
             L.append("    - 出处：`results/divlowvol_live/track_latest.json`"
                      "（名单面自己不产结果，这一行是它的前向实绩面）")
+            _style = _divlowvol_style_line(_trk)
+            if _style:
+                L.append(_style)
         else:
             L.append("  - 这份名单这段赚了多少：**读不到**"
                      "（前向实绩面缺，或它追的是另一份名单）——不借用别份名单的数")
@@ -4151,6 +4188,9 @@ def render_md(p: dict) -> str:
                          _trkp.get("excess_pp") or 0.0))
             L.append("    - 出处：`results/divlowvol_live/tracks/TRACK-{}.json`"
                      "（上一代记录已归档；每代名单各自一份，不混算）".format(_trkp.get("about")))
+            _style = _divlowvol_style_line(_trkp)
+            if _style:
+                L.append(_style)
         L.append("  - 本机可再生性：面板 "
                  f"`{rec['picks_panel']}` "
                  + ("**在位**" if rec["picks_panel_present"] else
@@ -6854,6 +6894,20 @@ def selftest() -> int:
           and any(v["version"].startswith("v2")
                   for v in p1["chain_versions"]))
     check("disclaimers present", len(p1["disclaimers"]) >= 3)
+
+    def _section_between(md, head, span=4):
+        """The named line plus its indented follow-ups -- r2208.
+
+        A whole-page substring test lets an identical number printed by another
+        face prove itself: the capacity block's own reading (0.2118%) also appears
+        in the at-size paragraph, so "not in md" was false for the wrong reason.
+        """
+        lines = md.split("\n")
+        for i, ln in enumerate(lines):
+            if head in ln:
+                return "\n".join(lines[i:i + span])
+        return ""
+
     md1 = render_md(p1)
     p2 = build_payload(day)
     md2 = render_md(p2)
@@ -7558,19 +7612,21 @@ def selftest() -> int:
             _deg8["etf_capacity"] = {"present": False,
                                      "note": "容量面未产出（缺面不读 0）"}
             _md8 = render_md(_deg8)
+            _blk8 = _section_between(_md8, "这单装得进市场吗")
             check("a missing capacity face prints a reason, never a reading (r1826)",
-                  "今天不印数" in _md8
-                  and "{:.4f}%".format(_crd1) not in _md8
-                  and "能过的资本上限" not in _md8)
+                  "今天不印数" in _blk8
+                  and "{:.4f}%".format(_crd1) not in _blk8
+                  and "能过的资本上限" not in _blk8)
             _deg9 = json.loads(json.dumps(p1))
             _c9 = dict(_deg9.get("etf_capacity") or {})
             _c9["session"] = "1999-01-01"
             _deg9["etf_capacity"] = _c9
             _md9 = render_md(_deg9)
+            _blk9 = _section_between(_md9, "这单装得进市场吗")
             check("a capacity face on another session is refused, not quoted (r1826)",
-                  "不是同一天" in _md9
-                  and "{:.4f}%".format(_crd1) not in _md9
-                  and "能过的资本上限" not in _md9)
+                  "不是同一天" in _blk9
+                  and "{:.4f}%".format(_crd1) not in _blk9
+                  and "能过的资本上限" not in _blk9)
         # r1787: the money line and the timing line must both be on the page, and
         # the page must say that BOTH are needed -- funding on a day the rule says
         # wait is the mistake this section exists to prevent.

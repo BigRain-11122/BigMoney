@@ -24,6 +24,13 @@ Benchmark = equal weight of **every symbol that has bars on both the entry and t
 cutoff dates** in the same panel -- i.e. "what holding the whole market earned in
 the same window", which is the only comparison that costs nothing to construct.
 
+A second, closer ruler rides next to it: the **low-vol half** of the same panel,
+screened by 60-bar daily-return volatility measured **at the list date** and held
+over the same window.  Without it every point of "the sleeve beat the market" reads
+as stock-picking skill, when part of it is simply the low-volatility style having a
+good fortnight; the difference between the two rulers is what the yield sort itself
+contributed.
+
 A stale list is stated, not hidden: if the rule should have re-fired since the
 published `as_of`, the face names it in `list_age` together with the reason the
 new list is missing (the panel that builds it is not on this machine).
@@ -51,6 +58,67 @@ OUT_MD = os.path.join(ROOT, "docs", "divlowvol_live")
 # treated as unbuyable rather than as a late entry (a month is longer than any
 # honest fill window for a monthly sleeve).
 MAX_ENTRY_LAG_SESSIONS = 10
+
+# The style ruler: how much of the sleeve's excess is just "low volatility did
+# well"?  Volatility is measured on the list date only (bars at or before
+# `as_of`), so the ruler cannot see a return the list could not have seen.
+VOL_LOOKBACK = 60
+VOL_MIN_OBS = 20
+
+
+def _daily_vol(bars, as_of, dates, lookback=VOL_LOOKBACK, min_obs=VOL_MIN_OBS):
+    """Daily return std over the bars at or before `as_of`.  None = not measurable."""
+    window = [d for d in dates if d <= as_of][-(lookback + 1):]
+    closes = [bars[d] for d in window if d in bars]
+    if len(closes) < min_obs + 1:
+        return None
+    rets = []
+    for a, b in zip(closes, closes[1:]):
+        if a and a > 0:
+            rets.append(b / a - 1.0)
+    if len(rets) < min_obs:
+        return None
+    mean = sum(rets) / len(rets)
+    var = sum((r - mean) ** 2 for r in rets) / (len(rets) - 1)
+    return var ** 0.5
+
+
+def lowvol_half_bench(panel, as_of, entry, cutoff, dates,
+                      lookback=VOL_LOOKBACK, min_obs=VOL_MIN_OBS):
+    """Equal weight of the low-vol half of the panel, held over the same window.
+
+    The all-market ruler answers "did holding anything make money"; this one
+    answers "did holding *this style* make money", which is the closest ruler the
+    sleeve can be held to.  Membership is decided at the list date (no look-ahead)
+    and priced on the same entry/cutoff bars as the sleeve.
+    """
+    vols = {}
+    for code, bars in panel.items():
+        v = _daily_vol(bars, as_of, dates, lookback, min_obs)
+        if v is not None:
+            vols[code] = v
+    if not vols:
+        return {"n": 0, "ret_pct": None, "vol_median": None, "n_screened": 0,
+                "why": "no symbol had %d bars at or before the list date" % (min_obs + 1)}
+    ordered = sorted(vols.values())
+    mid = len(ordered) // 2
+    median = (ordered[mid] if len(ordered) % 2
+              else (ordered[mid - 1] + ordered[mid]) / 2.0)
+    rets = []
+    for code, v in vols.items():
+        if v > median:
+            continue
+        bars = panel[code]
+        p0, p1 = bars.get(entry), bars.get(cutoff)
+        if p0 and p1 and p0 > 0:
+            rets.append(p1 / p0 - 1.0)
+    return {"n": len(rets),
+            "ret_pct": (round(sum(rets) / len(rets) * 100.0, 4) if rets else None),
+            "vol_median": round(median, 8),
+            "vol_lookback": lookback,
+            "n_screened": len(vols),
+            "why": (None if rets else
+                    "the low-vol half has no symbol priced on both bars")}
 
 
 def _read_bars(path):
@@ -163,6 +231,16 @@ def _awaiting_face(picks, as_of, cutoff, dates):
             "ret_pct": None,
         },
         "excess_pp": None,
+        "style_benchmark": {
+            "what": ("equal weight of the low-vol half measured at the list date, "
+                     "held over the same window"),
+            "n": 0,
+            "ret_pct": None,
+            "vol_median": None,
+            "n_screened": 0,
+            "why": "no window has opened yet, so no style return exists",
+        },
+        "style_excess_pp": None,
         "best": None,
         "worst": None,
         "list_age": {
@@ -285,6 +363,11 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
             bench_rets.append(p1 / p0 - 1.0)
     bench = sum(bench_rets) / len(bench_rets) if bench_rets else None
 
+    # Second ruler: the low-vol half of the same panel, decided on the list date and
+    # held over the same window.  Splitting "the style earned this" from "the yield
+    # sort earned this" is impossible against the all-market benchmark alone.
+    style_bench = lowvol_half_bench(panel, as_of, entry, cutoff, dates)
+
     # The rule fires monthly on month-start; name the gap if a month-start has
     # passed since publication without a new list.
     month_starts = [d for i, d in enumerate(dates)
@@ -326,6 +409,9 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
             "ret_pct": round(bench * 100.0, 4) if bench is not None else None,
         },
         "excess_pp": (round((port - bench) * 100.0, 4) if bench is not None else None),
+        "style_benchmark": style_bench,
+        "style_excess_pp": (round((port - style_bench["ret_pct"] / 100.0) * 100.0, 4)
+                            if style_bench.get("ret_pct") is not None else None),
         "best": ({"code": best["code"], "ret_pct": best["ret_pct"]} if best else None),
         "worst": ({"code": worst["code"], "ret_pct": worst["ret_pct"]} if worst else None),
         "list_age": {
@@ -392,6 +478,24 @@ def render_md(face):
         return "\n".join(lines)
     band = face["benchmark"]["ret_pct"]
     degenerate = bool(face.get("degenerate_interval"))
+    style = face.get("style_benchmark") or {}
+    style_ret = style.get("ret_pct")
+    if degenerate:
+        style_line = ("- 低波半区那条尺子同样只在同一根 bar 上买与标，此刻也没有间隔可报。")
+    elif style_ret is not None:
+        style_line = (
+            "- 同一窗口里**低波半区等权**（名单日按 %s 日收益波动率取中位数以下一半，"
+            "%s 只可筛 / %s 只可定价）是 **%+.2f%%** → 相对**风格**超额 **%+.2fpp**。"
+            "全市场那条回答「持有任何东西赚没赚」，这一条回答「低波这个风格赚没赚」，"
+            "两者之差才是股息率排序自己的贡献。"
+            % (style.get("vol_lookback"), style.get("n_screened"), style.get("n"),
+               style_ret, face.get("style_excess_pp") or 0.0))
+    else:
+        style_line = ("- **低波半区尺子这次不可测**：%s（不拿全市场尺子冒充风格尺子）。"
+                      % (style.get("why") or "no reason recorded"))
+    if (not degenerate) and style_ret is not None and (face.get("window_sessions") or 0) < 10:
+        style_line += ("　窗口只有 %d 根 bar：这两个数只说明「这段哪一类跌得少」，"
+                       "不是选股能力的判决。" % face["window_sessions"])
     headline = (
         "- 名单里的 **%d 只**都在**同一根 bar（%s）**上买与标：还没有持有间隔可报——"
         "这不是「走平 0%%」，是「还没走」。全市场等权那条腿同理，超额此刻无意义。"
@@ -414,6 +518,8 @@ def render_md(face):
         "## 一句话",
         "",
         headline,
+        "",
+        style_line,
         "",
         "## 逐只（%d 只）" % len(face["rows"]),
         "",
@@ -467,7 +573,7 @@ def _payload(face):
     still filling symbols, so it is compared separately (named, never silently
     accepted) instead of being part of the byte-identical core.
     """
-    drop = {"benchmark", "excess_pp"}
+    drop = {"benchmark", "excess_pp", "style_benchmark", "style_excess_pp"}
     return json.dumps({k: v for k, v in face.items() if k not in drop},
                       ensure_ascii=False, sort_keys=True)
 
@@ -525,6 +631,12 @@ def cmd_check(face):
         bench_note = (" BENCH_PANEL_MOVED n %s->%s ret %s->%s"
                       % (pub_bench.get("n"), face["benchmark"]["n"],
                          pub_bench.get("ret_pct"), face["benchmark"]["ret_pct"]))
+    pub_style = published.get("style_benchmark") or {}
+    if pub_style.get("n_screened") != face["style_benchmark"].get("n_screened"):
+        bench_note += (" STYLE_PANEL_MOVED screened %s->%s n %s->%s"
+                       % (pub_style.get("n_screened"),
+                          face["style_benchmark"].get("n_screened"),
+                          pub_style.get("n"), face["style_benchmark"].get("n")))
     if face.get("status") == "AWAITING_FIRST_BAR":
         # r2323: no numbers exist yet, so the settled sentence must not try to print one
         print("CHECK_OK %s awaiting first bar after as_of %s (cutoff %s, %d names)%s"
@@ -638,6 +750,43 @@ def _selftest():
         OUT_JSON = keep
     leg("md page states the caliber and the stale-list cause",
         "口径" in render_md(face) and "为什么是" in render_md(face))
+
+    # --- style ruler: the low-vol half, decided at the list date ---
+    # A second hermetic panel with 22 bars, so the screening defaults exercise at a
+    # smaller lookback.  L* alternate 0.1%/0.2% a day, H* 5%/4% -- the median splits
+    # them cleanly, which is what the leg has to see.
+    lb_dates = ["2026-09-%02d" % d for d in range(1, 23)]
+
+    def _series(amp):
+        return {d: 100.0 * (1.0 + (amp if i % 2 == 0 else -amp))
+                for i, d in enumerate(lb_dates)}
+
+    lb_panel = {"L1": _series(0.001), "L2": _series(0.002),
+                "H1": _series(0.05), "H2": _series(0.04)}
+    lb_entry, lb_cut = lb_dates[10], lb_dates[20]
+    sb = lowvol_half_bench(lb_panel, lb_dates[9], lb_entry, lb_cut, lb_dates,
+                           lookback=8, min_obs=4)
+    leg("the style ruler screens the low-vol half and prices only those names",
+        sb["n_screened"] == 4 and sb["n"] == 2, sb)
+    exp_style = ((lb_panel["L1"][lb_cut] / lb_panel["L1"][lb_entry] - 1.0)
+                 + (lb_panel["L2"][lb_cut] / lb_panel["L2"][lb_entry] - 1.0)) / 2.0
+    leg("the style ruler prices that half on the same entry/cutoff bars",
+        sb["ret_pct"] is not None and abs(sb["ret_pct"] - exp_style * 100) < 5e-4,
+        (sb["ret_pct"], exp_style * 100))
+    lb_after = {k: dict(v) for k, v in lb_panel.items()}
+    for code, series_c in lb_after.items():
+        for i, d in enumerate(lb_dates):
+            if i >= 10:
+                series_c[d] = 1000.0 if (len(code) + i) % 2 else 1.0
+    sb2 = lowvol_half_bench(lb_after, lb_dates[9], lb_entry, lb_cut, lb_dates,
+                            lookback=8, min_obs=4)
+    leg("the style ruler decides membership on the list date only (no look-ahead)",
+        sb2["vol_median"] == sb["vol_median"] and sb2["n_screened"] == sb["n_screened"]
+        and sb2["n"] == sb["n"], (sb["vol_median"], sb2["vol_median"]))
+    leg("a face whose style ruler cannot be measured says so instead of borrowing the market ruler",
+        "低波半区" in render_md(face)
+        and ("不可测" in render_md(face) or face["style_benchmark"]["ret_pct"] is not None),
+        face["style_benchmark"].get("why"))
 
     # r2323: a list published ON the panel's last bar has no next bar. That is the
     # normal state for a day after a rotation, so it must read AWAITING_FIRST_BAR
