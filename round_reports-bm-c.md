@@ -5477,3 +5477,10 @@ ound_note 临时键已清（合并式工具不删键，手工定向删一个键�
 - 打乱门两次实现（pandas shuffle / numpy 秩点积）门值差 ~0.5pp = 不同随机流，非缺陷；mean IC 与 t 逐位相同。
 - 本地未达 origin commit 数 = 0（本轮提交后 push + ls-tree 自证）。
 
+
+### 首行机器面（补记）
+
+- machine_id=bm-c · **contention rc=3 CONTENTION**（peer 交互宿主 pid 52748 存活 4,988min、20 面近期共享写，证据 `results/_repo_write_contention.bm-c.json`）→ 本轮新文件面 only。
+- orphans=0（py_faces 17）· **watermark red=false lane=healthy**（`results/watermark_red.json` 2026-12-02 10:06:05）· attrition_ledger_guard scan **CLEAN**（4 账本，3 处历史缩行 healed，证据 `results/_attrition_guard_scan.json`）。
+- decisions.md origin blob 250,586B sha `79e3083b85c1…` == 水位（**零新决策行**）· orders 119 vs ack 337 → **未回执 0** · fleet/inbox 空。
+- GPU 面：提交前被 pre-commit claw 拦下（`gpu_free_vram` 是空值遗留别名，claw 仍判不一致）→ 走 `Tools/gpu_face.py apply` 统一 40 个 GPU 键（同一次 nvidia-smi：100% / 15,482 MiB of 16,384），遗留键归一为 902 MiB 后 audit `findings: []`。
