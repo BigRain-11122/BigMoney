@@ -111,6 +111,15 @@ TO_ORDER_FACES = {
 # the two words this book treats as "still alive"
 ALIVE_WORDS = ("GO", "SIGNIFICANT")
 
+# r2404: one frozen rule, two readings. The basis-timing cards' headline is the CARRY
+# number (what the spread earns on notional); the account a holder actually collects is
+# a different, smaller number that lives in the frames face. A reader of this book should
+# not have to open the CEO page to learn the difference, so the two readings are joined
+# onto the card. Both come from the faces that already own them -- nothing re-typed.
+BASIS_CARDS = ("basis_timing_size", "basis_timing_perm")
+BASIS_FRAMES_REL = "results/basis_timing_frames/FRAMES.json"
+BASIS_CASH_REL = "results/basis_timing_cash/CASH.json"
+
 
 def _load(path):
     with io.open(path, encoding="utf-8") as f:
@@ -286,6 +295,52 @@ def similarity(a, b):
     return len(a & b) / float(len(a | b))
 
 
+def basis_account_view(cid, loader=_load, digester=digest_of):
+    """r2404: the same frozen rule read two ways, joined onto the card that quotes carry.
+
+    The card's headline is `carry_on_notional` -- what the spread earns against notional
+    while it is on. The holder collects `account` (same rule, same days, marked to the
+    account's own equity) and, once the flat half is paid at GC001, `with_cash`. Reading
+    only the headline made a GO row look like a 10%/yr account; the breakeven says how
+    much of the spread has to survive for the hedge to beat simply holding.
+
+    Missing either face prints nothing at all -- half a bridge is a claim, not a number.
+    """
+    if cid not in BASIS_CARDS:
+        return None
+    try:
+        fr = loader(BASIS_FRAMES_REL)
+        cs = loader(BASIS_CASH_REL)
+    except (OSError, ValueError):
+        return None
+    prods_fr = (fr or {}).get("products") or {}
+    prods_cs = (cs or {}).get("products") or {}
+    rows = []
+    for sym in ("IC", "IM"):      # the two products the band admits
+        a = prods_fr.get(sym) or {}
+        b = prods_cs.get(sym) or {}
+        carry = (a.get("carry_on_notional") or {}).get("geo_pp")
+        acct = (a.get("account") or {}).get("geo_pp")
+        if carry is None or acct is None:
+            return None
+        rows.append({
+            "sym": sym,
+            "carry_pp": carry,
+            "account_pp": acct,
+            "account_with_cash_pp": ((b.get("timing") or {}).get("with_cash") or {}).get("ann_pct"),
+            "breakeven_pp": ((fr or {}).get("hedge_breakeven_pp") or {}).get(sym),
+        })
+    return {
+        "rows": rows,
+        "frames": BASIS_FRAMES_REL,
+        "cash": BASIS_CASH_REL,
+        "frames_digest": digester(BASIS_FRAMES_REL),
+        "cash_digest": digester(BASIS_CASH_REL),
+        "generated": (fr or {}).get("generated"),
+        "cutoff": (fr or {}).get("evidence_cutoff"),
+    }
+
+
 def build(supply_report, loader=_load, digester=digest_of):
     """Join the supply truth with the evidence files, one row per verdict."""
     entries = []
@@ -351,6 +406,7 @@ def build(supply_report, loader=_load, digester=digest_of):
                 "gates": arm_gates,
                 "result": e["result"],
                 "evidence_digest": digester(e["result"]) if e["result"] else None,
+                "account_view": basis_account_view(e["id"], loader, digester),
                 "result_present": payload is not None,
                 "finished": e["finished"],
                 "off_bank": e["off_bank"],
@@ -779,6 +835,41 @@ def render(report):
         lines.append("这一节只搬判词与证据，不追加任何新判定；行级数字与关卡在上面的分族表里。")
         lines.append("")
 
+    # r2404: the GO rows above quote CARRY -- what the spread earns against notional.
+    # The account a holder actually collects is the frames face's other reading of the
+    # same rule, and the breakeven says how much of the spread has to survive. Printing
+    # only the headline let a 10%/yr row read as a 10%/yr account.
+    views = {}
+    for c in report["rows"]:
+        if c.get("account_view"):
+            views.setdefault(c["id"], c["account_view"])
+    if views:
+        # two cards can quote the same pair of faces (size and perm are two framings of
+        # one rule); printing the same measurement twice would read as two evidences.
+        by_faces = {}
+        for cid in sorted(views):
+            v = views[cid]
+            by_faces.setdefault((v.get("frames_digest"), v.get("cash_digest"), v.get("cutoff")),
+                                []).append(cid)
+        lines.append("## 同一条规则的两种读法")
+        lines.append("")
+        for (fdig, cdig, cut), cids in sorted(by_faces.items(), key=lambda kv: kv[1][0]):
+            lines.append(f"（{'、'.join(cids)} 读的是同一对读数，本块只印一次；截止 {cut or '-'}）")
+            lines.append("")
+            for r in views[cids[0]].get("rows") or []:
+                tail = ""
+                if r.get("account_with_cash_pp") is not None:
+                    tail = f"（空仓那半按 GC001 计息后 +{r['account_with_cash_pp']:.2f}%）"
+                be = r.get("breakeven_pp")
+                be_txt = f"；对冲平衡价 {be:.2f}pp/年" if be is not None else ""
+                lines.append(
+                    f"- **{r['sym']}**：carry 口径 +{r['carry_pp']:.2f}%/年 vs 持有账户口径 "
+                    f"+{r['account_pp']:.2f}%/年{tail}{be_txt}")
+            lines.append("")
+        lines.append("读法：carry 是价差对自己名义的收益，账户口径是同一个规则、同一批日子按账户权益"
+                     f"记的结果——两张面各说各的，都不是新的判词（来源 {BASIS_FRAMES_REL}、{BASIS_CASH_REL}）。")
+        lines.append("")
+
     # r2221: a GO on this page is a verdict, not a ticket. Say what still stands in the way.
     if report.get("to_order"):
         lines.append("## 离下单还差什么（每个活结论一行）")
@@ -1092,6 +1183,49 @@ def selftest():
     checks.append(("a face that publishes no check detail says so and prints its readings",
                    bool(gap_blind) and "没公布检查明细" in gap_blind and "夏普 0.752" in gap_blind))
 
+    # r2404: the GO row's headline is carry; the holder's number lives one face over.
+    # Three legs: the view follows the face, a missing face prints nothing, and a moved
+    # face speaks STALE instead of "we compute differently now".
+    _fr = {"products": {"IC": {"carry_on_notional": {"geo_pp": 10.25}, "account": {"geo_pp": 3.05}},
+                        "IM": {"carry_on_notional": {"geo_pp": 9.57}, "account": {"geo_pp": 1.01}}},
+           "hedge_breakeven_pp": {"IC": 7.2, "IM": 8.57},
+           "generated": "g1", "evidence_cutoff": "2026-12-02"}
+    _cs = {"products": {"IC": {"timing": {"with_cash": {"ann_pct": 4.36}}},
+                        "IM": {"timing": {"with_cash": {"ann_pct": 1.79}}}}}
+
+    def _view_loader(fr, cs):
+        def load(path):
+            if path == BASIS_FRAMES_REL:
+                return fr
+            if path == BASIS_CASH_REL:
+                return cs
+            raise OSError(path)
+        return load
+
+    v = basis_account_view("basis_timing_size", _view_loader(_fr, _cs), digester=lambda p: "abc123")
+    checks.append(("the account view quotes both readings from the faces",
+                   bool(v) and v["rows"][0]["carry_pp"] == 10.25 and v["rows"][0]["account_pp"] == 3.05
+                   and v["rows"][0]["breakeven_pp"] == 7.2))
+    moved_fr = json.loads(json.dumps(_fr))
+    moved_fr["products"]["IC"]["carry_on_notional"]["geo_pp"] = 9.25
+    v2 = basis_account_view("basis_timing_size", _view_loader(moved_fr, _cs), digester=lambda p: "abc123")
+    checks.append(("moving the carry on the face moves the view (no re-typed number)",
+                   bool(v2) and v2["rows"][0]["carry_pp"] == 9.25))
+    v_nocs = basis_account_view("basis_timing_size", _view_loader(_fr, {}), digester=lambda p: None)
+    checks.append(("a cash face with no numbers leaves that column empty, never 0",
+                   bool(v_nocs) and v_nocs["rows"][0]["account_with_cash_pp"] is None))
+    half = {"products": {"IC": {"carry_on_notional": {"geo_pp": 10.25}}}}
+    checks.append(("a half-read frames face prints nothing",
+                   basis_account_view("basis_timing_size", _view_loader(half, _cs), digester=lambda p: None) is None))
+    checks.append(("a card outside the basis family asks for no view",
+                   basis_account_view("trend_single_IC_long", _view_loader(_fr, _cs), digester=lambda p: None) is None))
+    base_v = json.loads(json.dumps(rep2, ensure_ascii=False))
+    base_v["rows"][0]["account_view"] = {"rows": [], "frames_digest": "aaaa", "cash_digest": "bbbb"}
+    moved_v = json.loads(json.dumps(base_v, ensure_ascii=False))
+    moved_v["rows"][0]["account_view"]["frames_digest"] = "cccc"
+    checks.append(("a moved frames face speaks STALE, not CHECK FAILED",
+                   classify_drift(base_v, moved_v) == "STALE"))
+
     bad = [n for n, ok in checks if not ok]
     for n, ok in checks:
         print(("PASS " if ok else "FAIL ") + n)
@@ -1113,6 +1247,11 @@ def _input_stamps(rep):
             # must read as STALE, not as "we compute differently now".
             tuple(sorted({r.get("stamp") for v in (rep.get("to_order") or {}).values()
                           for r in v if r.get("stamp")})),
+            # r2404: same rule for the joined account view -- its numbers come from the
+            # frames/cash faces, so their bytes moving is an input move, not our arithmetic.
+            tuple(sorted({(c.get("id"), (c.get("account_view") or {}).get("frames_digest"),
+                           (c.get("account_view") or {}).get("cash_digest"))
+                          for c in rows if c.get("account_view")})),
             tuple(sorted({(c.get("id"), str(c.get("arm")), c.get("evidence_digest"))
                           for c in rows})))
 
