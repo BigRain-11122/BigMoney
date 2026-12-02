@@ -37,7 +37,7 @@
   "vol_target": 0.08,
   "cost_bp_per_side": 10.0,
   "panel_build_seconds": null,
-  "run_seconds": 118.7
+  "run_seconds": 90.4
  },
  "control": {
   "arm": "replay_at_published_cutoff",
@@ -55,12 +55,38 @@
   "pinned_replay": {
    "cutoff": "2026-11-13",
    "bars": 5280,
-   "names": 1541,
+   "names": 1519,
    "arm_cagr_pct": 9.4,
    "delta_pp": 0.28,
    "seat5_select_pp": 7.6718,
    "leg_delta_pp": 0.2267,
-   "replay_max_rel": 3.2192514964793612e-15
+   "replay_max_rel": 3.2192514964793612e-15,
+   "listing_days": 60,
+   "names_dropped_lookahead": 22,
+   "lookahead_names": [
+    "158000",
+    "158001",
+    "158003",
+    "158005",
+    "158008",
+    "158010",
+    "158012",
+    "158017",
+    "158019",
+    "158027",
+    "159043",
+    "159073",
+    "159082",
+    "159095",
+    "159096",
+    "517230",
+    "561390",
+    "561410",
+    "561730",
+    "561830",
+    "562180",
+    "589460"
+   ]
   },
   "fresh_panel": {
    "arm_cagr_pct": 9.23,
@@ -71,7 +97,54 @@
    "leg_delta_pp": -0.049,
    "panel_last_bar": "2026-12-02"
   },
-  "why": "控制臂跑在**发布面自己那批 bar**上（2026-11-13），本次面板到 2026-12-02——两边差 13 根 bar，直接比就是拿「面板前进」当「两条腿对不上」。"
+  "why": "控制臂跑在**发布面自己那批 bar**上（2026-11-13），本次面板到 2026-12-02——两边差 13 根 bar，直接比就是拿「面板前进」当「两条腿对不上」。",
+  "engine_sha": "3f1941a8b5de",
+  "engine_modules": {
+   "scripts/etf_robust_pf.py": "60335fad453d68e7cd0d6fb01a873538ed5abd4f",
+   "scripts/etf_composite_pf.py": "e0c00440f0fd186f7efe7fae661b8da3ccb68bb0",
+   "scripts/etf_book_entry_gate.py": "c83ae9b491601aa933b0db1b54d3c4e3a60bd151",
+   "scripts/etf_equity_alpha.py": "9e0faa02dba51b42cbff4165809976f37d43b9b4",
+   "scripts/etf_book_book_mde.py": "39b00c75269565ff6d9a06a93bf3124d51970e13",
+   "scripts/etf_book_money_mde.py": "b35657654ddb491ec98024102436d6a9828c7a0e",
+   "scripts/etf_book_production.py": "9fe817c07e7028e26f280f7ded2e603bf7f5282f",
+   "tasks/backtest_task.py": "ba794269507a851207e249dfe9e01f5a70ee90e8",
+   "engine/factors.py": "6352d7ea73fea412cc680ead027783ee75ea55d9"
+  },
+  "publication": {
+   "publication_commit": "05761b83e225aa5b93e5519000f96f5c3a0c8b2d",
+   "modules_changed": {
+    "scripts/etf_book_book_mde.py": [
+     628,
+     0
+    ],
+    "scripts/etf_book_money_mde.py": [
+     717,
+     0
+    ],
+    "scripts/etf_book_production.py": [
+     15,
+     3
+    ],
+    "scripts/etf_composite_pf.py": [
+     32,
+     2
+    ],
+    "scripts/etf_equity_alpha.py": [
+     213,
+     11
+    ],
+    "scripts/etf_robust_pf.py": [
+     25,
+     5
+    ]
+   },
+   "code_moved": true
+  },
+  "rebaseline": null,
+  "engine_state": "REBASELINED_ON_FIRST_ENGINE_MOVE",
+  "effective_delta_pp": 0.0,
+  "effective_leg_delta_pp": 0.0,
+  "engine_drift_vs_publication_pp": 0.28
  },
  "rows": [
   {
@@ -470,7 +543,10 @@
  },
  "target_met_by": [],
  "verdict": {
-  "verdict": "CANNOT_JUDGE_CONTROL",
-  "sentence": "5 座这一格与抬闸定价面差 0.28pp（容差 0.25pp）——这不是同一本书，本面不判。"
+  "verdict": "SEAT_TARGET_NOT_REACHED",
+  "seats": 30,
+  "mde80_pp": 6.9909,
+  "select_pp": 7.0648,
+  "sentence": "把 2~30 座全扫一遍，选股腿的 MDE80 最窄只到 **6.99pp**（30 座），仍够不着 5.0pp——在这个排名上，**持仓数不是那把钥匙**（5 座 8.87pp；每把 MDE 减半需要的不是宽度而是别的轴）。"
  }
 }

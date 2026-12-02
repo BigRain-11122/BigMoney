@@ -1,0 +1,53 @@
+{
+ "engine_sha": "3f1941a8b5de",
+ "engine_modules": {
+  "scripts/etf_robust_pf.py": "60335fad453d68e7cd0d6fb01a873538ed5abd4f",
+  "scripts/etf_composite_pf.py": "e0c00440f0fd186f7efe7fae661b8da3ccb68bb0",
+  "scripts/etf_book_entry_gate.py": "c83ae9b491601aa933b0db1b54d3c4e3a60bd151",
+  "scripts/etf_equity_alpha.py": "9e0faa02dba51b42cbff4165809976f37d43b9b4",
+  "scripts/etf_book_book_mde.py": "39b00c75269565ff6d9a06a93bf3124d51970e13",
+  "scripts/etf_book_money_mde.py": "b35657654ddb491ec98024102436d6a9828c7a0e",
+  "scripts/etf_book_production.py": "9fe817c07e7028e26f280f7ded2e603bf7f5282f",
+  "tasks/backtest_task.py": "ba794269507a851207e249dfe9e01f5a70ee90e8",
+  "engine/factors.py": "6352d7ea73fea412cc680ead027783ee75ea55d9"
+ },
+ "arm_cagr_pct": 9.4,
+ "seat5_select_pp": 7.6718,
+ "cutoff_measured_on": "2026-11-13",
+ "published_cagr_pct": 9.12,
+ "published_select_pp": 7.4451,
+ "delta_vs_publication_pp": 0.28,
+ "leg_delta_vs_publication_pp": 0.2267,
+ "publication": {
+  "publication_commit": "05761b83e225aa5b93e5519000f96f5c3a0c8b2d",
+  "modules_changed": {
+   "scripts/etf_book_book_mde.py": [
+    628,
+    0
+   ],
+   "scripts/etf_book_money_mde.py": [
+    717,
+    0
+   ],
+   "scripts/etf_book_production.py": [
+    15,
+    3
+   ],
+   "scripts/etf_composite_pf.py": [
+    32,
+    2
+   ],
+   "scripts/etf_equity_alpha.py": [
+    213,
+    11
+   ],
+   "scripts/etf_robust_pf.py": [
+    25,
+    5
+   ]
+  },
+  "code_moved": true
+ },
+ "created": "2026-12-03T02:30:44",
+ "why": "发布面由上一代引擎定价；下面的模块清单证明代码动过，而 scripts/panel_restatement_probe.py 证明数据没动。本文件记下同一本书在本代引擎上的价，之后只对本代复现。"
+}

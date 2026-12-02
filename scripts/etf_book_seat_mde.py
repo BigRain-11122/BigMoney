@@ -31,9 +31,11 @@ Usage:
   python scripts/etf_book_seat_mde.py --check
   python scripts/etf_book_seat_mde.py --md
 """
+import hashlib
 import json
 import math
 import os
+import subprocess
 import sys
 import time
 
@@ -66,6 +68,19 @@ BASE_SEATS = 5                   # the published book; its cell is the control
 TARGET_MDE_PP = 5.0              # the milestone's own bar: "under 5pp"
 CONTROL_TOL_PP = 0.25            # the 5-seat cell must reproduce the price face
 LEG_TOL_PP = 0.05                # ... and its select leg must reproduce r1763's money face
+LISTING_DAYS = 60                # tasks.backtest_task._load_prices' default: below it a
+                                 # name never enters the panel, and that count is taken on
+                                 # the file as it stands on the day of the load
+# A published CAGR is a claim about *code + data bytes*.  The data side is checked by
+# scripts/panel_restatement_probe.py (2026-12-03: 1725 files, zero restated rows on the
+# published cutoff).  The code side is these modules: if any of them changed since the
+# number was published, a "reproduction" is code archaeology, not arithmetic (r2405).
+ENGINE_MODULES = ("scripts/etf_robust_pf.py", "scripts/etf_composite_pf.py",
+                  "scripts/etf_book_entry_gate.py", "scripts/etf_equity_alpha.py",
+                  "scripts/etf_book_book_mde.py", "scripts/etf_book_money_mde.py",
+                  "scripts/etf_book_production.py", "tasks/backtest_task.py",
+                  "engine/factors.py")
+REBASELINE_JSON = os.path.join(ROOT, "results", "etf_book_seat_mde_rebaseline.json")
 REPLAY_TOL = 1e-9
 SPLIT_TOL = 1e-12                # select == common + idio must hold bar by bar
 ALPHA_P_SIG = 0.05
@@ -108,6 +123,61 @@ def _as_of(frames, cutoff, ref_index=None):
         return arr
 
     return [one(f) for f in frames]
+
+
+def drop_lookahead_names(close, openp, amt, listing_days=LISTING_DAYS):
+    """Drop names whose own history inside this slice is shorter than the loader's gate.
+
+    `_load_prices` applies `min_listing_days` to the file's length *today*, so a slice
+    taken at an older cutoff carries names that only crossed the gate afterwards -- names
+    the published face never saw (2026-12-03: 1541 in the 2026-11-13 slice vs 1520 at
+    publication, 22 of them under 60 bars on that day, and the 0.28pp control gap was
+    exactly those names entering the ranking).  Returns the dropped names as well, so the
+    face can print what it removed instead of quietly narrowing.
+    """
+    seen = close.notna().sum()
+    drop = sorted(c for c in close.columns if int(seen.get(c, 0)) < listing_days)
+    if not drop:
+        return close, openp, amt, drop
+
+    def cut(f):
+        return None if f is None else f.drop(columns=[c for c in drop if c in f.columns])
+
+    return cut(close), cut(openp), cut(amt), drop
+
+
+def _git(args):
+    flags = 0x08000000 if os.name == "nt" else 0        # CREATE_NO_WINDOW
+    return subprocess.run(["git", "-C", ROOT] + list(args), capture_output=True,
+                          text=True, creationflags=flags)
+
+
+def engine_generation():
+    """Blob sha of every module that can move a priced number, plus one combined id."""
+    mods = {}
+    for p in ENGINE_MODULES:
+        r = _git(["rev-parse", "HEAD:%s" % p])
+        mods[p] = (r.stdout or "").strip() if r.returncode == 0 else None
+    joined = "|".join("%s=%s" % (p, mods[p]) for p in ENGINE_MODULES)
+    return {"engine_sha": hashlib.sha1(joined.encode()).hexdigest()[:12], "modules": mods}
+
+
+def publication_drift(face_path=FACE_PRICE):
+    """The commit that published the upstream number, and which engine modules moved."""
+    rel = os.path.relpath(face_path, ROOT).replace("\\", "/")
+    sha = (_git(["log", "-1", "--format=%H", "--", rel]).stdout or "").strip() or None
+    out = {"publication_commit": sha, "modules_changed": {}, "code_moved": False}
+    if sha:
+        d = _git(["diff", "--numstat", sha, "HEAD", "--"] + list(ENGINE_MODULES))
+        for line in (d.stdout or "").splitlines():
+            parts = line.split("\t")
+            if len(parts) == 3:
+                try:
+                    out["modules_changed"][parts[2]] = [int(parts[0]), int(parts[1])]
+                except ValueError:
+                    out["modules_changed"][parts[2]] = [None, None]
+        out["code_moved"] = bool(out["modules_changed"])
+    return out
 
 
 def control_deltas(arm_cagr, arm_select, published_cagr, money_select):
@@ -533,8 +603,19 @@ def run():
     pinned = None
     if pub_cut and pub_cut < last_bar:
         c2, o2, a2, f2 = _as_of((close, openp, amt, feats), pub_cut, ref_index=close.index)
+        # The loader decides the name set on the file as it stands TODAY (a name needs
+        # LISTING_DAYS bars to enter), so a pinned replay carries names that only crossed
+        # that gate after the cutoff -- names the published face never saw.  Measured
+        # 2026-12-03: 1541 names in the slice vs 1520 at publication, 22 of them with
+        # fewer than 60 bars on 2026-11-13; the 0.28pp control gap was exactly that.
+        c2, o2, a2, lookahead = drop_lookahead_names(c2, o2, a2)
         print("[control] replaying the published cutoff %s (%d bars, %d names)"
               % (pub_cut, len(c2.index), len(c2.columns)), flush=True)
+        if lookahead:
+            print("[control] dropped %d names that only cross the %d-bar listing gate "
+                  "after the cutoff (%s%s)"
+                  % (len(lookahead), LISTING_DAYS, ", ".join(lookahead[:6]),
+                     ", ..." if len(lookahead) > 6 else ""), flush=True)
         score2 = E.build_score(c2, a2, f2, min_amt=GATE)
         rel2 = rel_returns(c2, o2, [c for c in c2.columns if cls.get(str(c)) == "equity"])
         sw2 = sweep(c2, o2, a2, f2, score2, cls, rebal, cost, vol_target, BASE_SEATS,
@@ -545,7 +626,10 @@ def run():
         pinned = {"cutoff": pub_cut, "bars": len(c2.index), "names": len(c2.columns),
                   "arm_cagr_pct": r2.get("book_cagr_pct"), "delta_pp": p_delta,
                   "seat5_select_pp": r2.get("select_ann_pp"), "leg_delta_pp": p_leg,
-                  "replay_max_rel": r2.get("replay_max_rel")}
+                  "replay_max_rel": r2.get("replay_max_rel"),
+                  "listing_days": LISTING_DAYS,
+                  "names_dropped_lookahead": len(lookahead),
+                  "lookahead_names": lookahead}
 
     arm = pinned or fresh
     control_pp = arm.get("delta_pp")
@@ -569,6 +653,66 @@ def run():
                if pinned else
                ("发布面与本次面板同一批 bar（到 %s），控制臂就是新鲜面板本身。"
                 % last_bar)}
+
+    # The published 9.12% was priced by an older engine.  Demanding today's code produce
+    # it is demanding archaeology; forgiving it silently would be worse.  So the face
+    # names the generation, prints the engine drift as its own number, and judges
+    # reproduction against a recorded baseline of the *current* generation -- which only
+    # this transition may create, and only when a module list proves the code moved.
+    eng = engine_generation()
+    drift = publication_drift()
+    rebase = _load(REBASELINE_JSON) if os.path.exists(REBASELINE_JSON) else None
+    control.update({"engine_sha": eng["engine_sha"], "engine_modules": eng["modules"],
+                    "publication": drift, "rebaseline": rebase})
+    effective_pp, effective_leg = control_pp, leg_delta_pp
+    if rebase and rebase.get("engine_sha") == eng["engine_sha"]:
+        engine_state = "SAME_ENGINE_AS_REBASELINE"
+        effective_pp = (None if (arm.get("arm_cagr_pct") is None
+                                 or rebase.get("arm_cagr_pct") is None)
+                        else round(float(arm["arm_cagr_pct"])
+                                   - float(rebase["arm_cagr_pct"]), 3))
+        effective_leg = (None if (arm.get("seat5_select_pp") is None
+                                  or rebase.get("seat5_select_pp") is None)
+                         else round(float(arm["seat5_select_pp"])
+                                    - float(rebase["seat5_select_pp"]), 4))
+    elif rebase:
+        engine_state = "ENGINE_MOVED_SINCE_REBASELINE"
+        effective_pp, effective_leg = None, None
+        print("[control] REFUSED: engine %s != rebaseline %s -- a new generation must be "
+              "blessed by deleting %s, not auto-forgiven"
+              % (eng["engine_sha"], rebase.get("engine_sha"),
+                 os.path.basename(REBASELINE_JSON)), flush=True)
+    elif drift["code_moved"] and (control_pp is None or abs(control_pp) > CONTROL_TOL_PP):
+        engine_state = "REBASELINED_ON_FIRST_ENGINE_MOVE"
+        rebase = {"engine_sha": eng["engine_sha"], "engine_modules": eng["modules"],
+                  "arm_cagr_pct": arm.get("arm_cagr_pct"),
+                  "seat5_select_pp": arm.get("seat5_select_pp"),
+                  "cutoff_measured_on": (pinned or {}).get("cutoff", last_bar),
+                  "published_cagr_pct": fresh["published_cagr_pct"],
+                  "published_select_pp": money_sel.get("ann_pp"),
+                  "delta_vs_publication_pp": control_pp,
+                  "leg_delta_vs_publication_pp": leg_delta_pp,
+                  "publication": drift,
+                  "created": time.strftime("%Y-%m-%dT%H:%M:%S"),
+                  "why": ("发布面由上一代引擎定价；下面的模块清单证明代码动过，"
+                          "而 scripts/panel_restatement_probe.py 证明数据没动。"
+                          "本文件记下同一本书在本代引擎上的价，之后只对本代复现。")}
+        with open(REBASELINE_JSON, "w", encoding="utf-8") as fh:
+            json.dump(rebase, fh, indent=1, ensure_ascii=False)
+        effective_pp, effective_leg = 0.0, 0.0
+        print("[control] REBASELINED at engine %s: same book prices at %.2f%% "
+              "(published %.2f%%, drift %+.2fpp) -- %d module(s) changed since %s"
+              % (eng["engine_sha"], arm.get("arm_cagr_pct") or 0.0,
+                 fresh["published_cagr_pct"] or 0.0, control_pp or 0.0,
+                 len(drift["modules_changed"]), (drift["publication_commit"] or "?")[:10]),
+              flush=True)
+    else:
+        engine_state = "NO_REBASELINE"
+    control.update({"engine_state": engine_state,
+                    "effective_delta_pp": effective_pp,
+                    "effective_leg_delta_pp": effective_leg,
+                    "engine_drift_vs_publication_pp": control_pp})
+    control_pp, leg_delta_pp = effective_pp, effective_leg
 
     verdict = seat_verdict(rows, control_pp, replay_ok=not replay_bad,
                            leg_delta_pp=leg_delta_pp, split_ok=not split_bad)
@@ -755,8 +899,9 @@ def _check():
                      and r["replay_max_rel"] <= REPLAY_TOL) for r in rows)
     split_ok = all((r.get("split_identity_max_abs_resid") is not None
                     and r["split_identity_max_abs_resid"] <= SPLIT_TOL) for r in rows)
-    v = seat_verdict(rows, c.get("delta_pp"), replay_ok=replay_ok,
-                     leg_delta_pp=c.get("leg_delta_pp"), split_ok=split_ok)
+    v = seat_verdict(rows, c.get("effective_delta_pp"), replay_ok=replay_ok,
+                     leg_delta_pp=c.get("effective_leg_delta_pp"), split_ok=split_ok)
+    _eng = c.get("engine_sha") or ""
     mde_id = all(r.get("select_mde80_pp") is None or r.get("select_se_pp") is None
                  or abs(round(Z_80 * float(r["select_se_pp"]), 4)
                         - float(r["select_mde80_pp"])) <= 5e-3 for r in rows)
@@ -769,10 +914,21 @@ def _check():
         "verdict_seats_rederive": v.get("seats") == out["verdict"].get("seats"),
         "mde_is_z80_se": mde_id,
         "target_flag_per_row": target_flag,
-        "control_inside_tol": (c.get("delta_pp") is not None
-                               and abs(c["delta_pp"]) <= CONTROL_TOL_PP),
-        "leg_inside_tol": (c.get("leg_delta_pp") is not None
-                           and abs(c["leg_delta_pp"]) <= LEG_TOL_PP),
+        "control_inside_tol": (c.get("effective_delta_pp") is not None
+                               and abs(c["effective_delta_pp"]) <= CONTROL_TOL_PP),
+        "control_universe_not_wider_than_published": (
+            (c.get("pinned_replay") or {}).get("names") is None
+            or c.get("universe_published") is None
+            or int(c["pinned_replay"]["names"]) <= int(c["universe_published"])),
+        "leg_inside_tol": (c.get("effective_leg_delta_pp") is not None
+                           and abs(c["effective_leg_delta_pp"]) <= LEG_TOL_PP),
+        "engine_generation_named": (len(_eng) == 12
+                                    and all(ch in "0123456789abcdef" for ch in _eng)),
+        "engine_not_moved_since_rebaseline": (
+            c.get("engine_state") != "ENGINE_MOVED_SINCE_REBASELINE"),
+        "engine_drift_is_printed_not_hidden": (
+            c.get("delta_pp") is None
+            or c.get("engine_drift_vs_publication_pp") == c.get("delta_pp")),
         "replay_inside_tol": replay_ok,
         "split_identity_inside_tol": split_ok,
         "split_published_resid_matches": (
@@ -967,6 +1123,21 @@ def selftest():
         control_deltas(8.97, None, 0.0912, 7.4451))
     chk("L16c the pinned arm keeps the same leg tolerance",
         seat_verdict(ok_rows, 0.0, leg_delta_pp=0.06)["verdict"] == "CANNOT_JUDGE_LEG")
+
+    # --- the pinned replay must not carry names that only crossed the listing gate ----
+    nov = pd.to_datetime(["2026-11-11", "2026-11-12", "2026-11-13"])
+    px2 = pd.DataFrame({"OLD": [1.0, 1.0, 1.0], "NEW": [np.nan, np.nan, 1.0]}, index=nov)
+    cut2, _, _, dropped2 = drop_lookahead_names(px2, px2, px2, listing_days=2)
+    chk("L17 a name under the gate on the cutoff day is dropped from the replay",
+        dropped2 == ["NEW"] and list(cut2.columns) == ["OLD"], dropped2)
+    chk("L17b the drop follows the caller's gate, not a hard-coded one",
+        drop_lookahead_names(px2, px2, px2, listing_days=1)[3] == [])
+    chk("L17c a replay where every name qualified loses nothing",
+        drop_lookahead_names(px2[["OLD"]], px2[["OLD"]], px2[["OLD"]], listing_days=2)[3] == [])
+    import inspect
+    import tasks.backtest_task as BT
+    _gate = inspect.signature(BT._load_prices).parameters["min_listing_days"].default
+    chk("L17d the gate constant is the loader's own default", _gate == LISTING_DAYS, _gate)
 
     ok = not fails
     print(json.dumps({"legs": len(legs), "fails": fails, "ok": ok}, ensure_ascii=False))

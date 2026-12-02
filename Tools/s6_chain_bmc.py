@@ -367,6 +367,13 @@ LEGS = [
     # rounding error (<=0.1%); six commodity/bond futures carry no declared multiplier in
     # this repo and are listed as such rather than guessed. ~1s, no network, sizes nothing.
     ("etf_book_lot_floor", ["python", "scripts/etf_book_lot_floor.py", "run"]),
+    # r2405: the seat-count face had no leg of its own, so when its control stopped
+    # reproducing (0.28pp of engine drift since r1759, proven by
+    # scripts/panel_restatement_probe.py to be code and not data) the only reader was one
+    # smoke leg. check is ~1s and says STALE in its own words when the engine generation
+    # under it moves; run re-prices and costs ~90s.
+    ("etf_book_seat_mde", ["python", "scripts/etf_book_seat_mde.py", "--check"],
+     ["python", "scripts/etf_book_seat_mde.py", "run"]),
     # r1725: r1724 fixed one lane by hand -- futures carried a TS.csv its own roster
     # (VARIETIES) never named, so the gate kept answering "covered" over a member that
     # was 50 sessions dead. This leg asks the same question of every lane that owns a
