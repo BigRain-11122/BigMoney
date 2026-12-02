@@ -1,0 +1,345 @@
+{
+ "generated": "2026-12-02T23:14:05+08:00",
+ "evidence_cutoff": "2026-12-02",
+ "rule": {
+  "window": 250,
+  "min_obs": 60,
+  "weight": "clamp((80-percentile)/60,0,1)",
+  "cost_bp_side": 1.5,
+  "source": "paper_basis_timing.weight_for (imported, not re-typed)"
+ },
+ "cash_leg": {
+  "instrument": "GC001 (1-day exchange repo)",
+  "accrual": "idle share x prev-session close / 100 x calendar days / 365",
+  "fee_bp_per_park": 0.1,
+  "assumptions": "no tax, no slippage, daily frictionless transfer between margin account and repo account, no margin buffer"
+ },
+ "summary": {
+  "cash_worth_pp_min": 0.78,
+  "cash_worth_pp_max": 1.34,
+  "largest_asymmetry_pp": 0.2,
+  "note": "the cash leg is worth the idle share x the repo rate; it lifts the timing arm and the same-average-exposure control by nearly the same amount, so it never decided the published choice"
+ },
+ "products": {
+  "IF": {
+   "days": 2395,
+   "first": "2017-01-18",
+   "last": "2026-12-02",
+   "avg_weight": 0.5022,
+   "avg_idle": 0.4978,
+   "repo": {
+    "series": "GC001 close (annualised %)",
+    "first": "2011-05-13",
+    "last": "2026-12-02",
+    "forward_filled_sessions": 0,
+    "mean_rate_pct": 2.382,
+    "fee_bp_per_park": 0.1
+   },
+   "timing": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 80.41,
+     "ann_pct": 6.2,
+     "sharpe": 0.525,
+     "max_drawdown_pct": -23.31
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 104.171,
+     "ann_pct": 7.54,
+     "sharpe": 0.622,
+     "max_drawdown_pct": -21.04
+    }
+   },
+   "same_average_exposure": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 15.546,
+     "ann_pct": 1.48,
+     "sharpe": 0.198,
+     "max_drawdown_pct": -25.37
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 28.854,
+     "ann_pct": 2.62,
+     "sharpe": 0.31,
+     "max_drawdown_pct": -23.13
+    }
+   },
+   "always_on": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 21.16,
+     "ann_pct": 1.97,
+     "sharpe": 0.198,
+     "max_drawdown_pct": -45.56
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 21.16,
+     "ann_pct": 1.97,
+     "sharpe": 0.198,
+     "max_drawdown_pct": -45.56
+    }
+   },
+   "cash_worth_pp": 1.34,
+   "cash_worth_same_exposure_pp": 1.14,
+   "cash_worth_always_on_pp": 0.0,
+   "so_the_asymmetry_pp": 0.2,
+   "shift_null": {
+    "n_shifts": 250,
+    "p_value_no_cash": 0.072,
+    "p_value_with_cash": 0.008
+   },
+   "idle_vs_rate_corr": 0.203,
+   "word_no_cash": "TIMING_ALIGNED",
+   "word_with_cash": "TIMING_ALIGNED",
+   "word_moved": false,
+   "crossing_is_borderline": false,
+   "why_with_cash": "the timing book beats the same average exposure by 4.92pp/yr and 99% of shifted copies fall below it (p=0.01)",
+   "identity_max_resid": 0.0
+  },
+  "IC": {
+   "days": 2395,
+   "first": "2017-01-18",
+   "last": "2026-12-02",
+   "avg_weight": 0.4967,
+   "avg_idle": 0.5033,
+   "repo": {
+    "series": "GC001 close (annualised %)",
+    "first": "2011-05-13",
+    "last": "2026-12-02",
+    "forward_filled_sessions": 0,
+    "mean_rate_pct": 2.382,
+    "fee_bp_per_park": 0.1
+   },
+   "timing": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 34.282,
+     "ann_pct": 3.05,
+     "sharpe": 0.268,
+     "max_drawdown_pct": -27.66
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 51.992,
+     "ann_pct": 4.36,
+     "sharpe": 0.346,
+     "max_drawdown_pct": -25.83
+    }
+   },
+   "same_average_exposure": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 10.71,
+     "ann_pct": 1.04,
+     "sharpe": 0.147,
+     "max_drawdown_pct": -23.11
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 23.606,
+     "ann_pct": 2.18,
+     "sharpe": 0.244,
+     "max_drawdown_pct": -21.23
+    }
+   },
+   "always_on": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 7.099,
+     "ann_pct": 0.7,
+     "sharpe": 0.147,
+     "max_drawdown_pct": -42.34
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 7.099,
+     "ann_pct": 0.7,
+     "sharpe": 0.147,
+     "max_drawdown_pct": -42.34
+    }
+   },
+   "cash_worth_pp": 1.31,
+   "cash_worth_same_exposure_pp": 1.14,
+   "cash_worth_always_on_pp": 0.0,
+   "so_the_asymmetry_pp": 0.17,
+   "shift_null": {
+    "n_shifts": 250,
+    "p_value_no_cash": 0.556,
+    "p_value_with_cash": 0.412
+   },
+   "idle_vs_rate_corr": 0.129,
+   "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
+   "word_with_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
+   "word_moved": false,
+   "crossing_is_borderline": false,
+   "why_with_cash": "the timing book beats the same average exposure by 2.18pp/yr, but 41% of its own shifted copies do as well or better (p=0.41)",
+   "identity_max_resid": 0.0
+  },
+  "IH": {
+   "days": 2395,
+   "first": "2017-01-18",
+   "last": "2026-12-02",
+   "avg_weight": 0.5059,
+   "avg_idle": 0.4941,
+   "repo": {
+    "series": "GC001 close (annualised %)",
+    "first": "2011-05-13",
+    "last": "2026-12-02",
+    "forward_filled_sessions": 0,
+    "mean_rate_pct": 2.382,
+    "fee_bp_per_park": 0.1
+   },
+   "timing": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 62.558,
+     "ann_pct": 5.07,
+     "sharpe": 0.456,
+     "max_drawdown_pct": -24.95
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 83.652,
+     "ann_pct": 6.39,
+     "sharpe": 0.555,
+     "max_drawdown_pct": -23.5
+    }
+   },
+   "same_average_exposure": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 14.862,
+     "ann_pct": 1.42,
+     "sharpe": 0.194,
+     "max_drawdown_pct": -25.37
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 27.989,
+     "ann_pct": 2.55,
+     "sharpe": 0.308,
+     "max_drawdown_pct": -23.18
+    }
+   },
+   "always_on": {
+    "no_cash": {
+     "days": 2395,
+     "cum_pct": 20.341,
+     "ann_pct": 1.9,
+     "sharpe": 0.194,
+     "max_drawdown_pct": -45.27
+    },
+    "with_cash": {
+     "days": 2395,
+     "cum_pct": 20.341,
+     "ann_pct": 1.9,
+     "sharpe": 0.194,
+     "max_drawdown_pct": -45.27
+    }
+   },
+   "cash_worth_pp": 1.32,
+   "cash_worth_same_exposure_pp": 1.13,
+   "cash_worth_always_on_pp": 0.0,
+   "so_the_asymmetry_pp": 0.19,
+   "shift_null": {
+    "n_shifts": 250,
+    "p_value_no_cash": 0.16,
+    "p_value_with_cash": 0.056
+   },
+   "idle_vs_rate_corr": 0.216,
+   "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
+   "word_with_cash": "TIMING_ALIGNED",
+   "word_moved": true,
+   "crossing_is_borderline": true,
+   "why_with_cash": "the timing book beats the same average exposure by 3.84pp/yr and 94% of shifted copies fall below it (p=0.06)",
+   "identity_max_resid": 0.0
+  },
+  "IM": {
+   "days": 1057,
+   "first": "2022-07-25",
+   "last": "2026-12-02",
+   "avg_weight": 0.529,
+   "avg_idle": 0.471,
+   "repo": {
+    "series": "GC001 close (annualised %)",
+    "first": "2011-05-13",
+    "last": "2026-12-02",
+    "forward_filled_sessions": 0,
+    "mean_rate_pct": 1.811,
+    "fee_bp_per_park": 0.1
+   },
+   "timing": {
+    "no_cash": {
+     "days": 1057,
+     "cum_pct": 4.434,
+     "ann_pct": 1.01,
+     "sharpe": 0.146,
+     "max_drawdown_pct": -31.89
+    },
+    "with_cash": {
+     "days": 1057,
+     "cum_pct": 7.972,
+     "ann_pct": 1.79,
+     "sharpe": 0.188,
+     "max_drawdown_pct": -31.29
+    }
+   },
+   "same_average_exposure": {
+    "no_cash": {
+     "days": 1057,
+     "cum_pct": -1.266,
+     "ann_pct": -0.29,
+     "sharpe": 0.051,
+     "max_drawdown_pct": -25.3
+    },
+    "with_cash": {
+     "days": 1057,
+     "cum_pct": 2.021,
+     "ann_pct": 0.46,
+     "sharpe": 0.104,
+     "max_drawdown_pct": -24.23
+    }
+   },
+   "always_on": {
+    "no_cash": {
+     "days": 1057,
+     "cum_pct": -9.403,
+     "ann_pct": -2.25,
+     "sharpe": 0.051,
+     "max_drawdown_pct": -43.24
+    },
+    "with_cash": {
+     "days": 1057,
+     "cum_pct": -9.403,
+     "ann_pct": -2.25,
+     "sharpe": 0.051,
+     "max_drawdown_pct": -43.24
+    }
+   },
+   "cash_worth_pp": 0.78,
+   "cash_worth_same_exposure_pp": 0.75,
+   "cash_worth_always_on_pp": 0.0,
+   "so_the_asymmetry_pp": 0.03,
+   "shift_null": {
+    "n_shifts": 250,
+    "p_value_no_cash": 0.624,
+    "p_value_with_cash": 0.564
+   },
+   "idle_vs_rate_corr": -0.047,
+   "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
+   "word_with_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
+   "word_moved": false,
+   "crossing_is_borderline": false,
+   "why_with_cash": "the timing book beats the same average exposure by 1.33pp/yr, but 56% of its own shifted copies do as well or better (p=0.56)",
+   "identity_max_resid": 0.0
+  }
+ },
+ "verdict": "CASH_LEG_MOVES_THE_VERDICT",
+ "verdicts_moved": [
+  "IH"
+ ]
+}
