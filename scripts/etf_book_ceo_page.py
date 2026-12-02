@@ -10137,6 +10137,15 @@ def section_bars_block(sb):
                       % (len(ahead), "、".join("`%s`" % r.get("key") for r in ahead),
                          "、".join(sorted({str(r.get("bar")) for r in ahead}))))
     out = []
+    # r2385: count with the face's own number, not "sections minus the ones it named".
+    # A section can carry more than one date (n_undated_mixed), and then n - len(off) calls
+    # it priced on the headline while the face explicitly does not -- the page printed 73
+    # while the face that fed it printed 72 on the same run.
+    n_on = sb.get("n_on_headline")
+    n_on = (n - len(off)) if n_on is None else int(n_on)
+    _extra = (n - len(off)) - n_on
+    _extra_txt = ("" if _extra <= 0 else
+                  "（另有 %d 节自己带着不止一个日期，不计入）" % _extra)
     if not off and not ahead:
         out.append("> 这一页 %d 个带日期的节全部定价在 **%s**。" % (n, head))
     elif not off and ahead:
@@ -10154,12 +10163,12 @@ def section_bars_block(sb):
             _nm = ("`%s`" % _keys[0]) if len(_keys) == 1 \
                 else "、".join("`%s`" % k for k in _keys)
             _parts.append("%s %s" % (_nm, _bar))
-        out.append("> 这一页 %d 个带日期的节里 **%d 个在 %s**，其余 **%d 个停在更早的 bar**"
+        out.append("> 这一页 %d 个带日期的节里 **%d 个在 %s**%s，其余 **%d 个停在更早的 bar**"
                    "（最旧 %s，落后 %s 个交易日）：%s。"
-                   % (n, n - len(off), head, len(off), oldest,
+                   % (n, n_on, head, _extra_txt, len(off), oldest,
                       "?" if lag is None else lag, "；".join(_parts)))
         out.append("> 那些节读的是各自面上一次生成时的数，不是今天的仓位；今天的数字只在前面那 %d 个里。"
-                   % (n - len(off)))
+                   % n_on)
     if ahead and off:
         # both directions at once: the line above counts only the sections behind, so the
         # newer ones would otherwise disappear from the page entirely.
@@ -15329,6 +15338,20 @@ def selftest():
          "b": {"panel_last_bar": "2026-11-10"}})))
     chk("L198 section bars: a page on one bar says so in one line", "全部定价在" in _sb_one,
         _sb_one[:80])
+    # r2385: the page must print the count its own face published. n - len(off) also counts
+    # a section that carries two dates (n_undated_mixed), so the page read 73 while the
+    # face that fed it read 72 -- both directions are pinned here.
+    _sb_q = {"headline_bar": "2026-12-01", "n_sections": 5, "n_on_headline": 2,
+             "oldest": "2026-11-18", "max_lag_sessions": 9, "unknown_sections": [],
+             "off_headline": [{"key": "live_quote", "bar": "2026-11-18", "lag_sessions": 9},
+                              {"key": "width_fit", "bar": "2026-11-26", "lag_sessions": 3}]}
+    _sb_q_lines = "\n".join(section_bars_block(_sb_q))
+    chk("L198b section bars: the page quotes the face's own on-headline count",
+        "**2 个在 2026-12-01**" in _sb_q_lines
+        and "另有 1 节自己带着不止一个日期" in _sb_q_lines, _sb_q_lines[:140])
+    _sb_q1 = dict(_sb_q, n_on_headline=3)
+    chk("L198c section bars: when the face says 3 and the arithmetic says 3, no caveat",
+        "另有" not in "\n".join(section_bars_block(_sb_q1)))
     _sb_unk = section_bars_face({"priced_bar": "2026-11-10", "a": {"evidence_cutoff": "2026-11-10"},
                                  "scalar-ish": {"value": 1}})
     chk("L199 section bars: a section with no date is counted as unverifiable, not as today",

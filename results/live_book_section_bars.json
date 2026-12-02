@@ -1,17 +1,17 @@
 {
  "script": "scripts/live_book_section_bars.py",
- "ts": "2026-12-02 15:37:12",
+ "ts": "2026-12-02 16:12:16",
  "page": {
   "path": "docs/live_book/LIVE-BOOK-20261201.md",
   "json": "docs/live_book/LIVE-BOOK-20261201.json"
  },
  "verdict": "PAGE_MIXES_BARS",
- "sentence": "页面头部写着按 2026-12-01 定价，但 75 个带日期的节里只有 70 节真在这一天；其余 4 节不在这一天（最旧停在 2026-11-18（最差 live_quote 落后 9 个交易日）），另外 3 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事。反过来有 1 节比页头更新（supply_capacity 已到 2026-12-02）：它们读的车道已经走完当天，而这本书自己的面板还停在前一根 bar 上——这两组数同样不能相减，也不能拿新的那组去替这本书定价。这 4 节的产物各自都有同名链腿在守，停在原来的 bar 是它们各自被评分的那一天，不是页面的错；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-02）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
+ "sentence": "页面头部写着按 2026-12-01 定价，但 75 个带日期的节里只有 72 节真在这一天；其余 2 节不在这一天（最旧停在 2026-11-18（最差 live_quote 落后 9 个交易日）），另外 3 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事。反过来有 1 节比页头更新（supply_capacity 已到 2026-12-02）：它们读的车道已经走完当天，而这本书自己的面板还停在前一根 bar 上——这两组数同样不能相减，也不能拿新的那组去替这本书定价。这 2 节的产物各自都有同名链腿在守，停在原来的 bar 是它们各自被评分的那一天，不是页面的错；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-02）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
  "evidence_cutoff": "2026-12-01",
  "headline_bar": "2026-12-01",
  "headline_field": "priced_bar",
  "n_sections": 75,
- "n_on_headline": 70,
+ "n_on_headline": 72,
  "unknown_sections": [
   "sources",
   "authority",
@@ -19,13 +19,11 @@
  ],
  "bars": {
   "2026-12-02": 1,
-  "2026-12-01": 70,
+  "2026-12-01": 72,
   "2026-11-26": 1,
-  "2026-11-20": 1,
-  "2026-11-19": 1,
   "2026-11-18": 1
  },
- "n_off_headline": 4,
+ "n_off_headline": 2,
  "off_headline": [
   {
    "key": "live_quote",
@@ -35,48 +33,6 @@
    "ahead_of_headline": false,
    "guarded_by": [
     "etf_book_live_quote"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "era_capacity",
-   "bar": "2026-11-19",
-   "field": "evidence_cutoff",
-   "lag_sessions": 8,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "era_capacity_write"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "closed_axes",
-   "bar": "2026-11-20",
-   "field": "evidence_cutoff",
-   "lag_sessions": 7,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_closed_axes"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -129,7 +85,7 @@
   "card_days": "2026-12-01",
   "today_action": "2026-12-01",
   "admission": "2026-12-01",
-  "era_capacity": "2026-11-19",
+  "era_capacity": "2026-12-01",
   "vt_ladder": "2026-12-01",
   "vt_phases": "2026-12-01",
   "derisk": "2026-12-01",
@@ -179,7 +135,7 @@
   "capacity_ticket": "2026-12-01",
   "width_fit": "2026-11-26",
   "width_return": "2026-12-01",
-  "closed_axes": "2026-11-20",
+  "closed_axes": "2026-12-01",
   "floor_provenance": "2026-12-01",
   "vol_target_gate": "2026-12-01",
   "positions": "2026-12-01",

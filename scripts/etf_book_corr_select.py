@@ -289,8 +289,13 @@ def run():
     v = verdict(rows, control_pp, replay_ok)
     primary = next((r for r in rows if r["arm"] == "pool%d_win%d" % PRIMARY), None)
     out = {
-        "evidence_cutoff": price.get("evidence_cutoff")
-        or str(pd.Timestamp(close.index[-1]).date()),
+        # r2385: this face prices itself on the panel, so its date is the panel's last bar.
+        # It used to inherit the control face's cutoff (etf_book_gate_raise_price, 2026-11-13)
+        # and so published 2026-11-13 while every number in it came from 2026-12-01 -- the
+        # CEO page then counted it as three weeks behind. The control face's date is still
+        # reported, but as what it is: the bar the replay comparison was priced on.
+        "evidence_cutoff": str(pd.Timestamp(close.index[-1]).date()),
+        "control_face_cutoff": price.get("evidence_cutoff"),
         "panel_last_bar": str(pd.Timestamp(close.index[-1]).date()),
         "script": "scripts/etf_book_corr_select.py",
         "rule": {"benchmark": BENCH, "gate_cny": GATE, "seats": BASE_SEATS,
@@ -387,11 +392,31 @@ def write_md():
     return 0
 
 
+def _date_problem(d):
+    """The date this face publishes must be the date it priced on (r2385).
+
+    Until r2385 the face inherited the control face's cutoff, so it printed 2026-11-13
+    while every number in it came off the 2026-12-01 panel -- the CEO page then counted
+    the section as three weeks behind. The control face's own date is still published,
+    but as `control_face_cutoff`, which is what it is: the bar the replay was priced on.
+    """
+    cut, panel = d.get("evidence_cutoff"), d.get("panel_last_bar")
+    if cut and panel and str(cut) != str(panel):
+        return ("evidence_cutoff %s != panel_last_bar %s (re-run run)"
+                % (cut, panel))
+    return None
+
+
 def _check():
     d = _load(OUT_JSON)
     rows = d.get("rows") or []
     ok = True
     notes = []
+    prob = _date_problem(d)
+    if prob:
+        # r1850: the chain only pays the writer when the probe says STALE.
+        print("STALE FACE_BEHIND: " + prob)
+        return 1
     control_pp = (d.get("control") or {}).get("delta_pp")
     replay_ok = all((r["replay_max_rel"] is None or r["replay_max_rel"] <= 1e-9) for r in rows)
     v = verdict(rows, control_pp, replay_ok)
@@ -486,6 +511,15 @@ def selftest():
     hook = make_hook(rets, 5, 60)
     got = hook(row, [], 3, idx[-1])
     chk("L18 hook shape", len(got) == 3 and len(set(got)) == 3, got)
+
+    # r2385: a face dated by the control it merely compares against must not pass -- and
+    # the same face dated by its own panel bar must (both directions, r1282).
+    chk("L19 dates itself by the panel, not the control",
+        _date_problem({"evidence_cutoff": "2026-11-13", "panel_last_bar": "2026-12-01"})
+        is not None)
+    chk("L20 own panel bar passes",
+        _date_problem({"evidence_cutoff": "2026-12-01", "panel_last_bar": "2026-12-01"})
+        is None)
 
     total = n[0]
     print("selftest %d/%d PASS" % (total - len(fails), total))
