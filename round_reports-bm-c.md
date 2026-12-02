@@ -5569,3 +5569,4 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 **未修（真发现，升下轮 P0）**：`etf_book_seat_mde --check` rc1 —— `control_inside_tol` 0.28 > 0.25、`leg_inside_tol` 0.2267 > 0.05，即便按面自己的设计**重放已发布 cutoff 2026-11-13**（5280 bars / 1541 names、118.7s）仍不复现；面因此诚实地拒绝裁决（published=recomputed=`CANNOT_JUDGE_CONTROL`），13 项里 11 项绿、算术全对，坏的是那段对照本身。这不是代码 bug 而是「5 座那一格不再复现价格面」的实测事实——下轮先判它是不是面板/票池换代造成，再决定重标定还是撤该臂，**禁**为了变绿去放宽 CONTROL_TOL_PP/LEG_TOL_PP（闸不能跟着结果走）。
 确认机制：已注册 `Bigmoney-SmokeOneShot2`（02:31:41 触发，写 logs/smoke_r2404c.out.txt，带 EXIT= 行）——用当前树再跑一遍拿权威 Summary；读完两个一次性任务都要 `schtasks /delete` 清掉。
 本地未达 origin commit 数=0。
+2026-12-03T02:17 | r2404 校时更正 | 上面两条标题时间是我按推算写的、不是实测：`02:00 勘误` 与 `01:53 尾注` 实际落笔在 01:5x；`02:22 冒烟红项三态` 实际落笔 **02:15:4x**（此刻实测 02:17:30）。内容与证据不变，只更正时点——写时间戳前先 Get-Date 实测，禁按上一动作顺延推算。
