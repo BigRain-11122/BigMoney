@@ -3235,6 +3235,29 @@ LEGS = [
     ("idx_fut_sawtooth_orderable",
      ["python", "scripts/idx_fut_sawtooth_orderable.py", "--check"],
      ["python", "scripts/idx_fut_sawtooth_orderable.py", "run"]),
+    # r2402: four basis-timing faces (r2397/RESULT basket, r2399/RESULT control,
+    # r2400/RESULT frames, r2401/RESULT cash) were published with no leg at all --
+    # the r1282 orphan class, and the drift would only have been noticed by a human
+    # opening the page.  They read the futures/repo panels this chain refreshes
+    # earlier, so they sit at the tail.  Each `check` re-derives its own face and
+    # compares it with the published one (1.3s / 2.0s / 1.3s / 5.3s measured
+    # 2026-12-02 23:58), so a landed bar moves `evidence_cutoff` and prints STALE --
+    # the only word the runner pays a rebuild for (r1850/r1935).  `basket` reads the
+    # four contracts' common window, `control`/`frames`/`cash` read the published
+    # paper book, so they all sit after the panels they consume and none of them
+    # writes another's face.
+    ("basis_timing_basket",
+     ["python", "scripts/basis_timing_basket.py", "check"],
+     ["python", "scripts/basis_timing_basket.py", "run"]),
+    ("basis_timing_control",
+     ["python", "scripts/basis_timing_control.py", "check"],
+     ["python", "scripts/basis_timing_control.py", "run"]),
+    ("basis_timing_frames",
+     ["python", "scripts/basis_timing_frames.py", "check"],
+     ["python", "scripts/basis_timing_frames.py", "run"]),
+    ("basis_timing_cash",
+     ["python", "scripts/paper_basis_timing_cash.py", "check"],
+     ["python", "scripts/paper_basis_timing_cash.py", "run"]),
 ]
 
 

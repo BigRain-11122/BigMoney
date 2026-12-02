@@ -310,6 +310,12 @@ CARRY_OPEN_REL = "results/idx_fut_carry_open_capital.json"
 # first will fund the book on a day the second says to wait.
 CARRY_TIMING_JSON = os.path.join(ROOT, "results", "idx_fut_basis_timing.json")
 CARRY_TIMING_REL = "results/idx_fut_basis_timing.json"
+# r2402: the timing book is in the market about half the time, and every rate printed
+# in this section prices the idle half at zero.  The cash face (r2401) paid that sleeve
+# at GC001 and found the interest is real (0.78-1.34pp/yr) but lifts the timing arm and
+# its "same average exposure" control almost alike -- so it moves money, not the ranking.
+CARRY_CASH_LEG_JSON = os.path.join(ROOT, "results", "basis_timing_cash", "CASH.json")
+CARRY_CASH_LEG_REL = "results/basis_timing_cash/CASH.json"
 # r1908: the ETF book de-levers into cash about 30% of the time and the engine prices
 # that cash at 0, while the desk already prices the same cash at the repo rate.  The
 # face answers "what is the book worth with its idle sleeve paid" -- a number that was
@@ -1583,6 +1589,61 @@ def _carry_timing_face():
         # r1924: the producer now stamps itself; prefer its declared bar over our own
         # walk of the pair windows (r1852: read what the producer declared).
         "evidence_cutoff": d.get("evidence_cutoff") or cut,
+        "source_generated": d.get("generated"),
+    }
+
+
+def _carry_cash_leg_face():
+    """r2402: the idle half of the timing book was priced at 0 on every line above.
+
+    The entry-weight rule holds the lot only when the discount sits in the widest
+    fifth, so about half the days are flat -- and a flat day is not free, it is a
+    day the money sits in the margin account.  The cash face (r2401) pays that
+    sleeve at the GC001 close and re-runs the same engine with and without it.
+    Two readings must stay apart on the page:
+      * the money -- the idle sleeve is worth 0.78-1.34pp/yr by product;
+      * the ranking -- the face also pays its "same average exposure" control, so
+        the lift difference (<= 0.20pp) says whether the timing still earns above
+        holding the same average weight.  Interest in both arms cancels, which is
+        why IH's word moves and nothing else does.
+    Missing face prints a reason and no number (r98); the rent is an upper bound
+    (no tax, no slippage, daily frictionless transfer), and the face says so.
+    """
+    d = _read_json(CARRY_CASH_LEG_JSON)
+    if not d:
+        return {"present": False, "path": CARRY_CASH_LEG_REL,
+                "note": "现金腿面未产出（缺面不读 0）"}
+    prods = d.get("products") or {}
+    summ = d.get("summary") or {}
+    if not prods or not summ:
+        return {"present": False, "path": CARRY_CASH_LEG_REL,
+                "note": "现金腿面在册但无读数（不完整面不冒充）"}
+    rows = {}
+    for code, r in sorted(prods.items()):
+        sn = r.get("shift_null") or {}
+        rows[code] = {
+            "cash_worth_pp": r.get("cash_worth_pp"),
+            "same_exposure_pp": r.get("cash_worth_same_exposure_pp"),
+            "asymmetry_pp": r.get("so_the_asymmetry_pp"),
+            "p_no_cash": sn.get("p_value_no_cash"),
+            "p_with_cash": sn.get("p_value_with_cash"),
+            "word_no_cash": r.get("word_no_cash"),
+            "word_with_cash": r.get("word_with_cash"),
+            "word_moved": r.get("word_moved"),
+            "borderline": r.get("crossing_is_borderline"),
+        }
+    cl = d.get("cash_leg") or {}
+    return {
+        "present": True,
+        "path": CARRY_CASH_LEG_REL,
+        "worth_min": summ.get("cash_worth_pp_min"),
+        "worth_max": summ.get("cash_worth_pp_max"),
+        "largest_asymmetry_pp": summ.get("largest_asymmetry_pp"),
+        "instrument": cl.get("instrument"),
+        "fee_bp_per_park": cl.get("fee_bp_per_park"),
+        "assumptions": cl.get("assumptions"),
+        "rows": rows,
+        "evidence_cutoff": d.get("evidence_cutoff"),
         "source_generated": d.get("generated"),
     }
 
@@ -3734,6 +3795,7 @@ def build_payload(day: str) -> dict:
         "carry_book": _carry_book_face(),
         "carry_dial": _carry_dial_face(),
         "carry_timing": _carry_timing_face(),
+        "carry_cash_leg": _carry_cash_leg_face(),
         "carry_membership": _carry_membership_face(),
         "carry_margin": _carry_margin_face(),
         "futures_panel": _futures_panel_face(),
@@ -5696,6 +5758,70 @@ def render_md(p: dict) -> str:
                      "——准入这一半是开的，能买与否回到资金线那一半")
         L.append(f"  - 出处：`{cmb.get('path')}`｜generated {cmb.get('source_generated')}"
                  f"｜cutoff {cmb.get('evidence_cutoff')}")
+    # r2402: every rate in this section prices the flat half of the timing book at 0.
+    # The cash face (r2401) pays that sleeve at GC001 and re-runs both arms, so the
+    # page owes two readings: the money, and whether the ranking survives it.  The
+    # control arm ("same average exposure") also receives the interest, so it is the
+    # *lift difference* that answers the timing question -- printing the money alone
+    # would read like +1.3pp of skill.
+    ccl = p.get("carry_cash_leg") or {}
+    if not ccl.get("present"):
+        L.append(f"- 空仓那半天值多少钱：{ccl.get('note') or '现金腿面未产出'}"
+                 f"（指针 `{ccl.get('path')}`）——**上面的收益一律按空仓零利息算，"
+                 "今天读不到这一段，别把它当成「时机没用」的证据**")
+    else:
+        rows_c = ccl.get("rows") or {}
+        codes_c = [c for c in ("IF", "IC", "IH", "IM") if c in rows_c]
+
+        def _pp(code, key):
+            v = (rows_c.get(code) or {}).get(key)
+            return None if v is None else float(v)
+
+        worths = "／".join(f"{c} {_pp(c, 'cash_worth_pp'):+.2f}"
+                           for c in codes_c if _pp(c, "cash_worth_pp") is not None)
+        ses = [_pp(c, "same_exposure_pp") for c in codes_c]
+        ses = [x for x in ses if x is not None]
+        fee = ccl.get("fee_bp_per_park")
+        lo_w, hi_w = ccl.get("worth_min"), ccl.get("worth_max")
+        worth_txt = ("?" if lo_w is None or hi_w is None
+                     else f"**{lo_w:+.2f}~{hi_w:+.2f}pp/年**")
+        L.append(
+            "- **空仓那半天不是白放着**：按 {} 隔夜计息（每次停泊 {} bp 费用），"
+            "这段利息值 {}（{}）".format(
+                ccl.get("instrument") or "隔夜回购",
+                "?" if fee is None else f"{fee:.2f}",
+                worth_txt,
+                worths or "逐品种读数缺"))
+        if ses:
+            L.append(
+                "  - **但四条腿抬得几乎一样**：持同样平均仓位的对照臂自己也拿到 "
+                f"{min(ses):+.2f}~{max(ses):+.2f}pp，抬升差最大只有 "
+                f"**{ccl.get('largest_asymmetry_pp'):+.2f}pp**"
+                if ccl.get("largest_asymmetry_pp") is not None else
+                "  - 对照臂读数缺")
+            L.append("    —— **利息是钱，不是本事**：上面「择时是否强于同样平均仓位」"
+                     "的判词基本不动，因为两边同时收到同样的利息")
+        moved = [c for c in codes_c if (rows_c.get(c) or {}).get("word_moved")]
+        if moved:
+            pieces = []
+            for c in moved:
+                r = rows_c.get(c) or {}
+                p0, p1 = r.get("p_no_cash"), r.get("p_with_cash")
+                txt = f"{c} p {p0:.3f}→{p1:.3f}（{r.get('word_no_cash')}→{r.get('word_with_cash')}）" \
+                    if p0 is not None and p1 is not None else f"{c} 判词翻了"
+                if r.get("borderline"):
+                    txt += "·面里自标 borderline"
+                pieces.append(txt)
+            L.append("  - 唯一翻面的是 " + "、".join(pieces)
+                     + " —— 读作**判线移动**，不是「补上利息它就成立了」；"
+                     "零分布整体重新计息，所以 p 会跟着动")
+        else:
+            L.append("  - 四条腿的判词一个都没翻：利息都进了两条臂，谁强谁弱没被改写")
+        L.append("  - 诚实一条：未计税、滑点与银期转账摩擦（按日无缝转移假设），"
+                 "所以这是**上界**")
+        L.append(f"  - 出处：`{ccl.get('path')}`｜generated "
+                 f"{ccl.get('source_generated') or '面未自带'}"
+                 f"｜cutoff {ccl.get('evidence_cutoff')}")
     # r1819: the two halves above both assume the 8% vol ruler is the only constraint.
     # A broker's margin is a second floor, and the page owes the reader the check.
     cm = p.get("carry_margin") or {}
@@ -7701,6 +7827,30 @@ def selftest() -> int:
         _md4 = render_md(_deg4)
         check("a missing timing face blocks funding instead of reading as out-of-band (r1787)",
               "时机这一半今天读不到" in _md4 and "不在带内" not in _md4)
+        # r2402: the cash leg under the same section.  The money and the ranking are
+        # two different readings -- interest lands in the control arm too, so the page
+        # must print the lift difference, not sell the 1.3pp as skill.  A missing face
+        # prints a reason and no rate (r98).
+        _ccl1 = p1.get("carry_cash_leg") or {}
+        if not _ccl1.get("present"):
+            print("  [SKIP] cash leg: the face is absent")
+        else:
+            _wmin, _wmax = _ccl1.get("worth_min"), _ccl1.get("worth_max")
+            check("the carry section prices the idle half at the repo rate (r2402)",
+                  "空仓那半天不是白放着" in md1
+                  and _wmin is not None and _wmax is not None
+                  and "{:+.2f}~{:+.2f}pp/年".format(_wmin, _wmax) in md1)
+            _asym1 = _ccl1.get("largest_asymmetry_pp")
+            check("the cash block keeps the money apart from the ranking (r2402)",
+                  "利息是钱，不是本事" in md1
+                  and (_asym1 is None or "{:+.2f}pp".format(_asym1) in md1))
+            _deg11 = json.loads(json.dumps(p1))
+            _deg11["carry_cash_leg"] = {"present": False, "path": CARRY_CASH_LEG_REL,
+                                        "note": "现金腿面未产出（缺面不读 0）"}
+            _md11 = render_md(_deg11)
+            check("a missing cash face prints no rate and says why (r2402)",
+                  "现金腿面未产出" in _md11
+                  and "空仓那半天不是白放着" not in _md11)
         # r1933: the seam between the two money candidates. Three legs: the three rulers
         # reach the page with the face's own verdict, the readings are the face's numbers
         # (never retyped here), and a missing face prints a reason instead of letting the
