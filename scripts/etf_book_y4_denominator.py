@@ -612,8 +612,8 @@ def check(path=None) -> int:
     path = Path(path) if path else OUT_JSON
     face = _read_json(path)
     if not face:
-        print("CHECK FAILED: no face at %s" % path)
-        return 1
+        print("STALE: face missing at %s" % path)
+        return 3
     src = _read_json(SOURCE)
     if not src:
         print("STALE: source face is missing -- %s" % SOURCE)
@@ -849,6 +849,14 @@ def selftest() -> int:
     else:
         leg("L10 skip: no face/page on disk yet", True)
 
+    # L11 a rebuild is paid for one reason only: the input moved
+    leg("L11a a current face pays nothing",
+        refresh_decision(0) == "noop")
+    leg("L11b a STALE face (rc 3) is the only thing that pays a rebuild",
+        refresh_decision(3) == "rebuild")
+    leg("L11c a face that contradicts itself (rc 1) is refused, not rebuilt",
+        refresh_decision(1) == "refuse" and refresh_decision(2) == "refuse")
+
     print()
     print("ALL PASS" if not failures else "FAILURES (%d): %s"
           % (len(failures), ", ".join(failures)))
@@ -857,16 +865,36 @@ def selftest() -> int:
 
 # --------------------------------------------------------------------------- cli
 
+def refresh_decision(check_rc: int) -> str:
+    """A rebuild is paid for exactly one reason: the input moved (r1850/r1934).
+
+    rc 0 = current -> no-op; rc 3 = STALE (source or cutoff moved, or no face yet) ->
+    rebuild; anything else = the face contradicts itself, and rebuilding would turn the
+    gate into a machine for making red go away.
+    """
+    return {0: "noop", 3: "rebuild"}.get(check_rc, "refuse")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("cmd", nargs="?", default="check",
-                    choices=["run", "check", "selftest", "render"])
+                    choices=["run", "check", "refresh", "selftest", "render"])
     ap.add_argument("--json", default=None)
     args = ap.parse_args(argv)
     if args.cmd == "run":
         return run()
     if args.cmd == "check":
         return check(args.json)
+    if args.cmd == "refresh":
+        rc = check(args.json)
+        what = refresh_decision(rc)
+        if what == "noop":
+            print("REFRESH_NOOP: face is current")
+            return 0
+        if what == "refuse":
+            print("REFRESH_REFUSED: check says rc=%d -- a rebuild would only hide it" % rc)
+            return rc
+        return run()
     if args.cmd == "render":
         face = _read_json(Path(args.json) if args.json else OUT_JSON)
         if not face:

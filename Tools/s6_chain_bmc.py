@@ -944,6 +944,17 @@ LEGS = [
      ["python", "scripts/etf_book_phase_depth.py", "refresh"]),
     ("phase_depth",
      ["python", "scripts/etf_book_phase_depth.py", "check"]),
+    # r2395: r2392 asked whether a denominator that does not move with the book's own size
+    # makes the Y4 line decidable on the 40 weekly starts. One replay, three denominators:
+    # the published reading puts 35/40 phases on one side, the permissive positive-years
+    # denominator straddles (22/40, its Wilson band contains 50%) -- the answer does not
+    # survive the denominator. The leg asks its own cheap question first (check, 1.2s) and
+    # pays the 115s rebuild only on a literal STALE; a face that contradicts itself is
+    # refused, never rebuilt (r1934).
+    ("y4_denominator_refresh",
+     ["python", "scripts/etf_book_y4_denominator.py", "refresh"]),
+    ("y4_denominator",
+     ["python", "scripts/etf_book_y4_denominator.py", "check"]),
     # r1922: the depth face said what the spread is NOT (too few phases). This one asks what it
     # IS: every weekly start lands at a different point inside its first calendar year, and the
     # gate counts a year with <4 cohorts as partial and keeps it in Y3/Y4. On the SAME 40 starts
