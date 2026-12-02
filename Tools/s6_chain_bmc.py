@@ -2323,6 +2323,15 @@ LEGS = [
     ("live_book_section_bars",
      ["python", "scripts/live_book_section_bars.py", "check"],
      ["python", "scripts/live_book_section_bars.py", "run"]),
+    # r2383: the leg above names WHICH sections are behind, but "behind" has two causes that
+    # need opposite responses -- a writer that never ran (chaseable) and a writer that ran and
+    # printed the old bar anyway (not chaseable). Measured 2026-12-02: alias_census /
+    # harvest_census / alias_stability sat 8-10 sessions behind while their own legs returned
+    # rc0, i.e. three green legs over three fortnight-old artifacts (r2324/r1850 class). This
+    # leg joins the page's off-headline list to each artifact's mtime so that silence counts.
+    ("section_artifact_age",
+     ["python", "scripts/section_artifact_age.py", "check"],
+     ["python", "scripts/section_artifact_age.py", "run"]),
     # r1668: knowing which bar each section priced does not answer whether its sentences say
     # so. Five rounds repaired a "今天" printed over another bar by hand, each one found by eye
     # after the paper was out. This leg reads the published page the reader opens and fails
