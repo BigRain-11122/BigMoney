@@ -65,6 +65,95 @@ MAX_ENTRY_LAG_SESSIONS = 10
 VOL_LOOKBACK = 60
 VOL_MIN_OBS = 20
 
+COST_SOURCE = ("knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed "
+               "per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer "
+               "both sides, +5bp stamp tax sell-side only)")
+
+
+def _cost_rates_bp(code):
+    """(buy_bp, sell_bp) for ONE symbol, derived from the canonical fee table.
+
+    Imported, never copied: `knowledge/cost_spec.py` is the single source every
+    costed face reads (D-20260930-05), and it derives from the one fee table in
+    `knowledge/rules.py`.  A stock pays no stamp tax to buy and 5bp to sell, so a
+    rotation is not symmetric -- charging `2 * turnover * one_rate` would be wrong
+    by exactly the stamp-tax half.
+    """
+    try:
+        from knowledge import cost_spec
+        from knowledge.rules import fee_schedule_for
+    except ImportError:  # `python scripts/divlowvol_live_track.py` puts scripts/ on sys.path
+        if ROOT not in sys.path:
+            sys.path.insert(0, ROOT)
+        from knowledge import cost_spec
+        from knowledge.rules import fee_schedule_for
+    fee = fee_schedule_for(str(code))
+    return cost_spec.x1_side_rate(fee) * 1e4, cost_spec.x1_sell_side_rate(fee) * 1e4
+
+
+def cost_block(picks, holdings):
+    """What the rebalance that produced THIS list cost, in percentage points.
+
+    The forward readout prices the published list as published; it used to stop
+    there and say "no cost applied".  A reader who follows the list does pay, and
+    the amount is computable from the list itself: the picks face names which
+    names left and which arrived, and a stock is sold with stamp tax and bought
+    without it.
+
+    Two scenarios, and the name of the one used always travels with the number:
+
+      * ``ROTATION``    -- the picks file names its own turnover, so the cost is
+        the sleeves's steady state: sell the departed names, buy the arrivals.
+      * ``FRESH_ENTRY`` -- the file does not say (older generations), so price the
+        whole book as bought at the entry bar.  That is the upper bound, and it is
+        named rather than silently billed as zero.
+    """
+    codes = [str(h.get("code")) for h in holdings]
+    n = len(codes)
+    if not n:
+        return {"scenario": "NOT_MEASURABLE", "drag_bp": None, "drag_pct": None,
+                "source": COST_SOURCE,
+                "why": "the list has no holdings to trade"}
+    rates = {c: _cost_rates_bp(c) for c in codes}
+    fresh_bp = sum(rates[c][0] for c in codes) / n
+    tv = picks.get("turnover") or {}
+    added = [str(c) for c in (tv.get("added") or [])]
+    removed = [str(c) for c in (tv.get("removed") or [])]
+    n_held = int(tv.get("n_held") or n)
+    block = {
+        "source": COST_SOURCE,
+        "basis": ("sleeve only -- the two rulers are left gross and the page says so, "
+                  "so the net excess is the conservative reading"),
+        "fresh_entry_bp": round(fresh_bp, 4),
+        "n_holdings": n,
+    }
+    if added or removed:
+        w_buy = len(added) / float(n_held)
+        w_sell = len(removed) / float(n_held)
+        buy_bp = (sum(_cost_rates_bp(c)[0] for c in added) / len(added)) if added else 0.0
+        sell_bp = (sum(_cost_rates_bp(c)[1] for c in removed) / len(removed)) if removed else 0.0
+        drag_bp = w_buy * buy_bp + w_sell * sell_bp
+        block.update({
+            "scenario": "ROTATION",
+            "n_bought": len(added), "n_sold": len(removed), "n_held": n_held,
+            "bought_weight": round(w_buy, 6), "sold_weight": round(w_sell, 6),
+            "per_side_buy_bp": round(buy_bp, 4), "per_side_sell_bp": round(sell_bp, 4),
+        })
+    else:
+        drag_bp = fresh_bp
+        block.update({
+            "scenario": "FRESH_ENTRY",
+            "n_bought": n, "n_sold": 0, "n_held": n,
+            "bought_weight": 1.0, "sold_weight": 0.0,
+            "per_side_buy_bp": round(fresh_bp, 4), "per_side_sell_bp": None,
+            "why": ("this list does not name its own turnover (older picks generation), "
+                    "so the whole book is priced as bought at the entry bar -- the upper "
+                    "bound, not a silent zero"),
+        })
+    block["drag_bp"] = round(drag_bp, 4)
+    block["drag_pct"] = round(drag_bp / 100.0, 6)
+    return block
+
 
 def _daily_vol(bars, as_of, dates, lookback=VOL_LOOKBACK, min_obs=VOL_MIN_OBS):
     """Daily return std over the bars at or before `as_of`.  None = not measurable."""
@@ -241,6 +330,10 @@ def _awaiting_face(picks, as_of, cutoff, dates):
             "why": "no window has opened yet, so no style return exists",
         },
         "style_excess_pp": None,
+        "cost": cost_block(picks, holdings),
+        "portfolio_ret_net_pct": None,
+        "excess_net_pp": None,
+        "style_excess_net_pp": None,
         "best": None,
         "worst": None,
         "list_age": {
@@ -260,7 +353,9 @@ def _awaiting_face(picks, as_of, cutoff, dates):
             "entry": "first bar strictly after list_as_of (no same-bar entry)",
             "exit": "last bar at or before cutoff, per name",
             "unbuyable": "no bar inside the fill window -> carried as cash 0%, counted",
-            "cost": "none applied (this is a readout of the published list, not a backtest)",
+            "cost": ("照实收在袖面上（两条尺子保持毛口径）：买入 %.3fbp / 卖出 %.3fbp 每边，"
+                     "印花税只收卖出侧；费率单源 = knowledge.cost_spec（按代码路由费率表）"
+                     % (_cost_rates_bp("600000")[0], _cost_rates_bp("600000")[1])),
         },
         "rows": [{"code": str(h.get("code")), "weight": float(h.get("weight") or 0.0),
                   "entry": None, "exit": None, "ret_pct": None, "unbuyable": False}
@@ -383,6 +478,15 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
     gap_zh, gap_en = list_gap_note(as_of, next_due, dates[-1],
                                    newer=(newer[-1] if newer else None))
 
+    # Cost of the rotation that produced this list.  The forward readout used to
+    # say "no cost applied"; the reader who follows the list does pay, and the
+    # amount is computable from the list itself, so it is priced here instead of
+    # left as prose.  The rulers stay gross and the page says which side was
+    # charged -- charging all three legs would cancel out of the excess and hide
+    # the sleeve's own bill.
+    cost = cost_block(picks, holdings)
+    port_net = port * 100.0 - cost["drag_pct"]
+
     out = {
         "face": "DIVLOWVOL-LIVE-TRACK",
         "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
@@ -412,6 +516,11 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
         "style_benchmark": style_bench,
         "style_excess_pp": (round((port - style_bench["ret_pct"] / 100.0) * 100.0, 4)
                             if style_bench.get("ret_pct") is not None else None),
+        "cost": cost,
+        "portfolio_ret_net_pct": round(port_net, 4),
+        "excess_net_pp": (round(port_net - bench * 100.0, 4) if bench is not None else None),
+        "style_excess_net_pp": (round(port_net - style_bench["ret_pct"], 4)
+                                if style_bench.get("ret_pct") is not None else None),
         "best": ({"code": best["code"], "ret_pct": best["ret_pct"]} if best else None),
         "worst": ({"code": worst["code"], "ret_pct": worst["ret_pct"]} if worst else None),
         "list_age": {
@@ -426,7 +535,9 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None):
             "entry": "first bar strictly after list_as_of (no same-bar entry)",
             "exit": "last bar at or before cutoff, per name",
             "unbuyable": "no bar inside the fill window -> carried as cash 0%, counted",
-            "cost": "none applied (this is a readout of the published list, not a backtest)",
+            "cost": ("charged on the sleeve only (the two rulers stay gross, so the net "
+                     "excess is the conservative reading); per-side rates from "
+                     "knowledge.cost_spec routed per symbol -- see the `cost` block"),
         },
         "rows": rows,
     }
@@ -496,6 +607,30 @@ def render_md(face):
     if (not degenerate) and style_ret is not None and (face.get("window_sessions") or 0) < 10:
         style_line += ("　窗口只有 %d 根 bar：这两个数只说明「这段哪一类跌得少」，"
                        "不是选股能力的判决。" % face["window_sessions"])
+    # Cost line: the sleeve's own bill, named with the legs it was charged on.  The
+    # old caliber said "no cost applied" -- true of the readout, false of the reader
+    # who follows the list.
+    cost = face.get("cost") or {}
+    if cost.get("scenario") == "ROTATION":
+        cost_line = (
+            "- 这一代名单换掉 **%d 只 / %d 只**（卖出 %.0f%%、买入 %.0f%%）：单边买 "
+            "**%.2fbp**、卖 **%.2fbp**（含 5bp 印花税，只收卖出侧）→ 这次换仓的成本是 "
+            "**%.2fbp = %.2fpp**；扣完成本这段是 **%+.2f%%**，对全市场 **%+.2fpp**、"
+            "对低波半区 **%+.2fpp**（两条尺子都没扣成本，所以这两个超额是保守读数）。"
+            % (cost.get("n_sold") or 0, cost.get("n_held") or face["n_picks"],
+               (cost.get("sold_weight") or 0.0) * 100, (cost.get("bought_weight") or 0.0) * 100,
+               cost.get("per_side_buy_bp") or 0.0, cost.get("per_side_sell_bp") or 0.0,
+               cost.get("drag_bp") or 0.0, cost.get("drag_pct") or 0.0,
+               face.get("portfolio_ret_net_pct") or 0.0,
+               face.get("excess_net_pp") or 0.0, face.get("style_excess_net_pp") or 0.0))
+    elif cost.get("scenario") == "FRESH_ENTRY" and not degenerate:
+        cost_line = (
+            "- 成本：这份名单没有记录自己的换手，所以按**从现金进场**定价（整本 100%% 买入，"
+            "**%.2fbp**）——这是上界，不是零成本；扣完 **%+.2f%%**，对全市场 **%+.2fpp**。"
+            % (cost.get("fresh_entry_bp") or 0.0, face.get("portfolio_ret_net_pct") or 0.0,
+               face.get("excess_net_pp") or 0.0))
+    else:
+        cost_line = "- 成本：这一行还没有持有间隔，换仓成本落在这里没有收益可以对冲，故不印数。"
     headline = (
         "- 名单里的 **%d 只**都在**同一根 bar（%s）**上买与标：还没有持有间隔可报——"
         "这不是「走平 0%%」，是「还没走」。全市场等权那条腿同理，超额此刻无意义。"
@@ -520,6 +655,8 @@ def render_md(face):
         headline,
         "",
         style_line,
+        "",
+        cost_line,
         "",
         "## 逐只（%d 只）" % len(face["rows"]),
         "",
@@ -573,7 +710,8 @@ def _payload(face):
     still filling symbols, so it is compared separately (named, never silently
     accepted) instead of being part of the byte-identical core.
     """
-    drop = {"benchmark", "excess_pp", "style_benchmark", "style_excess_pp"}
+    drop = {"benchmark", "excess_pp", "style_benchmark", "style_excess_pp",
+            "excess_net_pp", "style_excess_net_pp"}
     return json.dumps({k: v for k, v in face.items() if k not in drop},
                       ensure_ascii=False, sort_keys=True)
 
@@ -643,9 +781,13 @@ def cmd_check(face):
               % (face["face"], face["list_as_of"], face["cutoff"], face["n_picks"],
                  bench_note))
         return 0
-    print("CHECK_OK %s window %s..%s n=%d ret=%+.2f%% bench=%+.2f%%%s"
+    print("CHECK_OK %s window %s..%s n=%d ret=%+.2f%% net=%+.2f%% (cost %s %.2fbp) "
+          "bench=%+.2f%%%s"
           % (face["face"], face["entry_bar"], face["cutoff"], face["n_measured"],
-             face["portfolio_ret_pct"], face["benchmark"]["ret_pct"] or float("nan"),
+             face["portfolio_ret_pct"], face.get("portfolio_ret_net_pct") or 0.0,
+             (face.get("cost") or {}).get("scenario"),
+             (face.get("cost") or {}).get("drag_bp") or 0.0,
+             face["benchmark"]["ret_pct"] or float("nan"),
              bench_note))
     return 0
 
@@ -831,6 +973,41 @@ def _selftest():
         df["degenerate_interval"] is True and df["window_sessions"] == 1
         and "还没有持有间隔可报" in render_md(df) and "最好" not in render_md(df),
         (df["entry_bar"], df["window_sessions"]))
+
+    # --- cost layer (r2388): the reader who follows the list pays, so price it ---
+    # The fixture picks carry no turnover -> the face must price a FRESH ENTRY and
+    # say so, never bill zero.  Then the same list WITH turnover must charge the
+    # sell leg its stamp tax.
+    buy_bp, sell_bp = _cost_rates_bp("600351")
+    leg("a stock pays stamp tax on the sell side and not on the buy side",
+        abs((sell_bp - buy_bp) - 5.0) < 1e-6, (buy_bp, sell_bp))
+    leg("a list that does not name its turnover is priced as a fresh entry and says so",
+        face["cost"]["scenario"] == "FRESH_ENTRY"
+        and abs(face["cost"]["drag_bp"] - face["cost"]["fresh_entry_bp"]) < 1e-9
+        and face["cost"].get("why")
+        and face["cost"]["drag_bp"] > 0, face["cost"])
+    rot_picks = json.loads(json.dumps(picks))
+    rot_picks["turnover"] = {"added": ["A", "B"], "removed": ["C", "D"], "n_held": 4,
+                             "n_changed": 4, "one_way_turnover": 0.5}
+    rot_path = os.path.join(tmp, "picks_rot.json")
+    with io.open(rot_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(rot_picks))
+    rf, _rd = build(rot_path, per)
+    exp_drag = 0.5 * _cost_rates_bp("A")[0] + 0.5 * _cost_rates_bp("C")[1]
+    leg("a rotation charges both legs at their own rates, weighted by the names traded",
+        rf["cost"]["scenario"] == "ROTATION" and abs(rf["cost"]["drag_bp"] - exp_drag) < 1e-6,
+        (rf["cost"].get("drag_bp"), exp_drag))
+    leg("net return is gross minus the cost block and the net excess keeps the gross ruler",
+        abs(rf["portfolio_ret_net_pct"]
+            - (rf["portfolio_ret_pct"] - rf["cost"]["drag_pct"])) < 5e-4
+        and abs(rf["excess_net_pp"]
+                - (rf["portfolio_ret_net_pct"] - rf["benchmark"]["ret_pct"])) < 5e-4,
+        (rf["portfolio_ret_pct"], rf["portfolio_ret_net_pct"], rf["cost"]["drag_bp"]))
+    leg("the page prints the sleeve's own bill, not 'no cost applied'",
+        "成本" in render_md(rf) and "none applied" not in render_md(rf)
+        and ("%.2fbp" % rf["cost"]["drag_bp"]) in render_md(rf), render_md(rf)[:120])
+    leg("a dead-on waiting page prints the cost basis without any signed return",
+        "印花税" in render_md(af) and "%+" not in render_md(af), render_md(af)[:80])
 
     shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(legs))

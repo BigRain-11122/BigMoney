@@ -748,6 +748,10 @@ def _divlowvol_track(list_as_of):
             "style_ret_pct": style.get("ret_pct"),
             "style_excess_pp": track.get("style_excess_pp"),
             "style_why": style.get("why"),
+            "cost": track.get("cost"),
+            "ret_net_pct": track.get("portfolio_ret_net_pct"),
+            "excess_net_pp": track.get("excess_net_pp"),
+            "style_excess_net_pp": track.get("style_excess_net_pp"),
         }
     return _previous_divlowvol_track(list_as_of)
 
@@ -795,7 +799,48 @@ def _previous_divlowvol_track(list_as_of):
         "style_ret_pct": style.get("ret_pct"),
         "style_excess_pp": best.get("style_excess_pp"),
         "style_why": style.get("why"),
+        "cost": best.get("cost"),
+        "ret_net_pct": best.get("portfolio_ret_net_pct"),
+        "excess_net_pp": best.get("excess_net_pp"),
+        "style_excess_net_pp": best.get("style_excess_net_pp"),
     }
+
+def _divlowvol_cost_line(trk):
+    """What the sleeve's own rebalance costs, printed under the gross numbers (r2388).
+
+    The page used to say 未扣成本 and stop.  A reader who follows the list pays the
+    rebalance, and the track face prices it from the list itself, so the page can
+    print the bill instead of a disclaimer.  A face without the block prints the
+    reason, never a zero (r1311: silence reads as clean).
+    """
+    if not trk:
+        return None
+    cost = trk.get("cost") or {}
+    drag_bp = cost.get("drag_bp")
+    if drag_bp is None or trk.get("ret_net_pct") is None:
+        if cost.get("scenario") == "NOT_MEASURABLE" or not cost:
+            return ("    - 换手成本：这一代面还没算（{}）——不拿 0 成本冒充免费。"
+                    .format(cost.get("why") or "成本块缺"))
+        return None
+    if cost.get("scenario") == "FRESH_ENTRY":
+        return ("    - 换手成本：这份名单没记自己的换手，按**从现金进场**（整本 100% 买入 "
+                "{:.2f}bp）计是上界 → 扣完 **{:+.2f}%**，对全市场 **{:+.2f}pp**。"
+                .format(cost.get("fresh_entry_bp") or 0.0,
+                        trk.get("ret_net_pct") or 0.0,
+                        trk.get("excess_net_pp") or 0.0))
+    return ("    - 换手成本：这代换掉 {}/{} 只（卖 {:.0f}% + 买 {:.0f}%），单边买 {:.2f}bp / "
+            "卖 {:.2f}bp（印花税只在卖出侧）→ 换仓成本 **{:.2f}bp = {:.2f}pp**；"
+            "扣完成本 **{:+.2f}%**，对全市场 **{:+.2f}pp**、对低波半区 **{:+.2f}pp**"
+            "（两条尺子都是毛口径，所以这两个超额是保守读数）。"
+            .format(cost.get("n_sold") or 0, cost.get("n_held") or 0,
+                    (cost.get("sold_weight") or 0.0) * 100,
+                    (cost.get("bought_weight") or 0.0) * 100,
+                    cost.get("per_side_buy_bp") or 0.0,
+                    cost.get("per_side_sell_bp") or 0.0,
+                    drag_bp, cost.get("drag_pct") or 0.0,
+                    trk.get("ret_net_pct") or 0.0,
+                    trk.get("excess_net_pp") or 0.0,
+                    trk.get("style_excess_net_pp") or 0.0))
 
 
 def _divlowvol_style_line(trk):
@@ -4153,11 +4198,14 @@ def render_md(p: dict) -> str:
             _style = _divlowvol_style_line(_trk)
             if _style:
                 L.append(_style)
+            _cost = _divlowvol_cost_line(_trk)
+            if _cost:
+                L.append(_cost)
         elif _trk and _trk.get("ret_pct") is not None:
             L.append("  - **这份名单这段到底赚了多少**：{} 进、{} 出（{} 个交易日），"
                      "{} 只按发布权重等权 **{:+.2f}%**；同一窗口全市场等权"
                      "（{} 只有价）**{:+.2f}%** → 超额 **{:+.2f}pp**"
-                     "（机械读数·未扣成本·不构成新判据）".format(
+                     "（机械读数·不构成新判据）".format(
                          _trk.get("entry_bar"), _trk.get("cutoff"),
                          _trk.get("sessions"), _trk.get("n_measured"),
                          _trk["ret_pct"], _trk.get("bench_n"),
@@ -4168,6 +4216,9 @@ def render_md(p: dict) -> str:
             _style = _divlowvol_style_line(_trk)
             if _style:
                 L.append(_style)
+            _cost = _divlowvol_cost_line(_trk)
+            if _cost:
+                L.append(_cost)
         else:
             L.append("  - 这份名单这段赚了多少：**读不到**"
                      "（前向实绩面缺，或它追的是另一份名单）——不借用别份名单的数")
@@ -4191,6 +4242,9 @@ def render_md(p: dict) -> str:
             _style = _divlowvol_style_line(_trkp)
             if _style:
                 L.append(_style)
+            _cost = _divlowvol_cost_line(_trkp)
+            if _cost:
+                L.append(_cost)
         L.append("  - 本机可再生性：面板 "
                  f"`{rec['picks_panel']}` "
                  + ("**在位**" if rec["picks_panel_present"] else
@@ -8515,6 +8569,36 @@ def selftest() -> int:
           "读不到「哪些结论还活着」" in _sec_missing
           and "能下单 0 条" not in _sec_missing
           and "卡住" not in _sec_missing)
+
+    # r2388: the two divlowvol lines under the money.  The style line separates "the
+    # low-vol style lost less" from "the yield sort earned this"; the cost line prints
+    # the sleeve's own rebalance bill.  Both must refuse out loud rather than print a
+    # zero when their face is missing (r1311: silence reads as clean).
+    _trk_fix = {
+        "ret_pct": -0.1782, "bench_n": 5213, "bench_ret_pct": -0.9604, "excess_pp": 0.7821,
+        "style_n": 2609, "style_ret_pct": -0.3056, "style_excess_pp": 0.1274,
+        "ret_net_pct": -0.2721, "excess_net_pp": 0.6883, "style_excess_net_pp": 0.0335,
+        "cost": {"scenario": "ROTATION", "drag_bp": 9.3846, "drag_pct": 0.093846,
+                 "n_sold": 6, "n_held": 20, "sold_weight": 0.3, "bought_weight": 0.3,
+                 "per_side_buy_bp": 13.141, "per_side_sell_bp": 18.141,
+                 "fresh_entry_bp": 13.141},
+    }
+    _cost_line = _divlowvol_cost_line(_trk_fix) or ""
+    check("divlowvol cost line: prints the sleeve's own bill and both net excesses (r2388)",
+          "9.38bp" in _cost_line and "+0.69pp" in _cost_line and "+0.03pp" in _cost_line)
+    _trk_nocost = {k: v for k, v in _trk_fix.items() if k != "cost"}
+    _nocost_line = _divlowvol_cost_line(_trk_nocost) or ""
+    check("divlowvol cost line: a face without a cost block refuses, never reads as free (r2388)",
+          "0 成本" in _nocost_line and "9.38" not in _nocost_line)
+    _trk_fresh = json.loads(json.dumps(_trk_fix))
+    _trk_fresh["cost"] = {"scenario": "FRESH_ENTRY", "drag_bp": 13.141, "drag_pct": 0.13141,
+                          "fresh_entry_bp": 13.141}
+    _fresh_line = _divlowvol_cost_line(_trk_fresh) or ""
+    check("divlowvol cost line: an unnamed turnover is priced as an upper bound and says so (r2388)",
+          "上界" in _fresh_line and "13.14bp" in _fresh_line)
+    _style_line_txt = _divlowvol_style_line(_trk_fix) or ""
+    check("divlowvol style line: names the closer ruler instead of borrowing the market one",
+          "低波半区" in _style_line_txt and "+0.13pp" in _style_line_txt)
 
     # r2313: the CLI contract. This script's `run` republishes the CEO page, so a word it
     # does not understand used to be read as "publish" -- `--selftest` was doing exactly

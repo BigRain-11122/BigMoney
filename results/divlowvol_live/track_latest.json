@@ -6,14 +6,31 @@
  },
  "best": null,
  "caliber": {
-  "cost": "none applied (this is a readout of the published list, not a backtest)",
+  "cost": "照实收在袖面上（两条尺子保持毛口径）：买入 13.141bp / 卖出 18.141bp 每边，印花税只收卖出侧；费率单源 = knowledge.cost_spec（按代码路由费率表）",
   "entry": "first bar strictly after list_as_of (no same-bar entry)",
   "exit": "last bar at or before cutoff, per name",
   "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
   "unbuyable": "no bar inside the fill window -> carried as cash 0%, counted"
  },
+ "cost": {
+  "basis": "sleeve only -- the two rulers are left gross and the page says so, so the net excess is the conservative reading",
+  "bought_weight": 0.3,
+  "drag_bp": 9.3846,
+  "drag_pct": 0.093846,
+  "fresh_entry_bp": 13.141,
+  "n_bought": 6,
+  "n_held": 20,
+  "n_holdings": 20,
+  "n_sold": 6,
+  "per_side_buy_bp": 13.141,
+  "per_side_sell_bp": 18.141,
+  "scenario": "ROTATION",
+  "sold_weight": 0.3,
+  "source": "knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer both sides, +5bp stamp tax sell-side only)"
+ },
  "cutoff": "2026-12-01",
  "entry_bar": null,
+ "excess_net_pp": null,
  "excess_pp": null,
  "face": "DIVLOWVOL-LIVE-TRACK",
  "list_age": {
@@ -29,6 +46,7 @@
  "n_measured_to_earlier_bar": 0,
  "n_picks": 20,
  "n_unbuyable": 0,
+ "portfolio_ret_net_pct": null,
  "portfolio_ret_pct": null,
  "rows": [
   {
@@ -202,6 +220,7 @@
   "what": "equal weight of the low-vol half measured at the list date, held over the same window",
   "why": "no window has opened yet, so no style return exists"
  },
+ "style_excess_net_pp": null,
  "style_excess_pp": null,
  "unbuyable": [],
  "weights_sum": 1.0,

@@ -1,7 +1,7 @@
 {
- "ts": "2026-12-02T17:20:23",
+ "ts": "2026-12-02T18:20:22",
  "mode": "probe",
- "py_faces_seen": 3,
+ "py_faces_seen": 5,
  "orphans": 0,
  "orphans_cleared": 0,
  "killed": [],
@@ -12,8 +12,8 @@
    "pid": 50764,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -u -B D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-auto-laun",
-   "age_min": 383.2,
-   "cpu_delta_20s": 0.0,
+   "age_min": 443.2,
+   "cpu_delta_20s": 0.016,
    "face1_parent_dead": false,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
@@ -24,11 +24,38 @@
    ]
   },
   {
-   "pid": 88756,
+   "pid": 59588,
+   "name": "python.exe",
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -u Tools/s6_chain_bmc.py --round 2388 --all",
+   "age_min": 5.5,
+   "cpu_delta_20s": 0.031,
+   "face1_parent_dead": true,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "DEAD"
+   ]
+  },
+  {
+   "pid": 71288,
+   "name": "python.exe",
+   "cmd": "python scripts/book_pair_years.py run",
+   "age_min": 0.2,
+   "cpu_delta_20s": 999.0,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "python.exe",
+    "DEAD"
+   ]
+  },
+  {
+   "pid": 91904,
    "name": "python.exe",
    "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\orphan_face_probe.py",
    "age_min": 0.5,
-   "cpu_delta_20s": 0.203,
+   "cpu_delta_20s": 0.25,
    "face1_parent_dead": false,
    "face2_no_hidden_host_ancestor": false,
    "face3_cpu_stalled": false,
@@ -43,15 +70,15 @@
    "pid": 101912,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8189 --disable-smart-memory",
-   "age_min": 384.5,
-   "cpu_delta_20s": 0.031,
+   "age_min": 444.5,
+   "cpu_delta_20s": 0.047,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
    ],
-   "confirm_cpu_20s": 0.016,
+   "confirm_cpu_20s": 0.031,
    "confirm_new_children": 0,
    "listen_ports": [
     8189
@@ -66,15 +93,15 @@
    "pid": 101912,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8189 --disable-smart-memory",
-   "age_min": 384.5,
-   "cpu_delta_20s": 0.031,
+   "age_min": 444.5,
+   "cpu_delta_20s": 0.047,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
    ],
-   "confirm_cpu_20s": 0.016,
+   "confirm_cpu_20s": 0.031,
    "confirm_new_children": 0,
    "listen_ports": [
     8189
