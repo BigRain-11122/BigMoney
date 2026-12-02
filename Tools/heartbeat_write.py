@@ -89,6 +89,13 @@ def _gpu_face_mod():
     return gpu_face
 
 
+def _mem_face_mod():
+    if ROOT not in sys.path:
+        sys.path.insert(0, ROOT)
+    from Tools import mem_cpu_face
+    return mem_cpu_face
+
+
 def _nested_is_gpu(block, gf):
     """One-level dict whose sub-keys spell GPU memory or utilisation (r1381)."""
     for sk in block:
@@ -315,6 +322,11 @@ def write(project, fields, state_path=None, heart_path=None, heal=True):
             for _k, _val in _mf.fields_from(_mf.probe()).items():
                 if _k in hb and hb[_k] != _val:
                     hb[_k] = _val
+                    if isinstance(fields, dict) and _k in fields:
+                        # the restate owns this key; keeping the caller's stale copy
+                        # would fail the (4) assertion below on a write that succeeded
+                        # (r2374: 99.0 in, 18.1 on disk, rc3 out)
+                        fields[_k] = _val
                     _moved.append(_k)
             if _moved:
                 v["mem_cpu_restated"] = _moved
@@ -598,6 +610,41 @@ def selftest():
         and h.get("vram_free_gb") == 14.9,
         "audit=%s restated=%s" % (gf.audit(h) or "none",
                                   v.get("gpu_restated")))
+
+    # L17 r2374: when the mem/CPU restate corrects a key the caller also supplied, the
+    #     write must not be reported as a failure after it has already landed.  The
+    #     defect: free_ram_gb=99.0 went in, the probe wrote 18.1 to disk, and step (4)
+    #     compared the caller's stale copy -> rc3 on a successful write (bm-c closeout).
+    t = os.path.join(tmp, "L17")
+    hp = _fixture(t, A, heart_ack=A, extra_heart={"free_ram_gb": 5.0})
+    import importlib
+    try:
+        mf = importlib.import_module("mem_cpu_face")   # the module write() itself imports
+    except Exception:
+        mf = _mem_face_mod()
+    real_audit, real_probe = mf.audit, mf.probe
+    mf.audit = lambda face: [{"quantity": "ram_free", "verdict": "SPREAD"}]
+    mf.probe = lambda: {"ram_free_mb": 12800.0}
+    try:
+        v, rc = write(t, {"did": "n", "free_ram_gb": 99.0})
+    finally:
+        mf.audit, mf.probe = real_audit, real_probe
+    h = _load(hp)
+    leg("L17 restated mem alias does not fail a write that succeeded", True,
+        rc == 0 and h.get("free_ram_gb") == 12.5 and "free_ram_gb" in (v.get("mem_cpu_restated") or []),
+        "rc=%s free=%s err=%s" % (rc, h.get("free_ram_gb"), v.get("error")))
+
+    # L18 a field that genuinely does not persist must still fail (the assertion is not vacuous)
+    t = os.path.join(tmp, "L18")
+    _fixture(t, A, heart_ack=A)
+    real_dump = globals()["_dump_atomic"]
+    globals()["_dump_atomic"] = lambda path, obj: None
+    try:
+        v, rc = write(t, {"did": "z"})
+    finally:
+        globals()["_dump_atomic"] = real_dump
+    leg("L18 a non-persisted field still fails the write (assertion alive)", 3, rc,
+        "rc=%s err=%s" % (rc, (v.get("error") or "")[:40]))
 
     ok = sum(1 for _, p in legs if p)
     print("\nselftest %d/%d %s" % (ok, len(legs),

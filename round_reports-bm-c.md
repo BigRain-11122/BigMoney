@@ -5389,3 +5389,7 @@ un --write rc0；--check rc0「2310 bytes of readings match」；面板新鲜度
 am_free_gb 双面同值 17.476、heartbeat_epoch_utc int、clock_read 带 T —— 判为该工具 restate 后的时点比较假红，如实记录不掩盖。
 - 本地未达 origin commit 数 = 0（本轮提交后 push + ls-tree 自证）。
 - 下轮指针：①干净窗（contention rc0）时把本面接成 (check, run) 链腿 + 冒烟腿，补 r1282 孤儿缺口；②W2L 加 t+2 跌停惩罚与分钟级冲击，再定容量档；③若要做纸盘跟踪，先写 prereg（出场轴=持有到 t+2 收盘，显式声明）再入池。
+
+**补记（2026-12-02T09:07+08:00）· 心跳工具 rc3 已根因并修复**：本轮 heartbeat_write apply 报「field not persisted: free_ram_gb」不是本机数据问题，而是工具自相矛盾——(1c) mem/CPU restate 用新探针值覆盖 ree_ram_gb（同探针 18.1），(4) 断言却拿调用方旧值（99.0）比对，于是「写成功」被判 rc3。复现：调用方送 99.0，盘上落 18.108，退出 3。修法=restate 命中调用方也送过的键时同步更新 ields（与 GPU restate 路径一致），不豁免其他键；selftest 17→18 腿（L17 断言 rc0 且盘上=探针值；L18 负控：把 _dump_atomic 变空操作，同一断言仍须 rc3，证明没被放水）。实跑同一字段 99.0 → rc0、盘上 18.126、ree_ram_gb/
+am_free_gb 一致；复现残留的 
+ound_note 临时键已清（合并式工具不删键，手工定向删一个键，其余 372 键不动）。
