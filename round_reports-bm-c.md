@@ -6313,3 +6313,4 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 - S7：Bigmoney-IterationLoop 幂等 no-op（pin=0，下次 07:25）；Bigmoney-LoopWatchdog 在场（S4U 仍「拒绝访问」＝既有提权 backlog）；pre-commit / pre-push 两爪重装（LF 归一）；attrition guard CLEAN（4 账本、3 处历史缩行 healed）；方法论卡 +1（E-20261204-r2447 十二个月界翻译法）
 - 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 + QA 1 = 5（≤5 预算内）
 - 未做（如实）：①f_book_year_boundary **未挂链**——链片在飞，按 r1907 同树律不动共享链表，下一窗接；②全量冒烟未重跑（链片在飞会让面代差，必然红）；③pool_dualrun_reconcile 未跑（会 sync_face 写共享面）；④十二个月界不是 12 次独立试验（同一条曲线的十二种切法）
+| 2026-12-04T07:2x+08:00 | r2447-delivered | bm-c | 送达实测：commit db820ed0d8 已推 origin/main（eed09aac38..db820ed0d8）；push 后 fetch `git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree -r origin/main` 点名在位 scripts/etf_book_year_boundary.py、results/etf_book_year_boundary.json、research/ETF-BOOK-YEAR-BOUNDARY.md、qa/year-boundary-r2447.md → **本地未达 origin commit 数=0**。S6 链片（pid 77088）在后台继续，产出由下一轮采信。|
