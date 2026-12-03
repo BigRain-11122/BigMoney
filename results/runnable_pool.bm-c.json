@@ -24357,6 +24357,70 @@
    "consumer_plan": "etf_book_buffer_floor rungs + etf_book_phase_atlas_arms k axis (r1353/r1886)",
    "schema_repair": "r2413: hand-written row carried status=open + no runner/workers_plan (and a --buffer-k flag this script does not define); normalised to the pool contract so the picker can finally take it",
    "legacy_cmd": "python scripts/etf_book_phase_atlas.py --buffer-k 0.20"
+  },
+  {
+   "id": "ATLAS-COST0-REBURN-R2413",
+   "ticket_ref": "r2413: buffer group rebuilt to 0da5db6f; cost0 still priced on 612e4257",
+   "prereg_ref": "",
+   "consumer_plan": "etf_book_phase_atlas_arms family world (MIXED_WORLDS 0da5db6f vs 612e4257) + etf_book_buffer_floor",
+   "runner": "scripts/etf_book_phase_atlas.py",
+   "runner_args": [
+    "run",
+    "--workers=8",
+    "--cost=0",
+    "--out=results/etf_book_phase_atlas_cost0.json"
+   ],
+   "lane_owner": null,
+   "priority": 1,
+   "status": "ready",
+   "entered_at": "2026-12-03 09:16:41",
+   "data_gates": "",
+   "shards": [
+    {
+     "key": "cost0-0of1",
+     "status": "ready",
+     "checkpoint": "results/etf_book_phase_atlas_cost0.json",
+     "note": "",
+     "owner": null
+    }
+   ],
+   "workers_plan": {
+    "workers": 8,
+    "priority": "BelowNormal"
+   },
+   "budget_cap": 6
+  },
+  {
+   "id": "ATLAS-COST40-REBURN-R2413",
+   "ticket_ref": "r2413: buffer group rebuilt to 0da5db6f; cost40 still priced on 706c06e0",
+   "prereg_ref": "",
+   "consumer_plan": "etf_book_phase_atlas_arms family world (MIXED_WORLDS 0da5db6f vs 706c06e0) + etf_book_buffer_floor",
+   "runner": "scripts/etf_book_phase_atlas.py",
+   "runner_args": [
+    "run",
+    "--workers=8",
+    "--cost=0.004",
+    "--out=results/etf_book_phase_atlas_cost40.json"
+   ],
+   "lane_owner": null,
+   "priority": 1,
+   "status": "ready",
+   "entered_at": "2026-12-03 09:16:45",
+   "data_gates": "",
+   "shards": [
+    {
+     "key": "cost40-0of1",
+     "status": "ready",
+     "checkpoint": "results/etf_book_phase_atlas_cost40.json",
+     "note": "",
+     "owner": null
+    }
+   ],
+   "workers_plan": {
+    "workers": 8,
+    "priority": "BelowNormal"
+   },
+   "budget_cap": 6
   }
  ],
  "law_ref": "O-20260924-2100 s2 + research/COMPUTE_AUDIT.md v2.0 §七 (执行/算力分离)",
@@ -24371,7 +24435,7 @@
   "single_writer": "本文件只由轮(控制面)写; Tools/autofill.py 只读(运行态在 results/autofill_state.json + runner 自身 checkpoint)",
   "workers_plan": "O-20260924-2130 s1.1: ready 批注册必带 workers_plan（多核计划，如 {\"workers\": 12, \"priority\": \"BelowNormal\"}）；无多核计划不入池 (autofill C8 read-side 强制门)"
  },
- "updated_at": "2026-11-26T10:24:50+0800",
+ "updated_at": "2026-12-03 09:16:45",
  "version": 1,
  "lane_machine": "bm-c"
 }
