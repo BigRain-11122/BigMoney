@@ -6279,3 +6279,19 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 **其他环**：孤儿面=2（PI3 multiprocessing spawn 560min 停滞 + Bigstream mv_loop.py 578min 停滞，均非本司车道，只读不动）；attrition guard CLEAN（4 账本、3 处历史缩行 healed）；Bigmoney-IterationLoop / Bigmoney-LoopWatchdog 均在位（下次 5:50/5:51，登录态仍是「只使用交互方式」＝既有 backlog）；并发探针 CLEAN（单宿主）。
 **未做（如实）**：S6 链仍停在 --round=2444 的 40/456，余 416 腿要单独窗跑；全量冒烟汇总行以文件为准（本轮只读到中途）。
 
+
+
+## 2026-12-04T07:00 · round 2446 (bm-c)
+
+**S0-1/S0**：machine.json=bm-c；fetch origin 0 behind / 0 ahead；并发探针 CLEAN（单宿主，共享面可写）；孤儿面=2（报告不动）。
+**S0.5**：orders 119 / ack 337 → 未回执 0；decisions.md origin blob 250,586B sha 79e3083b… == 水位（零新令）；fleet/inbox 空；任务板 0 open。
+
+**S1 冒烟（本轮唯一使命）**：轮首 smoke_reuse_probe = SMOKE_FINISHED，采信 833 legs / 830 pass / 3 fail（06:32:55）。三条红同一根——**判据拿整页子串当证据**（r2208/E685 族）：
+1. `a missing rate face prints a reason, never ¥0 (r1786)`：缺面渲染本该不含现金腿年化额，但断言用 `"5,245" not in md`，而同页保证金行 `…保证金臂首档 295,245` 的后四位恰好是 5,245 → 把无关数字读成「利率面仍印出」。修=新增 `_amount_token_in()`（前后非数字/逗号才算印出），并在同处自带一条正负控腿证明它分得清 `¥5,245/年` 与 `295,245`。
+2. `a missing roll face prints a reason, never a tenor (r1824)` 与 3. `a roll face with no instruction …`：用合约名 `"GC001" not in md` 判「今天没有报期限」，而同页现金腿行、滚动车行都印 GC001（共 4 处）→ 把无关行读成报价。修=改判报价自己的形状 `**GC001**（N 天）`。
+
+**验证证据**：`python scripts/ceo_live_usage.py --selftest` 3 FAIL → **ALL PASS**（rc0）；`etf_book_permission_vs_size check` 由 STALE(上游 DECISION.json 换代) → 重推导 **CHECK OK**（SIZE_IS_THE_ONLY_KNOB / ADMIT / TRADABLE_AT_1000000，5 行）；`etf_book_day_delta check` 读新 LIVE-BOOK 换代 → rc0。**全量冒烟复跑（detached，06:39→06:57）Summary: 833/833 PASS, 0 FAIL**（results/_smoke_r2446b.out.txt）。
+
+**记账**：attrition guard CLEAN（4 账本·3 处历史缩行 healed）；水位探针 py 11.2% / CPU 76% / astock_daily refresh 在飞 = insufficient_history（窗口首采，非低位）；饱和引擎 idle rc0；Bigmoney-IterationLoop 幂等 no-op（pin=0 正确）、LoopWatchdog 重注册但 S4U 仍「拒绝访问」（既有 backlog）、pre-commit / pre-push 爪重装。
+
+**未验证/未做（如实）**：S6 链本轮未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；本地未达 origin commit 数=0。

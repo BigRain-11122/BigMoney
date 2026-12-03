@@ -1984,7 +1984,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2445,
+ "round_no": 2446,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3240,7 +3240,7 @@
  "记账_r2434": "S0 fetch behind=0/ahead=0; contention rc0 PEER_IDLE_ALIVE (peer pid 73080 idle, 0 repo writers); orphan=1 (Tools/selfmedia/mv_loop.py pid 13068, other lane, report-only); ceo_live_usage regen 8s OK",
  "s6_note_r2434": "S6 chain NOT run this round (round already over budget after the detached smoke launch + ETF panel probe); next round resumes from the 119-leg pointer with --budget-sec=240",
  "smoke_note_r2434": "detached pid 83892 started 20:00:55; collect results/_smoke_r2434.out.txt next round; note that piping the suite through Select-Object -First N kills it (repeated r1005 pitfall this window)",
- "prev_round": 2436,
+ "prev_round": 2445,
  "本轮_2437": "S1 smoke (r2436-launched, finished 00:16:51) 833 legs / 793 pass / 40 fail -> fixed the STALE family: 10 book faces repriced to the 2026-12-03 bar (supply_gate_decision, permission_vs_size, capacity_ticket, do_or_wait, ticket_band, cash_roll_today, swap_trigger, swap_toll, label_census, day_delta) + two classifiers (sibling_gap: last_date behind its own panel = STALE not defect; phase_atlas_arms: ticket re-issued on a newer bar with equal 2x2 = re-snapshot) + CEO page LIVE-2026-12-04 re-derived. All ten --check rc0.",
  "记账_r2437": "orphans=2 (report only); contention rc0 CLEAN single host; push recovered 4 stranded commits + this one (9ac8e32973..4e864062f6, 0 behind/0 ahead); chain slice round 2437 done=101/454",
  "未验证_r2437": "full smoke not rerun after the repricing; S6 chain slice paid 15 new legs (done 86->101/454, all rc0) then stopped mid-leg at the old 5-min no-output tool limit; resident_red trio re-checked green except etf_book_live_widths_pre whose own sources sit on 2026-12-02",
@@ -3249,6 +3249,9 @@
   "note": "host died; its S6 chain pid 79320 still writing shared faces; this round added new files only",
   "observed_at": "2026-12-04T05:03:21+08:00"
  },
- "last_bookkeeping": "2026-12-04T05:03:21+08:00",
- "round_t2445_next": "(a) 采信本轮 detached 全量冒烟 results/_smoke_r2445_bmc.out.txt 的汇总行（起 05:44），有 FAIL 下一轮唯一使命=修红；(b) S6 链仍停在 --round=2444 的 40/456，余片需单独窗跑完（禁与冒烟同窗以免面代差红）；(c) 本面只回答了「新菜单/少数票」两问，「2020 年在市后来清盘的基金」不在面板=不可测，若要补，得外部名单（P1 级，需署名任务单）。"
+ "last_bookkeeping": "2026-12-04T06:59:59+08:00",
+ "round_t2445_next": "(a) 采信本轮 detached 全量冒烟 results/_smoke_r2445_bmc.out.txt 的汇总行（起 05:44），有 FAIL 下一轮唯一使命=修红；(b) S6 链仍停在 --round=2444 的 40/456，余片需单独窗跑完（禁与冒烟同窗以免面代差红）；(c) 本面只回答了「新菜单/少数票」两问，「2020 年在市后来清盘的基金」不在面板=不可测，若要补，得外部名单（P1 级，需署名任务单）。",
+ "本轮_2446": "S1 冒烟 833/833 PASS 0 FAIL（results/_smoke_r2446b.out.txt·detached 06:39→06:57）。修三红同根=判据用整页子串当证据（r2208 族）：①现金腿守卫把 5,245 读成仍被印出，实际是保证金行 295,245 的后四位 → 新增 _amount_token_in 边界谓词（前后非数字/逗号）+自证腿；②r1824 两条滚仓守卫拿合约名 GC001 判『今天有没有报期限』，而同页现金腿/滚动车两行都印 GC001（共 4 处）→ 改判报价自己的形状『**GC001**（N 天）』。CEO 页 selftest 3 FAIL → ALL PASS；etf_book_permission_vs_size 上游 DECISION.json 换代→重推导 check OK（SIZE_IS_THE_ONLY_KNOB·5 行）；etf_book_day_delta 读新 LIVE-BOOK 重推 check rc0。",
+ "记账_2446": "contention rc0 CLEAN 单宿主；orphans=2（报告不动）；decisions 250,586B sha 79e3083b… == 水位（零新）；orders 119 / ack 337 → 未回执 0；fleet/inbox 空；attrition CLEAN（4 账本·3 处历史缩行 healed）；水位探针 py 11.2%/CPU 76% insufficient_history（窗口首采）；饱和引擎 idle rc0；loop/watchdog/pre-commit/pre-push 四项幂等过（watchdog S4U 仍拒访问=既有 backlog）",
+ "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑"
 }

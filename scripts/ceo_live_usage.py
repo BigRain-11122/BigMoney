@@ -547,6 +547,19 @@ def _fmt_cny(x) -> str:
     return f"{x:,.0f}"
 
 
+def _amount_token_in(text: str, amount: str) -> bool:
+    """True only when the formatted amount is printed as its own number.
+
+    A bare substring is not a print: "5,245" lives inside "295,245", and a
+    guard that cannot tell them apart reads an unrelated margin figure as
+    the cash row's annual rate (r2208 family).  Boundaries are digits and
+    thousands commas on both sides."""
+    if not amount:
+        return False
+    pat = r"(?<![\d,])" + re.escape(amount) + r"(?![\d])"
+    return re.search(pat, text) is not None
+
+
 def _intraday_face(held_symbols, today: str) -> dict:
     """v1.4 intraday readout (T-104 minute feed, pure projection).
 
@@ -7734,7 +7747,14 @@ def selftest() -> int:
         _md2 = render_md(_deg2)
         check("a missing rate face prints a reason, never ¥0 (r1786)",
               "票面未印（缺面不读 0）" in _md2
-              and _fmt_cny(_hd1.get("net_annual_cny") or 0) not in _md2)
+              and not _amount_token_in(_md2, _fmt_cny(_hd1.get("net_annual_cny") or 0)))
+        # r2446: the guard above used a bare substring and today read 5,245 inside
+        # the margin line's 295,245 as "the rate face still printed".  Prove the
+        # boundary predicate separates the two before trusting the leg.
+        check("the amount guard tells a print from a substring (r2446)",
+              _amount_token_in("约 **¥5,245/年**", "5,245")
+              and not _amount_token_in("首档 295,245", "5,245")
+              and not _amount_token_in("首档 1,295,245", "5,245"))
         _nd1 = _eo1.get("next_decision_bars")
         check("the page says when the sheet changes again (r1786)",
               (_nd1 is None and "票面未印（缺面不读 0）" in md1)
@@ -8303,8 +8323,14 @@ def selftest() -> int:
             _deg8["etf_order"]["cash_roll"] = {
                 "present": False, "note": "闲钱滚仓面未产出（缺面不读 0）"}
             _md8 = render_md(_deg8)
+            # r2446: "GC001" alone is not the tenor -- the cash-leg section prints the
+            # same contract name with its rolling value, so a bare name test reads an
+            # unrelated line as a quoted tenor.  The quote's own shape is
+            # "**GC001**（1 天）"; that is what must be absent.
+            _tenor_sig = "**{}**（{} 天）".format(
+                _cr1.get("contract"), _cr1.get("tenor_days"))
             check("a missing roll face prints a reason, never a tenor (r1824)",
-                  "缺面不读 0" in _md8 and str(_cr1.get("contract")) not in _md8
+                  "缺面不读 0" in _md8 and _tenor_sig not in _md8
                   and "比天天滚 GC001" not in _md8)
             _deg9 = json.loads(json.dumps(p1))
             _deg9["etf_order"] = dict(_deg9.get("etf_order") or {})
@@ -8314,7 +8340,7 @@ def selftest() -> int:
             _md9 = render_md(_deg9)
             check("a roll face with no instruction prints its reason, not a tenor (r1824)",
                   "读不到指令" in _md9 and "repo panel has no GC001 bar" in _md9
-                  and str(_cr1.get("contract")) not in _md9)
+                  and _tenor_sig not in _md9)
             _mismatch = _etf_cash_roll_face(ticket_bar="TICKET-1999-01-01")
             check("a roll instruction priced off another bar is refused, not quoted (r1824)",
                   not _mismatch.get("present") and "不是同一趟" in str(_mismatch.get("note")))
