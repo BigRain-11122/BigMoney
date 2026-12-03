@@ -950,7 +950,11 @@
    "type": "blocked",
    "blocked_reason": "数据门已开：data/minute_feed 五只宽基（510050/510300/510500/512100/588000）连续到 2026-12-02、约 50 个交易日；另五只（511010/511880/511990/513100/518880）停在 2026-09-28 不参与。2026-12-03 已做廉价初筛（scripts/minute_intraday_reversal_screen.py·selftest 3/3）：反转方向判负且相反——池化相邻块收益 corr=+0.101 t=4.18（30 分钟块）、+0.235 t=5.80（60 分钟）、+0.102 t=6.22（15 分钟），反转臂毛收益 -3.79/-12.13/-1.63 bp 每块，置换 p=0.90/0.91/0.92；证据 results/minute_intraday_reversal_screen.json。本卡待正式预注册判决，初筛不代替判决。",
    "decides": "(a) 日内策略是否值得建数据",
-   "status": "blocked"
+   "status": "answered",
+   "answered_by": "results/minute_intraday_reversal_judgment.json",
+   "answered_quote": "NO_EDGE_AFTER_COST",
+   "answered_at": "2026-12-03T22:25:28+08:00",
+   "answered_note": "正式判决按与动量兄弟卡同一冻结网格（块长15/30/60/120分 x 门槛 无/0.5σ/1.0σ·滞后20日σ·3bp/边往返6bp·日内重排1000次置换）跑反转方向，四个块长全部 NO_EDGE；镜像对账42格与已发布动量面逐格相等（最大差0.000bp）；五只宽基ETF为T+1，日内往复结构性不可执行"
   },
   {
    "id": "basis_timing_funding_impact",
@@ -1172,5 +1176,5 @@
    "answered_at": "2026-12-03T18:50:58+08:00"
   }
  ],
- "updated": "2026-12-03T18:50:58+08:00"
+ "updated": "2026-12-03T22:25:28+08:00"
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T18:39:27+08:00",
+ "updated": "2026-12-03T22:25:28+08:00",
  "note": "策略试验场队列。一格=一个能改变下不下注/下多大的问题；判据写在脚本顶部、跑前冻结。status: pending=待跑 / done=有判决 / failed=失败待重试 / blocked=两次失败已停。",
  "cells": [
   {
@@ -814,6 +814,15 @@
    "verdict": "NO_EDGE_AFTER_COST",
    "answered_by": "results/minute_intraday_momentum_payoff.json",
    "finished": "2026-12-03T18:39:27+08:00"
+  },
+  {
+   "id": "minute_intraday_reversal",
+   "question": "分钟级日内反转（A股/ETF）：块间方向取反后，扣往返成本是否还有收成？",
+   "status": "done",
+   "result": "results/minute_intraday_reversal_judgment.json",
+   "verdict": "NO_EDGE_AFTER_COST",
+   "settled_at": "2026-12-03T22:25:28+08:00",
+   "settled_note": "按冻结网格四块长(15/30/60/120分)x三门槛全跑，全部不过门；镜像对账与已发布动量面42格逐格相等"
   }
  ]
 }
