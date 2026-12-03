@@ -6125,3 +6125,6 @@ watermark verdict=绿（red=false）；孤儿面=0；repo_write_contention=CLEAN
 **未做/留白（如实）**：S6 链本轮未跑（同树另一宿主 16:22 刚跑过链片并写共享面，按 r1907 律让路）；新卡尚未 materialize 点火；capital_marginal_road 手写 caveat 未换派生。
 
 本地未达 origin commit 数=0（commit 后复核）
+
+**补记（同轮收尾·守卫面）**：pre-commit 爪缺失已按 Tools\register_precommit_claw.ps1 重装（installed）。首次 commit 被爪拦下——心跳里我自造的 GPU空闲VRAM 中文键探针无法复述（r1413 失主面），已改走 Tools\gpu_face.py apply 写规范键并删除自造句，**未走 --no-verify**。
+egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务留在默认 principal，与上轮同（非会话可修，需管理员提权）。
