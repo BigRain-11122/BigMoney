@@ -42,6 +42,17 @@ Shapes
 `--check` asks the published curve, not the engine: curve identical to disk but
 arithmetic differs -> CHECK FAILED (a defect); curve on disk differs from what
 this run produced -> STALE, the word the chain's run_leg pays to rewrite.
+
+Exit codes (a reader should not have to guess which of these was a crash)
+-------------------------------------------------------------------------
+  run       0 = every published field reproduced; 3 = at least one published
+            field disagrees with the curve's own recompute. 3 is a FLAGGED
+            CONDITION, not a crash: as of r2426 it is `worst_year` (+1.13% on
+            the face vs +1.59% carry-in, a declared denominator difference), and
+            the proof is in this file's `comparison` block.
+  --check   0 = curve on disk re-derives to the published stats; 3 = it does not
+            (or the comparison verdicts moved because an input moved).
+  selftest  0 = all behaviour legs pass; 1 = one failed.
 """
 from __future__ import annotations
 
