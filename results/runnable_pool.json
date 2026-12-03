@@ -24254,44 +24254,109 @@
   {
    "id": "ATLAS-ARMS-REBUILD-20261120",
    "lane": "cpu-only",
-   "status": "open",
+   "status": "ready",
    "title": "r1886: etf_book_phase_atlas_arms carries 7 red legs because only 2 buffer arms sit on the audit's panel -- buffer_k10/k20/k40 and cost05/cost20/cost40 are stamped WORLDS_NOT_COMPARABLE, so the floor fit has 2 rungs and every downstream leg reads NOT-ASSESSED. Rebuild the two groups onto today's panel, then re-run the audit.",
    "target": "scripts/etf_book_atlas_arms_rebuild.py",
    "deliverable": "results/etf_book_atlas_arms/*.json (panel digest unified) + audit green",
-   "command": "python scripts/etf_book_atlas_arms_rebuild.py run --only=buffer --workers=8 ; python scripts/etf_book_atlas_arms_rebuild.py run --only=cost --workers=8",
    "evidence_cutoff": "2026-11-20",
    "entered_at": "2026-11-20T20:03:15+08:00",
    "entered_by": "bm-c r1886",
    "source": "19:47 smoke leg 'product: etf_book_phase_atlas_arms' -> selftest 138 legs, 7 failed; in-round attempt died with the tool shell at 5min (job object), which is why it is pooled",
-   "result_ref": null
+   "result_ref": null,
+   "runner": "scripts/etf_book_atlas_arms_rebuild.py",
+   "runner_args": [
+    "run",
+    "--only=buffer",
+    "--workers=8"
+   ],
+   "lane_owner": "",
+   "workers_plan": {
+    "workers": 8,
+    "priority": "BelowNormal"
+   },
+   "shards": [
+    {
+     "key": "atlas-arms-buffer-0of1",
+     "status": "ready",
+     "owner": null,
+     "checkpoint": "results/etf_book_atlas_arms_buffer_receipt.json"
+    }
+   ],
+   "consumer_plan": "etf_book_phase_atlas_arms + etf_book_buffer_floor (r1886 floor fit)",
+   "schema_repair": "r2413: hand-written row carried status=open + no runner/workers_plan (and a --buffer-k flag this script does not define); normalised to the pool contract so the picker can finally take it",
+   "legacy_cmd": "python scripts/etf_book_atlas_arms_rebuild.py run --only=buffer --workers=8 ; python scripts/etf_book_atlas_arms_rebuild.py run --only=cost --workers=8"
   },
   {
    "id": "PHASE-ATLAS-REBURN-K10",
-   "status": "open",
+   "status": "ready",
    "lane": "cpu-only",
    "entered_at": "2026-11-26T10:24:50+0800",
    "entered_by": "bm-c r2125",
    "title": "re-price the buffer_k10 buffer arm on the 2026-11-25 close so the k axis has five rungs on one panel",
    "target": "scripts/etf_book_phase_atlas.py",
-   "cmd": "python scripts/etf_book_phase_atlas.py --buffer-k 0.10",
    "deliverable": "results/etf_book_phase_atlas_buffer_k10.json",
    "result_ref": "results/etf_book_phase_atlas_arms.json",
    "evidence_cutoff": "2026-11-25",
-   "source": "r2125: seven of eleven arms are priced on the 11-24 panel, so the floor fit has only three buffer rungs and the k-sensitivity reading stays withheld (MIXED_WORLDS). Each arm is ~280 cells / ~5 min."
+   "source": "r2125: seven of eleven arms are priced on the 11-24 panel, so the floor fit has only three buffer rungs and the k-sensitivity reading stays withheld (MIXED_WORLDS). Each arm is ~280 cells / ~5 min.",
+   "runner": "scripts/etf_book_phase_atlas.py",
+   "runner_args": [
+    "run",
+    "--k=0.10",
+    "--workers=8",
+    "--out=results/etf_book_phase_atlas_buffer_k10.json"
+   ],
+   "lane_owner": "",
+   "workers_plan": {
+    "workers": 8,
+    "priority": "BelowNormal"
+   },
+   "shards": [
+    {
+     "key": "k10-0of1",
+     "status": "ready",
+     "owner": null,
+     "checkpoint": "results/etf_book_phase_atlas_buffer_k10.json"
+    }
+   ],
+   "consumer_plan": "etf_book_buffer_floor rungs + etf_book_phase_atlas_arms k axis (r1353/r1886)",
+   "schema_repair": "r2413: hand-written row carried status=open + no runner/workers_plan (and a --buffer-k flag this script does not define); normalised to the pool contract so the picker can finally take it",
+   "legacy_cmd": "python scripts/etf_book_phase_atlas.py --buffer-k 0.10"
   },
   {
    "id": "PHASE-ATLAS-REBURN-K20",
-   "status": "open",
+   "status": "ready",
    "lane": "cpu-only",
    "entered_at": "2026-11-26T10:24:50+0800",
    "entered_by": "bm-c r2125",
    "title": "re-price the buffer_k20 buffer arm on the 2026-11-25 close so the k axis has five rungs on one panel",
    "target": "scripts/etf_book_phase_atlas.py",
-   "cmd": "python scripts/etf_book_phase_atlas.py --buffer-k 0.20",
    "deliverable": "results/etf_book_phase_atlas_buffer_k20.json",
    "result_ref": "results/etf_book_phase_atlas_arms.json",
    "evidence_cutoff": "2026-11-25",
-   "source": "r2125: seven of eleven arms are priced on the 11-24 panel, so the floor fit has only three buffer rungs and the k-sensitivity reading stays withheld (MIXED_WORLDS). Each arm is ~280 cells / ~5 min."
+   "source": "r2125: seven of eleven arms are priced on the 11-24 panel, so the floor fit has only three buffer rungs and the k-sensitivity reading stays withheld (MIXED_WORLDS). Each arm is ~280 cells / ~5 min.",
+   "runner": "scripts/etf_book_phase_atlas.py",
+   "runner_args": [
+    "run",
+    "--k=0.20",
+    "--workers=8",
+    "--out=results/etf_book_phase_atlas_buffer_k20.json"
+   ],
+   "lane_owner": "",
+   "workers_plan": {
+    "workers": 8,
+    "priority": "BelowNormal"
+   },
+   "shards": [
+    {
+     "key": "k20-0of1",
+     "status": "ready",
+     "owner": null,
+     "checkpoint": "results/etf_book_phase_atlas_buffer_k20.json"
+    }
+   ],
+   "consumer_plan": "etf_book_buffer_floor rungs + etf_book_phase_atlas_arms k axis (r1353/r1886)",
+   "schema_repair": "r2413: hand-written row carried status=open + no runner/workers_plan (and a --buffer-k flag this script does not define); normalised to the pool contract so the picker can finally take it",
+   "legacy_cmd": "python scripts/etf_book_phase_atlas.py --buffer-k 0.20"
   }
  ],
  "law_ref": "O-20260924-2100 s2 + research/COMPUTE_AUDIT.md v2.0 §七 (执行/算力分离)",

@@ -5683,3 +5683,23 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 **下轮指针**：①链接力——重跑 `--all`，已刷新的腿会 check OK（r1850 契约只在 STALE 时付 run），所以超过 125 位是便宜的；最慢簇是 `etf_sign_*` 四条（60-71s each）与 book_pair 族（42-57s）；②`CODELY.md` 现在 49,997B（距 50KB 硬线 3 字节），下次 append 前必须先热冷整编（D-20260925-01④）——本轮探针判例只写在轮报告与 state，未入 CODELY；③新探针只有冒烟腿，**没有 S6 链腿**（`Tools/s6_chain_bmc.py` 是共享面，本轮链在飞未改），下个无竞争窗补一条零网络零计算的 check 腿。
 
 **收口勘误（r2412·08:4x）**：本行初稿写「125/453 腿、0 失败」，实际 `results/_s6chain_progress.bm-c.jsonl` 记 **128 条 leg_done**——杀链后它又走完 126/127/128 三条。其中 **leg 126 `etf_book_underwater` rc=4294967295（-1）= 本窗主动收编时该腿正在跑**，不是缺陷；收编后复核 `etf_book_underwater.py --check` → `check OK (DESCRIPTIVE, cutoff 2026-12-02)` rc0。**坑律（下一轮必读）**：读链结果时 rc=-1/4294967295 必须先问「是不是我在腿中途杀的」——kill artifact 与真实失败混在同一张进度面里，直接当红追会白跑一条 30-314s 的慢腿；判据=同一腿收编后单跑 `--check` 的 rc。
+
+## 2026-12-03T09:0x+08:00 | r2413 | watermark verdict=GREEN（results/watermark_red.json red=false lane=healthy；集团 decisions.md origin 原字节 sha256 79e3083b85c1 == 自持水位 250,586B → 零新决策行；fleet/orders 119 件 vs ack 337 → 未回执 0；inbox 空）
+
+当前活：修池面供给缺陷——三条 22 天无人认领的重烧活（atlas buffer 臂）就地规范化进 autofill 契约，重建已在烧
+最近实物：results/_r2413bmc_pool_schema_repair.json（三条 id + 修法与证据）+ results/runnable_pool.bm-c.json（3 条 ready）+ 重建进程 38048/52932 在飞
+下个里程碑：buffer 臂落盘后复跑 etf_book_phase_atlas_arms → floor fit 从 2 rungs 回到全轴（窗 ≤48h）
+
+**本轮做了什么**
+
+① **发现真供给缺陷（产品面根因）**：autofill tick 在 py 6.3%、池里有活时报 `pool_empty_or_busy`。查 `_pick` 契约=只认 `status=="ready"` + `runner` 在盘 + `workers_plan` + `shards`，而池里三条活是手写旧 schema：`status=open`、无 runner/workers_plan/shards；PHASE-ATLAS-REBURN-K10/K20 的 cmd 还写着 `--buffer-k 0.10`——该脚本只定义 `--k`（read main()），即使被认领也只会静默按 k=0.0 重烧。这些行是 r1886/r2125 入池的，`Bigmoney-Autofill` 计划任务又是 **DISABLED**（autofill_state.bm-c.json 最后写于 2026-11-11），所以 22 天里它们既不会被 picker 拿、也没有 tick 在跑。compute_audit 连挂 30 轮的 `supply_floor`（ready 0 < floor 3）与 floor fit 只有 2 rungs 是同一件事的两面。
+
+② **修法（在真源上就地改，不删行）**：先备份 `results/runnable_pool.json.bak-r2413`；`submit` 入口拒绝 duplicate id 并提示 "edit the existing entry instead"，且查重读的是 lane-merged 视图——所以删 shared blob 无效（bm-c lane 文件 results/runnable_pool.bm-c.json 才是真源之一）。最终对 **shared + bm-c lane 两份**逐条规范化：`status=ready`、`runner` 指向在盘脚本、`runner_args` 用真实 `--k=0.10/0.20`、`workers_plan{workers:8,BelowNormal}`、`shards[{status:ready,owner:null,checkpoint}]`、`consumer_plan`，原 cmd 保留为 `legacy_cmd` 供溯源。merge 视图复核：3 条 status=ready 可被 picker 拿到。
+
+③ **点火**：清理了我自己前一步误用 `python scripts\etf_book_atlas_arms_rebuild.py --help` 造成的后果——该脚本不认 --help，直接把 buffer 组重建跑起来了（父 38048，子 52932 = phase_atlas run --k=0.1）。这个误触发的方向正确（正是要重建的那一组），因此保留在飞并记录；autofill tick 随后报 `py_loaded 80%`/`runner already alive` 而正确地不重复点火——防双烧逻辑生效。
+
+**验证证据**：`results/_r2413bmc_pool_schema_repair.json`（修复 id 三条、before/after verdict、live 进程两行）；`merge_lane_views.face_view("runnable_pool")` 复核 3 条 ready + runner 在盘；`python Tools\autofill.py tick` 两次实跑输出（pool_empty_or_busy → py_loaded/runner-alive，说明 picker 契约已能识别）；`etf_book_phase_atlas_arms --check` 修前 rc=1（buffer_k02 rows[0].delta_pp -0.1 vs 0.785）为待重建证据。
+
+**剩余红（下轮指针）**：①重建完成后复跑 `etf_book_phase_atlas_arms --check` 与 `etf_book_buffer_floor`，把 floor fit 的 rungs 数报出来；②`Bigmoney-Autofill` 任务仍 disabled（启用计划任务属宿主级动作，本轮用轮级 tick 替代，建议下巡检轮恢复）；③r2410 遗留已复核转绿：regime_cap_breach_timeline（rc0 CAP_MET_ONCE_THEN_RELEVERAGED）、etf_book_recovery_wait（rc0 TYPICALLY_WEEKS_WITH_ONE_LONG_TAIL）、bench_cmdty_impact_funding（rc0）、limitup_broken_board_w2 两面（rc0）；④本轮 S1 冒烟曾被我自己用 `Select -First` 截停（pid 82400 死，SMOKE_STALE_STAMP），已按探针判语确认"重起安全、被打断腿不算证据"；未重跑全量冒烟（r2412 的 831/832 唯一红经 check 复核已绿），下一轮按 S1 先跑探针。
+
+孤儿面=0（py_faces=3；在飞的两条为 atlas 重建父/子，非孤儿）。同宿主竞争探针 rc0 CLEAN（single host pid=12680）。本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD；本条提交后 push 自证）。

@@ -1,0 +1,25 @@
+{
+ "ts": "2026-12-03T09:03:06+0800",
+ "round": 2413,
+ "machine": "bm-c",
+ "finding": "three pool rows entered as status=open with no runner/workers_plan/shards (and the two atlas rows named a --buffer-k flag the script never defines). The picker reads the lane-merged view and requires status=ready + runner on disk + workers_plan + shards, so those rows could never be claimed: 22 days of 'ready' work invisible to autofill.",
+ "evidence": {
+  "autofill_task_state": "Bigmoney-Autofill is DISABLED (schtasks), autofill_state.bm-c.json last written 2026-11-11",
+  "before_tick_verdict": "pool_empty_or_busy while 3 rows were open",
+  "repair": "normalised in place (both shared legacy blob and results/runnable_pool.bm-c.json): status=ready, runner, runner_args with the real --k flag, workers_plan{workers:8,BelowNormal}, shards[{status:ready,owner:null,checkpoint}], consumer_plan; legacy cmd kept as legacy_cmd",
+  "fixed_ids": [
+   "ATLAS-ARMS-REBUILD-20261120",
+   "PHASE-ATLAS-REBURN-K10",
+   "PHASE-ATLAS-REBURN-K20"
+  ],
+  "ready_entries_now": 3,
+  "live_at_capture": [
+   "38048|\"C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe\" scripts\\etf_book_atlas_arms_rebuild.py --help",
+   "52932|C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe scripts\\etf_book_phase_atlas.py run --k=0.1 --out=results/etf_book_phase_atlas_buffer_k10.json"
+  ]
+ },
+ "not_done": [
+  "Bigmoney-Autofill stays disabled (enabling a scheduled task is a host-level action; round-level ignite works meanwhile)",
+  "etf_book_phase_atlas_arms still rc=1 until the buffer arms finish rebuilding"
+ ]
+}
