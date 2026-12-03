@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把生产候选（去债+8% 波动目标）按 ETF 上市年限切开，验这 11.5% 是不是新基金红利",
-  "最近实物": "scripts/etf_book_cohort_age.py + results/etf_book_cohort_age.json + research/ETF-BOOK-COHORT-AGE.md（判决 SURVIVES_HISTORY_CUT：3 年门槛只少 0.96pp，选坑 99.5% 是 1 年以上）",
-  "下个里程碑": "2442 链收口后复核 3 条冒烟红归零并把年限面接链腿（≤48h）"
+  "当前活": "把「这本 11.5% 是不是只靠现存基金/少数几只票」量清楚，并把这个面接上链",
+  "最近实物": "scripts/etf_book_universe_birth.py + results/etf_book_universe_birth.json + research/ETF-BOOK-UNIVERSE-BIRTH.md + 链腿 etf_book_universe_birth（2026-12-04 05:50）",
+  "下个里程碑": "全量冒烟收口（r2445 已起跑）+ 余下 456 腿链片跑完（≤48h）"
  },
  "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
  "activity": "r2431 bench cell answer truth",
- "activity_now": "r2443 年限分解：all 11.48% → 只买 3 年+ 10.52%（-0.96pp），young_only 8.08%，选坑 <1y 仅 0.5% —— 新基金红利不是这 11.5% 的来源",
- "activity_now_round": 2443,
+ "activity_now": "r2445 宇宙出生面：只买 2020 年已在市的 192 只基金年化 12.09%（比全池 +0.61pp），新上市那一半单跑 7.64%/回撤 -17.8%，禁掉最常被选中的三只只少 0.65pp（占选票 16.7%）——11.5% 不靠新菜单也不靠少数几只票",
+ "activity_now_round": 2445,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 1,
@@ -539,7 +539,7 @@
  "last_round_utc": "2026-12-02T20:33:49+08:00",
  "last_run": "2026-11-24 10:41:49",
  "last_run_at": "2026-10-26T21:20:55+08:00",
- "last_seen": "2026-12-03T08:18:48+08:00",
+ "last_seen": "2026-12-04T05:47:10+08:00",
  "last_seen_at": "2026-11-29T04:17:42+08:00",
  "last_seen_round_utc": "2026-12-02T16:38:07Z",
  "last_task": "r2088 red-leg recovery: six faces re-derived to green, 29-leg recheck 14 GREEN, s6 4/4 rc0",
@@ -1984,7 +1984,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2444,
+ "round_no": 2445,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2799,7 +2799,7 @@
  "tasks_r2192": "Bigmoney-IterationLoop 上次 23:55:01 结果 -2147020576=0x80070020 共享冲突=上个实例持锁（进程面 23:40 与 23:56 两实例在活），非任务故障，下一轮勿当红；23:40 实例至 00:02 无新鲜产物写入，下一轮若仍无推进按停滞>20min 处置；本轮未注册未重启（D-20261116-12）；Bigmoney-LoopWatchdog 就绪",
  "timestamp": "2026-11-22T19:05:00+08:00",
  "total_ram_gb": 55.9,
- "ts": "2026-12-03T20:10:34+08:00",
+ "ts": "2026-12-04T05:47:10+08:00",
  "ts_epoch": 1794812499,
  "unverified": "full smoke not run this round; chain tail 274 legs pending",
  "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
@@ -3249,5 +3249,6 @@
   "note": "host died; its S6 chain pid 79320 still writing shared faces; this round added new files only",
   "observed_at": "2026-12-04T05:03:21+08:00"
  },
- "last_bookkeeping": "2026-12-04T05:03:21+08:00"
+ "last_bookkeeping": "2026-12-04T05:03:21+08:00",
+ "round_t2445_next": "(a) 采信本轮 detached 全量冒烟 results/_smoke_r2445_bmc.out.txt 的汇总行（起 05:44），有 FAIL 下一轮唯一使命=修红；(b) S6 链仍停在 --round=2444 的 40/456，余片需单独窗跑完（禁与冒烟同窗以免面代差红）；(c) 本面只回答了「新菜单/少数票」两问，「2020 年在市后来清盘的基金」不在面板=不可测，若要补，得外部名单（P1 级，需署名任务单）。"
 }

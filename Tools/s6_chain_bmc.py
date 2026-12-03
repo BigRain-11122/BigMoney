@@ -1719,6 +1719,16 @@ LEGS = [
     ("etf_book_cohort_age",
      ["python", "scripts/etf_book_cohort_age.py", "check"],
      ["python", "scripts/etf_book_cohort_age.py", "run"]),
+    # r2445: the other half of the "this panel is only survivors" worry. cohort_age asks
+    # whether the money sits in names that were young when bought; this asks whether it
+    # needs names that did not exist yet at all (1350 of 1542 names first print after
+    # 2020-01-01) and whether a handful of names carry it. Four arms, ~75s, same engine
+    # and same panel probe as cohort_age -- drift prints STALE, an unreadable panel prints
+    # UNMEASURABLE and claims nothing. Sits immediately after cohort_age because both write
+    # a table a reader compares side by side.
+    ("etf_book_universe_birth",
+     ["python", "scripts/etf_book_universe_birth.py", "check"],
+     ["python", "scripts/etf_book_universe_birth.py", "run"]),
     # r2441: the page's roster section (r1725) quotes results/lane_roster_disk_audit.json,
     # and no leg ever re-ran that audit -- so on 2026-12-04 the section was priced 2026-12-02
     # against a 12-03 page and live_book_section_bars called it `no_writer`, which the smoke

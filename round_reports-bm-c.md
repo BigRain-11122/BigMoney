@@ -6258,3 +6258,24 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - 记账：轮报告 1 处 + state 1 处 + 心跳 1 处 + QA 1 件 = 4（在 ≤5 预算内；方法论卡未新增：STALE/unmeasurable 分型属既有 r1850/r2324 判例的直接落地，非新方法）
 - 附注（自捕）：本轮追加块里的绝对路径写成双反斜杠，我用一次性脚本把全文 `K:\\Fluxgroup\\FluxGroup` 收敛成单反斜杠 —— 受影响的行共 8 处，全部是他轮条目里的同一路径形态，文字内容零改动（`git diff --stat` = 35 插入 / 19 删除，其中 18/10 属本轮新块）。
 | 2026-12-04T05:31+08:00 | r2444-delivered | bm-c | 送达补记：三条 commit 已推 origin/main （4ad72d61fc..b5ebfd3d28..8eed0ad6c5..a30ec9ed85）；push 后 fetch `git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree -r origin/main` 点名在位 scripts/etf_book_cohort_age.py、results/etf_book_cohort_age.json、qa/cohort-age-chain-leg-r2444.md → **本地未达 origin commit 数=0**。本轮新开的 S6 链片（--round=2444 --max-legs=40，日志 results/_s6_r2444.out.txt）在后台继续，产出由下一轮采信；其写出的共享面会在下一轮随发布一并落地。|
+
+## r2445 · 2026-12-04T05:3x-06:0x · bm-c · 产品优先律
+
+**本轮实物**：scripts/etf_book_universe_birth.py + 
+esults/etf_book_universe_birth.json + 
+esearch/ETF-BOOK-UNIVERSE-BIRTH.md + 链腿 tf_book_universe_birth（check 1.2s / run 75s）
+
+**回答的问题**：生产候选 11.48% 是选在一个「只含今天还在市」的 ETF 面板上——这钱是不是靠在 2020 年还不存在的产品赚的？是不是几只票轮着买单？
+
+**四臂（同引擎、同成本、同执行口径）**：all_vt08 11.48%/SR1.131/MDD-10.2%（与已发布候选逐位一致＝自证）；existed_at_start（首根 bar 在 2020-01-01 前的 192 只，有效 155）**12.09%**/1.169/-10.5%；born_after_start（互补 1350 只，有效 698）7.64%/0.859/**-17.8%**（负年 1）；all_minus_top3（禁掉最常被选中的三只）10.83%/1.095/-10.2%。
+**判决**：NO_NEW_PRODUCT_EFFECT | SPREAD_ACROSS_NAMES —— existed_gap **+0.61pp**（老菜单反而更高、最差年 +3.4% 优于 +1.1%），新菜单单跑只有 7.64%；top3_gap -0.65pp、三只合计只占五格选票 16.7%。
+**明确不可测（写在面里，不冒充已处理）**：2020 年在市、后来清盘/合并的基金不在面板里，任何一臂都减不掉它们的亏损。
+
+**过闸**：selftest 9/9；check rc0（会印 STALE / UNMEASURABLE，复用 cohort_age 的 24 名面板探针）；单腿实跑 --only=etf_book_universe_birth rc0；生产臂与发布值逐位一致；分区断言 192+1350=1542、155+698=853。
+
+**S1 冒烟**：轮首 smoke_reuse_probe = SMOKE_STALE_STAMP（上一张死在 18/19 腿、唯一红是 -2,548 那条——直接复算后现在通过，属面在动不是缺陷）。本轮 detached 起跑全量（pythonw + run_smoke_detached，
+esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_decision 印 STALE（moved=ticket_permission）；重跑该面后 --check = CHECK OK 10/10 CALIBER_IRRELEVANT_TO_MONEY，红项已消。
+
+**其他环**：孤儿面=2（PI3 multiprocessing spawn 560min 停滞 + Bigstream mv_loop.py 578min 停滞，均非本司车道，只读不动）；attrition guard CLEAN（4 账本、3 处历史缩行 healed）；Bigmoney-IterationLoop / Bigmoney-LoopWatchdog 均在位（下次 5:50/5:51，登录态仍是「只使用交互方式」＝既有 backlog）；并发探针 CLEAN（单宿主）。
+**未做（如实）**：S6 链仍停在 --round=2444 的 40/456，余 416 腿要单独窗跑；全量冒烟汇总行以文件为准（本轮只读到中途）。
+
