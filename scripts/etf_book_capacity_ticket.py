@@ -170,7 +170,11 @@ def sentence(payload):
     if v == "TICKET_MISSING":
         return "票面不在盘上，这一面拒绝编造订单：先跑 etf_book_order.py run。"
     if v == "TRADABLE_IN_EVERY_READ_SESSION":
-        return ("闸的三个资本档（{:,} 元 / 平常 {:,} 元 / 最差 {:,} 元；今天这一档读在 {} 那天）"
+        # r2438: the card paper this face prices off is routinely a bar behind the page
+        # (it is issued the evening after its own decision bar). Saying "今天这一档" over a
+        # 12-02 card on a 12-03 page is a today-word on another day's bar, and the page
+        # census flags it by name. The sentence names the bar instead of the wall clock.
+        return ("闸的三个资本档（{:,} 元 / 平常 {:,} 元 / 最差 {:,} 元；这一档读在 {} 那天）"
                 "都能把十二名各买到一手，一手门槛 {:,} 元。".format(
                     int(best.get("capital_cny") or 0),
                     int(typ.get("capital_cny") or 0),
@@ -471,6 +475,27 @@ def selftest():
         assert fault_of({"verdict": "TRADABLE_AT_1", "n_unfilled": 0}) == "none"
         assert fault_of({"verdict": None}) == "unknown"
     leg("fault shapes are distinct", l14)
+
+    # 15. r2438: the sentence dates itself and never says "today" about the bar it names.
+    # This face prices off the CARD paper, which is issued the evening after its decision
+    # bar -- so on most days the named bar is not the page's day. A today-word there is a
+    # today-word on another day's bar, which the page census (live_book_day_words) reports
+    # as DAY_WORD_ON_ANOTHER_DAY. The boundary: a named bar is fine, an undated "today" is not.
+    def l15():
+        t = _ticket([100.0, 2.0], [0.5, 0.5])
+        out = derive(t, _face(1_000_000, 900_000, 800_000))
+        out["evidence_cutoff"] = "2026-12-02"
+        s = sentence(out)
+        assert "2026-12-02" in s, s
+        for word in ("今天", "今日", "当天"):
+            assert word not in s, "undated day word %r over a dated bar: %s" % (word, s)
+        # the other verdicts must be free of day words too
+        for v in ("TRADABLE_ON_A_TYPICAL_DAY", "TRADABLE_ONLY_ON_THE_BEST_DAY",
+                  "NOT_TRADABLE_ON_ANY_PRICED_DAY"):
+            s2 = sentence(dict(out, verdict=v))
+            for word in ("今天", "今日", "当天"):
+                assert word not in s2, "%s in %s: %s" % (word, v, s2)
+    leg("the sentence dates the bar and never says today", l15)
 
     failed = [x for x in legs if not x["pass"]]
     print(json.dumps({"selftest": "%d/%d" % (len(legs) - len(failed), len(legs)),

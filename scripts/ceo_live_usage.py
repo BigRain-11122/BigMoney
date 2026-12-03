@@ -2425,6 +2425,11 @@ def _next_decision_face(t):
         "present": True,
         "date": grid.get("next_bar"),
         "bars_away": grid.get("bars_away"),
+        # r2438: the bar the face counted FROM. The order ticket counts its own bars
+        # from its decision bar, and the two anchors can be a session apart while
+        # naming the same next date -- so the page must compare like with like
+        # instead of reading the offset as a stale number.
+        "as_of": grid.get("as_of"),
         "rebal": grid.get("rebal"),
         "anchor_bar": grid.get("anchor_bar"),
         "anchor_source": grid.get("anchor_source"),
@@ -2438,6 +2443,23 @@ def _next_decision_face(t):
                             (nd.get("off_grid_claims") or [])],
         "agrees": nd.get("verdict") == "AGREE",
     }
+
+
+def _sessions_between(a, b):
+    """Official sessions strictly after day `a`, up to and including `b`.
+
+    None when either side or the calendar is unreadable -- an unread gap must never
+    be spent as "the offset is explained" (r98/r1159)."""
+    try:
+        days, _last = _calendar_yardstick()
+    except Exception:
+        return None
+    if not a or not b:
+        return None
+    a, b = str(a)[:10], str(b)[:10]
+    if a >= b:
+        return None
+    return sum(1 for d in days if a < d <= b)
 
 
 def _etf_capacity_face():
@@ -5012,9 +5034,25 @@ def render_md(p: dict) -> str:
                              "、".join(_bad) if _bad else "未点名"))
             elif (_nd is not None and _nfd.get("bars_away") is not None
                   and _nfd.get("bars_away") != _nd):
-                L.append("    - 换成日历日期：**今天不印**——面说 {} 根后是 {}，"
-                         "而这张票面说 {} 根后；两个数总有一个是陈的。".format(
-                             _nfd.get("bars_away"), _nfd.get("date"), _nd))
+                # r2438: the two counts need not start on the same bar. The face counts
+                # from the decision bar it was priced on; this ticket counts from its own
+                # decision bar. When the difference is exactly the distance between those
+                # two anchors, both count to the SAME date and printing it is honest --
+                # with both anchors named, so the reader can see the offset is explained
+                # rather than smoothed. Any other difference stays "print neither".
+                _gap = _sessions_between(_nfd.get("as_of"), eo.get("decision_bar"))
+                _explained = (_gap is not None and _gap == (_nfd["bars_away"] - _nd))
+                if _explained and _nfd.get("date"):
+                    L.append("    - 换成日历日期就是 **{}**——面从 {} 数 {} 根，"
+                             "这张票从 {} 数 {} 根，差的 {} 根正是这两个锚之间的距离；"
+                             "两个锚都印，不合并。".format(
+                                 _nfd.get("date"), str(_nfd.get("as_of"))[:10],
+                                 _nfd.get("bars_away"), str(eo.get("decision_bar"))[:10],
+                                 _nd, _gap))
+                else:
+                    L.append("    - 换成日历日期：**今天不印**——面说 {} 根后是 {}，"
+                             "而这张票面说 {} 根后；两个数总有一个是陈的。".format(
+                                 _nfd.get("bars_away"), _nfd.get("date"), _nd))
             elif _nfd.get("date"):
                 L.append("    - 换成日历日期就是 **{}**（同一条票面的下次决策面，"
                          "{} 个面签名一致·日历源 `{}`）——20 根网格落在这一天，"

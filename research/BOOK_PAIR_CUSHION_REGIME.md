@@ -21,7 +21,7 @@ r2179 found the 30/70 book cushions ETF drawdowns by an average of 0.43pp a mont
 | mid | 29 | +1.48% | 6 | +0.94 pp | 4/6 | 23 | -0.24 pp |
 | rich | 47 | +0.32% | 22 | +0.25 pp | 10/22 | 25 | -0.68 pp |
 
-Rule vs always-on vs the same-exposure control: `1.458289` / `1.308397` / `1.360034` Sharpe, 11 switches, 0.33 pp of cost, average cb exposure 0.4268 -> rule verdict `THE_RULE_BEATS_ITS_OWN_EXPOSURE`.
+Rule vs always-on vs the same-exposure control: `1.458541` / `1.307528` / `1.359749` Sharpe, 11 switches, 0.33 pp of cost, average cb exposure 0.4268 -> rule verdict `THE_RULE_BEATS_ITS_OWN_EXPOSURE`.
 
 ## Reading
 

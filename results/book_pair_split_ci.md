@@ -1,6 +1,6 @@
 # How sure is the split's cushion? (book_pair_split_ci)
 
-generated 2026-12-03T07:43:08+08:00 · bar 2026-12-02 · window 2020-01-03..2026-12-02
+generated 2026-12-04T00:46:37+08:00 · bar 2026-12-03 · window 2020-01-03..2026-12-03
 
 ## Reading
 

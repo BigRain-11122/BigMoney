@@ -1,18 +1,19 @@
 {
  "script": "scripts/live_book_section_bars.py",
- "ts": "2026-12-03 23:32:52",
+ "ts": "2026-12-04 00:52:56",
  "page": {
   "path": "docs/live_book/LIVE-BOOK-20261203.md",
   "json": "docs/live_book/LIVE-BOOK-20261203.json"
  },
  "verdict": "PAGE_MIXES_BARS",
- "sentence": "页面头部写着按 2026-12-03 定价，但 73 个带日期的节里只有 23 节真在这一天；其余 50 节不在这一天（最旧停在 2026-11-11（最差 width_fit 落后 16 个交易日）），另外 5 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事。这 50 节里，44 节的产物有同名链腿在守；4 节（cash_handshake, cash_ladder, cash_money, cash_yield）是这一页每次生成时自己重算的，停的正是它读的那块面板的最后一天：data/repo_daily/GC001.csv（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-02）、data/repo_daily（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-02）——落后的是那块面板，不是没人重跑这节；`data/repo_daily` 末行 2026-12-02；最后写入 28.9 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 363.7 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-02；最后写入 29.0 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 363.7 h 前——是那条车道停了，不是页面慢；2 节（backtest_band, roster_audit）没有任何一条链腿重跑过它们——那是这一页真正的缺口；1 节（width_fit 停在 2026-11-11）的日期是它自己的定价输入（按票面那一行定价），重跑守它的腿读的还是同一行——要它站到页头那根 bar 上，得换一张更晚决策日的票面，不是催它重算；另外 1 节 sample_window（2020-01-01 至 2026-12-02） 讲的是一整段固定窗口，它印的日期就是那段窗口自己的终点，不是某一根 bar 没跟上——要它站到页头那根 bar 上，等于把整段窗口重新定价一遍；其中 3 节自己就带着两根以上的日期（agreement：2026-12-02/2026-12-03、priced_faces：2026-12-02/2026-12-03、fleet：2026-10-30/2026-11-18/2026-12-03）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
+ "sentence": "页面头部写着按 2026-12-03 定价，但 72 个带日期的节里只有 30 节真在这一天；其余 42 节不在这一天（最旧停在 2026-11-11（最差 width_fit 落后 16 个交易日）），另外 6 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事。这 42 节里，37 节的产物有同名链腿在守；4 节（cash_handshake, cash_ladder, cash_money, cash_yield）是这一页每次生成时自己重算的，停的正是它读的那块面板的最后一天：data/repo_daily/GC001.csv（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-02）、data/repo_daily（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-02）——落后的是那块面板，不是没人重跑这节；`data/repo_daily` 末行 2026-12-02；最后写入 30.2 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 365.0 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-02；最后写入 30.3 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 365.0 h 前——是那条车道停了，不是页面慢；1 节（roster_audit）没有任何一条链腿重跑过它们——那是这一页真正的缺口；1 节（width_fit 停在 2026-11-11）的日期是它自己的定价输入（按票面那一行定价），重跑守它的腿读的还是同一行——要它站到页头那根 bar 上，得换一张更晚决策日的票面，不是催它重算；另外 1 节 sample_window（2020-01-01 至 2026-12-02） 讲的是一整段固定窗口，它印的日期就是那段窗口自己的终点，不是某一根 bar 没跟上——要它站到页头那根 bar 上，等于把整段窗口重新定价一遍；其中 4 节自己就带着两根以上的日期（backtest_band：2026-12-02/2026-12-03、agreement：2026-12-02/2026-12-03、priced_faces：2026-12-02/2026-12-03、fleet：2026-10-30/2026-11-18/2026-12-04）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
  "evidence_cutoff": "2026-12-03",
  "headline_bar": "2026-12-03",
  "headline_field": "priced_bar",
- "n_sections": 73,
- "n_on_headline": 23,
+ "n_sections": 72,
+ "n_on_headline": 30,
  "unknown_sections": [
+  "backtest_band",
   "agreement",
   "sources",
   "priced_faces",
@@ -20,11 +21,11 @@
   "fleet"
  ],
  "bars": {
-  "2026-12-03": 23,
-  "2026-12-02": 49,
+  "2026-12-03": 30,
+  "2026-12-02": 41,
   "2026-11-11": 1
  },
- "n_off_headline": 50,
+ "n_off_headline": 42,
  "off_headline": [
   {
    "key": "width_fit",
@@ -48,27 +49,6 @@
    "panel_owner": null
   },
   {
-   "key": "alias_census",
-   "bar": "2026-12-02",
-   "field": "session",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "alias_census"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
    "key": "alias_stability",
    "bar": "2026-12-02",
    "field": "evidence_cutoff",
@@ -76,46 +56,6 @@
    "ahead_of_headline": false,
    "guarded_by": [
     "alias_stability"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "backtest_band",
-   "bar": "2026-12-02",
-   "field": "5 名·可执行单口径（本单这份账）.priced_bar",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [],
-   "provenance": "no_writer",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "band_ruler",
-   "bar": "2026-12-02",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_band_ruler"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -606,27 +546,6 @@
    "panel_owner": null
   },
   {
-   "key": "label_census",
-   "bar": "2026-12-02",
-   "field": "session",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "label_census"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
    "key": "leg_split",
    "bar": "2026-12-02",
    "field": "priced_bar",
@@ -677,75 +596,6 @@
    "ahead_of_headline": false,
    "guarded_by": [
     "etf_book_lot_floor"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "permission",
-   "bar": "2026-12-02",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "permission_persistence",
-    "permission_vs_size",
-    "permission_vs_size_write",
-    "rebalance_permission",
-    "rebalance_permission_write"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "premium_forward",
-   "bar": "2026-12-02",
-   "field": "face_asof",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "premium_forward",
-    "premium_forward_write"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "premium_leak",
-   "bar": "2026-12-02",
-   "field": "session",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_premium_leak_write",
-    "premium_leak"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -1058,27 +908,6 @@
    "owner_machine": null,
    "owner_runner": null,
    "panel_owner": null
-  },
-  {
-   "key": "window_label",
-   "bar": "2026-12-02",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_window_label"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
   }
  ],
  "oldest": "2026-11-11",
@@ -1089,7 +918,6 @@
   "cash_ladder": "2026-12-02",
   "forward": "2026-12-03",
   "vs_basket": "2026-12-03",
-  "backtest_band": "2026-12-02",
   "money_cny": "2026-12-03",
   "ticket_book": "2026-12-03",
   "same_beta_benchmark": "2026-12-03",
@@ -1133,13 +961,13 @@
   "sellability": "2026-12-02",
   "capital": "2026-12-02",
   "gap": "2026-12-02",
-  "permission": "2026-12-02",
+  "permission": "2026-12-03",
   "k_gap": "2026-12-03",
-  "premium_leak": "2026-12-02",
-  "premium_forward": "2026-12-02",
+  "premium_leak": "2026-12-03",
+  "premium_forward": "2026-12-03",
   "sibling_gap": "2026-12-03",
-  "label_census": "2026-12-02",
-  "alias_census": "2026-12-02",
+  "label_census": "2026-12-03",
+  "alias_census": "2026-12-03",
   "harvest_census": "2026-12-02",
   "alias_stability": "2026-12-02",
   "capacity_edge": "2026-12-03",
@@ -1153,14 +981,13 @@
   "executed": "2026-12-03",
   "do_or_wait": "2026-12-03",
   "supply_capacity": "2026-12-03",
-  "band_ruler": "2026-12-02",
-  "window_label": "2026-12-02",
+  "band_ruler": "2026-12-03",
+  "window_label": "2026-12-03",
   "envelope": "2026-12-02",
   "stress": "2026-12-03"
  },
- "n_unguarded": 6,
+ "n_unguarded": 5,
  "unguarded": [
-  "backtest_band",
   "cash_handshake",
   "cash_ladder",
   "cash_money",
@@ -1189,10 +1016,10 @@
    "panel": "data/repo_daily",
    "panel_last_bar": "2026-12-02",
    "panel_last_write": "2026-12-02T18:39:03",
-   "panel_write_age_h": 28.9,
+   "panel_write_age_h": 30.2,
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
-   "owner_heartbeat_age_h": 363.7,
+   "owner_heartbeat_age_h": 365.0,
    "owner_state": "quiet",
    "sections": [
     "cash_ladder"
@@ -1202,10 +1029,10 @@
    "panel": "data/repo_daily/GC001.csv",
    "panel_last_bar": "2026-12-02",
    "panel_last_write": "2026-12-02T18:35:42",
-   "panel_write_age_h": 29.0,
+   "panel_write_age_h": 30.3,
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
-   "owner_heartbeat_age_h": 363.7,
+   "owner_heartbeat_age_h": 365.0,
    "owner_state": "quiet",
    "sections": [
     "cash_handshake",
@@ -1214,10 +1041,9 @@
    ]
   }
  ],
- "page_computed_debt_sentence": "`data/repo_daily` 末行 2026-12-02；最后写入 28.9 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 363.7 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-02；最后写入 29.0 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 363.7 h 前——是那条车道停了，不是页面慢",
- "n_no_writer": 2,
+ "page_computed_debt_sentence": "`data/repo_daily` 末行 2026-12-02；最后写入 30.2 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 365.0 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-02；最后写入 30.3 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 365.0 h 前——是那条车道停了，不是页面慢",
+ "n_no_writer": 1,
  "no_writer": [
-  "backtest_band",
   "roster_audit"
  ],
  "n_engine_priced": 0,
@@ -1225,8 +1051,19 @@
  "n_ahead_of_headline": 0,
  "ahead_of_headline": [],
  "ahead_keys": [],
- "n_undated_mixed": 3,
+ "n_undated_mixed": 4,
  "undated_mixed": {
+  "backtest_band": {
+   "dates": [
+    "2026-12-02",
+    "2026-12-03"
+   ],
+   "where": [
+    "5 名·可执行单口径（本单这份账）.priced_bar=2026-12-03",
+    "5 名·beta 覆盖.priced_bar=2026-12-02",
+    "12 名·8% 波动目标（生产卡片口径）.priced_bar=2026-12-02"
+   ]
+  },
   "agreement": {
    "dates": [
     "2026-12-02",
@@ -1252,13 +1089,13 @@
    "dates": [
     "2026-10-30",
     "2026-11-18",
-    "2026-12-03"
+    "2026-12-04"
    ],
    "where": [
-    "board_ts=2026-12-03",
+    "board_ts=2026-12-04",
     "rows[0].last_seen=2026-11-18",
     "rows[1].last_seen=2026-10-30",
-    "rows[2].last_seen=2026-12-03"
+    "rows[2].last_seen=2026-12-04"
    ]
   }
  },

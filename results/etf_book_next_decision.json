@@ -11,23 +11,23 @@
  "claims": [
   {
    "agrees": true,
-   "bars_from_sheet": 18,
+   "bars_from_sheet": 5,
    "face": "results/etf_book_production/latest.json",
    "key": "sheet.bars_until_next_decision",
    "name": "production_sheet",
-   "note": "2026-11-13 起第 18 根（面自己写的 bars_until_next_decision）",
+   "note": "2026-12-02 起第 5 根（面自己写的 bars_until_next_decision）",
    "on_grid": true,
    "printed": "2026-12-09",
    "sheet": {
-    "as_of_bar": "2026-11-13",
-    "bars_until_next_decision": 18,
+    "as_of_bar": "2026-12-02",
+    "bars_until_next_decision": 5,
     "is_grid_decision_bar": false,
     "last_decision_bar": "2026-11-11"
    }
   },
   {
    "agrees": true,
-   "bars_from_sheet": 18,
+   "bars_from_sheet": 5,
    "face": "results/etf_book_rebalance_permission.json",
    "key": "decision_date",
    "name": "cut_permission",
@@ -37,7 +37,7 @@
   },
   {
    "agrees": true,
-   "bars_from_sheet": 18,
+   "bars_from_sheet": 5,
    "face": "results/etf_book_swap_units.json",
    "grid": 20,
    "key": "next_decision_bar.bar",
@@ -47,14 +47,14 @@
    "printed": "2026-12-09"
   }
  ],
- "evidence_cutoff": "2026-11-13",
- "generated": "2026-11-16T15:58:17",
+ "evidence_cutoff": "2026-12-02",
+ "generated": "2026-12-04T00:54:46",
  "grid": {
   "anchor_bar": "2026-11-11",
   "anchor_on_calendar": true,
   "anchor_source": "results/etf_book_production/latest.json#sheet.last_decision_bar",
-  "as_of": "2026-11-13",
-  "bars_away": 18,
+  "as_of": "2026-12-02",
+  "bars_away": 5,
   "crosscheck": {
    "agrees": true,
    "next_bar": "2026-12-09",
@@ -69,27 +69,27 @@
  },
  "ledger_trace": {
   "bars": [
-   "2026-06-26",
-   "2026-07-24",
    "2026-08-21",
    "2026-09-18",
    "2026-10-26",
-   "2026-11-02"
+   "2026-11-02",
+   "2026-11-23",
+   "2026-11-30"
   ],
   "first": "2024-01-02",
-  "last": "2026-11-13",
-  "n_moves": 35,
+  "last": "2026-12-03",
+  "n_moves": 37,
   "off_grid": [
-   "2026-06-26",
-   "2026-07-24",
    "2026-08-21",
    "2026-09-18",
    "2026-10-26",
-   "2026-11-02"
+   "2026-11-02",
+   "2026-11-23",
+   "2026-11-30"
   ]
  },
  "off_grid_claims": [],
- "sentence": "下一根决策 bar = 2026-12-09（锚点 2026-11-11 起每 20 根，距 2026-11-13 18 根）。票面上三个面都这么说。",
+ "sentence": "下一根决策 bar = 2026-12-09（锚点 2026-11-11 起每 20 根，距 2026-12-02 5 根）。票面上三个面都这么说。",
  "verdict": "AGREE",
  "worst_gap_bars": null,
  "wrong_claims": []
