@@ -6332,3 +6332,5 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 - S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；`& Tools\register_loop_task.ps1` 幂等 no-op（machine=bm-c pin=0 current=0，SLI PT5H，首次触发 07:50）；`& Tools\register_watchdog_task.ps1` 重注册成功但 **S4U XML 翻面仍「拒绝访问」**＝既有提权 backlog（首触发 07:48）；pre-commit / pre-push 两爪重装（LF 归一）；方法论卡 +1（E-20261204-r2448 文案必须派生 + 检测器必须有「一致」分支）
 - 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 = 4（QA 件与面/脚本属产品产出，计入实物不计记账）
 - 未做（如实）：①`capacity_caveat_drift_audit` **尚无链腿**（r1282 孤儿面）——链片在飞时改 `Tools/s6_chain_bmc.py` 的 LEGS 会让在飞进度的腿序号错位（status 已报 456 vs 457），顺延到链收口后单独一轮接线；②「文字里手写数字」未全族普查，本轮只治这一条 CEO 面
+
+- **r2448 送达自证（07:5x）**：轮提交主件 **1dd12332c3**（10 件 / +347 −119）+ 修正件 **9c6f3a1863**（1 件 / S7 行实况更正）已推 `origin/main`（aa30d1fad0→1dd12332c3→9c6f3a1863）；push 后 `git fetch` + `git rev-list --left-right --count origin/main...HEAD` = **0/0**，`git ls-tree -r origin/main` 点名在位 `qa/caveat-drift-repair-r2448.md` 与 `scripts/capacity_caveat_drift_audit.py` → **本地未达 origin commit 数=0**。收口时 S6 链片在飞（pid 92544 · 121/457 · 最近一腿 0.1 min 前），产出由下一轮采信。
