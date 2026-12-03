@@ -1,0 +1,492 @@
+{
+ "rows": [
+  {
+   "id": "fut_trend",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "donchian=NO_EDGE · ma_cross=NO_EDGE_REPACKAGES_BETA · reversal=NO_EDGE · tsmom=NO_EDGE · xs_mom=NO_EDGE",
+    "artifact": "results/bench_fut_trend.json",
+    "verdict_shape": "multi-arm/5",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "bond_curve",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "T-TF:trend=NO_EDGE · T-TF:zrev=NO_EDGE · T-TS:trend=NO_EDGE · T-TS:zrev=NO_EDGE · TF-TS:trend=NO_EDGE · TF-TS:zrev=NO_EDGE",
+    "artifact": "results/bench_bond_curve.json",
+    "verdict_shape": "multi-arm/6",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "astock_lowvol",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_astock_lowvol.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-20"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "bond_defensive",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_bond_defensive.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "revalidate",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "ALL_HOLD",
+    "artifact": "results/bench_revalidate.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "idx_fut_basis_reuse",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "C1=True · C2=True · C3=True · carries=[{'fut': 'IF', 'median_ann_pct': 2.522, 'drift_pct': 1.797, 'net_carry_pct': 0.725, 'C1': False, 'C2': True}, {'fut': 'IC', 'median_ann_pct': 5.031, 'drift_pct': 0.881, 'net_carry_pct': 4.15, 'C1': True, 'C2': True}, {'fut': 'IH', 'median_ann_pct': 1.737, 'drift_pct': 0.0, 'net_carry_pct': 1.737, 'C1': False, 'C2': True}, {'fut': 'IM', 'median_ann_pct': 8.907, 'drift_pct': 2.925, 'net_carry_pct': 5.982, 'C1': True, 'C2': True}] · controls=[{'etf': 'sh510300', 'ann_pct': 1.797, 'ok': True}, {'etf': 'sh510500', 'ann_pct': 0.881, 'ok': True}, {'etf': 'sh512100', 'ann_pct': 2.925, 'ok': True}] · criteria_revision={'C3_original': '|ETF - index| <= 6.0%/yr', 'C3_now': 'control drift within the dividend band 0..6%/yr, and carry judged net of it', 'why': \"the ETF/index pair differs structurally by dividend accrual (+1.77/+0.88/+2.96%/yr measured), so the original threshold was falsified by this repo's own panel rather than by a reading the line wanted\", 'C1_now': 'net_carry (futures carry - control drift) >= 3.0%/yr'} · note=KILL closes the line per O-20261114-2325 section 3 step 4; the panel stays. · verdict=OPEN",
+    "artifact": "results/idx_fut_basis.json",
+    "verdict_shape": "multi-arm/8",
+    "evidence_cutoff": null
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "cb_dual_low_reuse",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "{\"verdict\": \"NO_EDGE\", \"ann_pct\": 7.64, \"vs_equal_weight_pp\": 0.83}",
+    "artifact": "results/cb_dual_low.json",
+    "verdict_shape": "cell-record (absent)",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "astock_resid_industry_reuse",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "{\"verdict\": \"ONE_YEAR_STORY\", \"ann_pct\": 3.76, \"ex_best_year_pct\": 0.14}",
+    "artifact": "results/astock_rankind_stability.json",
+    "verdict_shape": "cell-record (absent)",
+    "evidence_cutoff": "2026-11-20"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "basis_capacity",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "CAPACITY_OK_AND_SIZED",
+    "artifact": "results/bench_basis_capacity.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "basis_timing_size",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "GO",
+    "artifact": "results/bench_basis_timing_size.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "repo_ladder",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "GC001=BASELINE_REFERENCE · GC003=NO_EDGE · GC004=NO_EDGE · GC007=NO_EDGE · GC014=NO_EDGE · GC028=NO_EDGE · GC091=NO_EDGE · GC182=NO_EDGE · R-001=NO_EDGE · R-003=NO_EDGE · R-007=NO_EDGE",
+    "artifact": "results/bench_repo_ladder.json",
+    "verdict_shape": "multi-arm/11",
+    "evidence_cutoff": null
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "cb_floor",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "CLOSED_AT_POWER",
+    "artifact": "results/bench_cb_floor.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-20"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "pair_index_60d",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_pair_index_60d.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 这条横截面线要不要单开；同品种对冲波动低，功效足够"
+  },
+  {
+   "id": "pair_all10_60d",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_pair_all10_60d.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 跨资产横截面是否比同资产内更强"
+  },
+  {
+   "id": "pair_commodity_60d",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_pair_commodity_60d.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 商品横截面是否值得单列"
+  },
+  {
+   "id": "trend_single_IC_long",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_trend_single_IC_long.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(b) 单品种择时是否比常驻买 IC 更值得放钱"
+  },
+  {
+   "id": "trend_single_AU_long",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_trend_single_AU_long.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(b) 黄金该常驻还是择时"
+  },
+  {
+   "id": "trend_single_T_long",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_trend_single_T_long.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(b) 债券腿要不要择时"
+  },
+  {
+   "id": "reversal_index_5d",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_reversal_index_5d.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 短线反转是不是真收成"
+  },
+  {
+   "id": "robust_ma_index",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "UNSTABLE_ACROSS_PARAMS",
+    "artifact": "results/bench_robust_ma_index.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(d) 已判负的趋势线是不是「参数碰巧」——符号不稳就不该再问"
+  },
+  {
+   "id": "robust_tsmom_commodity",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "UNSTABLE_ACROSS_PARAMS",
+    "artifact": "results/bench_robust_tsmom_commodity.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(d) 商品趋势值不值得再投入研究"
+  },
+  {
+   "id": "robust_donchian_index",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "UNSTABLE_ACROSS_PARAMS",
+    "artifact": "results/bench_robust_donchian_index.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(d) 唐奇安判负是否稳健（防止「一个参数撞死一条线」）"
+  },
+  {
+   "id": "census_index_futures",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "CENSUS_UNPOWERED",
+    "artifact": "results/bench_census_index_futures.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 整片地形如果是噪声，就停止再问趋势；如果有一片稳定正边，才值得单独立项"
+  },
+  {
+   "id": "census_commodity",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "CENSUS_LEANS_POSITIVE",
+    "artifact": "results/bench_census_commodity.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 商品趋势是否值得再投入"
+  },
+  {
+   "id": "basis_timing_perm",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "SIGNIFICANT",
+    "artifact": "results/bench_basis_timing_perm.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": null,
+   "decides": ""
+  },
+  {
+   "id": "census_bond_futures",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "CENSUS_LEANS_POSITIVE",
+    "artifact": "results/bench_census_bond_futures.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 债券腿要不要择时"
+  },
+  {
+   "id": "pair_bond_curve_60d",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_pair_bond_curve_60d.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 曲线内横截面是否可做"
+  },
+  {
+   "id": "trend_single_RB_long",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_trend_single_RB_long.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(b) 黑色系要不要择时"
+  },
+  {
+   "id": "trend_single_SC_long",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_trend_single_SC_long.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(b) 能化要不要择时"
+  },
+  {
+   "id": "reversal_commodity_5d",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE",
+    "artifact": "results/bench_reversal_commodity_5d.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-26"
+   },
+   "bank_status": "answered",
+   "decides": "(a) 商品短线反转是否真收成"
+  },
+  {
+   "id": "paper_basis_timing",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "TRACKING",
+    "artifact": "results/paper_basis_timing/STATE.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": "answered",
+   "decides": "(c)(d) 这条线继续持有还是回退常驻；累计 carry 转负即失效"
+  },
+  {
+   "id": "basis_timing_funding_impact",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "GO_SURVIVES_THE_TWO_COSTS",
+    "artifact": "results/idx_fut_basis_funding_gap.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-11-27"
+   },
+   "bank_status": "answered",
+   "decides": "basis_timing_size 的 GO 能不能直接下单；不能则订单面必须先把保证金资金成本与冲击写进去，再谈 100 万够不够首档"
+  },
+  {
+   "id": "minute_intraday_momentum_payoff",
+   "state": "ANSWER_OFF_PATH",
+   "detail": {
+    "declared": "results/bench_minute_intraday_momentum_payoff.json",
+    "declared_exists": false,
+    "alternates": [
+     {
+      "path": "results/minute_intraday_momentum_payoff.json",
+      "verdict": "NO_EDGE_AFTER_COST",
+      "verdict_shape": "string",
+      "evidence_cutoff": "2026-12-02"
+     }
+    ],
+    "status": "failed",
+    "attempts": 1,
+    "last_skip": "WAIT_RESOURCE",
+    "last_seconds": 0.0,
+    "last_reason": "DENY_CPU_LOAD: {'ram_free_gb': 24.59, 'cpu_load_pct': 95.9, 'gpu_util_pct': 100, 'vram_used_mb': 7692, 'comfy_running': 1, 'comfy_pending': 1, 'media_cpu_jobs': 1, 'media_ram_gb': "
+   },
+   "bank_status": "queued",
+   "decides": "(a) 日内动量是否值得单独建车道与继续积累分钟档 (b) 分钟档前向采集的续投判断"
+  }
+ ],
+ "plan": [
+  {
+   "cell_id": "minute_intraday_momentum_payoff",
+   "action": "settle",
+   "ops": [
+    {
+     "path": "status",
+     "to": "done"
+    },
+    {
+     "path": "verdict",
+     "to": "NO_EDGE_AFTER_COST"
+    },
+    {
+     "path": "answered_by",
+     "to": "results/minute_intraday_momentum_payoff.json"
+    },
+    {
+     "path": "finished",
+     "to": "<this round's ISO ts>"
+    },
+    {
+     "path": "result",
+     "to": "results/minute_intraday_momentum_payoff.json",
+     "note": "point the declared path at the artifact that actually carries the verdict"
+    }
+   ],
+   "evidence_cutoff": "2026-12-02",
+   "why": "an answer exists on disk; the queue cannot see it, so the executor will re-run the same question and publish a second answer face"
+  }
+ ],
+ "counts": {
+  "RECORDED": 32,
+  "ANSWER_OFF_PATH": 1
+ },
+ "cells": 33,
+ "answered_any_path": [
+  "fut_trend",
+  "bond_curve",
+  "astock_lowvol",
+  "bond_defensive",
+  "revalidate",
+  "idx_fut_basis_reuse",
+  "cb_dual_low_reuse",
+  "astock_resid_industry_reuse",
+  "basis_capacity",
+  "basis_timing_size",
+  "repo_ladder",
+  "cb_floor",
+  "pair_index_60d",
+  "pair_all10_60d",
+  "pair_commodity_60d",
+  "trend_single_IC_long",
+  "trend_single_AU_long",
+  "trend_single_T_long",
+  "reversal_index_5d",
+  "robust_ma_index",
+  "robust_tsmom_commodity",
+  "robust_donchian_index",
+  "census_index_futures",
+  "census_commodity",
+  "basis_timing_perm",
+  "census_bond_futures",
+  "pair_bond_curve_60d",
+  "trend_single_RB_long",
+  "trend_single_SC_long",
+  "reversal_commodity_5d",
+  "paper_basis_timing",
+  "basis_timing_funding_impact",
+  "minute_intraday_momentum_payoff"
+ ],
+ "blind_to_queue": [
+  "minute_intraday_momentum_payoff"
+ ],
+ "re_run_risk": [
+  "minute_intraday_momentum_payoff"
+ ],
+ "verdict_debt": [],
+ "clean": false,
+ "generated": "2026-12-03T18:23:51+08:00",
+ "queue_updated": "2026-12-03T18:14:23+08:00"
+}

@@ -1,0 +1,36 @@
+{
+ "generated": "2026-12-03T18:23:51+08:00",
+ "applies_to": "research/BENCH-QUEUE.json",
+ "apply_when": "clean-contention round (no other host writing shared faces); never while the bench tick is live",
+ "plan": [
+  {
+   "cell_id": "minute_intraday_momentum_payoff",
+   "action": "settle",
+   "ops": [
+    {
+     "path": "status",
+     "to": "done"
+    },
+    {
+     "path": "verdict",
+     "to": "NO_EDGE_AFTER_COST"
+    },
+    {
+     "path": "answered_by",
+     "to": "results/minute_intraday_momentum_payoff.json"
+    },
+    {
+     "path": "finished",
+     "to": "<this round's ISO ts>"
+    },
+    {
+     "path": "result",
+     "to": "results/minute_intraday_momentum_payoff.json",
+     "note": "point the declared path at the artifact that actually carries the verdict"
+    }
+   ],
+   "evidence_cutoff": "2026-12-02",
+   "why": "an answer exists on disk; the queue cannot see it, so the executor will re-run the same question and publish a second answer face"
+  }
+ ]
+}

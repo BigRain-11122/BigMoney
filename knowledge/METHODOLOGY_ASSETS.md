@@ -18580,3 +18580,13 @@ results/ths_panel_landing.json。
 - 同时修掉的第二枚（同族）：`if len(slots) < n_blocks - 1: continue` 会接受**中间缺块**的日子，`[slots[k] for k in sorted(slots)]` 于是把槽 0 与槽 2 当成相邻块。改成连续性断言 `keys[-1]-keys[0]+1 == len(keys)`，缺块日整日丢弃。
 - 正法：午休写 90；收盘 bar 保留（`traded == SESSION_MINUTES` 是第 240 个交易分钟，不是越界）；槽位用 `(traded-1)//block_min` 并把 240 钳到最后一槽；自检加四条对齐腿（09:31→1 / 11:29→119 / 13:01→121 / 15:00→240，且下午必须严格晚于上午）。
 - How：任何「把墙上时钟压成连续交易分钟」的映射，先用两个已知点做断言（上午最后一分钟、下午第一分钟），再看它们是不是落在同一槽位。这类错误不会让程序报错，只会让所有结论安静地偏移半小时。
+
+## E-20261203-r2431 队列的状态词是执行器写的，答案是谁产出谁写的——两者不在一个地方，同一个问题会被烧第二遍
+
+- 症状：`research/BENCH-QUEUE.json` 唯一非 done 的细胞 `minute_intraday_momentum_payoff` 读 `status=failed` / `attempts=1` / `last_seconds=0.0` / `last_skip=WAIT_RESOURCE` / `last_reason=DENY_CPU_LOAD{...}`；而它那条问题在 17:24 已经有答案：`results/minute_intraday_momentum_payoff.json`（verdict=NO_EDGE_AFTER_COST、evidence_cutoff=2026-12-02）与页 `research/MINUTE-INTRADAY-MOMENTUM-PAYOFF.md`。三处三个说法：细胞说失败、银行行说 queued、磁盘说判完了。
+- 两个根因：①细胞声明 `result=results/bench_<id>.json`（通用执行器命名），答案却由自写 runner `scripts/minute_intraday_momentum_payoff.py` 落在 `results/<id>.json`——**答案不在声明路径上，队列结构上看不见它**；②`failed` 这个词是资源拒绝写进去的（skip 复用了同一个 status 字段），与真崩溃无法区分。
+- 这类红不报错：它只在下一个空闲窗被 20 分钟执行器重跑一次，把同一问题烧出**第二张答案面**（r1580 那类「一个问题两个世界」的病根），而且机器越闲越容易中。
+- 正法=`scripts/bench_cell_answer_truth.py`：只问磁盘（声明的 result 在不在、有没有顶层 verdict），非 done 的细胞再查同位候选路径 `results/<id>.json`，三个 glob 命中同一文件必须去重；输出六态 + `re_run_risk` + 结算计划（**只出计划不写队列**——队列是 20 分钟执行器整文件重写的共享面）。selftest 18 腿，含两条负控。
+- 本窗自踩一枚：首版把 verdict 只认 `isinstance(str)`，多臂细胞（fut_trend/bond_curve/…）的 verdict 是 dict，于是 6 个已完成细胞被印成「判决债」——**守卫先对自己的判据喊了狼**。改成 str / 多臂 dict / 细胞记录三源读取，并把「件在盘但无判决词」单列为 `RECORDED_NO_VERDICT`。
+- 实锚：真实队列 33 格 = RECORDED 32 · ANSWER_OFF_PATH 1 · 其余 0；计划落 `results/bench_cell_answer_settle_plan.json`。
+- How：见到 `failed` / `pending` 先别信状态词——先问「这条问题的答案有没有以任何名字落在盘上」，再问那个名字是不是细胞声明的那一个。判据词（done/failed）是合同，不是描述。
