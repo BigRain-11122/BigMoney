@@ -5952,3 +5952,30 @@ watermark verdict=**绿**（red=false；`py_watermark` 采样 py_cpu 低位但�
 **未做/留白（如实）**：全量冒烟未跑（测得 ~14min）；链 60→453 未完（剩 393 腿）；S4U 提权仍缺（watchdog 注册报「S4U XML flip failed 拒绝访问」=已知限制，LogonType 回归面留档）；`strategy_scorecard`/`daily_scorecard` 按宿主护栏诚实跳过（host=bm-a）。
 
 本地未达 origin commit 数=0
+
+## r2423 · 2026-12-03 13:35-14:35 bm-c
+
+watermark verdict=**绿**（red=false，`results/watermark_red.json` lane=healthy；`py_watermark` = py_low_board_clear 白名单合法 idle：板空+池空+链在飞）
+
+**① CEO 三行（过程可见面）**
+- 当前活：S6 链 110/453（本轮两片 +50 腿，全 rc0），剩 343 腿按 ≥15 分钟节拍续
+- 最近实物：`docs/live_usage/LIVE-2026-12-03.md`（14:16 重生成，funding line 与 carry 面同代）、`docs/daily_report/REPORT-2026-12-03.md`、`results/daily_scorecard.html`（stale-takeover derive）、`results/dashboard_status.js`
+- 下个里程碑：链 110→453 续完 + 冒烟保持 833/833 全绿（≤48h，按 4-8 分钟片推进）
+
+**② 产品增量**：链两片 `--round=2422`（38 腿 61-98 + 12 腿 99-110，全 rc0，累计 110/453）。刷新面：`etf_book_forward`(48.3s)、`etf_book_dividend_credit`、`capital_marginal_road`、`face_orphan_census`(22.4s，cited=1712 orphan=0 hard=0)、`etf_book_spanning`(62.9s)、`etf_sign_pit`(71.6s)、`etf_sign_enum`(60.4s)、`etf_book_settle_audit`、`idx_fut_carry_open_capital`（13:44:29）。采集/聚合腿：`update_daily`（no new rows，cutoff 2026-12-02）、`update_fundamental`（annual 20251231 / interim 20260930，ttm_ok）+ `b_layer_mask` 再生、`market_regime`（asof 2026-12-02 = RED，shadow）、`pool_dualrun_reconcile` ZERO-DRIFT（streak 11）、`attrition_ledger_guard` CLEAN。
+
+**③ 修红（S1）**：全量冒烟 833 腿首跑 **832 PASS / 1 FAIL** = `product: the CEO page prices the carry book's zero (funding line)`，详情 `the page hides which trip wrote the funding line`。根因=面代差非算法错：页 13:39:50 生成，而 `idx_fut_carry_open_capital` 被链腿在 13:44:29 重写，页印旧 `generated`（`_forgive_trip_only` 只在面于本轮开始后移动时豁免，冒烟 t0 晚于该面 → 判红属正确）。修法=重生成页 + `ceo_live_usage check` 绿 + 复跑全量冒烟 **833/833 PASS 0 FAIL**（14:30:53 finished，912s）。
+
+**④ 记忆水位整编（D-20260925-01④）**：`CODELY.md` 50,681B 超 50KB 线 → 13 条判例 verbatim 迁 `research/memory-archive/202612.md`『热冷整编 2026-12-03 r2423 bm-c 窗批』，热层降至 **33,883B / 27 条**，`### User/Feedback/Project/Reference` 四节各 1；备份 `C:\Users\Dasheng\.codely-cli\memory\cleanup-2026-12-03\CODELY-quant-pre.md`。零丢失校验=逐条原文 `in` archive + sha256 表（missing=0 / lost=0）。**自捕**：整编脚本首版 `range(a, e+1)` 把紧随条目的 `### Project` 标题一并删掉（块文本是 `lines[a:e]`，e 为排他端）——发现后从备份恢复、改 `range(a, e)` 重跑，节计数四节各 1 复核通过。教训：**块边界用的排他端，任何 `range(start, end+1)` 都要先问 end 是包含还是排他**（与 r2423 记忆条目同族：边界语义比循环本身更容易错）。
+
+**⑤ 探针与守卫**：孤儿面 0（py_faces=3，resident_servers=1）；同宿主竞争 `rc0 CLEAN`（单宿主 pid 36204）→ 共享面可写；`attrition_ledger_guard scan` CLEAN（4 账本，2 处历史缩行 healed）；D-19 水位读 origin blob 字节：decisions `79e3083b…` / orders `d4b7304f…` 与本机水位逐位相同=零新决策零新令；`register_loop_task` no-op（pin=0，首 fire 14:05）；watchdog 重建（S4U XML flip 拒权=已知限制）；pre-commit/pre-push 幂等重装；inbox 空。
+
+**⑥ 自捕坑两条（可复用）**
+- `Select-Object -Last N` 接在长跑命令后会把 stdout 全量缓冲 → CLI 5 分钟无输出自动取消（本轮两次误杀：链片已跑 38 腿 rc0、冒烟 267/267 PASS，都在收尾时被杀）。正法=长跑不接缓冲管道（直接输出）或交后台任务，事后读进度件（`logs/smoke_progress.json` / `results/_s6chain_progress.*.jsonl`）。
+- `Tools/s6_chain_resume.py run` 的 IN_FLIGHT 窗是 15 分钟且无 bypass：片跑完后 15 分钟内再续必 rc3（即便上一 runner 已被杀）。续片节拍 ≥15 分钟，或改用 `s6_chain_bmc.py --round=N --all --max-legs=K` 单发（无该冷却但无续跑记账）。
+
+**未做/留白（如实）**：链 110→453（剩 343 腿，其中 etf_sign_*/spanning 类单腿 60-70s，按 4 分钟片约需 20+ 轮）；S4U 提权仍缺（watchdog LogonType 回归面留档）；`strategy_scorecard` 按 host=bm-a 守卫诚实跳过；`update_lhb/heat/futures/repo` 均为他机车道诚实 no-op；`update_zt_pool/heat` 15:30 门未开。
+
+登记簿：本轮无清扫/归档动作（记忆整编=热冷整编，treasure_guard 不适用；归档件为新增，未删任何件）。
+
+本地未达 origin commit 数=0

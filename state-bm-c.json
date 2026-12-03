@@ -97,6 +97,27 @@
   "verdict": "STRUCTURAL_RISK_ONLY"
  },
  "chain_note": "r2193: 竞争窗 rc=3 -> S6 链未跑（连续第 10 轮）；本面为新增文件面，无共享面改动",
+ "chain_r2412": {
+  "closeout_note": "the chain inherited this session's job object, so it could not outlive the round; killed explicitly rather than left as a reparented orphan (the r2411 failure this round's probe now detects for smokes)",
+  "command": "Tools/s6_chain_bmc.py --round 2412 --all",
+  "legs_after_kill": "126 underwater (killed) -> 127 lookahead_write rc0 -> 128 lookahead rc0, then the tree died",
+  "legs_done": 128,
+  "legs_total": 453,
+  "next_round": "re-run --all: already-refreshed legs will check OK (r1850 contract pays run only on STALE), so the next pass advances past 125 cheaply; slowest clusters are etf_sign_* (60-71s each)",
+  "nonzero": 1,
+  "nonzero_detail": "leg 126 etf_book_underwater rc=4294967295 (-1): the leg was in flight when this round killed the chain tree at its budget boundary. Re-checked after the kill: etf_book_underwater.py --check -> 'check OK (DESCRIPTIVE, cutoff 2026-12-02)' rc0. This is a kill artifact, not a defect -- a later round must not chase it.",
+  "pid": 84136,
+  "refreshed": "118 faces staged+committed (ed83e83b0e); book_pair family 6/6 +refresh, futures overlay family, etf_book open_slicing/exit_liquidity/forced_hold/min_capital/entry_gate/return_regime refreshed",
+  "slow_legs_observed": {
+   "book_pair_weight_rule": 57.5,
+   "etf_book_spanning": 62.5,
+   "etf_sign_enum": 60.1,
+   "etf_sign_pit": 71.0,
+   "etf_sign_stability": 61.8
+  },
+  "started": "2026-12-03T07:43",
+  "stopped": "2026-12-03T08:13 (round budget; killed at a leg boundary, 0 nonzero)"
+ },
  "chain_verdict": "点名单腿 6/6 rc0（liquidity_select_write 含 +refresh 55.1s、liquidity_era_write、data_lane x2、etf_book_ceo_page、etf_book_day_delta 含 +refresh）+ 全量冒烟 794/794；未跑完整 392 腿链",
  "chain_writer_audit": {
   "known_baseline": 29,
@@ -245,6 +266,13 @@
   "rc": 3,
   "verdict": "CONTENTION"
  },
+ "contention_r2412": {
+  "evidence": "results/_repo_write_contention.bm-c.json",
+  "probe": "Tools/repo_write_contention.py --lookback-min 45",
+  "rc": 0,
+  "verdict": "CLEAN",
+  "why": "fewer than two codely hosts alive; this round IS the loop-launched round (parent pid 98248 = iteration_loop.ps1)"
+ },
  "contract_c2_cost_stamp": null,
  "control_scan": "S0.5: fleet/orders 115 stems vs heartbeat orders_ack 256 (normalised) -> unacked 0; group decisions.md RAW-BYTE sha256 79e3083b unchanged (PS '>' redirect gives 4F8308BA = r1911; python subprocess bytes == watermark); saturated engine rc0 idle; inbox empty",
  "cores": 32,
@@ -262,6 +290,24 @@
  "current_task_short": "r2009 nobond ticket",
  "current_task_ts": "2026-11-22T15:03:59+08:00",
  "d19": "decisions.md origin 250,586B sha 79e3083b85c1 == watermark (no new rows); orders.md 115,550B sha 9ff2f31c == watermark; fleet/orders 119 vs ack 275 -> unacked 0",
+ "d19_r2412": {
+  "action": "zero",
+  "decisions": {
+   "bytes": 250586,
+   "match": true,
+   "sha16": "79e3083b85c130b8"
+  },
+  "fleet_orders": {
+   "acks": 337,
+   "files": 119,
+   "unacked": 0
+  },
+  "orders": {
+   "bytes": 119454,
+   "match": true,
+   "sha16": "d4b7304f0461a158"
+  }
+ },
  "d19_watermark_guard": {
   "advance": true,
   "method_decisions": "sha256",
@@ -837,6 +883,7 @@
  "orphan_faces": 0,
  "orphan_note": "orphan face probe: py_faces 8, orphans 0",
  "orphan_probe_r2055": "orphans=0 (py_faces=6, resident_servers=0) 零杀",
+ "orphan_python_faces_r2412": 0,
  "orphans": 0,
  "orphans_last": 0,
  "page_day_debt": {
@@ -1565,6 +1612,20 @@
  "r2361_note": "machine.json=bm-c - contention rc=3 CONTENTION (peers pid 52748 + pid 45816 interactive alive, 88 peer-only shared faces written before the round, 29 inside the overlap) -> new-file faces only, shared faces and the S6 chain untouched. PRODUCT: scripts/limitup_overnight_fill_breakeven.py -- r2360 found W1 (buy the close of a limit-up day, sell the next open) net +1.61% on the reachable subset and the next question was whether anyone can be filled there. Every event closes AT its limit by construction, so a close fill is always a queue order and a daily bar cannot price it; the face therefore prices the question backwards: hold the close fill with probability f (earn W1) or buy the next open (earn W2, the census window) and solve f*W1+(1-f)*W2=0. f* = 15.0% over 213,806 event pairs (cutoff 2026-11-30). Splits printed with their own numbers instead of one headline: one-word boards (dip=0, 11.9%) carry the LARGEST overnight leg (+8.20% net) and are the ones nobody can buy (f* 10.5%), while the 88.1% that actually opened carry +1.47..+3.25% depending on how far they opened (f* 16.5..24.3%); third-board-or-more is the fattest (+5.47%, f* 11.3%) and first boards are the thinnest (+1.81%, f* 16.1%). Reading: the rule earns its money where the queue is longest, so a fill-rate proxy is the only thing worth preregistering next -- the page says fill_rate_measurable=false and refuses to estimate it. Cross-face control: the dip>0 subset re-derives r2360's +1.61% to 0.00pp (this face is a superset, not a restatement). x3 cost stress printed per bucket inside the page (dip>5% f* rises 16.5% -> 46.1%). Evidence: selftest 11/11 with negative controls (no-root cases return None, dip bucket edges, T+1 shift, cost charged twice), run rc0, --check rc0, page-poison negative control (one digit) rc3 naming the line then restored rc0. NOT done: no S6 leg and no smoke leg (both shared faces, contention) -- r1282 orphan gap recorded, wiring is the next clean round; full smoke not run; py_watermark not re-probed. attrition CLEAN (4 ledgers, 3 historical shrinks healed) - decisions.md origin blob 250,586B sha 79e3083b85c1 == watermark (zero new) - fleet/orders 119 vs ack -> unacked 0 - fleet/inbox empty - orphans=1 (py_faces 10, report only) - 本地未达 origin commit 数=0",
  "r2363": "machine.json=bm-c · contention rc=3 CONTENTION (peer host alive, peer-only shared writes) -> new-file faces only. PRODUCT: limitup_broken_board_overnight -- the limit-up overnight edge is priced by the seal itself. 342,923 touched-limit events (cutoff 2026-11-30): sealed (closed at the limit, needs a queue fill) 222,704 events / 7,049 dates, net W1 (buy close, sell next open) +1.67% t=62.9, +1.15% at 3x cost; broken (touched but closed below, fully buyable at the close) 120,219 events / 7,410 dates, net W1 -1.16% t=-59.4 (-1.68% at 3x) and negative in every year 2015-2026 and in all three fade-depth buckets; control (non-touched, equal weight) -0.31%. So 35.1% of all touched-limit events are buyable at the close and they systematically lose -- r2361's f* bar is not a measurement problem, it is the price of the state 'sealed'. Side finding, printed not promoted: the broken board's NEXT-SESSION window (buy open t+1, sell close t+1) is +0.47% t=14.8 vs control +0.14%, i.e. the buyable coin is the opposite window -- no capacity, turnover, ST or tick study yet. Contamination measured, not hidden: sealed rows closing >2pp above the band (resumptions / no-limit days) are counted and priced separately in the face. Panel freshness checked against the collector (settled exp 2026-11-30 == cache cutoff) not against the cache itself. Evidence: selftest 9/9 (incl. a negative control that a strong sealed cohort cannot upgrade a negative broken one), run rc0, check rc0, hand-edited page digit -> CHECK FAILED then restored rc0. NOT done: no S6 chain leg, no smoke leg, no CEO page section, no methodology card (all shared faces, CONTENTION); full smoke not run (~950s) so no red-count claim; S6 chain left to the in-flight runner (r2342 resume tool) to avoid double-spend.",
  "r2395": "继承 r2394 面复核：自述 17/17 实为 16/17（L10b 掰的是块不读的字段）；抽 aggregate() 单一入口 + check 补 18 格印刷读数 + L10b/L10c 重写 + refresh 子命令与两链条腿（446->448）",
+ "r2409": "etf_book_era_capacity: check() re-derived only its own rows, so the face quoted 2026-12-01 under a 2026-12-02 header for rounds; the freshness leg existed (L8/L8b) but was never called, and its anchor was a run-time snapshot. Now check() calls it against the gate bar read off disk NOW (fail-closed). selftest 22->24 (L15 stale negative control, L16 fresh positive), live negative/positive runs rc3/rc0, face repriced 12-01->12-02, page rebuilt, section_bars off 5->1 (width_fit is by design).",
+ "r2416": {
+  "chain": "NOT advanced -- s6_chain_resume rc3 NO_FULL_CHAIN_START; full --all needs 20-30min > 10min window",
+  "next": "add a bounded entry s6_chain_bmc.py --round N --max-legs K so a full-chain start fits a 10-min window",
+  "product": "CEO one-pager LIVE-2026-12-03 regenerated; four standing legs green",
+  "verdict": "green"
+ },
+ "r2420": {
+  "chain": "Tools/s6_chain_resume.py run --round 2419 --budget-sec 300 -> legs 9..46 done rc0 (mean ~5.3s), killed at the 5-min tool cutoff; 46/453 done for that run, next slice resumes at idx_fut_basis_wait",
+  "next": "resume round 2419 at leg 47 (window 15 min after last leg); page repriced after every chain slice so its quoted generated stamps match the faces",
+  "product": "CEO one-pager LIVE-2026-12-03 repriced off fresher faces (ticket 11:04, carry_risk 12:24, basis_timing 11:51) and the S6 chain advanced legs 9-46 (38 legs, all rc0, idx_fut family refreshed)",
+  "smoke": "adopted the 11:26 suite (833 legs, 2 reds) and verified both red legs green by direct recomputation: gpu_face.audit=[] , leg_toll_ladder=(True, ORDERING_NEVER_CLEARS_ITS_BAND) -- fixes came from r2418/r2419; full suite NOT re-run",
+  "verdict": "green"
+ },
  "r894_absorb_note": "r894 absorb: r893 session died post-commit/push/report (22:47:24) pre-closeout (state was still 893, heartbeat still r892); this session executed as r894 per bm-b r898 absorb precedent; counter advanced 893->895 so next session = r895",
  "r897_absorb_note": "r897 absorb: prior invocation executed a FULL round as r896 (probe/smoke/S6 38-38/O-2333 POC recon/report 23:49:30/commit e13bb3ee9 pushed) then died pre-closeout (state round_no still 896, last_round still 895, heartbeat partial: epoch+ack updated but round fields not) -- this session absorbed per bm-b r898 / bm-c r894 absorb precedent; executed as r897, counter advanced 896->898 so next session = r898; zero double-count: r896's ORD probe ran pre-23:37-commit so its 3 late rows fell to this session (consumed + advanced twice)",
  "r902_wm_heal_note": "r902 heal: r901 dead-session lost state write; TRUE consumed dec=67403afa (@690a0c31e 00:11:42, rows D-20261012-01 verification-batch core incl bigmoney tail-actuals zero-action + D-20261012-02 gap-case-withdrawal + fetch-pre-legislation CANDIDATE already standing practice) / ord=33aee170; r901 commit-msg dec 358ba69b = PHANTOM value not in blob history (corrupt-face 4th instance, r863/r894/r897 lineage) -- healed programmatically from live origin blobs, assert-verified before write",
@@ -1639,7 +1700,7 @@
  "recent_artifact": "results/paired_book_ticket.json (bar 2026-11-26, selftest 19/19) + qa/paired-book-ticket-r2174.md",
  "repo_contention": "rc=3 CONTENTION peer interactive pid=76004 alive (21:35 start, 21:53 writing research/ETF_BOOK_*.md); S6 chain pid 59588 at 354/446 legs -> new-files-only round",
  "report_sweep_r2209": "The r2208 row was one instance, not the defect: a file-wide sweep of round_reports-bm-c.md found 13 table rows with literal %s/%d slots (8 of them heads), 55 double-percent escapes, and 7 rows that had also lost their leading pipe. Repaired mechanically without inventing values: lost timestamp -> '(ts-lost · 行由 <sha> 落盘)' with the sha from git blame HEAD (working-tree blame returns 0000000), lost round -> '(round-lost)' (line 1905 names the bracketing rounds r1682/r1683b instead of guessing 1683), other slots -> '(值丢失)', '%%' -> '%'. Final check: zero placeholders in the file. 8 scripts results/_r2209bmc_fix_*.py, all committed.",
- "round": 2419,
+ "round": 2423,
  "round_1685_next": "next (P0): the second P1 candidate from the same order -- moneyflow/LHB IC reference batch (20 min, lane already claimed and parked on a source-blocked panel). Second: the basis face now needs the two things it explicitly did not do -- roll slippage + margin occupancy, and monthly vs quarterly roll -- before anyone sizes a position on it; and the discount-width timing test (basis percentile vs next 20d carry) is the cheapest way to turn a static premium into a rule.",
  "round_1685_note": "PRODUCT. O-20261114-2325 section 3 P1 named two candidates; the first (index-futures basis) was still PARTIAL because nobody had started it. Started and closed the kill test in one pass. The premium is real and decision-sized: net carry (futures carry minus the ETF that would otherwise be held) is IC +4.16%/yr and IM +6.00%/yr against the frozen 3.0% bar, IF +0.80 and IH +1.74 fail it -- OPEN. The number a reader must not miss is that the discount died in 2021-2024 (IC -3.19%/yr in 2024) and came back in 2025-2026 (IC +11.0/+9.4, IM +14.4/+11.7): the nine-year median blends a dead era with a live one, so both are printed. Data bias handled first: sina's main-continuous series is raw, so a roll is a price step a holder never eats; rolls are detected as a basis step 8x the median step and excluded, the gap reported separately. Index panel fetched and cached (4 indices, 2017-01-17..2026-11-13). One self-exposure: C3 was written as |ETF-index|<=1%/yr assuming a one-for-one tracker; this repo's own panel says the funds accrue +1.77/+0.88/+2.96%/yr of dividends the price index does not, so the ruler was revised to a dividend band plus net-of-drift carry and the original is preserved in verdict.criteria_revision -- read under the original ruler the face goes back to KILL. Selftest 9/9, pushed a3a7d8dace.",
  "round_1686_next": "next (P0): the order named moneyflow/LHB IC reference batch as the second P1 candidate and it stays claimed; the panel was source-blocked, so check the collector self-heal before starting. Second: if the basis line is kept alive, the only untried axis is roll timing (monthly vs quarterly) and the discount-width timing test (basis percentile vs next 20d carry) -- both change the notional percentage, neither changes the dilution that kills the money face at 8% vol.",
@@ -1922,7 +1983,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2422,
+ "round_no": 2423,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2006,6 +2067,10 @@
  "round_r2330_next": "1) the loader fix itself (_stem_key refusing a non-live key, or build_panel filtering non-live keys) is a SHARED face and needs a non-contended window -- priced cost of leaving it: +0.35pp of CAGR that does not exist, and one historical bar holding 40% of the book in one ETF; 2) sz159650 stale-but-selectable (2 sessions) is held in the current book and is NOT fixed by dropping the fake -- needs its own decision (refresh the file or gate on own-tail staleness); 3) chain leg + smoke leg for this face (r1282 orphan family) -- same window constraint; 4) three methodology candidates still unmerged into knowledge/METHODOLOGY_ASSETS.md (r2317/r2320/r2321 + cap_policy + this round) and the r2317 work-bank card into research/WORK-BANK.json -- shared faces; 5) loop/watchdog still InteractiveToken (P0, needs admin).",
  "round_r2330_note": "PRODUCT round under contention rc3 -> new files only; S6 chain / smoke / dualrun / compute_audit NOT run. PRODUCT = etf_book_universe_leg_impact: r2329 could only print an upper bound (510880_t73 cleared both gates on 2850 sessions), so this face prices the seat on the same engine/score/cell (r20/n5/8bp, start 2020-01-01, repair_flips) with two panels: A as build_panel() ships it (1648 keys) and B live-only (1647 keys, dropped 510880_t73). READINGS (cutoff 2026-11-27, 1672 bars, 84 decisions): A 9.28%/vol 10.37%/SR 0.943/MDD -12.54%/worst year -0.94%/turnover 1.260; B 8.93%/10.27%/0.918/-12.54%/-0.94%/1.255. Gap +0.35pp CAGR, +0.00pp drawdown, turnover +0.005; all of it in the IS half (+0.59pp), OOS identical to 6dp. THE CENSUS THAT MATTERS: the slice was held on exactly 1 decision (2021-08-25), next to its live twin = 2 of 5 slots (0.4 of book) on one ETF; composition differs on that one bar ({511880,515450,513500,510880_t73,510880} vs {511880,515450,513500,510880,511010}) so the duplicate crowded out a money fund. 3 more dates differ only in name ORDER and are counted separately. TWIN PRICE CHECK: the slice is priced identically to the live ETF (4784 shared dates 2007-01-18..2026-09-22, max relative close diff 0) -> double WEIGHT, not a differently adjusted series. Verdict DOUBLE_SEAT_MOVED_MONEY (materiality fixed pre-run at 0.2pp). STALE LIMB (separate cause, present in BOTH arms): last rebalance 2026-11-11 holds 159650 on a bar 2 sessions behind the panel tail (own last bar 2026-11-25 vs 2026-11-27). METHOD RAIL: arm B reuses arm A factors only under a measured proof -- column_independence_proof() recomputed all 6 ranked factors on a random 40-column sub-panel, max abs diff 0.0; non-identical is wired to CHECK FAILED. SELF-CATCH: first render counted order-only differences as decision differences (printed 4 bars / 2 name-slots when the real composition change was 1 bar); split into n_dates_differ / n_names_differ_total / n_dates_order_only and now print the differing dates themselves. VERIFICATION: selftest 21/21; run rc0; check rc0; negative control (tampered n_keys_live_only 1647->1646) rc3 naming the key-count rule, byte-restore rc0. Freshness from data/daily/510300.csv tail (2026-11-27). LEDGER: decisions.md origin raw-byte sha256 79e3083b85c1 == self watermark (250,586B) -> zero new decision rows; orders.md 9ff2f31c4d38 (115,550B) unchanged; fleet/orders 119 files vs heartbeat ack -> unacked 0; inbox empty; orphans 0 (7 py faces, 1 resident server).",
  "round_r2342_next": "(a) first clean-window round: run Tools/s6_chain_resume.py run --round <current> --budget-sec 480 once and let the slices finish the tail faces; (b) wire it as a check-only chain leg + one smoke leg (shared faces, own window); (c) hold-don-t-stop sentence into the CEO page section (shared face, <=48h).",
+ "round_r2405_next": "read logs/smoke_r2404c.out.txt Summary (one-shot at 02:31, tree includes this fix); the other roster red was a stale page read at 01:51",
+ "round_r2405_note": "seat_mde control fixed: look-ahead universe (22 names) + engine-generation rebaseline (9.12 -> 9.40, 6 modules changed since 05761b83e2, data proven unchanged by panel_restatement_probe 1725/0)",
+ "round_r2408_next": "bank is dry (24 answered / 2 blocked / 0 takeable): author the next card (bench_power gate first, no duplicate of an answered card -- now reliable). S6 chain tail 113/453 via Tools/s6_chain_resume.py in <=230s slices.",
+ "round_r2408_note": "work_bank_supply_truth: the face said 5 cards were never taken; all five were answered under three different field conventions (md answer / answer_pointer / inline answer+evidence). untaken 5->0, answered 19->24, ANSWERED_UNPROVEN is a named debt excluded from takeable work. selftest 18->25.",
  "round_reports_rows": 1,
  "round_started_utc": 1794747928,
  "round_t1148_closeout_note": "r1148: clean continuation window (state round_no=1148 at open, executed r1148, advanced 1148->1149 so next=r1149); zero absorb owed (r1147 closeout c2e6d34ae0 landed clean, zero dead window between); zero double-count: S0.5 dual-delta FALSE both scans (d19_watermark probe: dec 715e4134 / ord 9da3cb04 hold), unacked orders=0 (107 files vs 232 acks); S0 stash->pull --rebase->pop clean (1 commit behind, bm-a r1060 DIVLOWVOL live picks exporter, zero conflict); S1 smoke 49/49; PRODUCT = W285 SEAT PROBE ADMIT (results/_w285bmc_20261020_probe.py + receipt, generated by count-asserted parametric substitution off the proven W284 probe via results/_r1148bmc_gen_w285_probe.py): live walk on the post-W284-REGISTERED 274-owner universe (bm-a 130 / bm-b 41 / bm-c 103) -> A 642_301..644_300 (36th consecutive A-hop, naive start refused by REGISTERED W284 B 642_101..642_300, base==prior-B tail 642_300+1 EXACT) / B 644_301..644_500 (37th consecutive above-own-A, own-A reservation cascade, base==own-A tail 644_300+1 EXACT); upstream W284 anchors machine-read ledger 1,049,141 / K=622,720; seed_admit_gate FREE x2 (642301/2000, 644301/200); W286 projection disclosed not transcribed (A naive 644_301..646_300 hops=0 / B naive 644_301..644_500 hops=1 own-A collision); seat MSG-20261020-0758-bmc-w285-seat; commit 597a614539 pushed 0 ahead/0 behind; S6 light: dualrun ZERO-DRIFT 462 entries streak 6 + compute_audit FLAG supply_floor (ready 0<floor 3 structural, answered by W285 seat chain) + py_watermark py_low_board_clear legal idle whitelist (board closed, pool 0, zero runnable batch); S7 attrition 4 ledger files CLEAN (historical shrinks healed) / loop pin=5 no-op first fire 08:00 / watchdog re-registered (S4U flip access-denied standing face) / both claws installed / orphan face=0 (py_faces=5, resident_servers=2, zero kill). current=W285 seat declared, freeze UNBLOCKED; next=r1149 W285 prereg derive (67-rule off frozen W284 pre-run face) + banned gate + freeze; engine re-ignite <=48h.",
@@ -2613,6 +2678,7 @@
  "s7_selfheal": "loop task no-op (pin=0 current=0) | watchdog S4U flip REFUSED (access denied, needs elevation -> LogonType regression face stands) | pre-commit + pre-push claws reinstalled | attrition guard CLEAN (4 ledgers, 3 historic shrinks healed) | orphan faces = 0",
  "s7_watchdog": "Bigmoney-LoopWatchdog 就绪（S4U XML flip 仍拒绝访问=carried，非本轮引入）",
  "saturation": "status rc0 alive, bands registered through W329",
+ "section_bars_note": "r2409: off 5 -> 1 (width_fit 2026-11-11 = ticket_row pricing input, by design); unknown 3 = sources/authority/fleet (no bar by design)",
  "self_caught": "honest item 1 first said 'no carry is credited to the ledger comparison' while both arms carry ladder3 carry (different idle conventions); rewritten and re-derived -- verdict and all six numbers identical, only the honest block moved",
  "sentence": "select leg +7.45pp/年 is not spread over its months: 44 of 83 months are positive (53.0%), the top 8 months carry 45.7% of the positive total, and the same money reads 68% positive by quarter and 86% by year -- the alpha is a monthly event profile, an annual habit.",
  "smoke": "not re-run (SMOKE_STALE_STAMP rc2 safe restart; budget to chain); last full 831/832, the one FAIL healed in r2414",
@@ -2695,6 +2761,27 @@
   "note": "seed the next clean window with ceo_live_usage writer first",
   "pass": 771,
   "unverified": 1
+ },
+ "smoke_r2412": {
+  "elapsed_s": 838.7,
+  "fail": 1,
+  "failed": [
+   "product: etf_book_supply_gate_decision (verdict re-derived from receipts)"
+  ],
+  "legs": 832,
+  "note": "the four reds from r2411 are green here: three legs PASS, the fourth is the one repaired this round",
+  "pass": 831,
+  "pid": 83692,
+  "repair": "STALE on moved ticket_permission -> run -> --check CHECK OK 10/10 rc0 at 07:33",
+  "state": "finished",
+  "ts": "2026-12-03T07:36:04"
+ },
+ "smoke_reuse_probe_face": {
+  "live": "SMOKE_RUNNING rc1 at 321/322 legs while the suite ran",
+  "selftest": "6/6 PASS",
+  "smoke_leg": "product: smoke reuse probe (an in-flight suite is reused, not restarted)",
+  "tool": "Tools/smoke_reuse_probe.py",
+  "wired": "Tools/iteration_prompt.txt S1 clause (r2412)"
  },
  "smoke_started": "2026-11-16T14:25:48+08:00",
  "smoke_verdict": "partial r2307: 207 legs 0 FAIL then 170s cap (results/_smoke_r2307.out.txt)",
@@ -3110,92 +3197,5 @@
  "通过_r2336": "machine.json=bm-c - contention rc=3 CONTENTION (peer interactive pid=52748 alive 2867min, 81 peer-only shared writes, 0 in overlap) -> new-file faces only. PRODUCT: etf_book_holder_patience_pre2020 -- the published verdict EVERY_RULE_IN_THE_GRID_COSTS does NOT survive the pre-2020 book. 2015-2019 (pre_vt08, 5.98%/yr, -16.06% dd): 16 of 20 rules fire, best is stop10_cool63 +0.48pp/yr at -15.12% dd (hold -16.06%), stop5_cool63 cuts the drawdown to -11.74% for -0.25pp -> SOME_STOP_HELPS. 2020+ (nobond_vt08, 11.37%/yr, -10.21%): 8 of 20 fire, every one costs, worst stop5_never -12.40pp sitting out 99.1% of the path -> EVERY_RULE_IN_THE_GRID_COSTS. Verdict VERDICT_DEPENDS_ON_THE_WINDOW. The transferable reading: never-coming-back is the destructive rule in BOTH windows (-4.71..-6.18 / -6.56..-12.40pp), while stop-plus-cooling is mildly positive in the flat book and mildly negative in the trending one. Two native runs, not one sliced: the vol target is path dependent -- post-window read off the 2015 run is 11.77% vs 11.3747% native (0.40pp), published as path_dependence so the control arm cannot go false-red. Controls: pre 0.059787 vs published 0.0598 (-0.0013pp); post 0.113747 vs published 0.113747 (0.0000pp). Evidence: selftest 8/8, run rc0, check rc0, two negative controls (page digit -> rc3 names the block; cutoff 11-27 -> rc3 STALE) both restored. NOT done: no S6 chain leg and no smoke leg (both are shared faces; contention) -- the r1282 orphan gap is recorded here, wiring is the next clean round's job; full smoke and the 429-leg chain not run; CEO page 'how to hold it' section untouched (shared face). attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed) - py_watermark py_low_with_work_cands (py 3.7% but astock_daily refresh lock in flight + local batch running = white-listed idle) - orphans=6 (spawn children, DEAD parents, r340 report only) - decisions.md 250,586B sha 79e3083b85c1 == watermark (zero new) - orders 119 vs ack 337 -> 0 unacked - fleet/inbox empty.",
  "通过_r2342": "machine.json=bm-c - contention rc=3 CONTENTION (peer interactive pid=52748 alive, 337 shared writes before this round, 3 inside the overlap) -> new-file faces only. PRODUCT: Tools/s6_chain_resume.py -- the S6 chain finally has a resume semantics. r2341 measured the break (one session covers ~48 legs in 14 min; the live round-2334 run paid 13,557s = 3.8h for 341 legs), so the tail faces stayed one generation old because nothing ever reached them. The runner reads results/_s6chain_progress.bm-c.jsonl (the r1858 journal) and derives what never ran instead of re-running from leg 1: NO_RUN / IN_FLIGHT / INTERRUPTED / COMPLETE / COMPLETE_WITH_RED / COMPLETE_INCOMPLETE, and IN_FLIGHT (another host wrote a leg inside 15 min) is refused rc3 so two sessions cannot double-spend a slice. Three kinds of journal rot are named rather than absorbed: ORDER_MISMATCH (LEGS reordered), GAP (index goes backwards), JOURNAL_N_DIFFERS (that run was against 433 legs, the live table has 434 -- index checks switch off instead of printing 400 false mismatches, and the new leg enters pending by name). --only sub-runs count their legs as done (the work is real) while their i=1..k are not read as chain positions. A red leg keeps its verdict and is not re-run (r1345). Evidence: selftest 17/17 with a negative control for every rule; live read-only status on the in-flight chain: round 2334 done=341/434, mean 39.8s/leg, at a 480s slice 12 legs -> 7 slices ~49 min to finish; dry-run names the next 12 legs (etf_book_live_track, weight_provenance_write, ... beta_paths) and leaves 60; both refusal paths exercised with zero legs run and no side effect (round 9999 -> NO_RUN rc3, round 2334 -> IN_FLIGHT rc3). NOT done: no leg actually resumed this round (contention: the chain writes shared faces -- this is the tool for the next clean window, not a claim the chain is complete), no S6/smoke leg wired (Tools/s6_chain_bmc.py is a peer-written shared face), no methodology card (knowledge/METHODOLOGY_ASSETS.md is shared). decisions.md 250,586B sha 79e3083b85c1 == watermark (zero new) - orders 119 / ack -> unacked 0 - fleet/inbox empty - 本地未达 origin commit 数=0",
  "通过_r2346": "machine.json=bm-c - contention rc=0 PEER_IDLE_ALIVE (peer pid 52748 alive but idle, 0 overlap writes) -> shared faces writable. PRODUCT: the CEO one-pager stopped saying 今天 about another day's numbers. 8 sentences in 10b/11 labelled 2026-11-30 quantities as 'today' on a 2026-12-01 page (r1849 family); the producer now names nothing it does not own and each section keeps its own cutoff/generated stamp. Audit face scripts/live_usage_day_words.py: honest form 今天不印数 (semantic guard: must name a face with nothing to give, no x.xx% on the line), 9 new mapping rules + 1 quoted-producer bucket for the 20 dates it could not read, and PRINTED_BUT_UNANCHORED now NAMES the unread lines (r2226). Evidence: selftest 28->35 (5 new legs incl two negative controls: number+今天不印数=>debt, pair_rebalance.bar_last moved=>mismatch); check PRINTED_DATES_AGREE 166/166 ok, 0 mismatch, 0 unmapped, 0 undated, honest 7; chain leg --only=live_usage_day_words 1/1 rc0 0.1s; ceo_live_usage --selftest equals the HEAD baseline A/B (same 6 swap/premium face reds, 0 new); smoke ceo_page_answer_book_problems=[] and ceo_page_wallet_ride_problems=[]. NOT done (honest): live_book_day_words / daily_report_day_words still red (same bare-today root, other two papers); full smoke not run (~950s) so no red-count claim; the 6 swap/premium reds are environment (face missing), unchanged from HEAD; etf_book_atlas_family budget untouched. decisions.md 250,586B sha 79e3083b85c1 == watermark - orders 119 vs ack -> unacked 0 - fleet/inbox empty - orphans=0 - 本地未达 origin commit 数=0",
- "通过_r2363": "machine.json=bm-c · contention rc=3 CONTENTION (peer host alive, peer-only shared writes) -> new-file faces only. PRODUCT: limitup_broken_board_overnight -- the limit-up overnight edge is priced by the seal itself. 342,923 touched-limit events (cutoff 2026-11-30): sealed (closed at the limit, needs a queue fill) 222,704 events / 7,049 dates, net W1 (buy close, sell next open) +1.67% t=62.9, +1.15% at 3x cost; broken (touched but closed below, fully buyable at the close) 120,219 events / 7,410 dates, net W1 -1.16% t=-59.4 (-1.68% at 3x) and negative in every year 2015-2026 and in all three fade-depth buckets; control (non-touched, equal weight) -0.31%. So 35.1% of all touched-limit events are buyable at the close and they systematically lose -- r2361's f* bar is not a measurement problem, it is the price of the state 'sealed'. Side finding, printed not promoted: the broken board's NEXT-SESSION window (buy open t+1, sell close t+1) is +0.47% t=14.8 vs control +0.14%, i.e. the buyable coin is the opposite window -- no capacity, turnover, ST or tick study yet. Contamination measured, not hidden: sealed rows closing >2pp above the band (resumptions / no-limit days) are counted and priced separately in the face. Panel freshness checked against the collector (settled exp 2026-11-30 == cache cutoff) not against the cache itself. Evidence: selftest 9/9 (incl. a negative control that a strong sealed cohort cannot upgrade a negative broken one), run rc0, check rc0, hand-edited page digit -> CHECK FAILED then restored rc0. NOT done: no S6 chain leg, no smoke leg, no CEO page section, no methodology card (all shared faces, CONTENTION); full smoke not run (~950s) so no red-count claim; S6 chain left to the in-flight runner (r2342 resume tool) to avoid double-spend.",
- "round_r2405_note": "seat_mde control fixed: look-ahead universe (22 names) + engine-generation rebaseline (9.12 -> 9.40, 6 modules changed since 05761b83e2, data proven unchanged by panel_restatement_probe 1725/0)",
- "round_r2405_next": "read logs/smoke_r2404c.out.txt Summary (one-shot at 02:31, tree includes this fix); the other roster red was a stale page read at 01:51",
- "round_r2408_note": "work_bank_supply_truth: the face said 5 cards were never taken; all five were answered under three different field conventions (md answer / answer_pointer / inline answer+evidence). untaken 5->0, answered 19->24, ANSWERED_UNPROVEN is a named debt excluded from takeable work. selftest 18->25.",
- "round_r2408_next": "bank is dry (24 answered / 2 blocked / 0 takeable): author the next card (bench_power gate first, no duplicate of an answered card -- now reliable). S6 chain tail 113/453 via Tools/s6_chain_resume.py in <=230s slices.",
- "r2409": "etf_book_era_capacity: check() re-derived only its own rows, so the face quoted 2026-12-01 under a 2026-12-02 header for rounds; the freshness leg existed (L8/L8b) but was never called, and its anchor was a run-time snapshot. Now check() calls it against the gate bar read off disk NOW (fail-closed). selftest 22->24 (L15 stale negative control, L16 fresh positive), live negative/positive runs rc3/rc0, face repriced 12-01->12-02, page rebuilt, section_bars off 5->1 (width_fit is by design).",
- "section_bars_note": "r2409: off 5 -> 1 (width_fit 2026-11-11 = ticket_row pricing input, by design); unknown 3 = sources/authority/fleet (no bar by design)",
- "smoke_r2412": {
-  "pid": 83692,
-  "legs": 832,
-  "pass": 831,
-  "fail": 1,
-  "failed": [
-   "product: etf_book_supply_gate_decision (verdict re-derived from receipts)"
-  ],
-  "state": "finished",
-  "elapsed_s": 838.7,
-  "ts": "2026-12-03T07:36:04",
-  "repair": "STALE on moved ticket_permission -> run -> --check CHECK OK 10/10 rc0 at 07:33",
-  "note": "the four reds from r2411 are green here: three legs PASS, the fourth is the one repaired this round"
- },
- "smoke_reuse_probe_face": {
-  "tool": "Tools/smoke_reuse_probe.py",
-  "selftest": "6/6 PASS",
-  "live": "SMOKE_RUNNING rc1 at 321/322 legs while the suite ran",
-  "wired": "Tools/iteration_prompt.txt S1 clause (r2412)",
-  "smoke_leg": "product: smoke reuse probe (an in-flight suite is reused, not restarted)"
- },
- "contention_r2412": {
-  "probe": "Tools/repo_write_contention.py --lookback-min 45",
-  "rc": 0,
-  "verdict": "CLEAN",
-  "why": "fewer than two codely hosts alive; this round IS the loop-launched round (parent pid 98248 = iteration_loop.ps1)",
-  "evidence": "results/_repo_write_contention.bm-c.json"
- },
- "orphan_python_faces_r2412": 0,
- "d19_r2412": {
-  "decisions": {
-   "bytes": 250586,
-   "sha16": "79e3083b85c130b8",
-   "match": true
-  },
-  "orders": {
-   "bytes": 119454,
-   "sha16": "d4b7304f0461a158",
-   "match": true
-  },
-  "fleet_orders": {
-   "files": 119,
-   "acks": 337,
-   "unacked": 0
-  },
-  "action": "zero"
- },
- "chain_r2412": {
-  "command": "Tools/s6_chain_bmc.py --round 2412 --all",
-  "pid": 84136,
-  "started": "2026-12-03T07:43",
-  "stopped": "2026-12-03T08:13 (round budget; killed at a leg boundary, 0 nonzero)",
-  "legs_done": 128,
-  "legs_total": 453,
-  "nonzero": 1,
-  "slow_legs_observed": {
-   "etf_sign_pit": 71.0,
-   "etf_book_spanning": 62.5,
-   "etf_sign_stability": 61.8,
-   "etf_sign_enum": 60.1,
-   "book_pair_weight_rule": 57.5
-  },
-  "refreshed": "118 faces staged+committed (ed83e83b0e); book_pair family 6/6 +refresh, futures overlay family, etf_book open_slicing/exit_liquidity/forced_hold/min_capital/entry_gate/return_regime refreshed",
-  "next_round": "re-run --all: already-refreshed legs will check OK (r1850 contract pays run only on STALE), so the next pass advances past 125 cheaply; slowest clusters are etf_sign_* (60-71s each)",
-  "closeout_note": "the chain inherited this session's job object, so it could not outlive the round; killed explicitly rather than left as a reparented orphan (the r2411 failure this round's probe now detects for smokes)",
-  "nonzero_detail": "leg 126 etf_book_underwater rc=4294967295 (-1): the leg was in flight when this round killed the chain tree at its budget boundary. Re-checked after the kill: etf_book_underwater.py --check -> 'check OK (DESCRIPTIVE, cutoff 2026-12-02)' rc0. This is a kill artifact, not a defect -- a later round must not chase it.",
-  "legs_after_kill": "126 underwater (killed) -> 127 lookahead_write rc0 -> 128 lookahead rc0, then the tree died"
- },
- "r2416": {
-  "verdict": "green",
-  "product": "CEO one-pager LIVE-2026-12-03 regenerated; four standing legs green",
-  "chain": "NOT advanced -- s6_chain_resume rc3 NO_FULL_CHAIN_START; full --all needs 20-30min > 10min window",
-  "next": "add a bounded entry s6_chain_bmc.py --round N --max-legs K so a full-chain start fits a 10-min window"
- },
- "r2420": {
-  "verdict": "green",
-  "product": "CEO one-pager LIVE-2026-12-03 repriced off fresher faces (ticket 11:04, carry_risk 12:24, basis_timing 11:51) and the S6 chain advanced legs 9-46 (38 legs, all rc0, idx_fut family refreshed)",
-  "smoke": "adopted the 11:26 suite (833 legs, 2 reds) and verified both red legs green by direct recomputation: gpu_face.audit=[] , leg_toll_ladder=(True, ORDERING_NEVER_CLEARS_ITS_BAND) -- fixes came from r2418/r2419; full suite NOT re-run",
-  "chain": "Tools/s6_chain_resume.py run --round 2419 --budget-sec 300 -> legs 9..46 done rc0 (mean ~5.3s), killed at the 5-min tool cutoff; 46/453 done for that run, next slice resumes at idx_fut_basis_wait",
-  "next": "resume round 2419 at leg 47 (window 15 min after last leg); page repriced after every chain slice so its quoted generated stamps match the faces"
- }
+ "通过_r2363": "machine.json=bm-c · contention rc=3 CONTENTION (peer host alive, peer-only shared writes) -> new-file faces only. PRODUCT: limitup_broken_board_overnight -- the limit-up overnight edge is priced by the seal itself. 342,923 touched-limit events (cutoff 2026-11-30): sealed (closed at the limit, needs a queue fill) 222,704 events / 7,049 dates, net W1 (buy close, sell next open) +1.67% t=62.9, +1.15% at 3x cost; broken (touched but closed below, fully buyable at the close) 120,219 events / 7,410 dates, net W1 -1.16% t=-59.4 (-1.68% at 3x) and negative in every year 2015-2026 and in all three fade-depth buckets; control (non-touched, equal weight) -0.31%. So 35.1% of all touched-limit events are buyable at the close and they systematically lose -- r2361's f* bar is not a measurement problem, it is the price of the state 'sealed'. Side finding, printed not promoted: the broken board's NEXT-SESSION window (buy open t+1, sell close t+1) is +0.47% t=14.8 vs control +0.14%, i.e. the buyable coin is the opposite window -- no capacity, turnover, ST or tick study yet. Contamination measured, not hidden: sealed rows closing >2pp above the band (resumptions / no-limit days) are counted and priced separately in the face. Panel freshness checked against the collector (settled exp 2026-11-30 == cache cutoff) not against the cache itself. Evidence: selftest 9/9 (incl. a negative control that a strong sealed cohort cannot upgrade a negative broken one), run rc0, check rc0, hand-edited page digit -> CHECK FAILED then restored rc0. NOT done: no S6 chain leg, no smoke leg, no CEO page section, no methodology card (all shared faces, CONTENTION); full smoke not run (~950s) so no red-count claim; S6 chain left to the in-flight runner (r2342 resume tool) to avoid double-spend."
 }

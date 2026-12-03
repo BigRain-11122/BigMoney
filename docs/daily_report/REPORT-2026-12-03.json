@@ -1,6 +1,6 @@
 {
  "report_date": "2026-12-03",
- "generated_at": "2026-12-03 10:23:17",
+ "generated_at": "2026-12-03 13:39:41",
  "combat": {
   "paper_summary": {
    "traders": 6,
@@ -294,22 +294,22 @@
   "md_link": "../live_usage/LIVE-2026-12-03.md"
  },
  "rd": {
-  "commits_24h": 82,
-  "result_jsons_landed_24h": 417,
+  "commits_24h": 84,
+  "result_jsons_landed_24h": 416,
   "digests_landed_24h": 0,
-  "prereg_md_touched_24h": 180,
+  "prereg_md_touched_24h": 171,
   "compute_audit_latest": {
-   "ts": "2026-12-03 10:17:43",
-   "py_cpu_pct": 5.0,
+   "ts": "2026-12-03 13:38:14",
+   "py_cpu_pct": 0.0,
    "flags": [
     "pool_starvation",
     "supply_floor"
    ],
    "verdict": "FLAG:pool_starvation,supply_floor"
   },
-  "watermark_verdict": "insufficient_history",
+  "watermark_verdict": "py_low_board_clear",
   "pool_keys_n": 6,
-  "batch_in_flight": true
+  "batch_in_flight": false
  },
  "decisions_tail": [
   "- 2026-09-26 09:32 · T-74 市场时钟组合=六层既有件集成（v3 政体×热度复合×三军名册×选股面×仓位帽），零新策略族 · 理由=O-0932 CEO 令+反重复铁律（收敛声明入票） · 指针=research/MARKET_CLOCK_COMBO.md s0 v1.0",
@@ -829,53 +829,13 @@
     "supply_why": null
    },
    "bm-c": {
-    "latest_ts": "2026-12-03 10:17:43",
-    "py_pct": 5.0,
-    "cpu_pct": 29.0,
+    "latest_ts": "2026-12-03 13:38:14",
+    "py_pct": 0.0,
+    "cpu_pct": 28.0,
     "ready": 0,
-    "streak_min": 183.7,
+    "streak_min": 384.2,
     "verdict": "FLAG:pool_starvation,supply_floor",
     "py_series_tail": [
-     [
-      "14:47",
-      0.6
-     ],
-     [
-      "15:39",
-      1.3
-     ],
-     [
-      "18:15",
-      0.0
-     ],
-     [
-      "00:39",
-      9.9
-     ],
-     [
-      "04:22",
-      4.9
-     ],
-     [
-      "05:19",
-      4.9
-     ],
-     [
-      "05:49",
-      4.9
-     ],
-     [
-      "06:05",
-      79.8
-     ],
-     [
-      "07:14",
-      4.9
-     ],
-     [
-      "07:37",
-      5.0
-     ],
      [
       "10:02",
       4.9
@@ -883,13 +843,53 @@
      [
       "10:17",
       5.0
+     ],
+     [
+      "10:25",
+      5.2
+     ],
+     [
+      "11:29",
+      5.0
+     ],
+     [
+      "11:49",
+      0.1
+     ],
+     [
+      "11:56",
+      4.5
+     ],
+     [
+      "12:05",
+      5.3
+     ],
+     [
+      "12:54",
+      7.3
+     ],
+     [
+      "12:55",
+      0.4
+     ],
+     [
+      "13:22",
+      0.1
+     ],
+     [
+      "13:24",
+      0.1
+     ],
+     [
+      "13:38",
+      0.0
      ]
     ],
-    "today_samples": 9,
+    "today_samples": 19,
     "today_floor_ok": 0,
     "today_sla_flags": 0,
     "today_supply_gap_flags": 0,
-    "own_samples": 186,
+    "own_samples": 189,
     "unattributed_samples": 0,
     "latest_attributed": true,
     "lane_machine": "bm-c",
@@ -1059,8 +1059,8 @@
     "audit_window": {
      "readable": true,
      "window_min": 60.0,
-     "audit_batches": 2,
-     "audit_ts": "2026-12-03 10:17:43"
+     "audit_batches": 0,
+     "audit_ts": "2026-12-03 13:38:14"
     }
    }
   },
@@ -1895,7 +1895,7 @@
  },
  "lane_authority": {
   "present": true,
-  "as_of": "2026-12-03T10:19:02",
+  "as_of": "2026-12-03T13:24:16",
   "verdict": "all_fresh",
   "observer": "bm-c",
   "sentence": "以本机 bm-c 的盘为基准：15 条在役车道的数字全都落在本机盘上，其中 15 条有署名可核实。",
@@ -1932,7 +1932,7 @@
  },
  "lane_window": {
   "present": true,
-  "as_of": "2026-12-03T10:19:02",
+  "as_of": "2026-12-03T13:24:16",
   "n": 2,
   "windows": [
    {
@@ -1981,12 +1981,12 @@
    "unexplained_low_min": 110.0
   },
   "open_gap": {
-   "gap_high_min": 342.1,
-   "gap_low_min": 342.1,
+   "gap_high_min": 527.3,
+   "gap_low_min": 527.3,
    "quiet_window_min": 0.0,
    "since": "2026-12-03T04:37",
-   "unexplained_high_min": 342.1,
-   "unexplained_low_min": 342.1
+   "unexplained_high_min": 527.3,
+   "unexplained_low_min": 527.3
   },
   "gaps_over_threshold": [
    {
@@ -2009,7 +2009,7 @@
    }
   ],
   "evidence_cutoff": "2026-12-03",
-  "generated": "2026-12-03T10:19:08",
+  "generated": "2026-12-03T13:24:19",
   "silence_verdict": "OPEN_SILENCE",
   "lane_tasks": {
    "absent": [],
@@ -2030,7 +2030,7 @@
    "verdict": "LANE_ENABLED",
    "why": "every probeable lane task is switched on; the silence (if any) is not a switch"
   },
-  "sentence": "bm-c：窗内 43 轮 / 3 天，相邻间隔中位数 17.0 分钟，超过 90 分钟且无解释的空档 2 处；最长静默 2026-12-03T02:35 → 2026-12-03T04:25（110.0–110.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-03T04:37 起（未解释 342.1–342.1 分钟）。"
+  "sentence": "bm-c：窗内 43 轮 / 3 天，相邻间隔中位数 17.0 分钟，超过 90 分钟且无解释的空档 2 处；最长静默 2026-12-03T02:35 → 2026-12-03T04:25（110.0–110.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-03T04:37 起（未解释 527.3–527.3 分钟）。"
  },
  "cap_vs_book": {
   "status": "ok",
