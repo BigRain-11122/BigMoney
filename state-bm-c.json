@@ -1,9 +1,9 @@
 {
  "?λ": "healthy",
- "CEO 三行": "当前活＝S6 链 2412 跑到 125/453 腿（0 失败），118 张面已刷新提交；本轮把「上一张冒烟还在跑就复用、禁重起」做成探针焊进轮首 S1｜最近实物＝K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\smoke_reuse_probe.py（07:31·selftest 6/6）+ 全量冒烟 831/832（07:36）+ 链刷新面 118 张（commit ed83e83b0e·08:1x）｜下个里程碑＝下轮用新 S1 条款跑通一轮并接力链剩余腿（窗 ≤48h）",
+ "CEO 三行": "当前活＝S6 链 2412 跑到 128/453 腿（127 绿 + 1 条本窗收编所致的 kill artifact，已复核健康），118 张面已刷新提交；本轮把「上一张冒烟还在跑就复用、禁重起」做成探针焊进轮首 S1｜最近实物＝K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\smoke_reuse_probe.py（07:31·selftest 6/6）+ 全量冒烟 831/832（07:36）+ 链刷新面 118 张（commit ed83e83b0e·08:1x）｜下个里程碑＝下轮用新 S1 条款跑通一轮并接力链剩余腿（窗 ≤48h）",
  "active_lane": "engineering: ETF book faces x CEO page",
- "activity": "r2412: smoke-reuse probe wired into S1; full smoke 831/832 (one STALE repaired); S6 chain 125/453 legs, 0 red, 118 faces committed",
- "activity_now": "r2412: smoke-reuse probe wired into S1; full smoke 831/832 (one STALE repaired); S6 chain 125/453 legs, 0 red, 118 faces committed",
+ "activity": "r2412: smoke-reuse probe wired into S1; full smoke 831/832 (one STALE repaired); S6 chain 128 legs (127 rc0 + 1 kill artifact), 118 faces committed",
+ "activity_now": "r2412: smoke-reuse probe wired into S1; full smoke 831/832 (one STALE repaired); S6 chain 128 legs (127 rc0 + 1 kill artifact), 118 faces committed",
  "activity_now_round": 2412,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
@@ -3169,9 +3169,9 @@
   "pid": 84136,
   "started": "2026-12-03T07:43",
   "stopped": "2026-12-03T08:13 (round budget; killed at a leg boundary, 0 nonzero)",
-  "legs_done": 125,
+  "legs_done": 128,
   "legs_total": 453,
-  "nonzero": 0,
+  "nonzero": 1,
   "slow_legs_observed": {
    "etf_sign_pit": 71.0,
    "etf_book_spanning": 62.5,
@@ -3181,6 +3181,8 @@
   },
   "refreshed": "118 faces staged+committed (ed83e83b0e); book_pair family 6/6 +refresh, futures overlay family, etf_book open_slicing/exit_liquidity/forced_hold/min_capital/entry_gate/return_regime refreshed",
   "next_round": "re-run --all: already-refreshed legs will check OK (r1850 contract pays run only on STALE), so the next pass advances past 125 cheaply; slowest clusters are etf_sign_* (60-71s each)",
-  "closeout_note": "the chain inherited this session's job object, so it could not outlive the round; killed explicitly rather than left as a reparented orphan (the r2411 failure this round's probe now detects for smokes)"
+  "closeout_note": "the chain inherited this session's job object, so it could not outlive the round; killed explicitly rather than left as a reparented orphan (the r2411 failure this round's probe now detects for smokes)",
+  "nonzero_detail": "leg 126 etf_book_underwater rc=4294967295 (-1): the leg was in flight when this round killed the chain tree at its budget boundary. Re-checked after the kill: etf_book_underwater.py --check -> 'check OK (DESCRIPTIVE, cutoff 2026-12-02)' rc0. This is a kill artifact, not a defect -- a later round must not chase it.",
+  "legs_after_kill": "126 underwater (killed) -> 127 lookahead_write rc0 -> 128 lookahead rc0, then the tree died"
  }
 }

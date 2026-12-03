@@ -5681,3 +5681,5 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 **本地未达 origin commit 数=0**（三次 push 后 origin/main==HEAD，self-证）。**孤儿面=0**（py_faces=2→冒烟与链，两者均被显式收口；收口后 python 面只剩 ComfyUI 与本报等待脚本）。同宿主竞争探针 rc0 CLEAN（本会话即循环器 pid 98248 起的这一轮，唯一执行体）。D-19：decisions.md 250,586B/79e3083b、orders.md 119,454B/d4b7304f 均与自持水位一致；fleet/orders 119 件 vs ack 337 → unacked 0。
 
 **下轮指针**：①链接力——重跑 `--all`，已刷新的腿会 check OK（r1850 契约只在 STALE 时付 run），所以超过 125 位是便宜的；最慢簇是 `etf_sign_*` 四条（60-71s each）与 book_pair 族（42-57s）；②`CODELY.md` 现在 49,997B（距 50KB 硬线 3 字节），下次 append 前必须先热冷整编（D-20260925-01④）——本轮探针判例只写在轮报告与 state，未入 CODELY；③新探针只有冒烟腿，**没有 S6 链腿**（`Tools/s6_chain_bmc.py` 是共享面，本轮链在飞未改），下个无竞争窗补一条零网络零计算的 check 腿。
+
+**收口勘误（r2412·08:4x）**：本行初稿写「125/453 腿、0 失败」，实际 `results/_s6chain_progress.bm-c.jsonl` 记 **128 条 leg_done**——杀链后它又走完 126/127/128 三条。其中 **leg 126 `etf_book_underwater` rc=4294967295（-1）= 本窗主动收编时该腿正在跑**，不是缺陷；收编后复核 `etf_book_underwater.py --check` → `check OK (DESCRIPTIVE, cutoff 2026-12-02)` rc0。**坑律（下一轮必读）**：读链结果时 rc=-1/4294967295 必须先问「是不是我在腿中途杀的」——kill artifact 与真实失败混在同一张进度面里，直接当红追会白跑一条 30-314s 的慢腿；判据=同一腿收编后单跑 `--check` 的 rc。
