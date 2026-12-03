@@ -1984,7 +1984,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2436,
+ "round_no": 2437,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3239,5 +3239,9 @@
  "本轮_2434": "S1 SMOKE_STALE_STAMP -> launched detached full smoke (pythonw Tools/run_smoke_detached.py, pid 83892, results/_smoke_r2434.out.txt); in flight at closeout, 2 STALE reds seen so far: etf_book_derisk_rule + etf_book_late_sheet_price ('panel moved under this face'); CEO page LIVE-2026-12-03 re-derived 20:01:33 -> honestly prints the ETF book panel is 1 session behind (priced 12-02 vs ref 12-03); probed update_etf_wide --limit 25: appended nothing (no 12-03 rows from source), no tmp leftovers",
  "记账_r2434": "S0 fetch behind=0/ahead=0; contention rc0 PEER_IDLE_ALIVE (peer pid 73080 idle, 0 repo writers); orphan=1 (Tools/selfmedia/mv_loop.py pid 13068, other lane, report-only); ceo_live_usage regen 8s OK",
  "s6_note_r2434": "S6 chain NOT run this round (round already over budget after the detached smoke launch + ETF panel probe); next round resumes from the 119-leg pointer with --budget-sec=240",
- "smoke_note_r2434": "detached pid 83892 started 20:00:55; collect results/_smoke_r2434.out.txt next round; note that piping the suite through Select-Object -First N kills it (repeated r1005 pitfall this window)"
+ "smoke_note_r2434": "detached pid 83892 started 20:00:55; collect results/_smoke_r2434.out.txt next round; note that piping the suite through Select-Object -First N kills it (repeated r1005 pitfall this window)",
+ "prev_round": 2436,
+ "本轮_2437": "S1 smoke (r2436-launched, finished 00:16:51) 833 legs / 793 pass / 40 fail -> fixed the STALE family: 10 book faces repriced to the 2026-12-03 bar (supply_gate_decision, permission_vs_size, capacity_ticket, do_or_wait, ticket_band, cash_roll_today, swap_trigger, swap_toll, label_census, day_delta) + two classifiers (sibling_gap: last_date behind its own panel = STALE not defect; phase_atlas_arms: ticket re-issued on a newer bar with equal 2x2 = re-snapshot) + CEO page LIVE-2026-12-04 re-derived. All ten --check rc0.",
+ "记账_r2437": "orphans=2 (report only); contention rc0 CLEAN single host; push recovered 4 stranded commits + this one (9ac8e32973..4e864062f6, 0 behind/0 ahead)",
+ "未验证_r2437": "full smoke not rerun after the repricing (each fixed face has its own --check rc0 instead); CEO page selftest still 3 reds (r1825 bar-count-date, r2218 stop-rule / 不提示) - next round P0; S6 chain resume refused rc3 (dead runner leg 4.8 min old, 15-min window) so 365 legs still pending"
 }
