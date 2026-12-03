@@ -18572,3 +18572,11 @@ results/ths_panel_landing.json。
 - 正法三条：①补零档分支 `n_clear == 0 -> ORDERING_NEVER_CLEARS_ITS_BAND`（buffer ladder 一直有这条 `BUFFER_HAS_NO_ORDERING_EFFECT`，toll 这把尺只是漏了）；②statement 为新 verdict 单独说话，禁借占位数字（r2226 同族：空失败集不许印成「唯一没过的是 <空>」）；③两条消费腿各自加同名重算约束（`clears_band` 全 false 且 `spread_pp[0] <= band_pp[0]`），并用负控证明它会红（改一个 clears 位、把一个 spread 抬过带）。
 - 实锚：selftest 38→41 腿 PASS；`--check` rc0；`Tools/s6_chain_bmc.py --only=etf_book_atlas_toll_ladder,gpu_face` 两腿 rc0；正控 OK，三条负控全红。
 - How：看到「判词有名字、数字是 None 或 0」的组合，先问这个判词有没有零档分支——同族的另一把尺通常已经把答案写好了，缺的那条不是新机制，是漏接。
+
+## E-20261203-r2430 午休长度写错 30 分钟，整个下午的块被挪到上午尾巴上，相邻块统计全线失真
+
+- 症状：`scripts/minute_intraday_reversal_screen.py` 把 A 股午休当成 120 分钟（11:30→13:00 实际是 90）。`traded = wall - 120 - 570` 让 13:01 落在第 91 个交易分钟，与上午 11:01 共用同一个槽位键，于是**整个下午半场覆盖了上午尾巴**，而 15:00 落在第 210 分钟，最后两块永远空着。后果不是「少了两根 bar」，是「相邻块」里有相当一部分根本不相邻。
+- 证据链：修前 15 分钟池化 `corr=+0.1022 t=6.22 rev_gross=-1.63bp n=3666`；修后同一张面 `corr=+0.0821 t=5.18 rev_gross=-1.06bp n=3948`——符号方向没变（判词仍是 NO_EDGE_AFTER_COST），但每一个被引用的数字都移动了，且天数从 50 变成另一种切分。抓出来的方式不是看结论，是查原始时间戳：`data/minute_feed/510300.csv` 某日 `11:29` 与 `13:01` 两行映射到同一槽位。
+- 同时修掉的第二枚（同族）：`if len(slots) < n_blocks - 1: continue` 会接受**中间缺块**的日子，`[slots[k] for k in sorted(slots)]` 于是把槽 0 与槽 2 当成相邻块。改成连续性断言 `keys[-1]-keys[0]+1 == len(keys)`，缺块日整日丢弃。
+- 正法：午休写 90；收盘 bar 保留（`traded == SESSION_MINUTES` 是第 240 个交易分钟，不是越界）；槽位用 `(traded-1)//block_min` 并把 240 钳到最后一槽；自检加四条对齐腿（09:31→1 / 11:29→119 / 13:01→121 / 15:00→240，且下午必须严格晚于上午）。
+- How：任何「把墙上时钟压成连续交易分钟」的映射，先用两个已知点做断言（上午最后一分钟、下午第一分钟），再看它们是不是落在同一槽位。这类错误不会让程序报错，只会让所有结论安静地偏移半小时。

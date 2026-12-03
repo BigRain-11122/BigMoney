@@ -42,9 +42,16 @@ OUT_MD = os.path.join(ROOT, "research", "MINUTE-INTRADAY-REVERSAL-SCREEN.md")
 SESSION_START_MIN = 9 * 60 + 30
 SESSION_MINUTES = 240          # 09:30-11:30 + 13:00-15:00 == 240 traded minutes
 PM_OPEN_MIN = 13 * 60          # 13:00 wall clock
-A_SHARE_LUNCH = 120            # minutes of the lunch break (11:30 -> 13:00)
+A_SHARE_LUNCH = 90             # 11:30 -> 13:00 is 90 wall minutes. r2430 fix: with 120 every
+                               # afternoon bar landed 30 minutes early, so 13:01 shared a traded
+                               # slot with 11:01 and the whole PM half overwrote the AM tail.
 PERMUTATIONS = 1000
 SEED = 20261203
+
+
+def traded_minute(wall: int) -> int:
+    """Map a wall-clock minute-of-day to the traded minute index (09:31 -> 1, 15:00 -> 240)."""
+    return wall - SESSION_START_MIN - (A_SHARE_LUNCH if wall >= PM_OPEN_MIN else 0)
 
 
 def load_blocks(path: str, block_min: int) -> dict[str, list[float]]:
@@ -65,13 +72,9 @@ def load_blocks(path: str, block_min: int) -> dict[str, list[float]]:
             day, _, clock = stamp.partition(" ")
             hh, mm = clock.split(":")[:2]
             wall = int(hh) * 60 + int(mm)
-            if wall >= PM_OPEN_MIN:             # 13:00 -> compress lunch out
-                traded = wall - A_SHARE_LUNCH
-            else:
-                traded = wall
-            traded -= SESSION_START_MIN
-            if traded < 0 or traded >= SESSION_MINUTES:
-                continue
+            traded = traded_minute(wall)
+            if traded < 0 or traded > SESSION_MINUTES:
+                continue                    # keep the 15:00 close: it *is* traded minute 240
             try:
                 close = float(parts[idx["close"]])
             except ValueError:
@@ -79,15 +82,21 @@ def load_blocks(path: str, block_min: int) -> dict[str, list[float]]:
             days.setdefault(day, []).append((traded, close))
 
     blocks: dict[str, list[float]] = {}
+    n_blocks = SESSION_MINUTES // block_min
     for day, rows in days.items():
         rows.sort()
         slots: dict[int, float] = {}
         for traded, close in rows:
-            slots[traded // block_min] = close        # last print wins in the slot
-        n_blocks = SESSION_MINUTES // block_min
+            # a bar stamped at traded minute t covers (t-1, t]; 15:00 = 240 -> last slot
+            slot = min((max(traded, 1) - 1) // block_min, n_blocks - 1)
+            slots[slot] = close             # last print wins in the slot
         if len(slots) < n_blocks - 1:
             continue                    # keep only days that are effectively complete
-        blocks[day] = [slots[k] for k in sorted(slots)]
+        keys = sorted(slots)
+        if keys[-1] - keys[0] + 1 != len(keys):
+            continue    # r2430: a missing middle slot makes two non-adjacent blocks look
+                        # adjacent, which inflates every "next block" statistic
+        blocks[day] = [slots[k] for k in keys]
     return blocks
 
 
@@ -335,7 +344,15 @@ def _write_md(payload: dict) -> None:
 
 
 def selftest() -> int:
-    """Three synthetic days where the next block is always the mirror of the last."""
+    """Session alignment + three synthetic days where the next block mirrors the last."""
+    # r2430: the lunch break is 90 wall minutes. 09:31 -> 1, 11:29 -> 119, 13:01 -> 121,
+    # 15:00 -> 240. With the old 120 the PM half collided with the AM tail.
+    assert traded_minute(9 * 60 + 31) == 1, traded_minute(9 * 60 + 31)
+    assert traded_minute(11 * 60 + 29) == 119, traded_minute(11 * 60 + 29)
+    assert traded_minute(13 * 60 + 1) == 121, traded_minute(13 * 60 + 1)
+    assert traded_minute(15 * 60) == 240, traded_minute(15 * 60)
+    assert traded_minute(13 * 60 + 1) > traded_minute(11 * 60 + 29) + 1, "PM must not collide with AM"
+
     day = [1.0, 1.01, 1.0, 1.01, 1.0, 1.01, 1.0, 1.01]
     blocks = {f"d{i}": list(day) for i in range(20)}
     x, y = pairs_from(blocks)

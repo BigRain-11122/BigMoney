@@ -6128,3 +6128,4 @@ watermark verdict=绿（red=false）；孤儿面=0；repo_write_contention=CLEAN
 
 **补记（同轮收尾·守卫面）**：pre-commit 爪缺失已按 Tools\register_precommit_claw.ps1 重装（installed）。首次 commit 被爪拦下——心跳里我自造的 GPU空闲VRAM 中文键探针无法复述（r1413 失主面），已改走 Tools\gpu_face.py apply 写规范键并删除自造句，**未走 --no-verify**。
 egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务留在默认 principal，与上轮同（非会话可修，需管理员提权）。
+| 2026-12-03T17:29+08:00 | 2430 | 分钟档日内动量卡判决 NO_EDGE_AFTER_COST（4 块长x3 门槛网格）；同窗发现并修掉分钟面板午休长度错误（120->90 分钟，整个下午半场曾覆盖上午尾巴）+ 缺块连续性断言；重跑反转筛查（corr 0.1022->0.0821, t 6.22->5.18, n 3666->3948），判词不变但全部读数移动 | results/minute_intraday_momentum_payoff.json + research/MINUTE-INTRADAY-MOMENTUM-PAYOFF.md；selftest 4/4（含纯漂移 7.86bp->adj -0.08 守卫）；reversal selftest 含 4 条午休对齐腿；METHODOLOGY_ASSETS E-20261203-r2430 | 下轮：把 60 分钟臂的口径依赖接进 WORK-BANK 判词 |
