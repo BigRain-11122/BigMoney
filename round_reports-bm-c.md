@@ -6174,3 +6174,4 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - 本地未达 origin commit 数：见下方 commit 后复核。
 
 | 2026-12-03T19:44:21+08:00 | 2433 | 跨境（QDII）腿从「权益」档里拆出来单独立档：三臂同格对照显示这本书的钱仍是境内选股（毛利 91.4%），跨境腿只贡献 +1.02pp/年与 0.076 夏普，份量 8.6% 不够立论 | `results/etf_book_crossborder_split.json`（--check rc0）+`research/BENCH-ETF-BOOK-CROSSBORDER.md`+`scripts/etf_book_crossborder_split.py`（selftest 16/16） | 下轮：干净窗把这张已答题登记进 WORK-BANK/BENCH-QUEUE，让 STARVING 解冻 |
+- 收尾实测：本地未达 origin commit 数=0（9d9dc27553..e1ca32fe15 推送后 fetch+ls-tree，三件新文件均在 origin）；D-19 decisions sha256=79e3083b… 与 state 水位逐位相等（零新决策行，零动作）；fleet/orders 119 件全在 orders_ack 内（零未回执）；S6 链本轮按 r1907 让路未跑（同树另一宿主在写共享面）。
