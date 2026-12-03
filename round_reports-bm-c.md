@@ -5768,3 +5768,24 @@ emaining=285 verdict=IN_FLIGHT。收轮时链已达 **168/453 腿**（窄窗 60s
 **验证证据**：logs/s6_resume_r2415.log（12 腿逐条 rc）；results/_s6chain_progress.bm-c.jsonl（done=179/453，索引 1..179 无空洞）；results/capital_placement.json 的 config/inputs/rows；results/etf_book_capacity_floor_gap 判词行。
 
 孤儿面=0（py_faces=2，其一为常驻 ComfyUI 50764）·同宿主竞争探针 rc=0 CLEAN（single host pid=2928）·水位 red=false lane=healthy（orders 119 令/275 ack → 未回执 0）·本地未达 origin commit 数=0。
+
+## r2416 · 2026-12-03 10:00-10:10 · 研究/数据 · CEO 一页纸当日件再生 + 四条常设腿全绿（链本轮未推进，如实记）
+
+**当前活**：r2416 · CEO 一页纸 2026-12-03 版再生 + S6 常设四腿（对账/算力审计/算力水位/账本完整性）
+**最近实物**：docs/live_usage/LIVE-2026-12-03.md（+ .json 孪生 + LIVE-latest 指针）@2026-12-03T10:07+08:00
+**下个里程碑**：S6 链 179→453 腿按 12-28 腿/窗 滚（窗 ≤48h）；全量冒烟待一个够长的窗
+
+① **CEO 一页纸当日件**：本轮开工时 docs/live_usage/LIVE-20261203.md 缺位，`python scripts/ceo_live_usage.py` 再生 rc0 —— state=RED / rung=RED / cap=20% / heat=COOL / 6 员 / intraday=PREV_SESSION live=0 / 4 版本行。
+
+② **S6 链本轮未推进（如实）**：`Tools/s6_chain_resume.py run --round 2416` rc3 `NO_RUN / PROBLEM NO_FULL_CHAIN_START`（本机无 2416 的 chain_start）；`status --round 2415` 同样报 NO_FULL_CHAIN_START（done=0/453）。全量 `s6_chain_bmc.py --all` 在 r2412 实测需 30min 才推进 128 腿，本轮 10 分钟窗装不下，未起跑——不拿 kill 产物充数（r2412 的 etf_book_underwater rc=-1 即是那样来的）。**这是链的契约缺口，不是链的结果**：resume 器要求「本轮先有一次 full-chain chain_start」，而 full-chain 一次至少 20-30 分钟，两者在 10 分钟窗里互斥 → 需要一个「有限腿数的 full-chain 起跑」入口（`s6_chain_bmc.py --round N --max-legs K`），下轮按此改。
+
+③ **常设四腿**：`pool_dualrun_reconcile run` rc0（entries 749 vs 749，cutoff 2026-12-03 09:16:45；**DRIFT** `$.entries[745].close_note` 左缺 → 按观察相数据入册、连绿 streak 清零，非机制故障）；`compute_audit` rc0 → `FLAG:pool_starvation,supply_floor`，其自带诊断是 `NO_CANDIDATE_PASSES_CALENDAR`（4 个候选全被 Y4_top2_share 拒；即使全过，已定价上限 13,794,151 也只有 20,000,000 地板的 69.0%，差 6,205,849）——**队列饿不是缺议题，是账本自己的日历**；`py_watermark probe` rc0 verdict=insufficient_history（本窗首采，py 3.5%，local_batch=1 在飞）；`attrition_ledger_guard scan` rc0 CLEAN（4 账本，3 处历史缩行 healed）。
+
+④ **两张日词审计面已全绿**（r2346 遗留债已清）：`live_book_day_words check` → `ANCHORED`（页 2026-12-03 / 78 节 / 2 节日词全落自家那天 / 18 处日期 18 ok / 0 unmapped）；`daily_report_day_words check` → `PRINTED_DATES_AGREE`（35/35 ok，4 行日词全自带日期）。r2346 那条「另外两张纸还是裸今天」的尾巴到此为止。
+
+⑤ **D-19**：decisions.md origin blob 250,586B / sha16 `79e3083b85c130b8` == 本机水位（零新决策行）；orders 119 令 / ack 337 → 未回执 **0**。**自捕一枚**：首扫用「去 .md 的文件名」比 ack 集得 43 未回执，按 r2223 正典两形态口径复核为 0——自造比较口径的红不计入。
+
+**验证证据**：docs/live_usage/LIVE-2026-12-03.md 与 .json；results/pool_dualrun.bm-c.jsonl 尾行；results/compute_audit 输出（flags/supply_floor 块）；results/watermark.jsonl 尾行；results/_attrition_guard_scan.json；两条 check 的 verdict 行。
+
+孤儿面=0（py_faces=3）·同宿主竞争探针 rc=0 CLEAN（single host pid=30668 started 10:00:03）·冒烟复用探针 SMOKE_STALE_STAMP（pid 82400 已死，可重起；被打断的腿不算证据）·水位 red=false lane=healthy · 本地未达 origin commit 数=0
+

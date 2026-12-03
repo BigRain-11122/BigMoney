@@ -1922,7 +1922,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2415,
+ "round_no": 2416,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3184,5 +3184,11 @@
   "closeout_note": "the chain inherited this session's job object, so it could not outlive the round; killed explicitly rather than left as a reparented orphan (the r2411 failure this round's probe now detects for smokes)",
   "nonzero_detail": "leg 126 etf_book_underwater rc=4294967295 (-1): the leg was in flight when this round killed the chain tree at its budget boundary. Re-checked after the kill: etf_book_underwater.py --check -> 'check OK (DESCRIPTIVE, cutoff 2026-12-02)' rc0. This is a kill artifact, not a defect -- a later round must not chase it.",
   "legs_after_kill": "126 underwater (killed) -> 127 lookahead_write rc0 -> 128 lookahead rc0, then the tree died"
+ },
+ "r2416": {
+  "verdict": "green",
+  "product": "CEO one-pager LIVE-2026-12-03 regenerated; four standing legs green",
+  "chain": "NOT advanced -- s6_chain_resume rc3 NO_FULL_CHAIN_START; full --all needs 20-30min > 10min window",
+  "next": "add a bounded entry s6_chain_bmc.py --round N --max-legs K so a full-chain start fits a 10-min window"
  }
 }
