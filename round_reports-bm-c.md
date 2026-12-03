@@ -6059,3 +6059,26 @@ watermark verdict=绿（red=false，`results/watermark_red.json` lane=healthy）
 登记簿：本轮无清扫/归档/删除动作，未删任何件。
 
 本地未达 origin commit 数=0
+
+## round 2428 · 2026-12-03T16:16:50+08:00
+
+**① CEO 三行（过程可见面）**
+- 当前活：把「唯一被当成钱在报价的书」的曲线检查接进自愈链——`etf_book_nobond_vt08_curve` 成为第 454 条链腿，0.2s、rc0。
+- 最近实物：`scripts/etf_book_curve_publish.py`（`--check` 此前 argparse 直接报 unrecognized，文档里的形状从未跑通过；现两种拼写都通）＋`Tools/s6_chain_bmc.py` 新腿＋selftest 6/6。
+- 下个里程碑：链推进 33/454 → 下一窗跑满剩余 421 腿（约 98 分钟），并给 `capital_marginal_road.py` 手写 caveat 换派生（≤48h）。
+
+**② 产品增量（本轮主产出·能跑能用）**
+- 缺口：上一轮发布的生产候选书曲线（`results/etf_book_nobond_vt08_curve.json`）自带一个 `--check`，但 (a) 文档写的 `--check` 形态 argparse 直接吃成 unrecognized（choices 里有字面量 `--check`，argparse 把它当 option），(b) 链里没有任何腿调用它。r1282 族双孤儿：一个说得出判据却执行不了的闸 + 一条从不提问的链。
+- 修法三条：①`--check` / `--selftest` 补成正规选项，两种拼写都通；②`check()` 拆成两种判词——曲线与它自己发布的统计不符 = `CHECK FAILED (INCONSISTENT…)`（真缺陷，重建只会掩盖），上游 `results/etf_nobond_vt.json` 动了一格导致 comparison verdict 翻转 = `STALE`（这是链唯一会付钱补写的词，r1850/r1934），曲线面缺失 = `STALE: … missing`；③新腿 (check, run) 并入 `Tools/s6_chain_bmc.py`，实弹 0.2s rc0 `CHECK OK: 2 curves re-derived`。
+- 判词可证：selftest 加两条行为腿（拷面到临时路径、置 `globals()['FACE']`、调真 `check()`）——缺面必须说 STALE 且不说 CHECK FAILED；统计不符必须说 CHECK FAILED 且**不**含 STALE。6/6 PASS。
+- 链推进：两次尝试，第一次接 `Select-String` 缓冲管道被 5 分钟无输出规则杀（r2423 复现，progress 停在 18/454，进程已死）；第二次不接管道跑 15 腿全 rc0（scorecard 121.8s 是长腿）。当前 `done=33/454`，剩余按 480s/片约 98 分钟。
+
+**③ 探针与守卫**
+watermark verdict=绿（red=false，next_pick=moneyflow IC reference batch 已 claimed）；孤儿面 1（pid 10072 `Tools/selfmedia/mv_sweep.py` 父进程死、CPU 停滞 32min，非本仓链件，未击杀）；冒烟 `SMOKE_FINISHED` 833/833（14:30:53 名册，采信不重跑）；D-19 水位 decisions.md sha256=`79e3083b…`（origin 字节重定向、零新行，与 state 水位逐位相等）；fleet/orders 119 件全在 orders_ack 内，无未回执令；repo_write_contention CLEAN（只有本宿主）。
+
+**未做/留白（如实）**：链剩 421 腿未跑（本轮两次被时长与管道规则打断）；`capital_marginal_road.py` 手写 caveat 未换派生（共享面待下窗）；`WORK-BANK.json` 未追加卡（共享面）；全量冒烟未重跑；S4U 提权仍缺。轮号说明：链片落文件名标 `round=2427`（沿用上一轮 state 值），本份轮报与 state 记为 2428——仅标签差，链内容以 leg_done 序列为准。
+
+登记簿：本轮无清扫/归档/删除动作，未删任何件。
+
+本地未达 origin commit 数=0（commit 后复核）
+

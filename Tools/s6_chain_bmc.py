@@ -3265,6 +3265,17 @@ LEGS = [
     ("basis_timing_cash",
      ["python", "scripts/paper_basis_timing_cash.py", "check"],
      ["python", "scripts/paper_basis_timing_cash.py", "run"]),
+    # r2427: the one book the firm actually quotes as money -- the no-bond sleeve at
+    # an 8% vol target -- had its curve published on 15:52 yesterday, with a --check
+    # that nothing ever ran and a doc naming a flag argparse refused. Two r1282-class
+    # orphans in one file: a face whose stated gate could not execute, and a chain
+    # that never asked. The check is cheap (no engine, no panel -- it re-derives the
+    # published stats from the published curve), it speaks STALE only when the arm
+    # row it compares against moved (results/etf_nobond_vt.json, its own leg), and it
+    # keeps INCONSISTENT red because that one means the curve disagrees with itself.
+    ("etf_book_nobond_vt08_curve",
+     ["python", "scripts/etf_book_curve_publish.py", "--check"],
+     ["python", "scripts/etf_book_curve_publish.py", "run"]),
 ]
 
 

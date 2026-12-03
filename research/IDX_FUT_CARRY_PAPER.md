@@ -1,6 +1,6 @@
 # the carry sleeve, booked forward
 
-evidence cutoff: **2026-12-02** | contract bars to **2026-12-02** | generated 2026-12-03T13:44:12 | source judgement: `results/idx_fut_desk_sheet.json`
+evidence cutoff: **2026-12-02** | contract bars to **2026-12-02** | generated 2026-12-03T15:12:57 | source judgement: `results/idx_fut_desk_sheet.json`
 
 The two dates are printed because they are two dates: the ticket is judged on the continuous panel and the contract cache can lag it by a few sessions, so a ticket stamped with the judgement date is not a fill at that date.
 
@@ -71,7 +71,7 @@ Zero lots at this capital is the rule's answer, not a missing measurement: one h
 
 To open this book at all needs 1,170,281 CNY of capital (IM account). IC is 179,702 CNY short of its first lot (capital 1,000,000, gap 17.97%). IM is 170,281 CNY short of its first lot (capital 1,000,000, gap 17.03%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.
 
-Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-12-03T12:59:31+08:00, cutoff 2026-12-02), so a reader can see which pass it came from.
+Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-12-03T13:44:29+08:00, cutoff 2026-12-02), so a reader can see which pass it came from.
 
 | product | executable lots | desk lots withdrawn | forward paper lots (relabelled) | first rung (CNY) | gap at this capital (CNY) | capital those desk lots would need (CNY) |
 |---|---|---|---|---|---|---|

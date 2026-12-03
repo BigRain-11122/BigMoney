@@ -342,27 +342,40 @@ def check():
         with io.open(FACE, encoding="utf-8") as f:
             face = json.load(f)
     except (OSError, ValueError) as exc:
-        print("CHECK FAILED: curve face unreadable (%s)" % exc)
+        print("STALE: curve face missing or unreadable (%s)" % exc)
         return 3
-    problems = []
+    defects, stale = [], []
     for tag, curve in face.get("curves", {}).items():
         fresh = my_stats(curve["dates"], curve["levels"])
         for k in ("cagr", "vol", "sharpe", "maxdd", "worst_year", "neg_years"):
             if abs(float(fresh[k]) - float(curve["stats"][k])) > 1e-9:
-                problems.append("%s/%s: curve says %s, recomputed %s" % (
+                defects.append("%s/%s: curve says %s, recomputed %s" % (
                     tag, k, curve["stats"][k], fresh[k]))
-    # and the comparison block must still be what the numbers imply
+    # and the comparison block must still be what the numbers imply. A verdict
+    # that moved is NOT a defect in this file: the row it compares against lives
+    # in results/etf_nobond_vt.json and is re-derived by its own leg, so the only
+    # lawful repair is to re-publish from that row. It therefore says the word the
+    # chain pays for (r1850/r1934) -- a drift that does not name itself STALE is
+    # never self-healed, it just sits red until somebody loosens the assertion.
     pub_face, pub_row = published_block()
     if pub_row:
         cmp_now = compare(face["curves"]["lag0"]["stats"], pub_row)
         for k, v in cmp_now.items():
             old = face.get("comparison", {}).get(k, {})
             if old.get("verdict") != v["verdict"]:
-                problems.append("comparison/%s: was %s, now %s (input moved)" % (
-                    k, old.get("verdict"), v["verdict"]))
-    if problems:
-        print("CHECK FAILED")
-        for p in problems:
+                stale.append("comparison/%s: was %s, now %s (results/etf_nobond_vt.json moved)"
+                             % (k, old.get("verdict"), v["verdict"]))
+    if defects:
+        print("CHECK FAILED (INCONSISTENT: the curve on disk no longer re-derives its own "
+              "published stats; a rebuild would only hide it)")
+        for p in defects:
+            print("  " + p)
+        for p in stale:
+            print("  " + p)
+        return 3
+    if stale:
+        print("STALE: published face results/etf_nobond_vt.json moved under this curve")
+        for p in stale:
             print("  " + p)
         return 3
     print("CHECK OK: %d curves re-derived from the published curve alone" % len(face.get("curves", {})))
@@ -399,6 +412,45 @@ def selftest():
     legs.append(("compare stays quiet on equal, speaks on different",
                  quiet["cagr"]["verdict"] == "MATCH" and loud["cagr"]["verdict"] == "DISAGREE"))
 
+    # L5/L6: the two verdicts check() can return are not interchangeable, and the
+    # chain only pays a rebuild for one of them (r1850/r1934). A gate that cannot be
+    # told to say the right word is a gate that will sit red until somebody loosens it.
+    import contextlib
+    import shutil
+    import tempfile
+    saved_face = globals()["FACE"]
+    tmpdir = tempfile.mkdtemp(prefix="curvechk-")
+    try:
+        globals()["FACE"] = os.path.join(tmpdir, "absent.json")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc_missing = check()
+        out_missing = buf.getvalue()
+        legs.append(("a missing curve face says STALE (the repairable word), not CHECK FAILED",
+                     rc_missing == 3 and "STALE" in out_missing
+                     and "CHECK FAILED" not in out_missing))
+
+        d6 = ["2020-01-0%d" % i for i in range(1, 6)]
+        bad = {"curves": {"lag0": {"dates": d6,
+                                   "levels": [1.0, 1.01, 0.99, 1.02, 1.03],
+                                   "stats": {"cagr": 0.99, "vol": 0.99, "sharpe": 9.9,
+                                             "maxdd": -0.99, "worst_year": 0.99,
+                                             "neg_years": 7}}},
+               "comparison": {}}
+        p6 = os.path.join(tmpdir, "bad.json")
+        with io.open(p6, "w", encoding="utf-8") as f:
+            json.dump(bad, f)
+        globals()["FACE"] = p6
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc_bad = check()
+        out_bad = buf.getvalue()
+        legs.append(("a curve that disagrees with its own stats says CHECK FAILED, never STALE",
+                     rc_bad == 3 and "CHECK FAILED" in out_bad and "STALE" not in out_bad))
+    finally:
+        globals()["FACE"] = saved_face
+        shutil.rmtree(tmpdir, ignore_errors=True)
+
     ok = True
     for name, passed in legs:
         print(("PASS  " if passed else "FAIL  ") + name)
@@ -421,12 +473,20 @@ def _write_json(path, obj):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    # r2427: the shapes block above names `--check`, and argparse reads a leading
+    # `--` as an option, so the documented form died with "unrecognized arguments"
+    # while the chain (which names the same flag) had not been wired yet. Both
+    # spellings now work: the bare subcommand and the flag the doc promises.
     ap.add_argument("cmd", nargs="?", default="run",
-                    choices=("run", "check", "--check", "selftest", "--selftest"))
+                    choices=("run", "check", "selftest"))
+    ap.add_argument("--check", dest="check_flag", action="store_true",
+                    help="same as the `check` subcommand")
+    ap.add_argument("--selftest", dest="selftest_flag", action="store_true",
+                    help="same as the `selftest` subcommand")
     args = ap.parse_args(argv)
-    if args.cmd in ("selftest", "--selftest"):
+    if args.cmd == "selftest" or args.selftest_flag:
         return selftest()
-    if args.cmd in ("check", "--check"):
+    if args.cmd == "check" or args.check_flag:
         return check()
     return run()
 

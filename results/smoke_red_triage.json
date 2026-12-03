@@ -1,43 +1,17 @@
 {
- "source_ts": "2026-12-03T11:26:33",
+ "source_ts": "2026-12-03T14:30:54",
  "legs": 835,
- "pass": 833,
- "fail": 2,
+ "pass": 835,
+ "fail": 0,
  "unverified": 0,
  "counts": {
   "EXCEPTION": 0,
   "SUBCHAIN_FAILED": 0,
   "CONTRADICTION": 0,
   "STALE_OR_MISSING": 0,
-  "UNCLASSIFIED": 2
+  "UNCLASSIFIED": 0
  },
- "rows": [
-  {
-   "leg": "fleet: GPU face self-consistent on heartbeat",
-   "subject": "fleet: GPU face self-consistent on heartbeat",
-   "class": "UNCLASSIFIED",
-   "empty_detail": false,
-   "detail": "bm-c: findings=[{'family': 'free', 'spread_mib': 606.1, 'high': 'gpu_free_vram_gb', 'low': 'free_vram_mb', 'n_keys': 17}] stamped=True"
-  },
-  {
-   "leg": "product: toll-ladder verdict is recomputable from the arm faces",
-   "subject": "product: toll-ladder verdict is recomputable from the arm faces",
-   "class": "UNCLASSIFIED",
-   "empty_detail": false,
-   "detail": "verdict=ORDERING_IS_A_TOLL_ARTEFACT break_even=None rungs=5 spread@8bp=5.345 band=6.809"
-  }
- ],
- "fix_order": [
-  {
-   "class": "UNCLASSIFIED",
-   "leg": "fleet: GPU face self-consistent on heartbeat",
-   "detail": "bm-c: findings=[{'family': 'free', 'spread_mib': 606.1, 'high': 'gpu_free_vram_gb', 'low': 'free_vram_mb', 'n_keys': 17}] stamped=True"
-  },
-  {
-   "class": "UNCLASSIFIED",
-   "leg": "product: toll-ladder verdict is recomputable from the arm faces",
-   "detail": "verdict=ORDERING_IS_A_TOLL_ARTEFACT break_even=None rungs=5 spread@8bp=5.345 band=6.809"
-  }
- ],
+ "rows": [],
+ "fix_order": [],
  "legs_face": "logs/smoke_legs.json"
 }

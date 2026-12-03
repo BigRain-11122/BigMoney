@@ -1,6 +1,6 @@
 {
  "report_date": "2026-12-03",
- "generated_at": "2026-12-03 13:39:41",
+ "generated_at": "2026-12-03 15:03:18",
  "combat": {
   "paper_summary": {
    "traders": 6,
@@ -294,20 +294,20 @@
   "md_link": "../live_usage/LIVE-2026-12-03.md"
  },
  "rd": {
-  "commits_24h": 84,
-  "result_jsons_landed_24h": 416,
+  "commits_24h": 82,
+  "result_jsons_landed_24h": 414,
   "digests_landed_24h": 0,
   "prereg_md_touched_24h": 171,
   "compute_audit_latest": {
-   "ts": "2026-12-03 13:38:14",
-   "py_cpu_pct": 0.0,
+   "ts": "2026-12-03 14:48:51",
+   "py_cpu_pct": 0.2,
    "flags": [
     "pool_starvation",
     "supply_floor"
    ],
    "verdict": "FLAG:pool_starvation,supply_floor"
   },
-  "watermark_verdict": "py_low_board_clear",
+  "watermark_verdict": "insufficient_history",
   "pool_keys_n": 6,
   "batch_in_flight": false
  },
@@ -652,10 +652,10 @@
   "total_state_tokens_est": 15889,
   "total_report_tokens_est": 2435359,
   "delta_vs_prev": {
-   "prev_generated": "2026-12-02 10:09:05",
+   "prev_generated": "2026-12-02 21:34:28",
    "state_tokens_growth": 0,
    "report_tokens_growth": 0,
-   "mandate_growth": 0
+   "mandate_growth": 176
   },
   "method": {
    "bpe_proxy": 3.5,
@@ -829,25 +829,13 @@
     "supply_why": null
    },
    "bm-c": {
-    "latest_ts": "2026-12-03 13:38:14",
-    "py_pct": 0.0,
-    "cpu_pct": 28.0,
+    "latest_ts": "2026-12-03 14:48:51",
+    "py_pct": 0.2,
+    "cpu_pct": 25.0,
     "ready": 0,
-    "streak_min": 384.2,
+    "streak_min": 454.8,
     "verdict": "FLAG:pool_starvation,supply_floor",
     "py_series_tail": [
-     [
-      "10:02",
-      4.9
-     ],
-     [
-      "10:17",
-      5.0
-     ],
-     [
-      "10:25",
-      5.2
-     ],
      [
       "11:29",
       5.0
@@ -883,13 +871,25 @@
      [
       "13:38",
       0.0
+     ],
+     [
+      "14:43",
+      0.0
+     ],
+     [
+      "14:45",
+      1.9
+     ],
+     [
+      "14:48",
+      0.2
      ]
     ],
-    "today_samples": 19,
+    "today_samples": 22,
     "today_floor_ok": 0,
     "today_sla_flags": 0,
     "today_supply_gap_flags": 0,
-    "own_samples": 189,
+    "own_samples": 192,
     "unattributed_samples": 0,
     "latest_attributed": true,
     "lane_machine": "bm-c",
@@ -1060,7 +1060,7 @@
      "readable": true,
      "window_min": 60.0,
      "audit_batches": 0,
-     "audit_ts": "2026-12-03 13:38:14"
+     "audit_ts": "2026-12-03 14:48:51"
     }
    }
   },
@@ -1895,7 +1895,7 @@
  },
  "lane_authority": {
   "present": true,
-  "as_of": "2026-12-03T13:24:16",
+  "as_of": "2026-12-03T14:49:07",
   "verdict": "all_fresh",
   "observer": "bm-c",
   "sentence": "以本机 bm-c 的盘为基准：15 条在役车道的数字全都落在本机盘上，其中 15 条有署名可核实。",
@@ -1932,7 +1932,7 @@
  },
  "lane_window": {
   "present": true,
-  "as_of": "2026-12-03T13:24:16",
+  "as_of": "2026-12-03T14:49:07",
   "n": 2,
   "windows": [
    {
@@ -1981,12 +1981,12 @@
    "unexplained_low_min": 110.0
   },
   "open_gap": {
-   "gap_high_min": 527.3,
-   "gap_low_min": 527.3,
+   "gap_high_min": 612.2,
+   "gap_low_min": 612.2,
    "quiet_window_min": 0.0,
    "since": "2026-12-03T04:37",
-   "unexplained_high_min": 527.3,
-   "unexplained_low_min": 527.3
+   "unexplained_high_min": 612.2,
+   "unexplained_low_min": 612.2
   },
   "gaps_over_threshold": [
    {
@@ -2009,7 +2009,7 @@
    }
   ],
   "evidence_cutoff": "2026-12-03",
-  "generated": "2026-12-03T13:24:19",
+  "generated": "2026-12-03T14:49:09",
   "silence_verdict": "OPEN_SILENCE",
   "lane_tasks": {
    "absent": [],
@@ -2030,7 +2030,7 @@
    "verdict": "LANE_ENABLED",
    "why": "every probeable lane task is switched on; the silence (if any) is not a switch"
   },
-  "sentence": "bm-c：窗内 43 轮 / 3 天，相邻间隔中位数 17.0 分钟，超过 90 分钟且无解释的空档 2 处；最长静默 2026-12-03T02:35 → 2026-12-03T04:25（110.0–110.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-03T04:37 起（未解释 527.3–527.3 分钟）。"
+  "sentence": "bm-c：窗内 43 轮 / 3 天，相邻间隔中位数 17.0 分钟，超过 90 分钟且无解释的空档 2 处；最长静默 2026-12-03T02:35 → 2026-12-03T04:25（110.0–110.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-03T04:37 起（未解释 612.2–612.2 分钟）。"
  },
  "cap_vs_book": {
   "status": "ok",

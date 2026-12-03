@@ -1,13 +1,14 @@
 {
  "schema": "data-lane-freshness/v1",
- "as_of": "2026-12-03T13:24:16",
+ "as_of": "2026-12-03T16:13:33",
  "close_accept_time": "15:30",
  "calendar_path": "data/exchange_calendar.csv",
  "calendar_days": 8797,
- "expected_last_official_day": "2026-12-02",
+ "expected_last_official_day": "2026-12-03",
  "counts": {
   "retired": 1,
-  "in_sync": 15
+  "in_sync": 3,
+  "today_pending": 12
  },
  "n_lanes": 16,
  "n_auditable": 15,
@@ -24,7 +25,7 @@
    ],
    "lanes_unverifiable": [],
    "last_seen": "2026-11-18T19:53:03+08:00",
-   "age_h": 353.52,
+   "age_h": 356.34,
    "alive": false,
    "lanes_taken_over": {
     "futures": "bm-c",
@@ -55,7 +56,7 @@
    ],
    "lanes_unverifiable": [],
    "last_seen": "2026-10-30T12:43:06+08:00",
-   "age_h": 816.69,
+   "age_h": 819.51,
    "alive": false,
    "lanes_taken_over": {
     "astock_daily": "bm-c",
@@ -78,16 +79,16 @@
     "moneyflow",
     "sina_mf",
     "ah_panel",
-    "cb_panel",
     "etf_panel",
     "lhb_inst",
     "minute_feed",
     "ths_panel",
-    "zt_pool"
+    "zt_pool",
+    "cb_panel"
    ],
    "lanes_unverifiable": [],
-   "last_seen": "2026-12-03T12:42:27+08:00",
-   "age_h": 0.7,
+   "last_seen": "2026-12-03T15:55:16+08:00",
+   "age_h": 0.3,
    "alive": true,
    "lanes_taken_over": {},
    "silent": false
@@ -127,7 +128,6 @@
    "sina_mf": "宿主自己写的封套",
    "ah_panel": "宿主本机副本",
    "astock_daily": "申报接管",
-   "cb_panel": "宿主本机副本",
    "etf_panel": "宿主自己写的封套",
    "futures": "申报接管",
    "heat": "申报接管",
@@ -137,7 +137,8 @@
    "minute_feed": "宿主本机副本",
    "repo": "申报接管",
    "ths_panel": "宿主自己写的封套",
-   "zt_pool": "宿主本机副本"
+   "zt_pool": "宿主本机副本",
+   "cb_panel": "宿主本机副本"
   }
  },
  "local_replicas": {
@@ -156,7 +157,7 @@
    "kind": "status",
    "origin": "registry",
    "tail": "2026-09-30",
-   "expected": "2026-12-02",
+   "expected": "2026-12-03",
    "missing_days": [
     "2026-10-08",
     "2026-10-09",
@@ -197,9 +198,10 @@
     "2026-11-27",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-03"
    ],
-   "n_missing": 40,
+   "n_missing": 41,
    "verdict": "retired",
    "reported_by": null,
    "lane_host": "bm-c",
@@ -208,8 +210,8 @@
    "auditable": false,
    "copy_verdict": "stalled",
    "retired_reason": "O-20261009-1105 -- the options face is closed; the panel is a historical wave-2 batch with no forward accumulation",
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true
   },
   {
@@ -222,7 +224,7 @@
    "window_trading_days": 20,
    "window_basis": "采集器自己的 no-op 规则：只有面板尾部落后超过 20 个交易日才刷新",
    "tail": "2026-11-20",
-   "expected": "2026-12-02",
+   "expected": "2026-12-03",
    "missing_days": [
     "2026-11-23",
     "2026-11-24",
@@ -231,12 +233,13 @@
     "2026-11-27",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-03"
    ],
-   "n_missing": 8,
+   "n_missing": 9,
    "verdict": "in_sync",
    "within_window": true,
-   "days_behind": 8,
+   "days_behind": 9,
    "reported_by": "bm-c",
    "data_face_machine": "bm-c",
    "declared_takeover_by": null,
@@ -250,8 +253,8 @@
    "takeover_capable": true,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true,
    "cert": {
     "state": "current",
@@ -279,26 +282,27 @@
    "window_trading_days": 20,
    "window_basis": "采集器自己的 no-op 规则：只有面板尾部落后超过 20 个交易日才刷新",
    "tail": "2026-11-24",
-   "expected": "2026-12-02",
+   "expected": "2026-12-03",
    "missing_days": [
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
     "2026-11-30",
     "2026-12-01",
-    "2026-12-02"
+    "2026-12-02",
+    "2026-12-03"
    ],
-   "n_missing": 6,
+   "n_missing": 7,
    "verdict": "in_sync",
    "within_window": true,
-   "days_behind": 6,
+   "days_behind": 7,
    "reported_by": "bm-c",
    "lane_host": "bm-c",
    "takeover_capable": false,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true
   },
   {
@@ -309,10 +313,12 @@
    "kind": "status",
    "origin": "lane_hosts_union",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": null,
    "panel_read": {
     "files": 188,
@@ -325,8 +331,8 @@
    "takeover_capable": false,
    "authority": "host_copy",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true,
    "cert": {
     "state": "current",
@@ -352,10 +358,12 @@
    "kind": "status",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "data_face_machine": "bm-c",
    "declared_takeover_by": "bm-c",
@@ -370,7 +378,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-10-30T12:43:06+08:00",
-   "host_age_h": 816.69,
+   "host_age_h": 819.51,
    "host_alive": false,
    "cert": {
     "state": "current",
@@ -389,33 +397,6 @@
    }
   },
   {
-   "lane": "cb_panel",
-   "dept": "data",
-   "owner": "bm-c",
-   "writer": "cb_dual_low",
-   "kind": "panel_csv",
-   "origin": "registry",
-   "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
-   "files": 1066,
-   "per_file": 40,
-   "sampled": true,
-   "tail_source": "panel_csv",
-   "reported_by": "bm-c",
-   "data_scope": "machine_local",
-   "loss_mode": "vendor re-serves each bond's full history by code, so a missed day is recoverable; the failure mode here is silent staleness -- fetch used to skip every bond whose file existed, so the panel could not move without --tail-after",
-   "lane_host": "bm-c",
-   "takeover_capable": false,
-   "authority": "host_copy",
-   "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
-   "host_alive": true
-  },
-  {
    "lane": "etf_panel",
    "dept": "data",
    "owner": "bm-c",
@@ -423,13 +404,15 @@
    "kind": "external",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "audited_by": "exchange_calendar_audit (E136)",
-   "cited_verdict": "in_sync",
+   "cited_verdict": "source_lag",
    "stale_cohort": {
     "names": [
      {
@@ -462,13 +445,12 @@
     "truncated": false,
     "audited_by": "exchange_calendar_audit (E136)"
    },
-   "face_disagreement": false,
    "lane_host": "bm-c",
    "takeover_capable": true,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true
   },
   {
@@ -479,10 +461,12 @@
    "kind": "status",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "data_face_machine": "bm-c",
    "declared_takeover_by": "bm-c",
@@ -501,7 +485,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 353.52,
+   "host_age_h": 356.34,
    "host_alive": false,
    "cert": {
     "state": "current",
@@ -527,10 +511,12 @@
    "kind": "status",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "data_face_machine": "bm-c",
    "declared_takeover_by": "bm-c",
@@ -540,7 +526,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 353.52,
+   "host_age_h": 356.34,
    "host_alive": false
   },
   {
@@ -551,10 +537,12 @@
    "kind": "status",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "data_face_machine": "bm-c",
    "declared_takeover_by": "bm-c",
@@ -563,7 +551,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 353.52,
+   "host_age_h": 356.34,
    "host_alive": false
   },
   {
@@ -574,18 +562,20 @@
    "kind": "status",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "loss_mode": "vendor re-serves the range on later pulls, so a missed month is recoverable by moving FIRST_DATE; the panel is append-only by key",
    "lane_host": "bm-c",
    "takeover_capable": false,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true
   },
   {
@@ -596,10 +586,12 @@
    "kind": "external",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "data_face_machine": "bm-c",
    "declared_takeover_by": "bm-c",
@@ -616,7 +608,7 @@
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-10-30T12:43:06+08:00",
-   "host_age_h": 816.69,
+   "host_age_h": 819.51,
    "host_alive": false
   },
   {
@@ -627,10 +619,12 @@
    "kind": "panel_csv",
    "origin": "lane_hosts_union",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "files": 10,
    "per_file": 10,
    "tail_source": "panel_csv",
@@ -641,8 +635,8 @@
    "takeover_capable": false,
    "authority": "host_copy",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true
   },
   {
@@ -653,10 +647,12 @@
    "kind": "status",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "data_face_machine": "bm-c",
    "declared_takeover_by": "bm-c",
@@ -670,12 +666,23 @@
     "laggards_truncated": false
    },
    "panel_tail": "2026-12-02",
+   "arrival_clock": {
+    "median": 1,
+    "p90": 5,
+    "max": 10,
+    "n": 42,
+    "share_next_day_or_later": 0.7143,
+    "generated": "2026-12-02T21:34:04+08:00",
+    "evidence_cutoff": "2026-12-01",
+    "gap_days": 1,
+    "within_clock": true
+   },
    "lane_host": "bm-a",
    "takeover_capable": true,
    "authority": "declared_takeover",
    "auditable": true,
    "host_last_seen": "2026-11-18T19:53:03+08:00",
-   "host_age_h": 353.52,
+   "host_age_h": 356.34,
    "host_alive": false,
    "cert": {
     "state": "current",
@@ -701,17 +708,19 @@
    "kind": "status",
    "origin": "lane_hosts_union",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "reported_by": "bm-c",
    "lane_host": "bm-c",
    "takeover_capable": false,
    "authority": "host_envelope",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true
   },
   {
@@ -722,10 +731,12 @@
    "kind": "zt_days",
    "origin": "registry",
    "tail": "2026-12-02",
-   "expected": "2026-12-02",
-   "missing_days": [],
-   "n_missing": 0,
-   "verdict": "in_sync",
+   "expected": "2026-12-03",
+   "missing_days": [
+    "2026-12-03"
+   ],
+   "n_missing": 1,
+   "verdict": "today_pending",
    "faces": {
     "zt": "2026-12-02",
     "zbgc": "2026-12-02",
@@ -737,8 +748,35 @@
    "takeover_capable": true,
    "authority": "host_copy",
    "auditable": true,
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
+   "host_alive": true
+  },
+  {
+   "lane": "cb_panel",
+   "dept": "data",
+   "owner": "bm-c",
+   "writer": "cb_dual_low",
+   "kind": "panel_csv",
+   "origin": "registry",
+   "tail": "2026-12-03",
+   "expected": "2026-12-03",
+   "missing_days": [],
+   "n_missing": 0,
+   "verdict": "in_sync",
+   "files": 1066,
+   "per_file": 40,
+   "sampled": true,
+   "tail_source": "panel_csv",
+   "reported_by": "bm-c",
+   "data_scope": "machine_local",
+   "loss_mode": "vendor re-serves each bond's full history by code, so a missed day is recoverable; the failure mode here is silent staleness -- fetch used to skip every bond whose file existed, so the panel could not move without --tail-after",
+   "lane_host": "bm-c",
+   "takeover_capable": false,
+   "authority": "host_copy",
+   "auditable": true,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true
   }
  ],
@@ -763,11 +801,11 @@
     "cashflow",
     "income"
    ],
-   "as_of": "2026-12-03T13:24:16",
+   "as_of": "2026-12-03T16:13:33",
    "verdict": "in_sync",
    "lane_host": "bm-c",
-   "host_last_seen": "2026-12-03T12:42:27+08:00",
-   "host_age_h": 0.7,
+   "host_last_seen": "2026-12-03T15:55:16+08:00",
+   "host_age_h": 0.3,
    "host_alive": true,
    "takeover_capable": true
   }
