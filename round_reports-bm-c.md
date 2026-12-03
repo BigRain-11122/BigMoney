@@ -6314,3 +6314,21 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 - 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 + QA 1 = 5（≤5 预算内）
 - 未做（如实）：①f_book_year_boundary **未挂链**——链片在飞，按 r1907 同树律不动共享链表，下一窗接；②全量冒烟未重跑（链片在飞会让面代差，必然红）；③pool_dualrun_reconcile 未跑（会 sync_face 写共享面）；④十二个月界不是 12 次独立试验（同一条曲线的十二种切法）
 | 2026-12-04T07:2x+08:00 | r2447-delivered | bm-c | 送达实测：commit db820ed0d8 已推 origin/main（eed09aac38..db820ed0d8）；push 后 fetch `git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree -r origin/main` 点名在位 scripts/etf_book_year_boundary.py、results/etf_book_year_boundary.json、research/ETF-BOOK-YEAR-BOUNDARY.md、qa/year-boundary-r2447.md → **本地未达 origin commit 数=0**。S6 链片（pid 77088）在后台继续，产出由下一轮采信。|
+
+### round 2448 — 2026-12-04 07:45 +08:00
+- watermark: red=false lane=healthy；`py_watermark probe` verdict=**py_low_with_work_cands**（py 3.5% / cpu 42% / cores 32）——本机唯一在飞活=S6 链片（串行单核，逐腿 ~97-109s）+ astock_daily refresh 子进程；板 0 open、池 0 ready，低位属串行形态非空转（与 r2447 同解释）
+- 孤儿面=2（只报不收：pid 60676 陈 multiprocessing spawn、pid 70696 selfmedia mv_loop 活体；ComfyUI 8188 驻留豁免）→ `results/_orphan_face_probe.bm-c.json`
+- 同宿主竞争探针：REPO-WRITE-CONTENTION **CLEAN** rc=0（单宿主 pid=56344；证据 `results/_repo_write_contention.bm-c.json`）
+- 当前活：把决定「下一笔钱去哪」的那张 CEO 面里，四条 caveat 的手写数字改成从面自己派生，并让正负号决定印 past 还是 below
+- 最近实物：`research/CAPITAL_MARGINAL_ROAD.md` + `results/capital_marginal_road.json` + `results/capacity_caveat_drift_audit.json` + `qa/caveat-drift-repair-r2448.md`（07:4x）
+- 下个里程碑：链片收口后给 `capacity_caveat_drift_audit` 接链腿（r1282 孤儿面），并把「文案必须派生」扫一遍其余 CEO 面（≤48h）
+- 做了什么（**产品本体=一张不再自相矛盾的决策面**）：r2425 已用原始面板判定 `CAVEAT_IS_STALE_THE_BODY_IS_RIGHT`，但当时只出审计件、没改生成器 → 每轮再生都把陈旧句重印（今晨 07:23 再生件仍印 11.11% 与 4-of-60）。本轮回填该欠账：①新增 `capacity_side(cap)`——由 `over_line_after_step_cny` 的**符号**选词（past/below），表格单元与判词子句由同一函数产出；②新增 `capacity_caveat(facts, cap)`，caveat[0] 取活年化/计数器/当日 ADV 读数/窗口最差值；③caveat[1]/[2]/[4] 全改 `%` 派生（名义额/两条 carry 读数/台阶）；④判据、1.0% 线、裁定分支一字未动
+- 改前→改后（同一份面，读者拿到的结论相反）：`11.11%`→**11.48%**；`holds on 4 of the last 60 sessions`→**fits on 60 of 60 sessions**；`6.361pp`→**6.451pp**；`129,566`→**184,078**；判词句 `already -3,451,432 CNY past its own capacity line on 60 of the last 60 sessions`（负号读成「越线」、且把通过数当越线数）→ `still sits 3,451,432 CNY below its own capacity line (4,635,511 today, fits on 60 of 60 sessions)`——**卡住下一笔钱的是台阶的价格（整手不可分割），不是书的容量**
+- 验证证据：`capital_marginal_road.py --selftest` **22/22**（新增 7 腿：活年化 / 无陈旧年化 / 符号两侧各一腿 below·past / caveat 三处派生）；`--check` **CHECK OK** verdict=THE_STEP_IS_PRICED_WORSE_BUT_THE_RICHER_BOOK_HAS_ROOM；审计 `capacity_caveat_drift_audit.py run` = **CAVEAT_AGREES_WITH_BODY_AND_RECOMPUTE**（原始面板独立复算 A 100.0% / B 100.0% / face 60-of-60）；审计自检 PASS（旧措辞正控 `4 of the last 60` 仍可解析＝他机陈旧面照样定罪，新措辞正控可读 60/60）
+- 同轮修的第二处（检测器侧）：审计原先**只认旧措辞**且自检钉死「必须读到 4」＝把缺陷当契约，修好之后它会退化成「无可疑声明」甚至过不了自己的测试；改为解析三种措辞 + 新增 `CAVEAT_AGREES` 分支 + 自检断言「caveat 与正文一致」这条属性（r1282 族：不会说「是」的守卫不能说「不是」）
+- 冒烟：轮首 `smoke_reuse_probe` = SMOKE_FINISHED（833 腿 / 833 pass / 0 fail，06:55:25）→ 采信，未起第二张（链片在飞会让面代差，按 r2437 判例本轮不跑全量冒烟）
+- S6 链：上窗片按预算自然收片于 **120/457**（07:42:59，leg_done i=120 `etf_book_overnight_gap` rc0，无终止事件=runner 设计使然）；本轮**续起新片**（pid 92544，budget 1500s，隐藏分离）→ `status` 已回 `IN_FLIGHT`，产出由下一轮采信。resident_red 仍 1（divlowvol_live_track_check rc3，在飞片自己的面代差）
+- S0/S0.5：machine.json=bm-c；0 behind / 0 ahead；orders 119 件按文件名（含扩展）比对 ack 337 **零未回执**；集团 `docs/decisions.md` 原生字节 250,586B / SHA-256 `79e3083b…` 与自持水位逐位相同 → 零新决策零动作；集团 orders 物理件区无涉本司新行；fleet/inbox 空；饱和引擎 `status` rc0（engine_alive=true / idle / queue 0）
+- S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；Bigmoney-IterationLoop / LoopWatchdog 沿用上窗状态（本轮未改注册面，S4U 仍「拒绝访问」＝既有提权 backlog）；方法论卡 +1（E-20261204-r2448 文案必须派生 + 检测器必须有「一致」分支）
+- 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 = 4（QA 件与面/脚本属产品产出，计入实物不计记账）
+- 未做（如实）：①`capacity_caveat_drift_audit` **尚无链腿**（r1282 孤儿面）——链片在飞时改 `Tools/s6_chain_bmc.py` 的 LEGS 会让在飞进度的腿序号错位（status 已报 456 vs 457），顺延到链收口后单独一轮接线；②「文字里手写数字」未全族普查，本轮只治这一条 CEO 面

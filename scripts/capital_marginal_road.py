@@ -8,11 +8,12 @@ account would actually have to commit:
                               results/idx_fut_carry_lend_breakeven.json)
   * cash                     (results/etf_book_cash_rate_flip.json, rate_now_pct)
 
-The reading this face adds is the *marginal* one.  The ETF book is the richer book (11.11% a year
-against 6.4-6.6% of notional for the carry lot), but at 1,000,000 CNY it already sits past its own
-capacity line on 56 of the last 60 sessions, while the carry lot is capacity-rich and needs one
-lumpy 12.96% step to open.  So the next yuan cannot earn the book average at any size, and the
-step that would make it earn something new pays less than the book it leaves.
+The reading this face adds is the *marginal* one.  The ETF book is the richer book (its own annual
+figure against 6.4-6.6% of notional for the carry lot), while the carry lot needs one lumpy step to
+open at all.  Which side of its own 1% ADV line the book sits on is read from the capacity face
+every run, not remembered: the word "past" or "below" in the page is decided by the sign of that
+number, and the pass count is printed beside it (r2448 -- the page used to hard-code "11.11%" and
+"4 of the last 60 sessions" while its own body said 11.48% and 60 of 60).
 
 Read-only over six published faces: nothing here re-derives a backtest or re-decides a ticket.
 """
@@ -131,6 +132,76 @@ def price_roads(etf_ann_pct, etf_vol_pct, carry_pp_upper, carry_pp_tape, notiona
     }
 
 
+# --------------------------------------------------------------------------- wording
+
+def capacity_side(cap: dict) -> dict:
+    """Which side of the book's own 1% ADV line it sits on -- the sign picks the word.
+
+    r2448: the page printed the signed number with the word "over" and paired it with the pass
+    count, so a book 3.45M *below* its line read as "already past its line on 60 of 60 sessions"
+    while the verdict word two lines above said HAS_ROOM. A guard that rewords nothing is a guard
+    that cannot be wrong; this one can, so both branches are pinned by selftest legs.
+    """
+    over = cap["over_line_after_step_cny"]
+    fits = cap["etf_sessions_inside_line"]
+    n = cap["etf_sessions_measured"]
+    line = cap["etf_capital_at_line_today_cny"]
+    if over > 0:
+        return {
+            "side": "past",
+            "amount_cny": over,
+            "cell": ("the capacity line sits at %s today; after the step the book is %s over it, "
+                     "and this capital fits on %d of the last %d sessions"
+                     % (format(line, ",.2f"), format(over, ",.2f"), fits, n)),
+            "sentence": ("already %s CNY past its own capacity line (%s today, and this capital "
+                         "fits on only %d of the last %d sessions)"
+                         % (format(over, ",.0f"), format(line, ",.0f"), fits, n)),
+        }
+    return {
+        "side": "below",
+        "amount_cny": -over,
+        "cell": ("the capacity line sits at %s today; after the step the book still sits %s below "
+                 "it, and this capital fits on %d of the last %d sessions"
+                 % (format(line, ",.2f"), format(-over, ",.2f"), fits, n)),
+        "sentence": ("still sits %s CNY below its own capacity line (%s today, and this capital fits on "
+                     "%d of the last %d sessions)"
+                     % (format(-over, ",.0f"), format(line, ",.0f"), fits, n)),
+    }
+
+
+def capacity_caveat(facts: dict, cap: dict) -> str:
+    """The first caveat has to say what the capacity face measures *today*, in its own numbers."""
+    ann = facts["etf_detail"]["ann_pct"]
+    lens = facts["lens_cny"]
+    side = capacity_side(facts["capacity"])
+    summary = cap.get("summary") or {}
+    rate = summary.get("reading_today_pct")
+    worst = summary.get("reading_worst_pct")
+    binding = summary.get("binding_today")
+    measured = ""
+    if rate is not None and worst is not None:
+        measured = (" %.4f%% of ADV on %s (worst in its %d-session window %.4f%%)"
+                    % (float(rate), binding or "the binding name",
+                       int(summary.get("n_sessions") or facts["capacity"]["etf_sessions_measured"]), float(worst)))
+    if side["side"] == "below":
+        return ("The ETF book's %.2f%% is net of its own 10bp-per-side cost assumption; at %s "
+                "CNY the capacity face reads%s, so it fits on %d of %d sessions and leaves %s "
+                "CNY of headroom -- capacity is not what stops this size. What this face still "
+                "does not price is a session whose own ADV collapses far enough to make the same "
+                "ticket breach 1%%." % (
+                    ann, format(lens, ",.0f"), measured,
+                    facts["capacity"]["etf_sessions_inside_line"],
+                    facts["capacity"]["etf_sessions_measured"],
+                    format(side["amount_cny"], ",.2f")))
+    return ("The ETF book's %.2f%% is net of its own 10bp-per-side cost assumption but assumes the "
+            "capacity line does not bind; at %s CNY the capacity face reads%s -- %s CNY past the "
+            "line, fitting on only %d of %d sessions -- so the marginal yuan is priced at a rate "
+            "the book cannot currently execute." % (
+                ann, format(lens, ",.0f"), measured, format(side["amount_cny"], ",.2f"),
+                facts["capacity"]["etf_sessions_inside_line"],
+                facts["capacity"]["etf_sessions_measured"]))
+
+
 # --------------------------------------------------------------------------- derive
 
 def derive_facts(inputs: dict) -> dict:
@@ -199,21 +270,23 @@ def derive_facts(inputs: dict) -> dict:
         "evidence_cutoff": min(str(inputs[k]["json"].get("evidence_cutoff") or "9999")
                                for k in ("etf_book", "carry_open", "carry_cost")),
         "caveats": [
-            "The ETF book's 11.11% is net of its own 10bp-per-side cost assumption but assumes the "
-            "capacity line does not bind; the capacity face says at 1,000,000 CNY that assumption "
-            "holds on 4 of the last 60 sessions, so the marginal yuan is priced at a rate the book "
-            "cannot currently execute.",
-            "The carry lot's income is carry on one contract notional (1,211,600 CNY), not a return "
-            "on margin; the return-on-capital line divides it by the 8%-vol-budget funding rung.",
+            "",  # filled by capacity_caveat() once the facts it quotes exist (r2448)
+            "The carry lot's income is carry on one contract notional (%s CNY), not a return "
+            "on margin; the return-on-capital line divides it by the 8%%-vol-budget funding rung."
+            % format(priced["books"]["carry"]["notional_cny"], ",.0f"),
             "Two independent carry readings are printed: the tape face's net-of-measured-roll "
-            "figure (6.361pp) and the basis face's control-drift-adjusted figure (6.599pp). The "
-            "verdict is decided on the upper one, i.e. the reading most favourable to the carry road.",
+            "figure (%.3fpp) and the basis face's control-drift-adjusted figure (%.3fpp). The "
+            "verdict is decided on the upper one, i.e. the reading most favourable to the carry road."
+            % (priced["books"]["carry"]["carry_pp_tape"],
+               priced["books"]["carry"]["carry_pp_upper"]),
             "The 1% ADV capacity line is this repo's own criterion, not an exchange rule: it says "
             "how often this capital fits, not what it costs to push.",
             "The step is all-or-nothing: one lot is the smallest whole unit, so the marginal table "
-            "shows what 129,566 earns in the two continuous books, not a pro-rata carry return.",
+            "shows what %s CNY earns in the two continuous books, not a pro-rata carry return."
+            % format(priced["marginal"]["step_cny"], ",.0f"),
         ],
     }
+    facts["caveats"][0] = capacity_caveat(facts, cap)
     facts["facts_digest"] = facts_digest(facts)
     return facts
 
@@ -256,11 +329,8 @@ def render_page(facts: dict, inputs: dict) -> str:
         "",
         "| where it goes | what it earns | why it is or is not available |",
         "|---|---|---|",
-        "| ETF book | %s a year | the capacity line sits at %s today; after the step the book is %s "
-        "over it, and this capital fits on %d of the last %d sessions (%.2f%%) |"
-        % (format(m["etf_earn_cny"], ",.0f"), format(c["etf_capital_at_line_today_cny"], ",.2f"),
-           format(c["over_line_after_step_cny"], ",.2f"), c["etf_sessions_inside_line"],
-           c["etf_sessions_measured"], c["etf_pass_rate_pct"]),
+        "| ETF book | %s a year | %s (%.2f%%) |"
+        % (format(m["etf_earn_cny"], ",.0f"), capacity_side(c)["cell"], c["etf_pass_rate_pct"]),
         "| %s carry lot | 0 until %s CNY, then %s a year on the whole rung | whole lots only: the step "
         "does not buy a fraction |"
         % (cd["product"], format(cd["funding_cny"], ",.0f"), format(b["carry"]["income_cny_upper"], ",.0f")),
@@ -284,18 +354,21 @@ def render_page(facts: dict, inputs: dict) -> str:
 
 def sentence(facts: dict) -> str:
     b, g = facts["books"], facts["gap"]
+    side = capacity_side(facts["capacity"])
     f = lambda v: format(v, ",.0f")  # noqa: E731 - keeps the sentence readable
+    if side["side"] == "below":
+        tail = ("-- and the book it leaves %s, so what makes the next yuan look elsewhere is the "
+                "step's price, not the book's capacity."
+                % side["sentence"])
+    else:
+        tail = ("-- and the book it leaves is %s, which is the real reason the account has to look "
+                "for a third road rather than a bigger one." % side["sentence"])
     return ("On the same %s CNY the ETF book prints %s a year against %s for one %s carry lot "
             "and %s for cash, so the step that unlocks the lot pays %s a year less than the book "
-            "it leaves -- and the book it leaves is already %s CNY past its own capacity line on "
-            "%d of the last %d sessions, which is the real reason the account has to look for a "
-            "third road rather than a bigger one."
+            "it leaves %s"
             % (f(b["etf"]["capital_cny"]), f(b["etf"]["income_cny"]),
                f(b["carry"]["income_cny_upper"]), facts["carry_detail"]["product"],
-               f(b["cash"]["income_cny"]), f(-g["carry_minus_etf_cny"]),
-               f(facts["capacity"]["over_line_after_step_cny"]),
-               facts["capacity"]["etf_sessions_inside_line"],
-               facts["capacity"]["etf_sessions_measured"]))
+               f(b["cash"]["income_cny"]), f(-g["carry_minus_etf_cny"]), tail))
 
 
 def page_block(text: str) -> str:
@@ -332,9 +405,10 @@ def run() -> int:
           % (facts["books"]["etf"]["capital_cny"], facts["books"]["etf"]["income_cny"],
              facts["books"]["carry"]["income_cny_upper"], facts["books"]["carry"]["income_cny_tape"],
              facts["books"]["cash"]["income_cny"]))
-    print("  step %.2f: over the ETF capacity line by %.2f, inside on %d/%d sessions"
-          % (facts["marginal"]["step_cny"], facts["capacity"]["over_line_after_step_cny"],
-             facts["capacity"]["etf_sessions_inside_line"], facts["capacity"]["etf_sessions_measured"]))
+    print("  step %.2f: %s CNY %s the ETF capacity line, inside on %d/%d sessions"
+          % (facts["marginal"]["step_cny"], format(capacity_side(facts["capacity"])["amount_cny"], ",.2f"),
+             capacity_side(facts["capacity"])["side"], facts["capacity"]["etf_sessions_inside_line"],
+             facts["capacity"]["etf_sessions_measured"]))
     print("  -> %s   %s" % (FACE, PAGE))
     return 0
 
@@ -451,6 +525,39 @@ def selftest() -> int:
         f0["verdict"] in blk and "generated 2026-01-01" in blk and f0["evidence_cutoff"] in blk)
     # 13 a page block that loses the sentence is detectable
     leg("page block round-trip", page_block(text.replace(MARK_END, "x")) == "")
+
+    # 14 (r2448) the caveat quotes the live annual figure, not a remembered one
+    ann_txt = "%.2f%%" % f0["etf_detail"]["ann_pct"]
+    leg("page prints the live annual figure", ann_txt in blk)
+    leg("page does not print a stale annual figure",
+        not (f0["etf_detail"]["ann_pct"] != 11.11 and "11.11%" in blk))
+
+    # 15 (r2448) the capacity word follows the sign of the same number, both branches
+    below = json.loads(json.dumps(f0))
+    below["capacity"]["over_line_after_step_cny"] = -3451432.29
+    below["caveats"][0] = capacity_caveat(below, inputs["etf_capacity"]["json"])
+    b_below = page_block(render_page(below, inputs).replace("%(generated)s", "t"))
+    leg("a book below its line is called below it",
+        "below its own capacity line" in b_below and "past its own capacity line" not in b_below)
+    past = json.loads(json.dumps(f0))
+    past["capacity"]["over_line_after_step_cny"] = 404000.0
+    past["caveats"][0] = capacity_caveat(past, inputs["etf_capacity"]["json"])
+    b_past = page_block(render_page(past, inputs).replace("%(generated)s", "t"))
+    leg("a book past its line is called past it",
+        "past its own capacity line" in b_past and "below its own capacity line" not in b_past)
+
+    # 16 (r2448) the pass count in the caveat is the capacity face's, printed as measured
+    leg("caveat cites the face's own pass count",
+        "%d of the last %d sessions" % (f0["capacity"]["etf_sessions_inside_line"],
+                                       f0["capacity"]["etf_sessions_measured"]) in blk)
+
+    # 17 (r2448) the other caveat numbers are derived too: step, tape reading, notional
+    leg("caveat cites the live step",
+        format(f0["marginal"]["step_cny"], ",.0f") + " CNY earns" in blk)
+    leg("caveat cites the live tape reading",
+        ("%.3fpp" % f0["books"]["carry"]["carry_pp_tape"]) in blk)
+    leg("caveat cites the live notional",
+        format(f0["books"]["carry"]["notional_cny"], ",.0f") + " CNY)" in blk)
 
     ok = sum(1 for _, passed in legs if passed)
     for name, passed in legs:

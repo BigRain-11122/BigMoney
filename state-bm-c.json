@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把唯一能赚钱的书卡住的那道门（Y4 top2 0.707 vs 0.70）翻译到十二个月界上读一遍",
-  "最近实物": "scripts/etf_book_year_boundary.py + results/etf_book_year_boundary.json + research/ETF-BOOK-YEAR-BOUNDARY.md + qa/year-boundary-r2447.md（2026-12-04 07:2x）",
-  "下个里程碑": "链片收口后把 f_book_year_boundary 挂进 s6_chain_bmc（≤48h）+ 全量冒烟复核"
+  "当前活": "把决定「下一笔钱去哪」的那张 CEO 面里，四个与正文打架的人写数字改成从面自己派生（含正负号选词）",
+  "最近实物": "research/CAPITAL_MARGINAL_ROAD.md + results/capital_marginal_road.json + results/capacity_caveat_drift_audit.json（2026-12-04 07:4x）",
+  "下个里程碑": "链片收口后给 capacity_caveat_drift_audit 接链腿（r1282 孤儿面），并把「文案派生」扫一遍其余 CEO 面（≤48h）"
  },
  "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
  "activity": "r2431 bench cell answer truth",
- "activity_now": "r2447 年份边界翻译：同一条日曲线按十二个月界切开，10/12 个界过 Y4 线（中位 0.626），只有 10 月界 +0.30pp 与 12 月界 +0.70pp 越线 → 判词 THE_LINE_READS_THE_CALENDAR；H0 用自建 12 月界面复现已发布 0.707 逐位相等",
- "activity_now_round": 2447,
+ "activity_now": "r2448 CEO 面《下一步资金去向》caveat 自体漂移根治：四条 caveat 的年化/容量计数/盘口读数/台阶全部改为从 facts 派生，并按 over_line 符号选词（past/below）——旧句印 11.11%、4/60 越线、6.361pp、129,566，活值 11.48%、60/60 在闸内、6.451pp、184,078；判词句从「只能去找第三条路」改为「卡住的是台阶价格，不是书的容量」（1% ADV 线 4,635,510，台阶后余量 3,451,432）",
+ "activity_now_round": 2448,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 1,
@@ -922,7 +922,7 @@
   "verdict": "period-bound edge; breadth additive (+2.30pp within period)"
  },
  "prod_lanes": "CPU=W280 prereg freeze landed; GPU idle (gen-only lane); NATS bus node standing",
- "product": "cph4/fleet/rt/visual/receipts/D02-RECONCILE-20261116-bmc.md + cph4/fleet/rt/visual/_bmc_d02_block_open.py + cph4/fleet/rt/visual/queue.jsonl",
+ "product": "scripts/capital_marginal_road.py（派生 caveat + 符号选词）+ results/capital_marginal_road.json + research/CAPITAL_MARGINAL_ROAD.md + scripts/capacity_caveat_drift_audit.py（新增 CAVEAT_AGREES 分支） + results/capacity_caveat_drift_audit.json + qa/caveat-drift-repair-r2448.md",
  "product_r2115": {
   "artifacts": [
    "docs/live_usage/LIVE-2026-11-26.md (+LIVE-latest)",
@@ -1985,7 +1985,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2447,
+ "round_no": 2448,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2914,7 +2914,7 @@
  "watchdog_s4u_r2028": "& Tools/register_watchdog_task.ps1 幂等但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 任务留在默认 principal，首次触发 11/24 05:46；此为 LogonType 回归面（承 10-15 BM 仓判例），入 task-s4u-backlog 候提权转换，本轮未手改任务",
  "watchdog_s4u_r2041": "& Tools/register_watchdog_task.ps1 重注册成功但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 留在默认 principal，入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op（下次 10:30）",
  "watchdog_s4u_r2044": "& Tools/register_watchdog_task.ps1 幂等重注册成功但 S4U XML 翻转仍被拒（拒绝访问=需管理员）-> 留在默认 principal（首触发 11/24 11:54），入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op",
- "watermark": "red=false lane=healthy",
+ "watermark": "red=false lane=healthy (py 3.5% 串行链片在飞)",
  "watermark_note": "r2397: decisions.md origin raw-blob 250,586B sha 79e3083b85c1 == watermark -> zero new decision rows; orders.md 119,454B sha d4b7304f0461 == watermark -> zero new rows",
  "watermark_note_r2197": "watermark red=false lane=healthy (results/watermark_red.json 01:31:03); group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/orders 119 files vs heartbeat orders_ack 337 -> the only unacked are the pre-2026-10-26 lane broadcasts (r2066 precedent); fleet/inbox empty; board open=0 claimed=47 -> nothing claimable",
  "watermark_note_r2198": "watermark red=false lane=healthy; group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/inbox empty; board open=0",

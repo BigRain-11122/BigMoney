@@ -4,48 +4,48 @@
  "lens_cny": 1000000.0,
  "books": {
   "etf": {
-   "capital_cny": 1179702.25,
+   "capital_cny": 1184078.25,
    "ann_pct": 11.48,
    "vol_pct": 10.5,
-   "income_cny": 135429.82
+   "income_cny": 135932.18
   },
   "carry": {
    "product": "IC",
    "lots": 1,
-   "capital_cny": 1179702.25,
+   "capital_cny": 1184078.25,
    "notional_cny": 1211600.0,
    "carry_pp_upper": 6.599,
-   "carry_pp_tape": 6.362,
+   "carry_pp_tape": 6.451,
    "income_cny_upper": 79953.48,
-   "income_cny_tape": 77081.99,
-   "return_on_capital_pct_upper": 6.777,
-   "return_on_capital_pct_tape": 6.534
+   "income_cny_tape": 78160.32,
+   "return_on_capital_pct_upper": 6.752,
+   "return_on_capital_pct_tape": 6.601
   },
   "cash": {
-   "capital_cny": 1179702.25,
+   "capital_cny": 1184078.25,
    "rate_pct": 1.7708,
-   "income_cny": 20890.17
+   "income_cny": 20967.66
   }
  },
  "gap": {
-  "carry_minus_etf_cny": -55476.33,
-  "carry_tape_minus_etf_cny": -58347.83,
-  "carry_minus_cash_cny": 59063.32
+  "carry_minus_etf_cny": -55978.7,
+  "carry_tape_minus_etf_cny": -57771.87,
+  "carry_minus_cash_cny": 58985.83
  },
  "capacity": {
   "lens_cny": 1000000.0,
-  "step_cny": 179702.25,
-  "capital_after_step_cny": 1179702.25,
+  "step_cny": 184078.25,
+  "capital_after_step_cny": 1184078.25,
   "etf_capital_at_line_today_cny": 4635510.54,
-  "over_line_after_step_cny": -3455808.29,
+  "over_line_after_step_cny": -3451432.29,
   "etf_sessions_inside_line": 60,
   "etf_sessions_measured": 60,
   "etf_pass_rate_pct": 100.0
  },
  "marginal": {
-  "step_cny": 179702.25,
-  "etf_earn_cny": 20629.82,
-  "cash_earn_cny": 3182.17,
+  "step_cny": 184078.25,
+  "etf_earn_cny": 21132.18,
+  "cash_earn_cny": 3259.66,
   "carry_note": "the step does not buy a fractional lot: it converts a 0-lot ticket into 1 lot, so its price is the whole gap, not a rate applied to 129,566"
  },
  "etf_detail": {
@@ -62,20 +62,20 @@
  },
  "carry_detail": {
   "product": "IC",
-  "roll_pp_per_year": 2.405,
-  "carry_gross_pp": 8.767,
-  "carry_net_tape_pp": 6.362,
+  "roll_pp_per_year": 2.402,
+  "carry_gross_pp": 8.853,
+  "carry_net_tape_pp": 6.451,
   "carry_pp_basis_face": 6.599,
-  "funding_cny": 1179702.25,
-  "gap_cny": 179702.25,
-  "gap_pct_of_capital": 17.9702,
-  "per_lot_vol_cny": 94376.18
+  "funding_cny": 1184078.25,
+  "gap_cny": 184078.25,
+  "gap_pct_of_capital": 18.4078,
+  "per_lot_vol_cny": 94726.26
  },
  "face_provenance": {
   "results/idx_fut_roll_cost.json": {
-   "generated": "2026-12-04T04:27:39",
-   "evidence_cutoff": "2026-12-02",
-   "sha256": "c54e0eced1de6a29"
+   "generated": "2026-12-04T07:11:29",
+   "evidence_cutoff": "2026-12-03",
+   "sha256": "f1930ba4da745e16"
   },
   "results/idx_fut_carry_lend_breakeven.json": {
    "generated": "2026-11-24T22:11:06+08:00",
@@ -83,9 +83,9 @@
    "sha256": "4bea5cb1dc65f659"
   },
   "results/idx_fut_carry_open_capital.json": {
-   "generated": "2026-12-04T04:30:47+08:00",
+   "generated": "2026-12-04T07:18:30+08:00",
    "evidence_cutoff": "2026-12-03",
-   "sha256": "a242d815b95749f1"
+   "sha256": "0131acd0421deb47"
   },
   "results/etf_book_cash_rate_flip.json": {
    "generated": "-",
@@ -117,13 +117,13 @@
  },
  "evidence_cutoff": "2026-12-02",
  "caveats": [
-  "The ETF book's 11.11% is net of its own 10bp-per-side cost assumption but assumes the capacity line does not bind; the capacity face says at 1,000,000 CNY that assumption holds on 4 of the last 60 sessions, so the marginal yuan is priced at a rate the book cannot currently execute.",
+  "The ETF book's 11.48% is net of its own 10bp-per-side cost assumption; at 1,000,000 CNY the capacity face reads 0.2157% of ADV on 510980 (worst in its 60-session window 0.2492%), so it fits on 60 of 60 sessions and leaves 3,451,432.29 CNY of headroom -- capacity is not what stops this size. What this face still does not price is a session whose own ADV collapses far enough to make the same ticket breach 1%.",
   "The carry lot's income is carry on one contract notional (1,211,600 CNY), not a return on margin; the return-on-capital line divides it by the 8%-vol-budget funding rung.",
-  "Two independent carry readings are printed: the tape face's net-of-measured-roll figure (6.361pp) and the basis face's control-drift-adjusted figure (6.599pp). The verdict is decided on the upper one, i.e. the reading most favourable to the carry road.",
+  "Two independent carry readings are printed: the tape face's net-of-measured-roll figure (6.451pp) and the basis face's control-drift-adjusted figure (6.599pp). The verdict is decided on the upper one, i.e. the reading most favourable to the carry road.",
   "The 1% ADV capacity line is this repo's own criterion, not an exchange rule: it says how often this capital fits, not what it costs to push.",
-  "The step is all-or-nothing: one lot is the smallest whole unit, so the marginal table shows what 129,566 earns in the two continuous books, not a pro-rata carry return."
+  "The step is all-or-nothing: one lot is the smallest whole unit, so the marginal table shows what 184,078 CNY earns in the two continuous books, not a pro-rata carry return."
  ],
- "facts_digest": "119b6f7bcbff7f02f2f181c19af47f51",
- "generated": "2026-12-04T04:41:57+08:00",
- "inputs_digest": "c3e4b2c3a5c3f31b5b702353f54ef2ef36b1031a864cea31ef5bcb20412aa866"
+ "facts_digest": "eba5565baafc71ec4a6b9ad69f68ac2d",
+ "generated": "2026-12-04T07:39:19+08:00",
+ "inputs_digest": "1dcae368859b89e0f51f6cde1f9938dc9a490dd290b150da9d79cd867ec2ee74"
 }
