@@ -1,0 +1,138 @@
+{
+ "face": "bench_cell_settle_apply",
+ "state": "APPLIED",
+ "generated": "2026-12-03T18:50:58+08:00",
+ "applied_at": "2026-12-03T18:50:58+08:00",
+ "queue_before_sha256": "3bb563946b34c08dbb85359b6be18dadbdf6d056dcf2352ecf97d470c6cc663b",
+ "queue_after_sha256": "f95d8119b8da5601a9e5470ac3d5b46e3897daf3ea1983b76dbff83ac50492f3",
+ "bank_sha256": "eb947ae6d16138b8656e25e0792a63575e290695c95395e37dbd15ad14a9eddd",
+ "bank_changes": [
+  {
+   "card": "minute_intraday_momentum_payoff",
+   "from": "queued",
+   "to": "answered",
+   "answered_by": "results/minute_intraday_momentum_payoff.json"
+  }
+ ],
+ "cells": 33,
+ "counts_before": {
+  "RECORDED": 32,
+  "ANSWER_OFF_PATH": 1
+ },
+ "counts_after_status": {
+  "done": 33
+ },
+ "blind_to_queue_before": [
+  "minute_intraday_momentum_payoff"
+ ],
+ "re_run_risk_before": [
+  "minute_intraday_momentum_payoff"
+ ],
+ "applied": [
+  {
+   "cell_id": "minute_intraday_momentum_payoff",
+   "action": "settle",
+   "from": {
+    "status": "failed",
+    "verdict": null,
+    "result": "results/bench_minute_intraday_momentum_payoff.json"
+   },
+   "to": {
+    "status": "done",
+    "verdict": "NO_EDGE_AFTER_COST",
+    "result": "results/minute_intraday_momentum_payoff.json"
+   },
+   "evidence_cutoff": "2026-12-02"
+  }
+ ],
+ "skipped": [],
+ "not_applied_problems": [],
+ "states": {
+  "fut_trend": "RECORDED",
+  "bond_curve": "RECORDED",
+  "astock_lowvol": "RECORDED",
+  "bond_defensive": "RECORDED",
+  "revalidate": "RECORDED",
+  "idx_fut_basis_reuse": "RECORDED",
+  "cb_dual_low_reuse": "RECORDED",
+  "astock_resid_industry_reuse": "RECORDED",
+  "basis_capacity": "RECORDED",
+  "basis_timing_size": "RECORDED",
+  "repo_ladder": "RECORDED",
+  "cb_floor": "RECORDED",
+  "pair_index_60d": "RECORDED",
+  "pair_all10_60d": "RECORDED",
+  "pair_commodity_60d": "RECORDED",
+  "trend_single_IC_long": "RECORDED",
+  "trend_single_AU_long": "RECORDED",
+  "trend_single_T_long": "RECORDED",
+  "reversal_index_5d": "RECORDED",
+  "robust_ma_index": "RECORDED",
+  "robust_tsmom_commodity": "RECORDED",
+  "robust_donchian_index": "RECORDED",
+  "census_index_futures": "RECORDED",
+  "census_commodity": "RECORDED",
+  "basis_timing_perm": "RECORDED",
+  "census_bond_futures": "RECORDED",
+  "pair_bond_curve_60d": "RECORDED",
+  "trend_single_RB_long": "RECORDED",
+  "trend_single_SC_long": "RECORDED",
+  "reversal_commodity_5d": "RECORDED",
+  "paper_basis_timing": "RECORDED",
+  "basis_timing_funding_impact": "RECORDED",
+  "minute_intraday_momentum_payoff": "ANSWER_OFF_PATH"
+ },
+ "pre_verdicts": {
+  "fut_trend": "donchian=NO_EDGE · ma_cross=NO_EDGE_REPACKAGES_BETA · reversal=NO_EDGE · tsmom=NO_EDGE · xs_mom=NO_EDGE",
+  "bond_curve": "T-TF:trend=NO_EDGE · T-TF:zrev=NO_EDGE · T-TS:trend=NO_EDGE · T-TS:zrev=NO_EDGE · TF-TS:trend=NO_EDGE · TF-TS:zrev=NO_EDGE",
+  "astock_lowvol": "NO_EDGE",
+  "bond_defensive": "NO_EDGE",
+  "revalidate": "ALL_HOLD",
+  "idx_fut_basis_reuse": "C1=True · C2=True · C3=True · carries=[{'fut': 'IF', 'median_ann_pct': 2.522, 'drift_pct': 1.797, 'net_carry_pct': 0.725, 'C1': False, 'C2': True}, {'fut': 'IC', 'median_ann_pct': 5.031, 'drift_pct': 0.881, 'net_carry_pct': 4.15, 'C1': True, 'C2': True}, {'fut': 'IH', 'median_ann_pct': 1.737, 'drift_pct': 0.0, 'net_carry_pct': 1.737, 'C1': False, 'C2': True}, {'fut': 'IM', 'median_ann_pct': 8.907, 'drift_pct': 2.925, 'net_carry_pct': 5.982, 'C1': True, 'C2': True}] · controls=[{'etf': 'sh510300', 'ann_pct': 1.797, 'ok': True}, {'etf': 'sh510500', 'ann_pct': 0.881, 'ok': True}, {'etf': 'sh512100', 'ann_pct': 2.925, 'ok': True}] · criteria_revision={'C3_original': '|ETF - index| <= 6.0%/yr', 'C3_now': 'control drift within the dividend band 0..6%/yr, and carry judged net of it', 'why': \"the ETF/index pair differs structurally by dividend accrual (+1.77/+0.88/+2.96%/yr measured), so the original threshold was falsified by this repo's own panel rather than by a reading the line wanted\", 'C1_now': 'net_carry (futures carry - control drift) >= 3.0%/yr'} · note=KILL closes the line per O-20261114-2325 section 3 step 4; the panel stays. · verdict=OPEN",
+  "cb_dual_low_reuse": "{\"verdict\": \"NO_EDGE\", \"ann_pct\": 7.64, \"vs_equal_weight_pp\": 0.83}",
+  "astock_resid_industry_reuse": "{\"verdict\": \"ONE_YEAR_STORY\", \"ann_pct\": 3.76, \"ex_best_year_pct\": 0.14}",
+  "basis_capacity": "CAPACITY_OK_AND_SIZED",
+  "basis_timing_size": "GO",
+  "repo_ladder": "GC001=BASELINE_REFERENCE · GC003=NO_EDGE · GC004=NO_EDGE · GC007=NO_EDGE · GC014=NO_EDGE · GC028=NO_EDGE · GC091=NO_EDGE · GC182=NO_EDGE · R-001=NO_EDGE · R-003=NO_EDGE · R-007=NO_EDGE",
+  "cb_floor": "CLOSED_AT_POWER",
+  "pair_index_60d": "NO_EDGE",
+  "pair_all10_60d": "NO_EDGE",
+  "pair_commodity_60d": "NO_EDGE",
+  "trend_single_IC_long": "NO_EDGE",
+  "trend_single_AU_long": "NO_EDGE",
+  "trend_single_T_long": "NO_EDGE",
+  "reversal_index_5d": "NO_EDGE",
+  "robust_ma_index": "UNSTABLE_ACROSS_PARAMS",
+  "robust_tsmom_commodity": "UNSTABLE_ACROSS_PARAMS",
+  "robust_donchian_index": "UNSTABLE_ACROSS_PARAMS",
+  "census_index_futures": "CENSUS_UNPOWERED",
+  "census_commodity": "CENSUS_LEANS_POSITIVE",
+  "basis_timing_perm": "SIGNIFICANT",
+  "census_bond_futures": "CENSUS_LEANS_POSITIVE",
+  "pair_bond_curve_60d": "NO_EDGE",
+  "trend_single_RB_long": "NO_EDGE",
+  "trend_single_SC_long": "NO_EDGE",
+  "reversal_commodity_5d": "NO_EDGE",
+  "paper_basis_timing": "TRACKING",
+  "basis_timing_funding_impact": "GO_SURVIVES_THE_TWO_COSTS",
+  "minute_intraday_momentum_payoff": "NO_EDGE_AFTER_COST"
+ },
+ "guards": {
+  "contention": {
+   "verdict": "CLEAN",
+   "age_min": 18.4,
+   "probe_verdict": "PEER_IDLE_ALIVE",
+   "clean": true,
+   "why": "probe clean and fresh"
+  },
+  "queue_age_sec": 690.5,
+  "tick_age_sec": 992.0,
+  "fresh_queue_sec": 120.0,
+  "tick_live_sec": 180.0,
+  "clean": true,
+  "blockers": []
+ },
+ "applyable_now": true,
+ "apply_command": "python scripts/bench_cell_settle_apply.py apply",
+ "bank_sha256_after": "b99abf3815f0ebda2c278f407788d15226463247203b9d0ab11080cac6a9e9a3"
+}

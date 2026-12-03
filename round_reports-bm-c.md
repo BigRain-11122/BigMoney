@@ -6130,3 +6130,17 @@ watermark verdict=绿（red=false）；孤儿面=0；repo_write_contention=CLEAN
 egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务留在默认 principal，与上轮同（非会话可修，需管理员提权）。
 | 2026-12-03T17:29+08:00 | 2430 | 分钟档日内动量卡判决 NO_EDGE_AFTER_COST（4 块长x3 门槛网格）；同窗发现并修掉分钟面板午休长度错误（120->90 分钟，整个下午半场曾覆盖上午尾巴）+ 缺块连续性断言；重跑反转筛查（corr 0.1022->0.0821, t 6.22->5.18, n 3666->3948），判词不变但全部读数移动 | results/minute_intraday_momentum_payoff.json + research/MINUTE-INTRADAY-MOMENTUM-PAYOFF.md；selftest 4/4（含纯漂移 7.86bp->adj -0.08 守卫）；reversal selftest 含 4 条午休对齐腿；METHODOLOGY_ASSETS E-20261203-r2430 | 下轮：把 60 分钟臂的口径依赖接进 WORK-BANK 判词 |
 | 2026-12-03T18:26+08:00 | 2431 | 试验场细胞答案真值面：33 格里 32 真完成，唯一非 done 的 minute_intraday_momentum_payoff 问题早在 17:24 已有答案（NO_EDGE_AFTER_COST·cutoff 2026-12-02）却落在未声明路径 results/minute_intraday_momentum_payoff.json，队列记 failed（且那次是 WAIT_RESOURCE 资源跳过写的 failed），20 分钟执行器一有空就会重跑同一问题出第二张答案面 | scripts/bench_cell_answer_truth.py selftest 18/18（含两条负控）；真实面 RECORDED 32 / ANSWER_OFF_PATH 1 / 其余 0；结算计划 results/bench_cell_answer_settle_plan.json（只出计划不写共享面）| 下轮：干净窗应用结算计划；首版只认 str verdict 把 6 个多臂细胞误判成判决债，已改三源读取 |
+
+**当前活**：试验场队列结算——把「答案在盘上、队列看不见」的格子关掉，并把银行卡同步到同一事实。
+**最近实物**：`scripts/bench_cell_settle_apply.py`（selftest 35/35）+ `results/bench_cell_settle_apply.json`（APPLIED·check rc0）+ `research/BENCH-CELL-SETTLE.md`（2026-12-03T19:09:25+08:00）
+**下个里程碑**：给 STARVING 的试验线补一道**新题**（银行卡 open=0、blocked=2，补料器 EMPTY），窗 ≤48h。
+
+### 本轮实测
+- 队列 33 格 **33 done**（结算前 32 done / 1 failed）：`minute_intraday_momentum_payoff` 的答案 17:24 就在 `results/minute_intraday_momentum_payoff.json`（NO_EDGE_AFTER_COST·cutoff 2026-12-02），但队列 `result` 指向一张不存在的面，`read_verdict()` 读空 → 18:14/18:34 两拍反复重捡。结算后 `bench_hub.read_verdict()` 读回判词、`due=False`。
+- 银行卡同一事实同步：`queued → answered` + `answered_by` 指针；补料器与供给读者此前对同一张卡口径不一（24 answered + 1 queued vs 25 answered），现在两边都是 25 answered / 2 blocked。
+- 看板 C2_cost_model 由红转绿：该格成本率原本只写在 `config.cost_bp_side`，看板读顶层 → 判「no cost rate printed」。改成顶层 `cost{basis:per_side_bp, side_bp:3.0}` 后重跑，**逐字段比对只多这一键**（verdict/cutoff/grid 全不动），证明不是重算。
+- 看板现状 24 绿 / 2 红（G6_ingest 对端沉默 211h、P1_cpu_fill duty 0%），line_state=STARVING（银行卡无 open，补料器 EMPTY）。
+- S6 链本轮 24 腿 rc0（首次 14 腿 + 重跑前 10 腿）；`strategy_scorecard` 单跑 284.3s rc0——链上 resident_red rc=-1 是它被切片预算打断，不是算错。
+- 探针：孤儿面=0；repo_write_contention=CLEAN（PEER_IDLE_ALIVE）；watermark 绿（red=false）；D-19 decisions sha256=79e3083b… 未变；fleet/orders 119 件全 ack。
+
+| 2026-12-03T19:09:25+08:00 | 2432 | 试验场队列结算落地：`failed→done` 一格（NO_EDGE_AFTER_COST）+ 银行卡 `queued→answered`，带回滚可验证的 APPLIED 面与 35/35 自检；同时修掉 C2_cost_model 的读侧盲区（成本率搬到面顶层，重跑逐字段仅多一键） | `results/bench_cell_settle_apply.json`（check rc0 APPLIED_VERIFIED）+`research/BENCH-CELL-SETTLE.md`；读者口径复验=refill 25 answered/2 blocked == supply_truth 25；block_board 24 绿 2 红 | 下轮：给 STARVING 的试验线补一道新题（银行卡 open=0）|

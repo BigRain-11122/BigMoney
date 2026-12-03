@@ -1,6 +1,6 @@
 # 分钟级日内动量：付完成本还剩什么
 
-generated 2026-12-03T17:24:29+0800 | 证据截止 2026-12-02 | 判决 **NO_EDGE_AFTER_COST**
+generated 2026-12-03T18:47:14+0800 | 证据截止 2026-12-02 | 判决 **NO_EDGE_AFTER_COST**
 
 来源：`research/WORK-BANK.json` 的 `minute_intraday_momentum_payoff` 卡（r2429 反转筛查发现符号相反后衍生）。判据在跑前冻结：净 bp/块 > 0 且置换 p ≤ 0.05 且 ≥3/5 标的同向。任一门槛以上仍为负 = 判死整个日内动量家族。
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T05:22:16+08:00",
+ "updated": "2026-12-03T18:39:27+08:00",
  "note": "策略试验场队列。一格=一个能改变下不下注/下多大的问题；判据写在脚本顶部、跑前冻结。status: pending=待跑 / done=有判决 / failed=失败待重试 / blocked=两次失败已停。",
  "cells": [
   {
@@ -784,6 +784,36 @@
     "quote": "GO_SURVIVES_THE_TWO_COSTS",
     "why": "this card was merged into the bank at r2314, after the two charges it asks about had already been measured and published on 2026-11-29; the 07:34 tick picked it up before the bank status was corrected. No arm of this card was ever run -- the verdict here records where the answer lives, it is not a backtest result."
    }
+  },
+  {
+   "id": "minute_intraday_momentum_payoff",
+   "title": "minute_intraday_momentum_payoff",
+   "question": "分钟块收益在 A 股宽基 ETF 上是显著正自相关（30 分钟 corr=+0.101 t=4.18；60 分钟 +0.235 t=5.80；15 分钟 +0.102 t=6.22，5 只宽基、约 50 个交易日，见 results/minute_intraday_reversal_screen.json）：把动量臂做成可下单形状——块长拉到 120 分钟（日均两块）或只在首块方向明确时持有，能否让每笔的毛边缘超过往返成本，并在样本外站住？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/minute_intraday_momentum_payoff.json"
+   ],
+   "result": "results/minute_intraday_momentum_payoff.json",
+   "page": "research/BENCH-MINUTE_INTRADAY_MOMENTUM_PAYOFF.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "done",
+   "attempts": 1,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "(a) 日内动量是否值得单独建车道与继续积累分钟档 (b) 分钟档前向采集的续投判断",
+   "target_edge_pp": 3.0,
+   "runs": 6,
+   "last_run": "2026-12-03T18:34:26+08:00",
+   "last_seconds": 0.0,
+   "last_skip": "WAIT_RESOURCE",
+   "last_reason": "DENY_CPU_LOAD: {'ram_free_gb': 18.72, 'cpu_load_pct': 99.6, 'gpu_util_pct': 10, 'vram_used_mb': 11618, 'comfy_running': 1, 'comfy_pending': 0, 'media_cpu_jobs': 1, 'media_ram_gb': 11.04}",
+   "last_error": "",
+   "verdict": "NO_EDGE_AFTER_COST",
+   "answered_by": "results/minute_intraday_momentum_payoff.json",
+   "finished": "2026-12-03T18:39:27+08:00"
   }
  ]
 }

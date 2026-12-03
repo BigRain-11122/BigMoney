@@ -1,6 +1,6 @@
 # 策略试验场状态（bench hub）
 
-updated 2026-12-03T05:22:16+08:00 | 细胞数 32
+updated 2026-12-03T18:39:27+08:00 | 细胞数 33
 
 | id | 状态 | 判决 | 最近跑 | 秒 | 问题 |
 |---|---|---|---|---|---|
@@ -36,6 +36,7 @@ updated 2026-12-03T05:22:16+08:00 | 细胞数 32
 | reversal_commodity_5d | done | NO_EDGE | 2026-11-24T21:38:47+08:00 | 1.2 | 商品三品种五日反转（多跌空涨），净后有无收成？ |
 | paper_basis_timing | done | TRACKING | 2026-11-24T21:43:53+08:00 | 0.9 | 唯一过判的基差定仓位线，每天按冻结规则记一次仓与盈亏：累计 carry 是否持续为正？ |
 | basis_timing_funding_impact | done | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | 2026-11-30T07:37:15+08:00 | 0.8 | 基差择时 GO（IC 加权 10.09pp vs 常开 2.73pp，1.5 bp/边，见 results/bench_ |
+| minute_intraday_momentum_payoff | done | NO_EDGE_AFTER_COST | 2026-12-03T18:34:26+08:00 | 0.0 | 分钟块收益在 A 股宽基 ETF 上是显著正自相关（30 分钟 corr=+0.101 t=4.18；60 分钟 +0. |
 
 ## 队列规则
 

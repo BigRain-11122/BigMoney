@@ -291,6 +291,10 @@ def run(cost_bp: float) -> int:
                    "seed": SEED, "feed_dir": "data/minute_feed",
                    "target_edge_pp": VERDICT_TARGET_PP},
         "verdict": verdict,
+        # the board's own reader looks for the cost rate at the top of the face, not inside
+        # config: nesting it there left this cell unable to say what its cost was (C2 red)
+        "cost": {"basis": "per_side_bp", "side_bp": cost_bp,
+                 "round_trip_bp": round_trip_bp},
         "demean_sign_flip_symbols": flips,
         "verdict_by_block": verdicts,
         "tradable_hits": tradable_hits,
