@@ -1,9 +1,9 @@
-generated 2026-12-03T04:58:06+08:00
-evidence_cutoff 2026-12-02
+generated 2026-12-03T16:47:24+08:00
+evidence_cutoff 2026-12-03
 
-银行 26 张卡 · 队列 32 格 · 已答 24 / 在飞 0 / 未取 0 / 数据阻塞 2 / 悬空 0 / 答了但证不出 0
+银行 27 张卡 · 队列 32 格 · 已答 24 / 在飞 0 / 未取 1 / 数据阻塞 2 / 悬空 0 / 答了但证不出 0
 
-供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 27 张卡」。
+供给判词 = 有题可取（未取 1 + 在飞 0）。
 
 朴素读法会把 24 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 24 张。
 
@@ -35,6 +35,7 @@ evidence_cutoff 2026-12-02
 | sawtooth_basis_attribution | answered | - | SPREAD_ONLY (monotone with basis, permutation p=0.001, but no single leg reaches t=2) | - |
 | y4_denominator_shape | answered | - | GATE_ANSWER_DOES_NOT_SURVIVE_THE_DENOMINATOR | - |
 | basis_timing_timing_vs_exposure | answered | - | IF +6.20% vs 1.48%（+4.72pp，移位 p=0.008）、IH +5.07% vs 1.42%（+3.65pp，p=0.056）两条腿过判；IC +3.05% vs 1.04%（+2.01pp，p=0.416）与 IM +1.01% vs -0.29%（+1.30pp，p=0.552）只是减仓，挑日子的信息量测不出来。当年过判的 IC/IM 恰是扛不住对照的两条。 | - |
+| minute_intraday_momentum_payoff | open | - | - | - |
 
 队列里不属于银行的格 13 个——赚钱线（基差 carry/容量/时点）全在这一侧，银行里一张都没有，所以银行答完 18 张也不等于研究面见底。
 
@@ -44,7 +45,7 @@ evidence_cutoff 2026-12-02
 | bond_curve | done | {"T-TF:zrev": "NO_EDGE", "T-TF:trend": "NO_EDGE", "T-TS:zrev": "NO_EDGE", "T-TS:trend": "NO_EDGE", "TF-TS:zrev": "NO_EDGE", "TF-TS:trend": "NO_EDGE"} | 2026-11-22T23:10:26 |
 | astock_lowvol | done | {"verdict": "NO_EDGE", "H5_excess_ge_2pp": false, "ann_pct": 6.12, "excess_pp": 0.93, "excess_t": 0.45} | - |
 | bond_defensive | done | NO_EDGE | 2026-11-22T23:10:28 |
-| revalidate | done | ALARM_VERDICT_CHANGED | 2026-12-02T04:22:55 |
+| revalidate | done | ALL_HOLD | 2026-12-03T05:22:16 |
 | idx_fut_basis_reuse | done | {"kind": "reuse", "IC_net_carry_pp": 4.15, "IM_net_carry_pp": 5.89, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)"} | - |
 | cb_dual_low_reuse | done | {"verdict": "NO_EDGE", "ann_pct": 7.64, "vs_equal_weight_pp": 0.83} | - |
 | astock_resid_industry_reuse | done | {"verdict": "ONE_YEAR_STORY", "ann_pct": 3.76, "ex_best_year_pct": 0.14} | - |

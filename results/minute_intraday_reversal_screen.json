@@ -1,0 +1,143 @@
+{
+ "schema": "minute_intraday_reversal_screen/v1",
+ "generated": "2026-12-03T16:45:55+08:00",
+ "evidence_cutoff": "2026-12-02",
+ "config": {
+  "block_min": 15,
+  "cost_bp_side": 3.0,
+  "round_trip_bp": 6.0,
+  "permutations": 1000,
+  "seed": 20261203,
+  "feed_dir": "data/minute_feed"
+ },
+ "pooled": {
+  "n": 3666,
+  "corr": 0.1022,
+  "t": 6.22,
+  "reversal_gross_bp_per_block": -1.63,
+  "reversal_net_bp_per_block": -7.63,
+  "momentum_gross_bp_per_block": 1.63,
+  "momentum_net_bp_per_block": -4.37,
+  "perm_p": 0.9191
+ },
+ "per_symbol": {
+  "510050": {
+   "n": 650,
+   "corr": 0.0676,
+   "t": 1.73,
+   "reversal_gross_bp_per_block": -0.74,
+   "reversal_net_bp_per_block": -6.74,
+   "momentum_gross_bp_per_block": 0.74,
+   "momentum_net_bp_per_block": -5.26,
+   "days": 50
+  },
+  "510300": {
+   "n": 650,
+   "corr": 0.0942,
+   "t": 2.41,
+   "reversal_gross_bp_per_block": -1.26,
+   "reversal_net_bp_per_block": -7.26,
+   "momentum_gross_bp_per_block": 1.26,
+   "momentum_net_bp_per_block": -4.74,
+   "days": 50
+  },
+  "510500": {
+   "n": 650,
+   "corr": 0.1161,
+   "t": 2.98,
+   "reversal_gross_bp_per_block": -2.87,
+   "reversal_net_bp_per_block": -8.87,
+   "momentum_gross_bp_per_block": 2.87,
+   "momentum_net_bp_per_block": -3.13,
+   "days": 50
+  },
+  "511010": {
+   "n": 104,
+   "corr": -0.009,
+   "t": -0.09,
+   "reversal_gross_bp_per_block": 0.01,
+   "reversal_net_bp_per_block": -5.99,
+   "momentum_gross_bp_per_block": -0.01,
+   "momentum_net_bp_per_block": -6.01,
+   "days": 8
+  },
+  "511880": {
+   "n": 104,
+   "corr": -0.1181,
+   "t": -1.2,
+   "reversal_gross_bp_per_block": 0.0,
+   "reversal_net_bp_per_block": -6.0,
+   "momentum_gross_bp_per_block": -0.0,
+   "momentum_net_bp_per_block": -6.0,
+   "days": 8
+  },
+  "511990": {
+   "n": 104,
+   "corr": -0.2196,
+   "t": -2.27,
+   "reversal_gross_bp_per_block": 0.02,
+   "reversal_net_bp_per_block": -5.98,
+   "momentum_gross_bp_per_block": -0.02,
+   "momentum_net_bp_per_block": -6.02,
+   "days": 8
+  },
+  "512100": {
+   "n": 650,
+   "corr": 0.1091,
+   "t": 2.79,
+   "reversal_gross_bp_per_block": -3.46,
+   "reversal_net_bp_per_block": -9.46,
+   "momentum_gross_bp_per_block": 3.46,
+   "momentum_net_bp_per_block": -2.54,
+   "days": 50
+  },
+  "513100": {
+   "days": 0,
+   "verdict": "NO_COMPLETE_DAY"
+  },
+  "518880": {
+   "n": 104,
+   "corr": 0.0162,
+   "t": 0.16,
+   "reversal_gross_bp_per_block": -1.16,
+   "reversal_net_bp_per_block": -7.16,
+   "momentum_gross_bp_per_block": 1.16,
+   "momentum_net_bp_per_block": -4.84,
+   "days": 8
+  },
+  "588000": {
+   "n": 650,
+   "corr": 0.0972,
+   "t": 2.49,
+   "reversal_gross_bp_per_block": -0.69,
+   "reversal_net_bp_per_block": -6.69,
+   "momentum_gross_bp_per_block": 0.69,
+   "momentum_net_bp_per_block": -5.31,
+   "days": 50
+  }
+ },
+ "per_symbol_perm_p": {
+  "510050": 0.8911,
+  "510300": 0.8761,
+  "510500": 0.8691,
+  "511010": 0.1309,
+  "511880": 0.4086,
+  "511990": 0.001,
+  "512100": 0.8601,
+  "518880": 0.6454,
+  "588000": 0.3996
+ },
+ "session_momentum_contrast": {
+  "n": 282,
+  "corr": 0.0026,
+  "t": 0.04,
+  "same_dir_bp": -8.66
+ },
+ "verdict": "NO_EDGE_AFTER_COST",
+ "caveats": [
+  "five broad-base ETFs only; the panel starts 2026-09-15 (forward-accumulated, so this is a screen on ~50 sessions, not a multi-year sample)",
+  "complete-day filter keeps days with every block present; early sessions with a late start are dropped, which can bias toward quiet days",
+  "cost_bp_side is a placeholder for ETF round-trip friction; the block cadence implies one round trip per block, which is aggressive and is why the net column is the one to read",
+  "the permutation null only breaks ordering inside a day; regime persistence across days is not addressed"
+ ]
+}

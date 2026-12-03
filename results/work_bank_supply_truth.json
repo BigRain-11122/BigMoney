@@ -1,16 +1,17 @@
 {
  "schema": "work-bank-supply-truth/v1",
- "evidence_cutoff": "2026-12-02",
- "generated": "2026-12-03T04:58:06+08:00",
- "bank_items": 26,
+ "evidence_cutoff": "2026-12-03",
+ "generated": "2026-12-03T16:47:24+08:00",
+ "bank_items": 27,
  "queue_cells": 32,
  "counts": {
   "ANSWERED": 24,
-  "BLOCKED": 2
+  "BLOCKED": 2,
+  "UNTAKEN": 1
  },
  "supply": {
-  "has_work_to_take": false,
-  "untaken": 0,
+  "has_work_to_take": true,
+  "untaken": 1,
   "in_flight": 0,
   "answered": 24,
   "answered_unproven": 0,
@@ -302,6 +303,17 @@
    "result": null,
    "question": "已发布的基差择时比「满仓常驻」好，这只是因为它平均只拿一半仓位吗？补两条对照——同平均仓位死拿、以及把权重序列按日轮换 1..250 天（分布保留、只破对齐）——四腿各自是否仍站得住？",
    "evidence": "inline answer + 3/3 evidence file(s) on disk"
+  },
+  {
+   "id": "minute_intraday_momentum_payoff",
+   "bank_status": "open",
+   "cell_status": null,
+   "state": "UNTAKEN",
+   "verdict": null,
+   "finished": null,
+   "result": null,
+   "question": "分钟块收益在 A 股宽基 ETF 上是显著正自相关（30 分钟 corr=+0.101 t=4.18；60 分钟 +0.235 t=5.80；15 分钟 +0.102 t=6.22，5 只宽基、约 50 个交易日，见 results/minute_intraday_reversal_screen.json）：把动量臂做成可下单形状——块长拉到 120 分钟（日均两块）或只在首块方向明确时持有，能否让每笔的毛边缘超过往返成本，并在样本外站住？",
+   "evidence": null
   }
  ],
  "off_bank": [
@@ -355,8 +367,8 @@
   {
    "id": "revalidate",
    "cell_status": "done",
-   "verdict": "ALARM_VERDICT_CHANGED",
-   "finished": "2026-12-02T04:22:55+08:00",
+   "verdict": "ALL_HOLD",
+   "finished": "2026-12-03T05:22:16+08:00",
    "result": "results/bench_revalidate.json"
   },
   {

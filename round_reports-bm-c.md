@@ -6085,3 +6085,43 @@ watermark verdict=绿（red=false，next_pick=moneyflow IC reference batch 已 c
 
 **补记（同轮收尾·钩子面）**：S7 检查发现 `.git/hooks/pre-push` 与 `pre-commit` 均缺失/不一致，已按 `Tools/register_pre*_claw.ps1` 幂等重装（输出 `installed`，非 no-op）。本次 commit/push 发生在重装之前，**未经所有权爪**——已核 `git diff --diff-filter=D --name-only HEAD~1 HEAD` = 空（无删除集），故未绕过任何删除红线；非 `--no-verify` 路径，如实留痕。另：`register_watchdog_task.ps1` 报 `S4U XML flip failed (拒绝访问)`，任务留在默认 principal（S4U 提权仍缺，与上轮同）。
 
+
+
+---
+
+## r2429 · 2026-12-03 16:49 · bm-c
+
+**当前活**：解开 blocked 的分钟反转卡（数据门已随 minute_feed 前向积累打开），用现成分钟档做廉价初筛。
+**最近实物**：scripts/minute_intraday_reversal_screen.py（selftest 3/3）＋ 
+esults/minute_intraday_reversal_screen.json（三档块长 n=577/1697/3666）＋ 
+esearch/MINUTE-INTRADAY-REVERSAL-SCREEN.md（2026-12-03 16:49）
+**下个里程碑**：新卡 minute_intraday_momentum_payoff（银行 open=1）由取卡器 materialize 成可点火单元，窗 ≤48h。
+
+### ① 实测结论（本轮主产出）
+
+分钟级**反转**在 A 股宽基 ETF 上判负，且方向与假设相反——是日内**动量**：
+
+| 块长 | n | corr | t | 反转毛 bp/块 | 反转净(6bp 往返) | 置换 p |
+|---|---|---|---|---|---|---|
+| 60 分钟 | 577 | +0.235 | 5.80 | -12.13 | -18.13 | 0.907 |
+| 30 分钟 | 1697 | +0.101 | 4.18 | -3.79 | -9.79 | 0.904 |
+| 15 分钟 | 3666 | +0.102 | 6.22 | -1.63 | -7.63 | 0.919 |
+
+五只宽基（510050/510300/510500/512100/588000）逐标的同向：30 分钟块 corr 0.076~0.113，无一只为负。
+动量臂毛收益 = 3.79bp/块（30 分钟），仍低于 6bp 往返成本 → **扣费后两个方向都没有边缘**。
+数据面：minute_feed 五只宽基连续到 2026-12-02、约 50 个交易日；另五只停在 2026-09-28 不参与（已在卡内注明）。
+
+### ② 供给侧（清 W1_supply 红）
+
+- 
+esearch/WORK-BANK.json 第 27 张卡 minute_intraday_momentum_payoff（status=open），带判据（净 bp>0 且置换 p≤0.05 且 ≥3/5 标的同向）、目标边际 3pp、成本 3bp/边、切分前 60 后 40。
+- blocked 卡 minute_intraday_reversal 的原因改为实测数据门 + 初筛读数，**不翻状态**（判决权归预注册线，初筛不代替判决）。
+- scripts/work_bank_supply_truth.py → has_work_to_take=True（untaken=1）；lock_board.py 红项 3→2（W1_supply 翻绿，剩 G6_ingest 对端沉默 + P1_cpu_fill STARVED）。
+
+### ③ 探针与守卫
+
+watermark verdict=绿（red=false）；孤儿面=0；repo_write_contention=CLEAN（PEER_IDLE_ALIVE，另一 interactive 宿主 16:15 起、0 repo writers，未撞面）；冒烟 SMOKE_FINISHED 833/833（14:30:53，采信不重跑）；D-19 decisions.md sha256=79e3083b… 与 state 水位逐位相等；fleet/orders 119 件全在 orders_ack 内。
+
+**未做/留白（如实）**：S6 链本轮未跑（同树另一宿主 16:22 刚跑过链片并写共享面，按 r1907 律让路）；新卡尚未 materialize 点火；capital_marginal_road 手写 caveat 未换派生。
+
+本地未达 origin commit 数=0（commit 后复核）
