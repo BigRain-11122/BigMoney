@@ -29,6 +29,7 @@ and `cagr` must come from the same run).
 import json
 import os
 import sys
+from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +46,14 @@ REBAL, N_HOLD, COST = 20, 5, 0.0010
 VT = 0.08
 WANT = ("equity", "commodity", "convertible")  # bond-free, the production candidate
 OUT = os.path.join(PATHS.results_dir, "etf_book_cohort_age.json")
+
+# r2444: a fixed sample of large, always-traded names, so `check` can ask the panel
+# directory "which bar can you price today" without loading 1.7k files (~0.1s).
+PROBE_NAMES = ("510300", "510050", "510500", "512100", "588000", "518880", "511010",
+               "159915", "512880", "511990", "159919", "512760", "516160", "512480",
+               "512690", "515000", "512170", "159949", "159995", "512580",
+               "515790", "515880", "159740", "513100")
+
 
 ARMS = (
     ("all_vt08", None, None),
@@ -197,6 +206,8 @@ def main():
         "pick_census": "share of the five slots that went to each age bucket, production rule",
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    out["panel"] = {"last_bar": str(close.index[-1].date()), "n_names": len(cols)}
+    out["generated"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=1)
     print("verdict", verdict, "->", OUT, flush=True)
@@ -206,6 +217,47 @@ def main():
     return 0
 
 
+def panel_last_bar_probe(names=PROBE_NAMES, min_share=0.5, root=None):
+    """The panel's effective last bar, read from a sample instead of the whole panel.
+
+    Mirrors the shape of `etf_composite_pf.drop_hollow_tail`: a trailing bar is only a
+    session when a majority of the sample prints on it, so a sparse half-day at the end
+    of one file cannot move the answer. Returns None when no sample file can be read --
+    the caller must treat that as unmeasurable, never as fresh (r2324).
+    """
+    root = root or PATHS.daily_dir
+    seen = {}
+    for n in names:
+        p = os.path.join(root, n + ".csv")
+        if not os.path.exists(p):
+            continue
+        try:
+            df = pd.read_csv(p, usecols=["date"])
+        except Exception:
+            continue
+        if df.empty:
+            continue
+        for d in df["date"].tail(5):
+            k = str(d)[:10]
+            seen[k] = seen.get(k, 0) + 1
+    if not seen:
+        return None
+    need = max(1, int(len(names) * min_share))
+    good = [d for d, n in seen.items() if n >= need]
+    return max(good) if good else None
+
+
+def is_stale(face_bar, panel_bar):
+    """True = the face sits on an older bar than the panel can price.
+
+    None = unmeasurable (no face stamp, or the probe could not read the panel): a third
+    answer, not a pass (r2324: a guard that cannot read its source may not call it fresh).
+    """
+    if not face_bar or not panel_bar:
+        return None
+    return str(panel_bar) > str(face_bar)
+
+
 def check():
     """Re-derive the arm table from the artifact. No recomputation of the engine."""
     if not os.path.exists(OUT):
@@ -213,6 +265,19 @@ def check():
         return 3
     with open(OUT, encoding="utf-8") as fh:
         d = json.load(fh)
+    # r2444: the check used to only re-read its own JSON, so it could never say it was
+    # behind the panel (r1850) -- and `run_leg` only pays a refresh when the text says
+    # STALE or "face missing". Ask the panel directory, not the face.
+    face_bar = (d.get("panel") or {}).get("last_bar")
+    panel_bar = panel_last_bar_probe()
+    stale = is_stale(face_bar, panel_bar)
+    if stale is True:
+        print("STALE: the face was priced on %s, the panel now prices %s"
+              % (face_bar, panel_bar))
+        return 3
+    if stale is None:
+        print("PANEL TAIL UNMEASURABLE: face=%s probe=%s -- freshness not asserted"
+              % (face_bar, panel_bar))
     bad = []
     arms = {m.get("label"): m for m in d.get("arms") or []}
     if len(arms) != len(ARMS):
@@ -271,6 +336,36 @@ def selftest():
     age2 = age_years(close2)
     ok.append(("an unpriced name has no age (never eligible by age)",
                not np.isfinite(age2["c"]).any()))
+    # r2444: the staleness probe must be shown to speak, and to say "unmeasurable"
+    # rather than "fresh" when it cannot read the panel.
+    import shutil
+    import tempfile
+    td = tempfile.mkdtemp(prefix="cohort_probe_")
+    names = ["A", "B", "C", "D"]
+    days = ["2026-12-01", "2026-12-02", "2026-12-03"]
+    try:
+        for i, n in enumerate(names):
+            rows = days if i < 3 else days[:2]   # three print 12-03, one stops at 12-02
+            with open(os.path.join(td, n + ".csv"), "w", encoding="utf-8") as fh:
+                fh.write("date,close\n")
+                for d in rows:
+                    fh.write("%s,1.0\n" % d)
+        ok.append(("the probe takes the majority bar, not one file's extra day",
+                   panel_last_bar_probe(tuple(names), root=td) == "2026-12-03"))
+        sparse = tempfile.mkdtemp(prefix="cohort_sparse_")
+        try:
+            with open(os.path.join(sparse, "A.csv"), "w", encoding="utf-8") as fh:
+                fh.write("date,close\n2026-12-03,1.0\n")
+            ok.append(("one name out of four is not a session (sparse tail dropped)",
+                       panel_last_bar_probe(("A", "B", "C", "D"), root=sparse) is None))
+        finally:
+            shutil.rmtree(sparse, ignore_errors=True)
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+    ok.append(("stale is a comparison, and unmeasurable is not fresh",
+               is_stale("2026-12-02", "2026-12-03") is True
+               and is_stale("2026-12-03", "2026-12-03") is False
+               and is_stale(None, "2026-12-03") is None))
     for label, good in ok:
         print(("PASS " if good else "FAIL ") + label)
     n_bad = sum(1 for _, g in ok if not g)

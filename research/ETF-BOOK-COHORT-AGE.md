@@ -1,6 +1,6 @@
 # ETF 书 · 上市年限分解（这 11.5% 是不是靠年轻基金撑的）
 
-日期 2026-12-04｜工具 `scripts/etf_book_cohort_age.py`｜面 `results/etf_book_cohort_age.json`（`check` CHECK OK，`selftest` 6/6）
+日期 2026-12-04｜工具 `scripts/etf_book_cohort_age.py`｜面 `results/etf_book_cohort_age.json`（`check` CHECK OK，`selftest` 9/9）｜链腿 `etf_book_cohort_age`（r2444 接入）
 
 ## 一句话
 
@@ -50,3 +50,15 @@
 ## 结论怎么用
 
 生产候选的主打数字不需要为「年轻基金红利」打折；若要更保守，可以只报 `mature3_vt08` 的 **10.52%/1.040/−10.46%** 作为「只用当时已存在 3 年的基金」的下限口径 —— 代价不到 1pp，样本外代价 0.56pp。回测面的下一次改法（止损/换手/权重）可以在这两条口径上同时过门。
+
+## 接链与新鲜度契约（r2444）
+
+这张面在 r2443 是「人手跑一次」的孤儿面（r1282/r1322 族）。接进 S6 链时暴露了 r1850 的另一半：原来的 `check` 只重读自己的 JSON，**永远说不出「我落在面板后面」**，而 `run_leg` 只在输出里见到 `STALE` 或 `face missing` 才付刷新 —— 那么接上链也只会是一根天天绿的假腿，或者一根永远红的死腿。
+
+现在的契约（三条都可复核）：
+
+- 面自带 `panel.last_bar`（这份面板能定价到的最后一根 bar）与 `generated`；
+- `check` 去问**面板目录**（`data/daily/` 里固定的 24 只大票探针，~0.1s），不去问自己的面；探针按「过半名字都印了才算一个 session」取尾 bar，形状对齐 `drop_hollow_tail`；
+- 三种判词分开：落后 = `STALE: the face was priced on …`（rc3，链付刷新）；一致 = `CHECK OK …`（rc0）；**读不到面板 = `PANEL TAIL UNMEASURABLE … freshness not asserted`（rc0 但不宣称新鲜）**。
+
+行为腿实测（r2444，in-process 拷盘改一格跑真 `check()`）：现bar → rc0 `CHECK OK`；把 `panel.last_bar` 改成 2026-12-01 → rc3 `STALE: … priced on 2026-12-01, the panel now prices 2026-12-03`；把 stamp 清空 → rc0 `PANEL TAIL UNMEASURABLE`。全量重算的六个臂读数与 r2443 逐位相同（11.48% / −0.96pp / 选坑 65.5%-34.1%-0.5%），说明接链没有改任何数字。

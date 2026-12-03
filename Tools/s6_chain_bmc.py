@@ -1707,6 +1707,18 @@ LEGS = [
     ("etf_book_k_gap",
      ["python", "scripts/etf_book_k_gap.py"],
      ["python", "scripts/etf_book_k_gap.py"]),
+    # r2444: the cohort-age face (r2443: is the 11.5% carried by young listings?) was
+    # published once by a human round and had no writer here -- the same r1282/r1322 class,
+    # one generation away from being a permanent orphan. Wiring it in exposed the second
+    # half of r1850: its `check` only re-read its own JSON, so it could never say "I am
+    # behind the panel" and run_leg would never pay the refresh. The face now stamps
+    # `panel.last_bar` and `check` asks the daily panel directory (fixed 24-name probe,
+    # ~0.1s) -- drift prints STALE, an unreadable panel prints UNMEASURABLE and claims
+    # nothing. The run is a full six-arm walk (~2min), so this leg sits late, after the
+    # cheap ETF-book faces.
+    ("etf_book_cohort_age",
+     ["python", "scripts/etf_book_cohort_age.py", "check"],
+     ["python", "scripts/etf_book_cohort_age.py", "run"]),
     # r2441: the page's roster section (r1725) quotes results/lane_roster_disk_audit.json,
     # and no leg ever re-ran that audit -- so on 2026-12-04 the section was priced 2026-12-02
     # against a 12-03 page and live_book_section_bars called it `no_writer`, which the smoke

@@ -2,11 +2,11 @@
 
 > 由 `scripts/capital_union_decision.py` 生成，禁手改。各面自印 cutoff：
 
-- `carry_open_capital` = 2026-12-02
+- `carry_open_capital` = 2026-12-03
 - `etf_book_capacity_edge` = 2026-12-03
 - `etf_book_ticket_floor` = 2026-12-03
 
-**判词** `ETF_BOOK_IS_THE_ONLY_ONE_THIS_ACCOUNT_CAN_OPEN_TODAY` / 最弱面 cutoff = 2026-12-02
+**判词** `ETF_BOOK_IS_THE_ONLY_ONE_THIS_ACCOUNT_CAN_OPEN_TODAY` / 最弱面 cutoff = 2026-12-03
 
 ## 一行话
 
