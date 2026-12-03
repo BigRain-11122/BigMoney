@@ -18541,3 +18541,11 @@ results/ths_panel_landing.json。
 - 实锚（2026-12-03 r2409）：接线时还发现第二个坑——freshness_problem 读的 criteria.gate_panel_last 是 run 时抄下来的快照，闸面后来前进，两个数字仍然相等。改成当场 `load_gate().data.last` 才是真的外部锚。证据：selftest 22→24（L15 负控=把面板日钉到 2000-01-01 必须报 STALE、L16 正控=今天这根 bar 不许因为新鲜度变红）；实跑负控（改面上 panel_last→rc3 并印出两个日期）与正控（复原→rc0）各一次；重建页后 section_bars off 5→1（剩下的 width_fit 是按设计用票面那一行定价，重跑也是同一行）。
 - 正法三条：①新守卫必须有一条腿证明它**会在旧输入上变红**，并且那条腿要被 check 真的调用——只在 selftest 里被调用等于没接（r1282 孤儿族的第二形态）；②锚一律当场读：任何被抄进自己 payload 的「上游日期」都是 run 时刻的相片，不能拿来判今天；③fail-closed：读不到闸面就写 STALE 并点名，不许沉默地算干净。
 - How：看到「A 面落后 B 面」，先查 A 的 check 里有没有那个探针（不只是有没有那个函数）；再查探针的锚是盘上现在读的，还是 run 时抄的。
+
+
+## E-20261203-r2413 「池里有活」不等于「picker 拿得到」——行自己写错三个字段，22 天的重烧活就没人点
+
+- 症状：autofill 在 py 6.3%、池里三条活时报 `pool_empty_or_busy`。那三条是 r1886/r2125 手写进池的：`status=open`（picker 只认 `ready`）、无 `runner`/`workers_plan`/`shards`（三件齐才可认领）、K10/K20 的 cmd 还写着脚本从未定义的 `--buffer-k`（真参数是 `--k`，即便被认领也只会静默按 k=0.0 重烧）。叠加 `Bigmoney-Autofill` 任务 DISABLED（state 停 11-11），这批「ready」活在两张面上都不可见——compute_audit 连挂 30 轮的 `supply_floor`（ready 0 < floor 3）与 floor fit 只剩 2 rungs 是同一件事的两面。
+- 第二个坑：改 shared blob 删行无效。`submit` 的查重读 lane-merged 视图（shared + results/runnable_pool.<mid>.json 的 union），删行会被 union 从车道文件捞回来，只有**就地改字段**能传播——工具自己的拒绝语就写着 "edit the existing entry instead"。
+- 正法三条：①登记一律走 `autofill.py submit`（入口即校验 runner 在盘 + multiproc 源码扫描 + shards + workers + consumer_plan），禁手写 JSON 行；②巡检「池饿」时先按 picker 契约逐字段核（status/runner/workers_plan/shards/参数名是否脚本真的解析），再问计划任务是否在役；③`--help` 探用法前先确认脚本认 argparse——对不认的脚本，`--help` 会直接干活（本轮就是这样误触发了一次正确的重建）。
+- How：看到「池里有活但 py 低」，先问三句——行是 ready 还是别的词？三件契约齐不齐？那个任务还 enabled 吗？三问任一为否，就不是机器懒，是供给面在说谎。
