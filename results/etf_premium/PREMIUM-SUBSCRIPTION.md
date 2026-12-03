@@ -1,28 +1,28 @@
-# Premium vs the fund's own purchase channel -- 2026-12-01
+# Premium vs the fund's own purchase channel -- 2026-12-02
 
 **Answer (derived):** 5/5 legs show no open primary subscription anywhere in coverage; exchange-only on their latest stamp: 510760, 512040, 159655, 513690, 159519; the 187 hard-suspended sessions are 100 runs (75 of them a single NAV row); with the 75 one-row valuation gaps removed the block still sits wider on 159519 and not on 159655, 513690; 510760 has no real suspension left at all; 159519's gap sits in its single 3-session run (own gap +2.59) while its other 21 runs read -0.00; the single-row runs are not spread over the calendar: Tue carries 43% of them against 20% of priced sessions (chance 9e-06), so a one-row word is a word printed that session, not a fund policy; what those one-row words are is a valuation gap, not an announcement: 75/75 of them suspend 赎回 on the same row, they move the NAV by 0.16 of a normal session (median), and 45/75 sit on a session the HKEX calendar explains against 5.9% of ordinary sessions (10.2x); closed channel is consistent with a standing premium, not a verdict on it
 
-**Session (derived):** premiums priced on 2026-12-01 against a ticket of 2026-12-01 -- every leg prices the ticket's own session; the price/IOPV column comes from the 2026-12-01 board face (ticket_session)
+**Session (derived):** premiums priced on 2026-12-02 against a ticket of 2026-12-02 -- every leg prices the ticket's own session; the price/IOPV column comes from the 2026-12-02 board face (ticket_session)
 
 Ruler: panel close / the newest unit NAV stamped strictly before that close - 1. Status joined on: 申购状态 printed on the NAV stamp the premium used.
 
 | leg | class | amount CNY | premium (NAV ruler) | board (price/IOPV) | ruler gap pp | priced session | stamp | 申购状态 on stamp | hard-suspended sessions | premium>=10% sessions | share closed at high | window verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 510760 | equity | 86,242 | -0.60% | -0.02% | -0.58 | 2026-12-01 | 2026-11-30 | 场内买入 | 1 | 1 | 100% | CHANNEL_CLOSED_THROUGHOUT |
-| 512040 | equity | 86,254 | +0.13% | -0.13% | +0.26 | 2026-12-01 | 2026-11-30 | 场内买入 | 0 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
-| 159655 | crossborder | 86,310 | +7.76% | +7.13% | +0.63 | 2026-12-01 | 2026-11-30 | 场内买入 | 92 | 12 | 100% | CHANNEL_CLOSED_THROUGHOUT |
-| 513690 | crossborder | 86,232 | -0.68% | -1.26% | +0.58 | 2026-12-01 | 2026-11-30 | 场内买入 | 64 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
-| 159519 | crossborder | 86,273 | -0.61% | -0.62% | +0.01 | 2026-12-01 | 2026-11-30 | 场内买入 | 30 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
+| 510760 | equity | 86,211 | +0.57% | +0.20% | +0.38 | 2026-12-02 | 2026-12-01 | 场内买入 | 1 | 1 | 100% | CHANNEL_CLOSED_THROUGHOUT |
+| 512040 | equity | 86,249 | -0.56% | -0.10% | -0.46 | 2026-12-02 | 2026-12-01 | 场内买入 | 0 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
+| 159655 | crossborder | 86,271 | +8.44% | +8.71% | -0.27 | 2026-12-02 | 2026-11-30 | 场内买入 | 92 | 12 | 100% | CHANNEL_CLOSED_THROUGHOUT |
+| 513690 | crossborder | 86,291 | -1.97% | -1.64% | -0.33 | 2026-12-02 | 2026-12-01 | 场内买入 | 64 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
+| 159519 | crossborder | 86,291 | -1.39% | -0.84% | -0.55 | 2026-12-02 | 2026-12-01 | 场内买入 | 30 | 0 | n/a | CHANNEL_CLOSED_THROUGHOUT |
 
 ## Within-leg contrast: hard-suspended vs exchange-only
 
 | leg | verdict | median premium, 暂停申购 | median premium, 场内买入 | gap pp | n |
 |---|---|---|---|---|---|
-| 510760 | NO_CONTRAST | +1.19% | +0.04% | n/a | 1 / 1507 |
-| 512040 | NO_CONTRAST | n/a | +0.02% | n/a | 0 / 1918 |
-| 159655 | BLOCK_DOES_NOT_WIDEN | +1.93% | +0.99% | +0.94 | 92 / 904 |
-| 513690 | BLOCK_DOES_NOT_WIDEN | +0.50% | -0.04% | +0.54 | 64 / 1279 |
-| 159519 | BLOCK_DOES_NOT_WIDEN | +0.50% | +0.22% | +0.28 | 30 / 756 |
+| 510760 | NO_CONTRAST | +1.19% | +0.04% | n/a | 1 / 1508 |
+| 512040 | NO_CONTRAST | n/a | +0.02% | n/a | 0 / 1919 |
+| 159655 | BLOCK_DOES_NOT_WIDEN | +1.93% | +0.99% | +0.94 | 92 / 905 |
+| 513690 | BLOCK_DOES_NOT_WIDEN | +0.50% | -0.04% | +0.54 | 64 / 1280 |
+| 159519 | BLOCK_DOES_NOT_WIDEN | +0.50% | +0.22% | +0.28 | 30 / 757 |
 
 ### The same contrast with the valuation gaps removed
 
@@ -57,7 +57,7 @@ the same fact repeated. The table above counts days; this one counts runs.
 | 512040 | 1 | 0 | 0 | n/a | 0 (n/a..n/a) | n/a | n/a | n/a | NO_BLOCKED_EPISODES |
 | 159655 | 71 | 35 | 34 | 1 | 58 (2024-03-07..2024-06-03) | +0.94 | +0.94 | +0.72 | EPISODE_GAP_DOES_NOT_WIDEN |
 | 513690 | 85 | 42 | 24 | 1 | 3 (2021-09-17..2021-09-23) | +0.19 | -0.66 | +0.22 | EPISODE_GAP_DOES_NOT_WIDEN |
-| 159519 | 45 | 22 | 16 | 1 | 3 (2024-12-25..2024-12-27) | +0.26 | +2.59 | -0.00 | EPISODE_GAP_DOES_NOT_WIDEN |
+| 159519 | 45 | 22 | 16 | 1 | 3 (2024-12-25..2024-12-27) | +0.27 | +2.59 | -0.00 | EPISODE_GAP_DOES_NOT_WIDEN |
 
 Run-level gap = median over blocked runs of (that run's own median premium - the
 leg's exchange-only median), so one long block cannot stand in for hundreds of
@@ -114,11 +114,11 @@ does not.
 |---|---|---|---|---|---|---|---|---|---|
 | 510760 | 1 | Thu | 100% | 20% | 0.2 | 1 | 1 | 15(1) | TOO_FEW_BLIPS |
 | 512040 | 0 | n/a | n/a | n/a | n/a | 0 | 0 | n/a | TOO_FEW_BLIPS |
-| 159655 | 34 | Tue | 53% | 20% | 2.7e-05 | 34 | 0 | 20(5), 26(4), 5(3) | BLIP_WEEKDAY_CADENCE |
+| 159655 | 34 | Tue | 53% | 20% | 2.6e-05 | 34 | 0 | 20(5), 26(4), 5(3) | BLIP_WEEKDAY_CADENCE |
 | 513690 | 24 | Tue | 38% | 20% | 0.038 | 24 | 0 | 2(5), 4(2), 10(2) | BLIP_NO_CADENCE |
 | 159519 | 16 | Mon | 31% | 20% | 0.19 | 16 | 0 | 2(4), 4(1), 5(1) | BLIP_NO_CADENCE |
 
-**Pooled:** 75 single-row runs out of 100 blocked runs; **Tue carries 43% of them against 20% of all priced sessions** (one-sided chance 8.7e-06). Peak days of the month: 2(9), 20(5), 5(4). 75 of the runs are bracketed by 场内买入 on both sides, and 1 carry a NAV jump larger than 3% -- a split or a big distribution, not a quota.
+**Pooled:** 75 single-row runs out of 100 blocked runs; **Tue carries 43% of them against 20% of all priced sessions** (one-sided chance 8.5e-06). Peak days of the month: 2(9), 20(5), 5(4). 75 of the runs are bracketed by 场内买入 on both sides, and 1 carry a NAV jump larger than 3% -- a split or a big distribution, not a quota.
 
 
 Only 1 of 5 legs clear the line on their own (159655); the rest lean the same way with too few runs to call it, which is why the pooled reading above -- not a per-leg one -- is the sentence this section quotes.
@@ -139,7 +139,7 @@ closure calendar (NYSE closures, rule-derived: New Year, MLK, Presidents, Good F
 
 | leg | one-row runs | 赎回 also suspended | NAV unchanged exactly | median |dNAV| vs a normal session | share <= quarter | closure in the gap (full/early) | unmatched | closure rate | ordinary-session rate | lift | verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 510760 | 1 | 1 | 0 | 9.845 | 0% | 0/0 | 1 | 0% | 4.8% | 0.0x | CAUSE_UNRESOLVED |
+| 510760 | 1 | 1 | 0 | 9.848 | 0% | 0/0 | 1 | 0% | 4.8% | 0.0x | CAUSE_UNRESOLVED |
 | 512040 | 0 | 0 | 0 | n/a | 0% | 0/0 | 0 | n/a | 4.7% | n/a | NO_ONE_ROW_RUNS |
 | 159655 | 34 | 34 | 2 | 0.195 | 62% | 33/0 | 1 | 97% | 1.9% | 51.9x | CALENDAR_GAP |
 | 513690 | 24 | 24 | 0 | 0.127 | 58% | 1/0 | 23 | 4% | 4.9% | 0.9x | CALENDAR_GAP |
@@ -154,7 +154,7 @@ closure calendar (NYSE closures, rule-derived: New Year, MLK, Presidents, Good F
 | NYSE | rule list, window (prev_stamp, stamp] | 35/75 | 47% | 4.4% | 10.6x | no |
 | HKEX | measured on HSI (no bar / half day / shut weekday in the gap) | 45/75 | 60% | 5.9% | 10.2x | yes |
 
-HKEX series used here: **3270 sessions, 2013-08-20..2026-12-01** (read: cache). The half-day cutoff is a ruler, so the Hong Kong reading is printed at three of them -- 43/75 runs at 50% of trailing turnover, 45 at 60%, 49 at 70% -- and the page quotes no single one as the answer.
+HKEX series used here: **3271 sessions, 2013-08-20..2026-12-02** (read: fetched). The half-day cutoff is a ruler, so the Hong Kong reading is printed at three of them -- 43/75 runs at 50% of trailing turnover, 45 at 60%, 49 at 70% -- and the page quotes no single one as the answer.
 
 **Named per leg:** HKEX explains 513690, 159519; NYSE explains 159655; left unnamed: 510760. The pool word above is a different question from these: it asks which calendar explains most of the 116 runs, not which one explains a given leg.
 

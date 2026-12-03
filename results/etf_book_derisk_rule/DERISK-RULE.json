@@ -1,7 +1,7 @@
 {
   "face": "etf_book_derisk_rule",
-  "asof": "2026-12-01T19:39:09+0800",
-  "evidence_cutoff": "2026-11-30",
+  "asof": "2026-12-02T22:01:23+0800",
+  "evidence_cutoff": "2026-12-02",
   "cell": "N5_R20_10bp",
   "question": "r1486 showed no vol-target rung both clears Y4 and buys drawdown; does a de-risking RULE that only acts in bad states (own drawdown, own trend, vol target conditioned on a loss regime) clear both",
   "frozen_parameters": {
@@ -22,11 +22,11 @@
     "positive_years_share_min": 0.7
   },
   "data": {
-    "bars": 5291,
+    "bars": 5293,
     "first": "2005-02-23",
-    "last": "2026-11-30",
+    "last": "2026-12-02",
     "flips_repaired": 169,
-    "bond_free_universe": 1538,
+    "bond_free_universe": 1541,
     "cell": {
       "rebalance_days": 20,
       "top_n": 5,
@@ -36,53 +36,53 @@
     "phase_offset_days": 0
   },
   "inputs": {
-    "panel_last_bar": "2026-12-01"
+    "panel_last_bar": "2026-12-02"
   },
   "panel": {
-    "digest": "9845cbf8755906f4",
-    "bars": 5291,
-    "columns": 1538,
+    "digest": "0da5db6fb52db845",
+    "bars": 5293,
+    "columns": 1541,
     "note": "r1649: which panel this verdict priced. An empty digest means the input set moved under the read -- the chain rebuilds on a settled panel instead of quoting a mixture"
   },
   "control_gate": {
     "none": {
       "published": {
-        "cagr_pct": 0.157,
-        "top2_share": 0.7061,
+        "cagr_pct": 0.1579,
+        "top2_share": 0.7025,
         "maxdd_pct": -0.1577
       },
       "measured": {
-        "cagr_pct": 0.157,
-        "top2_share": 0.7061,
+        "cagr_pct": 0.1583,
+        "top2_share": 0.7005,
         "maxdd_pct": -0.1577
       },
       "gaps": {
-        "cagr_pp": 0.0,
-        "top2": 0.0,
+        "cagr_pp": 0.04,
+        "top2": 0.002,
         "mdd_pp": 0.0
       },
-      "reproduces": true
+      "reproduces": false
     },
     "vt08": {
       "published": {
-        "cagr_pct": 0.1137,
-        "top2_share": 0.7135,
+        "cagr_pct": 0.1145,
+        "top2_share": 0.7094,
         "maxdd_pct": -0.1021
       },
       "measured": {
-        "cagr_pct": 0.1137,
-        "top2_share": 0.7135,
+        "cagr_pct": 0.1148,
+        "top2_share": 0.7071,
         "maxdd_pct": -0.1021
       },
       "gaps": {
-        "cagr_pp": 0.0,
-        "top2": 0.0,
+        "cagr_pp": 0.03,
+        "top2": 0.0023,
         "mdd_pp": 0.0
       },
-      "reproduces": true
+      "reproduces": false
     },
-    "ok": true,
-    "detail": "both published rungs reproduce to 1e-6 on CAGR/drawdown and 1e-9 on top-2 share"
+    "ok": false,
+    "detail": "CONTROL GATE FAILED -- the comparison base does not re-derive"
   },
   "rules": [
     {
@@ -101,33 +101,33 @@
         "median": 9.5219,
         "worst": 2.3313,
         "best": 53.7327,
-        "annual_sum": 112.9102,
-        "top2_share": 0.7061,
+        "annual_sum": 113.8117,
+        "top2_share": 0.7005,
         "worst_full_only": 2.3313,
         "top2_share_full_only": 0.7236
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 25.990124543153527,
+          "net_pct": 25.99012454315348,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 9.521885183333145,
+          "net_pct": 9.521885183333211,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": 2.331348684022605,
+          "net_pct": 2.3313486840226494,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 5.267631844750542,
+          "net_pct": 5.267631844750564,
           "cohorts": 4,
           "partial": false
         },
@@ -139,13 +139,13 @@
         },
         {
           "year": "2025",
-          "net_pct": 53.73270259039869,
+          "net_pct": 53.73270259039866,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": 2.7312055054887763,
+          "net_pct": 3.632656898186948,
           "cohorts": 3,
           "partial": true
         }
@@ -153,18 +153,18 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": 2.7312055054887763,
+          "net_pct": 3.632656898186948,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.157,
-      "sharpe": 1.01,
+      "cagr_pct": 0.1583,
+      "sharpe": 1.017,
       "maxdd_pct": -0.1577,
-      "vol_realised_pct": 16.113,
+      "vol_realised_pct": 16.105,
       "turnover_per_side": 1.512,
-      "annual_sum_pp": 112.9102,
-      "top2_sum_pp": 79.7259,
+      "annual_sum_pp": 113.8117,
+      "top2_sum_pp": 79.7251,
       "scale_by_year": {
         "2020": 1.0,
         "2021": 1.0,
@@ -191,17 +191,17 @@
         "years": 7,
         "positive_years": 7,
         "median": 7.2967,
-        "worst": 0.3846,
+        "worst": 1.1265,
         "best": 43.0627,
-        "annual_sum": 81.3608,
-        "top2_share": 0.7135,
+        "annual_sum": 82.1028,
+        "top2_share": 0.7071,
         "worst_full_only": 2.8393,
         "top2_share_full_only": 0.7169
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 7.296685658205004,
+          "net_pct": 7.296685658204982,
           "cohorts": 4,
           "partial": false
         },
@@ -213,31 +213,31 @@
         },
         {
           "year": "2022",
-          "net_pct": 2.839274392400193,
+          "net_pct": 2.8392743924002595,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 5.473011567332842,
+          "net_pct": 5.473011567332753,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 14.99133812493676,
+          "net_pct": 14.991338124936892,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2025",
-          "net_pct": 43.06268157181654,
+          "net_pct": 43.0626815718167,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": 0.3845822334860527,
+          "net_pct": 1.126546626767233,
           "cohorts": 3,
           "partial": true
         }
@@ -245,18 +245,18 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": 0.3845822334860527,
+          "net_pct": 1.126546626767233,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1137,
-      "sharpe": 1.121,
+      "cagr_pct": 0.1148,
+      "sharpe": 1.131,
       "maxdd_pct": -0.1021,
-      "vol_realised_pct": 10.333,
+      "vol_realised_pct": 10.329,
       "turnover_per_side": 1.069,
-      "annual_sum_pp": 81.3608,
-      "top2_sum_pp": 58.0509,
+      "annual_sum_pp": 82.1028,
+      "top2_sum_pp": 58.0549,
       "scale_by_year": {
         "2020": 0.4486,
         "2021": 0.7328,
@@ -283,10 +283,10 @@
         "years": 7,
         "positive_years": 6,
         "median": 5.2676,
-        "worst": -2.9407,
+        "worst": -2.5153,
         "best": 45.2821,
-        "annual_sum": 87.8253,
-        "top2_share": 0.7783,
+        "annual_sum": 88.2507,
+        "top2_share": 0.7746,
         "worst_full_only": 1.9887,
         "top2_share_full_only": 0.7531
       },
@@ -299,37 +299,37 @@
         },
         {
           "year": "2021",
-          "net_pct": 1.9886682842771064,
+          "net_pct": 1.9886682842771952,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": 2.060744962337502,
+          "net_pct": 2.0607449623374574,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 5.267631844750609,
+          "net_pct": 5.267631844750542,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 13.092261569266084,
+          "net_pct": 13.092261569266107,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2025",
-          "net_pct": 45.28206901113763,
+          "net_pct": 45.28206901113761,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": -2.9407249564512905,
+          "net_pct": -2.515310949659022,
           "cohorts": 3,
           "partial": true
         }
@@ -337,18 +337,18 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": -2.9407249564512905,
+          "net_pct": -2.515310949659022,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1199,
-      "sharpe": 0.898,
+      "cagr_pct": 0.1205,
+      "sharpe": 0.902,
       "maxdd_pct": -0.1418,
-      "vol_realised_pct": 14.04,
+      "vol_realised_pct": 14.032,
       "turnover_per_side": 1.235,
-      "annual_sum_pp": 87.8253,
-      "top2_sum_pp": 68.3544,
+      "annual_sum_pp": 88.2507,
+      "top2_sum_pp": 68.359,
       "scale_by_year": {
         "2020": 0.8462,
         "2021": 0.5833,
@@ -373,55 +373,55 @@
       },
       "year_metrics": {
         "years": 7,
-        "positive_years": 6,
+        "positive_years": 7,
         "median": 8.3691,
-        "worst": -0.2944,
+        "worst": 0.4426,
         "best": 53.7327,
-        "annual_sum": 104.0919,
-        "top2_share": 0.7512,
+        "annual_sum": 104.8288,
+        "top2_share": 0.7459,
         "worst_full_only": 0.8726,
         "top2_share_full_only": 0.749
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 24.4564116218174,
+          "net_pct": 24.456411621817352,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 8.369066091734801,
+          "net_pct": 8.369066091734778,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": 0.8725534755885,
+          "net_pct": 0.8725534755885223,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 4.92628820094041,
+          "net_pct": 4.926288200940321,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 12.029210946481994,
+          "net_pct": 12.02921094648195,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2025",
-          "net_pct": 53.73270259039895,
+          "net_pct": 53.73270259039875,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2026",
-          "net_pct": -0.2943724967683137,
+          "net_pct": 0.4425735936690378,
           "cohorts": 3,
           "partial": true
         }
@@ -429,18 +429,18 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": -0.2943724967683137,
+          "net_pct": 0.4425735936690378,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1434,
-      "sharpe": 0.969,
+      "cagr_pct": 0.1445,
+      "sharpe": 0.976,
       "maxdd_pct": -0.1418,
-      "vol_realised_pct": 15.419,
+      "vol_realised_pct": 15.411,
       "turnover_per_side": 1.404,
-      "annual_sum_pp": 104.0919,
-      "top2_sum_pp": 78.1938,
+      "annual_sum_pp": 104.8288,
+      "top2_sum_pp": 78.1918,
       "scale_by_year": {
         "2020": 0.916,
         "2021": 0.9628,
@@ -469,39 +469,39 @@
         "median": 4.3098,
         "worst": -1.8629,
         "best": 47.0813,
-        "annual_sum": 89.212,
-        "top2_share": 0.8191,
+        "annual_sum": 90.1135,
+        "top2_share": 0.8109,
         "worst_full_only": -1.8629,
         "top2_share_full_only": 0.8449
       },
       "years": [
         {
           "year": "2020",
-          "net_pct": 25.990124543153527,
+          "net_pct": 25.99012454315348,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2021",
-          "net_pct": 4.106334512877474,
+          "net_pct": 4.106334512877674,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2022",
-          "net_pct": -1.8628638250083762,
+          "net_pct": -1.862863825008454,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2023",
-          "net_pct": 4.3098336026546,
+          "net_pct": 4.309833602654556,
           "cohorts": 4,
           "partial": false
         },
         {
           "year": "2024",
-          "net_pct": 6.856043281390334,
+          "net_pct": 6.856043281390223,
           "cohorts": 4,
           "partial": false
         },
@@ -513,7 +513,7 @@
         },
         {
           "year": "2026",
-          "net_pct": 2.7312055054888207,
+          "net_pct": 3.632656898187081,
           "cohorts": 3,
           "partial": true
         }
@@ -521,18 +521,18 @@
       "partial_years": [
         {
           "year": "2026",
-          "net_pct": 2.7312055054888207,
+          "net_pct": 3.632656898187081,
           "cohorts": 3,
           "approx_months_of_evidence": 8.6
         }
       ],
-      "cagr_pct": 0.1232,
-      "sharpe": 0.861,
+      "cagr_pct": 0.1246,
+      "sharpe": 0.869,
       "maxdd_pct": -0.1577,
-      "vol_realised_pct": 15.204,
+      "vol_realised_pct": 15.196,
       "turnover_per_side": 1.35,
-      "annual_sum_pp": 89.212,
-      "top2_sum_pp": 73.0735,
+      "annual_sum_pp": 90.1135,
+      "top2_sum_pp": 73.073,
       "scale_by_year": {
         "2020": 1.0,
         "2021": 0.8333,
@@ -546,363 +546,56 @@
       "mean_scale": 0.8631
     }
   ],
-  "phase_test": {
-    "vt08": {
-      "phases": [
-        {
-          "phase_offset_days": 0,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7135,
-          "control_top2_share": 0.7061,
-          "maxdd_pct": -0.1021,
-          "control_maxdd_pct": -0.1577,
-          "drawdown_gain_pp": 5.56,
-          "cagr_gain_pp": -4.33
-        },
-        {
-          "phase_offset_days": 5,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7348,
-          "control_top2_share": 0.6941,
-          "maxdd_pct": -0.1179,
-          "control_maxdd_pct": -0.1873,
-          "drawdown_gain_pp": 6.94,
-          "cagr_gain_pp": -6.22
-        },
-        {
-          "phase_offset_days": 10,
-          "verdict": "ADMIT",
-          "passes": true,
-          "top2_share": 0.6973,
-          "control_top2_share": 0.7454,
-          "maxdd_pct": -0.1533,
-          "control_maxdd_pct": -0.2262,
-          "drawdown_gain_pp": 7.29,
-          "cagr_gain_pp": -7.36
-        },
-        {
-          "phase_offset_days": 15,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7719,
-          "control_top2_share": 0.8013,
-          "maxdd_pct": -0.17,
-          "control_maxdd_pct": -0.2297,
-          "drawdown_gain_pp": 5.97,
-          "cagr_gain_pp": -6.46
-        },
-        {
-          "phase_offset_days": 20,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7661,
-          "control_top2_share": 0.9281,
-          "maxdd_pct": -0.1265,
-          "control_maxdd_pct": -0.2402,
-          "drawdown_gain_pp": 11.37,
-          "cagr_gain_pp": -3.83
-        }
-      ],
-      "passes_all_phases": false,
-      "passes_n_of": "1/5",
-      "drawdown_gain_pp_min": 5.56,
-      "drawdown_gain_pp_median": 6.94,
-      "verdict_stable": false
-    },
-    "dd_brake": {
-      "phases": [
-        {
-          "phase_offset_days": 0,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7783,
-          "control_top2_share": 0.7061,
-          "maxdd_pct": -0.1418,
-          "control_maxdd_pct": -0.1577,
-          "drawdown_gain_pp": 1.59,
-          "cagr_gain_pp": -3.71
-        },
-        {
-          "phase_offset_days": 5,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7493,
-          "control_top2_share": 0.6941,
-          "maxdd_pct": -0.153,
-          "control_maxdd_pct": -0.1873,
-          "drawdown_gain_pp": 3.43,
-          "cagr_gain_pp": -3.12
-        },
-        {
-          "phase_offset_days": 10,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.815,
-          "control_top2_share": 0.7454,
-          "maxdd_pct": -0.2009,
-          "control_maxdd_pct": -0.2262,
-          "drawdown_gain_pp": 2.53,
-          "cagr_gain_pp": -3.52
-        },
-        {
-          "phase_offset_days": 15,
-          "verdict": "REFUSE",
-          "passes": false,
-          "top2_share": 1.0427,
-          "control_top2_share": 0.8013,
-          "maxdd_pct": -0.1692,
-          "control_maxdd_pct": -0.2297,
-          "drawdown_gain_pp": 6.05,
-          "cagr_gain_pp": -5.57
-        },
-        {
-          "phase_offset_days": 20,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.8619,
-          "control_top2_share": 0.9281,
-          "maxdd_pct": -0.1608,
-          "control_maxdd_pct": -0.2402,
-          "drawdown_gain_pp": 7.94,
-          "cagr_gain_pp": -1.48
-        }
-      ],
-      "passes_all_phases": false,
-      "passes_n_of": "0/5",
-      "drawdown_gain_pp_min": 1.59,
-      "drawdown_gain_pp_median": 3.43,
-      "verdict_stable": true
-    },
-    "loss_cond_vt": {
-      "phases": [
-        {
-          "phase_offset_days": 0,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7512,
-          "control_top2_share": 0.7061,
-          "maxdd_pct": -0.1418,
-          "control_maxdd_pct": -0.1577,
-          "drawdown_gain_pp": 1.59,
-          "cagr_gain_pp": -1.36
-        },
-        {
-          "phase_offset_days": 5,
-          "verdict": "ADMIT",
-          "passes": true,
-          "top2_share": 0.6897,
-          "control_top2_share": 0.6941,
-          "maxdd_pct": -0.153,
-          "control_maxdd_pct": -0.1873,
-          "drawdown_gain_pp": 3.43,
-          "cagr_gain_pp": -0.99
-        },
-        {
-          "phase_offset_days": 10,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7317,
-          "control_top2_share": 0.7454,
-          "maxdd_pct": -0.2009,
-          "control_maxdd_pct": -0.2262,
-          "drawdown_gain_pp": 2.53,
-          "cagr_gain_pp": 0.69
-        },
-        {
-          "phase_offset_days": 15,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7707,
-          "control_top2_share": 0.8013,
-          "maxdd_pct": -0.1849,
-          "control_maxdd_pct": -0.2297,
-          "drawdown_gain_pp": 4.48,
-          "cagr_gain_pp": 0.68
-        },
-        {
-          "phase_offset_days": 20,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.9005,
-          "control_top2_share": 0.9281,
-          "maxdd_pct": -0.1835,
-          "control_maxdd_pct": -0.2402,
-          "drawdown_gain_pp": 5.67,
-          "cagr_gain_pp": -0.16
-        }
-      ],
-      "passes_all_phases": false,
-      "passes_n_of": "1/5",
-      "drawdown_gain_pp_min": 1.59,
-      "drawdown_gain_pp_median": 3.43,
-      "verdict_stable": false
-    },
-    "trend_brake": {
-      "phases": [
-        {
-          "phase_offset_days": 0,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.8191,
-          "control_top2_share": 0.7061,
-          "maxdd_pct": -0.1577,
-          "control_maxdd_pct": -0.1577,
-          "drawdown_gain_pp": 0.0,
-          "cagr_gain_pp": -3.38
-        },
-        {
-          "phase_offset_days": 5,
-          "verdict": "ADMIT",
-          "passes": true,
-          "top2_share": 0.6906,
-          "control_top2_share": 0.6941,
-          "maxdd_pct": -0.155,
-          "control_maxdd_pct": -0.1873,
-          "drawdown_gain_pp": 3.23,
-          "cagr_gain_pp": 0.12
-        },
-        {
-          "phase_offset_days": 10,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.7436,
-          "control_top2_share": 0.7454,
-          "maxdd_pct": -0.2009,
-          "control_maxdd_pct": -0.2262,
-          "drawdown_gain_pp": 2.53,
-          "cagr_gain_pp": 0.29
-        },
-        {
-          "phase_offset_days": 15,
-          "verdict": "REFUSE",
-          "passes": false,
-          "top2_share": 0.7641,
-          "control_top2_share": 0.8013,
-          "maxdd_pct": -0.1865,
-          "control_maxdd_pct": -0.2297,
-          "drawdown_gain_pp": 4.32,
-          "cagr_gain_pp": 0.88
-        },
-        {
-          "phase_offset_days": 20,
-          "verdict": "CONDITIONAL",
-          "passes": false,
-          "top2_share": 0.8854,
-          "control_top2_share": 0.9281,
-          "maxdd_pct": -0.1924,
-          "control_maxdd_pct": -0.2402,
-          "drawdown_gain_pp": 4.78,
-          "cagr_gain_pp": 0.25
-        }
-      ],
-      "passes_all_phases": false,
-      "passes_n_of": "1/5",
-      "drawdown_gain_pp_min": 0.0,
-      "drawdown_gain_pp_median": 3.23,
-      "verdict_stable": false
-    }
-  },
+  "phase_test": {},
   "instrument": {
-    "available": true,
-    "control": {
-      "top2_min": 0.6941,
-      "top2_max": 0.9281,
-      "spread_pp": 23.4,
-      "straddles_line": true
-    },
-    "rules": {
-      "vt08": {
-        "top2_min": 0.6973,
-        "top2_max": 0.7719,
-        "spread_pp": 7.46,
-        "straddles_line": true,
-        "distance_to_line_pp": 0.27
-      },
-      "dd_brake": {
-        "top2_min": 0.7493,
-        "top2_max": 1.0427,
-        "spread_pp": 29.34,
-        "straddles_line": false,
-        "distance_to_line_pp": 4.93
-      },
-      "loss_cond_vt": {
-        "top2_min": 0.6897,
-        "top2_max": 0.9005,
-        "spread_pp": 21.08,
-        "straddles_line": true,
-        "distance_to_line_pp": 1.03
-      },
-      "trend_brake": {
-        "top2_min": 0.6906,
-        "top2_max": 0.8854,
-        "spread_pp": 19.48,
-        "straddles_line": true,
-        "distance_to_line_pp": 0.94
-      }
-    },
-    "unresolvable": [
-      "loss_cond_vt",
-      "trend_brake",
-      "vt08"
-    ],
-    "resolvably_above_line": [
-      "dd_brake"
-    ],
-    "detail": "the unde-risked control itself reads 0.6941..0.9281 across five decision phases (spread 23.40pp, line 0.70) -- so the gate's reading moves across its own line for the SAME book"
+    "available": false,
+    "detail": "no phase table -- resolvability unknown"
   },
   "answer": {
     "mechanism": [
       {
         "rule": "vt08",
         "de_risk_share": 0.8452,
-        "annual_sum_pp": 81.3608,
-        "delta_annual_sum_pp": -31.5494,
-        "top2_share": 0.7135,
-        "delta_top2": 0.0074,
+        "annual_sum_pp": 82.1028,
+        "delta_annual_sum_pp": -31.7089,
+        "top2_share": 0.7071,
+        "delta_top2": 0.0066,
         "delta_maxdd_pp": 5.56
       },
       {
         "rule": "dd_brake",
         "de_risk_share": 0.4286,
-        "annual_sum_pp": 87.8253,
-        "delta_annual_sum_pp": -25.0849,
-        "top2_share": 0.7783,
-        "delta_top2": 0.0722,
+        "annual_sum_pp": 88.2507,
+        "delta_annual_sum_pp": -25.561,
+        "top2_share": 0.7746,
+        "delta_top2": 0.0741,
         "delta_maxdd_pp": 1.59
       },
       {
         "rule": "loss_cond_vt",
         "de_risk_share": 0.2143,
-        "annual_sum_pp": 104.0919,
-        "delta_annual_sum_pp": -8.8183,
-        "top2_share": 0.7512,
-        "delta_top2": 0.0451,
+        "annual_sum_pp": 104.8288,
+        "delta_annual_sum_pp": -8.9829,
+        "top2_share": 0.7459,
+        "delta_top2": 0.0454,
         "delta_maxdd_pp": 1.59
       },
       {
         "rule": "trend_brake",
         "de_risk_share": 0.2738,
-        "annual_sum_pp": 89.212,
+        "annual_sum_pp": 90.1135,
         "delta_annual_sum_pp": -23.6982,
-        "top2_share": 0.8191,
-        "delta_top2": 0.113,
+        "top2_share": 0.8109,
+        "delta_top2": 0.1104,
         "delta_maxdd_pp": 0.0
       }
     ],
-    "phase_dependent_rules": [
-      "vt08",
-      "loss_cond_vt",
-      "trend_brake"
-    ],
-    "phase_stable_pass_rules": [],
     "answer": "NO_RULE_CLEARS_BOTH",
     "closest_rule": "vt08",
     "closest_fails": [
       "Y4_top2_share"
     ],
-    "detail": "rules passing the gate: none | of those buying >=0.5pp drawdown vs control (-0.1577): none | PHASE-DEPENDENT (passes in some phases only, not a rule): vt08,loss_cond_vt,trend_brake | closest vt08: top2 0.7135 vs 0.70, mdd -0.1021 vs control -0.1577, fails Y4_top2_share"
+    "detail": "rules passing the gate: none | of those buying >=0.5pp drawdown vs control (-0.1577): none | closest vt08: top2 0.7071 vs 0.70, mdd -0.1021 vs control -0.1577, fails Y4_top2_share"
   },
-  "elapsed_sec": 77.6
+  "elapsed_sec": 54.1
 }

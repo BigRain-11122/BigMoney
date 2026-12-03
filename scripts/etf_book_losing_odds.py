@@ -407,6 +407,17 @@ def doc_prologue():
             "并把聚合读数与 `results/etf_nobond_vt.json` 对账，差在哪一节写明。\n")
 
 
+def _upstream_cutoff():
+    """The face this one ties itself back to (r2411: a self-consistent check never says stale)."""
+    for rel in ("results/etf_nobond_vt.json",):
+        try:
+            with io.open(rel, encoding="utf-8") as fh:
+                return json.load(fh).get("evidence_cutoff")
+        except Exception:
+            continue
+    return None
+
+
 def check():
     if not os.path.exists(JSON_PATH):
         print("STALE face missing:", JSON_PATH)
@@ -415,6 +426,15 @@ def check():
         p = json.load(fh)
     if not os.path.exists(DOC_PATH):
         print("STALE doc missing:", DOC_PATH)
+        return 3
+    # r2411: this face was priced on 2026-11-27 while etf_nobond_vt carried 2026-12-02, and every
+    # check below (page text, count arithmetic) re-derived only this face's own numbers -- so it
+    # read green and no chain leg ever paid a rebuild (r1850/r1935 family).  Ask upstream first.
+    up = _upstream_cutoff()
+    priced = p.get("evidence_cutoff")
+    if up and priced and str(priced) < str(up):
+        print(f"STALE face priced bar {priced}, results/etf_nobond_vt.json carries {up} -- "
+              f"re-derive, this face is behind the panel it is built on")
         return 3
     cur = io.open(DOC_PATH, encoding="utf-8").read()
     head = doc_prologue()

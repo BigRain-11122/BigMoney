@@ -1,0 +1,34 @@
+{
+  "machine_id": "bm-c",
+  "round_ts": "2026-11-29T06:07:30+08:00",
+  "decision": "RETREAT_READ_ONLY_NO_SHARED_WRITE",
+  "law": "same-repo single-executor rule (r1907 / r1927 contention probe rc3 branch); another interactive host is live in this worktree",
+  "evidence": {
+    "contention_probe": "results/_repo_write_contention.bm-c.json",
+    "probe_verdict": "CONTENTION rc=3, 2 hosts alive, 13 shared faces written by peer strictly before this round",
+    "my_host": {"pid": 44212, "kind": "other", "started": "2026-11-29T06:05:02"},
+    "peer_host": {"pid": 52748, "kind": "interactive", "started": "2026-11-28T22:58:25", "age_min_at_probe": 427.8,
+                  "live_child": "pwsh.exe pid=53024 running a python command (PYTHONIOENCODING=utf-8) at 06:07"},
+    "peer_last_writes": {
+      "fleet/machines/bm-c.json": "2026-11-29T06:02:02",
+      "research/ARBITER-BOARD.md": "2026-11-29T06:01:38",
+      "results/arbiter/STATE.json": "2026-11-29T06:01:38",
+      "results/cpu_fill/STATE.json": "2026-11-29T06:02:43"
+    },
+    "git": {"head": "21f314061b", "ahead_origin": 0, "behind_origin": 0, "dirty_paths": "peer's in-flight round (Tools/s6_chain_bmc.py, docs/*, firm/traders/*, ...)"}
+  },
+  "read_only_findings": {
+    "orphan_faces": 0,
+    "watermark_red": false,
+    "watermark_next_pick": "moneyflow IC reference batch (lane=event-attention-factors, status=claimed)",
+    "orders_unacked_canonical": 0,
+    "orders_scan_note": "naive one-form diff gave 43; canonical two-form match (with/without .md) gives 0 -- third confirmation of r2223 (self-invented caliber produces a fake red)"
+  },
+  "actions_not_taken": [
+    "no heartbeat write (fleet/machines/bm-c.json owned by live peer this minute)",
+    "no round_reports-bm-c.md append (shared face)",
+    "no state-bm-c.json round_no bump (shared face)",
+    "no S6 chain run (peer is mid-round; chain legs rewrite shared derived faces)",
+    "no git commit/push (dirty tree belongs to peer's round)"
+  ]
+}

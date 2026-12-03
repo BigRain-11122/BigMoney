@@ -475,9 +475,20 @@ def check_face():
         print("CHECK UNVERIFIED: freshness unmeasurable (%s) -- not called fresh"
               % json.dumps(fr, ensure_ascii=False))
         return 2
+    # r2411: the question above is about the CACHE -- is the panel older than the collector.  It
+    # answered OK while this face was priced on 2026-12-01 over a panel that already carried
+    # 2026-12-02, and the closing line then printed "face cutoff 2026-12-01 = panel 2026-12-02",
+    # an equals sign between two different days.  Ask the face its own age against the panel.
+    priced = res.get("evidence_cutoff")
+    on_panel = fr.get("cutoff")
+    if priced and on_panel and str(priced) < str(on_panel):
+        print("STALE: face priced bar %s, the panel already carries %s -- the face is behind the "
+              "panel, not merely older than the collector" % (priced, on_panel))
+        return 3
     rc = check_page(res)
     if rc == 0:
-        print("face cutoff %s = panel %s" % (res.get("evidence_cutoff"), fr.get("expected_settled")))
+        print("CHECK OK: face priced bar %s, panel carries %s, collector settled %s"
+              % (priced, on_panel, fr.get("expected_settled")))
     return rc
 
 
@@ -597,8 +608,10 @@ def selftest():
     try:
         OUT = os.path.join(tmpdir, "face.json")
         PAGE = os.path.join(tmpdir, "page.md")
-        bb.panel_freshness = lambda meta: {"cutoff": "2026-12-01",
-                                           "expected_settled": "2026-12-01", "state": "OK"}
+        # the fixture face is priced on 2026-11-30, so "the panel is fresh" must mean the panel
+        # itself carries 2026-11-30 -- otherwise the new face-age leg below fires on every leg.
+        bb.panel_freshness = lambda meta: {"cutoff": "2026-11-30",
+                                           "expected_settled": "2026-11-30", "state": "OK"}
 
         def run_check():
             buf = io.StringIO()
@@ -633,6 +646,14 @@ def selftest():
         rc_, out = run_check()
         leg("a face priced on an older bar than the collector settled is STALE",
             rc_ == 3 and "STALE" in out and "priced cutoff 2026-11-30" in out)
+
+        # r2411: the face's own age against the panel (the 2026-12-01 face over a 2026-12-02
+        # panel that the collector had already settled -- both cache questions green, face old).
+        bb.panel_freshness = lambda meta: {"cutoff": "2026-12-02",
+                                           "expected_settled": "2026-12-02", "state": "OK"}
+        rc_, out = run_check()
+        leg("a face one bar behind a settled panel is STALE, naming both bars",
+            rc_ == 3 and "STALE" in out and "2026-11-30" in out and "2026-12-02" in out)
 
         bb.panel_freshness = lambda meta: {"cutoff": "2026-12-01", "expected_settled": None,
                                            "state": "UNMEASURABLE"}

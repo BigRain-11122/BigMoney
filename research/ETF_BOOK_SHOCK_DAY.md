@@ -1,6 +1,6 @@
 # ETF book -- what a market gap actually costs
 
-Evidence cutoff 2026-11-30 · rule beta target 0.20 · rebalance 20 bars · cost 8.0 bp/side
+Evidence cutoff 2026-12-02 · rule beta target 0.20 · rebalance 20 bars · cost 8.0 bp/side
 
 ## The answer
 
@@ -10,8 +10,8 @@ the book's realized beta to 510300 is 0.12 over its whole history and 0.21 on th
 
 | window | bars | beta |
 | --- | --- | --- |
-| full history | 1546 | 0.1218 |
-| last 250 bars | 250 | 0.2062 |
+| full history | 1548 | 0.1219 |
+| last 250 bars | 250 | 0.2061 |
 
 Verdict: **BETA_MATCHED** (band 0.10..0.30).
 
@@ -20,7 +20,7 @@ Verdict: **BETA_MATCHED** (band 0.10..0.30).
 | face | book | 510300 |
 | --- | --- | --- |
 | worst day | -4.68% (2025-07-07) | -8.84% |
-| 1st percentile | -1.22% | -3.02% |
+| 1st percentile | -1.22% | -3.01% |
 | 5th percentile | -0.53% | -1.71% |
 | daily sd | 0.40% | 1.16% |
 
@@ -43,12 +43,12 @@ Mean on those days: index -3.87% / book -0.47% (ratio 0.1204) · book worst -1.9
 
 ## Tomorrow, in money
 
-Priced on results/etf_book_order/TICKET-2026-11-30.json: NAV +1,000,000 CNY, deployed +431,340 CNY (43.2%), cash +568,660 CNY.
+Priced on results/etf_book_order/TICKET-2026-12-02.json: NAV +1,000,000 CNY, deployed +431,314 CNY (43.2%), cash +568,686 CNY.
 
 | index gaps | book returns | costs you | the naive 'shock x deployed' |
 | --- | --- | --- | --- |
-| -3% | -0.37% | -3,655 CNY | -12,949 CNY |
-| -5% | -0.61% | -6,092 CNY | -21,582 CNY |
+| -3% | -0.37% | -3,656 CNY | -12,949 CNY |
+| -5% | -0.61% | -6,093 CNY | -21,582 CNY |
 | -8% | -0.97% | -9,748 CNY | -34,532 CNY |
 
 The last column is what an operator computes by hand and it overstates the loss by roughly the inverse of the beta scaling.

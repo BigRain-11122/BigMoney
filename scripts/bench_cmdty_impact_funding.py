@@ -384,6 +384,22 @@ def build():
            "bh": buy_hold_book(dates, closes, vols)}
     repo_series = repo_on(dates, repo)
 
+    # r2411: the published number is annualised over ITS OWN window (4,599 bars to 2026-11-26).
+    # Recomputed over today's 4,603 bars the same book reads 5.25% against the published 5.19%,
+    # i.e. a perfect reproduction was called 0.06 pp off and stayed red -- a comparison across
+    # two widths, not two rules (r1262).  A reproduction leg has to reproduce the window it
+    # claims to reproduce, so it is run on a panel truncated to the published cutoff.
+    pub_cut = published.get("evidence_cutoff")
+    pub_ctx, pub_repo_series = None, None
+    if pub_cut:
+        pub_panel = {k: (v[v.index <= pub_cut] if hasattr(v, "index") else v)
+                     for k, v in panel.items()}
+        d2, c2, r2, v2 = bc.align_futures(pub_panel)
+        h2, l2 = bc.align_highs_lows(pub_panel, c2)
+        pub_ctx = {"panel": pub_panel, "dates": d2, "closes": c2, "rets": r2, "vols": v2,
+                   "highs": h2, "lows": l2, "bh": buy_hold_book(d2, c2, v2)}
+        pub_repo_series = repo_on(d2, repo)
+
     arms, reproduction = [], {}
     pub_by_variant = {a["tags"].get("variant"): a for a in published.get("arms") or []}
     for v in VARIANTS:
@@ -392,7 +408,9 @@ def build():
         arms.append(arm)
         pub = pub_by_variant.get(v["name"]) or {}
         pub_ann = (pub.get("common_window") or {}).get("ann_pct")
-        mine = arm["net_at_baseline_3bp"]["ann_pct"]
+        mine_arm = (arm if pub_ctx is None
+                    else run_arm(v["name"], v["params"], pub_ctx, facts, pub_repo_series))
+        mine = mine_arm["net_at_baseline_3bp"]["ann_pct"]
         reproduction[v["name"]] = {
             "published_ann_pct": pub_ann,
             "mine_ann_pct": mine,
@@ -400,6 +418,9 @@ def build():
                         else round(mine - pub_ann, 4)),
             "matches": (None if (mine is None or pub_ann is None)
                         else bool(abs(mine - pub_ann) <= REPRO_TOL_PP)),
+            "window_last": (None if pub_ctx is None
+                            else str(pd.Timestamp(pub_ctx["dates"][-1]).date())),
+            "window_bars": (None if pub_ctx is None else int(len(pub_ctx["dates"]))),
         }
 
     verdicts = {a["tags"]["variant"]: a["verdict_block"]["verdict"] for a in arms}

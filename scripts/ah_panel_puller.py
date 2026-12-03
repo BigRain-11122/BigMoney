@@ -264,20 +264,75 @@ def synthesize_pair(a_rows, h_rows, fx_map, start=WINDOW_START,
     return rows, stats
 
 
-def overlap_verify(local_rows, new_rows, tol=OVERLAP_TOL):
-    """Deterministic re-derivation check on shared dates (append-only law).
-    (ok, mismatch_dates). Compares premium (and components) within tol."""
+def classify_overlap(local_rows, new_rows, tol=OVERLAP_TOL):
+    """Split shared-date drift into two kinds instead of one red.
+
+    price_bad -- close_A / close_H moved: the price face itself was rewritten,
+                 which stays a hard mismatch (append-only law).
+    fx_only   -- both closes match but fx moved (and premium with it).  The fx
+                 leg is a BOC fixing that gets *filled in* after the bar was
+                 first written: the 2026-11-25 row was priced off an ffill of
+                 the 11-24 fixing (0.85587) and the true 11-25 fixing (0.85539)
+                 landed afterwards.  Counting that as a source rewrite froze the
+                 pair loop at five consecutive "failures" (fuse stop) and left
+                 the panel six sessions behind while the data was there all
+                 along (r2406).  An fx restatement is re-derived, counted and
+                 printed -- not swallowed.
+    """
     loc = {r[0]: r for r in local_rows}
-    bad = []
+    price_bad, fx_only = [], []
     for r in new_rows:
         old = loc.get(r[0])
         if old is None:
             continue
-        if (abs(float(old[1]) - r[1]) > tol or abs(float(old[2]) - r[2]) > tol
-                or abs(float(old[3]) - r[3]) > tol
-                or abs(float(old[4]) - r[4]) > tol):
-            bad.append(r[0])
+        if (abs(float(old[1]) - r[1]) > tol or abs(float(old[2]) - r[2]) > tol):
+            price_bad.append(r[0])
+        elif (abs(float(old[3]) - r[3]) > tol
+              or abs(float(old[4]) - r[4]) > tol):
+            fx_only.append(r[0])
+    return {"price_bad": price_bad, "fx_only": fx_only}
+
+
+def overlap_verify(local_rows, new_rows, tol=OVERLAP_TOL):
+    """Deterministic re-derivation check on shared dates (append-only law).
+    (ok, mismatch_dates). Compares premium (and components) within tol."""
+    cls = classify_overlap(local_rows, new_rows, tol)
+    bad = sorted(cls["price_bad"] + cls["fx_only"])
     return (not bad), bad
+
+
+def restate_fx_rows(h_code, new_rows, dates):
+    """Rewrite fx/premium in place for the given dates; closes untouched.
+
+    Only called when classify_overlap proved every drifting date is fx_only.
+    Atomic: whole file rewritten to a temp sibling, then replaced.
+    """
+    if not dates:
+        return 0
+    want = {d for d in dates}
+    wanted = {r[0]: r for r in new_rows if r[0] in want}
+    p = pair_path(h_code)
+    if not os.path.exists(p) or not wanted:
+        return 0
+    rows = read_pair_file(h_code)
+    n, out = 0, []
+    for r in rows:
+        w = wanted.get(r[0])
+        if w is not None and (r[3] != w[3] or r[4] != w[4]):
+            out.append((r[0], r[1], r[2], w[3], w[4]))
+            n += 1
+        else:
+            out.append(r)
+    if n:
+        tmp = p + ".tmp"
+        with io.open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            w = _csv.writer(f)
+            w.writerow(PER_HEADER)
+            for r in out:
+                w.writerow([r[0], repr(r[1]), repr(r[2]), repr(r[3]),
+                            repr(r[4])])
+        os.replace(tmp, p)
+    return n
 
 
 def rows_to_append(local_rows, new_rows):
@@ -874,6 +929,7 @@ def _refresh_inner():
     attempts = dict(prog.get("attempts") or {})
     done = list(prog.get("done") or [])
     mismatches, crosschecks = [], {}
+    fx_restated = []
     em_map = {r["h_code"]: r.get("premium_pct") for r in pairs}
     scale_samples, cross_fail_run = [], []
     fuse = 0
@@ -908,10 +964,26 @@ def _refresh_inner():
             local = read_pair_file(h)
             ok, bad = overlap_verify(local, rows)
             if not ok:
-                mismatches.append(h)
-                print(f"overlap mismatch on {h}: {bad[:3]} -- local untouched")
-                fuse += 1
-                continue
+                cls = classify_overlap(local, rows)
+                if cls["fx_only"] and not cls["price_bad"]:
+                    # fx fixing filled in after the bar was written: re-derive
+                    # those rows (counted + printed), then fall through to the
+                    # normal append path. Not a mismatch, not a fuse tick.
+                    n_fx = restate_fx_rows(h, rows, cls["fx_only"])
+                    fx_restated.append({"pair": h, "dates": cls["fx_only"],
+                                        "rows": n_fx})
+                    print(f"fx restated on {h}: {len(cls['fx_only'])} "
+                          f"date(s) {cls['fx_only'][:3]} "
+                          f"({n_fx} row(s) rewritten) -- closes matched")
+                    ok, bad = True, []
+                else:
+                    mismatches.append(h)
+                    print(f"overlap mismatch on {h}: {bad[:3]} -- local "
+                          "untouched"
+                          + (f" (price_bad={cls['price_bad'][:3]})"
+                             if cls["price_bad"] else ""))
+                    fuse += 1
+                    continue
             new = rows_to_append(local, rows)
             if new:
                 append_pair_rows(h, new)
@@ -1002,6 +1074,8 @@ def _refresh_inner():
         fresh_pairs=len(fresh), pulled_rows=pulled,
         quarantined=quarantined, quarantine_count=len(quarantined),
         mismatch_pairs=mismatches,
+        fx_restated_pairs=[r["pair"] for r in fx_restated],
+        fx_restated_rows=sum(r["rows"] for r in fx_restated),
         crosscheck_pass=sum(1 for v in crosschecks.values() if v == "pass"),
         crosscheck_deferred=sum(1 for v in crosschecks.values()
                                 if v == "deferred"),
@@ -1247,6 +1321,51 @@ def _selftest():
     drift = [("2026-09-23", 53.87, 53.40, 0.86015, 0.3)]
     ok2, bad2 = overlap_verify(local, drift)
     check("F5 overlap_verify", ok and not bad and not ok2 and bad2 == ["2026-09-23"])
+
+    # F5b overlap drift is two kinds, not one: an fx fixing filled in after the
+    # bar was written (closes identical) must not read as a price rewrite.
+    fx_drift = [("2026-09-23", 53.87, 53.40, 0.85900, 0.17500000000)]
+    cls = classify_overlap(local, fx_drift)
+    price_drift = [("2026-09-23", 54.10, 53.40, 0.86015, 0.18000000000)]
+    cls2 = classify_overlap(local, price_drift)
+    check("F5b classify_overlap splits fx from price",
+          cls["fx_only"] == ["2026-09-23"] and not cls["price_bad"]
+          and cls2["price_bad"] == ["2026-09-23"]
+          and not cls2["fx_only"])
+
+    # F5c restate_fx_rows rewrites only fx/premium and leaves closes alone
+    import tempfile as _tf
+    global PER_DIR
+    _keep = PER_DIR
+    _d = _tf.mkdtemp(prefix="ah_selftest_")
+    try:
+        PER_DIR = _d
+        os.makedirs(os.path.join(_d, "per"), exist_ok=True)
+        PER_DIR = os.path.join(_d, "per")
+        append_pair_rows("99999", local)
+        n_fx = restate_fx_rows("99999", fx_drift, ["2026-09-23"])
+        after = read_pair_file("99999")
+        ok_after, bad_after = overlap_verify(after, fx_drift)
+        untouched = restate_fx_rows("99999", fx_drift, ["2026-09-30"])
+        check("F5c restated fx re-derives and closes survive",
+              n_fx == 1 and ok_after and after[0][1] == 53.87
+              and abs(after[0][3] - 0.85900) < 1e-12 and untouched == 0)
+    finally:
+        PER_DIR = _keep
+        for f in os.listdir(_d):
+            try:
+                os.unlink(os.path.join(_d, f))
+            except OSError:
+                pass
+        try:
+            os.unlink(os.path.join(_d, "per", "99999.csv"))
+        except OSError:
+            pass
+        try:
+            os.rmdir(os.path.join(_d, "per"))
+            os.rmdir(_d)
+        except OSError:
+            pass
 
     # F6 append-only tail
     tail = rows_to_append(local, new_ok)

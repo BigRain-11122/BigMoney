@@ -1,854 +1,14 @@
 {
  "generated_by": "scripts/work_bank_power_precheck.py",
- "evidence_cutoff": "2026-11-26",
+ "evidence_cutoff": "2026-12-01",
  "formula": "1.96 * vol_pct / sqrt(years); Sharpe half-width 1.96/sqrt(years)",
  "formula_source": "scripts/bench_power.py:mde (imported, not copied)",
- "bank_items_with_criteria": 17,
+ "bank_items_with_criteria": 1,
  "bank_rows": [
   {
-   "id": "pair_index_60d",
-   "bank_status": "queued",
-   "products": [
-    "IC",
-    "IF",
-    "IH",
-    "IM"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 1054,
-    "is": 352,
-    "oos": 702
-   },
-   "years": {
-    "all": 4.32,
-    "is": 1.44,
-    "oos": 2.88
-   },
-   "target_vol_pct": 6.0,
-   "realised_basket_vol_pct": 19.84,
-   "half_width": {
-    "full_pp": 5.66,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 5.66,
-     "ratio": 0.53,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 6.93,
-     "ratio": 0.29,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 5.66,
-     "ratio": 0.18,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "pair_all10_60d",
-   "bank_status": "queued",
-   "products": [
-    "IC",
-    "IF",
-    "IH",
-    "IM",
-    "T",
-    "TF",
-    "TS",
-    "AU",
-    "RB",
-    "SC"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 1054,
-    "is": 352,
-    "oos": 702
-   },
-   "years": {
-    "all": 4.32,
-    "is": 1.44,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 9.84,
-   "half_width": {
-    "full_pp": 7.54,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 7.54,
-     "ratio": 0.4,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 9.24,
-     "ratio": 0.22,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 7.54,
-     "ratio": 0.13,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "pair_commodity_60d",
-   "bank_status": "queued",
-   "products": [
-    "AU",
-    "RB",
-    "SC"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2104,
-    "is": 1402,
-    "oos": 702
-   },
-   "years": {
-    "all": 8.62,
-    "is": 5.75,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 16.77,
-   "half_width": {
-    "full_pp": 5.34,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 5.34,
-     "ratio": 0.56,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 9.24,
-     "ratio": 0.22,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 5.34,
-     "ratio": 0.19,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "trend_single_IC_long",
-   "bank_status": "queued",
-   "products": [
-    "IC"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2392,
-    "is": 1690,
-    "oos": 702
-   },
-   "years": {
-    "all": 9.8,
-    "is": 6.93,
-    "oos": 2.88
-   },
-   "target_vol_pct": 10.0,
-   "realised_basket_vol_pct": 23.26,
-   "half_width": {
-    "full_pp": 6.26,
-    "oos_pp": 11.56,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 4.0,
-     "half_width": 6.26,
-     "ratio": 0.64,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 3.0,
-     "half_width": 11.56,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.5,
-     "half_width": 6.26,
-     "ratio": 0.24,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.4,
-     "half_width": 1.16,
-     "ratio": 0.35,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "trend_single_AU_long",
-   "bank_status": "queued",
-   "products": [
-    "AU"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 4599,
-    "is": 3897,
-    "oos": 702
-   },
-   "years": {
-    "all": 18.85,
-    "is": 15.97,
-    "oos": 2.88
-   },
-   "target_vol_pct": 10.0,
-   "realised_basket_vol_pct": 17.53,
-   "half_width": {
-    "full_pp": 4.51,
-    "oos_pp": 11.56,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 4.0,
-     "half_width": 4.51,
-     "ratio": 0.89,
-     "verdict": "MARGINAL"
-    },
-    "H2_oos_pct": {
-     "criterion": 3.0,
-     "half_width": 11.56,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.5,
-     "half_width": 4.51,
-     "ratio": 0.33,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.4,
-     "half_width": 1.16,
-     "ratio": 0.35,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "trend_single_T_long",
-   "bank_status": "queued",
-   "products": [
-    "T"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2392,
-    "is": 1690,
-    "oos": 702
-   },
-   "years": {
-    "all": 9.8,
-    "is": 6.93,
-    "oos": 2.88
-   },
-   "target_vol_pct": 6.0,
-   "realised_basket_vol_pct": 3.18,
-   "half_width": {
-    "full_pp": 3.76,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 3.76,
-     "ratio": 0.8,
-     "verdict": "MARGINAL"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 6.93,
-     "ratio": 0.29,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 3.76,
-     "ratio": 0.27,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "reversal_index_5d",
-   "bank_status": "queued",
-   "products": [
-    "IC",
-    "IF",
-    "IH",
-    "IM"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 1054,
-    "is": 352,
-    "oos": 702
-   },
-   "years": {
-    "all": 4.32,
-    "is": 1.44,
-    "oos": 2.88
-   },
-   "target_vol_pct": 6.0,
-   "realised_basket_vol_pct": 19.84,
-   "half_width": {
-    "full_pp": 5.66,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 5.66,
-     "ratio": 0.53,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 6.93,
-     "ratio": 0.29,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 5.66,
-     "ratio": 0.18,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "robust_ma_index",
-   "bank_status": "queued",
-   "products": [
-    "IC",
-    "IF",
-    "IH",
-    "IM"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 1054,
-    "is": 352,
-    "oos": 702
-   },
-   "years": {
-    "all": 4.32,
-    "is": 1.44,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 19.84,
-   "half_width": {
-    "full_pp": 7.54,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 7.54,
-     "ratio": 0.4,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 9.24,
-     "ratio": 0.22,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 7.54,
-     "ratio": 0.13,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "robust_tsmom_commodity",
-   "bank_status": "queued",
-   "products": [
-    "AU",
-    "RB",
-    "SC"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2104,
-    "is": 1402,
-    "oos": 702
-   },
-   "years": {
-    "all": 8.62,
-    "is": 5.75,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 16.77,
-   "half_width": {
-    "full_pp": 5.34,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 5.34,
-     "ratio": 0.56,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 9.24,
-     "ratio": 0.22,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 5.34,
-     "ratio": 0.19,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "robust_donchian_index",
-   "bank_status": "queued",
-   "products": [
-    "IC",
-    "IF",
-    "IH",
-    "IM"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 1054,
-    "is": 352,
-    "oos": 702
-   },
-   "years": {
-    "all": 4.32,
-    "is": 1.44,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 19.84,
-   "half_width": {
-    "full_pp": 7.54,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 7.54,
-     "ratio": 0.4,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 9.24,
-     "ratio": 0.22,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 7.54,
-     "ratio": 0.13,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "census_index_futures",
-   "bank_status": "queued",
-   "products": [
-    "IC",
-    "IF",
-    "IH",
-    "IM"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 1054,
-    "is": 352,
-    "oos": 702
-   },
-   "years": {
-    "all": 4.32,
-    "is": 1.44,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 19.84,
-   "half_width": {
-    "full_pp": 7.54,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {},
-   "verdict": "NO_CRITERIA"
-  },
-  {
-   "id": "census_commodity",
-   "bank_status": "queued",
-   "products": [
-    "AU",
-    "RB",
-    "SC"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2104,
-    "is": 1402,
-    "oos": 702
-   },
-   "years": {
-    "all": 8.62,
-    "is": 5.75,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 16.77,
-   "half_width": {
-    "full_pp": 5.34,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {},
-   "verdict": "NO_CRITERIA"
-  },
-  {
-   "id": "census_bond_futures",
-   "bank_status": "queued",
-   "products": [
-    "T",
-    "TF",
-    "TS"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2006,
-    "is": 1304,
-    "oos": 702
-   },
-   "years": {
-    "all": 8.22,
-    "is": 5.34,
-    "oos": 2.88
-   },
-   "target_vol_pct": 6.0,
-   "realised_basket_vol_pct": 1.86,
-   "half_width": {
-    "full_pp": 4.1,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {},
-   "verdict": "NO_CRITERIA"
-  },
-  {
-   "id": "pair_bond_curve_60d",
-   "bank_status": "queued",
-   "products": [
-    "T",
-    "TF",
-    "TS"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2006,
-    "is": 1304,
-    "oos": 702
-   },
-   "years": {
-    "all": 8.22,
-    "is": 5.34,
-    "oos": 2.88
-   },
-   "target_vol_pct": 6.0,
-   "realised_basket_vol_pct": 1.86,
-   "half_width": {
-    "full_pp": 4.1,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 4.1,
-     "ratio": 0.73,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 6.93,
-     "ratio": 0.29,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 4.1,
-     "ratio": 0.24,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "trend_single_RB_long",
-   "bank_status": "queued",
-   "products": [
-    "RB"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 4290,
-    "is": 3588,
-    "oos": 702
-   },
-   "years": {
-    "all": 17.58,
-    "is": 14.7,
-    "oos": 2.88
-   },
-   "target_vol_pct": 10.0,
-   "realised_basket_vol_pct": 23.21,
-   "half_width": {
-    "full_pp": 4.67,
-    "oos_pp": 11.56,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 4.0,
-     "half_width": 4.67,
-     "ratio": 0.86,
-     "verdict": "MARGINAL"
-    },
-    "H2_oos_pct": {
-     "criterion": 3.0,
-     "half_width": 11.56,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.5,
-     "half_width": 4.67,
-     "ratio": 0.32,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.4,
-     "half_width": 1.16,
-     "ratio": 0.35,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "trend_single_SC_long",
-   "bank_status": "queued",
-   "products": [
-    "SC"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2104,
-    "is": 1402,
-    "oos": 702
-   },
-   "years": {
-    "all": 8.62,
-    "is": 5.75,
-    "oos": 2.88
-   },
-   "target_vol_pct": 10.0,
-   "realised_basket_vol_pct": 39.45,
-   "half_width": {
-    "full_pp": 6.67,
-    "oos_pp": 11.56,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 4.0,
-     "half_width": 6.67,
-     "ratio": 0.6,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 3.0,
-     "half_width": 11.56,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.5,
-     "half_width": 6.67,
-     "ratio": 0.22,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.4,
-     "half_width": 1.16,
-     "ratio": 0.35,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
-  },
-  {
-   "id": "reversal_commodity_5d",
-   "bank_status": "queued",
-   "products": [
-    "AU",
-    "RB",
-    "SC"
-   ],
-   "split": "2024-01-01",
-   "bars": {
-    "all": 2104,
-    "is": 1402,
-    "oos": 702
-   },
-   "years": {
-    "all": 8.62,
-    "is": 5.75,
-    "oos": 2.88
-   },
-   "target_vol_pct": 8.0,
-   "realised_basket_vol_pct": 16.77,
-   "half_width": {
-    "full_pp": 5.34,
-    "oos_pp": 9.24,
-    "oos_sharpe": 1.16
-   },
-   "criteria": {
-    "H1_full_pct": {
-     "criterion": 3.0,
-     "half_width": 5.34,
-     "ratio": 0.56,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_pct": {
-     "criterion": 2.0,
-     "half_width": 9.24,
-     "ratio": 0.22,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H4_drop_best_pct": {
-     "criterion": 1.0,
-     "half_width": 5.34,
-     "ratio": 0.19,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    },
-    "H2_oos_sharpe": {
-     "criterion": 0.3,
-     "half_width": 1.16,
-     "ratio": 0.26,
-     "verdict": "UNPOWERED_BY_CONSTRUCTION"
-    }
-   },
-   "verdict": "UNPOWERED_BY_CONSTRUCTION"
+   "id": "sawtooth_basis_attribution",
+   "verdict": "PANEL_MISSING",
+   "bank_status": "queued"
   }
  ],
  "proposed_cards": [
@@ -862,21 +22,21 @@
    ],
    "split": "2024-01-01",
    "bars": {
-    "all": 2104,
+    "all": 2107,
     "is": 1402,
-    "oos": 702
+    "oos": 705
    },
    "years": {
-    "all": 8.62,
+    "all": 8.64,
     "is": 5.75,
-    "oos": 2.88
+    "oos": 2.89
    },
    "target_vol_pct": 6.0,
    "realised_basket_vol_pct": 16.77,
    "half_width": {
     "full_pp": 4.0,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
+    "oos_pp": 6.92,
+    "oos_sharpe": 1.15
    },
    "criteria": {
     "H1_full_pct": {
@@ -887,8 +47,8 @@
     },
     "H2_oos_pct": {
      "criterion": 8.0,
-     "half_width": 6.93,
-     "ratio": 1.15,
+     "half_width": 6.92,
+     "ratio": 1.16,
      "verdict": "POWERED"
     }
    },
@@ -904,21 +64,21 @@
    ],
    "split": "2024-01-01",
    "bars": {
-    "all": 2104,
+    "all": 2107,
     "is": 1402,
-    "oos": 702
+    "oos": 705
    },
    "years": {
-    "all": 8.62,
+    "all": 8.64,
     "is": 5.75,
-    "oos": 2.88
+    "oos": 2.89
    },
    "target_vol_pct": 6.0,
    "realised_basket_vol_pct": 16.77,
    "half_width": {
     "full_pp": 4.0,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
+    "oos_pp": 6.92,
+    "oos_sharpe": 1.15
    },
    "criteria": {
     "H1_full_pct": {
@@ -929,8 +89,8 @@
     },
     "H2_oos_pct": {
      "criterion": 8.0,
-     "half_width": 6.93,
-     "ratio": 1.15,
+     "half_width": 6.92,
+     "ratio": 1.16,
      "verdict": "POWERED"
     }
    },
@@ -948,21 +108,21 @@
    ],
    "split": "2024-01-01",
    "bars": {
-    "all": 2104,
+    "all": 2107,
     "is": 1402,
-    "oos": 702
+    "oos": 705
    },
    "years": {
-    "all": 8.62,
+    "all": 8.64,
     "is": 5.75,
-    "oos": 2.88
+    "oos": 2.89
    },
    "target_vol_pct": 6.0,
-   "realised_basket_vol_pct": 14.49,
+   "realised_basket_vol_pct": 14.54,
    "half_width": {
     "full_pp": 4.0,
-    "oos_pp": 6.93,
-    "oos_sharpe": 1.16
+    "oos_pp": 6.92,
+    "oos_sharpe": 1.15
    },
    "criteria": {
     "H1_full_pct": {
@@ -973,8 +133,8 @@
     },
     "H2_oos_pct": {
      "criterion": 8.0,
-     "half_width": 6.93,
-     "ratio": 1.15,
+     "half_width": 6.92,
+     "ratio": 1.16,
      "verdict": "POWERED"
     }
    },
@@ -1073,24 +233,8 @@
   }
  ],
  "summary": {
-  "UNPOWERED_BY_CONSTRUCTION": 14,
-  "NO_CRITERIA": 3,
+  "PANEL_MISSING": 1,
   "POWERED": 3
  },
- "unpowered_bank_items": [
-  "pair_index_60d",
-  "pair_all10_60d",
-  "pair_commodity_60d",
-  "trend_single_IC_long",
-  "trend_single_AU_long",
-  "trend_single_T_long",
-  "reversal_index_5d",
-  "robust_ma_index",
-  "robust_tsmom_commodity",
-  "robust_donchian_index",
-  "pair_bond_curve_60d",
-  "trend_single_RB_long",
-  "trend_single_SC_long",
-  "reversal_commodity_5d"
- ]
+ "unpowered_bank_items": []
 }

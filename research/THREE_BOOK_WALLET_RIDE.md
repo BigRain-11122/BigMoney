@@ -1,60 +1,60 @@
 # 三书钱包：持有它到底是什么感觉
 
-面：`results/three_book_wallet_ride.json` · 脚本：`scripts/three_book_wallet_ride.py` · 证据截止：2026-11-30
+面：`results/three_book_wallet_ride.json` · 脚本：`scripts/three_book_wallet_ride.py` · 证据截止：2026-12-02
 
-> On the last bar (2026-11-30) the book stands -5.74% below its own high of 1.6656 set on 2026-01-29 (305 days ago). Held for a year from every one of 1423 start dates on the parent's own window, the recommended wallet returns a median 6.71% and a middle 80% between 1.46% and 17.75% on a 1000000 seed (+67112 / +14590 / +177525 CNY); 4.2% of starts end below their own start, the worst ends at -4.67%. The path matters more than the average: the book sits below its previous high on 90% of days, its longest such spell runs 207 bars (307 calendar days, 2022-03-10 to 2023-01-11), and the deepest hole is -6.73% on 2026-11-26, never fully recovered inside this window. Over two years the median is 14.36% with 0.0% of starts losing.
+> On the last bar (2026-12-02) the book stands -5.16% below its own high of 1.6675 set on 2026-01-29 (307 days ago). Held for a year from every one of 1425 start dates on the parent's own window, the recommended wallet returns a median 6.70% and a middle 80% between 1.43% and 17.91% on a 1000000 seed (+67036 / +14327 / +179128 CNY); 4.4% of starts end below their own start, the worst ends at -4.40%. The path matters more than the average: the book sits below its previous high on 91% of days, its longest such spell runs 207 bars (307 calendar days, 2022-03-10 to 2023-01-11), and the deepest hole is -6.53% on 2026-11-26, never fully recovered inside this window. Over two years the median is 14.41% with 0.0% of starts losing.
 
 ## 1. 父面给了数，没给路
 
 `three_book_wallet` 印的是 6.51%/年、夏普 1.060、最差年 -4.03%——三个都是「全窗平均」的函数。读者真正要问的是另一句：**我从今天开始拿，一年后最可能看到多少，最差呢，中间熬不熬得住。**本面不重算任何一本书，只把父面那三条已发布的序列按 65/35/0 拼起来，把路径量一遍。
 
-窗口 2020-01-06 → 2026-11-30（1672 根 bar）。四条臂、同一批行、同一把尺。
+窗口 2020-01-06 → 2026-12-02（1674 根 bar）。四条臂、同一批行、同一把尺。
 
 ## 2. 今天这只钱包站在哪里
 
 | 量 | 值 |
 |---|---|
-| 最新 bar | 2026-11-30 |
-| 净值（起点=1） | 1.5700 |
-| 自身的最高点 | 1.6656（2026-01-29） |
-| 现在离开前高 | **-5.74%**（305 个日历天、200 根 bar） |
+| 最新 bar | 2026-12-02 |
+| 净值（起点=1） | 1.5814 |
+| 自身的最高点 | 1.6675（2026-01-29） |
+| 现在离开前高 | **-5.16%**（307 个日历天、202 根 bar） |
 
-今天不是最深的一格（整窗最深 -6.73% 在 2026-11-26）。
+今天不是最深的一格（整窗最深 -6.53% 在 2026-11-26）。
 
 ## 3. 持有一年，结果是区间不是数字
 
 | 臂 | 权重 ETF/转债/carry | 年化 | 夏普 | 波动 | 1 年起数 | 中位 | p10 | p90 | 亏钱起点 | 最差 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| wallet | 65% / 35% / 0% | 6.80% | 1.107 | 6.12% | 1423 | 6.71% | 1.46% | 17.75% | 4.2% | -4.67% |
-| carry_alone | 0% / 0% / 100% | 11.87% | 1.443 | 8.00% | 1423 | 11.66% | 3.89% | 20.90% | 0.1% | -1.11% |
-| etf_cb_equal | 50% / 50% / 0% | 6.25% | 1.057 | 5.90% | 1423 | 6.73% | 0.98% | 15.76% | 6.5% | -6.55% |
-| ungated | 35% / 15% / 50% | 9.55% | 1.873 | 4.94% | 1423 | 9.61% | 3.99% | 16.96% | 0.3% | -0.64% |
+| wallet | 65% / 35% / 0% | 6.91% | 1.123 | 6.12% | 1425 | 6.70% | 1.43% | 17.91% | 4.4% | -4.40% |
+| carry_alone | 0% / 0% / 100% | 11.80% | 1.434 | 8.00% | 1425 | 11.66% | 3.89% | 20.88% | 0.1% | -1.11% |
+| etf_cb_equal | 50% / 50% / 0% | 6.36% | 1.075 | 5.90% | 1425 | 6.75% | 0.97% | 15.81% | 6.6% | -6.18% |
+| ungated | 35% / 15% / 50% | 9.57% | 1.877 | 4.93% | 1425 | 9.61% | 3.99% | 17.03% | 0.3% | -0.64% |
 
 **四条臂的波动不一样，所以上表的区间不能横向相减。** 唯一能横着读的是「区间宽度按各自年化波动折算成几个 sigma」——同一条风险单位下，谁的带子更窄：
 
 | 臂 | 1 年区间宽度（自身 sigma） |
 |---|---|
-| wallet | 2.66 |
-| carry_alone | 2.13 |
-| etf_cb_equal | 2.50 |
-| ungated | 2.63 |
+| wallet | 2.69 |
+| carry_alone | 2.12 |
+| etf_cb_equal | 2.52 |
+| ungated | 2.64 |
 
 ## 4. 换一个持有期，带子怎么变
 
 | 持有期 | 中位 | p10 | p90 | 亏钱起点 | 最差 | 最好 |
 |---|---|---|---|---|---|---|
-| 3m | 1.50% | -1.72% | 5.66% | 26.7% | -4.64% | 13.31% |
-| 6m | 3.66% | -1.25% | 9.32% | 22.3% | -5.01% | 16.15% |
-| 1y | 6.71% | 1.46% | 17.75% | 4.2% | -4.67% | 29.29% |
-| 2y | 14.36% | 5.05% | 32.80% | 0.0% | 0.08% | 41.46% |
+| 3m | 1.50% | -1.75% | 5.68% | 26.9% | -4.51% | 13.32% |
+| 6m | 3.65% | -1.26% | 9.33% | 22.3% | -4.87% | 16.15% |
+| 1y | 6.70% | 1.43% | 17.91% | 4.4% | -4.40% | 29.33% |
+| 2y | 14.41% | 5.07% | 32.94% | 0.0% | 0.07% | 41.58% |
 
 ## 5. 一百万放进这只钱包，一年后大概看到什么
 
 | 读数 | 金额（元，对 1,000,000 本金） |
 |---|---|
-| p10（十次里最差那次附近） | +14,590 |
-| 中位 | +67,112 |
-| p90（十次里最好那次附近） | +177,525 |
+| p10（十次里最差那次附近） | +14,327 |
+| 中位 | +67,036 |
+| p90（十次里最好那次附近） | +179,128 |
 
 ## 6. 路有多长：水下时间与爬坑
 
@@ -63,14 +63,14 @@
 | 处于前高之下的日子占比 | 90.5% |
 | 最长一段水下 | 207 根 bar（307 个日历天） |
 | 那一段 | 2022-03-10 → 2023-01-11 |
-| 最深的坑 | -6.73%（2026-11-26） |
+| 最深的坑 | -6.53%（2026-11-26） |
 | 从坑底爬回前高 | 本窗内没有再回前高 |
 
 ## 7. 判词
 
 `A_YEAR_IS_A_RANGE_NOT_A_NUMBER`
 
-依据：1 年期 4.2% 的起点是亏的，p90/p10 = 12.17。这与父面「夏普 1.060」并不矛盾——夏普是对数收益的比值，区间是路径的形状；同一本书可以既有不错的夏普，又有很宽的带子。
+依据：1 年期 4.4% 的起点是亏的，p90/p10 = 12.50。这与父面「夏普 1.060」并不矛盾——夏普是对数收益的比值，区间是路径的形状；同一本书可以既有不错的夏普，又有很宽的带子。
 
 ## 8. 本面不证明什么
 

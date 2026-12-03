@@ -8662,6 +8662,16 @@ def main() -> int:
                         and _t["spread_at_production_toll_pp"]
                         <= _t["band_at_production_toll_pp"] + 1e-9
                         and (_t.get("spread_rank_corr_with_toll") or 0) <= -0.90)
+            elif _t.get("verdict") == "ORDERING_NEVER_CLEARS_ITS_BAND":
+                # r2419: same name-must-agree-with-count rule as the buffer ladder. This
+                # verdict is only true when NO rung clears its band, and the sentence is
+                # only non-misleading when the zero-cost rung is itself inside the band.
+                _ok_nc = (bool(_t.get("clears_band")) and not any(_t.get("clears_band") or []))
+                if _ok_nc:
+                    _s0 = (_t.get("spread_pp") or [None])[0]
+                    _b0 = (_t.get("band_pp") or [None])[0]
+                    _ok_nc = (_s0 is not None and _b0 is not None and float(_s0) <= float(_b0))
+                _lok = _lok and _ok_nc
             _b = _lj.get("buffer_ladder") or {}
             # the name must agree with the count: "a single rung" only when exactly one rung
             # clears the band; several scattered crossings get their own name (r1813: this

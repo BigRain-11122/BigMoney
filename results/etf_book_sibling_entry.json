@@ -1,8 +1,8 @@
 {
  "artifact": "etf_book_sibling_entry",
- "session": "2026-12-01",
+ "session": "2026-12-02",
  "board_source": "sina_nav_not_iopv",
- "ticket": "TICKET-2026-11-30.json",
+ "ticket": "TICKET-2026-12-02.json",
  "criteria": {
   "liq_floor_cny": 20000000.0,
   "material_gap_pp": 0.5,
@@ -12,8 +12,8 @@
   "legs": [
    {
     "symbol": "510760",
-    "amount_cny": 86278.6,
-    "premium_pct": 0.0706,
+    "amount_cny": 86211.3,
+    "premium_pct": 0.1955,
     "label": "上证指数ETF",
     "index": null,
     "sibling_count": 0,
@@ -26,8 +26,8 @@
    },
    {
     "symbol": "512040",
-    "amount_cny": 86300.8,
-    "premium_pct": 0.1259,
+    "amount_cny": 86248.8,
+    "premium_pct": -0.1009,
     "label": "价值ETF",
     "index": null,
     "sibling_count": 0,
@@ -40,8 +40,8 @@
    },
    {
     "symbol": "159655",
-    "amount_cny": 86226.3,
-    "premium_pct": 8.102,
+    "amount_cny": 86271.0,
+    "premium_pct": 8.7079,
     "label": "标普ETF",
     "index": null,
     "sibling_count": 0,
@@ -54,8 +54,8 @@
    },
    {
     "symbol": "513690",
-    "amount_cny": 86280.2,
-    "premium_pct": -1.228,
+    "amount_cny": 86291.2,
+    "premium_pct": -1.6364,
     "label": "港股红利ETF",
     "index": null,
     "sibling_count": 0,
@@ -68,8 +68,8 @@
    },
    {
     "symbol": "159519",
-    "amount_cny": 86254.0,
-    "premium_pct": -0.0995,
+    "amount_cny": 86291.4,
+    "premium_pct": -0.839,
     "label": "港股国企",
     "index": null,
     "sibling_count": 0,
@@ -81,7 +81,7 @@
     "why": "label 港股国企 names no other live ticker on this board (no sibling group)"
    }
   ],
-  "planned_amount_cny": 431339.9,
+  "planned_amount_cny": 431313.7,
   "swappable_legs": 0,
   "unverifiable_legs": 5,
   "basket_gain_cny": 0.0,
@@ -89,14 +89,51 @@
   "all_priced_gain_cny": 0.0,
   "gain_share_of_order_pct": 0.0
  },
- "sentence": "the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,340",
- "families": [],
+ "sentence": "the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,314",
+ "families": [
+  {
+   "index": "NDX100",
+   "members": 6,
+   "live_members": 6,
+   "cheapest": {
+    "code": "513110",
+    "name": "纳指ETF华泰柏瑞",
+    "premium_pct": 15.6929
+   },
+   "dearest": {
+    "code": "513100",
+    "name": "纳指ETF国泰",
+    "premium_pct": 19.9135
+   },
+   "min_pct": 15.6929,
+   "members_at_a_discount": 0,
+   "spread_pp": 4.2206
+  },
+  {
+   "index": "US50",
+   "members": 1,
+   "live_members": 1,
+   "cheapest": {
+    "code": "513850",
+    "name": "美国50ETF易方达",
+    "premium_pct": 9.5823
+   },
+   "dearest": {
+    "code": "513850",
+    "name": "美国50ETF易方达",
+    "premium_pct": 9.5823
+   },
+   "min_pct": 9.5823,
+   "members_at_a_discount": 0,
+   "spread_pp": 0.0
+  }
+ ],
  "labels_in_board": 7,
  "unresolved_labels": {
   "电力ETF": 13,
   "科创综指ETF": 13,
+  "银行ETF": 12,
   "科创50ETF": 12,
-  "银行ETF": 11,
   "沪深300ETF": 11,
   "光伏ETF": 11,
   "科创芯片ETF": 11,

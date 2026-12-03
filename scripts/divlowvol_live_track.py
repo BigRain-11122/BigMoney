@@ -384,8 +384,14 @@ def measure_name(bars, entry, cutoff, dates):
     return entry_date, exit_date, p1 / p0 - 1.0
 
 
-def _awaiting_face(picks, as_of, cutoff, dates):
+def _awaiting_face(picks, as_of, cutoff, dates, filling=False, coverage=None):
     """The list is published, the sensor bar has not printed yet.  No numbers.
+
+    Two causes share this shape: the clock has not started at all (AWAITING_FIRST_BAR),
+    and the clock has started but the collector is still filling the day
+    (PANEL_STILL_FILLING).  Both print no return, because a half-collected bar is not
+    a price somebody could have traded -- and publishing one makes every per-name
+    field move under the reader's feet (r2390: check went rc3 every few minutes).
 
     Every measurement field is None or 0 and the status says why, so a reader
     cannot read a missing return as a flat one.  The rule's firing date travels
@@ -395,7 +401,7 @@ def _awaiting_face(picks, as_of, cutoff, dates):
     holdings = picks.get("picks") or picks.get("holdings") or []
     return {
         "face": "DIVLOWVOL-LIVE-TRACK",
-        "status": "AWAITING_FIRST_BAR",
+        "status": ("PANEL_STILL_FILLING" if filling else "AWAITING_FIRST_BAR"),
         "sleeve": picks.get("rule"),
         "list_as_of": as_of,
         "entry_bar": None,
@@ -405,8 +411,8 @@ def _awaiting_face(picks, as_of, cutoff, dates):
         "n_measured": 0,
         "n_unbuyable": 0,
         "unbuyable": [],
-        "panel_bar_coverage": None,
-        "provisional_window": False,
+        "panel_bar_coverage": coverage,
+        "provisional_window": bool(filling),
         "n_measured_to_earlier_bar": 0,
         "measured_to_earlier_bar": [],
         "weights_sum": round(sum(float(h.get("weight") or 0.0) for h in holdings), 6),
@@ -449,12 +455,20 @@ def _awaiting_face(picks, as_of, cutoff, dates):
             "rebalance_due": False,
             "awaiting_first_bar": True,
             "why_no_new_list": (
-                "这一份就是新一代名单（规则发射月 %s），面板最后一根 bar 就是它的 as_of，"
-                "名单之后还没有可成交的 bar" % (picks.get("entry_date") or as_of)),
+                ("%s 这一天的面板还在长（这根 bar 只有 %s 只股票有价、前一根 %s 只），"
+                 "半成品不算读数" % (cutoff, (coverage or {}).get("n_symbols"),
+                                     (coverage or {}).get("n_symbols_prev")))
+                if filling else
+                ("这一份就是新一代名单（规则发射月 %s），面板最后一根 bar 就是它的 as_of，"
+                 "名单之后还没有可成交的 bar" % (picks.get("entry_date") or as_of))),
             "why_no_new_list_id": (
-                "this IS the current generation (rule fired %s); the panel ends on its own "
-                "as_of bar, so the first tradeable bar has not printed yet"
-                % (picks.get("entry_date") or as_of)),
+                ("the %s bar is still being collected (%s of %s symbols), so no reading "
+                 "exists yet" % (cutoff, (coverage or {}).get("n_symbols"),
+                                 (coverage or {}).get("n_symbols_prev")))
+                if filling else
+                ("this IS the current generation (rule fired %s); the panel ends on its own "
+                 "as_of bar, so the first tradeable bar has not printed yet"
+                 % (picks.get("entry_date") or as_of))),
         },
         "caliber": {
             "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
@@ -523,6 +537,18 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None, progress_path=None):
         cutoff = dates[-1]
 
     as_of = picks.get("as_of")
+
+    # Is the cutoff bar still being filled?  Decided before a single name is priced:
+    # a half-collected day yields a page whose every per-name field moves while the
+    # collector writes, which is a reading nobody can hold in their hand.
+    prev_date = dates[-2] if len(dates) > 1 else None
+    cov_n, cov_prev = _bar_coverage(panel, cutoff, prev_date)
+    coverage = {"bar": cutoff, "n_symbols": cov_n,
+                "prev_bar": prev_date, "n_symbols_prev": cov_prev}
+    if bool(prev_date) and cov_n < PARTIAL_BAR_RATIO * cov_prev:
+        return _awaiting_face(picks, as_of, cutoff, dates, filling=True,
+                              coverage=coverage), dates
+
     entry = entry_bar_after(as_of, dates)
     if entry is None:
         # A list published on the panel's own last bar has no next bar yet.  That is
@@ -598,14 +624,7 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None, progress_path=None):
     cost = cost_block(picks, holdings)
     port_net = port * 100.0 - cost["drag_pct"]
 
-    # Is the last bar still being filled?  Measured, not asked: if the cutoff bar
-    # exists for far fewer symbols than the bar before it, the day has not arrived
-    # yet and every "no bar" below is about the collector, not about the market.
-    prev_date = dates[-2] if len(dates) > 1 else None
-    cov_n, cov_prev = _bar_coverage(panel, cutoff, prev_date)
-    provisional = bool(prev_date) and cov_n < PARTIAL_BAR_RATIO * cov_prev
-    coverage = {"bar": cutoff, "n_symbols": cov_n,
-                "prev_bar": prev_date, "n_symbols_prev": cov_prev}
+
 
     out = {
         "face": "DIVLOWVOL-LIVE-TRACK",
@@ -624,7 +643,7 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None, progress_path=None):
         "n_unbuyable": len(missing),
         "unbuyable": missing,
         "panel_bar_coverage": coverage,
-        "provisional_window": provisional,
+        "provisional_window": False,
         "n_measured_to_earlier_bar": len(partial),
         "measured_to_earlier_bar": partial,
         "weights_sum": round(w_total, 6),
@@ -676,20 +695,35 @@ def build(picks_path=PICKS, per_dir=PER, cutoff=None, progress_path=None):
 
 
 def render_md(face):
-    if face.get("status") == "AWAITING_FIRST_BAR":
+    if face.get("status") in ("AWAITING_FIRST_BAR", "PANEL_STILL_FILLING"):
+        filling = face.get("status") == "PANEL_STILL_FILLING"
+        cov = face.get("panel_bar_coverage") or {}
         lines = [
-            "# DIVLOWVOL 名单前向实绩 · 尚未开跑（名单 as_of %s）" % face["list_as_of"],
+            ("# DIVLOWVOL 名单前向实绩 · %s 面板还在长（名单 as_of %s）"
+             % (face["cutoff"], face["list_as_of"]))
+            if filling else
+            ("# DIVLOWVOL 名单前向实绩 · 尚未开跑（名单 as_of %s）" % face["list_as_of"]),
             "",
-            "> 机械读数（零判据零记账）· **前向时钟还没开始**：面板最后一根 bar 就是名单的 as_of，"
-            "名单公布后还没有可成交的 bar",
+            ("> 机械读数（零判据零记账）· **%s 这一天的面板还在长**：%s/%s 只有价，"
+             "等采集器写完再印读数" % (face["cutoff"], cov.get("n_symbols"),
+                                       cov.get("n_symbols_prev")))
+            if filling else
+            ("> 机械读数（零判据零记账）· **前向时钟还没开始**：面板最后一根 bar 就是名单的 as_of，"
+             "名单公布后还没有可成交的 bar"),
             "",
             "## 一句话",
             "",
-            "- 名单已公布 **%d 只**（等权 %.2f%%/只），规则发射月是 **%s**；"
-            "按「名单公布后的第一根 bar」口径进场，这一天还没到，所以**这段没有收益可报**——"
-            "不是 0%%，是还没开始。"
-            % (face["n_picks"], (face["weights_sum"] / face["n_picks"] * 100.0) if face["n_picks"] else 0.0,
-               face["list_age"]["next_rule_entry"] or "（未载）"),
+            ("- 名单已公布 **%d 只**（等权 %.2f%%/只），但 **%s 这根 bar 只到 %s 只股票**、"
+             "前一根有 %s 只：这一天还不是一个能下单的价格面，所以**本页不印任何收益**——"
+             "不是 0%%，是这一天还没被采完。"
+             % (face["n_picks"], (face["weights_sum"] / face["n_picks"] * 100.0) if face["n_picks"] else 0.0,
+                face["cutoff"], cov.get("n_symbols"), cov.get("n_symbols_prev")))
+            if filling else
+            ("- 名单已公布 **%d 只**（等权 %.2f%%/只），规则发射月是 **%s**；"
+             "按「名单公布后的第一根 bar」口径进场，这一天还没到，所以**这段没有收益可报**——"
+             "不是 0%%，是还没开始。"
+             % (face["n_picks"], (face["weights_sum"] / face["n_picks"] * 100.0) if face["n_picks"] else 0.0,
+                face["list_age"]["next_rule_entry"] or "（未载）")),
             "",
             "## 名单（%d 只）" % len(face["rows"]),
             "",
@@ -700,13 +734,17 @@ def render_md(face):
             lines.append("| %s | %.1f%% |" % (row["code"], row["weight"] * 100))
         lines += [
             "",
-            "## 为什么是「还没开始」而不是「0%」",
+            ("## 为什么这一页没有数字" if filling else "## 为什么是「还没开始」而不是「0%」"),
             "",
-            "- 名单 as_of **%s**、面板最后 bar **%s**：两者同一天，说明名单是在面板尾部生成的，"
-            "它之后没有任何 bar 可以定价。" % (face["list_as_of"], face["cutoff"]),
+            ("- **%s 这根 bar 只到了 %s 只股票**（前一根 %s 只）：采集器还在写，"
+             "这一天的缺价说的是采集进度，不是这些名字当天无法成交。"
+             % (face["cutoff"], cov.get("n_symbols"), cov.get("n_symbols_prev")))
+            if filling else
+            ("- 名单 as_of **%s**、面板最后 bar **%s**：两者同一天，说明名单是在面板尾部生成的，"
+             "它之后没有任何 bar 可以定价。" % (face["list_as_of"], face["cutoff"])),
             "- 进场口径是「名单公布后的第一根 bar」（不能拿自己公布当天的收盘价进场），"
             "下一根 bar 一落地，本页自动变成实绩读数。",
-            "- 第三条尺子**能直接买到的对**（512890+510880 等权）同样还没开跑，所以这一页不印它。",
+            "- 第三条尺子**能直接买到的对**（512890+510880 等权）同样没有可比窗口，所以这一页不印它。",
             "",
             "## 口径（读数字前先读这段）",
             "",
@@ -884,7 +922,9 @@ def write_outputs(face, out_json=OUT_JSON, out_md_dir=OUT_MD):
         fh.write(json.dumps(face, ensure_ascii=False, indent=1, sort_keys=True) + "\n")
         fh.write("")
     os.makedirs(out_md_dir, exist_ok=True)
-    if face.get("status") == "AWAITING_FIRST_BAR":
+    if face.get("status") == "PANEL_STILL_FILLING":
+        md_path = os.path.join(out_md_dir, "FILLING-%s.md" % face["cutoff"])
+    elif face.get("status") == "AWAITING_FIRST_BAR":
         # never overwrite the dated page of a list that DID run (r2323: TRACK-<cutoff>.md
         # for the previous generation still names the same cutoff bar)
         md_path = os.path.join(out_md_dir, "AWAITING-%s.md" % face["list_as_of"])
@@ -953,7 +993,7 @@ def cmd_check(face):
         bench_note += (" ETF_PAIR_MOVED ret %s->%s"
                        % (pub_pair.get("ret_pct"),
                           face["etf_pair_benchmark"].get("ret_pct")))
-    if face.get("status") == "AWAITING_FIRST_BAR":
+    if face.get("status") in ("AWAITING_FIRST_BAR", "PANEL_STILL_FILLING"):
         # r2323: no numbers exist yet, so the settled sentence must not try to print one
         print("CHECK_OK %s awaiting first bar after as_of %s (cutoff %s, %d names)%s"
               % (face["face"], face["list_as_of"], face["cutoff"], face["n_picks"],
@@ -1241,13 +1281,21 @@ def _selftest():
                 fh.write("%s,%.4f,%.4f,%.4f,%.4f,1,1\n" % (d, px, px, px, px))
     pf, _pd = build(picks_path, per_half, cutoff=dates[-1])
     pg, _pgd = build(picks_path, per_half, cutoff=dates[-4])
-    leg("a last bar that only one symbol has is labelled provisional, a full one is not",
-        pf["provisional_window"] is True and pg["provisional_window"] is False
-        and pf["panel_bar_coverage"]["n_symbols"] == 1, (pf["panel_bar_coverage"],
-                                                         pf["provisional_window"]))
-    leg("a name with no bar reads 'the panel is still growing', not 'unbuyable'",
+    leg("a last bar that only one symbol has prints no reading at all",
+        pf["status"] == "PANEL_STILL_FILLING" and pf["portfolio_ret_pct"] is None
+        and pf["etf_pair_benchmark"]["ret_pct"] is None, (pf["status"], pf["portfolio_ret_pct"]))
+    leg("a complete bar is measured normally (the guard does not eat good days)",
+        pg["status"] == "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS"
+        and pg["portfolio_ret_pct"] is not None, pg["status"])
+    leg("a half-filled page says the panel is growing and prints no signed number",
         "\u9762\u677f\u8fd8\u5728\u957f" in render_md(pf)
-        and "\u4e70\u4e0d\u5230" not in render_md(pf), render_md(pf)[:120])
+        and "%+" not in render_md(pf) and "\u4e70\u4e0d\u5230" not in render_md(pf),
+        render_md(pf)[:120])
+    fdir = os.path.join(tmp, "docs_filling")
+    write_outputs(pf, os.path.join(tmp, "filling.json"), fdir)
+    leg("the filling page has its own filename so it cannot overwrite a measured page",
+        os.path.exists(os.path.join(fdir, "FILLING-%s.md" % pf["cutoff"]))
+        and not os.path.exists(os.path.join(fdir, "TRACK-%s.md" % pf["cutoff"])), pf["status"])
 
     shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(legs))

@@ -3946,6 +3946,14 @@
     "2026-11-30"
    ],
    "sha": "51557886479b2a1f9c5b3adf56c2cd8da1d0062b"
+  },
+  {
+   "at": "2026-12-01T23:42:41+08:00",
+   "n_sessions": 1,
+   "sessions": [
+    "2026-12-01"
+   ],
+   "sha": "50e94ec2fa70b9c8febc880ef9bad40068decc9b"
   }
  ],
  "bulk_imports": [
@@ -3955,31 +3963,31 @@
    "sha": "a36cf53c"
   }
  ],
- "evidence_cutoff": "2026-11-30",
+ "evidence_cutoff": "2026-12-01",
  "first_session": "2011-05-13",
- "generated": "2026-12-01T15:41:28+08:00",
+ "generated": "2026-12-02T21:34:04+08:00",
  "lag_days": {
   "max": 10,
   "median": 1,
   "min": 0,
-  "n": 41,
+  "n": 42,
   "p90": 5,
-  "share_next_day_or_later": 0.7317
+  "share_next_day_or_later": 0.7143
  },
  "lag_days_all_history": {
   "max": 5616,
   "median": 2777,
   "min": 0,
-  "n": 3778,
+  "n": 3779,
   "p90": 5051,
-  "share_next_day_or_later": 0.9971
+  "share_next_day_or_later": 0.9968
  },
- "last_session": "2026-11-30",
+ "last_session": "2026-12-01",
  "max_batch": 3737,
  "method": "first commit whose tail reaches a session dates that session's arrival; lag_days = commit date - session date, bulk imports (>=20 sessions in one commit) excluded from the headline",
  "page_vs_frontier": {
   "pages_behind": 0,
-  "pages_judged": 14,
+  "pages_judged": 15,
   "rows": [
    {
     "frontier": "2026-11-17",
@@ -4087,11 +4095,19 @@
    },
    {
     "frontier": "2026-11-30",
-    "gap_days": 0,
+    "gap_days": -1,
     "page": "LIVE-2026-12-01.json",
-    "priced": "2026-11-30",
+    "priced": "2026-12-01",
     "verdict": "AT_FRONTIER",
-    "written": "2026-12-01T15:41:22"
+    "written": "2026-12-01T23:10:44"
+   },
+   {
+    "frontier": "2026-12-01",
+    "gap_days": -1,
+    "page": "LIVE-2026-12-02.json",
+    "priced": "2026-12-02",
+    "verdict": "AT_FRONTIER",
+    "written": "2026-12-02T21:33:59"
    }
   ],
   "verdict": "PAGE_AT_FRONTIER",
@@ -22987,9 +23003,14 @@
    "arrived": "2026-12-01T09:06:32+08:00",
    "bulk": false,
    "lag_days": 1
+  },
+  "2026-12-01": {
+   "arrived": "2026-12-01T23:42:41+08:00",
+   "bulk": false,
+   "lag_days": 0
   }
  },
- "sessions_seen": 3778,
- "share_next_day_or_later": 0.7317,
+ "sessions_seen": 3779,
+ "share_next_day_or_later": 0.7143,
  "source": "data/repo_daily/GC001.csv"
 }

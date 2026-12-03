@@ -1,0 +1,139 @@
+{
+ "schema": "repo-write-contention/v1",
+ "machine_id": "bm-c",
+ "probed_at": "2026-11-29T04:28:38",
+ "lookback_min": 15.0,
+ "verdict": "CONTENTION",
+ "why": "2 hosts alive; 9 shared face(s) written before this round started (strictly another host), 1 written inside the overlap (unattributable)",
+ "hosts": [
+  {
+   "pid": 52748,
+   "kind": "interactive",
+   "started_epoch": 1795877905.5457842,
+   "started": "2026-11-28T22:58:25",
+   "age_min": 330.2,
+   "exempt_from_cloud_cap": true,
+   "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
+  },
+  {
+   "pid": 44024,
+   "kind": "other",
+   "started_epoch": 1795897502.376738,
+   "started": "2026-11-29T04:25:02",
+   "age_min": 3.6,
+   "exempt_from_cloud_cap": false,
+   "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe -y -p 无人值守执行 Bigmoney 量化公司 10 分钟自迭代一轮（2026-09-23 CEO "
+  }
+ ],
+ "my_host_pid": 44024,
+ "my_host_started": "2026-11-29T04:25:02",
+ "host_probe_error": null,
+ "overlap_windows": [
+  {
+   "pair": [
+    52748,
+    44024
+   ],
+   "kinds": [
+    "interactive",
+    "other"
+   ],
+   "from": "2026-11-29T04:25:02",
+   "to": "2026-11-29T04:28:38",
+   "minutes": 3.6,
+   "lo": 1795897502.376738
+  }
+ ],
+ "peer_only_writes": [
+  "fleet/machines/bm-c.json",
+  "research/ARBITER-BOARD.md",
+  "research/PAPER-GUARD-MODE-DRIFT.md",
+  "research/QUANT-BLOCK-BOARD.md",
+  "results/_attrition_guard_scan.json",
+  "results/arbiter/STATE.json",
+  "results/paper_guard_mode_drift.json",
+  "results/quant_block_board.json",
+  "scripts/paper_guard_mode_drift.py"
+ ],
+ "ambiguous_writes": [
+  "results/cpu_fill/STATE.json"
+ ],
+ "ignored_patterns": [
+  "results/saturation_engine/",
+  "results/watermark_red.json",
+  "results/idle_trigger",
+  "results/orders_ack_scan",
+  "results/_orphan_face_probe",
+  "results/_repo_write_contention",
+  "results/_host_contention"
+ ],
+ "ignored_write_count": 8,
+ "declared_own_patterns": [],
+ "declared_own_write_count": 0,
+ "declared_own_writes": [],
+ "writes_scanned_files": 35872,
+ "recent_writes": [
+  {
+   "path": "results/cpu_fill/STATE.json",
+   "mtime": "2026-11-29T04:27:43",
+   "mtime_epoch": 1795897663.18667,
+   "bytes": 665
+  },
+  {
+   "path": "research/ARBITER-BOARD.md",
+   "mtime": "2026-11-29T04:21:38",
+   "mtime_epoch": 1795897298.3478372,
+   "bytes": 2097
+  },
+  {
+   "path": "results/arbiter/STATE.json",
+   "mtime": "2026-11-29T04:21:38",
+   "mtime_epoch": 1795897298.3468356,
+   "bytes": 2978
+  },
+  {
+   "path": "results/quant_block_board.json",
+   "mtime": "2026-11-29T04:21:08",
+   "mtime_epoch": 1795897268.0482903,
+   "bytes": 11253
+  },
+  {
+   "path": "research/QUANT-BLOCK-BOARD.md",
+   "mtime": "2026-11-29T04:21:08",
+   "mtime_epoch": 1795897268.0482903,
+   "bytes": 6046
+  },
+  {
+   "path": "fleet/machines/bm-c.json",
+   "mtime": "2026-11-29T04:21:03",
+   "mtime_epoch": 1795897263.8605301,
+   "bytes": 39509
+  },
+  {
+   "path": "results/_attrition_guard_scan.json",
+   "mtime": "2026-11-29T04:18:50",
+   "mtime_epoch": 1795897130.217811,
+   "bytes": 2154
+  },
+  {
+   "path": "scripts/paper_guard_mode_drift.py",
+   "mtime": "2026-11-29T04:14:53",
+   "mtime_epoch": 1795896893.0701392,
+   "bytes": 26990
+  },
+  {
+   "path": "results/paper_guard_mode_drift.json",
+   "mtime": "2026-11-29T04:14:25",
+   "mtime_epoch": 1795896865.6725364,
+   "bytes": 10153
+  },
+  {
+   "path": "research/PAPER-GUARD-MODE-DRIFT.md",
+   "mtime": "2026-11-29T04:14:25",
+   "mtime_epoch": 1795896865.6725364,
+   "bytes": 6307
+  }
+ ],
+ "recent_write_count": 10,
+ "advisory": "Probe only: it never blocks, kills or defers production. A round that reads CONTENTION must land new files only, never re-derive shared faces or re-run the chain (r1907)."
+}

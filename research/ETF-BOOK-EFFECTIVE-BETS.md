@@ -9,17 +9,17 @@ Method: class bets = `1 / sum(p_class^2)` over the slots; return bets = particip
 
 | arm | rule | cagr | vol | sharpe | maxdd | worst year | turnover | at book vol (k) |
 |---|---|---|---|---|---|---|---|---|
-| A_published | published top-5 | 9.28% | 10.37% | 0.943 | -12.54% | -0.94% | 1.260 | 9.28% (1.00x) |
-| B_cap2 | at most 2 slots per class | 7.75% | 7.76% | 1.039 | -9.74% | -3.83% | 1.264 | 10.34% (1.34x) |
-| C_cap1 | at most 1 slot per class | 6.90% | 7.70% | 0.940 | -13.18% | -9.29% | 1.245 | 9.25% (1.35x) |
+| A_published | published top-5 | 8.90% | 10.27% | 0.916 | -12.54% | -0.94% | 1.255 | 8.90% (1.00x) |
+| B_cap2 | at most 2 slots per class | 7.86% | 7.76% | 1.054 | -9.74% | -3.83% | 1.264 | 10.39% (1.32x) |
+| C_cap1 | at most 1 slot per class | 7.21% | 7.73% | 0.976 | -13.18% | -7.38% | 1.245 | 9.55% (1.33x) |
 
 ### how many bets, really
 
 | measure | median | p10 | p90 | min | max | n |
 |---|---|---|---|---|---|---|
 | class bets (slots) | 1.92 | 1.47 | 2.78 | 1.00 | 2.78 | 84 |
-| return bets (cov) | 1.23 | 1.01 | 1.94 | 1.00 | 2.65 | 84 |
-| diversification ratio | 1.18 | 1.02 | 1.44 | 1.00 | 2.09 | 84 |
+| return bets (cov) | 1.22 | 1.01 | 1.90 | 1.00 | 2.65 | 84 |
+| diversification ratio | 1.18 | 1.02 | 1.46 | 1.00 | 2.09 | 84 |
 
 Five slots in one class count as **1.00** bet by construction; five slots in five classes count as **5.00**. Reformulations cannot move a slot-based number without changing the class map, which is the published map.
 
@@ -27,5 +27,5 @@ Five slots in one class count as **1.00** bet by construction; five slots in fiv
 
 ### verdict
 
-`FREE_DIVERSIFICATION` -- B_cap2 at the book's own volatility earns +1.06 pp CAGR and buys back +2.80 pp of drawdown (sharpe +0.096) -- capping slots costs nothing a holder can feel
+`FREE_DIVERSIFICATION` -- B_cap2 at the book's own volatility earns +1.49 pp CAGR and buys back +2.80 pp of drawdown (sharpe +0.138) -- capping slots costs nothing a holder can feel
 <!-- /AUTO:BETS -->

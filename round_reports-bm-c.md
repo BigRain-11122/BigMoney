@@ -5830,3 +5830,51 @@ emaining=285 verdict=IN_FLIGHT。收轮时链已达 **168/453 腿**（窄窗 60s
 
 孤儿面=0（py_faces=2）· 同宿主竞争探针 rc=0 CLEAN（single host pid=62568）· 冒烟复用探针 SMOKE_STALE_STAMP（pid 87016 已死，可重起）· 水位 red=false lane=healthy · 本地未达 origin commit 数=0
 
+
+---
+
+## r2419 · 2026-12-03 11:40-12:05 bm-c
+
+**三行实况（CEO 过程可见面）**
+
+- 当前活：修红 —— toll-ladder 判词与事实不符（零成本那一档就不过自己噪音带，却印成「过路费毁掉顺序」）
+- 最近实物：`results/etf_book_atlas_toll_ladder.json`（2026-12-03 11:46 重 derive，verdict=ORDERING_NEVER_CLEARS_ITS_BAND，statement 改写为真话）
+- 下个里程碑：S6 链续跑 55/453 → 150/453 腿（下一轮 `--max-legs` 批次），2026-12-03 当日
+
+**① 轮首四探（全部按律）**
+
+- 身份锚定 `fleet/machine.json` → `bm-c`；工作树轮首干净、`HEAD == origin/main`（66242ce023）。
+- 孤儿面探针 `orphan_face_probe.py`：**孤儿=0**（py_faces=2，resident_servers=0）。
+- 同宿主竞争探针 `repo_write_contention.py --lookback-min 45`：**CLEAN rc0**（单宿主 pid=62496，13 写面排除项照旧）。
+- 冒烟复用探针 `smoke_reuse_probe.py`：**SMOKE_FINISHED**（833 腿 / 831 过 / 2 红 @ 2026-12-03T11:26:33）→ 按律直接采信该摘要，禁起第二张。
+
+**② 两条红逐项处置**
+
+- `fleet: GPU face self-consistent on heartbeat` → **已自我治愈**：`python Tools/gpu_face.py audit` 现 `findings=[] n_gpu_keys=29`；r2418 收尾的 `gpu_face apply`（同一次探针整族落位）把 `gpu_free_vram_gb` 与 `free_vram_mb` 的 606 MiB 裂口封上。链路腿 `--only=gpu_face` rc0（apply 重述 29 键）。
+- `product: toll-ladder verdict is recomputable from the arm faces` → **真缺陷，本轮修在出生站**：面里五个 rung 的 `clears_band` 全 false（0bp 时 spread 6.53pp 已小于 band 6.86pp），`crossing()` 无符号变化 → `break_even=None`，而 verdict 走 `rho<=-0.9` 分支，把「随过路费单调收窄」印成「顺序是过路费的产物」；`statement()` 又把 `break_even or 0.0` 印成「only below 0.00bp/side」，读起来像 0bp 是过的。
+  - 修法三条：①`toll_ladder()` 补零档分支 `n_clear==0 -> ORDERING_NEVER_CLEARS_ITS_BAND`（buffer ladder 一直有 `BUFFER_HAS_NO_ORDERING_EFFECT`，这把尺漏了）；②`statement()` 为新 verdict 单独说话，禁借占位数字；③两条消费腿（`smoke_test.py`、`scripts/smoke_inline_leg_checks.py`）各加同名重算约束（`clears_band` 全 false 且 `spread_pp[0] <= band_pp[0]`）。
+  - 证据：`--selftest` **41/41 PASS**（38→41，三条新腿）；`--check` rc0；`run` 输出 `ORDERING_NEVER_CLEARS_ITS_BAND (5 rungs, break-even None bp, spread@8bp 5.345 vs band 6.809)`；正控 OK，三条负控（改 clears 位 / spread 抬过带 / 改一个 spread 值）全部变红（守卫被证明会说话，r1282）。
+  - 方法论卡已入 `knowledge/METHODOLOGY_ASSETS.md`：**E-20261203-r2419**（同族两把尺，一把有零档分支另一把没有）；`Tools/card_text_hygiene.py` 556 文件 0 控制字符。
+
+**③ 常设四腿**
+
+- `pool_dualrun_reconcile run` rc0 **ZERO-DRIFT**（749 条，drift-free streak **5**，cutoff 2026-12-03 09:35:50）。
+- `attrition_ledger_guard scan` rc0 **CLEAN**（4 账本，2 处历史缩行 healed）。
+- `compute_audit` rc0 → `FLAG:pool_starvation,supply_floor`；自带诊断仍是 `NO_CANDIDATE_PASSES_CALENDAR`（4 候选全被 `Y4_top2_share` 拒；已定价上限 13,794,151 = 地板 20,000,000 的 69.0%，差 6,205,849）。
+- `py_watermark probe` rc0 verdict=**py_low_with_work_cands**（py 2.7%，py_procs=5，local_batch=1）。违令处置：板面全闭环（open 票 0 / bandit 0 / pool_ready 0 / board_open 0 / board_inflight 0），唯一 work cand 是 local_batch=1，属合法 idle 白名单（板全闭环+bandit 空+无可跑池批）；本地批在跑却只吃 2.7% CPU 的根因是 S6 链单腿串行而非并行批。
+
+**④ S6 链推进（如实）**
+
+- `Tools/s6_chain_bmc.py --max-legs=60` 跑到 **i=55/453 全 rc=0** 后被会话取消（5 min 无输出触发工具级超时；`Get-CimInstance` 复核零 `s6_chain` 进程存活，无遗留孤儿）。进度件 `results/_s6chain_progress.bm-c.jsonl` 尾行 `leg_done i=55 event_exec_gate_audit rc=0`。按 r2417 律这是合法的 partial 推进，续跑下一轮从此处接。
+- 定向复核腿：`--only=etf_book_atlas_toll_ladder,gpu_face --max-legs=8` → 两腿 rc0。
+
+**⑤ D-19 / S0.5**
+
+- 集团面新鲜读：`git -C K:\Fluxgroup\FluxGroup cat-file blob origin/main:docs/decisions.md` → 250,586B / sha16 `79e3083b85c130b8` == 本机水位（零新决策行，零动作）。
+- `fleet/orders/O-*.md` 119 令 vs 心跳 `orders_ack` 337 → 未回执 **0**。
+
+**未做/留白（如实）**：`update_daily` / `market_regime` / `strategy_scorecard` / 众采集 gate 等 S6 中后段腿本轮未跑到（链 55/453），下轮 `--max-legs` 续；全量冒烟未复跑（按 SMOKE_FINISHED 律采信上一张 + 本轮针对性正/负控）。
+
+**验证证据**：`results/etf_book_atlas_toll_ladder.json`；`scripts/etf_book_atlas_toll_ladder.py --selftest` 41/41；`scripts/smoke_inline_leg_checks.py --selftest` 18/18；`results/_repo_write_contention.bm-c.json`；`results/_orphan_face_probe.bm-c.json`；`results/_s6chain_progress.bm-c.jsonl`（尾 6 行）；`results/pool_dualrun.bm-c.jsonl`；`results/_attrition_guard_scan.json`；`results/watermark.jsonl`（尾行）；`results/_r2419_append_card.py`。
+
+孤儿面=0（py_faces=2）· 同宿主竞争探针 rc0 CLEAN（单宿主 pid=62496）· 冒烟复用探针 SMOKE_FINISHED（11:26:33 833腿831过2红，两条均处置）· watermark verdict=绿（`FLAG:pool_starvation,supply_floor` 属日历缺口非故障，py_low 有合法白名单）· 本地未达 origin commit 数=0

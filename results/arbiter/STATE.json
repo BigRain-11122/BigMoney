@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-03T08:11:38+08:00",
- "ram_free_gb": 17.06,
- "cpu_load_pct": 16.0,
+ "ts": "2026-12-03T11:51:38+08:00",
+ "ram_free_gb": 34.32,
+ "cpu_load_pct": 12.2,
  "gpu": {
   "available": true,
   "util_pct": 0,
-  "vram_used_mb": 10247,
+  "vram_used_mb": 3556,
   "vram_total_mb": 16384
  },
  "comfy_8188": {
@@ -13,33 +13,38 @@
   "pending": null
  },
  "comfy_8189": {
-  "running": null,
-  "pending": null
+  "running": 0,
+  "pending": 0
  },
  "media_jobs": [
   {
-   "pid": 50764,
-   "mb": 1,
-   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -u -B D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch --windows-standalone-build"
+   "pid": 86976,
+   "mb": 600,
+   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8189 --disable-smart-memory"
   }
  ],
  "quant_jobs": [
   {
-   "pid": 84136,
-   "mb": 22,
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\pythonw.exe -X utf8 Tools\\s6_chain_bmc.py --round 2412 --all"
-  },
-  {
-   "pid": 84284,
-   "mb": 24,
+   "pid": 19564,
+   "mb": 19,
    "cmd": "wscript.exe //B //nologo K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\InvisibleRunner.vbs powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\Fl"
   },
   {
-   "pid": 98248,
+   "pid": 38596,
    "mb": 57,
    "cmd": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\iteration_loop.ps"
+  },
+  {
+   "pid": 39588,
+   "mb": 22,
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\s6_chain_bmc.py --max-legs=60"
+  },
+  {
+   "pid": 85756,
+   "mb": 91,
+   "cmd": "C:\\Program Files\\PowerShell\\7\\pwsh.exe -NoProfile -Command cd K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney; $sw=[Diagnostics.Stopwatch]::StartNew(); python Tools\\s6_ch"
   }
  ],
- "media_cpu_jobs": 0,
- "media_ram_gb": 0.0
+ "media_cpu_jobs": 1,
+ "media_ram_gb": 0.59
 }

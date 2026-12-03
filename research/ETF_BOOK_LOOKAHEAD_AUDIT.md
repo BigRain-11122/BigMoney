@@ -1,19 +1,19 @@
 # The card's headline trades one bar of the future
 
-`2026-12-02T07:19:08+0800` · evidence cutoff **2026-12-01** · 1539 symbols · 5292 bars
+`2026-12-02T19:42:16+0800` · evidence cutoff **2026-12-02** · 1541 symbols · 5293 bars
 
 ## Verdict
 
-**LOOKAHEAD_PRESENT** — the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 1.35 pp/yr, and the whole ladder is monotone in delay (-2:+15.41, -1:+11.97, +0:+9.56, +1:+8.21, +5:+7.23, +20:+5.00)
+**LOOKAHEAD_PRESENT** — the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 1.33 pp/yr, and the whole ladder is monotone in delay (-2:+15.47, -1:+12.02, +0:+9.60, +1:+8.27, +5:+7.29, +20:+5.04)
 
 ## The three arms
 
 | arm | cagr | sharpe | maxdd | vol | bars |
 |---|---|---|---|---|---|
-| published (card) | 9.56% | 0.986 | -11.32% | 10.16% | 1674 |
-| causal (score shifted +1 bar) | 8.21% | 0.855 | -16.64% | 10.22% | 1674 |
-| ledger engine, no carry | 8.58% | 0.904 | -12.90% | 10.03% | 1675 |
-| ledger engine, ladder3 carry | 9.16% | 0.960 | -12.59% | 10.03% | 1675 |
+| published (card) | 9.60% | 0.990 | -11.32% | 10.16% | 1675 |
+| causal (score shifted +1 bar) | 8.27% | 0.860 | -16.64% | 10.22% | 1675 |
+| ledger engine, no carry | 8.60% | 0.906 | -12.90% | 10.03% | 1676 |
+| ledger engine, ladder3 carry | 9.19% | 0.962 | -12.59% | 10.03% | 1676 |
 
 ## The lag ladder — the same rule, moved in time
 
@@ -21,26 +21,26 @@ Negative lag = the score is given bars of the *future*; positive = the book is a
 
 | lag (bars) | cagr | sharpe | maxdd |
 |---|---|---|---|
-| -2 | 15.41% | 1.483 | -13.69% |
-| -1 | 11.97% | 1.234 | -11.30% |
-| +0 | 9.56% | 0.986 | -11.32% |
-| +1 | 8.21% | 0.855 | -16.64% |
-| +5 | 7.23% | 0.752 | -17.38% |
-| +20 | 5.00% | 0.539 | -17.82% |
+| -2 | 15.47% | 1.488 | -13.69% |
+| -1 | 12.02% | 1.239 | -11.30% |
+| +0 | 9.60% | 0.990 | -11.32% |
+| +1 | 8.27% | 0.860 | -16.64% |
+| +5 | 7.29% | 0.758 | -17.38% |
+| +20 | 5.04% | 0.543 | -17.82% |
 
 ## Decomposition
 
-- price of the one bar: **1.35 pp/yr**
-- mark basis (open-to-open vs close-to-close): -0.37 pp/yr
-- repo carry credited by the ledger, absent from the card: 0.58 pp/yr
+- price of the one bar: **1.33 pp/yr**
+- mark basis (open-to-open vs close-to-close): -0.33 pp/yr
+- repo carry credited by the ledger, absent from the card: 0.59 pp/yr
 
 the three components are priced on separate arms: the first is information ordering, the second is open-to-open vs close-to-close marking around an open fill, the third is the repo ladder the ledger credits and the card does not
 
-Bar level — published vs causal: 1673 overlapping bars, max daily difference 0.0167 at 2025-08-25.
+Bar level — published vs causal: 1674 overlapping bars, max daily difference 0.0167 at 2025-08-25.
 
 ## What is affected
 
-Scripts that price through this ordering (mechanical scan, 143 files):
+Scripts that price through this ordering (mechanical scan, 144 files):
 
 - `scripts/_r2126bmc_control_probe.py`
 - `scripts/_tmp_blend_probe.py`
@@ -90,6 +90,7 @@ Scripts that price through this ordering (mechanical scan, 143 files):
 - `scripts/etf_book_gate_knobs.py`
 - `scripts/etf_book_gate_raise_noise.py`
 - `scripts/etf_book_gate_raise_price.py`
+- `scripts/etf_book_gold_dependence.py`
 - `scripts/etf_book_holder_patience.py`
 - `scripts/etf_book_holder_patience_pre2020.py`
 - `scripts/etf_book_hysteresis.py`

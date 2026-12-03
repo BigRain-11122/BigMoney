@@ -1,57 +1,75 @@
 {
  "schema": "panel_consumer_staleness/v1",
- "generated": "2026-12-01T16:14:41",
- "generated_epoch": 1796112881,
- "evidence_cutoff": "2026-11-30",
- "daily_lane_tail": "2026-11-30",
+ "generated": "2026-12-02T22:51:06",
+ "generated_epoch": 1796223066,
+ "evidence_cutoff": "2026-12-02",
+ "daily_lane_tail": "2026-12-02",
  "n_daily_files": 1724,
  "panel_module": {
   "path": "scripts/etf_composite_pf.py",
   "sha256": "ab0f8cae3607589922bbd033e6195755fa2bd11aa6547c5ac68eff7d48ad0a43"
  },
  "coverage": {
-  "consumers_scanned": 202,
-  "consumers_with_check": 83,
+  "consumers_scanned": 207,
+  "consumers_with_check": 88,
   "consumers_without_check": 119,
-  "asked_and_answered": 75,
-  "stale_named_by_a_chain_leg": 2,
+  "asked_and_answered": 80,
+  "stale_named_by_a_chain_leg": 3,
   "unlabeled_named_by_a_chain_leg": 0,
-  "elapsed_sec": 98.6,
+  "elapsed_sec": 104.3,
   "per_check_budget_sec": 45,
   "total_budget_sec": 480
  },
  "buckets": {
   "timeout": 8,
-  "ok": 64,
-  "stale": 9,
+  "ok": 68,
+  "stale": 10,
   "unlabeled": 2
  },
  "stale": [
   {
    "script": "scripts/defensive_ruler_flip_subperiods.py",
    "rc": 3,
-   "sec": 1.2,
+   "sec": 3.3,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE: source bytes moved: results/etf_nobond_vt.json",
    "named_by_chain": false
   },
   {
-   "script": "scripts/etf_book_entry_window_yield.py",
-   "rc": 1,
-   "sec": 1.2,
+   "script": "scripts/etf_book_admit_cost_ladder.py",
+   "rc": 3,
+   "sec": 3.3,
    "bucket": "stale",
    "word": "stale",
-   "line": "- STALE: face cutoff 2026-11-27 != panel last bar 2026-11-30",
+   "line": "[check] PROBLEMS | verdict=PASS_IS_A_COST_ASSUMPTION | n_arms=4 survivors_20bp=[] | problems=[\"STALE a quoted face moved: stored {'published_arms': '1f068aa559336e5bc8be8400c4e4cf1b97f59a5a6d46a997ff8",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_concentration_levers.py",
+   "rc": 1,
+   "sec": 1.6,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "[check] DRIFT STALE the quoted receipt moved: published 11.45 -> 11.4800",
+   "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_entry_window_yield.py",
+   "rc": 1,
+   "sec": 2.1,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "- STALE: face cutoff 2026-11-27 != panel last bar 2026-12-02",
    "named_by_chain": false
   },
   {
    "script": "scripts/etf_book_instrument_concentration.py",
    "rc": 1,
-   "sec": 1.3,
+   "sec": 1.9,
    "bucket": "stale",
    "word": "stale",
-   "line": "- STALE upstream etf_nobond_vt.json bytes moved (e719648703faf1b0 -> d0e06881bd461061)",
+   "line": "- STALE upstream etf_nobond_vt.json bytes moved (e719648703faf1b0 -> bb4d613de5029748)",
    "named_by_chain": false
   },
   {
@@ -60,7 +78,7 @@
    "sec": 0.2,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE newest ticket moved: TICKET-2026-11-24.json -> TICKET-2026-11-30.json",
+   "line": "STALE newest ticket moved: TICKET-2026-11-24.json -> TICKET-2026-12-02.json",
    "named_by_chain": false
   },
   {
@@ -69,31 +87,22 @@
    "sec": 0.2,
    "bucket": "stale",
    "word": "stale",
-   "line": "- STALE: snapshot panel is 28 files (sha ec1e7a153bd6e568) but this face was written against '8805b74e7aa32eaf'/27",
+   "line": "- STALE: snapshot panel is 29 files (sha fa30a0717011e8f6) but this face was written against 'ec1e7a153bd6e568'/28",
    "named_by_chain": true
   },
   {
    "script": "scripts/etf_book_universe_leg_impact.py",
    "rc": 3,
-   "sec": 1.1,
+   "sec": 1.7,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE: panel 2026-11-27 behind daily lane 2026-11-30 -- re-run derive()",
+   "line": "STALE: panel 2026-11-27 behind daily lane 2026-12-02 -- re-run derive()",
    "named_by_chain": false
-  },
-  {
-   "script": "scripts/etf_book_year_gate.py",
-   "rc": 2,
-   "sec": 1.1,
-   "bucket": "stale",
-   "word": "stale",
-   "line": "stale: gate panel is on 2026-11-30 while the official calendar expects 2026-12-01",
-   "named_by_chain": true
   },
   {
    "script": "scripts/etf_class_label_audit.py",
    "rc": 3,
-   "sec": 1.1,
+   "sec": 2.1,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE FACE_BEHIND_INPUT data/basic/etf_list.csv or data/daily moved since this face was written",
@@ -102,10 +111,10 @@
   {
    "script": "scripts/etf_paper_marks.py",
    "rc": 3,
-   "sec": 0.8,
+   "sec": 1.4,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE ledger bytes moved since this face was written (8f915f7025c4 -> 354c66b30ee4)",
+   "line": "STALE ledger bytes moved since this face was written (8f915f7025c4 -> 612b3c010395)",
    "named_by_chain": false
   }
  ],
@@ -113,7 +122,7 @@
   {
    "script": "scripts/etf_book_bootstrap_ci.py",
    "rc": 3,
-   "sec": 1.1,
+   "sec": 2.6,
    "bucket": "unlabeled",
    "word": "",
    "line": "- maxdd does not match the reference face at the same cutoff",
@@ -122,7 +131,7 @@
   {
    "script": "scripts/etf_book_universe_leg_audit.py",
    "rc": 3,
-   "sec": 10.4,
+   "sec": 12.5,
    "bucket": "unlabeled",
    "word": "",
    "line": "- laggards moved: {'sh512390': '2026-09-04', 'sh530080': '2026-11-12', 'sz159528': '2026-11-18', 'sh563280': '2026-11-23', 'sz159650': '2026-11-25'} -> {'sh512390': '2026-09-04', 'sh530080': '2026-11-",
@@ -133,7 +142,7 @@
   {
    "script": "scripts/bench_cash_window_sensitivity.py",
    "rc": null,
-   "sec": 45.3,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -160,7 +169,7 @@
   {
    "script": "scripts/etf_book_cadence_start_dates.py",
    "rc": null,
-   "sec": 45.3,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -169,7 +178,7 @@
   {
    "script": "scripts/etf_book_calendar_book.py",
    "rc": null,
-   "sec": 45.3,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -178,7 +187,7 @@
   {
    "script": "scripts/etf_book_cost_tape.py",
    "rc": null,
-   "sec": 45.3,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -187,7 +196,7 @@
   {
    "script": "scripts/etf_book_permission_persistence.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.3,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -196,7 +205,7 @@
   {
    "script": "scripts/etf_book_skip_the_exit.py",
    "rc": null,
-   "sec": 45.1,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",

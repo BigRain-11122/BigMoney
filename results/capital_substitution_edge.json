@@ -1,0 +1,170 @@
+{
+  "artifact": "capital_substitution_edge",
+  "evidence_cutoff": "2026-12-01",
+  "upstream_generated": "2026-12-02T11:02:02+08:00",
+  "etf_sharpe": 1.127,
+  "tie_band": 0.05,
+  "products": {
+    "IC": {
+      "per_yuan_verdict": "TIED",
+      "re_derived_verdict": "TIED",
+      "sharpe_on_capital": 1.1756,
+      "sharpe_gap": 0.0486,
+      "tie_band": 0.05,
+      "vol_per_yuan_pct": 8.0,
+      "funding_rung_cny": 1174471.62,
+      "per_lot_notional_cny": 1275000.0,
+      "verdict_agrees": true,
+      "sharpe_to_carry_better": 0.0014,
+      "sharpe_to_etf_better": 0.0986,
+      "bp_to_carry_better": 1.032,
+      "bp_to_etf_better": 72.661
+    },
+    "IM": {
+      "per_yuan_verdict": "CARRY_BETTER",
+      "re_derived_verdict": "CARRY_BETTER",
+      "sharpe_on_capital": 1.355,
+      "sharpe_gap": 0.228,
+      "tie_band": 0.05,
+      "vol_per_yuan_pct": 8.0,
+      "funding_rung_cny": 1168074.0,
+      "per_lot_notional_cny": 1255360.0,
+      "verdict_agrees": true,
+      "sharpe_to_carry_better": 0.0,
+      "sharpe_to_etf_better": 0.278,
+      "bp_to_carry_better": 0.0,
+      "bp_to_etf_better": 206.936
+    }
+  },
+  "on_the_edge": [
+    "IC"
+  ],
+  "attribution": {
+    "previous": {
+      "sha": "e70a01fd38",
+      "cutoff": "2026-11-30",
+      "generated": "2026-12-02T02:24:32+08:00"
+    },
+    "moved": [
+      {
+        "scope": "etf_book",
+        "field": "cagr_pct",
+        "prev": 11.37,
+        "now": 11.450000000000001,
+        "delta": 0.08
+      },
+      {
+        "scope": "etf_book",
+        "field": "sharpe",
+        "prev": 1.121,
+        "now": 1.127,
+        "delta": 0.006
+      },
+      {
+        "scope": "IC",
+        "field": "per_yuan_verdict",
+        "prev": "CARRY_BETTER",
+        "now": "TIED",
+        "delta": null
+      },
+      {
+        "scope": "IC",
+        "field": "sharpe_on_capital",
+        "prev": 1.1749,
+        "now": 1.1756,
+        "delta": 0.0007
+      },
+      {
+        "scope": "IC",
+        "field": "return_per_yuan_pct",
+        "prev": 9.399,
+        "now": 9.405,
+        "delta": 0.006
+      },
+      {
+        "scope": "IC",
+        "field": "net_carry_pct_of_notional",
+        "prev": 4.15,
+        "now": 4.159,
+        "delta": 0.009
+      },
+      {
+        "scope": "IC",
+        "field": "funding_rung_cny",
+        "prev": 1175169.62,
+        "now": 1174471.62,
+        "delta": -698.0
+      },
+      {
+        "scope": "IM",
+        "field": "sharpe_on_capital",
+        "prev": 1.3522,
+        "now": 1.355,
+        "delta": 0.0028
+      },
+      {
+        "scope": "IM",
+        "field": "return_per_yuan_pct",
+        "prev": 10.817,
+        "now": 10.84,
+        "delta": 0.023
+      },
+      {
+        "scope": "IM",
+        "field": "net_carry_pct_of_notional",
+        "prev": 5.982,
+        "now": 6.005,
+        "delta": 0.023
+      },
+      {
+        "scope": "IM",
+        "field": "funding_rung_cny",
+        "prev": 1170495.38,
+        "now": 1168074.0,
+        "delta": -2421.38
+      }
+    ]
+  },
+  "history": {
+    "versions_considered": 24,
+    "unreadable": [],
+    "per_product": {
+      "IC": {
+        "versions_seen": 9,
+        "flips": 2,
+        "flips_inside_one_cutoff": 1,
+        "spans": [
+          {
+            "from": "2026-11-30",
+            "to": "2026-11-30",
+            "from_verdict": "CARRY_BETTER",
+            "to_verdict": "TIED",
+            "same_cutoff": true
+          },
+          {
+            "from": "2026-11-30",
+            "to": "2026-11-26",
+            "from_verdict": "TIED",
+            "to_verdict": "CARRY_BETTER",
+            "same_cutoff": false
+          }
+        ],
+        "newest_committed_verdict": "CARRY_BETTER"
+      },
+      "IM": {
+        "versions_seen": 9,
+        "flips": 0,
+        "flips_inside_one_cutoff": 0,
+        "spans": [],
+        "newest_committed_verdict": "CARRY_BETTER"
+      }
+    }
+  },
+  "rule": {
+    "r1_verdict": "CARRY_BETTER iff gap>band; ETF_BETTER iff gap<-band; else TIED",
+    "r2_bp": "bp = dSharpe * vol_per_yuan_pct * 100 * funding_rung_cny / per_lot_notional_cny",
+    "r3_stale": "upstream generated stamp differs from the recorded one => STALE",
+    "r4_history": "committed versions only; unreadable product blocks are named"
+  },
+  "headline": "VERDICT_SITS_ON_THE_BAND_EDGE: IC is TIED: gap +0.0486 Sharpe against a 0.05 band, -0.0014 from CARRY_BETTER (1.03 bp of its net carry) and -0.0986 from ETF_BETTER (72.66 bp); IM CARRY_BETTER by +0.2280 Sharpe (206.94 bp to the band); 2 verdict change(s) across the last 24 committed versions, 1 of them inside a single cutoff"
+}

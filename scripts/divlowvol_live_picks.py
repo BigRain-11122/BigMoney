@@ -34,10 +34,13 @@ Exit codes: 0 ok/idempotent-no-op, 2 mechanism fault, 3 panel missing (honest).
 from __future__ import annotations
 
 import argparse
+import glob
 import hashlib
 import json
 import os
+import shutil
 import sys
+import tempfile
 
 import numpy as np
 
@@ -133,6 +136,14 @@ def render_md(payload) -> str:
                      f"换出 {len(tv['removed'])} 只"
                      f"（单边换手 {tv['one_way_turnover']:.1%}）")
         lines.append("")
+    sup = payload.get("superseded_publications") or []
+    for s in sup:
+        lines.append(f"- 同窗早前发布（as_of {s['as_of']}）已被本件取代："
+                     f"换入 {len(s['added'])} 只 / 换出 {len(s['removed'])} 只"
+                     f"——面板重建后排名改变，持有窗口仍是 "
+                     f"{payload['entry_date']}")
+    if sup:
+        lines.append("")
     lines.append("| # | 代码 | 权重 | 股息率TTM | 日波动率σ(%) |")
     lines.append("|---|---|---|---|---|")
     for i, r in enumerate(payload["holdings"], 1):
@@ -225,6 +236,40 @@ def _live_firing(mod):
     return firing
 
 
+def _supersedes(rows, entry_date, as_of) -> list:
+    """Earlier publications of the SAME holding window whose list differs.
+
+    The rule is point-in-time (verified by truncating the panel at the entry
+    date and re-ranking: identical block), so two files with one entry_date
+    must agree.  When they do not, the cause is the panel being rebuilt from
+    restated source history -- r2406 measured exactly that: adding one bar
+    changed five names.  Silently overwriting the older file would leave a
+    reader holding a list the face now contradicts, so name it here.
+    """
+    if not entry_date:
+        return []
+    mine = {r["code"] for r in rows}
+    out = []
+    for path in glob.glob(os.path.join(OUT_DIR, "PICKS-*.json")):
+        try:
+            with open(path, encoding="utf-8") as fh:
+                prev = json.load(fh)
+        except (OSError, ValueError):
+            continue
+        if prev.get("entry_date") != entry_date:
+            continue
+        if prev.get("as_of") == as_of:
+            continue
+        theirs = {str(h.get("code")) for h in prev.get("holdings") or []}
+        if theirs == mine:
+            continue
+        out.append({"as_of": prev.get("as_of"),
+                    "added": sorted(mine - theirs),
+                    "removed": sorted(theirs - mine)})
+    out.sort(key=lambda r: r["as_of"] or "")
+    return out
+
+
 def build(panel):
     mod = SS.wire_family(FAMILY, panel)
     idx = mod._G["idx"]
@@ -282,6 +327,8 @@ def build(panel):
                      "n_cand": int(u["n_cand"]),
                      "floor_skipped": bool(u["skipped"])},
         "disclosures": _disclosures(),
+        "superseded_publications": _supersedes(
+            rows, block["entry_date"], payload["as_of"]),
     })
     payload["sha16"] = _sha16({k: v for k, v in payload.items()
                                if k != "sha16"})
@@ -391,6 +438,50 @@ def cmd_selftest(_args) -> int:
     a = {"x": 1}
     chk("T6 stable", _sha16(a) == _sha16(dict(a)))
     chk("T6 len", len(_sha16(a)) == 16)
+    # T8: an earlier publication of the same window with a different list is
+    # named; an identical one is not; another window and the file being
+    # written are both out of scope.
+    tmp = tempfile.mkdtemp()
+    real_out = globals()["OUT_DIR"]
+    try:
+        globals()["OUT_DIR"] = tmp
+
+        def _seed(name, entry, codes):
+            with open(os.path.join(tmp, name), "w", encoding="utf-8") as fh:
+                json.dump({"entry_date": entry, "as_of": name[6:-5],
+                           "holdings": [{"code": c} for c in codes]}, fh)
+
+        _seed("PICKS-2026-12-01.json", "2026-12-01", ["000001", "000002"])
+        _seed("PICKS-2026-11-30.json", "2026-12-01", ["000001", "000002"])
+        _seed("PICKS-2026-11-02.json", "2026-11-02", ["000003"])
+        sup = _supersedes([{"code": "000001"}, {"code": "000009"}],
+                          "2026-12-01", "2026-12-02")
+        chk("T8 older differing files named",
+            [s["as_of"] for s in sup] == ["2026-11-30", "2026-12-01"])
+        chk("T8 added", sup[0]["added"] == ["000009"])
+        chk("T8 removed", sup[0]["removed"] == ["000002"])
+        chk("T8 other window ignored",
+            all(s["as_of"] != "2026-11-02" for s in sup))
+        chk("T8 identical list not superseded",
+            _supersedes([{"code": "000001"}, {"code": "000002"}],
+                        "2026-12-01", "2026-12-02") == [])
+        chk("T8 file being written is not its own superseder",
+            [s["as_of"] for s in
+             _supersedes([{"code": "000001"}], "2026-12-01", "2026-12-01")]
+            == ["2026-11-30"])
+        md2 = render_md({**payload,
+                         "superseded_publications": [{"as_of": "2026-11-30",
+                                                      "added": ["999999"],
+                                                      "removed": ["888888"]}]})
+        chk("T8 md names the superseded file",
+            "同窗早前发布（as_of 2026-11-30）已被本件取代" in md2)
+        chk("T8 md carries both counts",
+            "换入 1 只 / 换出 1 只" in md2)
+        chk("T8 md silent when nothing superseded",
+            "已被本件取代" not in render_md(payload))
+    finally:
+        globals()["OUT_DIR"] = real_out
+        shutil.rmtree(tmp, ignore_errors=True)
     # T7: disclosures always carry the no-advice and panel honesty lines
     d = " ".join(_disclosures())
     chk("T7 advice", "不构成投资建议" in d)

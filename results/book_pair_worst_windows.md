@@ -1,6 +1,6 @@
 # The books at their worst: does the split hold where the ETF book actually hurts?
 
-- generated: 2026-12-01T18:27:26+08:00 · evidence cutoff: **2026-11-30** · window 2020-01-06..2026-11-30 (1672 bars)
+- generated: 2026-12-03T07:42:24+08:00 · evidence cutoff: **2026-12-02** · window 2020-01-06..2026-12-02 (1674 bars)
 - sleeve: 30% convertible / 70% ETF (parent's own choice, not re-chosen)
 - verdict: **CUSHION_PARTIAL**
 
@@ -12,9 +12,9 @@
 | blend 30/70, same bars | 2021-09-10 .. 2022-09-27 | **-4.56%** |
 | convertible, same bars | 2021-09-10 .. 2022-09-27 | -1.83% |
 
-The ETF book had **74** negative 252-bar windows out of 1421.
+The ETF book had **74** negative 252-bar windows out of 1423.
 
-For reference the blend's own worst 252 bars: 2025-11-12 .. 2026-11-26 = **-6.20%** (ETF -0.13%, cb -19.43%).
+For reference the blend's own worst 252 bars: 2025-11-13 .. 2026-11-27 = **-5.85%** (ETF -0.28%, cb -18.14%).
 
 ## B. The ETF book's losing months — the bars that do exist
 
@@ -24,7 +24,7 @@ Months the ETF book ended down: **32**. The blend was better in **16** of them.
 |---|---|
 | ETF | -1.32% |
 | blend 30/70 | **-0.90%** |
-| convertible | +0.06% |
+| convertible | +0.07% |
 
 Worst of those months for the blend: **2022-04** — ETF -3.38%, blend -3.55%, cb -4.03%.
 

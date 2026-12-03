@@ -294,7 +294,21 @@ def toll_ladder(rungs):
                        "i.e. wider is worth more as the toll rises"
                        % (wid_eff[0], wid_eff[-1], wid_rho))
     survivors = [r["file"] for r, c in zip(rungs, clears) if c]
-    if s8 is not None and s8 > b8 + GATE_TOL_PP:
+    n_clear = sum(1 for c in clears if c)
+    if n_clear == 0:
+        # r2419: the buffer ladder has always carried its zero-crossing branch
+        # (BUFFER_HAS_NO_ORDERING_EFFECT); the toll ladder did not. A grid where no
+        # rung ever clears its own band therefore fell through to the artefact
+        # verdict -- "the ordering is a toll artefact" -- while the truth is "it was
+        # never above its own noise, toll or not". The live face said exactly that:
+        # spread 6.53pp at 0bp against a 6.86pp band, break_even None, yet five
+        # rungs were published as a toll artefact. Same ruler, zero branch added.
+        verdict = "ORDERING_NEVER_CLEARS_ITS_BAND"
+        reasons.append("no rung clears its own band: at zero cost the spread is already "
+                       "%.2fpp against a %.2fpp band, so the ordering never rose above its "
+                       "own noise -- the toll only narrows it further (%.2fpp at %.0fbp)"
+                       % (spread[0], band[0], spread[-1], bp[-1]))
+    elif s8 is not None and s8 > b8 + GATE_TOL_PP:
         verdict = "ORDERING_SURVIVES_THE_PRODUCTION_TOLL"
         reasons.append("the config ordering still clears its own phase noise at the toll the "
                        "card is actually charged")
@@ -391,12 +405,23 @@ def buffer_ladder(rungs):
 
 def statement(toll, buff):
     """One sentence a reader can quote, built only from the two verdicts and the knob trends."""
+    t_never = toll.get("verdict") == "ORDERING_NEVER_CLEARS_ITS_BAND"
     t_art = toll.get("verdict") == "ORDERING_IS_A_TOLL_ARTEFACT"
     b_draw = buff.get("verdict") in ("SINGLE_RUNG_CROSSING_IS_ONE_DRAW",
                                      "CROSSINGS_WITHOUT_DOSE")
     # the one thing the ladder does pin down: the SIGN of each knob, not its size
     cad_flip = toll.get("cadence_sign_flip_toll_bp")
     wid_rho = toll.get("width_effect_rank_corr_with_toll")
+    if t_never:
+        # r2419: this face used to print "clears its own phase noise only below 0.00bp/side"
+        # with break_even None -- a sentence whose number is a placeholder (None or 0.0)
+        # and whose claim ("clears below zero") is false: the spread never clears at all.
+        _s = toll.get("spread_pp") or [None, None]
+        _b = toll.get("band_pp") or [None, None]
+        return ("NOT QUOTABLE: the 12-cell ordering never clears its own phase noise at any of "
+                "the %d toll rungs -- the spread is already %.2fpp against a %.2fpp band at zero "
+                "cost, so the ordering sits below its own noise before any toll is charged."
+                % (toll.get("rungs") or 0, _s[0] or 0.0, _b[0] or 0.0))
     if t_art and b_draw:
         tail = ""
         if cad_flip is not None and wid_rho is not None and wid_rho >= 0.99:
@@ -672,6 +697,24 @@ def selftest():
         str(t["spread_at_production_toll_pp"]))
     leg("two rungs are enough for a ladder", toll_ladder(faces["toll"][:2])["rungs"] == 2)
     leg("one rung is NOT-ASSESSED", toll_ladder(faces["toll"][:1])["verdict"] == "NOT-ASSESSED")
+
+    # r2419: a grid that never clears its own band must not be named a toll artefact
+    # (positive control on the zero-crossing branch: same spread decay, band above it
+    # at every rung). The old code fell through to ORDERING_IS_A_TOLL_ARTEFACT here.
+    never = []
+    for cost, s in ((0.0, 6.5), (0.0005, 5.0), (0.002, 3.0), (0.004, 1.5)):
+        arm = analyse_face(_face((cost, 0.0), _ramp(s), band=8.0))
+        arm["file"] = "synthetic_never%04d" % int(cost * 10000)
+        never.append(arm)
+    never.sort(key=lambda x: x["cost"])
+    tn = toll_ladder(never)
+    leg("a grid that never clears its band is not a toll artefact",
+        tn["verdict"] == "ORDERING_NEVER_CLEARS_ITS_BAND", str(tn["verdict"]))
+    leg("no rung clearing means no rung is listed as clearing",
+        sum(1 for c in tn["clears_band"] if c) == 0, str(tn["clears_band"]))
+    _sn = statement(tn, {"verdict": "BUFFER_HAS_NO_ORDERING_EFFECT"})
+    leg("the never-clears sentence does not borrow a break-even number",
+        "never clears" in _sn and "only below" not in _sn, _sn)
 
     # argmax identity flips with the toll
     flip = [analyse_face(_face((0.0, 0.0), [14] + [10] * 11)),

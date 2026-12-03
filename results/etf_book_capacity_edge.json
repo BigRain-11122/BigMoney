@@ -2,13 +2,13 @@
  "artifact": "etf_book_capacity_edge",
  "face": "results/etf_book_capacity_edge.json",
  "script": "scripts/etf_book_capacity_edge.py",
- "evidence_cutoff": "2026-12-01",
- "session": "2026-12-01",
+ "evidence_cutoff": "2026-12-02",
+ "session": "2026-12-02",
  "published": {
   "lens": "1M",
   "capital_cny": 1000000.0,
   "per_name_cny": 200000.0,
-  "impact_pct_of_adv": 0.2118,
+  "impact_pct_of_adv": 0.2137,
   "within_1pct": true,
   "line_pct": 1.0
  },
@@ -28,9 +28,9 @@
  "picks": [
   "510760",
   "510980",
-  "512040",
   "510210",
-  "510100"
+  "512040",
+  "513500"
  ],
  "summary": {
   "n_sessions": 60,
@@ -38,17 +38,16 @@
   "n_unmeasurable": 0,
   "n_passes": 60,
   "pass_rate": 1.0,
-  "reading_today_pct": 0.2118,
+  "reading_today_pct": 0.2137,
   "binding_today": "510980",
-  "capital_where_at_line_today_cny": 4722073.02,
+  "capital_where_at_line_today_cny": 4678791.78,
   "reading_worst_pct": 0.2492,
-  "reading_best_pct": 0.1047,
+  "reading_best_pct": 0.1073,
   "capital_min_cny": 4012489.16,
-  "capital_median_cny": 4891145.0,
-  "capital_max_cny": 9552942.79,
+  "capital_median_cny": 4883938.62,
+  "capital_max_cny": 9317245.39,
   "n_distinct_readings": 40,
   "distinct_readings_pct": [
-   0.1047,
    0.1073,
    0.116,
    0.1252,
@@ -75,6 +74,7 @@
    0.2086,
    0.2112,
    0.2118,
+   0.2137,
    0.2154,
    0.2178,
    0.223,
@@ -94,18 +94,11 @@
   ],
   "lens_cny": 1000000.0,
   "line_pct": 1.0,
-  "gap_to_lens_cny": -3722073.02,
+  "gap_to_lens_cny": -3678791.78,
   "verdict": "ABOVE_LINE_EVERY_SESSION",
   "n_names": 5
  },
  "sessions": [
-  {
-   "bar": "2026-09-01",
-   "reading": 0.001046797853022314,
-   "binding": "510980",
-   "capital_where_at_line_cny": 9552942.79,
-   "unmeasurable": []
-  },
   {
    "bar": "2026-09-02",
    "reading": 0.0010732785906953125,
@@ -518,6 +511,13 @@
    "binding": "510980",
    "capital_where_at_line_cny": 4722073.02,
    "unmeasurable": []
+  },
+  {
+   "bar": "2026-12-02",
+   "reading": 0.002137303919070325,
+   "binding": "510980",
+   "capital_where_at_line_cny": 4678791.78,
+   "unmeasurable": []
   }
  ],
  "caveats": [
@@ -527,5 +527,5 @@
   "读数在窗内上下走是市场成交额在走，不是这本书在走；这里没有一句话说明天会读到什么",
   "资本上限是一个资本数，不是一张能下的单：整数手与 8% 波动目标都可能把它压得更低（见 etf_book_ticket_floor / etf_book_lot_floor）"
  ],
- "sentence": "同一笔单子（1,000,000 元、5 个名字等权），最近 60 个交易日里有 60 天过线、0 天不过线。今天这一行是 0.2118%（最弱的是 510980），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 4,722,073 元，离 1,000,000 元差 -3,722,073 元。这段窗里读数从 0.1047% 到 0.2492%，今天落在中间。按这段窗的中位算，上限是 4,891,145 元；按最差的一天算，只有 4,012,489 元——「装不下 100 万」这句要换成「平常装得下多少」。"
+ "sentence": "同一笔单子（1,000,000 元、5 个名字等权），最近 60 个交易日里有 60 天过线、0 天不过线。今天这一行是 0.2137%（最弱的是 510980），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 4,678,792 元，离 1,000,000 元差 -3,678,792 元。这段窗里读数从 0.1073% 到 0.2492%，今天落在中间。按这段窗的中位算，上限是 4,883,939 元；按最差的一天算，只有 4,012,489 元——「装不下 100 万」这句要换成「平常装得下多少」。"
 }

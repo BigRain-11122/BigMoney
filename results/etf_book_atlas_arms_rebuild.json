@@ -1,52 +1,39 @@
 {
- "mode": "refresh",
- "group": "all",
+ "group": "buffer",
  "arms": [
-  "base",
   "buffer_k02",
   "buffer_k05",
   "buffer_k10",
   "buffer_k20",
-  "buffer_k40",
-  "cost0",
-  "cost05",
-  "cost20",
-  "cost40",
-  "buffer_k05_cost20"
+  "buffer_k40"
  ],
- "period": "refresh",
- "rebuilt": [
-  "buffer_k02",
-  "buffer_k20"
+ "faces": [
+  "results/etf_book_phase_atlas_buffer_k02.json",
+  "results/etf_book_phase_atlas_buffer_k05.json",
+  "results/etf_book_phase_atlas_buffer_k10.json",
+  "results/etf_book_phase_atlas_buffer_k20.json",
+  "results/etf_book_phase_atlas_buffer_k40.json"
  ],
- "left": [
-  "buffer_k40",
-  "cost0",
-  "cost05",
-  "cost20",
-  "cost40",
-  "buffer_k05_cost20"
- ],
- "status": "PARTIAL",
- "verdict": "SPLIT_WORLDS",
- "detail": "PARTIAL",
- "generated": "2026-12-01T15:26:29+0800",
- "elapsed_sec": 810.0,
- "audit_publish_rc": 0,
- "audit_check_rc": 2,
  "panel": {
   "stamped": {
-   "base/results/etf_book_phase_atlas.json": "9845cbf8755906f4",
-   "buffer_k02/results/etf_book_phase_atlas_buffer_k02.json": "9845cbf8755906f4",
-   "buffer_k05/results/etf_book_phase_atlas_buffer_k05.json": "9845cbf8755906f4",
-   "buffer_k10/results/etf_book_phase_atlas_buffer_k10.json": "9845cbf8755906f4",
-   "buffer_k20/results/etf_book_phase_atlas_buffer_k20.json": "9845cbf8755906f4",
-   "buffer_k40/results/etf_book_phase_atlas_buffer_k40.json": "612e4257cd37fe8c",
-   "cost0/results/etf_book_phase_atlas_cost0.json": "612e4257cd37fe8c",
-   "cost05/results/etf_book_phase_atlas_cost05.json": "612e4257cd37fe8c",
-   "cost20/results/etf_book_phase_atlas_cost20.json": "612e4257cd37fe8c",
-   "cost40/results/etf_book_phase_atlas_cost40.json": "706c06e09a2cc87d",
-   "buffer_k05_cost20/results/etf_book_phase_atlas_buffer_k05_cost20.json": "612e4257cd37fe8c"
-  }
- }
+   "results/etf_book_phase_atlas_buffer_k02.json": "0da5db6fb52db845",
+   "results/etf_book_phase_atlas_buffer_k05.json": "0da5db6fb52db845",
+   "results/etf_book_phase_atlas_buffer_k10.json": "0da5db6fb52db845",
+   "results/etf_book_phase_atlas_buffer_k20.json": "0da5db6fb52db845",
+   "results/etf_book_phase_atlas_buffer_k40.json": "0da5db6fb52db845"
+  },
+  "unstamped": [],
+  "absent": []
+ },
+ "verdict": "ONE_WORLD",
+ "detail": "all 5 faces priced 0da5db6fb52db845",
+ "generated": "2026-12-03T09:15:20+0800",
+ "audit_publish_rc": null,
+ "audit_check_rc": 1,
+ "audit_steps": [
+  "--check"
+ ],
+ "success": true,
+ "stamp_law": "every face in a rebuilt group must price one panel (r1179)",
+ "publish_law": "the `all` unit also republishes the arms face and then checks it (r1181): a rebuilt family behind a stale comparison face is still unread"
 }

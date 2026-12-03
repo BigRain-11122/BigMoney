@@ -1,0 +1,52 @@
+{
+  "machine_id": "bm-c",
+  "round_ts": "2026-11-29T07:27:00+08:00",
+  "decision": "RETREAT_READ_ONLY_NO_SHARED_WRITE",
+  "law": "same-repo single-executor rule (r1907 / r1927 contention probe rc3 branch); a second live host owns this worktree and is mid-round",
+  "evidence": {
+    "contention_probe": "results/_repo_write_contention.bm-c.json",
+    "probe_verdict": "CONTENTION rc=3, 2 hosts alive, 12 shared faces written by peer strictly before this round started, 0 written inside the overlap",
+    "my_host": {"pid": 54568, "kind": "other", "started": "2026-11-29T07:25:02"},
+    "peer_host": {"pid": 52748, "kind": "interactive", "exe": "codely.exe", "started": "2026-11-28T22:58:25"},
+    "peer_activity_proof": {
+      "commits": [
+        "d4b78e8b2d 2026-11-29 06:40:48 r2251 tail",
+        "d553bb74db 2026-11-29 06:59:10 round 2252",
+        "f16f619cbc 2026-11-29 07:00:05 r2252 tail",
+        "75934ad69a 2026-11-29 07:19:41 round 2253",
+        "3bb2918249 2026-11-29 07:20:51 r2253 tail"
+      ],
+      "shared_face_mtime": {
+        "fleet/machines/bm-c.json": "2026-11-29T07:22:40",
+        "research/ARBITER-BOARD.md": "2026-11-29T07:21:39",
+        "results/arbiter/STATE.json": "2026-11-29T07:21:39",
+        "results/cpu_fill/STATE.json": "2026-11-29T07:22:44",
+        "results/watermark_red.json": "2026-11-29T07:27:02"
+      },
+      "note": "results/watermark_red.json was rewritten at 07:27:02, i.e. after this round started -> peer is inside an S6 leg right now, not merely idle-alive"
+    },
+    "git": {"head": "3bb2918249", "dirty_paths": 111, "untracked": 13, "modified": 98,
+            "dirty_note": "the 98 modified + 13 untracked files are the peer's in-flight round; a git add -A here would swallow them"}
+  },
+  "read_only_findings": {
+    "orphan_faces": 0,
+    "orphan_probe": "results/_orphan_face_probe.bm-c.json (py_faces=4, orphans=0, resident_servers=1)",
+    "watermark_verdict": "GREEN (red=false, lane=healthy, py tail 0/13.9/7.5) -- but this face is the peer's 07:27 reading, not mine",
+    "watermark_next_pick": "moneyflow IC reference batch (lane=event-attention-factors, status=claimed)",
+    "idle_trigger_bm_c": "green_idle=true at 02:15 face (stale face, peer did not refresh this round); idle_rounds=2, agenda_starved=true"
+  },
+  "status_face_three_lines": {
+    "current_work": "this host is a duplicate executor; retreating read-only while peer bm-c host finishes its round",
+    "latest_artifact": "scripts/etf_class_label_audit.py + results/etf_class_label_audit.json (peer commit 75934ad69a, 2026-11-29T07:19:41+08:00)",
+    "next_milestone": "peer's next round (~20 min cadence); this host takes no milestone"
+  },
+  "actions_not_taken": [
+    "no heartbeat write (fleet/machines/bm-c.json is being rewritten by the live peer)",
+    "no round_reports-bm-c.md append (shared face, peer appends its own round there)",
+    "no state-bm-c.json round_no bump (shared face)",
+    "no S6 chain run (peer is inside an S6 leg as of 07:27:02; its legs rewrite shared derived faces)",
+    "no git commit/push (the dirty tree belongs to the peer's round; add -A would sweep 98 modified + 13 untracked peer files)",
+    "no orders ack work (peer scans fleet/orders every round; re-scanning would be duplicate bookkeeping)"
+  ],
+  "rollback": "delete this file; it is a new-name evidence file and clobbers nothing (the 06:07 round's results/_contention_retreat.bm-c.json is left untouched)"
+}

@@ -1,0 +1,201 @@
+{
+ "face": "DIVLOWVOL-LIVE-PICKS",
+ "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
+ "as_of": "2026-12-02",
+ "panel": {
+  "path": "data/cache/p1c_local",
+  "shape": [
+   8777,
+   5221
+  ]
+ },
+ "prereg": "research\\FUND-DIVLOWVOL-P1.md",
+ "nulls_evidence": "results\\divlowvol_nulls\\NULLS-CONSUME-2026-09-22.json",
+ "rule": "Top-20 by yield_ttm desc within low-vol half, EW, monthly",
+ "census_window_frozen": "1992-09-01..2026-03-02 (FUND-DIVLOWVOL-P1 §2)",
+ "signal_window": "1990-12-19..2026-12-02 (forward extension, live only)",
+ "t0_date": "2003-11-03",
+ "n_firing_months": 278,
+ "n_holdings": 20,
+ "holdings": [
+  {
+   "code": "000513",
+   "weight": 0.05,
+   "yield_ttm": 0.082966,
+   "sigma_daily_pct": 1.8637
+  },
+  {
+   "code": "000915",
+   "weight": 0.05,
+   "yield_ttm": 0.112803,
+   "sigma_daily_pct": 1.8181
+  },
+  {
+   "code": "002004",
+   "weight": 0.05,
+   "yield_ttm": 0.085366,
+   "sigma_daily_pct": 1.8684
+  },
+  {
+   "code": "002170",
+   "weight": 0.05,
+   "yield_ttm": 0.080713,
+   "sigma_daily_pct": 2.2067
+  },
+  {
+   "code": "002441",
+   "weight": 0.05,
+   "yield_ttm": 0.086527,
+   "sigma_daily_pct": 2.2214
+  },
+  {
+   "code": "002572",
+   "weight": 0.05,
+   "yield_ttm": 0.116618,
+   "sigma_daily_pct": 1.9775
+  },
+  {
+   "code": "002763",
+   "weight": 0.05,
+   "yield_ttm": 0.117647,
+   "sigma_daily_pct": 2.3403
+  },
+  {
+   "code": "301283",
+   "weight": 0.05,
+   "yield_ttm": 0.08193,
+   "sigma_daily_pct": 2.5583
+  },
+  {
+   "code": "600153",
+   "weight": 0.05,
+   "yield_ttm": 0.088945,
+   "sigma_daily_pct": 1.7155
+  },
+  {
+   "code": "600329",
+   "weight": 0.05,
+   "yield_ttm": 0.126352,
+   "sigma_daily_pct": 1.7946
+  },
+  {
+   "code": "600351",
+   "weight": 0.05,
+   "yield_ttm": 0.090164,
+   "sigma_daily_pct": 1.8937
+  },
+  {
+   "code": "600861",
+   "weight": 0.05,
+   "yield_ttm": 0.080225,
+   "sigma_daily_pct": 1.3713
+  },
+  {
+   "code": "600866",
+   "weight": 0.05,
+   "yield_ttm": 0.091346,
+   "sigma_daily_pct": 1.9873
+  },
+  {
+   "code": "601216",
+   "weight": 0.05,
+   "yield_ttm": 0.08,
+   "sigma_daily_pct": 2.0996
+  },
+  {
+   "code": "603111",
+   "weight": 0.05,
+   "yield_ttm": 0.080357,
+   "sigma_daily_pct": 1.3982
+  },
+  {
+   "code": "603165",
+   "weight": 0.05,
+   "yield_ttm": 0.190651,
+   "sigma_daily_pct": 2.647
+  },
+  {
+   "code": "603551",
+   "weight": 0.05,
+   "yield_ttm": 0.098401,
+   "sigma_daily_pct": 1.8172
+  },
+  {
+   "code": "603801",
+   "weight": 0.05,
+   "yield_ttm": 0.081301,
+   "sigma_daily_pct": 2.1267
+  },
+  {
+   "code": "603833",
+   "weight": 0.05,
+   "yield_ttm": 0.088433,
+   "sigma_daily_pct": 2.1616
+  },
+  {
+   "code": "605266",
+   "weight": 0.05,
+   "yield_ttm": 0.105745,
+   "sigma_daily_pct": 1.875
+  }
+ ],
+ "weight": 0.05,
+ "entry_date": "2026-12-01",
+ "next_entry_date": null,
+ "turnover": {
+  "added": [
+   "002004",
+   "600351",
+   "600861",
+   "603111",
+   "603801",
+   "603833"
+  ],
+  "removed": [
+   "002233",
+   "002749",
+   "002867",
+   "300406",
+   "600983",
+   "601717"
+  ],
+  "n_held": 20,
+  "n_changed": 12,
+  "one_way_turnover": 0.3
+ },
+ "universe": {
+  "n_active": 5213,
+  "n_base": 5100,
+  "n_cand": 3412,
+  "floor_skipped": false
+ },
+ "disclosures": [
+  "面板=本地重建 qfq 面板（data/cache/p1c_local），非 P1 判决批所用的 Money02 宿主面板；同一冻结规则、不同面板基座，如实并列不做等价宣称。",
+  "规则冻结自 research\\FUND-DIVLOWVOL-P1.md §2/§3：基础资格掩码→股息门 yield_ttm>0→可筛波幅→低波半区（sigma<=截面中位）→按 yield_ttm 降序取 Top-20 等权。",
+  "零成本模型（此处不扣费）：judged 面另载 x1/x2 双边成本；本表只给换手只数供成本自算。",
+  "月度换仓（T-22 census 月起点枚举）；非发射月不动作、原持仓延续。",
+  "信号窗向前延伸至面板末 bar（census 冻结窗止于 2026-03-02）：延伸只去掉「起点需 63 个前向 bar」的测量要求，不改规则、不重判任何 census 月。",
+  "零收益宣称：本件是研究读数，不构成投资建议；公司自动实盘开闸仍须月界窗 + CEO 唯一门。",
+  "零空头、T+1 成交口径与 P1 一致；一字板/停牌不可成交面不在此剔除。"
+ ],
+ "superseded_publications": [
+  {
+   "as_of": "2026-12-01",
+   "added": [
+    "603165",
+    "603551",
+    "603801",
+    "603833",
+    "605266"
+   ],
+   "removed": [
+    "002233",
+    "002393",
+    "002612",
+    "600983",
+    "601717"
+   ]
+  }
+ ],
+ "sha16": "517062126069cb6e"
+}

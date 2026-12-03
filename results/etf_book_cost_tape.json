@@ -1,13 +1,13 @@
 {
  "arms": {
   "assumed_10bp": {
-   "cagr": 0.0948,
-   "calmar": 0.84,
+   "cagr": 0.096,
+   "calmar": 0.85,
    "label": "cell",
    "maxdd": -0.1132,
    "neg_years": 1,
-   "pos_months_pct": 0.598,
-   "sharpe": 0.979,
+   "pos_months_pct": 0.602,
+   "sharpe": 0.99,
    "start_level": 1.0076,
    "vol": 0.1016,
    "worst_month": -0.0312,
@@ -15,13 +15,13 @@
    "years": 6.91
   },
   "measured": {
-   "cagr": 0.1,
-   "calmar": 0.92,
+   "cagr": 0.1011,
+   "calmar": 0.93,
    "label": "cell",
    "maxdd": -0.1092,
    "neg_years": 1,
-   "pos_months_pct": 0.61,
-   "sharpe": 1.027,
+   "pos_months_pct": 0.614,
+   "sharpe": 1.038,
    "start_level": 1.0079,
    "vol": 0.1016,
    "worst_month": -0.0309,
@@ -29,13 +29,13 @@
    "years": 6.91
   },
   "upper_p75": {
-   "cagr": 0.096,
-   "calmar": 0.86,
+   "cagr": 0.0972,
+   "calmar": 0.87,
    "label": "cell",
    "maxdd": -0.1123,
    "neg_years": 1,
-   "pos_months_pct": 0.61,
-   "sharpe": 0.99,
+   "pos_months_pct": 0.614,
+   "sharpe": 1.001,
    "start_level": 1.0076,
    "vol": 0.1016,
    "worst_month": -0.0311,
@@ -60,23 +60,23 @@
     "rebal": 20,
     "vol_target": 0.08
    },
-   "evidence_cutoff": "2026-11-30",
-   "path": "results/etf_book_production/PRODUCTION-2026-11-30.json",
+   "evidence_cutoff": "2026-12-02",
+   "path": "results/etf_book_production/PRODUCTION-2026-12-02.json",
    "readable": true,
    "settings_match": true,
    "why_unreadable": null
   },
-  "engine_cagr_at_10bp": 0.0948,
+  "engine_cagr_at_10bp": 0.096,
   "live_panel": {
-   "bar": "2026-11-30",
-   "cagr": 0.0948
+   "bar": "2026-12-02",
+   "cagr": 0.096
   },
   "panel_drift_pp": 0.0,
   "passes": true,
-  "published_cagr": 0.0948,
+  "published_cagr": 0.096,
   "same_window_gap_pp": 0.0,
   "tolerance_pp": 0.5,
-  "window_bar": "2026-11-30"
+  "window_bar": "2026-12-02"
  },
  "criteria": {
   "agree_band": 0.25,
@@ -98,40 +98,40 @@
  },
  "engine": "etf_book_production.prep_panel (production universe, repaired prints) + etf_robust_pf.open_to_open_equity (the card's own engine)",
  "estimator": "Corwin-Schultz (2012) effective spread from daily high/low, 20-day rolling median, lagged one bar so a decision cannot see t+1",
- "evidence_cutoff": "2026-11-30",
+ "evidence_cutoff": "2026-12-02",
  "face": "results/etf_book_cost_tape.json",
- "generated": "2026-12-01T00:39:32",
+ "generated": "2026-12-02T21:11:09",
  "panel": {
-  "bars": 5291,
-  "digest": "9845cbf8755906f4",
+  "bars": 5293,
+  "digest": "0da5db6fb52db845",
   "flip_prints_repaired": 169,
-  "last_bar": "2026-11-30",
-  "symbols": 1538,
-  "tape_symbols": 1520
+  "last_bar": "2026-12-02",
+  "symbols": 1541,
+  "tape_symbols": 1522
  },
  "question": "the card charges every leg a flat 10 bp/side -- what do these names actually quote, and does the book survive the tape's answer?",
  "schema": "etf_book_cost_tape/v1",
  "script": "scripts/etf_book_cost_tape.py",
- "sentence": "the names this book actually traded quote a measured one-way cost of 5.8 bp half-spread; the card charges 10 bp, which is more than the tape says (the card over-charges) -- on the tape's cost the same engine earns 10.0% CAGR / 1.03 Sharpe (each name at its own 75th percentile: 9.6% / 0.99), so the book survives the measured cost",
+ "sentence": "the names this book actually traded quote a measured one-way cost of 5.8 bp half-spread; the card charges 10 bp, which is more than the tape says (the card over-charges) -- on the tape's cost the same engine earns 10.1% CAGR / 1.04 Sharpe (each name at its own 75th percentile: 9.7% / 1.00), so the book survives the measured cost",
  "survives_verdict": "SURVIVES",
  "tape": {
   "median_name_p50_bp": 13.3,
-  "median_name_p75_bp": 27.4,
+  "median_name_p75_bp": 27.5,
   "n_traded_names": 191,
   "widest_traded": [
    {
-    "p50_bp": 31.8,
-    "p90_bp": 91.2,
+    "p50_bp": 31.7,
+    "p90_bp": 91.1,
     "symbol": "159967"
    },
    {
-    "p50_bp": 30.7,
-    "p90_bp": 74.6,
+    "p50_bp": 30.9,
+    "p90_bp": 75.1,
     "symbol": "512690"
    },
    {
     "p50_bp": 27.0,
-    "p90_bp": 64.5,
+    "p90_bp": 65.2,
     "symbol": "512010"
    },
    {

@@ -1,30 +1,42 @@
 {
- "source_ts": "2026-12-03T07:36:05",
- "legs": 834,
+ "source_ts": "2026-12-03T11:26:33",
+ "legs": 835,
  "pass": 833,
- "fail": 1,
+ "fail": 2,
  "unverified": 0,
  "counts": {
   "EXCEPTION": 0,
   "SUBCHAIN_FAILED": 0,
   "CONTRADICTION": 0,
-  "STALE_OR_MISSING": 1,
-  "UNCLASSIFIED": 0
+  "STALE_OR_MISSING": 0,
+  "UNCLASSIFIED": 2
  },
  "rows": [
   {
-   "leg": "product: etf_book_supply_gate_decision (verdict re-derived from receipts)",
-   "subject": "verdict re-derived from receipts",
-   "class": "STALE_OR_MISSING",
+   "leg": "fleet: GPU face self-consistent on heartbeat",
+   "subject": "fleet: GPU face self-consistent on heartbeat",
+   "class": "UNCLASSIFIED",
    "empty_detail": false,
-   "detail": "exit=1 | [supply_gate_decision] STALE 9/10  moved=ticket_permission -- the receipts or th"
+   "detail": "bm-c: findings=[{'family': 'free', 'spread_mib': 606.1, 'high': 'gpu_free_vram_gb', 'low': 'free_vram_mb', 'n_keys': 17}] stamped=True"
+  },
+  {
+   "leg": "product: toll-ladder verdict is recomputable from the arm faces",
+   "subject": "product: toll-ladder verdict is recomputable from the arm faces",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "verdict=ORDERING_IS_A_TOLL_ARTEFACT break_even=None rungs=5 spread@8bp=5.345 band=6.809"
   }
  ],
  "fix_order": [
   {
-   "class": "STALE_OR_MISSING",
-   "leg": "product: etf_book_supply_gate_decision (verdict re-derived from receipts)",
-   "detail": "exit=1 | [supply_gate_decision] STALE 9/10  moved=ticket_permission -- the receipts or th"
+   "class": "UNCLASSIFIED",
+   "leg": "fleet: GPU face self-consistent on heartbeat",
+   "detail": "bm-c: findings=[{'family': 'free', 'spread_mib': 606.1, 'high': 'gpu_free_vram_gb', 'low': 'free_vram_mb', 'n_keys': 17}] stamped=True"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: toll-ladder verdict is recomputable from the arm faces",
+   "detail": "verdict=ORDERING_IS_A_TOLL_ARTEFACT break_even=None rungs=5 spread@8bp=5.345 band=6.809"
   }
  ],
  "legs_face": "logs/smoke_legs.json"

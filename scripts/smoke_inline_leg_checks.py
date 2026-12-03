@@ -164,6 +164,14 @@ def judge_toll_ladder(doc, arms):
               and t["spread_at_production_toll_pp"]
               <= t["band_at_production_toll_pp"] + 1e-9
               and (t.get("spread_rank_corr_with_toll") or 0) <= -0.90)
+    elif t.get("verdict") == "ORDERING_NEVER_CLEARS_ITS_BAND":
+        # r2419: name must agree with count -- this verdict may only be published when
+        # every rung is below its band and the zero-cost rung is already inside it.
+        _cl = t.get("clears_band")
+        ok = ok and bool(_cl) and not any(_cl or [])
+        _s0 = (t.get("spread_pp") or [None])[0]
+        _b0 = (t.get("band_pp") or [None])[0]
+        ok = ok and _s0 is not None and _b0 is not None and float(_s0) <= float(_b0)
     b = (doc or {}).get("buffer_ladder") or {}
     if b.get("verdict") == "SINGLE_RUNG_CROSSING_IS_ONE_DRAW":
         ok = ok and b.get("n_clearing_rungs") == 1

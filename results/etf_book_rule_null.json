@@ -15,13 +15,13 @@
  "rules_source": "scripts/etf_book_phase_atlas_arms.py::judge (imported, not copied)",
  "source": {
   "face": "results/etf_book_phase_atlas_arms.json",
-  "inputs_sha256": "6304b7afce525670853c8897fafd10bf152197c08156eb6a82eee407870cc772"
+  "inputs_sha256": "ea5c59f4fd9bf8750a6c45b76760abafaf92a910594c369dd2b14fbb2dfdc1a9"
  },
  "null": {
   "trials": 20000,
   "label_frequency": {
-   "NOT-SEPARABLE": 0.0366,
-   "REJECT": 0.9634
+   "NOT-SEPARABLE": 0.0368,
+   "REJECT": 0.9632
   },
   "shift_pp": 0.0,
   "band_source": "results/etf_book_phase_atlas_arms.json rows"
@@ -29,51 +29,51 @@
  "observed": [
   {
    "arm": "buffer_k05",
-   "median_delta_pp": 0.08,
+   "median_delta_pp": 0.247,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0366
+   "null_p_same_or_worse": 0.0368
   },
   {
    "arm": "cost05",
-   "median_delta_pp": 0.615,
+   "median_delta_pp": 0.538,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.0366
+   "null_p_same_or_worse": 0.0368
   },
   {
    "arm": "cost20",
-   "median_delta_pp": -0.54,
+   "median_delta_pp": -0.607,
    "cells_beyond_own_band": 0,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9634
+   "null_p_same_or_worse": 0.9632
   },
   {
    "arm": "cost40",
-   "median_delta_pp": -3.41,
+   "median_delta_pp": -3.47,
    "cells_beyond_own_band": 4,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9634
+   "null_p_same_or_worse": 0.9632
   },
   {
    "arm": "buffer_k10",
-   "median_delta_pp": 0.23,
+   "median_delta_pp": 0.167,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
-   "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0366
+   "verdict_published_on_arms_face": false,
+   "null_p_same_or_worse": 0.0368
   },
   {
    "arm": "buffer_k20",
-   "median_delta_pp": 0.715,
+   "median_delta_pp": 0.68,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
-   "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0366
+   "verdict_published_on_arms_face": false,
+   "null_p_same_or_worse": 0.0368
   },
   {
    "arm": "buffer_k02",
@@ -81,36 +81,36 @@
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": true,
-   "null_p_same_or_worse": 0.0366
+   "null_p_same_or_worse": 0.0368
   },
   {
    "arm": "buffer_k40",
-   "median_delta_pp": 0.42,
+   "median_delta_pp": 0.385,
    "cells_beyond_own_band": 0,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9634
+   "null_p_same_or_worse": 0.9632
   },
   {
    "arm": "buffer_k05_cost20",
-   "median_delta_pp": -1.732,
+   "median_delta_pp": -1.797,
    "cells_beyond_own_band": 0,
    "verdict": "REJECT",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.9634
+   "null_p_same_or_worse": 0.9632
   },
   {
    "arm": "cost0",
-   "median_delta_pp": 1.12,
+   "median_delta_pp": 1.06,
    "cells_beyond_own_band": 0,
    "verdict": "NOT-SEPARABLE",
    "verdict_published_on_arms_face": false,
-   "null_p_same_or_worse": 0.0366
+   "null_p_same_or_worse": 0.0368
   }
  ],
  "verdict": "REJECT_IS_THE_DEFAULT",
  "verdict_reasons": [
-  "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.7x smaller than one sigma (2.06pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction"
+  "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.8x smaller than one sigma (2.06pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction"
  ],
- "evidence_cutoff": "2026-11-30"
+ "evidence_cutoff": "2026-12-02"
 }

@@ -2,65 +2,65 @@
  "verdict": "BOTH_LINES_HOLD_AT_SIGNED",
  "signed_capital_cny": 1000000.0,
  "impact_cap_cny": {
-  "best": 9552942.79,
-  "typical": 4891145.0,
+  "best": 9317245.39,
+  "typical": 4883938.62,
   "worst": 4012489.16
  },
- "impact_pct_at_signed": 0.2118,
+ "impact_pct_at_signed": 0.2137,
  "line_pct": 1.0,
- "impact_breach_cny": -8552942.79,
+ "impact_breach_cny": -8317245.39,
  "impact_pass_rate_at_signed": 1.0,
  "n_sessions": 60,
  "residue": {
   "verdict": "TRADABLE_AT_1000000",
-  "residual_pct_nav": 0.0931,
+  "residual_pct_nav": 0.1619,
   "n_unfilled": 0,
   "unfilled": [],
-  "traded_amount_cny": 908668.6
+  "traded_amount_cny": 907981.1
  },
  "residual_max_pct": 0.5,
  "bands": {
   "best": {
-   "lo_cny": 179000,
-   "hi_cny": 9552000,
-   "n_points": 9282,
+   "lo_cny": 120000,
+   "hi_cny": 9317000,
+   "n_points": 9047,
    "step_cny": 1000.0,
-   "n_grid": 9538,
-   "span_points": 9374,
+   "n_grid": 9303,
+   "span_points": 9198,
    "contiguous": false
   },
   "typical": {
-   "lo_cny": 179000,
-   "hi_cny": 4891000,
-   "n_points": 4621,
+   "lo_cny": 120000,
+   "hi_cny": 4883000,
+   "n_points": 4613,
    "step_cny": 1000.0,
-   "n_grid": 4877,
-   "span_points": 4713,
+   "n_grid": 4869,
+   "span_points": 4764,
    "contiguous": false
   },
   "worst": {
-   "lo_cny": 179000,
+   "lo_cny": 120000,
    "hi_cny": 4012000,
    "n_points": 3742,
    "step_cny": 1000.0,
    "n_grid": 3998,
-   "span_points": 3834,
+   "span_points": 3893,
    "contiguous": false
   }
  },
- "best_largest_cny": 9552000,
- "typical_largest_cny": 4891000,
+ "best_largest_cny": 9317000,
+ "typical_largest_cny": 4883000,
  "worst_largest_cny": 4012000,
  "n_rungs_with_band": 3,
- "one_lot_floor_cny": 14898.42,
+ "one_lot_floor_cny": 14967.02,
  "gate_verdict": "ABOVE_LINE_EVERY_SESSION",
  "gate_binding_today": "510980",
  "artifact": "etf_book_ticket_band",
  "face": "results/etf_book_ticket_band.json",
  "script": "scripts/etf_book_ticket_band.py",
- "ticket_file": "results/etf_book_order/TICKET-2026-12-01-card.json",
+ "ticket_file": "results/etf_book_order/TICKET-2026-12-02-card.json",
  "capacity_face": "results/etf_book_capacity_edge.json",
- "evidence_cutoff": "2026-12-01",
+ "evidence_cutoff": "2026-12-02",
  "frozen": {
   "lot_shares": 100,
   "residual_max_pct": 0.5,
@@ -73,13 +73,13 @@
  },
  "inputs": {
   "ticket": {
-   "path": "results/etf_book_order/TICKET-2026-12-01-card.json",
-   "sha256": "a39fbea959928ea155dbf27443e384ab8b316784a92fbf9c8c0489fcf32c0bae"
+   "path": "results/etf_book_order/TICKET-2026-12-02-card.json",
+   "sha256": "02e8f90de9751fd46fc74cfbd9af1113a7242f7fcf5acc9258a65d4a63ed2d12"
   },
   "capacity": {
    "path": "results/etf_book_capacity_edge.json",
-   "sha256": "f3aa9cad25c0b01b1ca9566da9c5daeaab2afa048856b29e7d74c84c86d8d2ce"
+   "sha256": "0a61e4d19e40096784b1652c852f39baf73a60ec603be3517063e6b949b8a48e"
   }
  },
- "sentence": "签出的 1,000,000 元两条线同时成立：成交额占比 0.2118%（闸线 1%），整手残差 0.0931% 的净值（门 0.5%）。"
+ "sentence": "签出的 1,000,000 元两条线同时成立：成交额占比 0.2137%（闸线 1%），整手残差 0.1619% 的净值（门 0.5%）。"
 }

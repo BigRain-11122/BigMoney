@@ -1,17 +1,18 @@
 {
- "generated": "2026-11-30T10:08:23+08:00",
+ "generated": "2026-12-02T11:42:46+08:00",
  "evidence_cutoff": "2026-11-27",
  "bank": "research/WORK-BANK.json",
- "rows_total": 21,
+ "rows_total": 24,
  "counts": {
   "answered": 18,
   "live": 1,
-  "blocked": 2
+  "blocked": 2,
+  "unrun": 3
  },
  "stale_rows": 0,
- "runnable_rows": 0,
- "verdict": "SUPPLY_RED_IS_REAL_NO_BACKLOG",
- "next_action": "every row is answered or blocked on data: card #21 is genuinely missing.",
+ "runnable_rows": 3,
+ "verdict": "SUPPLY_RED_IS_REAL_WITH_RUNNABLE_BACKLOG",
+ "next_action": "3 question(s) have criteria but no page yet -- run them before writing card #21.",
  "rows": [
   {
    "id": "pair_index_60d",
@@ -263,6 +264,42 @@
    "page": "research/IDX-FUT-BASIS-FUNDING.md",
    "result": "results/idx_fut_basis_funding_gap.json",
    "why": null,
+   "stale_row": false
+  },
+  {
+   "id": "rebalance_day_funding",
+   "bank_status": "answered",
+   "declared_target_edge_pp": 1.0,
+   "state": "unrun",
+   "verdict": null,
+   "cutoff": null,
+   "page": null,
+   "result": null,
+   "why": "no research page at research/BENCH-REBALANCE_DAY_FUNDING.md",
+   "stale_row": false
+  },
+  {
+   "id": "fut_cash_sawtooth_single_leg",
+   "bank_status": "answered",
+   "declared_target_edge_pp": 3.0,
+   "state": "unrun",
+   "verdict": null,
+   "cutoff": null,
+   "page": null,
+   "result": null,
+   "why": "no research page at research/BENCH-FUT_CASH_SAWTOOTH_SINGLE_LEG.md",
+   "stale_row": false
+  },
+  {
+   "id": "sawtooth_basis_attribution",
+   "bank_status": "queued",
+   "declared_target_edge_pp": 4.0,
+   "state": "unrun",
+   "verdict": null,
+   "cutoff": null,
+   "page": null,
+   "result": null,
+   "why": "no research page at research/BENCH-SAWTOOTH_BASIS_ATTRIBUTION.md",
    "stale_row": false
   }
  ]

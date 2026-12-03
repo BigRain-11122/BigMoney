@@ -1,6 +1,6 @@
 # ETF book -- hindsight signs or textbook signs?
 
-_generated 2026-11-30T22:46:53+08:00 | evidence cutoff 2026-11-30 | source face results/etf_sign_stability.json (64 arms, digest 0ea495547dd9)_
+_generated 2026-12-02T19:17:12+08:00 | evidence cutoff 2026-12-02 | source face results/etf_sign_stability.json (64 arms, digest 153c7b9dc0b1)_
 
 ## The question
 
@@ -28,18 +28,18 @@ The textbook key `mom_12_1+|price_position+|drawdown_60+|adx_14+|vol_60-|intrada
 | arm | IS cagr (rank) | OOS cagr (rank) |
 |---|---|---|
 | **textbook / production** | +2.32% (7/64) | +12.13% (9/64) |
-| in-sample best (what peeking picks) | +4.81% (1/64) | -3.02% (45/64) |
-| out-of-sample best (hindsight only) | -4.72% (35/64) | +30.66% (1/64) |
-| every prior flipped | -5.21% (38/64) | +8.76% (16/64) |
-| median of all 64 (no information) | -4.17% | +2.49% |
+| in-sample best (what peeking picks) | +4.81% (1/64) | -3.05% (45/64) |
+| out-of-sample best (hindsight only) | -4.72% (35/64) | +30.67% (1/64) |
+| every prior flipped | -5.21% (38/64) | +8.59% (16/64) |
+| median of all 64 (no information) | -4.17% | +2.32% |
 
-Prior arm top-quartile in **both** halves: **yes** (shared set size 7 of 64). 39 of 64 arms earn a positive OOS cagr -- the panel itself was kind, which is why the comparison is against the median arm and not against zero.
+Prior arm top-quartile in **both** halves: **yes** (shared set size 7 of 64). 38 of 64 arms earn a positive OOS cagr -- the panel itself was kind, which is why the comparison is against the median arm and not against zero.
 
 ## Verdict
 
 **`peeking_loses_to_the_textbook`**
 
-Reading: the production sign set is the textbook sign set. Peeking at the panel picks the in-sample-best arm, and that arm's out-of-sample number is -3.02% against a median arm of +2.49% -- so on this panel hindsight was not merely unnecessary, it was worse. The `signs_in_sample` flag on this book therefore records a **fact about how the config was written**, not a hidden premium in the published return.
+Reading: the production sign set is the textbook sign set. Peeking at the panel picks the in-sample-best arm, and that arm's out-of-sample number is -3.05% against a median arm of +2.32% -- so on this panel hindsight was not merely unnecessary, it was worse. The `signs_in_sample` flag on this book therefore records a **fact about how the config was written**, not a hidden premium in the published return.
 
 ## Caveats
 

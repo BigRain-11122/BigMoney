@@ -187,6 +187,46 @@ WINDOW_FIELDS = ("page_window", "window")
 HEARTBEAT_QUIET_H = 2.0
 MACHINE_DIR = os.path.join(ROOT, "fleet", "machines")
 
+# r2386: two sections sat off the page's headline bar and the sentence excused both with one
+# clause ("it is the day each was scored on, not the page's fault"). They are opposite cases:
+#   * `width_fit` was priced on the TICKET's decision row on purpose -- re-running its leg
+#     re-reads the same row, so only a new ticket on a later bar can move it (design);
+#   * `live_quote` is bm-a's single-writer face and bm-a has not written in hundreds of hours
+#     -- on this host the leg is an honest no-op, so nothing but the writer coming back moves
+#     it (a stopped writer).
+# A section can say which one it is by declaring `pricing.mode` about itself (r1852: the
+# producer states the fact on the object the reader opens). Only modes in this set are read as
+# design; `engine` is deliberately NOT here -- r1627 already owns it as data debt.
+BY_DESIGN_PRICING = {
+    "ticket_row": "按票面那一行定价",
+}
+# The other half cannot be declared by the section (bm-a's face predates this audit and this
+# host may not rewrite it), so the writer's identity is declared here, in one place, and
+# cross-checked against the producer script's own guard by a selftest leg -- a map that drifts
+# from the guard goes red instead of quietly naming the wrong machine.
+LEG_WRITER_HOSTS = {
+    "etf_book_live_quote": "bm-a",
+}
+
+
+def _guard_names_host(leg, host, root=None):
+    """Does `scripts/<leg>.py` declare this host in its own single-writer guard?
+
+    None when the script cannot be read (unknown, never a silent yes).
+    """
+    path = os.path.join(root or ROOT, "scripts", "%s.py" % leg)
+    try:
+        with open(path, encoding="utf-8") as fh:
+            txt = fh.read()
+    except OSError:
+        return None
+    return bool(re.search(r'!=\s*"%s"' % re.escape(str(host)), txt))
+
+
+def writer_host_of(leg):
+    """The machine that writes a leg's face, or None when nobody declared it."""
+    return LEG_WRITER_HOSTS.get(str(leg))
+
 
 def window_of(d):
     """The [start, end] window a section publishes (page_window first), or None."""
@@ -423,7 +463,16 @@ LEG_ALIASES = {"leg_split": ["etf_book_leg_attribution"],
                # names are written down here and the selftest holds every alias against the
                # live leg list (L21).
                "bets": ["etf_book_bets_face"],
-               "derisk": ["derisk_rule"]}
+               "derisk": ["derisk_rule"],
+               # r2371: the two sections the smoke leg kept naming. `carry_regime` reads
+               # results/etf_book_return_regime.json, whose chain leg is
+               # `etf_book_return_regime` -- the section key says "carry", the leg says
+               # "return", so the name probe saw nothing. `research_arc` is COMPUTED inside
+               # the CEO page (`etf_book_production.research_exhaustion()`), the r1886 case:
+               # no face name can match a section the page leg rebuilds on every pass, and
+               # its bar follows the payloads it rolls up (a data lag), not a missing writer.
+               "carry_regime": ["etf_book_return_regime"],
+               "research_arc": ["etf_book_ceo_page"]}
 
 
 def probes_for(key, section):
@@ -459,7 +508,7 @@ def headline_bar(doc):
     return None, None
 
 
-def section_bars(doc, cal=None, legs=None):
+def section_bars(doc, cal=None, legs=None, now=None, machine_dir=None):
     """Every top-level section that carries a date, plus the count of those that do not."""
     head, head_field = headline_bar(doc)
     if legs is None:
@@ -473,6 +522,17 @@ def section_bars(doc, cal=None, legs=None):
         if not isinstance(v, dict):
             continue
         b, f = bar_of(v)
+        # r2386: a section that declares it is priced on a fixed input names the day its
+        # NUMBERS come from, and that day wins over the panel bar it happens to stand on.
+        # `width_fit` kept printing `evidence_cutoff` = the panel's last bar while every
+        # number in it was read off the ticket's 2026-11-11 row -- the section looked fresh
+        # and its contents were two weeks old (r1788 family: the date must come from the face
+        # that priced the numbers).
+        _pr = v.get("pricing") if isinstance(v.get("pricing"), dict) else None
+        _pon = str(_pr.get("on_bar"))[:10] if _pr and _pr.get("on_bar") else None
+        if (_pr and _pr.get("mode") in BY_DESIGN_PRICING
+                and _pr.get("reprices_bar") is False and _pon):
+            b, f = _pon, "pricing.on_bar"
         if b is None:
             unknown.append(k)
             conf = nested_conflicts(v)
@@ -550,9 +610,38 @@ def section_bars(doc, cal=None, legs=None):
     # debt, and a reader has to be told that instead of "the page is not at fault".
     eg_rows = [r for r in behind
                if r.get("pricing_mode") == "engine" and r.get("refresh_reprices") is False]
+    # r2386: before anyone is called late, ask whether the date was an input. A section that
+    # declares a design pricing mode (and says its leg does not reprice the bar) cannot be
+    # moved by re-running the leg, so filing it as a lag sends the reader after a cure that
+    # does not exist.
+    bd_priced = [r for r in behind
+                 if r.get("pricing_mode") in BY_DESIGN_PRICING
+                 and r.get("refresh_reprices") is False]
+    # Everything else behind that has a named writer host: is that host still writing? The
+    # difference between "slow lane" and "the machine that writes it stopped" is the same one
+    # r1629 drew for panels, one floor up.
+    wr_rows = []
+    for r in behind:
+        if r in bd_priced or r.get("provenance") != CHAIN_LEG:
+            continue
+        for leg in (r.get("guarded_by") or []):
+            host = writer_host_of(leg)
+            if not host:
+                continue
+            age = machine_heartbeat_age_h(host, now=now, machine_dir=machine_dir)
+            if age is None:
+                state = "unknown"
+            elif age > HEARTBEAT_QUIET_H:
+                state = "quiet"
+            else:
+                state = "alive"
+            wr_rows.append({"key": r.get("key"), "leg": leg, "host": host,
+                            "bar": r.get("bar"), "state": state,
+                            "heartbeat_age_h": age})
+            break
     # r1629: computed once -- two calls would each take their own wall clock and print an
     # age the rows beside them do not carry.
-    debt = panel_debt(pc_on_tail) if legs else None
+    debt = panel_debt(pc_on_tail, now=now, machine_dir=machine_dir) if legs else None
     return {
         "headline_bar": head,
         "headline_field": head_field,
@@ -599,6 +688,19 @@ def section_bars(doc, cal=None, legs=None):
         "engine_priced": (None if not legs else [r["key"] for r in eg_rows]),
         "n_window_bound": len(wb_rows),
         "window_bound": [r["key"] for r in wb_rows],
+        # r2386: the two causes that the sentence used to fold into one excuse.
+        "n_priced_by_design": len(bd_priced),
+        "priced_by_design": [{"key": r["key"], "mode": r.get("pricing_mode"),
+                              "on_bar": r.get("bar"),
+                              "basis": BY_DESIGN_PRICING.get(r.get("pricing_mode"))}
+                             for r in bd_priced],
+        # only the two stable fields are published; the hour count lives in the sentence, so a
+        # drifting clock does not make the face disagree with itself.
+        "n_writer_quiet": sum(1 for w in wr_rows if w["state"] == "quiet"),
+        "writer_quiet": [{"key": w["key"], "leg": w["leg"], "host": w["host"],
+                          "bar": w["bar"]}
+                         for w in wr_rows if w["state"] == "quiet"],
+        "writers": wr_rows,
     }
 
 
@@ -672,7 +774,7 @@ def _paths(page=None, jsonp=None):
     return js[:-5] + ".md", js
 
 
-def assess(page=None, jsonp=None, cal=None, legs=None):
+def assess(page=None, jsonp=None, cal=None, legs=None, now=None, machine_dir=None):
     md, js = _paths(page, jsonp)
     face = {"script": "scripts/live_book_section_bars.py",
             "ts": dt.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -688,7 +790,7 @@ def assess(page=None, jsonp=None, cal=None, legs=None):
     except Exception as e:
         face["sentence"] = "页面 JSON 打不开（%r），不能替它说话" % (e,)
         return face
-    sb = section_bars(doc, cal, legs)
+    sb = section_bars(doc, cal, legs, now=now, machine_dir=machine_dir)
     face.update({k: sb[k] for k in ("headline_bar", "headline_field", "n_sections",
                                     "n_on_headline", "unknown_sections", "bars",
                                     "n_off_headline", "off_headline", "oldest",
@@ -702,7 +804,9 @@ def assess(page=None, jsonp=None, cal=None, legs=None):
                                     "ahead_keys", "n_undated_mixed", "undated_mixed",
                                     "n_no_bar_by_design", "no_bar_by_design",
                                     "n_stamp_missing", "stamp_missing",
-                                    "n_window_bound", "window_bound")})
+                                    "n_window_bound", "window_bound",
+                                    "n_priced_by_design", "priced_by_design",
+                                    "n_writer_quiet", "writer_quiet", "writers")})
     _mix = sb.get("undated_mixed") or {}
     _mix_txt = ""
     if _mix:
@@ -797,6 +901,30 @@ def assess(page=None, jsonp=None, cal=None, legs=None):
                 parts.append("%d 节（%s）的日期是引擎跑出来的，守它的腿只把旧面重新汇总、不会"
                              "重新定价——它们的落后是数据债，链上再跑多少轮也不会自己追上来"
                              % (sb["n_engine_priced"], ", ".join((sb["engine_priced"] or [])[:6])))
+            # r2386: the two causes the old blanket clause folded together. Splitting them is
+            # the whole point: one section cannot be moved by re-running its leg, the other
+            # can only be moved by a machine that has stopped writing.
+            if sb.get("n_priced_by_design"):
+                _bd = sb.get("priced_by_design") or []
+                parts.append(
+                    "%d 节（%s）的日期是它自己的定价输入（%s），重跑守它的腿读的还是同一行——"
+                    "要它站到页头那根 bar 上，得换一张更晚决策日的票面，不是催它重算"
+                    % (len(_bd), "、".join("%s 停在 %s" % (b["key"], b.get("on_bar") or "?")
+                                          for b in _bd[:4]),
+                       "、".join(sorted({b.get("basis") or str(b.get("mode"))
+                                        for b in _bd}))))
+            if sb.get("n_writer_quiet"):
+                _wq = sb.get("writer_quiet") or []
+                _ages = {w["key"]: w.get("heartbeat_age_h")
+                         for w in (sb.get("writers") or [])}
+                parts.append(
+                    "%d 节（%s）停在原处是因为写它的机器早就不写了：%s——本机跑这条腿只是诚实空转，"
+                    "面不会自己前进，写者回来之前这一节就该按旧数读"
+                    % (len(_wq),
+                       "、".join(b["key"] for b in _wq[:4]),
+                       "、".join("%s 的写者是 %s（本机心跳静默 %s）"
+                                % (b["key"], b.get("host"), _hours(_ages.get(b["key"])))
+                                for b in _wq[:3])))
             if sb.get("n_window_bound"):
                 _wb = [r for r in (sb["off_headline"] or []) if r.get("window_bound")]
                 _txt = "、".join("%s（%s 至 %s）" % (r["key"], (r.get("window") or ["?", "?"])[0],
@@ -836,9 +964,15 @@ def ticket_lines(face):
         L.append("")
         L.append("| 节 | 它停在哪根 bar | 落后（交易日） | 守它的链腿 |")
         L.append("|---|---|---|---|")
+        _bd_keys = {b.get("key") for b in (face.get("priced_by_design") or [])}
+        _wq_host = {w.get("key"): w.get("host") for w in (face.get("writer_quiet") or [])}
         for r in rows[:12]:
             g = r.get("guarded_by")
-            if r.get("window_bound"):
+            if r["key"] in _bd_keys:
+                cell = "按票面定价（不随 bar 走）"
+            elif r["key"] in _wq_host:
+                cell = "写者 %s 已停写" % _wq_host[r["key"]]
+            elif r.get("window_bound"):
                 _w = r.get("window") or ["?", "?"]
                 cell = "窗口段（%s 至 %s）" % (_w[0], _w[1])
             elif g is None:
@@ -860,6 +994,10 @@ def ticket_lines(face):
                  "它们停在那天是因为下面那块面板只到那天，动作在上游数据车道，不在本页。"
                  "标着「窗口段」的节也不是没更新：它本来就是按一整段固定窗口量的，"
                  "印的那个日期是窗口的终点，要它跟上页头只能把整段窗口重算一遍（那是引擎的活，不是链腿的活）。"
+                 "标着「按票面定价」的节永远不会跟着 bar 走：它的日期是它被定价时用过的那一行票面，"
+                 "重跑一条腿读的还是同一行，换日要换票面。"
+                 "标着「写者 X 已停写」的节是另一回事：腿在，写它的机器不在——本机跑这条腿只是诚实空转，"
+                 "要它前进得等写者回来或明确接管，催本机重跑没有用。"
                  "印「没有」的那几节，才是这一页真正的缺口。")
     if face.get("ahead_of_headline"):
         rows = face["ahead_of_headline"]
@@ -938,7 +1076,12 @@ def check():
               "n_undated_mixed", "undated_mixed",
               "n_no_bar_by_design", "no_bar_by_design",
               "n_stamp_missing", "stamp_missing",
-              "n_window_bound", "window_bound"):
+              "n_window_bound", "window_bound",
+              # r2386: keys only -- the hour counts behind them live in `writers`/sentence,
+              # which are deliberately not compared (r1629 precedent: a drifting clock is not
+              # a disagreement between the face and the page).
+              "n_priced_by_design", "priced_by_design",
+              "n_writer_quiet", "writer_quiet"):
         if pub.get(k) != fresh.get(k):
             diffs.append("%s published=%r fresh=%r" % (k, pub.get(k), fresh.get(k)))
     if diffs:
@@ -1259,6 +1402,105 @@ def selftest():
             "x": {"evidence_cutoff": "2026-11-01", "window": ["2020-01-01", "2026-10-30"]}}
     leg("L37 a window ending somewhere else does not make its section window-bound",
         section_bars(near, legs=LEGS_FAKE)["n_window_bound"] == 0)
+
+    # ---- r2386: "off the bar" has two opposite cures, and the sentence must not print one ---
+    _OWN_LEGS = ["etf_book_width_fit", "etf_book_live_quote"]
+    _mdir6 = os.path.join(ROOT, "results", "_tmp_machines_r2386")
+    os.makedirs(_mdir6, exist_ok=True)
+    _now6 = dt.datetime(2026, 12, 2, 16, 30, 0)
+
+    def _hb6(machine, iso):
+        with open(os.path.join(_mdir6, "%s.json" % machine), "w", encoding="utf-8") as fh:
+            json.dump({"machine_id": machine, "last_seen": iso}, fh)
+    try:
+        _hb6("bm-a", "2026-11-18T04:20:00+08:00")   # 348.2 h quiet
+        _hb6("bm-b", "2026-12-02T16:10:00+08:00")   # 20 min alive
+        _c_fx = {"priced_bar": "2026-12-01",
+                 "width_fit": {"evidence_cutoff": "2026-11-26",
+                               "pricing": {"mode": "ticket_row", "reprices_bar": False,
+                                           "on_bar": "2026-11-11"}},
+                 "live_quote": {"evidence_cutoff": "2026-11-18"}}
+        _cb = section_bars(_c_fx, legs=_OWN_LEGS, now=_now6, machine_dir=_mdir6)
+        leg("L38b a section priced on the ticket's row is filed as design, not as a lag",
+            _cb["n_priced_by_design"] == 1
+            and _cb["priced_by_design"][0]["key"] == "width_fit"
+            and _cb["priced_by_design"][0]["on_bar"] == "2026-11-11")
+        leg("L38b2 the day a section's numbers were priced on wins over the panel bar it "
+            "stands on (else a two-week-old table reads as today's)",
+            _cb["by_key"].get("width_fit") == "2026-11-11"
+            and [r["field"] for r in _cb["off_headline"] if r["key"] == "width_fit"]
+            == ["pricing.on_bar"]
+            and [r["lag_sessions"] for r in _cb["off_headline"]
+                 if r["key"] == "width_fit"] == [14])
+        leg("L38c a section whose writer stopped is filed by host, not folded into the design "
+            "bucket",
+            _cb["writer_quiet"] == [{"key": "live_quote", "leg": "etf_book_live_quote",
+                                     "host": "bm-a", "bar": "2026-11-18"}]
+            and _cb["n_writer_quiet"] == 1
+            and [w["key"] for w in _cb["writers"]] == ["live_quote"])
+        _tmp6 = os.path.join(ROOT, "results", "_tmp_section_bars_r2386.json")
+        with open(_tmp6, "w", encoding="utf-8") as fh:
+            json.dump(_c_fx, fh)
+        try:
+            _f6 = assess(jsonp=_tmp6, legs=_OWN_LEGS, now=_now6, machine_dir=_mdir6)
+            _txt6 = _f6["sentence"]
+            leg("L38d the sentence names the two causes separately and stops excusing both",
+                "不是页面的错" not in _txt6
+                and ("定价输入" in _txt6 or "按票面那一行定价" in _txt6))
+            leg("L38e the stopped writer is named with its machine and how long it has been "
+                "silent",
+                "bm-a" in _txt6 and "写它" in _txt6 and "348.2 h" in _txt6)
+            _sheet6 = "\n".join(ticket_lines(_f6))
+            leg("L38f the sheet marks both rows instead of counting them as the same kind of lag",
+                "按票面定价（不随 bar 走）" in _sheet6
+                and "写者 bm-a 已停写" in _sheet6)
+        finally:
+            try:
+                os.unlink(_tmp6)
+            except OSError:
+                pass
+        # a repricing leg, or an engine, does not get the design exemption
+        _rp = {"priced_bar": "2026-12-01",
+               "a": {"evidence_cutoff": "2026-11-26",
+                     "pricing": {"mode": "ticket_row", "reprices_bar": True}}}
+        leg("L38g a section whose leg WOULD reprice the bar is not exempted by its mode",
+            section_bars(_rp, legs=_OWN_LEGS)["n_priced_by_design"] == 0)
+        _eg = {"priced_bar": "2026-12-01",
+               "cost_tape": {"evidence_cutoff": "2026-11-06",
+                             "pricing": {"mode": "engine", "reprices_bar": False}}}
+        _egb = section_bars(_eg, legs=LEGS_FAKE)
+        leg("L38h engine pricing stays data debt, never design",
+            _egb["engine_priced"] == ["cost_tape"] and _egb["n_priced_by_design"] == 0)
+        # same face, a host that is still beating: the bucket must empty (the check is about
+        # the writer's liveness, not about the section being behind).
+        _alive = {"priced_bar": "2026-12-01", "live_quote": {"evidence_cutoff": "2026-11-18"}}
+        _saved_hosts = dict(LEG_WRITER_HOSTS)
+        try:
+            LEG_WRITER_HOSTS["etf_book_live_quote"] = "bm-b"
+            _alb = section_bars(_alive, legs=["etf_book_live_quote"], now=_now6,
+                                machine_dir=_mdir6)
+            leg("L38i a live writer is not reported as stopped",
+                _alb["n_writer_quiet"] == 0 and _alb["writers"][0]["state"] == "alive")
+        finally:
+            LEG_WRITER_HOSTS.clear()
+            LEG_WRITER_HOSTS.update(_saved_hosts)
+        # the map is a claim: check it against the producer's own guard text, and prove the
+        # check can say no.
+        leg("L38j every declared writer host is the host the producer script itself guards on",
+            all(_guard_names_host(l, h) for l, h in LEG_WRITER_HOSTS.items()))
+        leg("L38k that guard check can say no (a wrong host is caught, a missing script is None)",
+            _guard_names_host("etf_book_live_quote", "bm-zz") is False
+            and _guard_names_host("no_such_script_at_all", "bm-a") is None)
+    finally:
+        for _f in ("bm-a.json", "bm-b.json"):
+            try:
+                os.unlink(os.path.join(_mdir6, _f))
+            except OSError:
+                pass
+        try:
+            os.rmdir(_mdir6)
+        except OSError:
+            pass
 
     # ---- r1617: a section that says which day it prices is not "undatable" ---------------
     leg("L23 a date under another name is read, and a boolean that merely looks like one is not",

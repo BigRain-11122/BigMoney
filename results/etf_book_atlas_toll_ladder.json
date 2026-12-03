@@ -184,7 +184,7 @@
    12
   ]
  },
- "statement": "NOT QUOTABLE: the 12-cell ordering clears its own phase noise only below 0.00bp/side, and the buffer knob never clears it on a dose -- both knobs are zero-cost objects.",
+ "statement": "NOT QUOTABLE: the 12-cell ordering never clears its own phase noise at any of the 5 toll rungs -- the spread is already 6.53pp against a 6.86pp band at zero cost, so the ordering sits below its own noise before any toll is charged.",
  "toll_ladder": {
   "argmax_cells": [
    {
@@ -261,7 +261,7 @@
    "at the production toll (8bp) interpolated spread 5.34pp vs band 6.81pp",
    "the FAST cadence is worth +5.37pp at 0bp and -1.40pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side",
    "the width knob moves the other way: +0.16 -> +0.96pp (rank corr +0.400), i.e. wider is worth more as the toll rises",
-   "the ordering is monotone in the toll and gone by the production toll: no width/cadence sentence from this grid is quotable at 8bp/side"
+   "no rung clears its own band: at zero cost the spread is already 6.53pp against a 6.86pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.94pp at 40bp)"
   ],
   "rungs": 5,
   "rungs_that_clear": [],
@@ -281,7 +281,7 @@
    20.0,
    40.0
   ],
-  "verdict": "ORDERING_IS_A_TOLL_ARTEFACT",
+  "verdict": "ORDERING_NEVER_CLEARS_ITS_BAND",
   "width_effect_median_pp": [
    0.16,
    0.365,

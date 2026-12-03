@@ -1,0 +1,933 @@
+{
+ "generated": "2026-12-02T12:04:47+08:00",
+ "machine": "bm-c",
+ "kind": "pricing",
+ "face": "fut_cash_sawtooth_single_leg",
+ "evidence_cutoff": "2026-12-01",
+ "question": "does any single-leg expression of the IF-vs-510300 overnight/intraday sawtooth beat holding that same instrument by >= +3pp/yr with t>=3 at 1.5 and 4.5 bp/side",
+ "card": "research/WORK-BANK-PROPOSAL-bm-c-r2378.json#fut_cash_sawtooth_single_leg",
+ "upstream_face": "results/fut_overnight_intraday_split.json",
+ "aligned": {
+  "bars": 2395,
+  "first": "2017-01-17",
+  "last": "2026-12-01",
+  "years": 9.816,
+  "fut_roll_bars": 16,
+  "cash_mask_bars": 11,
+  "fut_roll_sides_per_year": 3.26
+ },
+ "law": {
+  "cash_t1": "A 股 T+1：当日买入不可当日卖出，故「只持日内」在现金腿不是策略",
+  "cost_counted": "每条臂的边数=自己 (隔夜,日内) 标志序列的翻转次数，非假设 2 边/日",
+  "fut_roll_counted": "期货连续持有按 roll bar × 2 边计费（上一面未计）",
+  "signal_causality": "gated 臂只用 t 之前 win 根的均值决定 t 的两个标志"
+ },
+ "params": {
+  "cost_bp_per_side": [
+   1.5,
+   4.5
+  ],
+  "gated_windows": [
+   20,
+   60
+  ],
+  "grids": [
+   "daily",
+   "weekly"
+  ],
+  "hurdle_pp": 3.0,
+  "min_t": 3.0
+ },
+ "unconditional_legs": {
+  "fut_gap_ann_pct": 6.1635,
+  "fut_gap_t": 2.23,
+  "fut_intra_ann_pct": -3.1554,
+  "fut_intra_t": -0.383,
+  "cash_gap_ann_pct": -9.1602,
+  "cash_gap_t": -3.542,
+  "cash_intra_ann_pct": 12.1052,
+  "cash_intra_t": 2.548
+ },
+ "arms": {
+  "fut_hold_c1.5": {
+   "ann_pct": 2.7618,
+   "t": 0.76,
+   "n": 2395,
+   "arm": "fut_hold_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 0.1,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 2.8136,
+   "pattern": {
+    "hold_share": 1.0,
+    "overnight_only_share": 0.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF"
+  },
+  "cash_hold_c1.5": {
+   "ann_pct": 1.8345,
+   "t": 0.601,
+   "n": 2395,
+   "arm": "cash_hold_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 0.1,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.8361,
+   "pattern": {
+    "hold_share": 1.0,
+    "overnight_only_share": 0.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300"
+  },
+  "fut_overnight_only_c1.5": {
+   "ann_pct": -1.3778,
+   "t": -0.345,
+   "n": 2395,
+   "arm": "fut_overnight_only_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 488.0,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 6.1635,
+   "pattern": {
+    "hold_share": 0.0,
+    "overnight_only_share": 1.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF"
+  },
+  "cash_overnight_only_c1.5": {
+   "ann_pct": -15.5756,
+   "t": -6.338,
+   "n": 2395,
+   "arm": "cash_overnight_only_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 488.0,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": -9.1602,
+   "pattern": {
+    "hold_share": 0.0,
+    "overnight_only_share": 1.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300"
+  },
+  "fut_intraday_only_c1.5": {
+   "ann_pct": -10.036,
+   "t": -1.835,
+   "n": 2395,
+   "arm": "fut_intraday_only_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 487.9,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": -3.1554,
+   "pattern": {
+    "hold_share": 0.0,
+    "overnight_only_share": 0.0,
+    "intraday_only_share": 1.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF"
+  },
+  "cash_intraday_only_c1.5": {
+   "arm": "cash_intraday_only_c1.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": null,
+   "t": null,
+   "blocked": "A-share T+1: bought at the open, cannot be sold at that close",
+   "cash_t1_legal": false,
+   "cash_t1_violations": 2394
+  },
+  "fut_gated20daily_c1.5": {
+   "ann_pct": -1.4738,
+   "t": -0.065,
+   "n": 2395,
+   "arm": "fut_gated20daily_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 222.61,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 1.9226,
+   "pattern": {
+    "hold_share": 0.5407,
+    "overnight_only_share": 0.2789,
+    "intraday_only_share": 0.1804,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 20,
+   "grid": "daily"
+  },
+  "fut_gated20weekly_c1.5": {
+   "ann_pct": -2.7595,
+   "t": -0.338,
+   "n": 2395,
+   "arm": "fut_gated20weekly_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 224.03,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 0.6139,
+   "pattern": {
+    "hold_share": 0.5395,
+    "overnight_only_share": 0.2785,
+    "intraday_only_share": 0.182,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 20,
+   "grid": "weekly"
+  },
+  "fut_gated60daily_c1.5": {
+   "ann_pct": 0.679,
+   "t": 0.378,
+   "n": 2395,
+   "arm": "fut_gated60daily_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 225.46,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 4.1926,
+   "pattern": {
+    "hold_share": 0.5374,
+    "overnight_only_share": 0.3399,
+    "intraday_only_share": 0.1228,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 60,
+   "grid": "daily"
+  },
+  "fut_gated60weekly_c1.5": {
+   "ann_pct": 2.0853,
+   "t": 0.661,
+   "n": 2395,
+   "arm": "fut_gated60weekly_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 230.35,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 5.7263,
+   "pattern": {
+    "hold_share": 0.5278,
+    "overnight_only_share": 0.3474,
+    "intraday_only_share": 0.1248,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 60,
+   "grid": "weekly"
+  },
+  "cash_gated20daily_c1.5": {
+   "ann_pct": 0.3417,
+   "t": 0.322,
+   "n": 2395,
+   "arm": "cash_gated20daily_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 61.03,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.2653,
+   "pattern": {
+    "hold_share": 0.8752,
+    "overnight_only_share": 0.1248,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 20,
+   "grid": "daily"
+  },
+  "cash_gated20weekly_c1.5": {
+   "ann_pct": -0.1984,
+   "t": 0.217,
+   "n": 2395,
+   "arm": "cash_gated20weekly_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 61.03,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 0.72,
+   "pattern": {
+    "hold_share": 0.8752,
+    "overnight_only_share": 0.1248,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 20,
+   "grid": "weekly"
+  },
+  "cash_gated60daily_c1.5": {
+   "ann_pct": 1.1201,
+   "t": 0.471,
+   "n": 2395,
+   "arm": "cash_gated60daily_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 48.6,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.8601,
+   "pattern": {
+    "hold_share": 0.9006,
+    "overnight_only_share": 0.0994,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 60,
+   "grid": "daily"
+  },
+  "cash_gated60weekly_c1.5": {
+   "ann_pct": 1.0181,
+   "t": 0.452,
+   "n": 2395,
+   "arm": "cash_gated60weekly_c1.5",
+   "cost_bp_per_side": 1.5,
+   "sides_per_year": 43.71,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.6829,
+   "pattern": {
+    "hold_share": 0.9106,
+    "overnight_only_share": 0.0894,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 60,
+   "grid": "weekly"
+  },
+  "fut_hold_c4.5": {
+   "ann_pct": 2.6582,
+   "t": 0.742,
+   "n": 2395,
+   "arm": "fut_hold_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 0.1,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 2.8136,
+   "pattern": {
+    "hold_share": 1.0,
+    "overnight_only_share": 0.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF"
+  },
+  "cash_hold_c4.5": {
+   "ann_pct": 1.8314,
+   "t": 0.6,
+   "n": 2395,
+   "arm": "cash_hold_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 0.1,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.8361,
+   "pattern": {
+    "hold_share": 1.0,
+    "overnight_only_share": 0.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300"
+  },
+  "fut_overnight_only_c4.5": {
+   "ann_pct": -14.8969,
+   "t": -5.495,
+   "n": 2395,
+   "arm": "fut_overnight_only_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 488.0,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 6.1635,
+   "pattern": {
+    "hold_share": 0.0,
+    "overnight_only_share": 1.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF"
+  },
+  "cash_overnight_only_c4.5": {
+   "ann_pct": -27.0839,
+   "t": -11.929,
+   "n": 2395,
+   "arm": "cash_overnight_only_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 488.0,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": -9.1602,
+   "pattern": {
+    "hold_share": 0.0,
+    "overnight_only_share": 1.0,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300"
+  },
+  "fut_intraday_only_c4.5": {
+   "ann_pct": -22.3706,
+   "t": -4.74,
+   "n": 2395,
+   "arm": "fut_intraday_only_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 487.9,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": -3.1554,
+   "pattern": {
+    "hold_share": 0.0,
+    "overnight_only_share": 0.0,
+    "intraday_only_share": 1.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF"
+  },
+  "cash_intraday_only_c4.5": {
+   "arm": "cash_intraday_only_c4.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": null,
+   "t": null,
+   "blocked": "A-share T+1: bought at the open, cannot be sold at that close",
+   "cash_t1_legal": false,
+   "cash_t1_violations": 2394
+  },
+  "fut_gated20daily_c4.5": {
+   "ann_pct": -7.9334,
+   "t": -1.452,
+   "n": 2395,
+   "arm": "fut_gated20daily_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 222.61,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 1.9226,
+   "pattern": {
+    "hold_share": 0.5407,
+    "overnight_only_share": 0.2789,
+    "intraday_only_share": 0.1804,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 20,
+   "grid": "daily"
+  },
+  "fut_gated20weekly_c4.5": {
+   "ann_pct": -9.1735,
+   "t": -1.742,
+   "n": 2395,
+   "arm": "fut_gated20weekly_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 224.03,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 0.6139,
+   "pattern": {
+    "hold_share": 0.5395,
+    "overnight_only_share": 0.2785,
+    "intraday_only_share": 0.182,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 20,
+   "grid": "weekly"
+  },
+  "fut_gated60daily_c4.5": {
+   "ann_pct": -5.9995,
+   "t": -1.028,
+   "n": 2395,
+   "arm": "fut_gated60daily_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 225.46,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 4.1926,
+   "pattern": {
+    "hold_share": 0.5374,
+    "overnight_only_share": 0.3399,
+    "intraday_only_share": 0.1228,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 60,
+   "grid": "daily"
+  },
+  "fut_gated60weekly_c4.5": {
+   "ann_pct": -4.828,
+   "t": -0.767,
+   "n": 2395,
+   "arm": "fut_gated60weekly_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 230.35,
+   "roll_sides_per_year": 3.26,
+   "gross_ann_pct": 5.7263,
+   "pattern": {
+    "hold_share": 0.5278,
+    "overnight_only_share": 0.3474,
+    "intraday_only_share": 0.1248,
+    "flat_share": 0.0
+   },
+   "t1_rule": "none",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "IF",
+   "window": 60,
+   "grid": "weekly"
+  },
+  "cash_gated20daily_c4.5": {
+   "ann_pct": -1.481,
+   "t": -0.028,
+   "n": 2395,
+   "arm": "cash_gated20daily_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 61.03,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.2653,
+   "pattern": {
+    "hold_share": 0.8752,
+    "overnight_only_share": 0.1248,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 20,
+   "grid": "daily"
+  },
+  "cash_gated20weekly_c4.5": {
+   "ann_pct": -2.0108,
+   "t": -0.135,
+   "n": 2395,
+   "arm": "cash_gated20weekly_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 61.03,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 0.72,
+   "pattern": {
+    "hold_share": 0.8752,
+    "overnight_only_share": 0.1248,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 20,
+   "grid": "weekly"
+  },
+  "cash_gated60daily_c4.5": {
+   "ann_pct": -0.3445,
+   "t": 0.197,
+   "n": 2395,
+   "arm": "cash_gated60daily_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 48.6,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.8601,
+   "pattern": {
+    "hold_share": 0.9006,
+    "overnight_only_share": 0.0994,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 60,
+   "grid": "daily"
+  },
+  "cash_gated60weekly_c4.5": {
+   "ann_pct": -0.299,
+   "t": 0.205,
+   "n": 2395,
+   "arm": "cash_gated60weekly_c4.5",
+   "cost_bp_per_side": 4.5,
+   "sides_per_year": 43.71,
+   "roll_sides_per_year": 0.0,
+   "gross_ann_pct": 1.6829,
+   "pattern": {
+    "hold_share": 0.9106,
+    "overnight_only_share": 0.0894,
+    "intraday_only_share": 0.0,
+    "flat_share": 0.0
+   },
+   "t1_rule": "cash",
+   "cash_t1_legal": true,
+   "cash_t1_violations": 0,
+   "first": "2017-01-17",
+   "last": "2026-12-01",
+   "instrument": "510300",
+   "window": 60,
+   "grid": "weekly"
+  }
+ },
+ "excess_vs_hold": {
+  "fut_overnight_only_c1.5": {
+   "arm": "fut_overnight_only_c1.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": -1.3778,
+   "hold_ann_pct": 2.7618,
+   "excess_pp": -4.1396,
+   "t_of_excess": -1.038
+  },
+  "cash_overnight_only_c1.5": {
+   "arm": "cash_overnight_only_c1.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": -15.5756,
+   "hold_ann_pct": 1.8345,
+   "excess_pp": -17.4101,
+   "t_of_excess": -4.005
+  },
+  "fut_intraday_only_c1.5": {
+   "arm": "fut_intraday_only_c1.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": -10.036,
+   "hold_ann_pct": 2.7618,
+   "excess_pp": -12.7978,
+   "t_of_excess": -4.788
+  },
+  "fut_gated20daily_c1.5": {
+   "arm": "fut_gated20daily_c1.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": -1.4738,
+   "hold_ann_pct": 2.7618,
+   "excess_pp": -4.2356,
+   "t_of_excess": -1.614
+  },
+  "fut_gated20weekly_c1.5": {
+   "arm": "fut_gated20weekly_c1.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": -2.7595,
+   "hold_ann_pct": 2.7618,
+   "excess_pp": -5.5213,
+   "t_of_excess": -1.996
+  },
+  "fut_gated60daily_c1.5": {
+   "arm": "fut_gated60daily_c1.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": 0.679,
+   "hold_ann_pct": 2.7618,
+   "excess_pp": -2.0828,
+   "t_of_excess": -0.779
+  },
+  "fut_gated60weekly_c1.5": {
+   "arm": "fut_gated60weekly_c1.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": 2.0853,
+   "hold_ann_pct": 2.7618,
+   "excess_pp": -0.6765,
+   "t_of_excess": -0.334
+  },
+  "cash_gated20daily_c1.5": {
+   "arm": "cash_gated20daily_c1.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": 0.3417,
+   "hold_ann_pct": 1.8345,
+   "excess_pp": -1.4928,
+   "t_of_excess": -0.985
+  },
+  "cash_gated20weekly_c1.5": {
+   "arm": "cash_gated20weekly_c1.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": -0.1984,
+   "hold_ann_pct": 1.8345,
+   "excess_pp": -2.0329,
+   "t_of_excess": -1.236
+  },
+  "cash_gated60daily_c1.5": {
+   "arm": "cash_gated60daily_c1.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": 1.1201,
+   "hold_ann_pct": 1.8345,
+   "excess_pp": -0.7144,
+   "t_of_excess": -0.626
+  },
+  "cash_gated60weekly_c1.5": {
+   "arm": "cash_gated60weekly_c1.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 1.5,
+   "ann_pct": 1.0181,
+   "hold_ann_pct": 1.8345,
+   "excess_pp": -0.8164,
+   "t_of_excess": -0.726
+  },
+  "fut_overnight_only_c4.5": {
+   "arm": "fut_overnight_only_c4.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -14.8969,
+   "hold_ann_pct": 2.6582,
+   "excess_pp": -17.5551,
+   "t_of_excess": -3.918
+  },
+  "cash_overnight_only_c4.5": {
+   "arm": "cash_overnight_only_c4.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -27.0839,
+   "hold_ann_pct": 1.8314,
+   "excess_pp": -28.9153,
+   "t_of_excess": -6.953
+  },
+  "fut_intraday_only_c4.5": {
+   "arm": "fut_intraday_only_c4.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -22.3706,
+   "hold_ann_pct": 2.6582,
+   "excess_pp": -25.0288,
+   "t_of_excess": -9.94
+  },
+  "fut_gated20daily_c4.5": {
+   "arm": "fut_gated20daily_c4.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -7.9334,
+   "hold_ann_pct": 2.6582,
+   "excess_pp": -10.5916,
+   "t_of_excess": -3.941
+  },
+  "fut_gated20weekly_c4.5": {
+   "arm": "fut_gated20weekly_c4.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -9.1735,
+   "hold_ann_pct": 2.6582,
+   "excess_pp": -11.8317,
+   "t_of_excess": -4.244
+  },
+  "fut_gated60daily_c4.5": {
+   "arm": "fut_gated60daily_c4.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -5.9995,
+   "hold_ann_pct": 2.6582,
+   "excess_pp": -8.6577,
+   "t_of_excess": -2.93
+  },
+  "fut_gated60weekly_c4.5": {
+   "arm": "fut_gated60weekly_c4.5",
+   "instrument": "IF",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -4.828,
+   "hold_ann_pct": 2.6582,
+   "excess_pp": -7.4862,
+   "t_of_excess": -2.533
+  },
+  "cash_gated20daily_c4.5": {
+   "arm": "cash_gated20daily_c4.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -1.481,
+   "hold_ann_pct": 1.8314,
+   "excess_pp": -3.3124,
+   "t_of_excess": -2.098
+  },
+  "cash_gated20weekly_c4.5": {
+   "arm": "cash_gated20weekly_c4.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -2.0108,
+   "hold_ann_pct": 1.8314,
+   "excess_pp": -3.8422,
+   "t_of_excess": -2.271
+  },
+  "cash_gated60daily_c4.5": {
+   "arm": "cash_gated60daily_c4.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -0.3445,
+   "hold_ann_pct": 1.8314,
+   "excess_pp": -2.1759,
+   "t_of_excess": -1.789
+  },
+  "cash_gated60weekly_c4.5": {
+   "arm": "cash_gated60weekly_c4.5",
+   "instrument": "510300",
+   "cost_bp_per_side": 4.5,
+   "ann_pct": -0.299,
+   "hold_ann_pct": 1.8314,
+   "excess_pp": -2.1304,
+   "t_of_excess": -1.796
+  }
+ },
+ "best_arm": {
+  "arm": "fut_gated60weekly_c1.5",
+  "instrument": "IF",
+  "cost_bp_per_side": 1.5,
+  "ann_pct": 2.0853,
+  "hold_ann_pct": 2.7618,
+  "excess_pp": -0.6765,
+  "t_of_excess": -0.334
+ },
+ "H1_single_leg_excess_pp": false,
+ "H2_verdict_stable_across_cost": false,
+ "H3_two_leg_blocks_declared": true,
+ "two_leg_blocks": [
+  {
+   "shape": "long 510300 intraday + long IF overnight",
+   "blocked_by": "T+1：现金腿日内当日买卖不可行（买入当日不可卖出）",
+   "priced": false
+  },
+  {
+   "shape": "short 510300 + long IF",
+   "blocked_by": "融券腿：券源与费率未报，本面不建模",
+   "priced": false
+  }
+ ],
+ "yearly_best_arm": {
+  "2017": 15.489,
+  "2018": 0.408,
+  "2019": 15.108,
+  "2020": 21.727,
+  "2021": -13.848,
+  "2022": -10.052,
+  "2023": -7.179,
+  "2024": 9.265,
+  "2025": 23.666,
+  "2026": -22.458
+ },
+ "yearly_hold": {
+  "2017": 20.716,
+  "2018": -24.848,
+  "2019": 32.661,
+  "2020": 31.33,
+  "2021": -5.277,
+  "2022": -21.366,
+  "2023": -11.148,
+  "2024": 8.429,
+  "2025": 26.618,
+  "2026": -16.765
+ },
+ "verdict": "NO_STAND_BEATS_HOLDING",
+ "reading": [
+  "sawtooth 的正负两半是同一资产的时钟差（期货隔夜吃 +6bp、日内还 ?6bp），净≈0；任何把它写成「+16%/年」的句子都必须带上这句。",
+  "现金腿唯一合法的「避开日内」形态是收盘买、次开卖：它付 2 边/日，而它吃到的是 510300 的隔夜段（本面读数：负）。",
+  "期货可以做到纯隔夜，但它同样付 2 边/日 + roll 2 边/季，收益盖不住。",
+  "本面不宣称能做任何一档；判词是三门（超额门槛/跨成本稳定/T+1 已声明）的结果。"
+ ],
+ "page_block": "| 腿 | 隔夜 年化 | t | 日内 年化 | t |\n|---|---:|---:|---:|---:|\n| IF 期货 | +6.16% | 2.23 | -3.16% | -0.38 |\n| 510300 | -9.16% | -3.54 | +12.11% | 2.55 |\n\n| 单腿形态 | 成本 bp/边 | 边/年 | 净年化 | 对手买持有 | 超额 pp | 超额 t | 合法 |\n|---|---:|---:|---:|---:|---:|---:|---|\n| fut_hold_c1.5 | 1.5 | 0.1 | +2.76% | +2.76% | — | — | 是 |\n| fut_overnight_only_c1.5 | 1.5 | 488.0 | -1.38% | +2.76% | -4.14 | -1.04 | 是 |\n| fut_intraday_only_c1.5 | 1.5 | 487.9 | -10.04% | +2.76% | -12.80 | -4.79 | 是 |\n| fut_gated20daily_c1.5 | 1.5 | 222.6 | -1.47% | +2.76% | -4.24 | -1.61 | 是 |\n| fut_gated60weekly_c1.5 | 1.5 | 230.3 | +2.09% | +2.76% | -0.68 | -0.33 | 是 |\n| cash_hold_c1.5 | 1.5 | 0.1 | +1.83% | +1.83% | — | — | 是 |\n| cash_overnight_only_c1.5 | 1.5 | 488.0 | -15.58% | +1.83% | -17.41 | -4.00 | 是 |\n| cash_intraday_only_c1.5 | 1.5 | — | 挡住 | — | — | — | 否 |\n| cash_gated20daily_c1.5 | 1.5 | 61.0 | +0.34% | +1.83% | -1.49 | -0.98 | 是 |\n| fut_hold_c4.5 | 4.5 | 0.1 | +2.66% | +2.66% | — | — | 是 |\n| fut_overnight_only_c4.5 | 4.5 | 488.0 | -14.90% | +2.66% | -17.56 | -3.92 | 是 |\n| cash_hold_c4.5 | 4.5 | 0.1 | +1.83% | +1.83% | — | — | 是 |\n| cash_overnight_only_c4.5 | 4.5 | 488.0 | -27.08% | +1.83% | -28.92 | -6.95 | 是 |\n| cash_gated20daily_c4.5 | 4.5 | 61.0 | -1.48% | +1.83% | -3.31 | -2.10 | 是 |\n\n判词 `NO_STAND_BEATS_HOLDING`｜最好的一条臂 fut_gated60weekly_c1.5：净 +2.09% vs 买持有 +2.76%（超额 -0.68pp，t=-0.334）｜H1 超额≥3pp 且 t≥3 = False｜H2 跨成本不翻转 = False｜bars 2395 · cutoff 2026-12-01"
+}

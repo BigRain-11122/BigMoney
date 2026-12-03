@@ -2702,6 +2702,9 @@ def width_fit_face(path=WIDTHFIT_JSON):
             "decision_bar": f.get("decision_bar") or f.get("evidence_cutoff"),
             "panel_last_bar": f.get("panel_last_bar"),
             "bar_source": f.get("bar_source"),
+            # r2386: carry the producer's own pricing declaration through to the page, so the
+            # section audit can tell "priced on a fixed input" from "a writer that stopped".
+            "pricing": f.get("pricing") or {},
             "ticket_agreement": f.get("ticket_agreement") or {},
             "gate_vs_ticket": f.get("gate_vs_ticket") or {},
             "gate_reads": f.get("gate_reads") or {},

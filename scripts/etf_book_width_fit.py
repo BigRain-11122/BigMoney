@@ -321,6 +321,17 @@ def build(capital=None):
         "amount_window_bars": ADV_BARS,
         "panel_last_bar": str(panel_last)[:10],
         "bar_source": s["bar_source"],
+        # r2386: this face's date is an INPUT it was priced with, not a position a lane can
+        # advance -- the ranking row and the turnover window are cut at the ticket's decision
+        # bar, so re-running the leg re-reads the same row. Declared here because the page
+        # audit could only see `evidence_cutoff` (the panel bar) and had to call the section
+        # "3 sessions behind" in the same words it uses for a writer that stopped.
+        "pricing": {
+            "mode": "ticket_row",
+            "reprices_bar": False,
+            "on_bar": s["bar"],
+            "moves_when": "a new ticket is issued on a later decision bar",
+        },
         "gate_face": "results/etf_book_year_gate/YEAR-GATE.json",
         "gate_reads": {k: g[k] for k in ("verdict", "lens", "capital_cny", "per_name_cny",
                                         "impact_pct_of_adv", "line_pct", "evidence_cutoff")},

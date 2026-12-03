@@ -18565,3 +18565,10 @@ results/ths_panel_landing.json。
 - 实锚：\heartbeat_write.py selftest\ 18→20 腿（L19 旧拼写心跳补钉字段且别名无裂口 / L20 调用方读数优先于探针）；修后 bm-c 行 \entry_gaps\ 三条全空，健康面三机全绿。
 - How：看到某台机在面板上是「骨架行」，先问三句——这行是谁写的？它写的键名和读者钉的键名是同一套吗？同一个量在心跳里有几种叫法、是不是同一次探针给的？
 - 自捕（同窗）：用 `python -c` 的双引号字符串追加卡片时，正文里的反斜杠转义会被 Python 先吃掉——`\f`/`\b`/`\e` 各吞掉下一个词的首字母（写成 0x0C/0x08/0x1B），`card_text_hygiene` 当场抓红，与 r1235 同族。append 卡片一律走 write_file/replace 或 raw string。
+
+## E-20261203-r2419 同一族的两把尺，一把有零档分支另一把没有，判词就替读者把「从未过带」念成「被过路费毁掉」
+
+- 症状：`product: toll-ladder verdict is recomputable from the arm faces` 长期红，报 `verdict=ORDERING_IS_A_TOLL_ARTEFACT break_even=None rungs=5 spread@8bp=5.345 band=6.809`。面里五个 rung 的 `clears_band` 全是 false（零成本那一档 spread 6.53pp 就已经小于自己的 6.86pp 相位带），`crossing()` 找不到符号变化所以 `break_even_toll_bp=None`，而 verdict 走的是 `rho<=-0.9` 那条分支，把「顺序随过路费单调收窄」印成了「顺序是过路费的产物」——读者拿到的是一句它没证明过的话。statement 更硬：`break_even or 0.0` 把 None 印成 0.00，写成「clears its own phase noise only below 0.00bp/side」，听起来像 0bp 那一档是过的。
+- 正法三条：①补零档分支 `n_clear == 0 -> ORDERING_NEVER_CLEARS_ITS_BAND`（buffer ladder 一直有这条 `BUFFER_HAS_NO_ORDERING_EFFECT`，toll 这把尺只是漏了）；②statement 为新 verdict 单独说话，禁借占位数字（r2226 同族：空失败集不许印成「唯一没过的是 <空>」）；③两条消费腿各自加同名重算约束（`clears_band` 全 false 且 `spread_pp[0] <= band_pp[0]`），并用负控证明它会红（改一个 clears 位、把一个 spread 抬过带）。
+- 实锚：selftest 38→41 腿 PASS；`--check` rc0；`Tools/s6_chain_bmc.py --only=etf_book_atlas_toll_ladder,gpu_face` 两腿 rc0；正控 OK，三条负控全红。
+- How：看到「判词有名字、数字是 None 或 0」的组合，先问这个判词有没有零档分支——同族的另一把尺通常已经把答案写好了，缺的那条不是新机制，是漏接。

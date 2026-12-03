@@ -1,6 +1,6 @@
 # ETF book atlas -- the toll ladder
 
-**NOT QUOTABLE: the 12-cell ordering clears its own phase noise only below 0.00bp/side, and the buffer knob never clears it on a dose -- both knobs are zero-cost objects.**
+**NOT QUOTABLE: the 12-cell ordering never clears its own phase noise at any of the 5 toll rungs -- the spread is already 6.53pp against a 6.86pp band at zero cost, so the ordering sits below its own noise before any toll is charged.**
 
 ## Toll ladder (buffer k=0)
 
@@ -12,14 +12,14 @@
 | 20 | 3.57 | 6.94 | no | n8/R10 | +2.64 | -0.72 |
 | 40 | 2.94 | 6.58 | no | n8/R20 | -1.40 | +0.96 |
 
-verdict: **ORDERING_IS_A_TOLL_ARTEFACT**
+verdict: **ORDERING_NEVER_CLEARS_ITS_BAND**
 
 - spread falls from 6.53pp at 0bp to 2.94pp at 40bp (rank corr -1.000)
 - median cell band stays 6.86 -> 6.58pp across the same rungs (band is not the mover)
 - at the production toll (8bp) interpolated spread 5.34pp vs band 6.81pp
 - the FAST cadence is worth +5.37pp at 0bp and -1.40pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side
 - the width knob moves the other way: +0.16 -> +0.96pp (rank corr +0.400), i.e. wider is worth more as the toll rises
-- the ordering is monotone in the toll and gone by the production toll: no width/cadence sentence from this grid is quotable at 8bp/side
+- no rung clears its own band: at zero cost the spread is already 6.53pp against a 6.86pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.94pp at 40bp)
 
 ## Buffer ladder (production toll 10bp/side)
 

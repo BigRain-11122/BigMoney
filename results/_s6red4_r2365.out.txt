@@ -1,0 +1,22 @@
+  2 year_gate_write       50.2s stale: gate panel is on 2026-11-30 while the official calendar expects 2026-12-01 +refresh(rc=0,48.3s)
+  0 phase_gate_write       0.9s PASS phase face and yearly gate are both on 2026-11-30
+  2 premium_percentile_write     3.2s REFUSING TO PUBLISH: the panel does not reconcile with the published board
+  0 etf_book_order        51.8s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_order\TICKET-2026-11-30.json
+  2 etf_book_band_ruler   185.7s CHECK FAILED: priced panel reaches 2026-11-30, the core48 panel is on 2026-12-01 -- stale, rerun reprices it o +refresh(rc=0,98.3s)
+  2 etf_book_window_label     3.8s window label: CHECK FAIL: evidence_cutoff 2026-11-30 is behind the core48 panel's last bar 2026-12-01 -- stale +refresh(rc=0,1.1s)
+  0 paper_equity_recheck     0.2s paper_equity_recheck: verdict=PASS traders=6 total_equity=5945895.73 problems=0 price_lags=0 unverified=0 read
+  0 daily_report           2.1s daily report written: REPORT-2026-12-01.md/.json faces=5 token=1
+  0 ceo_live_usage         1.2s ceo_live_usage: K:\Fluxgroup\FluxGroup\quant\bigmoney\docs\live_usage\LIVE-2026-12-01.md (+ .json twin + LIVE-
+  2 swap_freshness         3.3s [swap_freshness] every leg above is stale, not wrong: pay its producer in dependency order (python scripts/etf +refresh(rc=3,3.0s)
+  0 swap_stack             0.1s CHECK_OK: NOTHING_TO_NET (results/etf_book_swap_stack.json, 0 action(s))
+  0 swap_toll              0.1s CHECK_OK rows=0
+  0 toll_scope             0.2s CHECK_OK
+  0 swap_convergence       0.1s CHECK_OK measured=0
+  0 swap_effect            0.2s CHECK_OK rows=0 level=None path=None combined=None
+  0 swap_units             0.2s CHECK_OK rows=0 shares=None lots=None realised=None
+  0 swap_track             1.0s CHECK_OK rows=0 drift=None merge_sigma=None
+  0 premium_percentile     0.2s check: OK (5 legs, 6546 observations)
+  0 premium_persistence_write     4.1s   159519  LAG_DOMINATED       n=785  med=  0.22% today=   0.41% share>0=0.563 lag_spread= 2.31
+  2 premium_persistence     0.1s [persistence] CHECK_FAIL 159655 latest 9.075487701441908 vs 10.7221
+chain: 14/20 rc0 -> results/_r2365bmc_s6_chain.only-ceo_live_usage-daily_report-etf_book_b+20-4bcd553d.json (2026-12-01T19:01:06)
+NONZERO: year_gate_write=2, premium_percentile_write=2, etf_book_band_ruler=2, etf_book_window_label=2, swap_freshness=2, premium_persistence=2

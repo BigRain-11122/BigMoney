@@ -39,8 +39,8 @@
 
 ## 4. 当前持仓面（冻结规则导出的 live 名单）
 
-- 来源 `results/divlowvol_live/latest.json`｜as_of 2026-11-27｜入场月 2026-11-02｜20 只×5% 等权｜单向换手 30%
-- 名单：000513, 000915, 002170, 002233, 002441, 002572, 002749, 002763, 002867, 300406, 301283, 600153, 600329, 600866, 600983, 601216, 601717, 603165, 603551, 605266
+- 来源 `results/divlowvol_live/latest.json`｜as_of 2026-12-02｜入场月 2026-12-01｜20 只×5% 等权｜单向换手 30%
+- 名单：000513, 000915, 002004, 002170, 002441, 002572, 002763, 301283, 600153, 600329, 600351, 600861, 600866, 601216, 603111, 603165, 603551, 603801, 603833, 605266
 
 ## 5. 证据链（文件 + sha16）
 
@@ -48,7 +48,7 @@
 - `results/fund_divlowvol_p1/fund_divlowvol_p1_results.json` — 3164a14b01349937
 - `results/fund_value_p1/fund_value_p1_results.json` — c3e712383c3a2cca
 - `results/fund_quality_p1/fund_quality_p1_results.json` — 708f2041b9ebf70e
-- `results/divlowvol_live/latest.json` — 1ee04083e53a827b
+- `results/divlowvol_live/latest.json` — f2953ff00bc70cd5
 - `results/divlowvol_nulls/NULLS-CONSUME-2026-09-22.json` — 40077b280f8d7613
 - `results/regime5_labels/REGIME5-2026-10-19.json` — 4058160df3373a73
 - `results/stagestyle_combo_p1/STAGE-STYLE-MATRIX-v1.json` — b9bac771b8f4d7bf
@@ -61,4 +61,4 @@
 - 三族 P1 判决 verdict 均为 insufficient-sample，如实携带。
 - P2 复活批（盈利质量过滤+出场轴）仍在冻结窗，面板重投为结构等待；本页不预设其结论。
 
-sha16=f5114da8069e282c
+sha16=dc952931e01f8dc6

@@ -1,7 +1,7 @@
 {
  "cell": "cmdty_capacity",
- "generated": "2026-12-01T02:09:00+08:00",
- "evidence_cutoff": "2026-11-30",
+ "generated": "2026-12-02T22:54:39+08:00",
+ "evidence_cutoff": "2026-12-02",
  "rules": {
   "adv_share": 0.01,
   "oi_share": 0.05,
@@ -24,7 +24,7 @@
   "source": "results/bench_robust_tsmom_commodity.json config"
  },
  "sizing_proxy": {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "gross_multiple_of_book": 0.688,
   "rule": "bench_core.vol_weighted_positions(target_vol from the card config, equal risk 1/sqrt(N live), weekly re-strike)",
   "note": "gross notional is recomputed here, not read from a runtime book"
@@ -32,43 +32,43 @@
  "products": {
   "AU": {
    "state": "OK",
-   "last_bar": "2026-11-30",
-   "price_median_cny": 900.3,
+   "last_bar": "2026-12-02",
+   "price_median_cny": 898.36,
    "unit": "元/克 x 1000 克",
    "multiplier_cny_per_point": 1000.0,
-   "notional_cny_per_lot": 900300.0,
-   "median_daily_volume_lots": 230885,
-   "median_open_interest_lots": 170736,
+   "notional_cny_per_lot": 898360.0,
+   "median_daily_volume_lots": 235210,
+   "median_open_interest_lots": 169231,
    "open_interest_bars_in_window": 120,
-   "cap_1pct_adv_cny": 2078657655.0,
-   "cap_5pct_oi_cny": 7685703548.0,
-   "capacity_cny": 2078657655.0,
+   "cap_1pct_adv_cny": 2113032556.0,
+   "cap_5pct_oi_cny": 7601518058.0,
+   "capacity_cny": 2113032556.0,
    "binding_side": "adv",
    "live_abs_weight": 0.1942,
    "notional_needed_cny": 194220.0,
-   "capacity_multiple_vs_needed": 10702.6
+   "capacity_multiple_vs_needed": 10879.6
   },
   "RB": {
    "state": "OK",
-   "last_bar": "2026-11-30",
-   "price_median_cny": 3075.0,
+   "last_bar": "2026-12-02",
+   "price_median_cny": 3072.5,
    "unit": "元/吨 x 10 吨",
    "multiplier_cny_per_point": 10.0,
-   "notional_cny_per_lot": 30750.0,
+   "notional_cny_per_lot": 30725.0,
    "median_daily_volume_lots": 704573,
    "median_open_interest_lots": 1742068,
    "open_interest_bars_in_window": 120,
-   "cap_1pct_adv_cny": 216656351.0,
-   "cap_5pct_oi_cny": 2678430319.0,
-   "capacity_cny": 216656351.0,
+   "cap_1pct_adv_cny": 216480208.0,
+   "cap_5pct_oi_cny": 2676252733.0,
+   "capacity_cny": 216480208.0,
    "binding_side": "adv",
    "live_abs_weight": 0.4177,
    "notional_needed_cny": 417685.0,
-   "capacity_multiple_vs_needed": 518.7
+   "capacity_multiple_vs_needed": 518.3
   },
   "SC": {
    "state": "OK",
-   "last_bar": "2026-11-30",
+   "last_bar": "2026-12-02",
    "price_median_cny": 585.95,
    "unit": "元/桶 x 1000 桶",
    "multiplier_cny_per_point": 1000.0,
@@ -85,10 +85,10 @@
    "capacity_multiple_vs_needed": 10175.1
   }
  },
- "total_capacity_cny": 3069802208.0,
+ "total_capacity_cny": 3104000966.0,
  "notional_needed_cny": 688000.0,
- "total_capacity_multiple_of_book": 4461.9,
- "worst_product_multiple": 518.7,
+ "total_capacity_multiple_of_book": 4511.6,
+ "worst_product_multiple": 518.3,
  "inputs": {
   "robust_face_sha": "e0b474690ec9",
   "census_face_sha": "439853fc21b0"

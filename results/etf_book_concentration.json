@@ -1,8 +1,8 @@
 {
- "ts": "2026-12-01 14:56:29",
+ "ts": "2026-12-03 09:31:36",
  "script": "scripts/etf_book_concentration.py",
  "face": "results/etf_book_concentration.json",
- "evidence_cutoff": "2026-11-30",
+ "evidence_cutoff": "2026-12-02",
  "criteria": {
   "n_hold": 12,
   "rebal": 20,
@@ -17,10 +17,10 @@
  },
  "execution": "decide at close t -> fill at open t+1 -> hold to next decision",
  "panel": {
-  "columns": 1538,
-  "bars": 5291,
+  "columns": 1541,
+  "bars": 5293,
   "flips_repaired": 169,
-  "digest": "9845cbf8755906f4"
+  "digest": "0da5db6fb52db845"
  },
  "book": {
   "n_hold": 12,
@@ -31,20 +31,20 @@
   "turnover_per_decision": 0.929
  },
  "identity": {
-  "replica_vs_engine_max_abs": 4.440892098500626e-16,
-  "bars_compared": 1673,
+  "replica_vs_engine_max_abs": 1.1102230246251565e-15,
+  "bars_compared": 1675,
   "passes": true
  },
  "return_sum": {
-  "gross": 0.745925,
-  "sum_of_symbol_contributions": 0.745925,
+  "gross": 0.753749,
+  "sum_of_symbol_contributions": 0.753749,
   "fee_toll": 0.078041,
   "unit_note": "gross and contributions are sums of daily arithmetic returns; the net curve = compounded gross minus the fee charged at each decision, and is what `baseline` quotes"
  },
  "baseline": {
   "full": {
-   "cagr": 0.0948,
-   "sharpe": 0.979,
+   "cagr": 0.096,
+   "sharpe": 0.99,
    "maxdd": -0.1132,
    "vol": 0.1016,
    "years": 6.91
@@ -57,11 +57,11 @@
    "years": 3.99
   },
   "oos": {
-   "cagr": 0.1727,
-   "sharpe": 1.631,
+   "cagr": 0.1755,
+   "sharpe": 1.655,
    "maxdd": -0.1031,
-   "vol": 0.1053,
-   "years": 2.91
+   "vol": 0.1052,
+   "years": 2.92
   }
  },
  "concentration": {
@@ -71,61 +71,61 @@
    {
     "symbol": "159937",
     "contribution_sum": 0.056673,
-    "share_of_return_sum": 0.076
+    "share_of_return_sum": 0.0752
    },
    {
     "symbol": "159934",
     "contribution_sum": 0.056343,
-    "share_of_return_sum": 0.0755
+    "share_of_return_sum": 0.0748
    },
    {
     "symbol": "518800",
     "contribution_sum": 0.05553,
-    "share_of_return_sum": 0.0744
+    "share_of_return_sum": 0.0737
    },
    {
     "symbol": "518880",
     "contribution_sum": 0.051503,
-    "share_of_return_sum": 0.069
+    "share_of_return_sum": 0.0683
    },
    {
     "symbol": "159980",
     "contribution_sum": 0.034399,
-    "share_of_return_sum": 0.0461
+    "share_of_return_sum": 0.0456
    },
    {
     "symbol": "513100",
     "contribution_sum": 0.031702,
-    "share_of_return_sum": 0.0425
+    "share_of_return_sum": 0.0421
    },
    {
     "symbol": "518850",
     "contribution_sum": 0.030415,
-    "share_of_return_sum": 0.0408
+    "share_of_return_sum": 0.0404
    },
    {
     "symbol": "518660",
     "contribution_sum": 0.03011,
-    "share_of_return_sum": 0.0404
+    "share_of_return_sum": 0.0399
    },
    {
     "symbol": "518600",
     "contribution_sum": 0.026506,
-    "share_of_return_sum": 0.0355
+    "share_of_return_sum": 0.0352
    },
    {
     "symbol": "518680",
     "contribution_sum": 0.025906,
-    "share_of_return_sum": 0.0347
+    "share_of_return_sum": 0.0344
    }
   ],
-  "top1_share": 0.076,
-  "top3_share": 0.226,
-  "positive_contribution_hhi": 0.0245,
+  "top1_share": 0.0752,
+  "top3_share": 0.2236,
+  "positive_contribution_hhi": 0.0243,
   "shares_sum_all_names": 1.0,
   "names_above_1pct_share": 40,
   "names_negative": 72,
-  "total_return_sum": 0.745925,
+  "total_return_sum": 0.753749,
   "unit_note": "shares are of the SUM of daily arithmetic returns, not of log growth; they add to 100% by construction and are unit-free"
  },
  "exposure": {
@@ -239,10 +239,10 @@
   "159937": {
    "solo": {
     "full": {
-     "cagr": 0.0882,
-     "sharpe": 0.918,
+     "cagr": 0.0893,
+     "sharpe": 0.929,
      "maxdd": -0.1487,
-     "vol": 0.1015,
+     "vol": 0.1014,
      "years": 6.91
     },
     "is": {
@@ -253,25 +253,25 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1684,
-     "sharpe": 1.598,
+     "cagr": 0.1712,
+     "sharpe": 1.622,
      "maxdd": -0.1026,
-     "vol": 0.1051,
-     "years": 2.91
+     "vol": 0.105,
+     "years": 2.92
     }
    },
    "turnover": 0.923,
    "delta_vs_base": {
-    "cagr_pp": -0.66,
-    "sharpe": 0.918,
+    "cagr_pp": -0.67,
+    "sharpe": 0.929,
     "maxdd": -0.1487
    }
   },
   "159934": {
    "solo": {
     "full": {
-     "cagr": 0.0875,
-     "sharpe": 0.912,
+     "cagr": 0.0886,
+     "sharpe": 0.923,
      "maxdd": -0.1475,
      "vol": 0.1014,
      "years": 6.91
@@ -284,25 +284,25 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1651,
-     "sharpe": 1.571,
+     "cagr": 0.1678,
+     "sharpe": 1.595,
      "maxdd": -0.1024,
-     "vol": 0.105,
-     "years": 2.91
+     "vol": 0.1049,
+     "years": 2.92
     }
    },
    "turnover": 0.921,
    "delta_vs_base": {
-    "cagr_pp": -0.73,
-    "sharpe": 0.912,
+    "cagr_pp": -0.74,
+    "sharpe": 0.923,
     "maxdd": -0.1475
    }
   },
   "518800": {
    "solo": {
     "full": {
-     "cagr": 0.0886,
-     "sharpe": 0.923,
+     "cagr": 0.0898,
+     "sharpe": 0.934,
      "maxdd": -0.1471,
      "vol": 0.1014,
      "years": 6.91
@@ -315,17 +315,17 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1683,
-     "sharpe": 1.596,
+     "cagr": 0.1711,
+     "sharpe": 1.62,
      "maxdd": -0.1024,
-     "vol": 0.1051,
-     "years": 2.91
+     "vol": 0.105,
+     "years": 2.92
     }
    },
    "turnover": 0.92,
    "delta_vs_base": {
     "cagr_pp": -0.62,
-    "sharpe": 0.923,
+    "sharpe": 0.934,
     "maxdd": -0.1471
    }
   }
@@ -339,8 +339,8 @@
   ],
   "stats": {
    "full": {
-    "cagr": 0.0725,
-    "sharpe": 0.774,
+    "cagr": 0.0736,
+    "sharpe": 0.785,
     "maxdd": -0.1894,
     "vol": 0.1006,
     "years": 6.91
@@ -353,25 +353,25 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1449,
-    "sharpe": 1.421,
+    "cagr": 0.1477,
+    "sharpe": 1.445,
     "maxdd": -0.1047,
-    "vol": 0.1031,
-    "years": 2.91
+    "vol": 0.103,
+    "years": 2.92
    }
   },
   "turnover": 0.879,
-  "delta_cagr_pp": -2.23,
+  "delta_cagr_pp": -2.24,
   "delta_sharpe": -0.205
  },
  "leave_class_out": {
   "class": "commodity",
-  "symbols_removed": 41,
+  "symbols_removed": 42,
   "contains_top_k": true,
   "stats": {
    "full": {
-    "cagr": 0.0558,
-    "sharpe": 0.614,
+    "cagr": 0.0569,
+    "sharpe": 0.625,
     "maxdd": -0.2221,
     "vol": 0.1003,
     "years": 6.91
@@ -384,17 +384,17 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1209,
-    "sharpe": 1.221,
+    "cagr": 0.1236,
+    "sharpe": 1.247,
     "maxdd": -0.1078,
-    "vol": 0.1017,
-    "years": 2.91
+    "vol": 0.1016,
+    "years": 2.92
    }
   },
   "turnover": 0.857,
-  "delta_cagr_pp": -3.9,
+  "delta_cagr_pp": -3.91,
   "delta_sharpe": -0.365,
-  "detail": "removing the whole commodity sleeve (41 ETFs); a top-k leave-out of names that share a class is partly a redundancy test, not a sleeve test"
+  "detail": "removing the whole commodity sleeve (42 ETFs); a top-k leave-out of names that share a class is partly a redundancy test, not a sleeve test"
  },
  "verdict": "BROAD|SURVIVES_WITHOUT_TOP3",
  "names": {

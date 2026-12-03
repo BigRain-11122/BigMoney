@@ -1,7 +1,7 @@
 {
  "schema": "etf-book-live-track/v2",
  "artifact": "etf_book_live_track",
- "evidence_cutoff": "2026-12-01",
+ "evidence_cutoff": "2026-12-02",
  "inputs": {
   "ledger": "results/etf_book_positions/LEDGER.json",
   "panel": "data/daily/<sym>.csv",
@@ -10,13 +10,13 @@
  "question": "the published ledger re-levels every row to the same capital, so its cash and NAV can never show a track record; what did the book earn?",
  "window": {
   "first_bar": "2026-11-06",
-  "last_bar": "2026-12-01",
-  "ledger_rows": 18,
-  "transitions": 17,
+  "last_bar": "2026-12-02",
+  "ledger_rows": 19,
+  "transitions": 18,
   "capital_cny": 1000000.0
  },
  "stats": {
-  "cum_pct": 0.014,
+  "cum_pct": 0.039,
   "mdd_pct": -2.313,
   "best_day": {
    "bar": "2026-11-10",
@@ -26,30 +26,26 @@
    "bar": "2026-11-20",
    "ret_pct": -0.81
   },
-  "bench_cum_pct": 0.849,
-  "excess_vs_bench_pp": -0.835,
-  "mean_exposure_pct": 42.61,
-  "nav_index_last": 1.000139,
+  "bench_cum_pct": 0.655,
+  "excess_vs_bench_pp": -0.616,
+  "mean_exposure_pct": 42.64,
+  "nav_index_last": 1.00039,
   "gross_basket_return": "cash leg earns no repo and the ticket's costs are absorbed by the re-levelling: this chain is gross of both",
-  "not_annualised": "17 transitions: nothing is annualised, by design"
+  "not_annualised": "18 transitions: nothing is annualised, by design"
  },
  "integrity": {
   "relevel": {
    "verdict": "NOT_LEVELLED",
-   "rows_checked": 18,
+   "rows_checked": 19,
    "rows_off_capital": [
     {
      "bar": "2026-11-23",
      "dev_cny": -1400.5
-    },
-    {
-     "bar": "2026-12-01",
-     "dev_cny": -621.4
     }
    ],
    "tolerance_cny": 0.01
   },
-  "stamps_checked": 87,
+  "stamps_checked": 92,
   "stamp_mismatches": [],
   "risk_drift_crosscheck": {
    "n": 1,
@@ -215,19 +211,28 @@
    "nav_index": 1.000139,
    "carried_symbols": [],
    "risk_drift_crosscheck": null
+  },
+  {
+   "bar": "2026-12-02",
+   "exp_prev_pct": 43.13,
+   "ret_pct": 0.025,
+   "bench_ret_pct": -0.192,
+   "nav_index": 1.00039,
+   "carried_symbols": [],
+   "risk_drift_crosscheck": null
   }
  ],
- "sentence": "the ledger re-levels every bar to 1,000,000 CNY (NOT_LEVELLED), so its own cash column cannot show P&L; marking the held basket across 17 bars, 2026-11-06 -> 2026-12-01 earned +0.01% vs 510300 +0.85% (excess -0.83pp), max drawdown -2.31% at mean 42.6% exposure -- gross of costs and of cash carry.",
+ "sentence": "the ledger re-levels every bar to 1,000,000 CNY (NOT_LEVELLED), so its own cash column cannot show P&L; marking the held basket across 18 bars, 2026-11-06 -> 2026-12-02 earned +0.04% vs 510300 +0.66% (excess -0.62pp), max drawdown -2.31% at mean 42.6% exposure -- gross of costs and of cash carry.",
  "inputs_sha256": {
-  "ledger": "056e291e87c865df92174fd46b336a5b7befce00daa9ed9c3c6b8da35c775ecf",
-  "panel:159263": "fc0ebb0b607f6fe6dff1ad8911f1ab92b355393e25b9800a994e87392343a894",
-  "panel:159513": "88d13ecb457ee948d4f02a455f89912fd772c8efc1e890e1ec4a98fcfdd261bf",
-  "panel:159519": "b449f69929643a258ffadb886cef5746357565f35741a4b064d214c13f310588",
-  "panel:159577": "ffc1453a6a9d6d7a7096669e5a3584cd6845d3946e320f1f555e38b25d4babd9",
-  "panel:159655": "634b6dd8b736db281e48df18606401aa271215e85e2313bfeed8d37669fb3d11",
-  "panel:510300": "ccc79bc146c27b8ea45c8cd7ae2f026612a73ef3a8dc290518acd295b4f5b808",
-  "panel:510760": "848a574e8d0ebdc7fd47004d63c3cb41b1afce4ddc897800ada07f208806dac2",
-  "panel:512040": "13c546bfddb65fdc2f20c658facc2dfe3594f52df6ed8c13bcf700d02aceed43",
-  "panel:513690": "c8a2d8139be6b6a1956ca50ee224086393c508e68aabf535fa3f9a2b30849586"
+  "ledger": "c0e4da357070822bbc3a35e69340c53a5231efd3cc499701cd99f563b1148d25",
+  "panel:159263": "ccfe29f9eb4c3dfc123a45cf0856906e7db21a33ab3fd491794af3b11a86e8af",
+  "panel:159513": "7c5f2c6bc6843ad383750211d6d258c5d55a3b27c925108a4e486e6b82b2a5dd",
+  "panel:159519": "5b2bfd8e06de8fa5aa966a340ebbd741efce85bc762c6bd6abcb909470982fb1",
+  "panel:159577": "9cccc5fb0858d112184012f0b0a692eb5707b8b234f525c9669ece1828c61e2d",
+  "panel:159655": "84de027c2d7647f3b44fd0b100c09ced2ded19fff0c1f0a84772188edab57eed",
+  "panel:510300": "5484684850e52c55754c352b35c4f82daf310a34a910a334b6c3208ee4044a08",
+  "panel:510760": "69b76f03639d16ff59265064fc3f2b933279ceaa5793b7228a646d4b290bc161",
+  "panel:512040": "5eeac07da345b4134bbdd4a9f6fdd8cb37681291b621fd640d1e4e8cee8d8665",
+  "panel:513690": "721098142193f1f2dd7ed921f1aa2d9acf050e5f22e0e3a6b86ba84f1e456bfd"
  }
 }

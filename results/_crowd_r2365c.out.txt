@@ -1,0 +1,89 @@
+{
+  "asof_bar": "2026-11-30",
+  "stats": {
+    "label": "nobond_vt08",
+    "years": 6.91,
+    "start_level": 1.008,
+    "cagr": 0.1137,
+    "vol": 0.105,
+    "sharpe": 1.121,
+    "maxdd": -0.1021,
+    "worst_year": 0.0038,
+    "neg_years": 0,
+    "worst_month": -0.043,
+    "pos_months_pct": 0.61
+  },
+  "drop_exposure": {
+    "exposure": "gold",
+    "n_instruments_removed": 20,
+    "n_instruments_ever_held": 13,
+    "removed": [
+      "159315",
+      "159321",
+      "159322",
+      "159562",
+      "159812",
+      "159830",
+      "159831",
+      "159834",
+      "159934",
+      "159937",
+      "517400",
+      "517520",
+      "518600",
+      "518660",
+      "518680",
+      "518800",
+      "518850",
+      "518860",
+      "518880",
+      "518890"
+    ],
+    "universe_before": 1538,
+    "universe_after": 1518,
+    "cagr_with": 0.1137,
+    "cagr_without": 0.0817,
+    "sharpe_with": 1.121,
+    "sharpe_without": 0.849,
+    "maxdd_with": -0.1021,
+    "maxdd_without": -0.1217,
+    "drag_pp": 3.2,
+    "drag_fraction_of_base": 0.2814,
+    "verdict": "MIXED"
+  },
+  "crowding": {
+    "n_rebalances": 84,
+    "median": 0.8,
+    "p90": 1.0,
+    "max": 1.0,
+    "min": 0.2,
+    "share_at_or_above_80pct": 0.5357,
+    "share_at_or_above_60pct": 0.7619,
+    "most_frequent_top": {
+      "exposure": "equity",
+      "n_rebalances": 36,
+      "share_of_rebalances": 0.4286
+    },
+    "n_names_median": 5,
+    "verdict": "CONCENTRATED_ENTRIES"
+  },
+  "correlation": {
+    "n_rebalances": 84,
+    "median": 0.5957,
+    "p10": 0.3315,
+    "p90": 0.8689,
+    "max": 0.9974,
+    "min": 0.123,
+    "share_at_or_above_0_80": 0.1905,
+    "verdict": "SEPARATE_BETS_BY_CORRELATION"
+  },
+  "exposure_time_weight": {
+    "equity": 0.45,
+    "gold": 0.2619,
+    "us_broad": 0.0976,
+    "convertible": 0.081,
+    "us_tech": 0.0762,
+    "commodity": 0.0333
+  }
+}
+CHECK OK (2026-11-30, drop=MIXED, crowding=CONCENTRATED_ENTRIES)

@@ -382,13 +382,13 @@ def price_all(verbose=True):
                  "while the two bars differ, the dial prices explain this face's own three "
                  "rows, not the three rows printed on the page that day.")}
     checks = []
-    checks.append(_ident("ticket 12.78% reproduced on its own ruler",
+    checks.append(_ident(_arm_label("ticket", "2024+", pub.get("ticket_oos")),
                          id_ticket["ticket_window"]["cagr_pp"],
                          pub.get("ticket_oos"), pub_bar))
-    checks.append(_ident("card 9.60% reproduced on its own ruler",
+    checks.append(_ident(_arm_label("card", "full window", pub.get("card_full")),
                          id_card["full"]["cagr_pp"],
                          pub.get("card_full"), pub_bar))
-    checks.append(_ident("card 18.35% (2024+) reproduced on its own ruler",
+    checks.append(_ident(_arm_label("card", "2024+", pub.get("card_oos")),
                          id_card["oos"]["cagr_pp"],
                          pub.get("card_oos"), pub_bar))
     doc["identity"] = {c.pop("what"): c for c in checks}
@@ -477,6 +477,20 @@ def _published_band():
     except Exception as exc:                                     # noqa: BLE001
         out["error"] = "%s: %s" % (type(exc).__name__, str(exc)[:120])
     return out
+
+
+def _arm_label(what, window, published):
+    """The arm's NAME carries the number it is compared against.
+
+    r2371: the three labels were written when the page printed 12.78% / 9.60% / 18.35%; by
+    2026-12-01 it printed 12.11% / 9.48% / 17.27%, so a reader holding the table next to the
+    page saw two numbers for one cell and could not tell a stale label from a moved face
+    (r1234 family: the name is part of the semantics). Built from `published` at run time.
+    """
+    if published is None:
+        return "%s %s (the page prints no number) reproduced on its own ruler" % (what, window)
+    return ("%s %s (page prints %.2f%%) reproduced on its own ruler"
+            % (what, window, float(published)))
 
 
 def _ident(what, measured, published, bar=None):
@@ -721,7 +735,10 @@ def check(path=OUT_JSON, stamp=None, panel_bar=None):
         print("CHECK FAILED: priced panel reaches %s, the core48 panel is on %s -- stale, "
               "rerun reprices it on the panel's bar" % (_pb, panel_bar))
         return 2
-    print("check OK: %s | %s"
+    # r2226: "check OK" and the face's own verdict are two different objects. Printing
+    # "check OK: IDENTITY_FAILED" reads as one sentence saying both "fine" and "failed";
+    # name which side each word belongs to.
+    print("check OK (this face is self-consistent): published verdict=%s | %s"
           % (doc["verdict"]["state"],
              ", ".join("%s %+.2fpp" % (k, (v or {}).get("price_pp") or 0.0)
                        for k, v in (doc["dial_prices"] or {}).items())))
@@ -817,6 +834,15 @@ def selftest():
         _pub.get("ticket_oos") == 12.56 and _pub.get("ticket") == 7.63
         and _ident("x", 12.56, _pub.get("ticket_oos"))["pass"]
         and not _ident("x", 12.56, _pub.get("ticket"))["pass"])
+
+    # L9 (r2371): the arm's name quotes the number the page prints NOW. Pinned on the
+    # fixture above: the labels must follow the published cells, not a copy typed once.
+    chk("the arm name carries the page's own number",
+        "12.56" in _arm_label("ticket", "2024+", 12.56)
+        and "7.63" in _arm_label("ticket", "2024+", 7.63)
+        and _arm_label("ticket", "2024+", 12.56) != _arm_label("ticket", "2024+", 7.63))
+    chk("an unreadable published cell says so instead of quoting a number",
+        "no number" in _arm_label("ticket", "2024+", None))
 
     # r1625: the gate has to be payable from the chain, so the three branches are pinned on
     # the published face itself (offline, deterministic): same digest passes even when the
