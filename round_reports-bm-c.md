@@ -5737,3 +5737,10 @@ esults/runnable_pool.bm-c.json.bak-r2414）。
 **诚实未做**：①全量冒烟没跑（~838s > 轮预算；S1 探针判 SMOKE_STALE_STAMP rc2=可重起，但 r2412 的 831/832 已绿、唯一红已 check 复核，本轮不重烧第二张）；②本轮没有新增 S6 链腿/冒烟腿（两条面都是共享面）；③Bigmoney-Autofill 计划任务仍 disabled（启用属宿主级动作，本轮继续用轮级 tick 替代）；④r2413 记的 PHASE-ATLAS-REBURN-K10/K20 两条也一并按实况收口为 done（两臂面 09:08/09:13 已在当前世界被重建，且 10 臂 check 已同世界自证）。
 
 孤儿面=0（py_faces=2，其一为外部 ComfyUI、其一为 saturation_engine tick）。同宿主竞争探针 rc0 CLEAN（single host pid=45300）。本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD）。S6 --budget-sec 300 在 5 分钟无输出处被宿主自动取消，进度落盘确认已写 38 腿后才中止，无腿被杀成 -1。
+
+
+**收口勘误（r2414·09:4x）**：本行正文写「127 → 165/453 腿」是按杀时 progress 面的读数，实际 journal 已记 **166 条 leg_done**（腿 166 tf_book_flip_contamination rc=0 在 09:34:43 落盘，正好在工具被宿主取消的同时）。核对结果：round 2412 的 leg_done 索引 **1..166 连续无空洞**，**本轮切片没有留下任何被杀的腿**；唯一的 nonzero 仍是 r2412 那条 tf_book_underwater rc=-1（收编中途杀，已单跑 --check 复核 rc0），本轮零新增异常。
+
+**工具坑（下一轮必读）**：Tools/s6_chain_resume.py run 是**缓冲输出**的——在 
+un_shell_command 里直接跑，5 分钟无输出会被宿主自动取消（本轮实弹），进度虽已落盘但看不到判语。正法=**重定向到日志文件**再读尾：python Tools\s6_chain_resume.py run --round 2412 --budget-sec 60 > logs\s6_resume_r2414.log 2>&1 → rc=0、slice: 2 leg(s) in 77s, rc0=2、
+emaining=285 verdict=IN_FLIGHT。收轮时链已达 **168/453 腿**（窄窗 60s 再走 2 腿，均 rc0）。注意 erdict=IN_FLIGHT 是「刚写过腿」的自锁，连发第二刀会被拒（15 分钟窗），下轮起刀前先 status。
