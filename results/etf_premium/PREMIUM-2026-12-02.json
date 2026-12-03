@@ -39,9 +39,9 @@
    "premium_pct": 0.1955,
    "band": "at-par",
    "trust": "iopv+same-day-nav",
-   "date_proof": "evidence-face-other-session",
-   "date_move_pct": -0.78,
-   "date_ambiguous_pp": null,
+   "date_proof": "label-only",
+   "date_move_pct": 0.7075,
+   "date_ambiguous_pp": 1.0,
    "over_nav_cny": 168.58,
    "iopv": 1.2785,
    "price": 1.281,
@@ -58,9 +58,9 @@
    "premium_pct": -0.1009,
    "band": "unverified",
    "trust": "iopv-only",
-   "date_proof": "evidence-face-other-session",
-   "date_move_pct": 0.0839,
-   "date_ambiguous_pp": null,
+   "date_proof": "label-only",
+   "date_move_pct": -0.4191,
+   "date_ambiguous_pp": 1.0,
    "over_nav_cny": null,
    "iopv": 1.1892,
    "price": 1.188,
@@ -77,9 +77,9 @@
    "premium_pct": 8.7079,
    "band": "unverified",
    "trust": "iopv-only",
-   "date_proof": "evidence-face-other-session",
-   "date_move_pct": -0.5702,
-   "date_ambiguous_pp": null,
+   "date_proof": "label-only",
+   "date_move_pct": 0.6257,
+   "date_ambiguous_pp": 1.0,
    "over_nav_cny": null,
    "iopv": 1.7754,
    "price": 1.93,
@@ -96,9 +96,9 @@
    "premium_pct": -1.6364,
    "band": "stretched",
    "trust": "iopv+same-day-nav",
-   "date_proof": "evidence-face-other-session",
-   "date_move_pct": 0.7214,
-   "date_ambiguous_pp": null,
+   "date_proof": "label-only",
+   "date_move_pct": -0.4476,
+   "date_ambiguous_pp": 1.0,
    "over_nav_cny": -1412.11,
    "iopv": 1.1305,
    "price": 1.112,
@@ -115,9 +115,9 @@
    "premium_pct": -0.839,
    "band": "watch",
    "trust": "iopv+same-day-nav",
-   "date_proof": "evidence-face-other-session",
-   "date_move_pct": -0.1756,
-   "date_ambiguous_pp": null,
+   "date_proof": "label-only",
+   "date_move_pct": -0.176,
+   "date_ambiguous_pp": 1.0,
    "over_nav_cny": -723.95,
    "iopv": 1.7164,
    "price": 1.702,
@@ -139,29 +139,29 @@
   "unproven": [
    {
     "symbol": "510760",
-    "date_proof": "evidence-face-other-session",
-    "move_pct": -0.78,
+    "date_proof": "label-only",
+    "move_pct": 0.7075,
     "amount_cny": 86211.3,
-    "exposure_cny": 672.45
+    "exposure_cny": 609.94
    },
    {
     "symbol": "513690",
-    "date_proof": "evidence-face-other-session",
-    "move_pct": 0.7214,
+    "date_proof": "label-only",
+    "move_pct": -0.4476,
     "amount_cny": 86291.2,
-    "exposure_cny": 622.5
+    "exposure_cny": 386.24
    },
    {
     "symbol": "159519",
-    "date_proof": "evidence-face-other-session",
-    "move_pct": -0.1756,
+    "date_proof": "label-only",
+    "move_pct": -0.176,
     "amount_cny": 86291.4,
-    "exposure_cny": 151.53
+    "exposure_cny": 151.87
    }
   ],
   "settled_by_rebase": [],
-  "exposure_cny": 1446.48,
-  "bounded_total_cny": -521.0,
+  "exposure_cny": 1148.05,
+  "bounded_total_cny": -819.43,
   "basis": "sum over priced legs only; unverified legs carry no CNY figure and are excluded, never counted as zero. A priced leg whose date is only a label adds at most |its own move| x amount to the sum -- that move is the largest difference the two candidate NAV days can carry -- so the gate certifies a saving only when even that worst case stays under the threshold."
  },
  "denominator_rebasis": {
@@ -257,15 +257,21 @@
  "date_evidence": {
   "available": true,
   "face": "results/etf_nav/source_dating.json",
-  "board_session": "2026-12-01",
-  "generated": "2026-12-02T01:06:32+0800",
+  "board_session": "2026-12-02",
+  "generated": "2026-12-02T22:54:34+0800",
   "min_move_pct": 1.0,
   "n_legs": 5,
   "by_proof": {
-   "evidence-face-other-session": 5
+   "label-only": 5
   },
   "overrules_label": [],
-  "label_only": [],
+  "label_only": [
+   "510760",
+   "512040",
+   "159655",
+   "513690",
+   "159519"
+  ],
   "rebased_onto_session": [],
   "ambiguity_charged": [
    "510760",

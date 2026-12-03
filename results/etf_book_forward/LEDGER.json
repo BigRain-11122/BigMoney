@@ -866,6 +866,32 @@
     "562060"
    ],
    "provisional": true
+  },
+  {
+   "bar": "2026-12-03",
+   "nav": 0.997453906,
+   "dd": -0.018293,
+   "cash": 0.090616,
+   "carry": 3.4591e-06,
+   "n_held": 12,
+   "filled": false,
+   "turn": 0.0,
+   "panel_fp": "d76441cfdc0cb078",
+   "panel_fp_names": [
+    "159207",
+    "159519",
+    "159655",
+    "510210",
+    "510760",
+    "511180",
+    "512040",
+    "513500",
+    "513630",
+    "513650",
+    "513690",
+    "562060"
+   ],
+   "provisional": true
   }
  ],
  "books": {
@@ -1018,11 +1044,6 @@
   }
  ],
  "runs": [
-  {
-   "ts": "2026-11-12T15:47:56+0800",
-   "new_bars": 1,
-   "last_bar": "2026-11-12"
-  },
   {
    "ts": "2026-11-12T15:58:15+0800",
    "new_bars": 0,
@@ -1217,15 +1238,20 @@
    "ts": "2026-12-03T04:43:42+0800",
    "new_bars": 0,
    "last_bar": "2026-12-02"
+  },
+  {
+   "ts": "2026-12-03T21:51:18+0800",
+   "new_bars": 1,
+   "last_bar": "2026-12-03"
   }
  ],
  "panel": {
-  "n_instruments": 1650,
+  "n_instruments": 1651,
   "flips_repaired": 169,
-  "digest": "0da5db6fb52db845",
-  "bars_named": 5293,
+  "digest": "e21e03ea3ec8fb63",
+  "bars_named": 5294,
   "first_bar": "2005-02-23",
-  "last_bar": "2026-12-02",
+  "last_bar": "2026-12-03",
   "covers": [
    "close",
    "open",
@@ -1233,10 +1259,10 @@
   ],
   "sibling_faces": {
    "priced_face": "prefixed (sh|sz<code>.csv; _dedupe prefers it)",
-   "priced_tail": "2026-12-02",
-   "bare_face_tail": "2026-12-02",
+   "priced_tail": "2026-12-03",
+   "bare_face_tail": "2026-12-03",
    "bare_face_symbols": 49,
-   "wide_face_tail": "2026-12-02",
+   "wide_face_tail": "2026-12-03",
    "wide_face_symbols": 1676,
    "priced_face_lags_bare_sessions": null
   }
@@ -1473,6 +1499,13 @@
     "filled": false,
     "book_nav": 0.9964494368,
     "excess": 0.0327353094
+   },
+   {
+    "bar": "2026-12-03",
+    "nav": 0.969796789,
+    "filled": false,
+    "book_nav": 0.997453906,
+    "excess": 0.0285184663
    }
   ],
   "rebalance_friction": {
@@ -1483,34 +1516,34 @@
   },
   "decisions": 84,
   "latest": {
-   "bar": "2026-12-02",
-   "book_nav": 0.9964494368,
-   "basket_nav": 0.9648643052,
-   "excess_pp": 3.2735
+   "bar": "2026-12-03",
+   "book_nav": 0.997453906,
+   "basket_nav": 0.969796789,
+   "excess_pp": 2.8518
   },
   "significance": {
    "available": true,
-   "bars_used": 1675,
-   "windows": "2020-01-02..2026-12-02",
-   "daily_vol_pct": 0.53589,
-   "annual_vol_pct": 8.371,
+   "bars_used": 1676,
+   "windows": "2020-01-02..2026-12-03",
+   "daily_vol_pct": 0.53582,
+   "annual_vol_pct": 8.37,
    "noise_band_pp": {
     "1m": 4.697,
-    "3m": 8.136,
-    "1y": 16.407,
-    "3y": 28.417
+    "3m": 8.135,
+    "1y": 16.405,
+    "3y": 28.414
    },
-   "noise_band_pp_at_published": 5.656,
-   "published_bars": 29,
+   "noise_band_pp_at_published": 5.752,
+   "published_bars": 30,
    "bars_needed_for_edge": {
-    "3pp/yr": 7599,
-    "5pp/yr": 2736,
+    "3pp/yr": 7597,
+    "5pp/yr": 2735,
     "10pp/yr": 684
    },
    "min_detectable_edge_pp": {
-    "1y": 16.742,
-    "3y": 9.666,
-    "5y": 7.487
+    "1y": 16.74,
+    "3y": 9.665,
+    "5y": 7.486
    },
    "power": {
     "units": {
@@ -1521,12 +1554,12 @@
     "power": 0.8,
     "alpha_two_sided": 0.05,
     "z": 2.802,
-    "annual_vol_pct": 8.371,
+    "annual_vol_pct": 8.37,
     "min_detectable_edge_pp": {
-     "6m": 33.17,
-     "1y": 23.455,
-     "2y": 16.585,
-     "3y": 13.542
+     "6m": 33.166,
+     "1y": 23.452,
+     "2y": 16.583,
+     "3y": 13.54
     },
     "years_for_80pct_power": {
      "pre-2020 measured alpha (single arm)": 133.5,
@@ -1547,7 +1580,7 @@
     "available": true,
     "read": "a spread inside these bands is not evidence either way: at 12 months this ledger can only resolve edges above its 1y band, and the two edges this book actually published need years, not months"
    },
-   "book_cagr_pct_on_same_window": 9.213,
+   "book_cagr_pct_on_same_window": 9.224,
    "read": "a spread smaller than the band at the bar count it was measured over is indistinguishable from noise; the band shrinks as sqrt(bars), not faster"
   }
  },
@@ -2161,7 +2194,7 @@
   "code": "no_pending",
   "problems": [],
   "checked": {
-   "head_bar": "2026-12-02",
+   "head_bar": "2026-12-03",
    "has_pending": false
   }
  },

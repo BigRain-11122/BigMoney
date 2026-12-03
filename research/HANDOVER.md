@@ -1,5 +1,20 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2435（2026-12-03 22:0x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no`/`r24xx` 键；本块只做「产物清单与完成状态」核对与指针，不复述轮报告正文。
+> 本块覆盖 r2421→r2435。**r1921→r2420 的正文只在轮报告行与 state 键里**（上一块停在 r1920，这一段 500 轮的快照缺口如实记录，不补写、不虚构）。
+
+**本线产物（可核）**
+
+| 产物 | 状态 |
+|---|---|
+| r2435 宽 ETF 面板解锁：`data/daily` 由 12-02 刷到 **2026-12-03（1,715/1,725）**，随后按依赖序重出 `TICKET-2026-12-03`、十个换票面 10/10 FRESH、前向账本推进、zt 四面采集；**CEO 页 ⓪ 节从「书欠 1 会话」变为「全部面都追到 2026-12-03」** | 已发布（commit 见轮报告 r2435 提交） |
+| r2435 六条 etf_book 红面按出生站重 derive（year_gate / holder_patience_pre2020 / liquidity_select / liquidity_era / derisk_rule / late_sheet_price 全 rc0 CHECK_OK）；`chain_contract_word_audit` 腿表 453→454 重算；`e97_routing` selftest 129/129 | 已发布（同上） |
+| r2434 CEO 页诚实新鲜度面：页 ⓪ 节如实打印「ETF 复合书欠 1 会话」，并把书的定价面板尾 bar 与日历参照日并列（不再把 12-02 说成 12-03） | 已发布（commit 5c470828b2） |
+| r2433 跨境（QDII）腿从权益档单独立档：三臂同格 → HELPS_ONLY_PARTIALLY（+1.02pp/年、夏普 +0.076、份量 8.6%） | 已发布（commit e1ca32fe15） |
+| 本轮全量套件：前一宿主那张 `SMOKE` 跑到 833 腿（808 过 / 25 红，红单全为面板推进后的 STALE）；修复后另起分离冒烟 `results/_smoke_r2435.out.txt`，**本轮不认领 PASS 总数** | 未完成（下轮收口） |
+| 本线未完成（如实）：①分离冒烟在飞，未收口；②`Bigmoney-LoopWatchdog` 的 S4U 翻转仍「拒绝访问」=需提权；③S6 全链（454 腿）未整跑，本轮只按 `--only` 分批跑相关族；④`data/daily` 余 10 只未到 12-03（停牌/新券，非故障） | 记于 `state-bm-c.json` 的 `round_no=2435` |
+
 ## 5x 幂等快照 · r1920（2026-11-22 06:5x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no`/`r19xx` 键；本块只做「产物清单与完成状态」核对与指针，不复述轮报告正文。
 > 本块覆盖 r1901→r1920（上一块 bm-c 快照停在 r1900；r1901-r1916 的正文只在轮报告行与 state 键里，本块不补写=如实记缺口）。

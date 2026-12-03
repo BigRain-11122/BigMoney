@@ -1,15 +1,15 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把这本书的钱按来源拆开：给跨境（QDII）腿单独立一个档，跑全池 / 去跨境 / 只跨境三臂，看这本书的钱里有多少来自海外腿",
-  "最近实物": "scripts/etf_book_crossborder_split.py（selftest 16/16）+ results/etf_book_crossborder_split.json（--check rc0）+ research/BENCH-ETF-BOOK-CROSSBORDER.md（判词 HELPS_ONLY_PARTIALLY：H1 +1.02pp 过 / H2 8.6% 不过 / H3 夏普 +0.076 过）",
-  "下个里程碑": "把这道已答的题登记进试验银行卡并让 STARVING 解冻（干净窗，窗 ≤48h）"
+  "当前活": "把 ETF 复合书的定价面板从 12-02 解锁到 12-03：先刷新 1,725 只宽面板，再按依赖顺序重出票据与十个换票面，最后让 CEO 页说清楚它读的是哪一天",
+  "最近实物": "docs/live_usage/LIVE-2026-12-03.md（⓪ 节全部面同步 2026-12-03）+ results/etf_book_order/TICKET-2026-12-03.json（as_of=2026-12-03, rows+=1）+ data/etf_premium/snap/2026-12-03.csv（1669 行）",
+  "下个里程碑": "等分离冒烟（results/_smoke_r2435.out.txt）收口并复核红项归零，窗 ≤2h；其后把 BK- 答案面与 WORK-BANK 状态对齐"
  },
- "active_lane": "engineering: ETF book faces x CEO page",
+ "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
  "activity": "r2431 bench cell answer truth",
- "activity_now": "r2431 试验场细胞答案真值面（磁盘 vs 状态词）",
- "activity_now_round": 2431,
- "agenda_starved": true,
+ "activity_now": "r2435 宽 ETF 面板解锁：data/daily 从 12-02 刷到 12-03（1715/1725），书链与 CEO 页全部追平当日收盘",
+ "activity_now_round": 2435,
+ "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 1,
  "arm_repricing": {
@@ -535,7 +535,7 @@
  "last_round_summary": "r2410: 6 ETF legs refreshed + sawtooth STALE classification + group-root 2 defects cleared + three_book_wallet parent reconciliation",
  "last_round_summary_at": "2026-11-24T11:14:31+08:00",
  "last_round_tag": "r1586",
- "last_round_ts": "2026-12-03T09:03:17+08:00",
+ "last_round_ts": "2026-12-03T21:57:10+08:00",
  "last_round_utc": "2026-12-02T20:33:49+08:00",
  "last_run": "2026-11-24 10:41:49",
  "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -1984,7 +1984,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2434,
+ "round_no": 2435,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,

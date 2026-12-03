@@ -1,63 +1,71 @@
 {
  "schema": "repo-write-contention/v1",
  "machine_id": "bm-c",
- "probed_at": "2026-12-03T19:53:15",
+ "probed_at": "2026-12-03T20:22:24",
  "lookback_min": 45.0,
  "verdict": "PEER_IDLE_ALIVE",
- "why": "2 hosts alive, none doing work (peer activity: pid 73080 idle (cpu 0.297s/3s, repo kids 0, recent writes 0)); 4 face write(s) predate this round (history, not a race), 1 inside the overlap",
+ "why": "2 hosts alive, none doing work (peer activity: pid 73080 idle (cpu 0.188s/3s, repo kids 0, recent writes 0)); 10 face write(s) predate this round (history, not a race), 3 inside the overlap",
  "hosts": [
   {
    "pid": 73080,
    "kind": "interactive",
    "started_epoch": 1796297980.1519759,
    "started": "2026-12-03T19:39:40",
-   "age_min": 13.6,
+   "age_min": 42.7,
    "exempt_from_cloud_cap": true,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
   },
   {
-   "pid": 84908,
+   "pid": 106956,
    "kind": "other",
-   "started_epoch": 1796298604.3873968,
-   "started": "2026-12-03T19:50:04",
-   "age_min": 3.2,
+   "started_epoch": 1796300411.4006195,
+   "started": "2026-12-03T20:20:11",
+   "age_min": 2.2,
    "exempt_from_cloud_cap": false,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe -y -p 无人值守执行 Bigmoney 量化公司 10 分钟自迭代一轮（2026-09-23 CEO "
   }
  ],
- "my_host_pid": 84908,
- "my_host_started": "2026-12-03T19:50:04",
+ "my_host_pid": 106956,
+ "my_host_started": "2026-12-03T20:20:11",
  "host_probe_error": null,
  "overlap_windows": [
   {
    "pair": [
     73080,
-    84908
+    106956
    ],
    "kinds": [
     "interactive",
     "other"
    ],
-   "from": "2026-12-03T19:50:04",
-   "to": "2026-12-03T19:53:15",
-   "minutes": 3.2,
-   "lo": 1796298604.3873968
+   "from": "2026-12-03T20:20:11",
+   "to": "2026-12-03T20:22:24",
+   "minutes": 2.2,
+   "lo": 1796300411.4006195
   }
  ],
  "peer_only_writes": [
+  "docs/live_usage/LIVE-2026-12-03.json",
+  "docs/live_usage/LIVE-2026-12-03.md",
+  "docs/live_usage/LIVE-latest.json",
+  "docs/live_usage/LIVE-latest.md",
   "research/BENCH-ETF-BOOK-CROSSBORDER.md",
   "results/etf_book_crossborder_split.json",
+  "results/post_review.jsonl",
+  "results/post_review/REPORT-20261203.md",
   "results/watermark.jsonl",
   "scripts/etf_book_crossborder_split.py"
  ],
  "ambiguous_writes": [
-  "research/ARBITER-BOARD.md"
+  "research/ARBITER-BOARD.md",
+  "research/QUANT-BLOCK-BOARD.md",
+  "results/quant_block_board.json"
  ],
  "peer_activity": {
   "73080": {
-   "cpu_delta_s": 0.297,
-   "cpu_total_s": 91.4,
-   "cpu_per_hour_s": 403.84,
+   "cpu_delta_s": 0.188,
+   "cpu_total_s": 232.8,
+   "cpu_per_hour_s": 326.9,
    "child_n": 8,
    "repo_descendants": [],
    "recent_peer_writes_n": 0,
@@ -66,7 +74,7 @@
  },
  "peer_activity_error": null,
  "peer_any_active": false,
- "activity_note": "peer activity: pid 73080 idle (cpu 0.297s/3s, repo kids 0, recent writes 0)",
+ "activity_note": "peer activity: pid 73080 idle (cpu 0.188s/3s, repo kids 0, recent writes 0)",
  "activity_sample_s": 3.0,
  "idle_exempt": true,
  "idle_cpu_delta_limit_s": 0.5,
@@ -85,17 +93,65 @@
   "results/cpu_fill/",
   "results/_smoke_"
  ],
- "ignored_write_count": 12,
+ "ignored_write_count": 13,
  "declared_own_patterns": [],
  "declared_own_write_count": 0,
  "declared_own_writes": [],
- "writes_scanned_files": 36850,
+ "writes_scanned_files": 36851,
  "recent_writes": [
   {
    "path": "research/ARBITER-BOARD.md",
-   "mtime": "2026-12-03T19:51:47",
-   "mtime_epoch": 1796298707.368201,
-   "bytes": 1411
+   "mtime": "2026-12-03T20:21:54",
+   "mtime_epoch": 1796300514.0089831,
+   "bytes": 1674
+  },
+  {
+   "path": "research/QUANT-BLOCK-BOARD.md",
+   "mtime": "2026-12-03T20:21:24",
+   "mtime_epoch": 1796300484.7062163,
+   "bytes": 6423
+  },
+  {
+   "path": "results/quant_block_board.json",
+   "mtime": "2026-12-03T20:21:24",
+   "mtime_epoch": 1796300484.70471,
+   "bytes": 11511
+  },
+  {
+   "path": "results/post_review/REPORT-20261203.md",
+   "mtime": "2026-12-03T20:03:52",
+   "mtime_epoch": 1796299432.4697661,
+   "bytes": 7333
+  },
+  {
+   "path": "results/post_review.jsonl",
+   "mtime": "2026-12-03T20:03:52",
+   "mtime_epoch": 1796299432.098577,
+   "bytes": 23050756
+  },
+  {
+   "path": "docs/live_usage/LIVE-latest.json",
+   "mtime": "2026-12-03T20:01:36",
+   "mtime_epoch": 1796299296.7664125,
+   "bytes": 99483
+  },
+  {
+   "path": "docs/live_usage/LIVE-latest.md",
+   "mtime": "2026-12-03T20:01:36",
+   "mtime_epoch": 1796299296.742105,
+   "bytes": 63862
+  },
+  {
+   "path": "docs/live_usage/LIVE-2026-12-03.json",
+   "mtime": "2026-12-03T20:01:36",
+   "mtime_epoch": 1796299296.7108552,
+   "bytes": 99483
+  },
+  {
+   "path": "docs/live_usage/LIVE-2026-12-03.md",
+   "mtime": "2026-12-03T20:01:36",
+   "mtime_epoch": 1796299296.6777499,
+   "bytes": 63862
   },
   {
    "path": "results/watermark.jsonl",
@@ -120,20 +176,8 @@
    "mtime": "2026-12-03T19:40:02",
    "mtime_epoch": 1796298002.655576,
    "bytes": 20300
-  },
-  {
-   "path": "research/QUANT-BLOCK-BOARD.md",
-   "mtime": "2026-12-03T19:32:28",
-   "mtime_epoch": 1796297548.572821,
-   "bytes": 6423
-  },
-  {
-   "path": "results/quant_block_board.json",
-   "mtime": "2026-12-03T19:32:28",
-   "mtime_epoch": 1796297548.5718217,
-   "bytes": 11488
   }
  ],
- "recent_write_count": 7,
+ "recent_write_count": 13,
  "advisory": "Probe only: it never blocks, kills or defers production. A round that reads CONTENTION must land new files only, never re-derive shared faces or re-run the chain (r1907). PEER_IDLE_ALIVE means the second host holds a pid but is not measurably writing this tree (r2307); --no-idle-exempt restores the old strict read."
 }
