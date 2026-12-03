@@ -1,24 +1,24 @@
 {
  "artifact": "results/etf_premium/PREMIUM-SESSION-DELTA.json",
- "evidence_cutoff": "2026-12-02",
+ "evidence_cutoff": "2026-12-03",
  "sessions": [
-  "2026-12-01",
-  "2026-12-02"
+  "2026-12-02",
+  "2026-12-03"
  ],
  "denominator": {
   "state": "same",
   "prev": {
-   "session": "2026-12-01",
+   "session": "2026-12-02",
    "rows": 5,
-   "same_session": 4,
-   "cross_session": 1,
+   "same_session": 5,
+   "cross_session": 0,
    "undated": 0,
    "readers": {
     "sina_nav_not_iopv": 5
    }
   },
   "now": {
-   "session": "2026-12-02",
+   "session": "2026-12-03",
    "rows": 5,
    "same_session": 5,
    "cross_session": 0,
@@ -30,17 +30,7 @@
   "basis": "each row carries the date of its own denominator; a rate struck against another session's NAV is not this board's premium"
  },
  "excluded": {
-  "cross_session": [
-   {
-    "symbol": "159655",
-    "prev_pct": 7.1329,
-    "now_pct": 8.7079,
-    "prev_basis": "cross_session",
-    "now_basis": "same_session",
-    "prev_nav_session": "2026-12-02",
-    "now_nav_session": "2026-12-02"
-   }
-  ],
+  "cross_session": [],
   "convention_boundary": [],
   "one_face_only": []
  },
@@ -49,83 +39,97 @@
   {
    "symbol": "159519",
    "amount_cny": 86291.4,
-   "prev_pct": -0.6179,
-   "now_pct": -0.839,
-   "delta_pp": -0.2211,
-   "prev_cny": -533.19,
-   "now_cny": -723.98,
-   "delta_cny": -190.79,
-   "prev_sheet_cny": 86273.0,
+   "prev_pct": -0.839,
+   "now_pct": -0.3831,
+   "delta_pp": 0.4559,
+   "prev_cny": -723.98,
+   "now_cny": -330.58,
+   "delta_cny": 393.4,
+   "prev_sheet_cny": 86291.4,
    "basis": "same_session",
-   "prev_nav_session": "2026-12-01",
-   "now_nav_session": "2026-12-02"
+   "prev_nav_session": "2026-12-02",
+   "now_nav_session": "2026-12-03"
+  },
+  {
+   "symbol": "159655",
+   "amount_cny": 86271.0,
+   "prev_pct": 8.7079,
+   "now_pct": 9.8185,
+   "delta_pp": 1.1106,
+   "prev_cny": 7512.39,
+   "now_cny": 8470.52,
+   "delta_cny": 958.13,
+   "prev_sheet_cny": 86271.0,
+   "basis": "same_session",
+   "prev_nav_session": "2026-12-02",
+   "now_nav_session": "2026-12-03"
   },
   {
    "symbol": "510760",
    "amount_cny": 86211.3,
-   "prev_pct": -0.0236,
-   "now_pct": 0.1955,
-   "delta_pp": 0.2191,
-   "prev_cny": -20.35,
-   "now_cny": 168.54,
-   "delta_cny": 188.89,
-   "prev_sheet_cny": 86241.6,
+   "prev_pct": 0.1955,
+   "now_pct": -0.0313,
+   "delta_pp": -0.2268,
+   "prev_cny": 168.54,
+   "now_cny": -26.98,
+   "delta_cny": -195.53,
+   "prev_sheet_cny": 86211.3,
    "basis": "same_session",
-   "prev_nav_session": "2026-12-01",
-   "now_nav_session": "2026-12-02"
+   "prev_nav_session": "2026-12-02",
+   "now_nav_session": "2026-12-03"
   },
   {
    "symbol": "512040",
    "amount_cny": 86248.8,
-   "prev_pct": -0.1256,
-   "now_pct": -0.1009,
-   "delta_pp": 0.0247,
-   "prev_cny": -108.33,
-   "now_cny": -87.03,
-   "delta_cny": 21.3,
-   "prev_sheet_cny": 86253.9,
+   "prev_pct": -0.1009,
+   "now_pct": -0.1429,
+   "delta_pp": -0.042,
+   "prev_cny": -87.03,
+   "now_cny": -123.25,
+   "delta_cny": -36.22,
+   "prev_sheet_cny": 86248.8,
    "basis": "same_session",
-   "prev_nav_session": "2026-12-01",
-   "now_nav_session": "2026-12-02"
+   "prev_nav_session": "2026-12-02",
+   "now_nav_session": "2026-12-03"
   },
   {
    "symbol": "513690",
    "amount_cny": 86291.2,
-   "prev_pct": -1.264,
-   "now_pct": -1.6364,
-   "delta_pp": -0.3724,
-   "prev_cny": -1090.72,
-   "now_cny": -1412.07,
-   "delta_cny": -321.35,
-   "prev_sheet_cny": 86232.4,
+   "prev_pct": -1.6364,
+   "now_pct": -1.3345,
+   "delta_pp": 0.3019,
+   "prev_cny": -1412.07,
+   "now_cny": -1151.56,
+   "delta_cny": 260.51,
+   "prev_sheet_cny": 86291.2,
    "basis": "same_session",
-   "prev_nav_session": "2026-12-01",
-   "now_nav_session": "2026-12-02"
+   "prev_nav_session": "2026-12-02",
+   "now_nav_session": "2026-12-03"
   }
  ],
- "verdict": "PREMIUM_FLAT",
+ "verdict": "PREMIUM_WIDENED",
  "unverifiable": [],
  "totals": {
-  "priced_amount_cny": 345042.7,
-  "prev_cny": -1752.59,
-  "now_cny": -2054.54,
-  "delta_cny": -301.95,
-  "prev_share_pct": -0.5079,
-  "now_share_pct": -0.5954,
-  "delta_share_pp": -0.0875,
+  "priced_amount_cny": 431313.7,
+  "prev_cny": 5457.85,
+  "now_cny": 6838.15,
+  "delta_cny": 1380.3,
+  "prev_share_pct": 1.2654,
+  "now_share_pct": 1.5854,
+  "delta_share_pp": 0.32,
   "note": "computed over the legs whose rates are struck against the same kind of denominator; everything else is named in `excluded` and carries no yuan"
  },
  "cross_check": {
-  "published_cny": -1967.48,
-  "recomputed_cny": -1967.51,
-  "gap_cny": -0.03,
-  "legs": 3,
+  "published_cny": -1632.4,
+  "recomputed_cny": -1632.37,
+  "gap_cny": 0.03,
+  "legs": 4,
   "ok": true
  },
  "sheets": {
-  "prev_amount_cny": 431310.9,
+  "prev_amount_cny": 431313.7,
   "now_amount_cny": 431313.7,
-  "delta_cny_on_now_sheet": -301.95,
+  "delta_cny_on_now_sheet": 1380.3,
   "note": "each rate is per unit, so both are applied to the NEWER sheet; the two faces' own totals are printed beside each other and never subtracted"
  },
  "caveats": [

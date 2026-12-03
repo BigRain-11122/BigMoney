@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-03",
  "beta_target": 0.2,
- "generated": "2026-12-03T21:10:12+08:00",
+ "generated": "2026-12-03T23:24:14+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -63,7 +63,7 @@
    "face": {
     "face": "etf_book_k_gap",
     "bar": "2026-12-03",
-    "decision_bar": "2026-12-02",
+    "decision_bar": "2026-12-03",
     "k_now": 0.431646,
     "k_rule": 0.45663,
     "dk_pp": 2.4984,
@@ -125,7 +125,7 @@
     ],
     "short_total_cny": 25114.7,
     "short_share_of_book_pct": 5.5,
-    "account_base_gap_cny": 25316.3,
+    "account_base_gap_cny": 25474.6,
     "unpriced_rows": [],
     "cheapest_next_lot": {
      "symbol": "159519",
@@ -154,7 +154,7 @@
  "k_gap": {
   "face": "etf_book_k_gap",
   "bar": "2026-12-03",
-  "decision_bar": "2026-12-02",
+  "decision_bar": "2026-12-03",
   "k_now": 0.431646,
   "k_rule": 0.45663,
   "dk_pp": 2.4984,
@@ -216,7 +216,7 @@
   ],
   "short_total_cny": 25114.7,
   "short_share_of_book_pct": 5.5,
-  "account_base_gap_cny": 25316.3,
+  "account_base_gap_cny": 25474.6,
   "unpriced_rows": [],
   "cheapest_next_lot": {
    "symbol": "159519",
@@ -283,33 +283,32 @@
  "k_now": 0.431646,
  "k_rule": 0.45663,
  "k_rule_capped_by_floor": 0.431646,
- "sizing_source": "rule",
- "sizing_reason": "no executed account to size from (base stale)",
- "base_bar": null,
+ "sizing_source": "rule_same_bar_outcome",
+ "sizing_reason": "the executed account for 2026-12-03 was written by this bar's own sheet, so it is this ticket's outcome and cannot size it",
+ "base_bar": "2026-12-03",
  "as_of": "2026-12-03",
- "base_k_executed": null,
+ "base_k_executed": 0.431155,
  "base": {
-  "status": "stale",
+  "status": "ok",
   "face": "results/etf_book_positions.json",
-  "bar": "2026-12-02",
-  "risk_book_cny": 431313.7,
-  "cash_cny": 568686.3,
+  "bar": "2026-12-03",
+  "risk_book_cny": 431155.4,
+  "cash_cny": 568844.6,
   "nav_cny": 1000000.0,
-  "k_executed": 0.431314,
+  "k_executed": 0.431155,
   "k_engine": 0.45663,
   "arrival": "declared",
   "arrival_actions": 0,
   "holdings": 5,
-  "k_gap": 0.025316,
-  "notional_gap_cny": 25316.3,
-  "sentence": "执行后的账停在 2026-12-02，本单定价 bar 是 2026-12-03：两天的账不能拿来起算",
+  "k_gap": 0.025475,
+  "notional_gap_cny": 25474.6,
   "sizing": {
    "k": 0.431646,
-   "source": "rule",
-   "account_bar": null,
-   "k_executed": null,
+   "source": "rule_same_bar_outcome",
+   "account_bar": "2026-12-03",
+   "k_executed": 0.431155,
    "capped_by_floor": true,
-   "reason": "no executed account to size from (base stale)"
+   "reason": "the executed account for 2026-12-03 was written by this bar's own sheet, so it is this ticket's outcome and cannot size it"
   }
  },
  "book_decided_at": "2026-11-11",
@@ -584,12 +583,12 @@
  "ledger": {
   "bars": 707,
   "nav": 1.45817008,
-  "rows_added": 1,
-  "engine_naive_vs_ledger": 0.0604235091,
+  "rows_added": 0,
+  "engine_naive_vs_ledger": null,
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-03 21:10:11",
+   "at": "2026-12-03 23:24:14",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -768,11 +767,11 @@
     "index": "LBL:上证指数ETF",
     "source_verdict": "GAP_IMMATERIAL",
     "today_gap_pp": 0.2405,
-    "mean_gap_pp": -19.6294,
+    "mean_gap_pp": -19.6957,
     "toll_pp": 0.16,
-    "today_excess_pp": 19.8699,
-    "window_share": 0.181,
-    "percentile": 82.63,
+    "today_excess_pp": 19.9362,
+    "window_share": 0.1756,
+    "percentile": 83.76,
     "expiry": {
      "n_episodes": 1,
      "n_completed": 0,
@@ -815,41 +814,41 @@
  },
  "swap_stack": {
   "artifact": "etf_book_swap_stack",
-  "asof": "2026-12-02",
-  "ticket": "TICKET-2026-12-02.json",
+  "asof": "2026-12-03",
+  "ticket": "TICKET-2026-12-03.json",
   "sources": {
    "swap_trigger": "results/etf_book_swap_trigger.json",
-   "order_ticket": "results/etf_book_order/TICKET-2026-12-02.json"
+   "order_ticket": "results/etf_book_order/TICKET-2026-12-03.json"
   },
   "verdict": "NOTHING_TO_NET",
   "k_ordered": 0.431646,
-  "k_after": 0.431314,
+  "k_after": 0.431155,
   "floor_k": 0.431646,
   "ceiling_k": 0.749008,
   "within_permission": true,
-  "risk_book_before_cny": 431313.7,
-  "risk_book_after_cny": 431313.7,
-  "cash_cny": 568686.3,
+  "risk_book_before_cny": 431155.4,
+  "risk_book_after_cny": 431155.4,
+  "cash_cny": 568844.6,
   "lot_residue_cny": 0.0,
   "actions": [],
   "holdings_after": [
    {
     "symbol": "159519",
-    "lots": 507,
-    "price": 1.702,
-    "amount_cny": 86291.4
+    "lots": 510,
+    "price": 1.69,
+    "amount_cny": 86190.0
    },
    {
     "symbol": "159655",
-    "lots": 447,
-    "price": 1.93,
-    "amount_cny": 86271.0
+    "lots": 441,
+    "price": 1.954,
+    "amount_cny": 86171.4
    },
    {
     "symbol": "510760",
-    "lots": 673,
-    "price": 1.281,
-    "amount_cny": 86211.3
+    "lots": 675,
+    "price": 1.278,
+    "amount_cny": 86265.0
    },
    {
     "symbol": "512040",
@@ -859,13 +858,13 @@
    },
    {
     "symbol": "513690",
-    "lots": 776,
-    "price": 1.112,
-    "amount_cny": 86291.2
+    "lots": 778,
+    "price": 1.109,
+    "amount_cny": 86280.2
    }
   ],
   "widest_name": {
-   "symbol": "159519",
+   "symbol": "513690",
    "share_of_risk_book": 0.2001
   },
   "baskets": {
@@ -898,10 +897,10 @@
  },
  "positions": {
   "artifact": "etf_book_positions",
-  "asof": "2026-12-02",
-  "ledger_bar": "2026-12-02",
-  "ticket_bar": "2026-12-02",
-  "ticket": "TICKET-2026-12-02.json",
+  "asof": "2026-12-03",
+  "ledger_bar": "2026-12-03",
+  "ticket_bar": "2026-12-03",
+  "ticket": "TICKET-2026-12-03.json",
   "sources": {
    "swap_stack": "results/etf_book_swap_stack.json",
    "ledger": "results/etf_book_positions/LEDGER.json"
@@ -914,30 +913,30 @@
   "unexplained_unpriced_rows": 0,
   "ledger_action": "kept",
   "ledger_row": {
-   "bar": "2026-12-02",
+   "bar": "2026-12-03",
    "kind": "execution",
-   "ticket": "TICKET-2026-12-02.json",
-   "k": 0.431314,
-   "risk_book_cny": 431313.7,
-   "cash_cny": 568686.3,
+   "ticket": "TICKET-2026-12-03.json",
+   "k": 0.431155,
+   "risk_book_cny": 431155.4,
+   "cash_cny": 568844.6,
    "holdings": [
     {
      "symbol": "159519",
-     "lots": 507,
-     "price": 1.702,
-     "amount_cny": 86291.4
+     "lots": 510,
+     "price": 1.69,
+     "amount_cny": 86190.0
     },
     {
      "symbol": "159655",
-     "lots": 447,
-     "price": 1.93,
-     "amount_cny": 86271.0
+     "lots": 441,
+     "price": 1.954,
+     "amount_cny": 86171.4
     },
     {
      "symbol": "510760",
-     "lots": 673,
-     "price": 1.281,
-     "amount_cny": 86211.3
+     "lots": 675,
+     "price": 1.278,
+     "amount_cny": 86265.0
     },
     {
      "symbol": "512040",
@@ -947,17 +946,17 @@
     },
     {
      "symbol": "513690",
-     "lots": 776,
-     "price": 1.112,
-     "amount_cny": 86291.2
+     "lots": 778,
+     "price": 1.109,
+     "amount_cny": 86280.2
     }
    ],
    "actions": [],
    "source_face": "results/etf_book_swap_stack.json"
   },
   "transition": {
-   "bar": "2026-12-02",
-   "from_bar": "2026-12-01",
+   "bar": "2026-12-03",
+   "from_bar": "2026-12-02",
    "actions": 0,
    "status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
    "vanished": [],
@@ -965,31 +964,26 @@
    "lots_changed": [
     {
      "symbol": "159519",
-     "expected_lots": 506,
-     "target_lots": 507
+     "expected_lots": 507,
+     "target_lots": 510
     },
     {
      "symbol": "159655",
-     "expected_lots": 450,
-     "target_lots": 447
+     "expected_lots": 447,
+     "target_lots": 441
     },
     {
      "symbol": "510760",
-     "expected_lots": 678,
-     "target_lots": 673
-    },
-    {
-     "symbol": "512040",
-     "expected_lots": 723,
-     "target_lots": 726
+     "expected_lots": 673,
+     "target_lots": 675
     },
     {
      "symbol": "513690",
-     "expected_lots": 772,
-     "target_lots": 776
+     "expected_lots": 776,
+     "target_lots": 778
     }
    ],
-   "cny_moved": 2190.9
+   "cny_moved": 2156.8
   },
   "account_row": {
    "bar": "2026-11-10",
@@ -1042,29 +1036,29 @@
    ]
   },
   "next_order_base": {
-   "bar": "2026-12-02",
+   "bar": "2026-12-03",
    "kind": "execution",
    "arrival": "declared",
    "arrival_actions": 0,
    "source": "execution_row",
-   "risk_book_cny": 431313.7,
-   "cash_cny": 568686.3,
+   "risk_book_cny": 431155.4,
+   "cash_cny": 568844.6,
    "holdings": 5,
-   "superseded_execution_bar": "2026-12-02"
+   "superseded_execution_bar": "2026-12-03"
   },
   "base_divergence": [],
   "base_divergence_total_cny": 0.0,
   "base_source": "entry_sheet",
   "entry_sheet_lots": {
-   "510760": 673,
+   "510760": 675,
    "512040": 726,
-   "159655": 447,
-   "513690": 776,
-   "159519": 507
+   "159655": 441,
+   "513690": 778,
+   "159519": 510
   },
   "accrual": {
    "status": "NO_NEW_BAR",
-   "from_bar": "2026-12-02",
+   "from_bar": "2026-12-03",
    "rows": 0,
    "written": 0,
    "kept": 0,
@@ -1076,136 +1070,59 @@
    "repo_quotes": 3780,
    "rate_latest_bar": "2026-12-02",
    "rate_latest": 1.31,
-   "valued_upto_bar": "2026-12-02"
+   "valued_upto_bar": "2026-12-03"
   },
   "accrual_rows": [],
   "settlement": {
-   "bar": "2026-12-02",
+   "bar": "2026-12-03",
    "priced": true,
-   "last_fully_priced_bar": "2026-12-02",
+   "last_fully_priced_bar": "2026-12-03",
    "missing_closes_on_bar": [],
    "blocked_bars_after_boundary": {},
    "ledger_bars_past_boundary": [],
    "reading": "every held leg printed a close on this bar"
   },
   "replay": {
-   "start_bar": "2026-11-04",
+   "start_bar": "2026-11-05",
    "bars": 20,
-   "legs_first_bar": 442860.1,
-   "legs_last_bar": 431313.7,
-   "legs_ret": -0.02607234,
-   "cash_interest_cny": 560.53,
+   "legs_first_bar": 439481.4,
+   "legs_last_bar": 431155.4,
+   "legs_ret": -0.01894506,
+   "cash_interest_cny": 539.08,
    "identity_delta_cny": 0.0,
    "identity_status": "PRICED_BAR",
    "identity_holds": true,
    "base_bar_missing_closes": [],
-   "base_bar_last_priced_day": "2026-12-02",
-   "rf_missing_bars": 0,
+   "base_bar_last_priced_day": "2026-12-03",
+   "rf_missing_bars": 1,
    "stale_bars": 0
   },
   "engine_book": {
    "tail": {
     "source": "results/etf_book_order/ledger.jsonl",
-    "bar": "2026-12-02",
-    "nav_units": 1.45809571,
+    "bar": "2026-12-03",
+    "nav_units": 1.45817008,
     "k": 0.45663,
-    "rf": 2.863e-05
+    "rf": 3.589e-05
    },
    "divergence": {
-    "book_k": 0.431314,
+    "book_k": 0.431155,
     "engine_k": 0.45663,
     "book_nav_cny": 1000000.0,
-    "k_gap": 0.025316,
-    "notional_gap_cny": 25316.0
+    "k_gap": 0.025475,
+    "notional_gap_cny": 25475.0
    }
   },
   "restatements": {
-   "bar": "2026-12-02",
-   "count": 1,
-   "records": [
-    {
-     "bar": "2026-12-02",
-     "previous_written_ts": "2026-12-02T19:57:42+08:00",
-     "written_ts": "2026-12-02T21:52:00+08:00",
-     "before": {
-      "k": null,
-      "risk_book_cny": 431561.8,
-      "cash_cny": 568709.51,
-      "lots": {
-       "159519": 506,
-       "159655": 450,
-       "510760": 678,
-       "512040": 723,
-       "513690": 772
-      }
-     },
-     "after": {
-      "k": 0.431314,
-      "risk_book_cny": 431313.7,
-      "cash_cny": 568686.3,
-      "lots": {
-       "159519": 507,
-       "159655": 447,
-       "510760": 673,
-       "512040": 726,
-       "513690": 776
-      }
-     },
-     "delta": {
-      "k": null,
-      "risk_book_cny": -248.1,
-      "cash_cny": -23.21
-     },
-     "lots_changed": [
-      {
-       "symbol": "159519",
-       "before": 506,
-       "after": 507
-      },
-      {
-       "symbol": "159655",
-       "before": 450,
-       "after": 447
-      },
-      {
-       "symbol": "510760",
-       "before": 678,
-       "after": 673
-      },
-      {
-       "symbol": "512040",
-       "before": 723,
-       "after": 726
-      },
-      {
-       "symbol": "513690",
-       "before": 772,
-       "after": 776
-      }
-     ]
-    }
-   ],
+   "bar": "2026-12-03",
+   "count": 0,
+   "records": [],
    "trail_starts_with_this_version": true,
-   "trail_covers_bar": true,
+   "trail_covers_bar": null,
    "page_block": {
     "bar": "2026-12-02",
-    "same_bar": true,
-    "lots": {
-     "159519": 507,
-     "159655": 447,
-     "510760": 673,
-     "512040": 726,
-     "513690": 776
-    },
-    "cash_cny": 568686.0
-   },
-   "page_vs_ledger_lots": [],
-   "page_vs_ledger_cash": {
-    "page": 568686.0,
-    "ledger": 568686.3,
-    "page_minus_ledger": -0.3
-   },
-   "page_vs_ledger_agree": false
+    "same_bar": false
+   }
   },
   "caveats": [
    "the reconciliation compares two documents, not two accounts: it says what the printed rows leave behind relative to the book the same face declares, and it cannot see whether the broker actually filled those lots",
@@ -1230,17 +1147,17 @@
    ]
   },
   "ticket_alignment": {
-   "episode_ticket": "TICKET-2026-12-02.json",
-   "episode_bar": "2026-12-02",
-   "latest_ticket": "TICKET-2026-12-02.json",
+   "episode_ticket": "TICKET-2026-12-03.json",
+   "episode_bar": "2026-12-03",
+   "latest_ticket": "TICKET-2026-12-03.json",
    "pinned_to_episode": true,
    "same_ticket": true,
    "reading": "本面按净额单面自己声明的那张票对账——两件事同一格，红绿才说得上"
   },
   "inputs_digest": {
-   "swap_stack": "6c2876ac93fae9f2cabe278c0683c190cc91d9ce2e481886674a1a84dc5af5e9",
-   "swap_units": "69527157499ea7c48097fe2a57d170331a393fa7d45554d2900bc1cab79f3114",
-   "ledger": "c0e4da357070822bbc3a35e69340c53a5231efd3cc499701cd99f563b1148d25"
+   "swap_stack": "f0e9cfac69b6a3586b10b6d2d6a56a7808fca1ad036eed4c4364f87dacbf421f",
+   "swap_units": "aa24f388dca7127b72957794e6bfd2f2a789cce84ed7b01ad27a8066bff7b8eb",
+   "ledger": "f8f5811411479d8d5c5cd87eacc4b55a7eddfc174bbdeb16e8c2b0e8595e176b"
   }
  },
  "exec_delta": {
@@ -1346,7 +1263,7 @@
   "target_total_cny": 431155.4,
   "current_total_cny": 392404.9,
   "target_source": "entry_sheet",
-  "target_note": "换票面是 2026-12-02 的、本单是 2026-12-03 的——两本不同 bar 不能相减，本节按入场表算",
+  "target_note": null,
   "swap_bought": [],
   "entry_sheet_moved": {},
   "entry_rows": 5,
@@ -1363,7 +1280,7 @@
    "bar": "2026-11-10",
    "kind": "execution",
    "source": "book_before_declaration",
-   "declared_bar": "2026-12-02"
+   "declared_bar": "2026-12-03"
   },
   "book_window": {
    "from_bar": "2026-11-10",
@@ -1372,8 +1289,8 @@
    "calendar_days": 23
   },
   "declaration": {
-   "bar": "2026-12-02",
-   "from_bar": "2026-12-01",
+   "bar": "2026-12-03",
+   "from_bar": "2026-12-02",
    "actions": 0,
    "status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
    "vanished": [],
@@ -1381,31 +1298,26 @@
    "lots_changed": [
     {
      "symbol": "159519",
-     "expected_lots": 506,
-     "target_lots": 507
+     "expected_lots": 507,
+     "target_lots": 510
     },
     {
      "symbol": "159655",
-     "expected_lots": 450,
-     "target_lots": 447
+     "expected_lots": 447,
+     "target_lots": 441
     },
     {
      "symbol": "510760",
-     "expected_lots": 678,
-     "target_lots": 673
-    },
-    {
-     "symbol": "512040",
-     "expected_lots": 723,
-     "target_lots": 726
+     "expected_lots": 673,
+     "target_lots": 675
     },
     {
      "symbol": "513690",
-     "expected_lots": 772,
-     "target_lots": 776
+     "expected_lots": 776,
+     "target_lots": 778
     }
    ],
-   "cny_moved": 2190.9
+   "cny_moved": 2156.8
   },
   "row_unexplained": null,
   "mark": {
@@ -1424,7 +1336,7 @@
    "note": "账上那本按 2026-11-10 的价、票面按 2026-12-03 的价：保留腿重估的差额单列，不并进现金对账"
   },
   "cash_recon_ex_mark_cny": 0.0,
-  "ledger_row_risk_book_cny": 431313.7,
+  "ledger_row_risk_book_cny": 431155.4,
   "unpriced_rows": [],
   "current_rows": 4,
   "target_rows": 5,
@@ -1440,22 +1352,16 @@
    "512040"
   ],
   "turnover_share_of_book_pct": 170.73,
-  "positions_source": "ticket_embedded",
-  "positions_live": {
-   "asof": "2026-12-02",
-   "ticket_bar": "2026-12-02",
-   "ledger_bar": "2026-12-02",
-   "wanted": "2026-12-03"
-  }
+  "positions_source": "face@2026-12-03"
  },
  "swap_toll": {
   "artifact": "etf_book_swap_toll",
   "bar": "2026-12-03",
-  "verdict": "CANNOT_PRICE",
+  "verdict": "NO_SWAP_ON_THIS_BAR",
   "rows": [],
   "totals": {},
-  "sentence": "这一问答不了：净额单面停在 2026-12-02、这张单是 2026-12-03：两个 bar 的数不能相减（r1516 律）。",
-  "refused": "净额单面停在 2026-12-02、这张单是 2026-12-03：两个 bar 的数不能相减（r1516 律）",
+  "sentence": "这一单没有换票动作，所以没有「换回来」的过路费可报（不是 0 元：没有动作就没有第二个交易）。",
+  "refused": null,
   "sources": {
    "swap_stack": "results/etf_book_swap_stack.json",
    "swap_trigger": "results/etf_book_swap_trigger.json"
@@ -1464,36 +1370,68 @@
    "the exit toll is contingent: a standing gap (WINDOW_ALWAYS_OPEN) means the desk may never trade back, so the second exchange is a price on a decision, not a charge already incurred",
    "both halves are priced on the same close and the same notional: intraday execution moves the proceeds and the lots, and a re-widened gap moves the notional, not the bp",
    "fees and tracking difference between the two tickers are not modelled; cost_bp_per_side is the trigger's own constant, imported here rather than restated"
-  ]
+  ],
+  "cost_bp_per_side": 8.0,
+  "started_from": "2026-12-03"
  },
  "toll_scope": {
   "artifact": "etf_book_toll_scope",
   "bar": "2026-12-03",
-  "verdict": null,
-  "scopes": [],
+  "verdict": "NO_SWAP_ON_THIS_BAR",
+  "scopes": [
+   {
+    "name": "entry",
+    "sides": 2,
+    "pp": 0.16,
+    "question": "换进去那一笔付了多少",
+    "decision_use": "SUNK: paid on the execution bar, unchanged by anything decided today",
+    "cny_per_100k": 160.0
+   },
+   {
+    "name": "exit",
+    "sides": 2,
+    "pp": 0.16,
+    "question": "今天换回来还要付多少",
+    "decision_use": "INCREMENTAL: this is the threshold a 'act again?' decision may use",
+    "cny_per_100k": 160.0
+   },
+   {
+    "name": "trip",
+    "sides": 4,
+    "pp": 0.32,
+    "question": "一来一回总共多少",
+    "decision_use": "CUMULATIVE: answers 'did the discount pay for the whole manoeuvre'",
+    "cny_per_100k": 320.0
+   }
+  ],
   "rows": [],
   "totals": {},
   "convergence": {},
   "label_audit": {},
   "reproduction": {},
-  "decision": {},
-  "refused": [
-   "the toll face itself refused (CANNOT_PRICE): a scope on an unpriced toll is a scope on a guess"
+  "decision": {
+   "threshold_scope": "exit",
+   "threshold_pp": 0.16,
+   "why": "only the exit toll moves with 'do I unwind today'; the entry toll is already paid whether this desk acts or not"
+  },
+  "refused": [],
+  "caveats": [
+   "今日票面无需换仓：没有进/出两侧，过路费不适用（不是算不出来）"
   ],
-  "caveats": [],
   "sources": {},
   "evidence_cutoff": "2026-12-03",
-  "sentence": "这一问答不了：三个范围都没有可读的数。"
+  "sentence": "今日票面无需换仓，过路费不适用（不是算不出来）。范围表照常成立：进 0.16pp（已付、沉没）、出 0.16pp（今天再动才付）、一来一回 0.32pp；没有买卖两侧，任何「本次换手花了多少」都无从谈起。",
+  "cost_bp_per_side": 8.0
  },
  "swap_convergence": {
   "artifact": "etf_book_swap_convergence",
   "bar": "2026-12-03",
   "evidence_cutoff": "2026-12-03",
-  "verdict": "CANNOT_MEASURE",
+  "verdict": "NOTHING_MEASURED",
   "pairs": [],
   "totals": {},
-  "sentence": "这一问答不了：净额单面停在 2026-12-02、这张单是 2026-12-03：两个 bar 的数不能相减（r1516 律）。",
-  "refused": "净额单面停在 2026-12-02、这张单是 2026-12-03：两个 bar 的数不能相减（r1516 律）",
+  "sentence": "这一单没有可测量的换票：换出的票没有历史价差路径，或者可比较的样本太少——这不是「不赚钱」的结论。",
+  "refused": null,
   "horizons": [
    1,
    5,
@@ -1514,7 +1452,14 @@
    "the reconstruction inherits the sibling-gap face's single IOPV anchor; a premium base that shifted between the two tickers would move the level, not the change"
   ],
   "cost_bp_per_side": 8.0,
-  "toll_pp": 0.32
+  "toll_pp": 0.32,
+  "skipped": [
+   {
+    "leg_symbol": "510760",
+    "sibling_symbol": "510210",
+    "why": "这张单没有换出这只票"
+   }
+  ]
  },
  "swap_effect": {
   "artifact": "etf_book_swap_effect",
@@ -1523,10 +1468,16 @@
   "verdict": "CANNOT_PAIR",
   "rows": [],
   "unpaired": [],
-  "totals": {},
-  "sentence": "这一问答不了：净额单面停在 2026-12-02、收敛面停在 2026-12-03、这张单是 2026-12-03：不同 bar 的数不能并列。",
+  "totals": {
+   "level_cny": null,
+   "path_cny": null,
+   "combined_cny": null,
+   "priced_legs": 0,
+   "why_not_added": "水平效应是「折扣有多宽」，路径效应是「折扣有没有被收回」——同一根价差的两种读法；相加＝把折扣算两遍，相减＝拿大小比频率。本面故意不提供合计值。"
+  },
+  "sentence": "这一单没有可以并列的换票：两张面没有共同的票——这不是「不赚钱」的结论。",
   "sum_refused": "水平效应是「折扣有多宽」，路径效应是「折扣有没有被收回」——同一根价差的两种读法；相加＝把折扣算两遍，相减＝拿大小比频率。本面故意不提供合计值。",
-  "refused": "净额单面停在 2026-12-02、收敛面停在 2026-12-03、这张单是 2026-12-03：不同 bar 的数不能并列",
+  "refused": null,
   "reference_horizon": 20,
   "sources": {
    "swap_stack": "results/etf_book_swap_stack.json",
@@ -1560,7 +1511,7 @@
    "why": "",
    "grid_constant_source": "import"
   },
-  "sentence": "这一问答不了：并列面停在 2026-12-03、净额单面停在 2026-12-02、这张单是 2026-12-03：不同 bar 的份数不能并列。",
+  "sentence": "这一问答不了：净额单里找不到唯一的一条买入腿：折扣买到了多少份读不出来。",
   "lot_shares": 100,
   "realised_booked_cny": null,
   "not_realised": "折扣是「同一笔钱多买到多少份」，不是卖掉的那部分收入的差——它只有在这些份被卖出、且价差已经收窄时才变成现金；在那之前把它记成已实现收益，等于把份额当成钱。",
@@ -1578,11 +1529,11 @@
    "a lot is the smallest thing a ticket can trade, so the discount is only realisable in whole lots; the residue shares are named and priced apart",
    "the size is a subset of the position the ledger holds; it is not a second holding and it is not added to NAV"
   ],
-  "refused": "并列面停在 2026-12-03、净额单面停在 2026-12-02、这张单是 2026-12-03：不同 bar 的份数不能并列"
+  "refused": "净额单里找不到唯一的一条买入腿：折扣买到了多少份读不出来"
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-03T21:10:12",
+  "generated": "2026-12-03T23:24:14",
   "evidence_cutoff": "2026-12-02",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1680,12 +1631,18 @@
   "artifact": "etf_book_swap_track",
   "bar": "2026-12-03",
   "evidence_cutoff": "2026-12-03",
-  "verdict": "CANNOT_MEASURE",
+  "verdict": "NOTHING_MEASURED",
   "rows": [],
-  "skipped": [],
+  "skipped": [
+   {
+    "leg_symbol": "510760",
+    "sibling_symbol": "510210",
+    "why": "这张单没有换出这只票：它的漂移不是这笔交易的成本"
+   }
+  ],
   "merge": null,
-  "sentence": "这一问答不了：净额单面停在 2026-12-02、这张单是 2026-12-03：不同 bar 的两条腿不能并排。",
-  "refused": "净额单面停在 2026-12-02、这张单是 2026-12-03：不同 bar 的两条腿不能并排",
+  "sentence": "这一单印出的动作没有换出任何一只票（1 对候选里 1 只没有换出），所以没有成本可量——这不是「跟踪差为零」的结论。",
+  "refused": null,
   "bars_per_year": 244.0,
   "power_z": 2.802,
   "vr_horizons": [
@@ -1710,11 +1667,20 @@
    "the noise is scaled on the 120-session variance ratio because the relative price mean reverts; the iid figure beside it is an upper bound, and neither is a forecast -- beyond 120 sessions this sample cannot estimate the ratio at all",
    "an unmeasurable leg is refused with a reason, never scored as zero drift and never scored as zero noise (r1230 family)",
    "the concentration block prices the DIFFERENCE between one fund and two; it says nothing about either fund's tracking against its index, which needs NAV"
-  ]
+  ],
+  "anchor_session": "2026-12-03",
+  "anchor_behind_bar": false,
+  "nothing_measured": {
+   "reason": "NOTHING_SWAPPED",
+   "pairs": 1,
+   "swapped": -1,
+   "skipped": 1,
+   "rows": 0
+  }
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-03T21:10:24",
+  "generated": "2026-12-03T23:24:14",
   "evidence_cutoff": "2026-12-03",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -1754,85 +1720,77 @@
     "producer": "scripts/etf_book_swap_stack.py",
     "face": "results/etf_book_swap_stack.json",
     "field": "asof",
-    "bar": "2026-12-02",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-03 close"
+    "bar": "2026-12-03",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-03 close"
    },
    {
     "leg": "swap_toll",
     "producer": "scripts/etf_book_swap_toll.py",
     "face": "results/etf_book_swap_toll.json",
     "field": "bar",
-    "bar": "2026-12-02",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-03 close"
+    "bar": "2026-12-03",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-03 close"
    },
    {
     "leg": "toll_scope",
     "producer": "scripts/etf_book_toll_scope.py",
     "face": "results/etf_book_toll_scope.json",
     "field": "bar",
-    "bar": "2026-12-02",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-03 close"
+    "bar": "2026-12-03",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-03 close"
    },
    {
     "leg": "swap_convergence",
     "producer": "scripts/etf_book_swap_convergence.py",
     "face": "results/etf_book_swap_convergence.json",
     "field": "bar",
-    "bar": "2026-12-02",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-03 close"
+    "bar": "2026-12-03",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-03 close"
    },
    {
     "leg": "swap_effect",
     "producer": "scripts/etf_book_swap_effect.py",
     "face": "results/etf_book_swap_effect.json",
     "field": "bar",
-    "bar": "2026-12-02",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-03 close"
+    "bar": "2026-12-03",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-03 close"
    },
    {
     "leg": "swap_units",
     "producer": "scripts/etf_book_swap_units.py",
     "face": "results/etf_book_swap_units.json",
     "field": "bar",
-    "bar": "2026-12-02",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-03 close"
+    "bar": "2026-12-03",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-03 close"
    },
    {
     "leg": "swap_track",
     "producer": "scripts/etf_book_swap_track.py",
     "face": "results/etf_book_swap_track.json",
     "field": "bar",
-    "bar": "2026-12-02",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-03 close"
+    "bar": "2026-12-03",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-03 close"
    }
   ],
   "n_legs": 10,
-  "stale_legs": [
-   "swap_stack",
-   "swap_toll",
-   "toll_scope",
-   "swap_convergence",
-   "swap_effect",
-   "swap_units",
-   "swap_track"
-  ],
+  "stale_legs": [],
   "inconsistent_legs": [],
-  "verdict": "STALE",
-  "sentence": "STALE: 7 of 10 faces are older than the 2026-12-03 close -- worst swap_stack on 2026-12-02 (1 session(s) behind the 2026-12-03 close).",
+  "verdict": "FRESH",
+  "sentence": "Every one of the 10 faces in the swap section is on the 2026-12-03 close.",
   "caveats": [
    "The bar-to-be comes from the official exchange calendar, never from this chain's own panels: a panel cannot say which session should already be printed (r1286).",
    "A face AHEAD of the calendar is not stale -- its producer would not make it true, so the chain must keep it red instead of paying a refresh (r1345).",
@@ -1841,21 +1799,21 @@
  },
  "premium_roads": {
   "status": "produced",
-  "face_asof": "2026-12-02",
-  "stale": true,
+  "face_asof": "2026-12-03",
+  "stale": false,
   "verdict": "NO_PROVEN_SWAP_LEG",
   "legs": [
    {
     "symbol": "159655",
     "class": "crossborder",
-    "amount_cny": 86271.0,
-    "premium_pct": 8.707897,
-    "premium_cny": 7512.39,
-    "leg_score": 0.422988,
+    "amount_cny": 86171.4,
+    "premium_pct": 9.818468,
+    "premium_cny": 8460.71,
+    "leg_score": 0.312997,
     "verdict": "STRETCHED_ON_UNPROVEN_NAV",
     "annual_ruler": "SWAP",
     "rulers_disagree": false,
-    "note": "nothing proves this leg's denominator is the session's NAV -- so the 7512 CNY premium and the 1% convergence below are arithmetic on an unproven denominator, and this face does not swap on them",
+    "note": "its NAV sits on the previous close, not on this session's path -- so the 8461 CNY premium and the 2% convergence below are arithmetic on an unproven denominator, and this face does not swap on them",
     "roads": [
      {
       "road": "A_buy_as_printed",
@@ -1868,33 +1826,33 @@
       "breakeven_convergence_p": null,
       "floor_convergence_p": null,
       "twin": null,
-      "note": "baseline: pay 7512 CNY of premium once, substitute nothing, so there is neither a saving nor a give-up to compare"
+      "note": "baseline: pay 8461 CNY of premium once, substitute nothing, so there is neither a saving nor a give-up to compare"
      },
      {
       "road": "B_same_market_twin",
       "label": "B 换同市场孪生",
-      "saving_cny_once": 8080.85,
-      "giveup_cny_per_window": 105.28,
-      "giveup_pp_per_year": 1.5377,
-      "breakeven_tenure_windows": 76.753,
-      "breakeven_tenure_years": 6.0915,
-      "breakeven_convergence_p": 0.013029,
+      "saving_cny_once": 6869.82,
+      "giveup_cny_per_window": 129.24,
+      "giveup_pp_per_year": 1.8898,
+      "breakeven_tenure_windows": 53.155,
+      "breakeven_tenure_years": 4.2187,
+      "breakeven_convergence_p": 0.018813,
       "floor_convergence_p": 0.5,
       "twin": "159502",
-      "note": "the swap pays for itself if the premium gap closes by more than 1.3% before exit; it takes 76.8 windows of give-up to eat the whole saving"
+      "note": "the swap pays for itself if the premium gap closes by more than 1.9% before exit; it takes 53.2 windows of give-up to eat the whole saving"
      },
      {
       "road": "C_drop_to_cash",
       "label": "C 落现金腿",
-      "saving_cny_once": 7512.39,
-      "giveup_cny_per_window": 260.73,
+      "saving_cny_once": 8460.71,
+      "giveup_cny_per_window": 169.41,
       "giveup_pp_per_year": null,
-      "breakeven_tenure_windows": 28.813,
-      "breakeven_tenure_years": 2.2867,
-      "breakeven_convergence_p": 0.034707,
+      "breakeven_tenure_windows": 49.941,
+      "breakeven_tenure_years": 3.9636,
+      "breakeven_convergence_p": 0.020023,
       "floor_convergence_p": 0.5,
       "twin": null,
-      "note": "the swap pays for itself if the premium gap closes by more than 3.5% before exit; it takes 28.8 windows of give-up to eat the whole saving"
+      "note": "the swap pays for itself if the premium gap closes by more than 2.0% before exit; it takes 49.9 windows of give-up to eat the whole saving"
      }
     ]
    }
@@ -1902,19 +1860,19 @@
   "unstretched": [
    {
     "symbol": "510760",
-    "premium_pct": 0.195542
+    "premium_pct": -0.031289
    },
    {
     "symbol": "512040",
-    "premium_pct": -0.100908
+    "premium_pct": -0.142893
    },
    {
     "symbol": "513690",
-    "premium_pct": -1.636444
+    "premium_pct": -1.33452
    },
    {
     "symbol": "159519",
-    "premium_pct": -0.838965
+    "premium_pct": -0.383142
    }
   ],
   "tenure": {
@@ -1946,15 +1904,15 @@
    "vol": 0.089
   },
   "width_effect": {
-   "vol": {
-    "ticket_width_cagr": 0.1106,
-    "card_width_cagr": 0.1195,
-    "pp": 0.89
-   },
    "beta": {
     "ticket_width_cagr": 0.1058,
     "card_width_cagr": 0.0948,
     "pp": -1.1
+   },
+   "vol": {
+    "ticket_width_cagr": 0.1106,
+    "card_width_cagr": 0.1195,
+    "pp": 0.89
    }
   },
   "rules_differ": true,
@@ -2366,57 +2324,57 @@
  },
  "admission": {
   "phase": {
-   "state": "REFUSED_AT_SOME_PHASE",
+   "state": "ADMIT_AT_EVERY_PHASE",
    "phases": 5,
-   "admit": 4,
-   "deny": 1,
+   "admit": 5,
+   "deny": 0,
    "insufficient": 0,
-   "spread_S1": 1.0559,
-   "spread_S1_margin": 0.4859,
+   "spread_S1": 1.0514,
+   "spread_S1_margin": 0.48,
    "spread_state": "UNADJUDICABLE_PHASE",
    "weakest_phase": "2020-01-22",
-   "evidence_cutoff": "2026-12-02",
-   "asof": "2026-12-02T19:53:34+08:00",
+   "evidence_cutoff": "2026-12-03",
+   "asof": "2026-12-03T22:34:28+08:00",
    "path": "results/etf_book_phase_admission.json"
   },
   "block": {
    "state": "REFUSED_AT_SOME_PHASE",
    "starts": 25,
-   "admit": 22,
-   "deny": 3,
+   "admit": 23,
+   "deny": 2,
    "insufficient": 0,
    "S1": {
     "line": 0.7,
-    "min": 0.5261,
-    "median": 1.5642,
-    "max": 1.8719,
-    "spread": 1.3458,
-    "neighbour_jump_median": 0.1934,
-    "refusals": 3,
+    "min": 0.52,
+    "median": 1.5567,
+    "max": 1.8673,
+    "spread": 1.3473,
+    "neighbour_jump_median": 0.1966,
+    "refusals": 2,
     "closest": {
-     "start": "2020-01-22",
-     "distance": 0.0027,
+     "start": "2020-01-20",
+     "distance": 0.0804,
      "inside": true
     },
     "worst": {
      "start": "2020-01-17",
-     "distance": 0.1739,
+     "distance": 0.18,
      "inside": true
     },
     "any_outside_noise": false,
-    "sentence": "the closest refusal (2020-01-22) sits 0.0027 from the 0.70 line and the worst (2020-01-17) sits 0.1739 away, while moving the start by one bar moves this ruler by a median of 0.1934: the closest refusal lies inside the grid's resolution and the worst one lies inside"
+    "sentence": "the closest refusal (2020-01-20) sits 0.0804 from the 0.70 line and the worst (2020-01-17) sits 0.1800 away, while moving the start by one bar moves this ruler by a median of 0.1966: the closest refusal lies inside the grid's resolution and the worst one lies inside"
    },
    "A1": {
     "line": 6.0,
     "min": 4.09,
     "median": 11.18,
-    "max": 13.3,
-    "spread": 9.21,
-    "neighbour_jump_median": 0.95,
+    "max": 13.31,
+    "spread": 9.22,
+    "neighbour_jump_median": 0.945,
     "refusals": 2,
     "closest": {
      "start": "2020-01-17",
-     "distance": 0.51,
+     "distance": 0.54,
      "inside": true
     },
     "worst": {
@@ -2425,10 +2383,10 @@
      "inside": false
     },
     "any_outside_noise": true,
-    "sentence": "the closest refusal (2020-01-17) sits 0.5100 from the 6.00 line and the worst (2020-01-20) sits 1.9100 away, while moving the start by one bar moves this ruler by a median of 0.9500: the closest refusal lies inside the grid's resolution and the worst one lies outside"
+    "sentence": "the closest refusal (2020-01-17) sits 0.5400 from the 6.00 line and the worst (2020-01-20) sits 1.9100 away, while moving the start by one bar moves this ruler by a median of 0.9450: the closest refusal lies inside the grid's resolution and the worst one lies outside"
    },
-   "evidence_cutoff": "2026-12-02",
-   "asof": "2026-12-02T19:54:39+08:00",
+   "evidence_cutoff": "2026-12-03",
+   "asof": "2026-12-03T22:35:45+08:00",
    "path": "results/etf_book_start_grid.json"
   },
   "years": {
@@ -2441,21 +2399,21 @@
    "last": "2025-01-01",
    "S1": {
     "unit": "sharpe",
-    "one_year_step_median": 0.2039,
-    "one_bar_step_median": 0.1934,
-    "years_per_bar_step": 1.05,
+    "one_year_step_median": 0.1985,
+    "one_bar_step_median": 0.1966,
+    "years_per_bar_step": 1.01,
     "bar_step_source": "results/etf_book_start_grid.json",
     "readable": true,
-    "sentence": "moving the start by one year moves this ruler by 0.2039 (sharpe), one bar by 0.1934: a year of start is worth 1.05 bar-steps"
+    "sentence": "moving the start by one year moves this ruler by 0.1985 (sharpe), one bar by 0.1966: a year of start is worth 1.01 bar-steps"
    },
    "A1": {
     "unit": "pp",
-    "one_year_step_median": 1.53,
-    "one_bar_step_median": 0.95,
-    "years_per_bar_step": 1.61,
+    "one_year_step_median": 1.535,
+    "one_bar_step_median": 0.945,
+    "years_per_bar_step": 1.62,
     "bar_step_source": "results/etf_book_start_grid.json",
     "readable": true,
-    "sentence": "moving the start by one year moves this ruler by 1.5300 (pp), one bar by 0.9500: a year of start is worth 1.61 bar-steps"
+    "sentence": "moving the start by one year moves this ruler by 1.5350 (pp), one bar by 0.9450: a year of start is worth 1.62 bar-steps"
    },
    "eras": [
     {
@@ -2474,7 +2432,7 @@
      "sharpe": 0.623,
      "maxdd_pct": -14.49,
      "has_partial_year": false,
-     "share_of_sum": 0.1325
+     "share_of_sum": 0.1323
     },
     {
      "era": "2018-2020",
@@ -2492,7 +2450,7 @@
      "sharpe": 0.765,
      "maxdd_pct": -16.06,
      "has_partial_year": false,
-     "share_of_sum": 0.212
+     "share_of_sum": 0.2118
     },
     {
      "era": "2021-2023",
@@ -2510,7 +2468,7 @@
      "sharpe": 0.969,
      "maxdd_pct": -9.35,
      "has_partial_year": false,
-     "share_of_sum": 0.2304
+     "share_of_sum": 0.2302
     },
     {
      "era": "2024-2026",
@@ -2519,22 +2477,22 @@
       2025,
       2026
      ],
-     "net_pct_sum": 50.3269,
+     "net_pct_sum": 50.4427,
      "positive_years": 3,
-     "worst_year_pct": 1.1287,
+     "worst_year_pct": 1.2445,
      "best_year_pct": 31.1478,
-     "bars": 706,
-     "cagr_pct": 16.61,
-     "sharpe": 1.659,
+     "bars": 707,
+     "cagr_pct": 16.64,
+     "sharpe": 1.662,
      "maxdd_pct": -9.64,
      "has_partial_year": true,
-     "share_of_sum": 0.4252
+     "share_of_sum": 0.4257
     }
    ],
    "money_base": "2015-01-01",
    "oos_start": "2024-01-01",
-   "evidence_cutoff": "2026-12-02",
-   "asof": "2026-12-02T19:55:35+08:00",
+   "evidence_cutoff": "2026-12-03",
+   "asof": "2026-12-03T23:21:30+08:00",
    "path": "results/etf_book_era_grid.json"
   },
   "capacity_by_year": {
@@ -2542,9 +2500,9 @@
    "lens": "1M",
    "line_pct": 1.0,
    "latest": {
-    "bar": "2026-12-02",
-    "reading_pct": 0.2137,
-    "capacity_cny": 4678791.78,
+    "bar": "2026-12-03",
+    "reading_pct": 0.2157,
+    "capacity_cny": 4635510.54,
     "admits": true,
     "binding": "510980"
    },
@@ -2555,7 +2513,7 @@
    },
    "first_admit_year": 2016,
    "last_refuse_year": 2015,
-   "capacity_multiple": 7.77,
+   "capacity_multiple": 7.69,
    "capacity_multiple_years": [
     2015,
     2026
@@ -2563,25 +2521,25 @@
    "n_years_measured": 11,
    "n_admit": 10,
    "reproduces_published": true,
-   "evidence_cutoff": "2026-12-02",
-   "asof": "2026-12-03T05:12:45",
+   "evidence_cutoff": "2026-12-03",
+   "asof": "2026-12-03T22:33:28",
    "path": "results/etf_book_era_capacity.json"
   }
  },
  "carry_split": {
   "artifact": "results/etf_book_return_regime.json",
-  "artifact_sha16": "2b37784c8b792c5a",
-  "evidence_cutoff": "2026-12-02",
+  "artifact_sha16": "ed9443f08808f851",
+  "evidence_cutoff": "2026-12-03",
   "beta": 0.2,
   "beta_requested": 0.2,
-  "observed_pct": 12.11,
+  "observed_pct": 12.1,
   "flat_today_pct": 11.89,
-  "zero_pct": 11.07,
+  "zero_pct": 11.06,
   "carry_pp": 1.04,
-  "flat_rate_cost_pp": 0.22,
+  "flat_rate_cost_pp": 0.21,
   "carry_share_pct": 8.6,
-  "pp_per_100bp": 0.333,
-  "cash_share": 0.5656,
+  "pp_per_100bp": 0.318,
+  "cash_share": 0.5655,
   "rate_today_pct": 1.31,
   "rate_today_date": "2026-12-02",
   "rate_observed_pct": 1.9712,
@@ -2741,21 +2699,21 @@
   "bars_withdrawn": [
    "2026-11-02"
   ],
-  "bars_published": 29
+  "bars_published": 30
  },
  "bets": {
   "status": "ok",
   "verdict": "TWOISH_BETS",
-  "sentence": "5 tickers (widest 20.0%) span 2.2 independent directions, not 5 (median pairwise correlation 0.55); the variance is still split fairly evenly across 5.0 equivalent names (5.0 under inverse-volatility weights), and the widest single name 159655 carries 21% of it",
-  "effective_bets": 2.242165937218292,
-  "risk_split": 4.989596336550159,
+  "sentence": "5 tickers (widest 20.0%) span 2.3 independent directions, not 5 (median pairwise correlation 0.54); the variance is still split fairly evenly across 5.0 equivalent names (5.0 under inverse-volatility weights), and the widest single name 159519 carries 21% of it",
+  "effective_bets": 2.273771199089651,
+  "risk_split": 4.9919627409151355,
   "nominal_bets": 4.999999999999999,
-  "evidence_cutoff": "2026-12-02"
+  "evidence_cutoff": "2026-12-03"
  },
  "concentration": {
   "status": "ok",
-  "sentence": "前三名只占毛收益 22.4%（第一 黄金ETF博时 7.5%）；删掉这三只年化 -2.24pp；删掉整条 commodity 袖（42 只）年化 -3.91pp、回撤 -10.9pp（判 BROAD|SURVIVES_WITHOUT_TOP3）",
-  "evidence_cutoff": "2026-12-02",
+  "sentence": "前三名只占毛收益 22.3%（第一 黄金ETF博时 7.5%）；删掉这三只年化 -2.23pp；删掉整条 commodity 袖（42 只）年化 -3.90pp、回撤 -10.9pp（判 BROAD|SURVIVES_WITHOUT_TOP3）",
+  "evidence_cutoff": "2026-12-03",
   "verdict": "BROAD|SURVIVES_WITHOUT_TOP3"
  },
  "caveats": [
@@ -2763,10 +2721,10 @@
   "ticket prices are closes; no impact cost, no limit-move guard",
   "GC001 single tenor, rolling assumed cost-free",
   "k revised every 20 bars so delivered beta still wanders",
-  "5 tickers (widest 20.0%) span 2.2 independent directions, not 5 (median pairwise correlation 0.55); the variance is still split fairly evenly across 5.0 equivalent names (5.0 under inverse-volatility weights), and the widest single name 159655 carries 21% of it (measured on the 2026-12-02 bar)",
-  "前三名只占毛收益 22.4%（第一 黄金ETF博时 7.5%）；删掉这三只年化 -2.24pp；删掉整条 commodity 袖（42 只）年化 -3.91pp、回撤 -10.9pp（判 BROAD|SURVIVES_WITHOUT_TOP3） (measured on the 2026-12-02 bar)",
+  "5 tickers (widest 20.0%) span 2.3 independent directions, not 5 (median pairwise correlation 0.54); the variance is still split fairly evenly across 5.0 equivalent names (5.0 under inverse-volatility weights), and the widest single name 159519 carries 21% of it",
+  "前三名只占毛收益 22.3%（第一 黄金ETF博时 7.5%）；删掉这三只年化 -2.23pp；删掉整条 commodity 袖（42 只）年化 -3.90pp、回撤 -10.9pp（判 BROAD|SURVIVES_WITHOUT_TOP3）",
   "exploratory: no preregistration, no verdict, no ledger booking",
-  "sizing base: the executed account is stale, so this sheet sizes off the rule's k=0.456630 -- the account it describes is not the account the desk holds",
+  "sizing base: the rule's k=0.456630 -- the executed account for 2026-12-03 is this sheet's own outcome (k=0.431155), so it cannot size it",
   "this ticket is the 5-name aggressive end of the book; the production card runs 12 names -- see width_disclosure"
  ],
  "premium": {
@@ -2787,11 +2745,11 @@
     "price_session": "2026-12-02",
     "counted": true,
     "verdict": "LAG_DOMINATED",
-    "rank": 0.7614314115308151,
-    "rank_n": 1509,
+    "rank": 0.6569536423841059,
+    "rank_n": 1510,
     "rank_verdict": "ORDINARY",
-    "rank_clean": 0.761144377910845,
-    "rank_clean_n": 1503,
+    "rank_clean": 0.6569148936170213,
+    "rank_clean_n": 1504,
     "rank_clean_verdict": "ORDINARY",
     "rank_dropped": 6,
     "rank_rulers_disagree": false
@@ -2809,11 +2767,11 @@
     "price_session": "2026-12-02",
     "counted": true,
     "verdict": "LAG_DOMINATED",
-    "rank": 0.2569046378322043,
-    "rank_n": 1919,
+    "rank": 0.25677083333333334,
+    "rank_n": 1920,
     "rank_verdict": "ORDINARY",
-    "rank_clean": 0.256020942408377,
-    "rank_clean_n": 1910,
+    "rank_clean": 0.25588697017268447,
+    "rank_clean_n": 1911,
     "rank_clean_verdict": "ORDINARY",
     "rank_dropped": 9,
     "rank_rulers_disagree": false
@@ -2831,11 +2789,11 @@
     "price_session": "2026-12-02",
     "counted": true,
     "verdict": "MIXED",
-    "rank": 0.9628886659979939,
-    "rank_n": 997,
+    "rank": 0.9859719438877755,
+    "rank_n": 998,
     "rank_verdict": "UPPER_TAIL",
-    "rank_clean": 0.9627016129032258,
-    "rank_clean_n": 992,
+    "rank_clean": 0.9859013091641491,
+    "rank_clean_n": 993,
     "rank_clean_verdict": "UPPER_TAIL",
     "rank_dropped": 5,
     "rank_rulers_disagree": false
@@ -2853,11 +2811,11 @@
     "price_session": "2026-12-02",
     "counted": true,
     "verdict": "LAG_DOMINATED",
-    "rank": 0.07142857142857142,
-    "rank_n": 1344,
+    "rank": 0.053531598513011154,
+    "rank_n": 1345,
     "rank_verdict": "LOWER_TAIL",
-    "rank_clean": 0.07169529499626587,
-    "rank_clean_n": 1339,
+    "rank_clean": 0.05373134328358209,
+    "rank_clean_n": 1340,
     "rank_clean_verdict": "LOWER_TAIL",
     "rank_dropped": 5,
     "rank_rulers_disagree": false
@@ -2875,12 +2833,12 @@
     "price_session": "2026-12-02",
     "counted": true,
     "verdict": "LAG_DOMINATED",
-    "rank": 0.10038119440914867,
-    "rank_n": 787,
-    "rank_verdict": "ORDINARY",
-    "rank_clean": 0.10089399744572158,
-    "rank_clean_n": 783,
-    "rank_clean_verdict": "ORDINARY",
+    "rank": 0.02918781725888325,
+    "rank_n": 788,
+    "rank_verdict": "LOWER_TAIL",
+    "rank_clean": 0.029336734693877552,
+    "rank_clean_n": 784,
+    "rank_clean_verdict": "LOWER_TAIL",
     "rank_dropped": 4,
     "rank_rulers_disagree": false
    }
@@ -2904,14 +2862,14 @@
    1
   ],
   "pct_status": "produced",
-  "pct_face_asof": "2026-12-02",
-  "pct_stale": true,
+  "pct_face_asof": "2026-12-03",
+  "pct_stale": false,
   "pct_missing_legs": [],
-  "pct_sentence": "159655(UPPER_TAIL, 第96%)；若这些腿各自回到自己的中位溢价，这张单值 ￥2505；把 29 个「净值戳沿用上一日数字、分母当天不可能动」的会话剔掉后，没有一只腿的判词改变",
-  "pct_revert_cny": 2504.8342747294064,
+  "pct_sentence": "159655(UPPER_TAIL, 第99%)；若这些腿各自回到自己的中位溢价，这张单值 ￥2430；把 29 个「净值戳沿用上一日数字、分母当天不可能动」的会话剔掉后，没有一只腿的判词改变",
+  "pct_revert_cny": 2430.3386206843693,
   "pct_dropped_total": 29,
   "pct_disagree_legs": [],
-  "pct_max_shift_pp": 0.08836954238273242,
+  "pct_max_shift_pp": 0.08838631606488678,
   "fwd_status": "produced",
   "fwd_face_asof": "2026-12-02",
   "fwd_stale": true,

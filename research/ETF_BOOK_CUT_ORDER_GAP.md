@@ -1,18 +1,18 @@
 # The size the permission refuses vs the size the desk orders
 
 - 判定：**ORDER_WITHIN_PERMISSION**
-- 决策日：2026-12-09 ｜ 票据：TICKET-2026-12-02.json ｜ 证据截止：2026-12-02
+- 决策日：2026-12-09 ｜ 票据：TICKET-2026-12-03.json ｜ 证据截止：2026-12-03
 
 ## 一句话
 
-the ticket orders k=0.431646 (CNY 431,314) and the permission allows 0.431646 (CNY 431,314): no cut is owed on 2026-12-09
+the ticket orders k=0.431646 (CNY 431,155) and the permission allows 0.431646 (CNY 431,155): no cut is owed on 2026-12-09
 
 ## 两侧的数
 
 | 读数 | k | 风险腿金额 CNY |
 |---|---|---|
-| 票据将下单 | 0.431646 | 431,314 |
-| 权限允许 | 0.431646 | 431,314 |
+| 票据将下单 | 0.431646 | 431,155 |
+| 权限允许 | 0.431646 | 431,155 |
 | 差额 | 0.000000（0.00pp） | 0 |
 
 ## 逐腿削减（）

@@ -1,0 +1,28 @@
+{
+ "id": "minute_intraday_momentum_payoff",
+ "type": "screen",
+ "rule": "网格=块长 {15,30,60,120} × 入场门槛 {无, |ret|>0.5σ, |ret|>1σ}；每格报毛/净 bp 每块与每股每日；置换零分布（日内块序打乱）1000 次；净 bp = 毛 − 2×cost_bp_side，换手按块计",
+ "products": [
+  "results/minute_intraday_momentum_payoff.json"
+ ],
+ "params": {
+  "block_min": [
+   15,
+   30,
+   60,
+   120
+  ],
+  "threshold_sigma": [
+   0.0,
+   0.5,
+   1.0
+  ]
+ },
+ "cost_bp_side": 3.0,
+ "target_vol": null,
+ "split": "前 60% 交易日探索、后 40% 冻结（按日序切，禁按结果切）",
+ "crit": "净 bp 每块 > 0 且置换 p ≤ 0.05 且 ≥3/5 标的同向；任一门槛以上仍为负=判死整个日内动量家族，不再在分钟档继续投入",
+ "target_edge_pp": 3.0,
+ "queued_at": null,
+ "source": "r2429 bm-c 初筛衍生（minute_intraday_reversal 反转判负、方向相反）"
+}

@@ -1,39 +1,40 @@
 {
- "ts": "2026-12-03T16:22:17+08:00",
- "ram_free_gb": 33.78,
- "cpu_load_pct": 97.5,
+ "ts": "2026-12-04T00:21:38+08:00",
+ "ram_free_gb": 31.73,
+ "cpu_load_pct": 20.3,
  "gpu": {
   "available": true,
-  "util_pct": 0,
-  "vram_used_mb": 2035,
+  "util_pct": 7,
+  "vram_used_mb": 1977,
   "vram_total_mb": 16384
  },
  "comfy_8188": {
-  "running": null,
-  "pending": null
+  "running": 0,
+  "pending": 0
  },
  "comfy_8189": {
   "running": null,
   "pending": null
  },
- "media_jobs": [],
+ "media_jobs": [
+  {
+   "pid": 72244,
+   "mb": 336,
+   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory"
+  }
+ ],
  "quant_jobs": [
   {
-   "pid": 60764,
-   "mb": 20,
-   "cmd": "pythonw.exe K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\block_board.py --fix-safe"
-  },
-  {
-   "pid": 79328,
-   "mb": 7,
+   "pid": 30168,
+   "mb": 57,
    "cmd": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\iteration_loop.ps"
   },
   {
-   "pid": 82272,
-   "mb": 20,
+   "pid": 65128,
+   "mb": 24,
    "cmd": "wscript.exe //B //nologo K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\InvisibleRunner.vbs powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\Fl"
   }
  ],
- "media_cpu_jobs": 0,
- "media_ram_gb": 0.0
+ "media_cpu_jobs": 1,
+ "media_ram_gb": 0.33
 }

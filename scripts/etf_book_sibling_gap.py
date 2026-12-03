@@ -645,6 +645,7 @@ def check():
         return 1
     face = json.load(open(OUT_JSON, encoding="utf-8"))
     bad = []
+    stale = []
     if face.get("criteria") != CRITERIA:
         bad.append("criteria echoed %r != constants %r" % (face.get("criteria"), CRITERIA))
     if not os.path.exists(SIB_JSON):
@@ -689,13 +690,25 @@ def check():
                 bad.append("%s pair lost its daily panel" % p["leg_symbol"])
                 continue
             dates, ca, cb = common_series(load_close(pa), load_close(pb))
+            panel_last = dates[-1] if dates else None
+            pub_last = (p.get("stats") or {}).get("last_date")
             rec, _ = reconstruct(gap_series(ca, cb), p["gap_today_pp"])
             d2 = describe(rec, dates, p["gap_today_pp"])
             v2, _ = classify(d2)
+            # r2437: the panels gain a bar every session while this face is republished by its
+            # own run leg, so `stats` (mean/verdict over the whole reconstruction) is one bar
+            # behind until that leg runs. A reconstruction whose published last_date is behind
+            # the panel it is rebuilt from is STALE -- the chain pays the declared refresh --
+            # while the same numbers under the SAME last_date are a real defect.
+            advanced = bool(pub_last and panel_last and panel_last > pub_last)
+            bucket = stale if advanced else bad
             if v2 != p["verdict"]:
-                bad.append("%s verdict drifted: published %s, now %s" % (p["leg_symbol"], p["verdict"], v2))
+                bucket.append("%s verdict drifted: published %s, now %s (panel %s, face %s)"
+                              % (p["leg_symbol"], p["verdict"], v2, panel_last, pub_last))
             if d and abs((d.get("mean_pp") or 0.0) - d2["mean_pp"]) > 1e-3:
-                bad.append("%s mean drifted: published %s, now %s" % (p["leg_symbol"], d.get("mean_pp"), d2["mean_pp"]))
+                bucket.append("%s mean drifted: published %s, now %s (panel %s, face %s)"
+                              % (p["leg_symbol"], d.get("mean_pp"), d2["mean_pp"],
+                                 panel_last, pub_last))
     tot = round(sum(p.get("today_gain_cny") or 0.0 for p in face.get("pairs", [])
                     if p.get("source_verdict") == "SWAP_SAVES"), 1)
     if abs(tot - (face.get("today_gain_cny") or 0.0)) > 0.5:
@@ -712,6 +725,10 @@ def check():
         for b in bad:
             print("[sibling_gap] CHECK_FAIL %s" % b)
         return 1
+    if stale:
+        for s in stale:
+            print("[sibling_gap] STALE %s" % s)
+        return 2
     print("[sibling_gap] CHECK_OK %s" % (face.get("sentence") or ""))
     return 0
 

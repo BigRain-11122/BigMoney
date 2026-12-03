@@ -1,7 +1,7 @@
 {
  "face": "etf_book_cash_roll_today",
  "question": "which repo tenor does the book's uninvested sleeve roll into today, and is the answer constrained by the next decision bar?",
- "generated": "2026-12-02T21:26:11+0800",
+ "generated": "2026-12-04T00:21:49+0800",
  "panel_last_bars": {
   "GC001": "2026-12-02",
   "GC003": "2026-12-02",
@@ -17,25 +17,30 @@
  },
  "inputs": {
   "permission_face": "results\\etf_book_cut_order_gap.json",
-  "permission_sha256": "aed7775eaf17a7b06a2723091a4038ae8469b40ce6af646add53684b89073be8",
+  "permission_sha256": "decd26ec859b8d7f2174d743369806aaca81e77a159b559b38818062660751d5",
   "repo_panel_sha256": "29b8de4e006a6584979bcf73c2dbffd8b6336cc13d969144e2f8beb3d21f54ce",
   "nav_cny": 1000000.0,
-  "ordered_book_cny": 431314.0,
-  "cash_cny": 568686.0,
-  "book_as_of": "2026-12-02",
+  "ordered_book_cny": 431155.0,
+  "cash_cny": 568845.0,
+  "book_as_of": "2026-12-03",
   "decision_date": "2026-12-09",
   "repo_panel_as_of": "2026-12-02"
+ },
+ "panel_lag": {
+  "book_as_of": "2026-12-03",
+  "repo_panel_as_of": "2026-12-02",
+  "note": "the repo panel is behind the book bar; the quotes are read off their own last bar and never ffilled"
  },
  "as_of": "2026-12-02",
  "decision_date": "2026-12-09",
  "window_days": 7,
- "cash_cny": 568686.0,
+ "cash_cny": 568845.0,
  "placeable": {
   "sh_cny": 500000.0,
   "sz_cny": 68000.0,
-  "leftover_cny": 686.0,
+  "leftover_cny": 845.0,
   "placed_cny": 568000.0,
-  "cash_cny": 568686.0
+  "cash_cny": 568845.0
  },
  "eligible": [
   {

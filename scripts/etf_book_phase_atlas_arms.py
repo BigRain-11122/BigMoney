@@ -1342,6 +1342,18 @@ def _ticket_repriced(pub, rebuilt):
         return None
     if mine and isinstance(mine, str) and theirs < mine:
         return None
+    # r2437 (2026-12-03): the chain checks this face BEFORE the order leg lands the new ticket,
+    # so on every fresh bar the drift is nothing but the date of the file it snapshots -- and a
+    # ticket re-issued with the SAME 2x2 leaves the square fingerprint equal, which the branch
+    # below reads as a hand edit and keeps red until the next round re-anchors it. A drift whose
+    # only path is `as_issued.ticket_asof`, moving forward, is a re-snapshot the chain can pay
+    # for; any second path still falls through to the edit rules.
+    if {d.split(" (")[0].lstrip(".") for d in full} == {"as_issued.ticket_asof"}:
+        if mine and isinstance(mine, str) and theirs > mine:
+            return ("the ticket this face snapshots was re-issued on a newer bar "
+                    "(ticket_asof %s -> %s) with the same 2x2; no other field moved"
+                    % (mine, theirs))
+        return None
     mine_fp = pa.get("square_fingerprint")
     theirs_fp = ra.get("square_fingerprint")
     if not mine_fp or not theirs_fp:
@@ -2446,6 +2458,26 @@ def _selftest():
                         rc = live_width_check()
                         chk(rc == 1, "an unrelated sentence added beside the note stays "
                                      "inconsistent (rc=%r)" % rc)
+                        # (h2) r2437, 2026-12-03 live firing: this leg runs BEFORE the order leg,
+                        # so on every fresh bar the face still quotes yesterday's TICKET file while
+                        # the re-issued one carries the same 2x2 -- equal square fingerprint, one
+                        # moved path. That is a re-snapshot (rc 2), not a hand edit (rc 1), or the
+                        # gate is red on every bar it is checked from the front of the chain.
+                        h2 = json.loads(json.dumps(sub0))
+                        if h2.get("as_issued") and asof_now:
+                            h2["as_issued"]["ticket_asof"] = "2000-01-01"
+                            _write(h2)
+                            rc = live_width_check()
+                            chk(rc == 2, "a date-only as-issued drift under the SAME square is a "
+                                         "re-snapshot, not an edit (rc=%r)" % rc)
+                            # and it may not become a hole: one more moved path stays red
+                            h3 = json.loads(json.dumps(h2))
+                            h3["paired"]["median_pp"] = round(
+                                (h3["paired"].get("median_pp") or 0.0) + 0.5, 3)
+                            _write(h3)
+                            rc = live_width_check()
+                            chk(rc == 1, "the date-only branch does not excuse a second drift "
+                                         "(rc=%r)" % rc)
         finally:
             LIVE_OUT = keepl2
 

@@ -386,64 +386,34 @@
   },
   {
    "id": "minute_intraday_momentum_payoff",
-   "state": "ANSWER_OFF_PATH",
+   "state": "RECORDED",
    "detail": {
-    "declared": "results/bench_minute_intraday_momentum_payoff.json",
-    "declared_exists": false,
-    "alternates": [
-     {
-      "path": "results/minute_intraday_momentum_payoff.json",
-      "verdict": "NO_EDGE_AFTER_COST",
-      "verdict_shape": "string",
-      "evidence_cutoff": "2026-12-02"
-     }
-    ],
-    "status": "failed",
-    "attempts": 1,
-    "last_skip": "WAIT_RESOURCE",
-    "last_seconds": 0.0,
-    "last_reason": "DENY_CPU_LOAD: {'ram_free_gb': 24.59, 'cpu_load_pct': 95.9, 'gpu_util_pct': 100, 'vram_used_mb': 7692, 'comfy_running': 1, 'comfy_pending': 1, 'media_cpu_jobs': 1, 'media_ram_gb': "
+    "verdict": "NO_EDGE_AFTER_COST",
+    "artifact": "results/minute_intraday_momentum_payoff.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
    },
-   "bank_status": "queued",
+   "bank_status": "answered",
    "decides": "(a) 日内动量是否值得单独建车道与继续积累分钟档 (b) 分钟档前向采集的续投判断"
-  }
- ],
- "plan": [
+  },
   {
-   "cell_id": "minute_intraday_momentum_payoff",
-   "action": "settle",
-   "ops": [
-    {
-     "path": "status",
-     "to": "done"
-    },
-    {
-     "path": "verdict",
-     "to": "NO_EDGE_AFTER_COST"
-    },
-    {
-     "path": "answered_by",
-     "to": "results/minute_intraday_momentum_payoff.json"
-    },
-    {
-     "path": "finished",
-     "to": "<this round's ISO ts>"
-    },
-    {
-     "path": "result",
-     "to": "results/minute_intraday_momentum_payoff.json",
-     "note": "point the declared path at the artifact that actually carries the verdict"
-    }
-   ],
-   "evidence_cutoff": "2026-12-02",
-   "why": "an answer exists on disk; the queue cannot see it, so the executor will re-run the same question and publish a second answer face"
+   "id": "minute_intraday_reversal",
+   "state": "RECORDED",
+   "detail": {
+    "verdict": "NO_EDGE_AFTER_COST",
+    "artifact": "results/minute_intraday_reversal_judgment.json",
+    "verdict_shape": "string",
+    "evidence_cutoff": "2026-12-02"
+   },
+   "bank_status": "answered",
+   "decides": ""
   }
  ],
+ "plan": [],
  "counts": {
-  "RECORDED": 32,
-  "ANSWER_OFF_PATH": 1
+  "RECORDED": 34
  },
- "cells": 33,
+ "cells": 34,
  "answered_any_path": [
   "fut_trend",
   "bond_curve",
@@ -477,16 +447,13 @@
   "reversal_commodity_5d",
   "paper_basis_timing",
   "basis_timing_funding_impact",
-  "minute_intraday_momentum_payoff"
+  "minute_intraday_momentum_payoff",
+  "minute_intraday_reversal"
  ],
- "blind_to_queue": [
-  "minute_intraday_momentum_payoff"
- ],
- "re_run_risk": [
-  "minute_intraday_momentum_payoff"
- ],
+ "blind_to_queue": [],
+ "re_run_risk": [],
  "verdict_debt": [],
- "clean": false,
- "generated": "2026-12-03T18:23:51+08:00",
- "queue_updated": "2026-12-03T18:14:23+08:00"
+ "clean": true,
+ "generated": "2026-12-03T22:25:35+08:00",
+ "queue_updated": "2026-12-03T22:25:28+08:00"
 }

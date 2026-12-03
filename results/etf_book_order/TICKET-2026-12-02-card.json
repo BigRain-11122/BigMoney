@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-12-02",
  "capital_cny": 1000000.0,
- "generated": "2026-12-03T11:04:38+08:00",
+ "generated": "2026-12-03T23:26:24+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.9094,
  "config": {
@@ -209,8 +209,8 @@
   "ledger_scale": 0.909384,
   "same_scale_as_ledger": true,
   "ledger_book_bar": "2026-11-11",
-  "ledger_last_bar": "2026-12-02",
-  "ledger_last_nav": 0.9964494368,
+  "ledger_last_bar": "2026-12-03",
+  "ledger_last_nav": 0.997453906,
   "ledger_status": "live",
   "ledger_last_cash": 0.090616,
   "ledger_pending": null,
@@ -267,7 +267,7 @@
    "code": "no_pending",
    "problems": [],
    "checked": {
-    "head_bar": "2026-12-02",
+    "head_bar": "2026-12-03",
     "has_pending": false
    }
   },
@@ -424,7 +424,7 @@
     "reason": "published on a bar the panel's coverage gate has since refused; the panel's last bar is earlier than this date, so it can never re-derive"
    }
   ],
-  "ledger_bars_published": 29,
+  "ledger_bars_published": 30,
   "card_cash_weight": 0.0906,
   "card_cash_amount": 92233.0,
   "card_cash_is_executable": true,
@@ -446,55 +446,55 @@
   "admission": {
    "readable": true,
    "path": "results/etf_book_year_gate/YEAR-GATE.json",
-   "asof": "2026-12-02T19:46:24+0800",
-   "data_last": "2026-12-02",
-   "prior_asof": "2026-12-02T16:47:39+0800",
-   "prior_data_last": "2026-12-01",
+   "asof": "2026-12-03T21:18:03+0800",
+   "data_last": "2026-12-03",
+   "prior_asof": "2026-12-02T19:46:24+0800",
+   "prior_data_last": "2026-12-02",
    "line": 0.7,
    "book": "nobond_vt08_adopted",
    "found": true,
    "caliber": "decision_block",
    "phase": {
-    "asof": "2026-12-02T19:47:33+08:00",
+    "asof": "2026-12-03T23:11:16+08:00",
     "state": "UNADJUDICABLE_PHASE",
-    "median_top2_share": 0.7913,
-    "spread_pp": 11.61,
-    "margin_pp": 9.13,
+    "median_top2_share": 0.7935,
+    "spread_pp": 11.49,
+    "margin_pp": 9.35,
     "single_phase_verdict": "CONDITIONAL",
-    "data_last": "2026-12-02",
+    "data_last": "2026-12-03",
     "path": "results/etf_book_phase_gate.json"
    },
    "phase_admission": {
-    "state": "REFUSED_AT_SOME_PHASE",
-    "reason": "1 of 5 phases DENY (2020-01-22) on S1_oos_sharpe",
+    "state": "ADMIT_AT_EVERY_PHASE",
+    "reason": "all 5 phases ADMIT on the three veto readings",
     "phases": 5,
-    "admit_phases": 4,
-    "deny_phases": 1,
+    "admit_phases": 5,
+    "deny_phases": 0,
     "insufficient_phases": 0,
     "weakest_phase": "2020-01-22",
-    "oos_sharpe_min": 0.6973,
-    "oos_sharpe_max": 1.7532,
-    "oos_sharpe_spread": 1.0559,
-    "cagr_min_pct": 7.18,
+    "oos_sharpe_min": 0.7011,
+    "oos_sharpe_max": 1.7525,
+    "oos_sharpe_spread": 1.0514,
+    "cagr_min_pct": 7.19,
     "cagr_max_pct": 11.48,
-    "cagr_spread_pp": 4.3,
+    "cagr_spread_pp": 4.29,
     "spread_S1_state": "UNADJUDICABLE_PHASE",
-    "spread_S1": 1.0559,
-    "spread_S1_margin": 0.4859,
+    "spread_S1": 1.0514,
+    "spread_S1_margin": 0.48,
     "spread_A1_state": "UNADJUDICABLE_PHASE",
-    "spread_A1": 4.3,
-    "spread_A1_margin": 2.34,
+    "spread_A1": 4.29,
+    "spread_A1_margin": 2.36,
     "sharpe_line": 0.7,
     "cagr_line": 6.0,
-    "evidence_cutoff": "2026-12-02",
-    "asof": "2026-12-02T19:53:34+08:00",
+    "evidence_cutoff": "2026-12-03",
+    "asof": "2026-12-03T22:34:28+08:00",
     "path": "results/etf_book_phase_admission.json"
    },
-   "last_bar": "2026-12-02",
+   "last_bar": "2026-12-03",
    "prior_identity": {
-    "asof": "2026-12-02T16:47:39+0800",
-    "data_last": "2026-12-01",
-    "digest": "f0dad29848f9fd5b"
+    "asof": "2026-12-02T19:46:24+0800",
+    "data_last": "2026-12-02",
+    "digest": "d6d8a51537c666b8"
    },
    "decision_verdict": "ADMIT",
    "decision_book": "nobond_vt08_adopted",
@@ -516,7 +516,7 @@
    },
    "failed_checks": [],
    "reads": {
-    "oos_sharpe": 1.7532,
+    "oos_sharpe": 1.7525,
     "oos_sharpe_min": 0.7,
     "oos_start": "2024-01-01",
     "cagr_after_cost_pct": 11.48,
@@ -525,13 +525,13 @@
      "1M": {
       "capital_cny": 1000000.0,
       "per_name_cny": 200000.0,
-      "impact_pct_of_adv": 0.2137,
+      "impact_pct_of_adv": 0.2157,
       "within_1pct": true
      },
      "10M": {
       "capital_cny": 10000000.0,
       "per_name_cny": 2000000.0,
-      "impact_pct_of_adv": 2.1373,
+      "impact_pct_of_adv": 2.1573,
       "within_1pct": false
      }
     },
@@ -541,14 +541,14 @@
    "concentration_caliber": {
     "verdict": "CALIBER_KEEPS_Y4",
     "line_pct": 70.0,
-    "lag0_pct": 70.71,
-    "lag1_pct": 73.81,
+    "lag0_pct": 70.7,
+    "lag1_pct": 73.79,
     "lag0_cagr_pct": 11.48,
     "lag1_cagr_pct": 10.45,
     "lag0_passes": false,
     "lag1_passes": false,
-    "gap_pp": 3.1,
-    "sentence": "the book's own concentration line reads 70.71% on the decision bar and 73.81% once the picks can only be owned from the next open (line 70.00%); the verdict does not move with the caliber"
+    "gap_pp": 3.09,
+    "sentence": "the book's own concentration line reads 70.7% on the decision bar and 73.79% once the picks can only be owned from the next open (line 70.00%); the verdict does not move with the caliber"
    },
    "verdict": "CONDITIONAL",
    "failed": [
@@ -561,19 +561,19 @@
     "Y4_top2_share": false,
     "C1_capacity": true
    },
-   "top2_share": 0.7071,
+   "top2_share": 0.707,
    "top2_share_full_only": 0.7169,
-   "margin_to_line": -0.0071,
+   "margin_to_line": -0.007,
    "prior": {
     "verdict": "CONDITIONAL",
-    "top2_share": 0.7094
+    "top2_share": 0.7071
    },
    "verdict_changed": false,
    "positive_years": 7,
    "years": 7,
    "median": 7.2967,
-   "worst": 1.1265,
-   "capacity_cny": 104899260.0,
+   "worst": 1.1425,
+   "capacity_cny": 104408590.0,
    "trails_ledger": false
   }
  },
