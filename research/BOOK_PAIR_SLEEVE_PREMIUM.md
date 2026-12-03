@@ -17,20 +17,20 @@ r2183 把 30/70 的缓冲按**全市场**转债溢价中位数的分档切开，
 
 | 尺 | 现金月数 | 规则 CAGR | 规则夏普 | 规则 MDD | 一直持有夏普 | 每月边缘 | 区间 | 判词 |
 |---|---|---|---|---|---|---|---|---|
-| 市场口径 | 47/82 | 10.3% | +1.45 | -4.1% | +1.30 | +0.14 pp | +0.02 .. +0.26 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
-| 袖自己的 20 只 | 3/82 | 9.7% | +1.31 | -7.2% | +1.30 | +0.01 pp | -0.03 .. +0.04 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
-| 袖·近三年窗 | 28/82 | 9.6% | +1.32 | -5.8% | +1.30 | +0.05 pp | -0.06 .. +0.16 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| 市场口径 | 47/82 | 10.3% | +1.46 | -4.1% | +1.31 | +0.14 pp | +0.02 .. +0.26 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
+| 袖自己的 20 只 | 2/82 | 9.6% | +1.29 | -8.0% | +1.31 | -0.01 pp | -0.03 .. +0.01 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| 袖·近三年窗 | 28/82 | 9.7% | +1.34 | -5.7% | +1.31 | +0.06 pp | -0.05 .. +0.17 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
 
-标签一致率（对市场尺）：袖自己 **28.1%**（同桶 23/82 月；市场说贵而袖不贵 **44** 个月，袖说贵而市场不贵 **0** 个月）；袖·近三年窗 **36.6%**。
+标签一致率（对市场尺）：袖自己 **20.7%**（同桶 17/82 月；市场说贵而袖不贵 **45** 个月，袖说贵而市场不贵 **0** 个月）；袖·近三年窗 **41.5%**。
 
-今天：市场口径滞后标签 rich，当日读数 63.81%（自己的贵线 32.67%）；袖口径滞后标签 mid，当日读数 9.49%（自己的贵线 15.23%）。标签同向=False，**当日读数同向=False**。
+今天：市场口径滞后标签 rich，当日读数 63.09%（自己的贵线 32.66%）；袖口径滞后标签 mid，当日读数 10.84%（自己的贵线 18.05%）。标签同向=False，**当日读数同向=False**。
 
 ## 判词的边界
 
 - membership is rebuilt from the parent's pick formula, not read from the parent's holdings -- the parent does not publish them, so a formula change on its side would move this face without either side failing
 - the sleeve's own premium jumps at rebalances (a pick turns over half the 20 bonds), so part of its month-end reading is 'which bonds we happen to hold', not only 'how expensive they are' -- the coverage gate cannot see that
 - the sleeve ruler still has only one premium cycle in it (82 labelled months); a second cycle is what would tell us whether the two rulers converge in a genuinely cheap market
-- an expanding-window tertile cannot call a structurally falling series rich: the sleeve reads rich in 3 of 82 months and the market in 47, so the two arms do not fire equally often -- the recent-window arm is published beside them for that reason, not as a tiebreak
+- an expanding-window tertile cannot call a structurally falling series rich: the sleeve reads rich in 2 of 82 months and the market in 47, so the two arms do not fire equally often -- the recent-window arm is published beside them for that reason, not as a tiebreak
 - premium on a held bond can be stale on its last quoted day; the coverage gate drops a month below 80% coverage, it does not correct the rest
 - the rule is priced on monthly switches only; intra-month runs are not modelled
 - the cb arm and the etf arm are the parents' published arms -- this face does not re-test them

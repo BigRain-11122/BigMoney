@@ -2,7 +2,7 @@
 
 **Question.** r1237 reported 109 positions (2.78%) as outside_cap with no price attached; what are they worth when sold at the first print available?
 
-**Panel.** 1539 funds x 5292 bars, 2005-02-23..2026-12-01, 169 quote flips repaired.
+**Panel.** 1541 funds x 5293 bars, 2005-02-23..2026-12-02, 169 quote flips repaired.
 
 **Arm.** declared fill (score held one bar back, close t -> open t+1); rows imported from etf_book_exit_liquidity.measure_positions, never re-typed.
 
@@ -15,11 +15,11 @@
 | 2 | 2020-01-16 | 83 | 996 | 34 | 3.41% | 34 | 0 | +0.000 | +0.057 | 26.28 | +1.441 | 54 |
 | 3 | 2020-01-23 | 82 | 984 | 24 | 2.44% | 24 | 0 | +0.000 | +0.008 | 18.78 | +0.597 | 60 |
 
-**Verdict: `SIBLING_FACE_AT_ANOTHER_CUTOFF`** -- the tail is worth +0.05 pp/yr when sold at the first print available (range +0.01..+0.09), inside the 0.57 pp material line.
+**Verdict: `CENSORED_TAIL_IS_IMMATERIAL`** -- the tail is worth +0.05 pp/yr when sold at the first print available (range +0.01..+0.09), inside the 0.57 pp material line.
 
 111 of 3972 positions sit in the tail (109 in the sibling face's `outside_cap` bucket); 0 could not be priced at all and are reported as `open_at_end` rather than as zero.
 
-**The control.** This face speaks for the same census the sibling published, or it does not speak: the sibling's own face (results\etf_book_exit_liquidity.json) says 3972 positions / 111 outside_cap / 4.23% below gate, this face measures 3972 / 111 / 4.23% -> **DRIFTED** (same cutoff: sibling_face_at_another_cutoff).
+**The control.** This face speaks for the same census the sibling published, or it does not speak: the sibling's own face (results\etf_book_exit_liquidity.json) says 3972 positions / 111 outside_cap / 4.23% below gate, this face measures 3972 / 111 / 4.23% -> **same census** (same cutoff: same_cutoff).
 
 **The other definition, kept separate.** If instead of taking the first print you wait for the name to clear the 20M gate again, the same bucket reads +1.19 pp/yr -- a median wait of ~60 bars, which is mostly time in the market rather than a liquidity effect. The two arms answer different questions and are never added.
 

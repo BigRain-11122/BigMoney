@@ -1,21 +1,21 @@
 # The sleeve's premium reading: how much of it is which bonds we hold?
 
-generated 2026-12-01T21:42:09+08:00 · evidence cutoff 2026-12-01 · bar 2026-12-01
+generated 2026-12-03T07:45:27+08:00 · evidence cutoff 2026-12-02 · bar 2026-12-02
 
 **THE_SWAP_ALONE_CAN_CHANGE_THE_BUCKET**
 
 
 | what | value |
 |---|---|
-| swaps seen / priced on both sides | 140 / 139 |
-| median turnover per swap | 25.0% |
-| membership step: median |churn| | 2.30 pp |
-| membership step: p90 |churn| | 5.98 pp |
-| membership step: largest |churn| | 13.63 pp |
-| ordinary day (not a swap): median |change| | 0.78 pp |
-| ordinary day: p90 |change| | 2.71 pp |
-| churn median ÷ ordinary-day median | 2.94 |
-| biggest swap ÷ ordinary-day p90 | 5.04 |
+| swaps seen / priced on both sides | 179 / 132 |
+| median turnover per swap | 30.0% |
+| membership step: median |churn| | 2.18 pp |
+| membership step: p90 |churn| | 5.55 pp |
+| membership step: largest |churn| | 12.06 pp |
+| ordinary day (not a swap): median |change| | 0.84 pp |
+| ordinary day: p90 |change| | 2.80 pp |
+| churn median ÷ ordinary-day median | 2.61 |
+| biggest swap ÷ ordinary-day p90 | 4.31 |
 
 ## Does a swap alone move a label?
 
@@ -27,30 +27,30 @@ generated 2026-12-01T21:42:09+08:00 · evidence cutoff 2026-12-01 · bar 2026-12
 
 | what | value |
 |---|---|
-| reading (2026-12-01) | 9.488% |
-| cheap below / rich above | 9.249% / 15.230% |
-| distance to nearest edge | 0.24 pp |
-| swap step p90 | 5.98 pp |
+| reading (2026-12-02) | 10.837% |
+| cheap below / rich above | 10.274% / 18.046% |
+| distance to nearest edge | 0.56 pp |
+| swap step p90 | 5.55 pp |
 | reading sits inside the swap step | yes |
 | label in force (parent face, read 2026-11-30) | mid |
 
 ## Reconciliation with the parent face
 
-`book_pair_sleeve_premium.sleeve_premium` — 3492 days compared, max |diff| **0.0** (tolerance 1e-09).
+`book_pair_sleeve_premium.sleeve_premium` — 4413 days compared, max |diff| **0.0** (tolerance 1e-09).
 
 
 ## The swaps that moved it most
 
 | date | turnover | before | after | churn (pp) |
 |---|---|---|---|---|
-| 2026-07-17 | 25% | 23.97 | 10.34 | -13.63 |
 | 2018-09-11 | 70% | 17.28 | 5.23 | -12.06 |
-| 2026-11-16 | 20% | 18.56 | 6.70 | -11.86 |
-| 2025-12-16 | 30% | 17.48 | 7.76 | -9.72 |
-| 2025-10-21 | 35% | 10.79 | 1.40 | -9.39 |
+| 2026-07-17 | 25% | 22.52 | 11.22 | -11.30 |
 | 2025-02-24 | 30% | 14.73 | 5.96 | -8.78 |
 | 2025-04-22 | 20% | 19.60 | 11.25 | -8.36 |
-| 2026-05-21 | 35% | 16.45 | 8.27 | -8.19 |
+| 2025-10-21 | 35% | 8.39 | 0.13 | -8.25 |
+| 2024-05-27 | 35% | 12.00 | 4.50 | -7.50 |
+| 2021-12-01 | 25% | 12.04 | 18.68 | 6.64 |
+| 2023-06-28 | 30% | 12.68 | 6.23 | -6.45 |
 
 ## What this face does not claim
 

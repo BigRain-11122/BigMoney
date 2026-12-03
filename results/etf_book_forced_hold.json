@@ -1,8 +1,8 @@
 {
  "schema": "etf_book_forced_hold/v1",
- "generated": "2026-12-02 07:18:27",
- "elapsed_sec": 49.1,
- "evidence_cutoff": "2026-12-01",
+ "generated": "2026-12-03 08:10:23",
+ "elapsed_sec": 45.8,
+ "evidence_cutoff": "2026-12-02",
  "question": "r1237 reported 109 positions (2.78%) as outside_cap with no price attached; what are they worth when sold at the first print available?",
  "arm": "declared fill (score held one bar back, close t -> open t+1); rows imported from etf_book_exit_liquidity.measure_positions, never re-typed",
  "config": {
@@ -45,16 +45,15 @@
    "share_abs": 0.0002
   },
   "artifact": "results\\etf_book_exit_liquidity.json",
-  "same_census": false,
-  "reproduced": false,
-  "sibling_cutoff": "2026-11-30",
+  "same_census": true,
+  "reproduced": true,
+  "sibling_cutoff": "2026-12-02",
   "expected": {
    "positions_total": 3972,
    "outside_cap_total": 111,
    "share_below_gate_mean": 0.0423
   },
-  "state": "sibling_face_at_another_cutoff",
-  "why": "the sibling face was published on 2026-11-30, this one on 2026-12-01: two different censuses, and the fix is to re-run the sibling, not to compare them"
+  "state": "same_cutoff"
  },
  "reading_law": [
   "the published number is pp/yr of weight x (sale_px / ref_px - 1) divided by that phase's own span in years: an attribution of stuck capital, not a CAGR",
@@ -64,12 +63,12 @@
  ],
  "panel": {
   "shape": [
-   5292,
-   1539
+   5293,
+   1541
   ],
   "flips_repaired": 169,
   "first": "2005-02-23",
-  "last": "2026-12-01"
+  "last": "2026-12-02"
  },
  "summary": {
   "phases": [
@@ -1720,7 +1719,7 @@
   "pp_per_year_min": 0.0079,
   "pp_per_year_max": 0.0937,
   "gate_wait_pp_per_year_mean": 1.1884,
-  "verdict": "SIBLING_FACE_AT_ANOTHER_CUTOFF",
+  "verdict": "CENSORED_TAIL_IS_IMMATERIAL",
   "tail_total": 111,
   "tail_share": 0.0279,
   "pp_mean": 0.046,
@@ -1744,16 +1743,15 @@
     "share_abs": 0.0002
    },
    "artifact": "results\\etf_book_exit_liquidity.json",
-   "same_census": false,
-   "reproduced": false,
-   "sibling_cutoff": "2026-11-30",
+   "same_census": true,
+   "reproduced": true,
+   "sibling_cutoff": "2026-12-02",
    "expected": {
     "positions_total": 3972,
     "outside_cap_total": 111,
     "share_below_gate_mean": 0.0423
    },
-   "state": "sibling_face_at_another_cutoff",
-   "why": "the sibling face was published on 2026-11-30, this one on 2026-12-01: two different censuses, and the fix is to re-run the sibling, not to compare them"
+   "state": "same_cutoff"
   }
  }
 }

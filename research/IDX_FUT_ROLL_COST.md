@@ -4,16 +4,16 @@ The roll book switches both legs at the same close, so the seam itself is free b
 
 This page measures it from the only tape the repo has: each contract's own daily high and low. Corwin-Schultz (2012) effective spread from daily high/low, 20-day rolling median, one-bar lag; imported from etf_book_cost_tape.cs_spread. Per roll the cost is half the incumbent's spread plus half the successor's plus the fee, priced at the roll date with the estimator's own one-bar lag.
 
-Evidence cutoff: `2026-11-30`  ·  generated 2026-12-01T22:40:39
+Evidence cutoff: `2026-12-02`  ·  generated 2026-12-03T07:45:36
 
 ## §一 The measured cost of one roll (bp, per product)
 
 | product | rolls | rolls/yr | p25 | **median** | mean | p75 | max | rolls at or under 1.5bp | unpriced |
 |---|---|---|---|---|---|---|---|---|---|
-| IF | 74 | 9.18 | 9.77 | **19.843** | 20.49 | 30.272 | 74.252 | 13.5% | 6 |
+| IF | 74 | 9.17 | 9.77 | **19.843** | 20.49 | 30.272 | 74.252 | 13.5% | 6 |
 | IC | 63 | 7.81 | 17.66 | **30.792** | 32.16 | 44.554 | 83.529 | 7.9% | 6 |
-| IH | 89 | 11.04 | 7.076 | **21.071** | 22.175 | 32.284 | 70.121 | 16.9% | 6 |
-| IM | 23 | 5.32 | 11.342 | **28.232** | 31.441 | 43.59 | 100.46 | 4.3% | 0 |
+| IH | 89 | 11.03 | 7.076 | **21.071** | 22.175 | 32.284 | 70.121 | 16.9% | 6 |
+| IM | 23 | 5.31 | 11.342 | **28.232** | 31.441 | 43.59 | 100.46 | 4.3% | 0 |
 
 The last two columns are the honesty of the estimate. `at or under 1.5bp` is the share of rolls whose range implies a spread no wider than the document floor -- a face that only printed the median would hide that the floor is met on a minority of rolls, and would also hide that the rest of the distribution is the estimator saturating rather than the market quoting. `unpriced` counts rolls where the cache could not price a leg; those are filled with that product's own median and the count is printed rather than the roll being dropped.
 
@@ -21,10 +21,10 @@ The last two columns are the honesty of the estimate. `at or under 1.5bp` is the
 
 | product | discount gross | breakeven bp/roll | net @1.5bp (published) | net @measured median | net @measured p75 |
 |---|---|---|---|---|---|
-| IF | **3.648** | 7.06 | 3.51 | **1.83** | 0.87 |
-| IC | **8.804** | 74.27 | 8.69 | **6.40** | 5.32 |
-| IH | **2.461** | 0.0 | 2.29 | **0.14** | -1.10 |
-| IM | **10.34** | 137.99 | 10.26 | **8.84** | 8.02 |
+| IF | **3.67** | 7.3 | 3.53 | **1.85** | 0.89 |
+| IC | **8.767** | 73.87 | 8.65 | **6.36** | 5.29 |
+| IH | **2.494** | 0.0 | 2.33 | **0.17** | -1.07 |
+| IM | **10.222** | 136.02 | 10.14 | **8.72** | 7.91 |
 
 Admission line 3.0%/yr, the same one the basis pages use.
 

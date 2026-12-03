@@ -1,21 +1,25 @@
 {
-  "ts": "2026-12-01T22:51:27",
-  "mode": "refresh in progress (lock alive)",
+  "ts": "2026-12-03T07:51:35",
+  "mode": "refresh incomplete (checkpoint preserved)",
   "panel": {
     "complete": false,
-    "cutoff": "2026-12-01",
+    "cutoff": "2026-12-02",
     "cutoff_is": "max tail across all per/*.csv -- read coverage_pct/coverage_90 before calling the panel current",
-    "coverage_pct": 9.6,
-    "coverage_90": "2026-11-30",
+    "coverage_pct": 99.9,
+    "coverage_90": "2026-12-02",
     "coverage_floor_pct": 90,
     "dates_tail": [
       [
+        "2026-12-02",
+        5214
+      ],
+      [
         "2026-12-01",
-        502
+        1
       ],
       [
         "2026-11-30",
-        4716
+        3
       ],
       [
         "2026-10-28",
@@ -30,10 +34,8 @@
         1
       ]
     ],
-    "universe_n": 5227,
-    "per_files": 5221,
-    "cycle_cutoff": "2026-11-30",
-    "cycle_cutoff_is": "the cutoff the last completed refresh cycle built its todo against -- always <= cutoff (cutoff is the disk max tail)"
+    "universe_n": 5228,
+    "per_files": 5221
   },
   "claim": "T-2026-09-26-87-bm-b-astock-daily-collector",
   "probe_ref": "results/_r280bmb_probe_akshare_daily.json",
@@ -47,22 +49,32 @@
     "9": 392
   },
   "last_refresh": {
-    "todo": 12,
-    "fetched": 12,
-    "appended": 9,
+    "todo": 8,
+    "fetched": 7,
+    "appended": 0,
     "readjusted": 0,
     "readjusted_tail": [],
-    "failures_tail": [],
-    "failures_n": 0,
+    "failures_tail": [
+      "301639:KeyError:'date'"
+    ],
+    "failures_n": 1,
     "conn_stopped": false,
-    "elapsed_min": 1.4,
-    "vwap_anchor_max": 0.119501,
+    "elapsed_min": 0.5,
+    "vwap_anchor_max": 0.14678,
     "repull": false
   },
-  "quarantined_n": 96,
-  "last_spawn_attempt": "2026-12-01T21:57:38",
-  "settled_n": 0,
-  "settled": [],
+  "quarantined_n": 97,
+  "last_spawn_attempt": "2026-12-03T07:51:01",
+  "settled_n": 7,
+  "settled": [
+    "000698",
+    "002717",
+    "600180",
+    "603030",
+    "688059",
+    "688121",
+    "688496"
+  ],
   "per_files_on_disk": 5221,
   "validation": {
     "suspended_rows": 0,
@@ -72,8 +84,8 @@
   "takeover": {
     "owner": "bm-b",
     "by": "bm-c",
-    "reason": "owner bm-b silent 778.1h >= 120min",
-    "ts": "2026-12-01T22:51:27"
+    "reason": "owner bm-b silent 811.1h >= 120min",
+    "ts": "2026-12-03T07:51:01"
   },
   "authority": {
     "lane_owner": "bm-b",
@@ -81,8 +93,8 @@
     "data_face_machine": "bm-c",
     "declared_takeover": true,
     "took_over_by": "bm-c",
-    "took_over_at": "2026-12-01T22:51:27",
-    "reason": "owner bm-b silent 778.1h >= 120min"
+    "took_over_at": "2026-12-03T07:51:01",
+    "reason": "owner bm-b silent 811.1h >= 120min"
   },
   "machine": "bm-c",
   "quarantined": [
@@ -143,6 +155,7 @@
     "300742",
     "300799",
     "301139",
+    "301639",
     "301661",
     "600070",
     "600083",
@@ -183,6 +196,6 @@
     "688845",
     "689009"
   ],
-  "spawn_reason": "refresh in progress: panel incomplete at cutoff 2026-12-01 (coverage 9.6%, 90% date 2026-11-30)",
+  "spawn_reason": "panel incomplete at cutoff 2026-12-02 (coverage 99.9%, expected 2026-12-02) -> continuation refresh, not a first pull",
   "spawn_mode": "continuation"
 }

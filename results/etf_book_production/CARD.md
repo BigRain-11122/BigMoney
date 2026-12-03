@@ -24,7 +24,7 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `0da5db6fb52db845` (5293 bars x 1650 symbols, 2005-02-23->2026-12-02, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-02 / ticket 2026-12-02 / page 2026-12-02 (compared at 2026-12-03 07:05:16); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-02 / ticket 2026-12-02 / page 2026-12-02 (compared at 2026-12-03 08:03:45); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: MIXED_WORLDS** -- 11 faces priced 3 different panels (0da5db6f, 612e4257, 706c06e0): per-cell deltas across worlds are world differences, not rule effects.
 7 of 10 arms priced the card's own panel and keep their labels (buffer_k02, buffer_k05, buffer_k10, buffer_k20, buffer_k40, cost05, cost20); the 3 withheld one(s) still price another panel (buffer_k05_cost20, cost0, cost40), so their verdicts are not part of this reading.

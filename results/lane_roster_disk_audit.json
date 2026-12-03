@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-01T22:41:51",
- "evidence_cutoff": "2026-12-01",
+ "generated": "2026-12-03T07:46:38",
+ "evidence_cutoff": "2026-12-02",
  "lanes": [
   {
    "lane": "futures",
@@ -15,7 +15,7 @@
    "declared_frozen": [],
    "verdict": "ROSTER_MATCHES_DISK",
    "why": "every roster member has a file and every file is named",
-   "panel_newest_bar": "2026-12-01"
+   "panel_newest_bar": "2026-12-02"
   },
   {
    "lane": "repo",
@@ -30,7 +30,7 @@
    "declared_frozen": [],
    "verdict": "ROSTER_MATCHES_DISK",
    "why": "every roster member has a file and every file is named",
-   "panel_newest_bar": "2026-11-30"
+   "panel_newest_bar": "2026-12-02"
   },
   {
    "lane": "minute_feed",
@@ -51,7 +51,7 @@
    ],
    "verdict": "ROSTER_MATCHES_DISK",
    "why": "every roster member has a file and every file is named",
-   "panel_newest_bar": "2026-12-01"
+   "panel_newest_bar": "2026-12-02"
   },
   {
    "lane": "zt_pool",
@@ -74,11 +74,12 @@
    "dir": "data/astock_daily/per",
    "scope": "closed",
    "roster_source": "update_astock_daily.universe_codes() over data/fundamental/eligibility.csv (lane's own market_of() skip rule applied)",
-   "declared_n": 5227,
+   "declared_n": 5228,
    "disk_n": 5221,
    "declared_not_on_disk": [
     "001235",
     "001381",
+    "301639",
     "301661",
     "688827",
     "688845",
@@ -91,11 +92,11 @@
    "skip_buckets": {
     "0": 1495,
     "2": 36,
-    "3": 1412,
+    "3": 1413,
     "4": 514,
     "6": 2320,
     "8": 5363,
-    "9": 399
+    "9": 400
    },
    "skip_note": "eligibility rows the lane itself skips (B shares 2/9, Beijing 4/8/920); not counted as missing",
    "missing_disposition": {
@@ -108,11 +109,13 @@
      "688845",
      "689009"
     ],
-    "pending": [],
+    "pending": [
+     "301639"
+    ],
     "unexplained": []
    },
    "missing_disposition_note": null,
-   "panel_newest_bar": "2026-12-01"
+   "panel_newest_bar": "2026-12-02"
   },
   {
    "lane": "options",
@@ -178,41 +181,41 @@
     "source": "results/ah_panel_status.json:quarantined",
     "threshold": null,
     "quarantined": [
-     "00568",
-     "01330",
-     "02245"
+     "00038",
+     "02384",
+     "02636",
+     "03757",
+     "06727"
     ],
     "pending": [],
     "unexplained": [
-     "00038",
      "00187",
      "00553",
+     "00568",
      "00719",
      "00956",
      "01057",
      "01108",
+     "01330",
      "01349",
      "01456",
      "02218",
-     "02384",
-     "02636",
+     "02245",
      "03228",
      "03678",
-     "03757",
      "03993",
      "06066",
-     "06727",
      "09607",
      "09976"
     ]
    },
    "missing_disposition_note": null,
-   "panel_newest_bar": "2026-11-25",
+   "panel_newest_bar": "2026-12-02",
    "observed_verdict": "ROSTER_OMITS_DISK",
    "local_copy": true,
    "owner": "bm-a",
    "laneside": {
-    "value": 0,
+    "value": 181,
     "source": "results/ah_panel_status.json:fresh_pairs",
     "local_disk_n": 188,
     "note": null,
@@ -226,7 +229,7 @@
    "scope": "closed",
    "roster_source": "no member roster -- the directory is keyed by day (one snapshot per trading day)",
    "declared_n": null,
-   "disk_n": 5,
+   "disk_n": 6,
    "declared_not_on_disk": [],
    "on_disk_not_declared": [],
    "declared_frozen": [],
@@ -240,7 +243,7 @@
    "laneside": {
     "value": null,
     "source": null,
-    "local_disk_n": 5,
+    "local_disk_n": 6,
     "note": null,
     "agree": false
    }
@@ -258,7 +261,7 @@
    "declared_frozen": [],
    "verdict": "UNPLANNED_CHECK_NOT_APPLICABLE",
    "why": "this directory holds a market-wide universe, so an unnamed file is not evidence of neglect; only declared->disk is asked",
-   "panel_newest_bar": "2026-12-01"
+   "panel_newest_bar": "2026-12-02"
   }
  ],
  "verdict_counts": {

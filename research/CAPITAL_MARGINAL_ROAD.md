@@ -1,31 +1,31 @@
 # Capital: where the next yuan goes
 
 <!-- MARGINAL-ROAD:BEGIN -->
-generated 2026-12-02T01:59:19+08:00  ·  evidence_cutoff 2026-11-30  ·  read-only over 7 published faces
+generated 2026-12-03T07:52:22+08:00  ·  evidence_cutoff 2026-12-02  ·  read-only over 7 published faces
 
-## Same 1,175,170 CNY, three roads
+## Same 1,179,702 CNY, three roads
 
 | road | what it earns in a year | on capital | note |
 |---|---|---|---|
-| ETF composite book (nobond_vt08) | **133,617** | 11.37% | one-lot floor 14,898.42, 67.1x |
-| one IC carry lot (upper reading 6.599pp) | **79,953** | 6.804% | tape reading 6.399pp = 77,530 |
-| cash (idle slot rate 1.7708%) | **20,810** | 1.7708% | the floor everyone forgets |
+| ETF composite book (nobond_vt08) | **135,430** | 11.48% | one-lot floor 14,967.02, 66.8x |
+| one IC carry lot (upper reading 6.599pp) | **79,953** | 6.777% | tape reading 6.362pp = 77,082 |
+| cash (idle slot rate 1.7708%) | **20,890** | 1.7708% | the floor everyone forgets |
 
-Carry minus ETF on the same capital: **-53,663 CNY a year** (tape reading: -56,086).
+Carry minus ETF on the same capital: **-55,476 CNY a year** (tape reading: -58,348).
 
-## The next 175,170 CNY
+## The next 179,702 CNY
 
 | where it goes | what it earns | why it is or is not available |
 |---|---|---|
-| ETF book | 19,917 a year | the capacity line sits at 4,722,073.02 today; after the step the book is -3,546,903.40 over it, and this capital fits on 60 of the last 60 sessions (100.00%) |
-| IC carry lot | 0 until 1,175,170 CNY, then 79,953 a year on the whole rung | whole lots only: the step does not buy a fraction |
-| cash | 3,102 a year | always available |
+| ETF book | 20,630 a year | the capacity line sits at 4,678,791.78 today; after the step the book is -3,499,089.53 over it, and this capital fits on 60 of the last 60 sessions (100.00%) |
+| IC carry lot | 0 until 1,179,702 CNY, then 79,953 a year on the whole rung | whole lots only: the step does not buy a fraction |
+| cash | 3,182 a year | always available |
 
 ## Verdict
 
 **THE_STEP_IS_PRICED_WORSE_BUT_THE_RICHER_BOOK_HAS_ROOM**
 
-On the same 1,175,170 CNY the ETF book prints 133,617 a year against 79,953 for one IC carry lot and 20,810 for cash, so the step that unlocks the lot pays 53,663 a year less than the book it leaves -- and the book it leaves is already -3,546,903 CNY past its own capacity line on 60 of the last 60 sessions, which is the real reason the account has to look for a third road rather than a bigger one.
+On the same 1,179,702 CNY the ETF book prints 135,430 a year against 79,953 for one IC carry lot and 20,890 for cash, so the step that unlocks the lot pays 55,476 a year less than the book it leaves -- and the book it leaves is already -3,499,090 CNY past its own capacity line on 60 of the last 60 sessions, which is the real reason the account has to look for a third road rather than a bigger one.
 
 ## What this face does not say
 

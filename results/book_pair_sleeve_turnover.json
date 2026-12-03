@@ -1,11 +1,11 @@
 {
  "face": "results/book_pair_sleeve_turnover.json",
- "generated_at": "2026-12-01T21:42:09+08:00",
- "evidence_cutoff": "2026-12-01",
+ "generated_at": "2026-12-03T07:45:27+08:00",
+ "evidence_cutoff": "2026-12-02",
  "panels": {
-  "etf": "2026-12-01",
-  "cb_arm": "2026-12-01",
-  "sleeve_premium": "2026-12-01"
+  "etf": "2026-12-02",
+  "cb_arm": "2026-12-02",
+  "sleeve_premium": "2026-12-02"
  },
  "question": "How much of the sleeve's own premium reading is which 20 bonds the rule happens to hold, rather than how expensive they are?",
  "caliber": {
@@ -18,75 +18,64 @@
  },
  "window": {
   "first": "2007-07-12",
-  "last": "2026-12-01",
-  "last_bar": "2026-12-01",
+  "last": "2026-12-02",
+  "last_bar": "2026-12-02",
   "month_ends": 83
  },
  "inputs": {
   "cb": {
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25464785,
-    "mtime": "2026-12-01T18:22:22"
+    "size": 25254831,
+    "mtime": "2026-12-02T18:19:13"
    },
    "meta": {
     "arm": "n_hold=20 rebal=20 phase=0",
     "filters": "close 80..200, drop deep-ITM (close>=130 and premium<=1%)",
-    "rebalances": 141,
-    "short_pool_skips": 95,
+    "rebalances": 180,
+    "short_pool_skips": 56,
     "first": "2007-07-12",
-    "last": "2026-12-01",
-    "days_with_a_level": 3492
+    "last": "2026-12-02",
+    "days_with_a_level": 4413
    }
   },
   "parent": {
    "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results/book_pair_sleeve_premium.json",
-   "size": 15117,
-   "mtime": "2026-12-01T21:41:10"
+   "size": 15667,
+   "mtime": "2026-12-03T07:44:37"
   }
  },
  "timing": {
-  "rebalances": 141,
-  "short_pool_skips": 95,
+  "rebalances": 180,
+  "short_pool_skips": 56,
   "rebal_bars": 20,
   "fresh_bars": 10
  },
  "reconciliation": {
-  "parent_rebalances": 141,
-  "my_rebalances": 141,
-  "days_compared": 3492,
+  "parent_rebalances": 180,
+  "my_rebalances": 180,
+  "days_compared": 4413,
   "max_abs_diff": 0.0,
   "tol": 1e-09,
   "ok": true
  },
  "jumps": {
-  "swaps": 140,
-  "swaps_measured": 139,
-  "swaps_skipped": 1,
-  "turnover_median": 0.25,
-  "churn_abs_median_pp": 2.3012,
-  "churn_abs_p90_pp": 5.9848,
-  "churn_abs_max_pp": 13.626,
-  "churn_signed_median_pp": -1.5602,
-  "churn_direction_up_share": 0.2446,
-  "quiet_days": 3413,
-  "quiet_abs_change_median_pp": 0.7823,
-  "quiet_abs_change_p90_pp": 2.7055,
-  "churn_over_quiet_ratio": 2.942,
-  "biggest_swap_over_quiet_p90": 5.04
+  "swaps": 179,
+  "swaps_measured": 132,
+  "swaps_skipped": 47,
+  "turnover_median": 0.3,
+  "churn_abs_median_pp": 2.1779,
+  "churn_abs_p90_pp": 5.5489,
+  "churn_abs_max_pp": 12.0556,
+  "churn_signed_median_pp": -1.5243,
+  "churn_direction_up_share": 0.2576,
+  "quiet_days": 4295,
+  "quiet_abs_change_median_pp": 0.8355,
+  "quiet_abs_change_p90_pp": 2.7964,
+  "churn_over_quiet_ratio": 2.607,
+  "biggest_swap_over_quiet_p90": 4.31
  },
  "biggest_swaps": [
-  {
-   "bar": 4621,
-   "date": "2026-07-17",
-   "turnover": 0.25,
-   "n_before": 14,
-   "n_after": 20,
-   "level_before_same_day_pct": 23.9674,
-   "level_after_same_day_pct": 10.3414,
-   "churn_pp": -13.626,
-   "why_skipped": null
-  },
   {
    "bar": 2721,
    "date": "2018-09-11",
@@ -99,36 +88,14 @@
    "why_skipped": null
   },
   {
-   "bar": 4701,
-   "date": "2026-11-16",
-   "turnover": 0.2,
-   "n_before": 17,
+   "bar": 4621,
+   "date": "2026-07-17",
+   "turnover": 0.25,
+   "n_before": 14,
    "n_after": 20,
-   "level_before_same_day_pct": 18.5585,
-   "level_after_same_day_pct": 6.7015,
-   "churn_pp": -11.857,
-   "why_skipped": null
-  },
-  {
-   "bar": 4481,
-   "date": "2025-12-16",
-   "turnover": 0.3,
-   "n_before": 15,
-   "n_after": 20,
-   "level_before_same_day_pct": 17.4788,
-   "level_after_same_day_pct": 7.7551,
-   "churn_pp": -9.7237,
-   "why_skipped": null
-  },
-  {
-   "bar": 4441,
-   "date": "2025-10-21",
-   "turnover": 0.35,
-   "n_before": 17,
-   "n_after": 20,
-   "level_before_same_day_pct": 10.7874,
-   "level_after_same_day_pct": 1.3969,
-   "churn_pp": -9.3905,
+   "level_before_same_day_pct": 22.5191,
+   "level_after_same_day_pct": 11.2182,
+   "churn_pp": -11.3009,
    "why_skipped": null
   },
   {
@@ -154,14 +121,47 @@
    "why_skipped": null
   },
   {
-   "bar": 4581,
-   "date": "2026-05-21",
+   "bar": 4441,
+   "date": "2025-10-21",
    "turnover": 0.35,
+   "n_before": 17,
+   "n_after": 20,
+   "level_before_same_day_pct": 8.3887,
+   "level_after_same_day_pct": 0.1339,
+   "churn_pp": -8.2548,
+   "why_skipped": null
+  },
+  {
+   "bar": 4101,
+   "date": "2024-05-27",
+   "turnover": 0.35,
+   "n_before": 20,
+   "n_after": 20,
+   "level_before_same_day_pct": 12.0022,
+   "level_after_same_day_pct": 4.5034,
+   "churn_pp": -7.4988,
+   "why_skipped": null
+  },
+  {
+   "bar": 3501,
+   "date": "2021-12-01",
+   "turnover": 0.25,
    "n_before": 18,
    "n_after": 20,
-   "level_before_same_day_pct": 16.4521,
-   "level_after_same_day_pct": 8.2653,
-   "churn_pp": -8.1868,
+   "level_before_same_day_pct": 12.0436,
+   "level_after_same_day_pct": 18.6809,
+   "churn_pp": 6.6372,
+   "why_skipped": null
+  },
+  {
+   "bar": 3881,
+   "date": "2023-06-28",
+   "turnover": 0.3,
+   "n_before": 19,
+   "n_after": 20,
+   "level_before_same_day_pct": 12.6815,
+   "level_after_same_day_pct": 6.2341,
+   "churn_pp": -6.4474,
    "why_skipped": null
   }
  ],
@@ -274,7 +274,7 @@
   {
    "month_ending": "2021-02-28",
    "reading_pct": 10.0648,
-   "label": "mid",
+   "label": "cheap",
    "counterfactual_reading_pct": null,
    "counterfactual_label": null,
    "near_a_swap": false,
@@ -384,9 +384,9 @@
    "reading_pct": 19.0474,
    "label": "mid",
    "counterfactual_reading_pct": 20.3106,
-   "counterfactual_label": "rich",
+   "counterfactual_label": "mid",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": true
+   "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2022-03-31",
@@ -427,7 +427,7 @@
   {
    "month_ending": "2022-07-31",
    "reading_pct": 10.7571,
-   "label": "mid",
+   "label": "cheap",
    "counterfactual_reading_pct": null,
    "counterfactual_label": null,
    "near_a_swap": false,
@@ -454,11 +454,11 @@
   {
    "month_ending": "2022-10-31",
    "reading_pct": 10.237,
-   "label": "mid",
+   "label": "cheap",
    "counterfactual_reading_pct": 14.9212,
    "counterfactual_label": "mid",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": false
+   "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2022-11-30",
@@ -472,18 +472,18 @@
   {
    "month_ending": "2022-12-31",
    "reading_pct": 10.9471,
-   "label": "mid",
+   "label": "cheap",
    "counterfactual_reading_pct": 11.0502,
-   "counterfactual_label": "mid",
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2023-01-31",
    "reading_pct": 11.031,
-   "label": "mid",
+   "label": "cheap",
    "counterfactual_reading_pct": 11.031,
-   "counterfactual_label": "mid",
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": false
   },
@@ -492,18 +492,18 @@
    "reading_pct": 14.0903,
    "label": "mid",
    "counterfactual_reading_pct": 11.3499,
-   "counterfactual_label": "mid",
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": false
+   "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2023-03-31",
    "reading_pct": 11.1312,
-   "label": "mid",
+   "label": "cheap",
    "counterfactual_reading_pct": 12.8766,
    "counterfactual_label": "mid",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": false
+   "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2023-04-30",
@@ -555,9 +555,9 @@
    "reading_pct": 8.2885,
    "label": "cheap",
    "counterfactual_reading_pct": 10.5921,
-   "counterfactual_label": "mid",
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": true
+   "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2023-10-31",
@@ -609,9 +609,9 @@
    "reading_pct": 15.7477,
    "label": "mid",
    "counterfactual_reading_pct": 17.6597,
-   "counterfactual_label": "rich",
+   "counterfactual_label": "mid",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": true
+   "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2024-04-30",
@@ -645,9 +645,9 @@
    "reading_pct": 11.3162,
    "label": "mid",
    "counterfactual_reading_pct": 11.0259,
-   "counterfactual_label": "mid",
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": false
+   "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2024-08-31",
@@ -699,9 +699,9 @@
    "reading_pct": 14.0438,
    "label": "mid",
    "counterfactual_reading_pct": 16.1277,
-   "counterfactual_label": "rich",
+   "counterfactual_label": "mid",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": true
+   "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2025-02-28",
@@ -726,9 +726,9 @@
    "reading_pct": 4.6843,
    "label": "cheap",
    "counterfactual_reading_pct": 9.714,
-   "counterfactual_label": "mid",
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": true
+   "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2025-05-31",
@@ -742,9 +742,9 @@
   {
    "month_ending": "2025-06-30",
    "reading_pct": 9.4487,
-   "label": "mid",
+   "label": "cheap",
    "counterfactual_reading_pct": 10.0442,
-   "counterfactual_label": "mid",
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": false
   },
@@ -760,24 +760,24 @@
   {
    "month_ending": "2025-08-31",
    "reading_pct": 9.61,
-   "label": "mid",
-   "counterfactual_reading_pct": 11.2683,
-   "counterfactual_label": "mid",
-   "near_a_swap": true,
-   "bucket_changed_by_the_swap": false
-  },
-  {
-   "month_ending": "2025-09-30",
-   "reading_pct": 7.5572,
    "label": "cheap",
-   "counterfactual_reading_pct": 10.3006,
+   "counterfactual_reading_pct": 11.2683,
    "counterfactual_label": "mid",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": true
   },
   {
+   "month_ending": "2025-09-30",
+   "reading_pct": 6.4753,
+   "label": "cheap",
+   "counterfactual_reading_pct": 8.3707,
+   "counterfactual_label": "cheap",
+   "near_a_swap": true,
+   "bucket_changed_by_the_swap": false
+  },
+  {
    "month_ending": "2025-10-31",
-   "reading_pct": 14.086,
+   "reading_pct": 11.7238,
    "label": "mid",
    "counterfactual_reading_pct": null,
    "counterfactual_label": null,
@@ -786,26 +786,26 @@
   },
   {
    "month_ending": "2025-11-30",
-   "reading_pct": 2.8072,
+   "reading_pct": 2.2412,
    "label": "cheap",
-   "counterfactual_reading_pct": 14.1525,
+   "counterfactual_reading_pct": 12.3298,
    "counterfactual_label": "mid",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2025-12-31",
-   "reading_pct": 12.4479,
-   "label": "mid",
+   "reading_pct": 9.9486,
+   "label": "cheap",
    "counterfactual_reading_pct": 15.8189,
-   "counterfactual_label": "rich",
+   "counterfactual_label": "mid",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2026-01-31",
-   "reading_pct": 9.4409,
-   "label": "mid",
+   "reading_pct": 8.4413,
+   "label": "cheap",
    "counterfactual_reading_pct": null,
    "counterfactual_label": null,
    "near_a_swap": false,
@@ -813,8 +813,8 @@
   },
   {
    "month_ending": "2026-02-28",
-   "reading_pct": 11.1748,
-   "label": "mid",
+   "reading_pct": 9.0797,
+   "label": "cheap",
    "counterfactual_reading_pct": null,
    "counterfactual_label": null,
    "near_a_swap": false,
@@ -822,10 +822,10 @@
   },
   {
    "month_ending": "2026-03-31",
-   "reading_pct": 9.3885,
-   "label": "mid",
-   "counterfactual_reading_pct": 11.6703,
-   "counterfactual_label": "mid",
+   "reading_pct": 8.1827,
+   "label": "cheap",
+   "counterfactual_reading_pct": 9.9265,
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": false
   },
@@ -833,50 +833,50 @@
    "month_ending": "2026-04-30",
    "reading_pct": 7.1345,
    "label": "cheap",
-   "counterfactual_reading_pct": 21.6587,
+   "counterfactual_reading_pct": 20.5456,
    "counterfactual_label": "rich",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2026-05-31",
-   "reading_pct": 13.3935,
+   "reading_pct": 12.4858,
    "label": "mid",
-   "counterfactual_reading_pct": 14.4306,
-   "counterfactual_label": "mid",
+   "counterfactual_reading_pct": 9.8314,
+   "counterfactual_label": "cheap",
    "near_a_swap": true,
-   "bucket_changed_by_the_swap": false
+   "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2026-06-30",
-   "reading_pct": 14.6982,
+   "reading_pct": 14.7919,
    "label": "mid",
-   "counterfactual_reading_pct": 23.631,
+   "counterfactual_reading_pct": 20.8906,
    "counterfactual_label": "rich",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": true
   },
   {
    "month_ending": "2026-07-31",
-   "reading_pct": 25.9802,
+   "reading_pct": 25.943,
    "label": "rich",
-   "counterfactual_reading_pct": 27.0218,
+   "counterfactual_reading_pct": 26.5197,
    "counterfactual_label": "rich",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2026-08-31",
-   "reading_pct": 11.2485,
+   "reading_pct": 11.4956,
    "label": "mid",
-   "counterfactual_reading_pct": 13.779,
+   "counterfactual_reading_pct": 12.6373,
    "counterfactual_label": "mid",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": false
   },
   {
    "month_ending": "2026-09-30",
-   "reading_pct": 9.2318,
+   "reading_pct": 9.0287,
    "label": "cheap",
    "counterfactual_reading_pct": null,
    "counterfactual_label": null,
@@ -894,34 +894,34 @@
   },
   {
    "month_ending": "2026-11-30",
-   "reading_pct": 18.1895,
-   "label": "rich",
-   "counterfactual_reading_pct": 22.5688,
-   "counterfactual_label": "rich",
-   "near_a_swap": true,
-   "bucket_changed_by_the_swap": false
-  },
-  {
-   "month_ending": "2026-12-31",
-   "reading_pct": 10.486,
+   "reading_pct": 18.0173,
    "label": "mid",
-   "counterfactual_reading_pct": 17.0031,
+   "counterfactual_reading_pct": 26.4806,
    "counterfactual_label": "rich",
    "near_a_swap": true,
    "bucket_changed_by_the_swap": true
+  },
+  {
+   "month_ending": "2026-12-31",
+   "reading_pct": 13.8058,
+   "label": "mid",
+   "counterfactual_reading_pct": 13.9728,
+   "counterfactual_label": "mid",
+   "near_a_swap": true,
+   "bucket_changed_by_the_swap": false
   }
  ],
  "today": {
-  "asof": "2026-12-01",
-  "reading_pct": 9.488,
-  "cheap_below_pct": 9.249,
-  "rich_above_pct": 15.23,
+  "asof": "2026-12-02",
+  "reading_pct": 10.837,
+  "cheap_below_pct": 10.274,
+  "rich_above_pct": 18.046,
   "label_spot": 1,
-  "churn_abs_median_pp": 2.3012,
-  "churn_abs_p90_pp": 5.9848,
-  "margin_to_cheap_edge_pp": 0.239,
-  "margin_to_rich_edge_pp": 5.742,
-  "margin_to_nearest_edge_pp": 0.239,
+  "churn_abs_median_pp": 2.1779,
+  "churn_abs_p90_pp": 5.5489,
+  "margin_to_cheap_edge_pp": 0.562,
+  "margin_to_rich_edge_pp": 7.209,
+  "margin_to_nearest_edge_pp": 0.562,
   "inside_the_swap_noise": true,
   "label_names": "mid",
   "parent_label_in_force": "mid",

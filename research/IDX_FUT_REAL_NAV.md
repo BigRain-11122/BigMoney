@@ -2,16 +2,16 @@
 
 Every carry number on the basis pages is a daily difference between the continuous series and its index with the splice days deleted -- a model of rolling, not a roll. This page books the roll: hold the contract with the most open interest, move to its successor when another one takes that over by 5.0%, and mark both legs at the same close, so the seam costs nothing by construction rather than by being masked out.
 
-Evidence cutoff: `2026-11-30`  ·  generated 2026-12-01T22:40:37
+Evidence cutoff: `2026-12-02`  ·  generated 2026-12-03T07:45:34
 
 ## The roll book against the published mask
 
 | product | years | rolls/yr | futures %/yr | index %/yr | discount (gross) | discount net @ 1.5bp | published (observed mask) |
 |---|---|---|---|---|---|---|---|
-| IF | 8.06 | 9.18 | 6.47 | 2.89 | **3.648** | **3.51** | 3.697 |
-| IC | 8.06 | 7.81 | 14.37 | 5.3 | **8.804** | **8.687** | 7.311 |
-| IH | 8.06 | 11.04 | 3.78 | 1.44 | **2.461** | **2.295** | 2.441 |
-| IM | 4.32 | 5.32 | 7.18 | -2.64 | **10.34** | **10.261** | 8.942 |
+| IF | 8.07 | 9.17 | 6.37 | 2.77 | **3.67** | **3.532** | 3.723 |
+| IC | 8.07 | 7.81 | 14.33 | 5.3 | **8.767** | **8.65** | 7.271 |
+| IH | 8.07 | 11.03 | 3.75 | 1.39 | **2.494** | **2.329** | 2.481 |
+| IM | 4.33 | 5.31 | 7.14 | -2.58 | **10.222** | **10.142** | 8.833 |
 
 A negative futures column with a positive discount is the normal shape: the contract converges into the index without the index paying a dividend.
 
@@ -21,12 +21,12 @@ Cost is a ladder, not a claim: the floor is the exchange fee (0.46bp) plus one t
 
 | product | breakeven bp/roll | 0.0bp | 1.5bp | 4.0bp | 8.0bp | 15.0bp |
 |---|---|---|---|---|---|---|
-| IF | 7.06 | 3.648 | 3.51 | 3.281 | 2.914 ✗ | 2.271 ✗ |
-| IC | 74.27 | 8.804 | 8.687 | 8.492 | 8.179 | 7.632 |
-| IH | 0.0 | 2.461 ✗ | 2.295 ✗ | 2.019 ✗ | 1.577 ✗ | 0.805 ✗ |
-| IM | 137.99 | 10.34 | 10.261 | 10.128 | 9.915 | 9.542 |
+| IF | 7.3 | 3.67 | 3.532 | 3.303 | 2.936 ✗ | 2.294 ✗ |
+| IC | 73.87 | 8.767 | 8.65 | 8.455 | 8.143 | 7.596 |
+| IH | 0.0 | 2.494 ✗ | 2.329 ✗ | 2.053 ✗ | 1.612 ✗ | 0.84 ✗ |
+| IM | 136.02 | 10.222 | 10.142 | 10.009 | 9.797 | 9.425 |
 
-**No line breaks inside the floor cost band**: the weakest allows 7.06 bp per roll, i.e. roughly 4.7x the commission-plus-tick floor of 1.5 bp. The cost assumption was never what decided these lines -- the mask was.
+**No line breaks inside the floor cost band**: the weakest allows 7.3 bp per roll, i.e. roughly 4.9x the commission-plus-tick floor of 1.5 bp. The cost assumption was never what decided these lines -- the mask was.
 
 ## Admission
 
@@ -50,7 +50,7 @@ The discount is not a constant, and an average over the whole span hides the yea
 | 2023 | 0.201 (242d) | 2.626 (242d) | -0.055 (242d) | 4.402 (242d) |
 | 2024 | 2.478 (242d) | 5.644 (242d) | 1.366 (242d) | 10.164 (242d) |
 | 2025 | 4.004 (243d) | 10.758 (243d) | 1.92 (243d) | 13.59 (243d) |
-| 2026 | 6.625 (219d) | 9.269 (219d) | 4.072 (219d) | 12.145 (219d) |
+| 2026 | 6.785 (221d) | 8.96 (221d) | 4.349 (221d) | 11.61 (221d) |
 
 ## What this does not measure
 

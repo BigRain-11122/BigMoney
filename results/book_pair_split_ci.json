@@ -1,44 +1,44 @@
 {
- "generated": "2026-11-30T21:50:45+08:00",
- "evidence_cutoff": "2026-11-30",
+ "generated": "2026-12-03T07:43:08+08:00",
+ "evidence_cutoff": "2026-12-02",
  "window": {
   "first": "2020-01-03",
-  "last": "2026-11-30",
-  "months": 83,
-  "monthly_return_rows": 82
+  "last": "2026-12-02",
+  "months": 84,
+  "monthly_return_rows": 83
  },
  "inputs": {
   "blend_dep": {
    "w_cb": 0.3,
-   "window_last": "2026-11-30"
+   "window_last": "2026-12-02"
   },
   "cb_panel": {
    "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-   "size": 25453894,
-   "mtime": "2026-11-30T21:42:11"
+   "size": 25254831,
+   "mtime": "2026-12-02T18:19:13"
   },
   "etf_panel": {
    "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/daily/510300.csv",
-   "size": 100885,
-   "mtime": "2026-11-30T18:45:16"
+   "size": 102682,
+   "mtime": "2026-12-02T16:45:53"
   },
   "cb_book": "results/cb_dual_low.json",
   "etf_book": "results/etf_nobond_vt.json"
  },
  "cushion": {
   "n": 32,
-  "mean_cushion": 0.004134280457162319,
+  "mean_cushion": 0.00419266594160022,
   "improved": 16,
   "cushioned": 16,
-  "mean_etf": -0.013168372428507977,
-  "mean_cb": 0.0005550444590326012,
-  "mean_blend": -0.009034091971345658
+  "mean_etf": -0.01316837242850799,
+  "mean_cb": 0.0007494797178569136,
+  "mean_blend": -0.008975706486907771
  },
- "cushion_from_spread": 0.0041170250662621736,
+ "cushion_from_spread": 0.004175355643909471,
  "cushion_identity": {
   "claim": "to first order the cushion is the convertible weight times the month's spread; the exact cushion also carries the intra-month interaction",
-  "first_order_gap": 1.725539090014546e-05,
-  "max_month_gap": 0.0018140960700696908
+  "first_order_gap": 1.7310297690748336e-05,
+  "max_month_gap": 0.0018140960700702702
  },
  "bootstrap": {
   "draws": 4000,
@@ -48,76 +48,76 @@
    "1": {
     "draws": 4000,
     "block_length": 1,
-    "blocks_per_sample": 82.0,
+    "blocks_per_sample": 83.0,
     "too_few_blocks": false,
     "ci90": [
-     0.0009517462505087417,
-     0.007780185300521388
+     0.0010196372110100303,
+     0.007890248145685437
     ],
-    "p_one_sided_le0": 0.01075,
-    "mean_of_means": 0.004183186999019084,
+    "p_one_sided_le0": 0.0085,
+    "mean_of_means": 0.004239132201748577,
     "neg_months_per_draw": [
-     16,
-     32.017,
+     18,
+     32.01375,
      48
     ]
    },
    "3": {
     "draws": 4000,
     "block_length": 3,
-    "blocks_per_sample": 27.33,
+    "blocks_per_sample": 27.67,
     "too_few_blocks": false,
     "ci90": [
-     0.0005584037505940938,
-     0.008042257464666629
+     0.0004439242812559236,
+     0.008278406292633777
     ],
-    "p_one_sided_le0": 0.02375,
-    "mean_of_means": 0.004129127243883365,
+    "p_one_sided_le0": 0.02775,
+    "mean_of_means": 0.004166976446669008,
     "neg_months_per_draw": [
      13,
-     32.01725,
-     49
+     32.00975,
+     51
     ]
    },
    "6": {
     "draws": 4000,
     "block_length": 6,
-    "blocks_per_sample": 13.67,
+    "blocks_per_sample": 13.83,
     "too_few_blocks": false,
     "ci90": [
-     0.0005002287370901988,
-     0.008328120120604205
+     0.0004286661169030377,
+     0.008510139473231438
     ],
-    "p_one_sided_le0": 0.0275,
-    "mean_of_means": 0.004217715119176275,
+    "p_one_sided_le0": 0.0315,
+    "mean_of_means": 0.004280448641657757,
     "neg_months_per_draw": [
      17,
-     32.02775,
-     53
+     32.006,
+     51
     ]
    },
    "12": {
     "draws": 4000,
     "block_length": 12,
-    "blocks_per_sample": 6.83,
+    "blocks_per_sample": 6.92,
     "too_few_blocks": true,
     "ci90": [
-     0.0008706654292561298,
-     0.008466261158308104
+     0.0007175571723233959,
+     0.008780742155388465
     ],
-    "p_one_sided_le0": 0.01525,
-    "mean_of_means": 0.004314227484189383,
+    "p_one_sided_le0": 0.02025,
+    "mean_of_means": 0.004400066345387621,
     "neg_months_per_draw": [
      17,
-     31.98875,
-     49
+     31.979,
+     48
     ]
    }
   }
  },
  "primary_ci90": [
-  0.0005584037505940938,
-  0.008042257464666629
+  0.0004439242812559236,
+  0.008278406292633777
  ],
  "verdict": "CUSHION_SEPARABLE_POSITIVE",
  "parent_reconciliation": {
@@ -128,13 +128,13 @@
     "matched": true
    },
    "mean_etf": {
-    "ours": -0.013168372428507977,
-    "parent": -0.013168372428507977,
+    "ours": -0.01316837242850799,
+    "parent": -0.01316837242850799,
     "matched": true
    },
    "mean_blend": {
-    "ours": -0.009034091971345658,
-    "parent": -0.009034091971345744,
+    "ours": -0.008975706486907771,
+    "parent": -0.008975706486907764,
     "matched": true
    },
    "improved": {
@@ -148,89 +148,89 @@
  "parent_window_cushion": {
   "start": "2021-09-10",
   "end": "2022-09-27",
-  "etf": -0.06029621968702603,
-  "blend": -0.04556736154391916,
-  "cushion": 0.014728858143106871
+  "etf": -0.06029621968702503,
+  "blend": -0.045567361543917606,
+  "cushion": 0.014728858143107426
  },
  "robustness": {
   "no_hindsight_5050": {
    "weight": 0.5,
    "cushion": {
     "n": 32,
-    "mean_cushion": 0.006882620863584061,
+    "mean_cushion": 0.00697991425913019,
     "improved": 16,
     "cushioned": 16,
-    "mean_etf": -0.013168372428507977,
-    "mean_cb": 0.0005550444590326012,
-    "mean_blend": -0.006285751564923916
+    "mean_etf": -0.01316837242850799,
+    "mean_cb": 0.0007494797178569136,
+    "mean_blend": -0.006188458169377801
    },
    "boot": {
     "1": {
      "draws": 4000,
      "block_length": 1,
-     "blocks_per_sample": 82.0,
+     "blocks_per_sample": 83.0,
      "too_few_blocks": false,
      "ci90": [
-      0.0015501883923154803,
-      0.013019577868986557
+      0.001679977439690591,
+      0.01320267686017799
      ],
-     "p_one_sided_le0": 0.01125,
-     "mean_of_means": 0.006964782450854734,
+     "p_one_sided_le0": 0.00875,
+     "mean_of_means": 0.007058005866845642,
      "neg_months_per_draw": [
-      16,
-      32.017,
+      18,
+      32.01375,
       48
      ]
     },
     "3": {
      "draws": 4000,
      "block_length": 3,
-     "blocks_per_sample": 27.33,
+     "blocks_per_sample": 27.67,
      "too_few_blocks": false,
      "ci90": [
-      0.0008934364808366275,
-      0.013439867042008544
+      0.0007074875698966715,
+      0.013823119968411656
      ],
-     "p_one_sided_le0": 0.02475,
-     "mean_of_means": 0.006872999132083622,
+     "p_one_sided_le0": 0.02825,
+     "mean_of_means": 0.006935989911697724,
      "neg_months_per_draw": [
       13,
-      32.01725,
-      49
+      32.00975,
+      51
      ]
     },
     "6": {
      "draws": 4000,
      "block_length": 6,
-     "blocks_per_sample": 13.67,
+     "blocks_per_sample": 13.83,
      "too_few_blocks": false,
      "ci90": [
-      0.0007965771960387056,
-      0.013901549040420295
+      0.0006922572372004816,
+      0.014203108226597923
      ],
-     "p_one_sided_le0": 0.028,
-     "mean_of_means": 0.007022112245287119,
+     "p_one_sided_le0": 0.0315,
+     "mean_of_means": 0.007126519910149656,
      "neg_months_per_draw": [
       17,
-      32.02775,
-      53
+      32.006,
+      51
      ]
     },
     "12": {
      "draws": 4000,
      "block_length": 12,
-     "blocks_per_sample": 6.83,
+     "blocks_per_sample": 6.92,
      "too_few_blocks": true,
      "ci90": [
-      0.00141015611918822,
-      0.014151867624461197
+      0.0011721766082172516,
+      0.014664591491110601
      ],
-     "p_one_sided_le0": 0.01575,
-     "mean_of_means": 0.007184148372739885,
+     "p_one_sided_le0": 0.0205,
+     "mean_of_means": 0.007327111419983647,
      "neg_months_per_draw": [
       17,
-      31.98875,
-      49
+      31.979,
+      48
      ]
     }
    },
@@ -239,54 +239,54 @@
   "leave_one_month_out": [
    {
     "dropped": "2022-04",
-    "etf": -0.033805921027992625,
-    "cb": -0.04026861324024622,
-    "blend": -0.035512110205673686,
-    "mean_cushion": 0.00432268270344759
+    "etf": -0.03380592102799285,
+    "cb": -0.040268613240246,
+    "blend": -0.035512110205673575,
+    "mean_cushion": 0.004382951590609282
    },
    {
     "dropped": "2020-09",
-    "etf": -0.0325061142321833,
-    "cb": -0.04097813103558268,
-    "blend": -0.03476030131507246,
-    "mean_cushion": 0.004340360055228496
+    "etf": -0.03250611423218319,
+    "cb": -0.040978131035582566,
+    "blend": -0.03476030131507235,
+    "mean_cushion": 0.0044006289423902
    },
    {
     "dropped": "2026-03",
-    "etf": -0.025803665471795023,
-    "cb": -0.05329590710655108,
-    "blend": -0.033877927827933196,
-    "mean_cushion": 0.0045281044188816896
+    "etf": -0.025803665471796133,
+    "cb": -0.05103632324163365,
+    "blend": -0.03319871160908705,
+    "mean_cushion": 0.004566463105435418
    }
   ],
   "by_year": {
    "2020": {
     "n": 4,
-    "mean_cushion": 0.008635460412454637
+    "mean_cushion": 0.008635460412454665
    },
    "2021": {
     "n": 3,
-    "mean_cushion": 0.014859909746986144
+    "mean_cushion": 0.014859909746985997
    },
    "2022": {
     "n": 7,
-    "mean_cushion": 0.0013862135093431563
+    "mean_cushion": 0.0013862135093429975
    },
    "2023": {
     "n": 6,
-    "mean_cushion": 0.0012548462014643398
+    "mean_cushion": 0.0012548462014644324
    },
    "2024": {
     "n": 3,
-    "mean_cushion": 0.019424668639517934
+    "mean_cushion": 0.019424668639517823
    },
    "2025": {
     "n": 2,
-    "mean_cushion": 0.0054486058045030705
+    "mean_cushion": 0.005553862768411799
    },
    "2026": {
     "n": 7,
-    "mean_cushion": -0.004746912223332979
+    "mean_cushion": -0.004510080569876325
    }
   }
  },
@@ -298,11 +298,11 @@
   "blend months are read off the daily-rebalanced blend level, not rebuilt as a weighted sum of monthly returns"
  ],
  "sentences": [
-  "In the 32 months the ETF book ends down, the 70/30 split gives back +0.41pp less of the fall on average (-0.90% vs -1.32%), and it is better in 16 of them.",
-  "Resampling those months in blocks of 3 gives a 90% interval of +0.06pp to +0.80pp, so the number is distinguishable from zero.",
+  "In the 32 months the ETF book ends down, the 70/30 split gives back +0.42pp less of the fall on average (-0.90% vs -1.32%), and it is better in 16 of them.",
+  "Resampling those months in blocks of 3 gives a 90% interval of +0.04pp to +0.83pp, so the number is distinguishable from zero.",
   "That is arithmetic, not skill: to first order every month's cushion is the convertible weight times the month's spread, so this reading never claims the split forecasts anything (the shortcut averages out to 0.2bp of error, though any single month drifts up to 18.1bp -- which is why the blend month is read off its own level).",
-  "The +1.47pp the earlier window reading showed is a rolling 12-month figure (2021-09-10..2022-09-27); the month-by-month average is the smaller +0.41pp, and the smaller number is the one this interval covers.",
+  "The +1.47pp the earlier window reading showed is a rolling 12-month figure (2021-09-10..2022-09-27); the month-by-month average is the smaller +0.42pp, and the smaller number is the one this interval covers.",
   "Small but signed: the split wins only 16 of 32 losing months, so the average cannot be coming from winning most of them -- it comes from the convertible half holding up in the months it does help."
  ],
- "md": "# How sure is the split's cushion? (book_pair_split_ci)\n\ngenerated 2026-11-30T21:50:45+08:00 · bar 2026-11-30 · window 2020-01-03..2026-11-30\n\n## Reading\n\n- In the 32 months the ETF book ends down, the 70/30 split gives back +0.41pp less of the fall on average (-0.90% vs -1.32%), and it is better in 16 of them.\n- Resampling those months in blocks of 3 gives a 90% interval of +0.06pp to +0.80pp, so the number is distinguishable from zero.\n- That is arithmetic, not skill: to first order every month's cushion is the convertible weight times the month's spread, so this reading never claims the split forecasts anything (the shortcut averages out to 0.2bp of error, though any single month drifts up to 18.1bp -- which is why the blend month is read off its own level).\n- The +1.47pp the earlier window reading showed is a rolling 12-month figure (2021-09-10..2022-09-27); the month-by-month average is the smaller +0.41pp, and the smaller number is the one this interval covers.\n- Small but signed: the split wins only 16 of 32 losing months, so the average cannot be coming from winning most of them -- it comes from the convertible half holding up in the months it does help.\n\n## The months the ETF ends down\n\n| measure | value |\n|---|---|\n| months | 32 |\n| mean ETF month | -1.32% |\n| mean convertible month | 0.06% |\n| mean split month | -0.90% |\n| mean cushion | +0.41pp |\n| months improved | 16 of 32 |\n| first-order w x spread | +0.41pp |\n| first-order gap (mean) | 0.2bp |\n| first-order gap (worst single month) | 18.1bp |\n| parent's own negative-month reading | matches |\n\n## Two rulers, one cushion\n\nThe earlier window reading showed +1.47pp across a rolling 12-month window (2021-09-10..2022-09-27): split -4.56% vs ETF -6.03%. The month-by-month average over the 32 losing months is +0.41pp -- averaging months and averaging one window are not the same operation, and this face puts its interval on the smaller number.\n\n## Block bootstrap of the mean cushion\n\n| block (months) | blocks/sample | 90% interval | P(mean<=0) | negative months/draw |\n|---|---|---|---|---|\n| 1 | 82.00 | +0.10pp to +0.78pp | 0.011 | min 16 / mean 32.0 / max 48 |\n| 3 | 27.33 | +0.06pp to +0.80pp | 0.024 | min 13 / mean 32.0 / max 49 |\n| 6 | 13.67 | +0.05pp to +0.83pp | 0.028 | min 17 / mean 32.0 / max 53 |\n| 12 *too few blocks* | 6.83 | +0.09pp to +0.85pp | 0.015 | min 17 / mean 32.0 / max 49 |\n\n## Robustness (never changes the primary verdict)\n\n- no-hindsight 50/50: mean cushion +0.69pp over 32 months, 90% interval +0.09pp to +1.34pp, verdict CUSHION_SEPARABLE_POSITIVE\n- dropping 2022-04 (ETF -3.38%, convertible -4.03%, split -3.55%) leaves the mean at +0.43pp\n- dropping 2020-09 (ETF -3.25%, convertible -4.10%, split -3.48%) leaves the mean at +0.43pp\n- dropping 2026-03 (ETF -2.58%, convertible -5.33%, split -3.39%) leaves the mean at +0.45pp\n\n## By year (only negative ETF months)\n\n| year | months | mean cushion |\n|---|---|---|\n| 2020 | 4 | +0.86pp |\n| 2021 | 3 | +1.49pp |\n| 2022 | 7 | +0.14pp |\n| 2023 | 6 | +0.13pp |\n| 2024 | 3 | +1.94pp |\n| 2025 | 2 | +0.54pp |\n| 2026 | 7 | -0.47pp |\n\n## What this face does not say\n\n- it does not say the split forecasts a bad month (it cannot: to first order the cushion is the weight times the spread)\n- it does not model the cost of moving money between the books (r2176 does)\n- it does not test a different window; it puts an interval on the one the earlier reading published\n"
+ "md": "# How sure is the split's cushion? (book_pair_split_ci)\n\ngenerated 2026-12-03T07:43:08+08:00 · bar 2026-12-02 · window 2020-01-03..2026-12-02\n\n## Reading\n\n- In the 32 months the ETF book ends down, the 70/30 split gives back +0.42pp less of the fall on average (-0.90% vs -1.32%), and it is better in 16 of them.\n- Resampling those months in blocks of 3 gives a 90% interval of +0.04pp to +0.83pp, so the number is distinguishable from zero.\n- That is arithmetic, not skill: to first order every month's cushion is the convertible weight times the month's spread, so this reading never claims the split forecasts anything (the shortcut averages out to 0.2bp of error, though any single month drifts up to 18.1bp -- which is why the blend month is read off its own level).\n- The +1.47pp the earlier window reading showed is a rolling 12-month figure (2021-09-10..2022-09-27); the month-by-month average is the smaller +0.42pp, and the smaller number is the one this interval covers.\n- Small but signed: the split wins only 16 of 32 losing months, so the average cannot be coming from winning most of them -- it comes from the convertible half holding up in the months it does help.\n\n## The months the ETF ends down\n\n| measure | value |\n|---|---|\n| months | 32 |\n| mean ETF month | -1.32% |\n| mean convertible month | 0.07% |\n| mean split month | -0.90% |\n| mean cushion | +0.42pp |\n| months improved | 16 of 32 |\n| first-order w x spread | +0.42pp |\n| first-order gap (mean) | 0.2bp |\n| first-order gap (worst single month) | 18.1bp |\n| parent's own negative-month reading | matches |\n\n## Two rulers, one cushion\n\nThe earlier window reading showed +1.47pp across a rolling 12-month window (2021-09-10..2022-09-27): split -4.56% vs ETF -6.03%. The month-by-month average over the 32 losing months is +0.42pp -- averaging months and averaging one window are not the same operation, and this face puts its interval on the smaller number.\n\n## Block bootstrap of the mean cushion\n\n| block (months) | blocks/sample | 90% interval | P(mean<=0) | negative months/draw |\n|---|---|---|---|---|\n| 1 | 83.00 | +0.10pp to +0.79pp | 0.009 | min 18 / mean 32.0 / max 48 |\n| 3 | 27.67 | +0.04pp to +0.83pp | 0.028 | min 13 / mean 32.0 / max 51 |\n| 6 | 13.83 | +0.04pp to +0.85pp | 0.032 | min 17 / mean 32.0 / max 51 |\n| 12 *too few blocks* | 6.92 | +0.07pp to +0.88pp | 0.020 | min 17 / mean 32.0 / max 48 |\n\n## Robustness (never changes the primary verdict)\n\n- no-hindsight 50/50: mean cushion +0.70pp over 32 months, 90% interval +0.07pp to +1.38pp, verdict CUSHION_SEPARABLE_POSITIVE\n- dropping 2022-04 (ETF -3.38%, convertible -4.03%, split -3.55%) leaves the mean at +0.44pp\n- dropping 2020-09 (ETF -3.25%, convertible -4.10%, split -3.48%) leaves the mean at +0.44pp\n- dropping 2026-03 (ETF -2.58%, convertible -5.10%, split -3.32%) leaves the mean at +0.46pp\n\n## By year (only negative ETF months)\n\n| year | months | mean cushion |\n|---|---|---|\n| 2020 | 4 | +0.86pp |\n| 2021 | 3 | +1.49pp |\n| 2022 | 7 | +0.14pp |\n| 2023 | 6 | +0.13pp |\n| 2024 | 3 | +1.94pp |\n| 2025 | 2 | +0.56pp |\n| 2026 | 7 | -0.45pp |\n\n## What this face does not say\n\n- it does not say the split forecasts a bad month (it cannot: to first order the cushion is the weight times the spread)\n- it does not model the cost of moving money between the books (r2176 does)\n- it does not test a different window; it puts an interval on the one the earlier reading published\n"
 }

@@ -2,7 +2,7 @@
 
 The carry numbers on the basis pages are priced with a roll mask.  Both masks in use are guesses -- one from the size of a basis step, one from where the most negative step falls near expiry.  This page replaces the guess with the observation: which contract the market was actually holding, read from open interest, and what the two legs were worth on the day they were both quoted.
 
-Evidence cutoff: `2026-11-30`  ·  generated 2026-12-01T22:40:37
+Evidence cutoff: `2026-12-02`  ·  generated 2026-12-03T07:45:34
 
 ## Does each mask land on the real rolls?
 
@@ -19,22 +19,22 @@ Carry is the same measurement under three masks, on the same days (the window be
 
 | product | window | days named | rolls in window | carry: size | calendar | observed | admit: size / cal / obs | jump ratio |
 |---|---|---|---|---|---|---|---|---|
-| IC | 2020-01-02 → 2026-11-30 | 100.0% | 74 | 3.45 | 9.42 | 7.31 | True / True / True | 3.3 |
-| IF | 2020-01-02 → 2026-11-30 | 100.0% | 70 | 2.07 | 5.71 | 3.70 | False / True / True | 2.9 |
-| IH | 2020-01-02 → 2026-11-30 | 100.0% | 74 | 1.83 | 5.70 | 2.44 | False / True / False | 1.9 |
-| IM | 2022-07-22 → 2026-11-30 | 100.0% | 36 | 6.04 | 12.26 | 8.94 | True / True / True | 4.0 |
+| IC | 2020-01-02 → 2026-12-02 | 100.0% | 74 | 3.41 | 9.38 | 7.27 | True / True / True | 3.3 |
+| IF | 2020-01-02 → 2026-12-02 | 100.0% | 70 | 2.09 | 5.74 | 3.72 | False / True / True | 2.9 |
+| IH | 2020-01-02 → 2026-12-02 | 100.0% | 74 | 1.87 | 5.74 | 2.48 | False / True / False | 1.9 |
+| IM | 2022-07-22 → 2026-12-02 | 100.0% | 36 | 5.94 | 12.14 | 8.83 | True / True / True | 4.0 |
 
 「days named」 is the share of trading days in the window whose contract could be identified by matching the continuous close to a contract close to the tick. 「jump ratio」 is the median absolute basis step on the days we call rolls over the same statistic on all other days -- the price's corroboration of the naming (a ratio near 1 would mean the naming and the series disagree about where the seam is).
 
 ## How many observations behind each number
 
-- **IC**: 2017-01-17 to 2026-11-30, 2394 bars; 84 splices over the whole span (77.2% of days named); 83 with a measured gap, median -33.6 pts; OI agrees on 61.5% of named days
+- **IC**: 2017-01-17 to 2026-12-02, 2396 bars; 84 splices over the whole span (77.3% of days named); 83 with a measured gap, median -33.6 pts; OI agrees on 61.5% of named days
   - years excluded from the comparison for want of contract data: 2017 (0.0%), 2018 (0.0%), 2019 (71.7%)
-- **IF**: 2017-01-17 to 2026-11-30, 2394 bars; 81 splices over the whole span (77.4% of days named); 79 with a measured gap, median -11.4 pts; OI agrees on 69.6% of named days
+- **IF**: 2017-01-17 to 2026-12-02, 2396 bars; 81 splices over the whole span (77.4% of days named); 79 with a measured gap, median -11.4 pts; OI agrees on 69.6% of named days
   - years excluded from the comparison for want of contract data: 2017 (0.0%), 2018 (0.4%), 2019 (72.5%)
-- **IH**: 2017-01-17 to 2026-11-30, 2394 bars; 85 splices over the whole span (77.3% of days named); 84 with a measured gap, median -0.2 pts; OI agrees on 74.8% of named days
+- **IH**: 2017-01-17 to 2026-12-02, 2396 bars; 85 splices over the whole span (77.3% of days named); 84 with a measured gap, median -0.2 pts; OI agrees on 74.8% of named days
   - years excluded from the comparison for want of contract data: 2017 (0.0%), 2018 (0.0%), 2019 (72.1%)
-- **IM**: 2022-07-22 to 2026-11-30, 1056 bars; 36 splices over the whole span (100.0% of days named); 36 with a measured gap, median -48.4 pts; OI agrees on 69.8% of named days
+- **IM**: 2022-07-22 to 2026-12-02, 1058 bars; 36 splices over the whole span (100.0% of days named); 36 with a measured gap, median -48.4 pts; OI agrees on 69.8% of named days
   - years excluded from the comparison for want of contract data: none
 
 ## Adoption
