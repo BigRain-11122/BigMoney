@@ -6144,3 +6144,33 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - 探针：孤儿面=0；repo_write_contention=CLEAN（PEER_IDLE_ALIVE）；watermark 绿（red=false）；D-19 decisions sha256=79e3083b… 未变；fleet/orders 119 件全 ack。
 
 | 2026-12-03T19:09:25+08:00 | 2432 | 试验场队列结算落地：`failed→done` 一格（NO_EDGE_AFTER_COST）+ 银行卡 `queued→answered`，带回滚可验证的 APPLIED 面与 35/35 自检；同时修掉 C2_cost_model 的读侧盲区（成本率搬到面顶层，重跑逐字段仅多一键） | `results/bench_cell_settle_apply.json`（check rc0 APPLIED_VERIFIED）+`research/BENCH-CELL-SETTLE.md`；读者口径复验=refill 25 answered/2 blocked == supply_truth 25；block_board 24 绿 2 红 | 下轮：给 STARVING 的试验线补一道新题（银行卡 open=0）|
+
+**当前活**：把这本书的钱按来源拆开：给跨境（QDII）腿单独立一个档，跑全池 / 去跨境 / 只跨境三臂，看这本书的钱里有多少来自海外腿
+**最近实物**：scripts/etf_book_crossborder_split.py（selftest 16/16）+ results/etf_book_crossborder_split.json（--check rc0）+ research/BENCH-ETF-BOOK-CROSSBORDER.md（判词 HELPS_ONLY_PARTIALLY：H1 +1.02pp 过 / H2 8.6% 不过 / H3 夏普 +0.076 过）
+**下个里程碑**：把这道已答的题登记进试验银行卡并让 STARVING 解冻（干净窗，窗 ≤48h）
+
+### 本轮实测
+- 新面 `etf_book_crossborder_split`：三臂同面板同格（N5/R20/10bp/去债），全池 8.57%/0.886/-12.54%，去跨境 7.55%/0.810/-14.51%，只跨境 12.77%/0.778/-30.33%。
+- 判据先冻结后跑：H1（全池−去跨境 ≥+1.0pp）实测 +1.02pp 过；H2（占毛利 ≥10%）实测 8.6% 不过；H3（夏普改善）实测 +0.076 过 → **HELPS_ONLY_PARTIALLY**。
+- 口径：这本书的毛利 49.2% 来自境内权益、31.1% 商品、8.8% 债、8.6% 跨境、2.0% 货币；84 个调仓日里 21.4% 持有过跨境腿，平均权重 8.1%，最高一期全是跨境。
+- 读者面规矩：跨境腿有功（+1.02pp、回撤少 2pp、夏普高 0.076）但份量不够，**不可对读者宣称「海外配置带来超额」**；只跨境的 5 腿篮子回撤 -30%，不可单用。
+- 探针：孤儿面=0；repo_write_contention=**CONTENTION**（另有一 interactive 宿主 pid 65740 在写共享面，本轮按 r1907 只做新增文件面、未跑 S6 链、未登记银行卡）；watermark=insufficient_history（首采样，py 3.5%、32 核 CPU 71%）；冒烟上张 STALE_STAMP（69/69 PASS 后被中断，腿不作证据，本轮让路未重跑）。
+- 任务面：Bigmoney-IterationLoop / Bigmoney-LoopWatchdog 均在役（LogonType=InteractiveToken，S4U 需提权，非会话可修）。
+- 本地未达 origin commit 数：见下方 commit 后复核。
+
+| 2026-12-03T19:44:21+08:00 | 2433 | 跨境（QDII）腿从「权益」档里拆出来单独立档：三臂同格对照显示这本书的钱仍是境内选股（毛利 91.4%），跨境腿只贡献 +1.02pp/年与 0.076 夏普，份量 8.6% 不够立论 | `results/etf_book_crossborder_split.json`（--check rc0）+`research/BENCH-ETF-BOOK-CROSSBORDER.md`+`scripts/etf_book_crossborder_split.py`（selftest 16/16） | 下轮：干净窗把这张已答题登记进 WORK-BANK/BENCH-QUEUE，让 STARVING 解冻 |
+
+**当前活**：把这本书的钱按来源拆开：给跨境（QDII）腿单独立一个档，跑全池 / 去跨境 / 只跨境三臂，看这本书的钱里有多少来自海外腿
+**最近实物**：scripts/etf_book_crossborder_split.py（selftest 16/16）+ results/etf_book_crossborder_split.json（--check rc0）+ research/BENCH-ETF-BOOK-CROSSBORDER.md（判词 HELPS_ONLY_PARTIALLY：H1 +1.02pp 过 / H2 8.6% 不过 / H3 夏普 +0.076 过）
+**下个里程碑**：把这道已答的题登记进试验银行卡并让 STARVING 解冻（干净窗，窗 ≤48h）
+
+### 本轮实测
+- 新面 `etf_book_crossborder_split`：三臂同面板同格（N5/R20/10bp/去债），全池 8.57%/0.886/-12.54%，去跨境 7.55%/0.810/-14.51%，只跨境 12.77%/0.778/-30.33%。
+- 判据先冻结后跑：H1（全池−去跨境 ≥+1.0pp）实测 +1.02pp 过；H2（占毛利 ≥10%）实测 8.6% 不过；H3（夏普改善）实测 +0.076 过 → **HELPS_ONLY_PARTIALLY**。
+- 口径：这本书的毛利 49.2% 来自境内权益、31.1% 商品、8.8% 债、8.6% 跨境、2.0% 货币；84 个调仓日里 21.4% 持有过跨境腿，平均权重 8.1%，最高一期全是跨境。
+- 读者面规矩：跨境腿有功（+1.02pp、回撤少 2pp、夏普高 0.076）但份量不够，**不可对读者宣称「海外配置带来超额」**；只跨境的 5 腿篮子回撤 -30%，不可单用。
+- 探针：孤儿面=0；repo_write_contention=**CONTENTION**（另有一 interactive 宿主 pid 65740 在写共享面，本轮按 r1907 只做新增文件面、未跑 S6 链、未登记银行卡）；watermark=insufficient_history（首采样，py 3.5%、32 核 CPU 71%）；冒烟上张 STALE_STAMP（69/69 PASS 后被中断，腿不作证据，本轮让路未重跑）。
+- 任务面：Bigmoney-IterationLoop / Bigmoney-LoopWatchdog 均在役（LogonType=InteractiveToken，S4U 需提权，非会话可修）。
+- 本地未达 origin commit 数：见下方 commit 后复核。
+
+| 2026-12-03T19:44:21+08:00 | 2433 | 跨境（QDII）腿从「权益」档里拆出来单独立档：三臂同格对照显示这本书的钱仍是境内选股（毛利 91.4%），跨境腿只贡献 +1.02pp/年与 0.076 夏普，份量 8.6% 不够立论 | `results/etf_book_crossborder_split.json`（--check rc0）+`research/BENCH-ETF-BOOK-CROSSBORDER.md`+`scripts/etf_book_crossborder_split.py`（selftest 16/16） | 下轮：干净窗把这张已答题登记进 WORK-BANK/BENCH-QUEUE，让 STARVING 解冻 |

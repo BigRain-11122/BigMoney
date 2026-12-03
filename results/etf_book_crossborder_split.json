@@ -1,0 +1,246 @@
+{
+ "face": "etf_book_crossborder_split",
+ "question": "这本书的钱里有多少来自跨境（QDII）腿？把跨境腿单列成档后，它的贡献、份量和风险调整价值各是多少？",
+ "evidence_cutoff": "2026-12-02",
+ "panel_digest": {
+  "tail_bar": "2026-12-02",
+  "n_symbols": 1650,
+  "sha16": "6a65ad7394bbdba2"
+ },
+ "class_map": {
+  "n_crossborder": 236,
+  "n_domestic": 1414,
+  "classes": [
+   "crossborder",
+   "equity",
+   "bond",
+   "money",
+   "commodity",
+   "convertible",
+   "unclassified"
+  ],
+  "cash_bond_kw": [
+   "债",
+   "短融",
+   "货币",
+   "日利",
+   "快线",
+   "存单",
+   "政金",
+   "国开",
+   "信用",
+   "城投"
+  ],
+  "crossborder_kw": [
+   "纳指",
+   "纳斯达克",
+   "标普",
+   "道琼斯",
+   "日经",
+   "恒生",
+   "港股",
+   "中概",
+   "德国",
+   "法国",
+   "亚太",
+   "东南亚",
+   "美国",
+   "全球",
+   "海外",
+   "越南",
+   "沙特",
+   "印度",
+   "日本",
+   "韩国",
+   "欧洲",
+   "台湾",
+   "H股"
+  ]
+ },
+ "crossborder_names_sample": [
+  {
+   "symbol": "159920",
+   "name": "恒生ETF华夏"
+  },
+  {
+   "symbol": "513050",
+   "name": "中概互联网ETF易方达"
+  },
+  {
+   "symbol": "513100",
+   "name": "纳指ETF国泰"
+  },
+  {
+   "symbol": "513180",
+   "name": "恒生科技ETF华夏"
+  },
+  {
+   "symbol": "513500",
+   "name": "标普500ETF博时"
+  },
+  {
+   "symbol": "513520",
+   "name": "日经ETF华夏"
+  },
+  {
+   "symbol": "510900",
+   "name": "恒生中国企业ETF易方达"
+  },
+  {
+   "symbol": "513000",
+   "name": "日经225ETF易方达"
+  },
+  {
+   "symbol": "513010",
+   "name": "恒生科技ETF易方达"
+  },
+  {
+   "symbol": "513020",
+   "name": "港股科技ETF国泰"
+  },
+  {
+   "symbol": "513030",
+   "name": "德国ETF华安"
+  },
+  {
+   "symbol": "513040",
+   "name": "港股通互联网ETF易方达"
+  },
+  {
+   "symbol": "513060",
+   "name": "恒生医疗ETF博时"
+  },
+  {
+   "symbol": "513070",
+   "name": "港股通消费ETF易方达"
+  },
+  {
+   "symbol": "513080",
+   "name": "法国ETF华安"
+  },
+  {
+   "symbol": "513110",
+   "name": "纳指ETF华泰柏瑞"
+  },
+  {
+   "symbol": "513120",
+   "name": "港股创新药ETF广发"
+  },
+  {
+   "symbol": "513130",
+   "name": "恒生科技ETF华泰柏瑞"
+  },
+  {
+   "symbol": "513140",
+   "name": "港股通金融ETF华泰柏瑞"
+  },
+  {
+   "symbol": "513150",
+   "name": "港股通科技ETF华泰柏瑞"
+  },
+  {
+   "symbol": "513160",
+   "name": "港股科技ETF银华"
+  },
+  {
+   "symbol": "513170",
+   "name": "恒生央企ETF鹏华"
+  },
+  {
+   "symbol": "513190",
+   "name": "港股通金融ETF华夏"
+  },
+  {
+   "symbol": "513200",
+   "name": "港股通医药ETF易方达"
+  },
+  {
+   "symbol": "513210",
+   "name": "恒生ETF易方达"
+  }
+ ],
+ "cell": {
+  "n_hold": 5,
+  "rebal": 20,
+  "cost_bp_side": 10.0,
+  "execution": "decision at close t, execute at open t+1, hold to next open",
+  "universe": "bond-free (same as production cell)"
+ },
+ "arms": {
+  "A_full": {
+   "stats": {
+    "label": "A_full",
+    "years": 6.91,
+    "start_level": 1.0106,
+    "cagr": 0.0857,
+    "vol": 0.1026,
+    "sharpe": 0.886,
+    "maxdd": -0.1254,
+    "worst_year": -0.0117,
+    "neg_years": 1,
+    "worst_month": -0.0496,
+    "pos_months_pct": 0.663
+   },
+   "turnover": 1.2547619047619047
+  },
+  "B_domestic_only": {
+   "stats": {
+    "label": "B_domestic",
+    "years": 6.91,
+    "start_level": 1.0081,
+    "cagr": 0.0755,
+    "vol": 0.0997,
+    "sharpe": 0.81,
+    "maxdd": -0.1451,
+    "worst_year": -0.0135,
+    "neg_years": 2,
+    "worst_month": -0.0413,
+    "pos_months_pct": 0.663
+   },
+   "turnover": 1.2119047619047618
+  },
+  "C_crossborder_only": {
+   "stats": {
+    "label": "C_cb_only",
+    "years": 6.91,
+    "start_level": 1.0187,
+    "cagr": 0.1277,
+    "vol": 0.182,
+    "sharpe": 0.778,
+    "maxdd": -0.3033,
+    "worst_year": -0.1704,
+    "neg_years": 1,
+    "worst_month": -0.0806,
+    "pos_months_pct": 0.542
+   },
+   "turnover": 0.9499999999999998
+  }
+ },
+ "attribution_share_of_gross": {
+  "crossborder": 0.08569155433415525,
+  "equity": 0.4922053112363609,
+  "bond": 0.08845577624799696,
+  "money": 0.020020830724030124,
+  "commodity": 0.3112562067084336,
+  "convertible": 0.0023703207490219846,
+  "unclassified": 0.0
+ },
+ "crossborder_weight_in_book": {
+  "mean": 0.08095238095238096,
+  "max": 1.0,
+  "share_of_rebalances_holding_any": 0.21428571428571427,
+  "n_rebalances": 84
+ },
+ "criteria": {
+  "H1_min_pp": 1.0,
+  "H1_observed_pp": 1.02,
+  "H2_min_share": 0.1,
+  "H2_observed_share": 0.08569155433415525,
+  "H3_sharpe_gain": 0.07599999999999996,
+  "H3_passed": true,
+  "passed_count": 2
+ },
+ "verdict": "HELPS_ONLY_PARTIALLY",
+ "reading": "全池年化 8.57%、去跨境 7.55%（差 +1.02pp）；跨境腿占毛利 8.57%；夏普 0.886 vs 0.810。三条中两条过：跨境腿有功但不足以单独当作钱源——不可对读者宣称「海外配置带来超额」。",
+ "flips_repaired": 169
+}

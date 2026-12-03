@@ -1,9 +1,9 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把试验场队列的「状态词」和「磁盘上的答案」对了一遍：33 格里 32 格真完成，唯一那格的问题早已有答案但落在未声明路径，队列读成 failed，会被重跑",
-  "最近实物": "scripts/bench_cell_answer_truth.py + results/bench_cell_answer_truth.json + research/BENCH-CELL-ANSWER-TRUTH.md（2026-12-03T18:25:38+08:00）",
-  "下个里程碑": "下一轮干净窗把结算计划应用到 BENCH-QUEUE.json（status=done / verdict 指向真答案件 / result 路径纠正），24h 内"
+  "当前活": "把这本书的钱按来源拆开：给跨境（QDII）腿单独立一个档，跑全池 / 去跨境 / 只跨境三臂，看这本书的钱里有多少来自海外腿",
+  "最近实物": "scripts/etf_book_crossborder_split.py（selftest 16/16）+ results/etf_book_crossborder_split.json（--check rc0）+ research/BENCH-ETF-BOOK-CROSSBORDER.md（判词 HELPS_ONLY_PARTIALLY：H1 +1.02pp 过 / H2 8.6% 不过 / H3 夏普 +0.076 过）",
+  "下个里程碑": "把这道已答的题登记进试验银行卡并让 STARVING 解冻（干净窗，窗 ≤48h）"
  },
  "active_lane": "engineering: ETF book faces x CEO page",
  "activity": "r2431 bench cell answer truth",
@@ -1984,7 +1984,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2432,
+ "round_no": 2433,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3201,5 +3201,39 @@
  "通过_r2363": "machine.json=bm-c · contention rc=3 CONTENTION (peer host alive, peer-only shared writes) -> new-file faces only. PRODUCT: limitup_broken_board_overnight -- the limit-up overnight edge is priced by the seal itself. 342,923 touched-limit events (cutoff 2026-11-30): sealed (closed at the limit, needs a queue fill) 222,704 events / 7,049 dates, net W1 (buy close, sell next open) +1.67% t=62.9, +1.15% at 3x cost; broken (touched but closed below, fully buyable at the close) 120,219 events / 7,410 dates, net W1 -1.16% t=-59.4 (-1.68% at 3x) and negative in every year 2015-2026 and in all three fade-depth buckets; control (non-touched, equal weight) -0.31%. So 35.1% of all touched-limit events are buyable at the close and they systematically lose -- r2361's f* bar is not a measurement problem, it is the price of the state 'sealed'. Side finding, printed not promoted: the broken board's NEXT-SESSION window (buy open t+1, sell close t+1) is +0.47% t=14.8 vs control +0.14%, i.e. the buyable coin is the opposite window -- no capacity, turnover, ST or tick study yet. Contamination measured, not hidden: sealed rows closing >2pp above the band (resumptions / no-limit days) are counted and priced separately in the face. Panel freshness checked against the collector (settled exp 2026-11-30 == cache cutoff) not against the cache itself. Evidence: selftest 9/9 (incl. a negative control that a strong sealed cohort cannot upgrade a negative broken one), run rc0, check rc0, hand-edited page digit -> CHECK FAILED then restored rc0. NOT done: no S6 chain leg, no smoke leg, no CEO page section, no methodology card (all shared faces, CONTENTION); full smoke not run (~950s) so no red-count claim; S6 chain left to the in-flight runner (r2342 resume tool) to avoid double-spend.",
  "竞争_r2424": "repo_write_contention CLEAN rc0 (single codely host pid=101212)",
  "记账_r2424": "chain legs 40+60+60(max-legs top-N, duplicate re-run) + resume 9 new legs rc0; ceo_live_usage regen+check OK; daily_report; dashboard stale-takeover derive; attrition CLEAN",
- "未验证_r2424": "full smoke not rerun this round (adopted 14:30:53 833/833 + smoke_red_recheck leg matched); watchdog S4U XML flip still denied (known limitation)"
+ "未验证_r2424": "full smoke not rerun this round (adopted 14:30:53 833/833 + smoke_red_recheck leg matched); watchdog S4U XML flip still denied (known limitation)",
+ "r2433": {
+  "ts": "2026-12-03T19:44:21+08:00",
+  "machine": "bm-c",
+  "new": "scripts/etf_book_crossborder_split.py (new cell: cross-border legs as their own class)",
+  "faces": [
+   "results/etf_book_crossborder_split.json",
+   "research/BENCH-ETF-BOOK-CROSSBORDER.md"
+  ],
+  "verdict": "HELPS_ONLY_PARTIALLY",
+  "numbers": {
+   "n_crossborder": 236,
+   "n_domestic": 1414,
+   "cagr_full": 0.0857,
+   "cagr_domestic_only": 0.0755,
+   "cagr_cb_only": 0.1277,
+   "sharpe_full": 0.886,
+   "sharpe_domestic_only": 0.81,
+   "cb_share_of_gross": 0.0857,
+   "cb_mean_weight": 0.0809,
+   "rebalances_holding_any_cb": 0.214
+  },
+  "criteria": {
+   "H1_pp": 1.02,
+   "H2_share": 0.0857,
+   "H3_sharpe_gain": 0.076,
+   "passed": 2
+  },
+  "honest": [
+   "三臂统一在 base 格（无 8% 波动目标）上比，与生产面 n5_vt08 的 11.48% 不可对照",
+   "QDII 分类靠名前缀（债/货币词优先），236/1650 只；名称既无债也无跨境词的仍按波动率分档",
+   "本轮 CONTENTION（另有一 interactive 宿主在写共享面），故未登记 WORK-BANK/BENCH-QUEUE，未跑 S6 链"
+  ],
+  "prev_round": 2432
+ }
 }
