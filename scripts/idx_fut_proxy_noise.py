@@ -45,6 +45,8 @@ Run:  python scripts/idx_fut_proxy_noise.py            (writes results/idx_fut_p
       python scripts/idx_fut_proxy_noise.py --selftest (offline, synthetic)
       python scripts/idx_fut_proxy_noise.py --check    (re-derive and compare)
 """
+import copy
+import hashlib
 import json
 import math
 import os
@@ -358,9 +360,34 @@ def _r(v, nd=4):
     return None if v is None else round(v, nd)
 
 
+def _sha_file(path):
+    h = hashlib.sha256()
+    try:
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 16), b""):
+                h.update(chunk)
+    except OSError:
+        return None
+    return h.hexdigest()
+
+
+def inputs_digest():
+    """The panels this face priced.  A new bar changes the median in the third decimal, so
+    the face has to be able to say "my inputs moved" instead of "my arithmetic broke"
+    (r1934/r2392 family)."""
+    parts = {}
+    for fut, (code, _name, etf) in sorted(base.PAIRS.items()):
+        parts[fut + ".fut"] = _sha_file(os.path.join(base.FUT_DIR, fut + ".csv"))
+        parts[fut + ".idx"] = _sha_file(os.path.join(base.IDX_DIR, code + ".csv"))
+        parts[fut + ".etf"] = _sha_file(os.path.join(base.ROOT, "data", "daily", etf + ".csv")) \
+            if etf else None
+    return hashlib.sha256(json.dumps(parts, sort_keys=True).encode("utf-8")).hexdigest()
+
+
 def build():
     face = {
         "generated": datetime.now().isoformat(timespec="seconds"),
+        "inputs_digest": inputs_digest(),
         "who_pays": WHO_PAYS,
         "prereg": {"noise_max_bp": NOISE_MAX_BP, "rule_agree_min": RULE_AGREE_MIN,
                    "min_days": MIN_DAYS, "widest_pct": WIDEST_PCT,
@@ -576,6 +603,22 @@ def selftest():
     L("a moving basis is judged on its merits",
       judge_pair(0.0, {"days": 100, "agree_pct": 100.0}, 50.0)["verdict"] == "PROXY_FIT")
 
+    _f = {"inputs_digest": "a", "pairs": {"IF": {"status": "ok", "daily_noise_bp": 20.84,
+                                                 "level_offset_pct": 0.239, "verdict": "PROXY_FIT",
+                                                 "rule": {"agreement": {"agree_pct": 67.7}}}}}
+    L("same inputs, same numbers -> OK", compare_faces(_f, copy.deepcopy(_f))[0] == "OK")
+    _m = copy.deepcopy(_f)
+    _m["pairs"]["IF"]["daily_noise_bp"] = 20.83
+    L("same inputs, one number moved -> CHECK_FAILED (a defect, not drift)",
+      compare_faces(_f, _m)[0] == "CHECK_FAILED")
+    _m["inputs_digest"] = "b"
+    L("a moved panel reads STALE (the chain pays a refresh, not a fix)",
+      compare_faces(_f, _m)[0] == "STALE")
+    _n = copy.deepcopy(_f)
+    _n.pop("inputs_digest")
+    L("a face that never recorded its inputs reads STALE, not OK and not a defect",
+      compare_faces(_n, _f)[0] == "STALE")
+
     bad = [n for n, ok in legs if not ok]
     for n, ok in legs:
         log("  %s %s" % ("PASS" if ok else "FAIL", n))
@@ -583,12 +626,17 @@ def selftest():
     return 0 if not bad else 1
 
 
-def check():
-    if not os.path.exists(OUT):
-        log("CHECK_FAIL no face on disk")
-        return 1
-    old = json.load(open(OUT, encoding="utf-8"))
-    new = build()
+def compare_faces(old, new):
+    """STALE when the panels moved under a published face; CHECK_FAILED only when the same
+    inputs re-derive to different numbers.  The distinction is what lets the chain pay a
+    refresh on one and stop on the other (r1934)."""
+    od, nd = old.get("inputs_digest"), new.get("inputs_digest")
+    if not od and nd:
+        # A face published before it recorded its inputs cannot prove they stood still.
+        # Calling that a defect would be a guess; STALE is what it can honestly say.
+        return "STALE", []
+    if od and nd and od != nd:
+        return "STALE", []
     problems = []
     for fut, v in new["pairs"].items():
         o = old["pairs"].get(fut) or {}
@@ -603,6 +651,20 @@ def check():
         if (o.get("rule") or {}).get("agreement", {}).get("agree_pct") != \
                 (v.get("rule") or {}).get("agreement", {}).get("agree_pct"):
             problems.append("%s.agree_pct moved" % fut)
+    return ("CHECK_FAILED" if problems else "OK"), problems
+
+
+def check():
+    if not os.path.exists(OUT):
+        log("CHECK_FAIL no face on disk")
+        return 1
+    old = json.load(open(OUT, encoding="utf-8"))
+    new = build()
+    verdict, problems = compare_faces(old, new)
+    if verdict == "STALE":
+        log("STALE the panels moved since this face priced them (%s.. -> %s..); re-run to republish"
+            % ((old.get("inputs_digest") or "")[:12], (new.get("inputs_digest") or "")[:12]))
+        return 2
     if problems:
         log("CHECK_FAIL " + "; ".join(problems[:6]))
         return 1
