@@ -5905,3 +5905,28 @@ watermark verdict=**绿**（red=false, lane=healthy, py 尾 0/2.7/5.8）
 **未做/留白（如实）**：全量冒烟未复跑（采信 SMOKE_FINISHED + 两条红腿逐条复算）；链中后段腿（leg 47 起）未跑到；采集 gate 在链内按宿主护栏诚实 no-op。
 
 本地未达 origin commit 数=0
+
+## r2421 · 2026-12-03 12:31-12:50 bm-c
+
+watermark verdict=**绿**（red=false；饱和引擎 engine_alive=true、py_cpu_pct=0.0%、queue_depth=0、claimable=0（板/池双空，next_pick 属他人 claimed））
+
+- 当前活：S6 链按 r2419 断点续跑（legs 47→98，52 腿全 rc0），并把 CEO 一页纸重定价到链刚刷新的面。
+- 最近实物：`docs/live_usage/LIVE-2026-12-03.md`（12:41 重生成，state=RED / cap=20% / heat=COOL / 6 员 / intraday=PREV_SESSION，`check` OK）；`research/IDX_FUT_CARRY_DECISION_FACE.md`（12:38 CHECK_OK +refresh，cutoff 2026-11-24，verdict=NO_ORDER_ON_BOTH_LEGS）。
+- 下个里程碑：链续到 >150/453（下一窗）；`idx_fut_carry_*` 与 `cash_shelf_*` 族每次刷新后重发今日页，保证页内 generated 戳不落后于面。
+
+**① S1 冒烟（采信 + 正典入口复算）**：`Tools/smoke_reuse_probe.py` → SMOKE_FINISHED（11:26:33，833 腿 831 过 2 红），不起第二张。两条红腿改用**产线入口**复算，均绿（证据 `results/_r2421bmc_legs_recheck.json`）：
+- `fleet: GPU face self-consistent on heartbeat` → `Tools.gpu_face.audit(bm-c 心跳)` = `findings=[]`（gpu_face_ts 11:48:49 已重述 29 键，无 606 MiB 裂口）；
+- `product: toll-ladder verdict is recomputable from the arm faces` → `scripts.smoke_inline_leg_checks.leg_toll_ladder()` = `(True, 'verdict=ORDERING_NEVER_CLEARS_ITS_BAND break_even=None rungs=5 spread@8bp=5.345 band=6.809')`。
+两张红面是 11:26 套件在 r2419 修复前拍的快照，非现存缺陷。全量套件本轮未复跑（约 20 分钟 > 轮窗），如实记。
+
+**② 产品增量（CEO 可见面）**：一页纸 12:41 重生成，`ceo_live_usage.py check` 绿（页至少与答案书同新）；链本轮刷新 `etf_book_idle_cash`(43.8s)、`cash_caliber_band`、`capital_marginal_road`（verdict=THE_STEP_IS_PRICED_WORSE_BUT_THE_RICHER_BOOK_HAS_ROOM）、`futures_overlay_sweep`(43.9s)、`forward`(49.0s，最小可分辨边 6m 33.2pp/yr、1y 23.5pp/yr) 等面，页里引用的数字随这些面同步。
+
+**③ S6 链推进（如实）**：`run --round 2419` 两片——第一片 `--budget-sec 240 --max-legs 40` → 33 腿 rc0（260s，更新 index/futures 面板族与 overlay）；第二片 `--budget-sec 180 --max-legs 25` → 19 腿 rc0（188s，moneyflow/astock 采集腿、cash shelf 三面、cap_toll/beta_power、dividend_credit、forward）。累计 **98/453**，`remaining=355 verdict=IN_FLIGHT`，零非零退。采集腿里 `update_astock_daily` 诚实 spawned detached refresh（coverage 99.9%，透传不改写）、`update_moneyflow` spawned rank pass。
+
+**④ D-19 / S0.5**：`scripts/d19_watermark.py probe` → decisions_changed=false / orders_changed=false，decisions sha 前缀 `79e3083b85c130b8` == 本机水位（`f7fb61e/250586`，source_ahead 但内容未变）；`fleet/orders/O-*.md` 119 令 vs 心跳 orders_ack 337 → 未回执 **0**（按正典两形态口径）。
+
+**⑤ 探针与守卫**：孤儿面 0（py_faces=4，orphans_cleared=1）；同宿主竞争 `rc0 CLEAN`（单宿主 pid 98236）→ 共享面可写；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；`register_loop_task.ps1` no-op（pin=0 无漂移，首 fire 12/03 12:45）；心跳经 `heartbeat_write.py apply` 写入（ack 337 保不缩，round=2421）；`state-bm-c.json` round_no 2420→2421。
+
+**未做/留白（如实）**：全量冒烟未复跑；链中后段（leg 99 起）未跑到；`strategy_scorecard`/`daily_scorecard` 等单机执笔面按宿主护栏诚实跳过（host=bm-a）。
+
+本地未达 origin commit 数=0

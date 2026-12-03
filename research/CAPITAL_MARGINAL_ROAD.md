@@ -1,7 +1,7 @@
 # Capital: where the next yuan goes
 
 <!-- MARGINAL-ROAD:BEGIN -->
-generated 2026-12-03T07:52:22+08:00  ·  evidence_cutoff 2026-12-02  ·  read-only over 7 published faces
+generated 2026-12-03T12:40:39+08:00  ·  evidence_cutoff 2026-12-02  ·  read-only over 7 published faces
 
 ## Same 1,179,702 CNY, three roads
 

@@ -1,6 +1,6 @@
 # CEO 实盘使用一页纸 · 2026-12-03
 
-> 自动生成 2026-12-03T12:25:19 · T-105 v2.1 · 纯聚合面（零新判据）· [版本台账](../../research/DECISION_CHAIN_LEDGER.md)
+> 自动生成 2026-12-03T12:41:46 · T-105 v2.1 · 纯聚合面（零新判据）· [版本台账](../../research/DECISION_CHAIN_LEDGER.md)
 
 ## ⓪ 本页新鲜度（先读这个）
 
@@ -258,7 +258,7 @@
     - 引擎现在按 0% 记：年化 **11.48%** / 夏普 1.131 / 回撤 -10.21%；同一条规则、同一条现金路径、只把闲置资金按回购净价 1.77% 记息：年化 **12.07%** / 夏普 1.183 / 回撤 -10.12% → **+0.59pp**
     - 为什么这不是假设：这本书 1675 根 bar 里有 1415 根持着现金（中位闲置份额 29.7%）；折成钱＝每 100 万每年 **￥5,900**
     - 复现检查：回购利率面自己的发布值与本窗口重算差 **0.0049bp**（冻结窗口对账；滚动窗口曾读出 0.78bp 的假漂移→那一次判 REFUSE，所以这一节只在冻结窗上判）
-    - 出处：`results/etf_book_idle_cash.json`｜generated 2026-12-03T07:47:54｜cutoff 2026-12-02
+    - 出处：`results/etf_book_idle_cash.json`｜generated 2026-12-03T12:36:05｜cutoff 2026-12-02
 
 ## ⑦ 指数期货 carry 书 · 开仓资金线（纯读出）
 
@@ -269,7 +269,7 @@
 - 撤单范围：`WITHDRAW_FROM_TICKET`（2026-11-17·bm-c round 1780）＝只撤可执行票面；前向纸面序列是 append-only 证据行，改标签不重写、不截断、不删除
   - 纸面账本 8 手**不删不改**，标签 `FUNDED_BY_A_LARGER_CAPITAL`（它记的是那份更大资本账户的行为，不是这本书的）
   - 撤单是**条件的**不是判词：资金补到首档后同一规则自动还回 1 手（撤单对资本，不对袖面）
-- 出处：`results/idx_fut_carry_open_capital.json`｜generated 2026-12-03T07:48:38+08:00｜cutoff 2026-12-02｜尺子 `results/idx_fut_carry_sizing_spec.json`／`results/idx_fut_carry_capital_ladder.json`
+- 出处：`results/idx_fut_carry_open_capital.json`｜generated 2026-12-03T12:36:44+08:00｜cutoff 2026-12-02｜尺子 `results/idx_fut_carry_sizing_spec.json`／`results/idx_fut_carry_capital_ladder.json`
 - **「8% 波动」在这本书上是 14.13% 的实际值、一年 141,262 元**：账本 1057 根 bar 实测年波动 14.13%、比 8% 高 6.13pp——**所以先咬住的是波动尺，而这句话本身有价钱**
   - 要让它真的等于 8%，资本得是 **1,765,775 元**（是这本书净值的 1.77 倍）；代价是账面年化从 28.07% 摊薄到 **15.90%**（少 12.18pp），夏普两边一样——**8% 是尺码，不是质量**
   - 这笔资本摆不摆得下，要看权益袖自己的 1% ADV 线：最松的那个 session 容得下（窗口 [1,765,775 , 10,763,266]），中位 session 只到 11,235,194、最紧的一个 9,230,479——**窗口在最松的那天才开着**（DIAL_FITS_EVERY_SESSION）
@@ -278,11 +278,11 @@
 - **合约盘家底（TAILS_ARE_EXPIRY_NOT_STALL | SOME_CONTRACTS_NEVER_PRINTED_YET）**：盘上 **418 个合约文件**，其中 335 个有过 bar、**83 个从未出过数**；死尾 331 个（1–30 天 4／31–90 天 8／91–365 天 36／一年以上 283）——还活着的只有 **4 个**：IC2612、IF2612、IH2612、IM2612
   - 死尾是**到期**不是断供：最老的那根停在 2019-03-15（IH1903，2819 天前）。所以「这盘子里有 418 个合约」**不等于**「它有 418 个合约的历史」
   - 写手自认的活跃集与盘子重读：**一致**
-  - 出处：`results/futures_panel_provenance.json`｜面板日 2026-12-02｜活跃窗自 2026-11-23 起｜写手 `scripts/update_futures_contracts.py`（S6 链每趟·本趟 ALREADY_CURRENT·2026-12-03T07:47:57+0800）｜generated 2026-12-03T07:48:38+08:00｜cutoff 2026-12-02
+  - 出处：`results/futures_panel_provenance.json`｜面板日 2026-12-02｜活跃窗自 2026-11-23 起｜写手 `scripts/update_futures_contracts.py`（S6 链每趟·本趟 ALREADY_CURRENT·2026-12-03T12:36:08+0800）｜generated 2026-12-03T12:36:43+08:00｜cutoff 2026-12-02
 - **那 83 个从未出数的合约（SOURCE_SERVES_NONE_CONTROL_HELD）**：4 个是到期日在盘面最新 bar 之后（还没上市，等它自然出数）、63 个整段寿命早于盘面最早一根（2018-10-22）、**16 个寿命压在窗内**——只有这一组才可能是我们漏采
   - 拿源直问这组：抽问 IC1810、IC1902、IF1901、IH1811、IM2207、IC1701、IC1805、IF1711、IH1705、IH1809（含窗内组与窗外组），**0 个回得来数**；对照组 IC1903（1 根）、IM2512（165 根） 都照常返回，说明不是端点把所有人当空的哑探针
   - 所以这套空文件**不是我们漏采，是这个端点只留还挂着的合约**；把 2017-2019 那批「补历史」写进计划前先读这一行
-  - 出处：`results/futures_panel_gaps.json`｜generated 2026-12-03T07:48:38+0800｜cutoff 2026-09-21｜探针沿自 2026-12-03T04:18:05+0800
+  - 出处：`results/futures_panel_gaps.json`｜generated 2026-12-03T12:36:44+0800｜cutoff 2026-09-21｜探针沿自 2026-12-03T07:48:38+0800
 - **贴水择时（RULE）**：规则＝enter only when the discount sits in the widest 20% of its trailing year；进场带是分位 **≤ 20%**（贴水越宽＝分位越低，数字方向与「宽」相反）
   - IC 分位 55.4（basis -1.03%）不在带内；IM 分位 67.8（basis -0.79%）不在带内；IF 分位 70.6（basis -0.57%）不在带内；IH 分位 54.6（basis -0.6%）不在带内
   - 在 2026-12-02 那根 bar 上**四个品种都不在带内**：时机这一半是关的，等贴水回到最宽的五分之一
@@ -303,13 +303,13 @@
   - IC 每手名义 1,301,000·14% 初始保证金 182,140·保证金臂首档 298,059；IM 每手名义 1,246,360·14% 初始保证金 174,490·保证金臂首档 292,290
   - **两把尺子差 IC 3.96×、IM 4.00×**：按保证金口径能开的杠杆是波动预算的这么多倍 —— 多出来的部分就是这本书故意不用的风险空间
   - 追缴不是这条线的风险：四个品种历史最差盘中（IC -8.91%、IM -9.45%）离追缴线还差一个数量级
-  - 出处：`results/idx_fut_carry_margin.json`｜generated 2026-12-03T07:48:39+0800｜cutoff 2026-12-02｜保证金率=规则参数扫描（非本书测度）
+  - 出处：`results/idx_fut_carry_margin.json`｜generated 2026-12-03T12:36:44+0800｜cutoff 2026-12-02｜保证金率=规则参数扫描（非本书测度）
 - **换月不是免费的**（`results/idx_fut_carry_risk.json`）：桌面上一直按交易所文件底 **1.5bp/次** 计（手续费＋一个最小变动价），而本仓从各合约自己的日高/日低量出来的中位数是 **IC 30.8bp、IM 28.2bp、IF 19.8bp、IH 21.1bp** —— 差一个数量级；按各自换月次数折成每年：**IC 2.41pp/年、IM 1.50pp/年、IF 1.82pp/年、IH 2.33pp/年**
   - 这条袖面与这本书的差距（前面是文件底、后面是实测中位）：IC 9.08 → 6.79pp、IM 9.37 → 7.95pp、IF 2.41 → 0.72pp —— 判决不改（IC/IM 仍进、IF/IH 仍不进），改的是「差距有多大」这件事本身
   - 诚实一条：实测中位来自**日高/日低估计量**（Corwin-Schultz），它读的是当日振幅而不是报价带，所以高的一头会饱和；文件底与实测中位是两种口径，**不相加、不平均**，要一个确定数必须有一条报价带
   - 出处：与上面「带内不等于这本书会买」那节读的是同一张面、同一次生成（`results/idx_fut_carry_risk.json`｜generated 2026-12-03T12:24:13｜cutoff 2026-12-02），只是段不同
 - 账面每一根 bar 都在合约盘上找得到（`results/futures_book_marks.json`）：前向 P&L 的每个收盘价都能被盘上的报价重算——这是少见的干净状态，不是沉默
-  - 出处：`results/futures_book_marks.json`｜generated 2026-12-03T07:48:38｜cutoff 2026-12-02
+  - 出处：`results/futures_book_marks.json`｜generated 2026-12-03T12:36:44｜cutoff 2026-12-02
 - **一手期货替掉多少 ETF 底仓**（`BETTER_PER_YUAN_BUT_NOT_BUYABLE_AT_THIS_CAPITAL`）：同一手不只有一种算法，三把尺子各自成一个数，**不相加、不平均**
   - 风险尺：一手对冲后一年赔上 93,622 = 8% 预算的 **117.0%**，等于 ETF 底仓 **89.2%** 的风险 —— 一手不是加点仓位，是几乎整本书
   - 每元资金尺（**唯一可比的一对**）：同一笔钱放这本期货 **10.69%**（夏普 1.34）vs ETF 底仓 **11.48%**（夏普 1.13）
@@ -412,7 +412,7 @@
   - 这一关要多少钱（答案簿逐账户原句）：
     - 资本线 IC：首档 1 手要 ￥1,174,472，本金 ￥1,000,000，差 ￥174,472（17.45%）；可执行票状态 WITHDRAWN
     - 资本线 IM：首档 1 手要 ￥1,168,074，本金 ￥1,000,000，差 ￥168,074（16.81%）；可执行票状态 WITHDRAWN
-    - 回到能下单的那条路（`results/idx_fut_carry_open_capital.json` 自己采纳的）：补到首档 ￥1,179,702 → 拿回 1 lot (and one more lot per further rung)；出处 generated 2026-12-03T07:48:38+08:00｜cutoff 2026-12-02
+    - 回到能下单的那条路（`results/idx_fut_carry_open_capital.json` 自己采纳的）：补到首档 ￥1,179,702 → 拿回 1 lot (and one more lot per further rung)；出处 generated 2026-12-03T12:36:44+08:00｜cutoff 2026-12-02
 - **卡在「面判词、资本线 AU、资本线 SC」的 2 张**：
   - `census_commodity`（census）：判词 **GO** · 年化 +4.99% · 回撤 -21.74%
     - 这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：14 臂里 2 臂 GO，面判词描述的是空间、不下单，看臂；已 GO 的 tsmom lookback=120,skip=21 ls、tsmom lookback=250,skip=21 ls，最近的未过臂 tsmom lookback=250,skip=21 long 年化 4.54%，它的面没公布检查明细，只给读数：夏普 0.752、样本外年化 8.39%. 复验的价：不值得再烧——面的话由自家 2/14 臂 GO 支撑，缺的是票不是证据
