@@ -9,7 +9,7 @@ Config: 12 names of a 1542-instrument bond-free pool, rebalance every 20 bars, 1
 | 2020-2023 -- as coded | 4.2% | 0.48 | -11.3% | 9.9% | 8% (1.24x) |
 | 2024 onwards -- as coded | 17.6% | 1.66 | -10.3% | 10.5% | 8% (1.31x) |
 
-**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-03 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.37pp/yr apart on the same panel, and the two are NOT on the same priced bar). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
+**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-03 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.37pp/yr apart on the same panel). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
 
 Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row 2 is the same rule with the score held one bar back -- the fill this card declares. Size off row 2.
 
@@ -24,7 +24,7 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `e21e03ea3ec8fb63` (5294 bars x 1651 symbols, 2005-02-23->2026-12-03, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-03 / ticket 2026-12-03 / page 2026-12-03 (compared at 2026-12-04 01:11:23); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-03 / ticket 2026-12-03 / page 2026-12-03 (compared at 2026-12-04 02:24:25); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: ONE_WORLD** -- all 10 width arms priced `0da5db6fb52db845` (cutoff 2026-12-02); the verdicts that license this card's width are measurements on one panel.
 

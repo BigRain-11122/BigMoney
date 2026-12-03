@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-03",
  "beta_target": 0.2,
- "generated": "2026-12-03T23:24:14+08:00",
+ "generated": "2026-12-04T02:25:15+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -318,9 +318,9 @@
   "same_decision_bar": true,
   "ticket_is_prefix_of_card": true,
   "card_names": 12,
-  "card_priced_bar": "2026-12-02",
+  "card_priced_bar": "2026-12-03",
   "ticket_priced_bar": "2026-12-03",
-  "same_priced_bar": false,
+  "same_priced_bar": true,
   "card_feed_status": "current"
  },
  "next_decision_bars": 4,
@@ -515,19 +515,19 @@
     "pct": 1.7677,
     "annual_cny": 10055.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-03T14:52:14",
+    "asof": "2026-12-04T02:23:24",
     "book_cagr_without_pct": 11.48,
     "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
     "declared": {
-     "cagr_without_pct": 9.23,
-     "cagr_with_pct": 9.81,
-     "sharpe_with": 0.938,
+     "cagr_without_pct": 9.22,
+     "cagr_with_pct": 9.8,
+     "sharpe_with": 0.937,
      "maxdd_with_pct": -11.93,
      "lag": 1,
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
-    "declared_gap_pp": -2.26,
+    "declared_gap_pp": -2.27,
     "gap_vs_spot_bp": -45.77,
     "gap_vs_spot_cny": -2604.0,
     "per_year_net_pct": {
@@ -540,7 +540,7 @@
      "2026": 1.064
     },
     "per_year_src": "etf_book_cash_vehicle.json",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-03"
    },
    "rolls_per_year": 243,
    "fee_bp_per_roll": 0.1,
@@ -588,7 +588,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-03 23:24:14",
+   "at": "2026-12-04 02:25:15",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -736,7 +736,7 @@
   "inputs": {
    "gap": {
     "path": "results/etf_book_sibling_gap.json",
-    "sha256": "f614628faf24aa6e75e601f681989d4bea9ca544d88a5fddefe1b1a7fb1ffa39"
+    "sha256": "493d20508bbe7337156ea236c88fc21a26c32c7146cc69efc6984a1876cecab7"
    }
   },
   "criteria": {
@@ -1533,20 +1533,20 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-03T23:24:14",
-  "evidence_cutoff": "2026-12-02",
+  "generated": "2026-12-04T02:25:15",
+  "evidence_cutoff": "2026-12-03",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
   "grid": {
    "rebal": 20,
    "grid_source": "import",
-   "as_of": "2026-12-02",
+   "as_of": "2026-12-03",
    "anchor_bar": "2026-11-11",
    "anchor_source": "results/etf_book_production/latest.json#sheet.last_decision_bar",
    "anchor_on_calendar": true,
    "phase": 0,
    "next_bar": "2026-12-09",
-   "bars_away": 5,
+   "bars_away": 4,
    "crosscheck": {
     "rule": "official calendar origin mod rebal == 0",
     "next_bar": "2026-12-09",
@@ -1561,14 +1561,14 @@
     "face": "results/etf_book_production/latest.json",
     "key": "sheet.bars_until_next_decision",
     "printed": "2026-12-09",
-    "note": "2026-12-02 起第 5 根（面自己写的 bars_until_next_decision）",
+    "note": "2026-12-03 起第 4 根（面自己写的 bars_until_next_decision）",
     "sheet": {
-     "as_of_bar": "2026-12-02",
+     "as_of_bar": "2026-12-03",
      "last_decision_bar": "2026-11-11",
-     "bars_until_next_decision": 5,
+     "bars_until_next_decision": 4,
      "is_grid_decision_bar": false
     },
-    "bars_from_sheet": 5,
+    "bars_from_sheet": 4,
     "on_grid": true,
     "agrees": true
    },
@@ -1578,7 +1578,7 @@
     "key": "decision_date",
     "printed": "2026-12-09",
     "note": "权限面自己签的决策日",
-    "bars_from_sheet": 5,
+    "bars_from_sheet": 4,
     "on_grid": true,
     "agrees": true
    },
@@ -1589,7 +1589,7 @@
     "printed": "2026-12-09",
     "note": "换票节自己算的（grid=20，来源=anchor）",
     "grid": 20,
-    "bars_from_sheet": 5,
+    "bars_from_sheet": 4,
     "on_grid": true,
     "agrees": true
    }
@@ -1619,7 +1619,7 @@
    "last": "2026-12-03"
   },
   "verdict": "AGREE",
-  "sentence": "下一根决策 bar = 2026-12-09（锚点 2026-11-11 起每 20 根，距 2026-12-02 5 根）。票面上三个面都这么说。",
+  "sentence": "下一根决策 bar = 2026-12-09（锚点 2026-11-11 起每 20 根，距 2026-12-03 4 根）。票面上三个面都这么说。",
   "caveats": [
    "网格只回答「下一次重排是哪一天」，它对此外的事（触发面、过路费、折扣兑现）一无所知，也不替它们作证。",
    "相位取自已发布的 last_decision_bar（别人已经落账的事实），不是本面自选；官方日历原点的同相位只是交叉核对，两者不一致时以锚点为准并披露。",
@@ -1680,7 +1680,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-03T23:24:14",
+  "generated": "2026-12-04T02:25:15",
   "evidence_cutoff": "2026-12-03",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -1892,26 +1892,26 @@
   "ticket_rule": "beta",
   "card_rule": "vol",
   "ticket": {
-   "cagr": 0.1058,
+   "cagr": 0.1057,
    "sharpe": 1.308,
    "maxdd": -0.0589,
-   "vol": 0.0809
+   "vol": 0.0808
   },
   "card": {
-   "cagr": 0.1195,
+   "cagr": 0.1194,
    "sharpe": 1.342,
    "maxdd": -0.0743,
    "vol": 0.089
   },
   "width_effect": {
    "beta": {
-    "ticket_width_cagr": 0.1058,
-    "card_width_cagr": 0.0948,
+    "ticket_width_cagr": 0.1057,
+    "card_width_cagr": 0.0947,
     "pp": -1.1
    },
    "vol": {
-    "ticket_width_cagr": 0.1106,
-    "card_width_cagr": 0.1195,
+    "ticket_width_cagr": 0.1105,
+    "card_width_cagr": 0.1194,
     "pp": 0.89
    }
   },
@@ -1920,37 +1920,37 @@
    "cagr_pp": -1.37,
    "sharpe": -0.034,
    "maxdd_pp": 1.54,
-   "vol_pp": -0.81
+   "vol_pp": -0.82
   },
   "square": {
    "cells": {
     "beta@5": {
-     "cagr": 0.1058,
+     "cagr": 0.1057,
      "sharpe": 1.308,
      "maxdd": -0.0589,
      "turnover": 1.5119,
      "cash_share": 0.5517
     },
     "beta@12": {
-     "cagr": 0.0948,
+     "cagr": 0.0947,
      "sharpe": 1.552,
      "maxdd": -0.0419,
      "turnover": 1.2778,
      "cash_share": 0.6166
     },
     "vol@5": {
-     "cagr": 0.1106,
+     "cagr": 0.1105,
      "sharpe": 1.263,
      "maxdd": -0.0746,
      "turnover": 1.5119,
-     "cash_share": 0.473
+     "cash_share": 0.4727
     },
     "vol@12": {
-     "cagr": 0.1195,
+     "cagr": 0.1194,
      "sharpe": 1.342,
      "maxdd": -0.0743,
      "turnover": 1.2778,
-     "cash_share": 0.4154
+     "cash_share": 0.4152
     }
    },
    "width_effect_pp": {
@@ -1974,7 +1974,7 @@
   },
   "same_accounting": "one ledger (GC001 cash leg, next-open fills, 8bp/side); width and leverage rule each varied in turn",
   "source": "results/etf_book_width_audit.json",
-  "evidence_cutoff": "2026-12-02"
+  "evidence_cutoff": "2026-12-03"
  },
  "live_width_ruler": {
   "state": "inside_disagreement",
@@ -2313,14 +2313,14 @@
  },
  "priced_faces": {
   "faces": {
-   "card": "2026-12-02",
+   "card": "2026-12-03",
    "ticket": "2026-12-03",
-   "page": "2026-12-02"
+   "page": "2026-12-03"
   },
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced on different bars: card 2026-12-02 / ticket 2026-12-03 / page 2026-12-02",
+  "verdict": "SAME_DAY",
+  "detail": "all three papers priced the 2026-12-03 bar",
   "missing": [],
-  "same_day": false
+  "same_day": true
  },
  "admission": {
   "phase": {
@@ -2729,20 +2729,20 @@
  ],
  "premium": {
   "status": "produced",
-  "face_asof": "2026-12-02",
-  "stale": true,
+  "face_asof": "2026-12-03",
+  "stale": false,
   "rows": [
    {
     "symbol": "510760",
     "class": "equity",
-    "latest_pct": 0.5731333909083647,
-    "median_pct": 0.03981684252438722,
-    "lag_median_pp": 0.11178444608657134,
-    "lag_latest_pp": 5.652562126273852,
-    "nav_lag_days": 1,
+    "latest_pct": 0.33759912067206077,
+    "median_pct": 0.040200629054398807,
+    "lag_median_pp": 0.1116167389302869,
+    "lag_latest_pp": 5.639324275861046,
+    "nav_lag_days": 2,
     "nav_source": "cache-stale",
     "session_state": "SAME_SESSION",
-    "price_session": "2026-12-02",
+    "price_session": "2026-12-03",
     "counted": true,
     "verdict": "LAG_DOMINATED",
     "rank": 0.6569536423841059,
@@ -2758,13 +2758,13 @@
     "symbol": "512040",
     "class": "equity",
     "latest_pct": -0.5608102452498653,
-    "median_pct": 0.016002560409655864,
-    "lag_median_pp": 0.2754010335680013,
+    "median_pct": 0.015926466446702925,
+    "lag_median_pp": 0.277631417284363,
     "lag_latest_pp": 2.491312175751792,
-    "nav_lag_days": 1,
+    "nav_lag_days": 2,
     "nav_source": "cache-stale",
     "session_state": "SAME_SESSION",
-    "price_session": "2026-12-02",
+    "price_session": "2026-12-03",
     "counted": true,
     "verdict": "LAG_DOMINATED",
     "rank": 0.25677083333333334,
@@ -2779,14 +2779,14 @@
    {
     "symbol": "159655",
     "class": "crossborder",
-    "latest_pct": 8.439150466344536,
-    "median_pct": 1.3151807547419292,
-    "lag_median_pp": 0.6608948516291013,
-    "lag_latest_pp": 2.3403237616430594,
-    "nav_lag_days": 2,
+    "latest_pct": 9.787616586133275,
+    "median_pct": 1.3159255704082384,
+    "lag_median_pp": 0.666264279560902,
+    "lag_latest_pp": 2.3694262332904383,
+    "nav_lag_days": 3,
     "nav_source": "cache-stale",
     "session_state": "SAME_SESSION",
-    "price_session": "2026-12-02",
+    "price_session": "2026-12-03",
     "counted": true,
     "verdict": "MIXED",
     "rank": 0.9859719438877755,
@@ -2801,14 +2801,14 @@
    {
     "symbol": "513690",
     "class": "crossborder",
-    "latest_pct": -1.9659702018866243,
-    "median_pct": -0.025256443258081518,
-    "lag_median_pp": 0.0789875676718177,
-    "lag_latest_pp": 2.3994962134473274,
-    "nav_lag_days": 1,
+    "latest_pct": -2.2304504981045636,
+    "median_pct": -0.02812148481441401,
+    "lag_median_pp": 0.08026292644528477,
+    "lag_latest_pp": 2.393022752439833,
+    "nav_lag_days": 2,
     "nav_source": "cache-stale",
     "session_state": "SAME_SESSION",
-    "price_session": "2026-12-02",
+    "price_session": "2026-12-03",
     "counted": true,
     "verdict": "LAG_DOMINATED",
     "rank": 0.053531598513011154,
@@ -2823,14 +2823,14 @@
    {
     "symbol": "159519",
     "class": "crossborder",
-    "latest_pct": -1.390498261877171,
-    "median_pct": 0.2223755846944231,
-    "lag_median_pp": 0.38357285547008235,
-    "lag_latest_pp": 3.4655852236140094,
-    "nav_lag_days": 1,
+    "latest_pct": -2.085747392815762,
+    "median_pct": 0.22147177359893577,
+    "lag_median_pp": 0.3904251067300746,
+    "lag_latest_pp": 3.4411510152218994,
+    "nav_lag_days": 2,
     "nav_source": "cache-stale",
     "session_state": "SAME_SESSION",
-    "price_session": "2026-12-02",
+    "price_session": "2026-12-03",
     "counted": true,
     "verdict": "LAG_DOMINATED",
     "rank": 0.02918781725888325,
@@ -2843,7 +2843,7 @@
     "rank_rulers_disagree": false
    }
   ],
-  "face_session": "2026-12-02",
+  "face_session": "2026-12-03",
   "face_session_field": "base_bar",
   "face_off_session_legs": [],
   "lag_dominated": [
@@ -2855,11 +2855,11 @@
   "unpriced": [],
   "missing_legs": [],
   "nav_lag_days": [
-   1,
-   1,
    2,
-   1,
-   1
+   2,
+   3,
+   2,
+   2
   ],
   "pct_status": "produced",
   "pct_face_asof": "2026-12-03",
@@ -2871,28 +2871,28 @@
   "pct_disagree_legs": [],
   "pct_max_shift_pp": 0.08838631606488678,
   "fwd_status": "produced",
-  "fwd_face_asof": "2026-12-02",
-  "fwd_stale": true,
+  "fwd_face_asof": "2026-12-03",
+  "fwd_stale": false,
   "fwd_verdict": "HIGH_PREMIUM_PAYS",
   "fwd_horizon": 20,
-  "fwd_sentence": "premium percentile rank-IC with the next 20 sessions is +0.012 (5 legs); 159519: after sessions in its top decile the next 20 sessions averaged +2.94% (n=49, t=+3.6); 159655: after sessions in its top decile the next 20 sessions averaged +0.06% (n=278, t=+0.2); 510760: after sessions in its top decile the next 20 sessions averaged +0.75% (n=144, t=+2.2); 512040: after sessions in its top decile the next 20 sessions averaged +1.00% (n=158, t=+2.3); 513690: after sessions in its top decile the next 20 sessions averaged +0.12% (n=171, t=+0.3) || one session: after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.31% (mean +0.37%, fell in 34% of 142 cases); no leg of this ticket sits in that band on 2026-12-02 || sample: legs 159519,159655,510760,512040,513690 replaced 159263,159501,159577,513100,513690 (last published 2026-11-10) -- not comparable across sessions",
+  "fwd_sentence": "premium percentile rank-IC with the next 20 sessions is +0.012 (5 legs); 159519: after sessions in its top decile the next 20 sessions averaged +2.94% (n=49, t=+3.6); 159655: after sessions in its top decile the next 20 sessions averaged +0.05% (n=279, t=+0.2); 510760: after sessions in its top decile the next 20 sessions averaged +0.75% (n=144, t=+2.2); 512040: after sessions in its top decile the next 20 sessions averaged +1.00% (n=158, t=+2.3); 513690: after sessions in its top decile the next 20 sessions averaged +0.12% (n=171, t=+0.3) || one session: after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.31% (mean +0.37%, fell in 34% of 142 cases); on 2026-12-03 (the ticket's own bar) the legs in that band: 159655 98.7 || sample: legs 159519,159655,510760,512040,513690 replaced 159263,159501,159577,513100,513690 (last published 2026-11-10) -- not comparable across sessions",
   "fwd_caveat": "five legs of one ticket: this is a description of these funds' own records, not a cross-sectional study and not a forecast. Overlapping windows are counted once per stride in the t-stat and reported in full only as coverage.",
   "fwd_rows": [
    {
     "symbol": "510760",
-    "bucket": "UPPER",
-    "latest_pctile": 76.19363395225464,
-    "mean_pct": 0.4854083920692167,
-    "n": 290,
-    "t": 1.810583514099047,
+    "bucket": "MID",
+    "latest_pctile": 65.73889993373095,
+    "mean_pct": 0.1717717890190743,
+    "n": 594,
+    "t": 1.0480029900762065,
     "nonoverlap_obs": 72,
-    "amount_cny": 86211.3,
-    "same_bucket_move_cny": 418.47688511196867
+    "amount_cny": 86265.0,
+    "same_bucket_move_cny": 148.17893379730447
    },
    {
     "symbol": "512040",
     "bucket": "LOW",
-    "latest_pctile": 25.70385818561001,
+    "latest_pctile": 25.742574257425744,
     "mean_pct": 0.3922808244210324,
     "n": 356,
     "t": 1.1340093614504951,
@@ -2903,39 +2903,39 @@
    {
     "symbol": "159655",
     "bucket": "TOP",
-    "latest_pctile": 96.3855421686747,
-    "mean_pct": 0.057245878030133014,
-    "n": 278,
-    "t": 0.2145061512436911,
+    "latest_pctile": 98.69608826479438,
+    "mean_pct": 0.04914749781424649,
+    "n": 279,
+    "t": 0.18473868551753422,
     "nonoverlap_obs": 46,
-    "amount_cny": 86271.0,
-    "same_bucket_move_cny": 49.38659143537605
+    "amount_cny": 86171.4,
+    "same_bucket_move_cny": 42.3510869315056
    },
    {
     "symbol": "513690",
     "bucket": "BOTTOM",
-    "latest_pctile": 7.148175725986597,
+    "latest_pctile": 5.357142857142857,
     "mean_pct": 1.0433327123938934,
     "n": 130,
     "t": 1.8129253162920218,
     "nonoverlap_obs": 64,
-    "amount_cny": 86291.2,
-    "same_bucket_move_cny": 900.3043175172393
+    "amount_cny": 86280.2,
+    "same_bucket_move_cny": 900.1895509188759
    },
    {
     "symbol": "159519",
-    "bucket": "LOW",
-    "latest_pctile": 10.05089058524173,
-    "mean_pct": 1.3344315226194772,
-    "n": 176,
-    "t": 4.487145928043462,
+    "bucket": "BOTTOM",
+    "latest_pctile": 2.9224904701397714,
+    "mean_pct": 2.0453362301496814,
+    "n": 111,
+    "t": 4.001660069713088,
     "nonoverlap_obs": 36,
-    "amount_cny": 86291.4,
-    "same_bucket_move_cny": 1151.4996429096634
+    "amount_cny": 86190.0,
+    "same_bucket_move_cny": 1762.8752967660103
    }
   ],
   "fwd_missing_legs": [],
-  "fwd_cny_total": 2858.0,
+  "fwd_cny_total": 3191.93,
   "fwd_sample_signature": "3600c87ce854",
   "fwd_sample_legs": [
    "159519",
@@ -2955,12 +2955,12 @@
   "fwd_sample_previous_session": "2026-11-10",
   "fwd_defer_verdict": "WAITING_COST",
   "fwd_defer_band": "P98P",
-  "fwd_defer_sentence": "after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.31% (mean +0.37%, fell in 34% of 142 cases); no leg of this ticket sits in that band on 2026-12-02",
+  "fwd_defer_sentence": "after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.31% (mean +0.37%, fell in 34% of 142 cases); on 2026-12-03 (the ticket's own bar) the legs in that band: 159655 98.7",
   "fwd_defer_rows": [
    {
     "symbol": "510760",
     "band": null,
-    "latest_pctile": 76.19363395225464,
+    "latest_pctile": 65.73889993373095,
     "n": 30,
     "median_pct": 0.24254593948100922,
     "share_down": 0.3333333333333333
@@ -2968,15 +2968,15 @@
    {
     "symbol": "512040",
     "band": null,
-    "latest_pctile": 25.70385818561001,
+    "latest_pctile": 25.742574257425744,
     "n": 18,
     "median_pct": 0.7928535801374426,
     "share_down": 0.2777777777777778
    },
    {
     "symbol": "159655",
-    "band": "P95_98",
-    "latest_pctile": 96.3855421686747,
+    "band": "P98P",
+    "latest_pctile": 98.69608826479438,
     "n": 48,
     "median_pct": 0.19368937905756,
     "share_down": 0.3958333333333333
@@ -2984,7 +2984,7 @@
    {
     "symbol": "513690",
     "band": null,
-    "latest_pctile": 7.148175725986597,
+    "latest_pctile": 5.357142857142857,
     "n": 34,
     "median_pct": 0.4556476186771463,
     "share_down": 0.3235294117647059
@@ -2992,7 +2992,7 @@
    {
     "symbol": "159519",
     "band": null,
-    "latest_pctile": 10.05089058524173,
+    "latest_pctile": 2.9224904701397714,
     "n": 12,
     "median_pct": 0.2591991530661586,
     "share_down": 0.25

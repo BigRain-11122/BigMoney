@@ -2,13 +2,13 @@
 
 Priced on the production engine through the same mechanism the concentration face uses: the sleeve's own score is set to NaN on the gated decision dates and the engine substitutes on its own grid -- nothing here re-implements selection, sizing or costs.
 
-Cutoff 2026-12-02 | book 12 names, rebalance 20 bars, 10.0 bp/side, 8.0% vol target | baseline CAGR 9.60% / max drawdown -11.32% over 6.91 years.
+Cutoff 2026-12-03 | book 12 names, rebalance 20 bars, 10.0 bp/side, 8.0% vol target | baseline CAGR 9.60% / max drawdown -11.32% over 6.92 years.
 
 | gate | sleeve off | CAGR vs baseline | max drawdown vs baseline | vs its own placebo | why |
 |---|---|---|---|---|---|
 | sleeve below its own 200d MA | 21/84 (25.0%) | -0.49pp | -3.27pp | loses | no drawdown gain vs baseline |
-| sleeve vol > own trailing p80 | 25/84 (29.8%) | -0.05pp | +0.79pp | wins by +6.35pp dd / +2.04pp CAGR | short of the pre-frozen bar |
-| sleeve 10% below its trailing peak | 14/84 (16.7%) | -0.27pp | -1.44pp | loses | no drawdown gain vs baseline |
+| sleeve vol > own trailing p80 | 25/84 (29.8%) | -0.05pp | +0.79pp | wins by +6.35pp dd / +2.03pp CAGR | short of the pre-frozen bar |
+| sleeve 10% below its trailing peak | 14/84 (16.7%) | -0.26pp | -1.44pp | loses | no drawdown gain vs baseline |
 
 Verdict **NO_GATE**.
 

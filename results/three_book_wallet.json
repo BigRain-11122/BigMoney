@@ -1,7 +1,7 @@
 {
  "schema": "three-book-wallet/v1",
  "face": "three_book_wallet",
- "generated": "2026-12-03T05:47:41+08:00",
+ "generated": "2026-12-04T02:44:15+08:00",
  "evidence_cutoff": "2026-12-02",
  "window": {
   "first": "2020-01-06",
@@ -57,16 +57,16 @@
    "full_history": {
     "cagr": 0.1045,
     "sharpe": 1.028,
-    "bars": 1675,
+    "bars": 1676,
     "first": "2020-01-03",
-    "last": "2026-12-02"
+    "last": "2026-12-03"
    },
-   "universe": 1541,
+   "universe": 1542,
    "flips_repaired": 169,
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/daily/510300.csv",
-    "size": 102682,
-    "mtime": "2026-12-02T16:45:53"
+    "size": 102742,
+    "mtime": "2026-12-03T16:07:34"
    },
    "scaled_to_8pct_vol_factor": 0.766091,
    "capital_floor_cny": 0.0,
@@ -105,16 +105,16 @@
    "arm": "n_hold=20 rebal=20 cost=10bp phase=0",
    "execution": "signal at close t, filled at close t+1",
    "full_history": {
-    "cagr": 0.084632,
-    "sharpe": 0.83204,
-    "bars": 4714,
+    "cagr": 0.08452,
+    "sharpe": 0.831064,
+    "bars": 4715,
     "first": "2007-07-12",
-    "last": "2026-12-02"
+    "last": "2026-12-03"
    },
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25254831,
-    "mtime": "2026-12-02T18:19:13"
+    "size": 25268718,
+    "mtime": "2026-12-04T00:32:17"
    },
    "scaled_to_8pct_vol_factor": 0.620802,
    "capital_floor_cny": 25850.2,
@@ -158,13 +158,13 @@
    "panels": [
     {
      "path": "data/futures_daily/IC.csv",
-     "size": 118264,
-     "mtime": "2026-12-02T18:27:48+08:00"
+     "size": 118310,
+     "mtime": "2026-12-04T01:21:25+08:00"
     },
     {
      "path": "data/index_daily/sh000905.csv",
-     "size": 110928,
-     "mtime": "2026-12-02T18:32:38+08:00"
+     "size": 110949,
+     "mtime": "2026-12-04T02:05:38+08:00"
     }
    ],
    "full_history": {
@@ -291,7 +291,7 @@
   },
   "book_pair_blend": {
    "face": "results/book_pair_blend.json",
-   "published_best_sharpe": 1.1286401483,
+   "published_best_sharpe": 1.1275772121,
    "why": "that face mixes the parents at their own published volatility (convertible ~10 pct, ETF 8 pct); this one scales every book to 8 pct first, so the weights mean shares of the risk budget"
   }
  },
@@ -3600,33 +3600,33 @@
    },
    "cb": {
     "path": "results/cb_dual_low.json",
-    "size": 18002,
-    "mtime": "2026-12-02T18:19:48+08:00"
+    "size": 17992,
+    "mtime": "2026-12-04T00:33:00+08:00"
    },
    "carry_panel": {
     "path": "data/futures_daily/IC.csv",
-    "size": 118264,
-    "mtime": "2026-12-02T18:27:48+08:00"
+    "size": 118310,
+    "mtime": "2026-12-04T01:21:25+08:00"
    },
    "index_panel": {
     "path": "data/index_daily/sh000905.csv",
-    "size": 110928,
-    "mtime": "2026-12-02T18:32:38+08:00"
+    "size": 110949,
+    "mtime": "2026-12-04T02:05:38+08:00"
    },
    "sizing_spec": {
     "path": "results/idx_fut_carry_sizing_spec.json",
     "size": 4409,
-    "mtime": "2026-12-03T04:18:06+08:00"
+    "mtime": "2026-12-03T15:13:07+08:00"
    },
    "cb_floor": {
     "path": "results/cb_book_ticket_floor.json",
-    "size": 8322,
-    "mtime": "2026-12-02T18:19:51+08:00"
+    "size": 8299,
+    "mtime": "2026-12-04T00:33:02+08:00"
    },
    "pair_blend": {
     "path": "results/book_pair_blend.json",
-    "size": 13530,
-    "mtime": "2026-12-03T05:46:48+08:00"
+    "size": 13533,
+    "mtime": "2026-12-04T00:33:54+08:00"
    }
   },
   "script": "scripts/three_book_wallet.py"

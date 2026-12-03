@@ -6198,3 +6198,11 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - 探针：孤儿面=2（只报不收）；repo_write_contention=CLEAN 单宿主；冒烟采信 00:16:51 那张 40 红摘要。
 - 本地未达 origin commit 数：见收尾实测。
 - r2439 收尾实测：commit 0d34fc2199 已推 origin/main（push 后 fetch：behind=0 / ahead=0，`git ls-tree origin/main` 见 results/etf_book_production/PRODUCTION-2026-12-03.json）；本地未达 origin commit 数=0；页自检 484/484 PASS（results/_r2439_ceo_page_selftest4.txt）；inbox 空；决策水位 79e3083b… 未变；链片 39 腿 rc=0（round=2439，无 chain_done 属 --max-legs 合法收尾）。
+
+### round 2440 — 2026-12-04 02:46 +08:00
+- watermark: py_cpu=10.7% / cpu_total=71.0% verdict=insufficient_history（window n=1；本地批在飞=全量冒烟 833 腿，合法满载）
+- 孤儿面=2（只报不收：pid 53684=s6 链片已自收口；另一为 idle-guard 常驻。探针件 results/_orphan_face_probe.bm-c.json）
+- 同宿主竞争探针：REPO-WRITE-CONTENTION CLEAN rc=0（单宿主，证据 results/_repo_write_contention.bm-c.json）
+- 做了什么：接手上一宿主被 kill 后遗留的 12-03 bar 重 derive 面（树内 67 面未提交）——链片 31 腿（--only 点名 etf_book 族+k_grid+supply_gate+ceo page+three_book_wallet 等）实测 30 腿 rc=0、1 腿 rc=2（three_book_wallet 首跑 STALE 后手工复跑 rc=0）；补跑 update_index_daily 使四条指数面板到齐 2026-12-03（原 12-02，是「every index panel reaches the futures last bar」红项的根）；bench_cmdty_open_capital 的 0-dp 舍入容差修正（16+/3-）使 selftest 17/17。
+- 验证证据：results/_s6chain_progress.bm-c.jsonl（round=2440 31 腿）；index_daily no-op all 4 codes cover 2026-12-03；bench_cmdty_open_capital selftest 17/17；全量冒烟 pid 95864 在跑，结果记本轮尾件日志 logs/smoke_legs.json。
+- 下轮指针：①采信本轮冒烟摘要，逐族把剩余红项按「STALE 面→补 derive / 判据红→修闸」分派；②live_book_section_bars 的 roster_audit 节缺链腿（r1322 族）待接；③dashboard 与 board 的窗口余量行相差 1 个 session（moneyflow 13 vs 12、sina_mf 15 vs 14）待对账。

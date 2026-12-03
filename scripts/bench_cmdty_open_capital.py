@@ -470,10 +470,23 @@ def selftest():
     leg("per-leg budget = target vol / sqrt(N live legs)",
         abs(rep["per_leg_budget_frac"] - rep["target_vol"] / np.sqrt(rep["n_live_legs"])) <= 5e-7,
         f"{rep['per_leg_budget_frac']} vs {rep['target_vol'] / np.sqrt(rep['n_live_legs'])}")
+    # The tolerance is the two 0-dp roundings and nothing else (r1935 family): sigma and
+    # capital are both stored at 0 dp, so the widest honest gap is 0.5 CNY of sigma --
+    # 0.5/b CNY once divided -- plus 0.5 CNY of capital rounding. Reading the budget off
+    # the face's 6-dp `per_leg_budget_frac` instead of the exact target/sqrt(n) adds up
+    # to a few CNY of truncation at this book size (r2439: at 4.47M one 6-dp unit is
+    # ~48 CNY), so the old 0.6/b net measured that truncation, not the ruler.
+    _b_exact = rep["target_vol"] / np.sqrt(rep["n_live_legs"])
+
+    def _ruler_gap(v):
+        return abs(v["capital_for_one_lot_cny"] - v["per_lot_vol_cny"] / _b_exact)
+
     leg("a leg's capital = its per-lot vol / the per-leg budget (the index-face ruler)",
-        all(abs(v["capital_for_one_lot_cny"]
-                - v["per_lot_vol_cny"] / rep["per_leg_budget_frac"]) <= 0.6 / rep["per_leg_budget_frac"]
-            for v in L.values() if v.get("state") == "OK"))
+        all(_ruler_gap(v) <= 0.5 / _b_exact + 0.5 + 1e-6
+            for v in L.values() if v.get("state") == "OK"),
+        ", ".join("%s:%.2f>%.2f" % (k, _ruler_gap(v), 0.5 / _b_exact + 0.5)
+                  for k, v in L.items()
+                  if v.get("state") == "OK" and _ruler_gap(v) > 0.5 / _b_exact + 0.5))
 
     # L2 the book's requirement is the max over legs, never the sum or the mean.
     goods = {k: v for k, v in L.items() if v.get("state") == "OK"}

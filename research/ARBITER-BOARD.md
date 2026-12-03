@@ -1,19 +1,20 @@
 # 资源共享仲裁看板（量化 × 自媒体）
 
-generated 2026-12-04T00:51:38+08:00 | 契约 v1.0
+generated 2026-12-04T02:41:38+08:00 | 契约 v1.0
 
 | 资源 | 实测 | 谁在用 | 规则 |
 |---|---|---|---|
-| GPU | util 10% · VRAM 1977/16384MB · Comfy 队列 0/0 | media（本机 GPU 归自媒体） | 量化永不申请 GPU |
-| CPU | load 15.9% | media 1 个活 · quant 2 个 | heavy 要求 media 空且 load<50 |
-| RAM | free 31.85GB | media 占 0.44GB | heavy 需 ≥6GB · light 需 ≥2GB |
+| GPU | util 13% · VRAM 1877/16384MB · Comfy 队列 0/0 | media（本机 GPU 归自媒体） | 量化永不申请 GPU |
+| CPU | load 14.7% | media 1 个活 · quant 3 个 | heavy 要求 media 空且 load<50 |
+| RAM | free 31.17GB | media 占 0.47GB | heavy 需 ≥6GB · light 需 ≥2GB |
 | 自媒体排队 | 清单 89 单 · None 已有 None 个产物 · 最近推进 Noneh 前 | media 产线 | 自媒体有活时量化 heavy 让路 |
 
 ## 当前在跑
 
-- media pid 72244 · 446MB · `D:\ComfyUI\python_embeded\python.exe -s D:\ComfyUI\ComfyUI\main.py --listen 127.0.0.1 --port 8188 --disable-sm`
-- quant pid 80760 · 57MB · `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\Fluxgrou`
-- quant pid 83568 · 24MB · `wscript.exe //B //nologo K:\Fluxgroup\FluxGroup\quant\bigmoney\Tools\InvisibleRunner.vbs powershell.exe -NoPro`
+- media pid 72244 · 482MB · `D:\ComfyUI\python_embeded\python.exe -s D:\ComfyUI\ComfyUI\main.py --listen 127.0.0.1 --port 8188 --disable-sm`
+- quant pid 53684 · 22MB · `C:\Users\Dasheng\AppData\Local\Programs\Python\Python313\python.exe Tools\s6_chain_bmc.py --round=2440 --only=`
+- quant pid 60956 · 57MB · `C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\Fluxgrou`
+- quant pid 78676 · 24MB · `wscript.exe //B //nologo K:\Fluxgroup\FluxGroup\quant\bigmoney\Tools\InvisibleRunner.vbs powershell.exe -NoPro`
 
 ## 最近一次裁决
 
