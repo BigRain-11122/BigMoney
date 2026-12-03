@@ -6334,3 +6334,20 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 - 未做（如实）：①`capacity_caveat_drift_audit` **尚无链腿**（r1282 孤儿面）——链片在飞时改 `Tools/s6_chain_bmc.py` 的 LEGS 会让在飞进度的腿序号错位（status 已报 456 vs 457），顺延到链收口后单独一轮接线；②「文字里手写数字」未全族普查，本轮只治这一条 CEO 面
 
 - **r2448 送达自证（07:5x）**：轮提交主件 **1dd12332c3**（10 件 / +347 −119）+ 修正件 **9c6f3a1863**（1 件 / S7 行实况更正）已推 `origin/main`（aa30d1fad0→1dd12332c3→9c6f3a1863）；push 后 `git fetch` + `git rev-list --left-right --count origin/main...HEAD` = **0/0**，`git ls-tree -r origin/main` 点名在位 `qa/caveat-drift-repair-r2448.md` 与 `scripts/capacity_caveat_drift_audit.py` → **本地未达 origin commit 数=0**。收口时 S6 链片在飞（pid 92544 · 121/457 · 最近一腿 0.1 min 前），产出由下一轮采信。
+
+### round 2449 — 2026-12-04 07:56 +08:00
+- watermark: red=false lane=healthy；当前活=把「这本书的钱是日历给的、还是三个月给的」做成一张新面
+- 最近实物：`scripts/etf_book_month_concentration.py` + `results/etf_book_month_concentration.json` + `research/ETF-BOOK-MONTH-CONCENTRATION.md` + `qa/month-concentration-r2449.md`（2026-12-04 07:56）
+- 下个里程碑：链收口后给 `month_concentration` 与 `capacity_caveat_drift_audit` 接 S6 链腿（≤48h）
+- 孤儿面=2（只报不收：runner 陈 spawn + selfmedia 活体；ComfyUI 驻留豁免）→ `results/_orphan_face_probe.bm-c.json`
+- 同宿主竞争探针：REPO-WRITE-CONTENTION **CLEAN** rc=0（单宿主 pid=95612；证据 `results/_repo_write_contention.bm-c.json`）
+- 做了什么（**产品本体=一张回答"钱是不是只来自三个月"的新面**）：E25/E26/E27 三个机制调整全部判负之后，生产面自己写明「第四个问题必须来自规则机制之外」。本轮取的是**收益的时间结构**，不是规则的又一根旋钮：拿 shipped 引擎（n12/R20/10bp/8% 波动目标）自己的日度净值路径，按自然月复利分组，再把**最好的三个月置零**重新复利，算年化/夏普/回撤还剩多少
+- 读数：82 个整月（首尾截断月剔除）、49 个正收益月=**59.8%**、月中位 +0.58%、最差 −3.12%、最好 +10.75%；最好三个月=2025-08 / 2022-11 / 2020-07，合计只占正收益月总额 **21.2%**；剔除后 CAGR **9.73%→6.19%**（保留 64%）、夏普 1.00→0.69、回撤 −11.3%→−11.8%；滚动 12 个月 82 个终点里仅 **8.5%** 为负（最差 −6.6%，中位 +7.9%）
+- 判词：**THE_MONEY_IS_SPREAD_OVER_THE_CALENDAR**——钱摊在日历上，今天上车的人不是在赌某个特定月份重演。与 pre-2020 面并读=「2020+ 这轮 regime 内部是日历分散的，真正的赌注是 regime 本身」，两个结论不冲突且互补
+- 验证证据：`--selftest` **9/9**（月度复利恒等路径／同收益月 top-k 份额≈3/24／单巨月份额>0.75／剔除只零化指定月／首尾月判为截断／SPREAD·A_FEW_MONTHS·UNMEASURABLE 三向判词／无正收益月读 None）；实跑 identity gap **7.5e-15**；`--check` **CHECK OK verdict=THE_MONEY_IS_SPREAD_OVER_THE_CALENDAR n_whole=82 top_k_share=0.21211`；缺面分支返回 STALE rc3（fail-closed 已负控）
+- 冒烟：轮首 `smoke_reuse_probe` = SMOKE_FINISHED（833 腿 / 833 pass / 0 fail，06:55:25）→ 采信，未起第二张（链片在飞，全量重跑必然因面代差红，按 r2437 判例不跑）
+- S6 链：`status` = IN_FLIGHT round=2444，done=122/457，最近一腿 2.5 分钟前；resident_red=1（`divlowvol_live_track_check` rc3，属在飞片自己的面代差）；journal 456 vs live 457（本轮新增面），按 r2422/r2437 不动 LEGS，接线顺延到链收口后单独一轮
+- S0/S0.5：machine.json=bm-c；0 behind / 0 ahead；`fleet/orders` 120 件按含扩展/去扩展双形比对 ack **零未回执**；集团 decisions/orders 水位未变（上轮 07:44 实测 250,586B / 79e3083b…）；fleet/inbox 空
+- S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；孤儿面探针已跑；计划任务与两爪为上轮 07:4x 幂等态（本轮未重复重注册，S4U 仍属既有提权 backlog）
+- 记账：轮报告 1 + state 1 + 心跳 1 = 3（≤5 预算内；脚本/面/研究件/QA 属产品产出）
+- 未做（如实）：①新面**未接 S6 链腿**（链片在飞，改 LEGS 会让在飞进度腿序号错位）；②月度切法只答日历分散，不答下一轮 82 个月会怎样；③与生产卡 declared arm（8.27%）的执行口径差仍归 `execution_basis` 面，本面不改不改线
