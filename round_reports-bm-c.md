@@ -6197,3 +6197,4 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - 诚实边界：本页 34/75 节仍在 2026-12-03 这一天，其余 41 节按各自面停在更早 bar（最旧 width_fit 落后 16 个交易日）——这是设计日的读法，不是本轮改动能推平的；本轮只保证「同一天」这一节与页脚不再互相打脸。
 - 探针：孤儿面=2（只报不收）；repo_write_contention=CLEAN 单宿主；冒烟采信 00:16:51 那张 40 红摘要。
 - 本地未达 origin commit 数：见收尾实测。
+- r2439 收尾实测：commit 0d34fc2199 已推 origin/main（push 后 fetch：behind=0 / ahead=0，`git ls-tree origin/main` 见 results/etf_book_production/PRODUCTION-2026-12-03.json）；本地未达 origin commit 数=0；页自检 484/484 PASS（results/_r2439_ceo_page_selftest4.txt）；inbox 空；决策水位 79e3083b… 未变；链片 39 腿 rc=0（round=2439，无 chain_done 属 --max-legs 合法收尾）。
