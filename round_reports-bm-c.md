@@ -5744,3 +5744,27 @@ esults/runnable_pool.bm-c.json.bak-r2414）。
 **工具坑（下一轮必读）**：Tools/s6_chain_resume.py run 是**缓冲输出**的——在 
 un_shell_command 里直接跑，5 分钟无输出会被宿主自动取消（本轮实弹），进度虽已落盘但看不到判语。正法=**重定向到日志文件**再读尾：python Tools\s6_chain_resume.py run --round 2412 --budget-sec 60 > logs\s6_resume_r2414.log 2>&1 → rc=0、slice: 2 leg(s) in 77s, rc0=2、
 emaining=285 verdict=IN_FLIGHT。收轮时链已达 **168/453 腿**（窄窗 60s 再走 2 腿，均 rc0）。注意 erdict=IN_FLIGHT 是「刚写过腿」的自锁，连发第二刀会被拒（15 分钟窗），下轮起刀前先 status。
+
+## r2415 · 2026-12-03 09:45-09:55 · 研究/数据 · S6 链续跑 12 腿 + 资金安置面（「这笔钱能装多大」）
+
+**当前活**：r2415 · S6 链续跑（167→179/453）+ 资金安置面发布
+**最近实物**：results/capital_placement.json + research/CAPITAL_PLACEMENT.md + results/etf_book_volgate/VOLGATE-2026-12-02.json @2026-12-03T09:51+08:00
+**下个里程碑**：S6 链 179→453 腿按 12-28 腿/窗 滚（窗 ≤48h）；全量冒烟待一个够长的窗
+
+① **S6 链（Tools/s6_chain_resume.py）从 167 → 179/453 腿**：12 腿全 rc0，索引 1..179 连续无空洞；唯一 nonzero 仍是 r2412 遗留的 etf_book_underwater rc=-1（上轮已单跑 --check rc0，非本轮新增）。本轮刷新的面全部落在同一个世界（panel/cutoff 2026-12-02）。
+
+② **本轮新落地的产品面（钱面，CEO 可直接读）**：`results/capital_placement.json` + `research/CAPITAL_PLACEMENT.md`——把「这本书能装多少钱」变成一张按资金档位排的表：
+   - 书：CAGR 9.60% / Sharpe 0.99 / 最大回撤 -11.32% / 波动 10.16%（来源 results/etf_book_spanning.json）
+   - **1% 参与度下可部署 NAV 上限 ¥1,531,136**，顶格时年化降到 6.99%、**年利润上限 ¥107,026**；最差参与度 2.13%
+   - 现金腿净年化 1.777%；档位表 ¥30万/100万/150万/300万/800万/5000万 逐档给出能装多少、还剩下多少钱可赚
+   这一条把此前分散在容量面（capacity_rule/width_audit）里的「参与度」翻成了钱：**再往上加本金，收益会被自己的成交量吃掉，顶格约 10.7 万/年**。
+
+③ **同批刷新的四个容量/宽度面**：etf_book_capacity_rule（两臂同引擎同窗口：规则臂 k=0.20/beta+回购现金 vs 平铺臂 k=1）、etf_book_width_audit、etf_book_volgate/VOLGATE-2026-12-02、etf_book_cagr_reconcile（卡 9.60% vs 票 13.18%，总差 3.58pp，交互项 -1.22pp）；`etf_book_capacity_floor_gap` 判 **FLOOR_BEYOND_PRICED_ENVELOPE**（账面地板 2,000 万 > 能定价的最好 1,379 万）。
+
+④ **工具坑（下一轮必读，r2414 判例的修订）**：`Tools/s6_chain_resume.py run` 的进度虽然逐腿落盘，但它把 stdout 缓冲到退出——**重定向到日志也救不了**，宿主按「5 分钟无输出」把整棵进程树砍掉（本轮 `--budget-sec 420` 实弹：砍在第 12 腿之后，零污染、日志完整、无腿被杀成 -1）。正法二选一：把 `--budget-sec` 压到 **≤240s**（让它在被杀之前自己收工并吐 rc），或 `python -u` 且**不做重定向/管道**。r2414 记的「重定向再读尾」只在跑得完的时候成立。
+
+⑤ **诚实未做**：全量冒烟未跑——S1 探针判 **SMOKE_STALE_STAMP rc2**（面说 08:46 起跑但 pid 已死=可重起），上轮 831/832 的唯一红已在 r2414 修好，本轮预算给了链；Bigmoney-Autofill 计划任务仍 disabled（轮级 tick 替代）；树上一共有 749 项脏（629 改动 + 122 未跟踪，多为跨轮派生面），本轮只定向 add 自己写的件。
+
+**验证证据**：logs/s6_resume_r2415.log（12 腿逐条 rc）；results/_s6chain_progress.bm-c.jsonl（done=179/453，索引 1..179 无空洞）；results/capital_placement.json 的 config/inputs/rows；results/etf_book_capacity_floor_gap 判词行。
+
+孤儿面=0（py_faces=2，其一为常驻 ComfyUI 50764）·同宿主竞争探针 rc=0 CLEAN（single host pid=2928）·水位 red=false lane=healthy（orders 119 令/275 ack → 未回执 0）·本地未达 origin commit 数=0。
