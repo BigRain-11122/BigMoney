@@ -1,35 +1,28 @@
 # Cited faces: what a clone can open, and what points nowhere
 
-generated 2026-12-03T05:48:41+08:00 | evidence_cutoff 2026-12-03 | machine bm-c
+generated 2026-12-03T13:01:21+08:00 | evidence_cutoff 2026-12-03 | machine bm-c
 
-**Verdict: `CITED_FACES_A_FRESH_CLONE_CANNOT_OPEN`**
+**Verdict: `EVERY_CITED_FACE_IS_IN_GIT_OR_MACHINE_LOCAL_BY_DESIGN`**
 
-1711 face paths are literally named by a committed reader. 1520 are on disk and in git, 32 are machine-local by `.gitignore` policy, and **1 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
+1712 face paths are literally named by a committed reader. 1522 are on disk and in git, 33 are machine-local by `.gitignore` policy, and **0 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
 
 Citations live inside a `selftest` / `test_*` / `*_fixture` function are excluded (27 paths): those readers are exercising their own missing-input branch with a path that *must* not exist, and publishing it would be the wrong fix. Without that exclusion this census reported 167 "dead pointers", and the first draft counted `a.json` and `deadbeef.json` as evidence.
 
 | state | count | reading |
 |---|---|---|
-| TRACKED | 1520 | clone opens it |
-| IGNORED | 32 | machine-local by policy, never published |
+| TRACKED | 1522 | clone opens it |
+| IGNORED | 33 | machine-local by policy, never published |
 | NEGATIVE_FIXTURE | 27 | named only by a test — must be missing |
-| DOCUMENTED_EXAMPLE | 13 | named only inside a usage line / docstring |
+| DOCUMENTED_EXAMPLE | 12 | named only inside a usage line / docstring |
 | FIXTURE_LITERAL | 100 | a string inside a data literal, never an `open()` argument |
 | TEMPLATE_PLACEHOLDER | 14 | the *shape* of a name (`REPORT-YYYYMMDD.md`) |
 | ROUND_ARTIFACT | 0 | `_r####bm?` round bookkeeping |
 | MACHINE_SCOPED | 0 | another machine's local state |
 | EXTERNAL_CANON | 3 | lives in the group tree above this repo |
 | ABSENT_LOCALLY | 0 | in origin, not on this disk — one fetch |
-| ORPHAN | 1 | **defect**: on disk, cited by real code, not in git |
+| ORPHAN | 0 | **defect**: on disk, cited by real code, not in git |
 | DELETED_LOCALLY | 0 | **defect**: in the index, gone from disk |
 | DEAD_POINTER | 1 | advisory: real code names it, no clone has it |
-
-## Orphans — publish these
-
-**SOFT** — an analysis reader reads them:
-
-`results` (1)
-- `results/face_input_pin_census.json` ← scripts/face_input_pin_census.py
 
 ## Dead pointers (advisory)
 

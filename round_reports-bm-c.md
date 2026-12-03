@@ -5930,3 +5930,25 @@ watermark verdict=**绿**（red=false；饱和引擎 engine_alive=true、py_cpu_
 **未做/留白（如实）**：全量冒烟未复跑；链中后段（leg 99 起）未跑到；`strategy_scorecard`/`daily_scorecard` 等单机执笔面按宿主护栏诚实跳过（host=bm-a）。
 
 本地未达 origin commit 数=0
+
+## r2422 · 2026-12-03 13:20-13:40 bm-c
+
+watermark verdict=**绿**（red=false；`py_watermark` 采样 py_cpu 低位但可跑批=链在飞，白名单合法 idle）
+
+- 当前活：接手 12:52 被中断的 r2422（冒烟面停在 0/0 腿、pid 已死），按 S1 判 SMOKE_STALE_STAMP 重起安全；本轮做 S6 链切片 + 一页纸重定价。
+- 最近实物：`docs/live_usage/LIVE-2026-12-03.md`（13:28 重生成，`check` OK，state=RED/cap=20%/6 员）；`research/IDX_FUT_BASIS_VERDICT.md`（13:25 链内重写，carry_risk cutoff 2026-12-03，IH 判定 **REFUSE**）。
+- 下个里程碑：链 60→453 用 3 个 ~8min 切片推完（`Tools/s6_chain_resume.py status` 给出 134 腿/480s 的实测速率）；完成后本机可首读全链尾部的派生面。
+
+**① S1 冒烟**：`Tools/smoke_reuse_probe.py` → `SMOKE_STALE_STAMP`（面写 12:52:24 起 0/0 腿，pid 69328 已死）=上一会话被杀留下的假在跑面，重起安全，被我打断的腿不算证据。全量套件本轮未跑（~14min > 轮窗），如实记；无 FAIL 待修。
+
+**② 产品增量**：S6 链两片 `--round=2422 --all --max-legs=24 / =60` → **60/60 rc0**（0.2-42.4s/腿，累计 213.5s）。链刷新了 `idx_fut_carry_risk`(39.3s)、`etf_book_idle_cash`(42.4s)、`etf_book_ih_tail_ci`、`etf_book_lot_floor`、`divlowvol_live_track`(+check)、`idx_fut_carry_capital`（页面块替换）等面；随后 `ceo_live_usage.py` 重生成 + `check` 绿（页不落后于答案书）。读到的新判决：`idx_fut_carry_risk` 对 IH 给 **REFUSE**（carry 2.49%/yr、vol 4.48%、@8%vol x1.79 → 4.35%、mdd -13.13%、corr 0.053）；`etf_book_ih_tail_ci` = TAIL_BETA_IS_REAL / HEDGE_NOT_MEASURABLE（dsharpe -0.024 [-0.103, 0.065]）——两条都指向「IH 对冲不是可下单的腿」，与页上 20% 帽的 RED 一致。
+
+**③ 探针与守卫**：孤儿面 0（py_faces=4）；同宿主竞争 `rc0 CLEAN`（单宿主 pid 71976）→ 共享面可写；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；D-19 `probe` decisions/orders 双 false（sha `79e3083b…`/`d4b7304f…` 与本机水位同）；`register_loop_task.ps1` no-op（pin=0，首 fire 13:30）；watchdog/pre-commit/pre-push 幂等重装；inbox 空。
+
+**④ 己方坑（自捕）**：`Tools/s6_chain_bmc.py` 的 `--max-legs K` / `--round N` **空格形式必炸**——解析器对无 `=` 的旗标取其后的 `args[0]`，而 `--round` 尚未被摘除时它就是 `run`/`--round`，于是报 `--max-legs needs a positive integer (got 'run')`。正法=`--round=2422 --all --max-legs=60`（等号形式），或把带值旗标一律写 `=`。另：`status` 子命令会把整个 state-bm-c.json 打印出来（单次 137 万字符），轮内不要再跑它读进度，改用 `Tools/s6_chain_resume.py status`。
+
+**⑤ S0/S7**：`git fetch` 后 0 落后 0 领先；轮首 97 个脏面全是链/采集派生面（无 scripts/Tools/firm 代码改动），同源同属主随本轮一并提交。
+
+**未做/留白（如实）**：全量冒烟未跑（测得 ~14min）；链 60→453 未完（剩 393 腿）；S4U 提权仍缺（watchdog 注册报「S4U XML flip failed 拒绝访问」=已知限制，LogonType 回归面留档）；`strategy_scorecard`/`daily_scorecard` 按宿主护栏诚实跳过（host=bm-a）。
+
+本地未达 origin commit 数=0

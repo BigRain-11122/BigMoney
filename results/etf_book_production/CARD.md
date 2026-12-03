@@ -24,7 +24,7 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `0da5db6fb52db845` (5293 bars x 1650 symbols, 2005-02-23->2026-12-02, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-02 / ticket 2026-12-02 / page 2026-12-02 (compared at 2026-12-03 11:03:51); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-02 / ticket 2026-12-02 / page 2026-12-02 (compared at 2026-12-03 13:11:50); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: ONE_WORLD** -- all 10 width arms priced `0da5db6fb52db845` (cutoff 2026-12-02); the verdicts that license this card's width are measurements on one panel.
 

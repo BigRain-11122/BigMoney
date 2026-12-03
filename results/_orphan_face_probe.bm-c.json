@@ -1,66 +1,19 @@
 {
- "ts": "2026-12-03T12:30:22",
+ "ts": "2026-12-03T13:20:35",
  "mode": "probe",
  "py_faces_seen": 4,
  "orphans": 0,
- "orphans_cleared": 1,
+ "orphans_cleared": 0,
  "killed": [],
  "idle_servers_exempt": 0,
- "resident_servers_exempt": 0,
+ "resident_servers_exempt": 1,
  "faces": [
   {
-   "pid": 17472,
-   "name": "pythonw.exe",
-   "cmd": "pythonw.exe K:\\Fluxgroup\\FluxGroup\\Tools\\fleet\\bmc_orchestrator.py --tick --quiet",
-   "age_min": 0.0,
-   "cpu_delta_20s": 999.0,
-   "face1_parent_dead": false,
-   "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": false,
-   "ancestor_chain": [
-    "svchost.exe",
-    "services.exe",
-    "wininit.exe",
-    "DEAD"
-   ]
-  },
-  {
-   "pid": 49652,
-   "name": "python.exe",
-   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory",
-   "age_min": 35.7,
-   "cpu_delta_20s": 0.0,
-   "face1_parent_dead": true,
-   "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": true,
-   "ancestor_chain": [
-    "DEAD"
-   ],
-   "confirm_cpu_20s": 0.391,
-   "confirm_new_children": 0,
-   "confirm": "working"
-  },
-  {
-   "pid": 69716,
-   "name": "python.exe",
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\LibTV\\local-h3\\runtime\\h3-managed-v1-20260928\\python_embeded\\python.exe -s C:\\Users\\Dashe",
-   "age_min": 16.3,
-   "cpu_delta_20s": 0.062,
-   "face1_parent_dead": false,
-   "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": false,
-   "ancestor_chain": [
-    "libtv desktop.exe",
-    "explorer.exe",
-    "DEAD"
-   ]
-  },
-  {
-   "pid": 70916,
+   "pid": 4324,
    "name": "python.exe",
    "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\orphan_face_probe.py",
    "age_min": 0.5,
-   "cpu_delta_20s": 0.188,
+   "cpu_delta_20s": 0.234,
    "face1_parent_dead": false,
    "face2_no_hidden_host_ancestor": false,
    "face3_cpu_stalled": false,
@@ -70,29 +23,77 @@
     "powershell.exe",
     "wscript.exe"
    ]
-  }
- ],
- "orphan_details": [],
- "orphan_cleared_details": [
+  },
   {
    "pid": 49652,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory",
-   "age_min": 35.7,
-   "cpu_delta_20s": 0.0,
+   "age_min": 86.0,
+   "cpu_delta_20s": 0.016,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
    ],
-   "confirm_cpu_20s": 0.391,
+   "confirm_cpu_20s": 0.0,
    "confirm_new_children": 0,
-   "confirm": "working"
+   "listen_ports": [
+    8188
+   ]
+  },
+  {
+   "pid": 69716,
+   "name": "python.exe",
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\LibTV\\local-h3\\runtime\\h3-managed-v1-20260928\\python_embeded\\python.exe -s C:\\Users\\Dashe",
+   "age_min": 66.5,
+   "cpu_delta_20s": 0.047,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": true,
+   "ancestor_chain": [
+    "libtv desktop.exe",
+    "explorer.exe",
+    "DEAD"
+   ]
+  },
+  {
+   "pid": 104800,
+   "name": "python.exe",
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\satura",
+   "age_min": 0.1,
+   "cpu_delta_20s": 999.0,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": false,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "wscript.exe"
+   ]
   }
  ],
+ "orphan_details": [],
+ "orphan_cleared_details": [],
  "idle_server_details": [],
- "resident_server_details": [],
+ "resident_server_details": [
+  {
+   "pid": 49652,
+   "name": "python.exe",
+   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory",
+   "age_min": 86.0,
+   "cpu_delta_20s": 0.016,
+   "face1_parent_dead": true,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": true,
+   "ancestor_chain": [
+    "DEAD"
+   ],
+   "confirm_cpu_20s": 0.0,
+   "confirm_new_children": 0,
+   "listen_ports": [
+    8188
+   ]
+  }
+ ],
  "sample_sec": 20.0,
  "stall_cpu_sec": 0.1,
  "grace_min": 30.0,
