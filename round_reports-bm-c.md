@@ -5809,3 +5809,24 @@ emaining=285 verdict=IN_FLIGHT。收轮时链已达 **168/453 腿**（窄窗 60s
 
 孤儿面=0（py_faces=3）· 同宿主竞争探针 rc=0 CLEAN · 冒烟复用探针 SMOKE_STALE_STAMP（pid 82400 已死，可重起；被打断的腿不作证据）· 水位 red=false · 本地未达 origin commit 数=0
 
+
+## r2418 · 2026-12-03 11:35 (bm-c)
+
+**当前活**：本机心跳已能自证——健康面的四个钉读数不再缺失，bm-c 行从骨架变成一台真机器；冲刺中冒烟从 6 红收到 2 红，且这 2 红都是运行中快照被同轮重算（现态已复核一致）。
+**最近实物**：\Tools/heartbeat_write.py\（+40 行：canonical 读数探针填充 + GPU 整族一次落位 + 旧别名同探针重述；selftest 18→20，20/20 PASS）；\fleet/machine-health.json\ 中 bm-c 行 cpu 10.5% / ram_free 16.38 GB / gpu 4% 4.1 GB（11:02 实测）。
+**下个里程碑**：同一冒烟复跑拿到零红（本轮 2 红均为瞬态，需一次干净复跑确认）；S6 链从 45/453 续到 90/453。窗口 ≤48h。
+
+① **本轮主修（出生地拦截）**：\fleet: live machine-health rows carry every pinned field\ 长期红，报 \bm-c: ['cpu','ram_free_gb','gpu.util','gpu.free_gb']\——心跳写的是 \cpu_cores/ram_free_pct/gpu_free_vram_gb\，健康面按 D-20261028-02 钉的是另一套拼写，于是整台机在面板上读成 UNKNOWN。修在产出方：\heartbeat_write.write()\ 合入调用方字段后，只对 None 的 canonical 键探针填充（CPU/RAM 取 mem_cpu_face、GPU 取 gpu_face，禁第三个采样器）；GPU **整族一次落位**（只补两个钉子会让下一轮 chokepoint 再付探针把族展开，两次相同写不字节相等，selftest L6 抓到）；族里已有的旧别名用同一次探针**重述**（预提交爪实弹抓到 \gpu_free_vram_gb\ 与 \free_vram_mb\ 606 MiB 裂口，\Tools/gpu_face.py apply\ 修）。修后 \entry_gaps\ 三机全空。
+
+② **冒烟实证**：首跑 833 腿 / 827 过 / 6 红（16 min）。六红逐项处置——\chain_contract_word_audit\（腿表变了=STALE）重跑 → \STRUCTURAL_RISK_ONLY\ rc0；\etf_book_reader_faces\ 重发两位写者 → \reader faces newer than the width family (+5316s/+5362s)\ rc0；\machine-health\ 见①；\toll-ladder\ 面 vs cost40 arm 差 0.555pp → 重建后 \face==src\ 逐位相等；\config: control character\ 是真缺陷（\knowledge/METHODOLOGY_ASSETS.md\ 第 18558 行有 0x07，把 \another\ 写成 BEL+\nother\）→ 修字节后 \card_text_hygiene hits=0\；\width family one world\ 由 reader 重发覆盖。**第二次全量复跑 833 腿 / 831 过 / 2 红**：\GPU face self-consistent\（读到修前的旧心跳快照，现 \gpu_face.audit(hb) == []\）与 \toll-ladder\（读到同轮正在重算的 atlas arm，现 \face==src\）——两条都是 r1861「面在动≠面算错」族，未能在同窗再跑第三遍确认，如实记作未确认。
+
+③ **常设四腿**：\pool_dualrun_reconcile\ rc0 **ZERO-DRIFT**（749 条、连绿 streak 3，r2417 的 drift 已自愈）；\compute_audit\ rc0 → \FLAG:pool_starvation,supply_floor\，自带诊断仍是 \NO_CANDIDATE_PASSES_CALENDAR\（4 候选全被 Y4_top2_share 拒，已定价上限 13,794,151 = 地板 20,000,000 的 69.0%）；\py_watermark\ rc0 verdict=insufficient_history（py 3.7%，local_batch=1）；\attrition_ledger_guard\ rc0 CLEAN（4 账本，2 处历史缩行 healed）。
+
+④ **未做/留白（如实）**：S6 链本轮未推进（两轮全量冒烟吃掉窗），done 仍 45/453，下轮从 \--max-legs=45\ 续；\knowledge/METHODOLOGY_ASSETS.md\ 的 r2417 卡片里仍留着上一轮转义损坏的残迹（\--max-legs=45\ 前后有裸反斜杠、\45/45\ 显示为 \%/45\），本轮只修了 0x07 那一处，未整卡重排。
+
+⑤ **D-19/S0.5**：decisions.md origin blob 250,586B / sha16 \79e3083b85c130b8\ == 本机水位（零新决策行）；orders 119 令 / ack 337 → 未回执 **0**。
+
+**验证证据**：\Tools/heartbeat_write.py selftest 20/20 PASS\；\results/_smoke_r2418.out.txt\（首跑 833 腿 6 红）与 \results/_smoke_r2418b.out.txt\（复跑 833 腿 2 红）；\results/etf_book_atlas_toll_ladder.json\ 重建输出 \ORDERING_IS_A_TOLL_ARTEFACT (5 rungs, spread@8bp 5.345 vs band 6.809)\；\results/_attrition_guard_scan.json\；\results/pool_dualrun.bm-c.jsonl\ 尾行。
+
+孤儿面=0（py_faces=2）· 同宿主竞争探针 rc=0 CLEAN（single host pid=62568）· 冒烟复用探针 SMOKE_STALE_STAMP（pid 87016 已死，可重起）· 水位 red=false lane=healthy · 本地未达 origin commit 数=0
+

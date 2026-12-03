@@ -18557,3 +18557,11 @@ results/ths_panel_landing.json。
 - 正法四条：①新增 \--max-legs K\：\chain_start\ 的 _legs\ 仍写活表长度（写 K 会制造 JOURNAL_N_DIFFERS 假象，resume 会对每一轮报警），另加显式 \max_legs\ 字段；②收口走独立事件 \chain_partial\，由 \closing_event(max_legs)\ 单点决定——\chain_done\ 在 resume 里是 completion marker，截断的跑穿上它就是「跑完了但有 400 个洞」；③记录名走 \only-max-legs<K>\ 支路，不覆盖全链记录（r1364 同族：跑多少写多少）；④selftest 双态钉死（\closing_event(None)=='chain_done'\ 且 \closing_event(40)=='chain_partial'\），守卫必须被证明会变红。
 - 实锚（2026-12-03 r2417）：\--max-legs=45\ → %/45 rc0 (partial: 45/453)\ 82.5s；esume status\ 随即读到 \IN_FLIGHT done=45/453\ 并自行算出「再 2 片、约 12 min」。第二片被 resume 拒绝（\another runner wrote a leg 0.6 min ago\，15 min 双跑护栏）=正确行为，不绕过。
 - How：任何「窗口比作业短」的链，先问三句——起跑记录能不能只声明跑了多少？收口事件有没有区分「跑完」与「跑了部分」？续跑器认的是哪一个词？三个答案不齐，链就只能靠「跑完」这一条路，而那条路谁也没时间走。
+
+## E-20261203-r2418 心跳只写自己的叫法，健康面就把整台机读成骨架行
+
+- 症状：\fleet: live machine-health rows carry every pinned field\ 长期红，报 \bm-c: ['cpu','ram_free_gb','gpu.util','gpu.free_gb']\。行里有 ts/util/work，四个读数全是 null——心跳写的是 \cpu_cores/ram_free_pct/gpu_free_vram_gb\，而健康面按 D-20261028-02 钉的是 \cpu_pct/free_ram_gb/gpu_util_pct/gpu_free_gb\。同一台机明明刚探过，读者看到的是 UNKNOWN（按设计，缺读数就是 UNKNOWN，不是 0）。
+- 正法三条：①钉字段由**心跳产出方**补——\Tools/heartbeat_write.write()\ 在合入调用方字段后，只对 None 的 canonical 键做一次探针填充（CPU/RAM 取自 mem_cpu_face，GPU 取自 gpu_face，禁第三个采样器：两个探针同一个量就是裂口来源）；②GPU 必须**整族一次落位**：只补两个钉子会让下一轮 chokepoint 再付一次探针把族展开，两次相同写就不字节相等（selftest L6 当场抓到）；③族已存在的旧别名要用同一次探针**重述**，否则预提交爪抓 \gpu_free_vram_gb\ 与 \\free_vram_mb\ 606 MiB 裂口（本轮实弹，\Tools/gpu_face.py apply\ 修）。
+- 实锚：\heartbeat_write.py selftest\ 18→20 腿（L19 旧拼写心跳补钉字段且别名无裂口 / L20 调用方读数优先于探针）；修后 bm-c 行 \entry_gaps\ 三条全空，健康面三机全绿。
+- How：看到某台机在面板上是「骨架行」，先问三句——这行是谁写的？它写的键名和读者钉的键名是同一套吗？同一个量在心跳里有几种叫法、是不是同一次探针给的？
+- 自捕（同窗）：用 `python -c` 的双引号字符串追加卡片时，正文里的反斜杠转义会被 Python 先吃掉——`\f`/`\b`/`\e` 各吞掉下一个词的首字母（写成 0x0C/0x08/0x1B），`card_text_hygiene` 当场抓红，与 r1235 同族。append 卡片一律走 write_file/replace 或 raw string。
