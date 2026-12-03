@@ -2,18 +2,18 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-03",
- "generated": "2026-12-03T15:03:12",
+ "generated": "2026-12-03T20:01:33",
  "market": {
   "state": "RED",
-  "asof": "2026-12-02",
+  "asof": "2026-12-03",
   "mode": "shadow",
-  "days_in_state": 21,
+  "days_in_state": 22,
   "triggers": [
    "hs300<MA200 (#10 collected)",
    "vol20>p80 (3y)"
   ],
-  "bench_close": 4.151,
-  "bench_ma200": 4.6139,
+  "bench_close": 4.129,
+  "bench_ma200": 4.6113,
   "clock_cell": "RED_COOL",
   "clock_asof": "2026-12-02",
   "heat": "COOL",
@@ -132,12 +132,15 @@
   "kill_day": false,
   "kill_day_unavailable": null,
   "freshness": {
-   "status": "current",
-   "expected_last_bar_day": "2026-12-02",
-   "behind_days": 0,
-   "behind": [],
+   "status": "stale",
+   "expected_last_bar_day": "2026-12-03",
+   "behind_days": 1,
+   "behind": [
+    "2026-12-03"
+   ],
    "lane_owner": "bm-c",
-   "read_on": "bm-c"
+   "read_on": "bm-c",
+   "note": "读到的是 2026-12-02 的副本：最后采集日 2026-12-02，比应有最新 bar 日 2026-12-03 落后 1 个交易日（车道宿主 bm-c）"
   }
  },
  "ladder": {
@@ -398,7 +401,7 @@
    "lots_total": 144,
    "inside_band": true
   },
-  "stale": false
+  "stale": true
  },
  "rollup": {
   "n_traders": 6,
@@ -593,7 +596,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 82421.4
+    "last_append_age_min": 82719.8
    },
    {
     "family": "FUND-VALUE-P1",
@@ -601,7 +604,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 83265.9
+    "last_append_age_min": 83564.2
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -609,7 +612,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 80059.2
+    "last_append_age_min": 80357.6
    }
   ]
  },
@@ -2092,7 +2095,7 @@
   "scope": "the executable ticket only. The forward paper series is an append-only evidence line: it is re-labelled FUNDED_BY_A_LARGER_CAPITAL, never rewritten, truncated or deleted",
   "reversal": "fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve",
   "sentence": "To open this book at all needs 1,170,281 CNY of capital (IM account). IC is 179,702 CNY short of its first lot (capital 1,000,000, gap 17.97%). IM is 170,281 CNY short of its first lot (capital 1,000,000, gap 17.03%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.",
-  "source_generated": "2026-12-03T13:44:29+08:00",
+  "source_generated": "2026-12-03T15:13:07+08:00",
   "evidence_cutoff": "2026-12-02",
   "source_face": "results/idx_fut_carry_sizing_spec.json",
   "ladder_face": "results/idx_fut_carry_capital_ladder.json"
@@ -2333,7 +2336,7 @@
    15.0
   ],
   "evidence_cutoff": "2026-12-02",
-  "source_generated": "2026-12-03T13:44:29+0800"
+  "source_generated": "2026-12-03T15:13:07+0800"
  },
  "futures_panel": {
   "present": true,
@@ -2376,8 +2379,8 @@
   "window_cut": "2026-11-23",
   "writer_script": "scripts/update_futures_contracts.py",
   "writer_verdict": "ALREADY_CURRENT",
-  "writer_generated": "2026-12-03T13:44:12+0800",
-  "source_generated": "2026-12-03T13:44:28+08:00",
+  "writer_generated": "2026-12-03T15:12:57+0800",
+  "source_generated": "2026-12-03T15:13:06+08:00",
   "evidence_cutoff": "2026-12-02"
  },
  "futures_gaps": {
@@ -2417,8 +2420,8 @@
    ]
   ],
   "control_held": true,
-  "carried_from": "2026-12-03T12:59:31+0800",
-  "source_generated": "2026-12-03T13:44:28+0800",
+  "carried_from": "2026-12-03T13:44:28+0800",
+  "source_generated": "2026-12-03T15:13:06+0800",
   "evidence_cutoff": "2026-09-21"
  },
  "carry_roll_cost": {
@@ -2493,7 +2496,7 @@
    "unbacked_abs_pnl_cny": 0.0
   },
   "evidence_cutoff": "2026-12-02",
-  "source_generated": "2026-12-03T13:44:28"
+  "source_generated": "2026-12-03T15:13:06"
  },
  "cb_book": {
   "present": true,
@@ -3283,26 +3286,26 @@
   "status": "ok",
   "source": "exchange_calendar_audit.load_calendar/expected_last_day",
   "calendar_last": "2026-12-31",
-  "expected_bar": "2026-12-02",
+  "expected_bar": "2026-12-03",
   "rows": [
    {
     "face": "etf_book",
     "label": "⑥ ETF 复合书",
     "cutoff": "2026-12-02",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    },
    {
     "face": "risk_tape",
     "label": "③ 风险带（zt 四面板）",
     "cutoff": "2026-12-02",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    },
    {
     "face": "market",
     "label": "① 市场政体态",
-    "cutoff": "2026-12-02",
+    "cutoff": "2026-12-03",
     "owed_sessions": 0,
     "state": "current"
    }
@@ -3317,26 +3320,27 @@
     "state": "current"
    }
   ],
-  "worst_face": null,
-  "worst_owed_sessions": 0,
+  "worst_face": "⑥ ETF 复合书",
+  "worst_owed_sessions": 1,
   "unreadable": [],
   "book_panel_last_bar": "2026-12-02"
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-12-03T14:49:07",
+  "as_of": "2026-12-03T18:59:19",
   "verdict": "all_fresh",
   "counts": {
    "retired": 1,
-   "in_sync": 15
+   "in_sync": 3,
+   "today_pending": 12
   },
   "n_lanes": 16,
   "machine": "bm-c",
-  "expected": "2026-12-02",
+  "expected": "2026-12-03",
   "rows": [],
   "hosts": {
    "bm-a": {
-    "age_h": 354.93,
+    "age_h": 359.1,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3347,7 +3351,7 @@
     }
    },
    "bm-b": {
-    "age_h": 818.1,
+    "age_h": 822.27,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
