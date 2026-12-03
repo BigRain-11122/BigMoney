@@ -59,19 +59,19 @@
     "pct": 1.7677,
     "annual_cny": 10055.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-03T14:52:14",
+    "asof": "2026-12-04T02:23:24",
     "book_cagr_without_pct": 11.48,
     "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
     "declared": {
-     "cagr_without_pct": 9.23,
-     "cagr_with_pct": 9.81,
-     "sharpe_with": 0.938,
+     "cagr_without_pct": 9.22,
+     "cagr_with_pct": 9.8,
+     "sharpe_with": 0.937,
      "maxdd_with_pct": -11.93,
      "lag": 1,
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
-    "declared_gap_pp": -2.26,
+    "declared_gap_pp": -2.27,
     "gap_vs_spot_bp": -45.77,
     "gap_vs_spot_cny": -2604.0,
     "per_year_net_pct": {
@@ -84,7 +84,7 @@
      "2026": 1.064
     },
     "per_year_src": "etf_book_cash_vehicle.json",
-    "evidence_cutoff": "2026-12-02"
+    "evidence_cutoff": "2026-12-03"
    },
    "rolls_per_year": 243,
    "fee_bp_per_roll": 0.1,
@@ -651,8 +651,7 @@
   "same_priced_bar": true,
   "card_priced_bar": "2026-12-03",
   "ticket_priced_bar": "2026-12-03",
-  "card_names": 12,
-  "as_issued_note": "这张单子开出来的时候，卡片还停在 2026-12-02（单子自己在 2026-12-03，当时判同一天=False）；卡片后来重跑了一根 bar，所以上面印的是三张纸现在的定价日。"
+  "card_names": 12
  },
  "sources": {
   "ticket": "results\\etf_book_order\\TICKET-2026-12-03.json",
@@ -1463,24 +1462,24 @@
  "lot_floor": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-02",
-  "priced_bar": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
+  "priced_bar": "2026-12-03",
   "leg_bars": {
-   "AU": "2026-12-02",
-   "IC": "2026-12-02",
-   "IF": "2026-12-02",
-   "IH": "2026-12-02",
-   "IM": "2026-12-02",
-   "RB": "2026-12-02",
-   "SC": "2026-12-02",
-   "T": "2026-12-02",
-   "TF": "2026-12-02",
-   "TS": "2026-12-02",
-   "510300": "2026-12-02",
-   "510050": "2026-12-02",
-   "510500": "2026-12-02",
-   "512100": "2026-12-02",
-   "588000": "2026-12-02"
+   "AU": "2026-12-03",
+   "IC": "2026-12-03",
+   "IF": "2026-12-03",
+   "IH": "2026-12-03",
+   "IM": "2026-12-03",
+   "RB": "2026-12-03",
+   "SC": "2026-12-03",
+   "T": "2026-12-03",
+   "TF": "2026-12-03",
+   "TS": "2026-12-03",
+   "510300": "2026-12-03",
+   "510050": "2026-12-03",
+   "510500": "2026-12-03",
+   "512100": "2026-12-03",
+   "588000": "2026-12-03"
   },
   "legs_behind": [],
   "leg_max_share": 0.3,
@@ -1510,40 +1509,40 @@
    "no_declared_writer_bars": []
   },
   "shares_at_1m": {
-   "AU": 0.77536,
-   "IC": 1.301,
-   "IF": 1.21584,
-   "IH": 0.8466,
-   "IM": 1.24636,
-   "SC": 0.6258,
+   "AU": 0.79162,
+   "IC": 1.314,
+   "IF": 1.21074,
+   "IH": 0.84276,
+   "IM": 1.25896,
+   "SC": 0.6181,
    "T": 1.1027,
-   "TF": 1.0696,
-   "TS": 2.05532
+   "TF": 1.06985,
+   "TS": 2.05512
   },
   "etf_shares_at_1m": {
-   "510300": 0.000415,
-   "510050": 0.000291,
-   "510500": 0.00066,
-   "512100": 0.000255,
-   "588000": 0.000148
+   "510300": 0.000413,
+   "510050": 0.000289,
+   "510500": 0.000664,
+   "512100": 0.000257,
+   "588000": 0.000146
   },
   "capital_needed": {
-   "AU": 2584533.3333333335,
-   "IC": 4336666.666666667,
-   "IF": 4052800.0,
-   "IH": 2822000.0,
-   "IM": 4154533.3333333335,
-   "SC": 2086000.0,
+   "AU": 2638733.3333333335,
+   "IC": 4380000.0,
+   "IF": 4035800.0,
+   "IH": 2809200.0,
+   "IM": 4196533.333333334,
+   "SC": 2060333.3333333335,
    "T": 3675666.666666667,
-   "TF": 3565333.3333333335,
-   "TS": 6851066.666666667
+   "TF": 3566166.666666667,
+   "TS": 6850400.0
   },
-  "face_cutoff": "2026-12-02"
+  "face_cutoff": "2026-12-03"
  },
  "roster_audit": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "lanes": 9,
   "matched": 4,
   "not_applicable": 1,
@@ -1612,11 +1611,11 @@
     "keying": "date",
     "observed": "ROSTER_UNREADABLE",
     "declared_n": null,
-    "local_disk_n": 6,
+    "local_disk_n": 7,
     "laneside": {
      "value": null,
      "source": null,
-     "local_disk_n": 6,
+     "local_disk_n": 7,
      "note": null,
      "agree": false
     },
@@ -2148,23 +2147,23 @@
   "status": "ok",
   "readable": true,
   "source": "results/etf_book_idle_cash.json",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "verdict": "ADMIT",
   "cagr_without_pct": 11.48,
   "cagr_with_pct": 12.07,
   "gain_pp": 0.59,
   "sharpe_without": 1.131,
-  "sharpe_with": 1.183,
+  "sharpe_with": 1.182,
   "maxdd_without_pct": -10.21,
   "maxdd_with_pct": -10.12,
-  "idle_share_mean": 0.3037,
+  "idle_share_mean": 0.3036,
   "cny_per_year_on_1m": 5900.0,
   "vehicle_net_pct": 1.7677,
   "vehicle_published_pct": 1.7733,
   "vehicle_gap_bp": 0.0049,
-  "control_max_rel_err": 3.3306690738754696e-15,
-  "bars_with_cash": 1415,
-  "bars": 1675,
+  "control_max_rel_err": 2.6645352591003757e-15,
+  "bars_with_cash": 1416,
+  "bars": 1676,
   "gates": {
    "C2_cagr_gain_pp": true,
    "C3_sharpe_must_not_fall": true,
@@ -2187,20 +2186,20 @@
     "lag": 0,
     "cagr_without_pct": 11.48,
     "cagr_with_pct": 12.07,
-    "sharpe_with": 1.183,
+    "sharpe_with": 1.182,
     "maxdd_with_pct": -10.12
    },
    "declared": {
     "lag": 1,
-    "cagr_without_pct": 9.23,
-    "cagr_with_pct": 9.81,
-    "sharpe_with": 0.938,
+    "cagr_without_pct": 9.22,
+    "cagr_with_pct": 9.8,
+    "sharpe_with": 0.937,
     "maxdd_with_pct": -11.93
    }
   },
   "arm_gap": {
-   "cagr_with_pct": -2.26,
-   "cagr_without_pct": -2.25,
+   "cagr_with_pct": -2.27,
+   "cagr_without_pct": -2.26,
    "sharpe_with": -0.245,
    "maxdd_with_pct": -1.81,
    "note": "declared minus as-coded on the same rule, the same cash path and the same window; a negative cagr gap means the published headline was bought by filling the signal's own bar"
@@ -2400,7 +2399,7 @@
  "sleeve_gate": {
   "status": "ok",
   "sentence": "No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 30%, drawdown 17% of the decision grid is no better than switching it off on the same number of untimed decisions, so a gate here would buy a shorter holding period, not a signal. The closest arm is the vol gate: +0.79pp of drawdown against the frozen 1.0pp bar, and it does beat its own placebo by +6.35pp -- which is why it is named as the re-test candidate on new data, not re-thresholded here. Verdict NO_GATE.",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "verdict": "NO_GATE",
   "adopting": [],
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_sleeve_gate.json",
@@ -2411,12 +2410,12 @@
     "off_share": 0.25,
     "delta_cagr_pp": -0.49,
     "delta_maxdd_pp": -3.27,
-    "placebo_delta_cagr_pp": -0.66,
+    "placebo_delta_cagr_pp": -0.65,
     "placebo_delta_maxdd_pp": -2.58,
     "dd_gain_pp": -3.27,
     "cagr_keep": 0.949,
     "placebo_dd_edge_pp": -0.69,
-    "placebo_cagr_edge_pp": 0.17,
+    "placebo_cagr_edge_pp": 0.16,
     "beats_placebo": false,
     "verdict": "NO_GATE",
     "why": "no_gain_vs_baseline"
@@ -2427,12 +2426,12 @@
     "off_share": 0.2976,
     "delta_cagr_pp": -0.05,
     "delta_maxdd_pp": 0.79,
-    "placebo_delta_cagr_pp": -2.09,
+    "placebo_delta_cagr_pp": -2.08,
     "placebo_delta_maxdd_pp": -5.56,
     "dd_gain_pp": 0.79,
     "cagr_keep": 0.9948,
     "placebo_dd_edge_pp": 6.35,
-    "placebo_cagr_edge_pp": 2.04,
+    "placebo_cagr_edge_pp": 2.03,
     "beats_placebo": true,
     "verdict": "NO_GATE",
     "why": "short_of_bar"
@@ -2441,12 +2440,12 @@
     "name": "drawdown",
     "off_decisions": 14,
     "off_share": 0.1667,
-    "delta_cagr_pp": -0.27,
+    "delta_cagr_pp": -0.26,
     "delta_maxdd_pp": -1.44,
-    "placebo_delta_cagr_pp": -0.51,
+    "placebo_delta_cagr_pp": -0.5,
     "placebo_delta_maxdd_pp": -1.33,
     "dd_gain_pp": -1.44,
-    "cagr_keep": 0.9719,
+    "cagr_keep": 0.9729,
     "placebo_dd_edge_pp": -0.11,
     "placebo_cagr_edge_pp": 0.24,
     "beats_placebo": false,
@@ -2460,12 +2459,12 @@
    "off_share": 0.2976,
    "delta_cagr_pp": -0.05,
    "delta_maxdd_pp": 0.79,
-   "placebo_delta_cagr_pp": -2.09,
+   "placebo_delta_cagr_pp": -2.08,
    "placebo_delta_maxdd_pp": -5.56,
    "dd_gain_pp": 0.79,
    "cagr_keep": 0.9948,
    "placebo_dd_edge_pp": 6.35,
-   "placebo_cagr_edge_pp": 2.04,
+   "placebo_cagr_edge_pp": 2.03,
    "beats_placebo": true,
    "verdict": "NO_GATE",
    "why": "short_of_bar"
@@ -2492,20 +2491,20 @@
   "verdict": "NO_GATE",
   "support": {
    "assessed": 15,
-   "passed": 6,
-   "share": 0.4
+   "passed": 3,
+   "share": 0.2
   },
   "gates_summary": {
    "grids": 5,
    "paths": 15,
-   "passed": 6,
+   "passed": 3,
    "dd_gain_min_pp": 0.5,
    "dd_gain_max_pp": 1.64,
    "beats_placebo": 13,
    "clears_bar": 6,
-   "keeps_cagr": 15
+   "keeps_cagr": 12
   },
-  "sentence": "Across 15 decision grids the vol gate beats its own placebo on 12 of them (drawdown edge -1.19..6.35 pp), clears the frozen 1.0 pp drawdown bar on 6, and keeps 0.95 of baseline CAGR on 15 -- the gain ranges 0.50..1.64 pp. Verdict NO_GATE: a timing signal that still cannot pay for the exposure it costs.",
+  "sentence": "Across 15 decision grids the vol gate beats its own placebo on 12 of them (drawdown edge -1.19..6.35 pp), clears the frozen 1.0 pp drawdown bar on 6, and keeps 0.95 of baseline CAGR on 12 -- the gain ranges 0.50..1.64 pp. Verdict NO_GATE: a timing signal that still cannot pay for the exposure it costs.",
   "criteria": {
    "gate": "vol",
    "phase_step_bars": 5,
@@ -2521,7 +2520,7 @@
    "frozen": "written before the first run; --check re-derives every path verdict and the face verdict from the published rows",
    "verdict_rule": "a path passes when dd gain >= min_dd_gain_pp AND cagr_keep >= cagr_keep AND (dd edge >= placebo_dd_edge_pp OR cagr edge >= placebo_cagr_edge_pp); SUPPORTED = all paths, FRAGILE = more than support_share, NO_GATE = support_share or fewer; a path with too few decisions is NOT_ASSESSED"
   },
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "stale_vs_sleeve_gate": false,
   "detail": null,
   "rows": [
@@ -2535,7 +2534,7 @@
     "dd_gain_pp": 0.79,
     "cagr_keep": 0.9948,
     "placebo_dd_edge_pp": 6.35,
-    "placebo_cagr_edge_pp": 2.04,
+    "placebo_cagr_edge_pp": 2.03,
     "ok_dd": false,
     "ok_keep": true,
     "ok_beat": true
@@ -2550,7 +2549,7 @@
     "dd_gain_pp": 0.79,
     "cagr_keep": 0.9948,
     "placebo_dd_edge_pp": 4.78,
-    "placebo_cagr_edge_pp": 1.3,
+    "placebo_cagr_edge_pp": 1.29,
     "ok_dd": false,
     "ok_keep": true,
     "ok_beat": true
@@ -2565,7 +2564,7 @@
     "dd_gain_pp": 0.79,
     "cagr_keep": 0.9948,
     "placebo_dd_edge_pp": 4.36,
-    "placebo_cagr_edge_pp": 1.33,
+    "placebo_cagr_edge_pp": 1.32,
     "ok_dd": false,
     "ok_keep": true,
     "ok_beat": true
@@ -2623,9 +2622,9 @@
     "decisions": 84,
     "verdict": "FAIL",
     "dd_gain_pp": 0.5,
-    "cagr_keep": 0.9916,
+    "cagr_keep": 0.9928,
     "placebo_dd_edge_pp": -1.19,
-    "placebo_cagr_edge_pp": 0.06,
+    "placebo_cagr_edge_pp": 0.07,
     "ok_dd": false,
     "ok_keep": true,
     "ok_beat": false
@@ -2638,7 +2637,7 @@
     "decisions": 84,
     "verdict": "FAIL",
     "dd_gain_pp": 0.5,
-    "cagr_keep": 0.9916,
+    "cagr_keep": 0.9928,
     "placebo_dd_edge_pp": -0.04,
     "placebo_cagr_edge_pp": 1.12,
     "ok_dd": false,
@@ -2653,9 +2652,9 @@
     "decisions": 84,
     "verdict": "FAIL",
     "dd_gain_pp": 0.5,
-    "cagr_keep": 0.9916,
+    "cagr_keep": 0.9928,
     "placebo_dd_edge_pp": -0.38,
-    "placebo_cagr_edge_pp": 0.06,
+    "placebo_cagr_edge_pp": 0.07,
     "ok_dd": false,
     "ok_keep": true,
     "ok_beat": false
@@ -2665,14 +2664,14 @@
     "placebo_offset": 0,
     "start": "2020-01-23",
     "off_decisions": 26,
-    "decisions": 83,
-    "verdict": "PASS",
+    "decisions": 84,
+    "verdict": "FAIL",
     "dd_gain_pp": 1.64,
-    "cagr_keep": 0.9508,
-    "placebo_dd_edge_pp": 2.46,
-    "placebo_cagr_edge_pp": 0.54,
+    "cagr_keep": 0.9498,
+    "placebo_dd_edge_pp": 3.0,
+    "placebo_cagr_edge_pp": 0.06,
     "ok_dd": true,
-    "ok_keep": true,
+    "ok_keep": false,
     "ok_beat": true
    },
    {
@@ -2680,14 +2679,14 @@
     "placebo_offset": 1,
     "start": "2020-01-23",
     "off_decisions": 26,
-    "decisions": 83,
-    "verdict": "PASS",
+    "decisions": 84,
+    "verdict": "FAIL",
     "dd_gain_pp": 1.64,
-    "cagr_keep": 0.9508,
-    "placebo_dd_edge_pp": 2.49,
-    "placebo_cagr_edge_pp": 0.82,
+    "cagr_keep": 0.9498,
+    "placebo_dd_edge_pp": 4.05,
+    "placebo_cagr_edge_pp": -0.05,
     "ok_dd": true,
-    "ok_keep": true,
+    "ok_keep": false,
     "ok_beat": true
    },
    {
@@ -2695,14 +2694,14 @@
     "placebo_offset": 2,
     "start": "2020-01-23",
     "off_decisions": 26,
-    "decisions": 83,
-    "verdict": "PASS",
+    "decisions": 84,
+    "verdict": "FAIL",
     "dd_gain_pp": 1.64,
-    "cagr_keep": 0.9508,
-    "placebo_dd_edge_pp": 4.18,
-    "placebo_cagr_edge_pp": 0.07,
+    "cagr_keep": 0.9498,
+    "placebo_dd_edge_pp": 4.06,
+    "placebo_cagr_edge_pp": 1.34,
     "ok_dd": true,
-    "ok_keep": true,
+    "ok_keep": false,
     "ok_beat": true
    },
    {
@@ -2765,8 +2764,8 @@
  "exposure_timing": {
   "status": "ok",
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_exposure_timing.json",
-  "evidence_cutoff": "2026-12-02",
-  "bars": 1676,
+  "evidence_cutoff": "2026-12-03",
+  "bars": 1677,
   "decisions": 84,
   "identity": {
    "gap": 0.0,
@@ -2775,16 +2774,16 @@
   },
   "arms": {
    "production": {
-    "cagr": 0.0919,
-    "sharpe": 0.962,
+    "cagr": 0.092,
+    "sharpe": 0.963,
     "maxdd": -0.1259,
     "vol": 0.1003,
-    "mean_exposure": 0.7109,
-    "delevered_share": 0.8687
+    "mean_exposure": 0.711,
+    "delevered_share": 0.8688
    },
    "full": {
-    "cagr": 0.1348,
-    "sharpe": 0.941,
+    "cagr": 0.1349,
+    "sharpe": 0.942,
     "maxdd": -0.1562,
     "vol": 0.1522,
     "mean_exposure": 0.9994,
@@ -2792,9 +2791,9 @@
    },
    "constant": {
     "cagr": 0.1026,
-    "sharpe": 0.992,
+    "sharpe": 0.993,
     "maxdd": -0.1111,
-    "vol": 0.1084,
+    "vol": 0.1083,
     "mean_exposure": 0.7115,
     "delevered_share": 1.0
    }
@@ -2805,16 +2804,16 @@
   },
   "placebo": {
    "n": 20,
-   "cagr_mean": 0.1025
+   "cagr_mean": 0.1026
   },
   "verdict": {
    "state": "AVERAGE_EXPOSURE_ONLY",
-   "timing_pp": -1.07,
-   "placebo_p05_pp": -1.75,
-   "placebo_p95_pp": 1.23,
-   "de_risking_pp": -3.22
+   "timing_pp": -1.06,
+   "placebo_p05_pp": -1.73,
+   "placebo_p95_pp": 1.24,
+   "de_risking_pp": -3.23
   },
-  "sentence": "production 9.19% vs a constant book at the same average exposure 10.26% -> timing -1.07pp/yr inside a 20-path placebo band of [-1.75, +1.23]pp"
+  "sentence": "production 9.20% vs a constant book at the same average exposure 10.26% -> timing -1.06pp/yr inside a 20-path placebo band of [-1.73, +1.24]pp"
  },
  "cost_tape": {
   "status": "ok",
@@ -2913,8 +2912,8 @@
      "oos_sharpe_delta_by_phase": [
       0.106,
       0.179,
-      0.166,
-      0.032
+      0.167,
+      0.031
      ],
      "sharpe_delta_min": 0.058,
      "sharpe_delta_max": 0.149
@@ -2927,13 +2926,13 @@
      "sharpe_delta_by_phase": [
       0.067,
       0.041,
-      0.06,
+      0.061,
       -0.034
      ],
      "oos_sharpe_delta_by_phase": [
       0.061,
-      0.006,
-      0.089,
+      0.005,
+      0.09,
       -0.124
      ],
      "sharpe_delta_min": -0.034,
@@ -2945,18 +2944,18 @@
      "phases_oos_not_worse": 0,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      -0.134,
+      -0.135,
       -0.051,
-      -0.112,
+      -0.111,
       -0.105
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.221,
+      -0.22,
       0.006,
       -0.092,
       -0.142
      ],
-     "sharpe_delta_min": -0.134,
+     "sharpe_delta_min": -0.135,
      "sharpe_delta_max": -0.051
     },
     {
@@ -2965,9 +2964,9 @@
      "phases_oos_not_worse": 0,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      -0.156,
+      -0.157,
       -0.065,
-      -0.134,
+      -0.133,
       -0.126
      ],
      "oos_sharpe_delta_by_phase": [
@@ -2976,12 +2975,12 @@
       -0.129,
       -0.143
      ],
-     "sharpe_delta_min": -0.156,
+     "sharpe_delta_min": -0.157,
      "sharpe_delta_max": -0.065
     }
    ],
    "published_window_stays": true,
-   "stays_because": "the frozen Sharpe bar says adopt, but the paired band still contains zero in 1 of 4 phases (MIXED_ACROSS_PHASES) -- a production change needs the paired ruler to clear too, so the shipped window stays and the whole ladder is published",
+   "stays_because": "the frozen Sharpe bar says adopt, but the paired band still contains zero in 2 of 4 phases (MIXED_ACROSS_PHASES) -- a production change needs the paired ruler to clear too, so the shipped window stays and the whole ladder is published",
    "rule": "ADOPT_WINDOW iff some window earns >= sharpe_gain over the shipped window on the full calendar AND is no worse out of sample in >= share_min of the phases; PHASE_DEPENDENT iff the best window earns the bar on at least one phase but fewer than share_min (the answer is a property of where the cycle starts); WINDOW_INERT iff no window earns the bar on any phase and every window sits within sharpe_gain of the shipped one everywhere (the axis carries no result, the shipped value is safe); REJECT_WINDOW_CHANGE otherwise (no window earns the bar, but some is further than sharpe_gain away on at least one phase)"
   },
   "recomputed": {
@@ -3007,8 +3006,8 @@
      "oos_sharpe_delta_by_phase": [
       0.106,
       0.179,
-      0.166,
-      0.032
+      0.167,
+      0.031
      ],
      "sharpe_delta_min": 0.058,
      "sharpe_delta_max": 0.149
@@ -3021,13 +3020,13 @@
      "sharpe_delta_by_phase": [
       0.067,
       0.041,
-      0.06,
+      0.061,
       -0.034
      ],
      "oos_sharpe_delta_by_phase": [
       0.061,
-      0.006,
-      0.089,
+      0.005,
+      0.09,
       -0.124
      ],
      "sharpe_delta_min": -0.034,
@@ -3039,18 +3038,18 @@
      "phases_oos_not_worse": 0,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      -0.134,
+      -0.135,
       -0.051,
-      -0.112,
+      -0.111,
       -0.105
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.221,
+      -0.22,
       0.006,
       -0.092,
       -0.142
      ],
-     "sharpe_delta_min": -0.134,
+     "sharpe_delta_min": -0.135,
      "sharpe_delta_max": -0.051
     },
     {
@@ -3059,9 +3058,9 @@
      "phases_oos_not_worse": 0,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      -0.156,
+      -0.157,
       -0.065,
-      -0.134,
+      -0.133,
       -0.126
      ],
      "oos_sharpe_delta_by_phase": [
@@ -3070,7 +3069,7 @@
       -0.129,
       -0.143
      ],
-     "sharpe_delta_min": -0.156,
+     "sharpe_delta_min": -0.157,
      "sharpe_delta_max": -0.065
     }
    ],
@@ -3085,37 +3084,37 @@
     {
      "phase": 0,
      "status": "ok",
-     "bars": 1674,
-     "mean_pp": 0.956,
+     "bars": 1675,
+     "mean_pp": 0.953,
      "ci_p05_p95_pp": [
-      0.003,
-      2.057
+      -0.003,
+      2.071
      ],
-     "share_positive": 0.952,
+     "share_positive": 0.949,
      "block": 20,
      "draws": 1000
     },
     {
      "phase": 1,
      "status": "ok",
-     "bars": 1669,
+     "bars": 1670,
      "mean_pp": 1.851,
      "ci_p05_p95_pp": [
-      0.78,
-      2.989
+      0.797,
+      3.059
      ],
-     "share_positive": 0.999,
+     "share_positive": 1.0,
      "block": 20,
      "draws": 1000
     },
     {
      "phase": 2,
      "status": "ok",
-     "bars": 1664,
+     "bars": 1665,
      "mean_pp": 1.225,
      "ci_p05_p95_pp": [
-      0.181,
-      2.413
+      0.195,
+      2.415
      ],
      "share_positive": 0.977,
      "block": 20,
@@ -3124,11 +3123,11 @@
     {
      "phase": 3,
      "status": "ok",
-     "bars": 1659,
-     "mean_pp": 0.478,
+     "bars": 1660,
+     "mean_pp": 0.477,
      "ci_p05_p95_pp": [
-      -0.273,
-      1.273
+      -0.287,
+      1.246
      ],
      "share_positive": 0.85,
      "block": 20,
@@ -3139,17 +3138,17 @@
     "state": "MIXED_ACROSS_PHASES",
     "phases_ok": 4,
     "min_share_positive": 0.85,
-    "min_ci_low_pp": -0.273,
+    "min_ci_low_pp": -0.287,
     "rule": "DIFFERENCE_IS_SEPARABLE_IN_EVERY_PHASE iff the paired difference's 5th percentile is above zero in every phase; NOT_SEPARABLE iff no phase clears a 95% positive share; otherwise mixed"
    }
   },
   "paired_ok": true,
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "identity_all_pass": true,
   "panel": {
-   "digest": "0da5db6fb52db845",
-   "last_bar": "2026-12-02",
-   "bars_named": 5293,
+   "digest": "e21e03ea3ec8fb63",
+   "last_bar": "2026-12-03",
+   "bars_named": 5294,
    "first_bar": "2005-02-23"
   },
   "phase_rows": [
@@ -3157,12 +3156,12 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 30,
-    "cagr": 0.1059,
-    "sharpe": 1.071,
+    "cagr": 0.106,
+    "sharpe": 1.072,
     "maxdd": -0.1125,
     "vol": 0.1028,
     "oos_cagr": 0.19,
-    "oos_sharpe": 1.761,
+    "oos_sharpe": 1.762,
     "oos_maxdd": -0.1125,
     "turnover_per_decision": 0.966,
     "mean_scale": 0.7258
@@ -3171,12 +3170,12 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 45,
-    "cagr": 0.1026,
-    "sharpe": 1.057,
+    "cagr": 0.1027,
+    "sharpe": 1.058,
     "maxdd": -0.1076,
     "vol": 0.101,
-    "oos_cagr": 0.182,
-    "oos_sharpe": 1.716,
+    "oos_cagr": 0.1821,
+    "oos_sharpe": 1.717,
     "oos_maxdd": -0.1043,
     "turnover_per_decision": 0.946,
     "mean_scale": 0.7162
@@ -3186,11 +3185,11 @@
     "phase_start": "2020-01-02",
     "window": 60,
     "cagr": 0.096,
-    "sharpe": 0.99,
+    "sharpe": 0.991,
     "maxdd": -0.1132,
-    "vol": 0.1016,
-    "oos_cagr": 0.1755,
-    "oos_sharpe": 1.655,
+    "vol": 0.1015,
+    "oos_cagr": 0.1756,
+    "oos_sharpe": 1.656,
     "oos_maxdd": -0.1031,
     "turnover_per_decision": 0.929,
     "mean_scale": 0.7119
@@ -3199,12 +3198,12 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 90,
-    "cagr": 0.0775,
+    "cagr": 0.0776,
     "sharpe": 0.856,
     "maxdd": -0.1189,
     "vol": 0.0963,
-    "oos_cagr": 0.1344,
-    "oos_sharpe": 1.434,
+    "oos_cagr": 0.1345,
+    "oos_sharpe": 1.436,
     "oos_maxdd": -0.1014,
     "turnover_per_decision": 0.901,
     "mean_scale": 0.6905
@@ -3213,12 +3212,12 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 120,
-    "cagr": 0.0726,
+    "cagr": 0.0727,
     "sharpe": 0.834,
     "maxdd": -0.1171,
     "vol": 0.0927,
-    "oos_cagr": 0.127,
-    "oos_sharpe": 1.406,
+    "oos_cagr": 0.1271,
+    "oos_sharpe": 1.407,
     "oos_maxdd": -0.0999,
     "turnover_per_decision": 0.888,
     "mean_scale": 0.6845
@@ -3227,12 +3226,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 30,
-    "cagr": 0.1089,
-    "sharpe": 1.04,
+    "cagr": 0.1088,
+    "sharpe": 1.039,
     "maxdd": -0.1567,
     "vol": 0.1092,
-    "oos_cagr": 0.1845,
-    "oos_sharpe": 1.527,
+    "oos_cagr": 0.1842,
+    "oos_sharpe": 1.525,
     "oos_maxdd": -0.1343,
     "turnover_per_decision": 0.998,
     "mean_scale": 0.7292
@@ -3241,12 +3240,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 45,
-    "cagr": 0.0945,
-    "sharpe": 0.932,
+    "cagr": 0.0944,
+    "sharpe": 0.931,
     "maxdd": -0.1581,
     "vol": 0.107,
-    "oos_cagr": 0.156,
-    "oos_sharpe": 1.354,
+    "oos_cagr": 0.1557,
+    "oos_sharpe": 1.351,
     "oos_maxdd": -0.1444,
     "turnover_per_decision": 0.966,
     "mean_scale": 0.7173
@@ -3255,12 +3254,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 60,
-    "cagr": 0.0896,
-    "sharpe": 0.891,
+    "cagr": 0.0895,
+    "sharpe": 0.89,
     "maxdd": -0.1599,
     "vol": 0.1068,
-    "oos_cagr": 0.1554,
-    "oos_sharpe": 1.348,
+    "oos_cagr": 0.1551,
+    "oos_sharpe": 1.346,
     "oos_maxdd": -0.14,
     "turnover_per_decision": 0.961,
     "mean_scale": 0.7133
@@ -3269,12 +3268,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 90,
-    "cagr": 0.0808,
-    "sharpe": 0.84,
+    "cagr": 0.0807,
+    "sharpe": 0.839,
     "maxdd": -0.1627,
     "vol": 0.1026,
-    "oos_cagr": 0.1464,
-    "oos_sharpe": 1.354,
+    "oos_cagr": 0.1462,
+    "oos_sharpe": 1.352,
     "oos_maxdd": -0.1229,
     "turnover_per_decision": 0.933,
     "mean_scale": 0.6939
@@ -3284,11 +3283,11 @@
     "phase_start": "2020-01-09",
     "window": 120,
     "cagr": 0.0763,
-    "sharpe": 0.826,
+    "sharpe": 0.825,
     "maxdd": -0.1581,
     "vol": 0.0986,
-    "oos_cagr": 0.1301,
-    "oos_sharpe": 1.262,
+    "oos_cagr": 0.1299,
+    "oos_sharpe": 1.26,
     "oos_maxdd": -0.1236,
     "turnover_per_decision": 0.903,
     "mean_scale": 0.6718
@@ -3297,12 +3296,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 30,
-    "cagr": 0.0962,
-    "sharpe": 0.951,
+    "cagr": 0.0961,
+    "sharpe": 0.949,
     "maxdd": -0.147,
     "vol": 0.1066,
-    "oos_cagr": 0.1748,
-    "oos_sharpe": 1.522,
+    "oos_cagr": 0.1744,
+    "oos_sharpe": 1.52,
     "oos_maxdd": -0.1419,
     "turnover_per_decision": 1.036,
     "mean_scale": 0.7401
@@ -3311,12 +3310,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 45,
-    "cagr": 0.0906,
-    "sharpe": 0.901,
+    "cagr": 0.0905,
+    "sharpe": 0.9,
     "maxdd": -0.1449,
     "vol": 0.1065,
-    "oos_cagr": 0.1629,
-    "oos_sharpe": 1.445,
+    "oos_cagr": 0.1625,
+    "oos_sharpe": 1.443,
     "oos_maxdd": -0.1449,
     "turnover_per_decision": 1.022,
     "mean_scale": 0.7375
@@ -3325,12 +3324,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 60,
-    "cagr": 0.0835,
-    "sharpe": 0.841,
+    "cagr": 0.0833,
+    "sharpe": 0.839,
     "maxdd": -0.1627,
     "vol": 0.106,
-    "oos_cagr": 0.1534,
-    "oos_sharpe": 1.356,
+    "oos_cagr": 0.153,
+    "oos_sharpe": 1.353,
     "oos_maxdd": -0.1627,
     "turnover_per_decision": 0.999,
     "mean_scale": 0.7251
@@ -3339,12 +3338,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 90,
-    "cagr": 0.0695,
-    "sharpe": 0.729,
+    "cagr": 0.0693,
+    "sharpe": 0.728,
     "maxdd": -0.1465,
-    "vol": 0.1033,
-    "oos_cagr": 0.1372,
-    "oos_sharpe": 1.264,
+    "vol": 0.1032,
+    "oos_cagr": 0.1368,
+    "oos_sharpe": 1.261,
     "oos_maxdd": -0.1465,
     "turnover_per_decision": 0.971,
     "mean_scale": 0.7067
@@ -3353,12 +3352,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 120,
-    "cagr": 0.0642,
-    "sharpe": 0.707,
+    "cagr": 0.0641,
+    "sharpe": 0.706,
     "maxdd": -0.1358,
     "vol": 0.0985,
-    "oos_cagr": 0.1268,
-    "oos_sharpe": 1.227,
+    "oos_cagr": 0.1265,
+    "oos_sharpe": 1.224,
     "oos_maxdd": -0.1351,
     "turnover_per_decision": 0.954,
     "mean_scale": 0.6883
@@ -3367,78 +3366,78 @@
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 30,
-    "cagr": 0.1108,
-    "sharpe": 1.164,
+    "cagr": 0.1107,
+    "sharpe": 1.163,
     "maxdd": -0.1474,
     "vol": 0.0978,
-    "oos_cagr": 0.1422,
-    "oos_sharpe": 1.373,
+    "oos_cagr": 0.1419,
+    "oos_sharpe": 1.371,
     "oos_maxdd": -0.1247,
-    "turnover_per_decision": 0.975,
-    "mean_scale": 0.74
+    "turnover_per_decision": 0.976,
+    "mean_scale": 0.7397
    },
    {
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 45,
-    "cagr": 0.1035,
-    "sharpe": 1.072,
+    "cagr": 0.1034,
+    "sharpe": 1.071,
     "maxdd": -0.1531,
     "vol": 0.0999,
-    "oos_cagr": 0.1286,
-    "oos_sharpe": 1.217,
+    "oos_cagr": 0.1284,
+    "oos_sharpe": 1.216,
     "oos_maxdd": -0.1267,
-    "turnover_per_decision": 0.971,
-    "mean_scale": 0.7386
+    "turnover_per_decision": 0.972,
+    "mean_scale": 0.7391
    },
    {
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 60,
     "cagr": 0.1056,
-    "sharpe": 1.106,
+    "sharpe": 1.105,
     "maxdd": -0.1557,
-    "vol": 0.0986,
-    "oos_cagr": 0.1401,
-    "oos_sharpe": 1.341,
+    "vol": 0.0985,
+    "oos_cagr": 0.1399,
+    "oos_sharpe": 1.34,
     "oos_maxdd": -0.1193,
-    "turnover_per_decision": 0.963,
-    "mean_scale": 0.7364
+    "turnover_per_decision": 0.965,
+    "mean_scale": 0.7375
    },
    {
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 90,
     "cagr": 0.0914,
-    "sharpe": 1.001,
+    "sharpe": 1.0,
     "maxdd": -0.1582,
     "vol": 0.0952,
-    "oos_cagr": 0.1171,
-    "oos_sharpe": 1.199,
+    "oos_cagr": 0.1169,
+    "oos_sharpe": 1.198,
     "oos_maxdd": -0.1184,
-    "turnover_per_decision": 0.925,
-    "mean_scale": 0.711
+    "turnover_per_decision": 0.928,
+    "mean_scale": 0.7137
    },
    {
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 120,
     "cagr": 0.0866,
-    "sharpe": 0.98,
+    "sharpe": 0.979,
     "maxdd": -0.151,
     "vol": 0.0923,
-    "oos_cagr": 0.1122,
-    "oos_sharpe": 1.198,
+    "oos_cagr": 0.112,
+    "oos_sharpe": 1.197,
     "oos_maxdd": -0.1193,
-    "turnover_per_decision": 0.912,
-    "mean_scale": 0.698
+    "turnover_per_decision": 0.914,
+    "mean_scale": 0.6996
    }
   ]
  },
  "vol_window_edge": {
   "status": "ok",
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_vol_window_edge.json",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "verdict": {
    "state": "ADOPT_WINDOW",
    "best_window": 30,
@@ -3446,7 +3445,7 @@
    "best_phases_oos_not_worse": 4,
    "phases_needed": 3,
    "phases_tested": 4,
-   "largest_sharpe_gap_vs_shipped": 0.281,
+   "largest_sharpe_gap_vs_shipped": 0.28,
    "windows": [
     {
      "window": 5,
@@ -3456,17 +3455,17 @@
      "sharpe_delta_by_phase": [
       0.005,
       -0.015,
-      0.01,
-      -0.012
+      0.011,
+      -0.011
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.101,
-      -0.217,
+      -0.102,
+      -0.216,
       -0.225,
-      -0.081
+      -0.082
      ],
      "sharpe_delta_min": -0.015,
-     "sharpe_delta_max": 0.01
+     "sharpe_delta_max": 0.011
     },
     {
      "window": 10,
@@ -3476,17 +3475,17 @@
      "sharpe_delta_by_phase": [
       0.005,
       -0.015,
-      0.01,
-      -0.012
+      0.011,
+      -0.011
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.101,
-      -0.217,
+      -0.102,
+      -0.216,
       -0.225,
-      -0.081
+      -0.082
      ],
      "sharpe_delta_min": -0.015,
-     "sharpe_delta_max": 0.01
+     "sharpe_delta_max": 0.011
     },
     {
      "window": 15,
@@ -3496,17 +3495,17 @@
      "sharpe_delta_by_phase": [
       0.005,
       -0.015,
-      0.01,
-      -0.012
+      0.011,
+      -0.011
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.101,
-      -0.217,
+      -0.102,
+      -0.216,
       -0.225,
-      -0.081
+      -0.082
      ],
      "sharpe_delta_min": -0.015,
-     "sharpe_delta_max": 0.01
+     "sharpe_delta_max": 0.011
     },
     {
      "window": 20,
@@ -3514,18 +3513,18 @@
      "phases_oos_not_worse": 4,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      0.109,
+      0.108,
       0.223,
-      0.164,
-      0.037
+      0.165,
+      0.038
      ],
      "oos_sharpe_delta_by_phase": [
-      0.117,
+      0.116,
       0.251,
-      0.281,
+      0.28,
       0.0
      ],
-     "sharpe_delta_min": 0.037,
+     "sharpe_delta_min": 0.038,
      "sharpe_delta_max": 0.223
     },
     {
@@ -3534,13 +3533,13 @@
      "phases_oos_not_worse": 4,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      0.135,
+      0.134,
       0.192,
-      0.153,
+      0.154,
       0.039
      ],
      "oos_sharpe_delta_by_phase": [
-      0.176,
+      0.175,
       0.234,
       0.218,
       0.0
@@ -3562,8 +3561,8 @@
      "oos_sharpe_delta_by_phase": [
       0.106,
       0.179,
-      0.166,
-      0.032
+      0.167,
+      0.031
      ],
      "sharpe_delta_min": 0.058,
      "sharpe_delta_max": 0.149
@@ -3576,33 +3575,33 @@
   "edge": {
    "state": "EDGE_AT_FLOOR",
    "best_window": 20,
-   "best_mean_sharpe": 1.0902,
+   "best_mean_sharpe": 1.0897,
    "floor_window": 20,
    "top_window": 60,
    "curve": [
     {
      "window": 20,
-     "mean_sharpe": 1.0902,
-     "min_sharpe": 1.005,
+     "mean_sharpe": 1.0897,
+     "min_sharpe": 1.004,
      "max_sharpe": 1.143
     },
     {
      "window": 25,
-     "mean_sharpe": 1.0867,
-     "min_sharpe": 0.994,
-     "max_sharpe": 1.145
+     "mean_sharpe": 1.086,
+     "min_sharpe": 0.993,
+     "max_sharpe": 1.144
     },
     {
      "window": 30,
-     "mean_sharpe": 1.0565,
-     "min_sharpe": 0.951,
-     "max_sharpe": 1.164
+     "mean_sharpe": 1.0557,
+     "min_sharpe": 0.949,
+     "max_sharpe": 1.163
     },
     {
      "window": 60,
-     "mean_sharpe": 0.957,
-     "min_sharpe": 0.841,
-     "max_sharpe": 1.106
+     "mean_sharpe": 0.9562,
+     "min_sharpe": 0.839,
+     "max_sharpe": 1.105
     }
    ],
    "inactive_windows": [
@@ -3638,11 +3637,11 @@
    ],
    "shipped": {
     "window": 60,
-    "mean_sharpe": 0.957,
-    "min_sharpe": 0.841,
-    "max_sharpe": 1.106
+    "mean_sharpe": 0.9562,
+    "min_sharpe": 0.839,
+    "max_sharpe": 1.105
    },
-   "gain_of_best_over_shipped": 0.1332,
+   "gain_of_best_over_shipped": 0.1335,
    "rule": "EDGE_AT_FLOOR iff the smallest window the overlay can actually price has the highest mean Sharpe across phases (the ladder is a direction, not a level -- do NOT extrapolate it into a config change); SHIPPED_IS_HIGHEST iff the shipped window tops the curve; EDGE_AT_CEILING iff the largest does; INTERIOR otherwise (the ladder turned inside the live range, so a candidate value exists). Windows whose diag shows no vol estimate never tested a shorter estimate and are excluded from the curve"
   },
   "recomputed_verdict": {
@@ -3652,7 +3651,7 @@
    "best_phases_oos_not_worse": 4,
    "phases_needed": 3,
    "phases_tested": 4,
-   "largest_sharpe_gap_vs_shipped": 0.281,
+   "largest_sharpe_gap_vs_shipped": 0.28,
    "windows": [
     {
      "window": 5,
@@ -3662,17 +3661,17 @@
      "sharpe_delta_by_phase": [
       0.005,
       -0.015,
-      0.01,
-      -0.012
+      0.011,
+      -0.011
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.101,
-      -0.217,
+      -0.102,
+      -0.216,
       -0.225,
-      -0.081
+      -0.082
      ],
      "sharpe_delta_min": -0.015,
-     "sharpe_delta_max": 0.01
+     "sharpe_delta_max": 0.011
     },
     {
      "window": 10,
@@ -3682,17 +3681,17 @@
      "sharpe_delta_by_phase": [
       0.005,
       -0.015,
-      0.01,
-      -0.012
+      0.011,
+      -0.011
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.101,
-      -0.217,
+      -0.102,
+      -0.216,
       -0.225,
-      -0.081
+      -0.082
      ],
      "sharpe_delta_min": -0.015,
-     "sharpe_delta_max": 0.01
+     "sharpe_delta_max": 0.011
     },
     {
      "window": 15,
@@ -3702,17 +3701,17 @@
      "sharpe_delta_by_phase": [
       0.005,
       -0.015,
-      0.01,
-      -0.012
+      0.011,
+      -0.011
      ],
      "oos_sharpe_delta_by_phase": [
-      -0.101,
-      -0.217,
+      -0.102,
+      -0.216,
       -0.225,
-      -0.081
+      -0.082
      ],
      "sharpe_delta_min": -0.015,
-     "sharpe_delta_max": 0.01
+     "sharpe_delta_max": 0.011
     },
     {
      "window": 20,
@@ -3720,18 +3719,18 @@
      "phases_oos_not_worse": 4,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      0.109,
+      0.108,
       0.223,
-      0.164,
-      0.037
+      0.165,
+      0.038
      ],
      "oos_sharpe_delta_by_phase": [
-      0.117,
+      0.116,
       0.251,
-      0.281,
+      0.28,
       0.0
      ],
-     "sharpe_delta_min": 0.037,
+     "sharpe_delta_min": 0.038,
      "sharpe_delta_max": 0.223
     },
     {
@@ -3740,13 +3739,13 @@
      "phases_oos_not_worse": 4,
      "phases_tested": 4,
      "sharpe_delta_by_phase": [
-      0.135,
+      0.134,
       0.192,
-      0.153,
+      0.154,
       0.039
      ],
      "oos_sharpe_delta_by_phase": [
-      0.176,
+      0.175,
       0.234,
       0.218,
       0.0
@@ -3768,8 +3767,8 @@
      "oos_sharpe_delta_by_phase": [
       0.106,
       0.179,
-      0.166,
-      0.032
+      0.167,
+      0.031
      ],
      "sharpe_delta_min": 0.058,
      "sharpe_delta_max": 0.149
@@ -3782,33 +3781,33 @@
   "recomputed_edge": {
    "state": "EDGE_AT_FLOOR",
    "best_window": 20,
-   "best_mean_sharpe": 1.0902,
+   "best_mean_sharpe": 1.0897,
    "floor_window": 20,
    "top_window": 60,
    "curve": [
     {
      "window": 20,
-     "mean_sharpe": 1.0902,
-     "min_sharpe": 1.005,
+     "mean_sharpe": 1.0897,
+     "min_sharpe": 1.004,
      "max_sharpe": 1.143
     },
     {
      "window": 25,
-     "mean_sharpe": 1.0867,
-     "min_sharpe": 0.994,
-     "max_sharpe": 1.145
+     "mean_sharpe": 1.086,
+     "min_sharpe": 0.993,
+     "max_sharpe": 1.144
     },
     {
      "window": 30,
-     "mean_sharpe": 1.0565,
-     "min_sharpe": 0.951,
-     "max_sharpe": 1.164
+     "mean_sharpe": 1.0557,
+     "min_sharpe": 0.949,
+     "max_sharpe": 1.163
     },
     {
      "window": 60,
-     "mean_sharpe": 0.957,
-     "min_sharpe": 0.841,
-     "max_sharpe": 1.106
+     "mean_sharpe": 0.9562,
+     "min_sharpe": 0.839,
+     "max_sharpe": 1.105
     }
    ],
    "inactive_windows": [
@@ -3844,11 +3843,11 @@
    ],
    "shipped": {
     "window": 60,
-    "mean_sharpe": 0.957,
-    "min_sharpe": 0.841,
-    "max_sharpe": 1.106
+    "mean_sharpe": 0.9562,
+    "min_sharpe": 0.839,
+    "max_sharpe": 1.105
    },
-   "gain_of_best_over_shipped": 0.1332,
+   "gain_of_best_over_shipped": 0.1335,
    "rule": "EDGE_AT_FLOOR iff the smallest window the overlay can actually price has the highest mean Sharpe across phases (the ladder is a direction, not a level -- do NOT extrapolate it into a config change); SHIPPED_IS_HIGHEST iff the shipped window tops the curve; EDGE_AT_CEILING iff the largest does; INTERIOR otherwise (the ladder turned inside the live range, so a candidate value exists). Windows whose diag shows no vol estimate never tested a shorter estimate and are excluded from the curve"
   },
   "paired_ok": true,
@@ -3859,11 +3858,11 @@
     {
      "phase": 0,
      "status": "ok",
-     "bars": 1674,
-     "mean_pp": 1.689,
+     "bars": 1675,
+     "mean_pp": 1.685,
      "ci_p05_p95_pp": [
-      0.443,
-      3.044
+      0.38,
+      3.042
      ],
      "share_positive": 0.986,
      "block": 20,
@@ -3872,11 +3871,11 @@
     {
      "phase": 1,
      "status": "ok",
-     "bars": 1669,
-     "mean_pp": 2.632,
+     "bars": 1670,
+     "mean_pp": 2.631,
      "ci_p05_p95_pp": [
-      1.177,
-      4.201
+      1.159,
+      4.205
      ],
      "share_positive": 0.999,
      "block": 20,
@@ -3885,11 +3884,11 @@
     {
      "phase": 2,
      "status": "ok",
-     "bars": 1664,
-     "mean_pp": 1.46,
+     "bars": 1665,
+     "mean_pp": 1.458,
      "ci_p05_p95_pp": [
-      0.122,
-      2.906
+      0.117,
+      2.85
      ],
      "share_positive": 0.963,
      "block": 20,
@@ -3898,13 +3897,13 @@
     {
      "phase": 3,
      "status": "ok",
-     "bars": 1659,
+     "bars": 1660,
      "mean_pp": 0.653,
      "ci_p05_p95_pp": [
-      -0.547,
-      1.837
+      -0.549,
+      1.841
      ],
-     "share_positive": 0.807,
+     "share_positive": 0.81,
      "block": 20,
      "draws": 1000
     }
@@ -3912,8 +3911,8 @@
    "verdict": {
     "state": "MIXED_ACROSS_PHASES",
     "phases_ok": 4,
-    "min_share_positive": 0.807,
-    "min_ci_low_pp": -0.547,
+    "min_share_positive": 0.81,
+    "min_ci_low_pp": -0.549,
     "rule": "DIFFERENCE_IS_SEPARABLE_IN_EVERY_PHASE iff the paired difference's 5th percentile is above zero in every phase; NOT_SEPARABLE iff no phase clears a 95% positive share; otherwise mixed"
    }
   },
@@ -3943,9 +3942,9 @@
   },
   "identity_all_pass": true,
   "panel": {
-   "digest": "0da5db6fb52db845",
-   "last_bar": "2026-12-02",
-   "bars_named": 5293,
+   "digest": "e21e03ea3ec8fb63",
+   "last_bar": "2026-12-03",
+   "bars_named": 5294,
    "first_bar": "2005-02-23"
   },
   "phase_rows": [
@@ -3953,10 +3952,10 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 5,
-    "cagr": 0.1438,
-    "sharpe": 0.995,
+    "cagr": 0.1439,
+    "sharpe": 0.996,
     "maxdd": -0.1514,
-    "vol": 0.1523,
+    "vol": 0.1522,
     "oos_cagr": 0.2334,
     "oos_sharpe": 1.554,
     "oos_maxdd": -0.122,
@@ -3971,10 +3970,10 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 10,
-    "cagr": 0.1438,
-    "sharpe": 0.995,
+    "cagr": 0.1439,
+    "sharpe": 0.996,
     "maxdd": -0.1514,
-    "vol": 0.1523,
+    "vol": 0.1522,
     "oos_cagr": 0.2334,
     "oos_sharpe": 1.554,
     "oos_maxdd": -0.122,
@@ -3989,10 +3988,10 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 15,
-    "cagr": 0.1438,
-    "sharpe": 0.995,
+    "cagr": 0.1439,
+    "sharpe": 0.996,
     "maxdd": -0.1514,
-    "vol": 0.1523,
+    "vol": 0.1522,
     "oos_cagr": 0.2334,
     "oos_sharpe": 1.554,
     "oos_maxdd": -0.122,
@@ -4043,12 +4042,12 @@
     "phase": 0,
     "phase_start": "2020-01-02",
     "window": 30,
-    "cagr": 0.1059,
-    "sharpe": 1.071,
+    "cagr": 0.106,
+    "sharpe": 1.072,
     "maxdd": -0.1125,
     "vol": 0.1028,
     "oos_cagr": 0.19,
-    "oos_sharpe": 1.761,
+    "oos_sharpe": 1.762,
     "oos_maxdd": -0.1125,
     "turnover_per_decision": 0.966,
     "mean_scale": 0.7258,
@@ -4062,11 +4061,11 @@
     "phase_start": "2020-01-02",
     "window": 60,
     "cagr": 0.096,
-    "sharpe": 0.99,
+    "sharpe": 0.991,
     "maxdd": -0.1132,
-    "vol": 0.1016,
-    "oos_cagr": 0.1755,
-    "oos_sharpe": 1.655,
+    "vol": 0.1015,
+    "oos_cagr": 0.1756,
+    "oos_sharpe": 1.656,
     "oos_maxdd": -0.1031,
     "turnover_per_decision": 0.929,
     "mean_scale": 0.7119,
@@ -4079,12 +4078,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 5,
-    "cagr": 0.1337,
-    "sharpe": 0.876,
+    "cagr": 0.1336,
+    "sharpe": 0.875,
     "maxdd": -0.2659,
-    "vol": 0.1648,
-    "oos_cagr": 0.192,
-    "oos_sharpe": 1.131,
+    "vol": 0.1647,
+    "oos_cagr": 0.1917,
+    "oos_sharpe": 1.13,
     "oos_maxdd": -0.2659,
     "turnover_per_decision": 1.312,
     "mean_scale": 1.0,
@@ -4097,12 +4096,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 10,
-    "cagr": 0.1337,
-    "sharpe": 0.876,
+    "cagr": 0.1336,
+    "sharpe": 0.875,
     "maxdd": -0.2659,
-    "vol": 0.1648,
-    "oos_cagr": 0.192,
-    "oos_sharpe": 1.131,
+    "vol": 0.1647,
+    "oos_cagr": 0.1917,
+    "oos_sharpe": 1.13,
     "oos_maxdd": -0.2659,
     "turnover_per_decision": 1.312,
     "mean_scale": 1.0,
@@ -4115,12 +4114,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 15,
-    "cagr": 0.1337,
-    "sharpe": 0.876,
+    "cagr": 0.1336,
+    "sharpe": 0.875,
     "maxdd": -0.2659,
-    "vol": 0.1648,
-    "oos_cagr": 0.192,
-    "oos_sharpe": 1.131,
+    "vol": 0.1647,
+    "oos_cagr": 0.1917,
+    "oos_sharpe": 1.13,
     "oos_maxdd": -0.2659,
     "turnover_per_decision": 1.312,
     "mean_scale": 1.0,
@@ -4133,12 +4132,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 20,
-    "cagr": 0.1173,
-    "sharpe": 1.114,
+    "cagr": 0.1172,
+    "sharpe": 1.113,
     "maxdd": -0.1523,
     "vol": 0.109,
-    "oos_cagr": 0.1948,
-    "oos_sharpe": 1.599,
+    "oos_cagr": 0.1944,
+    "oos_sharpe": 1.597,
     "oos_maxdd": -0.1379,
     "turnover_per_decision": 1.014,
     "mean_scale": 0.7366,
@@ -4151,12 +4150,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 25,
-    "cagr": 0.1143,
-    "sharpe": 1.083,
+    "cagr": 0.1142,
+    "sharpe": 1.082,
     "maxdd": -0.1584,
     "vol": 0.1096,
-    "oos_cagr": 0.1922,
-    "oos_sharpe": 1.582,
+    "oos_cagr": 0.1919,
+    "oos_sharpe": 1.58,
     "oos_maxdd": -0.133,
     "turnover_per_decision": 1.005,
     "mean_scale": 0.734,
@@ -4169,12 +4168,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 30,
-    "cagr": 0.1089,
-    "sharpe": 1.04,
+    "cagr": 0.1088,
+    "sharpe": 1.039,
     "maxdd": -0.1567,
     "vol": 0.1092,
-    "oos_cagr": 0.1845,
-    "oos_sharpe": 1.527,
+    "oos_cagr": 0.1842,
+    "oos_sharpe": 1.525,
     "oos_maxdd": -0.1343,
     "turnover_per_decision": 0.998,
     "mean_scale": 0.7292,
@@ -4187,12 +4186,12 @@
     "phase": 1,
     "phase_start": "2020-01-09",
     "window": 60,
-    "cagr": 0.0896,
-    "sharpe": 0.891,
+    "cagr": 0.0895,
+    "sharpe": 0.89,
     "maxdd": -0.1599,
     "vol": 0.1068,
-    "oos_cagr": 0.1554,
-    "oos_sharpe": 1.348,
+    "oos_cagr": 0.1551,
+    "oos_sharpe": 1.346,
     "oos_maxdd": -0.14,
     "turnover_per_decision": 0.961,
     "mean_scale": 0.7133,
@@ -4205,12 +4204,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 5,
-    "cagr": 0.1325,
-    "sharpe": 0.851,
+    "cagr": 0.1323,
+    "sharpe": 0.85,
     "maxdd": -0.2255,
-    "vol": 0.1689,
-    "oos_cagr": 0.2051,
-    "oos_sharpe": 1.131,
+    "vol": 0.1688,
+    "oos_cagr": 0.2046,
+    "oos_sharpe": 1.128,
     "oos_maxdd": -0.2255,
     "turnover_per_decision": 1.363,
     "mean_scale": 1.0,
@@ -4223,12 +4222,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 10,
-    "cagr": 0.1325,
-    "sharpe": 0.851,
+    "cagr": 0.1323,
+    "sharpe": 0.85,
     "maxdd": -0.2255,
-    "vol": 0.1689,
-    "oos_cagr": 0.2051,
-    "oos_sharpe": 1.131,
+    "vol": 0.1688,
+    "oos_cagr": 0.2046,
+    "oos_sharpe": 1.128,
     "oos_maxdd": -0.2255,
     "turnover_per_decision": 1.363,
     "mean_scale": 1.0,
@@ -4241,12 +4240,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 15,
-    "cagr": 0.1325,
-    "sharpe": 0.851,
+    "cagr": 0.1323,
+    "sharpe": 0.85,
     "maxdd": -0.2255,
-    "vol": 0.1689,
-    "oos_cagr": 0.2051,
-    "oos_sharpe": 1.131,
+    "vol": 0.1688,
+    "oos_cagr": 0.2046,
+    "oos_sharpe": 1.128,
     "oos_maxdd": -0.2255,
     "turnover_per_decision": 1.363,
     "mean_scale": 1.0,
@@ -4259,12 +4258,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 20,
-    "cagr": 0.0991,
-    "sharpe": 1.005,
+    "cagr": 0.0989,
+    "sharpe": 1.004,
     "maxdd": -0.1382,
     "vol": 0.1032,
-    "oos_cagr": 0.181,
-    "oos_sharpe": 1.637,
+    "oos_cagr": 0.1806,
+    "oos_sharpe": 1.633,
     "oos_maxdd": -0.1335,
     "turnover_per_decision": 1.019,
     "mean_scale": 0.7314,
@@ -4277,12 +4276,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 25,
-    "cagr": 0.1005,
-    "sharpe": 0.994,
+    "cagr": 0.1004,
+    "sharpe": 0.993,
     "maxdd": -0.1396,
     "vol": 0.106,
-    "oos_cagr": 0.1808,
-    "oos_sharpe": 1.574,
+    "oos_cagr": 0.1804,
+    "oos_sharpe": 1.571,
     "oos_maxdd": -0.1396,
     "turnover_per_decision": 1.039,
     "mean_scale": 0.741,
@@ -4295,12 +4294,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 30,
-    "cagr": 0.0962,
-    "sharpe": 0.951,
+    "cagr": 0.0961,
+    "sharpe": 0.949,
     "maxdd": -0.147,
     "vol": 0.1066,
-    "oos_cagr": 0.1748,
-    "oos_sharpe": 1.522,
+    "oos_cagr": 0.1744,
+    "oos_sharpe": 1.52,
     "oos_maxdd": -0.1419,
     "turnover_per_decision": 1.036,
     "mean_scale": 0.7401,
@@ -4313,12 +4312,12 @@
     "phase": 2,
     "phase_start": "2020-01-16",
     "window": 60,
-    "cagr": 0.0835,
-    "sharpe": 0.841,
+    "cagr": 0.0833,
+    "sharpe": 0.839,
     "maxdd": -0.1627,
     "vol": 0.106,
-    "oos_cagr": 0.1534,
-    "oos_sharpe": 1.356,
+    "oos_cagr": 0.153,
+    "oos_sharpe": 1.353,
     "oos_maxdd": -0.1627,
     "turnover_per_decision": 0.999,
     "mean_scale": 0.7251,
@@ -4331,17 +4330,17 @@
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 5,
-    "cagr": 0.1536,
+    "cagr": 0.1535,
     "sharpe": 1.094,
     "maxdd": -0.1723,
     "vol": 0.1451,
-    "oos_cagr": 0.1857,
-    "oos_sharpe": 1.26,
+    "oos_cagr": 0.1854,
+    "oos_sharpe": 1.258,
     "oos_maxdd": -0.1716,
-    "turnover_per_decision": 1.275,
+    "turnover_per_decision": 1.276,
     "mean_scale": 1.0,
-    "decisions": 83,
-    "est_missing": 83,
+    "decisions": 84,
+    "est_missing": 84,
     "est_covered": 0,
     "overlay_active": false
    },
@@ -4349,17 +4348,17 @@
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 10,
-    "cagr": 0.1536,
+    "cagr": 0.1535,
     "sharpe": 1.094,
     "maxdd": -0.1723,
     "vol": 0.1451,
-    "oos_cagr": 0.1857,
-    "oos_sharpe": 1.26,
+    "oos_cagr": 0.1854,
+    "oos_sharpe": 1.258,
     "oos_maxdd": -0.1716,
-    "turnover_per_decision": 1.275,
+    "turnover_per_decision": 1.276,
     "mean_scale": 1.0,
-    "decisions": 83,
-    "est_missing": 83,
+    "decisions": 84,
+    "est_missing": 84,
     "est_covered": 0,
     "overlay_active": false
    },
@@ -4367,17 +4366,17 @@
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 15,
-    "cagr": 0.1536,
+    "cagr": 0.1535,
     "sharpe": 1.094,
     "maxdd": -0.1723,
     "vol": 0.1451,
-    "oos_cagr": 0.1857,
-    "oos_sharpe": 1.26,
+    "oos_cagr": 0.1854,
+    "oos_sharpe": 1.258,
     "oos_maxdd": -0.1716,
-    "turnover_per_decision": 1.275,
+    "turnover_per_decision": 1.276,
     "mean_scale": 1.0,
-    "decisions": 83,
-    "est_missing": 83,
+    "decisions": 84,
+    "est_missing": 84,
     "est_covered": 0,
     "overlay_active": false
    },
@@ -4388,51 +4387,51 @@
     "cagr": 0.1123,
     "sharpe": 1.143,
     "maxdd": -0.1537,
-    "vol": 0.1011,
-    "oos_cagr": 0.1473,
-    "oos_sharpe": 1.341,
+    "vol": 0.101,
+    "oos_cagr": 0.1471,
+    "oos_sharpe": 1.34,
     "oos_maxdd": -0.1337,
-    "turnover_per_decision": 1.015,
-    "mean_scale": 0.7545,
-    "decisions": 83,
+    "turnover_per_decision": 1.014,
+    "mean_scale": 0.7539,
+    "decisions": 84,
     "est_missing": 0,
-    "est_covered": 83,
+    "est_covered": 84,
     "overlay_active": true
    },
    {
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 25,
-    "cagr": 0.1095,
-    "sharpe": 1.145,
+    "cagr": 0.1094,
+    "sharpe": 1.144,
     "maxdd": -0.1489,
     "vol": 0.0983,
-    "oos_cagr": 0.141,
-    "oos_sharpe": 1.341,
+    "oos_cagr": 0.1408,
+    "oos_sharpe": 1.34,
     "oos_maxdd": -0.1289,
-    "turnover_per_decision": 0.984,
-    "mean_scale": 0.7435,
-    "decisions": 83,
+    "turnover_per_decision": 0.985,
+    "mean_scale": 0.744,
+    "decisions": 84,
     "est_missing": 0,
-    "est_covered": 83,
+    "est_covered": 84,
     "overlay_active": true
    },
    {
     "phase": 3,
     "phase_start": "2020-01-23",
     "window": 30,
-    "cagr": 0.1108,
-    "sharpe": 1.164,
+    "cagr": 0.1107,
+    "sharpe": 1.163,
     "maxdd": -0.1474,
     "vol": 0.0978,
-    "oos_cagr": 0.1422,
-    "oos_sharpe": 1.373,
+    "oos_cagr": 0.1419,
+    "oos_sharpe": 1.371,
     "oos_maxdd": -0.1247,
-    "turnover_per_decision": 0.975,
-    "mean_scale": 0.74,
-    "decisions": 83,
+    "turnover_per_decision": 0.976,
+    "mean_scale": 0.7397,
+    "decisions": 84,
     "est_missing": 0,
-    "est_covered": 83,
+    "est_covered": 84,
     "overlay_active": true
    },
    {
@@ -4440,17 +4439,17 @@
     "phase_start": "2020-01-23",
     "window": 60,
     "cagr": 0.1056,
-    "sharpe": 1.106,
+    "sharpe": 1.105,
     "maxdd": -0.1557,
-    "vol": 0.0986,
-    "oos_cagr": 0.1401,
-    "oos_sharpe": 1.341,
+    "vol": 0.0985,
+    "oos_cagr": 0.1399,
+    "oos_sharpe": 1.34,
     "oos_maxdd": -0.1193,
-    "turnover_per_decision": 0.963,
-    "mean_scale": 0.7364,
-    "decisions": 83,
+    "turnover_per_decision": 0.965,
+    "mean_scale": 0.7375,
+    "decisions": 84,
     "est_missing": 0,
-    "est_covered": 83,
+    "est_covered": 84,
     "overlay_active": true
    }
   ]
@@ -5205,7 +5204,7 @@
  },
  "underwater": {
   "artifact": "results/etf_book_underwater.json",
-  "bars": 1675,
+  "bars": 1676,
   "cell": "n12_vt08",
   "config": {
    "cost_bp_per_side": 10.0,
@@ -5219,28 +5218,28 @@
    "ok": true,
    "published": {
     "cagr": 0.096,
-    "evidence_cutoff": "2026-12-02",
+    "evidence_cutoff": "2026-12-03",
     "maxdd": -0.1132,
     "published_bar_note": {
-     "columns": 1650,
+     "columns": 1651,
      "flip_prints": 169,
      "flip_thr": 0.35,
      "neutralised": true,
      "panel": "repaired (flip prints neutralised before any measurement)",
      "panel_digest": {
-      "amount_columns": 1650,
+      "amount_columns": 1651,
       "blocks": [
        "close",
        "open",
        "amount"
       ],
-      "columns": 1650,
-      "dates": 5293,
-      "digest": "0da5db6fb52db845",
+      "columns": 1651,
+      "dates": 5294,
+      "digest": "e21e03ea3ec8fb63",
       "first": "2005-02-23",
-      "last": "2026-12-02"
+      "last": "2026-12-03"
      },
-     "sentence": "本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1650 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
+     "sentence": "本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1651 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
      "symbols_with_a_flip": 159
     }
    },
@@ -5256,14 +5255,14 @@
    "censored": "entry/trough not regained on the last bar -- reported, never scored as 0",
    "forward": "annualised, calendar-year horizon via DateOffset, incomplete horizons skipped and counted"
   },
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "first_bar": "2020-01-03",
   "forward": {
    "1y": {
-    "entries": 1433,
+    "entries": 1434,
     "min": -0.072916,
-    "p5": -0.014345,
-    "p50": 0.084833,
+    "p5": -0.014341,
+    "p50": 0.084732,
     "share_negative": 0.0837,
     "skipped_no_full_horizon": 242,
     "worst_entry": {
@@ -5273,10 +5272,10 @@
     }
    },
    "2y": {
-    "entries": 1190,
+    "entries": 1191,
     "min": 0.000314,
-    "p5": 0.018215,
-    "p50": 0.075095,
+    "p5": 0.018218,
+    "p50": 0.075115,
     "share_negative": 0.0,
     "skipped_no_full_horizon": 485,
     "worst_entry": {
@@ -5291,7 +5290,7 @@
     "p5": 0.034081,
     "p50": 0.071694,
     "share_negative": 0.0,
-    "skipped_no_full_horizon": 726,
+    "skipped_no_full_horizon": 727,
     "worst_entry": {
      "annualised": 0.014548,
      "entry_bar": "2021-09-14 00:00:00",
@@ -5299,11 +5298,11 @@
     }
    }
   },
-  "last_bar": "2026-12-02",
+  "last_bar": "2026-12-03",
   "recovery": {
    "censored": 16,
-   "censored_share": 0.0096,
-   "entries": 1675,
+   "censored_share": 0.0095,
+   "entries": 1676,
    "max_bars": 350.0,
    "median_bars": 1.0,
    "p90_bars": 14.0,
@@ -39210,84 +39209,84 @@
  "alias_stability": {
   "status": "ok",
   "artifact": "results/etf_alias_stability.json",
-  "session": "2026-12-02",
-  "evidence_cutoff": "2026-12-02",
-  "sentence": "这张盘口有 777 对异名同篮；把同样两道门放到前 4 个年度窗上重问一遍，每窗只留下（T-1y 59.4%、T-2y 59.1%、T-3y 58.3%、T-4y 52.7%），能数到的 478 对里 142 对每窗都过（29.7%），336 对被某一窗拒过（日级 25 对 / 年级 329 对），299 对历史不够没法问——判词 WINDOW_LUCK。把每个历史窗当独立抽样，每窗 58.1% 的通过率下这些对应该活下来 131.4 对，实测 142 对——所以这不是「某些对不稳」而是这道年级线落在刀口上。过 0.50pp 物质线的 2 组一共 1,722 元的选择成本，其中每一对都过所有窗的只有 556 元。",
+  "session": "2026-12-03",
+  "evidence_cutoff": "2026-12-03",
+  "sentence": "这张盘口有 766 对异名同篮；把同样两道门放到前 4 个年度窗上重问一遍，每窗只留下（T-1y 58.6%、T-2y 58.2%、T-3y 55.7%、T-4y 52.2%），能数到的 482 对里 147 对每窗都过（30.5%），335 对被某一窗拒过（日级 29 对 / 年级 326 对），284 对历史不够没法问——判词 WINDOW_LUCK。把每个历史窗当独立抽样，每窗 56.9% 的通过率下这些对应该活下来 130.4 对，实测 147 对——所以这不是「某些对不稳」而是这道年级线落在刀口上。过 0.50pp 物质线的 3 组一共 1,832 元的选择成本，其中每一对都过所有窗的只有 0 元。",
   "verdict": "WINDOW_LUCK",
   "stability": {
-   "n_pairs": 777,
-   "n_measurable_before": 478,
-   "n_held_every_window": 142,
-   "n_refused_somewhere": 336,
-   "n_not_measurable": 299,
-   "hold_rate": 0.2971,
+   "n_pairs": 766,
+   "n_measurable_before": 482,
+   "n_held_every_window": 147,
+   "n_refused_somewhere": 335,
+   "n_not_measurable": 284,
+   "hold_rate": 0.305,
    "refused_by_gate": {
-    "DAYS_APART": 25,
-    "WALKS_APART": 329
+    "DAYS_APART": 29,
+    "WALKS_APART": 326
    },
    "verdict": "WINDOW_LUCK",
    "per_window": [
     {
      "label": "T-1y",
-     "measured": 478,
-     "same_basket": 284,
-     "refused_days_apart": 7,
-     "refused_walks_apart": 187,
-     "no_history": 299,
-     "share": 0.5941
+     "measured": 481,
+     "same_basket": 282,
+     "refused_days_apart": 5,
+     "refused_walks_apart": 194,
+     "no_history": 285,
+     "share": 0.5863
     },
     {
      "label": "T-2y",
-     "measured": 362,
-     "same_basket": 214,
-     "refused_days_apart": 11,
-     "refused_walks_apart": 137,
-     "no_history": 415,
-     "share": 0.5912
+     "measured": 354,
+     "same_basket": 206,
+     "refused_days_apart": 14,
+     "refused_walks_apart": 134,
+     "no_history": 412,
+     "share": 0.5819
     },
     {
      "label": "T-3y",
-     "measured": 283,
-     "same_basket": 165,
-     "refused_days_apart": 9,
-     "refused_walks_apart": 109,
-     "no_history": 494,
-     "share": 0.583
+     "measured": 282,
+     "same_basket": 157,
+     "refused_days_apart": 11,
+     "refused_walks_apart": 114,
+     "no_history": 484,
+     "share": 0.5567
     },
     {
      "label": "T-4y",
-     "measured": 201,
-     "same_basket": 106,
-     "refused_days_apart": 6,
+     "measured": 205,
+     "same_basket": 107,
+     "refused_days_apart": 9,
      "refused_walks_apart": 89,
-     "no_history": 576,
-     "share": 0.5274
+     "no_history": 561,
+     "share": 0.522
     }
    ],
    "by_trials": {
     "1": {
-     "pairs": 108,
-     "held_every_window": 42,
-     "rate": 0.3889
+     "pairs": 121,
+     "held_every_window": 48,
+     "rate": 0.3967
     },
     "2": {
-     "pairs": 83,
+     "pairs": 75,
      "held_every_window": 23,
-     "rate": 0.2771
+     "rate": 0.3067
     },
     "3": {
-     "pairs": 98,
+     "pairs": 93,
      "held_every_window": 24,
-     "rate": 0.2449
+     "rate": 0.2581
     },
     "4": {
-     "pairs": 189,
-     "held_every_window": 53,
-     "rate": 0.2804
+     "pairs": 193,
+     "held_every_window": 52,
+     "rate": 0.2694
     }
    },
-   "pooled_per_window_rate": 0.5808,
-   "held_if_windows_were_independent": 131.43,
+   "pooled_per_window_rate": 0.5688,
+   "held_if_windows_were_independent": 130.41,
    "refused": [
     {
      "pair": [
@@ -39306,6 +39305,19 @@
      "pair": [
       "159300",
       "159330"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159300",
+      "159338"
      ],
      "refused_by": [
       [
@@ -39369,47 +39381,8 @@
     },
     {
      "pair": [
-      "159307",
-      "159549"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159310",
-      "516350"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
       "159327",
       "560780"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159330",
-      "159352"
      ],
      "refused_by": [
       [
@@ -39447,8 +39420,8 @@
     },
     {
      "pair": [
-      "159338",
-      "159339"
+      "159330",
+      "563080"
      ],
      "refused_by": [
       [
@@ -39461,7 +39434,7 @@
     {
      "pair": [
       "159338",
-      "159352"
+      "159339"
      ],
      "refused_by": [
       [
@@ -39564,45 +39537,6 @@
     },
     {
      "pair": [
-      "159339",
-      "515390"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159339",
-      "563220"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159351",
-      "159919"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
       "159351",
       "510310"
      ],
@@ -39643,33 +39577,7 @@
     {
      "pair": [
       "159351",
-      "560530"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159351",
       "563330"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159352",
-      "159673"
      ],
      "refused_by": [
       [
@@ -39760,6 +39668,19 @@
     {
      "pair": [
       "159353",
+      "159925"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159353",
       "510310"
      ],
      "refused_by": [
@@ -39799,7 +39720,89 @@
     {
      "pair": [
       "159353",
-      "563330"
+      "510390"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159513",
+      "159696"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 2
+    },
+    {
+     "pair": [
+      "159513",
+      "513110"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ],
+      [
+       "T-2y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 2
+    },
+    {
+     "pair": [
+      "159513",
+      "513300"
+     ],
+     "refused_by": [
+      [
+       "T-2y",
+       "DAYS_APART"
+      ]
+     ],
+     "trials": 2
+    },
+    {
+     "pair": [
+      "159516",
+      "560780"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159516",
+      "562590"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 2
+    },
+    {
+     "pair": [
+      "159526",
+      "562500"
      ],
      "refused_by": [
       [
@@ -39810,7 +39813,7 @@
      "trials": 1
     }
    ],
-   "refused_total": 336,
+   "refused_total": 335,
    "not_measurable": [
     [
      "159101",
@@ -39826,6 +39829,10 @@
     ],
     [
      "159102",
+     "513200"
+    ],
+    [
+     "159102",
      "513700"
     ],
     [
@@ -39835,10 +39842,6 @@
     [
      "159105",
      "159892"
-    ],
-    [
-     "159105",
-     "513280"
     ],
     [
      "159105",
@@ -39857,24 +39860,12 @@
      "159222"
     ],
     [
-     "159202",
-     "159688"
-    ],
-    [
-     "159205",
-     "159682"
-    ],
-    [
      "159205",
      "159908"
     ],
     [
      "159205",
      "159977"
-    ],
-    [
-     "159208",
-     "159241"
     ],
     [
      "159213",
@@ -39893,28 +39884,12 @@
      "563530"
     ],
     [
-     "159232",
-     "159233"
-    ],
-    [
-     "159232",
-     "563390"
+     "159227",
+     "159267"
     ],
     [
      "159232",
      "563760"
-    ],
-    [
-     "159233",
-     "159235"
-    ],
-    [
-     "159233",
-     "563390"
-    ],
-    [
-     "159235",
-     "563390"
     ],
     [
      "159235",
@@ -39923,10 +39898,6 @@
     [
      "159242",
      "159246"
-    ],
-    [
-     "159242",
-     "159279"
     ],
     [
      "159242",
@@ -39971,57 +39942,113 @@
     [
      "159269",
      "513980"
+    ],
+    [
+     "159272",
+     "159559"
+    ],
+    [
+     "159278",
+     "159530"
+    ],
+    [
+     "159279",
+     "159382"
+    ],
+    [
+     "159281",
+     "513820"
+    ],
+    [
+     "159286",
+     "159570"
+    ],
+    [
+     "159297",
+     "520880"
+    ],
+    [
+     "159300",
+     "159359"
+    ],
+    [
+     "159300",
+     "159360"
     ]
    ]
   },
   "families": {
-   "n_alias": 36,
-   "n_cross_name": 23,
-   "n_chains": 43,
-   "n_over_material_line": 2,
-   "total_cost_cny": 1722.4,
-   "cost_where_every_pair_held_cny": 556.0,
+   "n_alias": 39,
+   "n_cross_name": 25,
+   "n_chains": 41,
+   "n_over_material_line": 3,
+   "total_cost_cny": 1832.1,
+   "cost_where_every_pair_held_cny": 0,
    "rows": [
     {
      "members": [
-      "159107",
-      "159256"
+      "159545",
+      "513950"
      ],
      "names": [
-      "创业软件",
-      "创软件"
+      "恒生红利ETF",
+      "港股红利"
      ],
      "money": {
-      "cheapest": "159107",
-      "cheapest_premium_pp": -0.029,
-      "dearest": "159256",
-      "dearest_premium_pp": 0.527,
-      "spread_pp": 0.556,
-      "cost_cny": 556.0,
+      "cheapest": "513950",
+      "cheapest_premium_pp": -0.8842,
+      "dearest": "159545",
+      "dearest_premium_pp": -0.3785,
+      "spread_pp": 0.5057,
+      "cost_cny": 505.7,
       "material": true
      },
      "pair_stability": {
       "n_pairs": 1,
-      "n_held_every_window": 1,
-      "all_pairs_hold": true
+      "n_held_every_window": 0,
+      "all_pairs_hold": false
      }
     },
     {
      "members": [
-      "159532",
-      "563300"
+      "159612",
+      "159655"
      ],
      "names": [
-      "2000E",
-      "中证2000ETF"
+      "国泰标普",
+      "标普ETF"
      ],
      "money": {
-      "cheapest": "159532",
-      "cheapest_premium_pp": 0.2296,
-      "dearest": "563300",
-      "dearest_premium_pp": 1.396,
-      "spread_pp": 1.1664,
-      "cost_cny": 1166.4,
+      "cheapest": "159655",
+      "cheapest_premium_pp": 9.8185,
+      "dearest": "159612",
+      "dearest_premium_pp": 10.3629,
+      "spread_pp": 0.5445,
+      "cost_cny": 544.5,
+      "material": true
+     },
+     "pair_stability": {
+      "n_pairs": 1,
+      "n_held_every_window": 0,
+      "all_pairs_hold": false
+     }
+    },
+    {
+     "members": [
+      "159866",
+      "513000"
+     ],
+     "names": [
+      "日经225ETF",
+      "日经ETF"
+     ],
+     "money": {
+      "cheapest": "159866",
+      "cheapest_premium_pp": 4.1399,
+      "dearest": "513000",
+      "dearest_premium_pp": 4.9218,
+      "spread_pp": 0.7819,
+      "cost_cny": 781.9,
       "material": true
      },
      "pair_stability": {
@@ -40034,13 +40061,13 @@
   },
   "crosscheck": {
    "census_present": true,
-   "census_session": "2026-12-02",
+   "census_session": "2026-12-03",
    "census_window": [
-    "2025-11-21",
-    "2026-12-02"
+    "2025-11-24",
+    "2026-12-03"
    ],
-   "census_n_in_screen": 576,
-   "census_same_basket": 777,
+   "census_n_in_screen": 548,
+   "census_same_basket": 766,
    "same_window": true,
    "same_universe": true,
    "rule_identity_ok": true,
@@ -40151,7 +40178,7 @@
   "status": "ok",
   "artifact": "results/etf_book_capacity_ticket.json",
   "verdict": "TRADABLE_IN_EVERY_READ_SESSION",
-  "sentence": "闸的三个资本档（8,618,785 元 / 平常 4,801,283 元 / 最差 4,012,489 元；这一档读在 2026-12-02 那天）都能把十二名各买到一手，一手门槛 14,967 元。",
+  "sentence": "闸的三个资本档（8,618,785 元 / 平常 4,801,283 元 / 最差 4,012,489 元；这一档读在 2026-12-03 那天）都能把十二名各买到一手，一手门槛 14,955 元。",
   "rungs": [
    {
     "tag": "best",
@@ -40160,9 +40187,9 @@
     "verdict": "TRADABLE_AT_8618785",
     "unfilled": [],
     "n_unfilled": 0,
-    "residual_pct_nav": 0.0201,
-    "traded_amount_cny": 7837913.2,
-    "floor_cny": 14967.02,
+    "residual_pct_nav": 0.0139,
+    "traded_amount_cny": 7838451.7,
+    "floor_cny": 14955.15,
     "binding": "511180"
    },
    {
@@ -40172,9 +40199,9 @@
     "verdict": "TRADABLE_AT_4801283",
     "unfilled": [],
     "n_unfilled": 0,
-    "residual_pct_nav": 0.035,
-    "traded_amount_cny": 4365566.3,
-    "floor_cny": 14967.02,
+    "residual_pct_nav": 0.0192,
+    "traded_amount_cny": 4366326.7,
+    "floor_cny": 14955.15,
     "binding": "511180"
    },
    {
@@ -40184,16 +40211,16 @@
     "verdict": "TRADABLE_AT_4012489",
     "unfilled": [],
     "n_unfilled": 0,
-    "residual_pct_nav": 0.019,
-    "traded_amount_cny": 3648998.0,
-    "floor_cny": 14967.02,
+    "residual_pct_nav": 0.0303,
+    "traded_amount_cny": 3648545.6,
+    "floor_cny": 14955.15,
     "binding": "511180"
    }
   ],
-  "one_lot_floor_cny": 14967.02,
-  "shortfall_to_typical_cny": -4786316.66,
-  "evidence_cutoff": "2026-12-02",
-  "ticket_file": "results/etf_book_order/TICKET-2026-12-02-card.json"
+  "one_lot_floor_cny": 14955.15,
+  "shortfall_to_typical_cny": -4786328.53,
+  "evidence_cutoff": "2026-12-03",
+  "ticket_file": "results/etf_book_order/TICKET-2026-12-03-card.json"
  },
  "width_fit": {
   "status": "ok",
@@ -41798,55 +41825,55 @@
  },
  "envelope": {
   "status": "ok",
-  "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_bootstrap\\ENVELOPE-2026-12-02.json",
-  "evidence_cutoff": "2026-12-02",
+  "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_bootstrap\\ENVELOPE-2026-12-03.json",
+  "evidence_cutoff": "2026-12-03",
   "block": 20,
   "n_resamples": 2000,
-  "bars": 1675,
+  "bars": 1676,
   "cagr": {
-   "1": 0.015703214750812496,
-   "5": 0.0397831742405524,
-   "25": 0.07288578209261826,
-   "50": 0.09661930093445636,
-   "75": 0.12339047122929347,
-   "95": 0.16395903891259722,
-   "99": 0.20133604110612238
+   "1": 0.016115943729808836,
+   "5": 0.03852155901868113,
+   "25": 0.07200618854506835,
+   "50": 0.09794383794376005,
+   "75": 0.12335917700003834,
+   "95": 0.1641743094292183,
+   "99": 0.19933067295000864
   },
   "sharpe": {
-   "1": 0.2057019133102483,
-   "5": 0.446100419002227,
-   "25": 0.7549892108588798,
-   "50": 0.9804972360485007,
-   "75": 1.220834009756202,
-   "95": 1.5677954774289762,
-   "99": 1.8381850131659585
+   "1": 0.21461774031969474,
+   "5": 0.4337647581520387,
+   "25": 0.7559096123615747,
+   "50": 0.992238800304486,
+   "75": 1.2302572430532528,
+   "95": 1.5657454786550535,
+   "99": 1.827016475587377
   },
   "maxdd": {
-   "1": -0.2452953425663126,
-   "5": -0.2002308607613859,
-   "25": -0.1530791296920626,
-   "50": -0.128003671509185,
-   "75": -0.10746474957578123,
-   "95": -0.08963433397247444,
-   "99": -0.07854589973434811
+   "1": -0.2495443217671393,
+   "5": -0.20223804346800026,
+   "25": -0.15354407572388584,
+   "50": -0.12686917568996497,
+   "75": -0.10791428552698354,
+   "95": -0.0882890654361824,
+   "99": -0.07477562030206546
   },
   "point": {
    "cagr": 0.096,
-   "sharpe": 0.99,
+   "sharpe": 0.991,
    "maxdd": -0.1132
   },
   "point_pctile": {
-   "cagr": 49.4,
-   "sharpe": 50.9,
-   "maxdd": 68.2
+   "cagr": 48.0,
+   "sharpe": 50.0,
+   "maxdd": 68.3
   },
   "shares": {
-   "cagr_le_zero": 0.002,
-   "maxdd_le_line": 0.051,
+   "cagr_le_zero": 0.003,
+   "maxdd_le_line": 0.054,
    "n_resamples": 2000
   },
   "reconciliation": "same_object",
-  "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.98%/9.66%/16.40% per year, Sharpe 0.45/0.98/1.57, maxDD -20.02%/-12.80%/-8.96%; the published point estimate 9.60% sits at the 49.4 pctile; 0.2% of resamples lose money and 5.1% break a -20% drawdown | these are the published book's own numbers: this series reads 9.60% against the production cell n12_vt08 at 9.60%"
+  "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.85%/9.79%/16.42% per year, Sharpe 0.43/0.99/1.57, maxDD -20.22%/-12.69%/-8.83%; the published point estimate 9.60% sits at the 48.0 pctile; 0.3% of resamples lose money and 5.4% break a -20% drawdown | these are the published book's own numbers: this series reads 9.60% against the production cell n12_vt08 at 9.60%"
  },
  "stress": {
   "n_days": 5294,
@@ -41917,38 +41944,38 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 365.4,
+  "owner_silent_h": 368.4,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 365.4 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 368.4 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
-  "board_ts": "2026-12-04T00:30:59",
+  "board_ts": "2026-12-04T04:05:35",
   "verdict": "attention",
   "rows": [
    {
     "host": "bm-a",
     "last_seen": "2026-11-18T19:53:03+08:00",
-    "age_h": 364.63,
+    "age_h": 368.21,
     "alive": false,
     "lanes": [
+     "repo",
      "futures",
      "heat",
-     "lhb",
-     "repo"
+     "lhb"
     ],
     "taken_over": {
+     "repo": "bm-c",
      "futures": "bm-c",
      "heat": "bm-c",
-     "lhb": "bm-c",
-     "repo": "bm-c"
+     "lhb": "bm-c"
     }
    },
    {
     "host": "bm-b",
     "last_seen": "2026-10-30T12:43:06+08:00",
-    "age_h": 827.8,
+    "age_h": 831.37,
     "alive": false,
     "lanes": [
      "astock_daily",
@@ -41961,18 +41988,18 @@
    },
    {
     "host": "bm-c",
-    "last_seen": "2026-12-04T00:25:12+08:00",
-    "age_h": 0.1,
+    "last_seen": "2026-12-04T02:45:38+08:00",
+    "age_h": 1.33,
     "alive": true,
     "lanes": [
      "moneyflow",
      "sina_mf",
-     "ah_panel",
-     "lhb_inst",
      "minute_feed",
      "ths_panel",
+     "ah_panel",
      "cb_panel",
      "etf_panel",
+     "lhb_inst",
      "zt_pool"
     ],
     "taken_over": {}

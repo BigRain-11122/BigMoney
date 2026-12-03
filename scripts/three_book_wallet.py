@@ -239,6 +239,28 @@ def vol_scale(ser, target=TARGET_VOL, ann=ANN_DAYS):
     return ser.astype(float) * k, k
 
 
+def parent_sharpe_on_window(loader, first, last, ann=ANN_DAYS):
+    """Re-price a parent book on THIS face's window, not on the parent's own.
+
+    book_pair_blend publishes `parents[k].in_window` on the etf/cb overlap, which can
+    end a bar later than this face's three-book intersection (the carry ledger closes
+    on its own contract). Comparing the two published numbers would read a window
+    difference as a defect (r2386), so the parent is asked again on the same dates.
+    Its own return series is sliced -- slicing the levels instead would drop the first
+    day's return and move the number for a second, unrelated reason.
+    """
+    lvl, _meta = loader()
+    ret = lvl.pct_change().dropna()
+    if first is not None or last is not None:
+        ret = ret.loc[first:last]
+    if len(ret) < 30:
+        return None, int(len(ret))
+    vol = float(ret.std(ddof=1)) * math.sqrt(ann)
+    if vol <= 0:
+        return None, int(len(ret))
+    return float(ret.mean()) * ann / vol, int(len(ret))
+
+
 def align(series_map):
     idx = None
     for s in series_map.values():
@@ -730,20 +752,27 @@ def check(quiet=False):
         f = (face.get("gates") or {}).get(k, {}).get("book_floor_cny")
         if f is None:
             problems.append("%s: gate missing" % k)
-    # The two parents this face re-uses were published by book_pair_blend; if that face
-    # moves to a different clock, this one is quoting an old ruler and must go red.
+    # The two parents this face re-uses come from book_pair_blend, but that face prices
+    # them on its own window (etf/cb overlap, ending on the newest panel bar) while this
+    # one prices the three-book intersection, which can END A BAR EARLIER because the
+    # carry ledger closes on its own contract. Reading blend's published in_window number
+    # here therefore turns a window difference into a defect (r2386): on 2026-12-04 the
+    # 12-03 bar alone moved cb's Sharpe 0.5737 -> 0.5715 and this leg went red while the
+    # arithmetic below was right. So the parents are re-priced on THIS face's window.
     bp = _rp("results/book_pair_blend.json")
     if os.path.exists(bp):
         try:
-            with open(bp, encoding="utf-8") as fh:
-                pair = json.load(fh)
-            for k in ("etf", "cb"):
-                theirs = (((pair.get("parents") or {}).get(k) or {}).get("in_window") or {}).get("sharpe")
+            import book_pair_blend as _B
+            _w = face.get("window") or {}
+            for k, _loader in (("etf", _B.load_etf), ("cb", _B.load_cb)):
+                theirs, bars = parent_sharpe_on_window(_loader, _w.get("first"), _w.get("last"))
                 mine = (books.get(k) or {}).get("sharpe")
                 if theirs is not None and mine is not None and abs(mine - theirs) > 1e-6:
-                    problems.append("%s: sharpe %.6f != book_pair_blend %.6f" % (k, mine, theirs))
-        except (ValueError, OSError) as exc:
-            problems.append("book_pair_blend unreadable: %s" % exc)
+                    problems.append("%s: sharpe %.6f != the parent re-priced on this face's "
+                                    "own window (%.6f over %d bars)"
+                                    % (k, mine, theirs, bars))
+        except (ValueError, OSError, ImportError) as exc:
+            problems.append("parent re-price failed: %s" % exc)
     if problems:
         print("CHECK FAILED " + "; ".join(problems))
         return 2
@@ -795,6 +824,19 @@ def selftest():
     a = pd.Series(rng.normal(0, 0.01, 400), index=pd.date_range("2020-01-01", periods=400, freq="B"))
     leg("corr(a,a)=1", abs(corr_report(a, a)["daily"] - 1.0) < 1e-9)
     leg("corr(a,-a)=-1", abs(corr_report(a, -a)["daily"] + 1.0) < 1e-9)
+
+    # 6b. a parent is asked on THIS face's window: a one-day jump inside the window must
+    #     be counted, and the same parent re-priced after that day must read differently.
+    _lvl = pd.Series(100.0 * np.cumprod(1.0 + rng.normal(0.0005, 0.006, 500)),
+                     index=pd.date_range("2020-01-01", periods=500, freq="B"))
+    _jump = int(_lvl.size * 0.4)
+    _lvl.iloc[_jump:] = _lvl.iloc[_jump:] * 1.25
+    _sr_full, _n_full = parent_sharpe_on_window(lambda: (_lvl, {}), None, None)
+    _sr_after, _n_after = parent_sharpe_on_window(lambda: (_lvl, {}),
+                                                  str(_lvl.index[_jump + 1].date()), None)
+    leg("parent re-price follows the window",
+        _sr_full is not None and _sr_after is not None and _n_after < _n_full
+        and abs(_sr_full - _sr_after) > 1e-4)
 
     # 7. verdict flips on the gate, not on taste
     best = {"w": [0.9, 0.1, 0.0], "sharpe": 1.0}

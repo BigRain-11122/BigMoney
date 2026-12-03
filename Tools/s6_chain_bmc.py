@@ -1707,6 +1707,15 @@ LEGS = [
     ("etf_book_k_gap",
      ["python", "scripts/etf_book_k_gap.py"],
      ["python", "scripts/etf_book_k_gap.py"]),
+    # r2441: the page's roster section (r1725) quotes results/lane_roster_disk_audit.json,
+    # and no leg ever re-ran that audit -- so on 2026-12-04 the section was priced 2026-12-02
+    # against a 12-03 page and live_book_section_bars called it `no_writer`, which the smoke
+    # leg reads as red ("behind the page and no chain leg re-runs it", r1322). The audit is
+    # disk-only (~2s, no network, no engine) and its cutoff is the newest bar of the panels it
+    # scans, so re-running it is exactly what keeps the section on the page's own day. It sits
+    # BEFORE the page leg because the page prints this section (r1781: writer before reader).
+    ("lane_roster_disk_audit",
+     ["python", "scripts/lane_roster_disk_audit.py", "run"]),
     ("etf_book_ceo_page", ["python", "scripts/etf_book_ceo_page.py", "run"]),
     # r1834: the overnight-diff face priced the two most recent day pages, and the page above
     # is one of them -- but it had no producer here, so every chain run that regenerated the

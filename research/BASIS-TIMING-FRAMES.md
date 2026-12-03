@@ -37,28 +37,29 @@ ceiling, and none of them is measured here.
 
 **verdict** `THE_BETA_ALIGNMENT_EATS_THE_CARRY`
 
-window ends 2026-12-02 · evidence_cutoff 2026-12-02 · cost 1.5bp/side · rule imported from `paper_basis_timing.weight_for`
+window ends 2026-12-03 · evidence_cutoff 2026-12-03 · cost 1.5bp/side · rule imported from `paper_basis_timing.weight_for`
 
 | product | carry on notional | account | constant same-weight | carry - account (= hedge breakeven) |
 |---|---:|---:|---:|---:|
-| IC | 10.25% | 3.05% | 1.04% | 7.20 pp |
-| IM | 9.57% | 1.01% | -0.29% | 8.57 pp |
+| IC | 10.27% | 3.09% | 1.09% | 7.18 pp |
+| IM | 9.59% | 1.05% | -0.17% | 8.53 pp |
 
 | product | carry arith | beta arith | of which cov(w, r_i) | roll gap | = net arith | net geo | drag |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| IC | 9.81 | -5.73 | -7.34 | 0.22 | 4.30 | 3.05 | 1.25 |
-| IM | 9.20 | -7.38 | -7.73 | 0.83 | 2.65 | 1.01 | 1.64 |
+| IC | 9.83 | -5.71 | -7.34 | 0.22 | 4.34 | 3.09 | 1.25 |
+| IM | 9.21 | -7.35 | -7.76 | 0.83 | 2.69 | 1.05 | 1.64 |
 
 identity residual max 0.000001 pp (arithmetic rows add exactly; the geometric column never does)
 
 covariance bucket under the rule's own shifted weights (multiset and jumps preserved, only the alignment broken):
 
-- **IC** actual -7.34 pp · shifted median 2.35 pp · 5% tail -2.67 pp · none of 250 copies as adverse (p<0.004)
-- **IM** actual -7.73 pp · shifted median 2.60 pp · 5% tail -4.11 pp · 3 of 250 copies as adverse (p=0.012)
+- **IC** actual -7.34 pp · shifted median 2.31 pp · 5% tail -2.72 pp · none of 250 copies as adverse (p<0.004)
+- **IM** actual -7.76 pp · shifted median 2.67 pp · 5% tail -4.00 pp · 3 of 250 copies as adverse (p=0.012)
 
-- **IC** `THE_BETA_ALIGNMENT_EATS_THE_CARRY` — carry 10.25% vs account 3.05% (7.20pp): the rule holds 0.4965 average weight but its exposure covaries -7.34pp/yr with the index, corr(w, r_i)=-0.054, and only 0.0% of 250 shifted copies of its own weight series are as adverse (p<0.004)
-- **IM** `THE_BETA_ALIGNMENT_EATS_THE_CARRY` — carry 9.57% vs account 1.01% (8.57pp): the rule holds 0.5288 average weight but its exposure covaries -7.73pp/yr with the index, corr(w, r_i)=-0.048, and only 1.2% of 250 shifted copies of its own weight series are as adverse (p=0.012)
+- **IC** `THE_BETA_ALIGNMENT_EATS_THE_CARRY` — carry 10.27% vs account 3.09% (7.18pp): the rule holds 0.4965 average weight but its exposure covaries -7.34pp/yr with the index, corr(w, r_i)=-0.054, and only 0.0% of 250 shifted copies of its own weight series are as adverse (p<0.004)
+- **IM** `THE_BETA_ALIGNMENT_EATS_THE_CARRY` — carry 9.59% vs account 1.05% (8.53pp): the rule holds 0.5285 average weight but its exposure covaries -7.76pp/yr with the index, corr(w, r_i)=-0.048, and only 1.2% of 250 shifted copies of its own weight series are as adverse (p=0.012)
 
 <!-- FRAMES-BLOCK:END -->
+
 
 

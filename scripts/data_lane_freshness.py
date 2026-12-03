@@ -179,7 +179,7 @@ WRITER_FACES = [
      "kind": "status", "path": "results/ah_panel_status.json", "key": "cutoff",
      "panel_csv": {"dir": "data/ah_panel/per", "pattern": "*.csv"},
      "machine_local": True,
-     "fatal_loss": "a premium pair day is quotable only from that day's closes"},
+     "fatal_loss": "溢价的配对只在当天收盘价上才报得出来——那一天缺了，这一天就没有可报价的价"},
     {"lane": "minute_feed", "dept": "data", "writer": "update_minute_feed",
      "kind": "panel_csv", "dir": "data/minute_feed", "pattern": "*.csv",
      "machine_local": True,
