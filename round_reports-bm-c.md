@@ -6239,3 +6239,4 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - S0.5：订单未回执涉本机=0（fleet/orders 119 件全 ack）；决策水位 79e3083b 未变（origin blob 250,586B / SHA-256 逐位相等）→ 零动作
 - S7：Bigmoney-IterationLoop 在场（pin=0 current=0 no-op）；Bigmoney-LoopWatchdog 在场；pre-commit/pre-push 爪重装（LF 归一）；attrition guard CLEAN（4 账本，healed 注记照录）；treasure_guard prescan 对 research/ 家族 rc3（新增文件非清扫动作，零删除）
 - 未做数据链：S6 数据/面板维护由在飞链承担，本轮不并发跑第二条（避免双烧与共享面竞写）
+- 收尾实测：commit 6ded940847 已推 origin/main（push 后 fetch：behind=0 / ahead=0；ls-tree 三件在位 research/ETF-BOOK-COHORT-AGE.md + results/etf_book_cohort_age.json + scripts/etf_book_cohort_age.py）。在同树在飞的 2442 链（pid 79320，页腿未到）未受本轮影响。
