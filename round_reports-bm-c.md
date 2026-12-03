@@ -6033,3 +6033,29 @@ watermark verdict=绿（red=false·lane=healthy）；同宿主竞争 `rc=4 MULTI
 登记簿：本轮无清扫/归档/删除动作，未删任何件。
 
 本地未达 origin commit 数=0
+
+## r2426 · 2026-12-03 15:35-16:05 bm-c
+
+watermark verdict=绿（red=false，`results/watermark_red.json` lane=healthy）；同宿主竞争 `rc=3 CONTENTION`（peer pid 80608 interactive，19.8 分钟，7 个共享面在我开工前被它写过）→ 本轮执行律=**只落新增文件面**，未改共享面、未重跑 S6 链、未动 `capital_marginal_road.py`。证据=`results/_repo_write_contention.bm-c.json`。
+
+**① CEO 三行（过程可见面）**
+- 当前活：把生产候选书（`nobond_vt08`）的**日净值曲线第一次落盘**——仓里 200 多个书页面只发布统计量，没有一条发布自己被算出来的序列，于是「独立复算」块对唯一赚钱的结构永远无从下手。
+- 最近实物：`results/etf_book_nobond_vt08_curve.json`（15:52·1675 根 bar × 两条口径）＋`research/ETF-BOOK-CURVE-PUBLISHED.md`＋`scripts/etf_book_curve_publish.py`（selftest 4/4、`check` rc0）。一句话：**头条 11.48%/10.50%/1.131/-10.21% 四项被另一套算术从曲线上逐位复现；只有「最差年」不一致（+1.13% vs +1.59%），根因是年度收益的分母口径。**
+- 下个里程碑：把这个面的 `check` 接进 S6 链（下一窗，竞争旗落下时），并给 `capital_marginal_road.py` 的手写 caveat 换派生（r2425 遗留，需改共享面）。
+
+**② 产品增量（本轮主产出·能跑能看能用）**
+
+- 发现的结构性缺口：`R5_independent_audit` 块登记的复算件只有期货趋势（`bench_audit_fut_trend.json`），而全公司唯一被当成钱在报价的书——ETF 去债档 8% 波动目标——从来没有被第二套实现复算过。不能复算的原因不是没人想做，是**没有可复算的东西**：统计量被引用，曲线从未落盘。
+- 本轮做的三件事：①按已发布面的同一次引擎调用重跑两条口径（lag0=已发布，lag1=书自己文档承诺的次日开盘），把 1675 根日净值写进 `results/etf_book_nobond_vt08_curve.json`；②用本面自己的算术（不 import `stats2`）从曲线重算年化/波动/夏普/最大回撤/最差年/逐月；③逐项比对面逐字印差值与判读。
+- 读数：`cagr 0.1148 / vol 0.1050 / sharpe 1.131 / maxdd -0.1021` **四项 diff=0.000000（MATCH）**；`worst_year` 已发布 0.0113 vs 重算 0.0159（**DISAGREE，+0.46pp**）。根因已定位并可复验：`etf_equity_alpha.stats2` 的年度收益用「当年第一根 bar」作分母，丢掉了上年末→本年首根那一跳；2026 年那一跳是 +0.46pp，所以印出来的最差年比真实日历收益更悲观。方向是保守偏，不改任何判词，但读者读到的是错的数。
+- 诚实口径（lag1）一并落盘：10.45% / 10.61% / 1.028 / -9.86%——与面里 `caliber` 块的挂牌一致（罚 1.03pp），本轮把它从「一句话」升级成「可复算的两条曲线」。
+- 这面看不见什么（写进页与 json）：曲线是引擎算的，引擎层面选股/仓位错了这面会复现同一条错曲线、统计照样对齐。本面证明的是「头条与它自己的曲线自洽」——这件事此前没有任何一件检查过。
+
+**③ 探针与守卫**
+孤儿面 0（py_faces=5、resident_servers=0）；冒烟 `SMOKE_FINISHED` 833/833（14:30:53 名册，采信不重跑）；D-19 水位 `decisions.md` sha256=`79e3083b…`（origin 引用、零新行，未行网络 fetch）；fleet/orders 最新令 `O-20261127-1735-bm-c` 已在回执集内，无未回执新令；`rev-list HEAD..origin/main=0`。
+
+**未做/留白（如实）**：S6 链未推进（仍 119/453，竞争律禁重跑）；共享面一处未修（`capital_marginal_road.py` 手写 caveat）；`WORK-BANK.json` 未追加新卡（共享面·禁改）——供给块 W1_supply 仍红，本轮把「书页面无曲线」这条硬缺口关掉，但没有回答「下一张预注册问题是什么」；全量冒烟未重跑；S4U 提权仍缺。
+
+登记簿：本轮无清扫/归档/删除动作，未删任何件。
+
+本地未达 origin commit 数=0
