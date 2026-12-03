@@ -6329,6 +6329,6 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 - 冒烟：轮首 `smoke_reuse_probe` = SMOKE_FINISHED（833 腿 / 833 pass / 0 fail，06:55:25）→ 采信，未起第二张（链片在飞会让面代差，按 r2437 判例本轮不跑全量冒烟）
 - S6 链：上窗片按预算自然收片于 **120/457**（07:42:59，leg_done i=120 `etf_book_overnight_gap` rc0，无终止事件=runner 设计使然）；本轮**续起新片**（pid 92544，budget 1500s，隐藏分离）→ `status` 已回 `IN_FLIGHT`，产出由下一轮采信。resident_red 仍 1（divlowvol_live_track_check rc3，在飞片自己的面代差）
 - S0/S0.5：machine.json=bm-c；0 behind / 0 ahead；orders 119 件按文件名（含扩展）比对 ack 337 **零未回执**；集团 `docs/decisions.md` 原生字节 250,586B / SHA-256 `79e3083b…` 与自持水位逐位相同 → 零新决策零动作；集团 orders 物理件区无涉本司新行；fleet/inbox 空；饱和引擎 `status` rc0（engine_alive=true / idle / queue 0）
-- S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；Bigmoney-IterationLoop / LoopWatchdog 沿用上窗状态（本轮未改注册面，S4U 仍「拒绝访问」＝既有提权 backlog）；方法论卡 +1（E-20261204-r2448 文案必须派生 + 检测器必须有「一致」分支）
+- S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；`& Tools\register_loop_task.ps1` 幂等 no-op（machine=bm-c pin=0 current=0，SLI PT5H，首次触发 07:50）；`& Tools\register_watchdog_task.ps1` 重注册成功但 **S4U XML 翻面仍「拒绝访问」**＝既有提权 backlog（首触发 07:48）；pre-commit / pre-push 两爪重装（LF 归一）；方法论卡 +1（E-20261204-r2448 文案必须派生 + 检测器必须有「一致」分支）
 - 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 = 4（QA 件与面/脚本属产品产出，计入实物不计记账）
 - 未做（如实）：①`capacity_caveat_drift_audit` **尚无链腿**（r1282 孤儿面）——链片在飞时改 `Tools/s6_chain_bmc.py` 的 LEGS 会让在飞进度的腿序号错位（status 已报 456 vs 457），顺延到链收口后单独一轮接线；②「文字里手写数字」未全族普查，本轮只治这一条 CEO 面
