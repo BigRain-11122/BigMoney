@@ -5878,3 +5878,30 @@ emaining=285 verdict=IN_FLIGHT。收轮时链已达 **168/453 腿**（窄窗 60s
 **验证证据**：`results/etf_book_atlas_toll_ladder.json`；`scripts/etf_book_atlas_toll_ladder.py --selftest` 41/41；`scripts/smoke_inline_leg_checks.py --selftest` 18/18；`results/_repo_write_contention.bm-c.json`；`results/_orphan_face_probe.bm-c.json`；`results/_s6chain_progress.bm-c.jsonl`（尾 6 行）；`results/pool_dualrun.bm-c.jsonl`；`results/_attrition_guard_scan.json`；`results/watermark.jsonl`（尾行）；`results/_r2419_append_card.py`。
 
 孤儿面=0（py_faces=2）· 同宿主竞争探针 rc0 CLEAN（单宿主 pid=62496）· 冒烟复用探针 SMOKE_FINISHED（11:26:33 833腿831过2红，两条均处置）· watermark verdict=绿（`FLAG:pool_starvation,supply_floor` 属日历缺口非故障，py_low 有合法白名单）· 本地未达 origin commit 数=0
+
+## r2420 · 2026-12-03 12:10-12:30 bm-c
+
+watermark verdict=**绿**（red=false, lane=healthy, py 尾 0/2.7/5.8）
+
+- 当前活：S6 链按 r2419 的断点续跑（resume round 2419），并把 CEO 一页纸重定价到最新面。
+- 最近实物：`docs/live_usage/LIVE-2026-12-03.md`（12:27 重生成，state=RED / cap=20% / 6 员 / intraday=PREV_SESSION）；`results/idx_fut_carry_risk.json`（12:24 重算）。
+- 下个里程碑：链续到 >150/453（下一窗，链腿静默 15 分钟后续跑）；每切一刀链就重定价一次今日页，保证页里引用的 generated 戳不落后于面。
+
+**① S1 冒烟（采信 + 逐条复算）**：`Tools/smoke_reuse_probe.py` → SMOKE_FINISHED（11:26:33，833 腿 831 过 2 红），不起第二张。两条红腿用产线函数直接复算均为绿：
+
+- `fleet: GPU face self-consistent on heartbeat` → `Tools.gpu_face.audit(bm-c 心跳)` = `[]`（r2418 的心跳 RAM 总量发布治好了它）；
+- `product: toll-ladder verdict is recomputable from the arm faces` → `scripts.smoke_inline_leg_checks.leg_toll_ladder()` = `(True, 'verdict=ORDERING_NEVER_CLEARS_ITS_BAND break_even=None rungs=5 spread@8bp=5.345 band=6.809')`（r2419 的「名字必须与计数一致」判据治好了它）。
+
+两张红面都是 11:26 那张套件在 r2418/r2419 修复**之前**拍的快照，不是现存缺陷；全量套件本轮未复跑（约 20 分钟 > 轮窗），如实记。
+
+**② 产品增量（CEO 可见面）**：一页纸两次重生成（10:23 → 12:16 → 12:27），引用的上游 generated 戳从 09:32/07:45 前移到 11:04/12:24/11:51，车道板读数 10:19 → 11:49。这不是换皮：页面每个数字都带自己那张面的 generated/cutoff（r1781），重定价后与盘上字节一致。
+
+**③ S6 链推进（如实）**：`Tools/s6_chain_resume.py run --round 2419 --budget-sec 300` → **legs 9..46（38 腿全 rc=0，均 ~5.3 s）**，到 idx_fut_carry_risk（44.4 s 慢腿）后被工具级「5 分钟无输出」超时取消，`Get-CimInstance` 复核零 s6_chain 进程存活、无遗留孤儿。该 run 现在 **46/453**，下轮从 idx_fut_basis_wait 接。链面本轮刷新 53 个文件（idx_fut 族 8 张 + 车道新鲜度 + 采集器状态），全 rc0 无红。
+
+**④ D-19 / S0.5**：`git -C K:/Fluxgroup/FluxGroup cat-file blob origin/main:docs/decisions.md` 落原字节 → 250,586B / sha16 `79e3083b85c130b8` == 本机水位（零新决策行、零动作）；`scripts/d19_watermark.py probe` → decisions_changed=false / orders_changed=false；`fleet/orders/O-*.md` 119 令 vs 心跳 orders_ack 337 → 未回执 **0**（按正典口径 `_r2083_scan.py` 复核，不用自造两形态口径）。
+
+**⑤ 探针**：同宿主竞争 `rc0 CLEAN`（单宿主 pid 58400）→ 共享面可写；孤儿面 0（py_faces=4）；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行已 healed）；watermark 绿。相位差：轮首 13 个脏面是上一轮链切片在 12:01-12:07 写的，同源同属主，随本轮一并提交。
+
+**未做/留白（如实）**：全量冒烟未复跑（采信 SMOKE_FINISHED + 两条红腿逐条复算）；链中后段腿（leg 47 起）未跑到；采集 gate 在链内按宿主护栏诚实 no-op。
+
+本地未达 origin commit 数=0

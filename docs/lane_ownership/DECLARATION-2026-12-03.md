@@ -1,4 +1,4 @@
-# Lane ownership declaration (2026-12-03T11:49:32)
+# Lane ownership declaration (2026-12-03T12:21:17)
 
 > derived by `scripts/lane_ownership_declaration.py` from `results/data_lane_freshness.json`,
 > `config/lane_hosts.json` and the `owner` defaults inside `data_lane_freshness.LANES`.

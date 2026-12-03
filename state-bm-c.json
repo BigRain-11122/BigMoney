@@ -1922,7 +1922,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2419,
+ "round_no": 2420,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3190,5 +3190,12 @@
   "product": "CEO one-pager LIVE-2026-12-03 regenerated; four standing legs green",
   "chain": "NOT advanced -- s6_chain_resume rc3 NO_FULL_CHAIN_START; full --all needs 20-30min > 10min window",
   "next": "add a bounded entry s6_chain_bmc.py --round N --max-legs K so a full-chain start fits a 10-min window"
+ },
+ "r2420": {
+  "verdict": "green",
+  "product": "CEO one-pager LIVE-2026-12-03 repriced off fresher faces (ticket 11:04, carry_risk 12:24, basis_timing 11:51) and the S6 chain advanced legs 9-46 (38 legs, all rc0, idx_fut family refreshed)",
+  "smoke": "adopted the 11:26 suite (833 legs, 2 reds) and verified both red legs green by direct recomputation: gpu_face.audit=[] , leg_toll_ladder=(True, ORDERING_NEVER_CLEARS_ITS_BAND) -- fixes came from r2418/r2419; full suite NOT re-run",
+  "chain": "Tools/s6_chain_resume.py run --round 2419 --budget-sec 300 -> legs 9..46 done rc0 (mean ~5.3s), killed at the 5-min tool cutoff; 46/453 done for that run, next slice resumes at idx_fut_basis_wait",
+  "next": "resume round 2419 at leg 47 (window 15 min after last leg); page repriced after every chain slice so its quoted generated stamps match the faces"
  }
 }
