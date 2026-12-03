@@ -5667,3 +5667,17 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD；本轮 commit 后待 push 自证）。孤儿面=0（py_faces=7，smoke 41468 在 27.8min 后自行完成退出）。同宿主竞争探针 rc0 CLEAN（single host pid=93348）。
 
 **收口补记（07:14）**：py_watermark probe=insufficient_history（本轮首采样，local_batch_running=true）；compute_audit verdict=**FLAG:supply_floor**（pool ready=0 vs floor=3，缺口成因 calendar —— 4 个候选 nobond_vt08_adopted / nobond_base / nobond_vt08_floor_050 / all_classes_published 全被拒：前三个 UNADJUDICABLE_PHASE、第四个 CONDITIONAL via Y4_top2_share，结论 NO_CANDIDATE_PASSES_CALENDAR；capacity 面 FLOOR_BEYOND_PRICED_ENVELOPE：已定价上限 13,794,151 = 地板 20,000,000 的 69.0%，缺口 6,205,849）。这不是缺活，是候选在冻结判据下被判负，下一轮别拿同一批再烧。**轮首必须知道**：`CODELY.md` 现在 49,997B（<50KB 差 3 字节），下一次 append 必触发热冷整编（D-20260925-01④），先整编再写记忆。
+
+### 2026-12-03 08:1x | r2412 | smoke-reuse probe wired into S1 + full smoke 831/832 + S6 chain 125/453 (0 red, 118 faces)
+
+**做什么**：①r2411 自立的里程碑兑现——把「上一轮冒烟在跑就复用它、禁重起」做成实物 `Tools/smoke_reuse_probe.py`（四态判 SMOKE_ABSENT/FINISHED/RUNNING/STALE_STAMP，pid 身份按命令行核而非只看存在），并焊进 `Tools/iteration_prompt.txt` 的 S1 段（先跑探针再决定起不起冒烟）；②全量冒烟跑完 831/832；③唯一红腿 `etf_book_supply_gate_decision --check` 判为 STALE（ticket_permission 移动）→ 重 derive → CHECK OK 10/10；④S6 链 `--round 2412 --all` 跑到 125/453 腿、0 失败后按轮预算在腿边界收编（链继承本会话 job object，不能活过本轮，显式杀掉而非留成 reparented orphan——正是本轮探针要检测的那类事故）。
+
+**关键判读**：r2411 追的四条红在本轮冒烟里全部转绿——三条直接 PASS（r1900 定价腿、reader_faces、capital_union），第四条即本轮修好的 supply_gate。也就是说那四条不是缺陷，是「被 kill 的冒烟读到的旧面」；本轮用探针把这个坑机械化，下一轮 S1 不会再起第二张冒烟去撞。
+
+**验证证据**：`Tools/smoke_reuse_probe.py --selftest` 6/6 PASS（4 态 + pid 身份负控 + 干净句无失败子句）；真实判语在冒烟在飞时返回 `SMOKE_RUNNING rc=1`（321/322 腿）；冒烟 `logs/smoke_progress.json` 832 腿 831 过；`etf_book_supply_gate_decision --check` rc0 CHECK OK 10/10；链 `results/_s6chain_progress.bm-c.jsonl` 125 条 leg_done rc 全 0；冒烟腿已接（AST 可识别，`product: smoke reuse probe (an in-flight suite is reused, not restarted)`）。
+
+**提交**：`3c7b43ad96`（探针 + S1 条款）、`94427a75f7`（冒烟腿 + state/心跳）、`ed83e83b0e`（链刷新 118 面：book_pair 6/6 +refresh、futures overlay 族、etf_book open_slicing/exit_liquidity/forced_hold/min_capital/entry_gate/return_regime）。
+
+**本地未达 origin commit 数=0**（三次 push 后 origin/main==HEAD，self-证）。**孤儿面=0**（py_faces=2→冒烟与链，两者均被显式收口；收口后 python 面只剩 ComfyUI 与本报等待脚本）。同宿主竞争探针 rc0 CLEAN（本会话即循环器 pid 98248 起的这一轮，唯一执行体）。D-19：decisions.md 250,586B/79e3083b、orders.md 119,454B/d4b7304f 均与自持水位一致；fleet/orders 119 件 vs ack 337 → unacked 0。
+
+**下轮指针**：①链接力——重跑 `--all`，已刷新的腿会 check OK（r1850 契约只在 STALE 时付 run），所以超过 125 位是便宜的；最慢簇是 `etf_sign_*` 四条（60-71s each）与 book_pair 族（42-57s）；②`CODELY.md` 现在 49,997B（距 50KB 硬线 3 字节），下次 append 前必须先热冷整编（D-20260925-01④）——本轮探针判例只写在轮报告与 state，未入 CODELY；③新探针只有冒烟腿，**没有 S6 链腿**（`Tools/s6_chain_bmc.py` 是共享面，本轮链在飞未改），下个无竞争窗补一条零网络零计算的 check 腿。

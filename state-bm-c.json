@@ -1,9 +1,9 @@
 {
  "?λ": "healthy",
- "CEO 三行": "当前活＝S6 链 2412 全量在跑；本轮把「上一张冒烟还在跑就复用、禁重起」做成探针焊进轮首 S1｜最近实物＝K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\smoke_reuse_probe.py（07:31·selftest 6/6）+ 全量冒烟 831/832（07:36）+ supply_gate CHECK OK 10/10（07:33）｜下个里程碑＝链 2412 收口并用新 S1 条款跑通一轮（窗 ≤48h）",
+ "CEO 三行": "当前活＝S6 链 2412 跑到 125/453 腿（0 失败），118 张面已刷新提交；本轮把「上一张冒烟还在跑就复用、禁重起」做成探针焊进轮首 S1｜最近实物＝K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\smoke_reuse_probe.py（07:31·selftest 6/6）+ 全量冒烟 831/832（07:36）+ 链刷新面 118 张（commit ed83e83b0e·08:1x）｜下个里程碑＝下轮用新 S1 条款跑通一轮并接力链剩余腿（窗 ≤48h）",
  "active_lane": "engineering: ETF book faces x CEO page",
- "activity": "r2412: smoke-reuse probe (S1 clause) + full smoke 831/832 + supply_gate re-derive + S6 chain 2412 in flight",
- "activity_now": "r2412: smoke-reuse probe (S1 clause) + full smoke 831/832 + supply_gate re-derive + S6 chain 2412 in flight",
+ "activity": "r2412: smoke-reuse probe wired into S1; full smoke 831/832 (one STALE repaired); S6 chain 125/453 legs, 0 red, 118 faces committed",
+ "activity_now": "r2412: smoke-reuse probe wired into S1; full smoke 831/832 (one STALE repaired); S6 chain 125/453 legs, 0 red, 118 faces committed",
  "activity_now_round": 2412,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
@@ -112,7 +112,7 @@
   "task": "HQ-ProductionClaim"
  },
  "cli_read": "2026-11-24T17:15:38+08:00",
- "clock_read": "2026-12-03T07:39:17+08:00",
+ "clock_read": "2026-12-03T08:18:48+08:00",
  "clock_read_source": "system clock at round close (bm-c)",
  "clock_tz": "+08:00",
  "codely_live_count": 2,
@@ -257,7 +257,7 @@
  "cur_task": "r2047 total-return audit of the five cash shelves",
  "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
  "current_round_note": "r2412: full smoke (pid 83692) closed 831/832 at 07:36; the single red (etf_book_supply_gate_decision --check) was STALE on a moved ticket_permission and re-derived to CHECK OK 10/10 at 07:33; the four reds r2411 chased are all green in this smoke (three PASS legs, the fourth is the one repaired here). NEW: Tools/smoke_reuse_probe.py (selftest 6/6; live verdict SMOKE_RUNNING rc1 while the suite was in flight) + Tools/iteration_prompt.txt S1 clause so a round reuses an in-flight suite instead of starting a second one. S6 chain 2412 started 07:43 (--all), in flight at closeout.",
- "current_task": "r2412: smoke reuse probe, then S6 chain 2412",
+ "current_task": "r2412 closeout",
  "current_task_at": "2026-11-27T09:24:38+08:00",
  "current_task_short": "r2009 nobond ticket",
  "current_task_ts": "2026-11-22T15:03:59+08:00",
@@ -492,7 +492,7 @@
  "last_round_utc": "2026-12-02T20:33:49+08:00",
  "last_run": "2026-11-24 10:41:49",
  "last_run_at": "2026-10-26T21:20:55+08:00",
- "last_seen": "2026-12-03T07:39:17+08:00",
+ "last_seen": "2026-12-03T08:18:48+08:00",
  "last_seen_at": "2026-11-29T04:17:42+08:00",
  "last_seen_round_utc": "2026-12-02T16:38:07Z",
  "last_task": "r2088 red-leg recovery: six faces re-derived to green, 29-leg recheck 14 GREEN, s6 4/4 rc0",
@@ -2711,7 +2711,7 @@
  "tasks_r2192": "Bigmoney-IterationLoop 上次 23:55:01 结果 -2147020576=0x80070020 共享冲突=上个实例持锁（进程面 23:40 与 23:56 两实例在活），非任务故障，下一轮勿当红；23:40 实例至 00:02 无新鲜产物写入，下一轮若仍无推进按停滞>20min 处置；本轮未注册未重启（D-20261116-12）；Bigmoney-LoopWatchdog 就绪",
  "timestamp": "2026-11-22T19:05:00+08:00",
  "total_ram_gb": 55.9,
- "ts": "2026-12-03T07:39:17+08:00",
+ "ts": "2026-12-03T08:18:48+08:00",
  "ts_epoch": 1794812499,
  "unverified": "full suite not run on new code this round (needs its own window)",
  "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
@@ -3163,5 +3163,24 @@
    "unacked": 0
   },
   "action": "zero"
+ },
+ "chain_r2412": {
+  "command": "Tools/s6_chain_bmc.py --round 2412 --all",
+  "pid": 84136,
+  "started": "2026-12-03T07:43",
+  "stopped": "2026-12-03T08:13 (round budget; killed at a leg boundary, 0 nonzero)",
+  "legs_done": 125,
+  "legs_total": 453,
+  "nonzero": 0,
+  "slow_legs_observed": {
+   "etf_sign_pit": 71.0,
+   "etf_book_spanning": 62.5,
+   "etf_sign_stability": 61.8,
+   "etf_sign_enum": 60.1,
+   "book_pair_weight_rule": 57.5
+  },
+  "refreshed": "118 faces staged+committed (ed83e83b0e); book_pair family 6/6 +refresh, futures overlay family, etf_book open_slicing/exit_liquidity/forced_hold/min_capital/entry_gate/return_regime refreshed",
+  "next_round": "re-run --all: already-refreshed legs will check OK (r1850 contract pays run only on STALE), so the next pass advances past 125 cheaply; slowest clusters are etf_sign_* (60-71s each)",
+  "closeout_note": "the chain inherited this session's job object, so it could not outlive the round; killed explicitly rather than left as a reparented orphan (the r2411 failure this round's probe now detects for smokes)"
  }
 }
