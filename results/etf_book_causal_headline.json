@@ -1,37 +1,37 @@
 {
  "arms": {
   "as_coded": {
-   "bars": 1675,
+   "bars": 1676,
    "cagr": 0.096,
    "cagr_pp": 9.6,
    "convention": "lag 0: score(bar d) selects, the book earns open[d] -> open[d+1]",
    "lag": 0,
    "maxdd": -0.1132,
    "maxdd_pp": -11.32,
-   "sharpe": 0.99,
+   "sharpe": 0.991,
    "turnover_per_decision": 0.929,
-   "vol": 0.1016
+   "vol": 0.1015
   },
   "declared": {
-   "bars": 1675,
+   "bars": 1676,
    "cagr": 0.0827,
    "cagr_pp": 8.27,
    "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the same lattice point as 'decide at close d, fill at open d+1', which is what the card's config.execution string claims",
    "lag": 1,
    "maxdd": -0.1664,
    "maxdd_pp": -16.64,
-   "sharpe": 0.86,
+   "sharpe": 0.861,
    "turnover_per_decision": 0.946,
-   "vol": 0.1022
+   "vol": 0.1021
   },
   "ledger_live": {
-   "cagr": 0.0919,
-   "cagr_pp": 9.19,
+   "cagr": 0.092,
+   "cagr_pp": 9.2,
    "carry_note": "ladder3 (GC007/GC014/GC028) commission charged",
    "convention": "etf_book_forward: decide at close d, fill open d+1, mark to close, repo ladder credited",
    "maxdd": -0.1259,
    "maxdd_pp": -12.59,
-   "sharpe": 0.962,
+   "sharpe": 0.963,
    "vol": 0.1003
   }
  },
@@ -39,7 +39,7 @@
   "execution": "decide at close t -> fill at open t+1 -> hold to next rebalance",
   "payload_bars_window": "full",
   "payload_cagr": 0.096,
-  "payload_sharpe": 0.99,
+  "payload_sharpe": 0.991,
   "reads_as_next_open_fill": true,
   "source": "results\\etf_book_production\\latest.json"
  },
@@ -61,15 +61,15 @@
   "source": "results\\etf_book_production\\latest.json",
   "verdict": "SAME_OPEN_ARM"
  },
- "elapsed_sec": 48.8,
- "evidence_cutoff": "2026-12-02",
- "generated": "2026-12-03T15:00:38+0800",
+ "elapsed_sec": 58.3,
+ "evidence_cutoff": "2026-12-03",
+ "generated": "2026-12-04T05:21:36+0800",
  "panel": {
-  "bars": 5293,
+  "bars": 5294,
   "first_bar": "2005-02-23",
   "flips_repaired": 169,
-  "last_bar": "2026-12-02",
-  "symbols": 1541
+  "last_bar": "2026-12-03",
+  "symbols": 1542
  },
  "printed": {
   "cagr": 0.096,

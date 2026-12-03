@@ -1,15 +1,15 @@
 {
   "book": {
-    "bars": 1600,
+    "bars": 1601,
     "first": "2020-01-06",
-    "last": "2026-12-02",
-    "series": "results\\etf_book_series\\NAV-2026-12-02.json"
+    "last": "2026-12-03",
+    "series": "results\\etf_book_series\\NAV-2026-12-03.json"
   },
   "bootstrap": {
     "beta_draws_ci": {
-      "hi": 0.12953374278229132,
-      "lo": 0.03045659408585667,
-      "median": 0.07228182795076346,
+      "hi": 0.13061374116055233,
+      "lo": 0.029697678384324407,
+      "median": 0.0730287422612687,
       "n": 2000
     },
     "block_bars": 21,
@@ -22,9 +22,9 @@
     "unit": "bar pairs (book return, IH return)"
   },
   "deepest_tail": "ih_le_-2",
-  "elapsed_sec": 14.5,
-  "evidence_cutoff": "2026-12-02",
-  "generated": "2026-12-03T14:50:57",
+  "elapsed_sec": 20.1,
+  "evidence_cutoff": "2026-12-03",
+  "generated": "2026-12-04T04:28:56",
   "index": {
     "product": "IH",
     "splice_days_dropped": 85
@@ -37,31 +37,31 @@
     "this is arithmetic on published series, not a broker fill record"
   ],
   "perf_at_1beta": {
-    "base_sharpe": 0.9701220449593816,
-    "dmaxdd": -0.0005140089792649016,
+    "base_sharpe": 0.9708261687199872,
+    "dmaxdd": -0.0005120742931797873,
     "dmaxdd_ci": {
-      "hi": 0.026129341547142977,
-      "lo": -0.0059878993474282325,
-      "median": 0.007033211204729495,
+      "hi": 0.02787445906763602,
+      "lo": -0.005668453182832128,
+      "median": 0.007299337032331266,
       "n": 2000
     },
-    "dsharpe": -0.024089380031017682,
+    "dsharpe": -0.023551647150889088,
     "dsharpe_ci": {
-      "hi": 0.06494109337164634,
-      "lo": -0.10271743607508622,
-      "median": -0.01820165052450215,
+      "hi": 0.06653344318800475,
+      "lo": -0.0995554032558741,
+      "median": -0.017563076665257304,
       "n": 2000
     },
-    "dvol": -0.0010209170748146923,
+    "dvol": -0.0010203598053421387,
     "dvol_ci": {
-      "hi": -0.00016746816877785884,
-      "lo": -0.0030148710002926155,
-      "median": -0.0009559233271044243,
+      "hi": -0.00016228090753436927,
+      "lo": -0.002990939790706916,
+      "median": -0.0009777568647505244,
       "n": 2000
     },
-    "full_sharpe": 0.9460326649283639,
+    "full_sharpe": 0.9472745215690981,
     "k": 1.0,
-    "share_dsharpe_positive": 0.3285
+    "share_dsharpe_positive": 0.334
   },
   "reading_rules": {
     "R1": "sampling interval conditional on this window's tail days, not a regime claim",
@@ -74,42 +74,42 @@
     "ih_le_-1": {
       "beta": 0.31238980392930826,
       "beta_ci": {
-        "hi": 0.5033046665844322,
-        "lo": 0.0322361298745625,
-        "median": 0.30234997809631536,
+        "hi": 0.5027144849110353,
+        "lo": 0.017153595348543577,
+        "median": 0.299410692524705,
         "n": 2000
       },
       "corr": 0.42442520247113996,
       "cut": -0.01,
       "median_tail_days": 236.0,
       "n": 236,
-      "share_above_uncond": 0.904,
-      "share_above_zero": 0.969
+      "share_above_uncond": 0.895,
+      "share_above_zero": 0.966
     },
     "ih_le_-2": {
       "beta": 0.6034608195118037,
       "beta_ci": {
-        "hi": 0.818961868896343,
-        "lo": 0.12275851180981101,
-        "median": 0.5953735528502809,
+        "hi": 0.8179474360232948,
+        "lo": 0.10804513125467828,
+        "median": 0.5927129538838491,
         "n": 2000
       },
       "corr": 0.7506901115494974,
       "cut": -0.02,
       "median_tail_days": 52.0,
       "n": 52,
-      "share_above_uncond": 0.969,
-      "share_above_zero": 0.983
+      "share_above_uncond": 0.962,
+      "share_above_zero": 0.98
     }
   },
   "unconditional": {
-    "bars": 1600,
-    "beta": 0.07470237369309544,
-    "corr": 0.14237334756527772
+    "bars": 1601,
+    "beta": 0.07469026136325076,
+    "corr": 0.14235676682293122
   },
   "verdict": {
     "hedge": "HEDGE_NOT_MEASURABLE",
-    "sentence": "尾部 beta 0.603 建在 52 天上，90% 的抽样区间是 [0.123, 0.819]；按 beta 精确对冲的夏普变化 -0.024，区间 [-0.103, +0.065]。",
+    "sentence": "尾部 beta 0.603 建在 52 天上，90% 的抽样区间是 [0.108, 0.818]；按 beta 精确对冲的夏普变化 -0.024，区间 [-0.100, +0.067]。",
     "tail": "TAIL_BETA_IS_REAL"
   }
 }

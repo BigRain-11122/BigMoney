@@ -1,6 +1,6 @@
 # 这本 carry 书最多能做多大：市场什么时候才会注意到
 
-generated 2026-12-04T03:27:00+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据截止 2026-12-02 | 约束腿=**roll_one_day** | 1% 线（与 ETF 容量面同一条 K1）
+generated 2026-12-04T04:30:49+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据截止 2026-12-03 | 约束腿=**roll_one_day** | 1% 线（与 ETF 容量面同一条 K1）
 
 上一轮（r2094）把一手 carry 折成元，结尾自己承认「一手以上未验证深度」。这页把那个洞补上：不问「能赚多少比例」，问「能放多大、放多大以后市场才开始在意」。
 
@@ -8,16 +8,16 @@ generated 2026-12-04T03:27:00+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据�
 
 | 品种 | 腿 | 读数日 | 成交量 | 1% 手数 | 说明 |
 |---|---|---|---|---|---|
-| IC | adv20_median | 2026-12-02 | 103,615 | **1,036** | 1% of the 20-bar median volume on the last session |
+| IC | adv20_median | 2026-12-03 | 103,615 | **1,036** | 1% of the 20-bar median volume on the last session |
 | IC | adv20_weakest | 2026-09-30 | 78,148 | **781** | 1% of the 20-bar median volume on the weakest session |
 | IC | roll_one_day | 2026-09-14 | 46,845 | **468** | 1% of the incoming contract's volume on the roll day |
 | IC | roll_three_day | 2026-09-14 | 163,989 | **1,640** | 1% of the incoming contract's first three sessions |
-| IC | 持仓量（参考，不是日成交） | 2026-12-02 | 172,420 | 1,724 | 站在场内的仓，不是一天能成交的量 |
-| IM | adv20_median | 2026-12-02 | 163,010 | **1,630** | 1% of the 20-bar median volume on the last session |
+| IC | 持仓量（参考，不是日成交） | 2026-12-03 | 172,420 | 1,724 | 站在场内的仓，不是一天能成交的量 |
+| IM | adv20_median | 2026-12-03 | 163,843 | **1,638** | 1% of the 20-bar median volume on the last session |
 | IM | adv20_weakest | 2026-09-30 | 129,369 | **1,294** | 1% of the 20-bar median volume on the weakest session |
 | IM | roll_one_day | 2026-09-14 | 75,215 | **752** | 1% of the incoming contract's volume on the roll day |
 | IM | roll_three_day | 2026-09-14 | 261,512 | **2,615** | 1% of the incoming contract's first three sessions |
-| IM | 持仓量（参考，不是日成交） | 2026-12-02 | 286,203 | 2,862 | 站在场内的仓，不是一天能成交的量 |
+| IM | 持仓量（参考，不是日成交） | 2026-12-03 | 286,203 | 2,862 | 站在场内的仓，不是一天能成交的量 |
 
 **采信的是成交类三条腿里最紧的一条**（不含持仓量：那是场内沉淀的仓，不是一天能成交的量）。
 
@@ -30,7 +30,7 @@ generated 2026-12-04T03:27:00+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据�
 
 ## 为什么「市场」不是今天的约束
 
-- 前月合约中位持仓 172,420 手、20 根中位成交 103,615 手，成交/持仓 = 0.68 ——这是一个每天都在换手 68% 的市场，1% 的日内份额对它是零头。
+- 前月合约中位持仓 172,420 手、20 根中位成交 103,615 手，成交/持仓 = 0.67 ——这是一个每天都在换手 67% 的市场，1% 的日内份额对它是零头。
 - 最紧的一条腿不是平时成交，而是**持仓量迁移那一天**：IC2612 在 2026-09-14 接上前月时只成交 46,845 手，1% 只有 468 手——这本书真正的容量问题不是「能不能建仓」，是**哪天移仓**。
 - 把移仓摊到三天（本面 `roll_days`=3），同一把尺子下容量变成 1,640 手——**移仓节奏是免费的容量**，这一点比任何收益率都更容易被忽略。
 

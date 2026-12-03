@@ -24,7 +24,7 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `e21e03ea3ec8fb63` (5294 bars x 1651 symbols, 2005-02-23->2026-12-03, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-03 / ticket 2026-12-03 / page 2026-12-03 (compared at 2026-12-04 02:24:25); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-03 / ticket 2026-12-03 / page 2026-12-03 (compared at 2026-12-04 05:20:48); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: ONE_WORLD** -- all 10 width arms priced `0da5db6fb52db845` (cutoff 2026-12-02); the verdicts that license this card's width are measurements on one panel.
 
@@ -68,7 +68,7 @@ No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 
 |---|---|---|---|---|
 | trend | 21/84 decisions (25.0%) | -0.49pp | -3.27pp | NO_GATE |
 | vol | 25/84 decisions (29.8%) | -0.05pp | +0.79pp | NO_GATE |
-| drawdown | 14/84 decisions (16.7%) | -0.27pp | -1.44pp | NO_GATE |
+| drawdown | 14/84 decisions (16.7%) | -0.26pp | -1.44pp | NO_GATE |
 
 A positive drawdown delta is a *shallower* drawdown than this card's; the dose column is how much of the decision grid the gate kept the sleeve out of, and each arm is compared against its own placebo of the same dose.
 
@@ -90,11 +90,11 @@ So the pre-2020 failure belongs to the bond-inclusive, unsized cell (-5.0%/yr) a
 
 ## What is left after the four betas
 
-Regressed on the four exposures an account could hold instead of this book (gold / Nasdaq-100 QDII / CSI300 / treasury bond, same execution basis, same cost), the book's daily returns leave an intercept of **+6.1%/yr with t=2.05** and R2=0.44, as of 2026-12-02. The equal-weight four-ETF basket itself returns 9.3%/yr at Sharpe 0.91 and worst drawdown -15.2%, against the book's 9.6%/yr, Sharpe 0.99 and -11.3%.
+Regressed on the four exposures an account could hold instead of this book (gold / Nasdaq-100 QDII / CSI300 / treasury bond, same execution basis, same cost), the book's daily returns leave an intercept of **+6.1%/yr with t=2.05** and R2=0.44, as of 2026-12-03. The equal-weight four-ETF basket itself returns 9.4%/yr at Sharpe 0.91 and worst drawdown -15.2%, against the book's 9.6%/yr, Sharpe 0.99 and -11.3%.
 
-The single arm that out-earns the book is gold (11.3%/yr) at a -39.5% drawdown -- the comparison has to be printed next to the return or it reads as a verdict. See results/etf_book_spanning.json.
+The single arm that out-earns the book is gold (11.5%/yr) at a -39.5% drawdown -- the comparison has to be printed next to the return or it reads as a verdict. See results/etf_book_spanning.json.
 
-The staggered 6+6 book (same universe, score, execution and cost; second sleeve offset half a rebalance period) leaves **+6.8%/yr at t=2.39** (IS t=1.24 / OOS t=2.40) with residual vol 7.3%, against the single sleeve's +6.1%/yr at t=2.05 and 7.6%.
+The staggered 6+6 book (same universe, score, execution and cost; second sleeve offset half a rebalance period) leaves **+6.8%/yr at t=2.39** (IS t=1.24 / OOS t=2.39) with residual vol 7.3%, against the single sleeve's +6.1%/yr at t=2.05 and 7.6%.
 
 ## Does any of it survive outside 2020-2026?
 
@@ -165,29 +165,27 @@ All three were priced on evidence cutoff 2026-12-02; the preregs are the files n
 
 ## How bad can the drawdown be?
 
-The drawdown column above is one ordering of the trading days. Bootstrapping the book's own return path (blocks 1/5/10/20/40/60/120/250 bars, 2000 resamples) puts the 5th-percentile drawdown between **-24.4% and -18.1%** and the median between -14.7% and -12.5% -- a spread of 6.3pp produced by the block length alone, i.e. by how long the ruler remembers dependence.
+The drawdown column above is one ordering of the trading days. Bootstrapping the book's own return path (blocks 1/5/10/20/40/60/120/250 bars, 2000 resamples) puts the 5th-percentile drawdown between **-24.5% and -18.0%** and the median between -14.7% and -12.5% -- a spread of 6.5pp produced by the block length alone, i.e. by how long the ruler remembers dependence.
 
 | block (bars) | maxDD p5 | maxDD p50 | share worse than -20% | point maxDD pctile |
 |---|---|---|---|---|
-| 1 | -24.40% | -14.67% | 17.1% | 82.2 |
-| 5 | -24.30% | -14.49% | 14.9% | 82.3 |
-| 10 | -22.77% | -13.97% | 11.5% | 78.1 |
-| 20 | -20.02% | -12.80% | 5.1% | 68.2 |
-| 40 | -20.55% | -12.72% | 6.1% | 66.8 |
-| 60 | -21.10% | -13.01% | 6.7% | 68.8 |
-| 120 | -21.12% | -13.20% | 7.0% | 73.5 |
-| 250 | -18.06% | -12.53% | 1.5% | 74.2 |
+| 1 | -24.45% | -14.67% | 15.7% | 81.8 |
+| 5 | -24.03% | -14.53% | 15.2% | 80.2 |
+| 10 | -22.43% | -13.94% | 10.7% | 77.0 |
+| 20 | -20.22% | -12.69% | 5.4% | 68.3 |
+| 40 | -20.50% | -12.72% | 6.1% | 68.0 |
+| 60 | -21.22% | -12.93% | 6.8% | 68.2 |
+| 120 | -21.18% | -13.08% | 7.0% | 73.1 |
+| 250 | -17.97% | -12.48% | 1.5% | 74.1 |
 
 Read the card's own -11.3% as the median of that ruler, not its tail: size the position against the p5 column, which is 13.1pp worse than the headline at the widest block.
 
-> Band priced on the **2026-12-02** bar from results/etf_book_bootstrap/BLOCKS-2026-12-02.json. A tail quoted without its block is a sentence without its parameter (E248).
-
-**⚠ 这根回撤带比表格旧（stale）：带站在 2026-12-02，表格站在 2026-12-03。** 带宽没有吃到最近这段行情，所以 p5 那一列只会比真实更窄——不要把窄当成安全。
+> Band priced on the **2026-12-03** bar from results/etf_book_bootstrap/BLOCKS-2026-12-03.json. A tail quoted without its block is a sentence without its parameter (E248).
 
 ## Caveats
 
-- THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.4% and -18.1% and the share of resamples worse than -20% between 1.5% and 17.1%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-02.json (band priced on the 2026-12-02 bar, older than this card's 2026-12-03 -- stale, its tail can only be too narrow).
-- THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.72%/yr (Sharpe -0.40) against +6.09%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-0.99%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.
+- THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.5% and -18.0% and the share of resamples worse than -20% between 1.5% and 15.7%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-03.json.
+- THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.73%/yr (Sharpe -0.41) against +6.09%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-1.09%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.
 - ONE REGIME, NOT A VERIFIED EDGE: on the 223 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +4.05%/yr equal weight = -9.02pp excess, worse in 6 of 6 grid cells, random-score p=0.99. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.
 - THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.
 - ETF pool is today's listed set: survivorship inflates the equity sleeve.

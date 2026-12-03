@@ -3,7 +3,7 @@
 四张面各自回答了一个子问题，没有一张回答「今天这本书做什么」。本面把决定写在唯一一处，
 其余各面只读它（r1266：没有字面消费面的裁决不算裁决）。
 
-> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-04T03:27:01+0800，证据截止 2026-11-24。
+> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-04T04:30:49+0800，证据截止 2026-11-24。
 
 ## 判词
 
@@ -70,6 +70,6 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 ## 输入面
 
 - price: `results/idx_fut_carry_always_on_price.json` (digest 836226b6d3f33b80)
-- capacity: `results/idx_fut_carry_capacity_lots.json` (digest 623b88f08f2578ac)
+- capacity: `results/idx_fut_carry_capacity_lots.json` (digest f531dff1b718b149)
 - roll: `results/idx_fut_carry_roll_step_reversal.json` (digest 0479fa0ac2c36a35)
-- open_capital: `results/idx_fut_carry_open_capital.json` (digest 54d108f600998c4d)
+- open_capital: `results/idx_fut_carry_open_capital.json` (digest 0da0849c8b53ebf9)

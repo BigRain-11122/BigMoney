@@ -1,7 +1,7 @@
 {
  "schema": "lane-ownership/v1",
- "generated": "2026-12-04T03:47:34",
- "source_freshness_as_of": "2026-12-04T03:47:32",
+ "generated": "2026-12-04T04:26:39",
+ "source_freshness_as_of": "2026-12-04T04:26:36",
  "lanes": [
   {
    "lane": "options",
@@ -15,7 +15,7 @@
    "copy_face": null,
    "observation": "retired",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
   },
@@ -31,7 +31,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
   },
@@ -47,25 +47,9 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
-  },
-  {
-   "lane": "ah_panel",
-   "declared_host": "bm-c",
-   "authority": "config/lane_hosts.json",
-   "code_default": null,
-   "config_value": "bm-c",
-   "source_divergence": false,
-   "observed_writer": null,
-   "observed_how": "host_copy",
-   "copy_face": null,
-   "observation": "behind_1d",
-   "host_alive": true,
-   "host_age_h": 1.03,
-   "declared_takeover_by": null,
-   "verdict": "DECLARED_ONLY"
   },
   {
    "lane": "astock_daily",
@@ -79,7 +63,7 @@
    "copy_face": null,
    "observation": "behind_1d",
    "host_alive": false,
-   "host_age_h": 831.07,
+   "host_age_h": 831.73,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -95,7 +79,7 @@
    "copy_face": null,
    "observation": "behind_1d",
    "host_alive": false,
-   "host_age_h": 831.07,
+   "host_age_h": 831.73,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -111,7 +95,7 @@
    "copy_face": "bm-c",
    "observation": "behind_1d",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
   },
@@ -127,25 +111,25 @@
    "copy_face": null,
    "observation": "behind_1d",
    "host_alive": false,
-   "host_age_h": 367.91,
+   "host_age_h": 368.56,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
   {
-   "lane": "ths_panel",
+   "lane": "ah_panel",
    "declared_host": "bm-c",
    "authority": "config/lane_hosts.json",
    "code_default": null,
    "config_value": "bm-c",
    "source_divergence": false,
-   "observed_writer": "bm-c",
-   "observed_how": "host_envelope",
+   "observed_writer": null,
+   "observed_how": "host_copy",
    "copy_face": null,
-   "observation": "behind_1d",
+   "observation": "in_sync",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
-   "verdict": "DECLARED_AND_OBSERVED"
+   "verdict": "DECLARED_ONLY"
   },
   {
    "lane": "cb_panel",
@@ -159,7 +143,7 @@
    "copy_face": "bm-c",
    "observation": "in_sync",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
   },
@@ -175,7 +159,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
   },
@@ -191,7 +175,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 367.91,
+   "host_age_h": 368.56,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -207,7 +191,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 367.91,
+   "host_age_h": 368.56,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -223,7 +207,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": false,
-   "host_age_h": 367.91,
+   "host_age_h": 368.56,
    "declared_takeover_by": "bm-c",
    "verdict": "DECLARED_TAKEOVER"
   },
@@ -239,7 +223,23 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
+   "declared_takeover_by": null,
+   "verdict": "DECLARED_AND_OBSERVED"
+  },
+  {
+   "lane": "ths_panel",
+   "declared_host": "bm-c",
+   "authority": "config/lane_hosts.json",
+   "code_default": null,
+   "config_value": "bm-c",
+   "source_divergence": false,
+   "observed_writer": "bm-c",
+   "observed_how": "host_envelope",
+   "copy_face": null,
+   "observation": "in_sync",
+   "host_alive": true,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_AND_OBSERVED"
   },
@@ -255,7 +255,7 @@
    "copy_face": null,
    "observation": "in_sync",
    "host_alive": true,
-   "host_age_h": 1.03,
+   "host_age_h": 0.15,
    "declared_takeover_by": null,
    "verdict": "DECLARED_ONLY"
   }
@@ -272,8 +272,8 @@
   ],
   "declared_but_unobserved": [
    "options",
-   "ah_panel",
    "minute_feed",
+   "ah_panel",
    "cb_panel",
    "zt_pool"
   ],

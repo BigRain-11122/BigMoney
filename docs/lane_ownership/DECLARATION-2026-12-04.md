@@ -1,4 +1,4 @@
-# Lane ownership declaration (2026-12-04T03:47:32)
+# Lane ownership declaration (2026-12-04T04:26:36)
 
 > derived by `scripts/lane_ownership_declaration.py` from `results/data_lane_freshness.json`,
 > `config/lane_hosts.json` and the `owner` defaults inside `data_lane_freshness.LANES`.
@@ -12,18 +12,18 @@
 | options | bm-c | config/lane_hosts.json | bm-a | none (unattributed) | yes | **DECLARED_ONLY** |
 | moneyflow | bm-c | config/lane_hosts.json | bm-a | bm-c | yes | **DECLARED_AND_OBSERVED** |
 | sina_mf | bm-c | config/lane_hosts.json | - | bm-c | yes | **DECLARED_AND_OBSERVED** |
-| ah_panel | bm-c | config/lane_hosts.json | - | none (host_copy) | yes | **DECLARED_ONLY** |
 | astock_daily | bm-b | data_lane_freshness.LANES | bm-b | bm-c | no | **DECLARED_TAKEOVER** |
 | marks | bm-b | data_lane_freshness.LANES | bm-b | bm-c | no | **DECLARED_TAKEOVER** |
 | minute_feed | bm-c | config/lane_hosts.json | - | none (host_copy) | yes | **DECLARED_ONLY** |
 | repo | bm-a | config/lane_hosts.json | bm-a | bm-c | no | **DECLARED_TAKEOVER** |
-| ths_panel | bm-c | config/lane_hosts.json | - | bm-c | yes | **DECLARED_AND_OBSERVED** |
+| ah_panel | bm-c | config/lane_hosts.json | - | none (host_copy) | yes | **DECLARED_ONLY** |
 | cb_panel | bm-c | config/lane_hosts.json | bm-c | none (host_copy) | yes | **DECLARED_ONLY** |
 | etf_panel | bm-c | config/lane_hosts.json | bm-a | bm-c | yes | **DECLARED_AND_OBSERVED** |
 | futures | bm-a | data_lane_freshness.LANES | bm-a | bm-c | no | **DECLARED_TAKEOVER** |
 | heat | bm-a | config/lane_hosts.json | bm-a | bm-c | no | **DECLARED_TAKEOVER** |
 | lhb | bm-a | data_lane_freshness.LANES | bm-a | bm-c | no | **DECLARED_TAKEOVER** |
 | lhb_inst | bm-c | config/lane_hosts.json | bm-c | bm-c | yes | **DECLARED_AND_OBSERVED** |
+| ths_panel | bm-c | config/lane_hosts.json | - | bm-c | yes | **DECLARED_AND_OBSERVED** |
 | zt_pool | bm-c | config/lane_hosts.json | bm-a | none (host_copy) | yes | **DECLARED_ONLY** |
 
 ## Where the two sources disagree
@@ -32,7 +32,7 @@ The config wins (it is the 2026-10-21 CEO redline); the code default is what a r
 
 ## Owned but never observed
 
-Declared on a host that has not produced an envelope this machine can read: options, ah_panel, minute_feed, cb_panel, zt_pool. That is an absence of evidence, not evidence of a second writer -- it is what the 2026-11-08 enable decision must not read as 'safe'.
+Declared on a host that has not produced an envelope this machine can read: options, minute_feed, ah_panel, cb_panel, zt_pool. That is an absence of evidence, not evidence of a second writer -- it is what the 2026-11-08 enable decision must not read as 'safe'.
 
 ## Owned, currently served by a declared stand-in
 

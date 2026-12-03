@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-04 02:24:25",
+ "ts": "2026-12-04 05:20:48",
  "evidence_cutoff": "2026-12-03",
  "feed_status": {
   "ticket_bar": "2026-12-03",
@@ -269,19 +269,31 @@
   },
   "receipt": {
    "present": true,
-   "stale": false,
+   "stale": null,
    "group": "buffer",
    "group_arms": 5,
    "group_verdict": "ONE_WORLD",
    "world": "0da5db6fb52db845",
-   "world_now": "0da5db6fb52db845",
-   "bar": "2026-12-02",
+   "world_now": null,
+   "bar": "2026-12-03",
    "covers_family": false,
    "family": {
-    "stale_arms": [],
+    "stale_arms": [
+     "base",
+     "buffer_k02",
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40",
+     "cost0",
+     "cost05",
+     "cost20",
+     "cost40",
+     "buffer_k05_cost20"
+    ],
     "total": 11
    },
-   "detail": "group buffer (5 of 11 arms) paid for 0da5db6f -- still the family's world (bar 2026-12-02)",
+   "detail": "group buffer (5 of 11 arms) paid for 0da5db6f; the family's own world cannot be read, so freshness is unknown",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
    "generated": "2026-12-03T09:15:20+0800",
    "elapsed_sec": null,
@@ -797,8 +809,8 @@
   ]
  },
  "caveats": [
-  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.4% and -18.1% and the share of resamples worse than -20% between 1.5% and 17.1%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-02.json (band priced on the 2026-12-02 bar, older than this card's 2026-12-03 -- stale, its tail can only be too narrow).",
-  "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.72%/yr (Sharpe -0.40) against +6.09%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-0.99%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
+  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.5% and -18.0% and the share of resamples worse than -20% between 1.5% and 15.7%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-03.json.",
+  "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.73%/yr (Sharpe -0.41) against +6.09%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-1.09%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
   "ONE REGIME, NOT A VERIFIED EDGE: on the 223 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +4.05%/yr equal weight = -9.02pp excess, worse in 6 of 6 grid cells, random-score p=0.99. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.",
   "THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.",
   "ETF pool is today's listed set: survivorship inflates the equity sleeve.",
@@ -920,7 +932,7 @@
  "sleeve_gate": {
   "status": "ok",
   "sentence": "No sleeve-level gate earns adoption: switching the sleeve off on trend 25%, vol 30%, drawdown 17% of the decision grid is no better than switching it off on the same number of untimed decisions, so a gate here would buy a shorter holding period, not a signal. The closest arm is the vol gate: +0.79pp of drawdown against the frozen 1.0pp bar, and it does beat its own placebo by +6.35pp -- which is why it is named as the re-test candidate on new data, not re-thresholded here. Verdict NO_GATE.",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "verdict": "NO_GATE",
   "adopting": [],
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_sleeve_gate.json",
@@ -931,12 +943,12 @@
     "off_share": 0.25,
     "delta_cagr_pp": -0.49,
     "delta_maxdd_pp": -3.27,
-    "placebo_delta_cagr_pp": -0.66,
+    "placebo_delta_cagr_pp": -0.65,
     "placebo_delta_maxdd_pp": -2.58,
     "dd_gain_pp": -3.27,
     "cagr_keep": 0.949,
     "placebo_dd_edge_pp": -0.69,
-    "placebo_cagr_edge_pp": 0.17,
+    "placebo_cagr_edge_pp": 0.16,
     "beats_placebo": false,
     "verdict": "NO_GATE",
     "why": "no_gain_vs_baseline"
@@ -947,12 +959,12 @@
     "off_share": 0.2976,
     "delta_cagr_pp": -0.05,
     "delta_maxdd_pp": 0.79,
-    "placebo_delta_cagr_pp": -2.09,
+    "placebo_delta_cagr_pp": -2.08,
     "placebo_delta_maxdd_pp": -5.56,
     "dd_gain_pp": 0.79,
     "cagr_keep": 0.9948,
     "placebo_dd_edge_pp": 6.35,
-    "placebo_cagr_edge_pp": 2.04,
+    "placebo_cagr_edge_pp": 2.03,
     "beats_placebo": true,
     "verdict": "NO_GATE",
     "why": "short_of_bar"
@@ -961,12 +973,12 @@
     "name": "drawdown",
     "off_decisions": 14,
     "off_share": 0.1667,
-    "delta_cagr_pp": -0.27,
+    "delta_cagr_pp": -0.26,
     "delta_maxdd_pp": -1.44,
-    "placebo_delta_cagr_pp": -0.51,
+    "placebo_delta_cagr_pp": -0.5,
     "placebo_delta_maxdd_pp": -1.33,
     "dd_gain_pp": -1.44,
-    "cagr_keep": 0.9719,
+    "cagr_keep": 0.9729,
     "placebo_dd_edge_pp": -0.11,
     "placebo_cagr_edge_pp": 0.24,
     "beats_placebo": false,
@@ -980,12 +992,12 @@
    "off_share": 0.2976,
    "delta_cagr_pp": -0.05,
    "delta_maxdd_pp": 0.79,
-   "placebo_delta_cagr_pp": -2.09,
+   "placebo_delta_cagr_pp": -2.08,
    "placebo_delta_maxdd_pp": -5.56,
    "dd_gain_pp": 0.79,
    "cagr_keep": 0.9948,
    "placebo_dd_edge_pp": 6.35,
-   "placebo_cagr_edge_pp": 2.04,
+   "placebo_cagr_edge_pp": 2.03,
    "beats_placebo": true,
    "verdict": "NO_GATE",
    "why": "short_of_bar"
@@ -1118,33 +1130,33 @@
  },
  "spanning": {
   "artifact": "results/etf_book_spanning.json",
-  "as_of": "2026-12-02",
+  "as_of": "2026-12-03",
   "book_cagr": 0.096,
-  "book_sharpe": 0.99,
+  "book_sharpe": 0.991,
   "book_maxdd": -0.1132,
-  "basket_cagr": 0.0934,
-  "basket_sharpe": 0.906,
+  "basket_cagr": 0.0936,
+  "basket_sharpe": 0.908,
   "basket_maxdd": -0.1519,
-  "alpha_annual": 0.0608,
-  "alpha_t": 2.053,
+  "alpha_annual": 0.0607,
+  "alpha_t": 2.052,
   "r2": 0.4443,
   "resid_vol_annual": 0.0758,
   "is_alpha_t": 1.251,
-  "oos_alpha_t": 2.062,
+  "oos_alpha_t": 2.055,
   "arms": {
    "gold": {
-    "cagr": 0.1127,
-    "sharpe": 0.696,
+    "cagr": 0.1151,
+    "sharpe": 0.708,
     "maxdd": -0.3953
    },
    "us_tech": {
-    "cagr": 0.1963,
-    "sharpe": 0.85,
+    "cagr": 0.1955,
+    "sharpe": 0.847,
     "maxdd": -0.2745
    },
    "csi300": {
-    "cagr": 0.001,
-    "sharpe": 0.105,
+    "cagr": 0.0004,
+    "sharpe": 0.102,
     "maxdd": -0.4668
    },
    "bond": {
@@ -1162,19 +1174,19 @@
   "staggered_arm": {
    "window": [
     "2020-01-06",
-    "2026-12-02"
+    "2026-12-03"
    ],
-   "alpha_annual": 0.0683,
-   "alpha_t": 2.393,
+   "alpha_annual": 0.0682,
+   "alpha_t": 2.391,
    "r2": 0.497,
-   "resid_vol_annual": 0.0731,
+   "resid_vol_annual": 0.073,
    "is_alpha_t": 1.243,
-   "oos_alpha_t": 2.4,
+   "oos_alpha_t": 2.393,
    "cagr": 0.1033,
-   "sharpe": 1.045,
+   "sharpe": 1.046,
    "maxdd": -0.1141,
-   "book_alpha_annual": 0.0608,
-   "book_alpha_t": 2.053,
+   "book_alpha_annual": 0.0607,
+   "book_alpha_t": 2.052,
    "crosses_two_sigma": true,
    "book_crosses_two_sigma": true
   },
@@ -1325,8 +1337,8 @@
   ]
  },
  "drawdown_band": {
-  "artifact": "results/etf_book_bootstrap/BLOCKS-2026-12-02.json",
-  "evidence_cutoff": "2026-12-02",
+  "artifact": "results/etf_book_bootstrap/BLOCKS-2026-12-03.json",
+  "evidence_cutoff": "2026-12-03",
   "block_set": [
    1,
    5,
@@ -1341,74 +1353,74 @@
   "arm_rows": [
    {
     "block": 1,
-    "maxdd_p5": -0.2439639301987905,
-    "maxdd_p50": -0.14669897338202414,
-    "dd_break_share": 0.171,
-    "point_pctile_maxdd": 82.2
+    "maxdd_p5": -0.24451176668680633,
+    "maxdd_p50": -0.14669546082848028,
+    "dd_break_share": 0.157,
+    "point_pctile_maxdd": 81.8
    },
    {
     "block": 5,
-    "maxdd_p5": -0.24300606682715725,
-    "maxdd_p50": -0.14494750171090637,
-    "dd_break_share": 0.149,
-    "point_pctile_maxdd": 82.3
+    "maxdd_p5": -0.24025580382737133,
+    "maxdd_p50": -0.14531534027205983,
+    "dd_break_share": 0.152,
+    "point_pctile_maxdd": 80.2
    },
    {
     "block": 10,
-    "maxdd_p5": -0.22772710752100334,
-    "maxdd_p50": -0.13965935565748955,
-    "dd_break_share": 0.115,
-    "point_pctile_maxdd": 78.1
+    "maxdd_p5": -0.2242562696069601,
+    "maxdd_p50": -0.1394229946938338,
+    "dd_break_share": 0.107,
+    "point_pctile_maxdd": 77.0
    },
    {
     "block": 20,
-    "maxdd_p5": -0.2002308607613859,
-    "maxdd_p50": -0.128003671509185,
-    "dd_break_share": 0.051,
-    "point_pctile_maxdd": 68.2
+    "maxdd_p5": -0.20223804346800026,
+    "maxdd_p50": -0.12686917568996497,
+    "dd_break_share": 0.054,
+    "point_pctile_maxdd": 68.3
    },
    {
     "block": 40,
-    "maxdd_p5": -0.20548071098027937,
-    "maxdd_p50": -0.12716821594814826,
+    "maxdd_p5": -0.20503928247109046,
+    "maxdd_p50": -0.12719093392283476,
     "dd_break_share": 0.061,
-    "point_pctile_maxdd": 66.8
+    "point_pctile_maxdd": 68.0
    },
    {
     "block": 60,
-    "maxdd_p5": -0.21097833708477567,
-    "maxdd_p50": -0.13011954503154322,
-    "dd_break_share": 0.067,
-    "point_pctile_maxdd": 68.8
+    "maxdd_p5": -0.2121699366928486,
+    "maxdd_p50": -0.12928601354338914,
+    "dd_break_share": 0.068,
+    "point_pctile_maxdd": 68.2
    },
    {
     "block": 120,
-    "maxdd_p5": -0.21119016956548298,
-    "maxdd_p50": -0.13197055148539094,
+    "maxdd_p5": -0.21184230098047974,
+    "maxdd_p50": -0.13079128281717683,
     "dd_break_share": 0.07,
-    "point_pctile_maxdd": 73.5
+    "point_pctile_maxdd": 73.1
    },
    {
     "block": 250,
-    "maxdd_p5": -0.18056874905518644,
-    "maxdd_p50": -0.12533113488423941,
+    "maxdd_p5": -0.17968607575793846,
+    "maxdd_p50": -0.12479238851391405,
     "dd_break_share": 0.015,
-    "point_pctile_maxdd": 74.2
+    "point_pctile_maxdd": 74.1
    }
   ],
   "maxdd_p5_band": {
-   "min": -0.2439639301987905,
-   "max": -0.18056874905518644,
-   "range": 0.06339518114360407
+   "min": -0.24451176668680633,
+   "max": -0.17968607575793846,
+   "range": 0.06482569092886786
   },
   "maxdd_p50_band": {
-   "min": -0.14669897338202414,
-   "max": -0.12533113488423941,
-   "range": 0.02136783849778473
+   "min": -0.14669546082848028,
+   "max": -0.12479238851391405,
+   "range": 0.02190307231456623
   },
   "dd_break_band": {
    "min": 0.015,
-   "max": 0.171
+   "max": 0.157
   },
   "readings": {
    "headline_not_a_lucky_path": true,
@@ -1416,7 +1428,7 @@
    "ultra_tail_is_block_dependent": true,
    "median_cagr_stable": true
   },
-  "band_pp": 6.3395181143604065
+  "band_pp": 6.482569092886786
  },
  "entry_gate": {
   "status": "ok",

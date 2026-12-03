@@ -1,13 +1,13 @@
 # index-futures carry: what it is worth in risk units
 
-Generated 2026-12-03T14:50:01 · evidence cutoff 2026-12-02 · `scripts/idx_fut_carry_risk.py`
+Generated 2026-12-04T04:27:44 · evidence cutoff 2026-12-03 · `scripts/idx_fut_carry_risk.py`
 
 The roll book (hold the deepest-open-interest contract, switch at the same close) is the one `idx_fut_real_nav` publishes in rupees of carry per year. This page asks the only question that allocates money: at the desk's own 8% volatility target, does that carry buy anything the adopted book does not already buy, and does it move with it?
 
 ## the book it is compared against
 
-- nobond_vt08_adopted: 11.58% a year compounded, vol 10.33%, Sharpe 1.113, max drawdown -10.21%, worst year 1.75%, underwater run up to 207 bars
-- the last drawdown **has not healed**: still under water for 80 bars at the last bar (a censored duration is not a fast recovery)
+- nobond_vt08_adopted: 11.57% a year compounded, vol 10.33%, Sharpe 1.112, max drawdown -10.21%, worst year 1.76%, underwater run up to 207 bars
+- the last drawdown **has not healed**: still under water for 81 bars at the last bar (a censored duration is not a fast recovery)
 
 ## each product, in its own risk units
 
@@ -23,14 +23,14 @@ Which days count as roll days moves the annualised carry by more than this sleev
 
 | product | this face carry %/yr | threshold ruler %/yr | calendar ruler %/yr | rulers disagree by pp | roll days the threshold ruler misses |
 |---|---|---|---|---|---|
-| IC | 8.77 | 2.92 | 9.86 | 6.94 | 106 |
-| IF | 3.67 | 1.80 | 5.95 | 4.15 | 110 |
-| IM | 10.22 | 5.94 | 12.14 | 6.21 | 42 |
-| IH | 2.49 | 1.35 | 5.49 | 4.13 | 106 |
+| IC | 8.77 | 2.99 | 9.92 | 6.94 | 106 |
+| IF | 3.67 | 1.79 | 5.94 | 4.15 | 110 |
+| IM | 10.22 | 6.04 | 12.25 | 6.20 | 42 |
+| IH | 2.49 | 1.33 | 5.46 | 4.13 | 106 |
 
 - **IC**: the two published rulers disagree by 6.94 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
 - **IF**: the two published rulers disagree by 4.15 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
-- **IM**: the two published rulers disagree by 6.21 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
+- **IM**: the two published rulers disagree by 6.20 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
 - **IH**: the two published rulers disagree by 4.13 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
 
 ## at the desk's 8% volatility target
@@ -43,9 +43,9 @@ Which days count as roll days moves the annualised carry by more than this sleev
 | IH | x1.79 | 4.35 | -13.13 | 0.053 | 0.30 | +0.088 | REFUSE |
 
 - **IC**: carry 11.95% at target risk, corr -0.041, blend Sharpe +0.325
-- **IF**: at 8.0% vol the sleeve earns 6.52% against the book's 11.58%
+- **IF**: at 8.0% vol the sleeve earns 6.52% against the book's 11.57%
 - **IM**: carry 12.02% at target risk, corr -0.063, blend Sharpe +0.388
-- **IH**: at 8.0% vol the sleeve earns 4.35% against the book's 11.58%
+- **IH**: at 8.0% vol the sleeve earns 4.35% against the book's 11.57%
 
 ## the form this desk can actually hold
 
@@ -54,8 +54,8 @@ The daily spread above is futures minus index: it is the *excess* return, and is
 | product | long the future %/yr | the matching ETF %/yr | gap pp | dividend drift pp | gap net of dividend pp |
 |---|---|---|---|---|---|
 | IC | 14.33 | 4.47 | +9.86 | 0.88 | +8.98 |
-| IF | 6.37 | 2.68 | +3.69 | 1.80 | +1.89 |
-| IM | 7.14 | -2.44 | +9.58 | 2.92 | +6.66 |
+| IF | 6.37 | 2.68 | +3.69 | 1.79 | +1.90 |
+| IM | 7.14 | -2.44 | +9.58 | 2.96 | +6.62 |
 | IH | 3.75 | - | - | 0.00 | - |
 
 The gap column is GROSS of a structural drift that is not a futures market reading: the ETF is paid the basket's cash dividend and the price index the future tracks is not. The drift column is the basis face's own C3 control arm (results/idx_fut_basis.json), measured on this repo's panel -- it is not a dividend announcement. Where that control could not be read the net column is blank, not equal to the gross one.

@@ -1,32 +1,25 @@
 {
- "ts": "2026-12-03T21:06:46",
+ "ts": "2026-12-04T04:37:41",
  "machine": "bm-c",
- "lane_owner": "bm-c",
- "status": "ok_with_refusals",
- "expected": "2026-12-03",
- "panel_cutoff_before": "2026-11-23",
- "mode": "full",
+ "status": "noop_fresh",
  "panel_cutoff": "2026-12-03",
- "panel_cutoff_after": "2026-12-03",
+ "expected": "2026-12-03",
+ "detail": "panel cutoff 2026-12-03 covers expected complete-bar date 2026-12-03",
+ "coverage_pct": 100.0,
+ "coverage_total": 1715,
+ "coverage_floor": 0.95,
+ "laggard_n": 0,
+ "laggard_sample": [],
+ "universe": 1724,
+ "skipped": [
+  "510880_t73"
+ ],
  "source_ended_stems": [
   "sh512390",
   "sh530080",
   "sh563280",
   "sz159528"
  ],
- "universe": 1724,
- "attempted": 1724,
- "workers": 6,
- "elapsed_s": 318.9,
- "counts": {
-  "no_change": 975,
-  "mismatch": 1,
-  "tail_lag": 0,
-  "appended": 739,
-  "no_trade": 8,
-  "quote_refused": 1
- },
- "ended_grace_td": 5,
  "source_quiet_stems": [
   "sz159528"
  ],
@@ -42,35 +35,5 @@
   "sh563280"
  ],
  "source_no_trade_expected": "2026-12-03",
- "no_trade_n": 8,
- "corp_action_n": 0,
- "corp_action_sample": [],
- "source_lagging_stems": 17,
- "coverage_pct_pre": 56.71,
- "coverage_floor": 0.95,
- "coverage_post": 100.0,
- "coverage_total": 1715,
- "laggard_n": 0,
- "laggard_sample": [],
- "quote_topup_stems": 0,
- "quote_topup_rows": 0,
- "quote_refusal_n": 1,
- "quote_refusal_sample": [
-  "sz159528:quote_date_2026-11-27_not_2026-12-03"
- ],
- "quote_face": "https://hq.sinajs.cn/list={syms}",
- "quote_chunk": 60,
- "mismatch_n": 1,
- "mismatch_sample": [
-  "159915:2026-10-26:volume_drift"
- ],
- "fetch_fail_n": 0,
- "fetch_fail_sample": [],
- "invalid_n": 0,
- "invalid_sample": [],
- "holes_symbols": 37,
- "holes_bars": 36179,
- "skipped_stems": [
-  "510880_t73"
- ]
+ "no_trade_n": 8
 }

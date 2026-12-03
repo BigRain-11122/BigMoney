@@ -1,18 +1,18 @@
 {
  "schema": "smoke-red-recheck/v1",
  "machine_id": "bm-c",
- "generated": "2026-12-03T14:44:48+0800",
+ "generated": "2026-12-04T04:27:36+0800",
  "source_triage": "results/smoke_red_triage.json",
- "source_ts": "2026-12-03T14:30:54",
+ "source_ts": "2026-12-04T04:04:24",
  "budget_sec": 420.0,
- "elapsed_sec": 0.2,
- "legs": 0,
+ "elapsed_sec": 3.2,
+ "legs": 6,
  "still_red": 0,
- "now_green": 0,
+ "now_green": 3,
  "green_but_mapping_guessed": 0,
  "guessed_rows": 0,
  "counts": {
-  "GREEN": 0,
+  "GREEN": 3,
   "GREEN_ENTRY_GUESSED": 0,
   "RED_CONTRADICTION": 0,
   "RED_STALE": 0,
@@ -21,9 +21,106 @@
   "RED_OTHER": 0,
   "RED_SILENT": 0,
   "RED_MAPPING_GUESS": 0,
-  "NO_CHECK_ENTRY": 0,
+  "NO_CHECK_ENTRY": 3,
   "NOT_RUN": 0
  },
  "newly_dirty_paths": [],
- "rows": []
+ "rows": [
+  {
+   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "face": "etf_book_permission_vs_size",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "permission and lot words re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "verdict": "GREEN",
+   "argv": [
+    "check"
+   ],
+   "rc": 0,
+   "line": "CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: chain contract-word audit (live column still matches its scripts)",
+   "face": "chain_contract_word_audit",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "live column still matches its scripts",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/chain_contract_word_audit.py",
+   "verdict": "GREEN",
+   "argv": [
+    "--check"
+   ],
+   "rc": 0,
+   "line": "{\"ok\": true, \"problems\": [], \"verdict\": \"STRUCTURAL_RISK_ONLY\", \"moved_inputs\": [], \"n_current\": 13}",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: the Chinese CEO pages carry no new English prose (r1582)",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "r1582",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: etf_book_day_delta (published verdict still re-derives)",
+   "face": "etf_book_day_delta",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "published verdict still re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_day_delta.py",
+   "verdict": "GREEN",
+   "argv": [
+    "--check"
+   ],
+   "rc": 0,
+   "line": "check OK: verdict=DATA_ADVANCED moved=1691 unexplained=0 (re-derived from the published pages)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: the sleeve-gate answer survives a moved decision grid",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the sleeve-gate answer survives a moved decision grid",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the operator page prices the cash half on the sheet's own three rates",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the operator page prices the cash half on the sheet's own three rates",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  }
+ ]
 }

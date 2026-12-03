@@ -2,16 +2,16 @@
 
 Every carry number on the basis pages is a daily difference between the continuous series and its index with the splice days deleted -- a model of rolling, not a roll. This page books the roll: hold the contract with the most open interest, move to its successor when another one takes that over by 5.0%, and mark both legs at the same close, so the seam costs nothing by construction rather than by being masked out.
 
-Evidence cutoff: `2026-12-02`  ·  generated 2026-12-03T14:49:55
+Evidence cutoff: `2026-12-02`  ·  generated 2026-12-04T04:27:38
 
 ## The roll book against the published mask
 
 | product | years | rolls/yr | futures %/yr | index %/yr | discount (gross) | discount net @ 1.5bp | published (observed mask) |
 |---|---|---|---|---|---|---|---|
-| IF | 8.07 | 9.17 | 6.37 | 2.77 | **3.67** | **3.532** | 3.723 |
-| IC | 8.07 | 7.81 | 14.33 | 5.3 | **8.767** | **8.65** | 7.271 |
-| IH | 8.07 | 11.03 | 3.75 | 1.39 | **2.494** | **2.329** | 2.481 |
-| IM | 4.33 | 5.31 | 7.14 | -2.58 | **10.222** | **10.142** | 8.833 |
+| IF | 8.07 | 9.17 | 6.37 | 2.77 | **3.67** | **3.532** | 3.717 |
+| IC | 8.07 | 7.81 | 14.33 | 5.3 | **8.767** | **8.65** | 7.368 |
+| IH | 8.07 | 11.03 | 3.75 | 1.39 | **2.494** | **2.329** | 2.446 |
+| IM | 4.33 | 5.31 | 7.14 | -2.58 | **10.222** | **10.142** | 8.936 |
 
 A negative futures column with a positive discount is the normal shape: the contract converges into the index without the index paying a dividend.
 

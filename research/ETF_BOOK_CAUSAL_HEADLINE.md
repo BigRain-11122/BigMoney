@@ -1,6 +1,6 @@
 # Does the order sheet price the execution it declares?
 
-Generated 2026-12-03T15:00:38+0800 from `scripts/etf_book_causal_headline.py` (panel 2005-02-23 -> 2026-12-02, 1541 symbols, cutoff `2026-12-02`).
+Generated 2026-12-04T05:21:36+0800 from `scripts/etf_book_causal_headline.py` (panel 2005-02-23 -> 2026-12-03, 1542 symbols, cutoff `2026-12-03`).
 
 ## Verdict
 
@@ -14,7 +14,7 @@ Recommendation: No further change is called for on this face: the card's table p
 |---|---|---|---|---|
 | as coded | lag 0: score(bar d) selects, the book earns open[d] -> open[d+1] | 9.60% | 0.99 | -11.3% |
 | declared by the card | lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the same lattice point as 'decide at close d, fill at open d+1', which is what the card's config.execution string claims | 8.27% | 0.86 | -16.6% |
-| the live paper | etf_book_forward: decide at close d, fill open d+1, mark to close, repo ladder credited | 9.19% | 0.96 | -12.6% |
+| the live paper | etf_book_forward: decide at close d, fill open d+1, mark to close, repo ladder credited | 9.20% | 0.96 | -12.6% |
 
 ## What the operator's files say
 

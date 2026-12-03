@@ -1,22 +1,22 @@
 {
- "evidence_cutoff": "2026-12-02",
+ "evidence_cutoff": "2026-12-03",
  "face": "descriptive flip-rate sweep; selects no arm, changes no book, places no order",
  "anchor": {
-  "book_vol": 0.1016,
-  "book_cagr": 0.0972,
-  "book_sharpe": 1.001,
+  "book_vol": 0.1015,
+  "book_cagr": 0.0973,
+  "book_sharpe": 1.002,
   "book_maxdd": -0.1132,
   "blend_weight": 0.3333
  },
  "legs": {
   "etf_book": {
-   "names": 1541,
+   "names": 1542,
    "flips_repaired": 169,
-   "cutoff": "2026-12-02"
+   "cutoff": "2026-12-03"
   },
   "futures_sleeve": {
    "source": "data/futures_daily main-continuous",
-   "bars": 4604,
+   "bars": 4605,
    "varieties": 10
   }
  },
@@ -42,7 +42,7 @@
   "tsmom60": {
    "lookback": 60,
    "control_arm": "tsmom60_base",
-   "verdict": "tsmom60_strength_hold_0.02 clears the base at 3/5/10bp: 71.9% fewer flips, turnover cut 83.5%, gross -0.4 pp; breakeven moves to 10bp (+0.39 pp at that cost, +0.39 pp at 10bp)",
+   "verdict": "tsmom60_strength_hold_0.02 clears the base at 3/5/10bp: 71.9% fewer flips, turnover cut 83.5%, gross -0.4 pp; breakeven moves to 10bp (+0.38 pp at that cost, +0.38 pp at 10bp)",
    "robustness": {
     "theta_levels_tested": [
      0.02,
@@ -65,12 +65,12 @@
       "k": null
      },
      "flips_total": 1479,
-     "flips_per_year": 81.0,
+     "flips_per_year": 80.9,
      "entries_total": 76,
      "exits_total": 66,
      "mean_abs_weight": 0.2957,
      "sleeve_turnover_total": 1012.5,
-     "sleeve_gross_cagr": 0.0188,
+     "sleeve_gross_cagr": 0.0187,
      "sleeve_cagr_1bp": 0.0762,
      "sleeve_sharpe_1bp": 1.079,
      "cost_rows": [
@@ -80,7 +80,7 @@
        "blend_cagr": 0.0762,
        "blend_sharpe": 1.079,
        "equal_risk_cagr": 0.1056,
-       "equal_risk_delta_cagr_pp": 0.84,
+       "equal_risk_delta_cagr_pp": 0.83,
        "equal_risk_delta_maxdd_pp": -0.26
       },
       {
@@ -89,25 +89,25 @@
        "blend_cagr": 0.0692,
        "blend_sharpe": 0.986,
        "equal_risk_cagr": 0.0957,
-       "equal_risk_delta_cagr_pp": -0.15,
+       "equal_risk_delta_cagr_pp": -0.16,
        "equal_risk_delta_maxdd_pp": -1.35
       },
       {
        "cost_per_side_bp": 5.0,
        "turnover_total": 1012.5,
        "blend_cagr": 0.0622,
-       "blend_sharpe": 0.893,
+       "blend_sharpe": 0.894,
        "equal_risk_cagr": 0.0859,
-       "equal_risk_delta_cagr_pp": -1.13,
+       "equal_risk_delta_cagr_pp": -1.14,
        "equal_risk_delta_maxdd_pp": -2.43
       },
       {
        "cost_per_side_bp": 10.0,
        "turnover_total": 1012.5,
        "blend_cagr": 0.045,
-       "blend_sharpe": 0.661,
+       "blend_sharpe": 0.662,
        "equal_risk_cagr": 0.0616,
-       "equal_risk_delta_cagr_pp": -3.56,
+       "equal_risk_delta_cagr_pp": -3.57,
        "equal_risk_delta_maxdd_pp": -5.38
       }
      ],
@@ -132,17 +132,17 @@
      "exits_total": 35,
      "mean_abs_weight": 0.2958,
      "sleeve_turnover_total": 167.4,
-     "sleeve_gross_cagr": 0.0148,
+     "sleeve_gross_cagr": 0.0147,
      "sleeve_cagr_1bp": 0.077,
-     "sleeve_sharpe_1bp": 1.086,
+     "sleeve_sharpe_1bp": 1.087,
      "cost_rows": [
       {
        "cost_per_side_bp": 1.0,
        "turnover_total": 167.4,
        "blend_cagr": 0.077,
-       "blend_sharpe": 1.086,
+       "blend_sharpe": 1.087,
        "equal_risk_cagr": 0.1064,
-       "equal_risk_delta_cagr_pp": 0.92,
+       "equal_risk_delta_cagr_pp": 0.91,
        "equal_risk_delta_maxdd_pp": 1.57
       },
       {
@@ -151,7 +151,7 @@
        "blend_cagr": 0.0761,
        "blend_sharpe": 1.076,
        "equal_risk_cagr": 0.1053,
-       "equal_risk_delta_cagr_pp": 0.81,
+       "equal_risk_delta_cagr_pp": 0.8,
        "equal_risk_delta_maxdd_pp": 1.56
       },
       {
@@ -160,7 +160,7 @@
        "blend_cagr": 0.0753,
        "blend_sharpe": 1.065,
        "equal_risk_cagr": 0.1041,
-       "equal_risk_delta_cagr_pp": 0.69,
+       "equal_risk_delta_cagr_pp": 0.68,
        "equal_risk_delta_maxdd_pp": 1.55
       },
       {
@@ -169,7 +169,7 @@
        "blend_cagr": 0.0732,
        "blend_sharpe": 1.037,
        "equal_risk_cagr": 0.1011,
-       "equal_risk_delta_cagr_pp": 0.39,
+       "equal_risk_delta_cagr_pp": 0.38,
        "equal_risk_delta_maxdd_pp": 1.53
       }
      ],
@@ -177,7 +177,7 @@
      "flip_cut_pct": 71.9,
      "turnover_cut_pct": 83.5,
      "gross_give_up_pp": -0.4,
-     "sharpe_delta_vs_base_1bp": 0.007,
+     "sharpe_delta_vs_base_1bp": 0.008,
      "beats_base_at_3bp_or_worse": true
     },
     {
@@ -204,7 +204,7 @@
        "blend_cagr": 0.0615,
        "blend_sharpe": 0.876,
        "equal_risk_cagr": 0.0835,
-       "equal_risk_delta_cagr_pp": -1.37,
+       "equal_risk_delta_cagr_pp": -1.38,
        "equal_risk_delta_maxdd_pp": -0.17
       },
       {
@@ -213,7 +213,7 @@
        "blend_cagr": 0.0608,
        "blend_sharpe": 0.866,
        "equal_risk_cagr": 0.0825,
-       "equal_risk_delta_cagr_pp": -1.47,
+       "equal_risk_delta_cagr_pp": -1.48,
        "equal_risk_delta_maxdd_pp": -0.17
       },
       {
@@ -221,8 +221,8 @@
        "turnover_total": 129.5,
        "blend_cagr": 0.0601,
        "blend_sharpe": 0.857,
-       "equal_risk_cagr": 0.0816,
-       "equal_risk_delta_cagr_pp": -1.56,
+       "equal_risk_cagr": 0.0815,
+       "equal_risk_delta_cagr_pp": -1.58,
        "equal_risk_delta_maxdd_pp": -0.17
       },
       {
@@ -230,15 +230,15 @@
        "turnover_total": 129.5,
        "blend_cagr": 0.0584,
        "blend_sharpe": 0.834,
-       "equal_risk_cagr": 0.0792,
-       "equal_risk_delta_cagr_pp": -1.8,
+       "equal_risk_cagr": 0.0791,
+       "equal_risk_delta_cagr_pp": -1.82,
        "equal_risk_delta_maxdd_pp": -0.18
       }
      ],
      "breakeven_bp": null,
      "flip_cut_pct": 81.9,
      "turnover_cut_pct": 87.2,
-     "gross_give_up_pp": -2.14,
+     "gross_give_up_pp": -2.13,
      "sharpe_delta_vs_base_1bp": -0.203,
      "beats_base_at_3bp_or_worse": false
     },
@@ -250,55 +250,55 @@
       "theta": null,
       "k": 3
      },
-     "flips_total": 610,
+     "flips_total": 611,
      "flips_per_year": 33.4,
      "entries_total": 45,
      "exits_total": 35,
      "mean_abs_weight": 0.2958,
      "sleeve_turnover_total": 437.4,
-     "sleeve_gross_cagr": 0.0119,
-     "sleeve_cagr_1bp": 0.0729,
+     "sleeve_gross_cagr": 0.0118,
+     "sleeve_cagr_1bp": 0.0728,
      "sleeve_sharpe_1bp": 1.024,
      "cost_rows": [
       {
        "cost_per_side_bp": 1.0,
        "turnover_total": 437.4,
-       "blend_cagr": 0.0729,
+       "blend_cagr": 0.0728,
        "blend_sharpe": 1.024,
-       "equal_risk_cagr": 0.0994,
-       "equal_risk_delta_cagr_pp": 0.22,
+       "equal_risk_cagr": 0.0993,
+       "equal_risk_delta_cagr_pp": 0.2,
        "equal_risk_delta_maxdd_pp": -0.19
       },
       {
        "cost_per_side_bp": 3.0,
        "turnover_total": 437.4,
-       "blend_cagr": 0.07,
-       "blend_sharpe": 0.986,
-       "equal_risk_cagr": 0.0953,
-       "equal_risk_delta_cagr_pp": -0.19,
+       "blend_cagr": 0.0699,
+       "blend_sharpe": 0.985,
+       "equal_risk_cagr": 0.0952,
+       "equal_risk_delta_cagr_pp": -0.21,
        "equal_risk_delta_maxdd_pp": -0.72
       },
       {
        "cost_per_side_bp": 5.0,
        "turnover_total": 437.4,
-       "blend_cagr": 0.0671,
+       "blend_cagr": 0.067,
        "blend_sharpe": 0.947,
        "equal_risk_cagr": 0.0912,
-       "equal_risk_delta_cagr_pp": -0.6,
+       "equal_risk_delta_cagr_pp": -0.61,
        "equal_risk_delta_maxdd_pp": -1.25
       },
       {
        "cost_per_side_bp": 10.0,
        "turnover_total": 437.4,
-       "blend_cagr": 0.0599,
+       "blend_cagr": 0.0598,
        "blend_sharpe": 0.851,
        "equal_risk_cagr": 0.081,
-       "equal_risk_delta_cagr_pp": -1.62,
+       "equal_risk_delta_cagr_pp": -1.63,
        "equal_risk_delta_maxdd_pp": -2.54
       }
      ],
      "breakeven_bp": 1.0,
-     "flip_cut_pct": 58.8,
+     "flip_cut_pct": 58.7,
      "turnover_cut_pct": 56.8,
      "gross_give_up_pp": -0.69,
      "sharpe_delta_vs_base_1bp": -0.055,
@@ -313,22 +313,22 @@
       "k": 5
      },
      "flips_total": 434,
-     "flips_per_year": 23.8,
+     "flips_per_year": 23.7,
      "entries_total": 45,
      "exits_total": 35,
      "mean_abs_weight": 0.2958,
      "sleeve_turnover_total": 329.9,
-     "sleeve_gross_cagr": 0.0135,
-     "sleeve_cagr_1bp": 0.0775,
+     "sleeve_gross_cagr": 0.0134,
+     "sleeve_cagr_1bp": 0.0774,
      "sleeve_sharpe_1bp": 1.082,
      "cost_rows": [
       {
        "cost_per_side_bp": 1.0,
        "turnover_total": 329.9,
-       "blend_cagr": 0.0775,
+       "blend_cagr": 0.0774,
        "blend_sharpe": 1.082,
-       "equal_risk_cagr": 0.1057,
-       "equal_risk_delta_cagr_pp": 0.85,
+       "equal_risk_cagr": 0.1056,
+       "equal_risk_delta_cagr_pp": 0.83,
        "equal_risk_delta_maxdd_pp": -0.19
       },
       {
@@ -336,8 +336,8 @@
        "turnover_total": 329.9,
        "blend_cagr": 0.0754,
        "blend_sharpe": 1.055,
-       "equal_risk_cagr": 0.1028,
-       "equal_risk_delta_cagr_pp": 0.56,
+       "equal_risk_cagr": 0.1027,
+       "equal_risk_delta_cagr_pp": 0.54,
        "equal_risk_delta_maxdd_pp": -0.6
       },
       {
@@ -345,8 +345,8 @@
        "turnover_total": 329.9,
        "blend_cagr": 0.0733,
        "blend_sharpe": 1.028,
-       "equal_risk_cagr": 0.0999,
-       "equal_risk_delta_cagr_pp": 0.27,
+       "equal_risk_cagr": 0.0998,
+       "equal_risk_delta_cagr_pp": 0.25,
        "equal_risk_delta_maxdd_pp": -1.0
       },
       {
@@ -354,8 +354,8 @@
        "turnover_total": 329.9,
        "blend_cagr": 0.0681,
        "blend_sharpe": 0.961,
-       "equal_risk_cagr": 0.0927,
-       "equal_risk_delta_cagr_pp": -0.45,
+       "equal_risk_cagr": 0.0926,
+       "equal_risk_delta_cagr_pp": -0.47,
        "equal_risk_delta_maxdd_pp": -2.0
       }
      ],
@@ -371,7 +371,7 @@
   "tsmom120": {
    "lookback": 120,
    "control_arm": "tsmom120_base",
-   "verdict": "tsmom120_strength_hold_0.02 clears the base at 3/5/10bp: 69.2% fewer flips, turnover cut 76.6%, gross -0.35 pp; breakeven moves to 5bp (+0.21 pp at that cost, -0.07 pp at 10bp)",
+   "verdict": "tsmom120_strength_hold_0.02 clears the base at 3/5/10bp: 69.2% fewer flips, turnover cut 76.6%, gross -0.34 pp; breakeven moves to 5bp (+0.20 pp at that cost, -0.08 pp at 10bp)",
    "robustness": {
     "theta_levels_tested": [
      0.02,
@@ -393,50 +393,50 @@
       "theta": null,
       "k": null
      },
-     "flips_total": 902,
+     "flips_total": 903,
      "flips_per_year": 49.4,
      "entries_total": 63,
      "exits_total": 53,
      "mean_abs_weight": 0.2969,
-     "sleeve_turnover_total": 639.4,
-     "sleeve_gross_cagr": 0.0214,
-     "sleeve_cagr_1bp": 0.0744,
+     "sleeve_turnover_total": 639.5,
+     "sleeve_gross_cagr": 0.0213,
+     "sleeve_cagr_1bp": 0.0743,
      "sleeve_sharpe_1bp": 1.067,
      "cost_rows": [
       {
        "cost_per_side_bp": 1.0,
-       "turnover_total": 639.4,
-       "blend_cagr": 0.0744,
+       "turnover_total": 639.5,
+       "blend_cagr": 0.0743,
        "blend_sharpe": 1.067,
-       "equal_risk_cagr": 0.1044,
-       "equal_risk_delta_cagr_pp": 0.72,
+       "equal_risk_cagr": 0.1043,
+       "equal_risk_delta_cagr_pp": 0.7,
        "equal_risk_delta_maxdd_pp": 0.44
       },
       {
        "cost_per_side_bp": 3.0,
-       "turnover_total": 639.4,
-       "blend_cagr": 0.07,
+       "turnover_total": 639.5,
+       "blend_cagr": 0.0699,
        "blend_sharpe": 1.008,
-       "equal_risk_cagr": 0.0981,
-       "equal_risk_delta_cagr_pp": 0.09,
+       "equal_risk_cagr": 0.098,
+       "equal_risk_delta_cagr_pp": 0.07,
        "equal_risk_delta_maxdd_pp": -0.31
       },
       {
        "cost_per_side_bp": 5.0,
-       "turnover_total": 639.4,
-       "blend_cagr": 0.0656,
-       "blend_sharpe": 0.95,
+       "turnover_total": 639.5,
+       "blend_cagr": 0.0655,
+       "blend_sharpe": 0.949,
        "equal_risk_cagr": 0.0918,
-       "equal_risk_delta_cagr_pp": -0.54,
+       "equal_risk_delta_cagr_pp": -0.55,
        "equal_risk_delta_maxdd_pp": -1.06
       },
       {
        "cost_per_side_bp": 10.0,
-       "turnover_total": 639.4,
+       "turnover_total": 639.5,
        "blend_cagr": 0.0547,
-       "blend_sharpe": 0.802,
+       "blend_sharpe": 0.801,
        "equal_risk_cagr": 0.0762,
-       "equal_risk_delta_cagr_pp": -2.1,
+       "equal_risk_delta_cagr_pp": -2.11,
        "equal_risk_delta_maxdd_pp": -2.89
       }
      ],
@@ -460,52 +460,52 @@
      "entries_total": 45,
      "exits_total": 35,
      "mean_abs_weight": 0.297,
-     "sleeve_turnover_total": 149.5,
+     "sleeve_turnover_total": 149.6,
      "sleeve_gross_cagr": 0.0179,
-     "sleeve_cagr_1bp": 0.0726,
+     "sleeve_cagr_1bp": 0.0725,
      "sleeve_sharpe_1bp": 1.041,
      "cost_rows": [
       {
        "cost_per_side_bp": 1.0,
-       "turnover_total": 149.5,
-       "blend_cagr": 0.0726,
+       "turnover_total": 149.6,
+       "blend_cagr": 0.0725,
        "blend_sharpe": 1.041,
        "equal_risk_cagr": 0.1016,
-       "equal_risk_delta_cagr_pp": 0.44,
+       "equal_risk_delta_cagr_pp": 0.43,
        "equal_risk_delta_maxdd_pp": 1.58
       },
       {
        "cost_per_side_bp": 3.0,
-       "turnover_total": 149.5,
-       "blend_cagr": 0.0718,
+       "turnover_total": 149.6,
+       "blend_cagr": 0.0717,
        "blend_sharpe": 1.031,
-       "equal_risk_cagr": 0.1005,
-       "equal_risk_delta_cagr_pp": 0.33,
+       "equal_risk_cagr": 0.1004,
+       "equal_risk_delta_cagr_pp": 0.31,
        "equal_risk_delta_maxdd_pp": 1.54
       },
       {
        "cost_per_side_bp": 5.0,
-       "turnover_total": 149.5,
-       "blend_cagr": 0.071,
+       "turnover_total": 149.6,
+       "blend_cagr": 0.0709,
        "blend_sharpe": 1.02,
        "equal_risk_cagr": 0.0993,
-       "equal_risk_delta_cagr_pp": 0.21,
+       "equal_risk_delta_cagr_pp": 0.2,
        "equal_risk_delta_maxdd_pp": 1.51
       },
       {
        "cost_per_side_bp": 10.0,
-       "turnover_total": 149.5,
+       "turnover_total": 149.6,
        "blend_cagr": 0.069,
        "blend_sharpe": 0.993,
        "equal_risk_cagr": 0.0965,
-       "equal_risk_delta_cagr_pp": -0.07,
+       "equal_risk_delta_cagr_pp": -0.08,
        "equal_risk_delta_maxdd_pp": 1.42
       }
      ],
      "breakeven_bp": 5.0,
      "flip_cut_pct": 69.2,
      "turnover_cut_pct": 76.6,
-     "gross_give_up_pp": -0.35,
+     "gross_give_up_pp": -0.34,
      "sharpe_delta_vs_base_1bp": -0.026,
      "beats_base_at_3bp_or_worse": true
     },
@@ -517,8 +517,8 @@
       "theta": 0.04,
       "k": null
      },
-     "flips_total": 181,
-     "flips_per_year": 9.9,
+     "flips_total": 182,
+     "flips_per_year": 10.0,
      "entries_total": 45,
      "exits_total": 35,
      "mean_abs_weight": 0.297,
@@ -532,8 +532,8 @@
        "turnover_total": 124.9,
        "blend_cagr": 0.0602,
        "blend_sharpe": 0.877,
-       "equal_risk_cagr": 0.084,
-       "equal_risk_delta_cagr_pp": -1.32,
+       "equal_risk_cagr": 0.0839,
+       "equal_risk_delta_cagr_pp": -1.34,
        "equal_risk_delta_maxdd_pp": 0.71
       },
       {
@@ -542,16 +542,16 @@
        "blend_cagr": 0.0596,
        "blend_sharpe": 0.868,
        "equal_risk_cagr": 0.083,
-       "equal_risk_delta_cagr_pp": -1.42,
+       "equal_risk_delta_cagr_pp": -1.43,
        "equal_risk_delta_maxdd_pp": 0.68
       },
       {
        "cost_per_side_bp": 5.0,
        "turnover_total": 124.9,
-       "blend_cagr": 0.059,
+       "blend_cagr": 0.0589,
        "blend_sharpe": 0.859,
        "equal_risk_cagr": 0.0821,
-       "equal_risk_delta_cagr_pp": -1.51,
+       "equal_risk_delta_cagr_pp": -1.52,
        "equal_risk_delta_maxdd_pp": 0.65
       },
       {
@@ -560,14 +560,14 @@
        "blend_cagr": 0.0573,
        "blend_sharpe": 0.837,
        "equal_risk_cagr": 0.0798,
-       "equal_risk_delta_cagr_pp": -1.74,
+       "equal_risk_delta_cagr_pp": -1.75,
        "equal_risk_delta_maxdd_pp": 0.57
       }
      ],
      "breakeven_bp": null,
-     "flip_cut_pct": 79.9,
+     "flip_cut_pct": 79.8,
      "turnover_cut_pct": 80.5,
-     "gross_give_up_pp": -1.99,
+     "gross_give_up_pp": -1.98,
      "sharpe_delta_vs_base_1bp": -0.19,
      "beats_base_at_3bp_or_worse": false
     },
@@ -579,22 +579,22 @@
       "theta": null,
       "k": 3
      },
-     "flips_total": 356,
+     "flips_total": 357,
      "flips_per_year": 19.5,
      "entries_total": 45,
      "exits_total": 35,
      "mean_abs_weight": 0.297,
      "sleeve_turnover_total": 272.8,
      "sleeve_gross_cagr": 0.0132,
-     "sleeve_cagr_1bp": 0.0672,
+     "sleeve_cagr_1bp": 0.0673,
      "sleeve_sharpe_1bp": 0.948,
      "cost_rows": [
       {
        "cost_per_side_bp": 1.0,
        "turnover_total": 272.8,
-       "blend_cagr": 0.0672,
+       "blend_cagr": 0.0673,
        "blend_sharpe": 0.948,
-       "equal_risk_cagr": 0.0916,
+       "equal_risk_cagr": 0.0917,
        "equal_risk_delta_cagr_pp": -0.56,
        "equal_risk_delta_maxdd_pp": 0.46
       },
@@ -604,7 +604,7 @@
        "blend_cagr": 0.0655,
        "blend_sharpe": 0.926,
        "equal_risk_cagr": 0.0892,
-       "equal_risk_delta_cagr_pp": -0.8,
+       "equal_risk_delta_cagr_pp": -0.81,
        "equal_risk_delta_maxdd_pp": 0.43
       },
       {
@@ -613,7 +613,7 @@
        "blend_cagr": 0.0638,
        "blend_sharpe": 0.903,
        "equal_risk_cagr": 0.0868,
-       "equal_risk_delta_cagr_pp": -1.04,
+       "equal_risk_delta_cagr_pp": -1.05,
        "equal_risk_delta_maxdd_pp": 0.38
       },
       {
@@ -622,14 +622,14 @@
        "blend_cagr": 0.0595,
        "blend_sharpe": 0.846,
        "equal_risk_cagr": 0.0808,
-       "equal_risk_delta_cagr_pp": -1.64,
+       "equal_risk_delta_cagr_pp": -1.65,
        "equal_risk_delta_maxdd_pp": -0.23
       }
      ],
      "breakeven_bp": null,
      "flip_cut_pct": 60.5,
      "turnover_cut_pct": 57.3,
-     "gross_give_up_pp": -0.82,
+     "gross_give_up_pp": -0.81,
      "sharpe_delta_vs_base_1bp": -0.119,
      "beats_base_at_3bp_or_worse": false
     },
@@ -657,7 +657,7 @@
        "blend_cagr": 0.0725,
        "blend_sharpe": 1.015,
        "equal_risk_cagr": 0.0988,
-       "equal_risk_delta_cagr_pp": 0.16,
+       "equal_risk_delta_cagr_pp": 0.15,
        "equal_risk_delta_maxdd_pp": 1.12
       },
       {
@@ -666,7 +666,7 @@
        "blend_cagr": 0.0709,
        "blend_sharpe": 0.995,
        "equal_risk_cagr": 0.0966,
-       "equal_risk_delta_cagr_pp": -0.06,
+       "equal_risk_delta_cagr_pp": -0.07,
        "equal_risk_delta_maxdd_pp": 1.1
       },
       {
@@ -675,7 +675,7 @@
        "blend_cagr": 0.0693,
        "blend_sharpe": 0.974,
        "equal_risk_cagr": 0.0944,
-       "equal_risk_delta_cagr_pp": -0.28,
+       "equal_risk_delta_cagr_pp": -0.29,
        "equal_risk_delta_maxdd_pp": 1.07
       },
       {
@@ -684,14 +684,14 @@
        "blend_cagr": 0.0654,
        "blend_sharpe": 0.923,
        "equal_risk_cagr": 0.0889,
-       "equal_risk_delta_cagr_pp": -0.83,
+       "equal_risk_delta_cagr_pp": -0.84,
        "equal_risk_delta_maxdd_pp": 0.95
       }
      ],
      "breakeven_bp": 1.0,
-     "flip_cut_pct": 71.6,
+     "flip_cut_pct": 71.7,
      "turnover_cut_pct": 63.1,
-     "gross_give_up_pp": -0.73,
+     "gross_give_up_pp": -0.72,
      "sharpe_delta_vs_base_1bp": -0.052,
      "beats_base_at_3bp_or_worse": false
     }
