@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-03T19:04:36",
+ "as_of": "2026-12-04T00:30:55",
  "calendar": {
   "path": "data/exchange_calendar.csv",
   "refresh": {
@@ -23,31 +23,30 @@
   "2026-11-27": 1.0,
   "2026-11-30": 1.0,
   "2026-12-01": 1.0,
-  "2026-12-02": 0.9977,
-  "2026-12-03": 0.0279
+  "2026-12-02": 0.9988,
+  "2026-12-03": 0.9971
  },
- "detail": "2026-12-03 is an official trading day; the market closed 3.6h ago and no bar has been published to this panel yet; 5 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sh563280 (no_trade; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
+ "detail": "the maintained panel covers every official trading day it should by now; 5 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sh563280 (source_ended; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
  "expected_last_official_day": "2026-12-03",
  "forward_impact": {
   "blocked": true,
-  "ledger_last_bar": "2026-12-02",
+  "ledger_last_bar": "2026-12-03",
   "note": "one mark per new panel bar; a lagging feed pauses accrual without any error"
  },
  "machine": "bm-c",
- "missing_official_days": [
-  "2026-12-03"
- ],
+ "missing_official_days": [],
  "note": "Descriptive face. The calendar is the independent reference; the panel is ours. source_lag is a publication delay (self-heals), panel_gap is a stopped feed (needs a human/lane owner).",
  "panel": {
   "active_floor": "2026-11-27",
   "cutoff_max": "2026-12-03",
   "cutoff_min": "2026-09-04",
-  "effective_cutoff": "2026-12-02",
+  "effective_cutoff": "2026-12-03",
   "lagging_active_sample": [
    "sh511670",
-   "sh511820",
    "sh511910",
-   "sh511920"
+   "sh511930",
+   "sh511980",
+   "sh512970"
   ],
   "n_active": 1720,
   "n_stale_cohort": 5,
@@ -69,7 +68,7 @@
     "tail_bar": "2026-11-12"
    },
    {
-    "reason": "no_trade",
+    "reason": "source_ended",
     "stem": "sh563280",
     "tail_bar": "2026-11-23"
    },
@@ -87,11 +86,11 @@
   "by_reason": {
    "declared_out_of_scope": 1,
    "no_trade": 5,
-   "source_ended": 3
+   "source_ended": 4
   },
-  "declared": 9,
+  "declared": 10,
   "error": null,
   "receipt": "results/etf_wide_update_status.json"
  },
- "verdict": "source_lag"
+ "verdict": "in_sync"
 }
