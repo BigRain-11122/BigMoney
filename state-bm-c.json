@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把「这本 11.5% 是不是只靠现存基金/少数几只票」量清楚，并把这个面接上链",
-  "最近实物": "scripts/etf_book_universe_birth.py + results/etf_book_universe_birth.json + research/ETF-BOOK-UNIVERSE-BIRTH.md + 链腿 etf_book_universe_birth（2026-12-04 05:50）",
-  "下个里程碑": "全量冒烟收口（r2445 已起跑）+ 余下 456 腿链片跑完（≤48h）"
+  "当前活": "把唯一能赚钱的书卡住的那道门（Y4 top2 0.707 vs 0.70）翻译到十二个月界上读一遍",
+  "最近实物": "scripts/etf_book_year_boundary.py + results/etf_book_year_boundary.json + research/ETF-BOOK-YEAR-BOUNDARY.md + qa/year-boundary-r2447.md（2026-12-04 07:2x）",
+  "下个里程碑": "链片收口后把 f_book_year_boundary 挂进 s6_chain_bmc（≤48h）+ 全量冒烟复核"
  },
  "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
  "activity": "r2431 bench cell answer truth",
- "activity_now": "r2445 宇宙出生面：只买 2020 年已在市的 192 只基金年化 12.09%（比全池 +0.61pp），新上市那一半单跑 7.64%/回撤 -17.8%，禁掉最常被选中的三只只少 0.65pp（占选票 16.7%）——11.5% 不靠新菜单也不靠少数几只票",
- "activity_now_round": 2445,
+ "activity_now": "r2447 年份边界翻译：同一条日曲线按十二个月界切开，10/12 个界过 Y4 线（中位 0.626），只有 10 月界 +0.30pp 与 12 月界 +0.70pp 越线 → 判词 THE_LINE_READS_THE_CALENDAR；H0 用自建 12 月界面复现已发布 0.707 逐位相等",
+ "activity_now_round": 2447,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 1,
@@ -44,10 +44,11 @@
   "workers": 6
  },
  "artifacts": {
-  "audit_face": "results/capacity_caveat_drift_audit.json",
-  "audit_script": "scripts/capacity_caveat_drift_audit.py",
-  "research": "research/CAPACITY_CAVEAT_DRIFT.md",
-  "contended_shell": "results/_repo_write_contention.bm-c.json"
+  "face": "results/etf_book_year_boundary.json",
+  "script": "scripts/etf_book_year_boundary.py",
+  "research": "research/ETF-BOOK-YEAR-BOUNDARY.md",
+  "qa": "qa/year-boundary-r2447.md",
+  "s6_progress": "results/_s6chain_progress.bm-c.jsonl"
  },
  "attrition": "scan r2334: CLEAN (4 ledger files, healed rows historical) -> results/_attrition_guard_scan.json",
  "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
@@ -517,7 +518,7 @@
  "last_push": "cbdceca96b",
  "last_push_at": "2026-11-30T03:55:01+08:00",
  "last_pushed": true,
- "last_round": 2433,
+ "last_round": "r2446",
  "last_round_at": "2026-12-03T19:09:25+08:00",
  "last_round_at_legacy": "2026-10-19T15:34:21+08:00",
  "last_round_closed": 1941,
@@ -1984,7 +1985,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2446,
+ "round_no": 2447,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2799,11 +2800,11 @@
  "tasks_r2192": "Bigmoney-IterationLoop 上次 23:55:01 结果 -2147020576=0x80070020 共享冲突=上个实例持锁（进程面 23:40 与 23:56 两实例在活），非任务故障，下一轮勿当红；23:40 实例至 00:02 无新鲜产物写入，下一轮若仍无推进按停滞>20min 处置；本轮未注册未重启（D-20261116-12）；Bigmoney-LoopWatchdog 就绪",
  "timestamp": "2026-11-22T19:05:00+08:00",
  "total_ram_gb": 55.9,
- "ts": "2026-12-04T05:47:10+08:00",
+ "ts": "2026-12-04T07:25:00+08:00",
  "ts_epoch": 1794812499,
  "unverified": "full smoke not run this round; chain tail 274 legs pending",
  "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
- "updated": "2026-12-04T05:27:51+08:00",
+ "updated": "2026-12-04T07:25:00+08:00",
  "updated_at": "2026-12-02T21:23:52+08:00",
  "updated_by": "session r2330 (product, contention window)",
  "vcpu": 32,

@@ -6295,3 +6295,21 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 **记账**：attrition guard CLEAN（4 账本·3 处历史缩行 healed）；水位探针 py 11.2% / CPU 76% / astock_daily refresh 在飞 = insufficient_history（窗口首采，非低位）；饱和引擎 idle rc0；Bigmoney-IterationLoop 幂等 no-op（pin=0 正确）、LoopWatchdog 重注册但 S4U 仍「拒绝访问」（既有 backlog）、pre-commit / pre-push 爪重装。
 
 **未验证/未做（如实）**：S6 链本轮未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；本地未达 origin commit 数=0。
+
+### round 2447 — 2026-12-04 07:25 +08:00
+- watermark: py_cpu=4.0% / cpu_total=54.0% verdict=insufficient_history（window n=1）；本机唯一在飞批=S6 链片（pid 77088，逐腿串行单核）＋ astock_daily refresh 子进程，py 占比低属串行形态，非空转（local_batch=1）
+- 孤儿面=2（只报不收：pid 60676 陈 multiprocessing spawn、pid 70696 selfmedia 活体 305MB；ComfyUI 8188 驻留豁免；探针件 results/_orphan_face_probe.bm-c.json）
+- 同宿主竞争探针：REPO-WRITE-CONTENTION CLEAN rc=0（单宿主 pid=68232；证据 results/_repo_write_contention.bm-c.json）
+- 当前活：把唯一能赚钱的书卡住的那道门（Y4 top2 0.707 vs 线 0.70）翻译到十二个月界上读一遍
+- 最近实物：scripts/etf_book_year_boundary.py + results/etf_book_year_boundary.json + research/ETF-BOOK-YEAR-BOUNDARY.md + qa/year-boundary-r2447.md（07:2x）
+- 下个里程碑：链片收口后把 f_book_year_boundary 挂进 s6_chain_bmc + 全量冒烟复核（≤48h）
+- 做了什么：①新建 \scripts/etf_book_year_boundary.py\ —— 同一条日曲线（去债 ETF 复合·8% 波动目标，1,676 bar）按十二个月的月界各切一次，用**门自己的** year_metrics / TOP2_SHARE_MAX / partial 规则（import，不复制）算 top2_share；②判词开跑前冻结四档（fail_n 0 / 1-4 / 5-8 / 9-12）；③H0=自建 12 月界面必须复现已发布读数，否则不出判词；④把两种分母（含 partial / 仅整年）并排印出
+- 读数（**产品本体**）：12 月界（门用的）=0.7070 → FAIL **+0.70pp**；10 月界 0.7030 → FAIL +0.30pp；**其余 10 个界全过**（0.5511 6 月界 … 0.6970 11 月界），中位 0.6256 → 判词 **THE_LINE_READS_THE_CALENDAR**。白话：这本书不是被两年扛着，是被 12 月 31 日这个切法扛着——换任何一个月界，最好两年合计就掉到 55–69%
+- 明确不动的：冻结的门仍按日历年判、判决仍 CONDITIONAL；本面不重判规则（同 etf_book_year_gate_vote 立场：只定价，不改谁持有否决权）。仅整年口径越线 4 个界（1 月 0.8886/10 月 0.7397/11 月 0.7635/12 月 0.7169）——两种分母不同步，已并排印、不相加不平均
+- 验证证据：selftest **5/5**（十二条切法各自构成划分／月界严格递增／判别腿 同一段 +20/0/+20/0 在对齐历法读 **1.000** 而被半年界切半读 **0.503**／四档切在文档位置／空序列读 None 不读 0）；\--check\ rc0 = CHECK OK verdict=THE_LINE_READS_THE_CALENDAR fail_n=2/12 span=2020-01-03..2026-12-03 calendar=0.7070 line=0.70；H0 diff **0.000pp**；单次重放 54.5s
+- 冒烟：轮首 smoke_reuse_probe = SMOKE_FINISHED（833 腿 / 833 pass / 0 fail，06:55:25）→ 直接采信，本轮不起第二张
+- S6 链：上窗在飞片（r2444 语料）续跑到 **90/457**（resident_red=1：divlowvol_live_track_check rc3，属在飞片自己的面代差，未单独改）；本轮起链片（pid 77088，budget 1500s、max-legs 380，隐藏分离）在后台继续，产出由下一轮采信。**注意**：本工具只认空格形参数（\--max-legs 380\），\--max-legs=380\ 报 unknown argument，与 s6_chain_bmc 的 \=\ 语义相反（r2422 判例的镜像面）
+- S0.5：fleet/orders 119 件按 .md/无后缀双形比对 **零未回执**；集团 decisions.md 原生字节 250,586B / SHA-256 79e3083b… 与自持水位逐位相同 → 零新决策、零动作
+- S7：Bigmoney-IterationLoop 幂等 no-op（pin=0，下次 07:25）；Bigmoney-LoopWatchdog 在场（S4U 仍「拒绝访问」＝既有提权 backlog）；pre-commit / pre-push 两爪重装（LF 归一）；attrition guard CLEAN（4 账本、3 处历史缩行 healed）；方法论卡 +1（E-20261204-r2447 十二个月界翻译法）
+- 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 + QA 1 = 5（≤5 预算内）
+- 未做（如实）：①f_book_year_boundary **未挂链**——链片在飞，按 r1907 同树律不动共享链表，下一窗接；②全量冒烟未重跑（链片在飞会让面代差，必然红）；③pool_dualrun_reconcile 未跑（会 sync_face 写共享面）；④十二个月界不是 12 次独立试验（同一条曲线的十二种切法）
