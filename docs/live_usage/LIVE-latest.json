@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-03",
- "generated": "2026-12-03T21:52:59",
+ "generated": "2026-12-03T22:45:08",
  "market": {
   "state": "RED",
   "asof": "2026-12-03",
@@ -591,7 +591,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 82831.2
+    "last_append_age_min": 82883.3
    },
    {
     "family": "FUND-VALUE-P1",
@@ -599,7 +599,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 83675.7
+    "last_append_age_min": 83727.8
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -607,7 +607,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 80469.0
+    "last_append_age_min": 80521.1
    }
   ]
  },
@@ -695,7 +695,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-03T10:17:18",
+  "generated": "2026-12-03T22:32:26",
   "cutoff": "2026-12-02",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -729,15 +729,15 @@
   "lot": "TRADABLE_AT_1000000",
   "lot_bar": "2026-12-02",
   "lot_residual_pct": 0.1619,
-  "share_pct": 70.71,
+  "share_pct": 70.7,
   "line_pct": 70.0,
-  "delta_pp": -1.940241,
-  "delta_cny": -27865.11,
+  "delta_pp": -1.902979,
+  "delta_cny": -27329.96,
   "best_year": "2025",
   "lo_cny": 250000.0,
   "hi_cny": 4000000.0,
-  "delta_cny_lo": -6966.28,
-  "delta_cny_hi": -111460.42,
+  "delta_cny_lo": -6832.49,
+  "delta_cny_hi": -109319.86,
   "share_identical": true,
   "money_linear": true,
   "authority_name": "etf_book_wrapper_year_gate",
@@ -752,8 +752,8 @@
   "sentences": [
    "在 2026-12-02 这一档，同一张 ¥1,000,000 的单上挂着 3 个词，别把它们读成一件事：整手面在 2026-12-02 读 **TRADABLE_AT_1000000**（5 名各至少 1 手、残差 0.1619% NAV）——它数的是 100 份一手，不是许可；许可词见下一条，两本不同的书各说各的。",
    "许可词有两个，各属一本不同的书：这张票实际记的构造 **ticket_construction_plain_plus_overlay** 读 **ADMIT**（五项全过：Y1_positive_years_share、Y2_median_positive、Y3_worst_year、Y4_top2_share、C1_capacity）；被判的那本书 **nobond_vt08_adopted** 读 **UNADJUDICABLE_PHASE**，没过的是 Y4_top2_share（两年集中度 70.71% vs 线 70.00%）——两个词不是同一个测量的两种读法，票的词说「这张票能记」，书的词说「这本书的年份形状过不过线」。",
-   "本条要回答的是「改尺寸能不能换来许可」：从 250,000 到 4,000,000，两年份额恒为 70.71%（线 70.00%），到线的距离恒为 -1.94pp——换成本金只是同一段距离值不同的钱（-6,966 → -111,460），所以**缩放这张单不会让判词翻面**。",
-   "要翻面，改的是**年形状**不是本金：2025 那一年少 1.94pp，换成当时 100 万本金上就是 -27,865 元，top-2 才回到线下——这与「等几年再说」是两件事，也与「买小一点」是两件事。",
+   "本条要回答的是「改尺寸能不能换来许可」：从 250,000 到 4,000,000，两年份额恒为 70.70%（线 70.00%），到线的距离恒为 -1.90pp——换成本金只是同一段距离值不同的钱（-6,832 → -109,320），所以**缩放这张单不会让判词翻面**。",
+   "要翻面，改的是**年形状**不是本金：2025 那一年少 1.90pp，换成当时 100 万本金上就是 -27,330 元，top-2 才回到线下——这与「等几年再说」是两件事，也与「买小一点」是两件事。",
    "哪张回执说话：**etf_book_wrapper_year_gate**（cutoff 2026-12-02），因为它读的是这张单所在的那一档；etf_book_partial_year_caliber 也留着，但它回答的是另一个问题（换口径会不会换词）——在三种口径下这本书都读 ADMIT，所以它没有资格把词改回 ADMIT。"
   ]
  },
@@ -1451,50 +1451,50 @@
  "etf_premium_choice": {
   "present": true,
   "verdict": "NO_PROVEN_SWAP_LEG",
-  "ticket": "results/etf_book_order/TICKET-2026-12-02.json",
-  "as_of": "2026-12-02",
+  "ticket": "results/etf_book_order/TICKET-2026-12-03.json",
+  "as_of": "2026-12-03",
   "threshold_pp": 3.0,
   "annual_giveup_cap_pp": 2.0,
   "nav_evidence": {
    "status": "ok",
-   "session": "2026-12-02",
+   "session": "2026-12-03",
    "face": "results/etf_nav/source_dating.json"
   },
   "stretched": [
    {
     "symbol": "159655",
-    "premium_pct": 8.707897,
-    "premium_cny": 7512.39,
-    "leg_score": 0.422988,
+    "premium_pct": 9.818468,
+    "premium_cny": 8460.71,
+    "leg_score": 0.312997,
     "verdict": "STRETCHED_ON_UNPROVEN_NAV",
     "premium_is_session_native": false,
     "nav_evidence": {
-     "status": "unproven",
+     "status": "prev-session",
      "board_position": "NO_DATA",
-     "sina_position": "UNDECIDABLE",
-     "sina_nav_date": "2026-12-02",
+     "sina_position": "PREV_SESSION",
+     "sina_nav_date": "2026-12-03",
      "board_nav": null,
-     "sina_nav": 1.7825,
+     "sina_nav": 1.7853,
      "days_beyond_session": null
     },
     "twin": "159502",
-    "twin_premium_pct": -0.6589268904926282,
-    "twin_score_gap": 0.12708555727899196,
-    "saving_cny_once": 8080.85,
-    "giveup_cny_per_window": 105.28,
-    "giveup_pp_per_year": 1.5377,
-    "breakeven_convergence_p": 0.013029,
-    "breakeven_tenure_windows": 76.753,
-    "breakeven_tenure_years": 6.0915,
-    "drop_to_cash_saving_cny": 7512.39
+    "twin_premium_pct": 1.846191465949376,
+    "twin_score_gap": 0.15618253393664253,
+    "saving_cny_once": 6869.82,
+    "giveup_cny_per_window": 129.24,
+    "giveup_pp_per_year": 1.8898,
+    "breakeven_convergence_p": 0.018813,
+    "breakeven_tenure_windows": 53.155,
+    "breakeven_tenure_years": 4.2187,
+    "drop_to_cash_saving_cny": 8460.71
    }
   ],
   "n_stretched": 1,
   "mean_tenure_windows": 1.5789,
   "median_tenure_windows": 1.0,
   "share_one_window": 0.7895,
-  "best_saving_cny": 8080.85,
-  "best_giveup_cny_per_window": 105.28
+  "best_saving_cny": 8460.71,
+  "best_giveup_cny_per_window": 129.24
  },
  "etf_premium_gate": {
   "present": true,
@@ -1549,23 +1549,23 @@
  },
  "etf_capacity": {
   "present": true,
-  "session": "2026-12-02",
-  "evidence_cutoff": "2026-12-02",
+  "session": "2026-12-03",
+  "evidence_cutoff": "2026-12-03",
   "verdict": "ABOVE_LINE_EVERY_SESSION",
   "line_pct": 1.0,
   "lens_cny": 1000000.0,
   "lens_tag": "1M",
   "per_name_cny": 200000.0,
-  "reading_today_pct": 0.2137,
+  "reading_today_pct": 0.2157,
   "binding_today": "510980",
   "n_sessions": 60,
   "n_passes": 60,
   "n_unmeasurable": 0,
-  "capital_at_line_cny": 4678791.78,
-  "capital_median_cny": 4883938.62,
+  "capital_at_line_cny": 4635510.54,
+  "capital_median_cny": 4801283.68,
   "capital_min_cny": 4012489.16,
-  "gap_to_lens_cny": -3678791.78,
-  "sentence": "同一笔单子（1,000,000 元、5 个名字等权），最近 60 个交易日里有 60 天过线、0 天不过线。今天这一行是 0.2137%（最弱的是 510980），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 4,678,792 元，离 1,000,000 元差 -3,678,792 元。这段窗里读数从 0.1073% 到 0.2492%，今天落在中间。按这段窗的中位算，上限是 4,883,939 元；按最差的一天算，只有 4,012,489 元——「装不下 100 万」这句要换成「平常装得下多少」。",
+  "gap_to_lens_cny": -3635510.54,
+  "sentence": "同一笔单子（1,000,000 元、5 个名字等权），最近 60 个交易日里有 60 天过线、0 天不过线。今天这一行是 0.2157%（最弱的是 510980），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 4,635,511 元，离 1,000,000 元差 -3,635,511 元。这段窗里读数从 0.1160% 到 0.2492%，今天落在中间。按这段窗的中位算，上限是 4,801,284 元；按最差的一天算，只有 4,012,489 元——「装不下 100 万」这句要换成「平常装得下多少」。",
   "caveats": [
    "这笔单子固定成今天的选票、等权：量的是尺子的余量，不是「重新选票后那些天会填成什么样」",
    "成交额用的是闸自己的口径（收盘价×成交量、中位再取中位），不是成交明细：它是估计值而且是阶梯状的，所以读数一格一格跳",
@@ -1577,18 +1577,18 @@
  "etf_capacity_at_size": {
   "present": true,
   "verdict": "ADMIT_AT_THIS_SIZE",
-  "reading_pct": 0.3621,
+  "reading_pct": 0.3715,
   "binding": "159519",
   "line_pct": 1.0,
-  "spent_cny": 431313.7,
-  "headroom_cny": 1191118.14,
-  "headroom_multiple": 2.7616051541636826,
+  "spent_cny": 431155.4,
+  "headroom_cny": 1160645.38,
+  "headroom_multiple": 2.6919421197354683,
   "n_names": 5,
   "n_measurable": 5,
   "unmeasurable": [],
-  "bar": "2026-12-02",
-  "panel_bar": "2026-12-02",
-  "ticket_file": "results/etf_book_order/TICKET-2026-12-02.json",
+  "bar": "2026-12-03",
+  "panel_bar": "2026-12-03",
+  "ticket_file": "results/etf_book_order/TICKET-2026-12-03.json",
   "name_set": {
    "same_book": false,
    "n_overlap": 2,
@@ -1603,13 +1603,13 @@
     "513500"
    ]
   },
-  "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159519 占它自己成交额的 0.3621%，闸线 1.00% → **过线**。注意：准入面印的 0.2137% 是**另一组名字**量的（只有 2 个重合，它量的是 510210、510980、513500），两个数不是同一把尺子上的同一件事。",
+  "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159519 占它自己成交额的 0.3715%，闸线 1.00% → **过线**。注意：准入面印的 0.2157% 是**另一组名字**量的（只有 2 个重合，它量的是 510210、510980、513500），两个数不是同一把尺子上的同一件事。",
   "caveats": [
    "成交额用的是闸自己的口径（收盘价×成交量，中位再取中位），是估计值而且是阶梯状的",
    "「1% ADV」是闸选的线，不是量出来的线；换线，每个数按同一比例移动",
    "这里量的是「这张单能不能从这个市场的成交额里过」，不是「下单后价格会被推到哪」：冲击成本是另一条腿（既有回测里按 8bp/边记）",
    "「装得下」不等于「免费」：pricing.money 一行给出这张单自己的双边成本（费率单源 knowledge.cost_spec，禁手抄）",
-   "放大倍数 x2.7616 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
+   "放大倍数 x2.6919 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
   ]
  },
  "etf_punctuality": {
@@ -1622,46 +1622,46 @@
    {
     "k": 1,
     "cost_cny": 1784.15,
-    "t": -4.555624751641269,
+    "t": -4.555624751641279,
     "share_late_helps": 0.40714285714285714,
     "separable": true
    },
    {
     "k": 2,
     "cost_cny": 2572.46,
-    "t": -4.743721371205313,
+    "t": -4.743721371205309,
     "share_late_helps": 0.4119047619047619,
     "separable": true
    },
    {
     "k": 3,
     "cost_cny": 2811.61,
-    "t": -4.1853405307980305,
+    "t": -4.185340530798013,
     "share_late_helps": 0.42857142857142855,
     "separable": true
    },
    {
     "k": 5,
     "cost_cny": 4026.6,
-    "t": -4.3284950663007455,
+    "t": -4.3284950663007535,
     "share_late_helps": 0.4166666666666667,
     "separable": true
    },
    {
     "k": 10,
     "cost_cny": 3862.71,
-    "t": -2.2249528876380222,
+    "t": -2.224952887638015,
     "share_late_helps": 0.44761904761904764,
     "separable": true
    }
   ],
   "one_open_late": {
    "median_cny": -1113.0047813069873,
-   "mean_cny": -1784.1502247314645,
-   "t": -4.555624751641269,
+   "mean_cny": -1784.150224731468,
+   "t": -4.555624751641279,
    "share_late_helps": 0.40714285714285714
   },
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "capital_cny": 1000000.0,
   "sentence": "nothing is owed today (the ticket orders k under its own permission), so the baseline is 'do nothing'. doing it today is the cheapest rung of the ladder (every wait is more expensive); across k=1..10 the waits span +1784 .. +4027 CNY vs today. One open late is worth -1,113 CNY of NAV on the median sheet with waiting helping on 41% of them (t=-4.56), so the mean is priced but a single sheet is still a coin flip.",
   "file": "results/etf_book_do_or_wait.json"
@@ -1669,75 +1669,75 @@
  "etf_open_gap": {
   "present": true,
   "verdict": "OVERNIGHT_BAND_DWARFS_THE_FEE",
-  "evidence_cutoff": "2026-12-02",
-  "ticket": "TICKET-2026-12-02.json",
+  "evidence_cutoff": "2026-12-03",
+  "ticket": "TICKET-2026-12-03.json",
   "n_names": 5,
-  "traded_amount_cny": 431313.7,
+  "traded_amount_cny": 431155.4,
   "recent_sessions": 250,
   "recent": {
    "n": 1250,
    "median": 0.0,
-   "mean": -0.00021647847331946854,
-   "p20": -0.0030447641020082683,
+   "mean": -0.00016802383899698655,
+   "p20": -0.002969125335594169,
    "p80": 0.0025087908688597345,
-   "share_positive": 0.392,
+   "share_positive": 0.3944,
    "median_bp": 0.0,
-   "mean_bp": -2.1648,
-   "p20_bp": -30.4476,
+   "mean_bp": -1.6802,
+   "p20_bp": -29.6913,
    "p80_bp": 25.0879
   },
   "all_history": {
-   "n": 6572,
+   "n": 6577,
    "median": 0.0,
-   "mean": -3.897662296808987e-05,
-   "p20": -0.0027777777777778564,
-   "p80": 0.0023183929270885533,
-   "share_positive": 0.3653377967133293,
+   "mean": -3.848535557511716e-05,
+   "p20": -0.002777469307174996,
+   "p80": 0.002316512889761313,
+   "share_positive": 0.36551619279306674,
    "median_bp": 0.0,
-   "mean_bp": -0.3898,
-   "p20_bp": -27.7778,
-   "p80_bp": 23.1839
+   "mean_bp": -0.3849,
+   "p20_bp": -27.7747,
+   "p80_bp": 23.1651
   },
   "money": {
    "median_cny": 0.0,
-   "band_cny": 2395.32,
+   "band_cny": 2361.83,
    "basis": "recent caliber (median) and the p20..p80 band, scaled by the ticket's own traded amount -- same ruler, no second estimator"
   },
-  "band_ratio_vs_fee": 3.471,
-  "fee_double_sided_cny": 690.1,
+  "band_ratio_vs_fee": 3.4237,
+  "fee_double_sided_cny": 689.85,
   "names": [
    {
     "symbol": "510760",
     "panel": "data/daily/sh510760.csv",
     "readable": true,
     "panel_first": "2020-09-09",
-    "panel_last": "2026-12-02",
-    "n_sessions": 1508,
+    "panel_last": "2026-12-03",
+    "n_sessions": 1509,
     "n_flips": 0,
     "n_undefined": 0,
     "calibers": {
      "recent": {
       "n": 250,
       "median": -0.0007933390984948829,
-      "mean": -0.001349352563492106,
-      "p20": -0.0037565825056405933,
+      "mean": -0.0013302008590945,
+      "p20": -0.0037537537537538634,
       "p80": 0.0007854288634886243,
       "share_positive": 0.256,
       "median_bp": -7.9334,
-      "mean_bp": -13.4935,
-      "p20_bp": -37.5658,
+      "mean_bp": -13.302,
+      "p20_bp": -37.5375,
       "p80_bp": 7.8543
      },
      "all_history": {
-      "n": 1508,
+      "n": 1509,
       "median": -0.000946073793755775,
-      "mean": -0.0011157727662394973,
-      "p20": -0.0029429082722392196,
+      "mean": -0.001116067999827016,
+      "p20": -0.002942331005022258,
       "p80": 0.0,
-      "share_positive": 0.1903183023872679,
+      "share_positive": 0.1901921802518224,
       "median_bp": -9.4607,
-      "mean_bp": -11.1577,
-      "p20_bp": -29.4291,
+      "mean_bp": -11.1607,
+      "p20_bp": -29.4233,
       "p80_bp": 0.0
      }
     }
@@ -1747,34 +1747,34 @@
     "panel": "data/daily/sh512040.csv",
     "readable": true,
     "panel_first": "2018-11-29",
-    "panel_last": "2026-12-02",
-    "n_sessions": 1939,
+    "panel_last": "2026-12-03",
+    "n_sessions": 1940,
     "n_flips": 1,
     "n_undefined": 2,
     "calibers": {
      "recent": {
       "n": 250,
       "median": 0.0,
-      "mean": -0.0007539709928800256,
-      "p20": -0.0025835592227714923,
+      "mean": -0.0007222249611339944,
+      "p20": -0.0025549895496296713,
       "p80": 0.0010422518617286274,
       "share_positive": 0.3,
       "median_bp": 0.0,
-      "mean_bp": -7.5397,
-      "p20_bp": -25.8356,
+      "mean_bp": -7.2222,
+      "p20_bp": -25.5499,
       "p80_bp": 10.4225
      },
      "all_history": {
-      "n": 1939,
+      "n": 1940,
       "median": 0.0,
-      "mean": -0.0005830786481949207,
-      "p20": -0.0026075626684984197,
-      "p80": 0.001204096539528177,
-      "share_positive": 0.31614234141309955,
+      "mean": -0.0005827780921906965,
+      "p20": -0.002606995930252731,
+      "p80": 0.0012033711801670234,
+      "share_positive": 0.31597938144329896,
       "median_bp": 0.0,
-      "mean_bp": -5.8308,
-      "p20_bp": -26.0756,
-      "p80_bp": 12.041
+      "mean_bp": -5.8278,
+      "p20_bp": -26.07,
+      "p80_bp": 12.0337
      }
     }
    },
@@ -1783,34 +1783,34 @@
     "panel": "data/daily/sz159655.csv",
     "readable": true,
     "panel_first": "2022-10-25",
-    "panel_last": "2026-12-02",
-    "n_sessions": 996,
+    "panel_last": "2026-12-03",
+    "n_sessions": 997,
     "n_flips": 0,
     "n_undefined": 0,
     "calibers": {
      "recent": {
       "n": 250,
-      "median": 0.0005345474503000158,
-      "mean": 0.00035678853598556027,
-      "p20": -0.005110371075743901,
+      "median": 0.0005417132400173941,
+      "mean": 0.0005105485752019177,
+      "p20": -0.0050039276980771595,
       "p80": 0.005477595871849155,
-      "share_positive": 0.52,
-      "median_bp": 5.3455,
-      "mean_bp": 3.5679,
-      "p20_bp": -51.1037,
+      "share_positive": 0.524,
+      "median_bp": 5.4171,
+      "mean_bp": 5.1055,
+      "p20_bp": -50.0393,
       "p80_bp": 54.776
      },
      "all_history": {
-      "n": 996,
+      "n": 997,
       "median": 0.0,
-      "mean": 0.00046332339706049247,
-      "p20": -0.004424778761061954,
-      "p80": 0.006076388888889062,
-      "share_positive": 0.4979919678714859,
+      "mean": 0.00046389806710361316,
+      "p20": -0.004424778761061931,
+      "p80": 0.006067383728722845,
+      "share_positive": 0.49849548645937813,
       "median_bp": 0.0,
-      "mean_bp": 4.6332,
+      "mean_bp": 4.639,
       "p20_bp": -44.2478,
-      "p80_bp": 60.7639
+      "p80_bp": 60.6738
      }
     }
    },
@@ -1819,34 +1819,34 @@
     "panel": "data/daily/sh513690.csv",
     "readable": true,
     "panel_first": "2021-05-20",
-    "panel_last": "2026-12-02",
-    "n_sessions": 1343,
+    "panel_last": "2026-12-03",
+    "n_sessions": 1344,
     "n_flips": 0,
     "n_undefined": 0,
     "calibers": {
      "recent": {
       "n": 250,
       "median": 0.0,
-      "mean": 0.00031085590734427715,
-      "p20": -0.0018321739422656913,
+      "mean": 0.0003391583313681186,
+      "p20": -0.0018274875809122016,
       "p80": 0.002658634702427598,
-      "share_positive": 0.468,
+      "share_positive": 0.472,
       "median_bp": 0.0,
-      "mean_bp": 3.1086,
-      "p20_bp": -18.3217,
+      "mean_bp": 3.3916,
+      "p20_bp": -18.2749,
       "p80_bp": 26.5863
      },
      "all_history": {
-      "n": 1343,
+      "n": 1344,
       "median": 0.0,
-      "mean": 0.0008829824222732714,
-      "p20": -0.0018646342257833122,
-      "p80": 0.0030915094439784244,
-      "share_positive": 0.47282204020848845,
+      "mean": 0.0008836636564464902,
+      "p20": -0.0018632445226152148,
+      "p80": 0.0030908724133903226,
+      "share_positive": 0.4732142857142857,
       "median_bp": 0.0,
-      "mean_bp": 8.8298,
-      "p20_bp": -18.6463,
-      "p80_bp": 30.9151
+      "mean_bp": 8.8366,
+      "p20_bp": -18.6324,
+      "p80_bp": 30.9087
      }
     }
    },
@@ -1855,40 +1855,40 @@
     "panel": "data/daily/sz159519.csv",
     "readable": true,
     "panel_first": "2023-08-31",
-    "panel_last": "2026-12-02",
-    "n_sessions": 786,
+    "panel_last": "2026-12-03",
+    "n_sessions": 787,
     "n_flips": 0,
     "n_undefined": 0,
     "calibers": {
      "recent": {
       "n": 250,
       "median": 0.0,
-      "mean": 0.0003532867464449514,
+      "mean": 0.0003625997186735255,
       "p20": -0.002430189416129667,
       "p80": 0.0028568705864568506,
-      "share_positive": 0.416,
+      "share_positive": 0.42,
       "median_bp": 0.0,
-      "mean_bp": 3.5329,
+      "mean_bp": 3.626,
       "p20_bp": -24.3019,
       "p80_bp": 28.5687
      },
      "all_history": {
-      "n": 786,
+      "n": 787,
       "median": 0.0,
-      "mean": 0.0011573854549714662,
+      "mean": 0.0011581545105527158,
       "p20": -0.0024875621890547706,
-      "p80": 0.003948667324777944,
-      "share_positive": 0.4707379134860051,
+      "p80": 0.003946335434625504,
+      "share_positive": 0.4714104193138501,
       "median_bp": 0.0,
-      "mean_bp": 11.5739,
+      "mean_bp": 11.5815,
       "p20_bp": -24.8756,
-      "p80_bp": 39.4867
+      "p80_bp": 39.4634
      }
     }
    }
   ],
   "missing": [],
-  "sentence": "这张单按 2026-12-02 的收盘价定价，成交在下一交易日开盘。这 5 只票近 250 个交易日（每只各自最近的一窗）的隔夜跳空中位 +0.0bp、中间六成落 -30.4..+25.1bp；按本单 431,314 元建仓，这条带值 2,395 元，而整张单的双边成本是 690 元。",
+  "sentence": "这张单按 2026-12-03 的收盘价定价，成交在下一交易日开盘。这 5 只票近 250 个交易日（每只各自最近的一窗）的隔夜跳空中位 +0.0bp、中间六成落 -29.7..+25.1bp；按本单 431,155 元建仓，这条带值 2,362 元，而整张单的双边成本是 690 元。",
   "caveats": [
    "跳空不是成本：它同时把敞口 k 按同一比例搬家，没有付给任何人，不能与手续费相加",
    "两个口径（最近 250 个交易日 / 全史）都印，不平均：一个是这本书现在的价环境，一个是它见过的全部",

@@ -2,18 +2,18 @@
  "artifact": "etf_book_capacity_at_size",
  "face": "results/etf_book_capacity_at_size.json",
  "script": "scripts/etf_book_capacity_at_size.py",
- "ticket_file": "results/etf_book_order/TICKET-2026-12-02.json",
- "ticket_stem": "2026-12-02",
- "bar": "2026-12-02",
- "panel_bar": "2026-12-02",
- "evidence_cutoff": "2026-12-02",
+ "ticket_file": "results/etf_book_order/TICKET-2026-12-03.json",
+ "ticket_stem": "2026-12-03",
+ "bar": "2026-12-03",
+ "panel_bar": "2026-12-03",
+ "evidence_cutoff": "2026-12-03",
  "book_weight": 0.431646,
- "cash_cny": 568686.3,
+ "cash_cny": 568844.6,
  "published": {
   "lens": "1M",
   "capital_cny": 1000000.0,
   "per_name_cny": 200000.0,
-  "impact_pct_of_adv": 0.2137
+  "impact_pct_of_adv": 0.2157
  },
  "criteria": {
   "line_pct": 1.0,
@@ -25,10 +25,10 @@
  "rows": [
   {
    "sym": "510760",
-   "amount_cny": 86211.3,
-   "lots": 673,
+   "amount_cny": 86265.0,
+   "lots": 675,
    "adv_cny": 585475864.33,
-   "share": 0.00014724996409214662
+   "share": 0.00014734168435470788
   },
   {
    "sym": "512040",
@@ -39,37 +39,37 @@
   },
   {
    "sym": "159655",
-   "amount_cny": 86271.0,
-   "lots": 447,
-   "adv_cny": 210764291.89,
-   "share": 0.00040932455506582205
+   "amount_cny": 86171.4,
+   "lots": 441,
+   "adv_cny": 214446755.11,
+   "share": 0.00040183121426576985
   },
   {
    "sym": "513690",
-   "amount_cny": 86291.2,
-   "lots": 776,
+   "amount_cny": 86280.2,
+   "lots": 778,
    "adv_cny": 98585557.15,
-   "share": 0.0008752925123576277
+   "share": 0.000875180934147614
   },
   {
    "sym": "159519",
-   "amount_cny": 86291.4,
-   "lots": 507,
-   "adv_cny": 23830277.5,
-   "share": 0.0036210824653636533
+   "amount_cny": 86190.0,
+   "lots": 510,
+   "adv_cny": 23201849.13,
+   "share": 0.0037147901237929216
   }
  ],
  "summary": {
   "n_names": 5,
   "n_measurable": 5,
   "line_pct": 1.0,
-  "spent_cny": 431313.7,
-  "reading_pct": 0.3621,
+  "spent_cny": 431155.4,
+  "reading_pct": 0.3715,
   "binding": "159519",
-  "headroom_cny_at_line": 1191118.14,
+  "headroom_cny_at_line": 1160645.38,
   "verdict": "ADMIT_AT_THIS_SIZE",
-  "binding_amount_cny": 86291.4,
-  "headroom_multiple": 2.7616051541636826,
+  "binding_amount_cny": 86190.0,
+  "headroom_multiple": 2.6919421197354683,
   "unmeasurable": [],
   "rejected_amounts": []
  },
@@ -93,32 +93,32 @@
   "cost_per_side_bp": 13.041,
   "sell_side_bp": 13.041,
   "money": {
-   "spent_cny": 431313.7,
-   "entry_cost_cny": 562.48,
-   "exit_cost_cny": 562.48,
-   "round_trip_cost_cny": 1124.95,
+   "spent_cny": 431155.4,
+   "entry_cost_cny": 562.27,
+   "exit_cost_cny": 562.27,
+   "round_trip_cost_cny": 1124.54,
    "round_trip_cost_pct_of_order": 0.2608
   }
  },
- "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159519 占它自己成交额的 0.3621%，闸线 1.00% → **过线**。注意：准入面印的 0.2137% 是**另一组名字**量的（只有 2 个重合，它量的是 510210、510980、513500），两个数不是同一把尺子上的同一件事。",
+ "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159519 占它自己成交额的 0.3715%，闸线 1.00% → **过线**。注意：准入面印的 0.2157% 是**另一组名字**量的（只有 2 个重合，它量的是 510210、510980、513500），两个数不是同一把尺子上的同一件事。",
  "caveats": [
   "成交额用的是闸自己的口径（收盘价×成交量，中位再取中位），是估计值而且是阶梯状的",
   "「1% ADV」是闸选的线，不是量出来的线；换线，每个数按同一比例移动",
   "这里量的是「这张单能不能从这个市场的成交额里过」，不是「下单后价格会被推到哪」：冲击成本是另一条腿（既有回测里按 8bp/边记）",
   "「装得下」不等于「免费」：pricing.money 一行给出这张单自己的双边成本（费率单源 knowledge.cost_spec，禁手抄）",
-  "放大倍数 x2.7616 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
+  "放大倍数 x2.6919 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
  ],
  "inputs": {
   "signature": {
    "daily_files": 1725,
-   "daily_bytes": 93838807,
-   "daily_newest_mtime_ns": 1796208083226263000,
+   "daily_bytes": 93935839,
+   "daily_newest_mtime_ns": 1796303182952085800,
    "daily_names_sha": "469d156b7e2bda77",
-   "ticket": "TICKET-2026-12-02.json",
-   "ticket_sha": "52db87617e87a8662d67f4fa21ee1570824636b9ce8ac6a3d53d7978744429e5",
-   "status_sha": "9166c0283d750bd18f84096b9318b133072c77ffee8e6b3faf9169975727fd96",
+   "ticket": "TICKET-2026-12-03.json",
+   "ticket_sha": "1bbbeab5cd88a2739eef51bca30091f036032545ba11617433a28450cbf61088",
+   "status_sha": "a4afef5cac8e2dfddcfc83f726717eec3499aa0f912e4f5cb8fa5bee42a98317",
    "script_sha": "e4f175619c4030d1ced347e74936fa3c5fc7db47adc78334446e699ce34e83e0"
   },
-  "key": "07329f96f1a57ccf81de51d38fc6dc62d5c1660b579b43d4e53dc3af43154ad3"
+  "key": "d26404494642f7d95f7f051edaaa9c2de60757cfce11e7b7db88cc8cd19aeb56"
  }
 }
