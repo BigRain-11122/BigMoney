@@ -9,10 +9,10 @@
     "failing_checks": [
      "Y4_top2_share"
     ],
-    "margin_pp": 9.13,
+    "margin_pp": 9.35,
     "phases": 5,
     "receipt": "results/etf_book_phase_gate.json",
-    "spread_pp": 11.61,
+    "spread_pp": 11.49,
     "state": "UNADJUDICABLE_PHASE",
     "superseded_words": [
      "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
@@ -26,10 +26,10 @@
      "Y4_top2_share",
      "Y3_worst_year"
     ],
-    "margin_pp": 14.67,
+    "margin_pp": 14.86,
     "phases": 5,
     "receipt": "results/etf_book_phase_gate.json",
-    "spread_pp": 21.26,
+    "spread_pp": 21.0,
     "state": "UNADJUDICABLE_PHASE",
     "superseded_words": [
      "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
@@ -42,10 +42,10 @@
     "failing_checks": [
      "Y4_top2_share"
     ],
-    "margin_pp": 8.19,
+    "margin_pp": 8.39,
     "phases": 5,
     "receipt": "results/etf_book_phase_gate.json",
-    "spread_pp": 17.03,
+    "spread_pp": 16.92,
     "state": "UNADJUDICABLE_PHASE",
     "superseded_words": [],
     "unchecked_checks": null,
@@ -85,7 +85,7 @@
   "floor_matches_owner": true,
   "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
   "gap_cny": 6205849.0,
-  "generated": "2026-12-03T09:51:31+0800",
+  "generated": "2026-12-03T23:32:03+0800",
   "readable": true,
   "receipt": "results/etf_book_capacity_floor_gap.json",
   "share_of_floor": 0.689708,
@@ -93,7 +93,7 @@
  },
  "capacity_sentence": "即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20",
  "floor": 3,
- "generated": "2026-12-03T23:06:30+0800",
+ "generated": "2026-12-04T01:17:41+0800",
  "pool_ready": 0,
  "pool_ready_ids": [],
  "queue_consumed": {
@@ -122,7 +122,7 @@
   ],
   "tech.md": []
  },
- "reading": "no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE via Y4_top2_share (phase spread 11.61pp vs margin 9.13pp -- the phase spread is wider than the distance from the median to the line); nobond_base: UNADJUDICABLE_PHASE via Y4_top2_share, Y3_worst_year (phase spread 21.26pp vs margin 14.67pp -- the phases do not agree on the verdict); nobond_vt08_floor_050: UNADJUDICABLE_PHASE via Y4_top2_share (phase spread 17.03pp vs margin 8.19pp -- the phases do not agree on the verdict); all_classes_published: CONDITIONAL via Y4_top2_share (never measured: C1_capacity) | ruler: 3 refusal(s) survive a self-adjudicable caliber (nobond_vt08_adopted, nobond_base, nobond_vt08_floor_050) | no phase set, ruler not re-read (all_classes_published) | reason: nobond_vt08_adopted refused at years_for_half median 2 vs line 3 (FAIL); nobond_base refused at years_for_half median 2 vs line 3 (FAIL); nobond_vt08_floor_050 refused at years_for_half median 2 vs line 3 (FAIL) | window: years_for_half median 2/3 vs line 3, 3 fail/2 undecidable/0 pass over 5 starts -> a wider window changes nothing where it can be judged (widest start 2013-01-01 cagr 8.060% maxdd -16.850%; plain arm only, exploratory -- decides nothing) | half_year: nobond_vt08_adopted: half of its 7-year net (+82.10pp) is supplied by 2025 +43.06pp, which is the newest FULL year (the last row is a partial year) (dominant year 2025 = +43.06pp = 52.4% of net) -> one year supplies the half [phase set: one_year 2/5 phases] (exploratory -- decides nothing)。另一层：即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20",
+ "reading": "no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE via Y4_top2_share (phase spread 11.49pp vs margin 9.35pp -- the phase spread is wider than the distance from the median to the line); nobond_base: UNADJUDICABLE_PHASE via Y4_top2_share, Y3_worst_year (phase spread 21.00pp vs margin 14.86pp -- the phases do not agree on the verdict); nobond_vt08_floor_050: UNADJUDICABLE_PHASE via Y4_top2_share (phase spread 16.92pp vs margin 8.39pp -- the phases do not agree on the verdict); all_classes_published: CONDITIONAL via Y4_top2_share (never measured: C1_capacity) | ruler: 3 refusal(s) survive a self-adjudicable caliber (nobond_vt08_adopted, nobond_base, nobond_vt08_floor_050) | no phase set, ruler not re-read (all_classes_published) | reason: nobond_vt08_adopted refused at years_for_half median 2 vs line 3 (FAIL); nobond_base refused at years_for_half median 2 vs line 3 (FAIL); nobond_vt08_floor_050 refused at years_for_half median 2 vs line 3 (FAIL) | window: years_for_half median 2/3 vs line 3, 3 fail/2 undecidable/0 pass over 5 starts -> a wider window changes nothing where it can be judged (widest start 2013-01-01 cagr 8.060% maxdd -16.850%; plain arm only, exploratory -- decides nothing) | half_year: nobond_vt08_adopted: half of its 7-year net (+82.10pp) is supplied by 2025 +43.06pp, which is the newest FULL year (the last row is a partial year) (dominant year 2025 = +43.06pp = 52.4% of net) -> one year supplies the half [phase set: one_year 2/5 phases] (exploratory -- decides nothing)。另一层：即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20",
  "shortfall": 3,
  "startable_now": 0,
  "tickets_unclaimed": 0,

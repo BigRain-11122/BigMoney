@@ -595,11 +595,11 @@
     "maxdd_pct": -14.18
    },
    "oos": {
-    "cagr_pct": 22.66,
+    "cagr_pct": 22.64,
     "sharpe": 1.43,
     "maxdd_pct": -15.77
    },
-   "priced_bar": "2026-12-02"
+   "priced_bar": "2026-12-03"
   },
   "12 名·8% 波动目标（生产卡片口径）": {
    "full": {
@@ -613,11 +613,11 @@
     "maxdd_pct": -11.32
    },
    "oos": {
-    "cagr_pct": 17.55,
+    "cagr_pct": 17.56,
     "sharpe": 1.66,
     "maxdd_pct": -10.31
    },
-   "priced_bar": "2026-12-02"
+   "priced_bar": "2026-12-03"
   }
  },
  "excess_pp": 9.25,
@@ -648,10 +648,11 @@
  },
  "agreement": {
   "same_decision_bar": true,
-  "same_priced_bar": false,
-  "card_priced_bar": "2026-12-02",
+  "same_priced_bar": true,
+  "card_priced_bar": "2026-12-03",
   "ticket_priced_bar": "2026-12-03",
-  "card_names": 12
+  "card_names": 12,
+  "as_issued_note": "这张单子开出来的时候，卡片还停在 2026-12-02（单子自己在 2026-12-03，当时判同一天=False）；卡片后来重跑了一根 bar，所以上面印的是三张纸现在的定价日。"
  },
  "sources": {
   "ticket": "results\\etf_book_order\\TICKET-2026-12-03.json",
@@ -702,38 +703,38 @@
   }
  },
  "card_days": {
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced_bar 2026-12-03 vs 2026-12-02 / evidence_cutoff 2026-12-03 vs 2026-12-02",
+  "verdict": "AGREE",
+  "detail": "both papers write priced 2026-12-03 and data cut 2026-12-03",
   "rows": [
    {
     "field": "priced_bar",
     "page": "2026-12-03",
-    "card": "2026-12-02",
-    "same": false
+    "card": "2026-12-03",
+    "same": true
    },
    {
     "field": "evidence_cutoff",
     "page": "2026-12-03",
-    "card": "2026-12-02",
-    "same": false
+    "card": "2026-12-03",
+    "same": true
    }
   ],
   "unreadable": [],
-  "agree": false,
+  "agree": true,
   "file": "results/etf_book_production/latest.json",
-  "priced_bar": "2026-12-02",
-  "evidence_cutoff": "2026-12-02",
+  "priced_bar": "2026-12-03",
+  "evidence_cutoff": "2026-12-03",
   "priced_source": "sheet.as_of_bar",
   "days": {
-   "priced_bar": "2026-12-02",
+   "priced_bar": "2026-12-03",
    "priced_source": "sheet.as_of_bar",
-   "evidence_cutoff": "2026-12-02",
+   "evidence_cutoff": "2026-12-03",
    "evidence_cutoff_source": "evidence_cutoff",
    "decision_bar": "2026-11-11",
    "is_grid_decision_bar": false,
    "missing": [],
    "verdict": "SELF_CONSISTENT",
-   "detail": "priced 2026-12-02, data cut 2026-12-02, decided 2026-11-11"
+   "detail": "priced 2026-12-03, data cut 2026-12-03, decided 2026-11-11"
   }
  },
  "today_action": {
@@ -2019,14 +2020,14 @@
  },
  "priced_faces": {
   "faces": {
-   "card": "2026-12-02",
+   "card": "2026-12-03",
    "ticket": "2026-12-03",
    "page": "2026-12-03"
   },
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced on different bars: card 2026-12-02 / ticket 2026-12-03 / page 2026-12-03",
+  "verdict": "SAME_DAY",
+  "detail": "all three papers priced the 2026-12-03 bar",
   "missing": [],
-  "same_day": false
+  "same_day": true
  },
  "cash_handshake": {
   "status": "UNRECORDED",
@@ -41916,10 +41917,10 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 365.0,
+  "owner_silent_h": 365.4,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 365.0 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 365.4 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {

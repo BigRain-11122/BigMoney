@@ -1,15 +1,15 @@
-# ETF book -- production candidate, order sheet (holdings decided 2026-11-11, priced 2026-12-02)
+# ETF book -- production candidate, order sheet (holdings decided 2026-11-11, priced 2026-12-03)
 
-Config: 12 names of a 1541-instrument bond-free pool, rebalance every 20 bars, 10 bp/side, 8% vol target (de-lever only).
+Config: 12 names of a 1542-instrument bond-free pool, rebalance every 20 bars, 10 bp/side, 8% vol target (de-lever only).
 
 | window | CAGR | Sharpe | max drawdown | realised vol | target |
 |---|---|---|---|---|---|
 | 2020-01 onwards -- as coded | 9.6% | 0.99 | -11.3% | 10.2% | 8% (1.27x) |
 | 2020-01 onwards -- declared fill (close t -> open t+1) | 8.3% | 0.86 | -16.6% | 10.2% | 8% (1.28x) |
 | 2020-2023 -- as coded | 4.2% | 0.48 | -11.3% | 9.9% | 8% (1.24x) |
-| 2024 onwards -- as coded | 17.5% | 1.66 | -10.3% | 10.5% | 8% (1.31x) |
+| 2024 onwards -- as coded | 17.6% | 1.66 | -10.3% | 10.5% | 8% (1.31x) |
 
-**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-02 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.37pp/yr apart on the same panel). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
+**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-03 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.37pp/yr apart on the same panel, and the two are NOT on the same priced bar). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
 
 Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row 2 is the same rule with the score held one bar back -- the fill this card declares. Size off row 2.
 
@@ -18,13 +18,13 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 **Vol label vs delivered risk: target 8% -> delivered 10.2% over the full window (1.27x).** The overlay only de-levers, so a sleeve sized on its own backward vol can run hotter than 8%; read the risk column, not the label.
 
 
-**Feed: current** -- priced on the 2026-12-02 bar; the official calendar expects 2026-12-02 (lag 0 official day(s)).
+**Feed: current** -- priced on the 2026-12-03 bar; the official calendar expects 2026-12-03 (lag 0 official day(s)).
 
-**Price basis:** 本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1650 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。
+**Price basis:** 本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1651 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。
 
-**Panel digest:** `0da5db6fb52db845` (5293 bars x 1650 symbols, 2005-02-23->2026-12-02, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
+**Panel digest:** `e21e03ea3ec8fb63` (5294 bars x 1651 symbols, 2005-02-23->2026-12-03, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-02 / ticket 2026-12-02 / page 2026-12-02 (compared at 2026-12-03 14:59:58); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-03 / ticket 2026-12-03 / page 2026-12-03 (compared at 2026-12-04 01:11:23); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: ONE_WORLD** -- all 10 width arms priced `0da5db6fb52db845` (cutoff 2026-12-02); the verdicts that license this card's width are measurements on one panel.
 
@@ -32,31 +32,31 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Width floor: an extrapolation, and its own test point refutes it.** The name count comes from continuing a fitted line past its last measured arm; priced at the unseen k=0.30 the line predicted +1.037pp and the arm's own cells said +0.715pp -- gap 0.322pp against a 0.216pp tolerance, so the read-back face publishes REFUTED. Read the width as an extrapolation with no support at that distance, not as a measurement.
 
-**Today (2026-12-02 bar): HOLD: 5 bars until the next decision point** (last grid decision 2026-11-11).
+**Today (2026-12-03 bar): HOLD: 4 bars until the next decision point** (last grid decision 2026-11-11).
 
 Realised 60d book vol 8.8% -> risk scale 0.91, cash slot 9.1%.
 
 | code | name | sleeve | weight | target (CNY) | executable (CNY) | 100-share lots |
 |---|---|---|---|---|---|---|
-| 510760 | 上证指数ETF国泰 | equity | 7.6% | 75,782 | 75,707 | 59100 |
+| 510760 | 上证指数ETF国泰 | equity | 7.6% | 75,782 | 75,658 | 59200 |
 | 512040 | 价值ETF富国 | equity | 7.6% | 75,782 | 75,676 | 63700 |
-| 159655 | 标普500ETF华夏 | equity | 7.6% | 75,782 | 75,656 | 39200 |
-| 513690 | 港股红利ETF博时 | equity | 7.6% | 75,782 | 75,727 | 68100 |
-| 159519 | 港股国企ETF国泰 | equity | 7.6% | 75,782 | 75,739 | 44500 |
-| 513650 | 标普500ETF南方 | equity | 7.6% | 75,782 | 75,770 | 39300 |
-| 510210 | 上证指数ETF富国 | equity | 7.6% | 75,782 | 75,699 | 79100 |
-| 562060 | 标普A股红利ETF华宝 | equity | 7.6% | 75,782 | 75,762 | 124200 |
-| 513630 | 港股低波红利ETF摩根 | equity | 7.6% | 75,782 | 75,757 | 48500 |
+| 159655 | 标普500ETF华夏 | equity | 7.6% | 75,782 | 75,620 | 38700 |
+| 513690 | 港股红利ETF博时 | equity | 7.6% | 75,782 | 75,745 | 68300 |
+| 159519 | 港股国企ETF国泰 | equity | 7.6% | 75,782 | 75,712 | 44800 |
+| 513650 | 标普500ETF南方 | equity | 7.6% | 75,782 | 75,660 | 38900 |
+| 510210 | 上证指数ETF富国 | equity | 7.6% | 75,782 | 75,748 | 79400 |
+| 562060 | 标普A股红利ETF华宝 | equity | 7.6% | 75,782 | 75,764 | 124000 |
+| 513630 | 港股低波红利ETF摩根 | equity | 7.6% | 75,782 | 75,719 | 48600 |
 | 159207 | 高股息ETF广发 | equity | 7.6% | 75,782 | 75,700 | 63400 |
-| 511180 | 可转债ETF海富通 | convertible | 7.6% | 75,782 | 74,877 | 6600 |
-| 513500 | 标普500ETF博时 | equity | 7.6% | 75,782 | 75,697 | 29500 |
-| cash | - | money | 9.1% | 90,616 | 92,233 | - |
+| 511180 | 可转债ETF海富通 | convertible | 7.6% | 75,782 | 74,818 | 6600 |
+| 513500 | 标普500ETF博时 | equity | 7.6% | 75,782 | 75,599 | 29200 |
+| cash | - | money | 9.1% | 90,616 | 92,581 | - |
 
-**Which column is money.** A weight times capital is the sizing INTENT; only whole 100-share lots can be placed. So the executable column can only spend 907,767 of the 909,384 target book, and the desk keeps 1,617 (0.16% NAV) in cash that the risk scale never asked for -- that residue is the price of lot granularity, not a position. Place the executable column. Until r1342 this card printed the target column as if it were the order, which is why the ticket disagreed with it by 0.13% NAV (E201); the two faces now reconcile to the yuan.
+**Which column is money.** A weight times capital is the sizing INTENT; only whole 100-share lots can be placed. So the executable column can only spend 907,419 of the 909,384 target book, and the desk keeps 1,965 (0.20% NAV) in cash that the risk scale never asked for -- that residue is the price of lot granularity, not a position. Place the executable column. Until r1342 this card printed the target column as if it were the order, which is why the ticket disagreed with it by 0.13% NAV (E201); the two faces now reconcile to the yuan.
 
 ## Whose CAGR is this?
 
-The top three contributors are 159937 黄金ETF博时 7.5%, 159934 黄金ETF易方达 7.5%, 518800 黄金ETF国泰 7.4% of a 9.6%/yr book (their share of the gross return sum is 22.4%, HHI 0.02 across 191 names held). Delete those 3 names from the universe and the book's CAGR drops 2.24pp against this card, so the ranking is not only those names. Delete the whole commodity sleeve (42 ETFs) and the book's CAGR drops 3.91pp while the drawdown goes 10.9pp deeper -- the paying leg is also the cushion.
+The top three contributors are 159937 黄金ETF博时 7.5%, 159934 黄金ETF易方达 7.5%, 518800 黄金ETF国泰 7.4% of a 9.6%/yr book (their share of the gross return sum is 22.3%, HHI 0.02 across 191 names held). Delete those 3 names from the universe and the book's CAGR drops 2.23pp against this card, so the ranking is not only those names. Delete the whole commodity sleeve (42 ETFs) and the book's CAGR drops 3.90pp while the drawdown goes 10.9pp deeper -- the paying leg is also the cushion.
 
 Read the headline above as the return of a book built like this, not as the return of the ranking rule alone. See results/etf_book_concentration.json.
 
@@ -182,9 +182,11 @@ Read the card's own -11.3% as the median of that ruler, not its tail: size the p
 
 > Band priced on the **2026-12-02** bar from results/etf_book_bootstrap/BLOCKS-2026-12-02.json. A tail quoted without its block is a sentence without its parameter (E248).
 
+**⚠ 这根回撤带比表格旧（stale）：带站在 2026-12-02，表格站在 2026-12-03。** 带宽没有吃到最近这段行情，所以 p5 那一列只会比真实更窄——不要把窄当成安全。
+
 ## Caveats
 
-- THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.4% and -18.1% and the share of resamples worse than -20% between 1.5% and 17.1%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-02.json.
+- THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.4% and -18.1% and the share of resamples worse than -20% between 1.5% and 17.1%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-02.json (band priced on the 2026-12-02 bar, older than this card's 2026-12-03 -- stale, its tail can only be too narrow).
 - THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.72%/yr (Sharpe -0.40) against +6.09%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-0.99%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.
 - ONE REGIME, NOT A VERIFIED EDGE: on the 223 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +4.05%/yr equal weight = -9.02pp excess, worse in 6 of 6 grid cells, random-score p=0.99. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.
 - THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.

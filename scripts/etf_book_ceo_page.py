@@ -637,6 +637,37 @@ def priced_faces(page_bar):
                 "missing": ["card", "ticket"], "same_day": None}
 
 
+def agreement_face(agree, pf_live):
+    """The card-vs-ticket agreement block, dated by the LIVE faces (r2439).
+
+    `card_agreement` on the ticket is a snapshot from the moment the ticket was issued. The
+    card can re-run a bar afterwards (it did: 12-02 -> 12-03), and a page that copied the
+    snapshot then printed "same day" in one section and "card priced 12-02" in its own
+    footer -- one fact with two answers, filed by the auditor as undated because the block
+    disagreed with itself. So the days and the boolean come from the same live three-way
+    face the section above prints, and the issuance-time snapshot survives as a prose note
+    (`as_issued_note`) only when it differs -- prose, not a second dated field, because a
+    section that carries two days cannot be dated by its own auditor (r1655), and the ticket
+    file on disk remains the authoritative record of what it knew when it was issued.
+    """
+    agree = agree or {}
+    faces = (pf_live or {}).get("faces") or {}
+    out = {"same_decision_bar": agree.get("same_decision_bar"),
+           "same_priced_bar": (pf_live or {}).get("same_day"),
+           "card_priced_bar": faces.get("card") or agree.get("card_priced_bar"),
+           "ticket_priced_bar": faces.get("ticket") or agree.get("ticket_priced_bar"),
+           "card_names": agree.get("card_names")}
+    _live_card = faces.get("card")
+    _issued_card = agree.get("card_priced_bar")
+    if _live_card and _issued_card and str(_live_card)[:10] != str(_issued_card)[:10]:
+        out["as_issued_note"] = (
+            "这张单子开出来的时候，卡片还停在 %s（单子自己在 %s，当时判同一天=%s）；"
+            "卡片后来重跑了一根 bar，所以上面印的是三张纸现在的定价日。"
+            % (_issued_card, agree.get("ticket_priced_bar") or "没写",
+               agree.get("same_priced_bar")))
+    return out
+
+
 def ticket_days_of(page, root=None):
     """Walk the page's own `sources.ticket` path and read the days off THAT file (r1541).
 
@@ -9916,6 +9947,15 @@ def build(with_stress=False, window_label=None):
 
     feed = tk.get("feed_status") or {}
     agree = tk.get("card_agreement") or {}
+    # r2439: `card_agreement` is the ticket's snapshot from the moment it was issued. The card
+    # can re-run a bar afterwards (it did: 12-02 -> 12-03), and then one page printed "same
+    # day" in the section above and "card priced 12-02" in its own footer -- one fact with two
+    # answers, and the auditor filed the block as undated because it disagreed with itself.
+    # The days below come from the live three-way face (single source = the same
+    # etf_book_production.priced_faces call the section above prints); the issuance-time
+    # snapshot is kept under `as_issued` whenever the two disagree, so no fact is dropped.
+    _pf_live = priced_faces(feed.get("ticket_bar"))
+    _ag_live = agreement_face(agree, _pf_live)
     cal = calendar_dates() if os.path.exists(CAL) else []
     next_reb = trading_days_after(cal, tk.get("evidence_cutoff"), tk.get("next_decision_bars"))
     today = dt.date.today().isoformat()
@@ -9968,11 +10008,10 @@ def build(with_stress=False, window_label=None):
         # claims while dropping both dates (`card_priced_bar` / `ticket_priced_bar` sit in the
         # ticket's own card_agreement). "same priced bar = True" cannot be checked by any
         # reader; naming the two days makes both the claim and its evidence visible.
-        "agreement": {"same_decision_bar": agree.get("same_decision_bar"),
-                      "same_priced_bar": agree.get("same_priced_bar"),
-                      "card_priced_bar": agree.get("card_priced_bar"),
-                      "ticket_priced_bar": agree.get("ticket_priced_bar"),
-                      "card_names": agree.get("card_names")},
+        # r2439: the days and the boolean are the LIVE face's, not the issuance snapshot --
+        # otherwise this block can disagree with the section that prints the same fact. The
+        # snapshot rides along as `as_issued` only when it differs.
+        "agreement": _ag_live,
         # r1656: this block is a list of paths, not a measurement -- it will never carry a
         # bar, and the section auditor asked for one every round. Declared, with the enum
         # the auditor validates, so the "undated" bucket holds only sections that owe a date.
@@ -10034,7 +10073,9 @@ def build(with_stress=False, window_label=None):
     page["fill"] = fill_face(ledger=ledger)
     page["bets"] = bets_face()
     page["family_coherence"] = family_coherence()
-    page["priced_faces"] = priced_faces(page["priced_bar"])
+    # r2439: one read per page -- the agreement block above already asked this face; asking
+    # it twice could land between two states of a moving card and print two answers on one page.
+    page["priced_faces"] = _pf_live if _pf_live is not None else priced_faces(page["priced_bar"])
     page["cash_handshake"] = cash_handshake(cash_amt, page["cash_ladder"], today=today)
     page["carry_regime"] = carry_regime()
     # r1717: the carry section prices the cash the book lends out; this one prices the cash
@@ -11752,6 +11793,13 @@ def render_md(p, sb=None, page_stamp=None):
     else:
         add("**无法判断。** %s —— 有一张纸没写自己的定价日，所以这里既不能说「一致」，"
             "也不能说「不一致」。" % _shown)
+    # r2439: the ticket stores the card's day as it stood when the ticket was issued. When the
+    # card has re-run a bar since, that snapshot now disagrees with the live faces above, and
+    # printing only one of the two would hide a real event (the card moved after pricing).
+    # The face hands this over as prose so the section still carries exactly one day.
+    _as_issued = (p.get("agreement") or {}).get("as_issued_note")
+    if _as_issued:
+        add(str(_as_issued))
     # r1540: the page's own day and the page's data cut are two different quantities, and
     # both are on this sheet. Until now only the first was printed, so a reader had no way
     # to see that the suite's stale-page check was comparing the page with itself.
@@ -15790,6 +15838,38 @@ def selftest():
         and not (_sb_1655.get("unknown_sections") or []),
         json.dumps({k: _sb_1655.get(k) for k in ("by_key", "unknown_sections")},
                    ensure_ascii=False)[:200])
+
+    # r2439: the agreement block carried the ticket's issuance snapshot, so once the card
+    # re-ran a bar the page printed "same day" above and "card priced two days ago" in its
+    # footer -- and this very audit could not date the block because it disagreed with
+    # itself. The block now reads the live faces; the snapshot survives as `as_issued`.
+    _ag_issued = {"same_decision_bar": True, "same_priced_bar": False,
+                  "card_priced_bar": "2026-11-12", "ticket_priced_bar": "2026-11-13",
+                  "card_names": 12}
+    _ag_live_pf = {"faces": {"card": "2026-11-13", "ticket": "2026-11-13",
+                             "page": "2026-11-13"}, "verdict": "SAME_DAY",
+                   "same_day": True, "missing": []}
+    _agf = agreement_face(_ag_issued, _ag_live_pf)
+    chk("L231 agreement: the block is dated by the live faces, not by the ticket's issuance "
+        "snapshot, and the snapshot is kept apart",
+        _agf["card_priced_bar"] == "2026-11-13" and _agf["ticket_priced_bar"] == "2026-11-13"
+        and _agf["same_priced_bar"] is True
+        and "2026-11-12" in str(_agf.get("as_issued_note"))
+        and "False" in str(_agf.get("as_issued_note")),
+        json.dumps(_agf, ensure_ascii=False)[:160])
+    _ag_blind = agreement_face(_ag_issued, {"faces": {"card": None, "ticket": None},
+                                            "verdict": "UNKNOWN", "same_day": None})
+    chk("L231b agreement: a missing live face leaves the ticket's own day in place and "
+        "invents no snapshot",
+        _ag_blind["card_priced_bar"] == "2026-11-12" and "as_issued_note" not in _ag_blind,
+        json.dumps(_ag_blind, ensure_ascii=False)[:140])
+    _sb_ag = section_bars_face({"priced_bar": "2026-11-13",
+                                "agreement": _agf}) or {}
+    chk("L231c agreement: the audit can date the block now that it states one day",
+        (_sb_ag.get("by_key") or {}).get("agreement") == "2026-11-13"
+        and "agreement" not in (_sb_ag.get("unknown_sections") or []),
+        json.dumps({k: _sb_ag.get(k) for k in ("by_key", "unknown_sections")},
+                   ensure_ascii=False)[:140])
 
     # ---- r1656: the unverifiable bucket was three sections and no action -----------------
     _sg_tmp = os.path.join(ROOT, "results", "_tmp_sg_r1656.json")

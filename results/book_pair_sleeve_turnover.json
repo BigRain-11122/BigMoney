@@ -1,11 +1,11 @@
 {
  "face": "results/book_pair_sleeve_turnover.json",
- "generated_at": "2026-12-03T07:45:27+08:00",
- "evidence_cutoff": "2026-12-02",
+ "generated_at": "2026-12-04T01:20:57+08:00",
+ "evidence_cutoff": "2026-12-03",
  "panels": {
-  "etf": "2026-12-02",
-  "cb_arm": "2026-12-02",
-  "sleeve_premium": "2026-12-02"
+  "etf": "2026-12-03",
+  "cb_arm": "2026-12-03",
+  "sleeve_premium": "2026-12-03"
  },
  "question": "How much of the sleeve's own premium reading is which 20 bonds the rule happens to hold, rather than how expensive they are?",
  "caliber": {
@@ -18,16 +18,16 @@
  },
  "window": {
   "first": "2007-07-12",
-  "last": "2026-12-02",
-  "last_bar": "2026-12-02",
+  "last": "2026-12-03",
+  "last_bar": "2026-12-03",
   "month_ends": 83
  },
  "inputs": {
   "cb": {
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25254831,
-    "mtime": "2026-12-02T18:19:13"
+    "size": 25268718,
+    "mtime": "2026-12-04T00:32:17"
    },
    "meta": {
     "arm": "n_hold=20 rebal=20 phase=0",
@@ -35,14 +35,14 @@
     "rebalances": 180,
     "short_pool_skips": 56,
     "first": "2007-07-12",
-    "last": "2026-12-02",
-    "days_with_a_level": 4413
+    "last": "2026-12-03",
+    "days_with_a_level": 4414
    }
   },
   "parent": {
    "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results/book_pair_sleeve_premium.json",
-   "size": 15667,
-   "mtime": "2026-12-03T07:44:37"
+   "size": 15652,
+   "mtime": "2026-12-04T01:19:58"
   }
  },
  "timing": {
@@ -54,7 +54,7 @@
  "reconciliation": {
   "parent_rebalances": 180,
   "my_rebalances": 180,
-  "days_compared": 4413,
+  "days_compared": 4414,
   "max_abs_diff": 0.0,
   "tol": 1e-09,
   "ok": true
@@ -69,10 +69,10 @@
   "churn_abs_max_pp": 12.0556,
   "churn_signed_median_pp": -1.5243,
   "churn_direction_up_share": 0.2576,
-  "quiet_days": 4295,
-  "quiet_abs_change_median_pp": 0.8355,
-  "quiet_abs_change_p90_pp": 2.7964,
-  "churn_over_quiet_ratio": 2.607,
+  "quiet_days": 4296,
+  "quiet_abs_change_median_pp": 0.8358,
+  "quiet_abs_change_p90_pp": 2.7963,
+  "churn_over_quiet_ratio": 2.606,
   "biggest_swap_over_quiet_p90": 4.31
  },
  "biggest_swaps": [
@@ -912,18 +912,18 @@
   }
  ],
  "today": {
-  "asof": "2026-12-02",
-  "reading_pct": 10.837,
+  "asof": "2026-12-03",
+  "reading_pct": 9.01,
   "cheap_below_pct": 10.274,
-  "rich_above_pct": 18.046,
-  "label_spot": 1,
+  "rich_above_pct": 18.045,
+  "label_spot": 0,
   "churn_abs_median_pp": 2.1779,
   "churn_abs_p90_pp": 5.5489,
-  "margin_to_cheap_edge_pp": 0.562,
-  "margin_to_rich_edge_pp": 7.209,
-  "margin_to_nearest_edge_pp": 0.562,
+  "margin_to_cheap_edge_pp": -1.264,
+  "margin_to_rich_edge_pp": 9.036,
+  "margin_to_nearest_edge_pp": 1.264,
   "inside_the_swap_noise": true,
-  "label_names": "mid",
+  "label_names": "cheap",
   "parent_label_in_force": "mid",
   "parent_read_at_month_end": "2026-11-30"
  },

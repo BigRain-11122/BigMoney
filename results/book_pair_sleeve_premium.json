@@ -1,12 +1,12 @@
 {
  "face": "results/book_pair_sleeve_premium.json",
- "generated_at": "2026-12-03T07:44:37+08:00",
- "evidence_cutoff": "2026-12-02",
+ "generated_at": "2026-12-04T01:19:58+08:00",
+ "evidence_cutoff": "2026-12-03",
  "panels": {
-  "etf": "2026-12-02",
-  "cb_arm": "2026-12-02",
-  "sleeve_premium": "2026-12-02",
-  "premium_day_used": "2026-12-02"
+  "etf": "2026-12-03",
+  "cb_arm": "2026-12-03",
+  "sleeve_premium": "2026-12-03",
+  "premium_day_used": "2026-12-03"
  },
  "question": "Does 'the cb sleeve is expensive' mean the same thing on the market's median premium as on the premium of the 20 bonds the sleeve actually holds?",
  "caliber": {
@@ -21,7 +21,7 @@
  "window": {
   "first": "2020-02-29",
   "last": "2026-12-31",
-  "last_bar": "2026-12-02",
+  "last_bar": "2026-12-03",
   "months": 83,
   "market_labelled_months": 82,
   "sleeve_labelled_months": 82,
@@ -36,20 +36,20 @@
    "w_cb": 0.3,
    "stamp": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results/book_pair_blend.json",
-    "size": 13530,
-    "mtime": "2026-12-03T05:46:48"
+    "size": 13533,
+    "mtime": "2026-12-04T00:33:54"
    }
   },
   "cb": {
    "arm": "n_hold=20 rebal=20 cost=10bp phase=0",
-   "bars": 4714,
-   "cagr": 0.08463180872528908,
-   "sharpe": 0.8320398736613188,
-   "last": "2026-12-02",
+   "bars": 4715,
+   "cagr": 0.08452001491421801,
+   "sharpe": 0.8310643098318666,
+   "last": "2026-12-03",
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25254831,
-    "mtime": "2026-12-02T18:19:13"
+    "size": 25268718,
+    "mtime": "2026-12-04T00:32:17"
    }
   },
   "etf": {
@@ -58,10 +58,10 @@
    "execution": "decide at close t, own from the open of t+1",
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/daily/510300.csv",
-    "size": 102682,
-    "mtime": "2026-12-02T16:45:53"
+    "size": 102742,
+    "mtime": "2026-12-03T16:07:34"
    },
-   "universe": 1541
+   "universe": 1542
   },
   "sleeve_arm": {
    "meta": {
@@ -69,16 +69,16 @@
     "filters": "close 80..200, drop deep-ITM (close>=130 and premium<=1%), no premium cap",
     "rebalances": 180,
     "short_pool_skips": 56,
-    "days_with_a_level": 4413,
+    "days_with_a_level": 4414,
     "first": "2007-07-12",
-    "last": "2026-12-02",
+    "last": "2026-12-03",
     "coverage_min": 0.0,
     "coverage_median": 0.95
    },
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25254831,
-    "mtime": "2026-12-02T18:19:13"
+    "size": 25268718,
+    "mtime": "2026-12-04T00:32:17"
    }
   },
   "generic_panel": {
@@ -440,26 +440,26 @@
    "cost_paid_pp": 0.33,
    "avg_cb_exposure": 0.4268,
    "rule": {
-    "cagr": 0.103027,
-    "sharpe": 1.458289,
+    "cagr": 0.103045,
+    "sharpe": 1.458541,
     "maxdd": -0.041006,
-    "vol": 0.069104,
+    "vol": 0.069103,
     "months": 82,
     "worst_month": -0.035048,
     "pos_pct": 0.622
    },
    "always_on": {
-    "cagr": 0.097472,
-    "sharpe": 1.308397,
+    "cagr": 0.097404,
+    "sharpe": 1.307528,
     "maxdd": -0.074049,
-    "vol": 0.073358,
+    "vol": 0.07336,
     "months": 82,
     "worst_month": -0.035745,
     "pos_pct": 0.6098
    },
    "matched_exposure": {
-    "cagr": 0.085278,
-    "sharpe": 1.360034,
+    "cagr": 0.08526,
+    "sharpe": 1.359749,
     "maxdd": -0.041649,
     "vol": 0.061739,
     "months": 82,
@@ -468,7 +468,7 @@
    },
    "edge_band": {
     "point_pp": 0.14,
-    "lo_pp": 0.023,
+    "lo_pp": 0.024,
     "hi_pp": 0.263,
     "share_le_0": 0.0092,
     "n": 82,
@@ -485,28 +485,28 @@
    "cost_paid_pp": 0.12,
    "avg_cb_exposure": 0.9756,
    "rule": {
-    "cagr": 0.095662,
-    "sharpe": 1.291132,
+    "cagr": 0.095594,
+    "sharpe": 1.290261,
     "maxdd": -0.080015,
-    "vol": 0.073033,
+    "vol": 0.073034,
     "months": 82,
     "worst_month": -0.035745,
     "pos_pct": 0.6098
    },
    "always_on": {
-    "cagr": 0.097472,
-    "sharpe": 1.308397,
+    "cagr": 0.097404,
+    "sharpe": 1.307528,
     "maxdd": -0.074049,
-    "vol": 0.073358,
+    "vol": 0.07336,
     "months": 82,
     "worst_month": -0.035745,
     "pos_pct": 0.6098
    },
    "matched_exposure": {
-    "cagr": 0.096961,
-    "sharpe": 1.312064,
+    "cagr": 0.096895,
+    "sharpe": 1.311214,
     "maxdd": -0.072572,
-    "vol": 0.072764,
+    "vol": 0.072765,
     "months": 82,
     "worst_month": -0.03545,
     "pos_pct": 0.6098
@@ -515,7 +515,7 @@
     "point_pp": -0.01,
     "lo_pp": -0.032,
     "hi_pp": 0.008,
-    "share_le_0": 0.815,
+    "share_le_0": 0.8155,
     "n": 82,
     "block_len": 3,
     "draws": 4000
@@ -530,8 +530,8 @@
    "cost_paid_pp": 0.69,
    "avg_cb_exposure": 0.6585,
    "rule": {
-    "cagr": 0.097497,
-    "sharpe": 1.340598,
+    "cagr": 0.097515,
+    "sharpe": 1.340838,
     "maxdd": -0.056583,
     "vol": 0.071514,
     "months": 82,
@@ -539,17 +539,17 @@
     "pos_pct": 0.622
    },
    "always_on": {
-    "cagr": 0.097472,
-    "sharpe": 1.308397,
+    "cagr": 0.097404,
+    "sharpe": 1.307528,
     "maxdd": -0.074049,
-    "vol": 0.073358,
+    "vol": 0.07336,
     "months": 82,
     "worst_month": -0.035745,
     "pos_pct": 0.6098
    },
    "matched_exposure": {
-    "cagr": 0.090255,
-    "sharpe": 1.350249,
+    "cagr": 0.090217,
+    "sharpe": 1.349697,
     "maxdd": -0.053199,
     "vol": 0.065784,
     "months": 82,
@@ -558,9 +558,9 @@
    },
    "edge_band": {
     "point_pp": 0.059,
-    "lo_pp": -0.049,
+    "lo_pp": -0.048,
     "hi_pp": 0.17,
-    "share_le_0": 0.146,
+    "share_le_0": 0.1447,
     "n": 82,
     "block_len": 3,
     "draws": 4000
@@ -570,56 +570,56 @@
  },
  "current": {
   "sleeve_ruler": {
-   "asof": "2026-12-02",
-   "median_premium_pct": 10.837,
-   "percentile_in_own_history": 0.3555,
+   "asof": "2026-12-03",
+   "median_premium_pct": 9.01,
+   "percentile_in_own_history": 0.266,
    "label_in_force": "mid",
    "read_at_month_end": "2026-11-30",
    "applies_to_month_ending": "2026-12-31",
    "side": "in_book",
    "spot": {
-    "reading_pct": 10.837,
+    "reading_pct": 9.01,
     "cheap_below_pct": 10.274,
-    "rich_above_pct": 18.046,
+    "rich_above_pct": 18.045,
     "is_rich_now": false,
-    "is_cheap_now": false,
-    "asof": "2026-12-02",
+    "is_cheap_now": true,
+    "asof": "2026-12-03",
     "window": "all readings"
    }
   },
   "market_ruler": {
-   "asof": "2026-12-02",
-   "median_premium_pct": 63.089,
-   "percentile_in_own_history": 0.9737,
+   "asof": "2026-12-03",
+   "median_premium_pct": 64.68,
+   "percentile_in_own_history": 0.9765,
    "label_in_force": "rich",
    "read_at_month_end": "2026-11-30",
    "applies_to_month_ending": "2026-12-31",
    "side": "cash",
    "spot": {
-    "reading_pct": 63.089,
-    "cheap_below_pct": 21.457,
-    "rich_above_pct": 32.663,
+    "reading_pct": 64.68,
+    "cheap_below_pct": 21.458,
+    "rich_above_pct": 32.684,
     "is_rich_now": true,
     "is_cheap_now": false,
-    "asof": "2026-12-02",
+    "asof": "2026-12-03",
     "window": "all readings"
    }
   },
   "sleeve_ruler_recent": {
-   "asof": "2026-12-02",
-   "median_premium_pct": 10.837,
-   "percentile_in_own_history": 0.3555,
+   "asof": "2026-12-03",
+   "median_premium_pct": 9.01,
+   "percentile_in_own_history": 0.266,
    "label_in_force": "rich",
    "read_at_month_end": "2026-11-30",
    "applies_to_month_ending": "2026-12-31",
    "side": "cash",
    "spot": {
-    "reading_pct": 10.837,
-    "cheap_below_pct": 8.073,
+    "reading_pct": 9.01,
+    "cheap_below_pct": 8.081,
     "rich_above_pct": 12.096,
     "is_rich_now": false,
     "is_cheap_now": false,
-    "asof": "2026-12-02",
+    "asof": "2026-12-03",
     "window": "trailing 750 readings"
    },
    "label_basis": "trailing 750 readings"

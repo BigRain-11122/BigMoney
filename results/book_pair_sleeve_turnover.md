@@ -1,6 +1,6 @@
 # The sleeve's premium reading: how much of it is which bonds we hold?
 
-generated 2026-12-03T07:45:27+08:00 · evidence cutoff 2026-12-02 · bar 2026-12-02
+generated 2026-12-04T01:20:57+08:00 · evidence cutoff 2026-12-03 · bar 2026-12-03
 
 **THE_SWAP_ALONE_CAN_CHANGE_THE_BUCKET**
 
@@ -27,16 +27,16 @@ generated 2026-12-03T07:45:27+08:00 · evidence cutoff 2026-12-02 · bar 2026-12
 
 | what | value |
 |---|---|
-| reading (2026-12-02) | 10.837% |
-| cheap below / rich above | 10.274% / 18.046% |
-| distance to nearest edge | 0.56 pp |
+| reading (2026-12-03) | 9.010% |
+| cheap below / rich above | 10.274% / 18.045% |
+| distance to nearest edge | 1.26 pp |
 | swap step p90 | 5.55 pp |
 | reading sits inside the swap step | yes |
 | label in force (parent face, read 2026-11-30) | mid |
 
 ## Reconciliation with the parent face
 
-`book_pair_sleeve_premium.sleeve_premium` — 4413 days compared, max |diff| **0.0** (tolerance 1e-09).
+`book_pair_sleeve_premium.sleeve_premium` — 4414 days compared, max |diff| **0.0** (tolerance 1e-09).
 
 
 ## The swaps that moved it most
