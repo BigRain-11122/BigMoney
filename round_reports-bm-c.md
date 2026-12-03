@@ -5705,3 +5705,35 @@ QA=qa/answer-book-account-view-r2404.md。证据: scripts/bench_verdict_book.py 
 孤儿面=0（py_faces=3；在飞的两条为 atlas 重建父/子，非孤儿）。同宿主竞争探针 rc0 CLEAN（single host pid=12680）。本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD；本条提交后 push 自证）。
 
 **收口补记（09:1x）**：buffer 重建跑完（父进程 `--help` 误触发那条任务实际执行了整组）：k02 08:55 / k05 09:02 / k10 09:08 / k20 09:13 全部 rc=0，**五面统一到 world 0da5db6f（ONE_WORLD）**；k40 rc=1 未刷新（面仍停 12-03 06:19）。随后 `etf_book_phase_atlas_arms` 无参 publish 被拒两次并正确点名根因：①`MIXED_WORLDS`——cost0/cost40 两面还在旧 panel（612e4257 / 706c06e0）， remedy 是重价不是重聚合；②`etf_book_atlas_arms_rebuild.py` 本身被 law-1 多核闸判 single_core（它是编排器、逐臂 subprocess，各臂才多核）——这解释了 r1886 为什么把它手写成 `status=open` 绕过 submit 闸：不是懒，是那条路走不通。正确处理=把每个臂作为 `etf_book_phase_atlas.py` 的独立行提交（已过闸）：`ATLAS-COST0-REBURN-R2413` 已点火（pid 73108，fill_latency 1.0min），`ATLAS-COST40-REBURN-R2413` 同一批提交待下 tick。buffer 重建行按实况置 `done`（closed_by bm-c r2413），避免每 tick 报一次 single_core 噪音。下轮：cost0/cost40 落盘后跑无参 publish → `--check` 应转绿，再看 floor fit 的 rungs 数。
+
+
+## 2026-12-03T09:3x+08:00 | r2414 | watermark verdict=GREEN（results/watermark_red.json red=false lane=healthy；集团 decisions.md origin 原字节 sha256 79e3083b85c1 / 250,586B == 自持水位 → 零新决策行；fleet/orders 119 件 vs ack 337 → 未回执 0；inbox 空）
+
+当前活：把 atlas 多臂家族拉回同一个世界——cost40 重价后 10 臂终成一面
+最近实物：results/etf_book_phase_atlas_arms.json（10 臂同 world 0da5db6f，--check rc0，cutoff 2026-12-02）+ research/ETF_BOOK_PHASE_ATLAS_ARMS.md，2026-12-03 09:3x
+下个里程碑：成本轴判词进 CEO 页一节（成本 20/40bp 两臂 REJECT 是这次唯一可分的结果），窗 ≤48h
+
+**本轮做了什么（产品面）**
+
+① **点火并跑完 cost40 重价**：r2413 遗留的 ATLAS-COST40-REBURN-R2413 在池里 ready 但从没人拿（Bigmoney-Autofill 计划任务仍 DISABLED）。跑轮级 Tools\autofill.py tick 点火（pid 49076，fill_latency 10.6min，实际落盘 09:30:29）。这一条把 r2413 的 MIXED_WORLDS 拆掉：cost40 面从旧 panel 706c06e0 重价到 0da5db6f。
+
+② **十臂家族重新发布并自证**：tf_book_phase_atlas_arms.py 无参 publish → --check **rc0**：uffer_k05=NOT-SEPARABLE | cost05=NOT-SEPARABLE | cost20=REJECT | cost40=REJECT | buffer_k10=NOT-SEPARABLE | buffer_k20=NOT-SEPARABLE | buffer_k02=NOT-SEPARABLE | buffer_k40=NOT-SEPARABLE | buffer_k05_cost20=REJECT | cost0=NOT-SEPARABLE（10 臂同一个 world，cutoff 2026-12-02）。这才是本轮的真读数：**buffer 旋钮全轴不可分（k02→k40 一个都不过各自的相位噪声），成本旋钮只有 20bp/40bp 两臂过线（REJECT），k05×cost20 交互臂也 REJECT**。
+
+③ **floor fit 从 2 rungs 回到全轴**：tf_book_phase_atlas_k_axis.py --check 原报 STALE（五个 buffer 臂面都动过），重 derive → 
+ungs 5 on 2026-12-02 | VERDICT_IS_K_ROBUST_ORDERING_WITHIN_NOISE (0 exceed / 5 within)。r2413 记的「floor fit 只有 2 rungs」是缓冲臂停在旧世界的直接后果，现已复原。
+
+④ **成本/缓冲阶梯面同族复核**：tf_book_atlas_toll_ladder.py --check STALE（源字节 1c2f6559→092ef257）→ 重 derive：	oll ladder: ORDERING_IS_A_TOLL_ARTEFACT (5 rungs, break-even None bp, spread@8bp 5.345 vs band 6.809)；uffer ladder: SINGLE_RUNG_CROSSING_IS_ONE_DRAW (7 rungs, 1 of 7 clearing)；判词 NOT QUOTABLE: ... both knobs are zero-cost objects。这一行与②互证：两个旋钮都不是钱。
+
+⑤ **S6 链续跑（r2342 工具首次实战）**：Tools\s6_chain_resume.py run --round 2412 --budget-sec 300 把 127 → **165/453 腿**（300s 走 38 腿，mean 16.3s/leg，全 rc0）。工具按 r1858 journal 跳过低成本已刷新腿，符合 r2342 的设计预期。注意：--round 2414 会因无 chain_start 被拒（NO_RUN），必须传做过那条链的轮号（本轮用 2412）。
+
+**验证证据**：
+esults/etf_book_phase_atlas_arms.json 与其 --check rc0 输出（10 臂逐名判词）；
+esults/etf_book_phase_atlas_k_axis.json（rungs 5 + verdict）；
+esults/etf_book_atlas_toll_ladder.json（两梯判词）；
+esults/_s6chain_progress.bm-c.jsonl（done=165/453）；
+esults/autofill_state.bm-c.json last_tick 09:36:04 verdict=pool_empty_or_busy（确认四条重建行收口后 picker 无 ready 行可拿）；四条池行 status=done closed_by=bm-c r2414 result_ref=<面路径>（备份 
+esults/runnable_pool.bm-c.json.bak-r2414）。
+
+**诚实未做**：①全量冒烟没跑（~838s > 轮预算；S1 探针判 SMOKE_STALE_STAMP rc2=可重起，但 r2412 的 831/832 已绿、唯一红已 check 复核，本轮不重烧第二张）；②本轮没有新增 S6 链腿/冒烟腿（两条面都是共享面）；③Bigmoney-Autofill 计划任务仍 disabled（启用属宿主级动作，本轮继续用轮级 tick 替代）；④r2413 记的 PHASE-ATLAS-REBURN-K10/K20 两条也一并按实况收口为 done（两臂面 09:08/09:13 已在当前世界被重建，且 10 臂 check 已同世界自证）。
+
+孤儿面=0（py_faces=2，其一为外部 ComfyUI、其一为 saturation_engine tick）。同宿主竞争探针 rc0 CLEAN（single host pid=45300）。本地未达 origin commit 数=0（开工 fetch 后 origin/main==HEAD）。S6 --budget-sec 300 在 5 分钟无输出处被宿主自动取消，进度落盘确认已写 38 腿后才中止，无腿被杀成 -1。
