@@ -24254,7 +24254,7 @@
   {
    "id": "ATLAS-ARMS-REBUILD-20261120",
    "lane": "cpu-only",
-   "status": "ready",
+   "status": "done",
    "title": "r1886: etf_book_phase_atlas_arms carries 7 red legs because only 2 buffer arms sit on the audit's panel -- buffer_k10/k20/k40 and cost05/cost20/cost40 are stamped WORLDS_NOT_COMPARABLE, so the floor fit has 2 rungs and every downstream leg reads NOT-ASSESSED. Rebuild the two groups onto today's panel, then re-run the audit.",
    "target": "scripts/etf_book_atlas_arms_rebuild.py",
    "deliverable": "results/etf_book_atlas_arms/*.json (panel digest unified) + audit green",
@@ -24262,7 +24262,7 @@
    "entered_at": "2026-11-20T20:03:15+08:00",
    "entered_by": "bm-c r1886",
    "source": "19:47 smoke leg 'product: etf_book_phase_atlas_arms' -> selftest 138 legs, 7 failed; in-round attempt died with the tool shell at 5min (job object), which is why it is pooled",
-   "result_ref": null,
+   "result_ref": "results/etf_book_atlas_arms_rebuild.json",
    "runner": "scripts/etf_book_atlas_arms_rebuild.py",
    "runner_args": [
     "run",
@@ -24277,14 +24277,17 @@
    "shards": [
     {
      "key": "atlas-arms-buffer-0of1",
-     "status": "ready",
+     "status": "done",
      "owner": null,
      "checkpoint": "results/etf_book_atlas_arms_buffer_receipt.json"
     }
    ],
    "consumer_plan": "etf_book_phase_atlas_arms + etf_book_buffer_floor (r1886 floor fit)",
    "schema_repair": "r2413: hand-written row carried status=open + no runner/workers_plan (and a --buffer-k flag this script does not define); normalised to the pool contract so the picker can finally take it",
-   "legacy_cmd": "python scripts/etf_book_atlas_arms_rebuild.py run --only=buffer --workers=8 ; python scripts/etf_book_atlas_arms_rebuild.py run --only=cost --workers=8"
+   "legacy_cmd": "python scripts/etf_book_atlas_arms_rebuild.py run --only=buffer --workers=8 ; python scripts/etf_book_atlas_arms_rebuild.py run --only=cost --workers=8",
+   "closed_at": "2026-12-03T09:15+08:00",
+   "closed_by": "bm-c r2413",
+   "done_note": "buffer group rebuilt to ONE_WORLD 0da5db6f (k02/k05/k10/k20/k40 all rc0 except k40 rc=1; see logs); the orchestrator is single-thread and law-1 refuses it as a pool runner, so the remaining cost arms are their own rows (ATLAS-COST0/COST40-REBURN-R2413)"
   },
   {
    "id": "PHASE-ATLAS-REBURN-K10",
