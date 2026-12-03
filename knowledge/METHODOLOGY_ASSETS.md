@@ -18555,5 +18555,5 @@ results/ths_panel_landing.json。
 
 - 症状：S6 链每轮要跑一次，但全链 453 腿需 20-30 min，而轮窗只有 10 min → 起不来；resume 器又要求「本轮先有一次 full-chain \chain_start\」才肯续跑 → 两边的契约互斥，链从 r2412 起连续多轮 done=0/453，而每一轮的报告都写着「链未推进」。不是链坏，是**没有入口能在一个窗里诚实地跑一部分**。
 - 正法四条：①新增 \--max-legs K\：\chain_start\ 的 _legs\ 仍写活表长度（写 K 会制造 JOURNAL_N_DIFFERS 假象，resume 会对每一轮报警），另加显式 \max_legs\ 字段；②收口走独立事件 \chain_partial\，由 \closing_event(max_legs)\ 单点决定——\chain_done\ 在 resume 里是 completion marker，截断的跑穿上它就是「跑完了但有 400 个洞」；③记录名走 \only-max-legs<K>\ 支路，不覆盖全链记录（r1364 同族：跑多少写多少）；④selftest 双态钉死（\closing_event(None)=='chain_done'\ 且 \closing_event(40)=='chain_partial'\），守卫必须被证明会变红。
-- 实锚（2026-12-03 r2417）：\--max-legs=45\ → %/45 rc0 (partial: 45/453)\ 82.5s；esume status\ 随即读到 \IN_FLIGHT done=45/453\ 并自行算出「再 2 片、约 12 min」。第二片被 resume 拒绝（\nother runner wrote a leg 0.6 min ago\，15 min 双跑护栏）=正确行为，不绕过。
+- 实锚（2026-12-03 r2417）：\--max-legs=45\ → %/45 rc0 (partial: 45/453)\ 82.5s；esume status\ 随即读到 \IN_FLIGHT done=45/453\ 并自行算出「再 2 片、约 12 min」。第二片被 resume 拒绝（\another runner wrote a leg 0.6 min ago\，15 min 双跑护栏）=正确行为，不绕过。
 - How：任何「窗口比作业短」的链，先问三句——起跑记录能不能只声明跑了多少？收口事件有没有区分「跑完」与「跑了部分」？续跑器认的是哪一个词？三个答案不齐，链就只能靠「跑完」这一条路，而那条路谁也没时间走。

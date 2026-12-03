@@ -53,6 +53,43 @@ MIRROR_KEYS = (
 )
 
 
+# Pinned health vocabulary (D-20261028-02 item 1). A row that carries only
+# cpu_cores/ram_free_pct leaves the health face's four pinned readings null, so
+# `fleet: live machine-health rows carry every pinned field` reads the machine as
+# UNKNOWN forever (r2418: bm-c's row was skeleton while its heartbeat held a
+# perfectly good probe under other spellings).
+CANON_READINGS = ("cpu_pct", "free_ram_gb", "gpu_util_pct", "gpu_free_gb")
+
+
+def canonical_readings():
+    """The pinned spellings, from the modules that already own each quantity.
+
+    Two probes for the same number is how faces disagree (r2309/r2418): CPU/RAM come
+    from mem_cpu_face and GPU from gpu_face, never from a third sampler here.
+    """
+    out = {}
+    try:
+        import mem_cpu_face as _mfc
+        _f = _mfc.fields_from(_mfc.probe())
+        for _k, _aliases in (("cpu_pct", ("cpu_pct", "cpu_util_pct", "cpu_total_pct")),
+                             ("free_ram_gb", ("free_ram_gb", "ram_free_gb"))):
+            for _a in _aliases:
+                if _f.get(_a) is not None:
+                    out[_k] = _f[_a]
+                    break
+    except Exception:
+        pass
+    try:
+        gf = _gpu_face_mod()
+        _g = gf.fields_from(gf.probe_live(), gf._stamp())
+        for _k in ("gpu_util_pct", "gpu_free_gb"):
+            if _g.get(_k) is not None:
+                out[_k] = _g[_k]
+    except Exception:
+        pass
+    return out
+
+
 def _paths(project):
     with io.open(os.path.join(project, "fleet", "machine.json"),
                  encoding="utf-8-sig") as fh:
@@ -285,6 +322,48 @@ def write(project, fields, state_path=None, heart_path=None, heal=True):
             hb[k] = val
             v["applied"].append(k)
 
+    # (1a) pinned health vocabulary (D-20261028-02 item 1, r2418): fill the
+    #      canonical readings the caller did not supply. Merge-only never deletes,
+    #      and a row that omits these reads as UNKNOWN on the health face -- the
+    #      omission is the defect, so probing here is the birth-station fix.
+    #      A caller-supplied value always wins; only None/missing gets a probe.
+    if heal:
+        try:
+            probed = canonical_readings()
+        except Exception as ex:
+            probed = {}
+            v["warnings"].append("probe skipped: %s" % str(ex)[:120])
+        for k in ("cpu_pct", "free_ram_gb"):
+            if hb.get(k) is None and isinstance(probed, dict) and probed.get(k) is not None:
+                hb[k] = probed[k]
+                v["applied"].append(k + " (probe)")
+        # GPU: write the WHOLE alias family in one shot. Filling only the pinned two
+        # leaves the face auditable-but-partial, so the next write's chokepoint pays
+        # a probe to expand the family -- that asymmetry is what made two identical
+        # writes differ (r2418 selftest L6).
+        if hb.get("gpu_util_pct") is None or hb.get("gpu_free_gb") is None:
+            try:
+                gf = _gpu_face_mod()
+                fam = gf.fields_from(gf.probe_live(), gf._stamp())
+            except Exception as ex:
+                fam = {}
+                v["warnings"].append("gpu fill skipped: %s" % str(ex)[:120])
+            for k, val in fam.items():
+                if hb.get(k) is None:
+                    hb[k] = val
+                    v["applied"].append(k + " (probe)")
+            # A face that already carried an alias under another spelling keeps its
+            # old number unless it is restated from the same probe -- that 606 MiB
+            # spread is what the pre-commit claw caught (r2418).
+            if fam:
+                try:
+                    for k, val in (gf.restate(hb, fam) or {}).items():
+                        if hb.get(k) != val:
+                            hb[k] = val
+                            v["applied"].append(k + " (restated)")
+                except Exception as ex:
+                    v["warnings"].append("gpu restate skipped: %s" % str(ex)[:120])
+
     # (1b) restate every GPU-memory spelling the face ALREADY carries from the
     #      same probe (r1388). Merge-only never deletes, so an alias the caller did
     #      not mention keeps the number it was written with -- that is how bm-c's
@@ -451,13 +530,26 @@ def selftest():
     v, rc = write(t, {"clock_read": "2026-10-24 06:00:00"})
     leg("L5 clock_read without 'T' refused rc3", 3, rc)
 
-    # L6 idempotent: second identical write changes nothing
+    # L6 idempotent: second identical write changes nothing. r2418: the write now
+    #    fills the pinned readings, so the probe must be held fixed for the two
+    #    calls to be comparable -- a live sample differs between calls by nature,
+    #    and comparing two samples would test the machine, not the writer.
     t = os.path.join(tmp, "L6")
     hp = _fixture(t, A, heart_ack=A)
-    write(t, {"round": 1110, "did": "q"})
-    b1 = io.open(hp, "rb").read()
-    write(t, {"round": 1110, "did": "q"})
-    b2 = io.open(hp, "rb").read()
+    mf6 = __import__("importlib").import_module("mem_cpu_face")
+    gf6 = _gpu_face_mod()
+    real_m6, real_g6, real_s6 = mf6.probe, gf6.probe_live, gf6._stamp
+    mf6.probe = lambda: {"cpu_load_pct": 12.0, "ram_free_mb": 18903.0,
+                         "ram_total_mb": 57344.0}
+    gf6.probe_live = lambda: {"util_pct": 3.0, "used_mib": 12000, "total_mib": 16384}
+    gf6._stamp = lambda: "2026-12-03T00:00:00+08:00"
+    try:
+        write(t, {"round": 1110, "did": "q"})
+        b1 = io.open(hp, "rb").read()
+        write(t, {"round": 1110, "did": "q"})
+        b2 = io.open(hp, "rb").read()
+    finally:
+        mf6.probe, gf6.probe_live, gf6._stamp = real_m6, real_g6, real_s6
     leg("L6 idempotent repeat write (byte identical)", True, b1 == b2)
 
     # L7 orders_ack_last mirrored from state
@@ -645,6 +737,50 @@ def selftest():
         globals()["_dump_atomic"] = real_dump
     leg("L18 a non-persisted field still fails the write (assertion alive)", 3, rc,
         "rc=%s err=%s" % (rc, (v.get("error") or "")[:40]))
+
+    # L19 r2418: a heartbeat that only knows legacy spellings gets the pinned
+    #     health vocabulary filled from the same probes the faces already trust.
+    t = os.path.join(tmp, "L19")
+    hp = _fixture(t, A, heart_ack=A,
+                  extra_heart={"cpu_cores": 32, "ram_free_pct": 33.3,
+                               "gpu_free_vram_gb": 4.67})
+    fixed = {"cpu_pct": 11.6, "free_ram_gb": 18.46,
+             "gpu_util_pct": 0.0, "gpu_free_gb": 4.45}
+    mf19 = importlib.import_module("mem_cpu_face")   # the module write() itself imports
+    gf19 = _gpu_face_mod()
+    real_mprobe, real_gprobe = mf19.probe, gf19.probe_live
+    mf19.probe = lambda: {"cpu_load_pct": fixed["cpu_pct"],
+                          "ram_free_mb": fixed["free_ram_gb"] * 1024.0,
+                          "ram_total_mb": 57344.0}
+    gf19.probe_live = lambda: {"util_pct": fixed["gpu_util_pct"], "used_mib": 12000,
+                               "total_mib": 16384}
+    try:
+        v, rc = write(t, {"did": "p"})
+    finally:
+        mf19.probe, gf19.probe_live = real_mprobe, real_gprobe
+    h = _load(hp)
+    _alias_ok = (isinstance(h.get("gpu_free_vram_mb"), (int, float))
+                 and isinstance(h.get("gpu_free_mb"), (int, float))
+                 and abs(h["gpu_free_vram_mb"] - h["gpu_free_mb"]) < 1)
+    leg("L19 legacy-only heartbeat gains the pinned health readings", True,
+        rc == 0 and all(h.get(k) is not None for k in CANON_READINGS) and _alias_ok,
+        "rc=%s got=%s alias_spread=%s" % (
+            rc, {k: h.get(k) for k in CANON_READINGS},
+            None if isinstance(h.get("gpu_free_vram_mb"), (int, float)) is False
+            else h.get("gpu_free_vram_mb")))
+
+    # L20 a caller-supplied reading is never overwritten by the fill
+    t = os.path.join(tmp, "L20")
+    hp = _fixture(t, A, heart_ack=A)
+    mf20 = importlib.import_module("mem_cpu_face")
+    real_m20 = mf20.probe
+    mf20.probe = lambda: {"cpu_load_pct": 77.0, "ram_free_mb": 1024.0,
+                          "ram_total_mb": 57344.0}
+    try:
+        v, rc = write(t, {"did": "q", "cpu_pct": 2.5})
+    finally:
+        mf20.probe = real_m20
+    leg("L20 caller reading wins over the probe", 2.5, _load(hp).get("cpu_pct"))
 
     ok = sum(1 for _, p in legs if p)
     print("\nselftest %d/%d %s" % (ok, len(legs),

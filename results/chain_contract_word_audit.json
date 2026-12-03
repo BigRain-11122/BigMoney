@@ -2,22 +2,41 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-02T15:07:02+0800",
+ "generated": "2026-12-03T11:02:53+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "f609c7e0eefc3039eaef252aa7a02189ebadc701fb1fcc1fd145658a69e867d9",
- "n_legs": 446,
- "n_writer_legs": 190,
- "n_candidates": 14,
- "n_probed": 14,
+ "chain_sha256": "bfd5dc1a313aab8fe89ed4931269082184bfb86cbbc619e0e26ad0b645b49949",
+ "n_legs": 453,
+ "n_writer_legs": 195,
+ "n_candidates": 13,
+ "n_probed": 13,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 24.1,
+ "elapsed_sec": 7.9,
  "rows": [
+  {
+   "leg": "etf_book_seat_mde",
+   "script": "scripts/etf_book_seat_mde.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_seat_mde.py",
+    "--check"
+   ],
+   "script_sha256": "e9cfbb1c5cf3022236ddd23639148e6069e020ce814c5cac91e984276ea40aa4",
+   "drift_words": [
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"published\": \"SEAT_TARGET_NOT_REACHED\", \"recomputed\": \"SEAT_TARGET_NOT_REACHED\", \"seats\": 30, \"checks\": {\"verdict_rederives\": true, \"verdict_seats_rederive\": true, \"mde_is_z80_se\": true, \"target_flag_per_row\": true, \"control_inside_tol\": true, \"control_universe_not_wider_than_published\": true, \"leg"
+  },
   {
    "leg": "etf_book_fill_venue",
    "script": "scripts/etf_book_fill_venue.py",
@@ -53,55 +72,6 @@
    "first_line": "voltarget_phase --check OK {'cells': 16, 'share_up': 1.0, 'median_pp': 1.5, 'noise_pp': 1.81} -> within noise: the arm wins on 4/4 phases with a median +1.50pp, but the control's own CAGR spans 1.81pp across those same phases -- the direction holds and the size cannot be told apart from calendar luc"
   },
   {
-   "leg": "alias_census",
-   "script": "scripts/etf_alias_census.py",
-   "check_cmd": [
-    "python",
-    "scripts/etf_alias_census.py",
-    "check"
-   ],
-   "script_sha256": "a8c61a562e04d17a413dd572be35cc5db5536eb00e8f31b4bba7238b02786bee",
-   "drift_words": [
-    "moved",
-    "drift"
-   ],
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "{\"ok\": true, \"problems\": [], \"families\": 41, \"chains\": 40}"
-  },
-  {
-   "leg": "harvest_census",
-   "script": "scripts/etf_swap_harvest_census.py",
-   "check_cmd": [
-    "python",
-    "scripts/etf_swap_harvest_census.py",
-    "check"
-   ],
-   "script_sha256": "160b75510f71c89dd1185af8ac7c2235ebfa4adb18952fef5d39ef72f90fc7cf",
-   "drift_words": [
-    "drift"
-   ],
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "CHECK OK problems=[] rows=1076 measured=834"
-  },
-  {
-   "leg": "alias_stability",
-   "script": "scripts/etf_alias_stability.py",
-   "check_cmd": [
-    "python",
-    "scripts/etf_alias_stability.py",
-    "check"
-   ],
-   "script_sha256": "269f00ba43e700ccfd49fb78a30c4bbcb5ca355e84ab9d45b30fcf676d775710",
-   "drift_words": [
-    "drift"
-   ],
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "{\"artifact\": \"etf_alias_stability\", \"ok\": true, \"problems\": [], \"n_pairs\": 741, \"verdict\": \"WINDOW_LUCK\"}"
-  },
-  {
    "leg": "etf_book_width_neighbors",
    "script": "scripts/etf_book_width_neighbors.py",
    "check_cmd": [
@@ -130,7 +100,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "����Ҫ **0.456630**�����ֻ�� **0.431646**���� 2.50pp�������ŵ�������� **39 �� + 42 �� + 26 �� + 45 �� + 29 ��**�������Եļ��۳� **24,929.20 Ԫ**�� ���Ȳ���**һ��**������˵��� **513690**��513690 �Ķ���ϵ� **0.0075pp** �͹�������һ�֣�����ÿ����Ҫ 0.0198~0.0863pp��"
+   "first_line": "����Ҫ **0.456630**�����ֻ�� **0.431646**���� 2.50pp�������ŵ�������� **39 �� + 42 �� + 26 �� + 45 �� + 29 ��**�������Եļ��۳� **24,943.30 Ԫ**�� ���Ȳ���**һ��**������˵��� **510760**��510760 �Ķ���ϵ� **0.0051pp** �͹�������һ�֣�����ÿ����Ҫ 0.0192~0.0674pp��"
   },
   {
    "leg": "sibling_entry",
@@ -146,7 +116,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,340"
+   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,314"
   },
   {
    "leg": "toll_scope",
@@ -245,6 +215,22 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "check ok: 4 arms, base 8.95% -> flat 7.72%, gate 0.0"
+  },
+  {
+   "leg": "basis_timing_frames",
+   "script": "scripts/basis_timing_frames.py",
+   "check_cmd": [
+    "python",
+    "scripts/basis_timing_frames.py",
+    "check"
+   ],
+   "script_sha256": "a46188186f9dfc5531e9dd72d35d57ee8dd4ba417d58bd09ed8dce10f3980926",
+   "drift_words": [
+    "moved"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 2 product(s), frames and bridge reproduce, page block byte-equal"
   }
  ]
 }

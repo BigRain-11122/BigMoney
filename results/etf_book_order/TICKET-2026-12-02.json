@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-02",
  "beta_target": 0.2,
- "generated": "2026-12-03T07:06:00+08:00",
+ "generated": "2026-12-03T11:04:36+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -515,7 +515,7 @@
     "pct": 1.7677,
     "annual_cny": 10053.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-03T05:09:31",
+    "asof": "2026-12-03T07:47:54",
     "book_cagr_without_pct": 11.48,
     "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
@@ -588,7 +588,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-03 07:06:00",
+   "at": "2026-12-03 11:04:36",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -911,7 +911,7 @@
   "unexplained": [],
   "unexplained_total_cny": 0,
   "unexplained_unpriced_rows": 0,
-  "ledger_action": "updated",
+  "ledger_action": "kept",
   "ledger_row": {
    "bar": "2026-12-02",
    "kind": "execution",
@@ -1190,45 +1190,19 @@
     "bar": "2026-12-02",
     "same_bar": true,
     "lots": {
-     "159519": 506,
-     "159655": 450,
-     "510760": 678,
-     "512040": 723,
-     "513690": 772
+     "159519": 507,
+     "159655": 447,
+     "510760": 673,
+     "512040": 726,
+     "513690": 776
     },
-    "cash_cny": 568710.0
+    "cash_cny": 568686.0
    },
-   "page_vs_ledger_lots": [
-    {
-     "symbol": "159519",
-     "page_lots": 506,
-     "ledger_lots": 507
-    },
-    {
-     "symbol": "159655",
-     "page_lots": 450,
-     "ledger_lots": 447
-    },
-    {
-     "symbol": "510760",
-     "page_lots": 678,
-     "ledger_lots": 673
-    },
-    {
-     "symbol": "512040",
-     "page_lots": 723,
-     "ledger_lots": 726
-    },
-    {
-     "symbol": "513690",
-     "page_lots": 772,
-     "ledger_lots": 776
-    }
-   ],
+   "page_vs_ledger_lots": [],
    "page_vs_ledger_cash": {
-    "page": 568710.0,
+    "page": 568686.0,
     "ledger": 568686.3,
-    "page_minus_ledger": 23.7
+    "page_minus_ledger": -0.3
    },
    "page_vs_ledger_agree": false
   },
@@ -1646,7 +1620,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-03T07:06:00",
+  "generated": "2026-12-03T11:04:36",
   "evidence_cutoff": "2026-12-02",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1793,7 +1767,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-03T07:06:00",
+  "generated": "2026-12-03T11:04:36",
   "evidence_cutoff": "2026-12-02",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -2156,12 +2130,10 @@
  },
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
-  "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 3 different panels (0da5db6f, 612e4257, 706c06e0): per-cell deltas across worlds are world differences, not rule effects",
+  "verdict": "ONE_WORLD",
+  "detail": "all 11 faces priced 0da5db6fb52db845",
   "panels": [
-   "0da5db6fb52db845",
-   "612e4257cd37fe8c",
-   "706c06e09a2cc87d"
+   "0da5db6fb52db845"
   ],
   "arms": 10,
   "evidence_cutoff": "2026-12-02",
@@ -2182,61 +2154,38 @@
      "baseline",
      "buffer_k02",
      "buffer_k05",
+     "buffer_k05_cost20",
      "buffer_k10",
      "buffer_k20",
      "buffer_k40",
+     "cost0",
      "cost05",
-     "cost20"
+     "cost20",
+     "cost40"
     ],
     "last": "2026-12-02",
     "bars": 5293,
     "columns": 1650,
     "bars_fewer_than_newest": 0
-   },
-   {
-    "digest": "612e4257cd37fe8c",
-    "faces": [
-     "buffer_k05_cost20",
-     "cost0"
-    ],
-    "last": "2026-11-27",
-    "bars": 5290,
-    "columns": 1648,
-    "bars_fewer_than_newest": 3
-   },
-   {
-    "digest": "706c06e09a2cc87d",
-    "faces": [
-     "cost40"
-    ],
-    "last": "2026-11-24",
-    "bars": 5287,
-    "columns": 1640,
-    "bars_fewer_than_newest": 6
    }
   ],
-  "priced_same_panel": false,
+  "priced_same_panel": true,
   "comparable": [
    "buffer_k02",
    "buffer_k05",
+   "buffer_k05_cost20",
    "buffer_k10",
    "buffer_k20",
    "buffer_k40",
-   "cost05",
-   "cost20"
-  ],
-  "withheld": [
-   "buffer_k05_cost20",
    "cost0",
+   "cost05",
+   "cost20",
    "cost40"
   ],
+  "withheld": [],
   "cost_axis": {
-   "readable": false,
-   "withheld": [
-    "buffer_k05_cost20",
-    "cost0",
-    "cost40"
-   ],
+   "readable": true,
+   "withheld": [],
    "arms": [
     {
      "arm": "buffer_k02",
@@ -2252,8 +2201,8 @@
     },
     {
      "arm": "buffer_k05_cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.05 at 20bp/side -- the interaction neither family tested: does a buffer that is harmless at 10bp recover any of the -1.41pp the 20bp toll costs?"
     },
     {
@@ -2276,8 +2225,8 @@
     },
     {
      "arm": "cost0",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "0bp/side on the whole grid (no toll at all) -- if the ordering only appears here, the ordering is bought with the toll and the 10bp reading stands"
     },
     {
@@ -2294,8 +2243,8 @@
     },
     {
      "arm": "cost40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "40bp/side on the whole grid (4x the production toll -- does 'the cadence is quotable' have a toll ceiling, and does the ordering vanish first?)"
     }
    ]
@@ -2418,29 +2367,23 @@
   },
   "receipt": {
    "present": true,
-   "stale": true,
-   "group": "all",
-   "group_arms": 11,
-   "group_verdict": "SPLIT_WORLDS",
-   "world": null,
+   "stale": false,
+   "group": "buffer",
+   "group_arms": 5,
+   "group_verdict": "ONE_WORLD",
+   "world": "0da5db6fb52db845",
    "world_now": "0da5db6fb52db845",
    "bar": "2026-12-02",
-   "covers_family": true,
+   "covers_family": false,
    "family": {
-    "stale_arms": [
-     "cost0",
-     "cost40"
-    ],
+    "stale_arms": [],
     "total": 11
    },
-   "detail": "the run itself left 3 panels across its own faces (0da5db6f, 612e4257, 706c06e0)",
+   "detail": "group buffer (5 of 11 arms) paid for 0da5db6f -- still the family's world (bar 2026-12-02)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-03T06:40:57+0800",
-   "elapsed_sec": 1079.9,
-   "rebuilt": [
-    "cost05",
-    "cost20"
-   ]
+   "generated": "2026-12-03T09:15:20+0800",
+   "elapsed_sec": null,
+   "rebuilt": []
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
