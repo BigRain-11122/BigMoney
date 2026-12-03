@@ -5979,3 +5979,57 @@ watermark verdict=**绿**（red=false，`results/watermark_red.json` lane=health
 登记簿：本轮无清扫/归档动作（记忆整编=热冷整编，treasure_guard 不适用；归档件为新增，未删任何件）。
 
 本地未达 origin commit 数=0
+
+
+## r2424 · 2026-12-03 14:40-15:10 bm-c
+
+watermark verdict=**绿**（red=false；`py_watermark` = py_low_board_clear 白名单合法 idle：板空+池空+链在飞）
+
+**① CEO 三行（过程可见面）**
+- 当前活：S6 链 119/453（本轮新增 9 腿 rc0，334 腿排队），每片后重生成 CEO 一页纸
+- 最近实物：`docs/live_usage/LIVE-2026-12-03.md`（15:06 重生成，`check` = OK 页不落后于答案书）· `docs/daily_report/REPORT-2026-12-03.md`（15:07）· `results/dashboard_status.js`（stale-takeover derive）
+- 下个里程碑：链 119→453 续完 + 冒烟保持全绿（≤48h）
+
+**② 产品增量**：链 1 片 resume（`s6_chain_resume.py run --round=2422 --budget-sec=480 --max-legs 60`）= **9 腿 rc0 / 546s**，推进 110→**119/453**。本片跑完的重腿：`etf_sign_stability`(63.1s)、`etf_book_production`(54.3s)、`etf_book_causal_headline`(50.1s)、`etf_book_causal_rebuild`(89.6s，audits A3/A4/A5 全 True)、`etf_book_block_write`（BLOCKS-2026-12-02.json）。随后 `ceo_live_usage.py` 重生成 + `check` 绿、`daily_report.py run`（faces=5）、`monitor.build_status`（bm-a 心跳 21310min 陈旧 → 按 O-2100 s2.4 STALE_MIN 合法 stale-takeover derive）。
+
+**③ 自捕坑一条（方法论级，可复用）**：`Tools/s6_chain_bmc.py --all --max-legs=K` 的实际语义是 `legs[:K]`——**每次都从第 0 腿起算，不是「续 K 腿」**。本轮前三次 `--max-legs=40/60/60` 因此把 0-59 腿重跑了两遍（腿幂等故无误伤，但白烧 ~4 分钟 CPU，尤其 `idx_fut_carry_risk` 41s/次、`etf_book_idle_cash` 42s/次）。真正推进只认 `s6_chain_resume.py run`（按 progress journal 跳过已做腿）。How：要「继续」用 resume；要「抽查某族」用 `--only=`；`--max-legs` 只适合作 top-N 冒烟，不能当进度记。另：resume 的 IN_FLIGHT 窗=15 分钟（本轮最后腿 15:03:50 收，下一片须 15:19 后）。
+
+**④ 探针与守卫**：孤儿面 0（py_faces=4，resident_servers=1）；同宿主竞争 `rc0 CLEAN`（单宿主 pid=101212，11 处调度/自身写面排除）→ 共享面可写；`attrition_ledger_guard scan` CLEAN（4 账本，3 处历史缩行 healed）；D-19 水位读 origin blob 字节：decisions `79e3083b…` 与本机水位逐位相同=零新决策；`register_loop_task` no-op（pin=0，首 fire 15:00）；watchdog 重建（S4U XML flip 拒权=已知限制留档）；pre-commit/pre-push 幂等重装；inbox 空；`update_fund_premium snapshot` 15:30 门前诚实 no-op。
+
+**⑤ S1 冒烟**：`smoke_reuse_probe` → `SMOKE_FINISHED: 833 legs, 833 pass, 0 fail (14:30:53)`，按判语四态**直接采信不重跑**；链内 `smoke_red_recheck` 腿复核该点名册一致（recheck 面匹配 14:30:54 名册）→ 本轮无红可修。
+
+**未做/留白（如实）**：全量冒烟本轮未重跑（采信 14:30:53 全绿 + 链内 recheck）；链 119→453 未完（剩 334 腿，含 50-90s 重腿若干，按 8 分钟片约需 30+ 轮）；S4U 提权仍缺；`strategy_scorecard` 宿主守卫照旧（本机链腿已产出 6/28/7 张卡）。
+
+登记簿：本轮无清扫/归档/删除动作，未删任何件（treasure_guard 不适用）。
+
+本地未达 origin commit 数=0
+
+## r2425 窗 2026-12-03 15:15-15:30 bm-c
+
+watermark verdict=绿（red=false·lane=healthy）；同宿主竞争 `rc=4 MULTI_HOST_QUIET`（peer pid 19012 interactive，repo_writers=0）→ 本轮执行律=**只落新增文件面**，未改共享面、未重跑 S6 链。
+
+**CEO 三行（过程可见面）**
+- 当前活：旗舰资本的「这笔钱装不装得下」被两个相反的数字同时印在同一个决策面上，本轮把它钉死在原始面板上。
+- 最近实物：`results/capacity_caveat_drift_audit.json`（15:27 生成·verdict=CAVEAT_IS_STALE_THE_BODY_IS_RIGHT）＋`research/CAPACITY_CAVEAT_DRIFT.md`＋`scripts/capacity_caveat_drift_audit.py`（selftest 2/2，含两条负控）。一句话：1% ADV 那条线最近 60 个交易日 **60 天全过**（不是 4 天），最差一天也只用掉线宽的 1/4——面上那句「这本书现在装不下钱」是过时的手写句子。
+- 下个里程碑：把 `capital_marginal_road.py` 的 caveat 从手写改成派生（11.11%→取 `etf_detail.ann_pct`；4/60→取 `capacity.etf_pass_rate_pct`），下一窗做（≤48h）。
+
+**① 产品增量（本轮主产出·能跑能查实物）**
+
+发现问题：`results/capital_marginal_road.json`（决定「下一笔 179,702 元给 ETF 书还是买 1 张 IC」的面）第一条 caveat 与**它自己的正文**矛盾两处——caveat 写 "11.11%"，正文 `etf_detail.ann_pct`=11.48；caveat 写 1% ADV「holds on 4 of the last 60 sessions」，正文 `capacity.etf_pass_rate_pct`=100.0（60/60）。第二处是判词的承重句（"the marginal yuan is priced at a rate the book cannot currently execute"）——读 caveat 与读正文会得出相反结论。
+
+独立复算（不采信任何仓内面做算术）：`scripts/capacity_caveat_drift_audit.py` 用原始 ETF 面板重算同一笔单子（5 名等权 / 100 万透镜 / 每名 20 万），两种 ADV 口径各算一遍——
+- 口径 A（槽位近 20 个「收盘×成交量」的中位）：60/60 过线，100%，最差读数 0.2492%（线 1.00%）；
+- 口径 B（20 根滚动中位序列的末 20 值中位）：60/60 过线，100%；
+- 容量面自报：60/60。
+
+→ **正文对，caveat 是手写陈旧句**。根因=该 caveat 是字符串字面量（`scripts/capital_marginal_road.py` 第 201-205 行），容量面移动后没有任何东西复查它（r1850/r1788 同族：数字住在句子里，就永远不会发现自己过期）。
+
+**② 探针面**：孤儿面 0（py_faces=5、resident_servers=1）；本轮无清扫/归档/删除动作，treasure_guard 不适用；闲置判读 green_idle=true / pool 空 / agenda_starved=true，本轮有实际产出已 `idle_trigger --worked` 清零（idle_rounds 1→0）。
+
+**③ 收编声明**：上一窗的 r2424 报告块（S6 110→119/453、9 腿 rc0）与其产物在盘上未提交、其会话已不在（存活宿主只有本窗与 15:14:56 起的交互宿主 pid 19012）——本轮按「只定向 add 本轮产出」提交时一并带上，避免该窗产物继续悬空（未改其内容）。
+
+**未做/留白（如实）**：共享面（该 face 与 `capital_marginal_road.py`）本轮未修——竞争律禁改；S6 链未推进（仍 119/453）；全量冒烟未重跑（沿用 14:30:53 名册）；S4U 提权仍缺。
+
+登记簿：本轮无清扫/归档/删除动作，未删任何件。
+
+本地未达 origin commit 数=0
