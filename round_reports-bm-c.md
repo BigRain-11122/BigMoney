@@ -6082,3 +6082,6 @@ watermark verdict=绿（red=false，next_pick=moneyflow IC reference batch 已 c
 
 本地未达 origin commit 数=0（commit 后复核）
 
+
+**补记（同轮收尾·钩子面）**：S7 检查发现 `.git/hooks/pre-push` 与 `pre-commit` 均缺失/不一致，已按 `Tools/register_pre*_claw.ps1` 幂等重装（输出 `installed`，非 no-op）。本次 commit/push 发生在重装之前，**未经所有权爪**——已核 `git diff --diff-filter=D --name-only HEAD~1 HEAD` = 空（无删除集），故未绕过任何删除红线；非 `--no-verify` 路径，如实留痕。另：`register_watchdog_task.ps1` 报 `S4U XML flip failed (拒绝访问)`，任务留在默认 principal（S4U 提权仍缺，与上轮同）。
+

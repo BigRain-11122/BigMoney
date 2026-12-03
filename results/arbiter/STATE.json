@@ -1,55 +1,39 @@
 {
- "ts": "2026-12-03T16:11:39+08:00",
- "ram_free_gb": 24.92,
- "cpu_load_pct": 13.3,
+ "ts": "2026-12-03T16:22:17+08:00",
+ "ram_free_gb": 33.78,
+ "cpu_load_pct": 97.5,
  "gpu": {
   "available": true,
-  "util_pct": 19,
-  "vram_used_mb": 6521,
+  "util_pct": 0,
+  "vram_used_mb": 2035,
   "vram_total_mb": 16384
  },
  "comfy_8188": {
-  "running": 1,
-  "pending": 1
+  "running": null,
+  "pending": null
  },
  "comfy_8189": {
   "running": null,
   "pending": null
  },
- "media_jobs": [
-  {
-   "pid": 49652,
-   "mb": 4302,
-   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory"
-  },
-  {
-   "pid": 69716,
-   "mb": 1012,
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\LibTV\\local-h3\\runtime\\h3-managed-v1-20260928\\python_embeded\\python.exe -s C:\\Users\\Dasheng\\AppData\\Local\\LibTV\\local-h3\\runtime\\"
-  }
- ],
+ "media_jobs": [],
  "quant_jobs": [
   {
-   "pid": 44916,
-   "mb": 22,
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\s6_chain_bmc.py --round=2427 --all --max-legs=60"
+   "pid": 60764,
+   "mb": 20,
+   "cmd": "pythonw.exe K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\block_board.py --fix-safe"
   },
   {
    "pid": 79328,
-   "mb": 56,
+   "mb": 7,
    "cmd": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\iteration_loop.ps"
   },
   {
    "pid": 82272,
-   "mb": 24,
+   "mb": 20,
    "cmd": "wscript.exe //B //nologo K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\InvisibleRunner.vbs powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\Fl"
-  },
-  {
-   "pid": 83248,
-   "mb": 56,
-   "cmd": "C:\\Program Files\\PowerShell\\7\\pwsh.exe -NoProfile -Command try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console"
   }
  ],
- "media_cpu_jobs": 2,
- "media_ram_gb": 5.19
+ "media_cpu_jobs": 0,
+ "media_ram_gb": 0.0
 }
