@@ -2,60 +2,60 @@
  "cagr": {
   "n": 2000,
   "pct": {
-   "1": 0.015703214750812496,
-   "5": 0.0397831742405524,
-   "25": 0.07288578209261826,
-   "50": 0.09661930093445636,
-   "75": 0.12339047122929347,
-   "95": 0.16395903891259722,
-   "99": 0.20133604110612238
+   "1": 0.016115943729808836,
+   "5": 0.03852155901868113,
+   "25": 0.07200618854506835,
+   "50": 0.09794383794376005,
+   "75": 0.12335917700003834,
+   "95": 0.1641743094292183,
+   "99": 0.19933067295000864
   },
-  "mean": 0.09875532029554675,
-  "min": -0.012916731528906045,
-  "max": 0.2417527035922915,
+  "mean": 0.09893365246511862,
+  "min": -0.027380626265390395,
+  "max": 0.2346444785683357,
   "point": 0.096,
-  "point_pctile": 49.4
+  "point_pctile": 48.0
  },
  "sharpe": {
   "n": 2000,
   "pct": {
-   "1": 0.2057019133102483,
-   "5": 0.446100419002227,
-   "25": 0.7549892108588798,
-   "50": 0.9804972360485007,
-   "75": 1.220834009756202,
-   "95": 1.5677954774289762,
-   "99": 1.8381850131659585
+   "1": 0.21461774031969474,
+   "5": 0.4337647581520387,
+   "25": 0.7559096123615747,
+   "50": 0.992238800304486,
+   "75": 1.2302572430532528,
+   "95": 1.5657454786550535,
+   "99": 1.827016475587377
   },
-  "mean": 0.9928533891615642,
-  "min": -0.07401435265599908,
-  "max": 2.2421912202088,
-  "point": 0.99,
-  "point_pctile": 50.9
+  "mean": 0.9947881749394946,
+  "min": -0.22399452945957518,
+  "max": 2.1265603539972737,
+  "point": 0.991,
+  "point_pctile": 50.0
  },
  "maxdd": {
   "n": 2000,
   "pct": {
-   "1": -0.2452953425663126,
-   "5": -0.2002308607613859,
-   "25": -0.1530791296920626,
-   "50": -0.128003671509185,
-   "75": -0.10746474957578123,
-   "95": -0.08963433397247444,
-   "99": -0.07854589973434811
+   "1": -0.2495443217671393,
+   "5": -0.20223804346800026,
+   "25": -0.15354407572388584,
+   "50": -0.12686917568996497,
+   "75": -0.10791428552698354,
+   "95": -0.0882890654361824,
+   "99": -0.07477562030206546
   },
-  "mean": -0.13423631039746908,
-  "min": -0.30748817699226805,
-  "max": -0.05691192516752275,
+  "mean": -0.13406126786631942,
+  "min": -0.3167041403356271,
+  "max": -0.059564034845426606,
   "point": -0.1132,
-  "point_pctile": 68.2
+  "point_pctile": 68.3
  },
  "shares": {
-  "cagr_le_zero": 0.002,
-  "maxdd_le_line": 0.051,
+  "cagr_le_zero": 0.003,
+  "maxdd_le_line": 0.054,
   "n_resamples": 2000
  },
- "evidence_cutoff": "2026-12-02",
+ "evidence_cutoff": "2026-12-03",
  "script": "scripts/etf_book_nav_envelope.py",
  "criteria": {
   "book": {
@@ -86,17 +86,17 @@
    "frozen": "constants written before the first run; the gate refuses a face that echoes others"
   }
  },
- "series_file": "NAV-2026-12-02.json",
- "bars": 1675,
- "bars_per_year": 242.15,
+ "series_file": "NAV-2026-12-03.json",
+ "bars": 1676,
+ "bars_per_year": 242.199,
  "point_estimate": {
   "cagr": 0.096,
-  "sharpe": 0.99,
+  "sharpe": 0.991,
   "maxdd": -0.1132
  },
  "series_refreshed": {
-  "from": "2026-12-01",
-  "to": "2026-12-02",
+  "from": "2026-12-02",
+  "to": "2026-12-03",
   "direction": "behind"
  },
  "book_reconciliation": {
@@ -107,6 +107,6 @@
   "verdict": "same_object",
   "tolerance_pp": 0.25
  },
- "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.98%/9.66%/16.40% per year, Sharpe 0.45/0.98/1.57, maxDD -20.02%/-12.80%/-8.96%; the published point estimate 9.60% sits at the 49.4 pctile; 0.2% of resamples lose money and 5.1% break a -20% drawdown | these are the published book's own numbers: this series reads 9.60% against the production cell n12_vt08 at 9.60%",
- "file": "ENVELOPE-2026-12-02.json"
+ "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.85%/9.79%/16.42% per year, Sharpe 0.43/0.99/1.57, maxDD -20.22%/-12.69%/-8.83%; the published point estimate 9.60% sits at the 48.0 pctile; 0.3% of resamples lose money and 5.4% break a -20% drawdown | these are the published book's own numbers: this series reads 9.60% against the production cell n12_vt08 at 9.60%",
+ "file": "ENVELOPE-2026-12-03.json"
 }
