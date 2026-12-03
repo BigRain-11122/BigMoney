@@ -6206,3 +6206,20 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - 做了什么：接手上一宿主被 kill 后遗留的 12-03 bar 重 derive 面（树内 67 面未提交）——链片 31 腿（--only 点名 etf_book 族+k_grid+supply_gate+ceo page+three_book_wallet 等）实测 30 腿 rc=0、1 腿 rc=2（three_book_wallet 首跑 STALE 后手工复跑 rc=0）；补跑 update_index_daily 使四条指数面板到齐 2026-12-03（原 12-02，是「every index panel reaches the futures last bar」红项的根）；bench_cmdty_open_capital 的 0-dp 舍入容差修正（16+/3-）使 selftest 17/17。
 - 验证证据：results/_s6chain_progress.bm-c.jsonl（round=2440 31 腿）；index_daily no-op all 4 codes cover 2026-12-03；bench_cmdty_open_capital selftest 17/17；全量冒烟 pid 95864 在跑，结果记本轮尾件日志 logs/smoke_legs.json。
 - 下轮指针：①采信本轮冒烟摘要，逐族把剩余红项按「STALE 面→补 derive / 判据红→修闸」分派；②live_book_section_bars 的 roster_audit 节缺链腿（r1322 族）待接；③dashboard 与 board 的窗口余量行相差 1 个 session（moneyflow 13 vs 12、sina_mf 15 vs 14）待对账。
+
+### round 2441 — 2026-12-04 04:18 +08:00
+- watermark: py_cpu=0.0% / cpu_total=65.0% verdict=insufficient_history（window n=2；另一宿主的全量冒烟 833 腿在跑，合法满载）
+- 孤儿面=2（只报不收：pid 53684=s6 链片已自收口；另一为 idle-guard 常驻。探针件 results/_orphan_face_probe.bm-c.json）
+- 同宿主竞争探针：REPO-WRITE-CONTENTION CLEAN rc=0（单宿主，证据 results/_repo_write_contention.bm-c.json）
+- 当前活：把 03:47 那张全量冒烟的 6 条红逐条按根因治好（面重新发布/页面重建/英文自陈改中文），不是放宽闸
+- 最近实物：docs/live_book/LIVE-BOOK-20261203.md（重建，underwater 面到 12-03、票与页摘要同为 e21e03ea3ec8fb63，04:14）；docs/live_usage/LIVE-2026-12-04.md（04:06）
+- 下个里程碑：六腿单独复跑取绿灯摘要 + 下一轮全量冒烟回归（≤48h）
+- 做了什么：接手上一宿主被 kill 后遗留的未提交面并逐条收口——①etf_book_permission_vs_size 上游 DECISION.json 移动 → run 重发后 check OK（5 行）；②chain_contract_word_audit 因上一宿主新增 lane_roster_disk_audit 链腿（454→455）读成 STALE → run 重发，永久红 1→0（basis_timing_frames 的 CHECK FAILED 实为面停在旧 bar，重跑后 CHECK OK）；③中文 CEO 页新出现 1 行英文自陈（ah_panel 的 loss_mode）→ 把该车道声明改成中文（不再整页 accept 放宽）；④etf_book_day_delta 单独复跑 rc0（冒烟期面在动=假红）；⑤sleeve-gate 页不印面自己的「5 个网格 / 15 条路径 / 3 条」→ 重 derive etf_book_sleeve_paths（passed 6→3，12-02 口径）+ 书页 rebuild；⑥操作员页现金半与票不同世界（页 repaired 1650 列 / 尾 12-02 vs 票 raw 1651 列 / 尾 12-03）→ 重 derive etf_book_underwater（到 12-03）+ 重开 TICKET-2026-12-03 + 书页 rebuild，两处 panel_digest 现全等。
+- 验证证据：四腿复跑 rc0（permission_vs_size CHECK OK / contract-word ok n_current=13 / zh census new=0 / day_delta check rc0）；sleeve-gate 页面对齐逐词 PASS；现金半三档（spot 1.31%→7,452 / mean_tail 1.3476%→7,666 / window 2.0751%→11,804）页与票逐字段相等；live_book_section_bars CHECK_OK（off=29、on-day 46/75）；three_book_wallet 13/13 + check OK；attrition guard CLEAN。
+- 冒烟：采信 03:47 宿主那张 833 腿摘要（827 pass / 6 fail），6 条红全部按上面根因处置，未重起第二张。
+- 数据面：update_daily 0 新行 cutoff=12-03；regime RED(shadow)·ORANGE 基础 22 天；market_clock CALL-2026-12-03 cell=RED_COOL；ah_panel 12-03 刷新（分离进程，状态件仍报 12-02/complete=false，如实记）；ths_panel 分离刷新已 spawn；minute_feed 09:15 前合法 no-op；update_fund_premium 15:30 前合法 no-op。
+- S7：Bigmoney-IterationLoop 针位 ok（pin=0 current=0 no-op）；Bigmoney-LoopWatchdog **S4U XML 翻转失败（拒绝访问）→ 任务留在默认 principal（LogonType 回归面），需管理员 UAC 人工过一遍**；pre-commit/pre-push 爪 ok；登记簿零命中（treasure_guard prescan 0/3）。
+- 清扫：删 3 个本会话遗留临时探针脚本（_red_probe_r2441.py / _s05_bmc_r2441.py / _wnd_probe_r2441.py），prescan 零命中。
+- 诚实边界：书页 75 节里仍有 29 节不在 2026-12-03（各自设计日，最旧 width_fit 落后 16 个交易日）；compute_audit 报 FLAG:pool_starvation,supply_floor（供给地板 3 条缺口，全部候选按日历口径判负/不可判，非缺工）。
+- 本地未达 origin commit 数：见收尾实测。
+- 收尾实测：commit a11c132030 已推 origin/main（push 后 fetch：behind=0 / ahead=0）。
