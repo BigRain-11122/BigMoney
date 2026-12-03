@@ -6223,3 +6223,19 @@ egister_watchdog_task.ps1 仍报 S4U XML flip 失败（拒绝访问），任务�
 - 诚实边界：书页 75 节里仍有 29 节不在 2026-12-03（各自设计日，最旧 width_fit 落后 16 个交易日）；compute_audit 报 FLAG:pool_starvation,supply_floor（供给地板 3 条缺口，全部候选按日历口径判负/不可判，非缺工）。
 - 本地未达 origin commit 数：见收尾实测。
 - 收尾实测：commit a11c132030 已推 origin/main（push 后 fetch：behind=0 / ahead=0）。
+
+### round 2443 — 2026-12-04 05:03 +08:00
+- watermark: py_cpu=4.4% / cpu_total=57.0% verdict=insufficient_history（window n=1；在飞=2442 链片 etf_book_pre2020 refresh 单核满载 912s CPU/15min，合法满载）
+- 孤儿面=2（只报不收：pid 60676 陈 multiprocessing spawn、pid 70696 mv_loop daemon，均 CPU 停滞；在飞链 pid 79320 父进程已死但 CPU 继续推进＝按 r1241 律不杀不重启，等产物落盘）
+- 同宿主竞争探针：REPO-WRITE-CONTENTION CLEAN rc=0（单宿主；证据 results/_repo_write_contention.bm-c.json）
+- 同树在飞：round 2442 的宿主已死，其 S6 链（105/455，pid 79320，r2442 标签）仍在写共享面 → 本轮只落新增文件面，未跑第二条链、未改共享面（r1241/r1907）
+- 当前活：问「这 11.5% 是不是靠年轻 ETF 撑的」——把生产候选（去债+8% 波动目标）按上市年限切开重跑
+- 最近实物：scripts/etf_book_cohort_age.py + results/etf_book_cohort_age.json + research/ETF-BOOK-COHORT-AGE.md（05:00）
+- 下个里程碑：2442 链收口后复核 3 条冒烟红是否归零（CEO 页 self-stamp）+ 把年限面接链腿（≤48h）
+- 做了什么：新建 `scripts/etf_book_cohort_age.py`（同一条腿链 `open_to_open_equity`，只改可买池的年龄闸、逐 bar 因果），六臂实测：all_vt08 11.48%/夏普 1.131/回撤 -10.21%（逐位复现生产候选）；mature1 11.45%；mature3 10.52%/1.040/-10.46%（差 -0.96pp，样本外 -0.56pp）；young_only(<3y) 8.08%/0.882；all_noVT 15.83% vs mature3_noVT 15.03%（样本外 24.24% > 22.64%）。选坑普查：>=3 年占 65.5%、1-3 年 34.1%、<1 年 0.5%（272 坑里 2 次）。判决 SURVIVES_HISTORY_CUT＝新基金红利不是这 11.5% 的来源。
+- 验证证据：`python scripts/etf_book_cohort_age.py selftest` 6/6 PASS；`check` CHECK OK arms=6 universe=1542 mature3_gap=-0.96pp；面 results/etf_book_cohort_age.json
+- 诚实边界：票池无已退市 ETF，「死掉的基金当年是否被选中」这一半幸存者偏差未被本检验消除；2020 年以前上市的名字在面板里第一根 bar 都算 2020-01-01（把老名字算年轻＝保守方向）
+- 冒烟：采信 04:41:42 那张（835 腿 / 830 pass / 3 fail / 2 UNVERIFIED），未起第二张。3 红根因＝CEO 页比两面旧一代：etf_book_idle_cash asof 04:30、idx_fut_carry_risk generated 04:27 vs 页 04:05（r1781 self-stamp），capital_union_decision 为 STALE；三者都归在飞链的页腿/资本腿，本轮不改共享面 → 交下一轮复核
+- S0.5：订单未回执涉本机=0（fleet/orders 119 件全 ack）；决策水位 79e3083b 未变（origin blob 250,586B / SHA-256 逐位相等）→ 零动作
+- S7：Bigmoney-IterationLoop 在场（pin=0 current=0 no-op）；Bigmoney-LoopWatchdog 在场；pre-commit/pre-push 爪重装（LF 归一）；attrition guard CLEAN（4 账本，healed 注记照录）；treasure_guard prescan 对 research/ 家族 rc3（新增文件非清扫动作，零删除）
+- 未做数据链：S6 数据/面板维护由在飞链承担，本轮不并发跑第二条（避免双烧与共享面竞写）

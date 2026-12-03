@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把 ETF 复合书的定价面板从 12-02 解锁到 12-03：先刷新 1,725 只宽面板，再按依赖顺序重出票据与十个换票面，最后让 CEO 页说清楚它读的是哪一天",
-  "最近实物": "docs/live_usage/LIVE-2026-12-03.md（⓪ 节全部面同步 2026-12-03）+ results/etf_book_order/TICKET-2026-12-03.json（as_of=2026-12-03, rows+=1）+ data/etf_premium/snap/2026-12-03.csv（1669 行）",
-  "下个里程碑": "等分离冒烟（results/_smoke_r2435.out.txt）收口并复核红项归零，窗 ≤2h；其后把 BK- 答案面与 WORK-BANK 状态对齐"
+  "当前活": "把生产候选（去债+8% 波动目标）按 ETF 上市年限切开，验这 11.5% 是不是新基金红利",
+  "最近实物": "scripts/etf_book_cohort_age.py + results/etf_book_cohort_age.json + research/ETF-BOOK-COHORT-AGE.md（判决 SURVIVES_HISTORY_CUT：3 年门槛只少 0.96pp，选坑 99.5% 是 1 年以上）",
+  "下个里程碑": "2442 链收口后复核 3 条冒烟红归零并把年限面接链腿（≤48h）"
  },
  "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
  "activity": "r2431 bench cell answer truth",
- "activity_now": "r2435 宽 ETF 面板解锁：data/daily 从 12-02 刷到 12-03（1715/1725），书链与 CEO 页全部追平当日收盘",
- "activity_now_round": 2435,
+ "activity_now": "r2443 年限分解：all 11.48% → 只买 3 年+ 10.52%（-0.96pp），young_only 8.08%，选坑 <1y 仅 0.5% —— 新基金红利不是这 11.5% 的来源",
+ "activity_now_round": 2443,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 1,
@@ -1984,7 +1984,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2441,
+ "round_no": 2443,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3243,5 +3243,11 @@
  "prev_round": 2436,
  "本轮_2437": "S1 smoke (r2436-launched, finished 00:16:51) 833 legs / 793 pass / 40 fail -> fixed the STALE family: 10 book faces repriced to the 2026-12-03 bar (supply_gate_decision, permission_vs_size, capacity_ticket, do_or_wait, ticket_band, cash_roll_today, swap_trigger, swap_toll, label_census, day_delta) + two classifiers (sibling_gap: last_date behind its own panel = STALE not defect; phase_atlas_arms: ticket re-issued on a newer bar with equal 2x2 = re-snapshot) + CEO page LIVE-2026-12-04 re-derived. All ten --check rc0.",
  "记账_r2437": "orphans=2 (report only); contention rc0 CLEAN single host; push recovered 4 stranded commits + this one (9ac8e32973..4e864062f6, 0 behind/0 ahead); chain slice round 2437 done=101/454",
- "未验证_r2437": "full smoke not rerun after the repricing; S6 chain slice paid 15 new legs (done 86->101/454, all rc0) then stopped mid-leg at the old 5-min no-output tool limit; resident_red trio re-checked green except etf_book_live_widths_pre whose own sources sit on 2026-12-02"
+ "未验证_r2437": "full smoke not rerun after the repricing; S6 chain slice paid 15 new legs (done 86->101/454, all rc0) then stopped mid-leg at the old 5-min no-output tool limit; resident_red trio re-checked green except etf_book_live_widths_pre whose own sources sit on 2026-12-02",
+ "in_flight_other_host": {
+  "round": 2442,
+  "note": "host died; its S6 chain pid 79320 still writing shared faces; this round added new files only",
+  "observed_at": "2026-12-04T05:03:21+08:00"
+ },
+ "last_bookkeeping": "2026-12-04T05:03:21+08:00"
 }
