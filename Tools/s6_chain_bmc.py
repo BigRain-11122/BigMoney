@@ -3457,6 +3457,19 @@ def selftest():
     _check("a --only record name survives commas and odd characters",
            chain_record_path(1364, "a, b/c") == "results/_r1364bmc_s6_chain.only-a-b_c.json",
            "got=%r" % (chain_record_path(1364, "a, b/c"),))
+    # r2417: a --max-legs run is a real full-chain start that stops early, so it must
+    # not wear the full-chain record's name either (same reason as r1364), and the
+    # journal must close it with chain_partial so resume cannot read it as complete.
+    _mpath = chain_record_path(2417, "max-legs40")
+    _check("a --max-legs record cannot overwrite the full-chain record",
+           _mpath == "results/_r2417bmc_s6_chain.only-max-legs40.json"
+           and _mpath != chain_record_path(2417),
+           "max=%r full=%r" % (_mpath, chain_record_path(2417)))
+    _check("--max-legs closes with chain_partial, never the completion marker",
+           closing_event(None) == "chain_done"
+           and closing_event(40) == "chain_partial"
+           and closing_event(1) != "chain_done",
+           "full=%r partial=%r" % (closing_event(None), closing_event(40)))
     _long = ",".join(t[0] for t in LEGS[:23])
     _long_path = chain_record_path(1170, _long)
     _check("a long --only list still yields a writable record name",
@@ -3560,6 +3573,16 @@ def progress_append(path, obj):
         return False
 
 
+def closing_event(max_legs):
+    """r2417: how a run announces it stopped.
+
+    A truncated run answers ``chain_partial``; only a run that walked every leg in
+    scope may write ``chain_done`` (resume treats that event as a completion marker,
+    so a partial run wearing it would read as finished with hundreds of holes).
+    """
+    return "chain_partial" if max_legs is not None else "chain_done"
+
+
 def main():
     if "--selftest" in sys.argv[1:]:
         sys.exit(selftest())
@@ -3578,6 +3601,21 @@ def main():
                     print("refusing: --only needs its leg list attached; write "
                           "--only=a,b (or put --only last). Got %r instead." % (only,))
                     sys.exit(2)
+    # r2417: a full chain takes 20-30 min while a round window is 10, so resume could
+    # never fire (it needs a full-chain chain_start that no window can host -- r2416).
+    # --max-legs K starts a real full-chain run and stops after K legs: the journal
+    # keeps the live LEGS length (no JOURNAL_N_DIFFERS lie) plus an explicit max_legs
+    # field, and the run closes with chain_partial, never chain_done -- a truncated
+    # run must not be readable as a completed one.
+    max_legs = None
+    for a in list(args):
+        if a.startswith("--max-legs"):
+            args.remove(a)
+            raw = a.split("=", 1)[1] if "=" in a else (args.pop(0) if args else "")
+            if not str(raw).isdigit() or int(raw) <= 0:
+                print("refusing: --max-legs needs a positive integer (got %r)." % (raw,))
+                sys.exit(2)
+            max_legs = int(raw)
     # r1343: `--all` used to be swallowed as the round number, so a chain run that way
     # wrote results/_r--allbmc_s6_chain.json (three such junk names are committed:
     # _r--all, _r--round, and _rrun). A flag is not an identity: take the round from
@@ -3613,21 +3651,33 @@ def main():
         if missing:
             print(f"unknown leg(s): {missing}; known={[t[0] for t in LEGS]}")
             sys.exit(2)
+    total_n = len(legs)
+    if max_legs is not None:
+        if max_legs >= total_n:
+            print("note: --max-legs %d >= the %d legs in scope; running all of them"
+                  % (max_legs, total_n))
+            max_legs = None
+        else:
+            legs = legs[:max_legs]
     ppath = progress_path()
     progress_append(ppath, {"ts": datetime.now().isoformat(timespec="seconds"),
                             "event": "chain_start", "round": round_no,
-                            "only": only, "n_legs": len(legs)})
+                            "only": only, "n_legs": total_n,
+                            "max_legs": max_legs})
     out = []
     for i, (name, cmd, *rest) in enumerate(legs, start=1):
         rec = run_leg(name, cmd, *rest)
         out.append(rec)
         progress_append(ppath, {"ts": datetime.now().isoformat(timespec="seconds"),
                                 "event": "leg_done", "round": round_no,
-                                "i": i, "n": len(legs), "leg": name,
+                                "i": i, "n": total_n, "leg": name,
                                 "rc": rec["rc"],
                                 "elapsed_sec": rec["elapsed_sec"]})
 
-    path = chain_record_path(round_no, only)
+    scope = only
+    if max_legs is not None:
+        scope = (only + "," if only else "") + "max-legs%d" % max_legs
+    path = chain_record_path(round_no, scope)
     # r1343: an interrupted json.dump leaves a one-byte record behind
     # (results/_r1314bmc_s6_chain.json carries 161 bytes from a one-leg run, and the
     # 12:47 record from r1337 is a three-leg fragment). Write beside the target and
@@ -3640,11 +3690,16 @@ def main():
     os.replace(tmp, path)
     bad = [o for o in out if o["rc"] != 0]
     progress_append(ppath, {"ts": datetime.now().isoformat(timespec="seconds"),
-                            "event": "chain_done", "round": round_no,
+                            "event": closing_event(max_legs),
+                            "round": round_no,
                             "n_legs": len(out),
+                            "legs_in_scope": total_n,
+                            "max_legs": max_legs,
                             "nonzero": [o["leg"] for o in bad]})
-    print(f"chain: {len(out)-len(bad)}/{len(out)} rc0 -> {path} "
-          f"({datetime.now().isoformat(timespec='seconds')})")
+    if max_legs is not None:
+        print(f"chain: {len(out)-len(bad)}/{len(out)} rc0 (partial: {len(out)}/{total_n} "
+              f"legs of the live table) -> {path} "
+              f"({datetime.now().isoformat(timespec='seconds')})")
     if bad:
         print("NONZERO: " + ", ".join(f"{o['leg']}={o['rc']}" for o in bad))
 

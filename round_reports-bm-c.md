@@ -5789,3 +5789,23 @@ emaining=285 verdict=IN_FLIGHT。收轮时链已达 **168/453 腿**（窄窗 60s
 
 孤儿面=0（py_faces=3）·同宿主竞争探针 rc=0 CLEAN（single host pid=30668 started 10:00:03）·冒烟复用探针 SMOKE_STALE_STAMP（pid 82400 已死，可重起；被打断的腿不算证据）·水位 red=false lane=healthy · 本地未达 origin commit 数=0
 
+## r2417 · 2026-12-03 10:29 (bm-c)
+
+**当前活**：S6 链的 full-chain 起跑入口（\--max-legs K\）已落地并实弹验证；链从「10 分钟窗永远起不来」变成「每片都能推进」。
+**最近实物**：\Tools/s6_chain_bmc.py\ +45 行（--max-legs 解析/截断/chain_partial 收口/selftest 2 腿，19/19 PASS）；本轮链记录 esults/_r2417bmc_s6_chain.only-max-legs45.json\（45/45 rc0，82.5s）。
+**下个里程碑**：同一 round 再吃两片（45 腿/片，各 ~80s，resume 器有 15min 双跑护栏故不连片），把 done 从 45/453 推到 135/453；窗口 ≤48h。
+
+① **链的契约缺口收口（上一轮 r2416 留下的下轮指针，本轮完成）**：resume 器要求「本轮先有一次 full-chain \chain_start\」，而全链要 20-30 min，10 分钟窗装不下 → 死锁。新增 \s6_chain_bmc.py <round> --max-legs K\：日志里 _legs\ 仍写**活表长度 453**（不制造 JOURNAL_N_DIFFERS 假象）+ 显式 \max_legs\ 字段；收口走 \chain_partial\ 而非 \chain_done\（\closing_event()\ 单点决定，selftest 双态钉死）——截断的跑不许被读成跑完的。记录名走 \only-max-legs<K>\ 支路，不覆盖全链记录（r1364 同族）。
+
+② **实弹证据**：\python Tools/s6_chain_bmc.py 2417 --max-legs=45\ → \chain: 45/45 rc0 (partial: 45/453 legs of the live table)\，82.5s；\s6_chain_resume.py status --round 2417\ → \erdict=IN_FLIGHT done=45/453 resident_red=0 paid=82.5s\，并自行算出「再 2 片、约 12 min」。第二片被 resume 器拒绝是**正确行为**（\nother runner wrote a leg 0.6 min ago\，15 分钟双跑护栏），不绕过。
+
+③ **修红**：冒烟首轮唯一红 \product: etf_book_permission_vs_size\ 是 STALE（上游 \supply_gate_decision/DECISION.json\ 换字节），un\ 后 \check\ → \CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5\。
+
+④ **CEO 面产物族 7/7 rc0**：\ceo_live_usage\（\docs/live_usage/LIVE-2026-12-03.md\：RED / 满热档未触发 / 15 条车道追平 0 条落后）、\daily_report\（REPORT-2026-12-03）、两张日词审计面全绿（\ANCHORED\ / \PRINTED_DATES_AGREE\）。
+
+⑤ **D-19/S0.5**：decisions.md origin blob 250,586B / 9e3083b\ == 水位（零新决策行）；orders 119 令 / ack 337 → 未回执 **0**。饱和引擎 status rc0 活（heartbeat 31s，pool 0）。attrition guard CLEAN（4 账本，3 处历史缩行 healed）。循环任务 pin=0 no-op；watchdog S4U 仍拒绝访问（需提权，非会话可修，已知）。
+
+**验证证据**：esults/_r2417bmc_s6_chain.only-max-legs45.json\；esults/_s6chain_progress.bm-c.jsonl\ 的 \chain_start{max_legs:45}\ 与 \chain_partial\ 行；\s6_chain_resume.py status\ 输出；\s6_chain_bmc.py --selftest\ 19/19；\docs/live_usage/LIVE-2026-12-03.md\。
+
+孤儿面=0（py_faces=3）· 同宿主竞争探针 rc=0 CLEAN · 冒烟复用探针 SMOKE_STALE_STAMP（pid 82400 已死，可重起；被打断的腿不作证据）· 水位 red=false · 本地未达 origin commit 数=0
+
