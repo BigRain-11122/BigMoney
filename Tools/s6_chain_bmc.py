@@ -3337,6 +3337,21 @@ LEGS = [
     ("etf_book_nobond_vt08_curve",
      ["python", "scripts/etf_book_curve_publish.py", "--check"],
      ["python", "scripts/etf_book_curve_publish.py", "run"]),
+    # r2455: the weekday-overnight face answered a question a holder asks every week
+    # ("is Thursday->Friday the night I should skip?") and said NO_EDGE on the full
+    # pool -- but nothing on the chain ever read it, so it was free to sit on an old
+    # bar. Wiring it exposed that its own evidence_cutoff was the newest date in ONE
+    # weekday bucket (Tuesday sessions) rather than the panel it walked, so the face
+    # understated its own coverage by up to four sessions: an outside reader comparing
+    # it to the panel would have called it stale forever and paid a rebuild each pass
+    # (the r1345 trap). Cutoff now spans every bucket; the check reads the panel's date
+    # axis from file tails (~0.2s, nothing recomputed) and says STALE only when the
+    # panel is genuinely ahead AND the bar has landed -- a half-landed bar would make
+    # the rebuild bake a partial session in and look fresh afterwards (r2396).
+    # selftest 7/7 drives all three answers plus check() end to end.
+    ("etf_weekday_overnight",
+     ["python", "scripts/etf_weekday_overnight.py", "check"],
+     ["python", "scripts/etf_weekday_overnight.py", "run"]),
 ]
 
 

@@ -53,8 +53,10 @@ Frozen criteria (written before the run, on the FULL POOL only):
   NO_EDGE   anything else. A positive tier diagnostic does not overturn this verdict;
             it queues a tier-specific prereg for a later round.
 """
+import contextlib
 import csv
 import datetime as dt
+import io
 import json
 import math
 import os
@@ -103,6 +105,56 @@ def read_file(fn):
                     pass
     rows.sort(key=lambda r: r["date"])
     return rows, (st.mean(amt) if amt else 0.0)
+
+
+def panel_tail_dates():
+    """Newest session per file, read from each CSV's tail.
+
+    Cheap on purpose: this runs on every chain pass, so it reads 256 bytes per
+    symbol instead of the whole panel. Nothing is recomputed -- the panel's date
+    axis is the outside fact the face cannot derive from itself (r1311/r1850).
+    """
+    bars, total = {}, 0
+    try:
+        files = sorted(f for f in os.listdir(DAILY) if f.endswith(".csv"))
+    except OSError:
+        return bars, total
+    for fn in files:
+        total += 1
+        try:
+            with open(os.path.join(DAILY, fn), "rb") as fh:
+                fh.seek(0, os.SEEK_END)
+                fh.seek(max(0, fh.tell() - 256))
+                chunk = fh.read().decode("utf-8", "replace")
+        except OSError:
+            continue
+        lines = [ln for ln in chunk.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        last = lines[-1].split(",")[0]
+        if len(last) == 10 and last[4] == "-":
+            bars[last] = bars.get(last, 0) + 1
+    return bars, total
+
+
+def freshness_read(cutoff, bars, total, landing_share=0.5):
+    """Three answers, because "behind" and "still arriving" need opposite repairs.
+
+    A face priced on an older bar is STALE and the fix is to re-derive it. A bar
+    that is only half landed is not stale at all -- rebuilding then would bake a
+    partial session in and the face would look FRESH afterwards (r2396 shape).
+    """
+    if not bars:
+        return ("unknown", "no panel bars readable")
+    newest = max(bars)
+    share = (bars[newest] / float(total)) if total else 0.0
+    if not cutoff or newest <= cutoff:
+        return ("ok", "panel %s == face %s" % (newest, cutoff))
+    if share < landing_share:
+        return ("landing", "panel still landing: %d/%d files on %s, face on %s"
+                % (bars[newest], total, newest, cutoff))
+    return ("stale", "panel has bars through %s (%d/%d files), face priced on %s"
+            % (newest, bars[newest], total, cutoff))
 
 
 def walk(rows, sink_prev, sink_open, sink_year=None, sink_pool=None):
@@ -207,7 +259,8 @@ def main():
     face = {
         "artifact": "etf_weekday_overnight",
         "machine": os.environ.get("BM_MACHINE", "bm-c"),
-        "evidence_cutoff": max((d for d in (prev_days.get(0) or {})), default=None),
+        "evidence_cutoff": max((d for w in prev_days for d in (prev_days.get(w) or {})),
+                               default=None),
         "window": {"first": FIRST, "flip_thr": FLIP_THR, "cost_round_trip_bp": 3.0},
         "universe": {"files": len(files), "symbols_used": len(cache),
                      "bars_kept": sum(r["n"] for r in by_prev.values()),
@@ -309,14 +362,91 @@ def check():
         for x in probs:
             print("  -", x)
         return 3
-    print("check ok: %s, worst %s net %.2f pp, t=%.2f, %d/%d negative years"
+    kind, why = freshness_read(face.get("evidence_cutoff"), *panel_tail_dates())
+    if kind == "stale":
+        # Named STALE on purpose: the chain pays for a rebuild only on that word
+        # (r1850/r1934), and "the panel moved" is the cheap repair, not a defect.
+        print("check STALE:", why)
+        return 2
+    print("check ok: %s, worst %s net %.2f pp, t=%.2f, %d/%d negative years (%s)"
           % (face.get("verdict"), wn.get("prev_close_weekday"), wn.get("net_ann_pp") or 0.0,
-             wn.get("t") or 0.0, wn.get("neg_years") or 0, wn.get("years") or 0))
+             wn.get("t") or 0.0, wn.get("neg_years") or 0, wn.get("years") or 0, why))
     return 0
+
+
+def selftest():
+    """Prove the freshness gate speaks in all three shapes before trusting it."""
+    import shutil
+    import tempfile
+
+    legs = []
+
+    def _check(name, ok, detail=""):
+        legs.append((name, ok, detail))
+
+    # 1-3: the pure decision. Three inputs must give three different answers.
+    kind, _ = freshness_read("2026-12-01", {"2026-12-03": 90, "2026-12-02": 10}, 100)
+    _check("drift reads STALE", kind == "stale", kind)
+    kind, _ = freshness_read("2026-12-01", {"2026-12-03": 20, "2026-12-02": 80}, 100)
+    _check("half-landed reads landing, not STALE", kind == "landing", kind)
+    kind, _ = freshness_read("2026-12-03", {"2026-12-03": 99}, 100)
+    _check("same bar reads ok", kind == "ok", kind)
+    kind, _ = freshness_read("2026-12-03", {}, 0)
+    _check("unreadable panel is not called ok", kind == "unknown", kind)
+
+    # 4-6: the real check(), driven on a copy of the published face and a fake panel,
+    # so the gate is shown to fire end to end (a guard never shown speaking is r1282).
+    real = OUT_JSON
+    real_face = json.load(open(real, encoding="utf-8")) if os.path.exists(real) else None
+    if real_face is None:
+        _check("published face present to drive check()", False, real)
+    else:
+        with tempfile.TemporaryDirectory() as td:
+            panel = os.path.join(td, "daily")
+            os.makedirs(panel)
+            for i in range(4):
+                with open(os.path.join(panel, "sh%06d.csv" % i), "w", encoding="utf-8") as fh:
+                    fh.write("date,open,close,amount\n2026-12-02,1,1,1e6\n2026-12-09,1,1,1e6\n")
+            globals()["DAILY"] = panel
+            try:
+                for tag, cutoff, want_rc, want_word in (
+                        ("drift", "2026-12-01", 2, "STALE"),
+                        ("current", "2026-12-09", 0, "== face"),
+                        ("landing", "2026-12-01", 0, "still landing")):
+                    face = dict(real_face, evidence_cutoff=cutoff)
+                    if tag == "landing":
+                        # only one of the four files carries the newest bar
+                        for i in (1, 2, 3):
+                            p = os.path.join(panel, "sh%06d.csv" % i)
+                            with open(p, "w", encoding="utf-8") as fh:
+                                fh.write("date,open,close,amount\n2026-12-02,1,1,1e6\n")
+                    out = os.path.join(td, "face.json")
+                    with open(out, "w", encoding="utf-8") as fh:
+                        json.dump(face, fh, ensure_ascii=False)
+                    globals()["OUT_JSON"] = out
+                    buf = io.StringIO()
+                    with contextlib.redirect_stdout(buf):
+                        rc = check()
+                    text = buf.getvalue()
+                    _check("check() on %s -> rc %d and says %r" % (tag, want_rc, want_word),
+                           rc == want_rc and want_word in text,
+                           "rc=%s text=%s" % (rc, text.strip().splitlines()[-1][:90]))
+            finally:
+                globals()["DAILY"] = os.path.join(ROOT, "data", "daily")
+                globals()["OUT_JSON"] = real
+
+    bad = [x for x in legs if not x[1]]
+    for name, ok, detail in legs:
+        print(("  PASS " if ok else "  FAIL ") + name + ("  [" + detail + "]" if detail and not ok else ""))
+    print("selftest: %d/%d pass" % (len(legs) - len(bad), len(legs)))
+    return 0 if not bad else 3
 
 
 if __name__ == "__main__":
     import sys as _sys
-    if len(_sys.argv) > 1 and _sys.argv[1].lstrip("-") == "check":
+    arg = (_sys.argv[1].lstrip("-") if len(_sys.argv) > 1 else "")
+    if arg == "check":
         raise SystemExit(check())
+    if arg == "selftest":
+        raise SystemExit(selftest())
     raise SystemExit(main())

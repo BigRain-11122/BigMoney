@@ -53,3 +53,25 @@ big funds.
 Nothing in production. The book keeps taking the overnight gap every night; there is no
 evidence that spending two commissions a week to be flat over Thursday night earns its
 cost on the names it actually holds.
+
+## How this face stays current (r2455)
+
+The face was published and then read by nobody, which is how a face quietly ends up
+pricing a bar the panel left behind three sessions ago. Two things were fixed when it
+was wired into `Tools/s6_chain_bmc.py`:
+
+1. **`evidence_cutoff` was under-reporting.** It took the newest date in one weekday
+   bucket (sessions whose previous close was a Monday, i.e. Tuesdays) instead of the
+   panel it actually walked, so the printed cutoff sat up to four sessions behind the
+   data — a reader comparing it to `data/daily` would have called the face stale
+   forever and paid a rebuild on every pass. It now spans every bucket.
+2. **The check reads the panel's date axis from the outside** (last 256 bytes per
+   symbol, ~0.2 s, nothing recomputed). Three answers, not two: `ok` when the panel
+   matches the face, `STALE` when the panel is genuinely ahead, and *still landing*
+   when fewer than half the symbol files carry the new bar — a rebuild then would bake
+   a partial session in and the face would look fresh afterwards (r2396).
+
+`selftest` (7/7) drives all three answers and runs the real `check()` end to end on a
+copy of the published face with a fake panel, so the gate is shown to speak rather than
+assumed to.
+
