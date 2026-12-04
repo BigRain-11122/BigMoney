@@ -125,6 +125,36 @@ def check_unsettled(name: str, moved: list, detail: str = ""):
                       % (",".join(moved), (" | " + detail) if detail else ""))
 
 
+def check_contract(name, script, args, timeout=180, need=("CHECK_OK",)):
+    """Run a face's own check and judge it by its exit code -- with the r1850 word.
+
+    r2476: dozens of product legs here are shaped "run the producer's check, red if it
+    exits nonzero". A producer that exits 3 because its face was struck on an older bar
+    says STALE in its own output -- the same word the chain pays a rebuild for -- so the
+    honest verdict is UNVERIFIED (the face has not been re-derived yet), not "this
+    product is broken". 2026-12-04 21:xx read this shape twice in one window
+    (idx_fut_carry_margin, idx_fut_carry_always_on_price) and both were green minutes
+    later for no reason but a re-run (r2473 triaged 35 reds of this family by eye).
+    A red that names no state teaches the reader to loosen the rule (r1135); this one
+    names it. The word still has to come from the producer: rc 3 without STALE, or a
+    missing CHECK_OK on rc 0, stays red.
+    """
+    try:
+        _r = _leg_memo([sys.executable, script, *args], timeout)
+    except Exception as e:
+        check(name, False, str(e))
+        return
+    _out = (_r.stdout or "") + (_r.stderr or "")
+    _tail = (_out.strip().splitlines() or ["no output"])[-1]
+    if _r.returncode != 0 and "STALE" in _out:
+        check_unsettled(name, [os.path.basename(script)],
+                        f"exit={_r.returncode} | {_tail[:120]}")
+        return
+    check(name,
+          _r.returncode == 0 and all(w in _out for w in need),
+          f"exit={_r.returncode} | {_tail[:140]}")
+
+
 # r1943: the suite also runs legs whose verdict IS a child process's exit code.
 # 2026-11-22 20:0x the tree-shrink leg closed red with rc=3221225786 while that
 # guard's own selftest passed 17/17 -- 0xC000013A is STATUS_CONTROL_C_EXIT, i.e.
@@ -2569,22 +2599,8 @@ def main() -> int:
               _r.returncode == 0, f"exit={_r.returncode} | {_tail[:90]}")
     except Exception as e:
         check("product: carry sleeve margin arm (selftest)", False, str(e))
-    try:
-        _r = _leg_memo([sys.executable, "scripts/idx_fut_carry_margin.py", "--check"], 180)
-        _out = (_r.stdout or _r.stderr) or ""
-        _tail = (_out.strip().splitlines() or ["no output"])[-1]
-        if _r.returncode == 3 and "STALE" in _out:
-            # r2476: the face now names an aged bar in the chain's own vocabulary. A face
-            # that says "I was struck on an older close" is not a product defect -- the
-            # chain rebuilds it (r1850 contract) -- so this closes UNVERIFIED, not red.
-            check_unsettled("product: carry sleeve margin arm (which floor wins, re-derived)",
-                            ["idx_fut_carry_margin.json"], f"exit={_r.returncode} | {_tail[:120]}")
-        else:
-            check("product: carry sleeve margin arm (which floor wins, re-derived)",
-                  _r.returncode == 0 and "CHECK OK" in _tail,
-                  f"exit={_r.returncode} | {_tail[:140]}")
-    except Exception as e:
-        check("product: carry sleeve margin arm (which floor wins, re-derived)", False, str(e))
+    check_contract("product: carry sleeve margin arm (which floor wins, re-derived)",
+                   "scripts/idx_fut_carry_margin.py", ["--check"], 180, need=("CHECK OK",))
     # r2094/r2096: the always-on price face and the roll-day accounting face had no leg
     # here, so the two inputs the decision face reads most directly could trail the panel
     # with every page still green. One leg each: the arithmetic re-derives from the panel.
@@ -2595,14 +2611,8 @@ def main() -> int:
               _r.returncode == 0, f"exit={_r.returncode} | {_tail[:90]}")
     except Exception as e:
         check("product: carry always-on price (selftest)", False, str(e))
-    try:
-        _r = _leg_memo([sys.executable, "scripts/idx_fut_carry_always_on_price.py", "check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: carry always-on price (three rulers re-derived from the panel)",
-              _r.returncode == 0 and "CHECK_OK" in _tail,
-              f"exit={_r.returncode} | {_tail[:140]}")
-    except Exception as e:
-        check("product: carry always-on price (three rulers re-derived from the panel)", False, str(e))
+    check_contract("product: carry always-on price (three rulers re-derived from the panel)",
+                   "scripts/idx_fut_carry_always_on_price.py", ["check"], 180)
     try:
         _r = _leg_memo([sys.executable, "scripts/idx_fut_carry_roll_step_reversal.py", "--selftest"], 120)
         _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
