@@ -6561,3 +6561,20 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 **本地未达 origin commit 数=本轮 commit 后自证**
 
 2026-12-04 11:53 | 2459 | 分钟档标定日线 CS 读数（shrink 0.4203，读数=刻度 2.38 倍）→ 重定价成本 9.83bp 净 −0.75pp、乐观界 +1.31pp 双双不过门 → top-200 周四夜方向 **CLOSE_LINE 关线**；可测性门拦下五名读 0 的货币/债/商品档；接链腿 n_legs=464 | 证据: selftest 14/14、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0、contract audit n_legs=464 ok | 下轮: 测 top-200 逐名 tick 分布 + 收 detached 冒烟 r2459 | 本地未达 origin commit 数=本轮 commit 后自证
+
+## r2460 — 2026-12-04T12:28+08:00 bm-c
+
+- **当前活**：把 top-200 周四夜的成本输入从**估计器**换成**交易规则**——ETF 报价 0.001 元一格，一格就是任何价差的物理下界；按价格分桶把「边际」和「地板」放同一张表，回答有没有哪一段既做得起又有边际。
+- **最近实物**：`results/etf_top200_tick_floor.json`（2026-12-03 bar）+ `scripts/etf_top200_tick_floor.py`（run/check/advisory/selftest）+ `research/PREREG-20261204-ETF-TOP200-TICK-FLOOR.md`（含 §8 事后披露）+ `research/ETF-TOP200-TICK-FLOOR.md` + `qa/tick-floor-r2460.md` + 链新腿（18.9s）。
+- **可结账的结论（与分桶无关）**：221 个可用名字、328 个周四，一格宽度均 **8.76 bp**（中位 7.88）→ 一档往返地板 **10.76 bp**，而全书 gross 只有 **−7.66 bp** → 净 **−1.61 pp/年**。**在最乐观的价差假设（价差 = 一格）下这份书也亏。**
+- **逐桶（gross vs 一档地板）**：<0.8 元 56 名 −8.79 / 20.48；0.8–1.2 元 49 名 −10.63 / 11.99；1.2–2 元 38 名 −11.30 / 8.94；**2–3 元 22 名 −10.21 / 5.94 → 净 +2.22 pp（唯一过门）**；3–4 元 9 名 −1.49 / 4.93；4–20 元 19 名 −2.49 / 3.72；≥20 元 28 名 +1.24 / 2.09。一句话：**能做的名字没有边际，有边际的名字做不起。**
+- **判词 OPEN_IN_BUCKET，但它是假设不是边**：2–3 元带只在一档下过门（+2.22），**两档 +0.17、三档 −1.87**；且它自己的统计腿（另一种桶定义：逐 session 按当日价格分桶）mean **−11.69 bp**、t **−2.82**、置换 p **0.218**、6/7 年为负——两个定义同号同量级，但**都没过父面冻结的统计门**（t ≤ −3.0 / p ≤ 0.01）。已写进面的 `next_step` 并明标「advisory，不参与判词」。
+- **本格自己的问题（已披露）**：桶边界 0.8/1.2/2.0/3.0/4.0/20 是照着探索读数选的（预注册 §8 明写）→ 下一格必须把桶定义换成「一格 ≤ 4 bp」这种与名字无关的规则，并同时冻结 1/2/3 档价差。
+- **验收证据**：`selftest` **16/16 PASS**（十进制量化/平线退化/非整齐栅格/浮点尘/单位/方向单调腿/地板算术/桶边界/谓词三向/两条驱动真 check() 的腿）；`check` rc0 `tick 8.76 bp floor 10.76 vs gross -7.66 net -1.61 verdict=OPEN_IN_BUCKET`；链 `--selftest` **19/19**；`--only=etf_top200_tick_floor --round=2460` → **1/1 rc0**（18.9s）。
+- **S1 冒烟（当窗处置）**：轮首 `smoke_reuse_probe` = SMOKE_RUNNING（另一宿主 695/696 腿）→ 不另起，转新增文件面干活；轮末 SMOKE_FINISHED **833 腿 / 832 PASS / 1 FAIL**，唯一红 `astock_resid_veto_layer`（同日面板继续覆盖 0.619→0.900，r1861 族）→ `run` 重 derive 后 `check` rc0 `coverage 0.891 vs 0.900`，三臂读数稳定（B 10.34% / C 9.67% / R 6.95%，B−A +0.2415% 每 reb t=3.43）。
+- **S0/S0.5**：machine=bm-c；竞争探针轮首 **rc3 CONTENTION**（另一 interactive 宿主 87604 在写 ARBITER-BOARD / zh_page_prose_census）→ 本轮按同树律只落新增文件面；轮中复测 **rc0 CLEAN**（peer 已退出）。孤儿面=0（收编 1）。`fetch` 后 0 behind / 0 ahead。fleet/orders **119 件 vs ack 338 → 0 未回执**（扩展名归一后）。集团 `docs/decisions.md` 原生字节 250,586B / sha256 79e3083b… == 自持水位 → **零新决策**（未走 PS 字符串往返，r1911/r2048 口径）。
+- **其它自愈**：pool dualrun ZERO-DRIFT streak=**37**；attrition guard CLEAN（4 账本、3 处历史缩行 healed）；`register_loop_task` 幂等 no-op（pin=0，首火 12:30）；watchdog 重建但 **S4U 翻转仍「拒绝访问」**（既有提权 backlog，如实披露）。
+- **算力面**：饱和引擎 exit 0 活（queue 0、idle）；py_watermark `insufficient_history`（py 0.3% 但 CPU 96% 被 astock_daily 采集车道占满 → 机器不闲，无需领单）。
+- **未做（如实）**：全量 465 腿链未跑（本轮只跑新腿 + 单腿）；冲击成本仍按 1.0 bp/边常数；逐名 tick 只用最近 250 根日线，除权改价未逐名核查。
+
+2026-12-04 12:28 | 2460 | 用报价栅格（0.001 元一格）给 top-200 书定成本地板：全书一格 8.76bp → 往返 10.76bp > gross 7.66bp，一档就亏；逐桶显示「能做的没边际、有边际的做不起」；2–3 元带仅一档下 +2.22pp 且自身统计不过门（t −2.82 / perm p 0.218）→ 判 OPEN_IN_BUCKET 并降级为假设 | 证据: selftest 16/16、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0（18.9s）、dualrun streak 37、attrition CLEAN、冒烟 1 红已重 derive rc0 | 下轮: 用「一格≤4bp」的无名规则冻结 1/2/3 档价差重判该带 + 链续跑 | 本地未达 origin commit 数=本轮 commit 后自证

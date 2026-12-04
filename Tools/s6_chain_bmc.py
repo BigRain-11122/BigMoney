@@ -3379,6 +3379,15 @@ LEGS = [
     ("etf_spread_calibration",
      ["python", "scripts/etf_spread_calibration.py", "check"],
      ["python", "scripts/etf_spread_calibration.py", "run"]),
+    # r2460: the calibration above leaned on five broad-index ETFs, which is not the book.
+    # This leg replaces the estimator with the quotation grid: one 0.001 tick is a hard
+    # FLOOR on the spread, and at the book's mean price it is 8.76 bp -> 10.76 bp round
+    # trip against a -7.66 bp gross edge. No bucket pays that floor and keeps the edge;
+    # the 2.0-3.0 CNY band clears +2.22 pp at one tick but +0.17 pp at two, so it is a
+    # hypothesis for the next prereg, not an edge. ~20s full rebuild.
+    ("etf_top200_tick_floor",
+     ["python", "scripts/etf_top200_tick_floor.py", "check"],
+     ["python", "scripts/etf_top200_tick_floor.py", "run"]),
 ]
 
 

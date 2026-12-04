@@ -5,10 +5,10 @@
   "最近实物": "results/etf_top200_overnight_cell.json（2026-12-03 bar·NO_EDGE·周四 -8.38bp/t=-2.68/p=0.015）+ scripts/etf_top200_overnight_cell.py + research/ETF-TOP200-OVERNIGHT.md + qa/top200-overnight-cell-r2457.md（2026-12-04T10:46:56+08:00）",
   "下个里程碑": "把 3.0bp 通道成本换成实测免佣 ETF 成本，同四腿重跑（不过就关这条方向）+ 收本轮 detached 冒烟（≤48h）"
  },
- "active_lane": "engineering: ETF book cost resolution -> direction closure",
+ "active_lane": "engineering: ETF book tick floor -> per-price-bucket tradability",
  "activity": "r2455 orphan face #4 wired (following r2453 three)",
- "activity_now": "calibrate the daily Corwin-Schultz spread against a minute-resolution bracket, then decide whether the top-200 Thursday-night direction lives or dies",
- "activity_now_round": 2459,
+ "activity_now": "quote the cost floor of the top-200 book from its own price grid (one tick), bucket the edge against it, and decide whether any slice can pay it",
+ "activity_now_round": 2460,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -2042,7 +2042,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2459,
+ "round_no": 2460,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3281,5 +3281,15 @@
  },
  "delivery_r2455": "pushed ed2b68f915 + 75364ee6a1; rev-list origin/main..HEAD=0 after fetch; tree clean",
  "smoke_r2455": "detached run still in flight at round close: 259/833 legs, 0 fail, 275.8s (results/_smoke_r2455.out.txt)",
- "next_pick_pointer": "r2459: the channel-cost leg was unusable (CS reads a daily range), so it was calibrated against a minute bracket -> shrink 0.4203, cost 9.83 bp, net -0.75 pp/yr -> CLOSE_LINE. Next: measure each top-200 name own tick from the daily price grid so the closure rests on the book itself, not on five liquid names."
+ "next_pick_pointer": "r2459: the channel-cost leg was unusable (CS reads a daily range), so it was calibrated against a minute bracket -> shrink 0.4203, cost 9.83 bp, net -0.75 pp/yr -> CLOSE_LINE. Next: measure each top-200 name own tick from the daily price grid so the closure rests on the book itself, not on five liquid names.",
+ "tick_floor_r2460": {
+  "one_tick_bp_mean": 8.762,
+  "one_tick_bp_median": 7.88,
+  "floor_rt_bp": 10.762,
+  "gross_bp": -7.664,
+  "net_pp": -1.611,
+  "verdict": "OPEN_IN_BUCKET",
+  "clearing_bucket": "2.0-3.0 CNY (+2.22 pp at one tick, +0.17 at two)",
+  "note": "no bucket pays the floor and keeps the edge; the clearing band is a hypothesis, its own stats fail (t -2.82, perm p 0.218)"
+ }
 }
