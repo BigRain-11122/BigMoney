@@ -42,6 +42,7 @@ Exit codes: 0 ok / --check ok, 2 mechanism fault (picks or panel unreadable),
 from __future__ import annotations
 
 import argparse
+import contextlib
 import glob
 import io
 import json
@@ -900,20 +901,33 @@ def render_md(face):
     return "\n".join(l for l in lines if l is not None)
 
 
+# r2450: the "why no new list" sentence quotes the symbol count of the bar it is
+# still filling, so it moves every time the collector writes another symbol -- while
+# the decision it explains (rebalance_due / awaiting_first_bar / panel_last_bar) does
+# not.  Keeping it inside the byte-identical core made every check of a FILLING face
+# read rc3 "drift" for a panel that was merely growing (r1861 family: "the face is
+# moving" is not "the face is wrong").  The prose is compared by name below.
+_LIST_AGE_PROSE = ("why_no_new_list", "why_no_new_list_id")
+
+
 def _payload(face):
     """The part of the face that cannot move while the collector writes.
 
     The benchmark is an equal weight over *every* symbol that has bars on both the
     entry bar and the cutoff.  That membership grows while the A-share collector is
     still filling symbols, so it is compared separately (named, never silently
-    accepted) instead of being part of the byte-identical core.
+    accepted) instead of being part of the byte-identical core.  Same for the
+    progress sentence in `list_age`: only its settled keys belong in the core.
     """
     drop = {"benchmark", "excess_pp", "style_benchmark", "style_excess_pp",
             "excess_net_pp", "style_excess_net_pp",
             "etf_pair_benchmark", "etf_pair_excess_pp", "etf_pair_excess_net_pp",
             "panel_bar_coverage"}
-    return json.dumps({k: v for k, v in face.items() if k not in drop},
-                      ensure_ascii=False, sort_keys=True)
+    core = {k: v for k, v in face.items() if k not in drop}
+    age = core.get("list_age")
+    if isinstance(age, dict):
+        core["list_age"] = {k: v for k, v in age.items() if k not in _LIST_AGE_PROSE}
+    return json.dumps(core, ensure_ascii=False, sort_keys=True)
 
 
 def write_outputs(face, out_json=OUT_JSON, out_md_dir=OUT_MD):
@@ -986,6 +1000,15 @@ def cmd_check(face):
         bench_note += (" COVERAGE_MOVED %s->%s of %s"
                        % (pub_cov.get("n_symbols"), der_cov.get("n_symbols"),
                           der_cov.get("n_symbols_prev")))
+    # The progress sentence quotes that same growing count; name it once, never as
+    # drift.  Its settled keys (rebalance_due / awaiting_first_bar / panel_last_bar)
+    # stay in the byte-identical core, so a real state change above still returns 3.
+    pub_age = published.get("list_age") or {}
+    der_age = face.get("list_age") or {}
+    moved = [k for k in _LIST_AGE_PROSE if pub_age.get(k) != der_age.get(k)]
+    if moved and pub_age and der_age:
+        bench_note += (" LIST_AGE_PROSE_MOVED %s (the sentence quotes the filling bar)"
+                       % ",".join(moved))
     pub_pair = published.get("etf_pair_benchmark") or {}
     if face.get("status") != "AWAITING_FIRST_BAR" and \
             pub_pair.get("ret_pct") != face["etf_pair_benchmark"].get("ret_pct"):
@@ -1296,6 +1319,46 @@ def _selftest():
     leg("the filling page has its own filename so it cannot overwrite a measured page",
         os.path.exists(os.path.join(fdir, "FILLING-%s.md" % pf["cutoff"]))
         and not os.path.exists(os.path.join(fdir, "TRACK-%s.md" % pf["cutoff"])), pf["status"])
+
+    # --- r2450: a growing filling bar is movement, not drift ---
+    # Every write of another symbol re-renders the progress sentence.  If that
+    # sentence stayed in the byte-identical core, a check run while the collector
+    # was still writing returned rc3 "drift" forever (the leg was resident red).
+    prose_json = os.path.join(tmp, "filling_prose.json")
+    prose_pub = json.loads(json.dumps(pf))
+    prose_pub["list_age"]["why_no_new_list"] = "（采集器又写了 481 只股票之后的旧句）"
+    prose_pub["list_age"]["why_no_new_list_id"] = "the bar moved by 481 symbols"
+    with io.open(prose_json, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(prose_pub, ensure_ascii=False))
+    keep_out = OUT_JSON
+    text = io.StringIO()
+    try:
+        globals()["OUT_JSON"] = prose_json
+        with contextlib.redirect_stdout(text):
+            prose_rc = cmd_check(pf)
+    finally:
+        globals()["OUT_JSON"] = keep_out
+    leg("a filling bar that grew between run and check reads 0 and names the movement",
+        prose_rc == 0 and "LIST_AGE_PROSE_MOVED" in text.getvalue(),
+        (prose_rc, text.getvalue()[:120]))
+
+    # ...but the settled keys of the same block still return 3, so the guard is
+    # not simply switched off.
+    core_json = os.path.join(tmp, "filling_core.json")
+    core_pub = json.loads(json.dumps(pf))
+    core_pub["list_age"]["panel_last_bar"] = "1999-01-01"
+    with io.open(core_json, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(core_pub, ensure_ascii=False))
+    text2 = io.StringIO()
+    try:
+        globals()["OUT_JSON"] = core_json
+        with contextlib.redirect_stdout(text2):
+            core_rc = cmd_check(pf)
+    finally:
+        globals()["OUT_JSON"] = keep_out
+    leg("a settled list_age key that moved still reads 3 (the guard is not switched off)",
+        core_rc == 3 and "LIST_AGE_PROSE_MOVED" not in text2.getvalue(),
+        (core_rc, text2.getvalue()[:120]))
 
     shutil.rmtree(tmp, ignore_errors=True)
     print("\n".join(legs))

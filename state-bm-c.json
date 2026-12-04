@@ -1,17 +1,17 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把决定「下一笔钱去哪」的那张 CEO 面里，四个与正文打架的人写数字改成从面自己派生（含正负号选词）",
-  "最近实物": "research/CAPITAL_MARGINAL_ROAD.md + results/capital_marginal_road.json + results/capacity_caveat_drift_audit.json（2026-12-04 07:4x）",
-  "下个里程碑": "链片收口后给 capacity_caveat_drift_audit 接链腿（r1282 孤儿面），并把「文案派生」扫一遍其余 CEO 面（≤48h）"
+  "当前活": "把一条连续多轮红的链腿判清楚并治好：不是数算错，是采集器还在写同一根 bar 时那句进度文案必然变化，被判成 CHECK_DRIFT",
+  "最近实物": "scripts/divlowvol_live_track.py（selftest 40/40） + qa/divlowvol-live-track-filling-drift-r2450.md（2026-12-04T08:07:32+08:00）",
+  "下个里程碑": "链片 r2444 收口后复跑该腿确认转绿，并把同类「进度句进入逐字节核心」的面扫一遍（≤48h）"
  },
  "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
- "activity": "r2431 bench cell answer truth",
- "activity_now": "r2448 CEO 面《下一步资金去向》caveat 自体漂移根治：四条 caveat 的年化/容量计数/盘口读数/台阶全部改为从 facts 派生，并按 over_line 符号选词（past/below）——旧句印 11.11%、4/60 越线、6.361pp、129,566，活值 11.48%、60/60 在闸内、6.451pp、184,078；判词句从「只能去找第三条路」改为「卡住的是台阶价格，不是书的容量」（1% ADV 线 4,635,510，台阶后余量 3,451,432）",
- "activity_now_round": 2448,
+ "activity": "r2450 divlowvol live-track filling drift",
+ "activity_now": "把一条连续多轮红的链腿判清楚并治好：不是数算错，是采集器还在写同一根 bar 时那句进度文案必然变化，被判成 CHECK_DRIFT",
+ "activity_now_round": 2450,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
- "ahead_origin": 1,
+ "ahead_origin": 0,
  "arm_repricing": {
   "bars": 5279,
   "chain_leg": "etf_book_atlas_family (Tools/s6_chain_bmc.py)",
@@ -134,8 +134,8 @@
   "state": "registered (FOUND)",
   "task": "HQ-ProductionClaim"
  },
- "cli_read": "2026-11-24T17:15:38+08:00",
- "clock_read": "2026-12-03T08:18:48+08:00",
+ "cli_read": "2026-12-04T08:07:32+08:00",
+ "clock_read": "2026-12-04T08:07:32+08:00",
  "clock_read_source": "system clock at round close (bm-c)",
  "clock_tz": "+08:00",
  "codely_live_count": 2,
@@ -286,7 +286,7 @@
  "cpus": 32,
  "cur_task": "r2047 total-return audit of the five cash shelves",
  "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
- "current_round_note": "r2414 atlas arms: cost40 re-priced onto world 0da5db6f -> 10-arm family one world, --check rc0; k_axis floor fit 2->5 rungs; toll ladder re-derived; S6 chain 127->165 legs; four rebuild pool rows closed done",
+ "current_round_note": "r2450 divlowvol_live_track: the progress sentence quoted the filling bar's symbol count, so every check during collection read CHECK_DRIFT rc=3; settled keys stay in the core, the prose is named LIST_AGE_PROSE_MOVED, selftest 40/40, live check rc0",
  "current_task": "r2412 closeout",
  "current_task_at": "2026-11-27T09:24:38+08:00",
  "current_task_short": "r2009 nobond ticket",
@@ -518,7 +518,7 @@
  "last_push": "cbdceca96b",
  "last_push_at": "2026-11-30T03:55:01+08:00",
  "last_pushed": true,
- "last_round": "r2446",
+ "last_round": "r2450",
  "last_round_at": "2026-12-03T19:09:25+08:00",
  "last_round_at_legacy": "2026-10-19T15:34:21+08:00",
  "last_round_closed": 1941,
@@ -1985,7 +1985,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2449,
+ "round_no": 2450,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3254,5 +3254,21 @@
  "round_t2445_next": "(a) 采信本轮 detached 全量冒烟 results/_smoke_r2445_bmc.out.txt 的汇总行（起 05:44），有 FAIL 下一轮唯一使命=修红；(b) S6 链仍停在 --round=2444 的 40/456，余片需单独窗跑完（禁与冒烟同窗以免面代差红）；(c) 本面只回答了「新菜单/少数票」两问，「2020 年在市后来清盘的基金」不在面板=不可测，若要补，得外部名单（P1 级，需署名任务单）。",
  "本轮_2446": "S1 冒烟 833/833 PASS 0 FAIL（results/_smoke_r2446b.out.txt·detached 06:39→06:57）。修三红同根=判据用整页子串当证据（r2208 族）：①现金腿守卫把 5,245 读成仍被印出，实际是保证金行 295,245 的后四位 → 新增 _amount_token_in 边界谓词（前后非数字/逗号）+自证腿；②r1824 两条滚仓守卫拿合约名 GC001 判『今天有没有报期限』，而同页现金腿/滚动车两行都印 GC001（共 4 处）→ 改判报价自己的形状『**GC001**（N 天）』。CEO 页 selftest 3 FAIL → ALL PASS；etf_book_permission_vs_size 上游 DECISION.json 换代→重推导 check OK（SIZE_IS_THE_ONLY_KNOB·5 行）；etf_book_day_delta 读新 LIVE-BOOK 重推 check rc0。",
  "记账_2446": "contention rc0 CLEAN 单宿主；orphans=2（报告不动）；decisions 250,586B sha 79e3083b… == 水位（零新）；orders 119 / ack 337 → 未回执 0；fleet/inbox 空；attrition CLEAN（4 账本·3 处历史缩行 healed）；水位探针 py 11.2%/CPU 76% insufficient_history（窗口首采）；饱和引擎 idle rc0；loop/watchdog/pre-commit/pre-push 四项幂等过（watchdog S4U 仍拒访问=既有 backlog）",
- "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑"
+ "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
+ "contention_r2450": {
+  "evidence": "results/_repo_write_contention.bm-c.json",
+  "probe": "Tools/repo_write_contention.py --lookback-min 45",
+  "rc": 0,
+  "verdict": "CLEAN",
+  "why": "fewer than two codely hosts alive"
+ },
+ "orphan_r2450": {
+  "orphans": 2,
+  "details": [
+   "pid 60676 multiprocessing spawn (parent dead, cpu stalled 705min)",
+   "pid 70696 Tools/selfmedia/mv_loop.py (parent dead, cpu stalled 724min)"
+  ],
+  "policy": "probe read-only; neither belongs to this company's lanes, not killed"
+ },
+ "carrier_debt_r2450": "待共享面回落补：①smoke_test.py 一条腿（divlowvol_live_track selftest 已被家族腿覆盖？需确认并补 check 腿）；②「进度句进入逐字节核心」同族面扫一遍（本面已治）；③链片 r2444 收口后复跑该腿（在飞不可动）"
 }

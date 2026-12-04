@@ -6351,3 +6351,32 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 - S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；孤儿面探针已跑；计划任务与两爪为上轮 07:4x 幂等态（本轮未重复重注册，S4U 仍属既有提权 backlog）
 - 记账：轮报告 1 + state 1 + 心跳 1 = 3（≤5 预算内；脚本/面/研究件/QA 属产品产出）
 - 未做（如实）：①新面**未接 S6 链腿**（链片在飞，改 LEGS 会让在飞进度腿序号错位）；②月度切法只答日历分散，不答下一轮 82 个月会怎样；③与生产卡 declared arm（8.27%）的执行口径差仍归 `execution_basis` 面，本面不改不改线
+
+## r2450 · 2026-12-04T08:00-08:1x · bm-c · 产品优先律
+
+**本轮实物**：`scripts/divlowvol_live_track.py` 修红 + `qa/divlowvol-live-track-filling-drift-r2450.md`
+
+**三行 CEO 面**
+- 当前活：把链内常驻红（divlowvol 跟踪面 check rc=3）判清楚并治掉——不是数算错，是「面还在长」被当成了「面算错」
+- 最近实物：`scripts/divlowvol_live_track.py`（selftest 40/40，实弹 `check` rc0）+ qa 证据（2026-12-04 08:0x）
+- 下个里程碑：链片 r2444 收口后再跑该腿确认转绿（≤48h），并把同类「进度句进核心判据」的面扫一遍
+
+**回答的问题**：这条腿连续多轮红，是数据错了还是判据错了？
+
+**病根**：`list_age.why_no_new_list` 这句话里写着「这根 bar 现在只有几只有价」，而 A 股采集器正在往同一根 bar 里逐只写股票——`run` 与 `check` 之间这句话必然不同，`_payload()` 把它算进逐字节核心，于是任何在采集期跑的 check 都判 `CHECK_DRIFT rc=3`。实锚：published 1575 只 vs derived 2075 只，同一根 2026-12-03 bar，决策字段（rebalance_due / awaiting_first_bar / panel_last_bar）逐位相同。
+
+**修法**：判据分两层——`list_age` 的确定键留在逐字节核心（变了仍 rc3），两句进度文案移出核心并由 check 印成 `LIST_AGE_PROSE_MOVED …（the sentence quotes the filling bar）`，与既有 `COVERAGE_MOVED` / `BENCH_PANEL_MOVED` 同族：命名移动，不判红。
+
+**验收**：selftest **40/40**（新增 2 腿：进度句动了读 0 且命名；确定键 `panel_last_bar` 动了读 3 且不命名）；实弹 `check` = `CHECK_OK … awaiting first bar after as_of 2026-12-02 (cutoff 2026-12-03, 20 names) COVERAGE_MOVED 1575->2075 of 5214 LIST_AGE_PROSE_MOVED why_no_new_list,why_no_new_list_id` rc0。
+
+**旁证（同族旧账）**：同一段代码里 `BENCH_PANEL_MOVED` / `STYLE_PANEL_MOVED` / `ETf_PAIR_MOVED` 三条命名早就做了这件事，只有 `list_age` 被漏掉——红的是覆盖面，不是新缺陷类别。
+
+- 冒烟：轮首 `smoke_reuse_probe` = SMOKE_FINISHED（833 腿 / 833 pass / 0 fail，06:55:25）→ 采信，未起第二张；改后本脚本 selftest 已实跑 40/40
+- S6 链：`status` = IN_FLIGHT round=2444，done=153/457，最近一腿 0.8 分钟前；resident_red=1 = 本轮修的那条腿（修前判定，链片在飞故不动 journal/LEGS）
+- S0/S0.5：machine.json=bm-c；0 behind / 0 ahead（HEAD f08f962b5f）；`fleet/orders` 119 件 vs ack 337 → **零未回执**；集团 decisions 250,586B / 79e3083b… 与 orders d4b7304f… 均 == 自持水位（d19 verify 双 equal）→ 零新决策零动作；fleet/inbox 空；饱和引擎 rc0 idle（queue_depth 0 / claimable 0）
+- 竞争探针：`repo_write_contention` rc0 CLEAN（仅本宿主 pid 27480）→ 可动共享面
+- 孤儿面：**孤儿面=2**（pid 60676 multiprocessing spawn / pid 70696 mv_loop.py，均父死+CPU 停滞 705/724min；非本司面，probe 只读未击杀）；resident_server=1（ComfyUI :8188，监听豁免）
+- 算力水位：`py_low_with_work_cands`——py 4.1% 点名原因：唯一在飞活是 astock_daily 采集器（I/O-bound，py_watermark 自记 local_batch_running=true）与链片 pythonw，板全闭环（open 票 0 / bandit 0 / pool_ready 0），属合法低 CPU 面，非空转
+- S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；计划任务与两爪为上轮幂等态（未重复重注册；S4U 仍属既有提权 backlog）
+- 记账：轮报告 1 + state 1 + 心跳 1 = 3（≤5 预算内；脚本/QA 属产品产出）
+- 未做（如实）：①链片 r2444 收口前的 journal 仍会显示该 resident_red；②全量冒烟未重跑（共享面 + 链在飞，按 r2437 判例不跑；改后 selftest 实跑绿）；③同类「进度句进入逐字节核心」的其他面未扫（下一窗）
