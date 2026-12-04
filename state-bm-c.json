@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "下个里程碑": "链片收口后给 month_concentration / capacity_caveat_drift_audit / f_book_year_boundary 接 S6 链腿（≤48h）",
-  "当前活": "让日报在给读者自己的止损规则逐条定价之后，明确写出这不是「别止损」的建议",
-  "最近实物": "docs/daily_report/REPORT-2026-12-04.md（第 205 行含立场限定句）@2026-12-04T08:30:49+08:00"
+  "当前活": "把 ETF 隔夜缺口的星期结构算清楚：周四收盘→周五开盘最差，但扣掉佣金不值得每周规避",
+  "最近实物": "research/ETF-WEEKDAY-OVERNIGHT.md + results/etf_weekday_overnight.json（2026-12-04T09:33+08:00）",
+  "下个里程碑": "给这张面接 S6 链腿 + 把 top-200 分层按新 id 独立预注册（≤48h）"
  },
  "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
  "activity": "r2450 divlowvol live-track filling drift",
- "activity_now": "把一条连续多轮红的链腿判清楚并治好：不是数算错，是采集器还在写同一根 bar 时那句进度文案必然变化，被判成 CHECK_DRIFT",
- "activity_now_round": 2450,
+ "activity_now": "回答 ETF 隔夜缺口的星期结构，并把「避开最差一夜」按冻结判据判成 NO_EDGE",
+ "activity_now_round": 2454,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -577,14 +577,14 @@
  "methodology_card_lock_r2068": "新方法=读者与写者必须共享同一张词表（同一份事实两个拼写：一行永久红 / 一个空转标签看起来像断供）；knowledge/METHODOLOGY_ASSETS.md 是共享面，竞争窗内不改，锁存待无竞争轮",
  "mistake": "`python -m smoke_test --list` is not a supported flag -- it started a SECOND full suite (pid 45308), killed on discovery; to check which legs the suite runs, grep the output file, never probe with an undocumented flag",
  "new_files_only_round": false,
- "next": "r2353: the gap-down rebound is dead post-2016 (-0.74%/leg x1, 0/11 years) -- do NOT prereg it. Next product should come from the work bank's supply side: write cards that are powered and not already answered (bank 21 = 19 answered + 2 blocked).",
+ "next": "r2454: ETF overnight weekday split is NO_EDGE on the full pool (-3.72bp, t=-0.85, net +0.38pp/yr); the top-200 turnover tier (-10.18bp, t=-2.90) is a prereg candidate for a later round, never a GO for this face.",
  "next_action": "the audit proves the board file cannot date its own rows; next is to make the premium face take its denominator only from a source that prints a date (sina fu_ field 7), and to print 'cross-date, no money' for rows whose dated source is not the session - the rule r2211 already applies to one leg, generalised to the whole board",
  "next_milestone": "(a) 上游 channels() 去重 + n_independent 印进逐季表（≤48h，需无竞争窗）；(b) 本面接 S6 链 + 两条冒烟腿（≤48h）",
  "next_pick": {
   "candidate": "(a) 链片收口后接三条新面链腿（month_concentration / capacity_caveat_drift_audit / f_book_year_boundary）；(b) CEO 页 ⑩d 是否也需要同一句立场限定（同一测量、另一张纸）；(c) minute_feed 与 marks 的 behind_1d 待收盘后复核",
   "status": "open"
  },
- "next_pointer": "补 work bank 供货（新卡须过 bench_power 预判且不重复已答卡）；S6 尾段用 Tools/s6_chain_resume.py 分批推进；全量冒烟待跑",
+ "next_pointer": "①给 etf_weekday_overnight 接 S6 check/run 腿；②top-200 分层按新 id 预注册；③S6 链剩 446 腿继续分批",
  "next_r2115": "run the full suite from a detached log and publish the total; publish one full chain generation when the in-flight work settles; keep reader faces re-derived in-chain so a ledger bar never outruns the page that quotes it",
  "next_round": 2156,
  "next_task": "r1547: the 场内买入 word hides WHEN it changed -- print the status transition dates per leg so a reopening is a dated event, not a per-day scan",
@@ -2042,7 +2042,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2453,
+ "round_no": 2454,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,

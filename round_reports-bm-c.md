@@ -6484,3 +6484,16 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 
 
 - **r2453 送达自证（09:2x）**：commit 7bf064129d 已推 origin/main（f45c4ee8c1..7bf064129d，9 件 / +416 −48）；push 后 fetch git rev-list --left-right --count origin/main...HEAD = **0/0**；git ls-tree origin/main 点名在位 Tools/s6_chain_bmc.py、scripts/capacity_caveat_drift_audit.py、scripts/etf_book_month_concentration.py、qa/orphan-face-chain-legs-r2453.md → **本地未达 origin commit 数=0**。附带：pre-commit 爪拦截了自写心跳的 GPU 面自相矛盾（r1413），改用 Tools/gpu_face.py apply 重写（30 键同源一探，audit findings=[]）后提交。
+
+
+## r2454 — 2026-12-04 09:3x bm-c
+
+- 当前活：回答「ETF 的隔夜缺口有没有星期，避开它值不值得那两次佣金」——建成可复跑的面 `scripts/etf_weekday_overnight.py`（run/check 双入口）。
+- 最近实物：`results/etf_weekday_overnight.json` + `research/ETF-WEEKDAY-OVERNIGHT.md`（2026-12-04T09:3x）。
+- 判决：**NO_EDGE**。全池 1,402 只 ETF（2020-01-02 起，3,317 个隔夜读数，丢弃 178 个 >35% 翻转格）；最差夜=周四收盘→周五开盘，日横截面均值 **−3.72 bp，t=−0.85**，7 个完整年里 6 年为负；按 3.0 bp 往返成本每周规避一次=**净 +0.38 pp/年**，低于冻结的 +2.0 pp 门。
+- 两把尺子并列（r2381 分母律）：同一夜的 pooled 符号日均值 **−7.92 bp**，日横截面均值 −3.72 bp；差 2 倍是因为池子里年轻基金在每个新上市日都计入。判决只读日横截面（持书人拿到的尺子），两把尺子都印在面上。
+- 成交额分层诊断（**不构成判决**）：top50 −3.94 bp（t=−1.23）、top200 −10.18 bp（t=−2.90）。书持的是大基金，top50 无效应；top200 只够下一轮**独立预注册**，不算本轮 GO，也不据此加叠层。
+- 自检腿已证明会说话：`check` 首跑 rc0；把 `net_ann_pp` 改成 99 后 check 红（rc3，点名 net 与重算不符），复原 rc0。
+- 冒烟/水位/引擎：S0 冒烟复用探针 SMOKE_FINISHED 833/833 pass（06:55:25）不重跑；watermark red=false（py 尾 51.4）；饱和引擎 alive、claimable 0、queue 0；孤儿面 0；同宿主竞争探针 rc0 PEER_IDLE_ALIVE（另一交互宿主 92324 idle，34 处面写入早于本轮=历史非竞态）。
+- 未做（如实）：①S6 链仍剩 446 腿（r2453 打断于 14/460；`Tools/s6_chain_bmc.py` 本轮被另一宿主写过，按 r1907 同树多宿主律不改共享面）；②新面尚未接 S6 链腿（下轮里程碑）；③全量冒烟未重跑。
+- 下个里程碑（≤48h）：给 `etf_weekday_overnight` 加 S6 check/run 腿；并把 top-200 分层按新 id 预注册成独立格（禁改本结论）。

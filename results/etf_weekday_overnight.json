@@ -1,0 +1,176 @@
+{
+ "artifact": "etf_weekday_overnight",
+ "machine": "bm-c",
+ "evidence_cutoff": "2026-12-01",
+ "window": {
+  "first": "2020-01-02",
+  "flip_thr": 0.35,
+  "cost_round_trip_bp": 3.0
+ },
+ "universe": {
+  "files": 1725,
+  "symbols_used": 1402,
+  "bars_kept": 3317,
+  "flip_bars_dropped": 178
+ },
+ "by_prev_close": {
+  "Mon": {
+   "n": 683,
+   "mean_bp": 1.0887,
+   "t": 0.386,
+   "pooled_mean_bp": 5.2091,
+   "pooled_n": 276228
+  },
+  "Tue": {
+   "n": 701,
+   "mean_bp": -2.648,
+   "t": -1.354,
+   "pooled_mean_bp": -2.4809,
+   "pooled_n": 285529
+  },
+  "Wed": {
+   "n": 650,
+   "mean_bp": -1.2834,
+   "t": -0.485,
+   "pooled_mean_bp": -2.8135,
+   "pooled_n": 286608
+  },
+  "Thu": {
+   "n": 568,
+   "mean_bp": -3.7222,
+   "t": -0.849,
+   "pooled_mean_bp": -7.9203,
+   "pooled_n": 285688
+  },
+  "Fri": {
+   "n": 715,
+   "mean_bp": -1.0663,
+   "t": -0.553,
+   "pooled_mean_bp": -0.2787,
+   "pooled_n": 277968
+  }
+ },
+ "by_open": {
+  "Mon": {
+   "pooled_mean_bp": 5.2091,
+   "n": 276228
+  },
+  "Tue": {
+   "pooled_mean_bp": -2.4809,
+   "n": 285529
+  },
+  "Wed": {
+   "pooled_mean_bp": -2.8135,
+   "n": 286608
+  },
+  "Thu": {
+   "pooled_mean_bp": -7.9203,
+   "n": 285688
+  },
+  "Fri": {
+   "pooled_mean_bp": -0.2787,
+   "n": 277968
+  }
+ },
+ "by_year": {
+  "2020": {
+   "0": 12.06,
+   "1": -3.619,
+   "2": -1.864,
+   "3": -25.819,
+   "4": 8.063
+  },
+  "2021": {
+   "0": -3.044,
+   "1": -4.638,
+   "2": 0.411,
+   "3": -4.548,
+   "4": -2.069
+  },
+  "2022": {
+   "0": -6.67,
+   "1": -1.766,
+   "2": 1.739,
+   "3": -1.294,
+   "4": -13.487
+  },
+  "2023": {
+   "0": 1.704,
+   "1": -0.015,
+   "2": -2.377,
+   "3": -0.383,
+   "4": 9.175
+  },
+  "2024": {
+   "0": 24.91,
+   "1": -4.111,
+   "2": -4.377,
+   "3": 1.548,
+   "4": 4.91
+  },
+  "2025": {
+   "0": 1.363,
+   "1": -1.904,
+   "2": 3.627,
+   "3": -14.703,
+   "4": 6.33
+  },
+  "2026": {
+   "0": 3.454,
+   "1": -2.671,
+   "2": -11.519,
+   "3": -13.922,
+   "4": -11.315
+  }
+ },
+ "full_years": [
+  "2020",
+  "2021",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "2026"
+ ],
+ "worst_night": {
+  "prev_close_weekday": "Thu",
+  "mean_bp": -3.7222,
+  "t": -0.849,
+  "neg_years": 6,
+  "years": 7,
+  "net_ann_pp": 0.376
+ },
+ "tiers_by_turnover": {
+  "top50": {
+   "mean_bp": -3.945,
+   "t": -1.228,
+   "neg_years": 4,
+   "years": 7,
+   "net_ann_pp": 0.491,
+   "note": "diagnostic: a tier that clears the bar queues a tier-specific prereg next round; it does not change this face's verdict"
+  },
+  "top200": {
+   "mean_bp": -10.1765,
+   "t": -2.896,
+   "neg_years": 6,
+   "years": 7,
+   "net_ann_pp": 3.732,
+   "note": "diagnostic: a tier that clears the bar queues a tier-specific prereg next round; it does not change this face's verdict"
+  }
+ },
+ "criteria": {
+  "min_years": 6,
+  "min_neg_years": 5,
+  "min_abs_t": 6.0,
+  "min_net_pp": 2.0,
+  "applies_to": "full pool only"
+ },
+ "verdict": "NO_EDGE",
+ "t_note": "t is computed on the daily cross-sectional mean series -- one observation per session, never one per symbol-day; the pooled symbol-day mean is printed beside it so the two rulers stay visible",
+ "caveats": [
+  "ETF universe is the symbols that exist in data/daily today (survivors); delisted funds are not in the panel.",
+  "a weekly overlay is a second order of trades; the printed cost is the commission+impact model used everywhere in this repo, not a broker quote.",
+  "sign stability is checked on the WORST night only; a night that is merely second-worst can be noise and must not be added to the overlay.",
+  "the pooled symbol-day mean and the daily-mean series disagree by design when young funds enter; the verdict reads the daily-mean series only."
+ ]
+}
