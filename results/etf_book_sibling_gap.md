@@ -1,44 +1,44 @@
 # ETF book -- the sibling premium gap: a price today, or a rule?
 
-session `2026-12-03` | ticket `TICKET-2026-12-02.json` | source `results\etf_book_sibling_entry.json`
+session `2026-12-04` | ticket `TICKET-2026-12-04.json` | source `results\etf_book_sibling_entry.json`
 
 **no pair carries a gap that can be read: 1 pair(s) unverifiable or immaterial**
 
 | leg | sibling | index | today gap | history mean | sd | days | percentile | verdict |
 |---|---|---|---|---|---|---|---|---|
-| 510760 | 510210 上证指数ETF富国 | LBL:上证指数ETF | 0.2405 pp | -19.6957 pp | 42.7551 | 1509 | 83.76 | NO_GAP |
+| 510760 | 510210 上证指数ETF富国 | LBL:上证指数ETF | 0.003 pp | -19.6874 pp | 42.744 | 1510 | 81.32 | NO_GAP |
 
 ## 510760 -> 510210 (NO_GAP)
 
 today's gap is under the 0.5 pp materiality line: nothing to swap
 
-- window 2020-09-09..2026-12-03 (1509 common sessions), reconstructed gap mean -19.6957 pp, median -4.5486 pp, sd 42.7551 pp
-- today z = 0.466, percentile = 83.76, positive on 19% of sessions
-- half-split means -38.6568 pp / -0.7597 pp; last 250 sessions mean -2.0566 pp
-- NAV-base offset pinned today = 28.9983 pp (the raw close ratio level, 29.24 pp, is not a premium)
+- window 2020-09-09..2026-12-04 (1510 common sessions), reconstructed gap mean -19.6874 pp, median -4.5534 pp, sd 42.744 pp
+- today z = 0.461, percentile = 81.32, positive on 19% of sessions
+- half-split means -38.617 pp / -0.7578 pp; last 250 sessions mean -2.0471 pp
+- NAV-base offset pinned today = 29.003 pp (the raw close ratio level, 29.01 pp, is not a premium)
 - 1 step(s) > 3.0 sd: 2021-01-25 +160.72pp
 
 ## legs the sibling face could not price
 
-- 512040: the board writes the same label, but the gap's median day change is 0.393 pp (> 0.30): these are not the same basket, so no swap is priced
+- 512040: the board writes the same label, but the gap's median day change is 0.392 pp (> 0.30): these are not the same basket, so no swap is priced
 - 159655: no other live ticker writes this label on the board
 - 513690: no other live ticker writes this label on the board
 - 159519: no other live ticker writes this label on the board
 
-## the board's own labels, adjudicated by the prices (2026-12-03)
+## the board's own labels, adjudicated by the prices (2026-12-04)
 
 A leg the hand map could not name is retried here: if two live tickers carry the identical index label, the median day-over-day change of their gap decides whether they are one basket. The line is 0.30 pp (median, not sd: a 5:1 split is one step and must not be read as a tracking gap).
 
 | leg | label | same-label | live alts | gap median day change | state |
 |---|---|---|---|---|---|
-| 510760 | 上证指数ETF | 5 | 3 | 0.169 pp | LABEL_IS_A_BASKET |
-| 512040 | 价值ETF | 3 | 1 | 0.393 pp | LABEL_NOT_A_BASKET |
+| 510760 | 上证指数ETF | 5 | 4 | 0.170 pp | LABEL_IS_A_BASKET |
+| 512040 | 价值ETF | 3 | 1 | 0.392 pp | LABEL_NOT_A_BASKET |
 | 159655 | 标普ETF | 1 | 0 | - | NO_ALTERNATIVE |
 | 513690 | 港股红利ETF | 1 | 0 | - | NO_ALTERNATIVE |
 | 159519 | 港股国企 | 1 | 0 | - | NO_ALTERNATIVE |
 
-- 510760: the board writes the same label and the gap's median day change is 0.169 pp (<= 0.30): the price history agrees these hold the same basket
-- 512040: the board writes the same label, but the gap's median day change is 0.393 pp (> 0.30): these are not the same basket, so no swap is priced
+- 510760: the board writes the same label and the gap's median day change is 0.170 pp (<= 0.30): the price history agrees these hold the same basket
+- 512040: the board writes the same label, but the gap's median day change is 0.392 pp (> 0.30): these are not the same basket, so no swap is priced
 - 159655: no other live ticker writes this label on the board
 - 513690: no other live ticker writes this label on the board
 - 159519: no other live ticker writes this label on the board

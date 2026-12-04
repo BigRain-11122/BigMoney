@@ -1,8 +1,8 @@
 {
- "evidence_cutoff": "2026-12-03",
- "generated": "2026-12-04T04:42:58+0800",
+ "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-04T16:44:58+0800",
  "inputs": {
-  "panel_last_bar": "2026-12-03"
+  "panel_last_bar": "2026-12-04"
  },
  "caliber": {
   "engine": "etf_robust_pf.open_to_open_equity (rebal=20, n_hold=5, cost=10bp/side, vol_target=8%)",
@@ -20,7 +20,7 @@
    "vol": 0.1049,
    "sharpe": 1.131,
    "maxdd": -0.1021,
-   "worst_year": 0.0114,
+   "worst_year": 0.0118,
    "neg_years": 0,
    "worst_month": -0.043,
    "pos_months_pct": 0.614,
@@ -38,7 +38,7 @@
    "start_level": 0.9993,
    "cagr": 0.1045,
    "vol": 0.1061,
-   "sharpe": 1.028,
+   "sharpe": 1.029,
    "maxdd": -0.0986,
    "worst_year": 0.0238,
    "neg_years": 0,
@@ -60,7 +60,7 @@
    "vol": 0.1048,
    "sharpe": 1.163,
    "maxdd": -0.0997,
-   "worst_year": 0.0139,
+   "worst_year": 0.0143,
    "neg_years": 0,
    "worst_month": -0.043,
    "pos_months_pct": 0.614,
@@ -68,7 +68,7 @@
    "sharpe_is": 0.656,
    "maxdd_is": -0.088,
    "cagr_oos": 0.2011,
-   "sharpe_oos": 1.83,
+   "sharpe_oos": 1.829,
    "maxdd_oos": -0.0997,
    "turnover": 1.069
   },
@@ -87,7 +87,7 @@
    "cagr_is": 0.0456,
    "sharpe_is": 0.497,
    "maxdd_is": -0.0986,
-   "cagr_oos": 0.1993,
+   "cagr_oos": 0.1992,
    "sharpe_oos": 1.798,
    "maxdd_oos": -0.0955,
    "turnover": 1.069
@@ -98,17 +98,17 @@
   "lag0_sharpe_delta": 0.032,
   "lag0_maxdd_pp": 0.24,
   "lag1_cagr_pp": 0.33,
-  "lag1_sharpe_delta": 0.031,
+  "lag1_sharpe_delta": 0.03,
   "lag1_maxdd_pp": 0.0,
   "execution_penalty_pp": 1.03,
   "dividend_to_execution_ratio": 0.32
  },
  "verdict": "DIVIDENDS_ARE_NOISE",
  "coverage": {
-  "names_held_or_live": 121,
-  "names_with_sina_records": 54,
-  "names_paying_inside_window": 32,
-  "coverage_pct": 26.4,
+  "names_held_or_live": 123,
+  "names_with_sina_records": 55,
+  "names_paying_inside_window": 33,
+  "coverage_pct": 26.8,
   "events_dropped_as_non_cash": {
    "510230": 1,
    "512040": 1,
@@ -142,6 +142,7 @@
   "159922": 6.825,
   "520550": 6.471,
   "510310": 6.464,
+  "159207": 5.079,
   "510230": 4.855,
   "513690": 4.223,
   "159333": 4.076,
@@ -219,6 +220,7 @@
   "513730": 0.0,
   "513850": 0.0,
   "513910": 0.0,
+  "515020": 0.0,
   "515290": 0.0,
   "515350": 0.0,
   "515650": 0.0,
@@ -243,6 +245,11 @@
   "563330": 0.0
  },
  "records": {
+  "159207": {
+   "events": 1,
+   "last_ex_date": "2025-12-10",
+   "cum_per_share": 0.0546
+  },
   "159263": {
    "events": 0,
    "last_ex_date": null,
@@ -688,6 +695,11 @@
    "last_ex_date": "2026-10-22",
    "cum_per_share": 0.1925
   },
+  "515020": {
+   "events": 0,
+   "last_ex_date": null,
+   "cum_per_share": 0.0
+  },
   "515080": {
    "events": 18,
    "last_ex_date": "2026-09-16",
@@ -850,13 +862,13 @@
   }
  },
  "live_picks": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "picks": [
-   "510760",
+   "515300",
    "512040",
-   "510980",
-   "510210",
-   "513500"
+   "513140",
+   "159207",
+   "515020"
   ]
  }
 }

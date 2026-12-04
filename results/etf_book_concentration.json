@@ -1,8 +1,8 @@
 {
- "ts": "2026-12-04 08:00:09",
+ "ts": "2026-12-04 17:38:43",
  "script": "scripts/etf_book_concentration.py",
  "face": "results/etf_book_concentration.json",
- "evidence_cutoff": "2026-12-03",
+ "evidence_cutoff": "2026-12-04",
  "criteria": {
   "n_hold": 12,
   "rebal": 20,
@@ -17,10 +17,10 @@
  },
  "execution": "decide at close t -> fill at open t+1 -> hold to next decision",
  "panel": {
-  "columns": 1542,
-  "bars": 5294,
+  "columns": 1545,
+  "bars": 5295,
   "flips_repaired": 169,
-  "digest": "e21e03ea3ec8fb63"
+  "digest": "88a32646bfc409ac"
  },
  "book": {
   "n_hold": 12,
@@ -32,19 +32,19 @@
  },
  "identity": {
   "replica_vs_engine_max_abs": 4.440892098500626e-16,
-  "bars_compared": 1676,
+  "bars_compared": 1677,
   "passes": true
  },
  "return_sum": {
-  "gross": 0.754416,
-  "sum_of_symbol_contributions": 0.754416,
+  "gross": 0.756531,
+  "sum_of_symbol_contributions": 0.756531,
   "fee_toll": 0.078041,
   "unit_note": "gross and contributions are sums of daily arithmetic returns; the net curve = compounded gross minus the fee charged at each decision, and is what `baseline` quotes"
  },
  "baseline": {
   "full": {
-   "cagr": 0.096,
-   "sharpe": 0.991,
+   "cagr": 0.0963,
+   "sharpe": 0.994,
    "maxdd": -0.1132,
    "vol": 0.1015,
    "years": 6.92
@@ -57,8 +57,8 @@
    "years": 3.99
   },
   "oos": {
-   "cagr": 0.1756,
-   "sharpe": 1.656,
+   "cagr": 0.1763,
+   "sharpe": 1.662,
    "maxdd": -0.1031,
    "vol": 0.1051,
    "years": 2.92
@@ -71,61 +71,61 @@
    {
     "symbol": "159937",
     "contribution_sum": 0.056673,
-    "share_of_return_sum": 0.0751
+    "share_of_return_sum": 0.0749
    },
    {
     "symbol": "159934",
     "contribution_sum": 0.056343,
-    "share_of_return_sum": 0.0747
+    "share_of_return_sum": 0.0745
    },
    {
     "symbol": "518800",
     "contribution_sum": 0.05553,
-    "share_of_return_sum": 0.0736
+    "share_of_return_sum": 0.0734
    },
    {
     "symbol": "518880",
     "contribution_sum": 0.051503,
-    "share_of_return_sum": 0.0683
+    "share_of_return_sum": 0.0681
    },
    {
     "symbol": "159980",
     "contribution_sum": 0.034399,
-    "share_of_return_sum": 0.0456
+    "share_of_return_sum": 0.0455
    },
    {
     "symbol": "513100",
     "contribution_sum": 0.031702,
-    "share_of_return_sum": 0.042
+    "share_of_return_sum": 0.0419
    },
    {
     "symbol": "518850",
     "contribution_sum": 0.030415,
-    "share_of_return_sum": 0.0403
+    "share_of_return_sum": 0.0402
    },
    {
     "symbol": "518660",
     "contribution_sum": 0.03011,
-    "share_of_return_sum": 0.0399
+    "share_of_return_sum": 0.0398
    },
    {
     "symbol": "518600",
     "contribution_sum": 0.026506,
-    "share_of_return_sum": 0.0351
+    "share_of_return_sum": 0.035
    },
    {
     "symbol": "518680",
     "contribution_sum": 0.025906,
-    "share_of_return_sum": 0.0343
+    "share_of_return_sum": 0.0342
    }
   ],
-  "top1_share": 0.0751,
-  "top3_share": 0.2234,
-  "positive_contribution_hhi": 0.0243,
+  "top1_share": 0.0749,
+  "top3_share": 0.2228,
+  "positive_contribution_hhi": 0.0242,
   "shares_sum_all_names": 1.0,
   "names_above_1pct_share": 40,
   "names_negative": 71,
-  "total_return_sum": 0.754416,
+  "total_return_sum": 0.756531,
   "unit_note": "shares are of the SUM of daily arithmetic returns, not of log growth; they add to 100% by construction and are unit-free"
  },
  "exposure": {
@@ -239,8 +239,8 @@
   "159937": {
    "solo": {
     "full": {
-     "cagr": 0.0894,
-     "sharpe": 0.93,
+     "cagr": 0.0897,
+     "sharpe": 0.932,
      "maxdd": -0.1487,
      "vol": 0.1014,
      "years": 6.92
@@ -253,8 +253,8 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1713,
-     "sharpe": 1.623,
+     "cagr": 0.172,
+     "sharpe": 1.629,
      "maxdd": -0.1026,
      "vol": 0.1049,
      "years": 2.92
@@ -263,17 +263,17 @@
    "turnover": 0.923,
    "delta_vs_base": {
     "cagr_pp": -0.66,
-    "sharpe": 0.93,
+    "sharpe": 0.932,
     "maxdd": -0.1487
    }
   },
   "159934": {
    "solo": {
     "full": {
-     "cagr": 0.0887,
-     "sharpe": 0.923,
+     "cagr": 0.089,
+     "sharpe": 0.926,
      "maxdd": -0.1475,
-     "vol": 0.1014,
+     "vol": 0.1013,
      "years": 6.92
     },
     "is": {
@@ -284,25 +284,25 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1679,
-     "sharpe": 1.596,
+     "cagr": 0.1686,
+     "sharpe": 1.602,
      "maxdd": -0.1024,
-     "vol": 0.1048,
+     "vol": 0.1047,
      "years": 2.92
     }
    },
    "turnover": 0.921,
    "delta_vs_base": {
     "cagr_pp": -0.73,
-    "sharpe": 0.923,
+    "sharpe": 0.926,
     "maxdd": -0.1475
    }
   },
   "518800": {
    "solo": {
     "full": {
-     "cagr": 0.0898,
-     "sharpe": 0.934,
+     "cagr": 0.0901,
+     "sharpe": 0.937,
      "maxdd": -0.1471,
      "vol": 0.1013,
      "years": 6.92
@@ -315,17 +315,17 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1712,
-     "sharpe": 1.621,
+     "cagr": 0.1719,
+     "sharpe": 1.627,
      "maxdd": -0.1024,
-     "vol": 0.105,
+     "vol": 0.1049,
      "years": 2.92
     }
    },
    "turnover": 0.92,
    "delta_vs_base": {
     "cagr_pp": -0.62,
-    "sharpe": 0.934,
+    "sharpe": 0.937,
     "maxdd": -0.1471
    }
   }
@@ -339,8 +339,8 @@
   ],
   "stats": {
    "full": {
-    "cagr": 0.0737,
-    "sharpe": 0.786,
+    "cagr": 0.074,
+    "sharpe": 0.789,
     "maxdd": -0.1894,
     "vol": 0.1005,
     "years": 6.92
@@ -353,10 +353,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1478,
-    "sharpe": 1.447,
+    "cagr": 0.1485,
+    "sharpe": 1.453,
     "maxdd": -0.1047,
-    "vol": 0.103,
+    "vol": 0.1029,
     "years": 2.92
    }
   },
@@ -370,10 +370,10 @@
   "contains_top_k": true,
   "stats": {
    "full": {
-    "cagr": 0.057,
-    "sharpe": 0.626,
+    "cagr": 0.0573,
+    "sharpe": 0.629,
     "maxdd": -0.2221,
-    "vol": 0.1003,
+    "vol": 0.1002,
     "years": 6.92
    },
    "is": {
@@ -384,10 +384,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1238,
-    "sharpe": 1.248,
+    "cagr": 0.1245,
+    "sharpe": 1.255,
     "maxdd": -0.1078,
-    "vol": 0.1016,
+    "vol": 0.1015,
     "years": 2.92
    }
   },

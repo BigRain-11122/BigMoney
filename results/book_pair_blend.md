@@ -1,6 +1,6 @@
 # Two books, one wallet -- 2026-12-03
 
-*generated 2026-12-04T00:33:54+08:00 · window 2020-01-03 -> 2026-12-03 (1676 bars, the overlap of both books)*
+*generated 2026-12-04T16:17:14+08:00 · window 2020-01-03 -> 2026-12-03 (1676 bars, the overlap of both books)*
 
 **DIVERSIFICATION_PAYS** -- Splitting the wallet beats either book on its own: 30% convertible / 70% ETF gives Sharpe 1.128 (vs 0.572 and 1.012), worst year -3.9%, max drawdown -9.0%; the two books move together on the daily tape (corr 0.0873) and go down in 23% of months together -- read the gain as +0.12 Sharpe, not as insurance
 
@@ -11,11 +11,11 @@
 | dual-low convertible | n_hold=20 rebal=20 cost=10bp phase=0 | 6.70% | 0.572 | -21.6% | 12.88% | -18.7% | 6.916 |
 | bond-free ETF | nobond_vt08 vol_target=8% n_hold=5 rebal=20 cost=10bp entry_lag=1 | 10.45% | 1.012 | -9.9% | 10.44% | 2.4% | 6.916 |
 
-Full-history, outside this window (printed so the overlap is not misread as the book): cb 8.45% / SR 0.831 over 2007-07-12..2026-12-03.
+Full-history, outside this window (printed so the overlap is not misread as the book): cb 8.45% / SR 0.831 over 2007-07-12..2026-12-04.
 
 Reconciliation: the edge weights land on the parents read here (w=0 -> 10.47% vs etf 10.45%, match); (w=1 -> 6.71% vs cb 6.70%, match).
 
-Parent reproduction (this face's rerun vs the parent's own published number, pp): cb CAGR 0.0 Sharpe 0.0 DD 0.0; etf CAGR 0.0 Sharpe 0.0.
+Parent reproduction (this face's rerun vs the parent's own published number, pp): cb CAGR 0.0 Sharpe -0.0 DD 0.0; etf CAGR 0.0 Sharpe 0.0.
 
 ## Does splitting pay?
 
@@ -37,7 +37,7 @@ Correlation: daily 0.0873, monthly 0.1182; both books fall in 19 of 83 months (2
 
 ## What it takes to hold this split
 
-- a 30% convertible sleeve needs the wallet to be at least 95,803 CNY before the twenty-name book fits in it at all (the cb book's own one-lot floor is 28,741 CNY for twenty names).
+- a 30% convertible sleeve needs the wallet to be at least 96,283 CNY before the twenty-name book fits in it at all (the cb book's own one-lot floor is 28,885 CNY for twenty names).
 - Today's ETF picks (2026-12-02): 510760, 510980, 510210, 512040, 513500.
 
 ## How to read it

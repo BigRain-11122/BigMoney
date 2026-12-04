@@ -1,8 +1,8 @@
 {
  "cell": "cmdty_open_capital",
  "kind": "bench_cmdty_open_capital",
- "generated": "2026-12-02T22:54:42+08:00",
- "evidence_cutoff": "2026-12-02",
+ "generated": "2026-12-04T20:32:13+08:00",
+ "evidence_cutoff": "2026-12-04",
  "book_cny": 1000000.0,
  "target_vol": 0.08,
  "n_live_legs": 3,
@@ -21,7 +21,7 @@
   "source": "results/bench_robust_tsmom_commodity.json config"
  },
  "sizing_proxy": {
-  "date": "2026-12-02",
+  "date": "2026-12-04",
   "gross_multiple_of_book": 0.688,
   "rule": "bench_core.vol_weighted_positions(target_vol from the card config, equal risk 1/sqrt(N live))",
   "note": "live weights are the capacity face's own recompute, not a runtime book"
@@ -30,49 +30,49 @@
   "AU": {
    "state": "OK",
    "unit": "元/克 x 1000 克",
-   "annual_vol": 0.228,
-   "notional_cny_per_lot": 898360.0,
-   "per_lot_vol_cny": 204810.0,
+   "annual_vol": 0.2247,
+   "notional_cny_per_lot": 897270.0,
+   "per_lot_vol_cny": 201595.0,
    "live_abs_weight": 0.1942,
    "budget_share_of_book": 0.046188,
    "budget_cny": 46188.0,
-   "lot_over_budget": 4.434,
-   "capital_for_one_lot_cny": 4434259.0,
+   "lot_over_budget": 4.365,
+   "capital_for_one_lot_cny": 4364657.0,
    "lots_at_this_book": 0.22,
    "one_lot_fits_at_this_book": false
   },
   "RB": {
    "state": "OK",
    "unit": "元/吨 x 10 吨",
-   "annual_vol": 0.0942,
-   "notional_cny_per_lot": 30725.0,
-   "per_lot_vol_cny": 2894.0,
+   "annual_vol": 0.0923,
+   "notional_cny_per_lot": 30710.0,
+   "per_lot_vol_cny": 2835.0,
    "live_abs_weight": 0.4177,
    "budget_share_of_book": 0.046188,
    "budget_cny": 46188.0,
-   "lot_over_budget": 0.063,
-   "capital_for_one_lot_cny": 62666.0,
-   "lots_at_this_book": 13.59,
+   "lot_over_budget": 0.061,
+   "capital_for_one_lot_cny": 61382.0,
+   "lots_at_this_book": 13.6,
    "one_lot_fits_at_this_book": true
   },
   "SC": {
    "state": "OK",
    "unit": "元/桶 x 1000 桶",
-   "annual_vol": 0.5969,
-   "notional_cny_per_lot": 585950.0,
-   "per_lot_vol_cny": 349765.0,
+   "annual_vol": 0.5721,
+   "notional_cny_per_lot": 588600.0,
+   "per_lot_vol_cny": 336738.0,
    "live_abs_weight": 0.0761,
    "budget_share_of_book": 0.046188,
    "budget_cny": 46188.0,
-   "lot_over_budget": 7.573,
-   "capital_for_one_lot_cny": 7572632.0,
+   "lot_over_budget": 7.291,
+   "capital_for_one_lot_cny": 7290590.0,
    "lots_at_this_book": 0.13,
    "one_lot_fits_at_this_book": false
   }
  },
  "binding_leg": "SC",
- "min_capital_for_one_lot_each_cny": 7572632.0,
- "min_capital_multiple_of_book": 7.5726,
+ "min_capital_for_one_lot_each_cny": 7290590.0,
+ "min_capital_multiple_of_book": 7.2906,
  "blocked_legs": [
   "AU",
   "SC"
@@ -85,16 +85,16 @@
    "capital_cny": 1000000.0,
    "target_pct": 8.0,
    "budget_cny_at_target": 46188.0,
-   "per_lot_vol_cny": 204810.0,
+   "per_lot_vol_cny": 201595.0,
    "ruler": {
     "state": "BELOW_FIRST_RUNG",
     "lots_at_this_book": 0.22
    },
    "funding": {
-    "first_rung_cny": 4434259.0,
-    "gap_cny": 3434259.0,
-    "gap_pct_of_capital": 343.43,
-    "rung_multiple_of_book": 4.4343
+    "first_rung_cny": 4364657.0,
+    "gap_cny": 3364657.0,
+    "gap_pct_of_capital": 336.47,
+    "rung_multiple_of_book": 4.3647
    },
    "executable_ticket": {
     "state": "WITHDRAWN",
@@ -105,16 +105,16 @@
    "capital_cny": 1000000.0,
    "target_pct": 8.0,
    "budget_cny_at_target": 46188.0,
-   "per_lot_vol_cny": 2894.0,
+   "per_lot_vol_cny": 2835.0,
    "ruler": {
     "state": "ABOVE_FIRST_RUNG",
-    "lots_at_this_book": 13.59
+    "lots_at_this_book": 13.6
    },
    "funding": {
-    "first_rung_cny": 62666.0,
-    "gap_cny": -937334.0,
-    "gap_pct_of_capital": -93.73,
-    "rung_multiple_of_book": 0.0627
+    "first_rung_cny": 61382.0,
+    "gap_cny": -938618.0,
+    "gap_pct_of_capital": -93.86,
+    "rung_multiple_of_book": 0.0614
    },
    "executable_ticket": {
     "state": "OPEN",
@@ -125,16 +125,16 @@
    "capital_cny": 1000000.0,
    "target_pct": 8.0,
    "budget_cny_at_target": 46188.0,
-   "per_lot_vol_cny": 349765.0,
+   "per_lot_vol_cny": 336738.0,
    "ruler": {
     "state": "BELOW_FIRST_RUNG",
     "lots_at_this_book": 0.13
    },
    "funding": {
-    "first_rung_cny": 7572632.0,
-    "gap_cny": 6572632.0,
-    "gap_pct_of_capital": 657.26,
-    "rung_multiple_of_book": 7.5726
+    "first_rung_cny": 7290590.0,
+    "gap_cny": 6290590.0,
+    "gap_pct_of_capital": 629.06,
+    "rung_multiple_of_book": 7.2906
    },
    "executable_ticket": {
     "state": "WITHDRAWN",
@@ -147,8 +147,8 @@
    "road": "A_fund_to_faithful_size",
    "adopted": true,
    "keeps": "每条腿各 1 手（三条腿全留，按卡自己的目标波动）",
-   "needs_cny": 7572632.0,
-   "needs_multiple_of_book": 7.5726
+   "needs_cny": 7290590.0,
+   "needs_multiple_of_book": 7.2906
   },
   {
    "road": "B_drop_the_oversized_legs",
@@ -158,17 +158,17 @@
     "AU",
     "SC"
    ],
-   "needs_cny": 36175.0,
+   "needs_cny": 35438.0,
    "because_not": "这张卡的 GO 是在三品种全腿上量出来的；留下的是一个从未量过的子集，等于用一本有证据的书换一本没证据的书"
   },
   {
    "road": "C_take_one_lot_each",
    "adopted": false,
    "keeps": "每条腿各 1 手，放弃目标波动",
-   "gross_notional_cny": 1515035.0,
-   "gross_multiple_of_book": 1.515,
-   "measured_annual_vol_cny": 394674.0,
-   "risk_multiple_of_target": 4.933,
+   "gross_notional_cny": 1516580.0,
+   "gross_multiple_of_book": 1.5166,
+   "measured_annual_vol_cny": 396145.0,
+   "risk_multiple_of_target": 4.952,
    "because_not": "这本书的风险已经不是 8%；它报出的夏普属于另一本书"
   }
  ],
@@ -181,10 +181,10 @@
   "state": "UNPRICED",
   "why": "no face in this repo carries exchange margin rates; data/futures_contracts covers IF/IH/IC/IM only, and the daily panel carries prices, not margin ratios",
   "road": "extend the contracts collector to commodities and record the exchange's margin ratio per product; until then this line stays unpriced, not zero",
-  "why_it_does_not_bind_today": "at these vols the risk ruler binds first: one crude lot already carries 349,765 CNY of annualised vol, more than the whole 8% budget of a 1,000,000 book"
+  "why_it_does_not_bind_today": "at these vols the risk ruler binds first: one crude lot already carries 336,738 CNY of annualised vol, more than the whole 8% budget of a 1,000,000 book"
  },
  "inputs": {
-  "capacity_face_sha": "d812837262c8",
+  "capacity_face_sha": "3deed6ef87c6",
   "robust_face_sha": "e0b474690ec9"
  },
  "checks": {
@@ -196,7 +196,7 @@
   "C6_cutoff_is_a_contract_bar": true
  },
  "verdict": "BOOK_TOO_SMALL_FOR_ONE_LOT_EACH",
- "sentence": "这本书 1,000,000 元按 8% 目标持不住：3 条腿里 2 条（AU, SC）一手就超过该腿的全部风险名额；三条腿各 1 手要 7,572,632 元（7.57× 本书），绑定腿是 SC。",
+ "sentence": "这本书 1,000,000 元按 8% 目标持不住：3 条腿里 2 条（AU, SC）一手就超过该腿的全部风险名额；三条腿各 1 手要 7,290,590 元（7.29× 本书），绑定腿是 SC。",
  "limits": [
   "the ruler is a volatility budget, not a margin call; intraday margin is not modelled",
   "annualised vols are 60-bar realised, so a calm month makes every lot look cheaper",

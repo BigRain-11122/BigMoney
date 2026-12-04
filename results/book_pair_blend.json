@@ -1,6 +1,6 @@
 {
  "face": "book_pair_blend",
- "generated_at": "2026-12-04T00:33:54+08:00",
+ "generated_at": "2026-12-04T16:17:14+08:00",
  "evidence_cutoff": "2026-12-03",
  "question": "one wallet, two books: does splitting beat picking the better one?",
  "window": {
@@ -8,7 +8,7 @@
   "last": "2026-12-03",
   "bars": 1676,
   "why": "the overlap only -- cb runs since 2007, etf since 2020; a blend cannot be priced on days one of the books does not exist",
-  "cb_full_history_years": 19.395,
+  "cb_full_history_years": 19.398,
   "note_on_overlap_bias": "the overlap is the recent six years; cb's full-history CAGR is printed beside it, not blended with it"
  },
  "caliber": {
@@ -24,19 +24,19 @@
    "arm": "n_hold=20 rebal=20 cost=10bp phase=0",
    "execution": "signal at close t, filled at close t+1",
    "full_history": {
-    "cagr": 0.0845200149,
-    "sharpe": 0.8310643098,
+    "cagr": 0.084507595,
+    "sharpe": 0.8309759445,
     "maxdd": -0.2515729308,
-    "vol": 0.104604874,
-    "bars": 4715,
+    "vol": 0.1045938097,
+    "bars": 4716,
     "first": "2007-07-12",
-    "last": "2026-12-03",
-    "annual_turnover": 4.9914387461
+    "last": "2026-12-04",
+    "annual_turnover": 4.9907342381
    },
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25268718,
-    "mtime": "2026-12-04T00:32:17"
+    "size": 25273684,
+    "mtime": "2026-12-04T16:15:26"
    },
    "in_window": {
     "bars": 1676,
@@ -65,17 +65,17 @@
    "published": {
     "face": "results/cb_dual_low.json",
     "arm": "grid cell N20/R20/10bp",
-    "cagr": 0.0845200149,
-    "sharpe": 0.8310643098,
+    "cagr": 0.084507595,
+    "sharpe": 0.8309759445,
     "maxdd": -0.2515729308,
     "reproduced_here": {
-     "cagr": 0.0845200149,
-     "sharpe": 0.8310643098,
+     "cagr": 0.084507595,
+     "sharpe": 0.8309759445,
      "maxdd": -0.2515729308
     },
     "diff_pp": {
      "cagr": 0.0,
-     "sharpe": 0.0,
+     "sharpe": -0.0,
      "maxdd": 0.0
     }
    }
@@ -98,8 +98,8 @@
    "flips_repaired": 169,
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/daily/510300.csv",
-    "size": 102742,
-    "mtime": "2026-12-03T16:07:34"
+    "size": 102804,
+    "mtime": "2026-12-04T15:32:22"
    },
    "in_window": {
     "bars": 1676,
@@ -286,7 +286,7 @@
    "pos_months_pct": 0.5903614458,
    "w_cb": 0.4,
    "w_etf": 0.6,
-   "annual_turnover": 2.639
+   "annual_turnover": 2.638
   },
   {
    "bars": 1675,
@@ -313,7 +313,7 @@
    "pos_months_pct": 0.578313253,
    "w_cb": 0.5,
    "w_etf": 0.5,
-   "annual_turnover": 3.031
+   "annual_turnover": 3.03
   },
   {
    "bars": 1675,
@@ -340,7 +340,7 @@
    "pos_months_pct": 0.5301204819,
    "w_cb": 0.6,
    "w_etf": 0.4,
-   "annual_turnover": 3.423
+   "annual_turnover": 3.422
   },
   {
    "bars": 1675,
@@ -477,9 +477,9 @@
   "note": "read from each book's published live picks; this face does not re-derive holdings",
   "cb": {
    "face": "results/cb_book_ticket_floor.json",
-   "bar": "2026-12-03",
-   "one_lot_floor_cny": 28740.8,
-   "clean_capital_cny": 638717,
+   "bar": "2026-12-04",
+   "one_lot_floor_cny": 28885.0,
+   "clean_capital_cny": 604081,
    "why_it_matters": "a 30% convertible sleeve of a small wallet may be below one lot -- read this beside the weight"
   },
   "etf": {
@@ -495,10 +495,10 @@
   }
  },
  "executable_floor": {
-  "cb_one_lot_floor_cny": 28740.8,
+  "cb_one_lot_floor_cny": 28885.0,
   "w_cb": 0.3,
-  "min_wallet_cny": 95803.0,
-  "sentence": "a 30% convertible sleeve needs the wallet to be at least 95,803 CNY before the twenty-name book fits in it at all"
+  "min_wallet_cny": 96283.0,
+  "sentence": "a 30% convertible sleeve needs the wallet to be at least 96,283 CNY before the twenty-name book fits in it at all"
  },
  "unverified": [
   "no rebalancing cost between the two wallets is modelled",

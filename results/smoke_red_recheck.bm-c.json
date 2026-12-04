@@ -1,11 +1,11 @@
 {
  "schema": "smoke-red-recheck/v1",
  "machine_id": "bm-c",
- "generated": "2026-12-04T11:15:51+0800",
+ "generated": "2026-12-04T16:25:40+0800",
  "source_triage": "results/smoke_red_triage.json",
- "source_ts": "2026-12-04T10:59:36",
+ "source_ts": "2026-12-04T14:39:52",
  "budget_sec": 420.0,
- "elapsed_sec": 1.9,
+ "elapsed_sec": 1.3,
  "legs": 1,
  "still_red": 0,
  "now_green": 1,
@@ -27,21 +27,21 @@
  "newly_dirty_paths": [],
  "rows": [
   {
-   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
-   "face": "etf_book_permission_vs_size",
+   "leg": "product: etf_book_day_delta (published verdict still re-derives)",
+   "face": "etf_book_day_delta",
    "triage_class": "STALE_OR_MISSING",
-   "triage_subject": "permission and lot words re-derived",
+   "triage_subject": "published verdict still re-derives",
    "mapping": "table",
    "argv_tail": [
-    "check"
+    "--check"
    ],
-   "script": "scripts/etf_book_permission_vs_size.py",
+   "script": "scripts/etf_book_day_delta.py",
    "verdict": "GREEN",
    "argv": [
-    "check"
+    "--check"
    ],
    "rc": 0,
-   "line": "CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5",
+   "line": "check OK: verdict=DATA_ADVANCED moved=2362 unexplained=0 (re-derived from the published pages)",
    "check_wrote_face": false,
    "restored": false,
    "collateral_writes": [],

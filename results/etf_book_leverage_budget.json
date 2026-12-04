@@ -1,18 +1,18 @@
 {
  "schema": "etf-book-leverage-budget/v1",
- "generated": "2026-12-02T22:45:43+08:00",
- "evidence_cutoff": "2026-12-02",
+ "generated": "2026-12-04T20:29:23+08:00",
+ "evidence_cutoff": "2026-12-04",
  "headline": {
   "verdict": "THE_BOOK_ALREADY_RUNS_ABOVE_ITS_TARGET",
   "sentence": "the published book delivers 10.44% vol against an 8% target (2.44 pp over) with the sizing rule capped at 1.00x -- there is no gap for leverage to close, only an overshoot for it to deepen",
-  "vol_gap_pp": -2.4426,
+  "vol_gap_pp": -2.4364,
   "best_net_arm": "cap_1.25",
   "reaches_target": true,
   "beats_published_net": false,
-  "base_sharpe": 1.01201,
-  "best_net_sharpe": 1.003059,
-  "base_cagr": 0.105386,
-  "best_net_cagr": 0.106535,
+  "base_sharpe": 1.012116,
+  "best_net_sharpe": 1.003156,
+  "base_cagr": 0.105336,
+  "best_net_cagr": 0.106483,
   "reconcile_diff": 0.0,
   "target_vol": 0.08,
   "borrow_rate": 0.06,
@@ -28,34 +28,34 @@
  "mix_leverage_131x": {
   "status": "ok",
   "face": "results/three_book_wallet.json",
-  "generated": "2026-12-02T22:40:01+08:00",
-  "evidence_cutoff": "2026-12-02",
+  "generated": "2026-12-04T20:22:42+08:00",
+  "evidence_cutoff": "2026-12-03",
   "mix_weights": [
    0.65,
    0.35,
    0.0
   ],
-  "mix_cagr": 0.069087,
+  "mix_cagr": 0.069017,
   "mix_vol": 0.061174,
-  "mix_sharpe": 1.122835,
-  "leverage_k": 1.3078,
-  "cagr_at_8pct_gross": 0.091295,
-  "borrow_pp": 1.8468,
-  "net_cagr_at_8pct": 0.072827,
-  "net_sharpe_at_8pct": 0.910338,
-  "sharpe_change": -0.212498,
+  "mix_sharpe": 1.121761,
+  "leverage_k": 1.3077,
+  "cagr_at_8pct_gross": 0.091201,
+  "borrow_pp": 1.8462,
+  "net_cagr_at_8pct": 0.072739,
+  "net_sharpe_at_8pct": 0.909237,
+  "sharpe_change": -0.212524,
   "verdict": "LEVERAGE_TO_THE_TARGET_COSTS_MORE_SHARPE_THAN_IT_BUYS_VOL",
-  "assumption": "annualised rates are added linearly: a 1.3078x book pays 0.3078 of a 6% rate on its borrowed share; a real margin account has haircuts and roll rules this does not model"
+  "assumption": "annualised rates are added linearly: a 1.3077x book pays 0.3077 of a 6% rate on its borrowed share; a real margin account has haircuts and roll rules this does not model"
  },
  "arms": {
   "cap_1.00": {
    "cap": 1.0,
    "gross": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.105386,
-    "vol": 0.104426,
-    "sharpe": 1.01201,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.105336,
+    "vol": 0.104364,
+    "sharpe": 1.012116,
     "maxdd": -0.098561,
     "worst_year": 0.027792,
     "neg_years": 0,
@@ -67,15 +67,15 @@
      "2023": 0.027792,
      "2024": 0.128947,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
    "net": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.105386,
-    "vol": 0.104426,
-    "sharpe": 1.01201,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.105336,
+    "vol": 0.104364,
+    "sharpe": 1.012116,
     "maxdd": -0.098561,
     "worst_year": 0.027792,
     "neg_years": 0,
@@ -87,22 +87,22 @@
      "2023": 0.027792,
      "2024": 0.128947,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
    "financing_cost_pp": 0.0,
-   "vol_gap_pp_vs_target": -2.4426,
+   "vol_gap_pp_vs_target": -2.4364,
    "turnover": 1.0691,
    "reconcile_max_abs_diff": 0.0
   },
   "cap_1.25": {
    "cap": 1.25,
    "gross": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.10794,
-    "vol": 0.106626,
-    "sharpe": 1.014947,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.107886,
+    "vol": 0.106563,
+    "sharpe": 1.015036,
     "maxdd": -0.098561,
     "worst_year": 0.02575,
     "neg_years": 0,
@@ -114,15 +114,15 @@
      "2023": 0.02575,
      "2024": 0.15359,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
    "net": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.106535,
-    "vol": 0.106625,
-    "sharpe": 1.003059,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.106483,
+    "vol": 0.106561,
+    "sharpe": 1.003156,
     "maxdd": -0.098561,
     "worst_year": 0.022721,
     "neg_years": 0,
@@ -134,22 +134,22 @@
      "2023": 0.022721,
      "2024": 0.151374,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
-   "financing_cost_pp": 0.1405,
-   "vol_gap_pp_vs_target": -2.6625,
+   "financing_cost_pp": 0.1403,
+   "vol_gap_pp_vs_target": -2.6561,
    "turnover": 1.1075,
    "reconcile_max_abs_diff": null
   },
   "cap_1.50": {
    "cap": 1.5,
    "gross": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.108348,
-    "vol": 0.107691,
-    "sharpe": 1.009381,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.108294,
+    "vol": 0.107627,
+    "sharpe": 1.009467,
     "maxdd": -0.098561,
     "worst_year": 0.023293,
     "neg_years": 0,
@@ -161,15 +161,15 @@
      "2023": 0.023293,
      "2024": 0.160045,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
    "net": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.106509,
-    "vol": 0.107691,
-    "sharpe": 0.993966,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.106458,
+    "vol": 0.107626,
+    "sharpe": 0.994061,
     "maxdd": -0.099189,
     "worst_year": 0.018166,
     "neg_years": 0,
@@ -181,22 +181,22 @@
      "2023": 0.018166,
      "2024": 0.157382,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
-   "financing_cost_pp": 0.1839,
-   "vol_gap_pp_vs_target": -2.7691,
+   "financing_cost_pp": 0.1836,
+   "vol_gap_pp_vs_target": -2.7626,
    "turnover": 1.1205,
    "reconcile_max_abs_diff": null
   },
   "cap_2.00": {
    "cap": 2.0,
    "gross": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.108348,
-    "vol": 0.107691,
-    "sharpe": 1.009381,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.108294,
+    "vol": 0.107627,
+    "sharpe": 1.009467,
     "maxdd": -0.098561,
     "worst_year": 0.023293,
     "neg_years": 0,
@@ -208,15 +208,15 @@
      "2023": 0.023293,
      "2024": 0.160045,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
    "net": {
-    "bars": 1674,
-    "years": 6.8607,
-    "cagr": 0.106509,
-    "vol": 0.107691,
-    "sharpe": 0.993966,
+    "bars": 1676,
+    "years": 6.8689,
+    "cagr": 0.106458,
+    "vol": 0.107626,
+    "sharpe": 0.994061,
     "maxdd": -0.099189,
     "worst_year": 0.018166,
     "neg_years": 0,
@@ -228,11 +228,11 @@
      "2023": 0.018166,
      "2024": 0.157382,
      "2025": 0.424239,
-     "2026": 0.03572
+     "2026": 0.036248
     }
    },
-   "financing_cost_pp": 0.1839,
-   "vol_gap_pp_vs_target": -2.7691,
+   "financing_cost_pp": 0.1836,
+   "vol_gap_pp_vs_target": -2.7626,
    "turnover": 1.1205,
    "reconcile_max_abs_diff": null
   }
@@ -240,46 +240,46 @@
  "leverage_profiles": {
   "cap_1.00": {
    "cap": 1.0,
-   "decisions": 1674,
+   "decisions": 1676,
    "median_scale": 0.702857,
    "p90_scale": 1.0,
    "max_scale": 1.0,
    "pct_days_levered": 0.0,
-   "pct_days_at_cap": 0.155317,
-   "avg_scale": 0.696254,
+   "pct_days_at_cap": 0.155131,
+   "avg_scale": 0.696429,
    "max_scale_never_exceeds_cap": true
   },
   "cap_1.25": {
    "cap": 1.25,
-   "decisions": 1674,
+   "decisions": 1676,
    "median_scale": 0.702857,
    "p90_scale": 1.060481,
    "max_scale": 1.25,
-   "pct_days_levered": 0.155317,
-   "pct_days_at_cap": 0.059737,
-   "avg_scale": 0.717407,
+   "pct_days_levered": 0.155131,
+   "pct_days_at_cap": 0.059666,
+   "avg_scale": 0.717556,
    "max_scale_never_exceeds_cap": true
   },
   "cap_1.50": {
    "cap": 1.5,
-   "decisions": 1674,
+   "decisions": 1676,
    "median_scale": 0.702857,
    "p90_scale": 1.060481,
    "max_scale": 1.497555,
-   "pct_days_levered": 0.155317,
+   "pct_days_levered": 0.155131,
    "pct_days_at_cap": 0.0,
-   "avg_scale": 0.723933,
+   "avg_scale": 0.724074,
    "max_scale_never_exceeds_cap": true
   },
   "cap_2.00": {
    "cap": 2.0,
-   "decisions": 1674,
+   "decisions": 1676,
    "median_scale": 0.702857,
    "p90_scale": 1.060481,
    "max_scale": 1.497555,
-   "pct_days_levered": 0.155317,
+   "pct_days_levered": 0.155131,
    "pct_days_at_cap": 0.0,
-   "avg_scale": 0.723933,
+   "avg_scale": 0.724074,
    "max_scale_never_exceeds_cap": true
   }
  },
@@ -287,33 +287,33 @@
   "panel": [
    {
     "path": "data/daily/510300.csv",
-    "size": 102682,
-    "mtime": "2026-12-02T16:45:53+08:00"
+    "size": 102804,
+    "mtime": "2026-12-04T15:32:22+08:00"
    },
    {
     "path": "data/daily/510500.csv",
-    "size": 101944,
-    "mtime": "2026-12-02T16:45:53+08:00"
+    "size": 102065,
+    "mtime": "2026-12-04T15:32:22+08:00"
    }
   ],
   "parent_face": {
    "path": "results/etf_nobond_vt.json",
    "size": 3422,
-   "mtime": "2026-12-02T22:22:16+08:00"
+   "mtime": "2026-12-04T20:07:07+08:00"
   },
   "parent_arm": "nobond_vt08 vol_target=8% n_hold=5 rebal=20 cost=10bp entry_lag=1",
   "parent_full_history": {
    "cagr": 0.1045,
-   "sharpe": 1.028,
+   "sharpe": 1.029,
    "maxdd": -0.0986,
    "vol": 0.1061,
-   "bars": 1675,
+   "bars": 1677,
    "first": "2020-01-03",
-   "last": "2026-12-02",
+   "last": "2026-12-04",
    "turnover": 1.07
   },
   "panel_meta": {
-   "universe": 1541,
+   "universe": 1545,
    "flips_repaired": 169
   },
   "cost_bp_per_side": 10.0,

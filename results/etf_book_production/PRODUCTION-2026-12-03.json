@@ -1,12 +1,12 @@
 {
- "ts": "2026-12-04 07:38:34",
+ "ts": "2026-12-04 15:59:14",
  "evidence_cutoff": "2026-12-03",
  "feed_status": {
   "ticket_bar": "2026-12-03",
-  "expected_bar": "2026-12-03",
-  "lag_days": 0,
-  "status": "current",
-  "detail": "the ticket is priced on the newest official bar that must exist"
+  "expected_bar": "2026-12-04",
+  "lag_days": 1,
+  "status": "stale_feed",
+  "detail": "the bar this ticket is priced on is 1 official day(s) behind the market; the signal is that old"
  },
  "price_basis": {
   "panel": "repaired (flip prints neutralised before any measurement)",
@@ -615,9 +615,9 @@
     "prereg": "research/CASE_PREREG_E27_OPEN_SLICING.md",
     "state": "NO_SLICING_EDGE",
     "best_arm": "k5",
-    "best_pp": 0.06,
+    "best_pp": 0.07,
     "admissible": [],
-    "evidence_cutoff": "2026-12-02",
+    "evidence_cutoff": "2026-12-03",
     "readable": true
    }
   ],
@@ -629,13 +629,12 @@
   "missing": [],
   "levers": [],
   "cutoffs": [
-   "2026-12-02",
    "2026-12-03"
   ],
   "faces_read": 3,
   "faces_total": 3,
   "verdict": "CLOSED",
-  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.57pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.06pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
+  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.57pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.07pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
  },
  "vol_overlay_tail": {
   "artifact": "results/etf_book_bootstrap/etf_book_voltarget_tail.json",
@@ -812,6 +811,7 @@
  "caveats": [
   "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -24.5% and -18.0% and the share of resamples worse than -20% between 1.5% and 15.7%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-03.json.",
   "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.73%/yr (Sharpe -0.41) against +6.09%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-1.09%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
+  "FEED IS BEHIND: this card is priced on the 2026-12-03 bar, 1 official trading day(s) short of the 2026-12-04 bar the market has already published. The names are that old, not a fresh call.",
   "ONE REGIME, NOT A VERIFIED EDGE: on the 223 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +4.05%/yr equal weight = -9.02pp excess, worse in 6 of 6 grid cells, random-score p=0.99. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.",
   "THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.",
   "ETF pool is today's listed set: survivorship inflates the equity sleeve.",
@@ -1253,7 +1253,7 @@
  },
  "hysteresis": {
   "artifact": "results/etf_book_hysteresis.json",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "config": {
    "n_hold": 12,
    "rebal": 20,
@@ -1292,34 +1292,34 @@
     "k": 0.0,
     "turnover": 0.929,
     "cagr": 0.096,
-    "sharpe": 0.99,
+    "sharpe": 0.991,
     "maxdd": -0.1132
    },
    {
     "k": 0.05,
     "turnover": 0.891,
     "cagr": 0.0956,
-    "sharpe": 0.994,
+    "sharpe": 0.995,
     "maxdd": -0.1159
    },
    {
     "k": 0.1,
     "turnover": 0.878,
-    "cagr": 0.0967,
-    "sharpe": 1.002,
+    "cagr": 0.0968,
+    "sharpe": 1.003,
     "maxdd": -0.127
    },
    {
     "k": 0.2,
-    "turnover": 0.837,
-    "cagr": 0.0972,
-    "sharpe": 1.011,
+    "turnover": 0.836,
+    "cagr": 0.0966,
+    "sharpe": 1.005,
     "maxdd": -0.1248
    },
    {
     "k": 0.35,
     "turnover": 0.766,
-    "cagr": 0.096,
+    "cagr": 0.0961,
     "sharpe": 0.99,
     "maxdd": -0.1234
    },
@@ -1434,8 +1434,8 @@
  "entry_gate": {
   "status": "ok",
   "artifact": "results\\etf_book_entry_gate.json",
-  "evidence_cutoff": "2026-12-02",
-  "panel_last_bar": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
+  "panel_last_bar": "2026-12-03",
   "verdict": "GATE_SITS_ON_PLATEAU",
   "sentence": "halving or doubling the shipped cut moves the declared arm by at most 0.27pp and no gate beats it by more than 0.24pp, so 20M is a plateau -- the number is not load-bearing and any future line may inherit it safely",
   "shipped_cny": 20000000.0,
@@ -1471,9 +1471,9 @@
     "gate_m": 20.0,
     "gate_cny": 20000000.0,
     "cagr": 0.0827,
-    "sharpe": 0.86,
+    "sharpe": 0.861,
     "maxdd": -0.1664,
-    "median_names": 261,
+    "median_names": 262,
     "min_names": 50,
     "max_names": 693,
     "turnover": 0.946,
@@ -1483,9 +1483,9 @@
     "gate_m": 50.0,
     "gate_cny": 50000000.0,
     "cagr": 0.08,
-    "sharpe": 0.84,
+    "sharpe": 0.839,
     "maxdd": -0.2107,
-    "median_names": 153,
+    "median_names": 154,
     "min_names": 32,
     "max_names": 491,
     "turnover": 0.864,
@@ -1495,9 +1495,9 @@
     "gate_m": 100.0,
     "gate_cny": 100000000.0,
     "cagr": 0.0824,
-    "sharpe": 0.855,
+    "sharpe": 0.856,
     "maxdd": -0.2171,
-    "median_names": 93,
+    "median_names": 94,
     "min_names": 21,
     "max_names": 356,
     "turnover": 0.772,
@@ -1506,24 +1506,24 @@
    {
     "gate_m": 200.0,
     "gate_cny": 200000000.0,
-    "cagr": 0.0471,
-    "sharpe": 0.506,
+    "cagr": 0.047,
+    "sharpe": 0.505,
     "maxdd": -0.2607,
     "median_names": 55,
     "min_names": 16,
     "max_names": 230,
     "turnover": 0.678,
-    "delta_pp": -3.56
+    "delta_pp": -3.57
    }
   ],
   "widest_names": 462,
   "narrowest_names": 55,
   "width_ratio": 8.4,
-  "shipped_median_names": 261,
+  "shipped_median_names": 262,
   "shipped_min_names": 50,
   "thinnest_day_names": 16,
-  "universe_measured": 1541,
-  "universe_published": 1541,
+  "universe_measured": 1542,
+  "universe_published": 1542,
   "control": {
    "published_declared_cagr": 0.0827,
    "arm_declared_cagr": 0.0827,

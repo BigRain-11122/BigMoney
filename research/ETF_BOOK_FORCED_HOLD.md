@@ -2,7 +2,7 @@
 
 **Question.** r1237 reported 109 positions (2.78%) as outside_cap with no price attached; what are they worth when sold at the first print available?
 
-**Panel.** 1542 funds x 5294 bars, 2005-02-23..2026-12-03, 169 quote flips repaired.
+**Panel.** 1545 funds x 5295 bars, 2005-02-23..2026-12-04, 169 quote flips repaired.
 
 **Arm.** declared fill (score held one bar back, close t -> open t+1); rows imported from etf_book_exit_liquidity.measure_positions, never re-typed.
 

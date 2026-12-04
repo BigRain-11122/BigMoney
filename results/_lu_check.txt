@@ -1,0 +1,10 @@
+verdict PRINTED_DATE_MISMATCH | page 2026-12-04 | bar 2026-12-04 | printed 15 lines (self-dated 13 / undated 0)
+  DATES claims 172 | ok 171 | mismatch 1 | unverifiable 0 | unmapped 2 | rules 133
+  DAYS  claims 1 | stale 0 | honest-forms 2
+  DATE-MISMATCH ⑥ ETF 复合书 · 前向实绩（生产候选·纯读出） | printed 2026-12-03 | freshness.expected_bar = 2026-12-04
+  DATE-UNMAPPED ② 仓位指令（阶梯总帽） | 2026-12-02 | - 注：该对账面按政体态 asof 2026-12-02 计价，与本页当前态不同（如实标注，未外推）
+  DATE-UNMAPPED ③ 六员分配与当前持仓 | 2026-12-04 | - 510050：2.897（+0.07%·LAGGED·bar 2026-12-04 10:15:00·lag 333.3min）
+  DATE-BUCKETS identifier=12, owed_sessions=2, quoted_producer_sentence=10, receipt_ledger=1
+  HONEST-DAY ③ 六员分配与当前持仓 | - 511010：上一场收盘 140.684（上一场收盘档（今日 09:15 起随源点亮））
+  HONEST-DAY ⑥ ETF 复合书 · 前向实绩（生产候选·纯读出） | - 这一笔**不并进上面的净值**：前向账本自己写着「现金腿按 0 计息」（如实披露、不建模），所以它是「这段现金按今天的利率值多少」的读数，不是已经赚到的钱。
+**一页纸上 172 处日期里，有 1 处与它引用的那张面对不上**：「⑥ ETF 复合书 · 前向实绩（生产候选·纯读出）」里写 `2026-12-03`，而 freshness.expected_bar 是 `2026-12-04`。

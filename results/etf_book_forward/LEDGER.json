@@ -898,6 +898,32 @@
     "562060"
    ],
    "provisional": true
+  },
+  {
+   "bar": "2026-12-04",
+   "nav": 0.9900602179,
+   "dd": -0.02557,
+   "cash": 0.090616,
+   "carry": 3.2936e-06,
+   "n_held": 12,
+   "filled": false,
+   "turn": 0.0,
+   "panel_fp": "241657ed4cb57ad5",
+   "panel_fp_names": [
+    "159207",
+    "159519",
+    "159655",
+    "510210",
+    "510760",
+    "511180",
+    "512040",
+    "513500",
+    "513630",
+    "513650",
+    "513690",
+    "562060"
+   ],
+   "provisional": true
   }
  ],
  "books": {
@@ -916,8 +942,8 @@
     "562060",
     "513630",
     "159207",
-    "511180",
-    "513500"
+    "513500",
+    "511180"
    ],
    "turnover": 1.259772
   }
@@ -937,8 +963,8 @@
    "562060",
    "513630",
    "159207",
-   "511180",
-   "513500"
+   "513500",
+   "511180"
   ],
   "turnover": 1.259772
  },
@@ -963,7 +989,7 @@
   "provisional_bars": [
    "2026-12-03"
   ],
-  "carry_last_bar": "2026-12-03",
+  "carry_last_bar": "2026-12-04",
   "settled_faces": [],
   "provisional_faces": [],
   "benchmark_settled_faces": [],
@@ -1051,11 +1077,6 @@
   }
  ],
  "runs": [
-  {
-   "ts": "2026-11-13T00:49:09+0800",
-   "new_bars": 0,
-   "last_bar": "2026-11-12"
-  },
   {
    "ts": "2026-11-13T21:11:10+0800",
    "new_bars": 1,
@@ -1250,15 +1271,20 @@
    "ts": "2026-12-04T04:43:58+0800",
    "new_bars": 0,
    "last_bar": "2026-12-03"
+  },
+  {
+   "ts": "2026-12-04T16:45:58+0800",
+   "new_bars": 1,
+   "last_bar": "2026-12-04"
   }
  ],
  "panel": {
-  "n_instruments": 1651,
+  "n_instruments": 1654,
   "flips_repaired": 169,
-  "digest": "e21e03ea3ec8fb63",
-  "bars_named": 5294,
+  "digest": "88a32646bfc409ac",
+  "bars_named": 5295,
   "first_bar": "2005-02-23",
-  "last_bar": "2026-12-03",
+  "last_bar": "2026-12-04",
   "covers": [
    "close",
    "open",
@@ -1266,10 +1292,10 @@
   ],
   "sibling_faces": {
    "priced_face": "prefixed (sh|sz<code>.csv; _dedupe prefers it)",
-   "priced_tail": "2026-12-03",
-   "bare_face_tail": "2026-12-03",
+   "priced_tail": "2026-12-04",
+   "bare_face_tail": "2026-12-04",
    "bare_face_symbols": 49,
-   "wide_face_tail": "2026-12-03",
+   "wide_face_tail": "2026-12-04",
    "wide_face_symbols": 1676,
    "priced_face_lags_bare_sessions": null
   }
@@ -1513,6 +1539,13 @@
     "filled": false,
     "book_nav": 0.9974524061,
     "excess": 0.0285169196
+   },
+   {
+    "bar": "2026-12-04",
+    "nav": 0.9604583885,
+    "filled": false,
+    "book_nav": 0.9900602179,
+    "excess": 0.0308205225
    }
   ],
   "rebalance_friction": {
@@ -1523,34 +1556,34 @@
   },
   "decisions": 84,
   "latest": {
-   "bar": "2026-12-03",
-   "book_nav": 0.9974524061,
-   "basket_nav": 0.969796789,
-   "excess_pp": 2.8517
+   "bar": "2026-12-04",
+   "book_nav": 0.9900602179,
+   "basket_nav": 0.9604583885,
+   "excess_pp": 3.0821
   },
   "significance": {
    "available": true,
-   "bars_used": 1676,
-   "windows": "2020-01-02..2026-12-03",
-   "daily_vol_pct": 0.53582,
-   "annual_vol_pct": 8.37,
+   "bars_used": 1677,
+   "windows": "2020-01-02..2026-12-04",
+   "daily_vol_pct": 0.53569,
+   "annual_vol_pct": 8.368,
    "noise_band_pp": {
-    "1m": 4.697,
-    "3m": 8.135,
-    "1y": 16.405,
-    "3y": 28.414
+    "1m": 4.696,
+    "3m": 8.133,
+    "1y": 16.401,
+    "3y": 28.407
    },
-   "noise_band_pp_at_published": 5.752,
-   "published_bars": 30,
+   "noise_band_pp_at_published": 5.846,
+   "published_bars": 31,
    "bars_needed_for_edge": {
-    "3pp/yr": 7597,
-    "5pp/yr": 2735,
+    "3pp/yr": 7594,
+    "5pp/yr": 2734,
     "10pp/yr": 684
    },
    "min_detectable_edge_pp": {
-    "1y": 16.74,
-    "3y": 9.665,
-    "5y": 7.486
+    "1y": 16.735,
+    "3y": 9.662,
+    "5y": 7.484
    },
    "power": {
     "units": {
@@ -1561,15 +1594,15 @@
     "power": 0.8,
     "alpha_two_sided": 0.05,
     "z": 2.802,
-    "annual_vol_pct": 8.37,
+    "annual_vol_pct": 8.368,
     "min_detectable_edge_pp": {
-     "6m": 33.166,
-     "1y": 23.452,
-     "2y": 16.583,
-     "3y": 13.54
+     "6m": 33.158,
+     "1y": 23.446,
+     "2y": 16.579,
+     "3y": 13.537
     },
     "years_for_80pct_power": {
-     "pre-2020 measured alpha (single arm)": 133.5,
+     "pre-2020 measured alpha (single arm)": 133.4,
      "in-window measured alpha (single arm)": 14.9
     },
     "candidate_sources": {
@@ -1587,7 +1620,7 @@
     "available": true,
     "read": "a spread inside these bands is not evidence either way: at 12 months this ledger can only resolve edges above its 1y band, and the two edges this book actually published need years, not months"
    },
-   "book_cagr_pct_on_same_window": 9.224,
+   "book_cagr_pct_on_same_window": 9.1,
    "read": "a spread smaller than the band at the bar count it was measured over is indistinguishable from noise; the band shrinks as sqrt(bars), not faster"
   }
  },
@@ -2236,7 +2269,7 @@
   "code": "no_pending",
   "problems": [],
   "checked": {
-   "head_bar": "2026-12-03",
+   "head_bar": "2026-12-04",
    "has_pending": false
   }
  },

@@ -1,22 +1,22 @@
 # 商品 TSMOM 开这本书要多少钱（资本线）
 
-generated 2026-12-02T22:54:42+08:00 | 判决 **BOOK_TOO_SMALL_FOR_ONE_LOT_EACH**
+generated 2026-12-04T20:32:13+08:00 | 判决 **BOOK_TOO_SMALL_FOR_ONE_LOT_EACH**
 
 尺子与 `results/idx_fut_carry_open_capital.json` 同一把：一手的年化波动 ÷ 目标波动。本书 1,000,000 元、目标波动 8%、活腿 3 条 → 每条腿的风险名额 46,188 元。
 
 | 腿 | 年化波动 | 每手名义(元) | 每手年化波动(元) | 占该腿名额 | 这条腿要多少本金 | 本书能持的手数 | 1 手放得下吗 |
 |---|---|---|---|---|---|---|---|
-| AU | 22.8% | 898,360 | 204,810 | 4.43x | 4,434,259 | 0.22 | **不是** |
-| RB | 9.4% | 30,725 | 2,894 | 0.06x | 62,666 | 13.59 | 是 |
-| SC | 59.7% | 585,950 | 349,765 | 7.57x | 7,572,632 | 0.13 | **不是** |
+| AU | 22.5% | 897,270 | 201,595 | 4.37x | 4,364,657 | 0.22 | **不是** |
+| RB | 9.2% | 30,710 | 2,835 | 0.06x | 61,382 | 13.60 | 是 |
+| SC | 57.2% | 588,600 | 336,738 | 7.29x | 7,290,590 | 0.13 | **不是** |
 
-**这本书 1,000,000 元按 8% 目标持不住：3 条腿里 2 条（AU, SC）一手就超过该腿的全部风险名额；三条腿各 1 手要 7,572,632 元（7.57× 本书），绑定腿是 SC。**
+**这本书 1,000,000 元按 8% 目标持不住：3 条腿里 2 条（AU, SC）一手就超过该腿的全部风险名额；三条腿各 1 手要 7,290,590 元（7.29× 本书），绑定腿是 SC。**
 
 ## 三条路（本面采纳 A，其余两条带着各自的价钱一起印）
 
-- **A_fund_to_faithful_size**（采纳）：每条腿各 1 手（三条腿全留，按卡自己的目标波动）；需要 7,572,632 元（7.57× 本书）
-- **B_drop_the_oversized_legs**（未采纳）：只留 RB；丢掉 AU, SC；需要 36,175 元；不采纳因为：这张卡的 GO 是在三品种全腿上量出来的；留下的是一个从未量过的子集，等于用一本有证据的书换一本没证据的书
-- **C_take_one_lot_each**（未采纳）：每条腿各 1 手，放弃目标波动；实测风险 394,674 元 = 目标 4.93×；不采纳因为：这本书的风险已经不是 8%；它报出的夏普属于另一本书
+- **A_fund_to_faithful_size**（采纳）：每条腿各 1 手（三条腿全留，按卡自己的目标波动）；需要 7,290,590 元（7.29× 本书）
+- **B_drop_the_oversized_legs**（未采纳）：只留 RB；丢掉 AU, SC；需要 35,438 元；不采纳因为：这张卡的 GO 是在三品种全腿上量出来的；留下的是一个从未量过的子集，等于用一本有证据的书换一本没证据的书
+- **C_take_one_lot_each**（未采纳）：每条腿各 1 手，放弃目标波动；实测风险 396,145 元 = 目标 4.95×；不采纳因为：这本书的风险已经不是 8%；它报出的夏普属于另一本书
 
 采纳理由（scripts/bench_cmdty_open_capital.py::ADOPTION）：B 与 C 都会离开那张被量过的卡：B 丢掉 GO 赖以成立的腿（剩下的是没量过的子集，不是被证明的子集），C 直接把风险抬到目标的数倍，然后引一个属于另一本书的夏普。
 
@@ -24,7 +24,7 @@ generated 2026-12-02T22:54:42+08:00 | 判决 **BOOK_TOO_SMALL_FOR_ONE_LOT_EACH**
 
 - 现状 **UNPRICED**：no face in this repo carries exchange margin rates; data/futures_contracts covers IF/IH/IC/IM only, and the daily panel carries prices, not margin ratios
 - 补法：extend the contracts collector to commodities and record the exchange's margin ratio per product; until then this line stays unpriced, not zero
-- 今天为什么不咬人：at these vols the risk ruler binds first: one crude lot already carries 349,765 CNY of annualised vol, more than the whole 8% budget of a 1,000,000 book
+- 今天为什么不咬人：at these vols the risk ruler binds first: one crude lot already carries 336,738 CNY of annualised vol, more than the whole 8% budget of a 1,000,000 book
 
 ## 没有回答的问题
 

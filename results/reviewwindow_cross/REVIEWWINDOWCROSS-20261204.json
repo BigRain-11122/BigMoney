@@ -1,0 +1,359 @@
+{
+ "study": "E198 review-window cross-panel probe",
+ "evidence_cutoff": "2026-12-04",
+ "spec": {
+  "basket": [
+   "510300",
+   "510050",
+   "510500",
+   "512100",
+   "588000",
+   "159915",
+   "159919",
+   "510880",
+   "512880",
+   "518880",
+   "511010",
+   "159928",
+   "159920",
+   "512170",
+   "512480",
+   "515000",
+   "510180",
+   "510310",
+   "513100",
+   "159949"
+  ],
+  "bench": "510300",
+  "window_months": [
+   6,
+   7,
+   12,
+   1
+  ],
+  "window_def": "reused from E196, not re-picked here",
+  "statistic": "mean standardised |member - bench monthly return|",
+  "cell_p_max": 0.1,
+  "pooled_p_max": 0.01,
+  "min_months_per_cell": 36,
+  "min_cells": 8,
+  "rule": "pooled p<=0.01 AND >=half of cells p<=0.10 -> holds; either alone -> partial; else no signal"
+ },
+ "cells": [
+  {
+   "code": "510050",
+   "months": 82,
+   "mean_abs_gap_bp": 155.704,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.464,
+    "ratio": 1.011247,
+    "inside_mean": 1.007654,
+    "outside_mean": 0.996447
+   }
+  },
+  {
+   "code": "510500",
+   "months": 82,
+   "mean_abs_gap_bp": 303.667,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.11325,
+    "ratio": 1.269402,
+    "inside_mean": 1.169503,
+    "outside_mean": 0.921302
+   }
+  },
+  {
+   "code": "512100",
+   "months": 82,
+   "mean_abs_gap_bp": 543.64,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.362,
+    "ratio": 0.746719,
+    "inside_mean": 0.811923,
+    "outside_mean": 1.087321
+   }
+  },
+  {
+   "code": "588000",
+   "months": 72,
+   "mean_abs_gap_bp": 609.33,
+   "window": {
+    "n_inside": 24,
+    "n_outside": 48,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.595,
+    "ratio": 0.942514,
+    "inside_mean": 0.960927,
+    "outside_mean": 1.019536
+   }
+  },
+  {
+   "code": "159915",
+   "months": 82,
+   "mean_abs_gap_bp": 419.698,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.21475,
+    "ratio": 1.184204,
+    "inside_mean": 1.118856,
+    "outside_mean": 0.944817
+   }
+  },
+  {
+   "code": "159919",
+   "months": 82,
+   "mean_abs_gap_bp": 34.67,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.0185,
+    "ratio": 2.475352,
+    "inside_mean": 1.686443,
+    "outside_mean": 0.681294
+   }
+  },
+  {
+   "code": "512880",
+   "months": 82,
+   "mean_abs_gap_bp": 332.367,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.13475,
+    "ratio": 1.24615,
+    "inside_mean": 1.155932,
+    "outside_mean": 0.927603
+   }
+  },
+  {
+   "code": "518880",
+   "months": 82,
+   "mean_abs_gap_bp": 531.767,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.532,
+    "ratio": 0.975759,
+    "inside_mean": 0.983317,
+    "outside_mean": 1.007746
+   }
+  },
+  {
+   "code": "511010",
+   "months": 82,
+   "mean_abs_gap_bp": 411.196,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.2455,
+    "ratio": 1.158298,
+    "inside_mean": 1.102939,
+    "outside_mean": 0.952207
+   }
+  },
+  {
+   "code": "159928",
+   "months": 82,
+   "mean_abs_gap_bp": 454.961,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.02425,
+    "ratio": 2.209691,
+    "inside_mean": 1.597105,
+    "outside_mean": 0.722773
+   }
+  },
+  {
+   "code": "159920",
+   "months": 82,
+   "mean_abs_gap_bp": 374.015,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.1235,
+    "ratio": 1.279797,
+    "inside_mean": 1.17551,
+    "outside_mean": 0.918513
+   }
+  },
+  {
+   "code": "512170",
+   "months": 82,
+   "mean_abs_gap_bp": 544.659,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.3905,
+    "ratio": 1.01273,
+    "inside_mean": 1.008659,
+    "outside_mean": 0.99598
+   }
+  },
+  {
+   "code": "512480",
+   "months": 82,
+   "mean_abs_gap_bp": 877.134,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.23225,
+    "ratio": 1.208301,
+    "inside_mean": 1.133441,
+    "outside_mean": 0.938045
+   }
+  },
+  {
+   "code": "515000",
+   "months": 82,
+   "mean_abs_gap_bp": 533.125,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.48,
+    "ratio": 0.983616,
+    "inside_mean": 0.988753,
+    "outside_mean": 1.005222
+   }
+  },
+  {
+   "code": "510310",
+   "months": 82,
+   "mean_abs_gap_bp": 173.716,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.3095,
+    "ratio": 0.204176,
+    "inside_mean": 0.273084,
+    "outside_mean": 1.337497
+   }
+  },
+  {
+   "code": "513100",
+   "months": 82,
+   "mean_abs_gap_bp": 730.632,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.219,
+    "ratio": 1.28709,
+    "inside_mean": 1.179704,
+    "outside_mean": 0.916566
+   }
+  },
+  {
+   "code": "159949",
+   "months": 82,
+   "mean_abs_gap_bp": 481.3,
+   "window": {
+    "n_inside": 26,
+    "n_outside": 56,
+    "draws": 4000,
+    "seed": 20261029,
+    "perm_p": 0.2445,
+    "ratio": 1.154839,
+    "inside_mean": 1.100795,
+    "outside_mean": 0.953202
+   }
+  }
+ ],
+ "missing_files": [
+  "510880",
+  "510180"
+ ],
+ "skipped_short_history": [],
+ "answers": {
+  "cells_measured": 17,
+  "cells_sig": [
+   "159919",
+   "159928"
+  ],
+  "cells_sig_expected_by_chance": 1.7,
+  "cells_sig_binomial_tail_p": 0.518215,
+  "pooled": {
+   "perm_p": 0.201,
+   "ratio": 1.131553,
+   "n_months": 1384,
+   "n_cells": 17,
+   "draws": 4000,
+   "seed": 20261029
+  },
+  "pooled_alt_windows": {
+   "strict_review": {
+    "perm_p": 0.43775,
+    "ratio": 0.976309,
+    "n_months": 1384,
+    "n_cells": 17,
+    "draws": 4000,
+    "seed": 20261029
+   },
+   "spill": {
+    "perm_p": 0.135,
+    "ratio": 1.237213,
+    "n_months": 1384,
+    "n_cells": 17,
+    "draws": 4000,
+    "seed": 20261029
+   }
+  },
+  "dispersion": {
+   "n_inside": 26,
+   "n_outside": 56,
+   "draws": 4000,
+   "seed": 20261029,
+   "perm_p": 0.37475,
+   "ratio": 1.062171,
+   "inside_mean": 1.041637,
+   "outside_mean": 0.980668,
+   "months": 82
+  },
+  "verdict": "no_outside_family_signal"
+ },
+ "honest": [
+  "Cells are a cross-section on the SAME timeline, so unlike E196's eras they cannot be made disjoint: the pooled p treats correlated members as separate evidence and is quoted beside the per-cell count that the rule also requires.",
+  "The measured quantity is a single ETF's monthly return versus the benchmark, not the family's book-versus-benchmark level gap, so a window effect here is a mechanism for relative performance and still does not license the drop family's era verdicts.",
+  "The basket is 20 declared names with local files; a name without a file is published in missing_files and is NOT replaced, so the panel is whatever those names are, not a random sample of the ETF universe.",
+  "The final month is dropped wherever the benchmark file ends mid-month, because a partial month is not a monthly return."
+ ],
+ "repair_factor": "a78d23e15b45",
+ "repair_factor_src": "split_events+neutralise+implied_ratio"
+}

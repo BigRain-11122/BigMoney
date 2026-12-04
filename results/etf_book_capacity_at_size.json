@@ -2,18 +2,18 @@
  "artifact": "etf_book_capacity_at_size",
  "face": "results/etf_book_capacity_at_size.json",
  "script": "scripts/etf_book_capacity_at_size.py",
- "ticket_file": "results/etf_book_order/TICKET-2026-12-03.json",
- "ticket_stem": "2026-12-03",
- "bar": "2026-12-03",
- "panel_bar": "2026-12-03",
- "evidence_cutoff": "2026-12-03",
+ "ticket_file": "results/etf_book_order/TICKET-2026-12-04.json",
+ "ticket_stem": "2026-12-04",
+ "bar": "2026-12-04",
+ "panel_bar": "2026-12-04",
+ "evidence_cutoff": "2026-12-04",
  "book_weight": 0.431646,
- "cash_cny": 568844.6,
+ "cash_cny": 568925.8,
  "published": {
   "lens": "1M",
   "capital_cny": 1000000.0,
   "per_name_cny": 200000.0,
-  "impact_pct_of_adv": 0.2157
+  "impact_pct_of_adv": 0.3716
  },
  "criteria": {
   "line_pct": 1.0,
@@ -25,66 +25,68 @@
  "rows": [
   {
    "sym": "510760",
-   "amount_cny": 86265.0,
-   "lots": 675,
+   "amount_cny": 86262.9,
+   "lots": 683,
    "adv_cny": 585475864.33,
-   "share": 0.00014734168435470788
+   "share": 0.00014733809752879765
   },
   {
    "sym": "512040",
-   "amount_cny": 86248.8,
-   "lots": 726,
+   "amount_cny": 86240.7,
+   "lots": 729,
    "adv_cny": 221578063.88,
-   "share": 0.0003892479178187987
+   "share": 0.00038921136185356397
   },
   {
    "sym": "159655",
-   "amount_cny": 86171.4,
-   "lots": 441,
-   "adv_cny": 214446755.11,
-   "share": 0.00040183121426576985
+   "amount_cny": 86150.4,
+   "lots": 448,
+   "adv_cny": 218129218.33,
+   "share": 0.0003949512158910137
   },
   {
    "sym": "513690",
-   "amount_cny": 86280.2,
-   "lots": 778,
+   "amount_cny": 86222.4,
+   "lots": 781,
    "adv_cny": 98585557.15,
-   "share": 0.000875180934147614
+   "share": 0.0008745946413713602
   },
   {
    "sym": "159519",
-   "amount_cny": 86190.0,
-   "lots": 510,
-   "adv_cny": 23201849.13,
-   "share": 0.0037147901237929216
+   "amount_cny": 86197.8,
+   "lots": 514,
+   "adv_cny": 22573420.76,
+   "share": 0.003818552842312702
   }
  ],
  "summary": {
   "n_names": 5,
   "n_measurable": 5,
   "line_pct": 1.0,
-  "spent_cny": 431155.4,
-  "reading_pct": 0.3715,
+  "spent_cny": 431074.2,
+  "reading_pct": 0.3819,
   "binding": "159519",
-  "headroom_cny_at_line": 1160645.38,
+  "headroom_cny_at_line": 1128894.16,
   "verdict": "ADMIT_AT_THIS_SIZE",
-  "binding_amount_cny": 86190.0,
-  "headroom_multiple": 2.6919421197354683,
+  "binding_amount_cny": 86197.8,
+  "headroom_multiple": 2.618793143212472,
   "unmeasurable": [],
   "rejected_amounts": []
  },
  "name_set": {
   "same_book": false,
-  "n_overlap": 2,
+  "n_overlap": 1,
   "only_in_ticket": [
    "159519",
    "159655",
+   "510760",
    "513690"
   ],
   "only_in_published": [
-   "510210",
-   "510980",
-   "513500"
+   "159207",
+   "513140",
+   "515020",
+   "515300"
   ]
  },
  "pricing": {
@@ -93,32 +95,32 @@
   "cost_per_side_bp": 13.041,
   "sell_side_bp": 13.041,
   "money": {
-   "spent_cny": 431155.4,
-   "entry_cost_cny": 562.27,
-   "exit_cost_cny": 562.27,
-   "round_trip_cost_cny": 1124.54,
+   "spent_cny": 431074.2,
+   "entry_cost_cny": 562.16,
+   "exit_cost_cny": 562.16,
+   "round_trip_cost_cny": 1124.33,
    "round_trip_cost_pct_of_order": 0.2608
   }
  },
- "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159519 占它自己成交额的 0.3715%，闸线 1.00% → **过线**。注意：准入面印的 0.2157% 是**另一组名字**量的（只有 2 个重合，它量的是 510210、510980、513500），两个数不是同一把尺子上的同一件事。",
+ "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159519 占它自己成交额的 0.3819%，闸线 1.00% → **过线**。注意：准入面印的 0.3716% 是**另一组名字**量的（只有 1 个重合，它量的是 159207、513140、515020、515300），两个数不是同一把尺子上的同一件事。",
  "caveats": [
   "成交额用的是闸自己的口径（收盘价×成交量，中位再取中位），是估计值而且是阶梯状的",
   "「1% ADV」是闸选的线，不是量出来的线；换线，每个数按同一比例移动",
   "这里量的是「这张单能不能从这个市场的成交额里过」，不是「下单后价格会被推到哪」：冲击成本是另一条腿（既有回测里按 8bp/边记）",
   "「装得下」不等于「免费」：pricing.money 一行给出这张单自己的双边成本（费率单源 knowledge.cost_spec，禁手抄）",
-  "放大倍数 x2.6919 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
+  "放大倍数 x2.6188 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
  ],
  "inputs": {
   "signature": {
    "daily_files": 1725,
-   "daily_bytes": 93935839,
-   "daily_newest_mtime_ns": 1796303182952085800,
+   "daily_bytes": 94033663,
+   "daily_newest_mtime_ns": 1796373548642809900,
    "daily_names_sha": "469d156b7e2bda77",
-   "ticket": "TICKET-2026-12-03.json",
-   "ticket_sha": "e429079f231c787e466834b490b3bfb307961e52f02031dfac09bd639c4dbfbb",
-   "status_sha": "a4afef5cac8e2dfddcfc83f726717eec3499aa0f912e4f5cb8fa5bee42a98317",
+   "ticket": "TICKET-2026-12-04.json",
+   "ticket_sha": "c46372c1345be516d2c3718b553a1739bcc3a89321b66c198302599a25f0f26b",
+   "status_sha": "3ef3a20ee5c6173f0b5ddd9c9a7ebcc8dbf941e503b9b089341314d74252ac7a",
    "script_sha": "e4f175619c4030d1ced347e74936fa3c5fc7db47adc78334446e699ce34e83e0"
   },
-  "key": "d7768e1dcf9c066f4ad801d00868faa164120b247491247e4daa1eb86c9e55e3"
+  "key": "5fcc2a4df1244c72728e69e1d23e33db4b29d273aaab37380ac49fe8b5740ba1"
  }
 }

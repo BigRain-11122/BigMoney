@@ -1,6 +1,6 @@
 # 这本 carry 书最多能做多大：市场什么时候才会注意到
 
-generated 2026-12-04T07:18:33+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据截止 2026-12-03 | 约束腿=**roll_one_day** | 1% 线（与 ETF 容量面同一条 K1）
+generated 2026-12-04T16:31:40+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据截止 2026-12-03 | 约束腿=**roll_one_day** | 1% 线（与 ETF 容量面同一条 K1）
 
 上一轮（r2094）把一手 carry 折成元，结尾自己承认「一手以上未验证深度」。这页把那个洞补上：不问「能赚多少比例」，问「能放多大、放多大以后市场才开始在意」。
 
@@ -13,11 +13,11 @@ generated 2026-12-04T07:18:33+0800 | 判决 **MARKET_IS_NOT_THE_GATE** | 证据�
 | IC | roll_one_day | 2026-09-14 | 46,845 | **468** | 1% of the incoming contract's volume on the roll day |
 | IC | roll_three_day | 2026-09-14 | 163,989 | **1,640** | 1% of the incoming contract's first three sessions |
 | IC | 持仓量（参考，不是日成交） | 2026-12-03 | 172,420 | 1,724 | 站在场内的仓，不是一天能成交的量 |
-| IM | adv20_median | 2026-12-03 | 163,843 | **1,638** | 1% of the 20-bar median volume on the last session |
+| IM | adv20_median | 2026-12-04 | 168,078 | **1,681** | 1% of the 20-bar median volume on the last session |
 | IM | adv20_weakest | 2026-09-30 | 129,369 | **1,294** | 1% of the 20-bar median volume on the weakest session |
 | IM | roll_one_day | 2026-09-14 | 75,215 | **752** | 1% of the incoming contract's volume on the roll day |
 | IM | roll_three_day | 2026-09-14 | 261,512 | **2,615** | 1% of the incoming contract's first three sessions |
-| IM | 持仓量（参考，不是日成交） | 2026-12-03 | 286,203 | 2,862 | 站在场内的仓，不是一天能成交的量 |
+| IM | 持仓量（参考，不是日成交） | 2026-12-04 | 288,396 | 2,884 | 站在场内的仓，不是一天能成交的量 |
 
 **采信的是成交类三条腿里最紧的一条**（不含持仓量：那是场内沉淀的仓，不是一天能成交的量）。
 

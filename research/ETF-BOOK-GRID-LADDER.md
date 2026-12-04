@@ -11,14 +11,14 @@ k=1 与 r2462 逐字相同（**控制腿**：必须复现那一面的成本读�
 保本格数 = CAGR 跌到 +2.0%/年（冻结 keep 线）时的 k，在两档之间线性内插。
 
 <!-- GRID-LADDER:begin -->
-**判词 `LADDER_ROBUST_TO_THREE_GRIDS`** ｜ cutoff 2026-12-03 ｜ 重平 84 次 ｜ 已定价名字 121 ｜ 成交名义可定价 100.0% ｜ 保本格数 >3 3
+**判词 `LADDER_ROBUST_TO_THREE_GRIDS`** ｜ cutoff 2026-12-04 ｜ 重平 84 次 ｜ 已定价名字 121 ｜ 成交名义可定价 100.0% ｜ 保本格数 >3 3
 
-one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.68% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3
+one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.69% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3
 
 | 深度 k | 每边 bp | 年成本 pp | CAGR % | 夏普 | 回撤 % |
 |---|---|---|---|---|---|
 | 1 格 | 3.53 | 0.46 | +12.42 | 1.213 | -10.12 |
-| 2 格 | 8.60 | 1.12 | +11.68 | 1.148 | -10.26 |
+| 2 格 | 8.60 | 1.12 | +11.69 | 1.149 | -10.26 |
 | 3 格 | 13.67 | 1.77 | +10.96 | 1.083 | -10.39 |
 | 常数假设（生产 10 bp） | 10.00 | 1.30 | +11.48 | 1.131 | -10.21 |
 | 零成本（上界） | 0.00 | 0.00 | +12.93 | 1.258 | -10.03 |

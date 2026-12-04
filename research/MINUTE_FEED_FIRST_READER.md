@@ -1,6 +1,6 @@
 # The minute feed's first reader
 
-generated 2026-12-02T21:31:17+08:00 | cutoff 2026-12-02 | feed `data/minute_feed`
+generated 2026-12-04T19:24:53+08:00 | cutoff 2026-12-04 | feed `data/minute_feed`
 
 `data/minute_feed/` has had a writer since 2026-09-15 and never a reader. This is its first one. It audits the delivery, prices the fill the book assumes, and sizes the question the board still calls data-blocked.
 
@@ -8,16 +8,16 @@ generated 2026-12-02T21:31:17+08:00 | cutoff 2026-12-02 | feed `data/minute_feed
 
 | symbol | sessions | full | median bars | 09:30 missing | duplicate minutes | first | last |
 |---|---|---|---|---|---|---|---|
-| 510050 | 51 | 50 | 238 | 50 | 0 | 2026-09-15 | 2026-12-02 |
-| 510300 | 51 | 50 | 238 | 50 | 0 | 2026-09-15 | 2026-12-02 |
-| 510500 | 51 | 50 | 238 | 50 | 0 | 2026-09-15 | 2026-12-02 |
+| 510050 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
+| 510300 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
+| 510500 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
 | 511010 | 9 | 8 | 223 | 8 | 0 | 2026-09-15 | 2026-09-28 |
 | 511880 | 9 | 8 | 238 | 8 | 0 | 2026-09-15 | 2026-09-28 |
 | 511990 | 9 | 8 | 238 | 8 | 0 | 2026-09-15 | 2026-09-28 |
-| 512100 | 51 | 50 | 238 | 50 | 0 | 2026-09-15 | 2026-12-02 |
+| 512100 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
 | 513100 | 12 | 0 | 0 | 0 | 0 | 2026-09-10 | 2026-09-28 |
 | 518880 | 9 | 8 | 238 | 8 | 0 | 2026-09-15 | 2026-09-28 |
-| 588000 | 51 | 50 | 238 | 50 | 0 | 2026-09-15 | 2026-12-02 |
+| 588000 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
 
 A *full* session is one with at least 200 one-minute bars; earlier sessions are fragments of the collector's rolling window and are counted here rather than quietly dropped.
 
@@ -35,14 +35,14 @@ Measured against each session's first continuous print, in bp. Positive = you pa
 
 | minute | n | mean bp | median bp | sd bp | t | share above zero |
 |---|---|---|---|---|---|---|
-| 09:45 | 50 | -6.12 | -4.66 | 56.64 | -0.76 | 48% |
-| 10:00 | 50 | -10.38 | -8.88 | 61.85 | -1.19 | 44% |
-| 10:30 | 50 | -13.68 | -5.69 | 84.35 | -1.15 | 38% |
-| 11:30 | 50 | +0.09 | -13.41 | 101.86 | +0.01 | 42% |
-| 14:00 | 50 | +3.25 | -25.89 | 164.42 | +0.14 | 36% |
-| 14:57 | 50 | +2.75 | -33.68 | 190.95 | +0.10 | 44% |
+| 09:45 | 52 | -4.54 | +1.26 | 56.25 | -0.58 | 50% |
+| 10:00 | 52 | -9.10 | -8.09 | 61.04 | -1.08 | 46% |
+| 10:30 | 52 | -13.64 | -5.69 | 83.04 | -1.18 | 38% |
+| 11:30 | 52 | -1.43 | -13.41 | 102.03 | -0.10 | 42% |
+| 14:00 | 52 | -1.91 | -25.89 | 165.35 | -0.08 | 37% |
+| 14:57 | 52 | -2.18 | -33.68 | 190.71 | -0.08 | 44% |
 
-Read it as a dispersion problem, not a forecast: the mean is the size of the toll and the sd is why a person cannot pick the good minute in advance. A t under 2 on 50 sessions says the average toll is not distinguishable from zero, not that waiting is free.
+Read it as a dispersion problem, not a forecast: the mean is the size of the toll and the sd is why a person cannot pick the good minute in advance. A t under 2 on 52 sessions says the average toll is not distinguishable from zero, not that waiting is free.
 
 ## The question the board still calls data-blocked
 
@@ -50,11 +50,11 @@ Does the first half hour predict the rest of the day? Census over the same full 
 
 | symbol | n | slope | t | sd first30 | sd rest | MDE mean bp | sessions for 5bp |
 |---|---|---|---|---|---|---|---|
-| 510050 | 50 | -0.6147 | -2.44 | 44.89 | 83.20 | 32.96 | 2173 |
-| 510300 | 50 | -0.6525 | -1.67 | 40.00 | 111.47 | 44.17 | 3901 |
-| 510500 | 50 | +0.3822 | 1.03 | 74.82 | 194.18 | 76.94 | 11838 |
-| 512100 | 50 | +0.3546 | 1.07 | 93.18 | 216.62 | 85.83 | 14732 |
-| 588000 | 50 | +0.2861 | 0.76 | 126.04 | 332.29 | 131.65 | 34665 |
+| 510050 | 52 | -0.6050 | -2.43 | 44.06 | 81.94 | 31.84 | 2108 |
+| 510300 | 52 | -0.6359 | -1.63 | 39.48 | 111.73 | 43.41 | 3919 |
+| 510500 | 52 | +0.2972 | 0.80 | 75.01 | 197.57 | 76.76 | 12255 |
+| 512100 | 52 | +0.2933 | 0.87 | 92.79 | 223.11 | 86.68 | 15628 |
+| 588000 | 52 | +0.2746 | 0.73 | 123.60 | 328.95 | 127.80 | 33974 |
 
 
 Five slopes are tested at once here. A single |t| near 2.5 among five tests sits on the line a Bonferroni-style correction draws, and 44 sessions from one autumn regime is not a robustness check -- quote the slope as a measurement of this sample only.

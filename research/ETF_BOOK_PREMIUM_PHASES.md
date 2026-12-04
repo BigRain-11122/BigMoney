@@ -1,19 +1,19 @@
 # ETF book -- selection premium across decision phases
 
-Question: the card's headline is +6.70pp/yr of selection premium on one decision calendar -- does that premium survive four phases of that calendar?
+Question: the card's headline is +6.86pp/yr of selection premium on one decision calendar -- does that premium survive four phases of that calendar?
 
-**Verdict**: level: the premium is positive on 4/4 phases (median +6.44pp/yr, floor 2.00) -- the card's headline is a level, not one decision sequence
+**Verdict**: level: the premium is positive on 4/4 phases (median +6.58pp/yr, floor 2.00) -- the card's headline is a level, not one decision sequence
 
 | phase | start | decisions | book CAGR | static CAGR | premium pp | book Sharpe |
 |---|---|---|---|---|---|---|
-| 0 | 2020-01-02 | 84 | 9.60% | 2.90% | +6.70 | 0.99 |
-| 1 | 2020-01-09 | 84 | 8.96% | 2.78% | +6.18 | 0.89 |
-| 2 | 2020-01-16 | 84 | 8.35% | 3.30% | +5.05 | 0.84 |
-| 3 | 2020-01-23 | 84 | 10.56% | 3.57% | +6.99 | 1.11 |
+| 0 | 2020-01-02 | 84 | 9.63% | 2.77% | +6.86 | 0.99 |
+| 1 | 2020-01-09 | 84 | 8.96% | 2.65% | +6.31 | 0.89 |
+| 2 | 2020-01-16 | 84 | 8.35% | 3.18% | +5.17 | 0.84 |
+| 3 | 2020-01-23 | 84 | 10.57% | 3.45% | +7.12 | 1.11 |
 
-Premium: positive on 4/4 phases, median +6.44 pp/yr, range +5.05..+6.99 (+1.94 pp spread).
+Premium: positive on 4/4 phases, median +6.58 pp/yr, range +5.17..+7.12 (+1.95 pp spread).
 
-Ruler: the book's own CAGR spans 8.35%..10.56% across these phases (2.21 pp) -- compare the premium's spread against that before quoting any single number.
+Ruler: the book's own CAGR spans 8.35%..10.57% across these phases (2.22 pp) -- compare the premium's spread against that before quoting any single number.
 
 Control: phase 0 is the published window, so it must reproduce the published arm
 

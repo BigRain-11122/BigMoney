@@ -2,60 +2,60 @@
  "cagr": {
   "n": 2000,
   "pct": {
-   "1": 0.016115943729808836,
-   "5": 0.03852155901868113,
-   "25": 0.07200618854506835,
-   "50": 0.09794383794376005,
-   "75": 0.12335917700003834,
-   "95": 0.1641743094292183,
-   "99": 0.19933067295000864
+   "1": 0.01653256979752369,
+   "5": 0.038181791218909654,
+   "25": 0.07188170254902221,
+   "50": 0.09837428949746363,
+   "75": 0.12354941449278595,
+   "95": 0.164433209685117,
+   "99": 0.19506584638636476
   },
-  "mean": 0.09893365246511862,
-  "min": -0.027380626265390395,
-  "max": 0.2346444785683357,
-  "point": 0.096,
-  "point_pctile": 48.0
+  "mean": 0.0990679770608988,
+  "min": -0.03555662619860056,
+  "max": 0.23873556212136204,
+  "point": 0.0963,
+  "point_pctile": 47.6
  },
  "sharpe": {
   "n": 2000,
   "pct": {
-   "1": 0.21461774031969474,
-   "5": 0.4337647581520387,
-   "25": 0.7559096123615747,
-   "50": 0.992238800304486,
-   "75": 1.2302572430532528,
-   "95": 1.5657454786550535,
-   "99": 1.827016475587377
+   "1": 0.2069188636213353,
+   "5": 0.4353191471466887,
+   "25": 0.7528141846746907,
+   "50": 1.0034379530453044,
+   "75": 1.232631399549391,
+   "95": 1.5860511855887376,
+   "99": 1.8015934055210092
   },
-  "mean": 0.9947881749394946,
-  "min": -0.22399452945957518,
-  "max": 2.1265603539972737,
-  "point": 0.991,
-  "point_pctile": 50.0
+  "mean": 0.9961571974375883,
+  "min": -0.3090326239019293,
+  "max": 2.2514855067998654,
+  "point": 0.994,
+  "point_pctile": 49.2
  },
  "maxdd": {
   "n": 2000,
   "pct": {
-   "1": -0.2495443217671393,
-   "5": -0.20223804346800026,
-   "25": -0.15354407572388584,
-   "50": -0.12686917568996497,
-   "75": -0.10791428552698354,
-   "95": -0.0882890654361824,
-   "99": -0.07477562030206546
+   "1": -0.2537525729561459,
+   "5": -0.20331628779287783,
+   "25": -0.154154875836841,
+   "50": -0.12730396273034628,
+   "75": -0.10764401076828123,
+   "95": -0.0877213099447559,
+   "99": -0.0755375746162167
   },
-  "mean": -0.13406126786631942,
-  "min": -0.3167041403356271,
-  "max": -0.059564034845426606,
+  "mean": -0.13429614872691276,
+  "min": -0.31794584107526924,
+  "max": -0.059673516137456084,
   "point": -0.1132,
-  "point_pctile": 68.3
+  "point_pctile": 68.2
  },
  "shares": {
-  "cagr_le_zero": 0.003,
-  "maxdd_le_line": 0.054,
+  "cagr_le_zero": 0.001,
+  "maxdd_le_line": 0.058,
   "n_resamples": 2000
  },
- "evidence_cutoff": "2026-12-03",
+ "evidence_cutoff": "2026-12-04",
  "script": "scripts/etf_book_nav_envelope.py",
  "criteria": {
   "book": {
@@ -86,27 +86,27 @@
    "frozen": "constants written before the first run; the gate refuses a face that echoes others"
   }
  },
- "series_file": "NAV-2026-12-03.json",
- "bars": 1676,
- "bars_per_year": 242.199,
+ "series_file": "NAV-2026-12-04.json",
+ "bars": 1677,
+ "bars_per_year": 242.247,
  "point_estimate": {
-  "cagr": 0.096,
-  "sharpe": 0.991,
+  "cagr": 0.0963,
+  "sharpe": 0.994,
   "maxdd": -0.1132
  },
  "series_refreshed": {
-  "from": "2026-12-02",
-  "to": "2026-12-03",
+  "from": "2026-12-03",
+  "to": "2026-12-04",
   "direction": "behind"
  },
  "book_reconciliation": {
   "production_cell": "n12_vt08",
-  "series_cagr": 0.096,
-  "cell_cagr": 0.096,
+  "series_cagr": 0.0963,
+  "cell_cagr": 0.0963,
   "delta_pp": 0.0,
   "verdict": "same_object",
   "tolerance_pp": 0.25
  },
- "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.85%/9.79%/16.42% per year, Sharpe 0.43/0.99/1.57, maxDD -20.22%/-12.69%/-8.83%; the published point estimate 9.60% sits at the 48.0 pctile; 0.3% of resamples lose money and 5.4% break a -20% drawdown | these are the published book's own numbers: this series reads 9.60% against the production cell n12_vt08 at 9.60%",
- "file": "ENVELOPE-2026-12-03.json"
+ "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.82%/9.84%/16.44% per year, Sharpe 0.44/1.00/1.59, maxDD -20.33%/-12.73%/-8.77%; the published point estimate 9.63% sits at the 47.6 pctile; 0.1% of resamples lose money and 5.8% break a -20% drawdown | these are the published book's own numbers: this series reads 9.63% against the production cell n12_vt08 at 9.63%",
+ "file": "ENVELOPE-2026-12-04.json"
 }

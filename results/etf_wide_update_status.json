@@ -1,39 +1,69 @@
 {
- "ts": "2026-12-04T07:21:42",
+ "ts": "2026-12-04T16:39:23",
  "machine": "bm-c",
- "status": "noop_fresh",
+ "lane_owner": "bm-c",
+ "status": "ok",
+ "expected": "2026-12-04",
+ "panel_cutoff_before": "2026-12-03",
+ "mode": "tail_retry",
  "panel_cutoff": "2026-12-03",
- "expected": "2026-12-03",
- "detail": "panel cutoff 2026-12-03 covers expected complete-bar date 2026-12-03",
- "coverage_pct": 100.0,
- "coverage_total": 1715,
- "coverage_floor": 0.95,
- "laggard_n": 0,
- "laggard_sample": [],
- "universe": 1724,
- "skipped": [
-  "510880_t73"
- ],
+ "panel_cutoff_after": "2026-12-03",
  "source_ended_stems": [
   "sh512390",
   "sh530080",
   "sh563280",
   "sz159528"
  ],
- "source_quiet_stems": [
-  "sz159528"
- ],
- "source_quiet_ts": "2026-12-03T21:06:48",
+ "universe": 1724,
+ "attempted": 0,
+ "workers": 6,
+ "elapsed_s": 0.9,
+ "counts": {
+  "quote_only_tail_lag": 6,
+  "no_trade": 4,
+  "tail_lag": 0,
+  "quote_refused": 2
+ },
+ "ended_grace_td": 5,
+ "source_quiet_stems": [],
+ "source_quiet_ts": "2026-12-04T16:39:24",
  "source_no_trade_stems": [
-  "sh511670",
-  "sh511910",
-  "sh511930",
-  "sh511980",
   "sh512390",
   "sh512970",
   "sh530080",
   "sh563280"
  ],
- "source_no_trade_expected": "2026-12-03",
- "no_trade_n": 8
+ "source_no_trade_expected": "2026-12-04",
+ "no_trade_n": 4,
+ "corp_action_n": 0,
+ "corp_action_sample": [],
+ "source_lagging_stems": 6,
+ "coverage_pct_pre": 99.94,
+ "coverage_floor": 0.95,
+ "coverage_post": 99.94,
+ "coverage_total": 1719,
+ "laggard_n": 1,
+ "laggard_sample": [
+  "sz159331"
+ ],
+ "quote_topup_stems": 0,
+ "quote_topup_rows": 0,
+ "quote_refusal_n": 2,
+ "quote_refusal_sample": [
+  "sz159331:prev_close_drift:1.215000_vs_1.219000",
+  "sz159528:quote_date_2026-11-27_not_2026-12-04"
+ ],
+ "quote_face": "https://hq.sinajs.cn/list={syms}",
+ "quote_chunk": 60,
+ "mismatch_n": 0,
+ "mismatch_sample": [],
+ "fetch_fail_n": 0,
+ "fetch_fail_sample": [],
+ "invalid_n": 0,
+ "invalid_sample": [],
+ "holes_symbols": 0,
+ "holes_bars": 0,
+ "skipped_stems": [
+  "510880_t73"
+ ]
 }

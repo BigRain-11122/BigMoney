@@ -2,7 +2,7 @@
 
 **Does 'the cb sleeve is expensive' mean the same thing on the market's median premium as on the premium of the 20 bonds the sleeve actually holds?**
 
-generated 2026-12-04T01:19:58+08:00 · cutoff 2026-12-03 · book 30.0% cb share
+generated 2026-12-04T16:23:00+08:00 · cutoff 2026-12-03 · book 30.0% cb share
 
 | verdict | |
 |---|---|
@@ -12,7 +12,7 @@ generated 2026-12-04T01:19:58+08:00 · cutoff 2026-12-03 · book 30.0% cb share
 
 | ruler | label in force | read at | sleeve | today's reading | its own rich line | expensive now? |
 |---|---|---|---|---|---|---|
-| market median | rich | 2026-11-30 | 收进现金 | 64.68% | 32.68% | 贵 |
+| market median | rich | 2026-11-30 | 收进现金 | 67.90% | 32.70% | 贵 |
 | our 20 bonds | mid | 2026-11-30 | 留在书里 | 9.01% | 18.05% | 不贵 |
 | our bonds, 3y window | rich | 2026-11-30 | 收进现金 | 9.01% | 12.10% | 不贵 |
 

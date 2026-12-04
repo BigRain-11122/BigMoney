@@ -1,13 +1,13 @@
 {
  "schema": "three-book-wallet-ladder/v1",
  "face": "three_book_wallet_ladder",
- "generated": "2026-12-04T03:35:29+08:00",
- "evidence_cutoff": "2026-12-02",
+ "generated": "2026-12-04T20:25:28+08:00",
+ "evidence_cutoff": "2026-12-03",
  "question": "the parent read the gate at 1,000,000 CNY; at what capital does the third book get in, and what does the gate still cost after it does",
  "window": {
   "first": "2020-01-06",
-  "last": "2026-12-02",
-  "bars": 1674,
+  "last": "2026-12-03",
+  "bars": 1675,
   "why": "the parent's own common window; this face re-prices no book"
  },
  "caliber": {
@@ -23,9 +23,9 @@
    "carry": "close-to-close; gross of cost on the hedge leg"
   },
   "vol_scale_factors": {
-   "etf": 0.766091,
-   "cb": 0.620802,
-   "carry": 0.000226
+   "etf": 0.76632,
+   "cb": 0.620975,
+   "carry": 0.000225
   }
  },
  "floors": {
@@ -35,46 +35,46 @@
  },
  "single_books": {
   "etf": {
-   "sharpe": 1.01201,
-   "cagr": 0.080845,
+   "sharpe": 1.011928,
+   "cagr": 0.080838,
    "vol": 0.08,
-   "maxdd": -0.075718
+   "maxdd": -0.07574
   },
   "cb": {
-   "sharpe": 0.573695,
-   "cagr": 0.043622,
+   "sharpe": 0.571505,
+   "cagr": 0.043439,
    "vol": 0.08,
-   "maxdd": -0.139124
+   "maxdd": -0.139161
   },
   "carry": {
-   "sharpe": 1.434381,
-   "cagr": 0.117983,
+   "sharpe": 1.450472,
+   "cagr": 0.119422,
    "vol": 0.08,
-   "maxdd": -0.072893
+   "maxdd": -0.072842
   }
  },
  "entry": {
   "parent_wallet_cny": 1000000.0,
-  "parent_best_sharpe": 1.122835,
+  "parent_best_sharpe": 1.121761,
   "ungated_best": {
    "w": [
     0.35,
     0.15,
     0.5
    ],
-   "sharpe": 1.876761,
-   "cagr": 0.095665,
-   "vol": 0.049338,
+   "sharpe": 1.889309,
+   "cagr": 0.096339,
+   "vol": 0.049336,
    "maxdd": -0.041198,
    "wallet_needed_cny": 2275725.0
   },
-  "total_gate_price_sharpe": 0.753926,
+  "total_gate_price_sharpe": 0.767548,
   "first_capital_where_carry_fits_any_weight_cny": 1137862.5,
   "weight_forced_at_that_rung_pct": 100.0,
-  "carry_sharpe_at_that_rung": 1.434381,
-  "sharpe_one_cny_below_that_rung": 1.122835,
-  "jump_in_sharpe_at_that_rung": 0.311546,
-  "share_of_total_gate_price_captured_by_the_jump": 0.413232,
+  "carry_sharpe_at_that_rung": 1.450472,
+  "sharpe_one_cny_below_that_rung": 1.121761,
+  "jump_in_sharpe_at_that_rung": 0.328711,
+  "share_of_total_gate_price_captured_by_the_jump": 0.428261,
   "capital_paid_for_the_jump_cny": 137862.5,
   "capital_paid_for_the_jump_pct_of_wallet": 13.7862,
   "first_capital_where_a_two_book_mix_exists_cny": 1197750.0,
@@ -125,11 +125,11 @@
      0.35,
      0.0
     ],
-    "cagr": 0.069087,
-    "sharpe": 1.122835,
+    "cagr": 0.069017,
+    "sharpe": 1.121761,
     "vol": 0.061174,
-    "maxdd": -0.065281,
-    "worst_year": -0.024158
+    "maxdd": -0.065299,
+    "worst_year": -0.024464
    },
    "band": {
     "min_positive_carry_weight": null,
@@ -141,12 +141,12 @@
    "carry_weight_pct": 0.0,
    "carry_lots_at_this_weight": 0.0,
    "carry_money_at_this_weight_cny": 0.0,
-   "gate_price_sharpe": 0.753926,
+   "gate_price_sharpe": 0.767548,
    "capital_gap_from_parent_wallet_cny": -600000.0,
    "sharpe_gain_from_parent_wallet": 0.0,
    "marginal_sharpe_per_million_cny": null,
-   "money_cny_per_year": 27635.0,
-   "return_at_8pct_identity_pct": 8.983,
+   "money_cny_per_year": 27607.0,
+   "return_at_8pct_identity_pct": 8.974,
    "leverage_to_8pct": 1.3077
   },
   {
@@ -158,11 +158,11 @@
      0.35,
      0.0
     ],
-    "cagr": 0.069087,
-    "sharpe": 1.122835,
+    "cagr": 0.069017,
+    "sharpe": 1.121761,
     "vol": 0.061174,
-    "maxdd": -0.065281,
-    "worst_year": -0.024158
+    "maxdd": -0.065299,
+    "worst_year": -0.024464
    },
    "band": {
     "min_positive_carry_weight": null,
@@ -174,12 +174,12 @@
    "carry_weight_pct": 0.0,
    "carry_lots_at_this_weight": 0.0,
    "carry_money_at_this_weight_cny": 0.0,
-   "gate_price_sharpe": 0.753926,
+   "gate_price_sharpe": 0.767548,
    "capital_gap_from_parent_wallet_cny": -250000.0,
    "sharpe_gain_from_parent_wallet": 0.0,
    "marginal_sharpe_per_million_cny": null,
-   "money_cny_per_year": 51815.0,
-   "return_at_8pct_identity_pct": 8.983,
+   "money_cny_per_year": 51763.0,
+   "return_at_8pct_identity_pct": 8.974,
    "leverage_to_8pct": 1.3077,
    "step": {
     "from_wallet_cny": 400000.0,
@@ -197,11 +197,11 @@
      0.35,
      0.0
     ],
-    "cagr": 0.069087,
-    "sharpe": 1.122835,
+    "cagr": 0.069017,
+    "sharpe": 1.121761,
     "vol": 0.061174,
-    "maxdd": -0.065281,
-    "worst_year": -0.024158
+    "maxdd": -0.065299,
+    "worst_year": -0.024464
    },
    "band": {
     "min_positive_carry_weight": null,
@@ -213,12 +213,12 @@
    "carry_weight_pct": 0.0,
    "carry_lots_at_this_weight": 0.0,
    "carry_money_at_this_weight_cny": 0.0,
-   "gate_price_sharpe": 0.753926,
+   "gate_price_sharpe": 0.767548,
    "capital_gap_from_parent_wallet_cny": 0.0,
    "sharpe_gain_from_parent_wallet": 0.0,
    "marginal_sharpe_per_million_cny": null,
-   "money_cny_per_year": 69087.0,
-   "return_at_8pct_identity_pct": 8.983,
+   "money_cny_per_year": 69017.0,
+   "return_at_8pct_identity_pct": 8.974,
    "leverage_to_8pct": 1.3077,
    "step": {
     "from_wallet_cny": 750000.0,
@@ -236,11 +236,11 @@
      0.0,
      1.0
     ],
-    "cagr": 0.117983,
-    "sharpe": 1.434381,
+    "cagr": 0.119422,
+    "sharpe": 1.450472,
     "vol": 0.08,
-    "maxdd": -0.072893,
-    "worst_year": 0.034363
+    "maxdd": -0.072842,
+    "worst_year": 0.034339
    },
    "band": {
     "min_positive_carry_weight": 1.0,
@@ -252,18 +252,18 @@
    "carry_weight_pct": 100.0,
    "carry_lots_at_this_weight": 1.0,
    "carry_money_at_this_weight_cny": 1137862.0,
-   "gate_price_sharpe": 0.44238,
+   "gate_price_sharpe": 0.438837,
    "capital_gap_from_parent_wallet_cny": 137862.5,
-   "sharpe_gain_from_parent_wallet": 0.311546,
-   "marginal_sharpe_per_million_cny": 2.26,
-   "money_cny_per_year": 134248.0,
-   "return_at_8pct_identity_pct": 11.475,
+   "sharpe_gain_from_parent_wallet": 0.328711,
+   "marginal_sharpe_per_million_cny": 2.384,
+   "money_cny_per_year": 135886.0,
+   "return_at_8pct_identity_pct": 11.604,
    "leverage_to_8pct": 1.0,
    "step": {
     "from_wallet_cny": 1000000.0,
     "extra_capital_cny": 137862.5,
-    "sharpe_gain": 0.311546,
-    "sharpe_per_million_cny": 2.26
+    "sharpe_gain": 0.328711,
+    "sharpe_per_million_cny": 2.384
    }
   },
   {
@@ -275,11 +275,11 @@
      0.0,
      0.95
     ],
-    "cagr": 0.116451,
-    "sharpe": 1.489273,
+    "cagr": 0.117817,
+    "sharpe": 1.505378,
     "vol": 0.075917,
-    "maxdd": -0.069382,
-    "worst_year": 0.033876
+    "maxdd": -0.069334,
+    "worst_year": 0.033854
    },
    "band": {
     "min_positive_carry_weight": 0.95,
@@ -291,17 +291,17 @@
    "carry_weight_pct": 95.0,
    "carry_lots_at_this_weight": 1.0,
    "carry_money_at_this_weight_cny": 1137862.0,
-   "gate_price_sharpe": 0.387488,
+   "gate_price_sharpe": 0.383931,
    "capital_gap_from_parent_wallet_cny": 197750.0,
-   "sharpe_gain_from_parent_wallet": 0.366438,
-   "marginal_sharpe_per_million_cny": 1.853,
-   "money_cny_per_year": 139479.0,
-   "return_at_8pct_identity_pct": 11.914,
+   "sharpe_gain_from_parent_wallet": 0.383617,
+   "marginal_sharpe_per_million_cny": 1.94,
+   "money_cny_per_year": 141115.0,
+   "return_at_8pct_identity_pct": 12.043,
    "leverage_to_8pct": 1.0538,
    "step": {
     "from_wallet_cny": 1137862.5,
     "extra_capital_cny": 59887.5,
-    "sharpe_gain": 0.054892,
+    "sharpe_gain": 0.054906,
     "sharpe_per_million_cny": 0.917
    }
   },
@@ -314,11 +314,11 @@
      0.0,
      0.95
     ],
-    "cagr": 0.116451,
-    "sharpe": 1.489273,
+    "cagr": 0.117817,
+    "sharpe": 1.505378,
     "vol": 0.075917,
-    "maxdd": -0.069382,
-    "worst_year": 0.033876
+    "maxdd": -0.069334,
+    "worst_year": 0.033854
    },
    "band": {
     "min_positive_carry_weight": 0.91029,
@@ -330,12 +330,12 @@
    "carry_weight_pct": 95.0,
    "carry_lots_at_this_weight": 1.043623,
    "carry_money_at_this_weight_cny": 1187500.0,
-   "gate_price_sharpe": 0.387488,
+   "gate_price_sharpe": 0.383931,
    "capital_gap_from_parent_wallet_cny": 250000.0,
-   "sharpe_gain_from_parent_wallet": 0.366438,
-   "marginal_sharpe_per_million_cny": 1.466,
-   "money_cny_per_year": 145564.0,
-   "return_at_8pct_identity_pct": 11.914,
+   "sharpe_gain_from_parent_wallet": 0.383617,
+   "marginal_sharpe_per_million_cny": 1.534,
+   "money_cny_per_year": 147271.0,
+   "return_at_8pct_identity_pct": 12.043,
    "leverage_to_8pct": 1.0538,
    "step": {
     "from_wallet_cny": 1197750.0,
@@ -353,11 +353,11 @@
      0.0,
      0.8
     ],
-    "cagr": 0.111646,
-    "sharpe": 1.655444,
+    "cagr": 0.112789,
+    "sharpe": 1.67121,
     "vol": 0.065235,
-    "maxdd": -0.059367,
-    "worst_year": 0.03233
+    "maxdd": -0.059326,
+    "worst_year": 0.032312
    },
    "band": {
     "min_positive_carry_weight": 0.758575,
@@ -369,18 +369,18 @@
    "carry_weight_pct": 80.0,
    "carry_lots_at_this_weight": 1.054609,
    "carry_money_at_this_weight_cny": 1200000.0,
-   "gate_price_sharpe": 0.221317,
+   "gate_price_sharpe": 0.218099,
    "capital_gap_from_parent_wallet_cny": 500000.0,
-   "sharpe_gain_from_parent_wallet": 0.532609,
-   "marginal_sharpe_per_million_cny": 1.065,
-   "money_cny_per_year": 167469.0,
-   "return_at_8pct_identity_pct": 13.244,
+   "sharpe_gain_from_parent_wallet": 0.549449,
+   "marginal_sharpe_per_million_cny": 1.099,
+   "money_cny_per_year": 169184.0,
+   "return_at_8pct_identity_pct": 13.37,
    "leverage_to_8pct": 1.2263,
    "step": {
     "from_wallet_cny": 1250000.0,
     "extra_capital_cny": 250000.0,
-    "sharpe_gain": 0.166171,
-    "sharpe_per_million_cny": 0.665
+    "sharpe_gain": 0.165832,
+    "sharpe_per_million_cny": 0.663
    }
   },
   {
@@ -392,11 +392,11 @@
      0.05,
      0.7
     ],
-    "cagr": 0.10641,
-    "sharpe": 1.754113,
-    "vol": 0.05864,
-    "maxdd": -0.048591,
-    "worst_year": 0.029668
+    "cagr": 0.107395,
+    "sharpe": 1.769327,
+    "vol": 0.058639,
+    "maxdd": -0.048555,
+    "worst_year": 0.029652
    },
    "band": {
     "min_positive_carry_weight": 0.650207,
@@ -408,18 +408,18 @@
    "carry_weight_pct": 70.0,
    "carry_lots_at_this_weight": 1.07658,
    "carry_money_at_this_weight_cny": 1225000.0,
-   "gate_price_sharpe": 0.122648,
+   "gate_price_sharpe": 0.119982,
    "capital_gap_from_parent_wallet_cny": 750000.0,
-   "sharpe_gain_from_parent_wallet": 0.631278,
-   "marginal_sharpe_per_million_cny": 0.842,
-   "money_cny_per_year": 186218.0,
-   "return_at_8pct_identity_pct": 14.033,
+   "sharpe_gain_from_parent_wallet": 0.647566,
+   "marginal_sharpe_per_million_cny": 0.863,
+   "money_cny_per_year": 187941.0,
+   "return_at_8pct_identity_pct": 14.155,
    "leverage_to_8pct": 1.3643,
    "step": {
     "from_wallet_cny": 1500000.0,
     "extra_capital_cny": 250000.0,
-    "sharpe_gain": 0.098669,
-    "sharpe_per_million_cny": 0.395
+    "sharpe_gain": 0.098117,
+    "sharpe_per_million_cny": 0.392
    }
   },
   {
@@ -431,11 +431,11 @@
      0.1,
      0.6
     ],
-    "cagr": 0.101082,
-    "sharpe": 1.836591,
-    "vol": 0.053212,
-    "maxdd": -0.038957,
-    "worst_year": 0.02698
+    "cagr": 0.101911,
+    "sharpe": 1.850794,
+    "vol": 0.05321,
+    "maxdd": -0.038952,
+    "worst_year": 0.026967
    },
    "band": {
     "min_positive_carry_weight": 0.568931,
@@ -447,18 +447,18 @@
    "carry_weight_pct": 60.0,
    "carry_lots_at_this_weight": 1.054609,
    "carry_money_at_this_weight_cny": 1200000.0,
-   "gate_price_sharpe": 0.04017,
+   "gate_price_sharpe": 0.038515,
    "capital_gap_from_parent_wallet_cny": 1000000.0,
-   "sharpe_gain_from_parent_wallet": 0.713756,
-   "marginal_sharpe_per_million_cny": 0.714,
-   "money_cny_per_year": 202164.0,
-   "return_at_8pct_identity_pct": 14.693,
-   "leverage_to_8pct": 1.5034,
+   "sharpe_gain_from_parent_wallet": 0.729033,
+   "marginal_sharpe_per_million_cny": 0.729,
+   "money_cny_per_year": 203822.0,
+   "return_at_8pct_identity_pct": 14.806,
+   "leverage_to_8pct": 1.5035,
    "step": {
     "from_wallet_cny": 1750000.0,
     "extra_capital_cny": 250000.0,
-    "sharpe_gain": 0.082478,
-    "sharpe_per_million_cny": 0.33
+    "sharpe_gain": 0.081467,
+    "sharpe_per_million_cny": 0.326
    }
   },
   {
@@ -470,11 +470,11 @@
      0.15,
      0.5
     ],
-    "cagr": 0.095665,
-    "sharpe": 1.876761,
-    "vol": 0.049338,
+    "cagr": 0.096339,
+    "sharpe": 1.889309,
+    "vol": 0.049336,
     "maxdd": -0.041198,
-    "worst_year": 0.024267
+    "worst_year": 0.024256
    },
    "band": {
     "min_positive_carry_weight": 0.5,
@@ -488,16 +488,16 @@
    "carry_money_at_this_weight_cny": 1137862.0,
    "gate_price_sharpe": 0.0,
    "capital_gap_from_parent_wallet_cny": 1275725.0,
-   "sharpe_gain_from_parent_wallet": 0.753926,
-   "marginal_sharpe_per_million_cny": 0.591,
-   "money_cny_per_year": 217707.0,
-   "return_at_8pct_identity_pct": 15.014,
+   "sharpe_gain_from_parent_wallet": 0.767548,
+   "marginal_sharpe_per_million_cny": 0.602,
+   "money_cny_per_year": 219241.0,
+   "return_at_8pct_identity_pct": 15.114,
    "leverage_to_8pct": 1.6215,
    "step": {
     "from_wallet_cny": 2000000.0,
     "extra_capital_cny": 275725.0,
-    "sharpe_gain": 0.04017,
-    "sharpe_per_million_cny": 0.146
+    "sharpe_gain": 0.038515,
+    "sharpe_per_million_cny": 0.14
    }
   },
   {
@@ -509,11 +509,11 @@
      0.15,
      0.5
     ],
-    "cagr": 0.095665,
-    "sharpe": 1.876761,
-    "vol": 0.049338,
+    "cagr": 0.096339,
+    "sharpe": 1.889309,
+    "vol": 0.049336,
     "maxdd": -0.041198,
-    "worst_year": 0.024267
+    "worst_year": 0.024256
    },
    "band": {
     "min_positive_carry_weight": 0.455145,
@@ -527,10 +527,10 @@
    "carry_money_at_this_weight_cny": 1250000.0,
    "gate_price_sharpe": 0.0,
    "capital_gap_from_parent_wallet_cny": 1500000.0,
-   "sharpe_gain_from_parent_wallet": 0.753926,
-   "marginal_sharpe_per_million_cny": 0.503,
-   "money_cny_per_year": 239162.0,
-   "return_at_8pct_identity_pct": 15.014,
+   "sharpe_gain_from_parent_wallet": 0.767548,
+   "marginal_sharpe_per_million_cny": 0.512,
+   "money_cny_per_year": 240847.0,
+   "return_at_8pct_identity_pct": 15.114,
    "leverage_to_8pct": 1.6215,
    "step": {
     "from_wallet_cny": 2275725.0,
@@ -548,11 +548,11 @@
      0.15,
      0.5
     ],
-    "cagr": 0.095665,
-    "sharpe": 1.876761,
-    "vol": 0.049338,
+    "cagr": 0.096339,
+    "sharpe": 1.889309,
+    "vol": 0.049336,
     "maxdd": -0.041198,
-    "worst_year": 0.024267
+    "worst_year": 0.024256
    },
    "band": {
     "min_positive_carry_weight": 0.379287,
@@ -566,10 +566,10 @@
    "carry_money_at_this_weight_cny": 1500000.0,
    "gate_price_sharpe": 0.0,
    "capital_gap_from_parent_wallet_cny": 2000000.0,
-   "sharpe_gain_from_parent_wallet": 0.753926,
-   "marginal_sharpe_per_million_cny": 0.377,
-   "money_cny_per_year": 286995.0,
-   "return_at_8pct_identity_pct": 15.014,
+   "sharpe_gain_from_parent_wallet": 0.767548,
+   "marginal_sharpe_per_million_cny": 0.384,
+   "money_cny_per_year": 289017.0,
+   "return_at_8pct_identity_pct": 15.114,
    "leverage_to_8pct": 1.6215,
    "step": {
     "from_wallet_cny": 2500000.0,
@@ -587,11 +587,11 @@
      0.15,
      0.5
     ],
-    "cagr": 0.095665,
-    "sharpe": 1.876761,
-    "vol": 0.049338,
+    "cagr": 0.096339,
+    "sharpe": 1.889309,
+    "vol": 0.049336,
     "maxdd": -0.041198,
-    "worst_year": 0.024267
+    "worst_year": 0.024256
    },
    "band": {
     "min_positive_carry_weight": 0.227573,
@@ -605,10 +605,10 @@
    "carry_money_at_this_weight_cny": 2500000.0,
    "gate_price_sharpe": 0.0,
    "capital_gap_from_parent_wallet_cny": 4000000.0,
-   "sharpe_gain_from_parent_wallet": 0.753926,
-   "marginal_sharpe_per_million_cny": 0.188,
-   "money_cny_per_year": 478325.0,
-   "return_at_8pct_identity_pct": 15.014,
+   "sharpe_gain_from_parent_wallet": 0.767548,
+   "marginal_sharpe_per_million_cny": 0.192,
+   "money_cny_per_year": 481695.0,
+   "return_at_8pct_identity_pct": 15.114,
    "leverage_to_8pct": 1.6215,
    "step": {
     "from_wallet_cny": 3000000.0,
@@ -626,11 +626,11 @@
      0.15,
      0.5
     ],
-    "cagr": 0.095665,
-    "sharpe": 1.876761,
-    "vol": 0.049338,
+    "cagr": 0.096339,
+    "sharpe": 1.889309,
+    "vol": 0.049336,
     "maxdd": -0.041198,
-    "worst_year": 0.024267
+    "worst_year": 0.024256
    },
    "band": {
     "min_positive_carry_weight": 0.113786,
@@ -644,10 +644,10 @@
    "carry_money_at_this_weight_cny": 5000000.0,
    "gate_price_sharpe": 0.0,
    "capital_gap_from_parent_wallet_cny": 9000000.0,
-   "sharpe_gain_from_parent_wallet": 0.753926,
-   "marginal_sharpe_per_million_cny": 0.084,
-   "money_cny_per_year": 956650.0,
-   "return_at_8pct_identity_pct": 15.014,
+   "sharpe_gain_from_parent_wallet": 0.767548,
+   "marginal_sharpe_per_million_cny": 0.085,
+   "money_cny_per_year": 963390.0,
+   "return_at_8pct_identity_pct": 15.114,
    "leverage_to_8pct": 1.6215,
    "step": {
     "from_wallet_cny": 5000000.0,
@@ -665,11 +665,11 @@
      0.15,
      0.5
     ],
-    "cagr": 0.095665,
-    "sharpe": 1.876761,
-    "vol": 0.049338,
+    "cagr": 0.096339,
+    "sharpe": 1.889309,
+    "vol": 0.049336,
     "maxdd": -0.041198,
-    "worst_year": 0.024267
+    "worst_year": 0.024256
    },
    "band": {
     "min_positive_carry_weight": 0.056893,
@@ -683,10 +683,10 @@
    "carry_money_at_this_weight_cny": 10000000.0,
    "gate_price_sharpe": 0.0,
    "capital_gap_from_parent_wallet_cny": 19000000.0,
-   "sharpe_gain_from_parent_wallet": 0.753926,
+   "sharpe_gain_from_parent_wallet": 0.767548,
    "marginal_sharpe_per_million_cny": 0.04,
-   "money_cny_per_year": 1913300.0,
-   "return_at_8pct_identity_pct": 15.014,
+   "money_cny_per_year": 1926780.0,
+   "return_at_8pct_identity_pct": 15.114,
    "leverage_to_8pct": 1.6215,
    "step": {
     "from_wallet_cny": 10000000.0,
@@ -705,7 +705,7 @@
     0.15,
     0.5
    ],
-   "sharpe": 1.876761
+   "sharpe": 1.889309
   }
  },
  "anchor_parent": {
@@ -717,7 +717,7 @@
     0.35,
     0.0
    ],
-   1.122835
+   1.121761
   ],
   "this_face_at_that_wallet": {
    "wallet_cny": 1000000.0,
@@ -728,11 +728,11 @@
      0.35,
      0.0
     ],
-    "cagr": 0.069087,
-    "sharpe": 1.122835,
+    "cagr": 0.069017,
+    "sharpe": 1.121761,
     "vol": 0.061174,
-    "maxdd": -0.065281,
-    "worst_year": -0.024158
+    "maxdd": -0.065299,
+    "worst_year": -0.024464
    },
    "band": {
     "min_positive_carry_weight": null,
@@ -744,12 +744,12 @@
    "carry_weight_pct": 0.0,
    "carry_lots_at_this_weight": 0.0,
    "carry_money_at_this_weight_cny": 0.0,
-   "gate_price_sharpe": 0.753926,
+   "gate_price_sharpe": 0.767548,
    "capital_gap_from_parent_wallet_cny": 0.0,
    "sharpe_gain_from_parent_wallet": 0.0,
    "marginal_sharpe_per_million_cny": null,
-   "money_cny_per_year": 69087.0,
-   "return_at_8pct_identity_pct": 8.983,
+   "money_cny_per_year": 69017.0,
+   "return_at_8pct_identity_pct": 8.974,
    "leverage_to_8pct": 1.3077,
    "step": {
     "from_wallet_cny": 750000.0,
@@ -760,8 +760,8 @@
   }
  },
  "verdict": "THE_THIRD_BOOK_ENTERS_AS_ONE_CONTRACT_NOT_AS_A_WEIGHT",
- "sentence": "The wallet the parent priced holds no carry and earns Sharpe 1.123. The first IC lot becomes affordable 137,862 CNY later (13.79% more capital), and at that size the lot is 100% of the 8% budget -- so the best a 1,137,862 wallet can do is hold the carry book ALONE: Sharpe 1.434, a jump of 0.312 that captures 41% of the gate's whole 0.754. The weight the grid actually wants is 50%, and that weight only fits at 2,275,725 CNY, 2.00x the first rung. Between those two numbers the ladder is not a slope: each rung buys back the right to diversify.",
- "sentence_zh": "父面那只 100 万的钱包拿不到 carry，Sharpe 1.123。第一手 IC 合约要多掏 137,862 元才买得起（多 13.79% 资本），可到了那一档，一手合约正好吃掉整个 8% 预算——所以 1,137,862 元的钱包能拿到的最好答案是把整本书压在 carry 一本上：Sharpe 1.434，跳升 0.312，一口气吃掉门总价 0.754 里的 41%。网格真正想要的权重是 50%，那个权重要到 2,275,725 元才装得下，是第一档的 2.00x。这两档之间不是斜坡而是台阶：每一级台阶买回来的是重新分散的权利。",
+ "sentence": "The wallet the parent priced holds no carry and earns Sharpe 1.122. The first IC lot becomes affordable 137,862 CNY later (13.79% more capital), and at that size the lot is 100% of the 8% budget -- so the best a 1,137,862 wallet can do is hold the carry book ALONE: Sharpe 1.450, a jump of 0.329 that captures 43% of the gate's whole 0.768. The weight the grid actually wants is 50%, and that weight only fits at 2,275,725 CNY, 2.00x the first rung. Between those two numbers the ladder is not a slope: each rung buys back the right to diversify.",
+ "sentence_zh": "父面那只 100 万的钱包拿不到 carry，Sharpe 1.122。第一手 IC 合约要多掏 137,862 元才买得起（多 13.79% 资本），可到了那一档，一手合约正好吃掉整个 8% 预算——所以 1,137,862 元的钱包能拿到的最好答案是把整本书压在 carry 一本上：Sharpe 1.450，跳升 0.329，一口气吃掉门总价 0.768 里的 43%。网格真正想要的权重是 50%，那个权重要到 2,275,725 元才装得下，是第一档的 2.00x。这两档之间不是斜坡而是台阶：每一级台阶买回来的是重新分散的权利。",
  "caveats": [
   "weights are quantised at 0.05, so a band edge is reported as the grid weight it can actually reach, never as the exact real number",
   "carry is the hedged EXCESS, gross of the hedge leg's cost; a real hedge needs a second account (parent's caliber, not re-estimated)",
@@ -775,23 +775,23 @@
   "inputs": {
    "parent_wallet": {
     "path": "results/three_book_wallet.json",
-    "size": 69446,
-    "mtime": "2026-12-04T03:28:06+08:00"
+    "size": 69465,
+    "mtime": "2026-12-04T20:22:42+08:00"
    },
    "etf": {
     "path": "results/etf_nobond_vt.json",
     "size": 3422,
-    "mtime": "2026-12-02T22:22:16+08:00"
+    "mtime": "2026-12-04T20:07:07+08:00"
    },
    "cb": {
     "path": "results/cb_dual_low.json",
-    "size": 17992,
-    "mtime": "2026-12-04T00:33:00+08:00"
+    "size": 17998,
+    "mtime": "2026-12-04T16:16:15+08:00"
    },
    "carry_panel": {
     "path": "data/futures_daily/IC.csv",
-    "size": 118310,
-    "mtime": "2026-12-04T01:21:25+08:00"
+    "size": 118359,
+    "mtime": "2026-12-04T20:19:04+08:00"
    },
    "index_panel": {
     "path": "data/index_daily/sh000905.csv",
@@ -800,8 +800,8 @@
    },
    "sizing_spec": {
     "path": "results/idx_fut_carry_sizing_spec.json",
-    "size": 4409,
-    "mtime": "2026-12-03T15:13:07+08:00"
+    "size": 4408,
+    "mtime": "2026-12-04T16:31:38+08:00"
    }
   },
   "script": "scripts/three_book_wallet_ladder.py"

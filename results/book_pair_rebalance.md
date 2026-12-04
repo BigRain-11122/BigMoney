@@ -1,6 +1,6 @@
 # Keeping the wallet at its weight -- 2026-12-03
 
-*generated 2026-12-04T00:43:45+08:00 · window 2020-01-03 -> 2026-12-03 (1676 bars, the overlap of both books)*
+*generated 2026-12-04T16:19:01+08:00 · window 2020-01-03 -> 2026-12-03 (1676 bars, the overlap of both books)*
 
 **REBALANCE_PAYS** -- Rebalancing quarterly pays: Sharpe 1.126 against 1.104 for holding, after 0.01pp of cost drag, with 27 moves over the window (0.05 one-way turnover per year); what the paid cadence buys is the paper number: the blend face's 1.128 assumes the wallet is walked back to 30/70 every day, and the best paid cadence lands at 1.126 -- so the edge is the price of not drifting, not a second source of return
 

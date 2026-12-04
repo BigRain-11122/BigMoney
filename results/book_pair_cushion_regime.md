@@ -1,6 +1,6 @@
 # The cushion, split by what the convertible market costs
 
-Generated 2026-12-04T00:47:29+08:00 · bars to **2026-12-03** · 83 months, 82 of them labelled (the last month is month-to-date through 2026-12-03)
+Generated 2026-12-04T16:22:01+08:00 · bars to **2026-12-03** · 83 months, 82 of them labelled (the last month is month-to-date through 2026-12-03)
 
 **Verdict: `CUSHION_DIFFERENCE_NOT_SEPARABLE`**
 
@@ -34,7 +34,7 @@ Where that edge lives: the rule's whole edge over its own exposure is **+11.51 p
 
 ## Where the market sits today
 
-Median conversion premium **64.68%** as of 2026-12-03 -- the **97.7th percentile** of its own history; last label **rich**.
+Median conversion premium **67.90%** as of 2026-12-04 -- the **98.0th percentile** of its own history; last label **rich**.
 
 So the rule puts the sleeve **in cash** today: the label now in force (**rich**) was read at the 2026-11-30 month end and governs the month ending 2026-12-31; the next decision falls on **2026-12-31**. With the sleeve in cash the wallet is **100% ETF / 0% cash**, not the split it was designed as.
 

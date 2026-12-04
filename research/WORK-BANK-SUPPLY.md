@@ -1,11 +1,11 @@
-generated 2026-12-03T18:51:21+08:00
-evidence_cutoff 2026-12-03
+generated 2026-12-04T15:42:22+08:00
+evidence_cutoff 2026-12-04
 
-银行 27 张卡 · 队列 33 格 · 已答 25 / 在飞 0 / 未取 0 / 数据阻塞 2 / 悬空 0 / 答了但证不出 0
+银行 27 张卡 · 队列 34 格 · 已答 26 / 在飞 0 / 未取 0 / 数据阻塞 1 / 悬空 0 / 答了但证不出 0
 
 供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 28 张卡」。
 
-朴素读法会把 25 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 25 张。
+朴素读法会把 26 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 26 张。
 
 | 卡 | 银行状态 | 格状态 | 判词 | 完成 |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ evidence_cutoff 2026-12-03
 | reversal_commodity_5d | answered | done | NO_EDGE | 2026-11-24T21:38:47 |
 | paper_basis_timing | answered | done | TRACKING | 2026-11-24T21:43:53 |
 | options_vol_premium | blocked | - | - | - |
-| minute_intraday_reversal | blocked | - | - | - |
+| minute_intraday_reversal | answered | done | NO_EDGE_AFTER_COST | - |
 | basis_timing_funding_impact | answered | done | ANSWERED_ELSEWHERE_BY_IDX_FUT_BASIS_FUNDING_GAP | 2026-11-30T07:37:15 |
 | rebalance_day_funding | answered | - | UNDERPOWERED_GAP_BELOW_LINE | - |
 | fut_cash_sawtooth_single_leg | answered | - | NO_SINGLE_LEG_EXPRESSION | - |
@@ -45,7 +45,7 @@ evidence_cutoff 2026-12-03
 | bond_curve | done | {"T-TF:zrev": "NO_EDGE", "T-TF:trend": "NO_EDGE", "T-TS:zrev": "NO_EDGE", "T-TS:trend": "NO_EDGE", "TF-TS:zrev": "NO_EDGE", "TF-TS:trend": "NO_EDGE"} | 2026-11-22T23:10:26 |
 | astock_lowvol | done | {"verdict": "NO_EDGE", "H5_excess_ge_2pp": false, "ann_pct": 6.12, "excess_pp": 0.93, "excess_t": 0.45} | - |
 | bond_defensive | done | NO_EDGE | 2026-11-22T23:10:28 |
-| revalidate | done | ALL_HOLD | 2026-12-03T05:22:16 |
+| revalidate | done | ALL_HOLD | 2026-12-04T06:21:56 |
 | idx_fut_basis_reuse | done | {"kind": "reuse", "IC_net_carry_pp": 4.15, "IM_net_carry_pp": 5.89, "IF_net_carry_pp": 0.74, "IH_net_carry_pp": 1.74, "booked": "IC/IF/IM admitted at default cost (idx_fut_real_nav: booked)"} | - |
 | cb_dual_low_reuse | done | {"verdict": "NO_EDGE", "ann_pct": 7.64, "vs_equal_weight_pp": 0.83} | - |
 | astock_resid_industry_reuse | done | {"verdict": "ONE_YEAR_STORY", "ann_pct": 3.76, "ex_best_year_pct": 0.14} | - |

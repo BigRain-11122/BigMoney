@@ -142,10 +142,13 @@ CLAIM_RULES = [
     # both are printed from fields the page already carries.
     (re.compile(r"本面截止 " + _D + r" 落后本书 " + _D),
      ["cb_sleeve_today.cutoff", "etf_book.last_bar"]),
-    # r2403: ⑥'s "the denominator is not this session's NAV" sentence names the BAR session
-    # it could not date -- the page is drawn after the close, so that session is the book's
-    # last bar, not the wall-clock day (r1849: a day word must print the day it owns).
-    (re.compile(r"本场 " + _D + r"）"), ["freshness.expected_bar"]),
+    # r2466: r2403 mapped ⑥'s "（本场 <D>）" to freshness.expected_bar, on the reading that
+    # the session it names is the book's own bar. r2406 then added the two-date rule below,
+    # which claims BOTH dates of that same sentence against the premium face's own fields --
+    # so the second date was claimed twice, once correctly (as_of) and once against the page's
+    # yardstick. On a day the premium face sits a bar behind the panel (2026-12-04 page, face
+    # 2026-12-03) the two readings disagree and the leg printed a mismatch that was really two
+    # rules arguing. The sentence owns exactly one pair of dates; the r2406 rule reads both.
     # r2403: ③'s previous-generation line stamps three dates of its own (published /
     # in / out) and every one of them is a field on the track record it quotes.
     (re.compile(r"上一代名单（" + _D + r" 发布）的前向实绩\*\*：" + _D + r" 进、" + _D + r" 出"),
@@ -460,6 +463,16 @@ CLAIM_RULES = [
     # page's `answer_book` block, so the two dates are readable here.
     (re.compile(r"bench_verdict_book\.json`?｜cutoff " + _D + r"｜generated " + _D),
      ["answer_book.cutoff", "answer_book.generated"]),
+    # r2466: two sentences the page has printed for weeks with nobody reading their days.
+    # ②'s "asof" is the cap face's own `priced_on`: the account books are deliberately a bar
+    # behind the page (a cap is evaluated on settled bars), so the honest check is "does this
+    # sentence quote the day that face carries", not "is it today". ③'s LAGGED row names the
+    # minute-feed bar it holds, keyed by symbol (r1893 -- a re-ordered member table would
+    # otherwise read a different member's day and still look green).
+    (re.compile(r"注：该对账面按政体态 asof " + _D + r" 计价"),
+     ["cap_vs_book.priced_on"]),
+    (re.compile(r"(?P<sym>\d{6})：[\d.]+（[+\-]?[\d.]+%·LAGGED·bar " + _D),
+     ["intraday.rows[symbol={sym}].latest_bar"]),
 ]
 
 # A date that rides inside a file name (`TICKET-2026-11-17.json`) names a paper; it does not
@@ -1155,6 +1168,88 @@ def selftest():
         "%s mismatches=%s" % (c16c["verdict"],
                               [(r.get("field"), r.get("date"), r.get("expected"))
                                for r in c16c["date_claims"].get("mismatches") or []]))
+
+    # L17 (r2466) ②'s cap sentence: "asof" is the cap face's own priced_on, and the account
+    # books are deliberately a bar behind the page -- so the honest check is that the sentence
+    # quotes the day that face carries, not the page's yardstick.  Pinned both ways: a face
+    # one bar back is green, a face that carries another day is a mismatch on its own field.
+    d17 = doc(day="2026-11-13", bar="2026-11-13", prior="2026-11-12")
+    d17["cap_vs_book"] = {"priced_on": "2026-11-12"}
+    p17 = page(day="2026-11-13", bar="2026-11-13", prior="2026-11-12", amount="1,234") + "\n" + (
+        "  - 注：该对账面按政体态 asof 2026-11-12 计价，与本页当前态不同（如实标注，未外推）")
+    c17 = census(d17, p17)
+    leg("L17 a cap face one bar behind the page is read against its own priced_on, not today",
+        c17["verdict"] == "PRINTED_DATES_AGREE"
+        and any(r.get("field") == "cap_vs_book.priced_on"
+                for r in c17["date_claims"].get("claims") or []),
+        "%s claims=%s" % (c17["verdict"],
+                          [(r.get("field"), r.get("date"), r.get("expected"))
+                           for r in c17["date_claims"].get("claims") or []][-3:]))
+    d17b = dict(d17)
+    d17b["cap_vs_book"] = {"priced_on": "2026-11-11"}
+    c17b = census(d17b, p17)
+    leg("L17b a cap asof the face does not carry is a mismatch, not a silent pass",
+        c17b["verdict"] == "PRINTED_DATE_MISMATCH"
+        and any(r.get("field") == "cap_vs_book.priced_on"
+                for r in c17b["date_claims"].get("mismatches") or []),
+        c17b["verdict"])
+
+    # L18 (r2466) ③'s per-member LAGGED row names the minute-feed bar it holds, keyed by
+    # symbol (r1893).  Two members, two bars: reading by position would pass the wrong one.
+    d18 = doc(day="2026-11-13", bar="2026-11-13", prior="2026-11-12")
+    d18["intraday"] = {"rows": [
+        {"symbol": "510050", "latest_bar": "2026-11-13 10:15:00"},
+        {"symbol": "511010", "latest_bar": "2026-11-12 10:15:00"}]}
+    p18 = page(day="2026-11-13", bar="2026-11-13", prior="2026-11-12", amount="1,234") + "\n" + (
+        "  - 510050：2.897（+0.07%·LAGGED·bar 2026-11-13 10:15:00·lag 333.3min）") + "\n" + (
+        "  - 511010：2.897（+0.07%·LAGGED·bar 2026-11-12 10:15:00·lag 333.3min）")
+    c18 = census(d18, p18)
+    leg("L18 LAGGED rows are read against their own symbol's bar",
+        c18["verdict"] == "PRINTED_DATES_AGREE"
+        and {r.get("field") for r in c18["date_claims"].get("claims") or []}
+        >= {"intraday.rows[symbol=510050].latest_bar",
+            "intraday.rows[symbol=511010].latest_bar"},
+        "%s fields=%s" % (c18["verdict"],
+                          sorted({r.get("field") for r in c18["date_claims"].get("claims") or []})))
+    d18b = dict(d18)
+    d18b["intraday"] = {"rows": [{"symbol": "510050", "latest_bar": "2026-11-12 10:15:00"}]}
+    c18b = census(d18b, p18)
+    leg("L18b a LAGGED bar the row does not carry is a mismatch",
+        c18b["verdict"] == "PRINTED_DATE_MISMATCH"
+        and any(r.get("field") == "intraday.rows[symbol=510050].latest_bar"
+                for r in c18b["date_claims"].get("mismatches") or []),
+        c18b["verdict"])
+
+    # L19 (r2466) ⑥'s "the denominator is not this session's NAV" sentence prints two days of
+    # the premium face (the NAV's own date and the session it was read at).  r2403 also mapped
+    # its "本场 <D>" to freshness.expected_bar, so on a day the premium face sits a bar behind
+    # the panel the sentence was claimed twice and the second reading printed a mismatch.  The
+    # sentence owns one pair of dates; this pins that a face one bar back is green.
+    d19 = doc(day="2026-11-13", bar="2026-11-13", prior="2026-11-12")
+    d19["etf_premium_choice"] = {
+        "as_of": "2026-11-12",
+        "stretched": [{"nav_evidence": {"sina_nav_date": "2026-11-13"}}]}
+    p19 = page(day="2026-11-13", bar="2026-11-13", prior="2026-11-12", amount="1,234") + "\n" + (
+        "  - **这句话的分母不是本场的净值**：净值日期 2026-11-13（本场 2026-11-12），"
+        "所以上面的「多付 ¥8,461」是算术，不是今天能下的决心")
+    c19 = census(d19, p19)
+    leg("L19 the premium sentence's two dates are read once each, against the face that issued them",
+        c19["verdict"] == "PRINTED_DATES_AGREE"
+        and any(r.get("field") == "etf_premium_choice.as_of"
+                for r in c19["date_claims"].get("claims") or []),
+        "%s mismatches=%s" % (c19["verdict"],
+                              [(r.get("field"), r.get("date"), r.get("expected"))
+                               for r in c19["date_claims"].get("mismatches") or []]))
+    d19b = dict(d19)
+    d19b["etf_premium_choice"] = {
+        "as_of": "2026-11-11",
+        "stretched": [{"nav_evidence": {"sina_nav_date": "2026-11-13"}}]}
+    c19b = census(d19b, p19)
+    leg("L19b a premium session the face does not carry is still a mismatch",
+        c19b["verdict"] == "PRINTED_DATE_MISMATCH"
+        and any(r.get("field") == "etf_premium_choice.as_of"
+                for r in c19b["date_claims"].get("mismatches") or []),
+        c19b["verdict"])
 
     print("live_usage_day_words selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1

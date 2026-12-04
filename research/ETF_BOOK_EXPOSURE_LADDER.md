@@ -1,15 +1,15 @@
 # Would a fixed fraction do the same job as the de-lever rule?
 
-Face: `results/etf_book_exposure_ladder.json` (evidence cutoff 2026-12-03, 1677 bars, 4 phases, 305.2 s).
+Face: `results/etf_book_exposure_ladder.json` (evidence cutoff 2026-12-04, 1678 bars, 4 phases, 285.2 s).
 
 Same names, same grid, same cost model everywhere -- only the exposure multiplier differs. The fixed fractions were chosen before the run, so none of them is calibrated from the answer.
 
 | phase | start | production | 0.40 | 0.50 | 0.60 | 0.70 | 0.80 | 0.90 | 1.00 |
 |---|---|---|---|---|---|---|---|---|---|
-| 0 | 2020-01-02 | 9.20% | 6.65% | 7.82% | 8.98% | 10.13% | 11.26% | 12.38% | 13.49% |
-| 1 | 2020-01-09 | 9.08% | 6.26% | 7.32% | 8.36% | 9.39% | 10.39% | 11.37% | 12.34% |
-| 2 | 2020-01-16 | 5.60% | 4.38% | 4.95% | 5.49% | 6.02% | 6.52% | 6.99% | 7.44% |
-| 3 | 2020-01-23 | 9.86% | 6.50% | 7.64% | 8.76% | 9.88% | 10.98% | 12.07% | 13.15% |
+| 0 | 2020-01-02 | 9.08% | 6.60% | 7.76% | 8.90% | 10.03% | 11.15% | 12.26% | 13.35% |
+| 1 | 2020-01-09 | 9.07% | 6.26% | 7.32% | 8.36% | 9.38% | 10.38% | 11.36% | 12.32% |
+| 2 | 2020-01-16 | 5.64% | 4.40% | 4.97% | 5.52% | 6.05% | 6.56% | 7.04% | 7.49% |
+| 3 | 2020-01-23 | 9.78% | 6.46% | 7.59% | 8.70% | 9.81% | 10.90% | 11.98% | 13.05% |
 
 ## Drawdown on the same phases
 
@@ -24,19 +24,19 @@ Same names, same grid, same cost model everywhere -- only the exposure multiplie
 
 | phase | production | 0.40 | 0.50 | 0.60 | 0.70 | 0.80 | 0.90 | 1.00 |
 |---|---|---|---|---|---|---|---|---|
-| 0 | 17.42% | 9.94% | 12.09% | 14.26% | 16.45% | 18.65% | 20.88% | 23.11% |
-| 1 | 15.49% | 8.37% | 10.07% | 11.77% | 13.47% | 15.15% | 16.83% | 18.50% |
-| 2 | 9.77% | 4.94% | 5.74% | 6.52% | 7.27% | 7.99% | 8.69% | 9.36% |
-| 3 | 13.25% | 7.36% | 8.81% | 10.26% | 11.70% | 13.13% | 14.56% | 15.98% |
+| 0 | 17.11% | 9.80% | 11.92% | 14.06% | 16.21% | 18.37% | 20.55% | 22.74% |
+| 1 | 15.45% | 8.35% | 10.05% | 11.75% | 13.44% | 15.12% | 16.80% | 18.46% |
+| 2 | 9.86% | 4.99% | 5.80% | 6.59% | 7.35% | 8.09% | 8.79% | 9.48% |
+| 3 | 13.06% | 7.27% | 8.70% | 10.12% | 11.54% | 12.95% | 14.35% | 15.74% |
 
 ## Out-of-sample Sharpe (the rule's risk-adjusted test)
 
 | phase | production | 0.40 | 0.50 | 0.60 | 0.70 | 0.80 | 0.90 | 1.00 |
 |---|---|---|---|---|---|---|---|---|
-| 0 | 1.630 | 1.675 | 1.623 | 1.589 | 1.565 | 1.546 | 1.532 | 1.521 |
-| 1 | 1.356 | 1.240 | 1.196 | 1.166 | 1.145 | 1.129 | 1.117 | 1.107 |
-| 2 | 0.915 | 0.765 | 0.720 | 0.689 | 0.668 | 0.651 | 0.638 | 0.628 |
-| 3 | 1.251 | 1.245 | 1.194 | 1.160 | 1.136 | 1.117 | 1.103 | 1.092 |
+| 0 | 1.603 | 1.653 | 1.602 | 1.567 | 1.543 | 1.525 | 1.511 | 1.499 |
+| 1 | 1.354 | 1.238 | 1.194 | 1.164 | 1.143 | 1.127 | 1.115 | 1.105 |
+| 2 | 0.924 | 0.772 | 0.726 | 0.696 | 0.674 | 0.658 | 0.645 | 0.635 |
+| 3 | 1.235 | 1.230 | 1.180 | 1.146 | 1.121 | 1.103 | 1.089 | 1.078 |
 
 ## Verdict (full window)
 
@@ -46,13 +46,13 @@ best fixed fraction: const_0.70 -- no worse than production in 3 of 4 phases (ne
 
 | fixed fraction | mean CAGR vs production | phases not worse |
 |---|---|---|
-| 0.40 | -2.49 pp | 0/4 |
-| 0.50 | -1.50 pp | 0/4 |
-| 0.60 | -0.54 pp | 1/4 |
+| 0.40 | -2.46 pp | 0/4 |
+| 0.50 | -1.48 pp | 0/4 |
+| 0.60 | -0.52 pp | 1/4 |
 | 0.70 | +0.42 pp | 3/4 |
 | 0.80 | +1.35 pp | 2/4 |
 | 0.90 | +2.27 pp | 0/4 |
-| 1.00 | +3.17 pp | 0/4 |
+| 1.00 | +3.16 pp | 0/4 |
 
 ## Verdict (adoption: full window AND out of sample)
 
@@ -62,13 +62,13 @@ best fixed fraction const_0.70: no worse than production in 3 of 4 phases on the
 
 | fixed fraction | full window not worse | out of sample not worse | mean OOS CAGR vs production |
 |---|---|---|---|
-| 0.40 | 0/4 | 0/4 | -6.33 pp |
-| 0.50 | 0/4 | 0/4 | -4.80 pp |
-| 0.60 | 1/4 | 0/4 | -3.28 pp |
-| 0.70 | 3/4 | 0/4 | -1.76 pp |
-| 0.80 | 2/4 | 0/4 | -0.25 pp |
-| 0.90 | 0/4 | 0/4 | +1.26 pp |
-| 1.00 | 0/4 | 0/4 | +2.75 pp |
+| 0.40 | 0/4 | 0/4 | -6.27 pp |
+| 0.50 | 0/4 | 0/4 | -4.75 pp |
+| 0.60 | 1/4 | 0/4 | -3.24 pp |
+| 0.70 | 3/4 | 0/4 | -1.74 pp |
+| 0.80 | 2/4 | 0/4 | -0.24 pp |
+| 0.90 | 0/4 | 0/4 | +1.25 pp |
+| 1.00 | 0/4 | 0/4 | +2.73 pp |
 
 This second reading is the face's own pre-stated standard applied, not a retuned threshold: the notes written before the first run demanded an out-of-sample test, and the first run is exactly the case it was written for (the full window says no worse, the out-of-sample window does not). Both verdicts are published; the full-window one keeps its v1.0 criteria.
 

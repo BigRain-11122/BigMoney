@@ -1,9 +1,9 @@
 {
  "artifact": "etf_book_positions",
- "asof": "2026-12-03",
- "ledger_bar": "2026-12-03",
- "ticket_bar": "2026-12-03",
- "ticket": "TICKET-2026-12-03.json",
+ "asof": "2026-12-04",
+ "ledger_bar": "2026-12-04",
+ "ticket_bar": "2026-12-04",
+ "ticket": "TICKET-2026-12-04.json",
  "sources": {
   "swap_stack": "results/etf_book_swap_stack.json",
   "ledger": "results/etf_book_positions/LEDGER.json"
@@ -14,52 +14,52 @@
  "unexplained": [],
  "unexplained_total_cny": 0,
  "unexplained_unpriced_rows": 0,
- "ledger_action": "kept",
+ "ledger_action": "updated",
  "ledger_row": {
-  "bar": "2026-12-03",
+  "bar": "2026-12-04",
   "kind": "execution",
-  "ticket": "TICKET-2026-12-03.json",
-  "k": 0.431155,
-  "risk_book_cny": 431155.4,
-  "cash_cny": 568844.6,
+  "ticket": "TICKET-2026-12-04.json",
+  "k": 0.431074,
+  "risk_book_cny": 431074.2,
+  "cash_cny": 568925.8,
   "holdings": [
    {
     "symbol": "159519",
-    "lots": 510,
-    "price": 1.69,
-    "amount_cny": 86190.0
+    "lots": 514,
+    "price": 1.677,
+    "amount_cny": 86197.8
    },
    {
     "symbol": "159655",
-    "lots": 441,
-    "price": 1.954,
-    "amount_cny": 86171.4
+    "lots": 448,
+    "price": 1.923,
+    "amount_cny": 86150.4
    },
    {
     "symbol": "510760",
-    "lots": 675,
-    "price": 1.278,
-    "amount_cny": 86265.0
+    "lots": 683,
+    "price": 1.263,
+    "amount_cny": 86262.9
    },
    {
     "symbol": "512040",
-    "lots": 726,
-    "price": 1.188,
-    "amount_cny": 86248.8
+    "lots": 729,
+    "price": 1.183,
+    "amount_cny": 86240.7
    },
    {
     "symbol": "513690",
-    "lots": 778,
-    "price": 1.109,
-    "amount_cny": 86280.2
+    "lots": 781,
+    "price": 1.104,
+    "amount_cny": 86222.4
    }
   ],
   "actions": [],
   "source_face": "results/etf_book_swap_stack.json"
  },
  "transition": {
-  "bar": "2026-12-03",
-  "from_bar": "2026-12-02",
+  "bar": "2026-12-04",
+  "from_bar": "2026-12-03",
   "actions": 0,
   "status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
   "vanished": [],
@@ -67,26 +67,31 @@
   "lots_changed": [
    {
     "symbol": "159519",
-    "expected_lots": 507,
-    "target_lots": 510
+    "expected_lots": 510,
+    "target_lots": 514
    },
    {
     "symbol": "159655",
-    "expected_lots": 447,
-    "target_lots": 441
+    "expected_lots": 441,
+    "target_lots": 448
    },
    {
     "symbol": "510760",
-    "expected_lots": 673,
-    "target_lots": 675
+    "expected_lots": 675,
+    "target_lots": 683
+   },
+   {
+    "symbol": "512040",
+    "expected_lots": 726,
+    "target_lots": 729
    },
    {
     "symbol": "513690",
-    "expected_lots": 776,
-    "target_lots": 778
+    "expected_lots": 778,
+    "target_lots": 781
    }
   ],
-  "cny_moved": 2156.8
+  "cny_moved": 3713.4
  },
  "account_row": {
   "bar": "2026-11-10",
@@ -139,29 +144,29 @@
   ]
  },
  "next_order_base": {
-  "bar": "2026-12-03",
+  "bar": "2026-12-04",
   "kind": "execution",
   "arrival": "declared",
   "arrival_actions": 0,
   "source": "execution_row",
-  "risk_book_cny": 431155.4,
-  "cash_cny": 568844.6,
+  "risk_book_cny": 431074.2,
+  "cash_cny": 568925.8,
   "holdings": 5,
-  "superseded_execution_bar": "2026-12-03"
+  "superseded_execution_bar": "2026-12-04"
  },
  "base_divergence": [],
  "base_divergence_total_cny": 0.0,
  "base_source": "entry_sheet",
  "entry_sheet_lots": {
-  "510760": 675,
-  "512040": 726,
-  "159655": 441,
-  "513690": 778,
-  "159519": 510
+  "510760": 683,
+  "512040": 729,
+  "159655": 448,
+  "513690": 781,
+  "159519": 514
  },
  "accrual": {
   "status": "NO_NEW_BAR",
-  "from_bar": "2026-12-03",
+  "from_bar": "2026-12-04",
   "rows": 0,
   "written": 0,
   "kept": 0,
@@ -170,60 +175,122 @@
   "last": null,
   "rows_detail": [],
   "panel_missing_symbols": [],
-  "repo_quotes": 3781,
-  "rate_latest_bar": "2026-12-03",
-  "rate_latest": 1.165,
-  "valued_upto_bar": "2026-12-03"
+  "repo_quotes": 3782,
+  "rate_latest_bar": "2026-12-04",
+  "rate_latest": 1.105,
+  "valued_upto_bar": "2026-12-04"
  },
  "accrual_rows": [],
  "settlement": {
-  "bar": "2026-12-03",
+  "bar": "2026-12-04",
   "priced": true,
-  "last_fully_priced_bar": "2026-12-03",
+  "last_fully_priced_bar": "2026-12-04",
   "missing_closes_on_bar": [],
   "blocked_bars_after_boundary": {},
   "ledger_bars_past_boundary": [],
   "reading": "every held leg printed a close on this bar"
  },
  "replay": {
-  "start_bar": "2026-11-05",
+  "start_bar": "2026-11-06",
   "bars": 20,
-  "legs_first_bar": 439481.4,
-  "legs_last_bar": 431155.4,
-  "legs_ret": -0.01894506,
-  "cash_interest_cny": 557.25,
+  "legs_first_bar": 445004.6,
+  "legs_last_bar": 431074.2,
+  "legs_ret": -0.03130395,
+  "cash_interest_cny": 556.09,
   "identity_delta_cny": 0.0,
   "identity_status": "PRICED_BAR",
   "identity_holds": true,
   "base_bar_missing_closes": [],
-  "base_bar_last_priced_day": "2026-12-03",
+  "base_bar_last_priced_day": "2026-12-04",
   "rf_missing_bars": 0,
   "stale_bars": 0
  },
  "engine_book": {
   "tail": {
    "source": "results/etf_book_order/ledger.jsonl",
-   "bar": "2026-12-03",
-   "nav_units": 1.45817008,
+   "bar": "2026-12-04",
+   "nav_units": 1.45233439,
    "k": 0.45663,
-   "rf": 3.589e-05
+   "rf": 3.192e-05
   },
   "divergence": {
-   "book_k": 0.431155,
+   "book_k": 0.431074,
    "engine_k": 0.45663,
    "book_nav_cny": 1000000.0,
-   "k_gap": 0.025475,
-   "notional_gap_cny": 25475.0
+   "k_gap": 0.025556,
+   "notional_gap_cny": 25556.0
   }
  },
  "restatements": {
-  "bar": "2026-12-03",
-  "count": 0,
-  "records": [],
+  "bar": "2026-12-04",
+  "count": 1,
+  "records": [
+   {
+    "bar": "2026-12-04",
+    "previous_written_ts": "2026-12-04T17:52:08+08:00",
+    "written_ts": "2026-12-04T19:44:34+08:00",
+    "before": {
+     "k": null,
+     "risk_book_cny": 427360.8,
+     "cash_cny": 568861.82,
+     "lots": {
+      "159519": 510,
+      "159655": 441,
+      "510760": 675,
+      "512040": 726,
+      "513690": 778
+     }
+    },
+    "after": {
+     "k": 0.431074,
+     "risk_book_cny": 431074.2,
+     "cash_cny": 568925.8,
+     "lots": {
+      "159519": 514,
+      "159655": 448,
+      "510760": 683,
+      "512040": 729,
+      "513690": 781
+     }
+    },
+    "delta": {
+     "k": null,
+     "risk_book_cny": 3713.4,
+     "cash_cny": 63.98
+    },
+    "lots_changed": [
+     {
+      "symbol": "159519",
+      "before": 510,
+      "after": 514
+     },
+     {
+      "symbol": "159655",
+      "before": 441,
+      "after": 448
+     },
+     {
+      "symbol": "510760",
+      "before": 675,
+      "after": 683
+     },
+     {
+      "symbol": "512040",
+      "before": 726,
+      "after": 729
+     },
+     {
+      "symbol": "513690",
+      "before": 778,
+      "after": 781
+     }
+    ]
+   }
+  ],
   "trail_starts_with_this_version": true,
-  "trail_covers_bar": null,
+  "trail_covers_bar": true,
   "page_block": {
-   "bar": "2026-12-03",
+   "bar": "2026-12-04",
    "same_bar": true,
    "lots": {
     "159519": 510,
@@ -232,13 +299,39 @@
     "512040": 726,
     "513690": 778
    },
-   "cash_cny": 568845.0
+   "cash_cny": 568862.0
   },
-  "page_vs_ledger_lots": [],
+  "page_vs_ledger_lots": [
+   {
+    "symbol": "159519",
+    "page_lots": 510,
+    "ledger_lots": 514
+   },
+   {
+    "symbol": "159655",
+    "page_lots": 441,
+    "ledger_lots": 448
+   },
+   {
+    "symbol": "510760",
+    "page_lots": 675,
+    "ledger_lots": 683
+   },
+   {
+    "symbol": "512040",
+    "page_lots": 726,
+    "ledger_lots": 729
+   },
+   {
+    "symbol": "513690",
+    "page_lots": 778,
+    "ledger_lots": 781
+   }
+  ],
   "page_vs_ledger_cash": {
-   "page": 568845.0,
-   "ledger": 568844.6,
-   "page_minus_ledger": 0.4
+   "page": 568862.0,
+   "ledger": 568925.8,
+   "page_minus_ledger": -63.8
   },
   "page_vs_ledger_agree": false
  },
@@ -265,16 +358,16 @@
   ]
  },
  "ticket_alignment": {
-  "episode_ticket": "TICKET-2026-12-03.json",
-  "episode_bar": "2026-12-03",
-  "latest_ticket": "TICKET-2026-12-03.json",
+  "episode_ticket": "TICKET-2026-12-04.json",
+  "episode_bar": "2026-12-04",
+  "latest_ticket": "TICKET-2026-12-04.json",
   "pinned_to_episode": true,
   "same_ticket": true,
   "reading": "本面按净额单面自己声明的那张票对账——两件事同一格，红绿才说得上"
  },
  "inputs_digest": {
-  "swap_stack": "f0e9cfac69b6a3586b10b6d2d6a56a7808fca1ad036eed4c4364f87dacbf421f",
-  "swap_units": "aa24f388dca7127b72957794e6bfd2f2a789cce84ed7b01ad27a8066bff7b8eb",
-  "ledger": "f8f5811411479d8d5c5cd87eacc4b55a7eddfc174bbdeb16e8c2b0e8595e176b"
+  "swap_stack": "e23763bdcb9394dc76016e6c0abb889ce3fcc83990b4678d06d3d1aaf7fb19e9",
+  "swap_units": "40ff27e4fdfb2464b0d68c5522412987fb2dcccdc8a8a7bdf57259acbc030eb5",
+  "ledger": "6205e33b306c7279100bc06b36573572fcf62cc57191a5fc7e2b2b2b817e9c46"
  }
 }

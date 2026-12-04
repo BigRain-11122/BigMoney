@@ -2,26 +2,26 @@
  "cross_face": {
   "capacity_summary": {
    "from_sessions": {
-    "median_cny": 4883938.62,
-    "worst_cny": 4012489.16
+    "median_cny": 2099226.84,
+    "worst_cny": 1828616.76
    },
    "from_summary": {
-    "median_cny": 4883938.62,
-    "worst_cny": 4012489.16
+    "median_cny": 2099226.84,
+    "worst_cny": 1828616.76
    },
    "status": "CROSS_FACE_MATCHES"
   },
   "open_capital": {
    "rows": {
     "IC": {
-     "notional_ruler_cny": 1301000.0,
-     "ratio_vol_over_notional": 0.902745,
-     "vol_ruler_first_rung_cny": 1174471.62
+     "notional_ruler_cny": 1314000.0,
+     "ratio_vol_over_notional": 0.901125,
+     "vol_ruler_first_rung_cny": 1184078.25
     },
     "IM": {
-     "notional_ruler_cny": 1246360.0,
-     "ratio_vol_over_notional": 0.937188,
-     "vol_ruler_first_rung_cny": 1168074.0
+     "notional_ruler_cny": 1258960.0,
+     "ratio_vol_over_notional": 0.930401,
+     "vol_ruler_first_rung_cny": 1171337.25
     }
    },
    "status": "DIFFERENT_RULER_NAMED",
@@ -29,51 +29,51 @@
   }
  },
  "equity_capacity": {
-  "best_cny": 9317245.39,
+  "best_cny": 2691075.2,
   "line_pct": 1.0,
-  "median_cny": 4883938.62,
+  "median_cny": 2099226.84,
   "n_sessions": 60,
   "names": [
-   "510760",
-   "510980",
-   "510210",
+   "515300",
    "512040",
-   "513500"
+   "513140",
+   "159207",
+   "515020"
   ],
-  "today_bar": "2026-12-02",
-  "today_cny": 4678791.78,
-  "worst_cny": 4012489.16
+  "today_bar": "2026-12-04",
+  "today_cny": 2691075.2,
+  "worst_cny": 1828616.76
  },
- "generated": "2026-12-02T22:33:25+0800",
+ "generated": "2026-12-04T20:16:37+0800",
  "inputs": {
   "capacity_edge": {
    "path": "results/etf_book_capacity_edge.json",
-   "sha256": "0a61e4d19e40096784b1652c852f39baf73a60ec603be3517063e6b949b8a48e"
+   "sha256": "589048c34de50ac8124f02b3a3b2f705657588b48af7457e3ea5eff53061bbd6"
   },
   "margin": {
    "path": "results/idx_fut_carry_margin.json",
-   "sha256": "3428e581015218c14970245983ebe11d52549c200ad099001f681a4d3a956e43"
+   "sha256": "2e5c105b8ceca7874e0c62a984d181bb1419291f09552305badb1fdcd418c098"
   },
   "open_capital": {
    "path": "results/idx_fut_carry_open_capital.json",
-   "sha256": "72c751ce37c7abe7364cbfc9f296f5d3aa79c07d60a1aad7fef2f5a6b9429fce"
+   "sha256": "5244bb769e43769381ce1ba1eb0c66cccffb79f93574db52fe94ec75997a153c"
   },
   "rent_by_component": {
    "path": "results/idx_fut_carry_rent_by_component.json",
-   "sha256": "dc3ca975fda16ea5d5adfd3f70d09ed804625908510acd765a186d4a93dbedb8"
+   "sha256": "de580e5da781fb299b5e290d9e8bd4d7a29002493791c77ecc1ce50318b8027c"
   }
  },
  "kind": "idx_fut_carry_rebudget_floor",
  "notionals": {
   "IC": {
-   "bar": "2026-12-02",
-   "close": 6505.0,
-   "notional_per_lot_cny": 1301000.0
+   "bar": "2026-12-03",
+   "close": 6570.0,
+   "notional_per_lot_cny": 1314000.0
   },
   "IM": {
-   "bar": "2026-12-02",
-   "close": 6231.8,
-   "notional_per_lot_cny": 1246360.0
+   "bar": "2026-12-03",
+   "close": 6294.8,
+   "notional_per_lot_cny": 1258960.0
   }
  },
  "question": "r2113 judged the equal-risk re-budget worth 0.208 of Sharpe on paper -- at what capital, if any, can those weights actually be held without breaching either end of the book: one whole futures lot, and the equity sleeve's own 1% ADV line?",
@@ -99,38 +99,38 @@
     "as_built": {
      "binding_leg": "IM_leg",
      "equity": {
-      "nav_where_at_line_median_cny": 11235193.51,
-      "nav_where_at_line_today_cny": 10763266.11,
-      "nav_where_at_line_worst_cny": 9230478.86,
-      "share_of_line_at_lens_nav_pct": 9.29086,
+      "nav_where_at_line_median_cny": 4829139.27,
+      "nav_where_at_line_today_cny": 6190649.18,
+      "nav_where_at_line_worst_cny": 4206617.81,
+      "share_of_line_at_lens_nav_pct": 16.153395,
       "weight_x_nav": 0.4347
      },
      "legs": {
       "IC_leg": {
        "lots_at_lens_nav": 0.0,
-       "notional_per_lot_cny": 1301000.0,
+       "notional_per_lot_cny": 1314000.0,
        "one_lot_floor_nav_cny": null,
        "product": "IC",
        "weight_x_nav": 0.0
       },
       "IM_leg": {
-       "lots_at_lens_nav": 0.872043,
-       "notional_per_lot_cny": 1246360.0,
-       "one_lot_floor_nav_cny": 1146731.93,
+       "lots_at_lens_nav": 0.863316,
+       "notional_per_lot_cny": 1258960.0,
+       "one_lot_floor_nav_cny": 1158324.75,
        "product": "IM",
        "weight_x_nav": 1.08688
       }
      },
      "verdict": "WINDOW_OPEN",
      "window": {
-      "equity_weight_that_would_fit_at_floor": 4.080109,
-      "floor_over_upper_today": 0.106541,
-      "lower_cny": 1146731.93,
+      "equity_weight_that_would_fit_at_floor": 2.323248,
+      "floor_over_upper_today": 0.187109,
+      "lower_cny": 1158324.75,
       "open_today": true,
-      "upper_median_cny": 11235193.51,
-      "upper_today_cny": 10763266.11,
-      "upper_worst_cny": 9230478.86,
-      "width_today_cny": 9616534.18
+      "upper_median_cny": 4829139.27,
+      "upper_today_cny": 6190649.18,
+      "upper_worst_cny": 4206617.81,
+      "width_today_cny": 5032324.44
      }
     }
    }
@@ -143,75 +143,75 @@
     "as_built": {
      "binding_leg": "IM_leg",
      "equity": {
-      "nav_where_at_line_median_cny": 11235193.51,
-      "nav_where_at_line_today_cny": 10763266.11,
-      "nav_where_at_line_worst_cny": 9230478.86,
-      "share_of_line_at_lens_nav_pct": 9.29086,
+      "nav_where_at_line_median_cny": 4829139.27,
+      "nav_where_at_line_today_cny": 6190649.18,
+      "nav_where_at_line_worst_cny": 4206617.81,
+      "share_of_line_at_lens_nav_pct": 16.153395,
       "weight_x_nav": 0.4347
      },
      "legs": {
       "IC_leg": {
-       "lots_at_lens_nav": 0.886856,
-       "notional_per_lot_cny": 1301000.0,
-       "one_lot_floor_nav_cny": 1127578.44,
+       "lots_at_lens_nav": 0.878082,
+       "notional_per_lot_cny": 1314000.0,
+       "one_lot_floor_nav_cny": 1138845.55,
        "product": "IC",
        "weight_x_nav": 1.1538
       },
       "IM_leg": {
-       "lots_at_lens_nav": 0.872043,
-       "notional_per_lot_cny": 1246360.0,
-       "one_lot_floor_nav_cny": 1146731.93,
+       "lots_at_lens_nav": 0.863316,
+       "notional_per_lot_cny": 1258960.0,
+       "one_lot_floor_nav_cny": 1158324.75,
        "product": "IM",
        "weight_x_nav": 1.08688
       }
      },
      "verdict": "WINDOW_OPEN",
      "window": {
-      "equity_weight_that_would_fit_at_floor": 4.080109,
-      "floor_over_upper_today": 0.106541,
-      "lower_cny": 1146731.93,
+      "equity_weight_that_would_fit_at_floor": 2.323248,
+      "floor_over_upper_today": 0.187109,
+      "lower_cny": 1158324.75,
       "open_today": true,
-      "upper_median_cny": 11235193.51,
-      "upper_today_cny": 10763266.11,
-      "upper_worst_cny": 9230478.86,
-      "width_today_cny": 9616534.18
+      "upper_median_cny": 4829139.27,
+      "upper_today_cny": 6190649.18,
+      "upper_worst_cny": 4206617.81,
+      "width_today_cny": 5032324.44
      }
     },
     "re_budget": {
      "binding_leg": "IM_leg",
      "equity": {
-      "nav_where_at_line_median_cny": 4883938.62,
-      "nav_where_at_line_today_cny": 4678791.78,
-      "nav_where_at_line_worst_cny": 4012489.16,
-      "share_of_line_at_lens_nav_pct": 21.373039,
+      "nav_where_at_line_median_cny": 2099226.84,
+      "nav_where_at_line_today_cny": 2691075.2,
+      "nav_where_at_line_worst_cny": 1828616.76,
+      "share_of_line_at_lens_nav_pct": 37.159868,
       "weight_x_nav": 1.0
      },
      "legs": {
       "IC_leg": {
-       "lots_at_lens_nav": 0.337676,
-       "notional_per_lot_cny": 1301000.0,
-       "one_lot_floor_nav_cny": 2961421.85,
+       "lots_at_lens_nav": 0.333451,
+       "notional_per_lot_cny": 1314000.0,
+       "one_lot_floor_nav_cny": 2998945.58,
        "product": "IC",
-       "weight_x_nav": 0.439316
+       "weight_x_nav": 0.438154
       },
       "IM_leg": {
-       "lots_at_lens_nav": 0.308891,
-       "notional_per_lot_cny": 1246360.0,
-       "one_lot_floor_nav_cny": 3237382.79,
+       "lots_at_lens_nav": 0.305284,
+       "notional_per_lot_cny": 1258960.0,
+       "one_lot_floor_nav_cny": 3275641.36,
        "product": "IM",
-       "weight_x_nav": 0.38499
+       "weight_x_nav": 0.38434
       }
      },
-     "verdict": "WINDOW_OPEN",
+     "verdict": "FLOOR_ABOVE_CAPACITY",
      "window": {
-      "equity_weight_that_would_fit_at_floor": 1.445239,
-      "floor_over_upper_today": 0.691927,
-      "lower_cny": 3237382.79,
-      "open_today": true,
-      "upper_median_cny": 4883938.62,
-      "upper_today_cny": 4678791.78,
-      "upper_worst_cny": 4012489.16,
-      "width_today_cny": 1441408.99
+      "equity_weight_that_would_fit_at_floor": 0.821541,
+      "floor_over_upper_today": 1.217224,
+      "lower_cny": 3275641.36,
+      "open_today": false,
+      "upper_median_cny": 2099226.84,
+      "upper_today_cny": 2691075.2,
+      "upper_worst_cny": 1828616.76,
+      "width_today_cny": -584566.16
      }
     }
    }
@@ -225,7 +225,7 @@
   "不印冲击成本：日线没有深度，本面停在「占成交额多少」这一端",
   "r2113 的夏普增益是历史分段的算术，不是对未来的承诺；本面只回答它能不能被持有"
  ],
- "sentence": "重配权重能放下：整手地板 3,237,383 元 <= 权益袖 1% ADV 线 4,678,792 元，窗口 [3,237,383, 4,678,792] 元（今日口径）。",
- "verdict": "WINDOW_OPEN",
+ "sentence": "在 r2113 判「重配会更好」的那一档上，重配权重没有任何资本能放下：两条期货腿的整手地板是 3,275,641 元（约束腿 IM_leg），而权益袖 1.000 倍在今天的 1% ADV 线上只容得下 2,691,075 元——下限是上限的 1.22 倍。作为对照，现在的权重在这条线上是开着的：[1,158,325, 6,190,649]（今日口径）。",
+ "verdict": "FLOOR_ABOVE_CAPACITY",
  "verdict_rung": "1/1"
 }

@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-04T08:07:17+0800",
+ "generated": "2026-12-04T18:01:08+0800",
  "script": "scripts/etf_book_volgate.py",
  "question": "does zoo #96's volume state machine improve the production book?",
- "evidence_cutoff": "2026-12-03",
+ "evidence_cutoff": "2026-12-04",
  "criteria": {
   "call": "does the volume state machine improve the production book it is gated on?",
   "passes": {
@@ -34,10 +34,10 @@
  },
  "book": {
   "cell": "n5_rebal20_vt0.08",
-  "panel_digest": "e21e03ea3ec8fb63",
+  "panel_digest": "88a32646bfc409ac",
   "flips_repaired": 169,
   "series_first": "2020-01-03",
-  "series_last": "2026-12-03",
+  "series_last": "2026-12-04",
   "published_cell": {
    "full": {
     "cagr": 0.1148,
@@ -57,7 +57,7 @@
     "cagr": 0.1923,
     "sharpe": 1.752,
     "maxdd": -0.1021,
-    "vol": 0.1079,
+    "vol": 0.1078,
     "years": 2.92
    },
    "turnover_per_decision": 1.069
@@ -78,10 +78,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2264,
+    "cagr": 0.2263,
     "sharpe": 1.432,
     "maxdd": -0.1577,
-    "vol": 0.1571,
+    "vol": 0.157,
     "years": 2.92
    },
    "turnover_per_decision": 1.512
@@ -89,15 +89,15 @@
  },
  "state": {
   "rule": "HMA(amount_sum,5)/HMA(amount_sum,100) vs 1.150 / 0.810874",
-  "bars": 1677,
+  "bars": 1678,
   "coverage": {
-   "min": 2098,
-   "median": 4857
+   "min": 793,
+   "median": 4858
   },
-  "risk_on_share": 0.385,
-  "last_bar": "2026-12-03",
+  "risk_on_share": 0.3847,
+  "last_bar": "2026-12-04",
   "last_state": 1,
-  "last_volume_index": 0.6779
+  "last_volume_index": 0.4288
  },
  "arms": {
   "control": {
@@ -119,20 +119,20 @@
     "cagr": 0.1923,
     "sharpe": 1.752,
     "maxdd": -0.1021,
-    "vol": 0.1079,
+    "vol": 0.1078,
     "years": 2.92
    },
    "exposure_share": 1.0,
    "switches": 0,
    "switches_per_year": 0.0,
-   "identity_max_abs_diff": 1.3322676295501878e-15
+   "identity_max_abs_diff": 1.7763568394002505e-15
   },
   "gate_long": {
    "full": {
-    "cagr": 0.016,
-    "sharpe": 0.276,
+    "cagr": 0.0158,
+    "sharpe": 0.274,
     "maxdd": -0.1856,
-    "vol": 0.0682,
+    "vol": 0.0681,
     "years": 6.92
    },
    "is": {
@@ -143,20 +143,20 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0514,
-    "sharpe": 0.703,
+    "cagr": 0.0509,
+    "sharpe": 0.698,
     "maxdd": -0.1014,
-    "vol": 0.0786,
+    "vol": 0.0785,
     "years": 2.92
    },
-   "exposure_share": 0.385,
-   "switches": 294,
-   "switches_per_year": 42.49
+   "exposure_share": 0.3847,
+   "switches": 296,
+   "switches_per_year": 42.77
   },
   "gate_mid": {
    "full": {
-    "cagr": 0.0087,
-    "sharpe": 0.163,
+    "cagr": 0.0086,
+    "sharpe": 0.162,
     "maxdd": -0.1465,
     "vol": 0.0702,
     "years": 6.92
@@ -169,22 +169,22 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0367,
-    "sharpe": 0.538,
+    "cagr": 0.0364,
+    "sharpe": 0.535,
     "maxdd": -0.1194,
-    "vol": 0.0749,
+    "vol": 0.0748,
     "years": 2.92
    },
-   "exposure_share": 0.385,
-   "switches": 294,
-   "switches_per_year": 42.49
+   "exposure_share": 0.3847,
+   "switches": 296,
+   "switches_per_year": 42.77
   },
   "gate_half": {
    "full": {
     "cagr": 0.0653,
-    "sharpe": 0.901,
+    "sharpe": 0.9,
     "maxdd": -0.0756,
-    "vol": 0.0764,
+    "vol": 0.0763,
     "years": 6.92
    },
    "is": {
@@ -195,20 +195,20 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1204,
-    "sharpe": 1.41,
+    "cagr": 0.1201,
+    "sharpe": 1.408,
     "maxdd": -0.0756,
     "vol": 0.0866,
     "years": 2.92
    },
-   "exposure_share": 0.385,
-   "switches": 294,
-   "switches_per_year": 42.49
+   "exposure_share": 0.3847,
+   "switches": 296,
+   "switches_per_year": 42.77
   },
   "gate_long_x": {
    "full": {
-    "cagr": 0.0029,
-    "sharpe": 0.078,
+    "cagr": 0.0027,
+    "sharpe": 0.075,
     "maxdd": -0.2322,
     "vol": 0.0683,
     "years": 6.92
@@ -221,20 +221,20 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0371,
-    "sharpe": 0.521,
+    "cagr": 0.0366,
+    "sharpe": 0.515,
     "maxdd": -0.11,
     "vol": 0.0787,
     "years": 2.92
    },
-   "exposure_share": 0.385,
-   "switches": 294,
-   "switches_per_year": 42.49
+   "exposure_share": 0.3847,
+   "switches": 296,
+   "switches_per_year": 42.77
   },
   "gate_long_base": {
    "full": {
-    "cagr": 0.049,
-    "sharpe": 0.51,
+    "cagr": 0.0488,
+    "sharpe": 0.509,
     "maxdd": -0.2304,
     "vol": 0.1092,
     "years": 6.92
@@ -247,35 +247,35 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0718,
-    "sharpe": 0.683,
+    "cagr": 0.0714,
+    "sharpe": 0.679,
     "maxdd": -0.1435,
-    "vol": 0.1156,
+    "vol": 0.1155,
     "years": 2.92
    },
-   "exposure_share": 0.385,
-   "switches": 294,
-   "switches_per_year": 42.49
+   "exposure_share": 0.3847,
+   "switches": 296,
+   "switches_per_year": 42.77
   }
  },
  "excess_pp": {
-  "gate_long": -9.88,
-  "gate_mid": -10.61,
+  "gate_long": -9.9,
+  "gate_mid": -10.62,
   "gate_half": -4.95,
-  "gate_long_x": -11.19,
-  "gate_long_base": -6.58
+  "gate_long_x": -11.21,
+  "gate_long_base": -6.6
  },
  "null": {
   "draws": 200,
-  "mean_pp": -11.512,
-  "p95_pp": -8.749,
-  "p_value": 0.2
+  "mean_pp": -11.501,
+  "p95_pp": -8.788,
+  "p_value": 0.165
  },
  "null_mirror": {
   "draws": 200,
-  "mean_pp": -8.924,
-  "p95_pp": -5.63,
-  "p_value": 0.805
+  "mean_pp": -8.992,
+  "p95_pp": -5.97,
+  "p_value": 0.83
  },
  "deviations": [
   "the gated arm keeps paying the book's internal turnover while flat (the engine's curve already carries it), so every gated reading here is a floor",
@@ -284,10 +284,10 @@
  ],
  "verdict": "REFUSE_AS_OVERLAY",
  "verdict_reasons": [
-  "gated CAGR -9.88pp/yr is not above the book",
-  "phase null p=0.2 does not beat 5%",
+  "gated CAGR -9.90pp/yr is not above the book",
+  "phase null p=0.165 does not beat 5%",
   "gated max drawdown -18.56% is worse than the book's -10.21%",
-  "at 13.041bp per side the gate gives the excess back (-11.19pp/yr)"
+  "at 13.041bp per side the gate gives the excess back (-11.21pp/yr)"
  ],
- "elapsed_sec": 98.6
+ "elapsed_sec": 143.7
 }

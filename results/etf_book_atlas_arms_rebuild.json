@@ -1,39 +1,55 @@
 {
- "group": "buffer",
+ "mode": "refresh",
+ "group": "all",
  "arms": [
+  "base",
   "buffer_k02",
   "buffer_k05",
   "buffer_k10",
   "buffer_k20",
-  "buffer_k40"
+  "buffer_k40",
+  "cost0",
+  "cost05",
+  "cost20",
+  "cost40",
+  "buffer_k05_cost20"
  ],
- "faces": [
-  "results/etf_book_phase_atlas_buffer_k02.json",
-  "results/etf_book_phase_atlas_buffer_k05.json",
-  "results/etf_book_phase_atlas_buffer_k10.json",
-  "results/etf_book_phase_atlas_buffer_k20.json",
-  "results/etf_book_phase_atlas_buffer_k40.json"
+ "period": "refresh",
+ "rebuilt": [
+  "base",
+  "buffer_k02",
+  "buffer_k05"
  ],
+ "left": [
+  "buffer_k10",
+  "buffer_k20",
+  "buffer_k40",
+  "cost0",
+  "cost05",
+  "cost20",
+  "cost40",
+  "buffer_k05_cost20"
+ ],
+ "status": "PARTIAL",
+ "verdict": "SPLIT_WORLDS",
+ "detail": "PARTIAL",
+ "generated": "2026-12-04T18:51:51+0800",
+ "elapsed_sec": 1001.5,
+ "audit_publish_rc": 0,
+ "audit_check_rc": 2,
  "panel": {
   "stamped": {
-   "results/etf_book_phase_atlas_buffer_k02.json": "0da5db6fb52db845",
-   "results/etf_book_phase_atlas_buffer_k05.json": "0da5db6fb52db845",
-   "results/etf_book_phase_atlas_buffer_k10.json": "0da5db6fb52db845",
-   "results/etf_book_phase_atlas_buffer_k20.json": "0da5db6fb52db845",
-   "results/etf_book_phase_atlas_buffer_k40.json": "0da5db6fb52db845"
-  },
-  "unstamped": [],
-  "absent": []
- },
- "verdict": "ONE_WORLD",
- "detail": "all 5 faces priced 0da5db6fb52db845",
- "generated": "2026-12-03T09:15:20+0800",
- "audit_publish_rc": null,
- "audit_check_rc": 1,
- "audit_steps": [
-  "--check"
- ],
- "success": true,
- "stamp_law": "every face in a rebuilt group must price one panel (r1179)",
- "publish_law": "the `all` unit also republishes the arms face and then checks it (r1181): a rebuilt family behind a stale comparison face is still unread"
+   "base/results/etf_book_phase_atlas.json": "88a32646bfc409ac",
+   "buffer_k02/results/etf_book_phase_atlas_buffer_k02.json": "88a32646bfc409ac",
+   "buffer_k05/results/etf_book_phase_atlas_buffer_k05.json": "88a32646bfc409ac",
+   "buffer_k10/results/etf_book_phase_atlas_buffer_k10.json": "0da5db6fb52db845",
+   "buffer_k20/results/etf_book_phase_atlas_buffer_k20.json": "0da5db6fb52db845",
+   "buffer_k40/results/etf_book_phase_atlas_buffer_k40.json": "0da5db6fb52db845",
+   "cost0/results/etf_book_phase_atlas_cost0.json": "0da5db6fb52db845",
+   "cost05/results/etf_book_phase_atlas_cost05.json": "0da5db6fb52db845",
+   "cost20/results/etf_book_phase_atlas_cost20.json": "0da5db6fb52db845",
+   "cost40/results/etf_book_phase_atlas_cost40.json": "0da5db6fb52db845",
+   "buffer_k05_cost20/results/etf_book_phase_atlas_buffer_k05_cost20.json": "0da5db6fb52db845"
+  }
+ }
 }

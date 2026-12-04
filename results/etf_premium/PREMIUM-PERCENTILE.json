@@ -6,11 +6,13 @@
  "panel": {
   "ticket_session": "2026-12-03",
   "read_from_field": "base_bar",
-  "price_panel_last": "2026-12-03",
-  "state": "SAME_SESSION",
-  "bars_beyond_session": 0,
-  "bars_beyond": [],
-  "note": "the price panel ends on the ticket's own session (2026-12-03); every bar the panel holds is in this reading"
+  "price_panel_last": "2026-12-04",
+  "state": "PANEL_AHEAD",
+  "bars_beyond_session": 1,
+  "bars_beyond": [
+   "2026-12-04"
+  ],
+  "note": "the price panel has walked past the ticket's session by 1 bar(s) (2026-12-04); this reading stops at 2026-12-03 and those bars are not in it"
  },
  "ticket": {
   "path": "results\\etf_book_order\\TICKET-2026-12-03.json",
@@ -210,10 +212,10 @@
     }
    ],
    "lag_spread_pp": 1.9330666717094047,
-   "panel_last_date": "2026-12-03",
+   "panel_last_date": "2026-12-04",
    "price_session": "2026-12-03",
-   "session_state": "SAME_SESSION",
-   "bars_beyond_session": 0,
+   "session_state": "PANEL_AHEAD",
+   "bars_beyond_session": 1,
    "revert_to_median_cny": 255.68760967206202
   },
   {
@@ -392,10 +394,10 @@
     }
    ],
    "lag_spread_pp": 0.9410383821319868,
-   "panel_last_date": "2026-12-03",
+   "panel_last_date": "2026-12-04",
    "price_session": "2026-12-03",
-   "session_state": "SAME_SESSION",
-   "bars_beyond_session": 0,
+   "session_state": "PANEL_AHEAD",
+   "bars_beyond_session": 1,
    "revert_to_median_cny": -500.233855710782
   },
   {
@@ -575,10 +577,10 @@
     }
    ],
    "lag_spread_pp": 2.3694262332904383,
-   "panel_last_date": "2026-12-03",
+   "panel_last_date": "2026-12-04",
    "price_session": "2026-12-03",
-   "session_state": "SAME_SESSION",
-   "bars_beyond_session": 0,
+   "session_state": "PANEL_AHEAD",
+   "bars_beyond_session": 1,
    "revert_to_median_cny": 6649.36081037626
   },
   {
@@ -758,10 +760,10 @@
     }
    ],
    "lag_spread_pp": 1.5943067833836477,
-   "panel_last_date": "2026-12-03",
+   "panel_last_date": "2026-12-04",
    "price_session": "2026-12-03",
-   "session_state": "SAME_SESSION",
-   "bars_beyond_session": 0,
+   "session_state": "PANEL_AHEAD",
+   "bars_beyond_session": 1,
    "revert_to_median_cny": -1943.52320022497
   },
   {
@@ -940,10 +942,10 @@
     }
    ],
    "lag_spread_pp": 1.439068968359558,
-   "panel_last_date": "2026-12-03",
+   "panel_last_date": "2026-12-04",
    "price_session": "2026-12-03",
-   "session_state": "SAME_SESSION",
-   "bars_beyond_session": 0,
+   "session_state": "PANEL_AHEAD",
+   "bars_beyond_session": 1,
    "revert_to_median_cny": -2030.9527434282006
   }
  ],
@@ -958,7 +960,7 @@
   "n_gap_excluded_total": 29,
   "n_sessions_total": 6561,
   "rulers_disagree": [],
-  "sentence": "159655(UPPER_TAIL, 第99%)；若这些腿各自回到自己的中位溢价，这张单值 ￥2430；把 29 个「净值戳沿用上一日数字、分母当天不可能动」的会话剔掉后，没有一只腿的判词改变"
+  "sentence": "159655(UPPER_TAIL, 第99%)；若这些腿各自回到自己的中位溢价，这张单值 ￥2430；把 29 个「净值戳沿用上一日数字、分母当天不可能动」的会话剔掉后，没有一只腿的判词改变；价格面板已经走到 2026-12-04，本页只读这张单的 2026-12-03 那一场（多出的 1 根不进这个读数）"
  },
  "gate": {
   "ok": true,

@@ -1,18 +1,18 @@
 # The size the permission refuses vs the size the desk orders
 
 - 判定：**ORDER_WITHIN_PERMISSION**
-- 决策日：2026-12-09 ｜ 票据：TICKET-2026-12-03.json ｜ 证据截止：2026-12-03
+- 决策日：2026-12-09 ｜ 票据：TICKET-2026-12-04.json ｜ 证据截止：2026-12-04
 
 ## 一句话
 
-the ticket orders k=0.431646 (CNY 431,155) and the permission allows 0.431646 (CNY 431,155): no cut is owed on 2026-12-09
+the ticket orders k=0.431646 (CNY 431,074) and the permission allows 0.431646 (CNY 431,074): no cut is owed on 2026-12-09
 
 ## 两侧的数
 
 | 读数 | k | 风险腿金额 CNY |
 |---|---|---|
-| 票据将下单 | 0.431646 | 431,155 |
-| 权限允许 | 0.431646 | 431,155 |
+| 票据将下单 | 0.431646 | 431,074 |
+| 权限允许 | 0.431646 | 431,074 |
 | 差额 | 0.000000（0.00pp） | 0 |
 
 ## 逐腿削减（）
@@ -25,7 +25,7 @@ the ticket orders k=0.431646 (CNY 431,155) and the permission allows 0.431646 (C
 ## 削减的代价
 
 - 交易成本（8bp 单边 × 卖出额）：CNY 0.00
-- 释放现金的回购收益：年化 CNY 0.00（GC001 1.31%，2026-12-02 收盘）
+- 释放现金的回购收益：年化 CNY 0.00（GC001 1.105%，2026-12-04 收盘）
 - 若风险腿维持 book_realized 的已实现年化：少赚 CNY 0/年
 - 若风险腿维持 same_beta_benchmark 的已实现年化：少赚 CNY 0/年
 - give-up is the sleeve's own realized CAGR minus the observed repo rate on the trimmed amount: an ex-post reading, not a forecast, and it is the price of obeying a gate that failed on concentration, not a return estimate

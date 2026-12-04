@@ -1,21 +1,21 @@
 # Y4 denominator shape — is the yearly-concentration line scale-free?
 
 * face: `results/etf_book_y4_denominator.json` · script: `scripts/etf_book_y4_denominator.py`
-* evidence cutoff: **2026-12-03** · arm: `nobond_vt08_adopted` · starts: 40 · line: 0.70
-* generated: 2026-12-03T23:17:44
+* evidence cutoff: **2026-12-04** · arm: `nobond_vt08_adopted` · starts: 40 · line: 0.70
+* generated: 2026-12-04T17:44:21
 
 <!-- y4-denominator:begin -->
 | denominator | phases above the line | share on one side | 95% band | median | IQR | range |
 |---|---|---|---|---|---|---|
-| `published` | 35/40 | 0.8750 | 0.74..0.95 | 0.7856 | 0.0790 | 1.1611 |
+| `published` | 35/40 | 0.8750 | 0.74..0.95 | 0.7860 | 0.0780 | 1.1636 |
 | `full_years_only` | 38/40 | 0.9500 | 0.83..0.99 | 0.8609 | 0.1232 | 0.5395 |
-| `positive_years_sum` | 22/40 | 0.5500 | 0.40..0.69 | 0.7040 | 0.0670 | 0.2093 |
+| `positive_years_sum` | 22/40 | 0.5500 | 0.40..0.69 | 0.7038 | 0.0670 | 0.2074 |
 
 | denominator | range ratio 40/5 | IQR ratio 40/5 | IQR holds |
 |---|---|---|---|
-| `published` | 10.103 | 3.457 | no |
+| `published` | 10.236 | 3.701 | no |
 | `full_years_only` | 2.247 | 1.357 | yes |
-| `positive_years_sum` | 2.300 | 5.819 | no |
+| `positive_years_sum` | 2.280 | 5.819 | no |
 <!-- y4-denominator:end -->
 
 ## What the denominators are
@@ -30,7 +30,7 @@ None of the three re-selects a book, re-tunes a rule or re-prices a cost. The pi
 
 the published denominator puts the 40 phases on one side while positive_years_sum do not; the agreement is therefore a property of the denominator, and r2392 already showed that denominator contains the phase's own return.
 
-Direction of the alternatives against the published reading: **ALTERNATIVES_DISAGREE_ON_DIRECTION** (median shift full_years_only +0.0753, positive_years_sum -0.0816).
+Direction of the alternatives against the published reading: **ALTERNATIVES_DISAGREE_ON_DIRECTION** (median shift full_years_only +0.0748, positive_years_sum -0.0822).
 
 ## Depth
 
@@ -46,4 +46,4 @@ r2392 showed the range grows with depth by construction. Here the same test is r
 
 ## Sentence
 
-40 weekly starts of nobond_vt08_adopted, one book and one cost model, three denominators: published crosses above the line 35/40 (95% band 0.74..0.95, median 0.7856); full_years_only crosses above the line 38/40 (95% band 0.83..0.99, median 0.8609); positive_years_sum crosses above the line 22/40 (95% band 0.40..0.69, median 0.7040). The published denominator does not straddle (35 of 40 phases above the frozen line 0.70); every phase reproduces results/etf_book_phase_depth.json. Median shift vs published: full_years_only +0.0753, positive_years_sum -0.0816. Verdict GATE_ANSWER_DOES_NOT_SURVIVE_THE_DENOMINATOR -- the published denominator puts the 40 phases on one side while positive_years_sum do not; the agreement is therefore a property of the denominator, and r2392 already showed that denominator contains the phase's own return. Depth is the other axis: IQR_HOLDS_ONLY_ON_FULL_YEARS_ONLY.
+40 weekly starts of nobond_vt08_adopted, one book and one cost model, three denominators: published crosses above the line 35/40 (95% band 0.74..0.95, median 0.7860); full_years_only crosses above the line 38/40 (95% band 0.83..0.99, median 0.8609); positive_years_sum crosses above the line 22/40 (95% band 0.40..0.69, median 0.7038). The published denominator does not straddle (35 of 40 phases above the frozen line 0.70); every phase reproduces results/etf_book_phase_depth.json. Median shift vs published: full_years_only +0.0748, positive_years_sum -0.0822. Verdict GATE_ANSWER_DOES_NOT_SURVIVE_THE_DENOMINATOR -- the published denominator puts the 40 phases on one side while positive_years_sum do not; the agreement is therefore a property of the denominator, and r2392 already showed that denominator contains the phase's own return. Depth is the other axis: IQR_HOLDS_ONLY_ON_FULL_YEARS_ONLY.
