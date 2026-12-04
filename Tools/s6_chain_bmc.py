@@ -3422,6 +3422,13 @@ LEGS = [
     ("etf_book_cost_depth_year",
      ["python", "scripts/etf_book_cost_depth_year.py", "check"],
      ["python", "scripts/etf_book_cost_depth_year.py", "run"]),
+    # r2470: the audit says 24 sections read a bar newer than the page's ticket bar; this face
+    # puts a scale on that confusion -- under each ahead section, how far does the same field
+    # move in one book day (12-02 -> 12-03 published deltas; the 12-03 -> 12-04 move has no
+    # ticket and is never estimated). Two published files, no network, no calendar; <.5s.
+    ("etf_book_ahead_day_weight",
+     ["python", "scripts/etf_book_ahead_day_weight.py", "check"],
+     ["python", "scripts/etf_book_ahead_day_weight.py", "run"]),
 ]
 
 

@@ -6705,3 +6705,23 @@ egister_watchdog_task **S4U 翻转仍被拒（需提权）→ 留默认 principa
 - **送达自证（r2468 收尾）**：commit fa5e48640 push rc0（9047f10751..ffa5e48640）；fetch 后 origin/main...HEAD = 0 0；git ls-tree origin/main 含 scripts/etf_book_cost_depth_year.py 与 qa/cost-depth-year-r2468.md → **本地未达 origin commit 数=0**。
 2026-12-04 17:5x | 2469 | CEO 页定日收敛第一步：先修冒烟红腿 etf_book_day_delta（STALE: LIVE-BOOK json 动过，重 derive 后 check rc0），再把四面从 12-02 推到新 bar（floor_provenance 12-03、vt_ladder/vt_phases/cost_tape 12-04）；关键动作=页面 rebuild（同定价日原地重渲染，页仍算 12-03 结算日）：behind 节 11->7、unguarded 0、ahead 12->24——读数证明页面混合的主因已从「落后的节」翻到「读 12-04 未结算决策 bar 的节」，不是页面写错 | 证据: smoke_reuse_probe SMOKE_FINISHED 835 腿 1 红->已重 derive 转绿（day_delta check rc0）、live_book_section_bars run rc0（off 11->7/ahead 24/by_design 1(为 width_fit ticket_row)/unknown 7）、页 rebuild rc0 52s 写入 docs/live_book/LIVE-BOOK-20261203.md（order 5 names, book 431155, cash 568845, next rebalance 2026-12-09）| 竞争探针 rc0 CLEAN（单宿主）、孤儿面 1（media 域 mv_loop.py 父死跨域不擅杀）、决策水位 79e3083b 未变、订单 unacked=0 | 链 2466 --all 在飞（前窗遗留 pid 60392，118/469 腿，mean 35.3s/leg）本轮不重跑不代烧 | 下轮: 让 ahead 24 节在页面自带「读的是 12-04 决策 bar 不是结算日」标注（ahead 桶加句子/生产者按 min(tail,settled) 定价）| 本地未达 origin commit 数=本轮 commit 后自证
 
+
+## r2470 — 2026-12-04T18:0x+08:00 bm-c
+
+> 水位：绿（lane=healthy·`watermark_red.json` red=false）；**孤儿面=1 已收编**（media 域 `Tools\selfmedia\mv_loop.py` pid 88520，父进程死 + 无隐藏宿主祖先 + 20s CPU 停滞 + 存活 363min，`orphan_face_probe kill` 击杀成功）；竞争探针 **rc0 CLEAN**（单宿主，peer 链进程不算写者）。
+
+- **当前活**：把 r2469 留在指针里的「24 节读的是更新的 bar」变成**读者能用的量级**——一个账面日里，这些节各自动多少钱。
+- **最近实物**：
+`results/etf_book_ahead_day_weight.json`（判词 **AHEAD_DAY_HAS_WEIGHT**：24 节 / 18 节动过 / 5 节量到零 / 1 节不可比，cutoff 2026-12-03）+ `scripts/etf_book_ahead_day_weight.py`（selftest **9 legs**，run/check 双模式）+ `Tools/s6_chain_bmc.py` 新腿 `etf_book_ahead_day_weight`（**0.1s rc0**）+ `research/ETF-BOOK-AHEAD-DAY-WEIGHT.md` + `qa/ahead-day-weight-r2470.md`（2026-12-04T18:00+08:00）。
+- **读数（12-02→12-03 两页逐叶比较·共享 29,375 叶）**：带钱的 ahead 节只有四个手数量级——`futures_ladder` 一手名义额 **−25,200 元/日**（不是这本书的钱）、`cash_ladder` 隔夜档 **−1,420**、`cash_handshake`/`cash_yield` 各 **−1,164**、`capital` 舍入残差 **−134**；其余 14 个 MOVED 节没有钱的叶子，一个账面日移动在比例级（最大 `causal_rebuild` −20.5、`gap` −11.6、`roster_audit` +180 计数）。**五节混得起是真的零**：`card_days`/`fill`/`live_quote`/`supply_capacity`/`vt_ladder` 每个叶子逐位相等（不是没测）；`cost_depth_year` = `NOT_COMPARABLE`（r2468 才建面，没有 12-02 孪生页，不拿零冒充）。
+- **方法硬约束（面内写死）**：**不估 12-03→12-04**——那一根没有票面；量的是「同一批字段一个账面日动多少」的量级参照。三态 `MOVED / ALL_IDENTICAL / NOT_COMPARABLE` 分开，正是为了不把「没动」和「量不了」印成同一个数。
+- **验收**：面 selftest **9 legs PASS**；`run` rc0 写面；`check` **OK re-derives**（连跑两次）；链自检 **19/19 PASS**；新腿 `--only` **0.1s rc0**。
+- **写面自捕两枚（已修留痕）**：①首版钱按 `endswith("_cny")` 认，把 `/cash_ladder/tenors/1/annual_cny_spot` 归到非钱桶 → 「最大非钱移动」印出 **−1,420 元** 这种自相矛盾读法；改 `_cny` 词元 + 控制腿钉死。②自检分母手写，加第 9 腿后首跑印 `9/8 PASS` → 去掉手写分母。
+- **S0/S0.5**：machine=bm-c（`fleet/machine.json`）；集团 `docs/decisions.md` 水位 **79e3083b…/250,586B 字节级未变**（`git cat-file blob` 直落，未走 PS 字符串往返）→ 零新决策；`fleet/orders` **119 件 / ack 全含 → unacked=[]**。
+- **S1**：`smoke_reuse_probe` 判 **SMOKE_FINISHED**（835 腿 / 834 过 / 1 红 `etf_book_day_delta`，r2469 已重 derive 转绿）→ 按 r2411 律采信摘要，未起第二张。
+- **S6**：2466 链**仍在飞**（pid 60392，`s6_chain_resume status` = IN_FLIGHT **142/469**，mean 40.9s/腿，约余 222min）→ 不并行重跑其余腿；本轮只加新腿并单腿实跑。`attrition_ledger_guard` **CLEAN**（4 账本、3 处历史缩行 healed）。
+- **S7**：`register_loop_task` 幂等 no-op（pin=0，首火 18:00）；`register_watchdog_task` **S4U 翻转仍被拒（拒绝访问，需提权）→ 留在默认 principal，如实记回归面**；pre-commit / pre-push 两爪与正本 **逐字一致**（sha 304b8fba / bf44b739）；`fleet/inbox` 无未读件。
+- **未做（如实）**：① 本面读数**未印到 CEO 页**（`etf_book_ceo_page.py` 是共享面且在飞链有页面腿，下轮干净窗接）；② 未新增 smoke 腿登记（`smoke_test.py` 共享面）；③ 页面 behind 7 节（width_fit 停 11-11 等）仍是既有 red，本轮未动。
+- **下个里程碑（≤48h）**：① 把「一手名义额 −2.52 万/日」这一格印到 CEO 页 `futures_ladder` 节里（它是全表唯一四位数、也最容易被误当成本书的钱）；② 给五个 `ALL_IDENTICAL` 节在页上摘掉「不要相减」的泛警告，只对真有量级的节保留——警告按量级分档，而不是一律。
+
+2026-12-04 18:00 | 2470 | 把「24 节读的是更新的 bar」量成钱：12-02→12-03 逐叶比较（29,375 共享叶）·18 节动过/5 节逐位相等/1 节不可比·带钱的只有四节（futures_ladder 一手名义额 −25,200、cash_ladder −1,420、cash_handshake/cash_yield −1,164、capital −134）·其余 14 节是比例级（causal_rebuild −20.5/gap −11.6）| 证据: 面 selftest 9 legs PASS、run rc0、check 两次 OK re-derives、链 19/19 PASS、新腿 0.1s rc0、research/ETF-BOOK-AHEAD-DAY-WEIGHT.md、qa/ahead-day-weight-r2470.md | 竞争探针 rc0 CLEAN（单宿主）、孤儿面 1（media mv_loop pid 88520 父死 6h → 已 kill）、attrition CLEAN、订单 unacked=0、决策水位 79e3083b 未变、两爪逐字一致、watchdog S4U 翻转仍被拒（需提权，记回归面）| 2466 链在飞 142/469 本窗未重跑 | 未做: 未印 CEO 页、未登记 smoke 腿、behind 7 节未动 | 下轮: 把一手名义额那格印进 futures_ladder 节 + 按量级给「不要相减」分档
