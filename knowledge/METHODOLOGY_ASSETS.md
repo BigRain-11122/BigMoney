@@ -18681,3 +18681,18 @@ ext_decision_bars 从自己的决策 bar 2026-12-03 数 4 根。两个数都对�
   share 为 null，step 也必须 null，禁被读成 0）。
 - How：一旦某个数被写进轮报/页面/汇报，先问「哪个脚本能重算它」；答不出=它是散文，应搬进面。
   搬家时一并钉「null ≠ 0」的腿——薄年与负毛利年是 null 最容易被读成零的地方。
+
+- 判例（r2473 bm-c）·「同一批红要能自己分出'别处正在动我'与'我真坏'」：r2472 的冒烟在 S6 链在飞时收下
+  35 条红，其中绝大多数尾巴是 `STALE ... moved`——面在链手里被重刷，读取者拿到的是一张已经过期的读数。
+  人眼每轮重读这 35 行既不涨知识也不收敛（r1861 第三态只覆盖了少数跨面对账腿，合约腿仍是 exit≠0 即红）。
+  正法=`Tools/smoke_red_triage.py`：读 `logs/smoke_legs.json`，先按 detail 把红分档（STALE_MOVED /
+  PARITY / CONTRACT / OTHER），再从 `smoke_test.py` 源码解析出 354 条合约腿的 `(script, args)`，对
+  STALE_MOVED / PARITY 档**当场重跑一次**——rc0 判 `HEALED_SINCE`，仍非零判 `STILL_RED`，没有 argv 的
+  内联腿诚实记 `UNKNOWN`。判据是「再问一次它还红不红」，不是新阈值。
+- 实测（r2473）：839 腿 / 35 红 → STALE_MOVED 13、OTHER 16、PARITY 6；重跑后 HEALED_SINCE 2、
+  STILL_RED 12、UNKNOWN 13。两个实锚：`etf_book_cash_roll_today --check` 冒烟时 exit=1、5 分钟后重跑
+  `ok=true`；`etf_book_wrapper_year_gate --check` 冒烟时 exit=3 却印「15/15 PASS」、重跑 17 PASS rc0。
+  真正需要人动手的只剩一条（`etf_book_k_grid` 身份臂 gap -0.17pp，band_ruler 与票不同 bar）。
+- How：任何「每轮都会红一批」的守卫，先问「这批量里有多少是别人正在改我」——答得出就把它做成可重跑的
+  分诊，别再做成一张需要人眼重读的清单；分诊只新增 `HEALED_SINCE` 这一信息，**不改 pass/fail 口径**
+  （放宽会把「未验证」读成「干净」，r1135）。
