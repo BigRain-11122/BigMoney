@@ -255,7 +255,7 @@ def build():
 
     criteria = {"min_years": MIN_YEARS, "min_neg_years": MIN_NEG_YEARS,
                 "max_t": MIN_T, "max_p": MAX_P, "min_net_pp": MIN_NET_PP,
-                "cost_round_trip_bp": COST_ROUND_TRIP * 1e4,
+                "cost_round_trip_bp": round(COST_ROUND_TRIP * 1e4, 4),
                 "applies_to": "causal top-%d by trailing %d-session ADV, Thursday night only" % (K, ADV_WIN)}
     verdict = "GO" if verdict_from(read, criteria) else "NO_EDGE"
 
