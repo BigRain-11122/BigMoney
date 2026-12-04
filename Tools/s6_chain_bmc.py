@@ -3388,6 +3388,15 @@ LEGS = [
     ("etf_top200_tick_floor",
      ["python", "scripts/etf_top200_tick_floor.py", "check"],
      ["python", "scripts/etf_top200_tick_floor.py", "run"]),
+    # r2461: the floor above bucketed names by ABSOLUTE price (0.8/1.2/2.0... CNY), edges picked off
+    # the read (its own prereg §6). This leg re-buckets the same book by GRID WIDTH: one 0.001 tick
+    # is 0.001/price, so "one step <= X bp" is a rule a person can write. Splitting the 2.0-3.0 CNY
+    # band (one step 3.33-5 bp) into [3,4) and [4,6) bands drops the best one-tick net from +2.22 to
+    # +1.61 pp -- under the +2.0 gate on every band -> CLOSE_LINE_NO_REACHABLE_GRID. The parent's
+    # pass was a bucket-edge artifact, not an edge. ~20s full rebuild.
+    ("etf_top200_grid_rule",
+     ["python", "scripts/etf_top200_grid_rule.py", "check"],
+     ["python", "scripts/etf_top200_grid_rule.py", "run"]),
 ]
 
 

@@ -6578,3 +6578,24 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 - **未做（如实）**：全量 465 腿链未跑（本轮只跑新腿 + 单腿）；冲击成本仍按 1.0 bp/边常数；逐名 tick 只用最近 250 根日线，除权改价未逐名核查。
 
 2026-12-04 12:28 | 2460 | 用报价栅格（0.001 元一格）给 top-200 书定成本地板：全书一格 8.76bp → 往返 10.76bp > gross 7.66bp，一档就亏；逐桶显示「能做的没边际、有边际的做不起」；2–3 元带仅一档下 +2.22pp 且自身统计不过门（t −2.82 / perm p 0.218）→ 判 OPEN_IN_BUCKET 并降级为假设 | 证据: selftest 16/16、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0（18.9s）、dualrun streak 37、attrition CLEAN、冒烟 1 红已重 derive rc0 | 下轮: 用「一格≤4bp」的无名规则冻结 1/2/3 档价差重判该带 + 链续跑 | 本地未达 origin commit 数=本轮 commit 后自证
+
+## r2461 — 2026-12-04 12:5x bm-c
+
+- **当前活**：把 top-200 周四夜的成本从「按价格切的桶」换成**一格宽度规则**（一格 ≤ X bp），回答唯一能下单的问题——有没有哪一段价格的报价栅格窄到「一个 tick 的往返成本」仍能留下 +2.0 pp 边际。
+- **最近实物**：
+esults/etf_top200_grid_rule.json（2026-12-03 bar）+ scripts/etf_top200_grid_rule.py（run/check/selftest）+ 
+esearch/PREREG-20261204-ETF-TOP200-GRID-RULE.md（含 §8 事后披露）+ 
+esearch/ETF-TOP200-GRID-RULE.md + qa/grid-rule-r2461.md + 链新腿（21.5s）。
+- **判决 CLOSE_LINE_NO_REACHABLE_GRID**：七个格档一档下**全部**在 +2.0 pp 门下。能过 +2.0 的最宽格档 [3,4) bp（价格 ≥ 2.5 元，19 名）：gross −8.70 bp、一档地板 5.60 bp → **+1.61 pp**，差 0.39 pp 不过门；两档 −0.26 pp。全书 221 名，一格均 8.76 bp（中位 7.88），一档往返 10.76 bp > gross 7.66 bp → 净 −1.61 pp。
+- **它证伪了父面什么**：r2460 的 [2.0,3.0) 元带 = 一格 3.33–5.0 bp。拆成 [2,3)/[3,4)/[4,6) 三档后分别 **+0.77 / +1.61 / +0.38 pp 全不过门** → 父面 +2.22 pp 是价格分桶把不同栅格宽度的名字混在一起撑出的人为产物，不是可交易边际。
+- **验收证据**：selftest **17/17 PASS**（十进制量化/平线退化/格档边界闭开/格档单调/价格↔bp 反函数/地板 1-2-3 档算术/net 单位含负值/判决谓词三向/一档过两档败透明腿/两条驱动真 check() 的腿）；check rc0；链 --selftest **19/19**；--only=etf_top200_grid_rule --round=2461 → **1/1 rc0**（21.5s）。
+- **S1 冒烟（当窗处置）**：轮首 smoke_reuse_probe = SMOKE_FINISHED 833 腿/1 FAIL（stock_resid_veto_layer 报 STALE，同 r1861 族）→ 单跑 check 已 **rc0**（自愈）；随后自起一张分离冒烟 
+esults/_smoke_r2461.out.txt（运行中，下轮采信）。
+- **S0/S0.5**：machine=bm-c；竞争探针轮首 **rc0 CLEAN**（PEER_IDLE_ALIVE，三宿主全 idle、0 repo writer）；**孤儿面=1**（media 域遗留 Tools\selfmedia\mv_loop.py pid 88520，父死 + CPU 停滞 52.9min，跨域未擅杀，如实披露）；etch 后 0 behind / 0 ahead；fleet/orders **119 件 vs ack 338 → 0 未回执**；集团 docs/decisions.md 水位未变 → **零新决策**。
+- **算力面**：饱和引擎 exit 0 活；compute_audit **FLAG:pool_starvation,supply_floor**（池饿 = 日历判读 4 候选全拒/不可判，非故障）；py_watermark **py_low_with_work_cands**（astock_daily 采集车道占满 99% CPU，local_batch=1 合法，机器不闲）；
+egime **RED** asof 2026-12-03（hs300<MA200 & vol20>p80）；
+egime_thermo Money02 面板不在本机诚实 no-op；daily_scorecard 接管 derive（bm-a 心跳 22619min 陈旧）。
+- **未做（如实）**：全量 466 腿链未跑（本轮只跑新腿 + 契约审计面）；冲击成本仍按 1.0 bp/边常数；格档阈值是整数倍档位、非最优搜索；孤儿 media 进程未收编（跨域安全）。
+- **下个里程碑（≤48h）**：用「一格 ≤ X bp」规则给更宽的书（含债/商品的复合书）重判可交易性，或把格宽规则接进 CEO 页「这份书做不做」一节（当前只印在 ETF 面）。
+
+2026-12-04 12:5x | 2461 | 把 top-200 周四夜成本从价格桶换成格宽规则（一格≤Xbp）：七个格档一档下全在 +2.0pp 门下 → CLOSE_LINE_NO_REACHABLE_GRID；父面 +2.22pp 是价格分桶人为产物 | 证据: selftest 17/17、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0（21.5s）、dualrun ZERO-DRIFT 38、attrition CLEAN | 下轮: 格宽规则给复合书重判 + 收分离冒烟 r2461 | 本地未达 origin commit 数=本轮 commit 后自证

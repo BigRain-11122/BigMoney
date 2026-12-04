@@ -1,0 +1,2401 @@
+{
+ "artifact": "etf_top200_grid_rule",
+ "machine": "bm-c",
+ "generated": "2026-12-04T12:47:34",
+ "evidence_cutoff": "2026-12-03",
+ "prereg": {
+  "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-TOP200-GRID-RULE.md",
+  "sha256": "b9eda97f9653146a0052431b8415aacbbc6fb23935672453776aa9d461512d52",
+  "mtime": "2026-12-04T12:42:32"
+ },
+ "parents": [
+  {
+   "path": "results/etf_top200_tick_floor.json",
+   "verdict": "OPEN_IN_BUCKET"
+  },
+  {
+   "path": "results/etf_spread_calibration.json",
+   "verdict": "CLOSE_LINE"
+  },
+  {
+   "path": "results/etf_top200_overnight_cell.json",
+   "verdict": "NO_EDGE"
+  }
+ ],
+ "universe": {
+  "daily_symbols": 1697,
+  "sessions": 1677,
+  "names_with_history": 221,
+  "names_usable": 221,
+  "min_obs_thu": 100,
+  "tick_window": 250,
+  "k": 200,
+  "adv_win": 60
+ },
+ "book": {
+  "n_names": 221,
+  "tick_bp_mean": 8.762,
+  "tick_bp_median": 7.88,
+  "floor_rt_bp": 10.762,
+  "floor_rt_bp_median": 9.88,
+  "gross_bp": -7.664,
+  "net_pp": -1.611,
+  "net_pp_median": -1.153,
+  "price_quantiles": {
+   "p10": 0.5258,
+   "p25": 0.904,
+   "p50": 1.269,
+   "p75": 2.639,
+   "p90": 100.0178
+  }
+ },
+ "grids": [
+  {
+   "grid": 0,
+   "lo_bp": 0.0,
+   "hi_bp": 1.0,
+   "min_price_cny": 10.0,
+   "n_names": 31,
+   "gross_bp": 1.205,
+   "tick_bp_mean": 0.166,
+   "floor_rt_bp": 2.166,
+   "net_pp": -0.5,
+   "net_pp_at_2ticks": -0.586,
+   "net_pp_at_3ticks": -0.673,
+   "clears": false,
+   "price_median": 110.192
+  },
+  {
+   "grid": 1,
+   "lo_bp": 1.0,
+   "hi_bp": 2.0,
+   "min_price_cny": 5.0,
+   "n_names": 8,
+   "gross_bp": 1.615,
+   "tick_bp_mean": 1.355,
+   "floor_rt_bp": 3.355,
+   "net_pp": -0.905,
+   "net_pp_at_2ticks": -1.609,
+   "net_pp_at_3ticks": -2.314,
+   "clears": false,
+   "price_median": 7.499
+  },
+  {
+   "grid": 2,
+   "lo_bp": 2.0,
+   "hi_bp": 3.0,
+   "min_price_cny": 3.3333,
+   "n_names": 13,
+   "gross_bp": -6.003,
+   "tick_bp_mean": 2.522,
+   "floor_rt_bp": 4.522,
+   "net_pp": 0.77,
+   "net_pp_at_2ticks": -0.541,
+   "net_pp_at_3ticks": -1.852,
+   "clears": false,
+   "price_median": 4.011
+  },
+  {
+   "grid": 3,
+   "lo_bp": 3.0,
+   "hi_bp": 4.0,
+   "min_price_cny": 2.5,
+   "n_names": 19,
+   "gross_bp": -8.699,
+   "tick_bp_mean": 3.597,
+   "floor_rt_bp": 5.597,
+   "net_pp": 1.613,
+   "net_pp_at_2ticks": -0.258,
+   "net_pp_at_3ticks": -2.128,
+   "clears": false,
+   "price_median": 2.711
+  },
+  {
+   "grid": 4,
+   "lo_bp": 4.0,
+   "hi_bp": 6.0,
+   "min_price_cny": 1.6667,
+   "n_names": 12,
+   "gross_bp": -7.539,
+   "tick_bp_mean": 4.809,
+   "floor_rt_bp": 6.809,
+   "net_pp": 0.38,
+   "net_pp_at_2ticks": -2.121,
+   "net_pp_at_3ticks": -4.622,
+   "clears": false,
+   "price_median": 2.1075
+  },
+  {
+   "grid": 5,
+   "lo_bp": 6.0,
+   "hi_bp": 10.0,
+   "min_price_cny": 1.0,
+   "n_names": 59,
+   "gross_bp": -10.486,
+   "tick_bp_mean": 8.033,
+   "floor_rt_bp": 10.033,
+   "net_pp": 0.236,
+   "net_pp_at_2ticks": -3.941,
+   "net_pp_at_3ticks": -8.118,
+   "clears": false,
+   "price_median": 1.238
+  },
+  {
+   "grid": 6,
+   "lo_bp": 10.0,
+   "hi_bp": null,
+   "min_price_cny": 1.0,
+   "n_names": 79,
+   "gross_bp": -10.018,
+   "tick_bp_mean": 16.299,
+   "floor_rt_bp": 18.299,
+   "net_pp": -4.306,
+   "net_pp_at_2ticks": -12.781,
+   "net_pp_at_3ticks": -21.257,
+   "clears": false,
+   "price_median": 0.719
+  }
+ ],
+ "clearing_grids": [],
+ "per_name": [
+  {
+   "file": "159901.csv",
+   "obs_thu": 239,
+   "gross_bp": -8.0116,
+   "last_price": 2.805,
+   "tick": 0.001,
+   "tick_bp": 3.5651,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "159915.csv",
+   "obs_thu": 328,
+   "gross_bp": -13.2487,
+   "last_price": 2.479,
+   "tick": 0.001,
+   "tick_bp": 4.0339,
+   "bucket": 3,
+   "grid": 4
+  },
+  {
+   "file": "159919.csv",
+   "obs_thu": 328,
+   "gross_bp": -6.3827,
+   "last_price": 4.313,
+   "tick": 0.001,
+   "tick_bp": 2.3186,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "159920.csv",
+   "obs_thu": 303,
+   "gross_bp": -0.5038,
+   "last_price": 1.505,
+   "tick": 0.001,
+   "tick_bp": 6.6445,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "159928.csv",
+   "obs_thu": 284,
+   "gross_bp": -9.0294,
+   "last_price": 0.719,
+   "tick": 0.001,
+   "tick_bp": 13.9082,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "159934.csv",
+   "obs_thu": 328,
+   "gross_bp": 7.2611,
+   "last_price": 7.834,
+   "tick": 0.001,
+   "tick_bp": 1.2765,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "159949.csv",
+   "obs_thu": 328,
+   "gross_bp": -14.5667,
+   "last_price": 1.103,
+   "tick": 0.001,
+   "tick_bp": 9.0662,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "159980.csv",
+   "obs_thu": 183,
+   "gross_bp": 5.647,
+   "last_price": 1.915,
+   "tick": 0.001,
+   "tick_bp": 5.2219,
+   "bucket": 2,
+   "grid": 4
+  },
+  {
+   "file": "159985.csv",
+   "obs_thu": 197,
+   "gross_bp": 0.0943,
+   "last_price": 2.258,
+   "tick": 0.001,
+   "tick_bp": 4.4287,
+   "bucket": 3,
+   "grid": 4
+  },
+  {
+   "file": "159992.csv",
+   "obs_thu": 315,
+   "gross_bp": -16.115,
+   "last_price": 0.795,
+   "tick": 0.001,
+   "tick_bp": 12.5786,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "159995.csv",
+   "obs_thu": 323,
+   "gross_bp": -15.1296,
+   "last_price": 0.917,
+   "tick": 0.001,
+   "tick_bp": 10.9051,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "159996.csv",
+   "obs_thu": 190,
+   "gross_bp": -9.915,
+   "last_price": 1.314,
+   "tick": 0.001,
+   "tick_bp": 7.6104,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "510050.csv",
+   "obs_thu": 328,
+   "gross_bp": -8.1916,
+   "last_price": 2.895,
+   "tick": 0.001,
+   "tick_bp": 3.4542,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "510300.csv",
+   "obs_thu": 328,
+   "gross_bp": -9.4772,
+   "last_price": 4.129,
+   "tick": 0.001,
+   "tick_bp": 2.4219,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "510310.csv",
+   "obs_thu": 328,
+   "gross_bp": -9.3595,
+   "last_price": 4.011,
+   "tick": 0.001,
+   "tick_bp": 2.4931,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "510330.csv",
+   "obs_thu": 327,
+   "gross_bp": -6.2349,
+   "last_price": 4.305,
+   "tick": 0.001,
+   "tick_bp": 2.3229,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "510500.csv",
+   "obs_thu": 328,
+   "gross_bp": -12.9344,
+   "last_price": 6.639,
+   "tick": 0.001,
+   "tick_bp": 1.5063,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "510880_t73.csv",
+   "obs_thu": 319,
+   "gross_bp": -6.4378,
+   "last_price": 3.38,
+   "tick": 0.001,
+   "tick_bp": 2.9586,
+   "bucket": 4,
+   "grid": 2
+  },
+  {
+   "file": "511010.csv",
+   "obs_thu": 327,
+   "gross_bp": 0.0898,
+   "last_price": 141.618,
+   "tick": 0.001,
+   "tick_bp": 0.0706,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "511090.csv",
+   "obs_thu": 158,
+   "gross_bp": 3.4284,
+   "last_price": 122.175,
+   "tick": 0.001,
+   "tick_bp": 0.0818,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "511260.csv",
+   "obs_thu": 328,
+   "gross_bp": 0.6116,
+   "last_price": 136.322,
+   "tick": 0.001,
+   "tick_bp": 0.0734,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "512000.csv",
+   "obs_thu": 328,
+   "gross_bp": -8.8727,
+   "last_price": 0.467,
+   "tick": 0.001,
+   "tick_bp": 21.4133,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "512010.csv",
+   "obs_thu": 324,
+   "gross_bp": -15.3373,
+   "last_price": 0.381,
+   "tick": 0.001,
+   "tick_bp": 26.2467,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "512100.csv",
+   "obs_thu": 327,
+   "gross_bp": -14.7323,
+   "last_price": 2.57,
+   "tick": 0.001,
+   "tick_bp": 3.8911,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "512170.csv",
+   "obs_thu": 328,
+   "gross_bp": -20.1341,
+   "last_price": 0.331,
+   "tick": 0.001,
+   "tick_bp": 30.2115,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "512200.csv",
+   "obs_thu": 271,
+   "gross_bp": -20.6831,
+   "last_price": 1.632,
+   "tick": 0.001,
+   "tick_bp": 6.1275,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "512400.csv",
+   "obs_thu": 299,
+   "gross_bp": -20.292,
+   "last_price": 1.342,
+   "tick": 0.001,
+   "tick_bp": 7.4516,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "512480.csv",
+   "obs_thu": 326,
+   "gross_bp": -16.0856,
+   "last_price": 0.841,
+   "tick": 0.001,
+   "tick_bp": 11.8906,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "512660.csv",
+   "obs_thu": 303,
+   "gross_bp": -13.6558,
+   "last_price": 1.269,
+   "tick": 0.001,
+   "tick_bp": 7.8802,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "512690.csv",
+   "obs_thu": 327,
+   "gross_bp": -28.4489,
+   "last_price": 0.448,
+   "tick": 0.001,
+   "tick_bp": 22.3214,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "512710.csv",
+   "obs_thu": 302,
+   "gross_bp": -13.9332,
+   "last_price": 0.667,
+   "tick": 0.001,
+   "tick_bp": 14.9925,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "512720.csv",
+   "obs_thu": 170,
+   "gross_bp": -13.8589,
+   "last_price": 0.904,
+   "tick": 0.001,
+   "tick_bp": 11.0619,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "512800.csv",
+   "obs_thu": 328,
+   "gross_bp": -11.689,
+   "last_price": 0.9,
+   "tick": 0.001,
+   "tick_bp": 11.1111,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "512880.csv",
+   "obs_thu": 328,
+   "gross_bp": -9.7352,
+   "last_price": 0.978,
+   "tick": 0.001,
+   "tick_bp": 10.2249,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "512980.csv",
+   "obs_thu": 252,
+   "gross_bp": -22.7098,
+   "last_price": 0.755,
+   "tick": 0.001,
+   "tick_bp": 13.245,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "513050.csv",
+   "obs_thu": 328,
+   "gross_bp": -3.4957,
+   "last_price": 0.863,
+   "tick": 0.001,
+   "tick_bp": 11.5875,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "513100.csv",
+   "obs_thu": 315,
+   "gross_bp": -14.1138,
+   "last_price": 2.174,
+   "tick": 0.001,
+   "tick_bp": 4.5998,
+   "bucket": 3,
+   "grid": 4
+  },
+  {
+   "file": "513180.csv",
+   "obs_thu": 260,
+   "gross_bp": 3.6282,
+   "last_price": 0.44,
+   "tick": 0.001,
+   "tick_bp": 22.7273,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "513500.csv",
+   "obs_thu": 286,
+   "gross_bp": -11.6794,
+   "last_price": 2.645,
+   "tick": 0.001,
+   "tick_bp": 3.7807,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "515000.csv",
+   "obs_thu": 175,
+   "gross_bp": -4.6464,
+   "last_price": 1.136,
+   "tick": 0.001,
+   "tick_bp": 8.8028,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "515030.csv",
+   "obs_thu": 220,
+   "gross_bp": -10.1677,
+   "last_price": 1.193,
+   "tick": 0.001,
+   "tick_bp": 8.3822,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "515050.csv",
+   "obs_thu": 235,
+   "gross_bp": -18.9232,
+   "last_price": 0.698,
+   "tick": 0.001,
+   "tick_bp": 14.3266,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "515170.csv",
+   "obs_thu": 134,
+   "gross_bp": -8.8192,
+   "last_price": 0.592,
+   "tick": 0.001,
+   "tick_bp": 16.8919,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "515220.csv",
+   "obs_thu": 299,
+   "gross_bp": -29.9945,
+   "last_price": 1.144,
+   "tick": 0.001,
+   "tick_bp": 8.7413,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "515790.csv",
+   "obs_thu": 260,
+   "gross_bp": -20.4179,
+   "last_price": 1.024,
+   "tick": 0.001,
+   "tick_bp": 9.7656,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "518880.csv",
+   "obs_thu": 328,
+   "gross_bp": 5.5233,
+   "last_price": 7.499,
+   "tick": 0.001,
+   "tick_bp": 1.3335,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "588000.csv",
+   "obs_thu": 286,
+   "gross_bp": -14.3783,
+   "last_price": 1.459,
+   "tick": 0.001,
+   "tick_bp": 6.854,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "588080.csv",
+   "obs_thu": 286,
+   "gross_bp": -13.9414,
+   "last_price": 1.416,
+   "tick": 0.001,
+   "tick_bp": 7.0621,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh510050.csv",
+   "obs_thu": 328,
+   "gross_bp": -8.1916,
+   "last_price": 2.895,
+   "tick": 0.001,
+   "tick_bp": 3.4542,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sh510100.csv",
+   "obs_thu": 182,
+   "gross_bp": -6.8564,
+   "last_price": 3.023,
+   "tick": 0.001,
+   "tick_bp": 3.308,
+   "bucket": 4,
+   "grid": 3
+  },
+  {
+   "file": "sh510180.csv",
+   "obs_thu": 196,
+   "gross_bp": -3.8803,
+   "last_price": 3.332,
+   "tick": 0.001,
+   "tick_bp": 3.0012,
+   "bucket": 4,
+   "grid": 3
+  },
+  {
+   "file": "sh510210.csv",
+   "obs_thu": 286,
+   "gross_bp": -14.5803,
+   "last_price": 0.954,
+   "tick": 0.001,
+   "tick_bp": 10.4822,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh510230.csv",
+   "obs_thu": 125,
+   "gross_bp": -10.4776,
+   "last_price": 1.083,
+   "tick": 0.001,
+   "tick_bp": 9.2336,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh510300.csv",
+   "obs_thu": 328,
+   "gross_bp": -9.4772,
+   "last_price": 4.129,
+   "tick": 0.001,
+   "tick_bp": 2.4219,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "sh510310.csv",
+   "obs_thu": 328,
+   "gross_bp": -9.3595,
+   "last_price": 4.011,
+   "tick": 0.001,
+   "tick_bp": 2.4931,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "sh510330.csv",
+   "obs_thu": 327,
+   "gross_bp": -6.2349,
+   "last_price": 4.305,
+   "tick": 0.001,
+   "tick_bp": 2.3229,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "sh510500.csv",
+   "obs_thu": 328,
+   "gross_bp": -12.9344,
+   "last_price": 6.639,
+   "tick": 0.001,
+   "tick_bp": 1.5063,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "sh510510.csv",
+   "obs_thu": 140,
+   "gross_bp": -5.0232,
+   "last_price": 1.535,
+   "tick": 0.001,
+   "tick_bp": 6.5147,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh510760.csv",
+   "obs_thu": 112,
+   "gross_bp": -12.6427,
+   "last_price": 1.278,
+   "tick": 0.001,
+   "tick_bp": 7.8247,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh510880.csv",
+   "obs_thu": 328,
+   "gross_bp": -6.3804,
+   "last_price": 3.379,
+   "tick": 0.001,
+   "tick_bp": 2.9595,
+   "bucket": 4,
+   "grid": 2
+  },
+  {
+   "file": "sh510900.csv",
+   "obs_thu": 272,
+   "gross_bp": 2.3695,
+   "last_price": 1.202,
+   "tick": 0.001,
+   "tick_bp": 8.3195,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh511010.csv",
+   "obs_thu": 327,
+   "gross_bp": 0.0898,
+   "last_price": 141.618,
+   "tick": 0.001,
+   "tick_bp": 0.0706,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511020.csv",
+   "obs_thu": 191,
+   "gross_bp": 1.8004,
+   "last_price": 119.928,
+   "tick": 0.001,
+   "tick_bp": 0.0834,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511030.csv",
+   "obs_thu": 204,
+   "gross_bp": 0.5016,
+   "last_price": 108.452,
+   "tick": 0.001,
+   "tick_bp": 0.0922,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511060.csv",
+   "obs_thu": 238,
+   "gross_bp": 0.1784,
+   "last_price": 109.242,
+   "tick": 0.001,
+   "tick_bp": 0.0915,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511090.csv",
+   "obs_thu": 158,
+   "gross_bp": 3.4284,
+   "last_price": 122.175,
+   "tick": 0.001,
+   "tick_bp": 0.0818,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511100.csv",
+   "obs_thu": 131,
+   "gross_bp": 1.1468,
+   "last_price": 112.61,
+   "tick": 0.001,
+   "tick_bp": 0.0888,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511130.csv",
+   "obs_thu": 120,
+   "gross_bp": 4.0261,
+   "last_price": 111.68,
+   "tick": 0.001,
+   "tick_bp": 0.0895,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511180.csv",
+   "obs_thu": 297,
+   "gross_bp": 0.6494,
+   "last_price": 11.336,
+   "tick": 0.001,
+   "tick_bp": 0.8821,
+   "bucket": 5,
+   "grid": 0
+  },
+  {
+   "file": "sh511220.csv",
+   "obs_thu": 223,
+   "gross_bp": 0.3014,
+   "last_price": 10.391,
+   "tick": 0.001,
+   "tick_bp": 0.9624,
+   "bucket": 5,
+   "grid": 0
+  },
+  {
+   "file": "sh511260.csv",
+   "obs_thu": 328,
+   "gross_bp": 0.6116,
+   "last_price": 136.322,
+   "tick": 0.001,
+   "tick_bp": 0.0734,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511270.csv",
+   "obs_thu": 228,
+   "gross_bp": 0.9018,
+   "last_price": 122.638,
+   "tick": 0.001,
+   "tick_bp": 0.0815,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511360.csv",
+   "obs_thu": 275,
+   "gross_bp": 1.7985,
+   "last_price": 114.242,
+   "tick": 0.001,
+   "tick_bp": 0.0875,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511380.csv",
+   "obs_thu": 315,
+   "gross_bp": 1.6773,
+   "last_price": 12.189,
+   "tick": 0.001,
+   "tick_bp": 0.8204,
+   "bucket": 5,
+   "grid": 0
+  },
+  {
+   "file": "sh511520.csv",
+   "obs_thu": 189,
+   "gross_bp": 1.7669,
+   "last_price": 119.25,
+   "tick": 0.001,
+   "tick_bp": 0.0839,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511580.csv",
+   "obs_thu": 142,
+   "gross_bp": 7.4502,
+   "last_price": 110.192,
+   "tick": 0.001,
+   "tick_bp": 0.0908,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511660.csv",
+   "obs_thu": 322,
+   "gross_bp": 0.4513,
+   "last_price": 100.005,
+   "tick": 0.001,
+   "tick_bp": 0.1,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511690.csv",
+   "obs_thu": 111,
+   "gross_bp": 0.21,
+   "last_price": 100.009,
+   "tick": 0.001,
+   "tick_bp": 0.1,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511810.csv",
+   "obs_thu": 125,
+   "gross_bp": 0.2361,
+   "last_price": 100.008,
+   "tick": 0.001,
+   "tick_bp": 0.1,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511850.csv",
+   "obs_thu": 185,
+   "gross_bp": 0.6498,
+   "last_price": 100.02,
+   "tick": 0.001,
+   "tick_bp": 0.1,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511880.csv",
+   "obs_thu": 328,
+   "gross_bp": -0.8345,
+   "last_price": 101.026,
+   "tick": 0.001,
+   "tick_bp": 0.099,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511900.csv",
+   "obs_thu": 110,
+   "gross_bp": 0.4601,
+   "last_price": 100.004,
+   "tick": 0.001,
+   "tick_bp": 0.1,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh511990.csv",
+   "obs_thu": 328,
+   "gross_bp": 0.3894,
+   "last_price": 99.999,
+   "tick": 0.001,
+   "tick_bp": 0.1,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sh512000.csv",
+   "obs_thu": 328,
+   "gross_bp": -8.8727,
+   "last_price": 0.467,
+   "tick": 0.001,
+   "tick_bp": 21.4133,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512010.csv",
+   "obs_thu": 324,
+   "gross_bp": -15.3373,
+   "last_price": 0.381,
+   "tick": 0.001,
+   "tick_bp": 26.2467,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512070.csv",
+   "obs_thu": 327,
+   "gross_bp": -10.1593,
+   "last_price": 0.757,
+   "tick": 0.001,
+   "tick_bp": 13.21,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512100.csv",
+   "obs_thu": 327,
+   "gross_bp": -14.7323,
+   "last_price": 2.57,
+   "tick": 0.001,
+   "tick_bp": 3.8911,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sh512170.csv",
+   "obs_thu": 328,
+   "gross_bp": -20.1341,
+   "last_price": 0.331,
+   "tick": 0.001,
+   "tick_bp": 30.2115,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512200.csv",
+   "obs_thu": 268,
+   "gross_bp": -20.8385,
+   "last_price": 1.632,
+   "tick": 0.001,
+   "tick_bp": 6.1275,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh512290.csv",
+   "obs_thu": 201,
+   "gross_bp": -11.1732,
+   "last_price": 0.979,
+   "tick": 0.001,
+   "tick_bp": 10.2145,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh512400.csv",
+   "obs_thu": 298,
+   "gross_bp": -20.2103,
+   "last_price": 1.342,
+   "tick": 0.001,
+   "tick_bp": 7.4516,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh512480.csv",
+   "obs_thu": 326,
+   "gross_bp": -16.0856,
+   "last_price": 0.841,
+   "tick": 0.001,
+   "tick_bp": 11.8906,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh512500.csv",
+   "obs_thu": 279,
+   "gross_bp": -10.1126,
+   "last_price": 3.75,
+   "tick": 0.001,
+   "tick_bp": 2.6667,
+   "bucket": 4,
+   "grid": 2
+  },
+  {
+   "file": "sh512560.csv",
+   "obs_thu": 107,
+   "gross_bp": -12.0302,
+   "last_price": 0.685,
+   "tick": 0.001,
+   "tick_bp": 14.5985,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512580.csv",
+   "obs_thu": 123,
+   "gross_bp": -8.6729,
+   "last_price": 1.43,
+   "tick": 0.001,
+   "tick_bp": 6.993,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh512660.csv",
+   "obs_thu": 303,
+   "gross_bp": -13.6558,
+   "last_price": 1.269,
+   "tick": 0.001,
+   "tick_bp": 7.8802,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh512670.csv",
+   "obs_thu": 248,
+   "gross_bp": -14.932,
+   "last_price": 0.797,
+   "tick": 0.001,
+   "tick_bp": 12.5471,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512690.csv",
+   "obs_thu": 327,
+   "gross_bp": -28.4489,
+   "last_price": 0.448,
+   "tick": 0.001,
+   "tick_bp": 22.3214,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512700.csv",
+   "obs_thu": 153,
+   "gross_bp": -2.7041,
+   "last_price": 1.193,
+   "tick": 0.001,
+   "tick_bp": 8.3822,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh512710.csv",
+   "obs_thu": 301,
+   "gross_bp": -13.931,
+   "last_price": 0.686,
+   "tick": 0.001,
+   "tick_bp": 14.5773,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh512720.csv",
+   "obs_thu": 170,
+   "gross_bp": -13.8589,
+   "last_price": 0.904,
+   "tick": 0.001,
+   "tick_bp": 11.0619,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh512760.csv",
+   "obs_thu": 306,
+   "gross_bp": -15.2151,
+   "last_price": 0.841,
+   "tick": 0.001,
+   "tick_bp": 11.8906,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh512800.csv",
+   "obs_thu": 328,
+   "gross_bp": -11.689,
+   "last_price": 0.9,
+   "tick": 0.001,
+   "tick_bp": 11.1111,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh512810.csv",
+   "obs_thu": 104,
+   "gross_bp": -5.2943,
+   "last_price": 1.014,
+   "tick": 0.001,
+   "tick_bp": 9.8619,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh512880.csv",
+   "obs_thu": 328,
+   "gross_bp": -9.7352,
+   "last_price": 0.978,
+   "tick": 0.001,
+   "tick_bp": 10.2249,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh512890.csv",
+   "obs_thu": 156,
+   "gross_bp": -10.2657,
+   "last_price": 1.238,
+   "tick": 0.001,
+   "tick_bp": 8.0775,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh512900.csv",
+   "obs_thu": 151,
+   "gross_bp": -5.6597,
+   "last_price": 0.948,
+   "tick": 0.001,
+   "tick_bp": 10.5485,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh512980.csv",
+   "obs_thu": 250,
+   "gross_bp": -22.5805,
+   "last_price": 0.755,
+   "tick": 0.001,
+   "tick_bp": 13.245,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513010.csv",
+   "obs_thu": 260,
+   "gross_bp": 3.3481,
+   "last_price": 0.455,
+   "tick": 0.001,
+   "tick_bp": 21.978,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513050.csv",
+   "obs_thu": 328,
+   "gross_bp": -3.4957,
+   "last_price": 0.863,
+   "tick": 0.001,
+   "tick_bp": 11.5875,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh513060.csv",
+   "obs_thu": 267,
+   "gross_bp": 7.8341,
+   "last_price": 0.537,
+   "tick": 0.001,
+   "tick_bp": 18.622,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513090.csv",
+   "obs_thu": 316,
+   "gross_bp": 8.6796,
+   "last_price": 1.51,
+   "tick": 0.001,
+   "tick_bp": 6.6225,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh513100.csv",
+   "obs_thu": 315,
+   "gross_bp": -14.1138,
+   "last_price": 2.174,
+   "tick": 0.001,
+   "tick_bp": 4.5998,
+   "bucket": 3,
+   "grid": 4
+  },
+  {
+   "file": "sh513120.csv",
+   "obs_thu": 198,
+   "gross_bp": 3.2379,
+   "last_price": 1.235,
+   "tick": 0.001,
+   "tick_bp": 8.0972,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh513130.csv",
+   "obs_thu": 259,
+   "gross_bp": 3.0545,
+   "last_price": 0.434,
+   "tick": 0.001,
+   "tick_bp": 23.0415,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513180.csv",
+   "obs_thu": 260,
+   "gross_bp": 3.6282,
+   "last_price": 0.44,
+   "tick": 0.001,
+   "tick_bp": 22.7273,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513200.csv",
+   "obs_thu": 107,
+   "gross_bp": 14.1209,
+   "last_price": 1.173,
+   "tick": 0.001,
+   "tick_bp": 8.5251,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh513300.csv",
+   "obs_thu": 216,
+   "gross_bp": -21.1573,
+   "last_price": 2.645,
+   "tick": 0.001,
+   "tick_bp": 3.7807,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sh513310.csv",
+   "obs_thu": 125,
+   "gross_bp": 7.6234,
+   "last_price": 3.876,
+   "tick": 0.001,
+   "tick_bp": 2.58,
+   "bucket": 4,
+   "grid": 2
+  },
+  {
+   "file": "sh513330.csv",
+   "obs_thu": 274,
+   "gross_bp": 3.6264,
+   "last_price": 0.281,
+   "tick": 0.001,
+   "tick_bp": 35.5872,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513360.csv",
+   "obs_thu": 165,
+   "gross_bp": 15.2064,
+   "last_price": 0.523,
+   "tick": 0.001,
+   "tick_bp": 19.1205,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513380.csv",
+   "obs_thu": 155,
+   "gross_bp": 5.9748,
+   "last_price": 0.685,
+   "tick": 0.001,
+   "tick_bp": 14.5985,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513500.csv",
+   "obs_thu": 285,
+   "gross_bp": -11.9442,
+   "last_price": 2.614,
+   "tick": 0.001,
+   "tick_bp": 3.8256,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sh513550.csv",
+   "obs_thu": 155,
+   "gross_bp": 14.2427,
+   "last_price": 0.777,
+   "tick": 0.001,
+   "tick_bp": 12.87,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513580.csv",
+   "obs_thu": 189,
+   "gross_bp": 11.2799,
+   "last_price": 0.709,
+   "tick": 0.001,
+   "tick_bp": 14.1044,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513600.csv",
+   "obs_thu": 200,
+   "gross_bp": 11.1665,
+   "last_price": 3.041,
+   "tick": 0.001,
+   "tick_bp": 3.2884,
+   "bucket": 4,
+   "grid": 3
+  },
+  {
+   "file": "sh513660.csv",
+   "obs_thu": 266,
+   "gross_bp": 1.2928,
+   "last_price": 3.171,
+   "tick": 0.001,
+   "tick_bp": 3.1536,
+   "bucket": 4,
+   "grid": 3
+  },
+  {
+   "file": "sh513770.csv",
+   "obs_thu": 223,
+   "gross_bp": 12.2718,
+   "last_price": 0.277,
+   "tick": 0.001,
+   "tick_bp": 36.1011,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh513980.csv",
+   "obs_thu": 214,
+   "gross_bp": 13.4182,
+   "last_price": 0.577,
+   "tick": 0.001,
+   "tick_bp": 17.331,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh515000.csv",
+   "obs_thu": 171,
+   "gross_bp": -4.5237,
+   "last_price": 1.067,
+   "tick": 0.001,
+   "tick_bp": 9.3721,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515030.csv",
+   "obs_thu": 220,
+   "gross_bp": -10.1677,
+   "last_price": 1.193,
+   "tick": 0.001,
+   "tick_bp": 8.3822,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515050.csv",
+   "obs_thu": 231,
+   "gross_bp": -18.3839,
+   "last_price": 0.698,
+   "tick": 0.001,
+   "tick_bp": 14.3266,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh515080.csv",
+   "obs_thu": 200,
+   "gross_bp": -6.5155,
+   "last_price": 1.564,
+   "tick": 0.001,
+   "tick_bp": 6.3939,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh515120.csv",
+   "obs_thu": 193,
+   "gross_bp": -15.7311,
+   "last_price": 0.602,
+   "tick": 0.001,
+   "tick_bp": 16.6113,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh515170.csv",
+   "obs_thu": 134,
+   "gross_bp": -8.8192,
+   "last_price": 0.592,
+   "tick": 0.001,
+   "tick_bp": 16.8919,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh515180.csv",
+   "obs_thu": 109,
+   "gross_bp": -10.3102,
+   "last_price": 1.352,
+   "tick": 0.001,
+   "tick_bp": 7.3964,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh515210.csv",
+   "obs_thu": 144,
+   "gross_bp": -22.0057,
+   "last_price": 1.249,
+   "tick": 0.001,
+   "tick_bp": 8.0064,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh515220.csv",
+   "obs_thu": 299,
+   "gross_bp": -29.9945,
+   "last_price": 1.144,
+   "tick": 0.001,
+   "tick_bp": 8.7413,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515250.csv",
+   "obs_thu": 105,
+   "gross_bp": -9.5279,
+   "last_price": 0.765,
+   "tick": 0.001,
+   "tick_bp": 13.0719,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh515290.csv",
+   "obs_thu": 110,
+   "gross_bp": -4.2522,
+   "last_price": 1.038,
+   "tick": 0.001,
+   "tick_bp": 9.6339,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515380.csv",
+   "obs_thu": 191,
+   "gross_bp": 0.1764,
+   "last_price": 3.996,
+   "tick": 0.001,
+   "tick_bp": 2.5025,
+   "bucket": 4,
+   "grid": 2
+  },
+  {
+   "file": "sh515390.csv",
+   "obs_thu": 103,
+   "gross_bp": -1.9164,
+   "last_price": 1.129,
+   "tick": 0.001,
+   "tick_bp": 8.8574,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515650.csv",
+   "obs_thu": 166,
+   "gross_bp": -10.5118,
+   "last_price": 1.156,
+   "tick": 0.001,
+   "tick_bp": 8.6505,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515700.csv",
+   "obs_thu": 201,
+   "gross_bp": -11.2933,
+   "last_price": 1.416,
+   "tick": 0.001,
+   "tick_bp": 7.0621,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh515790.csv",
+   "obs_thu": 260,
+   "gross_bp": -20.4179,
+   "last_price": 1.042,
+   "tick": 0.001,
+   "tick_bp": 9.5969,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515800.csv",
+   "obs_thu": 148,
+   "gross_bp": 1.8406,
+   "last_price": 1.029,
+   "tick": 0.001,
+   "tick_bp": 9.7182,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh515880.csv",
+   "obs_thu": 278,
+   "gross_bp": -28.6567,
+   "last_price": 0.45,
+   "tick": 0.001,
+   "tick_bp": 22.2222,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh516010.csv",
+   "obs_thu": 119,
+   "gross_bp": -30.165,
+   "last_price": 0.745,
+   "tick": 0.001,
+   "tick_bp": 13.4228,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sh516110.csv",
+   "obs_thu": 108,
+   "gross_bp": -13.032,
+   "last_price": 1.014,
+   "tick": 0.001,
+   "tick_bp": 9.8619,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh516150.csv",
+   "obs_thu": 114,
+   "gross_bp": -13.5837,
+   "last_price": 1.773,
+   "tick": 0.001,
+   "tick_bp": 5.6402,
+   "bucket": 2,
+   "grid": 4
+  },
+  {
+   "file": "sh516160.csv",
+   "obs_thu": 180,
+   "gross_bp": -13.1854,
+   "last_price": 1.891,
+   "tick": 0.001,
+   "tick_bp": 5.2882,
+   "bucket": 2,
+   "grid": 4
+  },
+  {
+   "file": "sh516970.csv",
+   "obs_thu": 127,
+   "gross_bp": -12.9708,
+   "last_price": 1.061,
+   "tick": 0.001,
+   "tick_bp": 9.4251,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sh518800.csv",
+   "obs_thu": 312,
+   "gross_bp": 5.3495,
+   "last_price": 7.874,
+   "tick": 0.001,
+   "tick_bp": 1.27,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "sh518880.csv",
+   "obs_thu": 328,
+   "gross_bp": 5.5233,
+   "last_price": 7.499,
+   "tick": 0.001,
+   "tick_bp": 1.3335,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "sh560010.csv",
+   "obs_thu": 178,
+   "gross_bp": -17.1552,
+   "last_price": 2.636,
+   "tick": 0.001,
+   "tick_bp": 3.7936,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sh560050.csv",
+   "obs_thu": 134,
+   "gross_bp": -5.2012,
+   "last_price": 0.842,
+   "tick": 0.001,
+   "tick_bp": 11.8765,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh563300.csv",
+   "obs_thu": 126,
+   "gross_bp": -24.8975,
+   "last_price": 1.218,
+   "tick": 0.001,
+   "tick_bp": 8.2102,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh588000.csv",
+   "obs_thu": 286,
+   "gross_bp": -14.3783,
+   "last_price": 1.459,
+   "tick": 0.001,
+   "tick_bp": 6.854,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh588050.csv",
+   "obs_thu": 255,
+   "gross_bp": -10.9125,
+   "last_price": 1.417,
+   "tick": 0.001,
+   "tick_bp": 7.0572,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh588060.csv",
+   "obs_thu": 106,
+   "gross_bp": -26.4036,
+   "last_price": 0.877,
+   "tick": 0.001,
+   "tick_bp": 11.4025,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh588080.csv",
+   "obs_thu": 286,
+   "gross_bp": -13.9414,
+   "last_price": 1.416,
+   "tick": 0.001,
+   "tick_bp": 7.0621,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sh588090.csv",
+   "obs_thu": 180,
+   "gross_bp": -6.7086,
+   "last_price": 0.984,
+   "tick": 0.001,
+   "tick_bp": 10.1626,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh588200.csv",
+   "obs_thu": 181,
+   "gross_bp": -19.9171,
+   "last_price": 0.944,
+   "tick": 0.001,
+   "tick_bp": 10.5932,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sh588220.csv",
+   "obs_thu": 140,
+   "gross_bp": -23.0901,
+   "last_price": 1.39,
+   "tick": 0.001,
+   "tick_bp": 7.1942,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sz159001.csv",
+   "obs_thu": 328,
+   "gross_bp": -0.0835,
+   "last_price": 99.999,
+   "tick": 0.001,
+   "tick_bp": 0.1,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sz159506.csv",
+   "obs_thu": 105,
+   "gross_bp": -5.3774,
+   "last_price": 1.193,
+   "tick": 0.001,
+   "tick_bp": 8.3822,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sz159509.csv",
+   "obs_thu": 141,
+   "gross_bp": -23.3857,
+   "last_price": 2.764,
+   "tick": 0.001,
+   "tick_bp": 3.6179,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sz159605.csv",
+   "obs_thu": 190,
+   "gross_bp": 8.4602,
+   "last_price": 1.119,
+   "tick": 0.001,
+   "tick_bp": 8.9366,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sz159607.csv",
+   "obs_thu": 168,
+   "gross_bp": 8.3655,
+   "last_price": 1.1,
+   "tick": 0.001,
+   "tick_bp": 9.0909,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sz159611.csv",
+   "obs_thu": 142,
+   "gross_bp": -14.993,
+   "last_price": 1.033,
+   "tick": 0.001,
+   "tick_bp": 9.6805,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sz159629.csv",
+   "obs_thu": 146,
+   "gross_bp": 10.4361,
+   "last_price": 2.642,
+   "tick": 0.001,
+   "tick_bp": 3.785,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sz159632.csv",
+   "obs_thu": 125,
+   "gross_bp": -17.2433,
+   "last_price": 1.883,
+   "tick": 0.001,
+   "tick_bp": 5.3107,
+   "bucket": 2,
+   "grid": 4
+  },
+  {
+   "file": "sz159633.csv",
+   "obs_thu": 135,
+   "gross_bp": -7.4074,
+   "last_price": 2.711,
+   "tick": 0.001,
+   "tick_bp": 3.6887,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sz159636.csv",
+   "obs_thu": 131,
+   "gross_bp": -6.1981,
+   "last_price": 0.414,
+   "tick": 0.001,
+   "tick_bp": 24.1546,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159649.csv",
+   "obs_thu": 178,
+   "gross_bp": 0.8786,
+   "last_price": 110.932,
+   "tick": 0.001,
+   "tick_bp": 0.0901,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sz159650.csv",
+   "obs_thu": 146,
+   "gross_bp": 0.7823,
+   "last_price": 107.788,
+   "tick": 0.001,
+   "tick_bp": 0.0928,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sz159651.csv",
+   "obs_thu": 127,
+   "gross_bp": 0.9632,
+   "last_price": 108.51,
+   "tick": 0.001,
+   "tick_bp": 0.0922,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sz159682.csv",
+   "obs_thu": 107,
+   "gross_bp": -12.5416,
+   "last_price": 1.492,
+   "tick": 0.001,
+   "tick_bp": 6.7024,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sz159740.csv",
+   "obs_thu": 231,
+   "gross_bp": 3.9859,
+   "last_price": 0.433,
+   "tick": 0.001,
+   "tick_bp": 23.0947,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159742.csv",
+   "obs_thu": 185,
+   "gross_bp": 10.2434,
+   "last_price": 0.74,
+   "tick": 0.001,
+   "tick_bp": 13.5135,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159755.csv",
+   "obs_thu": 195,
+   "gross_bp": -14.8301,
+   "last_price": 0.935,
+   "tick": 0.001,
+   "tick_bp": 10.6952,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sz159766.csv",
+   "obs_thu": 126,
+   "gross_bp": -13.3823,
+   "last_price": 0.627,
+   "tick": 0.001,
+   "tick_bp": 15.949,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159781.csv",
+   "obs_thu": 152,
+   "gross_bp": -15.9539,
+   "last_price": 0.781,
+   "tick": 0.001,
+   "tick_bp": 12.8041,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159792.csv",
+   "obs_thu": 241,
+   "gross_bp": 2.2368,
+   "last_price": 0.452,
+   "tick": 0.001,
+   "tick_bp": 22.1239,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159801.csv",
+   "obs_thu": 102,
+   "gross_bp": -9.3485,
+   "last_price": 1.047,
+   "tick": 0.001,
+   "tick_bp": 9.5511,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sz159806.csv",
+   "obs_thu": 118,
+   "gross_bp": -2.1105,
+   "last_price": 0.765,
+   "tick": 0.001,
+   "tick_bp": 13.0719,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159813.csv",
+   "obs_thu": 278,
+   "gross_bp": -11.6628,
+   "last_price": 0.589,
+   "tick": 0.001,
+   "tick_bp": 16.9779,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159816.csv",
+   "obs_thu": 121,
+   "gross_bp": 1.2637,
+   "last_price": 114.125,
+   "tick": 0.001,
+   "tick_bp": 0.0876,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sz159819.csv",
+   "obs_thu": 255,
+   "gross_bp": -14.5834,
+   "last_price": 1.427,
+   "tick": 0.001,
+   "tick_bp": 7.0077,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sz159825.csv",
+   "obs_thu": 132,
+   "gross_bp": -7.541,
+   "last_price": 0.743,
+   "tick": 0.001,
+   "tick_bp": 13.459,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159828.csv",
+   "obs_thu": 111,
+   "gross_bp": -9.4255,
+   "last_price": 0.447,
+   "tick": 0.001,
+   "tick_bp": 22.3714,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159840.csv",
+   "obs_thu": 109,
+   "gross_bp": -14.4294,
+   "last_price": 0.398,
+   "tick": 0.001,
+   "tick_bp": 25.1256,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159841.csv",
+   "obs_thu": 224,
+   "gross_bp": -4.6005,
+   "last_price": 1.09,
+   "tick": 0.001,
+   "tick_bp": 9.1743,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sz159845.csv",
+   "obs_thu": 258,
+   "gross_bp": -12.4423,
+   "last_price": 2.637,
+   "tick": 0.001,
+   "tick_bp": 3.7922,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sz159852.csv",
+   "obs_thu": 139,
+   "gross_bp": -22.9422,
+   "last_price": 0.633,
+   "tick": 0.001,
+   "tick_bp": 15.7978,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159857.csv",
+   "obs_thu": 174,
+   "gross_bp": -17.7612,
+   "last_price": 0.591,
+   "tick": 0.001,
+   "tick_bp": 16.9205,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159865.csv",
+   "obs_thu": 172,
+   "gross_bp": -9.5719,
+   "last_price": 0.6,
+   "tick": 0.001,
+   "tick_bp": 16.6667,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159869.csv",
+   "obs_thu": 227,
+   "gross_bp": -31.1824,
+   "last_price": 0.925,
+   "tick": 0.001,
+   "tick_bp": 10.8108,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sz159870.csv",
+   "obs_thu": 116,
+   "gross_bp": -16.2156,
+   "last_price": 0.727,
+   "tick": 0.001,
+   "tick_bp": 13.7552,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159892.csv",
+   "obs_thu": 202,
+   "gross_bp": 0.983,
+   "last_price": 0.752,
+   "tick": 0.001,
+   "tick_bp": 13.2979,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159901.csv",
+   "obs_thu": 239,
+   "gross_bp": -8.0116,
+   "last_price": 2.805,
+   "tick": 0.001,
+   "tick_bp": 3.5651,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sz159905.csv",
+   "obs_thu": 145,
+   "gross_bp": -2.5965,
+   "last_price": 2.041,
+   "tick": 0.001,
+   "tick_bp": 4.8996,
+   "bucket": 3,
+   "grid": 4
+  },
+  {
+   "file": "sz159915.csv",
+   "obs_thu": 328,
+   "gross_bp": -13.2487,
+   "last_price": 2.479,
+   "tick": 0.001,
+   "tick_bp": 4.0339,
+   "bucket": 3,
+   "grid": 4
+  },
+  {
+   "file": "sz159919.csv",
+   "obs_thu": 328,
+   "gross_bp": -6.3827,
+   "last_price": 4.313,
+   "tick": 0.001,
+   "tick_bp": 2.3186,
+   "bucket": 5,
+   "grid": 2
+  },
+  {
+   "file": "sz159920.csv",
+   "obs_thu": 302,
+   "gross_bp": -0.618,
+   "last_price": 1.519,
+   "tick": 0.001,
+   "tick_bp": 6.5833,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sz159922.csv",
+   "obs_thu": 314,
+   "gross_bp": -10.403,
+   "last_price": 2.692,
+   "tick": 0.001,
+   "tick_bp": 3.7147,
+   "bucket": 3,
+   "grid": 3
+  },
+  {
+   "file": "sz159928.csv",
+   "obs_thu": 284,
+   "gross_bp": -9.0294,
+   "last_price": 0.719,
+   "tick": 0.001,
+   "tick_bp": 13.9082,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159929.csv",
+   "obs_thu": 113,
+   "gross_bp": -16.197,
+   "last_price": 1.336,
+   "tick": 0.001,
+   "tick_bp": 7.485,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sz159934.csv",
+   "obs_thu": 328,
+   "gross_bp": 7.2611,
+   "last_price": 7.834,
+   "tick": 0.001,
+   "tick_bp": 1.2765,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "sz159937.csv",
+   "obs_thu": 322,
+   "gross_bp": 7.8693,
+   "last_price": 7.481,
+   "tick": 0.001,
+   "tick_bp": 1.3367,
+   "bucket": 5,
+   "grid": 1
+  },
+  {
+   "file": "sz159941.csv",
+   "obs_thu": 305,
+   "gross_bp": -14.4306,
+   "last_price": 1.604,
+   "tick": 0.001,
+   "tick_bp": 6.2344,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sz159949.csv",
+   "obs_thu": 328,
+   "gross_bp": -14.5667,
+   "last_price": 1.103,
+   "tick": 0.001,
+   "tick_bp": 9.0662,
+   "bucket": 1,
+   "grid": 5
+  },
+  {
+   "file": "sz159952.csv",
+   "obs_thu": 256,
+   "gross_bp": -20.524,
+   "last_price": 1.505,
+   "tick": 0.001,
+   "tick_bp": 6.6445,
+   "bucket": 2,
+   "grid": 5
+  },
+  {
+   "file": "sz159967.csv",
+   "obs_thu": 253,
+   "gross_bp": -15.0854,
+   "last_price": 0.508,
+   "tick": 0.001,
+   "tick_bp": 19.685,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159972.csv",
+   "obs_thu": 170,
+   "gross_bp": 1.5294,
+   "last_price": 120.44,
+   "tick": 0.001,
+   "tick_bp": 0.083,
+   "bucket": 6,
+   "grid": 0
+  },
+  {
+   "file": "sz159980.csv",
+   "obs_thu": 181,
+   "gross_bp": 5.5473,
+   "last_price": 1.915,
+   "tick": 0.001,
+   "tick_bp": 5.2219,
+   "bucket": 2,
+   "grid": 4
+  },
+  {
+   "file": "sz159985.csv",
+   "obs_thu": 196,
+   "gross_bp": -0.4222,
+   "last_price": 2.258,
+   "tick": 0.001,
+   "tick_bp": 4.4287,
+   "bucket": 3,
+   "grid": 4
+  },
+  {
+   "file": "sz159992.csv",
+   "obs_thu": 315,
+   "gross_bp": -16.115,
+   "last_price": 0.795,
+   "tick": 0.001,
+   "tick_bp": 12.5786,
+   "bucket": 0,
+   "grid": 6
+  },
+  {
+   "file": "sz159993.csv",
+   "obs_thu": 109,
+   "gross_bp": -8.1058,
+   "last_price": 0.974,
+   "tick": 0.001,
+   "tick_bp": 10.2669,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sz159995.csv",
+   "obs_thu": 323,
+   "gross_bp": -15.1296,
+   "last_price": 0.917,
+   "tick": 0.001,
+   "tick_bp": 10.9051,
+   "bucket": 1,
+   "grid": 6
+  },
+  {
+   "file": "sz159996.csv",
+   "obs_thu": 190,
+   "gross_bp": -9.915,
+   "last_price": 1.314,
+   "tick": 0.001,
+   "tick_bp": 7.6104,
+   "bucket": 2,
+   "grid": 5
+  }
+ ],
+ "criteria": {
+  "min_net_pp": 2.0,
+  "min_obs": 100,
+  "min_names": 30,
+  "min_grids": 4,
+  "min_per_grid": 5,
+  "impact_bp_side": 1.0,
+  "weeks_per_year": 52.0,
+  "grid_edges_bp": [
+   0.0,
+   1.0,
+   2.0,
+   3.0,
+   4.0,
+   6.0,
+   10.0,
+   null
+  ]
+ },
+ "verdict": "CLOSE_LINE_NO_REACHABLE_GRID",
+ "verdict_note": "the widest grid band that can clear at one tick is [3, 4) bp (price >= 2.50 CNY); it grosses -8.70 bp at a 5.60 bp one-tick floor -> +1.61 pp/yr; every band sits under the +2.0 pp gate -> CLOSE_LINE_NO_REACHABLE_GRID: no 'one step <= X bp' rule for this book can pay one quotation step and still clear",
+ "claim": "the top-200 Thursday-night cost is re-quoted per GRID-WIDTH band (one step <= X bp), so a passing band is a rule a person can write, not a bucket edge picked to fit",
+ "caveats": [
+  "one tick is a LOWER bound on the spread; real books cross several ticks, so every net figure is optimistic.",
+  "grid bands are frozen bp thresholds (1/2/3/4/6/10 bp); they answer 'does a step-rule clear', never 'the optimal X'.",
+  "name-level Thursday means are averaged inside a band (equal weight per name); band sizes differ.",
+  "a name is banded by its latest selected price's grid width, so the band is its typical step, not a daily attribution.",
+  "impact stays the repo's 1.0 bp/side assumption; price is assumed to move in 0.001 CNY steps."
+ ]
+}

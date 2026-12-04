@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-04",
- "generated": "2026-12-04T10:13:13",
+ "generated": "2026-12-04T12:52:22",
  "market": {
   "state": "RED",
   "asof": "2026-12-03",
@@ -434,7 +434,7 @@
  "intraday": {
   "feed": "T-104 minute_feed (rolling 1m archive, bm-b lane)",
   "today": "2026-12-04",
-  "asof": null,
+  "asof": "2026-12-04 10:15:00",
   "n_held_with_feed": 2,
   "n_live": 0,
   "rows": [
@@ -450,12 +450,12 @@
    },
    {
     "symbol": "510050",
-    "status": "PREV_SESSION",
-    "latest_bar": null,
-    "latest_close": 2.909,
-    "prev_session_close": 2.909,
-    "day_change_pct": null,
-    "note": "上一场收盘档（今日 09:15 起随源点亮）"
+    "status": "LAGGED",
+    "latest_bar": "2026-12-04 10:15:00",
+    "latest_close": 2.897,
+    "prev_session_close": 2.895,
+    "day_change_pct": 0.07,
+    "age_min": 157.4
    },
    {
     "symbol": "511010",
@@ -618,7 +618,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 83571.4
+    "last_append_age_min": 83730.6
    },
    {
     "family": "FUND-VALUE-P1",
@@ -626,7 +626,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 84415.9
+    "last_append_age_min": 84575.0
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -634,7 +634,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 81209.2
+    "last_append_age_min": 81368.4
    }
   ]
  },
@@ -722,7 +722,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-04T06:37:14",
+  "generated": "2026-12-04T11:01:14",
   "cutoff": "2026-12-03",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -2210,7 +2210,7 @@
    }
   },
   "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T10:08:07+08:00"
+  "source_generated": "2026-12-04T11:15:47+08:00"
  },
  "carry_cash_leg": {
   "present": true,
@@ -3356,12 +3356,12 @@
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-12-04T10:12:26",
+  "as_of": "2026-12-04T11:12:43",
   "verdict": "attention",
   "counts": {
    "retired": 1,
-   "in_sync": 13,
-   "behind_1d": 2
+   "in_sync": 14,
+   "behind_1d": 1
   },
   "n_lanes": 16,
   "machine": "bm-c",
@@ -3371,7 +3371,7 @@
     "lane": "marks",
     "host": "bm-b",
     "host_alive": false,
-    "host_age_h": 837.49,
+    "host_age_h": 838.49,
     "state": "behind_1d",
     "tail": "2026-12-02",
     "expected": "2026-12-03",
@@ -3380,25 +3380,11 @@
     ],
     "loss_mode": "an intraday tick capture: a day with no marks file cannot be rebuilt by any machine -- the file is append-only and the ticks it would have held are gone",
     "takeover_capable": true
-   },
-   {
-    "lane": "minute_feed",
-    "host": "bm-c",
-    "host_alive": true,
-    "host_age_h": 0.38,
-    "state": "behind_1d",
-    "tail": "2026-12-02",
-    "expected": "2026-12-03",
-    "missing_days": [
-     "2026-12-03"
-    ],
-    "loss_mode": "a minute bar outside the source's rolling window is gone",
-    "takeover_capable": false
    }
   ],
   "hosts": {
    "bm-a": {
-    "age_h": 374.32,
+    "age_h": 375.33,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3409,7 +3395,7 @@
     }
    },
    "bm-b": {
-    "age_h": 837.49,
+    "age_h": 838.49,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
