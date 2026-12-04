@@ -6445,3 +6445,5 @@ StartBoundary `2026-12-04T09:25:00+08:00`、Interval `PT10M`。
 - S7：`register_loop_task` 幂等 no-op（pin=0，首火 08:40）；`register_watchdog_task` 重注册成功但 **S4U XML 翻面仍「拒绝访问」**＝既有提权 backlog；pre-commit / pre-push 两爪重装（LF 归一）；attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）
 - 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 + QA 1 = 5（≤5 预算内；脚本/报告面属产品产出）
 - 未做（如实）：①链剩 397 腿未跑（本轮 195 腿 rc0 = 18 收尾 + 60 + 60 + dualrun 等首腿）；②三条新面仍未接链腿（`month_concentration` / `capacity_caveat_drift_audit` / `f_book_year_boundary`，链片在飞不动 LEGS）；③全量冒烟未重跑（链片/采集器在飞会让面代差红，按 r2437 判例）
+
+- **r2452 送达自证（08:4x）**：commit 1005238976 已推 origin/main（a714efe6d7..1005238976，11 件 / +387 −308）；push 后 fetch git rev-list --left-right --count origin/main...HEAD = **0/0**；git ls-tree 点名在位 scripts/daily_report.py、docs/daily_report/REPORT-2026-12-04.md、qa/daily-report-hold-qualifier-r2452.md、knowledge/METHODOLOGY_ASSETS.md → **本地未达 origin commit 数=0**。
