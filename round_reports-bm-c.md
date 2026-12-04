@@ -6616,3 +6616,20 @@ egime_thermo Money02 面板不在本机诚实 no-op；daily_scorecard 接管 der
 
 2026-12-04 13:24 | 2462 | 生产复合书成本常数审计（10bp/边 vs 逐名报价栅格）：实测地板 3.53bp/边 → 常数保守 +0.84pp/年、CAGR 12.42% vs 11.48%；本书成交名字最高一格 7.77bp 无一超常数；控制腿双零（钩子==标量、常数==发布面 11.48%）| 证据: selftest 21/21、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0（50.8s）、nobond_vt check rc0、dualrun streak 39、attrition CLEAN、冒烟 1 红已重 derive rc0（全量未跑）| 下轮: 多格成本梯 + CEO 页接线 | 本地未达 origin commit 数=本轮 commit 后自证
 - **送达自证**：commit `8f88cea7ed` 已 push，`fetch` 后 `origin/main..HEAD`=**0**，`ls-tree origin/main` 可见 `scripts/etf_book_grid_floor.py` / `results/etf_book_grid_floor.json` / `qa/grid-floor-r2462.md` → **本地未达 origin commit 数=0**。S7 自愈：`register_loop_task` 幂等 no-op（pin=0，首火 13:30）；`register_watchdog_task` 重建成功但 **S4U 翻转仍「拒绝访问」**（既有提权 backlog，如实披露）；pre-commit / pre-push 爪本次均需重装（现已 LF 归一安装）。
+
+## r2463 — 2026-12-04T13:47+08:00 bm-c
+
+- **当前活**：把 r2462 的一格尺子按**深度叠起来**（1/2/3 格），回答「这本书的成本假设到底有多脆」——第一份把「常数 10 bp/边」翻译成「走几格」的读数。
+- **最近实物**：`scripts/etf_book_grid_ladder.py`（run/check/selftest）+ `results/etf_book_grid_ladder.json`（cutoff 2026-12-03）+ `research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md`（先冻结后跑·含 §8 事后披露）+ `research/ETF-BOOK-GRID-LADDER.md`（数字块由面渲染）+ `qa/grid-ladder-r2463.md`。
+- **判决 `LADDER_ROBUST_TO_THREE_GRIDS`**：k=1/2/3 每边 **3.53 / 8.60 / 13.67 bp** → 年成本 **0.46 / 1.12 / 1.78 pp** → CAGR **+12.42 / +11.68 / +10.96%**（夏普 1.213/1.148/1.083，回撤 −10.12/−10.26/−10.39%）。**三档全在 +2.0% keep 线之上**。
+- **最要紧的一行**：生产常数 10 bp/边 **≈ 走 2.28 格**（在测到的 1..3 格之间内插）。所以 r2462「常数是保守的」要收窄成：常数不是比一格保守，而是**恰好两格多的行走价**；每多走一格 **+5.07 bp/边 = +0.66 pp/年**，深度不是这本书的死因，因为它年换手只有十余次。
+- **保本格数 > 3（测程外不外推）**：prereg §4 冻结「不落档内 = 报 > 或 < 边界」，所以只报「在测程之外」，不给外推数。
+- **控制腿三钉全 0**：①`cost_fn` 复现常数与标量路径 **max|Δ|=0.0**；②本面常数流 CAGR 11.48 == 发布面 `nobond_vt08` 11.48（差 0.000 pp）；③本面 **k=1 档 == r2462 地板面**（cost_floor_bp 差 0.0000 bp、CAGR 差 0.000 pp）——同一本书、同一条路径。
+- **一格就贵过常数的成交名义占比 = 0%**（与 r2462 最高一格 7.77 bp 一致）：常数在这本书上不被**价差**打穿，只在**深度（≥3 格）**才被打穿。
+- **验收证据**：selftest **22/22 PASS**；`check` **rc0**（面 + 页面块逐字重 derive，手改一位即红）；attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；冒烟实况见下。
+- **S1 冒烟（当窗处置）**：轮首探针 = **SMOKE_RUNNING**（他宿主 pid 22324 起的全量冒烟，按律等它收、不起第二张）→ 13:45:17 收 **835 腿 / 834 PASS / 1 FAIL**：唯一红 = chain contract-word audit 报 STALE（链腿表被 peer 13:19 加腿 464→467 后审计面停在 13:03）→ `run` 重发面（7.5s·467 腿/208 写者腿/13 候选/0 永久红）→ `--check` **rc0**（自愈）。**全量冒烟本轮未重跑**（他宿主在同树跑冒烟 + 竞争探针 rc3，按 r1907 不起第二张），红项已按腿直验。
+- **S0/S0.5**：machine=bm-c；**竞争探针轮首 rc3 CONTENTION**（三宿主、40 个共享面在轮前被他宿主写过、peer 曾写 `Tools/s6_chain_bmc.py` 与 CEO 页）→ **本轮只落新增文件面**，禁改共享面、禁重跑 S6 链（见「未做」）；孤儿面=**0**；`fleet/orders` **119 件 vs ack 338 → 0 未回执**；集团 `docs/decisions.md` 原生字节 250,586B / sha256 `79e3083b…` **== 水位 → 零新决策**（未走 PS 字符串往返，r1911/r2048 口径）。
+- **未做（如实）**：①**未接进 `Tools/s6_chain_bmc.py`**（竞争 rc3 + 该文件正被 peer 写）；②**未在 CEO 页「这份书做不做」节印成本梯**（CEO 页是共享面，同因）；③**S6 链未跑**（同因，非跳过）；④深度按档给、不按每笔真实量估；冲击常数不随 k 增长；成本只进净值不回改选股；⑤全量冒烟未重跑（见 S1）。
+- **下个里程碑（≤48h）**：把「每多走一格 = +5.07 bp/边」接进链 + 印到 CEO 页「这份书做不做」一节（需干净轮）。
+
+2026-12-04 13:47 | 2463 | 生产复合书的成本尺子按深度叠起来（1/2/3 格）：3.53/8.60/13.67 bp/边 → CAGR +12.42/+11.68/+10.96% 三档全过 keep 线，保本格数 >3 不外推；常数 10bp ≈ 2.28 格行走；k=1 与 r2462 地板面逐位一致（0.0bp/0.0pp）| 证据: selftest 22/22、check rc0、控制腿三钉全 0、attrition CLEAN、冒烟 835 腿仅 1 红（契约字面）已重发 rc0 | 下轮: 接链 + CEO 页接线（需干净轮） | 本地未达 origin commit 数=本轮 commit 后自证
