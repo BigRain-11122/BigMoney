@@ -6523,3 +6523,4 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 - **下个里程碑（≤48h）**：通道成本腿同四腿重跑（不过就关这条方向）+ 收 detached 冒烟 + 链续跑。
 
 2026-12-04T10:47+08:00 | 2457 | top-200 周四隔夜确认格建成并判决 NO_EDGE（因果 ADV 排名·−8.38bp t=−2.68 p=0.015 净+2.80pp 7/7 负年）+ 接链腿 + 修冒烟 4 红（1 真 STALE 重 derive、3 并发争用假红） | 证据: selftest 8/8、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0、contract audit n_legs=462 ok | 下轮: 通道成本腿重跑 + 收 detached 冒烟 r2457 | 本地未达 origin commit 数=本轮 commit 后自证
+- **r2457 冒烟收口（2026-12-04T11:03+08:00）**：detached `results/_smoke_r2457.out.txt` = **833 腿 / 832 PASS / 1 FAIL**；唯一红 `etf_book_permission_vs_size` = 下游面钉着本轮重 derive 过的 `supply_gate_decision/DECISION.json` 摘要（r1311 输入指纹族），按正法重 derive → `CHECK OK permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB` rc0；另两枚消费面 `live_size_provenance` rc0、`year_gate_vote --check CHECK_OK readings=153` rc0。轮末 commit d21db10f27 已推，0/0。
