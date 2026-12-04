@@ -2303,17 +2303,13 @@ def main() -> int:
     except Exception as e:
         check("product: index-futures proxy noise (selftest 21 legs)", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/idx_fut_proxy_noise.py", "--check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: index-futures proxy noise re-derived",
-              _r.returncode == 0, f"exit={_r.returncode} | {_tail[:110]}")
+        check_contract("product: index-futures proxy noise re-derived",
+                       "scripts/idx_fut_proxy_noise.py", ["--check"], 180, need=())
     except Exception as e:
         check("product: index-futures proxy noise re-derived", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/idx_fut_roll_gap.py", "--check"], 120)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: index-futures roll-gap states re-derived",
-              _r.returncode == 0, f"exit={_r.returncode} | {_tail[:110]}")
+        check_contract("product: index-futures roll-gap states re-derived",
+                       "scripts/idx_fut_roll_gap.py", ["--check"], 120, need=())
     except Exception as e:
         check("product: index-futures roll-gap states re-derived", False, str(e))
     # r1847: data/futures_contracts had no writer anywhere in this repo (r1843), so the roll
@@ -2328,10 +2324,8 @@ def main() -> int:
     except Exception as e:
         check("product: futures contract panel has a producer (selftest 8 legs)", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/update_futures_contracts.py", "--check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: futures contract refresh re-derived from the panel",
-              _r.returncode == 0, f"exit={_r.returncode} | {_tail[:110]}")
+        check_contract("product: futures contract refresh re-derived from the panel",
+                       "scripts/update_futures_contracts.py", ["--check"], 180, need=())
     except Exception as e:
         check("product: futures contract refresh re-derived from the panel", False, str(e))
     # r1873: four axes had four sentences in four research files, so a reader could always
@@ -2346,10 +2340,8 @@ def main() -> int:
     except Exception as e:
         check("product: closed-axes face refuses a missing axis (selftest 19 legs)", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/etf_book_closed_axes.py", "--check"], 120)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: closed-axes verdict re-derived from the four faces it quotes",
-              _r.returncode == 0, f"exit={_r.returncode} | {_tail[:110]}")
+        check_contract("product: closed-axes verdict re-derived from the four faces it quotes",
+                       "scripts/etf_book_closed_axes.py", ["--check"], 120, need=())
     except Exception as e:
         check("product: closed-axes verdict re-derived from the four faces it quotes",
               False, str(e))
@@ -2409,10 +2401,8 @@ def main() -> int:
     except Exception as e:
         check("product: roll tenor prices both policies (selftest 27 legs)", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/idx_fut_roll_tenor.py", "--check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: roll tenor re-derives from the contract panel",
-              _r.returncode == 0, f"exit={_r.returncode} | {_tail[:110]}")
+        check_contract("product: roll tenor re-derives from the contract panel",
+                       "scripts/idx_fut_roll_tenor.py", ["--check"], 180, need=())
     except Exception as e:
         check("product: roll tenor re-derives from the contract panel", False, str(e))
     try:
@@ -2639,11 +2629,9 @@ def main() -> int:
     except Exception as e:
         check("product: carry capacity lots (selftest)", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/idx_fut_carry_capacity_lots.py", "check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: carry capacity lots (size re-derived from today's panel)",
-              _r.returncode == 0 and "CHECK_OK" in _tail,
-              f"exit={_r.returncode} | {_tail[:140]}")
+        check_contract("product: carry capacity lots (size re-derived from today's panel)",
+                       "scripts/idx_fut_carry_capacity_lots.py", ["check"], 180,
+                       need=("CHECK_OK",))
     except Exception as e:
         check("product: carry capacity lots (size re-derived from today's panel)", False, str(e))
     # r2097: five carry faces each printed a range; the decision they add up to (IC reportable
@@ -2659,11 +2647,9 @@ def main() -> int:
     except Exception as e:
         check("product: carry decision face (selftest)", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/idx_fut_carry_decision_face.py", "check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: carry decision face (the five ranges add up to one answer)",
-              _r.returncode == 0 and "CHECK_OK" in _tail,
-              f"exit={_r.returncode} | {_tail[:140]}")
+        check_contract("product: carry decision face (the five ranges add up to one answer)",
+                       "scripts/idx_fut_carry_decision_face.py", ["check"], 180,
+                       need=("CHECK_OK",))
     except Exception as e:
         check("product: carry decision face (the five ranges add up to one answer)", False, str(e))
     # r1932: the carry book and the ETF core are two ways to be long with the same money.
@@ -2679,11 +2665,9 @@ def main() -> int:
     except Exception as e:
         check("product: carry-vs-ETF swap rulers (selftest)", False, str(e))
     try:
-        _r = _leg_memo([sys.executable, "scripts/capital_substitution.py", "check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: carry-vs-ETF swap rulers (face re-derived from its inputs)",
-              _r.returncode == 0 and "check OK" in _tail,
-              f"exit={_r.returncode} | {_tail[:140]}")
+        check_contract("product: carry-vs-ETF swap rulers (face re-derived from its inputs)",
+                       "scripts/capital_substitution.py", ["check"], 180,
+                       need=("check OK",))
     except Exception as e:
         check("product: carry-vs-ETF swap rulers (face re-derived from its inputs)",
               False, str(e))
