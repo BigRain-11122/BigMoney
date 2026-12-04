@@ -13328,13 +13328,37 @@ def selftest():
     chk("L78 vol window: a different verdict prints a different sentence",
         "这条轴不承重" in _render_vw(_vw_inert)
         and "有窗口赢过在册值" not in _render_vw(_vw_inert), "")
+    def _vw_section(md):
+        """Only the 60-day window block (r2208's rule, applied to this leg in r2474).
+
+        A page-wide substring test answers a different question: the grid ladder printed
+        right below this section shows 1.0573 for the 30-day arm, so "1.057 must not
+        appear" was red for a number that belongs to another face -- the honesty branch
+        was correct all along and the assertion was measuring the whole page.
+        """
+        i = md.find("## ")
+        while i >= 0:
+            j = md.find("\n## ", i + 1)
+            block = md[i:] if j < 0 else md[i:j]
+            if "60 日窗口" in block.split("\n", 1)[0]:
+                # the edge-grid block lives under this heading as a `###` subsection and
+                # prints 1.0573 for its own 30-day arm -- stop at the first sub-heading.
+                k = block.find("\n### ")
+                return block if k < 0 else block[:k]
+            i = (j + 1) if j >= 0 else -1
+        return ""
+
     _md_vw_gone = _render_vw({"status": "missing", "artifact": VOLWIN_JSON})
     _md_vw_drift = _render_vw({"status": "drift", "artifact": VOLWIN_JSON})
+    _sec_vw_gone = _vw_section(_md_vw_gone)
+    _sec_vw_drift = _vw_section(_md_vw_drift)
     chk("L79 vol window: absent or a verdict that will not recompute reads 'cannot "
         "verify' and prints no arithmetic",
-        "无法核验" in _md_vw_gone and "无法核验" in _md_vw_drift
-        and "1.057" not in _md_vw_gone and "1.057" not in _md_vw_drift
-        and "有窗口赢过在册值" not in _md_vw_drift, "")
+        _sec_vw_gone and _sec_vw_drift
+        and "无法核验" in _sec_vw_gone and "无法核验" in _sec_vw_drift
+        and "1.057" not in _sec_vw_gone and "1.057" not in _sec_vw_drift
+        and "有窗口赢过在册值" not in _sec_vw_drift,
+        "section-scoped: the grid ladder below prints 1.0573 of its own (r2208)")
 
     # r1207 / E324: the headline table is priced one bar in the future ------------------
     def _render_lk(lk):

@@ -1,11 +1,11 @@
 {
  "face": "etf_book_admit_cost_ladder",
  "book_family": "nobond_vt08",
- "asof": "2026-12-03T01:18:27+08:00",
- "evidence_cutoff": "2026-12-02",
+ "asof": "2026-12-04T20:24:26+08:00",
+ "evidence_cutoff": "2026-12-04",
  "inputs": {
-  "published_arms": "b91ef4c190f8d36b88781af023c6c2443fa3c110c40d227f0c36d289d6a5a8ee",
-  "control_receipt": "bb4d613de50297482d559f90a77abaa211e54de166fe9476816b209ae4cbdce8"
+  "published_arms": "1abd6142c32c72752ea8dc9f16beae4ea89ce3a128d2a0e8cc53874d96b46144",
+  "control_receipt": "1135f0b8151ca23d5b2137cc0a3fd47b1b1429c9907e886ca96bedaf3662c7e5"
  },
  "question": "the gate has two ADMIT arms that clear the top-2 line by less than a third of a point -- is that margin a property of the lever or of the 10bp cost?",
  "rule": {
@@ -42,8 +42,8 @@
    "Y4_top2_share": false,
    "C1_capacity": null
   },
-  "top2_share": 0.7071,
-  "top2_distance_pp": 0.71,
+  "top2_share": 0.7066,
+  "top2_distance_pp": 0.66,
   "cagr_pct": 11.48,
   "sharpe": 1.131,
   "maxdd_pct": -10.21,
@@ -87,7 +87,7 @@
    },
    {
     "year": "2026",
-    "net_pct": 1.1265,
+    "net_pct": 1.178,
     "cohorts": 4,
     "partial": false
    }
@@ -98,8 +98,8 @@
  "selected_arms": [
   "rebal=10",
   "vol_target=None",
-  "vol_target=0.1",
-  "n_hold=10"
+  "n_hold=10",
+  "vol_target=0.1"
  ],
  "ladder": [
   {
@@ -110,9 +110,9 @@
    "source": "published@10bp",
    "verdict": "ADMIT",
    "checks": null,
-   "top2_share": 0.6642,
-   "top2_distance_pp": -3.58,
-   "cagr_pct": 12.59,
+   "top2_share": 0.6633,
+   "top2_distance_pp": -3.67,
+   "cagr_pct": 12.6,
    "sharpe": null,
    "maxdd_pct": -10.32,
    "turnover": null,
@@ -132,10 +132,10 @@
     "Y4_top2_share": false,
     "C1_capacity": null
    },
-   "top2_share": 0.7366,
-   "top2_distance_pp": 3.66,
-   "cagr_pct": 10.06,
-   "sharpe": 0.991,
+   "top2_share": 0.7354,
+   "top2_distance_pp": 3.54,
+   "cagr_pct": 10.07,
+   "sharpe": 0.992,
    "maxdd_pct": -11.49,
    "turnover": 0.938435,
    "years": [
@@ -177,7 +177,7 @@
     },
     {
      "year": "2026",
-     "net_pct": -5.1766,
+     "net_pct": -5.0597,
      "cohorts": 4,
      "partial": false
     }
@@ -197,10 +197,10 @@
     "Y4_top2_share": false,
     "C1_capacity": null
    },
-   "top2_share": 0.8515,
-   "top2_distance_pp": 15.15,
-   "cagr_pct": 7.58,
-   "sharpe": 0.766,
+   "top2_share": 0.8497,
+   "top2_distance_pp": 14.97,
+   "cagr_pct": 7.59,
+   "sharpe": 0.767,
    "maxdd_pct": -14.15,
    "turnover": 0.938435,
    "years": [
@@ -242,7 +242,7 @@
     },
     {
      "year": "2026",
-     "net_pct": -7.5914,
+     "net_pct": -7.4774,
      "cohorts": 4,
      "partial": false
     }
@@ -256,8 +256,8 @@
    "source": "published@10bp",
    "verdict": "CONDITIONAL",
    "checks": null,
-   "top2_share": 0.7005,
-   "top2_distance_pp": 0.05,
+   "top2_share": 0.7001,
+   "top2_distance_pp": 0.01,
    "cagr_pct": 15.83,
    "sharpe": null,
    "maxdd_pct": -15.77,
@@ -278,8 +278,8 @@
     "Y4_top2_share": false,
     "C1_capacity": null
    },
-   "top2_share": 0.7496,
-   "top2_distance_pp": 4.96,
+   "top2_share": 0.7491,
+   "top2_distance_pp": 4.91,
    "cagr_pct": 13.74,
    "sharpe": 0.901,
    "maxdd_pct": -16.04,
@@ -323,7 +323,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 1.6158,
+     "net_pct": 1.6772,
      "cohorts": 4,
      "partial": false
     }
@@ -343,8 +343,8 @@
     "Y4_top2_share": false,
     "C1_capacity": null
    },
-   "top2_share": 0.8145,
-   "top2_distance_pp": 11.45,
+   "top2_share": 0.8139,
+   "top2_distance_pp": 11.39,
    "cagr_pct": 11.67,
    "sharpe": 0.783,
    "maxdd_pct": -16.3,
@@ -388,7 +388,153 @@
     },
     {
      "year": "2026",
-     "net_pct": -0.3654,
+     "net_pct": -0.3052,
+     "cohorts": 4,
+     "partial": false
+    }
+   ]
+  },
+  {
+   "arm": "n_hold=10",
+   "lever": "n_hold",
+   "value": 10,
+   "cost_bp_per_side": 10.0,
+   "source": "published@10bp",
+   "verdict": "CONDITIONAL",
+   "checks": null,
+   "top2_share": 0.7201,
+   "top2_distance_pp": 2.01,
+   "cagr_pct": 10.13,
+   "sharpe": null,
+   "maxdd_pct": -11.03,
+   "turnover": null,
+   "years": null
+  },
+  {
+   "arm": "n_hold=10",
+   "lever": "n_hold",
+   "value": 10,
+   "cost_bp_per_side": 20.0,
+   "source": "computed",
+   "verdict": "CONDITIONAL",
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": null
+   },
+   "top2_share": 0.7706,
+   "top2_distance_pp": 7.06,
+   "cagr_pct": 8.85,
+   "sharpe": 0.913,
+   "maxdd_pct": -11.24,
+   "turnover": 0.971313,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 5.8506,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.9788,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7591,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 6.4059,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 7.4914,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 42.4012,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.3767,
+     "cohorts": 4,
+     "partial": false
+    }
+   ]
+  },
+  {
+   "arm": "n_hold=10",
+   "lever": "n_hold",
+   "value": 10,
+   "cost_bp_per_side": 30.0,
+   "source": "computed",
+   "verdict": "CONDITIONAL",
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": null
+   },
+   "top2_share": 0.8364,
+   "top2_distance_pp": 13.64,
+   "cagr_pct": 7.58,
+   "sharpe": 0.793,
+   "maxdd_pct": -12.02,
+   "turnover": 0.971313,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 5.0723,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 2.819,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -2.6861,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.8342,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 6.1079,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 40.6435,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": -0.8961,
      "cohorts": 4,
      "partial": false
     }
@@ -402,8 +548,8 @@
    "source": "published@10bp",
    "verdict": "CONDITIONAL",
    "checks": null,
-   "top2_share": 0.7222,
-   "top2_distance_pp": 2.22,
+   "top2_share": 0.7218,
+   "top2_distance_pp": 2.18,
    "cagr_pct": 12.8,
    "sharpe": null,
    "maxdd_pct": -12.63,
@@ -424,8 +570,8 @@
     "Y4_top2_share": false,
     "C1_capacity": null
    },
-   "top2_share": 0.7752,
-   "top2_distance_pp": 7.52,
+   "top2_share": 0.7746,
+   "top2_distance_pp": 7.46,
    "cagr_pct": 11.12,
    "sharpe": 0.94,
    "maxdd_pct": -12.85,
@@ -469,7 +615,7 @@
     },
     {
      "year": "2026",
-     "net_pct": -0.4949,
+     "net_pct": -0.4348,
      "cohorts": 4,
      "partial": false
     }
@@ -489,10 +635,10 @@
     "Y4_top2_share": false,
     "C1_capacity": null
    },
-   "top2_share": 0.8448,
-   "top2_distance_pp": 14.48,
+   "top2_share": 0.844,
+   "top2_distance_pp": 14.4,
    "cagr_pct": 9.47,
-   "sharpe": 0.813,
+   "sharpe": 0.814,
    "maxdd_pct": -13.07,
    "turnover": 1.243675,
    "years": [
@@ -534,153 +680,7 @@
     },
     {
      "year": "2026",
-     "net_pct": -2.1444,
-     "cohorts": 4,
-     "partial": false
-    }
-   ]
-  },
-  {
-   "arm": "n_hold=10",
-   "lever": "n_hold",
-   "value": 10,
-   "cost_bp_per_side": 10.0,
-   "source": "published@10bp",
-   "verdict": "CONDITIONAL",
-   "checks": null,
-   "top2_share": 0.7223,
-   "top2_distance_pp": 2.23,
-   "cagr_pct": 10.11,
-   "sharpe": null,
-   "maxdd_pct": -11.03,
-   "turnover": null,
-   "years": null
-  },
-  {
-   "arm": "n_hold=10",
-   "lever": "n_hold",
-   "value": 10,
-   "cost_bp_per_side": 20.0,
-   "source": "computed",
-   "verdict": "CONDITIONAL",
-   "checks": {
-    "Y1_positive_years_share": true,
-    "Y2_median_positive": true,
-    "Y3_worst_year": true,
-    "Y4_top2_share": false,
-    "C1_capacity": null
-   },
-   "top2_share": 0.7732,
-   "top2_distance_pp": 7.32,
-   "cagr_pct": 8.82,
-   "sharpe": 0.911,
-   "maxdd_pct": -11.24,
-   "turnover": 0.971313,
-   "years": [
-    {
-     "year": "2020",
-     "net_pct": 5.8506,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2021",
-     "net_pct": 3.9788,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2022",
-     "net_pct": -1.7591,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2023",
-     "net_pct": 6.4059,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2024",
-     "net_pct": 7.4914,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2025",
-     "net_pct": 42.4012,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2026",
-     "net_pct": 0.1573,
-     "cohorts": 4,
-     "partial": false
-    }
-   ]
-  },
-  {
-   "arm": "n_hold=10",
-   "lever": "n_hold",
-   "value": 10,
-   "cost_bp_per_side": 30.0,
-   "source": "computed",
-   "verdict": "CONDITIONAL",
-   "checks": {
-    "Y1_positive_years_share": true,
-    "Y2_median_positive": true,
-    "Y3_worst_year": true,
-    "Y4_top2_share": false,
-    "C1_capacity": null
-   },
-   "top2_share": 0.8397,
-   "top2_distance_pp": 13.97,
-   "cagr_pct": 7.55,
-   "sharpe": 0.79,
-   "maxdd_pct": -12.02,
-   "turnover": 0.971313,
-   "years": [
-    {
-     "year": "2020",
-     "net_pct": 5.0723,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2021",
-     "net_pct": 2.819,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2022",
-     "net_pct": -2.6861,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2023",
-     "net_pct": 4.8342,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2024",
-     "net_pct": 6.1079,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2025",
-     "net_pct": 40.6435,
-     "cohorts": 4,
-     "partial": false
-    },
-    {
-     "year": "2026",
-     "net_pct": -1.1127,
+     "net_pct": -2.0853,
      "cohorts": 4,
      "partial": false
     }
@@ -689,7 +689,7 @@
  ],
  "summary": {
   "verdict": "PASS_IS_A_COST_ASSUMPTION",
-  "sentence": "every arm that clears the top-2 line at 10bp flips at 20bp/side (rebal=10 0.6642 -> 0.7366); those passes were margins of 3.58 pp against a 0.70 line -- the pass belongs to the 10bp cost, not to the lever; the near misses it also priced (n_hold=10 0.7732, vol_target=0.1 0.7752, vol_target=None 0.7496) never cleared the line at any cost",
+  "sentence": "every arm that clears the top-2 line at 10bp flips at 20bp/side (rebal=10 0.6633 -> 0.7354); those passes were margins of 3.67 pp against a 0.70 line -- the pass belongs to the 10bp cost, not to the lever; the near misses it also priced (n_hold=10 0.7706, vol_target=0.1 0.7746, vol_target=None 0.7491) never cleared the line at any cost",
   "arms": [
    {
     "arm": "n_hold=10",
@@ -698,12 +698,12 @@
     "passing_costs_bp": [],
     "survives_20bp": false,
     "highest_passing_bp": null,
-    "top2_at_10bp": 0.7223,
-    "top2_at_20bp": 0.7732,
-    "top2_moved_pp_10_to_20": 5.09,
+    "top2_at_10bp": 0.7201,
+    "top2_at_20bp": 0.7706,
+    "top2_moved_pp_10_to_20": 5.05,
     "maxdd_at_10bp": -11.03,
     "maxdd_at_20bp": -11.24,
-    "cagr_at_20bp": 8.82
+    "cagr_at_20bp": 8.85
    },
    {
     "arm": "rebal=10",
@@ -714,12 +714,12 @@
     ],
     "survives_20bp": false,
     "highest_passing_bp": 10.0,
-    "top2_at_10bp": 0.6642,
-    "top2_at_20bp": 0.7366,
-    "top2_moved_pp_10_to_20": 7.24,
+    "top2_at_10bp": 0.6633,
+    "top2_at_20bp": 0.7354,
+    "top2_moved_pp_10_to_20": 7.21,
     "maxdd_at_10bp": -10.32,
     "maxdd_at_20bp": -11.49,
-    "cagr_at_20bp": 10.06
+    "cagr_at_20bp": 10.07
    },
    {
     "arm": "vol_target=0.1",
@@ -728,9 +728,9 @@
     "passing_costs_bp": [],
     "survives_20bp": false,
     "highest_passing_bp": null,
-    "top2_at_10bp": 0.7222,
-    "top2_at_20bp": 0.7752,
-    "top2_moved_pp_10_to_20": 5.3,
+    "top2_at_10bp": 0.7218,
+    "top2_at_20bp": 0.7746,
+    "top2_moved_pp_10_to_20": 5.28,
     "maxdd_at_10bp": -12.63,
     "maxdd_at_20bp": -12.85,
     "cagr_at_20bp": 11.12
@@ -742,9 +742,9 @@
     "passing_costs_bp": [],
     "survives_20bp": false,
     "highest_passing_bp": null,
-    "top2_at_10bp": 0.7005,
-    "top2_at_20bp": 0.7496,
-    "top2_moved_pp_10_to_20": 4.91,
+    "top2_at_10bp": 0.7001,
+    "top2_at_20bp": 0.7491,
+    "top2_moved_pp_10_to_20": 4.9,
     "maxdd_at_10bp": -15.77,
     "maxdd_at_20bp": -16.04,
     "cagr_at_20bp": 13.74
@@ -756,8 +756,8 @@
   "robust_at_30bp": [],
   "not_selected": [
    "n_hold=3",
-   "rebal=40",
-   "n_hold=8"
+   "n_hold=8",
+   "rebal=40"
   ]
  },
  "honest": [
@@ -767,5 +767,5 @@
   "a pass bought with a wider drawdown is printed with that drawdown, not hidden behind the verdict",
   "no line is moved: this file never proposes a different top-2 threshold"
  ],
- "elapsed_sec": 46.2
+ "elapsed_sec": 58.1
 }

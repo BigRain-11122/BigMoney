@@ -90,6 +90,12 @@ OVER_HURDLE_CNY = 500.0
 GATE_PATH = os.path.join(OUT_DIR, "_fetch_gate.json")
 CLOSE_CUTOFF = (15, 30)
 RETRY_BACKOFF_MIN = 30
+# r2474: a session photographed at the close carries no unit NAV (funds publish in the
+# evening), so the gate has to allow ONE throttled re-photograph of the same session
+# after the NAVs exist. Without it the board's denominator stayed a day old all evening
+# and every face that divides by it printed yesterday's premium as today's.
+NAV_PUBLISH_AFTER = (18, 30)
+NAV_REARM_MIN = 45
 # r1883: the chain is armed AT the close, but it has to actually run before today's
 # board exists. Counting 15:31 as a hole made `board_gap` report a hole every day for
 # the minutes between the close and the capture -- and a reader holding the page would
@@ -1065,7 +1071,45 @@ def _snap_present(session, today, snap_exists):
     return os.path.exists(p) and os.path.getsize(p) > 0
 
 
-def gate(now=None, force=False, days=_AUTO, snap_exists=None, gate_state=None):
+def _nav_values(session, nav_board=_AUTO):
+    """How many unit NAVs the board holds for `session`; None = nothing to say.
+
+    `nav_board` injects the answer for the selftest; otherwise the persisted board is
+    read. A board filed under another session, or one that cannot be parsed, is 'no
+    reading' (None) rather than 0 -- only a board that says "zero NAVs" may re-arm.
+    """
+    if nav_board is not _AUTO:
+        return nav_board
+    p = _nav_ok_path(session)
+    if not os.path.exists(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as f:
+            blob = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if blob.get("session") != session:
+        return None
+    return len(blob.get("codes") or [])
+
+
+def _nav_age_min(session, now, nav_age_min=_AUTO):
+    """Minutes since the board for `session` was last written; None = unknown."""
+    if nav_age_min is not _AUTO:
+        return nav_age_min
+    p = _nav_ok_path(session)
+    if not os.path.exists(p):
+        return None
+    try:
+        import datetime as _dt
+        stamp = _dt.datetime.fromtimestamp(os.path.getmtime(p))
+        return max(0.0, (now - stamp).total_seconds() / 60.0)
+    except (OSError, ValueError):
+        return None
+
+
+def gate(now=None, force=False, days=_AUTO, snap_exists=None, gate_state=None,
+         nav_board=_AUTO, nav_age_min=_AUTO):
     """May `fetch` hit the source right now? -> (run, session, reason).
 
     Every input is injectable so the selftest can drive the clock, the calendar and
@@ -1112,6 +1156,24 @@ def gate(now=None, force=False, days=_AUTO, snap_exists=None, gate_state=None):
                                 "is printing is still that close" % (prev, today))
         return False, today, "before the 15:30 close -- an intraday board is not the session"
     if _snap_present(today, today, snap_exists):
+        # r2474: the first photograph of a session is taken at the close, and at that hour
+        # no fund has published its unit NAV -- the board is filed with codes=null, which
+        # is a real answer ("no denominator exists yet"), not a missing one. The gate used
+        # to stop here for the rest of the evening, so every premium on the book's faces
+        # divided by YESTERDAY's NAV until morning (12-04: captured 17:56 with 0 NAVs,
+        # 1,191 funds published by 20:00, nothing re-shot it). Re-photograph once NAVs
+        # exist, throttled by the board's own write stamp. Only a real disk run (or an
+        # injected `nav_board`) may take this branch: a test that injects `snap_exists`
+        # alone must not start depending on the NAV file of the day it runs.
+        if snap_exists is None or nav_board is not _AUTO:
+            n_nav = _nav_values(today, nav_board)
+            if n_nav == 0 and (now.hour, now.minute) >= NAV_PUBLISH_AFTER:
+                age = _nav_age_min(today, now, nav_age_min)
+                if age is None or age >= NAV_REARM_MIN:
+                    return True, today, ("re-photographing %s: the first capture carried no "
+                                         "unit NAV (NAVs publish in the evening)" % today)
+                return False, today, ("session %s captured; NAV re-capture backoff %.0f/%.0f min"
+                                      % (today, age, NAV_REARM_MIN))
         return False, today, "session %s already captured" % today
     left = _backoff_left(today)
     if left is not None:
@@ -1846,6 +1908,28 @@ def selftest() -> int:
     r = gate(now=after_open, days=DAYS, snap_exists=lambda s: True, gate_state={})
     leg("L19 an already captured session is a no-op",
         r[0] is False and "already captured" in r[2])
+
+    # L19b r2474: a board photographed before any NAV was published is re-shot once the
+    # NAVs exist -- and the four ways that branch can answer are each exercised here.
+    _cap = lambda s: True
+    r_early = gate(now=_dt.datetime(2026, 11, 9, 16, 40), days=DAYS, snap_exists=_cap,
+                   gate_state={}, nav_board=0, nav_age_min=600)
+    r_late = gate(now=_dt.datetime(2026, 11, 9, 20, 10), days=DAYS, snap_exists=_cap,
+                  gate_state={}, nav_board=0, nav_age_min=600)
+    r_throttled = gate(now=_dt.datetime(2026, 11, 9, 20, 10), days=DAYS, snap_exists=_cap,
+                       gate_state={}, nav_board=0, nav_age_min=5)
+    r_filled = gate(now=_dt.datetime(2026, 11, 9, 20, 10), days=DAYS, snap_exists=_cap,
+                    gate_state={}, nav_board=1191, nav_age_min=600)
+    r_unreadable = gate(now=_dt.datetime(2026, 11, 9, 20, 10), days=DAYS, snap_exists=_cap,
+                        gate_state={}, nav_board=None, nav_age_min=600)
+    leg("L19b an empty NAV board re-arms the same session: evening only, throttled, never "
+        "once the NAVs are there",
+        r_early[0] is False and "already captured" in r_early[2]
+        and r_late[0] is True and r_late[1] == "2026-11-09" and "no unit NAV" in r_late[2]
+        and r_throttled[0] is False and "backoff" in r_throttled[2]
+        and r_filled[0] is False and "already captured" in r_filled[2]
+        and r_unreadable[0] is False and "already captured" in r_unreadable[2],
+        "armed@%s throttled@%s" % (r_late[0], r_throttled[0]))
 
     # L20 a failed attempt backs the source off for 30 minutes, then re-arms.
     fail_state = {"last_fail_session": "2026-11-09", "last_fail_ts": "2026-11-09T15:40:00"}
