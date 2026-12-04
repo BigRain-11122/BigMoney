@@ -6497,3 +6497,5 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 - 冒烟/水位/引擎：S0 冒烟复用探针 SMOKE_FINISHED 833/833 pass（06:55:25）不重跑；watermark red=false（py 尾 51.4）；饱和引擎 alive、claimable 0、queue 0；孤儿面 0；同宿主竞争探针 rc0 PEER_IDLE_ALIVE（另一交互宿主 92324 idle，34 处面写入早于本轮=历史非竞态）。
 - 未做（如实）：①S6 链仍剩 446 腿（r2453 打断于 14/460；`Tools/s6_chain_bmc.py` 本轮被另一宿主写过，按 r1907 同树多宿主律不改共享面）；②新面尚未接 S6 链腿（下轮里程碑）；③全量冒烟未重跑。
 - 下个里程碑（≤48h）：给 `etf_weekday_overnight` 加 S6 check/run 腿；并把 top-200 分层按新 id 预注册成独立格（禁改本结论）。
+
+- **r2454 送达自证（09:3x）**：commit 80ae517140 已推 origin/main（61c95f793e..80ae517140，6 件 / +615 −49）；push 后 fetch `git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree origin/main` 点名在位 scripts/etf_weekday_overnight.py、results/etf_weekday_overnight.json、research/ETF-WEEKDAY-OVERNIGHT.md，`git show origin/main:results/etf_weekday_overnight.json` 印出 verdict=NO_EDGE → **本地未达 origin commit 数=0**。附带：pre-commit 爪拦截了自写心跳的 GPU 面自相矛盾（free_vram_mb/free_vram_gb 未随探针同步），按正法用 `python Tools/gpu_face.py apply` 重写 30 个 GPU 键后 audit 0 findings，再提交（未用 --no-verify）。
