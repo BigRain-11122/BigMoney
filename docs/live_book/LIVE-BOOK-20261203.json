@@ -14,11 +14,11 @@
  "cash_yield": {
   "leg": "GC001",
   "quoted_as": "收盘年化利率 %",
-  "rate_date": "2026-12-03",
-  "rate_pct": 1.165,
-  "rate_20d_pct": 1.282,
-  "annual_cny": 6627.0,
-  "daily_cny": 27.0,
+  "rate_date": "2026-12-04",
+  "rate_pct": 1.105,
+  "rate_20d_pct": 1.278,
+  "annual_cny": 6286.0,
+  "daily_cny": 25.0,
   "window": 20,
   "basis": "cash x panel close rate / 100; per session = annual / 250 sessions",
   "panel": "data/repo_daily/GC001.csv"
@@ -95,8 +95,8 @@
   },
   "note": null,
   "spot_date": "2026-12-03",
-  "panel_tail": "2026-12-03",
-  "spot_lag": 0,
+  "panel_tail": "2026-12-04",
+  "spot_lag": 1,
   "next_bar": "2026-12-09",
   "forward": {
    "verdict": "TWO_RATES",
@@ -135,29 +135,29 @@
    {
     "symbol": "GC001",
     "tenor_days": 1,
-    "spot_pct": 1.165,
-    "spot_date": "2026-12-03",
-    "mean250_pct": 1.3463,
+    "spot_pct": 1.105,
+    "spot_date": "2026-12-04",
+    "mean250_pct": 1.345,
     "realized": {
      "1": {
-      "realized_pct": 1.3018,
+      "realized_pct": 1.3012,
       "rolls": 242,
       "idle_days": 0,
       "days": 365,
       "idle_share": 0.0
      },
      "3": {
-      "realized_pct": 1.6502,
+      "realized_pct": 1.6491,
       "rolls": 726,
       "idle_days": 0,
       "days": 1095,
       "idle_share": 0.0
      },
      "5": {
-      "realized_pct": 1.8759,
-      "rolls": 1210,
+      "realized_pct": 1.8755,
+      "rolls": 1211,
       "idle_days": 0,
-      "days": 1823,
+      "days": 1824,
       "idle_share": 0.0
      }
     },
@@ -165,8 +165,8 @@
     "rolls_1y": 242,
     "idle_days_1y": 0,
     "idle_share_1y": 0.0,
-    "annual_cny_spot": 6627.0,
-    "annual_cny_realized_1y": 7405.0,
+    "annual_cny_spot": 6286.0,
+    "annual_cny_realized_1y": 7402.0,
     "positive_years": null,
     "years_checked": null,
     "verdict": "BASELINE",
@@ -175,23 +175,23 @@
    {
     "symbol": "GC003",
     "tenor_days": 3,
-    "spot_pct": 1.15,
-    "spot_date": "2026-12-03",
-    "mean250_pct": 1.358,
+    "spot_pct": 1.05,
+    "spot_date": "2026-12-04",
+    "mean250_pct": 1.3563,
     "realized": {
      "1": {
-      "realized_pct": 1.1206,
+      "realized_pct": 1.1224,
       "rolls": 98,
-      "idle_days": 71,
-      "days": 365,
-      "idle_share": 0.1945
+      "idle_days": 70,
+      "days": 364,
+      "idle_share": 0.1923
      },
      "3": {
-      "realized_pct": 1.3485,
+      "realized_pct": 1.35,
       "rolls": 296,
-      "idle_days": 207,
-      "days": 1095,
-      "idle_share": 0.189
+      "idle_days": 206,
+      "days": 1094,
+      "idle_share": 0.1883
      },
      "5": {
       "realized_pct": 1.4938,
@@ -202,40 +202,40 @@
      }
     },
     "edge_bp": {
-     "1": -18.1,
-     "3": -30.2,
+     "1": -17.9,
+     "3": -29.9,
      "5": -38.2
     },
     "rolls_1y": 98,
-    "idle_days_1y": 71,
-    "idle_share_1y": 0.1945,
-    "annual_cny_spot": 6542.0,
-    "annual_cny_realized_1y": 6374.0,
+    "idle_days_1y": 70,
+    "idle_share_1y": 0.1923,
+    "annual_cny_spot": 5973.0,
+    "annual_cny_realized_1y": 6385.0,
     "positive_years": 0,
     "years_checked": 5,
     "verdict": "REJECT",
-    "reason": "少 18.1 bp（1年）/ 少 30.2 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 71 天（19.4% > 1%）；5 个完整年只赢了 0 年"
+    "reason": "少 17.9 bp（1年）/ 少 29.9 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 70 天（19.2% > 1%）；5 个完整年只赢了 0 年"
    },
    {
     "symbol": "GC007",
     "tenor_days": 7,
-    "spot_pct": 1.295,
-    "spot_date": "2026-12-03",
-    "mean250_pct": 1.4564,
+    "spot_pct": 1.29,
+    "spot_date": "2026-12-04",
+    "mean250_pct": 1.4553,
     "realized": {
      "1": {
-      "realized_pct": 1.4334,
-      "rolls": 51,
-      "idle_days": 8,
-      "days": 365,
-      "idle_share": 0.0219
+      "realized_pct": 1.4049,
+      "rolls": 50,
+      "idle_days": 14,
+      "days": 364,
+      "idle_share": 0.0385
      },
      "3": {
-      "realized_pct": 1.7031,
+      "realized_pct": 1.7005,
       "rolls": 150,
-      "idle_days": 45,
-      "days": 1095,
-      "idle_share": 0.0411
+      "idle_days": 44,
+      "days": 1094,
+      "idle_share": 0.0402
      },
      "5": {
       "realized_pct": 1.8862,
@@ -246,40 +246,40 @@
      }
     },
     "edge_bp": {
-     "1": 13.2,
-     "3": 5.3,
-     "5": 1.0
+     "1": 10.4,
+     "3": 5.1,
+     "5": 1.1
     },
-    "rolls_1y": 51,
-    "idle_days_1y": 8,
-    "idle_share_1y": 0.0219,
-    "annual_cny_spot": 7367.0,
-    "annual_cny_realized_1y": 8154.0,
+    "rolls_1y": 50,
+    "idle_days_1y": 14,
+    "idle_share_1y": 0.0385,
+    "annual_cny_spot": 7338.0,
+    "annual_cny_realized_1y": 7992.0,
     "positive_years": 3,
     "years_checked": 5,
     "verdict": "REJECT",
-    "reason": "多 13.2 bp（1年）/ 多 5.3 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 8 天（2.2% > 1%）"
+    "reason": "多 10.4 bp（1年）/ 多 5.1 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 14 天（3.9% > 1%）"
    },
    {
     "symbol": "GC014",
     "tenor_days": 14,
-    "spot_pct": 1.31,
-    "spot_date": "2026-12-03",
-    "mean250_pct": 1.4608,
+    "spot_pct": 1.305,
+    "spot_date": "2026-12-04",
+    "mean250_pct": 1.46,
     "realized": {
      "1": {
-      "realized_pct": 1.469,
-      "rolls": 26,
-      "idle_days": 1,
-      "days": 365,
-      "idle_share": 0.0027
+      "realized_pct": 1.41,
+      "rolls": 25,
+      "idle_days": 14,
+      "days": 364,
+      "idle_share": 0.0385
      },
      "3": {
-      "realized_pct": 1.7005,
+      "realized_pct": 1.7007,
       "rolls": 75,
-      "idle_days": 45,
-      "days": 1095,
-      "idle_share": 0.0411
+      "idle_days": 44,
+      "days": 1094,
+      "idle_share": 0.0402
      },
      "5": {
       "realized_pct": 1.9079,
@@ -290,40 +290,40 @@
      }
     },
     "edge_bp": {
-     "1": 16.7,
-     "3": 5.0,
+     "1": 10.9,
+     "3": 5.2,
      "5": 3.2
     },
-    "rolls_1y": 26,
-    "idle_days_1y": 1,
-    "idle_share_1y": 0.0027,
-    "annual_cny_spot": 7452.0,
-    "annual_cny_realized_1y": 8356.0,
+    "rolls_1y": 25,
+    "idle_days_1y": 14,
+    "idle_share_1y": 0.0385,
+    "annual_cny_spot": 7423.0,
+    "annual_cny_realized_1y": 8021.0,
     "positive_years": 4,
     "years_checked": 5,
     "verdict": "REJECT",
-    "reason": "多 16.7 bp（1年）/ 多 5.0 bp（3年），门槛 20 bp"
+    "reason": "多 10.9 bp（1年）/ 多 5.2 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 14 天（3.9% > 1%）"
    },
    {
     "symbol": "GC028",
     "tenor_days": 28,
-    "spot_pct": 1.38,
-    "spot_date": "2026-12-03",
-    "mean250_pct": 1.457,
+    "spot_pct": 1.335,
+    "spot_date": "2026-12-04",
+    "mean250_pct": 1.4564,
     "realized": {
      "1": {
-      "realized_pct": 1.4637,
-      "rolls": 13,
-      "idle_days": 1,
-      "days": 365,
-      "idle_share": 0.0027
+      "realized_pct": 1.4597,
+      "rolls": 12,
+      "idle_days": 4,
+      "days": 340,
+      "idle_share": 0.0118
      },
      "3": {
-      "realized_pct": 1.7644,
+      "realized_pct": 1.7645,
       "rolls": 38,
-      "idle_days": 9,
-      "days": 1073,
-      "idle_share": 0.0084
+      "idle_days": 8,
+      "days": 1072,
+      "idle_share": 0.0075
      },
      "5": {
       "realized_pct": 1.9554,
@@ -334,40 +334,40 @@
      }
     },
     "edge_bp": {
-     "1": 16.2,
-     "3": 11.4,
+     "1": 15.9,
+     "3": 11.5,
      "5": 8.0
     },
-    "rolls_1y": 13,
-    "idle_days_1y": 1,
-    "idle_share_1y": 0.0027,
-    "annual_cny_spot": 7850.0,
-    "annual_cny_realized_1y": 8326.0,
+    "rolls_1y": 12,
+    "idle_days_1y": 4,
+    "idle_share_1y": 0.0118,
+    "annual_cny_spot": 7594.0,
+    "annual_cny_realized_1y": 8303.0,
     "positive_years": 4,
     "years_checked": 5,
     "verdict": "REJECT",
-    "reason": "多 16.2 bp（1年）/ 多 11.4 bp（3年），门槛 20 bp"
+    "reason": "多 15.9 bp（1年）/ 多 11.5 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 4 天（1.2% > 1%）"
    },
    {
     "symbol": "GC091",
     "tenor_days": 91,
-    "spot_pct": 1.325,
-    "spot_date": "2026-12-03",
-    "mean250_pct": 1.4264,
+    "spot_pct": 1.315,
+    "spot_date": "2026-12-04",
+    "mean250_pct": 1.4257,
     "realized": {
      "1": {
-      "realized_pct": 1.445,
+      "realized_pct": 1.43,
       "rolls": 4,
       "idle_days": 0,
       "days": 364,
       "idle_share": 0.0
      },
      "3": {
-      "realized_pct": 1.7642,
+      "realized_pct": 1.7721,
       "rolls": 12,
-      "idle_days": 1,
-      "days": 1093,
-      "idle_share": 0.0009
+      "idle_days": 0,
+      "days": 1092,
+      "idle_share": 0.0
      },
      "5": {
       "realized_pct": 1.9347,
@@ -378,32 +378,32 @@
      }
     },
     "edge_bp": {
-     "1": 14.3,
-     "3": 11.4,
+     "1": 12.9,
+     "3": 12.3,
      "5": 5.9
     },
     "rolls_1y": 4,
     "idle_days_1y": 0,
     "idle_share_1y": 0.0,
-    "annual_cny_spot": 7537.0,
-    "annual_cny_realized_1y": 8220.0,
+    "annual_cny_spot": 7480.0,
+    "annual_cny_realized_1y": 8134.0,
     "positive_years": 4,
     "years_checked": 5,
     "verdict": "REJECT",
-    "reason": "多 14.3 bp（1年）/ 多 11.4 bp（3年），门槛 20 bp"
+    "reason": "多 12.9 bp（1年）/ 多 12.3 bp（3年），门槛 20 bp"
    }
   ],
   "pick": "GC001",
   "verdict": "KEEP-1D",
-  "reason": "GC003 少 18.1 bp（1年）/ 少 30.2 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 71 天（19.4% > 1%）；5 个完整年只赢了 0 年；GC007 多 13.2 bp（1年）/ 多 5.3 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 8 天（2.2% > 1%）；GC014 多 16.7 bp（1年）/ 多 5.0 bp（3年），门槛 20 bp；GC028 多 16.2 bp（1年）/ 多 11.4 bp（3年），门槛 20 bp；GC091 多 14.3 bp（1年）/ 多 11.4 bp（3年），门槛 20 bp",
+  "reason": "GC003 少 17.9 bp（1年）/ 少 29.9 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 70 天（19.2% > 1%）；5 个完整年只赢了 0 年；GC007 多 10.4 bp（1年）/ 多 5.1 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 14 天（3.9% > 1%）；GC014 多 10.9 bp（1年）/ 多 5.2 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 14 天（3.9% > 1%）；GC028 多 15.9 bp（1年）/ 多 11.5 bp（3年），门槛 20 bp；到期撞上休市日，一年空转 4 天（1.2% > 1%）；GC091 多 12.9 bp（1年）/ 多 12.3 bp（3年），门槛 20 bp",
   "cash_amount_cny": 568844.6,
-  "forgotten_day_cny": 18.0,
+  "forgotten_day_cny": 17.0,
   "rolls": {
    "GC001": 242,
    "GC003": 98,
-   "GC007": 51,
-   "GC014": 26,
-   "GC028": 13,
+   "GC007": 50,
+   "GC014": 25,
+   "GC028": 12,
    "GC091": 4
   },
   "windows_years": [
@@ -411,7 +411,7 @@
    3,
    5
   ],
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-04",
   "rule": {
    "min_edge_bp": 20.0,
    "max_idle_share": 0.01,
@@ -423,8 +423,8 @@
  "page_computed": {
   "cash_yield": {
    "panel": "data/repo_daily/GC001.csv",
-   "panel_last_bar": "2026-12-03",
-   "panel_last_write": "2026-12-04T04:34:16",
+   "panel_last_bar": "2026-12-04",
+   "panel_last_write": "2026-12-04T16:35:13",
    "owner_lane": "update_repo.py / bm-a · T-88 车道，本机只读",
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
@@ -432,8 +432,8 @@
   },
   "cash_money": {
    "panel": "data/repo_daily/GC001.csv",
-   "panel_last_bar": "2026-12-03",
-   "panel_last_write": "2026-12-04T04:34:16",
+   "panel_last_bar": "2026-12-04",
+   "panel_last_write": "2026-12-04T16:35:13",
    "owner_lane": "update_repo.py / bm-a · T-88 车道，本机只读",
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
@@ -441,8 +441,8 @@
   },
   "cash_ladder": {
    "panel": "data/repo_daily",
-   "panel_last_bar": "2026-12-03",
-   "panel_last_write": "2026-12-04T04:37:36",
+   "panel_last_bar": "2026-12-04",
+   "panel_last_write": "2026-12-04T16:37:51",
    "owner_lane": "update_repo.py / bm-a · T-88 车道，本机只读",
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
@@ -450,8 +450,8 @@
   },
   "cash_handshake": {
    "panel": "data/repo_daily/GC001.csv",
-   "panel_last_bar": "2026-12-03",
-   "panel_last_write": "2026-12-04T04:34:16",
+   "panel_last_bar": "2026-12-04",
+   "panel_last_write": "2026-12-04T16:35:13",
    "owner_lane": "update_repo.py / bm-a · T-88 车道，本机只读",
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
@@ -517,21 +517,21 @@
   }
  ],
  "forward": {
-  "bars": 30,
+  "bars": 31,
   "inception": "2026-10-23",
-  "nav": 0.9974524061,
-  "since_inception_pct": -0.2548,
-  "as_of": "2026-12-03",
+  "nav": 0.9900602179,
+  "since_inception_pct": -0.994,
+  "as_of": "2026-12-04",
   "book_bar": "2026-11-11",
   "book_n_hold": 12,
   "ticket_n_hold": 5,
   "names_overlap": 5
  },
  "vs_basket": {
-  "bar": "2026-12-03",
-  "book_nav": 0.9974524061,
-  "basket_nav": 0.969796789,
-  "excess_pp": 2.8517,
+  "bar": "2026-12-04",
+  "book_nav": 0.9900602179,
+  "basket_nav": 0.9604583885,
+  "excess_pp": 3.0821,
   "basket": {
    "518880": "gold ETF",
    "513100": "Nasdaq-100 QDII ETF",
@@ -541,13 +541,13 @@
   "basis": "等权 1/4、同一换仓日、次日开盘成交",
   "horizon": {
    "min_detectable_edge_pp": {
-    "6m": 33.166,
-    "1y": 23.452,
-    "2y": 16.583,
-    "3y": 13.54
+    "6m": 33.158,
+    "1y": 23.446,
+    "2y": 16.579,
+    "3y": 13.537
    },
    "years_for_80pct_power": {
-    "pre-2020 measured alpha (single arm)": 133.5,
+    "pre-2020 measured alpha (single arm)": 133.4,
     "in-window measured alpha (single arm)": 14.9
    },
    "candidate_sources": {
@@ -662,7 +662,7 @@
  },
  "caveats": [
   "回测票池是现存 ETF（有幸存者偏差）；2020-2023 段弱、收益主要集中在 2024 之后。",
-  "前向账本只有 30 个交易日，自起始净值 0.9975 不构成业绩记录。",
+  "前向账本只有 31 个交易日，自起始净值 0.9901 不构成业绩记录。",
   "现金腿若不下单，账本按 GC001 (1-day repo, observed close) 计息；不买逆回购则实际是 0 息。",
   "这是研究产出，不是投资建议；实盘下单是 CEO 的直接权限，公司自动实盘仍是 CEO 唯一门。"
  ],
@@ -793,7 +793,7 @@
    "asof": "2026-12-03T22:34:28+08:00",
    "path": "results/etf_book_phase_admission.json"
   },
-  "last_bar": "2026-12-03",
+  "last_bar": "2026-12-04",
   "prior_identity": {
    "asof": "2026-12-02T19:46:24+0800",
    "data_last": "2026-12-02",
@@ -877,7 +877,7 @@
   "median": 7.2967,
   "worst": 1.1425,
   "capacity_cny": 104408590.0,
-  "trails_ledger": false,
+  "trails_ledger": true,
   "status": "ok",
   "evidence_cutoff": "2026-12-03",
   "panel_gap": false,
@@ -1261,7 +1261,7 @@
  "futures_ladder": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
   "dilution": {
    "verdict": "GAP_IS_ARITHMETIC",
    "identity_all_hold": true,
@@ -1355,14 +1355,14 @@
    },
    {
     "product": "IF",
-    "one_lot_notional_cny": 1210740.0,
+    "one_lot_notional_cny": 1190640.0,
     "first_affordable_tier_cny": 3000000.0,
     "read_on_tier_cny": 3000000.0,
-    "net_pct_of_capital": 1.38,
+    "net_pct_of_capital": 1.37,
     "net_pct_of_capital_by_mask": {
-     "published": 1.38,
-     "calendar": 2.55,
-     "strictest": 2.56
+     "published": 1.37,
+     "calendar": 2.53,
+     "strictest": 2.54
     },
     "admit": false,
     "admit_calendar": false,
@@ -1370,13 +1370,13 @@
     "ruler_stable": true,
     "lots_on_tier": 1.0,
     "notional_x_capital_on_tier": 0.4,
-    "stress_loss_pct_of_capital": 18.4,
-    "vol_contrib_pct": 7.1,
-    "margin_pct_of_capital": 6.1
+    "stress_loss_pct_of_capital": 18.1,
+    "vol_contrib_pct": 7.0,
+    "margin_pct_of_capital": 6.0
    },
    {
     "product": "IH",
-    "one_lot_notional_cny": 842760.0,
+    "one_lot_notional_cny": 839820.0,
     "first_affordable_tier_cny": 3000000.0,
     "read_on_tier_cny": 3000000.0,
     "net_pct_of_capital": 1.64,
@@ -1391,7 +1391,7 @@
     "ruler_stable": true,
     "lots_on_tier": 1.0,
     "notional_x_capital_on_tier": 0.28,
-    "stress_loss_pct_of_capital": 12.8,
+    "stress_loss_pct_of_capital": 12.7,
     "vol_contrib_pct": 4.6,
     "margin_pct_of_capital": 4.2
    },
@@ -1426,13 +1426,13 @@
   "beta": 0.07469026136325076,
   "corr": 0.14235676682293122,
   "variance_removable_pct": 2.026544906027841,
-  "min_unit_notional": 842760.0,
+  "min_unit_notional": 839820.0,
   "splice_days_dropped": 85,
   "verdict": "UNEXECUTABLE_AT_THIS_SIZE",
-  "sentence": "One IH lot is 11.28x the short beta asks for at 1,000,000 CNY, so the only tradeable version of this hedge is an oversized short, not a hedge.",
+  "sentence": "One IH lot is 11.24x the short beta asks for at 1,000,000 CNY, so the only tradeable version of this hedge is an oversized short, not a hedge.",
   "at_capital": 1000000.0,
-  "unit_over_target": 11.283398727195463,
-  "capital_for_one_lot": 11283398.727195462,
+  "unit_over_target": 11.244036165780642,
+  "capital_for_one_lot": 11244036.165780641,
   "vol_delta_pp": -0.10203598053421387,
   "sharpe_delta": -0.023551647150889088,
   "maxdd_delta_pp": -0.051207429317978725,
@@ -1462,26 +1462,31 @@
  "lot_floor": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
   "priced_bar": "2026-12-03",
   "leg_bars": {
    "AU": "2026-12-03",
    "IC": "2026-12-03",
-   "IF": "2026-12-03",
-   "IH": "2026-12-03",
+   "IF": "2026-12-04",
+   "IH": "2026-12-04",
    "IM": "2026-12-03",
    "RB": "2026-12-03",
-   "SC": "2026-12-03",
-   "T": "2026-12-03",
-   "TF": "2026-12-03",
-   "TS": "2026-12-03",
-   "510300": "2026-12-03",
-   "510050": "2026-12-03",
-   "510500": "2026-12-03",
-   "512100": "2026-12-03",
-   "588000": "2026-12-03"
+   "SC": "2026-12-04",
+   "T": "2026-12-04",
+   "TF": "2026-12-04",
+   "TS": "2026-12-04",
+   "510300": "2026-12-04",
+   "510050": "2026-12-04",
+   "510500": "2026-12-04",
+   "512100": "2026-12-04",
+   "588000": "2026-12-04"
   },
-  "legs_behind": [],
+  "legs_behind": [
+   "AU",
+   "IC",
+   "IM",
+   "RB"
+  ],
   "leg_max_share": 0.3,
   "one_lot_is_the_book": [
    "AU",
@@ -1511,38 +1516,38 @@
   "shares_at_1m": {
    "AU": 0.79162,
    "IC": 1.314,
-   "IF": 1.21074,
-   "IH": 0.84276,
+   "IF": 1.19064,
+   "IH": 0.83982,
    "IM": 1.25896,
-   "SC": 0.6181,
-   "T": 1.1027,
-   "TF": 1.06985,
-   "TS": 2.05512
+   "SC": 0.6006,
+   "T": 1.10215,
+   "TF": 1.0696,
+   "TS": 2.05504
   },
   "etf_shares_at_1m": {
-   "510300": 0.000413,
+   "510300": 0.000408,
    "510050": 0.000289,
-   "510500": 0.000664,
-   "512100": 0.000257,
-   "588000": 0.000146
+   "510500": 0.000644,
+   "512100": 0.000247,
+   "588000": 0.000144
   },
   "capital_needed": {
    "AU": 2638733.3333333335,
    "IC": 4380000.0,
-   "IF": 4035800.0,
-   "IH": 2809200.0,
+   "IF": 3968800.0,
+   "IH": 2799400.0,
    "IM": 4196533.333333334,
-   "SC": 2060333.3333333335,
-   "T": 3675666.666666667,
-   "TF": 3566166.666666667,
-   "TS": 6850400.0
+   "SC": 2002000.0,
+   "T": 3673833.3333333335,
+   "TF": 3565333.3333333335,
+   "TS": 6850133.333333334
   },
-  "face_cutoff": "2026-12-03"
+  "face_cutoff": "2026-12-04"
  },
  "roster_audit": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
   "lanes": 9,
   "matched": 4,
   "not_applicable": 1,
@@ -1611,11 +1616,11 @@
     "keying": "date",
     "observed": "ROSTER_UNREADABLE",
     "declared_n": null,
-    "local_disk_n": 7,
+    "local_disk_n": 8,
     "laneside": {
      "value": null,
      "source": null,
-     "local_disk_n": 7,
+     "local_disk_n": 8,
      "note": null,
      "agree": false
     },
@@ -1664,8 +1669,8 @@
  "fill": {
   "status": "ok",
   "source": "results\\etf_book_forward\\LEDGER.json",
-  "evidence_cutoff": "2026-12-03",
-  "last_bar": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
+  "last_bar": "2026-12-04",
   "last_cash": 0.090616,
   "pending": null,
   "decided_bar": null,
@@ -1732,7 +1737,7 @@
    "code": "no_pending",
    "problems": [],
    "checked": {
-    "head_bar": "2026-12-03",
+    "head_bar": "2026-12-04",
     "has_pending": false
    }
   },
@@ -1992,7 +1997,7 @@
    "group_verdict": "ONE_WORLD",
    "world": "0da5db6fb52db845",
    "world_now": null,
-   "bar": "2026-12-03",
+   "bar": "2026-12-04",
    "covers_family": false,
    "family": {
     "stale_arms": [
@@ -2050,12 +2055,12 @@
   "placed_cny": null,
   "idle_cny": null,
   "idle_share": null,
-  "repo_rate_pct": 1.165,
-  "repo_rate_date": "2026-12-03",
+  "repo_rate_pct": 1.105,
+  "repo_rate_date": "2026-12-04",
   "demand_rate_pct": 0.05,
   "gap_annual_cny": null,
   "gap_daily_cny": null,
-  "worst_case_annual_cny": 6343.0,
+  "worst_case_annual_cny": 6001.0,
   "stale": null,
   "reason": "账户实况未登记（登记件在位但没人填）",
   "placement_file": "state/account/cash_placement.json",
@@ -5422,15 +5427,15 @@
    "n_iter": 200,
    "universe": 223,
    "cost_bp": null,
-   "cutoff": "2026-12-03"
+   "cutoff": "2026-12-04"
   },
   "grid_post": {
    "primary": "N5_R20",
    "start": "2020-01-01",
-   "end": "2026-12-03",
-   "book_cagr": 0.0664,
-   "ew_cagr": 0.0346,
-   "excess_pp": 3.18,
+   "end": "2026-12-04",
+   "book_cagr": 0.0663,
+   "ew_cagr": 0.0324,
+   "excess_pp": 3.39,
    "p_value": 0.07,
    "n_iter": 200,
    "universe": 223,
@@ -5438,7 +5443,7 @@
   },
   "page_window": [
    "2020-01-01",
-   "2026-12-03"
+   "2026-12-04"
   ],
   "caveats": [
    "one window, one universe: U_pre is itself survival-filtered (dead funds are absent from the panel), so a pass here is weaker evidence than it looks and a failure is stronger",
@@ -5447,7 +5452,7 @@
    "span arms carry the same flip repair as the book's panel",
    "exploratory: no preregistration, no verdict booking, no member file touched"
   ],
-  "evidence_cutoff": "2026-12-03"
+  "evidence_cutoff": "2026-12-04"
  },
  "universe_lock": {
   "status": "ok",
@@ -5682,8 +5687,8 @@
  },
  "live_quote": {
   "status": "panel_current",
-  "panel_bar": "2026-12-03",
-  "expected": "2026-12-03",
+  "panel_bar": "2026-12-04",
+  "expected": "2026-12-04",
   "writer": "quote_face",
   "quote_symbols": 48,
   "snapshot_as_of": "2026-11-18",
@@ -41282,6 +41287,382 @@
    }
   }
  },
+ "cost_depth_year": {
+  "aggregate": {
+   "cross_face_ladder": {
+    "delta_pp": {},
+    "ladder_cutoff": "2026-12-03",
+    "matched": false
+   },
+   "gross_cagr_pct": 12.93,
+   "negative_by_depth": [],
+   "per_depth": {
+    "1": {
+     "cagr_pct": 12.42,
+     "cost_pp": 3.174,
+     "cost_pp_per_year": 0.459,
+     "maxdd_pct": -10.12,
+     "n_attributed": 84,
+     "n_rebal": 84,
+     "path_divergence_pp": 0.0,
+     "sharpe": 1.213,
+     "sum_gap": 0.0,
+     "unpriced_trades": 0
+    },
+    "2": {
+     "cagr_pct": 11.69,
+     "cost_pp": 7.725,
+     "cost_pp_per_year": 1.117,
+     "maxdd_pct": -10.26,
+     "n_attributed": 84,
+     "n_rebal": 84,
+     "path_divergence_pp": 0.0,
+     "sharpe": 1.149,
+     "sum_gap": 1.3877787807814457e-17,
+     "unpriced_trades": 0
+    },
+    "3": {
+     "cagr_pct": 10.96,
+     "cost_pp": 12.276,
+     "cost_pp_per_year": 1.774,
+     "maxdd_pct": -10.39,
+     "n_attributed": 84,
+     "n_rebal": 84,
+     "path_divergence_pp": 0.0,
+     "sharpe": 1.083,
+     "sum_gap": 0.0,
+     "unpriced_trades": 0
+    }
+   },
+   "worst_cell": {
+    "cost_cny_per_1m": 22180.0,
+    "cost_pp": 2.218,
+    "cost_pp_series": 2.252,
+    "k": 3,
+    "net_pct": 0.3,
+    "share_pct": 86.9,
+    "year": 2026
+   },
+   "years": 6.92
+  },
+  "caliber": "成本＝决策日归年的 sum|Δw|×该档边成本；毛利＝零成本序列年内首尾；净利(k)＝该档序列年内首尾；成本占毛利比在毛利≤0 的年份不印。三档不是同一条成交路径（成本影响净值与波动目标），path_divergence_pp 印出这条差异。判词只描述成本/深度相对本书自己的毛利，不是「书好/书坏」判断。",
+  "controls": {
+   "band_excess_pp_max": 0.02127,
+   "band_out": [],
+   "band_path_tol_pp": 0.05,
+   "hook_vs_scalar_max_delta": 0.0,
+   "monotone_violations": []
+  },
+  "evidence_cutoff": "2026-12-04",
+  "generated": "2026-12-04T17:00:40+08:00",
+  "panel": {
+   "first_bar": "2020-01-03",
+   "n_bars": 1677,
+   "n_cols": 1545,
+   "n_flip_repaired": 169
+  },
+  "rows": [
+   {
+    "cells": {
+     "1": {
+      "cost_cny_per_1m": 3035.9,
+      "cost_pp": 0.304,
+      "cost_pp_series": 0.296,
+      "net_pct": 7.926,
+      "share_pct": 3.69
+     },
+     "2": {
+      "cost_cny_per_1m": 7241.1,
+      "cost_pp": 0.724,
+      "cost_pp_series": 0.702,
+      "net_pct": 7.521,
+      "share_pct": 8.81
+     },
+     "3": {
+      "cost_cny_per_1m": 11446.2,
+      "cost_pp": 1.145,
+      "cost_pp_series": 1.106,
+      "net_pct": 7.116,
+      "share_pct": 13.92
+     }
+    },
+    "first_k_negative": null,
+    "gross_pct": 8.223,
+    "n_bars": 242,
+    "partial": false,
+    "step": {
+     "2": {
+      "cost_pp": 0.42,
+      "share_pp": 5.12
+     },
+     "3": {
+      "cost_pp": 0.421,
+      "share_pp": 5.11
+     }
+    },
+    "year": 2020
+   },
+   {
+    "cells": {
+     "1": {
+      "cost_cny_per_1m": 3897.9,
+      "cost_pp": 0.39,
+      "cost_pp_series": 0.422,
+      "net_pct": 8.155,
+      "share_pct": 4.54
+     },
+     "2": {
+      "cost_cny_per_1m": 9352.6,
+      "cost_pp": 0.935,
+      "cost_pp_series": 1.011,
+      "net_pct": 7.566,
+      "share_pct": 10.9
+     },
+     "3": {
+      "cost_cny_per_1m": 14807.2,
+      "cost_pp": 1.481,
+      "cost_pp_series": 1.597,
+      "net_pct": 6.981,
+      "share_pct": 17.26
+     }
+    },
+    "first_k_negative": null,
+    "gross_pct": 8.578,
+    "n_bars": 243,
+    "partial": false,
+    "step": {
+     "2": {
+      "cost_pp": 0.545,
+      "share_pp": 6.36
+     },
+     "3": {
+      "cost_pp": 0.546,
+      "share_pp": 6.36
+     }
+    },
+    "year": 2021
+   },
+   {
+    "cells": {
+     "1": {
+      "cost_cny_per_1m": 3523.5,
+      "cost_pp": 0.352,
+      "cost_pp_series": 0.366,
+      "net_pct": 3.59,
+      "share_pct": 8.91
+     },
+     "2": {
+      "cost_cny_per_1m": 8411.8,
+      "cost_pp": 0.841,
+      "cost_pp_series": 0.871,
+      "net_pct": 3.085,
+      "share_pct": 21.26
+     },
+     "3": {
+      "cost_cny_per_1m": 13300.1,
+      "cost_pp": 1.33,
+      "cost_pp_series": 1.374,
+      "net_pct": 2.581,
+      "share_pct": 33.62
+     }
+    },
+    "first_k_negative": null,
+    "gross_pct": 3.956,
+    "n_bars": 242,
+    "partial": false,
+    "step": {
+     "2": {
+      "cost_pp": 0.489,
+      "share_pp": 12.35
+     },
+     "3": {
+      "cost_pp": 0.489,
+      "share_pp": 12.36
+     }
+    },
+    "year": 2022
+   },
+   {
+    "cells": {
+     "1": {
+      "cost_cny_per_1m": 6950.2,
+      "cost_pp": 0.695,
+      "cost_pp_series": 0.744,
+      "net_pct": 6.646,
+      "share_pct": 9.4
+     },
+     "2": {
+      "cost_cny_per_1m": 17250.6,
+      "cost_pp": 1.725,
+      "cost_pp_series": 1.838,
+      "net_pct": 5.552,
+      "share_pct": 23.34
+     },
+     "3": {
+      "cost_cny_per_1m": 27550.9,
+      "cost_pp": 2.755,
+      "cost_pp_series": 2.922,
+      "net_pct": 4.468,
+      "share_pct": 37.28
+     }
+    },
+    "first_k_negative": null,
+    "gross_pct": 7.39,
+    "n_bars": 242,
+    "partial": false,
+    "step": {
+     "2": {
+      "cost_pp": 1.03,
+      "share_pp": 13.94
+     },
+     "3": {
+      "cost_pp": 1.03,
+      "share_pp": 13.94
+     }
+    },
+    "year": 2023
+   },
+   {
+    "cells": {
+     "1": {
+      "cost_cny_per_1m": 4608.8,
+      "cost_pp": 0.461,
+      "cost_pp_series": 0.536,
+      "net_pct": 15.992,
+      "share_pct": 2.79
+     },
+     "2": {
+      "cost_cny_per_1m": 11173.0,
+      "cost_pp": 1.117,
+      "cost_pp_series": 1.295,
+      "net_pct": 15.233,
+      "share_pct": 6.76
+     },
+     "3": {
+      "cost_cny_per_1m": 17737.1,
+      "cost_pp": 1.774,
+      "cost_pp_series": 2.05,
+      "net_pct": 14.478,
+      "share_pct": 10.73
+     }
+    },
+    "first_k_negative": null,
+    "gross_pct": 16.528,
+    "n_bars": 242,
+    "partial": false,
+    "step": {
+     "2": {
+      "cost_pp": 0.656,
+      "share_pp": 3.97
+     },
+     "3": {
+      "cost_pp": 0.657,
+      "share_pp": 3.97
+     }
+    },
+    "year": 2024
+   },
+   {
+    "cells": {
+     "1": {
+      "cost_cny_per_1m": 4204.9,
+      "cost_pp": 0.42,
+      "cost_pp_series": 0.608,
+      "net_pct": 44.36,
+      "share_pct": 0.94
+     },
+     "2": {
+      "cost_cny_per_1m": 9970.2,
+      "cost_pp": 0.997,
+      "cost_pp_series": 1.439,
+      "net_pct": 43.529,
+      "share_pct": 2.22
+     },
+     "3": {
+      "cost_cny_per_1m": 15735.4,
+      "cost_pp": 1.574,
+      "cost_pp_series": 2.265,
+      "net_pct": 42.703,
+      "share_pct": 3.5
+     }
+    },
+    "first_k_negative": null,
+    "gross_pct": 44.968,
+    "n_bars": 243,
+    "partial": false,
+    "step": {
+     "2": {
+      "cost_pp": 0.577,
+      "share_pp": 1.28
+     },
+     "3": {
+      "cost_pp": 0.577,
+      "share_pp": 1.28
+     }
+    },
+    "year": 2025
+   },
+   {
+    "cells": {
+     "1": {
+      "cost_cny_per_1m": 5514.7,
+      "cost_pp": 0.551,
+      "cost_pp_series": 0.564,
+      "net_pct": 1.988,
+      "share_pct": 21.61
+     },
+     "2": {
+      "cost_cny_per_1m": 13847.3,
+      "cost_pp": 1.385,
+      "cost_pp_series": 1.411,
+      "net_pct": 1.141,
+      "share_pct": 54.25
+     },
+     "3": {
+      "cost_cny_per_1m": 22180.0,
+      "cost_pp": 2.218,
+      "cost_pp_series": 2.252,
+      "net_pct": 0.3,
+      "share_pct": 86.9
+     }
+    },
+    "first_k_negative": null,
+    "gross_pct": 2.552,
+    "n_bars": 223,
+    "partial": true,
+    "step": {
+     "2": {
+      "cost_pp": 0.834,
+      "share_pp": 32.64
+     },
+     "3": {
+      "cost_pp": 0.833,
+      "share_pp": 32.65
+     }
+    },
+    "year": 2026
+   }
+  ],
+  "spec": {
+   "attribution": "decision-date calendar year, sum|dw|*side_bp(k)",
+   "band_path_tol_pp": 0.05,
+   "book": "nobond_vt08",
+   "depths": [
+    1,
+    2,
+    3
+   ],
+   "fallback_side_bp": 10.0,
+   "n_hold": 5,
+   "rebal": 20,
+   "side_bp_rule": "tick_bp*(k-0.5)+1bp (k=1 == r2462 one-grid rule)",
+   "start": "2020-01-01",
+   "vol_target": 0.08
+  },
+  "verdict": "DEPTH_EATS_HALF_A_YEAR",
+  "status": "ok",
+  "artifact": "results/etf_book_cost_depth_year.json"
+ },
  "supply_capacity": {
   "readable": true,
   "floor_cny": 20000000.0,
@@ -41764,740 +42145,9 @@
   }
  },
  "grid_ladder": {
+  "status": "drifted",
   "artifact": "results/etf_book_grid_ladder.json",
-  "machine": "bm-c",
-  "generated": "2026-12-04T13:40:47",
-  "evidence_cutoff": "2026-12-03",
-  "prereg": {
-   "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md",
-   "sha256": "2bb95945dd89bc39428290063722d96a48144e036a944f2b1dab9d9d1308630e",
-   "mtime": "2026-12-04T13:38:33"
-  },
-  "parents": [
-   {
-    "path": "results/etf_book_grid_floor.json",
-    "note": "one-grid floor, k=1 rule inherited"
-   },
-   {
-    "path": "results/etf_nobond_vt.json",
-    "note": "production arm nobond_vt08, cost 10 bp/side"
-   }
-  ],
-  "universe": {
-   "classes": [
-    "equity",
-    "commodity",
-    "convertible"
-   ],
-   "symbols": 1542,
-   "flips_repaired": 169,
-   "sessions": 5294,
-   "n_hold": 5,
-   "rebal": 20,
-   "vol_target": 0.08,
-   "start": "2020-01-01",
-   "tick_window": 250
-  },
-  "aggregate": {
-   "n_rebal": 84,
-   "n_priced_names": 121,
-   "priced_notional_share": 1.0,
-   "unpriced_trades": 0,
-   "turnover_per_year": 13.4711,
-   "cost_assumed_bp": 10.0,
-   "cost_assumed_pp": 1.2986,
-   "cagr_free_pct": 12.93,
-   "sharpe_free": 1.258,
-   "maxdd_free_pct": -10.03,
-   "cagr_const_pct": 11.48,
-   "sharpe_const": 1.131,
-   "maxdd_const_pct": -10.21,
-   "rungs": [
-    {
-     "k": 1,
-     "cost_side_bp": 3.5338,
-     "cost_pp": 0.4589,
-     "cagr_pct": 12.42,
-     "sharpe": 1.213,
-     "maxdd_pct": -10.12,
-     "n_trades": 728,
-     "n_rebal": 84,
-     "unpriced_trades": 0
-    },
-    {
-     "k": 2,
-     "cost_side_bp": 8.6013,
-     "cost_pp": 1.117,
-     "cagr_pct": 11.68,
-     "sharpe": 1.148,
-     "maxdd_pct": -10.26,
-     "n_trades": 728,
-     "n_rebal": 84,
-     "unpriced_trades": 0
-    },
-    {
-     "k": 3,
-     "cost_side_bp": 13.6689,
-     "cost_pp": 1.775,
-     "cagr_pct": 10.96,
-     "sharpe": 1.083,
-     "maxdd_pct": -10.39,
-     "n_trades": 728,
-     "n_rebal": 84,
-     "unpriced_trades": 0
-    }
-   ],
-   "years": 6.92,
-   "sessions": 1676,
-   "k_breakeven": {
-    "rel": ">3",
-    "k": 3
-   },
-   "constant_equals_depth_k": 2.276,
-   "cost_bp_per_grid": 5.0676,
-   "share_notional_k1_dearer_than_const": 0.0
-  },
-  "control": {
-   "hook_vs_scalar_max_abs_gap": 0.0,
-   "published_nobond_vt08_cagr_pct": 11.48,
-   "my_const_minus_published_pp": 0.0,
-   "floor_face_cost_floor_bp": 3.5338,
-   "k1_minus_floor_face_bp": 0.0,
-   "floor_face_cagr_pct": 12.42,
-   "k1_minus_floor_face_cagr_pp": 0.0,
-   "note": "three pins on 'this is the same book': the cost_fn hook reproduces the scalar run bit for bit, my constant stream reproduces the published nobond_vt08 CAGR, and my k=1 rung reproduces the floor face's one-grid cost"
-  },
-  "per_name": [
-   {
-    "symbol": "518880",
-    "traded_notional": 5.896125,
-    "notional_share": 0.065653
-   },
-   {
-    "symbol": "518800",
-    "traded_notional": 4.630915,
-    "notional_share": 0.051565
-   },
-   {
-    "symbol": "159937",
-    "traded_notional": 4.048525,
-    "notional_share": 0.04508
-   },
-   {
-    "symbol": "159934",
-    "traded_notional": 4.036083,
-    "notional_share": 0.044941
-   },
-   {
-    "symbol": "513500",
-    "traded_notional": 3.751515,
-    "notional_share": 0.041773
-   },
-   {
-    "symbol": "511380",
-    "traded_notional": 3.60212,
-    "notional_share": 0.040109
-   },
-   {
-    "symbol": "511180",
-    "traded_notional": 3.398896,
-    "notional_share": 0.037846
-   },
-   {
-    "symbol": "510760",
-    "traded_notional": 2.893881,
-    "notional_share": 0.032223
-   },
-   {
-    "symbol": "159980",
-    "traded_notional": 2.807345,
-    "notional_share": 0.03126
-   },
-   {
-    "symbol": "513100",
-    "traded_notional": 2.486569,
-    "notional_share": 0.027688
-   },
-   {
-    "symbol": "510210",
-    "traded_notional": 2.454961,
-    "notional_share": 0.027336
-   },
-   {
-    "symbol": "510880",
-    "traded_notional": 1.583566,
-    "notional_share": 0.017633
-   },
-   {
-    "symbol": "515450",
-    "traded_notional": 1.582712,
-    "notional_share": 0.017623
-   },
-   {
-    "symbol": "159612",
-    "traded_notional": 1.464206,
-    "notional_share": 0.016304
-   },
-   {
-    "symbol": "515180",
-    "traded_notional": 1.44156,
-    "notional_share": 0.016052
-   },
-   {
-    "symbol": "518680",
-    "traded_notional": 1.42147,
-    "notional_share": 0.015828
-   },
-   {
-    "symbol": "159941",
-    "traded_notional": 1.288309,
-    "notional_share": 0.014345
-   },
-   {
-    "symbol": "512040",
-    "traded_notional": 1.243143,
-    "notional_share": 0.013842
-   },
-   {
-    "symbol": "510580",
-    "traded_notional": 1.083341,
-    "notional_share": 0.012063
-   },
-   {
-    "symbol": "510980",
-    "traded_notional": 1.01623,
-    "notional_share": 0.011316
-   },
-   {
-    "symbol": "515100",
-    "traded_notional": 0.976514,
-    "notional_share": 0.010873
-   },
-   {
-    "symbol": "512090",
-    "traded_notional": 0.96022,
-    "notional_share": 0.010692
-   },
-   {
-    "symbol": "512890",
-    "traded_notional": 0.948328,
-    "notional_share": 0.01056
-   },
-   {
-    "symbol": "510100",
-    "traded_notional": 0.916568,
-    "notional_share": 0.010206
-   },
-   {
-    "symbol": "512100",
-    "traded_notional": 0.822984,
-    "notional_share": 0.009164
-   },
-   {
-    "symbol": "513630",
-    "traded_notional": 0.800976,
-    "notional_share": 0.008919
-   },
-   {
-    "symbol": "512160",
-    "traded_notional": 0.733886,
-    "notional_share": 0.008172
-   },
-   {
-    "symbol": "159830",
-    "traded_notional": 0.723154,
-    "notional_share": 0.008052
-   },
-   {
-    "symbol": "159519",
-    "traded_notional": 0.695795,
-    "notional_share": 0.007748
-   },
-   {
-    "symbol": "159887",
-    "traded_notional": 0.638926,
-    "notional_share": 0.007114
-   },
-   {
-    "symbol": "515300",
-    "traded_notional": 0.622986,
-    "notional_share": 0.006937
-   },
-   {
-    "symbol": "518600",
-    "traded_notional": 0.62147,
-    "notional_share": 0.00692
-   },
-   {
-    "symbol": "518660",
-    "traded_notional": 0.62147,
-    "notional_share": 0.00692
-   },
-   {
-    "symbol": "513030",
-    "traded_notional": 0.620538,
-    "notional_share": 0.00691
-   },
-   {
-    "symbol": "159632",
-    "traded_notional": 0.60501,
-    "notional_share": 0.006737
-   },
-   {
-    "symbol": "513300",
-    "traded_notional": 0.604422,
-    "notional_share": 0.00673
-   },
-   {
-    "symbol": "513650",
-    "traded_notional": 0.599974,
-    "notional_share": 0.006681
-   },
-   {
-    "symbol": "515290",
-    "traded_notional": 0.558286,
-    "notional_share": 0.006216
-   },
-   {
-    "symbol": "159545",
-    "traded_notional": 0.546944,
-    "notional_share": 0.00609
-   },
-   {
-    "symbol": "515080",
-    "traded_notional": 0.534756,
-    "notional_share": 0.005954
-   },
-   {
-    "symbol": "159525",
-    "traded_notional": 0.524368,
-    "notional_share": 0.005839
-   },
-   {
-    "symbol": "512800",
-    "traded_notional": 0.51822,
-    "notional_share": 0.00577
-   },
-   {
-    "symbol": "510310",
-    "traded_notional": 0.515998,
-    "notional_share": 0.005746
-   },
-   {
-    "symbol": "159501",
-    "traded_notional": 0.509942,
-    "notional_share": 0.005678
-   },
-   {
-    "symbol": "512380",
-    "traded_notional": 0.508006,
-    "notional_share": 0.005657
-   },
-   {
-    "symbol": "159577",
-    "traded_notional": 0.480442,
-    "notional_share": 0.00535
-   },
-   {
-    "symbol": "159561",
-    "traded_notional": 0.460116,
-    "notional_share": 0.005123
-   },
-   {
-    "symbol": "513530",
-    "traded_notional": 0.447078,
-    "notional_share": 0.004978
-   },
-   {
-    "symbol": "159905",
-    "traded_notional": 0.441706,
-    "notional_share": 0.004918
-   },
-   {
-    "symbol": "513140",
-    "traded_notional": 0.431948,
-    "notional_share": 0.00481
-   },
-   {
-    "symbol": "512990",
-    "traded_notional": 0.416128,
-    "notional_share": 0.004634
-   },
-   {
-    "symbol": "513850",
-    "traded_notional": 0.411956,
-    "notional_share": 0.004587
-   },
-   {
-    "symbol": "159985",
-    "traded_notional": 0.4,
-    "notional_share": 0.004454
-   },
-   {
-    "symbol": "516300",
-    "traded_notional": 0.4,
-    "notional_share": 0.004454
-   },
-   {
-    "symbol": "517180",
-    "traded_notional": 0.4,
-    "notional_share": 0.004454
-   },
-   {
-    "symbol": "518850",
-    "traded_notional": 0.396634,
-    "notional_share": 0.004416
-   },
-   {
-    "symbol": "159659",
-    "traded_notional": 0.389973,
-    "notional_share": 0.004342
-   },
-   {
-    "symbol": "159655",
-    "traded_notional": 0.378519,
-    "notional_share": 0.004215
-   },
-   {
-    "symbol": "159834",
-    "traded_notional": 0.374992,
-    "notional_share": 0.004176
-   },
-   {
-    "symbol": "518890",
-    "traded_notional": 0.374992,
-    "notional_share": 0.004176
-   },
-   {
-    "symbol": "588080",
-    "traded_notional": 0.361642,
-    "notional_share": 0.004027
-   },
-   {
-    "symbol": "560880",
-    "traded_notional": 0.361641,
-    "notional_share": 0.004027
-   },
-   {
-    "symbol": "159982",
-    "traded_notional": 0.340812,
-    "notional_share": 0.003795
-   },
-   {
-    "symbol": "159968",
-    "traded_notional": 0.340812,
-    "notional_share": 0.003795
-   },
-   {
-    "symbol": "159680",
-    "traded_notional": 0.338874,
-    "notional_share": 0.003773
-   },
-   {
-    "symbol": "159547",
-    "traded_notional": 0.329992,
-    "notional_share": 0.003674
-   },
-   {
-    "symbol": "562060",
-    "traded_notional": 0.329992,
-    "notional_share": 0.003674
-   },
-   {
-    "symbol": "561350",
-    "traded_notional": 0.3217,
-    "notional_share": 0.003582
-   },
-   {
-    "symbol": "520550",
-    "traded_notional": 0.309372,
-    "notional_share": 0.003445
-   },
-   {
-    "symbol": "520890",
-    "traded_notional": 0.309372,
-    "notional_share": 0.003445
-   },
-   {
-    "symbol": "159866",
-    "traded_notional": 0.302026,
-    "notional_share": 0.003363
-   },
-   {
-    "symbol": "159981",
-    "traded_notional": 0.295352,
-    "notional_share": 0.003289
-   },
-   {
-    "symbol": "561550",
-    "traded_notional": 0.293144,
-    "notional_share": 0.003264
-   },
-   {
-    "symbol": "513400",
-    "traded_notional": 0.289706,
-    "notional_share": 0.003226
-   },
-   {
-    "symbol": "515770",
-    "traded_notional": 0.28915,
-    "notional_share": 0.00322
-   },
-   {
-    "symbol": "563330",
-    "traded_notional": 0.287578,
-    "notional_share": 0.003202
-   },
-   {
-    "symbol": "159915",
-    "traded_notional": 0.286596,
-    "notional_share": 0.003191
-   },
-   {
-    "symbol": "159952",
-    "traded_notional": 0.286596,
-    "notional_share": 0.003191
-   },
-   {
-    "symbol": "159611",
-    "traded_notional": 0.28352,
-    "notional_share": 0.003157
-   },
-   {
-    "symbol": "510230",
-    "traded_notional": 0.279294,
-    "notional_share": 0.00311
-   },
-   {
-    "symbol": "516310",
-    "traded_notional": 0.279294,
-    "notional_share": 0.00311
-   },
-   {
-    "symbol": "512820",
-    "traded_notional": 0.278992,
-    "notional_share": 0.003107
-   },
-   {
-    "symbol": "561580",
-    "traded_notional": 0.278992,
-    "notional_share": 0.003107
-   },
-   {
-    "symbol": "159263",
-    "traded_notional": 0.278488,
-    "notional_share": 0.003101
-   },
-   {
-    "symbol": "159901",
-    "traded_notional": 0.26355,
-    "notional_share": 0.002935
-   },
-   {
-    "symbol": "513050",
-    "traded_notional": 0.26355,
-    "notional_share": 0.002935
-   },
-   {
-    "symbol": "159633",
-    "traded_notional": 0.26112,
-    "notional_share": 0.002908
-   },
-   {
-    "symbol": "510650",
-    "traded_notional": 0.251958,
-    "notional_share": 0.002806
-   },
-   {
-    "symbol": "159930",
-    "traded_notional": 0.249194,
-    "notional_share": 0.002775
-   },
-   {
-    "symbol": "517090",
-    "traded_notional": 0.249194,
-    "notional_share": 0.002775
-   },
-   {
-    "symbol": "513800",
-    "traded_notional": 0.238926,
-    "notional_share": 0.00266
-   },
-   {
-    "symbol": "159333",
-    "traded_notional": 0.237572,
-    "notional_share": 0.002645
-   },
-   {
-    "symbol": "513910",
-    "traded_notional": 0.237572,
-    "notional_share": 0.002645
-   },
-   {
-    "symbol": "513110",
-    "traded_notional": 0.231454,
-    "notional_share": 0.002577
-   },
-   {
-    "symbol": "510150",
-    "traded_notional": 0.225918,
-    "notional_share": 0.002516
-   },
-   {
-    "symbol": "159928",
-    "traded_notional": 0.210826,
-    "notional_share": 0.002348
-   },
-   {
-    "symbol": "512910",
-    "traded_notional": 0.210826,
-    "notional_share": 0.002348
-   },
-   {
-    "symbol": "515650",
-    "traded_notional": 0.210826,
-    "notional_share": 0.002348
-   },
-   {
-    "symbol": "513730",
-    "traded_notional": 0.210002,
-    "notional_share": 0.002338
-   },
-   {
-    "symbol": "159696",
-    "traded_notional": 0.201954,
-    "notional_share": 0.002249
-   },
-   {
-    "symbol": "159825",
-    "traded_notional": 0.196536,
-    "notional_share": 0.002188
-   },
-   {
-    "symbol": "510180",
-    "traded_notional": 0.196536,
-    "notional_share": 0.002188
-   },
-   {
-    "symbol": "159552",
-    "traded_notional": 0.194472,
-    "notional_share": 0.002165
-   },
-   {
-    "symbol": "510360",
-    "traded_notional": 0.194472,
-    "notional_share": 0.002165
-   },
-   {
-    "symbol": "562660",
-    "traded_notional": 0.194472,
-    "notional_share": 0.002165
-   },
-   {
-    "symbol": "159281",
-    "traded_notional": 0.194376,
-    "notional_share": 0.002164
-   },
-   {
-    "symbol": "517900",
-    "traded_notional": 0.194376,
-    "notional_share": 0.002164
-   },
-   {
-    "symbol": "515350",
-    "traded_notional": 0.191446,
-    "notional_share": 0.002132
-   },
-   {
-    "symbol": "513950",
-    "traded_notional": 0.178974,
-    "notional_share": 0.001993
-   },
-   {
-    "symbol": "159922",
-    "traded_notional": 0.173474,
-    "notional_share": 0.001932
-   },
-   {
-    "symbol": "159831",
-    "traded_notional": 0.172398,
-    "notional_share": 0.00192
-   },
-   {
-    "symbol": "518860",
-    "traded_notional": 0.172398,
-    "notional_share": 0.00192
-   },
-   {
-    "symbol": "513690",
-    "traded_notional": 0.168517,
-    "notional_share": 0.001876
-   },
-   {
-    "symbol": "513190",
-    "traded_notional": 0.163558,
-    "notional_share": 0.001821
-   },
-   {
-    "symbol": "159902",
-    "traded_notional": 0.162912,
-    "notional_share": 0.001814
-   },
-   {
-    "symbol": "159948",
-    "traded_notional": 0.153694,
-    "notional_share": 0.001711
-   },
-   {
-    "symbol": "159949",
-    "traded_notional": 0.153694,
-    "notional_share": 0.001711
-   },
-   {
-    "symbol": "510630",
-    "traded_notional": 0.153516,
-    "notional_share": 0.001709
-   },
-   {
-    "symbol": "512690",
-    "traded_notional": 0.144564,
-    "notional_share": 0.00161
-   },
-   {
-    "symbol": "510710",
-    "traded_notional": 0.142366,
-    "notional_share": 0.001585
-   },
-   {
-    "symbol": "512010",
-    "traded_notional": 0.137782,
-    "notional_share": 0.001534
-   }
-  ],
-  "criteria": {
-   "impact_bp_side": 1.0,
-   "assumed_side_bp": 10.0,
-   "ladder_k": [
-    1,
-    2,
-    3
-   ],
-   "min_names": 30,
-   "min_rebal": 8,
-   "min_priced_share": 0.5,
-   "min_cagr_keep_pct": 2.0
-  },
-  "verdict": "LADDER_ROBUST_TO_THREE_GRIDS",
-  "verdict_note": "one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.68% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
-  "claim": "the same per-name quotation grid used for the one-step floor is stacked to 1/2/3 levels of walk on the production engine's exact path, yielding the break-even depth at the frozen +2.0%/yr keep line",
-  "caveats": [
-   "depth is charged in whole levels per fill, not from each order's measured size.",
-   "impact stays the repo's 1.0 bp/side constant and does not grow with k.",
-   "a name's grid is read from 250 closes up to the decision bar; split/merge repricing is not audited per name.",
-   "cost is charged to the equity curve but never fed back into which names get picked.",
-   "k=1 reproducing the floor face is a consistency pin on one path, not a second opinion."
-  ],
-  "status": "ok"
+  "detail": "STALE 日线在面生成之后有新 bar（需重跑 run）"
  },
  "window_label": {
   "status": "ok",
@@ -42624,9 +42274,9 @@
   "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.85%/9.79%/16.42% per year, Sharpe 0.43/0.99/1.57, maxDD -20.22%/-12.69%/-8.83%; the published point estimate 9.60% sits at the 48.0 pctile; 0.3% of resamples lose money and 5.4% break a -20% drawdown | these are the published book's own numbers: this series reads 9.60% against the production cell n12_vt08 at 9.60%"
  },
  "stress": {
-  "n_days": 5294,
+  "n_days": 5295,
   "first": "2005-02-23",
-  "last": "2026-12-03",
+  "last": "2026-12-04",
   "worst": {
    "1d": {
     "pct": -3.64,
@@ -42687,25 +42337,25 @@
   },
   "basis": "账面权重（2026-12-03 收盘）原封不动摆回整段面板（现金 0 息），取最坏的连续 N 个交易日；不是策略实际路径，是同一批票的最坏窗口",
   "priced_bar": "2026-12-03",
-  "inputs_sha256": "136eea4eb524d101221e30e298eb02b3752026aa59f395e51bd895cb34233b0c"
+  "inputs_sha256": "48b746e22f60645c42e92e662d7e9d7143752b0069f405c1539a941e4fa4687b"
  },
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 378.3,
+  "owner_silent_h": 381.3,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 378.3 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 381.3 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
-  "board_ts": "2026-12-04T11:12:43",
+  "board_ts": "2026-12-04T16:12:27",
   "verdict": "attention",
   "rows": [
    {
     "host": "bm-a",
     "last_seen": "2026-11-18T19:53:03+08:00",
-    "age_h": 375.33,
+    "age_h": 380.32,
     "alive": false,
     "lanes": [
      "futures",
@@ -42723,7 +42373,7 @@
    {
     "host": "bm-b",
     "last_seen": "2026-10-30T12:43:06+08:00",
-    "age_h": 838.49,
+    "age_h": 843.49,
     "alive": false,
     "lanes": [
      "marks",
@@ -42736,19 +42386,19 @@
    },
    {
     "host": "bm-c",
-    "last_seen": "2026-12-04T10:46:56+08:00",
-    "age_h": 0.43,
+    "last_seen": "2026-12-04T15:15:03+08:00",
+    "age_h": 0.96,
     "alive": true,
     "lanes": [
      "moneyflow",
      "sina_mf",
      "ah_panel",
-     "cb_panel",
      "etf_panel",
      "lhb_inst",
-     "minute_feed",
      "ths_panel",
-     "zt_pool"
+     "zt_pool",
+     "cb_panel",
+     "minute_feed"
     ],
     "taken_over": {}
    }

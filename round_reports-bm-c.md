@@ -6674,3 +6674,30 @@ egime_thermo Money02 面板不在本机诚实 no-op；daily_scorecard 接管 der
 - **未做（如实）**：① 未接进 `Tools/s6_chain_bmc.py`、未登记 smoke 腿（两者都是共享面，peer 在写）；② 未印到 CEO 页「这份书做不做」节（`etf_book_ceo_page.py` 同上）；③ 12-04 那根 bar 是本窗期间才补齐的（前一次 `run` cutoff 12-03），所以与兄弟面差一根 bar 属正常推进。
 - **下个里程碑（≤48h）**：干净窗把这张矩阵接进链并印到 CEO 页「这份书做不做」一节（承 r2463/r2465 未做项），并把「每格多吃多少 pp 当年毛利」写成面内可复算的一列。
 2026-12-04 16:58 | 2467 | 成本矩阵补上第二个轴：每年 × 每档 k，薄年被深度吃到几乎没有余量——毛利 +12.93%，k=1/2/3 成本 0.46/1.12/1.77 pp/年、CAGR 12.42/11.69/10.96%（与 r2462/r2463 逐位一致）；**k≤3 内没有一年被做成亏损**，但 2026 未满年 k=3 吃掉 86.9% 毛利、净利只剩 +0.30%（同年 k=1 21.6%→k=2 54.2%→k=3 86.9%，每加一格多吃 32–33 pp）；2023/2022 在 k=3 为 37.3%/33.6%，2025 只 3.5% → DEPTH_EATS_HALF_A_YEAR | 证据: selftest 26 腿、check rc0、C1 max\|Δ\|=0.0、归集完备 84×3 档、C3 0 违规、C4 0 越界（带宽余量 0.0213 pp）、C5 路径漂移 0.0000 pp；同 cutoff 跨面 Δ=-0.002/-0.005/-0.007 pp | 竞争探针 rc3（peer pid 6012 写 98 个共享面）→ 只落新增文件面·S6 链未跑·CEO 页未印·smoke 腿未登记（如实）·冒烟采信 peer 摘要·attrition CLEAN·集团 decisions 水位不变·订单 unacked=0 | 坑律自捕两枚：带的上界量的是零成本路径毛利（深度档非同路径，加 0.05 pp 余量并双侧钉 selftest）、record["tick"] 是价格 tick 不是 bp（C5 首版全错成 0.9 pp）| 下轮: 干净窗接链 + 印 CEO 页 + 「每格多吃 pp」成面内可复算列 | 本地未达 origin commit 数=0（push 后 fetch+rev-list 自证）
+
+
+## r2468 — 2026-12-04T17:2x+08:00 bm-c
+
+> 水位：绿（py 5.6%/cpu 44%·本地批 astock_daily 分片在跑且是 2.5s 限速的 IO-bound 采集器，不是算力批·insufficient_history→py_low_with_work_cands 已按 §四 点名）；**竞争探针 rc0 PEER_IDLE_ALIVE**（peer pid 6012 idle、0 repo writer、0 窗内写）→ 共享面可用，本轮接链+上页；孤儿面 **1**（media 域 Tools\\selfmedia\\mv_loop.py pid 88520 父死 CPU 停滞 313min，跨域不擅杀）。
+
+- **当前活**：把 r2467 写在轮报里的散文数字「每加一格多吃 32–33 pp」变成**面内可复算列**，接进 S6 链，并印到 CEO 一页书——它回答的正是薄年读者的问题：多走一格，那一年的余量还剩多少。
+- **最近实物**：
+esults/etf_book_cost_depth_year.json（新增 
+ows[].step[k] = {share_pp, cost_pp}·cutoff 2026-12-04）+ scripts/etf_book_cost_depth_year.py（selftest 26→**32**）+ Tools/s6_chain_bmc.py 新腿 tf_book_cost_depth_year（单腿 59.9s rc0）+ docs/live_book/LIVE-BOOK-20261203.md 新节「薄年遇上深成交」（7 年 × 3 档全表）+ qa/cost-depth-year-r2468.md。
+- **读数（新列自己算出来的，与 r2467 散文互证）**：2026 未满年 **k1→2 +32.6 pp / k2→3 +32.6 pp**（r2467 报「32–33 pp」）；2023 +13.9/+13.9、2022 +12.3/+12.4、2025 只 +1.3/+1.3。判词未动 **DEPTH_EATS_HALF_A_YEAR**：k≤3 内没有哪一年被做成亏损，2026 k=3 吃掉当年毛利 86.9%、净利只剩 +0.30%。
+- **控制腿**：新增 6 条 selftest——k=1 无前档、2026 差分精确、毛利≤0 年 share 为 null 时 step 也为 null（禁读成 0）、cost 差分是绝对 pp、渲染列存在、渲染印出差分值。阈值与判据（SHARE_WARN 10 / SHARE_BAD 50 / MONO_TOL 0.01 / BAND_LO 0.95 / BAND_PATH_TOL 0.05 pp）全部沿用预注册冻结值，
+esearch/PREREG-20261204-ETF-BOOK-COST-DEPTH-YEAR.md 追加 §9 披露。
+- **验收**：面 selftest **32/32 PASS**；
+un rc0；链自检 **19/19 PASS**；新腿 --only **rc0**；CEO 页自检 **489/489 PASS**（新增 L244d/L244e + reader_probe 登记 cost_depth_year）；
+ebuild 写入定价日页并印出新节。
+- **页审计（如实）**：live_book_section_bars 仍判 **PAGE_MIXES_BARS**——cost_depth_year 进 head_keys（按面板 12-04 定价 vs 页面票面 12-03，节内已印「两者不要相减」），behind 11 节（width_fit 停 11-11 等）是既有状态、非本轮引入，本轮未修。
+- **S0/S0.5**：machine=bm-c；集团 docs/decisions.md 水位 **79e3083b…/250,586B 字节级未变**（git cat-file blob 直落）→ 零新决策；leet/orders **119 件 / ack 350 → unacked=[]**（124 条 stale 注记＝他机域旧令，照录）。
+- **S1**：轮首探针判同伴未在跑冒烟；未起第二张全量冒烟（同树有 peer 执行体，r2411 律）；r2466 全链已于 16:50 由同树宿主跑完全绿（
+esults/_s6chain_r2466.out.txt）。
+- **算力面**：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；py_watermark **py_low_with_work_cands**——本地批 stock_daily 在跑；该采集器 2.5s 限速 IO-bound，CPU 天然低，非算力闲置。
+- **S7**：
+egister_loop_task 幂等 no-op（pin=0，首火 17:15）；
+egister_watchdog_task **S4U 翻转仍被拒（需提权）→ 留默认 principal，如实记回归面**；pre-commit / pre-push 两爪与正本逐字一致（no-op）。
+- **未做（如实）**：① live_book_section_bars 的 behind 11 节未修（既有 red，修法需要各自的写者跟上，不是本面的事）；② 未新增 smoke 腿登记（smoke_test.py 共享面，本轮未改）；③ 全量冒烟未跑（peer 在同树）。
+- **下个里程碑（≤48h）**：把 CEO 页 behind 11 节的定日收敛（先 width_fit 的 11-11 与 live_quote 的写者面），让页回到单日读数。
+2026-12-04 17:2x | 2468 | 「每格多吃」从散文变成面内可复算列：2026 未满年 k1→2 +32.6 / k2→3 +32.6 pp（r2467 散文 32–33 pp 互证）、2023 +13.9、2022 +12.3、2025 +1.3；判词 DEPTH_EATS_HALF_A_YEAR 未动，k≤3 无年份翻负，2026 k=3 占毛利 86.9% 净利剩 +0.30% | 证据: 面 selftest 32/32、run rc0、链 selftest 19/19、新腿 --only 59.9s rc0、CEO 页 489/489、rebuild 写入定价日页含新节、预注册 §9 追加、qa/cost-depth-year-r2468.md | 竞争探针 rc0 PEER_IDLE_ALIVE、attrition CLEAN、订单 unacked=0、决策水位 79e3083b 未变、孤儿面 1（media 域跨域不擅杀）| 页审计仍 PAGE_MIXES_BARS（behind 11 节既有、本轮未修；本面进 ahead_keys 并印「两者不要相减」）| 下轮: 收敛 CEO 页 behind 11 节定日（先 width_fit 11-11）| 本地未达 origin commit 数=本轮 commit 后自证

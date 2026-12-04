@@ -3413,6 +3413,15 @@ LEGS = [
     ("etf_book_grid_ladder",
      ["python", "scripts/etf_book_grid_ladder.py", "check"],
      ["python", "scripts/etf_book_grid_ladder.py", "run"]),
+    # r2468: r2465 put cost on the year axis, r2462/r2463 on the depth axis; this leg crosses them
+    # -- one row per calendar year, one column per grid depth -- to answer the reader's actual
+    # question: does one more grid turn the thin year into a loser? Verdict DEPTH_EATS_HALF_A_YEAR;
+    # no year goes negative by k=3; the worst cell is 2026 (part-year) at k=3, where cost is 86.9%
+    # of that year's gross, and each extra grid eats 32.6 pp of it -- a column the face recomputes
+    # (r2467 wrote it as prose). k=1 reproduces r2462's rule (C1'). ~90s full rebuild.
+    ("etf_book_cost_depth_year",
+     ["python", "scripts/etf_book_cost_depth_year.py", "check"],
+     ["python", "scripts/etf_book_cost_depth_year.py", "run"]),
 ]
 
 

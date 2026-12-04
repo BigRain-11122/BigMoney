@@ -68,3 +68,19 @@ r2462/r2463 已证明成交要走几格价位：一格 3.53 / 两格 8.60 / 三�
   最容易死的那一年在 k=3 下仍剩 +0.30%——「深度杀年」在本题的答案是不杀，但余量只剩三成。
 - 面板在本次会话期间由 2026-12-03 推进到 2026-12-04（当日 bar 补齐），因此跨面恒等只在同一 cutoff
   下成立；面内 cross_face_ladder.matched 如实标，不把「面板推进」写成「面分歧」。
+
+## §9 事后披露（r2468 追加·不改判词与判据）
+
+- **「每格多吃」从散文变成可复算列**：r2467 把这句写在轮报里（"每加一格多吃 32–33 pp"），散文数
+  字不可复核、一根新 bar 就漂。现在 `row["step"][k] = {share_pp, cost_pp}` 由面自己算（k 档占毛
+  利比减去前一档），渲染与 `check` 一起变红。2026 未满年实测 **k1→2 +32.6 / k2→3 +32.6 pp**，
+  与 r2467 的散文读数互证；k=1 无前档故不带 step（selftest 钉住）。
+- **新增 6 条 selftest 腿**（26 → 32）：k=1 无前档、2026 差分精确、毛利≤0 年 share 为 null 时 step
+  也为 null（禁读成 0）、cost 差分是绝对 pp、渲染列存在、渲染印出差分值。
+- **接链与上页**：本条腿 `etf_book_cost_depth_year` 入 `Tools/s6_chain_bmc.py`（单腿实测 59.9s
+  rc=0），并印到 CEO 一页书「薄年遇上深成交」节（`scripts/etf_book_ceo_page.py` 新增
+  `cost_depth_year_face/block` + reader_probe 登记，页自检 489/489）。该节按**面板最新收盘**
+  （12-04）定价、比页面票面 bar（12-03）晚一根，节内如实印「两者不要相减」——这是 r1294 的
+  ahead 态（不是 lag），审计 `live_book_section_bars` 把它列进 `ahead_keys`。
+- 判词与阈值未动：`DEPTH_EATS_HALF_A_YEAR`、SHARE_WARN 10 / SHARE_BAD 50 / MONO_TOL 0.01 /
+  BAND_LO 0.95 / BAND_PATH_TOL 0.05 pp 全部沿用本件 §3/§4 冻结值。

@@ -77,6 +77,11 @@ MIN_CAPITAL_JSON = os.path.join(ROOT, "results", "etf_book_min_capital.json")
 # "is today even the cheapest day to do it". That question was priced (k=1..10 ladder +
 # the single-sheet coin flip) and had no reader on the page at all.
 DO_OR_WAIT_JSON = os.path.join(ROOT, "results", "etf_book_do_or_wait.json")
+# r2468: "should I do it today" is answered above; the reader's next question is about the
+# depth of the fill, not the day -- in the thin year, does one more grid eat the year's whole
+# margin? r2465 put cost on the year axis and r2462/r2463 on the depth axis; this face crosses
+# them so the answer reaches the one page a human reads.
+COST_DEPTH_YEAR_JSON = os.path.join(ROOT, "results", "etf_book_cost_depth_year.json")
 # r1247: the whole universe is picked by one number -- a 20M median-turnover cut. Nobody had
 # swept that number inside this book, so a reader could not tell whether it is a result or an
 # inheritance, nor that what sits on it is the book's CAPACITY (how many names it may hold),
@@ -6578,6 +6583,113 @@ def do_or_wait_block(dw, page_day=None):
     return L
 
 
+def cost_depth_year_face(path=COST_DEPTH_YEAR_JSON):
+    """The year × depth cost matrix (r2468).
+
+    r2465 printed what the year-level cost eats of that year's own gross; r2462/r2463 printed how
+    deep one fill walks. Neither answers the reader's question -- in the thin year, does one more
+    grid eat the year? This reader refuses a stored verdict whose page block no longer re-renders,
+    and reads a missing/stale face as "cannot verify" instead of a number (r1850 family)."""
+    rel = _rel(path, ROOT).replace(os.sep, "/")
+    if not os.path.exists(path):
+        return {"status": "absent", "artifact": rel,
+                "detail": "面未产出（results/etf_book_cost_depth_year.json 缺失）"}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            face = json.load(fh)
+    except Exception as exc:                                    # noqa: BLE001
+        return {"status": "unreadable", "artifact": rel,
+                "detail": "解析失败（%s）" % str(exc)[:120]}
+    try:
+        import etf_book_cost_depth_year as _CDY
+        problems = _CDY.page_problems(face)
+        if problems:
+            return {"status": "drifted", "artifact": rel,
+                    "detail": "STALE 页面块与面不一致（%s）" % problems[0][:160]}
+        if _CDY._upstream_newer(face.get("generated", "")):
+            return {"status": "drifted", "artifact": rel,
+                    "detail": "STALE 日线在面生成之后有新 bar（需重跑 run）"}
+    except Exception as exc:                                    # noqa: BLE001
+        return {"status": "unreadable", "artifact": rel,
+                "detail": "读数失败（%s）" % str(exc)[:120]}
+    out = dict(face)
+    out["status"] = "ok"
+    out["artifact"] = rel
+    return out
+
+
+def cost_depth_year_block(cdy, page_bar=None):
+    """The lines this page prints about walking deeper into a thin year.
+
+    Factored out so a selftest can feed a missing / drifted / ok face. The table is the face's own
+    rows; the page only formats. Depth rungs are read off the face's spec, never typed here."""
+    L = []
+    add = L.append
+    add("## 薄年遇上深成交：多走一格，哪一年先没了余量")
+    add("")
+    if (cdy or {}).get("status") != "ok":
+        add("这一页没有拿到「薄年 × 深度」面的可用读数（`%s`，状态 `%s`）：%s。"
+            "在它重跑之前，「这本书能走多深」那一节只能按整本全窗读，**本页无法回答"
+            "「毛利薄的那一年，多走一格会不会把它做成亏损」**。"
+            % ((cdy or {}).get("artifact") or "results/etf_book_cost_depth_year.json",
+               (cdy or {}).get("status") or "unknown",
+               (cdy or {}).get("detail") or "判决不能从自己的行重算"))
+        add("")
+        return L
+    depths = [int(k) for k in ((cdy.get("spec") or {}).get("depths") or [])]
+    rows = cdy.get("rows") or []
+    if not depths or not rows:
+        add("这一页拿到的面里没有年行或深度档——按缺面读，不印数。")
+        add("")
+        return L
+    add("| 年 | 毛利（%） | " + " | ".join("k=%d 成本 / 占毛利" % k for k in depths)
+        + " | 每格多吃（占毛利 pp） |")
+    add("|---" * (len(depths) + 3) + "|")
+    for r in rows:
+        cells = []
+        for k in depths:
+            c = (r.get("cells") or {}).get(str(k)) or {}
+            s = "—" if c.get("share_pct") is None else "%.1f%%" % c["share_pct"]
+            cells.append("%.2f / %s" % (c.get("cost_pp") or 0.0, s))
+        st = r.get("step") or {}
+        steps_txt = " / ".join(
+            "k%d→%d %s" % (depths[i - 1], k,
+                           "—" if (st.get(str(k)) or {}).get("share_pp") is None
+                           else "%+.1f" % st[str(k)]["share_pp"])
+            for i, k in enumerate(depths) if i > 0) or "—"
+        g = "—" if r.get("gross_pct") is None else "%+.2f" % r["gross_pct"]
+        add("| %d%s | %s | %s | %s |"
+            % (r["year"], "（未满年）" if r.get("partial") else "",
+               g, " | ".join(cells), steps_txt))
+    add("")
+    a = cdy.get("aggregate") or {}
+    w = a.get("worst_cell")
+    if w:
+        _row = next((r for r in rows if r.get("year") == w.get("year")), {})
+        add("- 最吃毛利的一格＝**%d 年 k=%d**%s：成本 %.2f pp，占该年毛利 **%.1f%%**。"
+            % (w["year"], w["k"], "（未满年）" if _row.get("partial") else "",
+               w.get("cost_pp") or 0.0, w.get("share_pct") or 0.0))
+    neg = a.get("negative_by_depth") or []
+    if neg:
+        add("- 毛利为正、却被深度做成亏损的年份："
+            + "；".join("%d 年（毛利 %+.2f%%，k=%d 净利 %+.2f%%）"
+                        % (n["year"], n["gross_pct"], n["k"], n["net_pct"]) for n in neg))
+    else:
+        add("- 在测到的深度内，**没有哪一年被成本从正收益做成亏损**——薄年只是被吃到几乎不留余量。")
+    add("")
+    _cut = cdy.get("evidence_cutoff")
+    # r2468: this section prices on the PANEL's latest close, which can be one bar ahead of the
+    # page's own ticket bar (r1294: a section ahead of the headline is not a lag, but its numbers
+    # must not be subtracted from the amounts above).
+    _same = bool(page_bar and _cut and str(page_bar)[:10] == str(_cut)[:10])
+    add("> 面：`%s` ｜ 计价截止 %s%s ｜ 判词 **%s**（阈值预注册冻结）"
+        % ((cdy.get("artifact") or "").replace(os.sep, "/"), _cut or "—",
+           "" if _same else "（面板最新收盘；本页金额按 %s 定价，两者不要相减）" % page_bar,
+           cdy.get("verdict") or "?"))
+    add("")
+    return L
+
+
 def causal_rebuild_block(cr):
     """The lines this page prints about the rebuild question (r1224 / E341).
 
@@ -10226,6 +10338,7 @@ def build(with_stress=False, window_label=None):
     page["positions"] = positions_face()
     page["executed"] = executed_face(tk, fills=(page.get("fill") or {}).get("fills"))
     page["do_or_wait"] = do_or_wait_face()
+    page["cost_depth_year"] = cost_depth_year_face()
     page["supply_capacity"] = supply_capacity_face()
     page["band_ruler"] = band_ruler_face()
     page["grid_ladder"] = grid_ladder_face()
@@ -10675,6 +10788,12 @@ def render_md(p, sb=None, page_stamp=None):
     for _dw_line in do_or_wait_block(p.get("do_or_wait") or {},
                                      page_day=p.get("generated_for_date")):
         add(_dw_line)
+    # r2468: the reader who just learned whether to act today asks the next question about the
+    # fill itself -- in the thin year, does walking one more grid eat the year's margin? r2465 put
+    # cost on the year axis, r2462/r2463 on the depth axis; neither reached this page.
+    for _cdy_line in cost_depth_year_block(p.get("cost_depth_year") or {},
+                                           page_bar=p.get("priced_bar")):
+        add(_cdy_line)
     # r1309: the wait-state sentence the reader keeps meeting is the calendar one ("no
     # candidate past its gate"), which invites waiting. The level that sentence cannot
     # answer -- every priced width tops out below the supply floor -- belongs beside it.
@@ -12095,6 +12214,7 @@ _REAL_FILE_READERS = (
     ("cost_tape", cost_tape_face),
     ("derisk", derisk_face),
     ("supply_capacity", supply_capacity_face),
+    ("cost_depth_year", cost_depth_year_face),
 )
 # r2119: the words the page already prints when a face cannot be trusted. A reader that
 # returns one of these IS renderable -- the page has a sentence for it -- so the probe
@@ -16172,6 +16292,38 @@ def selftest():
         "一格" in _gl_absent_md and "13.67" not in _gl_absent_md
         and "STALE" in _gl_drift_md and "13.67" not in _gl_drift_md,
         (_gl_absent_md + " | " + _gl_drift_md)[:240])
+
+    # r2468: the thin year must reach this page, and a missing/drifted face must say "cannot
+    # answer this" instead of printing a matrix built from something else.
+    _cdy_ok = {"status": "ok", "artifact": "results/etf_book_cost_depth_year.json",
+               "evidence_cutoff": "2026-12-04", "verdict": "DEPTH_EATS_HALF_A_YEAR",
+               "spec": {"depths": [1, 2, 3]},
+               "aggregate": {"worst_cell": {"year": 2026, "k": 3, "cost_pp": 2.22,
+                                            "share_pct": 86.9},
+                             "negative_by_depth": []},
+               "rows": [
+                   {"year": 2025, "gross_pct": 44.97, "partial": False,
+                    "cells": {"1": {"cost_pp": 0.42, "share_pct": 0.9},
+                              "2": {"cost_pp": 1.00, "share_pct": 2.2},
+                              "3": {"cost_pp": 1.57, "share_pct": 3.5}},
+                    "step": {"2": {"share_pp": 1.3}, "3": {"share_pp": 1.3}}},
+                   {"year": 2026, "gross_pct": 2.55, "partial": True,
+                    "cells": {"1": {"cost_pp": 0.55, "share_pct": 21.6},
+                              "2": {"cost_pp": 1.39, "share_pct": 54.2},
+                              "3": {"cost_pp": 2.22, "share_pct": 86.9}},
+                    "step": {"2": {"share_pp": 32.6}, "3": {"share_pp": 32.6}}}]}
+    _cdy_md = "\n".join(cost_depth_year_block(_cdy_ok))
+    chk("L244d cost-depth-year block: thin year prints its per-step cost and the worst cell",
+        "| 2026（未满年） | +2.55 |" in _cdy_md and "k1→2 +32.6" in _cdy_md
+        and "86.9%" in _cdy_md and "没有哪一年被成本从正收益做成亏损" in _cdy_md,
+        _cdy_md[:240])
+    _cdy_absent = "\n".join(cost_depth_year_block({"status": "absent", "artifact": "x"}))
+    _cdy_drift = "\n".join(cost_depth_year_block({"status": "drifted",
+                                                  "detail": "STALE 页面块与面不一致"}))
+    chk("L244e cost-depth-year block: missing/drifted face says 'cannot answer', prints no matrix",
+        "无法回答" in _cdy_absent and "86.9" not in _cdy_absent
+        and "STALE" in _cdy_drift and "86.9" not in _cdy_drift,
+        (_cdy_absent + " | " + _cdy_drift)[:240])
 
     # r1661: the parse layers behind every number on this page, exercised for the first time.
     # `*_block` legs feed hand-built dicts, so a reader that stops matching its artifact is

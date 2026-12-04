@@ -90,6 +90,28 @@ def first_k_negative(row):
     return None
 
 
+def step_pp(row):
+    """How much of THAT year's own gross each extra grid eats, versus the rung before it.
+
+    r2467 wrote "每加一格多吃 32–33 pp" as prose. A prose number is not re-derivable: it drifts the
+    moment a bar lands. This turns it into a column the face recomputes, so `check` catches a stale
+    prose figure the same way it catches a stale share. k=1 has no predecessor, so it carries no step.
+    """
+    out, prev_share, prev_cost = {}, None, None
+    for k in DEPTHS:
+        c = (row.get("cells") or {}).get(str(k)) or {}
+        if prev_share is not None:
+            out[str(k)] = {
+                "share_pp": (None if c.get("share_pct") is None
+                             else round(c["share_pct"] - prev_share, 2)),
+                "cost_pp": (None if c.get("cost_pp") is None
+                            else round(c["cost_pp"] - prev_cost, 3)),
+            }
+        prev_share = c.get("share_pct")
+        prev_cost = c.get("cost_pp")
+    return out
+
+
 def monotone_violations(rows, tol=MONO_TOL_PP):
     """Depth must not make a year cheaper. Tolerance covers the weight path drifting with cost."""
     out = []
@@ -242,6 +264,7 @@ def build():
                 "cost_cny_per_1m": round(c * 10000.0, 1),
             }
         row["first_k_negative"] = first_k_negative(row)
+        row["step"] = step_pp(row)
         rows.append(row)
 
     years_span = (ser_scalar.dropna().index[-1] - ser_scalar.dropna().index[0]).days / 365.25
@@ -345,8 +368,8 @@ def build():
 def render_block(face):
     rows = face["rows"]
     head = ["| 年 | 毛利（%） | " + " | ".join("k=%d 成本/占毛利" % k for k in DEPTHS)
-            + " | 先死档 |",
-            "|---" * (len(DEPTHS) + 3) + "|"]
+            + " | 每格多吃（占毛利 pp） | 先死档 |",
+            "|---" * (len(DEPTHS) + 4) + "|"]
     lines = list(head)
     for r in rows:
         g = "—" if r["gross_pct"] is None else "%+.2f" % r["gross_pct"]
@@ -355,11 +378,17 @@ def render_block(face):
             c = r["cells"][str(k)]
             s = "—" if c["share_pct"] is None else "%.1f%%" % c["share_pct"]
             cells.append("%.2f / %s" % (c["cost_pp"], s))
+        st = r.get("step") or step_pp(r)
+        steps_txt = " / ".join(
+            "k%d→%d %s" % (DEPTHS[i - 1], k,
+                           "—" if (st.get(str(k)) or {}).get("share_pp") is None
+                           else "%+.1f" % st[str(k)]["share_pp"])
+            for i, k in enumerate(DEPTHS) if i > 0) or "—"
         fk0 = r.get("first_k_negative")
         fk = "—" if fk0 is None else "k=%d" % fk0
-        lines.append("| %d%s | %s | %s | %s |"
+        lines.append("| %d%s | %s | %s | %s | %s |"
                      % (r["year"], "（未满年）" if r.get("partial") else "",
-                        g, " | ".join(cells), fk))
+                        g, " | ".join(cells), steps_txt, fk))
     a = face["aggregate"]
     pd = a["per_depth"]
     lines.append("")
@@ -617,6 +646,20 @@ def selftest():
     leg("monotone control tolerates path drift under 0.01 pp", monotone_violations(hair) == [],
         repr(monotone_violations(hair)))
 
+    # 4b. step column: r2467's "每加一格多吃 32–33 pp" becomes a reading the face recomputes
+    rstep = _row(2026, 2.55, {"1": c(0.55, 2.00, 21.6), "2": c(1.38, 1.17, 54.2),
+                              str(deep): c(2.22, 0.30, 86.9)}, partial=True)
+    st = step_pp(rstep)
+    leg("step: k=1 has no predecessor", "1" not in st, repr(list(st)))
+    leg("step: share delta per extra grid is recomputed (2026: +32.6 / +32.7 pp)",
+        st.get("2", {}).get("share_pp") == 32.6
+        and st.get(str(deep), {}).get("share_pp") == 32.7, repr(st))
+    leg("step: a negative-gross year carries no share step (null must not read as 0)",
+        all(v.get("share_pp") is None for v in step_pp(
+            _row(2022, -4.0, {str(k): c(1.5, -5.5, None) for k in DEPTHS})).values()))
+    leg("step: cost delta is the absolute pp each extra grid adds",
+        abs(st["2"]["cost_pp"] - 0.83) < 1e-9, repr(st.get("2")))
+
     # 5. band: the two rulers must sit inside [0.95, 1+gross] per (year, depth), not be equal
     inb = [_row(2025, 45.0, {"1": {"cost_pp": 1.0, "cost_pp_series": 1.4,
                                    "net_pct": 43.6, "share_pct": 2.2}})]
@@ -663,6 +706,10 @@ def selftest():
     leg("render prints one row per year", block.count("| 2021 |") == 1 and block.count("| 2022 |") == 1)
     leg("render names the shallowest depth that flips the year", "| k=%d |" % deep in block, "")
     leg("render states the verdict", "DEPTH_TURNS_THIN_YEAR_NEGATIVE" in block, "")
+    leg("render prints the per-step column", block.count("每格多吃") == 1, "")
+    leg("render prints a recomputed step value for the thin year",
+        "k1→2 +23.3" in block and "k2→%d +23.3" % deep in block,
+        repr([ln for ln in block.splitlines() if "2022" in ln]))
     leg("render prints the per-depth footer", block.count("全窗：毛利 CAGR") == 1, "")
 
     # 8. page guard: a missing marker block is a problem, an identical block is not
