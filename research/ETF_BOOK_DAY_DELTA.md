@@ -5,9 +5,9 @@
 - 判决：**DATA_ADVANCED**
 
 ## 一句话
-两天**不是同一根 bar**（2026-12-02 → 2026-12-03），数据推进了，先分不清“数据动”和“口径动”；这一面在数据日推进的隔夜不给任何指控，只记录 **2217** 个位移与 **28** 个新增叶子。
+两天**不是同一根 bar**（2026-12-02 → 2026-12-03），数据推进了，先分不清“数据动”和“口径动”；这一面在数据日推进的隔夜不给任何指控，只记录 **2362** 个位移与 **339** 个新增叶子。
 
-## 动的数（全部 2217 个）
+## 动的数（全部 2362 个）
 
 | 数字 | 昨天 | 今天 | 判读 | 依据 |
 |---|---|---|---|---|
@@ -386,7 +386,7 @@
 | `/alias_stability/stability/refused_by_gate/DAYS_APART` | 25 | 29 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_by_gate/WALKS_APART` | 329 | 326 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_total` | 336 | 335 | DATA_ADVANCED |  |
-| `/authority/owner_silent_h` | 345.4 | 370.4 | CLOCK |  |
+| `/authority/owner_silent_h` | 345.4 | 378.3 | CLOCK |  |
 | `/backtest_band/12 名·8% 波动目标（生产卡片口径）/oos/cagr_pct` | 17.55 | 17.56 | DATA_ADVANCED |  |
 | `/backtest_band/5 名·beta 覆盖/oos/cagr_pct` | 22.66 | 22.64 | DATA_ADVANCED |  |
 | `/backtest_band/5 名·可执行单口径（本单这份账）/oos/cagr_pct` | 12.11 | 12.1 | DATA_ADVANCED |  |
@@ -550,35 +550,98 @@
 | `/capacity_ticket/rungs/2/residual_pct_nav` | 0.019 | 0.0303 | DATA_ADVANCED |  |
 | `/capacity_ticket/rungs/2/traded_amount_cny` | 3648998.0 | 3648545.6 | DATA_ADVANCED |  |
 | `/capacity_ticket/shortfall_to_typical_cny` | -4868971.6 | -4786328.53 | DATA_ADVANCED |  |
+| `/capital/lot/cellwise_median` | 146965.78 | 146976.63 | DATA_ADVANCED |  |
+| `/capital/lot/holdable_at/0/share` | 0.291181 | 0.291008 | DATA_ADVANCED |  |
+| `/capital/lot/holdable_at/1/share` | 0.379964 | 0.379787 | DATA_ADVANCED |  |
+| `/capital/lot/holdable_at/2/share` | 0.417637 | 0.417438 | DATA_ADVANCED |  |
+| `/capital/lot/holdable_at/3/share` | 0.417637 | 0.417438 | DATA_ADVANCED |  |
+| `/capital/lot/holdable_at/4/share` | 0.715836 | 0.716005 | DATA_ADVANCED |  |
+| `/capital/lot/holdable_at/5/share` | 0.993929 | 0.993932 | DATA_ADVANCED |  |
+| `/capital/lot/p90` | 289252.31 | 289225.16 | DATA_ADVANCED |  |
+| `/capital/rounding/reference/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/capital/rounding/reference/names_effective` | 7.7203 | 7.7211 | DATA_ADVANCED |  |
+| `/capital/rounding/reference/names_effective_cellwise` | 7.7203 | 7.7211 | DATA_ADVANCED |  |
+| `/capital/rounding/reference/residue_cny` | 42797.59 | 42789.78 | DATA_ADVANCED |  |
+| `/capital/rounding/reference/residue_cny_cellwise` | 37542.96 | 37543.1 | DATA_ADVANCED |  |
+| `/capital/rounding/reference/under_pct` | 0.356643 | 0.356578 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/0/names_effective` | 2.5123 | 2.5112 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/0/residue_cny` | 5069.12 | 5069.7 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/0/under_pct` | 0.790642 | 0.790732 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/1/names_effective` | 3.5095 | 3.5088 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/1/residue_cny` | 9072.63 | 9073.37 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/1/under_pct` | 0.707539 | 0.707596 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/2/names_effective` | 4.4059 | 4.4047 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/2/residue_cny` | 20287.01 | 20290.31 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/2/under_pct` | 0.632842 | 0.632945 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/3/names_effective` | 4.7156 | 4.7155 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/3/residue_cny` | 38919.27 | 38919.79 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/3/under_pct` | 0.607032 | 0.60704 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/4/names_effective` | 8.6465 | 8.6481 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/4/residue_cny` | 35834.26 | 35817.13 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/4/under_pct` | 0.279457 | 0.279324 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/5/names_effective` | 10.2172 | 10.2167 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/5/residue_cny` | 38100.93 | 38112.35 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/5/under_pct` | 0.148567 | 0.148612 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/6/names_effective` | 11.2341 | 11.2339 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/6/residue_cny` | 40922.25 | 40931.34 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/6/under_pct` | 0.063827 | 0.063841 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/7/names_effective` | 11.4895 | 11.4896 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/7/residue_cny` | 40911.83 | 40902.93 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/7/under_pct` | 0.042541 | 0.042531 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/8/names_effective` | 11.7541 | 11.7546 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/8/residue_cny` | 39407.68 | 39340.84 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/8/under_pct` | 0.020488 | 0.020454 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/9/residue_cny` | 41255.22 | 41252.82 | DATA_ADVANCED |  |
+| `/capital/rounding/rows/9/under_pct` | 0.006435 | 0.006434 | DATA_ADVANCED |  |
+| `/capital/small_cagr` | -0.0798 | -0.0797 | DATA_ADVANCED |  |
+| `/capital/small_delta_pp` | -14.43 | -14.42 | DATA_ADVANCED |  |
 | `/carry_regime/base/cash_share` | 0.5656 | 0.5655 | DATA_ADVANCED |  |
+| `/carry_regime/base/flat_today_pct` | 11.89 | 11.79 | DATA_ADVANCED |  |
 | `/carry_regime/base/observed_pct` | 12.11 | 12.1 | DATA_ADVANCED |  |
-| `/carry_regime/base/pp_per_100bp` | 0.333 | 0.318 | DATA_ADVANCED |  |
+| `/carry_regime/base/pp_per_100bp` | 0.333 | 0.385 | DATA_ADVANCED |  |
 | `/carry_regime/base/zero_pct` | 11.07 | 11.06 | DATA_ADVANCED |  |
-| `/carry_regime/cash_rates/today_bar_lag` | 0 | 1 | DATA_ADVANCED |  |
+| `/carry_regime/cash_rates/observed_mean_pct` | 1.9712 | 1.9707 | DATA_ADVANCED |  |
+| `/carry_regime/cash_rates/today_pct` | 1.31 | 1.165 | DATA_ADVANCED |  |
 | `/carry_regime/identity/published_bars` | 706 | 707 | DATA_ADVANCED |  |
 | `/carry_regime/identity/published_cagr` | 0.1211 | 0.121 | DATA_ADVANCED |  |
 | `/carry_regime/identity/rebuilt_bars` | 706 | 707 | DATA_ADVANCED |  |
 | `/carry_regime/identity/rebuilt_cagr` | 0.1211 | 0.121 | DATA_ADVANCED |  |
-| `/carry_regime/quote_lag` | 0 | 1 | DATA_ADVANCED |  |
-| `/carry_regime/rows/0/flat_today_pct` | 6.55 | 6.54 | DATA_ADVANCED |  |
+| `/carry_regime/rows/0/flat_today_pct` | 6.55 | 6.42 | DATA_ADVANCED |  |
 | `/carry_regime/rows/0/observed_pct` | 6.82 | 6.81 | DATA_ADVANCED |  |
+| `/carry_regime/rows/0/pp_per_100bp` | 0.408 | 0.484 | DATA_ADVANCED |  |
 | `/carry_regime/rows/0/zero_pct` | 5.46 | 5.45 | DATA_ADVANCED |  |
 | `/carry_regime/rows/1/cash_share` | 0.5656 | 0.5655 | DATA_ADVANCED |  |
+| `/carry_regime/rows/1/flat_today_pct` | 11.89 | 11.79 | DATA_ADVANCED |  |
 | `/carry_regime/rows/1/observed_pct` | 12.11 | 12.1 | DATA_ADVANCED |  |
-| `/carry_regime/rows/1/pp_per_100bp` | 0.333 | 0.318 | DATA_ADVANCED |  |
+| `/carry_regime/rows/1/pp_per_100bp` | 0.333 | 0.385 | DATA_ADVANCED |  |
 | `/carry_regime/rows/1/zero_pct` | 11.07 | 11.06 | DATA_ADVANCED |  |
 | `/carry_regime/rows/2/carry_pp` | 0.67 | 0.68 | DATA_ADVANCED |  |
-| `/carry_regime/rows/2/flat_today_pct` | 17.36 | 17.35 | DATA_ADVANCED |  |
+| `/carry_regime/rows/2/flat_today_pct` | 17.36 | 17.29 | DATA_ADVANCED |  |
 | `/carry_regime/rows/2/observed_pct` | 17.5 | 17.49 | DATA_ADVANCED |  |
+| `/carry_regime/rows/2/pp_per_100bp` | 0.212 | 0.248 | DATA_ADVANCED |  |
 | `/carry_regime/rows/2/vol_pct` | 11.01 | 11.0 | DATA_ADVANCED |  |
 | `/carry_regime/rows/2/zero_pct` | 16.83 | 16.81 | DATA_ADVANCED |  |
 | `/carry_regime/rows/3/cash_share` | 0.0201 | 0.02 | DATA_ADVANCED |  |
-| `/carry_regime/rows/3/flat_today_pct` | 25.27 | 25.25 | DATA_ADVANCED |  |
+| `/carry_regime/rows/3/flat_today_pct` | 25.27 | 25.24 | DATA_ADVANCED |  |
 | `/carry_regime/rows/3/observed_pct` | 25.29 | 25.26 | DATA_ADVANCED |  |
-| `/carry_regime/rows/3/pp_per_100bp` | 0.03 | 0.015 | DATA_ADVANCED |  |
+| `/carry_regime/rows/3/pp_per_100bp` | 0.03 | 0.025 | DATA_ADVANCED |  |
 | `/carry_regime/rows/3/vol_pct` | 16.32 | 16.31 | DATA_ADVANCED |  |
 | `/carry_regime/rows/3/zero_pct` | 25.24 | 25.21 | DATA_ADVANCED |  |
 | `/cash_amount_cny` | 568686.3 | 568844.6 | DATA_ADVANCED |  |
+| `/cash_caliber/band_50_bp` | 33.428 | 33.4 | DATA_ADVANCED |  |
+| `/cash_caliber/band_90_bp` | 90.072 | 90.1 | DATA_ADVANCED |  |
+| `/cash_caliber/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/cash_caliber/commission_bp` | 24.654 | 24.659 | DATA_ADVANCED |  |
+| `/cash_caliber/commission_share_pct` | 53.86 | 40.93 | DATA_ADVANCED |  |
+| `/cash_caliber/control_error_bp` | 0.004 | 0.0015 | DATA_ADVANCED |  |
+| `/cash_caliber/median_abs_bp` | 33.428 | 33.4 | DATA_ADVANCED |  |
+| `/cash_caliber/quote_pct` | 1.31 | 1.165 | DATA_ADVANCED |  |
+| `/cash_caliber/rate_diff_bp` | -70.428 | -84.9 | DATA_ADVANCED |  |
+| `/cash_caliber/share_in_band_pct` | 1.373 | 1.372 | DATA_ADVANCED |  |
+| `/cash_caliber/total_bp` | -45.774 | -60.241 | DATA_ADVANCED |  |
+| `/cash_caliber/window/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/cash_caliber/window_gross_pct` | 2.0143 | 2.014 | DATA_ADVANCED |  |
+| `/cash_caliber/window_net_pct` | 1.7677 | 1.7674 | DATA_ADVANCED |  |
 | `/cash_handshake/cash_amount_cny` | 568686.3 | 568844.6 | DATA_ADVANCED |  |
 | `/cash_handshake/repo_rate_pct` | 1.31 | 1.165 | DATA_ADVANCED |  |
 | `/cash_handshake/worst_case_annual_cny` | 7165.0 | 6343.0 | DATA_ADVANCED |  |
@@ -687,16 +750,16 @@
 | `/cash_ladder/tenors/5/realized/5/idle_share` | 0.0022 | 0.0005 | DATA_ADVANCED |  |
 | `/cash_ladder/tenors/5/realized/5/realized_pct` | 1.9278 | 1.9347 | DATA_ADVANCED |  |
 | `/cash_ladder/tenors/5/spot_pct` | 1.335 | 1.325 | DATA_ADVANCED |  |
-| `/cash_money/block/book_rate/annual_cny` | 10056.0 | 10055.0 | DATA_ADVANCED |  |
+| `/cash_money/block/book_rate/annual_cny` | 10056.0 | 10054.0 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/book_cagr_with_pct` | 12.03 | 12.07 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/book_cagr_without_pct` | 11.45 | 11.48 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/declared/cagr_with_pct` | 9.75 | 9.8 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/declared/cagr_without_pct` | 9.17 | 9.22 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/declared/sharpe_with` | 0.933 | 0.937 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/declared_gap_pp` | -2.28 | -2.27 | DATA_ADVANCED |  |
-| `/cash_money/block/book_rate/gap_vs_spot_bp` | -45.82 | -60.27 | DATA_ADVANCED |  |
-| `/cash_money/block/book_rate/gap_vs_spot_cny` | -2606.0 | -3428.0 | DATA_ADVANCED |  |
-| `/cash_money/block/book_rate/pct` | 1.7682 | 1.7677 | DATA_ADVANCED |  |
+| `/cash_money/block/book_rate/gap_vs_spot_bp` | -45.82 | -60.24 | DATA_ADVANCED |  |
+| `/cash_money/block/book_rate/gap_vs_spot_cny` | -2606.0 | -3427.0 | DATA_ADVANCED |  |
+| `/cash_money/block/book_rate/pct` | 1.7682 | 1.7674 | DATA_ADVANCED |  |
 | `/cash_money/block/cash_amount_cny` | 568686.3 | 568844.6 | DATA_ADVANCED |  |
 | `/cash_money/block/mean_tail/annual_cny` | 7664.0 | 7658.0 | DATA_ADVANCED |  |
 | `/cash_money/block/mean_tail/net_annual_cny` | 6282.0 | 6276.0 | DATA_ADVANCED |  |
@@ -713,12 +776,12 @@
 | `/cash_money/block/window/net_pct` | 1.8328 | 1.8321 | DATA_ADVANCED |  |
 | `/cash_money/block/window/pct` | 2.0758 | 2.0751 | DATA_ADVANCED |  |
 | `/cash_money/forward/book/cny` | 165.0 | 138.0 | DATA_ADVANCED |  |
-| `/cash_money/forward/book/pct` | 1.7682 | 1.7677 | DATA_ADVANCED |  |
+| `/cash_money/forward/book/pct` | 1.7682 | 1.7674 | DATA_ADVANCED |  |
 | `/cash_money/forward/calendar_days` | 6 | 5 | DATA_ADVANCED |  |
 | `/cash_money/forward/cash_amount_cny` | 568686.3 | 568844.6 | DATA_ADVANCED |  |
 | `/cash_money/forward/fee_cny` | 23.0 | 17.0 | DATA_ADVANCED |  |
-| `/cash_money/forward/gap_bp` | 70.15 | 82.17 | DATA_ADVANCED |  |
-| `/cash_money/forward/gap_bp_gross` | 45.82 | 60.27 | DATA_ADVANCED |  |
+| `/cash_money/forward/gap_bp` | 70.15 | 82.14 | DATA_ADVANCED |  |
+| `/cash_money/forward/gap_bp_gross` | 45.82 | 60.24 | DATA_ADVANCED |  |
 | `/cash_money/forward/gap_cny` | 65.0 | 64.0 | DATA_ADVANCED |  |
 | `/cash_money/forward/rolls` | 4 | 3 | DATA_ADVANCED |  |
 | `/cash_money/forward/spot/cny` | 122.0 | 91.0 | DATA_ADVANCED |  |
@@ -731,7 +794,6 @@
 | `/cash_yield/rate_pct` | 1.31 | 1.165 | DATA_ADVANCED |  |
 | `/causal_rebuild/decomposition/cost_pp` | 0.01 | 0.02 | DATA_ADVANCED |  |
 | `/causal_rebuild/decomposition/signal_pp` | 0.3 | 0.29 | DATA_ADVANCED |  |
-| `/causal_rebuild/elapsed_sec` | 108.2 | 101.9 | CLOCK |  |
 | `/causal_rebuild/gross_rows/0/bars` | 1675 | 1676 | DATA_ADVANCED |  |
 | `/causal_rebuild/gross_rows/0/sharpe` | 0.976 | 0.977 | DATA_ADVANCED |  |
 | `/causal_rebuild/gross_rows/0/years` | 6.91 | 6.92 | DATA_ADVANCED |  |
@@ -915,6 +977,18 @@
 | `/derisk/mechanism/3/annual_sum_pp` | 90.1135 | 90.1329 | DATA_ADVANCED |  |
 | `/derisk/mechanism/3/delta_top2` | 0.1104 | 0.1103 | DATA_ADVANCED |  |
 | `/derisk/mechanism/3/top2_share` | 0.8109 | 0.8107 | DATA_ADVANCED |  |
+| `/entry_gate/gates/2/median_names` | 261 | 262 | DATA_ADVANCED |  |
+| `/entry_gate/gates/2/sharpe` | 0.86 | 0.861 | DATA_ADVANCED |  |
+| `/entry_gate/gates/3/median_names` | 153 | 154 | DATA_ADVANCED |  |
+| `/entry_gate/gates/3/sharpe` | 0.84 | 0.839 | DATA_ADVANCED |  |
+| `/entry_gate/gates/4/median_names` | 93 | 94 | DATA_ADVANCED |  |
+| `/entry_gate/gates/4/sharpe` | 0.855 | 0.856 | DATA_ADVANCED |  |
+| `/entry_gate/gates/5/cagr` | 0.0471 | 0.047 | DATA_ADVANCED |  |
+| `/entry_gate/gates/5/delta_pp` | -3.56 | -3.57 | DATA_ADVANCED |  |
+| `/entry_gate/gates/5/sharpe` | 0.506 | 0.505 | DATA_ADVANCED |  |
+| `/entry_gate/shipped_median_names` | 261 | 262 | DATA_ADVANCED |  |
+| `/entry_gate/universe_measured` | 1541 | 1542 | DATA_ADVANCED |  |
+| `/entry_gate/universe_published` | 1541 | 1542 | DATA_ADVANCED |  |
 | `/envelope/bars` | 1675 | 1676 | DATA_ADVANCED |  |
 | `/envelope/cagr/1` | 0.015703214750812496 | 0.016115943729808836 | DATA_ADVANCED |  |
 | `/envelope/cagr/25` | 0.07288578209261826 | 0.07200618854506835 | DATA_ADVANCED |  |
@@ -959,9 +1033,9 @@
 | `/exposure_timing/verdict/placebo_p95_pp` | 1.23 | 1.24 | DATA_ADVANCED |  |
 | `/exposure_timing/verdict/timing_pp` | -1.07 | -1.06 | DATA_ADVANCED |  |
 | `/family_coherence/receipt/group_arms` | 11 | 5 | DATA_ADVANCED |  |
-| `/fleet/rows/0/age_h` | 343.69 | 369.59 | CLOCK |  |
-| `/fleet/rows/1/age_h` | 806.86 | 832.75 | CLOCK |  |
-| `/fleet/rows/2/age_h` | 1.01 | 0.01 | CLOCK |  |
+| `/fleet/rows/0/age_h` | 343.69 | 375.33 | CLOCK |  |
+| `/fleet/rows/1/age_h` | 806.86 | 838.49 | CLOCK |  |
+| `/fleet/rows/2/age_h` | 1.01 | 0.43 | CLOCK |  |
 | `/forward/bars` | 29 | 30 | DATA_ADVANCED |  |
 | `/forward/nav` | 0.9964494368 | 0.9974524061 | DATA_ADVANCED |  |
 | `/forward/since_inception_pct` | -0.3551 | -0.2548 | DATA_ADVANCED |  |
@@ -981,6 +1055,7 @@
 | `/futures_hedge_tail/tail_ci_hi` | 0.818961868896343 | 0.8179474360232948 | DATA_ADVANCED |  |
 | `/futures_hedge_tail/tail_ci_lo` | 0.12275851180981101 | 0.10804513125467828 | DATA_ADVANCED |  |
 | `/futures_hedge_tail/uncond_beta` | 0.07470237369309544 | 0.07469026136325076 | DATA_ADVANCED |  |
+| `/futures_ladder/declared/cash_rate_pct` | 1.325 | 1.324 | DATA_ADVANCED |  |
 | `/futures_ladder/dilution/pairs/IC/calendar_ann_pct` | 9.855 | 9.923 | DATA_ADVANCED |  |
 | `/futures_ladder/dilution/pairs/IC/kept_by_both_ann_pct` | 9.898 | 9.966 | DATA_ADVANCED |  |
 | `/futures_ladder/dilution/pairs/IC/published_ann_pct` | 2.918 | 2.986 | DATA_ADVANCED |  |
@@ -1014,6 +1089,7 @@
 | `/futures_ladder/rows/2/net_pct_of_capital` | 1.65 | 1.64 | DATA_ADVANCED |  |
 | `/futures_ladder/rows/2/net_pct_of_capital_by_mask/calendar` | 2.27 | 2.26 | DATA_ADVANCED |  |
 | `/futures_ladder/rows/2/net_pct_of_capital_by_mask/published` | 1.65 | 1.64 | DATA_ADVANCED |  |
+| `/futures_ladder/rows/2/net_pct_of_capital_by_mask/strictest` | 2.25 | 2.24 | DATA_ADVANCED |  |
 | `/futures_ladder/rows/2/one_lot_notional_cny` | 846600.0 | 842760.0 | DATA_ADVANCED |  |
 | `/futures_ladder/rows/3/margin_pct_of_capital` | 3.7 | 3.8 | DATA_ADVANCED |  |
 | `/futures_ladder/rows/3/net_pct_of_capital` | 2.67 | 2.69 | DATA_ADVANCED |  |
@@ -1025,18 +1101,33 @@
 | `/futures_ladder/rows/3/vol_contrib_pct` | 6.4 | 6.5 | DATA_ADVANCED |  |
 | `/futures_sleeve/book/ann_compound_pct` | 11.577 | 11.572 | DATA_ADVANCED |  |
 | `/futures_sleeve/book/sharpe` | 1.113 | 1.112 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/0/blend_gain_sharpe` | 0.325 | 0.329 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/0/carry_ann_compound_pct` | 8.767 | 8.853 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/0/carry_caliber/calendar_ann_pct` | 9.855 | 9.923 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/0/carry_caliber/published_ann_pct` | 2.918 | 2.986 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/0/gap_net_pp` | 6.787 | 6.748 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/0/notional_per_lot_cny` | 1301000.0 | 1314000.0 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/1/blend_gain_sharpe` | 0.135 | 0.136 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/1/carry_ann_compound_pct` | 3.67 | 3.665 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/1/carry_caliber/calendar_ann_pct` | 5.948 | 5.943 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/1/carry_caliber/published_ann_pct` | 1.797 | 1.794 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/1/carry_caliber/spread_pp` | 4.151 | 4.149 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/1/gap_net_pp` | 0.721 | 0.718 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/1/notional_per_lot_cny` | 1215840.0 | 1210740.0 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/2/blend_gain_sharpe` | 0.088 | 0.087 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/2/carry_ann_compound_pct` | 2.494 | 2.465 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/2/carry_caliber/calendar_ann_pct` | 5.485 | 5.459 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/2/carry_caliber/published_ann_pct` | 1.355 | 1.331 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/2/carry_caliber/spread_pp` | 4.13 | 4.128 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/2/notional_per_lot_cny` | 846600.0 | 842760.0 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/3/blend_gain_sharpe` | 0.388 | 0.392 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/3/carry_ann_compound_pct` | 10.222 | 10.33 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/3/carry_caliber/calendar_ann_pct` | 12.144 | 12.246 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/3/carry_caliber/published_ann_pct` | 5.938 | 6.042 | DATA_ADVANCED |  |
 | `/futures_sleeve/rows/3/carry_caliber/spread_pp` | 6.206 | 6.204 | DATA_ADVANCED |  |
-| `/gap/elapsed_sec` | 90.7 | 94.8 | CLOCK |  |
+| `/futures_sleeve/rows/3/gap_net_pp` | 7.951 | 7.89 | DATA_ADVANCED |  |
+| `/futures_sleeve/rows/3/notional_per_lot_cny` | 1246360.0 | 1258960.0 | DATA_ADVANCED |  |
+| `/gap/elapsed_sec` | 90.7 | 95.9 | CLOCK |  |
 | `/gap/gap_stats/excluded_names_per_decision/excl_upgap_q80` | 147.1 | 147.2 | DATA_ADVANCED |  |
 | `/gap/gap_stats/p90_abs_gap_bp` | 97.62 | 97.61 | DATA_ADVANCED |  |
 | `/gap/rows/0/bars` | 1675 | 1676 | DATA_ADVANCED |  |
@@ -1209,6 +1300,7 @@
 | `/idle_cash/bars_with_cash` | 1415 | 1416 | DATA_ADVANCED |  |
 | `/idle_cash/idle_share_mean` | 0.3037 | 0.3036 | DATA_ADVANCED |  |
 | `/idle_cash/sharpe_with` | 1.183 | 1.182 | DATA_ADVANCED |  |
+| `/idle_cash/vehicle_net_pct` | 1.7677 | 1.7674 | DATA_ADVANCED |  |
 | `/k_gap/account_base_gap_cny` | 25316.3 | 25474.6 | DATA_ADVANCED |  |
 | `/k_gap/cheapest_next_lot/lots_at_rule` | 712 | 540 | DATA_ADVANCED |  |
 | `/k_gap/cheapest_next_lot/lots_ordered` | 673 | 510 | DATA_ADVANCED |  |
@@ -1593,6 +1685,47 @@
 | `/label_census/partial/0/n_live` | 8 | 12 | DATA_ADVANCED |  |
 | `/label_census/partial/0/n_pairs` | 28 | 66 | DATA_ADVANCED |  |
 | `/label_census/partial/0/n_priced` | 21 | 55 | DATA_ADVANCED |  |
+| `/lookahead/affected_faces` | 144 | 149 | DATA_ADVANCED |  |
+| `/lookahead/arms/causal/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/arms/causal/sharpe` | 0.86 | 0.861 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_carry/bars` | 1676 | 1677 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_carry/cagr` | 0.0919 | 0.092 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_carry/cagr_pp` | 9.19 | 9.2 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_carry/sharpe` | 0.962 | 0.963 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_no_carry/bars` | 1676 | 1677 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_no_carry/cagr` | 0.086 | 0.0861 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_no_carry/cagr_pp` | 8.6 | 8.61 | DATA_ADVANCED |  |
+| `/lookahead/arms/ledger_no_carry/sharpe` | 0.906 | 0.908 | DATA_ADVANCED |  |
+| `/lookahead/arms/published/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/arms/published/sharpe` | 0.99 | 0.991 | DATA_ADVANCED |  |
+| `/lookahead/decomposition/mark_basis_pp` | -0.33 | -0.34 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/0/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/0/cagr` | 0.1547 | 0.1545 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/0/cagr_pp` | 15.47 | 15.45 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/0/sharpe` | 1.488 | 1.487 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/1/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/1/cagr` | 0.1202 | 0.1203 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/1/cagr_pp` | 12.02 | 12.03 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/1/sharpe` | 1.239 | 1.24 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/2/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/2/sharpe` | 0.99 | 0.991 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/2/vol` | 0.1016 | 0.1015 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/3/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/3/sharpe` | 0.86 | 0.861 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/3/vol` | 0.1022 | 0.1021 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/4/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/4/cagr` | 0.0729 | 0.0727 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/4/cagr_pp` | 7.29 | 7.27 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/4/sharpe` | 0.758 | 0.755 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/5/bars` | 1675 | 1676 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/5/cagr` | 0.0504 | 0.05 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/5/cagr_pp` | 5.04 | 5.0 | DATA_ADVANCED |  |
+| `/lookahead/lag_ladder/5/sharpe` | 0.543 | 0.54 | DATA_ADVANCED |  |
+| `/lookahead/verdict/ladder_pp/-1` | 12.02 | 12.03 | DATA_ADVANCED |  |
+| `/lookahead/verdict/ladder_pp/-2` | 15.47 | 15.45 | DATA_ADVANCED |  |
+| `/lookahead/verdict/ladder_pp/20` | 5.04 | 5.0 | DATA_ADVANCED |  |
+| `/lookahead/verdict/ladder_pp/5` | 7.29 | 7.27 | DATA_ADVANCED |  |
+| `/lookahead/verdict/ladder_spread_pp` | 10.43 | 10.45 | DATA_ADVANCED |  |
 | `/lot_floor/capital_needed/AU` | 2584533.3333333335 | 2638733.3333333335 | DATA_ADVANCED |  |
 | `/lot_floor/capital_needed/IC` | 4336666.666666667 | 4380000.0 | DATA_ADVANCED |  |
 | `/lot_floor/capital_needed/IF` | 4052800.0 | 4035800.0 | DATA_ADVANCED |  |
@@ -1636,6 +1769,8 @@
 | `/order/4/shares` | 50700 | 51000 | DATA_ADVANCED |  |
 | `/permission/allowed_cny` | 431314.0 | 431155.0 | DATA_ADVANCED |  |
 | `/permission/ordered_cny` | 431313.7 | 431155.4 | DATA_ADVANCED |  |
+| `/positions/accrual/rate_latest` | 1.31 | 1.165 | DATA_ADVANCED |  |
+| `/positions/accrual/repo_quotes` | 3780 | 3781 | DATA_ADVANCED |  |
 | `/positions/engine_book/divergence/book_k` | 0.431314 | 0.431155 | DATA_ADVANCED |  |
 | `/positions/engine_book/divergence/k_gap` | 0.025316 | 0.025475 | DATA_ADVANCED |  |
 | `/positions/engine_book/divergence/notional_gap_cny` | 25316.0 | 25475.0 | DATA_ADVANCED |  |
@@ -1658,11 +1793,10 @@
 | `/positions/ledger_row/risk_book_cny` | 431313.7 | 431155.4 | DATA_ADVANCED |  |
 | `/positions/next_order_base/cash_cny` | 568686.3 | 568844.6 | DATA_ADVANCED |  |
 | `/positions/next_order_base/risk_book_cny` | 431313.7 | 431155.4 | DATA_ADVANCED |  |
-| `/positions/replay/cash_interest_cny` | 560.53 | 539.08 | DATA_ADVANCED |  |
+| `/positions/replay/cash_interest_cny` | 560.53 | 557.25 | DATA_ADVANCED |  |
 | `/positions/replay/legs_first_bar` | 442860.1 | 439481.4 | DATA_ADVANCED |  |
 | `/positions/replay/legs_last_bar` | 431313.7 | 431155.4 | DATA_ADVANCED |  |
 | `/positions/replay/legs_ret` | -0.02607234 | -0.01894506 | DATA_ADVANCED |  |
-| `/positions/replay/rf_missing_bars` | 0 | 1 | DATA_ADVANCED |  |
 | `/premium_forward/cny_total` | 2858.0 | 3191.93 | DATA_ADVANCED |  |
 | `/premium_forward/rows/0/amount_cny` | 86211.3 | 86265.0 | DATA_ADVANCED |  |
 | `/premium_forward/rows/0/latest_pctile` | 76.19363395225464 | 65.73889993373095 | DATA_ADVANCED |  |
@@ -1736,7 +1870,8 @@
 | `/premium_leak/totals/verified_amount_cny` | 431313.7 | 431155.4 | DATA_ADVANCED |  |
 | `/premium_leak/totals/years_of_backtest_return_paid` | 0.09 | 0.12 | DATA_ADVANCED |  |
 | `/research_arc/rows/1/best_pp` | 0.46 | 0.57 | DATA_ADVANCED |  |
-| `/roster_audit/local_copies/0/laneside/value` | 0 | 181 | DATA_ADVANCED |  |
+| `/research_arc/rows/2/best_pp` | 0.06 | 0.07 | DATA_ADVANCED |  |
+| `/roster_audit/local_copies/0/laneside/value` | 0 | 180 | DATA_ADVANCED |  |
 | `/roster_audit/local_copies/1/laneside/local_disk_n` | 6 | 7 | DATA_ADVANCED |  |
 | `/roster_audit/local_copies/1/local_disk_n` | 6 | 7 | DATA_ADVANCED |  |
 | `/same_beta_benchmark/bars` | 706 | 707 | DATA_ADVANCED |  |
@@ -1745,6 +1880,15 @@
 | `/sample_window/grid_post/ew_cagr` | 0.0347 | 0.0346 | DATA_ADVANCED |  |
 | `/sample_window/grid_post/excess_pp` | 3.17 | 3.18 | DATA_ADVANCED |  |
 | `/sample_window/grid_post/p_value` | 0.1 | 0.07 | DATA_ADVANCED |  |
+| `/sellability/ceiling_min` | 18.7842 | 18.5742 | DATA_ADVANCED |  |
+| `/sellability/combined_pp` | 0.2611 | 0.2603 | DATA_ADVANCED |  |
+| `/sellability/phases/3/positions` | 984 | 996 | DATA_ADVANCED |  |
+| `/sellability/phases/3/pp` | 0.0079 | 0.0078 | DATA_ADVANCED |  |
+| `/sellability/phases/3/share` | 0.0244 | 0.0241 | DATA_ADVANCED |  |
+| `/sellability/positions` | 3972 | 3984 | DATA_ADVANCED |  |
+| `/sellability/share_below_gate` | 0.0423 | 0.0422 | DATA_ADVANCED |  |
+| `/sellability/tail_pp_min` | 0.0079 | 0.0078 | DATA_ADVANCED |  |
+| `/sellability/wait_pp` | 0.2151 | 0.2143 | DATA_ADVANCED |  |
 | `/sibling_gap/immaterial_gain_cny` | 281.4 | 208.0 | DATA_ADVANCED |  |
 | `/sibling_gap/label_family/0/gap_median_pp` | 0.196 | 0.1692 | DATA_ADVANCED |  |
 | `/sibling_gap/label_family/0/live_alternatives` | 4 | 3 | DATA_ADVANCED |  |
@@ -2213,6 +2357,7 @@
 | `/vs_basket/basket_nav` | 0.9648643052 | 0.969796789 | DATA_ADVANCED |  |
 | `/vs_basket/book_nav` | 0.9964494368 | 0.9974524061 | DATA_ADVANCED |  |
 | `/vs_basket/excess_pp` | 3.2735 | 2.8517 | DATA_ADVANCED |  |
+| `/vs_basket/horizon/candidate_sources/in-window measured alpha (single arm)/edge_pp_per_year` | 6.08 | 6.07 | DATA_ADVANCED |  |
 | `/vs_basket/horizon/min_detectable_edge_pp/1y` | 23.455 | 23.452 | DATA_ADVANCED |  |
 | `/vs_basket/horizon/min_detectable_edge_pp/2y` | 16.585 | 16.583 | DATA_ADVANCED |  |
 | `/vs_basket/horizon/min_detectable_edge_pp/3y` | 13.542 | 13.54 | DATA_ADVANCED |  |
@@ -2272,11 +2417,16 @@
 - `/label_census/partial/2/n_pairs`
 - `/label_census/partial/2/n_priced`
 
-## 今天新出现的数（28 个）落在这几块上
+## 今天新出现的数（339 个）落在这几块上
 
 - `/alias_census/families`
 - `/alias_stability/families`
 - `/band_ruler/identity`
+- `/grid_ladder/aggregate`
+- `/grid_ladder/control`
+- `/grid_ladder/criteria`
+- `/grid_ladder/per_name`
+- `/grid_ladder/universe`
 - `/label_census/groups`
 
 ## 这张面自己什么时候算陈旧（r1834）
