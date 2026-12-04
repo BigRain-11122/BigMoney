@@ -1969,7 +1969,10 @@ def premium_block(pb, page_bar=None, page_sheet=None, board_gap=None, page_day=N
     _pb_face_ds = str(pb.get("session"))[:10] if pb.get("session") else None
     _pb_same_day = bool(page_day and _pb_face_ds and str(page_day)[:10] == _pb_face_ds)
     if _pb_same_day:
-        _pb_cheap = "这张单今天不便宜"
+        # r2475: the bare word carried no date, and live_book_day_words counted it as a
+        # printed line nobody could date (undated 3 -> 2). The anchor rides inside the word,
+        # the same shape day_word has used since r1894.
+        _pb_cheap = "这张单今天（%s）不便宜" % _pb_face_ds
     elif _pb_face_ds:
         _pb_cheap = "这张单在 %s 那天不便宜" % _pb_face_ds
     else:
@@ -2269,7 +2272,8 @@ def premium_forward_block(pf, page_bar=None, page_day=None):
     # on THIS face's session. Rebuilt on a Saturday, "today" re-dates a Friday reading.
     _pfw_asof = str(pf.get("face_asof"))[:10] if pf.get("face_asof") else None
     if page_day and _pfw_asof and str(page_day)[:10] == _pfw_asof:
-        _pfw_prev = "**今天多付了多少**"
+        # r2475: the word carried no date (undated line #2). Same anchor-in-the-word rule.
+        _pfw_prev = "**今天（%s）多付了多少**" % _pfw_asof
     elif _pfw_asof:
         _pfw_prev = "**%s 那天多付了多少**" % _pfw_asof
     else:
@@ -2293,8 +2297,11 @@ def premium_forward_block(pf, page_bar=None, page_day=None):
     # the page is rebuilt on weekends and the column would otherwise re-date a Friday reading.
     _asof = pf.get("face_asof")
     _same_day = bool(page_day and _asof and str(page_day)[:10] == str(_asof)[:10])
+    # r2475: the same-day header said 今日档位 with no date beside it (undated line #3); the
+    # word now carries the session it was read on, like every other day word on this page.
     add("| 代码 | %s | 同档此后 %s 个交易日均涨 | 观测 | t | 本单金额 | 同档折成钱 |"
-        % ("今日档位" if _same_day else "档位（%s 的读数）" % (_asof or "读数日"), h))
+        % ("今日档位（%s 的读数）" % _asof if _same_day
+           else "档位（%s 的读数）" % (_asof or "读数日"), h))
     add("|---|---|---|---|---|---|---|")
     for r in pf.get("rows") or []:
         add("| %s | %s | %+.2f%% | %s | %+.1f | %s | %s |"
@@ -10307,6 +10314,9 @@ def build(with_stress=False, window_label=None):
     page["cost_tape"] = cost_tape_face()
     page["vol_window"] = vol_window_face()
     page["vol_window_edge"] = vol_window_edge_face()
+    # r2478: the section counts say which sections read a newer bar; this face prices what
+    # one book day does to those same fields, so "one bar ahead" is not an unmeasured word.
+    page["ahead_day_weight"] = ahead_day_weight_face()
     page["lookahead"] = lookahead_face()
     page["causal_rebuild"] = causal_rebuild_face()
     page["research_arc"] = research_arc_face()
@@ -10460,6 +10470,68 @@ def section_bars_block(sb):
                    % (len(unk), "、".join("`%s`" % k for k in unk)))
     out.append("")
     return out
+
+
+ADW_JSON = os.path.join(ROOT, "results", "etf_book_ahead_day_weight.json")
+
+
+def ahead_day_weight_face(path=ADW_JSON):
+    """Read the "what one book day is worth" face; None when it is absent or unreadable.
+
+    r2478: the section counts say WHICH sections read a bar newer than the headline and
+    nothing about what that bar is worth, so "one bar ahead" read as a rounding difference.
+    One implementation: `scripts/etf_book_ahead_day_weight.py` measures it; this only reads
+    the published file. A missing face returns None and the block prints nothing -- an
+    unmeasured quantity never prints as a zero (r98).
+    """
+    try:
+        with io.open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:
+        return None
+    if not isinstance(d, dict) or d.get("schema") != "etf_book_ahead_day_weight/v1":
+        return None
+    return d
+
+
+def ahead_day_weight_block(f):
+    """Page lines: the scale of one book day for the sections that read a newer bar.
+
+    Silent in two cases, both deliberate: no section is ahead (the count line already said
+    so), and the face is absent. "Compared equal" and "nothing to compare" are different
+    facts and get different sentences (r2478), because a measured zero must not read as
+    "unmeasured" and a gap must not read as a zero.
+    """
+    if not f:
+        return []
+    n = int(f.get("n_ahead") or 0)
+    if n <= 0:
+        # r2478: the clean case still names the face and its cutoff, because "no section is
+        # ahead" and "nobody measured" look identical on a page that only prints the counts.
+        return ["- 也核对了反方向：**没有任何节读着比页头更新的一根 bar**"
+                "（体检面 `results/etf_book_ahead_day_weight.json`，截止 %s）——"
+                "这一页没有要称重的差额，不是没量。" % (f.get("evidence_cutoff") or "—"), ""]
+    head = "这个地方有 %d 个节读着比页头更新的一根 bar；" % n
+    v = f.get("verdict")
+    if v == "AHEAD_DAY_HAS_WEIGHT":
+        top_m = f.get("top_money_day") or {}
+        top_u = f.get("top_unit_day") or {}
+        bits = []
+        if top_m.get("delta") is not None:
+            bits.append("把同一批字段推进一整个账面日，最大的金额叶子动 **¥%s**（`%s`）"
+                        % (format(abs(top_m["delta"]), ",.0f"), top_m.get("path") or "?"))
+        if top_u.get("delta") is not None:
+            bits.append("最大的非金额叶子动 **%s**（`%s`）"
+                        % (format(abs(top_u["delta"]), ",.4g"), top_u.get("path") or "?"))
+        if not bits:
+            return []
+        return [head + "；".join(bits) +
+                "——**这是量级参照**（已发表两页逐叶比出来的），不是这些节与页头的实际差额。", ""]
+    if v == "AHEAD_DAY_IS_FLAT":
+        return [head + "把同一批字段推进一整个账面日，**一个叶子都没变**"
+                      "（量到的零，不是「量不了」）。", ""]
+    return [head + "已发表的两页在这些节下**没有共同的叶子，量不了**——"
+                  "这里不估一个数（缺面 ≠ 零）。", ""]
 
 
 def feed_lag_block(p):
@@ -10691,6 +10763,10 @@ def render_md(p, sb=None, page_stamp=None):
     add("")
     for _sb_line in section_bars_block(sb):
         add(_sb_line)
+    # r2478: right after the counts, because it is the same question one level down --
+    # "one bar ahead" is only reassuring once the reader knows what that bar is worth.
+    for _adw_line in ahead_day_weight_block(p.get("ahead_day_weight")):
+        add(_adw_line)
     # r1633: right after the per-section counts -- those counts can all be on the same stale
     # bar, and only the ticket knows which bar the market actually expects.
     for _fl_line in feed_lag_block(p):
@@ -14769,7 +14845,7 @@ def selftest():
     _pb_sat_bullet = "\n".join(l for l in _pb_sat.splitlines() if "卖出的理由" in l)
     _pb_noday_bullet = "\n".join(l for l in _pb_noday.splitlines() if "卖出的理由" in l)
     chk("L258 premium block: 'not cheap today' only on the rate's own day, else names that bar",
-        "这张单今天不便宜" in _pb_today
+        "这张单今天（2026-11-06）不便宜" in _pb_today
         and "2026-11-06 那天不便宜" in _pb_sat_bullet and "今天" not in _pb_sat_bullet
         and "2026-11-06 那天不便宜" in _pb_noday_bullet
         and "今天" not in _pb_noday_bullet,
@@ -15241,7 +15317,7 @@ def selftest():
         page_bar="2026-11-09", page_day="2026-11-09"))
     chk("L259 premium forward block: the 'how much extra did we pay today' cross-reference "
         "follows the reading's session, and an unsigned block claims no day at all",
-        "上一节说的是**今天多付了多少**" in _pfw_x_today
+        "上一节说的是**今天（2026-11-09）多付了多少**" in _pfw_x_today
         and "今天多付了多少" not in _pfw_x_sat
         and "2026-11-09 那天多付了多少" in _pfw_x_sat
         and "今天多付了多少" not in _pfw_x_none
@@ -15660,6 +15736,36 @@ def selftest():
                                  "scalar-ish": {"value": 1}})
     chk("L199 section bars: a section with no date is counted as unverifiable, not as today",
         "不带任何日期字段" in "\n".join(section_bars_block(_sb_unk)))
+    # ---- r2478: what one book day is worth for the sections reading a newer bar --------
+    chk("L199b ahead day weight: a missing face prints nothing; a zero-ahead day names the face",
+        ahead_day_weight_block(None) == []
+        and "没有任何节读着比页头更新" in "\n".join(ahead_day_weight_block(
+            {"schema": "etf_book_ahead_day_weight/v1", "n_ahead": 0,
+             "verdict": "NO_AHEAD", "evidence_cutoff": "2026-12-04"}))
+        and "2026-12-04" in "\n".join(ahead_day_weight_block(
+            {"schema": "etf_book_ahead_day_weight/v1", "n_ahead": 0,
+             "verdict": "NO_AHEAD", "evidence_cutoff": "2026-12-04"})))
+    _adw_moved = {"schema": "etf_book_ahead_day_weight/v1", "n_ahead": 3,
+                  "verdict": "AHEAD_DAY_HAS_WEIGHT",
+                  "top_money_day": {"path": "/fill/buy_cny", "delta": -12345.0},
+                  "top_unit_day": {"path": "/fill/k_now", "delta": 0.0125}}
+    _adw_l = "\n".join(ahead_day_weight_block(_adw_moved))
+    chk("L199c ahead day weight: a weighted day prints the money leaf, the unit leaf, the caveat",
+        "¥12,345" in _adw_l and "/fill/k_now" in _adw_l and "量级参照" in _adw_l, _adw_l[:120])
+    chk("L199d ahead day weight: 'measured zero' and 'cannot measure' are different sentences",
+        "一个叶子都没变" in "\n".join(ahead_day_weight_block(
+            {"schema": "etf_book_ahead_day_weight/v1", "n_ahead": 2,
+             "verdict": "AHEAD_DAY_IS_FLAT"}))
+        and "量不了" in "\n".join(ahead_day_weight_block(
+            {"schema": "etf_book_ahead_day_weight/v1", "n_ahead": 2,
+             "verdict": "AHEAD_NOT_COMPARABLE"})))
+    chk("L199e ahead day weight: a face with the wrong schema reads as missing, not as an old one",
+        ahead_day_weight_face(os.path.join(ROOT, "results", "does-not-exist.json")) is None
+        and ahead_day_weight_face(__file__) is None)
+    _md_adw = render_md(dict(page, ahead_day_weight=_adw_moved),
+                        sb=section_bars_face(page))
+    chk("L199f page: the scale sits on the rendered page when (and only when) a section is ahead",
+        "量级参照" in _md_adw and "量级参照" not in render_md(page, sb=section_bars_face(page)))
     _md_sb = render_md(page, sb=section_bars_face(page))
     chk("L200 page: the dated-sections sentence is on the rendered page, and only with a face",
         "个带日期的节" in _md_sb and "个带日期的节" not in render_md(page))
