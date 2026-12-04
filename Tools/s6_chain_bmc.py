@@ -3352,6 +3352,15 @@ LEGS = [
     ("etf_weekday_overnight",
      ["python", "scripts/etf_weekday_overnight.py", "check"],
      ["python", "scripts/etf_weekday_overnight.py", "run"]),
+    # r2457: the follow-up cell the parent face queued for itself. The parent ranks its
+    # tier by whole-window mean turnover (future in hand) and only DIAGNOSES it; this
+    # cell ranks by trailing 60-session ADV and decides, under its own prereg
+    # (research/PREREG-20261204-ETF-TOP200-OVERNIGHT.md, sha recorded in the face).
+    # 15.4s for a full rebuild; check re-derives the frozen predicate and the year counts
+    # from the face itself, so a hand edit to a verdict goes red rather than green.
+    ("etf_top200_overnight_cell",
+     ["python", "scripts/etf_top200_overnight_cell.py", "check"],
+     ["python", "scripts/etf_top200_overnight_cell.py", "run"]),
 ]
 
 

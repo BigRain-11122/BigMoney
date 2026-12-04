@@ -1,0 +1,74 @@
+{
+ "artifact": "etf_top200_overnight_cell",
+ "machine": "bm-c",
+ "generated": "2026-12-04T10:40:46",
+ "evidence_cutoff": "2026-12-03",
+ "prereg": {
+  "path": "research/PREREG-20261204-ETF-TOP200-OVERNIGHT.md",
+  "sha256": "083e5a98414f0dee3df5b221bfad198229ce0c0f9f1fd84e33c448500226bd64",
+  "mtime": "2026-12-04T10:37:44"
+ },
+ "universe": {
+  "symbols": 1697,
+  "sessions": 1677,
+  "k": 200,
+  "adv_win": 60
+ },
+ "thursday_read": {
+  "weekday": "Thu",
+  "mean_bp": -8.3788,
+  "t": -2.682,
+  "n": 328,
+  "p_one_sided": 0.015,
+  "perm_n": 1000,
+  "neg_years": 7,
+  "years": 7,
+  "net_ann_pp": 2.797,
+  "by_year_bp": {
+   "2020": -10.737,
+   "2021": -7.307,
+   "2022": -4.6,
+   "2023": -1.62,
+   "2024": -1.552,
+   "2025": -19.077,
+   "2026": -14.899
+  }
+ },
+ "rival_reads": {
+  "static_adv_top50": {
+   "mean_bp": -1.6461,
+   "t": -0.586,
+   "n": 328,
+   "note": "ranked by the whole-window mean turnover (contains the future); printed to show what the causal ruler changes, never to decide"
+  },
+  "static_adv_top200": {
+   "mean_bp": -7.0981,
+   "t": -2.35,
+   "n": 328,
+   "note": "ranked by the whole-window mean turnover (contains the future); printed to show what the causal ruler changes, never to decide"
+  }
+ },
+ "criteria": {
+  "min_years": 6,
+  "min_neg_years": 5,
+  "max_t": -3.0,
+  "max_p": 0.01,
+  "min_net_pp": 2.0,
+  "cost_round_trip_bp": 2.9999999999999996,
+  "applies_to": "causal top-200 by trailing 60-session ADV, Thursday night only"
+ },
+ "verdict": "NO_EDGE",
+ "null": {
+  "kind": "circular rotation of the all-weekday series, read at the same Thursday positions",
+  "n": 1000,
+  "all_weekday_sessions": 1617,
+  "why_not_shuffle_the_thursday_series": "every shuffle of that series keeps its mean, so it can never say zero"
+ },
+ "claim": "confirmatory, not discovery: one cell of a 10-comparison family already seen in r2454; the tier number there was look-ahead and this cell is the first actable reading",
+ "caveats": [
+  "ETF pool is the symbols present in data/daily today (survivors); delisted funds are absent.",
+  "|gap| > 0.35 dropped as a quote-face flip, counted nowhere else (same rule as the parent).",
+  "the overlay is one extra round trip per week; 3.0 bp is this repo's commission+impact model, not a broker quote.",
+  "no month-position decomposition: a month-end rebalancing flow can wear a Thursday mask (separate cell)."
+ ]
+}
