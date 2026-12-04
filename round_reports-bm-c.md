@@ -6543,3 +6543,21 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 - **下个里程碑（≤48h）**：用 `data/minute_feed/` 五只宽基标定 CS 偏置倍率 → 以标定成本重判 top-200 成本腿。
 
 2026-12-04T11:29+08:00 | 2458 | top-200 周四夜成本腿建成：实测 CS 价差 20.62bp 但自检证明估计器读的是振幅（510300 11.65bp vs 真实 ≲1bp；最活跃 10 只中位 17.81bp ≫ 5bp 门）→ 判 INDETERMINATE、方向不关线；统计腿同父面 NO_EDGE（t=-2.68 p=0.015）；S6 链 40 腿 rc0 | 证据: selftest 11/11、check rc0、链 --only 1/1 rc0、40/40 全链 rc0、dualrun ZERO-DRIFT 35、attrition CLEAN | 下轮: 分钟内标定 CS 偏置 + 链续跑 422 腿 | 本地未达 origin commit 数=本轮 commit 后自证
+
+## r2459 — 2026-12-04 11:53 bm-c
+
+- **当前活**：把 r2458 那个「读不了」的成本读数**标定到工具自己的刻度**——用分钟档给日线 Corwin-Schultz 定分辨率，再据此判决 top-200 周四夜方向关不关线。
+- **最近实物**：`results/etf_spread_calibration.json`（2026-12-03 bar）+ `scripts/etf_spread_calibration.py`（run/check/selftest）+ `research/ETF-SPREAD-CALIBRATION.md` + `research/PREREG-20261204-ETF-SPREAD-CALIBRATION.md` + `qa/spread-calibration-r2459.md`（2026-12-04 11:53）。
+- **判决 CLOSE_LINE**：日线 CS 中位 **19.07 bp** vs 分钟括号 **6.49 bp** → **shrink 0.4203**（日线读数 = 刻度的 2.38 倍）；重定价后成本 **9.83 bp** 往返 → 净 **−0.75 pp/年**；**乐观下界（价差=一个 tick）5.86 bp → +1.31 pp/年**，仍 < +2.0 pp 门；悲观上界 13.79 bp → −2.82 pp。**整个区间都在门下 → 方向关线**，父面那 +2.80 pp 是 3.0 bp 假设成本的产物。
+- **逐名（只印不判）**：四只宽基 + 科创 50 的 CS/best 比值 1.43–2.94；按「一个 tick」算下界净收益只有 **510500 一名**过门（+2.56 pp，因为它价 6 CNY 一个 tick 只 1.5 bp），588000 只有 +0.13 pp（价 1 CNY，tick 6.75 bp）——这恰好是**反对**一个 tick 假设的论据。
+- **可测性门真的拦了东西**：货币/债券/商品五名（511010/511880/511990/513100/518880）日线 `high==low` 居多，CS 读 0.00–0.90 bp，被闸自动剔除——**读不到不等于便宜**（r2324 族）。
+- **本窗自捕**：`tick_of()` 第一版直接相减，`0.001` 读回 `0.001000000000000334`，自检首腿当场红；价格栅格步长是十进制量，改 `round(b−a,9)`，腿留 selftest。
+- **验收证据**：`selftest` **14/14 PASS**（tick 三腿/2-tick 正控/平线零点控制/shrink 算术与退化输入/判决谓词四向/货币剔除腿/两条驱动真 check() 的腿）；`check` rc0；链 `--selftest` **19/19**；`--only=etf_spread_calibration --round=2459` → **1/1 rc0**（30.5s）；链契约词审计面按设计刷新 n_legs=**464**/n_writer=205/0 permanent red，`--check` ok=true。
+- **S1 冒烟（当窗处置）**：轮首 `smoke_reuse_probe` = SMOKE_FINISHED 833 腿/1 FAIL（`etf_book_permission_vs_size` 报 STALE，输入面 r2458 重 derive 后已动）→ 单跑 `check` 已 **rc0**（自愈）。随后我**自己起成了两张并发冒烟**（第一次 Start-Process 不产文件又补起一张，两张同写一个转写）——这正是 r2411/r2457 的争用假红族；已按纪律**杀掉两棵进程树、删交错转写、只重起一张** `results/_smoke_r2459.out.txt`，本轮不等它，下轮采信。
+- **S0/S0.5**：machine=bm-c；竞争探针 rc0 CLEAN（PEER_IDLE_ALIVE，三宿主全 idle、0 repo writer）；孤儿面=0；`fetch` 后 0 behind / 0 ahead；fleet/orders 119 件 vs ack → **0 未回执**；集团 `docs/decisions.md` 原生字节 250,586 B / sha256 79e3083b… == 自持水位 → **零新决策**（未走 PS 字符串往返，r1911/r2048 口径）。任务板 188 件、未认领 open=0。
+- **算力面**：饱和引擎 exit 0 活（heartbeat 36s、py_cpu 26.5%、queue 0）；`idle_trigger` green_idle=false、claimable_pool_lines=0、agenda_starved=false。
+- **未做（如实）**：全量 464 腿链未跑（本轮只跑新腿 + 契约审计面）；top-200 每名自己的 tick 分布未测（本格最大外推=「10 只代表 200 只」，已写进下个里程碑，预计会**把读数推得更差**）；冲击成本仍按 1.0 bp/边假设；全量冒烟未等。
+- **下个里程碑（≤48h）**：用日线价格栅格测 top-200 每名的 tick/price，把 CLOSE_LINE 从「五名的乐观界」升级成「这份书自己的界」。
+**本地未达 origin commit 数=本轮 commit 后自证**
+
+2026-12-04 11:53 | 2459 | 分钟档标定日线 CS 读数（shrink 0.4203，读数=刻度 2.38 倍）→ 重定价成本 9.83bp 净 −0.75pp、乐观界 +1.31pp 双双不过门 → top-200 周四夜方向 **CLOSE_LINE 关线**；可测性门拦下五名读 0 的货币/债/商品档；接链腿 n_legs=464 | 证据: selftest 14/14、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0、contract audit n_legs=464 ok | 下轮: 测 top-200 逐名 tick 分布 + 收 detached 冒烟 r2459 | 本地未达 origin commit 数=本轮 commit 后自证

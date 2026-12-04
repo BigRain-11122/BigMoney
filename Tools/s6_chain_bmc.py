@@ -3370,6 +3370,15 @@ LEGS = [
     ("etf_top200_overnight_cost_leg",
      ["python", "scripts/etf_top200_overnight_cost_leg.py", "check"],
      ["python", "scripts/etf_top200_overnight_cost_leg.py", "run"]),
+    # r2459: the cost leg above can only say INDETERMINATE because Corwin-Schultz on a
+    # daily bar reads the day's range, not the bid-ask (11.65 bp on 510300 whose tick is
+    # 2.42 bp). This leg calibrates the daily reading against a minute-resolution bracket
+    # (tick floor / 1-minute range ceiling) on the ten symbols that have a minute archive,
+    # then re-prices the parent tier at that resolution: shrink 0.42, cost 9.83 bp, net
+    # -0.75 pp/yr -> CLOSE_LINE, and +1.31 pp even at the one-tick floor.
+    ("etf_spread_calibration",
+     ["python", "scripts/etf_spread_calibration.py", "check"],
+     ["python", "scripts/etf_spread_calibration.py", "run"]),
 ]
 
 
