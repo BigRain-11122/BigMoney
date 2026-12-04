@@ -3406,6 +3406,13 @@ LEGS = [
     ("etf_book_grid_floor",
      ["python", "scripts/etf_book_grid_floor.py", "check"],
      ["python", "scripts/etf_book_grid_floor.py", "run"]),
+    # r2463: one grid is a LOWER bound on a fill. This leg stacks the same ruler (k = 1/2/3):
+    # 3.53 / 8.60 / 13.67 bp/side -> CAGR +12.42 / +11.68 / +10.96%, all above the +2.0%
+    # keep line; the 10 bp constant is ~2.28 grids of walking; k=1 reproduces r2462 bit for
+    # bit (control). ~80s full rebuild (panel build dominates, the three runs are ~2s each).
+    ("etf_book_grid_ladder",
+     ["python", "scripts/etf_book_grid_ladder.py", "check"],
+     ["python", "scripts/etf_book_grid_ladder.py", "run"]),
 ]
 
 

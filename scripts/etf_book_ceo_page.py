@@ -55,6 +55,11 @@ BAND_RULER_JSON = os.path.join(ROOT, "results", "etf_book_band_ruler.json")
 # r1216: row 1 of that table prints the ticket's own 683-bar window under a 全窗 header.
 WINDOW_LABEL_JSON = os.path.join(ROOT, "results", "etf_book_window_label.json")
 ENVELOPE_JSON = os.path.join(ROOT, "results", "etf_book_bootstrap", "latest.json")
+# r2464: r2462 charged the book one quotation grid (a LOWER bound on a fill) and r2463 stacked
+# it to 1/2/3 grids. The page could say what a trade costs but never how deep it may walk
+# before the edge is gone; this reader is that question, and it prints the ladder where the
+# cost is read.
+GRID_LADDER_JSON = os.path.join(ROOT, "results", "etf_book_grid_ladder.json")
 # r1231: every other number on this page answers "how much" or "how deep". Nobody answered
 # "how long do I have to wait", which is the question the person holding the book asks.
 UNDERWATER_JSON = os.path.join(ROOT, "results", "etf_book_underwater.json")
@@ -1273,6 +1278,104 @@ def band_ruler_block(br, band=None):
     add("")
     return L
 
+
+def grid_ladder_face(path=GRID_LADDER_JSON):
+    """How deep the production book may walk in quotation grids before the edge is gone (r2464).
+
+    r2462 priced one grid and found the 10 bp/side constant conservative; one grid is a LOWER
+    bound, since a real order often crosses several price levels. The ladder face stacks the
+    same ruler (k = 1/2/3) and publishes the break-even depth. This reader refuses a stored
+    verdict whose page block no longer re-renders, and reads an absent or stale face as
+    "cannot verify" instead of a number (r1850 family: a face that never says STALE is never
+    paid for)."""
+    rel = _rel(path, ROOT).replace(os.sep, "/")
+    if not os.path.exists(path):
+        return {"status": "absent", "artifact": rel, "detail": "面未产出（results/etf_book_grid_ladder.json 缺失）"}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            face = json.load(fh)
+    except Exception as exc:                                    # noqa: BLE001
+        return {"status": "unreadable", "artifact": rel, "detail": "解析失败（%s）" % str(exc)[:120]}
+    try:
+        import etf_book_grid_ladder as _GL
+        problems = _GL.page_problems(face)
+        if problems:
+            return {"status": "drifted", "artifact": rel,
+                    "detail": "STALE 页面块与面不一致（%s）" % problems[0][:160]}
+        if _GL._upstream_newer(face.get("generated", "")):
+            return {"status": "drifted", "artifact": rel,
+                    "detail": "STALE 日线在面生成之后有新 bar（需重跑 run）"}
+    except Exception as exc:                                    # noqa: BLE001
+        return {"status": "unreadable", "artifact": rel, "detail": "读数失败（%s）" % str(exc)[:120]}
+    out = dict(face)
+    out["status"] = "ok"
+    out["artifact"] = rel
+    return out
+
+
+def grid_ladder_block(gl):
+    """The lines this page prints about how deep the book may walk.
+
+    Factored out (like `band_ruler_block`) so a selftest can feed a missing / drifted / ok
+    face. A missing or drifted face says so instead of printing a ladder, and the numbers
+    are read off the face, never typed here."""
+    L = []
+    add = L.append
+    add("## 这本书能走多深，才把赚的钱赔回去")
+    add("")
+    if (gl or {}).get("status") != "ok":
+        add("这一页没有拿到「深度成本梯」面的可用读数（`%s`，状态 `%s`）：%s。"
+            "在它重跑之前，上面那张表只能按**一格**（3.53 bp/边，r2462）读——"
+            "一格是下界，真实单子常吃多格，本页无法核验多深才破线。"
+            % ((gl or {}).get("artifact") or "results/etf_book_grid_ladder.json",
+               (gl or {}).get("status") or "unknown",
+               (gl or {}).get("detail") or "判决不能从自己的行重算"))
+        add("")
+        return L
+    a = gl.get("aggregate") or {}
+    rungs = {int(r["k"]): r for r in (a.get("rungs") or [])}
+    if not rungs:
+        add("这一页拿到的「深度成本梯」面里没有档位——按缺面读，不印数。")
+        add("")
+        return L
+    parts = []
+    for k in sorted(rungs):
+        parts.append("%d 格 %.2f bp/边 → %+.2f%%" % (k, rungs[k]["cost_side_bp"], rungs[k]["cagr_pct"]))
+    keep = ((gl.get("criteria") or {}).get("min_cagr_keep_pct"))
+    add("- 判决：**%s**。%s%s"
+        % (gl.get("verdict") or "?",
+           "；".join(parts),
+           ("——每一档都还在 %+.1f%% 的保本线之上" % keep) if keep is not None else ""))
+    k_eq = a.get("constant_equals_depth_k")
+    # pp-per-bp is the face's own ratio (assumed_pp / assumed_bp); typing 0.66 here is how a
+    # page and its face start disagreeing when the book re-prices (r1880 family).
+    _abp = a.get("cost_assumed_bp") or 0.0
+    _pp_per_bp = ((a.get("cost_assumed_pp") or 0.0) / _abp) if _abp else 0.0
+    add("- 生产常数 **%g bp/边** ≈ 走 **%s 格**（在测到的 1..%d 格之间内插）：每多走一格 = **+%.2f bp/边 = %.2f pp/年**。"
+        % (_abp,
+           ("%.2f" % k_eq) if k_eq is not None else "不在测程内",
+           max(rungs) if rungs else 1,
+           a.get("cost_bp_per_grid") or 0.0,
+           (a.get("cost_bp_per_grid") or 0.0) * _pp_per_bp))
+    kb = a.get("k_breakeven") or {}
+    _kb_rel = str(kb.get("rel") or "?")
+    add("- 保本格数 **%s**（CAGR 跌到 %s%% 保本线时的深度）：%s"
+        % (_kb_rel, ("%g" % keep) if keep is not None else "?",
+           "测程之外不外推——三档全过线不等于四档也行" if _kb_rel.startswith(">") else
+           "在这一格就已破线"))
+    add("- 「一格就贵过常数」的成交名义占比 **%.1f%%**（%d 个已定价名字 / %d 次重平，"
+        "成交名义可定价 %.1f%%）：常数在这本书上不是被价差打穿的，是被深度打穿的。"
+        % (100.0 * (a.get("share_notional_k1_dearer_than_const") or 0.0),
+           a.get("n_priced_names") or 0, a.get("n_rebal") or 0,
+           100.0 * (a.get("priced_notional_share") or 0.0)))
+    add("- 局限（读前写定）：成本梯按档给，不是按每笔真实量估深度；冲击常数不随 k 增长；"
+        "栅格用 250 日窗口、除权未逐名核查；成本只进净值、不回改选股。")
+    add("")
+    add("> 深度梯面：`%s` ｜ 定价截止 %s ｜ 判决 %s"
+        % (str(gl.get("artifact") or "").replace(os.sep, "/"),
+           gl.get("evidence_cutoff") or "—", gl.get("verdict") or "—"))
+    add("")
+    return L
 
 
 CAUSAL_REBUILD_JSON = os.path.join(ROOT, "results", "etf_book_causal_rebuild.json")
@@ -10125,6 +10228,7 @@ def build(with_stress=False, window_label=None):
     page["do_or_wait"] = do_or_wait_face()
     page["supply_capacity"] = supply_capacity_face()
     page["band_ruler"] = band_ruler_face()
+    page["grid_ladder"] = grid_ladder_face()
     page["window_label"] = page_window_label
     page["envelope"] = envelope_face()
     page["stress"] = build_stress(order, nav, feed.get("ticket_bar")) if with_stress else None
@@ -10941,6 +11045,10 @@ def render_md(p, sb=None, page_stamp=None):
     # reads its numbers from the envelope's own reader, never from the JSON here.
     for _env_line in envelope_block(p.get("envelope") or {}):
         add(_env_line)
+    # r2464: the table above charges one constant; the ladder says how deep the book may walk
+    # before that constant stops being conservative. Print it where the cost is read.
+    for _gl_line in grid_ladder_block(p.get("grid_ladder") or {}):
+        add(_gl_line)
     if p.get("excess_pp") is not None and p.get("same_beta_benchmark") and p.get("ticket_book"):
         b = p["same_beta_benchmark"]
         bk = p["ticket_book"]
@@ -11975,6 +12083,7 @@ _REAL_FILE_READERS = (
     ("vol_window_edge", vol_window_edge_face),
     ("window_label", window_label_face),
     ("band_ruler", band_ruler_face),
+    ("grid_ladder", grid_ladder_face),
     ("premium", premium_face),
     ("premium_forward", premium_forward_face),
     ("floor_provenance", floor_provenance_face),
@@ -16030,6 +16139,39 @@ def selftest():
     chk("L244 the split caveat is silent when the two bars agree (a daily caveat gets skipped)",
         "量的不是本页这三行" not in _br_same_md and "4.91" in _br_same_md,
         _br_same_md[:240])
+
+    # r2464: the depth ladder block. A missing/drifted face must say "read one grid" instead of
+    # printing a ladder, and an ok face must derive every number from its own aggregate (the
+    # pp-per-bp ratio included) so a re-priced book cannot leave a typed 0.66 behind.
+    _gl_ok = {"status": "ok", "artifact": "results/etf_book_grid_ladder.json",
+              "verdict": "LADDER_ROBUST_TO_THREE_GRIDS", "evidence_cutoff": "2026-12-03",
+              "aggregate": {"rungs": [{"k": 1, "cost_side_bp": 3.53, "cagr_pct": 12.42},
+                                      {"k": 2, "cost_side_bp": 8.60, "cagr_pct": 11.68},
+                                      {"k": 3, "cost_side_bp": 13.67, "cagr_pct": 10.96}],
+                            "constant_equals_depth_k": 2.28, "cost_bp_per_grid": 5.07,
+                            "cost_assumed_bp": 10.0, "cost_assumed_pp": 1.2986,
+                            "k_breakeven": {"rel": ">3", "k": 3},
+                            "share_notional_k1_dearer_than_const": 0.0,
+                            "priced_notional_share": 1.0,
+                            "n_priced_names": 121, "n_rebal": 84},
+              "criteria": {"min_cagr_keep_pct": 2.0}}
+    _gl_md = "\n".join(grid_ladder_block(_gl_ok))
+    chk("L244a ladder block: every depth, the constant's depth and the pp-per-grid are read off the face",
+        "3.53" in _gl_md and "13.67" in _gl_md and "2.28" in _gl_md and "0.66" in _gl_md
+        and ">3" in _gl_md, _gl_md[:240])
+    _gl_repriced = {"status": "ok", "artifact": "x", "verdict": "V", "evidence_cutoff": "d",
+                    "aggregate": dict(_gl_ok["aggregate"], cost_bp_per_grid=10.14),
+                    "criteria": {"min_cagr_keep_pct": 2.0}}
+    chk("L244b ladder block: a dearer grid doubles the printed pp/grid (no typed 0.66)",
+        "1.32" in "\n".join(grid_ladder_block(_gl_repriced))
+        and "0.66" not in "\n".join(grid_ladder_block(_gl_repriced)),
+        "\n".join(grid_ladder_block(_gl_repriced))[:240])
+    _gl_absent_md = "\n".join(grid_ladder_block({"status": "absent", "artifact": "x"}))
+    _gl_drift_md = "\n".join(grid_ladder_block({"status": "drifted", "detail": "STALE 日线有新 bar"}))
+    chk("L244c ladder block: missing/drifted face says 'read one grid' and prints no ladder",
+        "一格" in _gl_absent_md and "13.67" not in _gl_absent_md
+        and "STALE" in _gl_drift_md and "13.67" not in _gl_drift_md,
+        (_gl_absent_md + " | " + _gl_drift_md)[:240])
 
     # r1661: the parse layers behind every number on this page, exercised for the first time.
     # `*_block` legs feed hand-built dicts, so a reader that stops matching its artifact is

@@ -56,10 +56,10 @@
    "spread_vs_tail_cny": -1031.0,
    "spread_vs_window_cny": -5177.0,
    "book_rate": {
-    "pct": 1.7677,
-    "annual_cny": 10055.0,
+    "pct": 1.7674,
+    "annual_cny": 10054.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-04T04:30:34",
+    "asof": "2026-12-04T07:17:51",
     "book_cagr_without_pct": 11.48,
     "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
@@ -72,8 +72,8 @@
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
     "declared_gap_pp": -2.27,
-    "gap_vs_spot_bp": -60.27,
-    "gap_vs_spot_cny": -3428.0,
+    "gap_vs_spot_bp": -60.24,
+    "gap_vs_spot_cny": -3427.0,
     "per_year_net_pct": {
      "2020": 2.335,
      "2021": 2.143,
@@ -100,7 +100,7 @@
   "next_bar": "2026-12-09",
   "forward": {
    "verdict": "TWO_RATES",
-   "sentence": "从 2026-12-04（2026-12-03 之后的第一个交易日）到 2026-12-09（下一张单）共 **5 个日历天**：同一笔 ¥568,844 若利率停在 2026-12-03 的报价 1.17%，这段窗口**毛收** ¥91；这笔钱在这段窗口要逐交易日滚 **3 次**，每次佣金 0.1bp（≈ ¥6），共 **¥17**，所以按这个报价**入账 ¥74**（这段窗口年化 0.95%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥138，与**入账**数差 **82.17bp / ¥64**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 60.27bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
+   "sentence": "从 2026-12-04（2026-12-03 之后的第一个交易日）到 2026-12-09（下一张单）共 **5 个日历天**：同一笔 ¥568,844 若利率停在 2026-12-03 的报价 1.17%，这段窗口**毛收** ¥91；这笔钱在这段窗口要逐交易日滚 **3 次**，每次佣金 0.1bp（≈ ¥6），共 **¥17**，所以按这个报价**入账 ¥74**（这段窗口年化 0.95%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥138，与**入账**数差 **82.14bp / ¥64**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 60.24bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
    "start_session": "2026-12-04",
    "end_session": "2026-12-09",
    "calendar_days": 5,
@@ -120,10 +120,10 @@
    "fee_cny": 17.0,
    "fee_src": "scripts/etf_book_cash_ladder.py FEE_BP (one source for every rung)",
    "gap_cny": 64.0,
-   "gap_bp": 82.17,
-   "gap_bp_gross": 60.27,
+   "gap_bp": 82.14,
+   "gap_bp_gross": 60.24,
    "book": {
-    "pct": 1.7677,
+    "pct": 1.7674,
     "cny": 138.0,
     "source": "etf_book_idle_cash.json"
    }
@@ -559,7 +559,7 @@
     "in-window measured alpha (single arm)": {
      "file": "results/etf_book_spanning.json",
      "field": "arms.book.full.alpha_annual",
-     "edge_pp_per_year": 6.08
+     "edge_pp_per_year": 6.07
     }
    }
   }
@@ -1143,19 +1143,14 @@
    "panel_span": null
   },
   "evidence_cutoff": "2026-12-03",
-  "priced_bar": "2026-12-02",
+  "priced_bar": "2026-12-03",
   "leg_bars": {
-   "IC": "2026-12-02",
-   "IF": "2026-12-02",
-   "IH": "2026-12-02",
-   "IM": "2026-12-02"
+   "IC": "2026-12-03",
+   "IF": "2026-12-03",
+   "IH": "2026-12-03",
+   "IM": "2026-12-03"
   },
-  "legs_behind": [
-   "IC",
-   "IF",
-   "IH",
-   "IM"
-  ],
+  "legs_behind": [],
   "capital_cny": 1000000.0,
   "book": {
    "ann_compound_pct": 11.572,
@@ -1169,14 +1164,14 @@
    {
     "product": "IC",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 1301000.0,
+    "notional_per_lot_cny": 1314000.0,
     "cash_lots_at_stated_capital": 0.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 8.767,
-    "gap_net_pp": 6.787,
+    "carry_ann_compound_pct": 8.853,
+    "gap_net_pp": 6.748,
     "index_worst_drawdown_pct": 72.42,
     "verdict": "SLEEVE_CANDIDATE",
-    "blend_gain_sharpe": 0.325,
+    "blend_gain_sharpe": 0.329,
     "blend_lambda": 0.3,
     "carry_caliber": {
      "status": "ok",
@@ -1192,14 +1187,14 @@
    {
     "product": "IF",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 1215840.0,
+    "notional_per_lot_cny": 1210740.0,
     "cash_lots_at_stated_capital": 0.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 3.67,
-    "gap_net_pp": 0.721,
+    "carry_ann_compound_pct": 3.665,
+    "gap_net_pp": 0.718,
     "index_worst_drawdown_pct": 72.3,
     "verdict": "REFUSE",
-    "blend_gain_sharpe": 0.135,
+    "blend_gain_sharpe": 0.136,
     "blend_lambda": 0.3,
     "carry_caliber": {
      "status": "ok",
@@ -1215,14 +1210,14 @@
    {
     "product": "IH",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 846600.0,
+    "notional_per_lot_cny": 842760.0,
     "cash_lots_at_stated_capital": 1.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 2.494,
+    "carry_ann_compound_pct": 2.465,
     "gap_net_pp": null,
     "index_worst_drawdown_pct": 72.41,
     "verdict": "REFUSE",
-    "blend_gain_sharpe": 0.088,
+    "blend_gain_sharpe": 0.087,
     "blend_lambda": 0.3,
     "carry_caliber": {
      "status": "ok",
@@ -1238,14 +1233,14 @@
    {
     "product": "IM",
     "capital_cny": 1000000.0,
-    "notional_per_lot_cny": 1246360.0,
+    "notional_per_lot_cny": 1258960.0,
     "cash_lots_at_stated_capital": 0.0,
     "lots_that_survive_index_worst": 1.0,
-    "carry_ann_compound_pct": 10.222,
-    "gap_net_pp": 7.951,
+    "carry_ann_compound_pct": 10.33,
+    "gap_net_pp": 7.89,
     "index_worst_drawdown_pct": 72.35,
     "verdict": "SLEEVE_CANDIDATE",
-    "blend_gain_sharpe": 0.388,
+    "blend_gain_sharpe": 0.392,
     "blend_lambda": 0.3,
     "carry_caliber": {
      "status": "ok",
@@ -1332,7 +1327,7 @@
   "declared": {
    "vol_target": 0.08,
    "margin_rate": 0.15,
-   "cash_rate_pct": 1.325,
+   "cash_rate_pct": 1.324,
    "cash_rate_source": "data/repo_daily/GC001.csv yearly mean close"
   },
   "smallest_affordable_tier_cny": 3000000.0,
@@ -1388,7 +1383,7 @@
     "net_pct_of_capital_by_mask": {
      "published": 1.64,
      "calendar": 2.26,
-     "strictest": 2.25
+     "strictest": 2.24
     },
     "admit": false,
     "admit_calendar": false,
@@ -1571,7 +1566,7 @@
     "declared_n": 210,
     "local_disk_n": 188,
     "laneside": {
-     "value": 181,
+     "value": 180,
      "source": "results/ah_panel_status.json:fresh_pairs",
      "local_disk_n": 188,
      "note": null,
@@ -1582,31 +1577,31 @@
      "threshold": null,
      "quarantined": [
       "00038",
-      "02384",
-      "02636",
-      "03757",
-      "06727"
-     ],
-     "pending": [],
-     "unexplained": [
       "00187",
       "00553",
-      "00568",
       "00719",
       "00956",
       "01057",
       "01108",
-      "01330",
       "01349",
       "01456",
       "02218",
-      "02245",
+      "02384",
+      "02636",
       "03228",
       "03678",
+      "03757",
       "03993",
       "06066",
+      "06727",
       "09607",
       "09976"
+     ],
+     "pending": [],
+     "unexplained": [
+      "00568",
+      "01330",
+      "02245"
      ]
     }
    },
@@ -2073,44 +2068,44 @@
    {
     "beta": 0.1,
     "observed_pct": 6.81,
-    "flat_today_pct": 6.54,
+    "flat_today_pct": 6.42,
     "zero_pct": 5.45,
     "carry_pp": 1.36,
     "cash_share": 0.7828,
-    "pp_per_100bp": 0.408,
+    "pp_per_100bp": 0.484,
     "maxdd_pct": -2.73,
     "vol_pct": 3.68
    },
    {
     "beta": 0.2,
     "observed_pct": 12.1,
-    "flat_today_pct": 11.89,
+    "flat_today_pct": 11.79,
     "zero_pct": 11.06,
     "carry_pp": 1.04,
     "cash_share": 0.5655,
-    "pp_per_100bp": 0.318,
+    "pp_per_100bp": 0.385,
     "maxdd_pct": -5.67,
     "vol_pct": 7.34
    },
    {
     "beta": 0.3,
     "observed_pct": 17.49,
-    "flat_today_pct": 17.35,
+    "flat_today_pct": 17.29,
     "zero_pct": 16.81,
     "carry_pp": 0.68,
     "cash_share": 0.3483,
-    "pp_per_100bp": 0.212,
+    "pp_per_100bp": 0.248,
     "maxdd_pct": -8.56,
     "vol_pct": 11.0
    },
    {
     "beta": 0.5,
     "observed_pct": 25.26,
-    "flat_today_pct": 25.25,
+    "flat_today_pct": 25.24,
     "zero_pct": 25.21,
     "carry_pp": 0.05,
     "cash_share": 0.02,
-    "pp_per_100bp": 0.015,
+    "pp_per_100bp": 0.025,
     "maxdd_pct": -14.13,
     "vol_pct": 16.31
    }
@@ -2118,19 +2113,19 @@
   "base": {
    "beta": 0.2,
    "observed_pct": 12.1,
-   "flat_today_pct": 11.89,
+   "flat_today_pct": 11.79,
    "zero_pct": 11.06,
    "carry_pp": 1.04,
    "cash_share": 0.5655,
-   "pp_per_100bp": 0.318,
+   "pp_per_100bp": 0.385,
    "maxdd_pct": -5.67,
    "vol_pct": 7.34
   },
   "cash_rates": {
-   "observed_mean_pct": 1.9712,
-   "today_pct": 1.31,
-   "today_date": "2026-12-02",
-   "today_bar_lag": 1,
+   "observed_mean_pct": 1.9707,
+   "today_pct": 1.165,
+   "today_date": "2026-12-03",
+   "today_bar_lag": 0,
    "missing_bar_steps": 0,
    "convention": "rate(prior bar) * calendar_gap / 365, identical in all arms"
   },
@@ -2156,8 +2151,8 @@
    "selection_survives_zero_cash": true
   },
   "source": "results/etf_book_return_regime.json",
-  "quote_date": "2026-12-02",
-  "quote_lag": 1,
+  "quote_date": "2026-12-03",
+  "quote_lag": 0,
   "evidence_cutoff": "2026-12-03"
  },
  "idle_cash": {
@@ -2175,7 +2170,7 @@
   "maxdd_with_pct": -10.12,
   "idle_share_mean": 0.3036,
   "cny_per_year_on_1m": 5900.0,
-  "vehicle_net_pct": 1.7677,
+  "vehicle_net_pct": 1.7674,
   "vehicle_published_pct": 1.7733,
   "vehicle_gap_bp": 0.0049,
   "control_max_rel_err": 2.6645352591003757e-15,
@@ -2226,29 +2221,29 @@
   "status": "ok",
   "readable": true,
   "source": "results/etf_book_cash_caliber_band.json",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "verdict": "CALIBER_BAND_IS_DECORATIVE",
   "fee_verdict": "PRINTED_GAP_IS_PARTLY_A_FEE",
   "band_bp": 1.0,
-  "share_in_band_pct": 1.373,
-  "bars": 1675,
-  "median_abs_bp": 33.428,
-  "band_50_bp": 33.428,
-  "band_90_bp": 90.072,
-  "window_net_pct": 1.7677,
-  "window_gross_pct": 2.0143,
-  "quote_pct": 1.31,
-  "quote_date": "2026-12-02",
-  "commission_bp": 24.654,
-  "rate_diff_bp": -70.428,
-  "total_bp": -45.774,
-  "commission_share_pct": 53.86,
+  "share_in_band_pct": 1.372,
+  "bars": 1676,
+  "median_abs_bp": 33.4,
+  "band_50_bp": 33.4,
+  "band_90_bp": 90.1,
+  "window_net_pct": 1.7674,
+  "window_gross_pct": 2.014,
+  "quote_pct": 1.165,
+  "quote_date": "2026-12-03",
+  "commission_bp": 24.659,
+  "rate_diff_bp": -84.9,
+  "total_bp": -60.241,
+  "commission_share_pct": 40.93,
   "split_readable": true,
-  "control_error_bp": 0.004,
+  "control_error_bp": 0.0015,
   "window": {
    "start": "2020-01-03",
-   "end": "2026-12-02",
-   "bars": 1675
+   "end": "2026-12-03",
+   "bars": 1676
   }
  },
  "leg_split": {
@@ -4474,127 +4469,127 @@
  "lookahead": {
   "status": "ok",
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_lookahead_audit.json",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "verdict": {
    "state": "LOOKAHEAD_PRESENT",
    "gap_pp_per_year": 1.33,
    "score_reads_same_bar_close": true,
    "ladder_pp": {
-    "-2": 15.47,
-    "-1": 12.02,
+    "-2": 15.45,
+    "-1": 12.03,
     "0": 9.6,
     "1": 8.27,
-    "5": 7.29,
-    "20": 5.04
+    "5": 7.27,
+    "20": 5.0
    },
-   "ladder_spread_pp": 10.43,
+   "ladder_spread_pp": 10.45,
    "ladder_monotone": true,
    "rule": "LOOKAHEAD_PRESENT iff the published engine still takes its signal from bar d (`score.loc[d]`) while paying the book from bar d's open to the next bar's open -- a source pin read at run time -- AND pricing the same rule one bar later costs >= tol_pp_per_year; MECHANISM_ABSENT if the engine no longer reads its own bar (the pin flips, the claim must be re-derived); WITHIN_TOL if the pin holds but the one-bar price is under the line",
-   "why": "the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 1.33 pp/yr, and the whole ladder is monotone in delay (-2:+15.47, -1:+12.02, +0:+9.60, +1:+8.27, +5:+7.29, +20:+5.04)"
+   "why": "the published engine ranks on `score.loc[d]` -- built from bar d's own close and amount -- and then earns open[d]->open[d+1]: the book buys at a price that was set before the information it ranks on. Delaying that information one bar costs 1.33 pp/yr, and the whole ladder is monotone in delay (-2:+15.45, -1:+12.03, +0:+9.60, +1:+8.27, +5:+7.27, +20:+5.00)"
   },
   "arms": {
    "published": {
     "cagr": 0.096,
-    "sharpe": 0.99,
+    "sharpe": 0.991,
     "maxdd": -0.1132,
     "cagr_pp": 9.6,
     "maxdd_pp": -11.32,
-    "bars": 1675
+    "bars": 1676
    },
    "causal": {
     "cagr": 0.0827,
-    "sharpe": 0.86,
+    "sharpe": 0.861,
     "maxdd": -0.1664,
     "cagr_pp": 8.27,
     "maxdd_pp": -16.64,
-    "bars": 1675
+    "bars": 1676
    },
    "ledger_no_carry": {
-    "cagr": 0.086,
-    "sharpe": 0.906,
+    "cagr": 0.0861,
+    "sharpe": 0.908,
     "maxdd": -0.129,
-    "cagr_pp": 8.6,
+    "cagr_pp": 8.61,
     "maxdd_pp": -12.9,
-    "bars": 1676
+    "bars": 1677
    },
    "ledger_carry": {
-    "cagr": 0.0919,
-    "sharpe": 0.962,
+    "cagr": 0.092,
+    "sharpe": 0.963,
     "maxdd": -0.1259,
-    "cagr_pp": 9.19,
+    "cagr_pp": 9.2,
     "maxdd_pp": -12.59,
-    "bars": 1676
+    "bars": 1677
    }
   },
   "lag_ladder": [
    {
     "lag": -2,
-    "cagr": 0.1547,
-    "sharpe": 1.488,
+    "cagr": 0.1545,
+    "sharpe": 1.487,
     "maxdd": -0.1369,
     "vol": 0.1043,
-    "cagr_pp": 15.47,
+    "cagr_pp": 15.45,
     "maxdd_pp": -13.69,
-    "bars": 1675
+    "bars": 1676
    },
    {
     "lag": -1,
-    "cagr": 0.1202,
-    "sharpe": 1.239,
+    "cagr": 0.1203,
+    "sharpe": 1.24,
     "maxdd": -0.113,
     "vol": 0.0994,
-    "cagr_pp": 12.02,
+    "cagr_pp": 12.03,
     "maxdd_pp": -11.3,
-    "bars": 1675
+    "bars": 1676
    },
    {
     "lag": 0,
     "cagr": 0.096,
-    "sharpe": 0.99,
+    "sharpe": 0.991,
     "maxdd": -0.1132,
-    "vol": 0.1016,
+    "vol": 0.1015,
     "cagr_pp": 9.6,
     "maxdd_pp": -11.32,
-    "bars": 1675
+    "bars": 1676
    },
    {
     "lag": 1,
     "cagr": 0.0827,
-    "sharpe": 0.86,
+    "sharpe": 0.861,
     "maxdd": -0.1664,
-    "vol": 0.1022,
+    "vol": 0.1021,
     "cagr_pp": 8.27,
     "maxdd_pp": -16.64,
-    "bars": 1675
+    "bars": 1676
    },
    {
     "lag": 5,
-    "cagr": 0.0729,
-    "sharpe": 0.758,
+    "cagr": 0.0727,
+    "sharpe": 0.755,
     "maxdd": -0.1738,
     "vol": 0.1038,
-    "cagr_pp": 7.29,
+    "cagr_pp": 7.27,
     "maxdd_pp": -17.38,
-    "bars": 1675
+    "bars": 1676
    },
    {
     "lag": 20,
-    "cagr": 0.0504,
-    "sharpe": 0.543,
+    "cagr": 0.05,
+    "sharpe": 0.54,
     "maxdd": -0.1782,
     "vol": 0.1042,
-    "cagr_pp": 5.04,
+    "cagr_pp": 5.0,
     "maxdd_pp": -17.82,
-    "bars": 1675
+    "bars": 1676
    }
   ],
   "decomposition": {
    "price_of_the_one_bar_pp": 1.33,
-   "mark_basis_pp": -0.33,
+   "mark_basis_pp": -0.34,
    "carry_pp": 0.59,
    "note": "the three components are priced on separate arms: the first is information ordering, the second is open-to-open vs close-to-close marking around an open fill, the third is the repo ladder the ledger credits and the card does not"
   },
-  "affected_faces": 144,
+  "affected_faces": 149,
   "criteria": {
    "tol_pp_per_year": 0.25,
    "lags": [
@@ -4731,7 +4726,7 @@
    "turnover_arm": 0.9351,
    "turnover_declared": 0.9459
   },
-  "elapsed_sec": 101.9,
+  "elapsed_sec": 108.2,
   "evidence_cutoff": "2026-12-03",
   "gross_rows": [
    {
@@ -5108,7 +5103,7 @@
    }
   ],
   "script": "scripts\\etf_book_causal_rebuild.py",
-  "ts": "2026-12-04T05:23:31+0800",
+  "ts": "2026-12-04T07:41:22+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -5198,9 +5193,9 @@
     "prereg": "research/CASE_PREREG_E27_OPEN_SLICING.md",
     "state": "NO_SLICING_EDGE",
     "best_arm": "k5",
-    "best_pp": 0.06,
+    "best_pp": 0.07,
     "admissible": [],
-    "evidence_cutoff": "2026-12-02",
+    "evidence_cutoff": "2026-12-03",
     "readable": true
    }
   ],
@@ -5212,13 +5207,12 @@
   "missing": [],
   "levers": [],
   "cutoffs": [
-   "2026-12-02",
    "2026-12-03"
   ],
   "faces_read": 3,
   "faces_total": 3,
   "verdict": "CLOSED",
-  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.57pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.06pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
+  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.57pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.07pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
  },
  "underwater": {
   "artifact": "results/etf_book_underwater.json",
@@ -5589,8 +5583,8 @@
  "entry_gate": {
   "status": "ok",
   "artifact": "results\\etf_book_entry_gate.json",
-  "evidence_cutoff": "2026-12-02",
-  "panel_last_bar": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
+  "panel_last_bar": "2026-12-03",
   "verdict": "GATE_SITS_ON_PLATEAU",
   "sentence": "halving or doubling the shipped cut moves the declared arm by at most 0.27pp and no gate beats it by more than 0.24pp, so 20M is a plateau -- the number is not load-bearing and any future line may inherit it safely",
   "shipped_cny": 20000000.0,
@@ -5626,9 +5620,9 @@
     "gate_m": 20.0,
     "gate_cny": 20000000.0,
     "cagr": 0.0827,
-    "sharpe": 0.86,
+    "sharpe": 0.861,
     "maxdd": -0.1664,
-    "median_names": 261,
+    "median_names": 262,
     "min_names": 50,
     "max_names": 693,
     "turnover": 0.946,
@@ -5638,9 +5632,9 @@
     "gate_m": 50.0,
     "gate_cny": 50000000.0,
     "cagr": 0.08,
-    "sharpe": 0.84,
+    "sharpe": 0.839,
     "maxdd": -0.2107,
-    "median_names": 153,
+    "median_names": 154,
     "min_names": 32,
     "max_names": 491,
     "turnover": 0.864,
@@ -5650,9 +5644,9 @@
     "gate_m": 100.0,
     "gate_cny": 100000000.0,
     "cagr": 0.0824,
-    "sharpe": 0.855,
+    "sharpe": 0.856,
     "maxdd": -0.2171,
-    "median_names": 93,
+    "median_names": 94,
     "min_names": 21,
     "max_names": 356,
     "turnover": 0.772,
@@ -5661,24 +5655,24 @@
    {
     "gate_m": 200.0,
     "gate_cny": 200000000.0,
-    "cagr": 0.0471,
-    "sharpe": 0.506,
+    "cagr": 0.047,
+    "sharpe": 0.505,
     "maxdd": -0.2607,
     "median_names": 55,
     "min_names": 16,
     "max_names": 230,
     "turnover": 0.678,
-    "delta_pp": -3.56
+    "delta_pp": -3.57
    }
   ],
   "widest_names": 462,
   "narrowest_names": 55,
   "width_ratio": 8.4,
-  "shipped_median_names": 261,
+  "shipped_median_names": 262,
   "shipped_min_names": 50,
   "thinnest_day_names": 16,
-  "universe_measured": 1541,
-  "universe_published": 1541,
+  "universe_measured": 1542,
+  "universe_published": 1542,
   "control": {
    "published_declared_cagr": 0.0827,
    "arm_declared_cagr": 0.0827,
@@ -5700,22 +5694,22 @@
   "status": "ok",
   "artifact": "results\\etf_book_forced_hold.json",
   "sibling_artifact": "results\\etf_book_exit_liquidity.json",
-  "evidence_cutoff": "2026-12-02",
-  "sibling_cutoff": "2026-12-02",
-  "positions": 3972,
+  "evidence_cutoff": "2026-12-03",
+  "sibling_cutoff": "2026-12-03",
+  "positions": 3984,
   "below_gate": 168,
-  "share_below_gate": 0.0423,
-  "wait_pp": 0.2151,
+  "share_below_gate": 0.0422,
+  "wait_pp": 0.2143,
   "exit_verdict": "MIXED_ACROSS_PHASES",
   "tail_total": 111,
   "tail_share": 0.0279,
   "tail_pp": 0.046,
-  "tail_pp_min": 0.0079,
+  "tail_pp_min": 0.0078,
   "tail_pp_max": 0.0937,
-  "combined_pp": 0.2611,
+  "combined_pp": 0.2603,
   "priced_total": 111,
   "open_at_end_total": 0,
-  "ceiling_min": 18.7842,
+  "ceiling_min": 18.5742,
   "ceiling_max": 26.2764,
   "material_pp": 0.57,
   "verdict": "CENSORED_TAIL_IS_IMMATERIAL",
@@ -5750,10 +5744,10 @@
    {
     "phase": 3,
     "start": "2020-01-23",
-    "positions": 984,
+    "positions": 996,
     "tail": 24,
-    "share": 0.0244,
-    "pp": 0.0079,
+    "share": 0.0241,
+    "pp": 0.0078,
     "wait_bars": 1.0
    }
   ]
@@ -5761,7 +5755,7 @@
  "capital": {
   "status": "ok",
   "artifact": "results\\etf_book_min_capital.json",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
   "dw_median": 0.0315704,
   "model_nav": 197970.25,
   "real_nav": 633504.8,
@@ -5784,8 +5778,8 @@
   "delivered_rate_note": "the shelf reference is 8bp per side; the delivered card configures 10bp and the ticket engine says 10bp (agree). A neutral NAV is 1e4*min_fee/(rate*dw), so price it on the rate the book actually pays: at a higher rate the floor stops binding at a SMALLER account.",
   "lot": {
    "median": 187168.45,
-   "cellwise_median": 146965.78,
-   "p90": 289252.31,
+   "cellwise_median": 146976.63,
+   "p90": 289225.16,
    "units": 100,
    "price_median": 100.001,
    "weight_median": 0.05342834,
@@ -5795,27 +5789,27 @@
    "holdable_at": [
     {
      "capital": 10000.0,
-     "share": 0.291181
+     "share": 0.291008
     },
     {
      "capital": 20000.0,
-     "share": 0.379964
+     "share": 0.379787
     },
     {
      "capital": 50000.0,
-     "share": 0.417637
+     "share": 0.417438
     },
     {
      "capital": 100000.0,
-     "share": 0.417637
+     "share": 0.417438
     },
     {
      "capital": 200000.0,
-     "share": 0.715836
+     "share": 0.716005
     },
     {
      "capital": 400000.0,
-     "share": 0.993929
+     "share": 0.993932
     },
     {
      "capital": 1000000.0,
@@ -5841,96 +5835,96 @@
    "reference_capital": 187168.45,
    "reference": {
     "capital": 187168.45,
-    "bars": 1675,
+    "bars": 1676,
     "names_target": 12.0,
     "weight_sum": 0.64114012,
-    "under_pct": 0.356643,
-    "names_effective": 7.7203,
-    "residue_cny": 42797.59,
+    "under_pct": 0.356578,
+    "names_effective": 7.7211,
+    "residue_cny": 42789.78,
     "names_short": 4.0,
-    "names_effective_cellwise": 7.7203,
-    "residue_cny_cellwise": 37542.96
+    "names_effective_cellwise": 7.7211,
+    "residue_cny_cellwise": 37543.1
    },
    "rows": [
     {
      "capital": 10000.0,
      "names_target": 12.0,
-     "names_effective": 2.5123,
+     "names_effective": 2.5112,
      "names_short": 9.0,
-     "residue_cny": 5069.12,
-     "under_pct": 0.790642
+     "residue_cny": 5069.7,
+     "under_pct": 0.790732
     },
     {
      "capital": 20000.0,
      "names_target": 12.0,
-     "names_effective": 3.5095,
+     "names_effective": 3.5088,
      "names_short": 8.0,
-     "residue_cny": 9072.63,
-     "under_pct": 0.707539
+     "residue_cny": 9073.37,
+     "under_pct": 0.707596
     },
     {
      "capital": 50000.0,
      "names_target": 12.0,
-     "names_effective": 4.4059,
+     "names_effective": 4.4047,
      "names_short": 7.0,
-     "residue_cny": 20287.01,
-     "under_pct": 0.632842
+     "residue_cny": 20290.31,
+     "under_pct": 0.632945
     },
     {
      "capital": 100000.0,
      "names_target": 12.0,
-     "names_effective": 4.7156,
+     "names_effective": 4.7155,
      "names_short": 7.0,
-     "residue_cny": 38919.27,
-     "under_pct": 0.607032
+     "residue_cny": 38919.79,
+     "under_pct": 0.60704
     },
     {
      "capital": 200000.0,
      "names_target": 12.0,
-     "names_effective": 8.6465,
+     "names_effective": 8.6481,
      "names_short": 2.0,
-     "residue_cny": 35834.26,
-     "under_pct": 0.279457
+     "residue_cny": 35817.13,
+     "under_pct": 0.279324
     },
     {
      "capital": 400000.0,
      "names_target": 12.0,
-     "names_effective": 10.2172,
+     "names_effective": 10.2167,
      "names_short": 0.0,
-     "residue_cny": 38100.93,
-     "under_pct": 0.148567
+     "residue_cny": 38112.35,
+     "under_pct": 0.148612
     },
     {
      "capital": 1000000.0,
      "names_target": 12.0,
-     "names_effective": 11.2341,
+     "names_effective": 11.2339,
      "names_short": 0.0,
-     "residue_cny": 40922.25,
-     "under_pct": 0.063827
+     "residue_cny": 40931.34,
+     "under_pct": 0.063841
     },
     {
      "capital": 1500000.0,
      "names_target": 12.0,
-     "names_effective": 11.4895,
+     "names_effective": 11.4896,
      "names_short": 0.0,
-     "residue_cny": 40911.83,
-     "under_pct": 0.042541
+     "residue_cny": 40902.93,
+     "under_pct": 0.042531
     },
     {
      "capital": 3000000.0,
      "names_target": 12.0,
-     "names_effective": 11.7541,
+     "names_effective": 11.7546,
      "names_short": 0.0,
-     "residue_cny": 39407.68,
-     "under_pct": 0.020488
+     "residue_cny": 39340.84,
+     "under_pct": 0.020454
     },
     {
      "capital": 10000000.0,
      "names_target": 12.0,
      "names_effective": 11.9228,
      "names_short": 0.0,
-     "residue_cny": 41255.22,
-     "under_pct": 0.006435
+     "residue_cny": 41252.82,
+     "under_pct": 0.006434
     }
    ]
   },
@@ -5939,9 +5933,9 @@
   "schedule": "wan2.5+5",
   "verdict": "FLOOR_BINDS_BELOW_197970_AND_MODEL_GENEROUS_ABOVE_633505",
   "small_capital": 10000.0,
-  "small_cagr": -0.0798,
+  "small_cagr": -0.0797,
   "small_ref_cagr": 0.0645,
-  "small_delta_pp": -14.43,
+  "small_delta_pp": -14.42,
   "small_fee_cny": 10570.0,
   "big_capital": 10000000.0,
   "big_delta_pp": 0.56,
@@ -5952,7 +5946,7 @@
    {
     "window": "published_2020",
     "first_bar": "2020-01-02",
-    "last_bar": "2026-12-02",
+    "last_bar": "2026-12-03",
     "dw_median": 0.0315704,
     "dw_mean": 0.0315645,
     "model_nav": 197970.25,
@@ -5963,7 +5957,7 @@
    {
     "window": "full_2015",
     "first_bar": "2015-01-05",
-    "last_bar": "2026-12-02",
+    "last_bar": "2026-12-03",
     "dw_median": 0.02539374,
     "dw_mean": 0.02056059,
     "model_nav": 246123.64,
@@ -6090,7 +6084,7 @@
    "up_quantile": 0.8,
    "verdict_rule": "ADOPT_GAP iff some gap arm beats `declared` on CAGR by >= gap_min_pp AND its Sharpe is >= this run's `declared` Sharpe AND its max drawdown is no deeper than declared - dd_tol_pp AND it beats declared on CAGR in >= phase_share_min of the phases; MIXED_ACROSS_PHASES if the return line is cleared but the phase share is not (or the reverse); NO_GAP_EDGE otherwise -- the gap stays information"
   },
-  "elapsed_sec": 94.8,
+  "elapsed_sec": 95.9,
   "evidence_cutoff": "2026-12-03",
   "gap_stats": {
    "entry_bars": 84,
@@ -6449,7 +6443,7 @@
    }
   ],
   "script": "scripts\\etf_book_overnight_gap.py",
-  "ts": "2026-12-04T05:25:07+0800",
+  "ts": "2026-12-04T07:42:59+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -41153,9 +41147,9 @@
    "last": null,
    "rows_detail": [],
    "panel_missing_symbols": [],
-   "repo_quotes": 3780,
-   "rate_latest_bar": "2026-12-02",
-   "rate_latest": 1.31,
+   "repo_quotes": 3781,
+   "rate_latest_bar": "2026-12-03",
+   "rate_latest": 1.165,
    "valued_upto_bar": "2026-12-03"
   },
   "replay": {
@@ -41164,13 +41158,13 @@
    "legs_first_bar": 439481.4,
    "legs_last_bar": 431155.4,
    "legs_ret": -0.01894506,
-   "cash_interest_cny": 539.08,
+   "cash_interest_cny": 557.25,
    "identity_delta_cny": 0.0,
    "identity_status": "PRICED_BAR",
    "identity_holds": true,
    "base_bar_missing_closes": [],
    "base_bar_last_priced_day": "2026-12-03",
-   "rf_missing_bars": 1,
+   "rf_missing_bars": 0,
    "stale_bars": 0
   },
   "engine_book": {
@@ -41299,7 +41293,7 @@
   "receipt": "results/etf_book_capacity_floor_gap.json",
   "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
   "floor_matches_owner": true,
-  "generated": "2026-12-03T23:32:03+0800",
+  "generated": "2026-12-04T08:09:21+0800",
   "sentence": "即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20",
   "status": "ok"
  },
@@ -41769,6 +41763,742 @@
    ]
   }
  },
+ "grid_ladder": {
+  "artifact": "results/etf_book_grid_ladder.json",
+  "machine": "bm-c",
+  "generated": "2026-12-04T13:40:47",
+  "evidence_cutoff": "2026-12-03",
+  "prereg": {
+   "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md",
+   "sha256": "2bb95945dd89bc39428290063722d96a48144e036a944f2b1dab9d9d1308630e",
+   "mtime": "2026-12-04T13:38:33"
+  },
+  "parents": [
+   {
+    "path": "results/etf_book_grid_floor.json",
+    "note": "one-grid floor, k=1 rule inherited"
+   },
+   {
+    "path": "results/etf_nobond_vt.json",
+    "note": "production arm nobond_vt08, cost 10 bp/side"
+   }
+  ],
+  "universe": {
+   "classes": [
+    "equity",
+    "commodity",
+    "convertible"
+   ],
+   "symbols": 1542,
+   "flips_repaired": 169,
+   "sessions": 5294,
+   "n_hold": 5,
+   "rebal": 20,
+   "vol_target": 0.08,
+   "start": "2020-01-01",
+   "tick_window": 250
+  },
+  "aggregate": {
+   "n_rebal": 84,
+   "n_priced_names": 121,
+   "priced_notional_share": 1.0,
+   "unpriced_trades": 0,
+   "turnover_per_year": 13.4711,
+   "cost_assumed_bp": 10.0,
+   "cost_assumed_pp": 1.2986,
+   "cagr_free_pct": 12.93,
+   "sharpe_free": 1.258,
+   "maxdd_free_pct": -10.03,
+   "cagr_const_pct": 11.48,
+   "sharpe_const": 1.131,
+   "maxdd_const_pct": -10.21,
+   "rungs": [
+    {
+     "k": 1,
+     "cost_side_bp": 3.5338,
+     "cost_pp": 0.4589,
+     "cagr_pct": 12.42,
+     "sharpe": 1.213,
+     "maxdd_pct": -10.12,
+     "n_trades": 728,
+     "n_rebal": 84,
+     "unpriced_trades": 0
+    },
+    {
+     "k": 2,
+     "cost_side_bp": 8.6013,
+     "cost_pp": 1.117,
+     "cagr_pct": 11.68,
+     "sharpe": 1.148,
+     "maxdd_pct": -10.26,
+     "n_trades": 728,
+     "n_rebal": 84,
+     "unpriced_trades": 0
+    },
+    {
+     "k": 3,
+     "cost_side_bp": 13.6689,
+     "cost_pp": 1.775,
+     "cagr_pct": 10.96,
+     "sharpe": 1.083,
+     "maxdd_pct": -10.39,
+     "n_trades": 728,
+     "n_rebal": 84,
+     "unpriced_trades": 0
+    }
+   ],
+   "years": 6.92,
+   "sessions": 1676,
+   "k_breakeven": {
+    "rel": ">3",
+    "k": 3
+   },
+   "constant_equals_depth_k": 2.276,
+   "cost_bp_per_grid": 5.0676,
+   "share_notional_k1_dearer_than_const": 0.0
+  },
+  "control": {
+   "hook_vs_scalar_max_abs_gap": 0.0,
+   "published_nobond_vt08_cagr_pct": 11.48,
+   "my_const_minus_published_pp": 0.0,
+   "floor_face_cost_floor_bp": 3.5338,
+   "k1_minus_floor_face_bp": 0.0,
+   "floor_face_cagr_pct": 12.42,
+   "k1_minus_floor_face_cagr_pp": 0.0,
+   "note": "three pins on 'this is the same book': the cost_fn hook reproduces the scalar run bit for bit, my constant stream reproduces the published nobond_vt08 CAGR, and my k=1 rung reproduces the floor face's one-grid cost"
+  },
+  "per_name": [
+   {
+    "symbol": "518880",
+    "traded_notional": 5.896125,
+    "notional_share": 0.065653
+   },
+   {
+    "symbol": "518800",
+    "traded_notional": 4.630915,
+    "notional_share": 0.051565
+   },
+   {
+    "symbol": "159937",
+    "traded_notional": 4.048525,
+    "notional_share": 0.04508
+   },
+   {
+    "symbol": "159934",
+    "traded_notional": 4.036083,
+    "notional_share": 0.044941
+   },
+   {
+    "symbol": "513500",
+    "traded_notional": 3.751515,
+    "notional_share": 0.041773
+   },
+   {
+    "symbol": "511380",
+    "traded_notional": 3.60212,
+    "notional_share": 0.040109
+   },
+   {
+    "symbol": "511180",
+    "traded_notional": 3.398896,
+    "notional_share": 0.037846
+   },
+   {
+    "symbol": "510760",
+    "traded_notional": 2.893881,
+    "notional_share": 0.032223
+   },
+   {
+    "symbol": "159980",
+    "traded_notional": 2.807345,
+    "notional_share": 0.03126
+   },
+   {
+    "symbol": "513100",
+    "traded_notional": 2.486569,
+    "notional_share": 0.027688
+   },
+   {
+    "symbol": "510210",
+    "traded_notional": 2.454961,
+    "notional_share": 0.027336
+   },
+   {
+    "symbol": "510880",
+    "traded_notional": 1.583566,
+    "notional_share": 0.017633
+   },
+   {
+    "symbol": "515450",
+    "traded_notional": 1.582712,
+    "notional_share": 0.017623
+   },
+   {
+    "symbol": "159612",
+    "traded_notional": 1.464206,
+    "notional_share": 0.016304
+   },
+   {
+    "symbol": "515180",
+    "traded_notional": 1.44156,
+    "notional_share": 0.016052
+   },
+   {
+    "symbol": "518680",
+    "traded_notional": 1.42147,
+    "notional_share": 0.015828
+   },
+   {
+    "symbol": "159941",
+    "traded_notional": 1.288309,
+    "notional_share": 0.014345
+   },
+   {
+    "symbol": "512040",
+    "traded_notional": 1.243143,
+    "notional_share": 0.013842
+   },
+   {
+    "symbol": "510580",
+    "traded_notional": 1.083341,
+    "notional_share": 0.012063
+   },
+   {
+    "symbol": "510980",
+    "traded_notional": 1.01623,
+    "notional_share": 0.011316
+   },
+   {
+    "symbol": "515100",
+    "traded_notional": 0.976514,
+    "notional_share": 0.010873
+   },
+   {
+    "symbol": "512090",
+    "traded_notional": 0.96022,
+    "notional_share": 0.010692
+   },
+   {
+    "symbol": "512890",
+    "traded_notional": 0.948328,
+    "notional_share": 0.01056
+   },
+   {
+    "symbol": "510100",
+    "traded_notional": 0.916568,
+    "notional_share": 0.010206
+   },
+   {
+    "symbol": "512100",
+    "traded_notional": 0.822984,
+    "notional_share": 0.009164
+   },
+   {
+    "symbol": "513630",
+    "traded_notional": 0.800976,
+    "notional_share": 0.008919
+   },
+   {
+    "symbol": "512160",
+    "traded_notional": 0.733886,
+    "notional_share": 0.008172
+   },
+   {
+    "symbol": "159830",
+    "traded_notional": 0.723154,
+    "notional_share": 0.008052
+   },
+   {
+    "symbol": "159519",
+    "traded_notional": 0.695795,
+    "notional_share": 0.007748
+   },
+   {
+    "symbol": "159887",
+    "traded_notional": 0.638926,
+    "notional_share": 0.007114
+   },
+   {
+    "symbol": "515300",
+    "traded_notional": 0.622986,
+    "notional_share": 0.006937
+   },
+   {
+    "symbol": "518600",
+    "traded_notional": 0.62147,
+    "notional_share": 0.00692
+   },
+   {
+    "symbol": "518660",
+    "traded_notional": 0.62147,
+    "notional_share": 0.00692
+   },
+   {
+    "symbol": "513030",
+    "traded_notional": 0.620538,
+    "notional_share": 0.00691
+   },
+   {
+    "symbol": "159632",
+    "traded_notional": 0.60501,
+    "notional_share": 0.006737
+   },
+   {
+    "symbol": "513300",
+    "traded_notional": 0.604422,
+    "notional_share": 0.00673
+   },
+   {
+    "symbol": "513650",
+    "traded_notional": 0.599974,
+    "notional_share": 0.006681
+   },
+   {
+    "symbol": "515290",
+    "traded_notional": 0.558286,
+    "notional_share": 0.006216
+   },
+   {
+    "symbol": "159545",
+    "traded_notional": 0.546944,
+    "notional_share": 0.00609
+   },
+   {
+    "symbol": "515080",
+    "traded_notional": 0.534756,
+    "notional_share": 0.005954
+   },
+   {
+    "symbol": "159525",
+    "traded_notional": 0.524368,
+    "notional_share": 0.005839
+   },
+   {
+    "symbol": "512800",
+    "traded_notional": 0.51822,
+    "notional_share": 0.00577
+   },
+   {
+    "symbol": "510310",
+    "traded_notional": 0.515998,
+    "notional_share": 0.005746
+   },
+   {
+    "symbol": "159501",
+    "traded_notional": 0.509942,
+    "notional_share": 0.005678
+   },
+   {
+    "symbol": "512380",
+    "traded_notional": 0.508006,
+    "notional_share": 0.005657
+   },
+   {
+    "symbol": "159577",
+    "traded_notional": 0.480442,
+    "notional_share": 0.00535
+   },
+   {
+    "symbol": "159561",
+    "traded_notional": 0.460116,
+    "notional_share": 0.005123
+   },
+   {
+    "symbol": "513530",
+    "traded_notional": 0.447078,
+    "notional_share": 0.004978
+   },
+   {
+    "symbol": "159905",
+    "traded_notional": 0.441706,
+    "notional_share": 0.004918
+   },
+   {
+    "symbol": "513140",
+    "traded_notional": 0.431948,
+    "notional_share": 0.00481
+   },
+   {
+    "symbol": "512990",
+    "traded_notional": 0.416128,
+    "notional_share": 0.004634
+   },
+   {
+    "symbol": "513850",
+    "traded_notional": 0.411956,
+    "notional_share": 0.004587
+   },
+   {
+    "symbol": "159985",
+    "traded_notional": 0.4,
+    "notional_share": 0.004454
+   },
+   {
+    "symbol": "516300",
+    "traded_notional": 0.4,
+    "notional_share": 0.004454
+   },
+   {
+    "symbol": "517180",
+    "traded_notional": 0.4,
+    "notional_share": 0.004454
+   },
+   {
+    "symbol": "518850",
+    "traded_notional": 0.396634,
+    "notional_share": 0.004416
+   },
+   {
+    "symbol": "159659",
+    "traded_notional": 0.389973,
+    "notional_share": 0.004342
+   },
+   {
+    "symbol": "159655",
+    "traded_notional": 0.378519,
+    "notional_share": 0.004215
+   },
+   {
+    "symbol": "159834",
+    "traded_notional": 0.374992,
+    "notional_share": 0.004176
+   },
+   {
+    "symbol": "518890",
+    "traded_notional": 0.374992,
+    "notional_share": 0.004176
+   },
+   {
+    "symbol": "588080",
+    "traded_notional": 0.361642,
+    "notional_share": 0.004027
+   },
+   {
+    "symbol": "560880",
+    "traded_notional": 0.361641,
+    "notional_share": 0.004027
+   },
+   {
+    "symbol": "159982",
+    "traded_notional": 0.340812,
+    "notional_share": 0.003795
+   },
+   {
+    "symbol": "159968",
+    "traded_notional": 0.340812,
+    "notional_share": 0.003795
+   },
+   {
+    "symbol": "159680",
+    "traded_notional": 0.338874,
+    "notional_share": 0.003773
+   },
+   {
+    "symbol": "159547",
+    "traded_notional": 0.329992,
+    "notional_share": 0.003674
+   },
+   {
+    "symbol": "562060",
+    "traded_notional": 0.329992,
+    "notional_share": 0.003674
+   },
+   {
+    "symbol": "561350",
+    "traded_notional": 0.3217,
+    "notional_share": 0.003582
+   },
+   {
+    "symbol": "520550",
+    "traded_notional": 0.309372,
+    "notional_share": 0.003445
+   },
+   {
+    "symbol": "520890",
+    "traded_notional": 0.309372,
+    "notional_share": 0.003445
+   },
+   {
+    "symbol": "159866",
+    "traded_notional": 0.302026,
+    "notional_share": 0.003363
+   },
+   {
+    "symbol": "159981",
+    "traded_notional": 0.295352,
+    "notional_share": 0.003289
+   },
+   {
+    "symbol": "561550",
+    "traded_notional": 0.293144,
+    "notional_share": 0.003264
+   },
+   {
+    "symbol": "513400",
+    "traded_notional": 0.289706,
+    "notional_share": 0.003226
+   },
+   {
+    "symbol": "515770",
+    "traded_notional": 0.28915,
+    "notional_share": 0.00322
+   },
+   {
+    "symbol": "563330",
+    "traded_notional": 0.287578,
+    "notional_share": 0.003202
+   },
+   {
+    "symbol": "159915",
+    "traded_notional": 0.286596,
+    "notional_share": 0.003191
+   },
+   {
+    "symbol": "159952",
+    "traded_notional": 0.286596,
+    "notional_share": 0.003191
+   },
+   {
+    "symbol": "159611",
+    "traded_notional": 0.28352,
+    "notional_share": 0.003157
+   },
+   {
+    "symbol": "510230",
+    "traded_notional": 0.279294,
+    "notional_share": 0.00311
+   },
+   {
+    "symbol": "516310",
+    "traded_notional": 0.279294,
+    "notional_share": 0.00311
+   },
+   {
+    "symbol": "512820",
+    "traded_notional": 0.278992,
+    "notional_share": 0.003107
+   },
+   {
+    "symbol": "561580",
+    "traded_notional": 0.278992,
+    "notional_share": 0.003107
+   },
+   {
+    "symbol": "159263",
+    "traded_notional": 0.278488,
+    "notional_share": 0.003101
+   },
+   {
+    "symbol": "159901",
+    "traded_notional": 0.26355,
+    "notional_share": 0.002935
+   },
+   {
+    "symbol": "513050",
+    "traded_notional": 0.26355,
+    "notional_share": 0.002935
+   },
+   {
+    "symbol": "159633",
+    "traded_notional": 0.26112,
+    "notional_share": 0.002908
+   },
+   {
+    "symbol": "510650",
+    "traded_notional": 0.251958,
+    "notional_share": 0.002806
+   },
+   {
+    "symbol": "159930",
+    "traded_notional": 0.249194,
+    "notional_share": 0.002775
+   },
+   {
+    "symbol": "517090",
+    "traded_notional": 0.249194,
+    "notional_share": 0.002775
+   },
+   {
+    "symbol": "513800",
+    "traded_notional": 0.238926,
+    "notional_share": 0.00266
+   },
+   {
+    "symbol": "159333",
+    "traded_notional": 0.237572,
+    "notional_share": 0.002645
+   },
+   {
+    "symbol": "513910",
+    "traded_notional": 0.237572,
+    "notional_share": 0.002645
+   },
+   {
+    "symbol": "513110",
+    "traded_notional": 0.231454,
+    "notional_share": 0.002577
+   },
+   {
+    "symbol": "510150",
+    "traded_notional": 0.225918,
+    "notional_share": 0.002516
+   },
+   {
+    "symbol": "159928",
+    "traded_notional": 0.210826,
+    "notional_share": 0.002348
+   },
+   {
+    "symbol": "512910",
+    "traded_notional": 0.210826,
+    "notional_share": 0.002348
+   },
+   {
+    "symbol": "515650",
+    "traded_notional": 0.210826,
+    "notional_share": 0.002348
+   },
+   {
+    "symbol": "513730",
+    "traded_notional": 0.210002,
+    "notional_share": 0.002338
+   },
+   {
+    "symbol": "159696",
+    "traded_notional": 0.201954,
+    "notional_share": 0.002249
+   },
+   {
+    "symbol": "159825",
+    "traded_notional": 0.196536,
+    "notional_share": 0.002188
+   },
+   {
+    "symbol": "510180",
+    "traded_notional": 0.196536,
+    "notional_share": 0.002188
+   },
+   {
+    "symbol": "159552",
+    "traded_notional": 0.194472,
+    "notional_share": 0.002165
+   },
+   {
+    "symbol": "510360",
+    "traded_notional": 0.194472,
+    "notional_share": 0.002165
+   },
+   {
+    "symbol": "562660",
+    "traded_notional": 0.194472,
+    "notional_share": 0.002165
+   },
+   {
+    "symbol": "159281",
+    "traded_notional": 0.194376,
+    "notional_share": 0.002164
+   },
+   {
+    "symbol": "517900",
+    "traded_notional": 0.194376,
+    "notional_share": 0.002164
+   },
+   {
+    "symbol": "515350",
+    "traded_notional": 0.191446,
+    "notional_share": 0.002132
+   },
+   {
+    "symbol": "513950",
+    "traded_notional": 0.178974,
+    "notional_share": 0.001993
+   },
+   {
+    "symbol": "159922",
+    "traded_notional": 0.173474,
+    "notional_share": 0.001932
+   },
+   {
+    "symbol": "159831",
+    "traded_notional": 0.172398,
+    "notional_share": 0.00192
+   },
+   {
+    "symbol": "518860",
+    "traded_notional": 0.172398,
+    "notional_share": 0.00192
+   },
+   {
+    "symbol": "513690",
+    "traded_notional": 0.168517,
+    "notional_share": 0.001876
+   },
+   {
+    "symbol": "513190",
+    "traded_notional": 0.163558,
+    "notional_share": 0.001821
+   },
+   {
+    "symbol": "159902",
+    "traded_notional": 0.162912,
+    "notional_share": 0.001814
+   },
+   {
+    "symbol": "159948",
+    "traded_notional": 0.153694,
+    "notional_share": 0.001711
+   },
+   {
+    "symbol": "159949",
+    "traded_notional": 0.153694,
+    "notional_share": 0.001711
+   },
+   {
+    "symbol": "510630",
+    "traded_notional": 0.153516,
+    "notional_share": 0.001709
+   },
+   {
+    "symbol": "512690",
+    "traded_notional": 0.144564,
+    "notional_share": 0.00161
+   },
+   {
+    "symbol": "510710",
+    "traded_notional": 0.142366,
+    "notional_share": 0.001585
+   },
+   {
+    "symbol": "512010",
+    "traded_notional": 0.137782,
+    "notional_share": 0.001534
+   }
+  ],
+  "criteria": {
+   "impact_bp_side": 1.0,
+   "assumed_side_bp": 10.0,
+   "ladder_k": [
+    1,
+    2,
+    3
+   ],
+   "min_names": 30,
+   "min_rebal": 8,
+   "min_priced_share": 0.5,
+   "min_cagr_keep_pct": 2.0
+  },
+  "verdict": "LADDER_ROBUST_TO_THREE_GRIDS",
+  "verdict_note": "one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.68% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
+  "claim": "the same per-name quotation grid used for the one-step floor is stacked to 1/2/3 levels of walk on the production engine's exact path, yielding the break-even depth at the frozen +2.0%/yr keep line",
+  "caveats": [
+   "depth is charged in whole levels per fill, not from each order's measured size.",
+   "impact stays the repo's 1.0 bp/side constant and does not grow with k.",
+   "a name's grid is read from 250 closes up to the decision bar; split/merge repricing is not audited per name.",
+   "cost is charged to the equity curve but never fed back into which names get picked.",
+   "k=1 reproducing the floor face is a consistency pin on one path, not a second opinion."
+  ],
+  "status": "ok"
+ },
  "window_label": {
   "status": "ok",
   "artifact": "results/etf_book_window_label.json",
@@ -41962,20 +42692,20 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 370.4,
+  "owner_silent_h": 378.3,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 370.4 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 378.3 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
-  "board_ts": "2026-12-04T05:28:21",
+  "board_ts": "2026-12-04T11:12:43",
   "verdict": "attention",
   "rows": [
    {
     "host": "bm-a",
     "last_seen": "2026-11-18T19:53:03+08:00",
-    "age_h": 369.59,
+    "age_h": 375.33,
     "alive": false,
     "lanes": [
      "futures",
@@ -41993,7 +42723,7 @@
    {
     "host": "bm-b",
     "last_seen": "2026-10-30T12:43:06+08:00",
-    "age_h": 832.75,
+    "age_h": 838.49,
     "alive": false,
     "lanes": [
      "marks",
@@ -42006,17 +42736,17 @@
    },
    {
     "host": "bm-c",
-    "last_seen": "2026-12-04T05:27:51+08:00",
-    "age_h": 0.01,
+    "last_seen": "2026-12-04T10:46:56+08:00",
+    "age_h": 0.43,
     "alive": true,
     "lanes": [
      "moneyflow",
      "sina_mf",
-     "minute_feed",
      "ah_panel",
      "cb_panel",
      "etf_panel",
      "lhb_inst",
+     "minute_feed",
      "ths_panel",
      "zt_pool"
     ],
