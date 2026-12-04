@@ -3397,6 +3397,15 @@ LEGS = [
     ("etf_top200_grid_rule",
      ["python", "scripts/etf_top200_grid_rule.py", "check"],
      ["python", "scripts/etf_top200_grid_rule.py", "run"]),
+    # r2462: the grid rule above closed a book that is not the one we trade (top-200 Thursday).
+    # This leg asks it of the production book: `nobond_vt08` charges one constant 10 bp/side,
+    # but an ETF quotes 0.001 CNY -- 20 bp of a 0.5 CNY fund, 3.3 bp of a 3 CNY one. Three runs
+    # of the production engine on one path (zero / constant / per-name grid) say the constant is
+    # CONSERVATIVE: traded notional costs 3.53 bp/side at the measured grid and no name this
+    # book ever traded is dearer than 7.8 bp. ~80s full rebuild (panel build dominates).
+    ("etf_book_grid_floor",
+     ["python", "scripts/etf_book_grid_floor.py", "check"],
+     ["python", "scripts/etf_book_grid_floor.py", "run"]),
 ]
 
 

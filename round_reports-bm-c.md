@@ -6599,3 +6599,19 @@ egime_thermo Money02 面板不在本机诚实 no-op；daily_scorecard 接管 der
 - **下个里程碑（≤48h）**：用「一格 ≤ X bp」规则给更宽的书（含债/商品的复合书）重判可交易性，或把格宽规则接进 CEO 页「这份书做不做」一节（当前只印在 ETF 面）。
 
 2026-12-04 12:5x | 2461 | 把 top-200 周四夜成本从价格桶换成格宽规则（一格≤Xbp）：七个格档一档下全在 +2.0pp 门下 → CLOSE_LINE_NO_REACHABLE_GRID；父面 +2.22pp 是价格分桶人为产物 | 证据: selftest 17/17、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0（21.5s）、dualrun ZERO-DRIFT 38、attrition CLEAN | 下轮: 格宽规则给复合书重判 + 收分离冒烟 r2461 | 本地未达 origin commit 数=本轮 commit 后自证
+
+## r2462 — 2026-12-04T13:24+08:00 bm-c
+
+- **当前活**：把**生产复合书**的成本常数（`nobond_vt08` 的 10 bp/边）换成**每只票自己的报价栅格**（半格 + 1 bp 冲击），回答常数是高估还是保守——第一份把成本算在我们要交易的那本书上的读数。
+- **最近实物**：`scripts/etf_book_grid_floor.py`（run/check/selftest）+ `results/etf_book_grid_floor.json`（cutoff 2026-12-03）+ `research/PREREG-20261204-ETF-BOOK-GRID-FLOOR.md`（先冻结后跑，含 §8 事后披露）+ `research/ETF-BOOK-GRID-FLOOR.md` + `qa/grid-floor-r2462.md` + 链新腿（50.8s）+ 冒烟两腿 + `etf_robust_pf.cost_fn` 钩子。
+- **判决 `ASSUMED_SIDE_COST_COVERS_GRID`（常数是保守的，不是高估的）**：84 次重平 / 728 笔成交 / 121 个已定价名字 / 成交名义 100% 可定价。常数 10 bp/边 = **1.30 pp/年**；实测栅格地板 **3.53 bp/边** = **0.46 pp/年**，差 **0.84 pp/年** 在常数这一侧。CAGR：常数 **11.48%**、地板 **12.42%**、零成本 12.93%；夏普 1.213 vs 1.131，回撤 −10.12% vs −10.21%。
+- **最要紧的一行**：这本书历史上成交的每一个名字，一格单边都**不超过 7.77 bp**（最低 1.02 bp），**没有任何一笔比 10 bp 假设更贵** → 触板风险不在本书价差上，而在 r2461 已关掉的 top-200 周四夜那条线（一格中位 7.88 bp、全书净 −1.61 pp）。同一个常数在两本书里一个是 cushion、一个是掩盖亏损。
+- **控制腿（两条都落在 0）**：①`cost_fn` 复现常数的净值曲线与标量路径 **max|Δ|=0.0**（在真引擎上跑）；②常数流 CAGR 与发布面 `results/etf_nobond_vt.json::nobond_vt08` 的 11.48% **差 0.000 pp** —— 同一本书。另跑 `python scripts/etf_nobond_vt.py check` → **rc0**（引擎加钩子未移动任何发布读数）。
+- **验收证据**：selftest **21/21**；`check` rc0（面 + 页面块逐字重 derive，手改一位即红）；链 `--selftest` **19/19**；`--only=etf_book_grid_floor --round=2462` → **1/1 rc0（50.8s）**；attrition guard CLEAN（4 账本、3 处历史缩行 healed）；pool dualrun **ZERO-DRIFT streak=39**。
+- **S1 冒烟（当窗处置）**：轮首 `smoke_reuse_probe` = **SMOKE_FINISHED** 833 腿 / 832 PASS / 1 FAIL（`chain contract-word audit` 报 STALE：链腿表 464→466）→ `run` 重发面后 `check` **rc0**（自愈）。本窗新登记两条腿已用同一命令直接验证 rc0；**全量冒烟本轮未跑**（分离启动器产出 `results/_smoke_r2462.out.txt` 为 0 字节且无残留 pythonw 进程 = 未起成，按 r2445 不盲重试），如实记未跑、不宣称红数。
+- **S0/S0.5**：machine=bm-c；竞争探针轮首 **rc0 PEER_IDLE_ALIVE**（三宿主全 idle、0 repo writer、0 overlap 写）→ 共享面可写；孤儿面=**1**（media 域遗留，跨域未擅杀）；`fleet/orders` **119 件 vs ack 338 → 0 未回执**；集团 `docs/decisions.md` 原生字节 250,586B / sha256 79e3083b… **== 水位 → 零新决策**（r1911/r2048 口径，未走 PS 字符串往返）。
+- **算力面**：compute_audit **FLAG:pool_starvation,supply_floor**（日历判读：4 候选全判不过/不可判 = 供给日历，非故障；GPU util 两源读数打架已披露）；py_watermark **insufficient_history**（py 9.7%、local_batch=1 在跑）。
+- **未做（如实）**：地板读数是**乐观界**（一格=价差下界，真实成交常吃多格；冲击仍 1 bp/边常数；未测盘口深度与规模）；成本只进净值不回改选股；格宽 250 日窗口、除权改价未逐名核查；全量 468 腿链未跑（只跑新腿 + 单腿）。
+- **下个里程碑（≤48h）**：把成本从「一格」推到「多格」——用量化到的实际成交价差给出 1/2/3 格成本梯，并在 CEO 页「这份书做不做」一节印出常数 vs 地板的同一行。
+
+2026-12-04 13:24 | 2462 | 生产复合书成本常数审计（10bp/边 vs 逐名报价栅格）：实测地板 3.53bp/边 → 常数保守 +0.84pp/年、CAGR 12.42% vs 11.48%；本书成交名字最高一格 7.77bp 无一超常数；控制腿双零（钩子==标量、常数==发布面 11.48%）| 证据: selftest 21/21、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0（50.8s）、nobond_vt check rc0、dualrun streak 39、attrition CLEAN、冒烟 1 红已重 derive rc0（全量未跑）| 下轮: 多格成本梯 + CEO 页接线 | 本地未达 origin commit 数=本轮 commit 后自证

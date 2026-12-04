@@ -28,7 +28,7 @@ def open_to_open_equity(close, openp, amt, score, rebal, n_hold, cost,
                         vol_target=None, start=START, vol_window=60,
                         vol_cap=1.0, vol_floor=0.0, diag=None, ratio_hook=None,
                         select_hook=None, weight_hook=None, scale_hook=None,
-                        entry_lag=0):
+                        entry_lag=0, cost_fn=None):
     """vol_cap caps the sizing scale (1.0 = de-lever only, the published behaviour).
     vol_floor (default 0.0 = bit-identical to every published run) is a lower bound on the
     scale: the sizing rule may never take the book below this fraction. Without a floor a
@@ -72,7 +72,15 @@ def open_to_open_equity(close, openp, amt, score, rebal, n_hold, cost,
     i.e. one day of the move is booked before it could have been bought. entry_lag=1 gives
     that bar to the OLD book and starts the new one at the next open, which is what the
     module docstring promises. The difference is one bar per rebalance, so it grows with the
-    rebalance frequency; ``scripts/etf_book_entry_lag.py`` measures both and the cost."""
+    rebalance frequency; ``scripts/etf_book_entry_lag.py`` measures both and the cost.
+
+    cost_fn(prev_book, new_book, d) -> total cost fraction optionally replaces `cost * turn`
+    at the fill. A per-name charge cannot be expressed as one book-wide bp rate: each name
+    carries its own quotation grid, so the cost is a sum over traded names, not a rate times
+    the turnover. The scalar path is untouched (cost_fn=None is bit-identical to every
+    published run, pinned by ``scripts/etf_book_grid_floor.py selftest``). Not combinable with
+    entry_lag: the fill bar moves, and the charge would then be computed on a book not yet owned.
+    """
     hist = close.notna().cumsum()
     elig = (amt >= E.MIN_AMT) & (hist >= E.MIN_HIST)
     score = score.where(elig)
@@ -143,9 +151,11 @@ def open_to_open_equity(close, openp, amt, score, rebal, n_hold, cost,
                 w = {k: v * scale for k, v in w.items()}
                 turn = sum(abs(w.get(k, 0.0) - held.get(k, 0.0)) for k in set(w) | set(held))
                 if entry_lag:
+                    if cost_fn is not None:
+                        raise ValueError("cost_fn needs entry_lag=0 (the fill bar moves the charge)")
                     pending = (w, turn)
                 else:
-                    equity *= (1.0 - cost * turn)
+                    equity *= (1.0 - (cost_fn(held, w, d) if cost_fn is not None else cost * turn))
                     turns.append(turn)
                     held = w
                 if diag is not None:

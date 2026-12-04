@@ -3765,6 +3765,16 @@ def main() -> int:
              "scripts/etf_book_open_gap.py", ["selftest"]),
             ("product: etf_book_open_gap (band re-derived from the ticket's own panels)",
              "scripts/etf_book_open_gap.py", ["check"]),
+            # r2462: the production book prices every fill at one constant 10 bp/side while an
+            # ETF quotes in 0.001 CNY steps (20 bp of a 0.5 CNY fund, 3.3 bp of a 3 CNY one).
+            # The selftest pins the per-name charge (a sum over names, not a rate x turnover),
+            # the causal grid read, and -- on the real engine -- that the new cost_fn hook
+            # reproducing the constant is bit-identical to the scalar path. The check leg
+            # re-derives the face and the page block.
+            ("product: etf_book_grid_floor (per-name grid charge and hook bit-identity)",
+             "scripts/etf_book_grid_floor.py", ["selftest"]),
+            ("product: etf_book_grid_floor (face and page re-derived, constant vs grid)",
+             "scripts/etf_book_grid_floor.py", ["check"]),
             # r1907: the card and the executable sheet quote a width whose licence lives on a
             # face the chain rebuilds AFTER them, so the readers lag every time the family's
             # verdict moves (r1905: ONE_WORLD on the family, none on the card). The legs pin

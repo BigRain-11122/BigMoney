@@ -2042,7 +2042,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2461,
+ "round_no": 2462,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3281,7 +3281,7 @@
  },
  "delivery_r2455": "pushed ed2b68f915 + 75364ee6a1; rev-list origin/main..HEAD=0 after fetch; tree clean",
  "smoke_r2455": "detached run still in flight at round close: 259/833 legs, 0 fail, 275.8s (results/_smoke_r2455.out.txt)",
- "next_pick_pointer": "r2459: the channel-cost leg was unusable (CS reads a daily range), so it was calibrated against a minute bracket -> shrink 0.4203, cost 9.83 bp, net -0.75 pp/yr -> CLOSE_LINE. Next: measure each top-200 name own tick from the daily price grid so the closure rests on the book itself, not on five liquid names.",
+ "next_pick_pointer": "r2463: the cost floor is a LOWER bound (one tick) and the book's own fills often cross several; measure the achieved multi-tick spread from 510300's minute bracket or from the top-200 names' own high-low, and print the cost ladder 1/2/3 ticks on the production book. Second: put the floor-vs-constant line on the CEO page's 'this book, or not' section (shared face).",
  "tick_floor_r2460": {
   "one_tick_bp_mean": 8.762,
   "one_tick_bp_median": 7.88,
@@ -3291,5 +3291,24 @@
   "verdict": "OPEN_IN_BUCKET",
   "clearing_bucket": "2.0-3.0 CNY (+2.22 pp at one tick, +0.17 at two)",
   "note": "no bucket pays the floor and keeps the edge; the clearing band is a hypothesis, its own stats fail (t -2.82, perm p 0.218)"
+ },
+ "round_2462": {
+  "face": "etf_book_grid_floor",
+  "verdict": "ASSUMED_SIDE_COST_COVERS_GRID",
+  "cost_assumed_bp": 10.0,
+  "cost_floor_bp": 3.5338,
+  "cost_gap_pp": 0.8397,
+  "cagr_const_pct": 11.48,
+  "cagr_floor_pct": 12.42,
+  "cagr_free_pct": 12.93,
+  "control": {
+   "hook_vs_scalar": 0.0,
+   "published_nobond_vt08_delta_pp": 0.0
+  },
+  "share_notional_dearer_than_const": 0.0,
+  "max_side_bp": 7.7736,
+  "selftest": "21/21",
+  "chain_selftest": "19/19",
+  "chain_leg_secs": 50.8
  }
 }
