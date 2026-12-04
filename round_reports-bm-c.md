@@ -6447,3 +6447,37 @@ StartBoundary `2026-12-04T09:25:00+08:00`、Interval `PT10M`。
 - 未做（如实）：①链剩 337 腿未跑（本轮 120 腿 rc0 = 两片各 60，round2451 由 18 推进到 78；round2452 新片 60/457）；②三条新面仍未接链腿（`month_concentration` / `capacity_caveat_drift_audit` / `f_book_year_boundary`，链片在飞不动 LEGS）；③全量冒烟未重跑（链片/采集器在飞会让面代差红，按 r2437 判例）
 
 - **r2452 送达自证（08:4x）**：commit 1005238976 已推 origin/main（a714efe6d7..1005238976，11 件 / +387 −308）；push 后 fetch git rev-list --left-right --count origin/main...HEAD = **0/0**；git ls-tree 点名在位 scripts/daily_report.py、docs/daily_report/REPORT-2026-12-04.md、qa/daily-report-hold-qualifier-r2452.md、knowledge/METHODOLOGY_ASSETS.md → **本地未达 origin commit 数=0**。
+
+
+## r2453 · 2026-12-04T08:45-09:2x · bm-c · 产品优先律
+
+**本轮实物**：Tools/s6_chain_bmc.py（+3 腿，457→460）+ scripts/capacity_caveat_drift_audit.py（新增 --check，判据收进 erdict_from）+ scripts/etf_book_month_concentration.py（check 新增外部相问的新鲜度腿）+ qa/orphan-face-chain-legs-r2453.md + 方法论卡 E-20261204-r2453
+
+**三行 CEO 面**
+- 当前活：把三条「只发布、没人重算」的面接进 S6 链，并让它们的 check 真的说得出「我落后了」
+- 最近实物：Tools/s6_chain_bmc.py（09:0x，+3 腿）与 
+esults/capacity_caveat_drift_audit.json（09:01:29 重 derive）
+- 下个里程碑：把 r2453 的链从头跑完（现 15/460）并把剩余孤儿面按同法过一遍（≤48h）
+
+**回答的问题**：三条面（月集中度 / 年份边界 / 容量 caveat 漂移）跑了多轮却没有链腿；直接加腿能不能真关掉孤儿缺口？
+
+**答案**：不能。tf_book_month_concentration.check() 只重算自己的行（criteria echo + identity gap + verdict band），是闭环——面板前进它永远绿，面就此冻结（r1850/r2324 族）。所以本轮不是「加三行」，而是先给 check 装上**外部相问**腿（共享 tf_book_cohort_age.panel_last_bar_probe()/is_stale()，读数据目录采样，不读任何 repo 面），再接线。
+
+**改动**：①tf_book_month_concentration check 新增 STALE 腿（face 落后面板即 rc3；探不到面板尾印 UNMEASURABLE 三分法，不当通过）；②capacity_caveat_drift_audit 新增 --check：上游输入（capacity 面 cutoff/window/picks + 解析出的 caveat 句）动了 → STALE，同输入不同答 → CHECK FAILED（r1934 分词）；判据抽成 erdict_from(doc)，run 与 check 读同一把尺；③三腿以 check/run 对进链，紧接 capacity_edge 之后（生产者 YEAR-GATE / capital_marginal_road / capacity_edge 都在其上）。tf_book_year_boundary.check() 本来就有外部相问腿，未动。
+
+**验证**：链 --selftest **19/19 PASS**（含 check-only 必带 refresh，n=201）；三腿实跑 --only=… **3/3 rc0**（1.3s / 1.3s / 0.1s）；capacity_caveat_drift_audit --selftest PASS 且五条行为腿驱动真 check（缺面 rc3 / 手改 verdict rc2 / 读数与自身计数不符 rc2 / picks 动 rc3 / 文案动 rc3）；tf_book_month_concentration --selftest **11/11**（新增：2000-01-03 戳副本 rc3 STALE、已发布面 rc0）；刷新路径实测——detached 
+un 08:58:48 起、面 09:01:29 落（**~161s**），重 check rc0 同 verdict、两种 ADV 口径 60/60，默认腿预算 900s 有余。如实：同一条 run 早前前台尝试被工具 5 分钟无输出取消（astock 刷新在飞时更慢），两次观测都记。
+
+- 冒烟：轮首 smoke_reuse_probe = **SMOKE_FINISHED**（833 腿 / 833 pass / 0 fail，06:55:25）→ 采信，未起第二张
+- 竞争探针：
+epo_write_contention rc0 **CLEAN**（仅本宿主 pid 34268）→ 可动共享面
+- 孤儿面：起跑 =0；收尾 =0（探针只读，未收编）
+- S6 链：本轮新片 round 2453 跑到 **15/460（rc0）** 被宿主 5 分钟静默取消；
+esume status 显示 r2452 停在 60/460 且 **JOURNAL_N_DIFFERS**（journal 记 457、活表 460 = 本轮加腿所致，索引校验已关）→ 故本轮起新记录而非按下标续跑，坑已入方法论卡
+- S0/S0.5：machine.json=bm-c；0 behind / 0 ahead；leet/orders **零未回执**；集团 docs/decisions.md 原生字节 250,586B / 79e3083b… == 自持水位 → **零新决策**
+- 算力水位：watermark_red = red=false / lane=healthy；saturation_engine status engine_alive=true、heartbeat 27s、queue_depth 0
+- S7：
+egister_loop_task 幂等 no-op（pin=0，首火 09:15）；
+egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提权 backlog）；pre-commit / pre-push 两爪重装；attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）
+- 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 + QA 1 = 5（≤5 预算内；脚本与面属产品产出）
+- 未做（如实）：①链剩 445 腿未跑；②全量冒烟未重跑（~950s）；③三条新腿之外仍有孤儿面未过（未逐一普查）

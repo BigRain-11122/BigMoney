@@ -44,6 +44,7 @@ import pandas as pd
 import etf_equity_alpha as A
 import etf_book_production as P
 import etf_robust_pf as R
+import etf_book_cohort_age as C
 
 OUT_JSON = ROOT / "results" / "etf_book_month_concentration.json"
 OUT_MD = ROOT / "research" / "ETF-BOOK-MONTH-CONCENTRATION.md"
@@ -256,6 +257,20 @@ def check(path=None) -> int:
         print("STALE: face missing -> %s" % p)
         return 3
     doc = json.loads(p.read_text(encoding="utf-8"))
+    # r2453: this check used to re-derive only its own rows, so an advancing panel could never
+    # make it say STALE and the face froze on whatever bar it was last built on -- the r1850
+    # class (a guard that only recomputes itself never says "I am behind"). Ask the panel from
+    # outside the face, with the shared probe year_boundary already uses; unmeasurable is a
+    # third answer printed as such, never a pass (r2324).
+    panel_bar = C.panel_last_bar_probe()
+    stale = C.is_stale(doc.get("evidence_cutoff"), panel_bar)
+    if stale is True:
+        print("STALE: the face was priced on %s, the panel now prices %s"
+              % (doc.get("evidence_cutoff"), panel_bar))
+        return 3
+    if stale is None:
+        print("PANEL TAIL UNMEASURABLE: face=%s probe=%s -- freshness not asserted"
+              % (doc.get("evidence_cutoff"), panel_bar))
     crit = doc.get("criteria") or {}
     frozen = {"top_k": TOP_K, "spread_line": SPREAD_LINE,
               "positive_month_line": POSITIVE_MONTH_LINE, "min_whole_months": 24}
@@ -342,6 +357,41 @@ def selftest() -> int:
     # 9 share_of_total on a negative-only set is not a number
     neg = pd.Series([-0.01, -0.02], index=pd.period_range("2020-01", periods=2, freq="M"))
     leg("share_of_total with no positive months -> nan", not np.isfinite(share_of_total(neg, 1)))
+
+    # 10 r2453: the freshness leg must be proven to speak (r1282: a guard nobody has seen
+    # say no is not a guard). Drive the real check() on copies of the published face -- one
+    # stamped one bar behind the panel, one stamped on it.
+    probe = C.panel_last_bar_probe()
+    if not OUT_JSON.exists() or not probe:
+        print("SKIP  freshness legs: %s"
+              % ("no published face" if not OUT_JSON.exists() else "panel tail unmeasurable"))
+    else:
+        import contextlib
+        import io
+        import os
+        import tempfile
+
+        base = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+
+        def _check_copy(doc):
+            fd, tp = tempfile.mkstemp(suffix=".json")
+            os.close(fd)
+            try:
+                Path(tp).write_text(json.dumps(doc), encoding="utf-8")
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = check(Path(tp))
+                return rc, buf.getvalue()
+            finally:
+                os.remove(tp)
+
+        behind = dict(base)
+        behind["evidence_cutoff"] = "2000-01-03"
+        rc, out = _check_copy(behind)
+        leg("check: a face priced behind the panel says STALE",
+            rc == 3 and "STALE" in out)
+        rc, out = _check_copy(base)
+        leg("check: the published face itself still passes", rc == 0)
 
     n_ok = sum(1 for _, ok in legs if ok)
     for name, ok in legs:

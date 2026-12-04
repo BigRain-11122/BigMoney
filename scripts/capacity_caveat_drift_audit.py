@@ -25,12 +25,12 @@ happened to use:
 
 Usage:
     python scripts/capacity_caveat_drift_audit.py run
+    python scripts/capacity_caveat_drift_audit.py --check
     python scripts/capacity_caveat_drift_audit.py selftest
 """
 
 from __future__ import annotations
 
-import argparse
 import io
 import json
 import os
@@ -97,6 +97,37 @@ def claims_from(face):
         if row["checks"]:
             out.append(row)
     return out
+
+
+def verdict_from(doc):
+    """Re-derive the verdict from the published rows alone.
+
+    r2453: run() and check() must read the same predicate, or the check becomes a second
+    opinion about the same face (r1360 family). Everything here comes from what a reader
+    can see -- the parsed claims and the recompute counts -- never from the in-memory
+    numbers that produced the file, so a hand-edited verdict is convictable.
+    """
+    rec = doc.get("capacity_recompute") or {}
+    a = rec.get("convention_A") or {}
+    claim_rate, claim_ann = None, None
+    for cl in doc.get("claims") or []:
+        for c in cl.get("checks") or []:
+            if c.get("claim") == "capacity line pass count":
+                claim_rate = c
+            elif str(c.get("claim", "")).startswith("etf anniversary"):
+                claim_ann = c
+    if claim_rate is None:
+        return "NO_DISPUTED_CLAIM_FOUND"
+    passes_a, measurable = a.get("passes"), a.get("measurable")
+    if passes_a is None or measurable is None:
+        return "CAVEAT_AND_BODY_DISAGREE_NEITHER_CONFIRMED"
+    if passes_a > int(claim_rate["claimed_passes"]) * 3:
+        return "CAVEAT_IS_STALE_THE_BODY_IS_RIGHT"
+    if (int(claim_rate["claimed_passes"]) == passes_a
+            and int(claim_rate["claimed_sessions"]) == measurable
+            and (claim_ann is None or claim_ann.get("agrees"))):
+        return "CAVEAT_AGREES_WITH_BODY_AND_RECOMPUTE"
+    return "CAVEAT_AND_BODY_DISAGREE_NEITHER_CONFIRMED"
 
 
 # ------------------------------------------------------ independent recompute
@@ -182,19 +213,10 @@ def run():
     claim_ann = next((c for cl in claims for c in cl["checks"]
                       if c["claim"].startswith("etf anniversary")), None)
 
-    # The caveat is refuted only if the independent reading lands far from it.
-    refuted = None
-    if claim_rate is not None:
-        refuted = bool(passes_a > claim_rate["claimed_passes"] * 3)
-
-    # r2448: the repair landed, so the audit needs a branch that *confirms* a caveat instead of
-    # only convicting one -- otherwise a fixed face reads "neither confirmed", which is a red on
-    # a face that tells one story (r1282: a guard that cannot say yes cannot be trusted to say no).
-    agrees = None
-    if claim_rate is not None:
-        agrees = (int(claim_rate["claimed_passes"]) == passes_a
-                  and int(claim_rate["claimed_sessions"]) == len(measurable)
-                  and (claim_ann is None or claim_ann.get("agrees")))
+    # r2448: the audit needs a branch that *confirms* a caveat instead of only convicting one --
+    # otherwise a fixed face reads "neither confirmed", which is a red on a face that tells one
+    # story (r1282: a guard that cannot say yes cannot be trusted to say no). Both the convicting
+    # and confirming predicates now live in verdict_from so the check reads the same ruler.
 
     doc = {
         "artifact": "capacity_caveat_drift_audit",
@@ -225,8 +247,10 @@ def run():
         "sentence": "",
     }
 
-    if refuted:
-        doc["verdict"] = "CAVEAT_IS_STALE_THE_BODY_IS_RIGHT"
+    # r2453: the verdict is derived from the rows that go into the file (verdict_from), so the
+    # sentence chosen below and the word the check re-derives can never disagree.
+    doc["verdict"] = verdict_from(doc)
+    if doc["verdict"] == "CAVEAT_IS_STALE_THE_BODY_IS_RIGHT":
         doc["sentence"] = (
             "The caveat says the 1% ADV line holds on {} of {} sessions; recomputing the same trade "
             "from the raw panel gives {}/{} (convention A) and {}/{} (convention B), and the capacity "
@@ -236,8 +260,7 @@ def run():
         ).format(claim_rate["claimed_passes"], claim_rate["claimed_sessions"],
                  passes_a, len(measurable), passes_b, n_b,
                  face_passes, face_sessions)
-    elif agrees:
-        doc["verdict"] = "CAVEAT_AGREES_WITH_BODY_AND_RECOMPUTE"
+    elif doc["verdict"] == "CAVEAT_AGREES_WITH_BODY_AND_RECOMPUTE":
         doc["sentence"] = (
             "The caveat's sentence and the face's own body print the same number ({} of {} "
             "sessions), and recomputing the same trade from the raw panel reproduces it: {}/{} "
@@ -245,12 +268,10 @@ def run():
             "audit would convict the sentence again the moment it stopped matching."
         ).format(claim_rate["claimed_passes"], claim_rate["claimed_sessions"],
                  passes_a, len(measurable), passes_b, n_b)
-    elif claim_rate is not None:
-        doc["verdict"] = "CAVEAT_AND_BODY_DISAGREE_NEITHER_CONFIRMED"
+    elif doc["verdict"] == "CAVEAT_AND_BODY_DISAGREE_NEITHER_CONFIRMED":
         doc["sentence"] = ("Independent recompute does not reproduce the caveat's pass count "
                            "either; the face needs a re-derive, not a sentence edit.")
     else:
-        doc["verdict"] = "NO_DISPUTED_CLAIM_FOUND"
         doc["sentence"] = "No caveat sentence carries a number this audit knows how to check."
 
     with io.open(OUT_JSON, "w", encoding="utf-8") as f:
@@ -259,6 +280,79 @@ def run():
                       "A": doc["capacity_recompute"]["convention_A"]["pass_rate_pct"],
                       "B": doc["capacity_recompute"]["convention_B"]["pass_rate_pct"],
                       "face": face_passes, "of": face_sessions}, ensure_ascii=False))
+    return 0
+
+
+def check(path=None):
+    """Is the published audit still a reading of the faces it names?
+
+    r2453 (r1850 word discipline): two movements, kept apart so the chain can act on one
+    without ever acting on the other.
+
+      * STALE (rc3)  -- an input moved: the caveat sentence was reworded, or the capacity
+                        face's cutoff / window / picks changed since the audit ran. The chain
+                        is allowed to pay the re-derive.
+      * CHECK FAILED (rc2) -- the same inputs, a different answer: the file's own arithmetic
+                        or its verdict no longer follows from its rows. Paying a rebuild here
+                        would only launder the disagreement (r1345's trap).
+
+    Deliberately cheap: it reads two JSON faces and re-runs the parser, never the raw panel.
+    """
+    p = path or OUT_JSON
+    if not os.path.exists(p):
+        print("STALE: face missing -> %s" % p)
+        return 3
+    doc = load(p)
+    try:
+        cap = load(CAPACITY_FACE)
+        face = load(FACE)
+    except Exception as exc:
+        print("STALE: an upstream face cannot be read (%s)" % exc)
+        return 3
+
+    rec = doc.get("capacity_recompute") or {}
+    sessions = [r["bar"] for r in (cap.get("sessions") or [])][-WINDOW:]
+    span = [sessions[0], sessions[-1]] if sessions else []
+    if list(rec.get("picks") or []) != list(cap.get("picks") or []):
+        print("STALE: the capacity face's picks moved since this audit ran (%r -> %r)"
+              % (rec.get("picks"), cap.get("picks")))
+        return 3
+    if list(rec.get("window_span") or []) != span:
+        print("STALE: the capacity face's window moved since this audit ran (%r -> %r)"
+              % (rec.get("window_span"), span))
+        return 3
+    if doc.get("evidence_cutoff") != cap.get("evidence_cutoff"):
+        print("STALE: the capacity face's cutoff moved since this audit ran (%r -> %r)"
+              % (doc.get("evidence_cutoff"), cap.get("evidence_cutoff")))
+        return 3
+    claims_now = claims_from(face)
+    if claims_now != (doc.get("claims") or []):
+        print("STALE: the caveat sentences changed since this audit ran (%d rows on disk -> %d now)"
+              % (len(doc.get("claims") or []), len(claims_now)))
+        return 3
+
+    a = rec.get("convention_A") or {}
+    b = rec.get("convention_B") or {}
+    for name, blk in (("A", a), ("B", b)):
+        passes, meas = blk.get("passes"), blk.get("measurable")
+        if passes is None or not meas:
+            print("CHECK FAILED: convention %s has no counts (%r passes / %r measurable)"
+                  % (name, passes, meas))
+            return 2
+        want_rate = round(100.0 * passes / meas, 2)
+        if blk.get("pass_rate_pct") != want_rate:
+            print("CHECK FAILED: convention %s pass_rate %r != %r (%r of %r)"
+                  % (name, blk.get("pass_rate_pct"), want_rate, passes, meas))
+            return 2
+
+    want = verdict_from(doc)
+    if doc.get("verdict") != want:
+        print("CHECK FAILED: verdict %r, re-derived %r from the published rows"
+              % (doc.get("verdict"), want))
+        return 2
+    print("CHECK OK verdict=%s A=%s/%s B=%s/%s cutoff=%s"
+          % (doc.get("verdict"), a.get("passes"), a.get("measurable"),
+             b.get("passes"), b.get("measurable"), doc.get("evidence_cutoff")))
     return 0
 
 
@@ -310,15 +404,114 @@ def selftest():
     # and it must find exactly the two disputed numbers on the real face
     if len(flat) != 2:
         print("FAIL: expected 2 disputed numbers, got", len(flat), kinds); ok = False
+    # ---- check(): behaviour legs, driven through the real check(), not a copy of its predicate
+    # (r1934: a new guard must be proven to speak, and its two reds must be distinguishable --
+    # a rebuild is allowed on STALE and never on CHECK FAILED).
+    import copy as _copy
+    import tempfile
+
+    def _run_check(doc_or_path):
+        if isinstance(doc_or_path, str):
+            target, tmp = doc_or_path, None
+        else:
+            fd, tmp = tempfile.mkstemp(suffix=".json")
+            os.close(fd)
+            with io.open(tmp, "w", encoding="utf-8") as f:
+                json.dump(doc_or_path, f)
+            target = tmp
+        buf = io.StringIO()
+        old = sys.stdout
+        sys.stdout = buf
+        try:
+            rc = check(target)
+        finally:
+            sys.stdout = old
+            if tmp:
+                os.remove(tmp)
+        return rc, buf.getvalue()
+
+    # missing face is STALE, never a pass
+    rc, out = _run_check(os.path.join(tempfile.gettempdir(), "_no_such_caveat_audit.json"))
+    if rc != 3 or "STALE" not in out:
+        print("FAIL: a missing face was not called STALE (rc=%d) %s" % (rc, out.strip())); ok = False
+
+    cap_p = load(CAPACITY_FACE)
+    sess = [r["bar"] for r in (cap_p.get("sessions") or [])][-WINDOW:]
+    live_claims = claims_from(load(FACE))
+    live_rate = next((c for x in live_claims for c in x["checks"]
+                      if c["claim"] == "capacity line pass count"), None)
+    if not live_rate or not int(live_rate["claimed_sessions"]):
+        print("selftest: live caveat carries no pass-count claim -- check legs skipped")
+    else:
+        claimed = int(live_rate["claimed_passes"])
+        measured = int(live_rate["claimed_sessions"])
+
+        def _probe():
+            rate = round(100.0 * claimed / measured, 2)
+            return {
+                "artifact": "capacity_caveat_drift_audit",
+                "evidence_cutoff": cap_p.get("evidence_cutoff"),
+                "claims": live_claims,
+                "capacity_recompute": {
+                    "lens_cny": LENS_CNY, "line_pct": LINE_PCT,
+                    "window_sessions": len(sess),
+                    "window_span": [sess[0], sess[-1]] if sess else [],
+                    "picks": list(cap_p.get("picks") or []),
+                    "convention_A": {"adv": "probe", "measurable": measured, "passes": claimed,
+                                     "pass_rate_pct": rate, "fail_bars": [],
+                                     "worst_reading_pct": None},
+                    "convention_B": {"adv": "probe", "measurable": measured, "passes": claimed,
+                                     "pass_rate_pct": rate},
+                    "face_summary": {"n_passes": None, "n_sessions": None},
+                },
+                "verdict": None, "sentence": "",
+            }
+
+        base = _probe()
+        base["verdict"] = verdict_from(base)
+        rc, out = _run_check(base)
+        if rc != 0:
+            print("FAIL: a consistent probe doc was rejected by check (rc=%d) %s"
+                  % (rc, out.strip())); ok = False
+
+        other = ("NO_DISPUTED_CLAIM_FOUND" if base["verdict"] != "NO_DISPUTED_CLAIM_FOUND"
+                 else "CAVEAT_IS_STALE_THE_BODY_IS_RIGHT")
+        bad = _copy.deepcopy(base); bad["verdict"] = other
+        rc, out = _run_check(bad)
+        if rc != 2 or "CHECK FAILED" not in out:
+            print("FAIL: an edited verdict was not convicted (rc=%d) %s" % (rc, out.strip())); ok = False
+
+        bad2 = _copy.deepcopy(base)
+        bad2["capacity_recompute"]["convention_A"]["pass_rate_pct"] = 12.34
+        rc, out = _run_check(bad2)
+        if rc != 2 or "CHECK FAILED" not in out:
+            print("FAIL: an inconsistent pass_rate was not convicted (rc=%d) %s"
+                  % (rc, out.strip())); ok = False
+
+        moved = _copy.deepcopy(base)
+        moved["capacity_recompute"]["picks"] = list(base["capacity_recompute"]["picks"]) + ["__probe__"]
+        rc, out = _run_check(moved)
+        if rc != 3 or "STALE" not in out:
+            print("FAIL: moved picks were not called STALE (rc=%d) %s" % (rc, out.strip())); ok = False
+
+        moved2 = _copy.deepcopy(base)
+        moved2["claims"] = []
+        rc, out = _run_check(moved2)
+        if rc != 3 or "STALE" not in out:
+            print("FAIL: moved caveat sentences were not called STALE (rc=%d) %s"
+                  % (rc, out.strip())); ok = False
+
     print("selftest", "PASS" if ok else "FAIL", len(flat), "checks")
     return 0 if ok else 1
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", nargs="?", default="run", choices=["run", "selftest"])
-    a = ap.parse_args()
-    return run() if a.cmd == "run" else selftest()
+    argv = sys.argv[1:]
+    if "--selftest" in argv or "selftest" in argv:
+        return selftest()
+    if "--check" in argv or "check" in argv:
+        return check()
+    return run()
 
 
 if __name__ == "__main__":

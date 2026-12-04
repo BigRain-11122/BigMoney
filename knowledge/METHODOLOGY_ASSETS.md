@@ -18624,3 +18624,12 @@ ext_decision_bars 从自己的决策 bar 2026-12-03 数 4 根。两个数都对�
 - 正法：限定句与判词**同位同分支**印（present 才印），并配一条反向腿——缺面（face absent）时**不得**出现这句建议，因为「读不到」不能变成「我建议你别止损」。
 - 判据形态：两条自检腿成对（present 必含 / absent 必不含）。只加 present 腿的话，未来有人在缺面分支复制了这句，守卫不会说话（r1282：不会说「是」的守卫也不能说「不是」）。
 - How：任何「把读者自己的规则定价」的面（止损/止盈/换手/追涨），先问两句——它有没有声明自己是测量不是建议？缺面时那句声明会不会被当成结论？两者缺一，读者就会把定价读成指令。
+
+
+## E-20261204-r2453 接链腿不是「加一行」：先问这条腿能不能说过期
+
+- 实锚：三条面（month_concentration / year_boundary / capacity_caveat_drift_audit）跑了多轮却各无链腿（r1282 孤儿类）。其中 tf_book_month_concentration.check() 只重算自己的行（criteria echo + identity gap + verdict band）——闭环，永远说得出「文件自相矛盾」，说不出「文件落后于面板」（r1850/r2324 族）。若原样接腿，孤儿缺口会**看起来**关上而冻结照旧。
+- 正法三步：①check 必须有**外部相问**的一腿（共享 tf_book_cohort_age.panel_last_bar_probe()/is_stale()，读数据目录采样而非任何 repo 面）；②漂移与缺陷分词（STALE=可付费重 derive / CHECK FAILED=同输入不同答，永不靠重建洗白，r1934）；③判据收进单一函数（erdict_from(doc)），run 与 check 读同一把尺，否则 check 成了第二个意见（r1360 族）。
+- 判别腿：新守卫要驱动**真** check()，不是复写谓词——缺面 rc3 / 手改 verdict rc2 / 读数与自身计数不符 rc2 / picks 动 rc3 / 文案动 rc3；month_concentration 自检 11/11（含 2000-01-03 戳的 STALE 腿与已发布面 rc0 腿）。
+- 坑：**LEGS 表在链中途被改，journal 的索引就对不上**（457→460，resume 工具报 JOURNAL_N_DIFFERS，索引校验关闭）。要么当轮起新记录，要么把新腿追加到表尾；别在中断的 journal 上继续按下标续跑。
+- How：接任何孤儿面前先问三句——它落后时谁会说话？重 derive 的钱由谁付（check/run 对 vs 裸 run）？journal 与表长还对得上吗？

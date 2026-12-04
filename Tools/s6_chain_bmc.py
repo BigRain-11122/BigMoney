@@ -1632,6 +1632,36 @@ LEGS = [
     ("capacity_edge",
      ["python", "scripts/etf_book_capacity_edge.py", "check"],
      ["python", "scripts/etf_book_capacity_edge.py", "run"]),
+    # r2453: three faces were publishing round after round with NO leg of their own (r1282
+    # orphan class: a face nothing re-derives freezes at whatever bar it was built on, and
+    # every reader keeps quoting it as today's reading). All three sit after the faces they
+    # read -- YEAR-GATE above, and capital_marginal_road / capacity_edge immediately above --
+    # and all three are check/run pairs so the expensive half is paid only on real drift.
+    #
+    #  * month_concentration -- "10.2%/yr" is a property of one six-year path; this face
+    #    re-compounds the shipped arm's own daily returns with the best k months zeroed, so a
+    #    reader can see whether the money is spread over the calendar or arrives in three
+    #    months. Its check is arithmetic on the published rows (identity gap, frozen criteria
+    #    echo, verdict re-derive), ~0s; the run re-walks the panel and is paid only when it moved.
+    ("etf_book_month_concentration",
+     ["python", "scripts/etf_book_month_concentration.py", "--check"],
+     ["python", "scripts/etf_book_month_concentration.py", "run"]),
+    #  * year_boundary -- the only live blocker on the only profitable book misses its line by
+    #    0.71pp (Y4 top-2 share 0.707 vs 0.700), so the question is whether that is the book or
+    #    where 1 January falls. Reads YEAR-GATE, imports candidate_year_gate's ruler.
+    ("etf_book_year_boundary",
+     ["python", "scripts/etf_book_year_boundary.py", "--check"],
+     ["python", "scripts/etf_book_year_boundary.py", "run"]),
+    #  * capacity_caveat_drift_audit -- capital_marginal_road's caveat printed two numbers that
+    #    contradicted that face's own capacity block; this audit recomputes the disputed one
+    #    from the raw panel so the repair is evidence rather than opinion. Its check compares
+    #    the two upstream inputs (capacity face cutoff/window/picks and the parsed caveat
+    #    sentences) and re-derives the verdict from the published rows -- STALE when an input
+    #    moved, CHECK FAILED when the file disagrees with itself (r1934 word discipline). The
+    #    rebuild walks the whole ETF panel (>5 min measured on bm-c), hence check/run.
+    ("capacity_caveat_drift_audit",
+     ["python", "scripts/capacity_caveat_drift_audit.py", "--check"],
+     ["python", "scripts/capacity_caveat_drift_audit.py", "run"]),
     # r1816: the gate prices three capitals (best / typical / worst session) and the ticket
     # is signed at the sheet's own 1,000,000. This leg feeds those three through the ticket
     # floor's resolver, so the page can say whether the same twelve names still place on a
