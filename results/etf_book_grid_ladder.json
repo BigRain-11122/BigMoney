@@ -1,0 +1,735 @@
+{
+ "artifact": "etf_book_grid_ladder",
+ "machine": "bm-c",
+ "generated": "2026-12-04T13:40:47",
+ "evidence_cutoff": "2026-12-03",
+ "prereg": {
+  "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md",
+  "sha256": "2bb95945dd89bc39428290063722d96a48144e036a944f2b1dab9d9d1308630e",
+  "mtime": "2026-12-04T13:38:33"
+ },
+ "parents": [
+  {
+   "path": "results/etf_book_grid_floor.json",
+   "note": "one-grid floor, k=1 rule inherited"
+  },
+  {
+   "path": "results/etf_nobond_vt.json",
+   "note": "production arm nobond_vt08, cost 10 bp/side"
+  }
+ ],
+ "universe": {
+  "classes": [
+   "equity",
+   "commodity",
+   "convertible"
+  ],
+  "symbols": 1542,
+  "flips_repaired": 169,
+  "sessions": 5294,
+  "n_hold": 5,
+  "rebal": 20,
+  "vol_target": 0.08,
+  "start": "2020-01-01",
+  "tick_window": 250
+ },
+ "aggregate": {
+  "n_rebal": 84,
+  "n_priced_names": 121,
+  "priced_notional_share": 1.0,
+  "unpriced_trades": 0,
+  "turnover_per_year": 13.4711,
+  "cost_assumed_bp": 10.0,
+  "cost_assumed_pp": 1.2986,
+  "cagr_free_pct": 12.93,
+  "sharpe_free": 1.258,
+  "maxdd_free_pct": -10.03,
+  "cagr_const_pct": 11.48,
+  "sharpe_const": 1.131,
+  "maxdd_const_pct": -10.21,
+  "rungs": [
+   {
+    "k": 1,
+    "cost_side_bp": 3.5338,
+    "cost_pp": 0.4589,
+    "cagr_pct": 12.42,
+    "sharpe": 1.213,
+    "maxdd_pct": -10.12,
+    "n_trades": 728,
+    "n_rebal": 84,
+    "unpriced_trades": 0
+   },
+   {
+    "k": 2,
+    "cost_side_bp": 8.6013,
+    "cost_pp": 1.117,
+    "cagr_pct": 11.68,
+    "sharpe": 1.148,
+    "maxdd_pct": -10.26,
+    "n_trades": 728,
+    "n_rebal": 84,
+    "unpriced_trades": 0
+   },
+   {
+    "k": 3,
+    "cost_side_bp": 13.6689,
+    "cost_pp": 1.775,
+    "cagr_pct": 10.96,
+    "sharpe": 1.083,
+    "maxdd_pct": -10.39,
+    "n_trades": 728,
+    "n_rebal": 84,
+    "unpriced_trades": 0
+   }
+  ],
+  "years": 6.92,
+  "sessions": 1676,
+  "k_breakeven": {
+   "rel": ">3",
+   "k": 3
+  },
+  "constant_equals_depth_k": 2.276,
+  "cost_bp_per_grid": 5.0676,
+  "share_notional_k1_dearer_than_const": 0.0
+ },
+ "control": {
+  "hook_vs_scalar_max_abs_gap": 0.0,
+  "published_nobond_vt08_cagr_pct": 11.48,
+  "my_const_minus_published_pp": 0.0,
+  "floor_face_cost_floor_bp": 3.5338,
+  "k1_minus_floor_face_bp": 0.0,
+  "floor_face_cagr_pct": 12.42,
+  "k1_minus_floor_face_cagr_pp": 0.0,
+  "note": "three pins on 'this is the same book': the cost_fn hook reproduces the scalar run bit for bit, my constant stream reproduces the published nobond_vt08 CAGR, and my k=1 rung reproduces the floor face's one-grid cost"
+ },
+ "per_name": [
+  {
+   "symbol": "518880",
+   "traded_notional": 5.896125,
+   "notional_share": 0.065653
+  },
+  {
+   "symbol": "518800",
+   "traded_notional": 4.630915,
+   "notional_share": 0.051565
+  },
+  {
+   "symbol": "159937",
+   "traded_notional": 4.048525,
+   "notional_share": 0.04508
+  },
+  {
+   "symbol": "159934",
+   "traded_notional": 4.036083,
+   "notional_share": 0.044941
+  },
+  {
+   "symbol": "513500",
+   "traded_notional": 3.751515,
+   "notional_share": 0.041773
+  },
+  {
+   "symbol": "511380",
+   "traded_notional": 3.60212,
+   "notional_share": 0.040109
+  },
+  {
+   "symbol": "511180",
+   "traded_notional": 3.398896,
+   "notional_share": 0.037846
+  },
+  {
+   "symbol": "510760",
+   "traded_notional": 2.893881,
+   "notional_share": 0.032223
+  },
+  {
+   "symbol": "159980",
+   "traded_notional": 2.807345,
+   "notional_share": 0.03126
+  },
+  {
+   "symbol": "513100",
+   "traded_notional": 2.486569,
+   "notional_share": 0.027688
+  },
+  {
+   "symbol": "510210",
+   "traded_notional": 2.454961,
+   "notional_share": 0.027336
+  },
+  {
+   "symbol": "510880",
+   "traded_notional": 1.583566,
+   "notional_share": 0.017633
+  },
+  {
+   "symbol": "515450",
+   "traded_notional": 1.582712,
+   "notional_share": 0.017623
+  },
+  {
+   "symbol": "159612",
+   "traded_notional": 1.464206,
+   "notional_share": 0.016304
+  },
+  {
+   "symbol": "515180",
+   "traded_notional": 1.44156,
+   "notional_share": 0.016052
+  },
+  {
+   "symbol": "518680",
+   "traded_notional": 1.42147,
+   "notional_share": 0.015828
+  },
+  {
+   "symbol": "159941",
+   "traded_notional": 1.288309,
+   "notional_share": 0.014345
+  },
+  {
+   "symbol": "512040",
+   "traded_notional": 1.243143,
+   "notional_share": 0.013842
+  },
+  {
+   "symbol": "510580",
+   "traded_notional": 1.083341,
+   "notional_share": 0.012063
+  },
+  {
+   "symbol": "510980",
+   "traded_notional": 1.01623,
+   "notional_share": 0.011316
+  },
+  {
+   "symbol": "515100",
+   "traded_notional": 0.976514,
+   "notional_share": 0.010873
+  },
+  {
+   "symbol": "512090",
+   "traded_notional": 0.96022,
+   "notional_share": 0.010692
+  },
+  {
+   "symbol": "512890",
+   "traded_notional": 0.948328,
+   "notional_share": 0.01056
+  },
+  {
+   "symbol": "510100",
+   "traded_notional": 0.916568,
+   "notional_share": 0.010206
+  },
+  {
+   "symbol": "512100",
+   "traded_notional": 0.822984,
+   "notional_share": 0.009164
+  },
+  {
+   "symbol": "513630",
+   "traded_notional": 0.800976,
+   "notional_share": 0.008919
+  },
+  {
+   "symbol": "512160",
+   "traded_notional": 0.733886,
+   "notional_share": 0.008172
+  },
+  {
+   "symbol": "159830",
+   "traded_notional": 0.723154,
+   "notional_share": 0.008052
+  },
+  {
+   "symbol": "159519",
+   "traded_notional": 0.695795,
+   "notional_share": 0.007748
+  },
+  {
+   "symbol": "159887",
+   "traded_notional": 0.638926,
+   "notional_share": 0.007114
+  },
+  {
+   "symbol": "515300",
+   "traded_notional": 0.622986,
+   "notional_share": 0.006937
+  },
+  {
+   "symbol": "518600",
+   "traded_notional": 0.62147,
+   "notional_share": 0.00692
+  },
+  {
+   "symbol": "518660",
+   "traded_notional": 0.62147,
+   "notional_share": 0.00692
+  },
+  {
+   "symbol": "513030",
+   "traded_notional": 0.620538,
+   "notional_share": 0.00691
+  },
+  {
+   "symbol": "159632",
+   "traded_notional": 0.60501,
+   "notional_share": 0.006737
+  },
+  {
+   "symbol": "513300",
+   "traded_notional": 0.604422,
+   "notional_share": 0.00673
+  },
+  {
+   "symbol": "513650",
+   "traded_notional": 0.599974,
+   "notional_share": 0.006681
+  },
+  {
+   "symbol": "515290",
+   "traded_notional": 0.558286,
+   "notional_share": 0.006216
+  },
+  {
+   "symbol": "159545",
+   "traded_notional": 0.546944,
+   "notional_share": 0.00609
+  },
+  {
+   "symbol": "515080",
+   "traded_notional": 0.534756,
+   "notional_share": 0.005954
+  },
+  {
+   "symbol": "159525",
+   "traded_notional": 0.524368,
+   "notional_share": 0.005839
+  },
+  {
+   "symbol": "512800",
+   "traded_notional": 0.51822,
+   "notional_share": 0.00577
+  },
+  {
+   "symbol": "510310",
+   "traded_notional": 0.515998,
+   "notional_share": 0.005746
+  },
+  {
+   "symbol": "159501",
+   "traded_notional": 0.509942,
+   "notional_share": 0.005678
+  },
+  {
+   "symbol": "512380",
+   "traded_notional": 0.508006,
+   "notional_share": 0.005657
+  },
+  {
+   "symbol": "159577",
+   "traded_notional": 0.480442,
+   "notional_share": 0.00535
+  },
+  {
+   "symbol": "159561",
+   "traded_notional": 0.460116,
+   "notional_share": 0.005123
+  },
+  {
+   "symbol": "513530",
+   "traded_notional": 0.447078,
+   "notional_share": 0.004978
+  },
+  {
+   "symbol": "159905",
+   "traded_notional": 0.441706,
+   "notional_share": 0.004918
+  },
+  {
+   "symbol": "513140",
+   "traded_notional": 0.431948,
+   "notional_share": 0.00481
+  },
+  {
+   "symbol": "512990",
+   "traded_notional": 0.416128,
+   "notional_share": 0.004634
+  },
+  {
+   "symbol": "513850",
+   "traded_notional": 0.411956,
+   "notional_share": 0.004587
+  },
+  {
+   "symbol": "159985",
+   "traded_notional": 0.4,
+   "notional_share": 0.004454
+  },
+  {
+   "symbol": "516300",
+   "traded_notional": 0.4,
+   "notional_share": 0.004454
+  },
+  {
+   "symbol": "517180",
+   "traded_notional": 0.4,
+   "notional_share": 0.004454
+  },
+  {
+   "symbol": "518850",
+   "traded_notional": 0.396634,
+   "notional_share": 0.004416
+  },
+  {
+   "symbol": "159659",
+   "traded_notional": 0.389973,
+   "notional_share": 0.004342
+  },
+  {
+   "symbol": "159655",
+   "traded_notional": 0.378519,
+   "notional_share": 0.004215
+  },
+  {
+   "symbol": "159834",
+   "traded_notional": 0.374992,
+   "notional_share": 0.004176
+  },
+  {
+   "symbol": "518890",
+   "traded_notional": 0.374992,
+   "notional_share": 0.004176
+  },
+  {
+   "symbol": "588080",
+   "traded_notional": 0.361642,
+   "notional_share": 0.004027
+  },
+  {
+   "symbol": "560880",
+   "traded_notional": 0.361641,
+   "notional_share": 0.004027
+  },
+  {
+   "symbol": "159982",
+   "traded_notional": 0.340812,
+   "notional_share": 0.003795
+  },
+  {
+   "symbol": "159968",
+   "traded_notional": 0.340812,
+   "notional_share": 0.003795
+  },
+  {
+   "symbol": "159680",
+   "traded_notional": 0.338874,
+   "notional_share": 0.003773
+  },
+  {
+   "symbol": "159547",
+   "traded_notional": 0.329992,
+   "notional_share": 0.003674
+  },
+  {
+   "symbol": "562060",
+   "traded_notional": 0.329992,
+   "notional_share": 0.003674
+  },
+  {
+   "symbol": "561350",
+   "traded_notional": 0.3217,
+   "notional_share": 0.003582
+  },
+  {
+   "symbol": "520550",
+   "traded_notional": 0.309372,
+   "notional_share": 0.003445
+  },
+  {
+   "symbol": "520890",
+   "traded_notional": 0.309372,
+   "notional_share": 0.003445
+  },
+  {
+   "symbol": "159866",
+   "traded_notional": 0.302026,
+   "notional_share": 0.003363
+  },
+  {
+   "symbol": "159981",
+   "traded_notional": 0.295352,
+   "notional_share": 0.003289
+  },
+  {
+   "symbol": "561550",
+   "traded_notional": 0.293144,
+   "notional_share": 0.003264
+  },
+  {
+   "symbol": "513400",
+   "traded_notional": 0.289706,
+   "notional_share": 0.003226
+  },
+  {
+   "symbol": "515770",
+   "traded_notional": 0.28915,
+   "notional_share": 0.00322
+  },
+  {
+   "symbol": "563330",
+   "traded_notional": 0.287578,
+   "notional_share": 0.003202
+  },
+  {
+   "symbol": "159915",
+   "traded_notional": 0.286596,
+   "notional_share": 0.003191
+  },
+  {
+   "symbol": "159952",
+   "traded_notional": 0.286596,
+   "notional_share": 0.003191
+  },
+  {
+   "symbol": "159611",
+   "traded_notional": 0.28352,
+   "notional_share": 0.003157
+  },
+  {
+   "symbol": "510230",
+   "traded_notional": 0.279294,
+   "notional_share": 0.00311
+  },
+  {
+   "symbol": "516310",
+   "traded_notional": 0.279294,
+   "notional_share": 0.00311
+  },
+  {
+   "symbol": "512820",
+   "traded_notional": 0.278992,
+   "notional_share": 0.003107
+  },
+  {
+   "symbol": "561580",
+   "traded_notional": 0.278992,
+   "notional_share": 0.003107
+  },
+  {
+   "symbol": "159263",
+   "traded_notional": 0.278488,
+   "notional_share": 0.003101
+  },
+  {
+   "symbol": "159901",
+   "traded_notional": 0.26355,
+   "notional_share": 0.002935
+  },
+  {
+   "symbol": "513050",
+   "traded_notional": 0.26355,
+   "notional_share": 0.002935
+  },
+  {
+   "symbol": "159633",
+   "traded_notional": 0.26112,
+   "notional_share": 0.002908
+  },
+  {
+   "symbol": "510650",
+   "traded_notional": 0.251958,
+   "notional_share": 0.002806
+  },
+  {
+   "symbol": "159930",
+   "traded_notional": 0.249194,
+   "notional_share": 0.002775
+  },
+  {
+   "symbol": "517090",
+   "traded_notional": 0.249194,
+   "notional_share": 0.002775
+  },
+  {
+   "symbol": "513800",
+   "traded_notional": 0.238926,
+   "notional_share": 0.00266
+  },
+  {
+   "symbol": "159333",
+   "traded_notional": 0.237572,
+   "notional_share": 0.002645
+  },
+  {
+   "symbol": "513910",
+   "traded_notional": 0.237572,
+   "notional_share": 0.002645
+  },
+  {
+   "symbol": "513110",
+   "traded_notional": 0.231454,
+   "notional_share": 0.002577
+  },
+  {
+   "symbol": "510150",
+   "traded_notional": 0.225918,
+   "notional_share": 0.002516
+  },
+  {
+   "symbol": "159928",
+   "traded_notional": 0.210826,
+   "notional_share": 0.002348
+  },
+  {
+   "symbol": "512910",
+   "traded_notional": 0.210826,
+   "notional_share": 0.002348
+  },
+  {
+   "symbol": "515650",
+   "traded_notional": 0.210826,
+   "notional_share": 0.002348
+  },
+  {
+   "symbol": "513730",
+   "traded_notional": 0.210002,
+   "notional_share": 0.002338
+  },
+  {
+   "symbol": "159696",
+   "traded_notional": 0.201954,
+   "notional_share": 0.002249
+  },
+  {
+   "symbol": "159825",
+   "traded_notional": 0.196536,
+   "notional_share": 0.002188
+  },
+  {
+   "symbol": "510180",
+   "traded_notional": 0.196536,
+   "notional_share": 0.002188
+  },
+  {
+   "symbol": "159552",
+   "traded_notional": 0.194472,
+   "notional_share": 0.002165
+  },
+  {
+   "symbol": "510360",
+   "traded_notional": 0.194472,
+   "notional_share": 0.002165
+  },
+  {
+   "symbol": "562660",
+   "traded_notional": 0.194472,
+   "notional_share": 0.002165
+  },
+  {
+   "symbol": "159281",
+   "traded_notional": 0.194376,
+   "notional_share": 0.002164
+  },
+  {
+   "symbol": "517900",
+   "traded_notional": 0.194376,
+   "notional_share": 0.002164
+  },
+  {
+   "symbol": "515350",
+   "traded_notional": 0.191446,
+   "notional_share": 0.002132
+  },
+  {
+   "symbol": "513950",
+   "traded_notional": 0.178974,
+   "notional_share": 0.001993
+  },
+  {
+   "symbol": "159922",
+   "traded_notional": 0.173474,
+   "notional_share": 0.001932
+  },
+  {
+   "symbol": "159831",
+   "traded_notional": 0.172398,
+   "notional_share": 0.00192
+  },
+  {
+   "symbol": "518860",
+   "traded_notional": 0.172398,
+   "notional_share": 0.00192
+  },
+  {
+   "symbol": "513690",
+   "traded_notional": 0.168517,
+   "notional_share": 0.001876
+  },
+  {
+   "symbol": "513190",
+   "traded_notional": 0.163558,
+   "notional_share": 0.001821
+  },
+  {
+   "symbol": "159902",
+   "traded_notional": 0.162912,
+   "notional_share": 0.001814
+  },
+  {
+   "symbol": "159948",
+   "traded_notional": 0.153694,
+   "notional_share": 0.001711
+  },
+  {
+   "symbol": "159949",
+   "traded_notional": 0.153694,
+   "notional_share": 0.001711
+  },
+  {
+   "symbol": "510630",
+   "traded_notional": 0.153516,
+   "notional_share": 0.001709
+  },
+  {
+   "symbol": "512690",
+   "traded_notional": 0.144564,
+   "notional_share": 0.00161
+  },
+  {
+   "symbol": "510710",
+   "traded_notional": 0.142366,
+   "notional_share": 0.001585
+  },
+  {
+   "symbol": "512010",
+   "traded_notional": 0.137782,
+   "notional_share": 0.001534
+  }
+ ],
+ "criteria": {
+  "impact_bp_side": 1.0,
+  "assumed_side_bp": 10.0,
+  "ladder_k": [
+   1,
+   2,
+   3
+  ],
+  "min_names": 30,
+  "min_rebal": 8,
+  "min_priced_share": 0.5,
+  "min_cagr_keep_pct": 2.0
+ },
+ "verdict": "LADDER_ROBUST_TO_THREE_GRIDS",
+ "verdict_note": "one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.68% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
+ "claim": "the same per-name quotation grid used for the one-step floor is stacked to 1/2/3 levels of walk on the production engine's exact path, yielding the break-even depth at the frozen +2.0%/yr keep line",
+ "caveats": [
+  "depth is charged in whole levels per fill, not from each order's measured size.",
+  "impact stays the repo's 1.0 bp/side constant and does not grow with k.",
+  "a name's grid is read from 250 closes up to the decision bar; split/merge repricing is not audited per name.",
+  "cost is charged to the equity curve but never fed back into which names get picked.",
+  "k=1 reproducing the floor face is a consistency pin on one path, not a second opinion."
+ ]
+}
