@@ -529,12 +529,27 @@ def run():
     return 0
 
 
-def check():
-    pub = _load(OUT_PATH)
-    if not pub:
-        print("[carry_margin] CHECK FAIL: no face at %s" % OUT_PATH)
-        return 1
-    fresh = build()
+def _judge(pub, fresh):
+    """(rc, line) for a published face against a fresh build -- a pure function.
+
+    r2476: this face prices one close. When the panel has moved on, every price-driven
+    number differs *because it was struck on an older bar*, and the old wording called
+    that `CHECK FAIL drift=IC:notional_per_lot_cny,...` -- a red that never names what
+    happened, so no reader (and no chain leg) could tell it from a face that disagrees
+    with itself. The 2026-12-04 window read it as a product defect at 21:0x and the face
+    was green again by 21:32 purely because the chain re-ran it (r1850/r1934 family:
+    the word IS the contract). Two bars that differ is STALE (rc3) and a rebuild clears
+    it; the SAME bar with different numbers stays red (rc1) because paying a rebuild
+    there would turn the gate into a machine for making red go away (r1345).
+    """
+    pub_bars = {c: ((pub.get("products") or {}).get(c) or {}).get("bar") for c in PRODUCTS}
+    new_bars = {c: ((fresh.get("products") or {}).get(c) or {}).get("bar") for c in PRODUCTS}
+    moved = [c for c in PRODUCTS if pub_bars.get(c) and new_bars.get(c)
+             and pub_bars[c] != new_bars[c]]
+    if moved:
+        c = moved[0]
+        return 3, ("STALE: face priced on %s, live panel ends %s -- re-strike before comparing"
+                   % (pub_bars[c], new_bars[c]))
     bad = []
     if (pub.get("verdict") or {}).get("verdict") != (fresh.get("verdict") or {}).get("verdict"):
         bad.append("verdict")
@@ -549,11 +564,19 @@ def check():
                 (b.get("adverse") or {}).get("worst_intraday_pct"):
             bad.append("%s:adverse" % code)
     if bad:
-        print("[carry_margin] CHECK FAIL drift=%s" % ",".join(bad))
+        return 1, "CHECK FAILED drift=%s" % ",".join(bad)
+    return 0, ("CHECK OK verdict=%s gate=%s"
+               % (fresh["verdict"]["verdict"], fresh["verdict"]["gates"]))
+
+
+def check():
+    pub = _load(OUT_PATH)
+    if not pub:
+        print("[carry_margin] CHECK FAIL: no face at %s" % OUT_PATH)
         return 1
-    print("[carry_margin] CHECK OK verdict=%s gate=%s"
-          % (fresh["verdict"]["verdict"], fresh["verdict"]["gates"]))
-    return 0
+    rc, line = _judge(pub, build())
+    print("[carry_margin] %s" % line)
+    return rc
 
 
 # ------------------------------------------------------------------ selftest
@@ -600,6 +623,31 @@ def selftest():
     # 7. multipliers disagreeing with the published notional basis must be visible
     leg("the cross-check is a boolean that can say no",
         _crosscheck_ok(5000000.0, 4, 1250000.0) and not _crosscheck_ok(5000000.0, 4, 1400000.0))
+
+    # 8-10 (r2476): the check must say WHICH kind of disagreement it found. A face struck
+    #    on an older close is STALE -- the chain pays one rebuild for that word -- while a
+    #    face that disagrees with itself on the SAME bar must stay red. Three legs, one per
+    #    branch, because a classifier that is never shown a positive is not known to speak.
+    def _face(bar, notional, verdict="VOL_RULER_IS_THE_GATE"):
+        return {"verdict": {"verdict": verdict, "gates": {"IC": "VOL_RULER", "IM": "VOL_RULER"}},
+                "products": {c: {"bar": bar, "gate": "VOL_RULER",
+                                 "notional_per_lot_cny": notional,
+                                 "vol_ruler_first_rung_cny": notional * 0.9062,
+                                 "breakeven_margin_rate_pct": 93.1172,
+                                 "adverse": {"worst_intraday_pct": -8.91}}
+                             for c in PRODUCTS}}
+
+    _old, _new = _face("2026-12-03", 1270000.0), _face("2026-12-04", 1271600.0)
+    _rc, _line = _judge(_old, _new)
+    leg("an older priced bar is STALE, not a drift red",
+        _rc == 3 and "STALE" in _line and "2026-12-03" in _line and "2026-12-04" in _line,
+        "%s %s" % (_rc, _line))
+    _rc2, _line2 = _judge(_new, _face("2026-12-04", 1279999.0))
+    leg("the same bar with a moved number still fails",
+        _rc2 == 1 and "STALE" not in _line2, "%s %s" % (_rc2, _line2))
+    _rc3, _line3 = _judge(_new, _new)
+    leg("a face that matches its own rebuild is clean",
+        _rc3 == 0 and "CHECK OK" in _line3, "%s %s" % (_rc3, _line3))
 
     failed = [x[0] for x in legs if not x[1]]
     for name, ok, note in legs:

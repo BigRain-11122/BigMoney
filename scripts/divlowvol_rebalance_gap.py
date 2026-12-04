@@ -71,12 +71,21 @@ def _sha16(obj) -> str:
 
 
 def picks_pair(picks_dir=PICKS_DIR):
-    """The two most recent published lists, oldest first.
+    """The two most recent published lists that straddle a rotation, oldest first.
 
     Sorted by the file's own `as_of`, never by mtime: a regenerated older list
     must not be mistaken for a newer one (r1311 family).
+
+    r2476: a publication can itself be superseded. The December rotation was
+    published twice (as_of 12-01, then 12-02 off the SAME signal bar 12-01 after the
+    panel was rebuilt), and the newer file names the replaced one in
+    `superseded_publications`. Taking the two newest FILES then hands this face two
+    publications of one rotation: its straddle gate refuses (`signal bar 12-01 is
+    not after the previous list's as_of 12-01`) and the leg sits rc2 for a month
+    with the delay unpriced -- which is the very hole r2323 opened it to measure.
+    A superseded publication is not a list anyone held, so it is not a generation.
     """
-    files = []
+    raw = []
     for path in glob.glob(os.path.join(picks_dir, "PICKS-*.json")):
         try:
             with io.open(path, encoding="utf-8") as fh:
@@ -84,7 +93,23 @@ def picks_pair(picks_dir=PICKS_DIR):
         except (OSError, ValueError):
             continue
         if doc.get("as_of") and (doc.get("holdings") or doc.get("picks")):
-            files.append((doc["as_of"], path, doc))
+            raw.append((doc["as_of"], path, doc))
+    # A supersede record names the as_of it replaces; it only optionally carries that
+    # file's sha16, so an unnamed hash means "whatever that day published", not "match
+    # the empty string" (the first cut of this fix keyed on the pair and matched nothing).
+    replaced_asof = set()
+    replaced_pair = set()
+    for _asof, _path, doc in raw:
+        for sup in doc.get("superseded_publications") or []:
+            if not (isinstance(sup, dict) and sup.get("as_of")):
+                continue
+            if sup.get("sha16"):
+                replaced_pair.add((str(sup["as_of"]), str(sup["sha16"])))
+            else:
+                replaced_asof.add(str(sup["as_of"]))
+    files = [t for t in raw
+             if (str(t[0]), str(t[2].get("sha16") or "")) not in replaced_pair
+             and str(t[0]) not in replaced_asof]
     files.sort(key=lambda t: t[0])
     if len(files) < 2:
         raise RuntimeError("need two published lists in %s, found %d"
@@ -647,6 +672,41 @@ def _selftest():
             ok = "not after the previous list" in str(exc)
         leg("two lists on the same rotation are refused (no invented rotation)",
             ok)
+
+        # r2476: a publication can be superseded. The December rotation was published
+        # twice off ONE signal bar (as_of 12-01, then 12-02 after the panel was rebuilt)
+        # and the newer file names the replaced one. Taking the two newest FILES then
+        # hands the gate two publications of one generation, it refuses, and the delay
+        # goes unpriced for as long as the duplicate sits there (bm-c 2026-12-04: rc2
+        # with the December list already on disk). A superseded publication is not a
+        # list anyone held, so it must not count as the previous generation.
+        sup_dir = os.path.join(tmp, "superseded")
+        os.makedirs(sup_dir)
+        for name, doc in (
+                ("PICKS-2026-10-19.json",
+                 {"as_of": "2026-10-19", "entry_date": "2026-10-01",
+                  "holdings": [{"code": "A", "weight": 0.5},
+                               {"code": "B", "weight": 0.5}]}),
+                ("PICKS-2026-11-27.json",
+                 {"as_of": "2026-11-27", "entry_date": "2026-11-30",
+                  "holdings": [{"code": "A", "weight": 0.5},
+                               {"code": "B", "weight": 0.5}]}),
+                ("PICKS-2026-12-01.json",
+                 {"as_of": "2026-12-01", "entry_date": "2026-11-30",
+                  "holdings": [{"code": "A", "weight": 1.0}]}),
+                ("PICKS-2026-12-02.json",
+                 {"as_of": "2026-12-02", "entry_date": "2026-11-30",
+                  "holdings": [{"code": "C", "weight": 1.0}],
+                  "superseded_publications": [{"as_of": "2026-12-01"}]})):
+            with io.open(os.path.join(sup_dir, name), "w", encoding="utf-8",
+                         newline="\n") as fh:
+                fh.write(json.dumps(doc))
+        _pa, _pb = picks_pair(sup_dir)
+        leg("a superseded publication is not the previous generation",
+            _pa[0] == "2026-11-27" and _pb[0] == "2026-12-02", (_pa[0], _pb[0]))
+        leg("and the pair it hands over really straddles a rotation",
+            _pb[2]["entry_date"] > _pa[2]["as_of"],
+            (_pa[2]["as_of"], _pb[2]["entry_date"]))
 
         # r2386: a rotation priced on its own signal bar has no window yet, and
         # "both lists earned 0.00%" must not be printed as "the delay was free".

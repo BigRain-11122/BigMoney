@@ -2571,10 +2571,18 @@ def main() -> int:
         check("product: carry sleeve margin arm (selftest)", False, str(e))
     try:
         _r = _leg_memo([sys.executable, "scripts/idx_fut_carry_margin.py", "--check"], 180)
-        _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]
-        check("product: carry sleeve margin arm (which floor wins, re-derived)",
-              _r.returncode == 0 and "CHECK OK" in _tail,
-              f"exit={_r.returncode} | {_tail[:140]}")
+        _out = (_r.stdout or _r.stderr) or ""
+        _tail = (_out.strip().splitlines() or ["no output"])[-1]
+        if _r.returncode == 3 and "STALE" in _out:
+            # r2476: the face now names an aged bar in the chain's own vocabulary. A face
+            # that says "I was struck on an older close" is not a product defect -- the
+            # chain rebuilds it (r1850 contract) -- so this closes UNVERIFIED, not red.
+            check_unsettled("product: carry sleeve margin arm (which floor wins, re-derived)",
+                            ["idx_fut_carry_margin.json"], f"exit={_r.returncode} | {_tail[:120]}")
+        else:
+            check("product: carry sleeve margin arm (which floor wins, re-derived)",
+                  _r.returncode == 0 and "CHECK OK" in _tail,
+                  f"exit={_r.returncode} | {_tail[:140]}")
     except Exception as e:
         check("product: carry sleeve margin arm (which floor wins, re-derived)", False, str(e))
     # r2094/r2096: the always-on price face and the roll-day accounting face had no leg
@@ -10261,8 +10269,13 @@ def main() -> int:
         _genq = _pageq.get("generated_for_date")
         _sameq = bool(_genq and _barq and str(_genq)[:10] == str(_barq)[:10])
         if _lq.get("status") == "panel_current":
-            if _sameq and "今晚的收盘" not in _mdq:
-                _badq.append("the retirement heading never reaches the page")
+            # r2475: r1894 took the bare 今晚 out of the block's heading -- every day word on
+            # the page now carries the bar it priced (live_book_day_words read 22 undated lines
+            # out of the old shape). This leg kept asking for the retired spelling, so it went
+            # red on a page that was right; it asks for the heading the block actually emits.
+            if _sameq and "%s 的收盘，面板自己有了" % _barq not in _mdq:
+                _badq.append("the same-day closing section is missing (the heading names the "
+                             "bar it priced)")
             if not _sameq:
                 if "%s 的收盘" % _barq not in _mdq:
                     _badq.append("a page read after its bar must still print the closing section, "
