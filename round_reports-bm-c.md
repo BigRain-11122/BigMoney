@@ -6615,3 +6615,4 @@ egime_thermo Money02 面板不在本机诚实 no-op；daily_scorecard 接管 der
 - **下个里程碑（≤48h）**：把成本从「一格」推到「多格」——用量化到的实际成交价差给出 1/2/3 格成本梯，并在 CEO 页「这份书做不做」一节印出常数 vs 地板的同一行。
 
 2026-12-04 13:24 | 2462 | 生产复合书成本常数审计（10bp/边 vs 逐名报价栅格）：实测地板 3.53bp/边 → 常数保守 +0.84pp/年、CAGR 12.42% vs 11.48%；本书成交名字最高一格 7.77bp 无一超常数；控制腿双零（钩子==标量、常数==发布面 11.48%）| 证据: selftest 21/21、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0（50.8s）、nobond_vt check rc0、dualrun streak 39、attrition CLEAN、冒烟 1 红已重 derive rc0（全量未跑）| 下轮: 多格成本梯 + CEO 页接线 | 本地未达 origin commit 数=本轮 commit 后自证
+- **送达自证**：commit `8f88cea7ed` 已 push，`fetch` 后 `origin/main..HEAD`=**0**，`ls-tree origin/main` 可见 `scripts/etf_book_grid_floor.py` / `results/etf_book_grid_floor.json` / `qa/grid-floor-r2462.md` → **本地未达 origin commit 数=0**。S7 自愈：`register_loop_task` 幂等 no-op（pin=0，首火 13:30）；`register_watchdog_task` 重建成功但 **S4U 翻转仍「拒绝访问」**（既有提权 backlog，如实披露）；pre-commit / pre-push 爪本次均需重装（现已 LF 归一安装）。
