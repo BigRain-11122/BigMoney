@@ -6481,3 +6481,6 @@ egister_loop_task 幂等 no-op（pin=0，首火 09:15）；
 egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提权 backlog）；pre-commit / pre-push 两爪重装；attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）
 - 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 + QA 1 = 5（≤5 预算内；脚本与面属产品产出）
 - 未做（如实）：①链剩 445 腿未跑；②全量冒烟未重跑（~950s）；③三条新腿之外仍有孤儿面未过（未逐一普查）
+
+
+- **r2453 送达自证（09:2x）**：commit 7bf064129d 已推 origin/main（f45c4ee8c1..7bf064129d，9 件 / +416 −48）；push 后 fetch git rev-list --left-right --count origin/main...HEAD = **0/0**；git ls-tree origin/main 点名在位 Tools/s6_chain_bmc.py、scripts/capacity_caveat_drift_audit.py、scripts/etf_book_month_concentration.py、qa/orphan-face-chain-legs-r2453.md → **本地未达 origin commit 数=0**。附带：pre-commit 爪拦截了自写心跳的 GPU 面自相矛盾（r1413），改用 Tools/gpu_face.py apply 重写（30 键同源一探，audit findings=[]）后提交。
