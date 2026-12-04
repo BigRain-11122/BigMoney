@@ -6499,3 +6499,5 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 - 下个里程碑（≤48h）：给 `etf_weekday_overnight` 加 S6 check/run 腿；并把 top-200 分层按新 id 预注册成独立格（禁改本结论）。
 
 - **r2454 送达自证（09:3x）**：commit 80ae517140 已推 origin/main（61c95f793e..80ae517140，6 件 / +615 −49）；push 后 fetch `git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree origin/main` 点名在位 scripts/etf_weekday_overnight.py、results/etf_weekday_overnight.json、research/ETF-WEEKDAY-OVERNIGHT.md，`git show origin/main:results/etf_weekday_overnight.json` 印出 verdict=NO_EDGE → **本地未达 origin commit 数=0**。附带：pre-commit 爪拦截了自写心跳的 GPU 面自相矛盾（free_vram_mb/free_vram_gb 未随探针同步），按正法用 `python Tools/gpu_face.py apply` 重写 30 个 GPU 键后 audit 0 findings，再提交（未用 --no-verify）。
+
+- **S0.5 台账差集（09:3x）**：fleet/orders 全扫 120 件 vs 心跳 orders_ack 337 条，未回执差集仅 `O-20261023-2325-bm-a`（CEO 令「其余 MV 交机队重跑」）。判读=媒体/自媒体产线面、非量化本司面，且本机媒体产线当前正由另一宿主在跑（GPU 100% / ComfyUI 8188 在役），量化轮不接手；已入 orders_ack 如实认知，零执行。**D-19 决策水位（09:3x）**：`git -C K:\Fluxgroup\FluxGroup cat-file blob origin/main:docs/decisions.md` 原字节 250,586B / sha256 79e3083b… = state 自持水位一致 → 零新决策行，零动作（未走 PowerShell 字符串往返，r1911/r2048 口径）。
