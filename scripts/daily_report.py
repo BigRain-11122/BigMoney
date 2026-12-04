@@ -1883,6 +1883,12 @@ def render_md(rep):
             L.append("  - 为什么书上的「标准止损一次没触发」不能当免费通行证：那个数量的是"
                      "**书的高水位**，你的止损量的是**你的入场价**——晚入场的人比书更深，"
                      "规则会在书自己没触发的价位上把他打出去")
+            # r2452: a grid that prices rules is not advice about them.  The reader who
+            # came for "hold what" must not walk away thinking this face told him never
+            # to stop out -- entry price, tax and stomach are not on this table.
+            L.append("  - **这不是「别止损」的建议**：它量的是规则在这条冻结路径上的价钱，"
+                     "不是替你做决定——你的入场价、你的税、你的心理承受都不在这张表上；"
+                     "真要认亏离场，那是你自己规则的事，本面不给建议也不设线")
             L.append("  - 出处：`{}`｜cutoff {}｜generated {}".format(
                 hp.get("path"), hp.get("cutoff"), hp.get("generated")))
         env = eb.get("envelope") or {}
@@ -2397,6 +2403,11 @@ def selftest():
     assert "`stop12_never` 仍扣 " in _md_hp, "the pre-2020 worst rule was dropped"
     assert "书的高水位" in _md_hp and "你的入场价" in _md_hp, \
         "the report dropped the reason a 'never fired' backtest stop is not free"
+    # r2452: a grid that prices stop rules must say it is not advice about them.  The
+    # qualifier rides WITH the verdict, and an absent face prints no such advice at all
+    # (a face that could not be read must not tell the reader "don't stop out").
+    assert "这不是「别止损」的建议" in _md_hp, \
+        "the report priced stop rules without saying it is not advice to never stop out"
     # a missing face prints a reason -- and never a number about stop-losses
     _etf_book_face = lambda: dict(_eb_base, holder_patience={
         "present": False, "path": "results/etf_book_holder_patience.json",
@@ -2406,6 +2417,8 @@ def selftest():
         "an absent patience face was not labelled"
     assert "没有一条赚回来" not in _md_hp_absent, "an absent patience face printed a verdict"
     assert "-12.40pp" not in _md_hp_absent, "an absent patience face leaked a number"
+    assert "这不是「别止损」的建议" not in _md_hp_absent, \
+        "an absent patience face still gave advice about stopping out"
     # pre-2020 half missing: that question prints no number, and does not borrow the
     # post-2020 verdict for itself
     _etf_book_face = lambda: dict(_eb_base, holder_patience=dict(

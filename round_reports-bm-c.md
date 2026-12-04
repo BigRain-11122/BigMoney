@@ -6418,3 +6418,30 @@ StartBoundary `2026-12-04T09:25:00+08:00`、Interval `PT10M`。
 - S7：attrition guard 见下；计划任务核验以 `schtasks` 为准；本机 S4U 仍属既有提权 backlog（新任务 LogonType=InteractiveToken，窗口由 InvisibleRunner 隐藏）
 - 记账：轮报告 1 + state 1 + 心跳 1 = 3（≤5；脚本/qa/任务属产品产出）
 - 未做（如实）：①今日盘中首条 tick 未验（收到盘后前）；②`minute_feed` 同样 behind_1d（12-03）未处理；③链片剩 439 腿未跑
+
+## r2452 · 2026-12-04T08:20-08:4x · bm-c · 产品优先律
+
+**本轮实物**：`scripts/daily_report.py`（立场限定 + 一对自检腿）+ `docs/daily_report/REPORT-2026-12-04.md`（08:30:49 重生，第 205 行含限定句）+ `qa/daily-report-hold-qualifier-r2452.md` + 方法论卡 E-20261204-r2452
+
+**三行 CEO 面**
+- 当前活：让日报在给读者自己的止损规则逐条定价之后，明确写出这不是「别止损」的建议
+- 最近实物：`docs/daily_report/REPORT-2026-12-04.md`（25,266B，2026-12-04T08:30:49）
+- 下个里程碑：链片收口后给 `month_concentration` / `capacity_caveat_drift_audit` / `f_book_year_boundary` 三条新面接 S6 链腿（≤48h）
+
+**回答的问题**：日报把 20 条止损规则逐条定价（判词 `EVERY_RULE_IN_THE_GRID_COSTS`），读者会不会把它读成「所以别止损」？页内止损语言是否互相矛盾？
+
+**答案**：数据面早就干净——节内数字全部来自 `ceo_live_usage.holder_patience_face()` 单实现（r1911 同族），「止损不一定把坑填浅 / 清仓不回来 / 书的高水位 vs 你的入场价」三句同向，无矛盾。缺的只有一句**立场限定**：全页没有说明「这是定价，不是建议」。
+
+**改动**：present 分支在出处行之前加入「**这不是「别止损」的建议**：它量的是规则在这条冻结路径上的价钱…你的入场价、你的税、你的心理承受都不在这张表上；真要认亏离场，那是你自己规则的事，本面不给建议也不设线」；并加一对腿——present 必含该句、absent 必不含（缺面时不得给建议，r1282 成对守卫）。
+
+**验证**：`daily_report.py selftest` → **PASS**（含 r2350 patience legs + 本轮两条新腿）；`run` → `REPORT-2026-12-04.md/.json faces=5`；页面直读第 205 行命中限定句。
+
+- 冒烟：轮首 `smoke_reuse_probe` = **SMOKE_FINISHED**（833 腿 / 833 pass / 0 fail，06:55:25）→ 采信，未起第二张
+- S6 链：起跑时 `status` = IN_FLIGHT round=2451 done=18/457、无驱动进程（上窗片被杀）→ 本轮两片 `--max-legs=60` 各 **60/60 rc0**：round 2451 推进 18→78、round 2452 新片 60/457（`results/_r2451bmc_s6_chain.only-max-legs60.json`、`results/_r2452bmc_s6_chain.only-max-legs60.json`）；重腿含 scorecard 33.7s / idx_fut_carry_risk 48.0s / etf_book_idle_cash 49.6s
+- S0/S0.5：machine.json=bm-c；0 behind / 0 ahead；`fleet/orders` 最新 O-20261127-1735 已在 ack 内、**零未回执**；集团 `docs/decisions.md` 原生字节 250,586B / `79e3083b…` == 自持水位 → 零新决策；集团 `docs/orders.md` 水位变更（`d4b7304f…`→`fc2d85b3…`，121,003B）→ 逐行扫描 292-345：12-03 「以后只做金融、自媒体」方向定谳（本司=金融，合法，回执行）+ 11-27 T0 网络自愈（已在 ack）+ 11-08 BigMoney 双件（旧令已执行），**无新增涉本司指令**，水位键已更新
+- 竞争探针：`repo_write_contention` rc0 **CLEAN**（仅本宿主 pid 43040）→ 可动共享面
+- 孤儿面：起跑 =2（pid 60676 multiprocessing spawn / pid 70696 mv_loop.py，父死 CPU 停滞 12h）→ 本轮 `orphan_face_probe.py kill` **已收编击杀**，收尾 =0（ComfyUI :8188 驻留豁免）
+- 算力水位：`py_watermark` 判语在链首腿同批采样（py 低但池 0 open / 0 ready / 串行链在飞 = 合法低 CPU 面）
+- S7：`register_loop_task` 幂等 no-op（pin=0，首火 08:40）；`register_watchdog_task` 重注册成功但 **S4U XML 翻面仍「拒绝访问」**＝既有提权 backlog；pre-commit / pre-push 两爪重装（LF 归一）；attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）
+- 记账：轮报告 1 + state 1 + 心跳 1 + 方法论卡 1 + QA 1 = 5（≤5 预算内；脚本/报告面属产品产出）
+- 未做（如实）：①链剩 397 腿未跑（本轮 195 腿 rc0 = 18 收尾 + 60 + 60 + dualrun 等首腿）；②三条新面仍未接链腿（`month_concentration` / `capacity_caveat_drift_audit` / `f_book_year_boundary`，链片在飞不动 LEGS）；③全量冒烟未重跑（链片/采集器在飞会让面代差红，按 r2437 判例）

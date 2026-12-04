@@ -1,9 +1,9 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "下个里程碑": "链片 r2444 收口后复跑该腿确认转绿，并把同类「进度句进入逐字节核心」的面扫一遍（≤48h）",
-  "当前活": "把一条连续多轮红的链腿判清楚并治好：不是数算错，是采集器还在写同一根 bar 时那句进度文案必然变化，被判成 CHECK_DRIFT",
-  "最近实物": "scripts/divlowvol_live_track.py（selftest 40/40） + qa/divlowvol-live-track-filling-drift-r2450.md（2026-12-04T08:07:32+08:00）"
+  "下个里程碑": "链片收口后给 month_concentration / capacity_caveat_drift_audit / f_book_year_boundary 接 S6 链腿（≤48h）",
+  "当前活": "让日报在给读者自己的止损规则逐条定价之后，明确写出这不是「别止损」的建议",
+  "最近实物": "docs/daily_report/REPORT-2026-12-04.md（第 205 行含立场限定句）@2026-12-04T08:30:49+08:00"
  },
  "active_lane": "engineering: wide ETF panel -> book chain -> CEO page freshness",
  "activity": "r2450 divlowvol live-track filling drift",
@@ -532,7 +532,7 @@
  "last_push": "cbdceca96b",
  "last_push_at": "2026-11-30T03:55:01+08:00",
  "last_pushed": true,
- "last_round": "r2450",
+ "last_round": "r2452",
  "last_round_at": "2026-12-03T19:09:25+08:00",
  "last_round_at_legacy": "2026-10-19T15:34:21+08:00",
  "last_round_closed": 1941,
@@ -581,7 +581,7 @@
  "next_action": "the audit proves the board file cannot date its own rows; next is to make the premium face take its denominator only from a source that prints a date (sina fu_ field 7), and to print 'cross-date, no money' for rows whose dated source is not the session - the rule r2211 already applies to one leg, generalised to the whole board",
  "next_milestone": "(a) 上游 channels() 去重 + n_independent 印进逐季表（≤48h，需无竞争窗）；(b) 本面接 S6 链 + 两条冒烟腿（≤48h）",
  "next_pick": {
-  "candidate": "mirror the same限定 sentence into docs/daily_report / scripts/daily_report.py's 怎么拿 section, and check that the daily paper's own stop-loss language does not contradict it",
+  "candidate": "(a) 链片收口后接三条新面链腿（month_concentration / capacity_caveat_drift_audit / f_book_year_boundary）；(b) CEO 页 ⑩d 是否也需要同一句立场限定（同一测量、另一张纸）；(c) minute_feed 与 marks 的 behind_1d 待收盘后复核",
   "status": "open"
  },
  "next_pointer": "补 work bank 供货（新卡须过 bench_power 预判且不重复已答卡）；S6 尾段用 Tools/s6_chain_resume.py 分批推进；全量冒烟待跑",
@@ -1759,7 +1759,7 @@
  "recent_artifact": "results/paired_book_ticket.json (bar 2026-11-26, selftest 19/19) + qa/paired-book-ticket-r2174.md",
  "repo_contention": "rc=3 CONTENTION peer interactive pid=76004 alive (21:35 start, 21:53 writing research/ETF_BOOK_*.md); S6 chain pid 59588 at 354/446 legs -> new-files-only round",
  "report_sweep_r2209": "The r2208 row was one instance, not the defect: a file-wide sweep of round_reports-bm-c.md found 13 table rows with literal %s/%d slots (8 of them heads), 55 double-percent escapes, and 7 rows that had also lost their leading pipe. Repaired mechanically without inventing values: lost timestamp -> '(ts-lost · 行由 <sha> 落盘)' with the sha from git blame HEAD (working-tree blame returns 0000000), lost round -> '(round-lost)' (line 1905 names the bracketing rounds r1682/r1683b instead of guessing 1683), other slots -> '(值丢失)', '%%' -> '%'. Final check: zero placeholders in the file. 8 scripts results/_r2209bmc_fix_*.py, all committed.",
- "round": 2440,
+ "round": 2452,
  "round_1685_next": "next (P0): the second P1 candidate from the same order -- moneyflow/LHB IC reference batch (20 min, lane already claimed and parked on a source-blocked panel). Second: the basis face now needs the two things it explicitly did not do -- roll slippage + margin occupancy, and monthly vs quarterly roll -- before anyone sizes a position on it; and the discount-width timing test (basis percentile vs next 20d carry) is the cheapest way to turn a static premium into a rule.",
  "round_1685_note": "PRODUCT. O-20261114-2325 section 3 P1 named two candidates; the first (index-futures basis) was still PARTIAL because nobody had started it. Started and closed the kill test in one pass. The premium is real and decision-sized: net carry (futures carry minus the ETF that would otherwise be held) is IC +4.16%/yr and IM +6.00%/yr against the frozen 3.0% bar, IF +0.80 and IH +1.74 fail it -- OPEN. The number a reader must not miss is that the discount died in 2021-2024 (IC -3.19%/yr in 2024) and came back in 2025-2026 (IC +11.0/+9.4, IM +14.4/+11.7): the nine-year median blends a dead era with a live one, so both are printed. Data bias handled first: sina's main-continuous series is raw, so a roll is a price step a holder never eats; rolls are detected as a basis step 8x the median step and excluded, the gap reported separately. Index panel fetched and cached (4 indices, 2017-01-17..2026-11-13). One self-exposure: C3 was written as |ETF-index|<=1%/yr assuming a one-for-one tracker; this repo's own panel says the funds accrue +1.77/+0.88/+2.96%/yr of dividends the price index does not, so the ruler was revised to a dividend band plus net-of-drift carry and the original is preserved in verdict.criteria_revision -- read under the original ruler the face goes back to KILL. Selftest 9/9, pushed a3a7d8dace.",
  "round_1686_next": "next (P0): the order named moneyflow/LHB IC reference batch as the second P1 candidate and it stays claimed; the panel was source-blocked, so check the collector self-heal before starting. Second: if the basis line is kept alive, the only untried axis is roll timing (monthly vs quarterly) and the discount-width timing test (basis percentile vs next 20d carry) -- both change the notional percentage, neither changes the dilution that kills the money face at 8% vol.",
@@ -2042,7 +2042,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2451,
+ "round_no": 2452,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2868,7 +2868,7 @@
  "updated_at": "2026-12-02T21:23:52+08:00",
  "updated_by": "session r2330 (product, contention window)",
  "vcpu": 32,
- "verdict": "healthy",
+ "verdict": "DailyHoldQualifierPrinted",
  "verify": "etf_book_return_regime selftest 25/25（新增 L21-L25 五腿：指针移动=STALE / 面板前进=STALE / 记 NOT_EVALUATED 但现已可评=STALE / 同输入真分歧=CHECK FAILED 且不带 STALE 字样 / 同输入同一票=holds）；run 48.6s → identity rebuilt 0.1189 vs published 0.1189 matched=True；check rc0；S6 --only 2/2 rc0；chain_writer_audit --check rc0",
  "verify_args": "the suite calls legs as `--selftest`/`--check`; the new face accepted only bare words and returned rc2 usage. main() now lstrips dashes -- same defect class as a leg that never ran because its flag spelling differed.",
  "verify_audit": "event_exec_gate.py audit rc0: protocol_seats 252, protocol_seats_subject_confirmed 252, seat_shapes_reported_as_trading 0 -- every published number identical to the pre-change face (the change moved no result)",
@@ -2974,7 +2974,7 @@
  "watchdog_s4u_r2028": "& Tools/register_watchdog_task.ps1 幂等但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 任务留在默认 principal，首次触发 11/24 05:46；此为 LogonType 回归面（承 10-15 BM 仓判例），入 task-s4u-backlog 候提权转换，本轮未手改任务",
  "watchdog_s4u_r2041": "& Tools/register_watchdog_task.ps1 重注册成功但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 留在默认 principal，入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op（下次 10:30）",
  "watchdog_s4u_r2044": "& Tools/register_watchdog_task.ps1 幂等重注册成功但 S4U XML 翻转仍被拒（拒绝访问=需管理员）-> 留在默认 principal（首触发 11/24 11:54），入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op",
- "watermark": "red=false lane=healthy (py 3.5% 串行链片在飞)",
+ "watermark": "red=false lane=healthy (195 legs rc0 this round)",
  "watermark_note": "r2397: decisions.md origin raw-blob 250,586B sha 79e3083b85c1 == watermark -> zero new decision rows; orders.md 119,454B sha d4b7304f0461 == watermark -> zero new rows",
  "watermark_note_r2197": "watermark red=false lane=healthy (results/watermark_red.json 01:31:03); group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/orders 119 files vs heartbeat orders_ack 337 -> the only unacked are the pre-2026-10-26 lane broadcasts (r2066 precedent); fleet/inbox empty; board open=0 claimed=47 -> nothing claimable",
  "watermark_note_r2198": "watermark red=false lane=healthy; group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/inbox empty; board open=0",

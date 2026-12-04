@@ -1,6 +1,6 @@
 {
  "report_date": "2026-12-04",
- "generated_at": "2026-12-04 04:00:56",
+ "generated_at": "2026-12-04 08:30:47",
  "combat": {
   "paper_summary": {
    "traders": 6,
@@ -294,22 +294,22 @@
   "md_link": "../live_usage/LIVE-2026-12-04.md"
  },
  "rd": {
-  "commits_24h": 75,
-  "result_jsons_landed_24h": 309,
+  "commits_24h": 78,
+  "result_jsons_landed_24h": 302,
   "digests_landed_24h": 0,
-  "prereg_md_touched_24h": 118,
+  "prereg_md_touched_24h": 116,
   "compute_audit_latest": {
-   "ts": "2026-12-04 04:00:29",
-   "py_cpu_pct": 0.8,
+   "ts": "2026-12-04 08:24:36",
+   "py_cpu_pct": 0.0,
    "flags": [
     "pool_starvation",
     "supply_floor"
    ],
    "verdict": "FLAG:pool_starvation,supply_floor"
   },
-  "watermark_verdict": "insufficient_history",
+  "watermark_verdict": "py_low_with_work_cands",
   "pool_keys_n": 6,
-  "batch_in_flight": false
+  "batch_in_flight": true
  },
  "decisions_tail": [
   "- 2026-09-26 09:32 · T-74 市场时钟组合=六层既有件集成（v3 政体×热度复合×三军名册×选股面×仓位帽），零新策略族 · 理由=O-0932 CEO 令+反重复铁律（收敛声明入票） · 指针=research/MARKET_CLOCK_COMBO.md s0 v1.0",
@@ -652,10 +652,10 @@
   "total_state_tokens_est": 15889,
   "total_report_tokens_est": 2435359,
   "delta_vs_prev": {
-   "prev_generated": "2026-12-02 21:34:28",
+   "prev_generated": "2026-12-03 13:41:01",
    "state_tokens_growth": 0,
    "report_tokens_growth": 0,
-   "mandate_growth": 176
+   "mandate_growth": 0
   },
   "method": {
    "bpe_proxy": 3.5,
@@ -829,29 +829,13 @@
     "supply_why": null
    },
    "bm-c": {
-    "latest_ts": "2026-12-04 04:00:29",
-    "py_pct": 0.8,
-    "cpu_pct": 57.0,
+    "latest_ts": "2026-12-04 08:24:36",
+    "py_pct": 0.0,
+    "cpu_pct": 76.0,
     "ready": 0,
-    "streak_min": 628.5,
+    "streak_min": 892.6,
     "verdict": "FLAG:pool_starvation,supply_floor",
     "py_series_tail": [
-     [
-      "14:45",
-      1.9
-     ],
-     [
-      "14:48",
-      0.2
-     ],
-     [
-      "16:07",
-      0.2
-     ],
-     [
-      "16:13",
-      87.1
-     ],
      [
       "17:32",
       5.5
@@ -883,13 +867,29 @@
      [
       "04:00",
       0.8
+     ],
+     [
+      "04:26",
+      1.4
+     ],
+     [
+      "05:27",
+      0.1
+     ],
+     [
+      "08:13",
+      0.6
+     ],
+     [
+      "08:24",
+      0.0
      ]
     ],
-    "today_samples": 3,
+    "today_samples": 7,
     "today_floor_ok": 0,
     "today_sla_flags": 0,
     "today_supply_gap_flags": 0,
-    "own_samples": 195,
+    "own_samples": 196,
     "unattributed_samples": 0,
     "latest_attributed": true,
     "lane_machine": "bm-c",
@@ -1039,7 +1039,7 @@
      "readable": true,
      "window_min": 60.0,
      "audit_batches": 0,
-     "audit_ts": "2026-12-04 04:00:29"
+     "audit_ts": "2026-12-04 08:24:36"
     }
    }
   },
@@ -1868,7 +1868,7 @@
  },
  "lane_authority": {
   "present": true,
-  "as_of": "2026-12-04T03:47:32",
+  "as_of": "2026-12-04T08:24:53",
   "verdict": "attention",
   "observer": "bm-c",
   "sentence": "以本机 bm-c 的盘为基准：15 条在役车道的数字全都落在本机盘上，其中 15 条有署名可核实。",
@@ -1888,24 +1888,24 @@
   "labels": {
    "moneyflow": "宿主自己写的封套",
    "sina_mf": "宿主自己写的封套",
-   "ah_panel": "宿主本机副本",
-   "astock_daily": "申报接管",
    "marks": "申报接管",
    "minute_feed": "宿主本机副本",
-   "repo": "申报接管",
-   "ths_panel": "宿主自己写的封套",
+   "ah_panel": "宿主本机副本",
+   "astock_daily": "申报接管",
    "cb_panel": "宿主本机副本",
    "etf_panel": "宿主自己写的封套",
    "futures": "申报接管",
    "heat": "申报接管",
    "lhb": "申报接管",
    "lhb_inst": "宿主自己写的封套",
+   "repo": "申报接管",
+   "ths_panel": "宿主自己写的封套",
    "zt_pool": "宿主本机副本"
   }
  },
  "lane_window": {
   "present": true,
-  "as_of": "2026-12-04T03:47:32",
+  "as_of": "2026-12-04T08:24:53",
   "n": 2,
   "windows": [
    {
@@ -1937,13 +1937,13 @@
  "lane_silence": {
   "present": true,
   "machine": "bm-c",
-  "verdict": "OPEN_SILENCE",
+  "verdict": "SILENT_GAP",
   "threshold_min": 90,
   "window_days": 3,
-  "median_gap_min": 22.0,
-  "rounds_in_window": 54,
-  "rounds_in_ledger": 1678,
-  "gaps_over_threshold_count": 5,
+  "median_gap_min": 23.0,
+  "rounds_in_window": 56,
+  "rounds_in_ledger": 1680,
+  "gaps_over_threshold_count": 7,
   "longest_silence": {
    "from": "2026-12-03T04:37",
    "gap_high_min": 772.0,
@@ -1954,12 +1954,12 @@
    "unexplained_low_min": 772.0
   },
   "open_gap": {
-   "gap_high_min": 141.6,
-   "gap_low_min": 141.6,
+   "gap_high_min": 84.9,
+   "gap_low_min": 75.9,
    "quiet_window_min": 0.0,
-   "since": "2026-12-04T01:26",
-   "unexplained_high_min": 141.6,
-   "unexplained_low_min": 141.6
+   "since": "2026-12-04T07:00",
+   "unexplained_high_min": 84.9,
+   "unexplained_low_min": 75.9
   },
   "gaps_over_threshold": [
    {
@@ -2006,11 +2006,29 @@
     "to": "2026-12-04T00:26",
     "unexplained_high_min": 99.0,
     "unexplained_low_min": 99.0
+   },
+   {
+    "from": "2026-12-04T01:26",
+    "gap_high_min": 245.0,
+    "gap_low_min": 245.0,
+    "quiet_window_min": 0.0,
+    "to": "2026-12-04T05:31",
+    "unexplained_high_min": 245.0,
+    "unexplained_low_min": 245.0
+   },
+   {
+    "from": "2026-12-04T05:31",
+    "gap_high_min": 98.0,
+    "gap_low_min": 89.0,
+    "quiet_window_min": 0.0,
+    "to": "2026-12-04T07:00",
+    "unexplained_high_min": 98.0,
+    "unexplained_low_min": 89.0
    }
   ],
   "evidence_cutoff": "2026-12-04",
-  "generated": "2026-12-04T03:47:35",
-  "silence_verdict": "OPEN_SILENCE",
+  "generated": "2026-12-04T08:24:55",
+  "silence_verdict": "SILENT_GAP",
   "lane_tasks": {
    "absent": [],
    "disabled": [],
@@ -2030,7 +2048,7 @@
    "verdict": "LANE_ENABLED",
    "why": "every probeable lane task is switched on; the silence (if any) is not a switch"
   },
-  "sentence": "bm-c：窗内 54 轮 / 3 天，相邻间隔中位数 22.0 分钟，超过 90 分钟且无解释的空档 5 处；最长静默 2026-12-03T04:37 → 2026-12-03T17:29（772.0–772.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-04T01:26 起（未解释 141.6–141.6 分钟）。"
+  "sentence": "bm-c：窗内 56 轮 / 3 天，相邻间隔中位数 23.0 分钟，超过 90 分钟且无解释的空档 7 处；最长静默 2026-12-03T04:37 → 2026-12-03T17:29（772.0–772.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-04T07:00 起（未解释 75.9–84.9 分钟）。"
  },
  "cap_vs_book": {
   "status": "ok",
@@ -2089,8 +2107,8 @@
   "forward": {
    "bars": 30,
    "inception": "2026-10-23",
-   "nav": 0.997453906,
-   "since_inception_pct": -0.2546,
+   "nav": 0.9974524061,
+   "since_inception_pct": -0.2548,
    "as_of": "2026-12-03",
    "book_bar": "2026-11-11",
    "book_n_hold": 12,
@@ -2099,9 +2117,9 @@
   },
   "vs_basket": {
    "bar": "2026-12-03",
-   "book_nav": 0.997453906,
+   "book_nav": 0.9974524061,
    "basket_nav": 0.969796789,
-   "excess_pp": 2.8518,
+   "excess_pp": 2.8517,
    "basket": {
     "518880": "gold ETF",
     "513100": "Nasdaq-100 QDII ETF",
@@ -2129,7 +2147,7 @@
      "in-window measured alpha (single arm)": {
       "file": "results/etf_book_spanning.json",
       "field": "arms.book.full.alpha_annual",
-      "edge_pp_per_year": 6.08
+      "edge_pp_per_year": 6.07
      }
     }
    }
