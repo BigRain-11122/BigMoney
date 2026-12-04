@@ -6652,3 +6652,25 @@ egime_thermo Money02 面板不在本机诚实 no-op；daily_scorecard 接管 der
 - **下个里程碑（≤48h）**：干净窗把本面接进链 + 印到 CEO 页；并把「逐年 × 深度」合成一张二维读数（每年在 k=1/2/3 下的成本占毛利）。
 
 2026-12-04 15:20 | 2465 | 生产书成本按决策年拆开：毛利 +12.93% → 净利 +11.48%、成本 8.98 pp（1.30 pp/年）；占当年毛利 2.9%（2025）→53.6%（2026 未满年），2022/2023 为 27.3%/24.4% → COST_EATS_HALF_A_YEAR | 证据: selftest 18 腿、check rc0、C1 max|Δ|=0、跨年 0 笔、C4' 带内 7/7；同窗修 GPU 双采样病根（heartbeat_write selftest 22/22、gpu_face 54/54、staged 闸 findings[] rc0）| attrition CLEAN、dualrun streak 40、冒烟采信 peer（唯一红已复跑 rc0）、集团 decisions 水位不变 | 未接链/未印 CEO 页（peer 占共享面，如实）| 下轮: 干净窗接链 + CEO 页 + 逐年×深度二维 | 本地未达 origin commit 数=本轮 commit 后自证
+
+## r2467 — 2026-12-04T16:55+08:00 bm-c
+
+> 水位：绿（py 4.2%/cpu 52%·本地批 astock_daily 在跑·insufficient_history）；**竞争探针 rc3 CONTENTION**（peer pid 6012 同树在写 98 个共享面 → 本轮只落新增文件面、共享面零改动；证据 `results/_repo_write_contention.bm-c.json`）；孤儿面 **1**（pid 59588＝media 域 h3_i2v 批，父活但 CPU 停滞，跨域不擅杀）。
+
+- **当前活**：把 r2465 的「逐年成本」和 r2462/r2463 的「成交量要走几格」两张面**交叉成一张矩阵**——每年一行、每档 k 一列，回答「毛利薄的那一年，多走一格会不会把那一年做成亏损」。
+- **最近实物**：`scripts/etf_book_cost_depth_year.py`（run/check/selftest 26 腿）+ `results/etf_book_cost_depth_year.json`（cutoff 2026-12-04·7 年×3 档=21 格）+ `research/ETF-BOOK-COST-DEPTH-YEAR.md`（读数块由面渲染）+ `research/PREREG-20261204-ETF-BOOK-COST-DEPTH-YEAR.md`（先冻结 §1–§6，跑后 §8 披露）+ `qa/cost-depth-year-r2467.md`。
+- **判决 `DEPTH_EATS_HALF_A_YEAR`，但真正的一句话是「深度在 k≤3 内不杀年，只把薄年吃到几乎没有余量」**：
+  - 全窗毛利 CAGR **+12.93%**；k=1 **+12.42%** / k=2 **+11.69%** / k=3 **+10.96%**（与 r2462/r2463 的 12.42/11.68/10.96 逐位一致），成本 **0.46/1.12/1.77 pp/年**，Sharpe 1.213/1.149/1.083，回撤 -10.1/-10.3/-10.4%。
+  - **没有哪一年被深度做成亏损**（k=1/2/3 全部年份净利为正）——所以不触发 `DEPTH_TURNS_THIN_YEAR_NEGATIVE`。
+  - 最紧的一格＝**2026（未满年）k=3**：成本 2.22 pp 对毛利 +2.55%，占 **86.9%**，净利只剩 **+0.30%**；同年台阶 k=1 21.6% → k=2 54.2% → k=3 86.9%，**每加一格多吃 32–33 pp 的当年毛利**。
+  - 另两个弱年：2023 k=3 占 37.3%、2022 k=3 占 33.6%；好年 2025（毛利 +44.97%）k=3 只占 3.5%。r2465 那条「53.6%」正好落在 k=2 与 k=3 之间——与「常数 10bp ≈ 2.28 格」的换算互证。
+- **控制腿**：C1 钩子复现常数路径 max|Δ|=**0.0**；C1' k=1 == r2462 一格规则（恒等式）；C2 归集完备 84 笔×3 档、gap ≤1.4e-17、无未定价成交；C3 深度单调 0 违规；C4 算术带 0 越界（最高只比上界高 0.0213 pp）；**C5 实测三档是同一条成交路径（path_divergence=0.0000 pp）**——成本只改 NAV 水平不改选股权重，所以 r2462/r2463 的阶梯比较确实路径对齐。
+- **工程自捕（两枚，写进预注册 §8）**：① 首跑直接 `REFUSED`——2022 年 k=1 比值 1.0398 对上界 1.0396 超 0.0002：上界量的是**零成本路径**的毛利，而深度档不是同一条净值路径，于是给带加 0.05 pp 路径漂移余量，并钉 selftest 两侧（0.0002 放行 / 50 pp 错年拦截）——判据实质未放宽。② C5 首版取 `record["tick"]`（原始价格 tick，不是 bp），三档重构成本全错成 0.9 pp，靠 `tick_bp_from_side(side_bp_k1)` 改回才归零——**同一字段名在不同层是不同单位**。
+- **验收**：`selftest 26/26 PASS`、`check` **rc0**（面+页逐字重 derive）；跨面恒等：同一 cutoff（12-03）时与 `etf_book_grid_ladder` Δ=**-0.002/-0.005/-0.007 pp**，本面跑到 12-04 后 `cross_face_ladder.matched=false` 如实标注（面板推进≠面分歧）。
+- **S0/S0.5**：machine=bm-c；集团 `docs/decisions.md` 水位 **79e3083b…/250,586B 字节级未变**（`git cat-file blob` 直落，未走 PS 字符串往返）→ 零新决策；`fleet/orders` **119 件 / ack 350 → unacked=[]**（124 条 stale 注记＝他机域或已 superseded）。
+- **S1**：`SMOKE_FINISHED 835 腿 / 834 PASS / 1 FAIL`（`etf_book_day_delta`，r2465 14:41 已重 derive 并 rc0）——采信摘要，未起第二张（peer 在同树）。
+- **S6**：按同树多宿主律**未跑链**（`Tools/s6_chain_bmc.py` 与 `scripts/etf_book_ceo_page.py` 均在 peer 未提交改动中）；`py_watermark probe` 正常；`attrition_ledger_guard` **CLEAN**（4 账本，3 处历史缩行 healed）。
+- **S7**：`register_loop_task` 幂等 no-op（pin=0，首火 16:50）；`register_watchdog_task` **S4U 翻转仍被拒（需提权）→ 任务留在默认 principal，如实记回归面**；pre-commit / pre-push 两爪与正本逐字一致（无需重装）。
+- **未做（如实）**：① 未接进 `Tools/s6_chain_bmc.py`、未登记 smoke 腿（两者都是共享面，peer 在写）；② 未印到 CEO 页「这份书做不做」节（`etf_book_ceo_page.py` 同上）；③ 12-04 那根 bar 是本窗期间才补齐的（前一次 `run` cutoff 12-03），所以与兄弟面差一根 bar 属正常推进。
+- **下个里程碑（≤48h）**：干净窗把这张矩阵接进链并印到 CEO 页「这份书做不做」一节（承 r2463/r2465 未做项），并把「每格多吃多少 pp 当年毛利」写成面内可复算的一列。
+2026-12-04 16:58 | 2467 | 成本矩阵补上第二个轴：每年 × 每档 k，薄年被深度吃到几乎没有余量——毛利 +12.93%，k=1/2/3 成本 0.46/1.12/1.77 pp/年、CAGR 12.42/11.69/10.96%（与 r2462/r2463 逐位一致）；**k≤3 内没有一年被做成亏损**，但 2026 未满年 k=3 吃掉 86.9% 毛利、净利只剩 +0.30%（同年 k=1 21.6%→k=2 54.2%→k=3 86.9%，每加一格多吃 32–33 pp）；2023/2022 在 k=3 为 37.3%/33.6%，2025 只 3.5% → DEPTH_EATS_HALF_A_YEAR | 证据: selftest 26 腿、check rc0、C1 max\|Δ\|=0.0、归集完备 84×3 档、C3 0 违规、C4 0 越界（带宽余量 0.0213 pp）、C5 路径漂移 0.0000 pp；同 cutoff 跨面 Δ=-0.002/-0.005/-0.007 pp | 竞争探针 rc3（peer pid 6012 写 98 个共享面）→ 只落新增文件面·S6 链未跑·CEO 页未印·smoke 腿未登记（如实）·冒烟采信 peer 摘要·attrition CLEAN·集团 decisions 水位不变·订单 unacked=0 | 坑律自捕两枚：带的上界量的是零成本路径毛利（深度档非同路径，加 0.05 pp 余量并双侧钉 selftest）、record["tick"] 是价格 tick 不是 bp（C5 首版全错成 0.9 pp）| 下轮: 干净窗接链 + 印 CEO 页 + 「每格多吃 pp」成面内可复算列 | 本地未达 origin commit 数=0（push 后 fetch+rev-list 自证）
