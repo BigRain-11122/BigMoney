@@ -6701,3 +6701,5 @@ egister_watchdog_task **S4U 翻转仍被拒（需提权）→ 留默认 principa
 - **未做（如实）**：① live_book_section_bars 的 behind 11 节未修（既有 red，修法需要各自的写者跟上，不是本面的事）；② 未新增 smoke 腿登记（smoke_test.py 共享面，本轮未改）；③ 全量冒烟未跑（peer 在同树）。
 - **下个里程碑（≤48h）**：把 CEO 页 behind 11 节的定日收敛（先 width_fit 的 11-11 与 live_quote 的写者面），让页回到单日读数。
 2026-12-04 17:2x | 2468 | 「每格多吃」从散文变成面内可复算列：2026 未满年 k1→2 +32.6 / k2→3 +32.6 pp（r2467 散文 32–33 pp 互证）、2023 +13.9、2022 +12.3、2025 +1.3；判词 DEPTH_EATS_HALF_A_YEAR 未动，k≤3 无年份翻负，2026 k=3 占毛利 86.9% 净利剩 +0.30% | 证据: 面 selftest 32/32、run rc0、链 selftest 19/19、新腿 --only 59.9s rc0、CEO 页 489/489、rebuild 写入定价日页含新节、预注册 §9 追加、qa/cost-depth-year-r2468.md | 竞争探针 rc0 PEER_IDLE_ALIVE、attrition CLEAN、订单 unacked=0、决策水位 79e3083b 未变、孤儿面 1（media 域跨域不擅杀）| 页审计仍 PAGE_MIXES_BARS（behind 11 节既有、本轮未修；本面进 ahead_keys 并印「两者不要相减」）| 下轮: 收敛 CEO 页 behind 11 节定日（先 width_fit 11-11）| 本地未达 origin commit 数=本轮 commit 后自证
+
+- **送达自证（r2468 收尾）**：commit fa5e48640 push rc0（9047f10751..ffa5e48640）；fetch 后 origin/main...HEAD = 0 0；git ls-tree origin/main 含 scripts/etf_book_cost_depth_year.py 与 qa/cost-depth-year-r2468.md → **本地未达 origin commit 数=0**。
