@@ -6380,3 +6380,41 @@ esults/_smoke_r2445_bmc.out.txt）。途中红 1 条：tf_book_supply_gate_deci
 - S7：attrition guard **CLEAN**（4 账本、3 处历史缩行 healed）；计划任务与两爪为上轮幂等态（未重复重注册；S4U 仍属既有提权 backlog）
 - 记账：轮报告 1 + state 1 + 心跳 1 = 3（≤5 预算内；脚本/QA 属产品产出）
 - 未做（如实）：①链片 r2444 收口前的 journal 仍会显示该 resident_red；②全量冒烟未重跑（共享面 + 链在飞，按 r2437 判例不跑；改后 selftest 实跑绿）；③同类「进度句进入逐字节核心」的其他面未扫（下一窗）
+
+
+## r2451 · 2026-12-04T08:10-08:3x · bm-c · 产品优先律
+
+**本轮实物**：`Tools/register_intraday_marks_task.ps1`(-Takeover) + 计划任务 `Bigmoney-IntradayMarks`（今日 09:25 首火）+ `qa/marks-takeover-r2451.md`
+
+**三行 CEO 面**
+- 当前活：把唯一一条**丢了就永不可重建**的数据车道接上采集——盘中 marks
+- 最近实物：`Bigmoney-IntradayMarks` 任务已注册（takeover 模式，2026-12-04 08:2x）
+- 下个里程碑：今日 15:00 收盘后 `--coverage` 复核 2026-12-04 行是否出现（≤48h）
+
+**回答的问题**：盘中证据车道还活着吗？
+
+**答案：没有，而且每天在烂。** `--coverage` 读数 **6/15 个交易日**在位，最近 15 个交易日丢 9 天
+（11-13/11-16/11-17/11-23/11-24/11-25/11-27/12-01/12-03）。属主 bm-b 心跳停在 `2026-10-30`（835.5h）。
+这条车道的 `loss_mode` 写明：盘中 tick 缺一天就是缺一天，任何机器都重建不出来——所以每个没有
+采集的交易日都是一次永久损失，而不是「落后一天」。
+
+**修法**：脚本的 takeover 门本来就有（非属主机 + 属主心跳停跳才放行，且把 takeover 戳进每条 mark 行），
+缺的是**没有人按时调它**。注册脚本新增 `-Takeover` 开关（默认关，bm-b 原注册不变），
+在 bm-c 以 takeover 模式注册 `Bigmoney-IntradayMarks`：工作日 09:25 起每 10 分钟至 15:10，
+动作 = `wscript //B InvisibleRunner.vbs python.exe update_intraday_marks.py --takeover`（零窗）。
+
+**验收**：`--takeover` 实弹 rc=0（窗口外合法 no-op）；`schtasks /xml` 确认 Arguments 含 `--takeover`、
+StartBoundary `2026-12-04T09:25:00+08:00`、Interval `PT10M`。
+
+- 冒烟：轮首 `smoke_reuse_probe` = SMOKE_FINISHED（833 腿 / 833 pass / 0 fail，06:55:25）→ 采信，未起第二张
+- S6 链：上一片段 `INTERRUPTED`（1744 轮片被杀，done=175/457，最近一腿 2.5min 前、无驱动进程）→
+  本轮起 `--round=2451 --all --max-legs=18` = **18/18 rc0**（`results/_r2451bmc_s6_chain.only-max-legs18.json`）；
+  链续跑工具因无 round 2451 的 chain_start 拒跑（rc3），下轮可走 `s6_chain_resume.py run --round 2451`
+- S0/S0.5：machine.json=bm-c；0 behind / 0 ahead（HEAD 3bca39a9a6）；`fleet/orders` 119 件 vs ack → **零未回执**；
+  集团 decisions 250,586B / `79e3083b…` == 自持水位 → 零新决策零动作；fleet/inbox 空
+- 竞争探针：`repo_write_contention` rc0 **CLEAN**（单宿主 pid=38260）→ 可动共享面
+- 孤儿面：**孤儿面=2**（pid 60676 multiprocessing spawn / pid 70696 mv_loop.py，父死+CPU 停滞 ~715/734min，非本司面，只读未击杀）；resident_server=1（ComfyUI :8188 监听豁免）
+- 数据链旁证（本轮 18 腿产出）：`data_lane_freshness` verdict=attention（retired 1=options 按 O-20261009-1105 关面、behind_1d 2=marks/minute_feed）；`lane_silence` 记 05:31→07:00 gap 89.0..98.0min 未解释（与链片被杀同窗）
+- S7：attrition guard 见下；计划任务核验以 `schtasks` 为准；本机 S4U 仍属既有提权 backlog（新任务 LogonType=InteractiveToken，窗口由 InvisibleRunner 隐藏）
+- 记账：轮报告 1 + state 1 + 心跳 1 = 3（≤5；脚本/qa/任务属产品产出）
+- 未做（如实）：①今日盘中首条 tick 未验（收到盘后前）；②`minute_feed` 同样 behind_1d（12-03）未处理；③链片剩 439 腿未跑
