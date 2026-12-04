@@ -1,0 +1,82 @@
+{
+ "artifact": "etf_top200_overnight_cost_leg",
+ "machine": "bm-c",
+ "generated": "2026-12-04T11:25:32",
+ "evidence_cutoff": "2026-12-03",
+ "prereg": {
+  "path": "research/PREREG-20261204-ETF-TOP200-OVERNIGHT-COST.md",
+  "sha256": "6a62afc6e30e8c50aa281aea55658156bdb0fcd1ae2f0e37577178360fedc2c8",
+  "mtime": "2026-12-04T11:23:38"
+ },
+ "parent_face": {
+  "path": "results/etf_top200_overnight_cell.json",
+  "verdict": "NO_EDGE",
+  "mean_bp": -8.3788,
+  "t": -2.682,
+  "assumed_cost_bp": 3.0
+ },
+ "universe": {
+  "symbols": 1697,
+  "sessions": 1677,
+  "k": 200,
+  "adv_win": 60
+ },
+ "thursday_read": {
+  "weekday": "Thu",
+  "mean_bp": -8.3788,
+  "t": -2.682,
+  "n": 328,
+  "p_one_sided": 0.015,
+  "perm_n": 1000,
+  "cost_rt_bp": 20.6244,
+  "cost_n_sessions": 328,
+  "neg_years": 7,
+  "years": 7,
+  "net_ann_pp": -6.368,
+  "by_year_bp": {
+   "2020": -10.737,
+   "2021": -7.307,
+   "2022": -4.6,
+   "2023": -1.62,
+   "2024": -1.552,
+   "2025": -19.077,
+   "2026": -14.899
+  }
+ },
+ "criteria": {
+  "min_years": 6,
+  "min_neg_years": 5,
+  "max_t": -3.0,
+  "max_p": 0.01,
+  "min_net_pp": 2.0,
+  "cost_model": "measured Corwin-Schultz half-spread (20-session rolling median, lagged 1 bar, cap 100 bp) + 1.0 bp/side impact, x2 round trip",
+  "applies_to": "causal top-200 by trailing 60-session ADV, Thursday night only"
+ },
+ "estimator_validity": {
+  "valid": false,
+  "median_bp": 17.81,
+  "threshold_bp": 5.0,
+  "per_name_bp": {
+   "sh512050.csv": 15.09,
+   "sh563360.csv": 24.345,
+   "sz159338.csv": 25.63,
+   "511090.csv": 2.488,
+   "sh511090.csv": 2.488,
+   "sz159352.csv": 21.198,
+   "510300.csv": 11.65,
+   "sh510300.csv": 11.65,
+   "588000.csv": 20.531,
+   "sh588000.csv": 20.531
+  },
+  "why": "the estimator reads 17.81 bp on the 10 most liquid equity names -- a daily range, not a bid-ask; the cost arm cannot decide"
+ },
+ "verdict": "INDETERMINATE",
+ "verdict_note": "INDETERMINATE_COST: the Corwin-Schultz estimator reads 17.81 bp on the 10 most liquid names (a daily range, not a bid-ask), so the cost arm cannot decide; the statistical legs (t/p) still read NO_EDGE, so the direction stays open at the statistical boundary and is NOT closed",
+ "claim": "confirmatory re-price of the r2457 cell: same tier, same four legs, only the cost input changes from an assumption to a measurement",
+ "caveats": [
+  "Corwin-Schultz is a proxy, not a quote tape; wide-range days read volatility as spread (p75 is the pessimistic bound, this cell uses the median).",
+  "ETF pool is the symbols present in data/daily today (survivors); delisted funds are absent.",
+  "impact stays the repo's 1.0 bp/side assumption, not measured from trade size (separate cell).",
+  "|gap| > 0.35 dropped as a quote-face flip (same rule as the parent)."
+ ]
+}

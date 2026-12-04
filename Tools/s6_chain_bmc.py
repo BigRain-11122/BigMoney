@@ -3361,6 +3361,15 @@ LEGS = [
     ("etf_top200_overnight_cell",
      ["python", "scripts/etf_top200_overnight_cell.py", "check"],
      ["python", "scripts/etf_top200_overnight_cell.py", "run"]),
+    # r2458: the parent cell charged a flat 3.0 bp that the repo assumed, not one it
+    # measured. This leg re-prices the same Thursday-night gap with the Corwin-Schultz
+    # half-spread the tape actually quotes (20.62 bp round trip, lagged one bar) and
+    # closes the direction: net -6.37 pp/yr, so the cell reads NO_EDGE_CLOSED.
+    # 21.4s for a full rebuild; check re-derives net from mean_bp/cost and the frozen
+    # predicate from the face itself.
+    ("etf_top200_overnight_cost_leg",
+     ["python", "scripts/etf_top200_overnight_cost_leg.py", "check"],
+     ["python", "scripts/etf_top200_overnight_cost_leg.py", "run"]),
 ]
 
 

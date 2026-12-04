@@ -1,4 +1,4 @@
-# Lane ownership declaration (2026-12-04T10:05:54)
+# Lane ownership declaration (2026-12-04T11:12:43)
 
 > derived by `scripts/lane_ownership_declaration.py` from `results/data_lane_freshness.json`,
 > `config/lane_hosts.json` and the `owner` defaults inside `data_lane_freshness.LANES`.
@@ -13,7 +13,6 @@
 | moneyflow | bm-c | config/lane_hosts.json | bm-a | bm-c | yes | **DECLARED_AND_OBSERVED** |
 | sina_mf | bm-c | config/lane_hosts.json | - | bm-c | yes | **DECLARED_AND_OBSERVED** |
 | marks | bm-b | data_lane_freshness.LANES | bm-b | bm-c | no | **DECLARED_TAKEOVER** |
-| minute_feed | bm-c | config/lane_hosts.json | - | none (host_copy) | yes | **DECLARED_ONLY** |
 | ah_panel | bm-c | config/lane_hosts.json | - | none (host_copy) | yes | **DECLARED_ONLY** |
 | astock_daily | bm-b | data_lane_freshness.LANES | bm-b | bm-c | no | **DECLARED_TAKEOVER** |
 | cb_panel | bm-c | config/lane_hosts.json | bm-c | none (host_copy) | yes | **DECLARED_ONLY** |
@@ -22,6 +21,7 @@
 | heat | bm-a | config/lane_hosts.json | bm-a | bm-c | no | **DECLARED_TAKEOVER** |
 | lhb | bm-a | data_lane_freshness.LANES | bm-a | bm-c | no | **DECLARED_TAKEOVER** |
 | lhb_inst | bm-c | config/lane_hosts.json | bm-c | bm-c | yes | **DECLARED_AND_OBSERVED** |
+| minute_feed | bm-c | config/lane_hosts.json | - | none (host_copy) | yes | **DECLARED_ONLY** |
 | repo | bm-a | config/lane_hosts.json | bm-a | bm-c | no | **DECLARED_TAKEOVER** |
 | ths_panel | bm-c | config/lane_hosts.json | - | bm-c | yes | **DECLARED_AND_OBSERVED** |
 | zt_pool | bm-c | config/lane_hosts.json | bm-a | none (host_copy) | yes | **DECLARED_ONLY** |
@@ -32,7 +32,7 @@ The config wins (it is the 2026-10-21 CEO redline); the code default is what a r
 
 ## Owned but never observed
 
-Declared on a host that has not produced an envelope this machine can read: options, minute_feed, ah_panel, cb_panel, zt_pool. That is an absence of evidence, not evidence of a second writer -- it is what the 2026-11-08 enable decision must not read as 'safe'.
+Declared on a host that has not produced an envelope this machine can read: options, ah_panel, cb_panel, minute_feed, zt_pool. That is an absence of evidence, not evidence of a second writer -- it is what the 2026-11-08 enable decision must not read as 'safe'.
 
 ## Owned, currently served by a declared stand-in
 

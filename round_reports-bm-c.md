@@ -6524,3 +6524,22 @@ egister_watchdog_task 重装但 **S4U 翻面仍「拒绝访问」**（既有提�
 
 2026-12-04T10:47+08:00 | 2457 | top-200 周四隔夜确认格建成并判决 NO_EDGE（因果 ADV 排名·−8.38bp t=−2.68 p=0.015 净+2.80pp 7/7 负年）+ 接链腿 + 修冒烟 4 红（1 真 STALE 重 derive、3 并发争用假红） | 证据: selftest 8/8、check rc0、链 --selftest 19/19、--only 新腿 1/1 rc0、contract audit n_legs=462 ok | 下轮: 通道成本腿重跑 + 收 detached 冒烟 r2457 | 本地未达 origin commit 数=本轮 commit 后自证
 - **r2457 冒烟收口（2026-12-04T11:03+08:00）**：detached `results/_smoke_r2457.out.txt` = **833 腿 / 832 PASS / 1 FAIL**；唯一红 `etf_book_permission_vs_size` = 下游面钉着本轮重 derive 过的 `supply_gate_decision/DECISION.json` 摘要（r1311 输入指纹族），按正法重 derive → `CHECK OK permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB` rc0；另两枚消费面 `live_size_provenance` rc0、`year_gate_vote --check CHECK_OK readings=153` rc0。轮末 commit d21db10f27 已推，0/0。
+
+## r2458 — 2026-12-04T11:29+08:00 bm-c
+
+- **当前活**：把 top-200 周四隔夜格（r2457）的**成本输入从假设换成实测**——Corwin-Schultz 有效价差（20 日滚动中位、滞后一根 bar）× 2 + 1.0 bp/边冲击，同四腿重跑，回答「这个方向该不该关线」。
+- **最近实物**：`results/etf_top200_overnight_cost_leg.json`（2026-12-03 bar）+ `scripts/etf_top200_overnight_cost_leg.py`（run/check/selftest）+ `research/ETF-TOP200-OVERNIGHT-COST.md` + `research/PREREG-20261204-ETF-TOP200-OVERNIGHT-COST.md`（含 §7 有效性门 addendum）（2026-12-04T11:29+08:00）。
+- **判决 INDETERMINATE（成本臂不可判）· 统计腿 NO_EDGE · 方向不关线**：实测读数 20.62 bp 往返、净 −6.37 pp/年。但这个读数**不能用**——自检发现估计器在 ETF 上读的是**当日振幅不是买卖价差**（510300 真实价差 ≲1 bp，CS 读 11.65 bp；全池最活跃 10 只权益 ETF 的中位 CS = **17.81 bp** ≫ 5.0 bp 有效性门）。
+- **为什么补有效性门**：这是「自检只重算自己就永远说不出自己错」（r1850/r1934 族）。一个 range-based 估计器必须先在**已知价差极薄**的标的上被证明会给出薄数，才有资格为一个「成本是否吃掉边际」的判决作证。门先写后跑（prereg §7），跑出来判无效。
+- **统计腿（与父面逐位一致）**：周四夜 −8.38 bp、t=−2.682（门 −3.0）、p=0.015（门 0.01）、7/7 年为负——三条各差一点点，**按冻结判据就是 NO_EDGE，不挪门**。
+- **方向状态**：若真实成本 1–2 bp，净年化 ≈ +3.3 pp/年，**经济性门（+2.0 pp）过**；卡住的是统计显著性。所以正确说法是「经济性上站得住、统计上差一点点、日频数据定不死成本」。
+- **验收证据**：`selftest` **11/11**（四条谓词腿 + 价差估计器零点/正量/滞后三腿 + 有效性门双向腿 + 三条驱动真 `check()` 的腿）；`check` rc0 `INDETERMINATE … cost 20.62 bp net -6.37`；链 `--only=etf_top200_overnight_cost_leg --round=2458` → **1/1 rc0**（0.6 s）。
+- **S6 链**：`--round=2458 --all --max-legs=40` → **40/40 rc0**（market_clock/market_regime/scorecard/update_lhb/update_zt_pool/update_heat/update_futures/idx_fut_basis/treasury_curve 等面全刷）；续跑片被 IN_FLIGHT 15 分钟窗拒（自己的上一片刚写），剩余 422 腿下轮续。
+- **其它自愈**：pool dualrun ZERO-DRIFT streak=35；attrition guard CLEAN（4 账本、3 处历史缩行 healed）；pre-commit/pre-push 面未动。
+- **S0/S0.5**：machine=bm-c；竞争探针 rc0 CLEAN（三宿主全 idle、0 repo writer）；孤儿面=0；`fetch` 后 0 behind / 0 ahead；fleet/orders 119 件 vs ack 338 → 0 未回执；集团 `docs/decisions.md` 原生字节 250,586 B / sha256 79e3083b… == 自持水位 → **零新决策**（未走 PS 字符串往返，r1911/r2048 口径）。
+- **算力面**：py_watermark=py_low_with_work_cands——**合法 idle 白名单**（看板 26 格 23 绿、3 红全是供给/机队/占空类，bandit 空、runnable_pool 空、无 open 票）。W1_supply 红=本仓已无未答问题（bench 34 格全 done、work-bank 26 answered/1 blocked on options data）。
+- **附带发现（数据卫生）**：`data/daily/` 里同一标的存在带/不带交易所前缀两份（`510300.csv` 与 `sh510300.csv`），在 top-200 分层里会被双计；两面对照不受影响，登记为数据车道债（另开票）。
+- **未做（如实）**：全量 462 腿未跑完（422 腿剩）；分钟档 CS 标定未做（下一个 ≤48h 里程碑）；通道冲击成本仍按 1.0 bp/边假设。
+- **下个里程碑（≤48h）**：用 `data/minute_feed/` 五只宽基标定 CS 偏置倍率 → 以标定成本重判 top-200 成本腿。
+
+2026-12-04T11:29+08:00 | 2458 | top-200 周四夜成本腿建成：实测 CS 价差 20.62bp 但自检证明估计器读的是振幅（510300 11.65bp vs 真实 ≲1bp；最活跃 10 只中位 17.81bp ≫ 5bp 门）→ 判 INDETERMINATE、方向不关线；统计腿同父面 NO_EDGE（t=-2.68 p=0.015）；S6 链 40 腿 rc0 | 证据: selftest 11/11、check rc0、链 --only 1/1 rc0、40/40 全链 rc0、dualrun ZERO-DRIFT 35、attrition CLEAN | 下轮: 分钟内标定 CS 偏置 + 链续跑 422 腿 | 本地未达 origin commit 数=本轮 commit 后自证

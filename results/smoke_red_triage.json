@@ -1,114 +1,30 @@
 {
- "source_ts": "2026-12-04T10:07:38",
+ "source_ts": "2026-12-04T10:59:36",
  "legs": 835,
- "pass": 827,
- "fail": 8,
+ "pass": 834,
+ "fail": 1,
  "unverified": 0,
  "counts": {
   "EXCEPTION": 0,
   "SUBCHAIN_FAILED": 0,
   "CONTRADICTION": 0,
-  "STALE_OR_MISSING": 3,
-  "UNCLASSIFIED": 5
+  "STALE_OR_MISSING": 1,
+  "UNCLASSIFIED": 0
  },
  "rows": [
   {
-   "leg": "product: chain contract-word audit (live column still matches its scripts)",
-   "subject": "live column still matches its scripts",
+   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "subject": "permission and lot words re-derived",
    "class": "STALE_OR_MISSING",
    "empty_detail": false,
-   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the chain's leg table changed since this face"
-  },
-  {
-   "leg": "fleet: a lane that appended nothing still says whether it reaches the last session",
-   "subject": "fleet: a lane that appended nothing still says whether it reaches the last session",
-   "class": "UNCLASSIFIED",
-   "empty_detail": false,
-   "detail": "the named holes differ from the holes the archives actually have; the last completed session is not the one the calendar allows; covering count does not follow the named holes"
-  },
-  {
-   "leg": "product: capital_union_decision (published union re-derives from the three faces)",
-   "subject": "published union re-derives from the three faces",
-   "class": "STALE_OR_MISSING",
-   "empty_detail": false,
-   "detail": "exit=3 | STALE face drifted: union, carry_book -- rerun to republish"
-  },
-  {
-   "leg": "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
-   "subject": "published cutoff still matches the panel frontier",
-   "class": "STALE_OR_MISSING",
-   "empty_detail": false,
-   "detail": "exit=3 | STALE panel moved within the same day: face recorded 0.178 of names at 2026-12-0"
-  },
-  {
-   "leg": "config: no card or digest carries a control character",
-   "subject": "config: no card or digest carries a control character",
-   "class": "UNCLASSIFIED",
-   "empty_detail": false,
-   "detail": "3 site(s): knowledge/METHODOLOGY_ASSETS.md:18631 0x1b; knowledge/METHODOLOGY_ASSETS.md:18632 0x1b; knowledge/METHODOLOGY_ASSETS.md:18632 0x0b"
-  },
-  {
-   "leg": "product: the CEO page prices the carry book's zero (funding line)",
-   "subject": "funding line",
-   "class": "UNCLASSIFIED",
-   "empty_detail": false,
-   "detail": "the page does not print the cheapest rung 1,171,337; the page does not print IC's first rung; the page does not print IM's first rung; the page hides which trip wrote the funding line"
-  },
-  {
-   "leg": "product: the CEO page prices the book's idle cash (r1908)",
-   "subject": "r1908",
-   "class": "UNCLASSIFIED",
-   "empty_detail": false,
-   "detail": "the section does not self-stamp (r1781)"
-  },
-  {
-   "leg": "product: the page names which half refused the carry product (r1910)",
-   "subject": "r1910",
-   "class": "UNCLASSIFIED",
-   "empty_detail": false,
-   "detail": "IH carry 4.30% is not on the page; the block does not self-stamp (r1781)"
+   "detail": "exit=3 | STALE: results/etf_book_supply_gate_decision/DECISION.json moved (692b086ebc1d5f"
   }
  ],
  "fix_order": [
   {
    "class": "STALE_OR_MISSING",
-   "leg": "product: chain contract-word audit (live column still matches its scripts)",
-   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the chain's leg table changed since this face"
-  },
-  {
-   "class": "STALE_OR_MISSING",
-   "leg": "product: capital_union_decision (published union re-derives from the three faces)",
-   "detail": "exit=3 | STALE face drifted: union, carry_book -- rerun to republish"
-  },
-  {
-   "class": "STALE_OR_MISSING",
-   "leg": "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
-   "detail": "exit=3 | STALE panel moved within the same day: face recorded 0.178 of names at 2026-12-0"
-  },
-  {
-   "class": "UNCLASSIFIED",
-   "leg": "fleet: a lane that appended nothing still says whether it reaches the last session",
-   "detail": "the named holes differ from the holes the archives actually have; the last completed session is not the one the calendar allows; covering count does not follow the named holes"
-  },
-  {
-   "class": "UNCLASSIFIED",
-   "leg": "config: no card or digest carries a control character",
-   "detail": "3 site(s): knowledge/METHODOLOGY_ASSETS.md:18631 0x1b; knowledge/METHODOLOGY_ASSETS.md:18632 0x1b; knowledge/METHODOLOGY_ASSETS.md:18632 0x0b"
-  },
-  {
-   "class": "UNCLASSIFIED",
-   "leg": "product: the CEO page prices the carry book's zero (funding line)",
-   "detail": "the page does not print the cheapest rung 1,171,337; the page does not print IC's first rung; the page does not print IM's first rung; the page hides which trip wrote the funding line"
-  },
-  {
-   "class": "UNCLASSIFIED",
-   "leg": "product: the CEO page prices the book's idle cash (r1908)",
-   "detail": "the section does not self-stamp (r1781)"
-  },
-  {
-   "class": "UNCLASSIFIED",
-   "leg": "product: the page names which half refused the carry product (r1910)",
-   "detail": "IH carry 4.30% is not on the page; the block does not self-stamp (r1781)"
+   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "detail": "exit=3 | STALE: results/etf_book_supply_gate_decision/DECISION.json moved (692b086ebc1d5f"
   }
  ],
  "legs_face": "logs/smoke_legs.json"
