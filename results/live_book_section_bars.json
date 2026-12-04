@@ -1,30 +1,33 @@
 {
  "script": "scripts/live_book_section_bars.py",
- "ts": "2026-12-04 17:11:04",
+ "ts": "2026-12-04 17:38:27",
  "page": {
   "path": "docs/live_book/LIVE-BOOK-20261203.md",
   "json": "docs/live_book/LIVE-BOOK-20261203.json"
  },
  "verdict": "PAGE_MIXES_BARS",
- "sentence": "页面头部写着按 2026-12-03 定价，但 76 个带日期的节里只有 53 节真在这一天；其余 11 节不在这一天（最旧停在 2026-11-11（最差 width_fit 落后 16 个交易日）），另外 4 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事；1 节欠一个日期（grid_ladder）——这一桶才是可以催的。反过来有 12 节比页头更新（cash_handshake、cash_ladder、cash_yield、cost_depth_year、fill、forward 已到 2026-12-04）：它们读的车道已经走完当天，而这本书自己的面板还停在前一根 bar 上——这两组数同样不能相减，也不能拿新的那组去替这本书定价。这 11 节里，11 节的产物有同名链腿在守；1 节（width_fit 停在 2026-11-11）的日期是它自己的定价输入（按票面那一行定价），重跑守它的腿读的还是同一行——要它站到页头那根 bar 上，得换一张更晚决策日的票面，不是催它重算；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-04）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
+ "sentence": "页面头部写着按 2026-12-03 定价，但 73 个带日期的节里只有 42 节真在这一天；其余 7 节不在这一天（最旧停在 2026-11-11（最差 width_fit 落后 16 个交易日）），另外 7 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事；1 节欠一个日期（grid_ladder）——这一桶才是可以催的。反过来有 24 节比页头更新（capital、card_days、cash_handshake、cash_ladder、cash_yield、causal_rebuild 已到 2026-12-04）：它们读的车道已经走完当天，而这本书自己的面板还停在前一根 bar 上——这两组数同样不能相减，也不能拿新的那组去替这本书定价。这 7 节里，7 节的产物有同名链腿在守；1 节（width_fit 停在 2026-11-11）的日期是它自己的定价输入（按票面那一行定价），重跑守它的腿读的还是同一行——要它站到页头那根 bar 上，得换一张更晚决策日的票面，不是催它重算；其中 4 节自己就带着两根以上的日期（backtest_band：2026-12-03/2026-12-04、agreement：2026-12-03/2026-12-04、priced_faces：2026-12-03/2026-12-04、fleet：2026-10-30/2026-11-18/2026-12-04）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
  "evidence_cutoff": "2026-12-03",
  "headline_bar": "2026-12-03",
  "headline_field": "priced_bar",
- "n_sections": 76,
- "n_on_headline": 53,
+ "n_sections": 73,
+ "n_on_headline": 42,
  "unknown_sections": [
+  "backtest_band",
+  "agreement",
   "sources",
+  "priced_faces",
   "grid_ladder",
   "authority",
   "fleet"
  ],
  "bars": {
-  "2026-12-04": 12,
-  "2026-12-03": 53,
-  "2026-12-02": 10,
+  "2026-12-04": 24,
+  "2026-12-03": 42,
+  "2026-12-02": 6,
   "2026-11-11": 1
  },
- "n_off_headline": 11,
+ "n_off_headline": 7,
  "off_headline": [
   {
    "key": "width_fit",
@@ -69,27 +72,6 @@
    "panel_owner": null
   },
   {
-   "key": "cost_tape",
-   "bar": "2026-12-02",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_cost_tape"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
    "key": "family_coherence",
    "bar": "2026-12-02",
    "field": "priced_bar",
@@ -103,28 +85,6 @@
    "window_bound": false,
    "pricing_mode": "engine",
    "refresh_reprices": true,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "floor_provenance",
-   "bar": "2026-12-02",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "floor_provenance",
-    "floor_provenance_write"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
    "panel": null,
    "panel_last_bar": null,
    "panel_last_write": null,
@@ -196,50 +156,6 @@
    "panel_owner": null
   },
   {
-   "key": "vt_ladder",
-   "bar": "2026-12-02",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "vt_ladder",
-    "vt_ladder_check"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "vt_phases",
-   "bar": "2026-12-02",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "vt_phases",
-    "vt_phases_check"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
    "key": "width_return",
    "bar": "2026-12-02",
    "field": "evidence_cutoff",
@@ -269,18 +185,16 @@
   "cash_ladder": "2026-12-04",
   "forward": "2026-12-04",
   "vs_basket": "2026-12-04",
-  "backtest_band": "2026-12-03",
   "money_cny": "2026-12-03",
   "ticket_book": "2026-12-03",
   "same_beta_benchmark": "2026-12-03",
-  "agreement": "2026-12-03",
   "ticket_days": "2026-12-03",
-  "card_days": "2026-12-03",
+  "card_days": "2026-12-04",
   "today_action": "2026-12-03",
   "admission": "2026-12-03",
   "era_capacity": "2026-12-03",
-  "vt_ladder": "2026-12-02",
-  "vt_phases": "2026-12-02",
+  "vt_ladder": "2026-12-04",
+  "vt_phases": "2026-12-04",
   "derisk": "2026-12-03",
   "futures_sleeve": "2026-12-03",
   "futures_ladder": "2026-12-04",
@@ -291,7 +205,6 @@
   "fill": "2026-12-04",
   "bets": "2026-12-03",
   "family_coherence": "2026-12-02",
-  "priced_faces": "2026-12-03",
   "cash_handshake": "2026-12-04",
   "carry_regime": "2026-12-03",
   "idle_cash": "2026-12-03",
@@ -301,20 +214,20 @@
   "sleeve_gate": "2026-12-03",
   "sleeve_paths": "2026-12-03",
   "exposure_timing": "2026-12-03",
-  "cost_tape": "2026-12-02",
+  "cost_tape": "2026-12-04",
   "vol_window": "2026-12-03",
   "vol_window_edge": "2026-12-03",
   "lookahead": "2026-12-03",
-  "causal_rebuild": "2026-12-03",
-  "research_arc": "2026-12-03",
-  "underwater": "2026-12-03",
+  "causal_rebuild": "2026-12-04",
+  "research_arc": "2026-12-04",
+  "underwater": "2026-12-04",
   "sample_window": "2026-12-04",
-  "universe_lock": "2026-12-03",
-  "entry_gate": "2026-12-03",
+  "universe_lock": "2026-12-04",
+  "entry_gate": "2026-12-04",
   "live_quote": "2026-12-04",
-  "sellability": "2026-12-03",
-  "capital": "2026-12-03",
-  "gap": "2026-12-03",
+  "sellability": "2026-12-04",
+  "capital": "2026-12-04",
+  "gap": "2026-12-04",
   "permission": "2026-12-03",
   "k_gap": "2026-12-03",
   "premium_leak": "2026-12-03",
@@ -329,7 +242,7 @@
   "width_fit": "2026-11-11",
   "width_return": "2026-12-02",
   "closed_axes": "2026-12-02",
-  "floor_provenance": "2026-12-02",
+  "floor_provenance": "2026-12-03",
   "vol_target_gate": "2026-12-02",
   "positions": "2026-12-03",
   "executed": "2026-12-03",
@@ -353,8 +266,50 @@
  "no_writer": [],
  "n_engine_priced": 0,
  "engine_priced": [],
- "n_ahead_of_headline": 12,
+ "n_ahead_of_headline": 24,
  "ahead_of_headline": [
+  {
+   "key": "capital",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_min_capital"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
+   "key": "card_days",
+   "bar": "2026-12-04",
+   "field": "priced_bar",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "ceo_page_card_days"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
   {
    "key": "cash_handshake",
    "bar": "2026-12-04",
@@ -413,6 +368,27 @@
    "panel_owner": "update_repo.py / bm-a · T-88 车道，本机只读"
   },
   {
+   "key": "causal_rebuild",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_causal_rebuild"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
    "key": "cost_depth_year",
    "bar": "2026-12-04",
    "field": "evidence_cutoff",
@@ -420,6 +396,48 @@
    "ahead_of_headline": true,
    "guarded_by": [
     "etf_book_cost_depth_year"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
+   "key": "cost_tape",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_cost_tape"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
+   "key": "entry_gate",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_entry_gate"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -493,6 +511,27 @@
    "panel_owner": null
   },
   {
+   "key": "gap",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_overnight_gap"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
    "key": "live_quote",
    "bar": "2026-12-04",
    "field": "panel_bar",
@@ -500,6 +539,27 @@
    "ahead_of_headline": true,
    "guarded_by": [
     "etf_book_live_quote"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
+   "key": "research_arc",
+   "bar": "2026-12-04",
+   "field": "rows[0].evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_ceo_page"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -557,6 +617,28 @@
    "panel_owner": null
   },
   {
+   "key": "sellability",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_forced_hold",
+    "limitup_broken_board_w2_sellability"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
    "key": "supply_capacity",
    "bar": "2026-12-04",
    "field": "generated",
@@ -564,6 +646,49 @@
    "ahead_of_headline": true,
    "guarded_by": [],
    "provenance": "no_writer",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
+   "key": "underwater",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_underwater"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
+   "key": "universe_lock",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "etf_book_universe_lock",
+    "etf_book_universe_lock_write"
+   ],
+   "provenance": "chain_leg",
    "window": null,
    "window_bound": false,
    "pricing_mode": null,
@@ -593,24 +718,112 @@
    "owner_machine": null,
    "owner_runner": null,
    "panel_owner": null
+  },
+  {
+   "key": "vt_ladder",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "vt_ladder",
+    "vt_ladder_check"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
+  },
+  {
+   "key": "vt_phases",
+   "bar": "2026-12-04",
+   "field": "evidence_cutoff",
+   "lag_sessions": 0,
+   "ahead_of_headline": true,
+   "guarded_by": [
+    "vt_phases",
+    "vt_phases_check"
+   ],
+   "provenance": "chain_leg",
+   "window": null,
+   "window_bound": false,
+   "pricing_mode": null,
+   "refresh_reprices": null,
+   "panel": null,
+   "panel_last_bar": null,
+   "panel_last_write": null,
+   "owner_machine": null,
+   "owner_runner": null,
+   "panel_owner": null
   }
  ],
  "ahead_keys": [
+  "capital",
+  "card_days",
   "cash_handshake",
   "cash_ladder",
   "cash_yield",
+  "causal_rebuild",
   "cost_depth_year",
+  "cost_tape",
+  "entry_gate",
   "fill",
   "forward",
   "futures_ladder",
+  "gap",
   "live_quote",
+  "research_arc",
   "roster_audit",
   "sample_window",
+  "sellability",
   "supply_capacity",
-  "vs_basket"
+  "underwater",
+  "universe_lock",
+  "vs_basket",
+  "vt_ladder",
+  "vt_phases"
  ],
- "n_undated_mixed": 1,
+ "n_undated_mixed": 4,
  "undated_mixed": {
+  "backtest_band": {
+   "dates": [
+    "2026-12-03",
+    "2026-12-04"
+   ],
+   "where": [
+    "5 名·可执行单口径（本单这份账）.priced_bar=2026-12-03",
+    "5 名·beta 覆盖.priced_bar=2026-12-04",
+    "12 名·8% 波动目标（生产卡片口径）.priced_bar=2026-12-04"
+   ]
+  },
+  "agreement": {
+   "dates": [
+    "2026-12-03",
+    "2026-12-04"
+   ],
+   "where": [
+    "card_priced_bar=2026-12-04",
+    "ticket_priced_bar=2026-12-03"
+   ]
+  },
+  "priced_faces": {
+   "dates": [
+    "2026-12-03",
+    "2026-12-04"
+   ],
+   "where": [
+    "faces.card=2026-12-04",
+    "faces.ticket=2026-12-03",
+    "faces.page=2026-12-03"
+   ]
+  },
   "fleet": {
    "dates": [
     "2026-10-30",

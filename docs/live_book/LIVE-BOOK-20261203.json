@@ -595,15 +595,15 @@
     "maxdd_pct": -14.18
    },
    "oos": {
-    "cagr_pct": 22.64,
+    "cagr_pct": 22.63,
     "sharpe": 1.43,
     "maxdd_pct": -15.77
    },
-   "priced_bar": "2026-12-03"
+   "priced_bar": "2026-12-04"
   },
   "12 名·8% 波动目标（生产卡片口径）": {
    "full": {
-    "cagr_pct": 9.6,
+    "cagr_pct": 9.63,
     "sharpe": 0.99,
     "maxdd_pct": -11.32
    },
@@ -613,11 +613,11 @@
     "maxdd_pct": -11.32
    },
    "oos": {
-    "cagr_pct": 17.56,
+    "cagr_pct": 17.63,
     "sharpe": 1.66,
     "maxdd_pct": -10.31
    },
-   "priced_bar": "2026-12-03"
+   "priced_bar": "2026-12-04"
   }
  },
  "excess_pp": 9.25,
@@ -648,10 +648,11 @@
  },
  "agreement": {
   "same_decision_bar": true,
-  "same_priced_bar": true,
-  "card_priced_bar": "2026-12-03",
+  "same_priced_bar": false,
+  "card_priced_bar": "2026-12-04",
   "ticket_priced_bar": "2026-12-03",
-  "card_names": 12
+  "card_names": 12,
+  "as_issued_note": "这张单子开出来的时候，卡片还停在 2026-12-03（单子自己在 2026-12-03，当时判同一天=True）；卡片后来重跑了一根 bar，所以上面印的是三张纸现在的定价日。"
  },
  "sources": {
   "ticket": "results\\etf_book_order\\TICKET-2026-12-03.json",
@@ -702,38 +703,38 @@
   }
  },
  "card_days": {
-  "verdict": "AGREE",
-  "detail": "both papers write priced 2026-12-03 and data cut 2026-12-03",
+  "verdict": "DIFFERENT_DAYS",
+  "detail": "priced_bar 2026-12-03 vs 2026-12-04 / evidence_cutoff 2026-12-03 vs 2026-12-04",
   "rows": [
    {
     "field": "priced_bar",
     "page": "2026-12-03",
-    "card": "2026-12-03",
-    "same": true
+    "card": "2026-12-04",
+    "same": false
    },
    {
     "field": "evidence_cutoff",
     "page": "2026-12-03",
-    "card": "2026-12-03",
-    "same": true
+    "card": "2026-12-04",
+    "same": false
    }
   ],
   "unreadable": [],
-  "agree": true,
+  "agree": false,
   "file": "results/etf_book_production/latest.json",
-  "priced_bar": "2026-12-03",
-  "evidence_cutoff": "2026-12-03",
+  "priced_bar": "2026-12-04",
+  "evidence_cutoff": "2026-12-04",
   "priced_source": "sheet.as_of_bar",
   "days": {
-   "priced_bar": "2026-12-03",
+   "priced_bar": "2026-12-04",
    "priced_source": "sheet.as_of_bar",
-   "evidence_cutoff": "2026-12-03",
+   "evidence_cutoff": "2026-12-04",
    "evidence_cutoff_source": "evidence_cutoff",
    "decision_bar": "2026-11-11",
    "is_grid_decision_bar": false,
    "missing": [],
    "verdict": "SELF_CONSISTENT",
-   "detail": "priced 2026-12-03, data cut 2026-12-03, decided 2026-11-11"
+   "detail": "priced 2026-12-04, data cut 2026-12-04, decided 2026-11-11"
   }
  },
  "today_action": {
@@ -892,7 +893,7 @@
  "vt_ladder": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-04",
   "answer": "LADDER_HAS_RUNG",
   "n_rungs": 7,
   "n_admit": 3,
@@ -915,12 +916,12 @@
  "vt_phases": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-04",
   "answer": {
    "answer": "NO_RUNG_SURVIVES",
-   "detail": "every rung is refused on at least one phase, and so is the same universe held equally (top-2 1.53 on 0 of 4 phases) -- the line is not ranking these books, it is refusing the shape",
+   "detail": "every rung is refused on at least one phase, and so is the same universe held equally (top-2 1.60 on 0 of 4 phases) -- the line is not ranking these books, it is refusing the shape",
    "gate_comparability": "LINE_REFUSES_THE_MOST_DIVERSIFIED_SHAPE",
-   "reference_top2_median": 1.5269,
+   "reference_top2_median": 1.6035,
    "reference_pass_phases": 0,
    "drop_two": {
     "verdict": "BOOKS_STAND_WITHOUT_THEIR_TWO_BEST_YEARS",
@@ -946,12 +947,12 @@
   "line": 0.7,
   "reference": {
    "verdict": "REFERENCE_ALSO_REFUSED",
-   "top2_min": 1.5082,
-   "top2_max": 1.5423,
-   "top2_median": 1.5269,
+   "top2_min": 1.5812,
+   "top2_max": 1.6222,
+   "top2_median": 1.6035,
    "pass_phases": 0,
    "phases": 4,
-   "cagr_pct": 0.0427,
+   "cagr_pct": 0.0394,
    "names_alive_at_start": 193,
    "method": "equal_weight_daily_rebalance_zero_cost"
   },
@@ -960,90 +961,90 @@
     "rung": "none",
     "phases": 4,
     "pass_phases": 1,
-    "top2_min": 0.6791,
-    "top2_max": 0.8128,
-    "spread": 0.1337,
-    "margin_to_line": -0.1128,
-    "top2_vs_reference": 0.5323,
+    "top2_min": 0.6803,
+    "top2_max": 0.8093,
+    "spread": 0.129,
+    "margin_to_line": -0.1093,
+    "top2_vs_reference": 0.5047,
     "verdict": "PHASE_DEPENDENT"
    },
    {
     "rung": "vt08",
     "phases": 4,
     "pass_phases": 0,
-    "top2_min": 0.7071,
-    "top2_max": 0.8958,
-    "spread": 0.1887,
-    "margin_to_line": -0.1958,
-    "top2_vs_reference": 0.5867,
+    "top2_min": 0.7066,
+    "top2_max": 0.8925,
+    "spread": 0.1859,
+    "margin_to_line": -0.1925,
+    "top2_vs_reference": 0.5566,
     "verdict": "PHASE_DEPENDENT"
    },
    {
     "rung": "vt10",
     "phases": 4,
     "pass_phases": 0,
-    "top2_min": 0.7222,
-    "top2_max": 0.9177,
-    "spread": 0.1955,
-    "margin_to_line": -0.2177,
-    "top2_vs_reference": 0.601,
+    "top2_min": 0.7218,
+    "top2_max": 0.914,
+    "spread": 0.1922,
+    "margin_to_line": -0.214,
+    "top2_vs_reference": 0.57,
     "verdict": "PHASE_DEPENDENT"
    },
    {
     "rung": "vt12",
     "phases": 4,
     "pass_phases": 0,
-    "top2_min": 0.7126,
-    "top2_max": 0.9264,
-    "spread": 0.2138,
-    "margin_to_line": -0.2264,
-    "top2_vs_reference": 0.6067,
+    "top2_min": 0.7122,
+    "top2_max": 0.922,
+    "spread": 0.2098,
+    "margin_to_line": -0.222,
+    "top2_vs_reference": 0.575,
     "verdict": "PHASE_DEPENDENT"
    },
    {
     "rung": "vt15",
     "phases": 4,
     "pass_phases": 1,
-    "top2_min": 0.6734,
-    "top2_max": 0.8855,
-    "spread": 0.2121,
-    "margin_to_line": -0.1855,
-    "top2_vs_reference": 0.5799,
+    "top2_min": 0.6729,
+    "top2_max": 0.8811,
+    "spread": 0.2082,
+    "margin_to_line": -0.1811,
+    "top2_vs_reference": 0.5495,
     "verdict": "PHASE_DEPENDENT"
    },
    {
     "rung": "vt20",
     "phases": 4,
     "pass_phases": 2,
-    "top2_min": 0.6867,
-    "top2_max": 0.8343,
-    "spread": 0.1476,
-    "margin_to_line": -0.1343,
-    "top2_vs_reference": 0.5464,
+    "top2_min": 0.6864,
+    "top2_max": 0.8306,
+    "spread": 0.1442,
+    "margin_to_line": -0.1306,
+    "top2_vs_reference": 0.518,
     "verdict": "PHASE_DEPENDENT"
    },
    {
     "rung": "vt25",
     "phases": 4,
     "pass_phases": 2,
-    "top2_min": 0.6798,
-    "top2_max": 0.8235,
-    "spread": 0.1437,
-    "margin_to_line": -0.1235,
-    "top2_vs_reference": 0.5393,
+    "top2_min": 0.6811,
+    "top2_max": 0.8199,
+    "spread": 0.1388,
+    "margin_to_line": -0.1199,
+    "top2_vs_reference": 0.5113,
     "verdict": "PHASE_DEPENDENT"
    }
   ],
   "drop_two": {
    "verdict": "BOOKS_STAND_WITHOUT_THEIR_TWO_BEST_YEARS",
    "reference_retained": [
-    -0.6132,
-    -0.6064,
-    -0.58,
-    -0.5694
+    -0.7541,
+    -0.745,
+    -0.7099,
+    -0.6958
    ],
-   "book_retained_min": 0.0494,
-   "book_retained_max": 0.6659,
+   "book_retained_min": 0.0546,
+   "book_retained_max": 0.6652,
    "more_robust": [
     "none",
     "vt08",
@@ -2036,14 +2037,14 @@
  },
  "priced_faces": {
   "faces": {
-   "card": "2026-12-03",
+   "card": "2026-12-04",
    "ticket": "2026-12-03",
    "page": "2026-12-03"
   },
-  "verdict": "SAME_DAY",
-  "detail": "all three papers priced the 2026-12-03 bar",
+  "verdict": "DIFFERENT_DAYS",
+  "detail": "priced on different bars: card 2026-12-04 / ticket 2026-12-03 / page 2026-12-03",
   "missing": [],
-  "same_day": true
+  "same_day": false
  },
  "cash_handshake": {
   "status": "UNRECORDED",
@@ -2835,38 +2836,38 @@
  "cost_tape": {
   "status": "ok",
   "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_cost_tape.json",
-  "evidence_cutoff": "2026-12-02",
+  "evidence_cutoff": "2026-12-04",
   "verdict": "CONSERVATIVE | SURVIVES",
   "assumption_verdict": "CONSERVATIVE",
   "survives_verdict": "SURVIVES",
-  "sentence": "the names this book actually traded quote a measured one-way cost of 5.8 bp half-spread; the card charges 10 bp, which is more than the tape says (the card over-charges) -- on the tape's cost the same engine earns 10.1% CAGR / 1.04 Sharpe (each name at its own 75th percentile: 9.7% / 1.00), so the book survives the measured cost",
+  "sentence": "the names this book actually traded quote a measured one-way cost of 5.8 bp half-spread; the card charges 10 bp, which is more than the tape says (the card over-charges) -- on the tape's cost the same engine earns 10.2% CAGR / 1.04 Sharpe (each name at its own 75th percentile: 9.8% / 1.00), so the book survives the measured cost",
   "assumed_bp": 10.0,
   "measured_bp": 5.81,
-  "upper_p75_bp": 9.03,
+  "upper_p75_bp": 9.04,
   "ratio_vs_assumed": 0.581,
   "turnover_total": 78.0412,
   "arms": {
    "assumed_10bp": {
-    "cagr": 0.096,
-    "sharpe": 0.99,
+    "cagr": 0.0963,
+    "sharpe": 0.994,
     "maxdd": -0.1132,
-    "vol": 0.1016,
+    "vol": 0.1015,
     "worst_month": -0.0312,
     "worst_year": -0.0175
    },
    "measured": {
-    "cagr": 0.1011,
-    "sharpe": 1.038,
+    "cagr": 0.1015,
+    "sharpe": 1.041,
     "maxdd": -0.1092,
-    "vol": 0.1016,
+    "vol": 0.1015,
     "worst_month": -0.0309,
     "worst_year": -0.014
    },
    "upper_p75": {
-    "cagr": 0.0972,
-    "sharpe": 1.001,
+    "cagr": 0.0975,
+    "sharpe": 1.005,
     "maxdd": -0.1123,
-    "vol": 0.1016,
+    "vol": 0.1015,
     "worst_month": -0.0311,
     "worst_year": -0.0167
    }
@@ -2878,12 +2879,12 @@
    "widest_traded": [
     {
      "p50_bp": 31.7,
-     "p90_bp": 91.1,
+     "p90_bp": 91.0,
      "symbol": "159967"
     },
     {
-     "p50_bp": 30.9,
-     "p90_bp": 75.1,
+     "p50_bp": 31.1,
+     "p90_bp": 75.7,
      "symbol": "512690"
     },
     {
@@ -2895,8 +2896,8 @@
   },
   "control": {
    "passes": true,
-   "engine_cagr": 0.096,
-   "published_cagr": 0.096,
+   "engine_cagr": 0.0963,
+   "published_cagr": 0.0963,
    "tolerance_pp": 0.5
   },
   "decisions": {
@@ -4690,16 +4691,16 @@
    {
     "arm": "as_coded",
     "gap_pp": 0.0,
-    "got_cagr": 0.096,
+    "got_cagr": 0.0963,
     "ok": true,
-    "published_cagr": 0.096
+    "published_cagr": 0.0963
    },
    {
     "arm": "declared",
     "gap_pp": 0.0,
-    "got_cagr": 0.0827,
+    "got_cagr": 0.0823,
     "ok": true,
-    "published_cagr": 0.0827
+    "published_cagr": 0.0823
    }
   ],
   "criteria": {
@@ -4731,33 +4732,33 @@
    "turnover_arm": 0.9351,
    "turnover_declared": 0.9459
   },
-  "elapsed_sec": 108.2,
-  "evidence_cutoff": "2026-12-03",
+  "elapsed_sec": 87.7,
+  "evidence_cutoff": "2026-12-04",
   "gross_rows": [
    {
     "arm": "declared__gross",
-    "bars": 1676,
-    "cagr": 0.0951,
+    "bars": 1677,
+    "cagr": 0.0947,
     "cost_per_side": 0.0,
     "maxdd": -0.1555,
-    "oos_cagr": 0.1833,
-    "oos_sharpe": 1.734,
+    "oos_cagr": 0.1821,
+    "oos_sharpe": 1.725,
     "phase": 0,
-    "sharpe": 0.977,
+    "sharpe": 0.973,
     "turnover": 0.9459,
-    "vol": 0.1022,
+    "vol": 0.1021,
     "years": 6.92
    },
    {
     "arm": "smooth_k2__gross",
-    "bars": 1676,
-    "cagr": 0.098,
+    "bars": 1677,
+    "cagr": 0.0976,
     "cost_per_side": 0.0,
     "maxdd": -0.1513,
-    "oos_cagr": 0.1824,
-    "oos_sharpe": 1.694,
+    "oos_cagr": 0.1813,
+    "oos_sharpe": 1.685,
     "phase": 0,
-    "sharpe": 0.994,
+    "sharpe": 0.99,
     "turnover": 0.9351,
     "vol": 0.1033,
     "years": 6.92
@@ -4765,229 +4766,229 @@
   ],
   "prereg": "research/CASE_PREREG_E25_CAUSAL_REBUILD.md",
   "published": {
-   "as_coded_cagr": 0.096,
-   "declared_cagr": 0.0827,
+   "as_coded_cagr": 0.0963,
+   "declared_cagr": 0.0823,
    "source": "results/etf_book_production/latest.json::execution_basis"
   },
   "rows": [
    {
     "arm": "as_coded",
-    "bars": 1676,
-    "cagr": 0.096,
+    "bars": 1677,
+    "cagr": 0.0963,
     "cost_per_side": 0.001,
     "maxdd": -0.1132,
-    "oos_cagr": 0.1756,
-    "oos_sharpe": 1.656,
+    "oos_cagr": 0.1763,
+    "oos_sharpe": 1.662,
     "phase": 0,
-    "sharpe": 0.991,
+    "sharpe": 0.994,
     "turnover": 0.9291,
     "vol": 0.1015,
     "years": 6.92
    },
    {
     "arm": "declared",
-    "bars": 1676,
-    "cagr": 0.0827,
+    "bars": 1677,
+    "cagr": 0.0823,
     "cost_per_side": 0.001,
     "maxdd": -0.1664,
-    "oos_cagr": 0.1675,
-    "oos_sharpe": 1.602,
+    "oos_cagr": 0.1663,
+    "oos_sharpe": 1.592,
     "phase": 0,
-    "sharpe": 0.861,
+    "sharpe": 0.857,
     "turnover": 0.9459,
     "vol": 0.1021,
     "years": 6.92
    },
    {
     "arm": "smooth_k2",
-    "bars": 1676,
-    "cagr": 0.0858,
+    "bars": 1677,
+    "cagr": 0.0854,
     "cost_per_side": 0.001,
     "maxdd": -0.1612,
-    "oos_cagr": 0.1665,
-    "oos_sharpe": 1.564,
+    "oos_cagr": 0.1654,
+    "oos_sharpe": 1.555,
     "phase": 0,
-    "sharpe": 0.881,
+    "sharpe": 0.877,
     "turnover": 0.9351,
     "vol": 0.1033,
     "years": 6.92
    },
    {
     "arm": "smooth_k3",
-    "bars": 1676,
-    "cagr": 0.0815,
+    "bars": 1677,
+    "cagr": 0.081,
     "cost_per_side": 0.001,
     "maxdd": -0.1671,
-    "oos_cagr": 0.1684,
-    "oos_sharpe": 1.591,
+    "oos_cagr": 0.1672,
+    "oos_sharpe": 1.58,
     "phase": 0,
-    "sharpe": 0.843,
+    "sharpe": 0.839,
     "turnover": 0.9377,
-    "vol": 0.103,
+    "vol": 0.1029,
     "years": 6.92
    },
    {
     "arm": "smooth_k4",
-    "bars": 1676,
-    "cagr": 0.0778,
+    "bars": 1677,
+    "cagr": 0.0775,
     "cost_per_side": 0.001,
     "maxdd": -0.1518,
-    "oos_cagr": 0.1622,
-    "oos_sharpe": 1.536,
+    "oos_cagr": 0.1612,
+    "oos_sharpe": 1.527,
     "phase": 0,
-    "sharpe": 0.816,
+    "sharpe": 0.813,
     "turnover": 0.9403,
     "vol": 0.1019,
     "years": 6.92
    },
    {
     "arm": "smooth_k6",
-    "bars": 1676,
+    "bars": 1677,
     "cagr": 0.08,
     "cost_per_side": 0.001,
     "maxdd": -0.1524,
-    "oos_cagr": 0.1495,
-    "oos_sharpe": 1.388,
+    "oos_cagr": 0.1493,
+    "oos_sharpe": 1.387,
     "phase": 0,
     "sharpe": 0.822,
     "turnover": 0.9314,
-    "vol": 0.104,
+    "vol": 0.1039,
     "years": 6.92
    },
    {
     "arm": "as_coded",
-    "bars": 1671,
-    "cagr": 0.0895,
+    "bars": 1672,
+    "cagr": 0.0896,
     "cost_per_side": 0.001,
     "maxdd": -0.1599,
-    "oos_cagr": 0.1551,
-    "oos_sharpe": 1.346,
+    "oos_cagr": 0.1553,
+    "oos_sharpe": 1.348,
     "phase": 1,
-    "sharpe": 0.89,
+    "sharpe": 0.891,
     "turnover": 0.9605,
-    "vol": 0.1068,
+    "vol": 0.1067,
     "years": 6.9
    },
    {
     "arm": "declared",
-    "bars": 1671,
-    "cagr": 0.075,
+    "bars": 1672,
+    "cagr": 0.0748,
     "cost_per_side": 0.001,
     "maxdd": -0.1719,
-    "oos_cagr": 0.1477,
-    "oos_sharpe": 1.315,
+    "oos_cagr": 0.1473,
+    "oos_sharpe": 1.312,
     "phase": 1,
-    "sharpe": 0.771,
+    "sharpe": 0.77,
     "turnover": 0.9495,
     "vol": 0.1047,
     "years": 6.9
    },
    {
     "arm": "smooth_k2",
-    "bars": 1671,
-    "cagr": 0.0791,
+    "bars": 1672,
+    "cagr": 0.0788,
     "cost_per_side": 0.001,
     "maxdd": -0.1599,
-    "oos_cagr": 0.1621,
-    "oos_sharpe": 1.391,
+    "oos_cagr": 0.1612,
+    "oos_sharpe": 1.385,
     "phase": 1,
-    "sharpe": 0.79,
+    "sharpe": 0.788,
     "turnover": 0.9489,
     "vol": 0.1076,
     "years": 6.9
    },
    {
     "arm": "smooth_k3",
-    "bars": 1671,
-    "cagr": 0.0839,
+    "bars": 1672,
+    "cagr": 0.0837,
     "cost_per_side": 0.001,
     "maxdd": -0.1703,
-    "oos_cagr": 0.1652,
-    "oos_sharpe": 1.403,
+    "oos_cagr": 0.1646,
+    "oos_sharpe": 1.399,
     "phase": 1,
-    "sharpe": 0.832,
+    "sharpe": 0.83,
     "turnover": 0.9216,
     "vol": 0.1079,
     "years": 6.9
    },
    {
     "arm": "smooth_k4",
-    "bars": 1671,
-    "cagr": 0.0863,
+    "bars": 1672,
+    "cagr": 0.0862,
     "cost_per_side": 0.001,
     "maxdd": -0.1838,
-    "oos_cagr": 0.1674,
-    "oos_sharpe": 1.42,
+    "oos_cagr": 0.1671,
+    "oos_sharpe": 1.418,
     "phase": 1,
-    "sharpe": 0.851,
+    "sharpe": 0.85,
     "turnover": 0.9126,
-    "vol": 0.1082,
+    "vol": 0.1081,
     "years": 6.9
    },
    {
     "arm": "smooth_k6",
-    "bars": 1671,
-    "cagr": 0.0845,
+    "bars": 1672,
+    "cagr": 0.0843,
     "cost_per_side": 0.001,
     "maxdd": -0.1618,
-    "oos_cagr": 0.1627,
-    "oos_sharpe": 1.47,
+    "oos_cagr": 0.1623,
+    "oos_sharpe": 1.467,
     "phase": 1,
-    "sharpe": 0.853,
-    "turnover": 0.9146,
+    "sharpe": 0.852,
+    "turnover": 0.9145,
     "vol": 0.1055,
     "years": 6.9
    },
    {
     "arm": "as_coded",
-    "bars": 1666,
-    "cagr": 0.0833,
+    "bars": 1667,
+    "cagr": 0.0835,
     "cost_per_side": 0.001,
     "maxdd": -0.1627,
-    "oos_cagr": 0.153,
-    "oos_sharpe": 1.353,
+    "oos_cagr": 0.1533,
+    "oos_sharpe": 1.356,
     "phase": 2,
-    "sharpe": 0.839,
+    "sharpe": 0.841,
     "turnover": 0.999,
     "vol": 0.106,
     "years": 6.88
    },
    {
     "arm": "declared",
-    "bars": 1666,
-    "cagr": 0.0771,
+    "bars": 1667,
+    "cagr": 0.0775,
     "cost_per_side": 0.001,
     "maxdd": -0.2052,
-    "oos_cagr": 0.1622,
-    "oos_sharpe": 1.349,
+    "oos_cagr": 0.1629,
+    "oos_sharpe": 1.354,
     "phase": 2,
-    "sharpe": 0.763,
+    "sharpe": 0.766,
     "turnover": 0.9616,
-    "vol": 0.1093,
+    "vol": 0.1092,
     "years": 6.88
    },
    {
     "arm": "smooth_k2",
-    "bars": 1666,
+    "bars": 1667,
     "cagr": 0.0799,
     "cost_per_side": 0.001,
     "maxdd": -0.1757,
-    "oos_cagr": 0.1472,
-    "oos_sharpe": 1.265,
+    "oos_cagr": 0.1471,
+    "oos_sharpe": 1.264,
     "phase": 2,
-    "sharpe": 0.794,
+    "sharpe": 0.793,
     "turnover": 0.9377,
     "vol": 0.1082,
     "years": 6.88
    },
    {
     "arm": "smooth_k3",
-    "bars": 1666,
-    "cagr": 0.0865,
+    "bars": 1667,
+    "cagr": 0.0866,
     "cost_per_side": 0.001,
     "maxdd": -0.1712,
     "oos_cagr": 0.1591,
-    "oos_sharpe": 1.35,
+    "oos_sharpe": 1.351,
     "phase": 2,
     "sharpe": 0.853,
     "turnover": 0.926,
@@ -4996,12 +4997,12 @@
    },
    {
     "arm": "smooth_k4",
-    "bars": 1666,
+    "bars": 1667,
     "cagr": 0.0843,
     "cost_per_side": 0.001,
     "maxdd": -0.1798,
-    "oos_cagr": 0.164,
-    "oos_sharpe": 1.418,
+    "oos_cagr": 0.1639,
+    "oos_sharpe": 1.417,
     "phase": 2,
     "sharpe": 0.837,
     "turnover": 0.9225,
@@ -5010,96 +5011,96 @@
    },
    {
     "arm": "smooth_k6",
-    "bars": 1666,
+    "bars": 1667,
     "cagr": 0.0747,
     "cost_per_side": 0.001,
     "maxdd": -0.1641,
-    "oos_cagr": 0.1361,
-    "oos_sharpe": 1.198,
+    "oos_cagr": 0.1359,
+    "oos_sharpe": 1.197,
     "phase": 2,
     "sharpe": 0.751,
     "turnover": 0.9008,
-    "vol": 0.1076,
+    "vol": 0.1075,
     "years": 6.88
    },
    {
     "arm": "as_coded",
-    "bars": 1661,
-    "cagr": 0.1056,
+    "bars": 1662,
+    "cagr": 0.1057,
     "cost_per_side": 0.001,
     "maxdd": -0.1557,
-    "oos_cagr": 0.1399,
-    "oos_sharpe": 1.34,
+    "oos_cagr": 0.1404,
+    "oos_sharpe": 1.344,
     "phase": 3,
-    "sharpe": 1.105,
+    "sharpe": 1.107,
     "turnover": 0.9649,
     "vol": 0.0985,
     "years": 6.83
    },
    {
     "arm": "declared",
-    "bars": 1661,
+    "bars": 1662,
     "cagr": 0.0595,
     "cost_per_side": 0.001,
     "maxdd": -0.1454,
-    "oos_cagr": 0.0366,
-    "oos_sharpe": 0.415,
+    "oos_cagr": 0.0368,
+    "oos_sharpe": 0.416,
     "phase": 3,
     "sharpe": 0.651,
     "turnover": 0.9842,
-    "vol": 0.0997,
+    "vol": 0.0996,
     "years": 6.83
    },
    {
     "arm": "smooth_k2",
-    "bars": 1661,
-    "cagr": 0.0533,
+    "bars": 1662,
+    "cagr": 0.0535,
     "cost_per_side": 0.001,
     "maxdd": -0.1452,
-    "oos_cagr": 0.017,
-    "oos_sharpe": 0.223,
+    "oos_cagr": 0.0176,
+    "oos_sharpe": 0.229,
     "phase": 3,
-    "sharpe": 0.59,
+    "sharpe": 0.593,
     "turnover": 0.9869,
     "vol": 0.0995,
     "years": 6.83
    },
    {
     "arm": "smooth_k3",
-    "bars": 1661,
-    "cagr": 0.0472,
+    "bars": 1662,
+    "cagr": 0.0473,
     "cost_per_side": 0.001,
     "maxdd": -0.162,
-    "oos_cagr": 0.016,
-    "oos_sharpe": 0.213,
+    "oos_cagr": 0.0162,
+    "oos_sharpe": 0.215,
     "phase": 3,
-    "sharpe": 0.534,
+    "sharpe": 0.535,
     "turnover": 0.965,
     "vol": 0.0987,
     "years": 6.83
    },
    {
     "arm": "smooth_k4",
-    "bars": 1661,
-    "cagr": 0.0403,
+    "bars": 1662,
+    "cagr": 0.0402,
     "cost_per_side": 0.001,
     "maxdd": -0.1739,
     "oos_cagr": 0.0105,
-    "oos_sharpe": 0.158,
+    "oos_sharpe": 0.157,
     "phase": 3,
-    "sharpe": 0.464,
+    "sharpe": 0.463,
     "turnover": 0.969,
     "vol": 0.0988,
     "years": 6.83
    },
    {
     "arm": "smooth_k6",
-    "bars": 1661,
-    "cagr": 0.0503,
+    "bars": 1662,
+    "cagr": 0.0504,
     "cost_per_side": 0.001,
     "maxdd": -0.1863,
-    "oos_cagr": 0.0397,
-    "oos_sharpe": 0.443,
+    "oos_cagr": 0.0398,
+    "oos_sharpe": 0.444,
     "phase": 3,
     "sharpe": 0.565,
     "turnover": 0.9496,
@@ -5108,7 +5109,7 @@
    }
   ],
   "script": "scripts\\etf_book_causal_rebuild.py",
-  "ts": "2026-12-04T07:41:22+0800",
+  "ts": "2026-12-04T17:22:51+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -5128,7 +5129,7 @@
      "phase_share": 0.5,
      "phase_share_pass": false,
      "phase_wins": 2,
-     "recovered_pp": -0.12
+     "recovered_pp": -0.13
     },
     {
      "admissible": false,
@@ -5137,7 +5138,7 @@
      "phase_share": 0.5,
      "phase_share_pass": false,
      "phase_wins": 2,
-     "recovered_pp": -0.49
+     "recovered_pp": -0.48
     },
     {
      "admissible": false,
@@ -5146,16 +5147,16 @@
      "phase_share": 0.25,
      "phase_share_pass": false,
      "phase_wins": 1,
-     "recovered_pp": -0.27
+     "recovered_pp": -0.23
     }
    ],
    "best_arm": "smooth_k2",
    "best_recovered_pp": 0.31,
    "chosen_arm": null,
    "dd_floor": -0.1864,
-   "declared_cagr": 0.0827,
+   "declared_cagr": 0.0823,
    "declared_maxdd": -0.1664,
-   "declared_sharpe": 0.861,
+   "declared_sharpe": 0.857,
    "phases": 4,
    "recommended_card_arm": "declared",
    "state": "IRRECOVERABLE",
@@ -5176,7 +5177,7 @@
     "best_arm": "smooth_k2",
     "best_pp": 0.31,
     "admissible": [],
-    "evidence_cutoff": "2026-12-03",
+    "evidence_cutoff": "2026-12-04",
     "readable": true
    },
    {
@@ -5184,11 +5185,11 @@
     "question": "is anything visible between the close and the fill worth that price",
     "artifact": "results/etf_book_overnight_gap.json",
     "prereg": "research/CASE_PREREG_E26_OVERNIGHT_GAP.md",
-    "state": "MIXED_ACROSS_PHASES",
+    "state": "NO_GAP_EDGE",
     "best_arm": "excl_upgap_q80",
-    "best_pp": 0.57,
+    "best_pp": 0.52,
     "admissible": [],
-    "evidence_cutoff": "2026-12-03",
+    "evidence_cutoff": "2026-12-04",
     "readable": true
    },
    {
@@ -5200,7 +5201,7 @@
     "best_arm": "k5",
     "best_pp": 0.07,
     "admissible": [],
-    "evidence_cutoff": "2026-12-03",
+    "evidence_cutoff": "2026-12-04",
     "readable": true
    }
   ],
@@ -5212,16 +5213,16 @@
   "missing": [],
   "levers": [],
   "cutoffs": [
-   "2026-12-03"
+   "2026-12-04"
   ],
   "faces_read": 3,
   "faces_total": 3,
   "verdict": "CLOSED",
-  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.57pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.07pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
+  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 NO_GAP_EDGE (+0.52pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.07pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
  },
  "underwater": {
   "artifact": "results/etf_book_underwater.json",
-  "bars": 1676,
+  "bars": 1677,
   "cell": "n12_vt08",
   "config": {
    "cost_bp_per_side": 10.0,
@@ -5234,34 +5235,34 @@
    "delta_maxdd": 0.0,
    "ok": true,
    "published": {
-    "cagr": 0.096,
-    "evidence_cutoff": "2026-12-03",
+    "cagr": 0.0963,
+    "evidence_cutoff": "2026-12-04",
     "maxdd": -0.1132,
     "published_bar_note": {
-     "columns": 1651,
+     "columns": 1654,
      "flip_prints": 169,
      "flip_thr": 0.35,
      "neutralised": true,
      "panel": "repaired (flip prints neutralised before any measurement)",
      "panel_digest": {
-      "amount_columns": 1651,
+      "amount_columns": 1654,
       "blocks": [
        "close",
        "open",
        "amount"
       ],
-      "columns": 1651,
-      "dates": 5294,
-      "digest": "e21e03ea3ec8fb63",
+      "columns": 1654,
+      "dates": 5295,
+      "digest": "88a32646bfc409ac",
       "first": "2005-02-23",
-      "last": "2026-12-03"
+      "last": "2026-12-04"
      },
-     "sentence": "本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1651 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
+     "sentence": "本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1654 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
      "symbols_with_a_flip": 159
     }
    },
    "recomputed": {
-    "cagr": 0.096,
+    "cagr": 0.0963,
     "maxdd": -0.1132
    },
    "tol": 5e-05,
@@ -5272,15 +5273,15 @@
    "censored": "entry/trough not regained on the last bar -- reported, never scored as 0",
    "forward": "annualised, calendar-year horizon via DateOffset, incomplete horizons skipped and counted"
   },
-  "evidence_cutoff": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
   "first_bar": "2020-01-03",
   "forward": {
    "1y": {
-    "entries": 1434,
+    "entries": 1435,
     "min": -0.072916,
-    "p5": -0.014341,
-    "p50": 0.084732,
-    "share_negative": 0.0837,
+    "p5": -0.014337,
+    "p50": 0.08463,
+    "share_negative": 0.0836,
     "skipped_no_full_horizon": 242,
     "worst_entry": {
      "annualised": -0.072916,
@@ -5289,10 +5290,10 @@
     }
    },
    "2y": {
-    "entries": 1191,
+    "entries": 1192,
     "min": 0.000314,
-    "p5": 0.018218,
-    "p50": 0.075115,
+    "p5": 0.018221,
+    "p50": 0.075128,
     "share_negative": 0.0,
     "skipped_no_full_horizon": 485,
     "worst_entry": {
@@ -5302,10 +5303,10 @@
     }
    },
    "3y": {
-    "entries": 949,
+    "entries": 950,
     "min": 0.014548,
-    "p5": 0.034081,
-    "p50": 0.071694,
+    "p5": 0.034091,
+    "p50": 0.071732,
     "share_negative": 0.0,
     "skipped_no_full_horizon": 727,
     "worst_entry": {
@@ -5315,11 +5316,11 @@
     }
    }
   },
-  "last_bar": "2026-12-03",
+  "last_bar": "2026-12-04",
   "recovery": {
    "censored": 16,
    "censored_share": 0.0095,
-   "entries": 1676,
+   "entries": 1677,
    "max_bars": 350.0,
    "median_bars": 1.0,
    "p90_bars": 14.0,
@@ -5457,77 +5458,77 @@
  "universe_lock": {
   "status": "ok",
   "artifact": "results\\etf_book_universe_lock.json",
-  "evidence_cutoff": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
   "verdict": "MIXED_ACROSS_PHASES",
-  "delta_mean_pp": 0.1025,
-  "delta_min_pp": -1.52,
-  "delta_max_pp": 0.8,
+  "delta_mean_pp": 0.08,
+  "delta_min_pp": -1.5,
+  "delta_max_pp": 0.82,
   "phases_lock_costs": 2,
   "phases": [
    {
     "phase": 0,
     "start": "2020-01-02",
-    "unlocked": 0.0827,
-    "locked": 0.0748,
-    "delta_pp": 0.79
+    "unlocked": 0.0823,
+    "locked": 0.0754,
+    "delta_pp": 0.69
    },
    {
     "phase": 1,
     "start": "2020-01-09",
-    "unlocked": 0.075,
-    "locked": 0.0716,
-    "delta_pp": 0.34
+    "unlocked": 0.0748,
+    "locked": 0.0717,
+    "delta_pp": 0.31
    },
    {
     "phase": 2,
     "start": "2020-01-16",
-    "unlocked": 0.0771,
-    "locked": 0.0691,
-    "delta_pp": 0.8
+    "unlocked": 0.0775,
+    "locked": 0.0693,
+    "delta_pp": 0.82
    },
    {
     "phase": 3,
     "start": "2020-01-23",
     "unlocked": 0.0595,
-    "locked": 0.0747,
-    "delta_pp": -1.52
+    "locked": 0.0745,
+    "delta_pp": -1.5
    }
   ],
   "lock_date": "2019-12-31",
-  "full_n": 1542,
+  "full_n": 1545,
   "locked_n": 192,
   "ladder": [
    {
     "universe": "unlocked",
-    "n_funds": 1542,
-    "cagr": 0.0827,
-    "sharpe": 0.861,
+    "n_funds": 1545,
+    "cagr": 0.0823,
+    "sharpe": 0.857,
     "maxdd": -0.1664,
     "vol": 0.1021
    },
    {
     "universe": "2014-12-31",
     "n_funds": 60,
-    "cagr": 0.048,
-    "sharpe": 0.523,
+    "cagr": 0.0486,
+    "sharpe": 0.53,
     "maxdd": -0.2015,
-    "vol": 0.1034
+    "vol": 0.1033
    },
    {
     "universe": "2019-12-31",
     "n_funds": 192,
-    "cagr": 0.0748,
-    "sharpe": 0.799,
+    "cagr": 0.0754,
+    "sharpe": 0.805,
     "maxdd": -0.1661,
-    "vol": 0.1003
+    "vol": 0.1002
    },
    {
     "universe": "2022-12-31",
     "n_funds": 662,
-    "cagr": 0.0876,
-    "sharpe": 0.889,
+    "cagr": 0.0877,
+    "sharpe": 0.89,
     "maxdd": -0.1664,
-    "vol": 0.1045
+    "vol": 0.1044
    }
   ],
   "picks": {
@@ -5570,14 +5571,14 @@
    "arms": {
     "as_coded": {
      "published": 0.096,
-     "recomputed": 0.096,
-     "diff_pp": 0.0,
+     "recomputed": 0.0963,
+     "diff_pp": 0.03,
      "ok": true
     },
     "declared": {
      "published": 0.0827,
-     "recomputed": 0.0827,
-     "diff_pp": 0.0,
+     "recomputed": 0.0823,
+     "diff_pp": 0.04,
      "ok": true
     }
    },
@@ -5588,20 +5589,20 @@
  "entry_gate": {
   "status": "ok",
   "artifact": "results\\etf_book_entry_gate.json",
-  "evidence_cutoff": "2026-12-03",
-  "panel_last_bar": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
+  "panel_last_bar": "2026-12-04",
   "verdict": "GATE_SITS_ON_PLATEAU",
-  "sentence": "halving or doubling the shipped cut moves the declared arm by at most 0.27pp and no gate beats it by more than 0.24pp, so 20M is a plateau -- the number is not load-bearing and any future line may inherit it safely",
+  "sentence": "halving or doubling the shipped cut moves the declared arm by at most 0.24pp and no gate beats it by more than 0.24pp, so 20M is a plateau -- the number is not load-bearing and any future line may inherit it safely",
   "shipped_cny": 20000000.0,
   "tol_pp": 1.0,
-  "near_max_pp": 0.27,
+  "near_max_pp": 0.24,
   "best_delta_pp": 0.24,
   "gates": [
    {
     "gate_m": 5.0,
     "gate_cny": 5000000.0,
-    "cagr": 0.0851,
-    "sharpe": 0.88,
+    "cagr": 0.0847,
+    "sharpe": 0.876,
     "maxdd": -0.1644,
     "median_names": 462,
     "min_names": 70,
@@ -5612,8 +5613,8 @@
    {
     "gate_m": 10.0,
     "gate_cny": 10000000.0,
-    "cagr": 0.0851,
-    "sharpe": 0.88,
+    "cagr": 0.0847,
+    "sharpe": 0.876,
     "maxdd": -0.1644,
     "median_names": 367,
     "min_names": 60,
@@ -5624,8 +5625,8 @@
    {
     "gate_m": 20.0,
     "gate_cny": 20000000.0,
-    "cagr": 0.0827,
-    "sharpe": 0.861,
+    "cagr": 0.0823,
+    "sharpe": 0.857,
     "maxdd": -0.1664,
     "median_names": 262,
     "min_names": 50,
@@ -5636,38 +5637,38 @@
    {
     "gate_m": 50.0,
     "gate_cny": 50000000.0,
-    "cagr": 0.08,
+    "cagr": 0.0799,
     "sharpe": 0.839,
     "maxdd": -0.2107,
     "median_names": 154,
     "min_names": 32,
     "max_names": 491,
     "turnover": 0.864,
-    "delta_pp": -0.27
+    "delta_pp": -0.24
    },
    {
     "gate_m": 100.0,
     "gate_cny": 100000000.0,
-    "cagr": 0.0824,
-    "sharpe": 0.856,
+    "cagr": 0.0825,
+    "sharpe": 0.857,
     "maxdd": -0.2171,
     "median_names": 94,
     "min_names": 21,
     "max_names": 356,
     "turnover": 0.772,
-    "delta_pp": -0.03
+    "delta_pp": 0.02
    },
    {
     "gate_m": 200.0,
     "gate_cny": 200000000.0,
-    "cagr": 0.047,
-    "sharpe": 0.505,
+    "cagr": 0.0469,
+    "sharpe": 0.504,
     "maxdd": -0.2607,
     "median_names": 55,
     "min_names": 16,
     "max_names": 230,
     "turnover": 0.678,
-    "delta_pp": -3.57
+    "delta_pp": -3.54
    }
   ],
   "widest_names": 462,
@@ -5676,11 +5677,11 @@
   "shipped_median_names": 262,
   "shipped_min_names": 50,
   "thinnest_day_names": 16,
-  "universe_measured": 1542,
-  "universe_published": 1542,
+  "universe_measured": 1545,
+  "universe_published": 1545,
   "control": {
-   "published_declared_cagr": 0.0827,
-   "arm_declared_cagr": 0.0827,
+   "published_declared_cagr": 0.0823,
+   "arm_declared_cagr": 0.0823,
    "delta_pp": 0.0,
    "tol_pp": 0.25
   }
@@ -5699,8 +5700,8 @@
   "status": "ok",
   "artifact": "results\\etf_book_forced_hold.json",
   "sibling_artifact": "results\\etf_book_exit_liquidity.json",
-  "evidence_cutoff": "2026-12-03",
-  "sibling_cutoff": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
+  "sibling_cutoff": "2026-12-04",
   "positions": 3984,
   "below_gate": 168,
   "share_below_gate": 0.0422,
@@ -5760,7 +5761,7 @@
  "capital": {
   "status": "ok",
   "artifact": "results\\etf_book_min_capital.json",
-  "evidence_cutoff": "2026-12-03",
+  "evidence_cutoff": "2026-12-04",
   "dw_median": 0.0315704,
   "model_nav": 197970.25,
   "real_nav": 633504.8,
@@ -5783,8 +5784,8 @@
   "delivered_rate_note": "the shelf reference is 8bp per side; the delivered card configures 10bp and the ticket engine says 10bp (agree). A neutral NAV is 1e4*min_fee/(rate*dw), so price it on the rate the book actually pays: at a higher rate the floor stops binding at a SMALLER account.",
   "lot": {
    "median": 187168.45,
-   "cellwise_median": 146976.63,
-   "p90": 289225.16,
+   "cellwise_median": 146984.68,
+   "p90": 289196.07,
    "units": 100,
    "price_median": 100.001,
    "weight_median": 0.05342834,
@@ -5794,27 +5795,27 @@
    "holdable_at": [
     {
      "capital": 10000.0,
-     "share": 0.291008
+     "share": 0.290834
     },
     {
      "capital": 20000.0,
-     "share": 0.379787
+     "share": 0.37961
     },
     {
      "capital": 50000.0,
-     "share": 0.417438
+     "share": 0.417238
     },
     {
      "capital": 100000.0,
-     "share": 0.417438
+     "share": 0.417238
     },
     {
      "capital": 200000.0,
-     "share": 0.716005
+     "share": 0.716175
     },
     {
      "capital": 400000.0,
-     "share": 0.993932
+     "share": 0.993936
     },
     {
      "capital": 1000000.0,
@@ -5840,96 +5841,96 @@
    "reference_capital": 187168.45,
    "reference": {
     "capital": 187168.45,
-    "bars": 1676,
+    "bars": 1677,
     "names_target": 12.0,
     "weight_sum": 0.64114012,
-    "under_pct": 0.356578,
-    "names_effective": 7.7211,
-    "residue_cny": 42789.78,
+    "under_pct": 0.356513,
+    "names_effective": 7.7218,
+    "residue_cny": 42781.96,
     "names_short": 4.0,
-    "names_effective_cellwise": 7.7211,
-    "residue_cny_cellwise": 37543.1
+    "names_effective_cellwise": 7.7218,
+    "residue_cny_cellwise": 37543.25
    },
    "rows": [
     {
      "capital": 10000.0,
      "names_target": 12.0,
-     "names_effective": 2.5112,
+     "names_effective": 2.5101,
      "names_short": 9.0,
-     "residue_cny": 5069.7,
-     "under_pct": 0.790732
+     "residue_cny": 5070.27,
+     "under_pct": 0.790821
     },
     {
      "capital": 20000.0,
      "names_target": 12.0,
-     "names_effective": 3.5088,
+     "names_effective": 3.5082,
      "names_short": 8.0,
-     "residue_cny": 9073.37,
-     "under_pct": 0.707596
+     "residue_cny": 9074.11,
+     "under_pct": 0.707654
     },
     {
      "capital": 50000.0,
      "names_target": 12.0,
-     "names_effective": 4.4047,
+     "names_effective": 4.4034,
      "names_short": 7.0,
-     "residue_cny": 20290.31,
-     "under_pct": 0.632945
+     "residue_cny": 20293.61,
+     "under_pct": 0.633047
     },
     {
      "capital": 100000.0,
      "names_target": 12.0,
-     "names_effective": 4.7155,
+     "names_effective": 4.7154,
      "names_short": 7.0,
-     "residue_cny": 38919.79,
-     "under_pct": 0.60704
+     "residue_cny": 38920.31,
+     "under_pct": 0.607048
     },
     {
      "capital": 200000.0,
      "names_target": 12.0,
-     "names_effective": 8.6481,
+     "names_effective": 8.6497,
      "names_short": 2.0,
-     "residue_cny": 35817.13,
-     "under_pct": 0.279324
+     "residue_cny": 35800.0,
+     "under_pct": 0.27919
     },
     {
      "capital": 400000.0,
      "names_target": 12.0,
-     "names_effective": 10.2167,
+     "names_effective": 10.2161,
      "names_short": 0.0,
-     "residue_cny": 38112.35,
-     "under_pct": 0.148612
+     "residue_cny": 38123.78,
+     "under_pct": 0.148656
     },
     {
      "capital": 1000000.0,
      "names_target": 12.0,
-     "names_effective": 11.2339,
+     "names_effective": 11.2337,
      "names_short": 0.0,
-     "residue_cny": 40931.34,
-     "under_pct": 0.063841
+     "residue_cny": 40940.44,
+     "under_pct": 0.063856
     },
     {
      "capital": 1500000.0,
      "names_target": 12.0,
-     "names_effective": 11.4896,
+     "names_effective": 11.4897,
      "names_short": 0.0,
-     "residue_cny": 40902.93,
-     "under_pct": 0.042531
+     "residue_cny": 40894.03,
+     "under_pct": 0.042522
     },
     {
      "capital": 3000000.0,
      "names_target": 12.0,
-     "names_effective": 11.7546,
+     "names_effective": 11.755,
      "names_short": 0.0,
-     "residue_cny": 39340.84,
-     "under_pct": 0.020454
+     "residue_cny": 39274.0,
+     "under_pct": 0.020419
     },
     {
      "capital": 10000000.0,
      "names_target": 12.0,
      "names_effective": 11.9228,
      "names_short": 0.0,
-     "residue_cny": 41252.82,
-     "under_pct": 0.006434
+     "residue_cny": 41255.22,
+     "under_pct": 0.006435
     }
    ]
   },
@@ -5939,8 +5940,8 @@
   "verdict": "FLOOR_BINDS_BELOW_197970_AND_MODEL_GENEROUS_ABOVE_633505",
   "small_capital": 10000.0,
   "small_cagr": -0.0797,
-  "small_ref_cagr": 0.0645,
-  "small_delta_pp": -14.42,
+  "small_ref_cagr": 0.0644,
+  "small_delta_pp": -14.41,
   "small_fee_cny": 10570.0,
   "big_capital": 10000000.0,
   "big_delta_pp": 0.56,
@@ -5951,7 +5952,7 @@
    {
     "window": "published_2020",
     "first_bar": "2020-01-02",
-    "last_bar": "2026-12-03",
+    "last_bar": "2026-12-04",
     "dw_median": 0.0315704,
     "dw_mean": 0.0315645,
     "model_nav": 197970.25,
@@ -5962,7 +5963,7 @@
    {
     "window": "full_2015",
     "first_bar": "2015-01-05",
-    "last_bar": "2026-12-03",
+    "last_bar": "2026-12-04",
     "dw_median": 0.02539374,
     "dw_mean": 0.02056059,
     "model_nav": 246123.64,
@@ -5993,7 +5994,7 @@
     "dw_median": 0.09350084,
     "model_nav": 66844.32,
     "delivered_nav": 53475.46,
-    "cagr_8bp": 0.0709
+    "cagr_8bp": 0.0708
    },
    {
     "n_hold": 8,
@@ -6001,7 +6002,7 @@
     "dw_median": 0.04881902,
     "model_nav": 128023.87,
     "delivered_nav": 102419.09,
-    "cagr_8bp": 0.0667
+    "cagr_8bp": 0.0666
    },
    {
     "n_hold": 12,
@@ -6009,7 +6010,7 @@
     "dw_median": 0.0315704,
     "model_nav": 197970.25,
     "delivered_nav": 158376.2,
-    "cagr_8bp": 0.0625
+    "cagr_8bp": 0.0624
    },
    {
     "n_hold": 20,
@@ -6062,9 +6063,9 @@
    {
     "arm": "declared",
     "gap_pp": 0.0,
-    "got_cagr": 0.0827,
+    "got_cagr": 0.0823,
     "ok": true,
-    "published_cagr": 0.0827
+    "published_cagr": 0.0823
    }
   ],
   "criteria": {
@@ -6089,12 +6090,12 @@
    "up_quantile": 0.8,
    "verdict_rule": "ADOPT_GAP iff some gap arm beats `declared` on CAGR by >= gap_min_pp AND its Sharpe is >= this run's `declared` Sharpe AND its max drawdown is no deeper than declared - dd_tol_pp AND it beats declared on CAGR in >= phase_share_min of the phases; MIXED_ACROSS_PHASES if the return line is cleared but the phase share is not (or the reverse); NO_GAP_EDGE otherwise -- the gap stays information"
   },
-  "elapsed_sec": 95.9,
-  "evidence_cutoff": "2026-12-03",
+  "elapsed_sec": 79.1,
+  "evidence_cutoff": "2026-12-04",
   "gap_stats": {
    "entry_bars": 84,
    "excluded_names_per_decision": {
-    "excl_absgap_q80": 152.6,
+    "excl_absgap_q80": 152.7,
     "excl_absgap_q90": 76.6,
     "excl_upgap_q80": 147.2
    },
@@ -6105,327 +6106,327 @@
   },
   "prereg": "research/CASE_PREREG_E26_OVERNIGHT_GAP.md",
   "published": {
-   "as_coded_cagr": 0.096,
-   "declared_cagr": 0.0827,
+   "as_coded_cagr": 0.0963,
+   "declared_cagr": 0.0823,
    "source": "results/etf_book_production/latest.json::execution_basis"
   },
   "rows": [
    {
     "arm": "declared",
-    "bars": 1676,
-    "cagr": 0.0827,
+    "bars": 1677,
+    "cagr": 0.0823,
     "cost_per_side": 0.001,
     "maxdd": -0.1664,
-    "oos_cagr": 0.1675,
-    "oos_sharpe": 1.602,
+    "oos_cagr": 0.1663,
+    "oos_sharpe": 1.592,
     "phase": 0,
-    "sharpe": 0.861,
+    "sharpe": 0.857,
     "turnover": 0.9459,
     "vol": 0.1021,
     "years": 6.92
    },
    {
     "arm": "gap_rank_up",
-    "bars": 1676,
-    "cagr": -0.0255,
+    "bars": 1677,
+    "cagr": -0.0253,
     "cost_per_side": 0.001,
-    "maxdd": -0.2857,
-    "oos_cagr": -0.0315,
-    "oos_sharpe": -0.298,
+    "maxdd": -0.2858,
+    "oos_cagr": -0.031,
+    "oos_sharpe": -0.293,
     "phase": 0,
-    "sharpe": -0.24,
-    "turnover": 0.7682,
+    "sharpe": -0.238,
+    "turnover": 0.7685,
     "vol": 0.0936,
     "years": 6.92
    },
    {
     "arm": "gap_rank_down",
-    "bars": 1676,
-    "cagr": 0.0491,
+    "bars": 1677,
+    "cagr": 0.0502,
     "cost_per_side": 0.001,
     "maxdd": -0.2099,
-    "oos_cagr": 0.0711,
-    "oos_sharpe": 0.666,
+    "oos_cagr": 0.0737,
+    "oos_sharpe": 0.688,
     "phase": 0,
-    "sharpe": 0.553,
+    "sharpe": 0.564,
     "turnover": 0.6994,
     "vol": 0.099,
     "years": 6.92
    },
    {
     "arm": "excl_absgap_q80",
-    "bars": 1676,
-    "cagr": 0.0615,
+    "bars": 1677,
+    "cagr": 0.0612,
     "cost_per_side": 0.001,
     "maxdd": -0.1841,
-    "oos_cagr": 0.1421,
-    "oos_sharpe": 1.34,
+    "oos_cagr": 0.141,
+    "oos_sharpe": 1.331,
     "phase": 0,
-    "sharpe": 0.662,
+    "sharpe": 0.659,
     "turnover": 0.9885,
     "vol": 0.1016,
     "years": 6.92
    },
    {
     "arm": "excl_absgap_q90",
-    "bars": 1676,
-    "cagr": 0.0795,
+    "bars": 1677,
+    "cagr": 0.0791,
     "cost_per_side": 0.001,
     "maxdd": -0.1605,
-    "oos_cagr": 0.1775,
-    "oos_sharpe": 1.676,
+    "oos_cagr": 0.1763,
+    "oos_sharpe": 1.667,
     "phase": 0,
-    "sharpe": 0.837,
+    "sharpe": 0.833,
     "turnover": 0.9737,
     "vol": 0.1012,
     "years": 6.92
    },
    {
     "arm": "excl_upgap_q80",
-    "bars": 1676,
-    "cagr": 0.0884,
+    "bars": 1677,
+    "cagr": 0.0875,
     "cost_per_side": 0.001,
-    "maxdd": -0.1863,
-    "oos_cagr": 0.1791,
-    "oos_sharpe": 1.633,
+    "maxdd": -0.1875,
+    "oos_cagr": 0.1762,
+    "oos_sharpe": 1.611,
     "phase": 0,
-    "sharpe": 0.908,
-    "turnover": 1.0005,
-    "vol": 0.1029,
+    "sharpe": 0.901,
+    "turnover": 0.9985,
+    "vol": 0.1027,
     "years": 6.92
    },
    {
     "arm": "declared",
-    "bars": 1671,
-    "cagr": 0.075,
+    "bars": 1672,
+    "cagr": 0.0748,
     "cost_per_side": 0.001,
     "maxdd": -0.1719,
-    "oos_cagr": 0.1477,
-    "oos_sharpe": 1.315,
+    "oos_cagr": 0.1473,
+    "oos_sharpe": 1.312,
     "phase": 1,
-    "sharpe": 0.771,
+    "sharpe": 0.77,
     "turnover": 0.9495,
     "vol": 0.1047,
     "years": 6.9
    },
    {
     "arm": "gap_rank_up",
-    "bars": 1671,
+    "bars": 1672,
     "cagr": -0.0126,
     "cost_per_side": 0.001,
-    "maxdd": -0.3069,
-    "oos_cagr": 0.0144,
-    "oos_sharpe": 0.187,
+    "maxdd": -0.3076,
+    "oos_cagr": 0.0152,
+    "oos_sharpe": 0.194,
     "phase": 1,
     "sharpe": -0.081,
-    "turnover": 0.7431,
-    "vol": 0.101,
+    "turnover": 0.7415,
+    "vol": 0.1007,
     "years": 6.9
    },
    {
     "arm": "gap_rank_down",
-    "bars": 1671,
-    "cagr": 0.0258,
+    "bars": 1672,
+    "cagr": 0.0266,
     "cost_per_side": 0.001,
     "maxdd": -0.1713,
-    "oos_cagr": 0.0633,
-    "oos_sharpe": 0.63,
+    "oos_cagr": 0.0652,
+    "oos_sharpe": 0.647,
     "phase": 1,
-    "sharpe": 0.314,
+    "sharpe": 0.322,
     "turnover": 0.6581,
     "vol": 0.1003,
     "years": 6.9
    },
    {
     "arm": "excl_absgap_q80",
-    "bars": 1671,
-    "cagr": 0.0849,
+    "bars": 1672,
+    "cagr": 0.0848,
     "cost_per_side": 0.001,
     "maxdd": -0.1604,
-    "oos_cagr": 0.1615,
-    "oos_sharpe": 1.38,
+    "oos_cagr": 0.1612,
+    "oos_sharpe": 1.378,
     "phase": 1,
-    "sharpe": 0.844,
+    "sharpe": 0.843,
     "turnover": 0.9522,
-    "vol": 0.1074,
+    "vol": 0.1073,
     "years": 6.9
    },
    {
     "arm": "excl_absgap_q90",
-    "bars": 1671,
-    "cagr": 0.0851,
+    "bars": 1672,
+    "cagr": 0.085,
     "cost_per_side": 0.001,
     "maxdd": -0.156,
-    "oos_cagr": 0.1533,
-    "oos_sharpe": 1.372,
+    "oos_cagr": 0.153,
+    "oos_sharpe": 1.369,
     "phase": 1,
-    "sharpe": 0.863,
+    "sharpe": 0.861,
     "turnover": 0.9247,
     "vol": 0.1049,
     "years": 6.9
    },
    {
     "arm": "excl_upgap_q80",
-    "bars": 1671,
-    "cagr": 0.0784,
+    "bars": 1672,
+    "cagr": 0.0789,
     "cost_per_side": 0.001,
     "maxdd": -0.1583,
-    "oos_cagr": 0.1668,
-    "oos_sharpe": 1.375,
+    "oos_cagr": 0.1681,
+    "oos_sharpe": 1.385,
     "phase": 1,
-    "sharpe": 0.78,
-    "turnover": 0.9865,
-    "vol": 0.1082,
+    "sharpe": 0.785,
+    "turnover": 0.9863,
+    "vol": 0.1081,
     "years": 6.9
    },
    {
     "arm": "declared",
-    "bars": 1666,
-    "cagr": 0.0771,
+    "bars": 1667,
+    "cagr": 0.0775,
     "cost_per_side": 0.001,
     "maxdd": -0.2052,
-    "oos_cagr": 0.1622,
-    "oos_sharpe": 1.349,
+    "oos_cagr": 0.1629,
+    "oos_sharpe": 1.354,
     "phase": 2,
-    "sharpe": 0.763,
+    "sharpe": 0.766,
     "turnover": 0.9616,
-    "vol": 0.1093,
+    "vol": 0.1092,
     "years": 6.88
    },
    {
     "arm": "gap_rank_up",
-    "bars": 1666,
-    "cagr": -0.0204,
+    "bars": 1667,
+    "cagr": -0.0201,
     "cost_per_side": 0.001,
     "maxdd": -0.3127,
-    "oos_cagr": 0.0082,
-    "oos_sharpe": 0.134,
+    "oos_cagr": 0.009,
+    "oos_sharpe": 0.142,
     "phase": 2,
-    "sharpe": -0.181,
+    "sharpe": -0.177,
     "turnover": 0.7086,
     "vol": 0.0942,
     "years": 6.88
    },
    {
     "arm": "gap_rank_down",
-    "bars": 1666,
-    "cagr": 0.0436,
+    "bars": 1667,
+    "cagr": 0.0439,
     "cost_per_side": 0.001,
     "maxdd": -0.2268,
-    "oos_cagr": 0.0873,
-    "oos_sharpe": 1.032,
+    "oos_cagr": 0.088,
+    "oos_sharpe": 1.04,
     "phase": 2,
-    "sharpe": 0.541,
+    "sharpe": 0.544,
     "turnover": 0.6712,
     "vol": 0.0897,
     "years": 6.88
    },
    {
     "arm": "excl_absgap_q80",
-    "bars": 1666,
-    "cagr": 0.0673,
+    "bars": 1667,
+    "cagr": 0.0674,
     "cost_per_side": 0.001,
     "maxdd": -0.1864,
     "oos_cagr": 0.1309,
-    "oos_sharpe": 1.188,
+    "oos_sharpe": 1.189,
     "phase": 2,
-    "sharpe": 0.701,
-    "turnover": 0.9753,
+    "sharpe": 0.702,
+    "turnover": 0.9758,
     "vol": 0.1045,
     "years": 6.88
    },
    {
     "arm": "excl_absgap_q90",
-    "bars": 1666,
-    "cagr": 0.0777,
+    "bars": 1667,
+    "cagr": 0.078,
     "cost_per_side": 0.001,
     "maxdd": -0.2027,
-    "oos_cagr": 0.1552,
-    "oos_sharpe": 1.379,
+    "oos_cagr": 0.1559,
+    "oos_sharpe": 1.385,
     "phase": 2,
-    "sharpe": 0.796,
+    "sharpe": 0.799,
     "turnover": 0.9906,
     "vol": 0.1047,
     "years": 6.88
    },
    {
     "arm": "excl_upgap_q80",
-    "bars": 1666,
-    "cagr": 0.0595,
+    "bars": 1667,
+    "cagr": 0.059,
     "cost_per_side": 0.001,
     "maxdd": -0.1976,
-    "oos_cagr": 0.124,
-    "oos_sharpe": 1.15,
+    "oos_cagr": 0.1226,
+    "oos_sharpe": 1.134,
     "phase": 2,
-    "sharpe": 0.633,
-    "turnover": 0.9953,
-    "vol": 0.1037,
+    "sharpe": 0.627,
+    "turnover": 0.9962,
+    "vol": 0.1038,
     "years": 6.88
    },
    {
     "arm": "declared",
-    "bars": 1661,
+    "bars": 1662,
     "cagr": 0.0595,
     "cost_per_side": 0.001,
     "maxdd": -0.1454,
-    "oos_cagr": 0.0366,
-    "oos_sharpe": 0.415,
+    "oos_cagr": 0.0368,
+    "oos_sharpe": 0.416,
     "phase": 3,
     "sharpe": 0.651,
     "turnover": 0.9842,
-    "vol": 0.0997,
+    "vol": 0.0996,
     "years": 6.83
    },
    {
     "arm": "gap_rank_up",
-    "bars": 1661,
-    "cagr": 0.0335,
+    "bars": 1662,
+    "cagr": 0.0338,
     "cost_per_side": 0.001,
     "maxdd": -0.1448,
-    "oos_cagr": 0.0636,
-    "oos_sharpe": 0.748,
+    "oos_cagr": 0.0643,
+    "oos_sharpe": 0.755,
     "phase": 3,
-    "sharpe": 0.437,
-    "turnover": 0.644,
-    "vol": 0.0867,
+    "sharpe": 0.441,
+    "turnover": 0.6434,
+    "vol": 0.0868,
     "years": 6.83
    },
    {
     "arm": "gap_rank_down",
-    "bars": 1661,
-    "cagr": 0.0391,
+    "bars": 1662,
+    "cagr": 0.0393,
     "cost_per_side": 0.001,
-    "maxdd": -0.2003,
-    "oos_cagr": 0.0543,
-    "oos_sharpe": 0.562,
+    "maxdd": -0.201,
+    "oos_cagr": 0.0551,
+    "oos_sharpe": 0.57,
     "phase": 3,
-    "sharpe": 0.448,
-    "turnover": 0.7177,
+    "sharpe": 0.45,
+    "turnover": 0.7181,
     "vol": 0.0999,
     "years": 6.83
    },
    {
     "arm": "excl_absgap_q80",
-    "bars": 1661,
-    "cagr": 0.0418,
+    "bars": 1662,
+    "cagr": 0.0419,
     "cost_per_side": 0.001,
     "maxdd": -0.1946,
-    "oos_cagr": 0.0141,
-    "oos_sharpe": 0.194,
+    "oos_cagr": 0.0142,
+    "oos_sharpe": 0.196,
     "phase": 3,
     "sharpe": 0.483,
     "turnover": 0.991,
-    "vol": 0.098,
+    "vol": 0.0979,
     "years": 6.83
    },
    {
     "arm": "excl_absgap_q90",
-    "bars": 1661,
+    "bars": 1662,
     "cagr": 0.0521,
     "cost_per_side": 0.001,
     "maxdd": -0.1679,
-    "oos_cagr": 0.0227,
-    "oos_sharpe": 0.279,
+    "oos_cagr": 0.0228,
+    "oos_sharpe": 0.28,
     "phase": 3,
     "sharpe": 0.583,
     "turnover": 0.9909,
@@ -6434,21 +6435,21 @@
    },
    {
     "arm": "excl_upgap_q80",
-    "bars": 1661,
+    "bars": 1662,
     "cagr": 0.0357,
     "cost_per_side": 0.001,
     "maxdd": -0.208,
-    "oos_cagr": 0.002,
-    "oos_sharpe": 0.07,
+    "oos_cagr": 0.0021,
+    "oos_sharpe": 0.072,
     "phase": 3,
-    "sharpe": 0.426,
+    "sharpe": 0.427,
     "turnover": 0.9614,
-    "vol": 0.0962,
+    "vol": 0.0961,
     "years": 6.83
    }
   ],
   "script": "scripts\\etf_book_overnight_gap.py",
-  "ts": "2026-12-04T07:42:59+0800",
+  "ts": "2026-12-04T17:24:11+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -6456,7 +6457,7 @@
      "admissible": false,
      "arm": "gap_rank_up",
      "full_span_tests_pass": false,
-     "gained_pp": -10.82,
+     "gained_pp": -10.76,
      "phase_share": 0.0,
      "phase_share_pass": false,
      "phase_wins": 0
@@ -6465,7 +6466,7 @@
      "admissible": false,
      "arm": "gap_rank_down",
      "full_span_tests_pass": false,
-     "gained_pp": -3.36,
+     "gained_pp": -3.21,
      "phase_share": 0.0,
      "phase_share_pass": false,
      "phase_wins": 0
@@ -6474,7 +6475,7 @@
      "admissible": false,
      "arm": "excl_absgap_q80",
      "full_span_tests_pass": false,
-     "gained_pp": -2.12,
+     "gained_pp": -2.11,
      "phase_share": 0.25,
      "phase_share_pass": false,
      "phase_wins": 1
@@ -6491,23 +6492,23 @@
     {
      "admissible": false,
      "arm": "excl_upgap_q80",
-     "full_span_tests_pass": true,
-     "gained_pp": 0.57,
+     "full_span_tests_pass": false,
+     "gained_pp": 0.52,
      "phase_share": 0.5,
      "phase_share_pass": false,
      "phase_wins": 2
     }
    ],
    "best_arm": "excl_upgap_q80",
-   "best_gained_pp": 0.57,
+   "best_gained_pp": 0.52,
    "chosen_arm": null,
    "dd_floor": -0.1864,
-   "declared_cagr": 0.0827,
+   "declared_cagr": 0.0823,
    "declared_maxdd": -0.1664,
-   "declared_sharpe": 0.861,
+   "declared_sharpe": 0.857,
    "phases": 4,
    "recommended_card_arm": "declared",
-   "state": "MIXED_ACROSS_PHASES",
+   "state": "NO_GAP_EDGE",
    "state_rule_detail": "MIXED_ACROSS_PHASES requires the return line to be cleared first; a gain smaller than gap_min_pp is NO_GAP_EDGE however consistently it wins"
   },
   "status": "ok",
@@ -40825,7 +40826,7 @@
   "target_pp": 5.0,
   "n_readable": 4,
   "n_priced": 3,
-  "generated": "2026-12-03T02:48:39+0800",
+  "generated": "2026-12-04T17:27:10+0800",
   "evidence_cutoff": "2026-12-02"
  },
  "floor_provenance": {
@@ -40837,31 +40838,31 @@
   "identity": [
    {
     "cell": "baseline_published",
-    "k": 0.4566302862732046,
-    "beta": 0.4379910969819878,
+    "k": 0.4566302862732048,
+    "beta": 0.4379910969819876,
     "k_x_beta": 0.2,
     "err_vs_target": 0.0
    },
    {
     "cell": "window",
-    "k": 0.7490078933279846,
-    "beta": 0.26701988294323836,
+    "k": 0.7490078933279853,
+    "beta": 0.2670198829432381,
     "k_x_beta": 0.2,
     "err_vs_target": 0.0
    },
    {
     "cell": "universe",
-    "k": 0.4316458355765037,
-    "beta": 0.46334282301804475,
+    "k": 0.43164583557650393,
+    "beta": 0.4633428230180445,
     "k_x_beta": 0.2,
     "err_vs_target": 0.0
    },
    {
     "cell": "window_x_universe",
-    "k": 0.6671776681428271,
-    "beta": 0.29977022545842275,
-    "k_x_beta": 0.20000000000000004,
-    "err_vs_target": 2.7755575615628914e-17
+    "k": 0.6671776681428274,
+    "beta": 0.2997702254584226,
+    "k_x_beta": 0.2,
+    "err_vs_target": 0.0
    },
    {
     "cell": "denominator",
@@ -40874,42 +40875,42 @@
   "grid": {
    "common|all": {
     "cell": "window",
-    "k": 0.7490078933279846,
-    "beta": 0.26701988294323836,
+    "k": 0.7490078933279853,
+    "beta": 0.2670198829432381,
     "bars": 771,
     "note": ""
    },
    "common|graded": {
     "cell": "window_x_universe",
-    "k": 0.6671776681428271,
-    "beta": 0.29977022545842275,
+    "k": 0.6671776681428274,
+    "beta": 0.2997702254584226,
     "bars": 771,
     "note": ""
    },
    "full|all": {
     "cell": "baseline_published",
-    "k": 0.4566302862732046,
-    "beta": 0.4379910969819878,
-    "bars": 1676,
+    "k": 0.4566302862732048,
+    "beta": 0.4379910969819876,
+    "bars": 1677,
     "note": ""
    },
    "full|graded": {
     "cell": "universe",
-    "k": 0.4316458355765037,
-    "beta": 0.46334282301804475,
-    "bars": 1676,
+    "k": 0.43164583557650393,
+    "beta": 0.4633428230180445,
+    "bars": 1677,
     "note": ""
    }
   },
   "effects": {
-   "floor_full_window": 0.4316458355765037,
-   "floor_common_window": 0.6671776681428271,
-   "floor_all_universe": 0.4566302862732046,
-   "floor_graded_universe": 0.4316458355765037,
-   "floor_full_all": 0.4566302862732046,
-   "floor_full_graded": 0.4316458355765037,
-   "floor_common_all": 0.7490078933279846,
-   "floor_common_graded": 0.6671776681428271,
+   "floor_full_window": 0.43164583557650393,
+   "floor_common_window": 0.6671776681428274,
+   "floor_all_universe": 0.4566302862732048,
+   "floor_graded_universe": 0.43164583557650393,
+   "floor_full_all": 0.4566302862732048,
+   "floor_full_graded": 0.43164583557650393,
+   "floor_common_all": 0.7490078933279853,
+   "floor_common_graded": 0.6671776681428274,
    "window_effect_k": -0.235532,
    "window_effect_pp": -23.55,
    "window_effect_cny": -235531.83,
@@ -40927,20 +40928,20 @@
   },
   "issuing_cell": {
    "cell": "universe",
-   "beta": 0.46334282301804475,
-   "k": 0.4316458355765037,
-   "bars": 1676,
+   "beta": 0.4633428230180445,
+   "k": 0.43164583557650393,
+   "bars": 1677,
    "window": "full",
    "universe": "graded (equity,commodity,convertible)"
   },
   "issuing_cell_is_the_floor": true,
-  "sentence": "the floor is not a version of the rule: k*beta == 0.2000 on all 5 cells, so the floor is the target divided by the largest beta measured -- issued by `universe` (1676 bars). Of the -21.05pp between the widest floor (k=0.456630) and the narrowest (k=0.667178), -23.55pp (112%) comes from shrinking the window from the full panel to 1676 bars and only 2.50pp from grading the universe on that same short stretch (2.50pp if the universe is graded on the full panel); the two knobs interact by -5.68pp. Read as money on CNY 1,000,000 NAV: the window alone accounts for CNY -235,532 of the gap.",
+  "sentence": "the floor is not a version of the rule: k*beta == 0.2000 on all 5 cells, so the floor is the target divided by the largest beta measured -- issued by `universe` (1677 bars). Of the -21.05pp between the widest floor (k=0.456630) and the narrowest (k=0.667178), -23.55pp (112%) comes from shrinking the window from the full panel to 1677 bars and only 2.50pp from grading the universe on that same short stretch (2.50pp if the universe is graded on the full panel); the two knobs interact by -5.68pp. Read as money on CNY 1,000,000 NAV: the window alone accounts for CNY -235,532 of the gap.",
   "not_measured": [
    "the short window is one calendar stretch (2025-07..2026-10), not a sample of stretches: a rolling 306-bar beta path would say whether the window knob is a level shift or a phase effect, and this face does not compute it",
    "whether a longer window is the RIGHT window: this face only prices the knob, it does not elect one (r1446's caliber prereg)",
    "the floor's own drift as the window slides: today's 306 bars end 2026-10-14, so the floor will be re-issued on a different stretch next month"
   ],
-  "evidence_cutoff": "2026-12-02"
+  "evidence_cutoff": "2026-12-03"
  },
  "vol_target_gate": {
   "status": "ok",
@@ -42342,10 +42343,10 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 381.3,
+  "owner_silent_h": 381.8,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 381.3 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 381.8 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
