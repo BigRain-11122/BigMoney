@@ -194,7 +194,7 @@ def _is_gpu_scalar(k, gf):
     return bool(GPU_KEY_RE.match(k))
 
 
-def gpu_chokepoint(fields, verdict, force=False):
+def gpu_chokepoint(fields, verdict, force=False, probe=None):
     """Replace every caller-supplied GPU spelling with one probe's whole face.
 
     WHY (r1284): the heartbeat is merge-only, so a per-round closeout script that
@@ -206,6 +206,7 @@ def gpu_chokepoint(fields, verdict, force=False):
     A failed probe drops them (warning) rather than inventing a number.
     """
     gf = _gpu_face_mod()
+    caller_probe = probe
     gpu_keys = [k for k in (fields or {}) if _is_gpu_scalar(k, gf)]
     nested_keys = [k for k, val in (fields or {}).items()
                    if isinstance(val, dict) and val
@@ -217,7 +218,7 @@ def gpu_chokepoint(fields, verdict, force=False):
             if not _is_gpu_scalar(k, gf) and k not in nested_keys}
     try:
         gf = _gpu_face_mod()
-        probe = gf.probe_live()
+        probe = probe if probe is not None else gf.probe_live()
     except Exception as ex:
         dropped = gpu_keys + nested_keys
         verdict["warnings"].append(
@@ -242,13 +243,18 @@ def gpu_chokepoint(fields, verdict, force=False):
     for k in nested_keys:
         kept[k] = _owned_nested(fields[k], gf, probe)
     verdict["gpu_probe"] = probe
+    # r2465: a call that already probed (gpu_face.apply) passes its reading in, so
+    # one write states one GPU reading. Two probes per write is how the same face
+    # came to hold free=12909 beside free=3501 while both were "fresh".
+    verdict["gpu_probe_source"] = "caller" if caller_probe is not None else "probe"
     verdict["gpu_replaced"] = gpu_keys
     if nested_keys:
         verdict["gpu_nested_restated"] = nested_keys
     return kept
 
 
-def write(project, fields, state_path=None, heart_path=None, heal=True):
+def write(project, fields, state_path=None, heart_path=None, heal=True,
+          gpu_probe=None):
     """Merge `fields` into the heartbeat. Returns (verdict, rc)."""
     v = {"tool": "heartbeat_write", "applied": [], "healed": [],
          "mirrors_synced": {}, "warnings": []}
@@ -316,7 +322,7 @@ def write(project, fields, state_path=None, heart_path=None, heal=True):
     except Exception as ex:
         gpu_force = False
         v["warnings"].append("gpu audit skipped: %s" % str(ex)[:120])
-    fields = gpu_chokepoint(fields, v, force=gpu_force)
+    fields = gpu_chokepoint(fields, v, force=gpu_force, probe=gpu_probe)
     for k, val in (fields or {}).items():
         if hb.get(k) != val:
             hb[k] = val
@@ -344,7 +350,10 @@ def write(project, fields, state_path=None, heart_path=None, heal=True):
         if hb.get("gpu_util_pct") is None or hb.get("gpu_free_gb") is None:
             try:
                 gf = _gpu_face_mod()
-                fam = gf.fields_from(gf.probe_live(), gf._stamp())
+                # r2465: reuse the write's own reading when the caller brought one.
+                fam = (gf.fields_from(gpu_probe, gf._stamp())
+                       if gpu_probe is not None
+                       else gf.fields_from(gf.probe_live(), gf._stamp()))
             except Exception as ex:
                 fam = {}
                 v["warnings"].append("gpu fill skipped: %s" % str(ex)[:120])
@@ -781,6 +790,54 @@ def selftest():
     finally:
         mf20.probe = real_m20
     leg("L20 caller reading wins over the probe", 2.5, _load(hp).get("cpu_pct"))
+
+    # L21 r2465: one write = one GPU reading. gpu_face.apply already probes, and the
+    #     chokepoint probed again, so a busy GPU left two samples in one face
+    #     (free=12909 beside free=3501, both carrying a fresh stamp) -- the pre-commit
+    #     claw then blocked every round, and the round that shipped it had to bypass
+    #     the claw. A caller that brings a reading must not be re-probed.
+    t = os.path.join(tmp, "L21")
+    hp = _fixture(t, A, heart_ack=A,
+                  extra_heart={"gpu_mem_free_mib": 3501, "gpu_free_mib": 3501,
+                               "gpu_used_mib": 12883, "gpu_mem_total_mib": 16384})
+    gf21 = _gpu_face_mod()
+    real_p21 = gf21.probe_live
+
+    def _no_probe(smi=None):
+        raise AssertionError("second probe in one write")
+
+    fixed21 = {"util_pct": 31.0, "used_mib": 3475, "total_mib": 16384}
+    gf21.probe_live = _no_probe
+    try:
+        v, rc = write(t, gf21.fields_from(fixed21, "2026-12-04T15:00:00+08:00"),
+                      gpu_probe=fixed21)
+    finally:
+        gf21.probe_live = real_p21
+    h = _load(hp)
+    leg("L21 caller's single probe is not re-probed (face self-consistent)", True,
+        rc == 0 and gf21.audit(h) == [] and h.get("gpu_mem_free_mib") == 12909
+        and (v.get("gpu_probe_source") == "caller"),
+        "rc=%s audit=%s gpu_mem_free_mib=%s src=%s" % (
+            rc, gf21.audit(h) or "none", h.get("gpu_mem_free_mib"),
+            v.get("gpu_probe_source")))
+
+    # L21b the same write WITHOUT a caller reading still probes (the guard did not
+    #     simply stop owning the face).
+    t = os.path.join(tmp, "L21b")
+    hp = _fixture(t, A, heart_ack=A,
+                  extra_heart={"gpu_free_mib": 999, "gpu_used_mib": 999,
+                               "gpu_mem_total_mib": 16384})
+    gf21.probe_live = lambda smi=None: fixed21
+    try:
+        v, rc = write(t, {"did": "r", "gpu_free_mib": 1})
+    finally:
+        gf21.probe_live = real_p21
+    h = _load(hp)
+    leg("L21b no caller reading -> chokepoint probes as before", True,
+        rc == 0 and h.get("gpu_free_mib") == 12909
+        and (v.get("gpu_probe_source") == "probe"),
+        "rc=%s free=%s src=%s" % (rc, h.get("gpu_free_mib"),
+                                  v.get("gpu_probe_source")))
 
     ok = sum(1 for _, p in legs if p)
     print("\nselftest %d/%d %s" % (ok, len(legs),

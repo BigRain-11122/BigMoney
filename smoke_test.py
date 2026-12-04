@@ -3775,6 +3775,17 @@ def main() -> int:
              "scripts/etf_book_grid_floor.py", ["selftest"]),
             ("product: etf_book_grid_floor (face and page re-derived, constant vs grid)",
              "scripts/etf_book_grid_floor.py", ["check"]),
+            # r2465: the cost of this book was always published as one window average (1.30 pp/yr).
+            # A reader cannot tell from an average whether it is spread thin or lands in the years
+            # that earn least, so this face attributes every fill to the calendar year of the
+            # decision that caused it. The selftest pins: attribution by decision year, the frozen
+            # verdict ladder (each class reachable, boundaries on the stated side), that a year
+            # with no positive gross is never certified cheap, and the band that lets the two
+            # independent readings differ by exactly the year's own growth -- and no more.
+            ("product: etf_book_cost_year_split (cost attributed to the year that caused it)",
+             "scripts/etf_book_cost_year_split.py", ["selftest"]),
+            ("product: etf_book_cost_year_split (face and page re-derived, year by year)",
+             "scripts/etf_book_cost_year_split.py", ["check"]),
             # r1907: the card and the executable sheet quote a width whose licence lives on a
             # face the chain rebuilds AFTER them, so the readers lag every time the family's
             # verdict moves (r1905: ONE_WORLD on the family, none on the card). The legs pin

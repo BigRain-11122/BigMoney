@@ -586,7 +586,11 @@ def cmd_apply(project=ROOT, smi=None):
             print(json.dumps({"restate_skipped": str(ex)[:120]}, sort_keys=True))
     sys.path.insert(0, ROOT)
     from Tools import heartbeat_write
-    v, rc = heartbeat_write.write(project, fields)
+    # r2465: hand the writer the same reading this call already paid for. Without it
+    # heartbeat_write pays a second probe, and with a busy GPU the two samples differ
+    # by tens-to-thousands of MiB -- the face then holds two "fresh" readings of one
+    # GPU and the pre-commit claw (family spread > TOL_MIB) blocks every round.
+    v, rc = heartbeat_write.write(project, fields, gpu_probe=p)
     v["probe"] = p
     v["face"] = fields["gpu_face"]
     print(json.dumps(v, ensure_ascii=False, sort_keys=True))
@@ -837,6 +841,43 @@ def selftest():
     leg("L10d staged gate blocks a non-object face",
         True, judge_staged_faces([("fleet/machines/x.json", b"[1,2]")])[0]["error"]
         == "heartbeat is not an object")
+
+    # L12 r2465: apply() paid one probe and heartbeat_write paid a second, so a busy
+    #      GPU shipped a face holding two "fresh" readings (free=12909 beside
+    #      free=3501). The pre-commit claw then blocked every round, and the round
+    #      that shipped it bypassed the claw. One write must state one reading.
+    t2 = os.path.join(tmp, "L12")
+    os.makedirs(t2)
+    os.makedirs(os.path.join(t2, "fleet", "machines"))
+    with io.open(os.path.join(t2, "fleet", "machine.json"), "w",
+                 encoding="utf-8") as fh:
+        json.dump({"machine_id": "bm-y"}, fh)
+    hp2 = os.path.join(t2, "fleet", "machines", "bm-y.json")
+    with io.open(hp2, "w", encoding="utf-8") as fh:
+        json.dump({"machine_id": "bm-y", "gpu_mem_free_mib": 3501,
+                   "gpu_free_mib": 3501, "gpu_used_mib": 12883,
+                   "gpu_mem_total_mib": 16384,
+                   "heartbeat_epoch_utc": 1792000000,
+                   "clock_read": "2026-12-04T15:00:00+08:00",
+                   "ts": "2026-12-04T15:00:00+08:00"}, fh)
+    _calls = {"n": 0}
+
+    def _once(smi=None):
+        _calls["n"] += 1
+        if _calls["n"] > 1:
+            raise AssertionError("apply probed twice in one write")
+        return {"util_pct": 31.0, "used_mib": 3475, "total_mib": 16384}
+
+    _real_probe = globals()["probe_live"]
+    globals()["probe_live"] = _once
+    try:
+        rc12 = cmd_apply(t2)
+    finally:
+        globals()["probe_live"] = _real_probe
+    face12 = json.load(io.open(hp2, encoding="utf-8"))
+    leg("L12 apply() spends ONE probe (face self-consistent, no drift)",
+        True, rc12 == 0 and audit(face12) == [] and _calls["n"] == 1,
+        "rc=%s probes=%s audit=%s" % (rc12, _calls["n"], audit(face12) or "none"))
 
     ok = sum(1 for _, p in legs if p)
     print("\nselftest %d/%d %s" % (ok, len(legs), "PASS" if ok == len(legs) else "FAIL"))

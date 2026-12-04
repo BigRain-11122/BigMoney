@@ -1,0 +1,127 @@
+{
+ "aggregate": {
+  "biggest_cost": {
+   "cost_pp": 1.8,
+   "year": 2023
+  },
+  "cost_share_of_gross_pct": 6.81,
+  "gross_cagr_pct": 12.93,
+  "net_cagr_pct": 11.48,
+  "total_cost_cny_per_1m": 89800.0,
+  "total_cost_pp": 8.98,
+  "total_cost_pp_per_year": 1.298,
+  "total_gross_pp": 131.821,
+  "worst_share": {
+   "cost_pp": 1.348,
+   "gross_pct": 2.516,
+   "share_pct": 53.58,
+   "year": 2026
+  },
+  "years": 6.92
+ },
+ "caliber": "成本按决策日归年；毛利/净利均为年内首尾口径。逐年成本点不随年份复利，全窗合计与 CAGR 差值的差异来自复利。判词只描述成本相对本书自己的毛利，不是「书好/书坏」的判断（那是 keep 线的事）。",
+ "control": {
+  "cost_fn_vs_scalar_max_delta": 0.0,
+  "n_rebalances": 84,
+  "series_over_pp_max": 1.441,
+  "series_over_pp_min": 0.9925,
+  "years_out_of_bound": []
+ },
+ "evidence_cutoff": "2026-12-03",
+ "generated": "2026-12-04T15:10:49+08:00",
+ "panel": {
+  "first_bar": "2020-01-03",
+  "n_bars": 1676,
+  "n_cols": 1542,
+  "n_flip_repaired": 169
+ },
+ "rows": [
+  {
+   "cost_cny_per_1m": 9333.3,
+   "cost_pp": 0.933,
+   "cost_pp_series": 0.926,
+   "gross_pct": 8.223,
+   "n_bars": 242,
+   "net_pct": 7.297,
+   "partial": false,
+   "share_pct": 11.35,
+   "year": 2020
+  },
+  {
+   "cost_cny_per_1m": 11706.4,
+   "cost_pp": 1.171,
+   "cost_pp_series": 1.264,
+   "gross_pct": 8.578,
+   "n_bars": 243,
+   "net_pct": 7.313,
+   "partial": false,
+   "share_pct": 13.65,
+   "year": 2021
+  },
+  {
+   "cost_cny_per_1m": 10793.4,
+   "cost_pp": 1.079,
+   "cost_pp_series": 1.117,
+   "gross_pct": 3.956,
+   "n_bars": 242,
+   "net_pct": 2.839,
+   "partial": false,
+   "share_pct": 27.28,
+   "year": 2022
+  },
+  {
+   "cost_cny_per_1m": 18000.7,
+   "cost_pp": 1.8,
+   "cost_pp_series": 1.917,
+   "gross_pct": 7.39,
+   "n_bars": 242,
+   "net_pct": 5.473,
+   "partial": false,
+   "share_pct": 24.36,
+   "year": 2023
+  },
+  {
+   "cost_cny_per_1m": 13267.6,
+   "cost_pp": 1.327,
+   "cost_pp_series": 1.537,
+   "gross_pct": 16.528,
+   "n_bars": 242,
+   "net_pct": 14.991,
+   "partial": false,
+   "share_pct": 8.03,
+   "year": 2024
+  },
+  {
+   "cost_cny_per_1m": 13222.9,
+   "cost_pp": 1.322,
+   "cost_pp_series": 1.905,
+   "gross_pct": 44.968,
+   "n_bars": 243,
+   "net_pct": 43.063,
+   "partial": false,
+   "share_pct": 2.94,
+   "year": 2025
+  },
+  {
+   "cost_cny_per_1m": 13483.3,
+   "cost_pp": 1.348,
+   "cost_pp_series": 1.374,
+   "gross_pct": 2.516,
+   "n_bars": 222,
+   "net_pct": 1.143,
+   "partial": true,
+   "share_pct": 53.58,
+   "year": 2026
+  }
+ ],
+ "spec": {
+  "attribution": "decision-date calendar year, sum|dw| * 10bp",
+  "book": "nobond_vt08",
+  "cost_bp_side": 10.0,
+  "n_hold": 5,
+  "rebal": 20,
+  "start": "2020-01-01",
+  "vol_target": 0.08
+ },
+ "verdict": "COST_EATS_HALF_A_YEAR"
+}
