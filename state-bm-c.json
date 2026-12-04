@@ -1,9 +1,9 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把「24 节读的是更新的 bar」量成钱：一个账面日里 ahead 各节各自动多少",
-  "最近实物": "results/etf_book_ahead_day_weight.json（判词 AHEAD_DAY_HAS_WEIGHT·24 节 /18 动 /5 零 /1 不可比·cutoff 2026-12-03）+ scripts/etf_book_ahead_day_weight.py（selftest 9 legs）+ Tools/s6_chain_bmc.py 新腿 etf_book_ahead_day_weight（0.1s rc0）+ research/ETF-BOOK-AHEAD-DAY-WEIGHT.md + qa/ahead-day-weight-r2470.md（2026-12-04T18:00+08:00）",
-  "下个里程碑": "把「一手名义额 −2.52 万/日」那格印进 CEO 页 futures_ladder 节，并按量级给「不要相减」分档（≤48h）"
+  "当前活": "CEO 一页纸的「落后」判据从五条口袋名单换成读页面自己的出处行：check 现在解析页面 40 个上游面 + 要求当日页存在",
+  "最近实物": "docs/live_usage/LIVE-2026-12-04.md 重建（12-04 bar：state=RED cap=20%，cb 书 8.45%/一手 28,885/干净本金 604,081、forward 账本 -9,940）+ scripts/ceo_live_usage.py check 改读页面出处（selftest 新增 5 腿）（2026-12-04T18:28:07+08:00）",
+  "下个里程碑": "把 check 接进链腿的探针位（当前链腿仍无条件重画，只有陈旧才付 1.2s）；顺带把当日无页/引用面消失也变成链上的词，≤48h"
  },
  "active_lane": "engineering: ETF book grid-width rule -> per-band tradability (falsifies the parent price-bucket pass)",
  "activity": "engineering: CEO page bar mixing -> price the one-day confusion per section",
@@ -2072,7 +2072,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2470,
+ "round_no": 2471,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3015,7 +3015,7 @@
  "watchdog_s4u_r2028": "& Tools/register_watchdog_task.ps1 幂等但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 任务留在默认 principal，首次触发 11/24 05:46；此为 LogonType 回归面（承 10-15 BM 仓判例），入 task-s4u-backlog 候提权转换，本轮未手改任务",
  "watchdog_s4u_r2041": "& Tools/register_watchdog_task.ps1 重注册成功但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 留在默认 principal，入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op（下次 10:30）",
  "watchdog_s4u_r2044": "& Tools/register_watchdog_task.ps1 幂等重注册成功但 S4U XML 翻转仍被拒（拒绝访问=需管理员）-> 留在默认 principal（首触发 11/24 11:54），入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op",
- "watermark": "red=false lane=healthy (4/4 neighbourhood legs rc0; chain selftest 19/19)",
+ "watermark": "red=false lane=healthy; py series tail 54.6/4.2/5.6; local_batch=1 (s6 chain round 2466 in flight)",
  "watermark_note": "r2397: decisions.md origin raw-blob 250,586B sha 79e3083b85c1 == watermark -> zero new decision rows; orders.md 119,454B sha d4b7304f0461 == watermark -> zero new rows",
  "watermark_note_r2197": "watermark red=false lane=healthy (results/watermark_red.json 01:31:03); group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/orders 119 files vs heartbeat orders_ack 337 -> the only unacked are the pre-2026-10-26 lane broadcasts (r2066 precedent); fleet/inbox empty; board open=0 claimed=47 -> nothing claimable",
  "watermark_note_r2198": "watermark red=false lane=healthy; group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/inbox empty; board open=0",

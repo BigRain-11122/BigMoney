@@ -6739,45 +6739,99 @@ def render_md(p: dict) -> str:
     return "\n".join(L)
 
 
-def answer_book_check() -> int:
-    """r2223: has the answer book moved since this page was drawn?
+PAGE_FACE_RE = re.compile(r"results/[\w/.\-]+\.(?:json|jsonl)")
 
-    The page leg runs BEFORE the two bench legs in the chain, so on the trip where the
-    book actually rewrites, this page quotes the previous trip's book.  That is legal
-    (the section prints the generation it quoted) but it should not last a whole round.
-    This probe is the cheap question that decides whether to pay for a redraw (~1.2s):
-    a book -- or the capacity face the book quotes -- with a newer mtime than the page
-    means the page is STALE, the word the chain pays for (r1850/r1907).  A missing face
-    is 'face missing', never OK: nothing to compare is not 'up to date'.
+
+def page_upstream_rels(md_text):
+    """r2471: the faces whose numbers the page prints, read off the page itself.
+
+    A hand-maintained watch list rots the moment a section is added (r1788/r1850: a
+    drift the probe cannot name is a drift the chain never pays to heal).  Every
+    section of this page already names its own source in a 出处 line, so the probe
+    asks the reader's face instead of a second copy of it.
     """
+    return sorted(set(PAGE_FACE_RE.findall(md_text or "")))
+
+
+def page_stale_verdict(page_path, page_today_path, mtimes, today):
+    """Pure part of the staleness probe (r2223/r2471), driven by the selftest.
+
+    `mtimes` maps a rel path -> its mtime, or None when the file is not on disk; the
+    two reserved keys are `__page__` (LIVE-latest.md) and `__today__` (LIVE-<today>.md).
+    Returns (rc, message).  The wording is the chain's contract (r1850): only a
+    message carrying STALE or 'face missing' buys a redraw, so a drift must say so.
+    """
+    if mtimes.get("__page__") is None:
+        return 3, "face missing -- no page on disk to judge"
+    if mtimes.get("__today__") is None:
+        return 3, ("STALE -- no page for %s yet; the newest page on disk is an "
+                   "earlier day's" % today)
+    # Both pointers are written together; if they ever disagree, judge the older one
+    # so a face newer than either is still caught.
+    page_m = min(mtimes["__page__"], mtimes["__today__"])
+
+    def _fmt(x):
+        return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(x))
+
+    faces = [rel for rel in sorted(mtimes) if not rel.startswith("__")]
+    missing = [rel for rel in faces if mtimes[rel] is None]
+    if missing:
+        return 3, "face missing -- %s not on disk" % missing[0]
+    moved = [(rel, mtimes[rel]) for rel in faces if mtimes[rel] > page_m]
+    if moved:
+        rel, m = moved[0]
+        extra = ("" if len(moved) == 1
+                 else " (and %d more face(s) moved)" % (len(moved) - 1))
+        return 3, ("STALE -- %s written %s, page drawn %s%s"
+                   % (rel, _fmt(m), _fmt(page_m), extra))
+    return 0, ("OK -- the page is at least as new as all %d face(s) it quotes"
+               % len(faces))
+
+
+def answer_book_check() -> int:
+    """r2223/r2471: has any face this page quotes moved since the page was drawn?
+
+    The page leg runs BEFORE the two bench legs in the chain, so on the trip where
+    the book actually rewrites, this page quotes the previous trip's book.  That is
+    legal (the section prints the generation it quoted) but it should not outlive a
+    round.  This probe is the cheap question that decides whether to pay for a redraw
+    (~1.2s): a quoted face with a newer mtime than the page means STALE, the word the
+    chain pays for (r1850/r1907).  A missing face is 'face missing', never OK.
+
+    r2471: the watch list used to be five hand-written paths and the page silently
+    outgrew it -- cb_dual_low.json / cb_book_ticket_floor.json / etf_book_forward/
+    LEDGER.json were re-derived at 16:16 and 16:45 while the page stayed at 15:48, and
+    two smoke legs read that lag as "the page lacks 7.48%".  The list is now parsed off
+    the page, a page with no file for today is STALE however new its faces are, and a
+    source the page used to quote and no longer does owes a redraw rather than a
+    silent disappearance.
+    """
+    today = dt.date.today().strftime("%Y-%m-%d")
     page = os.path.join(OUT_DIR, "LIVE-latest.md")
+    today_page = os.path.join(OUT_DIR, "LIVE-%s.md" % today)
     if not os.path.exists(page):
         print("ceo_live_usage: face missing -- no page on disk to judge")
         return 3
-    page_m = os.path.getmtime(page)
-    for rel, path in ((ANSWER_BOOK_REL, ANSWER_BOOK_JSON),
-                      ("results/bench_cmdty_capacity.json",
-                       os.path.join(ROOT, "results", "bench_cmdty_capacity.json")),
-                      # r2225: the ⑪ section now prices the capital gate from this face,
-                      # so a newer capital line makes the printed gap just as stale.
-                      (CARRY_OPEN_REL, CARRY_OPEN_JSON),
-                      # r2403: the ⑪ bridge line quotes both frames; either one moving
-                      # makes the printed pair stale (r1850: a drift the probe cannot
-                      # name is a drift the chain never pays to heal).
-                      (BASIS_FRAMES_REL, BASIS_FRAMES_JSON),
-                      (CARRY_CASH_LEG_REL, CARRY_CASH_LEG_JSON)):
-        if not os.path.exists(path):
-            print(f"ceo_live_usage: face missing -- {rel} not on disk")
-            return 3
-        moved = os.path.getmtime(path)
-        if moved > page_m:
-            print(f"ceo_live_usage: STALE -- {rel} written "
-                  f"{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(moved))}, "
-                  f"page drawn "
-                  f"{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(page_m))}")
-            return 3
-    print("ceo_live_usage: OK -- the page is at least as new as the answer book")
-    return 0
+    with open(page, encoding="utf-8") as fh:
+        md = fh.read()
+    rels = page_upstream_rels(md)
+    floor = [ANSWER_BOOK_REL, CARRY_OPEN_REL, BASIS_FRAMES_REL, CARRY_CASH_LEG_REL]
+    dropped = [r for r in floor if r not in rels]
+    if dropped:
+        print("ceo_live_usage: STALE -- the page no longer quotes %s" % dropped[0])
+        return 3
+    if not rels:
+        print("ceo_live_usage: face missing -- the page quotes no results/ face")
+        return 3
+    mtimes = {"__page__": os.path.getmtime(page),
+              "__today__": (os.path.getmtime(today_page)
+                            if os.path.exists(today_page) else None)}
+    for rel in rels:
+        path = os.path.join(ROOT, rel)
+        mtimes[rel] = os.path.getmtime(path) if os.path.exists(path) else None
+    rc, msg = page_stale_verdict(page, today_page, mtimes, today)
+    print("ceo_live_usage: %s" % msg)
+    return rc
 
 
 def run() -> int:
@@ -8937,6 +8991,50 @@ def selftest() -> int:
     _style_line_txt = _divlowvol_style_line(_trk_fix) or ""
     check("divlowvol style line: names the closer ruler instead of borrowing the market one",
           "低波半区" in _style_line_txt and "+0.13pp" in _style_line_txt)
+
+    # r2471: the staleness probe has to watch the faces the page quotes, not the five
+    # paths someone listed in r2223.  Three negative controls prove it speaks (a face
+    # rewritten after the page, a page with no file for today, a quoted face gone), the
+    # first leg proves it is quiet when nothing moved, and the last leg reads the live
+    # page so the count is the reader's and not this test's.
+    try:
+        _tmpdir = tempfile.mkdtemp(prefix="r2471_")
+        _pt = os.path.join(_tmpdir, "LIVE-latest.md")
+        with open(_pt, "w", encoding="utf-8") as _fh71:
+            _fh71.write("出处：`results/cb_dual_low.json`\n"
+                        "出处：`results/etf_book_forward/LEDGER.json`\n")
+        _t71 = dt.datetime.now().timestamp() - 600
+        _mt71 = {"__page__": _t71, "__today__": _t71,
+                 "results/cb_dual_low.json": _t71 - 60,
+                 "results/etf_book_forward/LEDGER.json": _t71 - 30}
+        _rc71, _msg71 = page_stale_verdict(_pt, _pt, dict(_mt71), "2026-12-04")
+        check("ceo page probe: faces older than the page read clean (r2471)",
+              _rc71 == 0 and "OK" in _msg71)
+        _mt71b = dict(_mt71)
+        _mt71b["results/cb_dual_low.json"] = _t71 + 120
+        _rc71b, _msg71b = page_stale_verdict(_pt, _pt, _mt71b, "2026-12-04")
+        check("ceo page probe: a face written after the page is named STALE (r2471)",
+              _rc71b == 3 and "STALE" in _msg71b and "cb_dual_low.json" in _msg71b)
+        _mt71c = dict(_mt71)
+        _mt71c["__today__"] = None
+        _rc71c, _msg71c = page_stale_verdict(_pt, _pt, _mt71c, "2026-12-04")
+        check("ceo page probe: no page for today is STALE, never clean (r2471)",
+              _rc71c == 3 and "STALE" in _msg71c)
+        _mt71d = dict(_mt71)
+        _mt71d["results/etf_book_forward/LEDGER.json"] = None
+        _rc71d, _msg71d = page_stale_verdict(_pt, _pt, _mt71d, "2026-12-04")
+        check("ceo page probe: a quoted face missing from disk says face missing (r2471)",
+              _rc71d == 3 and "face missing" in _msg71d)
+        _n71 = 0
+        _live71 = os.path.join(OUT_DIR, "LIVE-latest.md")
+        if os.path.exists(_live71):
+            with open(_live71, encoding="utf-8") as _fh71b:
+                _n71 = len(page_upstream_rels(_fh71b.read()))
+        check("ceo page probe: the live page names the faces it prices from (r2471)",
+              _n71 >= 30)
+    except Exception as _e71:
+        check("ceo page probe: faces older than the page read clean (r2471)",
+              False, repr(_e71)[:160])
 
     # r2313: the CLI contract. This script's `run` republishes the CEO page, so a word it
     # does not understand used to be read as "publish" -- `--selftest` was doing exactly
