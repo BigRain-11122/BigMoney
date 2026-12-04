@@ -1,0 +1,119 @@
+{
+ "face": "etf_book_rule_k_topup",
+ "evidence_cutoff": "2026-12-03",
+ "cell": "N5_R20_10bp",
+ "execution": "decision at close t, execute at open t+1, hold to next open",
+ "k_now": 0.431646,
+ "k_rule": 0.45663,
+ "dk_pp": 2.4984,
+ "ratio": 1.0578807634033445,
+ "target_vol": 0.08,
+ "arms": [
+  {
+   "label": "x1.0000",
+   "mult": 1.0,
+   "vol_target": 0.08,
+   "cagr_pct": 6.92,
+   "sharpe": 0.933,
+   "maxdd_pct": -10.03,
+   "worst_year_pct": -1.17,
+   "cagr_oos_pct": 13.29,
+   "sharpe_oos": 1.71,
+   "maxdd_oos_pct": -6.06,
+   "turnover": 1.19
+  },
+  {
+   "label": "x1.0579",
+   "mult": 1.0578807634033445,
+   "vol_target": 0.08463046107226756,
+   "cagr_pct": 7.14,
+   "sharpe": 0.932,
+   "maxdd_pct": -10.59,
+   "worst_year_pct": -1.17,
+   "cagr_oos_pct": 13.7,
+   "sharpe_oos": 1.702,
+   "maxdd_oos_pct": -6.35,
+   "turnover": 1.2
+  },
+  {
+   "label": "x1.1000",
+   "mult": 1.1,
+   "vol_target": 0.08800000000000001,
+   "cagr_pct": 7.27,
+   "sharpe": 0.928,
+   "maxdd_pct": -11.0,
+   "worst_year_pct": -1.17,
+   "cagr_oos_pct": 13.96,
+   "sharpe_oos": 1.697,
+   "maxdd_oos_pct": -6.57,
+   "turnover": 1.21
+  },
+  {
+   "label": "x1.2500",
+   "mult": 1.25,
+   "vol_target": 0.1,
+   "cagr_pct": 7.51,
+   "sharpe": 0.903,
+   "maxdd_pct": -12.45,
+   "worst_year_pct": -1.17,
+   "cagr_oos_pct": 14.4,
+   "sharpe_oos": 1.674,
+   "maxdd_oos_pct": -7.13,
+   "turnover": 1.22
+  },
+  {
+   "label": "full",
+   "mult": null,
+   "vol_target": null,
+   "cagr_pct": 8.57,
+   "sharpe": 0.886,
+   "maxdd_pct": -12.54,
+   "worst_year_pct": -1.17,
+   "cagr_oos_pct": 14.45,
+   "sharpe_oos": 1.478,
+   "maxdd_oos_pct": -9.13,
+   "turnover": 1.25
+  }
+ ],
+ "delta": {
+  "cagr_pct": 0.22,
+  "sharpe": -0.001,
+  "maxdd_pct": -0.56,
+  "cagr_oos_pct": 0.41,
+  "sharpe_oos": -0.008,
+  "cagr_bp_per_year": 22.0,
+  "maxdd_bp": -56.0,
+  "money_per_1m_cny": 2200.0,
+  "note": "差额=规则 k 档 减去 额度 k 档（同比例上调比例风险目标）"
+ },
+ "parity": {
+  "unrepaired_x1": {
+   "cagr_pct": 6.92,
+   "sharpe": 0.933,
+   "maxdd_pct": -10.03
+  },
+  "repaired_x1": {
+   "cagr_pct": 6.92,
+   "sharpe": 0.933,
+   "maxdd_pct": -10.03
+  },
+  "published_vt_full_20261026": {
+   "cagr_pct": 7.44,
+   "sharpe": 0.977,
+   "maxdd_pct": -10.03
+  },
+  "repaired_delta": {
+   "cagr_pct": 0.22,
+   "sharpe": -0.001,
+   "maxdd_pct": -0.56
+  },
+  "note": "同一本同一格、同一个 ratio，两条面板各跑一遍：修复面板只改假跳，不改变「补额度买多少」这个问题本身；两把尺子的差量如实印出，不做择一隐藏",
+  "verdict": "SAME_SIGN_BOTH_BASES"
+ },
+ "honest_bounds": [
+  "同比例上调风险目标 ≠ 精确复现今日那只 k；本面比较整条曲线换挡",
+  "收益差为净值毛口径（含 10bp/边换手成本），不含冲击与税",
+  "full 档=完全不设风险目标，仅作上界，不是可推荐配置",
+  "两把尺子（未修复/修复面板）各跑一遍，差量在 parity 段，禁只印对自己有利的那把"
+ ]
+}
