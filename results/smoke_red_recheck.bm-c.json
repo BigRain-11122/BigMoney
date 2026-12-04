@@ -1,18 +1,18 @@
 {
  "schema": "smoke-red-recheck/v1",
  "machine_id": "bm-c",
- "generated": "2026-12-04T05:29:16+0800",
+ "generated": "2026-12-04T08:25:48+0800",
  "source_triage": "results/smoke_red_triage.json",
- "source_ts": "2026-12-04T04:41:42",
+ "source_ts": "2026-12-04T06:55:25",
  "budget_sec": 420.0,
- "elapsed_sec": 0.7,
- "legs": 3,
+ "elapsed_sec": 0.3,
+ "legs": 0,
  "still_red": 0,
- "now_green": 1,
+ "now_green": 0,
  "green_but_mapping_guessed": 0,
  "guessed_rows": 0,
  "counts": {
-  "GREEN": 1,
+  "GREEN": 0,
   "GREEN_ENTRY_GUESSED": 0,
   "RED_CONTRADICTION": 0,
   "RED_STALE": 0,
@@ -21,53 +21,9 @@
   "RED_OTHER": 0,
   "RED_SILENT": 0,
   "RED_MAPPING_GUESS": 0,
-  "NO_CHECK_ENTRY": 2,
+  "NO_CHECK_ENTRY": 0,
   "NOT_RUN": 0
  },
  "newly_dirty_paths": [],
- "rows": [
-  {
-   "leg": "product: capital_union_decision (published union re-derives from the three faces)",
-   "face": "capital_union_decision",
-   "triage_class": "STALE_OR_MISSING",
-   "triage_subject": "published union re-derives from the three faces",
-   "mapping": "table",
-   "argv_tail": [
-    "--check"
-   ],
-   "script": "scripts/capital_union_decision.py",
-   "verdict": "GREEN",
-   "argv": [
-    "--check"
-   ],
-   "rc": 0,
-   "line": "OK: face matches a fresh rebuild",
-   "check_wrote_face": false,
-   "restored": false,
-   "collateral_writes": [],
-   "collateral_restored": []
-  },
-  {
-   "leg": "product: the CEO page prices the book's idle cash (r1908)",
-   "face": null,
-   "triage_class": "UNCLASSIFIED",
-   "triage_subject": "r1908",
-   "mapping": null,
-   "argv_tail": [],
-   "script": null,
-   "verdict": "NO_CHECK_ENTRY",
-   "why": "inline leg -- only the suite itself can re-ask it"
-  },
-  {
-   "leg": "product: the page names which half refused the carry product (r1910)",
-   "face": null,
-   "triage_class": "UNCLASSIFIED",
-   "triage_subject": "r1910",
-   "mapping": null,
-   "argv_tail": [],
-   "script": null,
-   "verdict": "NO_CHECK_ENTRY",
-   "why": "inline leg -- only the suite itself can re-ask it"
-  }
- ]
+ "rows": []
 }

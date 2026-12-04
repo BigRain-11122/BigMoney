@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T23:30:01+0800",
+ "generated": "2026-12-04T08:07:17+0800",
  "script": "scripts/etf_book_volgate.py",
  "question": "does zoo #96's volume state machine improve the production book?",
  "evidence_cutoff": "2026-12-03",
@@ -89,15 +89,15 @@
  },
  "state": {
   "rule": "HMA(amount_sum,5)/HMA(amount_sum,100) vs 1.150 / 0.810874",
-  "bars": 1676,
+  "bars": 1677,
   "coverage": {
-   "min": 3527,
-   "median": 4858
+   "min": 2098,
+   "median": 4857
   },
-  "risk_on_share": 0.3846,
-  "last_bar": "2026-12-02",
+  "risk_on_share": 0.385,
+  "last_bar": "2026-12-03",
   "last_state": 1,
-  "last_volume_index": 1.2819
+  "last_volume_index": 0.6779
  },
  "arms": {
   "control": {
@@ -289,5 +289,5 @@
   "gated max drawdown -18.56% is worse than the book's -10.21%",
   "at 13.041bp per side the gate gives the excess back (-11.19pp/yr)"
  ],
- "elapsed_sec": 160.4
+ "elapsed_sec": 98.6
 }

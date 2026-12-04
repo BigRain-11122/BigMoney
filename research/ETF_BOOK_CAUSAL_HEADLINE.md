@@ -1,6 +1,6 @@
 # Does the order sheet price the execution it declares?
 
-Generated 2026-12-04T05:21:36+0800 from `scripts/etf_book_causal_headline.py` (panel 2005-02-23 -> 2026-12-03, 1542 symbols, cutoff `2026-12-03`).
+Generated 2026-12-04T07:39:21+0800 from `scripts/etf_book_causal_headline.py` (panel 2005-02-23 -> 2026-12-03, 1542 symbols, cutoff `2026-12-03`).
 
 ## Verdict
 

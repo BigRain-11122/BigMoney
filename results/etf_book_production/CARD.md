@@ -24,7 +24,7 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `e21e03ea3ec8fb63` (5294 bars x 1651 symbols, 2005-02-23->2026-12-03, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-03 / ticket 2026-12-03 / page 2026-12-03 (compared at 2026-12-04 05:20:48); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-03 / ticket 2026-12-03 / page 2026-12-03 (compared at 2026-12-04 07:38:34); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: ONE_WORLD** -- all 10 width arms priced `0da5db6fb52db845` (cutoff 2026-12-02); the verdicts that license this card's width are measurements on one panel.
 
@@ -156,12 +156,12 @@ Every name this card may buy cleared a single cut -- median 20-day turnover >= *
 | case | question we already asked | state | best arm | best pp/yr | admissible arms |
 |---|---|---|---|---|---|
 | E25 | can the one-bar price be earned back by a causal rule | IRRECOVERABLE | `smooth_k2` | +0.31 | 0 |
-| E26 | is anything visible between the close and the fill worth that price | NO_GAP_EDGE | `excl_upgap_q80` | +0.46 | 0 |
+| E26 | is anything visible between the close and the fill worth that price | MIXED_ACROSS_PHASES | `excl_upgap_q80` | +0.57 | 0 |
 | E27 | does slicing the rebalance over k opens buy anything | NO_SLICING_EDGE | `k5` | +0.06 | 0 |
 
-**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 NO_GAP_EDGE (+0.46pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.06pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics.
+**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.57pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.06pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics.
 
-All three were priced on evidence cutoff 2026-12-02; the preregs are the files named in the table above, frozen before each run.
+All three were priced on evidence cutoff 2026-12-02, 2026-12-03; the preregs are the files named in the table above, frozen before each run.
 
 ## How bad can the drawdown be?
 

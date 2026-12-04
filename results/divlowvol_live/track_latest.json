@@ -28,7 +28,7 @@
   "sold_weight": 0.3,
   "source": "knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer both sides, +5bp stamp tax sell-side only)"
  },
- "cutoff": "2026-12-02",
+ "cutoff": "2026-12-03",
  "entry_bar": null,
  "etf_pair_benchmark": {
   "legs": [],
@@ -47,8 +47,8 @@
   "awaiting_first_bar": true,
   "next_rule_entry": "2026-12-01",
   "rebalance_due": false,
-  "why_no_new_list": "这一份就是新一代名单（规则发射月 2026-12-01），面板最后一根 bar 就是它的 as_of，名单之后还没有可成交的 bar",
-  "why_no_new_list_id": "this IS the current generation (rule fired 2026-12-01); the panel ends on its own as_of bar, so the first tradeable bar has not printed yet"
+  "why_no_new_list": "2026-12-03 这一天的面板还在长（这根 bar 只有 2377 只股票有价、前一根 5214 只），半成品不算读数",
+  "why_no_new_list_id": "the 2026-12-03 bar is still being collected (2377 of 5214 symbols), so no reading exists yet"
  },
  "list_as_of": "2026-12-02",
  "measured_to_earlier_bar": [],
@@ -56,10 +56,15 @@
  "n_measured_to_earlier_bar": 0,
  "n_picks": 20,
  "n_unbuyable": 0,
- "panel_bar_coverage": null,
+ "panel_bar_coverage": {
+  "bar": "2026-12-03",
+  "n_symbols": 2377,
+  "n_symbols_prev": 5214,
+  "prev_bar": "2026-12-02"
+ },
  "portfolio_ret_net_pct": null,
  "portfolio_ret_pct": null,
- "provisional_window": false,
+ "provisional_window": true,
  "rows": [
   {
    "code": "000513",
@@ -223,7 +228,7 @@
   }
  ],
  "sleeve": "Top-20 by yield_ttm desc within low-vol half, EW, monthly",
- "status": "AWAITING_FIRST_BAR",
+ "status": "PANEL_STILL_FILLING",
  "style_benchmark": {
   "n": 0,
   "n_screened": 0,

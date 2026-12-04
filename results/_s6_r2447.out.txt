@@ -1,0 +1,19 @@
+resume: round=2444 verdict=INTERRUPTED pending=417
+  0 idx_fut_roll_gap       0.7s }
+  0 idx_fut_contract_roll     0.6s contract roll: cutoff=2026-12-03 recall_size=16.2 recall_cal=49.6 admitted=['IC', 'IF', 'IM'] -> K:\Fluxgroup\
+  0 idx_fut_real_nav       0.4s real-roll book: admitted gross=['IC', 'IF', 'IM'] net=['IC', 'IF', 'IM'] weakest breakeven=7.26bp (cutoff 2026
+  0 idx_fut_roll_cost      3.1s roll cost: measured median {'IF': 19.843, 'IC': 30.792, 'IH': 21.071, 'IM': 28.232} | admitted floor=['IC', 'I
+  0 idx_fut_roll_tenor     2.0s check: face re-derives exactly (4 products, cutoff=2026-11-20)
+  0 idx_fut_carry_risk    48.4s   IH: carry 2.46%/yr vol 4.48% mdd -7.42% | @8%vol x1.79 -> 4.30% (mdd -13.13%) corr 0.053 | REFUSE
+  0 idx_fut_carry_capital     0.3s page block replaced (research\IDX_FUT_BASIS_VERDICT.md, face 2026-12-04T07:12:22)
+  0 etf_book_ih_hedge      0.1s one lot 842760 vs 1beta target 74690 at 1M (11.28x) ; capital for one lot at 1beta 11283399
+  0 etf_book_ih_tail_ci    17.0s tail TAIL_BETA_IS_REAL | hedge HEDGE_NOT_MEASURABLE | dsharpe -0.024 [-0.100, 0.067]
+  0 etf_book_lot_floor     0.2s wrote results\etf_book_lot_floor.json and research\ETF_BOOK_LOT_FLOOR.md
+  0 etf_book_seat_mde      1.0s {"published": "SEAT_TARGET_NOT_REACHED", "recomputed": "SEAT_TARGET_NOT_REACHED", "seats": 30, "checks": {"ver
+  0 lane_roster_disk_audit     2.1s   heat: LOCAL_COPY_ONLY -- this panel is gitignored (machine-local) and the lane is bm-a's -- what was read he
+  0 count_only_claims      1.4s {"host": "bm-c", "verdict_counts": {"NAMES_PARTIAL": 2, "COUNT_DISAGREES": 1, "COUNT_CHECKED_LOCAL": 1, "COUNT
+  0 event_exec_gate      164.9s {"families": {"lhb_bought": {"verdict": "NOT_TRADABLE", "info": 1.8284, "gap": 1.4854, "cost": 0.0009, "net": 
+  0 event_exec_gate_audit     2.5s {"scanned": 4447, "claiming_admission": {"published": 5, "probe": 252}, "unpriced": {"published_trading": 0, "
+  0 divlowvol_live_track    15.1s {"face": "DIVLOWVOL-LIVE-TRACK", "list_as_of": "2026-12-02", "entry_bar": null, "cutoff": "2026-12-03", "windo
+  3 divlowvol_live_track_check    15.6s CHECK_DRIFT key=panel_bar_coverage published={'bar': '2026-12-03', 'n_symbols': 1575, 'n_symbols_prev': 5214, 
+  0 idx_fut_leverage_washout     0.3s     10000000: 28 lots -> WIPED 2023-10-19 (day 300, equity 3777685, -62.2% of capital, mdd -69.2%)

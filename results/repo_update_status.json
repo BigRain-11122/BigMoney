@@ -12,8 +12,8 @@
     "R-003",
     "R-007"
   ],
-  "ts": "2026-12-04T04:33:59",
-  "mode": "full-history pull, append-only local, overlap-verified",
+  "ts": "2026-12-04T07:21:36",
+  "mode": "no-op: cutoff covered",
   "per_term": [
     {
       "term": "GC001",
@@ -240,8 +240,8 @@
     "data_face_machine": "bm-c",
     "declared_takeover": true,
     "took_over_by": "bm-c",
-    "took_over_at": "2026-12-04T04:33:59",
-    "reason": "owner bm-a heartbeat silent 368.7h >= 120min"
+    "took_over_at": "2026-12-04T07:21:36",
+    "reason": "owner bm-a heartbeat silent 371.5h >= 120min"
   },
   "machine": "bm-c",
   "lane_host": "bm-a",
@@ -251,7 +251,7 @@
     "why": "stamped by the pre-r1276 no-op branch; no fetch occurred (data_cutoff unchanged)"
   },
   "last_attempt": "2026-12-04T04:33:59",
-  "last_noop_ts": "2026-12-03T13:46:50",
+  "last_noop_ts": "2026-12-04T07:21:36",
   "data_cutoff_max": "2026-12-03",
   "laggards": [],
   "last_bars": {
@@ -270,7 +270,8 @@
   "takeover": {
     "owner": "bm-a",
     "by": "bm-c",
-    "reason": "owner bm-a heartbeat silent 368.7h >= 120min",
-    "ts": "2026-12-04T04:33:59"
-  }
+    "reason": "owner bm-a heartbeat silent 371.5h >= 120min",
+    "ts": "2026-12-04T07:21:36"
+  },
+  "no_op_reason": "local cutoff 2026-12-03 covers expected complete-bar date 2026-12-03"
 }

@@ -1,13 +1,13 @@
 # does every mark in the carry book still have a quote behind it?
 
-verdict **BOOK_MARKS_SUPPORTED** | book (results\idx_fut_carry_paper\LEDGER.json) | generated 2026-12-04T04:30:46
+verdict **BOOK_MARKS_SUPPORTED** | book (results\idx_fut_carry_paper\LEDGER.json) | generated 2026-12-04T07:18:30
 
-28 bar(s) of 2 account(s) carry **0 mark(s) no contract panel on disk can reproduce**, holding **CNY 0** of absolute P&L. A bar that cannot be re-derived is not a wrong number -- it is a number whose evidence is gone.
+30 bar(s) of 2 account(s) carry **0 mark(s) no contract panel on disk can reproduce**, holding **CNY 0** of absolute P&L. A bar that cannot be re-derived is not a wrong number -- it is a number whose evidence is gone.
 
 | product | holds | bars | last bar | panel last quote | unbacked | what they are |
 |---|---|---|---|---|---|---|
-| IC | IC2612 | 14 | 2026-12-02 | 2026-12-03 | 0 |  |
-| IM | IM2612 | 14 | 2026-12-02 | 2026-12-03 | 0 |  |
+| IC | IC2612 | 15 | 2026-12-03 | 2026-12-03 | 0 |  |
+| IM | IM2612 | 15 | 2026-12-03 | 2026-12-03 | 0 |  |
 
 ## the bars, one by one
 

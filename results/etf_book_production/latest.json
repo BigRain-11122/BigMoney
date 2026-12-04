@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-04 05:20:48",
+ "ts": "2026-12-04 07:38:34",
  "evidence_cutoff": "2026-12-03",
  "feed_status": {
   "ticket_bar": "2026-12-03",
@@ -593,7 +593,7 @@
     "best_arm": "smooth_k2",
     "best_pp": 0.31,
     "admissible": [],
-    "evidence_cutoff": "2026-12-02",
+    "evidence_cutoff": "2026-12-03",
     "readable": true
    },
    {
@@ -601,11 +601,11 @@
     "question": "is anything visible between the close and the fill worth that price",
     "artifact": "results/etf_book_overnight_gap.json",
     "prereg": "research/CASE_PREREG_E26_OVERNIGHT_GAP.md",
-    "state": "NO_GAP_EDGE",
+    "state": "MIXED_ACROSS_PHASES",
     "best_arm": "excl_upgap_q80",
-    "best_pp": 0.46,
+    "best_pp": 0.57,
     "admissible": [],
-    "evidence_cutoff": "2026-12-02",
+    "evidence_cutoff": "2026-12-03",
     "readable": true
    },
    {
@@ -629,12 +629,13 @@
   "missing": [],
   "levers": [],
   "cutoffs": [
-   "2026-12-02"
+   "2026-12-02",
+   "2026-12-03"
   ],
   "faces_read": 3,
   "faces_total": 3,
   "verdict": "CLOSED",
-  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 NO_GAP_EDGE (+0.46pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.06pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
+  "sentence": "**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 MIXED_ACROSS_PHASES (+0.57pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.06pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics."
  },
  "vol_overlay_tail": {
   "artifact": "results/etf_book_bootstrap/etf_book_voltarget_tail.json",

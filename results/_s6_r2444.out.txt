@@ -1,0 +1,41 @@
+  0 dualrun                0.2s [pool_dualrun] ZERO-DRIFT (merged view == shared blob, 749 entries, drift-free streak 26, cutoff 2026-12-03 09
+  0 supply_calendar        1.0s supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE v
+  0 supply_candidates      1.1s supply_candidate_face: AGENDA_DEBT ready=0 startable=0 shortfall=3
+  0 compute_audit          9.2s {"ts": "2026-12-04 05:27:26", "machine": "bm-c", "audit_version": "v2.4.3", "cpu_total_pct": 53.0, "py_cpu_pct
+  0 ladder_write           0.2s [ladder]   blocked: INNOVATION-QUOTA-SLOT-3 (prereg closed (???зр?): research/INNOVATION_QUOTA_W3_PREREG.md)
+  0 ladder_face            1.1s [ladder-face]   INNOVATION-QUOTA-SLOT-3: blocked (prereg closed (???зр?): research/INNOVATION_QUOTA_W3_PREREG.m
+  0 py_watermark           6.8s {"ts": "2026-12-04 05:27:35", "epoch": 1796333249.0, "machine": "bm-c", "cpu_total_pct": 55.0, "cores": 32, "p
+  0 update_daily          36.5s status -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\update_status.json
+  0 cal_audit              3.4s data_lag_audit: in_sync | calendar 1990-12-19..2026-12-31 (8797d) | expected 2026-12-03 | active 1720/1725 sym
+  0 data_lane_tail_certification     5.9s verdict=certified counts={'lanes': 5, 'lanes_reused': 2, 'files_scanned': 10658, 'sample_disagreed': 0, 'lanes
+  0 data_lane_freshness     2.1s verdict=attention counts={'retired': 1, 'in_sync': 13, 'behind_1d': 2} worst=marks
+  0 lane_ownership_declaration     0.2s   OWNERSHIP_UNIQUE | 16 lanes | conflicts: none | config overrides code: ['options', 'moneyflow', 'etf_panel',
+  0 lane_silence           2.6s   SILENT 2026-12-03T22:47 -> 2026-12-04T00:26 : gap 99.0..99.0 min, quiet 0.0 min, unexplained 99.0..99.0 min
+  0 market_regime          1.0s   trigger: vol20>p80 (3y)
+  0 scorecard             33.4s strategy_scorecard: 6 strategy / 28 trader / 7 portfolio cards -> K:\Fluxgroup\FluxGroup\quant\bigmoney\result
+  0 market_clock           7.6s call written: K:\Fluxgroup\FluxGroup\quant\bigmoney\results\market_clock\CALL-2026-12-03.md cell=RED_COOL slee
+  0 update_lhb             0.9s no-op: cutoff 2026-12-03 covers latest disclosure window (2026-12-03)
+  0 update_lhb_inst        0.8s lhb_inst: no-op (cutoff 2026-12-03 == expected 2026-12-03)
+  0 update_cb_dual_low     0.2s check OK: published bar == expected 2026-12-03, panel stamp 25268718B/2026-12-04T00:32:17
+  0 cb_book_ticket_floor     0.1s CHECK OK: priced on panel bar 2026-12-03 (20 names), stamp matches
+  0 book_pair_blend        0.1s {"ok": true, "problems": [], "window": "2026-12-03", "verdict": "DIVERSIFICATION_PAYS"}
+  0 book_pair_years        0.1s {"ok": true, "problems": [], "years": 7, "cutoff": "2026-12-03", "verdict": "DIVERSIFICATION_CUSHIONS_CB_DOWN_
+  0 book_pair_rebalance     0.1s {"ok": true, "problems": [], "target_w_cb": 0.3, "verdict": "REBALANCE_PAYS"}
+  0 book_pair_weight_rule     0.1s {"ok": true, "problems": [], "target_w_cb": 0.3, "verdict": "THE_RULE_LOSES_TO_HOLDING_THE_SPLIT"}
+  0 book_pair_worst_windows     0.1s {"ok": true, "problems": []}
+  0 book_pair_split_ci     0.1s {"ok": true, "problems": [], "verdict": "CUSHION_SEPARABLE_POSITIVE"}
+  0 book_pair_cushion_regime     0.1s {"ok": true, "verdict": "CUSHION_DIFFERENCE_NOT_SEPARABLE", "problems": [], "kind": "CHECK OK"}
+  0 book_pair_sleeve_premium     0.1s {"ok": true, "verdict": "THE_ANSWER_DEPENDS_ON_WHICH_RULER", "problems": [], "kind": "CHECK OK"}
+  0 book_pair_sleeve_turnover     0.1s {"ok": true, "verdict": "THE_SWAP_ALONE_CAN_CHANGE_THE_BUCKET", "problems": [], "kind": "CHECK OK"}
+  0 update_zt_pool         0.8s no-op: panel covers all bar-landed trading days
+  0 update_heat            0.8s no-op: snapshot for 2026-12-03 already collected
+  0 update_futures         0.5s no-op: local cutoff 2026-12-03 covers expected complete-bar date 2026-12-03 -> zero network
+  0 idx_fut_basis          0.3s   IM CSI1000 carry med +8.97%/yr trim +6.88%/yr  basis -0.33%  idx -2.46%/yr mdd -41.6%
+  0 idx_fut_basis_timing     0.4s IM RULE spread full=0.418 stride=0.133 h1=0.046 h2=0.578 rho=-0.242 latest_pct=89.0
+  0 idx_fut_basis_wait     0.5s IM HOLD-ALWAYS A=4.12 B=1.95 C=1.85 in=27.8% lev=0.30 B-A=-2.17
+  0 treasury_curve_spread     0.4s }
+  0 treasury_curve_mask_audit     0.6s {"verdicts": ["KILL"], "ann": {"published": -9.55, "none": -13.01, "market_kept": -9.76, "single_only": -12.46
+  0 treasury_curve_page     0.1s CHECK_OK block matches face (871 chars, line endings normalised)
+  0 smoke_red_triage       0.1s evidence -> results/smoke_red_triage.json
+  0 smoke_red_recheck      1.2s recheck face matches the smoke roster (2026-12-04T04:41:42) +refresh(rc=0,1.0s)
+chain: 40/40 rc0 (partial: 40/456 legs of the live table) -> results/_r2444bmc_s6_chain.only-max-legs40.json (2026-12-04T05:29:17)

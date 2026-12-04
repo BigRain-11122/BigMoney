@@ -2,32 +2,32 @@
  "accounts": {
   "IC": {
    "capital_cny": 1000000.0,
-   "drawdown_pct": -0.9048,
+   "drawdown_pct": 0.0,
    "entry_fill_assumed_at_close": true,
    "index_anchor": 6465.485,
-   "last_date": "2026-12-02",
+   "last_date": "2026-12-03",
    "lots": 4,
    "multiplier": 200,
    "n_rolls": 0,
-   "nav_cny": 1104000.0,
+   "nav_cny": 1156000.0,
    "notional_basis_cny": 5100000.0,
-   "peak_nav_cny": 1114080.0,
+   "peak_nav_cny": 1156000.0,
    "product": "IC",
    "replay": {
     "days": 242,
-    "excess_pct_of_capital": 58.528,
-    "excess_pnl_cny": 585283.37,
-    "index_pnl_cny": -370883.37,
+    "excess_pct_of_capital": 61.137,
+    "excess_pnl_cny": 611365.74,
+    "index_pnl_cny": -319525.74,
     "label": "REPLAY_NOT_FORWARD",
-    "max_drawdown_pct": -78.095,
-    "nav_end_cny": 1214400.0,
+    "max_drawdown_pct": -77.406,
+    "nav_end_cny": 1291840.0,
     "nav_start_cny": 1000000.0,
     "note": "history with this position held daily -- a backtest, kept out of the forward series on purpose (see WHY THIS FILE EXISTS)",
-    "total_pct": 21.44,
-    "total_pnl_cny": 214400.0,
+    "total_pct": 29.184,
+    "total_pnl_cny": 291840.0,
     "window": [
-     "2025-12-02",
-     "2026-12-02"
+     "2025-12-03",
+     "2026-12-03"
     ]
    },
    "rows": [
@@ -191,38 +191,50 @@
      "nav_cny": 1104000.0,
      "pnl_cny": 28000.0,
      "prev_date": "2026-12-01"
+    },
+    {
+     "close": 6570.0,
+     "contract": "IC2612",
+     "date": "2026-12-03",
+     "event": null,
+     "excess_pnl_cum_cny": 54384.7,
+     "index_close": 6594.307,
+     "index_pnl_cum_cny": 101615.3,
+     "nav_cny": 1156000.0,
+     "pnl_cny": 52000.0,
+     "prev_date": "2026-12-02"
     }
    ],
    "source_verdict": "SLEEVE_CANDIDATE"
   },
   "IM": {
    "capital_cny": 1000000.0,
-   "drawdown_pct": -3.6,
+   "drawdown_pct": 0.0,
    "entry_fill_assumed_at_close": true,
    "index_anchor": 6357.258,
-   "last_date": "2026-12-02",
+   "last_date": "2026-12-03",
    "lots": 4,
    "multiplier": 200,
    "n_rolls": 0,
-   "nav_cny": 964000.0,
+   "nav_cny": 1014400.0,
    "notional_basis_cny": 5021440.0,
-   "peak_nav_cny": 1000000.0,
+   "peak_nav_cny": 1014400.0,
    "product": "IM",
    "replay": {
     "days": 242,
-    "excess_pct_of_capital": 75.913,
-    "excess_pnl_cny": 759132.11,
-    "index_pnl_cny": -816892.11,
+    "excess_pct_of_capital": 76.854,
+    "excess_pnl_cny": 768544.65,
+    "index_pnl_cny": -740544.65,
     "label": "REPLAY_NOT_FORWARD",
-    "max_drawdown_pct": -88.63,
-    "nav_end_cny": 942240.0,
+    "max_drawdown_pct": -87.474,
+    "nav_end_cny": 1028000.0,
     "nav_start_cny": 1000000.0,
     "note": "history with this position held daily -- a backtest, kept out of the forward series on purpose (see WHY THIS FILE EXISTS)",
-    "total_pct": -5.776,
-    "total_pnl_cny": -57760.0,
+    "total_pct": 2.8,
+    "total_pnl_cny": 28000.0,
     "window": [
-     "2025-12-02",
-     "2026-12-02"
+     "2025-12-03",
+     "2026-12-03"
     ]
    },
    "rows": [
@@ -386,14 +398,26 @@
      "nav_cny": 964000.0,
      "pnl_cny": 45120.0,
      "prev_date": "2026-12-01"
+    },
+    {
+     "close": 6294.8,
+     "contract": "IM2612",
+     "date": "2026-12-03",
+     "event": null,
+     "excess_pnl_cum_cny": 47153.75,
+     "index_close": 6315.791,
+     "index_pnl_cum_cny": -32753.75,
+     "nav_cny": 1014400.0,
+     "pnl_cny": 50400.0,
+     "prev_date": "2026-12-02"
     }
    ],
    "source_verdict": "SLEEVE_CANDIDATE"
   }
  },
- "contract_cutoff": "2026-12-02",
+ "contract_cutoff": "2026-12-03",
  "evidence_cutoff": "2026-12-03",
- "generated": "2026-12-04T04:30:37",
+ "generated": "2026-12-04T07:17:54",
  "kind": "idx_fut_carry_paper",
  "note": "forward lines only; a replay block is published beside each account and never merged into its NAV series",
  "sizing": {
@@ -405,46 +429,46 @@
     "candidates": [
      {
       "cost_basis": "measured_median",
-      "cost_pp_per_year": 0.721,
+      "cost_pp_per_year": 0.718,
       "hedge_product": "IF"
      },
      {
       "cost_basis": "measured_median",
-      "cost_pp_per_year": 7.951,
+      "cost_pp_per_year": 7.89,
       "hedge_product": "IM"
      }
     ],
     "cheapest": {
      "cost_basis": "measured_median",
-     "cost_pp_per_year": 0.721,
+     "cost_pp_per_year": 0.718,
      "hedge_product": "IF"
     },
     "index_corr_with_long": 0.8848,
     "long_carry_basis": "measured_median",
-    "long_carry_pp": 6.787,
-    "net_carry_after_hedge_pp": 6.066,
+    "long_carry_pp": 6.748,
+    "net_carry_after_hedge_pp": 6.03,
     "status": "ok",
     "verdict": "HEDGE_KEEPS_THE_CARRY"
    },
    "hedged": {
-    "ann_vol_per_lot_cny": 94376.18,
-    "capital_for_one_lot_at_target": 1179702.28,
+    "ann_vol_per_lot_cny": 94726.26,
+    "capital_for_one_lot_at_target": 1184078.21,
     "lots_at_or_below_budget": 0,
-    "lots_float": 0.8477,
-    "vol_pct_of_capital_per_lot": 9.4376
+    "lots_float": 0.8445,
+    "vol_pct_of_capital_per_lot": 9.4726
    },
    "status": "ok",
    "target_pct": 8.0,
    "unhedged": {
-    "ann_vol_per_lot_cny": 468153.48,
-    "capital_for_one_lot_at_target": 5851918.51,
+    "ann_vol_per_lot_cny": 468285.72,
+    "capital_for_one_lot_at_target": 5853571.46,
     "lots_at_or_below_budget": 0,
-    "lots_float": 0.1709,
-    "vol_pct_of_capital_per_lot": 46.8153
+    "lots_float": 0.1708,
+    "vol_pct_of_capital_per_lot": 46.8286
    },
    "window": [
-    "2025-12-02",
-    "2026-12-02"
+    "2025-12-03",
+    "2026-12-03"
    ]
   },
   "IM": {
@@ -455,69 +479,69 @@
     "candidates": [
      {
       "cost_basis": "measured_median",
-      "cost_pp_per_year": 6.787,
+      "cost_pp_per_year": 6.748,
       "hedge_product": "IC"
      },
      {
       "cost_basis": "measured_median",
-      "cost_pp_per_year": 0.721,
+      "cost_pp_per_year": 0.718,
       "hedge_product": "IF"
      }
     ],
     "cheapest": {
      "cost_basis": "measured_median",
-     "cost_pp_per_year": 0.721,
+     "cost_pp_per_year": 0.718,
      "hedge_product": "IF"
     },
     "index_corr_with_long": 0.8301,
     "long_carry_basis": "measured_median",
-    "long_carry_pp": 7.951,
-    "net_carry_after_hedge_pp": 7.23,
+    "long_carry_pp": 7.89,
+    "net_carry_after_hedge_pp": 7.172,
     "status": "ok",
     "verdict": "HEDGE_KEEPS_THE_CARRY"
    },
    "hedged": {
-    "ann_vol_per_lot_cny": 93622.45,
-    "capital_for_one_lot_at_target": 1170280.6,
+    "ann_vol_per_lot_cny": 93706.98,
+    "capital_for_one_lot_at_target": 1171337.23,
     "lots_at_or_below_budget": 0,
-    "lots_float": 0.8545,
-    "vol_pct_of_capital_per_lot": 9.3622
+    "lots_float": 0.8537,
+    "vol_pct_of_capital_per_lot": 9.3707
    },
    "status": "ok",
    "target_pct": 8.0,
    "unhedged": {
-    "ann_vol_per_lot_cny": 453014.04,
-    "capital_for_one_lot_at_target": 5662675.55,
+    "ann_vol_per_lot_cny": 453107.83,
+    "capital_for_one_lot_at_target": 5663847.89,
     "lots_at_or_below_budget": 0,
     "lots_float": 0.1766,
-    "vol_pct_of_capital_per_lot": 45.3014
+    "vol_pct_of_capital_per_lot": 45.3108
    },
    "window": [
-    "2025-12-02",
-    "2026-12-02"
+    "2025-12-03",
+    "2026-12-03"
    ]
   }
  },
  "source_face": "results/idx_fut_desk_sheet.json",
  "ticket": {
   "IC": {
-   "bar": "2026-12-02",
-   "close": 6505.0,
+   "bar": "2026-12-03",
+   "close": 6570.0,
    "contract": "IC2612",
-   "distance_to_call_pct": 12.19,
+   "distance_to_call_pct": 11.98,
    "lots": 4,
-   "margin_per_lot_cny": 156120.0,
+   "margin_per_lot_cny": 157680.0,
    "multiplier": 200,
    "product": "IC",
    "verdict": "SLEEVE_CANDIDATE"
   },
   "IM": {
-   "bar": "2026-12-02",
-   "close": 6231.8,
+   "bar": "2026-12-03",
+   "close": 6294.8,
    "contract": "IM2612",
-   "distance_to_call_pct": 13.11,
+   "distance_to_call_pct": 12.89,
    "lots": 4,
-   "margin_per_lot_cny": 149563.0,
+   "margin_per_lot_cny": 151075.0,
    "multiplier": 200,
    "product": "IM",
    "verdict": "SLEEVE_CANDIDATE"

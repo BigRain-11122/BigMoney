@@ -1,7 +1,7 @@
 {
  "schema": "etf-book-card-track/v1",
- "ts": "2026-12-03T09:40:55",
- "evidence_cutoff": "2026-12-02",
+ "ts": "2026-12-04T08:05:37",
+ "evidence_cutoff": "2026-12-03",
  "card_path": "etf_book_production\\latest.json",
  "ledger_path": "etf_book_forward\\LEDGER.json",
  "agreement": {
@@ -42,10 +42,10 @@
  },
  "card_ticket": {
   "present": true,
-  "ticket_path": "etf_book_order\\TICKET-2026-12-02-card.json",
+  "ticket_path": "etf_book_order\\TICKET-2026-12-03-card.json",
   "card_decided_bar": "2026-11-11",
   "ticket_decided_bar": "2026-11-11",
-  "ticket_priced_bar": "2026-12-02",
+  "ticket_priced_bar": "2026-12-03",
   "same_decision_bar": true,
   "card_names": 12,
   "ticket_names": 12,
@@ -65,7 +65,7 @@
   "seed_bar": "2026-10-23",
   "anchor_bar": "2026-11-12",
   "anchor_note": "the replay is indexed at this bar and the recorded nav is divided by this bar's nav: the shares are bought at the fill, so a mark before the fill would price them from a bar they did not exist on (r1585)",
-  "last_bar": "2026-12-02",
+  "last_bar": "2026-12-03",
   "names": 12,
   "target_weight_each": 0.075782,
   "cash_target": 0.090616,
@@ -84,28 +84,28 @@
    "513500": 0.075778
   },
   "weights_at_last": {
-   "510760": 0.077263,
-   "512040": 0.076678,
-   "159655": 0.074469,
-   "513690": 0.074639,
-   "159519": 0.074564,
-   "513650": 0.074727,
-   "510210": 0.077486,
-   "562060": 0.076571,
-   "513630": 0.074925,
-   "159207": 0.07713,
-   "511180": 0.074091,
-   "513500": 0.074479
+   "510760": 0.077007,
+   "512040": 0.076604,
+   "159655": 0.075321,
+   "513690": 0.074365,
+   "159519": 0.073966,
+   "513650": 0.075312,
+   "510210": 0.077167,
+   "562060": 0.076621,
+   "513630": 0.074661,
+   "159207": 0.077055,
+   "511180": 0.07396,
+   "513500": 0.075074
   },
-  "top_drift_pp": 0.1704,
-  "top_drift_name": "510210",
-  "max_abs_weight_drift_pp": 0.1704,
-  "drift_turnover_one_way": 0.00858,
-  "drift_cost_bp": 0.09,
-  "next_decision_bars": 5,
-  "panel_last": "2026-12-02",
-  "ledger_last": "2026-12-02",
-  "replay_last": "2026-12-02",
+  "top_drift_pp": -0.1822,
+  "top_drift_name": "511180",
+  "max_abs_weight_drift_pp": 0.1822,
+  "drift_turnover_one_way": 0.007815,
+  "drift_cost_bp": 0.08,
+  "next_decision_bars": 4,
+  "panel_last": "2026-12-03",
+  "ledger_last": "2026-12-03",
+  "replay_last": "2026-12-03",
   "bars_not_on_panel": [],
   "lag_on_panel_bars": 0,
   "nav_identity_max_dev": 8.7e-09,
@@ -127,7 +127,8 @@
    "2026-11-26": 7.8e-09,
    "2026-11-27": 4.6e-09,
    "2026-11-30": 3.3e-09,
-   "2026-12-01": 3.4e-09
+   "2026-12-01": 3.4e-09,
+   "2026-12-02": 2.9e-09
   },
   "nav_identity_tolerance": {
    "floor": 5e-09,
@@ -138,13 +139,13 @@
   },
   "nav_buyhold_gap": null,
   "nav_buyhold_gap_bp": null,
-  "cum_carry_bars": 0.0002673641,
-  "bars_matched": 14,
+  "cum_carry_bars": 0.0002708232,
+  "bars_matched": 15,
   "identity_not_policed": [
-   "2026-12-02"
+   "2026-12-03"
   ],
   "identity_provisional_bars": [
-   "2026-12-02"
+   "2026-12-03"
   ],
   "identity_provisional_note": "the ledger published these bars while the panel for their date was still gaining symbols; its own gate restates or promotes them, so this face prints their live deviation instead of failing on work that belongs to the producer",
   "identity_cause": {
@@ -176,18 +177,19 @@
    "2026-11-27": "PANEL_SAME",
    "2026-11-30": "PANEL_SAME",
    "2026-12-01": "PANEL_SAME",
-   "2026-12-02": "PANEL_SAME"
+   "2026-12-02": "PANEL_SAME",
+   "2026-12-03": "PANEL_SAME"
   },
   "identity_panel_moved_bars": [],
   "identity_panel_moved": {},
   "identity_cause_note": "PANEL_MOVED_SINCE = the closes this bar was marked on are no longer the closes on disk (baseline_stamped says the digest was taken after publication, so the move is dated from that stamp); PANEL_SAME = same closes, so a deviation there is the book's own; FP_BASELINE_ONLY = the digest was stamped after the fact and can only witness later revisions; NO_FP_LEGACY = published before the ledger recorded its closes",
   "carry_coverage": {
-   "carry_last": "2026-12-02",
+   "carry_last": "2026-12-03",
    "bars_beyond_carry": [],
    "note": "bars beyond the repo ladder's last priced day are provisional: their cash leg is a forward-filled rate, so a NAV that disagrees with the re-derivation there measures the rate panel, not the book"
   },
   "identity_not_policed_dev": {
-   "2026-12-02": 1.4792e-06
+   "2026-12-03": 1.4862e-06
   },
   "bars_withheld": [],
   "convention": "ledger books constant target weights every bar (costless implicit rebalance) + carry on the target cash fraction; a card follower holds drifting weights, so nav_buyhold_gap is the convention's own footprint"

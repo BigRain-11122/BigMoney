@@ -72,7 +72,7 @@
 |---|---|---|---|---|---|---|
 | IF | +1.38 | +2.55 | +2.56 | +1.17 | REJECT | REJECT |
 | IC | +2.26 | +3.18 | +3.18 | +0.92 | ADMIT | ADMIT |
-| IH | +1.64 | +2.26 | +2.25 | +0.62 | REJECT | REJECT |
+| IH | +1.64 | +2.26 | +2.24 | +0.62 | REJECT | REJECT |
 | IM | +2.69 | +3.51 | +3.51 | +0.82 | ADMIT | ADMIT |
 
 完整掩码下过线的品种：IC、IM（已发布掩码下：无）。**这不是「多赚了」，是同一批日子少扣了「single-leg basis step > 8x the median step and > 0.5%」档漏遮的换月跳变** —— 判词翻面本身说明这条线对掩码敏感；过线的两个净收益只有 3.18/3.51 %/yr（高出线 0.18/0.51 pp），IF/IH 仍未过。
@@ -105,7 +105,7 @@
 | IH | 4.15% | 5.24% | 2.43% | 22.8% | 0.43× | +1.09 | 0.21 → 0.76 | WAIT（缺 无） |
 | IM | 4.12% | 1.95% | 1.85% | 27.8% | 0.30× | -2.17 | 0.28 → 0.02 | HOLD-ALWAYS（缺 W1/W2/W3） |
 
-**遮罩口径（r1694）**：上表三条臂按**已发布尺寸式遮罩**（single-leg basis step > 8x the median step and > 0.5%）定价；同一批面板按日历锚定遮罩重跑，B−A（等待臂减一直持有，pp/年）是 IC -0.13→-2.10、IF +1.14→-0.29、IH +1.16→+0.23、IM -2.02→-2.94 —— 等待臂的边际在完整遮罩下普遍变差，HOLD-ALWAYS 不受影响。
+**遮罩口径（r1694）**：上表三条臂按**已发布尺寸式遮罩**（single-leg basis step > 8x the median step and > 0.5%）定价；同一批面板按日历锚定遮罩重跑，B−A（等待臂减一直持有，pp/年）是 IC -0.17→-2.14、IF +1.16→-0.27、IH +1.18→+0.25、IM -2.09→-3.02 —— 等待臂的边际在完整遮罩下普遍变差，HOLD-ALWAYS 不受影响。
 
 **总判词：HOLD-ALWAYS。** no 2-of-4 -- waiting for the wide discount costs more drift than the prepayment it collects; hold the average instead
 

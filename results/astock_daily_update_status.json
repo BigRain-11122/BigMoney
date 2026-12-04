@@ -1,21 +1,21 @@
 {
-  "ts": "2026-12-04T04:37:41",
-  "mode": "refresh in progress (todo=5221/5228, quarantined=97, settled=0)",
+  "ts": "2026-12-04T07:21:39",
+  "mode": "refresh in progress (lock alive)",
   "panel": {
     "complete": false,
-    "cutoff": "2026-12-02",
+    "cutoff": "2026-12-03",
     "cutoff_is": "max tail across all per/*.csv -- read coverage_pct/coverage_90 before calling the panel current",
-    "coverage_pct": 99.9,
+    "coverage_pct": 31.4,
     "coverage_90": "2026-12-02",
     "coverage_floor_pct": 90,
     "dates_tail": [
       [
-        "2026-12-02",
-        5214
+        "2026-12-03",
+        1642
       ],
       [
-        "2026-12-01",
-        1
+        "2026-12-02",
+        3573
       ],
       [
         "2026-11-30",
@@ -35,7 +35,9 @@
       ]
     ],
     "universe_n": 5228,
-    "per_files": 5221
+    "per_files": 5221,
+    "cycle_cutoff": "2026-12-02",
+    "cycle_cutoff_is": "the cutoff the last completed refresh cycle built its todo against -- always <= cutoff (cutoff is the disk max tail)"
   },
   "claim": "T-2026-09-26-87-bm-b-astock-daily-collector",
   "probe_ref": "results/_r280bmb_probe_akshare_daily.json",
@@ -82,8 +84,8 @@
   "takeover": {
     "owner": "bm-b",
     "by": "bm-c",
-    "reason": "owner bm-b silent 831.9h >= 120min",
-    "ts": "2026-12-04T04:37:39"
+    "reason": "owner bm-b silent 834.6h >= 120min",
+    "ts": "2026-12-04T07:21:39"
   },
   "authority": {
     "lane_owner": "bm-b",
@@ -91,8 +93,8 @@
     "data_face_machine": "bm-c",
     "declared_takeover": true,
     "took_over_by": "bm-c",
-    "took_over_at": "2026-12-04T04:37:39",
-    "reason": "owner bm-b silent 831.9h >= 120min"
+    "took_over_at": "2026-12-04T07:21:39",
+    "reason": "owner bm-b silent 834.6h >= 120min"
   },
   "machine": "bm-c",
   "quarantined": [
@@ -194,6 +196,6 @@
     "688845",
     "689009"
   ],
-  "spawn_reason": "panel lags expected bar date (2026-12-02 < 2026-12-03)",
+  "spawn_reason": "refresh in progress: panel incomplete at cutoff 2026-12-03 (coverage 31.4%, 90% date 2026-12-02)",
   "spawn_mode": "continuation"
 }

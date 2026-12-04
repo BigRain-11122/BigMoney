@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-03",
  "beta_target": 0.2,
- "generated": "2026-12-04T04:13:07+08:00",
+ "generated": "2026-12-04T08:01:42+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -486,18 +486,18 @@
   "money": {
    "cash_amount_cny": 568844.6,
    "spot": {
-    "pct": 1.31,
-    "date": "2026-12-02",
-    "annual_cny": 7452.0,
+    "pct": 1.165,
+    "date": "2026-12-03",
+    "annual_cny": 6627.0,
     "quotes": 250,
-    "net_pct": 1.067,
-    "net_annual_cny": 6070.0
+    "net_pct": 0.922,
+    "net_annual_cny": 5245.0
    },
    "mean_tail": {
-    "pct": 1.3476,
-    "annual_cny": 7666.0,
-    "net_pct": 1.1046,
-    "net_annual_cny": 6283.0
+    "pct": 1.3463,
+    "annual_cny": 7658.0,
+    "net_pct": 1.1033,
+    "net_annual_cny": 6276.0
    },
    "window": {
     "pct": 2.0751,
@@ -508,14 +508,14 @@
    "tail": 250,
    "fall_bp": 25.0,
    "verdict": "RATES_STEADY",
-   "sentence": "现金 ¥568,844 按 2026-12-02 报价 1.31% 一年赚 ¥7,452；按自己近 250 个报价的均值 1.35% 是 ¥7,666；按账本自己走过的全窗均值 2.08% 是 ¥11,804。这三个数都是**毛**口径：这笔钱按过去一年这张交易日历要逐交易日滚 243 次、每次佣金 0.1bp，全年手续费约 **¥1,382**，所以按上面那个报价**入账 ¥6,070**（年化 1.07%）、按近 250 个报价的均值 ¥6,283、按全窗均值 ¥10,422——毛数与入账数之间差的就是这条路的手续费，不是利率差（费率表同 `etf_book_cash_ladder` 的 FEE_BP）。2026-12-02 的报价就在它自己的均值上，这一半该怎么算就怎么算。",
-   "spread_vs_tail_cny": -214.0,
-   "spread_vs_window_cny": -4352.0,
+   "sentence": "现金 ¥568,844 按 2026-12-03 报价 1.17% 一年赚 ¥6,627；按自己近 250 个报价的均值 1.35% 是 ¥7,658；按账本自己走过的全窗均值 2.08% 是 ¥11,804。这三个数都是**毛**口径：这笔钱按过去一年这张交易日历要逐交易日滚 243 次、每次佣金 0.1bp，全年手续费约 **¥1,382**，所以按上面那个报价**入账 ¥5,245**（年化 0.92%）、按近 250 个报价的均值 ¥6,276、按全窗均值 ¥10,422——毛数与入账数之间差的就是这条路的手续费，不是利率差（费率表同 `etf_book_cash_ladder` 的 FEE_BP）。2026-12-03 的报价就在它自己的均值上，这一半该怎么算就怎么算。",
+   "spread_vs_tail_cny": -1031.0,
+   "spread_vs_window_cny": -5177.0,
    "book_rate": {
-    "pct": 1.7677,
-    "annual_cny": 10055.0,
+    "pct": 1.7674,
+    "annual_cny": 10054.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-04T02:23:24",
+    "asof": "2026-12-04T07:17:51",
     "book_cagr_without_pct": 11.48,
     "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
@@ -528,8 +528,8 @@
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
     "declared_gap_pp": -2.27,
-    "gap_vs_spot_bp": -45.77,
-    "gap_vs_spot_cny": -2604.0,
+    "gap_vs_spot_bp": -60.24,
+    "gap_vs_spot_cny": -3427.0,
     "per_year_net_pct": {
      "2020": 2.335,
      "2021": 2.143,
@@ -547,35 +547,35 @@
    "fee_cny_per_year": 1382.0,
    "fee_basis": "exchange_calendar",
    "fee_src": "scripts/etf_book_cash_ladder.py FEE_BP (one source for every rung)",
-   "fee_clause": "。这三个数都是**毛**口径：这笔钱按过去一年这张交易日历要逐交易日滚 243 次、每次佣金 0.1bp，全年手续费约 **¥1,382**，所以按上面那个报价**入账 ¥6,070**（年化 1.07%）、按近 250 个报价的均值 ¥6,283、按全窗均值 ¥10,422——毛数与入账数之间差的就是这条路的手续费，不是利率差（费率表同 `etf_book_cash_ladder` 的 FEE_BP）"
+   "fee_clause": "。这三个数都是**毛**口径：这笔钱按过去一年这张交易日历要逐交易日滚 243 次、每次佣金 0.1bp，全年手续费约 **¥1,382**，所以按上面那个报价**入账 ¥5,245**（年化 0.92%）、按近 250 个报价的均值 ¥6,276、按全窗均值 ¥10,422——毛数与入账数之间差的就是这条路的手续费，不是利率差（费率表同 `etf_book_cash_ladder` 的 FEE_BP）"
   },
   "forward": {
    "verdict": "TWO_RATES",
-   "sentence": "从 2026-12-03（2026-12-02 之后的第一个交易日）到 2026-12-09（下一张单）共 **6 个日历天**：同一笔 ¥568,844 若利率停在 2026-12-02 的报价 1.31%，这段窗口**毛收** ¥122；这笔钱在这段窗口要逐交易日滚 **4 次**，每次佣金 0.1bp（≈ ¥6），共 **¥23**，所以按这个报价**入账 ¥100**（这段窗口年化 1.07%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥165，与**入账**数差 **70.10bp / ¥65**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 45.77bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
-   "start_session": "2026-12-03",
+   "sentence": "从 2026-12-04（2026-12-03 之后的第一个交易日）到 2026-12-09（下一张单）共 **5 个日历天**：同一笔 ¥568,844 若利率停在 2026-12-03 的报价 1.17%，这段窗口**毛收** ¥91；这笔钱在这段窗口要逐交易日滚 **3 次**，每次佣金 0.1bp（≈ ¥6），共 **¥17**，所以按这个报价**入账 ¥74**（这段窗口年化 0.95%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥138，与**入账**数差 **82.14bp / ¥64**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 60.24bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
+   "start_session": "2026-12-04",
    "end_session": "2026-12-09",
-   "calendar_days": 6,
+   "calendar_days": 5,
    "ruler": "calendar_days/365 x annualised rate, net of per-roll commission",
    "start_basis": "exchange_calendar",
    "cash_amount_cny": 568844.6,
    "spot": {
-    "pct": 1.31,
-    "cny": 122.0
+    "pct": 1.165,
+    "cny": 91.0
    },
    "spot_net": {
-    "pct": 1.0667,
-    "cny": 100.0
+    "pct": 0.946,
+    "cny": 74.0
    },
-   "rolls": 4,
+   "rolls": 3,
    "fee_bp_per_roll": 0.1,
-   "fee_cny": 23.0,
+   "fee_cny": 17.0,
    "fee_src": "scripts/etf_book_cash_ladder.py FEE_BP (one source for every rung)",
-   "gap_cny": 65.0,
-   "gap_bp": 70.1,
-   "gap_bp_gross": 45.77,
+   "gap_cny": 64.0,
+   "gap_bp": 82.14,
+   "gap_bp_gross": 60.24,
    "book": {
-    "pct": 1.7677,
-    "cny": 165.0,
+    "pct": 1.7674,
+    "cny": 138.0,
     "source": "etf_book_idle_cash.json"
    }
   }
@@ -588,7 +588,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-04 04:13:07",
+   "at": "2026-12-04 08:01:42",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -631,8 +631,8 @@
  "entry_gate": {
   "status": "ok",
   "artifact": "results\\etf_book_entry_gate.json",
-  "evidence_cutoff": "2026-12-02",
-  "panel_last_bar": "2026-12-02",
+  "evidence_cutoff": "2026-12-03",
+  "panel_last_bar": "2026-12-03",
   "verdict": "GATE_SITS_ON_PLATEAU",
   "sentence": "halving or doubling the shipped cut moves the declared arm by at most 0.27pp and no gate beats it by more than 0.24pp, so 20M is a plateau -- the number is not load-bearing and any future line may inherit it safely",
   "shipped_cny": 20000000.0,
@@ -668,9 +668,9 @@
     "gate_m": 20.0,
     "gate_cny": 20000000.0,
     "cagr": 0.0827,
-    "sharpe": 0.86,
+    "sharpe": 0.861,
     "maxdd": -0.1664,
-    "median_names": 261,
+    "median_names": 262,
     "min_names": 50,
     "max_names": 693,
     "turnover": 0.946,
@@ -680,9 +680,9 @@
     "gate_m": 50.0,
     "gate_cny": 50000000.0,
     "cagr": 0.08,
-    "sharpe": 0.84,
+    "sharpe": 0.839,
     "maxdd": -0.2107,
-    "median_names": 153,
+    "median_names": 154,
     "min_names": 32,
     "max_names": 491,
     "turnover": 0.864,
@@ -692,9 +692,9 @@
     "gate_m": 100.0,
     "gate_cny": 100000000.0,
     "cagr": 0.0824,
-    "sharpe": 0.855,
+    "sharpe": 0.856,
     "maxdd": -0.2171,
-    "median_names": 93,
+    "median_names": 94,
     "min_names": 21,
     "max_names": 356,
     "turnover": 0.772,
@@ -703,24 +703,24 @@
    {
     "gate_m": 200.0,
     "gate_cny": 200000000.0,
-    "cagr": 0.0471,
-    "sharpe": 0.506,
+    "cagr": 0.047,
+    "sharpe": 0.505,
     "maxdd": -0.2607,
     "median_names": 55,
     "min_names": 16,
     "max_names": 230,
     "turnover": 0.678,
-    "delta_pp": -3.56
+    "delta_pp": -3.57
    }
   ],
   "widest_names": 462,
   "narrowest_names": 55,
   "width_ratio": 8.4,
-  "shipped_median_names": 261,
+  "shipped_median_names": 262,
   "shipped_min_names": 50,
   "thinnest_day_names": 16,
-  "universe_measured": 1541,
-  "universe_published": 1541,
+  "universe_measured": 1542,
+  "universe_published": 1542,
   "control": {
    "published_declared_cagr": 0.0827,
    "arm_declared_cagr": 0.0827,
@@ -1067,9 +1067,9 @@
    "last": null,
    "rows_detail": [],
    "panel_missing_symbols": [],
-   "repo_quotes": 3780,
-   "rate_latest_bar": "2026-12-02",
-   "rate_latest": 1.31,
+   "repo_quotes": 3781,
+   "rate_latest_bar": "2026-12-03",
+   "rate_latest": 1.165,
    "valued_upto_bar": "2026-12-03"
   },
   "accrual_rows": [],
@@ -1088,13 +1088,13 @@
    "legs_first_bar": 439481.4,
    "legs_last_bar": 431155.4,
    "legs_ret": -0.01894506,
-   "cash_interest_cny": 539.08,
+   "cash_interest_cny": 557.25,
    "identity_delta_cny": 0.0,
    "identity_status": "PRICED_BAR",
    "identity_holds": true,
    "base_bar_missing_closes": [],
    "base_bar_last_priced_day": "2026-12-03",
-   "rf_missing_bars": 1,
+   "rf_missing_bars": 0,
    "stale_bars": 0
   },
   "engine_book": {
@@ -1120,9 +1120,24 @@
    "trail_starts_with_this_version": true,
    "trail_covers_bar": null,
    "page_block": {
-    "bar": "2026-12-02",
-    "same_bar": false
-   }
+    "bar": "2026-12-03",
+    "same_bar": true,
+    "lots": {
+     "159519": 510,
+     "159655": 441,
+     "510760": 675,
+     "512040": 726,
+     "513690": 778
+    },
+    "cash_cny": 568845.0
+   },
+   "page_vs_ledger_lots": [],
+   "page_vs_ledger_cash": {
+    "page": 568845.0,
+    "ledger": 568844.6,
+    "page_minus_ledger": 0.4
+   },
+   "page_vs_ledger_agree": false
   },
   "caveats": [
    "the reconciliation compares two documents, not two accounts: it says what the printed rows leave behind relative to the book the same face declares, and it cannot see whether the broker actually filled those lots",
@@ -1533,7 +1548,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-04T04:13:07",
+  "generated": "2026-12-04T08:01:43",
   "evidence_cutoff": "2026-12-03",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1680,7 +1695,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-04T04:13:07",
+  "generated": "2026-12-04T08:01:43",
   "evidence_cutoff": "2026-12-03",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -1904,15 +1919,15 @@
    "vol": 0.089
   },
   "width_effect": {
-   "beta": {
-    "ticket_width_cagr": 0.1057,
-    "card_width_cagr": 0.0947,
-    "pp": -1.1
-   },
    "vol": {
     "ticket_width_cagr": 0.1105,
     "card_width_cagr": 0.1194,
     "pp": 0.89
+   },
+   "beta": {
+    "ticket_width_cagr": 0.1057,
+    "card_width_cagr": 0.0947,
+    "pp": -1.1
    }
   },
   "rules_differ": true,
@@ -2280,19 +2295,31 @@
   },
   "receipt": {
    "present": true,
-   "stale": false,
+   "stale": null,
    "group": "buffer",
    "group_arms": 5,
    "group_verdict": "ONE_WORLD",
    "world": "0da5db6fb52db845",
-   "world_now": "0da5db6fb52db845",
-   "bar": "2026-12-02",
+   "world_now": null,
+   "bar": "2026-12-03",
    "covers_family": false,
    "family": {
-    "stale_arms": [],
+    "stale_arms": [
+     "base",
+     "buffer_k02",
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40",
+     "cost0",
+     "cost05",
+     "cost20",
+     "cost40",
+     "buffer_k05_cost20"
+    ],
     "total": 11
    },
-   "detail": "group buffer (5 of 11 arms) paid for 0da5db6f -- still the family's world (bar 2026-12-02)",
+   "detail": "group buffer (5 of 11 arms) paid for 0da5db6f; the family's own world cannot be read, so freshness is unknown",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
    "generated": "2026-12-03T09:15:20+0800",
    "elapsed_sec": null,
@@ -2528,21 +2555,21 @@
  },
  "carry_split": {
   "artifact": "results/etf_book_return_regime.json",
-  "artifact_sha16": "ed9443f08808f851",
+  "artifact_sha16": "ad8207666bd3eaf4",
   "evidence_cutoff": "2026-12-03",
   "beta": 0.2,
   "beta_requested": 0.2,
   "observed_pct": 12.1,
-  "flat_today_pct": 11.89,
+  "flat_today_pct": 11.79,
   "zero_pct": 11.06,
   "carry_pp": 1.04,
-  "flat_rate_cost_pp": 0.21,
+  "flat_rate_cost_pp": 0.31,
   "carry_share_pct": 8.6,
-  "pp_per_100bp": 0.318,
+  "pp_per_100bp": 0.385,
   "cash_share": 0.5655,
-  "rate_today_pct": 1.31,
-  "rate_today_date": "2026-12-02",
-  "rate_observed_pct": 1.9712,
+  "rate_today_pct": 1.165,
+  "rate_today_date": "2026-12-03",
+  "rate_observed_pct": 1.9707,
   "identity_matched": true
  },
  "restatements": {
@@ -2669,6 +2696,14 @@
     "nav_settled": 0.9945668336,
     "delta": 1.4956e-06,
     "reason": "published while the panel for that date was still gaining symbols"
+   },
+   {
+    "bar": "2026-12-02",
+    "ts": "2026-12-04T04:43:54+0800",
+    "nav_published": 0.9964494368,
+    "nav_settled": 0.9964479384,
+    "delta": 1.4984e-06,
+    "reason": "published while the panel for that date was still gaining symbols"
    }
   ],
   "withdrawn": [
@@ -2694,7 +2729,8 @@
    "2026-11-26",
    "2026-11-27",
    "2026-11-30",
-   "2026-12-01"
+   "2026-12-01",
+   "2026-12-02"
   ],
   "bars_withdrawn": [
    "2026-11-02"

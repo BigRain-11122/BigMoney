@@ -1,6 +1,6 @@
 # 国债期货当防守腿（bench cell 4）
 
-evidence cutoff 2026-12-02 | generated 2026-12-03T05:22:00+08:00
+evidence cutoff 2026-12-03 | generated 2026-12-04T06:21:37+08:00
 
 **判决 NO_EDGE**
 

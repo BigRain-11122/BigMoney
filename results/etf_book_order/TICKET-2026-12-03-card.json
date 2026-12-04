@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-12-03",
  "capital_cny": 1000000.0,
- "generated": "2026-12-04T02:25:17+08:00",
+ "generated": "2026-12-04T08:01:49+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.9094,
  "config": {
@@ -210,7 +210,7 @@
   "same_scale_as_ledger": true,
   "ledger_book_bar": "2026-11-11",
   "ledger_last_bar": "2026-12-03",
-  "ledger_last_nav": 0.997453906,
+  "ledger_last_nav": 0.9974524061,
   "ledger_status": "live",
   "ledger_last_cash": 0.090616,
   "ledger_pending": null,
@@ -289,7 +289,8 @@
    "2026-11-26",
    "2026-11-27",
    "2026-11-30",
-   "2026-12-01"
+   "2026-12-01",
+   "2026-12-02"
   ],
   "restatements": [
    {
@@ -410,6 +411,14 @@
     "nav_published": 0.994565338,
     "nav_settled": 0.9945668336,
     "delta": 1.4956e-06,
+    "reason": "published while the panel for that date was still gaining symbols"
+   },
+   {
+    "bar": "2026-12-02",
+    "ts": "2026-12-04T04:43:54+0800",
+    "nav_published": 0.9964494368,
+    "nav_settled": 0.9964479384,
+    "delta": 1.4984e-06,
     "reason": "published while the panel for that date was still gaining symbols"
    }
   ],
@@ -873,19 +882,31 @@
   },
   "receipt": {
    "present": true,
-   "stale": false,
+   "stale": null,
    "group": "buffer",
    "group_arms": 5,
    "group_verdict": "ONE_WORLD",
    "world": "0da5db6fb52db845",
-   "world_now": "0da5db6fb52db845",
-   "bar": "2026-12-02",
+   "world_now": null,
+   "bar": "2026-12-03",
    "covers_family": false,
    "family": {
-    "stale_arms": [],
+    "stale_arms": [
+     "base",
+     "buffer_k02",
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40",
+     "cost0",
+     "cost05",
+     "cost20",
+     "cost40",
+     "buffer_k05_cost20"
+    ],
     "total": 11
    },
-   "detail": "group buffer (5 of 11 arms) paid for 0da5db6f -- still the family's world (bar 2026-12-02)",
+   "detail": "group buffer (5 of 11 arms) paid for 0da5db6f; the family's own world cannot be read, so freshness is unknown",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
    "generated": "2026-12-03T09:15:20+0800",
    "elapsed_sec": null,
