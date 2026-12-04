@@ -1,8 +1,8 @@
 {
  "artifact": "etf_book_grid_ladder",
  "machine": "bm-c",
- "generated": "2026-12-04T15:24:04",
- "evidence_cutoff": "2026-12-03",
+ "generated": "2026-12-04T19:14:27",
+ "evidence_cutoff": "2026-12-04",
  "prereg": {
   "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md",
   "sha256": "2bb95945dd89bc39428290063722d96a48144e036a944f2b1dab9d9d1308630e",
@@ -24,9 +24,9 @@
    "commodity",
    "convertible"
   ],
-  "symbols": 1542,
+  "symbols": 1545,
   "flips_repaired": 169,
-  "sessions": 5294,
+  "sessions": 5295,
   "n_hold": 5,
   "rebal": 20,
   "vol_target": 0.08,
@@ -40,7 +40,7 @@
   "unpriced_trades": 0,
   "turnover_per_year": 13.4711,
   "cost_assumed_bp": 10.0,
-  "cost_assumed_pp": 1.2986,
+  "cost_assumed_pp": 1.2981,
   "cagr_free_pct": 12.93,
   "sharpe_free": 1.258,
   "maxdd_free_pct": -10.03,
@@ -51,7 +51,7 @@
    {
     "k": 1,
     "cost_side_bp": 3.5338,
-    "cost_pp": 0.4589,
+    "cost_pp": 0.4587,
     "cagr_pct": 12.42,
     "sharpe": 1.213,
     "maxdd_pct": -10.12,
@@ -62,9 +62,9 @@
    {
     "k": 2,
     "cost_side_bp": 8.6013,
-    "cost_pp": 1.117,
-    "cagr_pct": 11.68,
-    "sharpe": 1.148,
+    "cost_pp": 1.1165,
+    "cagr_pct": 11.69,
+    "sharpe": 1.149,
     "maxdd_pct": -10.26,
     "n_trades": 728,
     "n_rebal": 84,
@@ -73,7 +73,7 @@
    {
     "k": 3,
     "cost_side_bp": 13.6689,
-    "cost_pp": 1.775,
+    "cost_pp": 1.7743,
     "cagr_pct": 10.96,
     "sharpe": 1.083,
     "maxdd_pct": -10.39,
@@ -83,7 +83,7 @@
    }
   ],
   "years": 6.92,
-  "sessions": 1676,
+  "sessions": 1677,
   "k_breakeven": {
    "rel": ">3",
    "k": 3
@@ -723,7 +723,7 @@
   "min_cagr_keep_pct": 2.0
  },
  "verdict": "LADDER_ROBUST_TO_THREE_GRIDS",
- "verdict_note": "one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.68% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
+ "verdict_note": "one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.69% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
  "claim": "the same per-name quotation grid used for the one-step floor is stacked to 1/2/3 levels of walk on the production engine's exact path, yielding the break-even depth at the frozen +2.0%/yr keep line",
  "caveats": [
   "depth is charged in whole levels per fill, not from each order's measured size.",

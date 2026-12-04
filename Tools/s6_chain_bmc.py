@@ -3198,6 +3198,16 @@ LEGS = [
     ("work_bank_supply_truth",
      ["python", "scripts/work_bank_supply_truth.py", "--verify"],
      ["python", "scripts/work_bank_supply_truth.py"]),
+    # r2472: the book page runs at leg ~233, but sixteen of the faces it prints are produced
+    # LATER in this trip (futures_sleeve, idle_cash, positions, premium_forward, ...), so on
+    # every trip where a bar lands the page declares the new bar while those sections still
+    # carry the previous one.  Same shape as the answer-book probe below, same fix: a probe
+    # that walks the page's own quoted artifacts (68 of them on the 12-04 page) and compares
+    # mtimes, paying one ~52s rebuild only when an input is newer.  The probe reads the page
+    # JSON, so a rebuilt page cannot keep the next trip red (0.1s when fresh).
+    ("book_page_inputs",
+     ["python", "Tools/probe_book_page_inputs.py", "check"],
+     ["python", "Tools/probe_book_page_inputs.py", "run"]),
     # r2223: the CEO page's ⑪ section quotes the answer book above, but the page leg runs
     # EARLIER in this chain -- so on the trip where the book (or the capacity face the book
     # quotes) actually rewrites, the page a reader opens still carries the previous book.
