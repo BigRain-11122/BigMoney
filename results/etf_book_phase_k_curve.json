@@ -1,0 +1,2184 @@
+{
+ "generated": "2026-12-06T00:24:38",
+ "evidence_cutoff": "2026-12-04",
+ "script": "scripts/etf_book_phase_k_curve.py",
+ "face": "results/etf_book_phase_k_curve.json",
+ "units": {
+  "cagr_pp": "percentage points per year (9.13 = 9.13%/yr)",
+  "sd_pp": "standard deviation of CAGR across the 20 starting offsets, percentage points",
+  "maxdd_pp": "maximum drawdown, percentage points (negative)",
+  "exposure_used": "blend annualised vol / vol target -- 1.00 means the full 8% budget is used",
+  "turnover_per_bar": "book-wide |dw| summed, averaged per bar (cost is 10bp x this)"
+ },
+ "criteria": {
+  "n_hold": 5,
+  "rebal": 20,
+  "cost_per_side": 0.001,
+  "vol_target": 0.08,
+  "phases": 20,
+  "k_grid": [
+   1,
+   2,
+   4,
+   5,
+   10,
+   20
+  ],
+  "min_k5_worst_gain_pp": 3.0,
+  "mean_tol_pp": 0.5,
+  "costs_drop_pp": 1.0,
+  "turnover_tol": 0.02
+ },
+ "prereg": "research/PREREG-20261206-ETF-BOOK-PHASE-K-CURVE.md",
+ "execution": "decision at close t, execute at open t+1, hold to next decision; K books equal weight, each on its own 20-bar clock, daily rebalanced",
+ "curves": [
+  {
+   "k": 1,
+   "step_bars": 20,
+   "n_arms": 20,
+   "median_cagr_pp": 8.87,
+   "min_cagr_pp": 4.25,
+   "max_cagr_pp": 12.78,
+   "sd_pp": 2.38,
+   "median_sharpe": 0.8735,
+   "median_maxdd_pp": -13.125,
+   "median_exposure_used": 1.3279,
+   "median_turnover_per_bar": 0.01292,
+   "arms": [
+    {
+     "offset": 0,
+     "members": [
+      0
+     ],
+     "cagr_pp": 11.62,
+     "sharpe": 1.142,
+     "maxdd_pp": -10.21,
+     "exposure_used": 1.3113,
+     "turnover_per_bar": 0.012758
+    },
+    {
+     "offset": 1,
+     "members": [
+      1
+     ],
+     "cagr_pp": 11.87,
+     "sharpe": 1.197,
+     "maxdd_pp": -10.27,
+     "exposure_used": 1.2715,
+     "turnover_per_bar": 0.01278
+    },
+    {
+     "offset": 2,
+     "members": [
+      2
+     ],
+     "cagr_pp": 12.78,
+     "sharpe": 1.227,
+     "maxdd_pp": -11.79,
+     "exposure_used": 1.3334,
+     "turnover_per_bar": 0.012982
+    },
+    {
+     "offset": 3,
+     "members": [
+      3
+     ],
+     "cagr_pp": 11.47,
+     "sharpe": 1.134,
+     "maxdd_pp": -9.55,
+     "exposure_used": 1.3053,
+     "turnover_per_bar": 0.012269
+    },
+    {
+     "offset": 4,
+     "members": [
+      4
+     ],
+     "cagr_pp": 11.15,
+     "sharpe": 1.06,
+     "maxdd_pp": -13.68,
+     "exposure_used": 1.3675,
+     "turnover_per_bar": 0.012454
+    },
+    {
+     "offset": 5,
+     "members": [
+      5
+     ],
+     "cagr_pp": 9.04,
+     "sharpe": 0.875,
+     "maxdd_pp": -14.53,
+     "exposure_used": 1.3728,
+     "turnover_per_bar": 0.012612
+    },
+    {
+     "offset": 6,
+     "members": [
+      6
+     ],
+     "cagr_pp": 11.08,
+     "sharpe": 1.108,
+     "maxdd_pp": -18.31,
+     "exposure_used": 1.2948,
+     "turnover_per_bar": 0.01278
+    },
+    {
+     "offset": 7,
+     "members": [
+      7
+     ],
+     "cagr_pp": 11.72,
+     "sharpe": 1.151,
+     "maxdd_pp": -15.33,
+     "exposure_used": 1.3112,
+     "turnover_per_bar": 0.012497
+    },
+    {
+     "offset": 8,
+     "members": [
+      8
+     ],
+     "cagr_pp": 7.0,
+     "sharpe": 0.668,
+     "maxdd_pp": -20.1,
+     "exposure_used": 1.4415,
+     "turnover_per_bar": 0.012682
+    },
+    {
+     "offset": 9,
+     "members": [
+      9
+     ],
+     "cagr_pp": 8.28,
+     "sharpe": 0.772,
+     "maxdd_pp": -15.78,
+     "exposure_used": 1.4506,
+     "turnover_per_bar": 0.013278
+    },
+    {
+     "offset": 10,
+     "members": [
+      10
+     ],
+     "cagr_pp": 7.46,
+     "sharpe": 0.733,
+     "maxdd_pp": -17.0,
+     "exposure_used": 1.379,
+     "turnover_per_bar": 0.012921
+    },
+    {
+     "offset": 11,
+     "members": [
+      11
+     ],
+     "cagr_pp": 5.44,
+     "sharpe": 0.557,
+     "maxdd_pp": -21.63,
+     "exposure_used": 1.3703,
+     "turnover_per_bar": 0.012965
+    },
+    {
+     "offset": 12,
+     "members": [
+      12
+     ],
+     "cagr_pp": 4.25,
+     "sharpe": 0.455,
+     "maxdd_pp": -16.67,
+     "exposure_used": 1.3524,
+     "turnover_per_bar": 0.013302
+    },
+    {
+     "offset": 13,
+     "members": [
+      13
+     ],
+     "cagr_pp": 7.84,
+     "sharpe": 0.763,
+     "maxdd_pp": -12.65,
+     "exposure_used": 1.3886,
+     "turnover_per_bar": 0.012844
+    },
+    {
+     "offset": 14,
+     "members": [
+      14
+     ],
+     "cagr_pp": 8.41,
+     "sharpe": 0.812,
+     "maxdd_pp": -13.6,
+     "exposure_used": 1.4239,
+     "turnover_per_bar": 0.012919
+    },
+    {
+     "offset": 15,
+     "members": [
+      15
+     ],
+     "cagr_pp": 7.71,
+     "sharpe": 0.797,
+     "maxdd_pp": -12.16,
+     "exposure_used": 1.291,
+     "turnover_per_bar": 0.012973
+    },
+    {
+     "offset": 16,
+     "members": [
+      16
+     ],
+     "cagr_pp": 8.18,
+     "sharpe": 0.853,
+     "maxdd_pp": -12.45,
+     "exposure_used": 1.2707,
+     "turnover_per_bar": 0.013315
+    },
+    {
+     "offset": 17,
+     "members": [
+      17
+     ],
+     "cagr_pp": 8.7,
+     "sharpe": 0.872,
+     "maxdd_pp": -12.29,
+     "exposure_used": 1.3225,
+     "turnover_per_bar": 0.013594
+    },
+    {
+     "offset": 18,
+     "members": [
+      18
+     ],
+     "cagr_pp": 9.55,
+     "sharpe": 0.975,
+     "maxdd_pp": -10.5,
+     "exposure_used": 1.2819,
+     "turnover_per_bar": 0.013085
+    },
+    {
+     "offset": 19,
+     "members": [
+      19
+     ],
+     "cagr_pp": 12.31,
+     "sharpe": 1.196,
+     "maxdd_pp": -8.6,
+     "exposure_used": 1.3167,
+     "turnover_per_bar": 0.013041
+    }
+   ]
+  },
+  {
+   "k": 2,
+   "step_bars": 10,
+   "n_arms": 20,
+   "median_cagr_pp": 9.65,
+   "min_cagr_pp": 8.65,
+   "max_cagr_pp": 10.75,
+   "sd_pp": 0.8472,
+   "median_sharpe": 1.0125,
+   "median_maxdd_pp": -12.515,
+   "median_exposure_used": 1.2111,
+   "median_turnover_per_bar": 0.012878,
+   "arms": [
+    {
+     "offset": 0,
+     "members": [
+      0,
+      10
+     ],
+     "cagr_pp": 9.51,
+     "sharpe": 1.005,
+     "maxdd_pp": -10.73,
+     "exposure_used": 1.2357,
+     "turnover_per_bar": 0.01284
+    },
+    {
+     "offset": 1,
+     "members": [
+      1,
+      11
+     ],
+     "cagr_pp": 8.67,
+     "sharpe": 0.944,
+     "maxdd_pp": -12.5,
+     "exposure_used": 1.2068,
+     "turnover_per_bar": 0.012873
+    },
+    {
+     "offset": 2,
+     "members": [
+      2,
+      12
+     ],
+     "cagr_pp": 8.76,
+     "sharpe": 0.948,
+     "maxdd_pp": -11.76,
+     "exposure_used": 1.2153,
+     "turnover_per_bar": 0.013142
+    },
+    {
+     "offset": 3,
+     "members": [
+      3,
+      13
+     ],
+     "cagr_pp": 9.79,
+     "sharpe": 1.02,
+     "maxdd_pp": -9.14,
+     "exposure_used": 1.2529,
+     "turnover_per_bar": 0.012556
+    },
+    {
+     "offset": 4,
+     "members": [
+      4,
+      14
+     ],
+     "cagr_pp": 10.68,
+     "sharpe": 1.107,
+     "maxdd_pp": -13.28,
+     "exposure_used": 1.2925,
+     "turnover_per_bar": 0.012686
+    },
+    {
+     "offset": 5,
+     "members": [
+      5,
+      15
+     ],
+     "cagr_pp": 9.12,
+     "sharpe": 1.005,
+     "maxdd_pp": -12.55,
+     "exposure_used": 1.1821,
+     "turnover_per_bar": 0.012793
+    },
+    {
+     "offset": 6,
+     "members": [
+      6,
+      16
+     ],
+     "cagr_pp": 10.29,
+     "sharpe": 1.151,
+     "maxdd_pp": -15.35,
+     "exposure_used": 1.1521,
+     "turnover_per_bar": 0.013048
+    },
+    {
+     "offset": 7,
+     "members": [
+      7,
+      17
+     ],
+     "cagr_pp": 10.75,
+     "sharpe": 1.162,
+     "maxdd_pp": -13.6,
+     "exposure_used": 1.1898,
+     "turnover_per_bar": 0.013045
+    },
+    {
+     "offset": 8,
+     "members": [
+      8,
+      18
+     ],
+     "cagr_pp": 8.65,
+     "sharpe": 0.946,
+     "maxdd_pp": -12.53,
+     "exposure_used": 1.1995,
+     "turnover_per_bar": 0.012883
+    },
+    {
+     "offset": 9,
+     "members": [
+      9,
+      19
+     ],
+     "cagr_pp": 10.69,
+     "sharpe": 1.106,
+     "maxdd_pp": -9.24,
+     "exposure_used": 1.2467,
+     "turnover_per_bar": 0.01316
+    },
+    {
+     "offset": 10,
+     "members": [
+      10,
+      0
+     ],
+     "cagr_pp": 9.51,
+     "sharpe": 1.005,
+     "maxdd_pp": -10.73,
+     "exposure_used": 1.2357,
+     "turnover_per_bar": 0.01284
+    },
+    {
+     "offset": 11,
+     "members": [
+      11,
+      1
+     ],
+     "cagr_pp": 8.67,
+     "sharpe": 0.944,
+     "maxdd_pp": -12.5,
+     "exposure_used": 1.2068,
+     "turnover_per_bar": 0.012873
+    },
+    {
+     "offset": 12,
+     "members": [
+      12,
+      2
+     ],
+     "cagr_pp": 8.76,
+     "sharpe": 0.948,
+     "maxdd_pp": -11.76,
+     "exposure_used": 1.2153,
+     "turnover_per_bar": 0.013142
+    },
+    {
+     "offset": 13,
+     "members": [
+      13,
+      3
+     ],
+     "cagr_pp": 9.79,
+     "sharpe": 1.02,
+     "maxdd_pp": -9.14,
+     "exposure_used": 1.2529,
+     "turnover_per_bar": 0.012556
+    },
+    {
+     "offset": 14,
+     "members": [
+      14,
+      4
+     ],
+     "cagr_pp": 10.68,
+     "sharpe": 1.107,
+     "maxdd_pp": -13.28,
+     "exposure_used": 1.2925,
+     "turnover_per_bar": 0.012686
+    },
+    {
+     "offset": 15,
+     "members": [
+      15,
+      5
+     ],
+     "cagr_pp": 9.12,
+     "sharpe": 1.005,
+     "maxdd_pp": -12.55,
+     "exposure_used": 1.1821,
+     "turnover_per_bar": 0.012793
+    },
+    {
+     "offset": 16,
+     "members": [
+      16,
+      6
+     ],
+     "cagr_pp": 10.29,
+     "sharpe": 1.151,
+     "maxdd_pp": -15.35,
+     "exposure_used": 1.1521,
+     "turnover_per_bar": 0.013048
+    },
+    {
+     "offset": 17,
+     "members": [
+      17,
+      7
+     ],
+     "cagr_pp": 10.75,
+     "sharpe": 1.162,
+     "maxdd_pp": -13.6,
+     "exposure_used": 1.1898,
+     "turnover_per_bar": 0.013045
+    },
+    {
+     "offset": 18,
+     "members": [
+      18,
+      8
+     ],
+     "cagr_pp": 8.65,
+     "sharpe": 0.946,
+     "maxdd_pp": -12.53,
+     "exposure_used": 1.1995,
+     "turnover_per_bar": 0.012883
+    },
+    {
+     "offset": 19,
+     "members": [
+      19,
+      9
+     ],
+     "cagr_pp": 10.69,
+     "sharpe": 1.106,
+     "maxdd_pp": -9.24,
+     "exposure_used": 1.2467,
+     "turnover_per_bar": 0.01316
+    }
+   ]
+  },
+  {
+   "k": 4,
+   "step_bars": 5,
+   "n_arms": 20,
+   "median_cagr_pp": 9.98,
+   "min_cagr_pp": 9.39,
+   "max_cagr_pp": 10.31,
+   "sd_pp": 0.3106,
+   "median_sharpe": 1.12,
+   "median_maxdd_pp": -10.66,
+   "median_exposure_used": 1.1502,
+   "median_turnover_per_bar": 0.012923,
+   "arms": [
+    {
+     "offset": 0,
+     "members": [
+      0,
+      5,
+      10,
+      15
+     ],
+     "cagr_pp": 10.07,
+     "sharpe": 1.142,
+     "maxdd_pp": -10.32,
+     "exposure_used": 1.1341,
+     "turnover_per_bar": 0.012816
+    },
+    {
+     "offset": 1,
+     "members": [
+      1,
+      6,
+      11,
+      16
+     ],
+     "cagr_pp": 9.92,
+     "sharpe": 1.149,
+     "maxdd_pp": -11.86,
+     "exposure_used": 1.1151,
+     "turnover_per_bar": 0.01296
+    },
+    {
+     "offset": 2,
+     "members": [
+      2,
+      7,
+      12,
+      17
+     ],
+     "cagr_pp": 9.98,
+     "sharpe": 1.12,
+     "maxdd_pp": -12.49,
+     "exposure_used": 1.1502,
+     "turnover_per_bar": 0.013094
+    },
+    {
+     "offset": 3,
+     "members": [
+      3,
+      8,
+      13,
+      18
+     ],
+     "cagr_pp": 9.39,
+     "sharpe": 1.048,
+     "maxdd_pp": -10.07,
+     "exposure_used": 1.164,
+     "turnover_per_bar": 0.01272
+    },
+    {
+     "offset": 4,
+     "members": [
+      4,
+      9,
+      14,
+      19
+     ],
+     "cagr_pp": 10.31,
+     "sharpe": 1.106,
+     "maxdd_pp": -10.66,
+     "exposure_used": 1.2029,
+     "turnover_per_bar": 0.012923
+    },
+    {
+     "offset": 5,
+     "members": [
+      5,
+      10,
+      15,
+      0
+     ],
+     "cagr_pp": 10.07,
+     "sharpe": 1.142,
+     "maxdd_pp": -10.32,
+     "exposure_used": 1.1341,
+     "turnover_per_bar": 0.012816
+    },
+    {
+     "offset": 6,
+     "members": [
+      6,
+      11,
+      16,
+      1
+     ],
+     "cagr_pp": 9.92,
+     "sharpe": 1.149,
+     "maxdd_pp": -11.86,
+     "exposure_used": 1.1151,
+     "turnover_per_bar": 0.01296
+    },
+    {
+     "offset": 7,
+     "members": [
+      7,
+      12,
+      17,
+      2
+     ],
+     "cagr_pp": 9.98,
+     "sharpe": 1.12,
+     "maxdd_pp": -12.49,
+     "exposure_used": 1.1502,
+     "turnover_per_bar": 0.013094
+    },
+    {
+     "offset": 8,
+     "members": [
+      8,
+      13,
+      18,
+      3
+     ],
+     "cagr_pp": 9.39,
+     "sharpe": 1.048,
+     "maxdd_pp": -10.07,
+     "exposure_used": 1.164,
+     "turnover_per_bar": 0.01272
+    },
+    {
+     "offset": 9,
+     "members": [
+      9,
+      14,
+      19,
+      4
+     ],
+     "cagr_pp": 10.31,
+     "sharpe": 1.106,
+     "maxdd_pp": -10.66,
+     "exposure_used": 1.2029,
+     "turnover_per_bar": 0.012923
+    },
+    {
+     "offset": 10,
+     "members": [
+      10,
+      15,
+      0,
+      5
+     ],
+     "cagr_pp": 10.07,
+     "sharpe": 1.142,
+     "maxdd_pp": -10.32,
+     "exposure_used": 1.1341,
+     "turnover_per_bar": 0.012816
+    },
+    {
+     "offset": 11,
+     "members": [
+      11,
+      16,
+      1,
+      6
+     ],
+     "cagr_pp": 9.92,
+     "sharpe": 1.149,
+     "maxdd_pp": -11.86,
+     "exposure_used": 1.1151,
+     "turnover_per_bar": 0.01296
+    },
+    {
+     "offset": 12,
+     "members": [
+      12,
+      17,
+      2,
+      7
+     ],
+     "cagr_pp": 9.98,
+     "sharpe": 1.12,
+     "maxdd_pp": -12.49,
+     "exposure_used": 1.1502,
+     "turnover_per_bar": 0.013094
+    },
+    {
+     "offset": 13,
+     "members": [
+      13,
+      18,
+      3,
+      8
+     ],
+     "cagr_pp": 9.39,
+     "sharpe": 1.048,
+     "maxdd_pp": -10.07,
+     "exposure_used": 1.164,
+     "turnover_per_bar": 0.01272
+    },
+    {
+     "offset": 14,
+     "members": [
+      14,
+      19,
+      4,
+      9
+     ],
+     "cagr_pp": 10.31,
+     "sharpe": 1.106,
+     "maxdd_pp": -10.66,
+     "exposure_used": 1.2029,
+     "turnover_per_bar": 0.012923
+    },
+    {
+     "offset": 15,
+     "members": [
+      15,
+      0,
+      5,
+      10
+     ],
+     "cagr_pp": 10.07,
+     "sharpe": 1.142,
+     "maxdd_pp": -10.32,
+     "exposure_used": 1.1341,
+     "turnover_per_bar": 0.012816
+    },
+    {
+     "offset": 16,
+     "members": [
+      16,
+      1,
+      6,
+      11
+     ],
+     "cagr_pp": 9.92,
+     "sharpe": 1.149,
+     "maxdd_pp": -11.86,
+     "exposure_used": 1.1151,
+     "turnover_per_bar": 0.01296
+    },
+    {
+     "offset": 17,
+     "members": [
+      17,
+      2,
+      7,
+      12
+     ],
+     "cagr_pp": 9.98,
+     "sharpe": 1.12,
+     "maxdd_pp": -12.49,
+     "exposure_used": 1.1502,
+     "turnover_per_bar": 0.013094
+    },
+    {
+     "offset": 18,
+     "members": [
+      18,
+      3,
+      8,
+      13
+     ],
+     "cagr_pp": 9.39,
+     "sharpe": 1.048,
+     "maxdd_pp": -10.07,
+     "exposure_used": 1.164,
+     "turnover_per_bar": 0.01272
+    },
+    {
+     "offset": 19,
+     "members": [
+      19,
+      4,
+      9,
+      14
+     ],
+     "cagr_pp": 10.31,
+     "sharpe": 1.106,
+     "maxdd_pp": -10.66,
+     "exposure_used": 1.2029,
+     "turnover_per_bar": 0.012923
+    }
+   ]
+  },
+  {
+   "k": 5,
+   "step_bars": 4,
+   "n_arms": 20,
+   "median_cagr_pp": 9.885,
+   "min_cagr_pp": 9.28,
+   "max_cagr_pp": 10.13,
+   "sd_pp": 0.3344,
+   "median_sharpe": 1.1115,
+   "median_maxdd_pp": -10.56,
+   "median_exposure_used": 1.1466,
+   "median_turnover_per_bar": 0.01292,
+   "arms": [
+    {
+     "offset": 0,
+     "members": [
+      0,
+      4,
+      8,
+      12,
+      16
+     ],
+     "cagr_pp": 9.28,
+     "sharpe": 1.05,
+     "maxdd_pp": -12.92,
+     "exposure_used": 1.1512,
+     "turnover_per_bar": 0.012902
+    },
+    {
+     "offset": 1,
+     "members": [
+      1,
+      5,
+      9,
+      13,
+      17
+     ],
+     "cagr_pp": 9.76,
+     "sharpe": 1.086,
+     "maxdd_pp": -10.53,
+     "exposure_used": 1.1628,
+     "turnover_per_bar": 0.013022
+    },
+    {
+     "offset": 2,
+     "members": [
+      2,
+      6,
+      10,
+      14,
+      18
+     ],
+     "cagr_pp": 10.13,
+     "sharpe": 1.143,
+     "maxdd_pp": -9.96,
+     "exposure_used": 1.142,
+     "turnover_per_bar": 0.012937
+    },
+    {
+     "offset": 3,
+     "members": [
+      3,
+      7,
+      11,
+      15,
+      19
+     ],
+     "cagr_pp": 10.01,
+     "sharpe": 1.137,
+     "maxdd_pp": -10.59,
+     "exposure_used": 1.1328,
+     "turnover_per_bar": 0.012749
+    },
+    {
+     "offset": 4,
+     "members": [
+      4,
+      8,
+      12,
+      16,
+      0
+     ],
+     "cagr_pp": 9.28,
+     "sharpe": 1.05,
+     "maxdd_pp": -12.92,
+     "exposure_used": 1.1512,
+     "turnover_per_bar": 0.012902
+    },
+    {
+     "offset": 5,
+     "members": [
+      5,
+      9,
+      13,
+      17,
+      1
+     ],
+     "cagr_pp": 9.76,
+     "sharpe": 1.086,
+     "maxdd_pp": -10.53,
+     "exposure_used": 1.1628,
+     "turnover_per_bar": 0.013022
+    },
+    {
+     "offset": 6,
+     "members": [
+      6,
+      10,
+      14,
+      18,
+      2
+     ],
+     "cagr_pp": 10.13,
+     "sharpe": 1.143,
+     "maxdd_pp": -9.96,
+     "exposure_used": 1.142,
+     "turnover_per_bar": 0.012937
+    },
+    {
+     "offset": 7,
+     "members": [
+      7,
+      11,
+      15,
+      19,
+      3
+     ],
+     "cagr_pp": 10.01,
+     "sharpe": 1.137,
+     "maxdd_pp": -10.59,
+     "exposure_used": 1.1328,
+     "turnover_per_bar": 0.012749
+    },
+    {
+     "offset": 8,
+     "members": [
+      8,
+      12,
+      16,
+      0,
+      4
+     ],
+     "cagr_pp": 9.28,
+     "sharpe": 1.05,
+     "maxdd_pp": -12.92,
+     "exposure_used": 1.1512,
+     "turnover_per_bar": 0.012902
+    },
+    {
+     "offset": 9,
+     "members": [
+      9,
+      13,
+      17,
+      1,
+      5
+     ],
+     "cagr_pp": 9.76,
+     "sharpe": 1.086,
+     "maxdd_pp": -10.53,
+     "exposure_used": 1.1628,
+     "turnover_per_bar": 0.013022
+    },
+    {
+     "offset": 10,
+     "members": [
+      10,
+      14,
+      18,
+      2,
+      6
+     ],
+     "cagr_pp": 10.13,
+     "sharpe": 1.143,
+     "maxdd_pp": -9.96,
+     "exposure_used": 1.142,
+     "turnover_per_bar": 0.012937
+    },
+    {
+     "offset": 11,
+     "members": [
+      11,
+      15,
+      19,
+      3,
+      7
+     ],
+     "cagr_pp": 10.01,
+     "sharpe": 1.137,
+     "maxdd_pp": -10.59,
+     "exposure_used": 1.1328,
+     "turnover_per_bar": 0.012749
+    },
+    {
+     "offset": 12,
+     "members": [
+      12,
+      16,
+      0,
+      4,
+      8
+     ],
+     "cagr_pp": 9.28,
+     "sharpe": 1.05,
+     "maxdd_pp": -12.92,
+     "exposure_used": 1.1512,
+     "turnover_per_bar": 0.012902
+    },
+    {
+     "offset": 13,
+     "members": [
+      13,
+      17,
+      1,
+      5,
+      9
+     ],
+     "cagr_pp": 9.76,
+     "sharpe": 1.086,
+     "maxdd_pp": -10.53,
+     "exposure_used": 1.1628,
+     "turnover_per_bar": 0.013022
+    },
+    {
+     "offset": 14,
+     "members": [
+      14,
+      18,
+      2,
+      6,
+      10
+     ],
+     "cagr_pp": 10.13,
+     "sharpe": 1.143,
+     "maxdd_pp": -9.96,
+     "exposure_used": 1.142,
+     "turnover_per_bar": 0.012937
+    },
+    {
+     "offset": 15,
+     "members": [
+      15,
+      19,
+      3,
+      7,
+      11
+     ],
+     "cagr_pp": 10.01,
+     "sharpe": 1.137,
+     "maxdd_pp": -10.59,
+     "exposure_used": 1.1328,
+     "turnover_per_bar": 0.012749
+    },
+    {
+     "offset": 16,
+     "members": [
+      16,
+      0,
+      4,
+      8,
+      12
+     ],
+     "cagr_pp": 9.28,
+     "sharpe": 1.05,
+     "maxdd_pp": -12.92,
+     "exposure_used": 1.1512,
+     "turnover_per_bar": 0.012902
+    },
+    {
+     "offset": 17,
+     "members": [
+      17,
+      1,
+      5,
+      9,
+      13
+     ],
+     "cagr_pp": 9.76,
+     "sharpe": 1.086,
+     "maxdd_pp": -10.53,
+     "exposure_used": 1.1628,
+     "turnover_per_bar": 0.013022
+    },
+    {
+     "offset": 18,
+     "members": [
+      18,
+      2,
+      6,
+      10,
+      14
+     ],
+     "cagr_pp": 10.13,
+     "sharpe": 1.143,
+     "maxdd_pp": -9.96,
+     "exposure_used": 1.142,
+     "turnover_per_bar": 0.012937
+    },
+    {
+     "offset": 19,
+     "members": [
+      19,
+      3,
+      7,
+      11,
+      15
+     ],
+     "cagr_pp": 10.01,
+     "sharpe": 1.137,
+     "maxdd_pp": -10.59,
+     "exposure_used": 1.1328,
+     "turnover_per_bar": 0.012749
+    }
+   ]
+  },
+  {
+   "k": 10,
+   "step_bars": 2,
+   "n_arms": 20,
+   "median_cagr_pp": 9.67,
+   "min_cagr_pp": 9.53,
+   "max_cagr_pp": 9.81,
+   "sd_pp": 0.1436,
+   "median_sharpe": 1.102,
+   "median_maxdd_pp": -10.29,
+   "median_exposure_used": 1.1334,
+   "median_turnover_per_bar": 0.012903,
+   "arms": [
+    {
+     "offset": 0,
+     "members": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 1,
+     "members": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 2,
+     "members": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      0
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 3,
+     "members": [
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      1
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 4,
+     "members": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      0,
+      2
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 5,
+     "members": [
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      1,
+      3
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 6,
+     "members": [
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      0,
+      2,
+      4
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 7,
+     "members": [
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      1,
+      3,
+      5
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 8,
+     "members": [
+      8,
+      10,
+      12,
+      14,
+      16,
+      18,
+      0,
+      2,
+      4,
+      6
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 9,
+     "members": [
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      1,
+      3,
+      5,
+      7
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 10,
+     "members": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      0,
+      2,
+      4,
+      6,
+      8
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 11,
+     "members": [
+      11,
+      13,
+      15,
+      17,
+      19,
+      1,
+      3,
+      5,
+      7,
+      9
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 12,
+     "members": [
+      12,
+      14,
+      16,
+      18,
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 13,
+     "members": [
+      13,
+      15,
+      17,
+      19,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 14,
+     "members": [
+      14,
+      16,
+      18,
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 15,
+     "members": [
+      15,
+      17,
+      19,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 16,
+     "members": [
+      16,
+      18,
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 17,
+     "members": [
+      17,
+      19,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    },
+    {
+     "offset": 18,
+     "members": [
+      18,
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+     ],
+     "cagr_pp": 9.53,
+     "sharpe": 1.091,
+     "maxdd_pp": -10.49,
+     "exposure_used": 1.1302,
+     "turnover_per_bar": 0.01292
+    },
+    {
+     "offset": 19,
+     "members": [
+      19,
+      1,
+      3,
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17
+     ],
+     "cagr_pp": 9.81,
+     "sharpe": 1.113,
+     "maxdd_pp": -10.09,
+     "exposure_used": 1.1365,
+     "turnover_per_bar": 0.012885
+    }
+   ]
+  },
+  {
+   "k": 20,
+   "step_bars": 1,
+   "n_arms": 20,
+   "median_cagr_pp": 9.7,
+   "min_cagr_pp": 9.7,
+   "max_cagr_pp": 9.7,
+   "sd_pp": 0.0,
+   "median_sharpe": 1.109,
+   "median_maxdd_pp": -10.25,
+   "median_exposure_used": 1.1278,
+   "median_turnover_per_bar": 0.012903,
+   "arms": [
+    {
+     "offset": 0,
+     "members": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 1,
+     "members": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 2,
+     "members": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 3,
+     "members": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 4,
+     "members": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 5,
+     "members": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 6,
+     "members": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 7,
+     "members": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 8,
+     "members": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 9,
+     "members": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 10,
+     "members": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 11,
+     "members": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 12,
+     "members": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 13,
+     "members": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 14,
+     "members": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 15,
+     "members": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 16,
+     "members": [
+      16,
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 17,
+     "members": [
+      17,
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 18,
+     "members": [
+      18,
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    },
+    {
+     "offset": 19,
+     "members": [
+      19,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "cagr_pp": 9.7,
+     "sharpe": 1.109,
+     "maxdd_pp": -10.25,
+     "exposure_used": 1.1278,
+     "turnover_per_bar": 0.012903
+    }
+   ]
+  }
+ ],
+ "turnover_parity": {
+  "ok": true,
+  "worst_k": 2,
+  "worst_rel_dev": 0.003251,
+  "tol": 0.02
+ },
+ "verdict": {
+  "verdict": "DIVERSIFICATION_PAYS",
+  "why": "five books lift the worst start by 5.03pp (>= 3.00) while the middle gains 1.02pp",
+  "worst_gain_pp": 5.03,
+  "median_delta_pp": 1.015
+ },
+ "honest_limits": [
+  "K>1 blends carry less than the 8% risk budget -- median_exposure_used prints how much of it each K actually uses, so a lower CAGR is not a free lunch lost, it is risk not taken",
+  "no leverage top-up: production sizing is downgrade-only, so a blend is never scaled back to 8%",
+  "starting offsets are the first 20 bars after 2020-01-01 (same set as r2484), not a distribution over arbitrary start dates",
+  "the ETF pool is the surviving universe (same bias as r2484/r2486, not re-priced here)"
+ ]
+}
