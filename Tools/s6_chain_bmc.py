@@ -624,6 +624,18 @@ LEGS = [
     ("astock_resid_veto_layer",
      ["python", "scripts/astock_resid_veto_layer.py", "check"],
      ["python", "scripts/astock_resid_veto_layer.py", "run"]),
+    # r2483: r2482 published the face that says what a 75%-written panel does to the
+    # veto list (the hole looks random; the list drops to 3/4 reproducible, and the
+    # short cross-section only removes 14.7% instead of 20%) and then stopped -- the
+    # same orphan shape one round after fixing it for its upstream. It now rides
+    # directly behind the veto face and compares two JSON faces, never the panel:
+    # a different evidence cutoff is STALE (the chain pays the ~25s rebuild), the
+    # same bar with a different count of *eligible* names is a FAILED check (not
+    # age -- a rebuild would hide the contradiction), and an absent face either side
+    # is "face missing" so "I cannot compare" never reads as clean.
+    ("astock_veto_coverage_noise",
+     ["python", "scripts/astock_veto_coverage_noise.py", "check"],
+     ["python", "scripts/astock_veto_coverage_noise.py", "run"]),
     # r2353: r2351 published the gap-cut census (the strongest bucket: a limit-up name
     # that opens >2% below the previous close nets +0.90%/session) and stopped there.
     # That leg is a same-session round trip, which an A-share T+1 account cannot own, and

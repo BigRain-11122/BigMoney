@@ -48,7 +48,21 @@ Design (frozen here, not tuned on results)
 Usage
 -----
     python scripts/astock_veto_coverage_noise.py run
+    python scripts/astock_veto_coverage_noise.py check
     python scripts/astock_veto_coverage_noise.py selftest
+
+Chain contract (r1850/r1934)
+----------------------------
+`check` answers only "is my published face a reading of the CURRENT upstream?"
+and it must be cheap -- it reads two JSON faces and never loads the panel:
+
+  * drift (my cutoff != veto face cutoff)              -> "STALE", rc 3
+    the chain pays the rebuild on that word, and only on that word.
+  * same bar but a different count of priced names     -> rc 1
+    that is a contradiction between two faces on one bar, not age; rebuilding
+    would hide it (r2217/r1935).
+  * my face absent, or the upstream absent             -> "face missing", rc 3
+    "I cannot compare" is not "clean" (r1311/r1861).
 """
 
 from __future__ import annotations
@@ -58,6 +72,7 @@ import json
 import math
 import os
 import sys
+import tempfile
 from datetime import datetime
 
 import numpy as np
@@ -229,6 +244,68 @@ def judge(face):
         "(diff %.3f, t=%s)" % (diff, "n/a" if t is None else "%.2f" % t))
 
 
+def _load_json(path):
+    try:
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def check(noise_path=None, veto_path=None):
+    """Cheap drift probe: is the published face a reading of the current upstream?
+
+    Returns (rc, words).  rc 3 = the chain should pay the rebuild (STALE or a
+    face is missing); rc 1 = two faces contradict each other on one bar, which a
+    rebuild would paper over; rc 0 = the published face reads the same bar the
+    upstream just read.
+    """
+    noise_path = noise_path or OUT
+    veto_path = veto_path or getattr(V, "OUT", None)
+    mine = _load_json(noise_path)
+    if mine is None:
+        return 3, "face missing: %s (no published coverage-noise face)" % (
+            os.path.basename(noise_path),)
+    if not veto_path:
+        return 3, "face missing: upstream veto face path unknown"
+    up = _load_json(veto_path)
+    if up is None:
+        return 3, "face missing: upstream %s (cannot say whether I am stale)" % (
+            os.path.basename(veto_path),)
+
+    my_cut = mine.get("evidence_cutoff")
+    up_cut = up.get("evidence_cutoff")
+    if my_cut is None:
+        return 3, "STALE: my face carries no evidence_cutoff (unreadable date)"
+    if my_cut != up_cut:
+        return 3, ("STALE: noise face priced %s, veto face priced %s -- "
+                   "the upstream advanced, my readings describe the old bar"
+                   % (my_cut, up_cut))
+
+    # Same bar.  Both faces scored the same panel on it, so the same quantity
+    # must agree -- and it has to be the SAME quantity: my `priced_today` is
+    # "names with a bar today" (3904) while the veto face publishes
+    # `current.eligible` (3809), which is `eligible_scored` after the eligibility
+    # filter.  Comparing those two would manufacture a 95-name contradiction out
+    # of a definition (E238, the denominator contains the numerator).
+    mine_n = (mine.get("a_arithmetic") or {}).get("eligible_scored")
+    up_n = (up.get("current") or {}).get("eligible")
+    if mine_n is not None and up_n is not None and int(mine_n) != int(up_n):
+        return 1, ("CHECK FAILED: on %s I scored %d eligible names but the veto "
+                   "face scored %d -- same bar, two counts (rebuilding would "
+                   "hide it)" % (my_cut, int(mine_n), int(up_n)))
+
+    # An unsettled panel is not my drift, but it is the reader's problem: the
+    # face is a reading of a bar the upstream itself marks unsettled (r2479's
+    # gate).  Say so in the words rather than passing a clean OK (r1861).
+    status = (up.get("current") or {}).get("status")
+    note = ""
+    if status and status != "ok":
+        note = " [upstream self-reports %s: the bar is still being written]" % status
+    return 0, ("OK cutoff %s == veto face cutoff, eligible names %s agree%s"
+               % (my_cut, "n/a" if mine_n is None else int(mine_n), note))
+
+
 def selftest() -> int:
     legs = []
 
@@ -283,6 +360,45 @@ def selftest() -> int:
     leg("an unmeasurable gap is not called random",
         judge(face_none)[0] == "UNMEASURABLE")
 
+    # Behaviour legs: the gate must be shown to speak, on inputs where the
+    # answer is known (r1282).  Each drives the real check() on temp files.
+    def _write(d, name, payload):
+        path = os.path.join(d, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            json.dump(payload, fh)
+        return path
+
+    def _up(cut, n, status="ok"):
+        return {"evidence_cutoff": cut, "current": {"eligible": n, "status": status}}
+
+    def _mine(cut, n, priced=None):
+        return {"evidence_cutoff": cut,
+                "a_arithmetic": {"eligible_scored": n,
+                                 "priced_today": n if priced is None else priced}}
+
+    with tempfile.TemporaryDirectory() as d:
+        rc, w = check(os.path.join(d, "absent.json"), _write(d, "u.json", _up("2026-12-04", 10)))
+        leg("an unpublished face is STALE-worthy, not clean", rc == 3 and "face missing" in w)
+        rc, w = check(_write(d, "m.json", _mine("2026-12-04", 10)), os.path.join(d, "absent.json"))
+        leg("a missing upstream cannot be called consistent", rc == 3 and "face missing" in w)
+        rc, w = check(_write(d, "m2.json", _mine("2026-12-03", 10)), _write(d, "u2.json", _up("2026-12-04", 10)))
+        leg("an older cutoff says STALE in so many words", rc == 3 and w.startswith("STALE"))
+        rc, w = check(_write(d, "m3.json", _mine("2026-12-04", 10)), _write(d, "u3.json", _up("2026-12-04", 10)))
+        leg("the same bar with the same count is OK", rc == 0 and w.startswith("OK"))
+        rc, w = check(_write(d, "m4.json", _mine("2026-12-04", 11)), _write(d, "u4.json", _up("2026-12-04", 10)))
+        leg("one bar, two counts is a FAILED check not a stale face",
+            rc == 1 and "CHECK FAILED" in w and "STALE" not in w)
+        # The trap this leg exists for: "names with a bar today" (3904) and
+        # "eligible names" (3809) are two different quantities on the same bar.
+        # If the comparison ever drifts back to the wrong one, this goes red.
+        rc, w = check(_write(d, "m5.json", _mine("2026-12-04", 10, priced=95)),
+                      _write(d, "u5.json", _up("2026-12-04", 10)))
+        leg("a bigger 'priced today' does not contradict 'eligible'", rc == 0)
+        rc, w = check(_write(d, "m6.json", _mine("2026-12-04", 10)),
+                      _write(d, "u6.json", _up("2026-12-04", 10, status="unsettled_panel")))
+        leg("an unsettled upstream still reads OK but says so in the words",
+            rc == 0 and "unsettled_panel" in w)
+
     passed = sum(1 for _, ok in legs if ok)
     for name, ok in legs:
         print(("PASS " if ok else "FAIL ") + name)
@@ -296,6 +412,10 @@ def main(argv=None):
     args = ap.parse_args(argv)
     if args.cmd == "selftest":
         return selftest()
+    if args.cmd == "check":
+        rc, words = check()
+        print(words)
+        return rc
     if args.cmd != "run":
         ap.error("unknown command: %s" % args.cmd)
 
@@ -303,9 +423,16 @@ def main(argv=None):
     face = build(dates, symbols, close, amount, shares)
     verdict, why = judge(face)
     face = dict(face)
+    # Carry the upstream's own words about this bar.  A verdict like
+    # HOLE_LOOKS_RANDOM is about the list a reader would USE today, and today's
+    # cross-section is only 75% written -- the veto face already says
+    # `current.status = unsettled_panel`; repeating it here is what stops this
+    # face being read as "the list is fine" (r2482's own finding, r2479's gate).
+    upstream = _load_json(getattr(V, "OUT", "") or "") or {}
     face.update({
         "generated": datetime.now().astimezone().isoformat(timespec="seconds"),
         "evidence_cutoff": face.get("as_of"),
+        "upstream_status": (upstream.get("current") or {}).get("status"),
         "machine": V._machine(),
         "kind": "astock_veto_coverage_noise",
         "verdict": verdict,
@@ -331,6 +458,9 @@ def main(argv=None):
         c.get("reference_day"), c.get("reference_coverage") or 0,
         c.get("missing_vs_present")))
     print("%s: %s" % (verdict, why))
+    if face.get("upstream_status"):
+        print("upstream veto face self-reports %s -- this reads a bar still being "
+              "written, not a finished cross-section" % face["upstream_status"])
     print("-> %s" % OUT)
     return 0
 
