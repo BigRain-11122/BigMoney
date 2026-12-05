@@ -209,32 +209,32 @@
   },
   "IM": {
    "capital_cny": 1000000.0,
-   "drawdown_pct": 0.0,
+   "drawdown_pct": -21.183,
    "entry_fill_assumed_at_close": true,
    "index_anchor": 6357.258,
-   "last_date": "2026-12-03",
+   "last_date": "2026-12-04",
    "lots": 4,
    "multiplier": 200,
    "n_rolls": 0,
-   "nav_cny": 1014400.0,
+   "nav_cny": 799520.0,
    "notional_basis_cny": 5021440.0,
    "peak_nav_cny": 1014400.0,
    "product": "IM",
    "replay": {
     "days": 242,
-    "excess_pct_of_capital": 76.854,
-    "excess_pnl_cny": 768544.65,
-    "index_pnl_cny": -740544.65,
+    "excess_pct_of_capital": 73.706,
+    "excess_pnl_cny": 737057.68,
+    "index_pnl_cny": -938337.68,
     "label": "REPLAY_NOT_FORWARD",
-    "max_drawdown_pct": -87.474,
-    "nav_end_cny": 1028000.0,
+    "max_drawdown_pct": -87.941,
+    "nav_end_cny": 798720.0,
     "nav_start_cny": 1000000.0,
     "note": "history with this position held daily -- a backtest, kept out of the forward series on purpose (see WHY THIS FILE EXISTS)",
-    "total_pct": 2.8,
-    "total_pnl_cny": 28000.0,
+    "total_pct": -20.128,
+    "total_pnl_cny": -201280.0,
     "window": [
-     "2025-12-03",
-     "2026-12-03"
+     "2025-12-04",
+     "2026-12-04"
     ]
    },
    "rows": [
@@ -410,14 +410,26 @@
      "nav_cny": 1014400.0,
      "pnl_cny": 50400.0,
      "prev_date": "2026-12-02"
+    },
+    {
+     "close": 6026.2,
+     "contract": "IM2612",
+     "date": "2026-12-04",
+     "event": null,
+     "excess_pnl_cum_cny": 26416.37,
+     "index_close": 6070.002,
+     "index_pnl_cum_cny": -226896.37,
+     "nav_cny": 799520.0,
+     "pnl_cny": -214880.0,
+     "prev_date": "2026-12-03"
     }
    ],
    "source_verdict": "SLEEVE_CANDIDATE"
   }
  },
- "contract_cutoff": "2026-12-03",
- "evidence_cutoff": "2026-12-03",
- "generated": "2026-12-04T16:31:18",
+ "contract_cutoff": "2026-12-04",
+ "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-06T02:52:01",
  "kind": "idx_fut_carry_paper",
  "note": "forward lines only; a replay block is published beside each account and never merged into its NAV series",
  "sizing": {
@@ -434,7 +446,7 @@
      },
      {
       "cost_basis": "measured_median",
-      "cost_pp_per_year": 7.89,
+      "cost_pp_per_year": 7.896,
       "hedge_product": "IM"
      }
     ],
@@ -443,7 +455,7 @@
      "cost_pp_per_year": 0.718,
      "hedge_product": "IF"
     },
-    "index_corr_with_long": 0.8848,
+    "index_corr_with_long": 0.8854,
     "long_carry_basis": "measured_median",
     "long_carry_pp": 6.748,
     "net_carry_after_hedge_pp": 6.03,
@@ -493,32 +505,32 @@
      "cost_pp_per_year": 0.718,
      "hedge_product": "IF"
     },
-    "index_corr_with_long": 0.8301,
+    "index_corr_with_long": 0.8305,
     "long_carry_basis": "measured_median",
-    "long_carry_pp": 7.89,
-    "net_carry_after_hedge_pp": 7.172,
+    "long_carry_pp": 7.896,
+    "net_carry_after_hedge_pp": 7.178,
     "status": "ok",
     "verdict": "HEDGE_KEEPS_THE_CARRY"
    },
    "hedged": {
-    "ann_vol_per_lot_cny": 93706.98,
-    "capital_for_one_lot_at_target": 1171337.23,
+    "ann_vol_per_lot_cny": 93831.63,
+    "capital_for_one_lot_at_target": 1172895.38,
     "lots_at_or_below_budget": 0,
-    "lots_float": 0.8537,
-    "vol_pct_of_capital_per_lot": 9.3707
+    "lots_float": 0.8526,
+    "vol_pct_of_capital_per_lot": 9.3832
    },
    "status": "ok",
    "target_pct": 8.0,
    "unhedged": {
-    "ann_vol_per_lot_cny": 453107.83,
-    "capital_for_one_lot_at_target": 5663847.89,
+    "ann_vol_per_lot_cny": 456398.93,
+    "capital_for_one_lot_at_target": 5704986.63,
     "lots_at_or_below_budget": 0,
-    "lots_float": 0.1766,
-    "vol_pct_of_capital_per_lot": 45.3108
+    "lots_float": 0.1753,
+    "vol_pct_of_capital_per_lot": 45.6399
    },
    "window": [
-    "2025-12-03",
-    "2026-12-03"
+    "2025-12-04",
+    "2026-12-04"
    ]
   }
  },
@@ -536,12 +548,12 @@
    "verdict": "SLEEVE_CANDIDATE"
   },
   "IM": {
-   "bar": "2026-12-03",
-   "close": 6294.8,
+   "bar": "2026-12-04",
+   "close": 6026.2,
    "contract": "IM2612",
-   "distance_to_call_pct": 12.89,
+   "distance_to_call_pct": 13.85,
    "lots": 4,
-   "margin_per_lot_cny": 151075.0,
+   "margin_per_lot_cny": 144629.0,
    "multiplier": 200,
    "product": "IM",
    "verdict": "SLEEVE_CANDIDATE"

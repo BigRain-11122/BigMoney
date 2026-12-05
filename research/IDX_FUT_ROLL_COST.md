@@ -4,7 +4,7 @@ The roll book switches both legs at the same close, so the seam itself is free b
 
 This page measures it from the only tape the repo has: each contract's own daily high and low. Corwin-Schultz (2012) effective spread from daily high/low, 20-day rolling median, one-bar lag; imported from etf_book_cost_tape.cs_spread. Per roll the cost is half the incumbent's spread plus half the successor's plus the fee, priced at the roll date with the estimator's own one-bar lag.
 
-Evidence cutoff: `2026-12-03`  ·  generated 2026-12-04T16:25:46
+Evidence cutoff: `2026-12-04`  ·  generated 2026-12-06T02:47:33
 
 ## §一 The measured cost of one roll (bp, per product)
 
@@ -23,8 +23,8 @@ The last two columns are the honesty of the estimate. `at or under 1.5bp` is the
 |---|---|---|---|---|---|
 | IF | **3.665** | 7.26 | 3.53 | **1.84** | 0.89 |
 | IC | **8.853** | 75.01 | 8.74 | **6.45** | 5.38 |
-| IH | **2.465** | 0.0 | 2.30 | **0.14** | -1.09 |
-| IM | **10.33** | 138.19 | 10.25 | **8.83** | 8.02 |
+| IH | **2.463** | 0.0 | 2.30 | **0.14** | -1.09 |
+| IM | **10.224** | 136.33 | 10.14 | **8.73** | 7.91 |
 
 Admission line 3.0%/yr, the same one the basis pages use.
 

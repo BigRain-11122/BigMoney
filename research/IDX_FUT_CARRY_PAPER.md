@@ -1,6 +1,6 @@
 # the carry sleeve, booked forward
 
-evidence cutoff: **2026-12-03** | contract bars to **2026-12-03** | generated 2026-12-04T16:31:18 | source judgement: `results/idx_fut_desk_sheet.json`
+evidence cutoff: **2026-12-04** | contract bars to **2026-12-04** | generated 2026-12-06T02:52:01 | source judgement: `results/idx_fut_desk_sheet.json`
 
 The two dates are printed because they are two dates: the ticket is judged on the continuous panel and the contract cache can lag it by a few sessions, so a ticket stamped with the judgement date is not a fill at that date.
 
@@ -11,14 +11,14 @@ Forward lines only.  The forward series starts at the anchor below and grows one
 | product | contract | lots | notional | since | bars | NAV (CNY) | P&L | index leg | discount leg | max DD | rolls |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | IC | IC2612 | 4 | 800 x spot | 2026-11-13 | 15 | 1,156,000.00 | +15.6000% | +101,615 | +54,385 | 0.000% | 0 |
-| IM | IM2612 | 4 | 800 x spot | 2026-11-13 | 15 | 1,014,400.00 | +1.4400% | -32,754 | +47,154 | 0.000% | 0 |
+| IM | IM2612 | 4 | 800 x spot | 2026-11-13 | 16 | 799,520.00 | -20.0480% | -226,896 | +26,416 | -21.183% | 0 |
 
 ## replay (the same position over the last 1 year -- a backtest, kept apart)
 
 | product | window | days | total | of which index | of which discount | max DD |
 |---|---|---|---|---|---|---|
 | IC | 2025-12-03..2026-12-03 | 242 | +29.18% of capital | -31.95% | +61.14% | -77.41% |
-| IM | 2025-12-03..2026-12-03 | 242 | +2.80% of capital | -74.05% | +76.85% | -87.47% |
+| IM | 2025-12-04..2026-12-04 | 242 | -20.13% of capital | -93.83% | +73.71% | -87.94% |
 
 **Read the two legs together.**  The ticket's headline carry is an *excess* number: it is what the future earns over the index, not what the account earns.  At this size the index leg dominates the absolute line, so a year that looks like a broken carry can be a working carry inside a falling index -- and the reverse.  Sizing is therefore a decision about the index exposure, not about the discount.
 
@@ -30,15 +30,15 @@ Vol is measured on the same replay window as the block above (2025-12-03..2026-1
 |---|---|---|---|---|---|---|---|
 | IC | index + carry | 468,286 CNY/yr (46.83% of capital) | 0.17 | 0 | 5,853,571 | 4 | 187.31% |
 | IC | carry only | 94,726 CNY/yr (9.47% of capital) | 0.84 | 0 | 1,184,078 | 4 | 37.89% |
-| IM | index + carry | 453,108 CNY/yr (45.31% of capital) | 0.18 | 0 | 5,663,848 | 4 | 181.24% |
-| IM | carry only | 93,707 CNY/yr (9.37% of capital) | 0.85 | 0 | 1,171,337 | 4 | 37.48% |
+| IM | index + carry | 456,399 CNY/yr (45.64% of capital) | 0.18 | 0 | 5,704,987 | 4 | 182.56% |
+| IM | carry only | 93,832 CNY/yr (9.38% of capital) | 0.85 | 0 | 1,172,895 | 4 | 37.53% |
 
 ## what the hedge costs (the short leg's carry, not an estimate)
 
 | product | long carry | cheapest hedge | hedge cost | net carry | verdict | index corr |
 |---|---|---|---|---|---|---|
 | IC | 6.748 pp/yr | short IF | 0.718 pp/yr | +6.030 pp/yr | HEDGE_KEEPS_THE_CARRY | 0.885 |
-| IM | 7.890 pp/yr | short IF | 0.718 pp/yr | +7.172 pp/yr | HEDGE_KEEPS_THE_CARRY | 0.830 |
+| IM | 7.896 pp/yr | short IF | 0.718 pp/yr | +7.178 pp/yr | HEDGE_KEEPS_THE_CARRY | 0.831 |
 
 **Read the two arms together.**  The ticket sizes on drawdown survival -- how many lots survive the drawdown this sleeve has already seen.  That is a different ruler from the book's 8% vol target: unhedged, one lot is mostly index beta, so the target buys a fraction of a lot; hedged to the discount it buys a whole lot or more.  The hedge is priced at the short leg's own carry, which is why the cheap hedge is the contract sitting nearest par -- shorting a leg that carries as much as the long one hands the sleeve away, and that shows up as a negative net carry rather than as a caveat.
 
@@ -71,7 +71,7 @@ Zero lots at this capital is the rule's answer, not a missing measurement: one h
 
 To open this book at all needs 1,171,337 CNY of capital (IM account). IC is 184,078 CNY short of its first lot (capital 1,000,000, gap 18.41%). IM is 171,337 CNY short of its first lot (capital 1,000,000, gap 17.13%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.
 
-Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-12-04T07:18:30+08:00, cutoff 2026-12-03), so a reader can see which pass it came from.
+Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-12-04T16:31:38+08:00, cutoff 2026-12-03), so a reader can see which pass it came from.
 
 | product | executable lots | desk lots withdrawn | forward paper lots (relabelled) | first rung (CNY) | gap at this capital (CNY) | capital those desk lots would need (CNY) |
 |---|---|---|---|---|---|---|

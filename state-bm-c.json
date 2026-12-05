@@ -2073,7 +2073,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2494,
+  "round_no": 2495,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3324,5 +3324,6 @@
   "round_r2494_chain": "resume --round 2490 (the round that actually started the chain; --round 2494 is refused with NO_RUN because no chain_start for it exists). Flag style pit: s6_chain_resume.py rejects \"--max-legs=30\" (space form required), the opposite of s6_chain_bmc.py (r2422). Journals: results/_s6chain_progress.bm-c.jsonl, ledger results/_s6chain_resume.bm-c.json.",
   "round_r2494_next": "next round: run one more resume slice --round 2490 --budget-sec 240 --max-legs 30 (430 legs left, ~14 slices). When the chain reaches the CEO-page / production legs, re-read PRODUCTION-<bar>.json instead of assuming freshness.",
   "round_r2494_clock_pit": "the r2492/r2493 round-report timestamps read 02:12/02:42/02:52 while the commits say 02:09/02:22/02:24 (+17min drift) -- whoever writes the row must take Get-Date at write time, not from an earlier action.",
-  "decisions_watermark_r2494": "docs/decisions.md origin raw-byte sha256 79e3083b85c1... == self watermark (250,586B, git cat-file blob, no 2>&1) -> zero new decision rows, zero action; last batch still 2026-11-19 (D-20261119-04..09). NOTE: state key last_decisions_sha still holds a bogus 2ffcc70c... value from an older round while last_decisions_watermark_v2 is correct -- the canonical key is the watermark_v2 one."
+  "decisions_watermark_r2494": "docs/decisions.md origin raw-byte sha256 79e3083b85c1... == self watermark (250,586B, git cat-file blob, no 2>&1) -> zero new decision rows, zero action; last batch still 2026-11-19 (D-20261119-04..09). NOTE: state key last_decisions_sha still holds a bogus 2ffcc70c... value from an older round while last_decisions_watermark_v2 is correct -- the canonical key is the watermark_v2 one.",
+ "round_t2495_note": "PRODUCT (product-first law): S6 chain slice 35 legs 42->77/472, all rc0 -- update_index_daily, update_futures_contracts, futures_panel_provenance/gaps, idx_fut_ ten-pack (incl. carry_decision_face), etf_book_ five faces (idle_cash repriced to the 2026-12-04 official bar), divlowvol_live_track, treasury_curve_page, capital_substitution, futures_tsmom_signal (actionable=false, gross 3.0, six legs same-side short). No new face this round: the product was the data. The shell's 5-min silent cancel killed leg 36 (Select-Object -Last N appended to a long run = r2423 pitfall (2)); 35 legs' artifacts and the progress journal are on disk, so the chain is INTERRUPTED and resumable. tree was dirty at round start (60+ peer faces) -> only the 60 files written after 02:46 were staged."
 }

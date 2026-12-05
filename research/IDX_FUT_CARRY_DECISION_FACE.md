@@ -3,7 +3,7 @@
 四张面各自回答了一个子问题，没有一张回答「今天这本书做什么」。本面把决定写在唯一一处，
 其余各面只读它（r1266：没有字面消费面的裁决不算裁决）。
 
-> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-04T22:17:14+0800，证据截止 2026-11-24。
+> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-06T02:52:16+0800，证据截止 2026-11-24。
 
 ## 判词
 
@@ -41,7 +41,7 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 - 为什么：这个品种没有任何一把尺子的移仓日会计被采信，所以连一个年化都不该报
 - 可报区间：**无可报数**（口径未定）
 - 相对停车的净超额：不报（无口径）
-- 本金：一档 1,171,337 元，账面 1,000,000 元，差 171,337 元
+- 本金：一档 1,172,895 元，账面 1,000,000 元，差 172,895 元
 - 容量：752.15 手（1% ADV 线）
 - 准入前那张面给的区间：5.74% – 11.96%，差 6.22 pp
 
@@ -57,9 +57,9 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
     - note: the sample is not the problem (calendar=51 pairs, strictest=60 pairs clear the face's own min_pairs=30); what has to change is the reading itself, which is why no amount of money today moves this gate
 - 会改判的条件：capital at the first executable rung
     - today_cny: 1,000,000.00
-    - needed_cny: 1,171,337.25
-    - gap_cny: 171,337.25
-    - gap_pct_of_book: 17.13
+    - needed_cny: 1,172,895.38
+    - gap_cny: 172,895.38
+    - gap_pct_of_book: 17.29
 
 ## 本面不重算的东西
 
@@ -69,7 +69,7 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 
 ## 输入面
 
-- price: `results/idx_fut_carry_always_on_price.json` (digest f0a7627d3dd04b08)
-- capacity: `results/idx_fut_carry_capacity_lots.json` (digest ee0de18bc51e5599)
-- roll: `results/idx_fut_carry_roll_step_reversal.json` (digest 0479fa0ac2c36a35)
-- open_capital: `results/idx_fut_carry_open_capital.json` (digest 6972374aa9fd35f0)
+- price: `results/idx_fut_carry_always_on_price.json` (digest 0e0fce361d0aed63)
+- capacity: `results/idx_fut_carry_capacity_lots.json` (digest 9bd7ded093dc3676)
+- roll: `results/idx_fut_carry_roll_step_reversal.json` (digest b02a377d05fb72e2)
+- open_capital: `results/idx_fut_carry_open_capital.json` (digest 4deeea21025d6e03)
