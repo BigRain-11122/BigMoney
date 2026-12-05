@@ -365,7 +365,7 @@ def build(root=None):
 
     return {
         "face": "daily_panel_read_shape_audit",
-        "round": 2491,
+        "round": 2497,
         "machine": "bm-c",
         "method": ("per-site guard extraction + execution of the file's own guard "
                    "expression against the real 1725-file listing; face measured on disk"),
@@ -410,25 +410,49 @@ def write(path=OUT):
     return data
 
 
+def _face_map(data):
+    return {r["path"]: r.get("face") for r in data.get("rows", [])
+            if isinstance(r, dict) and r.get("path")}
+
+
 def check(path=OUT):
-    """Re-derive from the live tree and compare with the published face."""
+    """Re-derive from the live tree and answer three ways, not two.
+
+    r2496 left this leg permanently red: two sibling faces were added after
+    publication, the per-file verdicts did not move at all, and this check
+    called that CHECK FAILED. That is the r1934/r1850 family again -- a drift
+    the check refuses to name STALE never gets rewritten by the chain.
+
+      * same path, different verdict     -> CHECK FAILED (rc4): a real defect
+      * sites added / vanished, or panel moved -> STALE (rc3): the face is
+        older than the tree, and a rewrite is the fix (not a code change)
+    """
     if not os.path.exists(path):
         print(f"STALE: face missing at {path}")
-        return 4
+        return 3
     with io.open(path, encoding="utf-8") as fh:
         pub = json.load(fh)
     live = build()
-    problems = []
-    for key in ("panel", "counts"):
-        if pub.get(key) != live.get(key):
-            problems.append(f"{key} differs (published {pub.get(key)} vs live {live.get(key)})")
-    if sorted(pub.get("r2490_split", {}).get("CORE48_ONLY", [])) != \
-            sorted(live.get("r2490_split", {}).get("CORE48_ONLY", [])):
-        problems.append("CORE48_ONLY membership differs")
-    if problems:
-        for p in problems:
-            print(f"CHECK FAILED: {p}")
+    pub_map, live_map = _face_map(pub), _face_map(live)
+    flipped = sorted(p for p in set(pub_map) & set(live_map) if pub_map[p] != live_map[p])
+    added = sorted(set(live_map) - set(pub_map))
+    gone = sorted(set(pub_map) - set(live_map))
+    if flipped:
+        for p in flipped:
+            print(f"CHECK FAILED: verdict flipped {p}: "
+                  f"published={pub_map[p]} live={live_map[p]}")
         return 4
+    if added or gone or pub.get("panel") != live.get("panel"):
+        bits = []
+        if added:
+            bits.append(f"{len(added)} new site(s): {', '.join(added[:5])}")
+        if gone:
+            bits.append(f"{len(gone)} vanished: {', '.join(gone[:5])}")
+        if pub.get("panel") != live.get("panel"):
+            bits.append("panel moved")
+        print(f"STALE: published r{pub.get('round')} face no longer describes the tree -- "
+              + "; ".join(bits))
+        return 3
     p = live["panel"]
     print(f"CHECK_OK face={live['face']} files={p['files']} live_stems={p['live_stems']} "
           f"bare={p['bare_6digit']} prefixed={p['prefixed']} distinct={p['distinct_instruments']} "
@@ -527,18 +551,47 @@ def selftest():
         assert row is not None
         assert row["worst_kind"] in ("BARE_DIGIT", "NO_GUARD"), row["worst_kind"]
 
-    def t_check_detects_drift():
+    def _check_against(mutate):
+        import contextlib
+        import io as _io
         import tempfile
         d = build()
-        d["counts"] = {"CORE48_ONLY": -1}
+        mutate(d)
         fd, path = tempfile.mkstemp(suffix=".json")
         os.close(fd)
+        buf = _io.StringIO()
         try:
             with io.open(path, "w", encoding="utf-8") as fh:
                 json.dump(d, fh)
-            assert check(path) == 4
+            with contextlib.redirect_stdout(buf):
+                rc = check(path)
         finally:
             os.unlink(path)
+        return rc, buf.getvalue()
+
+    def t_check_verdict_flip_is_failed():
+        def flip(d):
+            for r in d["rows"]:
+                if r["path"] == "live/paper.py":
+                    r["face"] = "DEDUPED_FULL" if r["face"] != "DEDUPED_FULL" else "CORE48_ONLY"
+        rc, out = _check_against(flip)
+        assert rc == 4, (rc, out)
+        assert "CHECK FAILED" in out and "STALE" not in out, out
+
+    def t_check_new_site_is_stale():
+        # the r2496 failure mode: a sibling face appears, every published
+        # verdict still holds, and the check must ask for a rewrite, not a fix
+        def drop_one(d):
+            d["rows"] = [r for r in d["rows"] if r["path"] != "live/paper.py"]
+            d["counts"] = build()["counts"]  # counts alone must not decide
+        rc, out = _check_against(drop_one)
+        assert rc == 3, (rc, out)
+        assert "STALE" in out and "CHECK FAILED" not in out, out
+
+    def t_check_missing_face_is_stale():
+        import tempfile
+        rc = check(os.path.join(tempfile.gettempdir(), "no-such-face-r2497.json"))
+        assert rc == 3, rc
 
     for name, fn in [
         ("bare-digit guard keeps only bare 6-digit stems", t_digit),
@@ -552,7 +605,9 @@ def selftest():
         ("panel arithmetic: bare+prefixed=live, live-twins=distinct", t_panel_arithmetic),
         ("frozen slices are named phantoms, not instruments", t_frozen_is_phantom),
         ("file verdict is the worst site, not the best", t_worst_site_wins),
-        ("check() reports drift instead of agreeing", t_check_detects_drift),
+        ("a flipped verdict is CHECK FAILED, not STALE", t_check_verdict_flip_is_failed),
+        ("a new site is STALE, not CHECK FAILED", t_check_new_site_is_stale),
+        ("a missing face is STALE, not a silent pass", t_check_missing_face_is_stale),
     ]:
         leg(name, fn)
 

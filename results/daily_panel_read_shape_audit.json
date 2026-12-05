@@ -1,6 +1,6 @@
 {
  "face": "daily_panel_read_shape_audit",
- "round": 2491,
+ "round": 2497,
  "machine": "bm-c",
  "method": "per-site guard extraction + execution of the file's own guard expression against the real 1725-file listing; face measured on disk",
  "panel": {
@@ -148,8 +148,8 @@
  "counts": {
   "ALL_FILES_INCL_PHANTOMS": 25,
   "CORE48_ONLY": 22,
-  "COUNTS_PATHS_ONLY": 34,
-  "DEDUPED_FULL": 4
+  "COUNTS_PATHS_ONLY": 35,
+  "DEDUPED_FULL": 6
  },
  "rows": [
   {
@@ -1084,7 +1084,7 @@
      "universe": 1725
     },
     {
-     "line": 454,
+     "line": 478,
      "source_line": "sites = extract_sites('for f in sorted(os.listdir(PATHS.daily_dir)):\\n'",
      "guard_expr": "f[:-4].isdigit()",
      "kind": "BARE_DIGIT",
@@ -1092,7 +1092,7 @@
      "universe": 48
     },
     {
-     "line": 463,
+     "line": 487,
      "source_line": "sites = extract_sites('names = sorted(os.listdir(\"data/daily\"))\\nfor f in names:\\n'",
      "guard_expr": null,
      "kind": "CANONICAL",
@@ -1100,7 +1100,7 @@
      "universe": 1676
     },
     {
-     "line": 469,
+     "line": 493,
      "source_line": "sites = extract_sites('for f in sorted(os.listdir(PATHS.daily_dir)):\\n'",
      "guard_expr": null,
      "kind": "CANONICAL",
@@ -1108,7 +1108,7 @@
      "universe": 1676
     },
     {
-     "line": 476,
+     "line": 500,
      "source_line": "sites = extract_sites('for f in sorted(os.listdir(PATHS.daily_dir)):\\n'",
      "guard_expr": "stem.isdigit() and len(stem) == 6",
      "kind": "TWIN_AWARE",
@@ -1589,6 +1589,23 @@
    "face": "COUNTS_PATHS_ONLY"
   },
   {
+   "path": "scripts/lane_source_truth.py",
+   "sites": [
+    {
+     "line": 97,
+     "source_line": "for path in glob.glob(os.path.join(root, CALENDAR_GLOB)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
    "path": "scripts/live_picks_tradability_audit.py",
    "sites": [
     {
@@ -1840,6 +1857,40 @@
    "worst_kind": "NO_GUARD",
    "opens_files": false,
    "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/daily_twin_agreement_census.py",
+   "sites": [
+    {
+     "line": 138,
+     "source_line": "stems = sorted(os.path.basename(n)[:-4] for n in os.listdir(daily_dir)",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    }
+   ],
+   "worst_universe": 1676,
+   "worst_kind": "CANONICAL",
+   "opens_files": false,
+   "face": "DEDUPED_FULL"
+  },
+  {
+   "path": "scripts/panel_jump_nature_census.py",
+   "sites": [
+    {
+     "line": 270,
+     "source_line": "files = sorted(f for f in os.listdir(daily_dir) if f.lower().endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    }
+   ],
+   "worst_universe": 1676,
+   "worst_kind": "CANONICAL",
+   "opens_files": false,
+   "face": "DEDUPED_FULL"
   },
   {
    "path": "scripts/pool_audit.py",

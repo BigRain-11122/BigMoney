@@ -6,7 +6,7 @@
   "etf": {
    "capital_cny": 1184078.25,
    "ann_pct": 11.48,
-   "vol_pct": 10.5,
+   "vol_pct": 10.49,
    "income_cny": 135932.18
   },
   "carry": {
@@ -36,8 +36,8 @@
   "lens_cny": 1000000.0,
   "step_cny": 184078.25,
   "capital_after_step_cny": 1184078.25,
-  "etf_capital_at_line_today_cny": 4635510.54,
-  "over_line_after_step_cny": -3451432.29,
+  "etf_capital_at_line_today_cny": 2691075.2,
+  "over_line_after_step_cny": -1506996.95,
   "etf_sessions_inside_line": 60,
   "etf_sessions_measured": 60,
   "etf_pass_rate_pct": 100.0
@@ -51,14 +51,14 @@
  "etf_detail": {
   "arm": "nobond_vt08",
   "ann_pct": 11.48,
-  "vol_pct": 10.5,
+  "vol_pct": 10.49,
   "sharpe": 1.131,
   "maxdd_pct": -10.21,
-  "worst_year_pct": 1.13,
+  "worst_year_pct": 1.18,
   "neg_years": 0,
   "turnover_per_year": 1.07,
-  "one_lot_floor_cny": 14955.15,
-  "capital_multiple_vs_floor": 66.9
+  "one_lot_floor_cny": 14765.17,
+  "capital_multiple_vs_floor": 67.7
  },
  "carry_detail": {
   "product": "IC",
@@ -73,9 +73,9 @@
  },
  "face_provenance": {
   "results/idx_fut_roll_cost.json": {
-   "generated": "2026-12-04T16:25:46",
-   "evidence_cutoff": "2026-12-03",
-   "sha256": "2264210c3030db45"
+   "generated": "2026-12-06T02:47:33",
+   "evidence_cutoff": "2026-12-04",
+   "sha256": "abfe423bc6eb7829"
   },
   "results/idx_fut_carry_lend_breakeven.json": {
    "generated": "2026-11-24T22:11:06+08:00",
@@ -83,9 +83,9 @@
    "sha256": "4bea5cb1dc65f659"
   },
   "results/idx_fut_carry_open_capital.json": {
-   "generated": "2026-12-04T16:31:38+08:00",
-   "evidence_cutoff": "2026-12-03",
-   "sha256": "5244bb769e437693"
+   "generated": "2026-12-06T02:52:14+08:00",
+   "evidence_cutoff": "2026-12-04",
+   "sha256": "9d11887163b2f181"
   },
   "results/etf_book_cash_rate_flip.json": {
    "generated": "-",
@@ -94,36 +94,36 @@
   },
   "results/etf_nobond_vt.json": {
    "generated": "-",
-   "evidence_cutoff": "2026-12-02",
-   "sha256": "bb4d613de5029748"
+   "evidence_cutoff": "2026-12-04",
+   "sha256": "1135f0b8151ca23d"
   },
   "results/etf_book_capacity_edge.json": {
    "generated": {
     "lens": "1M",
     "capital_cny": 1000000.0,
     "per_name_cny": 200000.0,
-    "impact_pct_of_adv": 0.2157,
+    "impact_pct_of_adv": 0.3716,
     "within_1pct": true,
     "line_pct": 1.0
    },
-   "evidence_cutoff": "2026-12-03",
-   "sha256": "a23e90013602de1f"
+   "evidence_cutoff": "2026-12-04",
+   "sha256": "589048c34de50ac8"
   },
   "results/etf_book_ticket_floor.json": {
    "generated": "-",
-   "evidence_cutoff": "2026-12-03",
-   "sha256": "6252120ce3028173"
+   "evidence_cutoff": "2026-12-04",
+   "sha256": "89912b7c85a1a66a"
   }
  },
- "evidence_cutoff": "2026-12-02",
+ "evidence_cutoff": "2026-12-04",
  "caveats": [
-  "The ETF book's 11.48% is net of its own 10bp-per-side cost assumption; at 1,000,000 CNY the capacity face reads 0.2157% of ADV on 510980 (worst in its 60-session window 0.2492%), so it fits on 60 of 60 sessions and leaves 3,451,432.29 CNY of headroom -- capacity is not what stops this size. What this face still does not price is a session whose own ADV collapses far enough to make the same ticket breach 1%.",
+  "The ETF book's 11.48% is net of its own 10bp-per-side cost assumption; at 1,000,000 CNY the capacity face reads 0.3716% of ADV on 513140 (worst in its 60-session window 0.5469%), so it fits on 60 of 60 sessions and leaves 1,506,996.95 CNY of headroom -- capacity is not what stops this size. What this face still does not price is a session whose own ADV collapses far enough to make the same ticket breach 1%.",
   "The carry lot's income is carry on one contract notional (1,211,600 CNY), not a return on margin; the return-on-capital line divides it by the 8%-vol-budget funding rung.",
   "Two independent carry readings are printed: the tape face's net-of-measured-roll figure (6.451pp) and the basis face's control-drift-adjusted figure (6.599pp). The verdict is decided on the upper one, i.e. the reading most favourable to the carry road.",
   "The 1% ADV capacity line is this repo's own criterion, not an exchange rule: it says how often this capital fits, not what it costs to push.",
   "The step is all-or-nothing: one lot is the smallest whole unit, so the marginal table shows what 184,078 CNY earns in the two continuous books, not a pro-rata carry return."
  ],
- "facts_digest": "eba5565baafc71ec4a6b9ad69f68ac2d",
- "generated": "2026-12-04T16:43:47+08:00",
- "inputs_digest": "a9144a51587d15a0174c4e6099b67ae6d84c3d12198311c5f65a87c24c7ab685"
+ "facts_digest": "bce21996bf339f58017578b741b3ad45",
+ "generated": "2026-12-06T03:24:27+08:00",
+ "inputs_digest": "65b3d9ffcebcf43d652a06331614333ef1021e46ad62bf660b08d3cb340d498e"
 }

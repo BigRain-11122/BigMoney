@@ -875,10 +875,10 @@
   },
   {
    "bar": "2026-12-03",
-   "nav": 0.9974524061,
-   "dd": -0.018295,
+   "nav": 0.9974493913,
+   "dd": -0.018298,
    "cash": 0.090616,
-   "carry": 3.4591e-06,
+   "carry": -1.0717e-06,
    "n_held": 12,
    "filled": false,
    "turn": 0.0,
@@ -897,12 +897,18 @@
     "513690",
     "562060"
    ],
-   "provisional": true
+   "provisional": false,
+   "nav_published": 0.9974524061,
+   "dd_published": -0.018295,
+   "cash_published": 0.090616,
+   "nav_factor_applied": 0.9999969775,
+   "later_rows_rescaled": 1,
+   "restated_at": "2026-12-06T03:25:11+0800"
   },
   {
    "bar": "2026-12-04",
-   "nav": 0.9900602179,
-   "dd": -0.02557,
+   "nav": 0.9900572254,
+   "dd": -0.025573,
    "cash": 0.090616,
    "carry": 3.2936e-06,
    "n_held": 12,
@@ -972,10 +978,9 @@
  "drift": {
   "faces": [],
   "max_abs": 1.000000082740371e-10,
-  "checked_bars": 30,
+  "checked_bars": 31,
   "gate": "settled_bars_only",
   "settled_bars": [
-   "2026-11-19",
    "2026-11-20",
    "2026-11-23",
    "2026-11-24",
@@ -984,17 +989,20 @@
    "2026-11-27",
    "2026-11-30",
    "2026-12-01",
-   "2026-12-02"
+   "2026-12-02",
+   "2026-12-03"
   ],
   "provisional_bars": [
-   "2026-12-03"
+   "2026-12-04"
   ],
   "carry_last_bar": "2026-12-04",
   "settled_faces": [],
   "provisional_faces": [],
   "benchmark_settled_faces": [],
   "benchmark_provisional_faces": [],
-  "restated_bars": [],
+  "restated_bars": [
+   "2026-12-03"
+  ],
   "withdrawn_bars": [],
   "panel_moved_bars": [],
   "panel_moved": {},
@@ -1028,7 +1036,8 @@
    "2026-11-30": "PANEL_SAME",
    "2026-12-01": "PANEL_SAME",
    "2026-12-02": "PANEL_SAME",
-   "2026-12-03": "PANEL_SAME"
+   "2026-12-03": "PANEL_SAME",
+   "2026-12-04": "PANEL_SAME"
   },
   "panel_fp_legacy_bars": [],
   "panel_fp_backfilled_bars": [
@@ -1077,11 +1086,6 @@
   }
  ],
  "runs": [
-  {
-   "ts": "2026-11-13T21:11:10+0800",
-   "new_bars": 1,
-   "last_bar": "2026-11-13"
-  },
   {
    "ts": "2026-11-13T23:20:11+0800",
    "new_bars": 0,
@@ -1275,6 +1279,11 @@
   {
    "ts": "2026-12-04T16:45:58+0800",
    "new_bars": 1,
+   "last_bar": "2026-12-04"
+  },
+  {
+   "ts": "2026-12-06T03:25:14+0800",
+   "new_bars": 0,
    "last_bar": "2026-12-04"
   }
  ],
@@ -1537,15 +1546,15 @@
     "bar": "2026-12-03",
     "nav": 0.969796789,
     "filled": false,
-    "book_nav": 0.9974524061,
-    "excess": 0.0285169196
+    "book_nav": 0.9974493913,
+    "excess": 0.0285138109
    },
    {
     "bar": "2026-12-04",
     "nav": 0.9604583885,
     "filled": false,
-    "book_nav": 0.9900602179,
-    "excess": 0.0308205225
+    "book_nav": 0.9900572254,
+    "excess": 0.0308174068
    }
   ],
   "rebalance_friction": {
@@ -1557,9 +1566,9 @@
   "decisions": 84,
   "latest": {
    "bar": "2026-12-04",
-   "book_nav": 0.9900602179,
+   "book_nav": 0.9900572254,
    "basket_nav": 0.9604583885,
-   "excess_pp": 3.0821
+   "excess_pp": 3.0817
   },
   "significance": {
    "available": true,
@@ -1603,7 +1612,7 @@
     },
     "years_for_80pct_power": {
      "pre-2020 measured alpha (single arm)": 133.4,
-     "in-window measured alpha (single arm)": 14.9
+     "in-window measured alpha (single arm)": 15.1
     },
     "candidate_sources": {
      "pre-2020 measured alpha (single arm)": {
@@ -1614,7 +1623,7 @@
      "in-window measured alpha (single arm)": {
       "file": "results/etf_book_spanning.json",
       "field": "arms.book.full.alpha_annual",
-      "edge_pp_per_year": 6.07
+      "edge_pp_per_year": 6.03
      }
     },
     "available": true,
@@ -2006,10 +2015,33 @@
      "gate": 1.1010000000000002e-09
     }
    ]
+  },
+  {
+   "ts": "2026-12-06T03:25:11+0800",
+   "bar": "2026-12-03",
+   "reason": "published while the panel for that date was still gaining symbols",
+   "panel_last_date": "2026-12-04",
+   "nav_published": 0.9974524061,
+   "nav_settled": 0.9974493913,
+   "dd_published": -0.018295,
+   "cash_published": 0.090616,
+   "delta": 3.0148e-06,
+   "nav_factor_applied": 0.9999969775,
+   "later_rows_rescaled": 1,
+   "chain_checked_bars": 1,
+   "chain_intact": false,
+   "chain_breaks": [
+    {
+     "bar": "2026-12-04",
+     "expected_from_panel": 0.9900602179,
+     "ledger_after_rescale": 0.9900572254,
+     "gate": 1.1010000000000002e-09
+    }
+   ]
   }
  ],
  "ledger_history": {
-  "bars": 30,
+  "bars": 31,
   "restated_bars": [
    {
     "bar": "2026-10-29",
@@ -2202,10 +2234,22 @@
     "rescaled_known": true,
     "restated_at": "2026-12-04T04:43:54+0800",
     "chain_intact": false
+   },
+   {
+    "bar": "2026-12-03",
+    "on_row": true,
+    "nav_published": 0.9974524061,
+    "nav_settled": 0.9974493913,
+    "delta": 3.0148e-06,
+    "nav_factor_applied": 0.9999969775,
+    "later_rows_rescaled": 1,
+    "rescaled_known": true,
+    "restated_at": "2026-12-06T03:25:11+0800",
+    "chain_intact": false
    }
   ],
-  "n_restated": 16,
-  "n_restated_on_row": 14,
+  "n_restated": 17,
+  "n_restated_on_row": 15,
   "withdrawn": [
    {
     "bar": "2026-11-02",
@@ -2213,7 +2257,7 @@
    }
   ],
   "n_withdrawn": 1,
-  "verdict": "16 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
+  "verdict": "17 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
  },
  "pending_fill": null,
  "fill_log": [
