@@ -1,5 +1,22 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2500（2026-12-06 04:4x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
+> 本块覆盖 r2496→r2500（r2496 孪生面普查 / r2497 三态 check+链 77→111 / r2498 资金流判词+链腿 121 / r2499 腿名唯一+链 125 / r2500 账本对现金腿）。
+
+**本线产物（可核）**
+
+| 产物 | 状态 |
+|---|---|
+| r2500 `scripts/etf_book_forward_vs_cash.py`：前向账本第一次同时对上逆回购与等权基准——书 −0.994% / GC001 +0.145% / 基准 −3.954%，`book−cash=−113.9bp`、`book−basket=+308.2bp`，两数都落在账本自报 5.846pp 噪声带内（面里写死「读数不是判决」），selftest 13/13，链腿 473→474 首跑 rc0 0.6s | 已交付 |
+| r2499 腿名当主键：`lane_roster_disk_audit_pre_page` 改名 + 腿表「every leg name is unique」自检 20/20 + 读侧 `DUPLICATE_LEG_NAMES`（resume selftest 26/26）——一条永远拿不到自己那一轮的腿不再被算进完成度 | 已交付 |
+| r2498 资金流新鲜度判词点名距离（10 个交易日落后≠无缝隙，selftest 26/26）+ `lane_source_truth` 入链（473 腿；SOURCE_DOWN 刻意不写 STALE，关门源不配付费重试） | 已交付 |
+| r2497 `daily_panel_read_shape_audit` 三态 check（verdict 变=rc4 真缺陷 / 面新增·面板移动=rc3 STALE / 缺面=rc3），selftest 14/14；面重发 rc0 | 已交付 |
+| r2496 48 组孪生面普查：重叠日 close/volume/amount **48/48 一致**、尾 bar **0/48 不同**（`daily_twin_agreement_census` selftest 18/18）——「谁该赢」是命名之争不是数据之争 | 已核 |
+| 链进度：本线 121→125→（本轮新增一腿后表长 474），`s6_chain_resume status` done=**124/473**（journal 472 vs 活表 474）| 进行中 |
+| 本线未完成（如实）：①`Bigmoney-LoopWatchdog` S4U 翻转仍「拒绝访问」=需提权（r2481 起同形，非本轮引入）；②moneyflow 数据通道＝东财对 bm-c 关连接，sina 回填面是 bm-a 车道，本机无合法动作（≤48h 待决策）；③孤儿 python pid 35792 父死 CPU 0（68min）按只读探针口径未击杀；④冒烟面停在 00:25:31（837/837），本轮采信未重跑 | 未完成 |
+
+
 ## 5x 幂等快照 · r2480（2026-12-05 21:5x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no`/`round_t24xx` 键；本块只做「产物清单与完成状态」。
 > 本块覆盖 r2476→r2480。**本段只落了 5 行**（2476/2476 addendum/2477/2478/2478 tail/2479/2480 各一行，其中 2478 两行）——缺的行如实记录，不补写、不虚构。

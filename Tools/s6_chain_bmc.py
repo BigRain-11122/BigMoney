@@ -111,6 +111,18 @@ LEGS = [
     ("lane_source_truth",
      ["python", "scripts/lane_source_truth.py", "--check",
       "--json", "results/lane_source_truth.json"]),
+    # r2500: the forward ledger is published against an equal-weight basket and
+    # nothing else, and in a RED tape that basket is the flattering rival. On
+    # 2026-12-04 the book read -0.994% against -3.954% for the basket (+308bp),
+    # while the SAME money left overnight on GC001 would have read +0.145%
+    # (-114bp). Both are the same book; a reader shown only one of them has been
+    # told half the arithmetic. This leg adds the cash arm, prints all three
+    # yardsticks and the ledger's own noise band, and refuses to call any of it a
+    # verdict. Both inputs are local, the refresh writes one face -- so STALE is
+    # cheap to heal and this leg never asks a network for anything.
+    ("etf_book_forward_vs_cash",
+     ["python", "scripts/etf_book_forward_vs_cash.py", "--check"],
+     ["python", "scripts/etf_book_forward_vs_cash.py"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that
