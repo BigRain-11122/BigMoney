@@ -1,0 +1,59 @@
+{
+ "generated": "2026-12-06T05:52:43",
+ "machine": "bm-c",
+ "verdict": "EGRESS_LEVEL_BLOCK",
+ "why": "every cell on 1 egress(es) (direct) refused: no local retry pays",
+ "egresses": [
+  "direct"
+ ],
+ "alive_families": [],
+ "digest_claim": {
+  "pointer": "research/digests/DIGEST-20260925-moneyflow-daykline-dead.md",
+  "holds": false,
+  "reading": "ESCALATED: DIGEST-20260925 describes a path-level block, but every family on every egress refuses this host"
+ },
+ "panel": {
+  "tail": "2026-11-20",
+  "expected": "2026-12-04",
+  "why": "panel tail 2026-11-20 < expected 2026-12-04 and 38 of 40 logged lines are source-failure verbs"
+ },
+ "matrix": {
+  "clist_rank|push2|direct": {
+   "ok": false,
+   "ms": 55.4,
+   "bytes": 0,
+   "verb": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "fflow_daykline|push2|direct": {
+   "ok": false,
+   "ms": 65.5,
+   "bytes": 0,
+   "verb": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "stock_get|push2|direct": {
+   "ok": false,
+   "ms": 55.2,
+   "bytes": 0,
+   "verb": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "clist_rank|push2his|direct": {
+   "ok": false,
+   "ms": 107.8,
+   "bytes": 0,
+   "verb": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "fflow_daykline|push2his|direct": {
+   "ok": false,
+   "ms": 116.3,
+   "bytes": 0,
+   "verb": "RemoteDisconnected: Remote end closed connection without response"
+  },
+  "stock_get|push2his|direct": {
+   "ok": false,
+   "ms": 3108.1,
+   "bytes": 0,
+   "verb": "RemoteDisconnected: Remote end closed connection without response"
+  }
+ },
+ "rule": "a cell is OK only if bytes came back; a closed local port is never listed as a failed egress (r2503); the panel ruler is read from results/lane_source_truth.json, not re-derived (r2386)"
+}

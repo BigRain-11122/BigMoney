@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-05T22:47:57+0800",
+ "generated": "2026-12-06T06:14:42+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "ce67748da4e7d8957bb0ffe64d26c2e60006bde50a1f5ad1bad24156b98985a1",
- "n_legs": 472,
- "n_writer_legs": 213,
+ "chain_sha256": "2d4ad01fe0a3a5fd0d79767c469fac5ffa12b4271f68a02524ef67ca137a6daf",
+ "n_legs": 475,
+ "n_writer_legs": 215,
  "n_candidates": 13,
  "n_probed": 13,
  "deep": false,
- "n_permanent_red": 1,
- "verdict": "PERMANENT_REDS_PRESENT",
- "elapsed_sec": 5.8,
+ "n_permanent_red": 0,
+ "verdict": "STRUCTURAL_RISK_ONLY",
+ "elapsed_sec": 4.9,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -228,9 +228,9 @@
    "drift_words": [
     "moved"
    ],
-   "state": "PERMANENT_RED",
-   "rc": 1,
-   "first_line": "CHECK FAILED: IC carry_on_notional.geo_pp: recomputed 10.267938744124972 vs face 10.272948043982977"
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: 2 product(s), frames and bridge reproduce, page block byte-equal"
   }
  ]
 }

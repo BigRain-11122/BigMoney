@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-06T05:31:39+08:00",
- "ram_free_gb": 0.0,
- "cpu_load_pct": 37.4,
+ "ts": "2026-12-06T06:51:36+08:00",
+ "ram_free_gb": 40.9,
+ "cpu_load_pct": 10.9,
  "gpu": {
   "available": true,
   "util_pct": 0,
-  "vram_used_mb": 2690,
+  "vram_used_mb": 2705,
   "vram_total_mb": 16384
  },
  "comfy_8188": {
@@ -19,32 +19,37 @@
  "media_jobs": [
   {
    "pid": 16836,
-   "mb": 230,
+   "mb": 461,
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory"
   }
  ],
  "quant_jobs": [
   {
-   "pid": 10068,
-   "mb": 25,
+   "pid": 19396,
+   "mb": 88,
    "cmd": "C:\\Program Files\\PowerShell\\7\\pwsh.exe -NoProfile -Command try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console"
   },
   {
-   "pid": 21432,
-   "mb": 13,
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\s6_chain_resume.py run --round 2490 --max-legs 28 --budget-sec 420"
+   "pid": 19508,
+   "mb": 33,
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\s6_chain_resume.py run --round=2490 --max-legs 30 --budget-sec 240"
   },
   {
-   "pid": 23324,
-   "mb": 21,
-   "cmd": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\iteration_loop.ps"
-  },
-  {
-   "pid": 35268,
-   "mb": 20,
+   "pid": 26396,
+   "mb": 24,
    "cmd": "wscript.exe //B //nologo K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\InvisibleRunner.vbs powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\Fl"
+  },
+  {
+   "pid": 27272,
+   "mb": 98,
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\pythonw.exe -m smoke_test"
+  },
+  {
+   "pid": 33784,
+   "mb": 57,
+   "cmd": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\iteration_loop.ps"
   }
  ],
  "media_cpu_jobs": 1,
- "media_ram_gb": 0.22
+ "media_ram_gb": 0.45
 }

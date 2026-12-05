@@ -5,9 +5,9 @@
 - 判决：**DATA_ADVANCED**
 
 ## 一句话
-两天**不是同一根 bar**（2026-12-03 → 2026-12-04），数据推进了，先分不清“数据动”和“口径动”；这一面在数据日推进的隔夜不给任何指控，只记录 **12075** 个位移与 **2161** 个新增叶子。
+两天**不是同一根 bar**（2026-12-03 → 2026-12-04），数据推进了，先分不清“数据动”和“口径动”；这一面在数据日推进的隔夜不给任何指控，只记录 **12078** 个位移与 **2166** 个新增叶子。
 
-## 动的数（全部 12075 个）
+## 动的数（全部 12078 个）
 
 | 数字 | 昨天 | 今天 | 判读 | 依据 |
 |---|---|---|---|---|
@@ -415,7 +415,7 @@
 | `/alias_stability/stability/refused_by_gate/DAYS_APART` | 29 | 36 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_by_gate/WALKS_APART` | 326 | 385 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_total` | 335 | 399 | DATA_ADVANCED |  |
-| `/authority/owner_silent_h` | 381.8 | 384.6 | CLOCK |  |
+| `/authority/owner_silent_h` | 381.8 | 386.8 | CLOCK |  |
 | `/backtest_band/5 名·可执行单口径（本单这份账）/full/cagr_pct` | 7.59 | 7.52 | DATA_ADVANCED |  |
 | `/backtest_band/5 名·可执行单口径（本单这份账）/full/sharpe` | 1.32 | 1.31 | DATA_ADVANCED |  |
 | `/backtest_band/5 名·可执行单口径（本单这份账）/oos/cagr_pct` | 12.1 | 11.93 | DATA_ADVANCED |  |
@@ -521,11 +521,13 @@
 | `/band_ruler/panels/ticket/symbols` | 1541 | 1544 | DATA_ADVANCED |  |
 | `/band_ruler/published_faces/card_full` | 9.6 | 9.63 | DATA_ADVANCED |  |
 | `/band_ruler/published_faces/card_oos` | 17.55 | 17.63 | DATA_ADVANCED |  |
-| `/band_ruler/published_faces/rows/0/oos` | 12.11 | 12.1 | DATA_ADVANCED |  |
+| `/band_ruler/published_faces/rows/0/full` | 7.59 | 7.52 | DATA_ADVANCED |  |
+| `/band_ruler/published_faces/rows/0/oos` | 12.11 | 11.93 | DATA_ADVANCED |  |
 | `/band_ruler/published_faces/rows/1/oos` | 22.66 | 22.63 | DATA_ADVANCED |  |
 | `/band_ruler/published_faces/rows/2/full` | 9.6 | 9.63 | DATA_ADVANCED |  |
 | `/band_ruler/published_faces/rows/2/oos` | 17.55 | 17.63 | DATA_ADVANCED |  |
-| `/band_ruler/published_faces/ticket_oos` | 12.11 | 12.1 | DATA_ADVANCED |  |
+| `/band_ruler/published_faces/ticket` | 7.59 | 7.52 | DATA_ADVANCED |  |
+| `/band_ruler/published_faces/ticket_oos` | 12.11 | 11.93 | DATA_ADVANCED |  |
 | `/book_amount_cny` | 431155.4 | 431074.2 | DATA_ADVANCED |  |
 | `/capacity_edge/summary/capital_max_cny` | 8618785.09 | 2691075.2 | DATA_ADVANCED |  |
 | `/capacity_edge/summary/capital_median_cny` | 4801283.68 | 2099226.84 | DATA_ADVANCED |  |
@@ -624,6 +626,7 @@
 | `/cash_money/block/book_rate/annual_cny` | 10054.0 | 10055.0 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/gap_vs_spot_bp` | -60.24 | -66.24 | DATA_ADVANCED |  |
 | `/cash_money/block/book_rate/gap_vs_spot_cny` | -3427.0 | -3769.0 | DATA_ADVANCED |  |
+| `/cash_money/block/book_rate/per_year_net_pct/2026` | 1.064 | 1.063 | DATA_ADVANCED |  |
 | `/cash_money/block/cash_amount_cny` | 568844.6 | 568925.8 | DATA_ADVANCED |  |
 | `/cash_money/block/mean_tail/annual_cny` | 7658.0 | 7652.0 | DATA_ADVANCED |  |
 | `/cash_money/block/mean_tail/net_annual_cny` | 6276.0 | 6270.0 | DATA_ADVANCED |  |
@@ -12130,8 +12133,13 @@
 - `/harvest_census/pairs/1005/net_after_toll_cny`
 - `/harvest_census/pairs/1005/net_after_toll_pp`
 
-## 今天新出现的数（2161 个）落在这几块上
+## 今天新出现的数（2166 个）落在这几块上
 
+- `/ahead_day_weight/n_ahead`
+- `/ahead_day_weight/n_all_identical`
+- `/ahead_day_weight/n_moved`
+- `/ahead_day_weight/n_not_comparable`
+- `/ahead_day_weight/one_book_day`
 - `/alias_census/chains`
 - `/alias_stability/families`
 - `/band_ruler/identity`
@@ -12147,9 +12155,6 @@
 - `/harvest_census/pairs`
 - `/label_census/chains`
 - `/label_census/class_counts`
-- `/label_census/groups`
-- `/label_census/lying`
-- `/label_census/partial`
 
 ## 这张面自己什么时候算陈旧（r1834）
 

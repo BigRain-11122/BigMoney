@@ -1,9 +1,9 @@
 {
- "legs": 472,
- "pairs": 213,
- "reader_faces": 250,
- "writer_faces": 406,
- "paired": 245,
+ "legs": 475,
+ "pairs": 215,
+ "reader_faces": 253,
+ "writer_faces": 408,
+ "paired": 247,
  "findings": [
   {
    "script": "Tools/card_ledger_guard.py",
@@ -52,6 +52,29 @@
    "artifacts": []
   },
   {
+   "script": "scripts/lane_source_truth.py",
+   "scope": [
+    "results/lane_source_truth.json"
+   ],
+   "legs": [
+    "lane_source_truth"
+   ],
+   "reason": "no writer leg for this script+scope on the chain",
+   "verdict": "NO_WRITER_MODE",
+   "modes": {
+    "subcommands": [],
+    "flags": [
+     "--check",
+     "--json",
+     "--log-lines",
+     "--selftest"
+    ],
+    "bare_writes": false,
+    "writer_modes": []
+   },
+   "artifacts": []
+  },
+  {
    "script": "scripts/limitup_broken_board_t1_legal.py",
    "scope": [],
    "legs": [
@@ -69,7 +92,7 @@
     {
      "artifact": "limitup_broken_board_t1_legal.json",
      "exists": true,
-     "age_h": 30.8,
+     "age_h": 33.6,
      "cutoff": "2026-12-03"
     }
    ]
@@ -92,13 +115,13 @@
     {
      "artifact": "bandit_queue.json",
      "exists": true,
-     "age_h": 1630.7,
+     "age_h": 1633.5,
      "cutoff": "2026-09-23"
     },
     {
      "artifact": "runnable_pool.json",
      "exists": true,
-     "age_h": 65.4,
+     "age_h": 68.2,
      "cutoff": null
     }
    ]
@@ -127,13 +150,14 @@
    "artifacts": []
   }
  ],
- "generated": "2026-12-06T03:26:15+0800",
+ "generated": "2026-12-06T06:14:19+0800",
  "chain": "Tools\\s6_chain_bmc.py",
  "red": 0,
- "disclosed": 5,
+ "disclosed": 6,
  "known": [
   "Tools/card_ledger_guard.py ",
   "Tools/tree_shrink_guard.py . 20",
+  "scripts/lane_source_truth.py results/lane_source_truth.json",
   "scripts/limitup_broken_board_t1_legal.py ",
   "scripts/py_watermark.py ",
   "scripts/smoke_red_recheck.py "

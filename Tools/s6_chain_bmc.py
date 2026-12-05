@@ -111,6 +111,19 @@ LEGS = [
     ("lane_source_truth",
      ["python", "scripts/lane_source_truth.py", "--check",
       "--json", "results/lane_source_truth.json"]),
+    # r2503: SOURCE_DOWN answers "the collector failed" but not "can this machine
+    # reach the source at all", and those two need different repairs (patch a URL
+    # vs change networks). Measured 2026-12-06: all six family x host cells refuse
+    # this IP, while DIGEST-20260925 froze a PATH-level block (clist alive,
+    # daykline dead) -- so the block escalated and no local retry pays. `--check`
+    # re-derives the verdict from the stored matrix and prints STALE (rc3) once
+    # that matrix is 12h old while the panel is behind, which is the only way a
+    # refused source ever gets re-probed. Cheap leg: no network -- so the probe
+    # itself rides the pair's writer half (chain_writer_audit: a script that can
+    # run() with no writer on the chain is r1471 shape; it was red until this).
+    ("moneyflow_egress_truth",
+     ["python", "scripts/moneyflow_egress_truth.py", "--check"],
+     ["python", "scripts/moneyflow_egress_truth.py", "run"]),
     # r2500: the forward ledger is published against an equal-weight basket and
     # nothing else, and in a RED tape that basket is the flattering rival. On
     # 2026-12-04 the book read -0.994% against -3.954% for the basket (+308bp),
