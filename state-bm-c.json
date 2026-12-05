@@ -7,8 +7,8 @@
  },
  "active_lane": "etf-book phase pairing (new face)",
  "activity": "data lane: the spawn throttle counted a writer that was already dead -- killed writers now only owe a 120s respawn floor",
- "activity_now": "r2481 A-share panel: the spawn floor now asks what killed the last writer (killed -> 120s respawn, self-stopped -> 30min wall)",
- "activity_now_round": 2484,
+ "activity_now": "r2486: cadence jitter face (1-5 bar slip vs start-date luck) landed; contention window = additive only",
+ "activity_now_round": 2486,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -44,11 +44,9 @@
   "workers": 6
  },
  "artifacts": {
-  "face": "results/etf_weekday_overnight.json",
-  "qa": "qa/etf-weekday-overnight-freshness-r2455.md",
-  "research": "research/ETF-WEEKDAY-OVERNIGHT.md",
-  "s6_progress": "results/_s6chain_progress.bm-c.jsonl",
-  "script": "scripts/etf_weekday_overnight.py"
+  "script": "scripts/etf_book_cadence_jitter.py",
+  "face": "results/etf_book_cadence_jitter.json",
+  "research": "research/ETF-BOOK-CADENCE-JITTER.md"
  },
  "attrition": "scan r2334: CLEAN (4 ledger files, healed rows historical) -> results/_attrition_guard_scan.json",
  "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
@@ -2072,7 +2070,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2484,
+ "round_no": 2486,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
