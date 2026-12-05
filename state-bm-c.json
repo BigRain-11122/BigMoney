@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "当前活": "把 A 股面板的节流从「看钟」改成「看写手死活」，让 12-04 横截面不再卡在 75%",
-  "最近实物": "results/astock_resid_veto_layer.json（22:06 重发：12-04 覆盖 45.1%→75.3%，B-A t=3.43 / B-R t=3.47）；scripts/update_astock_daily.py 新增 9 条自检腿",
-  "下个里程碑": "面板补齐后重发 veto 面，并让采集器状态面自己说出「源被封」（≤48h）"
+  "当前活": "把「8% 波动」这个字在真金账上该读成多少算清楚：典型一段 8.2%，一年 10.5%",
+  "最近实物": "results/etf_book_vol_target_tracking.json（2026-12-06 00:48·4 臂 check rc0：published 10.49%/SR1.131，平均方差比 1.832，三种修正臂全部无效）；research/ETF-BOOK-VOL-TARGET-TRACKING.md",
+  "下个里程碑": "把 RMS 口径写进 CEO 页仓位阶梯的注记（不新增判据），并把 A 股面板 12-05 bar 补齐后重发 veto 面（≤48h）"
  },
- "active_lane": "etf-book phase pairing (new face)",
+ "active_lane": "etf book risk reporting (new face)",
  "activity": "data lane: the spawn throttle counted a writer that was already dead -- killed writers now only owe a 120s respawn floor",
- "activity_now": "r2486: cadence jitter face (1-5 bar slip vs start-date luck) landed; contention window = additive only",
- "activity_now_round": 2486,
+ "activity_now": "r2488: the 8% vol switch is honest on a typical period (8.19%) and 10.49% over a year -- the headline is an RMS of a fat tail (mean variance ratio 1.832), not a forecast reading low",
+ "activity_now_round": 2488,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -44,9 +44,9 @@
   "workers": 6
  },
  "artifacts": {
-  "script": "scripts/etf_book_cadence_jitter.py",
-  "face": "results/etf_book_cadence_jitter.json",
-  "research": "research/ETF-BOOK-CADENCE-JITTER.md"
+  "script": "scripts/etf_book_vol_target_tracking.py",
+  "face": "results/etf_book_vol_target_tracking.json",
+  "research": "research/ETF-BOOK-VOL-TARGET-TRACKING.md"
  },
  "attrition": "scan r2334: CLEAN (4 ledger files, healed rows historical) -> results/_attrition_guard_scan.json",
  "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
@@ -2070,7 +2070,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2487,
+ "round_no": 2488,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
