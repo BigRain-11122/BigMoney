@@ -1,6 +1,6 @@
 # index-futures carry: what it is worth in risk units
 
-Generated 2026-12-06T02:47:41 · evidence cutoff 2026-12-04 · `scripts/idx_fut_carry_risk.py`
+Generated 2026-12-06T07:10:27 · evidence cutoff 2026-12-04 · `scripts/idx_fut_carry_risk.py`
 
 The roll book (hold the deepest-open-interest contract, switch at the same close) is the one `idx_fut_real_nav` publishes in rupees of carry per year. This page asks the only question that allocates money: at the desk's own 8% volatility target, does that carry buy anything the adopted book does not already buy, and does it move with it?
 
@@ -13,8 +13,8 @@ The roll book (hold the deepest-open-interest contract, switch at the same close
 
 | product | years | carry %/yr | vol % | Sharpe | max DD % | underwater bars (still open) | worst year % |
 |---|---|---|---|---|---|---|---|
-| IC | 8.07 | 8.85 | 5.92 | 1.464 | -5.64 | 174 (4) | -0.82 |
-| IF | 8.07 | 3.67 | 4.46 | 0.829 | -6.55 | 300 (4) | -3.15 |
+| IC | 8.08 | 8.78 | 5.92 | 1.452 | -5.64 | 174 (5) | -0.82 |
+| IF | 8.08 | 3.62 | 4.46 | 0.820 | -6.55 | 300 (5) | -3.15 |
 | IM | 4.34 | 10.22 | 6.83 | 1.459 | -5.05 | 122 (3) | 4.44 |
 | IH | 8.08 | 2.46 | 4.47 | 0.566 | -7.42 | 479 (5) | -3.63 |
 ## the caliber the carry column rides on
@@ -23,8 +23,8 @@ Which days count as roll days moves the annualised carry by more than this sleev
 
 | product | this face carry %/yr | threshold ruler %/yr | calendar ruler %/yr | rulers disagree by pp | roll days the threshold ruler misses |
 |---|---|---|---|---|---|
-| IC | 8.85 | 2.93 | 9.86 | 6.93 | 106 |
-| IF | 3.67 | 1.76 | 5.91 | 4.15 | 110 |
+| IC | 8.78 | 2.93 | 9.86 | 6.93 | 106 |
+| IF | 3.62 | 1.76 | 5.91 | 4.15 | 110 |
 | IM | 10.22 | 5.95 | 12.14 | 6.20 | 42 |
 | IH | 2.46 | 1.33 | 5.46 | 4.13 | 106 |
 
@@ -37,13 +37,13 @@ Which days count as roll days moves the annualised carry by more than this sleev
 
 | product | leverage to 8% vol | carry %/yr | max DD % | corr with the book | best blend lam | blend Sharpe gain | verdict |
 |---|---|---|---|---|---|---|---|
-| IC | x1.35 | 12.06 | -7.61 | -0.041 | 0.30 | +0.329 | SLEEVE_CANDIDATE |
-| IF | x1.79 | 6.52 | -11.63 | 0.049 | 0.30 | +0.136 | REFUSE |
+| IC | x1.35 | 11.96 | -7.61 | -0.041 | 0.30 | +0.325 | SLEEVE_CANDIDATE |
+| IF | x1.79 | 6.43 | -11.62 | 0.049 | 0.30 | +0.133 | REFUSE |
 | IM | x1.17 | 12.02 | -5.89 | -0.063 | 0.30 | +0.388 | SLEEVE_CANDIDATE |
 | IH | x1.79 | 4.30 | -13.13 | 0.053 | 0.30 | +0.086 | REFUSE |
 
-- **IC**: carry 12.06% at target risk, corr -0.041, blend Sharpe +0.329
-- **IF**: at 8.0% vol the sleeve earns 6.52% against the book's 11.57%
+- **IC**: carry 11.96% at target risk, corr -0.041, blend Sharpe +0.325
+- **IF**: at 8.0% vol the sleeve earns 6.43% against the book's 11.57%
 - **IM**: carry 12.02% at target risk, corr -0.063, blend Sharpe +0.388
 - **IH**: at 8.0% vol the sleeve earns 4.30% against the book's 11.57%
 
@@ -53,8 +53,8 @@ The daily spread above is futures minus index: it is the *excess* return, and is
 
 | product | long the future %/yr | the matching ETF %/yr | gap pp | dividend drift pp | gap net of dividend pp |
 |---|---|---|---|---|---|
-| IC | 14.46 | 4.53 | +9.93 | 0.88 | +9.05 |
-| IF | 6.31 | 2.61 | +3.70 | 1.80 | +1.90 |
+| IC | 13.99 | 4.15 | +9.85 | 0.88 | +8.96 |
+| IF | 6.09 | 2.46 | +3.63 | 1.80 | +1.83 |
 | IM | 6.30 | -3.21 | +9.51 | 2.92 | +6.58 |
 | IH | 3.65 | - | - | 0.00 | - |
 
@@ -69,12 +69,12 @@ Every number above buys at the close it decides at. A desk decides after the clo
 
 | product | futures open→open %/yr | ETF open→open %/yr | gap pp | gap at closes pp | gap after cost (file floor) pp | gap after cost (measured median) pp |
 |---|---|---|---|---|---|---|
-| IC | 13.97 | 4.81 | +9.16 | +9.93 | +9.04 | +6.75 |
-| IF | 5.64 | 3.10 | +2.54 | +3.70 | +2.40 | +0.72 |
+| IC | 14.20 | 4.97 | +9.23 | +9.85 | +9.12 | +6.83 |
+| IF | 5.68 | 3.14 | +2.54 | +3.63 | +2.40 | +0.71 |
 | IM | 7.53 | -1.86 | +9.39 | +9.51 | +9.31 | +7.90 |
 | IH | 3.40 | - | - | - | - | - |
-- **IC**: holds at both ends of the cost band: +9.04 pp/yr at the exchange file, +6.75 pp/yr at the measured median (63 rolls, drag 0.12 / 2.41 pp/yr)
-- **IF**: holds at both ends of the cost band: +2.40 pp/yr at the exchange file, +0.72 pp/yr at the measured median (74 rolls, drag 0.14 / 1.82 pp/yr)
+- **IC**: holds at both ends of the cost band: +9.12 pp/yr at the exchange file, +6.83 pp/yr at the measured median (63 rolls, drag 0.12 / 2.41 pp/yr)
+- **IF**: holds at both ends of the cost band: +2.40 pp/yr at the exchange file, +0.71 pp/yr at the measured median (74 rolls, drag 0.14 / 1.82 pp/yr)
 - **IM**: holds at both ends of the cost band: +9.31 pp/yr at the exchange file, +7.90 pp/yr at the measured median (23 rolls, drag 0.08 / 1.50 pp/yr)
 - **IH**: no open-to-open gap is printed because the other leg could not be priced (no ETF is mapped to this index, so there is no other leg to price); that is a missing price, not a zero gap
 - **IC leg priced, with the level change disclosed**: 1 share conversion(s) removed at the open (2015-04-15 x3.486); the level change is not a return
@@ -87,8 +87,8 @@ Margin is not the capital: a book that cannot fund its own drawdown is not holdi
 
 | product | margin 10% | margin 12% | margin 15% |
 |---|---|---|---|
-| IC | 56.61% on capital, DD 36.06% | 50.19% on capital, DD 31.97% | 42.90% on capital, DD 27.32% |
-| IF | 22.15% on capital, DD 39.57% | 19.76% on capital, DD 35.31% | 17.01% on capital, DD 30.39% |
+| IC | 56.14% on capital, DD 36.06% | 49.78% on capital, DD 31.97% | 42.54% on capital, DD 27.32% |
+| IF | 21.88% on capital, DD 39.57% | 19.52% on capital, DD 35.31% | 16.80% on capital, DD 30.39% |
 | IM | 67.95% on capital, DD 33.54% | 59.98% on capital, DD 29.61% | 51.00% on capital, DD 25.18% |
 | IH | 14.13% on capital, DD 42.61% | 12.68% on capital, DD 38.22% | 10.98% on capital, DD 33.11% |
 
@@ -98,8 +98,8 @@ The table above buffers the margin with the drawdown this window produced. That 
 
 | product | index worst DD % | margin 10% | margin 12% | margin 15% |
 |---|---|---|---|---|
-| IC | 72.42 | 10.74% on capital, DD 87.87% | 10.49% on capital, DD 85.78% | 10.13% on capital, DD 82.84% |
-| IF | 72.30 | 4.45% on capital, DD 87.85% | 4.35% on capital, DD 85.77% | 4.20% on capital, DD 82.82% |
+| IC | 72.42 | 10.65% on capital, DD 87.87% | 10.40% on capital, DD 85.78% | 10.04% on capital, DD 82.84% |
+| IF | 72.30 | 4.40% on capital, DD 87.85% | 4.29% on capital, DD 85.77% | 4.15% on capital, DD 82.82% |
 | IM | 72.35 | 12.41% on capital, DD 87.86% | 12.12% on capital, DD 85.77% | 11.71% on capital, DD 82.83% |
 | IH | 72.41 | 2.99% on capital, DD 87.86% | 2.92% on capital, DD 85.78% | 2.82% on capital, DD 82.84% |
 
@@ -113,19 +113,19 @@ The four holes sit within 0.11 pp of each other (72.30 to 72.42): these indices 
 
 | lam | leverage | ann % | vol % | Sharpe | max DD % |
 |---|---|---|---|---|---|
-| 0.00 | x0.97 | 11.12 | 10.00 | 1.112 | -9.90 |
-| 0.10 | x1.08 | 12.06 | 10.00 | 1.206 | -9.79 |
-| 0.20 | x1.21 | 13.15 | 10.00 | 1.315 | -9.59 |
-| 0.30 | x1.36 | 14.41 | 10.00 | 1.441 | -9.27 |
+| 0.00 | x0.97 | 11.13 | 10.00 | 1.113 | -9.91 |
+| 0.10 | x1.08 | 12.05 | 10.00 | 1.205 | -9.79 |
+| 0.20 | x1.21 | 13.13 | 10.00 | 1.313 | -9.60 |
+| 0.30 | x1.36 | 14.38 | 10.00 | 1.438 | -9.27 |
 
 **IF**
 
 | lam | leverage | ann % | vol % | Sharpe | max DD % |
 |---|---|---|---|---|---|
-| 0.00 | x0.97 | 11.12 | 10.00 | 1.112 | -9.90 |
+| 0.00 | x0.97 | 11.13 | 10.00 | 1.113 | -9.91 |
 | 0.10 | x1.07 | 11.52 | 10.00 | 1.152 | -9.79 |
-| 0.20 | x1.20 | 11.97 | 10.00 | 1.197 | -9.62 |
-| 0.30 | x1.35 | 12.48 | 10.00 | 1.248 | -9.36 |
+| 0.20 | x1.20 | 11.96 | 10.00 | 1.196 | -9.62 |
+| 0.30 | x1.35 | 12.46 | 10.00 | 1.246 | -9.36 |
 
 **IM**
 

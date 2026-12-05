@@ -9,8 +9,8 @@ which contract, how many lots, or when it rolls. This sheet answers only that.
 
 | product | judgement | contract | close | OI share | notional/lot | margin/lot |
 |---|---|---|---|---|---|---|
-| IC | SLEEVE_CANDIDATE | IC2612 | 6570.0 | 100.00% | 1314000 | 157680 |
-| IF | REFUSE | IF2612 | 4035.8 | 100.00% | 1210740 | 145289 |
+| IC | SLEEVE_CANDIDATE | IC2612 | 6358.0 | 100.00% | 1271600 | 152592 |
+| IF | REFUSE | IF2612 | 3968.8 | 100.00% | 1190640 | 142877 |
 | IM | SLEEVE_CANDIDATE | IM2612 | 6026.2 | 100.00% | 1205240 | 144629 |
 | IH | REFUSE | IH2612 | 2799.4 | 100.00% | 839820 | 100778 |
 
@@ -47,8 +47,8 @@ committed, and the answer depends on which fall you prepare for.
 
 | product | carry on notional | capital/lot for sample DD | return on it | capital/lot for index worst | return on it |
 |---|---|---|---|---|---|
-| IC | 8.85% | 173289 | 67.13% | 980555 | 11.86% |
-| IF | 3.67% | 169807 | 26.13% | 902240 | 4.92% |
+| IC | 8.78% | 167697 | 66.58% | 948914 | 11.77% |
+| IF | 3.62% | 166988 | 25.82% | 887261 | 4.86% |
 | IM | 10.22% | 152381 | 80.87% | 898640 | 13.71% |
 | IH | 2.46% | 124554 | 16.61% | 626619 | 3.30% |
 
@@ -59,8 +59,8 @@ The sample column prepares for the hole this window produced (5.64% for IC); the
 Read against the adopted book on the same source face (n=1676 bars, 10.32% vol, Sharpe 1.113, max drawdown -10.21%):
 
 - the book compounds **11.57%/yr** and its worst drawdown is **-10.21%**;
-- **IC** pays **11.86%/yr** on the capital that funds its index worst (980555), and that capital is the size of a 72.42% fall.
-- **IF** pays **4.92%/yr** on the capital that funds its index worst (902240), and that capital is the size of a 72.30% fall.
+- **IC** pays **11.77%/yr** on the capital that funds its index worst (948914), and that capital is the size of a 72.42% fall.
+- **IF** pays **4.86%/yr** on the capital that funds its index worst (887261), and that capital is the size of a 72.30% fall.
 - **IM** pays **13.71%/yr** on the capital that funds its index worst (898640), and that capital is the size of a 72.35% fall.
 - **IH** pays **3.30%/yr** on the capital that funds its index worst (626619), and that capital is the size of a 72.41% fall.
 
@@ -74,8 +74,8 @@ So the money question has one answer on this face: the best sleeve is
 
 | product | index worst DD on record | fall that calls the own-DD count | with +2pp maintenance | fall that calls the surviving count |
 |---|---|---|---|---|
-| IC | 72.42% | 4 lots → 12.0% | 10.0% | 1 lots → 74.0% |
-| IF | 72.30% | 4 lots → 13.8% | 11.8% | 1 lots → 81.1% |
+| IC | 72.42% | 4 lots → 12.7% | 10.7% | 1 lots → 76.8% |
+| IF | 72.30% | 4 lots → 14.1% | 12.2% | 1 lots → 82.6% |
 | IM | 72.35% | 4 lots → 13.8% | 11.9% | 1 lots → 81.5% |
 | IH | 72.41% | 6 lots → 12.9% | 10.9% | 1 lots → >100% |
 
@@ -92,8 +92,8 @@ with m = 8% maintenance (an assumption, printed with the rest) and V = lots x no
 Counts this table would call **inside the record**, i.e. the own-drawdown
 count is not a position a broker lets you keep:
 
-- **IC** — 4 lots are called after a 12.0% fall; the index has fallen 72.4% before.
-- **IF** — 4 lots are called after a 13.8% fall; the index has fallen 72.3% before.
+- **IC** — 4 lots are called after a 12.7% fall; the index has fallen 72.4% before.
+- **IF** — 4 lots are called after a 14.1% fall; the index has fallen 72.3% before.
 - **IM** — 4 lots are called after a 13.8% fall; the index has fallen 72.3% before.
 - **IH** — 6 lots are called after a 12.9% fall; the index has fallen 72.4% before.
 
@@ -110,16 +110,16 @@ here, and the repo rate on that cash is another host's panel.
 
 | product | capital | cash lots | cash earns /yr | cash occupancy | margin lots | margin earns /yr |
 |---|---|---|---|---|---|---|
-| IC | 300000 | 0 | 0 | 0.0% | 1 | 116328 |
-| IC | 1000000 | 0 | 0 | 0.0% | 6 | 697971 |
-| IC | 3000000 | 2 | 232657 | 87.6% | 19 | 2210240 |
-| IC | 10000000 | 7 | 814299 | 92.0% | 63 | 7328690 |
-| IC | 50000000 | 38 | 4420480 | 99.9% | 317 | 36876109 |
-| IF | 300000 | 0 | 0 | 0.0% | 2 | 88747 |
-| IF | 1000000 | 0 | 0 | 0.0% | 6 | 266242 |
-| IF | 3000000 | 2 | 88747 | 80.7% | 20 | 887472 |
-| IF | 10000000 | 8 | 354989 | 96.9% | 68 | 3017406 |
-| IF | 50000000 | 41 | 1819318 | 99.3% | 344 | 15264526 |
+| IC | 300000 | 0 | 0 | 0.0% | 1 | 111646 |
+| IC | 1000000 | 0 | 0 | 0.0% | 6 | 669879 |
+| IC | 3000000 | 2 | 223293 | 84.8% | 19 | 2121283 |
+| IC | 10000000 | 7 | 781525 | 89.0% | 65 | 7257021 |
+| IC | 50000000 | 39 | 4354213 | 99.2% | 327 | 36508399 |
+| IF | 300000 | 0 | 0 | 0.0% | 2 | 86226 |
+| IF | 1000000 | 0 | 0 | 0.0% | 6 | 258678 |
+| IF | 3000000 | 2 | 86226 | 79.4% | 20 | 862261 |
+| IF | 10000000 | 8 | 344905 | 95.3% | 69 | 2974802 |
+| IF | 50000000 | 41 | 1767636 | 97.6% | 349 | 15046463 |
 | IM | 300000 | 0 | 0 | 0.0% | 2 | 246447 |
 | IM | 1000000 | 0 | 0 | 0.0% | 6 | 739342 |
 | IM | 3000000 | 2 | 246447 | 80.3% | 20 | 2464475 |
@@ -139,8 +139,8 @@ holder would be looking at -- the row that has a call distance attached.
 
 | product | last roll | td since | median interval | next roll ~td | gap after roll cost (floor / median) |
 |---|---|---|---|---|---|
-| IC | 2026-09-14 (IC2609→IC2612) | 52 | 20.5 td (n=62) | -32 | +9.04 / +6.75 pp |
-| IF | 2026-09-11 (IF2609→IF2612) | 53 | 19.0 td (n=73) | -34 | +2.40 / +0.72 pp |
+| IC | 2026-09-14 (IC2609→IC2612) | 53 | 20.5 td (n=62) | -32 | +9.12 / +6.83 pp |
+| IF | 2026-09-11 (IF2609→IF2612) | 54 | 19.0 td (n=73) | -35 | +2.40 / +0.71 pp |
 | IM | 2026-09-14 (IM2609→IM2612) | 53 | 59.0 td (n=22) | +6 | +9.31 / +7.90 pp |
 | IH | 2026-09-14 (IH2609→IH2612) | 53 | 17.0 td (n=88) | -36 | ? / ? pp |
 
@@ -150,7 +150,7 @@ also eating market days near expiry. A negative number means the central
 interval has already elapsed -- read it against who is actually holding the book:
 
 - **IC** is 32 td past its median interval, and the incumbent still holds 100.00% of the product's open interest (median over 62 switches, IQR [11.0, 58.0] td): the series is irregular, so this is not a deadline.
-- **IF** is 34 td past its median interval, and the incumbent still holds 100.00% of the product's open interest (median over 73 switches, IQR [9.0, 42.0] td): the series is irregular, so this is not a deadline.
+- **IF** is 35 td past its median interval, and the incumbent still holds 100.00% of the product's open interest (median over 73 switches, IQR [9.0, 42.0] td): the series is irregular, so this is not a deadline.
 - **IH** is 36 td past its median interval, and the incumbent still holds 100.00% of the product's open interest (median over 88 switches, IQR [5.0, 26.0] td): the series is irregular, so this is not a deadline.
 
 A missing gap is refused, not zero:
@@ -171,6 +171,6 @@ The call distance is arithmetic on those assumptions, not a record: this host ha
 
 What the source face says, copied verbatim so it cannot drift here:
 
-- **IC** — carry 12.06% at target risk, corr -0.041, blend Sharpe +0.329
+- **IC** — carry 11.96% at target risk, corr -0.041, blend Sharpe +0.325
 - **IM** — carry 12.02% at target risk, corr -0.063, blend Sharpe +0.388
 

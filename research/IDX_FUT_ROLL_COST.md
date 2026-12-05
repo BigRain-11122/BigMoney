@@ -4,13 +4,13 @@ The roll book switches both legs at the same close, so the seam itself is free b
 
 This page measures it from the only tape the repo has: each contract's own daily high and low. Corwin-Schultz (2012) effective spread from daily high/low, 20-day rolling median, one-bar lag; imported from etf_book_cost_tape.cs_spread. Per roll the cost is half the incumbent's spread plus half the successor's plus the fee, priced at the roll date with the estimator's own one-bar lag.
 
-Evidence cutoff: `2026-12-04`  ·  generated 2026-12-06T02:47:33
+Evidence cutoff: `2026-12-04`  ·  generated 2026-12-06T07:10:23
 
 ## §一 The measured cost of one roll (bp, per product)
 
 | product | rolls | rolls/yr | p25 | **median** | mean | p75 | max | rolls at or under 1.5bp | unpriced |
 |---|---|---|---|---|---|---|---|---|---|
-| IF | 74 | 9.17 | 9.77 | **19.843** | 20.49 | 30.272 | 74.252 | 13.5% | 6 |
+| IF | 74 | 9.16 | 9.77 | **19.843** | 20.49 | 30.272 | 74.252 | 13.5% | 6 |
 | IC | 63 | 7.8 | 17.66 | **30.792** | 32.16 | 44.554 | 83.529 | 7.9% | 6 |
 | IH | 89 | 11.02 | 7.076 | **21.071** | 22.175 | 32.284 | 70.121 | 16.9% | 6 |
 | IM | 23 | 5.3 | 11.342 | **28.232** | 31.441 | 43.59 | 100.46 | 4.3% | 0 |
@@ -21,8 +21,8 @@ The last two columns are the honesty of the estimate. `at or under 1.5bp` is the
 
 | product | discount gross | breakeven bp/roll | net @1.5bp (published) | net @measured median | net @measured p75 |
 |---|---|---|---|---|---|
-| IF | **3.665** | 7.26 | 3.53 | **1.84** | 0.89 |
-| IC | **8.853** | 75.01 | 8.74 | **6.45** | 5.38 |
+| IF | **3.621** | 6.78 | 3.48 | **1.80** | 0.85 |
+| IC | **8.78** | 74.11 | 8.66 | **6.38** | 5.30 |
 | IH | **2.463** | 0.0 | 2.30 | **0.14** | -1.09 |
 | IM | **10.224** | 136.33 | 10.14 | **8.73** | 7.91 |
 

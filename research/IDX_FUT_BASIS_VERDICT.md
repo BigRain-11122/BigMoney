@@ -105,7 +105,7 @@
 | IH | 4.13% | 5.23% | 2.42% | 22.8% | 0.43× | +1.11 | 0.21 → 0.76 | WAIT（缺 无） |
 | IM | 3.79% | 1.95% | 1.85% | 27.8% | 0.30× | -1.84 | 0.24 → 0.02 | HOLD-ALWAYS（缺 W1/W2/W3） |
 
-**遮罩口径（r1694）**：上表三条臂按**已发布尺寸式遮罩**（single-leg basis step > 8x the median step and > 0.5%）定价；同一批面板按日历锚定遮罩重跑，B−A（等待臂减一直持有，pp/年）是 IC -0.17→-2.14、IF +1.16→-0.27、IH +1.18→+0.25、IM -2.09→-3.02 —— 等待臂的边际在完整遮罩下普遍变差，HOLD-ALWAYS 不受影响。
+**遮罩口径（r1694）**：上表三条臂按**已发布尺寸式遮罩**（single-leg basis step > 8x the median step and > 0.5%）定价；同一批面板按日历锚定遮罩重跑，B−A（等待臂减一直持有，pp/年）是 IC -0.05→-2.02、IF +1.23→-0.19、IH +1.20→+0.27、IM -1.76→-2.68 —— 等待臂的边际在完整遮罩下普遍变差，HOLD-ALWAYS 不受影响。
 
 **总判词：HOLD-ALWAYS。** no 2-of-4 -- waiting for the wide discount costs more drift than the prepayment it collects; hold the average instead
 

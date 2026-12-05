@@ -3,7 +3,7 @@
   "moneyflow",
   "sina_mf"
  ],
- "generated": "2026-12-06T02:48:41",
+ "generated": "2026-12-06T07:11:24",
  "host": "bm-c",
  "lanes": [
   {
@@ -259,20 +259,13 @@
    "face": "results/repo_update_status.json",
    "host": "bm-c",
    "lane": "repo",
-   "names": {
-    "kind": "list",
-    "n": 11,
-    "path": "/terms_planned"
-   },
-   "names_cover_claims": [
-    "terms"
-   ],
+   "names": null,
    "owner": "bm-a",
    "panel": "data/repo_daily",
    "panel_files_here": 11,
    "tracked": true,
-   "verdict": "NAMES_IN_FACE",
-   "why": "the receipt lists 11 members at /terms_planned and that count is one of its own claims (terms), so the quoted number can be read member by member"
+   "verdict": "COUNT_CHECKED_TRACKED",
+   "why": "terms=11 equals the 11 files in the tracked panel -- re-countable by name on any machine"
   },
   {
    "claim_fields": [],
@@ -348,10 +341,10 @@
  "law": "a receipt that says HOW MANY and never WHICH cannot be checked by identity; equal counts also describe a different set",
  "verdict_counts": {
   "COUNT_CHECKED_LOCAL": 1,
-  "COUNT_CHECKED_TRACKED": 1,
+  "COUNT_CHECKED_TRACKED": 2,
   "COUNT_DISAGREES": 1,
   "COUNT_RECONCILED": 1,
-  "NAMES_IN_FACE": 2,
+  "NAMES_IN_FACE": 1,
   "NAMES_PARTIAL": 2,
   "NO_COVERAGE_CLAIM": 2,
   "NO_MEMBER_LAYOUT": 2

@@ -4,7 +4,7 @@
    "admissible_lots": 0,
    "budget_cny_at_target": 80000.0,
    "capital_cny": 1000000.0,
-   "capital_gap_to_first_lot_cny": 184078.25,
+   "capital_gap_to_first_lot_cny": 187223.0,
    "capital_rungs": [
     {
      "capital_cny": 1000000.0,
@@ -12,24 +12,24 @@
      "lots": 0
     },
     {
-     "capital_cny": 1184078.25,
-     "capital_multiple_of_book": 1.1841,
+     "capital_cny": 1187223.0,
+     "capital_multiple_of_book": 1.1872,
      "lots": 1
     },
     {
-     "capital_cny": 2368156.5,
-     "capital_multiple_of_book": 2.3682,
+     "capital_cny": 2374446.0,
+     "capital_multiple_of_book": 2.3744,
      "lots": 2
     }
    ],
-   "capital_the_ticket_needs_cny": 4736313.0,
-   "first_executable_capital_cny": 1184078.25,
-   "lots_float": 0.8445,
-   "per_lot_vol_cny_hedged": 94726.26,
+   "capital_the_ticket_needs_cny": 4748892.0,
+   "first_executable_capital_cny": 1187223.0,
+   "lots_float": 0.8423,
+   "per_lot_vol_cny_hedged": 94977.84,
    "roads": {
     "A_keep_target_raise_capital": {
      "adopted": true,
-     "capital_for_one_lot_cny": 1184078.25,
+     "capital_for_one_lot_cny": 1187223.0,
      "lots_at_book_capital": 0,
      "target_pct": 8.0
     },
@@ -37,7 +37,7 @@
      "adopted": false,
      "capital_cny": 1000000.0,
      "lots_at_that_target": 1,
-     "target_for_one_lot_pct": 9.4726
+     "target_for_one_lot_pct": 9.4978
     },
     "C_keep_both_no_trade": {
      "adopted": false,
@@ -51,7 +51,7 @@
    "ticket": {
     "conformance": "OUT_OF_RULER",
     "lots": 4,
-    "multiple_of_budget": 4.7363
+    "multiple_of_budget": 4.7489
    },
    "verdict": "ONE_LOT_IS_NOT_A_SMALL_ALLOCATION"
   },
@@ -127,7 +127,7 @@
  },
  "arm_used_for_decision": "hedged",
  "evidence_cutoff": "2026-12-04",
- "generated": "2026-12-06T02:52:14+08:00",
+ "generated": "2026-12-06T07:12:59+08:00",
  "kind": "idx_fut_carry_sizing_spec",
  "rule": "lots = floor(target_pct/100 * capital / ann_vol_of_one_lot_hedged); one lot needs ann_vol_of_one_lot_hedged / (target_pct/100) CNY of capital",
  "source_face": "results/idx_fut_carry_capital_ladder.json",

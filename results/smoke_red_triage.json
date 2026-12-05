@@ -1,31 +1,17 @@
 {
- "source_ts": "2026-12-04T14:39:52",
- "legs": 837,
- "pass": 836,
- "fail": 1,
- "unverified": 0,
+ "source_ts": "2026-12-06T07:05:03",
+ "legs": 839,
+ "pass": 838,
+ "fail": 0,
+ "unverified": 1,
  "counts": {
   "EXCEPTION": 0,
   "SUBCHAIN_FAILED": 0,
   "CONTRADICTION": 0,
-  "STALE_OR_MISSING": 1,
+  "STALE_OR_MISSING": 0,
   "UNCLASSIFIED": 0
  },
- "rows": [
-  {
-   "leg": "product: etf_book_day_delta (published verdict still re-derives)",
-   "subject": "published verdict still re-derives",
-   "class": "STALE_OR_MISSING",
-   "empty_detail": false,
-   "detail": "exit=1 | check STALE: LIVE-BOOK-20261203.json moved since this face priced it (20261203:"
-  }
- ],
- "fix_order": [
-  {
-   "class": "STALE_OR_MISSING",
-   "leg": "product: etf_book_day_delta (published verdict still re-derives)",
-   "detail": "exit=1 | check STALE: LIVE-BOOK-20261203.json moved since this face priced it (20261203:"
-  }
- ],
+ "rows": [],
+ "fix_order": [],
  "legs_face": "logs/smoke_legs.json"
 }

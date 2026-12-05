@@ -1,6 +1,6 @@
 # the carry sleeve's sizing ruler: adopted, with the roads not taken still priced
 
-evidence cutoff: **2026-12-04** | source: `results/idx_fut_carry_capital_ladder.json` | decided 2026-11-17 in bm-c round 1779 | generated 2026-12-06T02:52:14+08:00
+evidence cutoff: **2026-12-04** | source: `results/idx_fut_carry_capital_ladder.json` | decided 2026-11-17 in bm-c round 1779 | generated 2026-12-06T07:12:59+08:00
 
 **Adopted: `A_keep_target_raise_capital`, target 8%, read as hard_cap_vol_le_target.**
 
@@ -16,20 +16,20 @@ What this decision does not change: the vol of the sleeve (no new measurement); 
 
 | capital | target | vol of 1 lot (hedged) | budget at target | lots the ruler allows |
 |---|---|---|---|---|
-| 1,000,000 CNY | 8% | 94,726 CNY | 80,000 CNY | **0** (0.8445) |
+| 1,000,000 CNY | 8% | 94,978 CNY | 80,000 CNY | **0** (0.8423) |
 
-**ONE_LOT_IS_NOT_A_SMALL_ALLOCATION.** One lot is 94,726 CNY of annual vol -- more than this book's 80,000 CNY budget, so the rule buys nothing here. The first executable rung is **1,184,078 CNY** (+184,078); holding the desk's 4 lots inside the target would take 4,736,313 CNY.
+**ONE_LOT_IS_NOT_A_SMALL_ALLOCATION.** One lot is 94,978 CNY of annual vol -- more than this book's 80,000 CNY budget, so the rule buys nothing here. The first executable rung is **1,187,223 CNY** (+187,223); holding the desk's 4 lots inside the target would take 4,748,892 CNY.
 
-- the desk's ticket: **4 lot(s)**, `OUT_OF_RULER` against this ruler, 4.7363x the budget
-- A keep 8%, raise the capital: 0 lot(s) now, 1 lot at 1,184,078 CNY -- **ADOPTED**
-- B keep 1,000,000 CNY, lower the target: 1 lot needs 9.4726% (that target buys 1 lot(s) here) -- not adopted
+- the desk's ticket: **4 lot(s)**, `OUT_OF_RULER` against this ruler, 4.7489x the budget
+- A keep 8%, raise the capital: 0 lot(s) now, 1 lot at 1,187,223 CNY -- **ADOPTED**
+- B keep 1,000,000 CNY, lower the target: 1 lot needs 9.4978% (that target buys 1 lot(s) here) -- not adopted
 - C keep both: 0 lot(s) -- not adopted (this is what A reads at today's capital, not a separate road)
 
 | capital rung | multiple of the book | lots |
 |---|---|---|
 | 1,000,000 | 1.0000x | 0 |
-| 1,184,078 | 1.1841x | 1 |
-| 2,368,156 | 2.3682x | 2 |
+| 1,187,223 | 1.1872x | 1 |
+| 2,374,446 | 2.3744x | 2 |
 
 ## IM
 
