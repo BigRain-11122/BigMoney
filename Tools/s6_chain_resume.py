@@ -130,6 +130,17 @@ def analyse(events, legs, round_no, now=None, stale_min=STALE_AFTER_MIN, lock_ow
               "problems": [], "notes": [], "seconds_paid": 0.0, "last_leg_ts": None,
               "minutes_since_last_leg": None, "last_leg_pid": None,
               "last_leg_runner": None}
+    # r2499: `done` is keyed by leg NAME, so a repeated name makes the second placement
+    # unreachable while its position still counts as finished. The table now forbids it
+    # (s6_chain_bmc selftest), and the reader says so too rather than report COMPLETE
+    # over a leg that never ran.
+    _seen, _dups = set(), []
+    for _n in legs_names:
+        if _n in _seen and _n not in _dups:
+            _dups.append(_n)
+        _seen.add(_n)
+    if _dups:
+        result["problems"].append({"problem": "DUPLICATE_LEG_NAMES", "legs": _dups})
     if round_no is None:
         result["problems"].append({"problem": "NO_FULL_CHAIN_START"})
         return result
@@ -704,6 +715,27 @@ def selftest():
     r = analyse(ev, legs, "7", now=now)
     check("rows of another round are not merged in",
           r["pending"] == ["b", "c", "d", "e"], str(r["pending"]))
+
+    # 12b r2499: a table that names two legs alike cannot be walked to completion. The
+    # journal row says which leg ran, not which position, so the second placement never
+    # gets its own turn and its position still counts -- the only way a reader learns
+    # that is if the reader says it. (The table itself now forbids it; this is the
+    # second, independent guard, and it is exercised on the exact shape that failed.)
+    dup_legs = [("a", ["python", "x"]), ("b", ["python", "x"]), ("b", ["python", "x"]),
+                ("c", ["python", "x"])]
+    ev = [start(n=4), done("a", 1), done("b", 2), done("c", 3),
+          _ev(event="chain_done", round="7", n_legs=4, ts=now.isoformat(timespec="seconds"))]
+    r = analyse(ev, dup_legs, "7", now=now)
+    check("a leg name used twice is named DUPLICATE_LEG_NAMES, not read as finished",
+          any(p["problem"] == "DUPLICATE_LEG_NAMES" for p in r["problems"]),
+          json.dumps({"problems": r["problems"], "verdict": r["verdict"]})[:220])
+    # the control: the same journal against a table with no repeat raises no such flag
+    ev_ok = [_ev(event="chain_start", round="7", only=None, n_legs=4), done("a", 1),
+             done("b", 2), done("c", 3)]
+    r_ok = analyse(ev_ok, [("a", ["x"]), ("b", ["x"]), ("c", ["x"]), ("d", ["x"])], "7", now=now)
+    check("the same journal against a unique table raises no DUPLICATE_LEG_NAMES",
+          not any(p["problem"] == "DUPLICATE_LEG_NAMES" for p in r_ok["problems"]),
+          json.dumps(r_ok["problems"])[:200])
 
     # 13 planning: measured mean drives the slice count, never the declared budget
     plan = estimate_tail(["a"] * 10, ["x"] * 40, 480, lambda n: 900, seconds_paid=600.0)

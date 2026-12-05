@@ -1791,7 +1791,13 @@ LEGS = [
     # disk-only (~2s, no network, no engine) and its cutoff is the newest bar of the panels it
     # scans, so re-running it is exactly what keeps the section on the page's own day. It sits
     # BEFORE the page leg because the page prints this section (r1781: writer before reader).
-    ("lane_roster_disk_audit",
+    # r2499: this copy exists only for the ORDER, so it needs its own name. The resumable
+    # runner keys `done` by leg NAME, so a second entry wearing the first one's name
+    # finished (and counted toward "473/473") without ever executing -- the r2441 promise
+    # ("re-run the roster audit right before the page that quotes it") was unreachable in
+    # the only mode this machine runs. Two legs may never share a name; selftest leg
+    # "every leg name is unique" fails if one is added again.
+    ("lane_roster_disk_audit_pre_page",
      ["python", "scripts/lane_roster_disk_audit.py", "run"]),
     ("etf_book_ceo_page", ["python", "scripts/etf_book_ceo_page.py", "run"]),
     # r1834: the overnight-diff face priced the two most recent day pages, and the page above
@@ -3629,6 +3635,14 @@ def selftest():
            all(len(t) in (2, 3) and isinstance(t[0], str) and isinstance(t[1], list)
                and (len(t) == 2 or isinstance(t[2], list)) for t in LEGS),
            "bad=%r" % ([t[0] for t in LEGS if not (len(t) in (2, 3) and isinstance(t[1], list))],))
+    # r2499: a leg name is a primary key, not a label. The resumable runner collects
+    # `done` by name and reports COMPLETE on covered positions, so a repeated name both
+    # never runs in its later slot (no done-entry can be withheld from it once the first
+    # one finished) and still counts as finished. `lane_roster_disk_audit` sat twice in
+    # this table from r2441 to r2498 with the second copy unreachable. Two legs may share
+    # a command; they may not share a name.
+    _dups = sorted({n for n in (t[0] for t in LEGS) if [t[0] for t in LEGS].count(n) > 1})
+    _check("every leg name is unique (n=%d)" % len(LEGS), not _dups, "duplicated=%r" % (_dups,))
     # r1640: the count goes in the sentence. "the six" stayed in the name after the seventh
     # was added, so the leg's own label was the one thing on the row a reader could not
     # check against the table (r1234/r1292 class: a name that quotes a number must be the
