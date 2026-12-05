@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-06 03:53:46",
+ "ts": "2026-12-06 07:39:38",
  "evidence_cutoff": "2026-12-04",
  "feed_status": {
   "ticket_bar": "2026-12-04",
@@ -56,7 +56,10 @@
     "faces": [
      "baseline",
      "buffer_k02",
-     "buffer_k05"
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40"
     ],
     "last": "2026-12-04",
     "bars": 5295,
@@ -67,9 +70,6 @@
     "digest": "0da5db6fb52db845",
     "faces": [
      "buffer_k05_cost20",
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
      "cost0",
      "cost05",
      "cost20",
@@ -84,13 +84,13 @@
   "priced_same_panel": false,
   "comparable": [
    "buffer_k02",
-   "buffer_k05"
+   "buffer_k05",
+   "buffer_k10",
+   "buffer_k20",
+   "buffer_k40"
   ],
   "withheld": [
    "buffer_k05_cost20",
-   "buffer_k10",
-   "buffer_k20",
-   "buffer_k40",
    "cost0",
    "cost05",
    "cost20",
@@ -100,9 +100,6 @@
    "readable": false,
    "withheld": [
     "buffer_k05_cost20",
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40",
     "cost0",
     "cost05",
     "cost20",
@@ -129,20 +126,20 @@
     },
     {
      "arm": "buffer_k10",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)"
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
@@ -186,8 +183,8 @@
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "2 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 5,
+   "detail": "2 of 6 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "n_reject": 6,
    "n_reject_standing": 2,
    "standing": [
     "buffer_k05_cost20",
@@ -197,6 +194,7 @@
     "buffer_k02",
     "buffer_k05",
     "buffer_k10",
+    "buffer_k20",
     "cost0",
     "cost05",
     "cost20"
@@ -204,6 +202,7 @@
    "overstated": [
     "buffer_k05",
     "buffer_k10",
+    "buffer_k20",
     "cost20"
    ],
    "understated": [
@@ -242,17 +241,17 @@
     },
     {
      "arm": "buffer_k20",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 8
+     "cells_positive": 9
     },
     {
      "arm": "buffer_k40",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 10
+     "cells_positive": 9
     },
     {
      "arm": "cost0",
@@ -299,9 +298,6 @@
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
      "cost0",
      "cost05",
      "cost20",
@@ -312,24 +308,24 @@
    },
    "detail": "the run itself left 2 panels across its own faces (0da5db6f, 88a32646)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-04T18:51:51+0800",
-   "elapsed_sec": 1001.5,
+   "generated": "2026-12-06T05:33:23+0800",
+   "elapsed_sec": 824.5,
    "rebuilt": [
-    "base",
-    "buffer_k02",
-    "buffer_k05"
+    "buffer_k10",
+    "buffer_k20",
+    "buffer_k40"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +1.037pp at k=0.30 (slope +3.673, intercept -0.065); the harvested arm's own 12 cells say +0.683pp (median); gap -0.354pp against tolerance 0.216pp = 3.0x the fit's largest in-sample residual (0.072pp, floored at 0.05); cell spread of the same arm: -0.765 .. +1.640pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
-   "verdict": "REFUTED",
+   "detail": "the fit says +0.419pp at k=0.30 (slope +1.110, intercept +0.086); the harvested arm's own 12 cells say +0.683pp (median); gap +0.264pp against tolerance 1.056pp = 3.0x the fit's largest in-sample residual (0.352pp, floored at 0.05); cell spread of the same arm: -0.765 .. +1.640pp (12 cells), i.e. the median is not the book; the line predicts a point it never saw, on the widest gap it spans -- the ",
+   "verdict": "HOLDS",
    "buffer_k": 0.3,
-   "predicted_pp": 1.037,
+   "predicted_pp": 0.419,
    "observed_pp": 0.683,
-   "gap_pp": -0.354,
-   "tolerance_pp": 0.216,
+   "gap_pp": 0.264,
+   "tolerance_pp": 1.056,
    "evidence_cutoff": "2026-10-29"
   }
  },
