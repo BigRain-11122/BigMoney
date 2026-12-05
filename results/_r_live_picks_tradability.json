@@ -1,0 +1,1777 @@
+{
+ "evidence_cutoff": "2026-12-04",
+ "source_face": "results/etf_nobond_vt.json",
+ "audit": "independent tradability + asset-class recheck of the live picks",
+ "method": {
+  "adv_window": 20,
+  "vol_window": 60,
+  "min_adv_cny": 20000000.0,
+  "class_rule": "median rolling 60d vol: <3% money, <8% bond, else equity (r2308)",
+  "flip_threshold": 0.35,
+  "split_rule": "reciprocal ratio within 2% of 2/3/4/5/8/10/20",
+  "imports_model_code": false
+ },
+ "n_picks": 5,
+ "n_certified": 5,
+ "picks": [
+  {
+   "symbol": "515300",
+   "first_bar": "2019-09-19",
+   "last_bar": "2026-12-04",
+   "last_close": 1.412,
+   "bars": 1747,
+   "adv20_cny": 160213275.8,
+   "book_at_5pct_adv_cny": 8010663.8,
+   "book_at_10pct_adv_cny": 16021327.6,
+   "max_abs_daily_ret": 0.1057,
+   "jumps": [],
+   "flip_like_days": 0,
+   "unexplained_jumps": [],
+   "median_60d_vol": 0.1301,
+   "class_by_vol": "equity",
+   "fails": [],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "symbol": "512040",
+   "first_bar": "2018-11-29",
+   "last_bar": "2026-12-04",
+   "last_close": 1.183,
+   "bars": 1944,
+   "adv20_cny": 215840195.0,
+   "book_at_5pct_adv_cny": 10792009.8,
+   "book_at_10pct_adv_cny": 21584019.5,
+   "max_abs_daily_ret": 0.6958,
+   "jumps": [
+    {
+     "date": "2023-10-11",
+     "prev_close": 1.857,
+     "close": 0.926,
+     "ratio": 0.4987,
+     "kind": "SPLIT",
+     "volume_x": 3.53
+    }
+   ],
+   "flip_like_days": 1,
+   "unexplained_jumps": [],
+   "median_60d_vol": 0.161,
+   "class_by_vol": "equity",
+   "fails": [],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "symbol": "513140",
+   "first_bar": "2023-01-12",
+   "last_bar": "2026-12-04",
+   "last_close": 1.627,
+   "bars": 943,
+   "adv20_cny": 50192639.1,
+   "book_at_5pct_adv_cny": 2509632.0,
+   "book_at_10pct_adv_cny": 5019263.9,
+   "max_abs_daily_ret": 0.105,
+   "jumps": [],
+   "flip_like_days": 0,
+   "unexplained_jumps": [],
+   "median_60d_vol": 0.1818,
+   "class_by_vol": "equity",
+   "fails": [],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "symbol": "159207",
+   "first_bar": "2025-04-09",
+   "last_bar": "2026-12-04",
+   "last_close": 1.198,
+   "bars": 404,
+   "adv20_cny": 144785025.0,
+   "book_at_5pct_adv_cny": 7239251.2,
+   "book_at_10pct_adv_cny": 14478502.5,
+   "max_abs_daily_ret": 0.049,
+   "jumps": [],
+   "flip_like_days": 0,
+   "unexplained_jumps": [],
+   "median_60d_vol": 0.1442,
+   "class_by_vol": "equity",
+   "fails": [],
+   "verdict": "CERTIFIED"
+  },
+  {
+   "symbol": "515020",
+   "first_bar": "2019-12-03",
+   "last_bar": "2026-12-04",
+   "last_close": 1.952,
+   "bars": 1699,
+   "adv20_cny": 182101140.2,
+   "book_at_5pct_adv_cny": 9105057.0,
+   "book_at_10pct_adv_cny": 18210114.0,
+   "max_abs_daily_ret": 0.0951,
+   "jumps": [],
+   "flip_like_days": 0,
+   "unexplained_jumps": [],
+   "median_60d_vol": 0.1577,
+   "class_by_vol": "equity",
+   "fails": [],
+   "verdict": "CERTIFIED"
+  }
+ ],
+ "binding_capacity_cny": 2509632.0,
+ "binding_symbol": "513140",
+ "capacity_rule": "equal weight, each name <= 5% of its own 20d ADV; book size = 5 x the thinnest name",
+ "panel_jumps": {
+  "files_scanned": 1725,
+  "jump_threshold": 0.35,
+  "n_jumps": 190,
+  "n_split": 84,
+  "n_unexplained": 102,
+  "n_flip_scale": 4,
+  "n_unexplained_in_gated_universe": 83,
+  "symbols_with_split": 83,
+  "splits": [
+   {
+    "symbol": "159995",
+    "date": "2026-07-07",
+    "ratio": 0.4988,
+    "kind": "SPLIT",
+    "volume_x": 0.85
+   },
+   {
+    "symbol": "510310",
+    "date": "2024-09-23",
+    "ratio": 2.0094,
+    "kind": "SPLIT",
+    "volume_x": 0.15
+   },
+   {
+    "symbol": "512000",
+    "date": "2025-08-04",
+    "ratio": 0.5026,
+    "kind": "SPLIT",
+    "volume_x": 0.5
+   },
+   {
+    "symbol": "512480",
+    "date": "2026-07-03",
+    "ratio": 0.493,
+    "kind": "SPLIT",
+    "volume_x": 0.7
+   },
+   {
+    "symbol": "512710",
+    "date": "2021-03-22",
+    "ratio": 0.5037,
+    "kind": "SPLIT",
+    "volume_x": 0.53
+   },
+   {
+    "symbol": "512800",
+    "date": "2025-07-07",
+    "ratio": 0.5031,
+    "kind": "SPLIT",
+    "volume_x": 0.69
+   },
+   {
+    "symbol": "513500",
+    "date": "2022-03-30",
+    "ratio": 0.5082,
+    "kind": "SPLIT",
+    "volume_x": 0.27
+   },
+   {
+    "symbol": "515000",
+    "date": "2025-09-08",
+    "ratio": 0.4948,
+    "kind": "SPLIT",
+    "volume_x": 0.55
+   },
+   {
+    "symbol": "515220",
+    "date": "2024-04-12",
+    "ratio": 0.4966,
+    "kind": "SPLIT",
+    "volume_x": 0.67
+   },
+   {
+    "symbol": "sh510030",
+    "date": "2021-06-21",
+    "ratio": 0.1233,
+    "kind": "SPLIT",
+    "volume_x": 1.79
+   },
+   {
+    "symbol": "sh510100",
+    "date": "2025-03-10",
+    "ratio": 2.0,
+    "kind": "SPLIT",
+    "volume_x": 2.15
+   },
+   {
+    "symbol": "sh510210",
+    "date": "2021-01-25",
+    "ratio": 0.2004,
+    "kind": "SPLIT",
+    "volume_x": 0.86
+   },
+   {
+    "symbol": "sh510310",
+    "date": "2024-09-23",
+    "ratio": 2.0094,
+    "kind": "SPLIT",
+    "volume_x": 0.15
+   },
+   {
+    "symbol": "sh510580",
+    "date": "2021-07-19",
+    "ratio": 0.0995,
+    "kind": "SPLIT",
+    "volume_x": 0.76
+   },
+   {
+    "symbol": "sh510580",
+    "date": "2024-09-02",
+    "ratio": 3.9549,
+    "kind": "SPLIT",
+    "volume_x": 0.97
+   },
+   {
+    "symbol": "sh510630",
+    "date": "2021-04-26",
+    "ratio": 0.2477,
+    "kind": "SPLIT",
+    "volume_x": 1.29
+   },
+   {
+    "symbol": "sh511220",
+    "date": "2023-01-16",
+    "ratio": 0.0993,
+    "kind": "SPLIT",
+    "volume_x": 16.37
+   },
+   {
+    "symbol": "sh512000",
+    "date": "2025-08-04",
+    "ratio": 0.5026,
+    "kind": "SPLIT",
+    "volume_x": 0.5
+   },
+   {
+    "symbol": "sh512040",
+    "date": "2023-10-11",
+    "ratio": 0.4987,
+    "kind": "SPLIT",
+    "volume_x": 3.53
+   },
+   {
+    "symbol": "sh512070",
+    "date": "2021-09-13",
+    "ratio": 0.3378,
+    "kind": "SPLIT",
+    "volume_x": 0.77
+   },
+   {
+    "symbol": "sh512480",
+    "date": "2026-07-03",
+    "ratio": 0.493,
+    "kind": "SPLIT",
+    "volume_x": 0.7
+   },
+   {
+    "symbol": "sh512600",
+    "date": "2021-08-16",
+    "ratio": 0.2015,
+    "kind": "SPLIT",
+    "volume_x": 0.58
+   },
+   {
+    "symbol": "sh512710",
+    "date": "2021-03-22",
+    "ratio": 0.5037,
+    "kind": "SPLIT",
+    "volume_x": 0.53
+   },
+   {
+    "symbol": "sh512760",
+    "date": "2026-03-27",
+    "ratio": 0.5025,
+    "kind": "SPLIT",
+    "volume_x": 0.85
+   },
+   {
+    "symbol": "sh512800",
+    "date": "2025-07-07",
+    "ratio": 0.5031,
+    "kind": "SPLIT",
+    "volume_x": 0.69
+   },
+   {
+    "symbol": "sh512810",
+    "date": "2025-06-23",
+    "ratio": 0.5079,
+    "kind": "SPLIT",
+    "volume_x": 1.39
+   },
+   {
+    "symbol": "sh513380",
+    "date": "2025-03-12",
+    "ratio": 0.4916,
+    "kind": "SPLIT",
+    "volume_x": 0.46
+   },
+   {
+    "symbol": "sh513500",
+    "date": "2022-03-30",
+    "ratio": 0.5082,
+    "kind": "SPLIT",
+    "volume_x": 0.27
+   },
+   {
+    "symbol": "sh513660",
+    "date": "2026-04-21",
+    "ratio": 0.5016,
+    "kind": "SPLIT",
+    "volume_x": 0.63
+   },
+   {
+    "symbol": "sh513770",
+    "date": "2025-09-01",
+    "ratio": 0.5085,
+    "kind": "SPLIT",
+    "volume_x": 0.62
+   },
+   {
+    "symbol": "sh515000",
+    "date": "2025-09-08",
+    "ratio": 0.4948,
+    "kind": "SPLIT",
+    "volume_x": 0.55
+   },
+   {
+    "symbol": "sh515070",
+    "date": "2026-07-06",
+    "ratio": 0.4957,
+    "kind": "SPLIT",
+    "volume_x": 0.65
+   },
+   {
+    "symbol": "sh515220",
+    "date": "2024-04-12",
+    "ratio": 0.4966,
+    "kind": "SPLIT",
+    "volume_x": 0.67
+   },
+   {
+    "symbol": "sh515260",
+    "date": "2025-09-15",
+    "ratio": 0.5012,
+    "kind": "SPLIT",
+    "volume_x": 0.58
+   },
+   {
+    "symbol": "sh515980",
+    "date": "2025-09-30",
+    "ratio": 0.5033,
+    "kind": "SPLIT",
+    "volume_x": 1.34
+   },
+   {
+    "symbol": "sh516780",
+    "date": "2026-05-25",
+    "ratio": 0.5018,
+    "kind": "SPLIT",
+    "volume_x": 0.45
+   },
+   {
+    "symbol": "sh516800",
+    "date": "2025-09-08",
+    "ratio": 0.508,
+    "kind": "SPLIT",
+    "volume_x": 1.03
+   },
+   {
+    "symbol": "sh560660",
+    "date": "2026-04-27",
+    "ratio": 0.4966,
+    "kind": "SPLIT",
+    "volume_x": 0.6
+   },
+   {
+    "symbol": "sh561600",
+    "date": "2026-07-23",
+    "ratio": 0.4936,
+    "kind": "SPLIT",
+    "volume_x": 0.57
+   },
+   {
+    "symbol": "sh561980",
+    "date": "2026-06-26",
+    "ratio": 0.203,
+    "kind": "SPLIT",
+    "volume_x": 1.04
+   },
+   {
+    "symbol": "sh562000",
+    "date": "2025-11-10",
+    "ratio": 0.5,
+    "kind": "SPLIT",
+    "volume_x": 0.85
+   },
+   {
+    "symbol": "sh562030",
+    "date": "2025-09-15",
+    "ratio": 0.4996,
+    "kind": "SPLIT",
+    "volume_x": 0.38
+   },
+   {
+    "symbol": "sh562060",
+    "date": "2025-08-11",
+    "ratio": 0.5008,
+    "kind": "SPLIT",
+    "volume_x": 1.24
+   },
+   {
+    "symbol": "sh562080",
+    "date": "2025-11-10",
+    "ratio": 0.5058,
+    "kind": "SPLIT",
+    "volume_x": 1.03
+   },
+   {
+    "symbol": "sh562590",
+    "date": "2026-07-06",
+    "ratio": 0.3324,
+    "kind": "SPLIT",
+    "volume_x": 0.58
+   },
+   {
+    "symbol": "sh563500",
+    "date": "2025-10-20",
+    "ratio": 0.5025,
+    "kind": "SPLIT",
+    "volume_x": 0.66
+   },
+   {
+    "symbol": "sh588170",
+    "date": "2026-07-06",
+    "ratio": 0.3331,
+    "kind": "SPLIT",
+    "volume_x": 0.78
+   },
+   {
+    "symbol": "sh588790",
+    "date": "2025-03-19",
+    "ratio": 0.4927,
+    "kind": "SPLIT",
+    "volume_x": 0.95
+   },
+   {
+    "symbol": "sh588810",
+    "date": "2026-09-09",
+    "ratio": 0.4975,
+    "kind": "SPLIT",
+    "volume_x": 1.1
+   },
+   {
+    "symbol": "sh588860",
+    "date": "2025-10-27",
+    "ratio": 0.5027,
+    "kind": "SPLIT",
+    "volume_x": 1.3
+   },
+   {
+    "symbol": "sh588890",
+    "date": "2026-08-26",
+    "ratio": 0.3392,
+    "kind": "SPLIT",
+    "volume_x": 1.02
+   },
+   {
+    "symbol": "sh588920",
+    "date": "2026-08-10",
+    "ratio": 0.4996,
+    "kind": "SPLIT",
+    "volume_x": 0.79
+   },
+   {
+    "symbol": "sh589190",
+    "date": "2026-07-20",
+    "ratio": 0.4916,
+    "kind": "SPLIT",
+    "volume_x": 0.77
+   },
+   {
+    "symbol": "sh589210",
+    "date": "2026-07-20",
+    "ratio": 0.4936,
+    "kind": "SPLIT",
+    "volume_x": 0.71
+   },
+   {
+    "symbol": "sh589520",
+    "date": "2025-09-08",
+    "ratio": 0.5017,
+    "kind": "SPLIT",
+    "volume_x": 0.82
+   },
+   {
+    "symbol": "sz159220",
+    "date": "2025-11-10",
+    "ratio": 0.5056,
+    "kind": "SPLIT",
+    "volume_x": 0.97
+   },
+   {
+    "symbol": "sz159231",
+    "date": "2025-08-11",
+    "ratio": 0.5017,
+    "kind": "SPLIT",
+    "volume_x": 0.64
+   },
+   {
+    "symbol": "sz159246",
+    "date": "2026-02-13",
+    "ratio": 0.4905,
+    "kind": "SPLIT",
+    "volume_x": 0.58
+   },
+   {
+    "symbol": "sz159325",
+    "date": "2026-09-14",
+    "ratio": 0.4906,
+    "kind": "SPLIT",
+    "volume_x": 0.61
+   },
+   {
+    "symbol": "sz159363",
+    "date": "2025-07-21",
+    "ratio": 0.4987,
+    "kind": "SPLIT",
+    "volume_x": 0.47
+   },
+   {
+    "symbol": "sz159368",
+    "date": "2026-07-07",
+    "ratio": 0.4934,
+    "kind": "SPLIT",
+    "volume_x": 0.65
+   },
+   {
+    "symbol": "sz159527",
+    "date": "2026-07-22",
+    "ratio": 0.3354,
+    "kind": "SPLIT",
+    "volume_x": 1.4
+   },
+   {
+    "symbol": "sz159537",
+    "date": "2026-06-26",
+    "ratio": 0.4908,
+    "kind": "SPLIT",
+    "volume_x": 0.7
+   },
+   {
+    "symbol": "sz159546",
+    "date": "2026-06-10",
+    "ratio": 0.3281,
+    "kind": "SPLIT",
+    "volume_x": 0.64
+   },
+   {
+    "symbol": "sz159567",
+    "date": "2025-08-11",
+    "ratio": 0.5027,
+    "kind": "SPLIT",
+    "volume_x": 0.58
+   },
+   {
+    "symbol": "sz159596",
+    "date": "2025-10-20",
+    "ratio": 0.5012,
+    "kind": "SPLIT",
+    "volume_x": 0.7
+   },
+   {
+    "symbol": "sz159636",
+    "date": "2025-12-08",
+    "ratio": 0.4975,
+    "kind": "SPLIT",
+    "volume_x": 1.12
+   },
+   {
+    "symbol": "sz159663",
+    "date": "2026-07-07",
+    "ratio": 0.4921,
+    "kind": "SPLIT",
+    "volume_x": 0.81
+   },
+   {
+    "symbol": "sz159739",
+    "date": "2026-08-03",
+    "ratio": 0.5,
+    "kind": "SPLIT",
+    "volume_x": 0.65
+   },
+   {
+    "symbol": "sz159747",
+    "date": "2023-04-26",
+    "ratio": 2.0324,
+    "kind": "SPLIT",
+    "volume_x": 1.52
+   },
+   {
+    "symbol": "sz159801",
+    "date": "2023-08-31",
+    "ratio": 0.5066,
+    "kind": "SPLIT",
+    "volume_x": 0.52
+   },
+   {
+    "symbol": "sz159806",
+    "date": "2022-01-14",
+    "ratio": 0.3364,
+    "kind": "SPLIT",
+    "volume_x": 0.37
+   },
+   {
+    "symbol": "sz159807",
+    "date": "2021-06-21",
+    "ratio": 0.4997,
+    "kind": "SPLIT",
+    "volume_x": 1.09
+   },
+   {
+    "symbol": "sz159814",
+    "date": "2021-02-10",
+    "ratio": 0.5,
+    "kind": "SPLIT",
+    "volume_x": 2.35
+   },
+   {
+    "symbol": "sz159876",
+    "date": "2025-08-04",
+    "ratio": 0.5091,
+    "kind": "SPLIT",
+    "volume_x": 1.18
+   },
+   {
+    "symbol": "sz159880",
+    "date": "2026-08-03",
+    "ratio": 0.4972,
+    "kind": "SPLIT",
+    "volume_x": 0.81
+   },
+   {
+    "symbol": "sz159907",
+    "date": "2024-04-01",
+    "ratio": 0.5082,
+    "kind": "SPLIT",
+    "volume_x": 0.7
+   },
+   {
+    "symbol": "sz159925",
+    "date": "2024-01-29",
+    "ratio": 1.9661,
+    "kind": "SPLIT",
+    "volume_x": 0.73
+   },
+   {
+    "symbol": "sz159938",
+    "date": "2022-05-30",
+    "ratio": 0.502,
+    "kind": "SPLIT",
+    "volume_x": 0.84
+   },
+   {
+    "symbol": "sz159941",
+    "date": "2022-07-05",
+    "ratio": 0.2534,
+    "kind": "SPLIT",
+    "volume_x": 0.85
+   },
+   {
+    "symbol": "sz159971",
+    "date": "2025-12-02",
+    "ratio": 0.4965,
+    "kind": "SPLIT",
+    "volume_x": 0.47
+   },
+   {
+    "symbol": "sz159975",
+    "date": "2021-01-29",
+    "ratio": 0.0996,
+    "kind": "SPLIT",
+    "volume_x": 0.3
+   },
+   {
+    "symbol": "sz159977",
+    "date": "2025-09-15",
+    "ratio": 0.5064,
+    "kind": "SPLIT",
+    "volume_x": 2.46
+   },
+   {
+    "symbol": "sz159995",
+    "date": "2026-07-07",
+    "ratio": 0.4988,
+    "kind": "SPLIT",
+    "volume_x": 0.85
+   }
+  ],
+  "flip_scale": [
+   {
+    "symbol": "sh511030",
+    "date": "2021-01-11",
+    "ratio": 0.1003,
+    "kind": "FLIP_SCALE",
+    "volume_x": 0.07,
+    "paired_with": "2025-03-19"
+   },
+   {
+    "symbol": "sh511030",
+    "date": "2025-03-19",
+    "ratio": 10.0049,
+    "kind": "FLIP_SCALE",
+    "volume_x": 0.37,
+    "paired_with": "2021-01-11"
+   },
+   {
+    "symbol": "sz159901",
+    "date": "2010-11-22",
+    "ratio": 0.204,
+    "kind": "FLIP_SCALE",
+    "volume_x": 1.22,
+    "paired_with": "2014-09-01"
+   },
+   {
+    "symbol": "sz159901",
+    "date": "2014-09-01",
+    "ratio": 5.0972,
+    "kind": "FLIP_SCALE",
+    "volume_x": 1.2,
+    "paired_with": "2010-11-22"
+   }
+  ],
+  "unexplained": [
+   {
+    "symbol": "159901",
+    "date": "2021-04-12",
+    "ratio": 0.4897,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.37,
+    "adv20_cny": 378055343.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "159928",
+    "date": "2021-06-25",
+    "ratio": 0.2553,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.42,
+    "adv20_cny": 360735380.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "512010",
+    "date": "2021-06-28",
+    "ratio": 0.2608,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.86,
+    "adv20_cny": 309113090.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "512100",
+    "date": "2022-09-05",
+    "ratio": 2.7627,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.9,
+    "adv20_cny": 6627491611.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "512170",
+    "date": "2021-02-25",
+    "ratio": 0.319,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.06,
+    "adv20_cny": 346887859.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "512200",
+    "date": "2024-08-12",
+    "ratio": 2.7007,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.48,
+    "adv20_cny": 136565518.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "512480",
+    "date": "2021-03-29",
+    "ratio": 0.511,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.14,
+    "adv20_cny": 1214527299.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "512690",
+    "date": "2021-05-17",
+    "ratio": 0.52,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.21,
+    "adv20_cny": 482715284.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "513100",
+    "date": "2022-01-14",
+    "ratio": 0.1955,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.12,
+    "adv20_cny": 374908529.1,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "515050",
+    "date": "2026-05-13",
+    "ratio": 0.3471,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.97,
+    "adv20_cny": 767515946.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh510020",
+    "date": "2012-12-14",
+    "ratio": 10.4483,
+    "kind": "UNEXPLAINED",
+    "volume_x": 5.93,
+    "adv20_cny": 8181973.1,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh510150",
+    "date": "2021-05-31",
+    "ratio": 0.0835,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.47,
+    "adv20_cny": 17112914.1,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh510170",
+    "date": "2022-07-11",
+    "ratio": 0.2413,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.31,
+    "adv20_cny": 10619205.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh510180",
+    "date": "2009-05-21",
+    "ratio": 0.0977,
+    "kind": "UNEXPLAINED",
+    "volume_x": 3.29,
+    "adv20_cny": 69991727.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh510180",
+    "date": "2013-12-23",
+    "ratio": 3.8596,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.91,
+    "adv20_cny": 69991727.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh510230",
+    "date": "2020-08-17",
+    "ratio": 0.212,
+    "kind": "UNEXPLAINED",
+    "volume_x": 2.56,
+    "adv20_cny": 99384416.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh510500",
+    "date": "2015-04-15",
+    "ratio": 3.4855,
+    "kind": "UNEXPLAINED",
+    "volume_x": 2.49,
+    "adv20_cny": 5225401643.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512010",
+    "date": "2021-06-28",
+    "ratio": 0.2608,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.86,
+    "adv20_cny": 309113090.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512100",
+    "date": "2022-09-05",
+    "ratio": 2.7627,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.9,
+    "adv20_cny": 6627491611.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512120",
+    "date": "2022-03-28",
+    "ratio": 0.3198,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.19,
+    "adv20_cny": 10126436.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh512170",
+    "date": "2021-02-25",
+    "ratio": 0.319,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.06,
+    "adv20_cny": 346887859.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512200",
+    "date": "2024-08-12",
+    "ratio": 2.7007,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.48,
+    "adv20_cny": 136565518.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512220",
+    "date": "2026-11-06",
+    "ratio": 0.3172,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.48,
+    "adv20_cny": 12203438.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh512480",
+    "date": "2021-03-29",
+    "ratio": 0.511,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.14,
+    "adv20_cny": 1214527299.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512560",
+    "date": "2021-11-15",
+    "ratio": 0.5104,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.04,
+    "adv20_cny": 43298953.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512670",
+    "date": "2021-08-23",
+    "ratio": 0.5215,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.96,
+    "adv20_cny": 71814031.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512690",
+    "date": "2021-05-17",
+    "ratio": 0.52,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.21,
+    "adv20_cny": 482715284.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512760",
+    "date": "2020-09-10",
+    "ratio": 0.469,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.92,
+    "adv20_cny": 381462898.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512890",
+    "date": "2021-10-25",
+    "ratio": 0.4887,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.74,
+    "adv20_cny": 910282516.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh512930",
+    "date": "2026-05-22",
+    "ratio": 0.2566,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.71,
+    "adv20_cny": 91744241.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh513100",
+    "date": "2022-01-14",
+    "ratio": 0.1955,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.12,
+    "adv20_cny": 374908529.1,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh515050",
+    "date": "2026-05-13",
+    "ratio": 0.3471,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.97,
+    "adv20_cny": 767515946.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh515580",
+    "date": "2021-11-01",
+    "ratio": 0.5128,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.81,
+    "adv20_cny": 5829547.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh515880",
+    "date": "2026-02-03",
+    "ratio": 0.343,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.75,
+    "adv20_cny": 3215091068.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh515880",
+    "date": "2026-07-06",
+    "ratio": 0.4794,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.95,
+    "adv20_cny": 3215091068.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh516070",
+    "date": "2021-11-22",
+    "ratio": 0.5208,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.5,
+    "adv20_cny": 2290324.0,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh516090",
+    "date": "2021-11-29",
+    "ratio": 0.5148,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.22,
+    "adv20_cny": 43054558.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh516160",
+    "date": "2024-09-18",
+    "ratio": 3.2133,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.89,
+    "adv20_cny": 127513125.5,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh516300",
+    "date": "2024-10-28",
+    "ratio": 2.4069,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.1,
+    "adv20_cny": 19861112.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh520880",
+    "date": "2025-09-01",
+    "ratio": 0.5167,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.59,
+    "adv20_cny": 365209944.5,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh560010",
+    "date": "2022-09-14",
+    "ratio": 2.7922,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.99,
+    "adv20_cny": 1579717109.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh560780",
+    "date": "2026-06-26",
+    "ratio": 0.346,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.01,
+    "adv20_cny": 599292301.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh561310",
+    "date": "2026-07-09",
+    "ratio": 0.5435,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.44,
+    "adv20_cny": 5213840.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sh561330",
+    "date": "2026-06-25",
+    "ratio": 0.4883,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.66,
+    "adv20_cny": 45923644.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh561380",
+    "date": "2026-06-25",
+    "ratio": 0.405,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.6,
+    "adv20_cny": 34374313.7,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh562820",
+    "date": "2026-07-23",
+    "ratio": 0.3183,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.05,
+    "adv20_cny": 21674378.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh563330",
+    "date": "2024-10-14",
+    "ratio": 3.0601,
+    "kind": "UNEXPLAINED",
+    "volume_x": 2.26,
+    "adv20_cny": 36302042.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588020",
+    "date": "2026-07-09",
+    "ratio": 0.3568,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.24,
+    "adv20_cny": 253910696.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588100",
+    "date": "2026-07-23",
+    "ratio": 0.3218,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.47,
+    "adv20_cny": 20989295.1,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588110",
+    "date": "2026-07-20",
+    "ratio": 0.2318,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.58,
+    "adv20_cny": 68378472.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588120",
+    "date": "2026-06-24",
+    "ratio": 0.5153,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.84,
+    "adv20_cny": 59973852.5,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588200",
+    "date": "2026-07-21",
+    "ratio": 0.3812,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.12,
+    "adv20_cny": 3953154935.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588290",
+    "date": "2026-08-24",
+    "ratio": 0.3226,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.94,
+    "adv20_cny": 242371613.7,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588710",
+    "date": "2026-08-17",
+    "ratio": 0.3525,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.33,
+    "adv20_cny": 2248671810.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588760",
+    "date": "2025-02-21",
+    "ratio": 0.5299,
+    "kind": "UNEXPLAINED",
+    "volume_x": 2.31,
+    "adv20_cny": 162469761.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588780",
+    "date": "2026-02-03",
+    "ratio": 0.5114,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.76,
+    "adv20_cny": 163717767.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh588940",
+    "date": "2026-07-28",
+    "ratio": 0.4679,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.67,
+    "adv20_cny": 300931502.0,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh589020",
+    "date": "2026-08-11",
+    "ratio": 0.4853,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.93,
+    "adv20_cny": 1107650280.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh589100",
+    "date": "2026-06-24",
+    "ratio": 0.4197,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.94,
+    "adv20_cny": 58376051.1,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sh589630",
+    "date": "2026-07-09",
+    "ratio": 0.5342,
+    "kind": "UNEXPLAINED",
+    "volume_x": 2.3,
+    "adv20_cny": 17693229.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159300",
+    "date": "2024-06-25",
+    "ratio": 3.5581,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.33,
+    "adv20_cny": 137605017.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159305",
+    "date": "2026-05-21",
+    "ratio": 0.4803,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.92,
+    "adv20_cny": 35872151.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159320",
+    "date": "2026-07-15",
+    "ratio": 0.3254,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.49,
+    "adv20_cny": 22960876.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159327",
+    "date": "2026-07-20",
+    "ratio": 0.3142,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.74,
+    "adv20_cny": 227958755.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159375",
+    "date": "2026-06-26",
+    "ratio": 0.3828,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.94,
+    "adv20_cny": 16723842.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159381",
+    "date": "2026-06-03",
+    "ratio": 0.519,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.34,
+    "adv20_cny": 379050316.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159387",
+    "date": "2026-03-30",
+    "ratio": 0.4872,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.51,
+    "adv20_cny": 236294160.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159388",
+    "date": "2026-01-26",
+    "ratio": 0.4034,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.89,
+    "adv20_cny": 131533578.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159393",
+    "date": "2025-03-31",
+    "ratio": 3.888,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.61,
+    "adv20_cny": 25160778.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159507",
+    "date": "2026-06-09",
+    "ratio": 0.3514,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.11,
+    "adv20_cny": 46455241.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159516",
+    "date": "2026-03-30",
+    "ratio": 0.5133,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.13,
+    "adv20_cny": 3249730941.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159516",
+    "date": "2026-07-10",
+    "ratio": 0.4653,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.29,
+    "adv20_cny": 3249730941.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159538",
+    "date": "2026-07-17",
+    "ratio": 0.4586,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.52,
+    "adv20_cny": 6436920.7,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159558",
+    "date": "2026-07-09",
+    "ratio": 0.3668,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.98,
+    "adv20_cny": 1592069665.0,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159560",
+    "date": "2026-09-07",
+    "ratio": 0.5118,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.67,
+    "adv20_cny": 25514448.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159582",
+    "date": "2026-07-13",
+    "ratio": 0.1861,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.7,
+    "adv20_cny": 143272157.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159583",
+    "date": "2025-11-06",
+    "ratio": 0.5142,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.08,
+    "adv20_cny": 455713020.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159597",
+    "date": "2026-07-09",
+    "ratio": 0.3491,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.7,
+    "adv20_cny": 55952106.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159629",
+    "date": "2022-11-14",
+    "ratio": 2.12,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.89,
+    "adv20_cny": 561995301.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159633",
+    "date": "2022-10-31",
+    "ratio": 2.137,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.02,
+    "adv20_cny": 836790420.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159667",
+    "date": "2026-06-10",
+    "ratio": 0.3253,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.59,
+    "adv20_cny": 122859361.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159695",
+    "date": "2026-07-21",
+    "ratio": 0.3571,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.17,
+    "adv20_cny": 47359082.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159813",
+    "date": "2021-09-13",
+    "ratio": 0.6413,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.33,
+    "adv20_cny": 297128361.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159813",
+    "date": "2026-08-03",
+    "ratio": 0.4651,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.58,
+    "adv20_cny": 297128361.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159845",
+    "date": "2022-08-02",
+    "ratio": 2.7691,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.35,
+    "adv20_cny": 2426363857.5,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159851",
+    "date": "2025-07-14",
+    "ratio": 0.4871,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.53,
+    "adv20_cny": 261776623.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159863",
+    "date": "2021-11-08",
+    "ratio": 0.6716,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.74,
+    "adv20_cny": 4400277.0,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159871",
+    "date": "2026-02-09",
+    "ratio": 0.5123,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.57,
+    "adv20_cny": 21822709.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159881",
+    "date": "2026-06-26",
+    "ratio": 0.4795,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.89,
+    "adv20_cny": 7768584.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159885",
+    "date": "2021-11-01",
+    "ratio": 0.6636,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.61,
+    "adv20_cny": 679487.9,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159901",
+    "date": "2021-04-12",
+    "ratio": 0.4897,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.37,
+    "adv20_cny": 378055343.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159909",
+    "date": "2021-03-11",
+    "ratio": 0.1029,
+    "kind": "UNEXPLAINED",
+    "volume_x": 2.33,
+    "adv20_cny": 5839403.5,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159919",
+    "date": "2012-12-03",
+    "ratio": 2.5929,
+    "kind": "UNEXPLAINED",
+    "volume_x": 3.88,
+    "adv20_cny": 2799253708.1,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159922",
+    "date": "2024-12-02",
+    "ratio": 0.3855,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.1,
+    "adv20_cny": 502272242.5,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159928",
+    "date": "2021-06-25",
+    "ratio": 0.2553,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.42,
+    "adv20_cny": 360735380.8,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159939",
+    "date": "2023-02-16",
+    "ratio": 0.4882,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.19,
+    "adv20_cny": 35258786.0,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159943",
+    "date": "2021-10-22",
+    "ratio": 0.0852,
+    "kind": "UNEXPLAINED",
+    "volume_x": 10.07,
+    "adv20_cny": 46690458.4,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159966",
+    "date": "2020-11-06",
+    "ratio": 0.3174,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.69,
+    "adv20_cny": 7133435.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159967",
+    "date": "2020-11-06",
+    "ratio": 0.2697,
+    "kind": "UNEXPLAINED",
+    "volume_x": 0.67,
+    "adv20_cny": 986245148.2,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   },
+   {
+    "symbol": "sz159970",
+    "date": "2025-12-22",
+    "ratio": 0.1692,
+    "kind": "UNEXPLAINED",
+    "volume_x": 10.14,
+    "adv20_cny": 1731159.6,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159991",
+    "date": "2021-01-27",
+    "ratio": 0.3559,
+    "kind": "UNEXPLAINED",
+    "volume_x": 1.73,
+    "adv20_cny": 5529333.0,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": false
+   },
+   {
+    "symbol": "sz159994",
+    "date": "2026-02-09",
+    "ratio": 0.5212,
+    "kind": "UNEXPLAINED",
+    "volume_x": 2.23,
+    "adv20_cny": 189861012.3,
+    "last_bar": "2026-12-04",
+    "in_gated_universe": true
+   }
+  ]
+ },
+ "verdict": "ALL_CERTIFIED"
+}
