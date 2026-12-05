@@ -1,0 +1,87 @@
+{
+ "artifact": "etf_book_cadence_jitter",
+ "evidence_cutoff": "2026-12-04",
+ "cell": {
+  "n_hold": 5,
+  "cost_bp_side": 10.0,
+  "vol_target": 0.08,
+  "entry_lag": 1,
+  "execution": "decide at close t, fill at open t+1, hold n_hold names equal weight"
+ },
+ "question": "if nobody acts on the exact decision bar, how much does a 1..5 bar slip cost?",
+ "honest_limit": "a different `rebal` also re-phases every later date, so this is a cadence+phase window, an upper bound on the slip -- not a slope",
+ "phase_reference_pp": 8.53,
+ "rows": [
+  {
+   "rebal": 19,
+   "slip_bars": -1,
+   "cagr_pp": 7.79,
+   "sharpe": 0.785,
+   "maxdd": -0.125,
+   "turnover": 1.08,
+   "n_rebalances": 88
+  },
+  {
+   "rebal": 20,
+   "slip_bars": 0,
+   "cagr_pp": 10.45,
+   "sharpe": 1.029,
+   "maxdd": -0.0986,
+   "turnover": 1.07,
+   "n_rebalances": 83
+  },
+  {
+   "rebal": 21,
+   "slip_bars": 1,
+   "cagr_pp": 7.11,
+   "sharpe": 0.719,
+   "maxdd": -0.1375,
+   "turnover": 1.12,
+   "n_rebalances": 79
+  },
+  {
+   "rebal": 22,
+   "slip_bars": 2,
+   "cagr_pp": 5.38,
+   "sharpe": 0.573,
+   "maxdd": -0.1537,
+   "turnover": 1.06,
+   "n_rebalances": 76
+  },
+  {
+   "rebal": 23,
+   "slip_bars": 3,
+   "cagr_pp": 11.26,
+   "sharpe": 1.069,
+   "maxdd": -0.1307,
+   "turnover": 1.07,
+   "n_rebalances": 72
+  },
+  {
+   "rebal": 24,
+   "slip_bars": 4,
+   "cagr_pp": 7.11,
+   "sharpe": 0.668,
+   "maxdd": -0.1422,
+   "turnover": 1.13,
+   "n_rebalances": 69
+  },
+  {
+   "rebal": 25,
+   "slip_bars": 5,
+   "cagr_pp": 10.68,
+   "sharpe": 0.906,
+   "maxdd": -0.1156,
+   "turnover": 1.08,
+   "n_rebalances": 67
+  }
+ ],
+ "verdict": "SLIP_WITHIN_PHASE_LUCK",
+ "why": "5.88 pp of cadence+phase window sits inside the 8.53 pp the same book already swings on start-date luck alone -- chasing the exact bar is worth less than the noise, act near the date and log which bar",
+ "window_detail": {
+  "window_pp": 5.88,
+  "window_cny_on_wallet": 58800.0,
+  "base_cagr_pp": 10.45,
+  "phase_window_pp": 8.53
+ }
+}
