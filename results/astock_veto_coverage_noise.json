@@ -1,0 +1,56 @@
+{
+  "as_of": "2026-12-04",
+  "status": "ok",
+  "a_arithmetic": {
+    "universe": 5184,
+    "priced_today": 3904,
+    "missing_today": 1280,
+    "coverage": 0.7530864197530864,
+    "eligible_scored": 3809,
+    "veto_list_size": 762,
+    "veto_share_of_universe": 0.14699074074074073,
+    "veto_share_claimed": 0.2,
+    "drop_share_shortfall_pp": 5.300925925925928
+  },
+  "b_noise_floor": {
+    "draws": 200,
+    "keep": 3766,
+    "full_list": 1000,
+    "jaccard_median": 0.753,
+    "jaccard_p10": 0.7270935960591133,
+    "recall_median": 0.753,
+    "reference_day": "2026-12-03",
+    "reference_eligible": 5001,
+    "keep_share": 0.7530493901219756
+  },
+  "c_is_absence_random": {
+    "reference_day": "2026-12-03",
+    "reference_coverage": 0.998070987654321,
+    "reference_eligible": 5001,
+    "missing_vs_present": {
+      "n_a": 1197,
+      "n_b": 3804,
+      "mean_a": 0.49002998063712244,
+      "mean_b": 0.5032686943158161,
+      "diff": -0.01323871367869367,
+      "se": 0.009940225308073663,
+      "t": -1.3318323547395756
+    },
+    "missing_share_of_reference": 0.2393521295740852,
+    "missing_in_reference_top20pct": 261,
+    "present_in_reference_top20pct": 740
+  },
+  "generated": "2026-12-05T22:22:11+08:00",
+  "evidence_cutoff": "2026-12-04",
+  "machine": "bm-c",
+  "kind": "astock_veto_coverage_noise",
+  "verdict": "HOLE_LOOKS_RANDOM",
+  "verdict_reason": "missing and present names are exchangeable on the reference day (diff -0.013, t=-1.33)",
+  "spec": {
+    "veto_share": 0.2,
+    "draws": 200,
+    "seed": 20261205,
+    "ref_coverage": 0.95,
+    "score_source": "astock_resid_veto_layer.score_slice"
+  }
+}
