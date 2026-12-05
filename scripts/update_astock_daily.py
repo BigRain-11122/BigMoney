@@ -124,6 +124,7 @@ QUARANTINE_AT = 3
 FETCH_TIMEOUT_S = 45           # hang-shield deadline (r445: 5h dead-socket recv)
 SETTLE_AT = 3                 # suspended-settle cycles at same expected cutoff
 MIN_SPAWN_S = 30 * 60
+MIN_RESPAWN_S = 2 * 60        # dead-writer retry floor (r2481)
 STALE_TD = 20                 # structural-repull trigger (collector down long)
 MIN_UNIVERSE = 100
 COMPLETE_HOUR = dt.time(15, 30)
@@ -918,6 +919,85 @@ def _count_per_files(retries=3, delay=1.0):
     return n
 
 
+def refresh_stop_kind(path=LOG, tail_bytes=8192):
+    """Why did the last detached refresh end?
+
+    -> 'source-block' | 'fuse' | 'finished' | 'finished-incomplete' | 'unknown'
+
+    r2481: a writer that stops ITSELF (connection fuse, exhausted todo) is
+    source pressure and keeps the 30-min floor. A writer killed from outside
+    -- live 2026-12-05, the 21:35 continuation died with its session job
+    object -- leaves no verdict line at all, and that is the only case where
+    the floor should collapse.
+    """
+    try:
+        with io.open(path, "r", encoding="utf-8", errors="replace") as fh:
+            fh.seek(0, os.SEEK_END)
+            size = fh.tell()
+            fh.seek(max(0, size - tail_bytes))
+            text = fh.read()
+    except Exception:
+        return "unknown"
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    if not lines:
+        return "unknown"
+    verdicts = [i for i, ln in enumerate(lines) if ln.startswith("refresh done:")]
+    live = lines[(verdicts[-1] + 1):] if verdicts else lines
+
+    def _kind(seg):
+        body = "\n".join(seg)
+        if "source-level block suspected" in body:
+            return "source-block"
+        if "\nfuse:" in body or body.startswith("fuse:"):
+            return "fuse"
+        return None
+
+    if live:                       # prints that belong to a run still un-verdicted
+        return _kind(live) or "unknown"
+    if not verdicts:               # no run has ever finished in this buffer
+        return _kind(lines) or "unknown"
+    tail_from = (verdicts[-2] + 1) if len(verdicts) >= 2 else 0
+    return (_kind(lines[tail_from:verdicts[-1]]) or
+            ("finished" if "complete=True" in lines[verdicts[-1]]
+             else "finished-incomplete"))
+
+
+def spawn_throttle_decision(last_attempt, now, lock_alive, self_stopped=False,
+                            wall_s=MIN_SPAWN_S, retry_s=MIN_RESPAWN_S):
+    """May this gate spawn a refresh now?  -> (allowed, why)
+
+    r2481: the 30-min floor used to be a blind clock -- it counted a spawn
+    whose writer was already dead. Live 2026-12-05: the 21:35 continuation
+    refresh was killed with its session job object, and the 22:00 gate
+    answered "last spawn 21:35:22 (28.0min ago) < 30min -> no-op" while
+    nothing at all was writing; at a 10-minute loop that parks the lane for
+    three rounds and the 12-04 cross-section stays at 75.2% forever. So the
+    floor now asks what ended the last run: a self-stopped writer (fuse)
+    keeps the full wall, a killed one only has to clear the window in which
+    a newborn child has not written its lock yet.
+    """
+    if lock_alive:
+        return False, "a refresh writer holds the lock"
+    if not last_attempt:
+        return True, "no prior spawn on record"
+    try:
+        age = (now - dt.datetime.fromisoformat(last_attempt)).total_seconds()
+    except Exception:
+        return True, f"unreadable last_spawn_attempt {last_attempt!r}"
+    if age >= wall_s:
+        return True, (f"last spawn {age / 60:.1f}min ago >= "
+                      f"{wall_s // 60}min floor")
+    if self_stopped:
+        return False, (f"last refresh stopped itself {age / 60:.1f}min ago "
+                       f"(source pressure, not a lost writer) < "
+                       f"{wall_s // 60}min floor")
+    if age >= retry_s:
+        return True, (f"previous writer was killed, not self-stopped; the "
+                      f"{retry_s}s respawn floor is met ({age:.0f}s ago)")
+    return False, (f"last spawn was {age:.0f}s ago, under the {retry_s}s "
+                   f"respawn floor for a killed writer")
+
+
 def _disk_truth_override(complete, panel, per_on_disk):
     """P0 r834-kin guard: gitignored per/*.csv are un-restorable from git,
     so a tracked status face may keep claiming a complete panel that no
@@ -1001,17 +1081,17 @@ def gate():
         write_status(st)
         print(f"no-op: {reason} -> zero network")
         return 0
-    last = st.get("last_spawn_attempt")
-    if last:
-        try:
-            age = (now - dt.datetime.fromisoformat(last)).total_seconds()
-            if age < MIN_SPAWN_S:
-                print(f"throttle: last spawn {last} "
-                      f"({age / 60:.1f}min ago) < 30min -> no-op")
-                return 0
-        except Exception:
-            pass
-    if _lock_alive():
+    # r2481: lock first, clock second. The 30-min floor is a source-pressure
+    # budget, and a writer that is already dead exerts none -- see
+    # spawn_throttle_decision() for the live case that made this order wrong.
+    _stop = refresh_stop_kind()
+    allowed, why = spawn_throttle_decision(
+        st.get("last_spawn_attempt"), now, _lock_alive(),
+        self_stopped=_stop != "unknown")
+    if not allowed and not why.startswith("a refresh writer holds the lock"):
+        print(f"throttle: {why} -> no-op")
+        return 0
+    if not allowed:
         st["ts"] = now.isoformat(timespec="seconds")
         st["mode"] = "refresh in progress (lock alive)"
         st["panel"] = panel
@@ -1106,6 +1186,51 @@ def _selftest():
     # reason says it never read coverage (silence would read as measured)
     needs, r = stale_gate("2026-09-24", now, dates)
     assert not needs and "UNMEASURED" in r, r
+    # r2481: the spawn floor must not count a writer that is already dead
+    _now = dt.datetime(2026, 12, 5, 22, 0, 0)
+    _ok, _why = spawn_throttle_decision(None, _now, False)
+    assert _ok and "no prior" in _why, _why
+    _ok, _why = spawn_throttle_decision("2026-12-05T21:35:22", _now, True)
+    assert not _ok and "holds the lock" in _why, _why
+    # the live case: spawn 24.6min ago, writer KILLED (no verdict line) -> allowed
+    _ok, _why = spawn_throttle_decision("2026-12-05T21:35:22", _now, False)
+    assert _ok and "killed, not self-stopped" in _why, _why
+    # ...but a writer that stopped ITSELF (conn fuse) keeps the full wall
+    _ok, _why = spawn_throttle_decision("2026-12-05T21:35:22", _now, False,
+                                        self_stopped=True)
+    assert not _ok and "stopped itself" in _why, _why
+    _ok, _why = spawn_throttle_decision("2026-12-05T21:00:00", _now, False,
+                                        self_stopped=True)
+    assert _ok and ">= 30min floor" in _why, _why
+    # a child that has not yet written its lock is not a licence to twin it
+    _ok, _why = spawn_throttle_decision("2026-12-05T21:59:30", _now, False)
+    assert not _ok and "respawn floor" in _why, _why
+    _ok, _why = spawn_throttle_decision("garbage", _now, False)
+    assert _ok and "unreadable" in _why, _why
+    # stop-kind classification: the words that separate pressure from a kill
+    with tempfile.TemporaryDirectory() as td:
+        _lg = os.path.join(td, "r.log")
+        cases = [
+            ("refresh done: todo=3 fetched=3 complete=False\n", "finished-incomplete"),
+            ("refresh done: todo=0 fetched=50 complete=True\n", "finished"),
+            ("source-level block suspected (3 consecutive connection failures)"
+             " -- stopping\nrefresh done: todo=9 fetched=0 complete=False\n",
+             "source-block"),
+            ("fuse: 5 consecutive fetch failures -- stopping\n"
+             "refresh done: todo=9 fetched=0 complete=False\n", "fuse"),
+            ("  [50/5221] appended=49 fails=0 elapsed=1.0min\n", "unknown"),
+        ]
+        for body, want in cases:
+            atomic_write(_lg, body)
+            got = refresh_stop_kind(_lg)
+            assert got == want, (got, want, body[:40])
+        # the marker must be read from THIS run, not inherited from the last one
+        atomic_write(_lg, "source-level block suspected (3 consecutive connection"
+                          " failures) -- stopping\n"
+                          "refresh done: todo=9 fetched=0 complete=False\n"
+                          "  [50/5221] appended=50 fails=0 elapsed=1.0min\n")
+        assert refresh_stop_kind(_lg) == "unknown", refresh_stop_kind(_lg)
+        assert refresh_stop_kind(os.path.join(td, "absent.log")) == "unknown"
     # disk-truth override (P0 r834-kin guard): tracked status claiming a
     # complete panel cannot no-op when the gitignored per/*.csv face is
     # gone / partially deleted -- disk face wins, rebuild spawns

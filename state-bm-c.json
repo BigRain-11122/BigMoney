@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "下个里程碑": "下一张冒烟整跑看红数是否收敛（本窗只单腿复核）；把面里 rows 的空态也钉一条链腿（≤48h）",
-  "当前活": "把「有节读着更新的 bar」从一句告警变成一句带价码的话：CEO 页印出面自己的 NO_AHEAD 判决与截止日",
-  "最近实物": "docs/live_book/LIVE-BOOK-20261204.md 第 78 节下新增一行「也核对了反方向：没有任何节读着比页头更新的一根 bar（截止 2026-12-04）」；新增 / - 有差额时印最大金额叶子与非金额叶子的日移动量（量级参照，不是实际差额）"
+  "当前活": "把 A 股面板的节流从「看钟」改成「看写手死活」，让 12-04 横截面不再卡在 75%",
+  "最近实物": "results/astock_resid_veto_layer.json（22:06 重发：12-04 覆盖 45.1%→75.3%，B-A t=3.43 / B-R t=3.47）；scripts/update_astock_daily.py 新增 9 条自检腿",
+  "下个里程碑": "面板补齐后重发 veto 面，并让采集器状态面自己说出「源被封」（≤48h）"
  },
  "active_lane": "engineering: ETF book grid-width rule -> per-band tradability (falsifies the parent price-bucket pass)",
- "activity": "engineering: CEO page bar mixing -> price the one-day confusion per section",
- "activity_now": "r2478 CEO page: the ahead-section sentence now carries the face's own NO_AHEAD verdict and cutoff",
- "activity_now_round": 2478,
+ "activity": "data lane: the spawn throttle counted a writer that was already dead -- killed writers now only owe a 120s respawn floor",
+ "activity_now": "r2481 A-share panel: the spawn floor now asks what killed the last writer (killed -> 120s respawn, self-stopped -> 30min wall)",
+ "activity_now_round": 2481,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -551,7 +551,7 @@
  "last_round_summary": "r2438: capacity-ticket sentence dates its bar (no today-word on another day); the CEO page now prints 2026-12-09 with both anchors when the two counts start on different bars; premium gate re-priced onto TICKET-2026-12-03",
  "last_round_summary_at": "2026-11-24T11:14:31+08:00",
  "last_round_tag": "r1586",
- "last_round_ts": "2026-12-03T22:29:33+08:00",
+ "last_round_ts": "2026-12-05T22:10:24+08:00",
  "last_round_utc": "2026-12-02T20:33:49+08:00",
  "last_run": "2026-11-24 10:41:49",
  "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -2072,7 +2072,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2480,
+ "round_no": 2481,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
