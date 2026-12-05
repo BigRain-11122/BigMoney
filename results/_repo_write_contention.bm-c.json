@@ -1,47 +1,135 @@
 {
  "schema": "repo-write-contention/v1",
  "machine_id": "bm-c",
- "probed_at": "2026-12-06T01:36:43",
+ "probed_at": "2026-12-06T01:56:05",
  "lookback_min": 45.0,
- "verdict": "PEER_IDLE_ALIVE",
- "why": "2 hosts alive, none doing work (peer activity: pid 13832 idle (cpu 0.219s/3s, repo kids 0, recent writes 0)); 30 face write(s) predate this round (history, not a race), 0 inside the overlap",
+ "verdict": "CONTENTION",
+ "why": "4 hosts alive; 30 shared face(s) written before this round started (strictly another host), 0 written inside the overlap (unattributable)... peer activity: pid 13832 active (cpu 58.172s/3s, repo kids 0, recent writes 0), pid 35856 idle (cpu 0.031s/3s, repo kids 0, recent writes 0), pid 27796 idle (cpu 0.031s/3s, repo kids 0, recent writes 0)",
  "hosts": [
   {
    "pid": 13832,
    "kind": "interactive",
    "started_epoch": 1796484187.6543932,
    "started": "2026-12-05T23:23:07",
-   "age_min": 133.6,
+   "age_min": 153.0,
    "exempt_from_cloud_cap": true,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
   },
   {
-   "pid": 35644,
+   "pid": 35856,
+   "kind": "interactive",
+   "started_epoch": 1796492629.0447779,
+   "started": "2026-12-06T01:43:49",
+   "age_min": 12.3,
+   "exempt_from_cloud_cap": true,
+   "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
+  },
+  {
+   "pid": 27796,
+   "kind": "interactive",
+   "started_epoch": 1796493124.7776768,
+   "started": "2026-12-06T01:52:04",
+   "age_min": 4.0,
+   "exempt_from_cloud_cap": true,
+   "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
+  },
+  {
+   "pid": 36384,
    "kind": "other",
-   "started_epoch": 1796492103.1262789,
-   "started": "2026-12-06T01:35:03",
-   "age_min": 1.7,
+   "started_epoch": 1796493303.4342778,
+   "started": "2026-12-06T01:55:03",
+   "age_min": 1.0,
    "exempt_from_cloud_cap": false,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe -y -p 无人值守执行 Bigmoney 量化公司 10 分钟自迭代一轮（2026-09-23 CEO "
   }
  ],
- "my_host_pid": 35644,
- "my_host_started": "2026-12-06T01:35:03",
+ "my_host_pid": 36384,
+ "my_host_started": "2026-12-06T01:55:03",
  "host_probe_error": null,
  "overlap_windows": [
   {
    "pair": [
     13832,
-    35644
+    35856
+   ],
+   "kinds": [
+    "interactive",
+    "interactive"
+   ],
+   "from": "2026-12-06T01:43:49",
+   "to": "2026-12-06T01:56:05",
+   "minutes": 12.3,
+   "lo": 1796492629.0447779
+  },
+  {
+   "pair": [
+    13832,
+    27796
+   ],
+   "kinds": [
+    "interactive",
+    "interactive"
+   ],
+   "from": "2026-12-06T01:52:04",
+   "to": "2026-12-06T01:56:05",
+   "minutes": 4.0,
+   "lo": 1796493124.7776768
+  },
+  {
+   "pair": [
+    13832,
+    36384
    ],
    "kinds": [
     "interactive",
     "other"
    ],
-   "from": "2026-12-06T01:35:03",
-   "to": "2026-12-06T01:36:43",
-   "minutes": 1.7,
-   "lo": 1796492103.1262789
+   "from": "2026-12-06T01:55:03",
+   "to": "2026-12-06T01:56:05",
+   "minutes": 1.0,
+   "lo": 1796493303.4342778
+  },
+  {
+   "pair": [
+    35856,
+    27796
+   ],
+   "kinds": [
+    "interactive",
+    "interactive"
+   ],
+   "from": "2026-12-06T01:52:04",
+   "to": "2026-12-06T01:56:05",
+   "minutes": 4.0,
+   "lo": 1796493124.7776768
+  },
+  {
+   "pair": [
+    35856,
+    36384
+   ],
+   "kinds": [
+    "interactive",
+    "other"
+   ],
+   "from": "2026-12-06T01:55:03",
+   "to": "2026-12-06T01:56:05",
+   "minutes": 1.0,
+   "lo": 1796493303.4342778
+  },
+  {
+   "pair": [
+    27796,
+    36384
+   ],
+   "kinds": [
+    "interactive",
+    "other"
+   ],
+   "from": "2026-12-06T01:55:03",
+   "to": "2026-12-06T01:56:05",
+   "minutes": 1.0,
+   "lo": 1796493303.4342778
   }
  ],
  "peer_only_writes": [
@@ -51,15 +139,15 @@
   "docs/lane_ownership/DECLARATION-latest.json",
   "research/ARBITER-BOARD.md",
   "research/DAILY-PANEL-DEDUPE-CENSUS.md",
-  "research/LIVE-PICKS-TRADABILITY.md",
+  "research/DAILY-PANEL-READ-SHAPES.md",
   "research/QUANT-BLOCK-BOARD.md",
   "results/_attrition_guard_scan.json",
   "results/_r2490bmc_s6_chain.only-max-legs12.json",
-  "results/_r_live_picks_tradability.json",
   "results/_s6chain_progress.bm-c.jsonl",
   "results/compute_audit.bm-c.json",
   "results/compute_audit.json",
   "results/daily_panel_dedupe_census.json",
+  "results/daily_panel_read_shape_audit.json",
   "results/data_lag_audit.json",
   "results/data_lane_freshness.json",
   "results/data_lane_tail_certification.json",
@@ -69,9 +157,27 @@
  "ambiguous_writes": [],
  "peer_activity": {
   "13832": {
-   "cpu_delta_s": 0.219,
-   "cpu_total_s": 461.1,
-   "cpu_per_hour_s": 207.09,
+   "cpu_delta_s": 58.172,
+   "cpu_total_s": 1079.1,
+   "cpu_per_hour_s": 423.26,
+   "child_n": 11,
+   "repo_descendants": [],
+   "recent_peer_writes_n": 0,
+   "status": "active"
+  },
+  "35856": {
+   "cpu_delta_s": 0.031,
+   "cpu_total_s": 24.7,
+   "cpu_per_hour_s": 120.57,
+   "child_n": 6,
+   "repo_descendants": [],
+   "recent_peer_writes_n": 0,
+   "status": "idle"
+  },
+  "27796": {
+   "cpu_delta_s": 0.031,
+   "cpu_total_s": 19.7,
+   "cpu_per_hour_s": 294.68,
    "child_n": 4,
    "repo_descendants": [],
    "recent_peer_writes_n": 0,
@@ -79,8 +185,8 @@
   }
  },
  "peer_activity_error": null,
- "peer_any_active": false,
- "activity_note": "peer activity: pid 13832 idle (cpu 0.219s/3s, repo kids 0, recent writes 0)",
+ "peer_any_active": true,
+ "activity_note": "peer activity: pid 13832 active (cpu 58.172s/3s, repo kids 0, recent writes 0), pid 35856 idle (cpu 0.031s/3s, repo kids 0, recent writes 0), pid 27796 idle (cpu 0.031s/3s, repo kids 0, recent writes 0)",
  "activity_sample_s": 3.0,
  "idle_exempt": true,
  "idle_cpu_delta_limit_s": 0.5,
@@ -103,19 +209,37 @@
  "declared_own_patterns": [],
  "declared_own_write_count": 0,
  "declared_own_writes": [],
- "writes_scanned_files": 37154,
+ "writes_scanned_files": 37157,
  "recent_writes": [
   {
    "path": "results/_attrition_guard_scan.json",
-   "mtime": "2026-12-06T01:32:02",
-   "mtime_epoch": 1796491922.1846678,
+   "mtime": "2026-12-06T01:52:10",
+   "mtime_epoch": 1796493130.1431985,
    "bytes": 2154
   },
   {
    "path": "research/ARBITER-BOARD.md",
-   "mtime": "2026-12-06T01:31:41",
-   "mtime_epoch": 1796491901.2474854,
-   "bytes": 1555
+   "mtime": "2026-12-06T01:51:39",
+   "mtime_epoch": 1796493099.4160051,
+   "bytes": 1413
+  },
+  {
+   "path": "research/DAILY-PANEL-READ-SHAPES.md",
+   "mtime": "2026-12-06T01:49:37",
+   "mtime_epoch": 1796492977.7010064,
+   "bytes": 5821
+  },
+  {
+   "path": "results/daily_panel_read_shape_audit.json",
+   "mtime": "2026-12-06T01:49:23",
+   "mtime_epoch": 1796492963.0283005,
+   "bytes": 46651
+  },
+  {
+   "path": "scripts/daily_panel_read_shape_audit.py",
+   "mtime": "2026-12-06T01:48:57",
+   "mtime_epoch": 1796492937.924904,
+   "bytes": 23900
   },
   {
    "path": "research/DAILY-PANEL-DEDUPE-CENSUS.md",
@@ -266,24 +390,6 @@
    "mtime": "2026-12-06T01:21:12",
    "mtime_epoch": 1796491272.1736178,
    "bytes": 6380
-  },
-  {
-   "path": "research/LIVE-PICKS-TRADABILITY.md",
-   "mtime": "2026-12-06T01:08:52",
-   "mtime_epoch": 1796490532.4503403,
-   "bytes": 5062
-  },
-  {
-   "path": "results/_r_live_picks_tradability.json",
-   "mtime": "2026-12-06T01:08:38",
-   "mtime_epoch": 1796490518.8425863,
-   "bytes": 38976
-  },
-  {
-   "path": "scripts/live_picks_tradability_audit.py",
-   "mtime": "2026-12-06T01:08:21",
-   "mtime_epoch": 1796490501.46903,
-   "bytes": 19080
   }
  ],
  "recent_write_count": 30,
