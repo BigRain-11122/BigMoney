@@ -1,0 +1,454 @@
+{
+ "generated": "2026-12-05T23:08:11",
+ "evidence_cutoff": "2026-12-04",
+ "script": "scripts/etf_book_phase_pairing.py",
+ "face": "results/etf_book_phase_pairing.json",
+ "units": {
+  "cagr_pp": "percentage points per year (9.13 = 9.13%/yr)",
+  "turnover_per_bar": "book-wide |dw| summed, averaged per bar (cost is 10bp x this)",
+  "sd_pp": "standard deviation of CAGR across arms, percentage points"
+ },
+ "criteria": {
+  "n_hold": 5,
+  "rebal": 20,
+  "cost_per_side": 0.001,
+  "vol_target": 0.08,
+  "pair_offset_bars": 10,
+  "phases": 20,
+  "min_phases": 10,
+  "min_arms": 5,
+  "sd_ratio_max": 0.7,
+  "mean_tol_pp": 0.5,
+  "worst_gain_pp": 0.5
+ },
+ "prereg": "research/PREREG-20261205-ETF-BOOK-PHASE-PAIRING.md",
+ "execution": "decision at close t, execute at open t+1, hold to next decision",
+ "singles": [
+  {
+   "offset": 0,
+   "phase": "2020-01-02",
+   "cagr_pp": 11.62,
+   "sharpe": 1.142,
+   "maxdd_pp": -10.21,
+   "turnover_per_bar": 0.012758
+  },
+  {
+   "offset": 1,
+   "phase": "2020-01-03",
+   "cagr_pp": 11.87,
+   "sharpe": 1.197,
+   "maxdd_pp": -10.27,
+   "turnover_per_bar": 0.01278
+  },
+  {
+   "offset": 2,
+   "phase": "2020-01-06",
+   "cagr_pp": 12.78,
+   "sharpe": 1.227,
+   "maxdd_pp": -11.79,
+   "turnover_per_bar": 0.012982
+  },
+  {
+   "offset": 3,
+   "phase": "2020-01-07",
+   "cagr_pp": 11.47,
+   "sharpe": 1.134,
+   "maxdd_pp": -9.55,
+   "turnover_per_bar": 0.012269
+  },
+  {
+   "offset": 4,
+   "phase": "2020-01-08",
+   "cagr_pp": 11.15,
+   "sharpe": 1.06,
+   "maxdd_pp": -13.68,
+   "turnover_per_bar": 0.012454
+  },
+  {
+   "offset": 5,
+   "phase": "2020-01-09",
+   "cagr_pp": 9.04,
+   "sharpe": 0.875,
+   "maxdd_pp": -14.53,
+   "turnover_per_bar": 0.012612
+  },
+  {
+   "offset": 6,
+   "phase": "2020-01-10",
+   "cagr_pp": 11.08,
+   "sharpe": 1.108,
+   "maxdd_pp": -18.31,
+   "turnover_per_bar": 0.01278
+  },
+  {
+   "offset": 7,
+   "phase": "2020-01-13",
+   "cagr_pp": 11.72,
+   "sharpe": 1.151,
+   "maxdd_pp": -15.33,
+   "turnover_per_bar": 0.012497
+  },
+  {
+   "offset": 8,
+   "phase": "2020-01-14",
+   "cagr_pp": 7.0,
+   "sharpe": 0.668,
+   "maxdd_pp": -20.1,
+   "turnover_per_bar": 0.012682
+  },
+  {
+   "offset": 9,
+   "phase": "2020-01-15",
+   "cagr_pp": 8.28,
+   "sharpe": 0.772,
+   "maxdd_pp": -15.78,
+   "turnover_per_bar": 0.013278
+  },
+  {
+   "offset": 10,
+   "phase": "2020-01-16",
+   "cagr_pp": 7.46,
+   "sharpe": 0.733,
+   "maxdd_pp": -17.0,
+   "turnover_per_bar": 0.012921
+  },
+  {
+   "offset": 11,
+   "phase": "2020-01-17",
+   "cagr_pp": 5.44,
+   "sharpe": 0.557,
+   "maxdd_pp": -21.63,
+   "turnover_per_bar": 0.012965
+  },
+  {
+   "offset": 12,
+   "phase": "2020-01-20",
+   "cagr_pp": 4.25,
+   "sharpe": 0.455,
+   "maxdd_pp": -16.67,
+   "turnover_per_bar": 0.013302
+  },
+  {
+   "offset": 13,
+   "phase": "2020-01-21",
+   "cagr_pp": 7.84,
+   "sharpe": 0.763,
+   "maxdd_pp": -12.65,
+   "turnover_per_bar": 0.012844
+  },
+  {
+   "offset": 14,
+   "phase": "2020-01-22",
+   "cagr_pp": 8.41,
+   "sharpe": 0.812,
+   "maxdd_pp": -13.6,
+   "turnover_per_bar": 0.012919
+  },
+  {
+   "offset": 15,
+   "phase": "2020-01-23",
+   "cagr_pp": 7.71,
+   "sharpe": 0.797,
+   "maxdd_pp": -12.16,
+   "turnover_per_bar": 0.012973
+  },
+  {
+   "offset": 16,
+   "phase": "2020-02-03",
+   "cagr_pp": 8.18,
+   "sharpe": 0.853,
+   "maxdd_pp": -12.45,
+   "turnover_per_bar": 0.013315
+  },
+  {
+   "offset": 17,
+   "phase": "2020-02-04",
+   "cagr_pp": 8.7,
+   "sharpe": 0.872,
+   "maxdd_pp": -12.29,
+   "turnover_per_bar": 0.013594
+  },
+  {
+   "offset": 18,
+   "phase": "2020-02-05",
+   "cagr_pp": 9.55,
+   "sharpe": 0.975,
+   "maxdd_pp": -10.5,
+   "turnover_per_bar": 0.013085
+  },
+  {
+   "offset": 19,
+   "phase": "2020-02-06",
+   "cagr_pp": 12.31,
+   "sharpe": 1.196,
+   "maxdd_pp": -8.6,
+   "turnover_per_bar": 0.013041
+  }
+ ],
+ "pairs": [
+  {
+   "offset": 0,
+   "partner": 10,
+   "phases": [
+    "2020-01-02",
+    "2020-01-16"
+   ],
+   "cagr_pp": 9.51,
+   "sharpe": 1.005,
+   "maxdd_pp": -10.73,
+   "turnover_per_bar": 0.01284
+  },
+  {
+   "offset": 1,
+   "partner": 11,
+   "phases": [
+    "2020-01-03",
+    "2020-01-17"
+   ],
+   "cagr_pp": 8.67,
+   "sharpe": 0.944,
+   "maxdd_pp": -12.5,
+   "turnover_per_bar": 0.012873
+  },
+  {
+   "offset": 2,
+   "partner": 12,
+   "phases": [
+    "2020-01-06",
+    "2020-01-20"
+   ],
+   "cagr_pp": 8.76,
+   "sharpe": 0.948,
+   "maxdd_pp": -11.76,
+   "turnover_per_bar": 0.013142
+  },
+  {
+   "offset": 3,
+   "partner": 13,
+   "phases": [
+    "2020-01-07",
+    "2020-01-21"
+   ],
+   "cagr_pp": 9.79,
+   "sharpe": 1.02,
+   "maxdd_pp": -9.14,
+   "turnover_per_bar": 0.012556
+  },
+  {
+   "offset": 4,
+   "partner": 14,
+   "phases": [
+    "2020-01-08",
+    "2020-01-22"
+   ],
+   "cagr_pp": 10.68,
+   "sharpe": 1.107,
+   "maxdd_pp": -13.28,
+   "turnover_per_bar": 0.012686
+  },
+  {
+   "offset": 5,
+   "partner": 15,
+   "phases": [
+    "2020-01-09",
+    "2020-01-23"
+   ],
+   "cagr_pp": 9.12,
+   "sharpe": 1.005,
+   "maxdd_pp": -12.55,
+   "turnover_per_bar": 0.012793
+  },
+  {
+   "offset": 6,
+   "partner": 16,
+   "phases": [
+    "2020-01-10",
+    "2020-02-03"
+   ],
+   "cagr_pp": 10.29,
+   "sharpe": 1.151,
+   "maxdd_pp": -15.35,
+   "turnover_per_bar": 0.013048
+  },
+  {
+   "offset": 7,
+   "partner": 17,
+   "phases": [
+    "2020-01-13",
+    "2020-02-04"
+   ],
+   "cagr_pp": 10.75,
+   "sharpe": 1.162,
+   "maxdd_pp": -13.6,
+   "turnover_per_bar": 0.013045
+  },
+  {
+   "offset": 8,
+   "partner": 18,
+   "phases": [
+    "2020-01-14",
+    "2020-02-05"
+   ],
+   "cagr_pp": 8.65,
+   "sharpe": 0.946,
+   "maxdd_pp": -12.53,
+   "turnover_per_bar": 0.012883
+  },
+  {
+   "offset": 9,
+   "partner": 19,
+   "phases": [
+    "2020-01-15",
+    "2020-02-06"
+   ],
+   "cagr_pp": 10.69,
+   "sharpe": 1.106,
+   "maxdd_pp": -9.24,
+   "turnover_per_bar": 0.01316
+  },
+  {
+   "offset": 10,
+   "partner": 0,
+   "phases": [
+    "2020-01-02",
+    "2020-01-16"
+   ],
+   "cagr_pp": 9.51,
+   "sharpe": 1.005,
+   "maxdd_pp": -10.73,
+   "turnover_per_bar": 0.01284
+  },
+  {
+   "offset": 11,
+   "partner": 1,
+   "phases": [
+    "2020-01-03",
+    "2020-01-17"
+   ],
+   "cagr_pp": 8.67,
+   "sharpe": 0.944,
+   "maxdd_pp": -12.5,
+   "turnover_per_bar": 0.012873
+  },
+  {
+   "offset": 12,
+   "partner": 2,
+   "phases": [
+    "2020-01-06",
+    "2020-01-20"
+   ],
+   "cagr_pp": 8.76,
+   "sharpe": 0.948,
+   "maxdd_pp": -11.76,
+   "turnover_per_bar": 0.013142
+  },
+  {
+   "offset": 13,
+   "partner": 3,
+   "phases": [
+    "2020-01-07",
+    "2020-01-21"
+   ],
+   "cagr_pp": 9.79,
+   "sharpe": 1.02,
+   "maxdd_pp": -9.14,
+   "turnover_per_bar": 0.012556
+  },
+  {
+   "offset": 14,
+   "partner": 4,
+   "phases": [
+    "2020-01-08",
+    "2020-01-22"
+   ],
+   "cagr_pp": 10.68,
+   "sharpe": 1.107,
+   "maxdd_pp": -13.28,
+   "turnover_per_bar": 0.012686
+  },
+  {
+   "offset": 15,
+   "partner": 5,
+   "phases": [
+    "2020-01-09",
+    "2020-01-23"
+   ],
+   "cagr_pp": 9.12,
+   "sharpe": 1.005,
+   "maxdd_pp": -12.55,
+   "turnover_per_bar": 0.012793
+  },
+  {
+   "offset": 16,
+   "partner": 6,
+   "phases": [
+    "2020-01-10",
+    "2020-02-03"
+   ],
+   "cagr_pp": 10.29,
+   "sharpe": 1.151,
+   "maxdd_pp": -15.35,
+   "turnover_per_bar": 0.013048
+  },
+  {
+   "offset": 17,
+   "partner": 7,
+   "phases": [
+    "2020-01-13",
+    "2020-02-04"
+   ],
+   "cagr_pp": 10.75,
+   "sharpe": 1.162,
+   "maxdd_pp": -13.6,
+   "turnover_per_bar": 0.013045
+  },
+  {
+   "offset": 18,
+   "partner": 8,
+   "phases": [
+    "2020-01-14",
+    "2020-02-05"
+   ],
+   "cagr_pp": 8.65,
+   "sharpe": 0.946,
+   "maxdd_pp": -12.53,
+   "turnover_per_bar": 0.012883
+  },
+  {
+   "offset": 19,
+   "partner": 9,
+   "phases": [
+    "2020-01-15",
+    "2020-02-06"
+   ],
+   "cagr_pp": 10.69,
+   "sharpe": 1.106,
+   "maxdd_pp": -9.24,
+   "turnover_per_bar": 0.01316
+  }
+ ],
+ "all_phase_average": {
+  "cagr_pp": 9.7,
+  "sharpe": 1.109,
+  "maxdd_pp": -10.25
+ },
+ "turnover_parity": {
+  "single_per_bar": 0.012903,
+  "pair_per_bar": 0.012903,
+  "same_toll": true
+ },
+ "verdict": {
+  "verdict": "PAIRING_NEUTRAL",
+  "why": "criteria not met",
+  "median_single_pp": 8.87,
+  "median_pair_pp": 9.65,
+  "delta_pp": 0.78,
+  "sd_single_pp": 2.38,
+  "sd_pair_pp": 0.8472,
+  "sd_ratio": 0.3559,
+  "min_single_pp": 4.25,
+  "min_pair_pp": 8.65,
+  "max_single_pp": 12.78,
+  "max_pair_pp": 10.75
+ }
+}
