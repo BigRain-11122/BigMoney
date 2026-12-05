@@ -1,9 +1,12 @@
 {
+  "round_t2491_note": "PRODUCT (product-first law; watermark red=false / lane=healthy; orphans=0; contention rc0 PEER_IDLE_ALIVE -> shared faces writable). r2490 asked 'how many of the 42 are really exposed' and left it unverified. Reading the loader answers it and reverses the framing: data/daily holds 1,725 files = 48 BARE 6-digit stems + 1,676 EXCHANGE-PREFIXED stems + 1 frozen slice; the 1,676-instrument panel lives under the prefixed names, so `f[:-4].isdigit()` does NOT double-count -- it selects the 48-instrument core48 face (2.86% of the panel) and loses up to 14.92 years of history (37 of 48 twins: the bare file starts later). A guard-free glob sees 1,725 stems: 48 instruments twice plus 510880_t73 named as an instrument. Split of r2490's 42 by executing each site's own guard on the real listing: CORE48_ONLY 17 / ALL_FILES_INCL_PHANTOMS 11 / COUNTS_PATHS_ONLY 10 / DEDUPED_FULL 4. Whole repo (scripts+Tools+firm+live+monitor): 22 / 25 / 34 / 4. The shared loader dedupes nothing (PATHS.daily_dir is a string); live/paper.py reads the core48 face via the digit guard, knowledge/panel_gate.py canonicalizes and refuses twins. Evidence: selftest 12/12 (four negative controls incl. 'data/minute_feed is not a site' and 'unevaluable guard is None not 0'), run rc0, check rc0.",
+  "round_t2491_next": "next (a) print the guard/universe on every published face's universe line so a reader can tell 48 from 1,676 without this audit (<=48h); (b) the 11 truly-exposed files are a defect class, not a mystery -- start with etf_top200_* / etf_weekday_overnight (they price a 1,725-stem universe incl. 510880_t73) and give them canonicalize-or-refuse, one PR-sized change each; (c) the 17 core48 screens must not be cited as panel-wide (p2_null_calibration / mass_trial_w1 / shortline_p1_ic / regime_calibration); (d) wire this face as an S6 leg (needs a clean window; r2490's slice reached 12/472).",
+  "round_t2491_verify": "selftest 12/12 PASS, run rc0 (files=1725 bare=48 prefixed=1676 distinct=1676 twins=48), check rc0 (CHECK_OK ... core48_only=22 full=4 all_files=25), r2490 split 17/11/10/4, no S6 leg and no smoke leg this round (shared faces).",
   "?λ": "healthy",
   "CEO 三行": {
-    "当前活": "把「8% 波动」这个字在真金账上该读成多少算清楚：典型一段 8.2%，一年 10.5%",
-    "最近实物": "results/etf_book_vol_target_tracking.json（2026-12-06 00:48·4 臂 check rc0：published 10.49%/SR1.131，平均方差比 1.832，三种修正臂全部无效）；research/ETF-BOOK-VOL-TARGET-TRACKING.md",
-    "下个里程碑": "把 RMS 口径写进 CEO 页仓位阶梯的注记（不新增判据），并把 A 股面板 12-05 bar 补齐后重发 veto 面（≤48h）"
+    "当前活": "把「这份 ETF 面板到底几只票」读清楚：48 只是裸名的小面，1,676 只在前缀名下，哪个脚本看的是哪一面",
+    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\DAILY-PANEL-READ-SHAPES.md（2026-12-06 02:0x·42 个消费面拆成 17 只看 48 只 / 11 个真会数两遍 / 10 个只数路径 / 4 个正确）",
+    "下个里程碑": "把「这一面看的是 48 只还是 1,676 只」印到每个已发布面的 universe 行上（≤48h）；给 11 个真暴露件加 canonicalize"
   },
   "active_lane": "etf book risk reporting (new face)",
   "activity": "data lane: the spawn throttle counted a writer that was already dead -- killed writers now only owe a 120s respawn floor",
@@ -2070,7 +2073,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2490,
+  "round_no": 2491,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,

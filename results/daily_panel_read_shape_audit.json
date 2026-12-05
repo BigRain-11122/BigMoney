@@ -1,0 +1,1939 @@
+{
+ "face": "daily_panel_read_shape_audit",
+ "round": 2491,
+ "machine": "bm-c",
+ "method": "per-site guard extraction + execution of the file's own guard expression against the real 1725-file listing; face measured on disk",
+ "panel": {
+  "files": 1725,
+  "live_stems": 1724,
+  "bare_6digit": 48,
+  "prefixed": 1676,
+  "distinct_instruments": 1676,
+  "twins": 48,
+  "frozen_slices": [
+   "510880_t73"
+  ],
+  "phantom_symbols_under_no_guard": [
+   "159901",
+   "159915",
+   "159919",
+   "159920",
+   "159928",
+   "159934",
+   "159949",
+   "159980",
+   "159985",
+   "159992",
+   "159995",
+   "159996",
+   "510050",
+   "510300",
+   "510310",
+   "510330",
+   "510500",
+   "510880_t73",
+   "511010",
+   "511090",
+   "511260",
+   "512000",
+   "512010",
+   "512100",
+   "512170",
+   "512200",
+   "512400",
+   "512480",
+   "512660",
+   "512690",
+   "512710",
+   "512720",
+   "512800",
+   "512880",
+   "512980",
+   "513050",
+   "513100",
+   "513180",
+   "513500",
+   "513520",
+   "515000",
+   "515030",
+   "515050",
+   "515170",
+   "515220",
+   "515790",
+   "518880",
+   "588000",
+   "588080"
+  ],
+  "twin_history": {
+   "bare_is_the_shorter_face": 37,
+   "twins": 48,
+   "worst_years_lost": 14.92,
+   "samples": [
+    {
+     "code": "159901",
+     "bare_first": "2020-01-02",
+     "prefixed_first": "2006-04-24",
+     "years_lost": 13.75
+    },
+    {
+     "code": "159915",
+     "bare_first": "2020-01-02",
+     "prefixed_first": "2011-12-09",
+     "years_lost": 8.08
+    },
+    {
+     "code": "159919",
+     "bare_first": "2020-01-02",
+     "prefixed_first": "2012-05-28",
+     "years_lost": 7.67
+    }
+   ]
+  }
+ },
+ "r2490_exposed_count": 42,
+ "r2490_split": {
+  "CORE48_ONLY": [
+   "live/paper.py",
+   "monitor/build_status.py",
+   "scripts/ce_transfer.py",
+   "scripts/combined_exit_screen.py",
+   "scripts/composite_ic.py",
+   "scripts/contest_ytd_p1.py",
+   "scripts/daily_validate.py",
+   "scripts/lowchurn_screen.py",
+   "scripts/mass_trial_w1.py",
+   "scripts/p1_strategy_screen.py",
+   "scripts/p2_deepening.py",
+   "scripts/p2_null_calibration.py",
+   "scripts/p4_batch1_screen_gm.py",
+   "scripts/regime_calibration.py",
+   "scripts/shortline_p1_ic.py",
+   "scripts/t18_deep_axis.py",
+   "scripts/update_daily.py"
+  ],
+  "DEDUPED_FULL": [
+   "scripts/pool_audit.py",
+   "scripts/t18_deep_probe.py",
+   "scripts/theme_judge_p1.py",
+   "scripts/theme_judge_p2.py"
+  ],
+  "ALL_FILES_INCL_PHANTOMS": [
+   "scripts/build_premium_panel.py",
+   "scripts/cn_trend_etf_p1.py",
+   "scripts/etf_top200_overnight_cell.py",
+   "scripts/etf_top200_overnight_cost_leg.py",
+   "scripts/etf_weekday_overnight.py",
+   "scripts/p4_batch2_gates.py",
+   "scripts/update_astock_daily.py",
+   "scripts/update_fund_premium.py",
+   "scripts/update_lhb.py",
+   "scripts/update_ths_panel.py",
+   "scripts/update_zt_pool.py"
+  ],
+  "COUNTS_PATHS_ONLY": [
+   "scripts/e24_regime_census.py",
+   "scripts/e39_panel_census.py",
+   "scripts/etf_book_capacity_at_size.py",
+   "scripts/etf_book_grid_floor.py",
+   "scripts/etf_book_grid_ladder.py",
+   "scripts/etf_book_premium_choice.py",
+   "scripts/etf_top200_tick_floor.py",
+   "scripts/live_picks_tradability_audit.py",
+   "scripts/options_atm_iv_face.py",
+   "scripts/theme_ignition_census.py"
+  ],
+  "UNMEASURABLE": [],
+  "NOT_FOUND": []
+ },
+ "counts": {
+  "ALL_FILES_INCL_PHANTOMS": 25,
+  "CORE48_ONLY": 22,
+  "COUNTS_PATHS_ONLY": 34,
+  "DEDUPED_FULL": 4
+ },
+ "rows": [
+  {
+   "path": "Tools/_r788bmc_w17_freeze_facts.py",
+   "sites": [
+    {
+     "line": 103,
+     "source_line": "csvs = [f for f in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/ah_panel_puller.py",
+   "sites": [
+    {
+     "line": 148,
+     "source_line": "cands += [p for p in sorted(_glob.glob(os.path.join(ROOT, \"data\",",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/bench_etf_census.py",
+   "sites": [
+    {
+     "line": 45,
+     "source_line": "files = [f for f in os.listdir(ETF_DIR) if f.endswith(\".csv\")]",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/bench_etf_daily_reversal.py",
+   "sites": [
+    {
+     "line": 82,
+     "source_line": "for path in sorted(glob.glob(os.path.join(PATHS.daily_dir, \"*.csv\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/build_premium_panel.py",
+   "sites": [
+    {
+     "line": 75,
+     "source_line": "return sorted(f[:-4] for f in os.listdir(daily_dir)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    },
+    {
+     "line": 183,
+     "source_line": "sorted(glob.glob(os.path.join(daily_dir, \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/cn_trend_etf_p1.py",
+   "sites": [
+    {
+     "line": 252,
+     "source_line": "for f in sorted(glob.glob(os.path.join(DAILY_DIR, \"*.csv\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/cta_wave1_probe.py",
+   "sites": [
+    {
+     "line": 50,
+     "source_line": "for path in sorted(os.listdir(FUT_DIR)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 77,
+     "source_line": "for path in sorted(os.listdir(FUT_DIR)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 163,
+     "source_line": "for path in sorted(os.listdir(FUT_DIR)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/daily_panel_dedupe_census.py",
+   "sites": [
+    {
+     "line": 91,
+     "source_line": "for name in os.listdir(daily_dir)",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    },
+    {
+     "line": 295,
+     "source_line": "\"glob_no_dedupe\": \"p=glob.glob(os.path.join('data','daily','*.csv'))\\nfor f in p: panel[os.path.basename(f)]=1\\nclose=pd.DataFrame(panel)\",",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    },
+    {
+     "line": 296,
+     "source_line": "\"glob_dedupes\": \"p=glob.glob(os.path.join('data','daily','*.csv'))\\nfor s in p:\\n    out[_stem_key(s)]=s\",",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    },
+    {
+     "line": 299,
+     "source_line": "\"per_file_writer\": \"for p in glob.glob(os.path.join('data','daily','*.csv')):\\n    df.to_csv(p)\\n\",",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    },
+    {
+     "line": 315,
+     "source_line": "got_listdir = classify_source(\"for n in os.listdir(DAILY_DIR):\\n    pass\\n\")",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 316,
+     "source_line": "leg(\"classifier: listdir(DAILY_DIR) enumerates\",",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 324,
+     "source_line": "fh.write(\"for p in glob.glob(os.path.join('data','daily','*.csv')):\\n\"",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": true,
+     "universe": 1676
+    },
+    {
+     "line": 328,
+     "source_line": "fh.write(\"x = glob.glob(os.path.join('data','daily','*.csv'))\\nfor s in x: _dedupe(s)\\n\")",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/etf_book_forward_settle_audit.py",
+   "sites": [
+    {
+     "line": 90,
+     "source_line": "for path in glob.glob(os.path.join(daily_dir, \"*.csv\")):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/etf_top200_overnight_cell.py",
+   "sites": [
+    {
+     "line": 89,
+     "source_line": "files = sorted(f for f in os.listdir(DAILY) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/etf_top200_overnight_cost_leg.py",
+   "sites": [
+    {
+     "line": 145,
+     "source_line": "files = sorted(f for f in os.listdir(DAILY) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/etf_weekday_overnight.py",
+   "sites": [
+    {
+     "line": 119,
+     "source_line": "files = sorted(f for f in os.listdir(DAILY) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 190,
+     "source_line": "files = sorted(f for f in os.listdir(DAILY) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/exchange_calendar_audit.py",
+   "sites": [
+    {
+     "line": 187,
+     "source_line": "for name in sorted(os.listdir(daily_dir)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/market_clock_call.py",
+   "sites": [
+    {
+     "line": 283,
+     "source_line": "for f in glob.glob(os.path.join(ROOT, \"data\", \"daily\", \"*.csv\")):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/p4_batch2_gates.py",
+   "sites": [
+    {
+     "line": 62,
+     "source_line": "for f in os.listdir(PATHS.daily_dir):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/py_watermark.py",
+   "sites": [
+    {
+     "line": 181,
+     "source_line": "\"daily_panel\": len(glob.glob(os.path.join(daily_dir, \"*.csv\"))) > 0,",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_astock_daily.py",
+   "sites": [
+    {
+     "line": 150,
+     "source_line": "cands += [p for p in sorted(_glob.glob(os.path.join(ROOT, \"data\", \"daily\", \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_etf_daily.py",
+   "sites": [
+    {
+     "line": 218,
+     "source_line": "cands += [p for p in sorted(_glob.glob(os.path.join(ROOT, \"data\",",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_fund_premium.py",
+   "sites": [
+    {
+     "line": 124,
+     "source_line": "sorted(glob.glob(os.path.join(daily_dir, \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 301,
+     "source_line": "return sorted(f[:-4] for f in os.listdir(daily_dir)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": false,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_intraday_marks.py",
+   "sites": [
+    {
+     "line": 484,
+     "source_line": "for n in os.listdir(daily_dir) if n.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_lhb.py",
+   "sites": [
+    {
+     "line": 195,
+     "source_line": "cands = sorted(_glob.glob(os.path.join(DAILY_DIR, \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_moneyflow.py",
+   "sites": [
+    {
+     "line": 168,
+     "source_line": "cands += [p for p in sorted(_glob.glob(os.path.join(ROOT, \"data\", \"daily\", \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_sina_mf.py",
+   "sites": [
+    {
+     "line": 150,
+     "source_line": "cands += [p for p in sorted(_glob.glob(os.path.join(ROOT, \"data\", \"daily\", \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_ths_panel.py",
+   "sites": [
+    {
+     "line": 100,
+     "source_line": "cands += [p for p in sorted(_glob.glob(os.path.join(ROOT, \"data\", \"daily\", \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "scripts/update_zt_pool.py",
+   "sites": [
+    {
+     "line": 153,
+     "source_line": "cands = sorted(_glob.glob(os.path.join(DAILY_DIR, \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": true,
+   "face": "ALL_FILES_INCL_PHANTOMS"
+  },
+  {
+   "path": "live/paper.py",
+   "sites": [
+    {
+     "line": 173,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "monitor/build_status.py",
+   "sites": [
+    {
+     "line": 106,
+     "source_line": "for f in os.listdir(daily):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/ce_transfer.py",
+   "sites": [
+    {
+     "line": 84,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/combined_exit_screen.py",
+   "sites": [
+    {
+     "line": 103,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/composite_ic.py",
+   "sites": [
+    {
+     "line": 47,
+     "source_line": "files = sorted(os.listdir(daily))",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": false,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": false,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/contest_ytd_p1.py",
+   "sites": [
+    {
+     "line": 78,
+     "source_line": "for f in sorted(os.listdir(PATHS.daily_dir)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/daily_validate.py",
+   "sites": [
+    {
+     "line": 111,
+     "source_line": "return sorted(f[:-4] for f in os.listdir(PATHS.daily_dir)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": false,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": false,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/etf_grid_candidates.py",
+   "sites": [
+    {
+     "line": 102,
+     "source_line": "return sorted(f[:-4] for f in os.listdir(daily_dir)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": false,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": false,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/lowchurn_screen.py",
+   "sites": [
+    {
+     "line": 71,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/market_regime.py",
+   "sites": [
+    {
+     "line": 106,
+     "source_line": "return sorted(f[:-4] for f in os.listdir(PATHS.daily_dir)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/mass_trial_w1.py",
+   "sites": [
+    {
+     "line": 212,
+     "source_line": "for f in sorted(os.listdir(PATHS.daily_dir)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/mf_rot_backtest.py",
+   "sites": [
+    {
+     "line": 156,
+     "source_line": "for f in sorted(os.listdir(DATA)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/p1_strategy_screen.py",
+   "sites": [
+    {
+     "line": 50,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/p2_deepening.py",
+   "sites": [
+    {
+     "line": 72,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/p2_null_calibration.py",
+   "sites": [
+    {
+     "line": 57,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/p4_batch1_screen_gm.py",
+   "sites": [
+    {
+     "line": 40,
+     "source_line": "for f in sorted(os.listdir(daily)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/qa_smoke_run.py",
+   "sites": [
+    {
+     "line": 69,
+     "source_line": "files = sorted(f for f in os.listdir(daily)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/regime_calibration.py",
+   "sites": [
+    {
+     "line": 79,
+     "source_line": "return sorted(f[:-4] for f in os.listdir(PATHS.daily_dir)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/saturation_engine.py",
+   "sites": [
+    {
+     "line": 334,
+     "source_line": "csvs = [f for f in os.listdir(daily_dir)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": false,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": false,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/shortline_p1_ic.py",
+   "sites": [
+    {
+     "line": 142,
+     "source_line": "files = sorted(f for f in os.listdir(daily)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/t18_deep_axis.py",
+   "sites": [
+    {
+     "line": 102,
+     "source_line": "for f in sorted(os.listdir(DAILY)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": true,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": true,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "scripts/update_daily.py",
+   "sites": [
+    {
+     "line": 381,
+     "source_line": "return sorted(os.path.join(daily, f) for f in os.listdir(daily)",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": false,
+     "universe": 48
+    }
+   ],
+   "worst_universe": 48,
+   "worst_kind": "BARE_DIGIT",
+   "opens_files": false,
+   "face": "CORE48_ONLY"
+  },
+  {
+   "path": "Tools/_r879bmc_w18_freeze_facts.py",
+   "sites": [
+    {
+     "line": 327,
+     "source_line": "n_csv = len([f for f in os.listdir(daily) if f.endswith(\".csv\")]) \\",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/daily_panel_read_shape_audit.py",
+   "sites": [
+    {
+     "line": 139,
+     "source_line": "for n in os.listdir(daily_dir)",
+     "guard_expr": "s.isdigit()",
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    },
+    {
+     "line": 312,
+     "source_line": "names = sorted(n for n in os.listdir(daily) if n.lower().endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 454,
+     "source_line": "sites = extract_sites('for f in sorted(os.listdir(PATHS.daily_dir)):\\n'",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "BARE_DIGIT",
+     "opens_files": false,
+     "universe": 48
+    },
+    {
+     "line": 463,
+     "source_line": "sites = extract_sites('names = sorted(os.listdir(\"data/daily\"))\\nfor f in names:\\n'",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    },
+    {
+     "line": 469,
+     "source_line": "sites = extract_sites('for f in sorted(os.listdir(PATHS.daily_dir)):\\n'",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    },
+    {
+     "line": 476,
+     "source_line": "sites = extract_sites('for f in sorted(os.listdir(PATHS.daily_dir)):\\n'",
+     "guard_expr": "stem.isdigit() and len(stem) == 6",
+     "kind": "TWIN_AWARE",
+     "opens_files": false,
+     "universe": 1676
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/download_all_etf.py",
+   "sites": [
+    {
+     "line": 60,
+     "source_line": "done = set(f.replace(\".csv\", \"\") for f in os.listdir(PATHS.daily_dir) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/e24_regime_census.py",
+   "sites": [
+    {
+     "line": 58,
+     "source_line": "files = sorted(f for f in os.listdir(DAILY) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/e27_universe_expansion.py",
+   "sites": [
+    {
+     "line": 85,
+     "source_line": "for path in sorted(glob.glob(os.path.join(daily_dir, \"*.csv\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/e39_panel_census.py",
+   "sites": [
+    {
+     "line": 52,
+     "source_line": "return sorted(f for f in os.listdir(DAILY) if f.lower().endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 4222,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 4489,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 5178,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 5438,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 7104,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 7422,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 7900,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 8087,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 9385,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 10159,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 10578,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 10826,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 11964,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 12295,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 12741,
+     "source_line": "olds.extend(os.path.join(d, p) for p in os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": true,
+     "universe": 1725
+    },
+    {
+     "line": 19816,
+     "source_line": "hits = sorted(_glob.glob(os.path.join(d, pat)))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_capacity_at_size.py",
+   "sites": [
+    {
+     "line": 119,
+     "source_line": "for fn in sorted(os.listdir(daily_dir)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_cost_depth_year.py",
+   "sites": [
+    {
+     "line": 509,
+     "source_line": "for f in os.listdir(DAILY) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_cost_year_split.py",
+   "sites": [
+    {
+     "line": 329,
+     "source_line": "for f in os.listdir(DAILY) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_defense_spells.py",
+   "sites": [
+    {
+     "line": 171,
+     "source_line": "names = [n for n in os.listdir(PANEL_DIR) if n.endswith(\".csv\")]",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_forward.py",
+   "sites": [
+    {
+     "line": 153,
+     "source_line": "names = os.listdir(d)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_grid_floor.py",
+   "sites": [
+    {
+     "line": 385,
+     "source_line": "for p in os.listdir(DAILY) if os.path.isdir(DAILY) else []:",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_grid_ladder.py",
+   "sites": [
+    {
+     "line": 435,
+     "source_line": "for p in os.listdir(DAILY) if os.path.isdir(DAILY) else []:",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_open_gap.py",
+   "sites": [
+    {
+     "line": 73,
+     "source_line": "for path in sorted(glob.glob(pattern), reverse=True):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_premium_choice.py",
+   "sites": [
+    {
+     "line": 95,
+     "source_line": "for fn in sorted(os.listdir(daily_dir)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_premium_leak.py",
+   "sites": [
+    {
+     "line": 97,
+     "source_line": "files = [p for p in glob.glob(os.path.join(TICKET_DIR, \"TICKET-*.json\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 270,
+     "source_line": "for p in sorted(glob.glob(os.path.join(d, \"*.csv\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_skip_the_exit.py",
+   "sites": [
+    {
+     "line": 130,
+     "source_line": "names = [n for n in os.listdir(PANEL_DIR) if n.endswith(\".csv\")]",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_book_universe_leg_audit.py",
+   "sites": [
+    {
+     "line": 79,
+     "source_line": "files = sorted(glob.glob(os.path.join(daily_dir, \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_pool_survival.py",
+   "sites": [
+    {
+     "line": 92,
+     "source_line": "for p in sorted(pathlib.Path(daily_dir).glob(\"*.csv\")):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 129,
+     "source_line": "files = sorted(pathlib.Path(daily_dir).glob(\"*.csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_top200_grid_rule.py",
+   "sites": [
+    {
+     "line": 208,
+     "source_line": "for p in os.listdir(DAILY) if os.path.isdir(DAILY) else []:",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/etf_top200_tick_floor.py",
+   "sites": [
+    {
+     "line": 353,
+     "source_line": "for p in os.listdir(DAILY) if os.path.isdir(DAILY) else []:",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/live_picks_tradability_audit.py",
+   "sites": [
+    {
+     "line": 205,
+     "source_line": "files = sorted(f for f in os.listdir(DAILY_DIR) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/options_atm_iv_face.py",
+   "sites": [
+    {
+     "line": 637,
+     "source_line": "files += sorted(glob.glob(os.path.join(OPT, \"daily\", \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/panel_restatement_probe.py",
+   "sites": [
+    {
+     "line": 65,
+     "source_line": "disk = [f for f in os.listdir(DAILY) if f.endswith(\".csv\")]",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/paper_equity_recheck.py",
+   "sites": [
+    {
+     "line": 519,
+     "source_line": "for path in sorted(glob.glob(os.path.join(root, \"results\", \"paper\", \"*_paper.json\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/paper_recon_date_alignment.py",
+   "sites": [
+    {
+     "line": 264,
+     "source_line": "for path in sorted(glob.glob(os.path.join(root, \"results\", \"paper\", \"*_paper.json\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/paper_recon_reader_clock.py",
+   "sites": [
+    {
+     "line": 159,
+     "source_line": "for path in sorted(glob.glob(LEDGER_GLOB)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 168,
+     "source_line": "for path in glob.glob(os.path.join(export_dir, \"export-*.json\")):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/science_audit.py",
+   "sites": [
+    {
+     "line": 126,
+     "source_line": "for path in sorted(glob.glob(os.path.join(RESULTS_DIR, \"*.json\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 206,
+     "source_line": "for path in sorted(glob.glob(os.path.join(TRADER_DIR, \"*.json\"))):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/theme_ignition_census.py",
+   "sites": [
+    {
+     "line": 217,
+     "source_line": "files = sorted(os.listdir(\"data/daily\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/two_book_joint_drawdown.py",
+   "sites": [
+    {
+     "line": 337,
+     "source_line": "files = sorted(os.listdir(ETF_DIR))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/update_etf_wide.py",
+   "sites": [
+    {
+     "line": 100,
+     "source_line": "for fn in sorted(os.listdir(DATA_DIR)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 143,
+     "source_line": "for fn in sorted(os.listdir(DATA_DIR)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    },
+    {
+     "line": 171,
+     "source_line": "for fn in sorted(os.listdir(DATA_DIR)):",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/update_futures.py",
+   "sites": [
+    {
+     "line": 133,
+     "source_line": "cands += [p for p in sorted(_glob.glob(os.path.join(ROOT, \"data\", \"daily\", \"*.csv\")))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/update_options.py",
+   "sites": [
+    {
+     "line": 377,
+     "source_line": "disk_codes = sorted(os.path.splitext(f)[0] for f in os.listdir(PANEL_DIR)",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/w22_etf_holiday_census.py",
+   "sites": [
+    {
+     "line": 95,
+     "source_line": "files = sorted(f for f in os.listdir(DATA_DIR) if f.endswith(\".csv\"))",
+     "guard_expr": null,
+     "kind": "NO_GUARD",
+     "opens_files": false,
+     "universe": 1725
+    }
+   ],
+   "worst_universe": 1725,
+   "worst_kind": "NO_GUARD",
+   "opens_files": false,
+   "face": "COUNTS_PATHS_ONLY"
+  },
+  {
+   "path": "scripts/pool_audit.py",
+   "sites": [
+    {
+     "line": 66,
+     "source_line": "for f in sorted(os.listdir(PATHS.daily_dir)):",
+     "guard_expr": "stem.isdigit() and len(stem) == 6",
+     "kind": "TWIN_AWARE",
+     "opens_files": false,
+     "universe": 1676
+    }
+   ],
+   "worst_universe": 1676,
+   "worst_kind": "TWIN_AWARE",
+   "opens_files": false,
+   "face": "DEDUPED_FULL"
+  },
+  {
+   "path": "scripts/t18_deep_probe.py",
+   "sites": [
+    {
+     "line": 57,
+     "source_line": "for f in sorted(os.listdir(DAILY)):",
+     "guard_expr": "f[:-4].isdigit()",
+     "kind": "CANONICAL",
+     "opens_files": false,
+     "universe": 1676
+    }
+   ],
+   "worst_universe": 1676,
+   "worst_kind": "CANONICAL",
+   "opens_files": false,
+   "face": "DEDUPED_FULL"
+  },
+  {
+   "path": "scripts/theme_judge_p1.py",
+   "sites": [
+    {
+     "line": 140,
+     "source_line": "for f in os.listdir(daily):",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": true,
+     "universe": 1676
+    }
+   ],
+   "worst_universe": 1676,
+   "worst_kind": "CANONICAL",
+   "opens_files": true,
+   "face": "DEDUPED_FULL"
+  },
+  {
+   "path": "scripts/theme_judge_p2.py",
+   "sites": [
+    {
+     "line": 180,
+     "source_line": "for f in os.listdir(daily):",
+     "guard_expr": null,
+     "kind": "CANONICAL",
+     "opens_files": true,
+     "universe": 1676
+    }
+   ],
+   "worst_universe": 1676,
+   "worst_kind": "CANONICAL",
+   "opens_files": true,
+   "face": "DEDUPED_FULL"
+  }
+ ],
+ "verdict_rule": {
+  "CORE48_ONLY": "keeps <= 48 stems -> sees the core48 face, not the 1676-instrument panel",
+  "DEDUPED_FULL": "canonicalizes or twin-keys -> sees all 1676 instruments once",
+  "ALL_FILES_INCL_PHANTOMS": "no guard -> 1725 stems: 48 instruments counted twice + frozen slice(s) named as instruments",
+  "COUNTS_PATHS_ONLY": "no guard but the site never opens a file -> counts paths, cannot mis-price a bar (still prints 1725, not 1676)",
+  "UNMEASURABLE": "guard text present but not evaluable -> None, never 0"
+ },
+ "faces_named": {
+  "core48": "bare 6-digit files, history from 2020-01-02",
+  "wide": "exchange-prefixed files, full history back to listing",
+  "frozen": "research slices such as 510880_t73.csv -- never an instrument"
+ },
+ "phantom_evidence": {
+  "stems_seen": 1725,
+  "distinct_after_canonical": 1676,
+  "overcount": 49,
+  "named_as_symbols_but_not_instruments": [
+   "159901",
+   "159915",
+   "159919",
+   "159920",
+   "159928"
+  ],
+  "phantom_count": 49,
+  "core48_share_of_panel_pct": 2.86
+ }
+}
