@@ -38,6 +38,9 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 PROGRESS = os.path.join(ROOT, "logs", "smoke_progress.json")
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from smoke_singleflight import live_smokes  # noqa: E402
 
 
 def _pid_alive_and_is_smoke(pid):
@@ -128,6 +131,35 @@ def judge(prog, alive_fn=_pid_alive_and_is_smoke):
             "detail": "unknown state %r; starting a smoke is safe" % (state,)}
 
 
+def augment(verdict, live):
+    """Let the process table overrule the progress face about "is one running".
+
+    r2485: five detached smokes ran at once; the progress face names one writer,
+    so this probe said "pid 21996 is a live smoke" while four others walked the
+    tree beside it. The face can only ever describe ONE run -- a single-writer
+    face cannot count its peers -- so when the table sees any live smoke the
+    verdict is RUNNING regardless of what the face last wrote.
+    """
+    n = len(live or [])
+    if n == 0:
+        return verdict
+    pids = ", ".join(str(d.get("pid")) for d in live[:6])
+    if n == 1 and verdict["verdict"] == "SMOKE_RUNNING":
+        return verdict
+    if n == 1:
+        return {"verdict": "SMOKE_RUNNING", "rc": 1,
+                "detail": "progress face says %s but pid %s is a live smoke "
+                          "-- WAIT for it, do not start a second one"
+                          % (verdict["verdict"], pids),
+                "live": n}
+    return {"verdict": "SMOKE_RUNNING", "rc": 1,
+            "detail": "%d smokes are running AT ONCE (pids %s) -- the progress "
+                      "face can only name one of them; wait for the tree to "
+                      "quieten and treat this run's transcript as interleaved"
+                      % (n, pids),
+            "live": n}
+
+
 def _selftest():
     """Four fabricated faces + one pid-identity control. No repo writes."""
     cases = [
@@ -155,12 +187,29 @@ def _selftest():
                  "ts": "t"}, alive_fn=lambda pid: False)
     if "--" in got["detail"]:
         bad.append("finished-clean detail leaks a failure clause")
+    # r2485: the face says FINISHED but a smoke is live -> RUNNING (the face is
+    # one writer and cannot describe its peers)
+    got = augment({"verdict": "SMOKE_FINISHED", "rc": 0, "detail": "x"},
+                  [{"pid": 42}])
+    if got["verdict"] != "SMOKE_RUNNING" or got["rc"] != 1:
+        bad.append("live pid vs FINISHED face must read RUNNING, got %s"
+                   % got["verdict"])
+    # r2485: five concurrent smokes are reported as five, not as the face's one
+    got = augment({"verdict": "SMOKE_RUNNING", "rc": 1, "detail": "x"},
+                  [{"pid": 1}, {"pid": 2}, {"pid": 3}, {"pid": 4}, {"pid": 5}])
+    if "5 smokes are running AT ONCE" not in got["detail"]:
+        bad.append("five-way collision not named: %r" % got["detail"])
+    # control: no live pid must leave a finished verdict untouched
+    got = augment({"verdict": "SMOKE_FINISHED", "rc": 0, "detail": "x"}, [])
+    if got["verdict"] != "SMOKE_FINISHED":
+        bad.append("augment changed a verdict with no live smoke")
     if bad:
         print("SELFTEST FAILED (%d):" % len(bad))
         for b in bad:
             print("  - " + b)
         return 3
-    print("selftest: 6/6 PASS (4 states + pid-identity control + clean-clause)")
+    print("selftest: 9/9 PASS (4 states + pid-identity control + clean-clause "
+          "+ face-vs-table + five-way + no-live control)")
     return 0
 
 
@@ -188,6 +237,7 @@ def main(argv=None):
         sys.stdout.write("waiting: %s (%ds left)\n" % (verdict["detail"],
                                                       remaining))
         sys.stdout.flush()
+    verdict = augment(verdict, live_smokes())
     if args.json:
         print(json.dumps(verdict, ensure_ascii=False))
     else:
