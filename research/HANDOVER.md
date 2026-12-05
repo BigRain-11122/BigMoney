@@ -1,5 +1,40 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2480（2026-12-05 21:5x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no`/`round_t24xx` 键；本块只做「产物清单与完成状态」。
+> 本块覆盖 r2476→r2480。**本段只落了 5 行**（2476/2476 addendum/2477/2478/2478 tail/2479/2480 各一行，其中 2478 两行）——缺的行如实记录，不补写、不虚构。
+
+**本线产物（可核）**
+
+| 产物 | 状态 |
+|---|---|
+| r2480 `scripts/live_book_day_words.py` 上链（r2475 写好却只躺工作树）：CEO 一页纸每行「今天」点名出处，check rc0 ANCHORED（81 节/50 行=39 自带日期+11 继承+0 无来源），selftest 46/46，链腿 1/1 | 已交付 |
+| r2480 姊妹面 `daily_report_day_words` 同时核绿：35/35 句日期对上、29 条规则、0 判不了 | 已核 |
+| r2479 A 股面板闸改为「这一天要 ≥90% 的名字带上」并要求名字，半写的横截面不再被读成新鲜（12-04 覆盖 74.5% 时开续跑） | 已交付 |
+| r2477 契约腿自带 STALE 时归「第三态 UNVERIFIED」，不再把别人的重算记成自己的红（r1789 永久红族收口） | 已交付 |
+| r2478 分离冒烟改由计划任务承载 pythonw，活过工具 job object；`Tools/smoke_red_triage.py`（r2473）继续用于分诊 | 已交付 |
+| 本线未完成（如实）：①`Bigmoney-LoopWatchdog` S4U 翻转仍「拒绝访问」=需提权；②S6 全链未过 `--round=2444` 尾段（r2342 resume 工具在位）；③总控面板/日报（bm-a 单写面）在本机不计执笔；④astock 12-04 横截面 3,925/5,221=75.2%，刷新随父会话被连坐（bm-b 车道） | 未完成 |
+
+
+
+## 5x 幂等快照 · r2475（2026-12-04 21:2x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no`/`r24xx` 键；本块只做「产物清单与完成状态」核对与指针，不复述轮报告正文。
+> 本块覆盖 r2436→r2475。**报告文件里实际在册的只有 18 行**（r2437/2457-2465/2467-2475 有行，r2438-2456 与 r2466 无行）——缺口如实记录，不补写、不虚构。
+
+**本线产物（可核）**
+
+| 产物 | 状态 |
+|---|---|
+| r2475 CEO 页日词全部变成可核对的声明：`scripts/live_book_day_words.py` 新增 24 条 claim rule（每句「今天/今日」的日期都指向发它的那张面）+ 3 句无日期改成把场次写进词 + check 在自面比页面旧时先印 `STALE`（此前它从不说 STALE，链按 r1850 契约就永远不付写者，面冻在 2026-11-26）。判词 `ANCHORED`：50 行日词 / 0 行无来源 / 36 处日期 36 对上；selftest 46/46 | 已发布（本轮 commit） |
+| r2475 冒烟 15 红 → 24 条定向链腿全部 rc=0 复绿（admit_cost_ladder / year_caliber / premium_leak / k_grid / day_delta / exec_delta / astock_resid_veto / futures_tsmom / sibling / swap / premium_forward 等）；末条 live_book_day_words 从源头修（见上）；smoke 的 live-quote 腿还在要 r1894 已退役的「今晚的收盘」字面 → 改成要它自己会印的那句 | 已发布（同 commit） |
+| r2474 收盘后先拍的 NAV 板是空的（53B、codes=null）而旧门只问「文件在不在」→ 门改成「0 只净值=可重采」+45 分钟节流；补采后 1,191 只基金有当日净值，六条账本面在新分母上重 derive 全绿；页自检 L79 按 r2208 切到节内断言 | 已发布（轮报告 r2474 行） |
+| r2469-r2472 CEO 页定日收敛：先修 day_delta 的 STALE，再把四面从 12-02 推到新 bar；把「24 节读的是更新的 bar」量成钱（带钱的只有四节）；新增 `Tools/probe_book_page_inputs.py`（只比 mtime 的 STALE 探针）+ 链腿 `book_page_inputs` | 已发布（轮报告 r2469-r2472 行） |
+| r2457-r2468 top-200 周四隔夜方向四次判决：统计腿 NO_EDGE（−8.38bp t=−2.68）→ 成本腿 INDETERMINATE → 分钟档修正常本后 CLOSE_LINE → 报价栅格地板 8.76bp 一格往返 10.76bp > gross 7.66bp → CLOSE_LINE_NO_REACHABLE_GRID；同时把生产书成本尺子按深度叠成 3 档（3.53/8.60/13.67 bp/边 → CAGR 12.42/11.68/10.96%），k≤3 内没有一年被做成亏损 | 已发布（轮报告各行） |
+| r2473 冒烟分诊工具 `Tools/smoke_red_triage.py`：把每条红按 kind 分档并当场重跑（HEALED_SINCE / STILL_RED / UNKNOWN），判据仍是「再问一次它还红不红」 | 已发布（轮报告 r2473 行） |
+| 本轮全量套件 `results/_smoke_r2475.out.txt`（分离冒烟，本轮启动） | 在飞→结果见 round_reports-bm-c.md r2475 行 |
+| 本线未完成（如实）：①`Bigmoney-LoopWatchdog` 的 S4U 翻转仍「拒绝访问」=需提权（每轮都报）；②S6 全链（471 腿）本轮仍只按 `--only` 跑相关族（24 腿 + 1 腿复跑），未整跑；③r2438-r2456、r2466 在轮报告里没有行（缺口，不补写）；④`data/daily` 少数停牌/新券未到 12-04 属数据面事实非故障 | 记于 `state-bm-c.json` 的 `round_no=2475` |
+
+
 ## 5x 幂等快照 · r2435（2026-12-03 22:0x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no`/`r24xx` 键；本块只做「产物清单与完成状态」核对与指针，不复述轮报告正文。
 > 本块覆盖 r2421→r2435。**r1921→r2420 的正文只在轮报告行与 state 键里**（上一块停在 r1920，这一段 500 轮的快照缺口如实记录，不补写、不虚构）。
