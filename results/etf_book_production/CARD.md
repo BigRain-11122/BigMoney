@@ -9,7 +9,7 @@ Config: 12 names of a 1545-instrument bond-free pool, rebalance every 20 bars, 1
 | 2020-2023 -- as coded | 4.2% | 0.48 | -11.3% | 9.9% | 8% (1.24x) |
 | 2024 onwards -- as coded | 17.6% | 1.66 | -10.3% | 10.5% | 8% (1.31x) |
 
-**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-04 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.37pp/yr apart on the same panel). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
+**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-04 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.34pp/yr apart on the same panel). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
 
 Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row 2 is the same rule with the score held one bar back -- the fill this card declares. Size off row 2.
 
@@ -24,14 +24,12 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `88a32646bfc409ac` (5295 bars x 1654 symbols, 2005-02-23->2026-12-04, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: DIFFERENT_DAYS** -- card 2026-12-04 / ticket 2026-12-04 / page 2026-12-03 (compared at 2026-12-04 18:53:04); priced on different bars: card 2026-12-04 / ticket 2026-12-04 / page 2026-12-03. A reader comparing numbers across these papers is comparing two different books, so read the lagging one only as history.
+**Priced day: SAME_DAY** -- card 2026-12-04 / ticket 2026-12-04 / page 2026-12-04 (compared at 2026-12-06 03:53:46); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: MIXED_WORLDS** -- 11 faces priced 2 different panels (0da5db6f, 88a32646): per-cell deltas across worlds are world differences, not rule effects.
 2 of 10 arms priced the card's own panel and keep their labels (buffer_k02, buffer_k05); the 8 withheld one(s) still price another panel (buffer_k05_cost20, buffer_k10, buffer_k20, buffer_k40, cost0, cost05, cost20, cost40), so their verdicts are not part of this reading.
 
-**Label null: 96.3% REJECT** -- the same rule called an effect-free panel REJECT in that share of 20000 trials, so a published REJECT carries almost no information; the rare branch (NOT-SEPARABLE 3.7%, ADOPT 0.0%) is the one that reads.
-
-The null was simulated on 2026-12-02; these arm faces price 2026-12-04 -- do not read the frequency as today's.
+**Label null: 96.6% REJECT** -- the same rule called an effect-free panel REJECT in that share of 20000 trials, so a published REJECT carries almost no information; the rare branch (NOT-SEPARABLE 3.4%, ADOPT 0.0%) is the one that reads.
 
 **Width floor: an extrapolation, and its own test point refutes it.** The name count comes from continuing a fitted line past its last measured arm; priced at the unseen k=0.30 the line predicted +1.037pp and the arm's own cells said +0.683pp -- gap 0.354pp against a 0.216pp tolerance, so the read-back face publishes REFUTED. Read the width as an extrapolation with no support at that distance, not as a measurement.
 

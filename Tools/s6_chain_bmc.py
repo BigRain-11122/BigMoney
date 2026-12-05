@@ -98,6 +98,19 @@ LEGS = [
     ("data_lane_tail_certification",
      ["python", "scripts/data_lane_freshness.py", "certify"]),
     ("data_lane_freshness", ["python", "scripts/data_lane_freshness.py", "run"]),
+    # r2498: every freshness face on this table judges a lane by ITS OWN envelope
+    # ("my cutoff covers the expected bar"), so a source that refuses this machine
+    # reads as "nothing to do". Measured 2026-12-06: moneyflow printed
+    # `no-op: panel fresh` while its panel tail was 2026-11-20 against an official
+    # 2026-12-04, and 38 of 40 lines in its refresh log were RemoteDisconnected.
+    # Three faces are read from three different places on purpose -- panel bytes on
+    # disk / the collector status envelope / the refresh log terminal verbs -- and
+    # never merged into one number. SOURCE_DOWN is deliberately NOT spelled STALE:
+    # paying the collector again cannot fix a source that closes every connection
+    # (r1850 says only STALE earns a paid re-derive; r2475 family).
+    ("lane_source_truth",
+     ["python", "scripts/lane_source_truth.py", "--check",
+      "--json", "results/lane_source_truth.json"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

@@ -215,6 +215,21 @@ def trading_days_back(anchor, dates, n):
     return prior[0] if prior else None
 
 
+def _trading_days_between(earlier, later, dates):
+    """Sessions strictly after `earlier` up to and including `later`; None if no calendar.
+
+    `dates=None` means "use the lane's own calendar", the same default
+    `expected_latest_bar_date` takes -- otherwise a default-path caller prints
+    "None trading days behind", which is a number that reads like a sentence.
+    """
+    if dates is None:
+        dates = _load_trading_dates()
+    if not dates:
+        return None
+    lo, hi = str(earlier), str(later)
+    return sum(1 for d in dates if lo < d <= hi)
+
+
 def stale_gate(panel_cutoff, now, dates=None, max_age_td=STALE_TD):
     """(needs_refresh, reason). Zero-network freshness verdict for the panel."""
     if panel_cutoff is None:
@@ -227,8 +242,16 @@ def stale_gate(panel_cutoff, now, dates=None, max_age_td=STALE_TD):
         required = (dt.date.fromisoformat(expected)
                     - dt.timedelta(days=28)).isoformat()  # degenerate approx
     if str(panel_cutoff) >= required:
-        return False, (f"panel cutoff {panel_cutoff} within {max_age_td} trading "
-                       f"days of {expected} (rolling 120td window keeps it gapless)")
+        # r2498: the 20td window is a BACKFILL tolerance, not a freshness claim.
+        # Measured 2026-12-06: cutoff 2026-11-20 vs expected 2026-12-04 -- ten
+        # official sessions behind, the source refusing every connection -- while
+        # this branch printed "fresh" and the word "gapless".  The verdict stays
+        # the same (do not pay a retry a closed source will refuse, r2493/r1850);
+        # only the sentence changes, and it now names the distance.
+        behind = _trading_days_between(panel_cutoff, expected, dates)
+        return False, (f"panel cutoff {panel_cutoff} is {behind} trading days "
+                       f"behind {expected} -- carried inside the {max_age_td}td "
+                       f"backfill window, NOT gapless")
     return True, f"panel cutoff {panel_cutoff} older than {required} (stale)"
 
 
@@ -1326,6 +1349,14 @@ def _selftest():
     assert trading_days_back("2026-09-23", cal, 20) == "2026-09-03"  # prior[-20]: Sep 1..22 = 20 synthetic trading days back from anchor
     needs, _ = stale_gate("2026-09-22", dt.datetime(2026, 9, 24, 7, 0), cal)
     assert not needs
+    # r2498: carried-inside-the-window is NOT the same sentence as fresh.  Two
+    # sessions behind must name "2 trading days behind" and must never print
+    # "gapless" (2026-12-06: ten days behind read as healthy).
+    needs, why = stale_gate("2026-09-21", dt.datetime(2026, 9, 24, 7, 0), cal)
+    assert not needs                                            # still not paid
+    assert "2 trading days behind" in why and "NOT gapless" in why, why
+    needs, why = stale_gate("2026-09-22", dt.datetime(2026, 9, 24, 7, 0), cal)
+    assert "keeps it gapless" not in why, why
     needs, why = stale_gate("2026-08-20", dt.datetime(2026, 9, 24, 7, 0), cal)
     assert needs and "stale" in why
     needs, _ = stale_gate(None, dt.datetime(2026, 9, 24, 7, 0), cal)

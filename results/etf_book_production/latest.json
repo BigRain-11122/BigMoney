@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-04 18:53:04",
+ "ts": "2026-12-06 03:53:46",
  "evidence_cutoff": "2026-12-04",
  "feed_status": {
   "ticket_bar": "2026-12-04",
@@ -174,40 +174,40 @@
   "null_calibration": {
    "artifact": "results/etf_book_rule_null.json",
    "status": "ok",
-   "detail": "an effect-free panel reads REJECT 96.3% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.7%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.8x smaller than one sigma (2.06pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
-   "reject_share": 0.9632,
-   "not_separable_share": 0.0368,
+   "detail": "an effect-free panel reads REJECT 96.6% of the time, so a published REJECT transmits almost nothing; the rule's informative branch is the rare one (NOT-SEPARABLE 3.4%, ADOPT 0.0%, NOT-ASSESSED 0.0%). Mechanism: the cell floor -0.15pp is 13.1x smaller than one sigma (1.97pp) of these cells, so about half of them land under it by chance and the not-worse share (floor 0.80) fails by construction",
+   "reject_share": 0.9657,
+   "not_separable_share": 0.0343,
    "adopt_share": null,
    "trials": 20000,
    "label": "REJECT_IS_THE_DEFAULT",
-   "evidence_cutoff": "2026-12-02",
+   "evidence_cutoff": "2026-12-04",
    "bar_now": "2026-12-04"
   },
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "2 of 4 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 4,
+   "detail": "2 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "n_reject": 5,
    "n_reject_standing": 2,
    "standing": [
     "buffer_k05_cost20",
     "cost40"
    ],
    "overturned": [
+    "buffer_k02",
     "buffer_k05",
-    "buffer_k20",
-    "buffer_k40",
+    "buffer_k10",
     "cost0",
     "cost05",
     "cost20"
    ],
    "overstated": [
-    "buffer_k40",
+    "buffer_k05",
+    "buffer_k10",
     "cost20"
    ],
    "understated": [
-    "buffer_k05",
-    "buffer_k20",
+    "buffer_k02",
     "cost0",
     "cost05"
    ],
@@ -215,16 +215,16 @@
     {
      "arm": "buffer_k02",
      "frozen_label": "NOT-SEPARABLE",
-     "verdict": "NOT-SEPARABLE",
-     "sign_cells": 11,
-     "cells_positive": 6
-    },
-    {
-     "arm": "buffer_k05",
-     "frozen_label": "NOT-SEPARABLE",
      "verdict": "SPLIT",
      "sign_cells": 12,
      "cells_positive": 10
+    },
+    {
+     "arm": "buffer_k05",
+     "frozen_label": "REJECT",
+     "verdict": "NOT-SEPARABLE",
+     "sign_cells": 12,
+     "cells_positive": 7
     },
     {
      "arm": "buffer_k05_cost20",
@@ -235,31 +235,31 @@
     },
     {
      "arm": "buffer_k10",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 8
+     "cells_positive": 7
     },
     {
      "arm": "buffer_k20",
      "frozen_label": "NOT-SEPARABLE",
-     "verdict": "BETTER",
-     "sign_cells": 12,
-     "cells_positive": 12
-    },
-    {
-     "arm": "buffer_k40",
-     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
      "cells_positive": 8
+    },
+    {
+     "arm": "buffer_k40",
+     "frozen_label": "NOT-SEPARABLE",
+     "verdict": "NOT-SEPARABLE",
+     "sign_cells": 12,
+     "cells_positive": 10
     },
     {
      "arm": "cost0",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "BETTER",
      "sign_cells": 12,
-     "cells_positive": 11
+     "cells_positive": 12
     },
     {
      "arm": "cost05",
@@ -271,9 +271,9 @@
     {
      "arm": "cost20",
      "frozen_label": "REJECT",
-     "verdict": "SPLIT",
+     "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 2
+     "cells_positive": 5
     },
     {
      "arm": "cost40",
@@ -284,7 +284,7 @@
     }
    ],
    "verdict": "SOME_REJECTS_STAND",
-   "evidence_cutoff": "2026-12-02",
+   "evidence_cutoff": "2026-12-04",
    "bar_now": "2026-12-04"
   },
   "receipt": {
@@ -337,12 +337,12 @@
   "faces": {
    "card": "2026-12-04",
    "ticket": "2026-12-04",
-   "page": "2026-12-03"
+   "page": "2026-12-04"
   },
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced on different bars: card 2026-12-04 / ticket 2026-12-04 / page 2026-12-03",
+  "verdict": "SAME_DAY",
+  "detail": "all three papers priced the 2026-12-04 bar",
   "missing": [],
-  "same_day": false
+  "same_day": true
  },
  "live_book": {
   "available": true,
@@ -354,7 +354,7 @@
   "ticket_k": 0.431646,
   "ticket_is_prefix_of_card": true,
   "same_priced_bar": true,
-  "gap_pp": -1.37,
+  "gap_pp": -1.34,
   "source": "results/etf_book_order/latest.json",
   "card_bar": "2026-12-04"
  },
