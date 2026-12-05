@@ -1,8 +1,8 @@
 {
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
- "day": "2026-12-04",
- "generated": "2026-12-04T20:32:46",
+ "day": "2026-12-06",
+ "generated": "2026-12-06T04:59:40",
  "market": {
   "state": "RED",
   "asof": "2026-12-04",
@@ -379,7 +379,7 @@
    "source": "results/etf_book_cap_trim_toll.json",
    "sentence": "帽子的价目表：沿 β 面 69 个窗里 24 个超帽、累计多拿 2,631,404 元，严格跟着帽子卖光再买回付 4,210 元，净值的 0.42%；今天这笔要卖 19,543 元（144 手整手·往返 31 元），还不到帽子自己的噪声带 58,920 元（±5.9pp），按日读数属尺子分辨率以内（trim 账截止 2026-11-24）",
    "evidence_cutoff": "2026-11-24",
-   "generated": "2026-12-03T04:42:49",
+   "generated": "2026-12-06T03:24:26",
    "verdict_day": "TRIM_IS_INSIDE_THE_RULER",
    "verdict_path": "CAP_BINDS_SOME_WINDOWS",
    "trim_cny": 19543.03,
@@ -400,13 +400,13 @@
   "positions_cny": 1966429.11,
   "pnl_cny": -54663.8,
   "return_pct": -0.9111,
-  "day_prior": "2026-12-03",
-  "day_prior_equity_cny": 5947442.77,
-  "day_pnl_cny": -2106.57,
-  "day_pct": -0.0354,
+  "day_prior": "2026-12-04",
+  "day_prior_equity_cny": 5945336.2,
+  "day_pnl_cny": 0.0,
+  "day_pct": 0.0,
   "face_total_equity_cny": 5945336.2,
   "face_agrees": true,
-  "source": "results/paper_export/export-2026-12-04.json"
+  "source": "results/paper_export/latest.json"
  },
  "paper_cash": {
   "present": true,
@@ -427,8 +427,8 @@
  },
  "intraday": {
   "feed": "T-104 minute_feed (rolling 1m archive, bm-b lane)",
-  "today": "2026-12-04",
-  "asof": "2026-12-04 15:00:00",
+  "today": "2026-12-06",
+  "asof": null,
   "n_held_with_feed": 2,
   "n_live": 0,
   "rows": [
@@ -444,12 +444,12 @@
    },
    {
     "symbol": "510050",
-    "status": "LAGGED",
-    "latest_bar": "2026-12-04 15:00:00",
+    "status": "PREV_SESSION",
+    "latest_bar": null,
     "latest_close": 2.891,
-    "prev_session_close": 2.895,
-    "day_change_pct": -0.14,
-    "age_min": 332.8
+    "prev_session_close": 2.891,
+    "day_change_pct": null,
+    "note": "上一场收盘档（今日 09:15 起随源点亮）"
    },
    {
     "symbol": "511010",
@@ -534,16 +534,16 @@
   "track": {
    "about": "2026-12-02",
    "entry_bar": "2026-12-03",
-   "cutoff": "2026-12-03",
-   "sessions": 1,
+   "cutoff": "2026-12-04",
+   "sessions": 2,
    "n_measured": 20,
-   "ret_pct": 0.0,
-   "bench_n": 5195,
-   "bench_ret_pct": 0.0,
-   "excess_pp": 0.0,
-   "style_n": 2597,
-   "style_ret_pct": 0.0,
-   "style_excess_pp": 0.0,
+   "ret_pct": -1.2211,
+   "bench_n": 3925,
+   "bench_ret_pct": -3.8464,
+   "excess_pp": 2.6253,
+   "style_n": 2134,
+   "style_ret_pct": -2.9549,
+   "style_excess_pp": 1.7338,
    "style_why": null,
    "cost": {
     "basis": "sleeve only -- the two rulers are left gross and the page says so, so the net excess is the conservative reading",
@@ -561,9 +561,9 @@
     "sold_weight": 0.3,
     "source": "knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer both sides, +5bp stamp tax sell-side only)"
    },
-   "ret_net_pct": -0.0938,
-   "excess_net_pp": -0.0938,
-   "style_excess_net_pp": -0.0938
+   "ret_net_pct": -1.315,
+   "excess_net_pp": 2.5315,
+   "style_excess_net_pp": 1.6399
   },
   "track_previous": {
    "about": "2026-12-01",
@@ -612,7 +612,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 84191.0
+    "last_append_age_min": 86137.9
    },
    {
     "family": "FUND-VALUE-P1",
@@ -620,7 +620,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 85035.4
+    "last_append_age_min": 86982.4
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -628,7 +628,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 81828.8
+    "last_append_age_min": 83775.7
    }
   ]
  },
@@ -639,7 +639,7 @@
   "first_bar": "2026-10-23",
   "last_bar": "2026-12-04",
   "n_bars": 31,
-  "book_nav": 0.99006,
+  "book_nav": 0.990057,
   "book_ret_pct": -0.994,
   "bench_nav": 0.960458,
   "bench_ret_pct": -3.954,
@@ -664,9 +664,9 @@
    "2y": 16.579,
    "3y": 13.537
   },
-  "years_for_80pct_power": 14.9,
+  "years_for_80pct_power": 15.1,
   "provisional_bars": [
-   "2026-12-03"
+   "2026-12-04"
   ],
   "drift_gate": "settled_bars_only",
   "panel_last_bar": "2026-12-04",
@@ -712,6 +712,25 @@
    "all_negative": false,
    "all_positive": true
   }
+ },
+ "etf_book_vs_cash": {
+  "present": true,
+  "path": "results/etf_book_forward_vs_cash.json",
+  "generated": "2026-12-06T04:35:30+0800",
+  "cutoff": "2026-12-04",
+  "first_bar": "2026-10-23",
+  "last_bar": "2026-12-04",
+  "bars": 31,
+  "book_nav": 0.990057,
+  "book_pct": -0.994,
+  "cash_nav": 1.001446,
+  "cash_pct": 0.145,
+  "cash_ann_pct": 1.26,
+  "basket_nav": 0.960458,
+  "d_cash_bp": -113.9,
+  "noise_band_pp": 5.846,
+  "inside_band": true,
+  "cash_tape": "data/repo_daily/GC001.csv"
  },
  "etf_permission": {
   "present": true,
@@ -783,7 +802,7 @@
   "file": "TICKET-2026-12-04.json",
   "bar": "2026-12-04",
   "decision_bar": "2026-12-04",
-  "generated": "2026-12-04T18:53:50+08:00",
+  "generated": "2026-12-06T04:57:38+08:00",
   "rows": [
    {
     "symbol": "510760",
@@ -1061,7 +1080,7 @@
    "declaration_status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
    "declaration_bar": "2026-12-04",
    "declaration_actions": 0,
-   "positions_source": "ticket_embedded"
+   "positions_source": "face@2026-12-04"
   },
   "admission": {
    "present": true,
@@ -1969,17 +1988,17 @@
   "cagr_with_pct": 12.07,
   "cagr_gain_pp": 0.59,
   "sharpe_without": 1.131,
-  "sharpe_with": 1.182,
+  "sharpe_with": 1.183,
   "maxdd_without_pct": -10.21,
   "maxdd_with_pct": -10.12,
   "idle_share_median": 0.2971,
-  "bars_with_cash": 1416,
-  "bars": 1676,
+  "bars_with_cash": 1417,
+  "bars": 1677,
   "cny_per_year_on_1m": 5900.0,
-  "cash_vehicle_net_pct": 1.7674,
+  "cash_vehicle_net_pct": 1.767,
   "gap_bp": 0.0049,
-  "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T16:30:59"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T02:51:58"
  },
  "book_identity": {
   "path_ledger": "results/etf_book_forward/LEDGER.json",
@@ -2060,11 +2079,11 @@
     "executable_lots": 0,
     "executable_state": "WITHDRAWN",
     "withdrawn_lots": 4,
-    "first_rung_cny": 1171337.25,
-    "gap_cny": 171337.25,
-    "gap_pct": 17.1337,
+    "first_rung_cny": 1172895.38,
+    "gap_cny": 172895.38,
+    "gap_pct": 17.2895,
     "desk_lots": 4,
-    "desk_multiple": 4.6853,
+    "desk_multiple": 4.6916,
     "paper_lots": 4,
     "paper_label": "FUNDED_BY_A_LARGER_CAPITAL"
    }
@@ -2073,9 +2092,9 @@
   "executable_lots_total": 0,
   "withdrawn_lots_total": 8,
   "paper_lots_total": 8,
-  "funding_all_cny": 2355415.5,
+  "funding_all_cny": 2356973.63,
   "cheapest_product": "IM",
-  "cheapest_cny": 1171337.25,
+  "cheapest_cny": 1172895.38,
   "roads": [
    {
     "road": "fund_to_first_rung",
@@ -2098,7 +2117,7 @@
    {
     "road": "fund_to_first_rung",
     "product": "IM",
-    "needs_cny": 1171337.25,
+    "needs_cny": 1172895.38,
     "needs_pct": null,
     "gets": "1 lot (and one more lot per further rung)",
     "adopted": true,
@@ -2108,7 +2127,7 @@
     "road": "B_keep_capital_lower_target",
     "product": "IM",
     "needs_cny": null,
-    "needs_pct": 9.3707,
+    "needs_pct": 9.3832,
     "gets": "1 lot(s)",
     "adopted": false,
     "because_not": "that road spends drawdown tolerance to fit a contract -- see the adoption record"
@@ -2119,9 +2138,9 @@
   "decided_in": "bm-c round 1780",
   "scope": "the executable ticket only. The forward paper series is an append-only evidence line: it is re-labelled FUNDED_BY_A_LARGER_CAPITAL, never rewritten, truncated or deleted",
   "reversal": "fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve",
-  "sentence": "To open this book at all needs 1,171,337 CNY of capital (IM account). IC is 184,078 CNY short of its first lot (capital 1,000,000, gap 18.41%). IM is 171,337 CNY short of its first lot (capital 1,000,000, gap 17.13%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.",
-  "source_generated": "2026-12-04T16:31:38+08:00",
-  "evidence_cutoff": "2026-12-03",
+  "sentence": "To open this book at all needs 1,172,895 CNY of capital (IM account). IC is 184,078 CNY short of its first lot (capital 1,000,000, gap 18.41%). IM is 172,895 CNY short of its first lot (capital 1,000,000, gap 17.29%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.",
+  "source_generated": "2026-12-06T02:52:14+08:00",
+  "evidence_cutoff": "2026-12-04",
   "source_face": "results/idx_fut_carry_sizing_spec.json",
   "ladder_face": "results/idx_fut_carry_capital_ladder.json"
  },
@@ -2181,32 +2200,32 @@
   "band_edge_pct": 20,
   "accounts": {
    "IC": {
-    "basis_pct": -0.369,
-    "percentile": 82.2,
+    "basis_pct": -0.889,
+    "percentile": 61.8,
     "in_band": false,
     "passes_rule": true
    },
    "IF": {
-    "basis_pct": -0.594,
-    "percentile": 69.8,
+    "basis_pct": -0.923,
+    "percentile": 51.4,
     "in_band": false,
     "passes_rule": true
    },
    "IH": {
-    "basis_pct": -0.821,
+    "basis_pct": -0.825,
     "percentile": 41.8,
     "in_band": false,
     "passes_rule": true
    },
    "IM": {
-    "basis_pct": -0.332,
-    "percentile": 89.0,
+    "basis_pct": -0.722,
+    "percentile": 71.8,
     "in_band": false,
     "passes_rule": true
    }
   },
-  "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T16:25:36+08:00"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T02:37:33+08:00"
  },
  "carry_cash_leg": {
   "present": true,
@@ -2276,7 +2295,7 @@
     "carry_at_target_pct": 12.062,
     "corr_with_book": -0.041,
     "blend_gain_sharpe": 0.329,
-    "caliber_spread_pp": 6.937
+    "caliber_spread_pp": 6.932
    },
    "IF": {
     "verdict": "REFUSE",
@@ -2284,71 +2303,71 @@
     "carry_at_target_pct": 6.516,
     "corr_with_book": 0.049,
     "blend_gain_sharpe": 0.136,
-    "caliber_spread_pp": 4.149
+    "caliber_spread_pp": 4.147
    },
    "IH": {
     "verdict": "REFUSE",
     "why": "at 8.0% vol the sleeve earns 4.30% against the book's 11.57%",
-    "carry_at_target_pct": 4.298,
+    "carry_at_target_pct": 4.296,
     "corr_with_book": 0.053,
-    "blend_gain_sharpe": 0.087,
-    "caliber_spread_pp": 4.128
+    "blend_gain_sharpe": 0.086,
+    "caliber_spread_pp": 4.126
    },
    "IM": {
     "verdict": "SLEEVE_CANDIDATE",
-    "why": "carry 12.15% at target risk, corr -0.064, blend Sharpe +0.392",
-    "carry_at_target_pct": 12.149,
-    "corr_with_book": -0.064,
-    "blend_gain_sharpe": 0.392,
-    "caliber_spread_pp": 6.204
+    "why": "carry 12.02% at target risk, corr -0.063, blend Sharpe +0.388",
+    "carry_at_target_pct": 12.024,
+    "corr_with_book": -0.063,
+    "blend_gain_sharpe": 0.388,
+    "caliber_spread_pp": 6.195
    }
   },
   "candidates": [
    "IC",
    "IM"
   ],
-  "book_ann_pct": 11.487,
-  "book_ann_compound_pct": 11.572,
+  "book_ann_pct": 11.485,
+  "book_ann_compound_pct": 11.57,
   "vol_target_pct": 8.0,
-  "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T16:25:51"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T02:47:41"
  },
  "carry_margin": {
   "present": true,
   "path": "results/idx_fut_carry_margin.json",
   "verdict": "VOL_RULER_IS_THE_GATE",
-  "sentence": "保证金不是门槛：保证金臂要追平波动臂首档，需要初始保证金率到 90.1%、93.0%（IC/IM 各自的临界值），而现实中券商收 12-15%。所以开仓资金线仍由 8% 波动尺决定；保证金只吃掉其中一部分现金，不改变 1 手首档。反过来说——若改用保证金口径，账户能开的杠杆是波动预算的若干倍，风险会失控，这正是不能拿保证金当尺子的原因。",
+  "sentence": "保证金不是门槛：保证金臂要追平波动臂首档，需要初始保证金率到 93.1%、97.3%（IC/IM 各自的临界值），而现实中券商收 12-15%。所以开仓资金线仍由 8% 波动尺决定；保证金只吃掉其中一部分现金，不改变 1 手首档。反过来说——若改用保证金口径，账户能开的杠杆是波动预算的若干倍，风险会失控，这正是不能拿保证金当尺子的原因。",
   "gates": {
    "IC": "VOL_RULER",
    "IM": "VOL_RULER"
   },
   "breakeven_rate_pct": {
-   "IC": 90.1125,
-   "IM": 93.0401
+   "IC": 93.1172,
+   "IM": 97.3163
   },
   "ruler_gap": {
-   "IC": 3.933,
-   "IM": 3.967
+   "IC": 4.064,
+   "IM": 4.15
   },
   "accounts": {
    "IC": {
-    "notional_cny": 1314000.0,
+    "notional_cny": 1271600.0,
     "vol_rung_cny": 1184078.25,
-    "margin_rung_cny": 301037.4,
-    "initial_margin_cny": 183960.0,
-    "call_trigger_pct": 62.1035,
-    "breakeven_rate_pct": 90.1125,
+    "margin_rung_cny": 291323.56,
+    "initial_margin_cny": 178024.0,
+    "call_trigger_pct": 64.6411,
+    "breakeven_rate_pct": 93.1172,
     "worst_intraday_pct": -8.91,
     "worst_intraday_date": "2018-06-19",
     "gate": "VOL_RULER"
    },
    "IM": {
-    "notional_cny": 1258960.0,
-    "vol_rung_cny": 1171337.25,
-    "margin_rung_cny": 295245.0,
-    "initial_margin_cny": 176254.4,
-    "call_trigger_pct": 65.4306,
-    "breakeven_rate_pct": 93.0401,
+    "notional_cny": 1205240.0,
+    "vol_rung_cny": 1172895.38,
+    "margin_rung_cny": 282646.86,
+    "initial_margin_cny": 168733.6,
+    "call_trigger_pct": 68.971,
+    "breakeven_rate_pct": 97.3163,
     "worst_intraday_pct": -9.4515,
     "worst_intraday_date": "2024-02-05",
     "gate": "VOL_RULER"
@@ -2360,8 +2379,8 @@
    14.000000000000002,
    15.0
   ],
-  "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T16:31:38+0800"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T02:52:14+0800"
  },
  "futures_panel": {
   "present": true,
@@ -2404,8 +2423,8 @@
   "window_cut": "2026-11-25",
   "writer_script": "scripts/update_futures_contracts.py",
   "writer_verdict": "ADVANCED",
-  "writer_generated": "2026-12-04T16:31:18+0800",
-  "source_generated": "2026-12-04T16:31:37+08:00",
+  "writer_generated": "2026-12-06T02:52:01+0800",
+  "source_generated": "2026-12-06T02:52:13+08:00",
   "evidence_cutoff": "2026-12-04"
  },
  "futures_gaps": {
@@ -2445,8 +2464,8 @@
    ]
   ],
   "control_held": true,
-  "carried_from": "2026-12-04T07:18:30+0800",
-  "source_generated": "2026-12-04T16:31:37+0800",
+  "carried_from": "2026-12-04T16:31:37+0800",
+  "source_generated": "2026-12-06T02:52:13+0800",
   "evidence_cutoff": "2026-09-21"
  },
  "carry_roll_cost": {
@@ -2476,7 +2495,7 @@
     "floor_bp": 1.5,
     "rolls": 89,
     "drag_floor_pp": 0.166,
-    "drag_measured_pp": 2.327,
+    "drag_measured_pp": 2.326,
     "gap_floor_pp": null,
     "gap_measured_pp": null
    },
@@ -2485,13 +2504,13 @@
     "floor_bp": 1.5,
     "rolls": 23,
     "drag_floor_pp": 0.08,
-    "drag_measured_pp": 1.499,
-    "gap_floor_pp": 9.309,
-    "gap_measured_pp": 7.89
+    "drag_measured_pp": 1.498,
+    "gap_floor_pp": 9.314,
+    "gap_measured_pp": 7.896
    }
   },
-  "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T16:25:51"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T02:47:41"
  },
  "carry_marks": {
   "present": true,
@@ -2502,14 +2521,14 @@
     "state": "backed",
     "contract": "IC2612",
     "last": "2026-12-03",
-    "panel_last": "2026-12-03",
+    "panel_last": "2026-12-04",
     "unbacked": [],
     "unbacked_n": 0
    },
    "IM": {
     "state": "backed",
     "contract": "IM2612",
-    "last": "2026-12-03",
+    "last": "2026-12-04",
     "panel_last": "2026-12-04",
     "unbacked": [],
     "unbacked_n": 0
@@ -2520,8 +2539,8 @@
    "unbacked_bars": 0,
    "unbacked_abs_pnl_cny": 0.0
   },
-  "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T16:31:37"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T02:52:13"
  },
  "cb_book": {
   "present": true,
@@ -3026,8 +3045,8 @@
   "path": "results/bench_verdict_book.json",
   "generated": "2026-12-04T20:32:44+08:00",
   "cutoff": "2026-12-04",
-  "frame_bridge_generated": "2026-12-04T03:59:22+08:00",
-  "frame_bridge_cutoff": "2026-12-03",
+  "frame_bridge_generated": "2026-12-05T23:18:33+08:00",
+  "frame_bridge_cutoff": "2026-12-04",
   "n_rows": 103,
   "n_questions": 4,
   "dispositions": {
@@ -3068,23 +3087,23 @@
      "rows": [
       {
        "sym": "IC",
-       "carry": 10.272948043982977,
-       "account": 3.0896564299253804,
+       "carry": 10.267938744124972,
+       "account": 3.08787028369244,
        "account_with_cash": 4.36,
        "breakeven": 7.18
       },
       {
        "sym": "IM",
-       "carry": 9.586541690505701,
-       "account": 1.0527083106652402,
+       "carry": 9.576551282942125,
+       "account": 1.0512317390442893,
        "account_with_cash": 1.79,
        "breakeven": 8.53
       }
      ],
      "path": "results/basis_timing_frames/FRAMES.json",
      "cash_path": "results/basis_timing_cash/CASH.json",
-     "generated": "2026-12-04T03:59:22+08:00",
-     "cutoff": "2026-12-03"
+     "generated": "2026-12-05T23:18:33+08:00",
+     "cutoff": "2026-12-04"
     }
    },
    {
@@ -3117,23 +3136,23 @@
      "rows": [
       {
        "sym": "IC",
-       "carry": 10.272948043982977,
-       "account": 3.0896564299253804,
+       "carry": 10.267938744124972,
+       "account": 3.08787028369244,
        "account_with_cash": 4.36,
        "breakeven": 7.18
       },
       {
        "sym": "IM",
-       "carry": 9.586541690505701,
-       "account": 1.0527083106652402,
+       "carry": 9.576551282942125,
+       "account": 1.0512317390442893,
        "account_with_cash": 1.79,
        "breakeven": 8.53
       }
      ],
      "path": "results/basis_timing_frames/FRAMES.json",
      "cash_path": "results/basis_timing_cash/CASH.json",
-     "generated": "2026-12-04T03:59:22+08:00",
-     "cutoff": "2026-12-03"
+     "generated": "2026-12-05T23:18:33+08:00",
+     "cutoff": "2026-12-04"
     }
    },
    {
@@ -3223,7 +3242,7 @@
    "maxdd_pct": -10.209999999999999,
    "vol_cny": 104900.0,
    "return_cny": 114800.0,
-   "cutoff": "2026-12-03"
+   "cutoff": "2026-12-04"
   },
   "products": {
    "IC": {
@@ -3240,36 +3259,36 @@
     "vol_reading_gap_pct": -20.39
    },
    "IM": {
-    "per_lot_vol_cny": 93706.98,
-    "vol_budget_share_pct": 117.13,
-    "equivalent_etf_share_pct": 89.33,
-    "per_lot_return_cny_yr": 126351.98,
-    "funding_rung_cny": 1171337.25,
-    "return_per_yuan_pct": 10.787,
-    "sharpe_on_capital": 1.3484,
+    "per_lot_vol_cny": 93831.63,
+    "vol_budget_share_pct": 117.29,
+    "equivalent_etf_share_pct": 89.45,
+    "per_lot_return_cny_yr": 125146.84,
+    "funding_rung_cny": 1172895.38,
+    "return_per_yuan_pct": 10.67,
+    "sharpe_on_capital": 1.3337,
     "per_yuan_verdict": "CARRY_BETTER",
     "per_lot_notional_cny": 1255360.0,
     "affordable": false,
-    "vol_reading_gap_pct": -8.49
+    "vol_reading_gap_pct": -8.61
    }
   },
   "verdict": "BETTER_PER_YUAN_BUT_NOT_BUYABLE_AT_THIS_CAPITAL",
-  "sentence": "One hedged IM lot risks 93,707 CNY a year = 117.1% of the 8% budget on 1,000,000, the same risk as 89.3% of the ETF book. Per yuan it needs (1,171,337), the lot returns 10.79% against 8.00% risk (Sharpe 1.35) while the ETF book returns 11.48% against 10.49% (Sharpe 1.13). That rung is 1.17x this capital, so the swap is not buyable today.",
+  "sentence": "One hedged IM lot risks 93,832 CNY a year = 117.3% of the 8% budget on 1,000,000, the same risk as 89.5% of the ETF book. Per yuan it needs (1,172,895), the lot returns 10.67% against 8.00% risk (Sharpe 1.33) while the ETF book returns 11.48% against 10.49% (Sharpe 1.13). That rung is 1.17x this capital, so the swap is not buyable today.",
   "caveats": [
-   "Ruler A reads the sizing face's own hedged-vol figure; ruler C multiplies the risk face's ann_vol by the same notional. They differ by -8.5% on IM (different windows) and are printed side by side, never averaged.",
+   "Ruler A reads the sizing face's own hedged-vol figure; ruler C multiplies the risk face's ann_vol by the same notional. They differ by -8.6% on IM (different windows) and are printed side by side, never averaged.",
    "The ETF book's vol is its measured 8%-target implementation (it de-levers only), not the 8% target itself.",
    "Replacing the ETF core also removes its bond/cash defensive leg; this face prices risk and return, not the drawdown path in a crash.",
    "One lot is a discrete jump: there is no partial lot below the first rung."
   ],
   "face_cutoffs": {
-   "carry_sizing": "2026-12-03",
-   "carry_risk": "2026-12-03",
-   "carry_open_capital": "2026-12-03",
-   "etf_volgate": "2026-12-03",
+   "carry_sizing": "2026-12-04",
+   "carry_risk": "2026-12-04",
+   "carry_open_capital": "2026-12-04",
+   "etf_volgate": "2026-12-04",
    "idx_fut_basis": null
   },
-  "evidence_cutoff": "2026-12-03",
-  "source_generated": "2026-12-04T07:18:34+08:00"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T02:52:17+08:00"
  },
  "sign_prior": {
   "present": true,
@@ -3352,20 +3371,49 @@
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-12-04T20:19:31",
-  "verdict": "all_fresh",
+  "as_of": "2026-12-06T01:25:15",
+  "verdict": "attention",
   "counts": {
    "retired": 1,
-   "in_sync": 12,
-   "today_pending": 3
+   "in_sync": 13,
+   "behind_1d": 2
   },
   "n_lanes": 16,
   "machine": "bm-c",
   "expected": "2026-12-04",
-  "rows": [],
+  "rows": [
+   {
+    "lane": "lhb",
+    "host": "bm-a",
+    "host_alive": false,
+    "host_age_h": 413.54,
+    "state": "behind_1d",
+    "tail": "2026-12-03",
+    "expected": "2026-12-04",
+    "missing_days": [
+     "2026-12-04"
+    ],
+    "loss_mode": null,
+    "takeover_capable": true
+   },
+   {
+    "lane": "lhb_inst",
+    "host": "bm-c",
+    "host_alive": true,
+    "host_age_h": 0.26,
+    "state": "behind_1d",
+    "tail": "2026-12-03",
+    "expected": "2026-12-04",
+    "missing_days": [
+     "2026-12-04"
+    ],
+    "loss_mode": "vendor re-serves the range on later pulls, so a missed month is recoverable by moving FIRST_DATE; the panel is append-only by key",
+    "takeover_capable": false
+   }
+  ],
   "hosts": {
    "bm-a": {
-    "age_h": 384.44,
+    "age_h": 413.54,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3376,7 +3424,7 @@
     }
    },
    "bm-b": {
-    "age_h": 847.61,
+    "age_h": 876.7,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {

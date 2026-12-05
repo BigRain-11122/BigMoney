@@ -168,6 +168,11 @@ ETF_BOOK_FWD = os.path.join(ROOT, "results", "etf_book_forward", "LEDGER.json")
 # It was never on this page, so the reader could only ever read the flattering
 # cell.  Read-only quote, the producer's own generated/cutoff carried.
 ETF_BOOK_PRE2020 = os.path.join(ROOT, "results", "etf_book_pre2020.json")
+# r2501: the ledger compares the book with an equal-weight basket and nobody else.
+# In a RED tape that basket is the rival most likely to flatter the book, so the
+# same money is also priced against leaving it overnight on GC001.  Read-only
+# quote -- the spread, the noise band and the producer's own cutoff are carried.
+ETF_BOOK_VS_CASH = os.path.join(ROOT, "results", "etf_book_forward_vs_cash.json")
 # r2121: the page prices the ticket in CNY (¥1,000,000, 5 names, capacity) and never
 # prints the word that decides whether that ticket may be HELD at all.  Two faces
 # answer two different questions about the same close: the lot face says
@@ -1164,6 +1169,57 @@ def _etf_book_period_face():
             "generated": d.get("generated"),
             "cutoff": d.get("evidence_cutoff"),
             "pre": a, "same_universe_post": b, "full_post": c}
+
+
+def _etf_book_vs_cash_face():
+    """r2501: the book has two rivals, not one, and they disagree.
+
+    results/etf_book_forward_vs_cash.json prices the same 31 bars three ways:
+    the book, the four-ETF equal-weight basket (already on this page as the
+    "excess" line), and GC001 rolled overnight.  The basket says the book is
+    ahead; the cash line says the money would have been better off idle.  Both
+    are the same book, so printing only one half is a half-truth.
+
+    Zero new judgment: no verdict word, no threshold.  The producer's own noise
+    band travels with the spread, and this face refuses to invent numbers when
+    the file is missing.
+    """
+    d = _read_json(ETF_BOOK_VS_CASH)
+    rel = "results/etf_book_forward_vs_cash.json"
+    if not d:
+        return {"present": False, "path": rel,
+                "note": "现金对照面未产出（缺面不读 0）"}
+    arms = d.get("arms") or {}
+    book = arms.get("book") or {}
+    cash = arms.get("cash_roll_gc001") or {}
+    basket = arms.get("basket_equal_weight") or {}
+    yard = d.get("yardsticks") or {}
+    noise = d.get("noise") or {}
+    win = d.get("window") or {}
+    if book.get("nav") is None or cash.get("nav") is None:
+        return {"present": False, "path": rel,
+                "note": "现金对照面在册但缺臂（不印 0）"}
+    return {
+        "present": True,
+        "path": rel,
+        "generated": d.get("generated"),
+        "cutoff": d.get("evidence_cutoff"),
+        "first_bar": win.get("first_bar"),
+        "last_bar": win.get("last_bar"),
+        "bars": win.get("bars"),
+        "book_nav": round(float(book["nav"]), 6),
+        "book_pct": round(float(book.get("total_pct") or 0.0), 3),
+        "cash_nav": round(float(cash["nav"]), 6),
+        "cash_pct": round(float(cash.get("total_pct") or 0.0), 3),
+        "cash_ann_pct": cash.get("ann_pct"),
+        "basket_nav": (None if basket.get("nav") is None
+                       else round(float(basket["nav"]), 6)),
+        "d_cash_bp": (None if yard.get("book_minus_cash_pp") is None
+                      else round(float(yard["book_minus_cash_pp"]) * 100.0, 1)),
+        "noise_band_pp": noise.get("band_pp_at_published_bars"),
+        "inside_band": noise.get("inside_band"),
+        "cash_tape": (d.get("sources") or {}).get("cash_tape"),
+    }
 
 
 def _etf_permission_face():
@@ -3860,6 +3916,7 @@ def build_payload(day: str) -> dict:
         "judgment_burns": _judgment_burn_face(),
         "etf_book": book,
         "etf_book_periods": _etf_book_period_face(),
+        "etf_book_vs_cash": _etf_book_vs_cash_face(),
         "etf_permission": _etf_permission_face(),
         "etf_order": _eo_face,
         "etf_entry_price": _etf_entry_price_face(),
@@ -4501,6 +4558,33 @@ def render_md(p: dict) -> str:
                 "外推成「一直都有效」")
         L.append(f"  - 出处：`{_bp['path']}`（generated {_bp.get('generated')}"
                  f"·cutoff {_bp.get('cutoff')}·零判决零记账）")
+    # ---- r2501: the same money against a second rival.  The basket on the line
+    # above is the rival most likely to flatter the book in a RED tape, so the
+    # alternative (leave it overnight on GC001) is printed beside it, with the
+    # ledger's own noise band -- two opposite signs, one book.
+    _vc = p.get("etf_book_vs_cash") or {}
+    if not _vc.get("present"):
+        L.append(f"- 现金对照：{_vc.get('note') or '缺件（缺面不读 0）'}"
+                 f"（指针 `{_vc.get('path')}`）")
+    else:
+        _ann = _vc.get("cash_ann_pct")
+        L.append(
+            f"- **上面那行比的是「换成一篮子不动」，这里比的是「把钱放着过夜」**："
+            f"同一段 {_vc.get('bars')} 个 bar"
+            f"（{_vc.get('first_bar')}→{_vc.get('last_bar')}），书 "
+            f"{_vc['book_nav']:.6f}（{_vc['book_pct']:+.3f}%）对 GC001 隔夜滚 "
+            f"{_vc['cash_nav']:.6f}（{_vc['cash_pct']:+.3f}%"
+            + (f"，年化 {_ann}%" if _ann is not None else "")
+            + f"）→ **差 {_vc['d_cash_bp']:+.1f}bp**。"
+            "两个对手、两个符号，都是这本书的真话——只印好看的那半边就是只讲一半。")
+        if _vc.get("noise_band_pp") is not None:
+            L.append(
+                f"  - 噪声：账本自己发的 {_vc['noise_band_pp']}pp 带，这个差"
+                + ("**落在带内**——这是读数，不是判决。"
+                   if _vc.get("inside_band")
+                   else "**落在带外**——仍是一次读数，判决归预注册。"))
+        L.append(f"  - 出处：`{_vc['path']}`（generated {_vc.get('generated')}"
+                 f"·cutoff {_vc.get('cutoff')}·零判决零记账）")
     # ---- r2121: the permission word, and whether size can buy it back
     _ep = p.get("etf_permission") or {}
     if not _ep.get("present"):
@@ -8692,6 +8776,29 @@ def selftest() -> int:
     _mdnn = render_md(_pnn)
     check("a pre-period that is not all negative is not printed as such (r1846)",
           "不全为负" in _mdnn and "全部为负" not in _mdnn)
+    # ---- r2501: the cash yardstick must speak when it cannot be read, and must
+    # not print a zero arm as if the money had been measured.  A guard that is
+    # never shown failing is not a guard (r1282 family).
+    _pvc = json.loads(json.dumps(p1))
+    _pvc["etf_book_vs_cash"] = {"present": False,
+                                "note": "现金对照面未产出（缺面不读 0）",
+                                "path": "results/etf_book_forward_vs_cash.json"}
+    _mdvc = render_md(_pvc)
+    check("an unread cash face prints a reason, not a zero (r2501)",
+          "现金对照面未产出" in _mdvc and "放着过夜" not in _mdvc)
+    _pvc2 = json.loads(json.dumps(p1))
+    _pvc2["etf_book_vs_cash"] = {"present": True,
+                                 "path": "results/etf_book_forward_vs_cash.json",
+                                 "book_nav": 0.99, "book_pct": -1.0, "cash_nav": 1.0,
+                                 "cash_pct": 0.1, "d_cash_bp": -110.0,
+                                 "bars": 31, "first_bar": "2026-10-23",
+                                 "last_bar": "2026-12-04",
+                                 "noise_band_pp": 5.8, "inside_band": True,
+                                 "cash_ann_pct": None}
+    _mdvc2 = render_md(_pvc2)
+    check("a cash face inside its noise band never reads as a verdict (r2501)",
+          "落在带内" in _mdvc2 and "判决" in _mdvc2
+          and "落在带外" not in _mdvc2)
     # ---- r1855: ⓪ measures the faces the page prints; the lanes that feed them
     # were never on the page, so a collector could go silent for a day and a half
     # while ⓪ still read "全部面都追到 X".  The block must name the lane, its

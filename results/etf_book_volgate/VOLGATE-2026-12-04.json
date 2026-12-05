@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T18:01:08+0800",
+ "generated": "2026-12-06T05:04:12+0800",
  "script": "scripts/etf_book_volgate.py",
  "question": "does zoo #96's volume state machine improve the production book?",
  "evidence_cutoff": "2026-12-04",
@@ -91,13 +91,13 @@
   "rule": "HMA(amount_sum,5)/HMA(amount_sum,100) vs 1.150 / 0.810874",
   "bars": 1678,
   "coverage": {
-   "min": 793,
+   "min": 3527,
    "median": 4858
   },
-  "risk_on_share": 0.3847,
+  "risk_on_share": 0.3841,
   "last_bar": "2026-12-04",
-  "last_state": 1,
-  "last_volume_index": 0.4288
+  "last_state": 0,
+  "last_volume_index": 0.9918
  },
  "arms": {
   "control": {
@@ -149,9 +149,9 @@
     "vol": 0.0785,
     "years": 2.92
    },
-   "exposure_share": 0.3847,
-   "switches": 296,
-   "switches_per_year": 42.77
+   "exposure_share": 0.3841,
+   "switches": 295,
+   "switches_per_year": 42.63
   },
   "gate_mid": {
    "full": {
@@ -175,9 +175,9 @@
     "vol": 0.0748,
     "years": 2.92
    },
-   "exposure_share": 0.3847,
-   "switches": 296,
-   "switches_per_year": 42.77
+   "exposure_share": 0.3841,
+   "switches": 295,
+   "switches_per_year": 42.63
   },
   "gate_half": {
    "full": {
@@ -201,9 +201,9 @@
     "vol": 0.0866,
     "years": 2.92
    },
-   "exposure_share": 0.3847,
-   "switches": 296,
-   "switches_per_year": 42.77
+   "exposure_share": 0.3841,
+   "switches": 295,
+   "switches_per_year": 42.63
   },
   "gate_long_x": {
    "full": {
@@ -227,9 +227,9 @@
     "vol": 0.0787,
     "years": 2.92
    },
-   "exposure_share": 0.3847,
-   "switches": 296,
-   "switches_per_year": 42.77
+   "exposure_share": 0.3841,
+   "switches": 295,
+   "switches_per_year": 42.63
   },
   "gate_long_base": {
    "full": {
@@ -253,9 +253,9 @@
     "vol": 0.1155,
     "years": 2.92
    },
-   "exposure_share": 0.3847,
-   "switches": 296,
-   "switches_per_year": 42.77
+   "exposure_share": 0.3841,
+   "switches": 295,
+   "switches_per_year": 42.63
   }
  },
  "excess_pp": {
@@ -267,14 +267,14 @@
  },
  "null": {
   "draws": 200,
-  "mean_pp": -11.501,
-  "p95_pp": -8.788,
-  "p_value": 0.165
+  "mean_pp": -11.497,
+  "p95_pp": -8.807,
+  "p_value": 0.17
  },
  "null_mirror": {
   "draws": 200,
-  "mean_pp": -8.992,
-  "p95_pp": -5.97,
+  "mean_pp": -8.997,
+  "p95_pp": -6.033,
   "p_value": 0.83
  },
  "deviations": [
@@ -285,9 +285,9 @@
  "verdict": "REFUSE_AS_OVERLAY",
  "verdict_reasons": [
   "gated CAGR -9.90pp/yr is not above the book",
-  "phase null p=0.165 does not beat 5%",
+  "phase null p=0.17 does not beat 5%",
   "gated max drawdown -18.56% is worse than the book's -10.21%",
   "at 13.041bp per side the gate gives the excess back (-11.21pp/yr)"
  ],
- "elapsed_sec": 143.7
+ "elapsed_sec": 76.6
 }

@@ -1,6 +1,6 @@
 {
  "schema": "etf-book-card-track/v1",
- "ts": "2026-12-04T17:58:42",
+ "ts": "2026-12-06T05:02:54",
  "evidence_cutoff": "2026-12-04",
  "card_path": "etf_book_production\\latest.json",
  "ledger_path": "etf_book_forward\\LEDGER.json",
@@ -128,7 +128,8 @@
    "2026-11-27": 4.6e-09,
    "2026-11-30": 3.3e-09,
    "2026-12-01": 3.4e-09,
-   "2026-12-02": 2.9e-09
+   "2026-12-02": 2.9e-09,
+   "2026-12-03": 2.7e-09
   },
   "nav_identity_tolerance": {
    "floor": 5e-09,
@@ -139,14 +140,12 @@
   },
   "nav_buyhold_gap": null,
   "nav_buyhold_gap_bp": null,
-  "cum_carry_bars": 0.0002741168,
-  "bars_matched": 15,
+  "cum_carry_bars": 0.000269586,
+  "bars_matched": 16,
   "identity_not_policed": [
-   "2026-12-03",
    "2026-12-04"
   ],
   "identity_provisional_bars": [
-   "2026-12-03",
    "2026-12-04"
   ],
   "identity_provisional_note": "the ledger published these bars while the panel for their date was still gaining symbols; its own gate restates or promotes them, so this face prints their live deviation instead of failing on work that belongs to the producer",
@@ -192,8 +191,7 @@
    "note": "bars beyond the repo ladder's last priced day are provisional: their cash leg is a forward-filled rate, so a NAV that disagrees with the re-derivation there measures the rate panel, not the book"
   },
   "identity_not_policed_dev": {
-   "2026-12-03": 1.4862e-06,
-   "2026-12-04": 4.4366e-06
+   "2026-12-04": 2.9641e-06
   },
   "bars_withheld": [],
   "convention": "ledger books constant target weights every bar (costless implicit rebalance) + carry on the target cash fraction; a card follower holds drifting weights, so nav_buyhold_gap is the convention's own footprint"

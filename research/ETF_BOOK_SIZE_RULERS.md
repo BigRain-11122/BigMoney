@@ -18,9 +18,7 @@ ticket `TICKET-2026-12-04.json` | evidence cutoff 2026-12-04 | decision date 202
 
 - denominator: the sized mix is 43.2% invested; dividing by covered weight puts it on the path's denominator (r1448 unit note)
 
-identity legs: 5 pass / 0 fail
-
-- graded k not judged here: the split receipt priced TICKET-2026-12-02.json, this table TICKET-2026-12-04.json (its own chain leg rebuilds it)
+identity legs: 6 pass / 0 fail
 
 prereg requirements for 2026-12-09:
 - 1. fix the ruler before looking: which window (common vs full) and which universe (all vs graded) is the declared measurement universe

@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-06T04:21:36+08:00",
- "ram_free_gb": 39.44,
- "cpu_load_pct": 2.8,
+ "ts": "2026-12-06T05:01:36+08:00",
+ "ram_free_gb": 36.37,
+ "cpu_load_pct": 7.7,
  "gpu": {
   "available": true,
   "util_pct": 0,
-  "vram_used_mb": 2680,
+  "vram_used_mb": 2676,
   "vram_total_mb": 16384
  },
  "comfy_8188": {
@@ -19,22 +19,32 @@
  "media_jobs": [
   {
    "pid": 16836,
-   "mb": 270,
+   "mb": 254,
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory"
   }
  ],
  "quant_jobs": [
   {
-   "pid": 20716,
-   "mb": 56,
+   "pid": 16388,
+   "mb": 92,
+   "cmd": "C:\\Program Files\\PowerShell\\7\\pwsh.exe -NoProfile -Command try { [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); $OutputEncoding = [Console"
+  },
+  {
+   "pid": 21900,
+   "mb": 57,
    "cmd": "C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\iteration_loop.ps"
   },
   {
-   "pid": 28324,
+   "pid": 28164,
    "mb": 24,
    "cmd": "wscript.exe //B //nologo K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\Tools\\InvisibleRunner.vbs powershell.exe -NoProfile -ExecutionPolicy Bypass -File K:\\Fluxgroup\\Fl"
+  },
+  {
+   "pid": 28728,
+   "mb": 33,
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\s6_chain_resume.py run --round 2490 --budget-sec 240 --max-legs 40"
   }
  ],
  "media_cpu_jobs": 1,
- "media_ram_gb": 0.26
+ "media_ram_gb": 0.25
 }
