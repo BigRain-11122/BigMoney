@@ -137,59 +137,53 @@ buffer k=0.05 on every cell (the r1325 arm, re-priced per phase)
 - resolvable share 0.333 (|delta| > the cell's own band; floor 0.50)
 - label withheld: this arm priced 0da5db6f, the baseline 88a32646
 
-## buffer_k10 — **WORLDS_NOT_COMPARABLE**
-
-（withheld: if coherent it would read **REJECT**）
+## buffer_k10 — **REJECT**
 
 buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)
 
 | n_hold | rebal | 中位 CAGR | 基线 | Δ | 本格 band |
 |---|---|---|---|---|---|
-| 3 | 10 | +10.72pp | +10.53pp | +0.195pp | 4.16pp |
-| 3 | 20 | +8.73pp | +8.71pp | +0.020pp | 7.83pp |
-| 3 | 40 | +6.60pp | +6.83pp | -0.225pp | 11.65pp |
-| 5 | 10 | +11.98pp | +11.05pp | +0.930pp | 3.54pp |
-| 5 | 20 | +9.12pp | +9.38pp | -0.270pp | 6.37pp |
-| 5 | 40 | +7.71pp | +8.10pp | -0.385pp | 9.58pp |
-| 8 | 10 | +12.09pp | +11.54pp | +0.545pp | 2.55pp |
-| 8 | 20 | +10.03pp | +9.94pp | +0.090pp | 5.97pp |
-| 8 | 40 | +7.72pp | +7.80pp | -0.085pp | 8.13pp |
-| 12 | 10 | +10.95pp | +10.96pp | -0.010pp | 2.68pp |
-| 12 | 20 | +9.47pp | +9.16pp | +0.310pp | 6.74pp |
-| 12 | 40 | +7.59pp | +7.26pp | +0.335pp | 6.82pp |
+| 3 | 10 | +10.69pp | +10.53pp | +0.160pp | 4.20pp |
+| 3 | 20 | +8.72pp | +8.71pp | +0.010pp | 7.82pp |
+| 3 | 40 | +6.61pp | +6.83pp | -0.215pp | 11.64pp |
+| 5 | 10 | +11.98pp | +11.05pp | +0.925pp | 3.57pp |
+| 5 | 20 | +9.09pp | +9.38pp | -0.300pp | 6.33pp |
+| 5 | 40 | +7.67pp | +8.10pp | -0.420pp | 9.48pp |
+| 8 | 10 | +12.11pp | +11.54pp | +0.560pp | 2.57pp |
+| 8 | 20 | +10.03pp | +9.94pp | +0.085pp | 5.98pp |
+| 8 | 40 | +7.72pp | +7.80pp | -0.085pp | 8.07pp |
+| 12 | 10 | +10.94pp | +10.96pp | -0.020pp | 2.70pp |
+| 12 | 20 | +9.50pp | +9.16pp | +0.335pp | 6.77pp |
+| 12 | 40 | +7.55pp | +7.26pp | +0.290pp | 6.69pp |
 
 - cells 12/12 judged
 - not-worse share 0.750 (floor 0.80, cell floor -0.15pp)
-- median per-cell delta +0.055pp (floor -0.05pp)
+- median per-cell delta +0.048pp (floor -0.05pp)
 - resolvable share 0.000 (|delta| > the cell's own band; floor 0.50)
-- label withheld: this arm priced 0da5db6f, the baseline 88a32646
 
-## buffer_k20 — **WORLDS_NOT_COMPARABLE**
-
-（withheld: if coherent it would read **NOT-SEPARABLE**）
+## buffer_k20 — **REJECT**
 
 buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)
 
 | n_hold | rebal | 中位 CAGR | 基线 | Δ | 本格 band |
 |---|---|---|---|---|---|
-| 3 | 10 | +12.71pp | +10.53pp | +2.180pp | 5.62pp |
-| 3 | 20 | +10.55pp | +8.71pp | +1.840pp | 6.22pp |
-| 3 | 40 | +6.80pp | +6.83pp | -0.025pp | 11.86pp |
-| 5 | 10 | +12.27pp | +11.05pp | +1.210pp | 4.17pp |
-| 5 | 20 | +9.53pp | +9.38pp | +0.145pp | 6.53pp |
-| 5 | 40 | +8.04pp | +8.10pp | -0.050pp | 10.70pp |
-| 8 | 10 | +11.64pp | +11.54pp | +0.095pp | 2.46pp |
-| 8 | 20 | +9.54pp | +9.94pp | -0.400pp | 6.54pp |
-| 8 | 40 | +8.04pp | +7.80pp | +0.235pp | 8.26pp |
-| 12 | 10 | +10.84pp | +10.96pp | -0.115pp | 2.88pp |
-| 12 | 20 | +9.48pp | +9.16pp | +0.315pp | 5.65pp |
-| 12 | 40 | +7.61pp | +7.26pp | +0.345pp | 7.05pp |
+| 3 | 10 | +11.71pp | +10.53pp | +1.190pp | 4.42pp |
+| 3 | 20 | +9.40pp | +8.71pp | +0.695pp | 7.40pp |
+| 3 | 40 | +6.66pp | +6.83pp | -0.170pp | 11.80pp |
+| 5 | 10 | +11.80pp | +11.05pp | +0.745pp | 3.81pp |
+| 5 | 20 | +9.48pp | +9.38pp | +0.100pp | 6.36pp |
+| 5 | 40 | +7.79pp | +8.10pp | -0.310pp | 10.61pp |
+| 8 | 10 | +11.65pp | +11.54pp | +0.105pp | 2.20pp |
+| 8 | 20 | +9.72pp | +9.94pp | -0.220pp | 6.55pp |
+| 8 | 40 | +8.02pp | +7.80pp | +0.210pp | 7.98pp |
+| 12 | 10 | +11.13pp | +10.96pp | +0.180pp | 2.90pp |
+| 12 | 20 | +9.48pp | +9.16pp | +0.315pp | 5.64pp |
+| 12 | 40 | +7.57pp | +7.26pp | +0.310pp | 6.96pp |
 
 - cells 12/12 judged
-- not-worse share 0.917 (floor 0.80, cell floor -0.15pp)
-- median per-cell delta +0.190pp (floor -0.05pp)
+- not-worse share 0.750 (floor 0.80, cell floor -0.15pp)
+- median per-cell delta +0.195pp (floor -0.05pp)
 - resolvable share 0.000 (|delta| > the cell's own band; floor 0.50)
-- label withheld: this arm priced 0da5db6f, the baseline 88a32646
 
 ## buffer_k02 — **NOT-SEPARABLE**
 
@@ -215,32 +209,29 @@ buffer k=0.02 on every cell (the near-zero end -- a knob that reads the same at 
 - median per-cell delta +0.460pp (floor -0.05pp)
 - resolvable share 0.000 (|delta| > the cell's own band; floor 0.50)
 
-## buffer_k40 — **WORLDS_NOT_COMPARABLE**
-
-（withheld: if coherent it would read **NOT-SEPARABLE**）
+## buffer_k40 — **NOT-SEPARABLE**
 
 buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)
 
 | n_hold | rebal | 中位 CAGR | 基线 | Δ | 本格 band |
 |---|---|---|---|---|---|
-| 3 | 10 | +12.02pp | +10.53pp | +1.490pp | 5.97pp |
-| 3 | 20 | +9.70pp | +8.71pp | +0.990pp | 6.09pp |
-| 3 | 40 | +6.89pp | +6.83pp | +0.070pp | 11.56pp |
-| 5 | 10 | +12.65pp | +11.05pp | +1.595pp | 5.10pp |
-| 5 | 20 | +9.92pp | +9.38pp | +0.535pp | 6.31pp |
-| 5 | 40 | +8.55pp | +8.10pp | +0.460pp | 9.64pp |
-| 8 | 10 | +11.32pp | +11.54pp | -0.220pp | 2.54pp |
-| 8 | 20 | +9.76pp | +9.94pp | -0.185pp | 4.65pp |
-| 8 | 40 | +7.98pp | +7.80pp | +0.175pp | 7.94pp |
-| 12 | 10 | +11.75pp | +10.96pp | +0.795pp | 3.15pp |
-| 12 | 20 | +9.92pp | +9.16pp | +0.755pp | 5.51pp |
-| 12 | 40 | +8.36pp | +7.26pp | +1.095pp | 7.98pp |
+| 3 | 10 | +11.99pp | +10.53pp | +1.465pp | 3.58pp |
+| 3 | 20 | +9.47pp | +8.71pp | +0.760pp | 6.77pp |
+| 3 | 40 | +6.15pp | +6.83pp | -0.675pp | 11.82pp |
+| 5 | 10 | +12.15pp | +11.05pp | +1.100pp | 4.24pp |
+| 5 | 20 | +10.04pp | +9.38pp | +0.660pp | 6.26pp |
+| 5 | 40 | +8.00pp | +8.10pp | -0.095pp | 11.03pp |
+| 8 | 10 | +11.64pp | +11.54pp | +0.100pp | 2.57pp |
+| 8 | 20 | +9.71pp | +9.94pp | -0.230pp | 6.24pp |
+| 8 | 40 | +8.38pp | +7.80pp | +0.575pp | 8.70pp |
+| 12 | 10 | +11.27pp | +10.96pp | +0.315pp | 2.95pp |
+| 12 | 20 | +9.87pp | +9.16pp | +0.705pp | 5.49pp |
+| 12 | 40 | +8.32pp | +7.26pp | +1.060pp | 7.88pp |
 
 - cells 12/12 judged
 - not-worse share 0.833 (floor 0.80, cell floor -0.15pp)
-- median per-cell delta +0.645pp (floor -0.05pp)
+- median per-cell delta +0.617pp (floor -0.05pp)
 - resolvable share 0.000 (|delta| > the cell's own band; floor 0.50)
-- label withheld: this arm priced 0da5db6f, the baseline 88a32646
 
 ## buffer_k05_cost20 — **WORLDS_NOT_COMPARABLE**
 
