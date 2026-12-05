@@ -1090,3 +1090,16 @@ Open (honest):
 | r2370 `live_usage_day_words` 补 4 条日词规则（⑩d 重放窗口 start~end + 两行出处、⑥ 时点面句），8 unmapped→0，158 处日期对上，selftest 35/35 | 已修 |
 | r2370 `import_git_coverage` 报两件链依赖脚本不在 git → `scripts/face_input_pin_census.py`、`scripts/limitup_broken_board_t1_legal.py` 入册（后者面 STALE 已 run+write-page） | 已修 |
 | r2370 冒烟同日五轮收敛 45→25→15→15→**12 FAIL（818/830 PASS）**；余 12 条=页面代差族 + verdict 重算族（长期结构性），已写入轮报告下轮指针 | 未完成·如实记 |
+
+## 5x 幂等快照 · r2495（2026-12-06 02:58 · bm-c）
+> 覆盖 r2371→r2495（上一条 5x 快照停在 r2370）。本节只列本机能核实到证据的项；未逐轮枚举=如实限定。
+
+| 产物 | 状态 |
+|---|---|
+| r2490 `scripts/daily_panel_dedupe_census.py` + `research/DAILY-PANEL-DEDUPE-CENSUS.md`：data/daily 1,725 文件 / 1,676 只票 / 48 对孪生（无一对字节相同）；全仓五态普查 MENTIONS_ONLY 1,145 / SINGLE_FILE 93 / PER_FILE_WRITER 20 / GLOB_DEDUPES 3 / GLOB_NO_DEDUPE 42 | 已发布（面 selftest 17/17） |
+| r2491 `scripts/daily_panel_read_shape_audit.py`：把 42 个面按各自守卫实弹求值 → CORE48_ONLY 17 / ALL_FILES_INCL_PHANTOMS 11 / COUNTS_PATHS_ONLY 10 / DEDUPED_FULL 4；结论「走 PATHS.daily_dir 不保证任何事，面在循环守卫处决定」 | 已发布（selftest 12/12） |
+| r2492 `scripts/panel_jump_nature_census.py`：169 根 >35% 跳变按成交均价 `amount/volume` 定性 → TICK_DEFECT 0 / CLOSE_ONLY_DEFECT 0，全为公司行为；新发现 sh511030 2021 年 −90% → 2025 年 +900% 的价格水平回环（按「每份多少钱」定仓位的面会错 10 倍） | 已发布（selftest 19/19） |
+| r2493 `scripts/lane_source_truth.py`：moneyflow 采集器自印 panel fresh 而日志 17 页全 exit 2 → 判词 SOURCE_DOWN（面板停在 2026-11-20，落后官方交易日 10 天）；SOURCE_DOWN 故意不拼成 STALE | 已发布（selftest 7/7） |
+| r2494-r2495 S6 链续跑：`s6_chain_resume.py run --round 2490` 两片合计 **42→77/472**（65 腿全 rc0），期货/ETF 书面全部重定价到 2026-12-04 官方 bar；链状态 INTERRUPTED 可续（余 395 腿 ≈ 5 片） | 在飞·可续 |
+| 冒烟：r2370 的 12 FAIL 已收敛到 **837/837 PASS**（2026-12-06 00:25:31，r2495 采信不重跑） | 已修 |
+| 遗留未做：moneyflow 通道决策（源侧封锁·禁重试）；S6 余 395 腿；astock_daily 尾日采样 PASS 但全扫 75.23%，不能升格为面板判词 | 未完成·如实记 |
