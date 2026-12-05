@@ -1,0 +1,1496 @@
+{
+ "face": "daily_twin_agreement_census",
+ "round": 2496,
+ "machine": "bm-c",
+ "method": "reads both files of every bare/prefixed twin from data/daily and compares close/volume/amount on the overlapping dates (relative tolerance 1e-09); frozen slices are refused, unreadable files are UNMEASURABLE",
+ "tolerance": 1e-09,
+ "panel": {
+  "files": 1725,
+  "live_stems": 1724,
+  "distinct_instruments": 1676,
+  "twins": 48,
+  "frozen_slices": [
+   "510880_t73"
+  ],
+  "bare_only": 0,
+  "prefixed_only": 1628
+ },
+ "counts": {
+  "AGREE_OVERLAP": 48
+ },
+ "worst_disagreement": null,
+ "reader_rules": [
+  {
+   "rule": "knowledge/panel_gate.py PanelInventory.serving_file",
+   "code": "return self.bare.get(code) or self.prefixed[code]",
+   "winner": "bare",
+   "scope": "last_bars only (serving_file has no consumer outside panel_gate)"
+  },
+  {
+   "rule": "scripts/etf_composite_pf.py _dedupe",
+   "code": "for stem in sorted(prices, key=lambda s: (len(s), s))",
+   "winner": "prefixed",
+   "scope": "the production book panel (prices)"
+  },
+  {
+   "rule": "live/paper.py load_core",
+   "code": "if not (f.endswith('.csv') and f[:-4].isdigit()): continue",
+   "winner": "bare (prefixed never enters)",
+   "scope": "in-service core48 panel"
+  }
+ ],
+ "agg": {
+  "twins_measured": 48,
+  "prefixed_superset_of_bare": 48,
+  "bars_added_by_prefixed_total": 38139,
+  "twins_where_bare_starts_later": 37
+ },
+ "verdict_rule": {
+  "AGREE_OVERLAP": "every overlapping bar matches to the tolerance on close/volume/amount",
+  "DISAGREE_OVERLAP": "at least one overlapping bar differs beyond the tolerance",
+  "NO_OVERLAP": "the two files share no date",
+  "UNMEASURABLE": "a file is missing/unreadable -- never counted as agreement"
+ },
+ "rows": [
+  {
+   "code": "159901",
+   "bare_file": "159901.csv",
+   "prefixed_file": "sz159901.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 5008,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2006-04-24",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 3331,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159915",
+   "bare_file": "159915.csv",
+   "prefixed_file": "sz159915.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 3638,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2011-12-09",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1961,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 4.22e-10,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": "2026-10-26",
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159919",
+   "bare_file": "159919.csv",
+   "prefixed_file": "sz159919.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3528,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2012-05-28",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1850,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159920",
+   "bare_file": "159920.csv",
+   "prefixed_file": "sz159920.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3431,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2012-10-22",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1753,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159928",
+   "bare_file": "159928.csv",
+   "prefixed_file": "sz159928.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3212,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-09-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1534,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159934",
+   "bare_file": "159934.csv",
+   "prefixed_file": "sz159934.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3154,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-12-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1476,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159949",
+   "bare_file": "159949.csv",
+   "prefixed_file": "sz159949.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2518,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2016-07-22",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 840,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159980",
+   "bare_file": "159980.csv",
+   "prefixed_file": "sz159980.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 1684,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-12-24",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 6,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159985",
+   "bare_file": "159985.csv",
+   "prefixed_file": "sz159985.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 1697,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-12-05",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 19,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159992",
+   "bare_file": "159992.csv",
+   "prefixed_file": "sz159992.csv",
+   "bare_rows": 1614,
+   "prefixed_rows": 1614,
+   "bare_first": "2020-04-10",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-04-10",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1614,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159995",
+   "bare_file": "159995.csv",
+   "prefixed_file": "sz159995.csv",
+   "bare_rows": 1657,
+   "prefixed_rows": 1657,
+   "bare_first": "2020-02-10",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-02-10",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1657,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "159996",
+   "bare_file": "159996.csv",
+   "prefixed_file": "sz159996.csv",
+   "bare_rows": 1632,
+   "prefixed_rows": 1632,
+   "bare_first": "2020-03-16",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-03-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1632,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "510050",
+   "bare_file": "510050.csv",
+   "prefixed_file": "sh510050.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 5295,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2005-02-23",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 3617,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "510300",
+   "bare_file": "510300.csv",
+   "prefixed_file": "sh510300.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3530,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2012-05-28",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1852,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "510310",
+   "bare_file": "510310.csv",
+   "prefixed_file": "sh510310.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3329,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-03-25",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1651,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "510330",
+   "bare_file": "510330.csv",
+   "prefixed_file": "sh510330.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3372,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-01-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1694,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "510500",
+   "bare_file": "510500.csv",
+   "prefixed_file": "sh510500.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3333,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-03-15",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1655,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "511010",
+   "bare_file": "511010.csv",
+   "prefixed_file": "sh511010.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3320,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-04-09",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1642,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "511090",
+   "bare_file": "511090.csv",
+   "prefixed_file": "sh511090.csv",
+   "bare_rows": 844,
+   "prefixed_rows": 844,
+   "bare_first": "2023-06-13",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2023-06-13",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 844,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "511260",
+   "bare_file": "511260.csv",
+   "prefixed_file": "sh511260.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2251,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2017-08-24",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 573,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512000",
+   "bare_file": "512000.csv",
+   "prefixed_file": "sh512000.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2480,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2016-09-14",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 802,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512010",
+   "bare_file": "512010.csv",
+   "prefixed_file": "sh512010.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 2752,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2015-08-04",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1075,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512100",
+   "bare_file": "512100.csv",
+   "prefixed_file": "sh512100.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 2449,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2016-11-04",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 772,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512170",
+   "bare_file": "512170.csv",
+   "prefixed_file": "sh512170.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 1813,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-06-17",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 136,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512200",
+   "bare_file": "512200.csv",
+   "prefixed_file": "sh512200.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2230,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2017-09-25",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 552,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512400",
+   "bare_file": "512400.csv",
+   "prefixed_file": "sh512400.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2246,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2017-09-01",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 568,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512480",
+   "bare_file": "512480.csv",
+   "prefixed_file": "sh512480.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 1816,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-06-12",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 139,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512660",
+   "bare_file": "512660.csv",
+   "prefixed_file": "sh512660.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2507,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2016-08-08",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 829,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512690",
+   "bare_file": "512690.csv",
+   "prefixed_file": "sh512690.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 1842,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-05-06",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 165,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512710",
+   "bare_file": "512710.csv",
+   "prefixed_file": "sh512710.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 1763,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-08-26",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 86,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512720",
+   "bare_file": "512720.csv",
+   "prefixed_file": "sh512720.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 1770,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-08-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 92,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512800",
+   "bare_file": "512800.csv",
+   "prefixed_file": "sh512800.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2267,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2017-08-03",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 589,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512880",
+   "bare_file": "512880.csv",
+   "prefixed_file": "sh512880.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2507,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2016-08-08",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 829,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "512980",
+   "bare_file": "512980.csv",
+   "prefixed_file": "sh512980.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2152,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2018-01-19",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 474,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "513050",
+   "bare_file": "513050.csv",
+   "prefixed_file": "sh513050.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 2387,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2017-01-18",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 709,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "513100",
+   "bare_file": "513100.csv",
+   "prefixed_file": "sh513100.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 3244,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-07-31",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1567,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "513180",
+   "bare_file": "513180.csv",
+   "prefixed_file": "sh513180.csv",
+   "bare_rows": 1343,
+   "prefixed_rows": 1343,
+   "bare_first": "2021-05-25",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2021-05-25",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1343,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "513500",
+   "bare_file": "513500.csv",
+   "prefixed_file": "sh513500.csv",
+   "bare_rows": 1677,
+   "prefixed_rows": 3132,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2014-01-15",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1677,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1455,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "513520",
+   "bare_file": "513520.csv",
+   "prefixed_file": "sh513520.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 1808,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-06-25",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 130,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "515000",
+   "bare_file": "515000.csv",
+   "prefixed_file": "sh515000.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 1770,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-08-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 92,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "515030",
+   "bare_file": "515030.csv",
+   "prefixed_file": "sh515030.csv",
+   "bare_rows": 1640,
+   "prefixed_rows": 1640,
+   "bare_first": "2020-03-04",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-03-04",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1640,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "515050",
+   "bare_file": "515050.csv",
+   "prefixed_file": "sh515050.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 1733,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2019-10-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 55,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "515170",
+   "bare_file": "515170.csv",
+   "prefixed_file": "sh515170.csv",
+   "bare_rows": 1428,
+   "prefixed_rows": 1428,
+   "bare_first": "2021-01-13",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2021-01-13",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1428,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "515220",
+   "bare_file": "515220.csv",
+   "prefixed_file": "sh515220.csv",
+   "bare_rows": 1642,
+   "prefixed_rows": 1642,
+   "bare_first": "2020-03-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-03-02",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1642,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "515790",
+   "bare_file": "515790.csv",
+   "prefixed_file": "sh515790.csv",
+   "bare_rows": 1445,
+   "prefixed_rows": 1445,
+   "bare_first": "2020-12-18",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-12-18",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1445,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "518880",
+   "bare_file": "518880.csv",
+   "prefixed_file": "sh518880.csv",
+   "bare_rows": 1678,
+   "prefixed_rows": 3247,
+   "bare_first": "2020-01-02",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2013-07-29",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1678,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 1569,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "588000",
+   "bare_file": "588000.csv",
+   "prefixed_file": "sh588000.csv",
+   "bare_rows": 1469,
+   "prefixed_rows": 1469,
+   "bare_first": "2020-11-16",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-11-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1469,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  },
+  {
+   "code": "588080",
+   "bare_file": "588080.csv",
+   "prefixed_file": "sh588080.csv",
+   "bare_rows": 1469,
+   "prefixed_rows": 1469,
+   "bare_first": "2020-11-16",
+   "bare_last": "2026-12-04",
+   "prefixed_first": "2020-11-16",
+   "prefixed_last": "2026-12-04",
+   "overlap_bars": 1469,
+   "prefixed_superset_of_bare": true,
+   "bars_added_by_prefixed": 0,
+   "max_rel_diff": {
+    "close": 0.0,
+    "volume": 0.0,
+    "amount": 0.0
+   },
+   "max_rel_diff_date": {
+    "close": null,
+    "volume": null,
+    "amount": null
+   },
+   "bars_differing": {
+    "close": 0,
+    "volume": 0,
+    "amount": 0
+   },
+   "verdict": "AGREE_OVERLAP"
+  }
+ ]
+}
