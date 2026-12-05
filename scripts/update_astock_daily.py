@@ -127,6 +127,7 @@ MIN_SPAWN_S = 30 * 60
 STALE_TD = 20                 # structural-repull trigger (collector down long)
 MIN_UNIVERSE = 100
 COMPLETE_HOUR = dt.time(15, 30)
+COVERAGE_FLOOR_PCT = 90      # "fresh" needs the day carried, not just reached (r2479)
 
 CONN_MARKERS = ("ConnectionError", "Timeout", "RemoteDisconnected",
                 "ChunkedEncodingError", "ProtocolError", "MaxRetryError",
@@ -214,7 +215,27 @@ def stale_gate(panel_cutoff, now, dates=None, max_age_td=STALE_TD,
                           f"continuation refresh, not a first pull")
         return True, "no panel cutoff (first pull / empty panel)"
     if panel_cutoff >= exp:
-        return False, f"panel fresh (cutoff {panel_cutoff} >= expected {exp})"
+        # r2479: "reaches the date" is not "carries the date".  The cutoff is a
+        # MAX tail, so one name at the expected bar made a panel where a quarter
+        # of 5,221 names still ended the session before read "fresh" -- and the
+        # gate is the only thing that resumes an interrupted refresh (12-04
+        # 16:37 spawned todo=5,221 continuation; the run was killed at 23:07
+        # with 3,854 written).  A half-written cross-section then froze for
+        # good, because every later gate no-op'd on the one file that reached
+        # the date (E102/r2324 family: present != current).  The floor is the
+        # same 90% the coverage face publishes, so the verdict cannot disagree
+        # with the number printed beside it.
+        if observed_coverage is None:
+            return False, (f"panel reaches {panel_cutoff} >= expected {exp}, "
+                           f"coverage UNMEASURED -- not a freshness claim")
+        floor = COVERAGE_FLOOR_PCT
+        if observed_coverage < floor:
+            return True, (f"panel reaches {panel_cutoff} but only "
+                          f"{observed_coverage}% of names carry it "
+                          f"(floor {floor}%) -> continuation refresh, "
+                          f"not fresh")
+        return False, (f"panel fresh (cutoff {panel_cutoff} >= expected {exp}, "
+                       f"coverage {observed_coverage}% >= {floor}%)")
     # structural-staleness check: how many trading days behind
     if dates:
         behind = [d for d in dates if panel_cutoff < d <= exp]
@@ -1067,6 +1088,24 @@ def _selftest():
     assert needs and "incomplete at cutoff 2026-09-24" in r and "empty panel" not in r, r
     needs, r = stale_gate(None, now, dates)
     assert needs and r == "no panel cutoff (first pull / empty panel)", r
+    # r2479: a panel that REACHES the expected bar while a quarter of its names
+    # still end the session before is NOT fresh (live 2026-12-04: cutoff 12-04
+    # with coverage 74.5% after the continuation refresh was killed at 23:07).
+    needs, r = stale_gate("2026-09-24", now, dates, observed_coverage=74.5)
+    assert needs and "only 74.5% of names carry it" in r, r
+    needs, r = stale_gate("2026-09-24", now, dates,
+                          observed_coverage=COVERAGE_FLOOR_PCT - 0.1)
+    assert needs and "continuation refresh" in r, r
+    # the floor itself must pass, or the guard eats a healthy panel
+    needs, r = stale_gate("2026-09-24", now, dates, observed_coverage=99.5)
+    assert not needs and "coverage 99.5%" in r, r
+    needs, r = stale_gate("2026-09-24", now, dates,
+                          observed_coverage=float(COVERAGE_FLOOR_PCT))
+    assert not needs, r
+    # a caller that passes no coverage keeps the old cutoff-only verdict, but the
+    # reason says it never read coverage (silence would read as measured)
+    needs, r = stale_gate("2026-09-24", now, dates)
+    assert not needs and "UNMEASURED" in r, r
     # disk-truth override (P0 r834-kin guard): tracked status claiming a
     # complete panel cannot no-op when the gitignored per/*.csv face is
     # gone / partially deleted -- disk face wins, rebuild spawns
