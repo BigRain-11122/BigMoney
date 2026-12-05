@@ -136,6 +136,64 @@ CLAIM_RULES = [
     # is checked against the face that issued it (r1788) instead of both against one.
     (re.compile(r"## " + _D + r" 的收盘，面板自己有了"), ["live_quote.panel_bar"]),
     (re.compile(r"票面是按 \*\*" + _D + r"\*\* 那根 bar 算的"), ["priced_bar"]),
+    # r2475 bm-c: the 2026-12-04 page printed 50 today-lines in 22 sections and this face
+    # could not name a day for ANY of them -- the structured face carries one day-word, so
+    # every sentence composed by render_md landed in `unmapped` (20 dates) or `undated` (3
+    # lines). Each rule below names the field its sentence was BUILT from (the same field
+    # passed to `day_word`/`day_word_adj`), so a section whose face moves a bar while the
+    # printed word stays 今天 now reads as a mismatch instead of as prose nobody checks.
+    #
+    # fill_block: `day_word(page_day, fl.decided_bar or fl.last_bar)`. `decided_bar` is null
+    # in every published page (checked 2026-11-28..12-04), so the bar the heading names is
+    # `last_bar`; the day word only prints when that bar IS the page's day.
+    (re.compile(r"^## 今天（" + _D + r"）开盘要成交的是什么"), ["fill.last_bar"]),
+    # do_or_wait_block: heading, the "nothing is owed" bullet, the table header and the
+    # baseline row all borrow one `day_word(page_day, dw.evidence_cutoff)`.
+    (re.compile(r"^## 今天（" + _D + r"）动手，还是等几天"), ["do_or_wait.evidence_cutoff"]),
+    (re.compile(r"^- 今天（" + _D + r"）\*\*没有到期的事\*\*"), ["do_or_wait.evidence_cutoff"]),
+    (re.compile(r"^\| 等几根 bar \| 比今天（" + _D + r"）贵 / 便宜"),
+     ["do_or_wait.evidence_cutoff"]),
+    (re.compile(r"^\| \*\*今天（" + _D + r"）（基准）\*\*"), ["do_or_wait.evidence_cutoff"]),
+    # sibling_gap_block: heading and the pair table's two columns come from one session.
+    (re.compile(r"^## 这个价差是长期收的，还是只有 今天（" + _D + r"） 才有"),
+     ["sibling_gap.session"]),
+    (re.compile(r"^\| 这只票 \| 换到 \| 今天（" + _D + r"）价差 \| .*今天（" + _D + r"）分位"),
+     ["sibling_gap.session", "sibling_gap.session"]),
+    # floor_provenance block: the grid's cell note, the gap sentence and the "loosen the
+    # vol knob" sub-heading all use `day_word_adj(page_day, fp.evidence_cutoff)`.
+    (re.compile(r"短窗·分级池（签发了今天（" + _D + r"）的额度）"),
+     ["floor_provenance.evidence_cutoff"]),
+    (re.compile(r"与今天（" + _D + r"）的额度（k="), ["floor_provenance.evidence_cutoff"]),
+    (re.compile(r"能不能让这本账今天（" + _D + r"）就能按年度门供上货"),
+     ["floor_provenance.evidence_cutoff"]),
+    # cash_money_block: every one of its four sentences is priced off `spot.date`, which the
+    # page publishes as `cash_money.spot_date` (the ticket's own quote day, not the page day).
+    (re.compile(r"^\| 口径 \| 年化 \| 一年约赚 \| 比今天（" + _D + r"）的报价"),
+     ["cash_money.spot_date"]),
+    (re.compile(r"^\| \*\*今天（" + _D + r"）的报价\*\*（" + _D + r"）"),
+     ["cash_money.spot_date", "cash_money.spot_date"]),
+    (re.compile(r"今天（" + _D + r"）的报价就在它自己的均值上"), ["cash_money.spot_date"]),
+    (re.compile(r"不是今天（" + _D + r"）这 ¥"), ["cash_money.spot_date"]),
+    # cash ladder: `cash_ladder_header(page_day, cl.as_of)`.
+    (re.compile(r"^\| 代码 \| 期限 \| 今天（" + _D + r"） 报价"), ["cash_ladder.as_of"]),
+    # the cash-carry section reads etf_book_return_regime's own quote day (published as
+    # carry_regime.quote_date) in three places -- the three-scenario paragraph, the beta
+    # table header (two dates in one breath) and the closing bullet.
+    (re.compile(r"（历史真实报价 / 今天（" + _D + r"）的报价固定不变"),
+     ["carry_regime.quote_date"]),
+    (re.compile(r"若一直只有今天（" + _D + r"）的 [\d.]+%（" + _D + r" 报价）"),
+     ["carry_regime.quote_date", "carry_regime.quote_date"]),
+    (re.compile(r"就算逆回购掉到 今天（" + _D + r"） 的"), ["carry_regime.quote_date"]),
+    # premium_block / premium_forward_block: the two closing/cross-reference sentences now
+    # carry the session they were priced on (r2475), so they are claims like every other.
+    (re.compile(r"这张单今天（" + _D + r"）不便宜"), ["premium_leak.session"]),
+    (re.compile(r"这张单在 " + _D + r" 那天不便宜"), ["premium_leak.session"]),
+    (re.compile(r"上一节说的是\*\*今天（" + _D + r"）多付了多少\*\*"),
+     ["premium_forward.face_asof"]),
+    (re.compile(r"上一节说的是\*\*" + _D + r" 那天多付了多少\*\*"),
+     ["premium_forward.face_asof"]),
+    (re.compile(r"^\| 代码 \| 今日档位（" + _D + r" 的读数）"), ["premium_forward.face_asof"]),
+    (re.compile(r"^\| 代码 \| 档位（" + _D + r" 的读数）"), ["premium_forward.face_asof"]),
 ]
 
 
@@ -619,6 +677,21 @@ def check():
         return 2
     c = census(doc, artifact=rel, printed=printed)
     pr = c.get("printed") or {}
+    # r2475: the chain pays a leg's writer only on the literal word STALE (r1850), and this
+    # face's red used to say PRINTED_BUT_UNANCHORED -- a real defect, not a staleness, so the
+    # chain never re-derived it and the published face froze on 2026-11-26 while every check
+    # re-read today's page. A face that describes an older page IS stale: say so, and the
+    # writer runs; the defect below still decides the exit code.
+    _face_day = None
+    try:
+        with open(FACE, encoding="utf-8") as fh:
+            _face_day = str((json.load(fh) or {}).get("page_day") or "")[:10] or None
+    except Exception:
+        _face_day = None
+    _page_day = str(c.get("page_day") or "")[:10] or None
+    if _page_day and _face_day != _page_day:
+        print("STALE the published face describes page %s while the page is %s; re-run to republish"
+              % (_face_day or "missing", _page_day))
     print("verdict %s | page %s | sections %d | day-word sections %d | anchored %d | "
           "offenders %d | unverifiable %d | printed %s %s lines / %s headings "
           "(self-dated %s / undated %s)"
@@ -833,6 +906,31 @@ def selftest():
         ("额度来源面锚在 **2026-11-24**，本页的价是 **2026-11-25**——两个日子对不上", 2),
         ("## 2026-11-26 的收盘，面板自己有了", 1),
         ("上面那张票面是按 **2026-11-25** 那根 bar 算的（订单面比日线面板晚一根，", 1),
+        # r2475: one sample per rule added above, in the same order.
+        ("## 今天（2026-12-04）开盘要成交的是什么（决策 bar 与成交时点不是同一天）", 1),
+        ("## 今天（2026-12-04）动手，还是等几天？", 1),
+        ("- 今天（2026-12-04）**没有到期的事**（这张单按它自己的额度下单），所以基准是「什么都不做」", 1),
+        ("| 等几根 bar | 比今天（2026-12-04）贵 / 便宜（CNY） | 其中持仓成本（CNY） | t |", 1),
+        ("| **今天（2026-12-04）（基准）** | 0 | +0 | — | — |", 1),
+        ("## 这个价差是长期收的，还是只有 今天（2026-12-04） 才有", 1),
+        ("| 这只票 | 换到 | 今天（2026-12-04）价差 | 历史平均 | 多少交易日 | 今天（2026-12-04）分位 | 读法 |", 2),
+        ("| 短窗·分级池（签发了今天（2026-12-04）的额度） | 短窗 | 分级 | 771 | 0.2998 | 0.667178 |", 1),
+        ("**最宽的额度（k=0.456630）与今天（2026-12-04）的额度（k=0.667178）差 -21.05pp", 1),
+        ("### 那么把波动档调一调，能不能让这本账今天（2026-12-04）就能按年度门供上货", 1),
+        ("| 口径 | 年化 | 一年约赚 | 比今天（2026-12-04）的报价 |", 1),
+        ("| **今天（2026-12-04）的报价**（2026-12-04） | 1.10% | **¥6,287** | — |", 2),
+        ("**今天（2026-12-04）的报价就在它自己的均值上**（差 24 bp，在冻结的 25 bp 噪声带内）", 1),
+        ("它说的是「过去这些年现金值多少」，不是今天（2026-12-04）这 ¥568,926 的收益率", 1),
+        ("| 代码 | 期限 | 今天（2026-12-04） 报价 | 过去 1 年实盘年化 | 比一天期 |", 1),
+        ("只把现金腿换成三种情形重算（历史真实报价 / 今天（2026-12-04）的报价固定不变 / 干脆 0 息）", 1),
+        ("| 风险档位 (beta) | 现金占比 | 回测年化（当时真实利率 1.97%） | 若一直只有今天（2026-12-04）的 1.10%（2026-12-04 报价） | 若现金 0 息 | 最大回撤 |", 2),
+        ("就算逆回购掉到 今天（2026-12-04） 的 1.10% 不动，这本账还有 **11.59%**", 1),
+        ("是「这张单今天（2026-12-04）不便宜」的读数。", 1),
+        ("这张单在 2026-12-03 那天不便宜", 1),
+        ("（上一节说的是**今天（2026-12-04）多付了多少**，这一节说的是**付过之后", 1),
+        ("（上一节说的是**2026-12-03 那天多付了多少**，这一节说的是**付过之后", 1),
+        ("| 代码 | 今日档位（2026-12-04 的读数） | 同档此后 20 个交易日均涨 | 观测 | t |", 1),
+        ("| 代码 | 档位（2026-12-03 的读数） | 同档此后 20 个交易日均涨 | 观测 | t |", 1),
     ]
     leg("every date rule has a sample of its own language, and every sample fires one rule",
         len(_samples) == len(CLAIM_RULES)
