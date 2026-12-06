@@ -1,18 +1,18 @@
 # 哪些链腿永远不会自己好
 
-> 生成 2026-12-05T22:47:57+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 472 腿 / 213 条带写者的腿
+> 生成 2026-12-07T01:03:17+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 494 腿 / 235 条带写者的腿
 
 ## 一句话
 
 链只在探针自己印出 **STALE**（或“face missing”）时才付钱重生一张面（r1934/r1850 判例，这条规矩是对的——放宽它等于用重生把真缺陷抹掉）。于是凡是把「上游动了」写成 “behind / moved / advanced” 而从不写 STALE 的腿，就成了**永久红**：写者永远不会被买，面停在旧 bar 上，只有人手动跑一次才会绿。
 
-读数：**213 条带写者的腿里 13 条不会说那个词，其中今天红着、且无法自愈的 1 条**。判词 **PERMANENT_REDS_PRESENT**。
+读数：**235 条带写者的腿里 13 条不会说那个词，其中今天红着、且无法自愈的 0 条**。判词 **STRUCTURAL_RISK_ONLY**。
 
 ## 逐腿
 
 | 腿 | 脚本 | 现在 | 它用来描述「上游动了」的词 | 首行 |
 |---|---|---|---|---|
-| basis_timing_frames | `scripts/basis_timing_frames.py` | PERMANENT_RED | moved | CHECK FAILED: IC carry_on_notional.geo_pp: recomputed 10.267938744124972 vs face 10.272948043982977 |
+| basis_timing_frames | `scripts/basis_timing_frames.py` | CURRENT | moved | CHECK OK: 2 product(s), frames and bridge reproduce, page block byte-equal |
 | etf_book_bond_bear_stress | `scripts/etf_book_bond_bear_stress.py` | CURRENT | （一个都没有） | check ok: 4 arms, base 8.95% -> flat 7.72%, gate 0.0 |
 | etf_book_fill_venue | `scripts/etf_book_fill_venue.py` | CURRENT | moved, drift | CHECK OK: INFORMATION_DOMINATES (gap +1.14pp, recovered -0.03pp, share -0.0263, budget NONE) |
 | etf_book_k_gap | `scripts/etf_book_k_gap.py` | CURRENT | drift | 规则要 **0.456630**、额度只给 **0.431646**（差 2.50pp）：这张单因此少买 **40 手 + 42 手 + 26 手 + 46 手 + 30 手**，按各自的价折成 **25,129.80 元**。 想先补回* |
@@ -34,5 +34,5 @@
 
 - 只查 `s6_chain_bmc.py` 的 LEGS 表；冒烟腿与人工跑的面不在射程。
 
-复现：`python scripts\chain_contract_word_audit.py run`（只跑候选腿，约 5.8s）；`--check` 静态复核 + 摘要门；`--selftest` 离线行为腿。
+复现：`python scripts\chain_contract_word_audit.py run`（只跑候选腿，约 13.9s）；`--check` 静态复核 + 摘要门；`--selftest` 离线行为腿。
 
