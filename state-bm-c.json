@@ -1,15 +1,15 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "下个里程碑": "给这本合成账户做一次前向纸盘：同一批信号、同一成本、逐期记账，看它在 12-07 之后的新 bar 上还站不站得住（≤48h）",
-    "下个里程碑_due": "2026-12-08T18:00:00+08:00",
-    "当前活": "把 r2530 算出的「两本书合成一本账户」读数真正交出去：残差否决小盘 × ETF 去债书同一批 73 期，混合 20% 把夏普 1.132 提到 1.241、回撤还浅一点，判词 MIX_BEATS_BOTH（同时如实印出它由两年各扛一半）",
-    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\BOOK-MIX-RESID-ETF.md + results\\book_mix_resid_etf.json（2026-12-06T18:32 入库 commit d8e9d2fa15）"
+    "当前活": "残差否决小盘书离产线还差什么：本轮证明它的钱来自每 20 天重挑一次——冻结成买入持有一年只保住 93.7%（1.1812/1.2606），且冻结后与随机挑同样多的票没有区别（落在冻结随机带第 62.7 百分位）；所以这本书必须按 20 日节奏跑，0.337 换手≈1pp/年买回≈8pp/年。剩下缺口仍是风险侧（回撤 −29%，r2529 三路全败）",
+    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK-RESID-VETO-BOOK-STICKY.md + results/astock_resid_veto_book_sticky.json（2026-12-06T21:0x）",
+    "下个里程碑": "给这本书起前向纸盘（12-07 之后的新 bar 逐期记账，看 20 日节奏在新数据上还站不站得住）+ 把「信息半衰期 20 天」落成 cadence 判据（≤48h）",
+    "下个里程碑_due": "2026-12-08T21:00:00+08:00"
   },
   "active_lane": "S6 chain plumbing (freshness arms + orphan legs)",
-  "activity": "r2526: took the residual-veto edge one level upstream and asked whether the *ranking* still predicts. Pooled Spearman IC of residual vs forward 20d return is -0.0611 (t=-4.70, 71.4% of rebalances negative), but only 3 of 7 qualifying years are separable from zero (2022/2024/2025). 2026 shows -0.0112 (t=-0.35), 18.8% of the first-half magnitude -> IC_DECAYS by the frozen rule, yet the two halves are nearly identical (-0.0597 vs -0.0625) and 2023 was the same kind of trough (-0.0286, t=-0.74) with 2024/2025 snapping back -> a yearly oscillation, not a down-trend. Hit rate warns first: 91.7% -> 83.3% -> 60.0% negative periods.",
-  "activity_now": "r2528: every face in this family (r2519-r2527) reports the paired B-A difference, which is a diagnostic, not an account. New face astock_resid_veto_book_risk prints the book an owner would hold on the same non-overlapping 20-day grid, equal weight, cost 2*8bp*turnover: pool (whole eligible universe) CAGR 6.33% / vol 27.30% / Sharpe 0.357 / maxDD -29.54%; small tercile A 13.20% / 31.36% / 0.550 / -29.59%; small tercile B (residual top quintile vetoed) 17.58% / 31.48% / 0.671 / -29.12%. Frozen verdict VETO_ADDS_RETURN_ONLY: CAGR +4.37pp and Sharpe +0.12 clear their margins, max drawdown only 0.47pp against a 1.00pp margin -> margins_failed=['drawdown']. The veto buys return, not protection: 2022 (-22.8/-22.1) and 2024 (-24.8/-24.6) differ by under 1pp, so the small-cap bucket falls together and the vetoed names are not the source of the hole. By-year B-A is positive in 7/7 years (+0.66pp in 2026 up to +6.69pp in 2024) but 2025 alone is +73.87% of a +164.6% cumulative; stripping 2025 leaves +52.2% over ~5.9y (~+7.4%/yr). Survivorship is disclosed on the face itself (currently listed universe). selftest 19/19, run rc0, check CHECK_OK; wired as chain leg (485->486).",
-  "activity_now_round": 2528,
+  "activity": "r2535: asked whether the residual-veto book has to be re-decided every 20 days. Rolling seed (every period seeds a buy-once book, both arms measured over the identical window) because the first cut froze one book at the sample start and thereby compared a 156-name 2020 roster with a 1,185-name 2026 one. h=12 (61 seeds): veto_once 1.1812 vs traded 1.2606 -> keeps 93.7%; frozen random band 1.1764-1.1812 (mean 1.1790) puts the frozen veto book at the 62.7th percentile. Traded book ahead in 65.3% of 1-period windows and 91.8% of 12-period windows. Verdict HOLD_MATCHES_TRADING_PICK_IS_NOISE: the money is the refresh, not the initial pick; the residual signal has a ~20-day half-life.",
+  "activity_now": "r2535: asked whether the residual-veto book has to be re-decided every 20 days. Rolling seed (every period seeds a buy-once book, both arms measured over the identical window) because the first cut froze one book at the sample start and thereby compared a 156-name 2020 roster with a 1,185-name 2026 one. h=12 (61 seeds): veto_once 1.1812 vs traded 1.2606 -> keeps 93.7%; frozen random band 1.1764-1.1812 (mean 1.1790) puts the frozen veto book at the 62.7th percentile. Traded book ahead in 65.3% of 1-period windows and 91.8% of 12-period windows. Verdict HOLD_MATCHES_TRADING_PICK_IS_NOISE: the money is the refresh, not the initial pick; the residual signal has a ~20-day half-life.",
+  "activity_now_round": 2535,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2199,7 +2199,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2534,
+  "round_no": 2535,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3188,8 +3188,8 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "(a) 用小盘暴露上限或波动目标把这本书的回撤压下来（A/B 两腿都是 -29%，否决层只救回 0.47pp）(b) 把「2025 一年给了大部分累计收益」做成前向判据（≤48h）",
-  "下个里程碑_due": "2026-12-08T17:20:00+08:00",
+  "下个里程碑": "给这本书起前向纸盘（12-07 之后的新 bar 逐期记账，看 20 日节奏在新数据上还站不站得住）+ 把「信息半衰期 20 天」落成 cadence 判据（≤48h）",
+  "下个里程碑_due": "2026-12-08T21:00:00+08:00",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2203": "共享面回落补 CEO 页小节（ceo_live_usage.py 三面新节 + 冒烟腿），窗 ≤48h",
@@ -3206,7 +3206,7 @@
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=4, orphans=0, resident_servers=1",
   "当前任务": "r2526: astock_resid_veto_ic_year（残差秩 IC 年度面）",
   "当前任务_en": "r2044: the wait is not a price offset but a cost -- park the unspent cash in the published cash leg and the five-session build-out nets 166.6 CNY at p95 instead of 264.5",
-  "当前活": "把残差否决层从「配对 B-A 差」改读成一本书：CAGR / Sharpe / 最大回撤 / 逐年路径 （同一非重叠 20 日网格、同一票池、同一成本；三臂 pool / small_a / small_b）",
+  "当前活": "残差否决小盘书离产线还差什么：本轮证明它的钱来自每 20 天重挑一次——冻结成买入持有一年只保住 93.7%（1.1812/1.2606），且冻结后与随机挑同样多的票没有区别（落在冻结随机带第 62.7 百分位）；所以这本书必须按 20 日节奏跑，0.337 换手≈1pp/年买回≈8pp/年。剩下缺口仍是风险侧（回撤 −29%，r2529 三路全败）",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3217,7 +3217,7 @@
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
   "最新实物": "research/IDX-FUT-BASIS-FUNDING.md + qa/work-bank-supply-word-face-r2315.md @2026-11-30T08:3x",
-  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK_RESID_VETO_BOOK_RISK.md + results\\astock_resid_veto_book_risk.json（2026-12-06T17:14:49+08:00）",
+  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK-RESID-VETO-BOOK-STICKY.md + results/astock_resid_veto_book_sticky.json（2026-12-06T21:0x）",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
   "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -3475,5 +3475,12 @@
   "s0_collision_r2534": "CONTENTION rc=3 (3 hosts alive: pid 24492 interactive 47m, pid 5400 interactive 2m; 19 shared faces written before this round: s6_chain_bmc.py, LIVE-2026-12-06.md/json, ARBITER-BOARD.md, ETF-BOOK-GRID-FLOOR.md) -> new-file faces only, no S6 chain, no shared-face edits. git pull --rebase refused: 255 unstaged files (newest 19:45:28), so no stash/rebase -- targeted add of own products only.",
   "s1_r2534": "SMOKE_RUNNING 701/701 first probe -> waited, did not start a second; SMOKE_FINISHED 839 legs / 839 pass / 0 fail (19:50:19).",
   "本轮_r2534": "新增 scripts/astock_resid_veto_book_random.py：小盘三分位内部的随机选股对照。40 本随机书 CAGR 12.22%~13.35%（中位 12.77%），残差否决书 17.58%，100 百分位、配对 t=5.56（+0.349pp/20d），换手 0.327 vs 0.337 匹配。判词 VETO_BEATS_RANDOM_SMALL —— 残差层是真信息，不是「少持有 20%」的算术。selftest 21/21、run rc0、check rc0、research/ASTOCK-RESID-VETO-BOOK-RANDOM.md。",
-  "记账_r2534": "state/round_reports/heartbeat 各一行（4 处）；未 append CODELY；decisions 水位零新（79e3083b85c1 / 250,586B / 438 行）；orders unacked 0；inbox 空。"
+  "记账_r2534": "state/round_reports/heartbeat 各一行（4 处）；未 append CODELY；decisions 水位零新（79e3083b85c1 / 250,586B / 438 行）；orders unacked 0；inbox 空。",
+  "artifacts_r2535": {
+    "script": "scripts/astock_resid_veto_book_sticky.py",
+    "face": "results/astock_resid_veto_book_sticky.json",
+    "doc": "research/ASTOCK-RESID-VETO-BOOK-STICKY.md",
+    "methodology": "knowledge/METHODOLOGY_ASSETS.md",
+    "chain_leg": "astock_resid_veto_book_sticky"
+  }
 }

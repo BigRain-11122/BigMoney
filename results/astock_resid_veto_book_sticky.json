@@ -1,0 +1,192 @@
+{
+ "generated": "2026-12-06T20:14:09+08:00",
+ "evidence_cutoff": "2026-12-04",
+ "machine": "bm-c",
+ "kind": "astock_residual_veto_book_sticky",
+ "prereg": null,
+ "adoption": null,
+ "spec": {
+  "grid": "non-overlapping 20 trading days from 2020-01-02",
+  "design": "rolling seed: every period seeds a frozen book, and both arms are measured over the identical following window",
+  "cost": "traded 2*0.00080*turnover; frozen 0.00080*(sold+bought)",
+  "arms": [
+   "small_b_traded",
+   "veto_once",
+   "rand_once"
+  ],
+  "draws": 8,
+  "seed": 20261206,
+  "horizons": [
+   1,
+   2,
+   3,
+   6,
+   12
+  ],
+  "h_main": 12,
+  "keep_edge": 0.9,
+  "pct_edge": 90.0,
+  "frozen_note": "a held name that leaves the eligible pool is sold and never re-bought; survivors are equal-weighted",
+  "averaging_note": "seeds overlap by construction -- these are descriptive means, no t-statistic is claimed"
+ },
+ "panel": {
+  "dates": 1678,
+  "symbols": 5184,
+  "first": "2020-01-02",
+  "last": "2026-12-04"
+ },
+ "rebalances": 73,
+ "arms": {
+  "small_b_traded": {
+   "periods": 73,
+   "mean_turnover": 0.33689692444208585,
+   "cagr_compound": 0.1757847235516039
+  },
+  "veto_once": {
+   "h_main_mean_compound": 1.1811738211871734,
+   "names_at_first_seed": 625
+  },
+  "rand_once": {
+   "draws": 8,
+   "h_main_mean_compound": 1.1789956502034677
+  }
+ },
+ "verdict": "HOLD_MATCHES_TRADING_PICK_IS_NOISE",
+ "detail": {
+  "h_main": 12,
+  "keep_edge": 0.9,
+  "pct_edge": 90.0,
+  "main": {
+   "seeds": 61,
+   "veto_mean": 1.1811738211871734,
+   "traded_mean": 1.2605703815962042,
+   "rand_mean": 1.1789956502034677,
+   "rand_p95": 1.1809151339718456,
+   "rand_draw_means": [
+    1.179778405885506,
+    1.1789855027689384,
+    1.1804180192841687,
+    1.1775739869981163,
+    1.1796046401032763,
+    1.181182811111364,
+    1.1764283628928023,
+    1.1779934725835703
+   ],
+   "rand_seed_p95": 1.6856748834587334,
+   "share_traded_ahead": 0.9180327868852459,
+   "ratio": 0.9370153689407692
+  },
+  "table": {
+   "1": {
+    "seeds": 72,
+    "veto_mean": 1.0144804503691347,
+    "traded_mean": 1.0174651269451607,
+    "rand_mean": 1.0137929327063109,
+    "rand_p95": 1.014257960703487,
+    "rand_draw_means": [
+     1.013848185406501,
+     1.0135612283205917,
+     1.0143300077282922,
+     1.013640172626301,
+     1.0131644348447293,
+     1.0141241590859913,
+     1.0139258903580464,
+     1.0137493832800344
+    ],
+    "rand_seed_p95": 1.1424203169198537,
+    "share_traded_ahead": 0.6527777777777778,
+    "ratio": 0.9970665563890262
+   },
+   "2": {
+    "seeds": 71,
+    "veto_mean": 1.0271559600222286,
+    "traded_mean": 1.0349935219229005,
+    "rand_mean": 1.0264848849537513,
+    "rand_p95": 1.0272111080839916,
+    "rand_draw_means": [
+     1.0267308275261264,
+     1.026305306709361,
+     1.0272821409409636,
+     1.0259394570692264,
+     1.0256872094836644,
+     1.0270791899210436,
+     1.0266067292144982,
+     1.0262482187651274
+    ],
+    "rand_seed_p95": 1.191827578810531,
+    "share_traded_ahead": 0.7746478873239436,
+    "ratio": 0.9924274290276613
+   },
+   "3": {
+    "seeds": 70,
+    "veto_mean": 1.0429271532098734,
+    "traded_mean": 1.0556040479630167,
+    "rand_mean": 1.041630445587738,
+    "rand_p95": 1.0424134229660826,
+    "rand_draw_means": [
+     1.0422993658853714,
+     1.0412649573313784,
+     1.0424193939428612,
+     1.0408813335201108,
+     1.0411954342414709,
+     1.042402334009208,
+     1.0413249930535382,
+     1.0412557527179656
+    ],
+    "rand_seed_p95": 1.2782147403436057,
+    "share_traded_ahead": 0.7857142857142857,
+    "ratio": 0.9879908619357745
+   },
+   "6": {
+    "seeds": 67,
+    "veto_mean": 1.085503945057583,
+    "traded_mean": 1.1143069562762442,
+    "rand_mean": 1.083236499647056,
+    "rand_p95": 1.0843207930694738,
+    "rand_draw_means": [
+     1.0842671775034876,
+     1.0828708136285172,
+     1.0843261298582345,
+     1.0816493250612267,
+     1.0830533390833847,
+     1.0843108818903469,
+     1.0832925279043486,
+     1.082121802246904
+    ],
+    "rand_seed_p95": 1.3872532799560282,
+    "share_traded_ahead": 0.835820895522388,
+    "ratio": 0.9741516365338737
+   },
+   "12": {
+    "seeds": 61,
+    "veto_mean": 1.1811738211871734,
+    "traded_mean": 1.2605703815962042,
+    "rand_mean": 1.1789956502034677,
+    "rand_p95": 1.1809151339718456,
+    "rand_draw_means": [
+     1.179778405885506,
+     1.1789855027689384,
+     1.1804180192841687,
+     1.1775739869981163,
+     1.1796046401032763,
+     1.181182811111364,
+     1.1764283628928023,
+     1.1779934725835703
+    ],
+    "rand_seed_p95": 1.6856748834587334,
+    "share_traded_ahead": 0.9180327868852459,
+    "ratio": 0.9370153689407692
+   }
+  },
+  "veto_pct_in_rand": 62.704918032786885,
+  "margins_passed": {
+   "keep": true,
+   "percentile": false
+  },
+  "margins_failed": [
+   "percentile"
+  ]
+ },
+ "bias": "currently listed universe only -- delisted names absent; a buy-once book is exactly where this flatters most, which is why the frozen random band is printed beside it",
+ "source_face": "results/astock_resid_veto_book_random.json"
+}

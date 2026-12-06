@@ -3600,6 +3600,12 @@ LEGS = [
     ("book_mix_resid_placebo",
      ["python", "scripts/book_mix_resid_placebo.py", "check"],
      ["python", "scripts/book_mix_resid_placebo.py", "run"]),
+    # r2535: the residual-veto book's money may come from re-deciding every 20 days
+    # rather than from one good initial pick. Cheap (one panel load, numpy masks) and
+    # it moves whenever the upstream grid moves, so it runs beside its parent face.
+    ("astock_resid_veto_book_sticky",
+     ["python", "scripts/astock_resid_veto_book_sticky.py", "check"],
+     ["python", "scripts/astock_resid_veto_book_sticky.py", "run"]),
 ]
 
 

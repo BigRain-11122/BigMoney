@@ -8223,6 +8223,16 @@ def main() -> int:
              "scripts/book_mix_resid_placebo.py", ["selftest"]),
             ("product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
              "scripts/book_mix_resid_placebo.py", ["check"]),
+            # r2535: r2528/r2534 priced the residual-veto book's picking but never asked
+            # whether it has to be re-decided: the first cut froze one book at the sample
+            # start, which also froze a 156-name 2020 roster against a 1,185-name 2026 one
+            # (same-ruler law). The selftest pins the survivors-only accounting, the
+            # equal-size cost identity and every verdict arm; the check leg says STALE
+            # when the parent grid moves.
+            ("product: astock_resid_veto_book_sticky (does the 20-day refresh earn its keep?)",
+             "scripts/astock_resid_veto_book_sticky.py", ["selftest"]),
+            ("product: astock_resid_veto_book_sticky (published sticky table re-derives)",
+             "scripts/astock_resid_veto_book_sticky.py", ["check"]),
             # r1795: r1794 measured the engine's one-day caliber bulge with an independent
             # implementation; this face puts the switch inside the engine (entry_lag, default
             # 0 = bit-identical to every published face) and answers the only question a
