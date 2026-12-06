@@ -3567,6 +3567,16 @@ LEGS = [
     ("astock_resid_veto_book_risk",
      ["python", "scripts/astock_resid_veto_book_risk.py", "check"],
      ["python", "scripts/astock_resid_veto_book_risk.py", "run"]),
+    # r2529: the book face asked "can an exposure cap pull the -29% drawdown down?".
+    # This leg answers it: cutting exposure is *linear* -- flat 50/70/85 arms carry
+    # Sharpe 0.6703/0.6706/0.6707 against raw 0.6708 (spread 0.0004), so a cap only
+    # sells size, never improves the unit of risk. A volatility target buys +0.026
+    # Sharpe at best (inside the 0.05 noise band), and a mechanical drawdown stop is
+    # destructive: Sharpe 0.248, CAGR 17.58% -> 2.99%, drawdown 1.19pp *deeper*.
+    # Verdict CAP_COSTS_TOO_MUCH (the shallowest arm costs 7.8pp of CAGR).
+    ("astock_resid_veto_risk_cap",
+     ["python", "scripts/astock_resid_veto_risk_cap.py", "check"],
+     ["python", "scripts/astock_resid_veto_risk_cap.py", "run"]),
 ]
 
 
