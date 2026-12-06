@@ -3499,5 +3499,6 @@
   "round_t2548_next": "①r2548 链剩 380 腿继续切片 ②日历回执印哪把尺子=准入规则变更，需采纳轮 prereg ③lane_source_truth 的 moneyflow 源阻塞属物理面，先读 collector 日志再决定换通道",
   "round_t2552_note": "宽度买到的地板能不能用生产包装买回回撤: N20_R20 raw 12.68/0.907/-22.37, N35_R20 raw 12.90/0.903/-26.08 (r2551 的过地板那本), N35_R20+8%目标 5.91/0.666/-20.58, N20_R20+8%目标 7.07/0.772/-19.35 -> VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN (回撤买回 1.79pp, 代价 6.99pp 年化且夏普 0.903->0.666). 机制在 scale: 84 个决策平均只部署 66.4%, 64.3% 的决策 <75%. 复现门两条裸臂对宽度面 0.0 漂移(两入口在 vol_target=None 时同一条算术), 读前写定的'两引擎不同'被实测推翻并已在面里改写.",
   "round_t2552_verify": "selftest 5/5 rc0; run rc0 (4 arms, 1545 universe, 84 decisions/arm); check rc0 CHECK OK verdict=VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN cutoff=2026-12-04; s6 leg etf_book_width_vol_tradeoff rc0 0.8s (chain selftest 20/20); smoke legs registered (selftest+check) but full smoke NOT run this round (~950s) so no red-count claim",
-  "round_t2552_next": "(a) vt 下容量未测: 引擎不记 delta, 平均仓位 66.4% 的容量口径必须补测再谈'包装后更能装钱'; (b) 7pp 收益损失只归到'平均仓位', 成本按金额比例与 scale 变动换手两个机制未分解; (c) r2548 链剩 380 腿继续切片 (s6_chain_resume, IN_FLIGHT 守卫在役)"
+  "round_t2552_next": "(a) vt 下容量未测: 引擎不记 delta, 平均仓位 66.4% 的容量口径必须补测再谈'包装后更能装钱'; (b) 7pp 收益损失只归到'平均仓位', 成本按金额比例与 scale 变动换手两个机制未分解; (c) r2548 链剩 380 腿继续切片 (s6_chain_resume, IN_FLIGHT 守卫在役)",
+  "round_t2552_s7_skip": "计划任务重装腿跳过: CEO 2026-10-17 令清理本机所有自动化任务, Bigmoney-IterationLoop/LoopWatchdog 不在役属预期, 本轮不再注册(轮提示 register 条款被该令覆盖); hooks pre-commit/pre-push 已核 MATCH"
 }
