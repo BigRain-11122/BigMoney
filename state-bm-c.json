@@ -7,8 +7,8 @@
   },
   "active_lane": "etf book risk reporting (new face)",
   "activity": "r2517: new face etf_book_benchmark_caliber -- the benchmark priced on the same ruler: book_base 15.83->15.47 (free 0.36pp), book_vt08 11.48->10.45 (1.03pp), same-cadence equal weight 3.94->3.91 (0.03pp over 84 rebalances, turnover 0.20x), 510300 0.11->0.11 (one entry); all four excesses survive (11.89->11.56 / 15.72->15.36 / 7.54->6.54 / 11.37->10.34) -> EXCESS_SURVIVES_ONE_RULER; the discount tracks how much of the book was replaced, not how often (EW replaces 0.20x and gets 0.03pp, book replaces 1.51x and gets 0.36pp, while EW's own decision-day move 28.6bp is LARGER than the book's 21.9bp)",
-  "activity_now": "r2517: new face etf_book_benchmark_caliber -- the benchmark priced on the same ruler: book_base 15.83->15.47 (free 0.36pp), book_vt08 11.48->10.45 (1.03pp), same-cadence equal weight 3.94->3.91 (0.03pp over 84 rebalances, turnover 0.20x), 510300 0.11->0.11 (one entry); all four excesses survive (11.89->11.56 / 15.72->15.36 / 7.54->6.54 / 11.37->10.34) -> EXCESS_SURVIVES_ONE_RULER; the discount tracks how much of the book was replaced, not how often (EW replaces 0.20x and gets 0.03pp, book replaces 1.51x and gets 0.36pp, while EW's own decision-day move 28.6bp is LARGER than the book's 21.9bp)",
-  "activity_now_round": 2517,
+  "activity_now": "r2520: new face astock_resid_veto_size_dense -- a denser rebalance grid does not add evidence: naive t 2.20 (20d) -> 4.09 (5d) while Newey-West only 2.20 -> 2.55 and the worst non-overlapping phase falls to 1.50; effective independent sample is exactly 73 at every density -> PHASE_LUCK",
+  "activity_now_round": 2520,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -551,11 +551,11 @@
   "last_round_summary": "r2487: phase K-curve -- K=4 copies lift the worst start 4.25%->9.39% (+5.14pp/yr), median 8.87->9.98, Sharpe .874->1.120, MDD -13.12->-10.66, turnover identical; verdict DIVERSIFICATION_PAYS",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-06T10:19:36+08:00",
+  "last_round_ts": "2026-12-06T14:07:25+08:00",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
-  "last_seen": "2026-12-06T12:08:53+08:00",
+  "last_seen": "2026-12-06T14:07:25+08:00",
   "last_seen_at": "2026-11-29T04:17:42+08:00",
   "last_seen_round_utc": "2026-12-02T16:38:07Z",
   "last_task": "r2088 red-leg recovery: six faces re-derived to green, 29-leg recheck 14 GREEN, s6 4/4 rc0",
@@ -2079,7 +2079,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2519,
+  "round_no": 2520,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3415,5 +3415,46 @@
   "竞争_r2518": "rc=3 CONTENTION（4 hosts 存活·12 张共享面先于本轮被对端写过·窗内可归因写 0）→ r1907 只落新增文件面，S6 链未跑",
   "orphan_faces_r2518": "py_faces=4 orphans=0 resident_servers=0",
   "记账_r2518": "轮报告 2 处 + state 1 处 + 心跳 1 处 = 4（产品件不计）",
-  "artifacts_r2518": "scripts/etf_book_free_day_leverage.py · results/etf_book_free_day_leverage.json · research/ETF_BOOK_FREE_DAY_LEVERAGE.md"
+  "artifacts_r2518": "scripts/etf_book_free_day_leverage.py · results/etf_book_free_day_leverage.json · research/ETF_BOOK_FREE_DAY_LEVERAGE.md",
+  "round_2520": {
+    "face": "astock_resid_veto_size_dense",
+    "verdict": "PHASE_LUCK",
+    "cutoff": "2026-12-04",
+    "table": {
+      "20": {
+        "periods": 73,
+        "mean_pp": 0.2167,
+        "naive_t": 2.2,
+        "nw_t": 2.2,
+        "pmin_t": 2.2
+      },
+      "15": {
+        "periods": 98,
+        "mean_pp": 0.1929,
+        "naive_t": 1.95,
+        "nw_t": 1.81,
+        "pmin_t": 1.95
+      },
+      "10": {
+        "periods": 146,
+        "mean_pp": 0.2508,
+        "naive_t": 2.91,
+        "nw_t": 2.47,
+        "pmin_t": 2.01
+      },
+      "5": {
+        "periods": 292,
+        "mean_pp": 0.2399,
+        "naive_t": 4.09,
+        "nw_t": 2.55,
+        "pmin_t": 1.5
+      }
+    },
+    "selftest": "15/15",
+    "artifacts": [
+      "scripts/astock_resid_veto_size_dense.py",
+      "results/astock_resid_veto_size_dense.json",
+      "research/ASTOCK_RESID_VETO_SIZE_DENSE.md"
+    ]
+  }
 }
