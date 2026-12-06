@@ -3558,6 +3558,15 @@ LEGS = [
     ("astock_resid_veto_roll",
      ["python", "scripts/astock_resid_veto_roll.py", "check"],
      ["python", "scripts/astock_resid_veto_roll.py", "run"]),
+    # r2528: every face above reports the paired B-A difference, which is a
+    # diagnostic, not an account. This leg prints the book an owner would hold --
+    # CAGR / vol / Sharpe / max drawdown / per-year path for the whole pool, the
+    # small tercile, and the small tercile with the residual top quintile vetoed.
+    # Reading: veto adds +4.37pp CAGR and +0.12 Sharpe but only 0.47pp of a ~30%
+    # drawdown -> VETO_ADDS_RETURN_ONLY (frozen margins: Sharpe +0.10, dd 1.00pp).
+    ("astock_resid_veto_book_risk",
+     ["python", "scripts/astock_resid_veto_book_risk.py", "check"],
+     ["python", "scripts/astock_resid_veto_book_risk.py", "run"]),
 ]
 
 

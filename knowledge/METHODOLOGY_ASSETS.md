@@ -18810,3 +18810,14 @@ r2523-r2526 全部按日历切，于是 2026 是一行数（净 +0.0774pp、t=0.
 - **一段不能当自己的历史**：分位只用不重叠块，且排除与当前窗口共享任何期的块；并列半权计分位（平线排 0.50 不排 1.00）。全样本 68 个滚动窗只有 6 个为负、其中 5 个挤在同一段行情里——这比任何单点 t 都更能说明「多罕见」。
 
 正身=`scripts/astock_resid_veto_roll.py` + `research/ASTOCK_RESID_VETO_ROLL.md` + `results/astock_resid_veto_roll.json`（selftest 18/18，check CHECK_OK，链腿 `astock_resid_veto_roll`，cutoff 2026-12-04）。
+
+### E-r2528 差分不是账户：任何「A 比 B 多赚」的结论都要再印一次两条路径
+
+r2519-r2527 五轮报的全是配对 B−A＝「剔残差 top20% 每期多赚 +0.32pp」。把同一条规则摆成一本账户（同网格、同票池、等权、2×8bp×换手）才看见它的真形状：小盘三分位 `small_a` CAGR 13.20% / Sharpe 0.550 / 最大回撤 −29.59%，加上否决层 `small_b` 后 CAGR 17.58% / Sharpe 0.671，**而最大回撤只从 −29.59% 变到 −29.12%（0.47pp）**。2022（−22.8 对 −22.1）与 2024（−24.8 对 −24.6）两个最深的坑里，两条腿差不到 1pp——小盘塌的时候整桶一起塌，被剔掉的那 20% 不是塌方来源。
+
+三刀可复用：
+- **差分的方差可以很小，而两条路径的亏损完全同步**：判「这个筛子有用」之前，先把 A 与 B 各自的 CAGR / 波动 / Sharpe / 最大回撤 / 逐年路径印在同一张表上，别只印那条差。
+- **判词要点名失败的那一腿**（`margins_passed` / `margins_failed`）：本例 Sharpe +0.12 过线、回撤 +0.47pp 未过 1.00pp 门槛 → `VETO_ADDS_RETURN_ONLY`；只印一个标签会让读者自己反推为什么没过（r2226 无名失败子句）。
+- **累计收益要按年拆开看是不是一年给的**：+164.6% 里 2025 一年 +73.9%，摘掉它剩 +52.2%/5.9 年（≈+7.4%/年），2020 与 2026 是负年。「年化 X%」的诚实读法是「先扛过一段几乎不赚钱的年头，等一个年份」。
+
+正身=`scripts/astock_resid_veto_book_risk.py` + `research/ASTOCK_RESID_VETO_BOOK_RISK.md` + `results/astock_resid_veto_book_risk.json`（selftest 19/19，check CHECK_OK，链腿 `astock_resid_veto_book_risk`，cutoff 2026-12-04，存活偏差写在面内）。
