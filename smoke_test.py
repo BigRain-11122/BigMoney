@@ -8213,6 +8213,16 @@ def main() -> int:
              "scripts/book_mix_resid_etf.py", ["selftest"]),
             ("product: book_mix_resid_etf (published mix still equals its own grid and inputs)",
              "scripts/book_mix_resid_etf.py", ["check"]),
+            # r2533: r2530's +0.109 mix gain is smaller than one standard error, so the
+            # question "is this the pair aligning, or the arithmetic of adding a high-vol
+            # low-correlation sleeve" has to be answered, not assumed. The face runs all 72
+            # circular rotations of the sleeve as an exact placebo; the selftest pins the
+            # rotation algebra, the closed-form bound and every verdict arm, and the check
+            # leg re-derives the observed row from the same series.
+            ("product: book_mix_resid_placebo (is the mix gain alignment or arithmetic?)",
+             "scripts/book_mix_resid_placebo.py", ["selftest"]),
+            ("product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
+             "scripts/book_mix_resid_placebo.py", ["check"]),
             # r1795: r1794 measured the engine's one-day caliber bulge with an independent
             # implementation; this face puts the switch inside the engine (entry_lag, default
             # 0 = bit-identical to every published face) and answers the only question a

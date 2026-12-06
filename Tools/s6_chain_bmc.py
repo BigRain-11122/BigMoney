@@ -3590,6 +3590,16 @@ LEGS = [
     ("book_mix_resid_etf",
      ["python", "scripts/book_mix_resid_etf.py", "check"],
      ["python", "scripts/book_mix_resid_etf.py", "run"]),
+    # r2533: the +0.109 mix gain above is smaller than one standard error, and the
+    # honest question is whether it is the pair aligning or just the arithmetic of
+    # adding a high-vol low-correlation sleeve. This leg runs all 72 circular
+    # rotations of the sleeve as an exact placebo: observed 1.241 sits at the 85th
+    # percentile of rotations (median 1.304) -> MIX_GAIN_IS_ARITHMETIC. Cheap
+    # (one panel load), deterministic (no RNG), and it moves when either upstream
+    # book moves, so it belongs in the chain beside its parent face.
+    ("book_mix_resid_placebo",
+     ["python", "scripts/book_mix_resid_placebo.py", "check"],
+     ["python", "scripts/book_mix_resid_placebo.py", "run"]),
 ]
 
 
