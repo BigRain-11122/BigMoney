@@ -1,0 +1,104 @@
+{
+ "face": "etf_equity_alpha_lag_attribution",
+ "evidence_cutoff": "2026-12-04",
+ "execution": "decide at close t, own from open t+1 (entry_lag=1) vs the decision bar's own open (entry_lag=0, every number etf_equity_alpha prints)",
+ "bars": 1677,
+ "flip_cells_repaired": 169,
+ "gross_cum_log_by_class": {
+  "lag0": {
+   "equity": 0.4161,
+   "bond": 0.0638,
+   "money": 0.0145,
+   "commodity": 0.2241,
+   "convertible": 0.0017,
+   "unclassified": 0.0
+  },
+  "lag1": {
+   "equity": 0.3069,
+   "bond": 0.0589,
+   "money": 0.0142,
+   "commodity": 0.2301,
+   "convertible": -0.0005,
+   "unclassified": 0.0
+  },
+  "delta": {
+   "bond": -0.0049,
+   "commodity": 0.006,
+   "convertible": -0.0023,
+   "equity": -0.1092,
+   "money": -0.0003,
+   "unclassified": 0.0
+  }
+ },
+ "gross_share_pct_lag1": {
+  "equity": 50.3,
+  "bond": 9.7,
+  "money": 2.3,
+  "commodity": 37.7,
+  "convertible": -0.1,
+  "unclassified": 0.0
+ },
+ "free_day_share_pct": {
+  "bond": 4.4,
+  "commodity": -5.4,
+  "convertible": 2.1,
+  "equity": 98.7,
+  "money": 0.3,
+  "unclassified": -0.0
+ },
+ "total_gross_log": {
+  "lag0": 0.7202,
+  "lag1": 0.6095,
+  "delta": -0.1107
+ },
+ "cost_drag_cum": {
+  "lag0": 0.1054,
+  "lag1": 0.1054
+ },
+ "turnover": {
+  "lag0": 1.25,
+  "lag1": 1.25
+ },
+ "verdict": "FREE_DAY_WAS_EQUITY",
+ "self_checks": {
+  "L1_reproduces_published": true,
+  "L1_detail": {
+   "bond": {
+    "published": 0.0638,
+    "reproduced": 0.0638,
+    "diff": -0.0
+   },
+   "commodity": {
+    "published": 0.2241,
+    "reproduced": 0.2241,
+    "diff": 0.0
+   },
+   "convertible": {
+    "published": 0.0017,
+    "reproduced": 0.0017,
+    "diff": 0.0
+   },
+   "equity": {
+    "published": 0.4161,
+    "reproduced": 0.4161,
+    "diff": -0.0
+   },
+   "money": {
+    "published": 0.0145,
+    "reproduced": 0.0145,
+    "diff": -0.0
+   },
+   "unclassified": {
+    "published": 0.0,
+    "reproduced": 0.0,
+    "diff": 0.0
+   }
+  },
+  "L2_correction_removes_money": true,
+  "L3_split_adds_back_up": true,
+  "tolerances": {
+   "L1": 0.0001,
+   "L3": 0.0005
+  }
+ }
+}
