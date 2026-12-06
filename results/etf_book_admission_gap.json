@@ -1,0 +1,426 @@
+{
+ "face": "etf_book_admission_gap",
+ "generated": "2026-12-07T05:35:27+0800",
+ "evidence_cutoff": "2026-12-04",
+ "question": "for every candidate the calendar refuses, which of the three doors is shut, and what would open the first shut one?",
+ "rule": {
+  "question": "for every candidate the calendar refuses, which of the three doors is shut, and what would open the first shut one?",
+  "doors_in_order": [
+   "year_axis",
+   "capacity_floor",
+   "risk_at_floor"
+  ],
+  "why_a_chain": "a book must read right on the year axis before capacity is asked, and capacity is asked before the drawdown at that capacity matters",
+  "year_axis": "state copied from supply_candidates.json::calendar.candidates[].state; the elected ruler's per-phase readings copied from etf_book_elected_ruler_phases.json::books[] (never re-read here)",
+  "capacity_floor": "priced envelope and gap copied from supply_candidates.json::capacity and etf_capacity_frontier_wide.json (one envelope shared by the book family -- not per-candidate pricing)",
+  "risk_at_floor": "drawdown cost of reaching the floor and the wrapper's price copied from etf_book_width_vol_tradeoff.json (the producer's own fields, r1852)",
+  "short_by": "year axis: line minus the book's best phase reading, in years-for-half units; capacity: CNY still missing; risk: pp of drawdown paid to reach the floor",
+  "words": {
+   "REFUSE": "the receipt refuses this book on this door",
+   "OPEN": "the receipt admits clear passage on this door",
+   "SHUT": "the receipt leaves the door closed",
+   "COSTS_RETURN": "the door can be opened but the receipt prices a return give-up",
+   "UNKNOWN": "the receipt does not publish this door"
+  },
+  "verdicts": {
+   "PATHS_OPEN": "every candidate has no shut door in the published receipts",
+   "SOME_PASSES_THE_FIRST_DOOR": "at least one candidate is clear on the first door and at least one is not",
+   "NONE_PASSES_THE_FIRST_DOOR": "every candidate is shut on the same first door",
+   "BLOCKED_AT_DIFFERENT_DOORS": "candidates are shut, but not all on the same door",
+   "UNREADABLE": "no candidate rows could be read"
+  },
+  "unchecked_capacity": "when the calendar itself says a book's capacity was never checked (C1_capacity), the capacity door prints UNKNOWN and the risk door behind it prints NOT_REACHED -- a door you cannot reach is not a door you failed",
+  "not_a_verdict": "this face neither admits nor refuses anything; it does not re-price, it does not move a line, and the production book is untouched"
+ },
+ "elected_ruler": "years_for_half",
+ "elected_line": 3,
+ "inputs": {
+  "supply_candidates": {
+   "path": "results\\supply_candidates.json",
+   "generated": "2026-12-07T05:00:28+0800",
+   "sha256": "6387e94535fc19f0f9458753baf4cdc67b7f695d2af3671d557b79258884ddb5"
+  },
+  "elected_ruler_phases": {
+   "path": "results\\etf_book_elected_ruler_phases.json",
+   "asof": "2026-12-07T03:39:20+0800",
+   "sha256": "8bfda0fe9d8a17808f29b5d4f684175471bbfa8873bc86aec89bde7ce6e1ec46"
+  },
+  "ruler_election": {
+   "path": "results\\etf_book_admission_ruler_election.json",
+   "asof": "2026-12-06T11:09:24",
+   "sha256": "1fed1ec83ce885b0352a42c15a589297aae3117d2669efc25d8a62c53a3ada78"
+  },
+  "capacity_frontier_wide": {
+   "path": "results\\etf_capacity_frontier_wide.json",
+   "sha256": "dd7727635f781d31c6d29997cc74099a0ff024a58d3eed722ff0913c1d427162"
+  },
+  "width_vol_tradeoff": {
+   "path": "results\\etf_book_width_vol_tradeoff.json",
+   "evidence_cutoff": "2026-12-04",
+   "sha256": "942e3c1097d14f9a639ab1d4779af14919347d014adabd7893d771f0080b9ad6"
+  }
+ },
+ "candidates": [
+  {
+   "candidate": "nobond_vt08_adopted",
+   "receipt": "results/etf_book_phase_gate.json",
+   "calendar_state": "UNADJUDICABLE_PHASE",
+   "superseded_words": [
+    "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
+   ],
+   "doors": [
+    {
+     "gate": "year_axis",
+     "printed_state": "UNADJUDICABLE_PHASE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ],
+     "printed_undecidable_because": "phase_spread_wider_than_margin",
+     "elected_ruler": "years_for_half",
+     "line": 3,
+     "elected_value_range": [
+      1,
+      2
+     ],
+     "refused_phases": 5,
+     "phases": 5,
+     "short_by": 1.0,
+     "state": "REFUSE"
+    },
+    {
+     "gate": "capacity_floor",
+     "applies_to_this_book": true,
+     "floor_cny": 20000000.0,
+     "priced_envelope_cny": 13794151.0,
+     "priced_share_of_floor": 0.689708,
+     "gap_cny": 6205849.0,
+     "short_by": 6205849.0,
+     "state": "SHUT",
+     "note": null,
+     "width_crossing": {
+      "cell": "N35_R20",
+      "aum_cny": 20808745.0,
+      "share_of_floor": 1.040437,
+      "crossings": [
+       "N35_R20",
+       "N40_R20"
+      ]
+     },
+     "width_reaches_floor": true
+    },
+    {
+     "gate": "risk_at_floor",
+     "width_dd_cost_pp": -3.71,
+     "repair_cagr_cost_pp": 6.99,
+     "repair_remaining_dd_pp": 1.79,
+     "drawdown_bought_back": true,
+     "return_kept": false,
+     "short_by": 3.71,
+     "arms": {
+      "N20_R20_raw": {
+       "cagr": 0.1268,
+       "sharpe": 0.907,
+       "maxdd": -0.2237
+      },
+      "N35_R20_raw": {
+       "cagr": 0.129,
+       "sharpe": 0.903,
+       "maxdd": -0.2608
+      },
+      "N35_R20_vt08": {
+       "cagr": 0.0591,
+       "sharpe": 0.666,
+       "maxdd": -0.2058
+      },
+      "N20_R20_vt08": {
+       "cagr": 0.0707,
+       "sharpe": 0.772,
+       "maxdd": -0.1935
+      }
+     },
+     "state": "COSTS_RETURN"
+    }
+   ],
+   "doors_shut": [
+    "year_axis",
+    "capacity_floor",
+    "risk_at_floor"
+   ],
+   "doors_shut_n": 3,
+   "next_door": "year_axis",
+   "what_would_open_it": "the year axis refuses 5/5 phases on years_for_half; the book would have to read >= 3 in that unit, it reads [1, 2]"
+  },
+  {
+   "candidate": "nobond_base",
+   "receipt": "results/etf_book_phase_gate.json",
+   "calendar_state": "UNADJUDICABLE_PHASE",
+   "superseded_words": [
+    "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
+   ],
+   "doors": [
+    {
+     "gate": "year_axis",
+     "printed_state": "UNADJUDICABLE_PHASE",
+     "printed_failing_checks": [
+      "Y4_top2_share",
+      "Y3_worst_year"
+     ],
+     "printed_undecidable_because": "phases_disagree_on_verdict",
+     "elected_ruler": "years_for_half",
+     "line": 3,
+     "elected_value_range": [
+      2,
+      2
+     ],
+     "refused_phases": 5,
+     "phases": 5,
+     "short_by": 1.0,
+     "state": "REFUSE"
+    },
+    {
+     "gate": "capacity_floor",
+     "applies_to_this_book": true,
+     "floor_cny": 20000000.0,
+     "priced_envelope_cny": 13794151.0,
+     "priced_share_of_floor": 0.689708,
+     "gap_cny": 6205849.0,
+     "short_by": 6205849.0,
+     "state": "SHUT",
+     "note": null,
+     "width_crossing": {
+      "cell": "N35_R20",
+      "aum_cny": 20808745.0,
+      "share_of_floor": 1.040437,
+      "crossings": [
+       "N35_R20",
+       "N40_R20"
+      ]
+     },
+     "width_reaches_floor": true
+    },
+    {
+     "gate": "risk_at_floor",
+     "width_dd_cost_pp": -3.71,
+     "repair_cagr_cost_pp": 6.99,
+     "repair_remaining_dd_pp": 1.79,
+     "drawdown_bought_back": true,
+     "return_kept": false,
+     "short_by": 3.71,
+     "arms": {
+      "N20_R20_raw": {
+       "cagr": 0.1268,
+       "sharpe": 0.907,
+       "maxdd": -0.2237
+      },
+      "N35_R20_raw": {
+       "cagr": 0.129,
+       "sharpe": 0.903,
+       "maxdd": -0.2608
+      },
+      "N35_R20_vt08": {
+       "cagr": 0.0591,
+       "sharpe": 0.666,
+       "maxdd": -0.2058
+      },
+      "N20_R20_vt08": {
+       "cagr": 0.0707,
+       "sharpe": 0.772,
+       "maxdd": -0.1935
+      }
+     },
+     "state": "COSTS_RETURN"
+    }
+   ],
+   "doors_shut": [
+    "year_axis",
+    "capacity_floor",
+    "risk_at_floor"
+   ],
+   "doors_shut_n": 3,
+   "next_door": "year_axis",
+   "what_would_open_it": "the year axis refuses 5/5 phases on years_for_half; the book would have to read >= 3 in that unit, it reads [2, 2]"
+  },
+  {
+   "candidate": "nobond_vt08_floor_050",
+   "receipt": "results/etf_book_phase_gate.json",
+   "calendar_state": "UNADJUDICABLE_PHASE",
+   "superseded_words": [],
+   "doors": [
+    {
+     "gate": "year_axis",
+     "printed_state": "UNADJUDICABLE_PHASE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ],
+     "printed_undecidable_because": "phases_disagree_on_verdict",
+     "elected_ruler": "years_for_half",
+     "line": 3,
+     "elected_value_range": [
+      1,
+      2
+     ],
+     "refused_phases": 5,
+     "phases": 5,
+     "short_by": 1.0,
+     "state": "REFUSE"
+    },
+    {
+     "gate": "capacity_floor",
+     "applies_to_this_book": true,
+     "floor_cny": 20000000.0,
+     "priced_envelope_cny": 13794151.0,
+     "priced_share_of_floor": 0.689708,
+     "gap_cny": 6205849.0,
+     "short_by": 6205849.0,
+     "state": "SHUT",
+     "note": null,
+     "width_crossing": {
+      "cell": "N35_R20",
+      "aum_cny": 20808745.0,
+      "share_of_floor": 1.040437,
+      "crossings": [
+       "N35_R20",
+       "N40_R20"
+      ]
+     },
+     "width_reaches_floor": true
+    },
+    {
+     "gate": "risk_at_floor",
+     "width_dd_cost_pp": -3.71,
+     "repair_cagr_cost_pp": 6.99,
+     "repair_remaining_dd_pp": 1.79,
+     "drawdown_bought_back": true,
+     "return_kept": false,
+     "short_by": 3.71,
+     "arms": {
+      "N20_R20_raw": {
+       "cagr": 0.1268,
+       "sharpe": 0.907,
+       "maxdd": -0.2237
+      },
+      "N35_R20_raw": {
+       "cagr": 0.129,
+       "sharpe": 0.903,
+       "maxdd": -0.2608
+      },
+      "N35_R20_vt08": {
+       "cagr": 0.0591,
+       "sharpe": 0.666,
+       "maxdd": -0.2058
+      },
+      "N20_R20_vt08": {
+       "cagr": 0.0707,
+       "sharpe": 0.772,
+       "maxdd": -0.1935
+      }
+     },
+     "state": "COSTS_RETURN"
+    }
+   ],
+   "doors_shut": [
+    "year_axis",
+    "capacity_floor",
+    "risk_at_floor"
+   ],
+   "doors_shut_n": 3,
+   "next_door": "year_axis",
+   "what_would_open_it": "the year axis refuses 5/5 phases on years_for_half; the book would have to read >= 3 in that unit, it reads [1, 2]"
+  },
+  {
+   "candidate": "all_classes_published",
+   "receipt": "results/etf_book_year_gate/YEAR-GATE.json",
+   "calendar_state": "CONDITIONAL",
+   "superseded_words": [],
+   "doors": [
+    {
+     "gate": "year_axis",
+     "printed_state": "CONDITIONAL",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ],
+     "printed_undecidable_because": null,
+     "elected_ruler": "years_for_half",
+     "line": 3,
+     "elected_value_range": [
+      1,
+      1
+     ],
+     "refused_phases": 1,
+     "phases": 1,
+     "short_by": 2.0,
+     "state": "REFUSE"
+    },
+    {
+     "gate": "capacity_floor",
+     "applies_to_this_book": false,
+     "floor_cny": 20000000.0,
+     "priced_envelope_cny": 13794151.0,
+     "priced_share_of_floor": 0.689708,
+     "gap_cny": 6205849.0,
+     "short_by": 6205849.0,
+     "state": "UNKNOWN",
+     "note": "the calendar lists C1_capacity as unchecked for this book -- no envelope to borrow",
+     "width_crossing": {
+      "cell": "N35_R20",
+      "aum_cny": 20808745.0,
+      "share_of_floor": 1.040437,
+      "crossings": [
+       "N35_R20",
+       "N40_R20"
+      ]
+     },
+     "width_reaches_floor": true
+    },
+    {
+     "gate": "risk_at_floor",
+     "width_dd_cost_pp": -3.71,
+     "repair_cagr_cost_pp": 6.99,
+     "repair_remaining_dd_pp": 1.79,
+     "drawdown_bought_back": true,
+     "return_kept": false,
+     "short_by": 3.71,
+     "arms": {
+      "N20_R20_raw": {
+       "cagr": 0.1268,
+       "sharpe": 0.907,
+       "maxdd": -0.2237
+      },
+      "N35_R20_raw": {
+       "cagr": 0.129,
+       "sharpe": 0.903,
+       "maxdd": -0.2608
+      },
+      "N35_R20_vt08": {
+       "cagr": 0.0591,
+       "sharpe": 0.666,
+       "maxdd": -0.2058
+      },
+      "N20_R20_vt08": {
+       "cagr": 0.0707,
+       "sharpe": 0.772,
+       "maxdd": -0.1935
+      }
+     },
+     "state": "NOT_REACHED",
+     "note": "capacity for this book was never priced, so the risk at the floor was never reached"
+    }
+   ],
+   "doors_shut": [
+    "year_axis"
+   ],
+   "doors_shut_n": 1,
+   "next_door": "year_axis",
+   "what_would_open_it": "the year axis refuses 1/1 phases on years_for_half; the book would have to read >= 3 in that unit, it reads [1, 1]"
+  }
+ ],
+ "n_candidates": 4,
+ "verdict": "NONE_PASSES_THE_FIRST_DOOR",
+ "honest": [
+  "the capacity numbers are one priced envelope shared by the book family, not a per-candidate price",
+  "the risk numbers are one width book's, on one engine, at one cutoff",
+  "the year-axis state is the calendar's own word; this face does not say the word is right",
+  "no candidate, line, engine, prereg or production file was changed here"
+ ],
+ "not_a_verdict": "this face neither admits nor refuses anything; it does not re-price, it does not move a line, and the production book is untouched"
+}

@@ -8278,6 +8278,15 @@ def main() -> int:
              "scripts/etf_book_width_vol_tradeoff.py", ["selftest"]),
             ("product: etf_book_width_vol_tradeoff (published verdict re-derives)",
              "scripts/etf_book_width_vol_tradeoff.py", ["check"]),
+            # r2553: four receipts each answer one door; this face prints the ORDER (year axis ->
+            # capacity floor -> risk at the floor) and names the first shut door per candidate.
+            # The selftest pins the chain semantics (a door you never reached is not a door you
+            # failed), the unchecked-capacity branch and every verdict arm; the check leg
+            # re-derives from the five receipts and goes STALE when any of their sha256 moves.
+            ("product: etf_book_admission_gap (which door is shut first, per candidate)",
+             "scripts/etf_book_admission_gap.py", ["selftest"]),
+            ("product: etf_book_admission_gap (published verdict re-derives from the receipts)",
+             "scripts/etf_book_admission_gap.py", ["check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

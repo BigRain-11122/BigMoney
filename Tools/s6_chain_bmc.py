@@ -3678,6 +3678,14 @@ LEGS = [
     ("etf_book_width_vol_tradeoff",
      ["python", "scripts/etf_book_width_vol_tradeoff.py", "check"],
      ["python", "scripts/etf_book_width_vol_tradeoff.py"]),
+    # r2553: four receipts each answer one door in their own units (years, CNY, pp of
+    # drawdown), and nobody printed the ORDER. This leg is aggregation only -- every number
+    # is copied from the receipt named beside it, with that receipt's own date -- and it
+    # prints which door is shut first for each candidate. STALE as soon as any of the five
+    # inputs moves: the check compares their sha256 before it compares any reading.
+    ("etf_book_admission_gap",
+     ["python", "scripts/etf_book_admission_gap.py", "check"],
+     ["python", "scripts/etf_book_admission_gap.py", "run"]),
 ]
 
 

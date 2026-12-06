@@ -1,11 +1,11 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "当前活": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
-    "最近实物": "results/etf_book_elected_ruler_phases.json + research/ETF_BOOK_ELECTED_RULER_PHASES.md（判词 REFUSAL_SURVIVES_ON_EVERY_PHASE · 选举尺子 5/5 相位同词拒收 · Y4 在 2 本上相位混合） 2026-12-07 04:0x",
-    "下个里程碑": "把这条读数送进采纳轮预注册：日历回执该印哪一把尺子的词（现印的 Y4 已被 r1429 取消资格），并给 4 个候选各算一份「离准入还差什么」，≤48h",
+    "当前活": "r2553：四份回执各自只回答一扇门（年 / 元 / pp 回撤），本轮把它们折成一条链，每本候选的第一扇关着的门才是要动的那扇。4/4 本的第一扇门都是年限门：选举尺子 years_for_half 在 5/5 相位同词拒收，读数 1~2（线 3）。年限门后面：已定价容量信封 13,794,151 = 地板的 69.0%（差 6,205,849），宽度 N35 能到 104.0% 但要吃 3.71pp 回撤，把回撤买回来要付 6.99pp 年化。all_classes_published 的容量日历自己写着从未检查，本面印 UNKNOWN 而不是借别人的信封（自捕一：首版把书族信封套到了它头上）。判词 NONE_PASSES_THE_FIRST_DOOR。",
+    "最近实物": "results/etf_book_admission_gap.json + research/ETF_BOOK_ADMISSION_GAP.md（NONE_PASSES_THE_FIRST_DOOR · 4/4 第一扇门=year_axis · 自检 28/28 · check 抓假+抓旧两腿实跑） 2026-12-07 06:1x",
+    "下个里程碑": "把「日历回执该印哪把尺子的词」做成采纳轮预注册（附 MIN_NAMES 与风控口径两个选择项），并给 -26.08% 回撤一个能否上线的书面风控口径，≤48h",
     "下个里程碑_due": "2026-12-09T00:00:00+08:00"
-  },
+},
   "active_lane": "supply gate / admission rulers (elected ruler across phases)",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
   "activity_now": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
@@ -667,7 +667,7 @@
     "status": "open"
   },
   "next_pick_pointer": "r2463: the cost floor is a LOWER bound (one tick) and the book's own fills often cross several; measure the achieved multi-tick spread from 510300's minute bracket or from the top-200 names' own high-low, and print the cost ladder 1/2/3 ticks on the production book. Second: put the floor-vs-constant line on the CEO page's 'this book, or not' section (shared face).",
-  "next_pointer": "①前向预注册「下一个 6 期窗净额 ≥+0.30pp」（新 id，禁复用 r2527）；②HANDOVER 把「最弱年」改写成「最弱段」；③链 485 腿继续分批（余 445 腿）",
+  "next_pointer": "①采纳轮预注册：日历回执该印哪把尺子的词（现印 Y4 已被 r1429 取消资格）；②给 -26.08% 回撤一个书面风控口径；③链继续分批（本轮新增 etf_book_admission_gap 腿，485→486）",
   "next_r2115": "run the full suite from a detached log and publish the total; publish one full chain generation when the in-flight work settles; keep reader faces re-derived in-chain so a ledger bar never outruns the page that quotes it",
   "next_round": 2156,
   "next_task": "r1547: the 场内买入 word hides WHEN it changed -- print the status transition dates per leg so a reopening is a dated event, not a per-day scan",
@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2552,
+  "round_no": 2553,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
