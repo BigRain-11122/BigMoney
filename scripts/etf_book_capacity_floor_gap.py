@@ -53,6 +53,7 @@ OUT_MD = os.path.join(ROOT, "research", "ETF_BOOK_CAPACITY_FLOOR_GAP.json.md")
 CAPACITY_RULE = "results/etf_book_capacity_rule.json"
 CARD_RECEIPT = "results/etf_book_publish_decision.json"
 ENVELOPE = "results/etf_capacity_frontier.json"
+WIDE = "results/etf_capacity_frontier_wide.json"
 PRICED_WIDTH_MAX = 20  # the ladder the capacity engine prices (N5..N20)
 
 
@@ -277,6 +278,7 @@ def build(root=None):
         "gap_to_floor_cny": gap_cny,
         "best_share_of_floor": share,
         "widen_plan": plan,
+        "widen_plan_measured": measured_width(root),
         "widen_cost": cost,
         "unreadable": errors,
         "verdict": verdict,
@@ -285,6 +287,29 @@ def build(root=None):
         "method_note": ("aggregation only -- every capacity number is copied from the "
                         "receipt named beside it, and readings from different engines "
                         "are labelled, never averaged"),
+    }
+
+
+def measured_width(root=None):
+    """The width plan above is an extrapolation. `etf_capacity_frontier_wide` pays the engine
+    for the widths that plan names, so this copies the measurement (or says it is absent).
+
+    Its own verdict words are kept apart from this face's: FLOOR_REACHED_BY_WIDTH and
+    FLOOR_STILL_BEYOND_WIDEST_CELL describe the wide run, never the priced ladder above.
+    """
+    obj, err = _load(WIDE, root)
+    if obj is None:
+        return {"state": "UNPRICED",
+                "why": "no wide-envelope receipt (run scripts/etf_capacity_frontier_wide.py)"}
+    return {
+        "state": obj.get("verdict"),
+        "winning_cell": obj.get("winning_cell"),
+        "winning_aum_5pct": obj.get("winning_aum_5pct"),
+        "winning_share_of_floor": obj.get("winning_share_of_floor"),
+        "crossings": obj.get("crossings") or [],
+        "best_cell": obj.get("best_cell"),
+        "repro_rel_drift": obj.get("repro_rel_drift"),
+        "source": WIDE,
     }
 
 
@@ -308,6 +333,14 @@ def summary_line(face):
     if cost.get("cagr_cost_pp") is not None:
         bits.append("widest priced width costs %.2fpp cagr / %.2fpp dd"
                     % (cost["cagr_cost_pp"], cost["maxdd_cost_pp"]))
+    meas = face.get("widen_plan_measured") or {}
+    if meas.get("winning_cell"):
+        bits.append("measured: %s carries the floor (%s @ %.0f CNY, %.1f%% of floor)"
+                    % (meas["winning_cell"], meas.get("state"),
+                       meas["winning_aum_5pct"], 100.0 * meas["winning_share_of_floor"]))
+    elif meas.get("state") in ("FLOOR_STILL_BEYOND_WIDEST_CELL", "INPUT_DRIFT", "UNREADABLE"):
+        bits.append("measured: %s (no width in the wide run carries the floor)"
+                    % meas.get("state"))
     return " | ".join(bits)
 
 
@@ -356,6 +389,19 @@ def write_md(face, path):
                      cost["cagr_to_pct"], -cost["cagr_cost_pp"], cost["maxdd_from_pct"],
                      cost["maxdd_to_pct"], cost["maxdd_cost_pp"],
                      cost["sharpe_from"], cost["sharpe_to"]))
+        L.append("")
+    meas = face.get("widen_plan_measured") or {}
+    if meas.get("winning_cell"):
+        L.append("Measured at that width (`%s`, same engine and universe as the ladder): "
+                 "**%s** carries **%s CNY** = **%.1f%%** of the floor, so the extrapolation "
+                 "above is replaced by a real crossing." % (
+                     meas["source"], meas["winning_cell"], _cny(meas["winning_aum_5pct"]),
+                     100.0 * meas["winning_share_of_floor"]))
+        L.append("")
+    elif meas.get("state") in ("FLOOR_STILL_BEYOND_WIDEST_CELL", "INPUT_DRIFT", "UNREADABLE"):
+        L.append("Measured at that width (`%s`): **%s** -- even the widest width the engine "
+                 "priced is below the floor, so width alone does not close this gap." % (
+                     meas["source"], meas["state"]))
         L.append("")
     if face["unreadable"]:
         L.append("Unreadable inputs (unknown, not zero): " +
@@ -474,6 +520,26 @@ def _selftest():
     leg("L16 a ceiling above the floor flips the verdict to REACHABLE",
         face3["verdict"] == "FLOOR_REACHABLE_ON_PRICE_ENVELOPE" and
         face3["gap_to_floor_cny"] < 0)
+
+    leg("L17 no wide receipt reads UNPRICED, never a crossing",
+        face["widen_plan_measured"]["state"] == "UNPRICED"
+        and face["widen_plan_measured"].get("winning_cell") is None)
+
+    tmp4 = tempfile.mkdtemp()
+    os.makedirs(os.path.join(tmp4, "results"), exist_ok=True)
+    for rel, obj in ((CAPACITY_RULE, cap), (CARD_RECEIPT, card), (ENVELOPE, env)):
+        with io.open(os.path.join(tmp4, rel), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(obj, f)
+    wide = {"verdict": "FLOOR_REACHED_BY_WIDTH", "winning_cell": "N35_R20",
+            "winning_aum_5pct": 20_808_745.0, "winning_share_of_floor": 1.040437,
+            "crossings": ["N35_R20", "N40_R20"], "repro_rel_drift": 0.000239}
+    with io.open(os.path.join(tmp4, WIDE), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(wide, f)
+    face4 = build(root=tmp4)
+    leg("L18 a wide receipt is copied verbatim, never recomputed here",
+        face4["widen_plan_measured"]["winning_cell"] == "N35_R20"
+        and face4["widen_plan_measured"]["winning_aum_5pct"] == 20_808_745.0
+        and face4["widen_plan_measured"]["state"] == "FLOOR_REACHED_BY_WIDTH")
 
     bad = [(n, c) for n, c in ok if not c]
     for n, c in ok:

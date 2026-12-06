@@ -5,7 +5,7 @@
  "floor_cny": 20000000.0,
  "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
  "gap_to_floor_cny": 6205849.0,
- "generated": "2026-12-06T05:14:53+0800",
+ "generated": "2026-12-07T05:00:37+0800",
  "method_note": "aggregation only -- every capacity number is copied from the receipt named beside it, and readings from different engines are labelled, never averaged",
  "question": "C1_capacity fails in every phase -- how far below the floor is the ceiling, and what would close the gap?",
  "readings": [
@@ -73,5 +73,18 @@
    12.0,
    20.0
   ]
+ },
+ "widen_plan_measured": {
+  "best_cell": null,
+  "crossings": [
+   "N35_R20",
+   "N40_R20"
+  ],
+  "repro_rel_drift": 0.000239,
+  "source": "results/etf_capacity_frontier_wide.json",
+  "state": "FLOOR_REACHED_BY_WIDTH",
+  "winning_aum_5pct": 20808745.0,
+  "winning_cell": "N35_R20",
+  "winning_share_of_floor": 1.040437
  }
 }

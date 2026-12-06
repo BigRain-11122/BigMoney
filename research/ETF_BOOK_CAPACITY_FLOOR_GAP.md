@@ -19,5 +19,7 @@ Width needed at R20 on the ladder's own slope: **29.6 names** (634643 CNY per ex
 
 Cost of that width, same engine and cadence (N5_R20 -> N20_R20): cagr 15.56% -> 12.64% (**-2.92pp**), maxdd -16.04% -> -22.01% (**-5.97pp**), sharpe 1.002 -> 0.91.
 
+Measured at that width (`results/etf_capacity_frontier_wide.json`, same engine and universe as the ladder): **N35_R20** carries **20808745 CNY** = **104.0%** of the floor, so the extrapolation above is replaced by a real crossing.
+
 Readings come from different engines and are never averaged: the `adopted_5name_rule` and `published_card` rows are this desk's own capacity faces, the `priced_envelope` row is the width ladder's second engine on its own universe.
 

@@ -1,6 +1,6 @@
 {
  "report_date": "2026-12-07",
- "generated_at": "2026-12-07 04:33:15",
+ "generated_at": "2026-12-07 05:00:37",
  "combat": {
   "paper_summary": {
    "traders": 6,
@@ -294,20 +294,20 @@
   "md_link": "../live_usage/LIVE-2026-12-07.md"
  },
  "rd": {
-  "commits_24h": 108,
-  "result_jsons_landed_24h": 305,
+  "commits_24h": 107,
+  "result_jsons_landed_24h": 303,
   "digests_landed_24h": 0,
   "prereg_md_touched_24h": 127,
   "compute_audit_latest": {
-   "ts": "2026-12-07 04:33:14",
-   "py_cpu_pct": 0.1,
+   "ts": "2026-12-07 05:00:36",
+   "py_cpu_pct": 0.0,
    "flags": [
     "pool_starvation",
     "supply_floor"
    ],
    "verdict": "FLAG:pool_starvation,supply_floor"
   },
-  "watermark_verdict": "py_low_board_clear",
+  "watermark_verdict": "insufficient_history",
   "pool_keys_n": 6,
   "batch_in_flight": false
  },
@@ -829,25 +829,13 @@
     "supply_why": null
    },
    "bm-c": {
-    "latest_ts": "2026-12-07 04:33:14",
-    "py_pct": 0.1,
-    "cpu_pct": 29.0,
+    "latest_ts": "2026-12-07 05:00:36",
+    "py_pct": 0.0,
+    "cpu_pct": 11.0,
     "ready": 0,
-    "streak_min": 4004.6,
+    "streak_min": 4031.9,
     "verdict": "FLAG:pool_starvation,supply_floor",
     "py_series_tail": [
-     [
-      "16:53",
-      0.3
-     ],
-     [
-      "16:53",
-      0.0
-     ],
-     [
-      "17:13",
-      0.1
-     ],
      [
       "17:28",
       0.5
@@ -883,9 +871,21 @@
      [
       "04:33",
       0.1
+     ],
+     [
+      "04:59",
+      0.6
+     ],
+     [
+      "04:59",
+      0.0
+     ],
+     [
+      "05:00",
+      0.0
      ]
     ],
-    "today_samples": 7,
+    "today_samples": 10,
     "today_floor_ok": 0,
     "today_sla_flags": 0,
     "today_supply_gap_flags": 0,
@@ -1017,8 +1017,8 @@
        }
       ]
      },
-     "sentence": "4 candidate(s) in the calendar reading; 1 cannot be judged because the phase spread is wider than the distance to the line (nobond_vt08_adopted); 2 because the phases disagree (nobond_base, nobond_vt08_floor_050); 1 was judged and none of the kept readings reads ADMIT (all_classes_published: CONDITIONAL via Y4_top2_share); columns nobody measured: all_classes_published: C1_capacity; readings the merge discarded: nobond_vt08_adopted: CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json], nobond_base: CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]; phase stability on the elected ruler: nobond_vt08_adopted REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_base REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_vt08_floor_050 REFUSAL_IS_PHASE_STABLE (5/5 refuse), all_classes_published SINGLE_PHASE_READING (1/1 refuse)。即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20",
-     "capacity_sentence": "即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20"
+     "sentence": "4 candidate(s) in the calendar reading; 1 cannot be judged because the phase spread is wider than the distance to the line (nobond_vt08_adopted); 2 because the phases disagree (nobond_base, nobond_vt08_floor_050); 1 was judged and none of the kept readings reads ADMIT (all_classes_published: CONDITIONAL via Y4_top2_share); columns nobody measured: all_classes_published: C1_capacity; readings the merge discarded: nobond_vt08_adopted: CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json], nobond_base: CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]; phase stability on the elected ruler: nobond_vt08_adopted REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_base REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_vt08_floor_050 REFUSAL_IS_PHASE_STABLE (5/5 refuse), all_classes_published SINGLE_PHASE_READING (1/1 refuse)。即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20；反推的宽度已经实测：N35_R20 承载 20,808,745（地板的 104.0%），所以这条缺口是宽度问题，不是年限问题",
+     "capacity_sentence": "即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20；反推的宽度已经实测：N35_R20 承载 20,808,745（地板的 104.0%），所以这条缺口是宽度问题，不是年限问题"
     }
    }
   },
@@ -1079,7 +1079,7 @@
      "readable": true,
      "window_min": 60.0,
      "audit_batches": 0,
-     "audit_ts": "2026-12-07 04:33:14"
+     "audit_ts": "2026-12-07 05:00:36"
     }
    }
   },

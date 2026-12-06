@@ -1,0 +1,86 @@
+{
+ "verdict": "FLOOR_REACHED_BY_WIDTH",
+ "floor_cny": 20000000.0,
+ "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
+ "parent_cell": {
+  "cell": "N20_R20",
+  "cagr": 0.1264,
+  "sharpe": 0.91,
+  "maxdd": -0.2201,
+  "turnover": 1.13,
+  "aum_1pct": 2758830.0,
+  "aum_5pct": 13794151.0
+ },
+ "reproduced_cell": {
+  "cell": "N20_R20",
+  "cagr": 0.1268,
+  "sharpe": 0.907,
+  "maxdd": -0.2237,
+  "turnover": 1.13,
+  "aum_1pct": 2759490.0,
+  "aum_5pct": 13797450.0
+ },
+ "repro_rel_drift": 0.000239,
+ "repro_tol": 0.005,
+ "cells": [
+  {
+   "cell": "N20_R20",
+   "cagr": 0.1268,
+   "sharpe": 0.907,
+   "maxdd": -0.2237,
+   "turnover": 1.13,
+   "aum_1pct": 2759490.0,
+   "aum_5pct": 13797450.0
+  },
+  {
+   "cell": "N30_R20",
+   "cagr": 0.1288,
+   "sharpe": 0.909,
+   "maxdd": -0.2512,
+   "turnover": 0.98,
+   "aum_1pct": 3606278.0,
+   "aum_5pct": 18031391.0
+  },
+  {
+   "cell": "N30_R40",
+   "cagr": 0.1114,
+   "sharpe": 0.727,
+   "maxdd": -0.2547,
+   "turnover": 1.1,
+   "aum_1pct": 2815900.0,
+   "aum_5pct": 14079501.0
+  },
+  {
+   "cell": "N35_R20",
+   "cagr": 0.129,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "turnover": 0.93,
+   "aum_1pct": 4161749.0,
+   "aum_5pct": 20808745.0
+  },
+  {
+   "cell": "N40_R20",
+   "cagr": 0.1248,
+   "sharpe": 0.87,
+   "maxdd": -0.2666,
+   "turnover": 0.9,
+   "aum_1pct": 4590533.0,
+   "aum_5pct": 22952664.0
+  }
+ ],
+ "widen_plan_it_tests": {
+  "names_needed_for_floor": 29.6,
+  "priced_width_max": 20.0,
+  "source": "results/etf_book_capacity_floor_gap.json::widen_plan"
+ },
+ "winning_cell": "N35_R20",
+ "winning_aum_5pct": 20808745.0,
+ "winning_share_of_floor": 1.040437,
+ "crossings": [
+  "N35_R20",
+  "N40_R20"
+ ],
+ "rule": "aum = pct / p90(max_single_name_trade_weight / 20d traded value)",
+ "method_note": "same engine, same universe, same cost as the parent frontier; N20_R20 is recomputed as a reproduction gate -- if it drifts from the parent cell the run refuses to publish"
+}

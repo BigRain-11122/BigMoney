@@ -156,6 +156,9 @@ def capacity_layer(path=None):
         "floor_matches_owner": (None if owner_floor is None
                                 else abs(float(floor) - owner_floor) < 1e-6),
         "generated": d.get("generated"),
+        # the gap receipt carries the engine's answer at the widths its own plan named;
+        # copied through untouched so the sentence below quotes a measurement, not a plan
+        "widen_measured": d.get("widen_plan_measured"),
     }
 
 
@@ -185,6 +188,17 @@ def capacity_sentence(cap):
         s += "，该上限出自 %s" % cap["best_reading"]
     if cap.get("floor_matches_owner") is False:
         s += "（注意：收据上的地板与 %s 不一致）" % (cap.get("floor_owner") or "属主门")
+    # r2551: the receipt now also carries what the engine MEASURED at the widths its own
+    # plan named. Without it the sentence stops at "waiting cannot finish the job" and
+    # leaves the reader to guess whether width would.
+    meas = cap.get("widen_measured") or {}
+    if meas.get("winning_cell"):
+        s += ("；反推的宽度已经实测：%s 承载 %s（地板的 %s），所以这条缺口是宽度问题，"
+              "不是年限问题" % (meas["winning_cell"], _cny(meas.get("winning_aum_5pct")),
+                              _share(meas.get("winning_share_of_floor"))))
+    elif meas.get("state") in ("FLOOR_STILL_BEYOND_WIDEST_CELL", "INPUT_DRIFT"):
+        s += ("；反推的宽度实测也没到线（%s），所以加宽这条路本身也走不通"
+              % meas.get("state"))
     return s
 
 
@@ -640,6 +654,34 @@ def _selftest():
           cap3["readable"], False)
     check("unreadable says so instead of printing 0",
           "读不到" in capacity_sentence(cap3), True)
+
+    # (3d) r2551: the receipt now carries the engine's answer at the widths its plan named
+    _write_cap(20000000.0, 5000000.0, 0.25, 15000000.0,
+               "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY")
+    with io.open(cap_path, encoding="utf-8") as f:
+        _cap = json.load(f)
+    _cap["widen_plan_measured"] = {"state": "FLOOR_REACHED_BY_WIDTH",
+                                   "winning_cell": "N35_R20",
+                                   "winning_aum_5pct": 20808745.0,
+                                   "winning_share_of_floor": 1.040437}
+    with io.open(cap_path, "w", encoding="utf-8") as f:
+        json.dump(_cap, f)
+    capw = capacity_layer(cap_path)
+    check("a measured width is carried through untouched",
+          capw["widen_measured"]["winning_cell"], "N35_R20")
+    check("the sentence names the measured width and cell",
+          ("N35_R20" in capacity_sentence(capw)
+           and "20,808,745" in capacity_sentence(capw)), True)
+    _cap["widen_plan_measured"] = {"state": "FLOOR_STILL_BEYOND_WIDEST_CELL"}
+    with io.open(cap_path, "w", encoding="utf-8") as f:
+        json.dump(_cap, f)
+    check("a width that still misses is said out loud, not left to the reader",
+          "加宽这条路本身也走不通" in capacity_sentence(capacity_layer(cap_path)), True)
+    _cap.pop("widen_plan_measured")
+    with io.open(cap_path, "w", encoding="utf-8") as f:
+        json.dump(_cap, f)
+    check("a receipt without the measurement keeps the old sentence exactly",
+          "实测" not in capacity_sentence(capacity_layer(cap_path)), True)
 
     # (4) end to end on fixtures, then the same call twice must be identical
     NO_TOPICS = {"verdict": "NO_CANDIDATES", "n_candidates": 0,
