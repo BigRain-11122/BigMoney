@@ -3529,6 +3529,13 @@ LEGS = [
     ("astock_resid_veto_size_dense",
      ["python", "scripts/astock_resid_veto_size_dense.py", "check"],
      ["python", "scripts/astock_resid_veto_size_dense.py", "run"]),
+    # r2523: the r2519/r2520 pair only ever reported a pooled 2020-2026 number; this leg
+    # keeps the by-year split of the same non-overlapping grid on the chain, so the
+    # "small caps positive in 6/6 qualifying years, but 2026 alone is t=0.63" reading is
+    # re-derived whenever the panel advances (freshness borrowed from the layer card).
+    ("astock_resid_veto_size_era",
+     ["python", "scripts/astock_resid_veto_size_era.py", "check"],
+     ["python", "scripts/astock_resid_veto_size_era.py", "run"]),
 ]
 
 
