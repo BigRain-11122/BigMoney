@@ -1864,6 +1864,15 @@ LEGS = [
     ("etf_book_beta_menu",
      ["python", "scripts/etf_book_beta_menu.py", "check"],
      ["python", "scripts/etf_book_beta_menu.py"]),
+    # r2540: r2537 measured what beta was delivered, r2538 whether the permission policy
+    # caused the shortfall, r2539 printed both on the ticket -- all three assumed the tier
+    # ladder is walkable at all. It is not. The sizing rule clips k at 1.0, so the 0.50 tier
+    # is unorderable on 41% of grid points, and raising the ceiling is not a way out (59% of
+    # points still fall short at 1.50x). check is ~0.05s and prints STALE (rc2) when the
+    # face's bar lags the panel; run re-prices the table (~20s on a new bar).
+    ("etf_book_beta_reachability",
+     ["python", "scripts/etf_book_beta_reachability.py", "check"],
+     ["python", "scripts/etf_book_beta_reachability.py", "run"]),
     ("etf_book_width_null_production", ["python", "scripts/etf_book_width_null_production.py"]),
     # r1646: the null face above answers "is the width sign the panel's or the score's", and the
     # reader was left with no way to tell "no width effect" from "this ruler cannot see one".

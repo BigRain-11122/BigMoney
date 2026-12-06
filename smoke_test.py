@@ -8254,6 +8254,16 @@ def main() -> int:
              "scripts/etf_book_beta_delivery_policy.py", ["--selftest"]),
             ("product: etf_book_beta_delivery_policy (published policy table re-derives)",
              "scripts/etf_book_beta_delivery_policy.py", ["--check"]),
+            # r2540: delivery says the ticket hands over about two thirds of its beta; this face
+            # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
+            # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%
+            # of points still short at 1.50x). The selftest pins the never-leverage clip, the
+            # monotone cap share, both fixtures (beta 1.0 orderable / beta 0.05 unorderable) and
+            # all three verdict arms; the check leg says STALE rather than re-deriving a stale bar.
+            ("product: etf_book_beta_reachability (can the four tiers be bought?)",
+             "scripts/etf_book_beta_reachability.py", ["selftest"]),
+            ("product: etf_book_beta_reachability (published reach table re-derives)",
+             "scripts/etf_book_beta_reachability.py", ["check"]),
             # r1795: r1794 measured the engine's one-day caliber bulge with an independent
             # implementation; this face puts the switch inside the engine (entry_lag, default
             # 0 = bit-identical to every published face) and answers the only question a
