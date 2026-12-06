@@ -1,0 +1,228 @@
+{
+ "band_history": {
+  "first_bar": "2023-02-24",
+  "last_bar": "2026-11-12",
+  "max_band_bar": "2024-10-22",
+  "max_band_pp": 53.312,
+  "n_band_gt_5pp": 42,
+  "other": "roll756",
+  "points": 46,
+  "share_band_gt_5pp": 0.913,
+  "tail": [
+   {
+    "band_pp": 40.709,
+    "bar": "2025-12-12",
+    "k_roll756": 0.878127,
+    "k_rule": 0.471038
+   },
+   {
+    "band_pp": 35.0055,
+    "bar": "2026-01-13",
+    "k_roll756": 0.817188,
+    "k_rule": 0.467133
+   },
+   {
+    "band_pp": 31.2939,
+    "bar": "2026-02-10",
+    "k_roll756": 0.777681,
+    "k_rule": 0.464742
+   },
+   {
+    "band_pp": 28.9669,
+    "bar": "2026-03-18",
+    "k_roll756": 0.752217,
+    "k_rule": 0.462548
+   },
+   {
+    "band_pp": 30.983,
+    "bar": "2026-04-16",
+    "k_roll756": 0.771219,
+    "k_rule": 0.461389
+   },
+   {
+    "band_pp": 30.776,
+    "bar": "2026-05-19",
+    "k_roll756": 0.766714,
+    "k_rule": 0.458954
+   },
+   {
+    "band_pp": 27.3345,
+    "bar": "2026-06-16",
+    "k_roll756": 0.728175,
+    "k_rule": 0.45483
+   },
+   {
+    "band_pp": 29.467,
+    "bar": "2026-07-15",
+    "k_roll756": 0.755023,
+    "k_rule": 0.460353
+   },
+   {
+    "band_pp": 32.128,
+    "bar": "2026-08-12",
+    "k_roll756": 0.790942,
+    "k_rule": 0.469662
+   },
+   {
+    "band_pp": 29.2761,
+    "bar": "2026-09-09",
+    "k_roll756": 0.760999,
+    "k_rule": 0.468238
+   },
+   {
+    "band_pp": 28.3897,
+    "bar": "2026-10-15",
+    "k_roll756": 0.753703,
+    "k_rule": 0.469806
+   },
+   {
+    "band_pp": 26.8869,
+    "bar": "2026-11-12",
+    "k_roll756": 0.737096,
+    "k_rule": 0.468227
+   }
+  ],
+  "tier": 0.2
+ },
+ "beta_band": {
+  "max": 0.440166,
+  "min": 0.273068,
+  "spread": 0.167098
+ },
+ "caveats": [
+  "beta_hat here is a slope on total returns of the book the MENU builds (same class filter / score / 20-bar grid / cost as the ticket), not the forward account's own realised path -- the two are the r2536 question, not this one.",
+  "rolling windows are sessions, not calendar days; 250/500/756 are about 1/2/3 trading years on this panel.",
+  "a band across estimators is not a confidence interval: the estimators share the same sample, so they are correlated readings, not independent draws.",
+  "k is clipped to [0,1] (de-risking only), so a tier whose beta_hat is below its target shows k=1.0 under every estimator and a zero-width band."
+ ],
+ "delivered_beta_if_sized_by_rule": 0.205178,
+ "estimator_beta": {
+  "expanding": 0.426938,
+  "roll250": 0.440166,
+  "roll500": 0.436037,
+  "roll756": 0.273068
+ },
+ "estimator_n_obs": {
+  "expanding": 1552,
+  "roll250": 1428,
+  "roll500": 1178,
+  "roll756": 922
+ },
+ "evidence_cutoff": "2026-12-04",
+ "face": "etf_book_beta_estimator_spread",
+ "faces_compared": {
+  "gap_pp": 1.1008,
+  "menu": "results\\etf_book_beta_menu\\MENU-2026-12-04.json",
+  "menu_beta_implied": 0.427681,
+  "menu_k": 0.467638,
+  "page_beta_implied": 0.437991,
+  "page_k": 0.45663,
+  "tier": 0.2
+ },
+ "panel_last_bar": "2026-12-04",
+ "tiers": [
+  {
+   "book_spread_cny": 139022.36,
+   "k_by_estimator": {
+    "expanding": 0.23422599136242586,
+    "roll250": 0.22718696385887407,
+    "roll500": 0.22933835052181972,
+    "roll756": 0.36620932123279215
+   },
+   "k_max": 0.36620932123279215,
+   "k_min": 0.22718696385887407,
+   "k_spread_pp": 13.9022,
+   "k_spread_rel_pct": 61.19,
+   "tier": 0.1
+  },
+  {
+   "book_spread_cny": 278044.71,
+   "k_by_estimator": {
+    "expanding": 0.4684519827248517,
+    "roll250": 0.45437392771774815,
+    "roll500": 0.45867670104363945,
+    "roll756": 0.7324186424655843
+   },
+   "k_max": 0.7324186424655843,
+   "k_min": 0.45437392771774815,
+   "k_spread_pp": 27.8045,
+   "k_spread_rel_pct": 61.19,
+   "tier": 0.2
+  },
+  {
+   "book_spread_cny": 318439.11,
+   "k_by_estimator": {
+    "expanding": 0.7026779740872775,
+    "roll250": 0.6815608915766221,
+    "roll500": 0.6880150515654592,
+    "roll756": 1.0
+   },
+   "k_max": 1.0,
+   "k_min": 0.6815608915766221,
+   "k_spread_pp": 31.8439,
+   "k_spread_rel_pct": 46.72,
+   "tier": 0.3
+  },
+  {
+   "book_spread_cny": 0.0,
+   "k_by_estimator": {
+    "expanding": 1.0,
+    "roll250": 1.0,
+    "roll500": 1.0,
+    "roll756": 1.0
+   },
+   "k_max": 1.0,
+   "k_min": 1.0,
+   "k_spread_pp": 0.0,
+   "k_spread_rel_pct": 0.0,
+   "tier": 0.5
+  }
+ ],
+ "verdict": "BETA_POINT_IS_COARSER_THAN_THE_DISAGREEMENT",
+ "why": "estimator band 27.80pp > face disagreement 1.10pp: the ticket is quoting a point where it owns a band",
+ "why_the_band": {
+  "expanding_full_sample": {
+   "beta_from_parts": 0.426938,
+   "corr": 0.4558,
+   "n": 1677,
+   "sigma_book_pct": 1.129,
+   "sigma_market_pct": 1.2053,
+   "sigma_ratio": 0.9367
+  },
+  "last_250_sessions": {
+   "beta_from_parts": 0.440166,
+   "corr": 0.5626,
+   "n": 250,
+   "sigma_book_pct": 0.8863,
+   "sigma_market_pct": 1.1329,
+   "sigma_ratio": 0.7824
+  },
+  "last_756_sessions": {
+   "beta_from_parts": 0.273068,
+   "corr": 0.2985,
+   "n": 756,
+   "sigma_book_pct": 1.0746,
+   "sigma_market_pct": 1.1746,
+   "sigma_ratio": 0.9149
+  }
+ },
+ "widest_tier": {
+  "book_spread_cny": 318439.11,
+  "k_by_estimator": {
+   "expanding": 0.7026779740872775,
+   "roll250": 0.6815608915766221,
+   "roll500": 0.6880150515654592,
+   "roll756": 1.0
+  },
+  "k_max": 1.0,
+  "k_min": 0.6815608915766221,
+  "k_spread_pp": 31.8439,
+  "k_spread_rel_pct": 46.72,
+  "tier": 0.3
+ },
+ "windows": [
+  250,
+  500,
+  756
+ ]
+}
