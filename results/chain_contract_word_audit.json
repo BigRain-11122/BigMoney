@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-07T04:12:16+0800",
+ "generated": "2026-12-07T05:39:59+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "b2ed78513812ea4939d777e45d5615de4dc291a6c73dafd4b7e804fb34cc8ec1",
- "n_legs": 496,
- "n_writer_legs": 237,
- "n_candidates": 13,
- "n_probed": 13,
+ "chain_sha256": "5d326e9b30d83306aa07b0bee74e9f88e02eee1455421eb629e3e60ccad8ef24",
+ "n_legs": 498,
+ "n_writer_legs": 239,
+ "n_candidates": 14,
+ "n_probed": 14,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 4.9,
+ "elapsed_sec": 5.8,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -231,6 +231,22 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "CHECK OK: 2 product(s), frames and bridge reproduce, page block byte-equal"
+  },
+  {
+   "leg": "etf_book_width_vol_tradeoff",
+   "script": "scripts/etf_book_width_vol_tradeoff.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_vol_tradeoff.py",
+    "check"
+   ],
+   "script_sha256": "60e28b447d65836d0f3ddb343addb7eba0639ef0adca494bc8fddb1189c71ca9",
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK verdict=VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN arms=4 cutoff=2026-12-04"
   }
  ]
 }
