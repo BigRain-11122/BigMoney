@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "下个里程碑": "(a) 链 340→476（剩 136 腿，他宿主可能接力；本机约 4 片×8min）(b) moneyflow_dc 平行面板满 5 个交易日（约 12-11）后做首体检（≤48h）",
-  "当前活": "S6 链推到 340/476 腿，并修红 CEO 页「日词」面（4 处日期没有规则可核 → 0）",
-  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\live_usage_day_words.py（2026-12-06 10:3x）+ results\\live_usage_day_words.json"
+  "当前活": "把「票面 10bp/边」换算成这本书真正付的钱（九格持股×节奏，lag0/lag1 双跑）",
+  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_cost_ruler_gap.json（2026-12-06 12:1x）+ research\\ETF_BOOK_COST_RULER_GAP.md",
+  "下个里程碑": "(a) 成本轴 5/10/20bp 逐格重跑（不是换算）(b) S6 链 409→476 剩余 67 腿，候无竞争窗（≤48h）"
  },
  "active_lane": "etf book risk reporting (new face)",
- "activity": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
- "activity_now": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
- "activity_now_round": 2510,
+ "activity": "r2515: new face etf_book_cost_ruler_gap -- the 10bp ticket priced on the real ruler: N5_R20 10bp -> 19.74bp/side (free day 1.5400pp vs ticket 1.5810pp), median implied 9.74bp, R40 37-38.8bp, best cell N8_R20 both arms, 5/36 inversions, lag1 all nine positive -> TICKET_UNDERSTATES",
+ "activity_now": "r2515: new face etf_book_cost_ruler_gap -- the 10bp ticket priced on the real ruler: N5_R20 10bp -> 19.74bp/side (free day 1.5400pp vs ticket 1.5810pp), median implied 9.74bp, R40 37-38.8bp, best cell N8_R20 both arms, 5/36 inversions, lag1 all nine positive -> TICKET_UNDERSTATES",
+ "activity_now_round": 2515,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -134,7 +134,7 @@
   "task": "HQ-ProductionClaim"
  },
  "cli_read": "2026-12-04T08:07:32+08:00",
- "clock_read": "2026-12-06T00:27:58+08:00",
+ "clock_read": "2026-12-06T12:08:53+08:00",
  "clock_read_source": "system clock at round close (bm-c)",
  "clock_tz": "+08:00",
  "codely_live_count": 2,
@@ -290,10 +290,10 @@
  "cpu_total_pct": 12.0,
  "cpu_util_pct": 10.0,
  "cpus": 32,
- "cur_task": "r2047 total-return audit of the five cash shelves",
+ "cur_task": "r2515: cost ruler gap (ticket 10bp vs real 19.74bp/side on the production cell)",
  "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
- "current_round_note": "r2450 divlowvol_live_track: the progress sentence quoted the filling bar's symbol count, so every check during collection read CHECK_DRIFT rc=3; settled keys stay in the core, the prose is named LIST_AGE_PROSE_MOVED, selftest 40/40, live check rc0",
- "current_task": "r2510: chain 321->340 + live_usage_day_words mapping debt fixed (4 dates unclaimed -> 0)",
+ "current_round_note": "converts the free-bar penalty into a per-side fee so the whole 5/10/20bp cost grid can be read on the ruler the book actually pays; no published face touched",
+ "current_task": "r2515: cost ruler gap (ticket 10bp vs real 19.74bp/side on the production cell)",
  "current_task_at": "2026-11-27T09:24:38+08:00",
  "current_task_short": "r2009 nobond ticket",
  "current_task_ts": "2026-11-22T15:03:59+08:00",
@@ -525,7 +525,7 @@
  "last_orders_sha_method": "content-bytes sha256 of git cat-file blob origin/main:docs/orders.md (no 2>&1, no PS string round-trip: r1911/r2048)",
  "last_orders_sha_note": "r1868: orders_delta=true consumed from origin blob (sha256 1838670b703a2e07); the ack set is unchanged and the stem-normalised difference against fleet/orders/*.md is 0 (--bm-x suffix vs timestamp-only ack forms; strict full-name matching would report 100 phantom gaps, all of them older than 2026-10-27).",
  "last_orders_watermark": "d4b7304f0461d8@119454B",
- "last_orders_watermark_v2": "v2:BigRain-11122/FluxGroup@origin/main/119454#d4b7304f0461",
+ "last_orders_watermark_v2": "v2:BigRain-11122/FluxGroup@origin/main/121003#fc2d85b3851cbb7e",
  "last_physical": "docs/live_book/LIVE-BOOK-20261114.md（9 行日词全自带日期·0 undated）+ scripts/live_book_day_words.py（自检 24/24）+ scripts/etf_book_ceo_page.py（自检 342/342）",
  "last_pointer": "r1719 cash forward window (next session -> next order)",
  "last_product": "results/etf_nav/TWO-SOURCE.md + scripts/etf_nav_two_source_audit.py",
@@ -555,7 +555,7 @@
  "last_round_utc": "2026-12-06T03:59:02+08:00",
  "last_run": "2026-11-24 10:41:49",
  "last_run_at": "2026-10-26T21:20:55+08:00",
- "last_seen": "2026-12-06T07:45:29+08:00",
+ "last_seen": "2026-12-06T12:08:53+08:00",
  "last_seen_at": "2026-11-29T04:17:42+08:00",
  "last_seen_round_utc": "2026-12-02T16:38:07Z",
  "last_task": "r2088 red-leg recovery: six faces re-derived to green, 29-leg recheck 14 GREEN, s6 4/4 rc0",
@@ -2079,7 +2079,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2514,
+ "round_no": 2515,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3364,5 +3364,49 @@
  "round_t2512_note": "derisk_rule instrument: the unde-risked control reads top2_share 0.6900..0.9191 across five decision phases (spread 22.91pp vs line 0.70) -> the gate moves across its own line for the same book; 3 of 4 rules unresolvable, dd_brake resolvably above. answer NO_RULE_CLEARS_BOTH.",
  "竞争_r2512": "rc0 PEER_IDLE_ALIVE（三 interactive 宿主全 idle、本轮窗内 repo 写 0）",
  "记账_r2512": "轮报告 2 处 + state 1 处 + 心跳 1 处 = 4（产品件不计）",
- "送达自证_r2512": "commit 9ddebfb6a6 pushed 96aa46a594..9ddebfb6a6; rev-list origin/main...HEAD=0/0; ls-tree names DERISK-RULE.json/admission_ruler_election/cash_vehicle/round_reports/state/heartbeat all present"
+ "送达自证_r2512": "commit 9ddebfb6a6 pushed 96aa46a594..9ddebfb6a6; rev-list origin/main...HEAD=0/0; ls-tree names DERISK-RULE.json/admission_ruler_election/cash_vehicle/round_reports/state/heartbeat all present",
+ "contention_r2515": {
+  "verdict": "CONTENTION",
+  "rc": 3,
+  "peer_pids": [
+   16872,
+   13608,
+   34980
+  ],
+  "peer_writes": 0,
+  "policy": "new files only; S6 chain / smoke / shared faces untouched",
+  "evidence": "results/_repo_write_contention.bm-c.json",
+  "probe": "Tools/repo_write_contention.py --lookback-min 45"
+ },
+ "d19_r2515": {
+  "decisions": {
+   "bytes": 250586,
+   "sha16": "79e3083b85c130b8",
+   "match": true
+  },
+  "orders": {
+   "bytes": 121003,
+   "sha16": "fc2d85b3851cbb7e",
+   "match": false,
+   "note": "new rows are the bm-c 2026-12-03 game-cleanup receipts (already executed); zero rows name BigMoney/quant"
+  },
+  "fleet_orders": {
+   "files": 119,
+   "acks": 380,
+   "unacked": 0
+  },
+  "action": "watermark advanced on orders only; zero execution action"
+ },
+ "orphan_faces_r2515": {
+  "py_faces": 3,
+  "orphans": 0,
+  "resident_servers": 1
+ },
+ "artifacts_r2515": {
+  "script": "scripts/etf_book_cost_ruler_gap.py",
+  "face": "results/etf_book_cost_ruler_gap.json",
+  "research": "research/ETF_BOOK_COST_RULER_GAP.md",
+  "gates": "selftest 7/7 rc0; run rc0 (L1-L6 all true); check rc0"
+ },
+ "carrier_debt_r2515": "etf_book_cost_ruler_gap has no S6 chain leg and no smoke leg (both shared faces, contention rc=3); wire after etf_book_entry_lag. Also owed: no cost-axis re-run (5/10/20bp) -- the face converts, it does not re-price."
 }
