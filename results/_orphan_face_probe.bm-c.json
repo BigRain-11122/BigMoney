@@ -1,22 +1,22 @@
 {
- "ts": "2026-12-06T11:40:31",
+ "ts": "2026-12-06T12:31:01",
  "mode": "probe",
- "py_faces_seen": 3,
+ "py_faces_seen": 4,
  "orphans": 0,
  "orphans_cleared": 0,
  "killed": [],
  "idle_servers_exempt": 0,
- "resident_servers_exempt": 0,
+ "resident_servers_exempt": 1,
  "faces": [
   {
-   "pid": 14184,
+   "pid": 16508,
    "name": "python.exe",
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe K:\\Fluxgroup\\FluxGroup\\.codely-cli\\tmp\\burn_v12_i2v.",
-   "age_min": 37.5,
-   "cpu_delta_20s": 0.016,
+   "cmd": "K:\\Fluxgroup\\.tools\\ai-toolkit-venv\\Scripts\\python.exe K:\\Fluxgroup\\.codely-cli\\tmp\\download_krea2_bf16.py",
+   "age_min": 2.7,
+   "cpu_delta_20s": 3.297,
    "face1_parent_dead": false,
    "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": true,
+   "face3_cpu_stalled": false,
    "ancestor_chain": [
     "pwsh.exe",
     "codely.exe",
@@ -29,21 +29,26 @@
    "pid": 16836,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory",
-   "age_min": 836.6,
-   "cpu_delta_20s": 0.422,
+   "age_min": 887.1,
+   "cpu_delta_20s": 0.0,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": false,
+   "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
+   ],
+   "confirm_cpu_20s": 0.031,
+   "confirm_new_children": 0,
+   "listen_ports": [
+    8188
    ]
   },
   {
-   "pid": 28972,
+   "pid": 17528,
    "name": "python.exe",
    "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\orphan_face_probe.py",
-   "age_min": 0.5,
-   "cpu_delta_20s": 0.25,
+   "age_min": 0.4,
+   "cpu_delta_20s": 0.047,
    "face1_parent_dead": false,
    "face2_no_hidden_host_ancestor": false,
    "face3_cpu_stalled": false,
@@ -53,12 +58,49 @@
     "powershell.exe",
     "wscript.exe"
    ]
+  },
+  {
+   "pid": 25164,
+   "name": "python.exe",
+   "cmd": "K:\\Fluxgroup\\.tools\\ai-toolkit-venv\\Scripts\\python.exe K:\\Fluxgroup\\.codely-cli\\tmp\\download_krea2_bf16.py",
+   "age_min": 2.7,
+   "cpu_delta_20s": 3.297,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "python.exe",
+    "pwsh.exe",
+    "codely.exe",
+    "codely-binary.exe",
+    "cowork.exe",
+    "DEAD"
+   ]
   }
  ],
  "orphan_details": [],
  "orphan_cleared_details": [],
  "idle_server_details": [],
- "resident_server_details": [],
+ "resident_server_details": [
+  {
+   "pid": 16836,
+   "name": "python.exe",
+   "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory",
+   "age_min": 887.1,
+   "cpu_delta_20s": 0.0,
+   "face1_parent_dead": true,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": true,
+   "ancestor_chain": [
+    "DEAD"
+   ],
+   "confirm_cpu_20s": 0.031,
+   "confirm_new_children": 0,
+   "listen_ports": [
+    8188
+   ]
+  }
+ ],
  "sample_sec": 20.0,
  "stall_cpu_sec": 0.1,
  "grace_min": 30.0,
