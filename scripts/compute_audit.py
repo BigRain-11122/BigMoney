@@ -534,6 +534,71 @@ def supply_floor_why(sc, breach):
         adm = cal.get("superseded_admissions") or []
         if adm:
             out["superseded_admissions"] = list(adm)
+        # r2550: "the phases disagree, so wait for the phase set" was the last door on
+        # the calendar list. r2548 re-read the same books on the ruler the admission
+        # election chose and every phase refused, so the calendar's phase-disagreement
+        # is a reading about the printed Y4, not about the book. CARRIED, never
+        # re-decided: the words belong to scripts/etf_book_elected_ruler_phases.py.
+        try:
+            _stab = _phase_stability()
+        except (OSError, ValueError, TypeError):
+            _stab = {}
+        _stab_books = (_stab.get("books") or {}) if isinstance(_stab, dict) else {}
+        _stab_rows = [(r["candidate"], _stab_books[r["candidate"]])
+                      for r in rows if r.get("candidate") in _stab_books]
+        if _stab_rows:
+            out["phase_stability_measured"] = {
+                "receipt": _stab.get("receipt"),
+                "ruler": _stab.get("ruler"),
+                "line": _stab.get("line"),
+                "printed_reason_ruler": _stab.get("printed_reason_ruler"),
+                "books": [{"candidate": c, "verdict": b.get("verdict"),
+                           "printed_reason_verdict": b.get("printed_reason_verdict"),
+                           "phases": b.get("phases"), "refuse_n": b.get("refuse_n"),
+                           "admit_n": b.get("admit_n")}
+                          for c, b in _stab_rows],
+            }
+        # a refusal only counts as stable here if the receipt's own counts say every
+        # phase it read refused and none admitted; the verdict word alone would let a
+        # hand-written receipt speak for phases nobody counted.
+        _stable = [(c, b) for c, b in _stab_rows
+                   if b.get("verdict") == "REFUSAL_IS_PHASE_STABLE"
+                   and b.get("phases") and b.get("refuse_n") == b.get("phases")
+                   and not b.get("admit_n")]
+        if _stable:
+            _nph = "/".join(sorted({str(int(b.get("phases"))) for _c, b in _stable}))
+            _names = ", ".join(c for c, _b in _stable)
+            _had = out.get("what_would_move_it") or ""
+            if _had.startswith("not the phase set"):
+                # the depth receipt already closed this door; this one only confirms it
+                _clause = ("the elected ruler says the same on every phase it read: %s "
+                           "refuse %s/%s phase(s) under %s (line %s), 0 admit"
+                           % (_names, _stable[0][1].get("refuse_n"), _nph,
+                              _stab.get("ruler") or "the elected ruler", _stab.get("line")))
+            else:
+                _clause = ("not the phase set either: on the ruler the election chose "
+                           "(%s, line %s) %s refuse on all %s phase(s) it read, so the "
+                           "same book re-read on another start day says the same thing"
+                           % (_stab.get("ruler") or "the elected ruler",
+                              _stab.get("line"), _names, _nph))
+            _flip = [(c, b) for c, b in _stable
+                     if (b.get("printed_reason_verdict") or "") not in
+                     ("", "REFUSAL_IS_PHASE_STABLE", None)]
+            if _flip:
+                _clause += (" -- the phase-luck reading belongs to the printed %s, "
+                            "not to these books"
+                            % (_stab.get("printed_reason_ruler") or "reason field"))
+            if _had == "the phase set":
+                out["what_would_move_it"] = _clause
+            elif _had:
+                out["what_would_move_it"] = _had + "; and " + _clause
+            else:
+                out["what_would_move_it"] = _clause
+            parts.append("phase stability on the elected ruler: %s"
+                         % ", ".join("%s %s (%s/%s refuse)"
+                                     % (c, b.get("verdict"), b.get("refuse_n"),
+                                        b.get("phases"))
+                                     for c, b in _stab_rows))
         out["sentence"] = "; ".join(parts)
         # r1308: the calendar sentence alone reads as "keep waiting". The
         # capacity sentence is CARRIED verbatim (single owner
@@ -569,6 +634,41 @@ def _depth_trends(path=None):
     if not isinstance(arms, dict):
         return {}
     return {k: v for k, v in arms.items() if isinstance(v, dict)}
+
+
+def _phase_stability(path=None):
+    """The elected-ruler phase receipt (r2548) trimmed; {} when unreadable.
+
+    Single owner of the reading is scripts/etf_book_elected_ruler_phases.py -- this
+    audit CARRIES its verdict word so "the phases disagree, so wait" cannot be printed
+    over a receipt that re-read the same books on the ruler the admission election chose
+    and watched every phase say REFUSE. The printed-reason word travels beside it: the
+    two rulers disagree on two of the three books, and which of them said what is the
+    part a reader needs to pick an action.
+    """
+    p = path or os.path.join(ROOT, "results", "etf_book_elected_ruler_phases.json")
+    with open(p, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    books = doc.get("books")
+    if not isinstance(books, list):
+        return {}
+    out_books = {}
+    for b in books:
+        if not isinstance(b, dict) or not b.get("book"):
+            continue
+        out_books[b["book"]] = {
+            "verdict": b.get("verdict"),
+            "printed_reason_verdict": b.get("printed_reason_verdict"),
+            "phases": b.get("phases"),
+            "refuse_n": b.get("refuse_n"),
+            "admit_n": b.get("admit_n"),
+            "degenerate_n": b.get("degenerate_n"),
+        }
+    return {"books": out_books,
+            "receipt": "results/etf_book_elected_ruler_phases.json",
+            "ruler": (doc.get("ruler") or {}).get("caliber"),
+            "line": (doc.get("ruler") or {}).get("line"),
+            "printed_reason_ruler": (doc.get("printed_reason_ruler") or {}).get("caliber")}
 
 
 def _admit_cost_ladder(path=None):
@@ -1894,6 +1994,87 @@ def _selftest():
     finally:
         globals()["_admit_cost_ladder"] = _orig_ladder
         globals()["_depth_trends"] = _orig_depth2
+
+    # ---- r2550 legs: "the phases disagree, so wait for the phase set" was the last
+    # door on the calendar list; the elected-ruler receipt re-read the same books on the
+    # ruler the admission election chose. The audit CARRIES that word, and only when the
+    # receipt's own counts say every phase refused (a verdict word over uncounted
+    # phases does not speak here).
+    _orig_stab = _phase_stability
+    _orig_depth3 = _depth_trends
+    _stab_meta = {"books": {"A": {"verdict": "REFUSAL_IS_PHASE_STABLE",
+                                  "printed_reason_verdict": "REFUSAL_IS_PHASE_LUCK",
+                                  "phases": 5, "refuse_n": 5, "admit_n": 0,
+                                  "degenerate_n": 0}},
+                  "receipt": "results/etf_book_elected_ruler_phases.json",
+                  "ruler": "years_for_half", "line": 3,
+                  "printed_reason_ruler": "net_top2_share"}
+    try:
+        globals()["_depth_trends"] = lambda: {}
+        globals()["_phase_stability"] = lambda: _stab_meta
+        _wstab = supply_floor_why(_cal_mix, True)      # A: phases disagree
+        check("r2550 a stable refusal replaces 'the phase set'",
+              (_wstab.get("what_would_move_it") or "").startswith("not the phase set either"),
+              True)
+        check("r2550 the receipt's own counts travel with the clause",
+              [((_wstab.get("phase_stability_measured") or {}).get("books") or [{}])[0]
+               .get("refuse_n"),
+               ((_wstab.get("phase_stability_measured") or {}).get("books") or [{}])[0]
+               .get("phases")], [5, 5])
+        check("r2550 both rulers are named, so a reader can tell them apart",
+              ((_wstab.get("phase_stability_measured") or {}).get("ruler"),
+               (_wstab.get("phase_stability_measured") or {}).get("printed_reason_ruler")),
+              ("years_for_half", "net_top2_share"))
+        check("r2550 the side-mixed printed ruler is named in the same sentence",
+              "phase-luck reading belongs to the printed net_top2_share"
+              in (_wstab.get("what_would_move_it") or ""), True)
+        check("r2550 the machine sentence carries the stability block",
+              "phase stability on the elected ruler" in (_wstab.get("sentence") or ""), True)
+        # negative control: the word alone is not a measurement
+        globals()["_phase_stability"] = lambda: {
+            "books": {"A": {"verdict": "REFUSAL_IS_PHASE_STABLE",
+                            "printed_reason_verdict": "REFUSAL_IS_PHASE_STABLE",
+                            "phases": 5, "refuse_n": 3, "admit_n": 0}},
+            "ruler": "years_for_half", "line": 3,
+            "printed_reason_ruler": "net_top2_share",
+            "receipt": "x"}
+        _wpart = supply_floor_why(_cal_mix, True)
+        check("r2550 a verdict word over uncounted phases does not move the sentence",
+              _wpart.get("what_would_move_it"), "the phase set")
+        check("r2550 ...but the reading still travels as data",
+              ((_wpart.get("phase_stability_measured") or {}).get("books") or [{}])[0]
+              .get("refuse_n"), 3)
+        # a book the receipt does not cover must not be spoken for
+        globals()["_phase_stability"] = lambda: _stab_meta
+        _wother2 = supply_floor_why(_cal_spread, True)   # candidates are A/B -> covered
+        check("r2550 a covered book speaks, an uncovered one is not invented",
+              ("phase_stability_measured" in supply_floor_why(
+                  {"agenda_cause": "calendar", "shortfall": 1, "calendar": {
+                      "candidates": [{"candidate": "Z", "state": "UNADJUDICABLE_PHASE",
+                                      "undecidable_because": "phases_disagree_on_verdict"}]}},
+                  True)), False)
+        # when the depth receipt already closed the door, stability confirms rather than
+        # printing a second negation
+        globals()["_depth_trends"] = lambda: {
+            "A": {"trend": "SAMPLING_IS_NOT_THE_LIMIT",
+                  "depths": {"5": {"spread_pp": 12.33},
+                             "40": {"spread_pp": 117.65, "margin_pp": 9.79}}}}
+        _wconf = supply_floor_why(_cal_mix, True)
+        _ww = _wconf.get("what_would_move_it") or ""
+        check("r2550 with a depth word already closing it, stability confirms",
+              ("not the phase set" in _ww) and ("says the same on every phase" in _ww)
+              and (_ww.count("not the phase set") == 1), True)
+        globals()["_phase_stability"] = lambda: {}
+        globals()["_depth_trends"] = lambda: {}
+        _wnone = supply_floor_why(_cal_mix, True)
+        check("r2550 no receipt -> the old hypothesis stands and no key is added",
+              (_wnone.get("what_would_move_it"), "phase_stability_measured" in _wnone),
+              ("the phase set", False))
+        check("r2550 an unreadable receipt is not an error",
+              supply_floor_why(_cal_mix, False), None)
+    finally:
+        globals()["_phase_stability"] = _orig_stab
+        globals()["_depth_trends"] = _orig_depth3
 
     n_pass = sum(1 for _, ok, _, _ in cases if ok)
     print(f"compute_audit selftest: {n_pass}/{len(cases)} PASS")

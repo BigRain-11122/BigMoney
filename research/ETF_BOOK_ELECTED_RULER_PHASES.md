@@ -69,3 +69,11 @@ python scripts/etf_book_elected_ruler_phases.py check      # 0.2s
 python scripts/etf_book_elected_ruler_phases.py run
 ```
 
+## 消费面（r2550 接线）
+
+- `scripts/compute_audit.py::supply_floor_why` 把本面的判词抄进供给地板的 `what_would_move_it` 与
+  `phase_stability_measured`（字段：ruler / line / printed_reason_ruler / books[].refuse_n 等），
+  只有 `refuse_n == phases` 且 `admit_n == 0` 的书才算「相位稳定拒绝」——判词词条本身不承重。
+- `scripts/daily_report.py` 从同一份结构化字段生成中文句（不粘贴英文原句，r1582 腿），
+  所以 CEO 日报的「供给底线为什么红」现在会写明：换届尺子下三本 5/5 全拒、页面印的 Y4 只让其中两本看着像运气。
+- 本面仍是观察面：两个消费方都只搬运，不改线、不改准入。

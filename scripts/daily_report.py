@@ -1357,6 +1357,31 @@ def render_md(rep):
             if _ld.get("verdict") == "PASS_IS_A_COST_ASSUMPTION" and _ld.get("margins"):
                 tail += ("；杠杆也试过：10bp 下过线的 %d 个臂在 20bp 全翻（余量只有 %s 个百分点），"
                          "换参数解决不了" % (int(_ld.get("n_flips") or 0), _ld.get("margins")))
+            # r2550: "the phases disagree, so wait for the phase set" was the last open
+            # door on the calendar list; the elected-ruler receipt re-read the same books
+            # on the ruler the admission election chose and every phase refused. Built
+            # from the structured field, never by pasting the audit's English prose
+            # (r1582 leg). Only books whose own counts say every phase refused speak
+            # here -- a verdict word over uncounted phases says nothing.
+            _ps = why.get("phase_stability_measured") or {}
+            _stable = [b for b in (_ps.get("books") or [])
+                       if b.get("verdict") == "REFUSAL_IS_PHASE_STABLE"
+                       and b.get("phases") and b.get("refuse_n") == b.get("phases")
+                       and not b.get("admit_n")]
+            if _stable:
+                _names = "、".join(str(b.get("candidate") or "?") for b in _stable)
+                _nph = "、".join(sorted({str(int(b.get("phases"))) for b in _stable}))
+                tail += ("；相位也量过了：按换届尺子 `%s`（线 %s）重读，%s 在 %s 个相位上"
+                         "全部拒、一次也没录取——同一本书换个起跑日照样说同样的话，"
+                         "动作是换书不是等相位"
+                         % (_ps.get("ruler") or "?", _ps.get("line"), _names, _nph))
+                _flip = [b for b in _stable
+                         if (b.get("printed_reason_verdict") or "") not in
+                         ("", "REFUSAL_IS_PHASE_STABLE")]
+                if _flip:
+                    tail += ("（页面印的 `%s` 只让其中 %d 本看着像运气：%s）"
+                             % (_ps.get("printed_reason_ruler") or "?", len(_flip),
+                                "、".join(str(b.get("candidate") or "?") for b in _flip)))
             # r1307: two machine rows quote the SAME cause face word for word, and
             # this page is one sheet -- printing it twice reads as two independent
             # measurements of one number (the same defect class r1290 fixed for the
