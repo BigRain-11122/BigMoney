@@ -1,5 +1,15 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2525（2026-12-06 16:3x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
+
+**本轮产物（可核）**
+- `Tools/s6_chain_resume.py reds`（新子命令，只读重问冻结的红名册）：对每条红腿重问它自己的探针，分 **HEALED / BLOCKED_SOURCE / STILL_RED** 三态，证据 `results/s6chain_reds.bm-c.json`，`selftest 31/31`（新增 5 腿，含 stale→STILL_RED 与自家超时不算源判两条负控）。实测 round 2503：**7 HEALED + 1 STILL_RED**。
+- S6 链补完最后一条腿 `astock_resid_veto_year_cost`（rc0 `EDGE_SURVIVES_COST`，净 0.3174pp / t=5.09）→ round 2503 **483/483 COMPLETE_WITH_RED**。
+- 数据面：`fundamental` 重问时 155s 转绿并把 `data/fundamental/eligibility.csv` 刷到 2026-12-06 16:20（11,539 行 / eligible 7,528 / 六道健康闸全过），`b_layer` 掩码随刷。
+- 未修（如实）：`moneyflow` 车道 SOURCE_DOWN——面板 tail 2026-11-20 vs expected 2026-12-04、40 行日志 38 行源失败，本机 IP 被 EM 拒；该车道归属 bm-a，本机只报不修。
+- 环境：smoke 837/837（15:05 采信）；regime asof 2026-12-04 = **RED**（shadow 只记录）；attrition CLEAN；hooks MATCH；`Bigmoney-LoopWatchdog` S4U 翻转仍被拒（拒绝访问，需提权）→ 留默认 principal。
+
 ## 5x 幂等快照 · r2500（2026-12-06 04:4x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
 > 本块覆盖 r2496→r2500（r2496 孪生面普查 / r2497 三态 check+链 77→111 / r2498 资金流判词+链腿 121 / r2499 腿名唯一+链 125 / r2500 账本对现金腿）。
