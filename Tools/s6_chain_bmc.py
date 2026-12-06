@@ -1864,6 +1864,15 @@ LEGS = [
     ("etf_book_beta_menu",
      ["python", "scripts/etf_book_beta_menu.py", "check"],
      ["python", "scripts/etf_book_beta_menu.py"]),
+    # r2543: the ticket's "what each tier actually landed on" column reads this face, and the
+    # face had no leg at all -- a page that quotes a producer nobody refreshes is the r2475
+    # shape ("a red that can never say STALE"). It also had no basis gate: it measured on the
+    # raw panel while the ticket sizes on the repaired one, printing 0.4-1.8pp too much
+    # delivered beta on every tier. check is ~0.1s and answers both (bar vs panel, and basis
+    # vs etf_book_order.REPAIR_PANEL) in the chain's own STALE word; run re-measures (~90s).
+    ("etf_book_beta_estimator_hitrate",
+     ["python", "scripts/etf_book_beta_estimator_hitrate.py", "check"],
+     ["python", "scripts/etf_book_beta_estimator_hitrate.py", "run"]),
     # r2540: r2537 measured what beta was delivered, r2538 whether the permission policy
     # caused the shortfall, r2539 printed both on the ticket -- all three assumed the tier
     # ladder is walkable at all. It is not. The sizing rule clips k at 1.0, so the 0.50 tier

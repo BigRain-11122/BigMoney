@@ -41,32 +41,38 @@
   "min_independent": 10.0,
   "n_points": 34,
   "on_page_bar": true,
+  "panel_basis": {
+   "basis": "repair_flips",
+   "flip_prints_repaired": 169,
+   "order_sheet_repairs": true,
+   "why": "a single-day quote flip is a share-count artefact with no price behind it; the executable ticket repairs it before sizing, so a delivery reading on the raw panel is 0.4-1.8pp optimistic"
+  },
   "panel_last_bar": "2026-12-04",
   "source": "results/etf_book_beta_estimator_hitrate.json",
   "step": 20,
   "tiers": {
    "0.1": {
-    "delivered": 0.06786900000000001,
-    "hit_2pp": 0.2059,
-    "mean_err": -0.032131,
+    "delivered": 0.063975,
+    "hit_2pp": 0.2353,
+    "mean_err": -0.036025,
     "n": 34
    },
    "0.2": {
-    "delivered": 0.135739,
+    "delivered": 0.12795,
     "hit_2pp": 0.1176,
-    "mean_err": -0.064261,
+    "mean_err": -0.07205,
     "n": 34
    },
    "0.3": {
-    "delivered": 0.20360799999999998,
-    "hit_2pp": 0.0882,
-    "mean_err": -0.096392,
+    "delivered": 0.19192399999999998,
+    "hit_2pp": 0.1176,
+    "mean_err": -0.108076,
     "n": 34
    },
    "0.5": {
-    "delivered": 0.29557500000000003,
+    "delivered": 0.28559,
     "hit_2pp": 0.0882,
-    "mean_err": -0.204425,
+    "mean_err": -0.21441,
     "n": 34
    }
   },
@@ -491,9 +497,9 @@
  "writer": {
   "gate_h": 6.0,
   "owner": "bm-a",
-  "owner_silent_h": 435.9,
+  "owner_silent_h": 436.6,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 435.9 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 436.6 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "writer": "bm-c"
  }
 }

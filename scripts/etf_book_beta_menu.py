@@ -206,6 +206,11 @@ def delivery_face(page_asof=None, path=HITRATE_JSON, horizon=DELIVERY_HORIZON):
             "effective_independent": row.get("effective_independent"),
             "min_independent": d.get("min_independent"),
             "estimator": "expanding", "verdict": d.get("verdict"),
+            # r2543: the basis travels with the numbers. The four k rows on this page are
+            # struck on the repaired panel (repair_panel_basis) and until r2543 this column
+            # was not, so "what the tier landed on" and "what k says" were two rulers -- the
+            # exact error r2386 names. Now the page can print which one each number used.
+            "panel_basis": d.get("panel_basis"),
             "on_page_bar": (page_asof is not None
                             and str(bar or "") == str(page_asof)),
             "tiers": tiers}
@@ -520,6 +525,14 @@ def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None, writer
               "> 下表在**同一批网格点、同一年前瞻窗**上把每档各买一次，量事后真正持有的 β——",
               "> 读自 `%s`（cutoff **%s**，规则自己的估计器），不是本页现算。"
               % (delivery["source"], delivery.get("cutoff") or "?"), ""]
+        basis = delivery.get("panel_basis") or {}
+        if basis.get("basis"):
+            L += ["> 面板基：**%s**（修平 %s 处单日报价翻转）——与本页四档 k 用的是同一张面板，"
+                  "所以「交付多少 β」和「k 说多少」是同一把尺子（r2386/r2543）。"
+                  % (basis["basis"], basis.get("flip_prints_repaired", "?")), ""]
+        else:
+            L += ["> 注意：那张面没记录它量在哪张面板上，本页无法证明它和四档 k 同尺——"
+                  "数按面照印，口径存疑（r2543）。", ""]
         if not delivery.get("on_page_bar"):
             L += ["> 注意：那张面量在面板 **%s** 上，本页的价按 **%s** 算——两组数不是同一天量的。"
                   % (delivery.get("panel_last_bar") or "?", dec or "?"), ""]
@@ -755,8 +768,13 @@ def check(pointer=None, panel_bar=None):
 # -------------------------------------------------------------------------- selftest
 def selftest():
     fails = []
+    ran = [0]
 
     def chk(name, cond):
+        # r2543: the denominator used to be a hand-written constant, so three new legs
+        # still printed "52/52" and the count could only ever drift away from the truth
+        # (r1935 family). Count what actually ran.
+        ran[0] += 1
         if not cond:
             fails.append(name)
 
@@ -1018,6 +1036,32 @@ def selftest():
         dl2 is not None and dl2["on_page_bar"] is False
         and "不是同一天量的" in render(menu, "2026-12-05", "2026-12-05", 100_000.0,
                                       ["caveat-A"], delivery=dl2))
+    # L45b-c (r2543). The delivered column and the four k rows must be struck on one panel.
+    # A face that does not say which panel it measured on cannot prove that, so the page
+    # prints the doubt instead of letting two rulers pass as one comparison (r2386).
+    with open(fid, "w", encoding="utf-8") as f:
+        json.dump({"evidence_cutoff": "2026-12-04", "panel_last_bar": "2026-12-04",
+                   "min_independent": 10.0, "verdict": "FX",
+                   "panel_basis": {"basis": "repair_flips", "flip_prints_repaired": 169},
+                   "hits": [{"horizon": 250, "step": 20, "n_points": 3,
+                             "effective_independent": 12.4,
+                             "tiers": [{"tier": 0.2, "by_estimator": {"expanding": {
+                                 "mean_err": -0.0721, "hit_2pp": 0.1176, "n": 3}}}]}]},
+                  f)
+    dlb = delivery_face("2026-12-04", path=fid, horizon=250)
+    chk("L45b delivery carries the panel basis it was measured on",
+        dlb is not None and (dlb.get("panel_basis") or {}).get("basis") == "repair_flips"
+        and (dlb["panel_basis"] or {}).get("flip_prints_repaired") == 169)
+    chk("L45c the page prints which panel the delivered beta was struck on",
+        "repair_flips" in render(menu, "2026-12-04", "2026-12-04", 100_000.0,
+                                 ["caveat-A"], delivery=dlb)
+        and "169" in render(menu, "2026-12-04", "2026-12-04", 100_000.0,
+                            ["caveat-A"], delivery=dlb))
+    undeclared = dict(dlb)
+    undeclared.pop("panel_basis", None)
+    chk("L45d a face that never recorded its basis is disclosed as unprovable, not assumed",
+        "口径存疑" in render(menu, "2026-12-04", "2026-12-04", 100_000.0,
+                            ["caveat-A"], delivery=undeclared))
     try:
         os.remove(fid)
     except OSError:
@@ -1099,7 +1143,7 @@ def selftest():
         not r_old["ok"] and r_old["size_field"] == "rule_at_decided_bar"
         and any("lots" in d for d in r_old["diffs"]))
 
-    total = 52
+    total = ran[0]
     if fails:
         print("etf_book_beta_menu selftest FAIL %d/%d: %s" % (len(fails), total, ", ".join(fails)))
         return 1

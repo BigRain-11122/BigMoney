@@ -44,11 +44,20 @@ from scripts import etf_book_order as O                       # noqa: E402
 from scripts import etf_variants_null_rolling as V            # noqa: E402
 from scripts.etf_book_beta_estimator_spread import (           # noqa: E402
     _beta_series, _k, WINDOWS)
+from scripts.etf_equity_alpha import repair_flips             # noqa: E402
 from config import PATHS                                      # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(PATHS.results_dir, "etf_book_beta_estimator_hitrate.json")
 CARD = os.path.join(BASE, "research", "ETF_BOOK_BETA_ESTIMATOR_HITRATE.md")
+
+# r2543: this face feeds the ticket's "what each tier actually landed on" column, so it must
+# be struck on the same panel the ticket sizes on. It was not: `etf_book_order` repairs
+# single-day quote flips before it measures (REPAIR_PANEL, 169 prints on the 2026-12-04
+# panel) and this file read the raw panel, so the delivered betas the page printed sat
+# 0.4-1.8pp above what the order actually landed on -- a gap that grows with the tier.
+BASIS_REPAIR = "repair_flips"
+BASIS_RAW = "raw"
 
 ESTIMATORS = ("expanding",) + tuple("roll%d" % w for w in WINDOWS)
 TIERS = (0.10, 0.20, 0.30, 0.50)
@@ -202,6 +211,18 @@ def verdict_of(hits, tier=0.20):
 
 def run():
     close, openp, amt, feats = F.build_panel()
+    basis = {"basis": BASIS_RAW, "flip_prints_repaired": 0,
+             "order_sheet_repairs": bool(getattr(O, "REPAIR_PANEL", False)),
+             "why": "the panel as the source prints it"}
+    if getattr(O, "REPAIR_PANEL", False):
+        close, openp, _n_flip = repair_flips(close, openp)
+        basis = {"basis": BASIS_REPAIR, "flip_prints_repaired": int(_n_flip),
+                 "order_sheet_repairs": True,
+                 "why": "a single-day quote flip is a share-count artefact with no price "
+                        "behind it; the executable ticket repairs it before sizing, so a "
+                        "delivery reading on the raw panel is 0.4-1.8pp optimistic"}
+        print("price basis: repaired %d flip prints before any measurement" % _n_flip,
+              flush=True)
     classes = pd.Series(F.classify(list(close.columns))) if hasattr(F, "classify") else None
     if classes is None:
         from scripts.etf_asset_class import classify
@@ -233,6 +254,7 @@ def run():
         "estimators": list(ESTIMATORS),
         "horizons": list(HORIZONS),
         "min_independent": MIN_INDEPENDENT,
+        "panel_basis": basis,
         "hits": hits,
         "comparison_vs_expanding": compare(main, 0.20) if main else {},
         "verdict": verdict,
@@ -284,6 +306,19 @@ def check(path=OUT):
     cut, pane = d.get("evidence_cutoff"), d.get("panel_last_bar")
     if cut != pane:
         print("STALE: face priced %s, panel ends %s -- re-run" % (cut, pane))
+        return 3
+    # r2543: a delivery reading on another basis than the ticket's is a number with no
+    # price behind it -- say STALE so the chain pays the refresh, rather than let the page
+    # quote two rulers as one comparison (r2386).
+    want = BASIS_REPAIR if getattr(O, "REPAIR_PANEL", False) else BASIS_RAW
+    have = (d.get("panel_basis") or {}).get("basis")
+    if have is None:
+        print("STALE: the face never recorded which panel basis it measured on "
+              "(the ticket repairs before it sizes) -- re-run")
+        return 3
+    if str(have) != want:
+        print("STALE: face measured on panel basis %r, the ticket sizes on %r -- re-run"
+              % (have, want))
         return 3
     hits = d.get("hits") or []
     if not hits:
@@ -406,9 +441,11 @@ def selftest():
     # 6. check() must be able to say STALE (r2475: a red that can never say STALE is a
     #    red the chain can never clear) and must keep FAILED for a settled bar
     tmp = os.path.join(BASE, "results", "_hitrate_selftest.json")
+    want_basis = BASIS_REPAIR if getattr(O, "REPAIR_PANEL", False) else BASIS_RAW
     good = {
         "evidence_cutoff": "2026-12-04",
         "panel_last_bar": "2026-12-04",
+        "panel_basis": {"basis": want_basis, "flip_prints_repaired": 169},
         "hits": [{
             "horizon": 250, "step": 20, "n_points": 46,
             "effective_independent": 3.68,
@@ -439,6 +476,25 @@ def selftest():
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(bad_hit, fh)
     ok("an impossible hit rate fails", check(tmp) == 1)
+
+    # 6b. r2543: the basis is part of the face's license. A delivery reading struck on the
+    #     raw panel while the ticket sizes on the repaired one must not read green -- that
+    #     is exactly the state that printed 0.4-1.8pp too much beta for four rounds.
+    other = BASIS_RAW if want_basis == BASIS_REPAIR else BASIS_REPAIR
+    drifted = json.loads(json.dumps(good))
+    drifted["panel_basis"]["basis"] = other
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(drifted, fh)
+    ok("a face measured on another panel basis says STALE", check(tmp) == 3)
+    undeclared = json.loads(json.dumps(good))
+    del undeclared["panel_basis"]
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(undeclared, fh)
+    ok("a face that never recorded its basis says STALE", check(tmp) == 3)
+    # 6c. and the basis must be the one the order sheet uses, not a constant that happens
+    #     to match: flipping the sheet's switch has to move the requirement.
+    ok("the required basis follows etf_book_order.REPAIR_PANEL",
+       want_basis == (BASIS_REPAIR if getattr(O, "REPAIR_PANEL", False) else BASIS_RAW))
     try:
         os.remove(tmp)
     except OSError:

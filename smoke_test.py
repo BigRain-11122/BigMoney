@@ -4141,6 +4141,13 @@ def main() -> int:
             # different files; this leg keeps the one-page menu callable (r1149).
             ("product: etf_book_beta_menu (exit-code contract)",
              "scripts/etf_book_beta_menu.py", ["--selftest"]),
+            # r2543: the ticket's "what each tier actually landed on" column reads this face.
+            # It fed a page while having no chain leg and no smoke leg, and it measured on
+            # the raw panel while the ticket sizes on the repaired one -- so the delivered
+            # betas the page printed sat 0.4-1.8pp high on every tier. Both gates now live
+            # in the face's own selftest (panel basis + bar), so this leg keeps them callable.
+            ("product: etf_book_beta_estimator_hitrate (exit-code contract)",
+             "scripts/etf_book_beta_estimator_hitrate.py", ["selftest"]),
             ("product: etf_book_width_null_production (verdict recomputed from its own columns)",
              "scripts/etf_book_width_null_production.py", ["--selftest"]),
             ("product: etf_book_split_audit repair value (exit-code contract)",
@@ -7959,6 +7966,13 @@ def main() -> int:
             # different files; this leg keeps the one-page menu callable (r1149).
             ("product: etf_book_beta_menu (exit-code contract)",
              "scripts/etf_book_beta_menu.py", ["--selftest"]),
+            # r2543: the ticket's "what each tier actually landed on" column reads this face.
+            # It fed a page while having no chain leg and no smoke leg, and it measured on
+            # the raw panel while the ticket sizes on the repaired one -- so the delivered
+            # betas the page printed sat 0.4-1.8pp high on every tier. Both gates now live
+            # in the face's own selftest (panel basis + bar), so this leg keeps them callable.
+            ("product: etf_book_beta_estimator_hitrate (exit-code contract)",
+             "scripts/etf_book_beta_estimator_hitrate.py", ["selftest"]),
             ("product: etf_book_width_null_production (verdict recomputed from its own columns)",
              "scripts/etf_book_width_null_production.py", ["--selftest"]),
             ("product: etf_book_split_audit repair value (exit-code contract)",
