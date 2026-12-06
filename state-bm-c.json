@@ -1,10 +1,10 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "下个里程碑": "给这本书起前向纸盘（12-07 之后的新 bar 逐期记账，看 20 日节奏在新数据上还站不站得住）+ 把「信息半衰期 20 天」落成 cadence 判据（≤48h）",
-    "下个里程碑_due": "2026-12-08T21:00:00+08:00",
-    "当前活": "残差否决小盘书离产线还差什么：本轮证明它的钱来自每 20 天重挑一次——冻结成买入持有一年只保住 93.7%（1.1812/1.2606），且冻结后与随机挑同样多的票没有区别（落在冻结随机带第 62.7 百分位）；所以这本书必须按 20 日节奏跑，0.337 换手≈1pp/年买回≈8pp/年。剩下缺口仍是风险侧（回撤 −29%，r2529 三路全败）",
-    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK-RESID-VETO-BOOK-STICKY.md + results/astock_resid_veto_book_sticky.json（2026-12-06T21:0x）"
+    "下个里程碑": "把同一块面板基推广到 β 交付三面（hitrate/delivery_policy/reachability 各自声明面板基并在票面标注），窗 ≤48h（2026-12-09 前）",
+    "下个里程碑_due": "2026-12-09T00:00:00+08:00",
+    "当前活": "菜单与票面 1.10pp 的差已定谳并修好：同一本书、同一规则、两块面板——可执行票测量前修了 169 处单日报价翻转，菜单没修。菜单改用同一块面板后 k 精确复现 0.456630，CEO 票面对账节由 ❌ 转 ✅",
+    "最近实物": "docs/live_book/TICKET-MENU-2026-12-04.md（对账 ✅ · 四档 k 0.228/0.457/0.685/1.000 · 翻转修复 169 处）2026-12-07 00:2x"
   },
   "active_lane": "S6 chain plumbing (freshness arms + orphan legs)",
   "activity": "r2537: 票面写 beta 0.20，历史实际只交付约 0.14 —— 换估计器救不了，因为规则自己的 expanding 恰好最准（rmse 0.1227 vs roll250/500/756 的 0.2266/0.2317/0.2313，H=250，β0.20）；四个估计器的 k 带宽 27.80pp 里没有一个是「换掉就对了」的选项。β0.50 档物理上买不到（书自身 β≈0.29，k 只降不升）。独立窗仅 2.72，判词 EXPANDING_CLOSEST_ON_LOW_POWER。",
@@ -1775,6 +1775,7 @@
     "verdict": "HELPS_ONLY_PARTIALLY"
   },
   "r2465_note": "cost_pp attributed to the decision year (84 fills, 0 cross-year); verdict COST_EATS_HALF_A_YEAR driven by the part-year 2026; gpu_face.apply now hands its single probe to heartbeat_write (claw no longer blocks)",
+  "r2542_note": "menu priced an unrepaired panel; ticket priced a repaired one -> 1.10pp. repair_panel_basis() + _ticket_at() make the two faces agree to 6dp.",
   "r894_absorb_note": "r894 absorb: r893 session died post-commit/push/report (22:47:24) pre-closeout (state was still 893, heartbeat still r892); this session executed as r894 per bm-b r898 absorb precedent; counter advanced 893->895 so next session = r895",
   "r897_absorb_note": "r897 absorb: prior invocation executed a FULL round as r896 (probe/smoke/S6 38-38/O-2333 POC recon/report 23:49:30/commit e13bb3ee9 pushed) then died pre-closeout (state round_no still 896, last_round still 895, heartbeat partial: epoch+ack updated but round fields not) -- this session absorbed per bm-b r898 / bm-c r894 absorb precedent; executed as r897, counter advanced 896->898 so next session = r898; zero double-count: r896's ORD probe ran pre-23:37-commit so its 3 late rows fell to this session (consumed + advanced twice)",
   "r902_wm_heal_note": "r902 heal: r901 dead-session lost state write; TRUE consumed dec=67403afa (@690a0c31e 00:11:42, rows D-20261012-01 verification-batch core incl bigmoney tail-actuals zero-action + D-20261012-02 gap-case-withdrawal + fetch-pre-legislation CANDIDATE already standing practice) / ord=33aee170; r901 commit-msg dec 358ba69b = PHANTOM value not in blob history (corrupt-face 4th instance, r863/r894/r897 lineage) -- healed programmatically from live origin blobs, assert-verified before write",
@@ -2207,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2539,
+  "round_no": 2542,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,

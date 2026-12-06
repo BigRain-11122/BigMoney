@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from scripts import etf_composite_pf as F            # noqa: E402
 from scripts import etf_phase_beta_target as BT     # noqa: E402
 from scripts import etf_book_order as O             # noqa: E402
+from scripts import etf_equity_alpha as AE          # noqa: E402
 from scripts import etf_variants_null_rolling as V  # noqa: E402
 from scripts.etf_asset_class import classify        # noqa: E402
 from scripts.etf_book_ceo_page import panel_fingerprint, stress_stats  # noqa: E402
@@ -136,6 +137,27 @@ def page_k_rule(page):
     gap = page.get("k_gap") if isinstance(page.get("k_gap"), dict) else {}
     return page.get("k_rule", gap.get("k_rule"))
 
+def repair_panel_basis(close, openp):
+    """Price the menu on the SAME panel basis the executable ticket sizes on.
+
+    r2542: the two faces were compared for four rounds on a 1.10pp k gap and each round
+    guessed at a different book ("two books with one name", "different inception", "different
+    permission policy"). The gap is neither: `etf_book_order` repairs single-day quote flips
+    before it measures (`REPAIR_PANEL` -> `AE.repair_flips`, 169 prints on the 2026-12-04
+    panel) and this file did not. Repairing here reproduces the ticket's k_rule to the sixth
+    decimal (0.456630 vs 0.45663) and the raw panel reproduces the menu's own 0.467638 to the
+    same precision -- one basis, two readings, a 2.4% relative beta difference.
+
+    A flip is a one-day level jump with no price behind it, so leaving it in inflates the
+    book's measured beta and shrinks k: the tier table was selling slightly less risk than
+    it named. This is the r2386 rule ("one ruler per comparison") applied to the panel.
+    """
+    fixed_c, fixed_o, n = AE.repair_flips(close, openp)
+    return fixed_c, fixed_o, {"basis": "repair_flips",
+                              "flip_prints_repaired": int(n),
+                              "why": "the executable ticket sizes on this basis; two faces on "
+                                     "two bases is a difference with no price behind it"}
+
 
 def delivery_face(page_asof=None, path=HITRATE_JSON, horizon=DELIVERY_HORIZON):
     """What each tier actually landed on, read off the hitrate face -- never recomputed.
@@ -210,11 +232,18 @@ def ceo_page_face(asof, doc_dir=CEO_DIR):
     return d
 
 
-def reconcile_page(menu, page, dec_bar=None, tol_cny=1.0):
+def reconcile_page(menu, page, dec_bar=None, tol_cny=1.0, ticket_at=None):
     """Pick the tier the page actually published and diff it against that tier's ticket.
 
     Selection is by k, not by name: if no tier reproduces the page's k, the two faces are
     not selling the same book and that is the finding. Diffs are reported, never smoothed.
+
+    r2542: two things make the amount columns incomparable even when the book is identical,
+    and both are printed on the page itself -- it prices the roster on `priced_bar` (not on
+    the bar the roster was decided) and it sizes at `k_now` (the floor-capped order) rather
+    than at the rule's k. So `ticket_at(k, beta, price_bar)` rebuilds the same tier on the
+    page's own two coordinates before any lot is compared; without that callback the old
+    behaviour (compare the rule's own ticket) is kept and `size_field` says which one ran.
     """
     if page is None:
         return None
@@ -242,6 +271,14 @@ def reconcile_page(menu, page, dec_bar=None, tol_cny=1.0):
                             % (k_field, float(k_page), out["matched_k"], out["matched_beta"]))
         return out
     tk = best.get("ticket") or {}
+    out["size_field"] = "rule_at_decided_bar"
+    k_exec = page.get("k_now")
+    pbar = page.get("priced_bar") or page.get("evidence_cutoff")
+    if ticket_at is not None and k_exec is not None:
+        built = ticket_at(float(k_exec), float(best["beta"]), pbar)
+        if built:
+            tk = built
+            out["size_field"] = "page_k_now@%s" % pbar
     if not tk:
         out["diffs"].append("menu tier beta %.2f has no ticket" % out["matched_beta"])
         return out
@@ -274,6 +311,25 @@ def reconcile_page(menu, page, dec_bar=None, tol_cny=1.0):
 
 
 # ------------------------------------------------------------------------ ticket menu
+def _ticket_at(score, close, dec_bar, nav, classes, n_hold=O.N_HOLD):
+    """Rebuild one tier on the page's own coordinates: roster on the decision bar, prices on
+    the bar the page priced (`priced_bar`), size at the page's own k. Returns a callable or
+    None when there is nothing to rebuild on -- never a silently different ticket."""
+    if dec_bar is None:
+        return None
+
+    def build(k, beta, price_bar):
+        try:
+            pbar = pd.Timestamp(price_bar) if price_bar else dec_bar
+        except (TypeError, ValueError):
+            pbar = dec_bar
+        if pbar not in close.index:
+            pbar = dec_bar
+        return O.build_ticket(score.loc[dec_bar], close.loc[pbar], k, nav,
+                              n_hold=n_hold, classes=classes)
+    return build
+
+
 def ticket_menu(score, close, dec_bar, k_by_beta, nav=NAV, classes=None, n_hold=O.N_HOLD):
     """One whole-lot ticket per tier, all ranked on the SAME decision bar."""
     rows = []
@@ -528,6 +584,7 @@ def run(nav=NAV, betas=BETAS):
     # than the staleness it prevents -- r1387).
     take = takeover_authority(mid)
     close, openp, amt, feats = F.build_panel()
+    close, openp, basis = repair_panel_basis(close, openp)
     classes = pd.Series(classify(list(close.columns)))
     cols = [c for c in close.columns if classes[c] in V.KEEP]
     score = F.build_score(close[cols], amt[cols], feats)
@@ -577,10 +634,14 @@ def run(nav=NAV, betas=BETAS):
         r["stress"] = stress.get(round(float(r["beta"]), 4))
     # the CEO page is produced upstream in the same chain leg-order, so today's twin exists
     # whenever both producers ran; a mismatch here is the reader seeing two books.
-    recon = reconcile_page(menu, ceo_page_face(asof), dec_bar=dec_bar)
+    recon = reconcile_page(menu, ceo_page_face(asof), dec_bar=dec_bar,
+                           ticket_at=_ticket_at(score, close, dec_bar, nav, cls_map))
     dlv = delivery_face(asof)
 
     caveats = caveats_list()
+    caveats.append("面板口径=翻转修复后（修 %d 处单日报价翻转，与可执行票同一块面板）："
+                   "未修时同一规则在这块面板上读出的 k 高约 1.10pp，那是读数差不是两本书"
+                   "（r2542）" % basis["flip_prints_repaired"])
     payload = {"evidence_cutoff": asof,
                "book_decided_at": None if dec_bar is None else str(dec_bar.date()),
                "nav": float(nav), "rebal": O.REBAL, "n_hold": O.N_HOLD,
@@ -588,6 +649,7 @@ def run(nav=NAV, betas=BETAS):
                "menu": menu, "published_source": os.path.relpath(REGIME_JSON, BASE),
                "published_found": bool(pub), "ceo_page_recon": recon,
                "delivery_face": dlv,
+               "panel_basis": basis,
                "ticket_age": staleness,
                "writer": take or {"writer": mid, "owner": HOST, "took_over": False},
                "caveats": caveats}
@@ -993,7 +1055,51 @@ def selftest():
         except OSError:
             pass
 
-    total = 48
+    # L49-L50 (r2542). Four rounds of "the menu and the ticket disagree by 1.10pp" were read
+    # as two different books. They price the same book on two different panel bases: the
+    # ticket repairs single-day quote flips, the menu did not. These two legs pin the basis
+    # (a one-day flip must not move anything) and the disclosure (the count travels on the
+    # payload, so the page can name it rather than guess at it).
+    flip_idx = pd.DatetimeIndex(["2021-01-04", "2021-01-05", "2021-01-06", "2021-01-07",
+                                 "2021-01-08"])
+    f_close = pd.DataFrame({"AAA": [10.0, 5.0, 10.0, 10.5, 11.0],
+                            "BBB": [20.0, 20.4, 20.2, 20.6, 20.8]}, index=flip_idx)
+    f_open = pd.DataFrame({"AAA": [10.1, 5.05, 10.1, 10.6, 11.1],
+                           "BBB": [20.1, 20.5, 20.3, 20.7, 20.9]}, index=flip_idx)
+    rc_close, rc_open, rbasis = repair_panel_basis(f_close, f_open)
+    raw_max = float(f_close["AAA"].pct_change().abs().max())
+    fixed_max = float(rc_close["AAA"].pct_change().abs().max())
+    chk("L49 panel basis: a one-day flip print is flattened before anything is measured",
+        raw_max > 0.4 and fixed_max < 0.35 and rbasis["flip_prints_repaired"] >= 1)
+    chk("L50 panel basis: the repaired count travels on the face, never a silent fix",
+        isinstance(rbasis.get("flip_prints_repaired"), int)
+        and rbasis["basis"] == "repair_flips" and bool(rbasis.get("why")))
+
+    # L51-L52 (r2542). The page prices the roster on a LATER bar and sizes at the floor-capped
+    # k_now -- both facts printed on it. Grading the rule's own ticket against that order
+    # reported seven lot differences on a book that is identical. The callback rebuilds the
+    # same tier on the page's two coordinates; without it the old comparison still runs, and
+    # `size_field` says which one did.
+    ts2 = ts + pd.Timedelta(days=1)
+    px_lt = pd.DataFrame([{"AAA": 10.0, "BBB": 20.0, "CCC": 40.0},
+                          {"AAA": 11.0, "BBB": 22.0, "CCC": 44.0}], index=[ts, ts2])
+    sc_lt = pd.DataFrame({"AAA": 3.0, "BBB": 2.0, "CCC": 1.0}, index=[ts])
+    m_lt = ticket_menu(sc_lt, px_lt, ts, {0.20: 0.20}, nav=100_000.0, n_hold=3)
+    _ta = _ticket_at(sc_lt, px_lt, ts, 100_000.0, None, n_hold=3)
+    late = _ta(0.15, 0.20, str(ts2.date()))
+    page_lt = {"k_rule": 0.20, "k_now": 0.15, "priced_bar": str(ts2.date()),
+               "book_amount_cny": late["book_amount"], "cash_amount_cny": late["cash_amount"],
+               "order": [{"symbol": n["symbol"], "lots": n["lots"]} for n in late["order"]],
+               "book_decided_at": str(ts.date()), "_path": "fixture"}
+    r_like = reconcile_page(m_lt, page_lt, dec_bar=str(ts.date()), ticket_at=_ta)
+    chk("L51 recon: rebuilt on the page's own priced_bar and k_now -> same book",
+        r_like["ok"] and r_like["size_field"].startswith("page_k_now@"))
+    r_old = reconcile_page(m_lt, page_lt, dec_bar=str(ts.date()))
+    chk("L52 recon: without that basis the lots differ and size_field names the comparison",
+        not r_old["ok"] and r_old["size_field"] == "rule_at_decided_bar"
+        and any("lots" in d for d in r_old["diffs"]))
+
+    total = 52
     if fails:
         print("etf_book_beta_menu selftest FAIL %d/%d: %s" % (len(fails), total, ", ".join(fails)))
         return 1
