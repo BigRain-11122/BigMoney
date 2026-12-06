@@ -35,6 +35,7 @@ from scripts import etf_book_order as O             # noqa: E402
 from scripts import etf_variants_null_rolling as V  # noqa: E402
 from scripts.etf_asset_class import classify        # noqa: E402
 from scripts.etf_book_ceo_page import panel_fingerprint, stress_stats  # noqa: E402
+from scripts.etf_book_ceo_page import takeover_authority              # noqa: E402
 from scripts.live_book_day_words import DATE_IN_TEXT       # noqa: E402  (one date pattern, r1375)
 from config import PATHS                            # noqa: E402
 
@@ -47,6 +48,13 @@ STRESS_WINDOWS = (1, 5, 20)
 
 # Single writer, same lane as the CEO page it must agree with: docs/live_book/ is bm-a's
 # face, so two hosts regenerating the menu would only produce a git race (R31 lineage).
+# r2536: the *same* take-over gate as the page, not a second one. Until this line the two
+# faces disagreed about who may write them, and the consequence was printed on disk: the CEO
+# page advanced to 2026-12-04 while the ticket sat on decision day 2026-11-11, eighteen days
+# of "the page says one thing in prose and the ticket under it cannot be acted on". A single
+# writer that is not running is a stopped product (r1387), and the reader of a ticket acts on
+# it -- so the gate is imported rather than re-implemented, and a take-over is named on the
+# page (the writer line) so it cannot be mistaken for the owner writing.
 MACHINE = os.path.join(BASE, "fleet", "machine.json")
 HOST = "bm-a"
 
@@ -60,7 +68,7 @@ def machine_id():
 
 
 def writer_allowed(mid):
-    return mid == HOST
+    return mid == HOST or takeover_authority(mid) is not None
 
 # the tiers named by r1147; kept in one place so page and tickets cannot disagree
 BETAS = (0.10, 0.20, 0.30, 0.50)
@@ -99,9 +107,29 @@ def published_tiers(path=REGIME_JSON):
 
 # ------------------------------------------------------------------- CEO page agreement
 CEO_DIR = os.path.join(BASE, "docs", "live_book")
-# the page's k_now IS the multiplier the rule produced; a tier that cannot reproduce it
-# is not describing the same book, so this tolerance is about float printing, not slack
+# r2536 (measured, not assumed): this pair of faces was compared on the wrong quantity for
+# as long as it has existed. The comment here used to say "the page's k_now IS the multiplier
+# the rule produced" -- it is not. The executable ticket distinguishes them
+# (results/etf_book_order/latest.json, 2026-12-04): k_rule 0.45663 is what the sizing rule
+# alone says, k_now 0.431646 is what was ORDERED after the floor ladder capped it
+# (k_rule_capped_by_floor == k_now). So a tier table, which is the rule's own arithmetic, is
+# only comparable to k_rule; matching it against k_now mixes a floor cap into the tolerance
+# and reports 3.6pp where the two rule implementations differ by 1.1pp. Both numbers are
+# printed either way -- the field used is named, never silently swapped.
 K_MATCH_TOL = 5e-3
+
+
+def page_k_rule(page):
+    """The page's rule multiplier, wherever it publishes it; None = it never did.
+
+    Not `k_now`: on 2026-12-04 the executable ticket carries k_rule 0.45663 (what the sizing
+    rule alone says) and k_now 0.431646 (what was ordered once the floor ladder capped it,
+    `k_rule_capped_by_floor == k_now`). Only the first is the same object as a tier table.
+    """
+    if not isinstance(page, dict):
+        return None
+    gap = page.get("k_gap") if isinstance(page.get("k_gap"), dict) else {}
+    return page.get("k_rule", gap.get("k_rule"))
 
 
 def ceo_page_face(asof, doc_dir=CEO_DIR):
@@ -133,19 +161,28 @@ def reconcile_page(menu, page, dec_bar=None, tol_cny=1.0):
     """
     if page is None:
         return None
-    out = {"page": page.get("_path"), "page_k": page.get("k_now"),
-           "checked": [], "diffs": [], "ok": False}
-    k_page = page.get("k_now")
+    # r2536: compare rule to rule. `_k_rule` is the page's "what the sizing rule alone says";
+    # `k_now` is the size it ended up ordering (floor-capped). A tier table can only be
+    # checked against the first. Falling back to k_now keeps the old behaviour on pages that
+    # never published k_rule, and the field actually used travels on the result.
+    k_page = page_k_rule(page)
+    k_field = "k_rule"
+    if k_page is None:
+        k_page = page.get("k_now")
+        k_field = "k_now"
+    out = {"page": page.get("_path"), "page_k": k_page, "k_field": k_field,
+           "k_now": page.get("k_now"), "checked": [], "diffs": [], "ok": False}
     cand = [r for r in menu if r.get("k") is not None]
     if k_page is None or not cand:
-        out["diffs"].append("k missing on one side (page %r / tiers %d)" % (k_page, len(cand)))
+        out["diffs"].append("%s missing on one side (page %r / tiers %d)"
+                            % (k_field, k_page, len(cand)))
         return out
     best = min(cand, key=lambda r: abs(float(r["k"]) - float(k_page)))
     out["matched_beta"] = float(best["beta"])
     out["matched_k"] = float(best["k"])
     if abs(out["matched_k"] - float(k_page)) > K_MATCH_TOL:
-        out["diffs"].append("k not reproduced: page %.5f vs nearest tier %.5f (beta %.2f)"
-                            % (float(k_page), out["matched_k"], out["matched_beta"]))
+        out["diffs"].append("k not reproduced (%s): page %.5f vs nearest tier %.5f (beta %.2f)"
+                            % (k_field, float(k_page), out["matched_k"], out["matched_beta"]))
         return out
     tk = best.get("ticket") or {}
     if not tk:
@@ -292,7 +329,7 @@ def caveats_list():
     ]
 
 
-def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None):
+def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None, writer=None):
     # r1684: the page used to open with "今天的票" while every price on it was struck on the
     # decision bar -- the 11-06 page said 今天 over a 10-14 book, sixteen sessions stale and
     # four sessions past the rebalance that should have replaced it. A ticket is the one paper
@@ -304,6 +341,11 @@ def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None):
     L += ["同一套引擎、同一批票、同一个决策日 **%s**、同样 %d 个交易日换仓与 8bp 成本；"
           % (dec_bar, O.REBAL), "唯一变动的是降险系数 k = 目标β / 实际β（只降不升杠杆）。",
           "名义本金 ¥%s。" % f"{nav:,.0f}", ""]
+    if writer:
+        L += ["> 本页由 **%s** 代笔：owner **%s** 已静默 **%.1f 小时**（门 %.0f 小时），"
+              "按同一把接管尺写，不是 owner 自己写的。"
+              % (writer.get("writer"), writer.get("owner"),
+                 float(writer.get("owner_silent_h") or 0.0), float(writer.get("gate_h") or 0.0)), ""]
     if st.get("td_gap"):
         L += ["> 价与权重都按 **%s** 的收盘算；这一页写于 **%s**，中间过了 %d 个交易日。"
               % (dec or "?", asof, st["td_gap"]), ""]
@@ -396,6 +438,10 @@ def run(nav=NAV, betas=BETAS):
         print("etf_book_beta_menu: machine=%s is not the writer (%s) -> honest no-op, "
               "nothing written" % (mid, HOST))
         return 0
+    # None means "the owner is writing"; a block means this host is holding the pen for a
+    # silent owner, and the page says so (a take-over that reads like the owner is worse
+    # than the staleness it prevents -- r1387).
+    take = takeover_authority(mid)
     close, openp, amt, feats = F.build_panel()
     classes = pd.Series(classify(list(close.columns)))
     cols = [c for c in close.columns if classes[c] in V.KEEP]
@@ -456,6 +502,7 @@ def run(nav=NAV, betas=BETAS):
                "menu": menu, "published_source": os.path.relpath(REGIME_JSON, BASE),
                "published_found": bool(pub), "ceo_page_recon": recon,
                "ticket_age": staleness,
+               "writer": take or {"writer": mid, "owner": HOST, "took_over": False},
                "caveats": caveats}
 
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -467,7 +514,7 @@ def run(nav=NAV, betas=BETAS):
     md = os.path.join(DOC_DIR, "TICKET-MENU-%s.md" % asof)
     with open(md, "w", encoding="utf-8", newline="\n") as f:
         f.write(render(menu, asof, None if dec_bar is None else str(dec_bar.date()), nav,
-                       caveats, recon=recon, staleness=staleness))
+                       caveats, recon=recon, staleness=staleness, writer=take))
     with open(os.path.join(OUT_DIR, "latest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"evidence_cutoff": asof, "menu": os.path.relpath(js, BASE),
                    "page": os.path.relpath(md, BASE)}, f, ensure_ascii=False, indent=1)
@@ -478,6 +525,9 @@ def run(nav=NAV, betas=BETAS):
              staleness.get("td_to_next_rebalance"),
              (" (SUPERSEDED at %s)" % staleness.get("superseded_at"))
              if staleness.get("superseded_at") else ""))
+    print("writer: %s%s" % (mid, "" if not take else
+                            " (take-over: owner %s silent %.1f h > %.0f h)"
+                            % (HOST, take["owner_silent_h"], take["gate_h"])))
     for r in menu:
         tk = r["ticket"] or {}
         p = r["published"] or {}
@@ -700,7 +750,37 @@ def selftest():
     chk("L32 a fresh ticket does not claim it was replaced",
         "已经被换掉了" not in fresh_md and "价与权重都按" not in fresh_md)
 
-    total = 32
+    # L33-L37 (r2536). The ticket is the page a reader acts on, and it was frozen on decision
+    # day 2026-11-11 for eighteen days because this guard asked `mid == HOST` while the CEO
+    # page beside it already granted a take-over after six silent hours. Fixing one face and
+    # not its twin is how the same fact rots in a second place (r2432), so the gate is
+    # imported, and the four branches are pinned here rather than assumed.
+    chk("L33 the owner may always write its own lane", writer_allowed(HOST))
+    dead = takeover_authority("bm-c", silence_h=432.0) or {}
+    chk("L34 a silent owner hands the pen over, and says who took it",
+        dead.get("took_over") is True and dead.get("owner") == HOST
+        and dead.get("writer") == "bm-c" and dead.get("owner_silent_h") == 432.0)
+    chk("L35 a live owner keeps the pen (3.0 h < the 6 h gate)",
+        takeover_authority("bm-c", silence_h=3.0) is None)
+    chk("L36 an unreadable identity may not write, and silence cannot be read as a blank host",
+        not writer_allowed(None) and not writer_allowed(""))
+    took_md = render(menu, "2026-12-04", "2026-12-04", 100_000.0, ["caveat-A"], writer=dead)
+    chk("L37 the page names the take-over and only then",
+        "代笔" in took_md and "bm-c" in took_md
+        and "代笔" not in render(menu, "2026-12-04", "2026-12-04", 100_000.0, ["caveat-A"]))
+
+    # L38-L39 (r2536). The two faces were compared on k_now -- the size the ticket ORDERED
+    # after the floor ladder capped it -- against tiers that are the rule's own arithmetic.
+    # On 2026-12-04 that printed a 3.6pp gap when the rule implementations differ by 1.1pp.
+    r_rule = reconcile_page(base_menu, dict(_page(k_now=0.10), k_rule=0.20),
+                            dec_bar="2026-10-29")
+    chk("L38 recon compares rule to rule, not the floor-capped size it ordered",
+        r_rule["k_field"] == "k_rule" and r_rule["matched_beta"] == 0.20 and r_rule["ok"])
+    r_fb = reconcile_page(base_menu, _page(k_now=0.20), dec_bar="2026-10-29")
+    chk("L39 a page that never published k_rule still compares on k_now",
+        r_fb["k_field"] == "k_now" and r_fb["ok"])
+
+    total = 39
     if fails:
         print("etf_book_beta_menu selftest FAIL %d/%d: %s" % (len(fails), total, ", ".join(fails)))
         return 1
