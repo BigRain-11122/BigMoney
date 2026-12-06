@@ -1,0 +1,76 @@
+{
+ "ts": "2026-12-06T09:09:16",
+ "machine": "bm-c",
+ "round": 2508,
+ "primary": {
+  "dir": "data\\moneyflow\\per",
+  "symbols": 5228,
+  "days": 200,
+  "first": "2026-01-14",
+  "last": "2026-11-20",
+  "median_symbols_per_day": 5185.5,
+  "per_day_tail": {
+   "2026-10-29": 5216,
+   "2026-10-30": 5217,
+   "2026-11-02": 5217,
+   "2026-11-03": 5216,
+   "2026-11-04": 5218,
+   "2026-11-05": 5217,
+   "2026-11-06": 5225,
+   "2026-11-09": 5225,
+   "2026-11-10": 5225,
+   "2026-11-17": 5225,
+   "2026-11-19": 5226,
+   "2026-11-20": 5226
+  }
+ },
+ "parallel": {
+  "dir": "data\\moneyflow_dc\\per",
+  "symbols": 5209,
+  "days": 1,
+  "first": "2026-12-04",
+  "last": "2026-12-04",
+  "median_symbols_per_day": 5209,
+  "per_day_tail": {
+   "2026-12-04": 5209
+  }
+ },
+ "calendar": {
+  "path": "data\\exchange_calendar.csv",
+  "readable": true,
+  "sessions": 8797
+ },
+ "boundary": {
+  "primary_last": "2026-11-20",
+  "parallel_first": "2026-12-04",
+  "hole": [
+   "2026-11-23",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03"
+  ],
+  "hole_sessions": 9,
+  "note": null
+ },
+ "verdict": "CONTINUITY_NOT_ASSUMABLE",
+ "consumer_contract": {
+  "do_not_concatenate_without_declaring_the_hole": true,
+  "primary_source": "eastmoney push2 (blocked from bm-c egress, r2506)",
+  "parallel_source": "eastmoney datacenter-web RPT_DMSK_TS_STOCKNEW (r2507)",
+  "parallel_missing_columns": [
+   "中单净流入-净额",
+   "中单净流入-净占比",
+   "小单净流入-净额",
+   "小单净流入-净占比",
+   "超大单净流入-净占比",
+   "大单净流入-净占比"
+  ],
+  "source_probe": "results\\moneyflow_source_switch_probe.json"
+ },
+ "reading": "a consumer must splice: sessions listed in `hole` exist in neither panel and are not backfillable from this host (r2508 moneyflow_history_probe)"
+}
