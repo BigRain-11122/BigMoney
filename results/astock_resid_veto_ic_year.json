@@ -1,0 +1,139 @@
+{
+  "generated": "2026-12-06T16:36:30+08:00",
+  "evidence_cutoff": "2026-12-04",
+  "machine": "fluxgroup",
+  "kind": "astock_resid_veto_ic_year",
+  "spec": {
+    "hold": 20,
+    "stride": 20,
+    "statistic": "Spearman rank IC of residual vs forward 20d return",
+    "sign": "high residual = overpriced; a working reversal factor has negative IC",
+    "min_year_periods": 6,
+    "decay_ratio": 0.5,
+    "engine": "astock_resid_reversal_probe.run (no re-implementation)"
+  },
+  "panel": {
+    "dates": 1678,
+    "symbols": 5184,
+    "first": "2020-01-02",
+    "last": "2026-12-04"
+  },
+  "rebalances": 77,
+  "summary": {
+    "pooled": {
+      "periods": 77,
+      "mean": -0.061098222621758576,
+      "t": -4.698541321386311,
+      "negative_share": 0.7142857142857143
+    },
+    "by_year": {
+      "2020": {
+        "periods": 7,
+        "mean": -0.035754396779859206,
+        "t": -0.8825866759980021,
+        "negative_share": 0.7142857142857143,
+        "first_date": "2020-07-06",
+        "last_date": "2020-12-29"
+      },
+      "2021": {
+        "periods": 12,
+        "mean": -0.03901165213473729,
+        "t": -1.1241319598871382,
+        "negative_share": 0.6666666666666666,
+        "first_date": "2021-01-27",
+        "last_date": "2021-12-24"
+      },
+      "2022": {
+        "periods": 12,
+        "mean": -0.09948357981163275,
+        "t": -2.7167118002942447,
+        "negative_share": 0.75,
+        "first_date": "2022-01-24",
+        "last_date": "2022-12-21"
+      },
+      "2023": {
+        "periods": 12,
+        "mean": -0.028569982210196285,
+        "t": -0.7351489677725848,
+        "negative_share": 0.5,
+        "first_date": "2023-01-19",
+        "last_date": "2023-12-18"
+      },
+      "2024": {
+        "periods": 12,
+        "mean": -0.10481079365337866,
+        "t": -3.5607722023776174,
+        "negative_share": 0.9166666666666666,
+        "first_date": "2024-01-16",
+        "last_date": "2024-12-16"
+      },
+      "2025": {
+        "periods": 12,
+        "mean": -0.08996480689256807,
+        "t": -3.6421372451747955,
+        "negative_share": 0.8333333333333334,
+        "first_date": "2025-01-14",
+        "last_date": "2025-12-11"
+      },
+      "2026": {
+        "periods": 10,
+        "mean": -0.01121925879862388,
+        "t": -0.3512277608396828,
+        "negative_share": 0.6,
+        "first_date": "2026-01-12",
+        "last_date": "2026-10-14"
+      }
+    },
+    "halves": {
+      "first": {
+        "periods": 38,
+        "mean": -0.05967974633871717,
+        "t": -3.009751126709978,
+        "first_date": "2020-07-06",
+        "last_date": "2023-07-21"
+      },
+      "second": {
+        "periods": 39,
+        "mean": -0.0624803277180553,
+        "t": -3.6402823082985702,
+        "first_date": "2023-08-18",
+        "last_date": "2026-10-14"
+      }
+    }
+  },
+  "verdict": "IC_DECAYS",
+  "verdict_detail": {
+    "pooled_mean": -0.061098222621758576,
+    "pooled_t": -4.698541321386311,
+    "pooled_negative_share": 0.7142857142857143,
+    "qualifying_years": [
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "positive_years": [],
+    "halves": {
+      "first": {
+        "periods": 38,
+        "mean": -0.05967974633871717,
+        "t": -3.009751126709978,
+        "first_date": "2020-07-06",
+        "last_date": "2023-07-21"
+      },
+      "second": {
+        "periods": 39,
+        "mean": -0.0624803277180553,
+        "t": -3.6402823082985702,
+        "first_date": "2023-08-18",
+        "last_date": "2026-10-14"
+      }
+    },
+    "last_qualifying_year": "2026",
+    "last_year_mean": -0.01121925879862388,
+    "decay_ratio": 0.18799106040009084
+  }
+}

@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "下个里程碑": "(a) S6 全链再跑一遍确认 481 里 8 条红只剩 2 条真红（≤48h）(b) moneyflow 车道的替代供给面：把 sina_mf 也纳入 lane_source_truth 的车道表并判一次（≤48h）",
-  "当前活": "把两条「怎么修都修不好」的面治好了：书页探针的写手门与两条 basis 面的判词口径",
-  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\r2522-chain-heals-its-own-reds.md + docs\\live_book\\LIVE-BOOK-20261204.json（68/68 输入全新鲜）+ results\\basis_timing_control.json / results\\paper_basis_timing_cash.json（cutoff 2026-12-04，两 check 绿）"
+  "下个里程碑": "(a) 接进 S6 链（干净窗）(b) 2027 年 IC 回到 |t|>=2 的前向预注册（≤48h）",
+  "当前活": "把残差否决的「组合差」往上游追一层：排序自己的 IC 按年切开",
+  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK_RESID_VETO_IC_YEAR.md + results\\astock_resid_veto_ic_year.json（16:36）"
  },
  "active_lane": "S6 chain plumbing (freshness arms + orphan legs)",
- "activity": "r2522: two faces that had been red for weeks were red for a reason no repair could reach. (1) the book page probe's writer half called `run`, and `run` returns 0 without writing whenever the pricing day already has its page -- so the probe paid 40s every trip and the page stayed older than 29 of the 68 faces it quotes. The writer now picks its own mode from the drift (STALE -> `rebuild` in place, missing -> `run`, pure `writer_command()` + 3 selftest legs, 14/14); real run 49s -> 68/68 fresh, rc3 -> rc0. (2) basis_timing_control / paper_basis_timing_cash priced on 2026-12-02 while the panel was on 2026-12-04, and printed 27 / 71 moved fields as CHECK FAILED (rc1) -- words r1850 never pays -- so both froze. A moved cutoff is now STALE (everything under it is expected to differ); same-cutoff-different-number stays CHECK FAILED. Re-derived: 2s / 4s, both cutoff 2026-12-04, checks green. Chain finished 481/481 COMPLETE_WITH_RED; two honest reds left: moneyflow lane EGRESS_LEVEL_BLOCK (panel 11-20 vs 12-04, no local retry pays) and update_fundamental sina read timeout.",
- "activity_now": "r2522: two faces that had been red for weeks were red for a reason no repair could reach. (1) the book page probe's writer half called `run`, and `run` returns 0 without writing whenever the pricing day already has its page -- so the probe paid 40s every trip and the page stayed older than 29 of the 68 faces it quotes. The writer now picks its own mode from the drift (STALE -> `rebuild` in place, missing -> `run`, pure `writer_command()` + 3 selftest legs, 14/14); real run 49s -> 68/68 fresh, rc",
- "activity_now_round": 2522,
+ "activity": "r2526: took the residual-veto edge one level upstream and asked whether the *ranking* still predicts. Pooled Spearman IC of residual vs forward 20d return is -0.0611 (t=-4.70, 71.4% of rebalances negative), but only 3 of 7 qualifying years are separable from zero (2022/2024/2025). 2026 shows -0.0112 (t=-0.35), 18.8% of the first-half magnitude -> IC_DECAYS by the frozen rule, yet the two halves are nearly identical (-0.0597 vs -0.0625) and 2023 was the same kind of trough (-0.0286, t=-0.74) with 2024/2025 snapping back -> a yearly oscillation, not a down-trend. Hit rate warns first: 91.7% -> 83.3% -> 60.0% negative periods.",
+ "activity_now": "r2526: took the residual-veto edge one level upstream and asked whether the *ranking* still predicts. Pooled Spearman IC of residual vs forward 20d return is -0.0611 (t=-4.70, 71.4% of rebalances negative), but only 3 of 7 qualifying years are separable from zero (2022/2024/2025). 2026 shows -0.0112 (t=-0.35), 18.8% of the first-half magnitude -> IC_DECAYS by the frozen rule, yet the two halves are nearly identical (-0.0597 vs -0.0625) and 2023 was the same kind of trough (-0.0286, t=-0.74) with 2024/2025 snapping back -> a yearly oscillation, not a down-trend. Hit rate warns first: 91.7% -> 83.3% -> 60.0% negative periods.",
+ "activity_now_round": 2526,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -44,16 +44,10 @@
   "workers": 6
  },
  "artifacts": {
-  "chain": "Tools/s6_chain_bmc.py",
-  "faces": [
-   "Tools/probe_book_page_inputs.py",
-   "scripts/basis_timing_control.py",
-   "scripts/paper_basis_timing_cash.py",
-   "docs/live_book/LIVE-BOOK-20261204.json",
-   "results/basis_timing_control.json",
-   "results/paper_basis_timing_cash.json"
-  ],
-  "qa": "qa/r2522-chain-heals-its-own-reds.md"
+  "doc": "research/ASTOCK_RESID_VETO_IC_YEAR.md",
+  "face": "results/astock_resid_veto_ic_year.json",
+  "methodology": "knowledge/METHODOLOGY_ASSETS.md",
+  "script": "scripts/astock_resid_veto_ic_year.py"
  },
  "artifacts_r2515": {
   "face": "results/etf_book_cost_ruler_gap.json",
@@ -157,7 +151,7 @@
   "task": "HQ-ProductionClaim"
  },
  "cli_read": "2026-12-04T08:07:32+08:00",
- "clock_read": "2026-12-06T12:08:53+08:00",
+ "clock_read": "2026-12-06T16:40:23+08:00",
  "clock_read_source": "system clock at round close (bm-c)",
  "clock_tz": "+08:00",
  "codely_live_count": 2,
@@ -568,7 +562,7 @@
  "last_decisions_watermark_v2": "v2:BigRain-11122/FluxGroup@d4e48822b93ede592a90ed5188e40521e7a7180a/250586#79e3083b85c130b8b57363d1ce4850520704cfbdf3fc41b8277e7e5ee39d6e16",
  "last_delivered_head": "cbdceca96b",
  "last_face": "results/etf_nav/source_dating.json",
- "last_note": "r2504: S6 chain 29->114/475 (+85 legs, all rc=0); orphan pid 35792 killed; audits green except lane_source_truth SOURCE_DOWN (design)",
+ "last_note": "r2526: residual IC by year -- pooled -0.0611 (t=-4.70); only 3/7 years separable; 2026 -0.0112 (t=-0.35) but two halves equal -> oscillation not decay; hit rate 91.7->60.0%",
  "last_orchestrator_round": 2327,
  "last_orders_ack_receipt": "r1642: zero rows owed (BigStream row), ack set unchanged at 241",
  "last_orders_at": "2026-11-14T14:52:33+08:00",
@@ -1839,7 +1833,7 @@
  "recent_artifact": "results/paired_book_ticket.json (bar 2026-11-26, selftest 19/19) + qa/paired-book-ticket-r2174.md",
  "repo_contention": "rc=3 CONTENTION peer interactive pid=76004 alive (21:35 start, 21:53 writing research/ETF_BOOK_*.md); S6 chain pid 59588 at 354/446 legs -> new-files-only round",
  "report_sweep_r2209": "The r2208 row was one instance, not the defect: a file-wide sweep of round_reports-bm-c.md found 13 table rows with literal %s/%d slots (8 of them heads), 55 double-percent escapes, and 7 rows that had also lost their leading pipe. Repaired mechanically without inventing values: lost timestamp -> '(ts-lost · 行由 <sha> 落盘)' with the sha from git blame HEAD (working-tree blame returns 0000000), lost round -> '(round-lost)' (line 1905 names the bracketing rounds r1682/r1683b instead of guessing 1683), other slots -> '(值丢失)', '%%' -> '%'. Final check: zero placeholders in the file. 8 scripts results/_r2209bmc_fix_*.py, all committed.",
- "round": 2512,
+ "round": 2526,
  "round_1685_next": "next (P0): the second P1 candidate from the same order -- moneyflow/LHB IC reference batch (20 min, lane already claimed and parked on a source-blocked panel). Second: the basis face now needs the two things it explicitly did not do -- roll slippage + margin occupancy, and monthly vs quarterly roll -- before anyone sizes a position on it; and the discount-width timing test (basis percentile vs next 20d carry) is the cheapest way to turn a static premium into a rule.",
  "round_1685_note": "PRODUCT. O-20261114-2325 section 3 P1 named two candidates; the first (index-futures basis) was still PARTIAL because nobody had started it. Started and closed the kill test in one pass. The premium is real and decision-sized: net carry (futures carry minus the ETF that would otherwise be held) is IC +4.16%/yr and IM +6.00%/yr against the frozen 3.0% bar, IF +0.80 and IH +1.74 fail it -- OPEN. The number a reader must not miss is that the discount died in 2021-2024 (IC -3.19%/yr in 2024) and came back in 2025-2026 (IC +11.0/+9.4, IM +14.4/+11.7): the nine-year median blends a dead era with a live one, so both are printed. Data bias handled first: sina's main-continuous series is raw, so a roll is a price step a holder never eats; rolls are detected as a basis step 8x the median step and excluded, the gap reported separately. Index panel fetched and cached (4 indices, 2017-01-17..2026-11-13). One self-exposure: C3 was written as |ETF-index|<=1%/yr assuming a one-for-one tracker; this repo's own panel says the funds accrue +1.77/+0.88/+2.96%/yr of dividends the price index does not, so the ruler was revised to a dividend band plus net-of-drift carry and the original is preserved in verdict.criteria_revision -- read under the original ruler the face goes back to KILL. Selftest 9/9, pushed a3a7d8dace.",
  "round_1686_next": "next (P0): the order named moneyflow/LHB IC reference batch as the second P1 candidate and it stays claimed; the panel was source-blocked, so check the collector self-heal before starting. Second: if the basis line is kept alive, the only untried axis is roll timing (monthly vs quarterly) and the discount-width timing test (basis percentile vs next 20d carry) -- both change the notional percentage, neither changes the dilution that kills the money face at 8% vol.",
@@ -2197,7 +2191,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2525,
+ "round_no": 2526,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -3047,7 +3041,7 @@
  },
  "timestamp": "2026-12-06T05:29:52+0800",
  "total_ram_gb": 55.9,
- "ts": "2026-12-06T11:14:07+08:00",
+ "ts": "2026-12-06T16:40:23+08:00",
  "ts_epoch": 1794812499,
  "unverified": "full smoke not run this round; chain tail 274 legs pending",
  "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
@@ -3161,7 +3155,7 @@
  "watchdog_s4u_r2028": "& Tools/register_watchdog_task.ps1 幂等但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 任务留在默认 principal，首次触发 11/24 05:46；此为 LogonType 回归面（承 10-15 BM 仓判例），入 task-s4u-backlog 候提权转换，本轮未手改任务",
  "watchdog_s4u_r2041": "& Tools/register_watchdog_task.ps1 重注册成功但 S4U XML 翻转被拒（拒绝访问=需管理员）-> 留在默认 principal，入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op（下次 10:30）",
  "watchdog_s4u_r2044": "& Tools/register_watchdog_task.ps1 幂等重注册成功但 S4U XML 翻转仍被拒（拒绝访问=需管理员）-> 留在默认 principal（首触发 11/24 11:54），入 task-s4u-backlog 候提权；loop 任务相位 pin=0 与实况一致=no-op",
- "watermark": "healthy (red=false)",
+ "watermark": "healthy(red=false)",
  "watermark_note": "r2397: decisions.md origin raw-blob 250,586B sha 79e3083b85c1 == watermark -> zero new decision rows; orders.md 119,454B sha d4b7304f0461 == watermark -> zero new rows",
  "watermark_note_r2197": "watermark red=false lane=healthy (results/watermark_red.json 01:31:03); group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/orders 119 files vs heartbeat orders_ack 337 -> the only unacked are the pre-2026-10-26 lane broadcasts (r2066 precedent); fleet/inbox empty; board open=0 claimed=47 -> nothing claimable",
  "watermark_note_r2198": "watermark red=false lane=healthy; group decisions.md origin blob 250,586B sha256 79e3083b85c1 == own watermark -> zero new decisions, zero action; fleet/inbox empty; board open=0",
@@ -3185,8 +3179,8 @@
   "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
  },
  "ˮλ": "healthy",
- "下个里程碑": "(a) 链 385→476（剩 86 腿，约 4 片×6min）(b) moneyflow_dc 平行面板满 5 个交易日（约 12-11）后做首体检（≤48h）",
- "下个里程碑_due": "2026-12-08T11:00+08:00",
+ "下个里程碑": "(a) 本面接进 S6 链（check 已带 STALE 契约；待干净窗）(b) 2027 年 IC 回到 |t|>=2 的前向预注册（≤48h）",
+ "下个里程碑_due": "2026-12-08T16:40+08:00",
  "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
  "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
  "下个里程碑_r2203": "共享面回落补 CEO 页小节（ceo_live_usage.py 三面新节 + 冒烟腿），窗 ≤48h",
@@ -3201,9 +3195,9 @@
  "名册更新_r2090": "名册在本轮提交之后又被一次冒烟推进（logs/smoke_legs.json ts 14:36:02 → 15:05:57，767 腿 760 PASS / 7 FAIL）；新装契约真的点火了一次：`smoke_red_recheck --check` 打 **STALE（14:36:02 -> 15:05:57）rc2** → 链腿自动付 **0.9s** 重问 → 面回到 15:05:57 且腿绿（2/2 rc0）。新读数：分诊 CONTRADICTION 1 / STALE_OR_MISSING 0 / UNCLASSIFIED 6；7 腿重问 1 真红（etf_book_promotion_provenance）+ 6 内联无可独立命令。轮报正文里的「18 FAIL @14:36:02」是那一刻的真读数，本节是同一轮内的更新版本，不追改正文。",
  "孤儿面": 0,
  "孤儿面_note": "round-zero orphan_face_probe: py_faces=4, orphans=0, resident_servers=1",
- "当前任务": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
+ "当前任务": "r2526: astock_resid_veto_ic_year（残差秩 IC 年度面）",
  "当前任务_en": "r2044: the wait is not a price offset but a cost -- park the unspent cash in the published cash leg and the five-session build-out nets 166.6 CNY at p95 instead of 264.5",
- "当前活": "S6 链 361→385/476（剩 86 腿）",
+ "当前活": "把残差否决的组合差往上游追一层：排序本身的 IC 按年切开，看预测力退没退",
  "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
  "新判词_r2196": {
   "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3214,7 +3208,7 @@
  },
  "最新判词": "HIGH_PREMIUM_PAYS",
  "最新实物": "research/IDX-FUT-BASIS-FUNDING.md + qa/work-bank-supply-word-face-r2315.md @2026-11-30T08:3x",
- "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_derisk_rule\\DERISK-RULE.json（2026-12-06 11:06）+ results\\etf_book_admission_ruler_election.json（11:09）",
+ "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK_RESID_VETO_IC_YEAR.md + results\\astock_resid_veto_ic_year.json（2026-12-06T16:36+08:00）",
  "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
  "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
  "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
