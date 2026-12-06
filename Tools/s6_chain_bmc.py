@@ -3660,6 +3660,14 @@ LEGS = [
     ("etf_book_beta_delivery_policy",
      ["python", "scripts/etf_book_beta_delivery_policy.py", "--check"],
      ["python", "scripts/etf_book_beta_delivery_policy.py"]),
+    # r2548: the supply floor's red is printed as UNADJUDICABLE_PHASE, but that word belongs to
+    # the ruler the receipt cites (Y4), which r1429's fixture election disqualified. This leg
+    # re-reads the same five phases on the elected ruler and prints whether the refusal is the
+    # same word on all five -- the difference between "wrong book" and "wrong ruler". It reads
+    # two published receipts and reprices nothing; check is a 0.2s re-derivation.
+    ("etf_book_elected_ruler_phases",
+     ["python", "scripts/etf_book_elected_ruler_phases.py", "check"],
+     ["python", "scripts/etf_book_elected_ruler_phases.py", "run"]),
 ]
 
 

@@ -1,0 +1,379 @@
+{
+ "face": "etf_book_elected_ruler_phases",
+ "asof": "2026-12-07T03:39:20+0800",
+ "evidence_cutoff": "2026-12-04",
+ "rule": {
+  "question": "the calendar refuses these candidates as UNADJUDICABLE_PHASE on the ruler it prints -- does the ruler the election chose refuse them just as hard, and does that refusal hold on every phase?",
+  "elected_ruler": "etf_book_admission_ruler_election.elect() (called, never retyped)",
+  "line": "etf_book_year_caliber.CALIBERS[elected] (imported, never retyped)",
+  "phase_set": "results/etf_book_phase_gate.json::books[].phase_rows[] (the gate's own five starts)",
+  "single_phase_books": "results/etf_book_year_gate/YEAR-GATE.json::books[].years (no phase set)",
+  "words": {
+   "REFUSAL_IS_PHASE_STABLE": "every readable phase says REFUSE",
+   "ADMITTED_ON_EVERY_PHASE": "every readable phase says ADMIT",
+   "REFUSAL_IS_PHASE_LUCK": "readable phases disagree",
+   "SINGLE_PHASE_READING": "the book has no phase set in the published receipts",
+   "UNREADABLE": "a phase lacks the elected caliber's value"
+  },
+  "degeneracy_guard": "|net|/gross <= 0.50 prints next to every reading (r1429)",
+  "not_a_verdict": "this face neither admits nor refuses anything; the gate lines and the production book are untouched"
+ },
+ "election": {
+  "elected": "years_for_half",
+  "margin": {
+   "effective_years": 4,
+   "years_for_half": 8
+  },
+  "reason": "survived the fixture disqualification and answered 8/8 fixtures correctly"
+ },
+ "ruler": {
+  "caliber": "years_for_half",
+  "line": 3,
+  "pass_when": "ge",
+  "unit": "years (best years that add up to half the calendar sum)"
+ },
+ "printed_reason_ruler": {
+  "caliber": "net_top2_share",
+  "line": 0.7
+ },
+ "books": [
+  {
+   "book": "nobond_vt08_adopted",
+   "vol_target": 0.08,
+   "source": "results\\etf_book_phase_gate.json",
+   "phases": 5,
+   "phase_rows": [
+    {
+     "start": "2020-01-01",
+     "verdict_printed": "CONDITIONAL",
+     "value": 1,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 1.0,
+     "printed_reason_value": 0.706647,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-08",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.859,
+     "printed_reason_value": 0.775128,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-15",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.6533,
+     "printed_reason_value": 0.791354,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-22",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.8178,
+     "printed_reason_value": 0.796201,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-29",
+     "verdict_printed": "CONDITIONAL",
+     "value": 1,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.7532,
+     "printed_reason_value": 0.820325,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    }
+   ],
+   "elected_values": [
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "elected_value_range": [
+    1,
+    2
+   ],
+   "verdict": "REFUSAL_IS_PHASE_STABLE",
+   "refuse_n": 5,
+   "admit_n": 0,
+   "degenerate_n": 0,
+   "printed_reason_verdict": "REFUSAL_IS_PHASE_STABLE",
+   "printed_reason_refuse_n": 5,
+   "printed_reason_side_mixed": 5
+  },
+  {
+   "book": "nobond_base",
+   "vol_target": null,
+   "source": "results\\etf_book_phase_gate.json",
+   "phases": 5,
+   "phase_rows": [
+    {
+     "start": "2020-01-01",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 1.0,
+     "printed_reason_value": 0.700095,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-08",
+     "verdict_printed": "ADMIT",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.9215,
+     "printed_reason_value": 0.667815,
+     "printed_reason_word": "ADMIT",
+     "printed_failing_checks": []
+    },
+    {
+     "start": "2020-01-15",
+     "verdict_printed": "REFUSE",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.6011,
+     "printed_reason_value": 0.846714,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y3_worst_year",
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-22",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.8916,
+     "printed_reason_value": 0.875843,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-29",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.7932,
+     "printed_reason_value": 0.854286,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    }
+   ],
+   "elected_values": [
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "elected_value_range": [
+    2,
+    2
+   ],
+   "verdict": "REFUSAL_IS_PHASE_STABLE",
+   "refuse_n": 5,
+   "admit_n": 0,
+   "degenerate_n": 0,
+   "printed_reason_verdict": "REFUSAL_IS_PHASE_LUCK",
+   "printed_reason_refuse_n": 4,
+   "printed_reason_side_mixed": 4
+  },
+  {
+   "book": "nobond_vt08_floor_050",
+   "vol_target": 0.08,
+   "source": "results\\etf_book_phase_gate.json",
+   "phases": 5,
+   "phase_rows": [
+    {
+     "start": "2020-01-01",
+     "verdict_printed": "ADMIT",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 1.0,
+     "printed_reason_value": 0.662437,
+     "printed_reason_word": "ADMIT",
+     "printed_failing_checks": []
+    },
+    {
+     "start": "2020-01-08",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.885,
+     "printed_reason_value": 0.728663,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-15",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.6292,
+     "printed_reason_value": 0.781915,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-22",
+     "verdict_printed": "CONDITIONAL",
+     "value": 2,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.823,
+     "printed_reason_value": 0.798159,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-29",
+     "verdict_printed": "CONDITIONAL",
+     "value": 1,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.7669,
+     "printed_reason_value": 0.83041,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [
+      "Y4_top2_share"
+     ]
+    }
+   ],
+   "elected_values": [
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "elected_value_range": [
+    1,
+    2
+   ],
+   "verdict": "REFUSAL_IS_PHASE_STABLE",
+   "refuse_n": 5,
+   "admit_n": 0,
+   "degenerate_n": 0,
+   "printed_reason_verdict": "REFUSAL_IS_PHASE_LUCK",
+   "printed_reason_refuse_n": 4,
+   "printed_reason_side_mixed": 4
+  },
+  {
+   "book": "all_classes_published",
+   "vol_target": null,
+   "source": "results\\etf_book_year_gate\\YEAR-GATE.json",
+   "phases": 1,
+   "phase_rows": [
+    {
+     "start": "single_phase",
+     "verdict_printed": "CONDITIONAL",
+     "value": 1,
+     "word": "REFUSE",
+     "degenerate": false,
+     "net_over_gross": 0.9644,
+     "printed_reason_value": 0.804759,
+     "printed_reason_word": "REFUSE",
+     "printed_failing_checks": [],
+     "years": 7
+    }
+   ],
+   "elected_values": [
+    1
+   ],
+   "elected_value_range": [
+    1,
+    1
+   ],
+   "verdict": "SINGLE_PHASE_READING",
+   "refuse_n": 1,
+   "admit_n": 0,
+   "degenerate_n": 0,
+   "printed_reason_verdict": "SINGLE_PHASE_READING",
+   "printed_reason_refuse_n": 1,
+   "printed_reason_side_mixed": 0
+  }
+ ],
+ "supply_candidates": [
+  {
+   "candidate": "nobond_vt08_adopted",
+   "calendar_state": "UNADJUDICABLE_PHASE",
+   "undecidable_because": "phase_spread_wider_than_margin",
+   "covered_by_this_face": true
+  },
+  {
+   "candidate": "nobond_base",
+   "calendar_state": "UNADJUDICABLE_PHASE",
+   "undecidable_because": "phases_disagree_on_verdict",
+   "covered_by_this_face": true
+  },
+  {
+   "candidate": "nobond_vt08_floor_050",
+   "calendar_state": "UNADJUDICABLE_PHASE",
+   "undecidable_because": "phases_disagree_on_verdict",
+   "covered_by_this_face": true
+  },
+  {
+   "candidate": "all_classes_published",
+   "calendar_state": "CONDITIONAL",
+   "undecidable_because": null,
+   "covered_by_this_face": true
+  }
+ ],
+ "headline": "REFUSAL_SURVIVES_ON_EVERY_PHASE",
+ "honest": [
+  "相位集就是闸自己的五个周起点：一周的位移把同一批 bar 重新装进不同日历年，五个同词读数不是五个独立样本",
+  "每个数都从已发布的回执里读，本面不重定价任何东西",
+  "退化相位（|net|/gross <= 0.50）印 1 的理由与「一年书」相同——必须与 net/gross 列并读，不可单看",
+  "本面不改任何线、任何准入、任何生产配置"
+ ],
+ "not_a_verdict": true
+}
