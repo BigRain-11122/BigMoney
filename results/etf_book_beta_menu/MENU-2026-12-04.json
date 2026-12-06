@@ -28,6 +28,45 @@
   "page_k": 0.45663
  },
  "cost_bp_per_side": 8.0,
+ "delivery_face": {
+  "cutoff": "2026-12-04",
+  "effective_independent": 2.72,
+  "estimator": "expanding",
+  "horizon": 250,
+  "min_independent": 10.0,
+  "n_points": 34,
+  "on_page_bar": true,
+  "panel_last_bar": "2026-12-04",
+  "source": "results\\etf_book_beta_estimator_hitrate.json",
+  "step": 20,
+  "tiers": {
+   "0.1": {
+    "delivered": 0.06786900000000001,
+    "hit_2pp": 0.2059,
+    "mean_err": -0.032131,
+    "n": 34
+   },
+   "0.2": {
+    "delivered": 0.135739,
+    "hit_2pp": 0.1176,
+    "mean_err": -0.064261,
+    "n": 34
+   },
+   "0.3": {
+    "delivered": 0.20360799999999998,
+    "hit_2pp": 0.0882,
+    "mean_err": -0.096392,
+    "n": 34
+   },
+   "0.5": {
+    "delivered": 0.29557500000000003,
+    "hit_2pp": 0.0882,
+    "mean_err": -0.204425,
+    "n": 34
+   }
+  },
+  "verdict": "EXPANDING_CLOSEST_ON_LOW_POWER"
+ },
  "evidence_cutoff": "2026-12-04",
  "menu": [
   {
@@ -442,9 +481,9 @@
  "writer": {
   "gate_h": 6.0,
   "owner": "bm-a",
-  "owner_silent_h": 432.9,
+  "owner_silent_h": 434.5,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 432.9 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 434.5 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "writer": "bm-c"
  }
 }

@@ -1855,7 +1855,15 @@ LEGS = [
     # r1150: the four-tier ticket menu is the same book sold at four betas, and it
     # lived a full round with no scheduled producer -- the r1290 two-face class. bm-a
     # is the writer; other hosts print an honest no-op. ~2s warm / ~30s on a new bar.
-    ("etf_book_beta_menu", ["python", "scripts/etf_book_beta_menu.py"]),
+    # r2539: it was a bare `run`, so the r2536 failure read GREEN -- for eighteen days the
+    # writer guard refused, `run` returned rc0 having written nothing, and the leg had no way
+    # to say "the ticket is behind the panel". check is ~0.05s and prints STALE (rc2, the word
+    # this arm pays on) when the face's bar lags the live panel or no face is on disk; it stays
+    # silent on a host that may not write, so a live owner cannot start a paid loop its own
+    # no-op cannot fix (r1850).
+    ("etf_book_beta_menu",
+     ["python", "scripts/etf_book_beta_menu.py", "check"],
+     ["python", "scripts/etf_book_beta_menu.py"]),
     ("etf_book_width_null_production", ["python", "scripts/etf_book_width_null_production.py"]),
     # r1646: the null face above answers "is the width sign the panel's or the score's", and the
     # reader was left with no way to tell "no width effect" from "this ruler cannot see one".

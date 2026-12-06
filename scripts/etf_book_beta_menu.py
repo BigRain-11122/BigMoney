@@ -43,6 +43,11 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(PATHS.results_dir, "etf_book_beta_menu")
 DOC_DIR = os.path.join(BASE, "docs", "live_book")
 REGIME_JSON = os.path.join(PATHS.results_dir, "etf_book_return_regime.json")
+HITRATE_JSON = os.path.join(PATHS.results_dir, "etf_book_beta_estimator_hitrate.json")
+# r2539: a ticket's beta is the risk we ASKED for (k is clipped at 1.0 and the book itself
+# has drifted toward bonds), so the number a reader acts on and the number the book has
+# historically landed on are two different facts. The ticket prints both.
+DELIVERY_HORIZON = 250   # one year on this panel's session count
 STRESS_DIR = os.path.join(OUT_DIR, "stress")
 STRESS_WINDOWS = (1, 5, 20)
 
@@ -130,6 +135,58 @@ def page_k_rule(page):
         return None
     gap = page.get("k_gap") if isinstance(page.get("k_gap"), dict) else {}
     return page.get("k_rule", gap.get("k_rule"))
+
+
+def delivery_face(page_asof=None, path=HITRATE_JSON, horizon=DELIVERY_HORIZON):
+    """What each tier actually landed on, read off the hitrate face -- never recomputed.
+
+    The ticket is the one paper a reader acts on, and until r2539 it printed only the beta we
+    asked for. That is a ceiling, not a promise: k is clipped at 1.0, and the book's own beta
+    drifted from 0.44 to ~0.27 as it took on bonds. r2537 measured the gap (~2/3 delivered at
+    beta 0.20 over a year) and r2538 showed no estimator and no permission policy closes it,
+    so the honest thing on the page is the measured landing beside the ask.
+
+    `delivered = target + mean_err` is the face's own arithmetic, not a second estimate: the
+    face defines achieved = k * realised_beta and reports mean_err = mean(achieved - target).
+
+    Absent face or absent horizon -> None (the page then says it has no number, never zero).
+    """
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict):
+        return None
+    row = next((h for h in (d.get("hits") or [])
+                if int(h.get("horizon") or 0) == int(horizon)), None)
+    if row is None:
+        return None
+    tiers = {}
+    for t in row.get("tiers") or []:
+        e = (t.get("by_estimator") or {}).get("expanding") or {}
+        if t.get("tier") is None or e.get("mean_err") is None:
+            continue
+        b = round(float(t["tier"]), 4)
+        tiers[b] = {"mean_err": float(e["mean_err"]),
+                    "delivered": float(t["tier"]) + float(e["mean_err"]),
+                    "hit_2pp": e.get("hit_2pp"), "n": e.get("n")}
+    if not tiers:
+        return None
+    bar = d.get("panel_last_bar") or d.get("evidence_cutoff")
+    # r2439: a section carries ONE date. This face is measured on the panel's last bar; when
+    # the ticket is written from another bar, the page says so instead of letting the reader
+    # assume the two numbers were struck on the same day.
+    return {"source": os.path.relpath(path, BASE).replace(os.sep, "/"),
+            "cutoff": d.get("evidence_cutoff"), "panel_last_bar": bar,
+            "horizon": int(row.get("horizon") or horizon),
+            "step": row.get("step"), "n_points": row.get("n_points"),
+            "effective_independent": row.get("effective_independent"),
+            "min_independent": d.get("min_independent"),
+            "estimator": "expanding", "verdict": d.get("verdict"),
+            "on_page_bar": (page_asof is not None
+                            and str(bar or "") == str(page_asof)),
+            "tiers": tiers}
 
 
 def ceo_page_face(asof, doc_dir=CEO_DIR):
@@ -329,7 +386,8 @@ def caveats_list():
     ]
 
 
-def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None, writer=None):
+def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None, writer=None,
+           delivery=None):
     # r1684: the page used to open with "今天的票" while every price on it was struck on the
     # decision bar -- the 11-06 page said 今天 over a 10-14 book, sixteen sessions stale and
     # four sessions past the rebalance that should have replaced it. A ticket is the one paper
@@ -396,6 +454,33 @@ def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None, writer
                   % (span["first"], span["last"], span["n_days"])]
     else:
         L += ["", "> 注：无面板，最坏窗口列不给数——不是「从没亏过」。"]
+    if delivery == "absent":
+        L += ["", "## 这一档历史上真正到手多少 β（票面是上限，不是承诺）", "",
+              "> 注：β 交付面（`results/etf_book_beta_estimator_hitrate.json`）不在盘上，"
+              "这一列不给数——不是「票面达标」。"]
+    elif isinstance(delivery, dict):
+        L += ["", "## 这一档历史上真正到手多少 β（票面是上限，不是承诺）", "",
+              "> 票上的 β 是**要**的风险，不是承诺：k 只降不升，书自己一年比一年像债。",
+              "> 下表在**同一批网格点、同一年前瞻窗**上把每档各买一次，量事后真正持有的 β——",
+              "> 读自 `%s`（cutoff **%s**，规则自己的估计器），不是本页现算。"
+              % (delivery["source"], delivery.get("cutoff") or "?"), ""]
+        if not delivery.get("on_page_bar"):
+            L += ["> 注意：那张面量在面板 **%s** 上，本页的价按 **%s** 算——两组数不是同一天量的。"
+                  % (delivery.get("panel_last_bar") or "?", dec or "?"), ""]
+        L += ["| 目标β | 一年窗实际交付 | 与目标之差 | ±2pp 命中率 |", "|---|---|---|---|"]
+        for r in menu:
+            dl = (delivery.get("tiers") or {}).get(round(float(r["beta"]), 4))
+            if not dl:
+                L.append("| %.2f | - | - | - |" % r["beta"])
+            else:
+                L.append("| %.2f | %.3f | %+.3f | %s |" % (
+                    r["beta"], dl["delivered"], dl["mean_err"],
+                    "-" if dl.get("hit_2pp") is None else "%.0f%%" % (dl["hit_2pp"] * 100.0)))
+        eff, need = delivery.get("effective_independent"), delivery.get("min_independent")
+        if eff is not None and need is not None and float(eff) < float(need):
+            L += ["", "> 这张表只有 **%.2f** 个独立前瞻窗（门槛 %.0f）——点估计这么来的，"
+                  "撑不起「谁更准」的定论；但它足以否掉「票面 β 就是会到手」（r2520/r2537）。"
+                  % (float(eff), float(need))]
     for r in menu:
         tk = r.get("ticket")
         L += ["", "## β=%.2f（k=%.3f）" % (r["beta"], r["k"] or 0.0), ""]
@@ -493,6 +578,7 @@ def run(nav=NAV, betas=BETAS):
     # the CEO page is produced upstream in the same chain leg-order, so today's twin exists
     # whenever both producers ran; a mismatch here is the reader seeing two books.
     recon = reconcile_page(menu, ceo_page_face(asof), dec_bar=dec_bar)
+    dlv = delivery_face(asof)
 
     caveats = caveats_list()
     payload = {"evidence_cutoff": asof,
@@ -501,6 +587,7 @@ def run(nav=NAV, betas=BETAS):
                "cost_bp_per_side": O.COST_BP, "betas": list(map(float, betas)),
                "menu": menu, "published_source": os.path.relpath(REGIME_JSON, BASE),
                "published_found": bool(pub), "ceo_page_recon": recon,
+               "delivery_face": dlv,
                "ticket_age": staleness,
                "writer": take or {"writer": mid, "owner": HOST, "took_over": False},
                "caveats": caveats}
@@ -514,7 +601,8 @@ def run(nav=NAV, betas=BETAS):
     md = os.path.join(DOC_DIR, "TICKET-MENU-%s.md" % asof)
     with open(md, "w", encoding="utf-8", newline="\n") as f:
         f.write(render(menu, asof, None if dec_bar is None else str(dec_bar.date()), nav,
-                       caveats, recon=recon, staleness=staleness, writer=take))
+                       caveats, recon=recon, staleness=staleness, writer=take,
+                       delivery=dlv if dlv else "absent"))
     with open(os.path.join(OUT_DIR, "latest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"evidence_cutoff": asof, "menu": os.path.relpath(js, BASE),
                    "page": os.path.relpath(md, BASE)}, f, ensure_ascii=False, indent=1)
@@ -544,7 +632,61 @@ def run(nav=NAV, betas=BETAS):
               % (recon["matched_beta"], ", ".join(recon.get("checked") or [])))
     else:
         print("  agree with CEO page: NO -- %s" % "; ".join(recon.get("diffs") or ["?"]))
+    if dlv:
+        print("beta delivery (H=%d, %s): %s" % (
+            dlv["horizon"], dlv["source"],
+            ", ".join("b%.2f->%.3f" % (b, v["delivered"])
+                      for b, v in sorted(dlv["tiers"].items()))))
+    else:
+        print("beta delivery: face absent -> the page says it has no number, not zero")
     print("wrote %s" % os.path.relpath(md, BASE))
+    return 0
+
+
+# -------------------------------------------------------------------------------- check
+def check(pointer=None, panel_bar=None):
+    """Cheap freshness gate: does the newest ticket sit on the bar the panel now prices?
+
+    r2539: this leg used to be a bare `run` in the chain table, so a round on a host that may
+    not write (the owner kept the pen) returned rc0 having written nothing and the leg read
+    green while the ticket aged -- r2536 measured that shape at eighteen days. A check that can
+    say STALE (rc2, the word the chain's refresh arm pays on) is what turns it into a self-heal
+    (r1850 family, r2475).
+
+    Only a host that may write says STALE. When the owner is alive and silent < the gate, `run`
+    is an honest no-op by design, and a STALE the refresh cannot fix is exactly the loop r1850
+    names. No face on disk, or a face that never recorded its bar -> STALE (nothing to read).
+    """
+    mid = machine_id()
+    if not writer_allowed(mid):
+        print("etf_book_beta_menu check: machine=%s may not write (owner %s keeps the pen) "
+              "-> CHECK OK (not this host's to rebuild)" % (mid, HOST))
+        return 0
+    ptr = pointer or os.path.join(OUT_DIR, "latest.json")
+    try:
+        with open(ptr, encoding="utf-8") as fh:
+            p = json.load(fh)
+        with open(os.path.join(BASE, p.get("menu") or ""), encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError, TypeError):
+        print("etf_book_beta_menu check: no readable menu face on disk -> CHECK STALE "
+              "(rebuild it)")
+        return 2
+    stored = doc.get("evidence_cutoff") if isinstance(doc, dict) else None
+    if not stored:
+        print("etf_book_beta_menu check: the face never recorded the bar it priced -> "
+              "CHECK STALE (rebuild it)")
+        return 2
+    from scripts import etf_book_forward as FW      # 0.05s, reads the panel tails only
+    cur = panel_bar or FW.panel_last_bar()
+    if not cur:
+        print("etf_book_beta_menu check: CHECK OK (panel bar not verifiable)")
+        return 0
+    if str(stored) != str(cur):
+        print("etf_book_beta_menu check: CHECK STALE -- the ticket priced %s, the live panel "
+              "is %s (rebuild it)" % (stored, cur))
+        return 2
+    print("etf_book_beta_menu check: CHECK OK (ticket on %s)" % stored)
     return 0
 
 
@@ -780,7 +922,78 @@ def selftest():
     chk("L39 a page that never published k_rule still compares on k_now",
         r_fb["k_field"] == "k_now" and r_fb["ok"])
 
-    total = 39
+    # L40-L45 (r2539). The page printed only the beta we ASKED for. r2537 measured what the
+    # book actually landed on and r2538 proved no estimator or permission policy closes the
+    # gap, so the ask and the landing belong on the same paper -- with the landing's own date,
+    # its own power reading, and "no number" (never zero) when the face is missing.
+    fid = os.path.join(OUT_DIR, "_selftest_hitrate.json")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    with open(fid, "w", encoding="utf-8") as f:
+        json.dump({"evidence_cutoff": "2026-12-04", "panel_last_bar": "2026-12-04",
+                   "min_independent": 10.0, "verdict": "FX",
+                   "hits": [{"horizon": 250, "step": 20, "n_points": 3,
+                             "effective_independent": 2.4,
+                             "tiers": [{"tier": 0.2, "by_estimator": {"expanding": {
+                                 "mean_err": -0.0643, "hit_2pp": 0.1176, "n": 3}}}]}]},
+                  f)
+    dl = delivery_face("2026-12-04", path=fid, horizon=250)
+    chk("L40 delivery: reads the measured landing, not the target",
+        dl is not None and abs(dl["tiers"][0.2]["delivered"] - 0.1357) < 5e-4
+        and abs(dl["tiers"][0.2]["mean_err"] + 0.0643) < 5e-4)
+    chk("L41 delivery: an absent face is None, never a zero gap",
+        delivery_face("2026-12-04", path=fid + ".nope", horizon=250) is None)
+    md_d = render(menu, "2026-12-04", "2026-12-04", 100_000.0, ["caveat-A"], delivery=dl)
+    chk("L42 page prints the delivered beta and its ±2pp rate",
+        "| 0.20 | 0.136 | -0.064 | 12% |" in md_d)
+    md_abs = render(menu, "2026-12-04", "2026-12-04", 100_000.0, ["caveat-A"],
+                    delivery="absent")
+    chk("L43 no face -> the page says it has no number, and prints no tier row",
+        "不给数" in md_abs and "| 0.20 | 0.1" not in md_abs)
+    chk("L44 the low power reading is named on the page",
+        "2.40" in md_d and "门槛 10" in md_d)
+    dl2 = delivery_face("2026-12-05", path=fid, horizon=250)
+    chk("L45 a face measured on another bar is disclosed as another day",
+        dl2 is not None and dl2["on_page_bar"] is False
+        and "不是同一天量的" in render(menu, "2026-12-05", "2026-12-05", 100_000.0,
+                                      ["caveat-A"], delivery=dl2))
+    try:
+        os.remove(fid)
+    except OSError:
+        pass
+
+    # L46-L48 (r2539). The chain carried this producer as a bare `run`, so a no-op round read
+    # green for eighteen days (r2536). The check says STALE -- the word the refresh pays on --
+    # on a moved panel and on a face that is not there, and stays quiet when the bar matches.
+    import contextlib as _cl
+    import io as _io
+    body = os.path.join(OUT_DIR, "_selftest_menu.json")
+    ptr = os.path.join(OUT_DIR, "_selftest_latest.json")
+    with open(body, "w", encoding="utf-8") as f:
+        json.dump({"evidence_cutoff": "2026-12-04"}, f)
+    with open(ptr, "w", encoding="utf-8") as f:
+        json.dump({"menu": os.path.relpath(body, BASE)}, f)
+
+    def _quiet(fn, *a, **kw):
+        buf = _io.StringIO()
+        with _cl.redirect_stdout(buf):
+            rc = fn(*a, **kw)
+        return rc, buf.getvalue()
+
+    rc_moved, out_moved = _quiet(check, ptr, "2026-12-05")
+    rc_same, out_same = _quiet(check, ptr, "2026-12-04")
+    rc_none, out_none = _quiet(check, ptr + ".nope", "2026-12-04")
+    chk("L46 check: a moved panel is STALE (rc2) in the chain's own word",
+        rc_moved == 2 and "STALE" in out_moved and "2026-12-05" in out_moved)
+    chk("L47 check: the face on the live bar is OK", rc_same == 0 and "CHECK OK" in out_same)
+    chk("L48 check: no face on disk is STALE, not green",
+        rc_none == 2 and "STALE" in out_none)
+    for p in (body, ptr):
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+
+    total = 48
     if fails:
         print("etf_book_beta_menu selftest FAIL %d/%d: %s" % (len(fails), total, ", ".join(fails)))
         return 1
@@ -792,6 +1005,8 @@ def main(argv):
     args = argv[1:]
     if "--selftest" in args:
         return selftest()
+    if "check" in args:
+        return check()
     nav = NAV
     for a in args:
         if a.startswith("--nav="):
