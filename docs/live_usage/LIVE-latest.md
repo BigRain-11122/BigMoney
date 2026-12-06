@@ -1,6 +1,6 @@
 # CEO 实盘使用一页纸 · 2026-12-06
 
-> 自动生成 2026-12-06T19:02:26 · T-105 v2.1 · 纯聚合面（零新判据）· [版本台账](../../research/DECISION_CHAIN_LEDGER.md)
+> 自动生成 2026-12-06T19:18:16 · T-105 v2.1 · 纯聚合面（零新判据）· [版本台账](../../research/DECISION_CHAIN_LEDGER.md)
 
 ## ⓪ 本页新鲜度（先读这个）
 
@@ -354,7 +354,7 @@
   - **诚实的一半**：把每一年单独剔掉重测（共 7 年），边缘（夏普多 0.10）仍站得住的有 5 年，**2021、2025** 那两年掺了几乎白搭 —— 这个超额不是每年都发钱
   - 那本 A 股书单独拿是什么样：年化 17.58%、夏普 0.671、回撤 **-29.12%** —— 单拿是过山车，它在这本书里的作用是「不同时亏」，不是「更赚」
   - 读数窗口：2020-11-03~2026-10-14 共 73 期（20 日持有期·残差面板 2026-12-04、ETF 面板 2026-12-04）；最后一期 20 日窗到 11-11 收口，下一个格点 12-09 才收口、超出面板，所以序列停在 10-14 不是断档
-  - 面自带偏差（照抄不算自己的话）：both panels are the currently listed universe (delisted/cured names absent) and the two books are scored on different calendars only approximately aligned by the 20-day grid; read the verdict as conditional
+  - 面自带的偏差（原句在面里，这里按它说的事翻译）：两边的票池都是**今天还挂牌**的标的（退市/已治愈的名字不在里面）；两本书各按自己的日历记，只按 20 日格子近似对齐 —— 判词要按这两点打折读
   - 出处：`results/book_mix_resid_etf.json`｜cutoff 2026-10-14｜generated 2026-12-06T17:52:54+08:00
 
 ## ⑩ 这个月转债那半边该不该在仓里（纯读出）
