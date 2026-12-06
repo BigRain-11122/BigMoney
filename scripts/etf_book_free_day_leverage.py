@@ -384,8 +384,46 @@ def selftest():
                                         "free_day_pp": 1.1e-4})
         == "FREE_DAY_NOT_MEASURABLE")
 
+    chk("L-F1 a face priced on an older bar than the card calls itself stale",
+        freshness_rc({"evidence_cutoff": "2026-12-03"}, "2026-12-04") == 3)
+    chk("L-F2 a face priced on the card's own bar does not",
+        freshness_rc({"evidence_cutoff": "2026-12-04"}, "2026-12-04") == 0)
+    chk("L-F3 a missing reference is unmeasurable, not stale and not fresh",
+        freshness_rc({"evidence_cutoff": "2026-12-04"}, None) == 0
+        and freshness_rc({}, "2026-12-04") == 0)
     print(f"selftest {ok[1]}/{ok[0]} PASS", flush=True)
     return 0 if ok[0] == ok[1] else 1
+
+
+PROD_CARD = os.path.join("results", "etf_book_production", "latest.json")
+
+
+def reference_cutoff():
+    """The bar the published production card was priced on -- a face one leg upstream.
+
+    Deliberately not the panel itself: `prep_panel()` costs ~56s here (1,719 per-symbol
+    reads), and a check that costs as much as a run is not a question this chain can
+    afford on every round (r1935). The card's leg runs before this one and pays that read
+    itself, so a stale reference gets repaired upstream (r1651 writer-before-reader).
+    """
+    try:
+        d = json.load(io.open(PROD_CARD, encoding="utf-8"))
+    except Exception:
+        return None
+    cut = d.get("evidence_cutoff")
+    return str(cut) if cut else None
+
+
+def freshness_rc(face, reference):
+    """3 when this face was priced on an older bar than the card, 0 otherwise.
+
+    Three answers, not two (r2219): a missing reference is not "fresh" and not "stale" --
+    it is unmeasurable, and the caller must say so instead of wearing a green or a red.
+    """
+    cut = (face or {}).get("evidence_cutoff")
+    if reference is None or not cut:
+        return 0
+    return 3 if str(cut) < str(reference) else 0
 
 
 def check():
@@ -433,6 +471,14 @@ def check():
     if prob:
         print("CHECK FAILED: " + "; ".join(prob), flush=True)
         return 1
+    ref = reference_cutoff()
+    if ref is None:
+        print("freshness unjudged -- the production card is missing, so nothing here can "
+              "say which bar this face should have been priced on", flush=True)
+    elif freshness_rc(face, ref) != 0:
+        print("STALE face cutoff %s behind the production card's bar %s -- rerun `run`"
+              % (face.get("evidence_cutoff"), ref), flush=True)
+        return 3
     v = face["verdict"]
     print(f"CHECK_OK verdict={v['verdict']} ratio={v['ratio']} "
           f"selection={v['selection_pp']:+.2f}pp leverage={v['leverage_pp']:+.2f}pp "

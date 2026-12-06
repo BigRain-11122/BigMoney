@@ -3505,6 +3505,30 @@ LEGS = [
     ("etf_book_ahead_day_weight",
      ["python", "scripts/etf_book_ahead_day_weight.py", "check"],
      ["python", "scripts/etf_book_ahead_day_weight.py", "run"]),
+    # r2521: five faces written in r2515-r2520 had no leg, so nothing on this chain could
+    # ever re-derive them -- the r1282 orphan class (a face that publishes and is read by
+    # nobody's round). Wiring them closes that family. Three of the five (lag_yearbook /
+    # benchmark_caliber / free_day_leverage) only got a freshness arm THIS round: they had
+    # promised "STALE when the panel moves" in their own docstrings while the check compared
+    # nothing but internal arithmetic, so a new bar froze them silently at 2026-12-04. They
+    # now read the production card's cutoff (one JSON, ~0s) instead of rebuilding the
+    # 1,719-file panel (56s measured) -- the card's own leg runs earlier and pays that read,
+    # so a stale reference is repaired upstream (r1651 writer-before-reader).
+    ("etf_book_lag_yearbook",
+     ["python", "scripts/etf_book_lag_yearbook.py", "check"],
+     ["python", "scripts/etf_book_lag_yearbook.py", "run"]),
+    ("etf_book_benchmark_caliber",
+     ["python", "scripts/etf_book_benchmark_caliber.py", "check"],
+     ["python", "scripts/etf_book_benchmark_caliber.py", "run"]),
+    ("etf_book_free_day_leverage",
+     ["python", "scripts/etf_book_free_day_leverage.py", "check"],
+     ["python", "scripts/etf_book_free_day_leverage.py", "run"]),
+    ("astock_resid_veto_size_split",
+     ["python", "scripts/astock_resid_veto_size_split.py", "check"],
+     ["python", "scripts/astock_resid_veto_size_split.py", "run"]),
+    ("astock_resid_veto_size_dense",
+     ["python", "scripts/astock_resid_veto_size_dense.py", "check"],
+     ["python", "scripts/astock_resid_veto_size_dense.py", "run"]),
 ]
 
 
