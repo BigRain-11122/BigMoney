@@ -290,7 +290,18 @@ def check(noise_path=None, veto_path=None):
     # of a definition (E238, the denominator contains the numerator).
     mine_n = (mine.get("a_arithmetic") or {}).get("eligible_scored")
     up_n = (up.get("current") or {}).get("eligible")
+    status = (up.get("current") or {}).get("status")
     if mine_n is not None and up_n is not None and int(mine_n) != int(up_n):
+        # r2536: a mismatch on a bar the upstream itself calls unsettled is a
+        # RACE, not a contradiction -- names keep arriving while the bar is
+        # written, so whichever of us read first scored fewer.  Calling that
+        # rc1 makes a red no one can repair (r2475: a check that never says
+        # STALE can never be healed by the chain); the honest word is STALE.
+        if status and status != "ok":
+            return 3, ("STALE: on %s I scored %d eligible names, the veto face "
+                       "scored %d, and the upstream says %s -- one of us read "
+                       "the bar while it was still being written; re-read when "
+                       "it settles" % (my_cut, int(mine_n), int(up_n), status))
         return 1, ("CHECK FAILED: on %s I scored %d eligible names but the veto "
                    "face scored %d -- same bar, two counts (rebuilding would "
                    "hide it)" % (my_cut, int(mine_n), int(up_n)))
@@ -398,6 +409,18 @@ def selftest() -> int:
                       _write(d, "u6.json", _up("2026-12-04", 10, status="unsettled_panel")))
         leg("an unsettled upstream still reads OK but says so in the words",
             rc == 0 and "unsettled_panel" in w)
+        # r2536: a count gap on a bar the upstream calls unsettled is a race with
+        # a moving bar, not a contradiction -- and it must be STALE, not a red
+        # the chain can never clear (r2475).
+        rc, w = check(_write(d, "m7.json", _mine("2026-12-04", 5001)),
+                      _write(d, "u7.json", _up("2026-12-04", 4959,
+                                               status="unsettled_panel")))
+        leg("a count gap on a still-written bar says STALE, not FAILED",
+            rc == 3 and w.startswith("STALE") and "unsettled_panel" in w)
+        rc, w = check(_write(d, "m8.json", _mine("2026-12-04", 5001)),
+                      _write(d, "u8.json", _up("2026-12-04", 4959)))
+        leg("the same gap on a settled bar is still a FAILED check",
+            rc == 1 and "CHECK FAILED" in w)
 
     passed = sum(1 for _, ok in legs if ok)
     for name, ok in legs:
