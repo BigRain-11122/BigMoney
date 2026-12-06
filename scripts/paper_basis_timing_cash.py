@@ -436,6 +436,23 @@ def render(face):
 # --------------------------------------------------------------------------- check
 
 
+def drift_verdict(problems):
+    """'STALE' when the face's own pricing day moved, 'CHECK FAILED' otherwise. (r2522)
+
+    r1850 pays a writer only when the probe says STALE. On 2026-12-06 both basis-timing
+    faces sat at cutoff 2026-12-02 while the panel was on 2026-12-04: every published
+    number had moved with the bar, so the check said CHECK FAILED (rc1) -- words the chain
+    never pays -- and 71 lines of real drift read like a broken face. A moved cutoff is one
+    input with a new value; everything under it is expected to differ. Same cutoff with a
+    different number is still CHECK FAILED (r1934 family).
+    """
+    cut_moved = any(p.startswith("cutoff ") for p in problems)
+    stale = [p for p in problems if "cutoff" in p or "missing" in p]
+    if cut_moved or (stale and len(stale) == len(problems)):
+        return "STALE", cut_moved
+    return "CHECK FAILED", cut_moved
+
+
 def check():
     if not os.path.exists(FACE):
         print("STALE: face missing (%s) -- run first" % FACE)
@@ -483,7 +500,11 @@ def check():
         problems.append("page unreadable: %s" % exc)
     stale = [p for p in problems if "cutoff" in p or "missing" in p]
     if problems:
-        verdict = "STALE" if stale and len(stale) == len(problems) else "CHECK FAILED"
+        verdict, _cut_moved = drift_verdict(problems)
+        if _cut_moved:
+            print("STALE: the panel moved past this face's pricing day -- %d field(s) move "
+                  "with the bar; a re-derive is the repair, the numbers are not a defect"
+                  % len(problems))
         print("%s: %d problem(s)\n  - %s" % (verdict, len(problems), "\n  - ".join(problems)))
         return 3 if verdict == "STALE" else 1
     print("OK: %d products, cutoff %s, verdict %s"

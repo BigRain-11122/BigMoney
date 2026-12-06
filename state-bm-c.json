@@ -1,14 +1,14 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "当前活": "把「三个面嘴上说会喊 STALE、实际从不喊」这件事修掉，并把 r2515-r2520 的五个面接进 S6 链",
-    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\r2521-face-freshness.md + Tools\\s6_chain_bmc.py（476→481 腿，五腿实测 3.9s 全 CHECK_OK）",
-    "下个里程碑": "(a) 链 409→481：跑完整链确认新腿在全链顺序里也绿 (b) 同法体检「docstring 承诺新鲜度但 check 只查缺件」的其余面（≤48h）"
+    "下个里程碑": "(a) S6 全链再跑一遍确认 481 里 8 条红只剩 2 条真红（≤48h）(b) moneyflow 车道的替代供给面：把 sina_mf 也纳入 lane_source_truth 的车道表并判一次（≤48h）",
+    "当前活": "把两条「怎么修都修不好」的面治好了：书页探针的写手门与两条 basis 面的判词口径",
+    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\r2522-chain-heals-its-own-reds.md + docs\\live_book\\LIVE-BOOK-20261204.json（68/68 输入全新鲜）+ results\\basis_timing_control.json / results\\paper_basis_timing_cash.json（cutoff 2026-12-04，两 check 绿）"
   },
   "active_lane": "S6 chain plumbing (freshness arms + orphan legs)",
-  "activity": "r2521: three faces published in r2515-r2520 promised in their own docstrings that they call themselves STALE when the panel moves on -- lag_yearbook literally wrote 'printing STALE (never CHECK FAILED) when the only mover is the served panel's cutoff', and none of the three had that arm: each check compared only its own arithmetic, so a new bar would have left all three frozen at 2026-12-04 while every leg printed CHECK_OK. Added reference_cutoff()/freshness_rc() reading the production card's cutoff (one JSON vs the 1,719-file panel rebuild measured at 56s today) + 3 selftest legs each (L-F1..L-F3) + an end-to-end proof that copies the face, moves its cutoff to 2026-11-01 and calls the real check() (rc3 + the word STALE, 3/3). Then wired five faces into the S6 chain: 476 -> 481 legs, each a check+writer pair, all five run green in 3.9s total.",
-  "activity_now": "three faces published in r2515-r2520 promised in their own docstrings that they call themselves STALE when the panel moves on -- lag_yearbook literally wrote 'printing STALE (never CHECK FAILED) when the only mover is the served panel's cutoff', and none of the three had that arm: each check compared only its own arithmetic, so a new bar would have left all three frozen at 2026-12-04 while every l",
-  "activity_now_round": 2521,
+  "activity": "r2522: two faces that had been red for weeks were red for a reason no repair could reach. (1) the book page probe's writer half called `run`, and `run` returns 0 without writing whenever the pricing day already has its page -- so the probe paid 40s every trip and the page stayed older than 29 of the 68 faces it quotes. The writer now picks its own mode from the drift (STALE -> `rebuild` in place, missing -> `run`, pure `writer_command()` + 3 selftest legs, 14/14); real run 49s -> 68/68 fresh, rc3 -> rc0. (2) basis_timing_control / paper_basis_timing_cash priced on 2026-12-02 while the panel was on 2026-12-04, and printed 27 / 71 moved fields as CHECK FAILED (rc1) -- words r1850 never pays -- so both froze. A moved cutoff is now STALE (everything under it is expected to differ); same-cutoff-different-number stays CHECK FAILED. Re-derived: 2s / 4s, both cutoff 2026-12-04, checks green. Chain finished 481/481 COMPLETE_WITH_RED; two honest reds left: moneyflow lane EGRESS_LEVEL_BLOCK (panel 11-20 vs 12-04, no local retry pays) and update_fundamental sina read timeout.",
+  "activity_now": "r2522: two faces that had been red for weeks were red for a reason no repair could reach. (1) the book page probe's writer half called `run`, and `run` returns 0 without writing whenever the pricing day already has its page -- so the probe paid 40s every trip and the page stayed older than 29 of the 68 faces it quotes. The writer now picks its own mode from the drift (STALE -> `rebuild` in place, missing -> `run`, pure `writer_command()` + 3 selftest legs, 14/14); real run 49s -> 68/68 fresh, rc",
+  "activity_now_round": 2522,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -46,12 +46,22 @@
   "artifacts": {
     "chain": "Tools/s6_chain_bmc.py",
     "faces": [
-      "scripts/etf_book_lag_yearbook.py",
-      "scripts/etf_book_benchmark_caliber.py",
-      "scripts/etf_book_free_day_leverage.py"
+      "Tools/probe_book_page_inputs.py",
+      "scripts/basis_timing_control.py",
+      "scripts/paper_basis_timing_cash.py",
+      "docs/live_book/LIVE-BOOK-20261204.json",
+      "results/basis_timing_control.json",
+      "results/paper_basis_timing_cash.json"
     ],
-    "qa": "qa/r2521-face-freshness.md"
+    "qa": "qa/r2522-chain-heals-its-own-reds.md"
   },
+  "artifacts_r2515": {
+    "face": "results/etf_book_cost_ruler_gap.json",
+    "gates": "selftest 7/7 rc0; run rc0 (L1-L6 all true); check rc0",
+    "research": "research/ETF_BOOK_COST_RULER_GAP.md",
+    "script": "scripts/etf_book_cost_ruler_gap.py"
+  },
+  "artifacts_r2518": "scripts/etf_book_free_day_leverage.py · results/etf_book_free_day_leverage.json · research/ETF_BOOK_FREE_DAY_LEVERAGE.md",
   "attrition": "scan r2517: CLEAN (4 ledger files, 3 historical shrinks healed) -> results/_attrition_guard_scan.json",
   "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
   "batch": "none (chain 2209 owns the shared tree; new-file-only round)",
@@ -94,6 +104,7 @@
   "carrier_debt_r2212": "待共享面回落补：①smoke_test.py 两腿（selftest+check）；②Tools/s6_chain_bmc.py 一条腿（漂移文案须含 STALE）；③CODELY.md 一条（判例=「批量贴上日期的面不是可定日的面」）；④knowledge/METHODOLOGY_ASSETS.md 资产卡",
   "carrier_debt_r2213": "paid: r2212's uncommitted face (source_dating) is now committed, chained and smoking; the verdict contradiction it shipped is repaired. still owed: METHODOLOGY card for 'a batch stamp is not a date' (blocked -- knowledge/METHODOLOGY_ASSETS.md L18125 holds 0x08 and treasure_guard prescan hard-rejects the file, rc3); CODELY.md card; full smoke; the board's 3 ticket legs with no NAV row (159655/513650/513500) are a coverage question, not a dating one.",
   "carrier_debt_r2450": "待共享面回落补：①smoke_test.py 一条腿（divlowvol_live_track selftest 已被家族腿覆盖？需确认并补 check 腿）；②「进度句进入逐字节核心」同族面扫一遍（本面已治）；③链片 r2444 收口后复跑该腿（在飞不可动）",
+  "carrier_debt_r2515": "etf_book_cost_ruler_gap has no S6 chain leg and no smoke leg (both shared faces, contention rc=3); wire after etf_book_entry_lag. Also owed: no cost-axis re-run (5/10/20bp) -- the face converts, it does not re-price.",
   "cash_yardstick_r2157_debt_paid": "bench_census_arm_contradiction was an r1282 orphan (no chain leg, no smoke leg) and had already gone STALE; now a check/run leg at position 390",
   "chain": "resume round 2503 slice: 14 legs rc0 in 268s (20-leg/240s cap honoured by the runner's own budget) -> chain 404 -> 418 of 481; remaining=58, verdict IN_FLIGHT; five faces wired this round (--only 5/5 rc0 in 3.9s) are at the table tail and not yet reached by resume",
   "chain_contract_word_audit": {
@@ -122,6 +133,14 @@
     },
     "started": "2026-12-03T07:43",
     "stopped": "2026-12-03T08:13 (round budget; killed at a leg boundary, 0 nonzero)"
+  },
+  "chain_state": {
+    "done": 385,
+    "remaining": 86,
+    "round": 2503,
+    "slice": "24 legs rc0 355s",
+    "total": 476,
+    "verdict": "IN_FLIGHT"
   },
   "chain_verdict": "点名单腿 6/6 rc0（liquidity_select_write 含 +refresh 55.1s、liquidity_era_write、data_lane x2、etf_book_ceo_page、etf_book_day_delta 含 +refresh）+ 全量冒烟 794/794；未跑完整 392 腿链",
   "chain_writer_audit": {
@@ -285,6 +304,19 @@
     "verdict": "CLEAN",
     "why": "fewer than two codely hosts alive"
   },
+  "contention_r2515": {
+    "evidence": "results/_repo_write_contention.bm-c.json",
+    "peer_pids": [
+      16872,
+      13608,
+      34980
+    ],
+    "peer_writes": 0,
+    "policy": "new files only; S6 chain / smoke / shared faces untouched",
+    "probe": "Tools/repo_write_contention.py --lookback-min 45",
+    "rc": 3,
+    "verdict": "CONTENTION"
+  },
   "contract_c2_cost_stamp": null,
   "control_scan": "S0.5: fleet/orders 115 stems vs heartbeat orders_ack 256 (normalised) -> unacked 0; group decisions.md RAW-BYTE sha256 79e3083b unchanged (PS '>' redirect gives 4F8308BA = r1911; python subprocess bytes == watermark); saturated engine rc0 idle; inbox empty",
   "cores": 32,
@@ -296,6 +328,7 @@
   "cpus": 32,
   "cur_task": "r2515: cost ruler gap (ticket 10bp vs real 19.74bp/side on the production cell)",
   "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
+  "current_activity": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
   "current_round_note": "converts the free-bar penalty into a per-side fee so the whole 5/10/20bp cost grid can be read on the ruler the book actually pays; no published face touched",
   "current_task": "r2515: cost ruler gap (ticket 10bp vs real 19.74bp/side on the production cell)",
   "current_task_at": "2026-11-27T09:24:38+08:00",
@@ -318,6 +351,25 @@
       "bytes": 119454,
       "match": true,
       "sha16": "d4b7304f0461a158"
+    }
+  },
+  "d19_r2515": {
+    "action": "watermark advanced on orders only; zero execution action",
+    "decisions": {
+      "bytes": 250586,
+      "match": true,
+      "sha16": "79e3083b85c130b8"
+    },
+    "fleet_orders": {
+      "acks": 380,
+      "files": 119,
+      "unacked": 0
+    },
+    "orders": {
+      "bytes": 121003,
+      "match": false,
+      "note": "new rows are the bm-c 2026-12-03 game-cleanup receipts (already executed); zero rows name BigMoney/quant",
+      "sha16": "fc2d85b3851cbb7e"
     }
   },
   "d19_watermark_guard": {
@@ -581,6 +633,21 @@
   "method_card": "E-r2055 carryability: a refused-to-price road still has a measurable ceiling; print the fee above which it loses, never a fee you do not have",
   "methodology_card_lock_r2068": "新方法=读者与写者必须共享同一张词表（同一份事实两个拼写：一行永久红 / 一个空转标签看起来像断供）；knowledge/METHODOLOGY_ASSETS.md 是共享面，竞争窗内不改，锁存待无竞争轮",
   "mistake": "`python -m smoke_test --list` is not a supported flag -- it started a SECOND full suite (pid 45308), killed on discovery; to check which legs the suite runs, grep the output file, never probe with an undocumented flag",
+  "moneyflow_source": {
+    "gap_11_21_to_12_04_backfillable": false,
+    "gap_probe": "results/moneyflow_history_probe.json (r2508: 3 reachable shapes of the only reachable report return a single date; 4 plausible per-symbol-series report names do not exist)",
+    "gap_sessions": 9,
+    "new_source": "datacenter-web.eastmoney.com/RPT_DMSK_TS_STOCKNEW",
+    "parallel_first_day": "2026-12-04",
+    "parallel_panel": "data/moneyflow_dc/per",
+    "parallel_symbols": 5209,
+    "primary_panel_cutoff": "2026-11-20",
+    "primary_untouched": true,
+    "sina_corr": 0.4061,
+    "sina_sign_agree": 0.5802,
+    "sina_substitutable": false,
+    "splice_map": "results/moneyflow_splice_map.json (CONTINUITY_NOT_ASSUMABLE)"
+  },
   "new_files_only_round": false,
   "next": "r2455: the weekday-overnight face was an orphan AND its evidence_cutoff read one weekday bucket (Tue sessions) instead of the panel it walked, so it under-reported coverage by up to 4 sessions. Now wired as a chain leg with a three-way freshness answer (ok/landing/STALE). Next: prereg the top-200 turnover tier under its own id (t=-2.90, net +3.73pp -- candidate, not GO).",
   "next_action": "the audit proves the board file cannot date its own rows; next is to make the premium face take its denominator only from a source that prints a date (sina fu_ field 7), and to print 'cross-date, no money' for rows whose dated source is not the session - the rule r2211 already applies to one leg, generalised to the whole board",
@@ -903,6 +970,12 @@
     "report": "results/_orphan_face_probe.bm-c.json"
   },
   "orphan_faces": 0,
+  "orphan_faces_r2515": {
+    "orphans": 0,
+    "py_faces": 3,
+    "resident_servers": 1
+  },
+  "orphan_faces_r2518": "py_faces=4 orphans=0 resident_servers=0",
   "orphan_note": "orphan face probe: py_faces 8, orphans 0",
   "orphan_probe_r2055": "orphans=0 (py_faces=6, resident_servers=0) 零杀",
   "orphan_python_faces_r2412": 0,
@@ -2079,11 +2152,52 @@
     "product": "a leg name is a primary key: the second lane_roster_disk_audit (r2441 pre-page copy) could never run under the resumable runner while its position still counted toward 473/473",
     "ts": "2026-12-06T04:2x+08:00"
   },
+  "round_2520": {
+    "artifacts": [
+      "scripts/astock_resid_veto_size_dense.py",
+      "results/astock_resid_veto_size_dense.json",
+      "research/ASTOCK_RESID_VETO_SIZE_DENSE.md"
+    ],
+    "cutoff": "2026-12-04",
+    "face": "astock_resid_veto_size_dense",
+    "selftest": "15/15",
+    "table": {
+      "10": {
+        "mean_pp": 0.2508,
+        "naive_t": 2.91,
+        "nw_t": 2.47,
+        "periods": 146,
+        "pmin_t": 2.01
+      },
+      "15": {
+        "mean_pp": 0.1929,
+        "naive_t": 1.95,
+        "nw_t": 1.81,
+        "periods": 98,
+        "pmin_t": 1.95
+      },
+      "20": {
+        "mean_pp": 0.2167,
+        "naive_t": 2.2,
+        "nw_t": 2.2,
+        "periods": 73,
+        "pmin_t": 2.2
+      },
+      "5": {
+        "mean_pp": 0.2399,
+        "naive_t": 4.09,
+        "nw_t": 2.55,
+        "periods": 292,
+        "pmin_t": 1.5
+      }
+    },
+    "verdict": "PHASE_LUCK"
+  },
   "round_closed_at": "2026-11-30T17:52:00+08:00",
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2521,
+  "round_no": 2522,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -2682,6 +2796,10 @@
   "round_t2496_note": "PRODUCT (product-first law; watermark red=false / lane=healthy; orphans=0; contention rc=3 CONTENTION -> new-file faces only, no shared-face edits, S6 chain not re-run). New face scripts/daily_twin_agreement_census.py + results/daily_twin_agreement_census.json + research/DAILY-TWIN-AGREEMENT.md answers the one thing r2490/r2491 never measured about the 48 bare/prefixed twins: do the two files agree where they overlap? Measured: 48/48 AGREE_OVERLAP (close+volume+amount, rel tol 1e-9), 0/48 differ on the last bar, prefixed superset of bare 48/48, prefixed adds 38,139 bars total (median 1,678 vs 2,248), 37/48 bare faces start later. Verdict: the three repo dedupe rules (panel_gate.serving_file prefers bare / etf_composite_pf._dedupe prefers prefixed / live.paper.load_core keeps bare only) are numerically equivalent on the overlap -- the winner choice only moves the sample start (median ~2.3y). Two suspicions closed by measurement: the production note 'prefixed carries the live tail' would have made the in-service staleness anchor read a stale face for 48/48 members, but 0/48 tails differ; and serving_file has zero consumers outside panel_gate itself (:107/:142), so bare-first feeds last_bars only, never a series -- truncation is a latent read-path hazard, not a live data defect.",
   "round_t2496_verify": "selftest 18/18 PASS (negative controls: divergent close -> DISAGREE with the date named; no shared date -> NO_OVERLAP; missing file raises instead of counting as agreement; 1e-12 is noise -> AGREE; 1e-3 must be a difference); run rc0 (panel 1725 files / 1724 live stems / 1676 instruments / 48 twins / frozen 510880_t73); check rc0 (OK counts={AGREE_OVERLAP: 48}). Drift diagnosis on the neighbouring face: results/_r2496bmc_shape_drift.py shows new_files=2, gone=0, moved=0 -- the rc4 is tree growth only.",
   "round_t2502_note": "r2502: S6 chain 171->195/474 (+24 legs; 23 rc=0, etf_book_atlas_family rc=2 after 824.8s slow-leg); moneyflow lane SOURCE_DOWN (EM rank RemoteDisconnected, panel tail 2026-11-20 vs expected 2026-12-04); sina_mf gapless no-op; smoke 837/837 (adopted 00:25:31); orphans=1 (pid 35792 parent dead, 0 cpu -- reported not killed); contention rc0 CLEAN; resident_red=2 (lane_source_truth + atlas_family)",
+  "round_t2512_note": "derisk_rule instrument: the unde-risked control reads top2_share 0.6900..0.9191 across five decision phases (spread 22.91pp vs line 0.70) -> the gate moves across its own line for the same book; 3 of 4 rules unresolvable, dd_brake resolvably above. answer NO_RULE_CLEARS_BOTH.",
+  "round_t2518_next": "把 etf_book_free_day_leverage 接进 S6 链（本轮 rc3 保守未接）；链 409/476 待补 67 腿；下一片可做「杠杆项与换手同向还是反向」的符号检验（本轮只报 corr 与两半合计）。",
+  "round_t2518_note": "免费日拆账：book_base 0.363pp 全在选股项（+0.332pp）·book_vt08 1.028pp = 选股 +0.764 + 杠杆 +0.249（杠杆项占 24.2%）→ FREE_DAY_SCALES_WITH_LEVERAGE。关键：平均杠杆 0.697 本该把选股项压到 0.231pp，实测 0.764pp（3.30x 直觉 / 2.30x 无杠杆那本），因为 corr(旧杠杆, 新书减旧书)=+0.265——规则把仓位压得最轻的那一半决策点合计 -1.077pp，最重的一半 +1.395pp。",
+  "round_t2518_verify": "selftest 12/12 PASS · run rc0（cutoff 2026-12-04·池 1545·修复假跳 169 格·84 决策点）· check CHECK_OK verdict=FREE_DAY_SCALES_WITH_LEVERAGE ratio=2.8346 · 重建误差 2.0e-15",
   "round_ts": "2026-12-06T13:2x+08:00",
   "rounds": 2490,
   "rounds_done": 2512,
@@ -3154,6 +3272,8 @@
   "竞争_r2212": "CLEAN (repo_write_contention --lookback-min 45: fewer than two codely hosts alive)",
   "竞争_r2217": "rc=0 CLEAN (results/_repo_write_contention.bm-c.json: fewer than two codely hosts alive; this host pid=23352 from 2026-11-28T14:45:03) -> shared faces writable",
   "竞争_r2424": "repo_write_contention CLEAN rc0 (single codely host pid=101212)",
+  "竞争_r2512": "rc0 PEER_IDLE_ALIVE（三 interactive 宿主全 idle、本轮窗内 repo 写 0）",
+  "竞争_r2518": "rc=3 CONTENTION（4 hosts 存活·12 张共享面先于本轮被对端写过·窗内可归因写 0）→ r1907 只落新增文件面，S6 链未跑",
   "自捕_r2043": "两枚本窗自捕：①心跳自己的格式是 indent=1，state-bm-c.json 是 indent=2——用心跳用 state 的缩进写回，918 行全变而轮照常'成功'，只有 git diff --numstat 看得见；整档 diff 正是对端并发字段被埋掉的地方。②手写一个 GPU 键（vram_free_gb=11.1）会让其余 19 个 GPU 键停在上一轮的探针上，pre-commit 爪抓到 409.6 MiB 差；正法是走 Tools/gpu_face.py apply（r1909：只报不修正是残渣），apply 后 audit findings=[] 33 键一致。另有一枚方法的：自检腿数原本硬编码 15（实际断言 35 条），改成动态计数——腿数报小了也是假读数。",
   "自捕_r2044": "三枚本窗自捕，全部由本面自己的守卫抓出：①负控第 3 腿我先写成「佣金差 = 0.1×(n−1)²/n」，跑的瞬间红在 0.32bp vs 实得 0.20bp——错的不是面，是我的公式：佣金和滑点/carry 一样乘 (n−k)/n 权重，正解是 0.1bp × (n−1)/2 = 0.1×wait_days（面里印的 0.20/1.90bp 本来就是对的）。教训：一条控制腿红在「你算对了的那个数」上时，先改公式再改面。②check() 依赖模块全局 _LAST[\"payload\"] 而 build 从未写入它——首个 --check 会直接崩；补上写入后 check 才成为真正的复算面。③verbose=False 会把模块级 log() 永久替换成哑函数——一次 check 之后所有 run 都静默（面不报错、也不出声，看起来健康）；改成 _QUIET 标志并在 build 每个出口复原。",
   "自捕_r2090": "两枚本窗自捕，都由自己的守卫抓到：①**一个不校验 argv 的记账工具会把 `--check` 当成一张待收令**——`Tools/orders_ack_append.py` 只把 argv[1] 当令号，我按惯例传 `--check` 想「核对」，它却把 `--check` 与随后的 `--help` 当成两条真令 append 进 state(273→275) 与心跳(331→333) 两面。发现靠计数自己涨了 2；正法=先核清该工具的 argv 约定（头注写了 `<O-file-name>`，无 flag），再用 python 精确剔除两条伪 ack 并断言回 273/331——**判据是计数回到 r2069 的实测值，不是「我看它删了」**。②剔除时又踩第二枚：我按 state 的 indent=2 顺手写回心跳，`git diff --numstat` 立刻给出 953/953（r2043 同族：心跳 indent=1、state indent=1 但**两者都带 CRLF 且 state 结尾多一个 CRLF**）——整档 diff 会把对端并发字段一起埋掉。正法=先用「load→dump→比对原字节」自证往返恒等再落盘，两面各一次断言。两枚合起来是一条：**工程动作的对象若不是自己写的，先问它认什么格式/参数，再问字节能不能原样回来**。",
@@ -3229,6 +3349,8 @@
   "记账_r2424": "chain legs 40+60+60(max-legs top-N, duplicate re-run) + resume 9 new legs rc0; ceo_live_usage regen+check OK; daily_report; dashboard stale-takeover derive; attrition CLEAN",
   "记账_r2434": "S0 fetch behind=0/ahead=0; contention rc0 PEER_IDLE_ALIVE (peer pid 73080 idle, 0 repo writers); orphan=1 (Tools/selfmedia/mv_loop.py pid 13068, other lane, report-only); ceo_live_usage regen 8s OK",
   "记账_r2437": "orphans=2 (report only); contention rc0 CLEAN single host; push recovered 4 stranded commits + this one (9ac8e32973..4e864062f6, 0 behind/0 ahead); chain slice round 2437 done=101/454",
+  "记账_r2512": "轮报告 2 处 + state 1 处 + 心跳 1 处 = 4（产品件不计）",
+  "记账_r2518": "轮报告 2 处 + state 1 处 + 心跳 1 处 = 4（产品件不计）",
   "送达自证_r1962": "commit a325115143 已推 origin/main；fetch 后 本地未达 origin commit 数=0；ls-tree 三件在位（scripts/results/md）",
   "送达自证_r1963": "commit 03e099354b 已推 origin/main；fetch 后 本地未达 origin commit 数=0；ls-tree 三件在位",
   "送达自证_r1995": "commit 65741165ac 已推 origin/main (bc2e3f68dc..65741165ac)；fetch 后 AHEAD=0 BEHIND=0；ls-tree 三件 blob 在位 (5c569f0d2e/83ab8fbbad/0e047b12bd)",
@@ -3292,6 +3414,7 @@
   },
   "送达自证_r2151": "commit 6572249aa2 pushed origin/main; after fetch git rev-list --left-right --count origin/main...HEAD = 0/0; git ls-tree -r origin/main 见四件在位(scripts/bench_excess_paired_test.py, results/bench_excess_paired_test.json, research/BENCH_EXCESS_PAIRED_TEST.md, qa/bench-excess-paired-test-r2151.md) -> 本地未达 origin commit 数=0；簿记面 addendum commit 6236f7c1c7 亦已推 origin/main，末次 fetch 后 rev-list --left-right --count origin/main...HEAD = 0/0（两批全达）",
   "送达自证_r2162": "commit 4463b3d875 pushed origin/main (365d5c3a68..4463b3d875); after fetch git rev-list --left-right --count origin/main...HEAD = 0/0; the four key paths verified with git ls-tree on origin; path-limited commit of 15 files, ~2,380 peer data faces untouched; attrition guard CLEAN (4 ledgers, 2 historical shrink rows healed); loop task + watchdog present; heartbeat written once (round_no=2162, epoch int, clock_read T).",
+  "送达自证_r2512": "commit 9ddebfb6a6 pushed 96aa46a594..9ddebfb6a6; rev-list origin/main...HEAD=0/0; ls-tree names DERISK-RULE.json/admission_ruler_election/cash_vehicle/round_reports/state/heartbeat all present",
   "通过_r2044": "orders 116 文件 / 归一回执 257 / 未回执 0；decisions.md 字节 sha 79e3083b… 未变=零动作；idle_trigger green_idle=true 且池空/板空 -> 本轮自驱产品件即工作，--worked 清零",
   "通过_r2052": "orders 116 文件 / 归一回执 329 / 未回执 0；decisions.md 未变零动作；smoke 本轮被 r2049 链在飞阻断（20 红全属面代差族）",
   "通过_r2053": "orders 117 文件 / 归一回执 329 / 未回执 0；decisions.md 字节 sha 79e3083b 未变=零动作；orders.md 变（99e8e77d -> 6bd40fec）新增 1 行 = OB-20261122-223110-552 本地优先令，本仓照做（本轮全部本地算力、零云端调用），回执随轮报告",
@@ -3340,125 +3463,5 @@
   "通过_r2336": "machine.json=bm-c - contention rc=3 CONTENTION (peer interactive pid=52748 alive 2867min, 81 peer-only shared writes, 0 in overlap) -> new-file faces only. PRODUCT: etf_book_holder_patience_pre2020 -- the published verdict EVERY_RULE_IN_THE_GRID_COSTS does NOT survive the pre-2020 book. 2015-2019 (pre_vt08, 5.98%/yr, -16.06% dd): 16 of 20 rules fire, best is stop10_cool63 +0.48pp/yr at -15.12% dd (hold -16.06%), stop5_cool63 cuts the drawdown to -11.74% for -0.25pp -> SOME_STOP_HELPS. 2020+ (nobond_vt08, 11.37%/yr, -10.21%): 8 of 20 fire, every one costs, worst stop5_never -12.40pp sitting out 99.1% of the path -> EVERY_RULE_IN_THE_GRID_COSTS. Verdict VERDICT_DEPENDS_ON_THE_WINDOW. The transferable reading: never-coming-back is the destructive rule in BOTH windows (-4.71..-6.18 / -6.56..-12.40pp), while stop-plus-cooling is mildly positive in the flat book and mildly negative in the trending one. Two native runs, not one sliced: the vol target is path dependent -- post-window read off the 2015 run is 11.77% vs 11.3747% native (0.40pp), published as path_dependence so the control arm cannot go false-red. Controls: pre 0.059787 vs published 0.0598 (-0.0013pp); post 0.113747 vs published 0.113747 (0.0000pp). Evidence: selftest 8/8, run rc0, check rc0, two negative controls (page digit -> rc3 names the block; cutoff 11-27 -> rc3 STALE) both restored. NOT done: no S6 chain leg and no smoke leg (both are shared faces; contention) -- the r1282 orphan gap is recorded here, wiring is the next clean round's job; full smoke and the 429-leg chain not run; CEO page 'how to hold it' section untouched (shared face). attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed) - py_watermark py_low_with_work_cands (py 3.7% but astock_daily refresh lock in flight + local batch running = white-listed idle) - orphans=6 (spawn children, DEAD parents, r340 report only) - decisions.md 250,586B sha 79e3083b85c1 == watermark (zero new) - orders 119 vs ack 337 -> 0 unacked - fleet/inbox empty.",
   "通过_r2342": "machine.json=bm-c - contention rc=3 CONTENTION (peer interactive pid=52748 alive, 337 shared writes before this round, 3 inside the overlap) -> new-file faces only. PRODUCT: Tools/s6_chain_resume.py -- the S6 chain finally has a resume semantics. r2341 measured the break (one session covers ~48 legs in 14 min; the live round-2334 run paid 13,557s = 3.8h for 341 legs), so the tail faces stayed one generation old because nothing ever reached them. The runner reads results/_s6chain_progress.bm-c.jsonl (the r1858 journal) and derives what never ran instead of re-running from leg 1: NO_RUN / IN_FLIGHT / INTERRUPTED / COMPLETE / COMPLETE_WITH_RED / COMPLETE_INCOMPLETE, and IN_FLIGHT (another host wrote a leg inside 15 min) is refused rc3 so two sessions cannot double-spend a slice. Three kinds of journal rot are named rather than absorbed: ORDER_MISMATCH (LEGS reordered), GAP (index goes backwards), JOURNAL_N_DIFFERS (that run was against 433 legs, the live table has 434 -- index checks switch off instead of printing 400 false mismatches, and the new leg enters pending by name). --only sub-runs count their legs as done (the work is real) while their i=1..k are not read as chain positions. A red leg keeps its verdict and is not re-run (r1345). Evidence: selftest 17/17 with a negative control for every rule; live read-only status on the in-flight chain: round 2334 done=341/434, mean 39.8s/leg, at a 480s slice 12 legs -> 7 slices ~49 min to finish; dry-run names the next 12 legs (etf_book_live_track, weight_provenance_write, ... beta_paths) and leaves 60; both refusal paths exercised with zero legs run and no side effect (round 9999 -> NO_RUN rc3, round 2334 -> IN_FLIGHT rc3). NOT done: no leg actually resumed this round (contention: the chain writes shared faces -- this is the tool for the next clean window, not a claim the chain is complete), no S6/smoke leg wired (Tools/s6_chain_bmc.py is a peer-written shared face), no methodology card (knowledge/METHODOLOGY_ASSETS.md is shared). decisions.md 250,586B sha 79e3083b85c1 == watermark (zero new) - orders 119 / ack -> unacked 0 - fleet/inbox empty - 本地未达 origin commit 数=0",
   "通过_r2346": "machine.json=bm-c - contention rc=0 PEER_IDLE_ALIVE (peer pid 52748 alive but idle, 0 overlap writes) -> shared faces writable. PRODUCT: the CEO one-pager stopped saying 今天 about another day's numbers. 8 sentences in 10b/11 labelled 2026-11-30 quantities as 'today' on a 2026-12-01 page (r1849 family); the producer now names nothing it does not own and each section keeps its own cutoff/generated stamp. Audit face scripts/live_usage_day_words.py: honest form 今天不印数 (semantic guard: must name a face with nothing to give, no x.xx% on the line), 9 new mapping rules + 1 quoted-producer bucket for the 20 dates it could not read, and PRINTED_BUT_UNANCHORED now NAMES the unread lines (r2226). Evidence: selftest 28->35 (5 new legs incl two negative controls: number+今天不印数=>debt, pair_rebalance.bar_last moved=>mismatch); check PRINTED_DATES_AGREE 166/166 ok, 0 mismatch, 0 unmapped, 0 undated, honest 7; chain leg --only=live_usage_day_words 1/1 rc0 0.1s; ceo_live_usage --selftest equals the HEAD baseline A/B (same 6 swap/premium face reds, 0 new); smoke ceo_page_answer_book_problems=[] and ceo_page_wallet_ride_problems=[]. NOT done (honest): live_book_day_words / daily_report_day_words still red (same bare-today root, other two papers); full smoke not run (~950s) so no red-count claim; the 6 swap/premium reds are environment (face missing), unchanged from HEAD; etf_book_atlas_family budget untouched. decisions.md 250,586B sha 79e3083b85c1 == watermark - orders 119 vs ack -> unacked 0 - fleet/inbox empty - orphans=0 - 本地未达 origin commit 数=0",
-  "通过_r2363": "machine.json=bm-c · contention rc=3 CONTENTION (peer host alive, peer-only shared writes) -> new-file faces only. PRODUCT: limitup_broken_board_overnight -- the limit-up overnight edge is priced by the seal itself. 342,923 touched-limit events (cutoff 2026-11-30): sealed (closed at the limit, needs a queue fill) 222,704 events / 7,049 dates, net W1 (buy close, sell next open) +1.67% t=62.9, +1.15% at 3x cost; broken (touched but closed below, fully buyable at the close) 120,219 events / 7,410 dates, net W1 -1.16% t=-59.4 (-1.68% at 3x) and negative in every year 2015-2026 and in all three fade-depth buckets; control (non-touched, equal weight) -0.31%. So 35.1% of all touched-limit events are buyable at the close and they systematically lose -- r2361's f* bar is not a measurement problem, it is the price of the state 'sealed'. Side finding, printed not promoted: the broken board's NEXT-SESSION window (buy open t+1, sell close t+1) is +0.47% t=14.8 vs control +0.14%, i.e. the buyable coin is the opposite window -- no capacity, turnover, ST or tick study yet. Contamination measured, not hidden: sealed rows closing >2pp above the band (resumptions / no-limit days) are counted and priced separately in the face. Panel freshness checked against the collector (settled exp 2026-11-30 == cache cutoff) not against the cache itself. Evidence: selftest 9/9 (incl. a negative control that a strong sealed cohort cannot upgrade a negative broken one), run rc0, check rc0, hand-edited page digit -> CHECK FAILED then restored rc0. NOT done: no S6 chain leg, no smoke leg, no CEO page section, no methodology card (all shared faces, CONTENTION); full smoke not run (~950s) so no red-count claim; S6 chain left to the in-flight runner (r2342 resume tool) to avoid double-spend.",
-  "chain_state": {
-    "round": 2503,
-    "done": 385,
-    "total": 476,
-    "remaining": 86,
-    "verdict": "IN_FLIGHT",
-    "slice": "24 legs rc0 355s"
-  },
-  "moneyflow_source": {
-    "primary_panel_cutoff": "2026-11-20",
-    "primary_untouched": true,
-    "parallel_panel": "data/moneyflow_dc/per",
-    "parallel_first_day": "2026-12-04",
-    "parallel_symbols": 5209,
-    "new_source": "datacenter-web.eastmoney.com/RPT_DMSK_TS_STOCKNEW",
-    "sina_substitutable": false,
-    "sina_corr": 0.4061,
-    "sina_sign_agree": 0.5802,
-    "gap_11_21_to_12_04_backfillable": false,
-    "gap_probe": "results/moneyflow_history_probe.json (r2508: 3 reachable shapes of the only reachable report return a single date; 4 plausible per-symbol-series report names do not exist)",
-    "gap_sessions": 9,
-    "splice_map": "results/moneyflow_splice_map.json (CONTINUITY_NOT_ASSUMABLE)"
-  },
-  "current_activity": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
-  "round_t2512_note": "derisk_rule instrument: the unde-risked control reads top2_share 0.6900..0.9191 across five decision phases (spread 22.91pp vs line 0.70) -> the gate moves across its own line for the same book; 3 of 4 rules unresolvable, dd_brake resolvably above. answer NO_RULE_CLEARS_BOTH.",
-  "竞争_r2512": "rc0 PEER_IDLE_ALIVE（三 interactive 宿主全 idle、本轮窗内 repo 写 0）",
-  "记账_r2512": "轮报告 2 处 + state 1 处 + 心跳 1 处 = 4（产品件不计）",
-  "送达自证_r2512": "commit 9ddebfb6a6 pushed 96aa46a594..9ddebfb6a6; rev-list origin/main...HEAD=0/0; ls-tree names DERISK-RULE.json/admission_ruler_election/cash_vehicle/round_reports/state/heartbeat all present",
-  "contention_r2515": {
-    "verdict": "CONTENTION",
-    "rc": 3,
-    "peer_pids": [
-      16872,
-      13608,
-      34980
-    ],
-    "peer_writes": 0,
-    "policy": "new files only; S6 chain / smoke / shared faces untouched",
-    "evidence": "results/_repo_write_contention.bm-c.json",
-    "probe": "Tools/repo_write_contention.py --lookback-min 45"
-  },
-  "d19_r2515": {
-    "decisions": {
-      "bytes": 250586,
-      "sha16": "79e3083b85c130b8",
-      "match": true
-    },
-    "orders": {
-      "bytes": 121003,
-      "sha16": "fc2d85b3851cbb7e",
-      "match": false,
-      "note": "new rows are the bm-c 2026-12-03 game-cleanup receipts (already executed); zero rows name BigMoney/quant"
-    },
-    "fleet_orders": {
-      "files": 119,
-      "acks": 380,
-      "unacked": 0
-    },
-    "action": "watermark advanced on orders only; zero execution action"
-  },
-  "orphan_faces_r2515": {
-    "py_faces": 3,
-    "orphans": 0,
-    "resident_servers": 1
-  },
-  "artifacts_r2515": {
-    "script": "scripts/etf_book_cost_ruler_gap.py",
-    "face": "results/etf_book_cost_ruler_gap.json",
-    "research": "research/ETF_BOOK_COST_RULER_GAP.md",
-    "gates": "selftest 7/7 rc0; run rc0 (L1-L6 all true); check rc0"
-  },
-  "carrier_debt_r2515": "etf_book_cost_ruler_gap has no S6 chain leg and no smoke leg (both shared faces, contention rc=3); wire after etf_book_entry_lag. Also owed: no cost-axis re-run (5/10/20bp) -- the face converts, it does not re-price.",
-  "round_t2518_note": "免费日拆账：book_base 0.363pp 全在选股项（+0.332pp）·book_vt08 1.028pp = 选股 +0.764 + 杠杆 +0.249（杠杆项占 24.2%）→ FREE_DAY_SCALES_WITH_LEVERAGE。关键：平均杠杆 0.697 本该把选股项压到 0.231pp，实测 0.764pp（3.30x 直觉 / 2.30x 无杠杆那本），因为 corr(旧杠杆, 新书减旧书)=+0.265——规则把仓位压得最轻的那一半决策点合计 -1.077pp，最重的一半 +1.395pp。",
-  "round_t2518_next": "把 etf_book_free_day_leverage 接进 S6 链（本轮 rc3 保守未接）；链 409/476 待补 67 腿；下一片可做「杠杆项与换手同向还是反向」的符号检验（本轮只报 corr 与两半合计）。",
-  "round_t2518_verify": "selftest 12/12 PASS · run rc0（cutoff 2026-12-04·池 1545·修复假跳 169 格·84 决策点）· check CHECK_OK verdict=FREE_DAY_SCALES_WITH_LEVERAGE ratio=2.8346 · 重建误差 2.0e-15",
-  "竞争_r2518": "rc=3 CONTENTION（4 hosts 存活·12 张共享面先于本轮被对端写过·窗内可归因写 0）→ r1907 只落新增文件面，S6 链未跑",
-  "orphan_faces_r2518": "py_faces=4 orphans=0 resident_servers=0",
-  "记账_r2518": "轮报告 2 处 + state 1 处 + 心跳 1 处 = 4（产品件不计）",
-  "artifacts_r2518": "scripts/etf_book_free_day_leverage.py · results/etf_book_free_day_leverage.json · research/ETF_BOOK_FREE_DAY_LEVERAGE.md",
-  "round_2520": {
-    "face": "astock_resid_veto_size_dense",
-    "verdict": "PHASE_LUCK",
-    "cutoff": "2026-12-04",
-    "table": {
-      "20": {
-        "periods": 73,
-        "mean_pp": 0.2167,
-        "naive_t": 2.2,
-        "nw_t": 2.2,
-        "pmin_t": 2.2
-      },
-      "15": {
-        "periods": 98,
-        "mean_pp": 0.1929,
-        "naive_t": 1.95,
-        "nw_t": 1.81,
-        "pmin_t": 1.95
-      },
-      "10": {
-        "periods": 146,
-        "mean_pp": 0.2508,
-        "naive_t": 2.91,
-        "nw_t": 2.47,
-        "pmin_t": 2.01
-      },
-      "5": {
-        "periods": 292,
-        "mean_pp": 0.2399,
-        "naive_t": 4.09,
-        "nw_t": 2.55,
-        "pmin_t": 1.5
-      }
-    },
-    "selftest": "15/15",
-    "artifacts": [
-      "scripts/astock_resid_veto_size_dense.py",
-      "results/astock_resid_veto_size_dense.json",
-      "research/ASTOCK_RESID_VETO_SIZE_DENSE.md"
-    ]
-  }
+  "通过_r2363": "machine.json=bm-c · contention rc=3 CONTENTION (peer host alive, peer-only shared writes) -> new-file faces only. PRODUCT: limitup_broken_board_overnight -- the limit-up overnight edge is priced by the seal itself. 342,923 touched-limit events (cutoff 2026-11-30): sealed (closed at the limit, needs a queue fill) 222,704 events / 7,049 dates, net W1 (buy close, sell next open) +1.67% t=62.9, +1.15% at 3x cost; broken (touched but closed below, fully buyable at the close) 120,219 events / 7,410 dates, net W1 -1.16% t=-59.4 (-1.68% at 3x) and negative in every year 2015-2026 and in all three fade-depth buckets; control (non-touched, equal weight) -0.31%. So 35.1% of all touched-limit events are buyable at the close and they systematically lose -- r2361's f* bar is not a measurement problem, it is the price of the state 'sealed'. Side finding, printed not promoted: the broken board's NEXT-SESSION window (buy open t+1, sell close t+1) is +0.47% t=14.8 vs control +0.14%, i.e. the buyable coin is the opposite window -- no capacity, turnover, ST or tick study yet. Contamination measured, not hidden: sealed rows closing >2pp above the band (resumptions / no-limit days) are counted and priced separately in the face. Panel freshness checked against the collector (settled exp 2026-11-30 == cache cutoff) not against the cache itself. Evidence: selftest 9/9 (incl. a negative control that a strong sealed cohort cannot upgrade a negative broken one), run rc0, check rc0, hand-edited page digit -> CHECK FAILED then restored rc0. NOT done: no S6 chain leg, no smoke leg, no CEO page section, no methodology card (all shared faces, CONTENTION); full smoke not run (~950s) so no red-count claim; S6 chain left to the in-flight runner (r2342 resume tool) to avoid double-spend."
 }

@@ -129,13 +129,39 @@ def check(page=None):
     return rc
 
 
+def writer_command(rc, lines):
+    """Which half of the writer this drift needs (pure, so a selftest can ask it).
+
+    r2522: `run` is the NEW-BAR writer and returns 0 without writing whenever the bar
+    already has its page -- so on 2026-12-06 the probe paid 40s, the writer printed
+    `no new bar ... nothing written`, and the page stayed older than 29 of the 68 faces
+    it quotes. Both halves were right on their own and together they made an
+    unhealable red. The writer's own `rebuild` mode rewrites THAT pricing day's page
+    in place (no date moves, no reader-day invented), which is exactly the repair
+    "an input is newer than the page" asks for.
+    """
+    txt = " ".join(lines or [])
+    if rc == 3 and "STALE" in txt:
+        return "rebuild"          # page exists for its own day, an input moved later
+    return "run"                  # no page yet (or unreadable): the normal writer
+
+
 def run():
-    r = subprocess.run([sys.executable, WRITER, "run"], cwd=ROOT,
+    page = latest_page()
+    rc, lines = judge(page) if page else (3, ["face missing: no book page"])
+    cmd = writer_command(rc, lines)
+    r = subprocess.run([sys.executable, WRITER, cmd], cwd=ROOT,
                        capture_output=True, text=True, encoding="utf-8",
                        errors="replace", timeout=900)
     tail = (r.stdout or "").strip().splitlines()[-1:] or [""]
-    print(tail[0][:200])
-    return r.returncode
+    print("%s (%s): %s" % (WRITER, cmd, tail[0][:180]))
+    if r.returncode != 0:
+        return r.returncode
+    # a writer that returns 0 without writing is exactly the r2522 hole: say what is
+    # true now, and let the exit code carry it so the next trip does not trust a 0.
+    rc2, lines2 = judge(latest_page())
+    print(lines2[0] if lines2 else "")
+    return 0 if rc2 == 0 else 3
 
 
 def selftest():
@@ -207,6 +233,18 @@ def selftest():
         os.utime(page, (2000, 2000))
         rc, _ = judge(page, td)
         _t("a page naming one on-disk input is judgeable", rc == 0, "rc=%d" % rc)
+
+    # r2522: the repair path must be chosen from the drift, not hard-coded -- calling
+    # `run` on a stale page is a writer that returns 0 without writing (measured).
+    _t("stale drift chooses the in-place rebuild",
+       writer_command(3, ["STALE: LIVE-BOOK-20261204.json is older than 29 ..."]) == "rebuild",
+       writer_command(3, ["STALE: x"]))
+    _t("a missing page uses the new-bar writer",
+       writer_command(3, ["face missing: no book page to judge"]) == "run",
+       writer_command(3, ["face missing"]))
+    _t("a fresh page needs no writer at all",
+       writer_command(0, ["OK ... at least as new"]) == "run",
+       writer_command(0, ["OK"]))
 
     bad = [n for n, ok, _ in legs if not ok]
     for n, ok, d in legs:
