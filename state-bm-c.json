@@ -2199,7 +2199,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2533,
+  "round_no": 2534,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3471,5 +3471,9 @@
   "s0_collision_r2533": "PEER_IDLE_ALIVE rc0 (peer pid 24492 idle; 0 face writes inside the 1.1m overlap)",
   "s1_r2533": "SMOKE_FINISHED reused: 19:17:25 run 839 legs 838 pass 1 fail (zh page English prose r1582); that red was healed 52s later at 19:18:17 by the peer host (census rc0 new=0, inherited=6) and the page is committed-clean; fresh full smoke started detached 19:29:22 -> results/_smoke_r2533.out.txt, 0 FAIL at 9.5min",
   "本轮_r2533": "新增置换对照面 scripts/book_mix_resid_placebo.py：用 72 个循环平移（精确安慰剂、无随机数）检验 r2530 的 +0.109 混合增益。判词 MIX_GAIN_IS_ARITHMETIC——实测 1.2408 排在 72 个平移的第 85 百分位（平移中位数 1.304，增益中位数 +0.172），增益来自分散化算术而非两本书对齐；回撤侧 p=0.583 同理。selftest 19/19、check rc0、S6 新链腿 rc0（81s）、冒烟新挂两腿、研究卡 research/BOOK-MIX-RESID-PLACEBO.md。",
-  "记账_r2533": "state/round_reports/heartbeat 各一行 + 一条 memory（CODELY.md 32594B < 50KB 未触整编）"
+  "记账_r2533": "state/round_reports/heartbeat 各一行 + 一条 memory（CODELY.md 32594B < 50KB 未触整编）",
+  "s0_collision_r2534": "CONTENTION rc=3 (3 hosts alive: pid 24492 interactive 47m, pid 5400 interactive 2m; 19 shared faces written before this round: s6_chain_bmc.py, LIVE-2026-12-06.md/json, ARBITER-BOARD.md, ETF-BOOK-GRID-FLOOR.md) -> new-file faces only, no S6 chain, no shared-face edits. git pull --rebase refused: 255 unstaged files (newest 19:45:28), so no stash/rebase -- targeted add of own products only.",
+  "s1_r2534": "SMOKE_RUNNING 701/701 first probe -> waited, did not start a second; SMOKE_FINISHED 839 legs / 839 pass / 0 fail (19:50:19).",
+  "本轮_r2534": "新增 scripts/astock_resid_veto_book_random.py：小盘三分位内部的随机选股对照。40 本随机书 CAGR 12.22%~13.35%（中位 12.77%），残差否决书 17.58%，100 百分位、配对 t=5.56（+0.349pp/20d），换手 0.327 vs 0.337 匹配。判词 VETO_BEATS_RANDOM_SMALL —— 残差层是真信息，不是「少持有 20%」的算术。selftest 21/21、run rc0、check rc0、research/ASTOCK-RESID-VETO-BOOK-RANDOM.md。",
+  "记账_r2534": "state/round_reports/heartbeat 各一行（4 处）；未 append CODELY；decisions 水位零新（79e3083b85c1 / 250,586B / 438 行）；orders unacked 0；inbox 空。"
 }
