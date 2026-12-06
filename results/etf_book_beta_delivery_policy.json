@@ -1,0 +1,290 @@
+{
+ "binding_share_graded_universe": 1.0,
+ "book_decided_last_bar": "2026-12-04",
+ "caveats": [
+  "achieved beta = k * realised beta over the forward window: this measures where the ORDER lands, not the estimator's forecasting skill (r2537 does that half).",
+  "the book held never changes across policies -- only the reading that sizes it does, so every difference below is a policy difference.",
+  "min-of-readings divides the target by the largest beta reading by construction; that is an identity, not an empirical finding (see binding_share).",
+  "k is clipped at 1.0 (de-risking only): a tier whose beta is below its target cannot be leveraged up, so beta 0.50 is physically unreachable on this book.",
+  "forward windows overlap on this grid; effective_independent is the honest count (points * step / horizon, r2520).",
+  "realised beta uses forward data by construction -- post-hoc evaluation, never a signal. Survivor bias in the panel is unchanged from the book's own disclosures."
+ ],
+ "evidence_cutoff": "2026-12-04",
+ "face": "etf_book_beta_delivery_policy",
+ "horizons": [
+  60,
+  250
+ ],
+ "min_independent": 10.0,
+ "panel_last_bar": "2026-12-04",
+ "policies": [
+  "rule_only",
+  "graded_universe",
+  "graded_window",
+  "min_of_readings",
+  "median_of_readings"
+ ],
+ "tables": [
+  {
+   "effective_independent": 14.33,
+   "horizon": 60,
+   "n_points": 43,
+   "tiers": [
+    {
+     "by_policy": {
+      "graded_universe": {
+       "chronic_under": 0.5814,
+       "hit_2pp": 0.1628,
+       "mean_err": -0.029793,
+       "n": 43,
+       "rmse": 0.060539
+      },
+      "graded_window": {
+       "chronic_under": 0.4419,
+       "hit_2pp": 0.1395,
+       "mean_err": 0.02232,
+       "n": 43,
+       "rmse": 0.105057
+      },
+      "median_of_readings": {
+       "chronic_under": 0.5349,
+       "hit_2pp": 0.0698,
+       "mean_err": -0.008061,
+       "n": 43,
+       "rmse": 0.072681
+      },
+      "min_of_readings": {
+       "chronic_under": 0.5814,
+       "hit_2pp": 0.1628,
+       "mean_err": -0.029793,
+       "n": 43,
+       "rmse": 0.060539
+      },
+      "rule_only": {
+       "chronic_under": 0.5581,
+       "hit_2pp": 0.1628,
+       "mean_err": -0.025137,
+       "n": 43,
+       "rmse": 0.062126
+      }
+     },
+     "tier": 0.1
+    },
+    {
+     "by_policy": {
+      "graded_universe": {
+       "chronic_under": 0.6047,
+       "hit_2pp": 0.1163,
+       "mean_err": -0.059586,
+       "n": 43,
+       "rmse": 0.121079
+      },
+      "graded_window": {
+       "chronic_under": 0.5349,
+       "hit_2pp": 0.0465,
+       "mean_err": 0.044641,
+       "n": 43,
+       "rmse": 0.210115
+      },
+      "median_of_readings": {
+       "chronic_under": 0.5581,
+       "hit_2pp": 0.0465,
+       "mean_err": -0.016122,
+       "n": 43,
+       "rmse": 0.145361
+      },
+      "min_of_readings": {
+       "chronic_under": 0.6047,
+       "hit_2pp": 0.1163,
+       "mean_err": -0.059586,
+       "n": 43,
+       "rmse": 0.121079
+      },
+      "rule_only": {
+       "chronic_under": 0.5814,
+       "hit_2pp": 0.1163,
+       "mean_err": -0.050275,
+       "n": 43,
+       "rmse": 0.124252
+      }
+     },
+     "tier": 0.2
+    },
+    {
+     "by_policy": {
+      "graded_universe": {
+       "chronic_under": 0.6512,
+       "hit_2pp": 0.0698,
+       "mean_err": -0.089379,
+       "n": 43,
+       "rmse": 0.181618
+      },
+      "graded_window": {
+       "chronic_under": 0.5349,
+       "hit_2pp": 0.0698,
+       "mean_err": 0.013821,
+       "n": 43,
+       "rmse": 0.242433
+      },
+      "median_of_readings": {
+       "chronic_under": 0.5581,
+       "hit_2pp": 0.0465,
+       "mean_err": -0.024184,
+       "n": 43,
+       "rmse": 0.218042
+      },
+      "min_of_readings": {
+       "chronic_under": 0.6512,
+       "hit_2pp": 0.0698,
+       "mean_err": -0.089379,
+       "n": 43,
+       "rmse": 0.181618
+      },
+      "rule_only": {
+       "chronic_under": 0.6047,
+       "hit_2pp": 0.0698,
+       "mean_err": -0.075412,
+       "n": 43,
+       "rmse": 0.186378
+      }
+     },
+     "tier": 0.3
+    }
+   ]
+  },
+  {
+   "effective_independent": 2.72,
+   "horizon": 250,
+   "n_points": 34,
+   "tiers": [
+    {
+     "by_policy": {
+      "graded_universe": {
+       "chronic_under": 0.6176,
+       "hit_2pp": 0.2353,
+       "mean_err": -0.040271,
+       "n": 34,
+       "rmse": 0.060441
+      },
+      "graded_window": {
+       "chronic_under": 0.5882,
+       "hit_2pp": 0.0,
+       "mean_err": 0.014658,
+       "n": 34,
+       "rmse": 0.101945
+      },
+      "median_of_readings": {
+       "chronic_under": 0.5882,
+       "hit_2pp": 0.0294,
+       "mean_err": -0.018949,
+       "n": 34,
+       "rmse": 0.068802
+      },
+      "min_of_readings": {
+       "chronic_under": 0.6176,
+       "hit_2pp": 0.2353,
+       "mean_err": -0.040271,
+       "n": 34,
+       "rmse": 0.060441
+      },
+      "rule_only": {
+       "chronic_under": 0.5882,
+       "hit_2pp": 0.2353,
+       "mean_err": -0.036344,
+       "n": 34,
+       "rmse": 0.06088
+      }
+     },
+     "tier": 0.1
+    },
+    {
+     "by_policy": {
+      "graded_universe": {
+       "chronic_under": 0.6471,
+       "hit_2pp": 0.1765,
+       "mean_err": -0.080542,
+       "n": 34,
+       "rmse": 0.120882
+      },
+      "graded_window": {
+       "chronic_under": 0.5882,
+       "hit_2pp": 0.0,
+       "mean_err": 0.029315,
+       "n": 34,
+       "rmse": 0.20389
+      },
+      "median_of_readings": {
+       "chronic_under": 0.5882,
+       "hit_2pp": 0.0294,
+       "mean_err": -0.037898,
+       "n": 34,
+       "rmse": 0.137604
+      },
+      "min_of_readings": {
+       "chronic_under": 0.6471,
+       "hit_2pp": 0.1765,
+       "mean_err": -0.080542,
+       "n": 34,
+       "rmse": 0.120882
+      },
+      "rule_only": {
+       "chronic_under": 0.6176,
+       "hit_2pp": 0.1471,
+       "mean_err": -0.072688,
+       "n": 34,
+       "rmse": 0.121759
+      }
+     },
+     "tier": 0.2
+    },
+    {
+     "by_policy": {
+      "graded_universe": {
+       "chronic_under": 0.6471,
+       "hit_2pp": 0.1471,
+       "mean_err": -0.120813,
+       "n": 34,
+       "rmse": 0.181323
+      },
+      "graded_window": {
+       "chronic_under": 0.5882,
+       "hit_2pp": 0.0,
+       "mean_err": -0.031836,
+       "n": 34,
+       "rmse": 0.214253
+      },
+      "median_of_readings": {
+       "chronic_under": 0.5882,
+       "hit_2pp": 0.0,
+       "mean_err": -0.056847,
+       "n": 34,
+       "rmse": 0.206406
+      },
+      "min_of_readings": {
+       "chronic_under": 0.6471,
+       "hit_2pp": 0.1471,
+       "mean_err": -0.120813,
+       "n": 34,
+       "rmse": 0.181323
+      },
+      "rule_only": {
+       "chronic_under": 0.6471,
+       "hit_2pp": 0.0882,
+       "mean_err": -0.109033,
+       "n": 34,
+       "rmse": 0.182639
+      }
+     },
+     "tier": 0.3
+    }
+   ]
+  }
+ ],
+ "tiers": [
+  0.1,
+  0.2,
+  0.3
+ ],
+ "verdict": "MIN_POLICY_IS_THE_GRADED_BETA_AND_IT_IS_NOT_THE_SHORTFALL",
+ "why": "min-of-readings issues exactly the graded-book k on 100% of points; swapping to the rule's own reading buys only 0.7854pp of a 8.0542pp shortfall. The policy is not where the beta went -- every long-window reading over-states this book because the book itself has drifted toward bonds (only 2.7 independent forward windows: a reading, not a verdict, r2520)"
+}

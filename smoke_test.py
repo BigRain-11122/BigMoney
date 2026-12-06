@@ -8233,6 +8233,27 @@ def main() -> int:
              "scripts/astock_resid_veto_book_sticky.py", ["selftest"]),
             ("product: astock_resid_veto_book_sticky (published sticky table re-derives)",
              "scripts/astock_resid_veto_book_sticky.py", ["check"]),
+            # r2537: r2536 narrowed the page-vs-menu gap on one ticket to 1.10pp and stopped,
+            # as if one of the two numbers were the truth. Both are target/beta_hat and
+            # beta_hat is a single estimator; this face prices the band across windows
+            # (27.80pp of k at the 0.20 tier, ¥278,045 on a ¥1M ticket). The selftest pins
+            # each estimator's recovery, the [0,1] clip, the band arithmetic and both the
+            # STALE and CHECK FAILED arms of check.
+            ("product: etf_book_beta_estimator_spread (is beta 0.20 a point or a band?)",
+             "scripts/etf_book_beta_estimator_spread.py", ["selftest"]),
+            ("product: etf_book_beta_estimator_spread (published band re-derives)", 
+             "scripts/etf_book_beta_estimator_spread.py", ["check"]),
+            # r2538: r2537 measured that the ticket delivers about two thirds of the beta it
+            # promises and cleared the estimator. This face clears (or convicts) the other half
+            # of the chain: the permission rule `min over readings` is arithmetically
+            # `target / largest beta`, so it issues the graded-book k on every point yet buys
+            # only 0.79pp of an 8.05pp shortfall -- the policy is not where the beta went. The
+            # selftest pins the min-identity, the median ordering, the 1.0 clip and both
+            # verdict arms; the check leg refuses a face priced on an older bar.
+            ("product: etf_book_beta_delivery_policy (is the permission rule the shortfall?)",
+             "scripts/etf_book_beta_delivery_policy.py", ["--selftest"]),
+            ("product: etf_book_beta_delivery_policy (published policy table re-derives)",
+             "scripts/etf_book_beta_delivery_policy.py", ["--check"]),
             # r1795: r1794 measured the engine's one-day caliber bulge with an independent
             # implementation; this face puts the switch inside the engine (entry_lag, default
             # 0 = bit-identical to every published face) and answers the only question a

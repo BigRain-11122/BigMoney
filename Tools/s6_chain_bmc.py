@@ -3606,6 +3606,24 @@ LEGS = [
     ("astock_resid_veto_book_sticky",
      ["python", "scripts/astock_resid_veto_book_sticky.py", "check"],
      ["python", "scripts/astock_resid_veto_book_sticky.py", "run"]),
+    # r2537: r2536 narrowed the page-vs-menu disagreement on one ticket to 1.10pp and
+    # stopped there, treating one of the two numbers as the truth. Both are target/beta_hat
+    # and beta_hat is one estimator; this leg prices the band across windows (27.80pp of k
+    # at the 0.20 tier on 2026-12-04) so 1.10pp stops being the headline. One panel load,
+    # no RNG, and it goes STALE when the panel advances past the bar it priced.
+    ("etf_book_beta_estimator_spread",
+     ["python", "scripts/etf_book_beta_estimator_spread.py", "check"],
+     ["python", "scripts/etf_book_beta_estimator_spread.py", "run"]),
+    # r2538: r2537 showed the ticket delivers about two thirds of the beta it promises and that
+    # swapping the estimator cannot fix it. The other half of the chain is the permission rule
+    # (`permitted_k = min over readings`, i.e. target / largest beta). This leg prices five
+    # permission policies on the same points and the same forward windows, so "the rule is
+    # where the beta went" is answered with a number instead of a guess. It currently answers
+    # NO: min issues the graded-book k on 100% of points but swapping buys only 0.79pp of an
+    # 8.05pp shortfall. One panel load, no RNG, STALE when the panel advances past its bar.
+    ("etf_book_beta_delivery_policy",
+     ["python", "scripts/etf_book_beta_delivery_policy.py", "--check"],
+     ["python", "scripts/etf_book_beta_delivery_policy.py"]),
 ]
 
 
