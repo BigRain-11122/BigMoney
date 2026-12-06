@@ -2079,7 +2079,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2517,
+ "round_no": 2518,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2678,7 +2678,7 @@
  "round_t2496_note": "PRODUCT (product-first law; watermark red=false / lane=healthy; orphans=0; contention rc=3 CONTENTION -> new-file faces only, no shared-face edits, S6 chain not re-run). New face scripts/daily_twin_agreement_census.py + results/daily_twin_agreement_census.json + research/DAILY-TWIN-AGREEMENT.md answers the one thing r2490/r2491 never measured about the 48 bare/prefixed twins: do the two files agree where they overlap? Measured: 48/48 AGREE_OVERLAP (close+volume+amount, rel tol 1e-9), 0/48 differ on the last bar, prefixed superset of bare 48/48, prefixed adds 38,139 bars total (median 1,678 vs 2,248), 37/48 bare faces start later. Verdict: the three repo dedupe rules (panel_gate.serving_file prefers bare / etf_composite_pf._dedupe prefers prefixed / live.paper.load_core keeps bare only) are numerically equivalent on the overlap -- the winner choice only moves the sample start (median ~2.3y). Two suspicions closed by measurement: the production note 'prefixed carries the live tail' would have made the in-service staleness anchor read a stale face for 48/48 members, but 0/48 tails differ; and serving_file has zero consumers outside panel_gate itself (:107/:142), so bare-first feeds last_bars only, never a series -- truncation is a latent read-path hazard, not a live data defect.",
  "round_t2496_verify": "selftest 18/18 PASS (negative controls: divergent close -> DISAGREE with the date named; no shared date -> NO_OVERLAP; missing file raises instead of counting as agreement; 1e-12 is noise -> AGREE; 1e-3 must be a difference); run rc0 (panel 1725 files / 1724 live stems / 1676 instruments / 48 twins / frozen 510880_t73); check rc0 (OK counts={AGREE_OVERLAP: 48}). Drift diagnosis on the neighbouring face: results/_r2496bmc_shape_drift.py shows new_files=2, gone=0, moved=0 -- the rc4 is tree growth only.",
  "round_t2502_note": "r2502: S6 chain 171->195/474 (+24 legs; 23 rc=0, etf_book_atlas_family rc=2 after 824.8s slow-leg); moneyflow lane SOURCE_DOWN (EM rank RemoteDisconnected, panel tail 2026-11-20 vs expected 2026-12-04); sina_mf gapless no-op; smoke 837/837 (adopted 00:25:31); orphans=1 (pid 35792 parent dead, 0 cpu -- reported not killed); contention rc0 CLEAN; resident_red=2 (lane_source_truth + atlas_family)",
- "round_ts": "2026-12-06T01:30:00+08:00",
+ "round_ts": "2026-12-06T13:2x+08:00",
  "rounds": 2490,
  "rounds_done": 2512,
  "rounds_note": "round_no/rounds/rounds_done stay in lockstep",
@@ -3408,5 +3408,12 @@
   "research": "research/ETF_BOOK_COST_RULER_GAP.md",
   "gates": "selftest 7/7 rc0; run rc0 (L1-L6 all true); check rc0"
  },
- "carrier_debt_r2515": "etf_book_cost_ruler_gap has no S6 chain leg and no smoke leg (both shared faces, contention rc=3); wire after etf_book_entry_lag. Also owed: no cost-axis re-run (5/10/20bp) -- the face converts, it does not re-price."
+ "carrier_debt_r2515": "etf_book_cost_ruler_gap has no S6 chain leg and no smoke leg (both shared faces, contention rc=3); wire after etf_book_entry_lag. Also owed: no cost-axis re-run (5/10/20bp) -- the face converts, it does not re-price.",
+ "round_t2518_note": "免费日拆账：book_base 0.363pp 全在选股项（+0.332pp）·book_vt08 1.028pp = 选股 +0.764 + 杠杆 +0.249（杠杆项占 24.2%）→ FREE_DAY_SCALES_WITH_LEVERAGE。关键：平均杠杆 0.697 本该把选股项压到 0.231pp，实测 0.764pp（3.30x 直觉 / 2.30x 无杠杆那本），因为 corr(旧杠杆, 新书减旧书)=+0.265——规则把仓位压得最轻的那一半决策点合计 -1.077pp，最重的一半 +1.395pp。",
+ "round_t2518_next": "把 etf_book_free_day_leverage 接进 S6 链（本轮 rc3 保守未接）；链 409/476 待补 67 腿；下一片可做「杠杆项与换手同向还是反向」的符号检验（本轮只报 corr 与两半合计）。",
+ "round_t2518_verify": "selftest 12/12 PASS · run rc0（cutoff 2026-12-04·池 1545·修复假跳 169 格·84 决策点）· check CHECK_OK verdict=FREE_DAY_SCALES_WITH_LEVERAGE ratio=2.8346 · 重建误差 2.0e-15",
+ "竞争_r2518": "rc=3 CONTENTION（4 hosts 存活·12 张共享面先于本轮被对端写过·窗内可归因写 0）→ r1907 只落新增文件面，S6 链未跑",
+ "orphan_faces_r2518": "py_faces=4 orphans=0 resident_servers=0",
+ "记账_r2518": "轮报告 2 处 + state 1 处 + 心跳 1 处 = 4（产品件不计）",
+ "artifacts_r2518": "scripts/etf_book_free_day_leverage.py · results/etf_book_free_day_leverage.json · research/ETF_BOOK_FREE_DAY_LEVERAGE.md"
 }
