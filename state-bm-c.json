@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "下个里程碑": "chain 171->474 (~8 slices) ; moneyflow data channel decision (needs bm-a seat or source switch, next 48h)",
-  "当前活": "把「这本书对现金」的第二把尺子接进 CEO 页（同一段钱，两个对手、两个符号，只准全印）",
-  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\ceo_live_usage.py（2026-12-06T05:0x·新段 + 两条负控腿·270/270）+ docs\\live_usage\\LIVE-2026-12-06.md（⑥节 书 0.990057 对 GC001 1.001446 → -113.9bp，带内噪声 5.846pp）"
+  "下个里程碑": "(a) 链 340→476（剩 136 腿，他宿主可能接力；本机约 4 片×8min）(b) moneyflow_dc 平行面板满 5 个交易日（约 12-11）后做首体检（≤48h）",
+  "当前活": "S6 链推到 340/476 腿，并修红 CEO 页「日词」面（4 处日期没有规则可核 → 0）",
+  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\live_usage_day_words.py（2026-12-06 10:3x）+ results\\live_usage_day_words.json"
  },
  "active_lane": "etf book risk reporting (new face)",
- "activity": "r2501: ceo page carries the cash yardstick beside the basket yardstick",
- "activity_now": "把「这本书对现金」的第二把尺子接进 CEO 页（同一段钱，两个对手、两个符号，只准全印）",
- "activity_now_round": 2501,
+ "activity": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
+ "activity_now": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
+ "activity_now_round": 2510,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -293,7 +293,7 @@
  "cur_task": "r2047 total-return audit of the five cash shelves",
  "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
  "current_round_note": "r2450 divlowvol_live_track: the progress sentence quoted the filling bar's symbol count, so every check during collection read CHECK_DRIFT rc=3; settled keys stay in the core, the prose is named LIST_AGE_PROSE_MOVED, selftest 40/40, live check rc0",
- "current_task": "r2487 closed: etf_book_phase_k_curve face committed (additive-only contention window)",
+ "current_task": "r2510: chain 321->340 + live_usage_day_words mapping debt fixed (4 dates unclaimed -> 0)",
  "current_task_at": "2026-11-27T09:24:38+08:00",
  "current_task_short": "r2009 nobond ticket",
  "current_task_ts": "2026-11-22T15:03:59+08:00",
@@ -395,7 +395,7 @@
  "delivery_r2455": "pushed ed2b68f915 + 75364ee6a1; rev-list origin/main..HEAD=0 after fetch; tree clean",
  "delivery_state": "HEAD pushed this round; see delivery_check",
  "dept": "策略/风控",
- "did": "r2478: etf_book_ceo_page reads etf_book_ahead_day_weight (one implementation, face read never recomputed); page prints NO_AHEAD+cutoff and, when sections are ahead, the money/unit day scale; 10 selftest legs; page selftest 494/494",
+ "did": "S6 chain 321->340/476 (+20 legs, 19 rc0, 84s; live_usage_day_words rc1 -> fixed: added 2 claim rules for (6)'s forward-vs-cash window pair and provenance stamp, etf_book_vs_cash.first_bar/last_bar/generated/cutoff; check unmapped 4->0 verdict PRINTED_DATES_AGREE rc0; selftest 41/41; leg re-run rc0). regime_cap_compliance_cost + regime_cap_binding_days re-run rc0 (were STALE not broken). fundamental still rc2 (sina Read timed out = source, not us). pool_dualrun ZERO-DRIFT streak 51; attrition CLEAN; orphans=0; contention rc0; orders unacked=0",
  "did_round": 2192,
  "donchian_repair_r2144": {
   "card_flips": [
@@ -898,7 +898,7 @@
   "py_faces": 21,
   "report": "results/_orphan_face_probe.bm-c.json"
  },
- "orphan_faces": 1,
+ "orphan_faces": 0,
  "orphan_note": "orphan face probe: py_faces 8, orphans 0",
  "orphan_probe_r2055": "orphans=0 (py_faces=6, resident_servers=0) 零杀",
  "orphan_python_faces_r2412": 0,
@@ -1762,7 +1762,7 @@
  "recent_artifact": "results/paired_book_ticket.json (bar 2026-11-26, selftest 19/19) + qa/paired-book-ticket-r2174.md",
  "repo_contention": "rc=3 CONTENTION peer interactive pid=76004 alive (21:35 start, 21:53 writing research/ETF_BOOK_*.md); S6 chain pid 59588 at 354/446 legs -> new-files-only round",
  "report_sweep_r2209": "The r2208 row was one instance, not the defect: a file-wide sweep of round_reports-bm-c.md found 13 table rows with literal %s/%d slots (8 of them heads), 55 double-percent escapes, and 7 rows that had also lost their leading pipe. Repaired mechanically without inventing values: lost timestamp -> '(ts-lost · 行由 <sha> 落盘)' with the sha from git blame HEAD (working-tree blame returns 0000000), lost round -> '(round-lost)' (line 1905 names the bracketing rounds r1682/r1683b instead of guessing 1683), other slots -> '(值丢失)', '%%' -> '%'. Final check: zero placeholders in the file. 8 scripts results/_r2209bmc_fix_*.py, all committed.",
- "round": 2508,
+ "round": 2510,
  "round_1685_next": "next (P0): the second P1 candidate from the same order -- moneyflow/LHB IC reference batch (20 min, lane already claimed and parked on a source-blocked panel). Second: the basis face now needs the two things it explicitly did not do -- roll slippage + margin occupancy, and monthly vs quarterly roll -- before anyone sizes a position on it; and the discount-width timing test (basis percentile vs next 20d carry) is the cheapest way to turn a static premium into a rule.",
  "round_1685_note": "PRODUCT. O-20261114-2325 section 3 P1 named two candidates; the first (index-futures basis) was still PARTIAL because nobody had started it. Started and closed the kill test in one pass. The premium is real and decision-sized: net carry (futures carry minus the ETF that would otherwise be held) is IC +4.16%/yr and IM +6.00%/yr against the frozen 3.0% bar, IF +0.80 and IH +1.74 fail it -- OPEN. The number a reader must not miss is that the discount died in 2021-2024 (IC -3.19%/yr in 2024) and came back in 2025-2026 (IC +11.0/+9.4, IM +14.4/+11.7): the nine-year median blends a dead era with a live one, so both are printed. Data bias handled first: sina's main-continuous series is raw, so a roll is a price step a holder never eats; rolls are detected as a basis step 8x the median step and excluded, the gap reported separately. Index panel fetched and cached (4 indices, 2017-01-17..2026-11-13). One self-exposure: C3 was written as |ETF-index|<=1%/yr assuming a one-for-one tracker; this repo's own panel says the funds accrue +1.77/+0.88/+2.96%/yr of dividends the price index does not, so the ruler was revised to a dividend band plus net-of-drift carry and the original is preserved in verdict.criteria_revision -- read under the original ruler the face goes back to KILL. Selftest 9/9, pushed a3a7d8dace.",
  "round_1686_next": "next (P0): the order named moneyflow/LHB IC reference batch as the second P1 candidate and it stays claimed; the panel was source-blocked, so check the collector self-heal before starting. Second: if the basis line is kept alive, the only untried axis is roll timing (monthly vs quarterly) and the discount-width timing test (basis percentile vs next 20d carry) -- both change the notional percentage, neither changes the dilution that kills the money face at 8% vol.",
@@ -2079,7 +2079,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2509,
+ "round_no": 2510,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
@@ -2910,7 +2910,7 @@
  "status": "round-closed",
  "sync": "origin/main == HEAD (bb9baabd2d)",
  "takeover_note": "the 2026-11-16 14:05 round was silence-killed at 14:38 with 25 min of no output; it had already written the whole face (14:19) plus card E679 and the CODELY lines, so this 14:40 round took over the closeout instead of redoing science: no script, number or verdict changed here",
- "task": "r2156: the label census check only compared two papers with each other -- it now re-derives 411 pairs from the panel and tells a stale face from a real defect",
+ "task": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
  "task_board": "fleet/tasks total 188 open 0",
  "tasks_r2192": "Bigmoney-IterationLoop 上次 23:55:01 结果 -2147020576=0x80070020 共享冲突=上个实例持锁（进程面 23:40 与 23:56 两实例在活），非任务故障，下一轮勿当红；23:40 实例至 00:02 无新鲜产物写入，下一轮若仍无推进按停滞>20min 处置；本轮未注册未重启（D-20261116-12）；Bigmoney-LoopWatchdog 就绪",
  "tick_floor_r2460": {
@@ -3063,8 +3063,8 @@
   "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
  },
  "ˮλ": "healthy",
- "下个里程碑": "干净窗把相位三面（r2484/r2486/r2487）接进 S6 链腿并在 check 契约里印 STALE（<=48h）",
- "下个里程碑_due": "2026-12-07",
+ "下个里程碑": "(a) 链 340→476（剩 136 腿，他宿主可能接力；本机约 4 片×8min）(b) moneyflow_dc 平行面板满 5 个交易日（约 12-11）后做首体检（≤48h）",
+ "下个里程碑_due": "2026-12-08T10:30+08:00",
  "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
  "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
  "下个里程碑_r2203": "共享面回落补 CEO 页小节（ceo_live_usage.py 三面新节 + 冒烟腿），窗 ≤48h",
@@ -3077,11 +3077,11 @@
  "下个里程碑_r2221": "把第 42 个「容量未测」补成一张面：金/螺纹/原油 TSMOM 的容量与冲击（现为未测），或把 basis 两张卡的口径（脸判 GO 与资本线 WITHDRAWN 并存）写进一个可下单条件句；窗 <=48h",
  "下轮指针": "resume S6 chain round 2490 from i=196; moneyflow EM channel still dead (needs bm-a seat or source switch); atlas_family rc=2 = slow+mechanism failure, not a hang",
  "名册更新_r2090": "名册在本轮提交之后又被一次冒烟推进（logs/smoke_legs.json ts 14:36:02 → 15:05:57，767 腿 760 PASS / 7 FAIL）；新装契约真的点火了一次：`smoke_red_recheck --check` 打 **STALE（14:36:02 -> 15:05:57）rc2** → 链腿自动付 **0.9s** 重问 → 面回到 15:05:57 且腿绿（2/2 rc0）。新读数：分诊 CONTRADICTION 1 / STALE_OR_MISSING 0 / UNCLASSIFIED 6；7 腿重问 1 真红（etf_book_promotion_provenance）+ 6 内联无可独立命令。轮报正文里的「18 FAIL @14:36:02」是那一刻的真读数，本节是同一轮内的更新版本，不追改正文。",
- "孤儿面": 1,
+ "孤儿面": 0,
  "孤儿面_note": "round-zero orphan_face_probe: py_faces=4, orphans=0, resident_servers=1",
- "当前任务": "r2395 收口：复核并接链前窗遗留的 Y4 分母面",
+ "当前任务": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）",
  "当前任务_en": "r2044: the wait is not a price offset but a cost -- park the unspent cash in the published cash leg and the five-session build-out nets 166.6 CNY at p95 instead of 264.5",
- "当前活": "相位分散曲线：一本书拆成 K 本的稳健性曲线，K=4 拿满边际",
+ "当前活": "S6 链推到 340/476 腿，并修红 CEO 页「日词」面（4 处日期没有规则可核 → 0）",
  "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
  "新判词_r2196": {
   "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3092,7 +3092,7 @@
  },
  "最新判词": "HIGH_PREMIUM_PAYS",
  "最新实物": "research/IDX-FUT-BASIS-FUNDING.md + qa/work-bank-supply-word-face-r2315.md @2026-11-30T08:3x",
- "最近实物": "scripts/etf_book_phase_k_curve.py + results/etf_book_phase_k_curve.json (K=1..20, 2026-12-06T00:2x+08:00)",
+ "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\live_usage_day_words.py（2026-12-06 10:3x）+ results\\live_usage_day_words.json",
  "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
  "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
  "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -3359,5 +3359,6 @@
   "gap_probe": "results/moneyflow_history_probe.json (r2508: 3 reachable shapes of the only reachable report return a single date; 4 plausible per-symbol-series report names do not exist)",
   "gap_sessions": 9,
   "splice_map": "results/moneyflow_splice_map.json (CONTINUITY_NOT_ASSUMABLE)"
- }
+ },
+ "current_activity": "r2510: S6 链 321->340 腿（20 腿片 19 rc0）+ 修红：CEO 页日词面 4 处日期补映射规则（unmapped 4->0、verdict PRINTED_DATES_AGREE、selftest 41/41）"
 }

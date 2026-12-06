@@ -473,6 +473,15 @@ CLAIM_RULES = [
      ["cap_vs_book.priced_on"]),
     (re.compile(r"(?P<sym>\d{6})：[\d.]+（[+\-]?[\d.]+%·LAGGED·bar " + _D),
      ["intraday.rows[symbol={sym}].latest_bar"]),
+    # r2510: ⑥'s forward-vs-cash block was published without mapping rules, so its own window
+    # pair and its provenance stamp (4 printed dates) stayed unclaimed and the leg could never
+    # be green. Both sentences quote fields this page already carries on `etf_book_vs_cash`,
+    # so this is a mapping debt, not a content defect (r1912 family).
+    (re.compile(r"同一段 \d+ 个 bar（" + _D + "→" + _D + r"）"),
+     ["etf_book_vs_cash.first_bar", "etf_book_vs_cash.last_bar"]),
+    (re.compile(r"etf_book_forward_vs_cash\.json`?（generated " + _D +
+                r"T[\d:+]+·cutoff " + _D),
+     ["etf_book_vs_cash.generated", "etf_book_vs_cash.cutoff"]),
 ]
 
 # A date that rides inside a file name (`TICKET-2026-11-17.json`) names a paper; it does not
