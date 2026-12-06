@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-12-04",
  "capital_cny": 1000000.0,
- "generated": "2026-12-06T04:59:57+08:00",
+ "generated": "2026-12-06T09:32:34+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.9094,
  "config": {
@@ -649,10 +649,9 @@
  },
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
-  "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 2 different panels (0da5db6f, 88a32646): per-cell deltas across worlds are world differences, not rule effects",
+  "verdict": "ONE_WORLD",
+  "detail": "all 11 faces priced 88a32646bfc409ac",
   "panels": [
-   "0da5db6fb52db845",
    "88a32646bfc409ac"
   ],
   "arms": 10,
@@ -673,16 +672,7 @@
     "faces": [
      "baseline",
      "buffer_k02",
-     "buffer_k05"
-    ],
-    "last": "2026-12-04",
-    "bars": 5295,
-    "columns": 1654,
-    "bars_fewer_than_newest": 0
-   },
-   {
-    "digest": "0da5db6fb52db845",
-    "faces": [
+     "buffer_k05",
      "buffer_k05_cost20",
      "buffer_k10",
      "buffer_k20",
@@ -692,18 +682,16 @@
      "cost20",
      "cost40"
     ],
-    "last": "2026-12-02",
-    "bars": 5293,
-    "columns": 1650,
-    "bars_fewer_than_newest": 2
+    "last": "2026-12-04",
+    "bars": 5295,
+    "columns": 1654,
+    "bars_fewer_than_newest": 0
    }
   ],
-  "priced_same_panel": false,
+  "priced_same_panel": true,
   "comparable": [
    "buffer_k02",
-   "buffer_k05"
-  ],
-  "withheld": [
+   "buffer_k05",
    "buffer_k05_cost20",
    "buffer_k10",
    "buffer_k20",
@@ -713,18 +701,10 @@
    "cost20",
    "cost40"
   ],
+  "withheld": [],
   "cost_axis": {
-   "readable": false,
-   "withheld": [
-    "buffer_k05_cost20",
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40",
-    "cost0",
-    "cost05",
-    "cost20",
-    "cost40"
-   ],
+   "readable": true,
+   "withheld": [],
    "arms": [
     {
      "arm": "buffer_k02",
@@ -740,50 +720,50 @@
     },
     {
      "arm": "buffer_k05_cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.05 at 20bp/side -- the interaction neither family tested: does a buffer that is harmless at 10bp recover any of the -1.41pp the 20bp toll costs?"
     },
     {
      "arm": "buffer_k10",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)"
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
      "arm": "cost0",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "0bp/side on the whole grid (no toll at all) -- if the ordering only appears here, the ordering is bought with the toll and the 10bp reading stands"
     },
     {
      "arm": "cost05",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "5bp/side on the whole grid (half the production toll)"
     },
     {
      "arm": "cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
      "arm": "cost40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "40bp/side on the whole grid (4x the production toll -- does 'the cadence is quotable' have a toll ceiling, and does the ordering vanish first?)"
     }
    ]
@@ -803,8 +783,8 @@
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "2 of 5 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 5,
+   "detail": "2 of 6 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "n_reject": 6,
    "n_reject_standing": 2,
    "standing": [
     "buffer_k05_cost20",
@@ -814,6 +794,7 @@
     "buffer_k02",
     "buffer_k05",
     "buffer_k10",
+    "buffer_k20",
     "cost0",
     "cost05",
     "cost20"
@@ -821,6 +802,7 @@
    "overstated": [
     "buffer_k05",
     "buffer_k10",
+    "buffer_k20",
     "cost20"
    ],
    "understated": [
@@ -859,17 +841,17 @@
     },
     {
      "arm": "buffer_k20",
-     "frozen_label": "NOT-SEPARABLE",
+     "frozen_label": "REJECT",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 8
+     "cells_positive": 9
     },
     {
      "arm": "buffer_k40",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 10
+     "cells_positive": 9
     },
     {
      "arm": "cost0",
@@ -906,47 +888,37 @@
   },
   "receipt": {
    "present": true,
-   "stale": true,
+   "stale": false,
    "group": "all",
    "group_arms": 11,
-   "group_verdict": "SPLIT_WORLDS",
-   "world": null,
+   "group_verdict": "ONE_WORLD",
+   "world": "88a32646bfc409ac",
    "world_now": "88a32646bfc409ac",
    "bar": "2026-12-04",
    "covers_family": true,
    "family": {
-    "stale_arms": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
-     "cost0",
-     "cost05",
-     "cost20",
-     "cost40",
-     "buffer_k05_cost20"
-    ],
+    "stale_arms": [],
     "total": 11
    },
-   "detail": "the run itself left 2 panels across its own faces (0da5db6f, 88a32646)",
+   "detail": "the whole family (11 arms) paid for 88a32646 -- still the family's world (bar 2026-12-04)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-04T18:51:51+0800",
-   "elapsed_sec": 1001.5,
+   "generated": "2026-12-06T09:08:20+0800",
+   "elapsed_sec": 530.0,
    "rebuilt": [
-    "base",
-    "buffer_k02",
-    "buffer_k05"
+    "cost40",
+    "buffer_k05_cost20"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +1.037pp at k=0.30 (slope +3.673, intercept -0.065); the harvested arm's own 12 cells say +0.683pp (median); gap -0.354pp against tolerance 0.216pp = 3.0x the fit's largest in-sample residual (0.072pp, floored at 0.05); cell spread of the same arm: -0.765 .. +1.640pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
-   "verdict": "REFUTED",
+   "detail": "the fit says +0.419pp at k=0.30 (slope +1.110, intercept +0.086); the harvested arm's own 12 cells say +0.683pp (median); gap +0.264pp against tolerance 1.056pp = 3.0x the fit's largest in-sample residual (0.352pp, floored at 0.05); cell spread of the same arm: -0.765 .. +1.640pp (12 cells), i.e. the median is not the book; the line predicts a point it never saw, on the widest gap it spans -- the ",
+   "verdict": "HOLDS",
    "buffer_k": 0.3,
-   "predicted_pp": 1.037,
+   "predicted_pp": 0.419,
    "observed_pp": 0.683,
-   "gap_pp": -0.354,
-   "tolerance_pp": 0.216,
+   "gap_pp": 0.264,
+   "tolerance_pp": 1.056,
    "evidence_cutoff": "2026-10-29"
   }
  }
