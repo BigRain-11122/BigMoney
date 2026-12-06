@@ -1,0 +1,211 @@
+{
+ "book": {
+  "bar": "2026-12-04",
+  "cash": 0.090616,
+  "n_names": 12,
+  "names": [
+   "159207",
+   "159519",
+   "159655",
+   "510210",
+   "510760",
+   "511180",
+   "512040",
+   "513500",
+   "513630",
+   "513650",
+   "513690",
+   "562060"
+  ],
+  "scale": 0.909384,
+  "weight_per_name": 0.075782
+ },
+ "caveats": [
+  "equal weight is the book's own rule (etf_book_forward.py:638 w = 1/len); a different weighting inside the sleeve moves the holding beta, it does not move the members",
+  "the members' own betas drift with window length by 20-40pp (512040 0.747 full -> 0.498 r250; 513690 0.574 -> 0.207), so a long window is not a more stable estimate of the same thing",
+  "this face does not size anything; it says which published number describes today's book"
+ ],
+ "evidence_cutoff": "2026-12-04",
+ "face": "etf_book_beta_holding_ruler",
+ "gaps": {
+  "expanding": {
+   "gap_pp": -1.295,
+   "holding": 0.424158,
+   "regression": 0.437108,
+   "window_bars": 0
+  },
+  "roll250": {
+   "gap_pp": -3.454,
+   "holding": 0.405626,
+   "regression": 0.440166,
+   "window_bars": 250
+  },
+  "roll500": {
+   "gap_pp": 3.5335,
+   "holding": 0.463506,
+   "regression": 0.428171,
+   "window_bars": 500
+  },
+  "roll756": {
+   "gap_pp": 17.094,
+   "holding": 0.439507,
+   "regression": 0.268567,
+   "window_bars": 756
+  }
+ },
+ "holding_beta": {
+  "0": 0.424158,
+  "1260": 0.435257,
+  "250": 0.405626,
+  "500": 0.463506,
+  "756": 0.439507
+ },
+ "panel_basis": {
+  "basis": "ledger_panel_repair_flips",
+  "flip_prints_repaired": 169,
+  "order_sheet_repairs": true,
+  "panel_digest": "88a32646bfc409ac",
+  "why": "the ledger prices on the same repaired panel it publishes from; the holding ruler must read the same prints or the two rulers differ by construction"
+ },
+ "per_name": {
+  "159207": {
+   "beta_by_window": {
+    "0": 0.2412907483415688,
+    "1260": 0.2412907483415688,
+    "250": 0.20644495982612185,
+    "500": 0.2412907483415688,
+    "756": 0.2412907483415688
+   },
+   "n_obs": 403
+  },
+  "159519": {
+   "beta_by_window": {
+    "0": 0.548640407290817,
+    "1260": 0.548640407290817,
+    "250": 0.3845030109957063,
+    "500": 0.5260342823037989,
+    "756": 0.5402950515263447
+   },
+   "n_obs": 788
+  },
+  "159655": {
+   "beta_by_window": {
+    "0": 0.2736336153330962,
+    "1260": 0.2736336153330962,
+    "250": 0.5849267780449887,
+    "500": 0.5939849072761327,
+    "756": 0.2897418832031198
+   },
+   "n_obs": 998
+  },
+  "510210": {
+   "beta_by_window": {
+    "0": 0.7175261653312671,
+    "1260": 0.8297980734330183,
+    "250": 0.7300307213919727,
+    "500": 0.774330041133549,
+    "756": 0.8603785042000262
+   },
+   "n_obs": 3479
+  },
+  "510760": {
+   "beta_by_window": {
+    "0": 0.7493566602096912,
+    "1260": 0.7753692699932574,
+    "250": 0.7531180333361925,
+    "500": 0.7765603471114424,
+    "756": 0.8186621054408698
+   },
+   "n_obs": 1510
+  },
+  "511180": {
+   "beta_by_window": {
+    "0": 0.30249165727919625,
+    "1260": 0.32624209221315714,
+    "250": 0.4298905261238672,
+    "500": 0.4048855057756834,
+    "756": 0.34199901245680764
+   },
+   "n_obs": 1520
+  },
+  "512040": {
+   "beta_by_window": {
+    "0": 0.7467307766150342,
+    "1260": 0.7248643577203422,
+    "250": 0.4978989502928394,
+    "500": 0.6098550156691251,
+    "756": 0.7236742440781824
+   },
+   "n_obs": 1943
+  },
+  "513500": {
+   "beta_by_window": {
+    "0": 0.1889254759550931,
+    "1260": 0.18195000946685813,
+    "250": 0.5456176613928855,
+    "500": 0.5209504413732381,
+    "756": 0.24069071436440578
+   },
+   "n_obs": 3131
+  },
+  "513630": {
+   "beta_by_window": {
+    "0": 0.4457561392375923,
+    "1260": 0.4457561392375923,
+    "250": 0.16611116280467872,
+    "500": 0.35649173150514196,
+    "756": 0.4457561392375923
+   },
+   "n_obs": 723
+  },
+  "513650": {
+   "beta_by_window": {
+    "0": 0.28840414602403813,
+    "1260": 0.28840414602403813,
+    "250": 0.605122767361265,
+    "500": 0.5802560198310631,
+    "756": 0.29873302687950143
+   },
+   "n_obs": 889
+  },
+  "513690": {
+   "beta_by_window": {
+    "0": 0.5738928489661924,
+    "1260": 0.5871624588146082,
+    "250": 0.20655682506321332,
+    "500": 0.39853794527048664,
+    "756": 0.4779711647149157
+   },
+   "n_obs": 1345
+  },
+  "562060": {
+   "beta_by_window": {
+    "0": 0.520427848184695,
+    "1260": 0.520427848184695,
+    "250": 0.24232069814586174,
+    "500": 0.3331301370824922,
+    "756": 0.520427848184695
+   },
+   "n_obs": 709
+  }
+ },
+ "regression_beta": {
+  "expanding": 0.437108,
+  "roll250": 0.440166,
+  "roll500": 0.428171,
+  "roll756": 0.268567
+ },
+ "regression_cutoff": "2026-12-04",
+ "ruler": "holding (equal weight inside the scaled sleeve, cash at zero beta)",
+ "verdict": "ONE_WINDOW_MEASURES_A_DIFFERENT_BOOK",
+ "why": "the roll756 window is 17.09pp from the holding ruler while every other window is within 3.53pp",
+ "window_bars": [
+  0,
+  250,
+  500,
+  756,
+  1260
+ ],
+ "worst_gap_pp": 17.094,
+ "worst_window": "roll756"
+}

@@ -1882,6 +1882,16 @@ LEGS = [
     ("etf_book_beta_reachability",
      ["python", "scripts/etf_book_beta_reachability.py", "check"],
      ["python", "scripts/etf_book_beta_reachability.py", "run"]),
+    # r2546: every face above reads the book as one return series and regresses it. r2545 put two
+    # of them on one panel basis and they agreed -- an agreement between two readings of the same
+    # ruler is not a cross-check. This leg asks the twelve names the order sheet actually holds
+    # for their own betas and weights them; the only window it splits from the regression ruler is
+    # roll756 (17.1pp), which is ~3 years of re-decisions, i.e. names that are not today's names.
+    # check is ~0.4s (receipt-only, prints STALE rc3 when the roster or panel digest moved); run
+    # re-prices 13 series, ~3s.
+    ("etf_book_beta_holding_ruler",
+     ["python", "scripts/etf_book_beta_holding_ruler.py", "check"],
+     ["python", "scripts/etf_book_beta_holding_ruler.py", "run"]),
     ("etf_book_width_null_production", ["python", "scripts/etf_book_width_null_production.py"]),
     # r1646: the null face above answers "is the width sign the panel's or the score's", and the
     # reader was left with no way to tell "no width effect" from "this ruler cannot see one".
