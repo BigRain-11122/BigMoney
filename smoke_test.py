@@ -8318,6 +8318,14 @@ def main() -> int:
              "scripts/etf_book_drawdown_mechanism.py", ["--selftest"]),
             ("product: etf_book_drawdown_mechanism (verdict, control and lever re-derive)", 
              "scripts/etf_book_drawdown_mechanism.py", ["run", "--check"]),
+            # r2558: the head-to-head r2557 asked for -- two NAME-level repairs (own 120-bar
+            # trend, beta<=1.0 veto) through the same N35_R20 engine on the one window r2557
+            # named. The base arm must be run_book to 1e-9, and the window drawdown must take
+            # its peak from inside the window (borrowing an outside peak makes every arm worse).
+            ("product: etf_book_resid_repair (name-level repairs vs the beta cap)",
+             "scripts/etf_book_resid_repair.py", ["--selftest"]),
+            ("product: etf_book_resid_repair (verdict, identity and window ruler re-derive)",
+             "scripts/etf_book_resid_repair.py", ["run", "--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

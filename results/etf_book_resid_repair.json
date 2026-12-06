@@ -1,0 +1,89 @@
+{
+ "evidence_cutoff": "2026-12-04",
+ "universe": 1545,
+ "n_hold": 35,
+ "rebal": 20,
+ "cost_bp_side": 8,
+ "arms": [
+  "base",
+  "own_trend",
+  "beta_veto"
+ ],
+ "rows": [
+  {
+   "arm": "base",
+   "cagr": 0.1316,
+   "sharpe": 0.918,
+   "maxdd": -0.2593,
+   "window_dd": -0.25927301625553467,
+   "pickable_share": 1.0,
+   "skip_rate": 0.0,
+   "rebalances": 84,
+   "skips": 0
+  },
+  {
+   "arm": "own_trend",
+   "cagr": 0.1155,
+   "sharpe": 0.744,
+   "maxdd": -0.3148,
+   "window_dd": -0.2858095664142606,
+   "pickable_share": 0.2149,
+   "skip_rate": 0.2024,
+   "rebalances": 67,
+   "skips": 17
+  },
+  {
+   "arm": "beta_veto",
+   "cagr": 0.0618,
+   "sharpe": 0.639,
+   "maxdd": -0.2149,
+   "window_dd": -0.2149244435910279,
+   "pickable_share": 0.2091,
+   "skip_rate": 0.2381,
+   "rebalances": 64,
+   "skips": 20
+  }
+ ],
+ "engine_identity": {
+  "identical": true,
+  "max_abs_curve_dev": 0.0,
+  "cell": "N35_R20"
+ },
+ "verdict_block": {
+  "verdict": "REPAIR_PARTIAL",
+  "baseline": {
+   "window_dd": -0.25927301625553467,
+   "cagr": 0.1316,
+   "maxdd": -0.2593,
+   "sharpe": 0.918,
+   "skip_rate": 0.0
+  },
+  "best_arm": {
+   "arm": "beta_veto",
+   "window_dd": -0.2149244435910279,
+   "cagr": 0.0618,
+   "maxdd": -0.2149,
+   "sharpe": 0.639,
+   "skip_rate": 0.2381
+  },
+  "window_dd_gain_pp": 4.4349,
+  "cagr_change_pp": -6.98,
+  "window": [
+   "2021-09-14",
+   "2022-11-01"
+  ],
+  "beta_cap_reference": {
+   "verdict": "BETA_CAP_DOES_NOT_PAY_FOR_ITSELF",
+   "window_dd_pp_from_r2557": 12.44,
+   "cagr_pp_from_r2557": -7.86
+  }
+ },
+ "verdict": "REPAIR_PARTIAL",
+ "notes": [
+  "window_dd is each arm's own drawdown INSIDE 2021-09-14 -> 2022-11-01, read from that window's running peak, so the arms share one ruler (RR1).",
+  "pickable_share is the share of name-days the mask left eligible; a low share means the arm is mostly cash and must be read as one (RR4).",
+  "skip_rate counts decisions with fewer than N_HOLD eligible names; those decisions hold the previous book unchanged, they are not padded.",
+  "own_trend and beta_veto change WHICH names are pickable, not how much exposure the book takes -- the position-level beta cap r2557 priced stays priced.",
+  "beta uses a trailing 250-bar window against the equal-weight bond-free universe; it is causal at each decision."
+ ]
+}

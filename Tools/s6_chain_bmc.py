@@ -3713,6 +3713,13 @@ LEGS = [
     ("etf_book_drawdown_mechanism",
      ["python", "scripts/etf_book_drawdown_mechanism.py", "run", "--check"],
      ["python", "scripts/etf_book_drawdown_mechanism.py", "run"]),
+    # r2558: the head-to-head r2557 asked for. Two NAME-level repairs (own 120-bar trend,
+    # beta<=1.0 veto) run through the same N35_R20 engine and are measured on the one window
+    # r2557 named. The control is engine identity to 1e-9; the window ruler takes its peak
+    # from inside the window only (borrowing an outside peak would make every arm look worse).
+    ("etf_book_resid_repair",
+     ["python", "scripts/etf_book_resid_repair.py", "run", "--check"],
+     ["python", "scripts/etf_book_resid_repair.py", "run"]),
 ]
 
 

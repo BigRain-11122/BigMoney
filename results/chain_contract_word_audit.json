@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-07T07:12:39+0800",
+ "generated": "2026-12-07T07:32:40+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "9befec4094c5449be69b090477fe41f43c3e45b1bb0a1d85fe5042523b24c451",
- "n_legs": 501,
- "n_writer_legs": 242,
- "n_candidates": 15,
- "n_probed": 15,
+ "chain_sha256": "c0b4574f5f3896a127b34e036b2be5b53a6cb01577545b992b0020b13a0d6892",
+ "n_legs": 502,
+ "n_writer_legs": 243,
+ "n_candidates": 16,
+ "n_probed": 16,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 6.4,
+ "elapsed_sec": 7.8,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -265,6 +265,25 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"WIDTH_BUYS_EQUITY\", \"arm\": \"N35_R20\", \"owner\": \"equity\"}"
+  },
+  {
+   "leg": "etf_book_resid_repair",
+   "script": "scripts/etf_book_resid_repair.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_resid_repair.py",
+    "run",
+    "--check"
+   ],
+   "script_sha256": "e99fd1b96dcc18ed65750116ce1c3b25ff83d06ef63e292b7591f5e0c052de1f",
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"REPAIR_PARTIAL\", \"window_dd_gain_pp\": 4.4349}"
   }
  ]
 }
