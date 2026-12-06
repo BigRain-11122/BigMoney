@@ -1,0 +1,155 @@
+{
+ "evidence_cutoff": "2026-12-04",
+ "universe": 1545,
+ "n_hold": 35,
+ "rebal": 20,
+ "cost_bp_side": 8,
+ "arms": [
+  "base",
+  "veto_hold",
+  "veto_cash",
+  "base_same_skip_cash"
+ ],
+ "skip_calendar_dates": 20,
+ "skip_calendar_dates_in_window": 0,
+ "skip_calendar_first": [
+  "2020-01-02",
+  "2020-02-07",
+  "2020-03-06",
+  "2020-04-03",
+  "2020-05-07"
+ ],
+ "skip_calendar_last": [
+  "2021-03-31",
+  "2021-04-29",
+  "2021-06-01",
+  "2021-06-30",
+  "2021-07-28"
+ ],
+ "rows": [
+  {
+   "arm": "base",
+   "on_skip": "hold",
+   "forced_calendar": false,
+   "cagr": 0.1316,
+   "sharpe": 0.918,
+   "maxdd": -0.2593,
+   "window_dd": -0.25927301625553467,
+   "pickable_share": 1.0,
+   "skip_rate": 0.0,
+   "rebalances": 84,
+   "skips": 0
+  },
+  {
+   "arm": "veto_hold",
+   "on_skip": "hold",
+   "forced_calendar": false,
+   "cagr": 0.0618,
+   "sharpe": 0.639,
+   "maxdd": -0.2149,
+   "window_dd": -0.2149244435910279,
+   "pickable_share": 0.2091,
+   "skip_rate": 0.2381,
+   "rebalances": 64,
+   "skips": 20
+  },
+  {
+   "arm": "veto_cash",
+   "on_skip": "cash",
+   "forced_calendar": false,
+   "cagr": 0.0618,
+   "sharpe": 0.639,
+   "maxdd": -0.2149,
+   "window_dd": -0.2149244435910279,
+   "pickable_share": 0.2091,
+   "skip_rate": 0.2381,
+   "rebalances": 64,
+   "skips": 20
+  },
+  {
+   "arm": "base_same_skip_cash",
+   "on_skip": "cash",
+   "forced_calendar": true,
+   "cagr": 0.0752,
+   "sharpe": 0.708,
+   "maxdd": -0.2593,
+   "window_dd": -0.2592730162555339,
+   "pickable_share": 1.0,
+   "skip_rate": 0.2381,
+   "rebalances": 64,
+   "skips": 20
+  }
+ ],
+ "engine_identity": {
+  "identical": true,
+  "max_abs_curve_dev": 0.0,
+  "cell": "N35_R20"
+ },
+ "verdict_block": {
+  "verdict": "THE_GAIN_IS_MOSTLY_SELECTION",
+  "why": "100% of the +4.43pp comes from which names the veto allows",
+  "window": [
+   "2021-09-14",
+   "2022-11-01"
+  ],
+  "base_window_dd": -0.259273,
+  "selection_leg_pp": 4.4349,
+  "cash_leg_pp": 0.0,
+  "total_pp": 4.4349,
+  "published_gain_pp": 4.4349,
+  "hold_through_pp": 0.0,
+  "published_depends_on_no_sale": false,
+  "reproduction_ok": true,
+  "r2558_reference_pp": 4.43,
+  "legs": {
+   "cagr_change_pp": {
+    "veto_hold": -6.98,
+    "veto_cash": -6.98,
+    "base_same_skip_cash": -5.64
+   },
+   "skips": {
+    "base": 0,
+    "veto_hold": 20,
+    "veto_cash": 20,
+    "base_same_skip_cash": 20
+   }
+  },
+  "cagr_legs_pp": {
+   "cash_leg": -5.64,
+   "selection_leg": -1.34,
+   "total": -6.98
+  },
+  "skip_dates": [
+   "2020-01-02",
+   "2020-02-07",
+   "2020-03-06",
+   "2020-04-03",
+   "2020-05-07",
+   "2020-06-04",
+   "2020-07-06",
+   "2020-08-03",
+   "2020-08-31",
+   "2020-09-28",
+   "2020-11-03",
+   "2020-12-01",
+   "2020-12-29",
+   "2021-01-27",
+   "2021-03-03",
+   "2021-03-31",
+   "2021-04-29",
+   "2021-06-01",
+   "2021-06-30",
+   "2021-07-28"
+  ]
+ },
+ "verdict": "THE_GAIN_IS_MOSTLY_SELECTION",
+ "notes": [
+  "One ruler: every arm's drawdown is read inside 2021-09-14 -> 2022-11-01 from that window's own running peak (r2558 RR1), so no arm borrows a peak from outside the window.",
+  "cash leg = base_same_skip_cash - base, i.e. the veto's skip CALENDAR applied to the base book; selection leg = veto_cash - base_same_skip_cash, i.e. the names, with the calendar held fixed. They sum to veto_cash - base exactly.",
+  "hold_through_pp = veto_hold - veto_cash: the part of r2558's published number that exists only because 'hold the previous book' never realises the skip.",
+  "veto_cash and base_same_skip_cash pay turnover for liquidating; veto_hold does not trade on a skip. That difference is the thing being measured, not an oversight.",
+  "skip_rate counts decisions with fewer than N_HOLD eligible names; the calendar control reuses exactly those dates.",
+  "skip_calendar_dates_in_window==0 means the cash leg is structurally zero: no skip bar lives inside 2021-09-14 -> 2022-11-01, so liquidating or holding on those bars cannot move a drawdown read inside that window. Read the zero as 'the calendar never fired here', never as 'cash is free'.",
+  "Exploratory: one book, one engine, one cutoff, N35/R20/8bp. Not a new backtest -- same panel, same score, same clock, only the skip treatment."
+ ]
+}

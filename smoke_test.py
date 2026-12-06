@@ -8326,6 +8326,16 @@ def main() -> int:
              "scripts/etf_book_resid_repair.py", ["--selftest"]),
             ("product: etf_book_resid_repair (verdict, identity and window ruler re-derive)",
              "scripts/etf_book_resid_repair.py", ["run", "--check"]),
+            # r2559: splits r2558's +4.43pp into a cash leg and a selection leg on one
+            # ruler -- base / veto_hold / veto_cash / base_same_skip_cash (the veto's skip
+            # CALENDAR applied to the base book). The selftest pins the reproduction gate
+            # (a moved published number must read INPUT_DRIFT), both leg sums, the
+            # hold-through number, and the calendar-transfer identity; the check leg
+            # re-derives the verdict and refuses an empty skip calendar.
+            ("product: etf_book_veto_decomposition (cash leg vs selection leg, frozen rules)",
+             "scripts/etf_book_veto_decomposition.py", ["--selftest"]),
+            ("product: etf_book_veto_decomposition (verdict re-derives, calendar non-empty)",
+             "scripts/etf_book_veto_decomposition.py", ["run", "--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

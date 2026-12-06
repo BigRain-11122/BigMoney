@@ -3720,6 +3720,16 @@ LEGS = [
     ("etf_book_resid_repair",
      ["python", "scripts/etf_book_resid_repair.py", "run", "--check"],
      ["python", "scripts/etf_book_resid_repair.py", "run"]),
+    # r2559: r2558 left two debts -- "how much of the +4.43pp is picking better names vs
+    # holding less" and RR4's "an arm that refuses to hold is cash in disguise". Four books
+    # on one ruler: base / veto_hold / veto_cash / base_same_skip_cash (the veto's skip
+    # CALENDAR applied to the base book), so the drawdown gain splits into a cash leg and a
+    # selection leg that sum exactly. Controls are engine identity to 1e-9 plus the
+    # calendar-transfer identity (forced calendar on the base book must equal the thin book's
+    # cash mode bit for bit -- otherwise the decomposition measures the calendar's bug).
+    ("etf_book_veto_decomposition",
+     ["python", "scripts/etf_book_veto_decomposition.py", "run", "--check"],
+     ["python", "scripts/etf_book_veto_decomposition.py", "run"]),
 ]
 
 
