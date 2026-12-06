@@ -3536,6 +3536,13 @@ LEGS = [
     ("astock_resid_veto_size_era",
      ["python", "scripts/astock_resid_veto_size_era.py", "check"],
      ["python", "scripts/astock_resid_veto_size_era.py", "run"]),
+    # r2524: r2519-r2523 all report GROSS B-A; this leg prices the bill and reports net
+    # side by side, so "is 2026 weak because the signal decayed or because turnover grew?"
+    # is re-derived whenever the panel advances. The bill is constant (~0.028pp/period);
+    # the decay is in the gross signal, and turnover falls (0.587 -> 0.249), so not crowding.
+    ("astock_resid_veto_year_cost",
+     ["python", "scripts/astock_resid_veto_year_cost.py", "check"],
+     ["python", "scripts/astock_resid_veto_year_cost.py", "run"]),
 ]
 
 

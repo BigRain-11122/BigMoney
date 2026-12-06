@@ -4501,16 +4501,29 @@
    "to": "2026-12-04",
    "from_page": "docs/live_book/LIVE-BOOK-20261203.json",
    "to_page": "docs/live_book/LIVE-BOOK-20261204.json",
-   "n_shared_leaves": 29674
+   "n_shared_leaves": 29675
   },
-  "verdict": "NO_AHEAD",
-  "n_ahead": 0,
+  "verdict": "AHEAD_DAY_IS_FLAT",
+  "n_ahead": 1,
   "n_moved": 0,
-  "n_all_identical": 0,
+  "n_all_identical": 1,
   "n_not_comparable": 0,
   "top_money_day": null,
   "top_unit_day": null,
-  "rows": [],
+  "rows": [
+   {
+    "key": "supply_capacity",
+    "bar": "2026-12-06",
+    "state": "ALL_IDENTICAL",
+    "n_shared": 13,
+    "n_identical": 12,
+    "n_moved": 0,
+    "money_day": null,
+    "unit_day": null,
+    "n_only_prev": 0,
+    "n_only_today": 0
+   }
+  ],
   "reading": "每节读的是比页头更新的一根 bar；这里量的是**同一批字段一个账面日动多少**（12-02→12-03 两页逐叶比较），给读者一个量级；**不是** 12-03→12-04 的实际差额——那一根没有票面，本面不估它。ALL_IDENTICAL＝那天该节每个叶子都相等（量到的零），NOT_COMPARABLE＝两天没有共同的叶子（量不了，不是零）。"
  },
  "lookahead": {
@@ -46428,7 +46441,7 @@
  "grid_ladder": {
   "artifact": "results/etf_book_grid_ladder.json",
   "machine": "bm-c",
-  "generated": "2026-12-04T20:48:08",
+  "generated": "2026-12-06T15:16:41",
   "evidence_cutoff": "2026-12-04",
   "prereg": {
    "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md",
@@ -47354,10 +47367,10 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 427.3,
+  "owner_silent_h": 428.0,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 427.3 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 428.0 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
