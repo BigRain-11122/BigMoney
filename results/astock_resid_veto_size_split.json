@@ -1,0 +1,119 @@
+{
+  "generated": "2026-12-06T13:50:09+08:00",
+  "evidence_cutoff": "2026-12-04",
+  "machine": "fluxgroup",
+  "kind": "astock_resid_veto_size_split",
+  "spec": {
+    "hold": 20,
+    "stride": 20,
+    "cost_one_side": 0.0008,
+    "veto_quantile": 4,
+    "terciles": [
+      "small",
+      "mid",
+      "large"
+    ]
+  },
+  "panel": {
+    "dates": 1678,
+    "symbols": 5184,
+    "first": "2020-01-02",
+    "last": "2026-12-04",
+    "frontier": "2026-12-04",
+    "frontier_sampled": 40,
+    "frontier_share": 1.0
+  },
+  "rebalances": 73,
+  "summary": {
+    "terciles": {
+      "small": {
+        "periods": 73,
+        "cagr_net_A": 0.13725167489507117,
+        "cagr_net_B": 0.1828578247168653,
+        "cagr_gross_A": 0.1409042649129073,
+        "cagr_gross_B": 0.19082464926936704,
+        "mean_A_pp": 1.4458500645593098,
+        "mean_B_pp": 1.791527611770126,
+        "paired": {
+          "periods": 73,
+          "mean_pp": 0.31740730783806215,
+          "se_pp": 0.062407842908839765,
+          "t": 5.086016324930579,
+          "zero_variance": false
+        }
+      },
+      "mid": {
+        "periods": 73,
+        "cagr_net_A": 0.08270822371392983,
+        "cagr_net_B": 0.12268244957096441,
+        "cagr_gross_A": 0.08618411047085717,
+        "cagr_gross_B": 0.12935860406140653,
+        "mean_A_pp": 0.9759483038639901,
+        "mean_B_pp": 1.2776560809314292,
+        "paired": {
+          "periods": 73,
+          "mean_pp": 0.2798554222032096,
+          "se_pp": 0.07102282151469674,
+          "t": 3.9403591160525653,
+          "zero_variance": false
+        }
+      },
+      "large": {
+        "periods": 73,
+        "cagr_net_A": -0.02743297839538683,
+        "cagr_net_B": -0.0020275703536097867,
+        "cagr_gross_A": -0.025891024486401792,
+        "cagr_gross_B": 0.002536248368816496,
+        "mean_A_pp": 0.01096945630407625,
+        "mean_B_pp": 0.22763926159776296,
+        "paired": {
+          "periods": 73,
+          "mean_pp": 0.19306174590043845,
+          "se_pp": 0.09859270196575494,
+          "t": 1.9581748146784361,
+          "zero_variance": false
+        }
+      }
+    },
+    "where_vetoed": {
+      "small": {
+        "vetoed": 17620,
+        "share": 0.32980814225549837
+      },
+      "mid": {
+        "vetoed": 17681,
+        "share": 0.33094992980814225
+      },
+      "large": {
+        "vetoed": 18124,
+        "share": 0.3392419279363594
+      }
+    },
+    "weights": {
+      "small": 0.33332958670997764,
+      "mid": 0.3333408265800447,
+      "large": 0.33332958670997764
+    },
+    "keep_weights": {
+      "small": 0.334210846816125,
+      "mid": 0.3339391611470756,
+      "large": 0.3318499920367994
+    },
+    "edge_contrib_pct": {
+      "small": 0.10312816864815082,
+      "mid": 0.10479572213322019,
+      "large": 0.05849740370375433
+    },
+    "edge_total_pct_per_rebalance": 0.26642129448512536
+  },
+  "verdict": "VETO_LIVES_IN_SMALL_CAP",
+  "verdict_detail": {
+    "t": {
+      "small": 5.086016324930579,
+      "mid": 3.9403591160525653,
+      "large": 1.9581748146784361
+    },
+    "large_veto_share": 0.3392419279363594,
+    "periods": 73
+  }
+}
