@@ -35,12 +35,20 @@ from scripts import etf_composite_pf as F            # noqa: E402
 from scripts import etf_phase_beta_target as BT     # noqa: E402
 from scripts import etf_book_order as O             # noqa: E402
 from scripts import etf_variants_null_rolling as V  # noqa: E402
+from scripts.etf_equity_alpha import repair_flips   # noqa: E402
 from config import PATHS                            # noqa: E402
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(PATHS.results_dir, "etf_book_beta_estimator_spread.json")
 MENU_DIR = os.path.join(PATHS.results_dir, "etf_book_beta_menu")
 CARD = os.path.join(BASE, "research", "ETF_BOOK_BETA_ESTIMATOR_SPREAD.md")
+
+# r2545: the ticket repairs single-day quote flips before it sizes (etf_book_order
+# REPAIR_PANEL), and r2543 moved the delivery column onto that same basis. This face was
+# still struck on the raw panel, so its beta band described a book nobody can order --
+# a band and a ticket quoted on two rulers (r2386). Same basis, declared on the face.
+BASIS_REPAIR = "repair_flips"
+BASIS_RAW = "raw"
 
 # windows in sessions; 250 ~ 1 trading year, 500 ~ 2y, 756 ~ 3y. The expanding one carries
 # min_periods=MIN_HIST so it is the rule's own estimator (r1254), not a second guess.
@@ -181,6 +189,14 @@ def verdict_of(spread_pp, agree_pp):
         return "UNMEASURABLE", "no estimator produced a beta on this panel"
     if agree_pp is None:
         return "NO_FACE_TO_COMPARE", "no published ticket to compare the band against"
+    # r2545: once the delivery column moved onto the ticket's own basis (r2543), page and
+    # menu can print the same k from the same function. A zero disagreement is not two
+    # faces agreeing -- it is one ruler read twice, so it cannot certify the band.
+    if abs(float(agree_pp)) < 0.005:
+        return ("FACES_ARE_THE_SAME_RULER",
+                "page and menu now print the same k (gap 0.00pp): they read one panel "
+                "through one function, so their agreement is not evidence. The band of "
+                "%.2fpp stands on the estimators' own disagreement alone" % spread_pp)
     if spread_pp > agree_pp:
         return ("BETA_POINT_IS_COARSER_THAN_THE_DISAGREEMENT",
                 "estimator band %.2fpp > face disagreement %.2fpp: the ticket is quoting "
@@ -215,6 +231,18 @@ def decompose(rp, rm, window=None):
 
 def run():
     close, openp, amt, feats = F.build_panel()
+    basis = {"basis": BASIS_RAW, "flip_prints_repaired": 0,
+             "order_sheet_repairs": bool(getattr(O, "REPAIR_PANEL", False)),
+             "why": "the panel as the source prints it"}
+    if getattr(O, "REPAIR_PANEL", False):
+        close, openp, _n_flip = repair_flips(close, openp)
+        basis = {"basis": BASIS_REPAIR, "flip_prints_repaired": int(_n_flip),
+                 "order_sheet_repairs": True,
+                 "why": "a single-day quote flip is a share-count artefact with no price "
+                        "behind it; the executable ticket repairs it before sizing, so a "
+                        "beta band struck on the raw panel describes a book nobody orders"}
+        print("price basis: repaired %d flip prints before any measurement" % _n_flip,
+              flush=True)
     classes = pd.Series(F.classify(list(close.columns))) if hasattr(F, "classify") else None
     if classes is None:
         from scripts.etf_asset_class import classify
@@ -263,6 +291,7 @@ def run():
         "face": "etf_book_beta_estimator_spread",
         "evidence_cutoff": str(ser.index[-1].date()),
         "panel_last_bar": str(close.index[-1].date()),
+        "panel_basis": basis,
         "windows": list(WINDOWS),
         "estimator_beta": {k: (None if v is None else round(v, 6)) for k, v in betas.items()},
         "estimator_n_obs": nobs,
@@ -300,8 +329,8 @@ def run():
         json.dump(payload, fh, ensure_ascii=False, indent=1, sort_keys=True)
         fh.write("\n")
 
-    print("panel %s | book from 2020 grid, %d bars"
-          % (payload["evidence_cutoff"], len(ser)))
+    print("panel %s | book from 2020 grid, %d bars | basis %s"
+          % (payload["evidence_cutoff"], len(ser), basis["basis"]))
     print("beta by estimator: %s" % ", ".join(
         "%s=%.4f" % (k, v) for k, v in betas.items() if v is not None))
     for r in rows:
@@ -335,6 +364,19 @@ def check(path=OUT):
     if cut != pane:
         # our own input moved after we priced it: the level is stale, not wrong
         print("STALE: face priced %s, panel now ends %s -- re-run" % (cut, pane))
+        return 3
+    # r2545: a band struck on another basis than the ticket sizes on is not this book's
+    # band -- say STALE so the chain pays the refresh instead of the page quoting two
+    # rulers as one comparison (r2386/r2543).
+    want = BASIS_REPAIR if getattr(O, "REPAIR_PANEL", False) else BASIS_RAW
+    have = (d.get("panel_basis") or {}).get("basis")
+    if have is None:
+        print("STALE: the face never recorded which panel basis it measured on "
+              "(the ticket repairs before it sizes) -- re-run")
+        return 3
+    if str(have) != want:
+        print("STALE: face measured on panel basis %r, the ticket sizes on %r -- re-run"
+              % (have, want))
         return 3
     rows = d.get("tiers") or []
     tiers = [round(float(r["tier"]), 4) for r in rows]
@@ -422,6 +464,11 @@ def selftest():
        == "FACE_DISAGREEMENT_IS_THE_BIGGER_ERROR")
     ok("no band is unmeasurable", verdict_of(None, 1.1)[0] == "UNMEASURABLE")
     ok("no face is named", verdict_of(2.0, None)[0] == "NO_FACE_TO_COMPARE")
+    # r2545: two faces printing the same k are one ruler read twice, not a cross-check
+    ok("a zero gap is not an agreement", verdict_of(0.5, 0.0)[0]
+       == "FACES_ARE_THE_SAME_RULER")
+    ok("a zero gap says the agreement is not evidence",
+       "not evidence" in verdict_of(0.5, 0.0)[1])
 
     # 6. faces(): the implied beta is target/k, and a missing face yields None not 0
     f = faces({"ceo_page_recon": {"matched_beta": 0.2, "page_k": 0.45663, "matched_k": 0.467638}})
@@ -435,7 +482,9 @@ def selftest():
     #    red the chain can never clear)
     import tempfile
     tmp = os.path.join(tempfile.gettempdir(), "_spread_selftest.json")
+    want = BASIS_REPAIR if getattr(O, "REPAIR_PANEL", False) else BASIS_RAW
     good = {"evidence_cutoff": "2026-12-04", "panel_last_bar": "2026-12-04",
+            "panel_basis": {"basis": want, "flip_prints_repaired": 169},
             "tiers": [{"tier": t, "k_by_estimator": {"expanding": 0.4}, "k_spread_pp": 0.0}
                       for t in TIERS], "verdict": "X", "beta_band": {"spread": 0.0}}
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -445,6 +494,16 @@ def selftest():
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(stale, fh)
     ok("a moved panel says STALE", check(tmp) == 3)
+    # r2545: the basis is part of the reading, and an older face that never recorded one
+    # is not assumed to be on the ticket's ruler
+    undeclared = {k: v for k, v in good.items() if k != "panel_basis"}
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(undeclared, fh)
+    ok("a face with no basis says STALE", check(tmp) == 3)
+    other = dict(good, panel_basis={"basis": BASIS_RAW if want != BASIS_RAW else BASIS_REPAIR})
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(other, fh)
+    ok("a face on the other basis says STALE", check(tmp) == 3)
     broken = dict(good, evidence_cutoff="2026-12-04", panel_last_bar="2026-12-04",
                   tiers=[{"tier": 0.2, "k_by_estimator": {"expanding": 0.4},
                           "k_spread_pp": 3.0}])

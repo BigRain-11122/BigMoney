@@ -54,11 +54,19 @@ from scripts import etf_variants_null_rolling as V            # noqa: E402
 from scripts.etf_book_beta_estimator_hitrate import (          # noqa: E402
     common_points, realized_beta)
 from scripts.etf_book_beta_estimator_spread import _beta_series  # noqa: E402
+from scripts.etf_equity_alpha import repair_flips             # noqa: E402
 from config import PATHS                                      # noqa: E402
 
 OUT = os.path.join(PATHS.results_dir, "etf_book_beta_reachability.json")
 CARD = os.path.join(BASE, "research", "ETF_BOOK_BETA_REACHABILITY.md")
 HITRATE_JSON = os.path.join(PATHS.results_dir, "etf_book_beta_estimator_hitrate.json")
+
+# r2545: same basis as the ticket. The walls this face measures are walls of the book the
+# order sheet actually sizes on (REPAIR_PANEL repairs 169 flip prints before sizing), so a
+# reach table struck on raw prices answers a question about an unorderable book. The quoted
+# hitrate column is cross-checked too: a quoted number from another panel is two rulers.
+BASIS_REPAIR = "repair_flips"
+BASIS_RAW = "raw"
 
 TIERS = (0.10, 0.20, 0.30, 0.50)
 CAPS = (1.00, 1.25, 1.50, 2.00)      # the k ceiling each policy would allow
@@ -204,11 +212,23 @@ def _quoted_hitrate():
         if m:
             rows.append({"tier": r["tier"], "mean_err": m.get("mean_err"),
                          "hit_2pp": m.get("hit_2pp"), "n": m.get("n")})
-    return {"evidence_cutoff": d.get("evidence_cutoff"), "rows": rows}
+    return {"evidence_cutoff": d.get("evidence_cutoff"), "rows": rows,
+            "panel_basis": (d.get("panel_basis") or {}).get("basis")}
 
 
 def run():
     close, openp, amt, feats = F.build_panel()
+    basis = {"basis": BASIS_RAW, "flip_prints_repaired": 0,
+             "order_sheet_repairs": bool(getattr(O, "REPAIR_PANEL", False)),
+             "why": "the panel as the source prints it"}
+    if getattr(O, "REPAIR_PANEL", False):
+        close, openp, _n_flip = repair_flips(close, openp)
+        basis = {"basis": BASIS_REPAIR, "flip_prints_repaired": int(_n_flip),
+                 "order_sheet_repairs": True,
+                 "why": "the walls this face measures are walls of the book the order sheet "
+                        "sizes on; that sheet repairs single-day quote flips first"}
+        print("price basis: repaired %d flip prints before any measurement" % _n_flip,
+              flush=True)
     classes = pd.Series(F.classify(list(close.columns))) if hasattr(F, "classify") else None
     if classes is None:
         from scripts.etf_asset_class import classify
@@ -240,6 +260,7 @@ def run():
         "face": "etf_book_beta_reachability",
         "evidence_cutoff": str(ser.index[-1].date()),
         "panel_last_bar": str(close.index[-1].date()),
+        "panel_basis": basis,
         "horizon": HORIZON,
         "min_independent": MIN_INDEPENDENT,
         "caps": list(CAPS),
@@ -266,6 +287,8 @@ def run():
         json.dump(payload, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
     print("wrote %s" % os.path.relpath(OUT, BASE))
+    print("basis=%s (repaired %d flip prints)" % (basis["basis"],
+                                                  basis["flip_prints_repaired"]))
     print("verdict=%s" % verdict)
     print(why)
     for r in table["tiers"]:
@@ -287,6 +310,28 @@ def check(path=OUT):
     if cut != pane:
         print("STALE: face priced %s, panel ends %s -- re-run" % (cut, pane))
         return 3
+    # r2545: measure the book the ticket sizes on, and never quote a column from another
+    # panel as if it were this one (r2386 one ruler per comparison).
+    want = BASIS_REPAIR if getattr(O, "REPAIR_PANEL", False) else BASIS_RAW
+    have = (d.get("panel_basis") or {}).get("basis")
+    if have is None:
+        print("STALE: the face never recorded which panel basis it measured on "
+              "(the ticket repairs before it sizes) -- re-run")
+        return 3
+    if str(have) != want:
+        print("STALE: face measured on panel basis %r, the ticket sizes on %r -- re-run"
+              % (have, want))
+        return 3
+    quoted = d.get("delivered_quoted_from_hitrate") or {}
+    if quoted:
+        qb = quoted.get("panel_basis")
+        if qb is None:
+            print("STALE: the quoted delivered-beta column has no recorded basis -- re-run")
+            return 3
+        if str(qb) != want:
+            print("STALE: quoted column came from panel basis %r, this face reads %r -- re-run"
+                  % (qb, want))
+            return 3
     t = d.get("reach") or {}
     if not t.get("tiers"):
         print("CHECK FAILED: no tier rows")
@@ -393,10 +438,43 @@ def selftest():
     chk("L16 the same table with power does not carry that caveat",
         "reading, not a verdict" not in why_hi)
 
+    # r2545: the basis gate must be able to say STALE itself (r2475), and a quoted column
+    # from another panel must not pass as this face's own reading (r2386).
+    import tempfile
+    want = BASIS_REPAIR if getattr(O, "REPAIR_PANEL", False) else BASIS_RAW
+    good = {"evidence_cutoff": "2026-12-04", "panel_last_bar": "2026-12-04",
+            "panel_basis": {"basis": want},
+            "reach": {"tiers": [{"tier": t, "k_cap_share": 0.0, "k_rule_max": 0.5,
+                                 "by_cap": {"1.00": {"needs_leverage_above_cap_share": 0.0}}}
+                                for t in TIERS],
+                      "n_points": 0, "step": GRID_STEP, "horizon": HORIZON,
+                      "effective_independent": 0.0},
+            "delivered_quoted_from_hitrate": {"panel_basis": want}}
+    tmp = os.path.join(tempfile.gettempdir(), "_reach_selftest.json")
+
+    def _write(obj):
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(obj, fh)
+
+    _write(good)
+    chk("L17 a fresh face checks OK", check(tmp) == 0)
+    _write({k: v for k, v in good.items() if k != "panel_basis"})
+    chk("L18 a face with no basis says STALE", check(tmp) == 3)
+    _write(dict(good, panel_basis={"basis": BASIS_RAW if want != BASIS_RAW else BASIS_REPAIR}))
+    chk("L19 a face on the other basis says STALE", check(tmp) == 3)
+    _write(dict(good, delivered_quoted_from_hitrate={"panel_basis": None}))
+    chk("L20 a quoted column with no basis says STALE", check(tmp) == 3)
+    _write(dict(good, delivered_quoted_from_hitrate={
+        "panel_basis": BASIS_RAW if want != BASIS_RAW else BASIS_REPAIR}))
+    chk("L21 a quoted column from another basis says STALE", check(tmp) == 3)
+    try:
+        os.remove(tmp)
+    except OSError:
+        pass
+
     passed = sum(1 for _n, c in ok if c)
     print("selftest %d/%d PASS" % (passed, len(ok)))
     return 0 if passed == len(ok) else 1
-
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)

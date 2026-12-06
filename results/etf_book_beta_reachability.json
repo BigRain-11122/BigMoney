@@ -2,6 +2,12 @@
  "face": "etf_book_beta_reachability",
  "evidence_cutoff": "2026-12-04",
  "panel_last_bar": "2026-12-04",
+ "panel_basis": {
+  "basis": "repair_flips",
+  "flip_prints_repaired": 169,
+  "order_sheet_repairs": true,
+  "why": "the walls this face measures are walls of the book the order sheet sizes on; that sheet repairs single-day quote flips first"
+ },
  "horizon": 250,
  "min_independent": 10.0,
  "caps": [
@@ -11,10 +17,10 @@
   2.0
  ],
  "beta_now": {
-  "expanding": 0.426938,
+  "expanding": 0.437108,
   "roll250": 0.440166,
-  "roll500": 0.436037,
-  "roll756": 0.273068
+  "roll500": 0.428171,
+  "roll756": 0.268567
  },
  "reach": {
   "horizon": 250,
@@ -26,8 +32,8 @@
     "tier": 0.1,
     "n": 34,
     "k_cap_share": 0.0,
-    "k_rule_median": 0.194723,
-    "k_rule_max": 0.245034,
+    "k_rule_median": 0.187638,
+    "k_rule_max": 0.236346,
     "k_needed_median": 0.462415,
     "k_needed_p90": 1.285428,
     "k_needed_max": 2.59764,
@@ -54,8 +60,8 @@
     "tier": 0.2,
     "n": 34,
     "k_cap_share": 0.0,
-    "k_rule_median": 0.389447,
-    "k_rule_max": 0.490067,
+    "k_rule_median": 0.375276,
+    "k_rule_max": 0.472692,
     "k_needed_median": 0.924829,
     "k_needed_p90": 2.570856,
     "k_needed_max": 5.19528,
@@ -70,7 +76,7 @@
      },
      "1.50": {
       "k_rule_clipped_share": 0.0,
-      "needs_leverage_above_cap_share": 0.2941
+      "needs_leverage_above_cap_share": 0.3235
      },
      "2.00": {
       "k_rule_clipped_share": 0.0,
@@ -82,8 +88,8 @@
     "tier": 0.3,
     "n": 34,
     "k_cap_share": 0.0,
-    "k_rule_median": 0.58417,
-    "k_rule_max": 0.735101,
+    "k_rule_median": 0.562914,
+    "k_rule_max": 0.709038,
     "k_needed_median": 1.387244,
     "k_needed_p90": 3.856285,
     "k_needed_max": 7.792919,
@@ -110,7 +116,7 @@
     "tier": 0.5,
     "n": 34,
     "k_cap_share": 0.4118,
-    "k_rule_median": 0.973616,
+    "k_rule_median": 0.938191,
     "k_rule_max": 1.0,
     "k_needed_median": 2.312073,
     "k_needed_p90": 6.427141,
@@ -118,7 +124,7 @@
     "by_cap": {
      "1.00": {
       "k_rule_clipped_share": 0.4118,
-      "needs_leverage_above_cap_share": 0.7941
+      "needs_leverage_above_cap_share": 0.8235
      },
      "1.25": {
       "k_rule_clipped_share": 0.0,
@@ -141,32 +147,33 @@
   "rows": [
    {
     "tier": 0.1,
-    "mean_err": -0.032131,
-    "hit_2pp": 0.2059,
+    "mean_err": -0.036025,
+    "hit_2pp": 0.2353,
     "n": 34
    },
    {
     "tier": 0.2,
-    "mean_err": -0.064261,
+    "mean_err": -0.07205,
     "hit_2pp": 0.1176,
     "n": 34
    },
    {
     "tier": 0.3,
-    "mean_err": -0.096392,
-    "hit_2pp": 0.0882,
+    "mean_err": -0.108076,
+    "hit_2pp": 0.1176,
     "n": 34
    },
    {
     "tier": 0.5,
-    "mean_err": -0.204425,
+    "mean_err": -0.21441,
     "hit_2pp": 0.0882,
     "n": 34
    }
-  ]
+  ],
+  "panel_basis": "repair_flips"
  },
  "verdict": "TOP_TIER_NEEDS_MORE_THAN_HALF_AGAIN_LEVERAGE",
- "why": "beta 0.50 could not be delivered on 79% of the grid points without leveraging past 1.00, and 59% of them still fall short at 1.50 -- raising the ceiling is not a way out; the shortfall is the book's own beta (only 41% of points were ever clipped by the k cap itself) (beta 0.30: 59% of points short at k<=1.00) -- but only 2.72 independent forward windows, so this is a reading, not a verdict (r2520)",
+ "why": "beta 0.50 could not be delivered on 82% of the grid points without leveraging past 1.00, and 59% of them still fall short at 1.50 -- raising the ceiling is not a way out; the shortfall is the book's own beta (only 41% of points were ever clipped by the k cap itself) (beta 0.30: 59% of points short at k<=1.00) -- but only 2.72 independent forward windows, so this is a reading, not a verdict (r2520)",
  "caveats": [
   "k_rule follows etf_book_order.k_schedule verbatim: min(1, target/beta_hat), de-risking only; a tier whose target/beta_hat exceeds 1.00 cannot be ordered at any size under this rule",
   "k_needed = target / realised_beta over the same forward window, so it carries the book's own beta drift (r2537: expanding 0.4269 -> roll756 0.2731); it is what the paper would have required, not what any policy permits",

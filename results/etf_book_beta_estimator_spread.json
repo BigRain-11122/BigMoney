@@ -2,92 +2,92 @@
  "band_history": {
   "first_bar": "2023-02-24",
   "last_bar": "2026-11-12",
-  "max_band_bar": "2024-10-22",
-  "max_band_pp": 53.312,
-  "n_band_gt_5pp": 42,
+  "max_band_bar": "2024-12-17",
+  "max_band_pp": 53.8122,
+  "n_band_gt_5pp": 40,
   "other": "roll756",
   "points": 46,
-  "share_band_gt_5pp": 0.913,
+  "share_band_gt_5pp": 0.8696,
   "tail": [
    {
-    "band_pp": 40.709,
+    "band_pp": 44.0179,
     "bar": "2025-12-12",
-    "k_roll756": 0.878127,
-    "k_rule": 0.471038
+    "k_roll756": 0.8987,
+    "k_rule": 0.458521
    },
    {
-    "band_pp": 35.0055,
+    "band_pp": 38.0509,
     "bar": "2026-01-13",
-    "k_roll756": 0.817188,
-    "k_rule": 0.467133
+    "k_roll756": 0.835433,
+    "k_rule": 0.454924
    },
    {
-    "band_pp": 31.2939,
+    "band_pp": 34.1107,
     "bar": "2026-02-10",
-    "k_roll756": 0.777681,
-    "k_rule": 0.464742
+    "k_roll756": 0.793858,
+    "k_rule": 0.452751
    },
    {
-    "band_pp": 28.9669,
+    "band_pp": 31.6271,
     "bar": "2026-03-18",
-    "k_roll756": 0.752217,
-    "k_rule": 0.462548
+    "k_roll756": 0.766988,
+    "k_rule": 0.450717
    },
    {
-    "band_pp": 30.983,
+    "band_pp": 33.6717,
     "bar": "2026-04-16",
-    "k_roll756": 0.771219,
-    "k_rule": 0.461389
+    "k_roll756": 0.786553,
+    "k_rule": 0.449835
    },
    {
-    "band_pp": 30.776,
+    "band_pp": 33.4447,
     "bar": "2026-05-19",
-    "k_roll756": 0.766714,
-    "k_rule": 0.458954
+    "k_roll756": 0.782046,
+    "k_rule": 0.447598
    },
    {
-    "band_pp": 27.3345,
+    "band_pp": 29.7968,
     "bar": "2026-06-16",
-    "k_roll756": 0.728175,
-    "k_rule": 0.45483
+    "k_roll756": 0.741788,
+    "k_rule": 0.44382
    },
    {
-    "band_pp": 29.467,
+    "band_pp": 31.989,
     "bar": "2026-07-15",
-    "k_roll756": 0.755023,
-    "k_rule": 0.460353
+    "k_roll756": 0.769218,
+    "k_rule": 0.449329
    },
    {
-    "band_pp": 32.128,
+    "band_pp": 34.7459,
     "bar": "2026-08-12",
-    "k_roll756": 0.790942,
-    "k_rule": 0.469662
+    "k_roll756": 0.805861,
+    "k_rule": 0.458402
    },
    {
-    "band_pp": 29.2761,
+    "band_pp": 31.7494,
     "bar": "2026-09-09",
-    "k_roll756": 0.760999,
-    "k_rule": 0.468238
+    "k_roll756": 0.774598,
+    "k_rule": 0.457104
    },
    {
-    "band_pp": 28.3897,
+    "band_pp": 30.8353,
     "bar": "2026-10-15",
-    "k_roll756": 0.753703,
-    "k_rule": 0.469806
+    "k_roll756": 0.766975,
+    "k_rule": 0.458622
    },
    {
-    "band_pp": 26.8869,
+    "band_pp": 29.2371,
     "bar": "2026-11-12",
-    "k_roll756": 0.737096,
-    "k_rule": 0.468227
+    "k_roll756": 0.749565,
+    "k_rule": 0.457193
    }
   ],
   "tier": 0.2
  },
  "beta_band": {
   "max": 0.440166,
-  "min": 0.273068,
-  "spread": 0.167098
+  "min": 0.268567,
+  "spread": 0.171599
  },
  "caveats": [
   "beta_hat here is a slope on total returns of the book the MENU builds (same class filter / score / 20-bar grid / cost as the ticket), not the forward account's own realised path -- the two are the r2536 question, not this one.",
@@ -95,12 +95,12 @@
   "a band across estimators is not a confidence interval: the estimators share the same sample, so they are correlated readings, not independent draws.",
   "k is clipped to [0,1] (de-risking only), so a tier whose beta_hat is below its target shows k=1.0 under every estimator and a zero-width band."
  ],
- "delivered_beta_if_sized_by_rule": 0.205178,
+ "delivered_beta_if_sized_by_rule": 0.200404,
  "estimator_beta": {
-  "expanding": 0.426938,
+  "expanding": 0.437108,
   "roll250": 0.440166,
-  "roll500": 0.436037,
-  "roll756": 0.273068
+  "roll500": 0.428171,
+  "roll756": 0.268567
  },
  "estimator_n_obs": {
   "expanding": 1552,
@@ -111,54 +111,60 @@
  "evidence_cutoff": "2026-12-04",
  "face": "etf_book_beta_estimator_spread",
  "faces_compared": {
-  "gap_pp": 1.1008,
+  "gap_pp": 0.0,
   "menu": "results\\etf_book_beta_menu\\MENU-2026-12-04.json",
-  "menu_beta_implied": 0.427681,
-  "menu_k": 0.467638,
+  "menu_beta_implied": 0.437991,
+  "menu_k": 0.45663,
   "page_beta_implied": 0.437991,
   "page_k": 0.45663,
   "tier": 0.2
  },
+ "panel_basis": {
+  "basis": "repair_flips",
+  "flip_prints_repaired": 169,
+  "order_sheet_repairs": true,
+  "why": "a single-day quote flip is a share-count artefact with no price behind it; the executable ticket repairs it before sizing, so a beta band struck on the raw panel describes a book nobody orders"
+ },
  "panel_last_bar": "2026-12-04",
  "tiers": [
   {
-   "book_spread_cny": 139022.36,
+   "book_spread_cny": 145159.68,
    "k_by_estimator": {
-    "expanding": 0.23422599136242586,
-    "roll250": 0.22718696385887407,
-    "roll500": 0.22933835052181972,
-    "roll756": 0.36620932123279215
+    "expanding": 0.2287763655342452,
+    "roll250": 0.22718696385887444,
+    "roll500": 0.23355142184668662,
+    "roll756": 0.372346645001489
    },
-   "k_max": 0.36620932123279215,
-   "k_min": 0.22718696385887407,
-   "k_spread_pp": 13.9022,
-   "k_spread_rel_pct": 61.19,
+   "k_max": 0.372346645001489,
+   "k_min": 0.22718696385887444,
+   "k_spread_pp": 14.516,
+   "k_spread_rel_pct": 63.89,
    "tier": 0.1
   },
   {
-   "book_spread_cny": 278044.71,
+   "book_spread_cny": 290319.36,
    "k_by_estimator": {
-    "expanding": 0.4684519827248517,
-    "roll250": 0.45437392771774815,
-    "roll500": 0.45867670104363945,
-    "roll756": 0.7324186424655843
+    "expanding": 0.4575527310684904,
+    "roll250": 0.45437392771774887,
+    "roll500": 0.46710284369337324,
+    "roll756": 0.744693290002978
    },
-   "k_max": 0.7324186424655843,
-   "k_min": 0.45437392771774815,
-   "k_spread_pp": 27.8045,
-   "k_spread_rel_pct": 61.19,
+   "k_max": 0.744693290002978,
+   "k_min": 0.45437392771774887,
+   "k_spread_pp": 29.0319,
+   "k_spread_rel_pct": 63.89,
    "tier": 0.2
   },
   {
    "book_spread_cny": 318439.11,
    "k_by_estimator": {
-    "expanding": 0.7026779740872775,
-    "roll250": 0.6815608915766221,
-    "roll500": 0.6880150515654592,
+    "expanding": 0.6863290966027356,
+    "roll250": 0.6815608915766233,
+    "roll500": 0.7006542655400597,
     "roll756": 1.0
    },
    "k_max": 1.0,
-   "k_min": 0.6815608915766221,
+   "k_min": 0.6815608915766233,
    "k_spread_pp": 31.8439,
    "k_spread_rel_pct": 46.72,
    "tier": 0.3
@@ -178,16 +184,16 @@
    "tier": 0.5
   }
  ],
- "verdict": "BETA_POINT_IS_COARSER_THAN_THE_DISAGREEMENT",
- "why": "estimator band 27.80pp > face disagreement 1.10pp: the ticket is quoting a point where it owns a band",
+ "verdict": "FACES_ARE_THE_SAME_RULER",
+ "why": "page and menu now print the same k (gap 0.00pp): they read one panel through one function, so their agreement is not evidence. The band of 29.03pp stands on the estimators' own disagreement alone",
  "why_the_band": {
   "expanding_full_sample": {
-   "beta_from_parts": 0.426938,
-   "corr": 0.4558,
+   "beta_from_parts": 0.437108,
+   "corr": 0.4863,
    "n": 1677,
-   "sigma_book_pct": 1.129,
+   "sigma_book_pct": 1.0834,
    "sigma_market_pct": 1.2053,
-   "sigma_ratio": 0.9367
+   "sigma_ratio": 0.8989
   },
   "last_250_sessions": {
    "beta_from_parts": 0.440166,
@@ -198,24 +204,24 @@
    "sigma_ratio": 0.7824
   },
   "last_756_sessions": {
-   "beta_from_parts": 0.273068,
-   "corr": 0.2985,
+   "beta_from_parts": 0.268567,
+   "corr": 0.311,
    "n": 756,
-   "sigma_book_pct": 1.0746,
+   "sigma_book_pct": 1.0144,
    "sigma_market_pct": 1.1746,
-   "sigma_ratio": 0.9149
+   "sigma_ratio": 0.8636
   }
  },
  "widest_tier": {
   "book_spread_cny": 318439.11,
   "k_by_estimator": {
-   "expanding": 0.7026779740872775,
-   "roll250": 0.6815608915766221,
-   "roll500": 0.6880150515654592,
+   "expanding": 0.6863290966027356,
+   "roll250": 0.6815608915766233,
+   "roll500": 0.7006542655400597,
    "roll756": 1.0
   },
   "k_max": 1.0,
-  "k_min": 0.6815608915766221,
+  "k_min": 0.6815608915766233,
   "k_spread_pp": 31.8439,
   "k_spread_rel_pct": 46.72,
   "tier": 0.3

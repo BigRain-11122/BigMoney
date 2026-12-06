@@ -69,6 +69,8 @@ r2543 补上是第 4 条：**「到手多少 β」这一列本身也是面板依
 - 欠交的根因仍在书本身（β 0.44→0.27）。真要交付 β0.20，只剩放开 floor 或换非债重的书——
   CEO 决策面。
 - `etf_book_beta_estimator_spread.py` 与 `etf_book_beta_reachability.py` 两块面同样读原始
-  面板，数值可能有同向偏差，**未复核前不宣称与修复基一致**。
+  面板，数值可能有同向偏差，**未复核前不宣称与修复基一致**。→ **已复核（r2545）**：两块面
+  均已搬到 `repair_flips` 基并自带 `panel_basis` + 基门（无基/异基一律 STALE rc3），见
+  `research/ETF_BOOK_BETA_ESTIMATOR_SPREAD.md` §三/§六 与 `research/ETF_BOOK_BETA_REACHABILITY.md` §面板基。
 
 探索性研究，非投资建议，不入台账，+0 marks。
