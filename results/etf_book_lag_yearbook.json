@@ -1,0 +1,179 @@
+{
+ "generated": "2026-12-06T12:23:24",
+ "evidence_cutoff": "2026-12-04",
+ "universe": 1545,
+ "flips_repaired": 169,
+ "window": {
+  "start": "2020-01-03",
+  "end": "2026-12-04"
+ },
+ "caliber": {
+  "entry_lag0": "decide at close t, own from the decision bar's own open",
+  "entry_lag1": "decide at close t, own from open t+1"
+ },
+ "cny_note": 1000000.0,
+ "arms": [
+  {
+   "label": "nobond_vt08",
+   "vol_target": 0.08,
+   "years": {
+    "2020": {
+     "ret": 0.0639,
+     "vol": 0.1307,
+     "bars": 242,
+     "ret_lag0": 0.073,
+     "penalty_pp": -0.908,
+     "penalty_cny": -9080.0
+    },
+    "2021": {
+     "ret": 0.0587,
+     "vol": 0.1026,
+     "bars": 243,
+     "ret_lag0": 0.0831,
+     "penalty_pp": -2.449,
+     "penalty_cny": -24488.0
+    },
+    "2022": {
+     "ret": 0.0315,
+     "vol": 0.0901,
+     "bars": 242,
+     "ret_lag0": 0.0311,
+     "penalty_pp": 0.039,
+     "penalty_cny": 385.0
+    },
+    "2023": {
+     "ret": 0.0278,
+     "vol": 0.0873,
+     "bars": 242,
+     "ret_lag0": 0.0588,
+     "penalty_pp": -3.101,
+     "penalty_cny": -31010.0
+    },
+    "2024": {
+     "ret": 0.1289,
+     "vol": 0.1,
+     "bars": 242,
+     "ret_lag0": 0.1502,
+     "penalty_pp": -2.124,
+     "penalty_cny": -21239.0
+    },
+    "2025": {
+     "ret": 0.4242,
+     "vol": 0.1299,
+     "bars": 243,
+     "ret_lag0": 0.4301,
+     "penalty_pp": -0.589,
+     "penalty_cny": -5888.0
+    },
+    "2026": {
+     "ret": 0.0362,
+     "vol": 0.0912,
+     "bars": 223,
+     "ret_lag0": 0.0164,
+     "penalty_pp": 1.987,
+     "penalty_cny": 19874.0
+    }
+   },
+   "caliber": {
+    "0": {
+     "cagr": 0.1148,
+     "turnover": 1.07
+    },
+    "1": {
+     "cagr": 0.1045,
+     "turnover": 1.07
+    }
+   },
+   "spread_pp": -1.03,
+   "spread_cny_per_year": -10300.0
+  },
+  {
+   "label": "nobond_base",
+   "vol_target": null,
+   "years": {
+    "2020": {
+     "ret": 0.2464,
+     "vol": 0.2596,
+     "bars": 242,
+     "ret_lag0": 0.2599,
+     "penalty_pp": -1.355,
+     "penalty_cny": -13547.0
+    },
+    "2021": {
+     "ret": 0.0921,
+     "vol": 0.1606,
+     "bars": 243,
+     "ret_lag0": 0.1146,
+     "penalty_pp": -2.252,
+     "penalty_cny": -22523.0
+    },
+    "2022": {
+     "ret": 0.0338,
+     "vol": 0.1105,
+     "bars": 242,
+     "ret_lag0": 0.026,
+     "penalty_pp": 0.772,
+     "penalty_cny": 7722.0
+    },
+    "2023": {
+     "ret": 0.0247,
+     "vol": 0.1026,
+     "bars": 242,
+     "ret_lag0": 0.0567,
+     "penalty_pp": -3.201,
+     "penalty_cny": -32007.0
+    },
+    "2024": {
+     "ret": 0.1399,
+     "vol": 0.1436,
+     "bars": 242,
+     "ret_lag0": 0.1337,
+     "penalty_pp": 0.622,
+     "penalty_cny": 6217.0
+    },
+    "2025": {
+     "ret": 0.53,
+     "vol": 0.1895,
+     "bars": 243,
+     "ret_lag0": 0.5363,
+     "penalty_pp": -0.634,
+     "penalty_cny": -6340.0
+    },
+    "2026": {
+     "ret": 0.0757,
+     "vol": 0.1357,
+     "bars": 223,
+     "ret_lag0": 0.0424,
+     "penalty_pp": 3.33,
+     "penalty_cny": 33297.0
+    }
+   },
+   "caliber": {
+    "0": {
+     "cagr": 0.1583,
+     "turnover": 1.51
+    },
+    "1": {
+     "cagr": 0.1547,
+     "turnover": 1.51
+    }
+   },
+   "spread_pp": -0.36,
+   "spread_cny_per_year": -3600.0
+  }
+ ],
+ "verdict": {
+  "arm": "nobond_vt08",
+  "headline_spread_pp": -1.03,
+  "per_year_min_pp": -3.101,
+  "per_year_max_pp": 1.987,
+  "per_year_range_pp": 5.088,
+  "n_years": 7,
+  "gift_years": [
+   2026
+  ],
+  "uniform": false,
+  "verdict": "PENALTY_NOT_UNIFORM",
+  "note": "the headline spread is a whole-window average; per-year penalties span -3.10..+1.99pp, so it cannot be spent as an annual budget"
+ }
+}
