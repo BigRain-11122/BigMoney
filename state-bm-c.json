@@ -1,10 +1,10 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "下个里程碑": "(a) 用小盘暴露上限或波动目标把这本书的回撤压下来（A/B 两腿都是 -29%，否决层只救回 0.47pp）(b) 把「2025 一年给了大部分累计收益」做成前向判据（≤48h）",
-    "下个里程碑_due": "2026-12-08T17:20:00+08:00",
-    "当前活": "把残差否决层从「配对 B-A 差」改读成一本书：CAGR / Sharpe / 最大回撤 / 逐年路径 （同一非重叠 20 日网格、同一票池、同一成本；三臂 pool / small_a / small_b）",
-    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK_RESID_VETO_BOOK_RISK.md + results\\astock_resid_veto_book_risk.json（2026-12-06T17:14:49+08:00）"
+    "下个里程碑": "给这本合成账户做一次前向纸盘：同一批信号、同一成本、逐期记账，看它在 12-07 之后的新 bar 上还站不站得住（≤48h）",
+    "下个里程碑_due": "2026-12-08T18:00:00+08:00",
+    "当前活": "把 r2530 算出的「两本书合成一本账户」读数真正交出去：残差否决小盘 × ETF 去债书同一批 73 期，混合 20% 把夏普 1.132 提到 1.241、回撤还浅一点，判词 MIX_BEATS_BOTH（同时如实印出它由两年各扛一半）",
+    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\BOOK-MIX-RESID-ETF.md + results\\book_mix_resid_etf.json（2026-12-06T18:32 入库 commit d8e9d2fa15）"
   },
   "active_lane": "S6 chain plumbing (freshness arms + orphan legs)",
   "activity": "r2526: took the residual-veto edge one level upstream and asked whether the *ranking* still predicts. Pooled Spearman IC of residual vs forward 20d return is -0.0611 (t=-4.70, 71.4% of rebalances negative), but only 3 of 7 qualifying years are separable from zero (2022/2024/2025). 2026 shows -0.0112 (t=-0.35), 18.8% of the first-half magnitude -> IC_DECAYS by the frozen rule, yet the two halves are nearly identical (-0.0597 vs -0.0625) and 2023 was the same kind of trough (-0.0286, t=-0.74) with 2024/2025 snapping back -> a yearly oscillation, not a down-trend. Hit rate warns first: 91.7% -> 83.3% -> 60.0% negative periods.",
