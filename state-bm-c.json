@@ -1,15 +1,15 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "下个里程碑": "把处方落到交付面：roll250/roll500 作交付口径、roll756 降级为历史注记（共享件，独立窗，≤48h）",
+    "下个里程碑": "把「窗口不 binding 就不用改口径」这条结论用到下一页：候选年门那 4 个 undecidable 候选（phase spread 宽于 margin）需要一个不进生产的读数，≤48h",
     "下个里程碑_due": "2026-12-09T00:00:00+08:00",
-    "当前活": "交付 beta 的第二把尺子做完了：不换窗口、换算法——把书当订单表上的 12 个等权名字逐个回归再加权，五窗都给 0.41-0.46，只有回归尺的 roll756 是 0.2686（差 17.09pp）",
-    "最近实物": "results/etf_book_beta_holding_ruler.json ＋ research/ETF_BOOK_BETA_HOLDING_RULER.md（持仓尺 0.4242/0.4056/0.4635/0.4395/0.4353 · 判词 ONE_WINDOW_MEASURES_A_DIFFERENT_BOOK）2026-12-07 02:3x"
+    "当前活": "r2547：把 r2546 的处方落到交付面实测——给 beta 交付策略面加了 250/500 两个交付口径臂和 756 注记臂，并量「谁在定仓」：graded_universe 在 100% 的点上就是最大读数，所以三个窗口臂一次都没定过仓，降级 756 一个仓位都不动；而 β0.20 上 250/500 平均 +5.90pp、756 +2.93pp（都是正号=到手 β 高于票面），换口径只换标签，不换来更贴票面的仓。",
+    "最近实物": "results/etf_book_beta_delivery_policy.json ＋ research/ETF_BOOK_BETA_DELIVERY_POLICY.md（窗口族判词 LONG_WINDOW_DIFFERS_BUT_NEVER_BINDS · 250/500 +5.90 vs 756 +2.93 · binding_counts graded_universe=1.0） 2026-12-07 02:5x"
   },
   "active_lane": "S6 chain plumbing (freshness arms + orphan legs)",
-  "activity": "r2537: 票面写 beta 0.20，历史实际只交付约 0.14 —— 换估计器救不了，因为规则自己的 expanding 恰好最准（rmse 0.1227 vs roll250/500/756 的 0.2266/0.2317/0.2313，H=250，β0.20）；四个估计器的 k 带宽 27.80pp 里没有一个是「换掉就对了」的选项。β0.50 档物理上买不到（书自身 β≈0.29，k 只降不升）。独立窗仅 2.72，判词 EXPANDING_CLOSEST_ON_LOW_POWER。",
-  "activity_now": "r2537: 票面写 beta 0.20，历史实际只交付约 0.14 —— 换估计器救不了，因为规则自己的 expanding 恰好最准（rmse 0.1227 vs roll250/500/756 的 0.2266/0.2317/0.2313，H=250，β0.20）；四个估计器的 k 带宽 27.80pp 里没有一个是「换掉就对了」的选项。β0.50 档物理上买不到（书自身 β≈0.29，k 只降不升）。独立窗仅 2.72，判词 EXPANDING_CLOSEST_ON_LOW_POWER。",
-  "activity_now_round": 2537,
+  "activity": "r2547：把 r2546 的处方落到交付面实测——给 beta 交付策略面加了 250/500 两个交付口径臂和 756 注记臂，并量「谁在定仓」：graded_universe 在 100% 的点上就是最大读数，所以三个窗口臂一次都没定过仓，降级 756 一个仓位都不动；而 β0.20 上 250/500 平均 +5.90pp、756 +2.93pp（都是正号=到手 β 高于票面），换口径只换标签，不换来更贴票面的仓。",
+  "activity_now": "r2547：把 r2546 的处方落到交付面实测——给 beta 交付策略面加了 250/500 两个交付口径臂和 756 注记臂，并量「谁在定仓」：graded_universe 在 100% 的点上就是最大读数，所以三个窗口臂一次都没定过仓，降级 756 一个仓位都不动；而 β0.20 上 250/500 平均 +5.90pp、756 +2.93pp（都是正号=到手 β 高于票面），换口径只换标签，不换来更贴票面的仓。",
+  "activity_now_round": 2547,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2546,
+  "round_no": 2547,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,

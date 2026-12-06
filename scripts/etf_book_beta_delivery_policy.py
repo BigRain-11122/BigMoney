@@ -33,9 +33,18 @@ only the reading that sizes it does -- so the differences below are pure policy 
 Policies measured:
   rule_only            beta expanding on the published book  (baseline_published)
   graded_universe      beta expanding on the graded book     (the binding floor today)
-  graded_window        beta roll756 on the graded book
-  min_of_readings      target / max(every reading)           (the rule as implemented)
-  median_of_readings   target / median(every reading)         (a middle policy)
+  graded_window        beta roll756 on the graded book       (annotation since r2546)
+  graded_window250     beta roll250 on the graded book       (delivery caliber, r2546)
+  graded_window500     beta roll500 on the graded book       (delivery caliber, r2546)
+  min_of_readings      target / max(rule's own readings)     (the rule as implemented)
+  median_of_readings   target / median(rule's own readings)   (a middle policy)
+
+The three window arms are measured on the same points as everything else, but they are an
+extra ruler, not a member of the rule's table: min/median keep only RULE_READINGS, because
+adding an arm to the table must not silently move the order (r2386). r2546 found that the
+two rulers agree at 250/500 bars and split only at 756 (~3 years of member drift), so this
+face also reports whether demoting 756 would change any position -- a window that never binds
+can be demoted for free.
 
 Power discipline (r2520: a denser grid is not more samples): effective independent count is
 points * grid_step / H. When it is small the face says so and refuses to name a winner --
@@ -75,8 +84,17 @@ CARD = os.path.join(BASE, "research", "ETF_BOOK_BETA_DELIVERY_POLICY.md")
 TIERS = (0.10, 0.20, 0.30)
 HORIZONS = (60, 250)
 MIN_INDEPENDENT = 10.0
+# r2546: the two rulers agree at 250/500 bars and split only at 756 (~3 years, i.e. a
+# different book). 250/500 are the delivery calibers; 756 stays as annotation.
+GRADED_WINDOWS = (250, 500)
+LONG_WINDOW = 756
+# The rule's own reading table -- exactly the names the permission rule can see. The window
+# family is an extra set of arms and must NOT enter min/median (r2386).
+RULE_READINGS = ("rule_only", "graded_universe", "graded_window", "published_window")
 POLICIES = ("rule_only", "graded_universe", "graded_window",
-            "min_of_readings", "median_of_readings")
+            "min_of_readings", "median_of_readings",
+            "graded_window250", "graded_window500")
+WINDOW_POLICIES = ("graded_window250", "graded_window500", "graded_window")
 
 
 def _keep_classes():
@@ -104,9 +122,16 @@ def k_of(target, beta):
     return min(1.0, float(target) / float(beta))
 
 
+def _rule_vals(readings):
+    """Only the rule's own four readings: adding an arm must not move the min (r2386)."""
+    return [readings[k] for k in RULE_READINGS
+            if k in (readings or {}) and readings[k] is not None
+            and np.isfinite(readings[k])]
+
+
 def policy_k(policy, target, readings):
     """One number per policy, from the same readings dict. Pure arithmetic, no panel."""
-    vals = [v for v in (readings or {}).values() if v is not None and np.isfinite(v)]
+    vals = _rule_vals(readings)
     if policy == "min_of_readings":
         return k_of(target, max(vals)) if vals else None
     if policy == "median_of_readings":
@@ -225,6 +250,8 @@ def grid_points(arms, horizon, step=O.REBAL):
          "published_roll756": _beta_series("roll756", pub["rp"], pub["rm"]),
          "graded_expanding": _beta_series("expanding", gr["rp"], gr["rm"]),
          "graded_roll756": _beta_series("roll756", gr["rp"], gr["rm"])}
+    for w in GRADED_WINDOWS:
+        b["graded_roll%d" % w] = _beta_series("roll%d" % w, gr["rp"], gr["rm"])
     dates = [d for i, d in enumerate(pub["rp"].index) if i % step == 0]
     pos = {d: i for i, d in enumerate(pub["rp"].index)}
     out = []
@@ -241,6 +268,8 @@ def grid_points(arms, horizon, step=O.REBAL):
                     "graded_universe": float(b["graded_expanding"].loc[d]),
                     "graded_window": float(b["graded_roll756"].loc[d]),
                     "published_window": float(b["published_roll756"].loc[d])}
+        for w in GRADED_WINDOWS:
+            readings["graded_window%d" % w] = float(b["graded_roll%d" % w].loc[d])
         out.append((d, readings, rb))
     return out
 
@@ -257,6 +286,54 @@ def _binding_share(points):
     return round(hits / float(len(points)), 4)
 
 
+def binding_counts(points):
+    """How often each reading sets the order (i.e. is the largest beta on that point)."""
+    counts = {}
+    for _d, r, _rb in points or []:
+        vals = {k: v for k, v in (r or {}).items()
+                if v is not None and np.isfinite(v)}
+        if not vals:
+            continue
+        top = max(vals, key=lambda k: vals[k])
+        counts[top] = counts.get(top, 0) + 1
+    n = sum(counts.values())
+    return {k: round(v / float(n), 4) for k, v in sorted(counts.items())} if n else {}
+
+
+def window_verdict_of(tables, binding, tier=0.20, min_gap=0.02):
+    """Can the long window be demoted for free? (r2546 follow-through)
+
+    Two halves, again: (a) does the long window land further from the sanctioned pair than
+    the tier's own tolerance, and (b) does it ever bind. A window that differs AND never sets
+    the order can be demoted without moving a single position -- that is the safe form of the
+    prescription, and it must be measured, not assumed.
+    """
+    main = next((t for t in tables if t["horizon"] == 250), None)
+    if not main or not main["n_points"]:
+        return "UNMEASURABLE", "no grid point had a full forward window"
+    row = next((r for r in main["tiers"] if r["tier"] == tier), None)
+    by = {p: m for p, m in ((row or {}).get("by_policy") or {}).items() if m}
+    core = [by["graded_window%d" % w]["mean_err"] for w in GRADED_WINDOWS
+            if "graded_window%d" % w in by]
+    long_ = by.get("graded_window")
+    if len(core) < len(GRADED_WINDOWS) or not long_:
+        return "UNMEASURABLE", "both sanctioned windows and the long window must be priced"
+    core_m = float(np.mean(core))
+    diff = long_["mean_err"] - core_m
+    binds = float((binding or {}).get("graded_window", 0.0) or 0.0)
+    detail = ("%d/%d average %+.4f, %d %+.4f (%.2fpp apart); %d sets the order on %.1f%% "
+              "of points" % (GRADED_WINDOWS[0], GRADED_WINDOWS[1], core_m,
+                             LONG_WINDOW, long_["mean_err"], 100.0 * abs(diff),
+                             LONG_WINDOW, 100.0 * binds))
+    if abs(diff) >= min_gap and binds <= 0.0:
+        return ("LONG_WINDOW_DIFFERS_BUT_NEVER_BINDS",
+                detail + " -- demoting it moves no order today")
+    if abs(diff) >= min_gap:
+        return ("LONG_WINDOW_DIFFERS_AND_BINDS",
+                detail + " -- demoting it would move orders, so re-price before shipping")
+    return "WINDOW_FAMILY_AGREES", detail
+
+
 def run():
     arms, close, mkt = build_arms()
     if arms is None:
@@ -269,6 +346,8 @@ def run():
         cache[h] = pts
         tables.append(error_table(pts, POLICIES, h))
     verdict, why = verdict_of(tables, _binding_share(cache.get(250)))
+    binding = binding_counts(cache.get(250))
+    wverdict, wwhy = window_verdict_of(tables, binding)
     last = arms["published"]["rp"].index[-1]
     payload = {
         "face": "etf_book_beta_delivery_policy",
@@ -278,11 +357,17 @@ def run():
         "tiers": list(TIERS),
         "horizons": list(HORIZONS),
         "policies": list(POLICIES),
+        "rule_readings": list(RULE_READINGS),
+        "graded_windows": list(GRADED_WINDOWS),
+        "long_window": LONG_WINDOW,
         "min_independent": MIN_INDEPENDENT,
         "binding_share_graded_universe": _binding_share(cache.get(250)),
+        "binding_counts": binding,
         "tables": tables,
         "verdict": verdict,
         "why": why,
+        "window_verdict": wverdict,
+        "window_why": wwhy,
         "caveats": [
             "achieved beta = k * realised beta over the forward window: this measures where "
             "the ORDER lands, not the estimator's forecasting skill (r2537 does that half).",
@@ -296,6 +381,10 @@ def run():
             "(points * step / horizon, r2520).",
             "realised beta uses forward data by construction -- post-hoc evaluation, never a "
             "signal. Survivor bias in the panel is unchanged from the book's own disclosures.",
+            "the 250/500 window arms are extra rulers on the same points; min/median keep the "
+            "rule's own four readings, so adding an arm cannot move the order (r2386).",
+            "binding_counts reports which reading was largest on each point -- a reading that "
+            "never binds can be demoted without changing a position (r2546).",
         ],
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
@@ -316,7 +405,9 @@ def run():
             print("  beta %.2f  %s" % (r["tier"], " | ".join(parts)))
     print("binding share (graded universe sets the min k): %s"
           % payload["binding_share_graded_universe"])
+    print("binding counts: %s" % json.dumps(binding, ensure_ascii=False))
     print("verdict: %s -- %s" % (verdict, why))
+    print("window verdict: %s -- %s" % (wverdict, wwhy))
     print("wrote %s" % os.path.relpath(OUT, BASE))
     return 0
 
@@ -339,7 +430,27 @@ def write_card(d):
           % (main.get("effective_independent") or 0.0),
           "- graded universe 成为最大读数（即决定 min k）的占比：%s"
           % d.get("binding_share_graded_universe"),
-          "", "## 怎么读", "",
+          "", "## 窗口族：长窗能不能直接降级（r2546）", "",
+          "- 判词：**%s**" % d.get("window_verdict"),
+          "- 依据：%s" % d.get("window_why"), "",
+          "| 读数 | β0.20 平均误差 |", "|---|---|"]
+    for p in WINDOW_POLICIES:
+        m = (row.get("by_policy") or {}).get(p)
+        if m:
+            L.append("| `%s` | %+.4f |" % (p, m["mean_err"]))
+    L += ["", "- 谁在定仓（各读数成为最大 β 的占比）：%s"
+          % json.dumps(d.get("binding_counts") or {}, ensure_ascii=False), ""]
+    wm = {p: (row.get("by_policy") or {}).get(p) for p in WINDOW_POLICIES}
+    if all(wm.get(p) for p in WINDOW_POLICIES):
+        pair = [wm["graded_window%d" % w]["mean_err"] for w in GRADED_WINDOWS]
+        long_e = wm["graded_window"]["mean_err"]
+        pair_m = float(np.mean(pair))
+        L.append("- 降级不等于改准：β0.20 上 %d/%d 平均 %+.4f、%d 是 %+.4f，"
+                 "两者都是正号（实际到手的 β 高于票面），250/500 偏得更多（差 %.2fpp）——"
+                 "换口径只换标签，不换来更贴票面的仓。"
+                 % (GRADED_WINDOWS[0], GRADED_WINDOWS[1], pair_m, LONG_WINDOW, long_e,
+                    100.0 * abs(long_e - pair_m)))
+    L += ["## 怎么读", "",
           "`min over readings` 在算术上就是「目标 β ÷ 表上最大的 β」，所以它给出的 k 永远不大于"
           "任何单一读数给出的 k。表里最大的读数常常来自 graded 书（不含 crossborder），"
           "而台面持有的是 published 书——用一本不持有的书的高 β 去给持有的书定仓，"
@@ -389,8 +500,15 @@ def check(path=OUT):
     if d.get("binding_share_graded_universe") is None:
         print("CHECK FAILED: the binding reading was never identified")
         return 1
-    print("CHECK_OK %s cutoff=%s policies=%d binding_share=%s"
-          % (d["verdict"], cut, len(names), d["binding_share_graded_universe"]))
+    if not d.get("binding_counts"):
+        print("CHECK FAILED: no point reported which reading sets the order")
+        return 1
+    if not d.get("window_verdict"):
+        print("CHECK FAILED: the window family has no verdict")
+        return 1
+    print("CHECK_OK %s | window=%s cutoff=%s policies=%d binding_share=%s"
+          % (d["verdict"], d["window_verdict"], cut, len(names),
+             d["binding_share_graded_universe"]))
     return 0
 
 
@@ -477,6 +595,42 @@ def selftest():
                            "effective_independent": 2.72}], 1.0)
     leg(v2 == "POLICY_BUYS_BACK_PART_OF_THE_SHORTFALL",
         "L13 a real policy gain is reported, not dismissed")
+    # L14: an extra window arm must NOT enter min/median -- adding a ruler to the table
+    #      cannot move the order (r2386). A huge extra reading would move it if it did.
+    r14 = dict(r)
+    r14["graded_window250"] = 5.0
+    r14["graded_window500"] = 5.0
+    leg(abs(policy_k("min_of_readings", t, r14)
+            - policy_k("min_of_readings", t, r)) < 1e-12
+        and abs(policy_k("median_of_readings", t, r14)
+                - policy_k("median_of_readings", t, r)) < 1e-12,
+        "L14 window arms stay out of the rule's min/median")
+    # L15: binding_counts names the largest reading, not a fixed name.
+    bc = binding_counts([(None, {"rule_only": 0.20, "graded_universe": 0.50,
+                                 "graded_window": 0.60, "graded_window250": 0.30}, 0.2)] * 2)
+    leg(bc.get("graded_window") == 1.0 and "rule_only" not in bc,
+        "L15 binding counts follow the largest reading")
+    # L16-L18: the window verdict has to be able to say all three things.
+    def _wrow(e250, e500, e756):
+        return [{"horizon": 250, "n_points": 34, "effective_independent": 2.72,
+                 "tiers": [{"tier": 0.20, "by_policy": {
+                     "graded_window250": {"mean_err": e250},
+                     "graded_window500": {"mean_err": e500},
+                     "graded_window": {"mean_err": e756}}}]}]
+    wv, _ww = window_verdict_of(_wrow(0.01, 0.03, 0.20), {"graded_window": 0.0})
+    leg(wv == "LONG_WINDOW_DIFFERS_BUT_NEVER_BINDS",
+        "L16 a long window that differs and never binds is demotable")
+    wv2, _ww2 = window_verdict_of(_wrow(0.01, 0.03, 0.20), {"graded_window": 0.35})
+    leg(wv2 == "LONG_WINDOW_DIFFERS_AND_BINDS",
+        "L17 the same difference is flagged when the window does bind")
+    wv3, _ww3 = window_verdict_of(_wrow(0.01, 0.03, 0.025), {"graded_window": 0.0})
+    leg(wv3 == "WINDOW_FAMILY_AGREES",
+        "L18 agreement is reported as agreement")
+    # L19: with an arm missing the window verdict refuses rather than guessing.
+    wv4, _ww4 = window_verdict_of(_wrow(0.01, 0.03, 0.20)[:0] or [{"horizon": 250,
+                                                                  "n_points": 0,
+                                                                  "tiers": []}], {})
+    leg(wv4 == "UNMEASURABLE", "L19 no points -> UNMEASURABLE")
     print("selftest %d/%d PASS" % (ok, ok + fail))
     return 0 if fail == 0 else 1
 

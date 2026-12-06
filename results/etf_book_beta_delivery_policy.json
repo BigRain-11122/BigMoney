@@ -1,4 +1,7 @@
 {
+ "binding_counts": {
+  "graded_universe": 1.0
+ },
  "binding_share_graded_universe": 1.0,
  "book_decided_last_bar": "2026-12-04",
  "caveats": [
@@ -7,14 +10,21 @@
   "min-of-readings divides the target by the largest beta reading by construction; that is an identity, not an empirical finding (see binding_share).",
   "k is clipped at 1.0 (de-risking only): a tier whose beta is below its target cannot be leveraged up, so beta 0.50 is physically unreachable on this book.",
   "forward windows overlap on this grid; effective_independent is the honest count (points * step / horizon, r2520).",
-  "realised beta uses forward data by construction -- post-hoc evaluation, never a signal. Survivor bias in the panel is unchanged from the book's own disclosures."
+  "realised beta uses forward data by construction -- post-hoc evaluation, never a signal. Survivor bias in the panel is unchanged from the book's own disclosures.",
+  "the 250/500 window arms are extra rulers on the same points; min/median keep the rule's own four readings, so adding an arm cannot move the order (r2386).",
+  "binding_counts reports which reading was largest on each point -- a reading that never binds can be demoted without changing a position (r2546)."
  ],
  "evidence_cutoff": "2026-12-04",
  "face": "etf_book_beta_delivery_policy",
+ "graded_windows": [
+  250,
+  500
+ ],
  "horizons": [
   60,
   250
  ],
+ "long_window": 756,
  "min_independent": 10.0,
  "panel_last_bar": "2026-12-04",
  "policies": [
@@ -22,7 +32,15 @@
   "graded_universe",
   "graded_window",
   "min_of_readings",
-  "median_of_readings"
+  "median_of_readings",
+  "graded_window250",
+  "graded_window500"
+ ],
+ "rule_readings": [
+  "rule_only",
+  "graded_universe",
+  "graded_window",
+  "published_window"
  ],
  "tables": [
   {
@@ -45,6 +63,20 @@
        "mean_err": 0.02232,
        "n": 43,
        "rmse": 0.105057
+      },
+      "graded_window250": {
+       "chronic_under": 0.4186,
+       "hit_2pp": 0.186,
+       "mean_err": 0.032557,
+       "n": 43,
+       "rmse": 0.125997
+      },
+      "graded_window500": {
+       "chronic_under": 0.3721,
+       "hit_2pp": 0.1628,
+       "mean_err": 0.042543,
+       "n": 43,
+       "rmse": 0.12128
       },
       "median_of_readings": {
        "chronic_under": 0.5349,
@@ -86,6 +118,20 @@
        "n": 43,
        "rmse": 0.210115
       },
+      "graded_window250": {
+       "chronic_under": 0.4186,
+       "hit_2pp": 0.1163,
+       "mean_err": 0.041106,
+       "n": 43,
+       "rmse": 0.20682
+      },
+      "graded_window500": {
+       "chronic_under": 0.4419,
+       "hit_2pp": 0.093,
+       "mean_err": 0.077446,
+       "n": 43,
+       "rmse": 0.227761
+      },
       "median_of_readings": {
        "chronic_under": 0.5581,
        "hit_2pp": 0.0465,
@@ -125,6 +171,20 @@
        "mean_err": 0.013821,
        "n": 43,
        "rmse": 0.242433
+      },
+      "graded_window250": {
+       "chronic_under": 0.5349,
+       "hit_2pp": 0.093,
+       "mean_err": -0.008877,
+       "n": 43,
+       "rmse": 0.219296
+      },
+      "graded_window500": {
+       "chronic_under": 0.5116,
+       "hit_2pp": 0.0465,
+       "mean_err": 0.04396,
+       "n": 43,
+       "rmse": 0.247227
       },
       "median_of_readings": {
        "chronic_under": 0.5581,
@@ -173,6 +233,20 @@
        "n": 34,
        "rmse": 0.101945
       },
+      "graded_window250": {
+       "chronic_under": 0.5294,
+       "hit_2pp": 0.0588,
+       "mean_err": 0.056638,
+       "n": 34,
+       "rmse": 0.153815
+      },
+      "graded_window500": {
+       "chronic_under": 0.5294,
+       "hit_2pp": 0.0588,
+       "mean_err": 0.03795,
+       "n": 34,
+       "rmse": 0.119815
+      },
       "median_of_readings": {
        "chronic_under": 0.5882,
        "hit_2pp": 0.0294,
@@ -212,6 +286,20 @@
        "mean_err": 0.029315,
        "n": 34,
        "rmse": 0.20389
+      },
+      "graded_window250": {
+       "chronic_under": 0.5294,
+       "hit_2pp": 0.0588,
+       "mean_err": 0.057507,
+       "n": 34,
+       "rmse": 0.211619
+      },
+      "graded_window500": {
+       "chronic_under": 0.5588,
+       "hit_2pp": 0.0294,
+       "mean_err": 0.060459,
+       "n": 34,
+       "rmse": 0.21614
       },
       "median_of_readings": {
        "chronic_under": 0.5882,
@@ -253,6 +341,20 @@
        "n": 34,
        "rmse": 0.214253
       },
+      "graded_window250": {
+       "chronic_under": 0.5588,
+       "hit_2pp": 0.0294,
+       "mean_err": -0.016505,
+       "n": 34,
+       "rmse": 0.196688
+      },
+      "graded_window500": {
+       "chronic_under": 0.5588,
+       "hit_2pp": 0.0294,
+       "mean_err": -0.008894,
+       "n": 34,
+       "rmse": 0.198008
+      },
       "median_of_readings": {
        "chronic_under": 0.5882,
        "hit_2pp": 0.0,
@@ -286,5 +388,7 @@
   0.3
  ],
  "verdict": "MIN_POLICY_IS_THE_GRADED_BETA_AND_IT_IS_NOT_THE_SHORTFALL",
- "why": "min-of-readings issues exactly the graded-book k on 100% of points; swapping to the rule's own reading buys only 0.7854pp of a 8.0542pp shortfall. The policy is not where the beta went -- every long-window reading over-states this book because the book itself has drifted toward bonds (only 2.7 independent forward windows: a reading, not a verdict, r2520)"
+ "why": "min-of-readings issues exactly the graded-book k on 100% of points; swapping to the rule's own reading buys only 0.7854pp of a 8.0542pp shortfall. The policy is not where the beta went -- every long-window reading over-states this book because the book itself has drifted toward bonds (only 2.7 independent forward windows: a reading, not a verdict, r2520)",
+ "window_verdict": "LONG_WINDOW_DIFFERS_BUT_NEVER_BINDS",
+ "window_why": "250/500 average +0.0590, 756 +0.0293 (2.97pp apart); 756 sets the order on 0.0% of points -- demoting it moves no order today"
 }
