@@ -644,6 +644,16 @@ LEGS = [
     ("update_repo", ["python", "scripts/update_repo.py", "--takeover"]),
     ("update_options", ["python", "scripts/update_options.py"]),
     ("update_moneyflow", ["python", "scripts/update_moneyflow.py"]),
+    # r2509: the parallel datacenter panel (r2507) existed but nothing ever wrote
+    # it again -- the r1282 orphan shape, one bar behind by the time a reader
+    # arrives. `check` reads the panel's own tail against the official calendar
+    # (no network, ~0.4s for 5k files) and prints STALE only when the complete bar
+    # is missing, which is what buys the snapshot half (r1850). This does NOT
+    # touch data/moneyflow/per: the primary panel stays frozen at 2026-11-20
+    # because appending here would move its max-tail cutoff past a 9-session hole.
+    ("moneyflow_dc_forward",
+     ["python", "scripts/update_moneyflow_dc.py", "check"],
+     ["python", "scripts/update_moneyflow_dc.py", "snapshot"]),
     ("update_sina_mf", ["python", "scripts/update_sina_mf.py"]),
     # Both panel lanes are bm-b's (R31 lane law). bm-b's heartbeat has been silent
     # for days while these legs ran, so the chain passes the standing --takeover

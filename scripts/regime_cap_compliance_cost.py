@@ -370,14 +370,30 @@ def build(write=False, quiet=False):
                 own_range_max = max(own_range_max, abs(cur - prev) / prev * 100.0)
                 have_range = True
 
+    ue = cap_face.get("under_engine") or {}
+    pub_total = ue.get("total_excess_cny")
+    pub_n = ue.get("n_excess_measured")
+    # Third answer (r2215 / r2465): the published face may DECLARE that it never
+    # measured excess -- n_excess_measured == 0 because at ITS cap (0.80) every
+    # account sat inside, while this face prices a different, tighter ladder rung.
+    # A null WITH that declaration is not a disagreement; a null without it is a
+    # broken face and a number that differs is still a failure. Only the declared
+    # case may skip the sum arm, and it is printed as such.
+    pub_declared_unmeasured = pub_total is None and pub_n == 0
+    if pub_total is None:
+        sum_state = ("NOT_MEASURED_UPSTREAM" if pub_declared_unmeasured
+                     else "PUBLISHED_NULL_UNDECLARED")
+        sum_matches = None
+    else:
+        sum_matches = abs(total_excess - float(pub_total)) <= CASH_EPS
+        sum_state = "MATCH" if sum_matches else "MISMATCH"
     face["control"] = {
         "total_excess_cny": _money(total_excess),
-        "published_total_excess_cny": _money(
-            (cap_face.get("under_engine") or {}).get("total_excess_cny")),
+        "published_total_excess_cny": _money(pub_total),
+        "published_n_excess_measured": pub_n,
+        "sum_state": sum_state,
         "per_account_matches": all(r["matches_published"] for r in face["accounts"]),
-        "sum_matches_published": (
-            abs(total_excess - float((cap_face.get("under_engine") or {}).get(
-                "total_excess_cny") or 0.0)) <= CASH_EPS),
+        "sum_matches_published": sum_matches,
         "n_compared": len(face["accounts"]),
         "n_above_published": len(above),
     }
@@ -389,7 +405,10 @@ def build(write=False, quiet=False):
         "own_biggest_one_day_equity_move_pct": round(own_range_max, 4) if have_range else None,
     }
     # a control failure is a refusal to publish, never a number with a footnote
-    if not (face["control"]["per_account_matches"] and face["control"]["sum_matches_published"]):
+    sum_ok = face["control"]["sum_matches_published"]
+    gate_ok = face["control"]["per_account_matches"] and (
+        sum_ok is True or face["control"]["sum_state"] == "NOT_MEASURED_UPSTREAM")
+    if not gate_ok:
         raise SystemExit("FATAL: control arms failed against the published cap face: %s"
                          % json.dumps(face["control"], ensure_ascii=False))
 
@@ -416,6 +435,9 @@ def build(write=False, quiet=False):
                  face["totals"]["own_biggest_one_day_equity_move_pct"]))
         for s, v in face["totals"]["loss_avoided_cny"].items():
             print("  a %s move on the sleeve: loss avoided %s CNY" % (s, v))
+        if face["control"]["sum_state"] == "NOT_MEASURED_UPSTREAM":
+            print(" control: per-account arms match; the sum arm has nothing to compare"
+                  " -- the published cap face declares n_excess_measured=0 at its own cap")
         print(" cap face %s vs holdings face %s -> %s"
               % (cap_date, exp_date, face["verdict"]))
     return face
