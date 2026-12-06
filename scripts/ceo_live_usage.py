@@ -249,6 +249,14 @@ CB_FLOOR_REL = "results/cb_book_ticket_floor.json"
 PAIR_REBAL_JSON = os.path.join(ROOT, "results", "book_pair_rebalance.json")
 PAIR_REBAL_REL = "results/book_pair_rebalance.json"
 
+# r2532: every book on this page is an ETF book.  `results/book_mix_resid_etf.json` priced
+# the other question -- what happens if one fifth of the wallet holds a book that shares
+# almost nothing with the ETF core (A-share residual veto, rho 0.12) -- and found the mix
+# beats both single books.  A verdict that lives only in results/ is not a product (r1782),
+# so the page quotes the face's own grid + leave-one-year-out control, stamps and all.
+BOOK_MIX_JSON = os.path.join(ROOT, "results", "book_mix_resid_etf.json")
+BOOK_MIX_REL = "results/book_mix_resid_etf.json"
+
 # r2184: sections ⑧ and ⑨ price the two books and the split, but neither says which
 # side of the split the rule is on TODAY -- and r2183 found a rule (cash in the cb
 # sleeve while the convertible market's premium sits in its own top third) that is
@@ -3105,6 +3113,82 @@ def _book_pair_rebalance_face():
     return out
 
 
+def _book_mix_face():
+    """r2532: does a slice of a book that barely correlates with the ETF core pay?
+
+    Every book on this page is an ETF book, so the reader funding ⑥ is told the shape of
+    one strategy and nothing about whether a second, uncorrelated book belongs beside it.
+    `results/book_mix_resid_etf.json` put the A-share residual-veto book (rho 0.12 against
+    the ETF curve) on the same non-overlapping 20-day grid and walked the mix grid; the
+    verdict is MIX_BEATS_BOTH.  This block quotes that grid and its leave-one-year-out
+    control verbatim -- it re-derives no statistic, because two rungs of the same
+    arithmetic drift apart and the reader would be reading the page, not the producer.
+
+    Three rules, same as every other quote on this page:
+      * a missing face prints no number (r98: unknown is not empty, not zero);
+      * the producer's `generated` / `evidence_cutoff` travel with the section (r1781);
+      * the honest half travels too -- the control says which years the edge does NOT
+        clear, and the face's own bias line says both panels are survivors (r1234).
+    """
+    d = _read_json(BOOK_MIX_JSON)
+    out = {"present": False, "path": BOOK_MIX_REL}
+    if not d:
+        out["note"] = "残差/ETF 混合面未产出（缺面不读 0）"
+        return out
+    mix = d.get("mix") or {}
+    if not mix or not d.get("verdict"):
+        out["note"] = "混合面在册但缺 mix/verdict 段（不完整面不冒充）"
+        return out
+
+    def _pct(v):
+        return None if v is None else float(v) * 100.0
+
+    def _rung(w):
+        s = mix.get(w) or {}
+        return {
+            "cagr_pct": _pct(s.get("cagr")),
+            "vol_pct": _pct(s.get("vol_ann")),
+            "sharpe": s.get("sharpe"),
+            "maxdd_pct": _pct(s.get("max_dd")),
+            "worst_period_pct": _pct(s.get("worst_period")),
+        }
+
+    det = d.get("verdict_detail") or {}
+    corr = d.get("correlation") or {}
+    control = (d.get("control") or {}).get("leave_one_year_out") or {}
+    fails = sorted(y for y, b in control.items() if b.get("clears_edge") is False)
+    out.update({
+        "present": True,
+        "generated": d.get("generated"),
+        "cutoff": d.get("evidence_cutoff"),
+        "resid_cutoff": (d.get("inputs") or {}).get("resid_cutoff"),
+        "etf_cutoff": (d.get("inputs") or {}).get("etf_cutoff"),
+        "periods": d.get("periods"),
+        "first": d.get("first"),
+        "last": d.get("last"),
+        "verdict": d.get("verdict"),
+        "rho_pearson": corr.get("pearson"),
+        "both_down_share_pct": _pct(corr.get("both_down_share")),
+        "resid_sharpe": (d.get("arms") or {}).get("resid", {}).get("sharpe"),
+        "resid_cagr_pct": _pct((d.get("arms") or {}).get("resid", {}).get("cagr")),
+        "resid_maxdd_pct": _pct((d.get("arms") or {}).get("resid", {}).get("max_dd")),
+        "etf_sharpe": (d.get("arms") or {}).get("etf", {}).get("sharpe"),
+        "etf_cagr_pct": _pct((d.get("arms") or {}).get("etf", {}).get("cagr")),
+        "etf_maxdd_pct": _pct((d.get("arms") or {}).get("etf", {}).get("max_dd")),
+        "rungs": {w: _rung(w) for w in ("0.0", "0.1", "0.2", "0.3")},
+        "best_mix": det.get("best_mix"),
+        "best_mix_sharpe": det.get("best_mix_sharpe"),
+        "best_mix_cagr_pct": _pct(det.get("best_mix_cagr")),
+        "best_mix_dd_pct": _pct(det.get("best_mix_dd")),
+        "closed_form_max_sharpe": det.get("closed_form_max_sharpe"),
+        "edge": det.get("edge"),
+        "years_in_control": len(control),
+        "years_not_clearing_edge": fails,
+        "bias": d.get("bias"),
+    })
+    return out
+
+
 def _cb_sleeve_today_face():
     """r2184: which side of the 30/70 split the rule is on today, and what it bought.
 
@@ -3948,6 +4032,10 @@ def build_payload(day: str) -> dict:
         # page said whether funding both beats picking one, nor what moving money between
         # them costs.  Quoted from the producer, never re-derived here.
         "pair_rebalance": _book_pair_rebalance_face(),
+        # r2532: ⑨ answers moving money between the two ETF books.  Nothing on this page
+        # said whether a book that barely correlates with the ETF core belongs in the
+        # wallet at all -- that verdict (MIX_BEATS_BOTH) lived only in results/.
+        "book_mix": _book_mix_face(),
         # r2184: ⑨ says how often to move money between the two books; nothing said
         # whether to hold the convertible sleeve at all this month.  Quoted from the
         # producer's own `current.today`, never re-derived here.
@@ -6364,6 +6452,66 @@ def render_md(p: dict) -> str:
         L.append(f"  - 出处：`{pr.get('path')}`｜cutoff {pr.get('cutoff')}"
                  f"｜generated {pr.get('generated')}｜窗口 "
                  f"{pr.get('bar_first')}~{pr.get('bar_last')}（{pr.get('bars')} bar·两书重叠段）")
+    # ---- r2532: the wallet so far holds ETF books only.  This block asks the other
+    # question: does a book that barely correlates with the ETF core belong beside it?
+    L.append("")
+    L.append("## ⑨b 要不要在一本 ETF 书里掺一本和它几乎不相关的 A 股书（纯读出）")
+    L.append("")
+    bm = p.get("book_mix") or {}
+    if not bm.get("present"):
+        L.append(f"- {bm.get('note') or '混合面未产出'}（指针 `{bm.get('path')}`）——"
+                 "**今天读不到「要不要再掺一本书」；别把「没读到」当成「不用掺」**")
+    else:
+        def _bm_n(v, nd=2):
+            return "?" if v is None else f"{v:.{nd}f}"
+
+        _ru = bm.get("rungs") or {}
+        _r10 = _ru.get("0.1") or {}
+        _r20 = _ru.get("0.2") or {}
+        _r30 = _ru.get("0.3") or {}
+        L.append(f"- **结论先行**（`{bm.get('verdict') or '?'}`）：把 **"
+                 f"{_bm_n(100 * float(bm.get('best_mix') or 0), 0)}%** 的钱放进一本 A 股"
+                 f"残差书、其余待在 ETF 复合书里，夏普从 "
+                 f"**{_bm_n(bm.get('etf_sharpe'), 3)} 抬到 {_bm_n(bm.get('best_mix_sharpe'), 3)}**，"
+                 f"年化从 {_bm_n(bm.get('etf_cagr_pct'))}% 到 "
+                 f"**{_bm_n(bm.get('best_mix_cagr_pct'))}%**，回撤反而略浅"
+                 f"（{_bm_n(bm.get('etf_maxdd_pct'))}% → {_bm_n(bm.get('best_mix_dd_pct'))}%）")
+        L.append(f"  - 凭什么能掺：两本书**几乎不相关**（相关系数 "
+                 f"{_bm_n(bm.get('rho_pearson'), 3)}，同跌的时期只占 "
+                 f"{_bm_n(bm.get('both_down_share_pct'), 0)}%）—— 分散的钱来自「不同时亏」，"
+                 "不来自哪本书更聪明")
+        L.append(f"  - 掺多少最划算（同一把尺·每期按目标权重重置·{bm.get('periods')} 期）："
+                 f"不掺 {_bm_n((_ru.get('0.0') or {}).get('cagr_pct'))}%/夏普 "
+                 f"{_bm_n((_ru.get('0.0') or {}).get('sharpe'), 3)}；"
+                 f"掺 10% → {_bm_n(_r10.get('cagr_pct'))}%/"
+                 f"{_bm_n(_r10.get('sharpe'), 3)}；"
+                 f"掺 20% → {_bm_n(_r20.get('cagr_pct'))}%/"
+                 f"{_bm_n(_r20.get('sharpe'), 3)}；"
+                 f"掺 30% → {_bm_n(_r30.get('cagr_pct'))}%/"
+                 f"{_bm_n(_r30.get('sharpe'), 3)}（**过了 20% 就往下走**）")
+        L.append(f"  - 10% 与 20% 的差别是「多赚还是少疼」：10% 年化少 "
+                 f"{_bm_n((_r20.get('cagr_pct') or 0) - (_r10.get('cagr_pct') or 0))}pp，"
+                 f"但最差一期只 {_bm_n(_r10.get('worst_period_pct'))}%（20% 档 "
+                 f"{_bm_n(_r20.get('worst_period_pct'))}%）、波动也更低"
+                 f"（{_bm_n(_r10.get('vol_pct'))}% vs {_bm_n(_r20.get('vol_pct'))}%）")
+        L.append(f"  - **诚实的一半**：把每一年单独剔掉重测（共 "
+                 f"{bm.get('years_in_control')} 年），边缘（夏普多 "
+                 f"{_bm_n(bm.get('edge'))}）仍站得住的有 "
+                 f"{bm.get('years_in_control') - len(bm.get('years_not_clearing_edge') or [])} 年，"
+                 f"**{('、'.join(bm.get('years_not_clearing_edge') or []) or '无')}** 那两年"
+                 "掺了几乎白搭 —— 这个超额不是每年都发钱")
+        L.append(f"  - 那本 A 股书单独拿是什么样：年化 {_bm_n(bm.get('resid_cagr_pct'))}%、"
+                 f"夏普 {_bm_n(bm.get('resid_sharpe'), 3)}、回撤 "
+                 f"**{_bm_n(bm.get('resid_maxdd_pct'))}%** —— 单拿是过山车，"
+                 "它在这本书里的作用是「不同时亏」，不是「更赚」")
+        L.append(f"  - 读数窗口：{bm.get('first')}~{bm.get('last')} 共 {bm.get('periods')} 期"
+                 f"（20 日持有期·残差面板 {bm.get('resid_cutoff')}、ETF 面板 "
+                 f"{bm.get('etf_cutoff')}）；最后一期 20 日窗到 11-11 收口，下一个格点 "
+                 "12-09 才收口、超出面板，所以序列停在 10-14 不是断档")
+        if bm.get("bias"):
+            L.append(f"  - 面自带偏差（照抄不算自己的话）：{bm.get('bias')}")
+        L.append(f"  - 出处：`{bm.get('path')}`｜cutoff {bm.get('cutoff')}｜generated "
+                 f"{bm.get('generated')}")
     L.append("")
     L.append("## ⑩ 这个月转债那半边该不该在仓里（纯读出）")
     L.append("")
@@ -7377,6 +7525,40 @@ def selftest() -> int:
     _k3 = render_drift_kind({"a": 1}, {"a": 1}, "x", "y")[0]
     check("drift classifier separates moved from unstable (r2324)",
           (_k1, _k2, _k3) == ("same", "moved", "unstable"))
+    # r2532: ⑨b quotes the mix face -- verdict, the best rung, the uncorrelated rho, the
+    # years the leave-one-year-out control does NOT clear, and both stamps.  A missing
+    # face must read as unreadable, never as "no second book needed" (r98).
+    _bmx = p1.get("book_mix") or {}
+    _bsec = (md1.split("⑨b 要不要在一本 ETF 书里掺")[1].split("## ⑩")[0]
+             if "⑨b 要不要在一本 ETF 书里掺" in md1 else "")
+    if _bmx.get("present"):
+        check("the mix block prints the best rung and why it pays (r2532)",
+              str(_bmx.get("verdict")) in _bsec
+              and f"{float(_bmx.get('best_mix_sharpe')):.3f}" in _bsec
+              and f"{float(_bmx.get('rho_pearson')):.3f}" in _bsec
+              and f"{100 * float(_bmx.get('best_mix') or 0):.0f}%" in _bsec)
+        _bm_not = _bmx.get("years_not_clearing_edge") or []
+        check("the mix block prints the years its edge does not clear (r2532)",
+              ("、".join(_bm_not) if _bm_not else "无") in _bsec)
+        check("the mix block carries the producer's own stamps (r2532)",
+              (_bmx.get("generated") or "") in _bsec
+              and (_bmx.get("cutoff") or "") in _bsec
+              and BOOK_MIX_REL in _bsec)
+    else:
+        check("the mix block prints the best rung and why it pays (r2532)", True,
+              "mix face absent -- the block says so")
+        check("the mix block prints the years its edge does not clear (r2532)", True,
+              "mix face absent")
+        check("the mix block carries the producer's own stamps (r2532)", True,
+              "mix face absent -- nothing to stamp (r98)")
+    _p_bmx = dict(p1)
+    _p_bmx["book_mix"] = {"present": False, "path": BOOK_MIX_REL,
+                          "note": "残差/ETF 混合面未产出（缺面不读 0）"}
+    _md_bmx = render_md(_p_bmx)
+    check("a missing mix face prints a reason, never 'no second book needed' (r2532)",
+          "残差/ETF 混合面未产出" in _md_bmx
+          and "别把「没读到」当成「不用掺」" in _md_bmx
+          and "1.241" not in _md_bmx.split("⑨b 要不要")[1].split("## ⑩")[0])
     check("all blocks in md",
           all(k in md1 for k in ("① 市场判定", "② 仓位指令",
                                  "③ 六员分配", "④ 决策链版本横幅",
@@ -7384,6 +7566,7 @@ def selftest() -> int:
                                  "⑦ 指数期货 carry 书",
                                  "⑧ 可转债双低书",
                                  "⑨ 一笔钱分两本书",
+                                 "⑨b 要不要在一本 ETF 书里掺",
                                  "⑩ 这个月转债那半边该不该在仓里",
                                  "⑪ 哪条结论能下单、卡在哪",
                                  "⑫ 诚实免责")))

@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-06",
- "generated": "2026-12-06T04:59:40",
+ "generated": "2026-12-06T19:02:26",
  "market": {
   "state": "RED",
   "asof": "2026-12-04",
@@ -15,9 +15,9 @@
   "bench_close": 4.08,
   "bench_ma200": 4.6081,
   "clock_cell": "RED_COOL",
-  "clock_asof": "2026-12-03",
+  "clock_asof": "2026-12-04",
   "heat": "COOL",
-  "heat_basis": "LHB 当日 85 行 · 净买 19.81 亿 vs 250日 p80=96.0 行（温度计=COOL）"
+  "heat_basis": "LHB 当日 87 行 · 净买 26.27 亿 vs 250日 p80=96.0 行（温度计=COOL）"
  },
  "national_team": {
   "status": "存量高控·近期无已验证增持动作",
@@ -414,14 +414,14 @@
   "cash_cny": 3978907.09,
   "equity_cny": 5945336.2,
   "share_pct": 66.925,
-  "cny_per_year": 70323.2,
+  "cny_per_year": 70307.29,
   "n_priced": 6,
   "vehicle": {
-   "rate_pct_per_year": 1.7674,
+   "rate_pct_per_year": 1.767,
    "contract": "GC001 daily roll",
    "source": "results/etf_book_idle_cash.json",
    "window_start": "2020-01-03",
-   "window_end": "2026-12-03"
+   "window_end": "2026-12-04"
   },
   "evidence_cutoff": "2026-12-04"
  },
@@ -537,13 +537,13 @@
    "cutoff": "2026-12-04",
    "sessions": 2,
    "n_measured": 20,
-   "ret_pct": -1.2211,
-   "bench_n": 3925,
-   "bench_ret_pct": -3.8464,
-   "excess_pp": 2.6253,
-   "style_n": 2134,
-   "style_ret_pct": -2.9549,
-   "style_excess_pp": 1.7338,
+   "ret_pct": -1.9348,
+   "bench_n": 5161,
+   "bench_ret_pct": -3.9389,
+   "excess_pp": 2.0041,
+   "style_n": 2595,
+   "style_ret_pct": -2.9911,
+   "style_excess_pp": 1.0563,
    "style_why": null,
    "cost": {
     "basis": "sleeve only -- the two rulers are left gross and the page says so, so the net excess is the conservative reading",
@@ -561,9 +561,9 @@
     "sold_weight": 0.3,
     "source": "knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer both sides, +5bp stamp tax sell-side only)"
    },
-   "ret_net_pct": -1.315,
-   "excess_net_pp": 2.5315,
-   "style_excess_net_pp": 1.6399
+   "ret_net_pct": -2.0286,
+   "excess_net_pp": 1.9103,
+   "style_excess_net_pp": 0.9625
   },
   "track_previous": {
    "about": "2026-12-01",
@@ -612,7 +612,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 86137.9
+    "last_append_age_min": 86980.7
    },
    {
     "family": "FUND-VALUE-P1",
@@ -620,7 +620,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 86982.4
+    "last_append_age_min": 87825.1
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -628,7 +628,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 83775.7
+    "last_append_age_min": 84618.4
    }
   ]
  },
@@ -735,7 +735,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-04T19:45:55",
+  "generated": "2026-12-06T10:46:47",
   "cutoff": "2026-12-04",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -802,7 +802,7 @@
   "file": "TICKET-2026-12-04.json",
   "bar": "2026-12-04",
   "decision_bar": "2026-12-04",
-  "generated": "2026-12-06T04:57:38+08:00",
+  "generated": "2026-12-06T09:32:32+08:00",
   "rows": [
    {
     "symbol": "510760",
@@ -1286,7 +1286,7 @@
   "input_order": {
    "derived": "results/etf_book_order/latest.json",
    "sentence": "",
-   "generated": "2026-12-04T19:29:35+08:00",
+   "generated": "2026-12-06T10:01:39+08:00",
    "lag_sec": null,
    "state": "FRESH",
    "pairs_compared": 2
@@ -1998,7 +1998,7 @@
   "cash_vehicle_net_pct": 1.767,
   "gap_bp": 0.0049,
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-06T02:51:58"
+  "source_generated": "2026-12-06T18:36:16"
  },
  "book_identity": {
   "path_ledger": "results/etf_book_forward/LEDGER.json",
@@ -2063,11 +2063,11 @@
     "executable_lots": 0,
     "executable_state": "WITHDRAWN",
     "withdrawn_lots": 4,
-    "first_rung_cny": 1184078.25,
-    "gap_cny": 184078.25,
-    "gap_pct": 18.4078,
+    "first_rung_cny": 1187223.0,
+    "gap_cny": 187223.0,
+    "gap_pct": 18.7223,
     "desk_lots": 4,
-    "desk_multiple": 4.7363,
+    "desk_multiple": 4.7489,
     "paper_lots": 4,
     "paper_label": "FUNDED_BY_A_LARGER_CAPITAL"
    },
@@ -2092,14 +2092,14 @@
   "executable_lots_total": 0,
   "withdrawn_lots_total": 8,
   "paper_lots_total": 8,
-  "funding_all_cny": 2356973.63,
+  "funding_all_cny": 2360118.38,
   "cheapest_product": "IM",
   "cheapest_cny": 1172895.38,
   "roads": [
    {
     "road": "fund_to_first_rung",
     "product": "IC",
-    "needs_cny": 1184078.25,
+    "needs_cny": 1187223.0,
     "needs_pct": null,
     "gets": "1 lot (and one more lot per further rung)",
     "adopted": true,
@@ -2109,7 +2109,7 @@
     "road": "B_keep_capital_lower_target",
     "product": "IC",
     "needs_cny": null,
-    "needs_pct": 9.4726,
+    "needs_pct": 9.4978,
     "gets": "1 lot(s)",
     "adopted": false,
     "because_not": "that road spends drawdown tolerance to fit a contract -- see the adoption record"
@@ -2138,8 +2138,8 @@
   "decided_in": "bm-c round 1780",
   "scope": "the executable ticket only. The forward paper series is an append-only evidence line: it is re-labelled FUNDED_BY_A_LARGER_CAPITAL, never rewritten, truncated or deleted",
   "reversal": "fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve",
-  "sentence": "To open this book at all needs 1,172,895 CNY of capital (IM account). IC is 184,078 CNY short of its first lot (capital 1,000,000, gap 18.41%). IM is 172,895 CNY short of its first lot (capital 1,000,000, gap 17.29%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.",
-  "source_generated": "2026-12-06T02:52:14+08:00",
+  "sentence": "To open this book at all needs 1,172,895 CNY of capital (IM account). IC is 187,223 CNY short of its first lot (capital 1,000,000, gap 18.72%). IM is 172,895 CNY short of its first lot (capital 1,000,000, gap 17.29%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.",
+  "source_generated": "2026-12-06T18:37:06+08:00",
   "evidence_cutoff": "2026-12-04",
   "source_face": "results/idx_fut_carry_sizing_spec.json",
   "ladder_face": "results/idx_fut_carry_capital_ladder.json"
@@ -2147,7 +2147,7 @@
  "carry_dial": {
   "present": true,
   "path": "results/carry_risk_dial_vs_book.json",
-  "generated": "2026-12-04T20:16:37+08:00",
+  "generated": "2026-12-06T14:30:27+08:00",
   "cutoff": "2026-12-03",
   "rung": "1/1",
   "verdict": "DIAL_FITS_EVERY_SESSION",
@@ -2225,14 +2225,14 @@
    }
   },
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-06T02:37:33+08:00"
+  "source_generated": "2026-12-06T17:29:59+08:00"
  },
  "carry_cash_leg": {
   "present": true,
   "path": "results/basis_timing_cash/CASH.json",
   "worth_min": 0.78,
-  "worth_max": 1.34,
-  "largest_asymmetry_pp": 0.2,
+  "worth_max": 1.35,
+  "largest_asymmetry_pp": 0.21,
   "instrument": "GC001 (1-day exchange repo)",
   "fee_bp_per_park": 0.1,
   "assumptions": "no tax, no slippage, daily frictionless transfer between margin account and repo account, no margin buffer",
@@ -2241,30 +2241,30 @@
     "cash_worth_pp": 1.31,
     "same_exposure_pp": 1.14,
     "asymmetry_pp": 0.17,
-    "p_no_cash": 0.556,
-    "p_with_cash": 0.412,
+    "p_no_cash": 0.548,
+    "p_with_cash": 0.396,
     "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_with_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_moved": false,
     "borderline": false
    },
    "IF": {
-    "cash_worth_pp": 1.34,
+    "cash_worth_pp": 1.35,
     "same_exposure_pp": 1.14,
-    "asymmetry_pp": 0.2,
-    "p_no_cash": 0.072,
-    "p_with_cash": 0.008,
+    "asymmetry_pp": 0.21,
+    "p_no_cash": 0.06,
+    "p_with_cash": 0.004,
     "word_no_cash": "TIMING_ALIGNED",
     "word_with_cash": "TIMING_ALIGNED",
     "word_moved": false,
     "borderline": false
    },
    "IH": {
-    "cash_worth_pp": 1.32,
-    "same_exposure_pp": 1.13,
+    "cash_worth_pp": 1.31,
+    "same_exposure_pp": 1.12,
     "asymmetry_pp": 0.19,
     "p_no_cash": 0.16,
-    "p_with_cash": 0.056,
+    "p_with_cash": 0.052,
     "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_with_cash": "TIMING_ALIGNED",
     "word_moved": true,
@@ -2274,16 +2274,16 @@
     "cash_worth_pp": 0.78,
     "same_exposure_pp": 0.75,
     "asymmetry_pp": 0.03,
-    "p_no_cash": 0.624,
-    "p_with_cash": 0.564,
+    "p_no_cash": 0.596,
+    "p_with_cash": 0.548,
     "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_with_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_moved": false,
     "borderline": false
    }
   },
-  "evidence_cutoff": "2026-12-02",
-  "source_generated": "2026-12-02T23:14:05+08:00"
+  "evidence_cutoff": "2026-12-04",
+  "source_generated": "2026-12-06T15:21:25+08:00"
  },
  "carry_membership": {
   "present": true,
@@ -2291,18 +2291,18 @@
   "rows": {
    "IC": {
     "verdict": "SLEEVE_CANDIDATE",
-    "why": "carry 12.06% at target risk, corr -0.041, blend Sharpe +0.329",
-    "carry_at_target_pct": 12.062,
+    "why": "carry 11.96% at target risk, corr -0.041, blend Sharpe +0.325",
+    "carry_at_target_pct": 11.957,
     "corr_with_book": -0.041,
-    "blend_gain_sharpe": 0.329,
+    "blend_gain_sharpe": 0.325,
     "caliber_spread_pp": 6.932
    },
    "IF": {
     "verdict": "REFUSE",
-    "why": "at 8.0% vol the sleeve earns 6.52% against the book's 11.57%",
-    "carry_at_target_pct": 6.516,
+    "why": "at 8.0% vol the sleeve earns 6.43% against the book's 11.57%",
+    "carry_at_target_pct": 6.434,
     "corr_with_book": 0.049,
-    "blend_gain_sharpe": 0.136,
+    "blend_gain_sharpe": 0.133,
     "caliber_spread_pp": 4.147
    },
    "IH": {
@@ -2330,33 +2330,33 @@
   "book_ann_compound_pct": 11.57,
   "vol_target_pct": 8.0,
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-06T02:47:41"
+  "source_generated": "2026-12-06T18:34:02"
  },
  "carry_margin": {
   "present": true,
   "path": "results/idx_fut_carry_margin.json",
   "verdict": "VOL_RULER_IS_THE_GATE",
-  "sentence": "保证金不是门槛：保证金臂要追平波动臂首档，需要初始保证金率到 93.1%、97.3%（IC/IM 各自的临界值），而现实中券商收 12-15%。所以开仓资金线仍由 8% 波动尺决定；保证金只吃掉其中一部分现金，不改变 1 手首档。反过来说——若改用保证金口径，账户能开的杠杆是波动预算的若干倍，风险会失控，这正是不能拿保证金当尺子的原因。",
+  "sentence": "保证金不是门槛：保证金臂要追平波动臂首档，需要初始保证金率到 93.4%、97.3%（IC/IM 各自的临界值），而现实中券商收 12-15%。所以开仓资金线仍由 8% 波动尺决定；保证金只吃掉其中一部分现金，不改变 1 手首档。反过来说——若改用保证金口径，账户能开的杠杆是波动预算的若干倍，风险会失控，这正是不能拿保证金当尺子的原因。",
   "gates": {
    "IC": "VOL_RULER",
    "IM": "VOL_RULER"
   },
   "breakeven_rate_pct": {
-   "IC": 93.1172,
+   "IC": 93.3645,
    "IM": 97.3163
   },
   "ruler_gap": {
-   "IC": 4.064,
+   "IC": 4.075,
    "IM": 4.15
   },
   "accounts": {
    "IC": {
     "notional_cny": 1271600.0,
-    "vol_rung_cny": 1184078.25,
+    "vol_rung_cny": 1187223.0,
     "margin_rung_cny": 291323.56,
     "initial_margin_cny": 178024.0,
     "call_trigger_pct": 64.6411,
-    "breakeven_rate_pct": 93.1172,
+    "breakeven_rate_pct": 93.3645,
     "worst_intraday_pct": -8.91,
     "worst_intraday_date": "2018-06-19",
     "gate": "VOL_RULER"
@@ -2380,7 +2380,7 @@
    15.0
   ],
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-06T02:52:14+0800"
+  "source_generated": "2026-12-06T18:37:06+0800"
  },
  "futures_panel": {
   "present": true,
@@ -2422,9 +2422,9 @@
   "panel_date": "2026-12-04",
   "window_cut": "2026-11-25",
   "writer_script": "scripts/update_futures_contracts.py",
-  "writer_verdict": "ADVANCED",
-  "writer_generated": "2026-12-06T02:52:01+0800",
-  "source_generated": "2026-12-06T02:52:13+08:00",
+  "writer_verdict": "ALREADY_CURRENT",
+  "writer_generated": "2026-12-06T18:36:19+0800",
+  "source_generated": "2026-12-06T18:37:05+08:00",
   "evidence_cutoff": "2026-12-04"
  },
  "futures_gaps": {
@@ -2464,8 +2464,8 @@
    ]
   ],
   "control_held": true,
-  "carried_from": "2026-12-04T16:31:37+0800",
-  "source_generated": "2026-12-06T02:52:13+0800",
+  "carried_from": "2026-12-06T07:12:58+0800",
+  "source_generated": "2026-12-06T18:37:05+0800",
   "evidence_cutoff": "2026-09-21"
  },
  "carry_roll_cost": {
@@ -2477,18 +2477,18 @@
     "floor_bp": 1.5,
     "rolls": 63,
     "drag_floor_pp": 0.117,
-    "drag_measured_pp": 2.408,
-    "gap_floor_pp": 9.039,
-    "gap_measured_pp": 6.748
+    "drag_measured_pp": 2.406,
+    "gap_floor_pp": 9.115,
+    "gap_measured_pp": 6.826
    },
    "IF": {
     "median_bp": 19.843,
     "floor_bp": 1.5,
     "rolls": 74,
     "drag_floor_pp": 0.138,
-    "drag_measured_pp": 1.822,
-    "gap_floor_pp": 2.402,
-    "gap_measured_pp": 0.718
+    "drag_measured_pp": 1.821,
+    "gap_floor_pp": 2.397,
+    "gap_measured_pp": 0.714
    },
    "IH": {
     "median_bp": 21.071,
@@ -2510,7 +2510,7 @@
    }
   },
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-06T02:47:41"
+  "source_generated": "2026-12-06T18:34:02"
  },
  "carry_marks": {
   "present": true,
@@ -2520,7 +2520,7 @@
    "IC": {
     "state": "backed",
     "contract": "IC2612",
-    "last": "2026-12-03",
+    "last": "2026-12-04",
     "panel_last": "2026-12-04",
     "unbacked": [],
     "unbacked_n": 0
@@ -2540,7 +2540,7 @@
    "unbacked_abs_pnl_cny": 0.0
   },
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-06T02:52:13"
+  "source_generated": "2026-12-06T18:37:05"
  },
  "cb_book": {
   "present": true,
@@ -2680,6 +2680,68 @@
    "tax, the underlying bid-ask and the whole-lot grid are not in this cost",
    "a 2x per-side round trip is the stated floor; a real desk moving size pays more"
   ]
+ },
+ "book_mix": {
+  "present": true,
+  "path": "results/book_mix_resid_etf.json",
+  "generated": "2026-12-06T17:52:54+08:00",
+  "cutoff": "2026-10-14",
+  "resid_cutoff": "2026-12-04",
+  "etf_cutoff": "2026-12-04",
+  "periods": 73,
+  "first": "2020-11-03",
+  "last": "2026-10-14",
+  "verdict": "MIX_BEATS_BOTH",
+  "rho_pearson": 0.12396159266737092,
+  "both_down_share_pct": 23.28767123287671,
+  "resid_sharpe": 0.6707506762588302,
+  "resid_cagr_pct": 17.57847235516039,
+  "resid_maxdd_pct": -29.12458110173477,
+  "etf_sharpe": 1.1322669438782154,
+  "etf_cagr_pct": 12.6173486935669,
+  "etf_maxdd_pct": -7.771456699663082,
+  "rungs": {
+   "0.0": {
+    "cagr_pct": 12.6173486935669,
+    "vol_pct": 11.061793685483796,
+    "sharpe": 1.1322669438782154,
+    "maxdd_pct": -7.771456699663082,
+    "worst_period_pct": -4.744134705233383
+   },
+   "0.1": {
+    "cagr_pct": 13.603233454507603,
+    "vol_pct": 10.806946500819194,
+    "sharpe": 1.2384281056856643,
+    "maxdd_pct": -7.376886717783648,
+    "worst_period_pct": -5.643013370878355
+   },
+   "0.2": {
+    "cagr_pct": 14.48675622859652,
+    "vol_pct": 11.478316696030843,
+    "sharpe": 1.240804694068298,
+    "maxdd_pct": -7.467455905600307,
+    "worst_period_pct": -7.002238571303715
+   },
+   "0.3": {
+    "cagr_pct": 15.265353672643634,
+    "vol_pct": 12.932450040446541,
+    "sharpe": 1.1676884227188489,
+    "maxdd_pct": -9.317968341934568,
+    "worst_period_pct": -8.361463771729074
+   }
+  },
+  "best_mix": "0.2",
+  "best_mix_sharpe": 1.240804694068298,
+  "best_mix_cagr_pct": 14.48675622859652,
+  "best_mix_dd_pct": -7.467455905600307,
+  "closed_form_max_sharpe": 1.2520924664894517,
+  "edge": 0.1,
+  "years_in_control": 7,
+  "years_not_clearing_edge": [
+   "2021",
+   "2025"
+  ],
+  "bias": "both panels are the currently listed universe (delisted/cured names absent) and the two books are scored on different calendars only approximately aligned by the 20-day grid; read the verdict as conditional"
  },
  "cb_sleeve_today": {
   "present": true,
@@ -2890,78 +2952,78 @@
  "wallet_ride": {
   "present": true,
   "path": "results/three_book_wallet_ride.json",
-  "generated": "2026-12-04T20:27:42+08:00",
-  "cutoff": "2026-12-03",
+  "generated": "2026-12-06T14:45:34+08:00",
+  "cutoff": "2026-12-04",
   "window": {
    "first": "2020-01-06",
-   "last": "2026-12-03",
-   "bars": 1675,
+   "last": "2026-12-04",
+   "bars": 1676,
    "why": "the parent wallet face's own window, truncated at its evidence_cutoff -- a bar the parent has not gated yet cannot be described by this face"
   },
   "today": {
-   "last_bar": "2026-12-03",
-   "equity": 1.58115,
-   "peak": 1.667749,
-   "hole": -0.051926,
+   "last_bar": "2026-12-04",
+   "equity": 1.581637,
+   "peak": 1.667997,
+   "hole": -0.051775,
    "peak_on": "2026-01-29",
-   "bars_since_peak": 203,
-   "days_since_peak": 308,
+   "bars_since_peak": 204,
+   "days_since_peak": 309,
    "at_the_deepest_point": false
   },
   "hold_6m": {
-   "starts": 1556,
-   "median": 0.036515,
-   "p10": -0.012644,
-   "p90": 0.09331,
-   "min": -0.048751,
-   "max": 0.16152,
-   "pct_losing": 0.22365,
-   "median_cny_on_seed": 36515.0,
-   "p10_cny_on_seed": -12644.0,
-   "p90_cny_on_seed": 93310.0,
-   "range_in_own_sigmas": 1.732
+   "starts": 1557,
+   "median": 0.036523,
+   "p10": -0.012698,
+   "p90": 0.093295,
+   "min": -0.048765,
+   "max": 0.161572,
+   "pct_losing": 0.224149,
+   "median_cny_on_seed": 36523.0,
+   "p10_cny_on_seed": -12698.0,
+   "p90_cny_on_seed": 93295.0,
+   "range_in_own_sigmas": 1.7326
   },
   "hold_1y": {
-   "starts": 1426,
-   "median": 0.067036,
-   "p10": 0.014199,
-   "p90": 0.179146,
-   "min": -0.044041,
-   "max": 0.293433,
-   "pct_losing": 0.04418,
-   "median_cny_on_seed": 67036.0,
-   "p10_cny_on_seed": 14199.0,
-   "p90_cny_on_seed": 179146.0,
-   "range_in_own_sigmas": 2.6964
+   "starts": 1427,
+   "median": 0.067035,
+   "p10": 0.014113,
+   "p90": 0.179164,
+   "min": -0.044054,
+   "max": 0.293531,
+   "pct_losing": 0.044849,
+   "median_cny_on_seed": 67035.0,
+   "p10_cny_on_seed": 14113.0,
+   "p90_cny_on_seed": 179164.0,
+   "range_in_own_sigmas": 2.6981
   },
   "hold_2y": {
-   "starts": 1176,
-   "median": 0.144147,
-   "p10": 0.050803,
-   "p90": 0.329287,
-   "min": 0.000714,
-   "max": 0.41593,
+   "starts": 1177,
+   "median": 0.144224,
+   "p10": 0.0509,
+   "p90": 0.329141,
+   "min": 0.000713,
+   "max": 0.416075,
    "pct_losing": 0.0,
-   "median_cny_on_seed": 144147.0,
-   "p10_cny_on_seed": 50803.0,
-   "p90_cny_on_seed": 329287.0,
-   "range_in_own_sigmas": 4.5523
+   "median_cny_on_seed": 144224.0,
+   "p10_cny_on_seed": 50900.0,
+   "p90_cny_on_seed": 329141.0,
+   "range_in_own_sigmas": 4.5484
   },
   "underwater": {
-   "pct_days_below_peak": 0.905075,
+   "pct_days_below_peak": 0.905131,
    "longest_spell_bars": 207,
    "longest_spell_days": 307,
    "longest_spell_from": "2022-03-10",
    "longest_spell_to": "2023-01-11",
-   "deepest": -0.065299,
+   "deepest": -0.065318,
    "deepest_on": "2026-11-26",
    "recovered": false
   },
   "band": {
-   "wallet": 2.6964,
-   "carry_alone": 2.1222,
-   "etf_cb_equal": 2.5163,
-   "ungated": 2.6405
+   "wallet": 2.6981,
+   "carry_alone": 2.121,
+   "etf_cb_equal": 2.5172,
+   "ungated": 2.6388
   },
   "identity_ok": true,
   "not_claimed_n": 5
@@ -3043,8 +3105,8 @@
  "answer_book": {
   "present": true,
   "path": "results/bench_verdict_book.json",
-  "generated": "2026-12-04T20:32:44+08:00",
-  "cutoff": "2026-12-04",
+  "generated": "2026-12-06T14:52:21+08:00",
+  "cutoff": "2026-12-06",
   "frame_bridge_generated": "2026-12-05T23:18:33+08:00",
   "frame_bridge_cutoff": "2026-12-04",
   "n_rows": 103,
@@ -3066,18 +3128,18 @@
     "arms": [],
     "ann_pct": 10.27,
     "mdd_pct": null,
-    "capacity": "CAPACITY_OK_AND_SIZED·总容量 4345.3× 本书",
-    "capacity_source": "results/bench_basis_capacity.json @2026-12-04T06:21:38+08:00",
+    "capacity": "CAPACITY_OK_AND_SIZED·总容量 4340.9× 本书",
+    "capacity_source": "results/bench_basis_capacity.json @2026-12-05T07:22:21+08:00",
     "capital": [
      {
       "what": "资本线 IC",
-      "text": "首档 1 手要 ￥1,184,078，本金 ￥1,000,000，差 ￥184,078（18.41%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-04T16:31:38+08:00"
+      "text": "首档 1 手要 ￥1,187,223，本金 ￥1,000,000，差 ￥187,223（18.72%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
      },
      {
       "what": "资本线 IM",
-      "text": "首档 1 手要 ￥1,171,337，本金 ￥1,000,000，差 ￥171,337（17.13%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-04T16:31:38+08:00"
+      "text": "首档 1 手要 ￥1,172,895，本金 ￥1,000,000，差 ￥172,895（17.29%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
      }
     ],
     "face_verdict": null,
@@ -3089,14 +3151,14 @@
        "sym": "IC",
        "carry": 10.267938744124972,
        "account": 3.08787028369244,
-       "account_with_cash": 4.36,
+       "account_with_cash": 4.4,
        "breakeven": 7.18
       },
       {
        "sym": "IM",
        "carry": 9.576551282942125,
        "account": 1.0512317390442893,
-       "account_with_cash": 1.79,
+       "account_with_cash": 1.83,
        "breakeven": 8.53
       }
      ],
@@ -3115,18 +3177,18 @@
     "arms": [],
     "ann_pct": 10.27,
     "mdd_pct": -1.89,
-    "capacity": "CAPACITY_OK_AND_SIZED·总容量 4345.3× 本书",
-    "capacity_source": "results/bench_basis_capacity.json @2026-12-04T06:21:38+08:00",
+    "capacity": "CAPACITY_OK_AND_SIZED·总容量 4340.9× 本书",
+    "capacity_source": "results/bench_basis_capacity.json @2026-12-05T07:22:21+08:00",
     "capital": [
      {
       "what": "资本线 IC",
-      "text": "首档 1 手要 ￥1,184,078，本金 ￥1,000,000，差 ￥184,078（18.41%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-04T16:31:38+08:00"
+      "text": "首档 1 手要 ￥1,187,223，本金 ￥1,000,000，差 ￥187,223（18.72%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
      },
      {
       "what": "资本线 IM",
-      "text": "首档 1 手要 ￥1,171,337，本金 ￥1,000,000，差 ￥171,337（17.13%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-04T16:31:38+08:00"
+      "text": "首档 1 手要 ￥1,172,895，本金 ￥1,000,000，差 ￥172,895（17.29%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
      }
     ],
     "face_verdict": null,
@@ -3138,14 +3200,14 @@
        "sym": "IC",
        "carry": 10.267938744124972,
        "account": 3.08787028369244,
-       "account_with_cash": 4.36,
+       "account_with_cash": 4.4,
        "breakeven": 7.18
       },
       {
        "sym": "IM",
        "carry": 9.576551282942125,
        "account": 1.0512317390442893,
-       "account_with_cash": 1.79,
+       "account_with_cash": 1.83,
        "breakeven": 8.53
       }
      ],
@@ -3246,17 +3308,17 @@
   },
   "products": {
    "IC": {
-    "per_lot_vol_cny": 94726.26,
-    "vol_budget_share_pct": 118.41,
-    "equivalent_etf_share_pct": 90.3,
-    "per_lot_return_cny_yr": 110402.25,
-    "funding_rung_cny": 1184078.25,
-    "return_per_yuan_pct": 9.324,
-    "sharpe_on_capital": 1.1655,
+    "per_lot_vol_cny": 94977.84,
+    "vol_budget_share_pct": 118.72,
+    "equivalent_etf_share_pct": 90.54,
+    "per_lot_return_cny_yr": 109535.25,
+    "funding_rung_cny": 1187223.0,
+    "return_per_yuan_pct": 9.226,
+    "sharpe_on_capital": 1.1533,
     "per_yuan_verdict": "TIED",
     "per_lot_notional_cny": 1275000.0,
     "affordable": false,
-    "vol_reading_gap_pct": -20.39
+    "vol_reading_gap_pct": -20.57
    },
    "IM": {
     "per_lot_vol_cny": 93831.63,
@@ -3288,7 +3350,7 @@
    "idx_fut_basis": null
   },
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-06T02:52:17+08:00"
+  "source_generated": "2026-12-06T07:13:02+08:00"
  },
  "sign_prior": {
   "present": true,
@@ -3371,49 +3433,19 @@
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-12-06T01:25:15",
-  "verdict": "attention",
+  "as_of": "2026-12-06T17:29:12",
+  "verdict": "all_fresh",
   "counts": {
    "retired": 1,
-   "in_sync": 13,
-   "behind_1d": 2
+   "in_sync": 15
   },
   "n_lanes": 16,
   "machine": "bm-c",
   "expected": "2026-12-04",
-  "rows": [
-   {
-    "lane": "lhb",
-    "host": "bm-a",
-    "host_alive": false,
-    "host_age_h": 413.54,
-    "state": "behind_1d",
-    "tail": "2026-12-03",
-    "expected": "2026-12-04",
-    "missing_days": [
-     "2026-12-04"
-    ],
-    "loss_mode": null,
-    "takeover_capable": true
-   },
-   {
-    "lane": "lhb_inst",
-    "host": "bm-c",
-    "host_alive": true,
-    "host_age_h": 0.26,
-    "state": "behind_1d",
-    "tail": "2026-12-03",
-    "expected": "2026-12-04",
-    "missing_days": [
-     "2026-12-04"
-    ],
-    "loss_mode": "vendor re-serves the range on later pulls, so a missed month is recoverable by moving FIRST_DATE; the panel is append-only by key",
-    "takeover_capable": false
-   }
-  ],
+  "rows": [],
   "hosts": {
    "bm-a": {
-    "age_h": 413.54,
+    "age_h": 429.6,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3424,7 +3456,7 @@
     }
    },
    "bm-b": {
-    "age_h": 876.7,
+    "age_h": 892.77,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
