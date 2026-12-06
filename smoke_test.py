@@ -8309,6 +8309,15 @@ def main() -> int:
              "scripts/etf_book_class_weight_by_width.py", ["--selftest"]),
             ("product: etf_book_class_weight_by_width (verdict and window owner re-derive)", 
              "scripts/etf_book_class_weight_by_width.py", ["run", "--check"]),
+            # r2557: the -25.93% splits into a beta leg (0.65 x market) and a -8.1pp selection
+            # leg on two rulers, and the whole selection drag is the equity names while commodity
+            # cushions +2.0pp. The control is an ensemble of 20 random books vs the equal-weight
+            # pool (a single draw is a sample, not a control), and the lever (ex-ante beta cap)
+            # shallows the drawdown but costs 7.9pp CAGR -- so it does not pay for itself.
+            ("product: etf_book_drawdown_mechanism (beta vs ranking, two rulers)", 
+             "scripts/etf_book_drawdown_mechanism.py", ["--selftest"]),
+            ("product: etf_book_drawdown_mechanism (verdict, control and lever re-derive)", 
+             "scripts/etf_book_drawdown_mechanism.py", ["run", "--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

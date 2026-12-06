@@ -1,0 +1,143 @@
+{
+  "artifact": "etf_book_drawdown_mechanism",
+  "evidence_cutoff": "2026-12-04",
+  "generated": "2026-12-06T23:16:03.473713+00:00",
+  "config": {
+    "n_hold": 35,
+    "rebal": 20,
+    "cost_bp": 8,
+    "beta_window": 60,
+    "start": "2020-01-01",
+    "caps": [
+      "none",
+      0.6,
+      0.45,
+      0.3
+    ],
+    "market": "510300",
+    "universe": 1545,
+    "flips_repaired": 169
+  },
+  "window": {
+    "peak": "2021-09-14",
+    "trough": "2022-11-01",
+    "dd": -0.25927301625553467,
+    "peak_val": 1.5184752151770822,
+    "trough_val": 1.124775566028848,
+    "bars": 270
+  },
+  "rulers": [
+    {
+      "ruler": "holdings",
+      "beta_used": 0.654391,
+      "bars": 270,
+      "book_pct": -25.9273,
+      "beta_leg_pct": -19.4108,
+      "selection_leg_pct": -8.0861,
+      "selection_share": 0.2809,
+      "worst_bar_pp": -1.5929,
+      "token": "THE_RANKING_MADE_IT_WORSE"
+    },
+    {
+      "ruler": "regression",
+      "beta_used": 0.646953,
+      "bars": 270,
+      "book_pct": -25.9273,
+      "beta_leg_pct": -19.7507,
+      "selection_leg_pct": -7.6968,
+      "selection_share": 0.2669,
+      "worst_bar_pp": -1.6093,
+      "token": "THE_RANKING_MADE_IT_WORSE"
+    }
+  ],
+  "control_random_ranking": {
+    "draws": 20,
+    "random_mean_window_pct": -26.6112,
+    "random_sd_pp": 2.2697,
+    "random_min_pct": -30.4161,
+    "random_max_pct": -22.3726,
+    "ew_pool_window_pct": -26.5614,
+    "gap_pp": -0.0498,
+    "tol_pp": 3.0,
+    "ok": true
+  },
+  "selection_by_class": {
+    "by_class_pct": {
+      "equity": -9.0789,
+      "commodity": 2.0298,
+      "convertible": 0.2657
+    },
+    "total_pct": -6.7834,
+    "bars": 270
+  },
+  "lever": {
+    "token": "BETA_CAP_DOES_NOT_PAY_FOR_ITSELF",
+    "cap": 0.3,
+    "maxdd_gain_pp": 12.4443,
+    "cagr_change_pp": -7.8572,
+    "deploy": 0.5469
+  },
+  "lever_arms": [
+    {
+      "cagr": 0.133549,
+      "sharpe": 0.9184,
+      "maxdd": -0.259273,
+      "open": "2020-01-03",
+      "close": "2026-12-04",
+      "n_bars": 1677,
+      "cap": null,
+      "window_pct": -25.9273,
+      "bind_rate": 0.0,
+      "deploy": 1.0,
+      "beta_hat_mean": 0.60343
+    },
+    {
+      "cagr": 0.101269,
+      "sharpe": 0.8294,
+      "maxdd": -0.245706,
+      "open": "2020-01-03",
+      "close": "2026-12-04",
+      "n_bars": 1677,
+      "cap": 0.6,
+      "window_pct": -24.5706,
+      "bind_rate": 0.5476,
+      "deploy": 0.8996,
+      "beta_hat_mean": 0.60343
+    },
+    {
+      "cagr": 0.076637,
+      "sharpe": 0.7718,
+      "maxdd": -0.196495,
+      "open": "2020-01-03",
+      "close": "2026-12-04",
+      "n_bars": 1677,
+      "cap": 0.45,
+      "window_pct": -19.6495,
+      "bind_rate": 0.8095,
+      "deploy": 0.7451,
+      "beta_hat_mean": 0.60343
+    },
+    {
+      "cagr": 0.054977,
+      "sharpe": 0.7436,
+      "maxdd": -0.13483,
+      "open": "2020-01-03",
+      "close": "2026-12-04",
+      "n_bars": 1677,
+      "cap": 0.3,
+      "window_pct": -13.483,
+      "bind_rate": 0.8929,
+      "deploy": 0.5469,
+      "beta_hat_mean": 0.60343
+    }
+  ],
+  "engine_identity_drift": 0.0,
+  "verdict": "THE_RANKING_MADE_IT_WORSE",
+  "why": "书跌得比它的 beta 该跌的更深——排名挑中的名字输给了自己的 beta",
+  "rules": {
+    "M1": "residual_share = |selection leg| / |book window return|",
+    "M2": "<=25% -> DRAWDOWN_IS_THE_MARKET; <=-5pp -> THE_RANKING_MADE_IT_WORSE; >=+5pp -> THE_RANKING_CUSHIONED_IT; else MIXED; rulers must agree",
+    "M3": "cap shallows full-sample maxdd >= 2.0pp at cost <= 1.0pp CAGR -> BETA_CAP_IS_A_LEVER"
+  },
+  "inputs_sha256": "21b5af31b91c9a0cba47e54e46c10f2fb5ca06bb50675678f5107d0292e77092"
+}

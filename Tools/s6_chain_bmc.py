@@ -3706,6 +3706,13 @@ LEGS = [
     ("etf_book_class_weight_by_width",
      ["python", "scripts/etf_book_class_weight_by_width.py", "run", "--check"],
      ["python", "scripts/etf_book_class_weight_by_width.py", "run"]),
+    # r2557: splits the -25.93% into a beta leg and a selection leg on two rulers (holdings
+    # beta vs a window regression), then prices the one lever the split suggests (ex-ante beta
+    # cap). The control is an ensemble of 20 random books against the equal-weight pool -- one
+    # draw is a sample, not a control (first run landed 3.12pp out on a 3.0pp tolerance).
+    ("etf_book_drawdown_mechanism",
+     ["python", "scripts/etf_book_drawdown_mechanism.py", "run", "--check"],
+     ["python", "scripts/etf_book_drawdown_mechanism.py", "run"]),
 ]
 
 
