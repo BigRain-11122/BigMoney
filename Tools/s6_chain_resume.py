@@ -581,6 +581,13 @@ def cmd_run(round_no, budget_sec, max_legs, dry_run=False):
                 "i": names.index(name) + 1, "n": len(names), "leg": name,
                 "rc": rec["rc"], "elapsed_sec": rec["elapsed_sec"],
                 "pid": os.getpid()})
+            # r2531: a slice pays ~40s a leg and printed nothing until it ended, so any shell
+            # with a 5-minute silent timeout killed it mid-slice and the only record of what it
+            # had paid was the journal (r2423's pipe-summary family). One flushed line per
+            # finished leg keeps the caller alive and makes the slice auditable while it runs.
+            print("  leg %d/%d %-34s rc=%d %.1fs (paid %.0fs)"
+                  % (names.index(name) + 1, len(names), name, rec["rc"],
+                     rec["elapsed_sec"], paid), flush=True)
             if budget_sec and paid >= float(budget_sec):
                 break
         bad = [r for r in ran if r["rc"] != 0]
