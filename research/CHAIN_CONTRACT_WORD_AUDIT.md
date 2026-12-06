@@ -1,12 +1,12 @@
 # 哪些链腿永远不会自己好
 
-> 生成 2026-12-07T04:12:16+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 496 腿 / 237 条带写者的腿
+> 生成 2026-12-07T07:32:40+0800 ｜ 链 `Tools\s6_chain_bmc.py` ｜ 502 腿 / 243 条带写者的腿
 
 ## 一句话
 
 链只在探针自己印出 **STALE**（或“face missing”）时才付钱重生一张面（r1934/r1850 判例，这条规矩是对的——放宽它等于用重生把真缺陷抹掉）。于是凡是把「上游动了」写成 “behind / moved / advanced” 而从不写 STALE 的腿，就成了**永久红**：写者永远不会被买，面停在旧 bar 上，只有人手动跑一次才会绿。
 
-读数：**237 条带写者的腿里 13 条不会说那个词，其中今天红着、且无法自愈的 0 条**。判词 **STRUCTURAL_RISK_ONLY**。
+读数：**243 条带写者的腿里 16 条不会说那个词，其中今天红着、且无法自愈的 0 条**。判词 **STRUCTURAL_RISK_ONLY**。
 
 ## 逐腿
 
@@ -14,11 +14,14 @@
 |---|---|---|---|---|
 | basis_timing_frames | `scripts/basis_timing_frames.py` | CURRENT | moved | CHECK OK: 2 product(s), frames and bridge reproduce, page block byte-equal |
 | etf_book_bond_bear_stress | `scripts/etf_book_bond_bear_stress.py` | CURRENT | （一个都没有） | check ok: 4 arms, base 8.95% -> flat 7.72%, gate 0.0 |
+| etf_book_class_weight_by_width | `scripts/etf_book_class_weight_by_width.py` | CURRENT | moved, drift | {"ok": true, "problems": [], "verdict": "WIDTH_BUYS_EQUITY", "arm": "N35_R20", "owner": "equity"} |
 | etf_book_fill_venue | `scripts/etf_book_fill_venue.py` | CURRENT | moved, drift | CHECK OK: INFORMATION_DOMINATES (gap +1.14pp, recovered -0.03pp, share -0.0263, budget NONE) |
 | etf_book_k_gap | `scripts/etf_book_k_gap.py` | CURRENT | drift | 规则要 **0.456630**、额度只给 **0.431646**（差 2.50pp）：这张单因此少买 **40 手 + 42 手 + 26 手 + 46 手 + 30 手**，按各自的价折成 **25,129.80 元**。 想先补回* |
+| etf_book_resid_repair | `scripts/etf_book_resid_repair.py` | CURRENT | moved, drift, changed | {"ok": true, "problems": [], "verdict": "REPAIR_PARTIAL", "window_dd_gain_pp": 4.4349} |
 | etf_book_seat_mde | `scripts/etf_book_seat_mde.py` | CURRENT | moved, advanced, drift, changed | {"published": "SEAT_TARGET_NOT_REACHED", "recomputed": "SEAT_TARGET_NOT_REACHED", "seats": 30, "checks": {"verdict_reder |
 | etf_book_voltarget_phase | `scripts/etf_book_voltarget_phase.py` | CURRENT | drift, changed | voltarget_phase --check OK {'cells': 16, 'share_up': 1.0, 'median_pp': 1.5, 'noise_pp': 1.81} -> within noise: the arm w |
 | etf_book_width_neighbors | `scripts/etf_book_width_neighbors.py` | CURRENT | behind | CHECK_OK SIX_NAMES_SURVIVES_EVERY_CLOCK across clocks 10/20/40 |
+| etf_book_width_vol_tradeoff | `scripts/etf_book_width_vol_tradeoff.py` | CURRENT | drift | check OK verdict=VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN arms=4 cutoff=2026-12-04 |
 | sibling_entry | `scripts/etf_book_sibling_entry.py` | CURRENT | moved | [sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anythin |
 | swap_convergence | `scripts/etf_book_swap_convergence.py` | CURRENT | behind, moved, changed | CHECK_OK measured=0 |
 | swap_effect | `scripts/etf_book_swap_effect.py` | CURRENT | drift | CHECK_OK rows=0 level=None path=None combined=None |
@@ -34,5 +37,5 @@
 
 - 只查 `s6_chain_bmc.py` 的 LEGS 表；冒烟腿与人工跑的面不在射程。
 
-复现：`python scripts\chain_contract_word_audit.py run`（只跑候选腿，约 4.9s）；`--check` 静态复核 + 摘要门；`--selftest` 离线行为腿。
+复现：`python scripts\chain_contract_word_audit.py run`（只跑候选腿，约 7.8s）；`--check` 静态复核 + 摘要门；`--selftest` 离线行为腿。
 
