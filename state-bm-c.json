@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2551,
+  "round_no": 2552,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3496,5 +3496,8 @@
   },
   "round_t2548_note": "选举尺子（years_for_half，线 ≥3）对三本有相位集的书在 5/5 相位上同词 REFUSE；印出的 Y4 在 nobond_base / nobond_vt08_floor_050 上相位侧别混合。所以 UNADJUDICABLE_PHASE 是关于 Y4 的话，不是关于这些书的话。",
   "round_t2548_verify": "selftest 15/15; check CHECK OK books=4 headline=REFUSAL_SURVIVES_ON_EVERY_PHASE cutoff=2026-12-04; s6 leg rc0 0.8s; chain selftest 20/20",
-  "round_t2548_next": "①r2548 链剩 380 腿继续切片 ②日历回执印哪把尺子=准入规则变更，需采纳轮 prereg ③lane_source_truth 的 moneyflow 源阻塞属物理面，先读 collector 日志再决定换通道"
+  "round_t2548_next": "①r2548 链剩 380 腿继续切片 ②日历回执印哪把尺子=准入规则变更，需采纳轮 prereg ③lane_source_truth 的 moneyflow 源阻塞属物理面，先读 collector 日志再决定换通道",
+  "round_t2552_note": "宽度买到的地板能不能用生产包装买回回撤: N20_R20 raw 12.68/0.907/-22.37, N35_R20 raw 12.90/0.903/-26.08 (r2551 的过地板那本), N35_R20+8%目标 5.91/0.666/-20.58, N20_R20+8%目标 7.07/0.772/-19.35 -> VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN (回撤买回 1.79pp, 代价 6.99pp 年化且夏普 0.903->0.666). 机制在 scale: 84 个决策平均只部署 66.4%, 64.3% 的决策 <75%. 复现门两条裸臂对宽度面 0.0 漂移(两入口在 vol_target=None 时同一条算术), 读前写定的'两引擎不同'被实测推翻并已在面里改写.",
+  "round_t2552_verify": "selftest 5/5 rc0; run rc0 (4 arms, 1545 universe, 84 decisions/arm); check rc0 CHECK OK verdict=VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN cutoff=2026-12-04; s6 leg etf_book_width_vol_tradeoff rc0 0.8s (chain selftest 20/20); smoke legs registered (selftest+check) but full smoke NOT run this round (~950s) so no red-count claim",
+  "round_t2552_next": "(a) vt 下容量未测: 引擎不记 delta, 平均仓位 66.4% 的容量口径必须补测再谈'包装后更能装钱'; (b) 7pp 收益损失只归到'平均仓位', 成本按金额比例与 scale 变动换手两个机制未分解; (c) r2548 链剩 380 腿继续切片 (s6_chain_resume, IN_FLIGHT 守卫在役)"
 }

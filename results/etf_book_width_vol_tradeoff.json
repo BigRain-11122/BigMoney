@@ -1,0 +1,107 @@
+{
+ "evidence_cutoff": "2026-12-04",
+ "runs": [
+  {
+   "label": "N20_R20_raw",
+   "names": 20,
+   "rebalance": 20,
+   "vol_target": null,
+   "cagr": 0.1268,
+   "sharpe": 0.907,
+   "maxdd": -0.2237,
+   "turnover": 1.13,
+   "bars": 1677
+  },
+  {
+   "label": "N35_R20_raw",
+   "names": 35,
+   "rebalance": 20,
+   "vol_target": null,
+   "cagr": 0.129,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "turnover": 0.93,
+   "bars": 1677
+  },
+  {
+   "label": "N35_R20_vt08",
+   "names": 35,
+   "rebalance": 20,
+   "vol_target": 0.08,
+   "cagr": 0.0591,
+   "sharpe": 0.666,
+   "maxdd": -0.2058,
+   "turnover": 0.69,
+   "bars": 1677,
+   "scale": {
+    "decisions": 84,
+    "mean": 0.6643,
+    "median": 0.6492,
+    "min": 0.2765,
+    "share_below_075": 0.6429,
+    "deployed_capital_share": 0.6643
+   }
+  },
+  {
+   "label": "N20_R20_vt08",
+   "names": 20,
+   "rebalance": 20,
+   "vol_target": 0.08,
+   "cagr": 0.0707,
+   "sharpe": 0.772,
+   "maxdd": -0.1935,
+   "turnover": 0.83,
+   "bars": 1677,
+   "scale": {
+    "decisions": 84,
+    "mean": 0.6983,
+    "median": 0.7052,
+    "min": 0.3172,
+    "share_below_075": 0.5952,
+    "deployed_capital_share": 0.6983
+   }
+  }
+ ],
+ "arms": [
+  "N20_R20_raw",
+  "N35_R20_raw",
+  "N35_R20_vt08",
+  "N20_R20_vt08"
+ ],
+ "reading_rule": "a cure must reach the narrow RAW book's drawdown (-22.37%) AND keep its return; softer outcomes are named as cost reduction",
+ "narrow_raw_dd_line": -0.2237,
+ "reproduction_gate": {
+  "N20_R20": {
+   "this_engine_cagr": 0.1268,
+   "wide_face_cagr": 0.1268,
+   "cagr_rel_drift": 0.0,
+   "this_engine_maxdd": -0.2237,
+   "wide_face_maxdd": -0.2237,
+   "dd_abs_drift_pp": 0.0
+  },
+  "N35_R20": {
+   "this_engine_cagr": 0.129,
+   "wide_face_cagr": 0.129,
+   "cagr_rel_drift": 0.0,
+   "this_engine_maxdd": -0.2608,
+   "wide_face_maxdd": -0.2608,
+   "dd_abs_drift_pp": 0.0
+  },
+  "rulers_agree_bitwise": true,
+  "note": "width face entry = etf_walkforward_capacity.run_book; this face = etf_robust_pf.open_to_open_equity. With vol_target=None the two must be bit-identical; the residual drift above is the measurement of that claim, and the two books may only be read side by side when it is zero."
+ },
+ "universe": 1545,
+ "flips_repaired": 169,
+ "limits": [
+  "no capacity column here: the width face's capacity needs per-trade deltas that this engine does not record, so the floor share under vol_target is NOT measured",
+  "same survivorship caveat as the parent faces (ETF universe is today's listings)"
+ ],
+ "drawdown_bought_back": true,
+ "return_kept": false,
+ "width_dd_cost_pp": -3.71,
+ "remaining_dd_pp": 1.79,
+ "cagr_given_up_pp": 6.99,
+ "turnover_raw": 0.93,
+ "turnover_vt": 0.69,
+ "verdict": "VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN"
+}

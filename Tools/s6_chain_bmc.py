@@ -3668,6 +3668,16 @@ LEGS = [
     ("etf_book_elected_ruler_phases",
      ["python", "scripts/etf_book_elected_ruler_phases.py", "check"],
      ["python", "scripts/etf_book_elected_ruler_phases.py", "run"]),
+    # r2552: r2551 measured the floor crossing at 35 names and priced its cost as 3.71pp of
+    # drawdown. This leg costs the other way out: the same wide book wrapped in the
+    # production 8% vol target, plus the narrow book with the same wrapper so the comparison
+    # is fair. Four arms on one engine, and the width face's two raw cells are recomputed as
+    # a reproduction gate (they come back bit-identical, so the two faces may be read
+    # together). STALE when the panel advances past the bar it priced; check re-derives the
+    # verdict from the published face in ~0.1s.
+    ("etf_book_width_vol_tradeoff",
+     ["python", "scripts/etf_book_width_vol_tradeoff.py", "check"],
+     ["python", "scripts/etf_book_width_vol_tradeoff.py"]),
 ]
 
 

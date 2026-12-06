@@ -8268,6 +8268,16 @@ def main() -> int:
              "scripts/etf_book_beta_delivery_policy.py", ["--selftest"]),
             ("product: etf_book_beta_delivery_policy (published policy table re-derives)",
              "scripts/etf_book_beta_delivery_policy.py", ["--check"]),
+            # r2552: the floor crossing at 35 names costs 3.71pp of drawdown; this face prices the
+            # only other way out -- the same wide book inside the production 8% vol target, with the
+            # narrow book wearing the same wrapper as a fair control. Four arms on one engine; the
+            # two raw arms reproduce the width face bit-identically (0.0 drift), which is what
+            # licenses reading the two faces together. The selftest pins all three verdict arms and
+            # the width-cost subtraction; the check leg re-derives the verdict from the face.
+            ("product: etf_book_width_vol_tradeoff (does the wrapper buy back the width cost?)",
+             "scripts/etf_book_width_vol_tradeoff.py", ["selftest"]),
+            ("product: etf_book_width_vol_tradeoff (published verdict re-derives)",
+             "scripts/etf_book_width_vol_tradeoff.py", ["check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%
