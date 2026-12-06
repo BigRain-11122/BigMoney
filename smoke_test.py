@@ -8203,6 +8203,16 @@ def main() -> int:
              "scripts/astock_resid_veto_layer.py", ["selftest"]),
             ("product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
              "scripts/astock_resid_veto_layer.py", ["check"]),
+            # r2530: two books, one account. r2529 proved risk cannot be shrunk from
+            # inside the residual-veto book, so the only remaining lever is a second
+            # return source. This face prices the mix on one common 20-day grid, and the
+            # selftest pins the statistics that decide it (correlation endpoints, the
+            # closed-form max-Sharpe identity, every verdict branch, the bar-index
+            # alignment bug that first made the ETF leg compound 20 periods at a time).
+            ("product: book_mix_resid_etf (two books, one account: every statistic and verdict arm)",
+             "scripts/book_mix_resid_etf.py", ["selftest"]),
+            ("product: book_mix_resid_etf (published mix still equals its own grid and inputs)",
+             "scripts/book_mix_resid_etf.py", ["check"]),
             # r1795: r1794 measured the engine's one-day caliber bulge with an independent
             # implementation; this face puts the switch inside the engine (entry_lag, default
             # 0 = bit-identical to every published face) and answers the only question a

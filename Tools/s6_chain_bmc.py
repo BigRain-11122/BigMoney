@@ -3577,6 +3577,19 @@ LEGS = [
     ("astock_resid_veto_risk_cap",
      ["python", "scripts/astock_resid_veto_risk_cap.py", "check"],
      ["python", "scripts/astock_resid_veto_risk_cap.py", "run"]),
+    # r2530: r2529 closed every way of shrinking this book's risk from inside
+    # (de-lever is linear, vol target is noise, drawdown stop is destructive), so
+    # the only honest move left is adding a return source that is not this book.
+    # This leg prices that: both books as period returns on the SAME non-overlapping
+    # 20-day grid, then a mix grid. Reading: rho 0.124 (Pearson) / 0.213 (Spearman),
+    # both-down 23.3% of periods, and a 20% residual allocation lifts Sharpe
+    # 1.132 -> 1.241 (+0.109, just over the frozen 0.10 edge) while the drawdown
+    # stays flat (-7.77% -> -7.47%) -> MIX_BEATS_BOTH. The grid is flat between
+    # w=0.1 (1.238) and w=0.2 (1.241), so the reading is "a small allocation
+    # helps, the exact weight is not identified".
+    ("book_mix_resid_etf",
+     ["python", "scripts/book_mix_resid_etf.py", "check"],
+     ["python", "scripts/book_mix_resid_etf.py", "run"]),
 ]
 
 
