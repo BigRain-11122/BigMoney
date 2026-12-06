@@ -1,0 +1,316 @@
+{
+ "kind": "etf_book_class_weight_by_width",
+ "evidence_cutoff": "2026-12-04",
+ "script": "scripts/etf_book_class_weight_by_width.py",
+ "engine": "etf_equity_alpha.run_with_attribution (same leg chain as etf_walkforward_capacity.run_book)",
+ "caliber": {
+  "universe": "equity + commodity + convertible (etf_walkforward_capacity.BOND_FREE)",
+  "universe_symbols": 1545,
+  "rebal": 20,
+  "cost_bp_per_side": 8,
+  "no_vol_target": true,
+  "relation_to_published_faces": [
+   "results/etf_capacity_frontier.json -- same universe/cadence at 8bp; N20_R20 is the engine-identity control and must match on the live panel to 1e-9",
+   "results/etf_book_commodity_split.json -- that face splits by class inside ONE width (N5); this one holds the class split constant and moves the width"
+  ]
+ },
+ "widths": [
+  5,
+  8,
+  12,
+  20,
+  35
+ ],
+ "rows": [
+  {
+   "width": 5,
+   "cell": "N5_R20",
+   "cagr": 0.1625,
+   "sharpe": 1.04,
+   "maxdd": -0.1571,
+   "turnover": 1.5119,
+   "mean_class_weight": {
+    "bond": 0.0,
+    "commodity": 0.252381,
+    "convertible": 0.080952,
+    "equity": 0.666667,
+    "money": 0.0,
+    "unclassified": 0.0
+   },
+   "class_gross": {
+    "equity": 0.69228,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.529564,
+    "convertible": 0.022697,
+    "unclassified": 0.0
+   },
+   "class_gross_share_pct": {
+    "equity": 55.625,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 42.551,
+    "convertible": 1.824,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 8,
+   "cell": "N8_R20",
+   "cagr": 0.1544,
+   "sharpe": 1.022,
+   "maxdd": -0.1594,
+   "turnover": 1.378,
+   "mean_class_weight": {
+    "bond": 0.0,
+    "commodity": 0.238095,
+    "convertible": 0.074405,
+    "equity": 0.6875,
+    "money": 0.0,
+    "unclassified": 0.0
+   },
+   "class_gross": {
+    "equity": 0.66968,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.452909,
+    "convertible": 0.056365,
+    "unclassified": 0.0
+   },
+   "class_gross_share_pct": {
+    "equity": 56.803,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 38.416,
+    "convertible": 4.781,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 12,
+   "cell": "N12_R20",
+   "cagr": 0.1477,
+   "sharpe": 1.018,
+   "maxdd": -0.151,
+   "turnover": 1.2619,
+   "mean_class_weight": {
+    "bond": 0.0,
+    "commodity": 0.202381,
+    "convertible": 0.066468,
+    "equity": 0.731151,
+    "money": 0.0,
+    "unclassified": 0.0
+   },
+   "class_gross": {
+    "equity": 0.718651,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.369683,
+    "convertible": 0.037649,
+    "unclassified": 0.0
+   },
+   "class_gross_share_pct": {
+    "equity": 63.824,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 32.832,
+    "convertible": 3.344,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 20,
+   "cell": "N20_R20",
+   "cagr": 0.1298,
+   "sharpe": 0.926,
+   "maxdd": -0.2219,
+   "turnover": 1.1345,
+   "mean_class_weight": {
+    "bond": 0.0,
+    "commodity": 0.155357,
+    "convertible": 0.048214,
+    "equity": 0.796429,
+    "money": 0.0,
+    "unclassified": 0.0
+   },
+   "class_gross": {
+    "equity": 0.715272,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.259883,
+    "convertible": 0.030323,
+    "unclassified": 0.0
+   },
+   "class_gross_share_pct": {
+    "equity": 71.138,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 25.847,
+    "convertible": 3.016,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 35,
+   "cell": "N35_R20",
+   "cagr": 0.1316,
+   "sharpe": 0.918,
+   "maxdd": -0.2593,
+   "turnover": 0.9337,
+   "mean_class_weight": {
+    "bond": 0.0,
+    "commodity": 0.111905,
+    "convertible": 0.032653,
+    "equity": 0.855442,
+    "money": 0.0,
+    "unclassified": 0.0
+   },
+   "class_gross": {
+    "equity": 0.834858,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.159172,
+    "convertible": 0.014294,
+    "unclassified": 0.0
+   },
+   "class_gross_share_pct": {
+    "equity": 82.797,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 15.786,
+    "convertible": 1.418,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  }
+ ],
+ "engine_identity": {
+  "cell": "N20_R20",
+  "W_run_book_cagr": 0.1298,
+  "A_run_with_attribution_cagr": 0.1298,
+  "identical": true
+ },
+ "published_drift": {
+  "N5_R20": {
+   "published": 0.1556,
+   "now": 0.1625,
+   "abs_drift_pp": 0.69
+  },
+  "N20_R20": {
+   "published": 0.1264,
+   "now": 0.1298,
+   "abs_drift_pp": 0.34
+  },
+  "face": "results/etf_capacity_frontier.json",
+  "published_universe": 1499,
+  "live_universe": 1545,
+  "cause": "panel grew since results/etf_capacity_frontier.json was written; the same cell reprices higher on a larger universe"
+ },
+ "deepest_window": {
+  "arm": "N35_R20",
+  "peak": "2021-09-14",
+  "trough": "2022-11-01",
+  "depth": -0.259273,
+  "class_pnl_inside": {
+   "equity": -0.287306,
+   "bond": 0.0,
+   "money": 0.0,
+   "commodity": 0.007296,
+   "convertible": -0.002541,
+   "unclassified": 0.0
+  },
+  "owner": "equity"
+ },
+ "class_carry": {
+  "bond": {
+   "series": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "span": 0.0,
+   "monotone": true,
+   "squeezed": true,
+   "material": false
+  },
+  "commodity": {
+   "series": [
+    0.252381,
+    0.238095,
+    0.202381,
+    0.155357,
+    0.111905
+   ],
+   "span": 0.140476,
+   "monotone": false,
+   "squeezed": true,
+   "material": true
+  },
+  "convertible": {
+   "series": [
+    0.080952,
+    0.074405,
+    0.066468,
+    0.048214,
+    0.032653
+   ],
+   "span": 0.048299,
+   "monotone": false,
+   "squeezed": true,
+   "material": true
+  },
+  "equity": {
+   "series": [
+    0.666667,
+    0.6875,
+    0.731151,
+    0.796429,
+    0.855442
+   ],
+   "span": 0.188775,
+   "monotone": true,
+   "squeezed": false,
+   "material": true
+  },
+  "money": {
+   "series": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "span": 0.0,
+   "monotone": true,
+   "squeezed": true,
+   "material": false
+  },
+  "unclassified": {
+   "series": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "span": 0.0,
+   "monotone": true,
+   "squeezed": true,
+   "material": false
+  }
+ },
+ "carried_wider": [
+  "equity"
+ ],
+ "squeezed": [
+  "commodity",
+  "convertible"
+ ],
+ "verdict": "WIDTH_BUYS_EQUITY"
+}

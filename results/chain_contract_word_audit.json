@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-07T06:00:19+0800",
+ "generated": "2026-12-07T06:26:45+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "ddee5e19de9c06e09cf04f901dc507574c6e263284d93bfb619d63bcb8537c25",
- "n_legs": 499,
- "n_writer_legs": 240,
- "n_candidates": 14,
- "n_probed": 14,
+ "chain_sha256": "5c068cf23e5c6a3392caaa78e7eedb3dc9e18fad3a9bb95ca3fec6188fc4f6a0",
+ "n_legs": 500,
+ "n_writer_legs": 241,
+ "n_candidates": 15,
+ "n_probed": 15,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 5.8,
+ "elapsed_sec": 6.4,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -247,6 +247,24 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "check OK verdict=VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN arms=4 cutoff=2026-12-04"
+  },
+  {
+   "leg": "etf_book_class_weight_by_width",
+   "script": "scripts/etf_book_class_weight_by_width.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_class_weight_by_width.py",
+    "run",
+    "--check"
+   ],
+   "script_sha256": "11de451ef3a4f166247504227f6a798fdb2a350dc46ace3a0edd1f0c7a2681f7",
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"WIDTH_BUYS_EQUITY\", \"arm\": \"N35_R20\", \"owner\": \"equity\"}"
   }
  ]
 }

@@ -5,7 +5,7 @@
     "最近实物": "results/etf_book_admission_gap.json + research/ETF_BOOK_ADMISSION_GAP.md（NONE_PASSES_THE_FIRST_DOOR · 4/4 第一扇门=year_axis · 自检 28/28 · check 抓假+抓旧两腿实跑） 2026-12-07 06:1x",
     "下个里程碑": "把「日历回执该印哪把尺子的词」做成采纳轮预注册（附 MIN_NAMES 与风控口径两个选择项），并给 -26.08% 回撤一个能否上线的书面风控口径，≤48h",
     "下个里程碑_due": "2026-12-09T00:00:00+08:00"
-},
+  },
   "active_lane": "supply gate / admission rulers (elected ruler across phases)",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
   "activity_now": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2554,
+  "round_no": 2555,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3500,5 +3500,10 @@
   "round_t2552_note": "宽度买到的地板能不能用生产包装买回回撤: N20_R20 raw 12.68/0.907/-22.37, N35_R20 raw 12.90/0.903/-26.08 (r2551 的过地板那本), N35_R20+8%目标 5.91/0.666/-20.58, N20_R20+8%目标 7.07/0.772/-19.35 -> VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN (回撤买回 1.79pp, 代价 6.99pp 年化且夏普 0.903->0.666). 机制在 scale: 84 个决策平均只部署 66.4%, 64.3% 的决策 <75%. 复现门两条裸臂对宽度面 0.0 漂移(两入口在 vol_target=None 时同一条算术), 读前写定的'两引擎不同'被实测推翻并已在面里改写.",
   "round_t2552_verify": "selftest 5/5 rc0; run rc0 (4 arms, 1545 universe, 84 decisions/arm); check rc0 CHECK OK verdict=VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN cutoff=2026-12-04; s6 leg etf_book_width_vol_tradeoff rc0 0.8s (chain selftest 20/20); smoke legs registered (selftest+check) but full smoke NOT run this round (~950s) so no red-count claim",
   "round_t2552_next": "(a) vt 下容量未测: 引擎不记 delta, 平均仓位 66.4% 的容量口径必须补测再谈'包装后更能装钱'; (b) 7pp 收益损失只归到'平均仓位', 成本按金额比例与 scale 变动换手两个机制未分解; (c) r2548 链剩 380 腿继续切片 (s6_chain_resume, IN_FLIGHT 守卫在役)",
-  "round_t2552_s7_skip": "计划任务重装腿跳过: CEO 2026-10-17 令清理本机所有自动化任务, Bigmoney-IterationLoop/LoopWatchdog 不在役属预期, 本轮不再注册(轮提示 register 条款被该令覆盖); hooks pre-commit/pre-push 已核 MATCH"
+  "round_t2552_s7_skip": "计划任务重装腿跳过: CEO 2026-10-17 令清理本机所有自动化任务, Bigmoney-IterationLoop/LoopWatchdog 不在役属预期, 本轮不再注册(轮提示 register 条款被该令覆盖); hooks pre-commit/pre-push 已核 MATCH",
+  "round_t2555_contention": "rc=0 CLEAN (single host) -- shared faces writable",
+  "round_t2555_orphans": "orphans=1 (Tools/fleet/art_line.py --loop pid 16712, dead parent, CPU stalled; group fleet face, not this desk; not killed, reported)",
+  "round_t2555_note": "宽度加深回撤不是分散失效，是把商品挤出去: N5->N35 cagr 16.25->13.16, maxdd -15.71->-25.93, commodity weight 25.2%->11.2% (squeezed), equity 66.7%->85.5% (carried). Deepest window 2021-09-14..2022-11-01: equity -28.73%, commodity +0.73%. verdict WIDTH_BUYS_EQUITY. Control=engine identity W.run_book==A.run_with_attribution 0.1298==0.1298; published frontier drift disclosed not gated (universe 1499->1545, N5 +0.69pp, N20 +0.34pp).",
+  "round_t2555_verify": "selftest 15/15 rc0; run rc0 52s; run --check rc0 ok=true verdict re-derives; negative control verdict->WIDTH_BUYS_GOLD rc3 then restored rc0; s6 leg etf_book_class_weight_by_width rc0 0.8s (chain 499->500, contract-word audit re-paid check rc0 n_current=15); smoke legs registered (selftest+check) but full smoke NOT run this round",
+  "round_t2555_next": "(a) 给商品设权重下限(>=15%)再跑同一宽度扫描 -- 本面只测「宽度不改配比」，要实测的是「加下限能否把 -25.9% 拉回 -15~18% 档」；(b) 容量口径冲突待裁: 地板 20M 只在 5% ADV 可达(N35)，1% ADV 最大 4.59M(N40)，两个参与率相差约 5 倍，上钱前必须先钉；(c) r2548 链剩约 380 腿继续切片 (Tools/s6_chain_resume.py)"
 }

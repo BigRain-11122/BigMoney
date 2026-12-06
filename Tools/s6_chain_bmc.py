@@ -3695,6 +3695,17 @@ LEGS = [
     ("etf_book_brake_sensitivity",
      ["python", "scripts/etf_book_brake_sensitivity.py", "--check"],
      ["python", "scripts/etf_book_brake_sensitivity.py"]),
+    # r2555: r2553 priced the width bill as 3.71pp of drawdown and r2554 showed the rule
+    # book's brakes never touch it. Neither asked WHAT the wider book actually holds. This
+    # leg sweeps one book's width and reads the class mix: commodity weight falls
+    # 25.2% -> 11.2% while equity rises 66.7% -> 85.5%, and inside the deepest window
+    # (2021-09-14 -> 2022-11-01) equity loses 28.73% while commodity is +0.73%. So
+    # widening is not diversification here, it is dilution of the only sleeve that held.
+    # The control is an engine identity (W.run_book == A.run_with_attribution on the same
+    # panel, 0.1298 both), not a frozen published number -- the panel grows.
+    ("etf_book_class_weight_by_width",
+     ["python", "scripts/etf_book_class_weight_by_width.py", "run", "--check"],
+     ["python", "scripts/etf_book_class_weight_by_width.py", "run"]),
 ]
 
 

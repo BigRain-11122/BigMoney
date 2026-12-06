@@ -8298,6 +8298,17 @@ def main() -> int:
              "scripts/etf_book_brake_sensitivity.py", ["--selftest"]),
             ("product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
              "scripts/etf_book_brake_sensitivity.py", ["--check"]),
+            # r2555: r2553 priced the width bill and r2554 showed the brakes never touch it;
+            # neither asked what the wider book actually holds. Sweeping one book's width with
+            # the attribution engine shows commodity weight falling 25.2% -> 11.2% while equity
+            # rises 66.7% -> 85.5%, and in the deepest window (2021-09-14 -> 2022-11-01) equity
+            # loses 28.73% while commodity is +0.73%. The control is an engine identity on the
+            # same panel (W.run_book == A.run_with_attribution, 0.1298 both), not a frozen
+            # published number, because the panel grows (1,499 -> 1,545 symbols).
+            ("product: etf_book_class_weight_by_width (does widening change what the book holds?)",
+             "scripts/etf_book_class_weight_by_width.py", ["--selftest"]),
+            ("product: etf_book_class_weight_by_width (verdict and window owner re-derive)", 
+             "scripts/etf_book_class_weight_by_width.py", ["run", "--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%
