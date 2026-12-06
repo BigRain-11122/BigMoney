@@ -16,12 +16,14 @@
 
 ## 拒的理由用的是哪把尺子（r1431 采纳：years_for_half）
 
-- nobond_vt08_adopted refused at years_for_half median 2 vs line 3 (FAIL)
-- nobond_base refused at years_for_half median 2 vs line 3 (FAIL)
-- nobond_vt08_floor_050 refused at years_for_half median 2 vs line 3 (FAIL)
+- nobond_vt08_adopted refused at years_for_half median 2 vs line 3 (FAIL) -- refused on all 5 phases
+- nobond_base refused at years_for_half median 2 vs line 3 (FAIL) -- refused on all 5 phases
+- nobond_vt08_floor_050 refused at years_for_half median 2 vs line 3 (FAIL) -- refused on all 5 phases
 - all_classes_published has no years_for_half reading on record
 
 选举来自 `scripts/etf_book_admission_ruler_election.py`（fixtures 上选出，不在本书上挑）；每本候选的读数抄自相位闸收据的 caliber 裁定块，本面不重算。判决词不变：换的只是「拒的理由」，不是「拒」本身。
+
+「refused on all N phases」里的 N 与 side 也抄自同一块（闸自己算的），本面只负责印出来（r2549）。它分开的是两件事：每相位同词拒 = 这书的事（换书或重做书）；相位在线两侧 = 这读数还不是证据（r2548：同一批相位下 Y4 在 2 本上侧别混合，选举尺子 5/5 同词）。
 
 ## 这个拒法换个大点的窗还在吗（r1433 探针 · 只印不改）
 

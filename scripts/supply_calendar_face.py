@@ -384,7 +384,12 @@ def _reading_of(adj):
     """Compact copy of one caliber adjudication block (median vs its own line)."""
     if not isinstance(adj, dict):
         return None
-    return {k: adj.get(k) for k in ("state", "median", "line", "spread", "margin", "unit")
+    # r2549: the median says where the book sits; `side` says whether EVERY phase
+    # sits on the same side of that line -- the difference r2548 measured between
+    # "the refusal belongs to the book" and "it belongs to the ruler". The gate
+    # already computed both, so they are carried here, never re-derived.
+    return {k: adj.get(k) for k in ("state", "median", "line", "spread", "margin",
+                                    "unit", "side", "phases_read")
             if adj.get(k) is not None} or None
 
 
@@ -410,6 +415,39 @@ def _fmt(value):
     return ("%d" % f) if abs(f - round(f)) < 1e-9 else ("%.3f" % f)
 
 
+def phase_stability(reading):
+    """Did every phase land on the same side of the elected ruler's line?
+
+    Pure given the gate's own `side`/`phases_read` (nothing re-derived here). The
+    words are kept apart because the operator's next move differs: a refusal that
+    holds on every phase is about the book (replace or rebuild it), a ruler the
+    phases straddle is about the line (the reading is not evidence yet).
+    """
+    if not isinstance(reading, dict):
+        return "not_recorded", None
+    side = reading.get("side")
+    n = reading.get("phases_read")
+    if side == "fail" and n:
+        return "every_phase_fails", n
+    if side == "pass" and n:
+        return "every_phase_passes", n
+    if side == "mixed":
+        return "phases_straddle", n
+    return "not_recorded", n
+
+
+def _stability_clause(word, n_phases, reading):
+    """The phrase appended to the refusal sentence, or '' when none may be printed."""
+    if word == "every_phase_fails":
+        return "refused on all %s phases" % n_phases
+    if word == "every_phase_passes":
+        return "passes on all %s phases" % n_phases
+    if word == "phases_straddle":
+        return "the phases land on both sides of the line (spread %s)" % _fmt(
+            (reading or {}).get("spread"))
+    return ""
+
+
 def elected_reason(row, elected):
     """The refusal sentence under the ruler r1431 adopted, or an honest 'cannot'.
 
@@ -421,6 +459,11 @@ def elected_reason(row, elected):
       indeterminate  every phase is flat (A5): 'half' is a rounding artefact
       not_on_record  the receipt carries no reading for the elected ruler
       no_election    the election could not be read
+
+    The sentence carries the phase stability next to the median (r2549): a reader
+    told only "median 2 vs line 3" cannot tell a book that fails everywhere from
+    one whose phases straddle the line, and r2548 measured that distinction to be
+    the whole difference between "wrong book" and "wrong ruler".
     """
     if row.get("pass"):
         return None
@@ -438,9 +481,14 @@ def elected_reason(row, elected):
         return {"ruler": elected, "word": "indeterminate", "state": state,
                 "reading": got}
     word = "refuse" if state != PASS_WORD else "admitted"
+    stability, n_phases = phase_stability(got)
+    sentence = "%s median %s vs line %s (%s)" % (
+        elected, _fmt(got.get("median")), _fmt(got.get("line")), state)
+    clause = _stability_clause(stability, n_phases, got)
+    if clause:
+        sentence += " -- " + clause
     return {"ruler": elected, "word": word, "state": state, "reading": got,
-            "sentence": "%s median %s vs line %s (%s)" % (
-                elected, _fmt(got.get("median")), _fmt(got.get("line")), state)}
+            "phase_stability": stability, "sentence": sentence}
 
 
 def _reason_clause(row):
@@ -815,7 +863,12 @@ def write_md(face, path):
             lines.append("- %s" % clause)
         lines += ["", "选举来自 `scripts/etf_book_admission_ruler_election.py`（fixtures 上选出"
                   "，不在本书上挑）；每本候选的读数抄自相位闸收据的 caliber 裁定块，本面不重算。"
-                  "判决词不变：换的只是「拒的理由」，不是「拒」本身。"]
+                  "判决词不变：换的只是「拒的理由」，不是「拒」本身。",
+                  "",
+                  "「refused on all N phases」里的 N 与 side 也抄自同一块（闸自己算的），本面只"
+                  "负责印出来（r2549）。它分开的是两件事：每相位同词拒 = 这书的事（换书或重做书）；"
+                  "相位在线两侧 = 这读数还不是证据（r2548：同一批相位下 Y4 在 2 本上侧别混合，"
+                  "选举尺子 5/5 同词）。"]
     window = face.get("window_sensitivity")
     lines += ["", "## 这个拒法换个大点的窗还在吗（r1433 探针 · 只印不改）", ""]
     if not window:
@@ -1141,6 +1194,61 @@ def _selftest():
     check("no elected ruler prints no_election, never a sentence",
           build(receipts=[(pg_elected, "phase_gate")], root=tmp,
                 elected=None)["candidates"][0]["elected_reason"]["word"], "no_election")
+
+    # (9b) r2549: r2548 measured that "the phases disagree" was a property of Y4,
+    # while the elected ruler refused on all five. A reader told only "median 2 vs
+    # line 3" cannot tell which case they are in, so the sentence must carry the
+    # side -- and must say nothing when the gate recorded no side at all.
+    pg_side = write("phase_side.json", {
+        "asof": "2026-12-07T00:00:00+0800",
+        "summary": {"S": {"state": "UNADJUDICABLE_PHASE", "spread_pp": 21.0,
+                          "margin_pp": 11.0, "median_top2_share": 0.82}},
+        "books": [
+            {"book": "all_fail", "phase_rows": [
+                {"start": "p1", "verdict": "CONDITIONAL",
+                 "failing_checks": ["Y4_top2_share"],
+                 "calibers": {"net_sum_pct": 50.0, "gross_sum_pct": 50.0}}],
+             "refusal_survival": {"word": "REFUSAL_SURVIVES_TRUSTED_RULER",
+                                  "trusted": ["years_for_half"]},
+             "caliber_adjudication": {"years_for_half": {
+                 "state": "FAIL", "median": 2, "line": 3, "side": "fail",
+                 "phases_read": 5, "spread": 1}}},
+            {"book": "straddle", "phase_rows": [
+                {"start": "p1", "verdict": "CONDITIONAL",
+                 "failing_checks": ["Y4_top2_share"],
+                 "calibers": {"net_sum_pct": 50.0, "gross_sum_pct": 50.0}}],
+             "refusal_survival": {"word": "REFUSAL_SURVIVES_TRUSTED_RULER",
+                                  "trusted": ["years_for_half"]},
+             "caliber_adjudication": {"years_for_half": {
+                 "state": "FAIL", "median": 2, "line": 3, "side": "mixed",
+                 "phases_read": 5, "spread": 2}}},
+            {"book": "no_side", "phase_rows": [
+                {"start": "p1", "verdict": "CONDITIONAL",
+                 "failing_checks": ["Y4_top2_share"],
+                 "calibers": {"net_sum_pct": 50.0, "gross_sum_pct": 50.0}}],
+             "refusal_survival": {"word": "REFUSAL_SURVIVES_TRUSTED_RULER",
+                                  "trusted": ["years_for_half"]},
+             "caliber_adjudication": {"years_for_half": {
+                 "state": "FAIL", "median": 2, "line": 3}}},
+        ]})
+    fside = build(receipts=[(pg_side, "phase_gate")], root=tmp, elected="years_for_half")
+    srows = {r["candidate"]: r for r in fside["candidates"]}
+    check("a refusal that holds on every phase says so",
+          srows["all_fail"]["elected_reason"]["sentence"],
+          "years_for_half median 2 vs line 3 (FAIL) -- refused on all 5 phases")
+    check("a straddling ruler prints the spread instead of a verdict word",
+          "the phases land on both sides of the line (spread 2)"
+          in srows["straddle"]["elected_reason"]["sentence"], True)
+    check("no recorded side leaves the old sentence byte-identical",
+          srows["no_side"]["elected_reason"]["sentence"],
+          "years_for_half median 2 vs line 3 (FAIL)")
+    check("the stability word is carried, not only the sentence",
+          (srows["all_fail"]["elected_reason"]["phase_stability"],
+           srows["no_side"]["elected_reason"]["phase_stability"]),
+          ("every_phase_fails", "not_recorded"))
+    check("the phase clause cannot turn a refusal into a pass",
+          (fside["verdict"], [r["pass"] for r in fside["candidates"]]),
+          ("NO_CANDIDATE_PASSES_CALENDAR", [False, False, False]))
 
     # (10) r1434: is the refusal number a property of the book or of the window?
     # The fixture is written only now, so the earlier legs really did build
