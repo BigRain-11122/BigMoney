@@ -20,12 +20,24 @@ Usage
 -----
     python Tools\\s6_chain_resume.py status [--round N] [--json out.json]
     python Tools\\s6_chain_resume.py run --round N [--budget-sec 480] [--max-legs K]
+    python Tools\\s6_chain_resume.py reds [--round N] [--max-legs K] [--json out.json]
     python Tools\\s6_chain_resume.py selftest
 
 `status` is read-only. `run` appends leg_done lines to the shared journal in the
 same shape s6_chain_bmc writes them (round/i/n/leg/rc/elapsed_sec) and keeps its
 own per-machine ledger results/_s6chain_resume.<machine>.json, so the two
 runners' evidence stays separable.
+
+`reds` (r2525) answers a question `status` cannot: a red leg is never re-run
+(r1345), so the roster a chain record prints is frozen at the moment of failure.
+When somebody heals that face in a later round the record still calls it red --
+round 2503 printed 8 reds on 2026-12-06 while 6 of them already answered rc0.
+This subcommand re-asks each red leg's own PROBE (same `run_leg`, so a STALE
+probe still pays its declared refresh and an INCONSISTENT one still does not)
+and separates the three answers that were being printed as one: HEALED (rc0 now,
+the red is a stale reading), BLOCKED_SOURCE (the failure verb names the data
+source, not the face), STILL_RED. It writes evidence and never edits the journal,
+so "the chain says red" and "the face is broken" stay two different statements.
 
 Safety rules this runner enforces (each has a selftest leg)
 -----------------------------------------------------------
@@ -588,6 +600,81 @@ def cmd_run(round_no, budget_sec, max_legs, dry_run=False):
         release_lock()
 
 
+# ---------------------------------------------------------------- red re-check (r2525)
+# Words a leg's own last line uses when the DATA SOURCE refused it, not when the
+# face is wrong. r2503 measured what these look like on this machine: all six
+# family x host cells refuse this IP, and every failing line carries one of them.
+SOURCE_FAIL_VERBS = (
+    "source fetch", "source_down", "source down", "timed out", "connection",
+    "connect", "getaddrinfo", "max retries", "remote end closed", "ssl",
+)
+
+
+def classify_red(rc, tail):
+    """Turn one re-asked leg into the answer it actually has.
+
+    rc0 = the face answers now, so the red the journal prints is a stale reading
+    of a face somebody healed after that run. A non-zero rc whose own last line
+    names the data source is a block this machine cannot repair from code, so it
+    is printed as BLOCKED_SOURCE with its own verb attached instead of being
+    folded into "broken". Everything else is STILL_RED: the face disagrees with
+    itself, and paying a rebuild there would turn the gate into a machine for
+    making red go away (r1345).
+    """
+    if rc == 0:
+        return "HEALED"
+    low = (tail or "").lower()
+    if rc == 124:
+        return "STILL_RED"          # our own budget, not the face's answer
+    for verb in SOURCE_FAIL_VERBS:
+        if verb in low:
+            return "BLOCKED_SOURCE"
+    return "STILL_RED"
+
+
+def cmd_reds(round_no=None, json_out=None, max_legs=None):
+    events, _ = read_events(chain.progress_path())
+    res = analyse(events, chain.LEGS, round_no)
+    red = list(res["resident_red"])
+    print("reds: round=%s chain_verdict=%s reds=%d" % (res["round"], res["verdict"], len(red)))
+    by_name = {t[0]: t for t in chain.LEGS}
+    rows = []
+    if max_legs:
+        red = red[:int(max_legs)]
+    for r in red:
+        name = r["leg"]
+        tup = by_name.get(name)
+        if tup is None:
+            rows.append({"leg": name, "journal_rc": r["rc"], "class": "UNKNOWN_LEG",
+                         "rc": None, "tail": "leg is no longer in the live table"})
+            print("  UNKNOWN_LEG  %-30s journal_rc=%s (gone from the live table)"
+                  % (name, r["rc"]))
+            continue
+        rec = chain.run_leg(name, tup[1], *tup[2:])
+        cls = classify_red(rec["rc"], rec.get("tail"))
+        rows.append({"leg": name, "journal_rc": r["rc"], "class": cls,
+                     "rc": rec["rc"], "elapsed_sec": rec["elapsed_sec"],
+                     "tail": rec.get("tail"),
+                     "refreshed": (rec.get("refreshed") or {}).get("rc")})
+        print("  %-14s %-30s journal_rc=%s now_rc=%s %ss  %s"
+              % (cls, name, r["rc"], rec["rc"], rec["elapsed_sec"],
+                 (rec.get("tail") or "")[:90]))
+    tally = {}
+    for row in rows:
+        tally[row["class"]] = tally.get(row["class"], 0) + 1
+    print("  tally: %s" % (", ".join("%s=%d" % (k, tally[k]) for k in sorted(tally)) or "-"))
+    out = {"round": res["round"], "chain_verdict": res["verdict"],
+           "generated": datetime.now().isoformat(timespec="seconds"),
+           "n_reds": len(red), "tally": tally, "rows": rows}
+    if json_out:
+        with open(json_out, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+    # This is an audit of an already-frozen roster, not a gate: the journal is not
+    # edited, so a HEALED row still reads red to `status` until the chain re-runs it
+    # (r1345). rc3 is reserved for a red the re-ask could not explain away.
+    return 3 if tally.get("STILL_RED") or tally.get("UNKNOWN_LEG") else 0
+
+
 # ---------------------------------------------------------------- selftest
 def _ev(**kw):
     d = {"ts": kw.pop("ts", None)}
@@ -778,6 +865,28 @@ def selftest():
     check("the same pid with its own lock epoch is still alive (16 is not a constant)",
           _pid_alive(os.getpid(), time.time()) is True)
 
+    # 17 r2525: the red roster a record prints is frozen at failure time, so the
+    # re-ask has to speak three answers, and each one has a control that fails if
+    # the classifier collapses into a constant.
+    check("a red that answers rc0 now is HEALED",
+          classify_red(0, "CHECK OK: 45 sessions, 9 bear") == "HEALED",
+          classify_red(0, "CHECK OK"))
+    check("a red whose own line names the data source is BLOCKED_SOURCE",
+          classify_red(2, "FATAL source fetch: stock_yjbb_em(20260930) failed: "
+                          "HTTPSConnectionPool(host='datacenter-web.eastmoney.com', port=443): "
+                          "Read timed out.") == "BLOCKED_SOURCE",
+          classify_red(2, "FATAL source fetch: Read timed out."))
+    check("a red that disagrees with itself is STILL_RED (not a source block)",
+          classify_red(3, "CHECK FAILED: page block prints 12.03 while the face derives 11.76")
+          == "STILL_RED",
+          classify_red(3, "CHECK FAILED"))
+    check("a probe that says stale stays STILL_RED, so the refresh branch is untouched",
+          classify_red(2, "face is stale: priced on 2026-11-28") == "STILL_RED",
+          classify_red(2, "face is stale"))
+    check("our own timeout is STILL_RED, never a source verdict",
+          classify_red(124, "TIMEOUT after 900s") == "STILL_RED",
+          classify_red(124, "TIMEOUT"))
+
     print("selftest: %d/%d passed" % (len(ran) - len(fails), len(ran)))
     return 0 if not fails else 1
 
@@ -817,7 +926,9 @@ def main():
             print("run needs --round N (the journal is keyed by round, not by wall clock)")
             sys.exit(2)
         sys.exit(cmd_run(round_no, budget, max_legs, dry_run))
-    print("unknown mode %r (status|run|selftest)" % (mode,))
+    if mode == "reds":
+        sys.exit(cmd_reds(round_no, json_out, max_legs))
+    print("unknown mode %r (status|run|reds|selftest)" % (mode,))
     sys.exit(2)
 
 
