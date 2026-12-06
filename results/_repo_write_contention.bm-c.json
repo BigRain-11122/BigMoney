@@ -1,26 +1,17 @@
 {
  "schema": "repo-write-contention/v1",
  "machine_id": "bm-c",
- "probed_at": "2026-12-06T11:01:28",
- "lookback_min": 45.0,
- "verdict": "PEER_IDLE_ALIVE",
- "why": "4 hosts alive, none doing work (peer activity: pid 16588 idle (cpu 0.312s/3s, repo kids 0, recent writes 0), pid 16872 idle (cpu 0.141s/3s, repo kids 0, recent writes 0), pid 13608 idle (cpu 0.266s/3s, repo kids 0, recent writes 0)); 19 face write(s) predate this round (history, not a race), 0 inside the overlap",
+ "probed_at": "2026-12-06T11:42:38",
+ "lookback_min": 30.0,
+ "verdict": "CONTENTION",
+ "why": "4 hosts alive; 25 shared face(s) written before this round started (strictly another host), 1 written inside the overlap (unattributable)... peer activity: pid 16872 idle (cpu 0.094s/3s, repo kids 0, recent writes 0), pid 13608 active (cpu 4.891s/3s, repo kids 0, recent writes 0), pid 34980 idle (cpu 0.469s/3s, repo kids 0, recent writes 0)",
  "hosts": [
-  {
-   "pid": 16588,
-   "kind": "interactive",
-   "started_epoch": 1796524733.0410972,
-   "started": "2026-12-06T10:38:53",
-   "age_min": 22.6,
-   "exempt_from_cloud_cap": true,
-   "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
-  },
   {
    "pid": 16872,
    "kind": "interactive",
    "started_epoch": 1796524908.0757055,
    "started": "2026-12-06T10:41:48",
-   "age_min": 19.7,
+   "age_min": 60.8,
    "exempt_from_cloud_cap": true,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
   },
@@ -29,68 +20,35 @@
    "kind": "interactive",
    "started_epoch": 1796525028.543468,
    "started": "2026-12-06T10:43:48",
-   "age_min": 17.7,
+   "age_min": 58.8,
    "exempt_from_cloud_cap": true,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
   },
   {
-   "pid": 4364,
+   "pid": 34980,
+   "kind": "interactive",
+   "started_epoch": 1796527313.1540415,
+   "started": "2026-12-06T11:21:53",
+   "age_min": 20.8,
+   "exempt_from_cloud_cap": true,
+   "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
+  },
+  {
+   "pid": 9664,
    "kind": "other",
-   "started_epoch": 1796526002.444821,
-   "started": "2026-12-06T11:00:02",
-   "age_min": 1.4,
+   "started_epoch": 1796528402.8361459,
+   "started": "2026-12-06T11:40:02",
+   "age_min": 2.6,
    "exempt_from_cloud_cap": false,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe -y -p 无人值守执行 Bigmoney 量化公司 10 分钟自迭代一轮（2026-09-23 CEO "
   }
  ],
- "my_host_pid": 4364,
- "my_host_started": "2026-12-06T11:00:02",
+ "my_host_pid": 9664,
+ "my_host_started": "2026-12-06T11:40:02",
  "host_probe_error": null,
  "overlap_windows": [
   {
    "pair": [
-    16588,
-    16872
-   ],
-   "kinds": [
-    "interactive",
-    "interactive"
-   ],
-   "from": "2026-12-06T10:41:48",
-   "to": "2026-12-06T11:01:28",
-   "minutes": 19.7,
-   "lo": 1796524908.0757055
-  },
-  {
-   "pair": [
-    16588,
-    13608
-   ],
-   "kinds": [
-    "interactive",
-    "interactive"
-   ],
-   "from": "2026-12-06T10:43:48",
-   "to": "2026-12-06T11:01:28",
-   "minutes": 17.7,
-   "lo": 1796525028.543468
-  },
-  {
-   "pair": [
-    16588,
-    4364
-   ],
-   "kinds": [
-    "interactive",
-    "other"
-   ],
-   "from": "2026-12-06T11:00:02",
-   "to": "2026-12-06T11:01:28",
-   "minutes": 1.4,
-   "lo": 1796526002.444821
-  },
-  {
-   "pair": [
     16872,
     13608
    ],
@@ -99,93 +57,138 @@
     "interactive"
    ],
    "from": "2026-12-06T10:43:48",
-   "to": "2026-12-06T11:01:28",
-   "minutes": 17.7,
+   "to": "2026-12-06T11:42:38",
+   "minutes": 58.8,
    "lo": 1796525028.543468
   },
   {
    "pair": [
     16872,
-    4364
+    34980
+   ],
+   "kinds": [
+    "interactive",
+    "interactive"
+   ],
+   "from": "2026-12-06T11:21:53",
+   "to": "2026-12-06T11:42:38",
+   "minutes": 20.8,
+   "lo": 1796527313.1540415
+  },
+  {
+   "pair": [
+    16872,
+    9664
    ],
    "kinds": [
     "interactive",
     "other"
    ],
-   "from": "2026-12-06T11:00:02",
-   "to": "2026-12-06T11:01:28",
-   "minutes": 1.4,
-   "lo": 1796526002.444821
+   "from": "2026-12-06T11:40:02",
+   "to": "2026-12-06T11:42:38",
+   "minutes": 2.6,
+   "lo": 1796528402.8361459
   },
   {
    "pair": [
     13608,
-    4364
+    34980
+   ],
+   "kinds": [
+    "interactive",
+    "interactive"
+   ],
+   "from": "2026-12-06T11:21:53",
+   "to": "2026-12-06T11:42:38",
+   "minutes": 20.8,
+   "lo": 1796527313.1540415
+  },
+  {
+   "pair": [
+    13608,
+    9664
    ],
    "kinds": [
     "interactive",
     "other"
    ],
-   "from": "2026-12-06T11:00:02",
-   "to": "2026-12-06T11:01:28",
-   "minutes": 1.4,
-   "lo": 1796526002.444821
+   "from": "2026-12-06T11:40:02",
+   "to": "2026-12-06T11:42:38",
+   "minutes": 2.6,
+   "lo": 1796528402.8361459
+  },
+  {
+   "pair": [
+    34980,
+    9664
+   ],
+   "kinds": [
+    "interactive",
+    "other"
+   ],
+   "from": "2026-12-06T11:40:02",
+   "to": "2026-12-06T11:42:38",
+   "minutes": 2.6,
+   "lo": 1796528402.8361459
   }
  ],
  "peer_only_writes": [
-  "research/ARBITER-BOARD.md",
-  "research/ETF_BOOK_FLOOR_MEMORY.md",
-  "research/ETF_BOOK_PERMISSION_VS_SIZE.md",
-  "research/ETF_BOOK_YEAR_LINE_REACH.md",
+  "research/E33_LADDER_CENSUS.md",
+  "research/ETF_BOOK_ENTRY_LAG.md",
+  "research/ETF_BOOK_LOT_LADDER.md",
+  "research/ETF_BOOK_PREMIUM_PERSISTENCE.md",
+  "research/FACE_CONSUMER_CENSUS.md",
+  "research/QUANT-BLOCK-BOARD.md",
   "results/_attrition_guard_scan.json",
-  "results/_r1483bmc_t29_unpriced_bar.json",
-  "results/_r2510bmc_s6_chain.only-live_usage_day_words-regime_cap_bindin+3-a7265392.json",
-  "results/_r2510bmc_s6_chain.only-moneyflow_dc_forward.json",
   "results/_s6chain_progress.bm-c.jsonl",
   "results/_s6chain_resume.bm-c.json",
-  "results/astock_daily_update_status.json",
-  "results/etf_book_execution_admission_gap.json",
-  "results/etf_book_floor_memory.json",
-  "results/etf_book_live_size_provenance/SIZE-PROVENANCE.json",
-  "results/etf_book_partial_year_caliber/CALIBER.json",
-  "results/etf_book_permission_vs_size.json",
-  "results/etf_book_supply_gate_decision/DECISION-20261204.md",
-  "results/etf_book_supply_gate_decision/DECISION.json",
-  "results/etf_book_year_line_reach.json"
+  "results/compute_audit.bm-c.json",
+  "results/compute_audit.json",
+  "results/e33_ladder_census.json",
+  "results/e43_tilt_4member/LADDERDROPCARRIER-20261027.json",
+  "results/etf_book_entry_lag.json",
+  "results/etf_book_lot_ladder.json",
+  "results/etf_nobond_vt.json",
+  "results/etf_premium/PREMIUM-FORWARD.json",
+  "results/etf_premium/PREMIUM-PERSISTENCE.json",
+  "results/etf_premium/PREMIUM-SUBSCRIPTION.json",
+  "results/etf_premium/PREMIUM-SUBSCRIPTION.md"
  ],
- "ambiguous_writes": [],
+ "ambiguous_writes": [
+  "research/ARBITER-BOARD.md"
+ ],
  "peer_activity": {
-  "16588": {
-   "cpu_delta_s": 0.312,
-   "cpu_total_s": 278.1,
-   "cpu_per_hour_s": 738.32,
-   "child_n": 4,
-   "repo_descendants": [],
-   "recent_peer_writes_n": 0,
-   "status": "idle"
-  },
   "16872": {
-   "cpu_delta_s": 0.141,
-   "cpu_total_s": 183.2,
-   "cpu_per_hour_s": 558.47,
-   "child_n": 8,
+   "cpu_delta_s": 0.094,
+   "cpu_total_s": 349.2,
+   "cpu_per_hour_s": 344.33,
+   "child_n": 7,
    "repo_descendants": [],
    "recent_peer_writes_n": 0,
    "status": "idle"
   },
   "13608": {
-   "cpu_delta_s": 0.266,
-   "cpu_total_s": 61.7,
-   "cpu_per_hour_s": 209.59,
-   "child_n": 7,
+   "cpu_delta_s": 4.891,
+   "cpu_total_s": 199.0,
+   "cpu_per_hour_s": 202.9,
+   "child_n": 19,
+   "repo_descendants": [],
+   "recent_peer_writes_n": 0,
+   "status": "active"
+  },
+  "34980": {
+   "cpu_delta_s": 0.469,
+   "cpu_total_s": 65.0,
+   "cpu_per_hour_s": 187.78,
+   "child_n": 4,
    "repo_descendants": [],
    "recent_peer_writes_n": 0,
    "status": "idle"
   }
  },
  "peer_activity_error": null,
- "peer_any_active": false,
- "activity_note": "peer activity: pid 16588 idle (cpu 0.312s/3s, repo kids 0, recent writes 0), pid 16872 idle (cpu 0.141s/3s, repo kids 0, recent writes 0), pid 13608 idle (cpu 0.266s/3s, repo kids 0, recent writes 0)",
+ "peer_any_active": true,
+ "activity_note": "peer activity: pid 16872 idle (cpu 0.094s/3s, repo kids 0, recent writes 0), pid 13608 active (cpu 4.891s/3s, repo kids 0, recent writes 0), pid 34980 idle (cpu 0.469s/3s, repo kids 0, recent writes 0)",
  "activity_sample_s": 3.0,
  "idle_exempt": true,
  "idle_cpu_delta_limit_s": 0.5,
@@ -211,216 +214,162 @@
  "writes_scanned_files": 37205,
  "recent_writes": [
   {
-   "path": "results/_attrition_guard_scan.json",
-   "mtime": "2026-12-06T10:52:21",
-   "mtime_epoch": 1796525541.8625178,
-   "bytes": 2154
-  },
-  {
    "path": "research/ARBITER-BOARD.md",
-   "mtime": "2026-12-06T10:51:42",
-   "mtime_epoch": 1796525502.824292,
-   "bytes": 1416
-  },
-  {
-   "path": "results/_s6chain_progress.bm-c.jsonl",
-   "mtime": "2026-12-06T10:50:26",
-   "mtime_epoch": 1796525426.6860745,
-   "bytes": 2348922
-  },
-  {
-   "path": "results/_r2510bmc_s6_chain.only-moneyflow_dc_forward.json",
-   "mtime": "2026-12-06T10:50:26",
-   "mtime_epoch": 1796525426.6804645,
-   "bytes": 201
-  },
-  {
-   "path": "results/_r2510bmc_s6_chain.only-live_usage_day_words-regime_cap_bindin+3-a7265392.json",
-   "mtime": "2026-12-06T10:50:04",
-   "mtime_epoch": 1796525404.0464413,
-   "bytes": 864
+   "mtime": "2026-12-06T11:41:40",
+   "mtime_epoch": 1796528500.5545623,
+   "bytes": 1419
   },
   {
    "path": "results/_s6chain_resume.bm-c.json",
-   "mtime": "2026-12-06T10:49:10",
-   "mtime_epoch": 1796525350.1915064,
-   "bytes": 75834
+   "mtime": "2026-12-06T11:30:56",
+   "mtime_epoch": 1796527856.0668514,
+   "bytes": 79777
   },
   {
-   "path": "results/etf_book_live_size_provenance/SIZE-PROVENANCE.json",
-   "mtime": "2026-12-06T10:49:09",
-   "mtime_epoch": 1796525349.626238,
-   "bytes": 3380
+   "path": "results/_s6chain_progress.bm-c.jsonl",
+   "mtime": "2026-12-06T11:30:55",
+   "mtime_epoch": 1796527855.886678,
+   "bytes": 2355821
   },
   {
-   "path": "research/ETF_BOOK_YEAR_LINE_REACH.md",
-   "mtime": "2026-12-06T10:48:03",
-   "mtime_epoch": 1796525283.9014132,
-   "bytes": 3127
+   "path": "results/etf_nobond_vt.json",
+   "mtime": "2026-12-06T11:30:55",
+   "mtime_epoch": 1796527855.4398851,
+   "bytes": 3422
   },
   {
-   "path": "results/etf_book_year_line_reach.json",
-   "mtime": "2026-12-06T10:48:03",
-   "mtime_epoch": 1796525283.896921,
-   "bytes": 12857
+   "path": "results/compute_audit.bm-c.json",
+   "mtime": "2026-12-06T11:30:45",
+   "mtime_epoch": 1796527845.4167116,
+   "bytes": 2323927
   },
   {
-   "path": "results/astock_daily_update_status.json",
-   "mtime": "2026-12-06T10:47:35",
-   "mtime_epoch": 1796525255.2832823,
-   "bytes": 3625
+   "path": "results/compute_audit.json",
+   "mtime": "2026-12-06T11:30:45",
+   "mtime_epoch": 1796527845.2855744,
+   "bytes": 2266827
   },
   {
-   "path": "research/ETF_BOOK_PERMISSION_VS_SIZE.md",
-   "mtime": "2026-12-06T10:46:47",
-   "mtime_epoch": 1796525207.7836206,
-   "bytes": 4732
+   "path": "results/_attrition_guard_scan.json",
+   "mtime": "2026-12-06T11:30:00",
+   "mtime_epoch": 1796527800.3255403,
+   "bytes": 2154
   },
   {
-   "path": "results/etf_book_permission_vs_size.json",
-   "mtime": "2026-12-06T10:46:47",
-   "mtime_epoch": 1796525207.7826042,
-   "bytes": 8114
+   "path": "results/etf_book_entry_lag.json",
+   "mtime": "2026-12-06T11:29:47",
+   "mtime_epoch": 1796527787.7709045,
+   "bytes": 13086
   },
   {
-   "path": "results/etf_book_supply_gate_decision/DECISION-20261204.md",
-   "mtime": "2026-12-06T10:46:46",
-   "mtime_epoch": 1796525206.7897243,
-   "bytes": 1669
-  },
-  {
-   "path": "results/etf_book_supply_gate_decision/DECISION.json",
-   "mtime": "2026-12-06T10:46:46",
-   "mtime_epoch": 1796525206.7897243,
-   "bytes": 14031
-  },
-  {
-   "path": "results/etf_book_partial_year_caliber/CALIBER.json",
-   "mtime": "2026-12-06T10:46:46",
-   "mtime_epoch": 1796525206.581185,
-   "bytes": 62153
-  },
-  {
-   "path": "results/etf_book_execution_admission_gap.json",
-   "mtime": "2026-12-06T10:46:46",
-   "mtime_epoch": 1796525206.4046857,
-   "bytes": 2771
-  },
-  {
-   "path": "research/ETF_BOOK_FLOOR_MEMORY.md",
-   "mtime": "2026-12-06T10:46:44",
-   "mtime_epoch": 1796525204.2761693,
-   "bytes": 3018
-  },
-  {
-   "path": "results/etf_book_floor_memory.json",
-   "mtime": "2026-12-06T10:46:44",
-   "mtime_epoch": 1796525204.2753546,
-   "bytes": 31861
-  },
-  {
-   "path": "results/_r1483bmc_t29_unpriced_bar.json",
-   "mtime": "2026-12-06T10:45:20",
-   "mtime_epoch": 1796525120.1512594,
-   "bytes": 3373
-  },
-  {
-   "path": "results/_r2510bmc_s6_chain.only-live_usage_day_words.json",
-   "mtime": "2026-12-06T10:33:59",
-   "mtime_epoch": 1796524439.8858974,
-   "bytes": 478
+   "path": "research/ETF_BOOK_ENTRY_LAG.md",
+   "mtime": "2026-12-06T11:29:47",
+   "mtime_epoch": 1796527787.7709045,
+   "bytes": 5568
   },
   {
    "path": "results/pool_dualrun.bm-c.jsonl",
-   "mtime": "2026-12-06T10:32:19",
-   "mtime_epoch": 1796524339.119666,
+   "mtime": "2026-12-06T11:28:36",
+   "mtime_epoch": 1796527716.800999,
    "bytes": 15600
   },
   {
-   "path": "scripts/live_usage_day_words.py",
-   "mtime": "2026-12-06T10:32:02",
-   "mtime_epoch": 1796524322.0467203,
-   "bytes": 84194
+   "path": "research/ETF_BOOK_LOT_LADDER.md",
+   "mtime": "2026-12-06T11:28:17",
+   "mtime_epoch": 1796527697.9334805,
+   "bytes": 3432
   },
   {
-   "path": "results/live_usage_day_words.json",
-   "mtime": "2026-12-06T10:31:09",
-   "mtime_epoch": 1796524269.5123663,
-   "bytes": 135045
+   "path": "results/etf_book_lot_ladder.json",
+   "mtime": "2026-12-06T11:28:17",
+   "mtime_epoch": 1796527697.9214444,
+   "bytes": 4386
   },
   {
-   "path": "results/section_artifact_age.json",
-   "mtime": "2026-12-06T10:31:08",
-   "mtime_epoch": 1796524268.095488,
-   "bytes": 3178
+   "path": "results/e33_ladder_census.json",
+   "mtime": "2026-12-06T11:27:21",
+   "mtime_epoch": 1796527641.2828283,
+   "bytes": 7188
   },
   {
-   "path": "research/ETF_BOOK_PREMIUM_CHOICE.md",
-   "mtime": "2026-12-06T10:31:00",
-   "mtime_epoch": 1796524260.4295318,
-   "bytes": 5527
+   "path": "research/E33_LADDER_CENSUS.md",
+   "mtime": "2026-12-06T11:27:21",
+   "mtime_epoch": 1796527641.2828283,
+   "bytes": 3394
   },
   {
-   "path": "results/etf_book_premium_choice.json",
-   "mtime": "2026-12-06T10:31:00",
-   "mtime_epoch": 1796524260.4285336,
-   "bytes": 7740
+   "path": "results/face_consumer_census.json",
+   "mtime": "2026-12-06T11:27:21",
+   "mtime_epoch": 1796527641.0914786,
+   "bytes": 3091918
   },
   {
-   "path": "results/etf_premium/PREMIUM-SESSION-DELTA.md",
-   "mtime": "2026-12-06T10:30:22",
-   "mtime_epoch": 1796524222.0461054,
-   "bytes": 2309
+   "path": "research/FACE_CONSUMER_CENSUS.md",
+   "mtime": "2026-12-06T11:27:21",
+   "mtime_epoch": 1796527641.0914786,
+   "bytes": 6902
   },
   {
-   "path": "results/etf_premium/PREMIUM-SESSION-DELTA.json",
-   "mtime": "2026-12-06T10:30:22",
-   "mtime_epoch": 1796524222.0445962,
-   "bytes": 3919
+   "path": "results/etf_premium/PREMIUM-SUBSCRIPTION.json",
+   "mtime": "2026-12-06T11:26:31",
+   "mtime_epoch": 1796527591.6833582,
+   "bytes": 88642
   },
   {
-   "path": "results/_r2510bmc_s6_chain.only-regime_cap_binding_days-regime_cap_compliance_cost.json",
-   "mtime": "2026-12-06T10:29:34",
-   "mtime_epoch": 1796524174.989559,
-   "bytes": 389
+   "path": "results/etf_premium/PREMIUM-SUBSCRIPTION.md",
+   "mtime": "2026-12-06T11:26:31",
+   "mtime_epoch": 1796527591.6833582,
+   "bytes": 16121
   },
   {
-   "path": "results/_r2510bmc_s6_chain.only-fundamental.json",
-   "mtime": "2026-12-06T10:29:21",
-   "mtime_epoch": 1796524161.798988,
-   "bytes": 230
+   "path": "results/etf_premium/PREMIUM-FORWARD.json",
+   "mtime": "2026-12-06T11:23:54",
+   "mtime_epoch": 1796527434.740265,
+   "bytes": 35621
   },
   {
-   "path": "results/fundamental_status.bm-c.json",
-   "mtime": "2026-12-06T10:29:21",
-   "mtime_epoch": 1796524161.6638036,
-   "bytes": 208
+   "path": "results/etf_premium/PREMIUM-PERSISTENCE.json",
+   "mtime": "2026-12-06T11:23:51",
+   "mtime_epoch": 1796527431.2947855,
+   "bytes": 9784
   },
   {
-   "path": "results/fundamental_status.json",
-   "mtime": "2026-12-06T10:29:21",
-   "mtime_epoch": 1796524161.6628025,
-   "bytes": 185
+   "path": "research/ETF_BOOK_PREMIUM_PERSISTENCE.md",
+   "mtime": "2026-12-06T11:23:51",
+   "mtime_epoch": 1796527431.2947855,
+   "bytes": 1589
+  },
+  {
+   "path": "results/reviewwindow_floor/REVIEWWINDOWFLOOR-20261204.json",
+   "mtime": "2026-12-06T11:23:46",
+   "mtime_epoch": 1796527426.8016057,
+   "bytes": 6341
+  },
+  {
+   "path": "results/reviewwindow_cross/REVIEWWINDOWCROSS-20261204.json",
+   "mtime": "2026-12-06T11:23:41",
+   "mtime_epoch": 1796527421.1798253,
+   "bytes": 7495
+  },
+  {
+   "path": "results/e43_tilt_4member/LADDERDROPCARRIER-20261027.json",
+   "mtime": "2026-12-06T11:23:37",
+   "mtime_epoch": 1796527417.1941032,
+   "bytes": 20301
   },
   {
    "path": "research/QUANT-BLOCK-BOARD.md",
-   "mtime": "2026-12-06T10:21:08",
-   "mtime_epoch": 1796523668.8436403,
-   "bytes": 6370
+   "mtime": "2026-12-06T11:21:12",
+   "mtime_epoch": 1796527272.5458953,
+   "bytes": 6371
   },
   {
    "path": "results/quant_block_board.json",
-   "mtime": "2026-12-06T10:21:08",
-   "mtime_epoch": 1796523668.84264,
-   "bytes": 11483
-  },
-  {
-   "path": "results/moneyflow_source_switch_probe.json",
-   "mtime": "2026-12-06T10:19:17",
-   "mtime_epoch": 1796523557.7874327,
-   "bytes": 2488
+   "mtime": "2026-12-06T11:21:12",
+   "mtime_epoch": 1796527272.544408,
+   "bytes": 11484
   }
  ],
- "recent_write_count": 35,
+ "recent_write_count": 26,
  "advisory": "Probe only: it never blocks, kills or defers production. A round that reads CONTENTION must land new files only, never re-derive shared faces or re-run the chain (r1907). PEER_IDLE_ALIVE means the second host holds a pid but is not measurably writing this tree (r2307); --no-idle-exempt restores the old strict read."
 }
