@@ -8287,6 +8287,17 @@ def main() -> int:
              "scripts/etf_book_admission_gap.py", ["selftest"]),
             ("product: etf_book_admission_gap (published verdict re-derives from the receipts)",
              "scripts/etf_book_admission_gap.py", ["check"]),
+            # r2554: the rule book's three circuit breakers are portfolio-level (day 3% / week 5%
+            # / month 8%) and none of them is a drawdown line, so "is -26% admissible?" cannot be
+            # answered by reading a curve. This face re-runs the book with each brake in the loop:
+            # the written -8% line fires 0 times (worst month -7.03%, 0.97pp away) and the tighter
+            # -6% line makes the drawdown DEEPER by 2.63pp. The selftest pins the reproduction of
+            # run_book, the halt arithmetic, the causality of the month brake and every verdict arm
+            # (a brake that never fires is never credited); the check leg re-derives all six arms.
+            ("product: etf_book_brake_sensitivity (do the iron rules' brakes touch this drawdown?)",
+             "scripts/etf_book_brake_sensitivity.py", ["--selftest"]),
+            ("product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
+             "scripts/etf_book_brake_sensitivity.py", ["--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

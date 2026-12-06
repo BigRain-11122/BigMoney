@@ -1,0 +1,273 @@
+{
+ "evidence_cutoff": "2026-12-04",
+ "spec": {
+  "names": 35,
+  "rebalance": 20,
+  "cost_per_side": 0.001,
+  "arm": "N35_R20 (the floor-crossing cell from r2551)",
+  "brake_definition": "a completed calendar month below the line halts the next month's rebalances; a drawdown brake scales every new position to `scale` while equity is below the line",
+  "not_a_proposal": "the -7/-6/-5 and -20% arms measure distance from the written rule; adopting any of them is an admission-rule change (CEO/committee), not this face's business"
+ },
+ "arms": [
+  {
+   "label": "raw",
+   "brake": null,
+   "cagr": 0.129,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "worst_month": -0.0703,
+   "vol": 0.1527,
+   "bars": 1677,
+   "fires_n": 0,
+   "halted_days": 0,
+   "fires": []
+  },
+  {
+   "label": "month_-8",
+   "brake": {
+    "kind": "month",
+    "line": -0.08
+   },
+   "cagr": 0.129,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "worst_month": -0.0703,
+   "vol": 0.1527,
+   "bars": 1677,
+   "fires_n": 0,
+   "halted_days": 0,
+   "fires": []
+  },
+  {
+   "label": "month_-7",
+   "brake": {
+    "kind": "month",
+    "line": -0.07
+   },
+   "cagr": 0.1193,
+   "sharpe": 0.847,
+   "maxdd": -0.2608,
+   "worst_month": -0.0703,
+   "vol": 0.1521,
+   "bars": 1677,
+   "fires_n": 1,
+   "halted_days": 20,
+   "fires": [
+    {
+     "date": "2020-04-03",
+     "month": "2020-03",
+     "month_ret": -0.07026,
+     "action": "halt_month"
+    }
+   ]
+  },
+  {
+   "label": "month_-6",
+   "brake": {
+    "kind": "month",
+    "line": -0.06
+   },
+   "cagr": 0.1134,
+   "sharpe": 0.813,
+   "maxdd": -0.2871,
+   "worst_month": -0.0703,
+   "vol": 0.1517,
+   "bars": 1677,
+   "fires_n": 2,
+   "halted_days": 40,
+   "fires": [
+    {
+     "date": "2020-04-03",
+     "month": "2020-03",
+     "month_ret": -0.07026,
+     "action": "halt_month"
+    },
+    {
+     "date": "2022-05-30",
+     "month": "2022-04",
+     "month_ret": -0.06083,
+     "action": "halt_month"
+    }
+   ]
+  },
+  {
+   "label": "month_-5",
+   "brake": {
+    "kind": "month",
+    "line": -0.05
+   },
+   "cagr": 0.1134,
+   "sharpe": 0.813,
+   "maxdd": -0.2871,
+   "worst_month": -0.0703,
+   "vol": 0.1517,
+   "bars": 1677,
+   "fires_n": 2,
+   "halted_days": 40,
+   "fires": [
+    {
+     "date": "2020-04-03",
+     "month": "2020-03",
+     "month_ret": -0.07026,
+     "action": "halt_month"
+    },
+    {
+     "date": "2022-05-30",
+     "month": "2022-04",
+     "month_ret": -0.06083,
+     "action": "halt_month"
+    }
+   ]
+  },
+  {
+   "label": "dd_-20_half",
+   "brake": {
+    "kind": "dd",
+    "line": -0.2,
+    "scale": 0.5
+   },
+   "cagr": 0.1031,
+   "sharpe": 0.783,
+   "maxdd": -0.2561,
+   "worst_month": -0.0745,
+   "vol": 0.1437,
+   "bars": 1677,
+   "fires_n": 25,
+   "halted_days": 0,
+   "fires": [
+    {
+     "date": "2022-04-27",
+     "dd": -0.21633,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2022-09-21",
+     "dd": -0.23079,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2022-10-26",
+     "dd": -0.2464,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2022-11-23",
+     "dd": -0.23406,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2022-12-21",
+     "dd": -0.23124,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2023-01-19",
+     "dd": -0.20999,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2023-02-23",
+     "dd": -0.20408,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2023-03-23",
+     "dd": -0.20068,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2023-05-24",
+     "dd": -0.20751,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2023-06-21",
+     "dd": -0.20174,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2023-07-21",
+     "dd": -0.20128,
+     "action": "derisk_to_0.5"
+    },
+    {
+     "date": "2023-08-18",
+     "dd": -0.20126,
+     "action": "derisk_to_0.5"
+    }
+   ]
+  }
+ ],
+ "drawdown_path": {
+  "maxdd": -0.2608,
+  "peak_date": "2021-09-14",
+  "trough_date": "2022-11-01",
+  "span_days": 413,
+  "months_spanned": 14,
+  "per_month_drift_pp": -1.8629,
+  "worst_month_in_window": -0.0608,
+  "worst_month_share_of_dd": 0.2332,
+  "shape": "SLOW_GRIND"
+ },
+ "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
+ "reading": {
+  "iron_line": -0.08,
+  "iron_fires": 0,
+  "raw_maxdd": -0.2608,
+  "narrow_raw_dd": -0.2237,
+  "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
+  "read": "the written -8% month brake does not fire once on this book, so it cannot be credited with any of the -26% drawdown; a drawdown line is a different control from the three that exist",
+  "lines_reaching_narrow_dd": [],
+  "first_line_that_reaches": null,
+  "tighter_deepens": [
+   {
+    "tighter": "month_-6",
+    "looser": "month_-7",
+    "tighter_maxdd": -0.2871,
+    "looser_maxdd": -0.2608,
+    "deepen_pp": 2.63,
+    "tighter_cagr_cost_pp": 1.56
+   }
+  ],
+  "drawdown_line_arm": {
+   "label": "dd_-20_half",
+   "fires_n": 25,
+   "maxdd": -0.2561,
+   "dd_saved_pp": 0.47,
+   "cagr_cost_pp": 2.59,
+   "note": "a de-risking brake (half size below -20%) is the control the rule book does not have; it is measured here only to price it"
+  }
+ },
+ "reproduction_gate": {
+  "raw_cagr_this_run": 0.129,
+  "raw_cagr_published": 0.129,
+  "cagr_abs_drift_pp": 0.0,
+  "raw_maxdd_this_run": -0.2608,
+  "raw_maxdd_published": -0.2608,
+  "maxdd_abs_drift_pp": 0.0,
+  "reproduces_wide_face": true
+ },
+ "universe": 1545,
+ "flips_repaired": 169,
+ "inputs": {
+  "width": {
+   "path": "results/etf_book_width_vol_tradeoff.json",
+   "sha256": "942e3c1097d14f9a"
+  },
+  "capacity": {
+   "path": "results/etf_capacity_frontier_wide.json",
+   "sha256": "dd7727635f781d31"
+  },
+  "admission": {
+   "path": "results/etf_book_admission_gap.json",
+   "sha256": "693205b5b580d931"
+  }
+ },
+ "limits": [
+  "one book, one engine, one cutoff -- the brake lines are read on this book only",
+  "the brakes are mechanical approximations of the rule text: the week brake is not modelled at all (TRAINEE still opens positions), the month brake's halt length is the doc's 'one month'",
+  "the month brake reads month-end equity against the previous month-end, which is a mark-to-market reading of 'monthly loss', not a realised one",
+  "no capacity column here: halted months would change the trade schedule, so the floor share under a brake is NOT measured",
+  "same survivorship caveat as the parent faces (ETF universe = names that exist today)"
+ ]
+}

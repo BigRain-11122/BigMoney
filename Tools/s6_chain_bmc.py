@@ -3686,6 +3686,15 @@ LEGS = [
     ("etf_book_admission_gap",
      ["python", "scripts/etf_book_admission_gap.py", "check"],
      ["python", "scripts/etf_book_admission_gap.py", "run"]),
+    # r2554: the rule book's three circuit breakers are written in portfolio terms (day 3%,
+    # week 5%, month 8%), and none of them is a drawdown line. This leg re-runs the book
+    # with each brake in the loop, so "the written -8% line never fires on this book" (worst
+    # month -7.03%, 0.97pp away) is a paid measurement and not a reading of a curve. STALE
+    # as soon as any upstream receipt moves; check re-derives all six arms (~70s), so the
+    # leg budget below covers a refresh plus that probe.
+    ("etf_book_brake_sensitivity",
+     ["python", "scripts/etf_book_brake_sensitivity.py", "--check"],
+     ["python", "scripts/etf_book_brake_sensitivity.py"]),
 ]
 
 
