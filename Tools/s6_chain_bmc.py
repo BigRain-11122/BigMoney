@@ -3543,6 +3543,21 @@ LEGS = [
     ("astock_resid_veto_year_cost",
      ["python", "scripts/astock_resid_veto_year_cost.py", "check"],
      ["python", "scripts/astock_resid_veto_year_cost.py", "run"]),
+    # r2526: the calendar year is the wrong bucket for "is 2026 weak?" -- pooled IC is
+    # -0.0611 (t=-4.70) but only 3 of 7 years separate from zero and the two halves are
+    # nearly identical (-0.0597 vs -0.0625), so 2026 is a trough in an oscillation.
+    ("astock_resid_veto_ic_year",
+     ["python", "scripts/astock_resid_veto_ic_year.py", "check"],
+     ["python", "scripts/astock_resid_veto_ic_year.py", "run"]),
+    # r2527: the year bucket hides the path. Sliding a 6-period window over the same net
+    # B-A series puts the rule's deepest drawdown in six years at -0.3047pp (2025-12-11..
+    # 2026-05-18) and the stretch after it at +0.3099pp (36th percentile) -- a V inside
+    # 2026, not a slow decay. Percentiles count non-overlapping blocks only, and never a
+    # block that shares a period with the current window (r2520: a stretch is not its
+    # own history; a flat panel ranks at 0.50, not 1.00).
+    ("astock_resid_veto_roll",
+     ["python", "scripts/astock_resid_veto_roll.py", "check"],
+     ["python", "scripts/astock_resid_veto_roll.py", "run"]),
 ]
 
 

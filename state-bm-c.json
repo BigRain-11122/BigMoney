@@ -1,14 +1,14 @@
 {
  "?λ": "healthy",
  "CEO 三行": {
-  "下个里程碑": "(a) 接进 S6 链（干净窗）(b) 2027 年 IC 回到 |t|>=2 的前向预注册（≤48h）",
-  "当前活": "把残差否决的「组合差」往上游追一层：排序自己的 IC 按年切开",
-  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK_RESID_VETO_IC_YEAR.md + results\\astock_resid_veto_ic_year.json（16:36）"
+  "下个里程碑": "(a) 2026 年内换号形状做前向预注册（判据=下一个 6 期窗净额是否回到 ≥+0.30pp）(b) HANDOVER 里把「最弱年」改写成「最弱段」（≤48h）",
+  "当前活": "把 r2523-r2526 按日历切的「2026 最弱」换成滑窗读数：2026 内部是一条 V",
+  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK_RESID_VETO_ROLL.md + results\\astock_resid_veto_roll.json（17:00）"
  },
  "active_lane": "S6 chain plumbing (freshness arms + orphan legs)",
  "activity": "r2526: took the residual-veto edge one level upstream and asked whether the *ranking* still predicts. Pooled Spearman IC of residual vs forward 20d return is -0.0611 (t=-4.70, 71.4% of rebalances negative), but only 3 of 7 qualifying years are separable from zero (2022/2024/2025). 2026 shows -0.0112 (t=-0.35), 18.8% of the first-half magnitude -> IC_DECAYS by the frozen rule, yet the two halves are nearly identical (-0.0597 vs -0.0625) and 2023 was the same kind of trough (-0.0286, t=-0.74) with 2024/2025 snapping back -> a yearly oscillation, not a down-trend. Hit rate warns first: 91.7% -> 83.3% -> 60.0% negative periods.",
- "activity_now": "r2526: took the residual-veto edge one level upstream and asked whether the *ranking* still predicts. Pooled Spearman IC of residual vs forward 20d return is -0.0611 (t=-4.70, 71.4% of rebalances negative), but only 3 of 7 qualifying years are separable from zero (2022/2024/2025). 2026 shows -0.0112 (t=-0.35), 18.8% of the first-half magnitude -> IC_DECAYS by the frozen rule, yet the two halves are nearly identical (-0.0597 vs -0.0625) and 2023 was the same kind of trough (-0.0286, t=-0.74) with 2024/2025 snapping back -> a yearly oscillation, not a down-trend. Hit rate warns first: 91.7% -> 83.3% -> 60.0% negative periods.",
- "activity_now_round": 2526,
+ "activity_now": "r2527: the calendar bucket averages a V into a flat line. Sliding a 6-period window over the same net B-A series (astock_resid_veto_roll, engine reused from year_cost) shows 2026 split in two: Jan-Apr four periods average -0.2715pp (-0.1189/-0.5591/-0.7470/-0.3673) while May-Oct six periods average +0.3099pp with all six positive. Current 6-period stretch = +0.3099pp, t=1.80, mid-rank percentile 0.36 over 11 comparable non-overlapping blocks (4 weaker; none of the 11 ever printed a negative mean) -> WITHIN_NORMAL_TROUGH. The deepest 6-period rolling window in six years is -0.3047pp spanning 2025-12-11..2026-05-18, and only 6 of 68 rolling windows are negative (5 of them inside that episode). Window length changes the answer and all three are printed: W=4 +0.4635 pct 0.65, W=6 +0.3099 pct 0.36, W=10 +0.0774 pct 0.00 (the W=10 window swallows the Jan-Apr hole). Wired as chain leg astock_resid_veto_roll (485 legs) together with r2526's astock_resid_veto_ic_year; chain slice 39/40 rc0, only lane_source_truth red (moneyflow EGRESS_LEVEL_BLOCK, bm-a lane).",
+ "activity_now_round": 2527,
  "agenda_starved": false,
  "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
  "ahead_origin": 0,
@@ -56,6 +56,13 @@
   "script": "scripts/etf_book_cost_ruler_gap.py"
  },
  "artifacts_r2518": "scripts/etf_book_free_day_leverage.py · results/etf_book_free_day_leverage.json · research/ETF_BOOK_FREE_DAY_LEVERAGE.md",
+ "artifacts_r2527": {
+  "chain_leg": "astock_resid_veto_roll",
+  "doc": "research/ASTOCK_RESID_VETO_ROLL.md",
+  "face": "results/astock_resid_veto_roll.json",
+  "methodology": "knowledge/METHODOLOGY_ASSETS.md",
+  "script": "scripts/astock_resid_veto_roll.py"
+ },
  "attrition": "scan r2517: CLEAN (4 ledger files, 3 historical shrinks healed) -> results/_attrition_guard_scan.json",
  "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
  "batch": "none (chain 2209 owns the shared tree; new-file-only round)",
@@ -643,7 +650,7 @@
   "splice_map": "results/moneyflow_splice_map.json (CONTINUITY_NOT_ASSUMABLE)"
  },
  "new_files_only_round": false,
- "next": "r2455: the weekday-overnight face was an orphan AND its evidence_cutoff read one weekday bucket (Tue sessions) instead of the panel it walked, so it under-reported coverage by up to 4 sessions. Now wired as a chain leg with a three-way freshness answer (ok/landing/STALE). Next: prereg the top-200 turnover tier under its own id (t=-2.90, net +3.73pp -- candidate, not GO).",
+ "next": "r2527: '2026 is the weakest year' is a calendar artifact -- the year's own path flips sign (Jan-Apr -0.2715pp, May-Oct +0.3099pp, 6/6 positive). Next: (a) prereg the shape 'next 6-period window >= +0.30pp' under its own id before any sizing talk; (b) rewrite the r2523 'weakest year' reading in HANDOVER as 'weakest stretch' so downstream readers stop pricing a year.",
  "next_action": "the audit proves the board file cannot date its own rows; next is to make the premium face take its denominator only from a source that prints a date (sina fu_ field 7), and to print 'cross-date, no money' for rows whose dated source is not the session - the rule r2211 already applies to one leg, generalised to the whole board",
  "next_milestone": "(a) 上游 channels() 去重 + n_independent 印进逐季表（≤48h，需无竞争窗）；(b) 本面接 S6 链 + 两条冒烟腿（≤48h）",
  "next_pick": {
@@ -651,7 +658,7 @@
   "status": "open"
  },
  "next_pick_pointer": "r2463: the cost floor is a LOWER bound (one tick) and the book's own fills often cross several; measure the achieved multi-tick spread from 510300's minute bracket or from the top-200 names' own high-low, and print the cost ladder 1/2/3 ticks on the production book. Second: put the floor-vs-constant line on the CEO page's 'this book, or not' section (shared face).",
- "next_pointer": "①给 etf_weekday_overnight 接 S6 check/run 腿；②top-200 分层按新 id 预注册；③S6 链剩 446 腿继续分批",
+ "next_pointer": "①前向预注册「下一个 6 期窗净额 ≥+0.30pp」（新 id，禁复用 r2527）；②HANDOVER 把「最弱年」改写成「最弱段」；③链 485 腿继续分批（余 445 腿）",
  "next_r2115": "run the full suite from a detached log and publish the total; publish one full chain generation when the in-flight work settles; keep reader faces re-derived in-chain so a ledger bar never outruns the page that quotes it",
  "next_round": 2156,
  "next_task": "r1547: the 场内买入 word hides WHEN it changed -- print the status transition dates per leg so a reopening is a dated event, not a per-day scan",
@@ -2191,7 +2198,7 @@
  "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
  "round_label": "r2303 warm_start_history_counterfactual",
- "round_no": 2526,
+ "round_no": 2527,
  "round_no_bm_c": 2330,
  "round_no_label": "r2397",
  "round_no_landed": 2028,
