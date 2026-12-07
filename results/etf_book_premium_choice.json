@@ -26,7 +26,20 @@
   "horizon": "a one-off CNY saving and a per-window give-up are compared only over the window the book actually holds; the annual ruler is printed too, never silently applied",
   "currencies": "one-off CNY vs CNY-per-window vs pp/yr: printed side by side, never summed",
   "belief": "whether the premium converges at exit is not measurable from a single session snapshot, so every road prints its break-even probability",
-  "twin_rule": "inherited from etf_book_premium_swap: same class AND same market"
+  "twin_rule": "inherited from etf_book_premium_swap: same class AND same market",
+  "billing": "r2573: `saving_cny_once` is a sizing figure (the whole premium gap). A ruler only owns `amount x max(0, premium - line)`, so every twin carries a `billing` block that re-prices the same swap on the published 3.0 pp line and on its class's own line, and re-solves p*. A swap that looked payable on the whole saving can be refused on the billed one."
+ },
+ "class_line_face": {
+  "face": "results/etf_book_premium_line_class.json",
+  "source": "scripts/etf_book_premium_line_class.py (imported, not re-implemented)",
+  "error": null,
+  "classes_mapped": 4,
+  "calibrated_classes": [
+   "bond",
+   "commodity",
+   "crossborder",
+   "equity"
+  ]
  },
  "seat_tenure": {
   "decisions": 84,
@@ -65,7 +78,10 @@
     "sina_nav_date": "2026-12-04",
     "board_nav": 1.2624,
     "sina_nav": 1.2647,
-    "days_beyond_session": null
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.263,
+    "move_pct": -1.1737
    },
    "premium_is_session_native": true,
    "roads": [],
@@ -89,7 +105,10 @@
     "sina_nav_date": "2026-12-04",
     "board_nav": 1.1851,
     "sina_nav": 1.185,
-    "days_beyond_session": null
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.183,
+    "move_pct": -0.4209
    },
    "premium_is_session_native": false,
    "roads": [],
@@ -113,7 +132,10 @@
     "sina_nav_date": "2026-12-04",
     "board_nav": null,
     "sina_nav": 1.7937,
-    "days_beyond_session": null
+    "days_beyond_session": null,
+    "board_missing": true,
+    "last_close": 1.923,
+    "move_pct": -1.5865
    },
    "premium_is_session_native": false,
    "roads": [
@@ -149,6 +171,32 @@
       "premium_pct": 0.0061391122843534,
       "score": 0.2477493558143212,
       "score_gap": 0.12432215643449399
+     },
+     "billing": {
+      "published_line": {
+       "line_pp": 3.0,
+       "leg_excess_pp": 4.2086,
+       "twin_excess_pp": 0.0,
+       "saving_pp": 4.2086,
+       "saving_cny": 3625.69,
+       "escapes_the_line": true,
+       "breakeven_convergence_p": 0.028367,
+       "verdict": "ESCAPES_THE_LINE"
+      },
+      "class_line": {
+       "line_pp": 7.6364,
+       "leg_excess_pp": 0.0,
+       "twin_excess_pp": 0.0,
+       "saving_pp": 0.0,
+       "saving_cny": 0.0,
+       "escapes_the_line": false,
+       "breakeven_convergence_p": null,
+       "verdict": "LEG_INSIDE_THE_LINE"
+      },
+      "class_line_state": "CALIBRATED",
+      "p_full": 0.016576,
+      "flips_on_published_line": false,
+      "flips_on_class_line": false
      }
     },
     {
@@ -169,7 +217,8 @@
    "verdict": "STRETCHED_ON_UNPROVEN_NAV",
    "annual_ruler": "SWAP",
    "rulers_disagree": false,
-   "note": "nothing proves this leg's denominator is the session's NAV -- so the 6210 CNY premium and the 2% convergence below are arithmetic on an unproven denominator, and this face does not swap on them"
+   "unproven_reason": "NAV_NOT_CREDIBLE",
+   "note": "the evidence face files the sina NAV as OVERSHOOT, so it proves nothing here; and the board carries no NAV for this session at all -- so the 6210 CNY premium and the 2% convergence below are arithmetic on an unproven denominator, and this face does not swap on them"
   },
   {
    "symbol": "513690",
@@ -186,7 +235,10 @@
     "sina_nav_date": "2026-12-04",
     "board_nav": 1.1124,
     "sina_nav": 1.1088,
-    "days_beyond_session": null
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.104,
+    "move_pct": -0.4509
    },
    "premium_is_session_native": false,
    "roads": [],
@@ -210,7 +262,10 @@
     "sina_nav_date": "2026-12-04",
     "board_nav": 1.6899,
     "sina_nav": 1.6879,
-    "days_beyond_session": null
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.677,
+    "move_pct": -0.7692
    },
    "premium_is_session_native": false,
    "roads": [],
@@ -227,20 +282,21 @@
   "roads_priced": 2,
   "best_saving_cny": 6210.21,
   "best_giveup_cny_per_window": 102.85,
-  "rulers_disagreeing_legs": 0
+  "rulers_disagreeing_legs": 0,
+  "billing_flips": 0
  },
  "inputs": {
-  "key": "ec5606e1a2dfa371f31356455c7cf0e43b3846e54014f32ac8a7aa34a3d5422f",
+  "key": "84939d5780a9024513bc08a8ae9d2e64d6d01db0ca82406a9e5b9315365ebf00",
   "sig": {
    "panel_files": 1725,
    "panel_bytes": 94033663,
    "panel_newest_mtime_ns": 1796373548642809900,
    "panel_names_sha": "469d156b7e2bda77",
    "ticket": "TICKET-2026-12-04.json",
-   "ticket_sha": "c46372c1345be516",
+   "ticket_sha": "9316f0ffc6a77149",
    "snapshot": "2026-12-04.csv",
    "snapshot_sha": "85f544aef984277e",
-   "script_sha": "15af4e80804cc9c8",
+   "script_sha": "d88369a1d0035bab",
    "swap_script_sha": "d0241298ce7c26c3",
    "nav_evidence_sha": "605693fa20d014a5"
   }

@@ -28,6 +28,15 @@ that is why every road prints its break-even convergence probability instead of 
 a probability is a belief the operator can argue with, a net value would be a belief this
 face invented.
 
+r2573 adds the third ruler. `saving_cny_once` is a **sizing** figure (the whole premium
+gap), but r1773's line only flags a leg above the line, so a ruler owns just
+`amount x max(0, premium - line)`. Every twin therefore carries a `billing` block that
+re-prices the same swap on the published 3.0 pp line and on its class's own line (owned by
+`etf_book_premium_line_class`, imported not re-implemented), and re-solves p* on the billed
+saving. A smaller bill can only make p* larger, so a swap that looks payable on the whole
+saving can be refused on the billed one; the face prints whether that flip happened instead
+of silently keeping the friendlier number.
+
   python scripts/etf_book_premium_choice.py paths       # today's three roads (default)
   python scripts/etf_book_premium_choice.py --check     # re-derive the published arithmetic
   python scripts/etf_book_premium_choice.py --selftest
@@ -188,8 +197,65 @@ def load_nav_evidence(asof):
                 beyond = None
         by[code] = {"status": word, "board_position": b, "sina_position": s,
                     "sina_nav_date": d, "board_nav": r.get("board_nav"),
-                    "sina_nav": r.get("sina_nav"), "days_beyond_session": beyond}
+                    "sina_nav": r.get("sina_nav"), "days_beyond_session": beyond,
+                    "board_missing": r.get("board_missing"),
+                    "last_close": r.get("last_close"), "move_pct": r.get("move_pct")}
     return {"status": "ok", "session": session, "by_symbol": by}
+
+
+def unproven_reason(nav):
+    """"Unproven" is four different facts, and only two of them are about time.
+
+    r2573: this face used to print one sentence -- "its NAV was published after the
+    session" -- for every leg whose denominator it could not place.  On 2026-12-04 that
+    sentence was simply false for 159655: the sina NAV carries the SAME date as the board
+    session, and the reason it proves nothing is that the board has no NAV at all
+    (`NO_DATA`) while the sina number sits 5.17% above the close (`OVERSHOOT`) -- a price
+    and a NAV that far apart are not the same fund on the same day.  Name the fact, not
+    the shape it usually takes.
+    """
+    nv = nav or {}
+    days = nv.get("days_beyond_session")
+    if days:
+        return ("NAV_AFTER_SESSION",
+                "its NAV is dated %s, %d day(s) after the session this ticket was priced on"
+                % (nv.get("sina_nav_date") or "?", days))
+    if nv.get("status") == "prev-session":
+        return ("NAV_ON_PREV_CLOSE",
+                "its NAV sits on the previous close, not on this session's path")
+    over = (nv.get("sina_position") or nv.get("board_position") or "")
+    if over == "OVERSHOOT":
+        # Do NOT invent a ratio here: the evidence face already files the judgement
+        # (OVERSHOOT), and the numbers on the row are the face's own, not this one's.
+        parts = ["the evidence face files the sina NAV as OVERSHOOT, so it proves nothing here"]
+        if nv.get("board_missing") or nv.get("board_position") == "NO_DATA":
+            parts.append("and the board carries no NAV for this session at all")
+        return ("NAV_NOT_CREDIBLE", "; ".join(parts))
+    if nv.get("board_missing") or nv.get("board_position") == "NO_DATA":
+        return ("NAV_MISSING_IN_BOARD",
+                "the board carries no NAV for this session at all, so no denominator exists "
+                "to price the premium against")
+    return ("NAV_UNPROVEN",
+            "nothing on the evidence face places this leg's denominator on this session")
+
+
+def unproven_reason_zh(nav):
+    """Same four facts, in the Chinese page's own language (r1582: no new English prose)."""
+    code, _en = unproven_reason(nav)
+    nv = nav or {}
+    if code == "NAV_AFTER_SESSION":
+        return ("净值日期 %s，比本场晚 %d 天"
+                % (nv.get("sina_nav_date") or "—", nv.get("days_beyond_session") or 0))
+    if code == "NAV_ON_PREV_CLOSE":
+        return "净值停在前一个收盘，不在本场的路径上"
+    if code == "NAV_NOT_CREDIBLE":
+        parts = ["证据面把新浪净值记作 OVERSHOOT（与价格对不上），这个数证不了任何事"]
+        if nv.get("board_missing") or nv.get("board_position") == "NO_DATA":
+            parts.append("场内本场根本没有净值")
+        return "；".join(parts)
+    if code == "NAV_MISSING_IN_BOARD":
+        return "场内本场没有净值，溢价没有分母可除"
+    return "证据面上没有任何东西把这腿的分母放在本场"
 
 
 def face_verdict(legs):
@@ -276,6 +342,78 @@ def seat_tenure(close, openp, amt, score, rebal=REBAL, n_hold=N_HOLD, start=STAR
 
 
 # ------------------------------------------------------------------ one road, two rulers
+# ---------------------------------------------------------------- billing ruler
+_CLASS_LINES = {}
+
+
+def load_class_lines():
+    """class -> {line_pp, state} from r2570's own calibrated table.
+
+    A class line is a property of the CLASS (its 95th percentile of premium), not of any
+    fund: a leg whose own symbol never entered the calibration panel still sits in a class
+    that has a line.  Keying this by symbol would silently print NO_CLASS_LINE for every
+    leg the panel happens not to cover -- the same "no line" as an uncalibrated class, which
+    is a different fact.  Imported from `etf_book_premium_line_class` (that face owns the
+    calibration); this one only bills against it.
+    """
+    if "table" not in _CLASS_LINES:
+        from scripts import etf_book_premium_line_class as LC
+        table = LC.class_table(LC._load_panel())
+        _CLASS_LINES["table"] = {
+            cls: {"line_pp": row.get("line_pp"), "state": row.get("state"),
+                  "n_symbols": row.get("n_symbols"), "n_rows": row.get("n_rows")}
+            for cls, row in table.items()}
+    return _CLASS_LINES["table"]
+
+
+def line_ruler_bill(amount_cny, leg_prem_pct, twin_prem_pct, line_pp):
+    """What a substitution saves on a ruler that owns only the part above its line.
+
+    r2571's law: a line flags a leg when its premium exceeds the line, so the bill a ruler
+    owns is `amount x max(0, premium - line)`, never the whole premium.  Swapping the leg
+    for a cheaper twin moves that bill by the part of the gap above the line -- and by
+    nothing at all if the twin is above the line too, because then the ruler still owns the
+    same slice of a cheaper leg.
+    """
+    out = {
+        "line_pp": None if line_pp is None else round(float(line_pp), 4),
+        "leg_excess_pp": None,
+        "twin_excess_pp": None,
+        "saving_pp": None,
+        "saving_cny": None,
+        "escapes_the_line": None,
+        "breakeven_convergence_p": None,
+        "verdict": None,
+    }
+    if line_pp is None:
+        out["verdict"] = "NO_CLASS_LINE"
+        return out
+    if leg_prem_pct is None or twin_prem_pct is None:
+        out["verdict"] = "UNPRICED"
+        return out
+    leg_ex = max(0.0, float(leg_prem_pct) - float(line_pp))
+    twin_ex = max(0.0, float(twin_prem_pct) - float(line_pp))
+    out["leg_excess_pp"] = round(leg_ex, 4)
+    out["twin_excess_pp"] = round(twin_ex, 4)
+    out["saving_pp"] = round(leg_ex - twin_ex, 4)
+    out["saving_cny"] = round(float(amount_cny) * (leg_ex - twin_ex) / 100.0, 2)
+    out["escapes_the_line"] = bool(leg_ex > 0.0 and twin_ex == 0.0)
+    if leg_ex == 0.0:
+        out["verdict"] = "LEG_INSIDE_THE_LINE"
+    elif twin_ex > 0.0:
+        out["verdict"] = "TWIN_ALSO_ABOVE_THE_LINE"
+    else:
+        out["verdict"] = "ESCAPES_THE_LINE"
+    return out
+
+
+def _billing_flip(billing):
+    """A swap the whole saving buys and a ruler's own bill refuses is the reading."""
+    if not billing:
+        return False
+    return bool(billing.get("flips_on_published_line") or billing.get("flips_on_class_line"))
+
+
 def price_road(label, amount_cny, saving_cny, giveup_cny_per_window, giveup_pp_per_year,
                tenure_windows, floor=P_CONVERGE_FLOOR):
     """One substitutable road priced in both currencies and both rulers.
@@ -329,7 +467,7 @@ def price_road(label, amount_cny, saving_cny, giveup_cny_per_window, giveup_pp_p
 
 
 def decide_leg(leg, amount_cny, prem_pct, candidate, slope_per_window, tenure, cash_annual_pct,
-               leg_score=None, nav=None):
+               leg_score=None, nav=None, class_line=None):
     """One stretched leg -> three roads plus the two rulers' words. Pure (used by check too).
 
     `nav` is this leg's denominator-date evidence (r2219): a dict with `status` one of
@@ -379,6 +517,32 @@ def decide_leg(leg, amount_cny, prem_pct, candidate, slope_per_window, tenure, c
         out["roads"][-1]["twin"] = {"symbol": cand.get("symbol"), "market": cand.get("market"),
                                     "premium_pct": cand.get("premium_pct"),
                                     "score": cand.get("score"), "score_gap": gap}
+        # r2573: the whole saving is a sizing figure. A ruler only owns the part of the
+        # premium that sits above its own line, so bill the same swap on both rulers and
+        # then re-solve p* on the billed saving -- a smaller bill can flip the word.
+        billing = {
+            "published_line": line_ruler_bill(amount_cny, prem_pct,
+                                              cand.get("premium_pct"), P.PREMIUM_SWAP_PP),
+            "class_line": line_ruler_bill(amount_cny, prem_pct,
+                                          cand.get("premium_pct"),
+                                          (class_line or {}).get("line_pp")),
+            "class_line_state": (class_line or {}).get("state"),
+        }
+        for key in ("published_line", "class_line"):
+            b = billing[key]
+            if giveup_win is not None and b.get("saving_cny") is not None and b["saving_cny"] > 0:
+                b["breakeven_convergence_p"] = round(float(giveup_win) / float(b["saving_cny"]), 6)
+        # the flip is the reading: does the ruler's own bill refuse a swap the whole saving buys?
+        full_p = out["roads"][-1].get("breakeven_convergence_p")
+        billing["p_full"] = full_p
+        for key, tag in (("published_line", "flips_on_published_line"),
+                         ("class_line", "flips_on_class_line")):
+            b = billing[key]
+            b_p = b.get("breakeven_convergence_p")
+            billing[tag] = (None if b.get("saving_cny") is None
+                            else bool(full_p is not None and full_p < P_CONVERGE_FLOOR
+                                      and b_p is not None and b_p >= P_CONVERGE_FLOOR))
+        out["roads"][-1]["billing"] = billing
     else:
         out["roads"].append({"road": "B_same_market_twin", "saving_cny_once": None,
                              "note": "no same-market, same-class twin on today's sheet"})
@@ -406,14 +570,8 @@ def decide_leg(leg, amount_cny, prem_pct, candidate, slope_per_window, tenure, c
         # session -- a number published the next calendar day cannot decide today's swap
         out["verdict"] = "STRETCHED_ON_UNPROVEN_NAV"
         out["rulers_disagree"] = bool(out["annual_ruler"] == "HOLD")
-        why = ("nothing proves this leg's denominator is the %s NAV" % ((nav or {}).get("session")
-                                                                       or "session's"))
-        d = (nav or {}).get("sina_nav_date")
-        if d and (nav or {}).get("days_beyond_session"):
-            why = ("its NAV is dated %s, %d day(s) after the session this ticket was priced on"
-                   % (d, nav["days_beyond_session"]))
-        elif (nav or {}).get("status") == "prev-session":
-            why = "its NAV sits on the previous close, not on this session's path"
+        why_code, why = unproven_reason(nav)
+        out["unproven_reason"] = why_code
         out["note"] = ("%s -- so the %.0f CNY premium and the %.0f%% convergence below are "
                        "arithmetic on an unproven denominator, and this face does not swap on "
                        "them" % (why, out["premium_cny"] or 0.0,
@@ -463,6 +621,12 @@ def paths(sig=None, key=None):
     # the twin search is r1773's frozen rule, imported rather than re-implemented
     nav_face = load_nav_evidence(asof)
     by_symbol = nav_face.get("by_symbol") or {}
+    try:
+        class_lines = load_class_lines()
+        class_lines_error = None
+    except Exception as exc:              # panel or classifier unavailable: say so, do not fail closed silently
+        class_lines = {}
+        class_lines_error = "%s: %s" % (type(exc).__name__, exc)
     legs_out = []
     leg_syms = set(P._sym(r["symbol"]) for r in order)
     for r in order:
@@ -472,7 +636,8 @@ def paths(sig=None, key=None):
         legs_out.append(decide_leg(r, float(r.get("amount") or 0.0), prem.get(sym),
                                    row.get("candidate"), slope_win, tenure.get("mean_tenure_decisions"),
                                    cash_annual, leg_score=ranked.get(sym),
-                                   nav=by_symbol.get(sym)))
+                                   nav=by_symbol.get(sym),
+                                   class_line=class_lines.get(r.get("class"))))
 
     verdict = face_verdict(legs_out)
 
@@ -505,6 +670,20 @@ def paths(sig=None, key=None):
             "belief": ("whether the premium converges at exit is not measurable from a single "
                        "session snapshot, so every road prints its break-even probability"),
             "twin_rule": "inherited from etf_book_premium_swap: same class AND same market",
+            "billing": ("r2573: `saving_cny_once` is a sizing figure (the whole premium gap). "
+                        "A ruler only owns `amount x max(0, premium - line)`, so every twin "
+                        "carries a `billing` block that re-prices the same swap on the "
+                        "published 3.0 pp line and on its class's own line, and re-solves p*. "
+                        "A swap that looked payable on the whole saving can be refused on the "
+                        "billed one."),
+        },
+        "class_line_face": {
+            "face": "results/etf_book_premium_line_class.json",
+            "source": "scripts/etf_book_premium_line_class.py (imported, not re-implemented)",
+            "error": class_lines_error,
+            "classes_mapped": len(class_lines),
+            "calibrated_classes": sorted(c for c, v in class_lines.items()
+                                         if v.get("line_pp") is not None),
         },
         "seat_tenure": tenure,
         "score_slope": {"status": sl.get("status"), "bars": sl.get("bars"),
@@ -527,6 +706,9 @@ def paths(sig=None, key=None):
                                                  if x.get("pays_over_book_tenure") is True
                                                  and x["road"] != "A_buy_as_printed"] or [0.0]), 2),
         "rulers_disagreeing_legs": sum(1 for r in legs_out if r.get("rulers_disagree")),
+        "billing_flips": sum(1 for r in legs_out for x in r["roads"]
+                             if x["road"] == "B_same_market_twin"
+                             and _billing_flip(x.get("billing") or {})),
     }
     if key is None:
         sig = inputs_sig(tpath, snap_path)
@@ -550,10 +732,17 @@ def unproven_sentence(p, unproven):
     2026-11-27 NAV evidence face -- and because the payload had already been computed,
     the page kept publishing the previous face while the writer died. Read it the way
     the per-leg block above does, and keep the sentence testable on its own.
+
+    r2573: only two of the four reasons are about time.  "The number was published after
+    the close" is false when the NAV carries the same date as the session and the reason is
+    that the number cannot be believed at all -- say the fact, not the usual shape.
     """
     nv = unproven[0].get("nav_evidence") or {}
-    return ("算术照印，建议不成立：一张票在 %s 做决定时看不到 %s 才发布的数。"
-            % (p.get("as_of"), nv.get("sina_nav_date") or "下一交易日"))
+    code, _why = unproven_reason(nv)
+    if code in ("NAV_AFTER_SESSION", "NAV_UNPROVEN"):
+        return ("算术照印，建议不成立：一张票在 %s 做决定时看不到 %s 才发布的数。"
+                % (p.get("as_of"), nv.get("sina_nav_date") or "下一交易日"))
+    return "算术照印，建议不成立：%s。" % unproven_reason_zh(nv)
 
 
 def write_md(p, tpath):
@@ -615,6 +804,54 @@ def write_md(p, tpath):
     A("")
     A("**本轮判决：%s**" % p["verdict"])
     A("")
+    bills = [(r0, x) for r0 in p["legs"] for x in r0["roads"]
+             if x["road"] == "B_same_market_twin" and (x.get("billing") or {}).get("published_line")]
+    if bills:
+        A("## 第三把尺子：这条线只拥有超过它的那一截")
+        A("")
+        A("上面每一行的「一次性省」是**仓位规模的读数**（整段溢价差）。可是 r1773 的线只在溢价**超过**它时才点"
+          "名，所以一条线拥有的钱只有 `金额 × max(0, 溢价 − 线)`。同一笔换腿放到这条线上，省下的钱会变小——"
+          "变小多少，取决于孪生腿自己是在线上面还是下面：")
+        A("")
+        A("* 孪生腿**在线下面** → 换过去确实让这条腿离开线，线的账单缩小 `金额 × (腿溢价 − 线)`；")
+        A("* 孪生腿**也在线上面** → 换过去照样被点名，线的账单只缩小两腿之差（与整段省幅相同）；")
+        A("* 腿**不在线上面** → 这条线本来就不管它，账单为零。")
+        A("")
+        A("| 腿 → 孪生 | 全额省（元） | 绝对线省（元） | 类线省（元） | p* 全额 | p* 绝对线 | p* 类线 | 判词 |")
+        A("|---|---|---|---|---|---|---|---|")
+        for r0, x in bills:
+            bl = x["billing"]
+            pub, cls = bl.get("published_line") or {}, bl.get("class_line") or {}
+            def _m(v):
+                return "—" if v is None else "%.0f" % v
+            def _pp(v):
+                return "—" if v is None else "%.1f%%" % (100.0 * v)
+            if bl.get("flips_on_published_line") or bl.get("flips_on_class_line"):
+                word = "**账单口径说别换**"
+            elif cls.get("verdict") == "NO_CLASS_LINE":
+                word = "类线未标定（只给绝对线）"
+            elif cls.get("verdict") == "TWIN_ALSO_ABOVE_THE_LINE":
+                word = "换过去照样超线"
+            elif cls.get("verdict") == "ESCAPES_THE_LINE":
+                word = "换过去能离开线"
+            elif cls.get("verdict") == "LEG_INSIDE_THE_LINE":
+                word = "**腿在类线之内：这条线本来就不管它，换腿不省**"
+            else:
+                word = "—"
+            A("| %s → %s | %s | %s | %s | %s | %s | %s | %s |" % (
+                r0["symbol"], (x.get("twin") or {}).get("symbol") or "—",
+                _m(x.get("saving_cny_once")), _m(pub.get("saving_cny")), _m(cls.get("saving_cny")),
+                _pp(bl.get("p_full")), _pp(pub.get("breakeven_convergence_p")),
+                _pp(cls.get("breakeven_convergence_p")), word))
+        A("")
+        A("读法：p* 是「溢价差要在离场前收敛多少才回本」。同一笔放弃（每窗 CNY 不变）除以更小的账单，"
+          "p* 只会变大——所以**账单口径永远比全额口径更难成立**。本面印三列而不是一列，就是为了让这个"
+          "「变难」看得见；哪一列算数，取决于这条线是不是你以为它在管的那条线。")
+        if (p.get("class_line_face") or {}).get("error"):
+            A("")
+            A("> 类线面本次不可用（%s），只印绝对线口径，不冒充类线。" % p["class_line_face"]["error"])
+        A("")
+
     nev = p.get("nav_evidence") or {}
     unproven = [r for r in p["legs"] if r.get("verdict") == "STRETCHED_ON_UNPROVEN_NAV"]
     if unproven:
@@ -622,9 +859,8 @@ def write_md(p, tpath):
         A("")
         for r in unproven:
             nv = r.get("nav_evidence") or {}
-            A("* **%s**：净值日期 %s（%s 发布的），本场是 %s；证据面 %s" % (
-                r["symbol"], nv.get("sina_nav_date") or "—",
-                ("晚 %d 天" % nv["days_beyond_session"]) if nv.get("days_beyond_session") else "同场/未知",
+            A("* **%s**：%s（净值日期 %s，本场 %s；证据面 %s）" % (
+                r["symbol"], unproven_reason_zh(nv), nv.get("sina_nav_date") or "—",
                 p.get("as_of"), nev.get("face") or "—"))
         A("")
         A(unproven_sentence(p, unproven))
@@ -777,6 +1013,41 @@ def check():
                         problems.append("%s twin give-up %.2f vs amount x gap x slope %.2f" % (sym, give, want_give))
             if road["road"] == "A_buy_as_printed" and sav not in (0.0, None):
                 problems.append("%s road A claims a saving it should not have" % sym)
+            # r2573: the billing block re-derives on the published 3.0 pp line (a constant) and
+            # checks the class-line block for internal consistency against the line it printed
+            bl = road.get("billing")
+            if road["road"] == "B_same_market_twin" and bl:
+                twin_prem = (road.get("twin") or {}).get("premium_pct")
+                for key, line_in_face, is_const in (
+                        ("published_line", P.PREMIUM_SWAP_PP, True),
+                        ("class_line", (bl.get("class_line") or {}).get("line_pp"), False)):
+                    b = bl.get(key) or {}
+                    if is_const and b.get("line_pp") != round(float(line_in_face), 4):
+                        problems.append("%s/%s billing line %.4f vs frozen %.4f"
+                                        % (sym, key, b.get("line_pp") or -1, line_in_face))
+                    want_b = line_ruler_bill(amount, row["premium_pct"], twin_prem, line_in_face)
+                    for f in ("leg_excess_pp", "twin_excess_pp", "saving_pp", "saving_cny",
+                              "escapes_the_line", "verdict"):
+                        if b.get(f) != want_b.get(f):
+                            problems.append("%s/%s billing %s.%s %r vs re-derived %r"
+                                            % (sym, key, f, b.get(f), want_b.get(f)))
+                    want_p = (round(float(give) / float(want_b["saving_cny"]), 6)
+                              if (give is not None and (want_b.get("saving_cny") or 0) > 0)
+                              else None)
+                    if b.get("breakeven_convergence_p") != want_p:
+                        problems.append("%s/%s billing p* %r vs re-derived %r"
+                                        % (sym, key, b.get("breakeven_convergence_p"), want_p))
+                full_p = road.get("breakeven_convergence_p")
+                for key, tag in (("published_line", "flips_on_published_line"),
+                                 ("class_line", "flips_on_class_line")):
+                    b = bl.get(key) or {}
+                    want_flip = (None if b.get("saving_cny") is None
+                                 else bool(full_p is not None and full_p < P_CONVERGE_FLOOR
+                                           and b.get("breakeven_convergence_p") is not None
+                                           and b["breakeven_convergence_p"] >= P_CONVERGE_FLOOR))
+                    if bl.get(tag) != want_flip:
+                        problems.append("%s billing %s %r vs re-derived %r"
+                                        % (sym, tag, bl.get(tag), want_flip))
         if row.get("stretched") is False and row.get("verdict") != "NOT_STRETCHED":
             problems.append("%s is inside the threshold but the word is %s" % (sym, row.get("verdict")))
         if row.get("stretched") and row.get("verdict") == "NOT_STRETCHED":
@@ -800,6 +1071,13 @@ def check():
         if row.get("verdict") == "SWAP_AT_BOOK_HORIZON" and (want_nav or {}).get("status") != "same-session":
             problems.append("%s recommends a swap on a denominator the evidence face does not place "
                             "on this session" % sym)
+        # r2573: the reason word is derived from the evidence row, so a face that names a
+        # different reason than its own evidence is printing a fact it did not measure
+        if row.get("verdict") == "STRETCHED_ON_UNPROVEN_NAV":
+            want_code, _why = unproven_reason(row.get("nav_evidence"))
+            if row.get("unproven_reason") != want_code:
+                problems.append("%s unproven reason %r vs re-derived %r"
+                                % (sym, row.get("unproven_reason"), want_code))
     want = face_verdict(pub.get("legs") or [])
     if pub.get("verdict") != want:
         problems.append("face verdict %r does not follow from the legs (re-derived %r)"
@@ -813,8 +1091,11 @@ def check():
            "re_derived_from_inputs": ["premium_pct", "premium_cny", "stretched", "saving CNY",
                                       "per-window give-up", "break-even windows/years", "p*",
                                       "window-ruler word", "annual-ruler word",
+                                      "billing on the published 3.0 pp line (excess, saving, p*, flip)",
                                       "denominator-date evidence (status per leg)", "face word"],
-           "not_re_derived": ["ranking scores (panel build ~60s)", "measured seat tenure (same build)"]}
+           "not_re_derived": ["ranking scores (panel build ~60s)", "measured seat tenure (same build)",
+                             "class lines (owned by etf_book_premium_line_class; only the block's "
+                             "internals are re-derived against the line it printed)"]}
     print(json.dumps(out, ensure_ascii=False))
     return 0 if not problems else 2
 
@@ -1003,6 +1284,93 @@ def selftest():
     leg("2026-11-27" in unproven_sentence(
         {"as_of": "2026-11-30"}, [{"nav_evidence": {"sina_nav_date": "2026-11-27"}}]),
         "L16b when the NAV date IS readable the sentence names it")
+
+    # L17-L20 the billing ruler: a line owns only the part of the premium above it
+    b = line_ruler_bill(86286.0, 7.21, 0.50, 3.0)
+    leg(abs(b["leg_excess_pp"] - 4.21) < 1e-9 and b["twin_excess_pp"] == 0.0
+        and abs(b["saving_cny"] - 86286.0 * 4.21 / 100.0) < 0.01,
+        "L17 twin below the line -> the bill shrinks by the leg's whole excess")
+    leg(b["verdict"] == "ESCAPES_THE_LINE" and b["escapes_the_line"] is True,
+        "L17b a twin below the line is what 'escapes the line' means")
+    b2 = line_ruler_bill(86286.0, 7.21, 5.0, 3.0)
+    leg(abs(b2["saving_cny"] - 86286.0 * (7.21 - 5.0) / 100.0) < 0.01
+        and b2["verdict"] == "TWIN_ALSO_ABOVE_THE_LINE",
+        "L18 twin above the line -> the bill moves by the gap, not by the excess")
+    b3 = line_ruler_bill(86286.0, 2.0, 0.5, 3.0)
+    leg(b3["saving_cny"] == 0.0 and b3["verdict"] == "LEG_INSIDE_THE_LINE",
+        "L19 a leg inside the line has no bill for this ruler to own")
+    b4 = line_ruler_bill(86286.0, 7.21, 0.5, None)
+    leg(b4["saving_cny"] is None and b4["verdict"] == "NO_CLASS_LINE",
+        "L20 an uncalibrated class has no line -> None, never zero (r1850)")
+
+    # L21 the reading itself: a swap the whole saving buys and the bill refuses
+    bill = {"published_line": line_ruler_bill(86286.0, 7.21, 0.50, 3.0),
+            "class_line": line_ruler_bill(86286.0, 7.21, 0.50, None)}
+    giveup_fx = 2000.0
+    bill["published_line"]["breakeven_convergence_p"] = (
+        giveup_fx / bill["published_line"]["saving_cny"])
+    full_p = giveup_fx / (86286.0 * (7.21 - 0.50) / 100.0)
+    bill["p_full"] = full_p
+    bill["flips_on_published_line"] = bool(
+        full_p < P_CONVERGE_FLOOR
+        and bill["published_line"]["breakeven_convergence_p"] >= P_CONVERGE_FLOOR)
+    bill["flips_on_class_line"] = None
+    leg(bill["flips_on_published_line"] is True and _billing_flip(bill) is True,
+        "L21 the whole-saving p* clears the floor and the billed p* does not -> a flip")
+    leg(_billing_flip({}) is False, "L21b no billing block is not a flip")
+
+    # L22 an uncalibrated class line must never be read as a refusal
+    bill2 = {"published_line": dict(bill["published_line"], breakeven_convergence_p=0.01),
+             "class_line": line_ruler_bill(86286.0, 7.21, 0.50, None),
+             "p_full": 0.01, "flips_on_published_line": False, "flips_on_class_line": None}
+    leg(_billing_flip(bill2) is False,
+        "L22 an unmeasured class line is not a flip (silence never reads as a refusal)")
+
+    # L23 end to end: the same leg with and without a class line keeps the full p* and
+    #     only the billing block changes -- the face word is driven by the full saving
+    no_line = decide_leg(fx, *args, nav=same)
+    with_line = decide_leg(fx, *args, nav=same, class_line={"line_pp": 3.0, "state": "CALIBRATED"})
+    rb0 = [x for x in no_line["roads"] if x["road"] == "B_same_market_twin"][0]
+    rb1 = [x for x in with_line["roads"] if x["road"] == "B_same_market_twin"][0]
+    leg((rb0.get("billing") or {}).get("class_line", {}).get("verdict") == "NO_CLASS_LINE"
+        and (rb1.get("billing") or {}).get("class_line", {}).get("verdict") in (
+            "ESCAPES_THE_LINE", "TWIN_ALSO_ABOVE_THE_LINE", "LEG_INSIDE_THE_LINE"),
+        "L23 a class line on the leg is billed; a missing one prints NO_CLASS_LINE")
+    leg(rb0.get("breakeven_convergence_p") == rb1.get("breakeven_convergence_p")
+        and no_line["verdict"] == with_line["verdict"],
+        "L23b the billing block prices the swap, it does not move the face word")
+
+    # L24 a class line belongs to the CLASS, not to a fund: keying by symbol prints
+    #     NO_CLASS_LINE for every leg the calibration panel simply never covered, which is
+    #     a different fact from an uncalibrated class.  The panel itself is not in git
+    #     (10 MB, regenerated), so a checkout without it SKIPS this leg rather than faking
+    #     either a pass or a failure -- r1850: "no line" and "no panel" are not one thing.
+    try:
+        cl = load_class_lines()
+    except (SystemExit, FileNotFoundError, OSError) as exc:
+        cl = None
+        print("SKIP L24 class-line panel absent in this checkout (%s)" % type(exc).__name__)
+    if cl is None:
+        leg(True, "L24 skipped: no calibration panel on disk (not a pass, a skip)")
+    else:
+        leg(bool(cl) and not any(str(k).isdigit() for k in cl),
+            "L24 class lines are keyed by class, not by fund code")
+        leg(all(("line_pp" in v and "state" in v) for v in cl.values()),
+            "L24b every class row carries a line (possibly None) and a state")
+
+    # L25 "unproven" is four facts, and only two of them are about time (r2573)
+    c1, _ = unproven_reason({"days_beyond_session": 1, "sina_nav_date": "2026-11-28"})
+    leg(c1 == "NAV_AFTER_SESSION", "L25 a NAV dated after the session is about time")
+    c2, _ = unproven_reason({"status": "prev-session"})
+    leg(c2 == "NAV_ON_PREV_CLOSE", "L25b a NAV on the previous close is about time")
+    c3, s3 = unproven_reason({"sina_position": "OVERSHOOT", "board_missing": True,
+                              "board_position": "NO_DATA", "sina_nav": 1.7937})
+    leg(c3 == "NAV_NOT_CREDIBLE" and "OVERSHOOT" in s3 and "no NAV" in s3,
+        "L25c an overshooting NAV is refused as unbelievable, not as late")
+    c4, _ = unproven_reason({"board_missing": True, "board_position": "NO_DATA"})
+    leg(c4 == "NAV_MISSING_IN_BOARD", "L25d a board with no NAV at all names that, not lateness")
+    c5, _ = unproven_reason(None)
+    leg(c5 == "NAV_UNPROVEN", "L25e no evidence at all stays the generic word")
 
     print("premium-choice selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1

@@ -31,11 +31,25 @@
 
 **本轮判决：NO_PROVEN_SWAP_LEG**
 
+## 第三把尺子：这条线只拥有超过它的那一截
+
+上面每一行的「一次性省」是**仓位规模的读数**（整段溢价差）。可是 r1773 的线只在溢价**超过**它时才点名，所以一条线拥有的钱只有 `金额 × max(0, 溢价 − 线)`。同一笔换腿放到这条线上，省下的钱会变小——变小多少，取决于孪生腿自己是在线上面还是下面：
+
+* 孪生腿**在线下面** → 换过去确实让这条腿离开线，线的账单缩小 `金额 × (腿溢价 − 线)`；
+* 孪生腿**也在线上面** → 换过去照样被点名，线的账单只缩小两腿之差（与整段省幅相同）；
+* 腿**不在线上面** → 这条线本来就不管它，账单为零。
+
+| 腿 → 孪生 | 全额省（元） | 绝对线省（元） | 类线省（元） | p* 全额 | p* 绝对线 | p* 类线 | 判词 |
+|---|---|---|---|---|---|---|---|
+| 159655 → 159502 | 6205 | 3626 | 0 | 1.7% | 2.8% | — | **腿在类线之内：这条线本来就不管它，换腿不省** |
+
+读法：p* 是「溢价差要在离场前收敛多少才回本」。同一笔放弃（每窗 CNY 不变）除以更小的账单，p* 只会变大——所以**账单口径永远比全额口径更难成立**。本面印三列而不是一列，就是为了让这个「变难」看得见；哪一列算数，取决于这条线是不是你以为它在管的那条线。
+
 **为什么这个词不是 SWAP**：溢价 = 价格 ÷ 净值 − 1，而下面这几条腿的**分母日期**不是这一场：
 
-* **159655**：净值日期 2026-12-04（同场/未知 发布的），本场是 2026-12-04；证据面 results/etf_nav/source_dating.json
+* **159655**：证据面把新浪净值记作 OVERSHOOT（与价格对不上），这个数证不了任何事；场内本场根本没有净值（净值日期 2026-12-04，本场 2026-12-04；证据面 results/etf_nav/source_dating.json）
 
-算术照印，建议不成立：一张票在 2026-12-04 做决定时看不到 2026-12-04 才发布的数。
+算术照印，建议不成立：证据面把新浪净值记作 OVERSHOOT（与价格对不上），这个数证不了任何事；场内本场根本没有净值。
 
 ## 逐腿三条路
 
@@ -51,7 +65,7 @@
 | B_same_market_twin | 6205 | 103 | 60.3 (4.79 年) | 1.7% | 划算 |
 | C_drop_to_cash | 6210 | 232 | 26.7 (2.12 年) | 3.7% | 划算 |
 
-> nothing proves this leg's denominator is the session's NAV -- so the 6210 CNY premium and the 2% convergence below are arithmetic on an unproven denominator, and this face does not swap on them
+> the evidence face files the sina NAV as OVERSHOOT, so it proves nothing here; and the board carries no NAV for this session at all -- so the 6210 CNY premium and the 2% convergence below are arithmetic on an unproven denominator, and this face does not swap on them
 
 * **513690**（crossborder，金额 86222）：溢价 -0.433%（-373 元），在 3.0 pp 门槛内 —— 不参与本面的选择。
 * **159519**（crossborder，金额 86198）：溢价 -0.646%（-557 元），在 3.0 pp 门槛内 —— 不参与本面的选择。
