@@ -1,6 +1,6 @@
 {
- "ts": "2026-12-07T09:13:50",
- "mode": "no-op: cutoff covered",
+ "ts": "2026-12-07T22:44:25",
+ "mode": "full-history pull, append-only local, overlap-verified",
  "no_op_reason": "local cutoff 2026-12-04 covers expected complete-bar date 2026-12-04",
  "expected_cutoff": "2026-12-04",
  "data_cutoff": "2026-12-04",
@@ -18,83 +18,172 @@
  ],
  "per_variety": [
   {
-   "variety": "AU",
-   "symbol": "AU0",
+   "variety": "IF",
+   "symbol": "IF0",
    "appended": 1,
-   "overlap": 4604,
+   "overlap": 2398,
    "mismatch": null,
    "error": null,
    "path": "akshare.futures_main_sina",
-   "rows_local": 4605,
-   "first": "2008-01-09",
-   "last": "2026-12-04"
+   "rows_local": 2399,
+   "first": "2017-01-17",
+   "last": "2026-12-07"
   },
   {
    "variety": "IC",
    "symbol": "IC0",
    "appended": 1,
-   "overlap": 2397,
+   "overlap": 2398,
    "mismatch": null,
    "error": null,
    "path": "akshare.futures_main_sina",
-   "rows_local": 2398,
+   "rows_local": 2399,
    "first": "2017-01-17",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
   },
   {
    "variety": "IM",
    "symbol": "IM0",
    "appended": 1,
-   "overlap": 1059,
+   "overlap": 1060,
    "mismatch": null,
    "error": null,
    "path": "akshare.futures_main_sina",
-   "rows_local": 1060,
+   "rows_local": 1061,
    "first": "2022-07-22",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
+  },
+  {
+   "variety": "IH",
+   "symbol": "IH0",
+   "appended": 1,
+   "overlap": 2398,
+   "mismatch": null,
+   "error": null,
+   "path": "akshare.futures_main_sina",
+   "rows_local": 2399,
+   "first": "2017-01-17",
+   "last": "2026-12-07"
+  },
+  {
+   "variety": "T",
+   "symbol": "T0",
+   "appended": 1,
+   "overlap": 2398,
+   "mismatch": null,
+   "error": null,
+   "path": "akshare.futures_main_sina",
+   "rows_local": 2399,
+   "first": "2017-01-17",
+   "last": "2026-12-07"
+  },
+  {
+   "variety": "TF",
+   "symbol": "TF0",
+   "appended": 1,
+   "overlap": 2398,
+   "mismatch": null,
+   "error": null,
+   "path": "akshare.futures_main_sina",
+   "rows_local": 2399,
+   "first": "2017-01-17",
+   "last": "2026-12-07"
+  },
+  {
+   "variety": "TS",
+   "symbol": "TS0",
+   "appended": 1,
+   "overlap": 2012,
+   "mismatch": null,
+   "error": null,
+   "path": "akshare.futures_main_sina",
+   "rows_local": 2013,
+   "first": "2018-08-17",
+   "last": "2026-12-07"
   },
   {
    "variety": "RB",
    "symbol": "RB0",
    "appended": 1,
-   "overlap": 4295,
+   "overlap": 4296,
    "mismatch": null,
    "error": null,
    "path": "akshare.futures_main_sina",
-   "rows_local": 4296,
+   "rows_local": 4297,
    "first": "2009-03-27",
-   "last": "2026-12-04"
+   "last": "2026-12-07"
+  },
+  {
+   "variety": "AU",
+   "symbol": "AU0",
+   "appended": 1,
+   "overlap": 4605,
+   "mismatch": null,
+   "error": null,
+   "path": "akshare.futures_main_sina",
+   "rows_local": 4606,
+   "first": "2008-01-09",
+   "last": "2026-12-07"
+  },
+  {
+   "variety": "SC",
+   "symbol": "SC0",
+   "appended": 1,
+   "overlap": 2110,
+   "mismatch": null,
+   "error": null,
+   "path": "akshare.futures_main_sina",
+   "rows_local": 2111,
+   "first": "2018-03-26",
+   "last": "2026-12-07"
   }
  ],
  "summary": {
   "varieties": 10,
-  "fetched": 4,
-  "laggards_before": 4,
+  "fetched": 10,
+  "laggards_before": 10,
   "failures": 0,
   "mismatches": 0,
-  "total_appended": 4,
-  "data_cutoff": "2026-12-04"
+  "total_appended": 10,
+  "data_cutoff": "2026-12-07"
  },
  "claim": "MSG-20260924-0645-bm-a-futures-cta-puller",
  "note": "main-continuous bars are raw price level at roll (unadjusted); roll-gap handling is a prereg design decision, not a puller concern",
  "machine": "bm-c",
- "last_attempt": "2026-12-04T20:18:59",
+ "last_attempt": "2026-12-07T22:44:25",
  "authority": {
   "lane_owner": "bm-a",
   "writer_machine": "bm-c",
   "data_face_machine": "bm-c",
   "declared_takeover": true,
   "took_over_by": "bm-c",
-  "took_over_at": "2026-12-07T09:13:50",
-  "reason": "owner bm-a heartbeat silent 445.3h >= 120min"
+  "took_over_at": "2026-12-07T22:44:25",
+  "reason": "owner bm-a heartbeat silent 458.9h >= 120min"
  },
  "fetch_set": [
-  "AU",
+  "IF",
   "IC",
   "IM",
-  "RB"
+  "IH",
+  "T",
+  "TF",
+  "TS",
+  "RB",
+  "AU",
+  "SC"
  ],
- "laggards": [],
+ "laggards": [
+  "AU",
+  "IC",
+  "IF",
+  "IH",
+  "IM",
+  "RB",
+  "SC",
+  "T",
+  "TF",
+  "TS"
+ ],
  "unplanned_csvs": [],
  "lane_machine": "bm-c"
 }

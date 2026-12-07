@@ -2,7 +2,7 @@
 
 **Does 'the cb sleeve is expensive' mean the same thing on the market's median premium as on the premium of the 20 bonds the sleeve actually holds?**
 
-generated 2026-12-04T16:23:00+08:00 · cutoff 2026-12-03 · book 30.0% cb share
+generated 2026-12-07T22:42:52+08:00 · cutoff 2026-12-07 · book 30.0% cb share
 
 | verdict | |
 |---|---|
@@ -12,7 +12,7 @@ generated 2026-12-04T16:23:00+08:00 · cutoff 2026-12-03 · book 30.0% cb share
 
 | ruler | label in force | read at | sleeve | today's reading | its own rich line | expensive now? |
 |---|---|---|---|---|---|---|
-| market median | rich | 2026-11-30 | 收进现金 | 67.90% | 32.70% | 贵 |
+| market median | rich | 2026-11-30 | 收进现金 | 70.15% | 32.70% | 贵 |
 | our 20 bonds | mid | 2026-11-30 | 留在书里 | 9.01% | 18.05% | 不贵 |
 | our bonds, 3y window | rich | 2026-11-30 | 收进现金 | 9.01% | 12.10% | 不贵 |
 
@@ -24,9 +24,9 @@ generated 2026-12-04T16:23:00+08:00 · cutoff 2026-12-03 · book 30.0% cb share
 
 | ruler | cash months | rule CAGR | rule Sharpe | rule MDD | always-on Sharpe | edge/mo | band | verdict |
 |---|---|---|---|---|---|---|---|---|
-| market median | 47/82 | 10.3% | +1.46 | -4.1% | +1.31 | +0.14 pp | +0.02 .. +0.26 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
-| our 20 bonds | 2/82 | 9.6% | +1.29 | -8.0% | +1.31 | -0.01 pp | -0.03 .. +0.01 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
-| our bonds, 3y window | 28/82 | 9.8% | +1.34 | -5.7% | +1.31 | +0.06 pp | -0.05 .. +0.17 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| market median | 47/82 | 10.2% | +1.44 | -4.1% | +1.29 | +0.14 pp | +0.02 .. +0.26 | THE_RULE_BEATS_ITS_OWN_EXPOSURE |
+| our 20 bonds | 2/82 | 9.5% | +1.28 | -8.0% | +1.29 | -0.01 pp | -0.03 .. +0.01 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
+| our bonds, 3y window | 28/82 | 9.7% | +1.33 | -5.7% | +1.29 | +0.06 pp | -0.05 .. +0.17 | RULE_EDGE_NOT_SEPARABLE_FROM_NOISE |
 
 ## Where the two rulers disagree
 

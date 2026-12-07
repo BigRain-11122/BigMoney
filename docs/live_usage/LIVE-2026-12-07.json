@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-07",
- "generated": "2026-12-07T22:27:00",
+ "generated": "2026-12-07T22:40:17",
  "market": {
   "state": "RED",
   "asof": "2026-12-07",
@@ -452,7 +452,7 @@
     "latest_close": 2.891,
     "prev_session_close": 2.891,
     "day_change_pct": 0.0,
-    "age_min": 736.0
+    "age_min": 749.3
    },
    {
     "symbol": "511010",
@@ -610,7 +610,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 88625.2
+    "last_append_age_min": 88638.5
    },
    {
     "family": "FUND-VALUE-P1",
@@ -618,7 +618,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 89469.7
+    "last_append_age_min": 89483.0
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -626,7 +626,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 86263.0
+    "last_append_age_min": 86276.3
    }
   ]
  },
@@ -733,7 +733,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-07T18:58:48",
+  "generated": "2026-12-07T22:39:05",
   "cutoff": "2026-12-07",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -1290,11 +1290,56 @@
    "pairs_compared": 2
   },
   "cash_roll": {
-   "present": false,
+   "present": true,
    "verdict": "ROLL_GC004_TODAY",
    "as_of": "2026-12-04",
+   "decision_date": "2026-12-09",
+   "window_days": 5,
+   "cash_cny": 568839.0,
+   "contract": "GC004",
+   "tenor_days": 4,
+   "net_ann_pct": 0.835,
+   "quoted_pct": 1.2,
+   "matures": "2026-12-08",
+   "placeable": {
+    "sh_cny": 500000.0,
+    "sz_cny": 68000.0,
+    "leftover_cny": 839.0,
+    "placed_cny": 568000.0,
+    "cash_cny": 568839.0
+   },
+   "worth_year_cny": 461.4,
+   "worth_window_cny": 6.36,
+   "locked_out": [
+    {
+     "contract": "GC182",
+     "quoted_pct": 1.31,
+     "tenor_days": 182,
+     "matures": "2027-06-04",
+     "late_days": 177
+    },
+    {
+     "contract": "GC091",
+     "quoted_pct": 1.315,
+     "tenor_days": 91,
+     "matures": "2027-03-05",
+     "late_days": 86
+    },
+    {
+     "contract": "GC028",
+     "quoted_pct": 1.335,
+     "tenor_days": 28,
+     "matures": "2027-01-01",
+     "late_days": 23
+    }
+   ],
+   "sentence": "GC004 pays 0.83%/yr net and still matures by 2026-12-09; versus rolling 1-day every session it is worth 461.40 CNY a year (6.36 CNY over the 5 days to the next decision)",
+   "source_rel": "results/etf_book_cash_roll_today.json",
    "ticket_bar": "2026-12-07",
-   "note": "滚仓面读的是 2026-12-04，这张票面读的是 2026-12-07——不是同一趟，今天不印这个数"
+   "quote_lag": {
+    "quote_bar": "2026-12-04",
+    "ticket_bar": "2026-12-07"
+   }
   }
  },
  "etf_entry_price": {

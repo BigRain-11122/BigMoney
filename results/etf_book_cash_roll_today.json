@@ -1,7 +1,7 @@
 {
  "face": "etf_book_cash_roll_today",
  "question": "which repo tenor does the book's uninvested sleeve roll into today, and is the answer constrained by the next decision bar?",
- "generated": "2026-12-04T19:19:21+0800",
+ "generated": "2026-12-07T22:39:12+0800",
  "panel_last_bars": {
   "GC001": "2026-12-04",
   "GC003": "2026-12-04",
@@ -13,29 +13,34 @@
   "GC182": "2026-12-04",
   "R-001": "2026-12-04",
   "R-003": "2026-12-04",
-  "R-007": "2026-12-03"
+  "R-007": "2026-12-04"
  },
  "inputs": {
   "permission_face": "results\\etf_book_cut_order_gap.json",
-  "permission_sha256": "4b56e8595be820d8f4cfda901d15bc9a826786221ce97ee8a90afff9c699dbe3",
-  "repo_panel_sha256": "9bc3b2f51bdc0cfea4e2fefc7453553008d69bab163d8f18775c50dff87f2b58",
+  "permission_sha256": "73ac84334ae83fd14fcf26df99a730fb9106da9a8df6c9238629d5a1c4246518",
+  "repo_panel_sha256": "70397be03ab5ce9a201db7a950c6c23f797df684dc720ee00cc87a1981b255ba",
   "nav_cny": 1000000.0,
-  "ordered_book_cny": 431074.0,
-  "cash_cny": 568926.0,
-  "book_as_of": "2026-12-04",
+  "ordered_book_cny": 431161.0,
+  "cash_cny": 568839.0,
+  "book_as_of": "2026-12-07",
   "decision_date": "2026-12-09",
   "repo_panel_as_of": "2026-12-04"
+ },
+ "panel_lag": {
+  "book_as_of": "2026-12-07",
+  "repo_panel_as_of": "2026-12-04",
+  "note": "the repo panel is behind the book bar; the quotes are read off their own last bar and never ffilled"
  },
  "as_of": "2026-12-04",
  "decision_date": "2026-12-09",
  "window_days": 5,
- "cash_cny": 568926.0,
+ "cash_cny": 568839.0,
  "placeable": {
   "sh_cny": 500000.0,
   "sz_cny": 68000.0,
-  "leftover_cny": 926.0,
+  "leftover_cny": 839.0,
   "placed_cny": 568000.0,
-  "cash_cny": 568926.0
+  "cash_cny": 568839.0
  },
  "eligible": [
   {
@@ -164,15 +169,22 @@
    "fits_before_decision": false,
    "window_return_pct": 0.0141,
    "locked_past_decision_days": 2
-  }
- ],
- "excluded_no_quote": [
+  },
   {
    "contract": "R-007",
-   "quote_bar": "2026-12-03",
-   "asked_bar": "2026-12-04"
+   "tenor_days": 7,
+   "venue": "SZ",
+   "quoted_pct": 1.28,
+   "fee_bp_per_contract": 0.5,
+   "fee_pp_per_year": 0.2607,
+   "net_ann_pct": 1.0193,
+   "matures": "2026-12-11",
+   "fits_before_decision": false,
+   "window_return_pct": 0.014,
+   "locked_past_decision_days": 2
   }
  ],
+ "excluded_no_quote": [],
  "baseline": {
   "contract": "GC001",
   "tenor_days": 1,
@@ -213,5 +225,5 @@
  "worth_vs_daily_roll_cny_window": 6.36,
  "verdict": "ROLL_GC004_TODAY",
  "sentence": "GC004 pays 0.83%/yr net and still matures by 2026-12-09; versus rolling 1-day every session it is worth 461.40 CNY a year (6.36 CNY over the 5 days to the next decision)",
- "elapsed_sec": 0.09
+ "elapsed_sec": 0.08
 }
