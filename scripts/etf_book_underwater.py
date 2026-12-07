@@ -274,8 +274,34 @@ def run(out_path=OUT):
     return payload
 
 
-def check(out_path=OUT):
-    """Re-derive the verdict from the published file (never re-run the engine)."""
+def published_world_digest():
+    """The panel the published production artifact is priced on, read from its own note."""
+    try:
+        with open(PROD, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except Exception:
+        return None
+    dg = (doc.get("price_basis") or {}).get("panel_digest") or {}
+    return dg.get("digest") if isinstance(dg, dict) else None
+
+
+def noted_world_digest(doc):
+    """The panel this face records that the published cell was priced on."""
+    pub = (doc.get("control") or {}).get("published") or {}
+    dg = (pub.get("published_bar_note") or {}).get("panel_digest") or {}
+    return dg.get("digest") if isinstance(dg, dict) else None
+
+
+def check(out_path=OUT, published_digest=None):
+    """Re-derive the verdict from the published file (never re-run the engine).
+
+    r2589: this face copies the world the published cell was priced in, and until now its
+    check only re-derived its own numbers -- so when the panel moved underneath, the note
+    described a world nobody can read any more and the check stayed green (r1850/r2475).
+    The CEO page embeds this note, so the stale copy surfaced three faces downstream as
+    "the page priced world X, the sheet world Y". Say STALE here (rc1) and let the chain's
+    own stale arm re-run this writer; a check that never says STALE can never heal it.
+    """
     try:
         with open(out_path, encoding="utf-8") as fh:
             doc = json.load(fh)
@@ -286,8 +312,16 @@ def check(out_path=OUT):
     want = ("CONTROL_MISMATCH" if ctrl.get("verdict") == "CONTROL_MISMATCH"
             else "DESCRIPTIVE")
     ok = doc.get("verdict") == want and ctrl.get("ok") is not None
-    print("etf_book_underwater: check %s (%s, cutoff %s)"
-          % ("OK" if ok else "FAIL", doc.get("verdict"), doc.get("evidence_cutoff")))
+    noted = noted_world_digest(doc)
+    live = published_world_digest() if published_digest is None else published_digest
+    if ok and noted and live and noted != live:
+        print("etf_book_underwater: CHECK FAIL: the panel moved under this face -- stale: "
+              "its control note prices panel %s, the published artifact prices %s "
+              "(re-run this writer)" % (noted, live))
+        return 1
+    print("etf_book_underwater: check %s (%s, cutoff %s%s)"
+          % ("OK" if ok else "FAIL", doc.get("verdict"), doc.get("evidence_cutoff"),
+             "" if (noted and live) else ", world not comparable"))
     return 0 if ok else 1
 
 
@@ -341,6 +375,48 @@ def selftest():
     # the control contract itself
     leg("L14 a missing production artifact is CONTROL_UNREADABLE not a pass",
         published_control() is None or isinstance(published_control(), dict))
+
+    # r2589: the note this face copies must be compared with the world the published
+    # artifact is priced in NOW -- a check that only re-derives its own numbers is green
+    # forever while the note describes a panel nobody can read any more (r1850/r2475).
+    import tempfile
+
+    def _fixture(note_digest):
+        doc = {"verdict": "DESCRIPTIVE", "evidence_cutoff": "2026-01-02",
+               "control": {"ok": True, "verdict": "DESCRIPTIVE",
+                           "published": {"published_bar_note": (
+                               {"panel_digest": {"digest": note_digest}}
+                               if note_digest else {})}}}
+        fh = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False,
+                                         encoding="utf-8")
+        with fh:
+            json.dump(doc, fh)
+        return fh.name
+
+    _moved = _fixture("aaaa1111")
+    _same = _fixture("bbbb2222")
+    _bare = _fixture(None)
+    try:
+        _quiet = sys.stdout
+        sys.stdout = open(os.devnull, "w", encoding="utf-8")
+        try:
+            _rc_moved = check(_moved, published_digest="bbbb2222")
+            _rc_same = check(_same, published_digest="bbbb2222")
+            _rc_bare = check(_bare, published_digest="bbbb2222")
+        finally:
+            sys.stdout.close()
+            sys.stdout = _quiet
+    finally:
+        for _p in (_moved, _same, _bare):
+            try:
+                os.unlink(_p)
+            except OSError:
+                pass
+    leg("L15 a note pricing another panel than the published artifact reads STALE (rc1)",
+        _rc_moved == 1)
+    leg("L16 a note on the published panel is not called stale (rc0)", _rc_same == 0)
+    leg("L17 a face that names no world does not claim agreement (rc0, says incomparable)",
+        _rc_bare == 0)
 
     ok = sum(1 for _, v in legs if v)
     for name, v in legs:

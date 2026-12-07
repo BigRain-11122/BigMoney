@@ -1,77 +1,80 @@
 {
  "schema": "repo-write-contention/v1",
  "machine_id": "bm-c",
- "probed_at": "2026-12-08T02:11:35",
+ "probed_at": "2026-12-08T03:01:21",
  "lookback_min": 45.0,
  "verdict": "PEER_IDLE_ALIVE",
- "why": "2 hosts alive, none doing work (peer activity: pid 8656 idle (cpu 0.0s/3s, repo kids 0, recent writes 0)); 37 face write(s) predate this round (history, not a race), 0 inside the overlap",
+ "why": "2 hosts alive, none doing work (peer activity: pid 8656 idle (cpu 0.047s/3s, repo kids 0, recent writes 0)); 30 face write(s) predate this round (history, not a race), 2 inside the overlap",
  "hosts": [
   {
    "pid": 8656,
    "kind": "interactive",
    "started_epoch": 1796608670.9385293,
    "started": "2026-12-07T09:57:50",
-   "age_min": 973.7,
+   "age_min": 1023.5,
    "exempt_from_cloud_cap": true,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe --experimental-acp --experimental-skills --path-polic"
   },
   {
-   "pid": 35784,
+   "pid": 38420,
    "kind": "other",
-   "started_epoch": 1796667003.2102933,
-   "started": "2026-12-08T02:10:03",
-   "age_min": 1.5,
+   "started_epoch": 1796670002.3925295,
+   "started": "2026-12-08T03:00:02",
+   "age_min": 1.3,
    "exempt_from_cloud_cap": false,
    "cmd_head": "K:\\tuanjieAI\\Tuanjie Cowork\\cli\\bin\\win32-x64\\codely.exe -y -p 无人值守执行 Bigmoney 量化公司 10 分钟自迭代一轮（2026-09-23 CEO "
   }
  ],
- "my_host_pid": 35784,
- "my_host_started": "2026-12-08T02:10:03",
+ "my_host_pid": 38420,
+ "my_host_started": "2026-12-08T03:00:02",
  "host_probe_error": null,
  "overlap_windows": [
   {
    "pair": [
     8656,
-    35784
+    38420
    ],
    "kinds": [
     "interactive",
     "other"
    ],
-   "from": "2026-12-08T02:10:03",
-   "to": "2026-12-08T02:11:35",
-   "minutes": 1.5,
-   "lo": 1796667003.2102933
+   "from": "2026-12-08T03:00:02",
+   "to": "2026-12-08T03:01:21",
+   "minutes": 1.3,
+   "lo": 1796670002.3925295
   }
  ],
  "peer_only_writes": [
+  "docs/live_book/LIVE-BOOK-20261207.json",
+  "docs/live_book/LIVE-BOOK-20261207.md",
   "docs/live_usage/LIVE-2026-12-08.json",
   "docs/live_usage/LIVE-2026-12-08.md",
   "docs/live_usage/LIVE-latest.json",
   "docs/live_usage/LIVE-latest.md",
   "research/ARBITER-BOARD.md",
-  "research/CAPITAL_UNION.md",
-  "research/ETF_BOOK_BAND_RULER.md",
-  "research/ETF_BOOK_EXPOSURE_LADDER.md",
-  "research/ETF_BOOK_EXPOSURE_TIMING.md",
-  "research/ETF_BOOK_SLEEVE_GATE.md",
-  "research/ETF_BOOK_SLEEVE_PATHS.md",
-  "research/ETF_BOOK_VOL_WINDOW_EDGE.md",
-  "research/ETF_BOOK_VOL_WINDOW_PHASE.md",
-  "research/IDX_FUT_CARRY_OPEN_CAPITAL.md",
-  "results/_r2588bmc_s6_chain.only-capital_union_decision-late_sheet_price.json",
-  "results/_r2588bmc_s6_chain.only-etf_book_band_ruler-ticket_band.json",
-  "results/_s6chain_progress.bm-c.jsonl",
-  "results/_tmp_probe_ctx.py",
-  "results/astock_resid_veto_layer.json",
-  "results/capital_union_decision.json"
+  "research/ETF_BOOK_WINDOW_LABEL.md",
+  "research/QUANT-BLOCK-BOARD.md",
+  "results/_attrition_guard_scan.json",
+  "results/allocation/alloc_backtest.log",
+  "results/book_mix_resid_etf.json",
+  "results/book_mix_resid_placebo.json",
+  "results/etf_book_do_or_wait.json",
+  "results/etf_book_order/ORDER-2026-12-07.md",
+  "results/etf_book_order/TICKET-2026-12-07.json",
+  "results/etf_book_order/WIDTH-ESCAPE-2026-12-07.json",
+  "results/etf_book_order/WIDTH-ESCAPE-2026-12-07.md",
+  "results/etf_book_order/latest.json",
+  "results/etf_book_order/reinstatements.json"
  ],
- "ambiguous_writes": [],
+ "ambiguous_writes": [
+  "research/ETF-BOOK-GRID-FLOOR.md",
+  "results/etf_book_grid_floor.json"
+ ],
  "peer_activity": {
   "8656": {
-   "cpu_delta_s": 0.0,
-   "cpu_total_s": 954.8,
-   "cpu_per_hour_s": 58.84,
+   "cpu_delta_s": 0.047,
+   "cpu_total_s": 997.7,
+   "cpu_per_hour_s": 58.49,
    "child_n": 17,
    "repo_descendants": [],
    "recent_peer_writes_n": 0,
@@ -80,7 +83,7 @@
  },
  "peer_activity_error": null,
  "peer_any_active": false,
- "activity_note": "peer activity: pid 8656 idle (cpu 0.0s/3s, repo kids 0, recent writes 0)",
+ "activity_note": "peer activity: pid 8656 idle (cpu 0.047s/3s, repo kids 0, recent writes 0)",
  "activity_sample_s": 3.0,
  "idle_exempt": true,
  "idle_cpu_delta_limit_s": 0.5,
@@ -99,235 +102,205 @@
   "results/cpu_fill/",
   "results/_smoke_"
  ],
- "ignored_write_count": 12,
+ "ignored_write_count": 16,
  "declared_own_patterns": [],
  "declared_own_write_count": 0,
  "declared_own_writes": [],
- "writes_scanned_files": 37552,
+ "writes_scanned_files": 37555,
  "recent_writes": [
   {
-   "path": "research/ETF_BOOK_EXPOSURE_LADDER.md",
-   "mtime": "2026-12-08T02:02:44",
-   "mtime_epoch": 1796666564.5131066,
-   "bytes": 4357
+   "path": "research/ETF-BOOK-GRID-FLOOR.md",
+   "mtime": "2026-12-08T03:00:11",
+   "mtime_epoch": 1796670011.8772504,
+   "bytes": 2677
   },
   {
-   "path": "results/etf_book_exposure_ladder.json",
-   "mtime": "2026-12-08T02:02:44",
-   "mtime_epoch": 1796666564.5126016,
-   "bytes": 14414
-  },
-  {
-   "path": "research/ETF_BOOK_VOL_WINDOW_EDGE.md",
-   "mtime": "2026-12-08T02:01:50",
-   "mtime_epoch": 1796666510.488168,
-   "bytes": 3509
-  },
-  {
-   "path": "results/etf_book_vol_window_edge.json",
-   "mtime": "2026-12-08T02:01:50",
-   "mtime_epoch": 1796666510.4871676,
-   "bytes": 35112
-  },
-  {
-   "path": "research/ARBITER-BOARD.md",
-   "mtime": "2026-12-08T02:01:39",
-   "mtime_epoch": 1796666499.3360236,
-   "bytes": 1556
-  },
-  {
-   "path": "research/ETF_BOOK_EXPOSURE_TIMING.md",
-   "mtime": "2026-12-08T02:01:06",
-   "mtime_epoch": 1796666466.0208743,
-   "bytes": 1976
-  },
-  {
-   "path": "results/etf_book_exposure_timing.json",
-   "mtime": "2026-12-08T02:01:06",
-   "mtime_epoch": 1796666466.0198739,
-   "bytes": 10296
-  },
-  {
-   "path": "results/etf_book_order/ORDER-2026-12-07.md",
-   "mtime": "2026-12-08T02:00:47",
-   "mtime_epoch": 1796666447.077666,
-   "bytes": 55636
-  },
-  {
-   "path": "results/etf_book_order/latest.json",
-   "mtime": "2026-12-08T02:00:47",
-   "mtime_epoch": 1796666447.069053,
-   "bytes": 481
-  },
-  {
-   "path": "results/etf_book_order/TICKET-2026-12-07.json",
-   "mtime": "2026-12-08T02:00:47",
-   "mtime_epoch": 1796666447.069053,
-   "bytes": 96495
-  },
-  {
-   "path": "results/etf_book_order/WIDTH-ESCAPE-2026-12-07.json",
-   "mtime": "2026-12-08T02:00:47",
-   "mtime_epoch": 1796666447.063053,
-   "bytes": 5933
-  },
-  {
-   "path": "results/etf_book_order/WIDTH-ESCAPE-2026-12-07.md",
-   "mtime": "2026-12-08T02:00:47",
-   "mtime_epoch": 1796666447.063053,
-   "bytes": 1715
-  },
-  {
-   "path": "results/etf_book_order/state.json",
-   "mtime": "2026-12-08T02:00:46",
-   "mtime_epoch": 1796666446.9366138,
-   "bytes": 157
-  },
-  {
-   "path": "results/etf_book_order/reinstatements.json",
-   "mtime": "2026-12-08T02:00:46",
-   "mtime_epoch": 1796666446.702835,
-   "bytes": 715
-  },
-  {
-   "path": "results/astock_resid_veto_layer.json",
-   "mtime": "2026-12-08T01:59:41",
-   "mtime_epoch": 1796666381.402416,
-   "bytes": 12855
-  },
-  {
-   "path": "research/ETF_BOOK_VOL_WINDOW_PHASE.md",
-   "mtime": "2026-12-08T01:59:04",
-   "mtime_epoch": 1796666344.2317383,
-   "bytes": 3993
-  },
-  {
-   "path": "results/etf_book_vol_window_phase.json",
-   "mtime": "2026-12-08T01:59:04",
-   "mtime_epoch": 1796666344.2307382,
-   "bytes": 14392
+   "path": "results/etf_book_grid_floor.json",
+   "mtime": "2026-12-08T03:00:11",
+   "mtime_epoch": 1796670011.8767307,
+   "bytes": 24661
   },
   {
    "path": "docs/live_usage/LIVE-latest.json",
-   "mtime": "2026-12-08T01:58:05",
-   "mtime_epoch": 1796666285.7627,
-   "bytes": 102563
+   "mtime": "2026-12-08T02:52:30",
+   "mtime_epoch": 1796669550.500112,
+   "bytes": 102564
   },
   {
    "path": "docs/live_usage/LIVE-2026-12-08.json",
-   "mtime": "2026-12-08T01:58:05",
-   "mtime_epoch": 1796666285.757693,
-   "bytes": 102563
+   "mtime": "2026-12-08T02:52:30",
+   "mtime_epoch": 1796669550.4950953,
+   "bytes": 102564
   },
   {
    "path": "docs/live_usage/LIVE-latest.md",
-   "mtime": "2026-12-08T01:58:05",
-   "mtime_epoch": 1796666285.757693,
+   "mtime": "2026-12-08T02:52:30",
+   "mtime_epoch": 1796669550.4950953,
    "bytes": 65857
   },
   {
    "path": "docs/live_usage/LIVE-2026-12-08.md",
-   "mtime": "2026-12-08T01:58:05",
-   "mtime_epoch": 1796666285.7526934,
+   "mtime": "2026-12-08T02:52:30",
+   "mtime_epoch": 1796669550.4910705,
    "bytes": 65857
   },
   {
-   "path": "results/_s6chain_progress.bm-c.jsonl",
-   "mtime": "2026-12-08T01:51:50",
-   "mtime_epoch": 1796665910.1948898,
-   "bytes": 2600854
+   "path": "results/_attrition_guard_scan.json",
+   "mtime": "2026-12-08T02:51:59",
+   "mtime_epoch": 1796669519.821244,
+   "bytes": 2154
   },
   {
-   "path": "research/ETF_BOOK_SLEEVE_PATHS.md",
-   "mtime": "2026-12-08T01:51:11",
-   "mtime_epoch": 1796665871.9708252,
-   "bytes": 2674
+   "path": "research/ARBITER-BOARD.md",
+   "mtime": "2026-12-08T02:51:39",
+   "mtime_epoch": 1796669499.06561,
+   "bytes": 1556
   },
   {
-   "path": "results/etf_book_sleeve_paths.json",
-   "mtime": "2026-12-08T01:51:11",
-   "mtime_epoch": 1796665871.9698262,
-   "bytes": 30352
+   "path": "results/live_book_section_bars.json",
+   "mtime": "2026-12-08T02:50:37",
+   "mtime_epoch": 1796669437.5589933,
+   "bytes": 13633
   },
   {
-   "path": "results/_r2588bmc_s6_chain.only-etf_book_band_ruler-ticket_band.json",
-   "mtime": "2026-12-08T01:49:02",
-   "mtime_epoch": 1796665742.0577106,
-   "bytes": 1111
+   "path": "results/live_book_section_bars.md",
+   "mtime": "2026-12-08T02:50:37",
+   "mtime_epoch": 1796669437.5589933,
+   "bytes": 4966
   },
   {
-   "path": "research/ETF_BOOK_BAND_RULER.md",
-   "mtime": "2026-12-08T01:48:21",
-   "mtime_epoch": 1796665701.916071,
-   "bytes": 4845
+   "path": "docs/live_book/LIVE-BOOK-20261207.json",
+   "mtime": "2026-12-08T02:50:37",
+   "mtime_epoch": 1796669437.41336,
+   "bytes": 898546
   },
   {
-   "path": "results/etf_book_band_ruler.json",
-   "mtime": "2026-12-08T01:48:21",
-   "mtime_epoch": 1796665701.91507,
-   "bytes": 12437
+   "path": "docs/live_book/LIVE-BOOK-20261207.md",
+   "mtime": "2026-12-08T02:50:37",
+   "mtime_epoch": 1796669437.3687868,
+   "bytes": 133837
   },
   {
-   "path": "results/_r2588bmc_s6_chain.only-capital_union_decision-late_sheet_price.json",
-   "mtime": "2026-12-08T01:46:06",
-   "mtime_epoch": 1796665566.4092722,
-   "bytes": 1120
+   "path": "results/book_mix_resid_placebo.json",
+   "mtime": "2026-12-08T02:48:25",
+   "mtime_epoch": 1796669305.2001927,
+   "bytes": 25747
   },
   {
-   "path": "results/etf_book_late_sheet_price.json",
-   "mtime": "2026-12-08T01:46:05",
-   "mtime_epoch": 1796665565.4346607,
-   "bytes": 9116
+   "path": "results/book_mix_resid_etf.json",
+   "mtime": "2026-12-08T02:47:26",
+   "mtime_epoch": 1796669246.0339315,
+   "bytes": 11600
   },
   {
-   "path": "research/CAPITAL_UNION.md",
-   "mtime": "2026-12-08T01:45:08",
-   "mtime_epoch": 1796665508.568127,
-   "bytes": 1899
+   "path": "results/etf_book_do_or_wait.json",
+   "mtime": "2026-12-08T02:45:45",
+   "mtime_epoch": 1796669145.6214328,
+   "bytes": 11555
   },
   {
-   "path": "results/capital_union_decision.json",
-   "mtime": "2026-12-08T01:45:08",
-   "mtime_epoch": 1796665508.567622,
-   "bytes": 2253
+   "path": "research/ETF_BOOK_WINDOW_LABEL.md",
+   "mtime": "2026-12-08T02:43:42",
+   "mtime_epoch": 1796669022.139351,
+   "bytes": 1684
   },
   {
-   "path": "results/idx_fut_carry_open_capital.json",
-   "mtime": "2026-12-08T01:31:32",
-   "mtime_epoch": 1796664692.7763915,
-   "bytes": 4941
+   "path": "results/etf_book_window_label.json",
+   "mtime": "2026-12-08T02:43:42",
+   "mtime_epoch": 1796669022.138351,
+   "bytes": 3230
   },
   {
-   "path": "research/IDX_FUT_CARRY_OPEN_CAPITAL.md",
-   "mtime": "2026-12-08T01:31:32",
-   "mtime_epoch": 1796664692.7763915,
-   "bytes": 3217
+   "path": "results/etf_book_supply_gate_decision/DECISION-20261207.md",
+   "mtime": "2026-12-08T02:43:27",
+   "mtime_epoch": 1796669007.7849188,
+   "bytes": 1696
   },
   {
-   "path": "results/etf_book_idle_cash.json",
-   "mtime": "2026-12-08T01:31:32",
-   "mtime_epoch": 1796664692.4640322,
-   "bytes": 8519
+   "path": "results/etf_book_supply_gate_decision/DECISION.json",
+   "mtime": "2026-12-08T02:43:27",
+   "mtime_epoch": 1796669007.7849188,
+   "bytes": 14058
   },
   {
-   "path": "results/_tmp_probe_ctx.py",
-   "mtime": "2026-12-08T01:30:21",
-   "mtime_epoch": 1796664621.2219303,
-   "bytes": 185
+   "path": "results/etf_book_order/ORDER-2026-12-07.md",
+   "mtime": "2026-12-08T02:42:39",
+   "mtime_epoch": 1796668959.886985,
+   "bytes": 55636
   },
   {
-   "path": "research/ETF_BOOK_SLEEVE_GATE.md",
-   "mtime": "2026-12-08T01:27:57",
-   "mtime_epoch": 1796664477.5686047,
-   "bytes": 2170
+   "path": "results/etf_book_order/latest.json",
+   "mtime": "2026-12-08T02:42:39",
+   "mtime_epoch": 1796668959.8799803,
+   "bytes": 481
   },
   {
-   "path": "results/etf_book_sleeve_gate.json",
-   "mtime": "2026-12-08T01:27:57",
-   "mtime_epoch": 1796664477.5676024,
-   "bytes": 12001
+   "path": "results/etf_book_order/TICKET-2026-12-07.json",
+   "mtime": "2026-12-08T02:42:39",
+   "mtime_epoch": 1796668959.8799803,
+   "bytes": 96495
+  },
+  {
+   "path": "results/etf_book_order/WIDTH-ESCAPE-2026-12-07.md",
+   "mtime": "2026-12-08T02:42:39",
+   "mtime_epoch": 1796668959.8758013,
+   "bytes": 1715
+  },
+  {
+   "path": "results/etf_book_order/WIDTH-ESCAPE-2026-12-07.json",
+   "mtime": "2026-12-08T02:42:39",
+   "mtime_epoch": 1796668959.8752844,
+   "bytes": 5933
+  },
+  {
+   "path": "results/etf_book_order/state.json",
+   "mtime": "2026-12-08T02:42:39",
+   "mtime_epoch": 1796668959.791665,
+   "bytes": 157
+  },
+  {
+   "path": "results/etf_book_order/reinstatements.json",
+   "mtime": "2026-12-08T02:42:39",
+   "mtime_epoch": 1796668959.611569,
+   "bytes": 715
+  },
+  {
+   "path": "results/paper_equity_recheck.json",
+   "mtime": "2026-12-08T02:33:29",
+   "mtime_epoch": 1796668409.9873638,
+   "bytes": 3957
+  },
+  {
+   "path": "results/allocation/alloc_backtest.log",
+   "mtime": "2026-12-08T02:33:14",
+   "mtime_epoch": 1796668394.5871797,
+   "bytes": 675200
+  },
+  {
+   "path": "results/zh_page_prose_census.json",
+   "mtime": "2026-12-08T02:32:40",
+   "mtime_epoch": 1796668360.6031394,
+   "bytes": 1758
+  },
+  {
+   "path": "results/quant_block_board.json",
+   "mtime": "2026-12-08T02:21:08",
+   "mtime_epoch": 1796667668.009743,
+   "bytes": 11373
+  },
+  {
+   "path": "research/QUANT-BLOCK-BOARD.md",
+   "mtime": "2026-12-08T02:21:08",
+   "mtime_epoch": 1796667668.009743,
+   "bytes": 6145
+  },
+  {
+   "path": "results/etf_book_stress/STRESS-20261207.json",
+   "mtime": "2026-12-08T02:20:49",
+   "mtime_epoch": 1796667649.5593128,
+   "bytes": 1509
   }
  ],
- "recent_write_count": 37,
+ "recent_write_count": 32,
  "advisory": "Probe only: it never blocks, kills or defers production. A round that reads CONTENTION must land new files only, never re-derive shared faces or re-run the chain (r1907). PEER_IDLE_ALIVE means the second host holds a pid but is not measurably writing this tree (r2307); --no-idle-exempt restores the old strict read."
 }

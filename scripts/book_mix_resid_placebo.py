@@ -220,19 +220,11 @@ def placebo_table(dates, ra, rb, grid=GRID):
 # commands
 # --------------------------------------------------------------------------
 def _series():
-    periods, panel_dates = MIX.resid_periods()
-    curve, turn, n_etf, n_flip = MIX.etf_daily_curve()
+    periods, curve, inputs = MIX.load_pair()
     rows = MIX.align(periods, curve)
     dates = [r[0] for r in rows]
     ra = [r[1] for r in rows]
     rb = [r[2] for r in rows]
-    inputs = {
-        "resid_cutoff": str(panel_dates[-1]) if panel_dates else None,
-        "etf_cutoff": str(curve.index[-1].date()) if len(curve) else None,
-        "etf_universe": n_etf,
-        "etf_flips_repaired": n_flip,
-        "etf_mean_turnover": round(float(turn), 4),
-    }
     return dates, ra, rb, inputs
 
 

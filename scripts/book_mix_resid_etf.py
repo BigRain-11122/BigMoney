@@ -374,6 +374,49 @@ def reference_cutoffs():
     return out
 
 
+def published_pair_cutoff(refs=None):
+    """The last bar BOTH published single books exist on (r2589).
+
+    A mix of two books that do not exist yet is not a mix of these two books. The raw
+    panels run ahead of the published pair (2026-12-07 vs 2026-12-04 on the day this was
+    welded), so pricing the mix on the panel tail made the face describe a pair nobody
+    could read -- and its own check then called it STALE on every re-run, a writer whose
+    refresh can never clear its gate (r2522/r1850). The published cutoffs are the window.
+    """
+    refs = reference_cutoffs() if refs is None else refs
+    vals = (refs.get("resid"), refs.get("etf"))
+    # one unknown book leaves the window unknown: the newer cutoff is not the window,
+    # it is the one bar we can be sure the other book has not reached.
+    return min(vals) if all(vals) else None
+
+
+def load_pair():
+    """Both books on the window where both published books exist, plus the stamps.
+
+    The raw panel tails travel as information (`*_panel_tail`), never as the face's
+    input cutoff: what this face consumes is the published pair, not the panels.
+    """
+    refs = reference_cutoffs()
+    cut = published_pair_cutoff(refs)
+    periods, panel_dates = resid_periods()
+    curve, turn, n_etf, n_flip = etf_daily_curve()
+    resid_tail = str(panel_dates[-1]) if panel_dates else None
+    etf_tail = str(curve.index[-1].date()) if len(curve) else None
+    if cut:
+        periods = [p for p in periods if p[1] <= cut]
+        curve = curve.loc[:cut]
+    inputs = {
+        "resid_cutoff": refs.get("resid") or resid_tail,
+        "etf_cutoff": refs.get("etf") or etf_tail,
+        "resid_panel_tail": resid_tail,
+        "etf_panel_tail": etf_tail,
+        "etf_universe": n_etf,
+        "etf_flips_repaired": n_flip,
+        "etf_mean_turnover": round(float(turn), 4),
+    }
+    return periods, curve, inputs
+
+
 def load_face(path=None) -> dict:
     with open(path or OUT, "r", encoding="utf-8") as fh:
         return json.load(fh)
@@ -425,8 +468,7 @@ def cmd_check() -> int:
 
 
 def run() -> int:
-    periods, panel_dates = resid_periods()
-    curve, turn, n_etf, n_flip = etf_daily_curve()
+    periods, curve, inputs = load_pair()
 
     rows = align(periods, curve)
     if len(rows) < MIN_PERIODS:
@@ -474,13 +516,7 @@ def run() -> int:
             "etf_arm": "nobond_vt08 (equity+commodity+convertible, 8% vol target)",
             "statistic": "both books as period returns on the same non-overlapping 20-day grid",
         },
-        "inputs": {
-            "resid_cutoff": str(panel_dates[-1]) if panel_dates else None,
-            "etf_cutoff": str(curve.index[-1].date()) if len(curve) else None,
-            "etf_universe": n_etf,
-            "etf_flips_repaired": n_flip,
-            "etf_mean_turnover": round(float(turn), 4),
-        },
+        "inputs": inputs,
         "periods": len(rows),
         "first": str(dates[0]),
         "last": str(dates[-1]),
@@ -631,6 +667,13 @@ def selftest() -> int:
     # 22 the frozen grid covers both endpoints exactly once
     leg("grid spans 0..1 with 11 points",
         GRID[0] == 0.0 and GRID[-1] == 1.0 and len(GRID) == 11)
+
+    # 22b r2589: a mix is priced on the window where BOTH published books exist
+    leg("the pair window is the elder of the two published cutoffs",
+        published_pair_cutoff({"resid": "2026-12-04", "etf": "2026-12-07"}) == "2026-12-04"
+        and published_pair_cutoff({"resid": "2026-12-07", "etf": "2026-12-04"}) == "2026-12-04")
+    leg("one missing published book leaves the window unknown, never the newer one",
+        published_pair_cutoff({"resid": None, "etf": "2026-12-07"}) is None)
 
     # 23-25 leave-one-year-out control
     dd = ["%d-01-%02d" % (2020 + i // 20, 1 + i % 20) for i in range(60)]
