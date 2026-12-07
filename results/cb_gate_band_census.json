@@ -1,0 +1,289 @@
+{
+ "face": "cb_gate_band_census",
+ "evidence_cutoff": "2026-12-07",
+ "panel": {
+  "rows": 814125,
+  "codes": 1066,
+  "head": "2007-07-12",
+  "tail": "2026-12-07",
+  "bars": 4717
+ },
+ "caliber": {
+  "rebal": 20,
+  "phase": 0,
+  "cost_bp": 10.0,
+  "keep": 0.25,
+  "pricing": "close-space, cash earns zero",
+  "panel_has_delisted": true
+ },
+ "grid": {
+  "q": [
+   0.6,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9
+  ],
+  "lookback": [
+   120,
+   250,
+   500
+  ],
+  "n_cells": 18
+ },
+ "baseline": {
+  "label": "ungated_book",
+  "sharpe": 0.8308876074237984,
+  "cagr": 0.08447035733225028,
+  "maxdd": -0.25157293077779863,
+  "mean_exposure": 0.79734566180657
+ },
+ "parent_crosscheck": {
+  "source": "cb_gate_dial.json",
+  "available": true,
+  "parent_ungated_sharpe": 0.7639846764940392,
+  "parent_gate_sharpe": 0.8580897781249609,
+  "this_axis_ungated_sharpe": 0.8308876074237984,
+  "this_axis_gate_sharpe": 0.929916736456693,
+  "delta_ungated": 0.06690293092975919,
+  "delta_gate": 0.07182695833173214,
+  "note": "两次读数不同源：父面 equity 轴来自 lad.decompose，本面是 replay_dial(allow=None, keep=1.0)。两处偏差方向与量级一致，所以本面的格间比较（同一轴内配对）成立，但绝对夏普不可与父面混读。",
+  "readable_as": "SAME_DIRECTION_DIFFERENT_AXIS"
+ },
+ "cells": [
+  {
+   "q": 0.6,
+   "lookback": 120,
+   "sharpe": 0.7910785592478471,
+   "cagr": 0.05291757679853859,
+   "maxdd": -0.16670185292483597,
+   "gated_rebalances": 112,
+   "mean_exposure": 0.49697974339345596,
+   "warm_bars": 120,
+   "sharpe_minus_ungated": -0.03980904817595132
+  },
+  {
+   "q": 0.6,
+   "lookback": 250,
+   "sharpe": 0.7976023172849505,
+   "cagr": 0.05591452901853744,
+   "maxdd": -0.14351344076402117,
+   "gated_rebalances": 95,
+   "mean_exposure": 0.5419097807912219,
+   "warm_bars": 250,
+   "sharpe_minus_ungated": -0.033285290138847956
+  },
+  {
+   "q": 0.6,
+   "lookback": 500,
+   "sharpe": 0.8757719265179149,
+   "cagr": 0.07097217892470975,
+   "maxdd": -0.2231731713393167,
+   "gated_rebalances": 87,
+   "mean_exposure": 0.5780004489942846,
+   "warm_bars": 500,
+   "sharpe_minus_ungated": 0.0448843190941165
+  },
+  {
+   "q": 0.7,
+   "lookback": 120,
+   "sharpe": 0.8052796846769024,
+   "cagr": 0.0693422086653055,
+   "maxdd": -0.22338793785594502,
+   "gated_rebalances": 85,
+   "mean_exposure": 0.5912784265502101,
+   "warm_bars": 120,
+   "sharpe_minus_ungated": -0.02560792274689605
+  },
+  {
+   "q": 0.7,
+   "lookback": 250,
+   "sharpe": 0.8639973577934337,
+   "cagr": 0.06476423668613562,
+   "maxdd": -0.1813326184159253,
+   "gated_rebalances": 82,
+   "mean_exposure": 0.5761266645601749,
+   "warm_bars": 250,
+   "sharpe_minus_ungated": 0.03310975036963526
+  },
+  {
+   "q": 0.7,
+   "lookback": 500,
+   "sharpe": 0.8364260405154885,
+   "cagr": 0.07198038850809985,
+   "maxdd": -0.24620313710136943,
+   "gated_rebalances": 70,
+   "mean_exposure": 0.6270265013370515,
+   "warm_bars": 500,
+   "sharpe_minus_ungated": 0.005538433091690109
+  },
+  {
+   "q": 0.75,
+   "lookback": 120,
+   "sharpe": 0.8532647485921518,
+   "cagr": 0.07549757919655264,
+   "maxdd": -0.22338793785610256,
+   "gated_rebalances": 80,
+   "mean_exposure": 0.6070611734812973,
+   "warm_bars": 120,
+   "sharpe_minus_ungated": 0.02237714116835343
+  },
+  {
+   "q": 0.75,
+   "lookback": 250,
+   "sharpe": 0.8676298757380831,
+   "cagr": 0.06638383424158834,
+   "maxdd": -0.20993904521676154,
+   "gated_rebalances": 73,
+   "mean_exposure": 0.5944895983604277,
+   "warm_bars": 250,
+   "sharpe_minus_ungated": 0.03674226831428473
+  },
+  {
+   "q": 0.75,
+   "lookback": 500,
+   "sharpe": 0.8419632338163039,
+   "cagr": 0.07360569325483524,
+   "maxdd": -0.2462031371013701,
+   "gated_rebalances": 63,
+   "mean_exposure": 0.6426442042152871,
+   "warm_bars": 500,
+   "sharpe_minus_ungated": 0.011075626392505478
+  },
+  {
+   "q": 0.8,
+   "lookback": 120,
+   "sharpe": 0.8347791896021539,
+   "cagr": 0.07673462178873747,
+   "maxdd": -0.2185228542120281,
+   "gated_rebalances": 71,
+   "mean_exposure": 0.6412907584380569,
+   "warm_bars": 120,
+   "sharpe_minus_ungated": 0.0038915821783555016
+  },
+  {
+   "q": 0.8,
+   "lookback": 250,
+   "sharpe": 0.929916736456693,
+   "cagr": 0.08290286045511341,
+   "maxdd": -0.2231731713393159,
+   "gated_rebalances": 64,
+   "mean_exposure": 0.6340994167423061,
+   "warm_bars": 250,
+   "sharpe_minus_ungated": 0.09902912903289462
+  },
+  {
+   "q": 0.8,
+   "lookback": 500,
+   "sharpe": 0.7999771475493963,
+   "cagr": 0.07072097732722593,
+   "maxdd": -0.24620313710136998,
+   "gated_rebalances": 50,
+   "mean_exposure": 0.6736861663982769,
+   "warm_bars": 500,
+   "sharpe_minus_ungated": -0.030910459874402108
+  },
+  {
+   "q": 0.85,
+   "lookback": 120,
+   "sharpe": 0.8097988603889924,
+   "cagr": 0.07610211773615094,
+   "maxdd": -0.2184651136207677,
+   "gated_rebalances": 54,
+   "mean_exposure": 0.677059175711462,
+   "warm_bars": 120,
+   "sharpe_minus_ungated": -0.02108874703480601
+  },
+  {
+   "q": 0.85,
+   "lookback": 250,
+   "sharpe": 0.8549248683742982,
+   "cagr": 0.08059800119124283,
+   "maxdd": -0.22317317133931713,
+   "gated_rebalances": 48,
+   "mean_exposure": 0.6785304851567183,
+   "warm_bars": 250,
+   "sharpe_minus_ungated": 0.02403726095049974
+  },
+  {
+   "q": 0.85,
+   "lookback": 500,
+   "sharpe": 0.8380027943974424,
+   "cagr": 0.07598426222818722,
+   "maxdd": -0.24620313710136998,
+   "gated_rebalances": 46,
+   "mean_exposure": 0.6859509035578759,
+   "warm_bars": 500,
+   "sharpe_minus_ungated": 0.007115186973643994
+  },
+  {
+   "q": 0.9,
+   "lookback": 120,
+   "sharpe": 0.8208032236749975,
+   "cagr": 0.07819917914744523,
+   "maxdd": -0.21846511362076804,
+   "gated_rebalances": 41,
+   "mean_exposure": 0.7055446569350402,
+   "warm_bars": 120,
+   "sharpe_minus_ungated": -0.01008438374880094
+  },
+  {
+   "q": 0.9,
+   "lookback": 250,
+   "sharpe": 0.8572324063178969,
+   "cagr": 0.08200357262490532,
+   "maxdd": -0.22311577434359386,
+   "gated_rebalances": 38,
+   "mean_exposure": 0.7092852630477904,
+   "warm_bars": 250,
+   "sharpe_minus_ungated": 0.026344798894098465
+  },
+  {
+   "q": 0.9,
+   "lookback": 500,
+   "sharpe": 0.841832224537658,
+   "cagr": 0.0819219793313617,
+   "maxdd": -0.24620313710136998,
+   "gated_rebalances": 34,
+   "mean_exposure": 0.7160484223278285,
+   "warm_bars": 500,
+   "sharpe_minus_ungated": 0.010944617113859634
+  }
+ ],
+ "shape": {
+  "n_cells_above_ungated": 12,
+  "n_cells": 18,
+  "grid_sharpe_min": 0.7910785592478471,
+  "grid_sharpe_max": 0.929916736456693,
+  "grid_sharpe_spread": 0.13883817720884595,
+  "spread_within_q_across_lookback": {
+   "120": 0.062186189344304754,
+   "250": 0.13231441917174258,
+   "500": 0.0757947789685186
+  },
+  "spread_within_lookback_across_q": {
+   "0.60": 0.08469336727006782,
+   "0.70": 0.05871767311653131,
+   "0.75": 0.025666641921779254,
+   "0.80": 0.12993958890729673,
+   "0.85": 0.04512600798530575,
+   "0.90": 0.036429182642899405
+  },
+  "parent_cell": {
+   "q": 0.8,
+   "lookback": 250,
+   "sharpe": 0.929916736456693,
+   "cagr": 0.08290286045511341,
+   "maxdd": -0.2231731713393159,
+   "gated_rebalances": 64,
+   "mean_exposure": 0.6340994167423061,
+   "warm_bars": 250,
+   "sharpe_minus_ungated": 0.09902912903289462
+  },
+  "parent_cell_rank_desc": 1
+ },
+ "verdict": "BAND_SIGN_MOST_CELLS_BEAT_UNGATED",
+ "reading_rule": "NOT_A_PARAMETER_RECOMMENDATION",
+ "note": "全网格照印不等于推荐：一格的最高值不得被读成「该用这个参数」（r2289）。任何「中间格/某一段带着更厚的边界」若要变成规则，必须另开预注册。"
+}
