@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2595,
+  "round_no": 2596,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3556,9 +3556,9 @@
   "chain_done": 185,
   "chain_total": 510,
   "ceo_three_lines": {
-    "current": "把「切你出去的那条线和放你回来的那条线该不该是同一条」做成了可判的检验：八条死区带全印，没有一条能多赚，但每条都把回撤压浅、把成本省下三成。",
-    "last_artifact": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\research\\\\CB-GATE-HYSTERESIS.md（2026-12-08 06:2x·8 格·check CHECK_OK·硬腿 0.000e+00）",
-    "next_milestone": "回答「更浅的回撤值不值那 0.5-2.2pp 年化」这个资金问题（≤48h），并把链从 185/510 继续推到收口"
+    "current": "把「更浅的那个坑值不值 0.5-2.2pp 年化」从网格题改成了资金题：允许减仓就没有任何一道地板会选细带，不许减仓时那条带的价值正好是 1.32pp 宽的一扇窗。",
+    "last_artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\CB-GATE-FLOOR-FUNDING.md（2026-12-08 06:5x·8 格×26 地板×3 缓冲·check CHECK_OK）",
+    "next_milestone": "把「多活 3.2 年」这件事接进真金面（账户是否真在 21%-22% 地板区间运行·≤48h），并把链从 185/510 继续推"
   },
   "s6_note_r2586": "the dead session's 4-leg slice already closed at 23:44 (chain_done, nonzero=[]); this round re-ran the verification legs instead (dualrun / compute_audit / py_watermark / update_daily / attrition) and paid the five smoke reds face by face. Full 510-leg chain NOT run this round.",
   "r2586": {
@@ -3616,5 +3616,17 @@
     "s6": "detached chain slice started (pythonw pid 33460, round 2585, budget 2400s, max-legs 40): 173 -> 185/510 within this round, still IN_FLIGHT, resident_red=1 (lane_source_truth rc3 = bm-a lane, read-only here)",
     "s7": "Bigmoney-IterationLoop idempotent no-op (bm-c pin=0, first fire 06:20); LoopWatchdog re-registered rc0 with S4U flip refused (access denied, LogonType regression face known); pre-commit and pre-push claws byte-equal after CR normalisation; attrition guard CLEAN (4 ledgers, 3 historical shrink rows healed)",
     "next": "(a) the band is a risk instrument, not a return one: ask separately whether a shallower floor is worth -0.5 to -2.2pp of cagr under the account floor (that is a funding question, not a grid one); (b) chain legs 186+ resume from journal (detached slice already in flight); (c) lane_source_truth red stays with bm-a (moneyflow SOURCE_DOWN, this machine read-only)"
+  },
+  "r2596": {
+    "watermark": "green (watermark_red red=false, lane=healthy)",
+    "smoke_inherited": "results/_smoke_r2595.out.txt finished 2026-12-08T06:08:19: 877 legs, 874 pass, 3 fail -- all three healed in r2595 by their own writers; adopted per r2412, no second smoke started",
+    "product": "scripts/cb_gate_floor_funding.py + results/cb_gate_floor_funding.json + research/CB-GATE-FLOOR-FUNDING.md + qa/cb-gate-floor-funding-r2596.md: the r2595 leftover answered as a funding question instead of a grid one. ARM A (you may resize): SIZING_NEVER_PREFERS_THE_BAND -- 26 floors x 3 buffers x 8 cells, zero band wins, because shrinking the empty band by 5.9% buys back the whole hole. ARM B (no sizing discretion): KILL_WINDOW_IS_1.32PP_WIDE, floors [20.99, 22.32]; at a 20% floor the empty band dies 2017-12-04 and every band dies 2021-02-05 (+3.2 years); at 22% the empty band dies 2018-10-16 and no band ever dies across 19.4 years. Price of that insurance = 0.53pp/yr (refill 0.70). Sharpe is scale invariant (max dev 0.0e+00) and therefore cannot answer this question at all.",
+    "verify": "selftest 15/15 PASS; run rc0 (8 cells replayed on the same replay_hyst, panel tail 2026-12-07); check CHECK OK -- both verdicts and the window width re-derive from the stored 624 arm-A rows and the survival table; hard leg: arm B's empty-band maxdd equals cb_gate_hysteresis (-22.317%); negative controls live in selftest L6/L7 (0.02pp edge refused, 1pp edge counted) and L9/L10 (equal holes = no window, touching the floor counts as a death)",
+    "self_caught": "(1) arm_a.detail held only winners so check() KeyError'd on refill_q -> store the full 624 rows and make detail a derivation; (2) selftest L2 was written as an always-true expression (abs(x is None) is not None) -> rewritten to assert the synthetic hole's depth; (3) L8 used 'A if cond else False' as an assertion; (4) two dead 'pass' branches in check() replaced by a rows/detail cardinality assertion",
+    "contention": "rc3 CONTENTION (peer pid 8656 interactive, 1243min old, 2 writes inside the 1.5min overlap) -> new-file faces only: script/result/card/qa are all new; no shared science face touched; S6 chain legs NOT run (chain still 185/510)",
+    "orphans": "orphans=1 (pid 18844 pythonw Tools/fleet/art_line.py, parent dead, CPU stalled; not this company, probe read-only, not killed)",
+    "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept",
+    "s7": "Bigmoney-IterationLoop idempotent no-op (bm-c pin=0); LoopWatchdog re-registered (S4U flip refused, known); pre-commit / pre-push claws reinstalled from Tools/git-hooks; attrition guard CLEAN",
+    "next": "(a) the band is now priced as insurance: the only open question left is whether the account actually runs anything in the 21-22% floor band -- that is a capital question, not a grid one; (b) chain legs 186+ resume from the journal once contention clears; (c) run compute_audit / pool_dualrun / attrition on a clean window (skipped this round for contention)"
   }
 }
