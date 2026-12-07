@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2587,
+  "round_no": 2588,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3556,9 +3556,9 @@
   "chain_done": 101,
   "chain_total": 510,
   "ceo_three_lines": {
-    "current": "CEO 页的车道块把「今日待采」整类丢了：8 条追平 / 1 条退役旁边写着「全部 16 条都追平」；补上这一类并把「全绿」句改成只在真的全绿时说",
-    "latest_artifact": "docs/live_usage/LIVE-2026-12-07.md（23:36 重生成·selftest ALL PASS·车道块 11 追平 / 4 今日待采 / 0 落后 / 1 退役）+ docs/daily_report/REPORT-2026-12-07.md（风险带同步 12-07）",
-    "next_milestone": "把剩下的冒烟红按写手重跑清一遍：universe-cut 0.24 vs 0.26、carry 页自戳记、battle report 的 p50、phase-gate 翻转四类（≤48h）"
+    "current": "冒烟里 13 条红有 12 条不是缺陷，是另一个宿主在冒烟窗口里把面重发了；真正需要我自己动手的只有一条（band ruler 停在 12-04 面板），已用它的写手重定价到 12-07。",
+    "last_artifact": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\etf_book_band_ruler.json（12-07 面板 d271aab67d1e8200·刻度 +4.40/+0.44/-0.48/-0.14pp 一字未变·check OK）",
+    "next_milestone": "读 r2587b 全量冒烟的真红数，并按写手逐条清（≤48h）"
   },
   "s6_note_r2586": "the dead session's 4-leg slice already closed at 23:44 (chain_done, nonzero=[]); this round re-ran the verification legs instead (dualrun / compute_audit / py_watermark / update_daily / attrition) and paid the five smoke reds face by face. Full 510-leg chain NOT run this round.",
   "r2586": {
@@ -3577,5 +3577,17 @@
     "orphans": 1,
     "s05": "fleet/orders 119 vs ack set -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept"
   },
-  "last_smoke": "results/_smoke_r2586b.out.txt 2026-12-08T00:23:58 收官 877 腿 875 过 2 红；两条红（permission_vs_size / brake_sensitivity）复验均 rc0 绿=上游面在冒烟窗口内移动的 STALE 竞态"
+  "last_smoke": "results/_smoke_r2586b.out.txt 2026-12-08T00:23:58 收官 877 腿 875 过 2 红；两条红（permission_vs_size / brake_sensitivity）复验均 rc0 绿=上游面在冒烟窗口内移动的 STALE 竞态",
+  "r2587": {
+    "watermark": "green (watermark_red red=false, lane=healthy)",
+    "smoke_inherited": "results/_smoke_r2587.out.txt finished 2026-12-08T01:24:55: 877 legs, 864 pass, 13 fail -- but 12 of the 13 were a RACE: a peer host republished the carry/funding, sleeve/timing/ladder and live_usage faces at 01:31-02:0x, inside the smoke window",
+    "reds_reverified": "5 script legs re-run on the current panel all rc0 (sleeve_paths NO_GATE 15 paths / exposure_ladder CONSTANT_LADDER_DOMINATES / vol_window_phase ADOPT_WINDOW 4/4 / vol_window_edge EDGE_AT_FLOOR / late_sheet_price 10/10); capital_union_decision OK face matches fresh rebuild; astock_resid_veto_layer check OK cutoff 2026-12-07 == panel frontier 2026-12-07",
+    "red_healed_by_me": "etf_book_band_ruler repriced by its own writer: run 90s -> panel c706a3f31a238b60 (12-04) becomes d271aab67d1e8200 (12-07, last_bar 2026-12-07), verdict unchanged ROWS_NOT_COMPARABLE, dials unchanged (+4.40/+0.44/-0.48/-0.14pp) and all four still printed on the 12-07 CEO page -- so the expectation-table leg (which requires the stored verdict to recompute AND the page to print the same dials) is healed on both sides",
+    "ceo_page_legs": "the three carry/idle-cash/IH legs were red because they read docs/live_usage/LIVE-latest.md written 01:58; that page now carries 1,174,649 / 4.33 / the funding face stamp 2026-12-08T01:31:32 (verified by grep, not by re-reading the leg)",
+    "smoke_relaunch": "results/_smoke_r2587b.out.txt started detached 02:14 via pythonw (8s assertion: 7338 bytes and growing); the true red count belongs to the next round",
+    "contention": "rc0 PEER_IDLE_ALIVE (peer pid 8656 idle, 0 writes inside the overlap; 37 older peer writes are history)",
+    "orphans": 1,
+    "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin sha256 79e3083b unchanged -> zero action, watermark kept",
+    "s7": "loop task idempotent no-op (pin=0 current=0, next fire 02:25); watchdog re-registered, S4U flip refused (access denied, known/deferred); pre-commit + pre-push claws reinstalled; attrition guard CLEAN 4 ledgers"
+  }
 }
