@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-07",
  "beta_target": 0.2,
- "generated": "2026-12-07T23:11:19+08:00",
+ "generated": "2026-12-08T02:42:39+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -269,7 +269,7 @@
   "stale_picks": 0,
   "stale_share": 0.0,
   "worst_stale_gap_days": 0,
-  "symbols_with_value_on_last_bar": 1541,
+  "symbols_with_value_on_last_bar": 1542,
   "symbols_total": 1547,
   "decisions_with_too_few_picks": 0
  },
@@ -512,10 +512,10 @@
    "spread_vs_tail_cny": -1365.0,
    "spread_vs_window_cny": -5514.0,
    "book_rate": {
-    "pct": 1.767,
-    "annual_cny": 10051.0,
+    "pct": 1.7661,
+    "annual_cny": 10046.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-07T23:00:46",
+    "asof": "2026-12-08T01:31:32",
     "book_cagr_without_pct": 11.32,
     "book_cagr_with_pct": 11.91,
     "basis": "as_coded",
@@ -528,8 +528,8 @@
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
     "declared_gap_pp": -2.26,
-    "gap_vs_spot_bp": -66.2,
-    "gap_vs_spot_cny": -3766.0,
+    "gap_vs_spot_bp": -66.11,
+    "gap_vs_spot_cny": -3761.0,
     "per_year_net_pct": {
      "2020": 2.335,
      "2021": 2.143,
@@ -551,7 +551,7 @@
   },
   "forward": {
    "verdict": "TWO_RATES",
-   "sentence": "从 2026-12-07（2026-12-04 之后的第一个交易日）到 2026-12-09（下一张单）共 **2 个日历天**：同一笔 ¥568,838 若利率停在 2026-12-04 的报价 1.10%，这段窗口**毛收** ¥34；这笔钱在这段窗口要逐交易日滚 **2 次**，每次佣金 0.1bp（≈ ¥6），共 **¥11**，所以按这个报价**入账 ¥23**（这段窗口年化 0.74%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥55，与**入账**数差 **102.70bp / ¥32**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 66.20bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
+   "sentence": "从 2026-12-07（2026-12-04 之后的第一个交易日）到 2026-12-09（下一张单）共 **2 个日历天**：同一笔 ¥568,838 若利率停在 2026-12-04 的报价 1.10%，这段窗口**毛收** ¥34；这笔钱在这段窗口要逐交易日滚 **2 次**，每次佣金 0.1bp（≈ ¥6），共 **¥11**，所以按这个报价**入账 ¥23**（这段窗口年化 0.74%，比报价低的那截就是这条路的手续费）；若按整段窗口扣佣金的净滚 1.77% 付是 ¥55，与**入账**数差 **102.61bp / ¥32**——佣金两边都已扣过，这个差是纯利率差（不扣佣金的毛口径是 66.11bp，那个数里混进了手续费，不能拿来当利率差用）。两个数都假设利率不动——1.77% 是已经走过的那段窗口的净滚，不是下一段的隔夜报价，它只说明过去付过多少，不承诺这一段。",
    "start_session": "2026-12-07",
    "end_session": "2026-12-09",
    "calendar_days": 2,
@@ -571,10 +571,10 @@
    "fee_cny": 11.0,
    "fee_src": "scripts/etf_book_cash_ladder.py FEE_BP (one source for every rung)",
    "gap_cny": 32.0,
-   "gap_bp": 102.7,
-   "gap_bp_gross": 66.2,
+   "gap_bp": 102.61,
+   "gap_bp_gross": 66.11,
    "book": {
-    "pct": 1.767,
+    "pct": 1.7661,
     "cny": 55.0,
     "source": "etf_book_idle_cash.json"
    }
@@ -588,7 +588,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-07 23:11:19",
+   "at": "2026-12-08 02:42:39",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -1533,7 +1533,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-07T23:11:19",
+  "generated": "2026-12-08T02:42:39",
   "evidence_cutoff": "2026-12-07",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1680,7 +1680,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-07T23:11:19",
+  "generated": "2026-12-08T02:42:39",
   "evidence_cutoff": "2026-12-07",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -1807,13 +1807,13 @@
     "symbol": "159655",
     "class": "crossborder",
     "amount_cny": 86141.0,
-    "premium_pct": 6.572927,
-    "premium_cny": 5661.99,
+    "premium_pct": 8.584423,
+    "premium_cny": 7394.71,
     "leg_score": 0.464461,
     "verdict": "STRETCHED_ON_UNPROVEN_NAV",
     "annual_ruler": "SWAP",
     "rulers_disagree": false,
-    "note": "nothing on the evidence face places this leg's denominator on this session -- so the 5662 CNY premium and the 3% convergence below are arithmetic on an unproven denominator, and this face does not swap on them",
+    "note": "the board carries no NAV for this session at all, so no denominator exists to price the premium against -- so the 7395 CNY premium and the 3% convergence below are arithmetic on an unproven denominator, and this face does not swap on them",
     "roads": [
      {
       "road": "A_buy_as_printed",
@@ -1826,33 +1826,33 @@
       "breakeven_convergence_p": null,
       "floor_convergence_p": null,
       "twin": null,
-      "note": "baseline: pay 5662 CNY of premium once, substitute nothing, so there is neither a saving nor a give-up to compare"
+      "note": "baseline: pay 7395 CNY of premium once, substitute nothing, so there is neither a saving nor a give-up to compare"
      },
      {
       "road": "B_same_market_twin",
       "label": "B 换同市场孪生",
-      "saving_cny_once": 3689.85,
+      "saving_cny_once": 4030.91,
       "giveup_cny_per_window": 113.65,
       "giveup_pp_per_year": 1.6623,
-      "breakeven_tenure_windows": 32.468,
-      "breakeven_tenure_years": 2.5768,
-      "breakeven_convergence_p": 0.0308,
+      "breakeven_tenure_windows": 35.469,
+      "breakeven_tenure_years": 2.815,
+      "breakeven_convergence_p": 0.028194,
       "floor_convergence_p": 0.5,
       "twin": "159502",
-      "note": "the swap pays for itself if the premium gap closes by more than 3.1% before exit; it takes 32.5 windows of give-up to eat the whole saving"
+      "note": "the swap pays for itself if the premium gap closes by more than 2.8% before exit; it takes 35.5 windows of give-up to eat the whole saving"
      },
      {
       "road": "C_drop_to_cash",
       "label": "C 落现金腿",
-      "saving_cny_once": 5661.99,
+      "saving_cny_once": 7394.71,
       "giveup_cny_per_window": 308.66,
       "giveup_pp_per_year": null,
-      "breakeven_tenure_windows": 18.344,
-      "breakeven_tenure_years": 1.4559,
-      "breakeven_convergence_p": 0.054514,
+      "breakeven_tenure_windows": 23.958,
+      "breakeven_tenure_years": 1.9014,
+      "breakeven_convergence_p": 0.041741,
       "floor_convergence_p": 0.5,
       "twin": null,
-      "note": "the swap pays for itself if the premium gap closes by more than 5.5% before exit; it takes 18.3 windows of give-up to eat the whole saving"
+      "note": "the swap pays for itself if the premium gap closes by more than 4.2% before exit; it takes 24.0 windows of give-up to eat the whole saving"
      }
     ]
    }
@@ -1904,15 +1904,15 @@
    "vol": 0.089
   },
   "width_effect": {
-   "beta": {
-    "ticket_width_cagr": 0.104,
-    "card_width_cagr": 0.0935,
-    "pp": -1.05
-   },
    "vol": {
     "ticket_width_cagr": 0.108,
     "card_width_cagr": 0.1174,
     "pp": 0.94
+   },
+   "beta": {
+    "ticket_width_cagr": 0.104,
+    "card_width_cagr": 0.0935,
+    "pp": -1.05
    }
   },
   "rules_differ": true,
@@ -2028,7 +2028,7 @@
   "sentence": "本面的数字算在**已修复**的面板上：**165 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 156 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1547 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
   "neutralised": true,
   "panel_digest": {
-   "digest": "c706a3f31a238b60",
+   "digest": "d271aab67d1e8200",
    "dates": 5296,
    "columns": 1657,
    "first": "2005-02-23",
