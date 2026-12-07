@@ -161,6 +161,17 @@ def today_legs(face, table, snapshot):
         flagged_pub = bool(leg.get("stretched"))
         flagged_cal = (prem_pct is not None and line is not None
                        and float(prem_pct) > float(line))
+        # r2571: 1 pp of premium on this leg is worth amount/100 CNY by construction
+        # (premium_cny = premium_pct/100 * amount), so the excess arithmetic never divides
+        # by a premium that sits near zero.  The excess above a line is the part of the
+        # premium the two rulers actually argue about: the part under both lines is paid
+        # whichever ruler you believe.
+        amt = leg.get("amount_cny")
+        cny_per_pp = round(float(amt) / 100.0, 6) if amt else None
+        excess_pub = (max(0.0, float(prem_pct) - PUBLISHED_LINE_PP)
+                      if prem_pct is not None else None)
+        excess_cls = (max(0.0, float(prem_pct) - float(line))
+                      if (prem_pct is not None and line is not None) else None)
         rows.append({
             "symbol": sym,
             "class": cls,
@@ -172,9 +183,60 @@ def today_legs(face, table, snapshot):
             "agreement": ("AGREE" if (line is not None and flagged_pub == flagged_cal)
                           else "RULERS_DISAGREE" if line is not None else "UNCALIBRATED"),
             "premium_cny": leg.get("premium_cny"),
+            "amount_cny": amt,
+            "cny_per_pp": cny_per_pp,
+            "excess_over_published_pp": (round(excess_pub, 4) if excess_pub is not None else None),
+            "excess_over_class_pp": (round(excess_cls, 4) if excess_cls is not None else None),
+            "excess_cny_published": (round(excess_pub * cny_per_pp, 2)
+                                     if (excess_pub is not None and cny_per_pp) else None),
+            "excess_cny_class": (round(excess_cls * cny_per_pp, 2)
+                                 if (excess_cls is not None and cny_per_pp) else None),
             "published_verdict": leg.get("verdict"),
         })
     return rows
+
+
+def ruler_bill(legs):
+    """What each ruler says the ticket's premium bill is, in CNY.
+
+    The published absolute line calls a leg stretched above 3.0 pp; the class line calls it
+    stretched above its own class p95.  Only the part above the line belongs to the ruling --
+    so the bill is summed over `max(0, premium - line)`, never over the whole premium, and a
+    leg whose class has no line is listed rather than quietly counted as zero.
+    """
+    paid = 0.0
+    above_pub = 0.0
+    above_cls = 0.0
+    uncalibrated = []
+    for r in legs:
+        if r["premium_cny"] is not None:
+            paid += float(r["premium_cny"])
+        if r["excess_cny_published"] is not None:
+            above_pub += float(r["excess_cny_published"])
+        if r["excess_cny_class"] is not None:
+            above_cls += float(r["excess_cny_class"])
+        elif r["premium_pp"] is not None:
+            uncalibrated.append(r["symbol"])
+    if not legs:
+        word = "NO_TICKET"
+    elif uncalibrated:
+        word = "CLASS_BILL_PARTIAL_UNMEASURED"
+    elif above_pub > 0 and above_cls == 0:
+        word = "CLASS_RULER_RETIRES_THE_WHOLE_BILL"
+    elif abs(above_pub - above_cls) < 0.01:
+        word = "BOTH_RULERS_BILL_THE_SAME"
+    else:
+        word = "CLASS_RULER_KEEPS_PART_OF_THE_BILL"
+    return word, {
+        "cny_paid_total": round(paid, 2),
+        "cny_above_published_line": round(above_pub, 2),
+        "cny_above_class_line": round(above_cls, 2),
+        "cny_the_rulers_argue_about": round(above_pub - above_cls, 2),
+        "legs_with_no_class_line": uncalibrated,
+        "how_to_read": ("cny_paid_total is what the ticket pays in premium; the bill a ruler "
+                        "owns is only the part above its own line. The difference between the "
+                        "two bills is the money the calibration moves -- not the whole premium."),
+    }
 
 
 def today_verdict(legs):
@@ -188,6 +250,9 @@ def today_verdict(legs):
         "disagreeing_legs": len(dis),
         "disagreeing_symbols": [r["symbol"] for r in dis],
         "cny_argued_by_the_disagreement": round(money, 2),
+        "cny_argued_note": ("this is the WHOLE premium on the cleared leg, a sizing figure; "
+                            "the money the ruling owns is its excess over the line -- see "
+                            "ruler_bill.cny_the_rulers_argue_about"),
         "how_to_read": ("the published absolute line flags this leg and the leg's own class "
                         "line does not: the branch was triggered by a level that is ordinary "
                         "for its class, not by a mispricing this face can prove"),
@@ -248,6 +313,7 @@ def build():
     tword, tdetail = today_verdict(legs) if legs else ("NO_TICKET", {})
     flagged = [r for r in legs if r["flagged_published"]]
     own = [own_history_reading(r["symbol"]) for r in flagged]
+    bword, bdetail = ruler_bill(legs)
     payload = {
         "face": "etf_book_premium_line_class",
         "evidence_cutoff": str(df["date"].max()),
@@ -279,6 +345,8 @@ def build():
         },
         "today_verdict": tword,
         "today_detail": tdetail,
+        "ruler_bill_verdict": bword,
+        "ruler_bill": bdetail,
         "flagged_leg_own_history": own,
         "honest": [
             "the panel is 48 funds, not the 1,545-name pricing universe: a class line is a "
@@ -332,6 +400,14 @@ def check(out_path=OUT_JSON):
     if pub.get("today_verdict") != now.get("today_verdict"):
         problems.append("today verdict %s -> %s" % (pub.get("today_verdict"),
                                                     now.get("today_verdict")))
+    if pub.get("ruler_bill_verdict") != now.get("ruler_bill_verdict"):
+        problems.append("ruler bill verdict %s -> %s" % (pub.get("ruler_bill_verdict"),
+                                                         now.get("ruler_bill_verdict")))
+    if (pub.get("ruler_bill") or {}).get("cny_above_class_line") != \
+            (now.get("ruler_bill") or {}).get("cny_above_class_line"):
+        problems.append("class bill %s -> %s"
+                        % ((pub.get("ruler_bill") or {}).get("cny_above_class_line"),
+                           (now.get("ruler_bill") or {}).get("cny_above_class_line")))
     for cls, row in now["classes"].items():
         was = (pub.get("classes") or {}).get(cls) or {}
         if was.get("p95_pp") != row["p95_pp"]:
@@ -444,6 +520,46 @@ def selftest():
     # L10 a symbol with no NAV history is named, and the price panel is not built for it
     chk(own_history_reading("000000")["state"] == "NO_NAV_HISTORY",
         "no nav file -> NO_NAV_HISTORY, no panel build")
+
+    # L11 the bill a ruler owns is the excess above ITS line, never the whole premium
+    # (r2571: 159655 pays 6,210.21 CNY in premium, of which 3,625.03 sits above 3.0 pp --
+    #  the whole premium is a sizing figure, the excess is what the ruling changes)
+    rowsb = today_legs({"legs": [{"symbol": "ZZZ", "class": "cx", "premium_pct": 7.2,
+                                  "premium_cny": 6210.0, "amount_cny": 86250.0,
+                                  "stretched": True}]},
+                       {"cx": {"state": "CALIBRATED", "line_pp": 7.6}}, None)
+    rb = rowsb[0]
+    chk(abs(rb["cny_per_pp"] - 862.5) < 1e-6, "1 pp of premium must be amount/100: %s"
+        % rb["cny_per_pp"])
+    chk(abs(rb["excess_cny_published"] - 3622.5) < 0.02,
+        "the published bill must be the excess above 3.0pp: %s" % rb["excess_cny_published"])
+    chk(rb["excess_cny_class"] == 0.0, "a premium under its class line owns no class bill")
+    chk(rb["excess_cny_published"] < abs(rb["premium_cny"]),
+        "the excess can never be mistaken for the whole premium")
+
+    # L12 the two bills are printed apart and their difference is the money moved
+    wb, db = ruler_bill(rowsb)
+    chk(wb == "CLASS_RULER_RETIRES_THE_WHOLE_BILL", "bill word: %s" % wb)
+    chk(abs(db["cny_the_rulers_argue_about"] - 3622.5) < 0.02,
+        "difference of the two bills: %s" % db["cny_the_rulers_argue_about"])
+
+    # L13 a leg whose class has no line is NAMED, never counted as a zero bill
+    rowsu = today_legs({"legs": [{"symbol": "UUU", "class": "misc", "premium_pct": 9.0,
+                                  "premium_cny": 900.0, "amount_cny": 10000.0,
+                                  "stretched": True}]}, {}, None)
+    wu, du = ruler_bill(rowsu)
+    chk(wu == "CLASS_BILL_PARTIAL_UNMEASURED" and du["legs_with_no_class_line"] == ["UUU"],
+        "an uncalibrated class must block the whole-bill claim: %s %s" % (wu, du))
+
+    # L14 a premium under both lines bills nothing on either ruler -> one bill (zero), no money
+    rowss = today_legs({"legs": [{"symbol": "SSS", "class": "eq", "premium_pct": 2.0,
+                                  "premium_cny": 200.0, "amount_cny": 10000.0,
+                                  "stretched": False}]},
+                       {"eq": {"state": "CALIBRATED", "line_pp": 3.5}}, None)
+    ws, ds = ruler_bill(rowss)
+    chk(ws == "BOTH_RULERS_BILL_THE_SAME" and ds["cny_above_published_line"] == 0.0
+        and ds["cny_above_class_line"] == 0.0,
+        "2.0pp under both 3.0 and 3.5 bills nothing twice: %s %s" % (ws, ds))
 
     print("selftest %d/%d PASS" % (legs, legs))
     return 0
