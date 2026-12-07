@@ -1,0 +1,153 @@
+{
+ "face": "etf_book_year_gate_length_policy",
+ "evidence_cutoff": "2026-12-04",
+ "question": "r2578 showed the year gate's answer moves with sample length; this face asks whether any defensible length policy admits these books",
+ "rule": {
+  "policies": {
+   "S1_SINGLE_LONGEST": "one cell: earliest entry, longest horizon (today's single-cell quote)",
+   "S2_GRID_H4_MAJORITY": "uniform-length cells (h=4), strictly more than half must admit",
+   "S3_GRID_ALL_MAJORITY": "all cells, strictly more than half must admit"
+  },
+  "line": "strictly more than half; fixed before the admit counts were read",
+  "admit_word": "only ADMIT counts toward the majority; CONDITIONAL is printed beside it and never folded into the share",
+  "states": {
+   "ALL_POLICIES_ADMIT": "S1, S2, S3 all admit",
+   "ALL_POLICIES_REFUSE": "S1, S2, S3 all refuse",
+   "SINGLE_ONLY_ADMITS": "S1 admits, S2 and S3 refuse",
+   "SINGLE_ONLY_NOT_REFUSED": "S1 reads CONDITIONAL, S2 and S3 refuse",
+   "POLICY_SPLIT": "any other combination",
+   "NOT_EVALUABLE": "no cell for this book; never a pass"
+  },
+  "gate": "candidate_year_gate.year_checks + verdict, imported; every cell verdict re-derived from its own stored yearly returns",
+  "independence": "cells share one panel and are cut at different dates; the admit share is a robustness count, not a probability"
+ },
+ "inputs": {
+  "grid": "results/etf_book_phase_gate_horizon_grid.json",
+  "grid_asof": "2026-12-07T15:58:02+08:00"
+ },
+ "capacity_cny_1day_5pct": 36717241.0,
+ "books": [
+  {
+   "book": "nobond_vt08_adopted",
+   "vol_target": 0.08,
+   "policy": {
+    "S1_SINGLE_LONGEST": "CONDITIONAL",
+    "S2_GRID_H4_MAJORITY": "REFUSE",
+    "S3_GRID_ALL_MAJORITY": "REFUSE"
+   },
+   "state": "SINGLE_ONLY_NOT_REFUSED",
+   "admit_share": {
+    "h4": 0.1905,
+    "all": 0.2222
+   },
+   "s1_cell": {
+    "entry": "2020-01-01",
+    "horizon_years": 6
+   },
+   "admit_by_horizon": {
+    "4": {
+     "cells": 42,
+     "admit": 8
+    },
+    "5": {
+     "cells": 30,
+     "admit": 10
+    },
+    "6": {
+     "cells": 18,
+     "admit": 2
+    }
+   },
+   "cells": 90,
+   "by_verdict": {
+    "ADMIT": 20,
+    "CONDITIONAL": 70
+   }
+  },
+  {
+   "book": "nobond_base",
+   "vol_target": null,
+   "policy": {
+    "S1_SINGLE_LONGEST": "CONDITIONAL",
+    "S2_GRID_H4_MAJORITY": "REFUSE",
+    "S3_GRID_ALL_MAJORITY": "REFUSE"
+   },
+   "state": "SINGLE_ONLY_NOT_REFUSED",
+   "admit_share": {
+    "h4": 0.0476,
+    "all": 0.1333
+   },
+   "s1_cell": {
+    "entry": "2020-01-01",
+    "horizon_years": 6
+   },
+   "admit_by_horizon": {
+    "4": {
+     "cells": 42,
+     "admit": 2
+    },
+    "5": {
+     "cells": 30,
+     "admit": 9
+    },
+    "6": {
+     "cells": 18,
+     "admit": 1
+    }
+   },
+   "cells": 90,
+   "by_verdict": {
+    "CONDITIONAL": 75,
+    "ADMIT": 12,
+    "REFUSE": 3
+   }
+  },
+  {
+   "book": "nobond_vt08_floor_050",
+   "vol_target": 0.08,
+   "policy": {
+    "S1_SINGLE_LONGEST": "ADMIT",
+    "S2_GRID_H4_MAJORITY": "REFUSE",
+    "S3_GRID_ALL_MAJORITY": "REFUSE"
+   },
+   "state": "SINGLE_ONLY_ADMITS",
+   "admit_share": {
+    "h4": 0.119,
+    "all": 0.2556
+   },
+   "s1_cell": {
+    "entry": "2020-01-01",
+    "horizon_years": 6
+   },
+   "admit_by_horizon": {
+    "4": {
+     "cells": 42,
+     "admit": 5
+    },
+    "5": {
+     "cells": 30,
+     "admit": 10
+    },
+    "6": {
+     "cells": 18,
+     "admit": 8
+    }
+   },
+   "cells": 90,
+   "by_verdict": {
+    "ADMIT": 23,
+    "CONDITIONAL": 67
+   }
+  }
+ ],
+ "n_books": 3,
+ "states": [
+  "SINGLE_ONLY_ADMITS",
+  "SINGLE_ONLY_NOT_REFUSED"
+ ],
+ "line_headroom": {
+  "max_admit_share_h4": 0.1905,
+  "max_admit_share_all": 0.2556,
+  "note": "the strongest book admits in the lowest share of cells, so no line above max_admit_share_all would change any verdict -- printed so the reader can see how far the 50% line would have to move"
+ }
+}
