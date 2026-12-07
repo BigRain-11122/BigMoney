@@ -27,9 +27,13 @@ Semantics (update_futures family):
   mismatch -> that symbol's local file NOT touched, counted, final exit 3
 - completeness guard: a row dated today only persists after 15:30 local
   (intraday live partial values must not enter the panel)
-- throttle 2.5s/request; fuse = 5 consecutive fetch failures -> stop with
-  checkpoint preserved (exit 2, complete=false); gate relaunches after the
-  30-min spawn throttle, resuming from checkpoint
+- throttle 2.5s/request; the stop rule is evidence-based (r2594, see
+  fuse_verdict): a run that has already read rows from this source keeps
+  going through refusal streaks, and only a run with zero successes in
+  PROBE_MIN_ATTEMPTS attempts -- or FUSE_LIMIT_RUNNING refusals in a row
+  *after* a success -- stops with checkpoint preserved (exit 2,
+  complete=false); gate relaunches after the 30-min spawn throttle,
+  resuming from checkpoint
 - a symbol failing >= 3 cumulative refreshes is quarantined (honest, so the
   universe can complete without lying about permanently dead endpoints)
 - lane ownership guard (R31 watchdog precedent): the auto-gate only acts on
@@ -84,6 +88,10 @@ _ACTIVE_TAKEOVER = None    # set by gate() when a declared stale takeover passed
 SLEEP_S = 2.5                # EM citizenship throttle (daykline lane)
 FUSE_LIMIT = 5               # consecutive fetch failures (any kind) -> stop
 CONN_STOP = 3                # consecutive connection-level failures -> source-block stop
+PROBE_MIN_ATTEMPTS = 30      # r2594: requests the run must make before it may
+#   call a source closed on zero successes (r2575 measured p~0.20 served)
+FUSE_LIMIT_RUNNING = 60      # r2594: refusals in a row allowed *after* this
+#   run has already read rows from the source (150s of pure refusal at 2.5s)
 CONN_MARKERS = ("ConnectionError", "Timeout", "RemoteDisconnected",
                 "ChunkedEncodingError", "ProtocolError", "MaxRetryError")
 QUARANTINE_AT = 3            # cumulative refresh failures -> skip forever
@@ -481,6 +489,35 @@ def _is_conn_error(ename, emsg=""):
     return any(m in ename or m in str(emsg)[:200] for m in CONN_MARKERS)
 
 
+def fuse_verdict(consec_fail, consec_conn, run_attempts, run_ok):
+    """Should this run stop, and under which name? (r2594)
+
+    The old rule was `CONN_STOP = 3 consecutive connection failures`, and
+    r2575 measured this endpoint serving roughly one request in five
+    (refusals come back in 0.1-0.3s, successes come back full). Three
+    refusals in a row happen ~51% of the time against a source that is
+    working, so the collector declared a flaky-but-open source closed after
+    about four requests -- and the panel has been parked on its 2026-11-20
+    tail ever since while the caller honestly printed SOURCE_DOWN.
+
+    A run that has already read rows from this source holds proof the
+    source is open, so refusal streaks are noise, not an outage. Only two
+    states may stop a run:
+      * zero successes in PROBE_MIN_ATTEMPTS attempts (no evidence it works)
+      * FUSE_LIMIT_RUNNING refusals in a row after a success (it closed
+        mid-run -- 150s of pure refusal at the 2.5s pace)
+    Returns None (keep going) / "conn" / "fuse" so the caller can keep
+    printing the same two verdict names it printed before.
+    """
+    if run_ok == 0:
+        if run_attempts < PROBE_MIN_ATTEMPTS:
+            return None
+        return "conn" if consec_conn >= consec_fail else "fuse"
+    if consec_fail >= FUSE_LIMIT_RUNNING:
+        return "conn" if consec_conn >= consec_fail else "fuse"
+    return None
+
+
 def fetch_one(code, market):
     """Rolling-120d daily rows for one stock, direct urllib (akshare-free).
 
@@ -693,6 +730,8 @@ def refresh(limit=None, repull=False):
         write_status(st)
 
         consec_fail, consec_conn, appended_total = 0, 0, 0
+        run_attempts, run_ok = 0, 0   # r2594: this run's own evidence
+        stop_verdict = None
         failures, mismatches = [], []
         conn_stopped = False
         failures_tb_logged = False  # r973: one full traceback per run (19-day
@@ -708,6 +747,7 @@ def refresh(limit=None, repull=False):
                 save_progress(prog)
                 continue
             try:
+                run_attempts += 1
                 rows = fetch_one(code, mkt)
                 rows, dropped_today = completeness_filter(rows)
                 err = validate_rows(rows)
@@ -729,21 +769,19 @@ def refresh(limit=None, repull=False):
                 prog["attempts"].pop(code, None)
                 consec_fail = 0
                 consec_conn = 0
+                run_ok += 1
             except Exception as e:
                 ename, emsg = type(e).__name__, str(e)
                 is_conn = _is_conn_error(ename, emsg)
                 if is_conn:
                     # source-level block (per-IP, fluctuating -- r40/r46 precedent):
-                    # do NOT bump per-symbol attempts (quarantine-storm guard),
-                    # stop fast so the 30-min gate retry costs only 3 requests.
+                    # do NOT bump per-symbol attempts (quarantine-storm guard).
+                    # r2594: the stop decision moved to fuse_verdict() below --
+                    # a refusal streak against a source that has already served
+                    # rows this run is noise (r2575: p~0.20 served), quelling the
+                    # old 3-in-a-row rule that parked the panel at 2026-11-20.
                     consec_conn += 1
                     failures.append(f"{code}:conn:{ename}")
-                    if consec_conn >= CONN_STOP:
-                        conn_stopped = True
-                        print(f"source-level block suspected ({consec_conn} consecutive "
-                              f"connection failures) -- stopping, checkpoint intact, "
-                              f"gate retries after throttle window")
-                        break
                 else:
                     prog["attempts"][code] = prog["attempts"].get(code, 0) + 1
                     failures.append(f"{code}:{ename}:{emsg[:120]}")
@@ -754,9 +792,20 @@ def refresh(limit=None, repull=False):
                         traceback.print_exc(file=sys.stdout)
                 consec_fail += 1
             save_progress(prog)
-            if consec_fail >= FUSE_LIMIT:
-                print(f"FUSE tripped after {i + 1} symbols ({FUSE_LIMIT} consecutive "
-                      f"failures) -- checkpoint preserved, gate will resume")
+            verdict = fuse_verdict(consec_fail, consec_conn, run_attempts, run_ok)
+            if verdict:
+                stop_verdict = verdict
+            if verdict == "conn":
+                conn_stopped = True
+                print(f"source-level block confirmed ({consec_conn} consecutive "
+                      f"connection failures, {run_ok} successes in {run_attempts} "
+                      f"attempts this run) -- stopping, checkpoint intact, "
+                      f"gate retries after throttle window")
+                break
+            if verdict == "fuse":
+                print(f"FUSE tripped after {i + 1} symbols ({consec_fail} consecutive "
+                      f"failures, {run_ok} successes in {run_attempts} attempts this "
+                      f"run) -- checkpoint preserved, gate will resume")
                 break
             if i < len(todo) - 1:
                 time.sleep(SLEEP_S)
@@ -764,7 +813,7 @@ def refresh(limit=None, repull=False):
         # panel row/symbol census from directory (cheap one-shot at end)
         panel_cutoff = _terminal_cutoff(panel_cutoff)
         n_symbols = len(_glob.glob(os.path.join(PER_DIR, "*.csv")))
-        fuse_stopped = consec_fail >= FUSE_LIMIT
+        fuse_stopped = (not conn_stopped) and bool(stop_verdict == "fuse")
         stopped_early = fuse_stopped or conn_stopped
         complete = (not stopped_early) and (len(prog["done"]) + len(
             {c for c, n in prog["attempts"].items() if n >= QUARANTINE_AT}
@@ -1363,6 +1412,17 @@ def _selftest():
     assert needs                                                        # first run
     # S8 fuse + quarantine thresholds
     assert FUSE_LIMIT == 5 and QUARANTINE_AT == 3 and MAX_ROWS == 130
+    # S8b (r2594) a flaky-but-open source is not a closed source: the exact
+    # shape that used to stop the collector after ~4 requests
+    assert PROBE_MIN_ATTEMPTS == 30 and FUSE_LIMIT_RUNNING == 60
+    assert fuse_verdict(3, 3, 4, 1) is None          # 3 refusals in a row, run has read rows
+    assert fuse_verdict(5, 5, 6, 1) is None          # old FUSE_LIMIT hit, still open
+    assert fuse_verdict(59, 59, 60, 2) is None       # one short of the running cap
+    assert fuse_verdict(60, 60, 61, 2) == "conn"     # 150s of pure refusal after a success
+    assert fuse_verdict(60, 10, 61, 2) == "fuse"     # mixed failures after a success
+    assert fuse_verdict(29, 29, 29, 0) is None       # no success yet, but no evidence either
+    assert fuse_verdict(30, 30, 30, 0) == "conn"     # 30 strict refusals = source shut
+    assert fuse_verdict(30, 12, 30, 0) == "fuse"     # 30 mixed failures = face broken
     # S9 progress roundtrip incl quarantine logic
     with tempfile.TemporaryDirectory() as td:
         global PROGRESS
@@ -1688,7 +1748,7 @@ def _selftest():
             assert json.load(io.open(LOCK, encoding="utf-8"))["pid"] == os.getpid()
         finally:
             LOCK, STATUS, LANE_OWNER, _lane_owner_id = saved
-    print("selftest: 26/26 PASS")
+    print("selftest: 29/29 PASS")
     return 0
 
 
