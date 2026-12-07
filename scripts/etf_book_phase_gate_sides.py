@@ -173,7 +173,12 @@ def book_sides(book):
     return out
 
 
-def run(path=RECEIPT, out_path=OUT):
+def build_payload(path=RECEIPT):
+    """Compute the advisory face WITHOUT touching the published file.
+
+    r2576: `check` must never be the hand that makes its own consumer stale -- so the
+    arithmetic lives here and only `run()` writes.
+    """
     rc = load_receipt(path)
     line = (rc.get("rule") or {}).get("line_top2_share")
     books = [book_sides(b) for b in (rc.get("books") or [])]
@@ -244,6 +249,12 @@ def run(path=RECEIPT, out_path=OUT):
                      "spread>margin proxy spends the third word on a unanimous phase set; "
                      "it does not change any verdict."),
     }
+    return payload
+
+
+def run(path=RECEIPT, out_path=OUT):
+    """Publish the advisory face. The only function in this file that writes."""
+    payload = build_payload(path=path)
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
@@ -259,7 +270,7 @@ def check(path=RECEIPT, out_path=OUT):
     except FileNotFoundError:
         print("STALE: %s is absent -- run `run` first" % os.path.relpath(out_path, ROOT))
         return 1
-    fresh = run(path=path, out_path=out_path)
+    fresh = build_payload(path=path)
     if published.get("source_asof") != fresh.get("source_asof"):
         problems.append("source_asof moved: %r -> %r"
                         % (published.get("source_asof"), fresh.get("source_asof")))
@@ -470,6 +481,30 @@ def _legs():
         assert b["minority_phases"] == ["2020-01-08"], b["minority_phases"]
         assert b["corrected_state"] == "UNADJUDICABLE_PHASE"
     leg("L13 the minority is the smaller side, named by phase start", l13)
+
+    # L14 `check` must not write the published face -- a check that mutates its own
+    # input is the hand that makes every consumer stale (r2576 live fire on
+    # supply_candidate_face.py, r2445 family)
+    def l14():
+        if not os.path.exists(OUT) or not os.path.exists(RECEIPT):
+            return  # nothing published yet in a clean checkout: not a red, not a green
+        before = open(OUT, "rb").read()
+        check(path=RECEIPT, out_path=OUT)
+        after = open(OUT, "rb").read()
+        assert before == after, "check() rewrote %s -- it must be read-only" % _rel(OUT)
+    leg("L14 check is read-only (never rewrites its own input)", l14)
+
+    # L15 build_payload is pure: two calls give the same bytes, and neither writes
+    def l15():
+        if not os.path.exists(RECEIPT):
+            return
+        before = open(OUT, "rb").read() if os.path.exists(OUT) else None
+        a = json.dumps(build_payload(path=RECEIPT), sort_keys=True, ensure_ascii=False)
+        b = json.dumps(build_payload(path=RECEIPT), sort_keys=True, ensure_ascii=False)
+        assert a == b, "build_payload is not deterministic"
+        after = open(OUT, "rb").read() if os.path.exists(OUT) else None
+        assert before == after, "build_payload wrote the face"
+    leg("L15 build_payload is deterministic and writes nothing", l15)
 
     return legs
 

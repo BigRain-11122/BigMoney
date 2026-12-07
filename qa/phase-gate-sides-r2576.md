@@ -9,13 +9,13 @@
 
 | 判据 | 命令 | 实测 | 结论 |
 |---|---|---|---|
-| 自检全绿 | `python scripts/etf_book_phase_gate_sides.py selftest` | **13/13 legs passed** | PASS |
+| 自检全绿 | `python scripts/etf_book_phase_gate_sides.py selftest` | **15/15 legs passed** | PASS |
 | 面可生成 | `... run` | rc0 · `books=3 caliber_rows=12 misreads=3` | PASS |
 | 面可复算 | `... check` | rc0 · `check OK: 3 books / 12 caliber rows / 3 misread(s)` | PASS |
 | 免 import 生产者 | L9 腿 | `candidate_year_gate_phases` 不在 `sys.modules` | PASS |
 | 不改上游 | 本面不写 `results/etf_book_phase_gate.json` | 只读 | PASS |
 
-## 二、自检腿覆盖了什么（13 腿）
+## 二、自检腿覆盖了什么（15 腿）
 
 - **L1** 本卡动机正例：`nobond_vt08_adopted` 净 top-2 五相位 5/5 越线、spread 11.37 > margin 9.14 → **REFUSE**
 - **L2** 反例（放宽不是通票）：1 过 4 挂 → 第三个词保留
@@ -30,6 +30,8 @@
 - **L11** 发布值与相位行不符 → `best_matches=False` 被抓
 - **L12** 未发布口径 → 印 `CALIBER_NOT_PUBLISHED`，不猜
 - **L13** 少数派是**更小**那一侧，按相位起点命名（`nobond_base` → `2020-01-08`）
+- **L14** `check` 只读——跑完 `check` 后产物字节恒等（**本轮实弹的同族**：`supply_candidate_face.py` 裸 `check` 写面致其消费者 STALE）
+- **L15** `build_payload` 确定性且不写盘（两次调用字节恒等，产物 mtime 不变）
 
 ## 三、三条误读（产物读数，逐字）
 
