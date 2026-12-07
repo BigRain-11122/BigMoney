@@ -1029,7 +1029,7 @@ def check():
                     for f in ("leg_excess_pp", "twin_excess_pp", "saving_pp", "saving_cny",
                               "escapes_the_line", "verdict"):
                         if b.get(f) != want_b.get(f):
-                            problems.append("%s/%s billing %s.%s %r vs re-derived %r"
+                            problems.append("%s/%s billing.%s %r vs re-derived %r"
                                             % (sym, key, f, b.get(f), want_b.get(f)))
                     want_p = (round(float(give) / float(want_b["saving_cny"]), 6)
                               if (give is not None and (want_b.get("saving_cny") or 0) > 0)
