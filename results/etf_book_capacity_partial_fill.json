@@ -1,0 +1,4256 @@
+{
+ "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-07T05:28:46+00:00",
+ "prereg": {
+  "question": "r2567 left one capacity lever unmeasured: at a rebalance that does not fit the gate, fill the part that fits and keep the remainder in cash. Does that keep more of the book than deferring the rebalance outright, and what does it cost in cash weight and in unfinished distance?",
+  "fill_rule": "s = min(1, cap/gate); held <- held + s*(target-held); cost paid on s*turnover; cap uses that bar's amt row and intended deltas only",
+  "ruler": "CAGR retention vs the plain book on the same curve window, plus mean cash weight, number of partial fills, and residual distance to the last target",
+  "verdicts": {
+   "PARTIAL_KEEPS_MORE_THAN_DEFER": "at the company gate the partial arm retains more of the plain book's CAGR than the defer arm by more than the 0.05 band",
+   "DEFER_KEEPS_MORE_THAN_PARTIAL": "the reverse, by the same band",
+   "NEITHER_ARM_KEEPS_HALF_THE_BOOK": "both arms retain less than half the plain CAGR at the company gate -- the gate, not the lever, is binding",
+   "ARMS_ARE_INDISTINGUISHABLE": "the two arms land inside the 0.05 band: at this gate the choice between filling part and not trading is not a choice the return can see",
+   "BOOKS_DISAGREE": "N5 and N35 do not land on the same word: the lever is not one lever across book widths, and the per-book readings are the output"
+  },
+  "band": 0.05,
+  "disclosure": "partial fill is not free money: it holds cash it does not want and leaves the book short of its own target, so the arm is priced WITH cash weight and residual distance printed next to the retention",
+  "not_done_here": "no ticket, no adoption, no capacity under a fixed deployment ratio, no turnover study of the residual distance carried into later rebalances"
+ },
+ "scope": {
+  "universe": 1545,
+  "flips_repaired": 169,
+  "rebal": 20,
+  "cost": 0.001,
+  "pct_adv": 0.01,
+  "books": [
+   "N5",
+   "N35"
+  ],
+  "gates": [
+   1000000.0,
+   2000000.0,
+   5000000.0,
+   10000000.0,
+   20000000.0
+  ],
+  "company_gate": 20000000.0,
+  "start": "2020-01-01"
+ },
+ "identity": {
+  "gate0_matches_engine": true,
+  "gate0_max_dev_N5": 0.0,
+  "gate0_max_dev_N35": 0.0
+ },
+ "books": {
+  "N5": {
+   "n_hold": 5,
+   "plain": {
+    "stats": {
+     "label": "N5",
+     "years": 6.92,
+     "start_level": 1.0108,
+     "cagr": 0.1583,
+     "vol": 0.1636,
+     "sharpe": 1.017,
+     "maxdd": -0.1577,
+     "worst_year": 0.0233,
+     "neg_years": 0,
+     "worst_month": -0.0798,
+     "pos_months_pct": 0.59
+    },
+    "n_rebalances": 84
+   },
+   "partial_ladder": [
+    {
+     "gate": 1000000.0,
+     "arm": {
+      "stats": {
+       "label": "N5_partial_1e+06",
+       "years": 6.92,
+       "start_level": 1.0108,
+       "cagr": 0.1469,
+       "vol": 0.1625,
+       "sharpe": 0.959,
+       "maxdd": -0.1577,
+       "worst_year": 0.0172,
+       "neg_years": 0,
+       "worst_month": -0.0767,
+       "pos_months_pct": 0.578
+      },
+      "cagr_retention": 0.9279848389134555,
+      "n_rebalances": 84,
+      "n_partial": 11,
+      "n_full": 73,
+      "mean_scale_when_partial": 0.7869665874477273,
+      "mean_cash_weight": 0.0,
+      "max_cash_weight": 0.0,
+      "mean_residual_distance": 0.04973275901392858,
+      "last_residual_distance": 0.0,
+      "partials": [
+       {
+        "date": "2020-09-28",
+        "capacity": 717222.09,
+        "binder": "510150",
+        "scale": 0.7172220899999999,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2020-12-29",
+        "capacity": 786823.0229,
+        "binder": "510210",
+        "scale": 0.7868230229,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 621343.9165,
+        "binder": "515350",
+        "scale": 0.6213439165000001,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 852561.2330499999,
+        "binder": "159941",
+        "scale": 0.8525612330499999,
+        "intended_turnover": 1.2000000000000002
+       },
+       {
+        "date": "2021-10-29",
+        "capacity": 743161.9919749999,
+        "binder": "159982",
+        "scale": 0.7431619919749999,
+        "intended_turnover": 1.2000000000000002
+       },
+       {
+        "date": "2022-08-23",
+        "capacity": 733976.445,
+        "binder": "512040",
+        "scale": 0.7339764449999999,
+        "intended_turnover": 1.6
+       },
+       {
+        "date": "2023-12-18",
+        "capacity": 801618.8074999999,
+        "binder": "159612",
+        "scale": 0.8016188074999999,
+        "intended_turnover": 1.6
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 975317.9175,
+        "binder": "510980",
+        "scale": 0.9753179175,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2025-09-10",
+        "capacity": 889049.5574999999,
+        "binder": "560880",
+        "scale": 0.8890495574999999,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2025-12-11",
+        "capacity": 756962.48,
+        "binder": "159519",
+        "scale": 0.75696248,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2026-04-15",
+        "capacity": 778595.0000000001,
+        "binder": "159525",
+        "scale": 0.7785950000000001,
+        "intended_turnover": 2.0
+       }
+      ]
+     }
+    },
+    {
+     "gate": 2000000.0,
+     "arm": {
+      "stats": {
+       "label": "N5_partial_2e+06",
+       "years": 6.92,
+       "start_level": 1.0066,
+       "cagr": 0.1382,
+       "vol": 0.1491,
+       "sharpe": 0.978,
+       "maxdd": -0.1523,
+       "worst_year": 0.006,
+       "neg_years": 0,
+       "worst_month": -0.0661,
+       "pos_months_pct": 0.627
+      },
+      "cagr_retention": 0.8730259001895135,
+      "n_rebalances": 84,
+      "n_partial": 70,
+      "n_full": 14,
+      "mean_scale_when_partial": 0.6845250262597226,
+      "mean_cash_weight": 0.004626783645835984,
+      "max_cash_weight": 0.3886498262499998,
+      "mean_residual_distance": 0.43449182081463855,
+      "last_residual_distance": 0.521459764,
+      "partials": [
+       {
+        "date": "2020-01-02",
+        "capacity": 1222700.3475000001,
+        "binder": "512990",
+        "scale": 0.6113501737500001,
+        "intended_turnover": 1.0
+       },
+       {
+        "date": "2020-03-06",
+        "capacity": 1244544.2118999998,
+        "binder": "512990",
+        "scale": 0.6222721059499999,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2020-04-03",
+        "capacity": 1085070.2119999998,
+        "binder": "510710",
+        "scale": 0.5425351059999999,
+        "intended_turnover": 1.00436463048
+       },
+       {
+        "date": "2020-06-04",
+        "capacity": 1031351.6749999999,
+        "binder": "512090",
+        "scale": 0.5156758375,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2020-08-03",
+        "capacity": 1511571.6350000002,
+        "binder": "512090",
+        "scale": 0.7557858175000001,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2020-08-31",
+        "capacity": 1307809.8599999999,
+        "binder": "510630",
+        "scale": 0.6539049299999999,
+        "intended_turnover": 1.697685673
+       },
+       {
+        "date": "2020-09-28",
+        "capacity": 783439.4282059036,
+        "binder": "510150",
+        "scale": 0.3917197141029518,
+        "intended_turnover": 1.7569324738349321
+       },
+       {
+        "date": "2020-11-03",
+        "capacity": 801396.1768064845,
+        "binder": "510150",
+        "scale": 0.4006980884032422,
+        "intended_turnover": 1.8433121143588194
+       },
+       {
+        "date": "2020-12-01",
+        "capacity": 1019278.0874999999,
+        "binder": "510210",
+        "scale": 0.5096390437499999,
+        "intended_turnover": 1.7998686201375511
+       },
+       {
+        "date": "2020-12-29",
+        "capacity": 1114829.612773722,
+        "binder": "512160",
+        "scale": 0.557414806386861,
+        "intended_turnover": 1.9345403752223904
+       },
+       {
+        "date": "2021-01-27",
+        "capacity": 1092453.1515,
+        "binder": "515350",
+        "scale": 0.54622657575,
+        "intended_turnover": 1.4325125530926928
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 1124196.37545,
+        "binder": "515180",
+        "scale": 0.562098187725,
+        "intended_turnover": 1.8800435471723296
+       },
+       {
+        "date": "2021-03-31",
+        "capacity": 1707985.1652976607,
+        "binder": "515180",
+        "scale": 0.8539925826488304,
+        "intended_turnover": 1.2468633094997887
+       },
+       {
+        "date": "2021-06-01",
+        "capacity": 1291544.2877,
+        "binder": "159941",
+        "scale": 0.64577214385,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2021-06-30",
+        "capacity": 1052510.4249999998,
+        "binder": "512380",
+        "scale": 0.5262552125,
+        "intended_turnover": 1.5749265726200001
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 1228352.6030231137,
+        "binder": "159941",
+        "scale": 0.6141763015115569,
+        "intended_turnover": 1.2552470346493103
+       },
+       {
+        "date": "2021-08-25",
+        "capacity": 1018070.4374999999,
+        "binder": "515450",
+        "scale": 0.5090352187499999,
+        "intended_turnover": 1.6472142008300323
+       },
+       {
+        "date": "2021-09-24",
+        "capacity": 1136915.8317,
+        "binder": "159968",
+        "scale": 0.5684579158499999,
+        "intended_turnover": 1.2862355554647615
+       },
+       {
+        "date": "2021-10-29",
+        "capacity": 942945.7637844579,
+        "binder": "159982",
+        "scale": 0.47147288189222897,
+        "intended_turnover": 1.285180054143115
+       },
+       {
+        "date": "2021-11-26",
+        "capacity": 1503689.7483463117,
+        "binder": "159982",
+        "scale": 0.7518448741731558,
+        "intended_turnover": 1.457851493258259
+       },
+       {
+        "date": "2021-12-24",
+        "capacity": 1958946.7579170943,
+        "binder": "159941",
+        "scale": 0.9794733789585471,
+        "intended_turnover": 0.9150751087144845
+       },
+       {
+        "date": "2022-01-24",
+        "capacity": 1300265.735925,
+        "binder": "159981",
+        "scale": 0.6501328679624999,
+        "intended_turnover": 1.2013584787996252
+       },
+       {
+        "date": "2022-03-28",
+        "capacity": 1181141.785,
+        "binder": "510650",
+        "scale": 0.5905708924999999,
+        "intended_turnover": 1.6
+       },
+       {
+        "date": "2022-04-27",
+        "capacity": 1943091.954874833,
+        "binder": "510650",
+        "scale": 0.9715459774374166,
+        "intended_turnover": 1.508685071
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 1310319.0275,
+        "binder": "512040",
+        "scale": 0.65515951375,
+        "intended_turnover": 1.586556706
+       },
+       {
+        "date": "2022-06-28",
+        "capacity": 1927080.9070197982,
+        "binder": "512040",
+        "scale": 0.9635404535098991,
+        "intended_turnover": 1.0751614365507383
+       },
+       {
+        "date": "2022-07-26",
+        "capacity": 1162056.8821204,
+        "binder": "512040",
+        "scale": 0.5810284410602,
+        "intended_turnover": 1.1906366104451727
+       },
+       {
+        "date": "2022-08-23",
+        "capacity": 1241846.561502983,
+        "binder": "512040",
+        "scale": 0.6209232807514915,
+        "intended_turnover": 1.5898064705544286
+       },
+       {
+        "date": "2022-10-26",
+        "capacity": 1706352.2574999998,
+        "binder": "510760",
+        "scale": 0.8531761287499999,
+        "intended_turnover": 0.8
+       },
+       {
+        "date": "2022-12-21",
+        "capacity": 1703285.1700000002,
+        "binder": "159985",
+        "scale": 0.8516425850000001,
+        "intended_turnover": 1.2000000000000002
+       },
+       {
+        "date": "2023-01-19",
+        "capacity": 1741246.7475,
+        "binder": "510580",
+        "scale": 0.87062337375,
+        "intended_turnover": 1.9406570340000002
+       },
+       {
+        "date": "2023-02-23",
+        "capacity": 1522299.6110776896,
+        "binder": "510760",
+        "scale": 0.7611498055388448,
+        "intended_turnover": 1.9923224072672516
+       },
+       {
+        "date": "2023-03-23",
+        "capacity": 1299237.427379439,
+        "binder": "510580",
+        "scale": 0.6496187136897195,
+        "intended_turnover": 1.5113191915993227
+       },
+       {
+        "date": "2023-04-21",
+        "capacity": 1307277.0149999997,
+        "binder": "515450",
+        "scale": 0.6536385074999999,
+        "intended_turnover": 1.893322940824192
+       },
+       {
+        "date": "2023-05-24",
+        "capacity": 1189021.38,
+        "binder": "516300",
+        "scale": 0.5945106899999999,
+        "intended_turnover": 1.9984999286467384
+       },
+       {
+        "date": "2023-06-21",
+        "capacity": 1313310.1149999998,
+        "binder": "159612",
+        "scale": 0.6566550574999999,
+        "intended_turnover": 1.5243914480000003
+       },
+       {
+        "date": "2023-07-21",
+        "capacity": 1979014.7357242447,
+        "binder": "518680",
+        "scale": 0.9895073678621223,
+        "intended_turnover": 1.2972027414915295
+       },
+       {
+        "date": "2023-08-18",
+        "capacity": 1411612.8003909031,
+        "binder": "518680",
+        "scale": 0.7058064001954516,
+        "intended_turnover": 1.999415674953404
+       },
+       {
+        "date": "2023-09-15",
+        "capacity": 1534516.8693905103,
+        "binder": "159612",
+        "scale": 0.7672584346952551,
+        "intended_turnover": 1.4830575351718864
+       },
+       {
+        "date": "2023-10-23",
+        "capacity": 1362532.79261705,
+        "binder": "159612",
+        "scale": 0.681266396308525,
+        "intended_turnover": 1.5458095387383772
+       },
+       {
+        "date": "2023-12-18",
+        "capacity": 801618.8074999999,
+        "binder": "159612",
+        "scale": 0.40080940374999996,
+        "intended_turnover": 1.6
+       },
+       {
+        "date": "2024-01-16",
+        "capacity": 1650985.1524999999,
+        "binder": "517180",
+        "scale": 0.8254925762499999,
+        "intended_turnover": 1.6793524770000001
+       },
+       {
+        "date": "2024-02-21",
+        "capacity": 1146104.6024999998,
+        "binder": "159930",
+        "scale": 0.57305230125,
+        "intended_turnover": 1.5581747170852744
+       },
+       {
+        "date": "2024-03-20",
+        "capacity": 1684514.323620006,
+        "binder": "159612",
+        "scale": 0.842257161810003,
+        "intended_turnover": 1.5412343863700295
+       },
+       {
+        "date": "2024-05-22",
+        "capacity": 1220800.5199999998,
+        "binder": "159659",
+        "scale": 0.6104002599999999,
+        "intended_turnover": 1.6
+       },
+       {
+        "date": "2024-06-20",
+        "capacity": 1518066.9349999998,
+        "binder": "159501",
+        "scale": 0.7590334674999999,
+        "intended_turnover": 1.5116797920000002
+       },
+       {
+        "date": "2024-07-18",
+        "capacity": 1677059.2574999998,
+        "binder": "513800",
+        "scale": 0.8385296287499999,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2024-08-15",
+        "capacity": 1257152.21785,
+        "binder": "561580",
+        "scale": 0.6285761089249999,
+        "intended_turnover": 1.3231127294273957
+       },
+       {
+        "date": "2024-09-12",
+        "capacity": 1368000.934550215,
+        "binder": "512820",
+        "scale": 0.6840004672751075,
+        "intended_turnover": 1.9932435384151614
+       },
+       {
+        "date": "2024-10-21",
+        "capacity": 1544791.2149999996,
+        "binder": "518850",
+        "scale": 0.7723956074999998,
+        "intended_turnover": 1.4520879466120198
+       },
+       {
+        "date": "2024-11-18",
+        "capacity": 1792248.488414663,
+        "binder": "513190",
+        "scale": 0.8961242442073315,
+        "intended_turnover": 1.9993304541687866
+       },
+       {
+        "date": "2024-12-16",
+        "capacity": 1606753.071125,
+        "binder": "159655",
+        "scale": 0.8033765355625,
+        "intended_turnover": 1.2830742428144588
+       },
+       {
+        "date": "2025-02-19",
+        "capacity": 1664836.57,
+        "binder": "518600",
+        "scale": 0.832418285,
+        "intended_turnover": 0.4
+       },
+       {
+        "date": "2025-03-19",
+        "capacity": 1998415.8324999998,
+        "binder": "518680",
+        "scale": 0.9992079162499999,
+        "intended_turnover": 1.267032686
+       },
+       {
+        "date": "2025-04-17",
+        "capacity": 1512200.415,
+        "binder": "518860",
+        "scale": 0.7561002075000001,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2025-05-20",
+        "capacity": 1085331.2125,
+        "binder": "513950",
+        "scale": 0.5426656062499999,
+        "intended_turnover": 1.9025173586249071
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 1155612.2600000002,
+        "binder": "516310",
+        "scale": 0.5778061300000001,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2025-07-16",
+        "capacity": 1024648.3574999999,
+        "binder": "560880",
+        "scale": 0.5123241787499999,
+        "intended_turnover": 1.8895336463872492
+       },
+       {
+        "date": "2025-08-13",
+        "capacity": 1648595.6573419156,
+        "binder": "510980",
+        "scale": 0.8242978286709578,
+        "intended_turnover": 1.5007554950184832
+       },
+       {
+        "date": "2025-09-10",
+        "capacity": 972367.5525790235,
+        "binder": "560880",
+        "scale": 0.48618377628951176,
+        "intended_turnover": 1.9935451652250578
+       },
+       {
+        "date": "2025-10-16",
+        "capacity": 1640281.032865644,
+        "binder": "560880",
+        "scale": 0.8201405164328219,
+        "intended_turnover": 1.601682076825201
+       },
+       {
+        "date": "2025-11-13",
+        "capacity": 1098042.8775,
+        "binder": "159519",
+        "scale": 0.54902143875,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2025-12-11",
+        "capacity": 1378748.4906298663,
+        "binder": "159519",
+        "scale": 0.6893742453149331,
+        "intended_turnover": 1.8510197755524718
+       },
+       {
+        "date": "2026-01-12",
+        "capacity": 1871797.01805,
+        "binder": "563330",
+        "scale": 0.935898509025,
+        "intended_turnover": 1.7194139692947605
+       },
+       {
+        "date": "2026-02-09",
+        "capacity": 1358625.6549999998,
+        "binder": "520890",
+        "scale": 0.6793128274999999,
+        "intended_turnover": 1.246598424246399
+       },
+       {
+        "date": "2026-03-17",
+        "capacity": 1014263.365,
+        "binder": "159525",
+        "scale": 0.5071316825,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2026-04-15",
+        "capacity": 1477554.7125,
+        "binder": "562660",
+        "scale": 0.73877735625,
+        "intended_turnover": 1.9407857679652492
+       },
+       {
+        "date": "2026-05-18",
+        "capacity": 1878497.707407231,
+        "binder": "562660",
+        "scale": 0.9392488537036154,
+        "intended_turnover": 1.6890325254950727
+       },
+       {
+        "date": "2026-09-08",
+        "capacity": 1122302.5699999998,
+        "binder": "159525",
+        "scale": 0.5611512849999999,
+        "intended_turnover": 2.0
+       },
+       {
+        "date": "2026-11-11",
+        "capacity": 1348175.295,
+        "binder": "159519",
+        "scale": 0.6740876474999999,
+        "intended_turnover": 1.6
+       }
+      ]
+     }
+    },
+    {
+     "gate": 5000000.0,
+     "arm": {
+      "stats": {
+       "label": "N5_partial_5e+06",
+       "years": 6.92,
+       "start_level": 1.0026,
+       "cagr": 0.1217,
+       "vol": 0.1245,
+       "sharpe": 1.022,
+       "maxdd": -0.1387,
+       "worst_year": -0.0487,
+       "neg_years": 1,
+       "worst_month": -0.0572,
+       "pos_months_pct": 0.639
+      },
+      "cagr_retention": 0.7687934301958307,
+      "n_rebalances": 84,
+      "n_partial": 84,
+      "n_full": 0,
+      "mean_scale_when_partial": 0.3699079448160781,
+      "mean_cash_weight": 0.030351326251731973,
+      "max_cash_weight": 0.7554599304999999,
+      "mean_residual_distance": 0.9912035012135133,
+      "last_residual_distance": 1.188958531034356,
+      "partials": [
+       {
+        "date": "2020-01-02",
+        "capacity": 1222700.3475000001,
+        "binder": "512990",
+        "scale": 0.24454006950000004,
+        "intended_turnover": 1.0
+       },
+       {
+        "date": "2020-02-07",
+        "capacity": 1420157.5744592056,
+        "binder": "512990",
+        "scale": 0.28403151489184114,
+        "intended_turnover": 1.0489080139
+       },
+       {
+        "date": "2020-03-06",
+        "capacity": 1374962.33255,
+        "binder": "512090",
+        "scale": 0.27499246651,
+        "intended_turnover": 1.4591144980000001
+       },
+       {
+        "date": "2020-04-03",
+        "capacity": 1085070.2119999998,
+        "binder": "510710",
+        "scale": 0.21701404239999997,
+        "intended_turnover": 1.1678659898784798
+       },
+       {
+        "date": "2020-05-07",
+        "capacity": 2475620.5429,
+        "binder": "512010",
+        "scale": 0.49512410857999994,
+        "intended_turnover": 1.0012282873934732
+       },
+       {
+        "date": "2020-06-04",
+        "capacity": 1157141.6167438286,
+        "binder": "512090",
+        "scale": 0.23142832334876573,
+        "intended_turnover": 1.7163022346568737
+       },
+       {
+        "date": "2020-07-06",
+        "capacity": 1624778.093263713,
+        "binder": "512090",
+        "scale": 0.3249556186527426,
+        "intended_turnover": 1.7048131754851166
+       },
+       {
+        "date": "2020-08-03",
+        "capacity": 1806985.3424999998,
+        "binder": "510150",
+        "scale": 0.3613970685,
+        "intended_turnover": 1.465009749305247
+       },
+       {
+        "date": "2020-08-31",
+        "capacity": 1307809.8599999999,
+        "binder": "510630",
+        "scale": 0.261561972,
+        "intended_turnover": 1.735947079573679
+       },
+       {
+        "date": "2020-09-28",
+        "capacity": 1357266.4519098294,
+        "binder": "510150",
+        "scale": 0.27145329038196586,
+        "intended_turnover": 1.5075439772428136
+       },
+       {
+        "date": "2020-11-03",
+        "capacity": 1159186.4517773192,
+        "binder": "510150",
+        "scale": 0.23183729035546383,
+        "intended_turnover": 1.8172714760242608
+       },
+       {
+        "date": "2020-12-01",
+        "capacity": 1019278.0874999999,
+        "binder": "510210",
+        "scale": 0.20385561749999997,
+        "intended_turnover": 1.7524609462914653
+       },
+       {
+        "date": "2020-12-29",
+        "capacity": 1213650.0843834204,
+        "binder": "512160",
+        "scale": 0.24273001687668408,
+        "intended_turnover": 1.8700557837346692
+       },
+       {
+        "date": "2021-01-27",
+        "capacity": 1092453.1515,
+        "binder": "515350",
+        "scale": 0.2184906303,
+        "intended_turnover": 1.609095206563058
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 1124196.37545,
+        "binder": "515180",
+        "scale": 0.22483927508999998,
+        "intended_turnover": 1.8490736196198567
+       },
+       {
+        "date": "2021-03-31",
+        "capacity": 1865487.8124377285,
+        "binder": "159980",
+        "scale": 0.3730975624875457,
+        "intended_turnover": 1.521312491241707
+       },
+       {
+        "date": "2021-04-29",
+        "capacity": 2347986.788420816,
+        "binder": "512090",
+        "scale": 0.46959735768416316,
+        "intended_turnover": 1.1455019364434909
+       },
+       {
+        "date": "2021-06-01",
+        "capacity": 1699338.2296456504,
+        "binder": "159941",
+        "scale": 0.33986764592913005,
+        "intended_turnover": 1.9065136061195274
+       },
+       {
+        "date": "2021-06-30",
+        "capacity": 1074568.6310859001,
+        "binder": "512380",
+        "scale": 0.21491372621718002,
+        "intended_turnover": 1.3925977549129598
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 1400381.5741395978,
+        "binder": "159941",
+        "scale": 0.28007631482791956,
+        "intended_turnover": 1.2483880941328587
+       },
+       {
+        "date": "2021-08-25",
+        "capacity": 1018070.4374999999,
+        "binder": "515450",
+        "scale": 0.20361408749999999,
+        "intended_turnover": 1.6543317637742898
+       },
+       {
+        "date": "2021-09-24",
+        "capacity": 1136915.8317,
+        "binder": "159968",
+        "scale": 0.22738316634,
+        "intended_turnover": 1.4234955153809536
+       },
+       {
+        "date": "2021-10-29",
+        "capacity": 1441139.1814211477,
+        "binder": "159941",
+        "scale": 0.28822783628422954,
+        "intended_turnover": 1.2895098646108778
+       },
+       {
+        "date": "2021-11-26",
+        "capacity": 1924047.7872096556,
+        "binder": "513500",
+        "scale": 0.3848095574419311,
+        "intended_turnover": 1.539875284915548
+       },
+       {
+        "date": "2021-12-24",
+        "capacity": 2523617.45114016,
+        "binder": "159941",
+        "scale": 0.5047234902280321,
+        "intended_turnover": 1.156160090879536
+       },
+       {
+        "date": "2022-01-24",
+        "capacity": 1300265.735925,
+        "binder": "159981",
+        "scale": 0.260053147185,
+        "intended_turnover": 1.3092289040352991
+       },
+       {
+        "date": "2022-02-28",
+        "capacity": 3234117.8565028375,
+        "binder": "510760",
+        "scale": 0.6468235713005674,
+        "intended_turnover": 1.3242402771133195
+       },
+       {
+        "date": "2022-03-28",
+        "capacity": 1181141.785,
+        "binder": "510650",
+        "scale": 0.23622835699999997,
+        "intended_turnover": 1.4636678155727838
+       },
+       {
+        "date": "2022-04-27",
+        "capacity": 2355754.32288599,
+        "binder": "511180",
+        "scale": 0.471150864577198,
+        "intended_turnover": 1.2685147627530176
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 1310319.0275,
+        "binder": "512040",
+        "scale": 0.2620638055,
+        "intended_turnover": 1.4319193273612505
+       },
+       {
+        "date": "2022-06-28",
+        "capacity": 2877214.9713067277,
+        "binder": "510760",
+        "scale": 0.5754429942613456,
+        "intended_turnover": 1.417198209743041
+       },
+       {
+        "date": "2022-07-26",
+        "capacity": 1276301.6716559355,
+        "binder": "512040",
+        "scale": 0.2552603343311871,
+        "intended_turnover": 1.2570356168330883
+       },
+       {
+        "date": "2022-08-23",
+        "capacity": 2148819.9004611587,
+        "binder": "510760",
+        "scale": 0.42976398009223177,
+        "intended_turnover": 1.3713484691985114
+       },
+       {
+        "date": "2022-09-21",
+        "capacity": 3852360.004093685,
+        "binder": "510760",
+        "scale": 0.770472000818737,
+        "intended_turnover": 0.9565304184697463
+       },
+       {
+        "date": "2022-10-26",
+        "capacity": 1909532.3127136438,
+        "binder": "510760",
+        "scale": 0.38190646254272875,
+        "intended_turnover": 0.8810638358739907
+       },
+       {
+        "date": "2022-11-23",
+        "capacity": 3761811.4039617768,
+        "binder": "510760",
+        "scale": 0.7523622807923553,
+        "intended_turnover": 0.5445798630410276
+       },
+       {
+        "date": "2022-12-21",
+        "capacity": 1703285.1700000002,
+        "binder": "159985",
+        "scale": 0.340657034,
+        "intended_turnover": 1.21872732371263
+       },
+       {
+        "date": "2023-01-19",
+        "capacity": 1741246.7475,
+        "binder": "510580",
+        "scale": 0.3482493495,
+        "intended_turnover": 1.729970332325462
+       },
+       {
+        "date": "2023-02-23",
+        "capacity": 1578683.31,
+        "binder": "561550",
+        "scale": 0.315736662,
+        "intended_turnover": 1.8256095599190267
+       },
+       {
+        "date": "2023-03-23",
+        "capacity": 1350997.92692695,
+        "binder": "510580",
+        "scale": 0.27019958538539,
+        "intended_turnover": 1.1895289511351834
+       },
+       {
+        "date": "2023-04-21",
+        "capacity": 1307281.7374559185,
+        "binder": "515450",
+        "scale": 0.2614563474911837,
+        "intended_turnover": 1.9078121550500657
+       },
+       {
+        "date": "2023-05-24",
+        "capacity": 1189021.38,
+        "binder": "516300",
+        "scale": 0.23780427599999998,
+        "intended_turnover": 1.9048974874865003
+       },
+       {
+        "date": "2023-06-21",
+        "capacity": 1313310.1149999998,
+        "binder": "159612",
+        "scale": 0.26266202299999997,
+        "intended_turnover": 1.809705594637067
+       },
+       {
+        "date": "2023-07-21",
+        "capacity": 1909948.1893442674,
+        "binder": "518680",
+        "scale": 0.3819896378688535,
+        "intended_turnover": 1.4915422838210626
+       },
+       {
+        "date": "2023-08-18",
+        "capacity": 1634890.7765720044,
+        "binder": "159980",
+        "scale": 0.3269781553144009,
+        "intended_turnover": 1.8550867430784197
+       },
+       {
+        "date": "2023-09-15",
+        "capacity": 1711791.8522563055,
+        "binder": "159612",
+        "scale": 0.3423583704512611,
+        "intended_turnover": 1.5439996938584042
+       },
+       {
+        "date": "2023-10-23",
+        "capacity": 1951683.9769575892,
+        "binder": "159612",
+        "scale": 0.39033679539151783,
+        "intended_turnover": 1.434414685924609
+       },
+       {
+        "date": "2023-11-20",
+        "capacity": 2451806.8641206655,
+        "binder": "159612",
+        "scale": 0.4903613728241331,
+        "intended_turnover": 1.4568985818081777
+       },
+       {
+        "date": "2023-12-18",
+        "capacity": 1025210.76,
+        "binder": "513030",
+        "scale": 0.205042152,
+        "intended_turnover": 1.3433462870958155
+       },
+       {
+        "date": "2024-01-16",
+        "capacity": 1650985.1524999999,
+        "binder": "517180",
+        "scale": 0.3301970305,
+        "intended_turnover": 1.5707324365390345
+       },
+       {
+        "date": "2024-02-21",
+        "capacity": 1146104.6024999998,
+        "binder": "159930",
+        "scale": 0.22922092049999995,
+        "intended_turnover": 1.4845363302155932
+       },
+       {
+        "date": "2024-03-20",
+        "capacity": 2061040.059791428,
+        "binder": "159612",
+        "scale": 0.4122080119582856,
+        "intended_turnover": 1.3820765241716206
+       },
+       {
+        "date": "2024-04-19",
+        "capacity": 2845751.9466994232,
+        "binder": "159612",
+        "scale": 0.5691503893398846,
+        "intended_turnover": 1.2534721730819471
+       },
+       {
+        "date": "2024-05-22",
+        "capacity": 1220800.5199999998,
+        "binder": "159659",
+        "scale": 0.24416010399999996,
+        "intended_turnover": 1.6935131327439206
+       },
+       {
+        "date": "2024-06-20",
+        "capacity": 1518066.9349999998,
+        "binder": "159501",
+        "scale": 0.30361338699999996,
+        "intended_turnover": 1.80350207386431
+       },
+       {
+        "date": "2024-07-18",
+        "capacity": 1677059.2574999998,
+        "binder": "513800",
+        "scale": 0.33541185149999997,
+        "intended_turnover": 1.9999144120087011
+       },
+       {
+        "date": "2024-08-15",
+        "capacity": 1257152.21785,
+        "binder": "561580",
+        "scale": 0.25143044357,
+        "intended_turnover": 1.6430138802365255
+       },
+       {
+        "date": "2024-09-12",
+        "capacity": 2513664.241195371,
+        "binder": "513030",
+        "scale": 0.5027328482390742,
+        "intended_turnover": 1.7037892535256938
+       },
+       {
+        "date": "2024-10-21",
+        "capacity": 1544791.2149999996,
+        "binder": "518850",
+        "scale": 0.3089582429999999,
+        "intended_turnover": 1.5384784887975318
+       },
+       {
+        "date": "2024-11-18",
+        "capacity": 4480621.221036658,
+        "binder": "513190",
+        "scale": 0.8961242442073315,
+        "intended_turnover": 1.949533558393492
+       },
+       {
+        "date": "2024-12-16",
+        "capacity": 1606753.071125,
+        "binder": "159655",
+        "scale": 0.321350614225,
+        "intended_turnover": 1.281414832620159
+       },
+       {
+        "date": "2025-01-14",
+        "capacity": 3345067.011812348,
+        "binder": "518850",
+        "scale": 0.6690134023624695,
+        "intended_turnover": 1.9275712673018293
+       },
+       {
+        "date": "2025-02-19",
+        "capacity": 1664836.57,
+        "binder": "518600",
+        "scale": 0.332967314,
+        "intended_turnover": 0.9084891820622207
+       },
+       {
+        "date": "2025-03-19",
+        "capacity": 1998435.4487649545,
+        "binder": "518680",
+        "scale": 0.3996870897529909,
+        "intended_turnover": 1.5525117553160726
+       },
+       {
+        "date": "2025-04-17",
+        "capacity": 1512200.415,
+        "binder": "518860",
+        "scale": 0.302440083,
+        "intended_turnover": 1.999999999997236
+       },
+       {
+        "date": "2025-05-20",
+        "capacity": 1085331.2125,
+        "binder": "513950",
+        "scale": 0.21706624249999998,
+        "intended_turnover": 1.8884775702175722
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 1155612.2600000002,
+        "binder": "516310",
+        "scale": 0.23112245200000006,
+        "intended_turnover": 1.9816979533990657
+       },
+       {
+        "date": "2025-07-16",
+        "capacity": 1024648.3574999999,
+        "binder": "560880",
+        "scale": 0.2049296715,
+        "intended_turnover": 1.8661066237911588
+       },
+       {
+        "date": "2025-08-13",
+        "capacity": 1345364.5126187098,
+        "binder": "560880",
+        "scale": 0.26907290252374194,
+        "intended_turnover": 1.729899895727573
+       },
+       {
+        "date": "2025-09-10",
+        "capacity": 2122537.9894470023,
+        "binder": "560880",
+        "scale": 0.42450759788940046,
+        "intended_turnover": 1.732104797171375
+       },
+       {
+        "date": "2025-10-16",
+        "capacity": 2340521.0875686295,
+        "binder": "159830",
+        "scale": 0.4681042175137259,
+        "intended_turnover": 1.5311931311043365
+       },
+       {
+        "date": "2025-11-13",
+        "capacity": 1098042.8775,
+        "binder": "159519",
+        "scale": 0.2196085755,
+        "intended_turnover": 1.9999999999983815
+       },
+       {
+        "date": "2025-12-11",
+        "capacity": 3446871.2265746654,
+        "binder": "159519",
+        "scale": 0.6893742453149331,
+        "intended_turnover": 1.8290270863030933
+       },
+       {
+        "date": "2026-01-12",
+        "capacity": 1871797.01805,
+        "binder": "563330",
+        "scale": 0.37435940361000003,
+        "intended_turnover": 1.7089390545155707
+       },
+       {
+        "date": "2026-02-09",
+        "capacity": 1358625.6549999998,
+        "binder": "520890",
+        "scale": 0.27172513099999995,
+        "intended_turnover": 1.6738618434692856
+       },
+       {
+        "date": "2026-03-17",
+        "capacity": 1014263.365,
+        "binder": "159525",
+        "scale": 0.202852673,
+        "intended_turnover": 1.999999965721612
+       },
+       {
+        "date": "2026-04-15",
+        "capacity": 1477554.7125,
+        "binder": "562660",
+        "scale": 0.2955109425,
+        "intended_turnover": 1.909120974249855
+       },
+       {
+        "date": "2026-05-18",
+        "capacity": 3330129.2291999995,
+        "binder": "159696",
+        "scale": 0.6660258458399999,
+        "intended_turnover": 1.8201745021890967
+       },
+       {
+        "date": "2026-06-15",
+        "capacity": 2755273.048230542,
+        "binder": "159519",
+        "scale": 0.5510546096461084,
+        "intended_turnover": 1.908380273843975
+       },
+       {
+        "date": "2026-07-14",
+        "capacity": 4868304.151199022,
+        "binder": "515300",
+        "scale": 0.9736608302398044,
+        "intended_turnover": 1.8632319059802953
+       },
+       {
+        "date": "2026-08-11",
+        "capacity": 3345712.0783333327,
+        "binder": "159561",
+        "scale": 0.6691424156666665,
+        "intended_turnover": 1.989082095524669
+       },
+       {
+        "date": "2026-09-08",
+        "capacity": 1122512.1720842414,
+        "binder": "159525",
+        "scale": 0.22450243441684828,
+        "intended_turnover": 1.999916186815283
+       },
+       {
+        "date": "2026-10-14",
+        "capacity": 4256371.970048166,
+        "binder": "159577",
+        "scale": 0.8512743940096332,
+        "intended_turnover": 1.9093907320329142
+       },
+       {
+        "date": "2026-11-11",
+        "capacity": 1348925.9663448818,
+        "binder": "159519",
+        "scale": 0.2697851932689764,
+        "intended_turnover": 1.6282312000177117
+       }
+      ]
+     }
+    },
+    {
+     "gate": 10000000.0,
+     "arm": {
+      "stats": {
+       "label": "N5_partial_1e+07",
+       "years": 6.92,
+       "start_level": 1.0013,
+       "cagr": 0.1027,
+       "vol": 0.1137,
+       "sharpe": 0.952,
+       "maxdd": -0.1441,
+       "worst_year": -0.0727,
+       "neg_years": 2,
+       "worst_month": -0.0664,
+       "pos_months_pct": 0.639
+      },
+      "cagr_retention": 0.6487681617182565,
+      "n_rebalances": 84,
+      "n_partial": 84,
+      "n_full": 0,
+      "mean_scale_when_partial": 0.19203034987234185,
+      "mean_cash_weight": 0.07092343049398016,
+      "max_cash_weight": 0.8777299652499999,
+      "mean_residual_distance": 1.2713341242652505,
+      "last_residual_distance": 1.460575111633311,
+      "partials": [
+       {
+        "date": "2020-01-02",
+        "capacity": 1222700.3475000001,
+        "binder": "512990",
+        "scale": 0.12227003475000002,
+        "intended_turnover": 1.0
+       },
+       {
+        "date": "2020-02-07",
+        "capacity": 1222325.982905709,
+        "binder": "512990",
+        "scale": 0.1222325982905709,
+        "intended_turnover": 1.02445400695
+       },
+       {
+        "date": "2020-03-06",
+        "capacity": 1374962.33255,
+        "binder": "512090",
+        "scale": 0.137496233255,
+        "intended_turnover": 1.2295572490000002
+       },
+       {
+        "date": "2020-04-03",
+        "capacity": 1085070.2119999998,
+        "binder": "510710",
+        "scale": 0.10850702119999998,
+        "intended_turnover": 1.11549625199312
+       },
+       {
+        "date": "2020-05-07",
+        "capacity": 2475620.5429,
+        "binder": "512010",
+        "scale": 0.24756205428999997,
+        "intended_turnover": 1.037859885009582
+       },
+       {
+        "date": "2020-06-04",
+        "capacity": 1136139.5664264045,
+        "binder": "512090",
+        "scale": 0.11361395664264046,
+        "intended_turnover": 1.4359459447239589
+       },
+       {
+        "date": "2020-07-06",
+        "capacity": 1383250.0440432078,
+        "binder": "512090",
+        "scale": 0.13832500440432077,
+        "intended_turnover": 1.4766004498147003
+       },
+       {
+        "date": "2020-08-03",
+        "capacity": 1806985.3424999998,
+        "binder": "510150",
+        "scale": 0.18069853425,
+        "intended_turnover": 1.2543154737557667
+       },
+       {
+        "date": "2020-08-31",
+        "capacity": 1307809.8599999999,
+        "binder": "510630",
+        "scale": 0.130780986,
+        "intended_turnover": 1.5657589795324858
+       },
+       {
+        "date": "2020-09-28",
+        "capacity": 1555007.28175,
+        "binder": "159902",
+        "scale": 0.15550072817500002,
+        "intended_turnover": 1.3611502591484053
+       },
+       {
+        "date": "2020-11-03",
+        "capacity": 1835850.7296064738,
+        "binder": "510150",
+        "scale": 0.18358507296064738,
+        "intended_turnover": 1.6745366974625062
+       },
+       {
+        "date": "2020-12-01",
+        "capacity": 1019278.0874999999,
+        "binder": "510210",
+        "scale": 0.10192780874999999,
+        "intended_turnover": 1.6617305085786207
+       },
+       {
+        "date": "2020-12-29",
+        "capacity": 1205104.631480925,
+        "binder": "512160",
+        "scale": 0.12051046314809251,
+        "intended_turnover": 1.743423622843683
+       },
+       {
+        "date": "2021-01-27",
+        "capacity": 1092453.1515,
+        "binder": "515350",
+        "scale": 0.10924531515,
+        "intended_turnover": 1.6064492925094853
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 1124196.37545,
+        "binder": "515180",
+        "scale": 0.11241963754499999,
+        "intended_turnover": 1.767711037655234
+       },
+       {
+        "date": "2021-03-31",
+        "capacity": 1629207.839840321,
+        "binder": "159980",
+        "scale": 0.16292078398403212,
+        "intended_turnover": 1.563896601712758
+       },
+       {
+        "date": "2021-04-29",
+        "capacity": 1673758.9067157845,
+        "binder": "159980",
+        "scale": 0.16737589067157846,
+        "intended_turnover": 1.4245493260781281
+       },
+       {
+        "date": "2021-06-01",
+        "capacity": 3070532.717187719,
+        "binder": "159941",
+        "scale": 0.3070532717187719,
+        "intended_turnover": 1.6850822265007361
+       },
+       {
+        "date": "2021-06-30",
+        "capacity": 1089814.5765737284,
+        "binder": "512380",
+        "scale": 0.10898145765737284,
+        "intended_turnover": 1.5744322400043758
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 1834731.3036986159,
+        "binder": "159980",
+        "scale": 0.1834731303698616,
+        "intended_turnover": 1.4174532835986102
+       },
+       {
+        "date": "2021-08-25",
+        "capacity": 1018070.4374999999,
+        "binder": "515450",
+        "scale": 0.10180704374999999,
+        "intended_turnover": 1.6853163488330487
+       },
+       {
+        "date": "2021-09-24",
+        "capacity": 1136915.8317,
+        "binder": "159968",
+        "scale": 0.11369158317,
+        "intended_turnover": 1.558628905667495
+       },
+       {
+        "date": "2021-10-29",
+        "capacity": 1384222.0445991044,
+        "binder": "159941",
+        "scale": 0.13842220445991044,
+        "intended_turnover": 1.4217006543162831
+       },
+       {
+        "date": "2021-11-26",
+        "capacity": 1926797.2075,
+        "binder": "510760",
+        "scale": 0.19267972075,
+        "intended_turnover": 1.619868670925389
+       },
+       {
+        "date": "2021-12-24",
+        "capacity": 2081887.5026419694,
+        "binder": "510760",
+        "scale": 0.20818875026419695,
+        "intended_turnover": 1.3431169759371202
+       },
+       {
+        "date": "2022-01-24",
+        "capacity": 1300265.735925,
+        "binder": "159981",
+        "scale": 0.1300265735925,
+        "intended_turnover": 1.4849454836157836
+       },
+       {
+        "date": "2022-02-28",
+        "capacity": 3256691.826455003,
+        "binder": "159980",
+        "scale": 0.3256691826455003,
+        "intended_turnover": 1.394680098578529
+       },
+       {
+        "date": "2022-03-28",
+        "capacity": 1181141.785,
+        "binder": "510650",
+        "scale": 0.11811417849999999,
+        "intended_turnover": 1.466945032746216
+       },
+       {
+        "date": "2022-04-27",
+        "capacity": 3046293.8257773295,
+        "binder": "511180",
+        "scale": 0.304629382577733,
+        "intended_turnover": 1.359886831209398
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 1310319.0275,
+        "binder": "512040",
+        "scale": 0.13103190275,
+        "intended_turnover": 1.4602710669649326
+       },
+       {
+        "date": "2022-06-28",
+        "capacity": 2485501.1250174013,
+        "binder": "510760",
+        "scale": 0.24855011250174014,
+        "intended_turnover": 1.5544158988238768
+       },
+       {
+        "date": "2022-07-26",
+        "capacity": 1258184.836741912,
+        "binder": "512040",
+        "scale": 0.12581848367419118,
+        "intended_turnover": 1.4262516127327662
+       },
+       {
+        "date": "2022-08-23",
+        "capacity": 3175343.554780216,
+        "binder": "510760",
+        "scale": 0.3175343554780216,
+        "intended_turnover": 1.2052725203373598
+       },
+       {
+        "date": "2022-09-21",
+        "capacity": 4756542.935853981,
+        "binder": "510760",
+        "scale": 0.4756542935853981,
+        "intended_turnover": 0.9574169529857837
+       },
+       {
+        "date": "2022-10-26",
+        "capacity": 2124618.1345462417,
+        "binder": "510760",
+        "scale": 0.21246181345462417,
+        "intended_turnover": 0.9775471045300068
+       },
+       {
+        "date": "2022-11-23",
+        "capacity": 3284985.6175975106,
+        "binder": "510760",
+        "scale": 0.32849856175975106,
+        "intended_turnover": 0.7698556739642445
+       },
+       {
+        "date": "2022-12-21",
+        "capacity": 1703285.1700000002,
+        "binder": "159985",
+        "scale": 0.170328517,
+        "intended_turnover": 1.3229856916943825
+       },
+       {
+        "date": "2023-01-19",
+        "capacity": 1741246.7475,
+        "binder": "510580",
+        "scale": 0.17412467475,
+        "intended_turnover": 1.6166987840419096
+       },
+       {
+        "date": "2023-02-23",
+        "capacity": 1578683.31,
+        "binder": "561550",
+        "scale": 0.157868331,
+        "intended_turnover": 1.7089462055407163
+       },
+       {
+        "date": "2023-03-23",
+        "capacity": 1205889.57992374,
+        "binder": "510580",
+        "scale": 0.12058895799237399,
+        "intended_turnover": 1.1171190122656494
+       },
+       {
+        "date": "2023-04-21",
+        "capacity": 1308559.466660332,
+        "binder": "515450",
+        "scale": 0.1308559466660332,
+        "intended_turnover": 1.942050747117433
+       },
+       {
+        "date": "2023-05-24",
+        "capacity": 1189021.38,
+        "binder": "516300",
+        "scale": 0.11890213799999999,
+        "intended_turnover": 1.8081089324306192
+       },
+       {
+        "date": "2023-06-21",
+        "capacity": 1313310.1149999998,
+        "binder": "159612",
+        "scale": 0.13133101149999998,
+        "intended_turnover": 1.8976281947212834
+       },
+       {
+        "date": "2023-07-21",
+        "capacity": 1756474.0500217958,
+        "binder": "518680",
+        "scale": 0.17564740500217957,
+        "intended_turnover": 1.5113034755300103
+       },
+       {
+        "date": "2023-08-18",
+        "capacity": 1702697.6456067595,
+        "binder": "159980",
+        "scale": 0.17026976456067594,
+        "intended_turnover": 1.6613096607231599
+       },
+       {
+        "date": "2023-09-15",
+        "capacity": 1418961.7346157755,
+        "binder": "159612",
+        "scale": 0.14189617346157754,
+        "intended_turnover": 1.6902781628539907
+       },
+       {
+        "date": "2023-10-23",
+        "capacity": 3308848.8277979856,
+        "binder": "159612",
+        "scale": 0.33088488277979855,
+        "intended_turnover": 1.3195347876653614
+       },
+       {
+        "date": "2023-11-20",
+        "capacity": 2052404.8044596063,
+        "binder": "159612",
+        "scale": 0.20524048044596063,
+        "intended_turnover": 1.5860117327649732
+       },
+       {
+        "date": "2023-12-18",
+        "capacity": 1025210.76,
+        "binder": "513030",
+        "scale": 0.102521076,
+        "intended_turnover": 1.212157676400762
+       },
+       {
+        "date": "2024-01-16",
+        "capacity": 1650985.1524999999,
+        "binder": "517180",
+        "scale": 0.16509851525,
+        "intended_turnover": 1.4232635381295637
+       },
+       {
+        "date": "2024-02-21",
+        "capacity": 1146104.6024999998,
+        "binder": "159930",
+        "scale": 0.11461046024999998,
+        "intended_turnover": 1.587082490204511
+       },
+       {
+        "date": "2024-03-20",
+        "capacity": 2795958.5989123187,
+        "binder": "159612",
+        "scale": 0.27959585989123187,
+        "intended_turnover": 1.2230015918121684
+       },
+       {
+        "date": "2024-04-19",
+        "capacity": 3149842.270571911,
+        "binder": "159612",
+        "scale": 0.3149842270571911,
+        "intended_turnover": 1.2549520630440856
+       },
+       {
+        "date": "2024-05-22",
+        "capacity": 1220800.5199999998,
+        "binder": "159659",
+        "scale": 0.12208005199999998,
+        "intended_turnover": 1.747734914204508
+       },
+       {
+        "date": "2024-06-20",
+        "capacity": 1518066.9349999998,
+        "binder": "159501",
+        "scale": 0.15180669349999998,
+        "intended_turnover": 1.8935864174183685
+       },
+       {
+        "date": "2024-07-18",
+        "capacity": 1677059.2574999998,
+        "binder": "513800",
+        "scale": 0.16770592574999998,
+        "intended_turnover": 1.9978745860842857
+       },
+       {
+        "date": "2024-08-15",
+        "capacity": 1257152.21785,
+        "binder": "561580",
+        "scale": 0.125715221785,
+        "intended_turnover": 1.7698183163882395
+       },
+       {
+        "date": "2024-09-12",
+        "capacity": 2547645.560848894,
+        "binder": "513030",
+        "scale": 0.2547645560848894,
+        "intended_turnover": 1.4242158484683802
+       },
+       {
+        "date": "2024-10-21",
+        "capacity": 1544791.2149999996,
+        "binder": "518850",
+        "scale": 0.15447912149999996,
+        "intended_turnover": 1.6047068202696984
+       },
+       {
+        "date": "2024-11-18",
+        "capacity": 5382009.202500001,
+        "binder": "513850",
+        "scale": 0.5382009202500001,
+        "intended_turnover": 1.866887521357399
+       },
+       {
+        "date": "2024-12-16",
+        "capacity": 1606753.071125,
+        "binder": "159655",
+        "scale": 0.1606753071125,
+        "intended_turnover": 1.549083270043359
+       },
+       {
+        "date": "2025-01-14",
+        "capacity": 3480616.626132701,
+        "binder": "518850",
+        "scale": 0.3480616626132701,
+        "intended_turnover": 1.655916439773455
+       },
+       {
+        "date": "2025-02-19",
+        "capacity": 1664836.57,
+        "binder": "518600",
+        "scale": 0.166483657,
+        "intended_turnover": 1.2343942622825044
+       },
+       {
+        "date": "2025-03-19",
+        "capacity": 2003072.5072969256,
+        "binder": "518680",
+        "scale": 0.20030725072969258,
+        "intended_turnover": 1.7123471164634667
+       },
+       {
+        "date": "2025-04-17",
+        "capacity": 1512200.415,
+        "binder": "518860",
+        "scale": 0.1512200415,
+        "intended_turnover": 1.9999987602027947
+       },
+       {
+        "date": "2025-05-20",
+        "capacity": 1085331.2125,
+        "binder": "513950",
+        "scale": 0.10853312124999999,
+        "intended_turnover": 1.9317601236153947
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 1155612.2600000002,
+        "binder": "516310",
+        "scale": 0.11556122600000003,
+        "intended_turnover": 1.918368755500738
+       },
+       {
+        "date": "2025-07-16",
+        "capacity": 1024648.3574999999,
+        "binder": "560880",
+        "scale": 0.10246483575,
+        "intended_turnover": 1.9077006350397236
+       },
+       {
+        "date": "2025-08-13",
+        "capacity": 1191774.3700814561,
+        "binder": "560880",
+        "scale": 0.11917743700814562,
+        "intended_turnover": 1.8487045863162737
+       },
+       {
+        "date": "2025-09-10",
+        "capacity": 2625340.441285541,
+        "binder": "518600",
+        "scale": 0.2625340441285541,
+        "intended_turnover": 1.6128332833549976
+       },
+       {
+        "date": "2025-10-16",
+        "capacity": 2362212.2474217424,
+        "binder": "159830",
+        "scale": 0.23622122474217425,
+        "intended_turnover": 1.6229662944304475
+       },
+       {
+        "date": "2025-11-13",
+        "capacity": 1098042.8775,
+        "binder": "159519",
+        "scale": 0.10980428775,
+        "intended_turnover": 1.9999996305393235
+       },
+       {
+        "date": "2025-12-11",
+        "capacity": 3106012.3907641144,
+        "binder": "159830",
+        "scale": 0.31060123907641146,
+        "intended_turnover": 1.852074122101324
+       },
+       {
+        "date": "2026-01-12",
+        "capacity": 1871797.01805,
+        "binder": "563330",
+        "scale": 0.18717970180500001,
+        "intended_turnover": 1.8358117838741947
+       },
+       {
+        "date": "2026-02-09",
+        "capacity": 1358625.6549999998,
+        "binder": "520890",
+        "scale": 0.13586256549999998,
+        "intended_turnover": 1.7935324635624226
+       },
+       {
+        "date": "2026-03-17",
+        "capacity": 1014263.365,
+        "binder": "159525",
+        "scale": 0.1014263365,
+        "intended_turnover": 1.9998964039933667
+       },
+       {
+        "date": "2026-04-15",
+        "capacity": 1477554.7125,
+        "binder": "562660",
+        "scale": 0.14775547125,
+        "intended_turnover": 1.924561596493781
+       },
+       {
+        "date": "2026-05-18",
+        "capacity": 3330129.2291999995,
+        "binder": "159696",
+        "scale": 0.33301292291999995,
+        "intended_turnover": 1.8722203539148004
+       },
+       {
+        "date": "2026-06-15",
+        "capacity": 2815680.202825697,
+        "binder": "159519",
+        "scale": 0.2815680202825697,
+        "intended_turnover": 1.8184709290710201
+       },
+       {
+        "date": "2026-07-14",
+        "capacity": 4969845.7764453,
+        "binder": "515300",
+        "scale": 0.49698457764453,
+        "intended_turnover": 1.866459152712248
+       },
+       {
+        "date": "2026-08-11",
+        "capacity": 3357105.4867602657,
+        "binder": "159561",
+        "scale": 0.33571054867602657,
+        "intended_turnover": 1.8082424337491994
+       },
+       {
+        "date": "2026-09-08",
+        "capacity": 1138053.9843750303,
+        "binder": "159525",
+        "scale": 0.11380539843750302,
+        "intended_turnover": 1.9918558427332849
+       },
+       {
+        "date": "2026-10-14",
+        "capacity": 4571653.752029918,
+        "binder": "159577",
+        "scale": 0.45716537520299183,
+        "intended_turnover": 1.9259560897265615
+       },
+       {
+        "date": "2026-11-11",
+        "capacity": 1416740.977939808,
+        "binder": "159519",
+        "scale": 0.1416740977939808,
+        "intended_turnover": 1.7016556390520499
+       }
+      ]
+     }
+    },
+    {
+     "gate": 20000000.0,
+     "arm": {
+      "stats": {
+       "label": "N5_partial_2e+07",
+       "years": 6.92,
+       "start_level": 1.0007,
+       "cagr": 0.0893,
+       "vol": 0.1038,
+       "sharpe": 0.909,
+       "maxdd": -0.1675,
+       "worst_year": -0.0707,
+       "neg_years": 2,
+       "worst_month": -0.0731,
+       "pos_months_pct": 0.651
+      },
+      "cagr_retention": 0.5641187618445989,
+      "n_rebalances": 84,
+      "n_partial": 84,
+      "n_full": 0,
+      "mean_scale_when_partial": 0.10213426279321687,
+      "mean_cash_weight": 0.14208058521623435,
+      "max_cash_weight": 0.938864982625,
+      "mean_residual_distance": 1.3851387599131324,
+      "last_residual_distance": 1.629641105169778,
+      "partials": [
+       {
+        "date": "2020-01-02",
+        "capacity": 1222700.3475000001,
+        "binder": "512990",
+        "scale": 0.06113501737500001,
+        "intended_turnover": 1.0
+       },
+       {
+        "date": "2020-02-07",
+        "capacity": 1142733.1537068572,
+        "binder": "512990",
+        "scale": 0.05713665768534286,
+        "intended_turnover": 1.012227003475
+       },
+       {
+        "date": "2020-03-06",
+        "capacity": 1374962.33255,
+        "binder": "512090",
+        "scale": 0.0687481166275,
+        "intended_turnover": 1.1147786245
+       },
+       {
+        "date": "2020-04-03",
+        "capacity": 1085070.2119999998,
+        "binder": "510710",
+        "scale": 0.05425351059999999,
+        "intended_turnover": 1.06563894026003
+       },
+       {
+        "date": "2020-05-07",
+        "capacity": 2475620.5429,
+        "binder": "512010",
+        "scale": 0.12378102714499999,
+        "intended_turnover": 1.0295256909588597
+       },
+       {
+        "date": "2020-06-04",
+        "capacity": 1093657.6339241192,
+        "binder": "512090",
+        "scale": 0.05468288169620596,
+        "intended_turnover": 1.2410094882578495
+       },
+       {
+        "date": "2020-07-06",
+        "capacity": 1248520.80511492,
+        "binder": "512090",
+        "scale": 0.062426040255746,
+        "intended_turnover": 1.2774603124790822
+       },
+       {
+        "date": "2020-08-03",
+        "capacity": 1806985.3424999998,
+        "binder": "510150",
+        "scale": 0.090349267125,
+        "intended_turnover": 1.1359635863202908
+       },
+       {
+        "date": "2020-08-31",
+        "capacity": 1307809.8599999999,
+        "binder": "510630",
+        "scale": 0.065390493,
+        "intended_turnover": 1.35165865221457
+       },
+       {
+        "date": "2020-09-28",
+        "capacity": 1533973.8938509235,
+        "binder": "512090",
+        "scale": 0.07669869469254617,
+        "intended_turnover": 1.2242500173078834
+       },
+       {
+        "date": "2020-11-03",
+        "capacity": 1739455.5596509175,
+        "binder": "159902",
+        "scale": 0.08697277798254588,
+        "intended_turnover": 1.449478862807533
+       },
+       {
+        "date": "2020-12-01",
+        "capacity": 1019278.0874999999,
+        "binder": "510210",
+        "scale": 0.050963904374999994,
+        "intended_turnover": 1.4516744694247283
+       },
+       {
+        "date": "2020-12-29",
+        "capacity": 1173441.9999732594,
+        "binder": "512160",
+        "scale": 0.05867209999866297,
+        "intended_turnover": 1.5049273577329543
+       },
+       {
+        "date": "2021-01-27",
+        "capacity": 1092453.1515,
+        "binder": "515350",
+        "scale": 0.054622657575,
+        "intended_turnover": 1.44361086513782
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 1124196.37545,
+        "binder": "515180",
+        "scale": 0.056209818772499996,
+        "intended_turnover": 1.552213796744894
+       },
+       {
+        "date": "2021-03-31",
+        "capacity": 1532176.2334073593,
+        "binder": "159980",
+        "scale": 0.07660881167036797,
+        "intended_turnover": 1.4349688094221544
+       },
+       {
+        "date": "2021-04-29",
+        "capacity": 1426940.827877962,
+        "binder": "159980",
+        "scale": 0.0713470413938981,
+        "intended_turnover": 1.3921078322286429
+       },
+       {
+        "date": "2021-06-01",
+        "capacity": 4176070.196206788,
+        "binder": "512090",
+        "scale": 0.2088035098103394,
+        "intended_turnover": 1.4288608140296133
+       },
+       {
+        "date": "2021-06-30",
+        "capacity": 1083990.3140924717,
+        "binder": "512380",
+        "scale": 0.054199515704623585,
+        "intended_turnover": 1.511767000008382
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 1636173.060030451,
+        "binder": "159980",
+        "scale": 0.08180865300152255,
+        "intended_turnover": 1.3939078244534757
+       },
+       {
+        "date": "2021-08-25",
+        "capacity": 1018070.4374999999,
+        "binder": "515450",
+        "scale": 0.050903521874999996,
+        "intended_turnover": 1.6002717428231097
+       },
+       {
+        "date": "2021-09-24",
+        "capacity": 1136915.8317,
+        "binder": "159968",
+        "scale": 0.056845791585,
+        "intended_turnover": 1.5522878389293835
+       },
+       {
+        "date": "2021-10-29",
+        "capacity": 1291405.2398463858,
+        "binder": "159941",
+        "scale": 0.06457026199231929,
+        "intended_turnover": 1.4418966364280168
+       },
+       {
+        "date": "2021-11-26",
+        "capacity": 1876298.5629831143,
+        "binder": "159941",
+        "scale": 0.09381492814915571,
+        "intended_turnover": 1.5879799986853909
+       },
+       {
+        "date": "2021-12-24",
+        "capacity": 1854753.5732045772,
+        "binder": "510760",
+        "scale": 0.09273767866022886,
+        "intended_turnover": 1.4043339714612946
+       },
+       {
+        "date": "2022-01-24",
+        "capacity": 1300265.735925,
+        "binder": "159981",
+        "scale": 0.06501328679625,
+        "intended_turnover": 1.5561929318193108
+       },
+       {
+        "date": "2022-02-28",
+        "capacity": 2891313.0044697463,
+        "binder": "159980",
+        "scale": 0.1445656502234873,
+        "intended_turnover": 1.3688609402481569
+       },
+       {
+        "date": "2022-03-28",
+        "capacity": 1181141.785,
+        "binder": "510650",
+        "scale": 0.05905708924999999,
+        "intended_turnover": 1.5079134467879831
+       },
+       {
+        "date": "2022-04-27",
+        "capacity": 5014049.767628997,
+        "binder": "511180",
+        "scale": 0.2507024883814498,
+        "intended_turnover": 1.3537044476190425
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 1310319.0275,
+        "binder": "512040",
+        "scale": 0.065515951375,
+        "intended_turnover": 1.536559407387802
+       },
+       {
+        "date": "2022-06-28",
+        "capacity": 2129219.2661324157,
+        "binder": "510760",
+        "scale": 0.10646096330662079,
+        "intended_turnover": 1.6154934807824435
+       },
+       {
+        "date": "2022-07-26",
+        "capacity": 1204831.131664633,
+        "binder": "512040",
+        "scale": 0.06024155658323165,
+        "intended_turnover": 1.5751294791610193
+       },
+       {
+        "date": "2022-08-23",
+        "capacity": 5314086.695123681,
+        "binder": "510760",
+        "scale": 0.26570433475618405,
+        "intended_turnover": 1.1667333836333043
+       },
+       {
+        "date": "2022-09-21",
+        "capacity": 7398423.124821719,
+        "binder": "510760",
+        "scale": 0.36992115624108596,
+        "intended_turnover": 0.9706849370459838
+       },
+       {
+        "date": "2022-10-26",
+        "capacity": 2012421.7064515818,
+        "binder": "510760",
+        "scale": 0.10062108532257909,
+        "intended_turnover": 0.9977894947039307
+       },
+       {
+        "date": "2022-11-23",
+        "capacity": 2724585.87718304,
+        "binder": "510760",
+        "scale": 0.136229293859152,
+        "intended_turnover": 0.8973908328233534
+       },
+       {
+        "date": "2022-12-21",
+        "capacity": 1703285.1700000002,
+        "binder": "159985",
+        "scale": 0.0851642585,
+        "intended_turnover": 1.3827655974034738
+       },
+       {
+        "date": "2023-01-19",
+        "capacity": 1741246.7475,
+        "binder": "510580",
+        "scale": 0.087062337375,
+        "intended_turnover": 1.5589712627629182
+       },
+       {
+        "date": "2023-02-23",
+        "capacity": 1578683.31,
+        "binder": "561550",
+        "scale": 0.0789341655,
+        "intended_turnover": 1.655413633279553
+       },
+       {
+        "date": "2023-03-23",
+        "capacity": 1118777.8281195553,
+        "binder": "510580",
+        "scale": 0.05593889140597776,
+        "intended_turnover": 1.1695043427192033
+       },
+       {
+        "date": "2023-04-21",
+        "capacity": 1312875.991007525,
+        "binder": "515450",
+        "scale": 0.06564379955037625,
+        "intended_turnover": 1.9463106162282466
+       },
+       {
+        "date": "2023-05-24",
+        "capacity": 1189021.38,
+        "binder": "516300",
+        "scale": 0.059451068999999995,
+        "intended_turnover": 1.740651670392687
+       },
+       {
+        "date": "2023-06-21",
+        "capacity": 1313310.1149999998,
+        "binder": "159612",
+        "scale": 0.06566550574999999,
+        "intended_turnover": 1.9060102306667632
+       },
+       {
+        "date": "2023-07-21",
+        "capacity": 1667689.2605206924,
+        "binder": "518680",
+        "scale": 0.08338446302603462,
+        "intended_turnover": 1.5008191820213834
+       },
+       {
+        "date": "2023-08-18",
+        "capacity": 1743768.7412715314,
+        "binder": "159980",
+        "scale": 0.08718843706357657,
+        "intended_turnover": 1.455072294086501
+       },
+       {
+        "date": "2023-09-15",
+        "capacity": 1248295.359370655,
+        "binder": "159612",
+        "scale": 0.06241476796853274,
+        "intended_turnover": 1.778786275168442
+       },
+       {
+        "date": "2023-10-23",
+        "capacity": 6143690.4693213655,
+        "binder": "159612",
+        "scale": 0.3071845234660683,
+        "intended_turnover": 1.1957268097143283
+       },
+       {
+        "date": "2023-11-20",
+        "capacity": 1812630.1144185632,
+        "binder": "159612",
+        "scale": 0.09063150572092817,
+        "intended_turnover": 1.6711166813801668
+       },
+       {
+        "date": "2023-12-18",
+        "capacity": 1025210.76,
+        "binder": "513030",
+        "scale": 0.051260538,
+        "intended_turnover": 1.1276936511953346
+       },
+       {
+        "date": "2024-01-16",
+        "capacity": 1650985.1524999999,
+        "binder": "517180",
+        "scale": 0.082549257625,
+        "intended_turnover": 1.303981030714021
+       },
+       {
+        "date": "2024-02-21",
+        "capacity": 1146104.6024999998,
+        "binder": "159930",
+        "scale": 0.05730523012499999,
+        "intended_turnover": 1.6918809579423657
+       },
+       {
+        "date": "2024-03-20",
+        "capacity": 4574489.444121882,
+        "binder": "159612",
+        "scale": 0.22872447220609413,
+        "intended_turnover": 1.033495877778547
+       },
+       {
+        "date": "2024-04-19",
+        "capacity": 4813570.63102411,
+        "binder": "159612",
+        "scale": 0.2406785315512055,
+        "intended_turnover": 1.153510678459853
+       },
+       {
+        "date": "2024-05-22",
+        "capacity": 1220800.5199999998,
+        "binder": "159659",
+        "scale": 0.06104002599999999,
+        "intended_turnover": 1.7208605642025232
+       },
+       {
+        "date": "2024-06-20",
+        "capacity": 1518066.9349999998,
+        "binder": "159501",
+        "scale": 0.07590334674999999,
+        "intended_turnover": 1.9329251167789026
+       },
+       {
+        "date": "2024-07-18",
+        "capacity": 1677059.2574999998,
+        "binder": "513800",
+        "scale": 0.08385296287499999,
+        "intended_turnover": 1.9926820643782592
+       },
+       {
+        "date": "2024-08-15",
+        "capacity": 1257152.21785,
+        "binder": "561580",
+        "scale": 0.0628576108925,
+        "intended_turnover": 1.8385930715079086
+       },
+       {
+        "date": "2024-09-12",
+        "capacity": 2545249.3297434514,
+        "binder": "513030",
+        "scale": 0.12726246648717257,
+        "intended_turnover": 1.1851211548817884
+       },
+       {
+        "date": "2024-10-21",
+        "capacity": 1544791.2149999996,
+        "binder": "518850",
+        "scale": 0.07723956074999998,
+        "intended_turnover": 1.571841645265884
+       },
+       {
+        "date": "2024-11-18",
+        "capacity": 5382009.202500001,
+        "binder": "513850",
+        "scale": 0.26910046012500005,
+        "intended_turnover": 1.8005367170516786
+       },
+       {
+        "date": "2024-12-16",
+        "capacity": 1606753.071125,
+        "binder": "159655",
+        "scale": 0.08033765355625,
+        "intended_turnover": 1.7485665558983325
+       },
+       {
+        "date": "2025-01-14",
+        "capacity": 3451404.48121001,
+        "binder": "518850",
+        "scale": 0.17257022406050052,
+        "intended_turnover": 1.3744728365411818
+       },
+       {
+        "date": "2025-02-19",
+        "capacity": 1664836.57,
+        "binder": "518600",
+        "scale": 0.0832418285,
+        "intended_turnover": 1.2234915544158442
+       },
+       {
+        "date": "2025-03-19",
+        "capacity": 2019917.6208875705,
+        "binder": "518680",
+        "scale": 0.10099588104437852,
+        "intended_turnover": 1.7564357871530514
+       },
+       {
+        "date": "2025-04-17",
+        "capacity": 1512200.415,
+        "binder": "518860",
+        "scale": 0.07561002075,
+        "intended_turnover": 1.9991309595326983
+       },
+       {
+        "date": "2025-05-20",
+        "capacity": 1085331.2125,
+        "binder": "513950",
+        "scale": 0.054266560624999995,
+        "intended_turnover": 1.959017658656554
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 1155612.2600000002,
+        "binder": "516310",
+        "scale": 0.057780613000000015,
+        "intended_turnover": 1.8710677629495267
+       },
+       {
+        "date": "2025-07-16",
+        "capacity": 1024648.3574999999,
+        "binder": "560880",
+        "scale": 0.051232417875,
+        "intended_turnover": 1.9426973040394326
+       },
+       {
+        "date": "2025-08-13",
+        "capacity": 1127419.8498690615,
+        "binder": "560880",
+        "scale": 0.05637099249345307,
+        "intended_turnover": 1.9149217738706272
+       },
+       {
+        "date": "2025-09-10",
+        "capacity": 2484335.1809382183,
+        "binder": "518600",
+        "scale": 0.12421675904691092,
+        "intended_turnover": 1.588617147544636
+       },
+       {
+        "date": "2025-10-16",
+        "capacity": 2320599.3209479074,
+        "binder": "159830",
+        "scale": 0.11602996604739536,
+        "intended_turnover": 1.762684658942483
+       },
+       {
+        "date": "2025-11-13",
+        "capacity": 1098042.8775,
+        "binder": "159519",
+        "scale": 0.054902143875,
+        "intended_turnover": 1.9995038519335264
+       },
+       {
+        "date": "2025-12-11",
+        "capacity": 2725188.7834032187,
+        "binder": "159830",
+        "scale": 0.13625943917016092,
+        "intended_turnover": 1.8357590955870313
+       },
+       {
+        "date": "2026-01-12",
+        "capacity": 1871797.01805,
+        "binder": "563330",
+        "scale": 0.09358985090250001,
+        "intended_turnover": 1.8992180404847436
+       },
+       {
+        "date": "2026-02-09",
+        "capacity": 1358625.6549999998,
+        "binder": "520890",
+        "scale": 0.06793128274999999,
+        "intended_turnover": 1.8715174817449254
+       },
+       {
+        "date": "2026-03-17",
+        "capacity": 1014263.365,
+        "binder": "159525",
+        "scale": 0.05071316825,
+        "intended_turnover": 1.9982099563094895
+       },
+       {
+        "date": "2026-04-15",
+        "capacity": 1477554.7125,
+        "binder": "562660",
+        "scale": 0.073877735625,
+        "intended_turnover": 1.941019045774334
+       },
+       {
+        "date": "2026-05-18",
+        "capacity": 3330129.2291999995,
+        "binder": "159696",
+        "scale": 0.16650646145999998,
+        "intended_turnover": 1.8690419819289195
+       },
+       {
+        "date": "2026-06-15",
+        "capacity": 2822058.6230990575,
+        "binder": "159519",
+        "scale": 0.14110293115495287,
+        "intended_turnover": 1.8056671675490297
+       },
+       {
+        "date": "2026-07-14",
+        "capacity": 4929742.181715579,
+        "binder": "515300",
+        "scale": 0.24648710908577895,
+        "intended_turnover": 1.8797994964500544
+       },
+       {
+        "date": "2026-08-11",
+        "capacity": 3384921.589423744,
+        "binder": "159561",
+        "scale": 0.1692460794711872,
+        "intended_turnover": 1.7848223463488544
+       },
+       {
+        "date": "2026-09-08",
+        "capacity": 1139535.26965,
+        "binder": "159281",
+        "scale": 0.0569767634825,
+        "intended_turnover": 1.985132682106271
+       },
+       {
+        "date": "2026-10-14",
+        "capacity": 4639443.987097806,
+        "binder": "159577",
+        "scale": 0.2319721993548903,
+        "intended_turnover": 1.938898995266664
+       },
+       {
+        "date": "2026-11-11",
+        "capacity": 1458125.4098469028,
+        "binder": "159519",
+        "scale": 0.07290627049234515,
+        "intended_turnover": 1.7577954130217448
+       }
+      ]
+     }
+    }
+   ],
+   "defer_ladder": [
+    {
+     "gate": 1000000.0,
+     "stats": {
+      "label": "N5_defer_1e+06",
+      "years": 6.92,
+      "start_level": 1.0108,
+      "cagr": 0.0243,
+      "vol": 0.1927,
+      "sharpe": 0.225,
+      "maxdd": -0.4434,
+      "worst_year": -0.1836,
+      "neg_years": 4,
+      "worst_month": -0.081,
+      "pos_months_pct": 0.506
+     },
+     "n_deferred": 74,
+     "n_executed": 10,
+     "cagr_retention": 0.15350600126342387
+    },
+    {
+     "gate": 2000000.0,
+     "stats": {
+      "label": "N5_defer_2e+06",
+      "years": 6.92,
+      "start_level": 1.0,
+      "cagr": 0.1328,
+      "vol": 0.1563,
+      "sharpe": 0.909,
+      "maxdd": -0.2702,
+      "worst_year": -0.0436,
+      "neg_years": 1,
+      "worst_month": -0.1046,
+      "pos_months_pct": 0.578
+     },
+     "n_deferred": 65,
+     "n_executed": 19,
+     "cagr_retention": 0.8389134554643083
+    },
+    {
+     "gate": 5000000.0,
+     "stats": {
+      "label": "N5_defer_5e+06",
+      "years": 6.92,
+      "start_level": 1.0,
+      "cagr": 0.0768,
+      "vol": 0.1191,
+      "sharpe": 0.706,
+      "maxdd": -0.2071,
+      "worst_year": -0.0249,
+      "neg_years": 2,
+      "worst_month": -0.0759,
+      "pos_months_pct": 0.506
+     },
+     "n_deferred": 77,
+     "n_executed": 7,
+     "cagr_retention": 0.48515476942514213
+    },
+    {
+     "gate": 10000000.0,
+     "stats": {
+      "label": "N5_defer_1e+07",
+      "years": 6.92,
+      "start_level": 1.0,
+      "cagr": 0.0,
+      "vol": 0.0,
+      "sharpe": 0.0,
+      "maxdd": 0.0,
+      "worst_year": 0.0,
+      "neg_years": 0,
+      "worst_month": 0.0,
+      "pos_months_pct": 0.0
+     },
+     "n_deferred": 84,
+     "n_executed": 0,
+     "cagr_retention": 0.0
+    },
+    {
+     "gate": 20000000.0,
+     "stats": {
+      "label": "N5_defer_2e+07",
+      "years": 6.92,
+      "start_level": 1.0,
+      "cagr": 0.0,
+      "vol": 0.0,
+      "sharpe": 0.0,
+      "maxdd": 0.0,
+      "worst_year": 0.0,
+      "neg_years": 0,
+      "worst_month": 0.0,
+      "pos_months_pct": 0.0
+     },
+     "n_deferred": 84,
+     "n_executed": 0,
+     "cagr_retention": 0.0
+    }
+   ]
+  },
+  "N35": {
+   "n_hold": 35,
+   "plain": {
+    "stats": {
+     "label": "N35",
+     "years": 6.92,
+     "start_level": 1.0121,
+     "cagr": 0.129,
+     "vol": 0.1527,
+     "sharpe": 0.903,
+     "maxdd": -0.2608,
+     "worst_year": -0.1546,
+     "neg_years": 1,
+     "worst_month": -0.0703,
+     "pos_months_pct": 0.578
+    },
+    "n_rebalances": 84
+   },
+   "partial_ladder": [
+    {
+     "gate": 1000000.0,
+     "arm": {
+      "stats": {
+       "label": "N35_partial_1e+06",
+       "years": 6.92,
+       "start_level": 1.0121,
+       "cagr": 0.129,
+       "vol": 0.1527,
+       "sharpe": 0.903,
+       "maxdd": -0.2608,
+       "worst_year": -0.1546,
+       "neg_years": 1,
+       "worst_month": -0.0703,
+       "pos_months_pct": 0.578
+      },
+      "cagr_retention": 1.0,
+      "n_rebalances": 84,
+      "n_partial": 0,
+      "n_full": 84,
+      "mean_scale_when_partial": null,
+      "mean_cash_weight": 0.0,
+      "max_cash_weight": 0.0,
+      "mean_residual_distance": 0.0,
+      "last_residual_distance": 0.0,
+      "partials": []
+     }
+    },
+    {
+     "gate": 2000000.0,
+     "arm": {
+      "stats": {
+       "label": "N35_partial_2e+06",
+       "years": 6.92,
+       "start_level": 1.0121,
+       "cagr": 0.1294,
+       "vol": 0.1528,
+       "sharpe": 0.906,
+       "maxdd": -0.2594,
+       "worst_year": -0.153,
+       "neg_years": 1,
+       "worst_month": -0.0703,
+       "pos_months_pct": 0.578
+      },
+      "cagr_retention": 1.0031007751937984,
+      "n_rebalances": 84,
+      "n_partial": 2,
+      "n_full": 82,
+      "mean_scale_when_partial": 0.8293313175,
+      "mean_cash_weight": 0.0,
+      "max_cash_weight": 0.0,
+      "mean_residual_distance": 0.0027431696462585035,
+      "last_residual_distance": 0.0,
+      "partials": [
+       {
+        "date": "2020-08-31",
+        "capacity": 1587276.18,
+        "binder": "510360",
+        "scale": 0.79363809,
+        "intended_turnover": 0.7428571428571429
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 1730049.09,
+        "binder": "510650",
+        "scale": 0.865024545,
+        "intended_turnover": 0.5714285714285714
+       }
+      ]
+     }
+    },
+    {
+     "gate": 5000000.0,
+     "arm": {
+      "stats": {
+       "label": "N35_partial_5e+06",
+       "years": 6.92,
+       "start_level": 1.0121,
+       "cagr": 0.1271,
+       "vol": 0.153,
+       "sharpe": 0.891,
+       "maxdd": -0.2523,
+       "worst_year": -0.1443,
+       "neg_years": 1,
+       "worst_month": -0.0703,
+       "pos_months_pct": 0.566
+      },
+      "cagr_retention": 0.9852713178294573,
+      "n_rebalances": 84,
+      "n_partial": 21,
+      "n_full": 63,
+      "mean_scale_when_partial": 0.7564181043157261,
+      "mean_cash_weight": 0.0,
+      "max_cash_weight": 0.0,
+      "mean_residual_distance": 0.05190838317976897,
+      "last_residual_distance": 0.0,
+      "partials": [
+       {
+        "date": "2020-03-06",
+        "capacity": 3717744.764999999,
+        "binder": "510360",
+        "scale": 0.7435489529999998,
+        "intended_turnover": 0.34285714285714286
+       },
+       {
+        "date": "2020-06-04",
+        "capacity": 4068565.6964750006,
+        "binder": "510390",
+        "scale": 0.8137131392950001,
+        "intended_turnover": 0.34285714285714286
+       },
+       {
+        "date": "2020-08-03",
+        "capacity": 4645253.314625001,
+        "binder": "510590",
+        "scale": 0.9290506629250002,
+        "intended_turnover": 0.6857142857142857
+       },
+       {
+        "date": "2020-08-31",
+        "capacity": 1708492.5971665087,
+        "binder": "510360",
+        "scale": 0.3416985194333017,
+        "intended_turnover": 0.7388028950242858
+       },
+       {
+        "date": "2020-09-28",
+        "capacity": 4477555.381289364,
+        "binder": "510360",
+        "scale": 0.8955110762578727,
+        "intended_turnover": 0.7716244100400108
+       },
+       {
+        "date": "2020-12-01",
+        "capacity": 4953986.87,
+        "binder": "515580",
+        "scale": 0.990797374,
+        "intended_turnover": 0.6285714285714286
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 3994897.3575,
+        "binder": "515860",
+        "scale": 0.7989794715,
+        "intended_turnover": 1.0857142857142856
+       },
+       {
+        "date": "2021-04-29",
+        "capacity": 2770490.87,
+        "binder": "510360",
+        "scale": 0.554098174,
+        "intended_turnover": 1.0285714285714285
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 2336802.2293000002,
+        "binder": "512960",
+        "scale": 0.46736044586000003,
+        "intended_turnover": 0.9142857142857143
+       },
+       {
+        "date": "2021-08-25",
+        "capacity": 1237905.9063020565,
+        "binder": "512960",
+        "scale": 0.24758118126041131,
+        "intended_turnover": 1.009325586897143
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 1730049.09,
+        "binder": "510650",
+        "scale": 0.346009818,
+        "intended_turnover": 0.5714285714285714
+       },
+       {
+        "date": "2022-06-28",
+        "capacity": 4238564.0584433125,
+        "binder": "510650",
+        "scale": 0.8477128116886625,
+        "intended_turnover": 1.1845742337142857
+       },
+       {
+        "date": "2022-09-21",
+        "capacity": 4323562.110000001,
+        "binder": "159939",
+        "scale": 0.8647124220000002,
+        "intended_turnover": 0.7999999999999999
+       },
+       {
+        "date": "2023-07-21",
+        "capacity": 4412091.109999999,
+        "binder": "513530",
+        "scale": 0.8824182219999999,
+        "intended_turnover": 1.0857142857142856
+       },
+       {
+        "date": "2023-09-15",
+        "capacity": 4322913.612500001,
+        "binder": "515020",
+        "scale": 0.8645827225000001,
+        "intended_turnover": 0.6857142857142857
+       },
+       {
+        "date": "2023-10-23",
+        "capacity": 4437066.305000001,
+        "binder": "513030",
+        "scale": 0.8874132610000002,
+        "intended_turnover": 0.6285714285714286
+       },
+       {
+        "date": "2024-03-20",
+        "capacity": 4837205.94,
+        "binder": "515020",
+        "scale": 0.9674411880000001,
+        "intended_turnover": 1.5999999999999999
+       },
+       {
+        "date": "2024-05-22",
+        "capacity": 3496150.0220500003,
+        "binder": "159831",
+        "scale": 0.69923000441,
+        "intended_turnover": 1.2571428571428571
+       },
+       {
+        "date": "2025-04-17",
+        "capacity": 4166637.5800000005,
+        "binder": "159712",
+        "scale": 0.8333275160000001,
+        "intended_turnover": 0.9714285714285714
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 4934987.1899999995,
+        "binder": "562890",
+        "scale": 0.986997438,
+        "intended_turnover": 0.9142857142857143
+       },
+       {
+        "date": "2026-09-08",
+        "capacity": 4612978.947500001,
+        "binder": "159588",
+        "scale": 0.9225957895000001,
+        "intended_turnover": 1.3714285714285714
+       }
+      ]
+     }
+    },
+    {
+     "gate": 10000000.0,
+     "arm": {
+      "stats": {
+       "label": "N35_partial_1e+07",
+       "years": 6.92,
+       "start_level": 1.009,
+       "cagr": 0.117,
+       "vol": 0.1482,
+       "sharpe": 0.851,
+       "maxdd": -0.229,
+       "worst_year": -0.1414,
+       "neg_years": 1,
+       "worst_month": -0.0704,
+       "pos_months_pct": 0.639
+      },
+      "cagr_retention": 0.9069767441860466,
+      "n_rebalances": 84,
+      "n_partial": 83,
+      "n_full": 1,
+      "mean_scale_when_partial": 0.6457042917224451,
+      "mean_cash_weight": 0.0045745573500353106,
+      "max_cash_weight": 0.2545215967500001,
+      "mean_residual_distance": 0.3355396988071803,
+      "last_residual_distance": 0.3674673365909349,
+      "partials": [
+       {
+        "date": "2020-01-02",
+        "capacity": 7454784.0325,
+        "binder": "512090",
+        "scale": 0.7454784032499999,
+        "intended_turnover": 1.0
+       },
+       {
+        "date": "2020-02-07",
+        "capacity": 7142509.867500001,
+        "binder": "510360",
+        "scale": 0.7142509867500001,
+        "intended_turnover": 0.55271295805
+       },
+       {
+        "date": "2020-03-06",
+        "capacity": 5205095.735207255,
+        "binder": "510360",
+        "scale": 0.5205095735207255,
+        "intended_turnover": 0.4149957902948689
+       },
+       {
+        "date": "2020-04-03",
+        "capacity": 6479690.055448944,
+        "binder": "159929",
+        "scale": 0.6479690055448943,
+        "intended_turnover": 0.29611355989415705
+       },
+       {
+        "date": "2020-05-07",
+        "capacity": 5568480.6915022265,
+        "binder": "512160",
+        "scale": 0.5568480691502227,
+        "intended_turnover": 0.3665053290884965
+       },
+       {
+        "date": "2020-06-04",
+        "capacity": 4090820.990845762,
+        "binder": "510390",
+        "scale": 0.4090820990845762,
+        "intended_turnover": 0.41207650360029047
+       },
+       {
+        "date": "2020-07-06",
+        "capacity": 8001884.279558157,
+        "binder": "159929",
+        "scale": 0.8001884279558157,
+        "intended_turnover": 0.646598386855254
+       },
+       {
+        "date": "2020-08-03",
+        "capacity": 5746386.71395135,
+        "binder": "510590",
+        "scale": 0.574638671395135,
+        "intended_turnover": 0.710575349733526
+       },
+       {
+        "date": "2020-08-31",
+        "capacity": 2749377.7189440923,
+        "binder": "510360",
+        "scale": 0.2749377718944092,
+        "intended_turnover": 0.7151266584672837
+       },
+       {
+        "date": "2020-09-28",
+        "capacity": 6542019.347959722,
+        "binder": "510360",
+        "scale": 0.6542019347959722,
+        "intended_turnover": 0.8178440640268798
+       },
+       {
+        "date": "2020-11-03",
+        "capacity": 7611689.443867503,
+        "binder": "510210",
+        "scale": 0.7611689443867503,
+        "intended_turnover": 0.3834071141242425
+       },
+       {
+        "date": "2020-12-01",
+        "capacity": 6508393.316008537,
+        "binder": "515580",
+        "scale": 0.6508393316008537,
+        "intended_turnover": 0.6592810374259849
+       },
+       {
+        "date": "2020-12-29",
+        "capacity": 6184195.477193328,
+        "binder": "512090",
+        "scale": 0.6184195477193327,
+        "intended_turnover": 0.8560266905034578
+       },
+       {
+        "date": "2021-01-27",
+        "capacity": 7550902.336647501,
+        "binder": "512990",
+        "scale": 0.7550902336647501,
+        "intended_turnover": 0.9608778269114279
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 5290622.470524074,
+        "binder": "515860",
+        "scale": 0.5290622470524073,
+        "intended_turnover": 1.1577852061193623
+       },
+       {
+        "date": "2021-03-31",
+        "capacity": 4533657.825154379,
+        "binder": "515860",
+        "scale": 0.4533657825154379,
+        "intended_turnover": 0.9768742978666599
+       },
+       {
+        "date": "2021-04-29",
+        "capacity": 4652475.929492236,
+        "binder": "159968",
+        "scale": 0.46524759294922363,
+        "intended_turnover": 1.1323991701807434
+       },
+       {
+        "date": "2021-06-01",
+        "capacity": 7408989.336070459,
+        "binder": "513660",
+        "scale": 0.740898933607046,
+        "intended_turnover": 1.0814525120074672
+       },
+       {
+        "date": "2021-06-30",
+        "capacity": 7384063.158851077,
+        "binder": "512380",
+        "scale": 0.7384063158851076,
+        "intended_turnover": 1.0909666598472136
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 3164656.3403225206,
+        "binder": "512960",
+        "scale": 0.3164656340322521,
+        "intended_turnover": 0.9624891839719544
+       },
+       {
+        "date": "2021-08-25",
+        "capacity": 1306367.2736623227,
+        "binder": "512960",
+        "scale": 0.13063672736623227,
+        "intended_turnover": 1.0406960169944424
+       },
+       {
+        "date": "2021-09-24",
+        "capacity": 5201732.540771769,
+        "binder": "512950",
+        "scale": 0.520173254077177,
+        "intended_turnover": 1.0207324648316765
+       },
+       {
+        "date": "2021-10-29",
+        "capacity": 3789238.313921446,
+        "binder": "512950",
+        "scale": 0.3789238313921446,
+        "intended_turnover": 0.9471822183617212
+       },
+       {
+        "date": "2021-11-26",
+        "capacity": 2415578.0337670585,
+        "binder": "512950",
+        "scale": 0.24155780337670585,
+        "intended_turnover": 0.8510492856003338
+       },
+       {
+        "date": "2022-01-24",
+        "capacity": 6810933.29,
+        "binder": "512380",
+        "scale": 0.681093329,
+        "intended_turnover": 0.5142857142857142
+       },
+       {
+        "date": "2022-02-28",
+        "capacity": 5798193.8875,
+        "binder": "515770",
+        "scale": 0.57981938875,
+        "intended_turnover": 0.6650179052571429
+       },
+       {
+        "date": "2022-03-28",
+        "capacity": 7329649.338374999,
+        "binder": "510800",
+        "scale": 0.7329649338374999,
+        "intended_turnover": 0.6279582602721379
+       },
+       {
+        "date": "2022-04-27",
+        "capacity": 6008147.932500001,
+        "binder": "512090",
+        "scale": 0.6008147932500001,
+        "intended_turnover": 0.47389171729661
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 1844021.980037802,
+        "binder": "510650",
+        "scale": 0.1844021980037802,
+        "intended_turnover": 0.5762931584278173
+       },
+       {
+        "date": "2022-06-28",
+        "capacity": 3622610.1531045367,
+        "binder": "510650",
+        "scale": 0.3622610153104537,
+        "intended_turnover": 1.2064175673566375
+       },
+       {
+        "date": "2022-07-26",
+        "capacity": 4443396.036028921,
+        "binder": "510650",
+        "scale": 0.44433960360289204,
+        "intended_turnover": 0.8688763997843767
+       },
+       {
+        "date": "2022-08-23",
+        "capacity": 7209551.274353007,
+        "binder": "510650",
+        "scale": 0.7209551274353007,
+        "intended_turnover": 0.9699818229806645
+       },
+       {
+        "date": "2022-09-21",
+        "capacity": 5996991.970055726,
+        "binder": "159939",
+        "scale": 0.5996991970055726,
+        "intended_turnover": 0.8086198034576609
+       },
+       {
+        "date": "2022-10-26",
+        "capacity": 8126048.682699667,
+        "binder": "510710",
+        "scale": 0.8126048682699667,
+        "intended_turnover": 0.5548900139843482
+       },
+       {
+        "date": "2022-11-23",
+        "capacity": 7373007.979863686,
+        "binder": "512890",
+        "scale": 0.7373007979863686,
+        "intended_turnover": 0.5090744442125742
+       },
+       {
+        "date": "2022-12-21",
+        "capacity": 7227327.905,
+        "binder": "515100",
+        "scale": 0.7227327905,
+        "intended_turnover": 0.8258251471640538
+       },
+       {
+        "date": "2023-01-19",
+        "capacity": 6145042.246845204,
+        "binder": "510800",
+        "scale": 0.6145042246845205,
+        "intended_turnover": 1.0961771421155742
+       },
+       {
+        "date": "2023-02-23",
+        "capacity": 7405537.79,
+        "binder": "515900",
+        "scale": 0.740553779,
+        "intended_turnover": 0.7848930012402928
+       },
+       {
+        "date": "2023-03-23",
+        "capacity": 7746544.725144451,
+        "binder": "516300",
+        "scale": 0.7746544725144451,
+        "intended_turnover": 0.6350870704456112
+       },
+       {
+        "date": "2023-04-21",
+        "capacity": 7169144.535484821,
+        "binder": "512040",
+        "scale": 0.716914453548482,
+        "intended_turnover": 0.75616137215806
+       },
+       {
+        "date": "2023-05-24",
+        "capacity": 8368922.43485008,
+        "binder": "159610",
+        "scale": 0.836892243485008,
+        "intended_turnover": 1.0409673417179492
+       },
+       {
+        "date": "2023-06-21",
+        "capacity": 7573800.745000001,
+        "binder": "560880",
+        "scale": 0.7573800745000001,
+        "intended_turnover": 1.2257715281149604
+       },
+       {
+        "date": "2023-07-21",
+        "capacity": 5615128.681116233,
+        "binder": "513530",
+        "scale": 0.5615128681116233,
+        "intended_turnover": 1.055318991460586
+       },
+       {
+        "date": "2023-08-18",
+        "capacity": 7467501.912500001,
+        "binder": "515020",
+        "scale": 0.7467501912500001,
+        "intended_turnover": 0.8405699698009202
+       },
+       {
+        "date": "2023-09-15",
+        "capacity": 5788968.872259394,
+        "binder": "515020",
+        "scale": 0.5788968872259395,
+        "intended_turnover": 0.7004802763582088
+       },
+       {
+        "date": "2023-10-23",
+        "capacity": 4654731.539372865,
+        "binder": "513030",
+        "scale": 0.4654731539372865,
+        "intended_turnover": 0.6560415847740442
+       },
+       {
+        "date": "2023-11-20",
+        "capacity": 8003600.850000001,
+        "binder": "159888",
+        "scale": 0.8003600850000001,
+        "intended_turnover": 0.9761062276333481
+       },
+       {
+        "date": "2023-12-18",
+        "capacity": 5612439.969812177,
+        "binder": "159612",
+        "scale": 0.5612439969812177,
+        "intended_turnover": 0.8282467774295744
+       },
+       {
+        "date": "2024-01-16",
+        "capacity": 7257401.29043041,
+        "binder": "512960",
+        "scale": 0.725740129043041,
+        "intended_turnover": 0.6978865245630546
+       },
+       {
+        "date": "2024-02-21",
+        "capacity": 8022877.905636322,
+        "binder": "159930",
+        "scale": 0.8022877905636322,
+        "intended_turnover": 0.7276921753916209
+       },
+       {
+        "date": "2024-03-20",
+        "capacity": 5303217.801505488,
+        "binder": "159662",
+        "scale": 0.5303217801505489,
+        "intended_turnover": 1.5507179749271498
+       },
+       {
+        "date": "2024-04-19",
+        "capacity": 5997010.617785656,
+        "binder": "159612",
+        "scale": 0.5997010617785656,
+        "intended_turnover": 1.1473160392593627
+       },
+       {
+        "date": "2024-05-22",
+        "capacity": 5829821.297433225,
+        "binder": "159831",
+        "scale": 0.5829821297433225,
+        "intended_turnover": 1.223550675486477
+       },
+       {
+        "date": "2024-06-20",
+        "capacity": 6079289.335708749,
+        "binder": "159831",
+        "scale": 0.6079289335708749,
+        "intended_turnover": 0.9918642806954102
+       },
+       {
+        "date": "2024-07-18",
+        "capacity": 7660889.724005605,
+        "binder": "517090",
+        "scale": 0.7660889724005605,
+        "intended_turnover": 1.0723562783812899
+       },
+       {
+        "date": "2024-08-15",
+        "capacity": 7073166.618846419,
+        "binder": "516310",
+        "scale": 0.7073166618846419,
+        "intended_turnover": 0.8436468506171791
+       },
+       {
+        "date": "2024-09-12",
+        "capacity": 7970367.979809316,
+        "binder": "510680",
+        "scale": 0.7970367979809316,
+        "intended_turnover": 0.9655886682985176
+       },
+       {
+        "date": "2024-10-21",
+        "capacity": 7676953.1895,
+        "binder": "159954",
+        "scale": 0.76769531895,
+        "intended_turnover": 1.0239757962069749
+       },
+       {
+        "date": "2024-11-18",
+        "capacity": 6820516.571810732,
+        "binder": "159655",
+        "scale": 0.6820516571810732,
+        "intended_turnover": 0.8051195094903747
+       },
+       {
+        "date": "2024-12-16",
+        "capacity": 7964149.97,
+        "binder": "159696",
+        "scale": 0.796414997,
+        "intended_turnover": 0.7778497333875377
+       },
+       {
+        "date": "2025-01-14",
+        "capacity": 7977399.951649716,
+        "binder": "516310",
+        "scale": 0.7977399951649716,
+        "intended_turnover": 1.3839197627489201
+       },
+       {
+        "date": "2025-02-19",
+        "capacity": 7202682.864999999,
+        "binder": "518890",
+        "scale": 0.7202682865,
+        "intended_turnover": 1.0741564377031072
+       },
+       {
+        "date": "2025-03-19",
+        "capacity": 7356757.1525,
+        "binder": "510850",
+        "scale": 0.73567571525,
+        "intended_turnover": 0.9732720766972537
+       },
+       {
+        "date": "2025-04-17",
+        "capacity": 5663687.809219145,
+        "binder": "159712",
+        "scale": 0.5663687809219146,
+        "intended_turnover": 1.097378082823432
+       },
+       {
+        "date": "2025-05-20",
+        "capacity": 7517737.4531000005,
+        "binder": "563350",
+        "scale": 0.7517737453100001,
+        "intended_turnover": 1.2770143551842867
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 6564458.017837558,
+        "binder": "562890",
+        "scale": 0.6564458017837558,
+        "intended_turnover": 1.022260345921363
+       },
+       {
+        "date": "2025-07-16",
+        "capacity": 7172538.5025,
+        "binder": "560880",
+        "scale": 0.71725385025,
+        "intended_turnover": 1.4917608463337337
+       },
+       {
+        "date": "2025-08-13",
+        "capacity": 7374961.3,
+        "binder": "588150",
+        "scale": 0.73749613,
+        "intended_turnover": 1.2782358763329305
+       },
+       {
+        "date": "2025-09-10",
+        "capacity": 6722288.306455315,
+        "binder": "560880",
+        "scale": 0.6722288306455315,
+        "intended_turnover": 1.8611790677021423
+       },
+       {
+        "date": "2025-10-16",
+        "capacity": 7515718.390640054,
+        "binder": "159726",
+        "scale": 0.7515718390640054,
+        "intended_turnover": 1.5192598119649097
+       },
+       {
+        "date": "2025-11-13",
+        "capacity": 7044107.651,
+        "binder": "159307",
+        "scale": 0.7044107651,
+        "intended_turnover": 1.5304918917245036
+       },
+       {
+        "date": "2025-12-11",
+        "capacity": 6580190.313019945,
+        "binder": "159333",
+        "scale": 0.6580190313019946,
+        "intended_turnover": 1.5793294183440416
+       },
+       {
+        "date": "2026-01-12",
+        "capacity": 8851759.778854812,
+        "binder": "562660",
+        "scale": 0.8851759778854812,
+        "intended_turnover": 1.1293728077975829
+       },
+       {
+        "date": "2026-02-09",
+        "capacity": 8608859.998238117,
+        "binder": "159726",
+        "scale": 0.8608859998238116,
+        "intended_turnover": 1.0801862241027305
+       },
+       {
+        "date": "2026-03-17",
+        "capacity": 7099843.555000001,
+        "binder": "159525",
+        "scale": 0.7099843555,
+        "intended_turnover": 1.8361725472678558
+       },
+       {
+        "date": "2026-04-15",
+        "capacity": 6785018.584236758,
+        "binder": "159726",
+        "scale": 0.6785018584236758,
+        "intended_turnover": 1.696643938123888
+       },
+       {
+        "date": "2026-05-18",
+        "capacity": 7757746.508903075,
+        "binder": "159612",
+        "scale": 0.7757746508903075,
+        "intended_turnover": 1.206930523858665
+       },
+       {
+        "date": "2026-06-15",
+        "capacity": 5907553.770593351,
+        "binder": "515380",
+        "scale": 0.5907553770593351,
+        "intended_turnover": 1.4693463203811643
+       },
+       {
+        "date": "2026-07-14",
+        "capacity": 7694245.177477594,
+        "binder": "159712",
+        "scale": 0.7694245177477594,
+        "intended_turnover": 1.6672085202335054
+       },
+       {
+        "date": "2026-08-11",
+        "capacity": 6862798.428703887,
+        "binder": "159712",
+        "scale": 0.6862798428703888,
+        "intended_turnover": 1.4116692651394158
+       },
+       {
+        "date": "2026-09-08",
+        "capacity": 6721717.088769589,
+        "binder": "159588",
+        "scale": 0.6721717088769589,
+        "intended_turnover": 1.2828857460865286
+       },
+       {
+        "date": "2026-10-14",
+        "capacity": 8665366.87438328,
+        "binder": "513810",
+        "scale": 0.866536687438328,
+        "intended_turnover": 1.235360364660636
+       },
+       {
+        "date": "2026-11-11",
+        "capacity": 7306606.3875,
+        "binder": "159549",
+        "scale": 0.73066063875,
+        "intended_turnover": 1.3643283881218653
+       }
+      ]
+     }
+    },
+    {
+     "gate": 20000000.0,
+     "arm": {
+      "stats": {
+       "label": "N35_partial_2e+07",
+       "years": 6.92,
+       "start_level": 1.0045,
+       "cagr": 0.0913,
+       "vol": 0.1409,
+       "sharpe": 0.715,
+       "maxdd": -0.2408,
+       "worst_year": -0.1501,
+       "neg_years": 1,
+       "worst_month": -0.0682,
+       "pos_months_pct": 0.614
+      },
+      "cagr_retention": 0.7077519379844962,
+      "n_rebalances": 84,
+      "n_partial": 84,
+      "n_full": 0,
+      "mean_scale_when_partial": 0.3639034898817607,
+      "mean_cash_weight": 0.019995988505990173,
+      "max_cash_weight": 0.627260798375,
+      "mean_residual_distance": 0.6592448153738465,
+      "last_residual_distance": 0.8712676452557178,
+      "partials": [
+       {
+        "date": "2020-01-02",
+        "capacity": 7454784.0325,
+        "binder": "512090",
+        "scale": 0.37273920162499996,
+        "intended_turnover": 1.0
+       },
+       {
+        "date": "2020-02-07",
+        "capacity": 7142509.867500001,
+        "binder": "510360",
+        "scale": 0.35712549337500005,
+        "intended_turnover": 0.776356479025
+       },
+       {
+        "date": "2020-03-06",
+        "capacity": 8130066.210000001,
+        "binder": "512100",
+        "scale": 0.40650331050000005,
+        "intended_turnover": 0.6352356450237172
+       },
+       {
+        "date": "2020-04-03",
+        "capacity": 9041680.189841142,
+        "binder": "159929",
+        "scale": 0.45208400949205707,
+        "intended_turnover": 0.44255482372193033
+       },
+       {
+        "date": "2020-05-07",
+        "capacity": 6330208.947643538,
+        "binder": "512160",
+        "scale": 0.3165104473821769,
+        "intended_turnover": 0.46410061264663305
+       },
+       {
+        "date": "2020-06-04",
+        "capacity": 4469119.109490936,
+        "binder": "510390",
+        "scale": 0.22345595547454677,
+        "intended_turnover": 0.49801786306251433
+       },
+       {
+        "date": "2020-07-06",
+        "capacity": 8562869.857764937,
+        "binder": "510590",
+        "scale": 0.4281434928882468,
+        "intended_turnover": 0.6910807688038992
+       },
+       {
+        "date": "2020-08-03",
+        "capacity": 7128211.7025,
+        "binder": "159958",
+        "scale": 0.35641058512499996,
+        "intended_turnover": 0.763953796136881
+       },
+       {
+        "date": "2020-08-31",
+        "capacity": 4178384.705917214,
+        "binder": "510390",
+        "scale": 0.2089192352958607,
+        "intended_turnover": 0.6969267814242168
+       },
+       {
+        "date": "2020-09-28",
+        "capacity": 6676701.057143261,
+        "binder": "512990",
+        "scale": 0.33383505285716303,
+        "intended_turnover": 0.7921465505557037
+       },
+       {
+        "date": "2020-11-03",
+        "capacity": 7533789.415853304,
+        "binder": "510390",
+        "scale": 0.3766894707926652,
+        "intended_turnover": 0.5579322819486645
+       },
+       {
+        "date": "2020-12-01",
+        "capacity": 10369821.696225397,
+        "binder": "512380",
+        "scale": 0.5184910848112698,
+        "intended_turnover": 0.756899177821661
+       },
+       {
+        "date": "2020-12-29",
+        "capacity": 6296134.084874718,
+        "binder": "512090",
+        "scale": 0.3148067042437359,
+        "intended_turnover": 0.8375099019836407
+       },
+       {
+        "date": "2021-01-27",
+        "capacity": 7647172.060500001,
+        "binder": "515350",
+        "scale": 0.382358603025,
+        "intended_turnover": 0.9418369947886012
+       },
+       {
+        "date": "2021-03-03",
+        "capacity": 7402787.9625,
+        "binder": "512810",
+        "scale": 0.370139398125,
+        "intended_turnover": 1.2572685358695126
+       },
+       {
+        "date": "2021-03-31",
+        "capacity": 6694155.389395236,
+        "binder": "515860",
+        "scale": 0.33470776946976183,
+        "intended_turnover": 1.0296334081020007
+       },
+       {
+        "date": "2021-04-29",
+        "capacity": 5319682.2658904465,
+        "binder": "159968",
+        "scale": 0.2659841132945223,
+        "intended_turnover": 1.1730415011882804
+       },
+       {
+        "date": "2021-06-01",
+        "capacity": 7480430.7025,
+        "binder": "515750",
+        "scale": 0.37402153512499997,
+        "intended_turnover": 1.1322788739770804
+       },
+       {
+        "date": "2021-06-30",
+        "capacity": 7758551.668380289,
+        "binder": "512380",
+        "scale": 0.38792758341901445,
+        "intended_turnover": 1.1688768458617862
+       },
+       {
+        "date": "2021-07-28",
+        "capacity": 6023810.446023212,
+        "binder": "512960",
+        "scale": 0.3011905223011606,
+        "intended_turnover": 1.0259015671556748
+       },
+       {
+        "date": "2021-08-25",
+        "capacity": 2432268.984056369,
+        "binder": "512960",
+        "scale": 0.12161344920281844,
+        "intended_turnover": 1.0407192744687985
+       },
+       {
+        "date": "2021-09-24",
+        "capacity": 9022690.1006413,
+        "binder": "159939",
+        "scale": 0.45113450503206504,
+        "intended_turnover": 1.0447512662563734
+       },
+       {
+        "date": "2021-10-29",
+        "capacity": 6104250.730643813,
+        "binder": "512950",
+        "scale": 0.3052125365321906,
+        "intended_turnover": 0.9414884590187963
+       },
+       {
+        "date": "2021-11-26",
+        "capacity": 3478519.2192846234,
+        "binder": "512950",
+        "scale": 0.17392596096423116,
+        "intended_turnover": 0.8819207948709781
+       },
+       {
+        "date": "2021-12-24",
+        "capacity": 10423572.742893074,
+        "binder": "159968",
+        "scale": 0.5211786371446537,
+        "intended_turnover": 0.783428345369036
+       },
+       {
+        "date": "2022-01-24",
+        "capacity": 7740476.061866671,
+        "binder": "512960",
+        "scale": 0.38702380309333356,
+        "intended_turnover": 0.6777011740959598
+       },
+       {
+        "date": "2022-02-28",
+        "capacity": 7958971.523624042,
+        "binder": "515770",
+        "scale": 0.3979485761812021,
+        "intended_turnover": 0.7399859150590568
+       },
+       {
+        "date": "2022-03-28",
+        "capacity": 7702921.426990457,
+        "binder": "510800",
+        "scale": 0.38514607134952283,
+        "intended_turnover": 0.6814514443674113
+       },
+       {
+        "date": "2022-04-27",
+        "capacity": 6141674.815566675,
+        "binder": "512090",
+        "scale": 0.3070837407783337,
+        "intended_turnover": 0.5545027438459194
+       },
+       {
+        "date": "2022-05-30",
+        "capacity": 2233283.793591275,
+        "binder": "510650",
+        "scale": 0.11166418967956375,
+        "intended_turnover": 0.6631136430832403
+       },
+       {
+        "date": "2022-06-28",
+        "capacity": 4028081.9548278195,
+        "binder": "510650",
+        "scale": 0.20140409774139098,
+        "intended_turnover": 1.2048013369430317
+       },
+       {
+        "date": "2022-07-26",
+        "capacity": 3945550.5322913234,
+        "binder": "510650",
+        "scale": 0.19727752661456618,
+        "intended_turnover": 0.8096157128527977
+       },
+       {
+        "date": "2022-08-23",
+        "capacity": 4431439.700176529,
+        "binder": "510650",
+        "scale": 0.22157198500882644,
+        "intended_turnover": 0.9742735217946088
+       },
+       {
+        "date": "2022-09-21",
+        "capacity": 6222477.70044902,
+        "binder": "510650",
+        "scale": 0.311123885022451,
+        "intended_turnover": 0.8393612514942934
+       },
+       {
+        "date": "2022-10-26",
+        "capacity": 7710560.5945812,
+        "binder": "510650",
+        "scale": 0.38552802972906,
+        "intended_turnover": 0.6721364644026262
+       },
+       {
+        "date": "2022-11-23",
+        "capacity": 7932526.120571927,
+        "binder": "510800",
+        "scale": 0.39662630602859633,
+        "intended_turnover": 0.6552888845977314
+       },
+       {
+        "date": "2022-12-21",
+        "capacity": 7227327.905,
+        "binder": "515100",
+        "scale": 0.36136639525,
+        "intended_turnover": 0.9083974449694927
+       },
+       {
+        "date": "2023-01-19",
+        "capacity": 7998056.415680597,
+        "binder": "159981",
+        "scale": 0.39990282078402983,
+        "intended_turnover": 0.9515990865336936
+       },
+       {
+        "date": "2023-02-23",
+        "capacity": 7405537.79,
+        "binder": "515900",
+        "scale": 0.3702768895,
+        "intended_turnover": 0.8035087055058446
+       },
+       {
+        "date": "2023-03-23",
+        "capacity": 9474468.221025685,
+        "binder": "512960",
+        "scale": 0.47372341105128424,
+        "intended_turnover": 0.7543495638271843
+       },
+       {
+        "date": "2023-04-21",
+        "capacity": 7212417.2537739845,
+        "binder": "518680",
+        "scale": 0.36062086268869925,
+        "intended_turnover": 0.8216497465883661
+       },
+       {
+        "date": "2023-05-24",
+        "capacity": 9335804.450000001,
+        "binder": "561560",
+        "scale": 0.4667902225000001,
+        "intended_turnover": 1.0354296438930979
+       },
+       {
+        "date": "2023-06-21",
+        "capacity": 7573800.745000001,
+        "binder": "560880",
+        "scale": 0.37869003725000006,
+        "intended_turnover": 1.2747517589381638
+       },
+       {
+        "date": "2023-07-21",
+        "capacity": 7033825.333129866,
+        "binder": "512820",
+        "scale": 0.3516912666564933,
+        "intended_turnover": 1.002878870741239
+       },
+       {
+        "date": "2023-08-18",
+        "capacity": 7467501.912500001,
+        "binder": "515020",
+        "scale": 0.37337509562500004,
+        "intended_turnover": 0.9707011300134336
+       },
+       {
+        "date": "2023-09-15",
+        "capacity": 8521096.673466396,
+        "binder": "513690",
+        "scale": 0.42605483367331975,
+        "intended_turnover": 0.8145279128742119
+       },
+       {
+        "date": "2023-10-23",
+        "capacity": 5786193.37835503,
+        "binder": "513030",
+        "scale": 0.2893096689177515,
+        "intended_turnover": 0.76783015691423
+       },
+       {
+        "date": "2023-11-20",
+        "capacity": 8003600.850000001,
+        "binder": "159888",
+        "scale": 0.40018004250000005,
+        "intended_turnover": 0.9666276680706113
+       },
+       {
+        "date": "2023-12-18",
+        "capacity": 5802393.896608099,
+        "binder": "159612",
+        "scale": 0.29011969483040495,
+        "intended_turnover": 0.7977511207088404
+       },
+       {
+        "date": "2024-01-16",
+        "capacity": 8467397.285942258,
+        "binder": "516910",
+        "scale": 0.42336986429711293,
+        "intended_turnover": 0.7243945249794296
+       },
+       {
+        "date": "2024-02-21",
+        "capacity": 8076070.330215839,
+        "binder": "159930",
+        "scale": 0.40380351651079194,
+        "intended_turnover": 0.8643940581609235
+       },
+       {
+        "date": "2024-03-20",
+        "capacity": 7054486.705,
+        "binder": "560680",
+        "scale": 0.35272433525,
+        "intended_turnover": 1.4315726660232844
+       },
+       {
+        "date": "2024-04-19",
+        "capacity": 6354572.057475088,
+        "binder": "159612",
+        "scale": 0.31772860287375443,
+        "intended_turnover": 1.05838908981624
+       },
+       {
+        "date": "2024-05-22",
+        "capacity": 5950424.092055867,
+        "binder": "159612",
+        "scale": 0.29752120460279335,
+        "intended_turnover": 1.2132398231372048
+       },
+       {
+        "date": "2024-06-20",
+        "capacity": 6811656.902559267,
+        "binder": "159831",
+        "scale": 0.3405828451279634,
+        "intended_turnover": 1.0559136401122264
+       },
+       {
+        "date": "2024-07-18",
+        "capacity": 7912546.345183405,
+        "binder": "516310",
+        "scale": 0.3956273172591703,
+        "intended_turnover": 1.1260427324052569
+       },
+       {
+        "date": "2024-08-15",
+        "capacity": 8707756.186464906,
+        "binder": "512960",
+        "scale": 0.4353878093232453,
+        "intended_turnover": 0.8917206095361694
+       },
+       {
+        "date": "2024-09-12",
+        "capacity": 9374110.969864106,
+        "binder": "512820",
+        "scale": 0.4687055484932053,
+        "intended_turnover": 1.0690033925544868
+       },
+       {
+        "date": "2024-10-21",
+        "capacity": 7676953.1895,
+        "binder": "159954",
+        "scale": 0.383847659475,
+        "intended_turnover": 1.1401320549527059
+       },
+       {
+        "date": "2024-11-18",
+        "capacity": 7741473.291300001,
+        "binder": "518600",
+        "scale": 0.38707366456500003,
+        "intended_turnover": 0.8593186647840559
+       },
+       {
+        "date": "2024-12-16",
+        "capacity": 7964149.97,
+        "binder": "159696",
+        "scale": 0.3982074985,
+        "intended_turnover": 0.9045779279540247
+       },
+       {
+        "date": "2025-01-14",
+        "capacity": 9509820.929763222,
+        "binder": "159981",
+        "scale": 0.4754910464881611,
+        "intended_turnover": 1.3436607956202964
+       },
+       {
+        "date": "2025-02-19",
+        "capacity": 7202682.864999999,
+        "binder": "518890",
+        "scale": 0.36013414325,
+        "intended_turnover": 1.2821663834491452
+       },
+       {
+        "date": "2025-03-19",
+        "capacity": 7356770.974462127,
+        "binder": "510850",
+        "scale": 0.36783854872310634,
+        "intended_turnover": 1.132915951257858
+       },
+       {
+        "date": "2025-04-17",
+        "capacity": 7749760.725000001,
+        "binder": "159812",
+        "scale": 0.38748803625,
+        "intended_turnover": 1.2491483784428983
+       },
+       {
+        "date": "2025-05-20",
+        "capacity": 6832278.150216306,
+        "binder": "159726",
+        "scale": 0.3416139075108153,
+        "intended_turnover": 1.3729406431934137
+       },
+       {
+        "date": "2025-06-18",
+        "capacity": 7171356.022884343,
+        "binder": "561990",
+        "scale": 0.35856780114421716,
+        "intended_turnover": 1.2415137690285356
+       },
+       {
+        "date": "2025-07-16",
+        "capacity": 7172568.980115345,
+        "binder": "560880",
+        "scale": 0.35862844900576724,
+        "intended_turnover": 1.6218784862180018
+       },
+       {
+        "date": "2025-08-13",
+        "capacity": 7374961.3,
+        "binder": "588150",
+        "scale": 0.368748065,
+        "intended_turnover": 1.5784522671830712
+       },
+       {
+        "date": "2025-09-10",
+        "capacity": 7925540.854389057,
+        "binder": "159726",
+        "scale": 0.39627704271945285,
+        "intended_turnover": 1.7312496143589944
+       },
+       {
+        "date": "2025-10-16",
+        "capacity": 8150146.564,
+        "binder": "159687",
+        "scale": 0.4075073282,
+        "intended_turnover": 1.6157764808049444
+       },
+       {
+        "date": "2025-11-13",
+        "capacity": 7044107.651,
+        "binder": "159307",
+        "scale": 0.35220538255,
+        "intended_turnover": 1.6066279739843963
+       },
+       {
+        "date": "2025-12-11",
+        "capacity": 7264155.745,
+        "binder": "562660",
+        "scale": 0.36320778725,
+        "intended_turnover": 1.4882223230500378
+       },
+       {
+        "date": "2026-01-12",
+        "capacity": 9368566.38977513,
+        "binder": "159333",
+        "scale": 0.4684283194887565,
+        "intended_turnover": 1.3428674277163968
+       },
+       {
+        "date": "2026-02-09",
+        "capacity": 9129873.729778014,
+        "binder": "159726",
+        "scale": 0.4564936864889007,
+        "intended_turnover": 1.31781085069085
+       },
+       {
+        "date": "2026-03-17",
+        "capacity": 7099843.555000001,
+        "binder": "159525",
+        "scale": 0.35499217775,
+        "intended_turnover": 1.8380720893382032
+       },
+       {
+        "date": "2026-04-15",
+        "capacity": 7501902.222900529,
+        "binder": "510350",
+        "scale": 0.37509511114502647,
+        "intended_turnover": 1.5725008826150961
+       },
+       {
+        "date": "2026-05-18",
+        "capacity": 7759381.51750123,
+        "binder": "159612",
+        "scale": 0.3879690758750615,
+        "intended_turnover": 1.4272228883575633
+       },
+       {
+        "date": "2026-06-15",
+        "capacity": 8192421.64823778,
+        "binder": "510410",
+        "scale": 0.409621082411889,
+        "intended_turnover": 1.5543518901632554
+       },
+       {
+        "date": "2026-07-14",
+        "capacity": 7696085.893156095,
+        "binder": "159712",
+        "scale": 0.38480429465780475,
+        "intended_turnover": 1.6728329495147582
+       },
+       {
+        "date": "2026-08-11",
+        "capacity": 7159330.902500002,
+        "binder": "159588",
+        "scale": 0.3579665451250001,
+        "intended_turnover": 1.4937123158266554
+       },
+       {
+        "date": "2026-09-08",
+        "capacity": 7020453.628650001,
+        "binder": "159666",
+        "scale": 0.35102268143250004,
+        "intended_turnover": 1.3387591528767118
+       },
+       {
+        "date": "2026-10-14",
+        "capacity": 12285486.839928601,
+        "binder": "520550",
+        "scale": 0.61427434199643,
+        "intended_turnover": 1.3197415543144648
+       },
+       {
+        "date": "2026-11-11",
+        "capacity": 7306606.3875,
+        "binder": "159549",
+        "scale": 0.365330319375,
+        "intended_turnover": 1.3727891403264993
+       }
+      ]
+     }
+    }
+   ],
+   "defer_ladder": [
+    {
+     "gate": 1000000.0,
+     "stats": {
+      "label": "N35_defer_1e+06",
+      "years": 6.92,
+      "start_level": 1.0121,
+      "cagr": 0.129,
+      "vol": 0.1527,
+      "sharpe": 0.903,
+      "maxdd": -0.2608,
+      "worst_year": -0.1546,
+      "neg_years": 1,
+      "worst_month": -0.0703,
+      "pos_months_pct": 0.578
+     },
+     "n_deferred": 0,
+     "n_executed": 84,
+     "cagr_retention": 1.0
+    },
+    {
+     "gate": 2000000.0,
+     "stats": {
+      "label": "N35_defer_2e+06",
+      "years": 6.92,
+      "start_level": 1.0121,
+      "cagr": 0.1317,
+      "vol": 0.1529,
+      "sharpe": 0.918,
+      "maxdd": -0.2505,
+      "worst_year": -0.1428,
+      "neg_years": 1,
+      "worst_month": -0.0703,
+      "pos_months_pct": 0.578
+     },
+     "n_deferred": 2,
+     "n_executed": 82,
+     "cagr_retention": 1.0209302325581395
+    },
+    {
+     "gate": 5000000.0,
+     "stats": {
+      "label": "N35_defer_5e+06",
+      "years": 6.92,
+      "start_level": 1.0121,
+      "cagr": 0.0455,
+      "vol": 0.1829,
+      "sharpe": 0.344,
+      "maxdd": -0.3515,
+      "worst_year": -0.1672,
+      "neg_years": 3,
+      "worst_month": -0.09,
+      "pos_months_pct": 0.506
+     },
+     "n_deferred": 82,
+     "n_executed": 2,
+     "cagr_retention": 0.3527131782945736
+    },
+    {
+     "gate": 10000000.0,
+     "stats": {
+      "label": "N35_defer_1e+07",
+      "years": 6.92,
+      "start_level": 1.0,
+      "cagr": -0.0213,
+      "vol": 0.1608,
+      "sharpe": -0.06,
+      "maxdd": -0.3776,
+      "worst_year": -0.1526,
+      "neg_years": 3,
+      "worst_month": -0.0884,
+      "pos_months_pct": 0.277
+     },
+     "n_deferred": 83,
+     "n_executed": 1,
+     "cagr_retention": -0.16511627906976745
+    },
+    {
+     "gate": 20000000.0,
+     "stats": {
+      "label": "N35_defer_2e+07",
+      "years": 6.92,
+      "start_level": 1.0,
+      "cagr": 0.0,
+      "vol": 0.0,
+      "sharpe": 0.0,
+      "maxdd": 0.0,
+      "worst_year": 0.0,
+      "neg_years": 0,
+      "worst_month": 0.0,
+      "pos_months_pct": 0.0
+     },
+     "n_deferred": 84,
+     "n_executed": 0,
+     "cagr_retention": 0.0
+    }
+   ]
+  }
+ },
+ "verdict": {
+  "verdict": "PARTIAL_KEEPS_MORE_THAN_DEFER",
+  "at_company_gate": {
+   "N5": {
+    "partial_retention": 0.5641187618445989,
+    "defer_retention": 0.0,
+    "partial_mean_cash": 0.14208058521623435,
+    "partial_n_partial": 84,
+    "partial_mean_scale": 0.10213426279321687,
+    "partial_last_residual": 1.629641105169778,
+    "word": "PARTIAL_KEEPS_MORE_THAN_DEFER"
+   },
+   "N35": {
+    "partial_retention": 0.7077519379844962,
+    "defer_retention": 0.0,
+    "partial_mean_cash": 0.019995988505990173,
+    "partial_n_partial": 84,
+    "partial_mean_scale": 0.3639034898817607,
+    "partial_last_residual": 0.8712676452557178,
+    "word": "PARTIAL_KEEPS_MORE_THAN_DEFER"
+   }
+  },
+  "rule": "classify(partial_retention, defer_retention, band=0.05) per book; all books must agree or the binding word is used"
+ }
+}

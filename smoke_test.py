@@ -8377,6 +8377,14 @@ def main() -> int:
              "scripts/etf_book_capacity_worst_day.py", ["--selftest"]),
             ("product: etf_book_capacity_worst_day (verdict and miss evidence re-derive)",
              "scripts/etf_book_capacity_worst_day.py", ["--check"]),
+            # r2572: fill what the gate bears instead of skipping the rebalance. Selftest pins
+            # gate=0 identity, the s=cap/gate arithmetic (scaled capacity lands on the gate),
+            # cash/residual accounting, the s<=1 and never-more-turnover invariants, the frozen
+            # reading classifier and the verdict set.
+            ("product: etf_book_capacity_partial_fill (fill rule, cash weight, reading)",
+             "scripts/etf_book_capacity_partial_fill.py", ["--selftest"]),
+            ("product: etf_book_capacity_partial_fill (verdict and gate reading re-derive)",
+             "scripts/etf_book_capacity_partial_fill.py", ["--check"]),
             # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
             # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
             # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of

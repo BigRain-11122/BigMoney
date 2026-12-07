@@ -3775,6 +3775,16 @@ LEGS = [
     ("etf_book_capacity_worst_day",
      ["python", "scripts/etf_book_capacity_worst_day.py", "--check"],
      ["python", "scripts/etf_book_capacity_worst_day.py"]),
+    # r2572: r2567 priced the two levers that stop trading (a per-name floor and full deferral)
+    # and both said "you cannot have the book" at the 20m gate. The third lever is the one a desk
+    # uses -- fill the part the gate bears and carry the remainder. s = cap/gate on the intended
+    # deltas, so that bar's amt row and that bar's intended trade are the only inputs. At 20m the
+    # partial arm keeps 56.4% of N5 CAGR and 70.8% of N35 where full deferral keeps 0.0% of both
+    # (deferral executes zero rebalances there); the cost is printed, not hidden: mean cash weight
+    # and the distance still to travel. gate=0 reproduces run_book bit for bit (max dev 0.0).
+    ("etf_book_capacity_partial_fill",
+     ["python", "scripts/etf_book_capacity_partial_fill.py", "--check"],
+     ["python", "scripts/etf_book_capacity_partial_fill.py"]),
     # r2570: r1773's "stretched = 3.0pp over the basket" is ONE number applied to every asset
     # class the ticket can hold, and it was read off domestic equity funds. Measured on the
     # premium panel (48 funds, 2020-01-02..2026-09-24): bond p95 = 0.31pp, commodity 2.83pp,
