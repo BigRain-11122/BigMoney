@@ -3760,11 +3760,17 @@ def _data_lane_lines(dl):
         L.append("")
         return L
     c = dl.get("counts") or {}
-    L.append("- 车道板读数（{} 读自 {} 的盘）：**{} 条追平 / {} 条落后 1 天 / "
-             "{} 条停滞 / {} 条已退役**，参照日 {}".format(
+    # r2585: the board has a third class the page used to drop -- lanes that are
+    # not behind but have not collected today yet (`today_pending`). Rendering
+    # only four counts put "8 条追平 / 1 条已退役" next to "全部 16 条都追平":
+    # the page contradicted its own tally and told the reader that seven lanes
+    # which had not collected today had nothing missing.
+    _pending = int(c.get("today_pending") or 0)
+    L.append("- 车道板读数（{} 读自 {} 的盘）：**{} 条追平 / {} 条今日待采 / "
+             "{} 条落后 1 天 / {} 条停滞 / {} 条已退役**，参照日 {}".format(
                  (dl.get("as_of") or "")[:16].replace("T", " "),
                  dl.get("machine") or "本机",
-                 c.get("in_sync", 0), c.get("behind_1d", 0),
+                 c.get("in_sync", 0), _pending, c.get("behind_1d", 0),
                  c.get("stalled", 0), c.get("retired", 0),
                  dl.get("expected") or "--"))
     for h, v in sorted(dl.get("hosts", {}).items()):
@@ -3783,9 +3789,15 @@ def _data_lane_lines(dl):
             len(r.get("missing_days") or []), ("：" + miss) if miss else ""))
         if r.get("loss_mode"):
             L.append("    - 该车道自陈的缺失后果：{}".format(r["loss_mode"]))
-    if not dl.get("rows"):
+    if (not dl.get("rows") and not _pending
+            and not c.get("behind_1d") and not c.get("stalled")):
         L.append("- 全部 {} 条数据车道都追平参照日。".format(dl.get("n_lanes") or 0))
     else:
+        if _pending:
+            L.append("- **{} 条车道今日尚未采集**（板判「待采」而不是「落后」，"
+                     "但它们今天的读数还没有）——本页引用这些车道的数是它们"
+                     "最后落盘的那一天，不是 {}".format(
+                         _pending, dl.get("expected") or "--"))
         L.append("- 这一节量的是**采集器**，不是书：书可以是当日收盘价、而喂它的"
                  "一条车道停在两天前——两种「旧」不要互相顶替。")
     L.append("")
@@ -9020,6 +9032,19 @@ def selftest() -> int:
              counts={"in_sync": 14, "retired": 1})))
     check("an all-clear lane board says so instead of an empty list (r1855)",
           "全部 15 条数据车道都追平" in _md_dl2 and "`heat`" not in _md_dl2)
+    # r2585: the live board at 2026-12-07 20:52 carried
+    # counts={in_sync:8, today_pending:7, retired:1} with rows=[] -- the page
+    # printed "8 条追平 / 0 条落后 / 0 条停滞 / 1 条已退役" and then "全部 16 条
+    # 都追平参照日", i.e. it dropped a whole class and contradicted itself.
+    _md_dl4 = "\n".join(_data_lane_lines(
+        dict(_dl_ok, verdict="all_fresh", rows=[], hosts={}, n_lanes=16,
+             expected="2026-12-07",
+             counts={"in_sync": 8, "today_pending": 7, "retired": 1})))
+    check("a lane board with lanes still to collect is not printed as all-clear "
+          "(r2585)",
+          "7 条今日待采" in _md_dl4 and "8 条追平" in _md_dl4
+          and "都追平参照日" not in _md_dl4
+          and "今日尚未采集" in _md_dl4)
     _dl_missing = _data_lane_face(
         path=os.path.join(ROOT, "results", "_no_such_lane_face.json"))
     _md_dl3 = "\n".join(_data_lane_lines(_dl_missing))
