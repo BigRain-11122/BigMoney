@@ -1,0 +1,132 @@
+{
+ "generated": "2026-12-08T07:37:17",
+ "face": "cb_gate_transfer_audit",
+ "question": "the gate that was deepened for six faces -- which book does it measure, and can it be put on the money we actually run?",
+ "evidence_cutoff": "2026-12-07",
+ "source_faces": {
+  "gate_cells": "results\\cb_gate_hysteresis.json",
+  "gate_census": "results\\cb_gate_band_census.json",
+  "gate_terminal": "results\\cb_gate_floor_terminal.json",
+  "gate_funding": "results\\cb_gate_floor_funding.json",
+  "production": "results\\etf_nobond_vt.json"
+ },
+ "missing_sources": [],
+ "gate_input": {
+  "reader": "cheapness percentile over the convertible-bond pool (cb_drawdown_anatomy.cheapness_series -> pct_series)",
+  "gate_q": 0.8,
+  "lookback": 250,
+  "keep": 0.25,
+  "panel_codes": 1066,
+  "panel_bars": 4717,
+  "panel_first_bar": "2007-07-12",
+  "panel_last_bar": "2026-12-07",
+  "panel_rows": 814125
+ },
+ "gate_book": {
+  "present": true,
+  "chosen": {
+   "source": "results/cb_gate_band_census.json:baseline",
+   "cagr": 0.08447035733225028,
+   "sharpe": 0.8308876074237984,
+   "maxdd": -0.25157293077779863,
+   "vol": null,
+   "years": null
+  },
+  "all": [
+   {
+    "source": "results/cb_gate_hysteresis.json:parent_arm",
+    "cagr": 0.08290286045511341,
+    "sharpe": 0.929916736456693,
+    "maxdd": -0.2231731713393159,
+    "vol": 0.0903901406940603,
+    "years": 19.405886379192335
+   },
+   {
+    "source": "results/cb_gate_band_census.json:baseline",
+    "cagr": 0.08447035733225028,
+    "sharpe": 0.8308876074237984,
+    "maxdd": -0.25157293077779863,
+    "vol": null,
+    "years": null
+   }
+  ]
+ },
+ "production_book": {
+  "present": true,
+  "label": "nobond_vt08",
+  "cagr": 0.1148,
+  "sharpe": 1.131,
+  "maxdd": -0.1021,
+  "vol": 0.1049,
+  "years": 6.92,
+  "evidence_cutoff": "2026-12-04",
+  "caliber": "decide at close t, own from open t+1 (entry_lag=1) vs the decision bar's own open (entry_lag=0, every printed number)",
+  "inputs": "six-factor cross-sectional rank (mom_12_1 / price_position / drawdown_60 / adx_14 positive, vol_60 / intraday_range negative) plus an 8% volatility target"
+ },
+ "rows": [
+  {
+   "dimension": "asset_domain",
+   "gate_book": "convertible-bond pool (1066 codes, 4717 bars)",
+   "production_book": "ETF universe (nobond arms; cross-border legs included)",
+   "same_domain": false,
+   "why": "one book trades convertible bonds, the other trades ETFs"
+  },
+  {
+   "dimension": "gate_input",
+   "gate_book": "cheapness percentile over the convertible-bond pool (cb_drawdown_anatomy.cheapness_series -> pct_series)",
+   "production_book": "six-factor cross-sectional rank (mom_12_1 / price_position / drawdown_60 / adx_14 positive, vol_60 / intraday_range negative) plus an 8% volatility target",
+   "same_domain": false,
+   "why": "the gate reads a cheapness percentile that the production book has no such series for; scaling the line does not create the input"
+  },
+  {
+   "dimension": "worst_hole",
+   "gate_book": -25.16,
+   "production_book": -10.21,
+   "same_domain": false,
+   "why": "the gate was tuned on a book that digs roughly twice as deep"
+  },
+  {
+   "dimension": "cagr_pct",
+   "gate_book": 8.45,
+   "production_book": 11.48,
+   "same_domain": false,
+   "why": "different asset book, different return source"
+  },
+  {
+   "dimension": "sharpe",
+   "gate_book": 0.831,
+   "production_book": 1.131,
+   "same_domain": false,
+   "why": "different book"
+  },
+  {
+   "dimension": "derisk_mechanism",
+   "gate_book": "valuation gate: cheapness pct >= 0.80 -> keep=0.25",
+   "production_book": "volatility target 8%% (position scaling on realised covariance)",
+   "same_domain": false,
+   "why": "two different de-risking levers; stacking them would be the same fact counted twice (r2432 family)"
+  }
+ ],
+ "gate_own_verdicts": {
+  "floor_terminal": "NO_BAND_PAYS_FOR_ITSELF",
+  "floor_terminal_cells_that_pay": 0,
+  "floor_terminal_cells_priced": 78,
+  "floor_funding": "SIZING_NEVER_PREFERS_THE_BAND + KILL_WINDOW_IS_1.32PP_WIDE"
+ },
+ "verdict": "GATE_INPUT_ABSENT_ON_THE_PRODUCTION_BOOK",
+ "routes": [
+  {
+   "route": "A",
+   "action": "close the gate line and archive it",
+   "why": "on its own book the gate is already judged negative (NO_BAND_PAYS_FOR_ITSELF / SIZING_NEVER_PREFERS_THE_BAND + KILL_WINDOW_IS_1.32PP_WIDE) and it has no production input",
+   "cost": "nothing -- the faces stay readable, nothing needs burning again"
+  },
+  {
+   "route": "B",
+   "action": "open a convertible-bond strategy line and keep the gate for it",
+   "why": "the gate is a valuation gate on convertible bonds; that is the only book where its input exists",
+   "cost": "a P1 signed ticket (CEO order O-1620 delegates non-major decisions); data + engine + prereg before any burn"
+  }
+ ],
+ "note": "Nothing here is a parameter recommendation (r2289 family). The face reports which book a gate was measured on and whether that book is the one we run; a verdict of GATE_INPUT_ABSENT_ON_THE_PRODUCTION_BOOK is not a claim that the gate is wrong -- it is a claim that it belongs to another line."
+}

@@ -580,7 +580,17 @@ def write_doc(out):
     print("doc -> %s" % os.path.relpath(DOC, ROOT))
 
 
+KNOWN_FLAGS = ("--selftest", "--check", "--doc-only", "--no-doc")
+
+
 def main(argv):
+    # r2576/r2597 family: an unrecognised word must not fall into the build branch.
+    # A bare "check" used to rebuild and overwrite the published face while the caller
+    # believed it had verified it -- a check that writes is not a check.
+    unknown = [a for a in argv if a not in KNOWN_FLAGS and not a.startswith("-")]
+    if unknown:
+        print("UNKNOWN ARGUMENT %r -- use --selftest | --check | --doc-only" % unknown[0])
+        return 2
     if "--selftest" in argv:
         return selftest()
     if "--check" in argv:

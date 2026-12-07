@@ -1,9 +1,9 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "当前活": "r2594：把「盘后资金流采集器连着三次被拒就自己收手」的旧闸换成带证据的判据（源五发一中时旧闸有 51% 概率把工作中的源判死，面板因此停在 11-20）；同时把一件躺了一天的绿面（分节读 bar 的别名修）提交上链；S6 全链后台切片 142/510 推进中",
-    "最近实物": "quant\\bigmoney\\scripts\\update_moneyflow.py（fuse_verdict + selftest 29/29）+ qa\\moneyflow-stop-rule-r2594.md + commit f5d09632d4（live_book 别名绿面上链）",
-    "下个里程碑": "源恢复后（30min 自愈闸）第一次成功的 rank/daykline pass 应把资金流面板从 11-20 往前推；S6 余 368 腿按 40 腿/片在后台续（约 3 小时）"
+    "当前活": "r2597：把连续六轮的 cb_gate 闸族停下问一句「这把闸量的是哪一本书」——闸读的是可转债池的便宜度 250 日分位，生产书 nobond_vt08 是 ETF 六因子+8% 波动目标，没有这一列",
+    "最近实物": "quant\\\\bigmoney\\\\scripts\\\\cb_gate_transfer_audit.py + results\\\\cb_gate_transfer_audit.json + research\\\\CB-GATE-TRANSFER-AUDIT.md + qa\\\\cb-gate-transfer-audit-r2597.md（selftest 12/12·check CHECK_OK）；顺带修 brake 脚本裸 check 掉进 build 分支（r2576 族，现已 rc2 拒绝）",
+    "下个里程碑": "闸族按 route A 关线归档 或 route B 提 P1 转债线票（≤48h 定）；S6 链 275/510 IN_FLIGHT 余 235 腿按 30 腿/片后台续"
   },
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2596,
+  "round_no": 2597,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
