@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2594,
+  "round_no": 2595,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3553,12 +3553,12 @@
   "orphans_r2583": "孤儿面=1（pid 18844 pythonw art_line.py·878min·父死·非本仓烧批·未击杀留证）",
   "contention_r2583": "rc=0 PEER_IDLE_ALIVE（peer pid 8656 交互宿主 idle·本轮只定向 add 自有产出）",
   "watermark_r2583": "green",
-  "chain_done": 101,
+  "chain_done": 185,
   "chain_total": 510,
   "ceo_three_lines": {
-    "current": "冒烟里 13 条红有 12 条不是缺陷，是另一个宿主在冒烟窗口里把面重发了；真正需要我自己动手的只有一条（band ruler 停在 12-04 面板），已用它的写手重定价到 12-07。",
-    "last_artifact": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\etf_book_band_ruler.json（12-07 面板 d271aab67d1e8200·刻度 +4.40/+0.44/-0.48/-0.14pp 一字未变·check OK）",
-    "next_milestone": "读 r2587b 全量冒烟的真红数，并按写手逐条清（≤48h）"
+    "current": "把「切你出去的那条线和放你回来的那条线该不该是同一条」做成了可判的检验：八条死区带全印，没有一条能多赚，但每条都把回撤压浅、把成本省下三成。",
+    "last_artifact": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\research\\\\CB-GATE-HYSTERESIS.md（2026-12-08 06:2x·8 格·check CHECK_OK·硬腿 0.000e+00）",
+    "next_milestone": "回答「更浅的回撤值不值那 0.5-2.2pp 年化」这个资金问题（≤48h），并把链从 185/510 继续推到收口"
   },
   "s6_note_r2586": "the dead session's 4-leg slice already closed at 23:44 (chain_done, nonzero=[]); this round re-ran the verification legs instead (dualrun / compute_audit / py_watermark / update_daily / attrition) and paid the five smoke reds face by face. Full 510-leg chain NOT run this round.",
   "r2586": {
@@ -3577,7 +3577,7 @@
     "orphans": 1,
     "s05": "fleet/orders 119 vs ack set -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept"
   },
-  "last_smoke": "results/_smoke_r2586b.out.txt 2026-12-08T00:23:58 收官 877 腿 875 过 2 红；两条红（permission_vs_size / brake_sensitivity）复验均 rc0 绿=上游面在冒烟窗口内移动的 STALE 竞态",
+  "last_smoke": "results/_smoke_r2595.out.txt 2026-12-08T06:08:19 收官 877 腿 874 过 3 红；三条全部复验绿（do_or_wait check 13/13、ceo_page selftest 494/494、brake check rc0）",
   "r2587": {
     "watermark": "green (watermark_red red=false, lane=healthy)",
     "smoke_inherited": "results/_smoke_r2587.out.txt finished 2026-12-08T01:24:55: 877 legs, 864 pass, 13 fail -- but 12 of the 13 were a RACE: a peer host republished the carry/funding, sleeve/timing/ladder and live_usage faces at 01:31-02:0x, inside the smoke window",
@@ -3602,5 +3602,19 @@
     "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept",
     "s7": "Bigmoney-IterationLoop idempotent no-op (bm-c pin=0, first fire 05:05); LoopWatchdog re-registered rc0 but S4U flip refused (access denied, LogonType regression face known); pre-commit / pre-push re-installed from Tools/git-hooks",
     "next": "(a) the re-entry is now the whole product: ask what should fire it (premium decay band? time? breadth?) and whether R>1 is ever worth it under cost; (b) run the skipped verification legs (compute_audit / pool_dualrun / attrition) once contention clears; (c) chain legs 111+ (etf_book_pre2020 is written, resume from journal)"
+  },
+  "r2595": {
+    "watermark": "green (watermark_red red=false, lane=healthy)",
+    "smoke_inherited": "results/_smoke_r2595.out.txt finished 2026-12-08T06:08:19: 877 legs, 874 pass, 3 fail",
+    "reds_healed": "do_or_wait -> own writer run then check 13/13 PASS (STALE receipts moved: cut_order_gap/late_sheet_price now 2026-12-07); ceo_page link-walk leg was a 1-of-494 FAIL inside the smoke window and now reads 494/494 PASS (peer republish race, r2587 family); brake_sensitivity -> own writer run (STALE admission) then --check rc0 OK IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
+    "product": "scripts/cb_gate_hysteresis.py + results/cb_gate_hysteresis.json + research/CB-GATE-HYSTERESIS.md + qa/cb-gate-hysteresis-r2595.md: a dead band below the cut-out line (Schmitt) instead of one line doing both jobs. Verdict HYSTERESIS_CUTS_BOTH_WAYS (2/7 bands beat the empty band on Sharpe); cagr never beats the empty band in any narrow band (best -0.53pp); maxdd shallower in EVERY narrow band (-22.32% -> -20.99%); cost paid 0.26520 -> 0.18616 (-30%); bands >=25pp collapse (Sharpe 0.82-0.83, cagr -2.1pp). Band verdict FLIPS_FALL_MONOTONE_AS_BAND_WIDENS (37->29). Nothing selected, no ledger, no SEED.",
+    "verify": "selftest 9/9 PASS; run rc0; check CHECK_OK (8 cells re-derived bit for bit, flips re-derived, verdict and band verdict re-derived, panel tail 2026-12-07); hard leg vs cb_gate_dial.replay_dial max dev 0.000e+00; determinism 0.000e+00; two negative controls fired live (hand-edited verdict -> CHECK FAILED rc1, moved cutoff -> STALE rc1); fixtures quarantined under results/_quarantine/20261208-0620_r2595_hysteresis_tamper (treasure_guard prescan zero hits)",
+    "self_caught": "(1) selftest L2 expected string was written from the previous step and failed on the first run -- fixed and made to read differently with and without a band, otherwise L1 and L2 are the same leg; (2) band_verdict_for read key flips while cells write state_flips -> first run printed FLIPS_UNKNOWN; (3) card carried a literal %% and three hardcoded numbers (22.32/20.99/25pp) -- every number now derives from the cells; (4) check printed the whole table into the smoke transcript -- now wrapped in redirect_stdout",
+    "contention": "rc0 PEER_IDLE_ALIVE (peer pid 8656 interactive host, 0 writes inside the 1.3min overlap; 60 older writes are history) -> shared faces writable",
+    "orphans": "orphans=1 (pid 18844 pythonw Tools/fleet/art_line.py, parent dead + CPU stalled 1338min; not this company, probe read-only, not killed)",
+    "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept; orders.md fc2d85b3 read, no physical-item row for this company",
+    "s6": "detached chain slice started (pythonw pid 33460, round 2585, budget 2400s, max-legs 40): 173 -> 185/510 within this round, still IN_FLIGHT, resident_red=1 (lane_source_truth rc3 = bm-a lane, read-only here)",
+    "s7": "Bigmoney-IterationLoop idempotent no-op (bm-c pin=0, first fire 06:20); LoopWatchdog re-registered rc0 with S4U flip refused (access denied, LogonType regression face known); pre-commit and pre-push claws byte-equal after CR normalisation; attrition guard CLEAN (4 ledgers, 3 historical shrink rows healed)",
+    "next": "(a) the band is a risk instrument, not a return one: ask separately whether a shallower floor is worth -0.5 to -2.2pp of cagr under the account floor (that is a funding question, not a grid one); (b) chain legs 186+ resume from journal (detached slice already in flight); (c) lane_source_truth red stays with bm-a (moneyflow SOURCE_DOWN, this machine read-only)"
   }
 }

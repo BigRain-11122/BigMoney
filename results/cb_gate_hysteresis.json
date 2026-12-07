@@ -1,0 +1,272 @@
+{
+ "generated": "2026-12-08T06:11:19",
+ "face": "cb_gate_hysteresis",
+ "question": "should the line that cuts the book out be the same line that lets it back in?  A dead band below the cut-out line is swept and nothing is selected",
+ "evidence_cutoff": "2026-12-07",
+ "spec": {
+  "keep": 0.25,
+  "gate_q": 0.8,
+  "refill_qs": [
+   0.8,
+   0.75,
+   0.7,
+   0.65,
+   0.6,
+   0.55,
+   0.5,
+   0.45
+  ],
+  "lookback": 250,
+  "rebal": 20,
+  "n_hold": 20,
+  "cost_bp_side": 10.0,
+  "empty_band_baseline_refill_q": 0.8,
+  "shape_min_gain": 0.005,
+  "arithmetic": "pct >= gate_q -> THROTTLED(keep); pct < refill_q -> FULL(1.0); else hold the previous state"
+ },
+ "panel": {
+  "rows": 814125,
+  "codes": 1066,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-12-07",
+  "bars": 4717
+ },
+ "warmup_bars_always_allowed": 250,
+ "parent_arm": {
+  "keep": 0.25,
+  "throttled_rebalances": 64,
+  "metrics_full_window": {
+   "cagr": 0.08290286045511341,
+   "sharpe": 0.929916736456693,
+   "maxdd": -0.2231731713393159,
+   "vol": 0.0903901406940603,
+   "bars": 4717,
+   "years": 19.405886379192335
+  }
+ },
+ "cells": [
+  {
+   "refill_q": 0.8,
+   "band_pp": 0.0,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.08290286045511341,
+    "sharpe": 0.929916736456693,
+    "maxdd": -0.2231731713393159,
+    "vol": 0.0903901406940603,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": 0.0,
+    "sharpe": 0.0,
+    "maxdd_pp": 0.0
+   },
+   "throttled_rebalances": 64,
+   "held_in_band_rebalances": 0,
+   "state_flips": 37,
+   "cost_paid_equity": 0.26520101497486565,
+   "mean_exposure_bars": 0.6340994167423061,
+   "max_abs_dev_vs_parent_arm": 0.0
+  },
+  {
+   "refill_q": 0.75,
+   "band_pp": 5.000000000000004,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.07522255068103822,
+    "sharpe": 0.9203425213994101,
+    "maxdd": -0.20993904521676154,
+    "vol": 0.08285488188789113,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": -0.7680309774075189,
+    "sharpe": -0.009574215057282953,
+    "maxdd_pp": 1.3234126122554368
+   },
+   "throttled_rebalances": 70,
+   "held_in_band_rebalances": 9,
+   "state_flips": 35,
+   "cost_paid_equity": 0.2216678672625151,
+   "mean_exposure_bars": 0.6039338002385557,
+   "max_abs_dev_vs_parent_arm": 0.7912796037089125
+  },
+  {
+   "refill_q": 0.7,
+   "band_pp": 10.000000000000009,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.07761193811095013,
+    "sharpe": 0.9504046539960325,
+    "maxdd": -0.2099390452167622,
+    "vol": 0.08255357456007316,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": -0.5290922344163285,
+    "sharpe": 0.02048791753933943,
+    "maxdd_pp": 1.3234126122553702
+   },
+   "throttled_rebalances": 75,
+   "held_in_band_rebalances": 18,
+   "state_flips": 31,
+   "cost_paid_equity": 0.22122349695428786,
+   "mean_exposure_bars": 0.5946725824698968,
+   "max_abs_dev_vs_parent_arm": 0.5932427469045978
+  },
+  {
+   "refill_q": 0.65,
+   "band_pp": 15.000000000000002,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.07675809227214403,
+    "sharpe": 0.9413630159187515,
+    "maxdd": -0.2099390452167622,
+    "vol": 0.08249572485418531,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": -0.6144768182969385,
+    "sharpe": 0.01144627946205845,
+    "maxdd_pp": 1.3234126122553702
+   },
+   "throttled_rebalances": 76,
+   "held_in_band_rebalances": 23,
+   "state_flips": 31,
+   "cost_paid_equity": 0.21934743754157793,
+   "mean_exposure_bars": 0.591771873228033,
+   "max_abs_dev_vs_parent_arm": 0.6649418130658118
+  },
+  {
+   "refill_q": 0.6,
+   "band_pp": 20.000000000000007,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.07363518845287387,
+    "sharpe": 0.911024512639002,
+    "maxdd": -0.2099390452167622,
+    "vol": 0.08199646223214033,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": -0.9267672002239546,
+    "sharpe": -0.018892223817691067,
+    "maxdd_pp": 1.3234126122553702
+   },
+   "throttled_rebalances": 77,
+   "held_in_band_rebalances": 31,
+   "state_flips": 31,
+   "cost_paid_equity": 0.20905362829295646,
+   "mean_exposure_bars": 0.5887095799304837,
+   "max_abs_dev_vs_parent_arm": 0.9184365440374291
+  },
+  {
+   "refill_q": 0.55,
+   "band_pp": 25.0,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.06091424564194847,
+    "sharpe": 0.8194843151240291,
+    "maxdd": -0.20993904521676232,
+    "vol": 0.07597703440099143,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": -2.198861481316494,
+    "sharpe": -0.11043242133266395,
+    "maxdd_pp": 1.323412612255359
+   },
+   "throttled_rebalances": 86,
+   "held_in_band_rebalances": 46,
+   "state_flips": 31,
+   "cost_paid_equity": 0.18616236094508096,
+   "mean_exposure_bars": 0.5637080407234613,
+   "max_abs_dev_vs_parent_arm": 1.821233608228471
+  },
+  {
+   "refill_q": 0.5,
+   "band_pp": 30.000000000000004,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.06147747728273978,
+    "sharpe": 0.8273112833324985,
+    "maxdd": -0.20993904521676243,
+    "vol": 0.07589498218163422,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": -2.1425383172373635,
+    "sharpe": -0.10260545312419456,
+    "maxdd_pp": 1.323412612255348
+   },
+   "throttled_rebalances": 89,
+   "held_in_band_rebalances": 57,
+   "state_flips": 29,
+   "cost_paid_equity": 0.1861914248564134,
+   "mean_exposure_bars": 0.5573437178050488,
+   "max_abs_dev_vs_parent_arm": 1.7853184873094596
+  },
+  {
+   "refill_q": 0.45,
+   "band_pp": 35.0,
+   "keep": 0.25,
+   "metrics_full_window": {
+    "cagr": 0.06187768403159666,
+    "sharpe": 0.833938684608435,
+    "maxdd": -0.20993904521676232,
+    "vol": 0.07573076749459282,
+    "bars": 4717,
+    "years": 19.405886379192335
+   },
+   "delta_vs_empty_band": {
+    "cagr_pp": -2.1025176423516756,
+    "sharpe": -0.09597805184825803,
+    "maxdd_pp": 1.323412612255359
+   },
+   "throttled_rebalances": 90,
+   "held_in_band_rebalances": 63,
+   "state_flips": 29,
+   "cost_paid_equity": 0.18740611943481703,
+   "mean_exposure_bars": 0.554148129208728,
+   "max_abs_dev_vs_parent_arm": 1.7595848208853324
+  }
+ ],
+ "verdict": "HYSTERESIS_CUTS_BOTH_WAYS",
+ "verdict_counts": {
+  "bands_beat_empty": 2,
+  "bands_swept": 7
+ },
+ "band_verdict": "FLIPS_FALL_MONOTONE_AS_BAND_WIDENS",
+ "reading": {
+  "cagr_never_beats_empty_band": true,
+  "maxdd_shallower_in_every_narrow_band": true,
+  "best_narrow_cagr_pp": -0.5290922344163285,
+  "empty_band_cost_paid": 0.26520101497486565,
+  "cheapest_band_cost_paid": 0.18616236094508096,
+  "cost_saved_vs_empty_band": 0.07903865402978469,
+  "why_a_sharpe_can_rise_while_cagr_falls": "a shallower drawdown raises the ratio even when the numerator falls; the band buys risk, not return, in every narrow cell"
+ },
+ "best_sharpe_band": {
+  "refill_q": 0.7,
+  "sharpe": 0.9504046539960325,
+  "equals_empty_band": false
+ },
+ "hard_leg": {
+  "basis": "keep=0.25, refill_q == gate_q must equal cb_gate_dial.replay_dial",
+  "max_abs_dev": 0.0,
+  "tolerance": 1e-12,
+  "ok": true
+ },
+ "determinism": {
+  "re_run_max_abs_dev": 0.0,
+  "ok": true
+ },
+ "note": "nothing here is a parameter recommendation: one band being best cannot become a rule without its own pre-registration (r2289 family)"
+}
