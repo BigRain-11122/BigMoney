@@ -555,20 +555,56 @@ def live_book_face(card_bar=None, results_dir=None):
     ca = (doc or {}).get("card_agreement") or {}
     if wd.get("ticket_names") is None or wd.get("card_names") is None:
         return {"available": False, "reason": "ticket carries no width disclosure"}
+    tk_bar = ca.get("ticket_priced_bar") or (doc or {}).get("as_of")
+    # r2587: `same_priced_bar` on the ticket is a fact about the MOMENT IT WAS ISSUED -- it
+    # compares the ticket's bar to the card's bar as of then. This face prints that ticket
+    # beside the card that exists NOW, so copying the boolean makes the document disagree
+    # with itself the first time the card republishes after the ticket was written: on
+    # 2026-12-07 the same file said `priced_faces SAME_DAY` (all three priced 2026-12-07)
+    # while `live_book` said false and printed both dates as 2026-12-07. The question a
+    # reader asks is whether the two dates THIS face prints are one day, so derive it from
+    # them and carry the ticket's own reading beside it as history (a missing date is never
+    # agreement -- unreadable stays unreadable, never "the same").
+    if tk_bar is None or card_bar is None:
+        same_now = None
+    else:
+        same_now = str(tk_bar) == str(card_bar)
     return {
         "available": True,
-        "ticket_bar": ca.get("ticket_priced_bar") or (doc or {}).get("as_of"),
+        "ticket_bar": tk_bar,
         "ticket_names": int(wd["ticket_names"]),
         "card_names": int(wd["card_names"]),
         "ticket_rule": wd.get("ticket_rule"),
         "card_rule": wd.get("card_rule"),
         "ticket_k": (doc or {}).get("k_now"),
         "ticket_is_prefix_of_card": ca.get("ticket_is_prefix_of_card"),
-        "same_priced_bar": ca.get("same_priced_bar"),
+        "same_priced_bar": same_now,
+        "same_priced_bar_then": ca.get("same_priced_bar"),
+        "card_bar_then": ca.get("card_priced_bar"),
         "gap_pp": ((wd.get("delta_ticket_minus_card") or {}).get("cagr_pp")),
         "source": "results/etf_book_order/latest.json",
         "card_bar": card_bar,
     }
+
+
+def same_bar_clause(lb):
+    """The parenthetical that says whether the two papers are the same day's.
+
+    r2587: this clause used to be a bare ", and the two are NOT on the same priced bar",
+    copied from a boolean stamped when the ticket was issued, while the sentence printed
+    only the ticket's bar. A reader therefore saw one date and a disagreement and could not
+    see what it disagreed with. The two dates are the evidence for the claim, so the claim
+    prints them; and when one date is unreadable the face says it cannot tell, instead of
+    letting a null fall through as if the papers agreed.
+    """
+    if lb.get("same_priced_bar") is False:
+        return (", and the two are NOT on the same priced bar: the ticket is priced %s"
+                " and this card is priced %s"
+                % (lb.get("ticket_bar"), lb.get("card_bar")))
+    if lb.get("same_priced_bar") is None:
+        return (", and at least one of the two bars is unreadable, so this face does not"
+                " claim they are the same day")
+    return ""
 
 
 def ticket_days(ticket):
@@ -2023,8 +2059,7 @@ def write_card(out):
                 lb["ticket_names"], lb.get("ticket_rule") or "beta",
                 ("%.4f" % float(_k)) if _k is not None else "unreadable",
                 float(_gap) if _gap is not None else float("nan"),
-                "" if lb.get("same_priced_bar") else
-                ", and the two are NOT on the same priced bar",
+                same_bar_clause(lb),
                 lb.get("source"))),
         ]
     else:
@@ -2605,6 +2640,37 @@ def selftest():
             and _lb_ok.get("gap_pp") == -1.25
             and _lb_none.get("available") is False and bool(_lb_none.get("reason")),
             "ok=%r none=%r" % (_lb_ok.get("available"), _lb_none.get("reason")))
+        # r2587: a ticket outlives the card it was compared against. Write one ticket that was
+        # issued when the card still sat a bar back, then ask the face twice -- once on the
+        # card's old bar and once on the new one. The face must answer from the two dates it
+        # prints (true on the new bar), must keep the ticket's own reading as history, and a
+        # "false" must name both dates instead of leaving the reader one date and a negative.
+        with open(os.path.join(_lbd, "etf_book_order", "latest.json"), "w",
+                  encoding="utf-8") as fh:
+            json.dump({"as_of": "2026-11-12", "k_now": 0.4431,
+                       "width_disclosure": {"ticket_names": 5, "card_names": 12,
+                                            "ticket_rule": "beta", "card_rule": "vol",
+                                            "delta_ticket_minus_card": {"cagr_pp": -1.34}},
+                       "card_agreement": {"ticket_priced_bar": "2026-11-12",
+                                          "card_priced_bar": "2026-11-11",
+                                          "same_priced_bar": False}}, fh)
+        _lb_new = live_book_face("2026-11-12", results_dir=_lbd)
+        _lb_old = live_book_face("2026-11-11", results_dir=_lbd)
+        _lb_und = live_book_face(None, results_dir=_lbd)
+        _c_new, _c_old, _c_und = (same_bar_clause(_lb_new), same_bar_clause(_lb_old),
+                                  same_bar_clause(_lb_und))
+        chk("a ticket issued before the card moved says which two bars it means",
+            _lb_new.get("same_priced_bar") is True
+            and _lb_new.get("same_priced_bar_then") is False
+            and _lb_new.get("card_bar_then") == "2026-11-11"
+            and not _c_new
+            and _lb_old.get("same_priced_bar") is False
+            and "2026-11-12" in _c_old and "2026-11-11" in _c_old
+            and _lb_und.get("same_priced_bar") is None
+            and "does not claim they are the same day" in _c_und,
+            "now=%r then=%r clause=%r unreadable=%r"
+            % (_lb_new.get("same_priced_bar"), _lb_new.get("same_priced_bar_then"),
+               _c_old, _c_und))
         # r1886: this leg used to pin the literal k of one bar (0.4322), so the day the live
         # ticket moved to another width the card was correct and the leg went red -- an
         # assertion about a live face has to be built from that face's own reading. What is

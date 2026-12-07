@@ -907,14 +907,46 @@
   },
   {
    "bar": "2026-12-04",
-   "nav": 0.9900572254,
-   "dd": -0.025573,
+   "nav": 0.9900602179,
+   "dd": -0.02557,
    "cash": 0.090616,
    "carry": 3.2936e-06,
    "n_held": 12,
    "filled": false,
    "turn": 0.0,
    "panel_fp": "241657ed4cb57ad5",
+   "panel_fp_names": [
+    "159207",
+    "159519",
+    "159655",
+    "510210",
+    "510760",
+    "511180",
+    "512040",
+    "513500",
+    "513630",
+    "513650",
+    "513690",
+    "562060"
+   ],
+   "provisional": false,
+   "nav_published": 0.9900572254,
+   "dd_published": -0.025573,
+   "cash_published": 0.090616,
+   "nav_factor_applied": 1.000003022553,
+   "later_rows_rescaled": 1,
+   "restated_at": "2026-12-07T21:07:46+0800"
+  },
+  {
+   "bar": "2026-12-07",
+   "nav": 0.9928954269,
+   "dd": -0.02278,
+   "cash": 0.090616,
+   "carry": 9.8808e-06,
+   "n_held": 12,
+   "filled": false,
+   "turn": 0.0,
+   "panel_fp": "d7c9e3072a141f53",
    "panel_fp_names": [
     "159207",
     "159519",
@@ -978,10 +1010,9 @@
  "drift": {
   "faces": [],
   "max_abs": 1.000000082740371e-10,
-  "checked_bars": 31,
+  "checked_bars": 32,
   "gate": "settled_bars_only",
   "settled_bars": [
-   "2026-11-20",
    "2026-11-23",
    "2026-11-24",
    "2026-11-25",
@@ -990,10 +1021,11 @@
    "2026-11-30",
    "2026-12-01",
    "2026-12-02",
-   "2026-12-03"
+   "2026-12-03",
+   "2026-12-04"
   ],
   "provisional_bars": [
-   "2026-12-04"
+   "2026-12-07"
   ],
   "carry_last_bar": "2026-12-04",
   "settled_faces": [],
@@ -1035,7 +1067,8 @@
    "2026-12-01": "PANEL_SAME",
    "2026-12-02": "PANEL_SAME",
    "2026-12-03": "PANEL_SAME",
-   "2026-12-04": "PANEL_SAME"
+   "2026-12-04": "PANEL_SAME",
+   "2026-12-07": "PANEL_SAME"
   },
   "panel_fp_legacy_bars": [],
   "panel_fp_backfilled_bars": [
@@ -1084,21 +1117,6 @@
   }
  ],
  "runs": [
-  {
-   "ts": "2026-11-14T02:16:54+0800",
-   "new_bars": 0,
-   "last_bar": "2026-11-13"
-  },
-  {
-   "ts": "2026-11-15T05:47:03+0800",
-   "new_bars": 0,
-   "last_bar": "2026-11-13"
-  },
-  {
-   "ts": "2026-11-16T14:38:24+0800",
-   "new_bars": 0,
-   "last_bar": "2026-11-13"
-  },
   {
    "ts": "2026-11-16T17:24:01+0800",
    "new_bars": 1,
@@ -1283,15 +1301,30 @@
    "ts": "2026-12-07T03:22:44+0800",
    "new_bars": 0,
    "last_bar": "2026-12-04"
+  },
+  {
+   "ts": "2026-12-07T20:29:33+0800",
+   "new_bars": 1,
+   "last_bar": "2026-12-07"
+  },
+  {
+   "ts": "2026-12-07T21:07:50+0800",
+   "new_bars": 0,
+   "last_bar": "2026-12-07"
+  },
+  {
+   "ts": "2026-12-08T01:02:27+0800",
+   "new_bars": 0,
+   "last_bar": "2026-12-07"
   }
  ],
  "panel": {
-  "n_instruments": 1654,
+  "n_instruments": 1657,
   "flips_repaired": 169,
-  "digest": "88a32646bfc409ac",
-  "bars_named": 5295,
+  "digest": "d271aab67d1e8200",
+  "bars_named": 5296,
   "first_bar": "2005-02-23",
-  "last_bar": "2026-12-04",
+  "last_bar": "2026-12-07",
   "covers": [
    "close",
    "open",
@@ -1299,10 +1332,10 @@
   ],
   "sibling_faces": {
    "priced_face": "prefixed (sh|sz<code>.csv; _dedupe prefers it)",
-   "priced_tail": "2026-12-04",
-   "bare_face_tail": "2026-12-04",
+   "priced_tail": "2026-12-07",
+   "bare_face_tail": "2026-12-07",
    "bare_face_symbols": 49,
-   "wide_face_tail": "2026-12-04",
+   "wide_face_tail": "2026-12-07",
    "wide_face_symbols": 1676,
    "priced_face_lags_bare_sessions": null
   }
@@ -1551,8 +1584,15 @@
     "bar": "2026-12-04",
     "nav": 0.9604583885,
     "filled": false,
-    "book_nav": 0.9900572254,
-    "excess": 0.0308174068
+    "book_nav": 0.9900602179,
+    "excess": 0.0308205225
+   },
+   {
+    "bar": "2026-12-07",
+    "nav": 0.9648135606,
+    "filled": false,
+    "book_nav": 0.9928954269,
+    "excess": 0.0291060029
    }
   ],
   "rebalance_friction": {
@@ -1563,34 +1603,34 @@
   },
   "decisions": 84,
   "latest": {
-   "bar": "2026-12-04",
-   "book_nav": 0.9900572254,
-   "basket_nav": 0.9604583885,
-   "excess_pp": 3.0817
+   "bar": "2026-12-07",
+   "book_nav": 0.9928954269,
+   "basket_nav": 0.9648135606,
+   "excess_pp": 2.9106
   },
   "significance": {
    "available": true,
-   "bars_used": 1677,
-   "windows": "2020-01-02..2026-12-04",
-   "daily_vol_pct": 0.53569,
-   "annual_vol_pct": 8.368,
+   "bars_used": 1678,
+   "windows": "2020-01-02..2026-12-07",
+   "daily_vol_pct": 0.53554,
+   "annual_vol_pct": 8.365,
    "noise_band_pp": {
-    "1m": 4.696,
-    "3m": 8.133,
-    "1y": 16.401,
-    "3y": 28.407
+    "1m": 4.694,
+    "3m": 8.131,
+    "1y": 16.396,
+    "3y": 28.399
    },
-   "noise_band_pp_at_published": 5.846,
-   "published_bars": 31,
+   "noise_band_pp_at_published": 5.938,
+   "published_bars": 32,
    "bars_needed_for_edge": {
-    "3pp/yr": 7594,
-    "5pp/yr": 2734,
+    "3pp/yr": 7590,
+    "5pp/yr": 2733,
     "10pp/yr": 684
    },
    "min_detectable_edge_pp": {
-    "1y": 16.735,
-    "3y": 9.662,
-    "5y": 7.484
+    "1y": 16.731,
+    "3y": 9.66,
+    "5y": 7.482
    },
    "power": {
     "units": {
@@ -1601,16 +1641,16 @@
     "power": 0.8,
     "alpha_two_sided": 0.05,
     "z": 2.802,
-    "annual_vol_pct": 8.368,
+    "annual_vol_pct": 8.365,
     "min_detectable_edge_pp": {
-     "6m": 33.158,
-     "1y": 23.446,
-     "2y": 16.579,
-     "3y": 13.537
+     "6m": 33.149,
+     "1y": 23.44,
+     "2y": 16.575,
+     "3y": 13.533
     },
     "years_for_80pct_power": {
-     "pre-2020 measured alpha (single arm)": 133.4,
-     "in-window measured alpha (single arm)": 15.1
+     "pre-2020 measured alpha (single arm)": 133.3,
+     "in-window measured alpha (single arm)": 15.5
     },
     "candidate_sources": {
      "pre-2020 measured alpha (single arm)": {
@@ -1621,13 +1661,13 @@
      "in-window measured alpha (single arm)": {
       "file": "results/etf_book_spanning.json",
       "field": "arms.book.full.alpha_annual",
-      "edge_pp_per_year": 6.03
+      "edge_pp_per_year": 5.95
      }
     },
     "available": true,
     "read": "a spread inside these bands is not evidence either way: at 12 months this ledger can only resolve edges above its 1y band, and the two edges this book actually published need years, not months"
    },
-   "book_cagr_pct_on_same_window": 9.1,
+   "book_cagr_pct_on_same_window": 9.14,
    "read": "a spread smaller than the band at the bar count it was measured over is indistinguishable from noise; the band shrinks as sqrt(bars), not faster"
   }
  },
@@ -2036,10 +2076,33 @@
      "gate": 1.1010000000000002e-09
     }
    ]
+  },
+  {
+   "ts": "2026-12-07T21:07:46+0800",
+   "bar": "2026-12-04",
+   "reason": "published while the panel for that date was still gaining symbols",
+   "panel_last_date": "2026-12-07",
+   "nav_published": 0.9900572254,
+   "nav_settled": 0.9900602179,
+   "dd_published": -0.025573,
+   "cash_published": 0.090616,
+   "delta": 2.9925e-06,
+   "nav_factor_applied": 1.000003022553,
+   "later_rows_rescaled": 1,
+   "chain_checked_bars": 1,
+   "chain_intact": false,
+   "chain_breaks": [
+    {
+     "bar": "2026-12-07",
+     "expected_from_panel": 0.9928924258,
+     "ledger_after_rescale": 0.9928954269,
+     "gate": 1.1010000000000002e-09
+    }
+   ]
   }
  ],
  "ledger_history": {
-  "bars": 31,
+  "bars": 32,
   "restated_bars": [
    {
     "bar": "2026-10-29",
@@ -2244,10 +2307,22 @@
     "rescaled_known": true,
     "restated_at": "2026-12-06T03:25:11+0800",
     "chain_intact": false
+   },
+   {
+    "bar": "2026-12-04",
+    "on_row": true,
+    "nav_published": 0.9900572254,
+    "nav_settled": 0.9900602179,
+    "delta": 2.9925e-06,
+    "nav_factor_applied": 1.000003022553,
+    "later_rows_rescaled": 1,
+    "rescaled_known": true,
+    "restated_at": "2026-12-07T21:07:46+0800",
+    "chain_intact": false
    }
   ],
-  "n_restated": 17,
-  "n_restated_on_row": 15,
+  "n_restated": 18,
+  "n_restated_on_row": 16,
   "withdrawn": [
    {
     "bar": "2026-11-02",
@@ -2255,7 +2330,7 @@
    }
   ],
   "n_withdrawn": 1,
-  "verdict": "17 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
+  "verdict": "18 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
  },
  "pending_fill": null,
  "fill_log": [
@@ -2311,7 +2386,7 @@
   "code": "no_pending",
   "problems": [],
   "checked": {
-   "head_bar": "2026-12-04",
+   "head_bar": "2026-12-07",
    "has_pending": false
   }
  },

@@ -658,7 +658,7 @@
     "splice_map": "results/moneyflow_splice_map.json (CONTINUITY_NOT_ASSUMABLE)"
   },
   "new_files_only_round": false,
-  "next": "r2566：①把容量写成「最差日也要清门」的约束（不放宽到平常日）并定价所需地板；②拆「名字更大」vs「换手更低」两半（18.52->12.45）；③竞争窗解除后把本面接进腿表与冒烟；④r2565 记账的决策水位 692fc771 是伪哈希（不在任何提交的 blob 里），本轮已回锚 79e3083b。",
+  "next": "r2587：①生产候选面的 live_book 块已改为从本面印的两个日期派生 same_priced_bar（历史布尔另存 same_priced_bar_then/card_bar_then），下一轮把同样的「抄来的布尔」审查扩到 CEO 页与票面卡片读到的相邻块；②本轮没跑全量 510 腿链（只复验两条红腿），下一轮点名族分批补齐；③工作树里 267 个今日产物面（17:00-00:56 由各腿写出）仍未提交，下一次开窗先按「它自己的判据」逐面定生死再决定收或改，禁 git add -A。",
   "next_action": "the audit proves the board file cannot date its own rows; next is to make the premium face take its denominator only from a source that prints a date (sina fu_ field 7), and to print 'cross-date, no money' for rows whose dated source is not the session - the rule r2211 already applies to one leg, generalised to the whole board",
   "next_milestone": "查 2020-01 起跑窗是不是边界伪影：nobond_base 的 ADMIT 在 2020-01-08、floor_050 的 ADMIT 在 2020-01-01，两本书的分歧都只来自面板最开头那一个相位（≤48h）",
   "next_pick": {
@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2586,
+  "round_no": 2587,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3576,5 +3576,6 @@
     "contention": "rc0 PEER_IDLE_ALIVE (peers pid 8656 / 10644 both idle, 0 writes inside the overlap)",
     "orphans": 1,
     "s05": "fleet/orders 119 vs ack set -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept"
-  }
+  },
+  "last_smoke": "results/_smoke_r2586b.out.txt 2026-12-08T00:23:58 收官 877 腿 875 过 2 红；两条红（permission_vs_size / brake_sensitivity）复验均 rc0 绿=上游面在冒烟窗口内移动的 STALE 竞态"
 }

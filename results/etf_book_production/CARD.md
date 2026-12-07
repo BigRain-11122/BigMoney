@@ -9,7 +9,7 @@ Config: 12 names of a 1548-instrument bond-free pool, rebalance every 20 bars, 1
 | 2020-2023 -- as coded | 4.2% | 0.48 | -11.3% | 9.9% | 8% (1.24x) |
 | 2024 onwards -- as coded | 17.2% | 1.62 | -10.3% | 10.5% | 8% (1.31x) |
 
-**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-07 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.34pp/yr apart on the same panel, and the two are NOT on the same priced bar). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
+**This card is the research basket, not today's ticket.** It ranks 12 names under the vol rule; the ticket priced on the 2026-12-07 bar buys **5 of the same names** under the beta rule at k=0.4316 (-1.34pp/yr apart on the same panel). Size from the ticket and read this card as the rule behind it -- results/etf_book_order/latest.json.
 
 Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row 2 is the same rule with the score held one bar back -- the fill this card declares. Size off row 2.
 
@@ -22,9 +22,9 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Price basis:** 本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1657 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。
 
-**Panel digest:** `c706a3f31a238b60` (5296 bars x 1657 symbols, 2005-02-23->2026-12-07, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
+**Panel digest:** `d271aab67d1e8200` (5296 bars x 1657 symbols, 2005-02-23->2026-12-07, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-07 / ticket 2026-12-07 / page 2026-12-07 (compared at 2026-12-07 18:24:40); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-07 / ticket 2026-12-07 / page 2026-12-07 (compared at 2026-12-08 00:55:47); this card, the executable sheet and the CEO page all priced the same closing bar.
 
 **Family coherence: ONE_WORLD** -- all 10 width arms priced `88a32646bfc409ac` (cutoff 2026-12-04); the verdicts that license this card's width are measurements on one panel.
 
@@ -56,7 +56,7 @@ Realised 60d book vol 8.8% -> risk scale 0.91, cash slot 9.1%.
 
 ## Whose CAGR is this?
 
-The top three contributors are 159937 黄金ETF博时 7.5%, 159934 黄金ETF易方达 7.4%, 518800 黄金ETF国泰 7.3% of a 9.6%/yr book (their share of the gross return sum is 22.3%, HHI 0.02 across 191 names held). Delete those 3 names from the universe and the book's CAGR drops 2.23pp against this card, so the ranking is not only those names. Delete the whole commodity sleeve (42 ETFs) and the book's CAGR drops 3.90pp while the drawdown goes 10.9pp deeper -- the paying leg is also the cushion.
+The top three contributors are 159937 黄金ETF博时 7.6%, 159934 黄金ETF易方达 7.5%, 518800 黄金ETF国泰 7.4% of a 9.5%/yr book (their share of the gross return sum is 22.6%, HHI 0.02 across 191 names held). Delete those 3 names from the universe and the book's CAGR drops 2.23pp against this card, so the ranking is not only those names. Delete the whole commodity sleeve (42 ETFs) and the book's CAGR drops 3.89pp while the drawdown goes 10.9pp deeper -- the paying leg is also the cushion.
 
 Read the headline above as the return of a book built like this, not as the return of the ranking rule alone. See results/etf_book_concentration.json.
 
@@ -90,11 +90,11 @@ So the pre-2020 failure belongs to the bond-inclusive, unsized cell (-5.0%/yr) a
 
 ## What is left after the four betas
 
-Regressed on the four exposures an account could hold instead of this book (gold / Nasdaq-100 QDII / CSI300 / treasury bond, same execution basis, same cost), the book's daily returns leave an intercept of **+6.0%/yr with t=2.04** and R2=0.44, as of 2026-12-04. The equal-weight four-ETF basket itself returns 9.5%/yr at Sharpe 0.92 and worst drawdown -15.2%, against the book's 9.6%/yr, Sharpe 0.99 and -11.3%.
+Regressed on the four exposures an account could hold instead of this book (gold / Nasdaq-100 QDII / CSI300 / treasury bond, same execution basis, same cost), the book's daily returns leave an intercept of **+5.9%/yr with t=2.01** and R2=0.44, as of 2026-12-07. The equal-weight four-ETF basket itself returns 9.3%/yr at Sharpe 0.91 and worst drawdown -15.2%, against the book's 9.5%/yr, Sharpe 0.98 and -11.3%.
 
-The single arm that out-earns the book is gold (11.9%/yr) at a -39.5% drawdown -- the comparison has to be printed next to the return or it reads as a verdict. See results/etf_book_spanning.json.
+The single arm that out-earns the book is gold (12.0%/yr) at a -39.5% drawdown -- the comparison has to be printed next to the return or it reads as a verdict. See results/etf_book_spanning.json.
 
-The staggered 6+6 book (same universe, score, execution and cost; second sleeve offset half a rebalance period) leaves **+6.7%/yr at t=2.37** (IS t=1.24 / OOS t=2.36) with residual vol 7.3%, against the single sleeve's +6.0%/yr at t=2.04 and 7.6%.
+The staggered 6+6 book (same universe, score, execution and cost; second sleeve offset half a rebalance period) leaves **+6.8%/yr at t=2.38** (IS t=1.24 / OOS t=2.36) with residual vol 7.3%, against the single sleeve's +5.9%/yr at t=2.01 and 7.6%.
 
 ## Does any of it survive outside 2020-2026?
 
@@ -138,30 +138,30 @@ Every name this card may buy cleared a single cut -- median 20-day turnover >= *
 
 | gate | CAGR | Sharpe | max drawdown | median names admitted | turnover / decision | vs shipped |
 |---|---|---|---|---|---|---|
-| 5M | 8.47% | 0.88 | -16.44% | 462 | 0.95 | +0.24 pp |
-| 10M | 8.47% | 0.88 | -16.44% | 367 | 0.95 | +0.24 pp |
-| 20M | 8.23% | 0.86 | -16.64% | 262 | 0.95 | +0.00 pp |
-| 50M | 7.99% | 0.84 | -21.07% | 154 | 0.86 | -0.24 pp |
-| 100M | 8.25% | 0.86 | -21.71% | 94 | 0.77 | +0.02 pp |
-| 200M | 4.69% | 0.50 | -26.07% | 55 | 0.68 | -3.54 pp |
+| 5M | 8.37% | 0.87 | -16.44% | 462 | 0.95 | +0.24 pp |
+| 10M | 8.37% | 0.87 | -16.44% | 367 | 0.95 | +0.24 pp |
+| 20M | 8.13% | 0.85 | -16.64% | 262 | 0.95 | +0.00 pp |
+| 50M | 7.87% | 0.83 | -21.07% | 154 | 0.86 | -0.26 pp |
+| 100M | 8.12% | 0.84 | -21.71% | 94 | 0.77 | -0.01 pp |
+| 200M | 4.56% | 0.49 | -26.07% | 55 | 0.68 | -3.57 pp |
 
-**On return this cut is flat**: half or double the threshold moves the declared CAGR by at most **0.24 pp** (best arm +0.24 pp, tolerance 1.0 pp), so the shipped 20M is not carrying the return.
+**On return this cut is flat**: half or double the threshold moves the declared CAGR by at most **0.26 pp** (best arm +0.24 pp, tolerance 1.0 pp), so the shipped 20M is not carrying the return.
 
 **On capacity it is load-bearing**: the same knob moves the median number of names the book is allowed to hold from **462** to **55** (8.4 times). Read the gate as the source of this book's capacity, not of its return -- a thicker book spreads the same money over more names, which changes what one position can be, not the expected edge.
 
-> Evidence: `results/etf_book_entry_gate.json` -- evidence cutoff 2026-12-04, panel last bar 2026-12-04. The 20M arm must reproduce this card's published declared cell (0.000 pp off, tolerance 0.25 pp) or this section refuses to answer.
+> Evidence: `results/etf_book_entry_gate.json` -- evidence cutoff 2026-12-07, panel last bar 2026-12-07. The 20M arm must reproduce this card's published declared cell (0.000 pp off, tolerance 0.25 pp) or this section refuses to answer.
 
 ## What has already been asked about these numbers
 
 | case | question we already asked | state | best arm | best pp/yr | admissible arms |
 |---|---|---|---|---|---|
-| E25 | can the one-bar price be earned back by a causal rule | IRRECOVERABLE | `smooth_k2` | +0.31 | 0 |
+| E25 | can the one-bar price be earned back by a causal rule | IRRECOVERABLE | `smooth_k2` | +0.32 | 0 |
 | E26 | is anything visible between the close and the fill worth that price | NO_GAP_EDGE | `excl_upgap_q80` | +0.52 | 0 |
 | E27 | does slicing the rebalance over k opens buy anything | NO_SLICING_EDGE | `k5` | +0.07 | 0 |
 
-**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.31pp best arm `smooth_k2`), E26 NO_GAP_EDGE (+0.52pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.07pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics.
+**Research arc: all three asks were priced and none paid.** E25 IRRECOVERABLE (+0.32pp best arm `smooth_k2`), E26 NO_GAP_EDGE (+0.52pp best arm `excl_upgap_q80`), E27 NO_SLICING_EDGE (+0.07pp best arm `k5`). So the gap between the printed number and the tradable one is not recoverable by smoothing the score, not visible in the overnight gap, and not saved by slicing the fill over k opens. This is not a claim that no lever exists -- it is the narrower, earned claim that these three do not pay, and that a fourth question has to come from somewhere other than this rule's own mechanics.
 
-All three were priced on evidence cutoff 2026-12-04; the preregs are the files named in the table above, frozen before each run.
+All three were priced on evidence cutoff 2026-12-04, 2026-12-07; the preregs are the files named in the table above, frozen before each run.
 
 ## How bad can the drawdown be?
 
