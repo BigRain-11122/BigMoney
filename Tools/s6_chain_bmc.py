@@ -3753,6 +3753,28 @@ LEGS = [
     ("etf_book_rank_ladder_width",
      ["python", "scripts/etf_book_rank_ladder_width.py", "run", "--check"],
      ["python", "scripts/etf_book_rank_ladder_width.py", "run"]),
+    # r2563: r2559's +4.43pp was read inside ONE drawdown window and its own milestone asked
+    # for a second one. Sweep 24 one-year windows (step 60 bars) with the frozen rules: 9 of
+    # 21 live windows helped >=0.5pp, median +0.19pp, median window pays 1.92pp of return
+    # (48% of windows pay >=2pp). The post-hoc era split says where the help lives: windows
+    # starting before 2023-09 -> 9/12 helped (median +2.15pp, cost -0.81pp); after -> 0/9
+    # helped (median 0.00pp, cost -5.99pp, worst -19.41pp). Three windows are excluded as
+    # veto-idle: a book that never traded prints a 0.00 drawdown and would otherwise be
+    # counted as protection it never provided (the first run of this face did exactly that).
+    ("etf_book_veto_window_sweep",
+     ["python", "scripts/etf_book_veto_window_sweep.py", "run", "--check"],
+     ["python", "scripts/etf_book_veto_window_sweep.py", "run"]),
+    # r2567: r2566 priced the floor on the NORMAL day and printed the worst day only as a warning
+    # (8.06m at the 4e8 floor = 40% of the gate). Spreading it over every rebalance says it is not
+    # a tail: the N5 book misses the 20m gate on 83 of 83 measured rebalances and N35 on 84 of 84,
+    # while worst/median is only 0.49 -- the gap to the gate is 16x, not one bad day. Both levers
+    # are priced: the floor that makes EVERY day fit costs N5 the entire return (-0.55% with 41%
+    # in cash and 2.9 names held) and leaves N35 36.5% at 2e8; declining to trade on short days
+    # degenerates into never buying at that gate (0 of 84 executed, 0.00%). floor=0 and defer-gate=0
+    # both reproduce run_book bit for bit, and all twelve r2566 rows re-derive with dev = 0.0.
+    ("etf_book_capacity_worst_day",
+     ["python", "scripts/etf_book_capacity_worst_day.py", "--check"],
+     ["python", "scripts/etf_book_capacity_worst_day.py"]),
 ]
 
 

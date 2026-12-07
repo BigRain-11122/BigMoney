@@ -8355,6 +8355,28 @@ def main() -> int:
              "scripts/etf_book_rank_ladder_width.py", ["--selftest"]),
             ("product: etf_book_rank_ladder_width (verdict and sleeve gap re-derive)",
              "scripts/etf_book_rank_ladder_width.py", ["run", "--check"]),
+            # r2563: r2559's +4.43pp lived inside one drawdown window and its milestone asked
+            # for a second one. 24 one-year windows (step 60) with the same frozen rules: 9 of
+            # 21 live windows helped, median +0.19pp, median cost 1.92pp of return; the three
+            # windows where the veto book never traded are excluded because a 0.00 drawdown
+            # from an empty book is not protection (that bug was caught on this face's first
+            # run). Selftest pins the idle exclusion, the three verdict arms, the era split
+            # carrying no verdict, and the drawdown-from-own-peak ruler.
+            ("product: etf_book_veto_window_sweep (idle exclusion, verdict arms, own-peak ruler)",
+             "scripts/etf_book_veto_window_sweep.py", ["--selftest"]),
+            ("product: etf_book_veto_window_sweep (both verdicts re-derive from the window tables)",
+             "scripts/etf_book_veto_window_sweep.py", ["run", "--check"]),
+            # r2567: r2566 priced the floor on the NORMAL day and warned that its worst rebalance
+            # reaches only 40% of the gate. Per-rebalance the warning is worse than it read -- the
+            # N5 book misses on 83 of 83 measured rebalances, N35 on 84 of 84, worst/median 0.49 --
+            # and both fixes are priced: the every-day floor costs N5 all of its return, and the
+            # "do not trade when it does not fit" arm never buys at that gate. Selftest pins the
+            # floor=0 and defer-gate=0 identity, the capacity formula, the miss arithmetic, the
+            # between-day identity residual, the deep-gate degenerate arm and the verdict set.
+            ("product: etf_book_capacity_worst_day (gate hit rate, anatomy, defer ladder)",
+             "scripts/etf_book_capacity_worst_day.py", ["--selftest"]),
+            ("product: etf_book_capacity_worst_day (verdict and miss evidence re-derive)",
+             "scripts/etf_book_capacity_worst_day.py", ["--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%
