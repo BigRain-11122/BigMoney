@@ -1,0 +1,255 @@
+{
+ "ts": "2026-12-07T14:50:11",
+ "evidence_cutoff": "2026-12-04",
+ "panel_cutoff": "2026-11-20",
+ "expected_latest_bar": "2026-12-04",
+ "missing_trading_days": 10,
+ "missing_days": [
+  "2026-11-23",
+  "2026-11-24",
+  "2026-11-25",
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-02",
+  "2026-12-03",
+  "2026-12-04"
+ ],
+ "hosts": [
+  {
+   "host": "push2his.eastmoney.com",
+   "status": 200,
+   "klines": 120,
+   "last_day": "2026-12-04",
+   "verdict": "SERVES_ROWS",
+   "error": null
+  },
+  {
+   "host": "1.push2his.eastmoney.com",
+   "status": 200,
+   "klines": 120,
+   "last_day": "2026-12-04",
+   "verdict": "SERVES_ROWS",
+   "error": null
+  },
+  {
+   "host": "7.push2his.eastmoney.com",
+   "status": 200,
+   "klines": 120,
+   "last_day": "2026-12-04",
+   "verdict": "SERVES_ROWS",
+   "error": null
+  },
+  {
+   "host": "83.push2his.eastmoney.com",
+   "status": "ERR",
+   "klines": 0,
+   "last_day": null,
+   "verdict": "REFUSED",
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
+  },
+  {
+   "host": "push2.eastmoney.com",
+   "status": 200,
+   "klines": 0,
+   "last_day": null,
+   "verdict": "NO_KLINES",
+   "error": null
+  },
+  {
+   "host": "82.push2.eastmoney.com",
+   "status": 200,
+   "klines": 0,
+   "last_day": null,
+   "verdict": "NO_KLINES",
+   "error": null
+  }
+ ],
+ "reachable_hosts": [
+  "push2his.eastmoney.com",
+  "1.push2his.eastmoney.com",
+  "7.push2his.eastmoney.com"
+ ],
+ "hosts_serving_the_gap": [
+  "push2his.eastmoney.com",
+  "1.push2his.eastmoney.com",
+  "7.push2his.eastmoney.com"
+ ],
+ "flake_attempts": 12,
+ "flake_ok": 5,
+ "flake_ok_share": 0.417,
+ "flake_detail": [
+  {
+   "status": 200,
+   "klines": 120,
+   "verdict": "SERVES_ROWS"
+  },
+  {
+   "status": 200,
+   "klines": 120,
+   "verdict": "SERVES_ROWS"
+  },
+  {
+   "status": 200,
+   "klines": 120,
+   "verdict": "SERVES_ROWS"
+  },
+  {
+   "status": 200,
+   "klines": 120,
+   "verdict": "SERVES_ROWS"
+  },
+  {
+   "status": 200,
+   "klines": 120,
+   "verdict": "SERVES_ROWS"
+  },
+  {
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
+  },
+  {
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
+  },
+  {
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
+  },
+  {
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
+  },
+  {
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
+  },
+  {
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
+  },
+  {
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
+  }
+ ],
+ "collector_gap_samples": [
+  {
+   "code": "000001",
+   "market": "sz",
+   "ok": false,
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
+  },
+  {
+   "code": "000017",
+   "market": "sz",
+   "ok": false,
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
+  },
+  {
+   "code": "000019",
+   "market": "sz",
+   "ok": false,
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
+  },
+  {
+   "code": "000020",
+   "market": "sz",
+   "ok": false,
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
+  },
+  {
+   "code": "000021",
+   "market": "sz",
+   "n_rows": 120,
+   "covered": 10,
+   "gap_days": 10,
+   "first_gap_day_covered": true,
+   "max_date": "2026-12-04",
+   "missing": [],
+   "ok": true
+  },
+  {
+   "code": "000025",
+   "market": "sz",
+   "n_rows": 120,
+   "covered": 10,
+   "gap_days": 10,
+   "first_gap_day_covered": true,
+   "max_date": "2026-12-04",
+   "missing": [],
+   "ok": true
+  }
+ ],
+ "collector_samples_complete": 2,
+ "collector_samples_n": 6,
+ "collector_ok_share": 0.333,
+ "collector_retry": {
+  "code": "600000",
+  "attempts": 10,
+  "ok": 2,
+  "ok_share": 0.2,
+  "gap_complete": 2,
+  "detail": [
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   {
+    "ok": true,
+    "n_rows": 120,
+    "covered": 10,
+    "gap_days": 10,
+    "first_gap_day_covered": true,
+    "max_date": "2026-12-04",
+    "missing": []
+   },
+   {
+    "ok": true,
+    "n_rows": 120,
+    "covered": 10,
+    "gap_days": 10,
+    "first_gap_day_covered": true,
+    "max_date": "2026-12-04",
+    "missing": []
+   },
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   },
+   {
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
+   }
+  ]
+ },
+ "verdict": "PUSH2HIS_FLAKY_BUT_REACHABLE"
+}
