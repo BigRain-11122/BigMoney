@@ -1005,10 +1005,16 @@ def check():
                 want_pays = bool(p_star < P_CONVERGE_FLOOR)
                 if bool(road.get("pays_over_book_tenure")) != want_pays:
                     problems.append("%s/%s window ruler word disagrees with p* vs the floor" % (sym, road["road"]))
+            # r2582: the publisher solves p* on the unrounded give-up (amount x gap x slope) and
+            # only rounds what it prints, so the re-derivation below must use that same unrounded
+            # input.  Solving against the printed 2 dp CNY field reported a 1e-6 gap on a 6 dp
+            # probability as a defect (159655/B: 0.036925 vs 0.036926) -- two rulers, one number.
+            give_exact = give
             if road["road"] == "B_same_market_twin" and slope is not None:
                 gap = (road.get("twin") or {}).get("score_gap")
                 if gap is not None and give is not None:
                     want_give = amount * abs(float(gap)) * float(slope)
+                    give_exact = want_give
                     if abs(want_give - give) > max(0.5, 1e-3 * abs(want_give)):
                         problems.append("%s twin give-up %.2f vs amount x gap x slope %.2f" % (sym, give, want_give))
             if road["road"] == "A_buy_as_printed" and sav not in (0.0, None):
@@ -1031,8 +1037,8 @@ def check():
                         if b.get(f) != want_b.get(f):
                             problems.append("%s/%s billing.%s %r vs re-derived %r"
                                             % (sym, key, f, b.get(f), want_b.get(f)))
-                    want_p = (round(float(give) / float(want_b["saving_cny"]), 6)
-                              if (give is not None and (want_b.get("saving_cny") or 0) > 0)
+                    want_p = (round(float(give_exact) / float(want_b["saving_cny"]), 6)
+                              if (give_exact is not None and (want_b.get("saving_cny") or 0) > 0)
                               else None)
                     if b.get("breakeven_convergence_p") != want_p:
                         problems.append("%s/%s billing p* %r vs re-derived %r"
@@ -1065,7 +1071,13 @@ def check():
             problems.append("%s nav evidence %r vs %r in %s"
                             % (sym, (row.get("nav_evidence") or {}).get("status"),
                                (want_nav or {}).get("status"), os.path.basename(NAV_EVIDENCE)))
-        if row.get("premium_is_session_native") != ((want_nav or {}).get("status") == "same-session"):
+        # r2582: a leg the evidence face carries no row for is *unproven*, not "no" -- the
+        # face writes None there on purpose (486).  Comparing it against a forced False made
+        # every leg of a ticket whose evidence face fell back to an older board go red with a
+        # problem the face had already disclosed honestly.
+        want_native = (None if want_nav is None
+                       else (want_nav.get("status") == "same-session"))
+        if row.get("premium_is_session_native") != want_native:
             problems.append("%s premium_is_session_native %r disagrees with the evidence face"
                             % (sym, row.get("premium_is_session_native")))
         if row.get("verdict") == "SWAP_AT_BOOK_HORIZON" and (want_nav or {}).get("status") != "same-session":

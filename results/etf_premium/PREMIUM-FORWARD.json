@@ -5,21 +5,15 @@
   "panel": {
     "ticket_session": "2026-12-07",
     "session_field": "evidence_cutoff",
-    "price_panel_last": "2026-12-04",
-    "state": "PANEL_BEHIND",
+    "price_panel_last": "2026-12-07",
+    "state": "SAME_SESSION",
     "bars_beyond_session": 0,
-    "note": "the price panel has not reached the ticket's session 2026-12-07 (last bar 2026-12-04); this reading is the panel's last bar, not the ticket's day",
-    "legs_counted": 0,
-    "legs_off_session": [
-      "159519",
-      "159655",
-      "510760",
-      "512040",
-      "513690"
-    ]
+    "note": "the price panel ends on the ticket's own session (2026-12-07); every bar the panel holds is in this reading",
+    "legs_counted": 5,
+    "legs_off_session": []
   },
-  "panel_rows": 6566,
-  "evidence_cutoff": "2026-12-04",
+  "panel_rows": 6571,
+  "evidence_cutoff": "2026-12-07",
   "definitions": {
     "percentile": "causal: share of the sessions BEFORE t whose premium_pct <= that session's; needs >= 60 prior sessions",
     "outcome": "close[t+h]/close[t]-1 in percent -- the price the operator holds, not the NAV",
@@ -37,15 +31,15 @@
     "1": {
       "legs": [
         {
-          "usable_obs": 728,
-          "nonoverlap_obs": 728,
-          "ic": -0.020845280692723317,
+          "usable_obs": 729,
+          "nonoverlap_obs": 729,
+          "ic": -0.020620673230544007,
           "buckets": {
             "BOTTOM": {
-              "n": 119,
-              "mean_pct": 0.13487582915528004,
-              "sd_pct": 1.2385507315891868,
-              "t": 1.1879380908280475
+              "n": 120,
+              "mean_pct": 0.13375186391231936,
+              "sd_pct": 1.2333972140601832,
+              "t": 1.1879208439587712
             },
             "LOW": {
               "n": 184,
@@ -72,21 +66,22 @@
               "t": 1.7676362005565294
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 1.0139416983523448,
+          "latest_bucket": "BOTTOM",
           "symbol": "159519",
           "amount_cny": 86197.8,
-          "rows": 789,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 790,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 115.29116415141321
         },
         {
-          "usable_obs": 938,
-          "nonoverlap_obs": 938,
-          "ic": -0.0697102341772108,
+          "usable_obs": 939,
+          "nonoverlap_obs": 939,
+          "ic": -0.07105082824901945,
           "buckets": {
             "BOTTOM": {
               "n": 30,
@@ -113,27 +108,28 @@
               "t": 0.9431322240915508
             },
             "TOP": {
-              "n": 298,
-              "mean_pct": -0.03422029278998411,
-              "sd_pct": 1.654166464493704,
-              "t": -0.3571187404076867
+              "n": 299,
+              "mean_pct": -0.03636680365383584,
+              "sd_pct": 1.6518057496022815,
+              "t": -0.3806990144090805
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 93.29329329329329,
+          "latest_bucket": "TOP",
           "symbol": "159655",
           "amount_cny": 86141.0,
-          "rows": 999,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1000,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": -31.326728335450735
         },
         {
-          "usable_obs": 1450,
-          "nonoverlap_obs": 1450,
-          "ic": -0.005403768778428965,
+          "usable_obs": 1451,
+          "nonoverlap_obs": 1451,
+          "ic": -0.004284889450253832,
           "buckets": {
             "BOTTOM": {
               "n": 141,
@@ -142,10 +138,10 @@
               "t": 0.7675037962367891
             },
             "LOW": {
-              "n": 270,
-              "mean_pct": 0.0035033064303847793,
-              "sd_pct": 0.888107155487993,
-              "t": 0.06481785264032548
+              "n": 271,
+              "mean_pct": 0.000860899123873413,
+              "sd_pct": 0.8875276272575102,
+              "t": 0.01596816569565412
             },
             "MID": {
               "n": 602,
@@ -166,21 +162,22 @@
               "t": 1.863188023038546
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 4.103242885506287,
+          "latest_bucket": "BOTTOM",
           "symbol": "510760",
           "amount_cny": 86275.2,
-          "rows": 1511,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1512,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 65.43612193850592
         },
         {
-          "usable_obs": 1860,
-          "nonoverlap_obs": 1860,
-          "ic": 0.011747757693947116,
+          "usable_obs": 1861,
+          "nonoverlap_obs": 1861,
+          "ic": 0.010552476500477803,
           "buckets": {
             "BOTTOM": {
               "n": 155,
@@ -189,10 +186,10 @@
               "t": -0.6572430642762592
             },
             "LOW": {
-              "n": 364,
-              "mean_pct": -0.016957443434143536,
-              "sd_pct": 1.1770519091573386,
-              "t": -0.2748624749985872
+              "n": 365,
+              "mean_pct": -0.011352791560956987,
+              "sd_pct": 1.1803009942384872,
+              "t": -0.1837622600396066
             },
             "MID": {
               "n": 781,
@@ -213,27 +210,28 @@
               "t": 1.6171291245106567
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 86.10098906819366,
+          "latest_bucket": "UPPER",
           "symbol": "512040",
           "amount_cny": 86300.5,
-          "rows": 1921,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1922,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 42.2438141954417
         },
         {
-          "usable_obs": 1285,
-          "nonoverlap_obs": 1285,
-          "ic": 0.010491168657174746,
+          "usable_obs": 1286,
+          "nonoverlap_obs": 1286,
+          "ic": 0.009655978982032569,
           "buckets": {
             "BOTTOM": {
-              "n": 136,
-              "mean_pct": 0.003855315018506536,
-              "sd_pct": 1.4519008598992673,
-              "t": 0.030966517113222045
+              "n": 137,
+              "mean_pct": 0.007794168637857266,
+              "sd_pct": 1.4472876301329785,
+              "t": 0.06303405284496177
             },
             "LOW": {
               "n": 236,
@@ -260,31 +258,32 @@
               "t": 1.1018880263237962
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 5.869242199108469,
+          "latest_bucket": "BOTTOM",
           "symbol": "513690",
           "amount_cny": 86247.0,
-          "rows": 1346,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1347,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 6.722236625092757
         }
       ],
       "pooled_ic": {
-        "ic": -0.005403768778428965,
+        "ic": -0.004284889450253832,
         "legs_with_ic": 5
       },
       "pooled_buckets": {
         "BOTTOM": {
-          "n": 581,
-          "mean_pct": -0.005850373838898923,
+          "n": 583,
+          "mean_pct": -0.0048980942359017465,
           "legs": 5
         },
         "LOW": {
-          "n": 1146,
-          "mean_pct": 0.009819831037544795,
+          "n": 1148,
+          "mean_pct": 0.01094919667741384,
           "legs": 5
         },
         "MID": {
@@ -298,8 +297,8 @@
           "legs": 5
         },
         "TOP": {
-          "n": 823,
-          "mean_pct": 0.11256589841281972,
+          "n": 824,
+          "mean_pct": 0.11160886814644294,
           "legs": 5
         }
       },
@@ -308,7 +307,7 @@
     "5": {
       "legs": [
         {
-          "usable_obs": 724,
+          "usable_obs": 725,
           "nonoverlap_obs": 145,
           "ic": 0.04164120308182741,
           "buckets": {
@@ -325,10 +324,10 @@
               "t": 2.841267407696188
             },
             "MID": {
-              "n": 277,
-              "mean_pct": 0.592625227668523,
-              "sd_pct": 2.3734529563420246,
-              "t": 4.155654101487039
+              "n": 278,
+              "mean_pct": 0.5839647473877077,
+              "sd_pct": 2.373561307045697,
+              "t": 4.102122022675532
             },
             "UPPER": {
               "n": 98,
@@ -343,19 +342,20 @@
               "t": 2.150080945312194
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 1.0139416983523448,
+          "latest_bucket": "BOTTOM",
           "symbol": "159519",
           "amount_cny": 86197.8,
-          "rows": 789,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 790,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 116.5336311496845
         },
         {
-          "usable_obs": 934,
+          "usable_obs": 935,
           "nonoverlap_obs": 187,
           "ic": -0.12219486838814395,
           "buckets": {
@@ -384,25 +384,26 @@
               "t": 3.0962303325163236
             },
             "TOP": {
-              "n": 294,
-              "mean_pct": -0.16186775229331307,
-              "sd_pct": 2.7921719339348092,
-              "t": -0.9940124957124761
+              "n": 295,
+              "mean_pct": -0.1646579168746386,
+              "sd_pct": 2.7878312215773597,
+              "t": -1.0144418261918828
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 93.29329329329329,
+          "latest_bucket": "TOP",
           "symbol": "159655",
           "amount_cny": 86141.0,
-          "rows": 999,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1000,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": -141.83797617498243
         },
         {
-          "usable_obs": 1446,
+          "usable_obs": 1447,
           "nonoverlap_obs": 290,
           "ic": 0.008677036139173583,
           "buckets": {
@@ -431,25 +432,26 @@
               "t": 1.3119683193855938
             },
             "TOP": {
-              "n": 145,
-              "mean_pct": 0.4324484220095814,
-              "sd_pct": 2.874829193522205,
-              "t": 1.8113662494493645
+              "n": 146,
+              "mean_pct": 0.4145269440266764,
+              "sd_pct": 2.873071099575021,
+              "t": 1.743342906727536
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 4.103242885506287,
+          "latest_bucket": "BOTTOM",
           "symbol": "510760",
           "amount_cny": 86275.2,
-          "rows": 1511,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1512,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 338.5067289604519
         },
         {
-          "usable_obs": 1856,
+          "usable_obs": 1857,
           "nonoverlap_obs": 372,
           "ic": 0.04092787806239866,
           "buckets": {
@@ -472,10 +474,10 @@
               "t": 0.04630060996669111
             },
             "UPPER": {
-              "n": 400,
-              "mean_pct": 0.1264951549190657,
-              "sd_pct": 3.3956866364531826,
-              "t": 0.7450343241989535
+              "n": 401,
+              "mean_pct": 0.12931783348970388,
+              "sd_pct": 3.3919103742424905,
+              "t": 0.7634599125103061
             },
             "TOP": {
               "n": 159,
@@ -484,19 +486,20 @@
               "t": 1.0577056092751793
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 86.10098906819366,
+          "latest_bucket": "UPPER",
           "symbol": "512040",
           "amount_cny": 86300.5,
-          "rows": 1921,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1922,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 111.60193689078189
         },
         {
-          "usable_obs": 1281,
+          "usable_obs": 1282,
           "nonoverlap_obs": 257,
           "ic": 0.022441177016255448,
           "buckets": {
@@ -513,10 +516,10 @@
               "t": -0.3142588146176998
             },
             "MID": {
-              "n": 444,
-              "mean_pct": 0.3324657739067012,
-              "sd_pct": 2.846915811119967,
-              "t": 2.4607290913722233
+              "n": 445,
+              "mean_pct": 0.3319212920002108,
+              "sd_pct": 2.84373121348026,
+              "t": 2.462218402415884
             },
             "UPPER": {
               "n": 297,
@@ -531,16 +534,17 @@
               "t": 0.12786043989533843
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 5.869242199108469,
+          "latest_bucket": "BOTTOM",
           "symbol": "513690",
           "amount_cny": 86247.0,
-          "rows": 1346,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1347,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": -35.848922652378754
         }
       ],
       "pooled_ic": {
@@ -559,18 +563,18 @@
           "legs": 5
         },
         "MID": {
-          "n": 2355,
-          "mean_pct": 0.1977143643920061,
+          "n": 2357,
+          "mean_pct": 0.19681481170059173,
           "legs": 5
         },
         "UPPER": {
-          "n": 1350,
-          "mean_pct": 0.16655670594207334,
+          "n": 1351,
+          "mean_pct": 0.16736487215658322,
           "legs": 5
         },
         "TOP": {
-          "n": 818,
-          "mean_pct": 0.13893523523810797,
+          "n": 820,
+          "mean_pct": 0.13473166921645538,
           "legs": 5
         }
       },
@@ -579,7 +583,7 @@
     "20": {
       "legs": [
         {
-          "usable_obs": 709,
+          "usable_obs": 710,
           "nonoverlap_obs": 36,
           "ic": 0.22073492548443338,
           "buckets": {
@@ -596,10 +600,10 @@
               "t": 4.360284248474843
             },
             "MID": {
-              "n": 275,
-              "mean_pct": 1.6083019637648577,
-              "sd_pct": 4.5862281067185835,
-              "t": 5.815382531437515
+              "n": 276,
+              "mean_pct": 1.5834376911130446,
+              "sd_pct": 4.596480706158985,
+              "t": 5.7230834419991465
             },
             "UPPER": {
               "n": 97,
@@ -614,19 +618,20 @@
               "t": 3.5668284934784595
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 1.0139416983523448,
+          "latest_bucket": "BOTTOM",
           "symbol": "159519",
           "amount_cny": 86197.8,
-          "rows": 789,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 790,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 1763.034832991962
         },
         {
-          "usable_obs": 919,
+          "usable_obs": 920,
           "nonoverlap_obs": 46,
           "ic": -0.3259327782917052,
           "buckets": {
@@ -655,25 +660,26 @@
               "t": 4.3173101868989034
             },
             "TOP": {
-              "n": 280,
-              "mean_pct": 0.046573801024532124,
-              "sd_pct": 4.43594781915854,
-              "t": 0.17568483304823632
+              "n": 281,
+              "mean_pct": 0.039286968397166264,
+              "sd_pct": 4.4297038627481555,
+              "t": 0.1486712469444979
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 93.29329329329329,
+          "latest_bucket": "TOP",
           "symbol": "159655",
           "amount_cny": 86141.0,
-          "rows": 999,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1000,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 33.84218744700299
         },
         {
-          "usable_obs": 1431,
+          "usable_obs": 1432,
           "nonoverlap_obs": 72,
           "ic": 0.011994533322614357,
           "buckets": {
@@ -690,10 +696,10 @@
               "t": 1.8313812162849785
             },
             "MID": {
-              "n": 594,
-              "mean_pct": 0.1717717890190743,
-              "sd_pct": 3.994685007690231,
-              "t": 1.0480029900762065
+              "n": 595,
+              "mean_pct": 0.16845604429887617,
+              "sd_pct": 3.9921404466243513,
+              "t": 1.0292935930968365
             },
             "UPPER": {
               "n": 290,
@@ -708,19 +714,20 @@
               "t": 2.235580352433395
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 4.103242885506287,
+          "latest_bucket": "BOTTOM",
           "symbol": "510760",
           "amount_cny": 86275.2,
-          "rows": 1511,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1512,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 783.905709412544
         },
         {
-          "usable_obs": 1841,
+          "usable_obs": 1842,
           "nonoverlap_obs": 93,
           "ic": 0.024365133836650652,
           "buckets": {
@@ -737,10 +744,10 @@
               "t": 1.1340093614504951
             },
             "MID": {
-              "n": 774,
-              "mean_pct": 0.11085598935118658,
-              "sd_pct": 8.193980839142878,
-              "t": 0.37638707242492475
+              "n": 775,
+              "mean_pct": 0.11007470241654523,
+              "sd_pct": 8.188714744413883,
+              "t": 0.37421623813556537
             },
             "UPPER": {
               "n": 399,
@@ -755,19 +762,20 @@
               "t": 2.2651704220293634
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 86.10098906819366,
+          "latest_bucket": "UPPER",
           "symbol": "512040",
           "amount_cny": 86300.5,
-          "rows": 1921,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1922,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 294.02070220890596
         },
         {
-          "usable_obs": 1266,
+          "usable_obs": 1267,
           "nonoverlap_obs": 64,
           "ic": -0.04839743589743589,
           "buckets": {
@@ -784,10 +792,10 @@
               "t": 1.4439702323528423
             },
             "MID": {
-              "n": 441,
-              "mean_pct": 0.4811305891551907,
-              "sd_pct": 5.45803989724559,
-              "t": 1.8511668222428854
+              "n": 442,
+              "mean_pct": 0.4691761207965004,
+              "sd_pct": 5.457638130525233,
+              "t": 1.8073501458549188
             },
             "UPPER": {
               "n": 297,
@@ -802,16 +810,17 @@
               "t": 0.288393794224689
             }
           },
-          "latest_pctile": null,
-          "latest_bucket": null,
+          "latest_pctile": 5.869242199108469,
+          "latest_bucket": "BOTTOM",
           "symbol": "513690",
           "amount_cny": 86247.0,
-          "rows": 1346,
-          "last_date": "2026-12-04",
-          "price_session": "2026-12-04",
-          "session_state": "PANEL_BEHIND",
-          "bar_at_session": "2026-12-04",
-          "counted": false
+          "rows": 1347,
+          "last_date": "2026-12-07",
+          "price_session": "2026-12-07",
+          "session_state": "SAME_SESSION",
+          "bar_at_session": "2026-12-07",
+          "counted": true,
+          "same_bucket_past_move_cny": 899.8431644583611
         }
       ],
       "pooled_ic": {
@@ -830,8 +839,8 @@
           "legs": 5
         },
         "MID": {
-          "n": 2337,
-          "mean_pct": 0.6841958652571168,
+          "n": 2341,
+          "mean_pct": 0.6777501143476573,
           "legs": 5
         },
         "UPPER": {
@@ -840,8 +849,8 @@
           "legs": 5
         },
         "TOP": {
-          "n": 802,
-          "mean_pct": 0.5539238321793879,
+          "n": 803,
+          "mean_pct": 0.5507420762647619,
           "legs": 5
         }
       },
@@ -853,12 +862,12 @@
     "band": "P98P",
     "pooled": {
       "P95_98": {
-        "n": 273,
-        "mean_pct": -0.027311013876181386,
-        "sd_pct": 1.3249846856858156,
-        "t": -0.3405714887107293,
+        "n": 274,
+        "mean_pct": -0.02967859061780719,
+        "sd_pct": 1.3231362704304428,
+        "t": -0.37129062195297696,
         "median_pct": 0.0,
-        "share_down": 0.4542124542124542
+        "share_down": 0.4562043795620438
       },
       "P98P": {
         "n": 143,
@@ -872,13 +881,13 @@
     "legs": {
       "159519": {
         "symbol": "159519",
-        "rows": 789,
-        "last_date": "2026-12-04",
-        "price_session": "2026-12-04",
-        "session_state": "PANEL_BEHIND",
-        "bar_at_session": "2026-12-04",
-        "counted": false,
-        "latest_pctile": null,
+        "rows": 790,
+        "last_date": "2026-12-07",
+        "price_session": "2026-12-07",
+        "session_state": "SAME_SESSION",
+        "bar_at_session": "2026-12-07",
+        "counted": true,
+        "latest_pctile": 1.0139416983523448,
         "latest_band": null,
         "amount_cny": 86197.8,
         "bands": {
@@ -902,23 +911,23 @@
       },
       "159655": {
         "symbol": "159655",
-        "rows": 999,
-        "last_date": "2026-12-04",
-        "price_session": "2026-12-04",
-        "session_state": "PANEL_BEHIND",
-        "bar_at_session": "2026-12-04",
-        "counted": false,
-        "latest_pctile": null,
+        "rows": 1000,
+        "last_date": "2026-12-07",
+        "price_session": "2026-12-07",
+        "session_state": "SAME_SESSION",
+        "bar_at_session": "2026-12-07",
+        "counted": true,
+        "latest_pctile": 93.29329329329329,
         "latest_band": null,
         "amount_cny": 86141.0,
         "bands": {
           "P95_98": {
-            "n": 110,
-            "mean_pct": -0.1410300945807431,
-            "sd_pct": 1.1036193831476595,
-            "t": -1.340259271567782,
-            "median_pct": -0.024937655860346464,
-            "share_down": 0.5
+            "n": 111,
+            "mean_pct": -0.14584988689156209,
+            "sd_pct": 1.0997644339925763,
+            "t": -1.3972300437137124,
+            "median_pct": -0.04987531172069293,
+            "share_down": 0.5045045045045045
           },
           "P98P": {
             "n": 49,
@@ -932,13 +941,13 @@
       },
       "510760": {
         "symbol": "510760",
-        "rows": 1511,
-        "last_date": "2026-12-04",
-        "price_session": "2026-12-04",
-        "session_state": "PANEL_BEHIND",
-        "bar_at_session": "2026-12-04",
-        "counted": false,
-        "latest_pctile": null,
+        "rows": 1512,
+        "last_date": "2026-12-07",
+        "price_session": "2026-12-07",
+        "session_state": "SAME_SESSION",
+        "bar_at_session": "2026-12-07",
+        "counted": true,
+        "latest_pctile": 4.103242885506287,
         "latest_band": null,
         "amount_cny": 86275.2,
         "bands": {
@@ -962,13 +971,13 @@
       },
       "512040": {
         "symbol": "512040",
-        "rows": 1921,
-        "last_date": "2026-12-04",
-        "price_session": "2026-12-04",
-        "session_state": "PANEL_BEHIND",
-        "bar_at_session": "2026-12-04",
-        "counted": false,
-        "latest_pctile": null,
+        "rows": 1922,
+        "last_date": "2026-12-07",
+        "price_session": "2026-12-07",
+        "session_state": "SAME_SESSION",
+        "bar_at_session": "2026-12-07",
+        "counted": true,
+        "latest_pctile": 86.10098906819366,
         "latest_band": null,
         "amount_cny": 86300.5,
         "bands": {
@@ -992,13 +1001,13 @@
       },
       "513690": {
         "symbol": "513690",
-        "rows": 1346,
-        "last_date": "2026-12-04",
-        "price_session": "2026-12-04",
-        "session_state": "PANEL_BEHIND",
-        "bar_at_session": "2026-12-04",
-        "counted": false,
-        "latest_pctile": null,
+        "rows": 1347,
+        "last_date": "2026-12-07",
+        "price_session": "2026-12-07",
+        "session_state": "SAME_SESSION",
+        "bar_at_session": "2026-12-07",
+        "counted": true,
+        "latest_pctile": 5.869242199108469,
         "latest_band": null,
         "amount_cny": 86247.0,
         "bands": {
@@ -1022,13 +1031,13 @@
       }
     },
     "verdict": "WAITING_COST",
-    "sentence": "after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.30% (mean +0.36%, fell in 34% of 143 cases); this face cannot say where the ticket's legs sit on 2026-12-07: PANEL_BEHIND (5 leg(s) read off another bar and left out: 159519, 159655, 510760, 512040, 513690)",
+    "sentence": "after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.30% (mean +0.36%, fell in 34% of 143 cases); no leg of this ticket sits in that band on 2026-12-07",
     "note": "a description of these funds' own records at this percentile, not a recommendation to wait; the price move is measured, the reason is not"
   },
   "verdict": "HIGH_PREMIUM_PAYS",
   "verdict_horizon": 20,
   "caveat": "five legs of one ticket: this is a description of these funds' own records, not a cross-sectional study and not a forecast. Overlapping windows are counted once per stride in the t-stat and reported in full only as coverage.",
-  "sentence": "premium percentile rank-IC with the next 20 sessions is +0.012 (5 legs); 159519: after sessions in its top decile the next 20 sessions averaged +2.94% (n=49, t=+3.6); 159655: after sessions in its top decile the next 20 sessions averaged +0.05% (n=280, t=+0.2); 510760: after sessions in its top decile the next 20 sessions averaged +0.75% (n=144, t=+2.2); 512040: after sessions in its top decile the next 20 sessions averaged +1.00% (n=158, t=+2.3); 513690: after sessions in its top decile the next 20 sessions averaged +0.12% (n=171, t=+0.3) || one session: after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.30% (mean +0.36%, fell in 34% of 143 cases); this face cannot say where the ticket's legs sit on 2026-12-07: PANEL_BEHIND (5 leg(s) read off another bar and left out: 159519, 159655, 510760, 512040, 513690) || sample: legs 159519,159655,510760,512040,513690 replaced 159263,159501,159577,513100,513690 (last published 2026-11-10) -- not comparable across sessions",
+  "sentence": "premium percentile rank-IC with the next 20 sessions is +0.012 (5 legs); 159519: after sessions in its top decile the next 20 sessions averaged +2.94% (n=49, t=+3.6); 159655: after sessions in its top decile the next 20 sessions averaged +0.04% (n=281, t=+0.1); 510760: after sessions in its top decile the next 20 sessions averaged +0.75% (n=144, t=+2.2); 512040: after sessions in its top decile the next 20 sessions averaged +1.00% (n=158, t=+2.3); 513690: after sessions in its top decile the next 20 sessions averaged +0.12% (n=171, t=+0.3) || one session: after sessions at or above the 98th percentile of the fund's own history, the NEXT session moved a median +0.30% (mean +0.36%, fell in 34% of 143 cases); no leg of this ticket sits in that band on 2026-12-07 || sample: legs 159519,159655,510760,512040,513690 replaced 159263,159501,159577,513100,513690 (last published 2026-11-10) -- not comparable across sessions",
   "sample": {
     "signature": "3600c87ce854",
     "legs": [
@@ -1052,9 +1061,9 @@
       "513690"
     ],
     "previous_session": "2026-11-10",
-    "panel_rows": 6566,
+    "panel_rows": 6571,
     "first_date": "2019-01-03",
-    "last_date": "2026-12-04",
+    "last_date": "2026-12-07",
     "definition": "sha256 of the sorted leg codes (12 hex): the identity of what this face measured. A new ticket replaces the funds, so a verdict may only be compared across sessions inside one signature."
   },
   "sample_break": {
