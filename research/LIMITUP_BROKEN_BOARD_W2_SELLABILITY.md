@@ -8,35 +8,35 @@
 
 | item | value |
 |---|---|
-| evidence cutoff | 2026-12-03 |
-| panel freshness | STALE |
-| tradable events (from r2374 filter) | 108792 |
-| t+2 closed at the down-limit | 2646 |
-| exits that had to wait for an open | 2636 |
-| exits still unresolved after 5 sessions | 10 |
+| evidence cutoff | 2026-12-04 |
+| panel freshness | OK |
+| tradable events (from r2374 filter) | 108831 |
+| t+2 closed at the down-limit | 2650 |
+| exits that had to wait for an open | 2638 |
+| exits still unresolved after 5 sessions | 12 |
 
 | cohort | exit policy | events | dates | gross | t | net x1 | t | net x3 | t |
 |---|---|---|---|---|---|---|---|---|---|
-| tradable | close(t+2) | 108792 | 6640 | +0.529% | 12.61 | +0.268% | 6.39 | -0.254% | -6.04 |
-| tradable | adverse | 108792 | 6640 | +0.476% | 11.10 | +0.215% | 5.01 | -0.307% | -7.16 |
-| control | close(t+2) | 16268211 | 7261 | +0.219% | 7.03 | -0.042% | -1.34 | -0.563% | -18.07 |
-| control | adverse | 16268211 | 7261 | +0.205% | 6.49 | -0.056% | -1.76 | -0.577% | -18.27 |
+| tradable | close(t+2) | 108831 | 6641 | +0.528% | 12.59 | +0.267% | 6.37 | -0.254% | -6.06 |
+| tradable | adverse | 108831 | 6641 | +0.475% | 11.08 | +0.214% | 5.00 | -0.307% | -7.17 |
+| control | close(t+2) | 16273266 | 7262 | +0.219% | 7.01 | -0.042% | -1.35 | -0.564% | -18.09 |
+| control | adverse | 16273266 | 7262 | +0.205% | 6.48 | -0.056% | -1.78 | -0.578% | -18.29 |
 
 | cohort | paired events | adverse - optimistic | t |
 |---|---|---|---|
-| tradable | 108792 | -0.053% | -14.40 |
-| control | 16268211 | -0.014% | -6.46 |
+| tradable | 108831 | -0.053% | -14.40 |
+| control | 16273266 | -0.014% | -6.46 |
 
 | exit timing (tradable) | events |
 |---|---|
-| sold at the t+2 close | 106156 |
-| waited 1 session | 2437 |
+| sold at the t+2 close | 106193 |
+| waited 1 session | 2439 |
 | waited 2 sessions | 160 |
 | waited 3+ sessions | 39 |
 
 | enforced wait | mean cost per affected event |
 |---|---|
-| adverse vs optimistic | -3.063% |
+| adverse vs optimistic | -3.062% |
 
 | capacity (t+1 turnover) | CNY |
 |---|---|
@@ -77,15 +77,16 @@
 | 2023 | +0.030% | 0.20 | +0.093% | 4389 |
 | 2024 | +0.081% | 0.33 | +0.218% | 9336 |
 | 2025 | +0.514% | 3.20 | +0.593% | 7032 |
-| 2026 | -0.004% | -0.02 | +0.088% | 6848 |
+| 2026 | -0.022% | -0.11 | +0.070% | 6887 |
 
 **verdict: SURVIVES_THINLY**
 
-x1 survives (+0.215%) but x3 cost does not (-0.307%): the window is thin by cost, not by the exit
+x1 survives (+0.214%) but x3 cost does not (-0.307%): the window is thin by cost, not by the exit
 
 等待卖出的代价（同批事件配对）：炸板可交易集 -0.053% / 全市场对照 -0.014% = **3.8 倍**——被封在跌停里的概率本身就集中在这类票上，所以这不是市场级的噪音，而是这个窗口自己的入场税。
 
 <!-- END READINGS -->
+
 
 
 

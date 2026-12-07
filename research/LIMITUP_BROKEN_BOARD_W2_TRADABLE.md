@@ -6,31 +6,31 @@
 
 | item | value |
 |---|---|
-| evidence cutoff | 2026-12-03 |
-| panel freshness | STALE |
+| evidence cutoff | 2026-12-04 |
+| panel freshness | OK |
 | price-limit era starts | 19961216 |
 | pre-limit touches dropped | 4479 |
-| broken-at-t events (priced) | 115012 |
-| of which tradable at t+1 | 108792 (94.6%) |
-| filtered out at t+1 | 6220 (5.4%) |
-| blocked: open at up-limit / close at down-limit / no turnover | 525 / 5702 / 0 |
-| t+2 closed at the down-limit (priced at that close) | 2646 |
+| broken-at-t events (priced) | 115052 |
+| of which tradable at t+1 | 108831 (94.6%) |
+| filtered out at t+1 | 6221 (5.4%) |
+| blocked: open at up-limit / close at down-limit / no turnover | 525 / 5703 / 0 |
+| t+2 closed at the down-limit (priced at that close) | 2650 |
 
 | cohort | events | dates | gross W2L | t | net x1 | t | net x3 | t |
 |---|---|---|---|---|---|---|---|---|
-| tradable | 108792 | 6640 | +0.529% | 12.61 | +0.268% | 6.39 | -0.254% | -6.04 |
-| filtered | 6220 | 1652 | -7.061% | -48.19 | -7.322% | -49.97 | -7.844% | -53.53 |
-| control | 16268211 | 7261 | +0.219% | 7.03 | -0.042% | -1.34 | -0.563% | -18.07 |
+| tradable | 108831 | 6641 | +0.528% | 12.59 | +0.267% | 6.37 | -0.254% | -6.06 |
+| filtered | 6221 | 1653 | -7.067% | -48.22 | -7.328% | -50.00 | -7.850% | -53.56 |
+| control | 16273266 | 7262 | +0.219% | 7.01 | -0.042% | -1.35 | -0.564% | -18.09 |
 
 | reference legs on the tradable cohort | gross | t |
 |---|---|---|
-| W2N open(t+1)->open(t+2) [legal] | +0.269% | 8.28 |
-| W2 open(t+1)->close(t+1) [T+1 forbids] | +0.692% | 24.38 |
+| W2N open(t+1)->open(t+2) [legal] | +0.270% | 8.29 |
+| W2 open(t+1)->close(t+1) [T+1 forbids] | +0.692% | 24.39 |
 
 | capacity (tradable, t+1 turnover) | CNY |
 |---|---|
 | median per event | 2.54 亿 |
-| p25 / p10 per event | 1.03 亿 / 3960 万 |
+| p25 / p10 per event | 1.03 亿 / 3961 万 |
 | single-name cap (5% of ADV) | 1272 万 |
 | per-session cap (median names x cap) | 1.40 亿 |
 
@@ -66,11 +66,12 @@
 | 2023 | +0.093% | 0.64 | 4389 |
 | 2024 | +0.218% | 0.92 | 9336 |
 | 2025 | +0.593% | 3.80 | 7032 |
-| 2026 | +0.088% | 0.44 | 6848 |
+| 2026 | +0.070% | 0.35 | 6887 |
 
 **verdict: COST_KILLS_THE_WINDOW**
 
 <!-- END READINGS -->
+
 
 
 

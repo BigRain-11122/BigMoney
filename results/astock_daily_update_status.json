@@ -1,24 +1,20 @@
 {
-  "ts": "2026-12-06T08:54:25",
-  "mode": "refresh in progress (todo=551/5227, quarantined=97, settled=1)",
+  "ts": "2026-12-07T09:21:12",
+  "mode": "refresh complete",
   "panel": {
-    "complete": false,
+    "complete": true,
     "cutoff": "2026-12-04",
     "cutoff_is": "max tail across all per/*.csv -- read coverage_pct/coverage_90 before calling the panel current",
-    "coverage_pct": 89.4,
-    "coverage_90": "2026-12-03",
+    "coverage_pct": 99.9,
+    "coverage_90": "2026-12-04",
     "coverage_floor_pct": 90,
     "dates_tail": [
       [
         "2026-12-04",
-        4668
+        5216
       ],
       [
         "2026-12-03",
-        548
-      ],
-      [
-        "2026-12-02",
         1
       ],
       [
@@ -31,6 +27,10 @@
       ],
       [
         "2026-10-12",
+        1
+      ],
+      [
+        "2026-09-10",
         1
       ]
     ],
@@ -49,48 +49,38 @@
     "9": 392
   },
   "last_refresh": {
-    "todo": 955,
-    "fetched": 406,
-    "appended": 406,
+    "todo": 1,
+    "fetched": 1,
+    "appended": 1,
     "readjusted": 0,
     "readjusted_tail": [],
-    "failures_tail": [
-      "605337:conn:ReadTimeout",
-      "605366:conn:ReadTimeout",
-      "688016:conn:ReadTimeout",
-      "688052:conn:ReadTimeout",
-      "688060:conn:ReadTimeout",
-      "688069:conn:ReadTimeout",
-      "688091:conn:ReadTimeout",
-      "688096:conn:ReadTimeout",
-      "688100:conn:ReadTimeout",
-      "688117:conn:ReadTimeout",
-      "688118:conn:ReadTimeout",
-      "688119:conn:ReadTimeout"
-    ],
-    "failures_n": 39,
-    "conn_stopped": true,
-    "elapsed_min": 70.1,
-    "vwap_anchor_max": 0.104757,
+    "failures_tail": [],
+    "failures_n": 0,
+    "conn_stopped": false,
+    "elapsed_min": 0.1,
+    "vwap_anchor_max": 0.02666,
     "repull": false
   },
   "quarantined_n": 97,
-  "last_spawn_attempt": "2026-12-06T08:52:46",
-  "settled_n": 1,
+  "last_spawn_attempt": "2026-12-07T09:21:04",
+  "settled_n": 4,
   "settled": [
-    "002717"
+    "002717",
+    "603213",
+    "688059",
+    "688496"
   ],
   "per_files_on_disk": 5221,
   "validation": {
-    "suspended_rows": 1,
+    "suspended_rows": 0,
     "bracket_tolerated_rows": 0,
     "defect_rows": 0
   },
   "takeover": {
     "owner": "bm-b",
     "by": "bm-c",
-    "reason": "owner bm-b silent 884.2h >= 120min",
-    "ts": "2026-12-06T08:52:46"
+    "reason": "owner bm-b silent 908.6h >= 120min",
+    "ts": "2026-12-07T09:21:04"
   },
   "authority": {
     "lane_owner": "bm-b",
@@ -98,8 +88,8 @@
     "data_face_machine": "bm-c",
     "declared_takeover": true,
     "took_over_by": "bm-c",
-    "took_over_at": "2026-12-06T08:52:46",
-    "reason": "owner bm-b silent 884.2h >= 120min"
+    "took_over_at": "2026-12-07T09:21:04",
+    "reason": "owner bm-b silent 908.6h >= 120min"
   },
   "machine": "bm-c",
   "quarantined": [
@@ -201,6 +191,6 @@
     "688845",
     "689009"
   ],
-  "spawn_reason": "panel incomplete at cutoff 2026-12-04 (coverage 89.4%, expected 2026-12-04) -> continuation refresh, not a first pull",
+  "spawn_reason": "panel incomplete at cutoff 2026-12-04 (coverage 99.9%, expected 2026-12-04) -> continuation refresh, not a first pull",
   "spawn_mode": "continuation"
 }

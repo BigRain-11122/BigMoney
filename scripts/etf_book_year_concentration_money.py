@@ -746,10 +746,18 @@ def selftest():
         with io.open(OUT, "r", encoding="utf-8") as f:
             real = f.read()
         base = json.loads(real)
+        fresh = build()
         real_out = OUT
         tmp = os.path.join(os.path.dirname(OUT), "_%s_selftest.json" % FACE)
         def _probe(mutate):
             doc = json.loads(json.dumps(base))
+            # r2581: the receipt on disk can be a generation behind the gate, and then every
+            # probe reads STALE whatever we bend -- L17 would be measuring the tree's age, not
+            # the probe's word choice. Hold the source still first (sync it to the generation
+            # cmd_check will rebuild), then let the leg move exactly one thing.
+            doc["evidence_cutoff"] = fresh["evidence_cutoff"]
+            if isinstance(doc.get("source_face"), dict):
+                doc["source_face"].update(fresh.get("source_face") or {})
             mutate(doc)
             with io.open(tmp, "w", encoding="utf-8") as f:
                 f.write(json.dumps(doc, ensure_ascii=False, indent=1))

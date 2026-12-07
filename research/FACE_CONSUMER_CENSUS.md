@@ -4,19 +4,19 @@ evidence set: `results/**/*.json` (depth <= 2), readable against `scripts/`, `To
 
 | tier | faces | what it means |
 | --- | --- | --- |
-| CODE_MULTI | 891 | >=2 source files name this face |
-| CODE_SINGLE | 1034 | exactly one source file names it (producer or lone reader) |
-| PROSE_ONLY | 78 | only docs/research names it |
-| ORPHAN | 383 | nothing names it (undated only) |
-| DATED_CODE | 392 | dated snapshot, named somewhere |
+| CODE_MULTI | 905 | >=2 source files name this face |
+| CODE_SINGLE | 1057 | exactly one source file names it (producer or lone reader) |
+| PROSE_ONLY | 79 | only docs/research names it |
+| ORPHAN | 384 | nothing names it (undated only) |
+| DATED_CODE | 393 | dated snapshot, named somewhere |
 | DATED_ORPHAN | 662 | dated snapshot, named nowhere |
-| SCRATCH | 4598 | not a face (receipts / backups / hash scratch) |
+| SCRATCH | 4643 | not a face (receipts / backups / hash scratch) |
 
-undated faces: **2386** of 8038 (dated snapshots and scratch excluded from every verdict below)
+undated faces: **2425** of 8123 (dated snapshots and scratch excluded from every verdict below)
 
-## undated faces nothing names (383)
+## undated faces nothing names (384)
 
-285 of them have no literal namesake at all (the name does not appear anywhere in source or prose, even without `.json`); 98 have their stem mentioned somewhere, which is what a runtime-composed path looks like from the outside.
+286 of them have no literal namesake at all (the name does not appear anywhere in source or prose, even without `.json`); 98 have their stem mentioned somewhere, which is what a runtime-composed path looks like from the outside.
 
 52 of them carry a money-ish name: `results/e24_overlay_breath/latest-ladder20.json`、`results/e33_ladder_baseline/Q1-LADDER-VS-510300-WIN-2016.json`、`results/e33_ladder_baseline/Q1-LADDER-VS-510300-WIN-2018-X3.json`、`results/e33_ladder_baseline/Q1-LADDER-VS-510300-WIN-2018.json`、`results/e33_ladder_baseline/Q1-LADDER-VS-510300-WIN-FULL.json`、`results/e33_ladder_baseline/Q2-LADDER-CADENCE-WIN-2016.json`、`results/e33_ladder_baseline/Q2-LADDER-CADENCE-WIN-2018-X3.json`、`results/e33_ladder_baseline/Q2-LADDER-CADENCE-WIN-2018.json`、`results/e33_ladder_baseline/Q2-LADDER-CADENCE-WIN-FULL-X3.json`、`results/e33_ladder_baseline/Q3-LADDER-MEMBERSHIP-WIN-2016.json`、`results/e33_ladder_baseline/Q3-LADDER-MEMBERSHIP-WIN-2018-X3.json`、`results/e33_ladder_baseline/Q3-LADDER-MEMBERSHIP-WIN-FULL-X3.json`
 
@@ -46,7 +46,7 @@ undated faces: **2386** of 8038 (dated snapshots and scratch excluded from every
 - `results/lowamp_p2/cont_LA-EDGE_deep_x2.json`  · money
 - `results/lowamp_p2/cont_LA-EDGE_legacy_base.json`  · money
 
-## written up but never wired (78)
+## written up but never wired (79)
 
 - `results/e33_ladder_baseline/Q1-LADDER-VS-510300-WIN-FULL-X3.json` ← `research/digests/DIGEST-20261021-e34-ladder-followups.md`
 - `results/etf_book_capacity_carry_n12.json` ← `research/ETF_CAPACITY_WITH_CARRY.md`
@@ -64,7 +64,7 @@ undated faces: **2386** of 8038 (dated snapshots and scratch excluded from every
 - `results/bench_robust_ma_index.json` ← `research/BENCH-VERDICT-BOOK.md`、`research/BENCH_COST_STAMP_CENSUS.md`
 - `results/bench_trend_single_AU_long.json` ← `research/BENCH-VERDICT-BOOK.md`、`research/BENCH_COST_STAMP_CENSUS.md`
 
-## named by exactly one source file (1034, 78 money-ish)
+## named by exactly one source file (1057, 83 money-ish)
 
 One file naming a face is not a consumer: it is usually the producer. These are the first place to look when asking "is this number read?"
 
@@ -84,4 +84,4 @@ One file naming a face is not a consumer: it is usually the producer. These are 
 - `results/core_ddctl_probe.json` ← `scripts/cn_core_ddctl_p1.py`
 - `results/cycle_position_census.json` ← `scripts/cycle_position_census.py`
 
-`generated` 2026-12-06T11:27:20+08:00 · every count above is a face count, not a read count.
+`generated` 2026-12-07T10:25:38+08:00 · every count above is a face count, not a read count.

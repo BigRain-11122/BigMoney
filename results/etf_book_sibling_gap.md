@@ -1,21 +1,21 @@
 # ETF book -- the sibling premium gap: a price today, or a rule?
 
-session `2026-12-04` | ticket `TICKET-2026-12-04.json` | source `results\etf_book_sibling_entry.json`
+session `2026-12-07` | ticket `TICKET-2026-12-04.json` | source `results\etf_book_sibling_entry.json`
 
 **no pair carries a gap that can be read: 1 pair(s) unverifiable or immaterial**
 
 | leg | sibling | index | today gap | history mean | sd | days | percentile | verdict |
 |---|---|---|---|---|---|---|---|---|
-| 510760 | 510210 上证指数ETF富国 | LBL:上证指数ETF | 0.003 pp | -19.6874 pp | 42.744 | 1510 | 81.32 | NO_GAP |
+| 510760 | 510210 上证指数ETF富国 | LBL:上证指数ETF | 0.1278 pp | -19.5626 pp | 42.744 | 1510 | 81.32 | NO_GAP |
 
 ## 510760 -> 510210 (NO_GAP)
 
 today's gap is under the 0.5 pp materiality line: nothing to swap
 
-- window 2020-09-09..2026-12-04 (1510 common sessions), reconstructed gap mean -19.6874 pp, median -4.5534 pp, sd 42.744 pp
-- today z = 0.461, percentile = 81.32, positive on 19% of sessions
-- half-split means -38.617 pp / -0.7578 pp; last 250 sessions mean -2.0471 pp
-- NAV-base offset pinned today = 29.003 pp (the raw close ratio level, 29.01 pp, is not a premium)
+- window 2020-09-09..2026-12-04 (1510 common sessions), reconstructed gap mean -19.5626 pp, median -4.4286 pp, sd 42.744 pp
+- today z = 0.461, percentile = 81.32, positive on 20% of sessions
+- half-split means -38.4922 pp / -0.633 pp; last 250 sessions mean -1.9223 pp
+- NAV-base offset pinned today = 28.8782 pp (the raw close ratio level, 29.01 pp, is not a premium)
 - 1 step(s) > 3.0 sd: 2021-01-25 +160.72pp
 
 ## legs the sibling face could not price
@@ -25,7 +25,7 @@ today's gap is under the 0.5 pp materiality line: nothing to swap
 - 513690: no other live ticker writes this label on the board
 - 159519: no other live ticker writes this label on the board
 
-## the board's own labels, adjudicated by the prices (2026-12-04)
+## the board's own labels, adjudicated by the prices (2026-12-07)
 
 A leg the hand map could not name is retried here: if two live tickers carry the identical index label, the median day-over-day change of their gap decides whether they are one basket. The line is 0.30 pp (median, not sd: a 5:1 split is one step and must not be read as a tracking gap).
 

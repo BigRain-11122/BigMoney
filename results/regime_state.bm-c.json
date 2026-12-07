@@ -1,24 +1,24 @@
 {
-  "updated": "2026-12-06 11:10:41",
-  "asof": "2026-12-04",
+  "updated": "2026-12-07 17:25:57",
+  "asof": "2026-12-07",
   "mode": "shadow",
   "state": "RED",
   "state_cn": "红·危机",
-  "raw_level": "ORANGE",
+  "raw_level": "RED",
   "green_streak": 0,
-  "days_in_state": 23,
+  "days_in_state": 24,
   "thresholds_fp": "368a8d9d2f65669b4ceddf9db6a3efd4661762a4ae6ea3f1fbcfa81977739601",
   "dims": {
     "bench": {
-      "asof": "2026-12-04",
-      "close": 4.08,
-      "crash_10d": 0.015430562468889963,
-      "panic_1d": -0.011867280213126552,
-      "vol20": 0.013468,
+      "asof": "2026-12-07",
+      "close": 4.063,
+      "crash_10d": 0.009942828734775144,
+      "panic_1d": -0.004166666666666763,
+      "vol20": 0.013485,
       "vol_p95": 0.0173,
-      "vol_p80": 0.012,
+      "vol_p80": 0.012008,
       "vol_status": "ok",
-      "ma200": 4.6081,
+      "ma200": 4.6051,
       "below_ma200": true,
       "event_fomc": false,
       "event_pre_holiday": null,
@@ -26,26 +26,27 @@
     },
     "breadth": {
       "share_below_ma20": 0.5833,
-      "share_slope_5d": 0.0208,
-      "share_5d_ago": 0.5625,
+      "share_slope_5d": 0.2083,
+      "share_5d_ago": 0.375,
       "status": "ok",
       "n_symbols": 48,
       "interpretation": "slope = share_now - share_5d_ago (literal s1)"
     },
     "bear_r_pei3": {
       "status": "ok",
-      "as_of": "2026-12-04",
-      "close": 4.08,
-      "ma250": 4.6337,
-      "dd_from_250d_high": -0.1986,
+      "as_of": "2026-12-07",
+      "close": 4.063,
+      "ma250": 4.6315,
+      "dd_from_250d_high": -0.2019,
       "below_ma250": true,
-      "dd_triggered": false,
-      "is_major_bear": false,
-      "position_cap": 0.8,
-      "cash_floor": 0.2
+      "dd_triggered": true,
+      "is_major_bear": true,
+      "position_cap": 0.2,
+      "cash_floor": 0.8
     }
   },
   "triggers": [
+    "R-配3 major bear (regime.py)",
     "hs300<MA200 (#10 collected)",
     "vol20>p80 (3y)"
   ],
@@ -502,6 +503,13 @@
       "state": "RED",
       "green_streak": 0,
       "days_in_state": 23
+    },
+    {
+      "asof": "2026-12-07",
+      "raw": "RED",
+      "state": "RED",
+      "green_streak": 0,
+      "days_in_state": 24
     }
   ],
   "rule": "firm/risk/REGIME_GUARD.md v1.0 s1 (O-20260923-2315)",

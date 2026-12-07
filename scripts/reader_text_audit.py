@@ -109,6 +109,12 @@ SELF = "results/reader_text_audit.json"
 # it suppressed. Same reason SELF is exempt; the bucket is advisory and counted.
 SELF_CENSUS_SUFFIXES = (".scan.json",)
 
+# r2569: the corpus census (r2530) is a census too -- its `excerpt` field quotes the
+# very escape damage it names (a stray `%%`, a raw 0x07), so gating that quote would
+# force the census to stop naming what it found. Same exception as SELF; the bucket
+# stays advisory and counted. A real reader page under results/ keeps its teeth.
+SELF_CENSUS_FACES = (SELF, "results/corpus_text_integrity.json")
+
 
 def walk_strings(obj, key=None, path=""):
     """Yield (json_path, key, string) for every string leaf, keys included."""
@@ -166,7 +172,7 @@ def bucket_for(rel, key, kinds):
     """Classify one string hit. Gate buckets come out of live-observer only."""
     parts = rel.split("/")
     name = os.path.splitext(parts[-1])[0]
-    if rel == SELF:
+    if rel in SELF_CENSUS_FACES:
         return "self-census"
     if parts[-1].endswith(SELF_CENSUS_SUFFIXES):
         return "self-census"
@@ -342,6 +348,14 @@ def selftest():
     # the census cannot gate on the shapes it quotes
     leg("this census exempts itself by name",
         bucket_for(SELF, "law", [("doubled-percent", "%%")]) == "self-census")
+    # r2569: so does the corpus census, whose excerpts quote the damage verbatim
+    leg("the corpus census is exempt on its excerpt field",
+        bucket_for("results/corpus_text_integrity.json", "excerpt",
+                   [("doubled-percent", "%%")]) == "self-census")
+    # negative control: a real reader page at the same depth keeps its teeth
+    leg("a reader page beside the census is still a live face",
+        bucket_for("results/etf_book_rank_ladder_width.json", "note",
+                   [("doubled-percent", "%%")]) == "live-face")
 
     # a closed round's evidence is counted, not edited
     leg("a wave subdirectory under results is closed-round evidence",

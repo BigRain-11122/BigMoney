@@ -6513,7 +6513,8 @@ def render_md(p: dict) -> str:
             # translated here, not quoted verbatim (the census leg fires on new
             # English prose arriving on a CEO page).
             L.append("  - 面自带的偏差（原句在面里，这里按它说的事翻译）：两边的票池都是"
-                     "**今天还挂牌**的标的（退市/已治愈的名字不在里面）；两本书各按自己的"
+                     f"**今天（残差 {bm.get('resid_cutoff')}、ETF {bm.get('etf_cutoff')}）"
+                     "还挂牌**的标的（退市/已治愈的名字不在里面）；两本书各按自己的"
                      "日历记，只按 20 日格子近似对齐 —— 判词要按这两点打折读")
         L.append(f"  - 出处：`{bm.get('path')}`｜cutoff {bm.get('cutoff')}｜generated "
                  f"{bm.get('generated')}")

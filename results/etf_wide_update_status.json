@@ -1,13 +1,13 @@
 {
- "ts": "2026-12-06T07:15:39",
+ "ts": "2026-12-07T18:14:43",
  "machine": "bm-c",
  "lane_owner": "bm-c",
- "status": "ok",
- "expected": "2026-12-04",
- "panel_cutoff_before": "2026-12-03",
- "mode": "tail_retry",
- "panel_cutoff": "2026-12-03",
- "panel_cutoff_after": "2026-12-03",
+ "status": "ok_with_refusals",
+ "expected": "2026-12-07",
+ "panel_cutoff_before": "2026-12-02",
+ "mode": "full",
+ "panel_cutoff": "2026-12-04",
+ "panel_cutoff_after": "2026-12-04",
  "source_ended_stems": [
   "sh512390",
   "sh530080",
@@ -15,54 +15,60 @@
   "sz159528"
  ],
  "universe": 1724,
- "attempted": 0,
+ "attempted": 1724,
  "workers": 6,
- "elapsed_s": 0.6,
+ "elapsed_s": 633.2,
  "counts": {
-  "quote_only_tail_lag": 6,
-  "no_trade": 4,
+  "no_change": 47,
+  "mismatch": 1,
   "tail_lag": 0,
-  "quote_refused": 2
+  "appended": 1670,
+  "no_trade": 5,
+  "quote_refused": 1
  },
  "ended_grace_td": 5,
- "source_quiet_stems": [],
- "source_quiet_ts": "2026-12-06T07:15:39",
+ "source_quiet_stems": [
+  "sz159528"
+ ],
+ "source_quiet_ts": "2026-12-07T18:14:43",
  "source_no_trade_stems": [
+  "sh511930",
   "sh512390",
   "sh512970",
   "sh530080",
   "sh563280"
  ],
- "source_no_trade_expected": "2026-12-04",
- "no_trade_n": 4,
+ "source_no_trade_expected": "2026-12-07",
+ "no_trade_n": 5,
  "corp_action_n": 0,
  "corp_action_sample": [],
- "source_lagging_stems": 6,
- "coverage_pct_pre": 99.94,
+ "source_lagging_stems": 1720,
+ "coverage_pct_pre": 2.79,
  "coverage_floor": 0.95,
  "coverage_post": 99.94,
- "coverage_total": 1719,
+ "coverage_total": 1718,
  "laggard_n": 1,
  "laggard_sample": [
   "sz159331"
  ],
- "quote_topup_stems": 0,
- "quote_topup_rows": 0,
- "quote_refusal_n": 2,
+ "quote_topup_stems": 1669,
+ "quote_topup_rows": 1669,
+ "quote_refusal_n": 1,
  "quote_refusal_sample": [
-  "sz159331:prev_close_drift:1.215000_vs_1.219000",
-  "sz159528:quote_date_2026-11-27_not_2026-12-04"
+  "sz159528:quote_date_2026-11-27_not_2026-12-07"
  ],
  "quote_face": "https://hq.sinajs.cn/list={syms}",
  "quote_chunk": 60,
- "mismatch_n": 0,
- "mismatch_sample": [],
+ "mismatch_n": 1,
+ "mismatch_sample": [
+  "159915:2026-10-26:volume_drift"
+ ],
  "fetch_fail_n": 0,
  "fetch_fail_sample": [],
  "invalid_n": 0,
  "invalid_sample": [],
- "holes_symbols": 0,
- "holes_bars": 0,
+ "holes_symbols": 37,
+ "holes_bars": 36179,
  "skipped_stems": [
   "510880_t73"
  ]

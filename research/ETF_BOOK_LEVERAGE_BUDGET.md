@@ -7,7 +7,7 @@ the published book delivers 10.44% vol against an 8% target (2.44 pp over) with 
 
 r2198 printed 'reaching 8% would take 1.31x leverage'. Two things are worth separating: the 1.31x belongs to the MIXED wallet (its 6.12% vol), not to this book, which runs at 10.44% vol on its own; and the production sizing rule is cap=1.0, so it can only lever down. This face prices both: what the rule could do at a higher cap, and what the mixed wallet's 1.31x costs to fund.
 
-generated 2026-12-04T20:29:23+08:00 | cutoff 2026-12-04 | borrow rate 6%/yr | target 8%
+generated 2026-12-07T10:38:32+08:00 | cutoff 2026-12-04 | borrow rate 6%/yr | target 8%
 
 | cap | gross cagr | gross Sharpe | net cagr | net Sharpe | net vol | net maxDD | financing pp | leverage days | max scale |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -28,7 +28,7 @@ r2198's `1.31x` is the **mixed wallet** (ETF 65% / convertible 35% / carry 0%), 
 | same mix at 1.3077x, gross (parent's own number) | 9.12% | 8.00% | 1.140 |
 | same mix at 1.3077x, net of 1.85 pp financing | 7.27% | 8.00% | 0.909 |
 
-the middle row is not quite the parent's arithmetic: it prints 9.1201% for the 8% rescale while 6.9017% x 1.3077x = 9.0254%, and Sharpe therefore reads 1.140 rather than 1.122. The gap (0.09 pp) is the parent's, printed here so a reader who multiplies the two numbers is not left thinking they made a mistake; the net row uses the parent's printed number, because that is the one the reader was handed.
+the middle row is not quite the parent's arithmetic: it prints 9.1208% for the 8% rescale while 6.9023% x 1.3077x = 9.0261%, and Sharpe therefore reads 1.140 rather than 1.122. The gap (0.09 pp) is the parent's, printed here so a reader who multiplies the two numbers is not left thinking they made a mistake; the net row uses the parent's printed number, because that is the one the reader was handed.
 
 **LEVERAGE_TO_THE_TARGET_COSTS_MORE_SHARPE_THAN_IT_BUYS_VOL** -- buying the last 1.88 pp of volatility pays 0.37 pp of CAGR and costs 0.213 of Sharpe. The borrowed rupee is dearer than the risk it buys.
 

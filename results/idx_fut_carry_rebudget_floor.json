@@ -14,14 +14,14 @@
   "open_capital": {
    "rows": {
     "IC": {
-     "notional_ruler_cny": 1314000.0,
-     "ratio_vol_over_notional": 0.901125,
-     "vol_ruler_first_rung_cny": 1184078.25
+     "notional_ruler_cny": 1271600.0,
+     "ratio_vol_over_notional": 0.933645,
+     "vol_ruler_first_rung_cny": 1187223.0
     },
     "IM": {
-     "notional_ruler_cny": 1258960.0,
-     "ratio_vol_over_notional": 0.930401,
-     "vol_ruler_first_rung_cny": 1171337.25
+     "notional_ruler_cny": 1205240.0,
+     "ratio_vol_over_notional": 0.973163,
+     "vol_ruler_first_rung_cny": 1172895.38
     }
    },
    "status": "DIFFERENT_RULER_NAMED",
@@ -44,7 +44,7 @@
   "today_cny": 2691075.2,
   "worst_cny": 1828616.76
  },
- "generated": "2026-12-04T20:16:37+0800",
+ "generated": "2026-12-07T10:32:07+0800",
  "inputs": {
   "capacity_edge": {
    "path": "results/etf_book_capacity_edge.json",
@@ -52,11 +52,11 @@
   },
   "margin": {
    "path": "results/idx_fut_carry_margin.json",
-   "sha256": "2e5c105b8ceca7874e0c62a984d181bb1419291f09552305badb1fdcd418c098"
+   "sha256": "7b695c2196403c019a3a73517dc7f821350fb9f2c7b27f2d5309d4d6f0dd62a4"
   },
   "open_capital": {
    "path": "results/idx_fut_carry_open_capital.json",
-   "sha256": "5244bb769e43769381ce1ba1eb0c66cccffb79f93574db52fe94ec75997a153c"
+   "sha256": "2e10f36fc41f7c5b0c5f6771b3264c5bd9569182ede9798718e1627e1d1d3b6f"
   },
   "rent_by_component": {
    "path": "results/idx_fut_carry_rent_by_component.json",
@@ -66,14 +66,14 @@
  "kind": "idx_fut_carry_rebudget_floor",
  "notionals": {
   "IC": {
-   "bar": "2026-12-03",
-   "close": 6570.0,
-   "notional_per_lot_cny": 1314000.0
+   "bar": "2026-12-04",
+   "close": 6358.0,
+   "notional_per_lot_cny": 1271600.0
   },
   "IM": {
-   "bar": "2026-12-03",
-   "close": 6294.8,
-   "notional_per_lot_cny": 1258960.0
+   "bar": "2026-12-04",
+   "close": 6026.2,
+   "notional_per_lot_cny": 1205240.0
   }
  },
  "question": "r2113 judged the equal-risk re-budget worth 0.208 of Sharpe on paper -- at what capital, if any, can those weights actually be held without breaching either end of the book: one whole futures lot, and the equity sleeve's own 1% ADV line?",
@@ -108,29 +108,29 @@
      "legs": {
       "IC_leg": {
        "lots_at_lens_nav": 0.0,
-       "notional_per_lot_cny": 1314000.0,
+       "notional_per_lot_cny": 1271600.0,
        "one_lot_floor_nav_cny": null,
        "product": "IC",
        "weight_x_nav": 0.0
       },
       "IM_leg": {
-       "lots_at_lens_nav": 0.863316,
-       "notional_per_lot_cny": 1258960.0,
-       "one_lot_floor_nav_cny": 1158324.75,
+       "lots_at_lens_nav": 0.901795,
+       "notional_per_lot_cny": 1205240.0,
+       "one_lot_floor_nav_cny": 1108898.87,
        "product": "IM",
        "weight_x_nav": 1.08688
       }
      },
      "verdict": "WINDOW_OPEN",
      "window": {
-      "equity_weight_that_would_fit_at_floor": 2.323248,
-      "floor_over_upper_today": 0.187109,
-      "lower_cny": 1158324.75,
+      "equity_weight_that_would_fit_at_floor": 2.426799,
+      "floor_over_upper_today": 0.179125,
+      "lower_cny": 1108898.87,
       "open_today": true,
       "upper_median_cny": 4829139.27,
       "upper_today_cny": 6190649.18,
       "upper_worst_cny": 4206617.81,
-      "width_today_cny": 5032324.44
+      "width_today_cny": 5081750.32
      }
     }
    }
@@ -151,30 +151,30 @@
      },
      "legs": {
       "IC_leg": {
-       "lots_at_lens_nav": 0.878082,
-       "notional_per_lot_cny": 1314000.0,
-       "one_lot_floor_nav_cny": 1138845.55,
+       "lots_at_lens_nav": 0.907361,
+       "notional_per_lot_cny": 1271600.0,
+       "one_lot_floor_nav_cny": 1102097.42,
        "product": "IC",
        "weight_x_nav": 1.1538
       },
       "IM_leg": {
-       "lots_at_lens_nav": 0.863316,
-       "notional_per_lot_cny": 1258960.0,
-       "one_lot_floor_nav_cny": 1158324.75,
+       "lots_at_lens_nav": 0.901795,
+       "notional_per_lot_cny": 1205240.0,
+       "one_lot_floor_nav_cny": 1108898.87,
        "product": "IM",
        "weight_x_nav": 1.08688
       }
      },
      "verdict": "WINDOW_OPEN",
      "window": {
-      "equity_weight_that_would_fit_at_floor": 2.323248,
-      "floor_over_upper_today": 0.187109,
-      "lower_cny": 1158324.75,
+      "equity_weight_that_would_fit_at_floor": 2.426799,
+      "floor_over_upper_today": 0.179125,
+      "lower_cny": 1108898.87,
       "open_today": true,
       "upper_median_cny": 4829139.27,
       "upper_today_cny": 6190649.18,
       "upper_worst_cny": 4206617.81,
-      "width_today_cny": 5032324.44
+      "width_today_cny": 5081750.32
      }
     },
     "re_budget": {
@@ -188,30 +188,30 @@
      },
      "legs": {
       "IC_leg": {
-       "lots_at_lens_nav": 0.333451,
-       "notional_per_lot_cny": 1314000.0,
-       "one_lot_floor_nav_cny": 2998945.58,
+       "lots_at_lens_nav": 0.344569,
+       "notional_per_lot_cny": 1271600.0,
+       "one_lot_floor_nav_cny": 2902175.95,
        "product": "IC",
        "weight_x_nav": 0.438154
       },
       "IM_leg": {
-       "lots_at_lens_nav": 0.305284,
-       "notional_per_lot_cny": 1258960.0,
-       "one_lot_floor_nav_cny": 3275641.36,
+       "lots_at_lens_nav": 0.318891,
+       "notional_per_lot_cny": 1205240.0,
+       "one_lot_floor_nav_cny": 3135869.28,
        "product": "IM",
        "weight_x_nav": 0.38434
       }
      },
      "verdict": "FLOOR_ABOVE_CAPACITY",
      "window": {
-      "equity_weight_that_would_fit_at_floor": 0.821541,
-      "floor_over_upper_today": 1.217224,
-      "lower_cny": 3275641.36,
+      "equity_weight_that_would_fit_at_floor": 0.858159,
+      "floor_over_upper_today": 1.165285,
+      "lower_cny": 3135869.28,
       "open_today": false,
       "upper_median_cny": 2099226.84,
       "upper_today_cny": 2691075.2,
       "upper_worst_cny": 1828616.76,
-      "width_today_cny": -584566.16
+      "width_today_cny": -444794.08
      }
     }
    }
@@ -225,7 +225,7 @@
   "不印冲击成本：日线没有深度，本面停在「占成交额多少」这一端",
   "r2113 的夏普增益是历史分段的算术，不是对未来的承诺；本面只回答它能不能被持有"
  ],
- "sentence": "在 r2113 判「重配会更好」的那一档上，重配权重没有任何资本能放下：两条期货腿的整手地板是 3,275,641 元（约束腿 IM_leg），而权益袖 1.000 倍在今天的 1% ADV 线上只容得下 2,691,075 元——下限是上限的 1.22 倍。作为对照，现在的权重在这条线上是开着的：[1,158,325, 6,190,649]（今日口径）。",
+ "sentence": "在 r2113 判「重配会更好」的那一档上，重配权重没有任何资本能放下：两条期货腿的整手地板是 3,135,869 元（约束腿 IM_leg），而权益袖 1.000 倍在今天的 1% ADV 线上只容得下 2,691,075 元——下限是上限的 1.17 倍。作为对照，现在的权重在这条线上是开着的：[1,108,899, 6,190,649]（今日口径）。",
  "verdict": "FLOOR_ABOVE_CAPACITY",
  "verdict_rung": "1/1"
 }

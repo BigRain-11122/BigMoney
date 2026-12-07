@@ -6,12 +6,12 @@ r1354 用五个臂拟合出 **%+.3fpp / 单位 k**，再沿这条线外推到 k=
 
 | 读数 | 值 |
 |---|---|
-| 拟合预测 (k=0.30) | +1.037pp |
+| 拟合预测 (k=0.30) | +0.419pp |
 | 实测中位 | +0.683pp |
-| 差 | -0.354pp (容差 0.216pp) |
-| 拟合自身最大样本内残差 | 0.072pp |
+| 差 | +0.264pp (容差 1.056pp) |
+| 拟合自身最大样本内残差 | 0.352pp |
 
-判决：**REFUTED**
+判决：**HOLDS**
 
 | n | R | 中位 CAGR | 基线 | Δ |
 |---|---|---|---|---|
@@ -28,8 +28,8 @@ r1354 用五个臂拟合出 **%+.3fpp / 单位 k**，再沿这条线外推到 k=
 | 12 | 20 | +9.82pp | +9.16pp | +0.655pp |
 | 12 | 40 | +8.37pp | +7.26pp | +1.105pp |
 
-- the fit says +1.037pp at k=0.30 (slope +3.673, intercept -0.065)
+- the fit says +0.419pp at k=0.30 (slope +1.110, intercept +0.086)
 - the harvested arm's own 12 cells say +0.683pp (median)
-- gap -0.354pp against tolerance 0.216pp = 3.0x the fit's largest in-sample residual (0.072pp, floored at 0.05)
+- gap +0.264pp against tolerance 1.056pp = 3.0x the fit's largest in-sample residual (0.352pp, floored at 0.05)
 - cell spread of the same arm: -0.765 .. +1.640pp (12 cells), i.e. the median is not the book
-- the line misses the point it never saw by more than its own residual band: the k the floor reports is an extrapolation with no support
+- the line predicts a point it never saw, on the widest gap it spans -- the extrapolated k is a continuation of a measured slope, not a guess

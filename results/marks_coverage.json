@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-04T19:29:07",
+ "as_of": "2026-12-07T10:11:43",
  "lane_start": "2026-09-24",
  "first_trading_day_seen": "1990-12-19",
- "last_trading_day_seen": "2026-12-04",
- "capture_window_open": false,
+ "last_trading_day_seen": "2026-12-07",
+ "capture_window_open": true,
  "counters": {
-  "trading_days_since_lane_start": 46,
-  "closed_days": 45,
-  "captured": 24,
+  "trading_days_since_lane_start": 47,
+  "closed_days": 46,
+  "captured": 25,
   "holes": 21,
   "pending": 0,
-  "coverage_pct_closed": 53.33
+  "coverage_pct_closed": 54.35
  },
  "holes": [
   "2026-10-22",
@@ -37,10 +37,10 @@
  ],
  "lane_owner": "bm-b",
  "holes_by_cause": {
-  "host_offhours": 4,
-  "takeover_possible": 15,
+  "host_offhours": 9,
+  "takeover_possible": 3,
   "lane_missed": 1,
-  "host_down": 1
+  "host_down": 8
  },
  "hole_detail": [
   {
@@ -77,7 +77,7 @@
   },
   {
    "date": "2026-11-06",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-09",
@@ -85,50 +85,50 @@
   },
   {
    "date": "2026-11-10",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-11",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-13",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-16",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-17",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-23",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-24",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-25",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-27",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-12-01",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-12-03",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   }
  ],
- "last_captured": "2026-12-04",
+ "last_captured": "2026-12-07",
  "verdict": "holes=21",
  "days": [
   {
@@ -293,7 +293,7 @@
   {
    "date": "2026-11-06",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-09",
@@ -303,12 +303,12 @@
   {
    "date": "2026-11-10",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-11",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-12",
@@ -320,17 +320,17 @@
   {
    "date": "2026-11-13",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-16",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-17",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_offhours"
   },
   {
    "date": "2026-11-18",
@@ -356,17 +356,17 @@
   {
    "date": "2026-11-23",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-24",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-25",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-26",
@@ -378,7 +378,7 @@
   {
    "date": "2026-11-27",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-11-30",
@@ -390,7 +390,7 @@
   {
    "date": "2026-12-01",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-12-02",
@@ -402,13 +402,20 @@
   {
    "date": "2026-12-03",
    "status": "missing_historical",
-   "cause": "takeover_possible"
+   "cause": "host_down"
   },
   {
    "date": "2026-12-04",
    "status": "captured",
    "rows": 16,
    "non_forced": 16,
+   "traders": 0
+  },
+  {
+   "date": "2026-12-07",
+   "status": "captured",
+   "rows": 3,
+   "non_forced": 3,
    "traders": 0
   }
  ],
@@ -417,7 +424,7 @@
   "data_face_machine": "bm-c",
   "writer_machine": "bm-c",
   "took_over_by": "bm-c",
-  "took_over_at": "2026-12-04T15:05:01",
-  "reason": "owner bm-b silent 842.4h >= 120min"
+  "took_over_at": "2026-12-07T09:55:00",
+  "reason": "owner bm-b silent 909.2h >= 120min"
  }
 }

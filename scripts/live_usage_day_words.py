@@ -142,6 +142,19 @@ CLAIM_RULES = [
     # both are printed from fields the page already carries.
     (re.compile(r"本面截止 " + _D + r" 落后本书 " + _D),
      ["cb_sleeve_today.cutoff", "etf_book.last_bar"]),
+    # r2569: ⑨b quotes the mix face's grid -- its reading window (first/last) and the two
+    # panel cutoffs it was walked on, plus the provenance line's own cutoff/generated pair.
+    # Every one of the six dates is a field the page already carries; a sentence with no
+    # rule is a mapping debt, not a pass (r1471/r2475 family).
+    (re.compile(r"读数窗口：" + _D + r"~" + _D + r" 共 \d+ 期（20 日持有期·残差面板 "
+                + _D + r"、ETF 面板 " + _D),
+     ["book_mix.first", "book_mix.last", "book_mix.resid_cutoff", "book_mix.etf_cutoff"]),
+    (re.compile(r"book_mix_resid_etf\.json`?｜cutoff " + _D + r"｜generated " + _D + r"T"),
+     ["book_mix.cutoff", "book_mix.generated"]),
+    # r2569: the bias sentence now stamps the universe it is describing (r2475: a today-word
+    # with no date is a debt; naming the panel sessions is the fix, both fields are on the page).
+    (re.compile(r"两边的票池都是\*\*今天（残差 " + _D + r"、ETF " + _D + r"）还挂牌\*\*"),
+     ["book_mix.resid_cutoff", "book_mix.etf_cutoff"]),
     # r2466: r2403 mapped ⑥'s "（本场 <D>）" to freshness.expected_bar, on the reading that
     # the session it names is the book's own bar. r2406 then added the two-date rule below,
     # which claims BOTH dates of that same sentence against the premium face's own fields --

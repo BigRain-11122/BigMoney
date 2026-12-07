@@ -1,10 +1,10 @@
 # 基差择时：闲置的那一半在干什么？
 
-generated 2026-12-02T23:14:05+08:00 ｜ 最新 bar 2026-12-02 ｜ 成本 1.5bp/边 ｜ 现金腿=GC001 (1-day exchange repo) ｜ 每笔回购 0.1bp 手续费
+generated 2026-12-06T15:21:25+08:00 ｜ 最新 bar 2026-12-04 ｜ 成本 1.5bp/边 ｜ 现金腿=GC001 (1-day exchange repo) ｜ 每笔回购 0.1bp 手续费
 
 已发布的三页（NET / CONTROL / FRAMES）都用同一条公式记账：`net = 昨日权重 × 期货日收益 - 换手成本`。权重均值只有 0.5 左右，于是另一半资金**常年零收益**。这一页把那半个账户按交易所国债逆回购（GC001）计息，再回答一个更要紧的问题：**补上利息之后，之前那三条判词会变吗？**
 
-为什么它会变：满仓常驻（权重 1.0）没有闲置资金，一分利息都拿不到；任何低仓位的臂都有。所以利息同时抬高「择时」和 r2399 那条「同平均仓位」对照，两条臂的抬升量差多少，就是这条现金腿到底改变了什么。实测：利息值 0.78~1.34/年（每腿），而两条臂的抬升差最大只有 0.2/年——**钱的量级是真的（半仓闲置多年），但它几乎同等地抬高两条臂：它改的是判词离线的距离，不是两条臂的高下。**
+为什么它会变：满仓常驻（权重 1.0）没有闲置资金，一分利息都拿不到；任何低仓位的臂都有。所以利息同时抬高「择时」和 r2399 那条「同平均仓位」对照，两条臂的抬升量差多少，就是这条现金腿到底改变了什么。实测：利息值 0.78~1.35/年（每腿），而两条臂的抬升差最大只有 0.21/年——**钱的量级是真的（半仓闲置多年），但它几乎同等地抬高两条臂：它改的是判词离线的距离，不是两条臂的高下。**
 
 移位零假设也按同一现金腿重新计息，所以 p 值会一起移动（IF 0.072→0.008、IH 0.16→0.056）。这一档移动来自 p 是尾部计数、而零分布宽度约 2pp/年，不是来自收益差本身——两条臂的相对差只动了 0.2pp。
 
@@ -12,12 +12,12 @@ generated 2026-12-02T23:14:05+08:00 ｜ 最新 bar 2026-12-02 ｜ 成本 1.5bp/�
 <!-- CASH-BLOCK:BEGIN -->
 | 品种 | 平均权重 | 无现金年化 | 计息后年化 | 利息值 | 同仓位无现金 | 同仓位计息 | 利息值 | 满仓常驻 | 移位 p(无/有) | 判词(无→有) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| IF | 0.50 | 6.2% | 7.54% | 1.34pp | 1.48% | 2.62% | 1.14pp | 1.97% | 0.072 / 0.008 | TIMING_ALIGNED → TIMING_ALIGNED |
-| IC | 0.50 | 3.05% | 4.36% | 1.31pp | 1.04% | 2.18% | 1.14pp | 0.7% | 0.556 / 0.412 | NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS |
-| IH | 0.51 | 5.07% | 6.39% | 1.32pp | 1.42% | 2.55% | 1.13pp | 1.9% | 0.16 / 0.056 | NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → TIMING_ALIGNED |
-| IM | 0.53 | 1.01% | 1.79% | 0.78pp | -0.29% | 0.46% | 0.75pp | -2.25% | 0.624 / 0.564 | NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS |
+| IF | 0.50 | 6.15% | 7.5% | 1.35pp | 1.37% | 2.51% | 1.14pp | 1.76% | 0.06 / 0.004 | TIMING_ALIGNED → TIMING_ALIGNED |
+| IC | 0.50 | 3.09% | 4.4% | 1.31pp | 0.93% | 2.07% | 1.14pp | 0.47% | 0.548 / 0.396 | NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS |
+| IH | 0.51 | 5.03% | 6.34% | 1.31pp | 1.38% | 2.5% | 1.12pp | 1.82% | 0.16 / 0.052 | NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → TIMING_ALIGNED |
+| IM | 0.53 | 1.05% | 1.83% | 0.78pp | -0.69% | 0.06% | 0.75pp | -3.0% | 0.596 / 0.548 | NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS |
 
-判词变动：IH：NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → TIMING_ALIGNED（p 0.16 → 0.056，**贴线翻面**，读作判线移动而非新发现）。
+判词变动：IH：NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS → TIMING_ALIGNED（p 0.16 → 0.052，**贴线翻面**，读作判线移动而非新发现）。
 <!-- CASH-BLOCK:END -->
 -- 渲染块结束 --
 

@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-04",
  "beta_target": 0.2,
- "generated": "2026-12-06T09:32:32+08:00",
+ "generated": "2026-12-07T09:51:05+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -515,7 +515,7 @@
     "pct": 1.767,
     "annual_cny": 10053.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-06T07:12:39",
+    "asof": "2026-12-07T09:16:06",
     "book_cagr_without_pct": 11.48,
     "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
@@ -588,7 +588,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-06 09:32:32",
+   "at": "2026-12-07 09:51:05",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -1620,7 +1620,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-06T09:32:33",
+  "generated": "2026-12-07T09:51:05",
   "evidence_cutoff": "2026-12-04",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1767,7 +1767,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-06T09:32:33",
+  "generated": "2026-12-07T09:51:05",
   "evidence_cutoff": "2026-12-04",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -2264,11 +2264,12 @@
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "2 of 6 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "detail": "3 of 6 published REJECTs stand on their own cells (buffer_k05_cost20, cost20, cost40); the rest are inside sign noise and must not be read as findings",
    "n_reject": 6,
-   "n_reject_standing": 2,
+   "n_reject_standing": 3,
    "standing": [
     "buffer_k05_cost20",
+    "cost20",
     "cost40"
    ],
    "overturned": [
@@ -2277,14 +2278,12 @@
     "buffer_k10",
     "buffer_k20",
     "cost0",
-    "cost05",
-    "cost20"
+    "cost05"
    ],
    "overstated": [
     "buffer_k05",
     "buffer_k10",
-    "buffer_k20",
-    "cost20"
+    "buffer_k20"
    ],
    "understated": [
     "buffer_k02",
@@ -2346,14 +2345,14 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "BETTER",
      "sign_cells": 12,
-     "cells_positive": 12
+     "cells_positive": 11
     },
     {
      "arm": "cost20",
      "frozen_label": "REJECT",
-     "verdict": "NOT-SEPARABLE",
+     "verdict": "WORSE",
      "sign_cells": 12,
-     "cells_positive": 5
+     "cells_positive": 0
     },
     {
      "arm": "cost40",

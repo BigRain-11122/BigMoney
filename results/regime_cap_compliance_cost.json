@@ -1,5 +1,126 @@
 {
- "accounts": [],
+ "accounts": [
+  {
+   "assumed_excess_return_used": 0.1,
+   "breakeven_drop_pct": 0.13041,
+   "crystallized_pnl_cny": 5149.25,
+   "deployed_cny": 766946.17,
+   "deployed_weight": 0.773291,
+   "deployed_weight_pct": 77.3291,
+   "equity_cny": 991795.21,
+   "excess_cny": 568587.13,
+   "excess_foregone_cny_per_year": 56858.71,
+   "largest_holdings": [
+    {
+     "market_value_cny": 196445.42,
+     "sold_in_this_plan_cny": 145637.76,
+     "symbol": "159996"
+    },
+    {
+     "market_value_cny": 190290.76,
+     "sold_in_this_plan_cny": 141074.91,
+     "symbol": "511260"
+    },
+    {
+     "market_value_cny": 190208.81,
+     "sold_in_this_plan_cny": 141014.15,
+     "symbol": "511010"
+    }
+   ],
+   "loss_avoided_cny": {
+    "-10%": 56858.71,
+    "-20%": 113717.43,
+    "-30%": 170576.14,
+    "-5%": 28429.36
+   },
+   "matches_published": true,
+   "name": "COMPOSITE-CE-01",
+   "published_excess_cny": 568587.13,
+   "sell_cost_bp_of_excess": 13.041,
+   "sell_cost_cny": 741.49,
+   "share_of_positions_sold": 0.741365
+  },
+  {
+   "assumed_excess_return_used": 0.1,
+   "breakeven_drop_pct": 0.13041,
+   "crystallized_pnl_cny": 5656.84,
+   "deployed_cny": 749531.03,
+   "deployed_weight": 0.766196,
+   "deployed_weight_pct": 76.6196,
+   "equity_cny": 978249.89,
+   "excess_cny": 553881.05,
+   "excess_foregone_cny_per_year": 55388.11,
+   "largest_holdings": [
+    {
+     "market_value_cny": 122726.69,
+     "sold_in_this_plan_cny": 90691.34,
+     "symbol": "159996"
+    },
+    {
+     "market_value_cny": 118881.3,
+     "sold_in_this_plan_cny": 87849.71,
+     "symbol": "511260"
+    },
+    {
+     "market_value_cny": 118830.77,
+     "sold_in_this_plan_cny": 87812.37,
+     "symbol": "511010"
+    }
+   ],
+   "loss_avoided_cny": {
+    "-10%": 55388.11,
+    "-20%": 110776.21,
+    "-30%": 166164.32,
+    "-5%": 27694.05
+   },
+   "matches_published": true,
+   "name": "COMPOSITE-CE-02",
+   "published_excess_cny": 553881.05,
+   "sell_cost_bp_of_excess": 13.041,
+   "sell_cost_cny": 722.32,
+   "share_of_positions_sold": 0.73897
+  },
+  {
+   "assumed_excess_return_used": 0.1,
+   "breakeven_drop_pct": 0.13041,
+   "crystallized_pnl_cny": 514.44,
+   "deployed_cny": 401017.15,
+   "deployed_weight": 0.404307,
+   "deployed_weight_pct": 40.4307,
+   "equity_cny": 991861.96,
+   "excess_cny": 202644.76,
+   "excess_foregone_cny_per_year": 20264.48,
+   "largest_holdings": [
+    {
+     "market_value_cny": 100152.6,
+     "sold_in_this_plan_cny": 50609.81,
+     "symbol": "511260"
+    },
+    {
+     "market_value_cny": 100109.08,
+     "sold_in_this_plan_cny": 50587.82,
+     "symbol": "511010"
+    },
+    {
+     "market_value_cny": 100000.69,
+     "sold_in_this_plan_cny": 50533.05,
+     "symbol": "511090"
+    }
+   ],
+   "loss_avoided_cny": {
+    "-10%": 20264.48,
+    "-20%": 40528.95,
+    "-30%": 60793.43,
+    "-5%": 10132.24
+   },
+   "matches_published": true,
+   "name": "VOLATILITY-CE-01",
+   "published_excess_cny": 202644.76,
+   "sell_cost_bp_of_excess": 13.041,
+   "sell_cost_cny": 264.27,
+   "share_of_positions_sold": 0.505327
+  }
+ ],
  "accounts_above_cap": 3,
  "artifact": "results/regime_cap_compliance_cost.json",
  "assumption": {
@@ -7,19 +128,91 @@
   "why": "printed as a labelled assumption; never measured on this excess"
  },
  "cap": {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "ladder_cap": 0.2,
   "rule": "REGIME_GUARD v3 政体阶梯（RED 20%/ORANGE 50%/YELLOW 65%/GREEN 80%/GREEN×HOT 95%）",
   "source": "results/regime_cap_vs_book.json"
  },
+ "control": {
+  "n_above_published": 3,
+  "n_compared": 3,
+  "per_account_matches": true,
+  "published_n_excess_measured": 0,
+  "published_total_excess_cny": null,
+  "sum_matches_published": null,
+  "sum_state": "NOT_MEASURED_UPSTREAM",
+  "total_excess_cny": 1325112.94
+ },
  "elapsed_sec": 0.0,
- "evidence_cutoff": "2026-12-03",
- "generated": "2026-12-04T19:29:13",
+ "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-06T09:58:24",
  "history": {
-  "below_days": [],
+  "below_days": [
+   "2026-11-09"
+  ],
+  "below_days_count": 1,
   "days_published": 45,
-  "rows": [],
-  "ruler_warning": "过去各日的仓位一律用今天的 20% 帽子上限去读——任何面上都没有逐日的历史帽子，所以过去某一天是否超帽，不是按那一天的帽子判的"
+  "rows": [
+   {
+    "below_days": [
+     "2026-11-09"
+    ],
+    "days_above_todays_cap": 44,
+    "days_below_todays_cap": 1,
+    "days_published": 45,
+    "first_day": "2026-09-24",
+    "first_weight_pct": 95.1204,
+    "largest_single_session_weight_swing_pp": -58.3818,
+    "last_day": "2026-12-04",
+    "last_weight_pct": 77.3291,
+    "max_weight_pct": 96.2835,
+    "min_weight_day": "2026-11-09",
+    "min_weight_pct": 18.3872,
+    "name": "COMPOSITE-CE-01",
+    "swing_from_day": "2026-11-06",
+    "swing_to_day": "2026-11-09"
+   },
+   {
+    "below_days": [
+     "2026-11-09"
+    ],
+    "days_above_todays_cap": 44,
+    "days_below_todays_cap": 1,
+    "days_published": 45,
+    "first_day": "2026-09-24",
+    "first_weight_pct": 95.079,
+    "largest_single_session_weight_swing_pp": 61.0468,
+    "last_day": "2026-12-04",
+    "last_weight_pct": 76.6196,
+    "max_weight_pct": 95.7028,
+    "min_weight_day": "2026-11-09",
+    "min_weight_pct": 17.5732,
+    "name": "COMPOSITE-CE-02",
+    "swing_from_day": "2026-11-09",
+    "swing_to_day": "2026-11-10"
+   },
+   {
+    "below_days": [
+     "2026-11-09"
+    ],
+    "days_above_todays_cap": 44,
+    "days_below_todays_cap": 1,
+    "days_published": 45,
+    "first_day": "2026-09-24",
+    "first_weight_pct": 49.9826,
+    "largest_single_session_weight_swing_pp": -30.4398,
+    "last_day": "2026-12-04",
+    "last_weight_pct": 40.4307,
+    "max_weight_pct": 51.0837,
+    "min_weight_day": "2026-11-09",
+    "min_weight_pct": 9.9056,
+    "name": "VOLATILITY-CE-01",
+    "swing_from_day": "2026-11-06",
+    "swing_to_day": "2026-11-09"
+   }
+  ],
+  "ruler_warning": "过去各日的仓位一律用今天的 20% 帽子上限去读——任何面上都没有逐日的历史帽子，所以过去某一天是否超帽，不是按那一天的帽子判的",
+  "verdict": "ABOVE_TODAYS_CAP_ON_MOST_PUBLISHED_DAYS"
  },
  "holdings": {
   "date": "2026-12-04",
@@ -28,7 +221,7 @@
  "inputs": [
   {
    "path": "results/regime_cap_vs_book.json",
-   "sha256": "ba5a20cc7c617292fcf07dd4ee5313a8fae2aa60ecf7481d10fbf302a861f1e9"
+   "sha256": "6d9afe5404c9e1876252d8393d4c7183fecbf33442486a142249742803c0b79b"
   },
   {
    "path": "results/paper_export/latest.json",
@@ -53,13 +246,25 @@
   "rate": 0.0013041,
   "single_source": "knowledge.cost_spec.X1_SELL_RATE"
  },
- "sentence": "帽子面读的是 2026-12-03 的账户，持仓面读的是 2026-12-04 的持仓——两代之间卖哪一笔都是拿昨天的持仓去抵今天的帽子，所以本面一笔都不定价。",
+ "sentence": "把 3 户卖回 20% 帽子要动 1,325,112.94 元：手续费 1,728.08 元（13.041 bp），同时把账上 11,320.53 元的浮盈落成实盈（这笔钱卖不卖都已经赚了，只是从账面变成实账）；它买到的是跌 0.1304% 以上的保护——而同一批账户在自己 45 个发布日里最大的一天净值波动就有 1.6774%。所以这不是「手续费」问题，而是一个方向判断：跌超过 0.1304% 就赚，涨回去就白让出那份仓位（按 10%/年假设，那份仓位一年 132,511.29 元）。",
  "shocks": [
   0.05,
   0.1,
   0.2,
   0.3
  ],
+ "totals": {
+  "crystallized_pnl_cny": 11320.53,
+  "excess_cny": 1325112.94,
+  "loss_avoided_cny": {
+   "-10%": 132511.29,
+   "-20%": 265022.59,
+   "-30%": 397533.88,
+   "-5%": 66255.65
+  },
+  "own_biggest_one_day_equity_move_pct": 1.6774,
+  "sell_cost_cny": 1728.08
+ },
  "unpriceable": [],
- "verdict": "FACES_ARE_ONE_GENERATION_APART"
+ "verdict": "FEE_IS_SMALLER_THAN_A_DAY_THESE_ACCOUNTS_HAVE_ALREADY_HAD"
 }

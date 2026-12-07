@@ -24,7 +24,7 @@
     }
   },
   "paper_start": "2026-09-23",
-  "bars": 47,
+  "bars": 48,
   "months_tracked": 2,
   "monthly_returns": [
     -0.0134,
@@ -58,16 +58,16 @@
     },
     {
       "month": "2026-12",
-      "return": 0.0011,
-      "bars": 4,
+      "return": 0.0043,
+      "bars": 5,
       "month_ended": false,
       "full_from_hire": true,
       "counted": false
     }
   ],
   "window_metrics": {
-    "annual_return": -0.0432,
-    "sharpe": -0.6911,
+    "annual_return": -0.0262,
+    "sharpe": -0.4038,
     "max_drawdown": -0.0306,
     "win_rate": 0.375,
     "profit_factor": 0.2753,
@@ -85,29 +85,29 @@
       "sell_deferred": 0,
       "violations": 0
     },
-    "scaled_entries": 2
+    "scaled_entries": 3
   },
   "cost_x2_check": {
     "status": "ok",
-    "paper_window_sharpe_x2": -1.1748,
+    "paper_window_sharpe_x2": -0.9767,
     "skill_bar": 0.4004,
     "survive": false,
-    "margin": -1.5752,
+    "margin": -1.3771,
     "note": "rolling x2-cost safety on paper window to date"
   },
   "x2_watch": {
     "status": "probation",
     "probation": true,
-    "margin": -1.5752,
+    "margin": -1.3771,
     "survive": false,
     "source": "paper_window"
   },
-  "cutoff": "2026-12-04",
-  "updated": "2026-12-04 15:33:02",
+  "cutoff": "2026-12-07",
+  "updated": "2026-12-07 16:24:58",
   "risk_regime": {
-    "is_major_bear": false,
-    "position_cap": 0.8,
-    "as_of": "2026-12-04"
+    "is_major_bear": true,
+    "position_cap": 0.2,
+    "as_of": "2026-12-07"
   },
   "regime_guard": {
     "mode": "enforce",
@@ -115,7 +115,6 @@
     "active_from": "2026-10-01",
     "gate_note": null,
     "v3_state_tail": {
-      "2026-11-23": "YELLOW",
       "2026-11-24": "YELLOW",
       "2026-11-25": "YELLOW",
       "2026-11-26": "YELLOW",
@@ -124,17 +123,18 @@
       "2026-12-01": "YELLOW",
       "2026-12-02": "YELLOW",
       "2026-12-03": "YELLOW",
-      "2026-12-04": "YELLOW"
+      "2026-12-04": "YELLOW",
+      "2026-12-07": "YELLOW"
     },
     "enforced": {
       "active_from": "2026-10-01",
-      "days_enforced": 42,
+      "days_enforced": 43,
       "entries_blocked": 0,
-      "entries_halved": 2
+      "entries_halved": 3
     },
     "shadow_ref": {
       "state": "RED",
-      "asof": "2026-12-03"
+      "asof": "2026-12-04"
     },
     "note": "v3-enforced paper window (T-21); exits never forced; RED new-cash parking is structurally inert in paper (fixed INITIAL_CASH) -- live-gate concern, disclosed"
   },
@@ -146,13 +146,13 @@
     "deferred_days_total": 0,
     "first_deferred_date": null,
     "window_semantics": "guarded",
-    "as_of": "2026-12-04 15:33:02",
+    "as_of": "2026-12-07 16:24:58",
     "note": "composition: buy_rejected_n may include T-21 regime-matrix drops (guard faces ANDed on the buy leg)",
     "consolidation": {
       "enabled": true,
       "source": "t19_paper_guard (registry 21ev/19sym bit-exact, read-only)",
       "events_total": 21,
-      "events_in_universe_n": 0,
+      "events_in_universe_n": 1,
       "crossing_rows_n": 0,
       "crossing_rows": [],
       "open_position_hits": 0,
@@ -168,55 +168,59 @@
       "quantity": 140117.99,
       "cost_price": 1.356,
       "high_watermark": 1.42,
-      "hold_days": 16,
-      "last_close": 1.402,
-      "market_value_cny": 196445.42,
-      "unrealized_pnl_cny": 6445.43
+      "hold_days": 17,
+      "last_close": 1.416,
+      "market_value_cny": 198407.07,
+      "unrealized_pnl_cny": 8407.08
     },
     {
       "symbol": "511010",
       "quantity": 1343.33,
       "cost_price": 141.44,
-      "high_watermark": 141.618,
-      "hold_days": 19,
-      "last_close": 141.595,
-      "market_value_cny": 190208.81,
-      "unrealized_pnl_cny": 208.22
+      "high_watermark": 141.665,
+      "hold_days": 20,
+      "last_close": 141.665,
+      "market_value_cny": 190302.84,
+      "unrealized_pnl_cny": 302.25
     },
     {
       "symbol": "511090",
       "quantity": 1559.88,
       "cost_price": 121.804,
-      "high_watermark": 122.175,
-      "hold_days": 19,
-      "last_close": 121.805,
-      "market_value_cny": 190001.18,
-      "unrealized_pnl_cny": 1.56
+      "high_watermark": 122.66,
+      "hold_days": 20,
+      "last_close": 122.66,
+      "market_value_cny": 191334.88,
+      "unrealized_pnl_cny": 1335.26
     },
     {
       "symbol": "511260",
       "quantity": 1396.24,
       "cost_price": 136.08,
-      "high_watermark": 136.327,
-      "hold_days": 19,
-      "last_close": 136.288,
-      "market_value_cny": 190290.76,
-      "unrealized_pnl_cny": 290.42
+      "high_watermark": 136.458,
+      "hold_days": 20,
+      "last_close": 136.458,
+      "market_value_cny": 190528.12,
+      "unrealized_pnl_cny": 527.78
+    },
+    {
+      "symbol": "513500",
+      "quantity": 37342.77,
+      "cost_price": 2.544,
+      "high_watermark": 2.544,
+      "hold_days": 1,
+      "last_close": 2.535,
+      "market_value_cny": 94663.92,
+      "unrealized_pnl_cny": -336.08
     }
   ],
   "capital": {
     "initial_cash_cny": 1000000.0,
-    "equity_cny": 991795.21,
-    "positions_value_cny": 766946.17,
-    "cash_cny": 224849.04,
+    "equity_cny": 994961.98,
+    "positions_value_cny": 865236.83,
+    "cash_cny": 129725.15,
     "cash_derivation": "equity - positions mark (paper plane runs no parking leg; T-09 cash_parking never wired here)",
     "denomination": "CNY"
   },
-  "no_future_data": "closed bars only; signal T close -> T+1 open (engine contract)",
-  "pending_entries": [
-    {
-      "symbol": "513500",
-      "queued_date": "2026-12-04"
-    }
-  ]
+  "no_future_data": "closed bars only; signal T close -> T+1 open (engine contract)"
 }

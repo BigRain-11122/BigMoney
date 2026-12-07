@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-07",
- "generated": "2026-12-07T04:12:23",
+ "generated": "2026-12-07T12:24:40",
  "market": {
   "state": "RED",
   "asof": "2026-12-04",
@@ -428,7 +428,7 @@
  "intraday": {
   "feed": "T-104 minute_feed (rolling 1m archive, bm-b lane)",
   "today": "2026-12-07",
-  "asof": null,
+  "asof": "2026-12-07 10:11:00",
   "n_held_with_feed": 2,
   "n_live": 0,
   "rows": [
@@ -444,12 +444,12 @@
    },
    {
     "symbol": "510050",
-    "status": "PREV_SESSION",
-    "latest_bar": null,
+    "status": "LAGGED",
+    "latest_bar": "2026-12-07 10:11:00",
     "latest_close": 2.891,
     "prev_session_close": 2.891,
-    "day_change_pct": null,
-    "note": "上一场收盘档（今日 09:15 起随源点亮）"
+    "day_change_pct": 0.0,
+    "age_min": 133.7
    },
    {
     "symbol": "511010",
@@ -538,12 +538,12 @@
    "sessions": 2,
    "n_measured": 20,
    "ret_pct": -1.9348,
-   "bench_n": 5207,
-   "bench_ret_pct": -3.9459,
-   "excess_pp": 2.0111,
-   "style_n": 2607,
-   "style_ret_pct": -2.9899,
-   "style_excess_pp": 1.0551,
+   "bench_n": 5212,
+   "bench_ret_pct": -3.9448,
+   "excess_pp": 2.01,
+   "style_n": 2608,
+   "style_ret_pct": -2.9904,
+   "style_excess_pp": 1.0556,
    "style_why": null,
    "cost": {
     "basis": "sleeve only -- the two rulers are left gross and the page says so, so the net excess is the conservative reading",
@@ -562,8 +562,8 @@
     "source": "knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer both sides, +5bp stamp tax sell-side only)"
    },
    "ret_net_pct": -2.0286,
-   "excess_net_pp": 1.9173,
-   "style_excess_net_pp": 0.9613
+   "excess_net_pp": 1.9162,
+   "style_excess_net_pp": 0.9618
   },
   "track_previous": {
    "about": "2026-12-01",
@@ -612,7 +612,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 87530.6
+    "last_append_age_min": 88022.9
    },
    {
     "family": "FUND-VALUE-P1",
@@ -620,7 +620,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 88375.1
+    "last_append_age_min": 88867.4
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -628,7 +628,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 85168.4
+    "last_append_age_min": 85660.7
    }
   ]
  },
@@ -735,7 +735,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-06T10:46:47",
+  "generated": "2026-12-07T10:18:16",
   "cutoff": "2026-12-04",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -802,7 +802,7 @@
   "file": "TICKET-2026-12-04.json",
   "bar": "2026-12-04",
   "decision_bar": "2026-12-04",
-  "generated": "2026-12-06T09:32:32+08:00",
+  "generated": "2026-12-07T09:51:05+08:00",
   "rows": [
    {
     "symbol": "510760",
@@ -1286,7 +1286,7 @@
   "input_order": {
    "derived": "results/etf_book_order/latest.json",
    "sentence": "",
-   "generated": "2026-12-06T10:01:39+08:00",
+   "generated": "2026-12-07T10:12:06+08:00",
    "lag_sec": null,
    "state": "FRESH",
    "pairs_compared": 2
@@ -1998,7 +1998,7 @@
   "cash_vehicle_net_pct": 1.767,
   "gap_bp": 0.0049,
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-07T03:15:41"
+  "source_generated": "2026-12-07T09:16:06"
  },
  "book_identity": {
   "path_ledger": "results/etf_book_forward/LEDGER.json",
@@ -2139,7 +2139,7 @@
   "scope": "the executable ticket only. The forward paper series is an append-only evidence line: it is re-labelled FUNDED_BY_A_LARGER_CAPITAL, never rewritten, truncated or deleted",
   "reversal": "fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve",
   "sentence": "To open this book at all needs 1,172,895 CNY of capital (IM account). IC is 187,223 CNY short of its first lot (capital 1,000,000, gap 18.72%). IM is 172,895 CNY short of its first lot (capital 1,000,000, gap 17.29%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.",
-  "source_generated": "2026-12-07T03:16:08+08:00",
+  "source_generated": "2026-12-07T09:16:33+08:00",
   "evidence_cutoff": "2026-12-04",
   "source_face": "results/idx_fut_carry_sizing_spec.json",
   "ladder_face": "results/idx_fut_carry_capital_ladder.json"
@@ -2147,7 +2147,7 @@
  "carry_dial": {
   "present": true,
   "path": "results/carry_risk_dial_vs_book.json",
-  "generated": "2026-12-06T14:30:27+08:00",
+  "generated": "2026-12-07T10:32:07+08:00",
   "cutoff": "2026-12-03",
   "rung": "1/1",
   "verdict": "DIAL_FITS_EVERY_SESSION",
@@ -2225,7 +2225,7 @@
    }
   },
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-07T03:12:47+08:00"
+  "source_generated": "2026-12-07T09:13:51+08:00"
  },
  "carry_cash_leg": {
   "present": true,
@@ -2330,7 +2330,7 @@
   "book_ann_compound_pct": 11.57,
   "vol_target_pct": 8.0,
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-07T03:12:56"
+  "source_generated": "2026-12-07T09:14:00"
  },
  "carry_margin": {
   "present": true,
@@ -2380,7 +2380,7 @@
    15.0
   ],
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-07T03:16:08+0800"
+  "source_generated": "2026-12-07T09:16:33+0800"
  },
  "futures_panel": {
   "present": true,
@@ -2423,8 +2423,8 @@
   "window_cut": "2026-11-25",
   "writer_script": "scripts/update_futures_contracts.py",
   "writer_verdict": "ALREADY_CURRENT",
-  "writer_generated": "2026-12-07T03:15:43+0800",
-  "source_generated": "2026-12-07T03:16:07+08:00",
+  "writer_generated": "2026-12-07T09:16:09+0800",
+  "source_generated": "2026-12-07T09:16:32+08:00",
   "evidence_cutoff": "2026-12-04"
  },
  "futures_gaps": {
@@ -2464,8 +2464,8 @@
    ]
   ],
   "control_held": true,
-  "carried_from": "2026-12-07T03:10:56+0800",
-  "source_generated": "2026-12-07T03:16:07+0800",
+  "carried_from": "2026-12-07T03:16:07+0800",
+  "source_generated": "2026-12-07T09:16:33+0800",
   "evidence_cutoff": "2026-09-21"
  },
  "carry_roll_cost": {
@@ -2510,7 +2510,7 @@
    }
   },
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-07T03:12:56"
+  "source_generated": "2026-12-07T09:14:00"
  },
  "carry_marks": {
   "present": true,
@@ -2540,7 +2540,7 @@
    "unbacked_abs_pnl_cny": 0.0
   },
   "evidence_cutoff": "2026-12-04",
-  "source_generated": "2026-12-07T03:16:08"
+  "source_generated": "2026-12-07T09:16:33"
  },
  "cb_book": {
   "present": true,
@@ -2952,7 +2952,7 @@
  "wallet_ride": {
   "present": true,
   "path": "results/three_book_wallet_ride.json",
-  "generated": "2026-12-06T14:45:34+08:00",
+  "generated": "2026-12-07T10:37:09+08:00",
   "cutoff": "2026-12-04",
   "window": {
    "first": "2020-01-06",
@@ -3105,8 +3105,8 @@
  "answer_book": {
   "present": true,
   "path": "results/bench_verdict_book.json",
-  "generated": "2026-12-06T14:52:21+08:00",
-  "cutoff": "2026-12-06",
+  "generated": "2026-12-07T10:42:29+08:00",
+  "cutoff": "2026-12-07",
   "frame_bridge_generated": "2026-12-05T23:18:33+08:00",
   "frame_bridge_cutoff": "2026-12-04",
   "n_rows": 103,
@@ -3134,12 +3134,12 @@
      {
       "what": "资本线 IC",
       "text": "首档 1 手要 ￥1,187,223，本金 ￥1,000,000，差 ￥187,223（18.72%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-07T09:16:33+08:00"
      },
      {
       "what": "资本线 IM",
       "text": "首档 1 手要 ￥1,172,895，本金 ￥1,000,000，差 ￥172,895（17.29%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-07T09:16:33+08:00"
      }
     ],
     "face_verdict": null,
@@ -3183,12 +3183,12 @@
      {
       "what": "资本线 IC",
       "text": "首档 1 手要 ￥1,187,223，本金 ￥1,000,000，差 ￥187,223（18.72%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-07T09:16:33+08:00"
      },
      {
       "what": "资本线 IM",
       "text": "首档 1 手要 ￥1,172,895，本金 ￥1,000,000，差 ￥172,895（17.29%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-06T07:12:59+08:00"
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-07T09:16:33+08:00"
      }
     ],
     "face_verdict": null,
@@ -3433,7 +3433,7 @@
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-12-07T03:11:51",
+  "as_of": "2026-12-07T10:11:44",
   "verdict": "all_fresh",
   "counts": {
    "retired": 1,
@@ -3445,7 +3445,7 @@
   "rows": [],
   "hosts": {
    "bm-a": {
-    "age_h": 439.31,
+    "age_h": 446.31,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3456,7 +3456,7 @@
     }
    },
    "bm-b": {
-    "age_h": 902.48,
+    "age_h": 909.48,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {

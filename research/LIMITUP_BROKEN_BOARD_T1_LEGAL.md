@@ -21,22 +21,22 @@ r2363 把涨停隔夜这一族收口了：能买到的只有摸板事件的 35.1
 ## 读数
 
 <!-- BEGIN READINGS -->
-- evidence_cutoff **2026-12-03** · panel freshness **STALE** (collector settled exp=2026-12-04) · round-trip cost 0.26%
+- evidence_cutoff **2026-12-04** · panel freshness **OK** (collector settled exp=2026-12-04) · round-trip cost 0.26%
 - verdict **T1_KILLS_THE_LEAD** — the legal exit is the t+2 open; buyable (broken) share of touched-limit events **35.0%**
 
 | window | cohort | events | dates | net | t | net @3x cost | t@3x |
 |---|---|---|---|---|---|---|---|
-| open(t+1)->close(t+1) **illegal under T+1** | broken | 120,375 | 7,413 | +0.21% | 6.649 | -0.31% | -9.618 |
-| open(t+1)->close(t+1) **illegal under T+1** | sealed | 223,265 | 7,048 | -0.20% | -5.663 | -0.72% | -20.354 |
-| open(t+1)->close(t+1) **illegal under T+1** | control | 16,522,945 | 8,775 | -0.12% | -5.779 | -0.64% | -30.989 |
-| open(t+1)->open(t+2) legal | broken | 119,419 | 7,402 | -0.23% | -5.985 | -0.75% | -19.563 |
-| open(t+1)->open(t+2) legal | sealed | 221,679 | 7,035 | -0.17% | -3.748 | -0.69% | -15.167 |
-| open(t+1)->open(t+2) legal | control | 16,460,234 | 8,775 | -0.14% | -5.241 | -0.66% | -24.997 |
-| open(t+1)->close(t+2) legal | broken | 119,419 | 7,402 | -0.02% | -0.511 | -0.55% | -11.774 |
-| open(t+1)->close(t+2) legal | sealed | 221,679 | 7,035 | +0.26% | 4.696 | -0.26% | -4.763 |
-| open(t+1)->close(t+2) legal | control | 16,460,234 | 8,775 | -0.02% | -0.536 | -0.54% | -16.084 |
+| open(t+1)->close(t+1) **illegal under T+1** | broken | 120,415 | 7,414 | +0.21% | 6.653 | -0.31% | -9.617 |
+| open(t+1)->close(t+1) **illegal under T+1** | sealed | 223,350 | 7,049 | -0.20% | -5.663 | -0.72% | -20.357 |
+| open(t+1)->close(t+1) **illegal under T+1** | control | 16,528,034 | 8,776 | -0.12% | -5.776 | -0.64% | -30.988 |
+| open(t+1)->open(t+2) legal | broken | 119,459 | 7,403 | -0.23% | -5.983 | -0.75% | -19.562 |
+| open(t+1)->open(t+2) legal | sealed | 221,764 | 7,036 | -0.17% | -3.749 | -0.69% | -15.169 |
+| open(t+1)->open(t+2) legal | control | 16,465,289 | 8,776 | -0.14% | -5.237 | -0.66% | -24.995 |
+| open(t+1)->close(t+2) legal | broken | 119,459 | 7,403 | -0.02% | -0.524 | -0.55% | -11.787 |
+| open(t+1)->close(t+2) legal | sealed | 221,764 | 7,036 | +0.26% | 4.689 | -0.26% | -4.772 |
+| open(t+1)->close(t+2) legal | control | 16,465,289 | 8,776 | -0.02% | -0.547 | -0.54% | -16.096 |
 
-- leg-two coverage on the broken cohort: **119,419** of 121,342 events (98.4%) have a t+2 open or close to sell into
+- leg-two coverage on the broken cohort: **119,459** of 121,382 events (98.4%) have a t+2 open or close to sell into
 - broken cohort, net per window, by year:
 
 | year | same-day (illegal) | overnight (legal) | 1.5-day (legal) |
@@ -77,7 +77,7 @@ r2363 把涨停隔夜这一族收口了：能买到的只有摸板事件的 35.1
 | 2023 | +0.36% | -0.38% | -0.23% |
 | 2024 | +0.43% | -0.51% | -0.17% |
 | 2025 | +0.48% | -0.16% | +0.20% |
-| 2026 | +0.24% | -0.57% | -0.29% |
+| 2026 | +0.25% | -0.56% | -0.31% |
 <!-- END READINGS -->
 
 ## 三件要记住的事

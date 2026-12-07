@@ -1,6 +1,6 @@
 # 年度线的可达性：冻结网格里有没有一个格子能过（etf_book_year_line_reach）
 
-截至 2026-12-04，源面 results/etf_book_year_gate/YEAR-GATE.json（asof 2026-12-04T17:39:27+0800），线 = top-2 年份占年度收益之和 ≤ 70.00%。
+截至 2026-12-04，源面 results/etf_book_year_gate/YEAR-GATE.json（asof 2026-12-07T17:50:24+0800），线 = top-2 年份占年度收益之和 ≤ 70.00%。
 
 **判词：REACHED_BY_A_CELL**（测了 12 个格子）
 

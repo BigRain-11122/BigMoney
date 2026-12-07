@@ -1,6 +1,6 @@
 # The minute feed's first reader
 
-generated 2026-12-04T19:24:53+08:00 | cutoff 2026-12-04 | feed `data/minute_feed`
+generated 2026-12-07T10:11:10+08:00 | cutoff 2026-12-07 | feed `data/minute_feed`
 
 `data/minute_feed/` has had a writer since 2026-09-15 and never a reader. This is its first one. It audits the delivery, prices the fill the book assumes, and sizes the question the board still calls data-blocked.
 
@@ -8,16 +8,16 @@ generated 2026-12-04T19:24:53+08:00 | cutoff 2026-12-04 | feed `data/minute_feed
 
 | symbol | sessions | full | median bars | 09:30 missing | duplicate minutes | first | last |
 |---|---|---|---|---|---|---|---|
-| 510050 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
-| 510300 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
-| 510500 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
+| 510050 | 54 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-07 |
+| 510300 | 54 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-07 |
+| 510500 | 54 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-07 |
 | 511010 | 9 | 8 | 223 | 8 | 0 | 2026-09-15 | 2026-09-28 |
 | 511880 | 9 | 8 | 238 | 8 | 0 | 2026-09-15 | 2026-09-28 |
 | 511990 | 9 | 8 | 238 | 8 | 0 | 2026-09-15 | 2026-09-28 |
-| 512100 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
+| 512100 | 54 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-07 |
 | 513100 | 12 | 0 | 0 | 0 | 0 | 2026-09-10 | 2026-09-28 |
 | 518880 | 9 | 8 | 238 | 8 | 0 | 2026-09-15 | 2026-09-28 |
-| 588000 | 53 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-04 |
+| 588000 | 54 | 52 | 238 | 52 | 0 | 2026-09-15 | 2026-12-07 |
 
 A *full* session is one with at least 200 one-minute bars; earlier sessions are fragments of the collector's rolling window and are counted here rather than quietly dropped.
 

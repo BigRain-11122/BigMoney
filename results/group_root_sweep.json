@@ -8,15 +8,15 @@
   "live",
   "monitor"
  ],
- "files_scanned": 2956,
- "n_hits": 800,
+ "files_scanned": 3016,
+ "n_hits": 801,
  "counts": {
   "bare-root-literal": 2,
   "deployment-root-literal": 2,
   "exempt-resolver": 20,
   "group-root-hint": 7,
   "one-off": 217,
-  "repo-root-literal": 540,
+  "repo-root-literal": 541,
   "sibling-repo-literal": 11,
   "validated-walk": 1
  },
@@ -385,189 +385,16 @@
     "uses_resolver": false
    }
   ],
-  "exempt-resolver": [
-   {
-    "kind": "literal",
-    "mode": "bare-root",
-    "line": 68,
-    "text": "`K:\\\\Fluxgroup` is a per-host DEPLOYMENT root (task backups, machine-state",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 69,
-    "text": "flags); `K:\\\\Fluxgroup\\\\FluxGroup` is the group TREE. Only the latter can be",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "bare-root",
-    "line": 78,
-    "text": "# `D:\\FluxGroup` alone is ambiguous: the group tree on some host, or a",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "deployment-root",
-    "line": 82,
-    "text": "# K:\\Fluxgroup\\.codely-cli\\... -- per-host deployment, outside any repo",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 88,
-    "text": "# nested FluxGroup/, or straight into the tree (D:\\FluxGroup\\cph4, cph4/, docs/)",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 216,
-    "text": "bad.write_text(\"GRP = r'D:\\\\FluxGroup\\\\cph4'\\n\", encoding=\"utf-8\")",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 227,
-    "text": "oneoff.write_text(\"GROUP = r'K:\\\\Fluxgroup\\\\FluxGroup'\\n\", encoding=\"utf-8\")",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 235,
-    "text": "\"GRP = pick_or_default(r'K:\\\\Fluxgroup\\\\FluxGroup')\\n\",",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
+  "repo-root-literal": [
    {
     "kind": "literal",
     "mode": "repo-root",
-    "line": 245,
-    "text": "own.write_text(\"ROOT = r'K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney'\\n\",",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "climb",
-    "mode": "group-root",
-    "line": 254,
-    "text": "climb.write_text(\"p = os.path.join('..', '..', 'docs', 'decisions.md')\\n\",",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "climb",
-    "mode": "group-root",
-    "line": 266,
-    "text": "\"c = os.path.join('..', '..')\\n\", encoding=\"utf-8\")",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "deployment-root",
-    "line": 279,
-    "text": "# 7. the per-host deployment root is NOT the group tree (K:\\Fluxgroup\\.codely-cli)",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "deployment-root",
-    "line": 281,
-    "text": "dep.write_text('VALVE = r\"K:\\\\Fluxgroup\\\\.codely-cli\\\\machine-state.flag\"\\n',",
-    "file": "scripts/group_root_sweep.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": true
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 12,
-    "text": "* hardcoded paths (`K:\\\\Fluxgroup\\\\FluxGroup`, `D:\\\\FluxGroup`, ...) -- same",
-    "file": "Tools/group_root.py",
-    "bucket": "exempt-resolver",
+    "line": 5,
+    "text": "ROOT = r\"K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\"",
+    "file": "scripts/_tmp_splice.py",
+    "bucket": "repo-root-literal",
     "uses_resolver": false
    },
-   {
-    "kind": "literal",
-    "mode": "bare-root",
-    "line": 12,
-    "text": "* hardcoded paths (`K:\\\\Fluxgroup\\\\FluxGroup`, `D:\\\\FluxGroup`, ...) -- same",
-    "file": "Tools/group_root.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": false
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 15,
-    "text": "FluxVerse's live damage: `D:\\\\FluxGroup\\\\cph4` was nine days stale (235 vs 373",
-    "file": "Tools/group_root.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": false
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 33,
-    "text": "root = pick_or_default(\"K:\\\\Fluxgroup\\\\FluxGroup\")",
-    "file": "Tools/group_root.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": false
-   },
-   {
-    "kind": "climb",
-    "mode": "group-root",
-    "line": 71,
-    "text": "out.append(os.path.normpath(os.path.join(here, \"..\", \"..\")))",
-    "file": "Tools/group_root.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": false
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 72,
-    "text": "out.append(r\"K:\\Fluxgroup\\FluxGroup\")",
-    "file": "Tools/group_root.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": false
-   },
-   {
-    "kind": "literal",
-    "mode": "group-root",
-    "line": 73,
-    "text": "out.append(r\"C:\\Fluxgroup\\FluxGroup\")",
-    "file": "Tools/group_root.py",
-    "bucket": "exempt-resolver",
-    "uses_resolver": false
-   }
-  ],
-  "repo-root-literal": [
    {
     "kind": "literal",
     "mode": "repo-root",
@@ -918,14 +745,187 @@
     "file": "Tools/_r545bmc_bookkeeping.py",
     "bucket": "repo-root-literal",
     "uses_resolver": false
+   }
+  ],
+  "exempt-resolver": [
+   {
+    "kind": "literal",
+    "mode": "bare-root",
+    "line": 68,
+    "text": "`K:\\\\Fluxgroup` is a per-host DEPLOYMENT root (task backups, machine-state",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 69,
+    "text": "flags); `K:\\\\Fluxgroup\\\\FluxGroup` is the group TREE. Only the latter can be",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "bare-root",
+    "line": 78,
+    "text": "# `D:\\FluxGroup` alone is ambiguous: the group tree on some host, or a",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "deployment-root",
+    "line": 82,
+    "text": "# K:\\Fluxgroup\\.codely-cli\\... -- per-host deployment, outside any repo",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 88,
+    "text": "# nested FluxGroup/, or straight into the tree (D:\\FluxGroup\\cph4, cph4/, docs/)",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 216,
+    "text": "bad.write_text(\"GRP = r'D:\\\\FluxGroup\\\\cph4'\\n\", encoding=\"utf-8\")",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 227,
+    "text": "oneoff.write_text(\"GROUP = r'K:\\\\Fluxgroup\\\\FluxGroup'\\n\", encoding=\"utf-8\")",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 235,
+    "text": "\"GRP = pick_or_default(r'K:\\\\Fluxgroup\\\\FluxGroup')\\n\",",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
    },
    {
     "kind": "literal",
     "mode": "repo-root",
-    "line": 8,
-    "text": "ROOT = r\"K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\"",
-    "file": "Tools/_r546bmc_bookkeeping.py",
-    "bucket": "repo-root-literal",
+    "line": 245,
+    "text": "own.write_text(\"ROOT = r'K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney'\\n\",",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "climb",
+    "mode": "group-root",
+    "line": 254,
+    "text": "climb.write_text(\"p = os.path.join('..', '..', 'docs', 'decisions.md')\\n\",",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "climb",
+    "mode": "group-root",
+    "line": 266,
+    "text": "\"c = os.path.join('..', '..')\\n\", encoding=\"utf-8\")",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "deployment-root",
+    "line": 279,
+    "text": "# 7. the per-host deployment root is NOT the group tree (K:\\Fluxgroup\\.codely-cli)",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "deployment-root",
+    "line": 281,
+    "text": "dep.write_text('VALVE = r\"K:\\\\Fluxgroup\\\\.codely-cli\\\\machine-state.flag\"\\n',",
+    "file": "scripts/group_root_sweep.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": true
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 12,
+    "text": "* hardcoded paths (`K:\\\\Fluxgroup\\\\FluxGroup`, `D:\\\\FluxGroup`, ...) -- same",
+    "file": "Tools/group_root.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": false
+   },
+   {
+    "kind": "literal",
+    "mode": "bare-root",
+    "line": 12,
+    "text": "* hardcoded paths (`K:\\\\Fluxgroup\\\\FluxGroup`, `D:\\\\FluxGroup`, ...) -- same",
+    "file": "Tools/group_root.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": false
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 15,
+    "text": "FluxVerse's live damage: `D:\\\\FluxGroup\\\\cph4` was nine days stale (235 vs 373",
+    "file": "Tools/group_root.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": false
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 33,
+    "text": "root = pick_or_default(\"K:\\\\Fluxgroup\\\\FluxGroup\")",
+    "file": "Tools/group_root.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": false
+   },
+   {
+    "kind": "climb",
+    "mode": "group-root",
+    "line": 71,
+    "text": "out.append(os.path.normpath(os.path.join(here, \"..\", \"..\")))",
+    "file": "Tools/group_root.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": false
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 72,
+    "text": "out.append(r\"K:\\Fluxgroup\\FluxGroup\")",
+    "file": "Tools/group_root.py",
+    "bucket": "exempt-resolver",
+    "uses_resolver": false
+   },
+   {
+    "kind": "literal",
+    "mode": "group-root",
+    "line": 73,
+    "text": "out.append(r\"C:\\Fluxgroup\\FluxGroup\")",
+    "file": "Tools/group_root.py",
+    "bucket": "exempt-resolver",
     "uses_resolver": false
    }
   ],
@@ -1167,6 +1167,13 @@
     "bucket": "one-off",
     "mode": "group-root",
     "line": 12
+   }
+  ],
+  "scripts/_tmp_splice.py": [
+   {
+    "bucket": "repo-root-literal",
+    "mode": "repo-root",
+    "line": 5
    }
   ],
   "scripts/group_root_sweep.py": [

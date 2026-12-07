@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-04T20:42:30+08:00",
+ "generated": "2026-12-06T15:13:58+08:00",
  "machine": "bm-c",
  "kind": "attribution",
- "evidence_cutoff": "2026-12-03",
+ "evidence_cutoff": "2026-12-04",
  "question": "does the IF-vs-510300 overnight/intraday sawtooth scale with the basis it starts from? (WORK-BANK sawtooth_basis_attribution)",
  "not_a_repeat_of": "scripts/fut_overnight_intraday_split.py (r2378) found the sawtooth; this face prices whether the discount explains it",
  "method": {
@@ -15,55 +15,55 @@
  },
  "pairs": {
   "IF_vs_510300": {
-   "aligned_bars": 2381,
+   "aligned_bars": 2382,
    "roll_bars_dropped": 16,
-   "usable_bars": 2380,
+   "usable_bars": 2381,
    "first": "2017-01-18",
-   "last": "2026-12-03",
-   "basis_close_mean_bp": -30.397,
-   "basis_close_median_bp": -18.675,
+   "last": "2026-12-04",
+   "basis_close_mean_bp": -30.423,
+   "basis_close_median_bp": -18.691,
    "legs": {
     "overnight_leg": {
      "basis_column": "b_close_lag",
      "ols": {
-      "slope_bp_per_bp": -0.060107,
-      "t": -5.718,
-      "r2": 0.01356,
-      "n": 2380
+      "slope_bp_per_bp": -0.060079,
+      "t": -5.716,
+      "r2": 0.01355,
+      "n": 2381
      },
      "perm_p": 0.001,
      "quintiles": [
       {
        "bucket": 0,
-       "basis_mean_bp": -107.793,
+       "basis_mean_bp": -107.701,
        "basis_min_bp": -292.977,
-       "basis_max_bp": -63.958,
-       "n": 476,
-       "leg_ann_pct": 30.099,
-       "leg_t": 10.556,
-       "leg_mean_bp": 10.814,
-       "futures_mean_bp": 7.215,
-       "futures_ann_pct": 18.6283,
-       "futures_sd_bp": 65.408,
-       "cash_mean_bp": -3.599,
-       "cash_ann_pct": -8.8021,
-       "cash_sd_bp": 59.636
+       "basis_max_bp": -63.685,
+       "n": 477,
+       "leg_ann_pct": 30.0414,
+       "leg_t": 10.559,
+       "leg_mean_bp": 10.796,
+       "futures_mean_bp": 7.179,
+       "futures_ann_pct": 18.5249,
+       "futures_sd_bp": 65.344,
+       "cash_mean_bp": -3.617,
+       "cash_ann_pct": -8.8414,
+       "cash_sd_bp": 59.574
       },
       {
        "bucket": 1,
-       "basis_mean_bp": -45.374,
-       "basis_min_bp": -63.685,
+       "basis_mean_bp": -45.365,
+       "basis_min_bp": -63.574,
        "basis_max_bp": -30.467,
        "n": 476,
-       "leg_ann_pct": 20.9589,
+       "leg_ann_pct": 20.9597,
        "leg_t": 6.939,
        "leg_mean_bp": 7.832,
-       "futures_mean_bp": 1.56,
-       "futures_ann_pct": 3.2717,
-       "futures_sd_bp": 68.443,
-       "cash_mean_bp": -6.272,
-       "cash_ann_pct": -14.5374,
-       "cash_sd_bp": 56.853
+       "futures_mean_bp": 1.703,
+       "futures_ann_pct": 3.6316,
+       "futures_sd_bp": 68.49,
+       "cash_mean_bp": -6.129,
+       "cash_ann_pct": -14.2401,
+       "cash_sd_bp": 56.923
       },
       {
        "bucket": 2,
@@ -117,64 +117,64 @@
      "quintile_monotone_share": 1.0,
      "sides": {
       "futures": {
-       "slope_bp_per_bp": -0.011808,
-       "t": -0.293,
+       "slope_bp_per_bp": -0.012084,
+       "t": -0.3,
        "r2": 4e-05,
-       "n": 2380,
-       "sd_bp": 96.98
+       "n": 2381,
+       "sd_bp": 96.97
       },
       "cash": {
-       "slope_bp_per_bp": 0.048299,
-       "t": 1.231,
-       "r2": 0.00064,
-       "n": 2380,
-       "sd_bp": 94.37
+       "slope_bp_per_bp": 0.047995,
+       "t": 1.224,
+       "r2": 0.00063,
+       "n": 2381,
+       "sd_bp": 94.36
       }
      },
-     "spread_sd_bp": 25.46,
+     "spread_sd_bp": 25.45,
      "driver": "CASH_SIDE"
     },
     "intraday_leg": {
      "basis_column": "b_open",
      "ols": {
-      "slope_bp_per_bp": -0.126257,
-      "t": -14.09,
-      "r2": 0.07705,
-      "n": 2380
+      "slope_bp_per_bp": -0.126121,
+      "t": -14.066,
+      "r2": 0.07678,
+      "n": 2381
      },
      "perm_p": 0.001,
      "quintiles": [
       {
        "bucket": 0,
-       "basis_mean_bp": -101.651,
+       "basis_mean_bp": -101.556,
        "basis_min_bp": -378.066,
-       "basis_max_bp": -56.38,
-       "n": 476,
-       "leg_ann_pct": -2.143,
-       "leg_t": -0.6,
-       "leg_mean_bp": -0.841,
-       "futures_mean_bp": 4.22,
-       "futures_ann_pct": 9.4621,
-       "futures_sd_bp": 101.506,
-       "cash_mean_bp": 5.061,
-       "cash_ann_pct": 11.9544,
-       "cash_sd_bp": 93.022
+       "basis_max_bp": -56.251,
+       "n": 477,
+       "leg_ann_pct": -2.1931,
+       "leg_t": -0.616,
+       "leg_mean_bp": -0.862,
+       "futures_mean_bp": 4.267,
+       "futures_ann_pct": 9.5898,
+       "futures_sd_bp": 101.405,
+       "cash_mean_bp": 5.129,
+       "cash_ann_pct": 12.142,
+       "cash_sd_bp": 92.936
       },
       {
        "bucket": 1,
-       "basis_mean_bp": -39.873,
-       "basis_min_bp": -56.251,
+       "basis_mean_bp": -39.844,
+       "basis_min_bp": -55.94,
        "basis_max_bp": -26.286,
        "n": 476,
-       "leg_ann_pct": -2.5303,
-       "leg_t": -1.109,
-       "leg_mean_bp": -1.03,
-       "futures_mean_bp": -2.114,
-       "futures_ann_pct": -6.2647,
-       "futures_sd_bp": 103.707,
-       "cash_mean_bp": -1.084,
-       "cash_ann_pct": -3.7935,
-       "cash_sd_bp": 100.127
+       "leg_ann_pct": -2.7226,
+       "leg_t": -1.189,
+       "leg_mean_bp": -1.111,
+       "futures_mean_bp": -2.637,
+       "futures_ann_pct": -7.4665,
+       "futures_sd_bp": 104.191,
+       "cash_mean_bp": -1.527,
+       "cash_ann_pct": -4.8348,
+       "cash_sd_bp": 100.422
       },
       {
        "bucket": 2,
@@ -228,39 +228,39 @@
      "quintile_monotone_share": 1.0,
      "sides": {
       "futures": {
-       "slope_bp_per_bp": -0.075818,
-       "t": -1.831,
-       "r2": 0.00141,
-       "n": 2380,
-       "sd_bp": 102.06
+       "slope_bp_per_bp": -0.075151,
+       "t": -1.813,
+       "r2": 0.00138,
+       "n": 2381,
+       "sd_bp": 102.14
       },
       "cash": {
-       "slope_bp_per_bp": 0.050439,
-       "t": 1.264,
-       "r2": 0.00067,
-       "n": 2380,
-       "sd_bp": 98.33
+       "slope_bp_per_bp": 0.05097,
+       "t": 1.276,
+       "r2": 0.00068,
+       "n": 2381,
+       "sd_bp": 98.38
       }
      },
-     "spread_sd_bp": 22.97,
+     "spread_sd_bp": 22.98,
      "driver": "FUTURES_SIDE"
     }
    },
    "price_index_ratio": {
     "first": 985.295,
-    "last": 983.272,
+    "last": 981.812,
     "note": "index close / ETF close on the same day; it steps down at each 510300 distribution, so it is used per-day and never as a constant"
    },
    "recent_window": {
     "start": "2022-01-04",
-    "bars": 1183,
+    "bars": 1184,
     "legs": {
      "overnight_leg": {
       "ols": {
-       "slope_bp_per_bp": -0.053437,
-       "t": -4.147,
-       "r2": 0.01436,
-       "n": 1183
+       "slope_bp_per_bp": -0.053415,
+       "t": -4.148,
+       "r2": 0.01435,
+       "n": 1184
       },
       "quintiles": [
        {
@@ -275,33 +275,33 @@
        },
        {
         "bucket": 1,
-        "basis_mean_bp": -52.642,
+        "basis_mean_bp": -52.67,
         "basis_min_bp": -77.111,
         "basis_max_bp": -31.667,
-        "n": 236,
-        "leg_ann_pct": 12.1441,
-        "leg_t": 2.561,
-        "leg_mean_bp": 4.739
+        "n": 237,
+        "leg_ann_pct": 12.1162,
+        "leg_t": 2.566,
+        "leg_mean_bp": 4.729
        },
        {
         "bucket": 2,
-        "basis_mean_bp": -17.621,
+        "basis_mean_bp": -17.668,
         "basis_min_bp": -31.561,
-        "basis_max_bp": -6.496,
-        "n": 237,
-        "leg_ann_pct": 10.7508,
-        "leg_t": 1.975,
-        "leg_mean_bp": 4.24
+        "basis_max_bp": -6.531,
+        "n": 236,
+        "leg_ann_pct": 11.4622,
+        "leg_t": 2.103,
+        "leg_mean_bp": 4.502
        },
        {
         "bucket": 3,
-        "basis_mean_bp": 1.882,
-        "basis_min_bp": -6.442,
+        "basis_mean_bp": 1.847,
+        "basis_min_bp": -6.496,
         "basis_max_bp": 10.216,
-        "n": 236,
-        "leg_ann_pct": 5.8106,
-        "leg_t": 1.938,
-        "leg_mean_bp": 2.332
+        "n": 237,
+        "leg_ann_pct": 5.1584,
+        "leg_t": 1.698,
+        "leg_mean_bp": 2.079
        },
        {
         "bucket": 4,
@@ -318,10 +318,10 @@
      },
      "intraday_leg": {
       "ols": {
-       "slope_bp_per_bp": -0.08086,
-       "t": -7.765,
-       "r2": 0.04858,
-       "n": 1183
+       "slope_bp_per_bp": -0.080738,
+       "t": -7.742,
+       "r2": 0.04827,
+       "n": 1184
       },
       "quintiles": [
        {
@@ -336,33 +336,33 @@
        },
        {
         "bucket": 1,
-        "basis_mean_bp": -47.637,
+        "basis_mean_bp": -47.615,
         "basis_min_bp": -68.87,
         "basis_max_bp": -29.307,
-        "n": 236,
-        "leg_ann_pct": -1.9804,
-        "leg_t": -0.645,
-        "leg_mean_bp": -0.802
+        "n": 237,
+        "leg_ann_pct": -2.4696,
+        "leg_t": -0.802,
+        "leg_mean_bp": -1.006
        },
        {
         "bucket": 2,
-        "basis_mean_bp": -14.567,
+        "basis_mean_bp": -14.614,
         "basis_min_bp": -29.107,
-        "basis_max_bp": -3.589,
-        "n": 237,
-        "leg_ann_pct": -5.3306,
-        "leg_t": -1.947,
-        "leg_mean_bp": -2.229
+        "basis_max_bp": -3.597,
+        "n": 236,
+        "leg_ann_pct": -5.2808,
+        "leg_t": -1.921,
+        "leg_mean_bp": -2.208
        },
        {
         "bucket": 3,
-        "basis_mean_bp": 5.742,
-        "basis_min_bp": -3.423,
+        "basis_mean_bp": 5.703,
+        "basis_min_bp": -3.589,
         "basis_max_bp": 15.548,
-        "n": 236,
-        "leg_ann_pct": -11.2189,
-        "leg_t": -4.529,
-        "leg_mean_bp": -4.862
+        "n": 237,
+        "leg_ann_pct": -11.2413,
+        "leg_t": -4.558,
+        "leg_mean_bp": -4.873
        },
        {
         "bucket": 4,
@@ -472,13 +472,13 @@
     },
     {
      "year": 2026,
-     "n": 221,
-     "basis_mean_bp": -106.9,
-     "overnight_spread_ann_pct": 18.6926,
-     "overnight_spread_t": 3.179,
-     "intraday_spread_ann_pct": -14.7594,
-     "intraday_spread_t": -3.311,
-     "sawtooth_ann_pct": 38.8316
+     "n": 222,
+     "basis_mean_bp": -106.84,
+     "overnight_spread_ann_pct": 18.6307,
+     "overnight_spread_t": 3.183,
+     "intraday_spread_ann_pct": -15.1601,
+     "intraday_spread_t": -3.408,
+     "sawtooth_ann_pct": 39.4125
     }
    ],
    "pair": "IF_vs_510300",
@@ -487,7 +487,7 @@
     "intraday_leg": "FOLLOWS_THE_DISCOUNT"
    },
    "headline": "SPREAD_ONLY: the discount orders the spread, no single side clears t=2",
-   "max_single_side_t": 1.831
+   "max_single_side_t": 1.813
   }
  },
  "reading_warnings": [

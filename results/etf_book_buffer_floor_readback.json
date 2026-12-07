@@ -10,11 +10,11 @@
  "buffer_k": 0.3,
  "floor_face": "etf_book_buffer_resolution_floor.json",
  "arm_face": "etf_book_phase_atlas_buffer_k30.json",
- "predicted_pp": 1.037,
+ "predicted_pp": 0.419,
  "observed_pp": 0.683,
- "gap_pp": -0.354,
- "tolerance_pp": 0.216,
- "max_in_sample_residual_pp": 0.072,
+ "gap_pp": 0.264,
+ "tolerance_pp": 1.056,
+ "max_in_sample_residual_pp": 0.352,
  "cells": [
   {
    "n_hold": 3,
@@ -101,12 +101,12 @@
    "delta_pp": 1.105
   }
  ],
- "verdict": "REFUTED",
+ "verdict": "HOLDS",
  "verdict_reasons": [
-  "the fit says +1.037pp at k=0.30 (slope +3.673, intercept -0.065)",
+  "the fit says +0.419pp at k=0.30 (slope +1.110, intercept +0.086)",
   "the harvested arm's own 12 cells say +0.683pp (median)",
-  "gap -0.354pp against tolerance 0.216pp = 3.0x the fit's largest in-sample residual (0.072pp, floored at 0.05)",
+  "gap +0.264pp against tolerance 1.056pp = 3.0x the fit's largest in-sample residual (0.352pp, floored at 0.05)",
   "cell spread of the same arm: -0.765 .. +1.640pp (12 cells), i.e. the median is not the book",
-  "the line misses the point it never saw by more than its own residual band: the k the floor reports is an extrapolation with no support"
+  "the line predicts a point it never saw, on the widest gap it spans -- the extrapolated k is a continuation of a measured slope, not a guess"
  ]
 }

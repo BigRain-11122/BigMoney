@@ -1,7 +1,7 @@
 {
  "cell": "idx_fut_carry_roll_step_reversal",
- "generated": "2026-12-04T03:26:26+08:00",
- "evidence_cutoff": "2026-12-03",
+ "generated": "2026-12-05T23:34:26+08:00",
+ "evidence_cutoff": "2026-12-04",
  "question": "is the roll-day step inside spread a splice artefact (drop it) or a cost the book pays every month (book it)?",
  "test": "mean spread the day AFTER a roll day, minus non-roll mean, annualised; 5,000-draw permutation against random non-roll days; give-back ratio",
  "criteria": {
@@ -14,9 +14,9 @@
  },
  "products": {
   "IC": {
-   "bars": 2396,
+   "bars": 2397,
    "first": "2017-01-18",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rulers": {
     "published": {
      "verdict": "DATA_BLOCKED",
@@ -25,12 +25,12 @@
     "calendar": {
      "pairs": 118,
      "window_pairs": 117,
-     "T_pp": 21.69,
-     "p_value": 0.0026,
+     "T_pp": 21.623,
+     "p_value": 0.0024,
      "give_back_ratio": 0.17,
      "mean_spread_on_roll_ann_pct": -185.523,
      "mean_spread_next_day_ann_pct": 31.545,
-     "mean_spread_nonroll_ann_pct": 9.855,
+     "mean_spread_nonroll_ann_pct": 9.923,
      "after_minus_before_pp": -3.604,
      "p_after_minus_before": 0.0424,
      "verdict": "COST_BOOKED_BY_LATER_CARRY",
@@ -40,12 +40,12 @@
     "strictest": {
      "pairs": 128,
      "window_pairs": 127,
-     "T_pp": 17.321,
-     "p_value": 0.0034,
+     "T_pp": 17.253,
+     "p_value": 0.003,
      "give_back_ratio": 0.159,
      "mean_spread_on_roll_ann_pct": -171.025,
      "mean_spread_next_day_ann_pct": 27.22,
-     "mean_spread_nonroll_ann_pct": 9.898,
+     "mean_spread_nonroll_ann_pct": 9.966,
      "after_minus_before_pp": -4.945,
      "p_after_minus_before": 0.0418,
      "verdict": "COST_BOOKED_BY_LATER_CARRY",
@@ -55,9 +55,9 @@
    }
   },
   "IM": {
-   "bars": 1058,
+   "bars": 1059,
    "first": "2022-07-25",
-   "last": "2026-12-03",
+   "last": "2026-12-04",
    "rulers": {
     "published": {
      "verdict": "DATA_BLOCKED",
@@ -66,12 +66,12 @@
     "calendar": {
      "pairs": 51,
      "window_pairs": 51,
-     "T_pp": 38.035,
-     "p_value": 0.004,
+     "T_pp": 37.934,
+     "p_value": 0.0038,
      "give_back_ratio": 0.218,
      "mean_spread_on_roll_ann_pct": -230.181,
      "mean_spread_next_day_ann_pct": 50.179,
-     "mean_spread_nonroll_ann_pct": 12.144,
+     "mean_spread_nonroll_ann_pct": 12.246,
      "after_minus_before_pp": -1.133,
      "p_after_minus_before": 0.7207,
      "verdict": "PARTIAL_REVERSAL",
@@ -81,12 +81,12 @@
     "strictest": {
      "pairs": 60,
      "window_pairs": 60,
-     "T_pp": 1.906,
-     "p_value": 0.4161,
+     "T_pp": 1.804,
+     "p_value": 0.4169,
      "give_back_ratio": 0.073,
      "mean_spread_on_roll_ann_pct": -187.435,
      "mean_spread_next_day_ann_pct": 13.666,
-     "mean_spread_nonroll_ann_pct": 11.759,
+     "mean_spread_nonroll_ann_pct": 11.862,
      "after_minus_before_pp": -4.976,
      "p_after_minus_before": 0.2925,
      "verdict": "REAL_COST",
@@ -102,13 +102,13 @@
     "mean_roll_day_spread_ann_pct": -185.523,
     "next_day_ann_pct": 31.545,
     "days_dropped": 118,
-    "if_booked_pp": 9.137
+    "if_booked_pp": 9.133
    },
    "strictest": {
     "mean_roll_day_spread_ann_pct": -171.025,
     "next_day_ann_pct": 27.22,
     "days_dropped": 128,
-    "if_booked_pp": 9.137
+    "if_booked_pp": 9.133
    }
   },
   "IM": {
@@ -116,13 +116,13 @@
     "mean_roll_day_spread_ann_pct": -230.181,
     "next_day_ann_pct": 50.179,
     "days_dropped": 51,
-    "if_booked_pp": 11.096
+    "if_booked_pp": 11.085
    },
    "strictest": {
     "mean_roll_day_spread_ann_pct": -187.435,
     "next_day_ann_pct": 13.666,
     "days_dropped": 60,
-    "if_booked_pp": 10.63
+    "if_booked_pp": 10.62
    }
   }
  },

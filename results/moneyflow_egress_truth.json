@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T05:52:43",
+ "generated": "2026-12-07T17:25:53",
  "machine": "bm-c",
  "verdict": "EGRESS_LEVEL_BLOCK",
  "why": "every cell on 1 egress(es) (direct) refused: no local retry pays",
@@ -15,42 +15,42 @@
  "panel": {
   "tail": "2026-11-20",
   "expected": "2026-12-04",
-  "why": "panel tail 2026-11-20 < expected 2026-12-04 and 38 of 40 logged lines are source-failure verbs"
+  "why": "panel tail 2026-11-20 < expected 2026-12-04 and 39 of 40 logged lines are source-failure verbs"
  },
  "matrix": {
   "clist_rank|push2|direct": {
    "ok": false,
-   "ms": 55.4,
+   "ms": 7683.7,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "fflow_daykline|push2|direct": {
    "ok": false,
-   "ms": 65.5,
+   "ms": 125.0,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "stock_get|push2|direct": {
    "ok": false,
-   "ms": 55.2,
+   "ms": 120.4,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "clist_rank|push2his|direct": {
    "ok": false,
-   "ms": 107.8,
+   "ms": 150.3,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "fflow_daykline|push2his|direct": {
    "ok": false,
-   "ms": 116.3,
+   "ms": 147.5,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "stock_get|push2his|direct": {
    "ok": false,
-   "ms": 3108.1,
+   "ms": 128.2,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   }

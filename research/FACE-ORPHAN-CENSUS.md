@@ -1,18 +1,18 @@
 # Cited faces: what a clone can open, and what points nowhere
 
-generated 2026-12-06T07:18:44+08:00 | evidence_cutoff 2026-12-06 | machine bm-c
+generated 2026-12-07T09:25:04+08:00 | evidence_cutoff 2026-12-07 | machine bm-c
 
 **Verdict: `EVERY_CITED_FACE_IS_IN_GIT_OR_MACHINE_LOCAL_BY_DESIGN`**
 
-1761 face paths are literally named by a committed reader. 1555 are on disk and in git, 33 are machine-local by `.gitignore` policy, and **0 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
+1792 face paths are literally named by a committed reader. 1585 are on disk and in git, 33 are machine-local by `.gitignore` policy, and **0 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
 
-Citations live inside a `selftest` / `test_*` / `*_fixture` function are excluded (28 paths): those readers are exercising their own missing-input branch with a path that *must* not exist, and publishing it would be the wrong fix. Without that exclusion this census reported 167 "dead pointers", and the first draft counted `a.json` and `deadbeef.json` as evidence.
+Citations live inside a `selftest` / `test_*` / `*_fixture` function are excluded (29 paths): those readers are exercising their own missing-input branch with a path that *must* not exist, and publishing it would be the wrong fix. Without that exclusion this census reported 167 "dead pointers", and the first draft counted `a.json` and `deadbeef.json` as evidence.
 
 | state | count | reading |
 |---|---|---|
-| TRACKED | 1555 | clone opens it |
+| TRACKED | 1585 | clone opens it |
 | IGNORED | 33 | machine-local by policy, never published |
-| NEGATIVE_FIXTURE | 28 | named only by a test — must be missing |
+| NEGATIVE_FIXTURE | 29 | named only by a test — must be missing |
 | DOCUMENTED_EXAMPLE | 13 | named only inside a usage line / docstring |
 | FIXTURE_LITERAL | 114 | a string inside a data literal, never an `open()` argument |
 | TEMPLATE_PLACEHOLDER | 14 | the *shape* of a name (`REPORT-YYYYMMDD.md`) |

@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-06T06:49:04",
+ "as_of": "2026-12-07T17:25:35",
  "calendar": {
   "path": "data/exchange_calendar.csv",
   "refresh": {
@@ -15,7 +15,6 @@
   "scope_start": "1990-12-19"
  },
  "coverage_by_day": {
-  "2026-11-23": 1.0,
   "2026-11-24": 1.0,
   "2026-11-25": 1.0,
   "2026-11-26": 1.0,
@@ -24,21 +23,24 @@
   "2026-12-01": 1.0,
   "2026-12-02": 1.0,
   "2026-12-03": 0.9994,
-  "2026-12-04": 0.9988
+  "2026-12-04": 0.9988,
+  "2026-12-07": 0.0279
  },
- "detail": "the maintained panel covers every official trading day it should by now; 5 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sh563280 (source_ended; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
- "expected_last_official_day": "2026-12-04",
+ "detail": "2026-12-07 is an official trading day; the market closed 1.9h ago and no bar has been published to this panel yet; 5 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sh563280 (source_ended; last bar 2026-11-23), sz159528 (source_ended; last bar 2026-11-18) -- every one of them is declared by the lane's own receipt",
+ "expected_last_official_day": "2026-12-07",
  "forward_impact": {
   "blocked": true,
   "ledger_last_bar": "2026-12-04",
   "note": "one mark per new panel bar; a lagging feed pauses accrual without any error"
  },
  "machine": "bm-c",
- "missing_official_days": [],
+ "missing_official_days": [
+  "2026-12-07"
+ ],
  "note": "Descriptive face. The calendar is the independent reference; the panel is ours. source_lag is a publication delay (self-heals), panel_gap is a stopped feed (needs a human/lane owner).",
  "panel": {
-  "active_floor": "2026-11-30",
-  "cutoff_max": "2026-12-04",
+  "active_floor": "2026-12-01",
+  "cutoff_max": "2026-12-07",
   "cutoff_min": "2026-09-04",
   "effective_cutoff": "2026-12-04",
   "lagging_active_sample": [
@@ -82,12 +84,11 @@
  "stale_scope": {
   "by_reason": {
    "declared_out_of_scope": 1,
-   "no_trade": 1,
    "source_ended": 4
   },
-  "declared": 6,
+  "declared": 5,
   "error": null,
   "receipt": "results/etf_wide_update_status.json"
  },
- "verdict": "in_sync"
+ "verdict": "source_lag"
 }

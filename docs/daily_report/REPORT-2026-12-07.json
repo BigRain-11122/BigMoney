@@ -1,6 +1,6 @@
 {
  "report_date": "2026-12-07",
- "generated_at": "2026-12-07 05:00:37",
+ "generated_at": "2026-12-07 10:11:53",
  "combat": {
   "paper_summary": {
    "traders": 6,
@@ -294,20 +294,20 @@
   "md_link": "../live_usage/LIVE-2026-12-07.md"
  },
  "rd": {
-  "commits_24h": 107,
-  "result_jsons_landed_24h": 303,
+  "commits_24h": 116,
+  "result_jsons_landed_24h": 287,
   "digests_landed_24h": 0,
-  "prereg_md_touched_24h": 127,
+  "prereg_md_touched_24h": 117,
   "compute_audit_latest": {
-   "ts": "2026-12-07 05:00:36",
-   "py_cpu_pct": 0.0,
+   "ts": "2026-12-07 09:12:30",
+   "py_cpu_pct": 0.2,
    "flags": [
     "pool_starvation",
     "supply_floor"
    ],
    "verdict": "FLAG:pool_starvation,supply_floor"
   },
-  "watermark_verdict": "insufficient_history",
+  "watermark_verdict": "py_low_board_clear",
   "pool_keys_n": 6,
   "batch_in_flight": false
  },
@@ -829,53 +829,13 @@
     "supply_why": null
    },
    "bm-c": {
-    "latest_ts": "2026-12-07 05:00:36",
-    "py_pct": 0.0,
-    "cpu_pct": 11.0,
+    "latest_ts": "2026-12-07 09:12:30",
+    "py_pct": 0.2,
+    "cpu_pct": 34.0,
     "ready": 0,
-    "streak_min": 4031.9,
+    "streak_min": 4283.8,
     "verdict": "FLAG:pool_starvation,supply_floor",
     "py_series_tail": [
-     [
-      "17:28",
-      0.5
-     ],
-     [
-      "22:06",
-      65.8
-     ],
-     [
-      "00:35",
-      7.6
-     ],
-     [
-      "02:48",
-      0.2
-     ],
-     [
-      "03:04",
-      4.9
-     ],
-     [
-      "03:06",
-      4.9
-     ],
-     [
-      "03:11",
-      0.6
-     ],
-     [
-      "04:31",
-      0.8
-     ],
-     [
-      "04:33",
-      0.1
-     ],
-     [
-      "04:59",
-      0.6
-     ],
      [
       "04:59",
       0.0
@@ -883,9 +843,49 @@
      [
       "05:00",
       0.0
+     ],
+     [
+      "06:02",
+      0.6
+     ],
+     [
+      "06:27",
+      0.0
+     ],
+     [
+      "06:49",
+      5.6
+     ],
+     [
+      "07:17",
+      0.0
+     ],
+     [
+      "07:32",
+      0.2
+     ],
+     [
+      "07:56",
+      0.3
+     ],
+     [
+      "08:25",
+      0.1
+     ],
+     [
+      "08:47",
+      0.0
+     ],
+     [
+      "09:07",
+      0.3
+     ],
+     [
+      "09:12",
+      0.2
      ]
     ],
-    "today_samples": 10,
+    "today_samples": 20,
     "today_floor_ok": 0,
     "today_sla_flags": 0,
     "today_supply_gap_flags": 0,
@@ -1079,7 +1079,7 @@
      "readable": true,
      "window_min": 60.0,
      "audit_batches": 0,
-     "audit_ts": "2026-12-07 05:00:36"
+     "audit_ts": "2026-12-07 09:12:30"
     }
    }
   },
@@ -1910,7 +1910,7 @@
  },
  "lane_authority": {
   "present": true,
-  "as_of": "2026-12-07T03:11:51",
+  "as_of": "2026-12-07T10:11:44",
   "verdict": "all_fresh",
   "observer": "bm-c",
   "sentence": "以本机 bm-c 的盘为基准：15 条在役车道的数字全都落在本机盘上，其中 15 条有署名可核实。",
@@ -1947,7 +1947,7 @@
  },
  "lane_window": {
   "present": true,
-  "as_of": "2026-12-07T03:11:51",
+  "as_of": "2026-12-07T10:11:44",
   "n": 2,
   "windows": [
    {
@@ -1982,30 +1982,30 @@
   "verdict": "OK",
   "threshold_min": 90,
   "window_days": 3,
-  "median_gap_min": 23.0,
-  "rounds_in_window": 3,
-  "rounds_in_ledger": 3,
+  "median_gap_min": 0.0,
+  "rounds_in_window": 28,
+  "rounds_in_ledger": 28,
   "gaps_over_threshold_count": 0,
   "longest_silence": {
-   "from": "2026-12-07T02:00",
-   "gap_high_min": 32.0,
-   "gap_low_min": 23.0,
+   "from": "2026-12-07T07:00",
+   "gap_high_min": 69.0,
+   "gap_low_min": 51.0,
    "quiet_window_min": 0.0,
-   "to": "2026-12-07T02:32",
-   "unexplained_high_min": 32.0,
-   "unexplained_low_min": 23.0
+   "to": "2026-12-07T08:00",
+   "unexplained_high_min": 69.0,
+   "unexplained_low_min": 51.0
   },
   "open_gap": {
-   "gap_high_min": 39.9,
-   "gap_low_min": 39.9,
+   "gap_high_min": 13.2,
+   "gap_low_min": 4.2,
    "quiet_window_min": 0.0,
-   "since": "2026-12-07T02:32",
-   "unexplained_high_min": 39.9,
-   "unexplained_low_min": 39.9
+   "since": "2026-12-07T09:00",
+   "unexplained_high_min": 13.2,
+   "unexplained_low_min": 4.2
   },
   "gaps_over_threshold": [],
   "evidence_cutoff": "2026-12-07",
-  "generated": "2026-12-07T03:11:55",
+  "generated": "2026-12-07T09:13:10",
   "silence_verdict": "OK",
   "lane_tasks": {
    "absent": [],
@@ -2026,7 +2026,7 @@
    "verdict": "LANE_ENABLED",
    "why": "every probeable lane task is switched on; the silence (if any) is not a switch"
   },
-  "sentence": "bm-c：窗内 3 轮 / 3 天，相邻间隔中位数 23.0 分钟，超过 90 分钟且无解释的空档 0 处；最长静默 2026-12-07T02:00 → 2026-12-07T02:32（23.0–32.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-07T02:32 起（未解释 39.9–39.9 分钟）。"
+  "sentence": "bm-c：窗内 28 轮 / 3 天，相邻间隔中位数 0.0 分钟，超过 90 分钟且无解释的空档 0 处；最长静默 2026-12-07T07:00 → 2026-12-07T08:00（51.0–69.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-07T09:00 起（未解释 4.2–13.2 分钟）。"
  },
  "cap_vs_book": {
   "status": "ok",

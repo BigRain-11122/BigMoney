@@ -1,6 +1,6 @@
-# Would you have found the split without peeking? -- 2026-12-03
+# Would you have found the split without peeking? -- 2026-12-04
 
-*generated 2026-12-04T16:20:14+08:00 · window 2020-01-03 -> 2026-12-03 (1676 bars, the overlap of both books) · every arm scored from 2021-02-01 (1414 bars)*
+*generated 2026-12-07T17:47:29+08:00 · window 2020-01-03 -> 2026-12-04 (1677 bars, the overlap of both books) · every arm scored from 2021-02-01 (1415 bars)*
 
 **THE_RULE_LOSES_TO_HOLDING_THE_SPLIT** -- A rule that only knows the past picks monthly / expanding and earns Sharpe 1.146, against 1.277 for just holding the published 30/70 with the same quarterly move -- and against the 1.128 the page prints, which assumes the weight was known in advance and the wallet walked back to it every day for free. The rule held 50% convertible at the median, went all-in on one book 0% of the time, and sat 21pp away from the published split on average. It also loses to a plain 50/50, which needs no hindsight at all (that arm is scored below).
 
@@ -12,8 +12,8 @@ The published split is 30% convertible / 70% ETF, taken from `results/book_pair_
 |---|---|---|---|---|---|---|---|---|---|
 | monthly ** | expanding | 71 | 9.57% | 1.146 | -9.8% | 50% | 0% | 33 | 21pp |
 | monthly | trailing3y | 71 | 8.67% | 1.040 | -11.0% | 45% | 1% | 42 | 20pp |
-| quarterly | expanding | 23 | 9.05% | 1.108 | -9.9% | 50% | 0% | 15 | 21pp |
-| quarterly | trailing3y | 23 | 9.44% | 1.133 | -9.9% | 50% | 0% | 18 | 19pp |
+| quarterly | expanding | 23 | 9.05% | 1.109 | -9.9% | 50% | 0% | 15 | 21pp |
+| quarterly | trailing3y | 23 | 9.45% | 1.133 | -9.9% | 50% | 0% | 18 | 19pp |
 | annual | expanding | 5 | 7.07% | 0.880 | -10.1% | 55% | 0% | 4 | 25pp |
 | annual | trailing3y | 5 | 8.21% | 0.951 | -10.1% | 60% | 0% | 4 | 24pp |
 
@@ -22,7 +22,7 @@ The published split is 30% convertible / 70% ETF, taken from `results/book_pair_
 | arm | w_cb | moves | CAGR | Sharpe | max DD |
 |---|---|---|---|---|---|
 | published 30/70, quarterly move, paid | 30% | 23 | 10.15% | 1.277 | -9.0% |
-| published 30/70, daily walk-back, free (the page's number) | 30% | 1413 | 10.09% | 1.279 | -9.0% |
+| published 30/70, daily walk-back, free (the page's number) | 30% | 1414 | 10.09% | 1.279 | -9.0% |
 | 50/50, quarterly move, paid | 50% | 23 | 9.45% | 1.218 | -12.6% |
 | published 30/70, quarterly move, paid, FULL window | 30% | 27 | 9.66% | 1.126 | -9.0% |
 
@@ -30,10 +30,10 @@ Best rule (`monthly` / `expanding`): it held between 10% and 75% convertible, sa
 
 ## The test with no machinery: pick on the first half, score the second
 
-- best weight on 2020-01-06 -> 2023-06-19: **50%** convertible (first-half Sharpe 0.967)
-- that weight on the second half (quarterly move, paid): Sharpe 1.143, CAGR 9.02%, max DD -12.6%
-- the published 30/70 on the same half: Sharpe 1.371, CAGR 11.43%, max DD -9.0%
-- the best weight with the second half's own data (not attainable, printed as the size of the prize): 15% convertible at Sharpe 1.410
+- best weight on 2020-01-06 -> 2023-06-20: **50%** convertible (first-half Sharpe 0.963)
+- that weight on the second half (quarterly move, paid): Sharpe 1.151, CAGR 9.06%, max DD -12.6%
+- the published 30/70 on the same half: Sharpe 1.377, CAGR 11.41%, max DD -9.0%
+- the best weight with the second half's own data (not attainable, printed as the size of the prize): 15% convertible at Sharpe 1.414
 
 ## The arm that needs no hindsight at all
 
@@ -42,7 +42,7 @@ A neutral 50/50, which needs no hindsight about which split is best, earns Sharp
 ## Does this face read the same books as the page?
 
 - free daily walk-back on the full window: Sharpe 1.128 against the blend face's 1.128 (diff +0.0000, match)
-- the same arm restricted to the scored window: 1.278 (diff +0.1509) -- that difference is the window, not the books.
+- the same arm restricted to the scored window: 1.279 (diff +0.1509) -- that difference is the window, not the books.
 
 ## How to read it
 

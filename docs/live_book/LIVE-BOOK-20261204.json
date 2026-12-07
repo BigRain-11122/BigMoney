@@ -1,6 +1,6 @@
 {
  "schema": "etf-book-ceo-page/v1",
- "generated_for_date": "2026-12-06",
+ "generated_for_date": "2026-12-07",
  "evidence_cutoff": "2026-12-04",
  "priced_bar": "2026-12-04",
  "feed_status": "current",
@@ -59,7 +59,7 @@
     "pct": 1.767,
     "annual_cny": 10053.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-06T07:12:39",
+    "asof": "2026-12-07T09:16:06",
     "book_cagr_without_pct": 11.48,
     "book_cagr_with_pct": 12.07,
     "basis": "as_coded",
@@ -1063,7 +1063,7 @@
   "readable": true,
   "n_phases": 5,
   "evidence_cutoff": "2026-12-04",
-  "asof": "2026-12-06T11:06:35+0800",
+  "asof": "2026-12-07T10:21:10+0800",
   "line": 0.7,
   "frozen": {
    "dd_soft_pct": 8.0,
@@ -4786,7 +4786,7 @@
    "turnover_arm": 0.9351,
    "turnover_declared": 0.9459
   },
-  "elapsed_sec": 81.1,
+  "elapsed_sec": 80.3,
   "evidence_cutoff": "2026-12-04",
   "gross_rows": [
    {
@@ -5163,7 +5163,7 @@
    }
   ],
   "script": "scripts\\etf_book_causal_rebuild.py",
-  "ts": "2026-12-06T07:41:46+0800",
+  "ts": "2026-12-07T09:37:22+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -6144,7 +6144,7 @@
    "up_quantile": 0.8,
    "verdict_rule": "ADOPT_GAP iff some gap arm beats `declared` on CAGR by >= gap_min_pp AND its Sharpe is >= this run's `declared` Sharpe AND its max drawdown is no deeper than declared - dd_tol_pp AND it beats declared on CAGR in >= phase_share_min of the phases; MIXED_ACROSS_PHASES if the return line is cleared but the phase share is not (or the reverse); NO_GAP_EDGE otherwise -- the gap stays information"
   },
-  "elapsed_sec": 73.7,
+  "elapsed_sec": 74.7,
   "evidence_cutoff": "2026-12-04",
   "gap_stats": {
    "entry_bars": 84,
@@ -6503,7 +6503,7 @@
    }
   ],
   "script": "scripts\\etf_book_overnight_gap.py",
-  "ts": "2026-12-06T07:43:01+0800",
+  "ts": "2026-12-07T09:38:38+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -6617,8 +6617,8 @@
   "k_schedule_last": 0.45663,
   "consistency": {
    "generated": {
-    "permission": "2026-12-06T09:50:58+0800",
-    "gap": "2026-12-06T09:51:16+0800",
+    "permission": "2026-12-07T10:08:42+0800",
+    "gap": "2026-12-07T10:08:47+0800",
     "ledger": "2026-12-04T18:53:13+0800"
    },
    "permission_vs_gap": true,
@@ -45573,7 +45573,7 @@
   "inputs": {
    "cut_order_gap": {
     "cutoff": "2026-12-04",
-    "digest": "75980927c8e45c37"
+    "digest": "2e7c76dbae97d4ba"
    },
    "late_sheet_price": {
     "cutoff": "2026-12-04",
@@ -45968,8 +45968,21 @@
   "receipt": "results/etf_book_capacity_floor_gap.json",
   "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
   "floor_matches_owner": true,
-  "generated": "2026-12-06T08:23:50+0800",
-  "sentence": "即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20",
+  "generated": "2026-12-07T09:57:13+0800",
+  "widen_measured": {
+   "best_cell": null,
+   "crossings": [
+    "N35_R20",
+    "N40_R20"
+   ],
+   "repro_rel_drift": 0.000239,
+   "source": "results/etf_capacity_frontier_wide.json",
+   "state": "FLOOR_REACHED_BY_WIDTH",
+   "winning_aum_5pct": 20808745.0,
+   "winning_cell": "N35_R20",
+   "winning_share_of_floor": 1.040437
+  },
+  "sentence": "即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20；反推的宽度已经实测：N35_R20 承载 20,808,745（地板的 104.0%），所以这条缺口是宽度问题，不是年限问题",
   "status": "ok"
  },
  "band_ruler": {
@@ -47367,20 +47380,20 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 428.0,
+  "owner_silent_h": 446.8,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 428.0 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 446.8 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
-  "board_ts": "2026-12-06T09:56:16",
+  "board_ts": "2026-12-07T10:11:44",
   "verdict": "all_fresh",
   "rows": [
    {
     "host": "bm-a",
     "last_seen": "2026-11-18T19:53:03+08:00",
-    "age_h": 422.05,
+    "age_h": 446.31,
     "alive": false,
     "lanes": [
      "futures",
@@ -47398,7 +47411,7 @@
    {
     "host": "bm-b",
     "last_seen": "2026-10-30T12:43:06+08:00",
-    "age_h": 885.22,
+    "age_h": 909.48,
     "alive": false,
     "lanes": [
      "astock_daily",
@@ -47411,8 +47424,8 @@
    },
    {
     "host": "bm-c",
-    "last_seen": "2026-12-06T09:36:27+08:00",
-    "age_h": 0.33,
+    "last_seen": "2026-12-07T09:27:19+08:00",
+    "age_h": 0.74,
     "alive": true,
     "lanes": [
      "moneyflow",

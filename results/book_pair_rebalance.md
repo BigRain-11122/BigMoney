@@ -1,6 +1,6 @@
-# Keeping the wallet at its weight -- 2026-12-03
+# Keeping the wallet at its weight -- 2026-12-04
 
-*generated 2026-12-04T16:19:01+08:00 · window 2020-01-03 -> 2026-12-03 (1676 bars, the overlap of both books)*
+*generated 2026-12-07T17:46:32+08:00 · window 2020-01-03 -> 2026-12-04 (1677 bars, the overlap of both books)*
 
 **REBALANCE_PAYS** -- Rebalancing quarterly pays: Sharpe 1.126 against 1.104 for holding, after 0.01pp of cost drag, with 27 moves over the window (0.05 one-way turnover per year); what the paid cadence buys is the paper number: the blend face's 1.128 assumes the wallet is walked back to 30/70 every day, and the best paid cadence lands at 1.126 -- so the edge is the price of not drifting, not a second source of return
 
@@ -19,11 +19,11 @@ Cost: 10bp per side; a move of x is a sell of x plus a buy of x, so each rebalan
 | semiannual | 13 | 0.04 | 9.67% | 1.120 | -8.8% | -3.7% | 7.4pp | 0.01 |
 | annual | 6 | 0.03 | 9.71% | 1.122 | -8.6% | -3.4% | 7.2pp | 0.01 |
 
-Left alone: left alone from 2020-01-03 to 2026-12-03, a 30/70 wallet ends at 25.2/74.8 and at its worst carried 8.5pp away from target -- that drift is what a paid cadence buys back.
+Left alone: left alone from 2020-01-03 to 2026-12-04, a 30/70 wallet ends at 25.2/74.8 and at its worst carried 8.5pp away from target -- that drift is what a paid cadence buys back.
 
 ## Does this face read the same books as the blend page?
 
-- This face's daily, zero-cost arm: Sharpe 1.128 against the blend face's 30/70 1.128 (diff -0.0000, match).
+- This face's daily, zero-cost arm: Sharpe 1.128 against the blend face's 30/70 1.128 (diff +0.0000, match).
 - what the paid cadence buys is the paper number: the blend face's 1.128 assumes the wallet is walked back to 30/70 every day, and the best paid cadence lands at 1.126 -- so the edge is the price of not drifting, not a second source of return.
 
 ## Does a different per-side rate change the ranking?
@@ -39,12 +39,12 @@ Left alone: left alone from 2020-01-03 to 2026-12-03, a 30/70 wallet ends at 25.
 | convertible share | hold | every 20 | quarterly | annual | best cadence |
 |---|---|---|---|---|---|
 | 10% | 1.076 | 1.075 | 1.078 | 1.076 | quarterly |
-| 20% | 1.107 | 1.111 | 1.116 | 1.112 | quarterly |
+| 20% | 1.107 | 1.111 | 1.116 | 1.113 | quarterly |
 | 30% ** | 1.104 | 1.119 | 1.126 | 1.122 | quarterly |
 | 40% | 1.064 | 1.091 | 1.099 | 1.096 | quarterly |
 | 50% | 0.993 | 1.027 | 1.035 | 1.036 | annual |
 | 60% | 0.903 | 0.938 | 0.946 | 0.949 | annual |
-| 70% | 0.808 | 0.839 | 0.845 | 0.849 | annual |
+| 70% | 0.808 | 0.838 | 0.844 | 0.849 | annual |
 | 80% | 0.718 | 0.739 | 0.743 | 0.747 | annual |
 | 90% | 0.636 | 0.646 | 0.648 | 0.651 | annual |
 

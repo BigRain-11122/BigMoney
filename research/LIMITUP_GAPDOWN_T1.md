@@ -3,29 +3,29 @@
 > 本页由 `scripts/limitup_gapdown_t1_rule.py --write` 渲染，读数全部来自
 > `results/limitup_gapdown_t1_rule.json`。手改一位即 `--check` rc3。
 
-- 面: `limitup_gapdown_t1_rule` · cutoff `2026-11-30` · 面板 8778 bars × 5221 symbols (19901219 → 20261203)
+- 面: `limitup_gapdown_t1_rule` · cutoff `2026-11-30` · 面板 8779 bars × 5221 symbols (19901219 → 20261204)
 - 事件: close-at-limit at t, fillable open at t+1 (no one-word next day), gap open[t+1]/close[t]-1 < -2.0%
-- 事件数 20479 · 对照数 20479 · 成本 13.041 bp/边 (26.082 bp 往返) · 臂 x1 / x3
+- 事件数 20494 · 对照数 20494 · 成本 13.041 bp/边 (26.082 bp 往返) · 臂 x1 / x3
 
 ## 结论
 
-The census bucket is real but not spendable as published: same-session round trip nets +0.91% (illegal under T+1). Held overnight to the next open it nets -0.52% at cost x1 and -1.04% at cost x3; held one full session it nets -0.02%. An ordinary name that gapped the same nets -1.41% on the same overnight leg, so the limit-up label is worth +0.89pp. Daily-basket t=-0.64 (the per-event t was inflated by clustering). Verdict REJECT on G1_net_at_x1, G2_net_at_x3, G4_year_share, G5_drop_best_year.
+The census bucket is real but not spendable as published: same-session round trip nets +0.90% (illegal under T+1). Held overnight to the next open it nets -0.52% at cost x1 and -1.04% at cost x3; held one full session it nets -0.02%. An ordinary name that gapped the same nets -1.52% on the same overnight leg, so the limit-up label is worth +1.00pp. Daily-basket t=-0.64 (the per-event t was inflated by clustering). Verdict REJECT on G1_net_at_x1, G2_net_at_x3, G4_year_share, G5_drop_best_year.
 
 ## 三条腿（每个事件，扣两遍边成本）
 
 | 腿 | 可执行性 | n | 净 x1 | 净 x3 | 中位 | 胜率 |
 |---|---|---|---|---|---|---|
-| 当日开→当日收 | NOT_EXECUTABLE | 20479 | +0.91% | +0.38% | -0.00% | 49.99% |
-| 开→次日开 | EXECUTABLE | 20390 | -0.52% | -1.04% | -0.92% | 42.60% |
-| 开→次日收 | EXECUTABLE | 20390 | -0.02% | -0.54% | -0.61% | 46.34% |
+| 当日开→当日收 | NOT_EXECUTABLE | 20494 | +0.90% | +0.38% | -0.01% | 49.96% |
+| 开→次日开 | EXECUTABLE | 20406 | -0.52% | -1.04% | -0.92% | 42.61% |
+| 开→次日收 | EXECUTABLE | 20406 | -0.02% | -0.54% | -0.61% | 46.33% |
 
 ## 对照臂（同样缺口、当天没涨停的普通票）
 
 | 腿 | n | 净 x1 | 净 x3 | 中位 |
 |---|---|---|---|---|
-| 当日开→当日收 | 20479 | -1.26% | -1.78% | -1.15% |
-| 开→次日开 | 20424 | -1.41% | -1.93% | -1.27% |
-| 开→次日收 | 20424 | -0.94% | -1.46% | -1.00% |
+| 当日开→当日收 | 20494 | -1.33% | -1.85% | -1.18% |
+| 开→次日开 | 20433 | -1.52% | -2.04% | -1.33% |
+| 开→次日收 | 20433 | -1.10% | -1.62% | -1.08% |
 
 ## 日篮子（每个交易日一篮子等权，t 才可信）
 
@@ -33,17 +33,17 @@ The census bucket is real but not spendable as published: same-session round tri
 
 | 组合 | 年化 x1 | 年化 x3 | Sharpe x1 | 日 t (x1) | 最大回撤 x1 | 事件日 |
 |---|---|---|---|---|---|---|
-| 事件 · 开→次日开 | -5.89% | -67.39% | -0.108 | -0.64 | -100.00% | 4140 |
-| 事件 · 开→次日收 | +50.62% | -10.89% | 0.77 | 4.57 | -97.55% | 4140 |
-| 对照 · 开→次日开 | -6.66% | -36.11% | -0.205 | -1.22 | -99.53% | 1982 |
-| 事件 · 当日开→当日收 | +157.90% | +96.20% | 3.304 | 19.58 | -53.69% | 4153 |
+| 事件 · 开→次日开 | -5.90% | -67.41% | -0.109 | -0.64 | -100.00% | 4141 |
+| 事件 · 开→次日收 | +50.55% | -10.96% | 0.769 | 4.56 | -97.55% | 4141 |
+| 对照 · 开→次日开 | -11.38% | -41.12% | -0.351 | -2.08 | -99.95% | 2002 |
+| 事件 · 当日开→当日收 | +157.75% | +96.04% | 3.3 | 19.56 | -53.69% | 4154 |
 
 ## 分代（以 20160101 为界·市场结构边界·非调参）
 
 | 代 | 事件日 | 开→次日开 净 x1 | x3 | 年化 x1 | Sharpe | 日 t | 正收益年 | 开→次日收 x1 |
 |---|---|---|---|---|---|---|---|---|
 | pre_2016 | 5395 | +0.07% | -0.45% | +29.06% | 0.742 | 4.4 | 17/23 | +0.66% |
-| post_2016 | 15084 | -0.73% | -1.25% | -34.95% | -0.932 | -5.52 | 0/11 | -0.26% |
+| post_2016 | 15099 | -0.73% | -1.25% | -34.96% | -0.933 | -5.53 | 0/11 | -0.26% |
 
 ## 逐年（事件 · 开→次日开 · x1）
 
@@ -84,7 +84,7 @@ The census bucket is real but not spendable as published: same-session round tri
 | 2023 | 230 | -130.971% |
 | 2024 | 239 | -206.850% |
 | 2025 | 240 | -119.803% |
-| 2026 | 217 | -70.530% |
+| 2026 | 218 | -71.055% |
 
 ## 五门（跑前冻结）
 
@@ -101,7 +101,7 @@ The census bucket is real but not spendable as published: same-session round tri
 ## 彩票分解（事后，不可选择）
 
 - 开→次日开: 出场日再涨停 6.88% 的事件，旗开得胜贡献了均值的大头；剔掉它们后均值 -0.95%（x1）
-- 开→次日收: 出场日再涨停 6.88% 的事件，旗开得胜贡献了均值的大头；剔掉它们后均值 -1.13%（x1）
+- 开→次日收: 出场日再涨停 6.88% 的事件，旗开得胜贡献了均值的大头；剔掉它们后均值 -1.14%（x1）
 
 ## 已知局限
 

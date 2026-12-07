@@ -1,14 +1,14 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "当前活": "把阶段门的第三个词（说不清）从『全体一致』里剥出来：五个月度相位给出同一个答案的书是可判的，不是数据不够。",
-    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF-BOOK-PHASE-GATE-SIDES.md + results/etf_book_phase_gate_sides.json（2026-12-07 15:1x）+ 可跑脚本 scripts/etf_book_phase_gate_sides.py（selftest 15/15·run rc0·check rc0）",
-    "下个里程碑": "查 2020-01 起跑窗是不是边界伪影：nobond_base 的 ADMIT 在 2020-01-08、floor_050 的 ADMIT 在 2020-01-01，两本书的分歧都只来自面板最开头那一个相位（≤48h）"
+    "当前活": "一本账的判决跟着「你数了几年」变，不是因为尺子不准，是因为多算一年真的换了这本书；把尺子换成与年数无关的口径只砍掉三分之一的翻转（24→15），且只在相邻长度有效、跳一个长度反而更差。",
+    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF-BOOK-YEAR-GATE-NFREE-RULER.md + results/etf_book_year_gate_nfree_ruler.json（2026-12-07 16:5x）+ 可跑脚本 scripts/etf_book_year_gate_nfree_ruler.py（selftest 20/20·run rc0 270 格·check rc0）",
+    "下个里程碑": "把这条结论落到供给日历正文：年门引用一律带长度、只用 h=4 多数档（r2579 S2），并把「换尺子」标记为已关闭支线（≤48h）"
   },
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
-  "activity_now": "product round r2576 (phase gate sides)",
-  "activity_now_round": 2576,
+  "activity_now": "r2581 red-roster repair: the panel was the stale face, not the probes",
+  "activity_now_round": 2581,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -338,7 +338,7 @@
   "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
   "current_activity": "product round r2576 (phase gate sides)",
   "current_round_note": "converts the free-bar penalty into a per-side fee so the whole 5/10/20bp cost grid can be read on the ruler the book actually pays; no published face touched",
-  "current_task": "r2576: re-read the phase gate's third word off the observed phase set -- 3 of 12 caliber rows spend 'cannot tell' on a unanimous phase set",
+  "current_task": "r2581: wide ETF panel 12-04 -> 12-07 (1717/1725) then republish the reader families; 19 smoke reds -> 2 at last batch, both healed",
   "current_task_at": "2026-11-27T09:24:38+08:00",
   "current_task_short": "r2009 nobond ticket",
   "current_task_ts": "2026-11-22T15:03:59+08:00",
@@ -576,7 +576,7 @@
   "last_decisions_watermark_v2": "v2:BigRain-11122/FluxGroup@d4e48822b93ede592a90ed5188e40521e7a7180a/250586#79e3083b85c130b8b57363d1ce4850520704cfbdf3fc41b8277e7e5ee39d6e16",
   "last_delivered_head": "cbdceca96b",
   "last_face": "results/etf_nav/source_dating.json",
-  "last_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green.",
+  "last_note": "r2581: contention rc0 PEER_IDLE_ALIVE; wide refresh 1717 files on 12-07; year_gate 27/27; swap faces all 12-07; paper_equity PASS; card AGREE",
   "last_orchestrator_round": 2327,
   "last_orders_ack_receipt": "r1642: zero rows owed (BigStream row), ack set unchanged at 241",
   "last_orders_at": "2026-11-14T14:52:33+08:00",
@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2579,
+  "round_no": 2581,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3516,9 +3516,9 @@
   "round_t2567_reds": "smoke adopted at round start = SMOKE_RUNNING 352/577 -> finished 871 legs / 868 pass / 3 fail, all three triaged in-round: contract-word audit (re-paid after the leg table grew) rc0; fleet unwired-script leg was naming MY untracked script (heals on commit); etf_book_day_delta STALE (LIVE-BOOK moved 978149c5->0b11e031) -> rerun -> check OK DATA_ADVANCED unexplained=0",
   "水印": "green",
   "ceo_lines": {
-    "current": "年门那条 70% 的集中度线不是这本书的读数：同一本书、同样那四年，多算一年就从 0.82 变成 0.70（判决从「有条件」变「过」），再多算一年又回到 0.72（判回「有条件」）——判决跟着窗口走，不跟着书走。",
-    "last_artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF-BOOK-PHASE-GATE-HORIZON-GRID.md + results/etf_book_phase_gate_horizon_grid.json（2026-12-07 16:0x）+ 可跑脚本 scripts/etf_book_phase_gate_horizon_grid.py（selftest 14/14·run rc0 270 格·check rc0）",
-    "next_milestone": "把「两年最大/全部年之和」这条带年数分母的尺子换成与 n 无关的口径（逐年超额对书中位 或 滚动固定窗 top-2），先冻结 prereg 再重读三本（≤48h）"
+    "当前活": "一本账的判决跟着「你数了几年」变，不是因为尺子不准，是因为多算一年真的换了这本书；把尺子换成与年数无关的口径只砍掉三分之一的翻转（24→15），且只在相邻长度有效、跳一个长度反而更差。",
+    "last_artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF-BOOK-YEAR-GATE-NFREE-RULER.md + results/etf_book_year_gate_nfree_ruler.json（2026-12-07 16:5x）+ 可跑脚本 scripts/etf_book_year_gate_nfree_ruler.py（selftest 20/20·run rc0 270 格·check rc0）",
+    "next_milestone": "把这条结论落到供给日历正文：年门引用一律带长度、只用 h=4 多数档（r2579 S2），并把「换尺子」标记为已关闭支线（≤48h）"
   },
   "last_seen_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green.",
   "round_t2577_note": "起跑日扫描：三本账的 ADMIT 全是「样本开头那半年」的产物，不是这本书的属性。41 个起跑日（2020-01-01..2022-11-23，每 20 bar 一个，每点至少留 4 年样本）逐本重跑冻结年门：nobond_vt08_adopted 只在 5/41 起跑日 ADMIT（12.2%），nobond_base 4/41（9.8%），nobond_vt08_floor_050 7/41（17.1%）——三本 top-2 中位数 0.7927/0.7917/0.7927 几乎一字不差，70% 线落在起跑分布的尾部，所以「ADMIT」不是在读这本书，是在读窗口从哪天开始。更硬的一条：三本的 ADMIT 起跑日全挤在前 118/148/155 天里（全在 2020 年上半年），2020-07 之后的 23 个起跑日一本都没过线（admits_after_first_year=0）——r2576 那两枚单相位 ADMIT 是早样本效应，不是随机抽中。诚实面：冻结的 90 天边界旗因此读 False（实测聚簇 118-155 天），规则不追改，改为在状态旁印admit_start_span_days/admits_after_first_year 两个描述计数（已在 rule 里标为读后新增、不参与状态）。",
@@ -3531,5 +3531,10 @@
   "round_t2578_next": "(a) 换掉带 n 的集中度尺子：与年数无关的口径（逐年超额对书中位 / 滚动固定窗 top-2），必须先冻结 prereg 再重读三本；(b) 2025 那个 +43~54% 的年是这条线的真因，需单列「单年异常值」敏感度（剔除 2025 重跑同网格）；(c) r2548 链剩约 380 腿继续切片（Tools/s6_chain_resume.py，CONTENTION 窗禁动共享面）",
   "round_t2578_contention": "rc=3 CONTENTION（两宿主活 pid 36976/12464 + 8656 空闲；20 张 peer-only 共享面）-> 只落新增面，未动共享面、未接 S6 链腿",
   "round_t2578_orphans": "orphans=1（Tools/fleet/art_line.py --loop pid 18844，父死 + CPU 停滞；集团 fleet 面非本司，探针只读未杀，如实上报）",
-  "round_t2578_clock_note": "本窗首读 15:50:28、收轮前读 16:01——时钟单调前进；但 r2577 的面戳为 16:0x（早于本窗首读），即上一窗时戳比本窗实测超前约 10-20 分钟，属机钟校正/回拨面，供 staleness 类判据参考"
+  "round_t2578_clock_note": "本窗首读 15:50:28、收轮前读 16:01——时钟单调前进；但 r2577 的面戳为 16:0x（早于本窗首读），即上一窗时戳比本窗实测超前约 10-20 分钟，属机钟校正/回拨面，供 staleness 类判据参考",
+  "round_t2580_note": "年门的 n 依赖不是「换把尺子」能修掉的：四臂重读 r2578 的 270 格（A=原门 top-2；B=把线换算成 f=(top2-2/n)/(1-2/n)，线 0.40=原线在 h=4 的等价点；C=同一 f 但线留在 0.70 的负控；D=最好 ceil(n/2) 年的份额，线不动）——翻转 entry（同一入场、判决随算几年而变且至少一次 ADMIT）A 24 / B 16 / C 28 / D 15，ADMIT A 55 / B 29 / C 198 / D 15，没有任何一臂归零。按「比的是哪两个长度」拆开才看清方向：B 在相邻长度 h∈{4,5} 上把累计翻转 14 砍到 3，在跳长 h∈{4,6} 上 14 涨到 15；D 在相邻长度上 15（比 A 的 14 更差），因为 ceil(n/2) 在 4→5 时从 2 跳到 3，是一整年。机理：top-2 份额有两个 n 项——地板 2/n（B 消掉）和样本形状（多算一年真的换了书，谁也消不掉）。自检把这件事钉死：把 4 年样本的每一年复制一份（形状按构造不变），D 12 位小数不动、A 0.833→0.667、B 0.667→0.556——换算线买到的是地板对齐，不是长度不变性。结论：能固定的是窗长（r2579 的 S2=h4 多数），不是统计量；再调尺子=已命名死路。",
+  "round_t2580_verify": "selftest 20/20 rc0；run rc0（270 格 / 3 本 / 1545 只 / cutoff 2026-12-04）；check rc0 CHECK OK books=3 cells=270；自证逐格重算 top2 与存储差 ≤5e-4、A 与存储判决 270/270 一致、h=4 上 A==B==D 逐格恒等、每臂只许 Y4 动、C 负控每本都比 A 松（198 vs 55）；链腿 etf_book_year_gate_nfree_ruler 单跑 rc0 0.1s（链 selftest 20/20）；全量冒烟 r2580 分离启动（pythonw，8 秒断言产物在长），结果读 results/_smoke_r2580.out.txt。",
+  "round_t2580_next": "(a) 年门引用必须带长度（落成 r2579 S2 政策），这条已由本面关掉「换尺子」支线；(b) 若必须跨长度报价，只用相邻长度并声明，禁止拿 4→6 跳长当「线已修好」；(c) r2579 遗留：三本在 h4 多数下全 REFUSE 的结论尚未接进供给日历正文。",
+  "round_t2580_contention": "rc=0 PEER_IDLE_ALIVE（对端 pid 8656 活着但 0 写、17 张 peer-only 共享面是历史；本窗 pid 38400）→ 共享面可写，本轮据此跑了 7 项 stale refresh 与供给面再生。",
+  "round_t2580_orphans": "orphans=1（D:\\ComfyUI 驻留服务器 父死 532 分钟 CPU 停滞 + art_line 曾判一次并已清；均非本司面，探针只读未杀，如实上报）"
 }
