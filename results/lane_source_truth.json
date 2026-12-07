@@ -5,7 +5,7 @@
       "why": "panel tail 2026-12-04 == expected 2026-12-04 read from sample 40/5221; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify`",
       "claims": {
         "status_cutoff": null,
-        "status_no_op_reason": "refresh incomplete (checkpoint preserved)"
+        "status_no_op_reason": "refresh complete"
       },
       "scope": "sample 40/5221",
       "lane": "astock_daily",
@@ -53,7 +53,7 @@
       "why": "panel tail 2026-11-20 < expected 2026-12-04 and 39 of 40 logged lines are source-failure verbs",
       "claims": {
         "status_cutoff": null,
-        "status_no_op_reason": "panel cutoff 2026-11-20 covers complete-bar date 2026-11-20"
+        "status_no_op_reason": "panel cutoff 2026-11-20 is 10 trading days behind 2026-12-04 -- carried inside the 20td backfill window, NOT gapless"
       },
       "lane": "moneyflow",
       "panel": {

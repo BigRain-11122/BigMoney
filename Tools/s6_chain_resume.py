@@ -617,7 +617,7 @@ SOURCE_FAIL_VERBS = (
 )
 
 
-def classify_red(rc, tail):
+def classify_red(rc, tail, tail_lines=None):
     """Turn one re-asked leg into the answer it actually has.
 
     rc0 = the face answers now, so the red the journal prints is a stale reading
@@ -627,14 +627,22 @@ def classify_red(rc, tail):
     folded into "broken". Everything else is STILL_RED: the face disagrees with
     itself, and paying a rebuild there would turn the gate into a machine for
     making red go away (r1345).
+
+    r2574: the last line is not always the verdict. `lane_source_truth` prints
+    "SOURCE_DOWN moneyflow ..." and then "wrote results/lane_source_truth.json",
+    so reading only the final line folded a face that correctly reports a dead
+    source into STILL_RED -- and the chain kept paying a repair for a red that
+    is nobody's bug. When the producer hands back a window of trailing lines,
+    the verbs are matched over all of them.
     """
     if rc == 0:
         return "HEALED"
-    low = (tail or "").lower()
     if rc == 124:
         return "STILL_RED"          # our own budget, not the face's answer
+    low = (tail or "").lower()
+    window = (tail_lines or "").lower()
     for verb in SOURCE_FAIL_VERBS:
-        if verb in low:
+        if verb in low or verb in window:
             return "BLOCKED_SOURCE"
     return "STILL_RED"
 
@@ -658,10 +666,11 @@ def cmd_reds(round_no=None, json_out=None, max_legs=None):
                   % (name, r["rc"]))
             continue
         rec = chain.run_leg(name, tup[1], *tup[2:])
-        cls = classify_red(rec["rc"], rec.get("tail"))
+        cls = classify_red(rec["rc"], rec.get("tail"), rec.get("tail_lines"))
         rows.append({"leg": name, "journal_rc": r["rc"], "class": cls,
                      "rc": rec["rc"], "elapsed_sec": rec["elapsed_sec"],
                      "tail": rec.get("tail"),
+                     "tail_lines": rec.get("tail_lines"),
                      "refreshed": (rec.get("refreshed") or {}).get("rc")})
         print("  %-14s %-30s journal_rc=%s now_rc=%s %ss  %s"
               % (cls, name, r["rc"], rec["rc"], rec["elapsed_sec"],
@@ -893,6 +902,16 @@ def selftest():
     check("our own timeout is STILL_RED, never a source verdict",
           classify_red(124, "TIMEOUT after 900s") == "STILL_RED",
           classify_red(124, "TIMEOUT"))
+    check("a verdict on an earlier line still names the block (last line is just I/O)",
+          classify_red(3, "wrote results/lane_source_truth.json",
+                       "SOURCE_DOWN moneyflow panel_tail=2026-11-20 expected=2026-12-04"
+                       " | wrote results/lane_source_truth.json") == "BLOCKED_SOURCE",
+          classify_red(3, "wrote results/lane_source_truth.json",
+                       "SOURCE_DOWN moneyflow | wrote results/lane_source_truth.json"))
+    check("a window with no source verb stays STILL_RED (the widening is not a blanket pass)",
+          classify_red(3, "wrote results/x.json",
+                       "CHECK FAILED: 12.03 vs 11.76 | wrote results/x.json") == "STILL_RED",
+          classify_red(3, "wrote results/x.json"))
 
     print("selftest: %d/%d passed" % (len(ran) - len(fails), len(ran)))
     return 0 if not fails else 1

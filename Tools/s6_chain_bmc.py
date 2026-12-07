@@ -3834,16 +3834,19 @@ def run_leg(name, cmd, refresh=None, quiet=False):
     """
     t0 = time.time()
     budget = leg_budget(name)
+    _lines = []
     try:
         r = subprocess.run(cmd, capture_output=True, text=True,
                            encoding="utf-8", errors="replace", timeout=budget)
         rc = r.returncode
         text = (r.stdout or "") + (r.stderr or "")
-        tail = (r.stdout or "").strip().splitlines()[-1:] or [""]
+        _lines = (r.stdout or "").strip().splitlines()
+        tail = _lines[-1:] or [""]
     except subprocess.TimeoutExpired:
         rc = 124
         text = ""
         tail = ["TIMEOUT after %ds" % budget]
+        _lines = tail[:]
     refreshed = None
     # r1581: a leg whose FACE IS MISSING is the same repair as stale -- its producer is
     # declared in the leg table and the face is simply not on disk yet (BLOCKS-2026-11-11 sat
@@ -3865,12 +3868,15 @@ def run_leg(name, cmd, refresh=None, quiet=False):
             r2 = subprocess.run(cmd, capture_output=True, text=True,
                                 encoding="utf-8", errors="replace", timeout=budget)
             rc = r2.returncode
-            tail = (r2.stdout or "").strip().splitlines()[-1:] or [""]
+            _lines = (r2.stdout or "").strip().splitlines()
+            tail = _lines[-1:] or [""]
         except subprocess.TimeoutExpired:
             rc = 124
             tail = ["TIMEOUT after %ds" % budget]
+            _lines = tail[:]
     rec = {"leg": name, "rc": rc,
            "elapsed_sec": round(time.time() - t0, 1), "tail": tail[0][:220],
+           "tail_lines": " | ".join(_lines[-8:])[:1200],
            "timeout_sec": budget}
     if refreshed:
         rec["refreshed"] = refreshed

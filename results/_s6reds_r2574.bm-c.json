@@ -1,0 +1,62 @@
+{
+ "round": "2562",
+ "chain_verdict": "INTERRUPTED",
+ "generated": "2026-12-07T14:23:34",
+ "n_reds": 5,
+ "tally": {
+  "BLOCKED_SOURCE": 1,
+  "HEALED": 4
+ },
+ "rows": [
+  {
+   "leg": "lane_source_truth",
+   "journal_rc": 3,
+   "class": "BLOCKED_SOURCE",
+   "rc": 3,
+   "elapsed_sec": 1.1,
+   "tail": "wrote results\\lane_source_truth.json",
+   "tail_lines": "astock_daily   PASS                   panel_tail=2026-12-04 expected=2026-12-04 files=40/5221 log_fail=0/0 |                why: panel tail 2026-12-04 == expected 2026-12-04 read from sample 40/5221; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify` | etf_panel      PASS                   panel_tail=2026-12-04 expected=2026-12-04 files=40/936 log_fail=0/0 |                why: panel tail 2026-12-04 == expected 2026-12-04 read from sample 40/936; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify` | moneyflow      SOURCE_DOWN            panel_tail=2026-11-20 expected=2026-12-04 files=40/5228 log_fail=39/40 |                why: panel tail 2026-11-20 < expected 2026-12-04 and 39 of 40 logged lines are source-failure verbs | wrote results\\lane_source_truth.json",
+   "refreshed": null
+  },
+  {
+   "leg": "astock_veto_coverage_noise",
+   "journal_rc": 3,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.2,
+   "tail": "OK cutoff 2026-12-04 == veto face cutoff, eligible names 5007 agree [upstream self-reports orderable (a settled word, not an unfinished bar)]",
+   "tail_lines": "OK cutoff 2026-12-04 == veto face cutoff, eligible names 5007 agree [upstream self-reports orderable (a settled word, not an unfinished bar)]",
+   "refreshed": null
+  },
+  {
+   "leg": "reader_text_audit",
+   "journal_rc": 1,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 96.8,
+   "tail": "  self-census        151",
+   "tail_lines": "files 16280  hits 1116  verdict PASS |   closed-round-evidence 303 |   code-string        46 |   contract-template  154 |   frozen-evidence    361 |   machine-status     1 |   pool-record        100 |   self-census        151",
+   "refreshed": null
+  },
+  {
+   "leg": "live_usage_day_words",
+   "journal_rc": 1,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.1,
+   "tail": "**一页纸上 183 处日期逐句对上了它引用的那张面**（139 条规则，0 处判不了，0 处无规则可核）；日词 15 行全部自带日期，其中 0 处拿「今天」说数的地方落在本页自己的 bar（2026-12-04）上。这一面核的是「句子写的日子 == 那个字段写的日子」，不核那个字段本身对不对。",
+   "tail_lines": "verdict PRINTED_DATES_AGREE | page 2026-12-07 | bar 2026-12-04 | printed 15 lines (self-dated 13 / undated 0) |   DATES claims 183 | ok 183 | mismatch 0 | unverifiable 0 | unmapped 0 | rules 139 |   DAYS  claims 0 | stale 0 | honest-forms 2 |   DATE-BUCKETS identifier=11, quoted_producer_sentence=7, receipt_ledger=1 |   HONEST-DAY ③ 六员分配与当前持仓 | - 511010：上一场收盘 140.684（上一场收盘档（今日 09:15 起随源点亮）） |   HONEST-DAY ⑥ ETF 复合书 · 前向实绩（生产候选·纯读出） | - 这一笔**不并进上面的净值**：前向账本自己写着「现金腿按 0 计息」（如实披露、不建模），所以它是「这段现金按今天的利率值多少」的读数，不是已经赚到的钱。 | **一页纸上 183 处日期逐句对上了它引用的那张面**（139 条规则，0 处判不了，0 处无规则可核）；日词 15 行全部自带日期，其中 0 处拿「今天」说数的地方落在本页自己的 bar（2026-12-04）上。这一面核的是「句子写的日子 == 那个字段写的日子」，不核那个字段本身对不对。",
+   "refreshed": null
+  },
+  {
+   "leg": "etf_book_ahead_day_weight",
+   "journal_rc": 3,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.2,
+   "tail": "OK: results/etf_book_ahead_day_weight.json re-derives (AHEAD_DAY_IS_FLAT, ahead=1)",
+   "tail_lines": "OK: results/etf_book_ahead_day_weight.json re-derives (AHEAD_DAY_IS_FLAT, ahead=1)",
+   "refreshed": null
+  }
+ ]
+}
