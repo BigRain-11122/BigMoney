@@ -1,0 +1,468 @@
+{
+ "face": "cb_gate_band_geometry",
+ "evidence_cutoff": "2026-12-07",
+ "panel": {
+  "rows": 814125,
+  "codes": 1066,
+  "head": "2007-07-12",
+  "tail": "2026-12-07",
+  "bars": 4717
+ },
+ "caliber": {
+  "prem_q": 0.8,
+  "prem_lookback": 250,
+  "rebal": 20,
+  "phase": 0,
+  "cost_bp": 10.0,
+  "n_hold": 20,
+  "pricing": "close-space, cash earns zero",
+  "panel_has_delisted": true,
+  "refill_semantics": "w += (1-keep)/R per open rebalance, capped at 1; R=0 never refills"
+ },
+ "grid": {
+  "keep": [
+   0.0,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "refill": [
+   1,
+   3,
+   0
+  ],
+  "n_cells": 12
+ },
+ "gate_signal": {
+  "blocked_bars": 1214,
+  "warm_bars": 250
+ },
+ "baseline": {
+  "label": "ungated_full_exposure",
+  "sharpe": 0.8308876074237984,
+  "cagr": 0.08447035733225028,
+  "maxdd": -0.25157293077779863,
+  "mean_exposure": 0.79734566180657,
+  "cost_paid": 0.34602986424318016
+ },
+ "cells": [
+  {
+   "keep": 0.0,
+   "refill": 1,
+   "sharpe": 0.9520073046767391,
+   "cagr": 0.08373258293867236,
+   "maxdd": -0.2113188245593829,
+   "mean_exposure": 0.5641111987050315,
+   "gated_rebalances": 64,
+   "cost_paid": 0.24954005926631578,
+   "level_control": {
+    "target_weight": 0.5641111987050315,
+    "served_mean_exposure": 0.5633619902501392,
+    "exposure_gap": 0.0007492084548922362,
+    "refined": 1,
+    "sharpe": 0.8272455855574635,
+    "cagr": 0.06047865496190097,
+    "maxdd": -0.19070772232730404,
+    "cost_paid": 0.16747586204618814,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.12476171911927558,
+   "cagr_minus_level": 0.023253927976771394,
+   "maxdd_minus_level": -0.02061110223207885,
+   "sharpe_minus_ungated": 0.1211196972529407
+  },
+  {
+   "keep": 0.0,
+   "refill": 3,
+   "sharpe": 0.8914230424264297,
+   "cagr": 0.06728426086994155,
+   "maxdd": -0.20993904521949203,
+   "mean_exposure": 0.5062541255407101,
+   "gated_rebalances": 64,
+   "cost_paid": 0.1761071900008623,
+   "level_control": {
+    "target_weight": 0.5062541255407101,
+    "served_mean_exposure": 0.5056392604351276,
+    "exposure_gap": 0.0006148651055825072,
+    "refined": 1,
+    "sharpe": 0.8261066997431472,
+    "cagr": 0.05445256566680712,
+    "maxdd": -0.17436404867462652,
+    "cost_paid": 0.1369314561477473,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.06531634268328246,
+   "cagr_minus_level": 0.01283169520313443,
+   "maxdd_minus_level": -0.03557499654486551,
+   "sharpe_minus_ungated": 0.060535435002631255
+  },
+  {
+   "keep": 0.0,
+   "refill": 0,
+   "sharpe": null,
+   "cagr": 0.0,
+   "maxdd": 0.0,
+   "mean_exposure": 0.0,
+   "gated_rebalances": 64,
+   "cost_paid": 0.0,
+   "level_control": {
+    "target_weight": 0.0,
+    "served_mean_exposure": 0.0,
+    "exposure_gap": 0.0,
+    "refined": 0,
+    "sharpe": null,
+    "cagr": 0.0,
+    "maxdd": 0.0,
+    "cost_paid": 0.0,
+    "pairing": "PAIRED"
+   },
+   "degenerate": true,
+   "sharpe_minus_level": null,
+   "cagr_minus_level": 0.0,
+   "maxdd_minus_level": 0.0,
+   "sharpe_minus_ungated": null
+  },
+  {
+   "keep": 0.25,
+   "refill": 1,
+   "sharpe": 0.929916736456693,
+   "cagr": 0.08290286045511341,
+   "maxdd": -0.2231731713393159,
+   "mean_exposure": 0.6340994167423061,
+   "gated_rebalances": 64,
+   "cost_paid": 0.26520101497486565,
+   "level_control": {
+    "target_weight": 0.6340994167423061,
+    "served_mean_exposure": 0.6331739875295925,
+    "exposure_gap": 0.0009254292127135466,
+    "refined": 1,
+    "sharpe": 0.8284888819688645,
+    "cagr": 0.0677109434262404,
+    "maxdd": -0.20972883761403138,
+    "cost_paid": 0.21073294486048919,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.10142785448782854,
+   "cagr_minus_level": 0.015191917028873014,
+   "maxdd_minus_level": -0.01344433372528453,
+   "sharpe_minus_ungated": 0.09902912903289462
+  },
+  {
+   "keep": 0.25,
+   "refill": 3,
+   "sharpe": 0.8987328488582178,
+   "cagr": 0.07121028299198207,
+   "maxdd": -0.2099390452187978,
+   "mean_exposure": 0.5855788749067543,
+   "gated_rebalances": 64,
+   "cost_paid": 0.20671558939777557,
+   "level_control": {
+    "target_weight": 0.5855788749067543,
+    "served_mean_exposure": 0.5847771589619737,
+    "exposure_gap": 0.0008017159447806232,
+    "refined": 1,
+    "sharpe": 0.8276420714491574,
+    "cagr": 0.06270374379264232,
+    "maxdd": -0.19662673394425267,
+    "cost_paid": 0.17996879050466824,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.07109077740906045,
+   "cagr_minus_level": 0.008506539199339747,
+   "maxdd_minus_level": -0.01331231127454513,
+   "sharpe_minus_ungated": 0.06784524143441939
+  },
+  {
+   "keep": 0.25,
+   "refill": 0,
+   "sharpe": 0.8181676803466397,
+   "cagr": 0.021962933616233693,
+   "maxdd": -0.0770110670102303,
+   "mean_exposure": 0.20076358934762417,
+   "gated_rebalances": 64,
+   "cost_paid": 0.03339320808214088,
+   "level_control": {
+    "target_weight": 0.20076358934762417,
+    "served_mean_exposure": 0.20065662256200192,
+    "exposure_gap": 0.00010696678562224782,
+    "refined": 1,
+    "sharpe": 0.818164257384558,
+    "cagr": 0.02195134752968997,
+    "maxdd": -0.07697313223695124,
+    "cost_paid": 0.033369784271538964,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 3.422962081667258e-06,
+   "cagr_minus_level": 1.1586086543724505e-05,
+   "maxdd_minus_level": -3.7934773279069134e-05,
+   "sharpe_minus_ungated": -0.012719927077158744
+  },
+  {
+   "keep": 0.5,
+   "refill": 1,
+   "sharpe": 0.9096522881766844,
+   "cagr": 0.0835982507826889,
+   "maxdd": -0.23267664391415133,
+   "mean_exposure": 0.6886047261575218,
+   "gated_rebalances": 64,
+   "cost_paid": 0.29005658875298457,
+   "level_control": {
+    "target_weight": 0.6886047261575218,
+    "served_mean_exposure": 0.6875324048402974,
+    "exposure_gap": 0.001072321317224345,
+    "refined": 1,
+    "sharpe": 0.8293623276608975,
+    "cagr": 0.07329924060038717,
+    "maxdd": -0.22401165810855317,
+    "cost_paid": 0.24985532118523346,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.08028996051578696,
+   "cagr_minus_level": 0.010299010182301727,
+   "maxdd_minus_level": -0.008664985805598158,
+   "sharpe_minus_ungated": 0.07876468075288601
+  },
+  {
+   "keep": 0.5,
+   "refill": 3,
+   "sharpe": 0.8900534783286164,
+   "cagr": 0.07586430329105953,
+   "maxdd": -0.20993904521810836,
+   "mean_exposure": 0.656461021289598,
+   "gated_rebalances": 64,
+   "cost_paid": 0.24601958911031677,
+   "level_control": {
+    "target_weight": 0.656461021289598,
+    "served_mean_exposure": 0.6554763093014768,
+    "exposure_gap": 0.000984711988121223,
+    "refined": 1,
+    "sharpe": 0.8288571997355985,
+    "cagr": 0.07000834913656084,
+    "maxdd": -0.2156427478125793,
+    "cost_paid": 0.22616935091983048,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.061196278593017905,
+   "cagr_minus_level": 0.005855954154498688,
+   "maxdd_minus_level": 0.00570370259447095,
+   "sharpe_minus_ungated": 0.05916587090481795
+  },
+  {
+   "keep": 0.5,
+   "refill": 0,
+   "sharpe": 0.8237540806188437,
+   "cagr": 0.04337080944606875,
+   "maxdd": -0.1430231990323716,
+   "mean_exposure": 0.4004932608721694,
+   "gated_rebalances": 64,
+   "cost_paid": 0.09156492986118929,
+   "level_control": {
+    "target_weight": 0.4004932608721694,
+    "served_mean_exposure": 0.4000949169624917,
+    "exposure_gap": 0.00039834390967768973,
+    "refined": 1,
+    "sharpe": 0.8237444398393339,
+    "cagr": 0.043328573303865525,
+    "maxdd": -0.14290035492727438,
+    "cost_paid": 0.09141538467664957,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 9.640779509823005e-06,
+   "cagr_minus_level": 4.223614220322247e-05,
+   "maxdd_minus_level": -0.00012284410509721955,
+   "sharpe_minus_ungated": -0.007133526804954715
+  },
+  {
+   "keep": 0.75,
+   "refill": 1,
+   "sharpe": 0.8747689124771978,
+   "cagr": 0.08413071220853152,
+   "maxdd": -0.24214202833266807,
+   "mean_exposure": 0.7430159618423793,
+   "gated_rebalances": 64,
+   "cost_paid": 0.31650392882254,
+   "level_control": {
+    "target_weight": 0.7430159618423793,
+    "served_mean_exposure": 0.7417891946023374,
+    "exposure_gap": 0.0012267672400418927,
+    "refined": 1,
+    "sharpe": 0.8301546875829509,
+    "cagr": 0.07883867798342825,
+    "maxdd": -0.23783722417579478,
+    "cost_paid": 0.29428895149419765,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.044614224894246934,
+   "cagr_minus_level": 0.00529203422510327,
+   "maxdd_minus_level": -0.0043048041568732875,
+   "sharpe_minus_ungated": 0.04388130505339938
+  },
+  {
+   "keep": 0.75,
+   "refill": 3,
+   "sharpe": 0.8643954773355885,
+   "cagr": 0.080298031413506,
+   "maxdd": -0.22366659829558433,
+   "mean_exposure": 0.7270396365411715,
+   "gated_rebalances": 64,
+   "cost_paid": 0.29160926737565684,
+   "level_control": {
+    "target_weight": 0.7270396365411715,
+    "served_mean_exposure": 0.7258589964632122,
+    "exposure_gap": 0.0011806400779593718,
+    "refined": 1,
+    "sharpe": 0.8299298284209101,
+    "cagr": 0.07721625324150816,
+    "maxdd": -0.23382115795454606,
+    "cost_paid": 0.2806491761719995,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.034465648914678404,
+   "cagr_minus_level": 0.00308177817199784,
+   "maxdd_minus_level": 0.010154559658961726,
+   "sharpe_minus_ungated": 0.03350786991179011
+  },
+  {
+   "keep": 0.75,
+   "refill": 0,
+   "sharpe": 0.82790351587679,
+   "cagr": 0.06421119340023251,
+   "maxdd": -0.20060247352987992,
+   "mean_exposure": 0.5993172033901164,
+   "gated_rebalances": 64,
+   "cost_paid": 0.18883336564009912,
+   "level_control": {
+    "target_weight": 0.5993172033901164,
+    "served_mean_exposure": 0.5984811577308204,
+    "exposure_gap": 0.0008360456592959586,
+    "refined": 1,
+    "sharpe": 0.8278886534611701,
+    "cagr": 0.0641245884178594,
+    "maxdd": -0.20037480145607378,
+    "cost_paid": 0.18831506112274493,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 1.4862415619876224e-05,
+   "cagr_minus_level": 8.660498237311742e-05,
+   "maxdd_minus_level": -0.00022767207380613996,
+   "sharpe_minus_ungated": -0.002984091547008405
+  }
+ ],
+ "verdict": "SHAPE_ADDS_BEYOND_LEVEL_IN_MOST_CELLS",
+ "refill_verdict": "FAST_REFILL_WINS_IN_MOST_KEEPS",
+ "shape": {
+  "n_cells_paired": 12,
+  "n_cells": 12,
+  "n_cells_evaluable": 11,
+  "materiality_sharpe": 0.005,
+  "n_cells_beating_level": 8,
+  "n_cells_level_equivalent": 3,
+  "level_equivalent_cells": [
+   {
+    "keep": 0.25,
+    "refill": 0,
+    "sharpe_minus_level": 3.422962081667258e-06
+   },
+   {
+    "keep": 0.5,
+    "refill": 0,
+    "sharpe_minus_level": 9.640779509823005e-06
+   },
+   {
+    "keep": 0.75,
+    "refill": 0,
+    "sharpe_minus_level": 1.4862415619876224e-05
+   }
+  ],
+  "degenerate_cells": [
+   {
+    "keep": 0.0,
+    "refill": 0,
+    "why": "all cash, no Sharpe"
+   }
+  ],
+  "level_tooth": {
+   "0.00": 0.06531634268328246,
+   "0.25": 3.422962081667258e-06,
+   "0.50": 9.640779509823005e-06,
+   "0.75": 1.4862415619876224e-05
+  },
+  "by_keep": {
+   "0.00": {
+    "sharpes": {
+     "0": null,
+     "1": 0.9520073046767391,
+     "3": 0.8914230424264297
+    },
+    "span": 0.06058426225030944
+   },
+   "0.25": {
+    "sharpes": {
+     "0": 0.8181676803466397,
+     "1": 0.929916736456693,
+     "3": 0.8987328488582178
+    },
+    "span": 0.11174905611005337
+   },
+   "0.50": {
+    "sharpes": {
+     "0": 0.8237540806188437,
+     "1": 0.9096522881766844,
+     "3": 0.8900534783286164
+    },
+    "span": 0.08589820755784072
+   },
+   "0.75": {
+    "sharpes": {
+     "0": 0.82790351587679,
+     "1": 0.8747689124771978,
+     "3": 0.8643954773355885
+    },
+    "span": 0.04686539660040778
+   }
+  },
+  "refill_fast_counts": 3,
+  "refill_slow_counts": 0,
+  "refill_monotone_keeps": 3,
+  "production_cell": {
+   "keep": 0.25,
+   "refill": 1,
+   "sharpe": 0.929916736456693,
+   "cagr": 0.08290286045511341,
+   "maxdd": -0.2231731713393159,
+   "mean_exposure": 0.6340994167423061,
+   "gated_rebalances": 64,
+   "cost_paid": 0.26520101497486565,
+   "level_control": {
+    "target_weight": 0.6340994167423061,
+    "served_mean_exposure": 0.6331739875295925,
+    "exposure_gap": 0.0009254292127135466,
+    "refined": 1,
+    "sharpe": 0.8284888819688645,
+    "cagr": 0.0677109434262404,
+    "maxdd": -0.20972883761403138,
+    "cost_paid": 0.21073294486048919,
+    "pairing": "PAIRED"
+   },
+   "degenerate": false,
+   "sharpe_minus_level": 0.10142785448782854,
+   "cagr_minus_level": 0.015191917028873014,
+   "maxdd_minus_level": -0.01344433372528453,
+   "sharpe_minus_ungated": 0.09902912903289462
+  },
+  "production_cell_vs_level": 0.10142785448782854
+ },
+ "reading_rule": "LEVEL_CONTROL_IS_A_BOOK_NOT_A_LINE",
+ "note": "level 控制是一本真书（同选择器、同调仓钟、同成本、恒定目标权重=闸臂实测平均暴露），不是父面那条 keep=1→0 的直线。若闸臂赢不过这本书，它挣到的就是仓位水平，不是择时；refill 只描述形状，不构成参数推荐（r2289）。"
+}

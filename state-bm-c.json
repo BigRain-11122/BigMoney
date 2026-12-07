@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2592,
+  "round_no": 2593,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3590,5 +3590,17 @@
     "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin sha256 79e3083b unchanged -> zero action, watermark kept",
     "s7": "loop task idempotent no-op (pin=0 current=0, next fire 02:25); watchdog re-registered, S4U flip refused (access denied, known/deferred); pre-commit + pre-push claws reinstalled; attrition guard CLEAN 4 ledgers"
   },
-  "last_round_verdict": "green"
+  "last_round_verdict": "green",
+  "r2593": {
+    "watermark": "green (watermark_red red=false lane=healthy)",
+    "smoke_inherited": "results/_smoke_r2589.out.txt finished 2026-12-08T03:48:58: 877 legs, 877 pass, 0 fail -- adopted per r2412, no second smoke started",
+    "product": "scripts/cb_gate_band_geometry.py + results/cb_gate_band_geometry.json + research/CB-GATE-BAND-GEOMETRY.md + qa/cb-gate-band-geometry-r2593.md: the gate's exposure path priced against a same-average-exposure constant book. Production cell (keep=0.25, refill=1) beats that book by +0.1014 Sharpe / +1.52pp CAGR (maxdd 1.34pp deeper, 5.45pp more cost); the three one-way-gate cells (refill=0) equal the level control to 1e-5, so the entire gain lives in the re-entry; slower refill loses gain monotonically (R=1 > R=3 in every keep)",
+    "verify": "selftest 9/9 PASS; run rc0 269.4s (12 cells, 12/12 paired, panel tail 2026-12-07); check CHECK_OK (refill=1 == cb_gate_dial.replay_dial, max dev 0.00e+00; verdict and shape block re-derive from the stored cells); two negative legs fired live: tampered verdict -> CHECK FAILED (expected MOST_CELLS), tampered cutoff -> STALE (rc1); two independent runs gave bit-identical cells; fixtures quarantined under results/_quarantine/20261208-0510_r2593_geometry_tamper_fixtures/",
+    "self_caught": "(1) refill written as geometric ease-in (0.25->0.50->0.667->0.778, never 1.00) -- L0 failed it, fixed to (1-keep)/R steps; (2) all-cash cell dumped bare NaN into the JSON and NaN voted in the verdict denominator -- now None + a named degenerate list; (3) verdict threshold '>0' let float noise (1e-5) vote, first read printed EVERY_CELL -- frozen SHAPE_MIN_GAIN=0.005 gives the honest 8/11; (4) check could not catch a hand-edited verdict -- rule factored into verdict_for()/refill_verdict_for() shared by writer and check",
+    "contention": "rc3 CONTENTION (peer pid 8656 active, 23 shared faces written before the round) -> new-file faces only: no shared face touched, S6 chain legs NOT run (chain still 110/510, verdict INTERRUPTED, round 2585), compute_audit / pool_dualrun / attrition scan skipped for the same reason and named here",
+    "orphans": "orphans=1 (D:\\ComfyUI 驻留服务器, 父死 CPU 停滞; 非本司面, 探针只读未杀)",
+    "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept",
+    "s7": "Bigmoney-IterationLoop idempotent no-op (bm-c pin=0, first fire 05:05); LoopWatchdog re-registered rc0 but S4U flip refused (access denied, LogonType regression face known); pre-commit / pre-push re-installed from Tools/git-hooks",
+    "next": "(a) the re-entry is now the whole product: ask what should fire it (premium decay band? time? breadth?) and whether R>1 is ever worth it under cost; (b) run the skipped verification legs (compute_audit / pool_dualrun / attrition) once contention clears; (c) chain legs 111+ (etf_book_pre2020 is written, resume from journal)"
+  }
 }
