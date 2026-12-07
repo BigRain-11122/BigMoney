@@ -1,0 +1,613 @@
+{
+ "face": "etf_book_phase_gate_sides",
+ "question": "does the phase gate spend its third word only where the phases actually disagree, and if not, how many readings does it mislabel?",
+ "source_receipt": "results/etf_book_phase_gate.json",
+ "source_asof": "2026-12-04T17:40:22+08:00",
+ "data_cutoff": "2026-12-04",
+ "rule_under_test": "let v = set of per-phase verdicts, m = median per-phase top-2 share, spread = max-min of per-phase top-2 share, margin = |m - line|. If len(v) == 1 and spread <= margin -> v[0]. Else -> UNADJUDICABLE_PHASE.",
+ "reading": {
+  "books": 3,
+  "caliber_rows": 12,
+  "published_undecidable_books": [
+   "nobond_vt08_adopted",
+   "nobond_base",
+   "nobond_vt08_floor_050"
+  ],
+  "corrected_undecidable_books": [
+   "nobond_base",
+   "nobond_vt08_floor_050"
+  ],
+  "books_whose_third_word_was_wrong": [
+   "nobond_vt08_adopted"
+  ],
+  "caliber_misreads": 3,
+  "split_books": [
+   {
+    "phases": 5,
+    "line": 0.7,
+    "pass_when": "le",
+    "min": 0.6678,
+    "max": 0.8758,
+    "median": 0.8467,
+    "spread_pp": 20.8,
+    "margin_pp": 14.67,
+    "n_pass": 1,
+    "n_fail": 4,
+    "side": "mixed",
+    "line_in_range": true,
+    "corrected_state": "UNADJUDICABLE_PHASE",
+    "proxy_fires": true,
+    "proxy_disagrees_with_side": false,
+    "book": "nobond_base",
+    "published_state": "UNADJUDICABLE_PHASE",
+    "distinct_verdicts": [
+     "ADMIT",
+     "CONDITIONAL",
+     "REFUSE"
+    ],
+    "passing_phases": [
+     "2020-01-08"
+    ],
+    "failing_phases": [
+     "2020-01-01",
+     "2020-01-15",
+     "2020-01-22",
+     "2020-01-29"
+    ],
+    "minority_side": "pass",
+    "minority_phases": [
+     "2020-01-08"
+    ]
+   },
+   {
+    "phases": 5,
+    "line": 0.7,
+    "pass_when": "le",
+    "min": 0.6624,
+    "max": 0.8304,
+    "median": 0.7819,
+    "spread_pp": 16.8,
+    "margin_pp": 8.19,
+    "n_pass": 1,
+    "n_fail": 4,
+    "side": "mixed",
+    "line_in_range": true,
+    "corrected_state": "UNADJUDICABLE_PHASE",
+    "proxy_fires": true,
+    "proxy_disagrees_with_side": false,
+    "book": "nobond_vt08_floor_050",
+    "published_state": "UNADJUDICABLE_PHASE",
+    "distinct_verdicts": [
+     "ADMIT",
+     "CONDITIONAL"
+    ],
+    "passing_phases": [
+     "2020-01-01"
+    ],
+    "failing_phases": [
+     "2020-01-08",
+     "2020-01-15",
+     "2020-01-22",
+     "2020-01-29"
+    ],
+    "minority_side": "pass",
+    "minority_phases": [
+     "2020-01-01"
+    ]
+   }
+  ]
+ },
+ "book_level": [
+  {
+   "phases": 5,
+   "line": 0.7,
+   "pass_when": "le",
+   "min": 0.7066,
+   "max": 0.8203,
+   "median": 0.7914,
+   "spread_pp": 11.37,
+   "margin_pp": 9.14,
+   "n_pass": 0,
+   "n_fail": 5,
+   "side": "fail",
+   "line_in_range": false,
+   "corrected_state": "REFUSE",
+   "proxy_fires": true,
+   "proxy_disagrees_with_side": true,
+   "book": "nobond_vt08_adopted",
+   "published_state": "UNADJUDICABLE_PHASE",
+   "distinct_verdicts": [
+    "CONDITIONAL"
+   ]
+  },
+  {
+   "phases": 5,
+   "line": 0.7,
+   "pass_when": "le",
+   "min": 0.6678,
+   "max": 0.8758,
+   "median": 0.8467,
+   "spread_pp": 20.8,
+   "margin_pp": 14.67,
+   "n_pass": 1,
+   "n_fail": 4,
+   "side": "mixed",
+   "line_in_range": true,
+   "corrected_state": "UNADJUDICABLE_PHASE",
+   "proxy_fires": true,
+   "proxy_disagrees_with_side": false,
+   "book": "nobond_base",
+   "published_state": "UNADJUDICABLE_PHASE",
+   "distinct_verdicts": [
+    "ADMIT",
+    "CONDITIONAL",
+    "REFUSE"
+   ],
+   "passing_phases": [
+    "2020-01-08"
+   ],
+   "failing_phases": [
+    "2020-01-01",
+    "2020-01-15",
+    "2020-01-22",
+    "2020-01-29"
+   ],
+   "minority_side": "pass",
+   "minority_phases": [
+    "2020-01-08"
+   ]
+  },
+  {
+   "phases": 5,
+   "line": 0.7,
+   "pass_when": "le",
+   "min": 0.6624,
+   "max": 0.8304,
+   "median": 0.7819,
+   "spread_pp": 16.8,
+   "margin_pp": 8.19,
+   "n_pass": 1,
+   "n_fail": 4,
+   "side": "mixed",
+   "line_in_range": true,
+   "corrected_state": "UNADJUDICABLE_PHASE",
+   "proxy_fires": true,
+   "proxy_disagrees_with_side": false,
+   "book": "nobond_vt08_floor_050",
+   "published_state": "UNADJUDICABLE_PHASE",
+   "distinct_verdicts": [
+    "ADMIT",
+    "CONDITIONAL"
+   ],
+   "passing_phases": [
+    "2020-01-01"
+   ],
+   "failing_phases": [
+    "2020-01-08",
+    "2020-01-15",
+    "2020-01-22",
+    "2020-01-29"
+   ],
+   "minority_side": "pass",
+   "minority_phases": [
+    "2020-01-01"
+   ]
+  }
+ ],
+ "books": [
+  {
+   "book": "nobond_vt08_adopted",
+   "phase_starts": [
+    "2020-01-01",
+    "2020-01-08",
+    "2020-01-15",
+    "2020-01-22",
+    "2020-01-29"
+   ],
+   "verdicts": [
+    "CONDITIONAL",
+    "CONDITIONAL",
+    "CONDITIONAL",
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "publisher_state": "UNADJUDICABLE_PHASE",
+   "calibers": {
+    "net_top2_share": {
+     "phases": 5,
+     "line": 0.7,
+     "pass_when": "le",
+     "min": 0.706647,
+     "max": 0.820325,
+     "median": 0.791354,
+     "spread_pp": 11.3678,
+     "margin_pp": 9.1354,
+     "n_pass": 0,
+     "n_fail": 5,
+     "side": "fail",
+     "line_in_range": false,
+     "corrected_state": "REFUSE",
+     "proxy_fires": true,
+     "proxy_disagrees_with_side": true,
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "published_best": 0.706647,
+     "published_worst": 0.820325,
+     "published_median": 0.791354,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "gross_top2_share": {
+     "phases": 5,
+     "line": 0.7,
+     "pass_when": "le",
+     "min": 0.516961,
+     "max": 0.706647,
+     "median": 0.651104,
+     "spread_pp": 18.9686,
+     "margin_pp": 4.8896,
+     "n_pass": 4,
+     "n_fail": 1,
+     "side": "mixed",
+     "line_in_range": true,
+     "corrected_state": "UNADJUDICABLE_PHASE",
+     "proxy_fires": true,
+     "proxy_disagrees_with_side": false,
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "published_best": 0.516961,
+     "published_worst": 0.706647,
+     "published_median": 0.651104,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "effective_years": {
+     "phases": 5,
+     "line": 3.0,
+     "pass_when": "ge",
+     "min": 4.208001,
+     "max": 5.852787,
+     "median": 4.945626,
+     "spread_pp": 164.4786,
+     "margin_pp": 194.5626,
+     "n_pass": 5,
+     "n_fail": 0,
+     "side": "pass",
+     "line_in_range": false,
+     "corrected_state": "ADMIT",
+     "proxy_fires": false,
+     "proxy_disagrees_with_side": false,
+     "published_state": "PASS",
+     "published_best": 4.208001,
+     "published_worst": 5.852787,
+     "published_median": 4.945626,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "years_for_half": {
+     "phases": 5,
+     "line": 3,
+     "pass_when": "ge",
+     "min": 1.0,
+     "max": 2.0,
+     "median": 2.0,
+     "spread_pp": 100.0,
+     "margin_pp": 100.0,
+     "n_pass": 0,
+     "n_fail": 5,
+     "side": "fail",
+     "line_in_range": false,
+     "corrected_state": "REFUSE",
+     "proxy_fires": false,
+     "proxy_disagrees_with_side": false,
+     "published_state": "FAIL",
+     "published_best": 1.0,
+     "published_worst": 2.0,
+     "published_median": 2.0,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    }
+   },
+   "misreads": [
+    {
+     "caliber": "net_top2_share",
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "corrected_state": "REFUSE",
+     "n_on_winning_side": 5,
+     "spread_pp": 11.3678,
+     "margin_pp": 9.1354,
+     "line_in_range": false
+    }
+   ]
+  },
+  {
+   "book": "nobond_base",
+   "phase_starts": [
+    "2020-01-01",
+    "2020-01-08",
+    "2020-01-15",
+    "2020-01-22",
+    "2020-01-29"
+   ],
+   "verdicts": [
+    "CONDITIONAL",
+    "ADMIT",
+    "REFUSE",
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "publisher_state": "UNADJUDICABLE_PHASE",
+   "calibers": {
+    "net_top2_share": {
+     "phases": 5,
+     "line": 0.7,
+     "pass_when": "le",
+     "min": 0.667815,
+     "max": 0.875843,
+     "median": 0.846714,
+     "spread_pp": 20.8028,
+     "margin_pp": 14.6714,
+     "n_pass": 1,
+     "n_fail": 4,
+     "side": "mixed",
+     "line_in_range": true,
+     "corrected_state": "UNADJUDICABLE_PHASE",
+     "proxy_fires": true,
+     "proxy_disagrees_with_side": false,
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "published_best": 0.667815,
+     "published_worst": 0.875843,
+     "published_median": 0.846714,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "gross_top2_share": {
+     "phases": 5,
+     "line": 0.7,
+     "pass_when": "le",
+     "min": 0.508943,
+     "max": 0.780939,
+     "median": 0.677586,
+     "spread_pp": 27.1996,
+     "margin_pp": 2.2414,
+     "n_pass": 3,
+     "n_fail": 2,
+     "side": "mixed",
+     "line_in_range": true,
+     "corrected_state": "UNADJUDICABLE_PHASE",
+     "proxy_fires": true,
+     "proxy_disagrees_with_side": false,
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "published_best": 0.508943,
+     "published_worst": 0.780939,
+     "published_median": 0.677586,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "effective_years": {
+     "phases": 5,
+     "line": 3.0,
+     "pass_when": "ge",
+     "min": 4.026723,
+     "max": 5.780246,
+     "median": 4.747491,
+     "spread_pp": 175.3523,
+     "margin_pp": 174.7491,
+     "n_pass": 5,
+     "n_fail": 0,
+     "side": "pass",
+     "line_in_range": false,
+     "corrected_state": "ADMIT",
+     "proxy_fires": true,
+     "proxy_disagrees_with_side": true,
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "published_best": 4.026723,
+     "published_worst": 5.780246,
+     "published_median": 4.747491,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "years_for_half": {
+     "phases": 5,
+     "line": 3,
+     "pass_when": "ge",
+     "min": 2.0,
+     "max": 2.0,
+     "median": 2.0,
+     "spread_pp": 0.0,
+     "margin_pp": 100.0,
+     "n_pass": 0,
+     "n_fail": 5,
+     "side": "fail",
+     "line_in_range": false,
+     "corrected_state": "REFUSE",
+     "proxy_fires": false,
+     "proxy_disagrees_with_side": false,
+     "published_state": "FAIL",
+     "published_best": 2.0,
+     "published_worst": 2.0,
+     "published_median": 2.0,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    }
+   },
+   "misreads": [
+    {
+     "caliber": "effective_years",
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "corrected_state": "ADMIT",
+     "n_on_winning_side": 5,
+     "spread_pp": 175.3523,
+     "margin_pp": 174.7491,
+     "line_in_range": false
+    }
+   ]
+  },
+  {
+   "book": "nobond_vt08_floor_050",
+   "phase_starts": [
+    "2020-01-01",
+    "2020-01-08",
+    "2020-01-15",
+    "2020-01-22",
+    "2020-01-29"
+   ],
+   "verdicts": [
+    "ADMIT",
+    "CONDITIONAL",
+    "CONDITIONAL",
+    "CONDITIONAL",
+    "CONDITIONAL"
+   ],
+   "publisher_state": "UNADJUDICABLE_PHASE",
+   "calibers": {
+    "net_top2_share": {
+     "phases": 5,
+     "line": 0.7,
+     "pass_when": "le",
+     "min": 0.662437,
+     "max": 0.83041,
+     "median": 0.781915,
+     "spread_pp": 16.7973,
+     "margin_pp": 8.1915,
+     "n_pass": 1,
+     "n_fail": 4,
+     "side": "mixed",
+     "line_in_range": true,
+     "corrected_state": "UNADJUDICABLE_PHASE",
+     "proxy_fires": true,
+     "proxy_disagrees_with_side": false,
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "published_best": 0.662437,
+     "published_worst": 0.83041,
+     "published_median": 0.781915,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "gross_top2_share": {
+     "phases": 5,
+     "line": 0.7,
+     "pass_when": "le",
+     "min": 0.491998,
+     "max": 0.662437,
+     "median": 0.644849,
+     "spread_pp": 17.0439,
+     "margin_pp": 5.5151,
+     "n_pass": 5,
+     "n_fail": 0,
+     "side": "pass",
+     "line_in_range": false,
+     "corrected_state": "ADMIT",
+     "proxy_fires": true,
+     "proxy_disagrees_with_side": true,
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "published_best": 0.491998,
+     "published_worst": 0.662437,
+     "published_median": 0.644849,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "effective_years": {
+     "phases": 5,
+     "line": 3.0,
+     "pass_when": "ge",
+     "min": 4.419372,
+     "max": 5.976282,
+     "median": 4.934951,
+     "spread_pp": 155.691,
+     "margin_pp": 193.4951,
+     "n_pass": 5,
+     "n_fail": 0,
+     "side": "pass",
+     "line_in_range": false,
+     "corrected_state": "ADMIT",
+     "proxy_fires": false,
+     "proxy_disagrees_with_side": false,
+     "published_state": "PASS",
+     "published_best": 4.419372,
+     "published_worst": 5.976282,
+     "published_median": 4.934951,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    },
+    "years_for_half": {
+     "phases": 5,
+     "line": 3,
+     "pass_when": "ge",
+     "min": 1.0,
+     "max": 2.0,
+     "median": 2.0,
+     "spread_pp": 100.0,
+     "margin_pp": 100.0,
+     "n_pass": 0,
+     "n_fail": 5,
+     "side": "fail",
+     "line_in_range": false,
+     "corrected_state": "REFUSE",
+     "proxy_fires": false,
+     "proxy_disagrees_with_side": false,
+     "published_state": "FAIL",
+     "published_best": 1.0,
+     "published_worst": 2.0,
+     "published_median": 2.0,
+     "best_matches": true,
+     "worst_matches": true,
+     "median_matches": true
+    }
+   },
+   "misreads": [
+    {
+     "caliber": "gross_top2_share",
+     "published_state": "UNADJUDICABLE_CALIBER",
+     "corrected_state": "ADMIT",
+     "n_on_winning_side": 5,
+     "spread_pp": 17.0439,
+     "margin_pp": 5.5151,
+     "line_in_range": false
+    }
+   ]
+  }
+ ],
+ "misreads": [
+  {
+   "caliber": "net_top2_share",
+   "published_state": "UNADJUDICABLE_CALIBER",
+   "corrected_state": "REFUSE",
+   "n_on_winning_side": 5,
+   "spread_pp": 11.3678,
+   "margin_pp": 9.1354,
+   "line_in_range": false,
+   "book": "nobond_vt08_adopted"
+  },
+  {
+   "caliber": "effective_years",
+   "published_state": "UNADJUDICABLE_CALIBER",
+   "corrected_state": "ADMIT",
+   "n_on_winning_side": 5,
+   "spread_pp": 175.3523,
+   "margin_pp": 174.7491,
+   "line_in_range": false,
+   "book": "nobond_base"
+  },
+  {
+   "caliber": "gross_top2_share",
+   "published_state": "UNADJUDICABLE_CALIBER",
+   "corrected_state": "ADMIT",
+   "n_on_winning_side": 5,
+   "spread_pp": 17.0439,
+   "margin_pp": 5.5151,
+   "line_in_range": false,
+   "book": "nobond_vt08_floor_050"
+  }
+ ],
+ "advisory": "ADVISORY ONLY: the producer's RULE is frozen before read. This face re-reads the published per-phase numbers and reports where the spread>margin proxy spends the third word on a unanimous phase set; it does not change any verdict."
+}
