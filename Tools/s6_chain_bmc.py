@@ -3797,6 +3797,19 @@ LEGS = [
     ("etf_book_premium_line_class",
      ["python", "scripts/etf_book_premium_line_class.py", "--check"],
      ["python", "scripts/etf_book_premium_line_class.py", "run"]),
+    # r2580: r2579 closed with one pointer -- take the n term out of the year
+    # gate's top-2 statistic -- and this leg is that pointer's receipt. Four
+    # arms on the r2578 grid (270 cells): convert the line (B), leave it
+    # unconverted as a control (C), and make the COUNT n-free by taking the
+    # best ceil(n/2) years (D). Result: 24 flips -> 16 / 28 / 15, so no arm
+    # reaches zero; splitting by which lengths are compared shows B helps only
+    # for adjacent lengths (14 -> 3 on h in {4,5}) and does nothing for a jump
+    # (14 -> 15 on h in {4,6}), because appending a real year changes the book
+    # rather than the ruler. Cheap leg: reads one local receipt, re-derives all
+    # 270 cells, asks no network.
+    ("etf_book_year_gate_nfree_ruler",
+     ["python", "scripts/etf_book_year_gate_nfree_ruler.py", "check"],
+     ["python", "scripts/etf_book_year_gate_nfree_ruler.py", "run"]),
 ]
 
 
