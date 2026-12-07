@@ -1,9 +1,9 @@
 {
  "artifact": "etf_book_positions",
- "asof": "2026-12-04",
- "ledger_bar": "2026-12-04",
- "ticket_bar": "2026-12-04",
- "ticket": "TICKET-2026-12-04.json",
+ "asof": "2026-12-07",
+ "ledger_bar": "2026-12-07",
+ "ticket_bar": "2026-12-07",
+ "ticket": "TICKET-2026-12-07.json",
  "sources": {
   "swap_stack": "results/etf_book_swap_stack.json",
   "ledger": "results/etf_book_positions/LEDGER.json"
@@ -14,14 +14,14 @@
  "unexplained": [],
  "unexplained_total_cny": 0,
  "unexplained_unpriced_rows": 0,
- "ledger_action": "kept",
+ "ledger_action": "added",
  "ledger_row": {
-  "bar": "2026-12-04",
+  "bar": "2026-12-07",
   "kind": "execution",
-  "ticket": "TICKET-2026-12-04.json",
-  "k": 0.431074,
-  "risk_book_cny": 431074.2,
-  "cash_cny": 568925.8,
+  "ticket": "TICKET-2026-12-07.json",
+  "k": 0.431161,
+  "risk_book_cny": 431161.5,
+  "cash_cny": 568838.5,
   "holdings": [
    {
     "symbol": "159519",
@@ -31,67 +31,62 @@
    },
    {
     "symbol": "159655",
-    "lots": 448,
-    "price": 1.923,
-    "amount_cny": 86150.4
+    "lots": 451,
+    "price": 1.91,
+    "amount_cny": 86141.0
    },
    {
     "symbol": "510760",
-    "lots": 683,
-    "price": 1.263,
-    "amount_cny": 86262.9
+    "lots": 688,
+    "price": 1.254,
+    "amount_cny": 86275.2
    },
    {
     "symbol": "512040",
-    "lots": 729,
-    "price": 1.183,
-    "amount_cny": 86240.7
+    "lots": 715,
+    "price": 1.207,
+    "amount_cny": 86300.5
    },
    {
     "symbol": "513690",
-    "lots": 781,
-    "price": 1.104,
-    "amount_cny": 86222.4
+    "lots": 777,
+    "price": 1.11,
+    "amount_cny": 86247.0
    }
   ],
   "actions": [],
   "source_face": "results/etf_book_swap_stack.json"
  },
  "transition": {
-  "bar": "2026-12-04",
-  "from_bar": "2026-12-03",
+  "bar": "2026-12-07",
+  "from_bar": "2026-12-04",
   "actions": 0,
   "status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
   "vanished": [],
   "appeared": [],
   "lots_changed": [
    {
-    "symbol": "159519",
-    "expected_lots": 510,
-    "target_lots": 514
-   },
-   {
     "symbol": "159655",
-    "expected_lots": 441,
-    "target_lots": 448
+    "expected_lots": 448,
+    "target_lots": 451
    },
    {
     "symbol": "510760",
-    "expected_lots": 675,
-    "target_lots": 683
+    "expected_lots": 683,
+    "target_lots": 688
    },
    {
     "symbol": "512040",
-    "expected_lots": 726,
-    "target_lots": 729
+    "expected_lots": 729,
+    "target_lots": 715
    },
    {
     "symbol": "513690",
-    "expected_lots": 778,
-    "target_lots": 781
+    "expected_lots": 781,
+    "target_lots": 777
    }
   ],
-  "cny_moved": 3713.4
+  "cny_moved": 3333.8
  },
  "account_row": {
   "bar": "2026-11-10",
@@ -144,29 +139,29 @@
   ]
  },
  "next_order_base": {
-  "bar": "2026-12-04",
+  "bar": "2026-12-07",
   "kind": "execution",
   "arrival": "declared",
   "arrival_actions": 0,
   "source": "execution_row",
-  "risk_book_cny": 431074.2,
-  "cash_cny": 568925.8,
+  "risk_book_cny": 431161.5,
+  "cash_cny": 568838.5,
   "holdings": 5,
-  "superseded_execution_bar": "2026-12-04"
+  "superseded_execution_bar": "2026-12-07"
  },
  "base_divergence": [],
  "base_divergence_total_cny": 0.0,
  "base_source": "entry_sheet",
  "entry_sheet_lots": {
-  "510760": 683,
-  "512040": 729,
-  "159655": 448,
-  "513690": 781,
+  "510760": 688,
+  "512040": 715,
+  "159655": 451,
+  "513690": 777,
   "159519": 514
  },
  "accrual": {
   "status": "NO_NEW_BAR",
-  "from_bar": "2026-12-04",
+  "from_bar": "2026-12-07",
   "rows": 0,
   "written": 0,
   "kept": 0,
@@ -178,136 +173,59 @@
   "repo_quotes": 3782,
   "rate_latest_bar": "2026-12-04",
   "rate_latest": 1.105,
-  "valued_upto_bar": "2026-12-04"
+  "valued_upto_bar": "2026-12-07"
  },
  "accrual_rows": [],
  "settlement": {
-  "bar": "2026-12-04",
+  "bar": "2026-12-07",
   "priced": true,
-  "last_fully_priced_bar": "2026-12-04",
+  "last_fully_priced_bar": "2026-12-07",
   "missing_closes_on_bar": [],
   "blocked_bars_after_boundary": {},
   "ledger_bars_past_boundary": [],
   "reading": "every held leg printed a close on this bar"
  },
  "replay": {
-  "start_bar": "2026-11-06",
+  "start_bar": "2026-11-09",
   "bars": 20,
-  "legs_first_bar": 445004.6,
-  "legs_last_bar": 431074.2,
-  "legs_ret": -0.03130395,
-  "cash_interest_cny": 556.09,
+  "legs_first_bar": 445071.8,
+  "legs_last_bar": 431161.5,
+  "legs_ret": -0.03125406,
+  "cash_interest_cny": 501.25,
   "identity_delta_cny": 0.0,
   "identity_status": "PRICED_BAR",
   "identity_holds": true,
   "base_bar_missing_closes": [],
-  "base_bar_last_priced_day": "2026-12-04",
-  "rf_missing_bars": 0,
+  "base_bar_last_priced_day": "2026-12-07",
+  "rf_missing_bars": 1,
   "stale_bars": 0
  },
  "engine_book": {
   "tail": {
    "source": "results/etf_book_order/ledger.jsonl",
-   "bar": "2026-12-04",
-   "nav_units": 1.45233439,
+   "bar": "2026-12-07",
+   "nav_units": 1.45397594,
    "k": 0.45663,
-   "rf": 3.192e-05
+   "rf": 9.082e-05
   },
   "divergence": {
-   "book_k": 0.431074,
+   "book_k": 0.431161,
    "engine_k": 0.45663,
    "book_nav_cny": 1000000.0,
-   "k_gap": 0.025556,
-   "notional_gap_cny": 25556.0
+   "k_gap": 0.025469,
+   "notional_gap_cny": 25469.0
   }
  },
  "restatements": {
-  "bar": "2026-12-04",
-  "count": 1,
-  "records": [
-   {
-    "bar": "2026-12-04",
-    "previous_written_ts": "2026-12-04T17:52:08+08:00",
-    "written_ts": "2026-12-04T19:44:34+08:00",
-    "before": {
-     "k": null,
-     "risk_book_cny": 427360.8,
-     "cash_cny": 568861.82,
-     "lots": {
-      "159519": 510,
-      "159655": 441,
-      "510760": 675,
-      "512040": 726,
-      "513690": 778
-     }
-    },
-    "after": {
-     "k": 0.431074,
-     "risk_book_cny": 431074.2,
-     "cash_cny": 568925.8,
-     "lots": {
-      "159519": 514,
-      "159655": 448,
-      "510760": 683,
-      "512040": 729,
-      "513690": 781
-     }
-    },
-    "delta": {
-     "k": null,
-     "risk_book_cny": 3713.4,
-     "cash_cny": 63.98
-    },
-    "lots_changed": [
-     {
-      "symbol": "159519",
-      "before": 510,
-      "after": 514
-     },
-     {
-      "symbol": "159655",
-      "before": 441,
-      "after": 448
-     },
-     {
-      "symbol": "510760",
-      "before": 675,
-      "after": 683
-     },
-     {
-      "symbol": "512040",
-      "before": 726,
-      "after": 729
-     },
-     {
-      "symbol": "513690",
-      "before": 778,
-      "after": 781
-     }
-    ]
-   }
-  ],
+  "bar": "2026-12-07",
+  "count": 0,
+  "records": [],
   "trail_starts_with_this_version": true,
-  "trail_covers_bar": true,
+  "trail_covers_bar": null,
   "page_block": {
    "bar": "2026-12-04",
-   "same_bar": true,
-   "lots": {
-    "159519": 514,
-    "159655": 448,
-    "510760": 683,
-    "512040": 729,
-    "513690": 781
-   },
-   "cash_cny": 568926.0
-  },
-  "page_vs_ledger_lots": [],
-  "page_vs_ledger_cash": {
-   "page": 568926.0,
-   "ledger": 568925.8,
-   "page_minus_ledger": 0.2
-  },
-  "page_vs_ledger_agree": false
+   "same_bar": false
+  }
  },
  "caveats": [
   "the reconciliation compares two documents, not two accounts: it says what the printed rows leave behind relative to the book the same face declares, and it cannot see whether the broker actually filled those lots",
@@ -332,16 +250,16 @@
   ]
  },
  "ticket_alignment": {
-  "episode_ticket": "TICKET-2026-12-04.json",
-  "episode_bar": "2026-12-04",
-  "latest_ticket": "TICKET-2026-12-04.json",
+  "episode_ticket": "TICKET-2026-12-07.json",
+  "episode_bar": "2026-12-07",
+  "latest_ticket": "TICKET-2026-12-07.json",
   "pinned_to_episode": true,
   "same_ticket": true,
   "reading": "本面按净额单面自己声明的那张票对账——两件事同一格，红绿才说得上"
  },
  "inputs_digest": {
-  "swap_stack": "e23763bdcb9394dc76016e6c0abb889ce3fcc83990b4678d06d3d1aaf7fb19e9",
-  "swap_units": "40ff27e4fdfb2464b0d68c5522412987fb2dcccdc8a8a7bdf57259acbc030eb5",
-  "ledger": "6205e33b306c7279100bc06b36573572fcf62cc57191a5fc7e2b2b2b817e9c46"
+  "swap_stack": "6b3ffb02dff6bea84afcdd45ef6110bd4a32dcfa48cae371fd30637f200c8b67",
+  "swap_units": "48eb1022b3c35c7532df1fd27610a7921b6b169d1aa2f7e1f15cbb51e5a477ce",
+  "ledger": "e682b66a9cefb50376c60be7db8492d807cc4444e6fb9952f5e0be9667b1c9d4"
  }
 }

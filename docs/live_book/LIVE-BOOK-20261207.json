@@ -585,8 +585,8 @@
   },
   "5 名·beta 覆盖": {
    "full": {
-    "cagr_pct": 15.83,
-    "sharpe": 1.02,
+    "cagr_pct": 15.63,
+    "sharpe": 1.01,
     "maxdd_pct": -15.77
    },
    "is": {
@@ -595,16 +595,16 @@
     "maxdd_pct": -14.18
    },
    "oos": {
-    "cagr_pct": 22.63,
-    "sharpe": 1.43,
+    "cagr_pct": 22.12,
+    "sharpe": 1.41,
     "maxdd_pct": -15.77
    },
-   "priced_bar": "2026-12-04"
+   "priced_bar": "2026-12-07"
   },
   "12 名·8% 波动目标（生产卡片口径）": {
    "full": {
-    "cagr_pct": 9.63,
-    "sharpe": 0.99,
+    "cagr_pct": 9.46,
+    "sharpe": 0.98,
     "maxdd_pct": -11.32
    },
    "is": {
@@ -613,11 +613,11 @@
     "maxdd_pct": -11.32
    },
    "oos": {
-    "cagr_pct": 17.63,
-    "sharpe": 1.66,
+    "cagr_pct": 17.17,
+    "sharpe": 1.62,
     "maxdd_pct": -10.31
    },
-   "priced_bar": "2026-12-04"
+   "priced_bar": "2026-12-07"
   }
  },
  "excess_pp": 9.21,
@@ -648,10 +648,11 @@
  },
  "agreement": {
   "same_decision_bar": true,
-  "same_priced_bar": false,
-  "card_priced_bar": "2026-12-04",
+  "same_priced_bar": true,
+  "card_priced_bar": "2026-12-07",
   "ticket_priced_bar": "2026-12-07",
-  "card_names": 12
+  "card_names": 12,
+  "as_issued_note": "这张单子开出来的时候，卡片还停在 2026-12-04（单子自己在 2026-12-07，当时判同一天=False）；卡片后来重跑了一根 bar，所以上面印的是三张纸现在的定价日。"
  },
  "sources": {
   "ticket": "results\\etf_book_order\\TICKET-2026-12-07.json",
@@ -702,38 +703,38 @@
   }
  },
  "card_days": {
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced_bar 2026-12-07 vs 2026-12-04 / evidence_cutoff 2026-12-07 vs 2026-12-04",
+  "verdict": "AGREE",
+  "detail": "both papers write priced 2026-12-07 and data cut 2026-12-07",
   "rows": [
    {
     "field": "priced_bar",
     "page": "2026-12-07",
-    "card": "2026-12-04",
-    "same": false
+    "card": "2026-12-07",
+    "same": true
    },
    {
     "field": "evidence_cutoff",
     "page": "2026-12-07",
-    "card": "2026-12-04",
-    "same": false
+    "card": "2026-12-07",
+    "same": true
    }
   ],
   "unreadable": [],
-  "agree": false,
+  "agree": true,
   "file": "results/etf_book_production/latest.json",
-  "priced_bar": "2026-12-04",
-  "evidence_cutoff": "2026-12-04",
+  "priced_bar": "2026-12-07",
+  "evidence_cutoff": "2026-12-07",
   "priced_source": "sheet.as_of_bar",
   "days": {
-   "priced_bar": "2026-12-04",
+   "priced_bar": "2026-12-07",
    "priced_source": "sheet.as_of_bar",
-   "evidence_cutoff": "2026-12-04",
+   "evidence_cutoff": "2026-12-07",
    "evidence_cutoff_source": "evidence_cutoff",
    "decision_bar": "2026-11-11",
    "is_grid_decision_bar": false,
    "missing": [],
    "verdict": "SELF_CONSISTENT",
-   "detail": "priced 2026-12-04, data cut 2026-12-04, decided 2026-11-11"
+   "detail": "priced 2026-12-07, data cut 2026-12-07, decided 2026-11-11"
   }
  },
  "today_action": {
@@ -768,29 +769,29 @@
    "path": "results/etf_book_phase_gate.json"
   },
   "phase_admission": {
-   "state": "ADMIT_AT_EVERY_PHASE",
-   "reason": "all 5 phases ADMIT on the three veto readings",
+   "state": "REFUSED_AT_SOME_PHASE",
+   "reason": "1 of 5 phases DENY (2020-01-22) on S1_oos_sharpe",
    "phases": 5,
-   "admit_phases": 5,
-   "deny_phases": 0,
+   "admit_phases": 4,
+   "deny_phases": 1,
    "insufficient_phases": 0,
    "weakest_phase": "2020-01-22",
-   "oos_sharpe_min": 0.707,
-   "oos_sharpe_max": 1.7524,
-   "oos_sharpe_spread": 1.0454,
-   "cagr_min_pct": 7.22,
-   "cagr_max_pct": 11.48,
-   "cagr_spread_pp": 4.26,
+   "oos_sharpe_min": 0.6772,
+   "oos_sharpe_max": 1.7191,
+   "oos_sharpe_spread": 1.0419,
+   "cagr_min_pct": 7.08,
+   "cagr_max_pct": 11.32,
+   "cagr_spread_pp": 4.24,
    "spread_S1_state": "UNADJUDICABLE_PHASE",
-   "spread_S1": 1.0454,
-   "spread_S1_margin": 0.4841,
+   "spread_S1": 1.0419,
+   "spread_S1_margin": 0.4826,
    "spread_A1_state": "UNADJUDICABLE_PHASE",
-   "spread_A1": 4.26,
-   "spread_A1_margin": 2.37,
+   "spread_A1": 4.24,
+   "spread_A1_margin": 2.22,
    "sharpe_line": 0.7,
    "cagr_line": 6.0,
-   "evidence_cutoff": "2026-12-04",
-   "asof": "2026-12-04T17:47:38+08:00",
+   "evidence_cutoff": "2026-12-07",
+   "asof": "2026-12-07T18:51:07+08:00",
    "path": "results/etf_book_phase_admission.json"
   },
   "last_bar": "2026-12-04",
@@ -885,8 +886,8 @@
  },
  "era_capacity": {
   "present": true,
-  "evidence_cutoff": "2026-12-04",
-  "generated": "2026-12-04T17:50:21+08:00",
+  "evidence_cutoff": "2026-12-07",
+  "generated": "2026-12-07T18:52:47+08:00",
   "artifact": "results/etf_book_era_capacity.json"
  },
  "vt_ladder": {
@@ -2057,14 +2058,14 @@
  },
  "priced_faces": {
   "faces": {
-   "card": "2026-12-04",
+   "card": "2026-12-07",
    "ticket": "2026-12-07",
    "page": "2026-12-07"
   },
-  "verdict": "DIFFERENT_DAYS",
-  "detail": "priced on different bars: card 2026-12-04 / ticket 2026-12-07 / page 2026-12-07",
+  "verdict": "SAME_DAY",
+  "detail": "all three papers priced the 2026-12-07 bar",
   "missing": [],
-  "same_day": false
+  "same_day": true
  },
  "cash_handshake": {
   "status": "UNRECORDED",
@@ -7124,25 +7125,25 @@
     "verdict": "NO_GAP",
     "why": "",
     "stats": {
-     "days": 1510,
+     "days": 1511,
      "first_date": "2020-09-09",
-     "last_date": "2026-12-04",
+     "last_date": "2026-12-07",
      "today_gap_pp": 0.1278,
-     "mean_pp": -19.5626,
-     "median_pp": -4.4286,
-     "sd_pp": 42.744,
-     "min_pp": -187.5438,
-     "max_pp": 7.2631,
-     "share_days_positive": 0.198,
-     "today_percentile": 81.32,
+     "mean_pp": -19.5779,
+     "median_pp": -4.4569,
+     "sd_pp": 42.7328,
+     "min_pp": -187.5722,
+     "max_pp": 7.2347,
+     "share_days_positive": 0.1966,
+     "today_percentile": 81.4,
      "today_z": 0.461,
-     "last_year_mean_pp": -1.9223,
+     "last_year_mean_pp": -1.9377,
      "half_split_mean_pp": [
-      -38.4922,
-      -0.633
+      -38.5205,
+      -0.6603
      ],
-     "nav_base_offset_pp": 28.8782,
-     "gap_change_median_pp": 0.1698
+     "nav_base_offset_pp": 28.9066,
+     "gap_change_median_pp": 0.1692
     },
     "repeatable_gain_cny": null,
     "one_off_gain_cny": null,
@@ -7159,7 +7160,7 @@
     "advice": "today's gap is under the 0.5 pp materiality line: nothing to swap",
     "family_basis": "board_label",
     "label": "上证指数ETF",
-    "label_gap_median_pp": 0.1698
+    "label_gap_median_pp": 0.1692
    }
   ],
   "skipped_legs": [
@@ -7167,7 +7168,7 @@
     "leg_symbol": "512040",
     "label": "价值ETF",
     "verdict": "CANNOT_VERIFY",
-    "why": "the board writes the same label, but the gap's median day change is 0.392 pp (> 0.30): these are not the same basket, so no swap is priced"
+    "why": "the board writes the same label, but the gap's median day change is 0.393 pp (> 0.30): these are not the same basket, so no swap is priced"
    },
    {
     "leg_symbol": "159655",
@@ -7214,9 +7215,9 @@
     "label": "上证指数ETF",
     "same_label_tickers": 5,
     "live_alternatives": 4,
-    "gap_median_pp": 0.1698,
+    "gap_median_pp": 0.1692,
     "state": "LABEL_IS_A_BASKET",
-    "why": "the board writes the same label and the gap's median day change is 0.170 pp (<= 0.30): the price history agrees these hold the same basket",
+    "why": "the board writes the same label and the gap's median day change is 0.169 pp (<= 0.30): the price history agrees these hold the same basket",
     "sibling_symbol": "510210",
     "inner_verdict": "NO_GAP"
    },
@@ -7225,9 +7226,9 @@
     "label": "价值ETF",
     "same_label_tickers": 3,
     "live_alternatives": 1,
-    "gap_median_pp": 0.3917,
+    "gap_median_pp": 0.3929,
     "state": "LABEL_NOT_A_BASKET",
-    "why": "the board writes the same label, but the gap's median day change is 0.392 pp (> 0.30): these are not the same basket, so no swap is priced",
+    "why": "the board writes the same label, but the gap's median day change is 0.393 pp (> 0.30): these are not the same basket, so no swap is priced",
     "sibling_symbol": "159263",
     "inner_verdict": "NO_GAP"
    },
@@ -7292,43 +7293,42 @@
  "label_census": {
   "status": "ok",
   "artifact": "results/etf_label_census.json",
-  "session": "2026-12-04",
-  "sentence": "87 of 1170 labels are written on two or more live tickers; the price history calls 69 of those one basket, 7 a family and 10 none at all. 75 groups of true substitutes survive the clique test and 19 carry a premium spread over 0.50 pp (31711 CNY on a 100000 CNY swap)",
+  "session": "2026-12-07",
+  "sentence": "85 of 1170 labels are written on two or more live tickers; the price history calls 69 of those one basket, 8 a family and 8 none at all. 76 groups of true substitutes survive the clique test and 11 carry a premium spread over 0.50 pp (15037 CNY on a 100000 CNY swap)",
   "board": {
    "n_labels": 1170,
-   "n_labels_multi": 87,
-   "n_pairs": 501,
-   "n_pairs_priced": 470,
+   "n_labels_multi": 85,
+   "n_pairs": 463,
+   "n_pairs_priced": 445,
    "n_rows": 1669
   },
   "class_counts": {
-   "MIXED": 7,
-   "NOT_A_BASKET": 10,
-   "ONE_BASKET": 69,
-   "UNPRICED": 1
+   "MIXED": 8,
+   "NOT_A_BASKET": 8,
+   "ONE_BASKET": 69
   },
   "money": {
-   "groups_over_line": 19,
+   "groups_over_line": 11,
    "notional_cny": 100000.0,
-   "total_cost_cny": 31711.4,
+   "total_cost_cny": 15037.0,
    "worst_group": {
     "labels": [
-     "中证1000ETF"
+     "纳指ETF"
     ],
     "members": [
-     "512100",
-     "516300",
-     "560010",
-     "560110"
+     "159941",
+     "513100",
+     "513110",
+     "513870"
     ],
     "money": {
-     "cheapest": "560010",
-     "cheapest_premium_pp": -3.9177,
-     "cost_cny": 4002.9,
-     "dearest": "516300",
-     "dearest_premium_pp": 0.0852,
+     "cheapest": "513110",
+     "cheapest_premium_pp": 10.9902,
+     "cost_cny": 4028.6,
+     "dearest": "513100",
+     "dearest_premium_pp": 15.0188,
      "material": true,
-     "spread_pp": 4.0029
+     "spread_pp": 4.0286
     }
    }
   },
@@ -7338,19 +7338,20 @@
      "A500"
     ],
     "members": [
+     "159215",
      "159339",
      "159360"
     ],
     "money": {
-     "cheapest": "159339",
-     "cheapest_premium_pp": 0.0192,
-     "cost_cny": 123.9,
-     "dearest": "159360",
-     "dearest_premium_pp": 0.1431,
+     "cheapest": "159360",
+     "cheapest_premium_pp": -0.4917,
+     "cost_cny": 320.1,
+     "dearest": "159215",
+     "dearest_premium_pp": -0.1717,
      "material": false,
-     "spread_pp": 0.1239
+     "spread_pp": 0.3201
     },
-    "n": 2,
+    "n": 3,
     "state": "GROUP",
     "why": ""
    },
@@ -7363,13 +7364,13 @@
      "513030"
     ],
     "money": {
-     "cheapest": "513030",
-     "cheapest_premium_pp": 1.7914,
-     "cost_cny": 132.5,
-     "dearest": "159561",
-     "dearest_premium_pp": 1.9239,
+     "cheapest": "159561",
+     "cheapest_premium_pp": -0.4804,
+     "cost_cny": 146.4,
+     "dearest": "513030",
+     "dearest_premium_pp": -0.334,
      "material": false,
-     "spread_pp": 0.1325
+     "spread_pp": 0.1464
     },
     "n": 2,
     "state": "GROUP",
@@ -7384,13 +7385,13 @@
      "561560"
     ],
     "money": {
-     "cheapest": "159611",
-     "cheapest_premium_pp": -0.2643,
-     "cost_cny": 46.8,
-     "dearest": "561560",
-     "dearest_premium_pp": -0.2174,
+     "cheapest": "561560",
+     "cheapest_premium_pp": -0.2239,
+     "cost_cny": 87.9,
+     "dearest": "159611",
+     "dearest_premium_pp": -0.136,
      "material": false,
-     "spread_pp": 0.0468
+     "spread_pp": 0.0879
     },
     "n": 2,
     "state": "GROUP",
@@ -7406,13 +7407,13 @@
      "516780"
     ],
     "money": {
-     "cheapest": "159713",
-     "cheapest_premium_pp": -0.3093,
-     "cost_cny": 601.5,
+     "cheapest": "516150",
+     "cheapest_premium_pp": -0.2222,
+     "cost_cny": 300.3,
      "dearest": "516780",
-     "dearest_premium_pp": 0.2923,
-     "material": true,
-     "spread_pp": 0.6015
+     "dearest_premium_pp": 0.0781,
+     "material": false,
+     "spread_pp": 0.3003
     },
     "n": 3,
     "state": "GROUP",
@@ -7427,13 +7428,13 @@
      "562510"
     ],
     "money": {
-     "cheapest": "159766",
-     "cheapest_premium_pp": -0.0387,
-     "cost_cny": 76.8,
-     "dearest": "562510",
-     "dearest_premium_pp": 0.038,
+     "cheapest": "562510",
+     "cheapest_premium_pp": 0.0373,
+     "cost_cny": 152.5,
+     "dearest": "159766",
+     "dearest_premium_pp": 0.1898,
      "material": false,
-     "spread_pp": 0.0768
+     "spread_pp": 0.1525
     },
     "n": 2,
     "state": "GROUP",
@@ -7449,12 +7450,12 @@
     ],
     "money": {
      "cheapest": "512980",
-     "cheapest_premium_pp": -0.2172,
-     "cost_cny": 188.1,
+     "cheapest_premium_pp": -0.0136,
+     "cost_cny": 217.9,
      "dearest": "159805",
-     "dearest_premium_pp": -0.0291,
+     "dearest_premium_pp": 0.2043,
      "material": false,
-     "spread_pp": 0.1881
+     "spread_pp": 0.2179
     },
     "n": 2,
     "state": "GROUP",
@@ -7469,13 +7470,13 @@
      "516810"
     ],
     "money": {
-     "cheapest": "159825",
-     "cheapest_premium_pp": -0.1571,
-     "cost_cny": 18.8,
-     "dearest": "516810",
-     "dearest_premium_pp": -0.1383,
+     "cheapest": "516810",
+     "cheapest_premium_pp": -0.232,
+     "cost_cny": 274.3,
+     "dearest": "159825",
+     "dearest_premium_pp": 0.0423,
      "material": false,
-     "spread_pp": 0.0188
+     "spread_pp": 0.2743
     },
     "n": 2,
     "state": "GROUP",
@@ -7491,12 +7492,12 @@
     ],
     "money": {
      "cheapest": "159828",
-     "cheapest_premium_pp": -0.1952,
-     "cost_cny": 12.6,
+     "cheapest_premium_pp": -0.0241,
+     "cost_cny": 84.2,
      "dearest": "512170",
-     "dearest_premium_pp": -0.1826,
+     "dearest_premium_pp": 0.0601,
      "material": false,
-     "spread_pp": 0.0126
+     "spread_pp": 0.0842
     },
     "n": 2,
     "state": "GROUP",
@@ -7512,13 +7513,13 @@
      "518680"
     ],
     "money": {
-     "cheapest": "159834",
-     "cheapest_premium_pp": 2.5201,
-     "cost_cny": 48.7,
-     "dearest": "518680",
-     "dearest_premium_pp": 2.5688,
+     "cheapest": "518600",
+     "cheapest_premium_pp": 3.3857,
+     "cost_cny": 66.5,
+     "dearest": "159834",
+     "dearest_premium_pp": 3.4523,
      "material": false,
-     "spread_pp": 0.0487
+     "spread_pp": 0.0665
     },
     "n": 3,
     "state": "GROUP",
@@ -7535,19 +7536,18 @@
      "512900",
      "515010",
      "515850",
-     "560090",
-     "560400"
+     "560090"
     ],
     "money": {
-     "cheapest": "159841",
-     "cheapest_premium_pp": -1.7243,
-     "cost_cny": 1690.1,
-     "dearest": "560400",
-     "dearest_premium_pp": -0.0343,
-     "material": true,
-     "spread_pp": 1.6901
+     "cheapest": "515010",
+     "cheapest_premium_pp": -0.1712,
+     "cost_cny": 315.6,
+     "dearest": "512570",
+     "dearest_premium_pp": 0.1444,
+     "material": false,
+     "spread_pp": 0.3156
     },
-    "n": 8,
+    "n": 7,
     "state": "GROUP",
     "why": ""
    },
@@ -7560,15 +7560,37 @@
      "512000"
     ],
     "money": {
-     "cheapest": "159842",
-     "cheapest_premium_pp": -0.0326,
-     "cost_cny": 32.6,
-     "dearest": "512000",
-     "dearest_premium_pp": 0.0,
+     "cheapest": "512000",
+     "cheapest_premium_pp": -0.3257,
+     "cost_cny": 162.4,
+     "dearest": "159842",
+     "dearest_premium_pp": -0.1633,
      "material": false,
-     "spread_pp": 0.0326
+     "spread_pp": 0.1624
     },
     "n": 2,
+    "state": "GROUP",
+    "why": ""
+   },
+   {
+    "labels": [
+     "软件ETF"
+    ],
+    "members": [
+     "159852",
+     "515230",
+     "562930"
+    ],
+    "money": {
+     "cheapest": "159852",
+     "cheapest_premium_pp": -0.2854,
+     "cost_cny": 42.8,
+     "dearest": "562930",
+     "dearest_premium_pp": -0.2426,
+     "material": false,
+     "spread_pp": 0.0428
+    },
+    "n": 3,
     "state": "GROUP",
     "why": ""
    },
@@ -7581,13 +7603,13 @@
      "516620"
     ],
     "money": {
-     "cheapest": "159855",
-     "cheapest_premium_pp": -0.0132,
-     "cost_cny": 107.2,
-     "dearest": "516620",
-     "dearest_premium_pp": 0.094,
-     "material": false,
-     "spread_pp": 0.1072
+     "cheapest": "516620",
+     "cheapest_premium_pp": -1.8664,
+     "cost_cny": 1785.4,
+     "dearest": "159855",
+     "dearest_premium_pp": -0.081,
+     "material": true,
+     "spread_pp": 1.7854
     },
     "n": 2,
     "state": "GROUP",
@@ -7604,12 +7626,12 @@
     ],
     "money": {
      "cheapest": "159857",
-     "cheapest_premium_pp": -0.2165,
-     "cost_cny": 152.1,
+     "cheapest_premium_pp": -0.2735,
+     "cost_cny": 110.6,
      "dearest": "515370",
-     "dearest_premium_pp": -0.0645,
+     "dearest_premium_pp": -0.1629,
      "material": false,
-     "spread_pp": 0.1521
+     "spread_pp": 0.1106
     },
     "n": 3,
     "state": "GROUP",
@@ -7625,12 +7647,12 @@
     ],
     "money": {
      "cheapest": "159866",
-     "cheapest_premium_pp": -0.2198,
-     "cost_cny": 625.8,
+     "cheapest_premium_pp": 1.6266,
+     "cost_cny": 861.2,
      "dearest": "513520",
-     "dearest_premium_pp": 0.406,
+     "dearest_premium_pp": 2.4878,
      "material": true,
-     "spread_pp": 0.6258
+     "spread_pp": 0.8612
     },
     "n": 2,
     "state": "GROUP",
@@ -7645,13 +7667,13 @@
      "516010"
     ],
     "money": {
-     "cheapest": "516010",
-     "cheapest_premium_pp": -0.2936,
-     "cost_cny": 58.2,
-     "dearest": "159869",
-     "dearest_premium_pp": -0.2354,
+     "cheapest": "159869",
+     "cheapest_premium_pp": -0.1459,
+     "cost_cny": 179.8,
+     "dearest": "516010",
+     "dearest_premium_pp": 0.0339,
      "material": false,
-     "spread_pp": 0.0582
+     "spread_pp": 0.1798
     },
     "n": 2,
     "state": "GROUP",
@@ -7668,12 +7690,12 @@
     ],
     "money": {
      "cheapest": "159870",
-     "cheapest_premium_pp": -0.1904,
-     "cost_cny": 103.4,
-     "dearest": "516120",
-     "dearest_premium_pp": -0.087,
+     "cheapest_premium_pp": -0.205,
+     "cost_cny": 322.9,
+     "dearest": "516020",
+     "dearest_premium_pp": 0.118,
      "material": false,
-     "spread_pp": 0.1034
+     "spread_pp": 0.3229
     },
     "n": 3,
     "state": "GROUP",
@@ -7693,13 +7715,13 @@
      "516310"
     ],
     "money": {
-     "cheapest": "512700",
-     "cheapest_premium_pp": -0.0443,
-     "cost_cny": 205.1,
-     "dearest": "159887",
-     "dearest_premium_pp": 0.1608,
+     "cheapest": "515290",
+     "cheapest_premium_pp": -0.2327,
+     "cost_cny": 144.6,
+     "dearest": "512800",
+     "dearest_premium_pp": -0.0881,
      "material": false,
-     "spread_pp": 0.2051
+     "spread_pp": 0.1446
     },
     "n": 7,
     "state": "GROUP",
@@ -7715,12 +7737,12 @@
     ],
     "money": {
      "cheapest": "513660",
-     "cheapest_premium_pp": -1.8492,
-     "cost_cny": 816.3,
+     "cheapest_premium_pp": -1.0865,
+     "cost_cny": 1040.8,
      "dearest": "159920",
-     "dearest_premium_pp": -1.033,
+     "dearest_premium_pp": -0.0458,
      "material": true,
-     "spread_pp": 0.8163
+     "spread_pp": 1.0408
     },
     "n": 2,
     "state": "GROUP",
@@ -7738,13 +7760,13 @@
      "518880"
     ],
     "money": {
-     "cheapest": "159934",
-     "cheapest_premium_pp": 3.0607,
-     "cost_cny": 50.2,
-     "dearest": "518800",
-     "dearest_premium_pp": 3.1109,
+     "cheapest": "518800",
+     "cheapest_premium_pp": 3.411,
+     "cost_cny": 34.0,
+     "dearest": "518880",
+     "dearest_premium_pp": 3.445,
      "material": false,
-     "spread_pp": 0.0502
+     "spread_pp": 0.034
     },
     "n": 5,
     "state": "GROUP",
@@ -7762,12 +7784,12 @@
     ],
     "money": {
      "cheapest": "513110",
-     "cheapest_premium_pp": 13.6309,
-     "cost_cny": 3548.4,
+     "cheapest_premium_pp": 10.9902,
+     "cost_cny": 4028.6,
      "dearest": "513100",
-     "dearest_premium_pp": 17.1794,
+     "dearest_premium_pp": 15.0188,
      "material": true,
-     "spread_pp": 3.5484
+     "spread_pp": 4.0286
     },
     "n": 4,
     "state": "GROUP",
@@ -7786,12 +7808,12 @@
     ],
     "money": {
      "cheapest": "512760",
-     "cheapest_premium_pp": -0.1133,
-     "cost_cny": 299.4,
+     "cheapest_premium_pp": -0.3025,
+     "cost_cny": 421.0,
      "dearest": "516920",
-     "dearest_premium_pp": 0.1862,
+     "dearest_premium_pp": 0.1185,
      "material": false,
-     "spread_pp": 0.2994
+     "spread_pp": 0.421
     },
     "n": 5,
     "state": "GROUP",
@@ -7806,13 +7828,13 @@
      "515260"
     ],
     "money": {
-     "cheapest": "159997",
-     "cheapest_premium_pp": -0.4267,
-     "cost_cny": 395.2,
-     "dearest": "515260",
-     "dearest_premium_pp": -0.0314,
+     "cheapest": "515260",
+     "cheapest_premium_pp": -0.6633,
+     "cost_cny": 327.2,
+     "dearest": "159997",
+     "dearest_premium_pp": -0.3361,
      "material": false,
-     "spread_pp": 0.3952
+     "spread_pp": 0.3272
     },
     "n": 2,
     "state": "GROUP",
@@ -7828,12 +7850,12 @@
     ],
     "money": {
      "cheapest": "510050",
-     "cheapest_premium_pp": -0.0069,
-     "cost_cny": 17.3,
+     "cheapest_premium_pp": -0.2421,
+     "cost_cny": 145.6,
      "dearest": "510100",
-     "dearest_premium_pp": 0.0103,
+     "dearest_premium_pp": -0.0966,
      "material": false,
-     "spread_pp": 0.0173
+     "spread_pp": 0.1456
     },
     "n": 2,
     "state": "GROUP",
@@ -7852,12 +7874,12 @@
     ],
     "money": {
      "cheapest": "510210",
-     "cheapest_premium_pp": -0.1374,
-     "cost_cny": 75.6,
-     "dearest": "510980",
-     "dearest_premium_pp": -0.0617,
+     "cheapest_premium_pp": -0.3188,
+     "cost_cny": 263.2,
+     "dearest": "510910",
+     "dearest_premium_pp": -0.0556,
      "material": false,
-     "spread_pp": 0.0756
+     "spread_pp": 0.2632
     },
     "n": 5,
     "state": "GROUP",
@@ -7872,20 +7894,18 @@
      "510310",
      "510330",
      "510360",
-     "515310",
-     "515330",
      "515390"
     ],
     "money": {
-     "cheapest": "515390",
-     "cheapest_premium_pp": -0.0924,
-     "cost_cny": 248.6,
-     "dearest": "510310",
-     "dearest_premium_pp": 0.1563,
+     "cheapest": "510330",
+     "cheapest_premium_pp": -0.2261,
+     "cost_cny": 158.8,
+     "dearest": "515390",
+     "dearest_premium_pp": -0.0674,
      "material": false,
-     "spread_pp": 0.2486
+     "spread_pp": 0.1588
     },
-    "n": 7,
+    "n": 5,
     "state": "GROUP",
     "why": ""
    },
@@ -7897,18 +7917,19 @@
      "510500",
      "510510",
      "510580",
+     "510590",
      "512500"
     ],
     "money": {
-     "cheapest": "510500",
-     "cheapest_premium_pp": -2.8167,
-     "cost_cny": 2673.7,
-     "dearest": "510510",
-     "dearest_premium_pp": -0.1431,
-     "material": true,
-     "spread_pp": 2.6737
+     "cheapest": "510590",
+     "cheapest_premium_pp": -0.1307,
+     "cost_cny": 323.8,
+     "dearest": "510580",
+     "dearest_premium_pp": 0.1931,
+     "material": false,
+     "spread_pp": 0.3238
     },
-    "n": 4,
+    "n": 5,
     "state": "GROUP",
     "why": ""
    },
@@ -7921,13 +7942,13 @@
      "515180"
     ],
     "money": {
-     "cheapest": "515180",
-     "cheapest_premium_pp": -0.104,
-     "cost_cny": 6.2,
-     "dearest": "510880",
-     "dearest_premium_pp": -0.0977,
-     "material": false,
-     "spread_pp": 0.0062
+     "cheapest": "510880",
+     "cheapest_premium_pp": -0.0791,
+     "cost_cny": 1244.4,
+     "dearest": "515180",
+     "dearest_premium_pp": 1.1653,
+     "material": true,
+     "spread_pp": 1.2444
     },
     "n": 2,
     "state": "GROUP",
@@ -7960,36 +7981,15 @@
      "563880"
     ],
     "money": {
-     "cheapest": "512050",
-     "cheapest_premium_pp": -0.1458,
-     "cost_cny": 322.4,
-     "dearest": "563220",
-     "dearest_premium_pp": 0.1766,
-     "material": false,
-     "spread_pp": 0.3224
+     "cheapest": "563220",
+     "cheapest_premium_pp": -0.7619,
+     "cost_cny": 840.0,
+     "dearest": "512050",
+     "dearest_premium_pp": 0.0781,
+     "material": true,
+     "spread_pp": 0.84
     },
     "n": 7,
-    "state": "GROUP",
-    "why": ""
-   },
-   {
-    "labels": [
-     "证券保险ETF"
-    ],
-    "members": [
-     "512070",
-     "515630"
-    ],
-    "money": {
-     "cheapest": "512070",
-     "cheapest_premium_pp": -0.0534,
-     "cost_cny": 190.6,
-     "dearest": "515630",
-     "dearest_premium_pp": 0.1372,
-     "material": false,
-     "spread_pp": 0.1906
-    },
-    "n": 2,
     "state": "GROUP",
     "why": ""
    },
@@ -7999,20 +7999,19 @@
     ],
     "members": [
      "512100",
-     "516300",
      "560010",
      "560110"
     ],
     "money": {
      "cheapest": "560010",
-     "cheapest_premium_pp": -3.9177,
-     "cost_cny": 4002.9,
-     "dearest": "516300",
-     "dearest_premium_pp": 0.0852,
-     "material": true,
-     "spread_pp": 4.0029
+     "cheapest_premium_pp": -0.1724,
+     "cost_cny": 139.3,
+     "dearest": "560110",
+     "dearest_premium_pp": -0.0331,
+     "material": false,
+     "spread_pp": 0.1393
     },
-    "n": 4,
+    "n": 3,
     "state": "GROUP",
     "why": ""
    },
@@ -8026,12 +8025,12 @@
     ],
     "money": {
      "cheapest": "512200",
-     "cheapest_premium_pp": -0.0669,
-     "cost_cny": 583.4,
+     "cheapest_premium_pp": -0.038,
+     "cost_cny": 274.8,
      "dearest": "515060",
-     "dearest_premium_pp": 0.5165,
-     "material": true,
-     "spread_pp": 0.5834
+     "dearest_premium_pp": 0.2368,
+     "material": false,
+     "spread_pp": 0.2748
     },
     "n": 2,
     "state": "GROUP",
@@ -8047,12 +8046,12 @@
     ],
     "money": {
      "cheapest": "512400",
-     "cheapest_premium_pp": -0.0932,
-     "cost_cny": 55.4,
+     "cheapest_premium_pp": -0.209,
+     "cost_cny": 13.3,
      "dearest": "516650",
-     "dearest_premium_pp": -0.0378,
+     "dearest_premium_pp": -0.1957,
      "material": false,
-     "spread_pp": 0.0554
+     "spread_pp": 0.0133
     },
     "n": 2,
     "state": "GROUP",
@@ -8069,13 +8068,13 @@
      "512810"
     ],
     "money": {
-     "cheapest": "512680",
-     "cheapest_premium_pp": -0.0905,
-     "cost_cny": 106.8,
+     "cheapest": "512810",
+     "cheapest_premium_pp": -0.238,
+     "cost_cny": 204.3,
      "dearest": "512560",
-     "dearest_premium_pp": 0.0163,
+     "dearest_premium_pp": -0.0337,
      "material": false,
-     "spread_pp": 0.1068
+     "spread_pp": 0.2043
     },
     "n": 4,
     "state": "GROUP",
@@ -8093,12 +8092,12 @@
     ],
     "money": {
      "cheapest": "563790",
-     "cheapest_premium_pp": -0.1352,
-     "cost_cny": 442.2,
+     "cheapest_premium_pp": -0.2043,
+     "cost_cny": 251.9,
      "dearest": "563230",
-     "dearest_premium_pp": 0.3071,
+     "dearest_premium_pp": 0.0476,
      "material": false,
-     "spread_pp": 0.4422
+     "spread_pp": 0.2519
     },
     "n": 4,
     "state": "GROUP",
@@ -8113,13 +8112,13 @@
      "563020"
     ],
     "money": {
-     "cheapest": "563020",
-     "cheapest_premium_pp": -0.0983,
-     "cost_cny": 122.4,
-     "dearest": "512890",
-     "dearest_premium_pp": 0.0241,
+     "cheapest": "512890",
+     "cheapest_premium_pp": -0.104,
+     "cost_cny": 128.4,
+     "dearest": "563020",
+     "dearest_premium_pp": 0.0245,
      "material": false,
-     "spread_pp": 0.1224
+     "spread_pp": 0.1284
     },
     "n": 2,
     "state": "GROUP",
@@ -8135,12 +8134,12 @@
     ],
     "money": {
      "cheapest": "513000",
-     "cheapest_premium_pp": 0.3278,
-     "cost_cny": 170.7,
+     "cheapest_premium_pp": 1.9951,
+     "cost_cny": 225.9,
      "dearest": "513880",
-     "dearest_premium_pp": 0.4985,
+     "dearest_premium_pp": 2.221,
      "material": false,
-     "spread_pp": 0.1707
+     "spread_pp": 0.2259
     },
     "n": 2,
     "state": "GROUP",
@@ -8161,13 +8160,13 @@
      "520920"
     ],
     "money": {
-     "cheapest": "513380",
-     "cheapest_premium_pp": -0.4362,
-     "cost_cny": 661.0,
-     "dearest": "513010",
-     "dearest_premium_pp": 0.2247,
+     "cheapest": "513130",
+     "cheapest_premium_pp": -0.7336,
+     "cost_cny": 1540.9,
+     "dearest": "520920",
+     "dearest_premium_pp": 0.8072,
      "material": true,
-     "spread_pp": 0.661
+     "spread_pp": 1.5409
     },
     "n": 8,
     "state": "GROUP",
@@ -8184,12 +8183,12 @@
     ],
     "money": {
      "cheapest": "513040",
-     "cheapest_premium_pp": -3.1246,
-     "cost_cny": 2695.2,
+     "cheapest_premium_pp": -0.9428,
+     "cost_cny": 63.5,
      "dearest": "520910",
-     "dearest_premium_pp": -0.4294,
-     "material": true,
-     "spread_pp": 2.6952
+     "dearest_premium_pp": -0.8793,
+     "material": false,
+     "spread_pp": 0.0635
     },
     "n": 3,
     "state": "GROUP",
@@ -8204,13 +8203,34 @@
      "513230"
     ],
     "money": {
-     "cheapest": "513230",
-     "cheapest_premium_pp": -1.0108,
-     "cost_cny": 406.2,
-     "dearest": "513070",
-     "dearest_premium_pp": -0.6046,
+     "cheapest": "513070",
+     "cheapest_premium_pp": -0.6094,
+     "cost_cny": 177.5,
+     "dearest": "513230",
+     "dearest_premium_pp": -0.4319,
      "material": false,
-     "spread_pp": 0.4062
+     "spread_pp": 0.1775
+    },
+    "n": 2,
+    "state": "GROUP",
+    "why": ""
+   },
+   {
+    "labels": [
+     "港股通科技ETF"
+    ],
+    "members": [
+     "513150",
+     "520860"
+    ],
+    "money": {
+     "cheapest": "520860",
+     "cheapest_premium_pp": -1.0771,
+     "cost_cny": 37.5,
+     "dearest": "513150",
+     "dearest_premium_pp": -1.0396,
+     "material": false,
+     "spread_pp": 0.0375
     },
     "n": 2,
     "state": "GROUP",
@@ -8225,13 +8245,13 @@
      "513700"
     ],
     "money": {
-     "cheapest": "513700",
-     "cheapest_premium_pp": -1.3277,
-     "cost_cny": 11.2,
-     "dearest": "513200",
-     "dearest_premium_pp": -1.3164,
+     "cheapest": "513200",
+     "cheapest_premium_pp": -0.3319,
+     "cost_cny": 216.9,
+     "dearest": "513700",
+     "dearest_premium_pp": -0.115,
      "material": false,
-     "spread_pp": 0.0112
+     "spread_pp": 0.2169
     },
     "n": 2,
     "state": "GROUP",
@@ -8249,12 +8269,12 @@
     ],
     "money": {
      "cheapest": "520710",
-     "cheapest_premium_pp": -1.1295,
-     "cost_cny": 475.4,
+     "cheapest_premium_pp": -1.1494,
+     "cost_cny": 353.1,
      "dearest": "513240",
-     "dearest_premium_pp": -0.6541,
+     "dearest_premium_pp": -0.7963,
      "material": false,
-     "spread_pp": 0.4754
+     "spread_pp": 0.3531
     },
     "n": 4,
     "state": "GROUP",
@@ -8270,12 +8290,12 @@
     ],
     "money": {
      "cheapest": "513280",
-     "cheapest_premium_pp": -1.4931,
-     "cost_cny": 704.3,
+     "cheapest_premium_pp": -0.4891,
+     "cost_cny": 428.3,
      "dearest": "513930",
-     "dearest_premium_pp": -0.7888,
-     "material": true,
-     "spread_pp": 0.7043
+     "dearest_premium_pp": -0.0608,
+     "material": false,
+     "spread_pp": 0.4283
     },
     "n": 2,
     "state": "GROUP",
@@ -8291,12 +8311,12 @@
     ],
     "money": {
      "cheapest": "513650",
-     "cheapest_premium_pp": 7.2328,
-     "cost_cny": 1898.5,
+     "cheapest_premium_pp": 6.5225,
+     "cost_cny": 1736.8,
      "dearest": "513500",
-     "dearest_premium_pp": 9.1312,
+     "dearest_premium_pp": 8.2593,
      "material": true,
-     "spread_pp": 1.8985
+     "spread_pp": 1.7368
     },
     "n": 2,
     "state": "GROUP",
@@ -8312,12 +8332,12 @@
     ],
     "money": {
      "cheapest": "513820",
-     "cheapest_premium_pp": -0.7068,
-     "cost_cny": 191.4,
+     "cheapest_premium_pp": -0.4988,
+     "cost_cny": 390.4,
      "dearest": "513530",
-     "dearest_premium_pp": -0.5154,
+     "dearest_premium_pp": -0.1084,
      "material": false,
-     "spread_pp": 0.1914
+     "spread_pp": 0.3904
     },
     "n": 2,
     "state": "GROUP",
@@ -8333,12 +8353,12 @@
     ],
     "money": {
      "cheapest": "513920",
-     "cheapest_premium_pp": -1.0396,
-     "cost_cny": 181.5,
+     "cheapest_premium_pp": -0.9562,
+     "cost_cny": 398.3,
      "dearest": "513910",
-     "dearest_premium_pp": -0.8581,
+     "dearest_premium_pp": -0.5579,
      "material": false,
-     "spread_pp": 0.1815
+     "spread_pp": 0.3983
     },
     "n": 2,
     "state": "GROUP",
@@ -8354,12 +8374,12 @@
     ],
     "money": {
      "cheapest": "515700",
-     "cheapest_premium_pp": 0.0187,
-     "cost_cny": 81.4,
+     "cheapest_premium_pp": 0.0439,
+     "cost_cny": 225.2,
      "dearest": "515030",
-     "dearest_premium_pp": 0.1001,
+     "dearest_premium_pp": 0.2692,
      "material": false,
-     "spread_pp": 0.0814
+     "spread_pp": 0.2252
     },
     "n": 2,
     "state": "GROUP",
@@ -8375,12 +8395,12 @@
     ],
     "money": {
      "cheapest": "516080",
-     "cheapest_premium_pp": -0.1907,
-     "cost_cny": 54.8,
+     "cheapest_premium_pp": -0.2375,
+     "cost_cny": 220.6,
      "dearest": "515120",
-     "dearest_premium_pp": -0.1359,
+     "dearest_premium_pp": -0.0169,
      "material": false,
-     "spread_pp": 0.0548
+     "spread_pp": 0.2206
     },
     "n": 2,
     "state": "GROUP",
@@ -8396,12 +8416,12 @@
     ],
     "money": {
      "cheapest": "515710",
-     "cheapest_premium_pp": -0.2438,
-     "cost_cny": 344.1,
+     "cheapest_premium_pp": -0.3076,
+     "cost_cny": 326.9,
      "dearest": "515170",
-     "dearest_premium_pp": 0.1003,
+     "dearest_premium_pp": 0.0193,
      "material": false,
-     "spread_pp": 0.3441
+     "spread_pp": 0.3269
     },
     "n": 2,
     "state": "GROUP",
@@ -8416,37 +8436,15 @@
      "516000"
     ],
     "money": {
-     "cheapest": "516000",
-     "cheapest_premium_pp": -0.084,
-     "cost_cny": 4.7,
-     "dearest": "515400",
-     "dearest_premium_pp": -0.0793,
+     "cheapest": "515400",
+     "cheapest_premium_pp": -0.0664,
+     "cost_cny": 42.3,
+     "dearest": "516000",
+     "dearest_premium_pp": -0.0241,
      "material": false,
-     "spread_pp": 0.0047
+     "spread_pp": 0.0423
     },
     "n": 2,
-    "state": "GROUP",
-    "why": ""
-   },
-   {
-    "labels": [
-     "金融科技ETF"
-    ],
-    "members": [
-     "515720",
-     "516100",
-     "516860"
-    ],
-    "money": {
-     "cheapest": "515720",
-     "cheapest_premium_pp": -0.2613,
-     "cost_cny": 333.4,
-     "dearest": "516100",
-     "dearest_premium_pp": 0.0721,
-     "material": false,
-     "spread_pp": 0.3334
-    },
-    "n": 3,
     "state": "GROUP",
     "why": ""
    },
@@ -8460,12 +8458,12 @@
     ],
     "money": {
      "cheapest": "560280",
-     "cheapest_premium_pp": 0.2099,
-     "cost_cny": 178.3,
+     "cheapest_premium_pp": -0.1858,
+     "cost_cny": 47.7,
      "dearest": "515970",
-     "dearest_premium_pp": 0.3882,
+     "dearest_premium_pp": -0.1381,
      "material": false,
-     "spread_pp": 0.1783
+     "spread_pp": 0.0477
     },
     "n": 2,
     "state": "GROUP",
@@ -8477,16 +8475,38 @@
     ],
     "members": [
      "516090",
-     "516160"
+     "516160",
+     "516270"
     ],
     "money": {
      "cheapest": "516160",
-     "cheapest_premium_pp": -0.1206,
-     "cost_cny": 203.1,
+     "cheapest_premium_pp": -0.2487,
+     "cost_cny": 304.1,
      "dearest": "516090",
-     "dearest_premium_pp": 0.0825,
+     "dearest_premium_pp": 0.0554,
      "material": false,
-     "spread_pp": 0.2031
+     "spread_pp": 0.3041
+    },
+    "n": 3,
+    "state": "GROUP",
+    "why": ""
+   },
+   {
+    "labels": [
+     "金融科技ETF"
+    ],
+    "members": [
+     "516100",
+     "516860"
+    ],
+    "money": {
+     "cheapest": "516860",
+     "cheapest_premium_pp": -0.0303,
+     "cost_cny": 175.7,
+     "dearest": "516100",
+     "dearest_premium_pp": 0.1454,
+     "material": false,
+     "spread_pp": 0.1757
     },
     "n": 2,
     "state": "GROUP",
@@ -8501,13 +8521,13 @@
      "516630"
     ],
     "money": {
-     "cheapest": "516510",
-     "cheapest_premium_pp": -0.0697,
-     "cost_cny": 283.4,
-     "dearest": "516630",
-     "dearest_premium_pp": 0.2137,
+     "cheapest": "516630",
+     "cheapest_premium_pp": -1.3031,
+     "cost_cny": 117.6,
+     "dearest": "516510",
+     "dearest_premium_pp": -1.1855,
      "material": false,
-     "spread_pp": 0.2834
+     "spread_pp": 0.1176
     },
     "n": 2,
     "state": "GROUP",
@@ -8522,34 +8542,13 @@
      "561380"
     ],
     "money": {
-     "cheapest": "560390",
-     "cheapest_premium_pp": -0.2157,
-     "cost_cny": 96.4,
-     "dearest": "561380",
-     "dearest_premium_pp": -0.1193,
+     "cheapest": "561380",
+     "cheapest_premium_pp": 0.2616,
+     "cost_cny": 47.3,
+     "dearest": "560390",
+     "dearest_premium_pp": 0.3089,
      "material": false,
-     "spread_pp": 0.0964
-    },
-    "n": 2,
-    "state": "GROUP",
-    "why": ""
-   },
-   {
-    "labels": [
-     "机器人ETF"
-    ],
-    "members": [
-     "560770",
-     "562500"
-    ],
-    "money": {
-     "cheapest": "562500",
-     "cheapest_premium_pp": -3.0766,
-     "cost_cny": 2909.8,
-     "dearest": "560770",
-     "dearest_premium_pp": -0.1668,
-     "material": true,
-     "spread_pp": 2.9098
+     "spread_pp": 0.0473
     },
     "n": 2,
     "state": "GROUP",
@@ -8565,12 +8564,12 @@
     ],
     "money": {
      "cheapest": "560780",
-     "cheapest_premium_pp": 0.1065,
-     "cost_cny": 4.6,
+     "cheapest_premium_pp": -0.2301,
+     "cost_cny": 2.7,
      "dearest": "562590",
-     "dearest_premium_pp": 0.1111,
+     "dearest_premium_pp": -0.2273,
      "material": false,
-     "spread_pp": 0.0046
+     "spread_pp": 0.0027
     },
     "n": 2,
     "state": "GROUP",
@@ -8585,13 +8584,13 @@
      "562950"
     ],
     "money": {
-     "cheapest": "561100",
-     "cheapest_premium_pp": -0.1315,
-     "cost_cny": 446.6,
-     "dearest": "562950",
-     "dearest_premium_pp": 0.3151,
+     "cheapest": "562950",
+     "cheapest_premium_pp": -0.397,
+     "cost_cny": 22.3,
+     "dearest": "561100",
+     "dearest_premium_pp": -0.3747,
      "material": false,
-     "spread_pp": 0.4466
+     "spread_pp": 0.0223
     },
     "n": 2,
     "state": "GROUP",
@@ -8607,12 +8606,33 @@
     ],
     "money": {
      "cheapest": "561160",
-     "cheapest_premium_pp": -0.1337,
-     "cost_cny": 326.3,
+     "cheapest_premium_pp": -0.1159,
+     "cost_cny": 154.9,
      "dearest": "561910",
-     "dearest_premium_pp": 0.1927,
+     "dearest_premium_pp": 0.039,
      "material": false,
-     "spread_pp": 0.3263
+     "spread_pp": 0.1549
+    },
+    "n": 2,
+    "state": "GROUP",
+    "why": ""
+   },
+   {
+    "labels": [
+     "沪深300增强ETF"
+    ],
+    "members": [
+     "561300",
+     "561990"
+    ],
+    "money": {
+     "cheapest": "561990",
+     "cheapest_premium_pp": 0.087,
+     "cost_cny": 269.1,
+     "dearest": "561300",
+     "dearest_premium_pp": 0.3562,
+     "material": false,
+     "spread_pp": 0.2691
     },
     "n": 2,
     "state": "GROUP",
@@ -8628,12 +8648,12 @@
     ],
     "money": {
      "cheapest": "562660",
-     "cheapest_premium_pp": -0.3289,
-     "cost_cny": 87.9,
+     "cheapest_premium_pp": -0.2652,
+     "cost_cny": 89.4,
      "dearest": "563300",
-     "dearest_premium_pp": -0.241,
+     "dearest_premium_pp": -0.1757,
      "material": false,
-     "spread_pp": 0.0879
+     "spread_pp": 0.0894
     },
     "n": 2,
     "state": "GROUP",
@@ -8657,13 +8677,13 @@
      "589150"
     ],
     "money": {
-     "cheapest": "588050",
-     "cheapest_premium_pp": -0.1217,
-     "cost_cny": 567.7,
-     "dearest": "589150",
-     "dearest_premium_pp": 0.446,
-     "material": true,
-     "spread_pp": 0.5677
+     "cheapest": "588150",
+     "cheapest_premium_pp": -0.4854,
+     "cost_cny": 419.7,
+     "dearest": "588090",
+     "dearest_premium_pp": -0.0657,
+     "material": false,
+     "spread_pp": 0.4197
     },
     "n": 11,
     "state": "GROUP",
@@ -8680,12 +8700,12 @@
     ],
     "money": {
      "cheapest": "588160",
-     "cheapest_premium_pp": 0.1333,
-     "cost_cny": 28.2,
-     "dearest": "588010",
-     "dearest_premium_pp": 0.1616,
+     "cheapest_premium_pp": -0.3048,
+     "cost_cny": 289.0,
+     "dearest": "589180",
+     "dearest_premium_pp": -0.0158,
      "material": false,
-     "spread_pp": 0.0282
+     "spread_pp": 0.289
     },
     "n": 3,
     "state": "GROUP",
@@ -8697,19 +8717,18 @@
     ],
     "members": [
      "588020",
-     "588110",
-     "589700"
+     "588110"
     ],
     "money": {
-     "cheapest": "588020",
-     "cheapest_premium_pp": 0.1223,
-     "cost_cny": 719.8,
-     "dearest": "589700",
-     "dearest_premium_pp": 0.8421,
-     "material": true,
-     "spread_pp": 0.7198
+     "cheapest": "588110",
+     "cheapest_premium_pp": -0.0744,
+     "cost_cny": 19.8,
+     "dearest": "588020",
+     "dearest_premium_pp": -0.0546,
+     "material": false,
+     "spread_pp": 0.0198
     },
-    "n": 3,
+    "n": 2,
     "state": "GROUP",
     "why": ""
    },
@@ -8726,13 +8745,13 @@
      "588800"
     ],
     "money": {
-     "cheapest": "588800",
-     "cheapest_premium_pp": -0.2268,
-     "cost_cny": 448.5,
+     "cheapest": "588220",
+     "cheapest_premium_pp": -0.45,
+     "cost_cny": 618.3,
      "dearest": "588120",
-     "dearest_premium_pp": 0.2217,
-     "material": false,
-     "spread_pp": 0.4485
+     "dearest_premium_pp": 0.1682,
+     "material": true,
+     "spread_pp": 0.6183
     },
     "n": 6,
     "state": "GROUP",
@@ -8748,12 +8767,12 @@
     ],
     "money": {
      "cheapest": "588700",
-     "cheapest_premium_pp": 0.0,
-     "cost_cny": 68.6,
+     "cheapest_premium_pp": -0.839,
+     "cost_cny": 827.4,
      "dearest": "588130",
-     "dearest_premium_pp": 0.0686,
-     "material": false,
-     "spread_pp": 0.0686
+     "dearest_premium_pp": -0.0115,
+     "material": true,
+     "spread_pp": 0.8274
     },
     "n": 2,
     "state": "GROUP",
@@ -8777,13 +8796,13 @@
      "589190"
     ],
     "money": {
-     "cheapest": "588290",
-     "cheapest_premium_pp": -2.2394,
-     "cost_cny": 2657.3,
-     "dearest": "589100",
-     "dearest_premium_pp": 0.4178,
-     "material": true,
-     "spread_pp": 2.6573
+     "cheapest": "588810",
+     "cheapest_premium_pp": -0.4029,
+     "cost_cny": 233.5,
+     "dearest": "588290",
+     "dearest_premium_pp": -0.1694,
+     "material": false,
+     "spread_pp": 0.2335
     },
     "n": 11,
     "state": "GROUP",
@@ -8801,13 +8820,13 @@
      "589220"
     ],
     "money": {
-     "cheapest": "588270",
-     "cheapest_premium_pp": -0.1162,
-     "cost_cny": 557.4,
-     "dearest": "588820",
-     "dearest_premium_pp": 0.4411,
+     "cheapest": "588230",
+     "cheapest_premium_pp": -0.3254,
+     "cost_cny": 513.2,
+     "dearest": "589220",
+     "dearest_premium_pp": 0.1878,
      "material": true,
-     "spread_pp": 0.5574
+     "spread_pp": 0.5132
     },
     "n": 5,
     "state": "GROUP",
@@ -8818,20 +8837,19 @@
      "科创创业ETF"
     ],
     "members": [
-     "588360",
      "588380",
      "588400"
     ],
     "money": {
-     "cheapest": "588360",
-     "cheapest_premium_pp": 0.0,
-     "cost_cny": 207.4,
+     "cheapest": "588380",
+     "cheapest_premium_pp": -0.2933,
+     "cost_cny": 52.9,
      "dearest": "588400",
-     "dearest_premium_pp": 0.2074,
+     "dearest_premium_pp": -0.2404,
      "material": false,
-     "spread_pp": 0.2074
+     "spread_pp": 0.0529
     },
-    "n": 3,
+    "n": 2,
     "state": "GROUP",
     "why": ""
    },
@@ -8840,20 +8858,19 @@
      "科创50增强ETF"
     ],
     "members": [
-     "588370",
      "588450",
      "588460"
     ],
     "money": {
-     "cheapest": "588450",
-     "cheapest_premium_pp": -0.6176,
-     "cost_cny": 1053.1,
-     "dearest": "588370",
-     "dearest_premium_pp": 0.4355,
-     "material": true,
-     "spread_pp": 1.0531
+     "cheapest": "588460",
+     "cheapest_premium_pp": -0.7549,
+     "cost_cny": 274.5,
+     "dearest": "588450",
+     "dearest_premium_pp": -0.4803,
+     "material": false,
+     "spread_pp": 0.2745
     },
-    "n": 3,
+    "n": 2,
     "state": "GROUP",
     "why": ""
    },
@@ -8867,12 +8884,12 @@
     ],
     "money": {
      "cheapest": "588710",
-     "cheapest_premium_pp": 0.0732,
-     "cost_cny": 40.9,
+     "cheapest_premium_pp": -0.2242,
+     "cost_cny": 192.4,
      "dearest": "589020",
-     "dearest_premium_pp": 0.1141,
+     "dearest_premium_pp": -0.0318,
      "material": false,
-     "spread_pp": 0.0409
+     "spread_pp": 0.1924
     },
     "n": 2,
     "state": "GROUP",
@@ -8892,12 +8909,12 @@
     ],
     "money": {
      "cheapest": "589230",
-     "cheapest_premium_pp": -0.0137,
-     "cost_cny": 265.8,
-     "dearest": "589010",
-     "dearest_premium_pp": 0.2521,
+     "cheapest_premium_pp": -0.3659,
+     "cost_cny": 256.5,
+     "dearest": "588930",
+     "dearest_premium_pp": -0.1093,
      "material": false,
-     "spread_pp": 0.2658
+     "spread_pp": 0.2565
     },
     "n": 6,
     "state": "GROUP",
@@ -8913,12 +8930,12 @@
     ],
     "money": {
      "cheapest": "589960",
-     "cheapest_premium_pp": 0.16,
-     "cost_cny": 89.5,
+     "cheapest_premium_pp": -0.311,
+     "cost_cny": 461.9,
      "dearest": "588830",
-     "dearest_premium_pp": 0.2495,
+     "dearest_premium_pp": 0.1509,
      "material": false,
-     "spread_pp": 0.0895
+     "spread_pp": 0.4619
     },
     "n": 2,
     "state": "GROUP",
@@ -8931,22 +8948,21 @@
     "members": [
      "589000",
      "589080",
-     "589600",
+     "589630",
      "589660",
      "589680",
-     "589800",
-     "589900"
+     "589800"
     ],
     "money": {
-     "cheapest": "589600",
-     "cheapest_premium_pp": -2.3622,
-     "cost_cny": 2745.2,
+     "cheapest": "589660",
+     "cheapest_premium_pp": -0.256,
+     "cost_cny": 356.2,
      "dearest": "589080",
-     "dearest_premium_pp": 0.383,
-     "material": true,
-     "spread_pp": 2.7452
+     "dearest_premium_pp": 0.1003,
+     "material": false,
+     "spread_pp": 0.3562
     },
-    "n": 7,
+    "n": 6,
     "state": "GROUP",
     "why": ""
    },
@@ -8960,13 +8976,13 @@
      "589210"
     ],
     "money": {
-     "cheapest": "589070",
-     "cheapest_premium_pp": -0.1895,
-     "cost_cny": 448.1,
+     "cheapest": "589030",
+     "cheapest_premium_pp": -0.3294,
+     "cost_cny": 288.3,
      "dearest": "589210",
-     "dearest_premium_pp": 0.2586,
+     "dearest_premium_pp": -0.0411,
      "material": false,
-     "spread_pp": 0.4481
+     "spread_pp": 0.2883
     },
     "n": 3,
     "state": "GROUP",
@@ -8981,13 +8997,13 @@
      "589720"
     ],
     "money": {
-     "cheapest": "589720",
-     "cheapest_premium_pp": -0.1362,
-     "cost_cny": 195.3,
-     "dearest": "589120",
-     "dearest_premium_pp": 0.059,
+     "cheapest": "589120",
+     "cheapest_premium_pp": 0.0449,
+     "cost_cny": 65.6,
+     "dearest": "589720",
+     "dearest_premium_pp": 0.1105,
      "material": false,
-     "spread_pp": 0.1953
+     "spread_pp": 0.0656
     },
     "n": 2,
     "state": "GROUP",
@@ -9000,112 +9016,105 @@
     "label": "有色ETF",
     "n_live": 2,
     "n_priced": 1,
-    "worst_pair": 1.416
+    "worst_pair": 1.3924
    },
    {
-    "class": "NOT_A_BASKET",
+    "class": "MIXED",
     "label": "消费ETF",
-    "n_live": 3,
-    "n_priced": 3,
-    "worst_pair": 0.5561
+    "n_live": 5,
+    "n_priced": 10,
+    "worst_pair": 0.5641
    },
    {
     "class": "NOT_A_BASKET",
     "label": "通信ETF",
     "n_live": 3,
     "n_priced": 3,
-    "worst_pair": 0.5269
+    "worst_pair": 0.5277
    },
    {
     "class": "MIXED",
     "label": "港股通央企红利ETF",
     "n_live": 3,
     "n_priced": 3,
-    "worst_pair": 0.4458
+    "worst_pair": 0.4467
+   },
+   {
+    "class": "MIXED",
+    "label": "创新药ETF",
+    "n_live": 3,
+    "n_priced": 3,
+    "worst_pair": 0.4338
    },
    {
     "class": "MIXED",
     "label": "卫星ETF",
     "n_live": 5,
     "n_priced": 10,
-    "worst_pair": 0.4339
-   },
-   {
-    "class": "MIXED",
-    "label": "创新药ETF",
-    "n_live": 4,
-    "n_priced": 6,
-    "worst_pair": 0.4338
+    "worst_pair": 0.4329
    },
    {
     "class": "NOT_A_BASKET",
     "label": "港股科技ETF",
     "n_live": 2,
     "n_priced": 1,
-    "worst_pair": 0.4151
+    "worst_pair": 0.4138
    },
    {
-    "class": "NOT_A_BASKET",
+    "class": "MIXED",
     "label": "港股通科技ETF",
-    "n_live": 2,
-    "n_priced": 1,
-    "worst_pair": 0.4015
+    "n_live": 3,
+    "n_priced": 3,
+    "worst_pair": 0.4008
    },
    {
     "class": "NOT_A_BASKET",
     "label": "价值ETF",
     "n_live": 2,
     "n_priced": 1,
-    "worst_pair": 0.3917
+    "worst_pair": 0.3929
    },
    {
     "class": "MIXED",
     "label": "港股通红利ETF",
     "n_live": 3,
     "n_priced": 3,
-    "worst_pair": 0.3869
+    "worst_pair": 0.3871
    },
    {
     "class": "MIXED",
     "label": "电池ETF",
     "n_live": 3,
     "n_priced": 3,
-    "worst_pair": 0.3856
+    "worst_pair": 0.3858
    },
    {
     "class": "MIXED",
     "label": "半导体设备ETF",
     "n_live": 3,
     "n_priced": 3,
-    "worst_pair": 0.3683
+    "worst_pair": 0.3686
    },
    {
     "class": "NOT_A_BASKET",
     "label": "港股通创新药ETF",
     "n_live": 2,
     "n_priced": 1,
-    "worst_pair": 0.3555
+    "worst_pair": 0.3543
    },
    {
     "class": "NOT_A_BASKET",
     "label": "港股创新药ETF",
     "n_live": 2,
     "n_priced": 1,
-    "worst_pair": 0.335
+    "worst_pair": 0.3347
    },
    {
     "class": "NOT_A_BASKET",
     "label": "港股通金融ETF",
     "n_live": 2,
     "n_priced": 1,
-    "worst_pair": 0.3342
-   },
-   {
-    "class": "MIXED",
-    "label": "软件ETF",
-    "n_live": 4,
-    "n_priced": 6,
-    "worst_pair": 0.3145
+    "worst_pair": 0.3338
    },
    {
     "class": "NOT_A_BASKET",
@@ -9116,13 +9125,6 @@
    }
   ],
   "partial": [
-   {
-    "label": "银行ETF",
-    "n_live": 8,
-    "n_priced": 21,
-    "n_pairs": 28,
-    "class": "ONE_BASKET"
-   },
    {
     "label": "科创50ETF",
     "n_live": 12,
@@ -9139,39 +9141,32 @@
    },
    {
     "label": "港股通信息技术ETF",
-    "n_live": 6,
+    "n_live": 5,
     "n_priced": 6,
-    "n_pairs": 15,
+    "n_pairs": 10,
     "class": "ONE_BASKET"
-   },
-   {
-    "label": "A股ETF",
-    "n_live": 2,
-    "n_priced": 0,
-    "n_pairs": 1,
-    "class": "UNPRICED"
    }
   ],
   "chains": [
    {
     "labels": [
-     "软件ETF"
+     "消费ETF"
     ],
     "members": [
-     "159852",
-     "515230",
-     "561010",
-     "562930"
+     "159928",
+     "510630",
+     "512600",
+     "560680"
     ],
     "n": 4,
     "pairs_not_accepted": [
      [
-      "159852",
-      "561010"
+      "159928",
+      "510630"
      ],
      [
-      "561010",
-      "562930"
+      "510630",
+      "512600"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -9197,87 +9192,55 @@
  "alias_census": {
   "status": "ok",
   "artifact": "results/etf_alias_census.json",
-  "session": "2026-12-04",
+  "session": "2026-12-07",
   "panel": {
    "window_days": 250,
-   "window_from": "2025-11-25",
-   "window_to": "2026-12-04"
+   "window_from": "2025-11-26",
+   "window_to": "2026-12-07"
   },
   "board": {
-   "n_cross_name_pairs": 1808,
-   "n_excluded_short_history": 60,
-   "n_in_screen": 603,
-   "n_live": 671,
-   "n_pairs": 2165,
+   "n_cross_name_pairs": 1551,
+   "n_excluded_short_history": 55,
+   "n_in_screen": 585,
+   "n_live": 648,
+   "n_pairs": 1891,
    "n_rows": 1669,
-   "n_same_name_pairs": 357,
-   "n_with_panel": 663
+   "n_same_name_pairs": 340,
+   "n_with_panel": 640
   },
   "verdicts": {
-   "DAYS_APART": 179338,
-   "SAME_BASKET": 882,
-   "WALKS_APART": 1283
+   "DAYS_APART": 168929,
+   "SAME_BASKET": 789,
+   "WALKS_APART": 1102
   },
-  "sentence": "On this board's own prices, 882 pairs cannot be told apart for a year and do not walk apart; 693 of them are written under two different names. Those pairs gather into 24 families that span more than one name, and in 5 of them the dearest member carries more than 0.50 pp of extra premium over the cheapest -- on a 100,000 CNY ticket that is 7,446 CNY for nothing but picking the wrong name. A further 1283 pairs move together day to day but walk apart over the year (a swap is a bet), and 179,338 do not move together at all.",
+  "sentence": "On this board's own prices, 789 pairs cannot be told apart for a year and do not walk apart; 606 of them are written under two different names. Those pairs gather into 22 families that span more than one name, and in 2 of them the dearest member carries more than 0.50 pp of extra premium over the cheapest -- on a 100,000 CNY ticket that is 1,645 CNY for nothing but picking the wrong name. A further 1102 pairs move together day to day but walk apart over the year (a swap is a bet), and 168,929 do not move together at all.",
   "families": [
    {
     "members": [
      "159001",
-     "159005",
      "511620",
      "511660",
      "511700",
-     "511850",
      "511990"
     ],
     "money": null,
-    "n": 7,
-    "n_names": 6,
+    "n": 5,
+    "n_names": 4,
     "names": [
      "保证金",
      "华宝添益ETF",
-     "招商财富宝ETF",
-     "添富快钱",
      "货币ETF",
      "货币ETF建信"
     ],
     "state": "ALIAS_FAMILY",
     "unreadable": [
      "159001",
-     "159005",
      "511620",
      "511660",
      "511700",
-     "511850",
      "511990"
     ],
     "why": "premium unobservable for at least two members"
-   },
-   {
-    "members": [
-     "159101",
-     "159128",
-     "159636"
-    ],
-    "money": {
-     "cheapest": "159636",
-     "cheapest_premium_pp": -0.9804,
-     "cost_cny": 410.7,
-     "dearest": "159101",
-     "dearest_premium_pp": -0.5697,
-     "material": false,
-     "spread_pp": 0.4107
-    },
-    "n": 3,
-    "n_names": 3,
-    "names": [
-     "港科ETF",
-     "港科技30",
-     "港科技TH"
-    ],
-    "state": "ALIAS_FAMILY",
-    "unreadable": [],
-    "why": ""
    },
    {
     "members": [
@@ -9285,13 +9248,13 @@
      "159256"
     ],
     "money": {
-     "cheapest": "159256",
-     "cheapest_premium_pp": -0.3137,
-     "cost_cny": 193.7,
-     "dearest": "159107",
-     "dearest_premium_pp": -0.12,
+     "cheapest": "159107",
+     "cheapest_premium_pp": -0.0919,
+     "cost_cny": 147.7,
+     "dearest": "159256",
+     "dearest_premium_pp": 0.0557,
      "material": false,
-     "spread_pp": 0.1937
+     "spread_pp": 0.1477
     },
     "n": 2,
     "n_names": 2,
@@ -9305,49 +9268,23 @@
    },
    {
     "members": [
-     "159129",
-     "159133",
-     "516120"
+     "159202",
+     "159688"
     ],
     "money": {
-     "cheapest": "159133",
-     "cheapest_premium_pp": -0.2328,
-     "cost_cny": 256.7,
-     "dearest": "159129",
-     "dearest_premium_pp": 0.0238,
+     "cheapest": "159202",
+     "cheapest_premium_pp": 0.4793,
+     "cost_cny": 135.3,
+     "dearest": "159688",
+     "dearest_premium_pp": 0.6146,
      "material": false,
-     "spread_pp": 0.2567
-    },
-    "n": 3,
-    "n_names": 3,
-    "names": [
-     "化工ETF",
-     "化工TH",
-     "化工基金"
-    ],
-    "state": "ALIAS_FAMILY",
-    "unreadable": [],
-    "why": ""
-   },
-   {
-    "members": [
-     "159212",
-     "159901"
-    ],
-    "money": {
-     "cheapest": "159901",
-     "cheapest_premium_pp": -0.0734,
-     "cost_cny": 64.4,
-     "dearest": "159212",
-     "dearest_premium_pp": -0.009,
-     "material": false,
-     "spread_pp": 0.0644
+     "spread_pp": 0.1353
     },
     "n": 2,
     "n_names": 2,
     "names": [
-     "深100ETF",
-     "深100NF"
+     "恒指互联",
+     "恒生互联"
     ],
     "state": "ALIAS_FAMILY",
     "unreadable": [],
@@ -9360,12 +9297,12 @@
     ],
     "money": {
      "cheapest": "159218",
-     "cheapest_premium_pp": 0.1297,
-     "cost_cny": 51.0,
+     "cheapest_premium_pp": 0.0097,
+     "cost_cny": 37.6,
      "dearest": "563530",
-     "dearest_premium_pp": 0.1807,
+     "dearest_premium_pp": 0.0473,
      "material": false,
-     "spread_pp": 0.051
+     "spread_pp": 0.0376
     },
     "n": 2,
     "n_names": 2,
@@ -9379,23 +9316,75 @@
    },
    {
     "members": [
-     "159325",
-     "512480"
+     "159232",
+     "159233",
+     "563390",
+     "563760"
     ],
     "money": {
-     "cheapest": "512480",
-     "cheapest_premium_pp": -0.2066,
-     "cost_cny": 301.0,
-     "dearest": "159325",
-     "dearest_premium_pp": 0.0943,
+     "cheapest": "563390",
+     "cheapest_premium_pp": -0.3256,
+     "cost_cny": 362.6,
+     "dearest": "159232",
+     "dearest_premium_pp": 0.0369,
      "material": false,
-     "spread_pp": 0.301
+     "spread_pp": 0.3626
+    },
+    "n": 4,
+    "n_names": 4,
+    "names": [
+     "现金流ETF",
+     "现金流ETF中银",
+     "现金流NF",
+     "现金流PA"
+    ],
+    "state": "ALIAS_FAMILY",
+    "unreadable": [],
+    "why": ""
+   },
+   {
+    "members": [
+     "159307",
+     "515100"
+    ],
+    "money": {
+     "cheapest": "159307",
+     "cheapest_premium_pp": -0.195,
+     "cost_cny": 107.9,
+     "dearest": "515100",
+     "dearest_premium_pp": -0.0871,
+     "material": false,
+     "spread_pp": 0.1079
     },
     "n": 2,
     "n_names": 2,
     "names": [
-     "半导体ETF国联安",
-     "半导体NF"
+     "100红利",
+     "红利低波100ETF景顺"
+    ],
+    "state": "ALIAS_FAMILY",
+    "unreadable": [],
+    "why": ""
+   },
+   {
+    "members": [
+     "159355",
+     "515300"
+    ],
+    "money": {
+     "cheapest": "515300",
+     "cheapest_premium_pp": -0.007,
+     "cost_cny": 134.0,
+     "dearest": "159355",
+     "dearest_premium_pp": 0.127,
+     "material": false,
+     "spread_pp": 0.134
+    },
+    "n": 2,
+    "n_names": 2,
+    "names": [
+     "300红利低波ETF",
+     "800红利"
     ],
     "state": "ALIAS_FAMILY",
     "unreadable": [],
@@ -9408,12 +9397,12 @@
     ],
     "money": {
      "cheapest": "513950",
-     "cheapest_premium_pp": -0.3926,
-     "cost_cny": 539.5,
+     "cheapest_premium_pp": -0.3297,
+     "cost_cny": 418.6,
      "dearest": "159545",
-     "dearest_premium_pp": 0.1469,
-     "material": true,
-     "spread_pp": 0.5395
+     "dearest_premium_pp": 0.0889,
+     "material": false,
+     "spread_pp": 0.4186
     },
     "n": 2,
     "n_names": 2,
@@ -9427,17 +9416,43 @@
    },
    {
     "members": [
+     "159568",
+     "513770",
+     "520650"
+    ],
+    "money": {
+     "cheapest": "513770",
+     "cheapest_premium_pp": -1.1461,
+     "cost_cny": 397.3,
+     "dearest": "159568",
+     "dearest_premium_pp": -0.7489,
+     "material": false,
+     "spread_pp": 0.3973
+    },
+    "n": 3,
+    "n_names": 3,
+    "names": [
+     "港股互联",
+     "港股互联网ETF",
+     "港股通互联网ETF"
+    ],
+    "state": "ALIAS_FAMILY",
+    "unreadable": [],
+    "why": ""
+   },
+   {
+    "members": [
      "159605",
      "159607"
     ],
     "money": {
      "cheapest": "159607",
-     "cheapest_premium_pp": -1.7464,
-     "cost_cny": 759.3,
+     "cheapest_premium_pp": -1.4653,
+     "cost_cny": 243.6,
      "dearest": "159605",
-     "dearest_premium_pp": -0.9871,
-     "material": true,
-     "spread_pp": 0.7593
+     "dearest_premium_pp": -1.2217,
+     "material": false,
+     "spread_pp": 0.2436
     },
     "n": 2,
     "n_names": 2,
@@ -9456,12 +9471,12 @@
     ],
     "money": {
      "cheapest": "159608",
-     "cheapest_premium_pp": -4.8034,
-     "cost_cny": 4818.5,
+     "cheapest_premium_pp": -0.1848,
+     "cost_cny": 2.0,
      "dearest": "562800",
-     "dearest_premium_pp": 0.0151,
-     "material": true,
-     "spread_pp": 4.8185
+     "dearest_premium_pp": -0.1829,
+     "material": false,
+     "spread_pp": 0.002
     },
     "n": 2,
     "n_names": 2,
@@ -9475,41 +9490,17 @@
    },
    {
     "members": [
-     "159612",
-     "159655"
-    ],
-    "money": {
-     "cheapest": "159655",
-     "cheapest_premium_pp": 7.2086,
-     "cost_cny": 780.6,
-     "dearest": "159612",
-     "dearest_premium_pp": 7.9891,
-     "material": true,
-     "spread_pp": 0.7806
-    },
-    "n": 2,
-    "n_names": 2,
-    "names": [
-     "国泰标普",
-     "标普ETF"
-    ],
-    "state": "ALIAS_FAMILY",
-    "unreadable": [],
-    "why": ""
-   },
-   {
-    "members": [
      "159613",
      "562920"
     ],
     "money": {
      "cheapest": "562920",
-     "cheapest_premium_pp": 0.5014,
-     "cost_cny": 101.8,
+     "cheapest_premium_pp": -0.2522,
+     "cost_cny": 604.6,
      "dearest": "159613",
-     "dearest_premium_pp": 0.6031,
-     "material": false,
-     "spread_pp": 0.1018
+     "dearest_premium_pp": 0.3523,
+     "material": true,
+     "spread_pp": 0.6046
     },
     "n": 2,
     "n_names": 2,
@@ -9523,17 +9514,41 @@
    },
    {
     "members": [
+     "159622",
+     "159748"
+    ],
+    "money": {
+     "cheapest": "159622",
+     "cheapest_premium_pp": -0.0876,
+     "cost_cny": 38.2,
+     "dearest": "159748",
+     "dearest_premium_pp": -0.0494,
+     "material": false,
+     "spread_pp": 0.0382
+    },
+    "n": 2,
+    "n_names": 2,
+    "names": [
+     "AH创新药",
+     "创新药AH"
+    ],
+    "state": "ALIAS_FAMILY",
+    "unreadable": [],
+    "why": ""
+   },
+   {
+    "members": [
      "159707",
      "159768"
     ],
     "money": {
-     "cheapest": "159707",
-     "cheapest_premium_pp": -0.2973,
-     "cost_cny": 169.9,
-     "dearest": "159768",
-     "dearest_premium_pp": -0.1274,
+     "cheapest": "159768",
+     "cheapest_premium_pp": 0.0493,
+     "cost_cny": 149.8,
+     "dearest": "159707",
+     "dearest_premium_pp": 0.1991,
      "material": false,
-     "spread_pp": 0.1699
+     "spread_pp": 0.1498
     },
     "n": 2,
     "n_names": 2,
@@ -9547,17 +9562,41 @@
    },
    {
     "members": [
+     "159755",
+     "159840"
+    ],
+    "money": {
+     "cheapest": "159840",
+     "cheapest_premium_pp": 0.0552,
+     "cost_cny": 182.8,
+     "dearest": "159755",
+     "dearest_premium_pp": 0.238,
+     "material": false,
+     "spread_pp": 0.1828
+    },
+    "n": 2,
+    "n_names": 2,
+    "names": [
+     "电池ETF",
+     "锂电池50"
+    ],
+    "state": "ALIAS_FAMILY",
+    "unreadable": [],
+    "why": ""
+   },
+   {
+    "members": [
      "159796",
      "561160"
     ],
     "money": {
      "cheapest": "159796",
-     "cheapest_premium_pp": -0.1647,
-     "cost_cny": 31.1,
+     "cheapest_premium_pp": -0.1167,
+     "cost_cny": 0.8,
      "dearest": "561160",
-     "dearest_premium_pp": -0.1337,
+     "dearest_premium_pp": -0.1159,
      "material": false,
-     "spread_pp": 0.0311
+     "spread_pp": 0.0008
     },
     "n": 2,
     "n_names": 2,
@@ -9571,41 +9610,17 @@
    },
    {
     "members": [
-     "159839",
-     "159859"
-    ],
-    "money": {
-     "cheapest": "159859",
-     "cheapest_premium_pp": -1.9166,
-     "cost_cny": 133.6,
-     "dearest": "159839",
-     "dearest_premium_pp": -1.783,
-     "material": false,
-     "spread_pp": 0.1336
-    },
-    "n": 2,
-    "n_names": 2,
-    "names": [
-     "生物药",
-     "生物药30"
-    ],
-    "state": "ALIAS_FAMILY",
-    "unreadable": [],
-    "why": ""
-   },
-   {
-    "members": [
      "159866",
      "513000"
     ],
     "money": {
      "cheapest": "159866",
-     "cheapest_premium_pp": -0.2198,
-     "cost_cny": 547.6,
+     "cheapest_premium_pp": 1.6266,
+     "cost_cny": 368.5,
      "dearest": "513000",
-     "dearest_premium_pp": 0.3278,
-     "material": true,
-     "spread_pp": 0.5476
+     "dearest_premium_pp": 1.9951,
+     "material": false,
+     "spread_pp": 0.3685
     },
     "n": 2,
     "n_names": 2,
@@ -9619,41 +9634,17 @@
    },
    {
     "members": [
-     "159871",
-     "159876"
-    ],
-    "money": {
-     "cheapest": "159876",
-     "cheapest_premium_pp": -0.1135,
-     "cost_cny": 142.4,
-     "dearest": "159871",
-     "dearest_premium_pp": 0.0289,
-     "material": false,
-     "spread_pp": 0.1424
-    },
-    "n": 2,
-    "n_names": 2,
-    "names": [
-     "有色",
-     "有色金属"
-    ],
-    "state": "ALIAS_FAMILY",
-    "unreadable": [],
-    "why": ""
-   },
-   {
-    "members": [
      "159875",
      "516160"
     ],
     "money": {
-     "cheapest": "516160",
-     "cheapest_premium_pp": -0.1206,
-     "cost_cny": 397.9,
-     "dearest": "159875",
-     "dearest_premium_pp": 0.2773,
+     "cheapest": "159875",
+     "cheapest_premium_pp": -0.326,
+     "cost_cny": 77.3,
+     "dearest": "516160",
+     "dearest_premium_pp": -0.2487,
      "material": false,
-     "spread_pp": 0.3979
+     "spread_pp": 0.0773
     },
     "n": 2,
     "n_names": 2,
@@ -9671,13 +9662,13 @@
      "159943"
     ],
     "money": {
-     "cheapest": "159903",
-     "cheapest_premium_pp": 0.0228,
-     "cost_cny": 2.3,
-     "dearest": "159943",
-     "dearest_premium_pp": 0.0252,
+     "cheapest": "159943",
+     "cheapest_premium_pp": -0.0424,
+     "cost_cny": 111.5,
+     "dearest": "159903",
+     "dearest_premium_pp": 0.0692,
      "material": false,
-     "spread_pp": 0.0023
+     "spread_pp": 0.1115
     },
     "n": 2,
     "n_names": 2,
@@ -9691,23 +9682,24 @@
    },
    {
     "members": [
-     "159992",
-     "515120"
+     "159920",
+     "513550",
+     "513660"
     ],
     "money": {
-     "cheapest": "159992",
-     "cheapest_premium_pp": -0.3048,
-     "cost_cny": 168.9,
-     "dearest": "515120",
-     "dearest_premium_pp": -0.1359,
-     "material": false,
-     "spread_pp": 0.1689
+     "cheapest": "513660",
+     "cheapest_premium_pp": -1.0865,
+     "cost_cny": 1040.8,
+     "dearest": "159920",
+     "dearest_premium_pp": -0.0458,
+     "material": true,
+     "spread_pp": 1.0408
     },
-    "n": 2,
+    "n": 3,
     "n_names": 2,
     "names": [
-     "创新药",
-     "创新药ETF"
+     "恒生ETF",
+     "港股通50ETF"
     ],
     "state": "ALIAS_FAMILY",
     "unreadable": [],
@@ -9719,13 +9711,13 @@
      "513880"
     ],
     "money": {
-     "cheapest": "513520",
-     "cheapest_premium_pp": 0.406,
-     "cost_cny": 92.4,
-     "dearest": "513880",
-     "dearest_premium_pp": 0.4985,
+     "cheapest": "513880",
+     "cheapest_premium_pp": 2.221,
+     "cost_cny": 266.8,
+     "dearest": "513520",
+     "dearest_premium_pp": 2.4878,
      "material": false,
-     "spread_pp": 0.0924
+     "spread_pp": 0.2668
     },
     "n": 2,
     "n_names": 2,
@@ -9743,13 +9735,13 @@
      "515180"
     ],
     "money": {
-     "cheapest": "515180",
-     "cheapest_premium_pp": -0.104,
-     "cost_cny": 71.4,
-     "dearest": "515080",
-     "dearest_premium_pp": -0.0325,
+     "cheapest": "515080",
+     "cheapest_premium_pp": 1.1521,
+     "cost_cny": 13.2,
+     "dearest": "515180",
+     "dearest_premium_pp": 1.1653,
      "material": false,
-     "spread_pp": 0.0714
+     "spread_pp": 0.0132
     },
     "n": 2,
     "n_names": 2,
@@ -9760,154 +9752,107 @@
     "state": "ALIAS_FAMILY",
     "unreadable": [],
     "why": ""
-   },
-   {
-    "members": [
-     "520900",
-     "520990"
-    ],
-    "money": {
-     "cheapest": "520900",
-     "cheapest_premium_pp": -0.9581,
-     "cost_cny": 138.8,
-     "dearest": "520990",
-     "dearest_premium_pp": -0.8193,
-     "material": false,
-     "spread_pp": 0.1388
-    },
-    "n": 2,
-    "n_names": 2,
-    "names": [
-     "港股央企红利ETF景顺",
-     "港股通红利ETF"
-    ],
-    "state": "ALIAS_FAMILY",
-    "unreadable": [],
-    "why": ""
-   },
-   {
-    "members": [
-     "588100",
-     "588770"
-    ],
-    "money": {
-     "cheapest": "588100",
-     "cheapest_premium_pp": 0.0284,
-     "cost_cny": 294.8,
-     "dearest": "588770",
-     "dearest_premium_pp": 0.3232,
-     "material": false,
-     "spread_pp": 0.2948
-    },
-    "n": 2,
-    "n_names": 2,
-    "names": [
-     "科创信息ETF",
-     "科创信息ETF摩根"
-    ],
-    "state": "ALIAS_FAMILY",
-    "unreadable": [],
-    "why": ""
    }
   ],
-  "n_families_total": 40,
+  "n_families_total": 37,
   "across": {
-   "families_over_material_line": 5,
-   "n_families": 24,
-   "n_members": 55,
-   "n_pairs": 693,
-   "total_cost_cny": 7445.5,
+   "families_over_material_line": 2,
+   "n_families": 22,
+   "n_members": 51,
+   "n_pairs": 606,
+   "total_cost_cny": 1645.4,
    "worst": {
     "members": [
-     "159608",
-     "562800"
+     "159920",
+     "513550",
+     "513660"
     ],
     "money": {
-     "cheapest": "159608",
-     "cheapest_premium_pp": -4.8034,
-     "cost_cny": 4818.5,
-     "dearest": "562800",
-     "dearest_premium_pp": 0.0151,
+     "cheapest": "513660",
+     "cheapest_premium_pp": -1.0865,
+     "cost_cny": 1040.8,
+     "dearest": "159920",
+     "dearest_premium_pp": -0.0458,
      "material": true,
-     "spread_pp": 4.8185
+     "spread_pp": 1.0408
     },
     "names": [
-     "稀有金属",
-     "稀有金属ETF"
+     "恒生ETF",
+     "港股通50ETF"
     ]
    }
   },
   "calibration": {
    "accepted_same_name": {
-    "accepted_by_rule": 189,
+    "accepted_by_rule": 183,
     "accepted_pairs": [
-     {
-      "a": "513910",
-      "b": "513920",
-      "drift_pp": 0.632,
-      "gate": null,
-      "share": 0.1767
-     },
      {
       "a": "513500",
       "b": "513650",
-      "drift_pp": 0.748,
+      "drift_pp": 0.655,
       "gate": null,
       "share": 0.1727
      },
      {
-      "a": "513870",
-      "b": "513100",
-      "drift_pp": 0.979,
+      "a": "510590",
+      "b": "510510",
+      "drift_pp": 0.119,
       "gate": null,
       "share": 0.1406
      },
      {
-      "a": "589700",
-      "b": "588020",
-      "drift_pp": 0.255,
+      "a": "589630",
+      "b": "589660",
+      "drift_pp": 0.131,
       "gate": null,
-      "share": 0.1245
+      "share": 0.1124
      },
      {
-      "a": "516620",
-      "b": "159855",
-      "drift_pp": 0.859,
+      "a": "510580",
+      "b": "510590",
+      "drift_pp": 0.15,
       "gate": null,
       "share": 0.1084
      },
      {
-      "a": "513580",
-      "b": "520920",
-      "drift_pp": 0.76,
+      "a": "516620",
+      "b": "159855",
+      "drift_pp": 0.934,
+      "gate": null,
+      "share": 0.1084
+     },
+     {
+      "a": "159852",
+      "b": "515230",
+      "drift_pp": 0.289,
       "gate": null,
       "share": 0.1044
      },
      {
-      "a": "515720",
-      "b": "516860",
-      "drift_pp": 0.248,
+      "a": "513580",
+      "b": "520920",
+      "drift_pp": 0.263,
       "gate": null,
-      "share": 0.1004
+      "share": 0.1044
      },
      {
       "a": "520570",
       "b": "513580",
-      "drift_pp": 0.327,
+      "drift_pp": 0.149,
       "gate": null,
       "share": 0.1004
      },
      {
       "a": "589800",
       "b": "589080",
-      "drift_pp": 0.778,
+      "drift_pp": 0.997,
       "gate": null,
       "share": 0.1004
      },
      {
       "a": "513180",
       "b": "513580",
-      "drift_pp": 0.017,
+      "drift_pp": 0.251,
       "gate": null,
       "share": 0.0964
      }
@@ -9915,162 +9860,162 @@
     "by_gate": {
      "BOTH": 4,
      "DAY": 0,
-     "YEAR": 167
+     "YEAR": 156
     },
     "drift_buckets": {
-     "1.0-1.5": 54,
-     "1.5-2.0": 46,
-     "2.0-3.0": 44,
-     "3.0+": 27
+     "1.0-1.5": 49,
+     "1.5-2.0": 45,
+     "2.0-3.0": 37,
+     "3.0+": 29
     },
-    "drift_max": 10.153,
-    "drift_min": 1.036,
-    "n": 360,
-    "refused_by_rule": 171,
+    "drift_max": 9.788,
+    "drift_min": 1.009,
+    "n": 343,
+    "refused_by_rule": 160,
     "refused_pairs": [
+     {
+      "a": "561990",
+      "b": "561300",
+      "drift_pp": 9.788,
+      "gate": "YEAR",
+      "share": 0.1767
+     },
      {
       "a": "563300",
       "b": "562660",
-      "drift_pp": 10.153,
+      "drift_pp": 9.434,
       "gate": "BOTH",
-      "share": 0.245
+      "share": 0.241
      },
      {
       "a": "510760",
       "b": "510980",
-      "drift_pp": 8.131,
+      "drift_pp": 8.357,
       "gate": "YEAR",
       "share": 0.0723
      },
      {
+      "a": "560680",
+      "b": "510630",
+      "drift_pp": 7.884,
+      "gate": "YEAR",
+      "share": 0.1767
+     },
+     {
       "a": "588460",
       "b": "588450",
-      "drift_pp": 7.527,
+      "drift_pp": 6.63,
       "gate": "BOTH",
-      "share": 0.3574
-     },
-     {
-      "a": "513520",
-      "b": "159866",
-      "drift_pp": 6.129,
-      "gate": "YEAR",
-      "share": 0.1888
-     },
-     {
-      "a": "588370",
-      "b": "588450",
-      "drift_pp": 6.088,
-      "gate": "BOTH",
-      "share": 0.2892
-     },
-     {
-      "a": "510880",
-      "b": "515180",
-      "drift_pp": 5.593,
-      "gate": "YEAR",
-      "share": 0.0964
+      "share": 0.3534
      },
      {
       "a": "159995",
       "b": "516350",
-      "drift_pp": 5.507,
+      "drift_pp": 5.991,
       "gate": "YEAR",
       "share": 0.0924
      },
      {
-      "a": "588060",
-      "b": "588040",
-      "drift_pp": 5.445,
+      "a": "513520",
+      "b": "159866",
+      "drift_pp": 5.956,
       "gate": "YEAR",
-      "share": 0.1526
+      "share": 0.1888
+     },
+     {
+      "a": "510590",
+      "b": "510500",
+      "drift_pp": 5.75,
+      "gate": "YEAR",
+      "share": 0.1084
      },
      {
       "a": "588040",
       "b": "588940",
-      "drift_pp": 5.28,
+      "drift_pp": 5.47,
       "gate": "YEAR",
       "share": 0.1486
      },
      {
-      "a": "588150",
-      "b": "588040",
-      "drift_pp": 5.21,
+      "a": "510880",
+      "b": "515180",
+      "drift_pp": 5.27,
       "gate": "YEAR",
-      "share": 0.1526
+      "share": 0.0964
      }
     ],
-    "share_max": 0.4217,
+    "share_max": 0.3534,
     "share_median": 0.0321,
     "year_killed_pairs": [
      {
+      "a": "561990",
+      "b": "561300",
+      "drift_pp": 9.788,
+      "gate": "YEAR",
+      "share": 0.1767
+     },
+     {
       "a": "563300",
       "b": "562660",
-      "drift_pp": 10.153,
+      "drift_pp": 9.434,
       "gate": "BOTH",
-      "share": 0.245
+      "share": 0.241
      },
      {
       "a": "510760",
       "b": "510980",
-      "drift_pp": 8.131,
+      "drift_pp": 8.357,
       "gate": "YEAR",
       "share": 0.0723
      },
      {
+      "a": "560680",
+      "b": "510630",
+      "drift_pp": 7.884,
+      "gate": "YEAR",
+      "share": 0.1767
+     },
+     {
       "a": "588460",
       "b": "588450",
-      "drift_pp": 7.527,
+      "drift_pp": 6.63,
       "gate": "BOTH",
-      "share": 0.3574
-     },
-     {
-      "a": "513520",
-      "b": "159866",
-      "drift_pp": 6.129,
-      "gate": "YEAR",
-      "share": 0.1888
-     },
-     {
-      "a": "588370",
-      "b": "588450",
-      "drift_pp": 6.088,
-      "gate": "BOTH",
-      "share": 0.2892
-     },
-     {
-      "a": "510880",
-      "b": "515180",
-      "drift_pp": 5.593,
-      "gate": "YEAR",
-      "share": 0.0964
+      "share": 0.3534
      },
      {
       "a": "159995",
       "b": "516350",
-      "drift_pp": 5.507,
+      "drift_pp": 5.991,
       "gate": "YEAR",
       "share": 0.0924
      },
      {
-      "a": "588060",
-      "b": "588040",
-      "drift_pp": 5.445,
+      "a": "513520",
+      "b": "159866",
+      "drift_pp": 5.956,
       "gate": "YEAR",
-      "share": 0.1526
+      "share": 0.1888
+     },
+     {
+      "a": "510590",
+      "b": "510500",
+      "drift_pp": 5.75,
+      "gate": "YEAR",
+      "share": 0.1084
      },
      {
       "a": "588040",
       "b": "588940",
-      "drift_pp": 5.28,
+      "drift_pp": 5.47,
       "gate": "YEAR",
       "share": 0.1486
      },
      {
-      "a": "588150",
-      "b": "588040",
-      "drift_pp": 5.21,
+      "a": "510880",
+      "b": "515180",
+      "drift_pp": 5.27,
       "gate": "YEAR",
-      "share": 0.1526
+      "share": 0.0964
      }
     ]
    },
@@ -10080,27 +10025,34 @@
     "accepted_by_rule": 0,
     "accepted_pairs": [],
     "by_gate": {
-     "BOTH": 30,
+     "BOTH": 29,
      "DAY": 0,
      "YEAR": 1
     },
     "drift_buckets": {
-     "1.0-1.5": 0,
+     "1.0-1.5": 1,
      "1.5-2.0": 0,
-     "2.0-3.0": 3,
+     "2.0-3.0": 1,
      "3.0+": 28
     },
-    "drift_max": 19.48,
-    "drift_min": 2.073,
-    "n": 31,
-    "refused_by_rule": 31,
+    "drift_max": 19.846,
+    "drift_min": 1.436,
+    "n": 30,
+    "refused_by_rule": 30,
     "refused_pairs": [
      {
       "a": "520690",
       "b": "513120",
-      "drift_pp": 19.48,
+      "drift_pp": 19.846,
       "gate": "BOTH",
       "share": 0.3213
+     },
+     {
+      "a": "159695",
+      "b": "515050",
+      "drift_pp": 19.412,
+      "gate": "BOTH",
+      "share": 0.5622
      },
      {
       "a": "515120",
@@ -10112,69 +10064,69 @@
      {
       "a": "561980",
       "b": "560780",
-      "drift_pp": 14.751,
+      "drift_pp": 15.144,
       "gate": "BOTH",
       "share": 0.4137
      },
      {
       "a": "520880",
       "b": "520970",
-      "drift_pp": 14.383,
+      "drift_pp": 15.055,
       "gate": "BOTH",
-      "share": 0.3454
-     },
-     {
-      "a": "159695",
-      "b": "515050",
-      "drift_pp": 11.791,
-      "gate": "BOTH",
-      "share": 0.5622
+      "share": 0.3414
      },
      {
       "a": "516080",
       "b": "517380",
-      "drift_pp": 11.376,
+      "drift_pp": 9.947,
       "gate": "BOTH",
-      "share": 0.4378
+      "share": 0.4418
      },
      {
-      "a": "516080",
-      "b": "517110",
-      "drift_pp": 11.367,
-      "gate": "BOTH",
-      "share": 0.4056
-     },
-     {
-      "a": "563230",
+      "a": "512630",
       "b": "159206",
-      "drift_pp": 9.613,
+      "drift_pp": 9.442,
       "gate": "BOTH",
-      "share": 0.4096
+      "share": 0.3855
      },
      {
       "a": "513020",
       "b": "513160",
-      "drift_pp": 9.318,
+      "drift_pp": 9.288,
       "gate": "BOTH",
       "share": 0.3655
      },
      {
-      "a": "515120",
-      "b": "517110",
-      "drift_pp": 8.865,
+      "a": "563230",
+      "b": "159206",
+      "drift_pp": 9.276,
       "gate": "BOTH",
-      "share": 0.3655
+      "share": 0.4056
+     },
+     {
+      "a": "159695",
+      "b": "515880",
+      "drift_pp": 8.894,
+      "gate": "BOTH",
+      "share": 0.498
      }
     ],
     "share_max": 0.5622,
-    "share_median": 0.3855,
+    "share_median": 0.4076,
     "year_killed_pairs": [
      {
       "a": "520690",
       "b": "513120",
-      "drift_pp": 19.48,
+      "drift_pp": 19.846,
       "gate": "BOTH",
       "share": 0.3213
+     },
+     {
+      "a": "159695",
+      "b": "515050",
+      "drift_pp": 19.412,
+      "gate": "BOTH",
+      "share": 0.5622
      },
      {
       "a": "515120",
@@ -10186,118 +10138,139 @@
      {
       "a": "561980",
       "b": "560780",
-      "drift_pp": 14.751,
+      "drift_pp": 15.144,
       "gate": "BOTH",
       "share": 0.4137
      },
      {
       "a": "520880",
       "b": "520970",
-      "drift_pp": 14.383,
+      "drift_pp": 15.055,
       "gate": "BOTH",
-      "share": 0.3454
-     },
-     {
-      "a": "159695",
-      "b": "515050",
-      "drift_pp": 11.791,
-      "gate": "BOTH",
-      "share": 0.5622
+      "share": 0.3414
      },
      {
       "a": "516080",
       "b": "517380",
-      "drift_pp": 11.376,
+      "drift_pp": 9.947,
       "gate": "BOTH",
-      "share": 0.4378
+      "share": 0.4418
      },
      {
-      "a": "516080",
-      "b": "517110",
-      "drift_pp": 11.367,
-      "gate": "BOTH",
-      "share": 0.4056
-     },
-     {
-      "a": "563230",
+      "a": "512630",
       "b": "159206",
-      "drift_pp": 9.613,
+      "drift_pp": 9.442,
       "gate": "BOTH",
-      "share": 0.4096
+      "share": 0.3855
      },
      {
       "a": "513020",
       "b": "513160",
-      "drift_pp": 9.318,
+      "drift_pp": 9.288,
       "gate": "BOTH",
       "share": 0.3655
      },
      {
-      "a": "515120",
-      "b": "517110",
-      "drift_pp": 8.865,
+      "a": "563230",
+      "b": "159206",
+      "drift_pp": 9.276,
       "gate": "BOTH",
-      "share": 0.3655
+      "share": 0.4056
+     },
+     {
+      "a": "159695",
+      "b": "515880",
+      "drift_pp": 8.894,
+      "gate": "BOTH",
+      "share": 0.498
      }
     ]
    },
-   "verdict": "KEEPS_THE_ACCEPTED_AND_REFUSES_EVERY_REFUSED_PAIR: of the 360 same-name pairs the prices accepted this rule accepts 189 (52%) and refuses 171; of the 31 pairs the prices refused it accepts none",
+   "verdict": "KEEPS_THE_ACCEPTED_AND_REFUSES_EVERY_REFUSED_PAIR: of the 343 same-name pairs the prices accepted this rule accepts 183 (53%) and refuses 160; of the 30 pairs the prices refused it accepts none",
    "year_line_cost": {
     "1.0": {
      "price_refused_accepted": 0,
-     "same_name_accepted": 189,
+     "same_name_accepted": 183,
      "year_line_pp": 1.0
     },
     "1.5": {
      "price_refused_accepted": 0,
-     "same_name_accepted": 243,
+     "same_name_accepted": 232,
      "year_line_pp": 1.5
     },
     "2.0": {
      "price_refused_accepted": 0,
-     "same_name_accepted": 289,
+     "same_name_accepted": 277,
      "year_line_pp": 2.0
     },
     "3.0": {
      "price_refused_accepted": 0,
-     "same_name_accepted": 333,
+     "same_name_accepted": 313,
      "year_line_pp": 3.0
     }
    }
   },
   "sensitivity": {
    "0.5": {
-    "accepted_pairs": 499,
-    "chains": 33,
-    "cross_name_families": 23,
-    "cross_name_pairs": 390,
+    "accepted_pairs": 450,
+    "chains": 32,
+    "cross_name_families": 21,
+    "cross_name_pairs": 348,
     "drift_pp_max": 0.5,
-    "families": 37,
-    "families_over_material_line": 2,
-    "total_cost_cny": 6627.0
+    "families": 28,
+    "families_over_material_line": 1,
+    "total_cost_cny": 604.6
    },
    "1.0": {
-    "accepted_pairs": 882,
-    "chains": 43,
-    "cross_name_families": 24,
-    "cross_name_pairs": 693,
+    "accepted_pairs": 789,
+    "chains": 42,
+    "cross_name_families": 22,
+    "cross_name_pairs": 606,
     "drift_pp_max": 1.0,
-    "families": 40,
-    "families_over_material_line": 5,
-    "total_cost_cny": 7445.5
+    "families": 37,
+    "families_over_material_line": 2,
+    "total_cost_cny": 1645.4
    },
    "2.0": {
-    "accepted_pairs": 1407,
-    "chains": 52,
-    "cross_name_families": 28,
-    "cross_name_pairs": 1118,
+    "accepted_pairs": 1233,
+    "chains": 48,
+    "cross_name_families": 33,
+    "cross_name_pairs": 956,
     "drift_pp_max": 2.0,
-    "families": 43,
-    "families_over_material_line": 6,
-    "total_cost_cny": 13759.0
+    "families": 48,
+    "families_over_material_line": 3,
+    "total_cost_cny": 1949.5
    }
   },
   "chains": [
+   {
+    "members": [
+     "159101",
+     "159125",
+     "159128",
+     "159636"
+    ],
+    "n": 4,
+    "n_names": 4,
+    "names": [
+     "港科ETF",
+     "港科技30",
+     "港科技E",
+     "港科技TH"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159101",
+      "159125"
+     ],
+     [
+      "159125",
+      "159128"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
    {
     "members": [
      "159102",
@@ -10305,26 +10278,18 @@
      "159615",
      "159718",
      "159892",
-     "513120",
      "513200",
      "513280",
-     "513700",
-     "513780",
-     "520700",
-     "520970"
+     "513700"
     ],
-    "n": 12,
-    "n_names": 11,
+    "n": 8,
+    "n_names": 7,
     "names": [
      "恒生生物",
      "恒生生物科技ETF",
      "恒生生科",
      "港生物",
-     "港股创新药ETF",
-     "港股创新药ETF景顺",
      "港股医药",
-     "港股通创新药ETF",
-     "港股通创新药ETF万家",
      "港股通医药ETF",
      "生科ETF"
     ],
@@ -10335,35 +10300,7 @@
      ],
      [
       "159102",
-      "159615"
-     ],
-     [
-      "159102",
-      "513120"
-     ],
-     [
-      "159102",
       "513280"
-     ],
-     [
-      "159102",
-      "513780"
-     ],
-     [
-      "159102",
-      "520970"
-     ],
-     [
-      "159105",
-      "159615"
-     ],
-     [
-      "159105",
-      "159718"
-     ],
-     [
-      "159105",
-      "513120"
      ],
      [
       "159105",
@@ -10372,18 +10309,6 @@
      [
       "159105",
       "513280"
-     ],
-     [
-      "159105",
-      "513780"
-     ],
-     [
-      "159105",
-      "520700"
-     ],
-     [
-      "159105",
-      "520970"
      ],
      [
       "159615",
@@ -10391,70 +10316,14 @@
      ],
      [
       "159615",
-      "513120"
-     ],
-     [
-      "159615",
       "513200"
      ],
      [
-      "159615",
-      "513780"
-     ],
-     [
-      "159615",
-      "520700"
-     ],
-     [
-      "159615",
-      "520970"
-     ],
-     [
       "159718",
-      "513120"
-     ],
-     [
-      "159718",
-      "513280"
-     ],
-     [
-      "159718",
-      "513780"
-     ],
-     [
-      "159718",
-      "520700"
-     ],
-     [
-      "159718",
-      "520970"
+      "159892"
      ],
      [
       "159892",
-      "513120"
-     ],
-     [
-      "159892",
-      "513780"
-     ],
-     [
-      "159892",
-      "520700"
-     ],
-     [
-      "159892",
-      "520970"
-     ],
-     [
-      "513120",
-      "513200"
-     ],
-     [
-      "513120",
-      "513280"
-     ],
-     [
-      "513120",
       "513700"
      ],
      [
@@ -10464,46 +10333,6 @@
      [
       "513200",
       "513700"
-     ],
-     [
-      "513200",
-      "513780"
-     ],
-     [
-      "513200",
-      "520700"
-     ],
-     [
-      "513200",
-      "520970"
-     ],
-     [
-      "513280",
-      "513780"
-     ],
-     [
-      "513280",
-      "520700"
-     ],
-     [
-      "513280",
-      "520970"
-     ],
-     [
-      "513700",
-      "513780"
-     ],
-     [
-      "513700",
-      "520700"
-     ],
-     [
-      "513700",
-      "520970"
-     ],
-     [
-      "513780",
-      "520700"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -10511,21 +10340,29 @@
    },
    {
     "members": [
-     "159201",
-     "159221",
-     "159222"
+     "159133",
+     "159870",
+     "516020",
+     "516120"
     ],
-    "n": 3,
-    "n_names": 3,
+    "n": 4,
+    "n_names": 2,
     "names": [
-     "现金流E",
-     "现金流基",
-     "自由现金"
+     "化工ETF",
+     "化工TH"
     ],
     "pairs_not_accepted": [
      [
-      "159201",
-      "159222"
+      "159133",
+      "159870"
+     ],
+     [
+      "159133",
+      "516020"
+     ],
+     [
+      "159870",
+      "516120"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -10539,12 +10376,11 @@
      "159948",
      "159952",
      "159957",
-     "159964",
      "159971",
      "159977"
     ],
-    "n": 9,
-    "n_names": 9,
+    "n": 8,
+    "n_names": 8,
     "names": [
      "创业100",
      "创业ETF",
@@ -10553,7 +10389,6 @@
      "创业板BS",
      "创业板EF",
      "创业板HX",
-     "创业板PA",
      "创业板TH"
     ],
     "pairs_not_accepted": [
@@ -10575,11 +10410,11 @@
      ],
      [
       "159205",
-      "159964"
+      "159971"
      ],
      [
       "159205",
-      "159971"
+      "159977"
      ],
      [
       "159908",
@@ -10592,10 +10427,6 @@
      [
       "159908",
       "159957"
-     ],
-     [
-      "159908",
-      "159964"
      ],
      [
       "159908",
@@ -10623,15 +10454,11 @@
      ],
      [
       "159948",
-      "159964"
+      "159971"
      ],
      [
       "159948",
       "159977"
-     ],
-     [
-      "159952",
-      "159964"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -10644,10 +10471,9 @@
      "159526",
      "159551",
      "159770",
-     "560770",
      "562500"
     ],
-    "n": 7,
+    "n": 6,
     "n_names": 6,
     "names": [
      "机器人",
@@ -10672,27 +10498,7 @@
      ],
      [
       "159258",
-      "560770"
-     ],
-     [
-      "159258",
       "562500"
-     ],
-     [
-      "159526",
-      "159551"
-     ],
-     [
-      "159551",
-      "560770"
-     ],
-     [
-      "159551",
-      "562500"
-     ],
-     [
-      "159770",
-      "560770"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -10700,268 +10506,7 @@
    },
    {
     "members": [
-     "159217",
-     "159286",
-     "159297",
-     "159316",
-     "159570",
-     "520880"
-    ],
-    "n": 6,
-    "n_names": 6,
-    "names": [
-     "创新药E",
-     "创新药HK",
-     "创新药港",
-     "港创新药",
-     "港股新药",
-     "港股通创新药ETF"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159217",
-      "159297"
-     ],
-     [
-      "159217",
-      "159316"
-     ],
-     [
-      "159217",
-      "520880"
-     ],
-     [
-      "159286",
-      "159297"
-     ],
-     [
-      "159286",
-      "159316"
-     ],
-     [
-      "159286",
-      "520880"
-     ],
-     [
-      "159297",
-      "159316"
-     ],
-     [
-      "159316",
-      "159570"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
-     "159232",
-     "159233",
-     "563390",
-     "563760"
-    ],
-    "n": 4,
-    "n_names": 4,
-    "names": [
-     "现金流ETF",
-     "现金流ETF中银",
-     "现金流NF",
-     "现金流PA"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159233",
-      "563760"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
-     "159242",
-     "159246",
-     "159279",
-     "159363",
-     "159381",
-     "159382",
-     "159388"
-    ],
-    "n": 7,
-    "n_names": 7,
-    "names": [
-     "AI创业",
-     "AI创业板",
-     "创AI",
-     "创AI富国",
-     "创业AI",
-     "创业AIDC",
-     "创业板AI"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159242",
-      "159279"
-     ],
-     [
-      "159242",
-      "159363"
-     ],
-     [
-      "159242",
-      "159382"
-     ],
-     [
-      "159242",
-      "159388"
-     ],
-     [
-      "159246",
-      "159279"
-     ],
-     [
-      "159246",
-      "159382"
-     ],
-     [
-      "159279",
-      "159381"
-     ],
-     [
-      "159279",
-      "159382"
-     ],
-     [
-      "159381",
-      "159388"
-     ],
-     [
-      "159382",
-      "159388"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
-     "159269",
-     "159747",
-     "159750",
-     "513020",
-     "513150",
-     "513560",
-     "513860",
-     "513980"
-    ],
-    "n": 8,
-    "n_names": 8,
-    "names": [
-     "港科技NF",
-     "港股科技ETF",
-     "港股科技ETF景顺",
-     "港股通科技ETF",
-     "港股通科技ETF海富通",
-     "科技HK50",
-     "香港科技",
-     "香港科技ETF兴银"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159269",
-      "159750"
-     ],
-     [
-      "159269",
-      "513560"
-     ],
-     [
-      "159747",
-      "513150"
-     ],
-     [
-      "159747",
-      "513860"
-     ],
-     [
-      "159747",
-      "513980"
-     ],
-     [
-      "159750",
-      "513020"
-     ],
-     [
-      "159750",
-      "513150"
-     ],
-     [
-      "159750",
-      "513560"
-     ],
-     [
-      "159750",
-      "513860"
-     ],
-     [
-      "159750",
-      "513980"
-     ],
-     [
-      "513020",
-      "513560"
-     ],
-     [
-      "513020",
-      "513980"
-     ],
-     [
-      "513150",
-      "513980"
-     ],
-     [
-      "513560",
-      "513980"
-     ],
-     [
-      "513860",
-      "513980"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
-     "159272",
-     "159278",
-     "159530",
-     "159559"
-    ],
-    "n": 4,
-    "n_names": 4,
-    "names": [
-     "机器人E",
-     "机器人FG",
-     "机器人PH",
-     "机器人基"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159272",
-      "159530"
-     ],
-     [
-      "159278",
-      "159559"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
+     "159215",
      "159300",
      "159330",
      "159338",
@@ -10975,10 +10520,6 @@
      "159360",
      "159361",
      "159362",
-     "159386",
-     "159393",
-     "159591",
-     "159592",
      "159593",
      "159595",
      "159601",
@@ -10993,15 +10534,12 @@
      "512050",
      "512080",
      "512090",
-     "515310",
-     "515330",
-     "515380",
      "515390",
      "515800",
-     "560050",
      "560510",
      "560530",
      "560610",
+     "561990",
      "563080",
      "563220",
      "563330",
@@ -11010,11 +10548,10 @@
      "563860",
      "563880"
     ],
-    "n": 47,
-    "n_names": 34,
+    "n": 41,
+    "n_names": 29,
     "names": [
      "300ETF",
-     "300万家",
      "300基金",
      "A50",
      "A500",
@@ -11026,17 +10563,13 @@
      "A500中证",
      "A500基金",
      "A500指数",
-     "A500永赢",
      "A50基金",
      "A50指数",
      "A股ETF",
      "MSCIA股ETF",
      "PH300ETF",
      "ZZA500",
-     "中国A50ETF",
-     "中证50",
      "中证800ETF",
-     "中证A50",
      "中证A500",
      "中证A500ETF摩根",
      "中证A500ETF泰康",
@@ -11046,9 +10579,145 @@
      "景顺A500",
      "沪深300",
      "沪深300ETF",
-     "沪深300ETF泰康"
+     "沪深300增强ETF"
     ],
     "pairs_not_accepted": [
+     [
+      "159215",
+      "159338"
+     ],
+     [
+      "159215",
+      "159339"
+     ],
+     [
+      "159215",
+      "159351"
+     ],
+     [
+      "159215",
+      "159352"
+     ],
+     [
+      "159215",
+      "159353"
+     ],
+     [
+      "159215",
+      "159356"
+     ],
+     [
+      "159215",
+      "159359"
+     ],
+     [
+      "159215",
+      "159360"
+     ],
+     [
+      "159215",
+      "159361"
+     ],
+     [
+      "159215",
+      "159362"
+     ],
+     [
+      "159215",
+      "159593"
+     ],
+     [
+      "159215",
+      "159595"
+     ],
+     [
+      "159215",
+      "159601"
+     ],
+     [
+      "159215",
+      "159673"
+     ],
+     [
+      "159215",
+      "159919"
+     ],
+     [
+      "159215",
+      "159925"
+     ],
+     [
+      "159215",
+      "510310"
+     ],
+     [
+      "159215",
+      "510330"
+     ],
+     [
+      "159215",
+      "510360"
+     ],
+     [
+      "159215",
+      "512020"
+     ],
+     [
+      "159215",
+      "512050"
+     ],
+     [
+      "159215",
+      "512080"
+     ],
+     [
+      "159215",
+      "512090"
+     ],
+     [
+      "159215",
+      "515390"
+     ],
+     [
+      "159215",
+      "560510"
+     ],
+     [
+      "159215",
+      "560530"
+     ],
+     [
+      "159215",
+      "560610"
+     ],
+     [
+      "159215",
+      "561990"
+     ],
+     [
+      "159215",
+      "563080"
+     ],
+     [
+      "159215",
+      "563330"
+     ],
+     [
+      "159215",
+      "563360"
+     ],
+     [
+      "159215",
+      "563800"
+     ],
+     [
+      "159215",
+      "563860"
+     ],
+     [
+      "159215",
+      "563880"
+     ],
      [
       "159300",
       "159338"
@@ -11072,14 +10741,6 @@
      [
       "159300",
       "159362"
-     ],
-     [
-      "159300",
-      "159386"
-     ],
-     [
-      "159300",
-      "159393"
      ],
      [
       "159300",
@@ -11127,27 +10788,7 @@
      ],
      [
       "159300",
-      "515310"
-     ],
-     [
-      "159300",
-      "515330"
-     ],
-     [
-      "159300",
-      "515380"
-     ],
-     [
-      "159300",
       "515390"
-     ],
-     [
-      "159300",
-      "560050"
-     ],
-     [
-      "159300",
-      "560510"
      ],
      [
       "159300",
@@ -11199,22 +10840,6 @@
      ],
      [
       "159330",
-      "159386"
-     ],
-     [
-      "159330",
-      "159393"
-     ],
-     [
-      "159330",
-      "159591"
-     ],
-     [
-      "159330",
-      "159592"
-     ],
-     [
-      "159330",
       "159595"
      ],
      [
@@ -11251,23 +10876,11 @@
      ],
      [
       "159330",
-      "515310"
-     ],
-     [
-      "159330",
-      "515380"
-     ],
-     [
-      "159330",
       "515390"
      ],
      [
       "159330",
       "515800"
-     ],
-     [
-      "159330",
-      "560050"
      ],
      [
       "159330",
@@ -11283,11 +10896,11 @@
      ],
      [
       "159330",
-      "563080"
+      "561990"
      ],
      [
       "159330",
-      "563220"
+      "563080"
      ],
      [
       "159330",
@@ -11339,22 +10952,6 @@
      ],
      [
       "159338",
-      "159386"
-     ],
-     [
-      "159338",
-      "159393"
-     ],
-     [
-      "159338",
-      "159591"
-     ],
-     [
-      "159338",
-      "159592"
-     ],
-     [
-      "159338",
       "159593"
      ],
      [
@@ -11383,10 +10980,6 @@
      ],
      [
       "159338",
-      "515380"
-     ],
-     [
-      "159338",
       "515390"
      ],
      [
@@ -11395,11 +10988,11 @@
      ],
      [
       "159338",
-      "560050"
+      "560610"
      ],
      [
       "159338",
-      "560610"
+      "561990"
      ],
      [
       "159338",
@@ -11436,22 +11029,6 @@
      [
       "159339",
       "159362"
-     ],
-     [
-      "159339",
-      "159386"
-     ],
-     [
-      "159339",
-      "159393"
-     ],
-     [
-      "159339",
-      "159591"
-     ],
-     [
-      "159339",
-      "159592"
      ],
      [
       "159339",
@@ -11495,19 +11072,7 @@
      ],
      [
       "159339",
-      "515310"
-     ],
-     [
-      "159339",
-      "515330"
-     ],
-     [
-      "159339",
       "515800"
-     ],
-     [
-      "159339",
-      "560050"
      ],
      [
       "159339",
@@ -11519,11 +11084,11 @@
      ],
      [
       "159339",
-      "563080"
+      "561990"
      ],
      [
       "159339",
-      "563220"
+      "563080"
      ],
      [
       "159339",
@@ -11543,23 +11108,7 @@
      ],
      [
       "159351",
-      "159358"
-     ],
-     [
-      "159351",
       "159362"
-     ],
-     [
-      "159351",
-      "159393"
-     ],
-     [
-      "159351",
-      "159591"
-     ],
-     [
-      "159351",
-      "159592"
      ],
      [
       "159351",
@@ -11579,10 +11128,6 @@
      ],
      [
       "159351",
-      "510310"
-     ],
-     [
-      "159351",
       "510330"
      ],
      [
@@ -11599,19 +11144,7 @@
      ],
      [
       "159351",
-      "515310"
-     ],
-     [
-      "159351",
-      "515330"
-     ],
-     [
-      "159351",
       "515800"
-     ],
-     [
-      "159351",
-      "560050"
      ],
      [
       "159351",
@@ -11619,7 +11152,7 @@
      ],
      [
       "159351",
-      "560610"
+      "561990"
      ],
      [
       "159351",
@@ -11659,18 +11192,6 @@
      ],
      [
       "159352",
-      "159393"
-     ],
-     [
-      "159352",
-      "159591"
-     ],
-     [
-      "159352",
-      "159592"
-     ],
-     [
-      "159352",
       "159593"
      ],
      [
@@ -11703,15 +11224,7 @@
      ],
      [
       "159352",
-      "515380"
-     ],
-     [
-      "159352",
       "515800"
-     ],
-     [
-      "159352",
-      "560050"
      ],
      [
       "159352",
@@ -11720,6 +11233,10 @@
      [
       "159352",
       "560530"
+     ],
+     [
+      "159352",
+      "561990"
      ],
      [
       "159352",
@@ -11755,22 +11272,6 @@
      ],
      [
       "159353",
-      "159386"
-     ],
-     [
-      "159353",
-      "159393"
-     ],
-     [
-      "159353",
-      "159591"
-     ],
-     [
-      "159353",
-      "159592"
-     ],
-     [
-      "159353",
       "159593"
      ],
      [
@@ -11799,14 +11300,6 @@
      ],
      [
       "159353",
-      "515330"
-     ],
-     [
-      "159353",
-      "515380"
-     ],
-     [
-      "159353",
       "515390"
      ],
      [
@@ -11815,15 +11308,19 @@
      ],
      [
       "159353",
-      "560050"
-     ],
-     [
-      "159353",
       "560510"
      ],
      [
       "159353",
+      "561990"
+     ],
+     [
+      "159353",
       "563080"
+     ],
+     [
+      "159353",
+      "563220"
      ],
      [
       "159353",
@@ -11835,23 +11332,7 @@
      ],
      [
       "159356",
-      "159359"
-     ],
-     [
-      "159356",
       "159361"
-     ],
-     [
-      "159356",
-      "159393"
-     ],
-     [
-      "159356",
-      "159591"
-     ],
-     [
-      "159356",
-      "159592"
      ],
      [
       "159356",
@@ -11879,31 +11360,11 @@
      ],
      [
       "159356",
-      "512050"
-     ],
-     [
-      "159356",
       "512080"
      ],
      [
       "159356",
-      "515310"
-     ],
-     [
-      "159356",
-      "515330"
-     ],
-     [
-      "159356",
-      "515380"
-     ],
-     [
-      "159356",
       "515390"
-     ],
-     [
-      "159356",
-      "560050"
      ],
      [
       "159356",
@@ -11916,6 +11377,10 @@
      [
       "159356",
       "560610"
+     ],
+     [
+      "159356",
+      "561990"
      ],
      [
       "159356",
@@ -11951,22 +11416,6 @@
      ],
      [
       "159358",
-      "159386"
-     ],
-     [
-      "159358",
-      "159393"
-     ],
-     [
-      "159358",
-      "159591"
-     ],
-     [
-      "159358",
-      "159592"
-     ],
-     [
-      "159358",
       "159593"
      ],
      [
@@ -11984,10 +11433,6 @@
      [
       "159358",
       "510300"
-     ],
-     [
-      "159358",
-      "510310"
      ],
      [
       "159358",
@@ -12015,26 +11460,6 @@
      ],
      [
       "159358",
-      "515310"
-     ],
-     [
-      "159358",
-      "515330"
-     ],
-     [
-      "159358",
-      "515380"
-     ],
-     [
-      "159358",
-      "515800"
-     ],
-     [
-      "159358",
-      "560050"
-     ],
-     [
-      "159358",
       "560510"
      ],
      [
@@ -12047,6 +11472,10 @@
      ],
      [
       "159358",
+      "561990"
+     ],
+     [
+      "159358",
       "563080"
      ],
      [
@@ -12054,24 +11483,12 @@
       "563330"
      ],
      [
-      "159359",
-      "159360"
+      "159358",
+      "563800"
      ],
      [
       "159359",
       "159362"
-     ],
-     [
-      "159359",
-      "159393"
-     ],
-     [
-      "159359",
-      "159591"
-     ],
-     [
-      "159359",
-      "159592"
      ],
      [
       "159359",
@@ -12095,11 +11512,7 @@
      ],
      [
       "159359",
-      "510330"
-     ],
-     [
-      "159359",
-      "510360"
+      "512020"
      ],
      [
       "159359",
@@ -12107,11 +11520,11 @@
      ],
      [
       "159359",
-      "515380"
+      "560530"
      ],
      [
       "159359",
-      "560050"
+      "561990"
      ],
      [
       "159359",
@@ -12119,11 +11532,11 @@
      ],
      [
       "159359",
-      "563330"
+      "563860"
      ],
      [
       "159359",
-      "563860"
+      "563880"
      ],
      [
       "159360",
@@ -12131,22 +11544,6 @@
      ],
      [
       "159360",
-      "159386"
-     ],
-     [
-      "159360",
-      "159393"
-     ],
-     [
-      "159360",
-      "159591"
-     ],
-     [
-      "159360",
-      "159592"
-     ],
-     [
-      "159360",
       "159593"
      ],
      [
@@ -12187,27 +11584,15 @@
      ],
      [
       "159360",
-      "515310"
-     ],
-     [
-      "159360",
-      "515330"
-     ],
-     [
-      "159360",
-      "515380"
-     ],
-     [
-      "159360",
       "515390"
      ],
      [
       "159360",
-      "560050"
+      "560530"
      ],
      [
       "159360",
-      "560530"
+      "561990"
      ],
      [
       "159360",
@@ -12231,22 +11616,6 @@
      ],
      [
       "159361",
-      "159386"
-     ],
-     [
-      "159361",
-      "159393"
-     ],
-     [
-      "159361",
-      "159591"
-     ],
-     [
-      "159361",
-      "159592"
-     ],
-     [
-      "159361",
       "159593"
      ],
      [
@@ -12256,10 +11625,6 @@
      [
       "159361",
       "159601"
-     ],
-     [
-      "159361",
-      "159919"
      ],
      [
       "159361",
@@ -12279,15 +11644,7 @@
      ],
      [
       "159361",
-      "512050"
-     ],
-     [
-      "159361",
       "512090"
-     ],
-     [
-      "159361",
-      "515380"
      ],
      [
       "159361",
@@ -12295,11 +11652,15 @@
      ],
      [
       "159361",
-      "560050"
+      "560530"
      ],
      [
       "159361",
-      "560530"
+      "560610"
+     ],
+     [
+      "159361",
+      "561990"
      ],
      [
       "159361",
@@ -12312,22 +11673,6 @@
      [
       "159361",
       "563860"
-     ],
-     [
-      "159362",
-      "159386"
-     ],
-     [
-      "159362",
-      "159393"
-     ],
-     [
-      "159362",
-      "159591"
-     ],
-     [
-      "159362",
-      "159592"
      ],
      [
       "159362",
@@ -12355,6 +11700,10 @@
      ],
      [
       "159362",
+      "512020"
+     ],
+     [
+      "159362",
       "512080"
      ],
      [
@@ -12363,23 +11712,7 @@
      ],
      [
       "159362",
-      "515310"
-     ],
-     [
-      "159362",
-      "515330"
-     ],
-     [
-      "159362",
-      "515380"
-     ],
-     [
-      "159362",
       "515390"
-     ],
-     [
-      "159362",
-      "560050"
      ],
      [
       "159362",
@@ -12392,6 +11725,10 @@
      [
       "159362",
       "560610"
+     ],
+     [
+      "159362",
+      "561990"
      ],
      [
       "159362",
@@ -12414,450 +11751,6 @@
       "563880"
      ],
      [
-      "159386",
-      "159393"
-     ],
-     [
-      "159386",
-      "159591"
-     ],
-     [
-      "159386",
-      "159592"
-     ],
-     [
-      "159386",
-      "159593"
-     ],
-     [
-      "159386",
-      "159595"
-     ],
-     [
-      "159386",
-      "159601"
-     ],
-     [
-      "159386",
-      "159673"
-     ],
-     [
-      "159386",
-      "159919"
-     ],
-     [
-      "159386",
-      "510300"
-     ],
-     [
-      "159386",
-      "510310"
-     ],
-     [
-      "159386",
-      "510330"
-     ],
-     [
-      "159386",
-      "510360"
-     ],
-     [
-      "159386",
-      "512020"
-     ],
-     [
-      "159386",
-      "512080"
-     ],
-     [
-      "159386",
-      "512090"
-     ],
-     [
-      "159386",
-      "515800"
-     ],
-     [
-      "159386",
-      "560050"
-     ],
-     [
-      "159386",
-      "560510"
-     ],
-     [
-      "159386",
-      "560610"
-     ],
-     [
-      "159386",
-      "563080"
-     ],
-     [
-      "159386",
-      "563220"
-     ],
-     [
-      "159386",
-      "563330"
-     ],
-     [
-      "159386",
-      "563800"
-     ],
-     [
-      "159386",
-      "563860"
-     ],
-     [
-      "159386",
-      "563880"
-     ],
-     [
-      "159393",
-      "159591"
-     ],
-     [
-      "159393",
-      "159592"
-     ],
-     [
-      "159393",
-      "159593"
-     ],
-     [
-      "159393",
-      "159595"
-     ],
-     [
-      "159393",
-      "159601"
-     ],
-     [
-      "159393",
-      "159673"
-     ],
-     [
-      "159393",
-      "159919"
-     ],
-     [
-      "159393",
-      "159925"
-     ],
-     [
-      "159393",
-      "510300"
-     ],
-     [
-      "159393",
-      "510310"
-     ],
-     [
-      "159393",
-      "510330"
-     ],
-     [
-      "159393",
-      "510360"
-     ],
-     [
-      "159393",
-      "512020"
-     ],
-     [
-      "159393",
-      "512050"
-     ],
-     [
-      "159393",
-      "512080"
-     ],
-     [
-      "159393",
-      "512090"
-     ],
-     [
-      "159393",
-      "515310"
-     ],
-     [
-      "159393",
-      "515330"
-     ],
-     [
-      "159393",
-      "515380"
-     ],
-     [
-      "159393",
-      "515390"
-     ],
-     [
-      "159393",
-      "515800"
-     ],
-     [
-      "159393",
-      "560050"
-     ],
-     [
-      "159393",
-      "560510"
-     ],
-     [
-      "159393",
-      "560530"
-     ],
-     [
-      "159393",
-      "563080"
-     ],
-     [
-      "159393",
-      "563220"
-     ],
-     [
-      "159393",
-      "563330"
-     ],
-     [
-      "159393",
-      "563360"
-     ],
-     [
-      "159393",
-      "563800"
-     ],
-     [
-      "159393",
-      "563860"
-     ],
-     [
-      "159393",
-      "563880"
-     ],
-     [
-      "159591",
-      "159592"
-     ],
-     [
-      "159591",
-      "159593"
-     ],
-     [
-      "159591",
-      "159595"
-     ],
-     [
-      "159591",
-      "159601"
-     ],
-     [
-      "159591",
-      "159673"
-     ],
-     [
-      "159591",
-      "159919"
-     ],
-     [
-      "159591",
-      "159925"
-     ],
-     [
-      "159591",
-      "510300"
-     ],
-     [
-      "159591",
-      "510310"
-     ],
-     [
-      "159591",
-      "510330"
-     ],
-     [
-      "159591",
-      "510360"
-     ],
-     [
-      "159591",
-      "512020"
-     ],
-     [
-      "159591",
-      "512050"
-     ],
-     [
-      "159591",
-      "512080"
-     ],
-     [
-      "159591",
-      "512090"
-     ],
-     [
-      "159591",
-      "515310"
-     ],
-     [
-      "159591",
-      "515330"
-     ],
-     [
-      "159591",
-      "515380"
-     ],
-     [
-      "159591",
-      "515390"
-     ],
-     [
-      "159591",
-      "515800"
-     ],
-     [
-      "159591",
-      "560050"
-     ],
-     [
-      "159591",
-      "560510"
-     ],
-     [
-      "159591",
-      "560530"
-     ],
-     [
-      "159591",
-      "560610"
-     ],
-     [
-      "159591",
-      "563080"
-     ],
-     [
-      "159591",
-      "563220"
-     ],
-     [
-      "159591",
-      "563330"
-     ],
-     [
-      "159591",
-      "563360"
-     ],
-     [
-      "159591",
-      "563800"
-     ],
-     [
-      "159591",
-      "563860"
-     ],
-     [
-      "159591",
-      "563880"
-     ],
-     [
-      "159592",
-      "159601"
-     ],
-     [
-      "159592",
-      "159673"
-     ],
-     [
-      "159592",
-      "159919"
-     ],
-     [
-      "159592",
-      "159925"
-     ],
-     [
-      "159592",
-      "510300"
-     ],
-     [
-      "159592",
-      "510310"
-     ],
-     [
-      "159592",
-      "510330"
-     ],
-     [
-      "159592",
-      "510360"
-     ],
-     [
-      "159592",
-      "512020"
-     ],
-     [
-      "159592",
-      "512050"
-     ],
-     [
-      "159592",
-      "512080"
-     ],
-     [
-      "159592",
-      "512090"
-     ],
-     [
-      "159592",
-      "515330"
-     ],
-     [
-      "159592",
-      "515800"
-     ],
-     [
-      "159592",
-      "560050"
-     ],
-     [
-      "159592",
-      "560510"
-     ],
-     [
-      "159592",
-      "560530"
-     ],
-     [
-      "159592",
-      "560610"
-     ],
-     [
-      "159592",
-      "563220"
-     ],
-     [
-      "159592",
-      "563330"
-     ],
-     [
-      "159592",
-      "563360"
-     ],
-     [
-      "159592",
-      "563800"
-     ],
-     [
-      "159592",
-      "563860"
-     ],
-     [
-      "159592",
-      "563880"
-     ],
-     [
       "159593",
       "159595"
      ],
@@ -12871,11 +11764,15 @@
      ],
      [
       "159593",
-      "159919"
+      "159925"
      ],
      [
       "159593",
-      "159925"
+      "510300"
+     ],
+     [
+      "159593",
+      "510330"
      ],
      [
       "159593",
@@ -12896,14 +11793,6 @@
      [
       "159593",
       "512090"
-     ],
-     [
-      "159593",
-      "515330"
-     ],
-     [
-      "159593",
-      "515380"
      ],
      [
       "159593",
@@ -12915,10 +11804,6 @@
      ],
      [
       "159593",
-      "560050"
-     ],
-     [
-      "159593",
       "560510"
      ],
      [
@@ -12928,6 +11813,10 @@
      [
       "159593",
       "560610"
+     ],
+     [
+      "159593",
+      "561990"
      ],
      [
       "159593",
@@ -13003,27 +11892,11 @@
      ],
      [
       "159595",
-      "515310"
-     ],
-     [
-      "159595",
-      "515330"
-     ],
-     [
-      "159595",
-      "515380"
-     ],
-     [
-      "159595",
       "515390"
      ],
      [
       "159595",
       "515800"
-     ],
-     [
-      "159595",
-      "560050"
      ],
      [
       "159595",
@@ -13036,6 +11909,10 @@
      [
       "159595",
       "560610"
+     ],
+     [
+      "159595",
+      "561990"
      ],
      [
       "159595",
@@ -13063,11 +11940,15 @@
      ],
      [
       "159601",
+      "159919"
+     ],
+     [
+      "159601",
       "159925"
      ],
      [
       "159601",
-      "510300"
+      "510330"
      ],
      [
       "159601",
@@ -13087,11 +11968,11 @@
      ],
      [
       "159601",
-      "515800"
+      "515390"
      ],
      [
       "159601",
-      "560050"
+      "515800"
      ],
      [
       "159601",
@@ -13104,6 +11985,10 @@
      [
       "159601",
       "560610"
+     ],
+     [
+      "159601",
+      "561990"
      ],
      [
       "159601",
@@ -13147,15 +12032,7 @@
      ],
      [
       "159673",
-      "515310"
-     ],
-     [
-      "159673",
       "515390"
-     ],
-     [
-      "159673",
-      "560050"
      ],
      [
       "159673",
@@ -13187,6 +12064,10 @@
      ],
      [
       "159673",
+      "563860"
+     ],
+     [
+      "159673",
       "563880"
      ],
      [
@@ -13203,11 +12084,7 @@
      ],
      [
       "159919",
-      "515310"
-     ],
-     [
-      "159919",
-      "515380"
+      "512050"
      ],
      [
       "159919",
@@ -13219,15 +12096,15 @@
      ],
      [
       "159919",
-      "560050"
-     ],
-     [
-      "159919",
       "560510"
      ],
      [
       "159919",
       "560610"
+     ],
+     [
+      "159919",
+      "561990"
      ],
      [
       "159919",
@@ -13263,27 +12140,19 @@
      ],
      [
       "159925",
+      "510330"
+     ],
+     [
+      "159925",
+      "512050"
+     ],
+     [
+      "159925",
       "512080"
      ],
      [
       "159925",
       "512090"
-     ],
-     [
-      "159925",
-      "515310"
-     ],
-     [
-      "159925",
-      "515330"
-     ],
-     [
-      "159925",
-      "560050"
-     ],
-     [
-      "159925",
-      "560510"
      ],
      [
       "159925",
@@ -13312,6 +12181,10 @@
      [
       "159925",
       "563860"
+     ],
+     [
+      "159925",
+      "563880"
      ],
      [
       "510300",
@@ -13319,23 +12192,15 @@
      ],
      [
       "510300",
-      "512020"
-     ],
-     [
-      "510300",
-      "515330"
-     ],
-     [
-      "510300",
-      "515800"
-     ],
-     [
-      "510300",
-      "560050"
-     ],
-     [
-      "510300",
       "560530"
+     ],
+     [
+      "510300",
+      "560610"
+     ],
+     [
+      "510300",
+      "563080"
      ],
      [
       "510300",
@@ -13363,19 +12228,11 @@
      ],
      [
       "510310",
-      "515310"
-     ],
-     [
-      "510310",
-      "515330"
+      "515390"
      ],
      [
       "510310",
       "515800"
-     ],
-     [
-      "510310",
-      "560050"
      ],
      [
       "510310",
@@ -13399,19 +12256,7 @@
      ],
      [
       "510310",
-      "563800"
-     ],
-     [
-      "510310",
       "563860"
-     ],
-     [
-      "510330",
-      "512020"
-     ],
-     [
-      "510330",
-      "512050"
      ],
      [
       "510330",
@@ -13427,11 +12272,11 @@
      ],
      [
       "510330",
-      "560050"
+      "560530"
      ],
      [
       "510330",
-      "560530"
+      "561990"
      ],
      [
       "510330",
@@ -13456,10 +12301,6 @@
      [
       "510330",
       "563860"
-     ],
-     [
-      "510330",
-      "563880"
      ],
      [
       "510360",
@@ -13471,23 +12312,11 @@
      ],
      [
       "510360",
-      "515310"
-     ],
-     [
-      "510360",
-      "515330"
-     ],
-     [
-      "510360",
-      "515380"
-     ],
-     [
-      "510360",
       "515390"
      ],
      [
       "510360",
-      "560050"
+      "515800"
      ],
      [
       "510360",
@@ -13496,6 +12325,10 @@
      [
       "510360",
       "560530"
+     ],
+     [
+      "510360",
+      "561990"
      ],
      [
       "510360",
@@ -13531,23 +12364,15 @@
      ],
      [
       "512020",
-      "515310"
-     ],
-     [
-      "512020",
-      "515380"
-     ],
-     [
-      "512020",
-      "560050"
-     ],
-     [
-      "512020",
       "560530"
      ],
      [
       "512020",
       "560610"
+     ],
+     [
+      "512020",
+      "561990"
      ],
      [
       "512020",
@@ -13558,16 +12383,12 @@
       "563330"
      ],
      [
+      "512020",
+      "563860"
+     ],
+     [
       "512050",
       "512090"
-     ],
-     [
-      "512050",
-      "515310"
-     ],
-     [
-      "512050",
-      "515330"
      ],
      [
       "512050",
@@ -13575,7 +12396,7 @@
      ],
      [
       "512050",
-      "560050"
+      "561990"
      ],
      [
       "512050",
@@ -13595,10 +12416,6 @@
      ],
      [
       "512080",
-      "515310"
-     ],
-     [
-      "512080",
       "515390"
      ],
      [
@@ -13607,15 +12424,15 @@
      ],
      [
       "512080",
-      "560050"
-     ],
-     [
-      "512080",
       "560510"
      ],
      [
       "512080",
       "560530"
+     ],
+     [
+      "512080",
+      "561990"
      ],
      [
       "512080",
@@ -13643,15 +12460,7 @@
      ],
      [
       "512090",
-      "515330"
-     ],
-     [
-      "512090",
       "515800"
-     ],
-     [
-      "512090",
-      "560050"
      ],
      [
       "512090",
@@ -13664,6 +12473,10 @@
      [
       "512090",
       "560610"
+     ],
+     [
+      "512090",
+      "561990"
      ],
      [
       "512090",
@@ -13688,114 +12501,6 @@
      [
       "512090",
       "563880"
-     ],
-     [
-      "515310",
-      "515800"
-     ],
-     [
-      "515310",
-      "560050"
-     ],
-     [
-      "515310",
-      "560510"
-     ],
-     [
-      "515310",
-      "560530"
-     ],
-     [
-      "515310",
-      "560610"
-     ],
-     [
-      "515310",
-      "563080"
-     ],
-     [
-      "515310",
-      "563220"
-     ],
-     [
-      "515310",
-      "563330"
-     ],
-     [
-      "515310",
-      "563860"
-     ],
-     [
-      "515330",
-      "560050"
-     ],
-     [
-      "515330",
-      "563080"
-     ],
-     [
-      "515330",
-      "563220"
-     ],
-     [
-      "515330",
-      "563330"
-     ],
-     [
-      "515330",
-      "563360"
-     ],
-     [
-      "515330",
-      "563860"
-     ],
-     [
-      "515330",
-      "563880"
-     ],
-     [
-      "515380",
-      "515390"
-     ],
-     [
-      "515380",
-      "515800"
-     ],
-     [
-      "515380",
-      "560050"
-     ],
-     [
-      "515380",
-      "560530"
-     ],
-     [
-      "515380",
-      "560610"
-     ],
-     [
-      "515380",
-      "563080"
-     ],
-     [
-      "515380",
-      "563220"
-     ],
-     [
-      "515380",
-      "563330"
-     ],
-     [
-      "515380",
-      "563360"
-     ],
-     [
-      "515380",
-      "563800"
-     ],
-     [
-      "515380",
-      "563860"
      ],
      [
       "515390",
@@ -13831,10 +12536,6 @@
      ],
      [
       "515800",
-      "560050"
-     ],
-     [
-      "515800",
       "560510"
      ],
      [
@@ -13844,6 +12545,10 @@
      [
       "515800",
       "560610"
+     ],
+     [
+      "515800",
+      "561990"
      ],
      [
       "515800",
@@ -13863,55 +12568,23 @@
      ],
      [
       "515800",
-      "563860"
-     ],
-     [
-      "515800",
-      "563880"
-     ],
-     [
-      "560050",
-      "560510"
-     ],
-     [
-      "560050",
-      "560530"
-     ],
-     [
-      "560050",
-      "560610"
-     ],
-     [
-      "560050",
-      "563080"
-     ],
-     [
-      "560050",
-      "563220"
-     ],
-     [
-      "560050",
-      "563330"
-     ],
-     [
-      "560050",
-      "563360"
-     ],
-     [
-      "560050",
       "563800"
      ],
      [
-      "560050",
+      "515800",
       "563860"
      ],
      [
-      "560050",
+      "515800",
       "563880"
      ],
      [
       "560510",
       "560530"
+     ],
+     [
+      "560510",
+      "561990"
      ],
      [
       "560510",
@@ -13932,6 +12605,10 @@
      [
       "560530",
       "560610"
+     ],
+     [
+      "560530",
+      "561990"
      ],
      [
       "560530",
@@ -13963,6 +12640,10 @@
      ],
      [
       "560610",
+      "561990"
+     ],
+     [
+      "560610",
       "563080"
      ],
      [
@@ -13979,6 +12660,34 @@
      ],
      [
       "560610",
+      "563880"
+     ],
+     [
+      "561990",
+      "563080"
+     ],
+     [
+      "561990",
+      "563220"
+     ],
+     [
+      "561990",
+      "563330"
+     ],
+     [
+      "561990",
+      "563360"
+     ],
+     [
+      "561990",
+      "563800"
+     ],
+     [
+      "561990",
+      "563860"
+     ],
+     [
+      "561990",
       "563880"
      ],
      [
@@ -14016,10 +12725,6 @@
      [
       "563330",
       "563860"
-     ],
-     [
-      "563330",
-      "563880"
      ],
      [
       "563360",
@@ -14043,6 +12748,253 @@
    },
    {
     "members": [
+     "159217",
+     "159286",
+     "159297",
+     "159316",
+     "159567",
+     "159570",
+     "520880"
+    ],
+    "n": 7,
+    "n_names": 7,
+    "names": [
+     "HK创新药",
+     "创新药E",
+     "创新药HK",
+     "创新药港",
+     "港创新药",
+     "港股新药",
+     "港股通创新药ETF"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159217",
+      "159297"
+     ],
+     [
+      "159217",
+      "159316"
+     ],
+     [
+      "159217",
+      "159567"
+     ],
+     [
+      "159217",
+      "520880"
+     ],
+     [
+      "159286",
+      "159297"
+     ],
+     [
+      "159286",
+      "159316"
+     ],
+     [
+      "159286",
+      "520880"
+     ],
+     [
+      "159297",
+      "159316"
+     ],
+     [
+      "159297",
+      "159567"
+     ],
+     [
+      "159297",
+      "159570"
+     ],
+     [
+      "159316",
+      "159570"
+     ],
+     [
+      "159567",
+      "159570"
+     ],
+     [
+      "159567",
+      "520880"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
+     "159242",
+     "159246",
+     "159279",
+     "159363",
+     "159381",
+     "159382",
+     "159388"
+    ],
+    "n": 7,
+    "n_names": 7,
+    "names": [
+     "AI创业",
+     "AI创业板",
+     "创AI",
+     "创AI富国",
+     "创业AI",
+     "创业AIDC",
+     "创业板AI"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159242",
+      "159363"
+     ],
+     [
+      "159242",
+      "159382"
+     ],
+     [
+      "159242",
+      "159388"
+     ],
+     [
+      "159246",
+      "159382"
+     ],
+     [
+      "159279",
+      "159363"
+     ],
+     [
+      "159279",
+      "159381"
+     ],
+     [
+      "159279",
+      "159388"
+     ],
+     [
+      "159381",
+      "159388"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
+     "159269",
+     "159747",
+     "159750",
+     "513020",
+     "513150",
+     "513560",
+     "513860",
+     "520860"
+    ],
+    "n": 8,
+    "n_names": 7,
+    "names": [
+     "港科技NF",
+     "港股科技ETF",
+     "港股通科技ETF",
+     "港股通科技ETF海富通",
+     "科技HK50",
+     "香港科技",
+     "香港科技ETF兴银"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159269",
+      "159750"
+     ],
+     [
+      "159269",
+      "513560"
+     ],
+     [
+      "159269",
+      "513860"
+     ],
+     [
+      "159747",
+      "513150"
+     ],
+     [
+      "159747",
+      "513860"
+     ],
+     [
+      "159747",
+      "520860"
+     ],
+     [
+      "159750",
+      "513020"
+     ],
+     [
+      "159750",
+      "513150"
+     ],
+     [
+      "159750",
+      "513560"
+     ],
+     [
+      "159750",
+      "513860"
+     ],
+     [
+      "159750",
+      "520860"
+     ],
+     [
+      "513020",
+      "513560"
+     ],
+     [
+      "513150",
+      "520860"
+     ],
+     [
+      "513560",
+      "513860"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
+     "159272",
+     "159278",
+     "159530",
+     "159559"
+    ],
+    "n": 4,
+    "n_names": 4,
+    "names": [
+     "机器人E",
+     "机器人FG",
+     "机器人PH",
+     "机器人基"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159272",
+      "159530"
+     ],
+     [
+      "159278",
+      "159559"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
      "159303",
      "159557",
      "513060"
@@ -14058,212 +13010,6 @@
      [
       "159303",
       "159557"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
-     "159310",
-     "159560",
-     "159599",
-     "159665",
-     "159801",
-     "159813",
-     "159995",
-     "512760",
-     "516350",
-     "516640",
-     "516920"
-    ],
-    "n": 11,
-    "n_names": 7,
-    "names": [
-     "芯片",
-     "芯片50",
-     "芯片ETF",
-     "芯片产业",
-     "芯片基金",
-     "芯片指数",
-     "芯片龙头"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159310",
-      "159560"
-     ],
-     [
-      "159310",
-      "159599"
-     ],
-     [
-      "159310",
-      "159665"
-     ],
-     [
-      "159310",
-      "159801"
-     ],
-     [
-      "159310",
-      "159813"
-     ],
-     [
-      "159310",
-      "159995"
-     ],
-     [
-      "159310",
-      "512760"
-     ],
-     [
-      "159310",
-      "516640"
-     ],
-     [
-      "159310",
-      "516920"
-     ],
-     [
-      "159560",
-      "159599"
-     ],
-     [
-      "159560",
-      "159665"
-     ],
-     [
-      "159560",
-      "159801"
-     ],
-     [
-      "159560",
-      "159813"
-     ],
-     [
-      "159560",
-      "159995"
-     ],
-     [
-      "159560",
-      "512760"
-     ],
-     [
-      "159560",
-      "516640"
-     ],
-     [
-      "159560",
-      "516920"
-     ],
-     [
-      "159599",
-      "159665"
-     ],
-     [
-      "159599",
-      "159801"
-     ],
-     [
-      "159599",
-      "159813"
-     ],
-     [
-      "159599",
-      "159995"
-     ],
-     [
-      "159599",
-      "516350"
-     ],
-     [
-      "159665",
-      "159801"
-     ],
-     [
-      "159665",
-      "159813"
-     ],
-     [
-      "159665",
-      "159995"
-     ],
-     [
-      "159665",
-      "512760"
-     ],
-     [
-      "159665",
-      "516350"
-     ],
-     [
-      "159665",
-      "516640"
-     ],
-     [
-      "159801",
-      "159813"
-     ],
-     [
-      "159801",
-      "512760"
-     ],
-     [
-      "159801",
-      "516350"
-     ],
-     [
-      "159801",
-      "516640"
-     ],
-     [
-      "159813",
-      "512760"
-     ],
-     [
-      "159813",
-      "516350"
-     ],
-     [
-      "159813",
-      "516640"
-     ],
-     [
-      "159813",
-      "516920"
-     ],
-     [
-      "159995",
-      "512760"
-     ],
-     [
-      "159995",
-      "516350"
-     ],
-     [
-      "159995",
-      "516640"
-     ],
-     [
-      "159995",
-      "516920"
-     ],
-     [
-      "512760",
-      "516640"
-     ],
-     [
-      "512760",
-      "516920"
-     ],
-     [
-      "516350",
-      "516640"
-     ],
-     [
-      "516350",
-      "516920"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -14344,83 +13090,20 @@
    },
    {
     "members": [
-     "159337",
-     "159922",
-     "510500",
-     "510510",
-     "510580",
-     "512500"
-    ],
-    "n": 6,
-    "n_names": 3,
-    "names": [
-     "500ETF",
-     "500基金",
-     "中证500ETF"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159337",
-      "159922"
-     ],
-     [
-      "159337",
-      "510510"
-     ],
-     [
-      "159337",
-      "512500"
-     ],
-     [
-      "159922",
-      "510580"
-     ],
-     [
-      "510500",
-      "510580"
-     ],
-     [
-      "510500",
-      "512500"
-     ],
-     [
-      "510510",
-      "510580"
-     ],
-     [
-      "510510",
-      "512500"
-     ],
-     [
-      "510580",
-      "512500"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
      "159369",
-     "159371",
      "159681",
      "159682",
      "159949"
     ],
-    "n": 5,
-    "n_names": 5,
+    "n": 4,
+    "n_names": 4,
     "names": [
      "创50E",
      "创50ETF",
-     "创50指数",
      "创业五零",
      "创业板50"
     ],
     "pairs_not_accepted": [
-     [
-      "159369",
-      "159681"
-     ],
      [
       "159369",
       "159682"
@@ -14435,7 +13118,6 @@
    },
    {
     "members": [
-     "159501",
      "159513",
      "159632",
      "159659",
@@ -14447,56 +13129,19 @@
      "513390",
      "513870"
     ],
-    "n": 11,
-    "n_names": 8,
+    "n": 10,
+    "n_names": 7,
     "names": [
      "纳100ETF",
      "纳指",
      "纳指100ETF",
      "纳指ETF",
-     "纳指基金",
      "纳指大成",
      "纳斯达克",
      "纳斯达克ETF"
     ],
     "pairs_not_accepted": [
      [
-      "159501",
-      "159513"
-     ],
-     [
-      "159501",
-      "159632"
-     ],
-     [
-      "159501",
-      "159659"
-     ],
-     [
-      "159501",
-      "159696"
-     ],
-     [
-      "159501",
-      "159941"
-     ],
-     [
-      "159501",
-      "513100"
-     ],
-     [
-      "159501",
-      "513110"
-     ],
-     [
-      "159501",
-      "513300"
-     ],
-     [
-      "159501",
-      "513390"
-     ],
-     [
       "159513",
       "159632"
      ],
@@ -14545,6 +13190,10 @@
       "513300"
      ],
      [
+      "159659",
+      "513870"
+     ],
+     [
       "159696",
       "159941"
      ],
@@ -14583,6 +13232,10 @@
      [
       "513100",
       "513390"
+     ],
+     [
+      "513100",
+      "513870"
      ],
      [
       "513110",
@@ -14601,15 +13254,13 @@
      "159525",
      "159547",
      "512890",
-     "515100",
      "563020"
     ],
-    "n": 5,
-    "n_names": 4,
+    "n": 4,
+    "n_names": 3,
     "names": [
      "低波红利",
      "红利低波",
-     "红利低波100ETF景顺",
      "红利低波ETF"
     ],
     "pairs_not_accepted": [
@@ -14620,18 +13271,6 @@
      [
       "159547",
       "512890"
-     ],
-     [
-      "159547",
-      "515100"
-     ],
-     [
-      "512890",
-      "515100"
-     ],
-     [
-      "515100",
-      "563020"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -14639,31 +13278,78 @@
    },
    {
     "members": [
-     "159568",
-     "159792",
-     "513770",
-     "520650"
+     "159560",
+     "159599",
+     "159665",
+     "512760",
+     "516350",
+     "516640",
+     "516920"
     ],
-    "n": 4,
+    "n": 7,
     "n_names": 4,
     "names": [
-     "互联网",
-     "港股互联",
-     "港股互联网ETF",
-     "港股通互联网ETF"
+     "芯片50",
+     "芯片ETF",
+     "芯片指数",
+     "芯片龙头"
     ],
     "pairs_not_accepted": [
      [
-      "159568",
-      "159792"
+      "159560",
+      "159599"
      ],
      [
-      "159568",
-      "513770"
+      "159560",
+      "159665"
      ],
      [
-      "159792",
-      "513770"
+      "159560",
+      "512760"
+     ],
+     [
+      "159560",
+      "516640"
+     ],
+     [
+      "159560",
+      "516920"
+     ],
+     [
+      "159599",
+      "159665"
+     ],
+     [
+      "159599",
+      "516350"
+     ],
+     [
+      "159599",
+      "516640"
+     ],
+     [
+      "159665",
+      "512760"
+     ],
+     [
+      "159665",
+      "516350"
+     ],
+     [
+      "159665",
+      "516640"
+     ],
+     [
+      "512760",
+      "516640"
+     ],
+     [
+      "512760",
+      "516920"
+     ],
+     [
+      "516350",
+      "516640"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -14687,7 +13373,7 @@
     "pairs_not_accepted": [
      [
       "159590",
-      "159852"
+      "159899"
      ],
      [
       "159590",
@@ -14695,7 +13381,7 @@
      ],
      [
       "159852",
-      "515230"
+      "562930"
      ],
      [
       "159899",
@@ -14742,37 +13428,14 @@
    },
    {
     "members": [
-     "159622",
-     "159748",
-     "517110"
-    ],
-    "n": 3,
-    "n_names": 3,
-    "names": [
-     "AH创新药",
-     "创新药AH",
-     "创新药ETF"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159748",
-      "517110"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
      "159629",
      "159633",
      "159845",
      "512100",
-     "516300",
      "560010",
      "560110"
     ],
-    "n": 7,
+    "n": 6,
     "n_names": 4,
     "names": [
      "1000ETF",
@@ -14794,11 +13457,7 @@
       "159845"
      ],
      [
-      "159845",
-      "516300"
-     ],
-     [
-      "516300",
+      "159633",
       "560110"
      ]
     ],
@@ -14821,6 +13480,14 @@
     ],
     "pairs_not_accepted": [
      [
+      "159652",
+      "512400"
+     ],
+     [
+      "159652",
+      "561330"
+     ],
+     [
       "512400",
       "561330"
      ]
@@ -14839,17 +13506,15 @@
      "512880",
      "512900",
      "515010",
-     "515630",
      "515850",
      "560090"
     ],
-    "n": 12,
-    "n_names": 5,
+    "n": 11,
+    "n_names": 4,
     "names": [
      "券商ETF",
      "证券30",
      "证券ETF",
-     "证券保险ETF",
      "龙头券商"
     ],
     "pairs_not_accepted": [
@@ -14859,15 +13524,7 @@
      ],
      [
       "159692",
-      "159993"
-     ],
-     [
-      "159692",
       "512000"
-     ],
-     [
-      "159692",
-      "512570"
      ],
      [
       "159692",
@@ -14883,15 +13540,7 @@
      ],
      [
       "159692",
-      "515630"
-     ],
-     [
-      "159692",
       "560090"
-     ],
-     [
-      "159841",
-      "515630"
      ],
      [
       "159841",
@@ -14903,11 +13552,15 @@
      ],
      [
       "159842",
+      "512000"
+     ],
+     [
+      "159842",
       "512900"
      ],
      [
       "159842",
-      "515630"
+      "515850"
      ],
      [
       "159993",
@@ -14918,12 +13571,12 @@
       "515010"
      ],
      [
-      "159993",
-      "515630"
+      "512000",
+      "515010"
      ],
      [
-      "512000",
-      "515630"
+      "512570",
+      "512880"
      ],
      [
       "512570",
@@ -14931,19 +13584,7 @@
      ],
      [
       "512570",
-      "515010"
-     ],
-     [
-      "512570",
-      "515630"
-     ],
-     [
-      "512570",
       "515850"
-     ],
-     [
-      "512880",
-      "515630"
      ],
      [
       "512880",
@@ -14951,19 +13592,11 @@
      ],
      [
       "512900",
-      "515630"
-     ],
-     [
-      "512900",
       "515850"
      ],
      [
-      "515010",
-      "515630"
-     ],
-     [
-      "515630",
-      "515850"
+      "515850",
+      "560090"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -15039,15 +13672,15 @@
     "pairs_not_accepted": [
      [
       "159740",
+      "159742"
+     ],
+     [
+      "159740",
       "513380"
      ],
      [
       "159740",
       "513890"
-     ],
-     [
-      "159740",
-      "520920"
      ],
      [
       "159741",
@@ -15056,6 +13689,10 @@
      [
       "159741",
       "513180"
+     ],
+     [
+      "159741",
+      "520920"
      ],
      [
       "159742",
@@ -15068,6 +13705,10 @@
      [
       "159742",
       "513580"
+     ],
+     [
+      "159742",
+      "513890"
      ],
      [
       "159742",
@@ -15079,14 +13720,6 @@
      ],
      [
       "513130",
-      "513180"
-     ],
-     [
-      "513130",
-      "513380"
-     ],
-     [
-      "513130",
       "513580"
      ],
      [
@@ -15094,20 +13727,8 @@
       "513890"
      ],
      [
-      "513180",
-      "513260"
-     ],
-     [
-      "513180",
-      "520920"
-     ],
-     [
       "513260",
       "513890"
-     ],
-     [
-      "513260",
-      "520920"
      ],
      [
       "513380",
@@ -15115,14 +13736,6 @@
      ],
      [
       "513380",
-      "520920"
-     ],
-     [
-      "513890",
-      "520920"
-     ],
-     [
-      "520570",
       "520920"
      ]
     ],
@@ -15137,11 +13750,10 @@
      "159783",
      "588300",
      "588330",
-     "588360",
      "588380",
      "588400"
     ],
-    "n": 9,
+    "n": 8,
     "n_names": 7,
     "names": [
      "双创50",
@@ -15171,10 +13783,6 @@
      ],
      [
       "159780",
-      "588360"
-     ],
-     [
-      "159780",
       "588400"
      ],
      [
@@ -15184,10 +13792,6 @@
      [
       "159781",
       "588300"
-     ],
-     [
-      "159781",
-      "588360"
      ],
      [
       "159781",
@@ -15211,31 +13815,37 @@
      ],
      [
       "588300",
-      "588330"
-     ],
-     [
-      "588300",
-      "588360"
-     ],
-     [
-      "588300",
       "588380"
      ],
      [
       "588330",
-      "588360"
-     ],
-     [
-      "588330",
-      "588400"
-     ],
-     [
-      "588360",
       "588400"
      ],
      [
       "588380",
       "588400"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
+     "159801",
+     "159813",
+     "159995"
+    ],
+    "n": 3,
+    "n_names": 3,
+    "names": [
+     "芯片",
+     "芯片ETF",
+     "芯片基金"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159801",
+      "159813"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -15272,10 +13882,6 @@
     ],
     "pairs_not_accepted": [
      [
-      "159812",
-      "518660"
-     ],
-     [
       "159830",
       "159831"
      ],
@@ -15284,8 +13890,8 @@
       "518890"
      ],
      [
-      "518660",
-      "518860"
+      "159834",
+      "518800"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -15316,11 +13922,10 @@
    {
     "members": [
      "159851",
-     "515720",
      "516100",
      "516860"
     ],
-    "n": 4,
+    "n": 3,
     "n_names": 2,
     "names": [
      "金科ETF",
@@ -15329,35 +13934,7 @@
     "pairs_not_accepted": [
      [
       "159851",
-      "515720"
-     ],
-     [
-      "159851",
       "516100"
-     ],
-     [
-      "515720",
-      "516100"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
-     "159857",
-     "515370",
-     "515790"
-    ],
-    "n": 3,
-    "n_names": 1,
-    "names": [
-     "光伏ETF"
-    ],
-    "pairs_not_accepted": [
-     [
-      "159857",
-      "515370"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -15412,12 +13989,90 @@
       "515290"
      ],
      [
-      "515020",
-      "516310"
-     ],
-     [
       "515290",
       "516310"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
+     "159922",
+     "510500",
+     "510510",
+     "510580",
+     "510590",
+     "512500"
+    ],
+    "n": 6,
+    "n_names": 2,
+    "names": [
+     "500ETF",
+     "中证500ETF"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159922",
+      "510580"
+     ],
+     [
+      "159922",
+      "510590"
+     ],
+     [
+      "510500",
+      "510580"
+     ],
+     [
+      "510500",
+      "510590"
+     ],
+     [
+      "510500",
+      "512500"
+     ],
+     [
+      "510510",
+      "510580"
+     ],
+     [
+      "510510",
+      "512500"
+     ],
+     [
+      "510580",
+      "512500"
+     ],
+     [
+      "510590",
+      "512500"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
+     "159928",
+     "512600",
+     "515710",
+     "560680"
+    ],
+    "n": 4,
+    "n_names": 2,
+    "names": [
+     "消费ETF",
+     "食品饮料ETF"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159928",
+      "515710"
+     ],
+     [
+      "512600",
+      "515710"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -15447,6 +14102,27 @@
    },
    {
     "members": [
+     "159992",
+     "515120",
+     "516080"
+    ],
+    "n": 3,
+    "n_names": 2,
+    "names": [
+     "创新药",
+     "创新药ETF"
+    ],
+    "pairs_not_accepted": [
+     [
+      "159992",
+      "516080"
+     ]
+    ],
+    "state": "CHAIN_NOT_CLIQUE",
+    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
+   },
+   {
+    "members": [
      "510050",
      "510100",
      "510180"
@@ -15468,39 +14144,27 @@
    },
    {
     "members": [
-     "510210",
-     "510760",
-     "510980"
+     "513120",
+     "513780",
+     "520700",
+     "520970"
     ],
-    "n": 3,
-    "n_names": 1,
+    "n": 4,
+    "n_names": 4,
     "names": [
-     "上证指数ETF"
+     "港股创新药ETF",
+     "港股创新药ETF景顺",
+     "港股通创新药ETF",
+     "港股通创新药ETF万家"
     ],
     "pairs_not_accepted": [
      [
-      "510760",
-      "510980"
-     ]
-    ],
-    "state": "CHAIN_NOT_CLIQUE",
-    "why": "A~B and B~C is not A~C; not every pair inside was accepted"
-   },
-   {
-    "members": [
-     "512660",
-     "512680",
-     "512810"
-    ],
-    "n": 3,
-    "n_names": 1,
-    "names": [
-     "军工ETF"
-    ],
-    "pairs_not_accepted": [
+      "513120",
+      "513780"
+     ],
      [
-      "512660",
-      "512810"
+      "513780",
+      "520700"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -15516,22 +14180,18 @@
      "588150",
      "588180",
      "588280",
-     "588370",
-     "588840",
      "588870",
      "588940",
      "588950",
      "589850"
     ],
-    "n": 14,
-    "n_names": 6,
+    "n": 12,
+    "n_names": 4,
     "names": [
      "科创50ETF",
-     "科创50ETF万家",
      "科创50ETF东财",
      "科创50ETF国联安",
-     "科创50ETF景顺",
-     "科创50增强ETF"
+     "科创50ETF景顺"
     ],
     "pairs_not_accepted": [
      [
@@ -15548,23 +14208,11 @@
      ],
      [
       "588000",
-      "588370"
-     ],
-     [
-      "588000",
-      "588840"
-     ],
-     [
-      "588000",
       "588870"
      ],
      [
       "588000",
       "588940"
-     ],
-     [
-      "588050",
-      "588060"
      ],
      [
       "588050",
@@ -15588,10 +14236,6 @@
      ],
      [
       "588050",
-      "588370"
-     ],
-     [
-      "588050",
       "588940"
      ],
      [
@@ -15601,6 +14245,10 @@
      [
       "588050",
       "589850"
+     ],
+     [
+      "588060",
+      "588090"
      ],
      [
       "588060",
@@ -15616,14 +14264,6 @@
      ],
      [
       "588060",
-      "588370"
-     ],
-     [
-      "588060",
-      "588840"
-     ],
-     [
-      "588060",
       "588940"
      ],
      [
@@ -15631,8 +14271,8 @@
       "588950"
      ],
      [
-      "588060",
-      "589850"
+      "588080",
+      "588090"
      ],
      [
       "588080",
@@ -15644,10 +14284,6 @@
      ],
      [
       "588080",
-      "588370"
-     ],
-     [
-      "588080",
       "588940"
      ],
      [
@@ -15660,7 +14296,11 @@
      ],
      [
       "588090",
-      "588840"
+      "588150"
+     ],
+     [
+      "588090",
+      "588180"
      ],
      [
       "588090",
@@ -15676,14 +14316,6 @@
      ],
      [
       "588150",
-      "588370"
-     ],
-     [
-      "588150",
-      "588840"
-     ],
-     [
-      "588150",
       "588940"
      ],
      [
@@ -15692,11 +14324,7 @@
      ],
      [
       "588180",
-      "588370"
-     ],
-     [
-      "588180",
-      "588840"
+      "588280"
      ],
      [
       "588180",
@@ -15712,58 +14340,22 @@
      ],
      [
       "588280",
-      "588370"
-     ],
-     [
-      "588280",
       "588950"
      ],
      [
-      "588370",
-      "588840"
-     ],
-     [
-      "588370",
-      "588870"
-     ],
-     [
-      "588370",
+      "588870",
       "588940"
      ],
      [
-      "588370",
+      "588870",
       "588950"
      ],
      [
-      "588370",
+      "588870",
       "589850"
      ],
      [
-      "588840",
-      "588870"
-     ],
-     [
-      "588840",
-      "588940"
-     ],
-     [
-      "588840",
-      "588950"
-     ],
-     [
-      "588840",
-      "589850"
-     ],
-     [
-      "588870",
-      "588940"
-     ],
-     [
-      "588870",
-      "588950"
-     ],
-     [
-      "588870",
+      "588950",
       "589850"
      ]
     ],
@@ -15829,6 +14421,10 @@
      [
       "588200",
       "588890"
+     ],
+     [
+      "588200",
+      "588990"
      ],
      [
       "588200",
@@ -15918,14 +14514,13 @@
     "members": [
      "589000",
      "589080",
-     "589600",
+     "589630",
      "589660",
      "589680",
      "589800",
-     "589880",
-     "589900"
+     "589880"
     ],
-    "n": 8,
+    "n": 7,
     "n_names": 2,
     "names": [
      "科创综指ETF",
@@ -15934,11 +14529,7 @@
     "pairs_not_accepted": [
      [
       "589000",
-      "589080"
-     ],
-     [
-      "589000",
-      "589600"
+      "589630"
      ],
      [
       "589000",
@@ -15946,7 +14537,7 @@
      ],
      [
       "589080",
-      "589600"
+      "589630"
      ],
      [
       "589080",
@@ -15957,28 +14548,20 @@
       "589880"
      ],
      [
-      "589600",
-      "589660"
+      "589630",
+      "589800"
      ],
      [
-      "589600",
-      "589680"
-     ],
-     [
-      "589600",
+      "589630",
       "589880"
      ],
      [
-      "589600",
-      "589900"
-     ],
-     [
       "589660",
       "589680"
      ],
      [
       "589660",
-      "589900"
+      "589800"
      ],
      [
       "589680",
@@ -15987,14 +14570,6 @@
      [
       "589800",
       "589880"
-     ],
-     [
-      "589800",
-      "589900"
-     ],
-     [
-      "589880",
-      "589900"
      ]
     ],
     "state": "CHAIN_NOT_CLIQUE",
@@ -16018,7 +14593,7 @@
    "distribution policy is invisible here: two same-basket tickers that pay different dividends drift in price and are refused by gate 2 (a false refusal, not a risk)",
    "the money line is the dearest-vs-cheapest premium INSIDE an accepted family on a 100000 CNY ticket; it is the price of picking the wrong name, not a return",
    "one session of premiums: the family membership rests on a year of closes, the money on one day's board",
-   "the screen drops tickers that did not trade every day of the window (60 here); they are counted, never filled with zeros"
+   "the screen drops tickers that did not trade every day of the window (55 here); they are counted, never filled with zeros"
   ]
  },
  "harvest_census": {
@@ -43493,101 +42068,88 @@
  "alias_stability": {
   "status": "ok",
   "artifact": "results/etf_alias_stability.json",
-  "session": "2026-12-04",
-  "evidence_cutoff": "2026-12-04",
-  "sentence": "这张盘口有 882 对异名同篮；把同样两道门放到前 4 个年度窗上重问一遍，每窗只留下（T-1y 57.4%、T-2y 56.3%、T-3y 57.9%、T-4y 52.1%），能数到的 560 对里 161 对每窗都过（28.7%），399 对被某一窗拒过（日级 36 对 / 年级 385 对），322 对历史不够没法问——判词 WINDOW_LUCK。把每个历史窗当独立抽样，每窗 56.4% 的通过率下这些对应该活下来 150.0 对，实测 161 对——所以这不是「某些对不稳」而是这道年级线落在刀口上。过 0.50pp 物质线的 5 组一共 7,446 元的选择成本，其中每一对都过所有窗的只有 0 元。",
+  "session": "2026-12-07",
+  "evidence_cutoff": "2026-12-07",
+  "sentence": "这张盘口有 789 对异名同篮；把同样两道门放到前 4 个年度窗上重问一遍，每窗只留下（T-1y 57.3%、T-2y 58.3%、T-3y 54.6%、T-4y 51.0%），能数到的 499 对里 143 对每窗都过（28.7%），356 对被某一窗拒过（日级 27 对 / 年级 346 对），290 对历史不够没法问——判词 WINDOW_LUCK。把每个历史窗当独立抽样，每窗 56.0% 的通过率下这些对应该活下来 133.7 对，实测 143 对——所以这不是「某些对不稳」而是这道年级线落在刀口上。过 0.50pp 物质线的 2 组一共 1,645 元的选择成本，其中每一对都过所有窗的只有 0 元。",
   "verdict": "WINDOW_LUCK",
   "stability": {
-   "n_pairs": 882,
-   "n_measurable_before": 560,
-   "n_held_every_window": 161,
-   "n_refused_somewhere": 399,
-   "n_not_measurable": 322,
-   "hold_rate": 0.2875,
+   "n_pairs": 789,
+   "n_measurable_before": 499,
+   "n_held_every_window": 143,
+   "n_refused_somewhere": 356,
+   "n_not_measurable": 290,
+   "hold_rate": 0.2866,
    "refused_by_gate": {
-    "DAYS_APART": 36,
-    "WALKS_APART": 385
+    "DAYS_APART": 27,
+    "WALKS_APART": 346
    },
    "verdict": "WINDOW_LUCK",
    "per_window": [
     {
      "label": "T-1y",
-     "measured": 559,
-     "same_basket": 321,
-     "refused_days_apart": 5,
-     "refused_walks_apart": 233,
-     "no_history": 323,
-     "share": 0.5742
+     "measured": 499,
+     "same_basket": 286,
+     "refused_days_apart": 4,
+     "refused_walks_apart": 209,
+     "no_history": 290,
+     "share": 0.5731
     },
     {
      "label": "T-2y",
-     "measured": 410,
-     "same_basket": 231,
-     "refused_days_apart": 18,
-     "refused_walks_apart": 161,
-     "no_history": 472,
-     "share": 0.5634
+     "measured": 362,
+     "same_basket": 211,
+     "refused_days_apart": 13,
+     "refused_walks_apart": 138,
+     "no_history": 427,
+     "share": 0.5829
     },
     {
      "label": "T-3y",
-     "measured": 325,
-     "same_basket": 188,
-     "refused_days_apart": 11,
-     "refused_walks_apart": 126,
-     "no_history": 557,
-     "share": 0.5785
+     "measured": 284,
+     "same_basket": 155,
+     "refused_days_apart": 10,
+     "refused_walks_apart": 119,
+     "no_history": 505,
+     "share": 0.5458
     },
     {
      "label": "T-4y",
-     "measured": 236,
-     "same_basket": 123,
-     "refused_days_apart": 12,
-     "refused_walks_apart": 101,
-     "no_history": 646,
-     "share": 0.5212
+     "measured": 206,
+     "same_basket": 105,
+     "refused_days_apart": 9,
+     "refused_walks_apart": 92,
+     "no_history": 583,
+     "share": 0.5097
     }
    ],
    "by_trials": {
     "1": {
-     "pairs": 142,
-     "held_every_window": 47,
-     "rate": 0.331
+     "pairs": 129,
+     "held_every_window": 46,
+     "rate": 0.3566
     },
     "2": {
-     "pairs": 89,
-     "held_every_window": 23,
-     "rate": 0.2584
+     "pairs": 83,
+     "held_every_window": 27,
+     "rate": 0.3253
     },
     "3": {
-     "pairs": 106,
-     "held_every_window": 26,
-     "rate": 0.2453
+     "pairs": 92,
+     "held_every_window": 21,
+     "rate": 0.2283
     },
     "4": {
-     "pairs": 223,
-     "held_every_window": 65,
-     "rate": 0.2915
+     "pairs": 195,
+     "held_every_window": 49,
+     "rate": 0.2513
     }
    },
-   "pooled_per_window_rate": 0.5641,
-   "held_if_windows_were_independent": 150.03,
+   "pooled_per_window_rate": 0.5603,
+   "held_if_windows_were_independent": 133.74,
    "refused": [
     {
      "pair": [
       "159001",
-      "511620"
-     ],
-     "refused_by": [
-      [
-       "T-4y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 4
-    },
-    {
-     "pair": [
-      "159005",
       "511620"
      ],
      "refused_by": [
@@ -43627,32 +42189,6 @@
     {
      "pair": [
       "159300",
-      "159591"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159300",
-      "159592"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159300",
       "512090"
      ],
      "refused_by": [
@@ -43679,6 +42215,19 @@
     {
      "pair": [
       "159300",
+      "560510"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159300",
       "563220"
      ],
      "refused_by": [
@@ -43691,21 +42240,8 @@
     },
     {
      "pair": [
-      "159310",
-      "516350"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159325",
-      "512480"
+      "159307",
+      "515100"
      ],
      "refused_by": [
       [
@@ -43795,8 +42331,8 @@
     },
     {
      "pair": [
-      "159338",
-      "159339"
+      "159330",
+      "563220"
      ],
      "refused_by": [
       [
@@ -43861,32 +42397,6 @@
     {
      "pair": [
       "159338",
-      "515310"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159338",
-      "515330"
-     ],
-     "refused_by": [
-      [
-       "T-1y",
-       "WALKS_APART"
-      ]
-     ],
-     "trials": 1
-    },
-    {
-     "pair": [
-      "159338",
       "560530"
      ],
      "refused_by": [
@@ -43939,7 +42449,7 @@
     {
      "pair": [
       "159339",
-      "515380"
+      "515390"
      ],
      "refused_by": [
       [
@@ -43952,7 +42462,20 @@
     {
      "pair": [
       "159339",
-      "515390"
+      "563220"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159351",
+      "159673"
      ],
      "refused_by": [
       [
@@ -43991,7 +42514,7 @@
     {
      "pair": [
       "159351",
-      "510360"
+      "510310"
      ],
      "refused_by": [
       [
@@ -44004,7 +42527,7 @@
     {
      "pair": [
       "159351",
-      "515380"
+      "510360"
      ],
      "refused_by": [
       [
@@ -44031,6 +42554,19 @@
      "pair": [
       "159351",
       "560530"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159351",
+      "560610"
      ],
      "refused_by": [
       [
@@ -44091,9 +42627,48 @@
       ]
      ],
      "trials": 1
+    },
+    {
+     "pair": [
+      "159352",
+      "510360"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159352",
+      "515390"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
+    },
+    {
+     "pair": [
+      "159352",
+      "563330"
+     ],
+     "refused_by": [
+      [
+       "T-1y",
+       "WALKS_APART"
+      ]
+     ],
+     "trials": 1
     }
    ],
-   "refused_total": 399,
+   "refused_total": 356,
    "not_measurable": [
     [
      "159101",
@@ -44102,6 +42677,10 @@
     [
      "159101",
      "159636"
+    ],
+    [
+     "159102",
+     "159615"
     ],
     [
      "159102",
@@ -44120,8 +42699,12 @@
      "513700"
     ],
     [
-     "159102",
-     "520700"
+     "159105",
+     "159615"
+    ],
+    [
+     "159105",
+     "159718"
     ],
     [
      "159105",
@@ -44136,36 +42719,24 @@
      "159256"
     ],
     [
-     "159128",
+     "159125",
      "159636"
     ],
     [
-     "159129",
-     "159133"
-    ],
-    [
-     "159129",
-     "516120"
+     "159128",
+     "159636"
     ],
     [
      "159133",
      "516120"
     ],
     [
-     "159201",
-     "159221"
+     "159202",
+     "159688"
     ],
     [
      "159205",
      "159908"
-    ],
-    [
-     "159205",
-     "159977"
-    ],
-    [
-     "159212",
-     "159901"
     ],
     [
      "159213",
@@ -44177,11 +42748,31 @@
     ],
     [
      "159213",
-     "560770"
+     "562500"
     ],
     [
-     "159213",
-     "562500"
+     "159215",
+     "159300"
+    ],
+    [
+     "159215",
+     "159330"
+    ],
+    [
+     "159215",
+     "159358"
+    ],
+    [
+     "159215",
+     "510300"
+    ],
+    [
+     "159215",
+     "515800"
+    ],
+    [
+     "159215",
+     "563220"
     ],
     [
      "159217",
@@ -44194,10 +42785,6 @@
     [
      "159218",
      "563530"
-    ],
-    [
-     "159221",
-     "159222"
     ],
     [
      "159232",
@@ -44216,12 +42803,24 @@
      "563390"
     ],
     [
+     "159233",
+     "563760"
+    ],
+    [
      "159242",
      "159246"
     ],
     [
      "159242",
+     "159279"
+    ],
+    [
+     "159242",
      "159381"
+    ],
+    [
+     "159246",
+     "159279"
     ],
     [
      "159246",
@@ -44230,57 +42829,33 @@
     [
      "159246",
      "159381"
-    ],
-    [
-     "159246",
-     "159388"
-    ],
-    [
-     "159258",
-     "159526"
-    ],
-    [
-     "159258",
-     "159770"
-    ],
-    [
-     "159269",
-     "159747"
-    ],
-    [
-     "159269",
-     "513020"
-    ],
-    [
-     "159269",
-     "513150"
     ]
    ]
   },
   "families": {
-   "n_alias": 40,
-   "n_cross_name": 24,
-   "n_chains": 43,
-   "n_over_material_line": 5,
-   "total_cost_cny": 7445.5,
+   "n_alias": 37,
+   "n_cross_name": 22,
+   "n_chains": 42,
+   "n_over_material_line": 2,
+   "total_cost_cny": 1645.4,
    "cost_where_every_pair_held_cny": 0,
    "rows": [
     {
      "members": [
-      "159545",
-      "513950"
+      "159613",
+      "562920"
      ],
      "names": [
-      "恒生红利ETF",
-      "港股红利"
+      "信息安全ETF",
+      "嘉实信安"
      ],
      "money": {
-      "cheapest": "513950",
-      "cheapest_premium_pp": -0.3926,
-      "dearest": "159545",
-      "dearest_premium_pp": 0.1469,
-      "spread_pp": 0.5395,
-      "cost_cny": 539.5,
+      "cheapest": "562920",
+      "cheapest_premium_pp": -0.2522,
+      "dearest": "159613",
+      "dearest_premium_pp": 0.3523,
+      "spread_pp": 0.6046,
+      "cost_cny": 604.6,
       "material": true
      },
      "pair_stability": {
@@ -44291,96 +42866,25 @@
     },
     {
      "members": [
-      "159605",
-      "159607"
+      "159920",
+      "513550",
+      "513660"
      ],
      "names": [
-      "中概互联",
-      "互联中概"
+      "恒生ETF",
+      "港股通50ETF"
      ],
      "money": {
-      "cheapest": "159607",
-      "cheapest_premium_pp": -1.7464,
-      "dearest": "159605",
-      "dearest_premium_pp": -0.9871,
-      "spread_pp": 0.7593,
-      "cost_cny": 759.3,
+      "cheapest": "513660",
+      "cheapest_premium_pp": -1.0865,
+      "dearest": "159920",
+      "dearest_premium_pp": -0.0458,
+      "spread_pp": 1.0408,
+      "cost_cny": 1040.8,
       "material": true
      },
      "pair_stability": {
-      "n_pairs": 1,
-      "n_held_every_window": 0,
-      "all_pairs_hold": false
-     }
-    },
-    {
-     "members": [
-      "159608",
-      "562800"
-     ],
-     "names": [
-      "稀有金属",
-      "稀有金属ETF"
-     ],
-     "money": {
-      "cheapest": "159608",
-      "cheapest_premium_pp": -4.8034,
-      "dearest": "562800",
-      "dearest_premium_pp": 0.0151,
-      "spread_pp": 4.8185,
-      "cost_cny": 4818.5,
-      "material": true
-     },
-     "pair_stability": {
-      "n_pairs": 1,
-      "n_held_every_window": 0,
-      "all_pairs_hold": false
-     }
-    },
-    {
-     "members": [
-      "159612",
-      "159655"
-     ],
-     "names": [
-      "国泰标普",
-      "标普ETF"
-     ],
-     "money": {
-      "cheapest": "159655",
-      "cheapest_premium_pp": 7.2086,
-      "dearest": "159612",
-      "dearest_premium_pp": 7.9891,
-      "spread_pp": 0.7806,
-      "cost_cny": 780.6,
-      "material": true
-     },
-     "pair_stability": {
-      "n_pairs": 1,
-      "n_held_every_window": 0,
-      "all_pairs_hold": false
-     }
-    },
-    {
-     "members": [
-      "159866",
-      "513000"
-     ],
-     "names": [
-      "日经225ETF",
-      "日经ETF"
-     ],
-     "money": {
-      "cheapest": "159866",
-      "cheapest_premium_pp": -0.2198,
-      "dearest": "513000",
-      "dearest_premium_pp": 0.3278,
-      "spread_pp": 0.5476,
-      "cost_cny": 547.6,
-      "material": true
-     },
-     "pair_stability": {
-      "n_pairs": 1,
+      "n_pairs": 3,
       "n_held_every_window": 0,
       "all_pairs_hold": false
      }
@@ -44389,13 +42893,13 @@
   },
   "crosscheck": {
    "census_present": true,
-   "census_session": "2026-12-04",
+   "census_session": "2026-12-07",
    "census_window": [
-    "2025-11-25",
-    "2026-12-04"
+    "2025-11-26",
+    "2026-12-07"
    ],
-   "census_n_in_screen": 603,
-   "census_same_basket": 882,
+   "census_n_in_screen": 585,
+   "census_same_basket": 789,
    "same_window": true,
    "same_universe": true,
    "rule_identity_ok": true,
@@ -44412,56 +42916,57 @@
  "capacity_edge": {
   "status": "ok",
   "artifact": "results/etf_book_capacity_edge.json",
-  "session": "2026-12-04",
-  "evidence_cutoff": "2026-12-04",
-  "sentence": "同一笔单子（1,000,000 元、5 个名字等权），最近 60 个交易日里有 60 天过线、0 天不过线。今天这一行是 0.3716%（最弱的是 513140），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 2,691,075 元，离 1,000,000 元差 -1,691,075 元。今天还是这段窗里最好的一天（读数最低），所以这个 DENY 不是当天的运气。按这段窗的中位算，上限是 2,099,227 元；按最差的一天算，只有 1,828,617 元——「装不下 100 万」这句要换成「平常装得下多少」。",
+  "session": "2026-12-07",
+  "evidence_cutoff": "2026-12-07",
+  "sentence": "同一笔单子（1,000,000 元、5 个名字等权），最近 60 个交易日里有 60 天过线、0 天不过线。今天这一行是 0.2027%（最弱的是 159887），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 4,934,482 元，离 1,000,000 元差 -3,934,482 元。这段窗里读数从 0.1879% 到 0.2222%，今天落在中间。按这段窗的中位算，上限是 4,904,684 元；按最差的一天算，只有 4,499,630 元——「装不下 100 万」这句要换成「平常装得下多少」。",
   "summary": {
    "n_sessions": 60,
    "n_measurable": 60,
    "n_unmeasurable": 0,
    "n_passes": 60,
    "pass_rate": 1.0,
-   "reading_today_pct": 0.3716,
-   "binding_today": "513140",
-   "capital_where_at_line_today_cny": 2691075.2,
-   "reading_worst_pct": 0.5469,
-   "reading_best_pct": 0.3716,
-   "capital_min_cny": 1828616.76,
-   "capital_median_cny": 2099226.84,
-   "capital_max_cny": 2691075.2,
+   "reading_today_pct": 0.2027,
+   "binding_today": "159887",
+   "capital_where_at_line_today_cny": 4934481.85,
+   "reading_worst_pct": 0.2222,
+   "reading_best_pct": 0.1879,
+   "capital_min_cny": 4499629.58,
+   "capital_median_cny": 4904684.38,
+   "capital_max_cny": 5322552.56,
    "n_distinct_readings": 24,
    "distinct_readings_pct": [
-    0.3716,
-    0.3756,
-    0.394,
-    0.4258,
-    0.4468,
-    0.4503,
-    0.4639,
-    0.4744,
-    0.4764,
-    0.4784,
-    0.4881,
-    0.4948,
-    0.4993,
-    0.5049,
-    0.5079,
-    0.5182,
-    0.5185,
-    0.5285,
-    0.5364,
-    0.5375,
-    0.5414,
-    0.5431,
-    0.5465,
-    0.5469
+    0.1879,
+    0.1895,
+    0.1918,
+    0.1992,
+    0.2025,
+    0.2027,
+    0.2033,
+    0.2039,
+    0.2042,
+    0.2049,
+    0.206,
+    0.2062,
+    0.2091,
+    0.2099,
+    0.2119,
+    0.2128,
+    0.2137,
+    0.2145,
+    0.2152,
+    0.2166,
+    0.2186,
+    0.2188,
+    0.2206,
+    0.2222
    ],
    "binding_names": [
-    "513140"
+    "159887",
+    "515300"
    ],
    "lens_cny": 1000000.0,
    "line_pct": 1.0,
-   "gap_to_lens_cny": -1691075.2,
+   "gap_to_lens_cny": -3934481.85,
    "verdict": "ABOVE_LINE_EVERY_SESSION",
    "n_names": 5
   },
@@ -45371,23 +43876,23 @@
  "positions": {
   "status": "ok",
   "artifact": "results/etf_book_positions.json",
-  "asof": "2026-12-04",
-  "ledger_bar": "2026-12-04",
-  "ticket_bar": "2026-12-04",
+  "asof": "2026-12-07",
+  "ledger_bar": "2026-12-07",
+  "ticket_bar": "2026-12-07",
   "verdict": "PRINTED_ROWS_REBUILD_THE_BOOK",
   "printed_rows": 0,
   "book_rows": 5,
   "unexplained": [],
   "unexplained_total_cny": 0,
   "unexplained_unpriced_rows": 0,
-  "ledger_action": "kept",
+  "ledger_action": "added",
   "ledger_row": {
-   "bar": "2026-12-04",
+   "bar": "2026-12-07",
    "kind": "execution",
-   "ticket": "TICKET-2026-12-04.json",
-   "k": 0.431074,
-   "risk_book_cny": 431074.2,
-   "cash_cny": 568925.8,
+   "ticket": "TICKET-2026-12-07.json",
+   "k": 0.431161,
+   "risk_book_cny": 431161.5,
+   "cash_cny": 568838.5,
    "holdings": [
     {
      "symbol": "159519",
@@ -45397,48 +43902,48 @@
     },
     {
      "symbol": "159655",
-     "lots": 448,
-     "price": 1.923,
-     "amount_cny": 86150.4
+     "lots": 451,
+     "price": 1.91,
+     "amount_cny": 86141.0
     },
     {
      "symbol": "510760",
-     "lots": 683,
-     "price": 1.263,
-     "amount_cny": 86262.9
+     "lots": 688,
+     "price": 1.254,
+     "amount_cny": 86275.2
     },
     {
      "symbol": "512040",
-     "lots": 729,
-     "price": 1.183,
-     "amount_cny": 86240.7
+     "lots": 715,
+     "price": 1.207,
+     "amount_cny": 86300.5
     },
     {
      "symbol": "513690",
-     "lots": 781,
-     "price": 1.104,
-     "amount_cny": 86222.4
+     "lots": 777,
+     "price": 1.11,
+     "amount_cny": 86247.0
     }
    ],
    "actions": [],
    "source_face": "results/etf_book_swap_stack.json"
   },
   "next_order_base": {
-   "bar": "2026-12-04",
+   "bar": "2026-12-07",
    "kind": "execution",
    "arrival": "declared",
    "arrival_actions": 0,
    "source": "execution_row",
-   "risk_book_cny": 431074.2,
-   "cash_cny": 568925.8,
+   "risk_book_cny": 431161.5,
+   "cash_cny": 568838.5,
    "holdings": 5,
-   "superseded_execution_bar": "2026-12-04"
+   "superseded_execution_bar": "2026-12-07"
   },
   "base_divergence": [],
   "base_divergence_total_cny": 0.0,
   "accrual": {
    "status": "NO_NEW_BAR",
-   "from_bar": "2026-12-04",
+   "from_bar": "2026-12-07",
    "rows": 0,
    "written": 0,
    "kept": 0,
@@ -45450,37 +43955,37 @@
    "repo_quotes": 3782,
    "rate_latest_bar": "2026-12-04",
    "rate_latest": 1.105,
-   "valued_upto_bar": "2026-12-04"
+   "valued_upto_bar": "2026-12-07"
   },
   "replay": {
-   "start_bar": "2026-11-06",
+   "start_bar": "2026-11-09",
    "bars": 20,
-   "legs_first_bar": 445004.6,
-   "legs_last_bar": 431074.2,
-   "legs_ret": -0.03130395,
-   "cash_interest_cny": 556.09,
+   "legs_first_bar": 445071.8,
+   "legs_last_bar": 431161.5,
+   "legs_ret": -0.03125406,
+   "cash_interest_cny": 501.25,
    "identity_delta_cny": 0.0,
    "identity_status": "PRICED_BAR",
    "identity_holds": true,
    "base_bar_missing_closes": [],
-   "base_bar_last_priced_day": "2026-12-04",
-   "rf_missing_bars": 0,
+   "base_bar_last_priced_day": "2026-12-07",
+   "rf_missing_bars": 1,
    "stale_bars": 0
   },
   "engine_book": {
    "tail": {
     "source": "results/etf_book_order/ledger.jsonl",
-    "bar": "2026-12-04",
-    "nav_units": 1.45233439,
+    "bar": "2026-12-07",
+    "nav_units": 1.45397594,
     "k": 0.45663,
-    "rf": 3.192e-05
+    "rf": 9.082e-05
    },
    "divergence": {
-    "book_k": 0.431074,
+    "book_k": 0.431161,
     "engine_k": 0.45663,
     "book_nav_cny": 1000000.0,
-    "k_gap": 0.025556,
-    "notional_gap_cny": 25556.0
+    "k_gap": 0.025469,
+    "notional_gap_cny": 25469.0
    }
   },
   "caveats": [
@@ -46279,10 +44784,10 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 454.5,
+  "owner_silent_h": 455.0,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 454.5 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 455.0 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
