@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2585,
+  "round_no": 2586,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3559,5 +3559,22 @@
     "current": "CEO 页的车道块把「今日待采」整类丢了：8 条追平 / 1 条退役旁边写着「全部 16 条都追平」；补上这一类并把「全绿」句改成只在真的全绿时说",
     "latest_artifact": "docs/live_usage/LIVE-2026-12-07.md（23:36 重生成·selftest ALL PASS·车道块 11 追平 / 4 今日待采 / 0 落后 / 1 退役）+ docs/daily_report/REPORT-2026-12-07.md（风险带同步 12-07）",
     "next_milestone": "把剩下的冒烟红按写手重跑清一遍：universe-cut 0.24 vs 0.26、carry 页自戳记、battle report 的 p50、phase-gate 翻转四类（≤48h）"
+  },
+  "s6_note_r2586": "the dead session's 4-leg slice already closed at 23:44 (chain_done, nonzero=[]); this round re-ran the verification legs instead (dualrun / compute_audit / py_watermark / update_daily / attrition) and paid the five smoke reds face by face. Full 510-leg chain NOT run this round.",
+  "r2586": {
+    "watermark": "green (watermark_red red=false, lane=healthy)",
+    "smoke_inherited": "results/_smoke_r2586.out.txt finished 2026-12-08T00:03:44: 877 legs, 872 pass, 5 fail",
+    "smoke_reds_healed": {
+      "etf_book_supply_gate_decision": "run -> CALIBER_IRRELEVANT_TO_MONEY (executed=nobond_vt08_adopted), --check OK 10/10",
+      "etf_book_permission_vs_size": "run -> SIZE_IS_THE_ONLY_KNOB, check OK (permission=ADMIT lot=TRADABLE_AT_1000000 rows=5)",
+      "etf_book_admission_gap": "run -> NONE_PASSES_THE_FIRST_DOOR, check OK (candidates=4)",
+      "etf_book_premium_swap": "sheet -> SWAP_ADVISED (legs=5 stretched=1 saving 4030.9 CNY), --check ok=true moved_inputs=[]",
+      "etf_book_premium_line_class": "run -> --check ok=true problems=[]"
+    },
+    "product_landed": "Tools/face_panel_generation_census.py + research/FACE-PANEL-GENERATION-CENSUS.md + results/face_panel_generation_census.json + qa/panel-generation-census-r2583.md committed (a green face left uncommitted by the r2583 window, r2480 family); verdict GENERATIONS_DIVERGE 29 stamped faces / 3 generations / 10 behind, live generation c706a3f31a238b60 @ 2026-12-07",
+    "smoke_relaunch": "results/_smoke_r2586b.out.txt started detached 00:05 (pythonw), still walking at report time",
+    "contention": "rc0 PEER_IDLE_ALIVE (peers pid 8656 / 10644 both idle, 0 writes inside the overlap)",
+    "orphans": 1,
+    "s05": "fleet/orders 119 vs ack set -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept"
   }
 }
