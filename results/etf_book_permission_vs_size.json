@@ -1,6 +1,6 @@
 {
  "face": "etf_book_permission_vs_size",
- "generated": "2026-12-07T22:39:05",
+ "generated": "2026-12-08T00:02:23",
  "evidence_cutoff": "2026-12-07",
  "question": "same close, two words: does changing the size buy the year test back?",
  "verdict": "SIZE_IS_THE_ONLY_KNOB",
@@ -63,10 +63,10 @@
  "lot_word": {
   "path": "results/etf_book_ticket_floor.json",
   "word": "TRADABLE_AT_1000000",
-  "asof_bar": "2026-12-04",
-  "ticket_file": "results/etf_book_order/TICKET-2026-12-04-card.json",
-  "residual_pct_nav": 0.1543,
-  "min_capital_cny": 14765.17,
+  "asof_bar": "2026-12-07",
+  "ticket_file": "results/etf_book_order/TICKET-2026-12-07-card.json",
+  "residual_pct_nav": 0.1644,
+  "min_capital_cny": 14744.06,
   "answers": "can 100-share lots be bought at this capital"
  },
  "line": {
@@ -81,7 +81,7 @@
    "delta_cny": -14113.53,
    "best_year": "2025",
    "best_year_pct": 43.062682,
-   "source_generated": "2026-12-07T22:39:05+0800",
+   "source_generated": "2026-12-08T00:02:22+0800",
    "source_cutoff": "2026-12-07"
   },
   {
@@ -91,7 +91,7 @@
    "delta_cny": -28227.06,
    "best_year": "2025",
    "best_year_pct": 43.062682,
-   "source_generated": "2026-12-07T22:39:05+0800",
+   "source_generated": "2026-12-08T00:02:22+0800",
    "source_cutoff": "2026-12-07"
   },
   {
@@ -101,7 +101,7 @@
    "delta_cny": -56454.12,
    "best_year": "2025",
    "best_year_pct": 43.062682,
-   "source_generated": "2026-12-07T22:39:05+0800",
+   "source_generated": "2026-12-08T00:02:22+0800",
    "source_cutoff": "2026-12-07"
   },
   {
@@ -111,7 +111,7 @@
    "delta_cny": -112908.23,
    "best_year": "2025",
    "best_year_pct": 43.062682,
-   "source_generated": "2026-12-07T22:39:05+0800",
+   "source_generated": "2026-12-08T00:02:22+0800",
    "source_cutoff": "2026-12-07"
   },
   {
@@ -121,7 +121,7 @@
    "delta_cny": -225816.46,
    "best_year": "2025",
    "best_year_pct": 43.062682,
-   "source_generated": "2026-12-07T22:39:05+0800",
+   "source_generated": "2026-12-08T00:02:22+0800",
    "source_cutoff": "2026-12-07"
   }
  ],
@@ -136,36 +136,36 @@
   {
    "capital_cny": 250000.0,
    "verdict": "RESIDUAL_TOO_BIG_AT_250000",
-   "residual_pct_nav": 0.6894,
+   "residual_pct_nav": 0.6987,
    "unfilled": []
   },
   {
    "capital_cny": 500000.0,
    "verdict": "TRADABLE_AT_500000",
-   "residual_pct_nav": 0.3021,
+   "residual_pct_nav": 0.3183,
    "unfilled": []
   },
   {
    "capital_cny": 1000000.0,
    "verdict": "TRADABLE_AT_1000000",
-   "residual_pct_nav": 0.1543,
+   "residual_pct_nav": 0.1644,
    "unfilled": []
   },
   {
    "capital_cny": 2000000.0,
    "verdict": "TRADABLE_AT_2000000",
-   "residual_pct_nav": 0.0617,
+   "residual_pct_nav": 0.0724,
    "unfilled": []
   },
   {
    "capital_cny": 4000000.0,
    "verdict": "TRADABLE_AT_4000000",
-   "residual_pct_nav": 0.0527,
+   "residual_pct_nav": 0.0266,
    "unfilled": []
   }
  ],
  "sentences": [
-  "在 2026-12-04 这一档，同一张 ¥1,000,000 的单上挂着 3 个词，别把它们读成一件事：整手面在 2026-12-04 读 **TRADABLE_AT_1000000**（5 名各至少 1 手、残差 0.1543% NAV）——它数的是 100 份一手，不是许可；许可词见下一条，两本不同的书各说各的。",
+  "在 2026-12-07 这一档，同一张 ¥1,000,000 的单上挂着 3 个词，别把它们读成一件事：整手面在 2026-12-07 读 **TRADABLE_AT_1000000**（5 名各至少 1 手、残差 0.1644% NAV）——它数的是 100 份一手，不是许可；许可词见下一条，两本不同的书各说各的。",
   "许可词有两个，各属一本不同的书：这张票实际记的构造 **ticket_construction_plain_plus_overlay** 读 **ADMIT**（五项全过：Y1_positive_years_share、Y2_median_positive、Y3_worst_year、Y4_top2_share、C1_capacity）；被判的那本书 **nobond_vt08_adopted** 读 **UNADJUDICABLE_PHASE**，没过的是 Y4_top2_share（两年集中度 70.66% vs 线 70.00%）——两个词不是同一个测量的两种读法，票的词说「这张票能记」，书的词说「这本书的年份形状过不过线」。",
   "本条要回答的是「改尺寸能不能换来许可」：从 250,000 到 4,000,000，两年份额恒为 71.45%（线 70.00%），到线的距离恒为 -3.93pp——换成本金只是同一段距离值不同的钱（-14,114 → -225,816），所以**缩放这张单不会让判词翻面**。",
   "要翻面，改的是**年形状**不是本金：2025 那一年少 3.93pp，换成当时 100 万本金上就是 -56,454 元，top-2 才回到线下——这与「等几年再说」是两件事，也与「买小一点」是两件事。",
@@ -194,7 +194,7 @@
   },
   "floor": {
    "path": "results/etf_book_ticket_floor.json",
-   "sha16": "0019e50425950819"
+   "sha16": "9f12c7a97de6a807"
   },
   "money": {
    "path": "results/etf_book_year_concentration_money.json",
