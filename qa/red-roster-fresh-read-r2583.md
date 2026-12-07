@@ -49,23 +49,48 @@ The roster's own words split it 1 / 4 / 19:
   by a full 879-leg run.** That is the structural fact this round measured, and it is
   why the repair order cannot be established from a summary file alone.
 
-## The two that are actual defects, named to the assertion
+## The two legs that are not STALE, read down to the artefact
 
-1. `product: etf_book_premium_forward (every bucket re-derives)` → **RED_OTHER**. Re-run
-   directly: `FAIL: panel.session_field 'evidence_cutoff' != re-derived 'base_bar'`.
-   The face declares which panel field dates the session, and the check derives a
-   different field from the same panel. One of the two names is wrong; this is the
-   r2386/r2475 family ("which field issued this date"), not a stale page.
-2. `product: CEO one-pager (bars, dates and cash constraints agree)` → **RED_SELFTEST**.
+1. `product: etf_book_premium_forward (every bucket re-derives)` → **RED_OTHER, and
+   after reading the artefact it is provenance-stale, not arithmetic-wrong.**
+   Re-run directly: `FAIL: panel.session_field 'evidence_cutoff' != re-derived
+   'base_bar'`. Read the two artefacts side by side:
+
+   | | published face `results/etf_premium/PREMIUM-FORWARD.json` (19:16) | live ticket `TICKET-2026-12-07.json` |
+   |---|---|---|
+   | `ticket_session` | 2026-12-07 | 2026-12-07 (via `pp.ticket_session`) |
+   | answering field | `evidence_cutoff` | `base_bar` (session=None, base_bar=2026-12-07) |
+
+   **Same day, different field name.** The session is resolved through the shared
+   fallback chain session → `base_bar` → `evidence_cutoff` → `feed_status.ticket_bar`;
+   the ticket now carries `base_bar`, so the same day is now answered by a different
+   key. `check()` compares the key name (`for k in ("ticket_session", "session_field",
+   …)`, L927-931), so a benign provenance change reads as a defect until the writer
+   re-runs. Verdict: **the chain's invoice — `run` republishes with the same numbers
+   and `session_field=base_bar`.** The residual observation (not a fix this round):
+   the r1609 contract is "today must be the ticket's own bar" — the day — so a name
+   comparison makes a fallback chain's own behaviour look like a fault (r1850 family:
+   a red that only a re-run can clear).
+2. `product: CEO one-pager (bars, dates and cash constraints agree)` → **RED_SELFTEST,
+   and the only real defect on the roster.**
    `python scripts/ceo_live_usage.py --selftest` ends with
    `FAIL ['the page says whether the ticket gets stopped by its own rule (r2218)',
    'a breached gate says stop on the page and never prints 不提示 (r2218)']` — the
    page-side r2218 contract is not met by the current page, and the rest of the
    87-leg selftest passes.
 
-Both are code faces (`scripts/etf_book_premium_forward.py` /
-`scripts/ceo_live_usage.py`), so under this round's contention they are **named, not
-touched**.
+Only the second is a code face (`scripts/ceo_live_usage.py`); both are **named, not
+touched** under this round's contention.
+
+### Erratum (same round, 22:2x)
+
+An earlier version of this card said of the forward leg "one of the two names is
+wrong". That was wrong, and the artefacts say so: the two sides name the **same day**
+(2026-12-07) and differ only in which key answered the fallback chain. Corrected in
+place above; the roster count moves from "2 real defects" to **1 real defect + 1
+provenance-stale invoice**. The rc=1 from both `check` / `--selftest` runs is the
+finding, not an environment error: they reproduce on demand and the failing assertion
+is quoted verbatim above.
 
 ## One tool-honesty finding
 
@@ -89,4 +114,4 @@ entry can say which.**
 
 Ledger line for the round report (this body's only entry):
 
-`2026-12-07T22:2x | r2583 dup-body | bm-c | CONTENTION rc=3 (peer pid 8656 alive, 37 shared faces written before this body started; its chain slices at 21:53/22:07) -> new files only. Product = fresh read of the 24-red roster: 1 healed since the smoke, 5 of 6 remaining reds are STALE invoices, 16 legs have no check entry (only a full run can re-ask them), and the 2 real defects are named to the assertion (premium_forward panel.session_field vs base_bar; ceo_live_usage r2218 two legs). Read-only proof: smoke_red_recheck newly_dirty_paths=[]. No state bump (peer owns 2583).`
+`2026-12-07T22:2x | r2583 dup-body | bm-c | CONTENTION rc=3 (peer pid 8656 alive, 37 shared faces written before this body started; its chain slices at 21:53/22:07) -> new files only. Product = fresh read of the 24-red roster: 1 healed since the smoke, 5 of 6 remaining reds are STALE invoices, 16 legs have no check entry (only a full run can re-ask them), and the 2 non-STALE legs are read to the artefact -- premium_forward is provenance-stale (same day 2026-12-07, answering key evidence_cutoff vs base_bar), ceo_live_usage carries the roster's only real defect (r2218 two legs). Read-only proof: smoke_red_recheck newly_dirty_paths=[]. No state bump (peer owns 2583).`
