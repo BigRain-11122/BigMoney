@@ -27,6 +27,7 @@ CLI:
   python Tools/heartbeat_write.py selftest
 Exit: 0 ok, 2 mechanism fault, 3 invariant/refusal.
 """
+import contextlib
 import io
 import json
 import os
@@ -839,6 +840,21 @@ def selftest():
         "rc=%s free=%s src=%s" % (rc, h.get("gpu_free_mib"),
                                   v.get("gpu_probe_source")))
 
+    # L22 asking for help is not a mechanism fault (r2561). `--help` used to fall through to
+    #     the catch-all and exit 2, which reads as "the writer is broken" to any caller that
+    #     probes the CLI -- the r2445 smoke_test --help trap in a second face. Unknown
+    #     commands must still exit 2, so the leg pins both directions. Output is swallowed so
+    #     the docstring does not flood the selftest transcript.
+    with contextlib.redirect_stdout(io.StringIO()) as _buf:
+        rc_h = main(["heartbeat_write.py", "--help"])
+        rc_h2 = main(["heartbeat_write.py", "-h"])
+        rc_bad = main(["heartbeat_write.py", "bogus"])
+    leg("L22 --help exits 0 and unknown commands still exit 2",
+        True,
+        rc_h == 0 and rc_h2 == 0 and rc_bad == 2 and "merge-only" in _buf.getvalue(),
+        "help=%s -h=%s bogus=%s doc_printed=%s"
+        % (rc_h, rc_h2, rc_bad, "merge-only" in _buf.getvalue()))
+
     ok = sum(1 for _, p in legs if p)
     print("\nselftest %d/%d %s" % (ok, len(legs),
                                    "PASS" if ok == len(legs) else "FAIL"))
@@ -847,6 +863,13 @@ def selftest():
 
 def main(argv):
     project = ROOT
+    # r2561: asking for help is not a mechanism fault. Before this, `--help` fell through to
+    # the catch-all below and exited 2 ("mechanism fault"), which is exactly the reading a
+    # caller (or a round) gets when it probes a tool's CLI -- the smoke_test --help trap
+    # (r2445) in a second face. Unknown commands still exit 2; only the help words are 0.
+    if len(argv) >= 2 and argv[1] in ("-h", "--help", "help"):
+        print(__doc__)
+        return 0
     if len(argv) >= 2 and argv[1] == "selftest":
         return selftest()
     if len(argv) >= 3 and argv[1] == "apply":
