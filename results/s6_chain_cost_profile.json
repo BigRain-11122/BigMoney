@@ -1,0 +1,9169 @@
+{
+ "generated": "2026-12-07T10:13:25",
+ "evidence_cutoff": "2026-12-07",
+ "machine": "bm-c",
+ "ledger": "results/_s6chain_progress.bm-c.jsonl",
+ "ledger_lines_bad": 0,
+ "legs_in_table": 506,
+ "legs_with_timing": 507,
+ "legs_in_table_never_timed": [
+  "etf_book_admission_gap"
+ ],
+ "legs_in_ledger_not_in_table": [
+  "etf_book_commodity_floor_width",
+  "promotion_provenance"
+ ],
+ "rounds_on_record": 269,
+ "full_chain_rounds": 47,
+ "total_leg_seconds_logged": 312972.0,
+ "top10_share_pct": 25.5,
+ "legs": [
+  {
+   "leg": "etf_book_atlas_family",
+   "script": "scripts/etf_book_atlas_arms_rebuild.py",
+   "mode": "",
+   "runs": 29,
+   "nonzero_runs": 19,
+   "median_sec": 921.2,
+   "p90_sec": 1097.9,
+   "max_sec": 1184.4,
+   "total_sec": 20336.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_pre2020_write",
+   "script": "scripts/etf_book_pre2020.py",
+   "mode": "refresh",
+   "runs": 41,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1154.6,
+   "max_sec": 1281.7,
+   "total_sec": 12692.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_min_capital",
+   "script": "scripts/etf_book_min_capital.py",
+   "mode": "run",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 390.2,
+   "p90_sec": 421.2,
+   "max_sec": 434.6,
+   "total_sec": 11971.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_equity_alpha",
+   "script": "scripts/etf_equity_alpha.py",
+   "mode": "run",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 243.0,
+   "p90_sec": 290.0,
+   "max_sec": 304.4,
+   "total_sec": 6216.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_sign_pit_combo",
+   "script": "scripts/etf_sign_pit_combo.py",
+   "mode": "run",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 137.1,
+   "p90_sec": 169.0,
+   "max_sec": 240.0,
+   "total_sec": 5600.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_sign_cells",
+   "script": "scripts/etf_sign_cells.py",
+   "mode": "run",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 134.8,
+   "p90_sec": 160.4,
+   "max_sec": 179.0,
+   "total_sec": 5474.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "scorecard",
+   "script": "scripts/strategy_scorecard.py",
+   "mode": "",
+   "runs": 90,
+   "nonzero_runs": 2,
+   "median_sec": 33.7,
+   "p90_sec": 123.9,
+   "max_sec": 334.0,
+   "total_sec": 5384.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_exposure_ladder",
+   "script": "scripts/etf_book_exposure_ladder.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 49.5,
+   "p90_sec": 400.1,
+   "max_sec": 466.2,
+   "total_sec": 4460.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_causal_rebuild",
+   "script": "scripts/etf_book_causal_rebuild.py",
+   "mode": "run",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 100.1,
+   "p90_sec": 112.8,
+   "max_sec": 125.3,
+   "total_sec": 3893.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_volgate",
+   "script": "scripts/etf_book_volgate.py",
+   "mode": "",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 116.8,
+   "p90_sec": 162.0,
+   "max_sec": 170.6,
+   "total_sec": 3857.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_sleeve_gate",
+   "script": "scripts/etf_book_sleeve_gate.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 97.8,
+   "p90_sec": 218.0,
+   "max_sec": 242.4,
+   "total_sec": 3851.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "reader_text_audit",
+   "script": "scripts/reader_text_audit.py",
+   "mode": "run",
+   "runs": 28,
+   "nonzero_runs": 15,
+   "median_sec": 122.4,
+   "p90_sec": 143.8,
+   "max_sec": 252.1,
+   "total_sec": 3671.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_band_ruler",
+   "script": "scripts/etf_book_band_ruler.py",
+   "mode": "check",
+   "runs": 41,
+   "nonzero_runs": 1,
+   "median_sec": 50.0,
+   "p90_sec": 216.4,
+   "max_sec": 229.8,
+   "total_sec": 3668.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_overnight_gap",
+   "script": "scripts/etf_book_overnight_gap.py",
+   "mode": "run",
+   "runs": 35,
+   "nonzero_runs": 0,
+   "median_sec": 97.0,
+   "p90_sec": 110.2,
+   "max_sec": 351.9,
+   "total_sec": 3539.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_open_slicing",
+   "script": "scripts/etf_book_open_slicing.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 104.8,
+   "p90_sec": 121.0,
+   "max_sec": 245.5,
+   "total_sec": 3364.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_exposure_timing",
+   "script": "scripts/etf_book_exposure_timing.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 49.4,
+   "p90_sec": 311.0,
+   "max_sec": 347.7,
+   "total_sec": 3357.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_spanning",
+   "script": "scripts/etf_book_spanning.py",
+   "mode": "",
+   "runs": 46,
+   "nonzero_runs": 0,
+   "median_sec": 70.6,
+   "p90_sec": 84.3,
+   "max_sec": 89.5,
+   "total_sec": 3301.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_sign_pit",
+   "script": "scripts/etf_sign_pit.py",
+   "mode": "run",
+   "runs": 40,
+   "nonzero_runs": 0,
+   "median_sec": 81.5,
+   "p90_sec": 94.4,
+   "max_sec": 117.8,
+   "total_sec": 3289.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_risk",
+   "script": "scripts/idx_fut_carry_risk.py",
+   "mode": "run",
+   "runs": 66,
+   "nonzero_runs": 0,
+   "median_sec": 45.8,
+   "p90_sec": 54.7,
+   "max_sec": 61.3,
+   "total_sec": 3090.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_width_return",
+   "script": "scripts/etf_book_width_return.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 379.0,
+   "max_sec": 428.9,
+   "total_sec": 3030.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_ceo_page",
+   "script": "scripts/etf_book_ceo_page.py",
+   "mode": "run",
+   "runs": 63,
+   "nonzero_runs": 0,
+   "median_sec": 47.5,
+   "p90_sec": 54.4,
+   "max_sec": 65.5,
+   "total_sec": 2972.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_idle_cash",
+   "script": "scripts/etf_book_idle_cash.py",
+   "mode": "",
+   "runs": 60,
+   "nonzero_runs": 4,
+   "median_sec": 47.8,
+   "p90_sec": 54.8,
+   "max_sec": 70.6,
+   "total_sec": 2907.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_order",
+   "script": "scripts/etf_book_order.py",
+   "mode": "run",
+   "runs": 55,
+   "nonzero_runs": 0,
+   "median_sec": 51.5,
+   "p90_sec": 60.1,
+   "max_sec": 126.6,
+   "total_sec": 2906.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "vol_target_gate",
+   "script": "scripts/etf_book_vol_target_gate.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 49.8,
+   "p90_sec": 241.6,
+   "max_sec": 248.6,
+   "total_sec": 2861.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_forward",
+   "script": "scripts/etf_book_forward.py",
+   "mode": "",
+   "runs": 47,
+   "nonzero_runs": 0,
+   "median_sec": 56.2,
+   "p90_sec": 64.5,
+   "max_sec": 234.4,
+   "total_sec": 2811.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_sign_enum",
+   "script": "scripts/etf_sign_enum.py",
+   "mode": "run",
+   "runs": 40,
+   "nonzero_runs": 0,
+   "median_sec": 70.0,
+   "p90_sec": 79.9,
+   "max_sec": 98.2,
+   "total_sec": 2807.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_sign_stability",
+   "script": "scripts/etf_sign_stability.py",
+   "mode": "run",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 71.7,
+   "p90_sec": 80.6,
+   "max_sec": 87.5,
+   "total_sec": 2788.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "futures_overlay_fliprate_paths",
+   "script": "scripts/futures_overlay_fliprate_paths.py",
+   "mode": "",
+   "runs": 47,
+   "nonzero_runs": 0,
+   "median_sec": 58.2,
+   "p90_sec": 66.2,
+   "max_sec": 81.2,
+   "total_sec": 2727.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_vol_window_phase",
+   "script": "scripts/etf_book_vol_window_phase.py",
+   "mode": "",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 50.9,
+   "p90_sec": 187.2,
+   "max_sec": 201.7,
+   "total_sec": 2713.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_production",
+   "script": "scripts/etf_book_production.py",
+   "mode": "",
+   "runs": 45,
+   "nonzero_runs": 0,
+   "median_sec": 60.0,
+   "p90_sec": 68.0,
+   "max_sec": 84.2,
+   "total_sec": 2693.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "permission_persistence",
+   "script": "scripts/etf_book_permission_persistence.py",
+   "mode": "",
+   "runs": 36,
+   "nonzero_runs": 5,
+   "median_sec": 49.8,
+   "p90_sec": 141.8,
+   "max_sec": 156.5,
+   "total_sec": 2597.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_entry_gate",
+   "script": "scripts/etf_book_entry_gate.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 84.5,
+   "p90_sec": 93.6,
+   "max_sec": 96.7,
+   "total_sec": 2503.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_futures_contracts",
+   "script": "scripts/update_futures_contracts.py",
+   "mode": "run",
+   "runs": 55,
+   "nonzero_runs": 1,
+   "median_sec": 34.9,
+   "p90_sec": 87.5,
+   "max_sec": 219.2,
+   "total_sec": 2462.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_vol_window_edge",
+   "script": "scripts/etf_book_vol_window_edge.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 50.7,
+   "p90_sec": 199.4,
+   "max_sec": 222.0,
+   "total_sec": 2430.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_cost_tape",
+   "script": "scripts/etf_book_cost_tape.py",
+   "mode": "",
+   "runs": 30,
+   "nonzero_runs": 4,
+   "median_sec": 49.8,
+   "p90_sec": 179.8,
+   "max_sec": 195.5,
+   "total_sec": 2405.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "futures_overlay_sweep",
+   "script": "scripts/futures_overlay_sweep.py",
+   "mode": "",
+   "runs": 48,
+   "nonzero_runs": 0,
+   "median_sec": 50.4,
+   "p90_sec": 57.2,
+   "max_sec": 67.5,
+   "total_sec": 2398.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_leg_attribution",
+   "script": "scripts/etf_book_leg_attribution.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 49.6,
+   "p90_sec": 178.2,
+   "max_sec": 193.6,
+   "total_sec": 2390.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "futures_overlay_fliprate",
+   "script": "scripts/futures_overlay_fliprate.py",
+   "mode": "",
+   "runs": 47,
+   "nonzero_runs": 0,
+   "median_sec": 49.5,
+   "p90_sec": 59.3,
+   "max_sec": 74.9,
+   "total_sec": 2376.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_sleeve_paths",
+   "script": "scripts/etf_book_sleeve_paths.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 49.3,
+   "p90_sec": 189.7,
+   "max_sec": 209.6,
+   "total_sec": 2365.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "do_or_wait",
+   "script": "scripts/etf_book_do_or_wait.py",
+   "mode": "",
+   "runs": 37,
+   "nonzero_runs": 0,
+   "median_sec": 70.1,
+   "p90_sec": 83.1,
+   "max_sec": 85.5,
+   "total_sec": 2288.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_width_null_production",
+   "script": "scripts/etf_book_width_null_production.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 80.7,
+   "p90_sec": 87.8,
+   "max_sec": 115.0,
+   "total_sec": 2233.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_width_positive_control",
+   "script": "scripts/etf_book_width_positive_control.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 81.0,
+   "p90_sec": 91.1,
+   "max_sec": 94.7,
+   "total_sec": 2191.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cash_shelf_build_out_plan",
+   "script": "scripts/cash_shelf_build_out_plan.py",
+   "mode": "",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 44.3,
+   "p90_sec": 134.1,
+   "max_sec": 141.7,
+   "total_sec": 2182.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_causal_headline",
+   "script": "scripts/etf_book_causal_headline.py",
+   "mode": "run",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 55.2,
+   "p90_sec": 65.7,
+   "max_sec": 72.0,
+   "total_sec": 2179.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "face_orphan_census",
+   "script": "scripts/face_orphan_census.py",
+   "mode": "check",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 72.9,
+   "p90_sec": 93.5,
+   "max_sec": 99.9,
+   "total_sec": 2156.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_entry_lag",
+   "script": "scripts/etf_book_entry_lag.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 84.2,
+   "p90_sec": 92.9,
+   "max_sec": 95.9,
+   "total_sec": 2131.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "data_lane_tail_certification",
+   "script": "scripts/data_lane_freshness.py",
+   "mode": "certify",
+   "runs": 98,
+   "nonzero_runs": 0,
+   "median_sec": 1.8,
+   "p90_sec": 59.4,
+   "max_sec": 184.7,
+   "total_sec": 2101.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "derisk_rule_write",
+   "script": "scripts/etf_book_derisk_rule.py",
+   "mode": "run",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 78.6,
+   "p90_sec": 92.4,
+   "max_sec": 162.5,
+   "total_sec": 2099.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_premium",
+   "script": "scripts/etf_premium_face.py",
+   "mode": "fetch",
+   "runs": 40,
+   "nonzero_runs": 3,
+   "median_sec": 0.8,
+   "p90_sec": 189.1,
+   "max_sec": 900.0,
+   "total_sec": 2099.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_flip_contamination",
+   "script": "scripts/etf_book_flip_contamination.py",
+   "mode": "run",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 71.0,
+   "p90_sec": 76.7,
+   "max_sec": 86.9,
+   "total_sec": 2049.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_reader_faces",
+   "script": "scripts/etf_book_reader_faces.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 96.6,
+   "p90_sec": 131.3,
+   "max_sec": 141.4,
+   "total_sec": 2024.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cash_shelf_inflight_carry",
+   "script": "scripts/cash_shelf_inflight_carry.py",
+   "mode": "",
+   "runs": 33,
+   "nonzero_runs": 1,
+   "median_sec": 48.1,
+   "p90_sec": 100.9,
+   "max_sec": 110.1,
+   "total_sec": 1987.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_concentration",
+   "script": "scripts/etf_book_concentration.py",
+   "mode": "run",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 61.1,
+   "p90_sec": 71.8,
+   "max_sec": 76.6,
+   "total_sec": 1955.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_capacity_rule",
+   "script": "scripts/etf_book_capacity_rule.py",
+   "mode": "run",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 62.5,
+   "p90_sec": 70.6,
+   "max_sec": 77.4,
+   "total_sec": 1923.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_size_rulers_write",
+   "script": "scripts/etf_book_size_rulers_decision.py",
+   "mode": "run",
+   "runs": 37,
+   "nonzero_runs": 3,
+   "median_sec": 53.5,
+   "p90_sec": 58.6,
+   "max_sec": 61.8,
+   "total_sec": 1923.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "event_exec_gate",
+   "script": "scripts/event_exec_gate.py",
+   "mode": "refresh",
+   "runs": 60,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 152.2,
+   "max_sec": 235.1,
+   "total_sec": 1910.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "import_git_coverage",
+   "script": "scripts/import_git_coverage.py",
+   "mode": "check",
+   "runs": 12,
+   "nonzero_runs": 1,
+   "median_sec": 156.4,
+   "p90_sec": 197.0,
+   "max_sec": 206.5,
+   "total_sec": 1858.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_forced_hold",
+   "script": "scripts/etf_book_forced_hold.py",
+   "mode": "run",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 56.0,
+   "p90_sec": 63.2,
+   "max_sec": 78.0,
+   "total_sec": 1783.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "aggr_paper",
+   "script": "scripts/aggressive_lab.py",
+   "mode": "paper",
+   "runs": 26,
+   "nonzero_runs": 1,
+   "median_sec": 61.7,
+   "p90_sec": 138.0,
+   "max_sec": 158.8,
+   "total_sec": 1782.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "premium_phases",
+   "script": "scripts/etf_book_premium_phases.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 388.7,
+   "max_sec": 509.9,
+   "total_sec": 1752.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_exit_liquidity",
+   "script": "scripts/etf_book_exit_liquidity.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 55.6,
+   "p90_sec": 64.4,
+   "max_sec": 121.9,
+   "total_sec": 1746.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "divlowvol_live_track",
+   "script": "scripts/divlowvol_live_track.py",
+   "mode": "run",
+   "runs": 65,
+   "nonzero_runs": 0,
+   "median_sec": 18.0,
+   "p90_sec": 64.9,
+   "max_sec": 74.6,
+   "total_sec": 1745.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_lowvol_book",
+   "script": "scripts/etf_lowvol_book.py",
+   "mode": "run",
+   "runs": 40,
+   "nonzero_runs": 0,
+   "median_sec": 42.1,
+   "p90_sec": 48.9,
+   "max_sec": 58.3,
+   "total_sec": 1707.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "phase_depth_write",
+   "script": "scripts/etf_book_phase_depth.py",
+   "mode": "refresh",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 10.9,
+   "p90_sec": 162.4,
+   "max_sec": 185.9,
+   "total_sec": 1619.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_width_audit",
+   "script": "scripts/etf_book_width_audit.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 53.2,
+   "p90_sec": 57.6,
+   "max_sec": 65.7,
+   "total_sec": 1618.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "floor_memory_write",
+   "script": "scripts/etf_book_floor_memory.py",
+   "mode": "run",
+   "runs": 21,
+   "nonzero_runs": 0,
+   "median_sec": 78.0,
+   "p90_sec": 84.8,
+   "max_sec": 86.8,
+   "total_sec": 1614.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "phase_stub_write",
+   "script": "scripts/etf_book_phase_stub.py",
+   "mode": "refresh",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 11.1,
+   "p90_sec": 163.7,
+   "max_sec": 178.9,
+   "total_sec": 1609.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_nobond_vt",
+   "script": "scripts/etf_nobond_vt.py",
+   "mode": "",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 53.1,
+   "p90_sec": 59.3,
+   "max_sec": 67.9,
+   "total_sec": 1600.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_return_regime",
+   "script": "scripts/etf_book_return_regime.py",
+   "mode": "run",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 50.0,
+   "p90_sec": 55.6,
+   "max_sec": 61.4,
+   "total_sec": 1558.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "json_face_guard",
+   "script": "Tools/json_face_guard.py",
+   "mode": "",
+   "runs": 46,
+   "nonzero_runs": 1,
+   "median_sec": 23.3,
+   "p90_sec": 72.7,
+   "max_sec": 102.4,
+   "total_sec": 1554.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_lot_ladder",
+   "script": "scripts/etf_book_lot_ladder.py",
+   "mode": "run",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 55.8,
+   "p90_sec": 61.4,
+   "max_sec": 75.0,
+   "total_sec": 1501.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_card_track",
+   "script": "scripts/etf_book_card_track.py",
+   "mode": "run",
+   "runs": 32,
+   "nonzero_runs": 3,
+   "median_sec": 47.1,
+   "p90_sec": 53.9,
+   "max_sec": 55.4,
+   "total_sec": 1488.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "admit_cost_ladder_write",
+   "script": "scripts/etf_book_admit_cost_ladder.py",
+   "mode": "refresh",
+   "runs": 24,
+   "nonzero_runs": 4,
+   "median_sec": 42.3,
+   "p90_sec": 93.4,
+   "max_sec": 112.3,
+   "total_sec": 1480.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "live_size_provenance_write",
+   "script": "scripts/etf_book_live_size_provenance.py",
+   "mode": "run",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 54.1,
+   "p90_sec": 58.8,
+   "max_sec": 64.5,
+   "total_sec": 1479.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_underwater",
+   "script": "scripts/etf_book_underwater.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 1,
+   "median_sec": 49.7,
+   "p90_sec": 54.1,
+   "max_sec": 58.4,
+   "total_sec": 1458.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_buffer_adoption",
+   "script": "scripts/etf_book_buffer_adoption.py",
+   "mode": "",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 163.7,
+   "max_sec": 177.8,
+   "total_sec": 1456.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "fundamental",
+   "script": "scripts/update_fundamental.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 3,
+   "median_sec": 0.9,
+   "p90_sec": 144.1,
+   "max_sec": 203.1,
+   "total_sec": 1436.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_shock_day",
+   "script": "scripts/etf_book_shock_day.py",
+   "mode": "run",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 47.1,
+   "p90_sec": 53.5,
+   "max_sec": 62.0,
+   "total_sec": 1407.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_cagr_reconcile",
+   "script": "scripts/etf_book_cagr_reconcile.py",
+   "mode": "",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 156.3,
+   "max_sec": 168.4,
+   "total_sec": 1385.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "capacity_at_size_write",
+   "script": "scripts/etf_book_capacity_at_size.py",
+   "mode": "run",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 39.6,
+   "p90_sec": 46.4,
+   "max_sec": 125.2,
+   "total_sec": 1371.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "punctuality_write",
+   "script": "scripts/etf_book_punctuality.py",
+   "mode": "refresh",
+   "runs": 21,
+   "nonzero_runs": 0,
+   "median_sec": 12.8,
+   "p90_sec": 151.7,
+   "max_sec": 228.6,
+   "total_sec": 1371.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "face_input_pin_census",
+   "script": "scripts/face_input_pin_census.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 1,
+   "median_sec": 304.6,
+   "p90_sec": 388.4,
+   "max_sec": 388.4,
+   "total_sec": 1359.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "premium_choice_write",
+   "script": "scripts/etf_book_premium_choice.py",
+   "mode": "",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 44.1,
+   "p90_sec": 49.3,
+   "max_sec": 57.4,
+   "total_sec": 1347.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "update_repo",
+   "script": "scripts/update_repo.py",
+   "mode": "",
+   "runs": 54,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 153.8,
+   "max_sec": 271.9,
+   "total_sec": 1258.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "admission_eta_write",
+   "script": "scripts/etf_book_admission_eta.py",
+   "mode": "run",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 63.5,
+   "p90_sec": 69.0,
+   "max_sec": 74.4,
+   "total_sec": 1256.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "half_year_provenance_write",
+   "script": "scripts/etf_book_half_year_provenance.py",
+   "mode": "",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 64.9,
+   "p90_sec": 70.3,
+   "max_sec": 74.6,
+   "total_sec": 1251.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_paper_signal",
+   "script": "scripts/etf_paper_signal.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 45.9,
+   "p90_sec": 51.6,
+   "max_sec": 54.9,
+   "total_sec": 1233.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_moneyflow",
+   "script": "scripts/update_moneyflow.py",
+   "mode": "",
+   "runs": 48,
+   "nonzero_runs": 1,
+   "median_sec": 0.3,
+   "p90_sec": 120.1,
+   "max_sec": 129.3,
+   "total_sec": 1221.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_universe_lock_write",
+   "script": "scripts/etf_book_universe_lock.py",
+   "mode": "refresh",
+   "runs": 43,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 119.0,
+   "max_sec": 131.6,
+   "total_sec": 1198.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "floor_toll_write",
+   "script": "scripts/etf_book_floor_toll.py",
+   "mode": "run",
+   "runs": 23,
+   "nonzero_runs": 1,
+   "median_sec": 50.9,
+   "p90_sec": 54.2,
+   "max_sec": 124.0,
+   "total_sec": 1151.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "compute_audit",
+   "script": "scripts/compute_audit.py",
+   "mode": "",
+   "runs": 110,
+   "nonzero_runs": 1,
+   "median_sec": 9.4,
+   "p90_sec": 10.3,
+   "max_sec": 28.7,
+   "total_sec": 1084.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cadence_start_dates",
+   "script": "scripts/etf_book_cadence_start_dates.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 105.1,
+   "p90_sec": 177.4,
+   "max_sec": 177.9,
+   "total_sec": 1076.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "divlowvol_live_track_check",
+   "script": "scripts/divlowvol_live_track.py",
+   "mode": "check",
+   "runs": 64,
+   "nonzero_runs": 2,
+   "median_sec": 14.8,
+   "p90_sec": 18.8,
+   "max_sec": 45.5,
+   "total_sec": 1054.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "year_line_reach_write",
+   "script": "scripts/etf_book_year_line_reach.py",
+   "mode": "run",
+   "runs": 16,
+   "nonzero_runs": 0,
+   "median_sec": 66.4,
+   "p90_sec": 75.2,
+   "max_sec": 76.9,
+   "total_sec": 1052.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_ih_tail_ci",
+   "script": "scripts/etf_book_ih_tail_ci.py",
+   "mode": "run",
+   "runs": 61,
+   "nonzero_runs": 0,
+   "median_sec": 16.5,
+   "p90_sec": 19.3,
+   "max_sec": 20.3,
+   "total_sec": 1011.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_daily",
+   "script": "scripts/update_daily.py",
+   "mode": "",
+   "runs": 105,
+   "nonzero_runs": 1,
+   "median_sec": 2.9,
+   "p90_sec": 23.8,
+   "max_sec": 94.1,
+   "total_sec": 1009.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cadence_regime_split",
+   "script": "scripts/etf_book_cadence_regime_split.py",
+   "mode": "check",
+   "runs": 11,
+   "nonzero_runs": 0,
+   "median_sec": 51.6,
+   "p90_sec": 151.8,
+   "max_sec": 154.0,
+   "total_sec": 1002.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "smoke_red_recheck",
+   "script": "scripts/smoke_red_recheck.py",
+   "mode": "",
+   "runs": 51,
+   "nonzero_runs": 0,
+   "median_sec": 2.0,
+   "p90_sec": 66.6,
+   "max_sec": 141.2,
+   "total_sec": 979.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_futures",
+   "script": "scripts/update_futures.py",
+   "mode": "",
+   "runs": 75,
+   "nonzero_runs": 0,
+   "median_sec": 0.5,
+   "p90_sec": 63.0,
+   "max_sec": 160.6,
+   "total_sec": 934.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "derisk_rule",
+   "script": "scripts/etf_book_derisk_rule.py",
+   "mode": "check",
+   "runs": 32,
+   "nonzero_runs": 2,
+   "median_sec": 41.0,
+   "p90_sec": 50.3,
+   "max_sec": 52.4,
+   "total_sec": 924.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "year_gate_write",
+   "script": "scripts/etf_book_year_gate.py",
+   "mode": "check",
+   "runs": 50,
+   "nonzero_runs": 8,
+   "median_sec": 1.2,
+   "p90_sec": 52.4,
+   "max_sec": 156.0,
+   "total_sec": 894.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_leverage_budget",
+   "script": "scripts/etf_book_leverage_budget.py",
+   "mode": "check",
+   "runs": 11,
+   "nonzero_runs": 0,
+   "median_sec": 93.3,
+   "p90_sec": 104.9,
+   "max_sec": 131.6,
+   "total_sec": 893.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "vt_phases",
+   "script": "scripts/etf_book_vt_phases.py",
+   "mode": "refresh",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 10.3,
+   "p90_sec": 92.7,
+   "max_sec": 106.6,
+   "total_sec": 891.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_defense_spells",
+   "script": "scripts/etf_book_defense_spells.py",
+   "mode": "check",
+   "runs": 16,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 154.3,
+   "max_sec": 160.9,
+   "total_sec": 881.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "build_status",
+   "script": "-m",
+   "mode": "monitor.build_status",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 24.9,
+   "p90_sec": 35.4,
+   "max_sec": 38.9,
+   "total_sec": 846.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "late_sheet_price",
+   "script": "scripts/etf_book_late_sheet_price.py",
+   "mode": "",
+   "runs": 37,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 75.5,
+   "max_sec": 80.2,
+   "total_sec": 810.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "update_cb_dual_low",
+   "script": "scripts/cb_dual_low.py",
+   "mode": "check",
+   "runs": 51,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 63.5,
+   "max_sec": 159.5,
+   "total_sec": 780.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "rebal_adoption_write",
+   "script": "scripts/etf_book_rebal_adoption.py",
+   "mode": "refresh",
+   "runs": 22,
+   "nonzero_runs": 3,
+   "median_sec": 10.5,
+   "p90_sec": 86.5,
+   "max_sec": 93.6,
+   "total_sec": 779.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "three_book_wallet",
+   "script": "scripts/three_book_wallet.py",
+   "mode": "check",
+   "runs": 15,
+   "nonzero_runs": 5,
+   "median_sec": 56.2,
+   "p90_sec": 91.8,
+   "max_sec": 109.1,
+   "total_sec": 777.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "book_2025_repro",
+   "script": "scripts/etf_book_2025_repro.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 10.3,
+   "p90_sec": 82.2,
+   "max_sec": 87.8,
+   "total_sec": 756.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "py_watermark",
+   "script": "scripts/py_watermark.py",
+   "mode": "probe",
+   "runs": 104,
+   "nonzero_runs": 0,
+   "median_sec": 6.9,
+   "p90_sec": 7.4,
+   "max_sec": 23.8,
+   "total_sec": 753.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "premium_subscription_write",
+   "script": "scripts/etf_book_premium_subscription.py",
+   "mode": "run",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 29.6,
+   "p90_sec": 45.7,
+   "max_sec": 153.8,
+   "total_sec": 747.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "concentration_levers_write",
+   "script": "scripts/etf_book_concentration_levers.py",
+   "mode": "refresh",
+   "runs": 23,
+   "nonzero_runs": 4,
+   "median_sec": 10.5,
+   "p90_sec": 62.7,
+   "max_sec": 69.1,
+   "total_sec": 734.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "face_consumer_census",
+   "script": "scripts/face_consumer_census.py",
+   "mode": "run",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 20.7,
+   "p90_sec": 53.9,
+   "max_sec": 82.9,
+   "total_sec": 714.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "vt_ladder",
+   "script": "scripts/etf_book_vt_ladder.py",
+   "mode": "refresh",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 10.3,
+   "p90_sec": 67.3,
+   "max_sec": 78.0,
+   "total_sec": 700.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "sizing_prereg_write",
+   "script": "scripts/etf_book_sizing_prereg.py",
+   "mode": "refresh",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 11.6,
+   "p90_sec": 62.9,
+   "max_sec": 95.7,
+   "total_sec": 693.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "alias_census",
+   "script": "scripts/etf_alias_census.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 1,
+   "median_sec": 19.6,
+   "p90_sec": 23.4,
+   "max_sec": 31.8,
+   "total_sec": 673.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "panel_consumer_staleness",
+   "script": "scripts/panel_consumer_staleness.py",
+   "mode": "check",
+   "runs": 8,
+   "nonzero_runs": 0,
+   "median_sec": 102.5,
+   "p90_sec": 120.3,
+   "max_sec": 126.2,
+   "total_sec": 659.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "three_book_wallet_ladder",
+   "script": "scripts/three_book_wallet_ladder.py",
+   "mode": "check",
+   "runs": 12,
+   "nonzero_runs": 0,
+   "median_sec": 58.7,
+   "p90_sec": 69.0,
+   "max_sec": 71.2,
+   "total_sec": 655.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "beta_paths_write",
+   "script": "scripts/etf_book_beta_paths.py",
+   "mode": "refresh",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 11.1,
+   "p90_sec": 61.6,
+   "max_sec": 64.6,
+   "total_sec": 649.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "weight_provenance_write",
+   "script": "scripts/etf_book_weight_provenance.py",
+   "mode": "refresh",
+   "runs": 21,
+   "nonzero_runs": 0,
+   "median_sec": 11.0,
+   "p90_sec": 65.9,
+   "max_sec": 71.7,
+   "total_sec": 647.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "market_clock",
+   "script": "scripts/market_clock_call.py",
+   "mode": "run",
+   "runs": 87,
+   "nonzero_runs": 0,
+   "median_sec": 6.7,
+   "p90_sec": 7.6,
+   "max_sec": 26.2,
+   "total_sec": 635.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "t24_paper",
+   "script": "scripts/t24_prospect_paper.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 2.0,
+   "p90_sec": 68.7,
+   "max_sec": 132.2,
+   "total_sec": 634.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_phase_atlas_write",
+   "script": "scripts/etf_book_phase_atlas.py",
+   "mode": "refresh",
+   "runs": 22,
+   "nonzero_runs": 0,
+   "median_sec": 11.6,
+   "p90_sec": 26.2,
+   "max_sec": 341.3,
+   "total_sec": 626.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "era_grid_write",
+   "script": "scripts/etf_book_era_grid.py",
+   "mode": "check",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 62.6,
+   "max_sec": 68.1,
+   "total_sec": 614.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ticket_floor_write",
+   "script": "scripts/etf_book_ticket_floor.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 51.3,
+   "max_sec": 55.3,
+   "total_sec": 603.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_hysteresis",
+   "script": "scripts/etf_book_hysteresis.py",
+   "mode": "",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 58.4,
+   "max_sec": 62.9,
+   "total_sec": 591.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "scale_floor",
+   "script": "scripts/etf_book_scale_floor.py",
+   "mode": "check",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 63.7,
+   "max_sec": 69.1,
+   "total_sec": 582.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cal_audit",
+   "script": "scripts/exchange_calendar_audit.py",
+   "mode": "run",
+   "runs": 94,
+   "nonzero_runs": 1,
+   "median_sec": 3.5,
+   "p90_sec": 11.2,
+   "max_sec": 68.4,
+   "total_sec": 578.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_etf_wide_quote",
+   "script": "scripts/update_etf_wide.py",
+   "mode": "",
+   "runs": 48,
+   "nonzero_runs": 0,
+   "median_sec": 2.2,
+   "p90_sec": 29.2,
+   "max_sec": 79.2,
+   "total_sec": 573.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "minute_feed",
+   "script": "scripts/update_minute_feed.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 2.3,
+   "p90_sec": 69.3,
+   "max_sec": 129.4,
+   "total_sec": 550.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cut_gate_pass_write",
+   "script": "scripts/etf_book_cut_gate_pass.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 2,
+   "median_sec": 1.2,
+   "p90_sec": 52.2,
+   "max_sec": 62.4,
+   "total_sec": 532.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_weight_rule",
+   "script": "scripts/book_pair_weight_rule.py",
+   "mode": "check",
+   "runs": 48,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 61.5,
+   "max_sec": 77.0,
+   "total_sec": 530.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "phase_gate_write",
+   "script": "scripts/candidate_year_gate_phases.py",
+   "mode": "check",
+   "runs": 36,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 62.8,
+   "max_sec": 68.1,
+   "total_sec": 528.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "astock_resid_veto_layer",
+   "script": "scripts/astock_resid_veto_layer.py",
+   "mode": "check",
+   "runs": 47,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 26.3,
+   "max_sec": 244.7,
+   "total_sec": 527.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "three_book_wallet_holdout",
+   "script": "scripts/three_book_wallet_holdout.py",
+   "mode": "check",
+   "runs": 11,
+   "nonzero_runs": 0,
+   "median_sec": 55.6,
+   "p90_sec": 60.1,
+   "max_sec": 85.0,
+   "total_sec": 527.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "update_etf_wide",
+   "script": "scripts/update_etf_wide.py",
+   "mode": "run",
+   "runs": 48,
+   "nonzero_runs": 1,
+   "median_sec": 1.6,
+   "p90_sec": 21.9,
+   "max_sec": 291.3,
+   "total_sec": 526.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "start_grid_write",
+   "script": "scripts/etf_book_start_grid.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 68.5,
+   "max_sec": 82.0,
+   "total_sec": 524.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "event_exec_gate_audit",
+   "script": "scripts/event_exec_gate.py",
+   "mode": "audit",
+   "runs": 60,
+   "nonzero_runs": 0,
+   "median_sec": 2.3,
+   "p90_sec": 30.6,
+   "max_sec": 77.2,
+   "total_sec": 509.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_lookahead_write",
+   "script": "scripts/etf_book_lookahead_audit.py",
+   "mode": "refresh",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 76.7,
+   "max_sec": 105.8,
+   "total_sec": 506.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "liquidity_select_write",
+   "script": "scripts/etf_book_liquidity_select.py",
+   "mode": "check",
+   "runs": 37,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 51.9,
+   "max_sec": 143.1,
+   "total_sec": 501.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_nav_envelope",
+   "script": "scripts/etf_book_nav_envelope.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 55.1,
+   "max_sec": 58.2,
+   "total_sec": 500.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "three_book_wallet_ride",
+   "script": "scripts/three_book_wallet_ride.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 52.5,
+   "p90_sec": 58.7,
+   "max_sec": 69.6,
+   "total_sec": 491.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_dividend_credit",
+   "script": "scripts/etf_book_dividend_credit.py",
+   "mode": "",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 67.5,
+   "max_sec": 72.4,
+   "total_sec": 489.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_quantile_floor",
+   "script": "scripts/etf_book_quantile_floor.py",
+   "mode": "",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 16.0,
+   "p90_sec": 17.9,
+   "max_sec": 18.8,
+   "total_sec": 484.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_zt_pool",
+   "script": "scripts/update_zt_pool.py",
+   "mode": "",
+   "runs": 75,
+   "nonzero_runs": 10,
+   "median_sec": 0.9,
+   "p90_sec": 15.4,
+   "max_sec": 106.5,
+   "total_sec": 469.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_rebalance",
+   "script": "scripts/book_pair_rebalance.py",
+   "mode": "check",
+   "runs": 48,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 51.0,
+   "max_sec": 59.5,
+   "total_sec": 464.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_years",
+   "script": "scripts/book_pair_years.py",
+   "mode": "check",
+   "runs": 50,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 47.5,
+   "max_sec": 58.1,
+   "total_sec": 458.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "liquidity_era_write",
+   "script": "scripts/etf_book_liquidity_era.py",
+   "mode": "check",
+   "runs": 37,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 53.5,
+   "max_sec": 134.3,
+   "total_sec": 450.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_sleeve_premium",
+   "script": "scripts/book_pair_sleeve_premium.py",
+   "mode": "check",
+   "runs": 46,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 49.6,
+   "max_sec": 64.5,
+   "total_sec": 447.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cut_order_gap_write",
+   "script": "scripts/etf_book_cut_order_gap.py",
+   "mode": "run",
+   "runs": 37,
+   "nonzero_runs": 2,
+   "median_sec": 3.2,
+   "p90_sec": 31.9,
+   "max_sec": 41.4,
+   "total_sec": 445.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "wrapper_year_gate",
+   "script": "scripts/etf_book_wrapper_year_gate.py",
+   "mode": "",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 51.9,
+   "max_sec": 60.4,
+   "total_sec": 441.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_sleeve_turnover",
+   "script": "scripts/book_pair_sleeve_turnover.py",
+   "mode": "check",
+   "runs": 42,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 59.0,
+   "max_sec": 79.0,
+   "total_sec": 433.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "divlowvol_rebalance_gap",
+   "script": "scripts/divlowvol_rebalance_gap.py",
+   "mode": "check",
+   "runs": 13,
+   "nonzero_runs": 2,
+   "median_sec": 23.8,
+   "p90_sec": 69.8,
+   "max_sec": 74.8,
+   "total_sec": 426.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "book_pair_blend",
+   "script": "scripts/book_pair_blend.py",
+   "mode": "check",
+   "runs": 52,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 49.5,
+   "max_sec": 62.5,
+   "total_sec": 424.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_cushion_regime",
+   "script": "scripts/book_pair_cushion_regime.py",
+   "mode": "check",
+   "runs": 45,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 52.0,
+   "max_sec": 62.4,
+   "total_sec": 414.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "phase_admission_write",
+   "script": "scripts/etf_book_phase_admission.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 51.3,
+   "max_sec": 59.4,
+   "total_sec": 397.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_rent_by_component",
+   "script": "scripts/idx_fut_carry_rent_by_component.py",
+   "mode": "check",
+   "runs": 13,
+   "nonzero_runs": 0,
+   "median_sec": 42.1,
+   "p90_sec": 61.6,
+   "max_sec": 65.9,
+   "total_sec": 394.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "data_lane_freshness",
+   "script": "scripts/data_lane_freshness.py",
+   "mode": "run",
+   "runs": 111,
+   "nonzero_runs": 0,
+   "median_sec": 3.3,
+   "p90_sec": 4.9,
+   "max_sec": 15.8,
+   "total_sec": 376.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_astock_daily",
+   "script": "scripts/update_astock_daily.py",
+   "mode": "",
+   "runs": 50,
+   "nonzero_runs": 0,
+   "median_sec": 2.7,
+   "p90_sec": 4.5,
+   "max_sec": 64.4,
+   "total_sec": 368.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "lane_roster_disk_audit",
+   "script": "scripts/lane_roster_disk_audit.py",
+   "mode": "run",
+   "runs": 64,
+   "nonzero_runs": 0,
+   "median_sec": 4.8,
+   "p90_sec": 12.4,
+   "max_sec": 14.5,
+   "total_sec": 364.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_recovery_wait",
+   "script": "scripts/etf_book_recovery_wait.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 4,
+   "median_sec": 49.9,
+   "p90_sec": 56.7,
+   "max_sec": 59.3,
+   "total_sec": 329.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "k_grid",
+   "script": "scripts/etf_book_k_grid.py",
+   "mode": "",
+   "runs": 37,
+   "nonzero_runs": 10,
+   "median_sec": 1.2,
+   "p90_sec": 1.8,
+   "max_sec": 106.5,
+   "total_sec": 325.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "limitup_broken_board_t1_legal",
+   "script": "scripts/limitup_broken_board_t1_legal.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 0,
+   "median_sec": 86.3,
+   "p90_sec": 127.5,
+   "max_sec": 127.5,
+   "total_sec": 321.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "group_root_sweep",
+   "script": "scripts/group_root_sweep.py",
+   "mode": "run",
+   "runs": 27,
+   "nonzero_runs": 15,
+   "median_sec": 5.6,
+   "p90_sec": 24.0,
+   "max_sec": 91.4,
+   "total_sec": 316.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "three_book_wallet_target_knob",
+   "script": "scripts/three_book_wallet_target_knob.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 77.7,
+   "max_sec": 83.1,
+   "total_sec": 314.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "holder_patience_pre2020",
+   "script": "scripts/etf_book_holder_patience_pre2020.py",
+   "mode": "check",
+   "runs": 11,
+   "nonzero_runs": 1,
+   "median_sec": 1.2,
+   "p90_sec": 53.5,
+   "max_sec": 147.4,
+   "total_sec": 303.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_tail_dependence",
+   "script": "scripts/etf_book_tail_dependence.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 52.8,
+   "max_sec": 62.4,
+   "total_sec": 302.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "chain_contract_word_audit",
+   "script": "scripts/chain_contract_word_audit.py",
+   "mode": "",
+   "runs": 38,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 25.1,
+   "max_sec": 28.6,
+   "total_sec": 299.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_worst_windows",
+   "script": "scripts/book_pair_worst_windows.py",
+   "mode": "check",
+   "runs": 46,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 43.5,
+   "max_sec": 52.0,
+   "total_sec": 293.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "capacity_edge",
+   "script": "scripts/etf_book_capacity_edge.py",
+   "mode": "check",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 39.6,
+   "max_sec": 45.4,
+   "total_sec": 289.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "divlowvol_panel_freshness",
+   "script": "scripts/divlowvol_panel_freshness.py",
+   "mode": "check",
+   "runs": 13,
+   "nonzero_runs": 4,
+   "median_sec": 1.2,
+   "p90_sec": 68.1,
+   "max_sec": 150.3,
+   "total_sec": 286.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "lane_silence",
+   "script": "scripts/lane_silence_audit.py",
+   "mode": "",
+   "runs": 95,
+   "nonzero_runs": 0,
+   "median_sec": 2.6,
+   "p90_sec": 3.4,
+   "max_sec": 9.0,
+   "total_sec": 264.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_nav_source_dating",
+   "script": "scripts/etf_nav_source_dating.py",
+   "mode": "check",
+   "runs": 12,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 39.0,
+   "max_sec": 207.4,
+   "total_sec": 249.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "cash_shelf_catchup_rotation",
+   "script": "scripts/cash_shelf_catchup_rotation.py",
+   "mode": "",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 5.4,
+   "p90_sec": 15.1,
+   "max_sec": 19.9,
+   "total_sec": 247.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_pair_split_ci",
+   "script": "scripts/book_pair_split_ci.py",
+   "mode": "check",
+   "runs": 45,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 43.8,
+   "max_sec": 53.3,
+   "total_sec": 243.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_settle_audit",
+   "script": "scripts/etf_book_forward_settle_audit.py",
+   "mode": "run",
+   "runs": 43,
+   "nonzero_runs": 0,
+   "median_sec": 4.8,
+   "p90_sec": 7.3,
+   "max_sec": 20.0,
+   "total_sec": 236.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_class_beta_split",
+   "script": "scripts/etf_book_class_beta_split.py",
+   "mode": "",
+   "runs": 7,
+   "nonzero_runs": 0,
+   "median_sec": 52.9,
+   "p90_sec": 57.9,
+   "max_sec": 60.8,
+   "total_sec": 226.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_nobond_ticket",
+   "script": "scripts/etf_book_nobond_ticket.py",
+   "mode": "check",
+   "runs": 13,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 46.8,
+   "max_sec": 48.9,
+   "total_sec": 222.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "update_index_daily",
+   "script": "scripts/update_index_daily.py",
+   "mode": "",
+   "runs": 58,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 12.8,
+   "max_sec": 27.7,
+   "total_sec": 202.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_block_length",
+   "script": "scripts/etf_book_nav_envelope.py",
+   "mode": "blocks",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 23.2,
+   "max_sec": 24.0,
+   "total_sec": 199.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_roll_cost",
+   "script": "scripts/idx_fut_roll_cost.py",
+   "mode": "",
+   "runs": 65,
+   "nonzero_runs": 0,
+   "median_sec": 3.0,
+   "p90_sec": 3.4,
+   "max_sec": 4.0,
+   "total_sec": 196.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "y4_denominator_refresh",
+   "script": "scripts/etf_book_y4_denominator.py",
+   "mode": "refresh",
+   "runs": 8,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 83.6,
+   "max_sec": 91.2,
+   "total_sec": 180.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "supply_candidates",
+   "script": "scripts/supply_candidate_face.py",
+   "mode": "run",
+   "runs": 98,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 3.5,
+   "max_sec": 7.8,
+   "total_sec": 180.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "year_caliber",
+   "script": "scripts/etf_book_year_caliber.py",
+   "mode": "check",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.6,
+   "max_sec": 76.1,
+   "total_sec": 180.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "tree_shrink",
+   "script": "Tools/tree_shrink_guard.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 1,
+   "median_sec": 6.2,
+   "p90_sec": 7.7,
+   "max_sec": 14.5,
+   "total_sec": 175.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_return_regime_identity",
+   "script": "scripts/etf_book_return_regime.py",
+   "mode": "check",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 45.3,
+   "max_sec": 55.8,
+   "total_sec": 173.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_etf_daily",
+   "script": "scripts/update_etf_daily.py",
+   "mode": "",
+   "runs": 50,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.4,
+   "max_sec": 74.5,
+   "total_sec": 171.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "repo_quote_arrival",
+   "script": "scripts/repo_quote_arrival.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 6.9,
+   "p90_sec": 7.8,
+   "max_sec": 9.8,
+   "total_sec": 170.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "astock_veto_coverage_noise",
+   "script": "scripts/astock_veto_coverage_noise.py",
+   "mode": "check",
+   "runs": 9,
+   "nonzero_runs": 5,
+   "median_sec": 0.4,
+   "p90_sec": 44.4,
+   "max_sec": 78.8,
+   "total_sec": 169.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "group_root_dialect_census",
+   "script": "scripts/group_root_dialect_census.py",
+   "mode": "",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 4.5,
+   "p90_sec": 9.3,
+   "max_sec": 34.4,
+   "total_sec": 162.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "daily_report",
+   "script": "scripts/daily_report.py",
+   "mode": "run",
+   "runs": 47,
+   "nonzero_runs": 0,
+   "median_sec": 2.5,
+   "p90_sec": 5.2,
+   "max_sec": 15.5,
+   "total_sec": 161.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "premium_percentile_write",
+   "script": "scripts/etf_book_premium_percentile.py",
+   "mode": "run",
+   "runs": 44,
+   "nonzero_runs": 8,
+   "median_sec": 3.3,
+   "p90_sec": 3.8,
+   "max_sec": 9.0,
+   "total_sec": 156.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "holder_patience",
+   "script": "scripts/etf_book_holder_patience.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 51.8,
+   "max_sec": 52.3,
+   "total_sec": 155.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_grid_ladder",
+   "script": "scripts/etf_book_grid_ladder.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 51.0,
+   "p90_sec": 57.6,
+   "max_sec": 57.6,
+   "total_sec": 153.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "premium_persistence_write",
+   "script": "scripts/etf_book_premium_persistence.py",
+   "mode": "run",
+   "runs": 35,
+   "nonzero_runs": 0,
+   "median_sec": 4.0,
+   "p90_sec": 4.4,
+   "max_sec": 5.4,
+   "total_sec": 142.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "limitup_broken_board_w2_sellability",
+   "script": "scripts/limitup_broken_board_w2_sellability.py",
+   "mode": "",
+   "runs": 6,
+   "nonzero_runs": 2,
+   "median_sec": 28.6,
+   "p90_sec": 39.2,
+   "max_sec": 44.1,
+   "total_sec": 141.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_grid_floor",
+   "script": "scripts/etf_book_grid_floor.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 43.6,
+   "p90_sec": 50.8,
+   "max_sec": 50.8,
+   "total_sec": 137.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "reviewwindowfloor",
+   "script": "scripts/e39_panel_census.py",
+   "mode": "reviewwindowfloor",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 5.3,
+   "p90_sec": 5.8,
+   "max_sec": 7.0,
+   "total_sec": 133.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "cut_order_gap",
+   "script": "scripts/etf_book_cut_order_gap.py",
+   "mode": "check",
+   "runs": 38,
+   "nonzero_runs": 0,
+   "median_sec": 2.9,
+   "p90_sec": 3.4,
+   "max_sec": 21.9,
+   "total_sec": 130.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "supply_calendar",
+   "script": "scripts/supply_calendar_face.py",
+   "mode": "run",
+   "runs": 97,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.7,
+   "max_sec": 7.4,
+   "total_sec": 130.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_roll_tenor",
+   "script": "scripts/idx_fut_roll_tenor.py",
+   "mode": "",
+   "runs": 55,
+   "nonzero_runs": 0,
+   "median_sec": 1.9,
+   "p90_sec": 5.5,
+   "max_sec": 6.0,
+   "total_sec": 128.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_lhb",
+   "script": "scripts/update_lhb.py",
+   "mode": "",
+   "runs": 86,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 1.2,
+   "max_sec": 26.5,
+   "total_sec": 128.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ladder_face",
+   "script": "Tools/fill_ladder.py",
+   "mode": "explain",
+   "runs": 96,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.5,
+   "max_sec": 11.8,
+   "total_sec": 127.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "fund_premium",
+   "script": "scripts/update_fund_premium.py",
+   "mode": "snapshot",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 4.1,
+   "max_sec": 61.6,
+   "total_sec": 126.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ceo_live_usage",
+   "script": "scripts/ceo_live_usage.py",
+   "mode": "",
+   "runs": 78,
+   "nonzero_runs": 0,
+   "median_sec": 1.4,
+   "p90_sec": 1.8,
+   "max_sec": 10.2,
+   "total_sec": 121.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "market_regime",
+   "script": "scripts/market_regime.py",
+   "mode": "",
+   "runs": 103,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 6.8,
+   "total_sec": 121.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_cost_depth_year",
+   "script": "scripts/etf_book_cost_depth_year.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 56.1,
+   "p90_sec": 59.9,
+   "max_sec": 59.9,
+   "total_sec": 112.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "premium_forward_write",
+   "script": "scripts/etf_book_premium_forward.py",
+   "mode": "run",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 3.1,
+   "p90_sec": 3.4,
+   "max_sec": 5.3,
+   "total_sec": 109.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "moneyflow_dc_forward",
+   "script": "scripts/update_moneyflow_dc.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 0,
+   "median_sec": 26.9,
+   "p90_sec": 42.8,
+   "max_sec": 42.8,
+   "total_sec": 109.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "bench_cmdty_impact_funding",
+   "script": "scripts/bench_cmdty_impact_funding.py",
+   "mode": "check",
+   "runs": 13,
+   "nonzero_runs": 2,
+   "median_sec": 1.2,
+   "p90_sec": 21.2,
+   "max_sec": 30.0,
+   "total_sec": 105.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "premium_forward",
+   "script": "scripts/etf_book_premium_forward.py",
+   "mode": "check",
+   "runs": 32,
+   "nonzero_runs": 2,
+   "median_sec": 3.1,
+   "p90_sec": 3.3,
+   "max_sec": 5.5,
+   "total_sec": 101.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "reviewwindowcross",
+   "script": "scripts/e39_panel_census.py",
+   "mode": "reviewwindowcross",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 3.8,
+   "p90_sec": 4.6,
+   "max_sec": 8.4,
+   "total_sec": 101.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "update_heat",
+   "script": "scripts/update_heat.py",
+   "mode": "",
+   "runs": 75,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 1.0,
+   "max_sec": 28.1,
+   "total_sec": 101.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_window_label",
+   "script": "scripts/etf_book_window_label.py",
+   "mode": "check",
+   "runs": 43,
+   "nonzero_runs": 3,
+   "median_sec": 1.5,
+   "p90_sec": 4.8,
+   "max_sec": 6.6,
+   "total_sec": 99.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_cash_caliber_band",
+   "script": "scripts/etf_book_cash_caliber_band.py",
+   "mode": "",
+   "runs": 64,
+   "nonzero_runs": 0,
+   "median_sec": 1.5,
+   "p90_sec": 1.8,
+   "max_sec": 2.2,
+   "total_sec": 99.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "bench_cash_yardstick",
+   "script": "scripts/bench_cash_yardstick.py",
+   "mode": "",
+   "runs": 11,
+   "nonzero_runs": 0,
+   "median_sec": 10.7,
+   "p90_sec": 13.2,
+   "max_sec": 13.8,
+   "total_sec": 98.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "data_lane_freshness_close",
+   "script": "scripts/data_lane_freshness.py",
+   "mode": "run",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 3.7,
+   "p90_sec": 5.0,
+   "max_sec": 5.4,
+   "total_sec": 96.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_cohort_age",
+   "script": "scripts/etf_book_cohort_age.py",
+   "mode": "check",
+   "runs": 4,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 92.3,
+   "max_sec": 92.3,
+   "total_sec": 95.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_spread_calibration",
+   "script": "scripts/etf_spread_calibration.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 30.5,
+   "p90_sec": 48.0,
+   "max_sec": 48.0,
+   "total_sec": 94.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_top200_tick_floor",
+   "script": "scripts/etf_top200_tick_floor.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 18.9,
+   "p90_sec": 55.0,
+   "max_sec": 55.0,
+   "total_sec": 92.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_pool_survival",
+   "script": "scripts/etf_pool_survival.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.6,
+   "p90_sec": 2.6,
+   "max_sec": 20.9,
+   "total_sec": 92.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_lhb_inst",
+   "script": "scripts/update_lhb_inst.py",
+   "mode": "run",
+   "runs": 55,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 3.4,
+   "max_sec": 13.8,
+   "total_sec": 88.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_brake_sensitivity",
+   "script": "scripts/etf_book_brake_sensitivity.py",
+   "mode": "",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 86.7,
+   "p90_sec": 86.7,
+   "max_sec": 86.7,
+   "total_sec": 86.7,
+   "last_round": "2554"
+  },
+  {
+   "leg": "count_only_claims",
+   "script": "scripts/count_only_claims.py",
+   "mode": "run",
+   "runs": 61,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 2.2,
+   "max_sec": 3.4,
+   "total_sec": 84.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "era_capacity_write",
+   "script": "scripts/etf_book_era_capacity.py",
+   "mode": "check",
+   "runs": 38,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 43.7,
+   "total_sec": 83.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_top200_grid_rule",
+   "script": "scripts/etf_top200_grid_rule.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 21.5,
+   "p90_sec": 44.9,
+   "max_sec": 44.9,
+   "total_sec": 82.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_block_write",
+   "script": "scripts/etf_book_nav_envelope.py",
+   "mode": "blocks",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.5,
+   "max_sec": 19.7,
+   "total_sec": 82.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "tree_shrink_group",
+   "script": "Tools/tree_shrink_guard.py",
+   "mode": "check_group",
+   "runs": 27,
+   "nonzero_runs": 1,
+   "median_sec": 2.8,
+   "p90_sec": 3.6,
+   "max_sec": 7.1,
+   "total_sec": 81.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_mix_resid_placebo",
+   "script": "scripts/book_mix_resid_placebo.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 81.0,
+   "p90_sec": 81.0,
+   "max_sec": 81.0,
+   "total_sec": 81.0,
+   "last_round": "2533"
+  },
+  {
+   "leg": "capacity_caveat_drift_audit",
+   "script": "scripts/capacity_caveat_drift_audit.py",
+   "mode": "",
+   "runs": 7,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 34.0,
+   "max_sec": 44.9,
+   "total_sec": 79.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_universe_birth",
+   "script": "scripts/etf_book_universe_birth.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 72.6,
+   "max_sec": 72.6,
+   "total_sec": 76.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_roll_step_reversal",
+   "script": "scripts/idx_fut_carry_roll_step_reversal.py",
+   "mode": "",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 1.5,
+   "p90_sec": 4.1,
+   "max_sec": 5.4,
+   "total_sec": 75.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_contract_roll",
+   "script": "scripts/idx_fut_contract_roll.py",
+   "mode": "",
+   "runs": 65,
+   "nonzero_runs": 0,
+   "median_sec": 0.6,
+   "p90_sec": 3.1,
+   "max_sec": 5.3,
+   "total_sec": 73.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "swap_freshness",
+   "script": "scripts/etf_book_swap_freshness.py",
+   "mode": "check",
+   "runs": 46,
+   "nonzero_runs": 18,
+   "median_sec": 0.2,
+   "p90_sec": 4.8,
+   "max_sec": 6.2,
+   "total_sec": 73.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "marks_capture",
+   "script": "scripts/update_intraday_marks.py",
+   "mode": "",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 5.1,
+   "max_sec": 26.7,
+   "total_sec": 71.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ticket_band",
+   "script": "scripts/etf_book_ticket_band.py",
+   "mode": "check",
+   "runs": 35,
+   "nonzero_runs": 7,
+   "median_sec": 1.3,
+   "p90_sec": 4.2,
+   "max_sec": 6.9,
+   "total_sec": 68.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "limitup_broken_board_w2_tradable",
+   "script": "scripts/limitup_broken_board_w2_tradable.py",
+   "mode": "",
+   "runs": 5,
+   "nonzero_runs": 2,
+   "median_sec": 17.1,
+   "p90_sec": 31.1,
+   "max_sec": 31.1,
+   "total_sec": 66.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "positions_ledger",
+   "script": "scripts/etf_book_positions.py",
+   "mode": "check",
+   "runs": 40,
+   "nonzero_runs": 7,
+   "median_sec": 1.2,
+   "p90_sec": 1.8,
+   "max_sec": 7.0,
+   "total_sec": 63.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "fund_statements",
+   "script": "scripts/update_fund_statements.py",
+   "mode": "",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 2.0,
+   "p90_sec": 2.6,
+   "max_sec": 9.8,
+   "total_sec": 63.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cash_roll_today",
+   "script": "scripts/etf_book_cash_roll_today.py",
+   "mode": "",
+   "runs": 35,
+   "nonzero_runs": 8,
+   "median_sec": 1.3,
+   "p90_sec": 3.5,
+   "max_sec": 4.3,
+   "total_sec": 58.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "positions_ledger_write",
+   "script": "scripts/etf_book_positions.py",
+   "mode": "run",
+   "runs": 42,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.6,
+   "max_sec": 5.0,
+   "total_sec": 58.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "futures_sleeve_economics",
+   "script": "scripts/futures_sleeve_economics.py",
+   "mode": "",
+   "runs": 37,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 3.3,
+   "max_sec": 3.5,
+   "total_sec": 57.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "capacity_ticket",
+   "script": "scripts/etf_book_capacity_ticket.py",
+   "mode": "check",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 3.4,
+   "max_sec": 3.6,
+   "total_sec": 55.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_order_card",
+   "script": "scripts/etf_book_order.py",
+   "mode": "card",
+   "runs": 41,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 1.6,
+   "max_sec": 2.0,
+   "total_sec": 55.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "futures_tsmom_signal",
+   "script": "scripts/futures_tsmom_signal.py",
+   "mode": "run",
+   "runs": 55,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.2,
+   "max_sec": 1.3,
+   "total_sec": 55.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "entry_price_write",
+   "script": "scripts/etf_book_entry_price.py",
+   "mode": "check",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 3.4,
+   "max_sec": 4.5,
+   "total_sec": 54.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "regime_cap_enforced_counterfactual",
+   "script": "scripts/regime_cap_enforced_counterfactual.py",
+   "mode": "check",
+   "runs": 18,
+   "nonzero_runs": 0,
+   "median_sec": 3.2,
+   "p90_sec": 4.8,
+   "max_sec": 5.6,
+   "total_sec": 52.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_month_concentration",
+   "script": "scripts/etf_book_month_concentration.py",
+   "mode": "",
+   "runs": 7,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 2.7,
+   "max_sec": 42.9,
+   "total_sec": 51.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_year_boundary",
+   "script": "scripts/etf_book_year_boundary.py",
+   "mode": "",
+   "runs": 7,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 2.3,
+   "max_sec": 42.1,
+   "total_sec": 49.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "swap_trigger",
+   "script": "scripts/etf_book_swap_trigger.py",
+   "mode": "check",
+   "runs": 38,
+   "nonzero_runs": 4,
+   "median_sec": 1.2,
+   "p90_sec": 1.6,
+   "max_sec": 2.7,
+   "total_sec": 48.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "ceo_page_ticket_days",
+   "script": "scripts/etf_book_ceo_page.py",
+   "mode": "check-ticket-days",
+   "runs": 37,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.5,
+   "max_sec": 2.2,
+   "total_sec": 47.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "regime_cap_measure_sizes",
+   "script": "scripts/regime_cap_measure_sizes.py",
+   "mode": "check",
+   "runs": 18,
+   "nonzero_runs": 0,
+   "median_sec": 2.8,
+   "p90_sec": 4.2,
+   "max_sec": 5.2,
+   "total_sec": 46.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_roll_gap",
+   "script": "scripts/idx_fut_roll_gap.py",
+   "mode": "",
+   "runs": 65,
+   "nonzero_runs": 0,
+   "median_sec": 0.7,
+   "p90_sec": 0.7,
+   "max_sec": 0.9,
+   "total_sec": 46.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_nobond_vt08_curve",
+   "script": "scripts/etf_book_curve_publish.py",
+   "mode": "",
+   "runs": 4,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 45.0,
+   "max_sec": 45.0,
+   "total_sec": 45.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_premium_leak_write",
+   "script": "scripts/etf_book_premium_leak.py",
+   "mode": "run",
+   "runs": 36,
+   "nonzero_runs": 2,
+   "median_sec": 1.3,
+   "p90_sec": 1.5,
+   "max_sec": 1.6,
+   "total_sec": 43.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "treasury_curve_mask_audit",
+   "script": "scripts/treasury_curve_mask_audit.py",
+   "mode": "",
+   "runs": 72,
+   "nonzero_runs": 0,
+   "median_sec": 0.6,
+   "p90_sec": 0.6,
+   "max_sec": 0.7,
+   "total_sec": 43.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ceo_page_card_days",
+   "script": "scripts/etf_book_ceo_page.py",
+   "mode": "check-card-days",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.7,
+   "max_sec": 3.2,
+   "total_sec": 42.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "label_census",
+   "script": "scripts/etf_label_census.py",
+   "mode": "check",
+   "runs": 37,
+   "nonzero_runs": 8,
+   "median_sec": 1.1,
+   "p90_sec": 3.4,
+   "max_sec": 4.6,
+   "total_sec": 42.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_universe_lock",
+   "script": "scripts/etf_book_universe_lock.py",
+   "mode": "",
+   "runs": 41,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.3,
+   "max_sec": 1.4,
+   "total_sec": 41.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "harvest_census",
+   "script": "scripts/etf_swap_harvest_census.py",
+   "mode": "check",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 18.4,
+   "total_sec": 41.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "book_page_inputs",
+   "script": "Tools/probe_book_page_inputs.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 1,
+   "median_sec": 19.9,
+   "p90_sec": 39.8,
+   "max_sec": 39.8,
+   "total_sec": 39.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "premium_choice",
+   "script": "scripts/etf_book_premium_choice.py",
+   "mode": "",
+   "runs": 33,
+   "nonzero_runs": 7,
+   "median_sec": 1.1,
+   "p90_sec": 1.6,
+   "max_sec": 2.1,
+   "total_sec": 39.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_beta_menu",
+   "script": "scripts/etf_book_beta_menu.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.7,
+   "max_sec": 2.8,
+   "total_sec": 39.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_restatement_shadow",
+   "script": "scripts/etf_book_restatement_shadow.py",
+   "mode": "run",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.5,
+   "max_sec": 1.7,
+   "total_sec": 37.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "era_roster_write",
+   "script": "scripts/etf_book_era_roster.py",
+   "mode": "check",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 3.4,
+   "total_sec": 37.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_lookahead",
+   "script": "scripts/etf_book_lookahead_audit.py",
+   "mode": "",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 3.4,
+   "total_sec": 36.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cash_vehicle_write",
+   "script": "scripts/etf_book_cash_vehicle.py",
+   "mode": "run",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 1.7,
+   "p90_sec": 1.9,
+   "max_sec": 2.2,
+   "total_sec": 34.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "floor_toll",
+   "script": "scripts/etf_book_floor_toll.py",
+   "mode": "check",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 3.8,
+   "total_sec": 34.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "capacity_shortfall_write",
+   "script": "scripts/etf_book_capacity_shortfall.py",
+   "mode": "check",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 34.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "positions_unpriced_bar",
+   "script": "scripts/etf_book_positions_unpriced_repro.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.6,
+   "max_sec": 1.9,
+   "total_sec": 34.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "swap_track",
+   "script": "scripts/etf_book_swap_track.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.5,
+   "max_sec": 1.7,
+   "total_sec": 33.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "phase_depth",
+   "script": "scripts/etf_book_phase_depth.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.6,
+   "max_sec": 4.0,
+   "total_sec": 33.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "weight_provenance",
+   "script": "scripts/etf_book_weight_provenance.py",
+   "mode": "",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.5,
+   "max_sec": 2.9,
+   "total_sec": 33.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "concentration_levers",
+   "script": "scripts/etf_book_concentration_levers.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 7,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.6,
+   "total_sec": 33.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "idx_fut_basis_wait",
+   "script": "scripts/idx_fut_basis_wait.py",
+   "mode": "",
+   "runs": 72,
+   "nonzero_runs": 0,
+   "median_sec": 0.5,
+   "p90_sec": 0.5,
+   "max_sec": 0.6,
+   "total_sec": 33.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_live_track",
+   "script": "scripts/etf_book_live_track.py",
+   "mode": "check",
+   "runs": 15,
+   "nonzero_runs": 0,
+   "median_sec": 2.1,
+   "p90_sec": 2.8,
+   "max_sec": 9.4,
+   "total_sec": 32.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "vt_ladder_check",
+   "script": "scripts/etf_book_vt_ladder.py",
+   "mode": "check",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 2.3,
+   "max_sec": 3.0,
+   "total_sec": 32.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "floor_memory",
+   "script": "scripts/etf_book_floor_memory.py",
+   "mode": "check",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.5,
+   "max_sec": 2.6,
+   "total_sec": 32.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "limitup_gapdown_t1_rule",
+   "script": "scripts/limitup_gapdown_t1_rule.py",
+   "mode": "",
+   "runs": 18,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 4.8,
+   "max_sec": 6.1,
+   "total_sec": 32.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_phase_atlas",
+   "script": "scripts/etf_book_phase_atlas.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 31.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cut_gate_pass",
+   "script": "scripts/etf_book_cut_gate_pass.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.8,
+   "total_sec": 31.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_voltarget_tail",
+   "script": "scripts/etf_book_nav_envelope.py",
+   "mode": "voltail",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 31.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "next_decision",
+   "script": "scripts/etf_book_next_decision.py",
+   "mode": "check",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.8,
+   "max_sec": 1.8,
+   "total_sec": 31.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "dualrun",
+   "script": "scripts/pool_dualrun_reconcile.py",
+   "mode": "run",
+   "runs": 107,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 1.8,
+   "total_sec": 31.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_desk_sheet",
+   "script": "scripts/idx_fut_desk_sheet.py",
+   "mode": "",
+   "runs": 61,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 3.1,
+   "total_sec": 31.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_hysteresis_paths",
+   "script": "scripts/etf_book_hysteresis_paths.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.7,
+   "total_sec": 31.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_fill_venue",
+   "script": "scripts/etf_book_fill_venue.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 30.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "vt_phases_check",
+   "script": "scripts/etf_book_vt_phases.py",
+   "mode": "check",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.5,
+   "max_sec": 3.6,
+   "total_sec": 30.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "admission_eta",
+   "script": "scripts/etf_book_admission_eta.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 2.8,
+   "total_sec": 30.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_buffer_price_of_size",
+   "script": "scripts/etf_book_buffer_price_of_size.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.7,
+   "total_sec": 30.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_basis_timing",
+   "script": "scripts/idx_fut_basis_timing.py",
+   "mode": "",
+   "runs": 72,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 0.5,
+   "total_sec": 30.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_voltarget_lag",
+   "script": "scripts/etf_book_voltarget_lag.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.6,
+   "total_sec": 30.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_voltarget_phase",
+   "script": "scripts/etf_book_voltarget_phase.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.6,
+   "total_sec": 30.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "rebal_adoption",
+   "script": "scripts/etf_book_rebal_adoption.py",
+   "mode": "check",
+   "runs": 27,
+   "nonzero_runs": 5,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 30.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "treasury_curve_spread",
+   "script": "scripts/treasury_curve_spread.py",
+   "mode": "",
+   "runs": 73,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.4,
+   "max_sec": 0.5,
+   "total_sec": 29.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ladderdropcarrier",
+   "script": "scripts/e39_panel_census.py",
+   "mode": "tilt3ladderdropcarrier",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 3.0,
+   "total_sec": 29.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "ths_panel",
+   "script": "scripts/update_ths_panel.py",
+   "mode": "",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.7,
+   "p90_sec": 0.9,
+   "max_sec": 11.0,
+   "total_sec": 29.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "open_gap",
+   "script": "scripts/etf_book_open_gap.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 1.1,
+   "max_sec": 1.3,
+   "total_sec": 29.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "open_gap_write",
+   "script": "scripts/etf_book_open_gap.py",
+   "mode": "run",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 1.1,
+   "max_sec": 1.2,
+   "total_sec": 29.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "punctuality",
+   "script": "scripts/etf_book_punctuality.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.5,
+   "total_sec": 29.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "half_year_provenance",
+   "script": "scripts/etf_book_half_year_provenance.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.9,
+   "total_sec": 29.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "ruler_election",
+   "script": "scripts/etf_book_admission_ruler_election.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.7,
+   "total_sec": 29.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "phase_stub",
+   "script": "scripts/etf_book_phase_stub.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.5,
+   "total_sec": 29.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cash_vehicle",
+   "script": "scripts/etf_book_cash_vehicle.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.6,
+   "total_sec": 29.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "regime_cap_binding_days",
+   "script": "scripts/regime_cap_binding_days.py",
+   "mode": "check",
+   "runs": 24,
+   "nonzero_runs": 9,
+   "median_sec": 0.9,
+   "p90_sec": 2.5,
+   "max_sec": 3.3,
+   "total_sec": 29.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "refusal_caliber_adoption",
+   "script": "scripts/etf_book_admission_refusal_caliber_adoption.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 28.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "sign_flip_phase",
+   "script": "scripts/etf_sign_flip_phase_test.py",
+   "mode": "",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 28.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "admit_cost_ladder",
+   "script": "scripts/etf_book_admit_cost_ladder.py",
+   "mode": "check",
+   "runs": 25,
+   "nonzero_runs": 7,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.5,
+   "total_sec": 27.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "idx_fut_real_nav",
+   "script": "scripts/idx_fut_real_nav.py",
+   "mode": "",
+   "runs": 65,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 0.5,
+   "total_sec": 27.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_day_delta",
+   "script": "scripts/etf_book_day_delta.py",
+   "mode": "",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 0.6,
+   "p90_sec": 0.9,
+   "max_sec": 1.6,
+   "total_sec": 27.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_day_delta_write",
+   "script": "scripts/etf_book_day_delta.py",
+   "mode": "run",
+   "runs": 37,
+   "nonzero_runs": 0,
+   "median_sec": 0.7,
+   "p90_sec": 0.9,
+   "max_sec": 1.1,
+   "total_sec": 27.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "b_layer",
+   "script": "-m",
+   "mode": "firm.risk.b_layer_filter",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 1.2,
+   "max_sec": 3.2,
+   "total_sec": 26.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "grid_paper",
+   "script": "scripts/grid_paper.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 1.3,
+   "max_sec": 1.6,
+   "total_sec": 25.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_sawtooth_orderable",
+   "script": "scripts/idx_fut_sawtooth_orderable.py",
+   "mode": "",
+   "runs": 5,
+   "nonzero_runs": 0,
+   "median_sec": 6.6,
+   "p90_sec": 8.9,
+   "max_sec": 8.9,
+   "total_sec": 25.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "regime_cap_vs_book",
+   "script": "scripts/regime_cap_vs_book.py",
+   "mode": "run",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 1.1,
+   "max_sec": 2.6,
+   "total_sec": 25.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "permission_vs_size_write",
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "mode": "run",
+   "runs": 18,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.5,
+   "max_sec": 3.5,
+   "total_sec": 24.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_rule_null",
+   "script": "scripts/etf_book_rule_null.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.1,
+   "max_sec": 1.5,
+   "total_sec": 23.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ceo_page_answer_book",
+   "script": "scripts/ceo_live_usage.py",
+   "mode": "check",
+   "runs": 23,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 2.6,
+   "max_sec": 3.0,
+   "total_sec": 23.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "regime_thermo",
+   "script": "scripts/regime_thermo_build.py",
+   "mode": "",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 1.0,
+   "max_sec": 1.2,
+   "total_sec": 23.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "bench_cmdty_capacity",
+   "script": "scripts/bench_cmdty_capacity.py",
+   "mode": "",
+   "runs": 13,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 4.0,
+   "max_sec": 4.5,
+   "total_sec": 23.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "ruler_election_write",
+   "script": "scripts/etf_book_admission_ruler_election.py",
+   "mode": "",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 23.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "supply_calendar_refresh",
+   "script": "scripts/supply_calendar_face.py",
+   "mode": "run",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 22.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "idx_fut_basis",
+   "script": "scripts/idx_fut_basis.py",
+   "mode": "",
+   "runs": 75,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 22.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "permission_vs_size",
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "mode": "check",
+   "runs": 20,
+   "nonzero_runs": 2,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.6,
+   "total_sec": 22.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "idx_fut_carry_capacity_lots",
+   "script": "scripts/idx_fut_carry_capacity_lots.py",
+   "mode": "check",
+   "runs": 40,
+   "nonzero_runs": 1,
+   "median_sec": 0.6,
+   "p90_sec": 0.6,
+   "max_sec": 0.7,
+   "total_sec": 22.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "refusal_caliber_adoption_write",
+   "script": "scripts/etf_book_admission_refusal_caliber_adoption.py",
+   "mode": "run",
+   "runs": 20,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 2.0,
+   "total_sec": 22.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "section_artifact_age",
+   "script": "scripts/section_artifact_age.py",
+   "mode": "check",
+   "runs": 4,
+   "nonzero_runs": 0,
+   "median_sec": 3.0,
+   "p90_sec": 15.3,
+   "max_sec": 15.3,
+   "total_sec": 22.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "alloc_paper",
+   "script": "scripts/alloc_paper.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 1.1,
+   "max_sec": 1.2,
+   "total_sec": 21.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "basis_timing_cash",
+   "script": "scripts/paper_basis_timing_cash.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 2,
+   "median_sec": 4.3,
+   "p90_sec": 4.9,
+   "max_sec": 4.9,
+   "total_sec": 21.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_seat_mde",
+   "script": "scripts/etf_book_seat_mde.py",
+   "mode": "",
+   "runs": 21,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.2,
+   "max_sec": 1.4,
+   "total_sec": 21.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "rev_osc_export",
+   "script": "scripts/rev_osc_signal_export.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 1.0,
+   "max_sec": 1.1,
+   "total_sec": 21.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "system_v1",
+   "script": "scripts/system_v1_paper.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 1.0,
+   "max_sec": 1.2,
+   "total_sec": 21.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cb_book_ticket_floor",
+   "script": "scripts/cb_book_ticket_floor.py",
+   "mode": "",
+   "runs": 53,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 2.3,
+   "max_sec": 2.8,
+   "total_sec": 20.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ladder_write",
+   "script": "Tools/fill_ladder.py",
+   "mode": "",
+   "runs": 86,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.5,
+   "total_sec": 20.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "regime_cap_breach_pnl",
+   "script": "scripts/regime_cap_breach_pnl.py",
+   "mode": "check",
+   "runs": 18,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.4,
+   "max_sec": 1.7,
+   "total_sec": 20.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_live_net_track",
+   "script": "scripts/etf_book_live_net_track.py",
+   "mode": "",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 1.9,
+   "p90_sec": 3.2,
+   "max_sec": 3.3,
+   "total_sec": 20.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ceo_page_wallet_ride",
+   "script": "Tools/probe_ceo_page_wallet_ride.py",
+   "mode": "check",
+   "runs": 12,
+   "nonzero_runs": 0,
+   "median_sec": 1.8,
+   "p90_sec": 2.8,
+   "max_sec": 3.2,
+   "total_sec": 19.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "moneyflow_egress_truth",
+   "script": "scripts/moneyflow_egress_truth.py",
+   "mode": "",
+   "runs": 11,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 17.7,
+   "total_sec": 19.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "year_line_reach",
+   "script": "scripts/etf_book_year_line_reach.py",
+   "mode": "check",
+   "runs": 16,
+   "nonzero_runs": 1,
+   "median_sec": 1.2,
+   "p90_sec": 1.6,
+   "max_sec": 1.7,
+   "total_sec": 19.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "lane_ownership_declaration",
+   "script": "scripts/lane_ownership_declaration.py",
+   "mode": "run",
+   "runs": 95,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.7,
+   "total_sec": 18.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "bench_cmdty_open_capital",
+   "script": "scripts/bench_cmdty_open_capital.py",
+   "mode": "",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 3.1,
+   "max_sec": 4.5,
+   "total_sec": 18.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_top200_overnight_cost_leg",
+   "script": "scripts/etf_top200_overnight_cost_leg.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 0.6,
+   "p90_sec": 17.6,
+   "max_sec": 17.6,
+   "total_sec": 18.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "idx_fut_carry_paper",
+   "script": "scripts/idx_fut_carry_paper.py",
+   "mode": "run",
+   "runs": 56,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 18.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "scorecard_daily",
+   "script": "scripts/daily_scorecard.py",
+   "mode": "",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 0.5,
+   "p90_sec": 0.5,
+   "max_sec": 3.3,
+   "total_sec": 17.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "alias_stability",
+   "script": "scripts/etf_alias_stability.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.4,
+   "max_sec": 4.7,
+   "total_sec": 17.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "futures_panel_provenance",
+   "script": "scripts/futures_panel_provenance.py",
+   "mode": "",
+   "runs": 54,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 17.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_capital",
+   "script": "scripts/idx_fut_carry_capital.py",
+   "mode": "run",
+   "runs": 68,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.3,
+   "max_sec": 0.3,
+   "total_sec": 17.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "lane_roster_disk_audit_pre_page",
+   "script": "scripts/lane_roster_disk_audit.py",
+   "mode": "run",
+   "runs": 4,
+   "nonzero_runs": 0,
+   "median_sec": 2.5,
+   "p90_sec": 10.0,
+   "max_sec": 10.0,
+   "total_sec": 16.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "lane_source_truth",
+   "script": "scripts/lane_source_truth.py",
+   "mode": "results/lane_source_truth.json",
+   "runs": 12,
+   "nonzero_runs": 12,
+   "median_sec": 1.1,
+   "p90_sec": 2.0,
+   "max_sec": 3.1,
+   "total_sec": 16.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "live_usage_day_words",
+   "script": "scripts/live_usage_day_words.py",
+   "mode": "check",
+   "runs": 53,
+   "nonzero_runs": 32,
+   "median_sec": 0.3,
+   "p90_sec": 0.5,
+   "max_sec": 0.6,
+   "total_sec": 16.7,
+   "last_round": "2522"
+  },
+  {
+   "leg": "marks_coverage",
+   "script": "scripts/marks_coverage.py",
+   "mode": "",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 0.5,
+   "p90_sec": 0.5,
+   "max_sec": 3.7,
+   "total_sec": 16.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_decision_face",
+   "script": "scripts/idx_fut_carry_decision_face.py",
+   "mode": "check",
+   "runs": 41,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.4,
+   "max_sec": 0.5,
+   "total_sec": 15.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "floor_ledger",
+   "script": "scripts/etf_book_floor_ledger.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 1.0,
+   "max_sec": 2.2,
+   "total_sec": 15.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "regime_cap_breach_cash_vs_repo",
+   "script": "scripts/regime_cap_breach_cash_vs_repo.py",
+   "mode": "check",
+   "runs": 18,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 1.0,
+   "max_sec": 1.2,
+   "total_sec": 15.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_atlas_toll_ladder",
+   "script": "scripts/etf_book_atlas_toll_ladder.py",
+   "mode": "",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 0.6,
+   "p90_sec": 0.7,
+   "max_sec": 1.1,
+   "total_sec": 15.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_leverage_washout",
+   "script": "scripts/idx_fut_leverage_washout.py",
+   "mode": "run",
+   "runs": 58,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.3,
+   "max_sec": 0.4,
+   "total_sec": 14.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "live_book_section_bars",
+   "script": "scripts/live_book_section_bars.py",
+   "mode": "check",
+   "runs": 43,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.6,
+   "max_sec": 0.8,
+   "total_sec": 14.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_weekday_overnight",
+   "script": "scripts/etf_weekday_overnight.py",
+   "mode": "check",
+   "runs": 4,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 13.4,
+   "max_sec": 13.4,
+   "total_sec": 14.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "futures_book_marks",
+   "script": "scripts/futures_book_marks.py",
+   "mode": "run",
+   "runs": 53,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.3,
+   "max_sec": 0.9,
+   "total_sec": 14.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_sawtooth_basis_attribution",
+   "script": "scripts/idx_fut_sawtooth_basis_attribution.py",
+   "mode": "",
+   "runs": 7,
+   "nonzero_runs": 2,
+   "median_sec": 1.4,
+   "p90_sec": 3.0,
+   "max_sec": 3.4,
+   "total_sec": 14.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "capital_marginal_road",
+   "script": "scripts/capital_marginal_road.py",
+   "mode": "",
+   "runs": 35,
+   "nonzero_runs": 12,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 0.6,
+   "total_sec": 13.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_arms_signflip",
+   "script": "scripts/etf_book_arms_signflip.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 0.5,
+   "p90_sec": 0.6,
+   "max_sec": 0.9,
+   "total_sec": 13.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_phase_atlas_arms",
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "mode": "",
+   "runs": 36,
+   "nonzero_runs": 19,
+   "median_sec": 0.4,
+   "p90_sec": 0.6,
+   "max_sec": 1.3,
+   "total_sec": 13.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_drawdown_horizon",
+   "script": "scripts/etf_book_drawdown_horizon.py",
+   "mode": "check",
+   "runs": 9,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.6,
+   "max_sec": 2.8,
+   "total_sec": 12.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "calendar_distance",
+   "script": "scripts/etf_book_calendar_distance.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.4,
+   "max_sec": 0.5,
+   "total_sec": 11.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "gpu_face",
+   "script": "Tools/gpu_face.py",
+   "mode": "apply",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.7,
+   "max_sec": 1.2,
+   "total_sec": 11.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "update_options",
+   "script": "scripts/update_options.py",
+   "mode": "",
+   "runs": 49,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.3,
+   "total_sec": 11.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_bond_bear_stress",
+   "script": "scripts/etf_book_bond_bear_stress.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.5,
+   "max_sec": 1.5,
+   "total_sec": 11.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "futures_panel_gaps",
+   "script": "scripts/futures_panel_gaps.py",
+   "mode": "",
+   "runs": 52,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.4,
+   "total_sec": 11.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "regime_cap_compliance_cost",
+   "script": "scripts/regime_cap_compliance_cost.py",
+   "mode": "check",
+   "runs": 22,
+   "nonzero_runs": 8,
+   "median_sec": 0.6,
+   "p90_sec": 0.7,
+   "max_sec": 0.8,
+   "total_sec": 11.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "t24_promote",
+   "script": "scripts/t24_prospect_promotion.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.6,
+   "max_sec": 0.7,
+   "total_sec": 11.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_top200_overnight_cell",
+   "script": "scripts/etf_top200_overnight_cell.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 0.5,
+   "p90_sec": 10.1,
+   "max_sec": 10.1,
+   "total_sec": 10.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "update_sina_mf",
+   "script": "scripts/update_sina_mf.py",
+   "mode": "",
+   "runs": 48,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.3,
+   "total_sec": 10.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_lot_floor",
+   "script": "scripts/etf_book_lot_floor.py",
+   "mode": "run",
+   "runs": 66,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 10.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_buffer_floor",
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 12,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 0.8,
+   "total_sec": 9.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "minute_feed_first_reader",
+   "script": "scripts/minute_feed_first_reader.py",
+   "mode": "",
+   "runs": 14,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 1.0,
+   "max_sec": 1.1,
+   "total_sec": 9.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_always_on_price",
+   "script": "scripts/idx_fut_carry_always_on_price.py",
+   "mode": "check",
+   "runs": 39,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.4,
+   "max_sec": 0.6,
+   "total_sec": 9.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "t35_export",
+   "script": "scripts/t35_paper_export.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.3,
+   "max_sec": 1.0,
+   "total_sec": 9.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "basis_timing_basket",
+   "script": "scripts/basis_timing_basket.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 3.0,
+   "max_sec": 3.0,
+   "total_sec": 8.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_buffer_readback",
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 0.7,
+   "total_sec": 8.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "basis_timing_control",
+   "script": "scripts/basis_timing_control.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 2,
+   "median_sec": 1.7,
+   "p90_sec": 1.8,
+   "max_sec": 1.8,
+   "total_sec": 8.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "bench_verdict_book",
+   "script": "scripts/bench_verdict_book.py",
+   "mode": "",
+   "runs": 24,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.6,
+   "max_sec": 0.6,
+   "total_sec": 8.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "capital_substitution",
+   "script": "scripts/capital_substitution.py",
+   "mode": "check",
+   "runs": 45,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 8.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "treasury_curve_page",
+   "script": "scripts/treasury_curve_page.py",
+   "mode": "",
+   "runs": 56,
+   "nonzero_runs": 2,
+   "median_sec": 0.1,
+   "p90_sec": 0.3,
+   "max_sec": 0.4,
+   "total_sec": 8.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "y4_denominator",
+   "script": "scripts/etf_book_y4_denominator.py",
+   "mode": "check",
+   "runs": 8,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.2,
+   "max_sec": 1.2,
+   "total_sec": 8.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "regime_cap_breach_timeline",
+   "script": "scripts/regime_cap_breach_timeline.py",
+   "mode": "check",
+   "runs": 20,
+   "nonzero_runs": 8,
+   "median_sec": 0.5,
+   "p90_sec": 0.5,
+   "max_sec": 0.7,
+   "total_sec": 8.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "premium_percentile",
+   "script": "scripts/etf_book_premium_percentile.py",
+   "mode": "check",
+   "runs": 35,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.4,
+   "total_sec": 8.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_forward_vs_cash",
+   "script": "scripts/etf_book_forward_vs_cash.py",
+   "mode": "",
+   "runs": 11,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 0.8,
+   "max_sec": 0.8,
+   "total_sec": 7.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_live_widths_pre",
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "mode": "",
+   "runs": 34,
+   "nonzero_runs": 5,
+   "median_sec": 0.2,
+   "p90_sec": 0.4,
+   "max_sec": 0.7,
+   "total_sec": 7.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "live_book_day_words",
+   "script": "scripts/live_book_day_words.py",
+   "mode": "check",
+   "runs": 43,
+   "nonzero_runs": 17,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 7.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "t35_open_fill_verify",
+   "script": "scripts/t35_open_fill_verify.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 3,
+   "median_sec": 0.3,
+   "p90_sec": 0.3,
+   "max_sec": 0.4,
+   "total_sec": 7.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_ih_hedge",
+   "script": "scripts/etf_book_ih_hedge.py",
+   "mode": "run",
+   "runs": 64,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 7.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_width_floor",
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.4,
+   "max_sec": 1.3,
+   "total_sec": 7.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_sign_prior",
+   "script": "scripts/etf_sign_prior.py",
+   "mode": "check",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.4,
+   "max_sec": 0.5,
+   "total_sec": 7.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "rebalance_day_funding",
+   "script": "scripts/rebalance_day_funding.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 0,
+   "median_sec": 1.3,
+   "p90_sec": 2.1,
+   "max_sec": 2.1,
+   "total_sec": 7.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "year_concentration_money",
+   "script": "scripts/etf_book_year_concentration_money.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 5,
+   "median_sec": 0.1,
+   "p90_sec": 0.4,
+   "max_sec": 0.5,
+   "total_sec": 7.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "chain_writer_audit",
+   "script": "Tools/chain_writer_audit.py",
+   "mode": "",
+   "runs": 42,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.4,
+   "total_sec": 6.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "tree_shrink_gates",
+   "script": "Tools/tree_shrink_guard.py",
+   "mode": "check_gates",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.7,
+   "total_sec": 6.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_live_widths",
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "mode": "",
+   "runs": 31,
+   "nonzero_runs": 2,
+   "median_sec": 0.1,
+   "p90_sec": 0.4,
+   "max_sec": 0.7,
+   "total_sec": 6.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "ah_panel",
+   "script": "scripts/ah_panel_puller.py",
+   "mode": "",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.8,
+   "total_sec": 6.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "sibling_gap",
+   "script": "scripts/etf_book_sibling_gap.py",
+   "mode": "check",
+   "runs": 37,
+   "nonzero_runs": 6,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 6.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "bench_census_arm_contradiction",
+   "script": "scripts/bench_census_arm_contradiction.py",
+   "mode": "",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 0.6,
+   "p90_sec": 0.8,
+   "max_sec": 1.0,
+   "total_sec": 6.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "idx_fut_carry_margin",
+   "script": "scripts/idx_fut_carry_margin.py",
+   "mode": "run",
+   "runs": 56,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 6.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "capital_union_decision",
+   "script": "scripts/capital_union_decision.py",
+   "mode": "",
+   "runs": 27,
+   "nonzero_runs": 1,
+   "median_sec": 0.3,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 6.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_capital_ladder",
+   "script": "scripts/idx_fut_carry_capital_ladder.py",
+   "mode": "run",
+   "runs": 54,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.4,
+   "total_sec": 6.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_sizing_spec",
+   "script": "scripts/idx_fut_carry_sizing_spec.py",
+   "mode": "run",
+   "runs": 53,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 6.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "daily_report_day_words",
+   "script": "scripts/daily_report_day_words.py",
+   "mode": "check",
+   "runs": 36,
+   "nonzero_runs": 4,
+   "median_sec": 0.1,
+   "p90_sec": 0.4,
+   "max_sec": 0.5,
+   "total_sec": 6.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_bets_face",
+   "script": "scripts/etf_book_bets_face.py",
+   "mode": "run",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 5.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "idx_fut_carry_open_capital",
+   "script": "scripts/idx_fut_carry_open_capital.py",
+   "mode": "run",
+   "runs": 53,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 5.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "capacity_at_size",
+   "script": "scripts/etf_book_capacity_at_size.py",
+   "mode": "check",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 5.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "basis_timing_frames",
+   "script": "scripts/basis_timing_frames.py",
+   "mode": "check",
+   "runs": 6,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.0,
+   "max_sec": 1.1,
+   "total_sec": 5.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_cap_trim_toll",
+   "script": "scripts/etf_book_cap_trim_toll.py",
+   "mode": "",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 5.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_exposure_crowding",
+   "script": "scripts/etf_book_exposure_crowding.py",
+   "mode": "check",
+   "runs": 5,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.5,
+   "max_sec": 1.5,
+   "total_sec": 5.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "idx_fut_carry_rebudget_floor",
+   "script": "scripts/idx_fut_carry_rebudget_floor.py",
+   "mode": "check",
+   "runs": 13,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 0.7,
+   "total_sec": 5.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "card_ledger_guard",
+   "script": "Tools/card_ledger_guard.py",
+   "mode": "check",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.3,
+   "total_sec": 5.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "carry_risk_dial_vs_book",
+   "script": "scripts/carry_risk_dial_vs_book.py",
+   "mode": "check",
+   "runs": 14,
+   "nonzero_runs": 0,
+   "median_sec": 0.4,
+   "p90_sec": 0.5,
+   "max_sec": 0.6,
+   "total_sec": 5.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_live_quote",
+   "script": "scripts/etf_book_live_quote.py",
+   "mode": "",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 5.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "smoke_red_triage",
+   "script": "scripts/smoke_red_triage.py",
+   "mode": "",
+   "runs": 52,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.1,
+   "max_sec": 0.2,
+   "total_sec": 5.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cadence_comparable",
+   "script": "scripts/etf_book_cadence_comparable.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 0.6,
+   "p90_sec": 0.6,
+   "max_sec": 0.6,
+   "total_sec": 5.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "paper_equity_recheck",
+   "script": "scripts/paper_equity_recheck.py",
+   "mode": "run",
+   "runs": 30,
+   "nonzero_runs": 1,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 5.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_beta_reachability",
+   "script": "scripts/etf_book_beta_reachability.py",
+   "mode": "check",
+   "runs": 4,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 2.1,
+   "max_sec": 2.1,
+   "total_sec": 5.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "premium_subscription",
+   "script": "scripts/etf_book_premium_subscription.py",
+   "mode": "check",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 5.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "swap_toll",
+   "script": "scripts/etf_book_swap_toll.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.4,
+   "total_sec": 5.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "chain_writer_audit_check",
+   "script": "Tools/chain_writer_audit.py",
+   "mode": "",
+   "runs": 40,
+   "nonzero_runs": 1,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 4.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_cap_beta_power",
+   "script": "scripts/etf_book_cap_beta_power.py",
+   "mode": "",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.3,
+   "max_sec": 0.4,
+   "total_sec": 4.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "live_size_provenance",
+   "script": "scripts/etf_book_live_size_provenance.py",
+   "mode": "",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.5,
+   "total_sec": 4.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_registry",
+   "script": "scripts/etf_book_registry.py",
+   "mode": "run",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 4.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_return_attribution",
+   "script": "scripts/etf_book_return_attribution.py",
+   "mode": "check",
+   "runs": 4,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.4,
+   "max_sec": 1.4,
+   "total_sec": 4.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "toll_scope",
+   "script": "scripts/etf_book_toll_scope.py",
+   "mode": "check",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.8,
+   "last_round": "2503"
+  },
+  {
+   "leg": "swap_units",
+   "script": "scripts/etf_book_swap_units.py",
+   "mode": "check",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "premium_persistence",
+   "script": "scripts/etf_book_premium_persistence.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 9,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 4.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "swap_stack",
+   "script": "scripts/etf_book_swap_stack.py",
+   "mode": "check",
+   "runs": 38,
+   "nonzero_runs": 2,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "token_meter",
+   "script": "scripts/token_meter.py",
+   "mode": "",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 4.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "swap_effect",
+   "script": "scripts/etf_book_swap_effect.py",
+   "mode": "check",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_exec_delta_check",
+   "script": "scripts/etf_book_exec_delta.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "page_repeat_guard",
+   "script": "Tools/page_repeat_guard.py",
+   "mode": "scan",
+   "runs": 33,
+   "nonzero_runs": 3,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "supply_gate_decision",
+   "script": "scripts/etf_book_supply_gate_decision.py",
+   "mode": "run",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "target_price_write",
+   "script": "scripts/etf_book_target_price.py",
+   "mode": "check",
+   "runs": 33,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 4.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "bench_face_verdict_cost",
+   "script": "scripts/bench_face_verdict_cost.py",
+   "mode": "",
+   "runs": 13,
+   "nonzero_runs": 4,
+   "median_sec": 0.2,
+   "p90_sec": 0.7,
+   "max_sec": 0.7,
+   "total_sec": 4.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_width_fit",
+   "script": "scripts/etf_book_width_fit.py",
+   "mode": "check",
+   "runs": 38,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.1,
+   "max_sec": 0.2,
+   "total_sec": 4.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "rebalance_permission_write",
+   "script": "scripts/etf_book_rebalance_permission.py",
+   "mode": "run",
+   "runs": 34,
+   "nonzero_runs": 2,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "premium_leak",
+   "script": "scripts/etf_book_premium_leak.py",
+   "mode": "check",
+   "runs": 34,
+   "nonzero_runs": 6,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "premium_session_delta_write",
+   "script": "scripts/etf_premium_session_delta.py",
+   "mode": "run",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 4.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "rebalance_permission",
+   "script": "scripts/etf_book_rebalance_permission.py",
+   "mode": "check",
+   "runs": 32,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "swap_convergence",
+   "script": "scripts/etf_book_swap_convergence.py",
+   "mode": "check",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_closed_axes",
+   "script": "scripts/etf_book_closed_axes.py",
+   "mode": "",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 4.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_exec_delta",
+   "script": "scripts/etf_book_exec_delta.py",
+   "mode": "run",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "face_input_staleness",
+   "script": "Tools/face_input_staleness.py",
+   "mode": "run",
+   "runs": 35,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 4.0,
+   "last_round": "2562"
+  },
+  {
+   "leg": "decision_line",
+   "script": "scripts/etf_book_decision_line.py",
+   "mode": "",
+   "runs": 34,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_capacity_floor_gap",
+   "script": "scripts/etf_book_capacity_floor_gap.py",
+   "mode": "",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_size_rulers",
+   "script": "scripts/etf_book_size_rulers_decision.py",
+   "mode": "check",
+   "runs": 30,
+   "nonzero_runs": 3,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.9,
+   "last_round": "2562"
+  },
+  {
+   "leg": "decision_line_write",
+   "script": "scripts/etf_book_decision_line.py",
+   "mode": "run",
+   "runs": 35,
+   "nonzero_runs": 2,
+   "median_sec": 0.1,
+   "p90_sec": 0.1,
+   "max_sec": 0.2,
+   "total_sec": 3.8,
+   "last_round": "2562"
+  },
+  {
+   "leg": "premium_session_delta",
+   "script": "scripts/etf_premium_session_delta.py",
+   "mode": "check",
+   "runs": 31,
+   "nonzero_runs": 1,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "sibling_entry",
+   "script": "scripts/etf_book_sibling_entry.py",
+   "mode": "check",
+   "runs": 31,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.7,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_beta_estimator_hitrate",
+   "script": "scripts/etf_book_beta_estimator_hitrate.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 1.2,
+   "p90_sec": 1.5,
+   "max_sec": 1.5,
+   "total_sec": 3.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "machine_health_write",
+   "script": "Tools/machine_health_face.py",
+   "mode": "rebuild",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "deploy_price_write",
+   "script": "scripts/etf_book_deploy_price.py",
+   "mode": "check",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.4,
+   "total_sec": 3.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_base_basis_audit",
+   "script": "scripts/etf_book_base_basis_audit.py",
+   "mode": "run",
+   "runs": 30,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.5,
+   "last_round": "2562"
+  },
+  {
+   "leg": "e33_ladder_census",
+   "script": "scripts/e33_ladder_census.py",
+   "mode": "run",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "machine_health_face",
+   "script": "Tools/machine_health_face.py",
+   "mode": "check",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "paper_cash_value",
+   "script": "scripts/paper_cash_value.py",
+   "mode": "run",
+   "runs": 23,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.4,
+   "last_round": "2562"
+  },
+  {
+   "leg": "capital_placement",
+   "script": "scripts/capital_placement.py",
+   "mode": "run",
+   "runs": 29,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_width_neighbors",
+   "script": "scripts/etf_book_width_neighbors.py",
+   "mode": "check",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.3,
+   "last_round": "2562"
+  },
+  {
+   "leg": "execution_admission_gap",
+   "script": "scripts/etf_book_execution_admission_gap.py",
+   "mode": "run",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.3,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_beta_estimator_spread",
+   "script": "scripts/etf_book_beta_estimator_spread.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 0.9,
+   "p90_sec": 1.4,
+   "max_sec": 1.4,
+   "total_sec": 3.2,
+   "last_round": "2546"
+  },
+  {
+   "leg": "partial_year_caliber",
+   "script": "scripts/etf_book_partial_year_caliber.py",
+   "mode": "run",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "sizing_prereg",
+   "script": "scripts/etf_book_sizing_prereg.py",
+   "mode": "check",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "work_bank_supply_truth",
+   "script": "scripts/work_bank_supply_truth.py",
+   "mode": "",
+   "runs": 12,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.5,
+   "max_sec": 0.5,
+   "total_sec": 3.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "beta_paths",
+   "script": "scripts/etf_book_beta_paths.py",
+   "mode": "check",
+   "runs": 27,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.1,
+   "last_round": "2546"
+  },
+  {
+   "leg": "floor_provenance_write",
+   "script": "scripts/etf_book_floor_provenance.py",
+   "mode": "refresh",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.1,
+   "last_round": "2503"
+  },
+  {
+   "leg": "regime_dualarm",
+   "script": "scripts/regime_gate_dualarm.py",
+   "mode": "run",
+   "runs": 28,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.1,
+   "max_sec": 0.2,
+   "total_sec": 3.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "cadence_cell_independence",
+   "script": "scripts/etf_book_cadence_cell_independence.py",
+   "mode": "check",
+   "runs": 11,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 3.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_promotion_provenance",
+   "script": "scripts/etf_book_promotion_provenance.py",
+   "mode": "",
+   "runs": 26,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 3.0,
+   "last_round": "2503"
+  },
+  {
+   "leg": "floor_provenance",
+   "script": "scripts/etf_book_floor_provenance.py",
+   "mode": "check",
+   "runs": 25,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 2.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_sell_plan",
+   "script": "scripts/etf_book_sell_plan.py",
+   "mode": "check",
+   "runs": 23,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 2.6,
+   "last_round": "2562"
+  },
+  {
+   "leg": "paired_book_ticket",
+   "script": "scripts/paired_book_ticket.py",
+   "mode": "check",
+   "runs": 11,
+   "nonzero_runs": 1,
+   "median_sec": 0.3,
+   "p90_sec": 0.4,
+   "max_sec": 0.4,
+   "total_sec": 2.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "trial_labor_direction_audit",
+   "script": "scripts/trial_labor_direction_audit.py",
+   "mode": "check",
+   "runs": 16,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.3,
+   "total_sec": 2.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_benchmark_caliber",
+   "script": "scripts/etf_book_benchmark_caliber.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.1,
+   "max_sec": 1.1,
+   "total_sec": 2.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_beta_delivery_policy",
+   "script": "scripts/etf_book_beta_delivery_policy.py",
+   "mode": "",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.3,
+   "max_sec": 1.3,
+   "total_sec": 2.2,
+   "last_round": "2547"
+  },
+  {
+   "leg": "etf_book_free_day_leverage",
+   "script": "scripts/etf_book_free_day_leverage.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.1,
+   "max_sec": 1.1,
+   "total_sec": 2.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_lag_yearbook",
+   "script": "scripts/etf_book_lag_yearbook.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.1,
+   "max_sec": 1.1,
+   "total_sec": 2.2,
+   "last_round": "2503"
+  },
+  {
+   "leg": "smoke_negcontrol_vacuity",
+   "script": "scripts/smoke_negcontrol_vacuity.py",
+   "mode": "check",
+   "runs": 10,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 1.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_k_gap",
+   "script": "scripts/etf_book_k_gap.py",
+   "mode": "",
+   "runs": 16,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.1,
+   "max_sec": 0.2,
+   "total_sec": 1.7,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_elected_ruler_phases",
+   "script": "scripts/etf_book_elected_ruler_phases.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 0.8,
+   "max_sec": 0.8,
+   "total_sec": 1.6,
+   "last_round": "2550"
+  },
+  {
+   "leg": "etf_book_commodity_floor_attribution",
+   "script": "scripts/etf_book_commodity_floor_attribution.py",
+   "mode": "run",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.1,
+   "max_sec": 1.1,
+   "total_sec": 1.1,
+   "last_round": "2559"
+  },
+  {
+   "leg": "etf_book_rank_ladder_width",
+   "script": "scripts/etf_book_rank_ladder_width.py",
+   "mode": "run",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.1,
+   "max_sec": 1.1,
+   "total_sec": 1.1,
+   "last_round": "2561"
+  },
+  {
+   "leg": "etf_book_veto_window_sweep",
+   "script": "scripts/etf_book_veto_window_sweep.py",
+   "mode": "run",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 1.1,
+   "p90_sec": 1.1,
+   "max_sec": 1.1,
+   "total_sec": 1.1,
+   "last_round": "2562"
+  },
+  {
+   "leg": "etf_book_commodity_floor_width",
+   "script": "?",
+   "mode": "",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.0,
+   "max_sec": 1.0,
+   "total_sec": 1.0,
+   "last_round": "2559"
+  },
+  {
+   "leg": "etf_book_veto_decomposition",
+   "script": "scripts/etf_book_veto_decomposition.py",
+   "mode": "run",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 1.0,
+   "p90_sec": 1.0,
+   "max_sec": 1.0,
+   "total_sec": 1.0,
+   "last_round": "2559"
+  },
+  {
+   "leg": "etf_book_ahead_day_weight",
+   "script": "scripts/etf_book_ahead_day_weight.py",
+   "mode": "check",
+   "runs": 3,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.6,
+   "max_sec": 0.6,
+   "total_sec": 0.9,
+   "last_round": "2503"
+  },
+  {
+   "leg": "etf_book_class_weight_by_width",
+   "script": "scripts/etf_book_class_weight_by_width.py",
+   "mode": "run",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 0.8,
+   "max_sec": 0.8,
+   "total_sec": 0.8,
+   "last_round": "2554"
+  },
+  {
+   "leg": "etf_book_drawdown_mechanism",
+   "script": "scripts/etf_book_drawdown_mechanism.py",
+   "mode": "run",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 0.8,
+   "max_sec": 0.8,
+   "total_sec": 0.8,
+   "last_round": "2556"
+  },
+  {
+   "leg": "etf_book_resid_repair",
+   "script": "scripts/etf_book_resid_repair.py",
+   "mode": "run",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 0.8,
+   "max_sec": 0.8,
+   "total_sec": 0.8,
+   "last_round": "2558"
+  },
+  {
+   "leg": "etf_book_width_vol_tradeoff",
+   "script": "scripts/etf_book_width_vol_tradeoff.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.8,
+   "p90_sec": 0.8,
+   "max_sec": 0.8,
+   "total_sec": 0.8,
+   "last_round": "2551"
+  },
+  {
+   "leg": "astock_resid_veto_size_split",
+   "script": "scripts/astock_resid_veto_size_split.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 0.3,
+   "p90_sec": 0.3,
+   "max_sec": 0.3,
+   "total_sec": 0.6,
+   "last_round": "2503"
+  },
+  {
+   "leg": "astock_resid_veto_size_dense",
+   "script": "scripts/astock_resid_veto_size_dense.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.3,
+   "total_sec": 0.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "astock_resid_veto_size_era",
+   "script": "scripts/astock_resid_veto_size_era.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.3,
+   "max_sec": 0.3,
+   "total_sec": 0.5,
+   "last_round": "2503"
+  },
+  {
+   "leg": "astock_resid_veto_year_cost",
+   "script": "scripts/astock_resid_veto_year_cost.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 0.4,
+   "last_round": "2503"
+  },
+  {
+   "leg": "astock_resid_veto_book_risk",
+   "script": "scripts/astock_resid_veto_book_risk.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 0.2,
+   "last_round": "2528"
+  },
+  {
+   "leg": "astock_resid_veto_book_sticky",
+   "script": "scripts/astock_resid_veto_book_sticky.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 0.2,
+   "last_round": "2535"
+  },
+  {
+   "leg": "astock_resid_veto_ic_year",
+   "script": "scripts/astock_resid_veto_ic_year.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 0.2,
+   "last_round": "2527"
+  },
+  {
+   "leg": "astock_resid_veto_risk_cap",
+   "script": "scripts/astock_resid_veto_risk_cap.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 0.2,
+   "last_round": "2529"
+  },
+  {
+   "leg": "astock_resid_veto_roll",
+   "script": "scripts/astock_resid_veto_roll.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 0.2,
+   "last_round": "2527"
+  },
+  {
+   "leg": "book_mix_resid_etf",
+   "script": "scripts/book_mix_resid_etf.py",
+   "mode": "check",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.2,
+   "p90_sec": 0.2,
+   "max_sec": 0.2,
+   "total_sec": 0.2,
+   "last_round": "2529"
+  },
+  {
+   "leg": "etf_book_beta_holding_ruler",
+   "script": "scripts/etf_book_beta_holding_ruler.py",
+   "mode": "check",
+   "runs": 2,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.1,
+   "max_sec": 0.1,
+   "total_sec": 0.2,
+   "last_round": "2562"
+  },
+  {
+   "leg": "promotion_provenance",
+   "script": "?",
+   "mode": "",
+   "runs": 1,
+   "nonzero_runs": 0,
+   "median_sec": 0.1,
+   "p90_sec": 0.1,
+   "max_sec": 0.1,
+   "total_sec": 0.1,
+   "last_round": "2091"
+  }
+ ],
+ "scripts": [
+  {
+   "script": "scripts/etf_book_atlas_arms_rebuild.py",
+   "legs": 1,
+   "total_sec": 20336.6,
+   "runs": 29,
+   "max_median_sec": 921.2
+  },
+  {
+   "script": "scripts/etf_book_pre2020.py",
+   "legs": 1,
+   "total_sec": 12692.2,
+   "runs": 41,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_min_capital.py",
+   "legs": 1,
+   "total_sec": 11971.2,
+   "runs": 32,
+   "max_median_sec": 390.2
+  },
+  {
+   "script": "scripts/etf_equity_alpha.py",
+   "legs": 1,
+   "total_sec": 6216.1,
+   "runs": 25,
+   "max_median_sec": 243.0
+  },
+  {
+   "script": "scripts/etf_sign_pit_combo.py",
+   "legs": 1,
+   "total_sec": 5600.9,
+   "runs": 39,
+   "max_median_sec": 137.1
+  },
+  {
+   "script": "scripts/etf_sign_cells.py",
+   "legs": 1,
+   "total_sec": 5474.1,
+   "runs": 39,
+   "max_median_sec": 134.8
+  },
+  {
+   "script": "scripts/strategy_scorecard.py",
+   "legs": 1,
+   "total_sec": 5384.7,
+   "runs": 90,
+   "max_median_sec": 33.7
+  },
+  {
+   "script": "scripts/etf_book_exposure_ladder.py",
+   "legs": 1,
+   "total_sec": 4460.5,
+   "runs": 28,
+   "max_median_sec": 49.5
+  },
+  {
+   "script": "scripts/etf_book_causal_rebuild.py",
+   "legs": 1,
+   "total_sec": 3893.8,
+   "runs": 39,
+   "max_median_sec": 100.1
+  },
+  {
+   "script": "scripts/etf_book_volgate.py",
+   "legs": 1,
+   "total_sec": 3857.0,
+   "runs": 31,
+   "max_median_sec": 116.8
+  },
+  {
+   "script": "scripts/etf_book_sleeve_gate.py",
+   "legs": 1,
+   "total_sec": 3851.5,
+   "runs": 30,
+   "max_median_sec": 97.8
+  },
+  {
+   "script": "scripts/reader_text_audit.py",
+   "legs": 1,
+   "total_sec": 3671.1,
+   "runs": 28,
+   "max_median_sec": 122.4
+  },
+  {
+   "script": "scripts/etf_book_band_ruler.py",
+   "legs": 1,
+   "total_sec": 3668.5,
+   "runs": 41,
+   "max_median_sec": 50.0
+  },
+  {
+   "script": "scripts/etf_book_overnight_gap.py",
+   "legs": 1,
+   "total_sec": 3539.7,
+   "runs": 35,
+   "max_median_sec": 97.0
+  },
+  {
+   "script": "scripts/etf_book_open_slicing.py",
+   "legs": 1,
+   "total_sec": 3364.7,
+   "runs": 31,
+   "max_median_sec": 104.8
+  },
+  {
+   "script": "scripts/etf_book_exposure_timing.py",
+   "legs": 1,
+   "total_sec": 3357.3,
+   "runs": 27,
+   "max_median_sec": 49.4
+  },
+  {
+   "script": "scripts/etf_book_spanning.py",
+   "legs": 1,
+   "total_sec": 3301.9,
+   "runs": 46,
+   "max_median_sec": 70.6
+  },
+  {
+   "script": "scripts/etf_sign_pit.py",
+   "legs": 1,
+   "total_sec": 3289.7,
+   "runs": 40,
+   "max_median_sec": 81.5
+  },
+  {
+   "script": "scripts/idx_fut_carry_risk.py",
+   "legs": 1,
+   "total_sec": 3090.5,
+   "runs": 66,
+   "max_median_sec": 45.8
+  },
+  {
+   "script": "scripts/etf_book_ceo_page.py",
+   "legs": 3,
+   "total_sec": 3061.9,
+   "runs": 131,
+   "max_median_sec": 47.5
+  },
+  {
+   "script": "scripts/etf_book_width_return.py",
+   "legs": 1,
+   "total_sec": 3030.2,
+   "runs": 30,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_derisk_rule.py",
+   "legs": 2,
+   "total_sec": 3024.0,
+   "runs": 59,
+   "max_median_sec": 78.6
+  },
+  {
+   "script": "scripts/etf_book_order.py",
+   "legs": 2,
+   "total_sec": 2961.5,
+   "runs": 96,
+   "max_median_sec": 51.5
+  },
+  {
+   "script": "scripts/etf_book_idle_cash.py",
+   "legs": 1,
+   "total_sec": 2907.9,
+   "runs": 60,
+   "max_median_sec": 47.8
+  },
+  {
+   "script": "scripts/etf_book_vol_target_gate.py",
+   "legs": 1,
+   "total_sec": 2861.2,
+   "runs": 26,
+   "max_median_sec": 49.8
+  },
+  {
+   "script": "scripts/etf_book_forward.py",
+   "legs": 1,
+   "total_sec": 2811.1,
+   "runs": 47,
+   "max_median_sec": 56.2
+  },
+  {
+   "script": "scripts/etf_sign_enum.py",
+   "legs": 1,
+   "total_sec": 2807.4,
+   "runs": 40,
+   "max_median_sec": 70.0
+  },
+  {
+   "script": "scripts/divlowvol_live_track.py",
+   "legs": 2,
+   "total_sec": 2800.6,
+   "runs": 129,
+   "max_median_sec": 18.0
+  },
+  {
+   "script": "scripts/etf_sign_stability.py",
+   "legs": 1,
+   "total_sec": 2788.6,
+   "runs": 39,
+   "max_median_sec": 71.7
+  },
+  {
+   "script": "scripts/futures_overlay_fliprate_paths.py",
+   "legs": 1,
+   "total_sec": 2727.9,
+   "runs": 47,
+   "max_median_sec": 58.2
+  },
+  {
+   "script": "scripts/etf_book_vol_window_phase.py",
+   "legs": 1,
+   "total_sec": 2713.3,
+   "runs": 30,
+   "max_median_sec": 50.9
+  },
+  {
+   "script": "scripts/etf_book_production.py",
+   "legs": 1,
+   "total_sec": 2693.8,
+   "runs": 45,
+   "max_median_sec": 60.0
+  },
+  {
+   "script": "scripts/etf_book_permission_persistence.py",
+   "legs": 1,
+   "total_sec": 2597.6,
+   "runs": 36,
+   "max_median_sec": 49.8
+  },
+  {
+   "script": "scripts/data_lane_freshness.py",
+   "legs": 3,
+   "total_sec": 2575.1,
+   "runs": 236,
+   "max_median_sec": 3.7
+  },
+  {
+   "script": "scripts/etf_book_entry_gate.py",
+   "legs": 1,
+   "total_sec": 2503.2,
+   "runs": 31,
+   "max_median_sec": 84.5
+  },
+  {
+   "script": "scripts/update_futures_contracts.py",
+   "legs": 1,
+   "total_sec": 2462.1,
+   "runs": 55,
+   "max_median_sec": 34.9
+  },
+  {
+   "script": "scripts/etf_book_vol_window_edge.py",
+   "legs": 1,
+   "total_sec": 2430.2,
+   "runs": 27,
+   "max_median_sec": 50.7
+  },
+  {
+   "script": "scripts/event_exec_gate.py",
+   "legs": 2,
+   "total_sec": 2419.0,
+   "runs": 120,
+   "max_median_sec": 2.3
+  },
+  {
+   "script": "scripts/etf_book_cost_tape.py",
+   "legs": 1,
+   "total_sec": 2405.7,
+   "runs": 30,
+   "max_median_sec": 49.8
+  },
+  {
+   "script": "scripts/futures_overlay_sweep.py",
+   "legs": 1,
+   "total_sec": 2398.8,
+   "runs": 48,
+   "max_median_sec": 50.4
+  },
+  {
+   "script": "scripts/etf_book_leg_attribution.py",
+   "legs": 1,
+   "total_sec": 2390.1,
+   "runs": 27,
+   "max_median_sec": 49.6
+  },
+  {
+   "script": "scripts/futures_overlay_fliprate.py",
+   "legs": 1,
+   "total_sec": 2376.7,
+   "runs": 47,
+   "max_median_sec": 49.5
+  },
+  {
+   "script": "scripts/etf_book_sleeve_paths.py",
+   "legs": 1,
+   "total_sec": 2365.8,
+   "runs": 27,
+   "max_median_sec": 49.3
+  },
+  {
+   "script": "scripts/etf_book_do_or_wait.py",
+   "legs": 1,
+   "total_sec": 2288.5,
+   "runs": 37,
+   "max_median_sec": 70.1
+  },
+  {
+   "script": "scripts/etf_book_width_null_production.py",
+   "legs": 1,
+   "total_sec": 2233.1,
+   "runs": 28,
+   "max_median_sec": 80.7
+  },
+  {
+   "script": "scripts/etf_book_width_positive_control.py",
+   "legs": 1,
+   "total_sec": 2191.9,
+   "runs": 27,
+   "max_median_sec": 81.0
+  },
+  {
+   "script": "scripts/cash_shelf_build_out_plan.py",
+   "legs": 1,
+   "total_sec": 2182.4,
+   "runs": 34,
+   "max_median_sec": 44.3
+  },
+  {
+   "script": "scripts/etf_book_causal_headline.py",
+   "legs": 1,
+   "total_sec": 2179.7,
+   "runs": 39,
+   "max_median_sec": 55.2
+  },
+  {
+   "script": "scripts/face_orphan_census.py",
+   "legs": 1,
+   "total_sec": 2156.5,
+   "runs": 32,
+   "max_median_sec": 72.9
+  },
+  {
+   "script": "scripts/etf_book_entry_lag.py",
+   "legs": 1,
+   "total_sec": 2131.9,
+   "runs": 26,
+   "max_median_sec": 84.2
+  },
+  {
+   "script": "scripts/etf_premium_face.py",
+   "legs": 1,
+   "total_sec": 2099.1,
+   "runs": 40,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/etf_book_flip_contamination.py",
+   "legs": 1,
+   "total_sec": 2049.7,
+   "runs": 30,
+   "max_median_sec": 71.0
+  },
+  {
+   "script": "scripts/etf_book_reader_faces.py",
+   "legs": 1,
+   "total_sec": 2024.9,
+   "runs": 30,
+   "max_median_sec": 96.6
+  },
+  {
+   "script": "scripts/cash_shelf_inflight_carry.py",
+   "legs": 1,
+   "total_sec": 1987.1,
+   "runs": 33,
+   "max_median_sec": 48.1
+  },
+  {
+   "script": "scripts/etf_book_concentration.py",
+   "legs": 1,
+   "total_sec": 1955.2,
+   "runs": 32,
+   "max_median_sec": 61.1
+  },
+  {
+   "script": "scripts/etf_book_size_rulers_decision.py",
+   "legs": 2,
+   "total_sec": 1927.0,
+   "runs": 67,
+   "max_median_sec": 53.5
+  },
+  {
+   "script": "scripts/etf_book_capacity_rule.py",
+   "legs": 1,
+   "total_sec": 1923.9,
+   "runs": 30,
+   "max_median_sec": 62.5
+  },
+  {
+   "script": "scripts/import_git_coverage.py",
+   "legs": 1,
+   "total_sec": 1858.8,
+   "runs": 12,
+   "max_median_sec": 156.4
+  },
+  {
+   "script": "scripts/etf_book_forced_hold.py",
+   "legs": 1,
+   "total_sec": 1783.9,
+   "runs": 32,
+   "max_median_sec": 56.0
+  },
+  {
+   "script": "scripts/aggressive_lab.py",
+   "legs": 1,
+   "total_sec": 1782.8,
+   "runs": 26,
+   "max_median_sec": 61.7
+  },
+  {
+   "script": "scripts/etf_book_premium_phases.py",
+   "legs": 1,
+   "total_sec": 1752.8,
+   "runs": 27,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_exit_liquidity.py",
+   "legs": 1,
+   "total_sec": 1746.9,
+   "runs": 31,
+   "max_median_sec": 55.6
+  },
+  {
+   "script": "scripts/etf_book_return_regime.py",
+   "legs": 2,
+   "total_sec": 1732.1,
+   "runs": 52,
+   "max_median_sec": 50.0
+  },
+  {
+   "script": "scripts/etf_lowvol_book.py",
+   "legs": 1,
+   "total_sec": 1707.0,
+   "runs": 40,
+   "max_median_sec": 42.1
+  },
+  {
+   "script": "scripts/etf_book_phase_depth.py",
+   "legs": 2,
+   "total_sec": 1653.2,
+   "runs": 52,
+   "max_median_sec": 10.9
+  },
+  {
+   "script": "scripts/etf_book_floor_memory.py",
+   "legs": 2,
+   "total_sec": 1647.1,
+   "runs": 48,
+   "max_median_sec": 78.0
+  },
+  {
+   "script": "scripts/etf_book_phase_stub.py",
+   "legs": 2,
+   "total_sec": 1638.8,
+   "runs": 52,
+   "max_median_sec": 11.1
+  },
+  {
+   "script": "scripts/etf_book_width_audit.py",
+   "legs": 1,
+   "total_sec": 1618.9,
+   "runs": 31,
+   "max_median_sec": 53.2
+  },
+  {
+   "script": "scripts/etf_nobond_vt.py",
+   "legs": 1,
+   "total_sec": 1600.0,
+   "runs": 30,
+   "max_median_sec": 53.1
+  },
+  {
+   "script": "Tools/json_face_guard.py",
+   "legs": 1,
+   "total_sec": 1554.5,
+   "runs": 46,
+   "max_median_sec": 23.3
+  },
+  {
+   "script": "scripts/etf_book_admit_cost_ladder.py",
+   "legs": 2,
+   "total_sec": 1508.3,
+   "runs": 49,
+   "max_median_sec": 42.3
+  },
+  {
+   "script": "scripts/etf_book_lot_ladder.py",
+   "legs": 1,
+   "total_sec": 1501.8,
+   "runs": 27,
+   "max_median_sec": 55.8
+  },
+  {
+   "script": "scripts/etf_book_card_track.py",
+   "legs": 1,
+   "total_sec": 1488.1,
+   "runs": 32,
+   "max_median_sec": 47.1
+  },
+  {
+   "script": "scripts/etf_book_live_size_provenance.py",
+   "legs": 2,
+   "total_sec": 1484.7,
+   "runs": 56,
+   "max_median_sec": 54.1
+  },
+  {
+   "script": "scripts/etf_book_underwater.py",
+   "legs": 1,
+   "total_sec": 1458.2,
+   "runs": 31,
+   "max_median_sec": 49.7
+  },
+  {
+   "script": "scripts/etf_book_buffer_adoption.py",
+   "legs": 1,
+   "total_sec": 1456.7,
+   "runs": 29,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/update_fundamental.py",
+   "legs": 1,
+   "total_sec": 1436.5,
+   "runs": 28,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/etf_book_shock_day.py",
+   "legs": 1,
+   "total_sec": 1407.7,
+   "runs": 30,
+   "max_median_sec": 47.1
+  },
+  {
+   "script": "scripts/etf_book_punctuality.py",
+   "legs": 2,
+   "total_sec": 1400.5,
+   "runs": 47,
+   "max_median_sec": 12.8
+  },
+  {
+   "script": "scripts/etf_book_premium_choice.py",
+   "legs": 2,
+   "total_sec": 1387.6,
+   "runs": 66,
+   "max_median_sec": 44.1
+  },
+  {
+   "script": "scripts/etf_book_cagr_reconcile.py",
+   "legs": 1,
+   "total_sec": 1385.3,
+   "runs": 29,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_capacity_at_size.py",
+   "legs": 2,
+   "total_sec": 1376.8,
+   "runs": 65,
+   "max_median_sec": 39.6
+  },
+  {
+   "script": "scripts/face_input_pin_census.py",
+   "legs": 1,
+   "total_sec": 1359.0,
+   "runs": 5,
+   "max_median_sec": 304.6
+  },
+  {
+   "script": "scripts/etf_book_admission_eta.py",
+   "legs": 2,
+   "total_sec": 1286.9,
+   "runs": 46,
+   "max_median_sec": 63.5
+  },
+  {
+   "script": "scripts/etf_book_half_year_provenance.py",
+   "legs": 2,
+   "total_sec": 1280.6,
+   "runs": 46,
+   "max_median_sec": 64.9
+  },
+  {
+   "script": "scripts/update_repo.py",
+   "legs": 1,
+   "total_sec": 1258.7,
+   "runs": 54,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/etf_book_universe_lock.py",
+   "legs": 2,
+   "total_sec": 1240.0,
+   "runs": 84,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_paper_signal.py",
+   "legs": 1,
+   "total_sec": 1233.4,
+   "runs": 27,
+   "max_median_sec": 45.9
+  },
+  {
+   "script": "scripts/update_moneyflow.py",
+   "legs": 1,
+   "total_sec": 1221.2,
+   "runs": 48,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/etf_book_floor_toll.py",
+   "legs": 2,
+   "total_sec": 1186.1,
+   "runs": 51,
+   "max_median_sec": 50.9
+  },
+  {
+   "script": "scripts/update_etf_wide.py",
+   "legs": 2,
+   "total_sec": 1100.0,
+   "runs": 96,
+   "max_median_sec": 2.2
+  },
+  {
+   "script": "scripts/compute_audit.py",
+   "legs": 1,
+   "total_sec": 1084.8,
+   "runs": 110,
+   "max_median_sec": 9.4
+  },
+  {
+   "script": "scripts/etf_book_cadence_start_dates.py",
+   "legs": 1,
+   "total_sec": 1076.8,
+   "runs": 10,
+   "max_median_sec": 105.1
+  },
+  {
+   "script": "scripts/etf_book_year_line_reach.py",
+   "legs": 2,
+   "total_sec": 1071.7,
+   "runs": 32,
+   "max_median_sec": 66.4
+  },
+  {
+   "script": "scripts/etf_book_ih_tail_ci.py",
+   "legs": 1,
+   "total_sec": 1011.9,
+   "runs": 61,
+   "max_median_sec": 16.5
+  },
+  {
+   "script": "scripts/update_daily.py",
+   "legs": 1,
+   "total_sec": 1009.9,
+   "runs": 105,
+   "max_median_sec": 2.9
+  },
+  {
+   "script": "scripts/etf_book_cadence_regime_split.py",
+   "legs": 1,
+   "total_sec": 1002.5,
+   "runs": 11,
+   "max_median_sec": 51.6
+  },
+  {
+   "script": "scripts/smoke_red_recheck.py",
+   "legs": 1,
+   "total_sec": 979.3,
+   "runs": 51,
+   "max_median_sec": 2.0
+  },
+  {
+   "script": "scripts/update_futures.py",
+   "legs": 1,
+   "total_sec": 934.7,
+   "runs": 75,
+   "max_median_sec": 0.5
+  },
+  {
+   "script": "scripts/etf_book_vt_phases.py",
+   "legs": 2,
+   "total_sec": 922.5,
+   "runs": 50,
+   "max_median_sec": 10.3
+  },
+  {
+   "script": "scripts/etf_book_year_gate.py",
+   "legs": 1,
+   "total_sec": 894.0,
+   "runs": 50,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_leverage_budget.py",
+   "legs": 1,
+   "total_sec": 893.7,
+   "runs": 11,
+   "max_median_sec": 93.3
+  },
+  {
+   "script": "scripts/etf_book_defense_spells.py",
+   "legs": 1,
+   "total_sec": 881.9,
+   "runs": 16,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "-m",
+   "legs": 2,
+   "total_sec": 872.5,
+   "runs": 59,
+   "max_median_sec": 24.9
+  },
+  {
+   "script": "scripts/etf_book_nav_envelope.py",
+   "legs": 4,
+   "total_sec": 812.9,
+   "runs": 121,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_late_sheet_price.py",
+   "legs": 1,
+   "total_sec": 810.8,
+   "runs": 37,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_rebal_adoption.py",
+   "legs": 2,
+   "total_sec": 809.3,
+   "runs": 49,
+   "max_median_sec": 10.5
+  },
+  {
+   "script": "scripts/cb_dual_low.py",
+   "legs": 1,
+   "total_sec": 780.7,
+   "runs": 51,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/three_book_wallet.py",
+   "legs": 1,
+   "total_sec": 777.9,
+   "runs": 15,
+   "max_median_sec": 56.2
+  },
+  {
+   "script": "scripts/etf_book_concentration_levers.py",
+   "legs": 2,
+   "total_sec": 767.6,
+   "runs": 53,
+   "max_median_sec": 10.5
+  },
+  {
+   "script": "scripts/etf_book_2025_repro.py",
+   "legs": 1,
+   "total_sec": 756.3,
+   "runs": 26,
+   "max_median_sec": 10.3
+  },
+  {
+   "script": "scripts/py_watermark.py",
+   "legs": 1,
+   "total_sec": 753.2,
+   "runs": 104,
+   "max_median_sec": 6.9
+  },
+  {
+   "script": "scripts/etf_book_premium_subscription.py",
+   "legs": 2,
+   "total_sec": 752.0,
+   "runs": 54,
+   "max_median_sec": 29.6
+  },
+  {
+   "script": "scripts/etf_book_vt_ladder.py",
+   "legs": 2,
+   "total_sec": 733.1,
+   "runs": 50,
+   "max_median_sec": 10.3
+  },
+  {
+   "script": "scripts/face_consumer_census.py",
+   "legs": 1,
+   "total_sec": 714.9,
+   "runs": 25,
+   "max_median_sec": 20.7
+  },
+  {
+   "script": "scripts/etf_book_sizing_prereg.py",
+   "legs": 2,
+   "total_sec": 696.3,
+   "runs": 46,
+   "max_median_sec": 11.6
+  },
+  {
+   "script": "scripts/etf_book_weight_provenance.py",
+   "legs": 2,
+   "total_sec": 680.6,
+   "runs": 47,
+   "max_median_sec": 11.0
+  },
+  {
+   "script": "scripts/etf_alias_census.py",
+   "legs": 1,
+   "total_sec": 673.8,
+   "runs": 34,
+   "max_median_sec": 19.6
+  },
+  {
+   "script": "scripts/panel_consumer_staleness.py",
+   "legs": 1,
+   "total_sec": 659.9,
+   "runs": 8,
+   "max_median_sec": 102.5
+  },
+  {
+   "script": "scripts/etf_book_phase_atlas.py",
+   "legs": 2,
+   "total_sec": 658.5,
+   "runs": 50,
+   "max_median_sec": 11.6
+  },
+  {
+   "script": "scripts/three_book_wallet_ladder.py",
+   "legs": 1,
+   "total_sec": 655.2,
+   "runs": 12,
+   "max_median_sec": 58.7
+  },
+  {
+   "script": "scripts/etf_book_beta_paths.py",
+   "legs": 2,
+   "total_sec": 652.5,
+   "runs": 47,
+   "max_median_sec": 11.1
+  },
+  {
+   "script": "scripts/market_clock_call.py",
+   "legs": 1,
+   "total_sec": 635.5,
+   "runs": 87,
+   "max_median_sec": 6.7
+  },
+  {
+   "script": "scripts/t24_prospect_paper.py",
+   "legs": 1,
+   "total_sec": 634.0,
+   "runs": 26,
+   "max_median_sec": 2.0
+  },
+  {
+   "script": "scripts/etf_book_era_grid.py",
+   "legs": 1,
+   "total_sec": 614.5,
+   "runs": 33,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_ticket_floor.py",
+   "legs": 1,
+   "total_sec": 603.7,
+   "runs": 30,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_hysteresis.py",
+   "legs": 1,
+   "total_sec": 591.2,
+   "runs": 29,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_scale_floor.py",
+   "legs": 1,
+   "total_sec": 582.0,
+   "runs": 28,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/exchange_calendar_audit.py",
+   "legs": 1,
+   "total_sec": 578.7,
+   "runs": 94,
+   "max_median_sec": 3.5
+  },
+  {
+   "script": "scripts/etf_book_cut_order_gap.py",
+   "legs": 2,
+   "total_sec": 576.1,
+   "runs": 75,
+   "max_median_sec": 3.2
+  },
+  {
+   "script": "scripts/etf_book_cut_gate_pass.py",
+   "legs": 2,
+   "total_sec": 564.2,
+   "runs": 59,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/update_minute_feed.py",
+   "legs": 1,
+   "total_sec": 550.7,
+   "runs": 28,
+   "max_median_sec": 2.3
+  },
+  {
+   "script": "scripts/etf_book_lookahead_audit.py",
+   "legs": 2,
+   "total_sec": 542.8,
+   "runs": 61,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/book_pair_weight_rule.py",
+   "legs": 1,
+   "total_sec": 530.2,
+   "runs": 48,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/candidate_year_gate_phases.py",
+   "legs": 1,
+   "total_sec": 528.4,
+   "runs": 36,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/astock_resid_veto_layer.py",
+   "legs": 1,
+   "total_sec": 527.7,
+   "runs": 47,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/three_book_wallet_holdout.py",
+   "legs": 1,
+   "total_sec": 527.3,
+   "runs": 11,
+   "max_median_sec": 55.6
+  },
+  {
+   "script": "scripts/etf_book_start_grid.py",
+   "legs": 1,
+   "total_sec": 524.8,
+   "runs": 34,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_liquidity_select.py",
+   "legs": 1,
+   "total_sec": 501.7,
+   "runs": 37,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/three_book_wallet_ride.py",
+   "legs": 1,
+   "total_sec": 491.4,
+   "runs": 10,
+   "max_median_sec": 52.5
+  },
+  {
+   "script": "scripts/etf_book_dividend_credit.py",
+   "legs": 1,
+   "total_sec": 489.7,
+   "runs": 34,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_quantile_floor.py",
+   "legs": 1,
+   "total_sec": 484.8,
+   "runs": 30,
+   "max_median_sec": 16.0
+  },
+  {
+   "script": "scripts/update_zt_pool.py",
+   "legs": 1,
+   "total_sec": 469.0,
+   "runs": 75,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/book_pair_rebalance.py",
+   "legs": 1,
+   "total_sec": 464.5,
+   "runs": 48,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/book_pair_years.py",
+   "legs": 1,
+   "total_sec": 458.1,
+   "runs": 50,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_liquidity_era.py",
+   "legs": 1,
+   "total_sec": 450.0,
+   "runs": 37,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/book_pair_sleeve_premium.py",
+   "legs": 1,
+   "total_sec": 447.5,
+   "runs": 46,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_wrapper_year_gate.py",
+   "legs": 1,
+   "total_sec": 441.5,
+   "runs": 32,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/book_pair_sleeve_turnover.py",
+   "legs": 1,
+   "total_sec": 433.5,
+   "runs": 42,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/divlowvol_rebalance_gap.py",
+   "legs": 1,
+   "total_sec": 426.8,
+   "runs": 13,
+   "max_median_sec": 23.8
+  },
+  {
+   "script": "scripts/book_pair_blend.py",
+   "legs": 1,
+   "total_sec": 424.1,
+   "runs": 52,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/book_pair_cushion_regime.py",
+   "legs": 1,
+   "total_sec": 414.8,
+   "runs": 45,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_phase_admission.py",
+   "legs": 1,
+   "total_sec": 397.8,
+   "runs": 34,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/idx_fut_carry_rent_by_component.py",
+   "legs": 1,
+   "total_sec": 394.1,
+   "runs": 13,
+   "max_median_sec": 42.1
+  },
+  {
+   "script": "scripts/lane_roster_disk_audit.py",
+   "legs": 2,
+   "total_sec": 380.9,
+   "runs": 68,
+   "max_median_sec": 4.8
+  },
+  {
+   "script": "scripts/update_astock_daily.py",
+   "legs": 1,
+   "total_sec": 368.9,
+   "runs": 50,
+   "max_median_sec": 2.7
+  },
+  {
+   "script": "scripts/etf_book_recovery_wait.py",
+   "legs": 1,
+   "total_sec": 329.7,
+   "runs": 10,
+   "max_median_sec": 49.9
+  },
+  {
+   "script": "scripts/etf_book_k_grid.py",
+   "legs": 1,
+   "total_sec": 325.2,
+   "runs": 37,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/limitup_broken_board_t1_legal.py",
+   "legs": 1,
+   "total_sec": 321.5,
+   "runs": 5,
+   "max_median_sec": 86.3
+  },
+  {
+   "script": "scripts/group_root_sweep.py",
+   "legs": 1,
+   "total_sec": 316.6,
+   "runs": 27,
+   "max_median_sec": 5.6
+  },
+  {
+   "script": "scripts/three_book_wallet_target_knob.py",
+   "legs": 1,
+   "total_sec": 314.3,
+   "runs": 10,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_holder_patience_pre2020.py",
+   "legs": 1,
+   "total_sec": 303.6,
+   "runs": 11,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_tail_dependence.py",
+   "legs": 1,
+   "total_sec": 302.1,
+   "runs": 28,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/chain_contract_word_audit.py",
+   "legs": 1,
+   "total_sec": 299.3,
+   "runs": 38,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/book_pair_worst_windows.py",
+   "legs": 1,
+   "total_sec": 293.5,
+   "runs": 46,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_capacity_edge.py",
+   "legs": 1,
+   "total_sec": 289.0,
+   "runs": 33,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/divlowvol_panel_freshness.py",
+   "legs": 1,
+   "total_sec": 286.9,
+   "runs": 13,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/e39_panel_census.py",
+   "legs": 3,
+   "total_sec": 264.2,
+   "runs": 75,
+   "max_median_sec": 5.3
+  },
+  {
+   "script": "scripts/lane_silence_audit.py",
+   "legs": 1,
+   "total_sec": 264.1,
+   "runs": 95,
+   "max_median_sec": 2.6
+  },
+  {
+   "script": "Tools/tree_shrink_guard.py",
+   "legs": 3,
+   "total_sec": 263.4,
+   "runs": 79,
+   "max_median_sec": 6.2
+  },
+  {
+   "script": "scripts/etf_nav_source_dating.py",
+   "legs": 1,
+   "total_sec": 249.1,
+   "runs": 12,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/cash_shelf_catchup_rotation.py",
+   "legs": 1,
+   "total_sec": 247.2,
+   "runs": 31,
+   "max_median_sec": 5.4
+  },
+  {
+   "script": "scripts/book_pair_split_ci.py",
+   "legs": 1,
+   "total_sec": 243.2,
+   "runs": 45,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_forward_settle_audit.py",
+   "legs": 1,
+   "total_sec": 236.9,
+   "runs": 43,
+   "max_median_sec": 4.8
+  },
+  {
+   "script": "scripts/etf_book_class_beta_split.py",
+   "legs": 1,
+   "total_sec": 226.4,
+   "runs": 7,
+   "max_median_sec": 52.9
+  },
+  {
+   "script": "scripts/etf_book_nobond_ticket.py",
+   "legs": 1,
+   "total_sec": 222.2,
+   "runs": 13,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_premium_forward.py",
+   "legs": 2,
+   "total_sec": 211.0,
+   "runs": 66,
+   "max_median_sec": 3.1
+  },
+  {
+   "script": "scripts/update_index_daily.py",
+   "legs": 1,
+   "total_sec": 202.0,
+   "runs": 58,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/idx_fut_roll_cost.py",
+   "legs": 1,
+   "total_sec": 196.9,
+   "runs": 65,
+   "max_median_sec": 3.0
+  },
+  {
+   "script": "scripts/etf_book_y4_denominator.py",
+   "legs": 2,
+   "total_sec": 188.9,
+   "runs": 16,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_year_caliber.py",
+   "legs": 1,
+   "total_sec": 180.1,
+   "runs": 29,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/supply_candidate_face.py",
+   "legs": 1,
+   "total_sec": 180.1,
+   "runs": 98,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/update_etf_daily.py",
+   "legs": 1,
+   "total_sec": 171.7,
+   "runs": 50,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/repo_quote_arrival.py",
+   "legs": 1,
+   "total_sec": 170.3,
+   "runs": 26,
+   "max_median_sec": 6.9
+  },
+  {
+   "script": "scripts/astock_veto_coverage_noise.py",
+   "legs": 1,
+   "total_sec": 169.1,
+   "runs": 9,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/etf_book_premium_percentile.py",
+   "legs": 2,
+   "total_sec": 164.0,
+   "runs": 79,
+   "max_median_sec": 3.3
+  },
+  {
+   "script": "scripts/group_root_dialect_census.py",
+   "legs": 1,
+   "total_sec": 162.9,
+   "runs": 26,
+   "max_median_sec": 4.5
+  },
+  {
+   "script": "scripts/daily_report.py",
+   "legs": 1,
+   "total_sec": 161.2,
+   "runs": 47,
+   "max_median_sec": 2.5
+  },
+  {
+   "script": "scripts/etf_book_holder_patience.py",
+   "legs": 1,
+   "total_sec": 155.0,
+   "runs": 10,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_grid_ladder.py",
+   "legs": 1,
+   "total_sec": 153.1,
+   "runs": 3,
+   "max_median_sec": 51.0
+  },
+  {
+   "script": "scripts/supply_calendar_face.py",
+   "legs": 2,
+   "total_sec": 153.0,
+   "runs": 117,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "Tools/fill_ladder.py",
+   "legs": 2,
+   "total_sec": 147.7,
+   "runs": 182,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_premium_persistence.py",
+   "legs": 2,
+   "total_sec": 147.5,
+   "runs": 69,
+   "max_median_sec": 4.0
+  },
+  {
+   "script": "scripts/ceo_live_usage.py",
+   "legs": 2,
+   "total_sec": 145.0,
+   "runs": 101,
+   "max_median_sec": 1.4
+  },
+  {
+   "script": "scripts/limitup_broken_board_w2_sellability.py",
+   "legs": 1,
+   "total_sec": 141.3,
+   "runs": 6,
+   "max_median_sec": 28.6
+  },
+  {
+   "script": "scripts/etf_book_grid_floor.py",
+   "legs": 1,
+   "total_sec": 137.2,
+   "runs": 3,
+   "max_median_sec": 43.6
+  },
+  {
+   "script": "scripts/idx_fut_roll_tenor.py",
+   "legs": 1,
+   "total_sec": 128.9,
+   "runs": 55,
+   "max_median_sec": 1.9
+  },
+  {
+   "script": "scripts/update_lhb.py",
+   "legs": 1,
+   "total_sec": 128.6,
+   "runs": 86,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/update_fund_premium.py",
+   "legs": 1,
+   "total_sec": 126.2,
+   "runs": 28,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_positions.py",
+   "legs": 2,
+   "total_sec": 121.5,
+   "runs": 82,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/market_regime.py",
+   "legs": 1,
+   "total_sec": 121.0,
+   "runs": 103,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_cost_depth_year.py",
+   "legs": 1,
+   "total_sec": 112.3,
+   "runs": 2,
+   "max_median_sec": 56.1
+  },
+  {
+   "script": "scripts/update_moneyflow_dc.py",
+   "legs": 1,
+   "total_sec": 109.0,
+   "runs": 5,
+   "max_median_sec": 26.9
+  },
+  {
+   "script": "scripts/bench_cmdty_impact_funding.py",
+   "legs": 1,
+   "total_sec": 105.4,
+   "runs": 13,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/update_heat.py",
+   "legs": 1,
+   "total_sec": 101.2,
+   "runs": 75,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/etf_book_window_label.py",
+   "legs": 1,
+   "total_sec": 99.9,
+   "runs": 43,
+   "max_median_sec": 1.5
+  },
+  {
+   "script": "scripts/etf_book_cash_caliber_band.py",
+   "legs": 1,
+   "total_sec": 99.0,
+   "runs": 64,
+   "max_median_sec": 1.5
+  },
+  {
+   "script": "scripts/bench_cash_yardstick.py",
+   "legs": 1,
+   "total_sec": 98.5,
+   "runs": 11,
+   "max_median_sec": 10.7
+  },
+  {
+   "script": "scripts/etf_book_cohort_age.py",
+   "legs": 1,
+   "total_sec": 95.2,
+   "runs": 4,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_spread_calibration.py",
+   "legs": 1,
+   "total_sec": 94.1,
+   "runs": 3,
+   "max_median_sec": 30.5
+  },
+  {
+   "script": "scripts/etf_top200_tick_floor.py",
+   "legs": 1,
+   "total_sec": 92.2,
+   "runs": 3,
+   "max_median_sec": 18.9
+  },
+  {
+   "script": "scripts/etf_pool_survival.py",
+   "legs": 1,
+   "total_sec": 92.1,
+   "runs": 26,
+   "max_median_sec": 1.6
+  },
+  {
+   "script": "scripts/update_lhb_inst.py",
+   "legs": 1,
+   "total_sec": 88.5,
+   "runs": 55,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/etf_book_brake_sensitivity.py",
+   "legs": 1,
+   "total_sec": 86.7,
+   "runs": 1,
+   "max_median_sec": 86.7
+  },
+  {
+   "script": "scripts/count_only_claims.py",
+   "legs": 1,
+   "total_sec": 84.8,
+   "runs": 61,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_era_capacity.py",
+   "legs": 1,
+   "total_sec": 83.8,
+   "runs": 38,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_top200_grid_rule.py",
+   "legs": 1,
+   "total_sec": 82.4,
+   "runs": 3,
+   "max_median_sec": 21.5
+  },
+  {
+   "script": "scripts/book_mix_resid_placebo.py",
+   "legs": 1,
+   "total_sec": 81.0,
+   "runs": 1,
+   "max_median_sec": 81.0
+  },
+  {
+   "script": "scripts/capacity_caveat_drift_audit.py",
+   "legs": 1,
+   "total_sec": 79.5,
+   "runs": 7,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_universe_birth.py",
+   "legs": 1,
+   "total_sec": 76.9,
+   "runs": 5,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/idx_fut_carry_roll_step_reversal.py",
+   "legs": 1,
+   "total_sec": 75.5,
+   "runs": 39,
+   "max_median_sec": 1.5
+  },
+  {
+   "script": "scripts/idx_fut_contract_roll.py",
+   "legs": 1,
+   "total_sec": 73.6,
+   "runs": 65,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/etf_book_swap_freshness.py",
+   "legs": 1,
+   "total_sec": 73.0,
+   "runs": 46,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/update_intraday_marks.py",
+   "legs": 1,
+   "total_sec": 71.0,
+   "runs": 29,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_ticket_band.py",
+   "legs": 1,
+   "total_sec": 68.6,
+   "runs": 35,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/limitup_broken_board_w2_tradable.py",
+   "legs": 1,
+   "total_sec": 66.7,
+   "runs": 5,
+   "max_median_sec": 17.1
+  },
+  {
+   "script": "scripts/etf_book_cash_vehicle.py",
+   "legs": 2,
+   "total_sec": 63.5,
+   "runs": 46,
+   "max_median_sec": 1.7
+  },
+  {
+   "script": "scripts/update_fund_statements.py",
+   "legs": 1,
+   "total_sec": 63.1,
+   "runs": 26,
+   "max_median_sec": 2.0
+  },
+  {
+   "script": "scripts/etf_book_open_gap.py",
+   "legs": 2,
+   "total_sec": 59.2,
+   "runs": 68,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/etf_book_cash_roll_today.py",
+   "legs": 1,
+   "total_sec": 58.6,
+   "runs": 35,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/futures_sleeve_economics.py",
+   "legs": 1,
+   "total_sec": 57.9,
+   "runs": 37,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/etf_book_capacity_ticket.py",
+   "legs": 1,
+   "total_sec": 55.7,
+   "runs": 33,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/futures_tsmom_signal.py",
+   "legs": 1,
+   "total_sec": 55.0,
+   "runs": 55,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/etf_book_day_delta.py",
+   "legs": 2,
+   "total_sec": 54.0,
+   "runs": 76,
+   "max_median_sec": 0.7
+  },
+  {
+   "script": "scripts/etf_book_entry_price.py",
+   "legs": 1,
+   "total_sec": 54.0,
+   "runs": 33,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "legs": 6,
+   "total_sec": 52.9,
+   "runs": 184,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/etf_book_admission_ruler_election.py",
+   "legs": 2,
+   "total_sec": 52.4,
+   "runs": 46,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/regime_cap_enforced_counterfactual.py",
+   "legs": 1,
+   "total_sec": 52.0,
+   "runs": 18,
+   "max_median_sec": 3.2
+  },
+  {
+   "script": "scripts/etf_book_month_concentration.py",
+   "legs": 1,
+   "total_sec": 51.3,
+   "runs": 7,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_admission_refusal_caliber_adoption.py",
+   "legs": 2,
+   "total_sec": 51.1,
+   "runs": 46,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_year_boundary.py",
+   "legs": 1,
+   "total_sec": 49.7,
+   "runs": 7,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_swap_trigger.py",
+   "legs": 1,
+   "total_sec": 48.5,
+   "runs": 38,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_premium_leak.py",
+   "legs": 2,
+   "total_sec": 47.9,
+   "runs": 70,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "legs": 2,
+   "total_sec": 46.8,
+   "runs": 38,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/regime_cap_measure_sizes.py",
+   "legs": 1,
+   "total_sec": 46.8,
+   "runs": 18,
+   "max_median_sec": 2.8
+  },
+  {
+   "script": "scripts/idx_fut_roll_gap.py",
+   "legs": 1,
+   "total_sec": 46.2,
+   "runs": 65,
+   "max_median_sec": 0.7
+  },
+  {
+   "script": "scripts/etf_book_curve_publish.py",
+   "legs": 1,
+   "total_sec": 45.4,
+   "runs": 4,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/treasury_curve_mask_audit.py",
+   "legs": 1,
+   "total_sec": 43.1,
+   "runs": 72,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/etf_label_census.py",
+   "legs": 1,
+   "total_sec": 42.1,
+   "runs": 37,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_swap_harvest_census.py",
+   "legs": 1,
+   "total_sec": 41.1,
+   "runs": 33,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "Tools/probe_book_page_inputs.py",
+   "legs": 1,
+   "total_sec": 39.9,
+   "runs": 2,
+   "max_median_sec": 19.9
+  },
+  {
+   "script": "scripts/etf_book_beta_menu.py",
+   "legs": 1,
+   "total_sec": 39.7,
+   "runs": 30,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_restatement_shadow.py",
+   "legs": 1,
+   "total_sec": 37.3,
+   "runs": 30,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_era_roster.py",
+   "legs": 1,
+   "total_sec": 37.0,
+   "runs": 32,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_capacity_shortfall.py",
+   "legs": 1,
+   "total_sec": 34.3,
+   "runs": 31,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_positions_unpriced_repro.py",
+   "legs": 1,
+   "total_sec": 34.2,
+   "runs": 28,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_swap_track.py",
+   "legs": 1,
+   "total_sec": 33.9,
+   "runs": 30,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/idx_fut_basis_wait.py",
+   "legs": 1,
+   "total_sec": 33.0,
+   "runs": 72,
+   "max_median_sec": 0.5
+  },
+  {
+   "script": "scripts/etf_book_live_track.py",
+   "legs": 1,
+   "total_sec": 32.8,
+   "runs": 15,
+   "max_median_sec": 2.1
+  },
+  {
+   "script": "scripts/limitup_gapdown_t1_rule.py",
+   "legs": 1,
+   "total_sec": 32.3,
+   "runs": 18,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/etf_book_next_decision.py",
+   "legs": 1,
+   "total_sec": 31.2,
+   "runs": 25,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/idx_fut_desk_sheet.py",
+   "legs": 1,
+   "total_sec": 31.1,
+   "runs": 61,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/pool_dualrun_reconcile.py",
+   "legs": 1,
+   "total_sec": 31.1,
+   "runs": 107,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_hysteresis_paths.py",
+   "legs": 1,
+   "total_sec": 31.0,
+   "runs": 28,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_fill_venue.py",
+   "legs": 1,
+   "total_sec": 30.9,
+   "runs": 27,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_buffer_price_of_size.py",
+   "legs": 1,
+   "total_sec": 30.8,
+   "runs": 28,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/idx_fut_basis_timing.py",
+   "legs": 1,
+   "total_sec": 30.6,
+   "runs": 72,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/etf_book_voltarget_lag.py",
+   "legs": 1,
+   "total_sec": 30.5,
+   "runs": 27,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_voltarget_phase.py",
+   "legs": 1,
+   "total_sec": 30.2,
+   "runs": 27,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/treasury_curve_spread.py",
+   "legs": 1,
+   "total_sec": 29.9,
+   "runs": 73,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/update_ths_panel.py",
+   "legs": 1,
+   "total_sec": 29.8,
+   "runs": 26,
+   "max_median_sec": 0.7
+  },
+  {
+   "script": "scripts/regime_cap_binding_days.py",
+   "legs": 1,
+   "total_sec": 29.0,
+   "runs": 24,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/etf_sign_flip_phase_test.py",
+   "legs": 1,
+   "total_sec": 28.3,
+   "runs": 26,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/idx_fut_real_nav.py",
+   "legs": 1,
+   "total_sec": 27.6,
+   "runs": 65,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/grid_paper.py",
+   "legs": 1,
+   "total_sec": 25.7,
+   "runs": 26,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/idx_fut_sawtooth_orderable.py",
+   "legs": 1,
+   "total_sec": 25.4,
+   "runs": 5,
+   "max_median_sec": 6.6
+  },
+  {
+   "script": "scripts/regime_cap_vs_book.py",
+   "legs": 1,
+   "total_sec": 25.1,
+   "runs": 28,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/etf_book_rule_null.py",
+   "legs": 1,
+   "total_sec": 23.6,
+   "runs": 27,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/regime_thermo_build.py",
+   "legs": 1,
+   "total_sec": 23.3,
+   "runs": 29,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/bench_cmdty_capacity.py",
+   "legs": 1,
+   "total_sec": 23.1,
+   "runs": 13,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/idx_fut_basis.py",
+   "legs": 1,
+   "total_sec": 22.8,
+   "runs": 75,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/idx_fut_carry_capacity_lots.py",
+   "legs": 1,
+   "total_sec": 22.4,
+   "runs": 40,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/section_artifact_age.py",
+   "legs": 1,
+   "total_sec": 22.1,
+   "runs": 4,
+   "max_median_sec": 3.0
+  },
+  {
+   "script": "scripts/alloc_paper.py",
+   "legs": 1,
+   "total_sec": 21.8,
+   "runs": 26,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/paper_basis_timing_cash.py",
+   "legs": 1,
+   "total_sec": 21.8,
+   "runs": 5,
+   "max_median_sec": 4.3
+  },
+  {
+   "script": "scripts/etf_book_seat_mde.py",
+   "legs": 1,
+   "total_sec": 21.6,
+   "runs": 21,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/rev_osc_signal_export.py",
+   "legs": 1,
+   "total_sec": 21.1,
+   "runs": 26,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/system_v1_paper.py",
+   "legs": 1,
+   "total_sec": 21.0,
+   "runs": 26,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/cb_book_ticket_floor.py",
+   "legs": 1,
+   "total_sec": 20.4,
+   "runs": 53,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/regime_cap_breach_pnl.py",
+   "legs": 1,
+   "total_sec": 20.3,
+   "runs": 18,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_live_net_track.py",
+   "legs": 1,
+   "total_sec": 20.2,
+   "runs": 10,
+   "max_median_sec": 1.9
+  },
+  {
+   "script": "Tools/probe_ceo_page_wallet_ride.py",
+   "legs": 1,
+   "total_sec": 19.9,
+   "runs": 12,
+   "max_median_sec": 1.8
+  },
+  {
+   "script": "scripts/moneyflow_egress_truth.py",
+   "legs": 1,
+   "total_sec": 19.7,
+   "runs": 11,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/lane_ownership_declaration.py",
+   "legs": 1,
+   "total_sec": 18.8,
+   "runs": 95,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/bench_cmdty_open_capital.py",
+   "legs": 1,
+   "total_sec": 18.6,
+   "runs": 10,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_top200_overnight_cost_leg.py",
+   "legs": 1,
+   "total_sec": 18.4,
+   "runs": 3,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/idx_fut_carry_paper.py",
+   "legs": 1,
+   "total_sec": 18.2,
+   "runs": 56,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/daily_scorecard.py",
+   "legs": 1,
+   "total_sec": 17.9,
+   "runs": 32,
+   "max_median_sec": 0.5
+  },
+  {
+   "script": "scripts/etf_alias_stability.py",
+   "legs": 1,
+   "total_sec": 17.4,
+   "runs": 34,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/futures_panel_provenance.py",
+   "legs": 1,
+   "total_sec": 17.3,
+   "runs": 54,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/idx_fut_carry_capital.py",
+   "legs": 1,
+   "total_sec": 17.1,
+   "runs": 68,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/lane_source_truth.py",
+   "legs": 1,
+   "total_sec": 16.7,
+   "runs": 12,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/live_usage_day_words.py",
+   "legs": 1,
+   "total_sec": 16.7,
+   "runs": 53,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/marks_coverage.py",
+   "legs": 1,
+   "total_sec": 16.1,
+   "runs": 30,
+   "max_median_sec": 0.5
+  },
+  {
+   "script": "scripts/idx_fut_carry_decision_face.py",
+   "legs": 1,
+   "total_sec": 15.5,
+   "runs": 41,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/etf_book_floor_ledger.py",
+   "legs": 1,
+   "total_sec": 15.2,
+   "runs": 30,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/regime_cap_breach_cash_vs_repo.py",
+   "legs": 1,
+   "total_sec": 15.1,
+   "runs": 18,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/etf_book_atlas_toll_ladder.py",
+   "legs": 1,
+   "total_sec": 15.0,
+   "runs": 30,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/idx_fut_leverage_washout.py",
+   "legs": 1,
+   "total_sec": 14.9,
+   "runs": 58,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/live_book_section_bars.py",
+   "legs": 1,
+   "total_sec": 14.7,
+   "runs": 43,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/etf_weekday_overnight.py",
+   "legs": 1,
+   "total_sec": 14.5,
+   "runs": 4,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/futures_book_marks.py",
+   "legs": 1,
+   "total_sec": 14.4,
+   "runs": 53,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/idx_fut_sawtooth_basis_attribution.py",
+   "legs": 1,
+   "total_sec": 14.1,
+   "runs": 7,
+   "max_median_sec": 1.4
+  },
+  {
+   "script": "scripts/capital_marginal_road.py",
+   "legs": 1,
+   "total_sec": 13.7,
+   "runs": 35,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/etf_book_arms_signflip.py",
+   "legs": 1,
+   "total_sec": 13.1,
+   "runs": 27,
+   "max_median_sec": 0.5
+  },
+  {
+   "script": "scripts/etf_book_drawdown_horizon.py",
+   "legs": 1,
+   "total_sec": 12.2,
+   "runs": 9,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "Tools/chain_writer_audit.py",
+   "legs": 2,
+   "total_sec": 11.8,
+   "runs": 82,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "Tools/gpu_face.py",
+   "legs": 1,
+   "total_sec": 11.5,
+   "runs": 28,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/etf_book_calendar_distance.py",
+   "legs": 1,
+   "total_sec": 11.5,
+   "runs": 31,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/update_options.py",
+   "legs": 1,
+   "total_sec": 11.5,
+   "runs": 49,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_bond_bear_stress.py",
+   "legs": 1,
+   "total_sec": 11.4,
+   "runs": 10,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/futures_panel_gaps.py",
+   "legs": 1,
+   "total_sec": 11.2,
+   "runs": 52,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/regime_cap_compliance_cost.py",
+   "legs": 1,
+   "total_sec": 11.1,
+   "runs": 22,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/t24_prospect_promotion.py",
+   "legs": 1,
+   "total_sec": 11.0,
+   "runs": 26,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/etf_top200_overnight_cell.py",
+   "legs": 1,
+   "total_sec": 10.8,
+   "runs": 3,
+   "max_median_sec": 0.5
+  },
+  {
+   "script": "scripts/update_sina_mf.py",
+   "legs": 1,
+   "total_sec": 10.4,
+   "runs": 48,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_lot_floor.py",
+   "legs": 1,
+   "total_sec": 10.1,
+   "runs": 66,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/minute_feed_first_reader.py",
+   "legs": 1,
+   "total_sec": 9.6,
+   "runs": 14,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/idx_fut_carry_always_on_price.py",
+   "legs": 1,
+   "total_sec": 9.0,
+   "runs": 39,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/t35_paper_export.py",
+   "legs": 1,
+   "total_sec": 9.0,
+   "runs": 31,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/basis_timing_basket.py",
+   "legs": 1,
+   "total_sec": 8.5,
+   "runs": 5,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/basis_timing_control.py",
+   "legs": 1,
+   "total_sec": 8.3,
+   "runs": 5,
+   "max_median_sec": 1.7
+  },
+  {
+   "script": "scripts/etf_book_exec_delta.py",
+   "legs": 2,
+   "total_sec": 8.3,
+   "runs": 68,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_rebalance_permission.py",
+   "legs": 2,
+   "total_sec": 8.3,
+   "runs": 66,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/bench_verdict_book.py",
+   "legs": 1,
+   "total_sec": 8.2,
+   "runs": 24,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/capital_substitution.py",
+   "legs": 1,
+   "total_sec": 8.2,
+   "runs": 45,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/treasury_curve_page.py",
+   "legs": 1,
+   "total_sec": 8.2,
+   "runs": 56,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/regime_cap_breach_timeline.py",
+   "legs": 1,
+   "total_sec": 8.1,
+   "runs": 20,
+   "max_median_sec": 0.5
+  },
+  {
+   "script": "scripts/etf_book_forward_vs_cash.py",
+   "legs": 1,
+   "total_sec": 7.8,
+   "runs": 11,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/etf_premium_session_delta.py",
+   "legs": 2,
+   "total_sec": 7.8,
+   "runs": 62,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_decision_line.py",
+   "legs": 2,
+   "total_sec": 7.7,
+   "runs": 69,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/live_book_day_words.py",
+   "legs": 1,
+   "total_sec": 7.7,
+   "runs": 43,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/t35_open_fill_verify.py",
+   "legs": 1,
+   "total_sec": 7.6,
+   "runs": 27,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/etf_book_ih_hedge.py",
+   "legs": 1,
+   "total_sec": 7.4,
+   "runs": 64,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_sign_prior.py",
+   "legs": 1,
+   "total_sec": 7.2,
+   "runs": 29,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/rebalance_day_funding.py",
+   "legs": 1,
+   "total_sec": 7.1,
+   "runs": 5,
+   "max_median_sec": 1.3
+  },
+  {
+   "script": "Tools/machine_health_face.py",
+   "legs": 2,
+   "total_sec": 7.0,
+   "runs": 57,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_year_concentration_money.py",
+   "legs": 1,
+   "total_sec": 7.0,
+   "runs": 34,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/ah_panel_puller.py",
+   "legs": 1,
+   "total_sec": 6.7,
+   "runs": 26,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_sibling_gap.py",
+   "legs": 1,
+   "total_sec": 6.6,
+   "runs": 37,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/bench_census_arm_contradiction.py",
+   "legs": 1,
+   "total_sec": 6.5,
+   "runs": 10,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/idx_fut_carry_margin.py",
+   "legs": 1,
+   "total_sec": 6.3,
+   "runs": 56,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/capital_union_decision.py",
+   "legs": 1,
+   "total_sec": 6.2,
+   "runs": 27,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/idx_fut_carry_capital_ladder.py",
+   "legs": 1,
+   "total_sec": 6.2,
+   "runs": 54,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/idx_fut_carry_sizing_spec.py",
+   "legs": 1,
+   "total_sec": 6.2,
+   "runs": 53,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/daily_report_day_words.py",
+   "legs": 1,
+   "total_sec": 6.0,
+   "runs": 36,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_floor_provenance.py",
+   "legs": 2,
+   "total_sec": 6.0,
+   "runs": 50,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_bets_face.py",
+   "legs": 1,
+   "total_sec": 5.9,
+   "runs": 32,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/idx_fut_carry_open_capital.py",
+   "legs": 1,
+   "total_sec": 5.9,
+   "runs": 53,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/basis_timing_frames.py",
+   "legs": 1,
+   "total_sec": 5.7,
+   "runs": 6,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/etf_book_cap_trim_toll.py",
+   "legs": 1,
+   "total_sec": 5.7,
+   "runs": 33,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_exposure_crowding.py",
+   "legs": 1,
+   "total_sec": 5.7,
+   "runs": 5,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/idx_fut_carry_rebudget_floor.py",
+   "legs": 1,
+   "total_sec": 5.6,
+   "runs": 13,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "Tools/card_ledger_guard.py",
+   "legs": 1,
+   "total_sec": 5.5,
+   "runs": 25,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/carry_risk_dial_vs_book.py",
+   "legs": 1,
+   "total_sec": 5.4,
+   "runs": 14,
+   "max_median_sec": 0.4
+  },
+  {
+   "script": "scripts/etf_book_live_quote.py",
+   "legs": 1,
+   "total_sec": 5.4,
+   "runs": 31,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/smoke_red_triage.py",
+   "legs": 1,
+   "total_sec": 5.4,
+   "runs": 52,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_cadence_comparable.py",
+   "legs": 1,
+   "total_sec": 5.2,
+   "runs": 10,
+   "max_median_sec": 0.6
+  },
+  {
+   "script": "scripts/paper_equity_recheck.py",
+   "legs": 1,
+   "total_sec": 5.2,
+   "runs": 30,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_beta_reachability.py",
+   "legs": 1,
+   "total_sec": 5.1,
+   "runs": 4,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_swap_toll.py",
+   "legs": 1,
+   "total_sec": 5.0,
+   "runs": 34,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_cap_beta_power.py",
+   "legs": 1,
+   "total_sec": 4.9,
+   "runs": 32,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_registry.py",
+   "legs": 1,
+   "total_sec": 4.8,
+   "runs": 26,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_return_attribution.py",
+   "legs": 1,
+   "total_sec": 4.8,
+   "runs": 4,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_toll_scope.py",
+   "legs": 1,
+   "total_sec": 4.8,
+   "runs": 32,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_swap_units.py",
+   "legs": 1,
+   "total_sec": 4.7,
+   "runs": 31,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_swap_stack.py",
+   "legs": 1,
+   "total_sec": 4.6,
+   "runs": 38,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/token_meter.py",
+   "legs": 1,
+   "total_sec": 4.5,
+   "runs": 31,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_swap_effect.py",
+   "legs": 1,
+   "total_sec": 4.4,
+   "runs": 31,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "Tools/page_repeat_guard.py",
+   "legs": 1,
+   "total_sec": 4.3,
+   "runs": 33,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_supply_gate_decision.py",
+   "legs": 1,
+   "total_sec": 4.3,
+   "runs": 30,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_target_price.py",
+   "legs": 1,
+   "total_sec": 4.3,
+   "runs": 33,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/bench_face_verdict_cost.py",
+   "legs": 1,
+   "total_sec": 4.2,
+   "runs": 13,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_width_fit.py",
+   "legs": 1,
+   "total_sec": 4.2,
+   "runs": 38,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_swap_convergence.py",
+   "legs": 1,
+   "total_sec": 4.1,
+   "runs": 31,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "Tools/face_input_staleness.py",
+   "legs": 1,
+   "total_sec": 4.0,
+   "runs": 35,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_closed_axes.py",
+   "legs": 1,
+   "total_sec": 4.0,
+   "runs": 34,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_capacity_floor_gap.py",
+   "legs": 1,
+   "total_sec": 3.9,
+   "runs": 31,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_sibling_entry.py",
+   "legs": 1,
+   "total_sec": 3.7,
+   "runs": 31,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_beta_estimator_hitrate.py",
+   "legs": 1,
+   "total_sec": 3.6,
+   "runs": 3,
+   "max_median_sec": 1.2
+  },
+  {
+   "script": "scripts/etf_book_base_basis_audit.py",
+   "legs": 1,
+   "total_sec": 3.5,
+   "runs": 30,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_deploy_price.py",
+   "legs": 1,
+   "total_sec": 3.5,
+   "runs": 29,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/e33_ladder_census.py",
+   "legs": 1,
+   "total_sec": 3.4,
+   "runs": 25,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/paper_cash_value.py",
+   "legs": 1,
+   "total_sec": 3.4,
+   "runs": 23,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/capital_placement.py",
+   "legs": 1,
+   "total_sec": 3.3,
+   "runs": 29,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_execution_admission_gap.py",
+   "legs": 1,
+   "total_sec": 3.3,
+   "runs": 25,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_width_neighbors.py",
+   "legs": 1,
+   "total_sec": 3.3,
+   "runs": 28,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_beta_estimator_spread.py",
+   "legs": 1,
+   "total_sec": 3.2,
+   "runs": 3,
+   "max_median_sec": 0.9
+  },
+  {
+   "script": "scripts/etf_book_partial_year_caliber.py",
+   "legs": 1,
+   "total_sec": 3.2,
+   "runs": 25,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/work_bank_supply_truth.py",
+   "legs": 1,
+   "total_sec": 3.2,
+   "runs": 12,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/regime_gate_dualarm.py",
+   "legs": 1,
+   "total_sec": 3.1,
+   "runs": 28,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_cadence_cell_independence.py",
+   "legs": 1,
+   "total_sec": 3.0,
+   "runs": 11,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_promotion_provenance.py",
+   "legs": 1,
+   "total_sec": 3.0,
+   "runs": 26,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_sell_plan.py",
+   "legs": 1,
+   "total_sec": 2.6,
+   "runs": 23,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/paired_book_ticket.py",
+   "legs": 1,
+   "total_sec": 2.6,
+   "runs": 11,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/trial_labor_direction_audit.py",
+   "legs": 1,
+   "total_sec": 2.5,
+   "runs": 16,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_benchmark_caliber.py",
+   "legs": 1,
+   "total_sec": 2.2,
+   "runs": 2,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_beta_delivery_policy.py",
+   "legs": 1,
+   "total_sec": 2.2,
+   "runs": 2,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_free_day_leverage.py",
+   "legs": 1,
+   "total_sec": 2.2,
+   "runs": 2,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_lag_yearbook.py",
+   "legs": 1,
+   "total_sec": 2.2,
+   "runs": 2,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/smoke_negcontrol_vacuity.py",
+   "legs": 1,
+   "total_sec": 1.9,
+   "runs": 10,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_k_gap.py",
+   "legs": 1,
+   "total_sec": 1.7,
+   "runs": 16,
+   "max_median_sec": 0.1
+  },
+  {
+   "script": "scripts/etf_book_elected_ruler_phases.py",
+   "legs": 1,
+   "total_sec": 1.6,
+   "runs": 2,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "?",
+   "legs": 2,
+   "total_sec": 1.1,
+   "runs": 2,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/etf_book_commodity_floor_attribution.py",
+   "legs": 1,
+   "total_sec": 1.1,
+   "runs": 1,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_rank_ladder_width.py",
+   "legs": 1,
+   "total_sec": 1.1,
+   "runs": 1,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_veto_window_sweep.py",
+   "legs": 1,
+   "total_sec": 1.1,
+   "runs": 1,
+   "max_median_sec": 1.1
+  },
+  {
+   "script": "scripts/etf_book_veto_decomposition.py",
+   "legs": 1,
+   "total_sec": 1.0,
+   "runs": 1,
+   "max_median_sec": 1.0
+  },
+  {
+   "script": "scripts/etf_book_ahead_day_weight.py",
+   "legs": 1,
+   "total_sec": 0.9,
+   "runs": 3,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_class_weight_by_width.py",
+   "legs": 1,
+   "total_sec": 0.8,
+   "runs": 1,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/etf_book_drawdown_mechanism.py",
+   "legs": 1,
+   "total_sec": 0.8,
+   "runs": 1,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/etf_book_resid_repair.py",
+   "legs": 1,
+   "total_sec": 0.8,
+   "runs": 1,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/etf_book_width_vol_tradeoff.py",
+   "legs": 1,
+   "total_sec": 0.8,
+   "runs": 1,
+   "max_median_sec": 0.8
+  },
+  {
+   "script": "scripts/astock_resid_veto_size_split.py",
+   "legs": 1,
+   "total_sec": 0.6,
+   "runs": 2,
+   "max_median_sec": 0.3
+  },
+  {
+   "script": "scripts/astock_resid_veto_size_dense.py",
+   "legs": 1,
+   "total_sec": 0.5,
+   "runs": 2,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/astock_resid_veto_size_era.py",
+   "legs": 1,
+   "total_sec": 0.5,
+   "runs": 2,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/astock_resid_veto_year_cost.py",
+   "legs": 1,
+   "total_sec": 0.4,
+   "runs": 2,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/astock_resid_veto_book_risk.py",
+   "legs": 1,
+   "total_sec": 0.2,
+   "runs": 1,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/astock_resid_veto_book_sticky.py",
+   "legs": 1,
+   "total_sec": 0.2,
+   "runs": 1,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/astock_resid_veto_ic_year.py",
+   "legs": 1,
+   "total_sec": 0.2,
+   "runs": 1,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/astock_resid_veto_risk_cap.py",
+   "legs": 1,
+   "total_sec": 0.2,
+   "runs": 1,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/astock_resid_veto_roll.py",
+   "legs": 1,
+   "total_sec": 0.2,
+   "runs": 1,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/book_mix_resid_etf.py",
+   "legs": 1,
+   "total_sec": 0.2,
+   "runs": 1,
+   "max_median_sec": 0.2
+  },
+  {
+   "script": "scripts/etf_book_beta_holding_ruler.py",
+   "legs": 1,
+   "total_sec": 0.2,
+   "runs": 2,
+   "max_median_sec": 0.1
+  }
+ ],
+ "latest_chain": {
+  "round": "2562",
+  "n_legs": 505,
+  "only": null,
+  "started": "2026-12-07T09:12:19",
+  "legs_done": 318,
+  "elapsed_sec_done": 3645.0,
+  "last_partial_run": {
+   "round": "2562",
+   "only": "chain_contract_word_audit",
+   "started": "2026-12-07T09:58:00"
+  }
+ },
+ "projection": {
+  "n_legs": 505,
+  "legs_done": 318,
+  "legs_remaining": 187,
+  "residual_sec_est": 3237.0,
+  "full_chain_sec_est": 6882.0,
+  "unpriced_legs": 1
+ },
+ "verdict": "CHAIN_TAIL_IS_THE_BOTTLENECK",
+ "sentence": "a full chain costs ~115 min (1.9h, 11x a round); the top-10 legs own 26% of all chain time, so the chain is bounded by a handful of scripts, not by 505 formulas"
+}
