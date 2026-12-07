@@ -472,7 +472,14 @@ LEG_ALIASES = {"leg_split": ["etf_book_leg_attribution"],
                # no face name can match a section the page leg rebuilds on every pass, and
                # its bar follows the payloads it rolls up (a data lag), not a missing writer.
                "carry_regime": ["etf_book_return_regime"],
-               "research_arc": ["etf_book_ceo_page"]}
+               "research_arc": ["etf_book_ceo_page"],
+               # r2583: the roster section reads results/lane_roster_disk_audit.json, whose
+               # legs are named `lane_roster_disk_audit[_pre_page]` -- the section key says
+               # "roster_audit", the leg says "roster_disk_audit", so the probe (and the
+               # 8-char floor) could never pair them and the smoke leg kept asking for a
+               # writer that has been on the chain since r1725/r2441.
+               "roster_audit": ["lane_roster_disk_audit",
+                                "lane_roster_disk_audit_pre_page"]}
 
 
 def probes_for(key, section):
