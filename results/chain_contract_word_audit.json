@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-07T12:48:58+0800",
+ "generated": "2026-12-07T14:33:26+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "4b74634f8335664a76c8d2712c05ad202917cc033c7fd7b5aba95bd892e6b66e",
- "n_legs": 508,
- "n_writer_legs": 249,
- "n_candidates": 20,
- "n_probed": 20,
+ "chain_sha256": "90a4ba1f2367440747f92e5d0a42ce39d117679d38f1376d723c5dc4543a6674",
+ "n_legs": 509,
+ "n_writer_legs": 250,
+ "n_candidates": 21,
+ "n_probed": 21,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 11.4,
+ "elapsed_sec": 12.3,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -358,6 +358,23 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"NO_REBALANCE_CLEARS_THE_GATE\"}"
+  },
+  {
+   "leg": "etf_book_capacity_partial_fill",
+   "script": "scripts/etf_book_capacity_partial_fill.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_partial_fill.py",
+    "--check"
+   ],
+   "script_sha256": "bd3f1d59824e9174661f84a54fff0f630d06cc7960519c80e97685d1f629da03",
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"PARTIAL_KEEPS_MORE_THAN_DEFER\"}"
   }
  ]
 }
