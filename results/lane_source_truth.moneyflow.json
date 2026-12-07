@@ -1,0 +1,28 @@
+{
+  "rows": [
+    {
+      "verdict": "SOURCE_DOWN",
+      "why": "panel tail 2026-11-20 < expected 2026-12-04 and 38 of 40 logged lines are source-failure verbs",
+      "claims": {
+        "status_cutoff": null,
+        "status_no_op_reason": "panel cutoff 2026-11-20 covers complete-bar date 2026-11-20"
+      },
+      "lane": "moneyflow",
+      "panel": {
+        "files": 5228,
+        "read": 40,
+        "tail": "2026-11-20",
+        "oldest_tail": "2026-11-20"
+      },
+      "log": {
+        "present": true,
+        "lines": 40,
+        "fail_verbs": 38,
+        "last_line": "rank pass failed: page 1: RemoteDisconnected: Remote end closed connection without response -> exit 2 (nothing written)",
+        "ok_verbs": 0
+      },
+      "expected": "2026-12-04"
+    }
+  ],
+  "expected": "2026-12-04"
+}

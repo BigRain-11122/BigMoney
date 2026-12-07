@@ -90,6 +90,13 @@ REF_COVERAGE = 0.95   # a reference day must price this share of the universe
 DRAWS = 200           # random-hole draws for the noise floor
 SEED = 20261205
 VETO_SHARE = 0.20     # frozen in the veto face (q < 4 of 5)
+# r2562: the upstream publishes exactly three status words -- "orderable" and
+# "no_eligible_names" are SETTLED readings of a finished bar, only
+# "unsettled_panel" means names are still arriving.  Treating every word other
+# than "ok" as "still being written" put a false sentence on a settled face
+# (2026-12-07: the face printed "the bar is still being written" while the
+# upstream said "orderable").
+UNSETTLED_STATUS = "unsettled_panel"
 
 
 def last_reference_day(close, universe, coverage=REF_COVERAGE):
@@ -297,7 +304,7 @@ def check(noise_path=None, veto_path=None):
         # written, so whichever of us read first scored fewer.  Calling that
         # rc1 makes a red no one can repair (r2475: a check that never says
         # STALE can never be healed by the chain); the honest word is STALE.
-        if status and status != "ok":
+        if status == UNSETTLED_STATUS:
             return 3, ("STALE: on %s I scored %d eligible names, the veto face "
                        "scored %d, and the upstream says %s -- one of us read "
                        "the bar while it was still being written; re-read when "
@@ -312,7 +319,12 @@ def check(noise_path=None, veto_path=None):
     status = (up.get("current") or {}).get("status")
     note = ""
     if status and status != "ok":
-        note = " [upstream self-reports %s: the bar is still being written]" % status
+        if status == UNSETTLED_STATUS:
+            note = " [upstream self-reports %s: the bar is still being written]" % status
+        else:
+            # r2562: "orderable" / "no_eligible_names" are settled readings --
+            # naming the word is honest, calling the bar unfinished is not.
+            note = " [upstream self-reports %s (a settled word, not an unfinished bar)]" % status
     return 0, ("OK cutoff %s == veto face cutoff, eligible names %s agree%s"
                % (my_cut, "n/a" if mine_n is None else int(mine_n), note))
 
@@ -421,6 +433,17 @@ def selftest() -> int:
                       _write(d, "u8.json", _up("2026-12-04", 4959)))
         leg("the same gap on a settled bar is still a FAILED check",
             rc == 1 and "CHECK FAILED" in w)
+        # r2562: "orderable" is a settled word.  It must not make this face call
+        # a finished bar unfinished (the false sentence the live face printed on
+        # 2026-12-07), and it must not buy a count gap the STALE escape.
+        rc, w = check(_write(d, "m9.json", _mine("2026-12-04", 10)),
+                      _write(d, "u9.json", _up("2026-12-04", 10, status="orderable")))
+        leg("a settled non-ok word reads OK without claiming the bar is unfinished",
+            rc == 0 and "orderable" in w and "still being written" not in w)
+        rc, w = check(_write(d, "m10.json", _mine("2026-12-04", 5001)),
+                      _write(d, "u10.json", _up("2026-12-04", 4959, status="orderable")))
+        leg("a count gap under a settled word is a FAILED check, not STALE",
+            rc == 1 and "CHECK FAILED" in w and "STALE" not in w)
 
     passed = sum(1 for _, ok in legs if ok)
     for name, ok in legs:
@@ -482,8 +505,13 @@ def main(argv=None):
         c.get("missing_vs_present")))
     print("%s: %s" % (verdict, why))
     if face.get("upstream_status"):
-        print("upstream veto face self-reports %s -- this reads a bar still being "
-              "written, not a finished cross-section" % face["upstream_status"])
+        if face["upstream_status"] == UNSETTLED_STATUS:
+            print("upstream veto face self-reports %s -- this reads a bar still being "
+                  "written, not a finished cross-section" % face["upstream_status"])
+        else:
+            print("upstream veto face self-reports %s (a settled word: the bar this "
+                  "reads is finished, only the count comparison above decides)"
+                  % face["upstream_status"])
     print("-> %s" % OUT)
     return 0
 
