@@ -1,29 +1,374 @@
 {
  "schema": "smoke-red-recheck/v1",
  "machine_id": "bm-c",
- "generated": "2026-12-07T09:10:25+0800",
- "source_triage": "results/smoke_red_triage.json",
- "source_ts": "2026-12-07T07:38:27",
- "budget_sec": 420.0,
- "elapsed_sec": 0.2,
- "legs": 0,
- "still_red": 0,
- "now_green": 0,
+ "generated": "2026-12-07T22:10:42+0800",
+ "source_triage": "results/smoke_red_triage.bm-c.json",
+ "source_ts": "2026-12-07T21:20:07",
+ "budget_sec": 190.0,
+ "elapsed_sec": 10.9,
+ "legs": 24,
+ "still_red": 7,
+ "now_green": 1,
  "green_but_mapping_guessed": 0,
  "guessed_rows": 0,
  "counts": {
-  "GREEN": 0,
+  "GREEN": 1,
   "GREEN_ENTRY_GUESSED": 0,
   "RED_CONTRADICTION": 0,
-  "RED_STALE": 0,
+  "RED_STALE": 6,
   "RED_SELFTEST": 0,
   "RED_EXCEPTION": 0,
-  "RED_OTHER": 0,
+  "RED_OTHER": 1,
   "RED_SILENT": 0,
   "RED_MAPPING_GUESS": 0,
-  "NO_CHECK_ENTRY": 0,
+  "NO_CHECK_ENTRY": 16,
   "NOT_RUN": 0
  },
  "newly_dirty_paths": [],
- "rows": []
+ "rows": [
+  {
+   "leg": "product: the book a person holds is priced in money (r1900)",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "r1900",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: etf_book_supply_gate_decision (verdict re-derived from receipts)",
+   "face": "etf_book_supply_gate_decision",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "verdict re-derived from receipts",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_supply_gate_decision.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "[supply_gate_decision] STALE 9/10  moved=ticket_permission -- the receipts or the size faces moved under this page; re-run to re-say it",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "face": "etf_book_permission_vs_size",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "permission and lot words re-derived",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_permission_vs_size.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "STALE: results/etf_book_ticket_floor.json moved (89912b7c85a1a66a -> 0019e50425950819); results/etf_book_supply_gate_decision/DECISION.json moved (4dab33cb84f1511a -> 044714c0ef512b95)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_premium_forward (every bucket re-derives)",
+   "face": "etf_book_premium_forward",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "every bucket re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_premium_forward.py",
+   "verdict": "RED_OTHER",
+   "argv": [
+    "check"
+   ],
+   "rc": 1,
+   "line": "1 failure(s)",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_cash_roll_today (instruction re-derived from disk)",
+   "face": "etf_book_cash_roll_today",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "instruction re-derived from disk",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_cash_roll_today.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 1,
+   "line": "\"the book's permission face was rewritten since this instruction was written\",",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_swap_toll (published face re-derives from the swapped book)",
+   "face": "etf_book_swap_toll",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "published face re-derives from the swapped book",
+   "mapping": "table",
+   "argv_tail": [
+    "check"
+   ],
+   "script": "scripts/etf_book_swap_toll.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "check"
+   ],
+   "rc": 3,
+   "line": "STALE the trigger face results/etf_book_swap_trigger.json was re-derived since this face was written",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: CEO one-pager (bars, dates and cash constraints agree)",
+   "face": "ceo_live_usage",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "bars, dates and cash constraints agree",
+   "mapping": "table",
+   "argv_tail": [
+    "selftest"
+   ],
+   "script": "scripts/ceo_live_usage.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "selftest"
+   ],
+   "rc": 1,
+   "line": "selftest: FAIL ['the page says whether the ticket gets stopped by its own rule (r2218)', 'a breached gate says stop on the page and never prints 不提示 (r2218)'], 1 UNVERIFIED",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: the book envelope says whose book it describes",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the book envelope says whose book it describes",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page says what fills at the open and whose book that is",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the page says what fills at the open and whose book that is",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the two adjudications on the sheet read the same panel",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the two adjudications on the sheet read the same panel",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: etf_book_phase_atlas_arms (arms vs their own band + publish gate)",
+   "face": "etf_book_phase_atlas_arms",
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "arms vs their own band + publish gate",
+   "mapping": "table",
+   "argv_tail": [
+    "--selftest"
+   ],
+   "script": "scripts/etf_book_phase_atlas_arms.py",
+   "verdict": "GREEN",
+   "argv": [
+    "--selftest"
+   ],
+   "rc": 0,
+   "line": "selftest: 147 legs, 0 failed",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: etf_book_premium_choice (road arithmetic still re-derives)",
+   "face": "etf_book_premium_choice",
+   "triage_class": "STALE_OR_MISSING",
+   "triage_subject": "road arithmetic still re-derives",
+   "mapping": "table",
+   "argv_tail": [
+    "--check"
+   ],
+   "script": "scripts/etf_book_premium_choice.py",
+   "verdict": "RED_STALE",
+   "argv": [
+    "--check"
+   ],
+   "rc": 2,
+   "line": "{\"ok\": false, \"problems\": [\"STALE nav evidence is other session (source_dating.json)\"], \"verdict\": \"NO_PROVEN_SWAP_LEG\", \"moved_inputs\": [], \"tenure_windows\": 1.5789, \"re_derived_from_inputs\": [\"premium_pct\", \"premium_cn",
+   "check_wrote_face": false,
+   "restored": false,
+   "collateral_writes": [],
+   "collateral_restored": []
+  },
+  {
+   "leg": "product: toll-ladder verdict is recomputable from the arm faces",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: toll-ladder verdict is recomputable from the arm faces",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: a bar restated after settling reaches the ticket's own ledger line",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the CEO page's sections each name the bar they were priced on",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the CEO page's sections each name the bar they were priced on",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the operator page prices the cash half on the sheet's own three rates",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the operator page prices the cash half on the sheet's own three rates",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the row the operator reads has a full-window number in its full window column",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the row the operator reads has a full-window number in its full window column",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page tells a de-levered book from a well-timed one",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the page tells a de-levered book from a well-timed one",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page prices the cost assumption under every number",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the page prices the cost assumption under every number",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the CEO page says what part of the build order is premium",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the CEO page says what part of the build order is premium",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: a gate that flips on the decision phase is not a gate",
+   "face": null,
+   "triage_class": "CONTRADICTION",
+   "triage_subject": "product: a gate that flips on the decision phase is not a gate",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page prints what the price did after a premium reading like today's (same rows as the ticket)",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "same rows as the ticket",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  },
+  {
+   "leg": "product: the page's per-name floor cut reproduces the k_gap face row by row",
+   "face": null,
+   "triage_class": "UNCLASSIFIED",
+   "triage_subject": "product: the page's per-name floor cut reproduces the k_gap face row by row",
+   "mapping": null,
+   "argv_tail": [],
+   "script": null,
+   "verdict": "NO_CHECK_ENTRY",
+   "why": "inline leg -- only the suite itself can re-ask it"
+  }
+ ]
 }
