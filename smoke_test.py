@@ -8377,6 +8377,18 @@ def main() -> int:
              "scripts/etf_book_capacity_worst_day.py", ["--selftest"]),
             ("product: etf_book_capacity_worst_day (verdict and miss evidence re-derive)",
              "scripts/etf_book_capacity_worst_day.py", ["--check"]),
+            # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
+            # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
+            # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of
+            # observations vs 4.7% equity, 0.0% bond), and on today's ticket the one flagged leg
+            # (7.21pp) sits UNDER its own class line while that leg is the whole branch's trigger.
+            # Selftest pins the percent-vs-fraction unit trap, per-class quantiles (never pooled),
+            # the thin-class UNCALIBRATED word, both ruler verdicts, and that the leg reads its
+            # CLASS's line rather than its own.
+            ("product: etf_book_premium_line_class (per-class ruler, unit trap, verdicts)",
+             "scripts/etf_book_premium_line_class.py", ["--selftest"]),
+            ("product: etf_book_premium_line_class (line table and today's legs re-derive)",
+             "scripts/etf_book_premium_line_class.py", ["run", "--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

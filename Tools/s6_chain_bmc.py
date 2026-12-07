@@ -3775,6 +3775,18 @@ LEGS = [
     ("etf_book_capacity_worst_day",
      ["python", "scripts/etf_book_capacity_worst_day.py", "--check"],
      ["python", "scripts/etf_book_capacity_worst_day.py"]),
+    # r2570: r1773's "stretched = 3.0pp over the basket" is ONE number applied to every asset
+    # class the ticket can hold, and it was read off domestic equity funds. Measured on the
+    # premium panel (48 funds, 2020-01-02..2026-09-24): bond p95 = 0.31pp, commodity 2.83pp,
+    # equity 2.93pp, crossborder 7.64pp -- so the line is roughly equity's 95th percentile and
+    # only ~80th for crossborder, where it fires on 21.4% of observations (equity 4.7%,
+    # bond 0.0%). On today's ticket it flags exactly one leg (159655, 7.21pp, 6,210.21 CNY)
+    # and that leg's own class line does not -- and the leg's own history agrees (995 obs,
+    # p95 7.98pp, 31.9% of days above 3pp). The verdict is about the RULER, not the book:
+    # CLASS_LINE_MISMATCH / TODAY_FLAG_IS_CLASS_NOISE. Reversion is not measured here.
+    ("etf_book_premium_line_class",
+     ["python", "scripts/etf_book_premium_line_class.py", "--check"],
+     ["python", "scripts/etf_book_premium_line_class.py", "run"]),
 ]
 
 

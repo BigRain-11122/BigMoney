@@ -1,0 +1,192 @@
+{
+ "face": "etf_book_premium_line_class",
+ "evidence_cutoff": "2026-09-24",
+ "panel": {
+  "path": "data/fund_premium/panel/panel.csv",
+  "rows": 76073,
+  "symbols": 48,
+  "first_date": "2020-01-02",
+  "last_date": "2026-09-24",
+  "premium_column": "premium_adj (dividend/calendar adjusted by the builder)"
+ },
+ "criteria": {
+  "published_line_pp": 3.0,
+  "calib_quantile": 0.95,
+  "min_obs": 250,
+  "min_symbols": 3,
+  "mismatch_pp": 1.0,
+  "frozen_words": {
+   "ruler": [
+    "CLASS_LINE_MISMATCH",
+    "LINES_AGREE"
+   ],
+   "today": [
+    "TODAY_FLAG_SURVIVES_CALIBRATION",
+    "TODAY_FLAG_IS_CLASS_NOISE"
+   ]
+  }
+ },
+ "classes": {
+  "bond": {
+   "n_rows": 4065,
+   "n_symbols": 3,
+   "median_pp": -0.0163,
+   "p90_pp": 0.1872,
+   "p95_pp": 0.3144,
+   "p99_pp": 0.633,
+   "share_over_published_line": 0.0,
+   "first_date": "2020-01-02",
+   "last_date": "2026-09-24",
+   "state": "CALIBRATED",
+   "line_pp": 0.3144,
+   "distance_from_published_pp": -2.6856
+  },
+  "commodity": {
+   "n_rows": 4899,
+   "n_symbols": 3,
+   "median_pp": 0.0768,
+   "p90_pp": 1.7784,
+   "p95_pp": 2.8295,
+   "p99_pp": 5.9685,
+   "share_over_published_line": 0.044703,
+   "first_date": "2020-01-02",
+   "last_date": "2026-09-24",
+   "state": "CALIBRATED",
+   "line_pp": 2.8295,
+   "distance_from_published_pp": -0.1705
+  },
+  "crossborder": {
+   "n_rows": 9435,
+   "n_symbols": 6,
+   "median_pp": 0.6662,
+   "p90_pp": 5.4575,
+   "p95_pp": 7.6364,
+   "p99_pp": 12.7462,
+   "share_over_published_line": 0.214202,
+   "first_date": "2020-01-02",
+   "last_date": "2026-09-24",
+   "state": "CALIBRATED",
+   "line_pp": 7.6364,
+   "distance_from_published_pp": 4.6364
+  },
+  "equity": {
+   "n_rows": 57674,
+   "n_symbols": 36,
+   "median_pp": -0.0257,
+   "p90_pp": 2.0545,
+   "p95_pp": 2.9257,
+   "p99_pp": 5.1571,
+   "share_over_published_line": 0.047422,
+   "first_date": "2020-01-02",
+   "last_date": "2026-09-24",
+   "state": "CALIBRATED",
+   "line_pp": 2.9257,
+   "distance_from_published_pp": -0.0743
+  }
+ },
+ "ruler_verdict": "CLASS_LINE_MISMATCH",
+ "ruler_detail": {
+  "calibrated_classes": 4,
+  "off_by_more_than_1.0pp": {
+   "bond": -2.6856,
+   "crossborder": 4.6364
+  },
+  "widest_distance_pp": 4.6364
+ },
+ "ticket": {
+  "session": "2026-12-04",
+  "source_face": "results/etf_book_premium_choice.json",
+  "snapshot": "data/etf_premium/snap/2026-12-04.csv",
+  "legs": [
+   {
+    "symbol": "510760",
+    "class": "equity",
+    "premium_pp": -0.1344,
+    "class_line_pp": 2.9257,
+    "class_state": "CALIBRATED",
+    "flagged_published": false,
+    "flagged_calibrated": false,
+    "agreement": "AGREE",
+    "premium_cny": -115.95,
+    "published_verdict": "NOT_STRETCHED"
+   },
+   {
+    "symbol": "512040",
+    "class": "equity",
+    "premium_pp": -0.1688,
+    "class_line_pp": 2.9257,
+    "class_state": "CALIBRATED",
+    "flagged_published": false,
+    "flagged_calibrated": false,
+    "agreement": "AGREE",
+    "premium_cny": -145.55,
+    "published_verdict": "NOT_STRETCHED"
+   },
+   {
+    "symbol": "159655",
+    "class": "crossborder",
+    "premium_pp": 7.2086,
+    "class_line_pp": 7.6364,
+    "class_state": "CALIBRATED",
+    "flagged_published": true,
+    "flagged_calibrated": false,
+    "agreement": "RULERS_DISAGREE",
+    "premium_cny": 6210.21,
+    "published_verdict": "STRETCHED_ON_UNPROVEN_NAV"
+   },
+   {
+    "symbol": "513690",
+    "class": "crossborder",
+    "premium_pp": -0.4329,
+    "class_line_pp": 7.6364,
+    "class_state": "CALIBRATED",
+    "flagged_published": false,
+    "flagged_calibrated": false,
+    "agreement": "AGREE",
+    "premium_cny": -373.26,
+    "published_verdict": "NOT_STRETCHED"
+   },
+   {
+    "symbol": "159519",
+    "class": "crossborder",
+    "premium_pp": -0.6458,
+    "class_line_pp": 7.6364,
+    "class_state": "CALIBRATED",
+    "flagged_published": false,
+    "flagged_calibrated": false,
+    "agreement": "AGREE",
+    "premium_cny": -556.64,
+    "published_verdict": "NOT_STRETCHED"
+   }
+  ],
+  "flagged_legs_published": 1,
+  "flagged_legs_calibrated": 0
+ },
+ "today_verdict": "TODAY_FLAG_IS_CLASS_NOISE",
+ "today_detail": {
+  "disagreeing_legs": 1,
+  "disagreeing_symbols": [
+   "159655"
+  ],
+  "cny_argued_by_the_disagreement": 6210.21,
+  "how_to_read": "the published absolute line flags this leg and the leg's own class line does not: the branch was triggered by a level that is ordinary for its class, not by a mispricing this face can prove"
+ },
+ "flagged_leg_own_history": [
+  {
+   "symbol": "159655",
+   "state": "MEASURED",
+   "n_obs": 995,
+   "first_date": "2022-10-25",
+   "last_date": "2026-11-30",
+   "median_pp": 1.2647,
+   "p95_pp": 7.9803,
+   "share_over_published_line": 0.318593
+  }
+ ],
+ "honest": [
+  "the panel is 48 funds, not the 1,545-name pricing universe: a class line is a reading of the funds whose disclosed NAV history exists",
+  "the panel ends before the ticket session; it calibrates the LINE and never supplies today's reading",
+  "no premium reversion is measured here -- whether a premium converges is etf_book_premium_choice's break-even and etf_book_premium_persistence's job",
+  "a class below min_symbols/min_obs is printed UNCALIBRATED, not given a line"
+ ]
+}

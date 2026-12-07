@@ -1,15 +1,14 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "当前活": "商品权重下限实测：N35 加 25% 商品下限只买回 2.06pp 回撤（-25.93%→-23.87%），却把 AUM(5%) 从 20.81M 压到 13.93M（-33.1%）——宽度与商品下限抢同一块容量，上轮「回撤应回到 -15~18% 档」的猜想被否证。",
-    "最近实物": "research/ETF_BOOK_COMMODITY_FLOOR.md + results/etf_book_commodity_floor.json + qa/commodity-floor-r2563.md（FLOOR_PARTIALLY_RESTORES · 15 格 · selftest 15/15 · check rc0） 2026-12-07 06:50",
-    "下个里程碑": "给「过地板的宽书」与「加了商品下限的书」各出一个上线/不上线的风控口径，并找 -25.9% 回撤的真机制（≤48h）",
-    "下个里程碑_due": "2026-12-09T06:50:27+08:00"
+    "当前活": "给溢价换腿的 3.0pp 门槛做按类标定：债 0.31pp / 商品 2.83pp / 权益 2.93pp / 跨境 7.64pp（p95），同一条线在跨境类只是约 80 分位。",
+    "最近实物": "research/ETF_BOOK_PREMIUM_LINE_CLASS.md + results/etf_book_premium_line_class.json（2026-12-07 13:0x）+ 可跑脚本 scripts/etf_book_premium_line_class.py（selftest 23/23·check rc0）",
+    "下个里程碑": "用类线（而不是绝对线）重跑换腿面的三条路，看 6,210.21 元这笔账在类线口径下还剩多少（≤48h）"
   },
-  "active_lane": "etf book capacity: can a traded-value floor buy back size",
+  "active_lane": "etf book premium: is the 3.0pp stretch line the same ruler for every class",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
-  "activity_now": "r2566：容量能不能买回来——地板=20日均额门。N5 地板 4 亿清过 2000 万规模门（平常日容量 2123 万=16.8x）但年化 15.83%->10.33%（保留 65.3%）；每翻倍价 0.014->0.69->0.79->1.35->2.25pp 递增，白送段(2.7x)正是用不到的那段；最差日仅 806 万(门 40%)。拆解：N5 现金腿 0.00pp、选择腿 -5.50pp；回撤反深到 -30.56%。",
-  "activity_now_round": 2566,
+  "activity_now": "r2570：溢价换腿的 3.0pp 门槛没有按类标定——同一条线在债=0.00% 触发、权益=4.7%、跨境=21.4%；权益 p95=2.93pp（线几乎就是它）、跨境 p95=7.64pp。当班票据唯一被点名的腿 159655（7.21pp，争 6,210.21 元）落在跨境类线之下，自己 995 天历史 p95=7.98pp、31.9% 的日子越线——触发器是被一条类内普通水平点起来的。",
+  "activity_now_round": 2570,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2208,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2568,
+  "round_no": 2570,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,

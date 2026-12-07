@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-07T08:28:32+0800",
+ "generated": "2026-12-07T12:48:58+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "73ff449de8c223892076e84a2b9d02ecf3226cbf9111ec0caceacd089ed3484d",
- "n_legs": 504,
- "n_writer_legs": 245,
- "n_candidates": 17,
- "n_probed": 17,
+ "chain_sha256": "4b74634f8335664a76c8d2712c05ad202917cc033c7fd7b5aba95bd892e6b66e",
+ "n_legs": 508,
+ "n_writer_legs": 249,
+ "n_candidates": 20,
+ "n_probed": 20,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 10.3,
+ "elapsed_sec": 11.4,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -303,6 +303,61 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"FLOOR_TOO_SMALL_TO_MATTER\", \"arm\": 0.15}"
+  },
+  {
+   "leg": "etf_book_rank_ladder_width",
+   "script": "scripts/etf_book_rank_ladder_width.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_rank_ladder_width.py",
+    "run",
+    "--check"
+   ],
+   "script_sha256": "00f47b39b298f6b6435ff5a33eca453961126a03904df1d2b26357ac8a7e5a91",
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"TAIL_RANKS_CARRY_THE_WIDTH_DAMAGE\", \"window\": null}"
+  },
+  {
+   "leg": "etf_book_veto_window_sweep",
+   "script": "scripts/etf_book_veto_window_sweep.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_veto_window_sweep.py",
+    "run",
+    "--check"
+   ],
+   "script_sha256": "335111b2ed1434150a74ed812131a62e75b9b9d6a403094a5f6c440c1e77794f",
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"MIXED\", \"n_windows\": 24, \"fresh_share\": 0.4286, \"fresh_median_pp\": 0.1885, \"carry_verdict\": \"MIXED\"}"
+  },
+  {
+   "leg": "etf_book_capacity_worst_day",
+   "script": "scripts/etf_book_capacity_worst_day.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_worst_day.py",
+    "--check"
+   ],
+   "script_sha256": "506ffa75b0410c88e7fc73bb26004c1f8d30becc97fc9f6466bddc6e9ed44033",
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"NO_REBALANCE_CLEARS_THE_GATE\"}"
   }
  ]
 }
