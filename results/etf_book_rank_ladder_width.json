@@ -1,0 +1,160 @@
+{
+ "kind": "etf_book_rank_ladder_width",
+ "evidence_cutoff": "2026-12-04",
+ "script": "scripts/etf_book_rank_ladder_width.py",
+ "engine": "etf_equity_alpha.run_with_attribution leg chain (rank ledger added; selection/weights/cost/timing unchanged, proven identical bar-by-bar)",
+ "caliber": {
+  "universe": "equity + commodity + convertible (etf_walkforward_capacity.BOND_FREE)",
+  "universe_symbols": 1545,
+  "rebal": 20,
+  "cost_bp_per_side": 8,
+  "no_vol_target": true,
+  "band_scaling": "band P&L summed then scaled by n_hold/k, so every band is a 100%-allocation sleeve and bands of different size are comparable",
+  "window": [
+   "2021-09-14",
+   "2022-11-01"
+  ],
+  "window_source": "peak->trough of this face's own N35 net curve, not an input",
+  "relation_to_published_faces": [
+   "results/etf_book_commodity_floor_attribution.json (r2560) -- closed the mix channel at 3.0% and named this pointer; this face measures the pointer",
+   "research/ETF_BOOK_DRAWDOWN_MECHANISM.md (r2557) -- split the same window into beta leg vs selection leg; this face splits the SELECTION leg by rank depth"
+  ]
+ },
+ "books": {
+  "wide_n": 35,
+  "narrow_n": 5,
+  "wide_maxdd": -0.259273,
+  "narrow_maxdd": -0.1571,
+  "wide_turnover": 0.9337,
+  "narrow_turnover": 1.5119
+ },
+ "window": {
+  "peak": "2021-09-14",
+  "trough": "2022-11-01",
+  "book_window_dd": -0.259273,
+  "width_spread_pp": 15.7752,
+  "r2557_window": [
+   "2021-09-14",
+   "2022-11-01"
+  ],
+  "window_reproduced": true,
+  "r2560_spread_pp_pointer": 10.22
+ },
+ "engine_identity": {
+  "n35": {
+   "cell": "N35_R20",
+   "bars_compared": 1677,
+   "bars_engine": 1677,
+   "bars_mine": 1677,
+   "max_abs_diff": 0.0,
+   "identical": true
+  },
+  "n5": {
+   "cell": "N5_R20",
+   "bars_compared": 1677,
+   "bars_engine": 1677,
+   "bars_mine": 1677,
+   "max_abs_diff": 0.0,
+   "identical": true
+  }
+ },
+ "head_sleeve_identity": {
+  "bars_compared": 1677,
+  "max_abs_diff": 6.661338147750939e-15,
+  "identical": true
+ },
+ "blend_identity": {
+  "bars": 1677,
+  "max_abs_dev": 2.0816681711721685e-17,
+  "head_names": 5,
+  "tail_names": 30,
+  "head_share_of_book": 0.142857,
+  "tail_share_of_book": 0.857143,
+  "identical": true
+ },
+ "depth_ladder": [
+  {
+   "band": "rank1",
+   "names": 1,
+   "window_dd": -0.196096,
+   "cagr": 0.2136,
+   "sharpe": 1.079,
+   "maxdd": -0.2188
+  },
+  {
+   "band": "ranks2to5",
+   "names": 4,
+   "window_dd": -0.092588,
+   "cagr": 0.1687,
+   "sharpe": 1.063,
+   "maxdd": -0.1478
+  },
+  {
+   "band": "ranks6to10",
+   "names": 5,
+   "window_dd": -0.178716,
+   "cagr": 0.1542,
+   "sharpe": 0.969,
+   "maxdd": -0.1979
+  },
+  {
+   "band": "ranks11to20",
+   "names": 10,
+   "window_dd": -0.309718,
+   "cagr": 0.1132,
+   "sharpe": 0.769,
+   "maxdd": -0.3098
+  },
+  {
+   "band": "ranks21to35",
+   "names": 15,
+   "window_dd": -0.303141,
+   "cagr": 0.138,
+   "sharpe": 0.859,
+   "maxdd": -0.3032
+  }
+ ],
+ "alignment": {
+  "wide_own_window": {
+   "peak": "2021-09-14",
+   "trough": "2022-11-01",
+   "maxdd": -0.259273
+  },
+  "narrow_own_window": {
+   "peak": "2024-07-11",
+   "trough": "2024-09-12",
+   "maxdd": -0.157117
+  },
+  "head_sleeve_own_window": {
+   "peak": "2024-07-11",
+   "trough": "2024-09-12",
+   "maxdd": -0.154955
+  },
+  "tail_sleeve_own_window": {
+   "peak": "2021-09-14",
+   "trough": "2022-11-01",
+   "maxdd": -0.285163
+  },
+  "same_window_as_wide": {
+   "narrow": false,
+   "head_sleeve": false,
+   "tail_sleeve": true
+  },
+  "note": "the published 10.22pp width spread is a FULL-SAMPLE maxdd difference; `window.width_spread_pp` here is the same two books measured inside the wide book's own window. Read them side by side: if the narrow book's worst 14 months sit elsewhere, those two numbers are not the same question."
+ },
+ "read": {
+  "head": -0.098927,
+  "tail": -0.285163,
+  "book": -0.259273,
+  "narrow": -0.101521
+ },
+ "verdict": "TAIL_RANKS_CARRY_THE_WIDTH_DAMAGE",
+ "verdict_detail": {
+  "gap_pp": -18.6236,
+  "tail_vs_book_pp": -2.589,
+  "head_window_dd": -0.098927,
+  "tail_window_dd": -0.285163,
+  "book_window_dd": -0.259273,
+  "narrow_window_dd": -0.101521
+ }
+}

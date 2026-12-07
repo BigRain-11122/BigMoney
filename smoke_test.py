@@ -8346,6 +8346,15 @@ def main() -> int:
              "scripts/etf_book_commodity_floor_attribution.py", ["--selftest"]),
             ("product: etf_book_commodity_floor_attribution (verdict and mix share re-derive)",
              "scripts/etf_book_commodity_floor_attribution.py", ["run", "--check"]),
+            # r2561: equal weights make the wide book exactly (5/35) head + (30/35) tail, so the
+            # width drawdown can be read as a rank ladder instead of a narration. The tail
+            # sleeve's own worst window IS the wide book's (-28.52% vs -25.93%), the head
+            # sleeve reproduces the narrow book bar for bar, and the narrow book's own worst 14
+            # months sit in 2024 -- two different events, not one width penalty.
+            ("product: etf_book_rank_ladder_width (rank ledger, blend identity, verdict lines)",
+             "scripts/etf_book_rank_ladder_width.py", ["--selftest"]),
+            ("product: etf_book_rank_ladder_width (verdict and sleeve gap re-derive)",
+             "scripts/etf_book_rank_ladder_width.py", ["run", "--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

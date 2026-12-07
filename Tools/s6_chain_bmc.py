@@ -3743,6 +3743,16 @@ LEGS = [
     ("etf_book_commodity_floor_attribution",
      ["python", "scripts/etf_book_commodity_floor_attribution.py", "run", "--check"],
      ["python", "scripts/etf_book_commodity_floor_attribution.py", "run"]),
+    # r2561: the mix channel left ~9.9pp unnamed and r2560 named the tail of the ranking as
+    # the candidate. Equal weights make the wide book EXACTLY (5/35) head + (30/35) tail, so
+    # this leg is arithmetic and not a second backtest: the tail sleeve's own worst 14 months
+    # ARE the wide book's (-28.52% vs -25.93%, own peak->trough 2021-09-14->2022-11-01), while
+    # the narrow book's own worst sits in 2024-07->2024-09 at -15.71%. The head sleeve of the
+    # wide book reproduces the narrow book bar by bar (1,677 bars, diff 6.7e-15), so the two
+    # sleeves are the same selections and the ladder adds up to the book (dev 2.1e-17).
+    ("etf_book_rank_ladder_width",
+     ["python", "scripts/etf_book_rank_ladder_width.py", "run", "--check"],
+     ["python", "scripts/etf_book_rank_ladder_width.py", "run"]),
 ]
 
 
