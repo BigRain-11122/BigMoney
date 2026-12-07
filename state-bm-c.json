@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2559,
+  "round_no": 2560,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3505,5 +3505,8 @@
   "round_t2555_orphans": "orphans=1 (Tools/fleet/art_line.py --loop pid 16712, dead parent, CPU stalled; group fleet face, not this desk; not killed, reported)",
   "round_t2555_note": "宽度加深回撤不是分散失效，是把商品挤出去: N5->N35 cagr 16.25->13.16, maxdd -15.71->-25.93, commodity weight 25.2%->11.2% (squeezed), equity 66.7%->85.5% (carried). Deepest window 2021-09-14..2022-11-01: equity -28.73%, commodity +0.73%. verdict WIDTH_BUYS_EQUITY. Control=engine identity W.run_book==A.run_with_attribution 0.1298==0.1298; published frontier drift disclosed not gated (universe 1499->1545, N5 +0.69pp, N20 +0.34pp).",
   "round_t2555_verify": "selftest 15/15 rc0; run rc0 52s; run --check rc0 ok=true verdict re-derives; negative control verdict->WIDTH_BUYS_GOLD rc3 then restored rc0; s6 leg etf_book_class_weight_by_width rc0 0.8s (chain 499->500, contract-word audit re-paid check rc0 n_current=15); smoke legs registered (selftest+check) but full smoke NOT run this round",
-  "round_t2555_next": "(a) 给商品设权重下限(>=15%)再跑同一宽度扫描 -- 本面只测「宽度不改配比」，要实测的是「加下限能否把 -25.9% 拉回 -15~18% 档」；(b) 容量口径冲突待裁: 地板 20M 只在 5% ADV 可达(N35)，1% ADV 最大 4.59M(N40)，两个参与率相差约 5 倍，上钱前必须先钉；(c) r2548 链剩约 380 腿继续切片 (Tools/s6_chain_resume.py)"
+  "round_t2555_next": "(a) 给商品设权重下限(>=15%)再跑同一宽度扫描 -- 本面只测「宽度不改配比」，要实测的是「加下限能否把 -25.9% 拉回 -15~18% 档」；(b) 容量口径冲突待裁: 地板 20M 只在 5% ADV 可达(N35)，1% ADV 最大 4.59M(N40)，两个参与率相差约 5 倍，上钱前必须先钉；(c) r2548 链剩约 380 腿继续切片 (Tools/s6_chain_resume.py)",
+  "round_t2560_note": "配比通道只占宽度回撤 3.0%（宽度 -10.22pp vs 配比 +0.31pp @N35/15%）。r2563 已用权重再标定答过同一问（2.06pp @25%），本面用名字配额独立复核，两机制同向同量级 -> 挤出是症状不是杠杆。",
+  "round_t2560_verify": "selftest 24/24; run rc0; check rc0 CHECK_OK; negative control tampered maxdd -> rc3 (verdict/ dd_gain/ mix_share 三条), restored rc0; s6 leg etf_book_commodity_floor_attribution rc0 1.1s; chain contract-word audit re-paid (504 legs / 245 writer / 17 candidates / 0 permanent red)",
+  "round_t2560_next": "(a) 排除配比后的 9.9pp：候选是排名质量尾巴（N35 第 6-35 名 vs N5 第 2-5 名），r2558 的 name 级修补线才是正确延伸；(b) 容量口径仍未钉（20M 地板 5% ADV 可达 / 1% ADV 4.59M）；(c) r2548 链 504 腿剩 380 继续切片"
 }

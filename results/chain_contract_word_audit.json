@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-07T07:56:39+0800",
+ "generated": "2026-12-07T08:28:32+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "cd4cc724e7c8cb4ef5775e303a24b62138dd6c567fac1ebb9bc6a09541c132a6",
- "n_legs": 503,
- "n_writer_legs": 244,
- "n_candidates": 16,
- "n_probed": 16,
+ "chain_sha256": "73ff449de8c223892076e84a2b9d02ecf3226cbf9111ec0caceacd089ed3484d",
+ "n_legs": 504,
+ "n_writer_legs": 245,
+ "n_candidates": 17,
+ "n_probed": 17,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 9.7,
+ "elapsed_sec": 10.3,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -284,6 +284,25 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"REPAIR_PARTIAL\", \"window_dd_gain_pp\": 4.4349}"
+  },
+  {
+   "leg": "etf_book_commodity_floor_attribution",
+   "script": "scripts/etf_book_commodity_floor_attribution.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_commodity_floor_attribution.py",
+    "run",
+    "--check"
+   ],
+   "script_sha256": "d0c5959fdf24fc697538714e79c9bdc6a410c73acf131ce2a91179f8013f7dc5",
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"FLOOR_TOO_SMALL_TO_MATTER\", \"arm\": 0.15}"
   }
  ]
 }

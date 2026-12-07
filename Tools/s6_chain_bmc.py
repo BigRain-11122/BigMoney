@@ -3730,6 +3730,19 @@ LEGS = [
     ("etf_book_veto_decomposition",
      ["python", "scripts/etf_book_veto_decomposition.py", "run", "--check"],
      ["python", "scripts/etf_book_veto_decomposition.py", "run"]),
+    # r2560: r2555 measured the squeeze; r2563 already paid for the pinning question with a
+    # WEIGHT re-scaling floor (FLOOR_PARTIALLY_RESTORES, 2.06pp of 10.2pp, a third of the
+    # capacity). This leg answers the part r2563 left unnamed -- how big the mix channel is --
+    # with a second, independent mechanism: a per-decision NAME quota of
+    # ceil(floor*n_hold) commodity names picked by the same score, floors {0, 0.15, 0.30} over
+    # widths {5, 12, 20, 35}. floor=0 reproduces the engine bar for bar (1,677 bars,
+    # max_abs_diff 0.0) so the selection swap provably does not move the control arm.
+    # Reading: width_effect -10.22pp, floor_effect +0.31pp at N35/15% (+0.99pp at 30%) ->
+    # mix share 3.0%. Two different floor mechanics agreeing is the point: the squeeze is a
+    # symptom, not the lever. No capacity column here (r2563 carries it).
+    ("etf_book_commodity_floor_attribution",
+     ["python", "scripts/etf_book_commodity_floor_attribution.py", "run", "--check"],
+     ["python", "scripts/etf_book_commodity_floor_attribution.py", "run"]),
 ]
 
 

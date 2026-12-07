@@ -1,5 +1,5 @@
 {
- "ts": "2026-12-06 09:31:50",
+ "ts": "2026-12-07 08:22:45",
  "evidence_cutoff": "2026-12-04",
  "feed_status": {
   "ticket_bar": "2026-12-04",
@@ -166,11 +166,12 @@
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "2 of 6 published REJECTs stand on their own cells (buffer_k05_cost20, cost40); the rest are inside sign noise and must not be read as findings",
+   "detail": "3 of 6 published REJECTs stand on their own cells (buffer_k05_cost20, cost20, cost40); the rest are inside sign noise and must not be read as findings",
    "n_reject": 6,
-   "n_reject_standing": 2,
+   "n_reject_standing": 3,
    "standing": [
     "buffer_k05_cost20",
+    "cost20",
     "cost40"
    ],
    "overturned": [
@@ -179,14 +180,12 @@
     "buffer_k10",
     "buffer_k20",
     "cost0",
-    "cost05",
-    "cost20"
+    "cost05"
    ],
    "overstated": [
     "buffer_k05",
     "buffer_k10",
-    "buffer_k20",
-    "cost20"
+    "buffer_k20"
    ],
    "understated": [
     "buffer_k02",
@@ -248,14 +247,14 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "BETTER",
      "sign_cells": 12,
-     "cells_positive": 12
+     "cells_positive": 11
     },
     {
      "arm": "cost20",
      "frozen_label": "REJECT",
-     "verdict": "NOT-SEPARABLE",
+     "verdict": "WORSE",
      "sign_cells": 12,
-     "cells_positive": 5
+     "cells_positive": 0
     },
     {
      "arm": "cost40",

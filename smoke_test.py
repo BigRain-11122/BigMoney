@@ -8336,6 +8336,16 @@ def main() -> int:
              "scripts/etf_book_veto_decomposition.py", ["--selftest"]),
             ("product: etf_book_veto_decomposition (verdict re-derives, calendar non-empty)",
              "scripts/etf_book_veto_decomposition.py", ["run", "--check"]),
+            # r2560: r2555 measured the commodity squeeze and r2563 already answered "can the
+            # sleeve be pinned" with a WEIGHT floor (2.06pp of 10.2pp, a third of the capacity).
+            # This face answers the part r2563 left unnamed -- how big the mix channel is -- with
+            # an independent NAME quota: at N35 the 15% floor buys back 0.31pp of a 10.22pp
+            # width drawdown (mix share 3.0%), the 30% floor 0.99pp. The control is the engine
+            # itself: floor=0 reproduces run_with_attribution bar for bar (1,677 bars, diff 0.0).
+            ("product: etf_book_commodity_floor_attribution (name quota, engine identity, lines)",
+             "scripts/etf_book_commodity_floor_attribution.py", ["--selftest"]),
+            ("product: etf_book_commodity_floor_attribution (verdict and mix share re-derive)",
+             "scripts/etf_book_commodity_floor_attribution.py", ["run", "--check"]),
             # r2540: delivery says the ticket hands over about two thirds of its beta; this face
             # asks the prior question -- is the ladder walkable at all. k = min(1, target/beta_hat)
             # clips the top tier on 41% of grid points and higher ceilings do not rescue it (59%

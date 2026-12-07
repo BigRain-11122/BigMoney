@@ -1,0 +1,321 @@
+{
+ "kind": "etf_book_commodity_floor_attribution",
+ "evidence_cutoff": "2026-12-04",
+ "script": "scripts/etf_book_commodity_floor_attribution.py",
+ "engine": "etf_equity_alpha.run_with_attribution leg chain (selection replaced by a class floor; floor=0 is proven identical bar-by-bar)",
+ "caliber": {
+  "universe": "equity + commodity + convertible (etf_walkforward_capacity.BOND_FREE)",
+  "universe_symbols": 1545,
+  "rebal": 20,
+  "cost_bp_per_side": 8,
+  "no_vol_target": true,
+  "floor_semantics": "names = ceil(floor * n_hold), equal weight, picked by the same score; a weight floor on an equal-weight book is a name-count floor",
+  "relation_to_published_faces": [
+   "results/etf_book_class_weight_by_width.json (r2555) -- same engine and universe; that face MEASURED the squeeze, this one tries to PIN it",
+   "results/etf_capacity_frontier.json -- the width sweep those numbers come from",
+   "results/etf_book_width_vol_tradeoff.json (r2552) -- the other packaging attempt (vol target) on the same width problem"
+  ]
+ },
+ "widths": [
+  5,
+  12,
+  20,
+  35
+ ],
+ "floors": [
+  0.0,
+  0.15,
+  0.3
+ ],
+ "rows": [
+  {
+   "width": 5,
+   "floor": 0.0,
+   "names_pinned": 0,
+   "cell": "N5_F0.00",
+   "cagr": 0.1625,
+   "sharpe": 1.04,
+   "maxdd": -0.1571,
+   "turnover": 1.5119,
+   "mean_class_weight": {
+    "equity": 0.666667,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.252381,
+    "convertible": 0.080952,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 5,
+   "floor": 0.15,
+   "names_pinned": 1,
+   "cell": "N5_F0.15",
+   "cagr": 0.1623,
+   "sharpe": 1.101,
+   "maxdd": -0.1372,
+   "turnover": 1.4452,
+   "mean_class_weight": {
+    "equity": 0.569048,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.359524,
+    "convertible": 0.071429,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 5,
+   "floor": 0.3,
+   "names_pinned": 2,
+   "cell": "N5_F0.30",
+   "cagr": 0.1712,
+   "sharpe": 1.193,
+   "maxdd": -0.1594,
+   "turnover": 1.331,
+   "mean_class_weight": {
+    "equity": 0.447619,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.490476,
+    "convertible": 0.061905,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 12,
+   "floor": 0.0,
+   "names_pinned": 0,
+   "cell": "N12_F0.00",
+   "cagr": 0.1477,
+   "sharpe": 1.018,
+   "maxdd": -0.151,
+   "turnover": 1.2619,
+   "mean_class_weight": {
+    "equity": 0.731151,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.202381,
+    "convertible": 0.066468,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 12,
+   "floor": 0.15,
+   "names_pinned": 2,
+   "cell": "N12_F0.15",
+   "cagr": 0.1512,
+   "sharpe": 1.084,
+   "maxdd": -0.1396,
+   "turnover": 1.2103,
+   "mean_class_weight": {
+    "equity": 0.664683,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.275794,
+    "convertible": 0.059524,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 12,
+   "floor": 0.3,
+   "names_pinned": 4,
+   "cell": "N12_F0.30",
+   "cagr": 0.1412,
+   "sharpe": 1.059,
+   "maxdd": -0.1569,
+   "turnover": 1.0933,
+   "mean_class_weight": {
+    "equity": 0.580357,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.364087,
+    "convertible": 0.055556,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 20,
+   "floor": 0.0,
+   "names_pinned": 0,
+   "cell": "N20_F0.00",
+   "cagr": 0.1298,
+   "sharpe": 0.926,
+   "maxdd": -0.2219,
+   "turnover": 1.1345,
+   "mean_class_weight": {
+    "equity": 0.796429,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.155357,
+    "convertible": 0.048214,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 20,
+   "floor": 0.15,
+   "names_pinned": 3,
+   "cell": "N20_F0.15",
+   "cagr": 0.1332,
+   "sharpe": 0.98,
+   "maxdd": -0.2141,
+   "turnover": 1.0833,
+   "mean_class_weight": {
+    "equity": 0.744048,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.208333,
+    "convertible": 0.047619,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 20,
+   "floor": 0.3,
+   "names_pinned": 6,
+   "cell": "N20_F0.30",
+   "cagr": 0.127,
+   "sharpe": 0.952,
+   "maxdd": -0.2049,
+   "turnover": 0.9524,
+   "mean_class_weight": {
+    "equity": 0.660714,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.294048,
+    "convertible": 0.045238,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 35,
+   "floor": 0.0,
+   "names_pinned": 0,
+   "cell": "N35_F0.00",
+   "cagr": 0.1316,
+   "sharpe": 0.918,
+   "maxdd": -0.2593,
+   "turnover": 0.9337,
+   "mean_class_weight": {
+    "equity": 0.855442,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.111905,
+    "convertible": 0.032653,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 35,
+   "floor": 0.15,
+   "names_pinned": 6,
+   "cell": "N35_F0.15",
+   "cagr": 0.128,
+   "sharpe": 0.909,
+   "maxdd": -0.2562,
+   "turnover": 0.8888,
+   "mean_class_weight": {
+    "equity": 0.796939,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.170408,
+    "convertible": 0.032653,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  },
+  {
+   "width": 35,
+   "floor": 0.3,
+   "names_pinned": 11,
+   "cell": "N35_F0.30",
+   "cagr": 0.1245,
+   "sharpe": 0.876,
+   "maxdd": -0.2494,
+   "turnover": 0.8167,
+   "mean_class_weight": {
+    "equity": 0.72551,
+    "bond": 0.0,
+    "money": 0.0,
+    "commodity": 0.242857,
+    "convertible": 0.031633,
+    "unclassified": 0.0
+   },
+   "decisions": 84
+  }
+ ],
+ "engine_identity": {
+  "cell": "N20_F0.00",
+  "bars_compared": 1677,
+  "bars_engine": 1677,
+  "bars_mine": 1677,
+  "max_abs_diff": 0.0,
+  "identical": true
+ },
+ "verdict_arm": {
+  "floor": 0.15,
+  "spread_being_answered_pp": 10.22
+ },
+ "attribution": {
+  "narrow_arm": "N5_F0.00",
+  "widest_arm": "N35_F0.00",
+  "floor_arm": "N35_F0.15",
+  "width_effect_pp": -10.22,
+  "floor_effect_pp": 0.31,
+  "mix_share_of_width_drawdown_pct": 3.033
+ },
+ "verdict": "FLOOR_TOO_SMALL_TO_MATTER",
+ "verdict_detail": {
+  "width": 35,
+  "dd_gain_pp": 0.31,
+  "cagr_loss_pp": 0.36,
+  "base": {
+   "maxdd": -0.2593,
+   "cagr": 0.1316
+  },
+  "pinned": {
+   "floor": 0.15,
+   "maxdd": -0.2562,
+   "cagr": 0.128
+  }
+ },
+ "verdict_alt_floor": {
+  "floor": 0.3,
+  "verdict": "FLOOR_TOO_SMALL_TO_MATTER",
+  "detail": {
+   "width": 35,
+   "dd_gain_pp": 0.99,
+   "cagr_loss_pp": 0.71,
+   "base": {
+    "maxdd": -0.2593,
+    "cagr": 0.1316
+   },
+   "pinned": {
+    "floor": 0.3,
+    "maxdd": -0.2494,
+    "cagr": 0.1245
+   }
+  },
+  "attribution": {
+   "narrow_arm": "N5_F0.00",
+   "widest_arm": "N35_F0.00",
+   "floor_arm": "N35_F0.30",
+   "width_effect_pp": -10.22,
+   "floor_effect_pp": 0.99,
+   "mix_share_of_width_drawdown_pct": 9.687
+  }
+ }
+}
