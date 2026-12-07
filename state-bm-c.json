@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
   "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2576,
+  "round_no": 2577,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3516,9 +3516,14 @@
   "round_t2567_reds": "smoke adopted at round start = SMOKE_RUNNING 352/577 -> finished 871 legs / 868 pass / 3 fail, all three triaged in-round: contract-word audit (re-paid after the leg table grew) rc0; fleet unwired-script leg was naming MY untracked script (heals on commit); etf_book_day_delta STALE (LIVE-BOOK moved 978149c5->0b11e031) -> rerun -> check OK DATA_ADVANCED unexplained=0",
   "水印": "green",
   "ceo_lines": {
-    "current": "把阶段门的第三个词（说不清）从『全体一致』里剥出来：五个月度相位给出同一个答案的书是可判的，不是数据不够。",
-    "last_artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF-BOOK-PHASE-GATE-SIDES.md + results/etf_book_phase_gate_sides.json（2026-12-07 15:1x）+ 可跑脚本 scripts/etf_book_phase_gate_sides.py（selftest 15/15·run rc0·check rc0）",
-    "next_milestone": "查 2020-01 起跑窗是不是边界伪影：nobond_base 的 ADMIT 在 2020-01-08、floor_050 的 ADMIT 在 2020-01-01，两本书的分歧都只来自面板最开头那一个相位（≤48h）"
+    "current": "年门那条 70% 线根本不是在评这本书：把决策起点在 2020 上半年挪几个星期，同一本书就从「过」变成「不过」，2020-07 以后无论从哪天起跑，三本书一本都过不了。",
+    "last_artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF-BOOK-PHASE-GATE-START-SWEEP.md + results/etf_book_phase_gate_start_sweep.json（2026-12-07 16:0x）+ 可跑脚本 scripts/etf_book_phase_gate_start_sweep.py（selftest 19/19·run rc0 41 起跑日/本·check rc0）",
+    "next_milestone": "把「哪些年进了样本」和「样本有多长」分开：固定 5 年窗逐块滑动重跑同一张门，看好日 ADMIT 是真消失还是只是被长度带走（≤48h）"
   },
-  "last_seen_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green."
+  "last_seen_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green.",
+  "round_t2577_note": "起跑日扫描：三本账的 ADMIT 全是「样本开头那半年」的产物，不是这本书的属性。41 个起跑日（2020-01-01..2022-11-23，每 20 bar 一个，每点至少留 4 年样本）逐本重跑冻结年门：nobond_vt08_adopted 只在 5/41 起跑日 ADMIT（12.2%），nobond_base 4/41（9.8%），nobond_vt08_floor_050 7/41（17.1%）——三本 top-2 中位数 0.7927/0.7917/0.7927 几乎一字不差，70% 线落在起跑分布的尾部，所以「ADMIT」不是在读这本书，是在读窗口从哪天开始。更硬的一条：三本的 ADMIT 起跑日全挤在前 118/148/155 天里（全在 2020 年上半年），2020-07 之后的 23 个起跑日一本都没过线（admits_after_first_year=0）——r2576 那两枚单相位 ADMIT 是早样本效应，不是随机抽中。诚实面：冻结的 90 天边界旗因此读 False（实测聚簇 118-155 天），规则不追改，改为在状态旁印admit_start_span_days/admits_after_first_year 两个描述计数（已在 rule 里标为读后新增、不参与状态）。",
+  "round_t2577_verify": "selftest 19/19 rc0（负控三条：一致回执过 check、改一个 state 即红、与生产者分歧即红、样本短于 4 年不出网格）；run rc0 120.2s（41 起跑日/本·1545 只·5295 bar·cutoff 2026-12-04）；check rc0 CHECK OK starts=41 三本全 ADMIT_IS_START_LUCK；生产者重叠 5/5 起跑日逐字一致、0 分歧（同一引擎同一数，只读得更宽）；annotate rc0（描述计数与 evidence_cutoff 回填）。冒烟面：adopt 上一轮在飞的 r2576 全量 877 腿 876 过 1 红——红腿 etf_book_brake_sensitivity STALE（上游 admission 指纹移动），正确子命令 --check 复验仍 STALE，refresh 后该文件只动 1 行（admission sha 6932→d170，六臂数字与判词一字未变），--check 复跑 rc0 OK。本轮 CONTENTION（三宿主活）→ 只落新增面，未接 S6 链腿/冒烟腿（共享面）。",
+  "round_t2577_next": "(a) 长度对位滑窗（固定 5 年窗逐块滑动）把「哪些年进了样本」与「样本有多长」分开——现在 2020-01 起跑是 6.9 年、2022-11 起跑是 4.0 年，两个机制混在一起；(b) 第二条边界定义必须先冻结再读：『全部 ADMIT 落在网格前 25%』今天对三本都读 True，正因如此不能从本轮结果里事后采纳；(c) 同一扫描套到年门另外两行（最差年、正收益年占比）看起跑依赖是不是只属于 top-2。",
+  "round_t2577_contention": "rc=3 CONTENTION（三宿主活：pid 8656 interactive 333.8m / pid 38572 interactive 1.8m / 本窗 36528）17 张 peer-only 共享面 + 3 张含糊 → 本轮只落新增面；副作用如实披露：跑 etf_book_brake_sensitivity 的裸 `check` 掉进该脚本的默认分支（它只认 --check）触发了一次全量 refresh，写了共享面 results/etf_book_brake_sensitivity.json——正是修红所需的那次 refresh，diff 仅 1 行上游指纹，六臂数字零变化（r2576『裸子命令掉进默认分支』判例在同一仓第三次实弹）。",
+  "round_t2577_orphans": "orphans=1（D:\\ComfyUI\\python_embeded\\python.exe main.py --port 8188 驻留服务器，父死 466.9 分钟、CPU 停滞；非本司面，探针只读未杀，如实上报）"
 }

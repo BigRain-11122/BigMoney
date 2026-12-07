@@ -1,0 +1,1663 @@
+{
+ "face": "etf_book_phase_gate_start_sweep",
+ "asof": "2026-12-07T15:42:34+08:00",
+ "question": "do the two single-phase ADMITs in the phase-gate receipt survive when only the decision start moves?",
+ "rule": {
+  "grid": "every 20-th trading bar from 2020-01-01 while >= 4 calendar years remain, plus the producer's five weekly phase starts",
+  "states": {
+   "ADMIT_NOT_REPRODUCIBLE": "no grid start admits the book",
+   "ADMIT_IS_START_LUCK": "0 < admit_share < 0.25",
+   "ADMIT_IS_A_MINORITY_START": "0.25 <= admit_share < 0.50",
+   "ADMIT_SURVIVES_THE_START_GRID": "admit_share >= 0.50"
+  },
+  "boundary_only": "every ADMIT start within 90 calendar days of the first grid start -- reported beside the state, never folded into it",
+  "independence": "starts overlap almost completely; admit_share is a share of the decision-date dimension, not a probability, and carries no p-value"
+ },
+ "gate_lines_imported": {
+  "top2_share_max": 0.7,
+  "from": "candidate_year_gate"
+ },
+ "grid": {
+  "starts": [
+   "2020-01-01",
+   "2020-01-02",
+   "2020-01-08",
+   "2020-01-15",
+   "2020-01-22",
+   "2020-01-29",
+   "2020-02-07",
+   "2020-03-06",
+   "2020-04-03",
+   "2020-05-07",
+   "2020-06-04",
+   "2020-07-06",
+   "2020-08-03",
+   "2020-08-31",
+   "2020-09-28",
+   "2020-11-03",
+   "2020-12-01",
+   "2020-12-29",
+   "2021-01-27",
+   "2021-03-03",
+   "2021-03-31",
+   "2021-04-29",
+   "2021-06-01",
+   "2021-06-30",
+   "2021-07-28",
+   "2021-08-25",
+   "2021-09-24",
+   "2021-10-29",
+   "2021-11-26",
+   "2021-12-24",
+   "2022-01-24",
+   "2022-02-28",
+   "2022-03-28",
+   "2022-04-27",
+   "2022-05-30",
+   "2022-06-28",
+   "2022-07-26",
+   "2022-08-23",
+   "2022-09-21",
+   "2022-10-26",
+   "2022-11-23"
+  ],
+  "n": 41,
+  "step_bars": 20,
+  "min_years": 4,
+  "first": "2020-01-01",
+  "last": "2022-11-23"
+ },
+ "data": {
+  "universe": 1545,
+  "bars": 5295,
+  "first_bar": "2005-02-23",
+  "last_bar": "2026-12-04",
+  "capacity_cny_1day_5pct": 36717241.0
+ },
+ "cost_per_side": 0.001,
+ "rebal_bars": 20,
+ "n_hold": 5,
+ "books": [
+  {
+   "book": "nobond_vt08_adopted",
+   "vol_target": 0.08,
+   "vol_floor": 0.0,
+   "adjudication": {
+    "state": "ADMIT_IS_START_LUCK",
+    "reason": "only 5 of 41 starts admit (12%)",
+    "n_starts": 41,
+    "n_admit": 5,
+    "admit_share": 0.122,
+    "admit_starts": [
+     "2020-02-07",
+     "2020-03-06",
+     "2020-04-03",
+     "2020-05-07",
+     "2020-06-04"
+    ],
+    "starts_below_top2_line": 5,
+    "top2_min": 0.6844,
+    "top2_median": 0.7927,
+    "top2_max": 0.8679,
+    "boundary_only": false,
+    "admit_start_years": [
+     2020
+    ],
+    "admit_start_span_days": 118,
+    "admits_after_first_year": 0
+   },
+   "rows": [
+    {
+     "start": "2020-01-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7066,
+     "cagr_pct": 11.48,
+     "sharpe": 1.131,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-02",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7066,
+     "cagr_pct": 11.48,
+     "sharpe": 1.131,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-08",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7751,
+     "cagr_pct": 11.2,
+     "sharpe": 1.065,
+     "maxdd": -0.1368,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-15",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7914,
+     "cagr_pct": 8.22,
+     "sharpe": 0.767,
+     "maxdd": -0.1578,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-22",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7962,
+     "cagr_pct": 7.22,
+     "sharpe": 0.694,
+     "maxdd": -0.136,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8203,
+     "cagr_pct": 8.37,
+     "sharpe": 0.871,
+     "maxdd": -0.1245,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-02-07",
+     "verdict": "ADMIT",
+     "top2_share": 0.6893,
+     "cagr_pct": 11.98,
+     "sharpe": 1.215,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-03-06",
+     "verdict": "ADMIT",
+     "top2_share": 0.6997,
+     "cagr_pct": 11.93,
+     "sharpe": 1.211,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-04-03",
+     "verdict": "ADMIT",
+     "top2_share": 0.6844,
+     "cagr_pct": 12.37,
+     "sharpe": 1.27,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-05-07",
+     "verdict": "ADMIT",
+     "top2_share": 0.694,
+     "cagr_pct": 12.36,
+     "sharpe": 1.262,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-06-04",
+     "verdict": "ADMIT",
+     "top2_share": 0.6985,
+     "cagr_pct": 12.43,
+     "sharpe": 1.263,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-07-06",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7418,
+     "cagr_pct": 11.8,
+     "sharpe": 1.201,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-08-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7822,
+     "cagr_pct": 11.25,
+     "sharpe": 1.16,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-08-31",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7927,
+     "cagr_pct": 11.22,
+     "sharpe": 1.164,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-09-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7558,
+     "cagr_pct": 12.01,
+     "sharpe": 1.245,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-11-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7628,
+     "cagr_pct": 12.09,
+     "sharpe": 1.243,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-12-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7768,
+     "cagr_pct": 12.0,
+     "sharpe": 1.232,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-12-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7686,
+     "cagr_pct": 12.31,
+     "sharpe": 1.257,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-01-27",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7976,
+     "cagr_pct": 11.81,
+     "sharpe": 1.216,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-03-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7819,
+     "cagr_pct": 12.29,
+     "sharpe": 1.264,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-03-31",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7854,
+     "cagr_pct": 12.4,
+     "sharpe": 1.279,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-04-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.812,
+     "cagr_pct": 12.13,
+     "sharpe": 1.248,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-06-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8073,
+     "cagr_pct": 12.42,
+     "sharpe": 1.267,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-06-30",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7744,
+     "cagr_pct": 13.21,
+     "sharpe": 1.341,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-07-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7663,
+     "cagr_pct": 13.57,
+     "sharpe": 1.372,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-08-25",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7834,
+     "cagr_pct": 13.45,
+     "sharpe": 1.357,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-09-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.843,
+     "cagr_pct": 12.59,
+     "sharpe": 1.293,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-10-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8252,
+     "cagr_pct": 13.16,
+     "sharpe": 1.346,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-11-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8411,
+     "cagr_pct": 13.08,
+     "sharpe": 1.335,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-12-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8568,
+     "cagr_pct": 13.01,
+     "sharpe": 1.324,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-01-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8261,
+     "cagr_pct": 13.74,
+     "sharpe": 1.386,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-02-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8276,
+     "cagr_pct": 14.01,
+     "sharpe": 1.403,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-03-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8624,
+     "cagr_pct": 13.59,
+     "sharpe": 1.404,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-04-27",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8051,
+     "cagr_pct": 14.98,
+     "sharpe": 1.534,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-05-30",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8137,
+     "cagr_pct": 15.12,
+     "sharpe": 1.535,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-06-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8441,
+     "cagr_pct": 14.78,
+     "sharpe": 1.494,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-07-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.83,
+     "cagr_pct": 15.35,
+     "sharpe": 1.54,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-08-23",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8409,
+     "cagr_pct": 15.41,
+     "sharpe": 1.539,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-09-21",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8231,
+     "cagr_pct": 16.12,
+     "sharpe": 1.594,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-10-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8216,
+     "cagr_pct": 16.56,
+     "sharpe": 1.617,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-11-23",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8679,
+     "cagr_pct": 15.86,
+     "sharpe": 1.554,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    }
+   ],
+   "producer_overlap": {
+    "n": 5,
+    "disagreements": []
+   },
+   "producer_phase_verdicts": {
+    "2020-01-01": "CONDITIONAL",
+    "2020-01-08": "CONDITIONAL",
+    "2020-01-15": "CONDITIONAL",
+    "2020-01-22": "CONDITIONAL",
+    "2020-01-29": "CONDITIONAL"
+   },
+   "producer_single_phase_admit": []
+  },
+  {
+   "book": "nobond_base",
+   "vol_target": null,
+   "vol_floor": 0.0,
+   "adjudication": {
+    "state": "ADMIT_IS_START_LUCK",
+    "reason": "only 4 of 41 starts admit (10%)",
+    "n_starts": 41,
+    "n_admit": 4,
+    "admit_share": 0.0976,
+    "admit_starts": [
+     "2020-01-08",
+     "2020-03-06",
+     "2020-05-07",
+     "2020-06-04"
+    ],
+    "starts_below_top2_line": 4,
+    "top2_min": 0.6678,
+    "top2_median": 0.7917,
+    "top2_max": 0.8758,
+    "boundary_only": false,
+    "admit_start_years": [
+     2020
+    ],
+    "admit_start_span_days": 148,
+    "admits_after_first_year": 0
+   },
+   "rows": [
+    {
+     "start": "2020-01-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7001,
+     "cagr_pct": 15.83,
+     "sharpe": 1.017,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-02",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7001,
+     "cagr_pct": 15.83,
+     "sharpe": 1.017,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-08",
+     "verdict": "ADMIT",
+     "top2_share": 0.6678,
+     "cagr_pct": 20.28,
+     "sharpe": 1.196,
+     "maxdd": -0.1756,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-01-15",
+     "verdict": "REFUSE",
+     "top2_share": 0.8467,
+     "cagr_pct": 11.94,
+     "sharpe": 0.706,
+     "maxdd": -0.2514,
+     "years": 7,
+     "failing_checks": [
+      "Y3_worst_year",
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-22",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8758,
+     "cagr_pct": 11.88,
+     "sharpe": 0.771,
+     "maxdd": -0.1919,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8543,
+     "cagr_pct": 13.87,
+     "sharpe": 0.927,
+     "maxdd": -0.184,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-02-07",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7094,
+     "cagr_pct": 16.58,
+     "sharpe": 1.08,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-03-06",
+     "verdict": "ADMIT",
+     "top2_share": 0.6996,
+     "cagr_pct": 16.26,
+     "sharpe": 1.077,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-04-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7066,
+     "cagr_pct": 16.84,
+     "sharpe": 1.131,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-05-07",
+     "verdict": "ADMIT",
+     "top2_share": 0.6966,
+     "cagr_pct": 16.54,
+     "sharpe": 1.11,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-06-04",
+     "verdict": "ADMIT",
+     "top2_share": 0.6918,
+     "cagr_pct": 16.5,
+     "sharpe": 1.105,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-07-06",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7088,
+     "cagr_pct": 14.2,
+     "sharpe": 0.976,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-08-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7917,
+     "cagr_pct": 12.64,
+     "sharpe": 0.912,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-08-31",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8097,
+     "cagr_pct": 12.45,
+     "sharpe": 0.91,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-09-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7257,
+     "cagr_pct": 14.38,
+     "sharpe": 1.058,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-11-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7399,
+     "cagr_pct": 14.3,
+     "sharpe": 1.048,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-12-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7651,
+     "cagr_pct": 13.94,
+     "sharpe": 1.029,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-12-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7522,
+     "cagr_pct": 14.42,
+     "sharpe": 1.058,
+     "maxdd": -0.1577,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-01-27",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7978,
+     "cagr_pct": 13.35,
+     "sharpe": 1.001,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-03-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7688,
+     "cagr_pct": 14.17,
+     "sharpe": 1.073,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-03-31",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7738,
+     "cagr_pct": 14.27,
+     "sharpe": 1.088,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-04-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.822,
+     "cagr_pct": 13.51,
+     "sharpe": 1.034,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-06-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8132,
+     "cagr_pct": 13.92,
+     "sharpe": 1.059,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-06-30",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7726,
+     "cagr_pct": 15.0,
+     "sharpe": 1.132,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-07-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7627,
+     "cagr_pct": 15.45,
+     "sharpe": 1.161,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-08-25",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7786,
+     "cagr_pct": 15.33,
+     "sharpe": 1.148,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-09-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8404,
+     "cagr_pct": 14.27,
+     "sharpe": 1.085,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-10-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8217,
+     "cagr_pct": 14.95,
+     "sharpe": 1.127,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-11-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.835,
+     "cagr_pct": 14.91,
+     "sharpe": 1.12,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-12-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8535,
+     "cagr_pct": 14.75,
+     "sharpe": 1.106,
+     "maxdd": -0.1577,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-01-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8244,
+     "cagr_pct": 15.58,
+     "sharpe": 1.155,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-02-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8277,
+     "cagr_pct": 15.85,
+     "sharpe": 1.166,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-03-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8579,
+     "cagr_pct": 15.44,
+     "sharpe": 1.152,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-04-27",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7809,
+     "cagr_pct": 17.58,
+     "sharpe": 1.294,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-05-30",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7917,
+     "cagr_pct": 17.68,
+     "sharpe": 1.291,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-06-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.847,
+     "cagr_pct": 16.65,
+     "sharpe": 1.22,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-07-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8204,
+     "cagr_pct": 17.63,
+     "sharpe": 1.281,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-08-23",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8346,
+     "cagr_pct": 17.6,
+     "sharpe": 1.276,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-09-21",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8193,
+     "cagr_pct": 18.37,
+     "sharpe": 1.315,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-10-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.818,
+     "cagr_pct": 18.87,
+     "sharpe": 1.332,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-11-23",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8574,
+     "cagr_pct": 18.19,
+     "sharpe": 1.286,
+     "maxdd": -0.1577,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    }
+   ],
+   "producer_overlap": {
+    "n": 5,
+    "disagreements": []
+   },
+   "producer_phase_verdicts": {
+    "2020-01-01": "CONDITIONAL",
+    "2020-01-08": "ADMIT",
+    "2020-01-15": "REFUSE",
+    "2020-01-22": "CONDITIONAL",
+    "2020-01-29": "CONDITIONAL"
+   },
+   "producer_single_phase_admit": [
+    "2020-01-08"
+   ]
+  },
+  {
+   "book": "nobond_vt08_floor_050",
+   "vol_target": 0.08,
+   "vol_floor": 0.5,
+   "adjudication": {
+    "state": "ADMIT_IS_START_LUCK",
+    "reason": "only 7 of 41 starts admit (17%)",
+    "n_starts": 41,
+    "n_admit": 7,
+    "admit_share": 0.1707,
+    "admit_starts": [
+     "2020-01-01",
+     "2020-01-02",
+     "2020-02-07",
+     "2020-03-06",
+     "2020-04-03",
+     "2020-05-07",
+     "2020-06-04"
+    ],
+    "starts_below_top2_line": 7,
+    "top2_min": 0.646,
+    "top2_median": 0.7927,
+    "top2_max": 0.8655,
+    "boundary_only": false,
+    "admit_start_years": [
+     2020
+    ],
+    "admit_start_span_days": 155,
+    "admits_after_first_year": 0
+   },
+   "rows": [
+    {
+     "start": "2020-01-01",
+     "verdict": "ADMIT",
+     "top2_share": 0.6624,
+     "cagr_pct": 12.13,
+     "sharpe": 1.153,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-01-02",
+     "verdict": "ADMIT",
+     "top2_share": 0.6624,
+     "cagr_pct": 12.13,
+     "sharpe": 1.153,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-01-08",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7287,
+     "cagr_pct": 12.35,
+     "sharpe": 1.124,
+     "maxdd": -0.1267,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-15",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7819,
+     "cagr_pct": 8.39,
+     "sharpe": 0.751,
+     "maxdd": -0.1604,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-22",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7982,
+     "cagr_pct": 7.62,
+     "sharpe": 0.718,
+     "maxdd": -0.136,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-01-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8304,
+     "cagr_pct": 9.0,
+     "sharpe": 0.902,
+     "maxdd": -0.1253,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-02-07",
+     "verdict": "ADMIT",
+     "top2_share": 0.646,
+     "cagr_pct": 12.65,
+     "sharpe": 1.235,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-03-06",
+     "verdict": "ADMIT",
+     "top2_share": 0.6596,
+     "cagr_pct": 12.53,
+     "sharpe": 1.232,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-04-03",
+     "verdict": "ADMIT",
+     "top2_share": 0.6482,
+     "cagr_pct": 12.92,
+     "sharpe": 1.285,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-05-07",
+     "verdict": "ADMIT",
+     "top2_share": 0.6611,
+     "cagr_pct": 12.83,
+     "sharpe": 1.271,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-06-04",
+     "verdict": "ADMIT",
+     "top2_share": 0.6673,
+     "cagr_pct": 12.87,
+     "sharpe": 1.27,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": []
+    },
+    {
+     "start": "2020-07-06",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7327,
+     "cagr_pct": 11.81,
+     "sharpe": 1.175,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-08-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7841,
+     "cagr_pct": 11.07,
+     "sharpe": 1.127,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-08-31",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.796,
+     "cagr_pct": 11.02,
+     "sharpe": 1.129,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-09-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7472,
+     "cagr_pct": 12.01,
+     "sharpe": 1.235,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-11-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7559,
+     "cagr_pct": 12.05,
+     "sharpe": 1.231,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-12-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7721,
+     "cagr_pct": 11.92,
+     "sharpe": 1.218,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2020-12-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7639,
+     "cagr_pct": 12.24,
+     "sharpe": 1.243,
+     "maxdd": -0.1021,
+     "years": 7,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-01-27",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7927,
+     "cagr_pct": 11.74,
+     "sharpe": 1.202,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-03-03",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7764,
+     "cagr_pct": 12.22,
+     "sharpe": 1.252,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-03-31",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.78,
+     "cagr_pct": 12.33,
+     "sharpe": 1.267,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-04-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8079,
+     "cagr_pct": 12.04,
+     "sharpe": 1.234,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-06-01",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8026,
+     "cagr_pct": 12.34,
+     "sharpe": 1.254,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-06-30",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7697,
+     "cagr_pct": 13.13,
+     "sharpe": 1.329,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-07-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7616,
+     "cagr_pct": 13.48,
+     "sharpe": 1.359,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-08-25",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.7787,
+     "cagr_pct": 13.36,
+     "sharpe": 1.344,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-09-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8385,
+     "cagr_pct": 12.5,
+     "sharpe": 1.28,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-10-29",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8206,
+     "cagr_pct": 13.07,
+     "sharpe": 1.332,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-11-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8365,
+     "cagr_pct": 12.99,
+     "sharpe": 1.321,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2021-12-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8522,
+     "cagr_pct": 12.92,
+     "sharpe": 1.31,
+     "maxdd": -0.1021,
+     "years": 6,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-01-24",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8214,
+     "cagr_pct": 13.64,
+     "sharpe": 1.371,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-02-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.823,
+     "cagr_pct": 13.91,
+     "sharpe": 1.389,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-03-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8579,
+     "cagr_pct": 13.49,
+     "sharpe": 1.388,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-04-27",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8003,
+     "cagr_pct": 14.88,
+     "sharpe": 1.518,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-05-30",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.809,
+     "cagr_pct": 15.02,
+     "sharpe": 1.519,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-06-28",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8419,
+     "cagr_pct": 14.63,
+     "sharpe": 1.474,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-07-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8273,
+     "cagr_pct": 15.2,
+     "sharpe": 1.52,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-08-23",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8384,
+     "cagr_pct": 15.26,
+     "sharpe": 1.518,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-09-21",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8204,
+     "cagr_pct": 15.96,
+     "sharpe": 1.573,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-10-26",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8189,
+     "cagr_pct": 16.4,
+     "sharpe": 1.596,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    },
+    {
+     "start": "2022-11-23",
+     "verdict": "CONDITIONAL",
+     "top2_share": 0.8655,
+     "cagr_pct": 15.69,
+     "sharpe": 1.533,
+     "maxdd": -0.1021,
+     "years": 5,
+     "failing_checks": [
+      "Y4_top2_share"
+     ]
+    }
+   ],
+   "producer_overlap": {
+    "n": 5,
+    "disagreements": []
+   },
+   "producer_phase_verdicts": {
+    "2020-01-01": "ADMIT",
+    "2020-01-08": "CONDITIONAL",
+    "2020-01-15": "CONDITIONAL",
+    "2020-01-22": "CONDITIONAL",
+    "2020-01-29": "CONDITIONAL"
+   },
+   "producer_single_phase_admit": [
+    "2020-01-01"
+   ]
+  }
+ ],
+ "elapsed_sec": 120.2,
+ "evidence_cutoff": "2026-12-04"
+}
