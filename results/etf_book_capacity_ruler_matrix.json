@@ -1,0 +1,94 @@
+{
+ "ts": "2026-12-09 06:46:30",
+ "evidence_cutoff": "2026-12-08",
+ "script": "scripts/etf_book_capacity_ruler_matrix.py",
+ "book": {
+  "engine": "etf_book_capacity_rule.build_face",
+  "n_hold": 5,
+  "fills": 84,
+  "fills_missing_adv_any": 0,
+  "window_bars": 20
+ },
+ "rulers": {
+  "adv_1d": {
+   "p50": 6.653377084608558e-09,
+   "p90": 1.0596287921809317e-08,
+   "p99": 1.430501913936377e-08
+  },
+  "adv_20d_median": {
+   "p50": 6.608079351099243e-09,
+   "p90": 1.199882742602818e-08,
+   "p99": 3.205850392772349e-08
+  }
+ },
+ "capacity_cny": {
+  "adv_1d": {
+   "cap_1_pct": {
+    "p50": 1502996.1,
+    "p90": 943726.7,
+    "p99": 699055.3
+   },
+   "cap_5_pct": {
+    "p50": 7514980.6,
+    "p90": 4718633.6,
+    "p99": 3495276.7
+   }
+  },
+  "adv_20d_median": {
+   "cap_1_pct": {
+    "p50": 1513299.0,
+    "p90": 833414.8,
+    "p99": 311929.7
+   },
+   "cap_5_pct": {
+    "p50": 7566495.1,
+    "p90": 4167073.9,
+    "p99": 1559648.6
+   }
+  }
+ },
+ "floor_cny": 20000000.0,
+ "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
+ "floor_participation": {
+  "adv_1d": {
+   "p50": 0.133068,
+   "p90": 0.211926,
+   "p99": 0.2861
+  },
+  "adv_20d_median": {
+   "p50": 0.132162,
+   "p90": 0.239977,
+   "p99": 0.64117
+  }
+ },
+ "spread": {
+  "tail_factor_p90_over_p50": 1.5926,
+  "smooth_factor_1d_over_20d_at_p50": 1.0069,
+  "total_strictness_1d_p90_over_20d_p50": 1.6035,
+  "identity_tail_times_smooth": 1.6036,
+  "units": "strictness ratios: >1 means the numerator ruler allows a smaller book"
+ },
+ "reproduction": {
+  "status": "REPRODUCED",
+  "parent_flat_1pct_ceiling": 943724.7,
+  "mine_adv_1d_p90": 943726.7,
+  "rel_drift": 2e-06,
+  "tol": 0.01,
+  "parent_path": "results/etf_book_capacity_rule.json"
+ },
+ "engine_check_on_tightest_ruler": {
+  "nav_cny": 833414.8,
+  "claimed_p90_participation": 0.01,
+  "measured_p90_participation": 0.008831,
+  "measured_worst_participation": 0.013413,
+  "cagr": 0.0661,
+  "sharpe": 0.706,
+  "maxdd": -0.1319,
+  "annual_profit_cny": 55089.0,
+  "note": "the 20d-median ruler is not the engine's own 1d ADV cost face, so this is a cross-check of the quotient, not of the cost leg",
+  "missing_adv_legs": 0
+ },
+ "verdict": "FLOOR_IS_MULTI_PERCENT",
+ "rule": "capacity = cap / quantile(max_i |dw_i| / adv_i); participation scales linearly in NAV",
+ "method_note": "ADV on both rulers is read one bar before the fill (never the fill bar). The 20d-median ruler is the one `etf_book_capacity_cash_vs_names` gates on; the 1d ruler is the one `etf_book_capacity_rule` prices impact with. One book, one fill list, two readings of the same decision."
+}
