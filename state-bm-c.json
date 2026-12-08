@@ -1,9 +1,9 @@
 {
   "?λ": "healthy",
   "CEO 三行": {
-    "当前活": "12-08 的收盘把全宽 ETF 面板第一次推到位；年门、票面、CEO 页与换票十面同一天",
-    "最近实物": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\docs\\\\live_book\\\\LIVE-BOOK-20261208.md（2026-12-08 17:0x·priced 2026-12-08·book 431,231 / cash 568,769）",
-    "下个里程碑": "把 update_etf_wide_quote 排进每盘后必跑（同 r1556 core-48 的先例），让 15:30 后红掉的换票腿在盘后自己转绿（≤48h）"
+    "当前活": "把 12-08 收盘推到的六张分析面写手跑完（残差否决层/溢价前向/换票选择/日变动/额度缺口/波动窗相位），并重生成 CEO 页吃新额度缺口",
+    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_k_gap.json（2026-12-08 21:2x·规则要 k=0.456630 额度只给 0.431646·五名各少一手共 24,995.70 元·159655 只需 +0.0002pp 补回一手）",
+    "下个里程碑": "把 29 红里「面停在 12-07」族剩下的写手按上游依赖序跑完并复核（≤24h），再修三条算术缺陷（cut_order_gap L14 / placebo 1.240534 / decision_line 舍入）"
   },
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2619,
+  "round_no": 2620,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
