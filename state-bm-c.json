@@ -3,8 +3,8 @@
   "CEO 三行": "当前活: 把 2000 万容量闸门下丢的那一半按每根 bar 拆成「现金没进场」和「名字买不到」| 最近实物: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_capacity_cash_vs_names.json（2026-12-09 06:10 · 判词 NAMES_DOMINANT · N5 缺口 7.41pp=1.95 现金+5.46 名字）＋ K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF_BOOK_CAPACITY_CASH_VS_NAMES.md | 下个里程碑: 把名字腿里的漂移与省下的手续费彻底分开，并把闸门/参与率两把尺子钉死（≤48h）",
   "active_lane": "etf book capacity: cash vs names split (r2641)",
   "activity": "r2624: 溢价闸的三条空白腿第一次在读者页上被标价，而且带着尺子的证人。闸只能给同日同源有价的腿定价（5 腿里 2 腿，+8,252.24 元），其余三条印「没有金额」——诚实但不可交易。r2623 的面用另一把尺子（同日公布净值 × 当日官方收盘）先复现闸自己那两条有价腿 2/2，再给三条定价：五腿合计 7,249.77 元（净折价 1,002.47 元），破线要三腿平均各偏 -2.9948%，同尺子 783 个三腿都有数的交易日里最差一天 -1.9954%，那天仍是 3,086.93 元。本轮把这条证据接进 CEO 一页纸：第二读数带证人计数、闸自己的合计并排不被覆盖、缺面/换日印理由不印数。判词 BREACH_HOLDS_UNDER_WORST_JOINT_DAY。自检 4 新腿 ALL PASS，中文页散文普查 new=0。",
-  "activity_now": "r2641: split the capacity gate's loss into cash and names, bar by bar, on the same engine. At the 20m gate N5 keeps 55.2% and the 7.41pp gap is 1.95pp cash / 5.46pp names; N35 keeps 69.7% and its 4.11pp gap is 0.22pp cash / 3.89pp names. The gate does not first cost you exposure, it first costs you the names you should own (partial fill is a slow-moving average of the signal, not the same book bought smaller). Identity: 12 cells, residual 0.00e+00, plain leg == W.run_book and partial leg == r2572 runner bit for bit on this panel.",
-  "activity_now_round": "r2634",
+  "activity_now": "r2642: the names leg understates itself -- at the company gate N5's 5.465pp is +7.354pp drift minus 1.889pp fee it never paid (135%), N35's 3.889pp is +4.649 minus 0.760 (120%). A third counterfactual (same names, fully invested, paying the plain leg's fee) splits the names leg into drift and fee_saved; the split closes to 0.00e+00 on all 12 cells and the cash/names columns are bit-identical to r2641 (same engine, only a decomposition added).",
+  "activity_now_round": "r2642",
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2641,
+  "round_no": 2642,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3745,5 +3745,6 @@
       "N35": "NAMES_DOMINANT"
     },
     "prev_round": 2640
-  }
+  },
+  "round_t2642_next": "(a) the drift is a slow-moving average of the signal (r2641) -- the next measurable question is whether the gated book's own rebalance date choice (partial fill lags the intent) prices any cheaper than simply rebalancing less often at the same notional; (b) N5 200万 cash leg reads -0.117pp (partial cash is a hidden de-risk in down bars) -- quote it as arithmetic, not skill; (c) r2548 chain still has ~380 legs unrun (Tools/s6_chain_resume.py); (d) the rotated gate (1% ADV 4.59M vs 5% ADV 20M) is still unpinned and blocks any money talk"
 }

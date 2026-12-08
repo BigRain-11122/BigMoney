@@ -53,7 +53,10 @@ PREREG = {
                  "set of names? The answer decides whether the lever to fix is execution size "
                  "(buy slower, smaller) or selection (the gated book is a lagged signal)."),
     "arms": "plain (W.run_book) / partial (r2572 run_book_partial) -- no new arm, only a split",
-    "decomposition": "per-bar exact: cash = (1+r_norm)-(1+r_part), names = (1+r_plain)-(1+r_norm)",
+    "decomposition": ("per-bar exact: cash = (1+r_norm)-(1+r_part), names = (1+r_plain)-(1+r_norm), "
+                      "and names split again into drift = (1+r_plain)-(1+r_fullfee) plus "
+                      "fee_saved = (1+r_fullfee)-(1+r_norm), where fullfee is the same names fully "
+                      "invested paying the plain leg's fee"),
     "decides": ("if cash dominates, the gate is an execution problem and partial sizing is the "
                 "honest lever; if names dominate, partial sizing silently changes the strategy and "
                 "no sizing rule fixes it"),
@@ -80,10 +83,10 @@ def run_pair(close, openp, amt, score, rebal, n_hold, gate, pct,
     op = openp.reindex(columns=close.columns)
     dates = [d for d in op.index if d >= pd.Timestamp(start)]
 
-    eq_p, eq_q, eq_n = 1.0, 1.0, 1.0
+    eq_p, eq_q, eq_n, eq_f = 1.0, 1.0, 1.0, 1.0
     held_p, held_q = {}, {}
     fees = {'plain': 0.0, 'partial': 0.0}
-    curve_p, curve_q, curve_n, bars = [], [], [], []
+    curve_p, curve_q, curve_n, curve_f, bars = [], [], [], [], []
     n_partial = 0
     for i in range(len(dates) - 1):
         d, nxt = dates[i], dates[i + 1]
@@ -119,6 +122,9 @@ def run_pair(close, openp, amt, score, rebal, n_hold, gate, pct,
                 eq_q *= (1.0 - fee_q)
                 # the counterfactual pays the same fee as the arm it stands in for
                 eq_n *= (1.0 - fee_q)
+                # a second counterfactual: same names, same returns, but the plain leg's fee --
+                # this isolates the drift from the fee the gated arm never paid
+                eq_f *= (1.0 - fee_p)
                 fees['plain'] += fee_p
                 fees['partial'] += fee_q
         r_p = r_q = 0.0
@@ -138,9 +144,11 @@ def run_pair(close, openp, amt, score, rebal, n_hold, gate, pct,
         eq_p *= (1.0 + r_p)
         eq_q *= (1.0 + r_q)
         eq_n *= (1.0 + r_n)
+        eq_f *= (1.0 + r_n)
         curve_p.append((nxt, eq_p))
         curve_q.append((nxt, eq_q))
         curve_n.append((nxt, eq_n))
+        curve_f.append((nxt, eq_f))
         bars.append({
             "date": str(pd.Timestamp(nxt).date()),
             "r_plain": r_p, "r_part": r_q, "r_norm": r_n, "cash_w": c,
@@ -150,7 +158,7 @@ def run_pair(close, openp, amt, score, rebal, n_hold, gate, pct,
         })
     idx = [t for t, _ in curve_p]
     return (pd.Series(dict(curve_p)), pd.Series(dict(curve_q)), pd.Series(dict(curve_n)),
-            bars, n_partial, fees)
+            pd.Series(dict(curve_f)), bars, n_partial, fees)
 
 
 def _gap_split(bars):
@@ -161,20 +169,30 @@ def _gap_split(bars):
     return tot, cash, names, abs(tot - cash - names)
 
 
-def split_profile(curve_plain, curve_part, curve_norm, bars, n_partial, label, gate, fees=None):
+def split_profile(curve_plain, curve_part, curve_norm, curve_full, bars, n_partial, label, gate,
+                  fees=None):
     gp = float(curve_plain.iloc[-1] ** (252.0 / len(curve_plain)) - 1.0)
     gq = float(curve_part.iloc[-1] ** (252.0 / len(curve_part)) - 1.0)
     gn = float(curve_norm.iloc[-1] ** (252.0 / len(curve_norm)) - 1.0)
+    gf = float(curve_full.iloc[-1] ** (252.0 / len(curve_full)) - 1.0)
     tot, cash, names, resid = _gap_split(bars)
     cash_pp = (gn - gq) * 100.0
     names_pp = (gp - gn) * 100.0
+    # the names leg is itself two mechanisms: the gated book holds the wrong names (drift)
+    # but also pays the fee of what it actually traded (fee_saved, <= 0 by construction)
+    drift_pp = (gp - gf) * 100.0
+    fee_saved_pp = (gf - gn) * 100.0
     denom = cash_pp + names_pp
     return {
         "label": label, "gate": float(gate), "n_partial_rebalances": n_partial,
         "cagr_plain": gp, "cagr_partial": gq, "cagr_same_names_fully_invested": gn,
+        "cagr_same_names_plain_fee": gf,
         "cagr_retention": (gq / gp) if gp else None,
         "gap_total_pp": (gp - gq) * 100.0,
         "gap_cash_pp": cash_pp, "gap_names_pp": names_pp,
+        "gap_names_drift_pp": drift_pp, "gap_names_fee_saved_pp": fee_saved_pp,
+        "name_decomp_residual_pp": abs(names_pp - drift_pp - fee_saved_pp),
+        "drift_share_of_names": (drift_pp / names_pp) if abs(names_pp) > 1e-12 else None,
         "cash_share_of_gap": (cash_pp / denom) if denom else None,
         "log_gap_total": tot, "log_gap_cash": cash, "log_gap_names": names,
         "log_gap_residual": resid,
@@ -227,15 +245,17 @@ def selftest():
     # the first MIN_HIST bars are warm-up: nothing is eligible, so cash is 1.0 by construction
     warm = int(E.MIN_HIST)
     # L1 gate off -> partial leg is the plain leg, cash zero, both gaps zero
-    cp0, cq0, cn0, b0, _, _f0 = run_pair(close, openp, amt, score, 5, 3, 0.0, 0.01)
+    cp0, cq0, cn0, cf0, b0, _, _f0 = run_pair(close, openp, amt, score, 5, 3, 0.0, 0.01)
     chk("L1 gate0 dev 0", float((cp0 - cq0).abs().max()) == 0.0)
     chk("L1 gate0 gap 0", abs(sum(b["gap_total"] for b in b0)) < 1e-15)
     chk("L1 gate0 no cash after warm-up", max(b["cash_w"] for b in b0[warm + 5:]) < 1e-12)
+    # L1b gate off -> the plain-fee counterfactual is the plain book itself (same fee, same names)
+    chk("L1b gate0 fullfee==plain", float((cp0 - cf0).abs().max()) <= 1e-15)
     # L2 a gate far below the arm's own capacity never binds -> still the plain book
-    cp1, cq1, _, b1, _, _f1 = run_pair(close, openp, amt, score, 5, 3, 1e3, 0.01)
+    cp1, cq1, _cn1, _cf1, b1, _, _f1 = run_pair(close, openp, amt, score, 5, 3, 1e3, 0.01)
     chk("L2 loose gate dev 0", float((cp1 - cq1).abs().max()) == 0.0)
     # L3 tight gate -> arm departs from the book, cash appears, split closes exactly
-    cp2, cq2, cn2, b2, n2, f2 = run_pair(close, openp, amt, score, 5, 3, 1e9, 0.01)
+    cp2, cq2, cn2, cf2, b2, n2, f2 = run_pair(close, openp, amt, score, 5, 3, 1e9, 0.01)
     chk("L3 tight gate differs", float((cp2 - cq2).abs().max()) > 1e-9)
     chk("L3 tight gate has cash", any(b["cash_w"] > 1e-9 for b in b2[warm + 5:]))
     tot, cash, names, resid = _gap_split(b2)
@@ -256,8 +276,22 @@ def selftest():
                            start=str(close.index[0].date()), record_trades=True)
     chk("L6 matches W.run_book", float((refp - cp2).abs().max()) <= 1e-12)
     # L7 monotone: a tighter gate never leaves more of the book
-    cp3, cq3, _, _, _, _f3 = run_pair(close, openp, amt, score, 5, 3, 1e10, 0.01)
+    cp3, cq3, _cn3, _cf3, _b3, _, _f3 = run_pair(close, openp, amt, score, 5, 3, 1e10, 0.01)
     chk("L7 tighter gate not better", float(cq3.iloc[-1]) <= float(cq2.iloc[-1]) + 1e-9)
+    # L9 names leg splits into drift + fee_saved and the split closes to rounding
+    p2 = split_profile(cp2, cq2, cn2, cf2, b2, n2, "synth", 1e9, f2)
+    chk("L9 name decomposition closes", p2["name_decomp_residual_pp"] <= 1e-12)
+    # L10 the fee the gated arm never paid is a credit, not a cost: fee_saved <= 0 (and < 0 here,
+    # because the tight gate trades almost nothing while the plain book churns)
+    chk("L10 fee_saved is a credit", p2["gap_names_fee_saved_pp"] <= 1e-12)
+    chk("L10 fee_saved nonzero here", p2["gap_names_fee_saved_pp"] < -1e-12)
+    # L11 with the gate off every name component is zero (nothing moved)
+    p0 = split_profile(cp0, cq0, cn0, cf0, b0, 0, "synth0", 0.0, _f0)
+    chk("L11 gate0 drift 0", abs(p0["gap_names_drift_pp"]) < 1e-12)
+    chk("L11 gate0 fee_saved 0", abs(p0["gap_names_fee_saved_pp"]) < 1e-12)
+    # L12 the full-fee arm sits between the gated arm and the plain book on the equity path
+    chk("L12 fullfee between", float(cq2.iloc[-1]) <= float(cf2.iloc[-1]) + 1e-12
+        and float(cf2.iloc[-1]) <= float(cp2.iloc[-1]) + 1e-9)
     # L8 verdict line is a pure function of the printed share
     chk("L8 verdict 0.8", verdict({"cash_share_of_gap": 0.8, "gap_total_pp": 2.0}) == "CASH_DOMINANT")
     chk("L8 verdict 0.2", verdict({"cash_share_of_gap": 0.2, "gap_total_pp": 2.0}) == "NAMES_DOMINANT")
@@ -282,13 +316,19 @@ def check(path=OUT):
                            % (book, row["gate"], row["log_gap_residual"]))
             if row.get("verdict") != verdict(row):
                 bad.append("%s gate %g verdict not derived from its own share" % (book, row["gate"]))
+            # r2642: the names leg must also close into drift + fee_saved
+            if row.get("name_decomp_residual_pp", 1.0) > 1e-9:
+                bad.append("%s gate %g name decomposition residual %.3e"
+                           % (book, row["gate"], row["name_decomp_residual_pp"]))
+            if (row.get("gap_names_fee_saved_pp") or 0.0) > 1e-12:
+                bad.append("%s gate %g fee_saved reads as a cost" % (book, row["gate"]))
         if not blk.get("identity", {}).get("matches_r2572_runner", False):
             bad.append("%s does not reproduce the r2572 runner" % book)
     if bad:
         print("CHECK FAILED:\n  " + "\n  ".join(bad))
         return 1
-    print("CHECK OK: every split closes, every verdict follows its own cash share, "
-          "both books reproduce the r2572 runner")
+    print("CHECK OK: every split closes, every names leg splits into drift + fee_saved, "
+          "every verdict follows its own cash share, both books reproduce the r2572 runner")
     return 0
 
 
@@ -312,7 +352,8 @@ def main():
         identity = {"plain_cagr": plain_cagr}
         ladder = []
         for g in [0.0] + GATES:
-            cp, cq, cn, bars, n_part, fees = run_pair(close, openp, amt, score, REBAL, n_hold, g, PCT_ADV)
+            cp, cq, cn, cf, bars, n_part, fees = run_pair(close, openp, amt, score, REBAL, n_hold,
+                                                          g, PCT_ADV)
             ref_part, _tp, _pp = PF.run_book_partial(close, openp, amt, score, REBAL, n_hold, g,
                                                      PCT_ADV, cost=COST, start=START,
                                                      record_trades=True)
@@ -322,14 +363,16 @@ def main():
             identity["partial_dev_gate%g" % g] = dev_part
             if g == 0.0:
                 identity["gate0_matches_engine"] = (dev_plain == 0.0 and dev_part == 0.0)
-            prow = split_profile(cp, cq, cn, bars, n_part, "%s_gate%g" % (label, g), g, fees)
+                identity["gate0_fullfee_matches_plain"] = float((cf - cp).abs().max()) <= 1e-15
+            prow = split_profile(cp, cq, cn, cf, bars, n_part, "%s_gate%g" % (label, g), g, fees)
             prow["matches_r2572_runner"] = (dev_part <= 1e-12)
             prow["verdict"] = verdict(prow)
             ladder.append(prow)
-            print("%s gate %-10g retention %.3f | cash %+7.3fpp | names %+7.3fpp | "
-                  "cash share %s | %s"
+            print("%s gate %-10g retention %.3f | cash %+7.3fpp | names %+7.3fpp "
+                  "(drift %+7.3f / fee %+6.3f) | cash share %s | %s"
                   % (label, g, prow["cagr_retention"] or 0, prow["gap_cash_pp"],
-                     prow["gap_names_pp"],
+                     prow["gap_names_pp"], prow["gap_names_drift_pp"],
+                     prow["gap_names_fee_saved_pp"],
                      "n/a" if prow["cash_share_of_gap"] is None
                      else "%.3f" % prow["cash_share_of_gap"], prow["verdict"]), flush=True)
         identity["matches_r2572_runner"] = all(r["matches_r2572_runner"] for r in ladder)
@@ -343,7 +386,7 @@ def main():
         company[book] = row[0] if row else None
 
     out = {
-        "schema": "etf_book_capacity_cash_vs_names/1",
+        "schema": "etf_book_capacity_cash_vs_names/2",
         "regime_guard": "shadow (research face, no behaviour change)",
         "evidence_cutoff": cutoff,
         "generated": pd.Timestamp.now().isoformat(timespec="seconds"),
@@ -361,6 +404,10 @@ def main():
             "same names fully invested is a counterfactual rescale (no leverage rail, no cost change)",
             "panel is the same one r2572 used: survivors only, 1545 debt-free names, one cutoff",
             "the plain arm pays cost on the intended turnover; the gated arm pays on what it trades",
+            "the drift/fee split is curve-level (annualized minus annualized), not a per-bar attribution; "
+            "the per-bar log identity still closes on cash + names only (r2641 convention)",
+            "fee_saved is priced at the plain leg's fee schedule; a real desk may not get that schedule "
+            "on the smaller traded notional",
             "no ticket, no adoption, not investment advice",
         ],
     }
@@ -371,9 +418,11 @@ def main():
     print("wrote %s (cutoff %s)" % (OUT, cutoff))
     for book, row in company.items():
         if row:
-            print("%s @ company gate: retention %.3f, cash %+0.2fpp, names %+0.2fpp -> %s"
+            print("%s @ company gate: retention %.3f, cash %+0.2fpp, names %+0.2fpp "
+                  "(drift %+0.2fpp / fee_saved %+0.2fpp) -> %s"
                   % (book, row["cagr_retention"] or 0, row["gap_cash_pp"],
-                     row["gap_names_pp"], row["verdict"]))
+                     row["gap_names_pp"], row["gap_names_drift_pp"],
+                     row["gap_names_fee_saved_pp"], row["verdict"]))
     return 0
 
 
