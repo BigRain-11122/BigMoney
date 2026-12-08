@@ -1,0 +1,177 @@
+{
+ "schema": "etf-book-band-ruler-staleness/v1",
+ "generated": "2026-12-08T23:22:50+0800",
+ "script": "scripts/etf_book_band_ruler_staleness.py",
+ "criteria": {
+  "moved_pp": 0.0,
+  "identity_tol_pp_fallback": 0.125,
+  "verdict_rule": "SNAPSHOT_ON_ANOTHER_BAR iff the live page's priced_bar differs from the snapshot's; else AWAITING_INPUTS iff an input is missing; else SNAPSHOT_MATCHES_LIVE iff no compared number moved; else SNAPSHOT_BEHIND_PAGE iff every identity arm passes against the live page; else PAGE_MOVED_IDENTITY_STILL_FAILS.",
+  "arms": "the three arms the band ruler froze: ticket 2024+, card full window, card 2024+",
+  "frozen": "thresholds written before the first run; the tolerance is read off the band ruler's own criteria, never re-chosen here"
+ },
+ "inputs": {
+  "face": {
+   "path": "results/etf_book_band_ruler.json",
+   "generated": "2026-12-08T19:47:00+0800",
+   "sha256_12": "17e718b4fffd"
+  },
+  "tolerance_pp": 0.125,
+  "page": {
+   "path": "docs/live_book/LIVE-BOOK-20261208.json",
+   "generated_for_date": "2026-12-08",
+   "priced_bar": "2026-12-08",
+   "mtime": "2026-12-08T21:35:15",
+   "sha256_12": "c3fd114adbe8",
+   "matches_the_file_the_face_named": true
+  }
+ },
+ "snapshot": {
+  "source": "docs/live_book/LIVE-BOOK-20261208.json",
+  "priced_bar": "2026-12-08",
+  "values": {
+   "ticket_full_pp": 7.53,
+   "ticket_oos_pp": 11.94,
+   "card_full_pp": 9.52,
+   "card_oos_pp": 17.32
+  },
+  "labels_found": {
+   "ticket": true,
+   "card": true
+  }
+ },
+ "live": {
+  "priced_bar": "2026-12-08",
+  "generated_for_date": "2026-12-08",
+  "values": {
+   "ticket_full_pp": 7.59,
+   "ticket_oos_pp": 12.07,
+   "card_full_pp": 9.52,
+   "card_oos_pp": 17.32
+  },
+  "labels_found": {
+   "ticket": true,
+   "card": true
+  },
+  "ticket_label": "5 名·可执行单口径（本单这份账）",
+  "card_label": "12 名·8% 波动目标（生产卡片口径）"
+ },
+ "rows": [
+  {
+   "what": "row 1 · full window",
+   "key": "ticket_full_pp",
+   "snapshot_pp": 7.53,
+   "live_pp": 7.59,
+   "moved_pp": 0.06
+  },
+  {
+   "what": "row 1 · 2024+",
+   "key": "ticket_oos_pp",
+   "snapshot_pp": 11.94,
+   "live_pp": 12.07,
+   "moved_pp": 0.13
+  },
+  {
+   "what": "row 3 · full window",
+   "key": "card_full_pp",
+   "snapshot_pp": 9.52,
+   "live_pp": 9.52,
+   "moved_pp": 0.0
+  },
+  {
+   "what": "row 3 · 2024+",
+   "key": "card_oos_pp",
+   "snapshot_pp": 17.32,
+   "live_pp": 17.32,
+   "moved_pp": 0.0
+  }
+ ],
+ "arms": {
+  "on_snapshot": [
+   {
+    "arm": "ticket 2024+ (page prints 11.94%) reproduced on its own ruler",
+    "measured_pp": 12.07,
+    "published_pp": 11.94,
+    "delta_pp": 0.13,
+    "pass": false
+   },
+   {
+    "arm": "card full window (page prints 9.52%) reproduced on its own ruler",
+    "measured_pp": 9.52,
+    "published_pp": 9.52,
+    "delta_pp": 0.0,
+    "pass": true
+   },
+   {
+    "arm": "card 2024+ (page prints 17.32%) reproduced on its own ruler",
+    "measured_pp": 17.32,
+    "published_pp": 17.32,
+    "delta_pp": 0.0,
+    "pass": true
+   }
+  ],
+  "on_live": [
+   {
+    "arm": "ticket 2024+ (page prints 11.94%) reproduced on its own ruler",
+    "measured_pp": 12.07,
+    "published_pp": 12.07,
+    "delta_pp": 0.0,
+    "pass": true
+   },
+   {
+    "arm": "card full window (page prints 9.52%) reproduced on its own ruler",
+    "measured_pp": 9.52,
+    "published_pp": 9.52,
+    "delta_pp": 0.0,
+    "pass": true
+   },
+   {
+    "arm": "card 2024+ (page prints 17.32%) reproduced on its own ruler",
+    "measured_pp": 17.32,
+    "published_pp": 17.32,
+    "delta_pp": 0.0,
+    "pass": true
+   }
+  ],
+  "stored": {
+   "ticket 2024+ (page prints 11.94%) reproduced on its own ruler": {
+    "delta_pp": 0.13,
+    "pass": false
+   },
+   "card full window (page prints 9.52%) reproduced on its own ruler": {
+    "delta_pp": 0.0,
+    "pass": true
+   },
+   "card 2024+ (page prints 17.32%) reproduced on its own ruler": {
+    "delta_pp": 0.0,
+    "pass": true
+   }
+  }
+ },
+ "negative_control": {
+  "stored_red_reproduced_from_the_stored_snapshot": true,
+  "note": "if this is false the face's own identity block does not match its own published_faces and nothing below should be believed"
+ },
+ "ticket_engine_witness": {
+  "available": true,
+  "path": "results/etf_book_order/TICKET-2026-12-08.json",
+  "as_of": "2026-12-08",
+  "evidence_cutoff": "2026-12-08",
+  "cagr_pp": 12.07,
+  "bars": 710,
+  "gap_vs_measured_pp": 0.0,
+  "state": "MEASURED_CONFIRMED_BY_TICKET"
+ },
+ "verdict": {
+  "state": "SNAPSHOT_BEHIND_PAGE",
+  "why": "the page moved on 2 of 4 compared numbers (largest +0.13 pp) and every arm passes against the live page at the frozen 0.125 pp tolerance: the red is the face's own snapshot, not either engine -- re-running the band ruler clears it without changing a number",
+  "cleared_by_refresh": true,
+  "criteria": "SNAPSHOT_ON_ANOTHER_BAR iff the live page's priced_bar differs from the snapshot's; else AWAITING_INPUTS iff an input is missing; else SNAPSHOT_MATCHES_LIVE iff no compared number moved; else SNAPSHOT_BEHIND_PAGE iff every identity arm passes against the live page; else PAGE_MOVED_IDENTITY_STILL_FAILS."
+ },
+ "limits": [
+  "this face does not re-price anything: it compares the numbers the band ruler already measured against the numbers the page prints now",
+  "the ticket witness confirms the arm's measured side only on the 2024+ window (that is the window the ticket's own metrics publish)",
+  "a moved page is evidence that the two sides were not on the same sheet, not proof that the refreshed arm will pass -- that needs the refresh itself"
+ ],
+ "moved_numbers": 2,
+ "elapsed_sec": 0.06
+}
