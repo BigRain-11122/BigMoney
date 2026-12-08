@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-08T16:49:35",
+ "ts": "2026-12-08T17:14:33",
  "machine": "bm-c",
  "lane_owner": "bm-c",
  "status": "ok",
  "expected": "2026-12-08",
- "panel_cutoff_before": "2026-12-02",
- "mode": "quote_only",
+ "panel_cutoff_before": "2026-12-07",
+ "mode": "tail_retry",
  "panel_cutoff": "2026-12-07",
  "panel_cutoff_after": "2026-12-07",
  "source_ended_stems": [
@@ -17,17 +17,16 @@
  "universe": 1724,
  "attempted": 0,
  "workers": 6,
- "elapsed_s": 40.3,
+ "elapsed_s": 0.7,
  "counts": {
-  "quote_only_tail_lag": 1676,
-  "tail_lag": 0,
-  "appended": 1669,
+  "quote_only_tail_lag": 7,
   "no_trade": 5,
+  "tail_lag": 0,
   "quote_refused": 2
  },
  "ended_grace_td": 5,
  "source_quiet_stems": [],
- "source_quiet_ts": "2026-12-08T16:49:36",
+ "source_quiet_ts": "2026-12-08T17:14:33",
  "source_no_trade_stems": [
   "sh512390",
   "sh512970",
@@ -39,8 +38,8 @@
  "no_trade_n": 5,
  "corp_action_n": 0,
  "corp_action_sample": [],
- "source_lagging_stems": 1676,
- "coverage_pct_pre": 2.79,
+ "source_lagging_stems": 7,
+ "coverage_pct_pre": 99.94,
  "coverage_floor": 0.95,
  "coverage_post": 99.94,
  "coverage_total": 1718,
@@ -48,8 +47,8 @@
  "laggard_sample": [
   "sz159336"
  ],
- "quote_topup_stems": 1669,
- "quote_topup_rows": 1669,
+ "quote_topup_stems": 0,
+ "quote_topup_rows": 0,
  "quote_refusal_n": 2,
  "quote_refusal_sample": [
   "sz159336:prev_close_drift:1.175000_vs_1.225000",

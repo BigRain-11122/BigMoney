@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-08 10:47:42",
- "evidence_cutoff": "2026-12-07",
+ "ts": "2026-12-08 17:22:21",
+ "evidence_cutoff": "2026-12-08",
  "feed_status": {
-  "ticket_bar": "2026-12-07",
-  "expected_bar": "2026-12-07",
+  "ticket_bar": "2026-12-08",
+  "expected_bar": "2026-12-08",
   "lag_days": 0,
   "status": "current",
   "detail": "the ticket is priced on the newest official bar that must exist"
@@ -17,11 +17,11 @@
   "sentence": "本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1657 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
   "neutralised": true,
   "panel_digest": {
-   "digest": "d271aab67d1e8200",
-   "dates": 5296,
+   "digest": "432dfe8c4783e23d",
+   "dates": 5297,
    "columns": 1657,
    "first": "2005-02-23",
-   "last": "2026-12-07",
+   "last": "2026-12-08",
    "blocks": [
     "close",
     "open",
@@ -209,7 +209,7 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 5
+     "cells_positive": 6
     },
     {
      "arm": "buffer_k05",
@@ -323,18 +323,18 @@
  },
  "priced_faces": {
   "faces": {
-   "card": "2026-12-07",
-   "ticket": "2026-12-07",
-   "page": "2026-12-07"
+   "card": "2026-12-08",
+   "ticket": "2026-12-08",
+   "page": "2026-12-08"
   },
   "verdict": "SAME_DAY",
-  "detail": "all three papers priced the 2026-12-07 bar",
+  "detail": "all three papers priced the 2026-12-08 bar",
   "missing": [],
   "same_day": true
  },
  "live_book": {
   "available": true,
-  "ticket_bar": "2026-12-07",
+  "ticket_bar": "2026-12-08",
   "ticket_names": 5,
   "card_names": 12,
   "ticket_rule": "beta",
@@ -342,11 +342,11 @@
   "ticket_k": 0.431646,
   "ticket_is_prefix_of_card": true,
   "same_priced_bar": true,
-  "same_priced_bar_then": true,
+  "same_priced_bar_then": false,
   "card_bar_then": "2026-12-07",
   "gap_pp": -1.35,
   "source": "results/etf_book_order/latest.json",
-  "card_bar": "2026-12-07"
+  "card_bar": "2026-12-08"
  },
  "script": "scripts/etf_book_production.py",
  "config": {
@@ -367,10 +367,10 @@
  "backtest": {
   "n5_base": {
    "full": {
-    "cagr": 0.1563,
-    "sharpe": 1.007,
+    "cagr": 0.1569,
+    "sharpe": 1.01,
     "maxdd": -0.1577,
-    "vol": 0.1636,
+    "vol": 0.1635,
     "years": 6.93
    },
    "is": {
@@ -381,10 +381,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2212,
-    "sharpe": 1.406,
+    "cagr": 0.2224,
+    "sharpe": 1.413,
     "maxdd": -0.1577,
-    "vol": 0.157,
+    "vol": 0.1569,
     "years": 2.93
    },
    "turnover_per_decision": 1.512,
@@ -394,8 +394,8 @@
   },
   "n5_vt08": {
    "full": {
-    "cagr": 0.1132,
-    "sharpe": 1.117,
+    "cagr": 0.1137,
+    "sharpe": 1.121,
     "maxdd": -0.1021,
     "vol": 0.1049,
     "years": 6.93
@@ -408,10 +408,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.188,
-    "sharpe": 1.719,
+    "cagr": 0.189,
+    "sharpe": 1.728,
     "maxdd": -0.1021,
-    "vol": 0.1079,
+    "vol": 0.1078,
     "years": 2.93
    },
    "turnover_per_decision": 1.069,
@@ -421,10 +421,10 @@
   },
   "n8_base": {
    "full": {
-    "cagr": 0.1483,
-    "sharpe": 0.988,
+    "cagr": 0.1489,
+    "sharpe": 0.991,
     "maxdd": -0.1598,
-    "vol": 0.1586,
+    "vol": 0.1585,
     "years": 6.93
    },
    "is": {
@@ -435,10 +435,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2318,
-    "sharpe": 1.477,
+    "cagr": 0.2331,
+    "sharpe": 1.485,
     "maxdd": -0.1481,
-    "vol": 0.1554,
+    "vol": 0.1553,
     "years": 2.93
    },
    "turnover_per_decision": 1.378,
@@ -448,8 +448,8 @@
   },
   "n8_vt08": {
    "full": {
-    "cagr": 0.1051,
-    "sharpe": 1.051,
+    "cagr": 0.1055,
+    "sharpe": 1.055,
     "maxdd": -0.1056,
     "vol": 0.1042,
     "years": 6.93
@@ -462,10 +462,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1859,
-    "sharpe": 1.72,
+    "cagr": 0.1869,
+    "sharpe": 1.729,
     "maxdd": -0.1014,
-    "vol": 0.1067,
+    "vol": 0.1066,
     "years": 2.93
    },
    "turnover_per_decision": 1.01,
@@ -475,8 +475,8 @@
   },
   "n12_base": {
    "full": {
-    "cagr": 0.1422,
-    "sharpe": 0.986,
+    "cagr": 0.1429,
+    "sharpe": 0.99,
     "maxdd": -0.1514,
     "vol": 0.1522,
     "years": 6.93
@@ -489,10 +489,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2288,
-    "sharpe": 1.529,
+    "cagr": 0.2305,
+    "sharpe": 1.539,
     "maxdd": -0.122,
-    "vol": 0.1477,
+    "vol": 0.1476,
     "years": 2.93
    },
    "turnover_per_decision": 1.262,
@@ -502,10 +502,10 @@
   },
   "n12_vt08": {
    "full": {
-    "cagr": 0.0946,
-    "sharpe": 0.978,
+    "cagr": 0.0952,
+    "sharpe": 0.983,
     "maxdd": -0.1132,
-    "vol": 0.1016,
+    "vol": 0.1015,
     "years": 6.93
    },
    "is": {
@@ -516,10 +516,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1717,
-    "sharpe": 1.624,
+    "cagr": 0.1732,
+    "sharpe": 1.637,
     "maxdd": -0.1031,
-    "vol": 0.1052,
+    "vol": 0.1051,
     "years": 2.93
    },
    "turnover_per_decision": 0.929,
@@ -529,8 +529,8 @@
   },
   "n12_vt08_declared": {
    "full": {
-    "cagr": 0.0813,
-    "sharpe": 0.848,
+    "cagr": 0.0822,
+    "sharpe": 0.856,
     "maxdd": -0.1664,
     "vol": 0.1021,
     "years": 6.93
@@ -543,10 +543,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1635,
-    "sharpe": 1.57,
+    "cagr": 0.1658,
+    "sharpe": 1.589,
     "maxdd": -0.1133,
-    "vol": 0.1041,
+    "vol": 0.104,
     "years": 2.93
    },
    "turnover_per_decision": 0.946,
@@ -560,8 +560,8 @@
   "windows": {
    "full": {
     "target": 0.08,
-    "delivered": 0.1016,
-    "ratio": 1.27
+    "delivered": 0.1015,
+    "ratio": 1.269
    },
    "is": {
     "target": 0.08,
@@ -570,17 +570,17 @@
    },
    "oos": {
     "target": 0.08,
-    "delivered": 0.1052,
-    "ratio": 1.315
+    "delivered": 0.1051,
+    "ratio": 1.314
    }
   },
   "headline": "target 8% -> delivered 10.2% over the full window (1.27x)"
  },
  "execution_basis": {
-  "as_coded_cagr": 0.0946,
-  "declared_cagr": 0.0813,
-  "as_coded_sharpe": 0.978,
-  "declared_sharpe": 0.848,
+  "as_coded_cagr": 0.0952,
+  "declared_cagr": 0.0822,
+  "as_coded_sharpe": 0.983,
+  "declared_sharpe": 0.856,
   "as_coded_maxdd": -0.1132,
   "declared_maxdd": -0.1664,
   "tol_pp": 0.25,
@@ -588,9 +588,9 @@
    "as_coded": "score(bar d) selects, the book earns open[d] -> open[d+1]",
    "declared": "score(bar d-1) selects, the book earns open[d] -> open[d+1]"
   },
-  "gap_pp": 1.33,
+  "gap_pp": 1.3,
   "verdict": "SAME_OPEN_ARM",
-  "sentence": "**Execution basis: the as-coded row is the arm this book cannot actually trade.** It ranks on bar d's close and is paid bar d's *open* -- a price set before the information it ranks on. The fill the card itself declares (*decide at close t, fill at open t+1*) earns **8.13%/yr, Sharpe 0.85, max drawdown -16.6%**, i.e. 1.33pp/yr below the printed cell; size positions off the declared arm and read the printed one as an upper bound the desk cannot reach."
+  "sentence": "**Execution basis: the as-coded row is the arm this book cannot actually trade.** It ranks on bar d's close and is paid bar d's *open* -- a price set before the information it ranks on. The fill the card itself declares (*decide at close t, fill at open t+1*) earns **8.22%/yr, Sharpe 0.86, max drawdown -16.6%**, i.e. 1.30pp/yr below the printed cell; size positions off the declared arm and read the printed one as an upper bound the desk cannot reach."
  },
  "research_exhaustion": {
   "artifact": "results/etf_book_production/latest.json",
@@ -666,24 +666,24 @@
   "tail_is_mostly_a_middle_effect": true
  },
  "sheet": {
-  "as_of_bar": "2026-12-07",
-  "decision": "HOLD: 2 bars until the next decision point",
+  "as_of_bar": "2026-12-08",
+  "decision": "HOLD: 1 bars until the next decision point",
   "is_grid_decision_bar": false,
   "last_decision_bar": "2026-11-11",
   "book_decided_at": "2026-11-11",
-  "bars_until_next_decision": 2,
+  "bars_until_next_decision": 1,
   "capital_cny": 1000000.0,
   "target_vol": 0.08,
   "realised_book_vol_60d": 0.088,
   "risk_scale": 0.9094,
   "cash_weight": 0.0906,
   "cash_amount_cny": 90616.0,
-  "cash_executable_cny": 92667.0,
+  "cash_executable_cny": 91579.0,
   "amount_column": "executable",
   "book_target_cny": 909384.0,
-  "book_executable_cny": 907333.0,
-  "lot_residual_cny": 2051.0,
-  "lot_residual_pct_nav": 0.2051,
+  "book_executable_cny": 908421.0,
+  "lot_residual_cny": 963.0,
+  "lot_residual_pct_nav": 0.0963,
   "legs": [
    {
     "symbol": "510760",
@@ -692,9 +692,9 @@
     "score": 0.644,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.254,
-    "lots_100": 60400,
-    "actual_amount_cny": 75742.0
+    "ref_price": 1.27,
+    "lots_100": 59600,
+    "actual_amount_cny": 75692.0
    },
    {
     "symbol": "512040",
@@ -703,9 +703,9 @@
     "score": 0.5982,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.207,
-    "lots_100": 62700,
-    "actual_amount_cny": 75679.0
+    "ref_price": 1.222,
+    "lots_100": 62000,
+    "actual_amount_cny": 75764.0
    },
    {
     "symbol": "159655",
@@ -714,9 +714,9 @@
     "score": 0.5938,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.91,
-    "lots_100": 39600,
-    "actual_amount_cny": 75636.0
+    "ref_price": 1.927,
+    "lots_100": 39300,
+    "actual_amount_cny": 75731.0
    },
    {
     "symbol": "513690",
@@ -725,9 +725,9 @@
     "score": 0.59,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.11,
-    "lots_100": 68200,
-    "actual_amount_cny": 75702.0
+    "ref_price": 1.115,
+    "lots_100": 67900,
+    "actual_amount_cny": 75708.0
    },
    {
     "symbol": "159519",
@@ -736,9 +736,9 @@
     "score": 0.5889,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.6770000000000003,
-    "lots_100": 45100,
-    "actual_amount_cny": 75633.0
+    "ref_price": 1.6820000000000002,
+    "lots_100": 45000,
+    "actual_amount_cny": 75690.0
    },
    {
     "symbol": "513650",
@@ -747,9 +747,9 @@
     "score": 0.5802,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.901,
-    "lots_100": 39800,
-    "actual_amount_cny": 75660.0
+    "ref_price": 1.918,
+    "lots_100": 39500,
+    "actual_amount_cny": 75761.0
    },
    {
     "symbol": "510210",
@@ -758,9 +758,9 @@
     "score": 0.566,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 0.938,
-    "lots_100": 80700,
-    "actual_amount_cny": 75697.0
+    "ref_price": 0.9490000000000001,
+    "lots_100": 79800,
+    "actual_amount_cny": 75730.0
    },
    {
     "symbol": "562060",
@@ -769,9 +769,9 @@
     "score": 0.5599,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 0.6219999999999999,
-    "lots_100": 121800,
-    "actual_amount_cny": 75760.0
+    "ref_price": 0.627,
+    "lots_100": 120800,
+    "actual_amount_cny": 75742.0
    },
    {
     "symbol": "513630",
@@ -780,9 +780,9 @@
     "score": 0.5397,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.5660000000000003,
-    "lots_100": 48300,
-    "actual_amount_cny": 75638.0
+    "ref_price": 1.5690000000000002,
+    "lots_100": 48200,
+    "actual_amount_cny": 75626.0
    },
    {
     "symbol": "159207",
@@ -791,9 +791,9 @@
     "score": 0.5361,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 1.2219999999999998,
-    "lots_100": 62000,
-    "actual_amount_cny": 75764.0
+    "ref_price": 1.227,
+    "lots_100": 61700,
+    "actual_amount_cny": 75706.0
    },
    {
     "symbol": "513500",
@@ -802,9 +802,9 @@
     "score": 0.5315,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 2.535,
-    "lots_100": 29800,
-    "actual_amount_cny": 75543.0
+    "ref_price": 2.555,
+    "lots_100": 29600,
+    "actual_amount_cny": 75628.0
    },
    {
     "symbol": "511180",
@@ -813,14 +813,14 @@
     "score": 0.5312,
     "weight": 0.0758,
     "amount_cny": 75782.0,
-    "ref_price": 11.176,
+    "ref_price": 11.29,
     "lots_100": 6700,
-    "actual_amount_cny": 74879.0
+    "actual_amount_cny": 75643.0
    }
   ]
  },
  "caveats": [
-  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -25.1% and -18.8% and the share of resamples worse than -20% between 2.8% and 16.1%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-07.json.",
+  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -25.1% and -18.8% and the share of resamples worse than -20% between 2.8% and 16.1%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-07.json (band priced on the 2026-12-07 bar, older than this card's 2026-12-08 -- stale, its tail can only be too narrow).",
   "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.70%/yr (Sharpe -0.40) against +6.08%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-2.32%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
   "ONE REGIME, NOT A VERIFIED EDGE: on the 223 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +4.05%/yr equal weight = -9.02pp excess, worse in 6 of 6 grid cells, random-score p=0.99. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.",
   "THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.",
