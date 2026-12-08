@@ -1,0 +1,174 @@
+{
+ "tool": "etf_book_year_leave_one_out",
+ "generated": "2026-12-09T03:31:52",
+ "evidence_cutoff": "2026-12-08",
+ "inputs": {
+  "tearsheet": "results/etf_book_tearsheet.json",
+  "digest": "52f8b4d67224e041",
+  "payload": {
+   "evidence_cutoff": "2026-12-08",
+   "first_bar": "2020-01-03",
+   "bars": 1679,
+   "book_cagr": 0.1137,
+   "book_years": 6.93,
+   "calendar_years": {
+    "2020": 0.072967,
+    "2021": 0.08315,
+    "2022": 0.031134,
+    "2023": 0.058802,
+    "2024": 0.150187,
+    "2025": 0.430127,
+    "2026": 0.010304
+   },
+   "calendar_years_ew": {
+    "2020": 0.045069,
+    "2021": 0.015977,
+    "2022": -0.072157,
+    "2023": -0.036027,
+    "2024": 0.086577,
+    "2025": 0.213382,
+    "2026": -0.119463
+   }
+  }
+ },
+ "years_table": [
+  {
+   "year": 2020,
+   "start": "2020-01-03",
+   "end": "2020-12-31",
+   "years_frac": 0.996577687,
+   "book": 0.072967,
+   "ew": 0.045069,
+   "beat_ew": true
+  },
+  {
+   "year": 2021,
+   "start": "2021-01-01",
+   "end": "2021-12-31",
+   "years_frac": 0.999315537,
+   "book": 0.08315,
+   "ew": 0.015977,
+   "beat_ew": true
+  },
+  {
+   "year": 2022,
+   "start": "2022-01-01",
+   "end": "2022-12-31",
+   "years_frac": 0.999315537,
+   "book": 0.031134,
+   "ew": -0.072157,
+   "beat_ew": true
+  },
+  {
+   "year": 2023,
+   "start": "2023-01-01",
+   "end": "2023-12-31",
+   "years_frac": 0.999315537,
+   "book": 0.058802,
+   "ew": -0.036027,
+   "beat_ew": true
+  },
+  {
+   "year": 2024,
+   "start": "2024-01-01",
+   "end": "2024-12-31",
+   "years_frac": 1.002053388,
+   "book": 0.150187,
+   "ew": 0.086577,
+   "beat_ew": true
+  },
+  {
+   "year": 2025,
+   "start": "2025-01-01",
+   "end": "2025-12-31",
+   "years_frac": 0.999315537,
+   "book": 0.430127,
+   "ew": 0.213382,
+   "beat_ew": true
+  },
+  {
+   "year": 2026,
+   "start": "2026-01-01",
+   "end": "2026-12-08",
+   "years_frac": 0.936344969,
+   "book": 0.010304,
+   "ew": -0.119463,
+   "beat_ew": true
+  }
+ ],
+ "total": {
+  "years": 6.932238193,
+  "headline_years": 6.93,
+  "product": 2.108627967662,
+  "cagr_from_years": 0.113622882729,
+  "headline_cagr": 0.1137,
+  "tie_pp": -0.007712,
+  "ties_headline": true
+ },
+ "loyo": [
+  {
+   "year": 2020,
+   "cagr_without": 0.120552842317,
+   "cost_of_the_year_pp": -0.006929959589,
+   "weight_in_log_return": 0.094402372297
+  },
+  {
+   "year": 2021,
+   "cagr_without": 0.118829004532,
+   "cost_of_the_year_pp": -0.005206121803,
+   "weight_in_log_return": 0.107063605153
+  },
+  {
+   "year": 2022,
+   "cagr_without": 0.128148422844,
+   "cost_of_the_year_pp": -0.014525540115,
+   "weight_in_log_return": 0.041096014827
+  },
+  {
+   "year": 2023,
+   "cagr_without": 0.12312466236,
+   "cost_of_the_year_pp": -0.009501779632,
+   "weight_in_log_return": 0.076588752642
+  },
+  {
+   "year": 2024,
+   "cagr_without": 0.107613946741,
+   "cost_of_the_year_pp": 0.006008935988,
+   "weight_in_log_return": 0.187556980595
+  },
+  {
+   "year": 2025,
+   "cagr_without": 0.067632955729,
+   "cost_of_the_year_pp": 0.045989926999,
+   "weight_in_log_return": 0.479551308532
+  },
+  {
+   "year": 2026,
+   "cagr_without": 0.130562197062,
+   "cost_of_the_year_pp": -0.016939314333,
+   "weight_in_log_return": 0.013740965954
+  }
+ ],
+ "arms": {
+  "best_year": 2025,
+  "best_year_return": 0.430127,
+  "cagr_without_best": 0.067632955729,
+  "cost_of_best_pp": 0.045989927,
+  "median_of_other_years": 0.0658845,
+  "cagr_best_replaced_by_median": 0.067387454967,
+  "worst_year": 2026,
+  "worst_year_return": 0.010304
+ },
+ "annual_ruler": {
+  "n_full_years": 7,
+  "mean": 0.119524428571,
+  "pstdev": 0.13327416805,
+  "sharpe_of_yearly_observations": 0.896831,
+  "note": "different ruler from the daily Sharpe 1.121; never compare the two"
+ },
+ "beat_ew": {
+  "years": 7,
+  "book_beats_ew": 7
+ },
+ "verdict": "RECORD_SPREAD_ACROSS_YEARS"
+}

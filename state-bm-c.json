@@ -3,8 +3,8 @@
   "CEO 三行": "当前活: 修掉 12-08 冒烟里唯一 STILL_RED(premium_choice 证据面跨会话) 并把回撤断路器 127.5h 陈旧面重建 | 最近实物: results/etf_book_premium_choice.json + results/etf_book_tearsheet.json 01:2x | 下个里程碑: 链(round 2609)收口后干净窗重跑全量冒烟(≤48h)",
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
   "activity": "r2624: 溢价闸的三条空白腿第一次在读者页上被标价，而且带着尺子的证人。闸只能给同日同源有价的腿定价（5 腿里 2 腿，+8,252.24 元），其余三条印「没有金额」——诚实但不可交易。r2623 的面用另一把尺子（同日公布净值 × 当日官方收盘）先复现闸自己那两条有价腿 2/2，再给三条定价：五腿合计 7,249.77 元（净折价 1,002.47 元），破线要三腿平均各偏 -2.9948%，同尺子 783 个三腿都有数的交易日里最差一天 -1.9954%，那天仍是 3,086.93 元。本轮把这条证据接进 CEO 一页纸：第二读数带证人计数、闸自己的合计并排不被覆盖、缺面/换日印理由不印数。判词 BREACH_HOLDS_UNDER_WORST_JOINT_DAY。自检 4 新腿 ALL PASS，中文页散文普查 new=0。",
-  "activity_now": "r2630 smoke_red triage under contention: 4 healed/1 cross-session-stale/22 not-rerun; not 29 defects",
-  "activity_now_round": 2630,
+  "activity_now": "r2634 product: leave-one-year-out face (2025 carries 4.60pp; without it 6.76% -> RECORD_SPREAD_ACROSS_YEARS; 7/7 years beat EW) under CONTENTION rc3 = new-file faces only, chain not re-run",
+  "activity_now_round": "r2634",
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2633,
+  "round_no": 2634,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3712,5 +3712,6 @@
   },
   "artifacts_r2630": [
     "results/r2630_smoke_red_staleness.json"
-  ]
+  ],
+  "contention_verdict": "CONTENTION"
 }
