@@ -400,16 +400,24 @@ def _cap_sentence(face):
 def _pin_sentence(face):
     band = face.get("band") or {}
     without = [k for k, v in (face.get("eras") or {}).items() if not v.get("capped")]
+    b = face["cap"]["binding"]
+    share = 100.0 * (b.get("share_capped") or 0.0)
+    first, last = b.get("first_capped"), b.get("last_capped")
+    era_txt = ", ".join(without) or "no era"
+    # a zero-share cap has no first/last capped bar, so the span must not be printed as None..None
+    if share > 0.0 and first and last:
+        prod = ("under the production estimator the de-lever-only clip binds on %.1f%% of "
+                "decision bars (%s..%s) and never in %s" % (share, first, last, era_txt))
+    else:
+        prod = ("under the production estimator the de-lever-only clip binds nowhere: 0 of "
+                "%d decision bars are capped and %s stay uncapped"
+                % (b.get("decision_bars") or 0, era_txt))
     return ("the floor is signed by a %d-bar window and the reading carries %spp of its own "
             "k-noise, so the band is fixed at +/-%spp (warn at %spp, refuse beyond) and the "
-            "window may change only by amendment; under the production estimator the "
-            "de-lever-only clip binds on %.1f%% of decision bars (%s..%s) and never in %s, "
+            "window may change only by amendment; %s, "
             "while under the floor's own window estimator it binds %s times -- its removal "
             "is %s on the estimator that actually sizes the book"
-            % (WINDOW, band.get("noise_pp"), band.get("inside_pp"), band.get("warn_pp"),
-               100.0 * (face["cap"]["binding"].get("share_capped") or 0.0),
-               face["cap"]["binding"].get("first_capped"), face["cap"]["binding"].get("last_capped"),
-               ", ".join(without) or "no era",
+            % (WINDOW, band.get("noise_pp"), band.get("inside_pp"), band.get("warn_pp"), prod,
                ((face["cap"].get("window_estimator_arm") or {}).get("binding") or {}).get("bars_capped"),
                face["cap"]["verdict"]))
 
@@ -440,7 +448,9 @@ def _write_md(face):
     L += ["", "| binding (production estimator) | value |", "| --- | --- |"]
     for k in ("decision_bars", "bars_capped", "share_capped", "first_capped", "last_capped",
               "k_raw_max", "beta_at_max", "risk_withheld_pp_max"):
-        L.append("| %s | %s |" % (k, b.get(k)))
+        v = b.get(k)
+        # a cap that never binds has no first/last capped bar: print a dash, not "None"
+        L.append("| %s | %s |" % (k, "—" if v is None else v))
     L.append("| expanding_beta_min | %s |" % face["cap"].get("expanding_beta_min"))
     w = face["cap"].get("window_estimator_arm") or {}
     wb = w.get("binding") or {}

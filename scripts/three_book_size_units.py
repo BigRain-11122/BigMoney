@@ -537,7 +537,7 @@ def render_md(o: dict) -> str:
             a["scale"], _pct(a["cagr"]), a["sharpe"], _pct(a["maxdd"]),
             max(a["cagr_dev"], a["sharpe_dev"])))
     L.append("")
-    L.append("（往下缩到 1e-3 就不成立了：父面那把尺子有 1%% 年化波动地板，缩过头会被地板夹住——"
+    L.append("（往下缩到 1e-3 就不成立了：父面那把尺子有 1% 年化波动地板，缩过头会被地板夹住——"
              "那是保护，不是本面的反例。）")
     L.append("")
     L.append("但「点数 -> 收益率」不是常数缩放：名义本金在窗内从 ¥%s 漂到 ¥%s（%.1f 倍），"

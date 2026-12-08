@@ -1,12 +1,12 @@
 # ETF book: pinning the sizing ruler and pricing the cap
 
-Face: `results/etf_book_sizing_prereg.json`  ·  evidence cutoff 2026-12-07  ·  1678 paired bars
+Face: `results/etf_book_sizing_prereg.json`  ·  evidence cutoff 2026-12-08  ·  1679 paired bars
 
 ## Ruling
 
 **PREREG_PINNED**
 
-the floor is signed by a 306-bar window and the reading carries 12.2pp of its own k-noise, so the band is fixed at +/-12.2pp (warn at 24.4pp, refuse beyond) and the window may change only by amendment; under the production estimator the de-lever-only clip binds on 0.0% of decision bars (None..None) and never in 2020_2022, 2023, 2026, while under the floor's own window estimator it binds 17 times -- its removal is CAP_NEVER_BINDS on the estimator that actually sizes the book
+the floor is signed by a 306-bar window and the reading carries 12.16pp of its own k-noise, so the band is fixed at +/-12.16pp (warn at 24.32pp, refuse beyond) and the window may change only by amendment; under the production estimator the de-lever-only clip binds nowhere: 0 of 1553 decision bars are capped and 2020_2022, 2023, 2026 stay uncapped, while under the floor's own window estimator it binds 17 times -- its removal is CAP_NEVER_BINDS on the estimator that actually sizes the book
 
 ## Pre-registration (frozen)
 
@@ -14,8 +14,8 @@ the floor is signed by a 306-bar window and the reading carries 12.2pp of its ow
 | --- | --- |
 | issuing window | 306 trailing bars, anchored on the last graded decision bar |
 | may change | by pre-registered amendment only, never per round |
-| band inside | +/-12.2 pp of k |
-| band warn | +/-24.4 pp of k |
+| band inside | +/-12.16 pp of k |
+| band warn | +/-24.32 pp of k |
 | band outside | print BAND_EXCEEDED, require a re-issue receipt |
 | production effect | advisory in v1 -- the ticket's k is unchanged until the band reproduces twice |
 
@@ -23,23 +23,23 @@ the floor is signed by a 306-bar window and the reading carries 12.2pp of its ow
 
 **CAP_NEVER_BINDS**
 
-under the estimator production actually uses (expanding beta, its minimum over the whole path is 0.4222) the clip never meets its edge in 1552 decision bars -- there is no leverage to withhold; under the fixed-window estimator the clip fires on 17 of 69 readings (2024-08-22..2025-12-18, k_raw up to 3.0106, withholding up to 93.357pp of risk) and removing it would have bought 9.802pp of CAGR with -0.0082 of Sharpe over MDD -11.501pp -> CAP_COSTS_NOTHING_RISK_ADJUSTED.
+under the estimator production actually uses (expanding beta, its minimum over the whole path is 0.4222) the clip never meets its edge in 1553 decision bars -- there is no leverage to withhold; under the fixed-window estimator the clip fires on 17 of 69 readings (2024-08-22..2025-12-18, k_raw up to 3.0106, withholding up to 93.357pp of risk) and removing it would have bought 9.8pp of CAGR with -0.0105 of Sharpe over MDD -11.501pp -> CAP_COSTS_NOTHING_RISK_ADJUSTED.
 
 | arm | CAGR | vol | Sharpe | max DD |
 | --- | --- | --- | --- | --- |
-| capped | 7.88% | 5.87% | 1.3216 | -5.69% |
-| uncapped | 7.88% | 5.87% | 1.3216 | -5.69% |
+| capped | 7.94% | 5.87% | 1.3313 | -5.69% |
+| uncapped | 7.94% | 5.87% | 1.3313 | -5.69% |
 
 | binding (production estimator) | value |
 | --- | --- |
-| decision_bars | 1552 |
+| decision_bars | 1553 |
 | bars_capped | 0 |
 | share_capped | 0.0 |
-| first_capped | None |
-| last_capped | None |
-| k_raw_max | None |
-| beta_at_max | None |
-| risk_withheld_pp_max | None |
+| first_capped | — |
+| last_capped | — |
+| k_raw_max | — |
+| beta_at_max | — |
+| risk_withheld_pp_max | — |
 | expanding_beta_min | 0.4222 |
 
 ### The same question under the floor's own estimator (trailing 306-bar beta (the floor's own reading))
@@ -48,8 +48,8 @@ under the estimator production actually uses (expanding beta, its minimum over t
 
 | arm | CAGR | vol | Sharpe | max DD |
 | --- | --- | --- | --- | --- |
-| capped | 14.05% | 11.31% | 1.2187 | -13.84% |
-| uncapped | 23.85% | 19.24% | 1.2104 | -25.34% |
+| capped | 14.11% | 11.31% | 1.2237 | -13.84% |
+| uncapped | 23.91% | 19.23% | 1.2132 | -25.34% |
 
 | window arm binding | value |
 | --- | --- |
@@ -58,8 +58,8 @@ under the estimator production actually uses (expanding beta, its minimum over t
 | first_capped | 2024-08-22 |
 | last_capped | 2025-12-18 |
 | k_raw_max | 3.0106 |
-| delta_cagr_pp | 9.802 |
-| delta_sharpe | -0.0082 |
+| delta_cagr_pp | 9.8 |
+| delta_sharpe | -0.0105 |
 | delta_mdd_pp | -11.501 |
 
 this estimator does not size the book; it is reported because the desk has been arguing about the window, not about the engine rule
