@@ -68,6 +68,7 @@ REPS = 2000              # bootstrap draws
 SEED = 20261208          # fixed so reruns are byte-identical
 ROLL = 60                # rolling PR window, bars
 TRAIL = 60               # trailing vol window for the causal risk ruler, bars
+TRAIL_WINDOWS = (60, 120, 250)   # ruler-length sensitivity, bars
 NEAR_THREE = 2.5         # verdict thresholds on the daily PR
 ABOUT_TWO = 1.75
 STRESS_CORR_LINE = 0.30  # conditional corr above this = hedges co-move in stress
@@ -218,6 +219,92 @@ def vol_scale_trailing_df(df, win=TRAIL, target=W.TARGET_VOL, floor=TRAIL_VOL_FL
         {k: vol_scale_trailing(df[k], win, target, floor) for k in cols},
         index=df.index,
     )[cols]
+
+
+def trailing_window_sensitivity(df, q=STRESS_Q, windows=TRAIL_WINDOWS) -> dict:
+    """Is r2607's finding -- the worst days arrive after trailing vol has already
+    cooled, so a vol-targeted book is heaviest exactly when it hurts -- a property
+    of the ruler, or of the 60-bar window?
+
+    Re-price the SAME stress days on every window a desk might have picked and print
+    them side by side.  The reading is the sign of `trailing - full-sample` on those
+    days: negative means the causal ruler ran heavier than the look-ahead one.
+    """
+    etf = df["etf"]
+    thr = float(np.quantile(etf.to_numpy(dtype=float), q))
+    mask = etf <= thr
+    # The conditional correlation is ruler-independent (it reads raw returns), so it is
+    # taken on the FULL stress-day set once.  Only the means move between windows --
+    # otherwise the table would mix a sample change into a ruler change (r2386).
+    base_cc = {
+        "etf_cb": _cond_corr(df[mask], "etf", "cb"),
+        "etf_carry": _cond_corr(df[mask], "etf", "carry"),
+        "cb_carry": _cond_corr(df[mask], "cb", "carry"),
+    }
+    full_scaled = pd.DataFrame(
+        {k: W.vol_scale(df[k])[0] for k in ORDER})[ORDER]
+    out = {
+        "q": q,
+        "windows": [int(w) for w in windows],
+        "question": "is 'the worst days arrive after trailing vol has already cooled' "
+                    "a property of the ruler or of the window length?",
+        "units": "%/day at 8% vol, each bar sized by target/vol(t-1, win)",
+        "by_window": {},
+    }
+    gaps = {}
+    for w in windows:
+        tw = vol_scale_trailing_df(df, win=w)[ORDER]
+        ok = tw.notna().all(axis=1) & mask
+        nd = int(ok.sum())
+        key = str(int(w))
+        if nd < 3:
+            out["by_window"][key] = {"status": "INSUFFICIENT_DAYS", "n_days": nd}
+            continue
+        sub = tw[ok]
+        means = {k: round(float(sub[k].mean()) * 100.0, 4) for k in ORDER}
+        same = {k: round(float(full_scaled[ok][k].mean()) * 100.0, 4) for k in ORDER}
+        gap = {k: round(means[k] - same[k], 4) for k in ORDER}
+        pos = {k: means[k] > 0 for k in ("cb", "carry")}
+        cc = dict(base_cc)
+        out["by_window"][key] = {
+            "status": "ok",
+            "n_days": nd,
+            "n_days_dropped_warmup": int(mask.sum()) - nd,
+            "warmup_bars_dropped": int(len(df) - int(tw.notna().all(axis=1).sum())),
+            "cond_mean_pct": means,
+            "full_window_on_same_days_pct": same,
+            "ruler_gap_pp": gap,
+            "vol_at_stress_pct": {
+                k: round(float(trailing_vol(df[k], w)[ok].mean()) * 100.0, 4)
+                for k in ORDER
+            },
+            "cond_corr": cc,
+            "verdict": stress_verdict(cc, pos),
+        }
+        gaps[int(w)] = gap
+    if len(gaps) == len(windows):
+        sign = {}
+        for k in ORDER:
+            vals = [gaps[int(w)][k] for w in windows]
+            if all(v < 0 for v in vals):
+                sign[k] = "negative_every_window"
+            elif all(v > 0 for v in vals):
+                sign[k] = "positive_every_window"
+            else:
+                sign[k] = "SIGN_FLIPS"
+        verdicts = {str(int(w)): out["by_window"][str(int(w))]["verdict"] for w in windows}
+        out["ruler_gap_sign"] = sign
+        out["verdicts"] = verdicts
+        out["verdict_stable"] = len(set(verdicts.values())) == 1
+        flipping = [k for k, v in sign.items() if v == "SIGN_FLIPS"]
+        if flipping:
+            out["reading"] = ("WINDOW_ARTIFACT：%s 的差在窗长之间翻了号 —— r2607 那条"
+                              "「坏日子加杠杆」的读数不跨窗长成立" % "/".join(flipping))
+        elif not out["verdict_stable"]:
+            out["reading"] = ("SAME_SIGN_DIFFERENT_VERDICT_ACROSS_WINDOWS：差的符号稳定但判词随窗长变")
+        else:
+            out["reading"] = "SAME_SIGN_EVERY_WINDOW：三档窗长下差号与判词都一致"
+    return out
 
 
 def _cond_corr(sub, a, b):
@@ -450,6 +537,10 @@ def build(write=True, quiet=False):
     dr_check = (round(float(np.mean([W.daily_vol(sdf[k]) for k in ORDER])) / vol_blend, 4)
                 if vol_blend > 0 else None)
     blend_stats = W.stats(blend)
+    stress = stress_block(df, sdf, tscaled=tscaled)
+    # r2608: is the "bad days get heavier leverage" reading a property of the ruler
+    # or of the 60-bar window?  Same stress days, every candidate window, printed.
+    stress["window_sensitivity"] = trailing_window_sensitivity(df)
 
     face = {
         "schema": SCHEMA,
@@ -492,7 +583,7 @@ def build(write=True, quiet=False):
         "bootstrap": bootstrap_pr(df),
         "rolling": rolling_pr(df),
         "by_year": by_year(df),
-        "stress": stress_block(df, sdf, tscaled=tscaled),
+        "stress": stress,
         "trailing_breadth": {
             "question": "does the breadth reading survive a ruler that sizes each bar "
                         "on vol(t-1) instead of the full-sample vol?",
@@ -529,6 +620,21 @@ def build(write=True, quiet=False):
             % (tr["by_book"]["cb"]["cond_mean_pct"], tr["by_book"]["carry"]["cond_mean_pct"],
                tr["reading"], tb["delta"], tb["participation_full_window"],
                tb["participation"])
+        )
+    wsz = stress.get("window_sensitivity") or {}
+    if wsz.get("by_window"):
+        g60 = wsz["by_window"]["60"]["ruler_gap_pp"]
+        ghi = wsz["by_window"][str(int(wsz["windows"][-1]))].get("ruler_gap_pp") or {}
+        trail_txt += (
+            "窗长换成 %s 三档：etf/cb 的差每档都为负（%+.3f~%+.3f / %+.3f~%+.3f），"
+            "carry 的差 %+.3f~%+.3f 翻号 -> %s。"
+            % ("/".join(str(int(w)) for w in wsz["windows"]),
+               min(wsz["by_window"][str(int(w))]["ruler_gap_pp"]["etf"] for w in wsz["windows"]),
+               max(wsz["by_window"][str(int(w))]["ruler_gap_pp"]["etf"] for w in wsz["windows"]),
+               min(wsz["by_window"][str(int(w))]["ruler_gap_pp"]["cb"] for w in wsz["windows"]),
+               max(wsz["by_window"][str(int(w))]["ruler_gap_pp"]["cb"] for w in wsz["windows"]),
+               g60["carry"], ghi.get("carry", g60["carry"]),
+               wsz.get("reading"))
         )
     face["sentence"] = (
         "三本书在日收益层面约等于 %.2f 个独立赌注（相关矩阵特征值参与率，"
@@ -673,6 +779,79 @@ def verify_face(face: dict, live: dict) -> dict:
             if tr.get("n_days_dropped_warmup") != int(nd or 0) - int(tn or 0):
                 failures.append("n_days_dropped_warmup %s != stress n_days - trailing n_days"
                                 % tr.get("n_days_dropped_warmup"))
+
+    # r2608: the window sensitivity table must be recomputable from its own numbers,
+    # and its 60-bar entry must agree with the primary trailing ruler above.  A table
+    # of three rulers nobody can re-derive is three rulers of nothing (r1850).
+    ws = stress.get("window_sensitivity") or {}
+    if ws:
+        wins = ws.get("windows")
+        bw = ws.get("by_window") or {}
+        if not isinstance(wins, list) or [int(w) for w in wins] != list(TRAIL_WINDOWS):
+            failures.append("window_sensitivity.windows %s != %s" % (wins, list(TRAIL_WINDOWS)))
+        elif set(bw) != {str(int(w)) for w in TRAIL_WINDOWS}:
+            failures.append("window_sensitivity.by_window keys %s != %s"
+                            % (sorted(bw), [str(int(w)) for w in TRAIL_WINDOWS]))
+        else:
+            nd_prev = None
+            for w in sorted(int(x) for x in wins):
+                row = bw[str(int(w))]
+                if row.get("status") != "ok":
+                    failures.append("window_sensitivity[%s] status %s"
+                                    % (w, row.get("status")))
+                    continue
+                if not isinstance(row.get("n_days"), int) or row["n_days"] > int(nd or 0):
+                    failures.append("window_sensitivity[%s].n_days %s must be an int "
+                                    "<= stress n_days %s" % (w, row.get("n_days"), nd))
+                if row.get("n_days_dropped_warmup") != int(nd or 0) - int(row["n_days"]):
+                    failures.append("window_sensitivity[%s] warm-up drop is not "
+                                    "stress n_days - trailing n_days" % w)
+                for k in ORDER:
+                    if abs(float(row["ruler_gap_pp"][k])
+                           - (float(row["cond_mean_pct"][k])
+                              - float(row["full_window_on_same_days_pct"][k]))) > 1e-3:
+                        failures.append("window_sensitivity[%s] ruler_gap_pp[%s] is not "
+                                        "trailing - full (same days)" % (w, k))
+                tpos = {k: row["cond_mean_pct"][k] > 0 for k in ("cb", "carry")}
+                if row.get("verdict") != stress_verdict(row["cond_corr"], tpos):
+                    failures.append("window_sensitivity[%s] verdict %s does not follow "
+                                    "from its own means" % (w, row.get("verdict")))
+                if nd_prev is not None and int(row["n_days"]) > nd_prev:
+                    failures.append("window_sensitivity n_days must be non-increasing "
+                                    "in the window (w=%s)" % w)
+                nd_prev = int(row["n_days"])
+            # the longest window is a subset of the shortest: 60-bar numbers must equal
+            # the primary trailing ruler or one of the two blocks is a lie.
+            if tr.get("status") == "ok" and "60" in bw and bw["60"].get("status") == "ok":
+                for k in ORDER:
+                    if abs(float(bw["60"]["cond_mean_pct"][k])
+                           - float(tr["by_book"][k]["cond_mean_pct"])) > 1e-3:
+                        failures.append("window_sensitivity[60].%s disagrees with the "
+                                        "primary trailing ruler" % k)
+                if bw["60"].get("verdict") != tr.get("verdict"):
+                    failures.append("window_sensitivity[60].verdict %s != trailing %s"
+                                    % (bw["60"].get("verdict"), tr.get("verdict")))
+            vs = ws.get("verdicts") or {}
+            if vs and set(vs) != {str(int(w)) for w in TRAIL_WINDOWS}:
+                failures.append("window_sensitivity.verdicts keys %s" % sorted(vs))
+            if vs and bool(ws.get("verdict_stable")) != (len(set(vs.values())) == 1):
+                failures.append("window_sensitivity.verdict_stable does not follow from "
+                                "its own verdicts")
+            sign = ws.get("ruler_gap_sign") or {}
+            if sign:
+                for k in ORDER:
+                    if sign[k] not in ("negative_every_window", "positive_every_window",
+                                       "SIGN_FLIPS"):
+                        failures.append("window_sensitivity.ruler_gap_sign[%s]=%s unknown"
+                                        % (k, sign[k]))
+                # The aggregate reading follows from the per-book signs: one flipping
+                # gap is enough to make the whole reading a window artifact, and a
+                # reading that says so without any flip is the opposite lie.
+                any_flip = any(v == "SIGN_FLIPS" for v in sign.values())
+                claimed = "WINDOW_ARTIFACT" in str(ws.get("reading"))
+                if any_flip != claimed:
+                    failures.append("window_sensitivity.reading claims WINDOW_ARTIFACT=%s "
+                                    "but a flip exists=%s" % (claimed, any_flip))
 
     tb = face.get("trailing_breadth") or {}
     tp = tb.get("participation")
@@ -871,6 +1050,40 @@ def render_md(face):
                       tb["warmup_bars_dropped"]))
         out.append("- 因果尺上的风险差说明了什么：压力日实际波动比全窗波动**高**多少，就是全窗缩放"
                    "在那些天**低配**了多少。压力日波动低于全窗的书，才是真正「平时就已经在承担」的那本。")
+    ws = s.get("window_sensitivity") or {}
+    if ws.get("by_window"):
+        out.append("")
+        out.append("### 5c. 窗长敏感性：60 根是不是挑出来的\n")
+        out.append("- 5b 的因果尺固定 %d bar。同一个问题换 %s 三档窗长重算（压力日仍是同一批 "
+                   "ETF 最差 %.0f%%，但每档窗长暖机期不同，可比天数也不同——「两把尺子的差」只在"
+                   "该档能读到的那些天里算）" %
+                   (TRAIL, "/".join(str(int(w)) for w in ws["windows"]), ws["q"] * 100))
+        out.append("")
+        out.append("| 窗长 | 可比压力日 | 暖机丢弃 | etf 差 | cb 差 | carry 差 | 判词 |")
+        out.append("|---|---|---|---|---|---|---|")
+        for w in ws["windows"]:
+            row = ws["by_window"][str(int(w))]
+            if row.get("status") != "ok":
+                out.append("| %d | — | — | %s | — | — | — |" % (int(w), row.get("status")))
+                continue
+            g = row["ruler_gap_pp"]
+            # All three gaps are in the same 8%-vol-scaled %/day domain -- carry's
+            # native unit (index points per lot) belongs to the vol columns of 5b,
+            # not here (r2606: a table that mixes units is a table that lies).
+            out.append("| %d | %d | %d | %+.3f pp | %+.3f pp | %+.3f pp | `%s` |" % (
+                int(w), row["n_days"], row.get("n_days_dropped_warmup", 0),
+                g["etf"], g["cb"], g["carry"], row["verdict"]))
+        out.append("")
+        zh = {"negative_every_window": "每档为负", "positive_every_window": "每档为正",
+              "SIGN_FLIPS": "翻号"}
+        sg = ws.get("ruler_gap_sign") or {}
+        out.append("- 判读：**%s**（差号：%s；三档判词一致：%s）"
+                   % (ws.get("reading"),
+                      "、".join("%s %s" % (k, zh.get(sg[k], sg[k])) for k in ORDER
+                               if k in sg),
+                      "是" if ws.get("verdict_stable") else "否"))
+        out.append("- 差为负＝因果尺在压力日比全窗尺**更重**。三条差在每一档窗长下同号，才说明"
+                   "「坏日子加杠杆」是风控口径的性质；只要有一档翻号，它就是 60 根窗的伪影。")
     out.append("")
     out.append("## 6. 公司级组合（块独立假设下）\n")
     out.append("- 书内：r2605 的 ETF 稳健网格 18 格 = 9 本，n_eff **%s**（读数取自其发布面）"
@@ -889,9 +1102,9 @@ def render_md(face):
     out.append("4. 三本书的序列末端日期由交集决定；某本书停更会整段缩短窗口（窗口两端已印在 §1）。")
     out.append("5. `x*y` 组合只在**块独立**假设下成立；三本书若有共同的宏观/流动性因子，真实公司级赌注数更少。")
     out.append("6. §4 的分散比与等风险参照读数用的是**全窗波动**（父面 `three_book_wallet` 的口径，本面沿用）：它不是可交易轨迹，真实实施要滚动估计波动并把缩放误差计进成本。")
-    out.append("7. §5b 的因果尺只把**风险预算**做成实时的（每 bar 按 t-1 波动定仓），没有把**换手成本、融资/利息、以及波动估计误差**计进读数；窗口固定 %d bar，暖机期直接丢弃（压力日可用天数已印在表头）。" % TRAIL)
+    out.append("7. §5b 的因果尺只把**风险预算**做成实时的（每 bar 按 t-1 波动定仓），没有把**换手成本、融资/利息、以及波动估计误差**计进读数；窗长敏感性见 §5c（60/120/250 三档），etf/cb 的差每档同号为负，carry 的差翻号——即 carry 那一格不是稳的。")
     out.append("8. 因果尺与全窗尺**不同答时不给平均**：`VERDICT_DEPENDS_ON_THE_RULER` 就是承认「这个结论需要选一把尺子才成立」，而不是把两把尺子平均成一个更舒服的数。")
-    out.append("7. 压力日的门是**全窗 5% 分位**（事后才知道哪些天最差）；§5 回答的是「条件在已实现的最差日上，另外两本做了什么」，不是可预知的事件日。")
+    out.append("9. 压力日的门是**全窗 5% 分位**（事后才知道哪些天最差）；§5 回答的是「条件在已实现的最差日上，另外两本做了什么」，不是可预知的事件日。")
     out.append("")
     out.append("## 8. 复现\n")
     out.append("```\npython scripts/three_book_breadth.py run\npython scripts/three_book_breadth.py check     # 同尺重推；自己 cutoff 动了喊 STALE\npython scripts/three_book_breadth.py selftest  # 离线负控（iid→3、同一条→1）\n```")
@@ -991,6 +1204,28 @@ def selftest():
         and st2["trailing_8pct"]["verdict_robust"]
         == (st2["trailing_8pct"]["verdict"] == st2["verdict"])
         and set(st2["trailing_8pct"]["by_book"]) == set(ORDER))
+
+    # 8f-8h window sensitivity: three rulers, each recomputable, and the shortest one
+    #      must reproduce the primary trailing block (or one of them is lying)
+    wsen = trailing_window_sensitivity(long_df, q=0.1, windows=(20, 40, 60))
+    okw = [wsen["by_window"][str(w)] for w in (20, 40, 60)
+           if wsen["by_window"][str(w)].get("status") == "ok"]
+    leg("window sensitivity prints a row per window",
+        len(okw) == 3 and wsen["windows"] == [20, 40, 60])
+    leg("window sensitivity gap == trailing - full (same days)",
+        all(abs(row["ruler_gap_pp"][k]
+                - (row["cond_mean_pct"][k] - row["full_window_on_same_days_pct"][k])) < 1e-3
+            for row in okw for k in ORDER))
+    leg("window sensitivity drops at least as many days as the window grows",
+        all(okw[i]["n_days"] >= okw[i + 1]["n_days"] for i in range(len(okw) - 1)))
+    leg("window sensitivity 60-bar row reproduces the primary trailing ruler",
+        (wsen["by_window"]["60"]["verdict"] == st2["trailing_8pct"]["verdict"]
+         and all(abs(wsen["by_window"]["60"]["cond_mean_pct"][k]
+                     - st2["trailing_8pct"]["by_book"][k]["cond_mean_pct"]) < 1e-6
+                 for k in ORDER)))
+    leg("window sensitivity verdict_stable follows its own verdicts",
+        bool(wsen["verdict_stable"])
+            == (len(set(wsen["verdicts"].values())) == 1))
 
     # 9 bootstrap determinism + ordering
     bb1 = bootstrap_pr(sd, block=2, reps=50, seed=11)

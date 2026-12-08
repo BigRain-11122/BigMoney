@@ -1,7 +1,7 @@
 {
  "schema": "three-book-breadth/v2",
  "face": "three_book_breadth",
- "generated": "2026-12-08T12:52:11+08:00",
+ "generated": "2026-12-08T13:39:52+08:00",
  "evidence_cutoff": "2026-12-07",
  "question": "do the three books add up to three independent bets?",
  "window": {
@@ -302,6 +302,126 @@
   "verdict_thresholds": {
    "corr_line": 0.3,
    "rules": "cond corr(etf,cb) or cond corr(etf,carry) > line -> CO_MOVE; else both scaled conditional means > 0 -> LEAN; one of two -> MIXED; neither -> NEUTRAL"
+  },
+  "window_sensitivity": {
+   "q": 0.05,
+   "windows": [
+    60,
+    120,
+    250
+   ],
+   "question": "is 'the worst days arrive after trailing vol has already cooled' a property of the ruler or of the window length?",
+   "units": "%/day at 8% vol, each bar sized by target/vol(t-1, win)",
+   "by_window": {
+    "60": {
+     "status": "ok",
+     "n_days": 77,
+     "n_days_dropped_warmup": 7,
+     "warmup_bars_dropped": 60,
+     "cond_mean_pct": {
+      "etf": -1.2366,
+      "cb": -0.099,
+      "carry": 0.2129
+     },
+     "full_window_on_same_days_pct": {
+      "etf": -1.1227,
+      "cb": -0.0756,
+      "carry": 0.2214
+     },
+     "ruler_gap_pp": {
+      "etf": -0.1139,
+      "cb": -0.0234,
+      "carry": -0.0085
+     },
+     "vol_at_stress_pct": {
+      "etf": 10.1606,
+      "cb": 11.0083,
+      "carry": 30652.0671
+     },
+     "cond_corr": {
+      "etf_cb": 0.2007,
+      "etf_carry": 0.2322,
+      "cb_carry": 0.263
+     },
+     "verdict": "HEDGES_MIXED_IN_STRESS"
+    },
+    "120": {
+     "status": "ok",
+     "n_days": 77,
+     "n_days_dropped_warmup": 7,
+     "warmup_bars_dropped": 120,
+     "cond_mean_pct": {
+      "etf": -1.1697,
+      "cb": -0.0879,
+      "carry": 0.2319
+     },
+     "full_window_on_same_days_pct": {
+      "etf": -1.1227,
+      "cb": -0.0756,
+      "carry": 0.2214
+     },
+     "ruler_gap_pp": {
+      "etf": -0.047,
+      "cb": -0.0123,
+      "carry": 0.0105
+     },
+     "vol_at_stress_pct": {
+      "etf": 10.2628,
+      "cb": 11.6146,
+      "carry": 31520.0773
+     },
+     "cond_corr": {
+      "etf_cb": 0.2007,
+      "etf_carry": 0.2322,
+      "cb_carry": 0.263
+     },
+     "verdict": "HEDGES_MIXED_IN_STRESS"
+    },
+    "250": {
+     "status": "ok",
+     "n_days": 71,
+     "n_days_dropped_warmup": 13,
+     "warmup_bars_dropped": 250,
+     "cond_mean_pct": {
+      "etf": -1.1867,
+      "cb": -0.0875,
+      "carry": 0.2541
+     },
+     "full_window_on_same_days_pct": {
+      "etf": -1.0954,
+      "cb": -0.0827,
+      "carry": 0.2135
+     },
+     "ruler_gap_pp": {
+      "etf": -0.0913,
+      "cb": -0.0048,
+      "carry": 0.0406
+     },
+     "vol_at_stress_pct": {
+      "etf": 9.7784,
+      "cb": 12.1464,
+      "carry": 32884.8505
+     },
+     "cond_corr": {
+      "etf_cb": 0.2007,
+      "etf_carry": 0.2322,
+      "cb_carry": 0.263
+     },
+     "verdict": "HEDGES_MIXED_IN_STRESS"
+    }
+   },
+   "ruler_gap_sign": {
+    "etf": "negative_every_window",
+    "cb": "negative_every_window",
+    "carry": "SIGN_FLIPS"
+   },
+   "verdicts": {
+    "60": "HEDGES_MIXED_IN_STRESS",
+    "120": "HEDGES_MIXED_IN_STRESS",
+    "250": "HEDGES_MIXED_IN_STRESS"
+   },
+   "verdict_stable": true,
+   "reading": "WINDOW_ARTIFACT：carry 的差在窗长之间翻了号 —— r2607 那条「坏日子加杠杆」的读数不跨窗长成立"
   }
  },
  "trailing_breadth": {
@@ -348,5 +468,5 @@
   },
   "ann_days": 244.0
  },
- "sentence": "三本书在日收益层面约等于 2.98 个独立赌注（相关矩阵特征值参与率，bootstrap 90% 带 2.92~2.99）；压力日（ETF 最差 5% 的 84 天）按 8% 风险口径：可转债 -0.10%/日、carry +0.19%/日（无条件 +0.02% / +0.05%）-> HEDGES_MIXED_IN_STRESS。换成 t-1 已知波动定仓（因果尺）后压力日读数：可转债 -0.10%/日、carry +0.21%/日 -> SAME_VERDICT_UNDER_BOTH_RULERS；书间 PR +0.009（全窗 2.976 -> 因果 2.985）。书内 n_eff 1.284（r2605 面读数）x 书间 2.98 = 公司级约 3.82 个独立赌注（块独立假设下）。"
+ "sentence": "三本书在日收益层面约等于 2.98 个独立赌注（相关矩阵特征值参与率，bootstrap 90% 带 2.92~2.99）；压力日（ETF 最差 5% 的 84 天）按 8% 风险口径：可转债 -0.10%/日、carry +0.19%/日（无条件 +0.02% / +0.05%）-> HEDGES_MIXED_IN_STRESS。换成 t-1 已知波动定仓（因果尺）后压力日读数：可转债 -0.10%/日、carry +0.21%/日 -> SAME_VERDICT_UNDER_BOTH_RULERS；书间 PR +0.009（全窗 2.976 -> 因果 2.985）。窗长换成 60/120/250 三档：etf/cb 的差每档都为负（-0.114~-0.047 / -0.023~-0.005），carry 的差 -0.009~+0.041 翻号 -> WINDOW_ARTIFACT：carry 的差在窗长之间翻了号 —— r2607 那条「坏日子加杠杆」的读数不跨窗长成立。书内 n_eff 1.284（r2605 面读数）x 书间 2.98 = 公司级约 3.82 个独立赌注（块独立假设下）。"
 }
