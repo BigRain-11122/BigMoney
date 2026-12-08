@@ -1,0 +1,267 @@
+{
+ "schema": "three-book-breadth/v1",
+ "face": "three_book_breadth",
+ "generated": "2026-12-08T12:30:43+08:00",
+ "evidence_cutoff": "2026-12-07",
+ "question": "do the three books add up to three independent bets?",
+ "window": {
+  "first": "2020-01-06",
+  "last": "2026-12-07",
+  "bars": 1677,
+  "months": 84,
+  "why": "intersection of the three books' own published series (same window as three_book_wallet)"
+ },
+ "inputs": {
+  "etf": {
+   "face": "results/etf_nobond_vt.json",
+   "arm": "nobond_vt08 vol_target=8% n_hold=5 rebal=20 cost=10bp entry_lag=1",
+   "execution": "decide at close t, own from the open of t+1",
+   "universe": 1548,
+   "flips_repaired": 169
+  },
+  "cb": {
+   "face": "results/cb_dual_low.json",
+   "arm": "n_hold=20 rebal=20 cost=10bp phase=0",
+   "execution": "signal at close t, filled at close t+1"
+  },
+  "carry": {
+   "face": "results/idx_fut_carry_search_rent.json",
+   "arm": "IC main contract, hedged excess (futures minus index), roll days zeroed",
+   "execution": "close-to-close; gross of cost on the hedge leg",
+   "units": "index points per lot per day (scale-free; every book is scaled to 8% vol before mixing)",
+   "roll_days_booked_zero": 3,
+   "gross_of_cost": true
+  }
+ },
+ "correlation": {
+  "order": [
+   "etf",
+   "cb",
+   "carry"
+  ],
+  "daily": {
+   "matrix": [
+    [
+     1.0,
+     0.087284,
+     -0.048019
+    ],
+    [
+     0.087284,
+     1.0,
+     -0.04907
+    ],
+    [
+     -0.048019,
+     -0.04907,
+     1.0
+    ]
+   ]
+  },
+  "monthly": {
+   "matrix": [
+    [
+     1.0,
+     0.120025,
+     -0.122959
+    ],
+    [
+     0.120025,
+     1.0,
+     -0.015092
+    ],
+    [
+     -0.122959,
+     -0.015092,
+     1.0
+    ]
+   ]
+  }
+ },
+ "eigen": {
+  "daily": {
+   "values": [
+    1.124992174,
+    0.962301345,
+    0.912706481
+   ],
+   "participation": 2.975537,
+   "first_share": 0.374997
+  },
+  "monthly": {
+   "values": [
+    1.179537563,
+    0.984912058,
+    0.83555038
+   ],
+   "participation": 2.941652,
+   "first_share": 0.393179
+  }
+ },
+ "diversification": {
+  "caliber": "each book scaled to 8% vol, equal risk weights (1/3 each)",
+  "blend_vol_pct": 4.6037,
+  "dr": 1.7377,
+  "dr_from_scaled_vols": 1.7377,
+  "vol_cut_pct": 42.454,
+  "equal_risk_blend_stats": {
+   "cagr": 0.082601,
+   "vol": 0.046037,
+   "sharpe": 1.747293,
+   "maxdd": -0.043982,
+   "worst_year": 0.012171,
+   "neg_years": 0
+  },
+  "note": "reference point only -- not a wallet; the wallet face owns sizing"
+ },
+ "bootstrap": {
+  "block": 20,
+  "reps": 2000,
+  "seed": 20261208,
+  "pr_p05": 2.9194,
+  "pr_p50": 2.9655,
+  "pr_p95": 2.9879
+ },
+ "rolling": {
+  "window": 60,
+  "samples": 1618,
+  "p05": 2.4026,
+  "p50": 2.8237,
+  "p95": 2.9826,
+  "share_pr_ge_2_5": 0.9172
+ },
+ "by_year": {
+  "2020": {
+   "bars": 241,
+   "pr": 2.89219,
+   "corr_etf_cb": 0.2353,
+   "corr_etf_carry": -0.0204,
+   "corr_cb_carry": 0.0124
+  },
+  "2021": {
+   "bars": 243,
+   "pr": 2.738972,
+   "corr_etf_cb": 0.1589,
+   "corr_etf_carry": -0.0793,
+   "corr_cb_carry": -0.3338
+  },
+  "2022": {
+   "bars": 242,
+   "pr": 2.938644,
+   "corr_etf_cb": 0.0053,
+   "corr_etf_carry": -0.0053,
+   "corr_cb_carry": 0.1768
+  },
+  "2023": {
+   "bars": 242,
+   "pr": 2.955746,
+   "corr_etf_cb": 0.0323,
+   "corr_etf_carry": -0.0195,
+   "corr_cb_carry": -0.145
+  },
+  "2024": {
+   "bars": 242,
+   "pr": 2.90596,
+   "corr_etf_cb": -0.0108,
+   "corr_etf_carry": -0.0636,
+   "corr_cb_carry": -0.2107
+  },
+  "2025": {
+   "bars": 243,
+   "pr": 2.954596,
+   "corr_etf_cb": 0.0379,
+   "corr_etf_carry": -0.067,
+   "corr_cb_carry": 0.1309
+  },
+  "2026": {
+   "bars": 224,
+   "pr": 2.882018,
+   "corr_etf_cb": -0.0221,
+   "corr_etf_carry": -0.0761,
+   "corr_cb_carry": 0.2348
+  }
+ },
+ "stress": {
+  "q": 0.05,
+  "rule": "ETF daily return <= its 5% quantile",
+  "n_days": 84,
+  "n_bars": 1677,
+  "threshold_ret": -0.009527,
+  "native_units": {
+   "etf": "bp/day (NAV fraction)",
+   "cb": "bp/day (NAV fraction)",
+   "carry": "index points per lot per day"
+  },
+  "native": {
+   "etf": {
+    "cond": -154.07,
+    "uncond": 4.27
+   },
+   "cb": {
+    "cond": -16.43,
+    "uncond": 3.01
+   },
+   "carry": {
+    "cond": 8.58,
+    "uncond": 2.11
+   }
+  },
+  "scaled_8pct": {
+   "units": "%/day at 8% vol (each book scaled to the same risk budget)",
+   "by_book": {
+    "etf": {
+     "cond_mean_pct": -1.1807,
+     "cond_median_pct": -1.0298,
+     "uncond_mean_pct": 0.0327
+    },
+    "cb": {
+     "cond_mean_pct": -0.1021,
+     "cond_median_pct": -0.0499,
+     "uncond_mean_pct": 0.0187
+    },
+    "carry": {
+     "cond_mean_pct": 0.1933,
+     "cond_median_pct": 0.1312,
+     "uncond_mean_pct": 0.0474
+    }
+   }
+  },
+  "cond_corr": {
+   "etf_cb": 0.2007,
+   "etf_carry": 0.2322,
+   "cb_carry": 0.263
+  },
+  "uncond_corr": {
+   "etf_cb": 0.0873,
+   "etf_carry": -0.048,
+   "cb_carry": -0.0491
+  },
+  "hedge_win_pct": {
+   "cb": 0.4048,
+   "carry": 0.6429
+  },
+  "verdict": "HEDGES_MIXED_IN_STRESS",
+  "verdict_thresholds": {
+   "corr_line": 0.3,
+   "rules": "cond corr(etf,cb) or cond corr(etf,carry) > line -> CO_MOVE; else both scaled conditional means > 0 -> LEAN; one of two -> MIXED; neither -> NEUTRAL"
+  }
+ },
+ "company_breadth": {
+  "within_book_n_eff": 1.284,
+  "source": "results/etf_robust_grid_books.json",
+  "source_cutoff": "2026-12-07",
+  "cross_book_bets": 2.9755,
+  "estimate": 3.8206,
+  "assumption": "block independence: the three books' stream sets are mutually uncorrelated at the daily level; PR composes multiplicatively only under that assumption"
+ },
+ "verdict": "THREE_BOOKS_NEARLY_THREE_BETS",
+ "provenance": {
+  "script": "scripts/three_book_breadth.py",
+  "parents": {
+   "three_book_wallet": "results/three_book_wallet.json (loaders reused)",
+   "etf_robust_grid_books": "results/etf_robust_grid_books.json (n_eff)"
+  },
+  "ann_days": 244.0
+ },
+ "sentence": "三本书在日收益层面约等于 2.98 个独立赌注（相关矩阵特征值参与率，bootstrap 90% 带 2.92~2.99）；压力日（ETF 最差 5% 的 84 天）按 8% 风险口径：可转债 -0.10%/日、carry +0.19%/日（无条件 +0.02% / +0.05%）-> HEDGES_MIXED_IN_STRESS。书内 n_eff 1.284（r2605 面读数）x 书间 2.98 = 公司级约 3.82 个独立赌注（块独立假设下）。"
+}
