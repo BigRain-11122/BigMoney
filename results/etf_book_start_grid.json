@@ -1,7 +1,7 @@
 {
  "artifact": "etf_book_start_grid",
  "face": "etf_book_start_grid",
- "asof": "2026-12-08T18:24:58+08:00",
+ "asof": "2026-12-08T21:28:46+08:00",
  "evidence_cutoff": "2026-12-08",
  "question": "the five-point phase face found 4 ADMIT / 1 DENY and said it could not tell a book property from a calendar property; price every start of one rebalance block instead of five weekly samples",
  "book": "nobond_vt08_adopted",
@@ -678,8 +678,8 @@
  },
  "cross_face_vs_phase_admission": {
   "phase_face": {
-   "asof": "2026-12-07T18:51:07+08:00",
-   "evidence_cutoff": "2026-12-07",
+   "asof": "2026-12-08T18:25:39+08:00",
+   "evidence_cutoff": "2026-12-08",
    "state": "REFUSED_AT_SOME_PHASE",
    "phases": 5
   },
@@ -688,90 +688,44 @@
     "phase_start": "2020-01-01",
     "first_bar": "2020-01-03",
     "verdict": "ADMIT",
-    "delta_oos_sharpe": 0.0086,
-    "delta_cagr_pp": 0.05,
-    "reproduces": false
+    "delta_oos_sharpe": 0.0,
+    "delta_cagr_pp": 0.0,
+    "reproduces": true
    },
    {
     "phase_start": "2020-01-08",
     "first_bar": "2020-01-09",
     "verdict": "ADMIT",
-    "delta_oos_sharpe": 0.0341,
-    "delta_cagr_pp": 0.18,
-    "reproduces": false
+    "delta_oos_sharpe": 0.0,
+    "delta_cagr_pp": 0.0,
+    "reproduces": true
    },
    {
     "phase_start": "2020-01-15",
     "first_bar": "2020-01-16",
     "verdict": "ADMIT",
-    "delta_oos_sharpe": 0.0359,
-    "delta_cagr_pp": 0.2,
-    "reproduces": false
+    "delta_oos_sharpe": 0.0,
+    "delta_cagr_pp": 0.0,
+    "reproduces": true
    },
    {
     "phase_start": "2020-01-22",
     "first_bar": "2020-01-23",
     "verdict": "DENY",
-    "delta_oos_sharpe": 0.011,
-    "delta_cagr_pp": 0.05,
-    "reproduces": false
+    "delta_oos_sharpe": 0.0,
+    "delta_cagr_pp": 0.0,
+    "reproduces": true
    },
    {
     "phase_start": "2020-01-29",
     "first_bar": "2020-02-04",
     "verdict": "ADMIT",
-    "delta_oos_sharpe": -0.0005,
+    "delta_oos_sharpe": 0.0,
     "delta_cagr_pp": 0.0,
-    "reproduces": false
+    "reproduces": true
    }
   ],
-  "disagreements": [
-   {
-    "phase_start": "2020-01-01",
-    "first_bar": "2020-01-03",
-    "why": "priced differently here",
-    "mine": "ADMIT",
-    "theirs": "ADMIT",
-    "delta_oos_sharpe": 0.0086,
-    "delta_cagr_pp": 0.05
-   },
-   {
-    "phase_start": "2020-01-08",
-    "first_bar": "2020-01-09",
-    "why": "priced differently here",
-    "mine": "ADMIT",
-    "theirs": "ADMIT",
-    "delta_oos_sharpe": 0.0341,
-    "delta_cagr_pp": 0.18
-   },
-   {
-    "phase_start": "2020-01-15",
-    "first_bar": "2020-01-16",
-    "why": "priced differently here",
-    "mine": "ADMIT",
-    "theirs": "ADMIT",
-    "delta_oos_sharpe": 0.0359,
-    "delta_cagr_pp": 0.2
-   },
-   {
-    "phase_start": "2020-01-22",
-    "first_bar": "2020-01-23",
-    "why": "priced differently here",
-    "mine": "DENY",
-    "theirs": "DENY",
-    "delta_oos_sharpe": 0.011,
-    "delta_cagr_pp": 0.05
-   },
-   {
-    "phase_start": "2020-01-29",
-    "first_bar": "2020-02-04",
-    "why": "priced differently here",
-    "mine": "ADMIT",
-    "theirs": "ADMIT",
-    "delta_oos_sharpe": -0.0005,
-    "delta_cagr_pp": 0.0
-   }
-  ]
+  "disagreements": []
  },
  "gate_face": {
   "asof": "2026-12-08T16:54:47+0800",
@@ -785,5 +739,5 @@
   "the verdicts and the aggregate are etf_book_phase_admission's own functions; this face adds no threshold",
   "no broker fills are involved: every number is arithmetic on a published panel"
  ],
- "elapsed_sec": 54.5
+ "elapsed_sec": 55.1
 }

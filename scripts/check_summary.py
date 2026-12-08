@@ -12,20 +12,35 @@ greps already match on that shape.
 """
 
 MAX_NAMES = 3
+MAX_WIDTH = 80
 
 
-def summary_line(fails, total, tag="check", limit=MAX_NAMES, word="OK"):
+def summary_line(fails, total, tag="check", limit=MAX_NAMES, word="OK",
+                 width=MAX_WIDTH):
     """`[check] 6/8 OK` when clean; `[check] 6/8 OK | FAILED: a; b` otherwise.
 
-    `fails` are short names (no values, no prose): the line has to fit in the
-    harness's 80-char tail window before anything is clipped.
+    `fails` are short names (no values, no prose).  The 80-char window is enforced
+    HERE, not left to callers: r2621 caught `etf_book_cut_order_gap`'s red at 81
+    chars (three names plus `(+1 more)`), one over the clip -- so the harness would
+    have thrown the whole reason list away again.  Names are dropped from the tail
+    until the line fits; the dropped ones are counted in the `(+N more)` suffix.
     """
     head = "[%s] %d/%d %s" % (tag, total - len(fails), total, word)
     if not fails:
         return head
+
+    def render(shown):
+        if not shown:
+            return head + " | FAILED: (+%d)" % len(fails)
+        extra = "" if len(fails) <= len(shown) else " (+%d more)" % (len(fails) - len(shown))
+        return head + " | FAILED: " + "; ".join(shown) + extra
+
     shown = list(fails[:limit])
-    extra = "" if len(fails) <= limit else " (+%d more)" % (len(fails) - limit)
-    return head + " | FAILED: " + "; ".join(shown) + extra
+    line = render(shown)
+    while len(line) > width and shown:
+        shown = shown[:-1]
+        line = render(shown)
+    return line
 
 
 def selftest():
@@ -43,6 +58,16 @@ def selftest():
     leg(len(two) <= 80, "two fails overflow the 80-char tail window: %d" % len(two))
     many = summary_line(["a", "b", "c", "d", "e"], 8)
     leg(many.endswith("(+2 more)"), "cap: %r" % many)
+    # r2621: the window is the helper's promise, not the caller's. A red whose names
+    # are long enough to overflow must still fit, and must still name the first fail.
+    long_red = summary_line(["field verdict", "field cut_cny", "upstream receipt",
+                             "sizing provenance"], 9)
+    leg(len(long_red) <= MAX_WIDTH, "long red is %d chars: %r" % (len(long_red), long_red))
+    leg("field verdict" in long_red and "cut_cny" in long_red, "long red lost its names: %r" % long_red)
+    leg(long_red.endswith("more)"), "long red lost the drop count: %r" % long_red)
+    huge = summary_line(["x" * 60] * 3, 9)
+    leg(len(huge) <= MAX_WIDTH, "huge names overflow: %d" % len(huge))
+    leg("(+3)" in huge, "huge names lost the count: %r" % huge)
     leg(summary_line(["x"], 6, tag="selftest").startswith("[selftest] 5/6 OK"),
         "tag not honoured")
     for f in fails:

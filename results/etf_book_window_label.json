@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T02:43:42+0800",
+ "generated": "2026-12-08T21:34:36+0800",
  "script": "scripts/etf_book_window_label.py",
  "criteria": {
   "tol_pp_per_year": 0.25,
@@ -15,18 +15,18 @@
  },
  "rows": {
   "printed_under_full_header": {
-   "cagr_pp": 11.94,
-   "sharpe": 1.628,
+   "cagr_pp": 12.07,
+   "sharpe": 1.646,
    "maxdd_pp": -5.67,
-   "bars": 709,
-   "artifact": "results/etf_book_order/TICKET-2026-12-07.json",
+   "bars": 710,
+   "artifact": "results/etf_book_order/TICKET-2026-12-08.json",
    "source": "the ticket's own backtest, as the page prints it today"
   },
   "same_book_full_window": {
-   "cagr_pp": 7.53,
-   "sharpe": 1.315,
+   "cagr_pp": 7.59,
+   "sharpe": 1.325,
    "maxdd_pp": -5.67,
-   "bars": 1551,
+   "bars": 1552,
    "source": "results/etf_book_band_ruler.json :: held/causal/ticket.full"
   },
   "same_book_2020_2023": {
@@ -39,8 +39,8 @@
  },
  "identity": {
   "the full-window cell's own window reproduces the ticket": {
-   "measured_pp": 11.94,
-   "published_pp": 11.94,
+   "measured_pp": 12.07,
+   "published_pp": 12.07,
    "delta_pp": 0.0,
    "pass": true
   }
@@ -48,12 +48,12 @@
  "inputs": {
   "band_ruler_status": "ok",
   "band_ruler_artifact": "results/etf_book_band_ruler.json",
-  "ticket_artifact": "results/etf_book_order/TICKET-2026-12-07.json",
-  "evidence_cutoff": "2026-12-07"
+  "ticket_artifact": "results/etf_book_order/TICKET-2026-12-08.json",
+  "evidence_cutoff": "2026-12-08"
  },
  "panel": {
-  "digest": "d271aab67d1e8200",
-  "last_bar": "2026-12-07"
+  "digest": "432dfe8c4783e23d",
+  "last_bar": "2026-12-08"
  },
  "segments": {
   "middle_bars": 842,
@@ -62,22 +62,22 @@
  },
  "verdict": {
   "state": "ROW_LABELED_BY_WINDOW",
-  "gap_pp": 4.41,
-  "why": "the value under the 全窗 header is the 2.93-year window; the same book over the full window reads 7.53%, i.e. +4.41 pp/yr and the header is not what the cell holds"
+  "gap_pp": 4.48,
+  "why": "the value under the 全窗 header is the 2.93-year window; the same book over the full window reads 7.59%, i.e. +4.48 pp/yr and the header is not what the cell holds"
  },
  "table_row": {
   "full": {
-   "cagr_pct": 7.53,
-   "sharpe": 1.315,
+   "cagr_pct": 7.59,
+   "sharpe": 1.325,
    "maxdd_pct": -5.67
   },
   "oos": {
-   "cagr_pct": 11.94,
-   "sharpe": 1.628,
+   "cagr_pct": 12.07,
+   "sharpe": 1.646,
    "maxdd_pct": -5.67
   },
-  "full_window_bars": 1551,
-  "short_window_bars": 709,
+  "full_window_bars": 1552,
+  "short_window_bars": 710,
   "is": {
    "cagr_pct": 3.9,
    "sharpe": 0.951,
