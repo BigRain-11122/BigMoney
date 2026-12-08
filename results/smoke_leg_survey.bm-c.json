@@ -1,0 +1,112 @@
+{
+ "schema": "smoke-leg-survey/v1",
+ "generated": "2026-12-08T23:04:40+0800",
+ "bucket": "HOIST_NOW",
+ "n": 14,
+ "counts": {
+  "FAIL": 5,
+  "PASS": 6,
+  "CHAINED": 3
+ },
+ "rows": [
+  {
+   "leg": "product: the book envelope says whose book it describes",
+   "ok": false,
+   "state": "FAIL",
+   "detail": "series 2026-12-07 vs book 2026-12-08 | same_object 0.0946 vs 0.0952",
+   "elapsed_s": 0.0
+  },
+  {
+   "leg": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "ok": false,
+   "state": "FAIL",
+   "detail": "the last completed session is not the one the calendar allows",
+   "elapsed_s": 0.02
+  },
+  {
+   "leg": "product: the order sheet prints the floor's per-name cut, not only its total",
+   "ok": true,
+   "state": "PASS",
+   "detail": "sheet does not print the per-name rows the k-gap face publishes",
+   "elapsed_s": 0.0
+  },
+  {
+   "leg": "product: the two adjudications on the sheet read the same panel",
+   "ok": true,
+   "state": "PASS",
+   "detail": "phase=2026-12-08 gate=2026-12-08 named_on_sheet=True",
+   "elapsed_s": 0.0
+  },
+  {
+   "leg": "product: the executable ticket decomposes its own headline",
+   "ok": true,
+   "state": "PASS",
+   "detail": "headline 12.07% = 1.03pp cash (8.5%) | zero-cash 11.04%",
+   "elapsed_s": 0.01
+  },
+  {
+   "leg": "product: three faces of one book price one panel, and the digest can move",
+   "ok": true,
+   "state": "PASS",
+   "detail": "ticket/card/ledger agree: 432dfe8c4783e23d",
+   "elapsed_s": 0.64
+  },
+  {
+   "leg": "product: the sleeve-gate answer survives a moved decision grid",
+   "ok": true,
+   "state": "CHAINED",
+   "detail": "drags suite-local '_page_elsewhere_note' out of main(); not re-askable in isolation",
+   "elapsed_s": 48.55
+  },
+  {
+   "leg": "product: the CEO page's sections each name the bar they were priced on",
+   "ok": true,
+   "state": "CHAINED",
+   "detail": "drags suite-local '_ceo_page_view' out of main(); not re-askable in isolation",
+   "elapsed_s": 0.48
+  },
+  {
+   "leg": "product: the window grid's floor is the engine's, measured not assumed",
+   "ok": false,
+   "state": "FAIL",
+   "detail": "the verdict/position do not recompute from the published rows",
+   "elapsed_s": 0.02
+  },
+  {
+   "leg": "product: the sheet prints what the price did after a reading like today's",
+   "ok": true,
+   "state": "CHAINED",
+   "detail": "drags suite-local '_tk99' out of main(); not re-askable in isolation",
+   "elapsed_s": 0.03
+  },
+  {
+   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "ok": false,
+   "state": "FAIL",
+   "detail": "an identity arm failed: {'ticket 2024+ (page prints 11.94%) reproduced on its own ruler': 0.13, 'card full window (page prints 9.52%) reproduced on its own ruler': 0.0, 'card 2024+ (page prints 17.32%) reproduced on its ",
+   "elapsed_s": 0.49
+  },
+  {
+   "leg": "product: the row the operator reads has a full-window number in its full window column",
+   "ok": true,
+   "state": "PASS",
+   "detail": "verdict ROW_LABELED_BY_WINDOW, full 7.59% / 2024+ 12.07% (gap +4.48 pp/yr)",
+   "elapsed_s": 0.28
+  },
+  {
+   "leg": "product: the CEO page prices the whole book in one line",
+   "ok": true,
+   "state": "PASS",
+   "detail": "equity 5957389 / initial 6000000 / positions 1956916 / day 6902.28",
+   "elapsed_s": 0.0
+  },
+  {
+   "leg": "product: the battle report carries the book it is about",
+   "ok": false,
+   "state": "FAIL",
+   "detail": "the book section omits the priced bar",
+   "elapsed_s": 0.8
+  }
+ ],
+ "verdict": "SOME_NOT_RE_ASKABLE"
+}
