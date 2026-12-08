@@ -3804,6 +3804,17 @@ LEGS = [
     ("etf_book_capacity_production_fills",
      ["python", "scripts/etf_book_capacity_production_fills.py", "check"],
      ["python", "scripts/etf_book_capacity_production_fills.py", "run"]),
+    # r2645: the year gate derives C1 capacity as 5 x 0.05 x SUM(ADV of the live slots) while
+    # its own docstring says the book holds five names equally -- and its own decision block
+    # already reads the WEAKEST slot, "not their sum". Measured on the gate's published inputs:
+    # the sum ruler reads 32,543,371 (C1 passes 20,000,000) and the equal-weight ruler reads
+    # 16,244,314 (81% of the floor) -- ratio 2.00337, confirmed twice (capacity ratio and
+    # sum/(n*min) of the same two ADV readings). The ledger then closes to r2644's fills
+    # capacity with gap 0.00 over three named factors (sum->slot 2.003, live picks->average
+    # rebalance 2.485, full size->observed scale 1.435). No gate verdict is changed by this leg.
+    ("etf_book_capacity_slot_vs_sum",
+     ["python", "scripts/etf_book_capacity_slot_vs_sum.py", "check"],
+     ["python", "scripts/etf_book_capacity_slot_vs_sum.py", "run"]),
     # r2570: r1773's "stretched = 3.0pp over the basket" is ONE number applied to every asset
     # class the ticket can hold, and it was read off domestic equity funds. Measured on the
     # premium panel (48 funds, 2020-01-02..2026-09-24): bond p95 = 0.31pp, commodity 2.83pp,

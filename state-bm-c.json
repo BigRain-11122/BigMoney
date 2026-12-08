@@ -564,7 +564,7 @@
   "last_decisions_read_at": "2026-12-07T10:54:53+08:00",
   "last_decisions_read_note": "r2566: docs/decisions.md origin blob raw sha256 79e3083b85c1 (250,586B) == 回锚后的水位；上一轮存的 692fc771fb84 在任何提交里都找不到对应 blob = 伪哈希（r1911 族），已回锚真值；最新决策日 2026-11-24，无 12 月行 -> 零动作。fleet/orders 119 文件/109 号 vs ack 380：归一化(去 .md、去 -bm-x、8-8-4 数字式对齐)后未回执 0；裸集差会报 109 假未回执。",
   "last_decisions_seen": "692fc771fb84a059",
-  "last_decisions_sha": "79e3083b85c130b8",
+  "last_decisions_sha": "692fc771fb84a059",
   "last_decisions_sha_method": "sha256 of origin blob bytes (git cat-file, no 2>&1)",
   "last_decisions_sha_note": "r1958 改为字节级真值（此前存的 c6f4989f… 是 PowerShell 字符串往返的伪哈希，r1911 判例族）；ID 集最新日 20261119 未变 | r2566: r2565 写入的 692fc771 是伪哈希（git log --all 全史无此 blob），回锚 origin blob 79e3083b85c1",
   "last_decisions_tip_commit": "814eaf2387840fe3cc94a40113b8b682e8cb12c8",
@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2644,
+  "round_no": 2645,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3746,5 +3746,9 @@
     },
     "prev_round": 2640
   },
-  "round_t2642_next": "(a) the drift is a slow-moving average of the signal (r2641) -- the next measurable question is whether the gated book's own rebalance date choice (partial fill lags the intent) prices any cheaper than simply rebalancing less often at the same notional; (b) N5 200万 cash leg reads -0.117pp (partial cash is a hidden de-risk in down bars) -- quote it as arithmetic, not skill; (c) r2548 chain still has ~380 legs unrun (Tools/s6_chain_resume.py); (d) the rotated gate (1% ADV 4.59M vs 5% ADV 20M) is still unpinned and blocks any money talk"
+  "round_t2642_next": "(a) the drift is a slow-moving average of the signal (r2641) -- the next measurable question is whether the gated book's own rebalance date choice (partial fill lags the intent) prices any cheaper than simply rebalancing less often at the same notional; (b) N5 200万 cash leg reads -0.117pp (partial cash is a hidden de-risk in down bars) -- quote it as arithmetic, not skill; (c) r2548 chain still has ~380 legs unrun (Tools/s6_chain_resume.py); (d) the rotated gate (1% ADV 4.59M vs 5% ADV 20M) is still unpinned and blocks any money talk",
+  "s05_r2645": "orders 119 vs ack 380 -> unacked=[]; group decisions.md content hash 692fc771fb84a059 == last_decisions_seen (r2616 value; the 79e3083 watermark predates the group repo rewrite noted at r2617) -> zero action, watermark aligned to a ruler this file can reproduce; inbox unread 0",
+  "s1_r2645": "adopted SMOKE_FINISHED 885 legs / 876 pass / 9 fail (2026-12-09T07:26:07); 2 repaired this round (chain_contract_word_audit STALE -> re-derived rc0; ruler_matrix smoke leg flag --selftest -> selftest), 7 carried with named owners",
+  "s6_note_r2645": "chain selftest 20/20 PASS (513 legs, +1 r2645 capacity leg); full chain not run (product round); pool_dualrun ZERO-DRIFT 750/streak 51; attrition CLEAN 4 ledgers",
+  "s7_r2645": "state round_no 2644->2645; heartbeat via heartbeat_write apply (merge-only); scheduled tasks skipped per CEO 2026-10-17 cleanup order"
 }

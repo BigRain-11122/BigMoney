@@ -8406,7 +8406,7 @@ def main() -> int:
             # must not move it), the missing-ADV counter, the three-way verdict, the capacity
             # table keys and the tail x smoothing identity.
             ("product: etf_book_capacity_ruler_matrix (two rulers, unit trap, verdicts)",
-             "scripts/etf_book_capacity_ruler_matrix.py", ["--selftest"]),
+             "scripts/etf_book_capacity_ruler_matrix.py", ["selftest"]),
             ("product: etf_book_capacity_ruler_matrix (verdict and reproduction re-derive)",
              "scripts/etf_book_capacity_ruler_matrix.py", ["check"]),
             # r2644: the production book's own fills (scale/n_hold off the engine diag).
@@ -8418,6 +8418,16 @@ def main() -> int:
              "scripts/etf_book_capacity_production_fills.py", ["selftest"]),
             ("product: etf_book_capacity_production_fills (verdict and reproduction re-derive)",
              "scripts/etf_book_capacity_production_fills.py", ["check"]),
+            # r2645: the gate's C1 adds five 5% slices while its own premise is equal weight;
+            # its own decision block already reads the weakest slot "not their sum". Selftest
+            # pins the equal-ADV special case (ratio 1), the sum/(n*min) identity, the three
+            # ledger factors closing, NO_RECEIPT for a missing receipt and the lens-spread
+            # disclosure; check refuses a face that disagrees with its receipts (STALE if the
+            # receipts moved under it).
+            ("product: etf_book_capacity_slot_vs_sum (sum vs equal-weight slot ruler)",
+             "scripts/etf_book_capacity_slot_vs_sum.py", ["selftest"]),
+            ("product: etf_book_capacity_slot_vs_sum (verdict and ledger re-derive)",
+             "scripts/etf_book_capacity_slot_vs_sum.py", ["check"]),
             # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
             # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
             # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of

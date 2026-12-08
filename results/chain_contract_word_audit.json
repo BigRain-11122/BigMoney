@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-07T17:54:57+0800",
+ "generated": "2026-12-09T07:28:00+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "c157b9bcb81fec5aa7f39971197f9df423081131b2dcff5d413d722413b17e05",
- "n_legs": 510,
- "n_writer_legs": 251,
- "n_candidates": 21,
- "n_probed": 21,
+ "chain_sha256": "c247e83423c550ca9e936eebc9d465b15af164788486f41c781fbac2aea4ec78",
+ "n_legs": 513,
+ "n_writer_legs": 254,
+ "n_candidates": 23,
+ "n_probed": 23,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 14.2,
+ "elapsed_sec": 13.1,
  "rows": [
   {
    "leg": "etf_book_seat_mde",
@@ -100,7 +100,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "规则要 **0.456630**、额度只给 **0.431646**（差 2.50pp）：这张单因此少买 **40 手 + 42 手 + 26 手 + 46 手 + 30 手**，按各自的价折成 **25,129.80 元**。 想先补回**一手**，最便宜的是 **513690**：513690 的额度上调 **0.0018pp** 就够买它那一手，其余每名各要 0.0067~0.0300pp。"
+   "first_line": "规则要 **0.456630**、额度只给 **0.431646**（差 2.50pp）：这张单因此少买 **40 手 + 41 手 + 26 手 + 45 手 + 29 手**，按各自的价折成 **24,995.70 元**。 想先补回**一手**，最便宜的是 **159655**：159655 的额度上调 **0.0002pp** 就够买它那一手，其余每名各要 0.0154~0.0628pp。"
   },
   {
    "leg": "sibling_entry",
@@ -116,7 +116,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,074"
+   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,162"
   },
   {
    "leg": "toll_scope",
@@ -375,6 +375,38 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "{\"ok\": true, \"problems\": [], \"verdict\": \"PARTIAL_KEEPS_MORE_THAN_DEFER\"}"
+  },
+  {
+   "leg": "etf_book_capacity_ruler_matrix",
+   "script": "scripts/etf_book_capacity_ruler_matrix.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_ruler_matrix.py",
+    "check"
+   ],
+   "script_sha256": "d34f2921c7148c5d3bb3433f4a986001774ac3f9ca60dfcceefa610d4e330453",
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "selftest 14/14 PASS"
+  },
+  {
+   "leg": "etf_book_capacity_production_fills",
+   "script": "scripts/etf_book_capacity_production_fills.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_production_fills.py",
+    "check"
+   ],
+   "script_sha256": "e89e9562d2f3514933be8c7157577c91f0d6cd4aafd516cbda0717dca250d735",
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "selftest 12/12 PASS"
   }
  ]
 }
