@@ -1,0 +1,39 @@
+{
+ "id": "fut_trend_volfilter",
+ "type": "filter_ab",
+ "question": "十个期货品种上的 50/200 均线趋势，在波动爬升时关掉仓位（组合风险代理进入近 250 日 80 分位以上即平仓），能不能在同样的风险下留下更多钱？",
+ "rule": "ma_cross",
+ "params": {
+  "fast": 50,
+  "slow": 200
+ },
+ "products": [
+  "IC",
+  "IF",
+  "IH",
+  "IM",
+  "T",
+  "TF",
+  "TS",
+  "AU",
+  "RB",
+  "SC"
+ ],
+ "filter": {
+  "kind": "vol_regime",
+  "lookback": 250,
+  "quantile": 0.8
+ },
+ "cost_bp_side": 3.0,
+ "target_vol": 0.1,
+ "split": "2024-01-01",
+ "crit": {
+  "min_dd_cut_frac": 0.2,
+  "min_same_risk_gain_pp": 1.0,
+  "min_live_frac": 0.5
+ },
+ "target_edge_pp": 5.0,
+ "exit_axis": "strategy_owned (signal flip; the filter only forces flat, it never sets a stop)",
+ "decides": "趋势袖套该不该带一条波动闸：若同风险差 >= 1pp 且回撤至少削 20%，则把闸装进仓位阶梯（同风险下可以做得更大）；若只削风险不增钱，则闸降级为风控备注，不占仓位预算",
+ "raised_by": "W1_supply 红块（no open question left）·r2637 bm-c"
+}

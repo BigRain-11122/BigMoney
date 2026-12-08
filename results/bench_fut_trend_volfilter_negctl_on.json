@@ -1,0 +1,346 @@
+{
+ "cell": "fut_trend_volfilter_negctl_on",
+ "generated": "2026-12-09T04:36:01+08:00",
+ "evidence_cutoff": "2026-12-07",
+ "question": "十个期货品种上的 50/200 均线趋势，在波动爬升时关掉仓位（组合风险代理进入近 250 日 80 分位以上即平仓），能不能在同样的风险下留下更多钱？",
+ "config": {
+  "id": "fut_trend_volfilter_negctl_on",
+  "type": "filter_ab",
+  "question": "十个期货品种上的 50/200 均线趋势，在波动爬升时关掉仓位（组合风险代理进入近 250 日 80 分位以上即平仓），能不能在同样的风险下留下更多钱？",
+  "rule": "ma_cross",
+  "params": {
+   "fast": 50,
+   "slow": 200
+  },
+  "products": [
+   "IC",
+   "IF",
+   "IH",
+   "IM",
+   "T",
+   "TF",
+   "TS",
+   "AU",
+   "RB",
+   "SC"
+  ],
+  "filter": {
+   "kind": "vol_rise",
+   "rise_lookback": 20,
+   "ratio": 1000000000.0
+  },
+  "cost_bp_side": 3.0,
+  "target_vol": 0.1,
+  "split": "2024-01-01",
+  "crit": {
+   "min_dd_cut_frac": 0.2,
+   "min_same_risk_gain_pp": 1.0,
+   "min_live_frac": 0.5
+  },
+  "target_edge_pp": 5.0,
+  "exit_axis": "strategy_owned (signal flip; the filter only forces flat, it never sets a stop)",
+  "decides": "趋势袖套该不该带一条波动闸：若同风险差 >= 1pp 且回撤至少削 20%，则把闸装进仓位阶梯（同风险下可以做得更大）；若只削风险不增钱，则闸降级为风控备注，不占仓位预算",
+  "raised_by": "W1_supply 红块（no open question left）·r2637 bm-c"
+ },
+ "coverage": {
+  "bars": 4607,
+  "start": "2008-01-09",
+  "end": "2026-12-07",
+  "products": [
+   "AU",
+   "IC",
+   "IF",
+   "IH",
+   "IM",
+   "RB",
+   "SC",
+   "T",
+   "TF",
+   "TS"
+  ]
+ },
+ "arms": [
+  {
+   "tags": {
+    "variant": "A_unfiltered"
+   },
+   "common_window": {
+    "n": 4607,
+    "ann_pct": 9.05,
+    "vol_pct": 12.52,
+    "sharpe": 0.754,
+    "mdd_pct": -26.21,
+    "t_stat": 3.28,
+    "years": {
+     "2008": -5.19,
+     "2009": 14.73,
+     "2010": 12.63,
+     "2011": 16.65,
+     "2012": -4.27,
+     "2013": -1.91,
+     "2014": 7.08,
+     "2015": 23.8,
+     "2016": -18.44,
+     "2017": 7.18,
+     "2018": 17.22,
+     "2019": 10.56,
+     "2020": 44.38,
+     "2021": 14.77,
+     "2022": -6.43,
+     "2023": -0.42,
+     "2024": 20.44,
+     "2025": 30.07,
+     "2026": 5.25
+    },
+    "best_year": 2020,
+    "drop_best_year_ann_pct": 14.27
+   },
+   "oos_2024_after": {
+    "n": 709,
+    "ann_pct": 18.78,
+    "vol_pct": 14.51,
+    "sharpe": 1.259,
+    "mdd_pct": -15.37,
+    "t_stat": 2.15,
+    "years": {
+     "2024": 20.44,
+     "2025": 30.07,
+     "2026": 5.25
+    },
+    "best_year": 2025,
+    "drop_best_year_ann_pct": 14.01
+   },
+   "first_half_ann_pct": 4.01,
+   "second_half_ann_pct": 14.32,
+   "turnover_per_year": 11.15,
+   "cost_drag_ann_pct": 0.33,
+   "avg_live": 4.7,
+   "mde_pp": 5.65,
+   "powered_for_target": false,
+   "size_normalized": {
+    "k": 0.798722,
+    "ann_at_target_pct": 7.3544,
+    "realized_vol_pct": 12.52,
+    "declared_vol_pct": 10.0,
+    "off_target": true,
+    "h1_line_pct": 4.0,
+    "H1_normalized_ge": true,
+    "H1_flips_under_normalisation": false
+   },
+   "control": {
+    "real_ann_pct": 9.45,
+    "null_mean_ann_pct": 0.27,
+    "null_p95_ann_pct": 6.41,
+    "p_value": 0.0,
+    "draws": 100
+   },
+   "checks": {
+    "H1_full_ge": true,
+    "H2_oos_ge": true,
+    "H3_both_halves": true,
+    "H4_drop_best": true,
+    "H5_control": true
+   },
+   "verdict": "UNINFORMATIVE_AT_TARGET",
+   "bench_target_vol": 0.1,
+   "excess_vs_bench_pp": 3.23,
+   "excess_clears_mde": false
+  },
+  {
+   "tags": {
+    "variant": "B_filtered"
+   },
+   "common_window": {
+    "n": 4607,
+    "ann_pct": 9.05,
+    "vol_pct": 12.52,
+    "sharpe": 0.754,
+    "mdd_pct": -26.21,
+    "t_stat": 3.28,
+    "years": {
+     "2008": -5.19,
+     "2009": 14.73,
+     "2010": 12.63,
+     "2011": 16.65,
+     "2012": -4.27,
+     "2013": -1.91,
+     "2014": 7.08,
+     "2015": 23.8,
+     "2016": -18.44,
+     "2017": 7.18,
+     "2018": 17.22,
+     "2019": 10.56,
+     "2020": 44.38,
+     "2021": 14.77,
+     "2022": -6.43,
+     "2023": -0.42,
+     "2024": 20.44,
+     "2025": 30.07,
+     "2026": 5.25
+    },
+    "best_year": 2020,
+    "drop_best_year_ann_pct": 14.27
+   },
+   "oos_2024_after": {
+    "n": 709,
+    "ann_pct": 18.78,
+    "vol_pct": 14.51,
+    "sharpe": 1.259,
+    "mdd_pct": -15.37,
+    "t_stat": 2.15,
+    "years": {
+     "2024": 20.44,
+     "2025": 30.07,
+     "2026": 5.25
+    },
+    "best_year": 2025,
+    "drop_best_year_ann_pct": 14.01
+   },
+   "first_half_ann_pct": 4.01,
+   "second_half_ann_pct": 14.32,
+   "turnover_per_year": 11.15,
+   "cost_drag_ann_pct": 0.33,
+   "avg_live": 4.7,
+   "mde_pp": 5.65,
+   "powered_for_target": false,
+   "size_normalized": {
+    "k": 0.798722,
+    "ann_at_target_pct": 7.3544,
+    "realized_vol_pct": 12.52,
+    "declared_vol_pct": 10.0,
+    "off_target": true,
+    "h1_line_pct": 4.0,
+    "H1_normalized_ge": true,
+    "H1_flips_under_normalisation": false
+   },
+   "control": {
+    "real_ann_pct": 9.45,
+    "null_mean_ann_pct": 0.27,
+    "null_p95_ann_pct": 6.41,
+    "p_value": 0.0,
+    "draws": 100
+   },
+   "checks": {
+    "H1_full_ge": true,
+    "H2_oos_ge": true,
+    "H3_both_halves": true,
+    "H4_drop_best": true,
+    "H5_control": true
+   },
+   "verdict": "UNINFORMATIVE_AT_TARGET",
+   "bench_target_vol": 0.1,
+   "excess_vs_bench_pp": 3.23,
+   "excess_clears_mde": false
+  }
+ ],
+ "benchmark_buy_and_hold": {
+  "common_window": {
+   "n": 4607,
+   "ann_pct": 5.82,
+   "vol_pct": 13.04,
+   "sharpe": 0.499,
+   "mdd_pct": -56.0,
+   "t_stat": 2.17,
+   "years": {
+    "2008": -0.09,
+    "2009": 24.55,
+    "2010": 7.53,
+    "2011": 2.5,
+    "2012": -7.39,
+    "2013": -14.88,
+    "2014": -18.03,
+    "2015": -18.1,
+    "2016": 14.74,
+    "2017": 15.59,
+    "2018": 2.81,
+    "2019": 37.57,
+    "2020": 22.74,
+    "2021": 17.16,
+    "2022": -8.94,
+    "2023": 3.21,
+    "2024": 14.94,
+    "2025": 35.08,
+    "2026": 1.86
+   },
+   "best_year": 2019,
+   "drop_best_year_ann_pct": 6.23
+  },
+  "oos_2024_after": {
+   "n": 709,
+   "ann_pct": 17.09,
+   "vol_pct": 15.54,
+   "sharpe": 1.093,
+   "mdd_pct": -17.6,
+   "t_stat": 1.86,
+   "years": {
+    "2024": 14.94,
+    "2025": 35.08,
+    "2026": 1.86
+   },
+   "best_year": 2025,
+   "drop_best_year_ann_pct": 8.94
+  }
+ },
+ "benchmark_sizing": {
+  "target_vol": 0.1,
+  "same_yardstick": true,
+  "same_yardstick_is_a_claim_not_a_measurement": true,
+  "same_yardstick_measured": {
+   "declared_vol_pct": 10.0,
+   "arms_off_target": 2,
+   "n_arms": 2,
+   "n_arms_with_realized_vol": 2,
+   "bench_realized_vol_pct": 13.04,
+   "bench_ratio": 1.304,
+   "bench_off_target": true,
+   "not_measurable": null,
+   "same_size": false
+  },
+  "rule": "the benchmark is scaled to the arm's own vol target; a hardwired 0.10 made 9 faces compare books of different size (results/bench_go_ruler_audit.json, r2136)",
+  "arms_excess_clears_own_mde": 0
+ },
+ "criteria": {
+  "cost_bp_side": 3.0,
+  "target_edge_pp": 5.0,
+  "split": "2024-01-01",
+  "crit": {
+   "min_dd_cut_frac": 0.2,
+   "min_same_risk_gain_pp": 1.0,
+   "min_live_frac": 0.5
+  }
+ },
+ "verdict": "FILTER_NO_EFFECT",
+ "filter": {
+  "kind": "vol_rise",
+  "spec": {
+   "kind": "vol_rise",
+   "rise_lookback": 20,
+   "ratio": 1000000000.0
+  },
+  "A_ann_pct": 9.05,
+  "B_ann_pct": 9.05,
+  "A_vol_pct": 12.52,
+  "B_vol_pct": 12.52,
+  "leverage_to_match_A": 1.0,
+  "B_ann_at_A_vol_pct": 9.05,
+  "same_risk_delta_pp": 0.0,
+  "A_mdd_pct": -26.21,
+  "B_mdd_pct": -26.21,
+  "dd_cut_frac": 0.0,
+  "A_avg_live": 4.7,
+  "B_avg_live": 4.7,
+  "B_turnover_per_year": 11.15,
+  "A_turnover_per_year": 11.15,
+  "checks": {
+   "F1_cuts_dd": false,
+   "F2_same_risk_better": false,
+   "F3_not_just_cash": true,
+   "F4_clears_own_mde": false
+  },
+  "verdict": "FILTER_NO_EFFECT",
+  "honest_limits": [
+   "the mask triggers on the cross-sectional mean of 60d per-product vols -- a proxy for the book's risk, not the book's own realised vol",
+   "the same-risk column is arithmetic (rescale_ann): it says what the calmer book would have earned at the other book's vol, not that the leverage was available"
+  ]
+ }
+}

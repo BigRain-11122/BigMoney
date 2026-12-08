@@ -15,6 +15,10 @@ Cell types
   pair     cross-sectional: long the top-k names, short the bottom-k (60d rank)
   robust   the same rule re-run with different parameters, to test whether the
            SIGN survives -- a validity check, not a parameter search
+  filter_ab one rule twice: A as-is, B with a risk-off mask. The B book is then
+           levered back to A's realised vol (arithmetic, `rescale_ann`) so the
+           reading is "same risk, more or less money" -- lower drawdown bought
+           with less exposure is not alpha and the verdict says so
 
 Config keys (all required unless noted):
   id, question, type, rule, products[], params{}, cost_bp_side, split,
@@ -172,13 +176,54 @@ def build_signals(cfg, closes, highs, lows):
 
 
 # --------------------------------------------------------------------------
+# risk-off mask (the "B" side of a filter A/B cell)
+# --------------------------------------------------------------------------
+def build_mask(cfg, dates, vols):
+    """Which bars the book is allowed to hold risk on.
+
+    The mask is one series for the whole basket, not one per product: the question
+    a filter cell asks is "should this book be smaller today", so the trigger has
+    to be a property of the book. The proxy used here is the cross-sectional mean
+    of the per-product 60d vols (``align_futures`` already computes them) -- named
+    a proxy on the face, never sold as the book's own realised vol.
+
+    Strictly causal: the threshold at t is built from observations up to t-1, and
+    before there is enough history to place a threshold the mask is ON, so both
+    arms hold the same position and no early sample is quietly de-risked.
+    """
+    spec = cfg.get("filter") or {}
+    kind = spec.get("kind", "vol_regime")
+    vframe = vols if isinstance(vols, pd.DataFrame) else pd.DataFrame(vols)
+    pv = vframe.reindex(dates).mean(axis=1)
+    if kind == "vol_regime":
+        lookback = int(spec.get("lookback", 250))
+        q = float(spec.get("quantile", 0.8))
+        thr = pv.rolling(lookback, min_periods=max(60, lookback // 2)).quantile(q).shift(1)
+        allowed = (pv <= thr) | thr.isna()
+    elif kind == "vol_rise":
+        back = int(spec.get("rise_lookback", 20))
+        ratio = float(spec.get("ratio", 1.25))
+        thr = pv.shift(back) * ratio
+        allowed = (pv <= thr) | thr.isna()
+    else:
+        raise ValueError(f"unknown filter kind {kind}")
+    return allowed.fillna(True).astype(bool)
+
+
+# --------------------------------------------------------------------------
 # one arm
 # --------------------------------------------------------------------------
-def run_arm(cfg, panel, dates, closes, rets, vols, highs, lows, split, tags=None):
+def run_arm(cfg, panel, dates, closes, rets, vols, highs, lows, split, tags=None,
+            mask=None):
     sigs = build_signals(cfg, closes, highs, lows)
     pos, live = bc.vol_weighted_positions(sigs, vols, target_vol=cfg.get("target_vol", 0.10))
     if pos is None or not pos.notna().any().any():
         return None
+    if mask is not None:
+        m = mask.reindex(pos.index).fillna(True).astype(float)
+        # a masked bar goes flat, and going flat is a trade: apply_costs charges it
+        pos = pos.mul(m, axis=0)
+        live = live.mul(m) if hasattr(live, "mul") else live
     gross, net, turn = bc.apply_costs(pos, rets, cost_bp_side=cfg.get("cost_bp_side", 3.0))
     net = net.reindex(dates).fillna(0.0)
     gross = gross.reindex(dates).fillna(0.0)
@@ -414,6 +459,15 @@ def run_cell(cfg):
                           tags=v.get("tags") or {"variant": v.get("name")})
             if arm:
                 arms.append(arm)
+    elif cfg["type"] == "filter_ab":
+        mask = build_mask(cfg, dates, vols)
+        base = run_arm(cfg, panel, dates, closes, rets, vols, highs, lows, split,
+                       tags={"variant": "A_unfiltered"})
+        filt = run_arm(cfg, panel, dates, closes, rets, vols, highs, lows, split,
+                       tags={"variant": "B_filtered"}, mask=mask)
+        for arm in (base, filt):
+            if arm:
+                arms.append(arm)
     else:
         arm = run_arm(cfg, panel, dates, closes, rets, vols, highs, lows, split)
         if arm:
@@ -433,8 +487,71 @@ def run_cell(cfg):
         a["excess_clears_mde"] = (None if (excess is None or not a.get("mde_pp"))
                                   else bool(excess >= a["mde_pp"]))
 
+    filter_block = None
+    if cfg["type"] == "filter_ab" and len(arms) == 2:
+        A, B = arms
+        av = A["common_window"].get("vol_pct")
+        bv = B["common_window"].get("vol_pct")
+        k = round(av / bv, 6) if (av and bv) else None
+        b_at_a = rescale_ann(B["common_window"]["ann_pct"], bv, k) if k else None
+        a_ann = A["common_window"]["ann_pct"]
+        delta = (None if (b_at_a is None or a_ann is None)
+                 else round(b_at_a - a_ann, 4))
+        dd_a = abs(A["common_window"].get("mdd_pct") or 0.0)
+        dd_b = abs(B["common_window"].get("mdd_pct") or 0.0)
+        c = cfg.get("crit") or {}
+        checks = {
+            # the filter has to cut the drawdown by a declared fraction, not just wobble it
+            "F1_cuts_dd": bool(dd_a and dd_b
+                               and dd_b <= dd_a * (1.0 - c.get("min_dd_cut_frac", 0.20))),
+            # ... and after levering the calmer book back to the same vol it must still earn
+            # more; otherwise "lower drawdown" is only "less exposure" priced as alpha
+            "F2_same_risk_better": bool(delta is not None
+                                        and delta >= c.get("min_same_risk_gain_pp", 1.0)),
+            # a filter that mostly holds cash is a sizing decision, not a signal
+            "F3_not_just_cash": bool(A.get("avg_live")
+                                     and B.get("avg_live")
+                                     >= A["avg_live"] * c.get("min_live_frac", 0.5)),
+            "F4_clears_own_mde": bool(delta is not None and B.get("mde_pp")
+                                      and delta >= B["mde_pp"]),
+        }
+        if all(checks[k2] for k2 in ("F1_cuts_dd", "F2_same_risk_better",
+                                     "F3_not_just_cash", "F4_clears_own_mde")):
+            word = "FILTER_ADDS_AT_SAME_RISK"
+        elif checks["F1_cuts_dd"] and not checks["F2_same_risk_better"]:
+            word = "FILTER_CUTS_RISK_ONLY"
+        elif checks["F2_same_risk_better"] and not checks["F1_cuts_dd"]:
+            word = "FILTER_IS_JUST_LEVERAGE"
+        else:
+            word = "FILTER_NO_EFFECT"
+        filter_block = {
+            "kind": (cfg.get("filter") or {}).get("kind"),
+            "spec": cfg.get("filter"),
+            "A_ann_pct": a_ann, "B_ann_pct": B["common_window"]["ann_pct"],
+            "A_vol_pct": av, "B_vol_pct": bv,
+            "leverage_to_match_A": k,
+            "B_ann_at_A_vol_pct": b_at_a,
+            "same_risk_delta_pp": delta,
+            "A_mdd_pct": A["common_window"].get("mdd_pct"),
+            "B_mdd_pct": B["common_window"].get("mdd_pct"),
+            "dd_cut_frac": (None if not dd_a else round(1.0 - dd_b / dd_a, 4)),
+            "A_avg_live": A.get("avg_live"), "B_avg_live": B.get("avg_live"),
+            "B_turnover_per_year": B.get("turnover_per_year"),
+            "A_turnover_per_year": A.get("turnover_per_year"),
+            "checks": checks,
+            "verdict": word,
+            "honest_limits": [
+                "the mask triggers on the cross-sectional mean of 60d per-product vols -- a"
+                " proxy for the book's risk, not the book's own realised vol",
+                "the same-risk column is arithmetic (rescale_ann): it says what the calmer book"
+                " would have earned at the other book's vol, not that the leverage was available",
+            ],
+        }
+
     if cfg["type"] == "census" and census:
         pooled = census["verdict"]
+    elif cfg["type"] == "filter_ab" and filter_block:
+        pooled = filter_block["verdict"]
     elif cfg["type"] == "robust" and arms:
         anns = [a["common_window"]["ann_pct"] for a in arms]
         mdes = [a["mde_pp"] for a in arms if a["mde_pp"]]
@@ -477,6 +594,8 @@ def run_cell(cfg):
                      "split": split, "crit": cfg.get("crit")},
         "verdict": pooled,
     }
+    if filter_block:
+        payload["filter"] = filter_block
     # the census headline's own numbers must reach the face, or a reader can only
     # see the word and never the count behind it
     if census:
@@ -512,6 +631,21 @@ def run_cell(cfg):
     lines += ["", f"判据：{json.dumps(cfg.get('crit'), ensure_ascii=False)}", "",
               "MDE = 1.96 × 年化波动 ÷ √年数；观测值落在这个范围内时，"
               "「没看见」不等于「不存在」。"]
+    if filter_block:
+        fb = filter_block
+        lines += ["", "## 过滤器 A/B（同风险口径）", "",
+                  f"- 触发：`{fb['kind']}` {json.dumps(fb.get('spec') or {}, ensure_ascii=False)}",
+                  f"- 波动 {bc.fmt_pct(fb['A_vol_pct'])} → {bc.fmt_pct(fb['B_vol_pct'])}，"
+                  f"回撤 {bc.fmt_pct(fb['A_mdd_pct'])} → {bc.fmt_pct(fb['B_mdd_pct'])}"
+                  f"（削减 {bc.fmt_pct((fb['dd_cut_frac'] or 0) * 100)}）",
+                  f"- 把 B 按 {fb['leverage_to_match_A']}× 杠杆拉回 A 的波动后，年化 "
+                  f"{bc.fmt_pct(fb['B_ann_at_A_vol_pct'])}，对 A 的 "
+                  f"{bc.fmt_pct(fb['A_ann_pct'])} **同风险差 "
+                  f"{bc.fmt_pct(fb['same_risk_delta_pp'])}**",
+                  f"- 有仓时间（平均在手腿数）A {fb['A_avg_live']} → B {fb['B_avg_live']}；"
+                  f"年换手 A {fb['A_turnover_per_year']} → B {fb['B_turnover_per_year']}",
+                  f"- 判据：{json.dumps(fb['checks'], ensure_ascii=False)} → **{fb['verdict']}**",
+                  "- 诚实边界：" + "；".join(fb["honest_limits"])]
     with open(os.path.join(RESEARCH, f"BENCH-{cfg['id'].upper()}.md"),
               "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")

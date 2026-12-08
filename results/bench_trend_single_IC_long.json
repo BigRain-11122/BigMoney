@@ -1,7 +1,7 @@
 {
  "cell": "trend_single_IC_long",
- "generated": "2026-11-26T23:15:19+08:00",
- "evidence_cutoff": "2026-11-26",
+ "generated": "2026-12-09T04:36:31+08:00",
+ "evidence_cutoff": "2026-12-07",
  "question": null,
  "config": {
   "id": "trend_single_IC_long",
@@ -28,9 +28,9 @@
   "target_edge_pp": 5.0
  },
  "coverage": {
-  "bars": 2392,
+  "bars": 2399,
   "start": "2017-01-17",
-  "end": "2026-11-26",
+  "end": "2026-12-07",
   "products": [
    "IC"
   ]
@@ -39,9 +39,9 @@
   {
    "tags": {},
    "common_window": {
-    "n": 2392,
-    "ann_pct": 2.99,
-    "vol_pct": 8.0,
+    "n": 2399,
+    "ann_pct": 2.98,
+    "vol_pct": 7.99,
     "sharpe": 0.408,
     "mdd_pct": -18.98,
     "t_stat": 1.28,
@@ -61,10 +61,10 @@
     "drop_best_year_ann_pct": 0.89
    },
    "oos_2024_after": {
-    "n": 702,
-    "ann_pct": 8.86,
-    "vol_pct": 7.67,
-    "sharpe": 1.145,
+    "n": 709,
+    "ann_pct": 8.77,
+    "vol_pct": 7.63,
+    "sharpe": 1.14,
     "mdd_pct": -6.79,
     "t_stat": 1.94,
     "years": {
@@ -73,19 +73,29 @@
      "2026": 3.11
     },
     "best_year": 2025,
-    "drop_best_year_ann_pct": 1.65
+    "drop_best_year_ann_pct": 1.63
    },
-   "first_half_ann_pct": 4.22,
-   "second_half_ann_pct": 1.77,
+   "first_half_ann_pct": 4.17,
+   "second_half_ann_pct": 1.81,
    "turnover_per_year": 1.22,
    "cost_drag_ann_pct": 0.04,
    "avg_live": 0.9,
-   "mde_pp": 5.01,
-   "powered_for_target": false,
+   "mde_pp": 4.99,
+   "powered_for_target": true,
+   "size_normalized": {
+    "k": 1.251564,
+    "ann_at_target_pct": 3.6292,
+    "realized_vol_pct": 7.99,
+    "declared_vol_pct": 10.0,
+    "off_target": true,
+    "h1_line_pct": 4.0,
+    "H1_normalized_ge": false,
+    "H1_flips_under_normalisation": false
+   },
    "control": {
-    "real_ann_pct": 3.27,
+    "real_ann_pct": 3.26,
     "null_mean_ann_pct": 0.03,
-    "null_p95_ann_pct": 3.27,
+    "null_p95_ann_pct": 3.26,
     "p_value": 0.51,
     "draws": 100
    },
@@ -98,13 +108,13 @@
    },
    "verdict": "NO_EDGE",
    "bench_target_vol": 0.1,
-   "excess_vs_bench_pp": 1.78,
+   "excess_vs_bench_pp": 1.77,
    "excess_clears_mde": false
   }
  ],
  "benchmark_buy_and_hold": {
   "common_window": {
-   "n": 2392,
+   "n": 2399,
    "ann_pct": 1.21,
    "vol_pct": 10.62,
    "sharpe": 0.166,
@@ -120,30 +130,42 @@
     "2023": -7.7,
     "2024": -11.55,
     "2025": 25.51,
-    "2026": -6.68
+    "2026": -6.64
    },
    "best_year": 2025,
-   "drop_best_year_ann_pct": -1.18
+   "drop_best_year_ann_pct": -1.17
   },
   "oos_2024_after": {
-   "n": 702,
-   "ann_pct": 1.23,
-   "vol_pct": 11.0,
-   "sharpe": 0.166,
+   "n": 709,
+   "ann_pct": 1.24,
+   "vol_pct": 10.98,
+   "sharpe": 0.167,
    "mdd_pct": -14.85,
    "t_stat": 0.28,
    "years": {
     "2024": -11.55,
     "2025": 25.51,
-    "2026": -6.68
+    "2026": -6.64
    },
    "best_year": 2025,
-   "drop_best_year_ann_pct": -9.28
+   "drop_best_year_ann_pct": -9.12
   }
  },
  "benchmark_sizing": {
   "target_vol": 0.1,
   "same_yardstick": true,
+  "same_yardstick_is_a_claim_not_a_measurement": true,
+  "same_yardstick_measured": {
+   "declared_vol_pct": 10.0,
+   "arms_off_target": 1,
+   "n_arms": 1,
+   "n_arms_with_realized_vol": 1,
+   "bench_realized_vol_pct": 10.62,
+   "bench_ratio": 1.062,
+   "bench_off_target": false,
+   "not_measurable": null,
+   "same_size": false
+  },
   "rule": "the benchmark is scaled to the arm's own vol target; a hardwired 0.10 made 9 faces compare books of different size (results/bench_go_ruler_audit.json, r2136)",
   "arms_excess_clears_own_mde": 0
  },
