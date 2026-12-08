@@ -202,6 +202,15 @@ ETF_PREMIUM_CHOICE_REL = "results/etf_book_premium_choice.json"
 # letting the reader reconcile two amounts for one question.  Read-only.
 ETF_PREMIUM_GATE_DIR = os.path.join(ROOT, "results", "etf_premium")
 ETF_PREMIUM_GATE_REL = "results/etf_premium/PREMIUM-{}.json"
+# r2624: the gate above can only price the legs that carry a same-source quote, so on
+# 2026-12-08 it summed 2 of 5 legs (+8,252.24 CNY) and printed "the other three have no
+# figure".  That sentence is honest and useless: the desk still has to decide.  The
+# unpriced-bounds face (r2623) answers "what are those three worth" -- but on a
+# DIFFERENT ruler (published NAV x official close, not IOPV), and it proves that ruler
+# reproducing the gate's own two priced legs 2/2 before using it.  So this page reads
+# it as a SECOND reading with its own proven-witness count, never as a repair of the
+# first one.  Downstream of both faces, so the wiring stays acyclic.  Read-only.
+ETF_PREMIUM_UNPRICED_REL_TPL = "results/etf_premium/UNPRICED-{}.json"
 # r1824: the page prices the sleeve at the 1-day repo rate, which answers "how much does
 # the cash earn" and leaves "which tenor do I roll this morning" unanswered -- the ladder
 # face's own ticket is stamped with ITS cutoff (2026-10-27), so it reads as history. The
@@ -2449,7 +2458,7 @@ def _etf_premium_gate_face(session):
         return {"present": False, "path": rel,
                 "note": "执行闸面没有闸读数（缺面不读 0）"}
     legs = d.get("legs") or []
-    return {
+    out = {
         "present": True,
         "path": rel,
         "session": d.get("session"),
@@ -2472,6 +2481,70 @@ def _etf_premium_gate_face(session):
         # side list -- a list can disagree with the sum and the reader would not see it.
         "no_figure_legs": [str(l.get("symbol")) for l in legs
                            if l.get("over_nav_cny") is None],
+    }
+    out["cross_ruler"] = _etf_premium_cross_ruler(session)
+    return out
+
+
+def _etf_premium_cross_ruler(session):
+    """r2624: price the legs the gate had to leave blank -- on a ruler it proved first.
+
+    The gate refuses to price a leg whose board quote is missing, and it is right to:
+    its denominator is the session's published IOPV, and mixing in a published-NAV
+    number would put two rulers in one sum.  r2623's face does the honest thing --
+    it re-reads the gate's OWN two priced legs against published NAV x official close
+    and only then prices the other three on that ruler.
+
+    This reader must keep the two readings apart:
+
+    * a face that is absent, or whose session is not this one, prints its reason and
+      NO number (r98: an unpriced leg is not zero, and yesterday's number is not today's);
+    * the witness count travels with the number -- a repriced total with 0/2 proven
+      legs is a guess wearing a suit, and the page has to say which it is;
+    * the gate's own sum is NOT overwritten.  This is a second reading, printed beside
+      the first, and the verdict word names which question it answers.
+    """
+    rel = ETF_PREMIUM_UNPRICED_REL_TPL.format(str(session)[:10])
+    try:
+        d = _read_json(os.path.join(ROOT, *rel.split("/")))
+    except (OSError, ValueError):
+        return {"present": False, "path": rel,
+                "note": "未定价腿的标价面未产出（缺面不读 0）"}
+    if str(d.get("session"))[:10] != str(session)[:10]:
+        return {"present": False, "path": rel,
+                "note": "标价面是 {} 的，与这一页的场不是同一天——今天不印这个数"
+                        .format(d.get("session"))}
+    rw = d.get("ruler_witness") or {}
+    rep = d.get("repricing") or {}
+    hist = d.get("history") or {}
+    sd = hist.get("same_day") or {}
+    return {
+        "present": True,
+        "path": rel,
+        "session": d.get("session"),
+        "verdict": d.get("verdict"),
+        "repriced_verdict": d.get("repriced_verdict"),
+        "reason": d.get("reason"),
+        "gate_total_cny": (d.get("gate") or {}).get("total_over_nav_cny"),
+        "hurdle_cny": (d.get("gate") or {}).get("hurdle_cny"),
+        "repriced_total_cny": d.get("repriced_total_cny"),
+        "margin_over_hurdle_cny": d.get("repriced_margin_over_hurdle_cny"),
+        "n_witness_legs": rw.get("n_priced"),
+        "witness_proven": rw.get("proven"),
+        "witness_basis": rw.get("basis"),
+        "legs": [{"symbol": l.get("symbol"),
+                  "premium_pct": l.get("premium_pct"),
+                  "over_nav_cny": l.get("over_nav_cny")}
+                 for l in (rep.get("legs") or [])],
+        "breakeven_pct": ((d.get("breakeven") or {}).get("point") or {}).get(
+            "need_mean_premium_pct"),
+        "breakeven_with_ambiguity_pct": (
+            (d.get("breakeven") or {}).get("with_priced_ambiguity") or {}).get(
+                "need_mean_premium_pct"),
+        "n_joint_days": sd.get("n_joint_days"),
+        "worst_day_pct": (sd.get("percentiles") or {}).get("p0"),
+        "worst_day_total_cny": sd.get("worst_day_total_cny"),
+        "days_at_or_below": sd.get("days_at_or_below"),
     }
 
 
@@ -5713,6 +5786,57 @@ def render_md(p: dict) -> str:
                 "既不算 0 也不算进合计——它让这条闸只覆盖 {} 腿）".format(
                     "、".join(_nofig),
                     _pg.get("n_priced") if _pg.get("n_priced") is not None else "?"))
+        # ---- r2624: the sentence above names the blank legs and stops.  A desk cannot
+        # trade a blank.  The r2623 face prices them on a different ruler (published NAV
+        # x official close) AFTER reproducing the gate's own priced legs on that same
+        # ruler -- so the page prints the second reading with its witness count, and
+        # keeps the gate's sum untouched beside it.
+        _cr = _pg.get("cross_ruler") or {}
+        if not _cr.get("present"):
+            L.append("    - 那几条空白腿值多少钱：{}——今天不印数".format(
+                _cr.get("note") or "未定价腿的标价面未产出（缺面不读 0）"))
+        else:
+            _cr_rep = _cr.get("repriced_total_cny")
+            _cr_gate = _cr.get("gate_total_cny")
+            _cr_hur = _cr.get("hurdle_cny")
+            _nw = _cr.get("n_witness_legs")
+            _wp = _cr.get("witness_proven")
+            L.append(
+                "    - 那几条空白腿值多少钱（换一把尺子量，先在那两条有价的腿上验过）："
+                "五腿合计 ¥{}".format(
+                    _fmt_cny(_cr_rep) if _cr_rep is not None else "?"))
+            if _cr_gate is not None and _cr_rep is not None:
+                L.append(
+                    "      - 与上面那个只算可定价腿的 ¥{} 相比，把三条空白腿按同一场"
+                    "（同日公布净值 × 当日官方收盘）标价后，合计变化 **{:+.2f} 元**".format(
+                        _fmt_cny(_cr_gate), _cr_rep - _cr_gate))
+            if _cr_hur:
+                L.append(
+                    "      - 这条尺子先复现了闸自己的 {} 条有价腿：**{}**"
+                    "（口径＝场次当日官方收盘 ÷ 定日面同日公布净值，"
+                    "与闸自己的 IOPV 分母同场同日）".format(
+                        _nw if _nw is not None else "?",
+                        "成立" if _wp else "不成立"))
+                L.append(
+                    "      - 要让这条闸缩回阈值内，这三条腿得各偏 **{:+.4f}%**"
+                    "（把有价腿自身的日期不确定度按低端算，要 **{:+.4f}%**）；"
+                    "同尺子历史 {} 个三腿都有数的交易日里最差一天 **{:+.4f}%**，"
+                    "那天合计仍有 ¥{}".format(
+                        _cr.get("breakeven_pct") or 0.0,
+                        _cr.get("breakeven_with_ambiguity_pct")
+                        if _cr.get("breakeven_with_ambiguity_pct") is not None else 0.0,
+                        _cr.get("n_joint_days") if _cr.get("n_joint_days") is not None else "?",
+                        _cr.get("worst_day_pct") or 0.0,
+                        _fmt_cny(_cr.get("worst_day_total_cny"))
+                        if _cr.get("worst_day_total_cny") is not None else "?"))
+                _dab = (_cr.get("days_at_or_below") or {}).get("point")
+                L.append(
+                    "      - 判词 **{}**：{}".format(
+                        _cr.get("verdict") or "?",
+                        "历史里没有任何一天碰到破线" if _dab == 0
+                        else "历史里有 {} 天碰到破线（面内逐日可查）".format(_dab)))
+            L.append("      - 出处：`{}`（场 {}·换一把尺子量，不改上面那条闸的读数）".format(
+                _cr.get("path"), _cr.get("session")))
         _reb = _pg.get("settled_by_rebase") or []
         if _reb:
             L.append(
@@ -8643,6 +8767,37 @@ def selftest() -> int:
             _md9 = render_md(_deg9)
             check("a gate priced on another ticket is refused, not quoted (r2218)",
                   "不是同一张" in _md9 and "提示停手" not in _md9)
+            # ---- r2624: the gate names its blank legs and stops; a desk cannot trade a
+            # blank.  The r2623 face prices them on a DIFFERENT ruler after reproducing
+            # the gate's own priced legs on that ruler.  Three things must hold:
+            # (a) the second reading and its witness count reach the page;
+            # (b) the gate's own sum is still printed -- the second reading is not a repair;
+            # (c) absent face -> reason, never a number.
+            _xr1 = _pg1.get("cross_ruler") or {}
+            if _xr1.get("present"):
+                _xr_txt = "\n".join(
+                    ln for ln in md1.splitlines() if "空白腿值多少钱" in ln)
+                check("the page prices the legs the gate left blank, on a proven ruler "
+                      "(r2624)", bool(_xr_txt)
+                      and _fmt_cny(_xr1.get("repriced_total_cny")) in _xr_txt)
+                _xr_wit = "\n".join(
+                    ln for ln in md1.splitlines() if "先复现了闸自己的" in ln)
+                check("the second reading travels with its witness count (r2624)",
+                      bool(_xr_wit)
+                      and str(_xr1.get("n_witness_legs")) in _xr_wit
+                      and ("成立" if _xr1.get("witness_proven") else "不成立") in _xr_wit)
+                check("the gate's own sum still prints beside the second reading (r2624)",
+                      _xr1.get("gate_total_cny") is None
+                      or _fmt_cny(_xr1.get("gate_total_cny")) in md1)
+                _degx = json.loads(json.dumps(p1))
+                _degx["etf_premium_gate"] = dict(
+                    _degx.get("etf_premium_gate") or {})
+                _degx["etf_premium_gate"]["cross_ruler"] = {
+                    "present": False, "note": "未定价腿的标价面未产出（缺面不读 0）"}
+                _mdx = render_md(_degx)
+                check("a missing cross-ruler face prints a reason, never a number (r2624)",
+                      "今天不印数" in _mdx
+                      and _fmt_cny(_xr1.get("repriced_total_cny")) not in _mdx)
         # ---- r1824: today's repo tenor for the uninvested sleeve
         _cr1 = ((p1.get("etf_order") or {}).get("cash_roll")) or {}
         if _cr1.get("present") and _cr1.get("verdict") != "NO_INSTRUCTION":

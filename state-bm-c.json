@@ -6,9 +6,9 @@
     "下个里程碑": "把 29 红里「面停在 12-07」族剩下的写手按上游依赖序跑完并复核（≤24h），再修三条算术缺陷（cut_order_gap L14 / placebo 1.240534 / decision_line 舍入）"
   },
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
-  "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
-  "activity_now": "r2622: 40-minute dead chain window trace. `Tools/s6_chain_resume.py` accepted `--round=` but not `--max-legs=`, so the detached relaunch (`pythonw ... run --max-legs=300`) died on 'unknown argument' with no lock and no journal row -- the chain looked INTERRUPTED while nothing had even tried. Parser now takes both spellings for every flag, refuses unknown flags loudly, selftest 36/36 (3 new legs). Chain relaunched detached (pid 37540) and is inside a 17-minute `etf_book_pre2020 refresh` leg (246s CPU, alive).",
-  "activity_now_round": 2622,
+  "activity": "r2624: 溢价闸的三条空白腿第一次在读者页上被标价，而且带着尺子的证人。闸只能给同日同源有价的腿定价（5 腿里 2 腿，+8,252.24 元），其余三条印「没有金额」——诚实但不可交易。r2623 的面用另一把尺子（同日公布净值 × 当日官方收盘）先复现闸自己那两条有价腿 2/2，再给三条定价：五腿合计 7,249.77 元（净折价 1,002.47 元），破线要三腿平均各偏 -2.9948%，同尺子 783 个三腿都有数的交易日里最差一天 -1.9954%，那天仍是 3,086.93 元。本轮把这条证据接进 CEO 一页纸：第二读数带证人计数、闸自己的合计并排不被覆盖、缺面/换日印理由不印数。判词 BREACH_HOLDS_UNDER_WORST_JOINT_DAY。自检 4 新腿 ALL PASS，中文页散文普查 new=0。",
+  "activity_now": "r2624: wire the r2623 unpriced-bounds face into the CEO one-pager as a SECOND reading (witness count travels with the number; the gate's own sum is not overwritten; a missing or other-session face prints a reason and no number). 7,249.77 CNY across all five legs vs 8,252.24 on the gate's 2; break-even needs -2.9948% average and 783 joint days never came within 6x of it.",
+  "activity_now_round": 2624,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -44,10 +44,10 @@
     "workers": 6
   },
   "artifacts": {
-    "doc": "research/ASTOCK_RESID_VETO_IC_YEAR.md",
-    "face": "results/astock_resid_veto_ic_year.json",
-    "methodology": "knowledge/METHODOLOGY_ASSETS.md",
-    "script": "scripts/astock_resid_veto_ic_year.py"
+    "doc": "qa/premium-cross-ruler-r2624.md",
+    "face": "results/etf_premium/UNPRICED-2026-12-08.json",
+    "script": "scripts/ceo_live_usage.py",
+    "page": "docs/live_usage/LIVE-2026-12-08.md"
   },
   "artifacts_r2515": {
     "face": "results/etf_book_cost_ruler_gap.json",
@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2623,
+  "round_no": 2624,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,

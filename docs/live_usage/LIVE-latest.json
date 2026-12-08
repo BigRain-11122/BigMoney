@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-08",
- "generated": "2026-12-08T21:31:50",
+ "generated": "2026-12-08T22:27:11",
  "market": {
   "state": "RED",
   "asof": "2026-12-08",
@@ -452,7 +452,7 @@
     "latest_close": 2.882,
     "prev_session_close": 2.884,
     "day_change_pct": -0.07,
-    "age_min": 633.8
+    "age_min": 689.2
    },
    {
     "symbol": "511010",
@@ -615,7 +615,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 90010.0
+    "last_append_age_min": 90065.4
    },
    {
     "family": "FUND-VALUE-P1",
@@ -623,7 +623,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 90854.5
+    "last_append_age_min": 90909.9
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -631,7 +631,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 87647.8
+    "last_append_age_min": 87703.2
    }
   ]
  },
@@ -680,8 +680,8 @@
  "etf_book_periods": {
   "present": true,
   "path": "results/etf_book_pre2020.json",
-  "generated": "2026-12-08T04:19:19",
-  "cutoff": "2026-12-07",
+  "generated": "2026-12-08T21:49:28",
+  "cutoff": "2026-12-08",
   "pre": {
    "cell": "A_pre_universe_pre_period",
    "universe_size": 223,
@@ -697,10 +697,10 @@
    "cell": "B_pre_universe_post_period",
    "universe_size": 223,
    "start": "2020-01-01",
-   "end": "2026-12-07",
+   "end": "2026-12-08",
    "n_cells": 6,
-   "worst_pp": 1.61,
-   "best_pp": 4.92,
+   "worst_pp": 1.44,
+   "best_pp": 4.75,
    "all_negative": false,
    "all_positive": true
   },
@@ -708,10 +708,10 @@
    "cell": "C_full_universe_post_period",
    "universe_size": 1657,
    "start": "2020-01-01",
-   "end": "2026-12-07",
+   "end": "2026-12-08",
    "n_cells": 6,
-   "worst_pp": 2.98,
-   "best_pp": 5.51,
+   "worst_pp": 2.73,
+   "best_pp": 5.25,
    "all_negative": false,
    "all_positive": true
   }
@@ -1569,7 +1569,48 @@
    "512040",
    "513690",
    "159519"
-  ]
+  ],
+  "cross_ruler": {
+   "present": true,
+   "path": "results/etf_premium/UNPRICED-2026-12-08.json",
+   "session": "2026-12-08",
+   "verdict": "BREACH_HOLDS_UNDER_WORST_JOINT_DAY",
+   "repriced_verdict": "BREACH_HOLDS",
+   "reason": "the worst joint day (-1.9954%) leaves the total at 3086.93, above the 500 hurdle",
+   "gate_total_cny": 8252.24,
+   "hurdle_cny": 500.0,
+   "repriced_total_cny": 7249.77,
+   "margin_over_hurdle_cny": 6749.77,
+   "n_witness_legs": 2,
+   "witness_proven": true,
+   "witness_basis": "the gate's own priced legs are re-read against the in-repo panic-free sources: official close on the session bar and the dating face's same-day sina NAV",
+   "legs": [
+    {
+     "symbol": "512040",
+     "premium_pct": 0.2297,
+     "over_nav_cny": 198.17
+    },
+    {
+     "symbol": "513690",
+     "premium_pct": -0.9769,
+     "over_nav_cny": -843.07
+    },
+    {
+     "symbol": "159519",
+     "premium_pct": -0.4144,
+     "over_nav_cny": -357.57
+    }
+   ],
+   "breakeven_pct": -2.994752,
+   "breakeven_with_ambiguity_pct": -2.273535,
+   "n_joint_days": 783,
+   "worst_day_pct": -1.9954,
+   "worst_day_total_cny": 3086.93,
+   "days_at_or_below": {
+    "point": 0,
+    "with_priced_ambiguity": 0
+   }
+  }
  },
  "etf_capacity": {
   "present": true,
@@ -3301,35 +3342,35 @@
   "n_arms": 64,
   "verdict": "peeking_loses_to_the_textbook",
   "prior_equals_production": true,
-  "oos_positive_arms": 36,
+  "oos_positive_arms": 37,
   "prior_in_top_quartile_both": true,
   "prior_arm": {
    "key": "mom_12_1+|price_position+|drawdown_60+|adx_14+|vol_60-|intraday_range-",
    "is_cagr_pct": 2.3164000000000002,
-   "oos_cagr_pct": 12.0851,
+   "oos_cagr_pct": 12.0752,
    "is_rank": 7,
    "oos_rank": 9
   },
   "is_best_arm": {
    "key": "mom_12_1+|price_position+|drawdown_60-|adx_14+|vol_60+|intraday_range-",
    "is_cagr_pct": 4.8084,
-   "oos_cagr_pct": -5.5616,
+   "oos_cagr_pct": -4.2157,
    "is_rank": 1,
-   "oos_rank": 48
+   "oos_rank": 45
   },
   "oos_best_arm": {
    "key": "mom_12_1-|price_position-|drawdown_60+|adx_14+|vol_60-|intraday_range-",
    "is_cagr_pct": -4.7187,
-   "oos_cagr_pct": 30.4774,
+   "oos_cagr_pct": 30.551499999999997,
    "is_rank": 35,
    "oos_rank": 1
   },
   "median_arm": {
    "is_cagr_pct": -4.17425,
-   "oos_cagr_pct": 2.0218
+   "oos_cagr_pct": 2.13695
   },
-  "evidence_cutoff": "2026-12-07",
-  "source_generated": "2026-12-08T04:40:18+08:00"
+  "evidence_cutoff": "2026-12-08",
+  "source_generated": "2026-12-08T22:09:40+08:00"
  },
  "freshness": {
   "status": "ok",
