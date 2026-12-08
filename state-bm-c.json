@@ -1,14 +1,10 @@
 {
   "?λ": "healthy",
-  "CEO 三行": {
-    "当前活": "r2597：把连续六轮的 cb_gate 闸族停下问一句「这把闸量的是哪一本书」——闸读的是可转债池的便宜度 250 日分位，生产书 nobond_vt08 是 ETF 六因子+8% 波动目标，没有这一列",
-    "最近实物": "quant\\\\bigmoney\\\\scripts\\\\cb_gate_transfer_audit.py + results\\\\cb_gate_transfer_audit.json + research\\\\CB-GATE-TRANSFER-AUDIT.md + qa\\\\cb-gate-transfer-audit-r2597.md（selftest 12/12·check CHECK_OK）；顺带修 brake 脚本裸 check 掉进 build 分支（r2576 族，现已 rc2 拒绝）",
-    "下个里程碑": "闸族按 route A 关线归档 或 route B 提 P1 转债线票（≤48h 定）；S6 链 275/510 IN_FLIGHT 余 235 腿按 30 腿/片后台续"
-  },
+  "CEO 三行": {"当前活": "把 r2606/r2607 的「有效赌注」翻成每天要用的口径：组合定 8% 波动，每本书该跑几个点；这个数在坏日子里还剩多少", "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\THREE-BOOK-RISK-BUDGET.md（2026-12-08 r2612·三个换算子差 10.2bp·单书 13.90%·最差 84 天实际 11.93%·坏日子预算要缩到 0.671 倍·年化 14.63%→9.67%）", "下个里程碑": "(a) 把压力预算接进资本门槛与下单尺寸（carry 门槛 1.14M→1.32M 这一层落到订单面，≤48h）；(b) S6 链余 466 腿按 24 腿/片续（≤72h）"},
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
-  "activity_now": "r2610: four resident_red faces cleared -- year_caliber (check PASS, primary=effective_years), admit_cost_ladder (refresh -> PASS_IS_A_COST_ASSUMPTION, n_arms=4 survivors_20bp=[]), day_delta (DATA_ADVANCED, 13045 moves, 0 unexplained), astock_resid_veto_layer (cutoff 2026-12-07 == panel frontier, VETO_ADDS_VALUE, coverage 0.366 vs sample 0.375)",
-  "activity_now_round": 2610,
+  "activity_now": "r2612: 8% 组合波动翻成每本书的口径 —— 三个换算子（册数 sqrt3 / 有效赌注 sqrt(PR) / 精确广度 3/sqrt(1'Σ1)）在同一条线上差 10.2bp，单书 13.90%；但 ETF 最差 84 天里这本「8% 组合」实际跑 11.93%（+3.93pp，其中 2.22pp 来自每本书自己的波动也抬了）；若要求坏日子也只跑 8%，仓缩 0.6708、单书 9.32%、年化 14.63%→9.67%、回撤 -7.58%→-5.12%、夏普不变",
+  "activity_now_round": 2612,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2207,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2611,
+  "round_no": 2612,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,

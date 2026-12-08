@@ -1,0 +1,261 @@
+{
+ "schema": "three-book-risk-budget/v1",
+ "face": "results/three_book_risk_budget.json",
+ "generated": "2026-12-08T14:52:16+08:00",
+ "evidence_cutoff": "2026-12-07",
+ "question": "组合定 8% 波动，每本书该跑几个点；这个数在坏日子里还剩多少",
+ "window": {
+  "bars": 1677,
+  "first": "2020-01-06",
+  "last": "2026-12-07"
+ },
+ "inputs": {
+  "books": {
+   "etf": {
+    "face": "results/etf_nobond_vt.json",
+    "arm": "nobond_vt08 vol_target=8% n_hold=5 rebal=20 cost=10bp entry_lag=1",
+    "own_vol": 0.104394
+   },
+   "cb": {
+    "face": "results/cb_dual_low.json",
+    "arm": "n_hold=20 rebal=20 cost=10bp phase=0",
+    "own_vol": 0.128753
+   },
+   "carry": {
+    "face": "results/idx_fut_carry_search_rent.json",
+    "arm": "IC main contract, hedged excess (futures minus index), roll days zeroed",
+    "own_vol": 355.086857
+   }
+  },
+  "panels": [
+   {
+    "path": "results/etf_nobond_vt.json",
+    "size": 3414,
+    "mtime": "2026-12-08T11:31:46+08:00"
+   },
+   {
+    "path": "results/cb_dual_low.json",
+    "size": 18001,
+    "mtime": "2026-12-07T17:28:48+08:00"
+   },
+   {
+    "path": "results/idx_fut_carry_search_rent.json",
+    "size": 7925,
+    "mtime": "2026-11-23T03:11:13+08:00"
+   },
+   {
+    "path": "data/futures_daily/IC.csv",
+    "size": 118410,
+    "mtime": "2026-12-07T22:44:30+08:00"
+   }
+  ]
+ },
+ "corr": {
+  "matrix": [
+   [
+    1.0,
+    0.087284,
+    -0.048019
+   ],
+   [
+    0.087284,
+    1.0,
+    -0.04907
+   ],
+   [
+    -0.048019,
+    -0.04907,
+    1.0
+   ]
+  ],
+  "etf_cb": 0.0873,
+  "etf_carry": -0.048,
+  "cb_carry": -0.0491
+ },
+ "multipliers": {
+  "book_count": 1.7320508075688772,
+  "pr": 1.7249744152439908,
+  "breadth": 1.7377390960985455,
+  "sum_1sigma1": 2.980392,
+  "participation_ratio": 2.975537
+ },
+ "rulers": {
+  "book_count": {
+   "multiplier": 1.732051,
+   "per_book": {
+    "per_book_vol": 0.138564,
+    "vs_single_book_multiple": 1.732051,
+    "headroom_over_single_book_pp": 5.8564
+   },
+   "portfolio": {
+    "vol": 0.079738,
+    "cagr": 0.145802,
+    "sharpe": 1.747293,
+    "maxdd": -0.07559,
+    "worst_year": 0.019848,
+    "neg_years": 0,
+    "bars": 1677
+   }
+  },
+  "pr": {
+   "multiplier": 1.724974,
+   "per_book": {
+    "per_book_vol": 0.137998,
+    "vs_single_book_multiple": 1.724974,
+    "headroom_over_single_book_pp": 5.7998
+   },
+   "portfolio": {
+    "vol": 0.079412,
+    "cagr": 0.14518,
+    "sharpe": 1.747293,
+    "maxdd": -0.075287,
+    "worst_year": 0.019779,
+    "neg_years": 0,
+    "bars": 1677
+   }
+  },
+  "breadth": {
+   "multiplier": 1.737739,
+   "per_book": {
+    "per_book_vol": 0.139019,
+    "vs_single_book_multiple": 1.737739,
+    "headroom_over_single_book_pp": 5.9019
+   },
+   "portfolio": {
+    "vol": 0.08,
+    "cagr": 0.146302,
+    "sharpe": 1.747293,
+    "maxdd": -0.075834,
+    "worst_year": 0.019903,
+    "neg_years": 0,
+    "bars": 1677
+   }
+  }
+ },
+ "ruler_spread_bp": 10.21,
+ "stress": {
+  "q": 0.05,
+  "rule": "ETF daily return <= its 5% quantile",
+  "n_days": 84,
+  "n_bars": 1677,
+  "threshold_ret": -0.009527,
+  "corr": {
+   "etf_cb": 0.2007,
+   "etf_carry": 0.2322,
+   "cb_carry": 0.263
+  },
+  "multipliers": {
+   "book_count": 1.732051,
+   "pr": 1.644786,
+   "breadth": 1.431513,
+   "sum_1sigma1": 4.391897,
+   "participation_ratio": 2.705322
+  },
+  "realised_vol_pct": 11.9269,
+  "unconditional_vol_pct": 8.0,
+  "excess_over_target_pp": 3.9269,
+  "mean_ret_pct": -0.6311,
+  "uncond_mean_ret_pct": 0.0573,
+  "worst_day_pct": -5.4439,
+  "vol_ratio": 1.490856,
+  "cut_factor": 0.670755,
+  "per_book_if_stress_is_the_budget_pct": 9.3248
+ },
+ "price": {
+  "average_day_budget": {
+   "per_book_vol_pct": 13.9019,
+   "cagr": 0.146302,
+   "sharpe": 1.747293,
+   "maxdd": -0.075834,
+   "worst_year": 0.019903,
+   "vol": 0.08
+  },
+  "worst_day_budget": {
+   "per_book_vol_pct": 9.3248,
+   "cagr": 0.096696,
+   "sharpe": 1.747293,
+   "maxdd": -0.051175,
+   "worst_year": 0.014,
+   "vol": 0.05366
+  },
+  "delta": {
+   "cagr_pp": -4.9606,
+   "maxdd_pp": 2.4659,
+   "sharpe": 0.0
+  }
+ },
+ "capital_gates": {
+  "etf": {
+   "book_floor_cny": 0.0,
+   "floor_at_average_day_budget_cny": 0.0,
+   "floor_at_worst_day_budget_cny": 0.0
+  },
+  "cb": {
+   "book_floor_cny": 25850.2,
+   "floor_at_average_day_budget_cny": 44921.0,
+   "floor_at_worst_day_budget_cny": 30131.0
+  },
+  "carry": {
+   "book_floor_cny": 1137862.5,
+   "floor_at_average_day_budget_cny": 1977308.0,
+   "floor_at_worst_day_budget_cny": 1326290.0
+  }
+ },
+ "grid": [
+  {
+   "rho": 0.0,
+   "breadth": 1.732051,
+   "pr": 3.0,
+   "per_book_vol_breadth_pct": 13.8564,
+   "per_book_vol_pr_pct": 13.8564
+  },
+  {
+   "rho": 0.1,
+   "breadth": 1.581139,
+   "pr": 2.941176,
+   "per_book_vol_breadth_pct": 12.6491,
+   "per_book_vol_pr_pct": 13.7199
+  },
+  {
+   "rho": 0.25,
+   "breadth": 1.414214,
+   "pr": 2.666667,
+   "per_book_vol_breadth_pct": 11.3137,
+   "per_book_vol_pr_pct": 13.0639
+  },
+  {
+   "rho": 0.5,
+   "breadth": 1.224745,
+   "pr": 2.0,
+   "per_book_vol_breadth_pct": 9.798,
+   "per_book_vol_pr_pct": 11.3137
+  }
+ ],
+ "verdict": {
+  "word": "THREE_RULERS_AGREE_AND_THE_STRESS_TAKES_IT_BACK",
+  "rulers_agree": true,
+  "ruler_spread_bp": 10.21,
+  "ruler_line_bp": 25.0,
+  "stress_bites": true,
+  "stress_line_pp": 2.0,
+  "stress_excess_pp": 3.9269
+ },
+ "sentence": "三个换算子（册数、PR、精确广度）在 8% 线上落在 10.2bp 以内（上限 25bp），所以「按 PR 分」与「按册数分」在这批书上是同一句话：单书 13.90% 波动。但在 ETF 最差 84 天里，这本按 8% 定的组合实际跑到 11.93%（+3.93pp）：8% 是平均日的预算，不是坏日子的预算。 若把「坏日子也只跑 8%」当预算，仓要缩到 0.671 倍、单书风险降到 9.32%，年化 14.63% → 9.67%（-4.96pp）、最深回撤 -7.58% → -5.12%，夏普不变。",
+ "provenance": {
+  "parents": [
+   "results/three_book_breadth.json",
+   "results/three_book_wallet.json",
+   "research/TWO-BOOK-RISK-BUDGET.md"
+  ],
+  "reused": [
+   "three_book_wallet.load_books/align/vol_scale/stats",
+   "three_book_breadth.corr_matrix/pr_of_values/STRESS_Q"
+  ],
+  "not_new": "本面不重新定价任何一本书、不新造统计量：书来自父面的加载器，统计量来自父面的 stats，压力门来自父面的分位规则",
+  "honest_limit": [
+   "8% 是平均日波动目标，不是回撤目标；压力日读数用同一批 84 天，属事后口径",
+   "按乘子放大的仓假设零融资成本、可无限分割；真实保证金/借券成本未建模",
+   "书在窗口末的 vol 用全窗估计（因果版已在 r2607 面里量过，本面沿用同一批书）"
+  ]
+ }
+}

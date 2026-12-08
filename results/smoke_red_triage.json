@@ -1,17 +1,31 @@
 {
- "source_ts": "2026-12-07T07:38:27",
- "legs": 863,
- "pass": 863,
- "fail": 0,
- "unverified": 0,
+ "source_ts": "2026-12-08T14:47:51",
+ "legs": 879,
+ "pass": 877,
+ "fail": 1,
+ "unverified": 1,
  "counts": {
   "EXCEPTION": 0,
   "SUBCHAIN_FAILED": 0,
   "CONTRADICTION": 0,
-  "STALE_OR_MISSING": 0,
+  "STALE_OR_MISSING": 1,
   "UNCLASSIFIED": 0
  },
- "rows": [],
- "fix_order": [],
+ "rows": [
+  {
+   "leg": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
+   "subject": "published arms re-derive on the same engine",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | STALE: upstream receipts moved since this face was written (admission)"
+  }
+ ],
+ "fix_order": [
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
+   "detail": "exit=1 | STALE: upstream receipts moved since this face was written (admission)"
+  }
+ ],
  "legs_face": "logs/smoke_legs.json"
 }
