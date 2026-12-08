@@ -1,0 +1,120 @@
+{
+ "machine": "bm-c",
+ "generated": "2026-12-08T23:36:58+0800",
+ "verdict": "ALL_ATTRIBUTED",
+ "resident_red_from_chain": [
+  {
+   "leg": "lane_source_truth",
+   "rc": "3"
+  },
+  {
+   "leg": "update_repo",
+   "rc": "2"
+  },
+  {
+   "leg": "etf_book_atlas_family",
+   "rc": "2"
+  },
+  {
+   "leg": "etf_book_phase_atlas_arms",
+   "rc": "2"
+  },
+  {
+   "leg": "etf_book_buffer_floor",
+   "rc": "2"
+  }
+ ],
+ "buckets": {
+  "SOURCE_DOWN": 1,
+  "NOT_A_CHECK": 1,
+  "UPSTREAM_MISSING": 3
+ },
+ "needs_a_look": [],
+ "rows": [
+  {
+   "leg": "lane_source_truth",
+   "argv": [
+    "python",
+    "scripts/lane_source_truth.py",
+    "--check",
+    "--json",
+    "results/lane_source_truth.json"
+   ],
+   "rc": 3,
+   "elapsed_sec": 1.1,
+   "bucket": "SOURCE_DOWN",
+   "matched": "source_down",
+   "wrote": [
+    "results\\lane_source_truth.json"
+   ],
+   "wrote_count": 1,
+   "tail": "...`data_lane_freshness.py certify`\netf_panel      PASS                   panel_tail=2026-12-08 expected=2026-12-08 files=40/936 log_fail=0/0\n               why: panel tail 2026-12-08 == expected 2026-12-08 read from sample 40/936; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify`\nmoneyflow      SOURCE_DOWN            panel_tail=2026-11-20 expected=2026-12-08 files=40/5228 log_fail=40/40\n               why: panel tail 2026-11-20 < expected 2026-12-08 and 40 of 40 logged lines are source-failure verbs\nwrote results\\lane_source_truth.json",
+   "chain_rc": "3"
+  },
+  {
+   "leg": "update_repo",
+   "rc": "2",
+   "chain_rc": "2",
+   "bucket": "NOT_A_CHECK",
+   "matched": "",
+   "wrote": [],
+   "wrote_count": 0,
+   "elapsed_sec": 0.0,
+   "argv": [
+    "python",
+    "scripts/update_repo.py",
+    "--takeover"
+   ],
+   "tail": "这条腿只声明了一条命令（scripts/update_repo.py --takeover），没有只读半边可复问；从这里重跑它等于做一次 refresh，故不跑"
+  },
+  {
+   "leg": "etf_book_atlas_family",
+   "argv": [
+    "python",
+    "scripts/etf_book_atlas_arms_rebuild.py",
+    "--check-world"
+   ],
+   "rc": 2,
+   "elapsed_sec": 0.1,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "stale",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "stale: 8 of 11 arm faces are not on world 432dfe8c4783e23d (bar 2026-12-08) -- buffer_k10@2026-12-07/behind, buffer_k20@2026-12-07/behind, buffer_k40@2026-12-07/behind, cost0@2026-12-07/behind, cost05@2026-12-04/behind, cost20@2026-12-04/behind, cost40@2026-12-04/behind, buffer_k05_cost20@2026-12-04/behind",
+   "chain_rc": "2"
+  },
+  {
+   "leg": "etf_book_phase_atlas_arms",
+   "argv": [
+    "python",
+    "scripts/etf_book_phase_atlas_arms.py",
+    "--check"
+   ],
+   "rc": 2,
+   "elapsed_sec": 0.1,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "stale",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "face is stale: MIXED_WORLDS -- 8 arm face(s) priced on another panel (432dfe8c4783e23d,88a32646bfc409ac,d271aab67d1e8200); the remedy is an engine re-price of [buffer_k05_cost20,buffer_k10,buffer_k20,buffer_k40,cost0,cost05,cost20,cost40], not a re-aggregation",
+   "chain_rc": "2"
+  },
+  {
+   "leg": "etf_book_buffer_floor",
+   "argv": [
+    "python",
+    "scripts/etf_book_phase_atlas_arms.py",
+    "--floor-check"
+   ],
+   "rc": 2,
+   "elapsed_sec": 0.1,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "stale",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "floor is stale: priced on cutoff '2026-12-07' -- a source face is priced later than this one (etf_book_phase_atlas.json(2026-12-08>2026-12-07),etf_book_phase_atlas_buffer_k05.json(2026-12-08>2026-12-07),etf_book_phase_atlas_buffer_k02.json(2026-12-08>2026-12-07)); drift=.arms.buffer_k02.median_band_pp (6.878 vs 6.841); .arms.buffer_k02.median_delta_pp (0.025 vs -0.02); .arms.buffer_k05.median_band_pp (6.729 vs 6.802); .arms.buffer_k05.median_delta_pp (0.02 vs 0.037); .arms.buffer_k10 (only on one side); .arms.buffer_k20 (only on one side); .arms.buffer_k40 (only on",
+   "chain_rc": "2"
+  }
+ ],
+ "note": "bucket 来自该腿自己的 check 输出，不是猜的；wrote 列出那次 check 期间 mtime 变了的文件（检查分支是否真的只读）"
+}
