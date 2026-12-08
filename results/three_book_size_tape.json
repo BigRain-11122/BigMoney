@@ -1,0 +1,175 @@
+{
+ "schema": "three-book-size-tape/v1",
+ "face": "results/three_book_size_tape.json",
+ "generated": "2026-12-08T15:25:47+08:00",
+ "evidence_cutoff": "2026-12-07",
+ "question": "今天收盘，三本书各配几个点、多少钱",
+ "window": {
+  "bars": 1677,
+  "common_bars": 1617,
+  "first": "2020-01-06",
+  "last": "2026-12-07",
+  "warmup_dropped": 60
+ },
+ "ruler": {
+  "target_portfolio_vol": 0.08,
+  "rolling_window_bars": 60,
+  "cost_bp_side": 5.0,
+  "vol_floor": 0.01,
+  "formula": "s=T*3/sqrt(1'Σ1); w_i=s/(3*v_i); 组合波动=(s/3)*sqrt(1'Σ1)=T"
+ },
+ "arm_constant": {
+  "root_sum": 1.726381,
+  "per_book_vol_pct": 13.9019,
+  "weights": {
+   "etf": 0.443893,
+   "cb": 0.359912,
+   "carry": 0.000131
+  },
+  "cny": {
+   "etf": 443892.52,
+   "cb": 359912.32,
+   "carry": 130.5
+  }
+ },
+ "arm_rolling": {
+  "root_sum_today": 1.727766,
+  "per_book_vol_today_pct": 13.8908,
+  "corr_today": {
+   "etf_cb": 0.057,
+   "etf_carry": -0.1421,
+   "cb_carry": 0.0777
+  }
+ },
+ "today": {
+  "bar": "2026-12-07",
+  "books": {
+   "etf": {
+    "trailing_vol_pct": 9.0812,
+    "full_window_vol_pct": 10.4394,
+    "weight_rolling": 0.509873,
+    "weight_constant": 0.443893,
+    "cny_rolling": 509873.25,
+    "cny_constant": 443892.52,
+    "target_risk_cny": 46302.59
+   },
+   "cb": {
+    "trailing_vol_pct": 6.5504,
+    "full_window_vol_pct": 12.8753,
+    "weight_rolling": 0.706868,
+    "weight_constant": 0.359912,
+    "cny_rolling": 706868.0,
+    "cny_constant": 359912.32,
+    "target_risk_cny": 46302.68
+   },
+   "carry": {
+    "trailing_vol_pct": 41091.3071,
+    "full_window_vol_pct": 35508.6857,
+    "weight_rolling": 0.000113,
+    "weight_constant": 0.000131,
+    "cny_rolling": 112.68,
+    "cny_constant": 130.5,
+    "target_risk_cny": 46433.18,
+    "lots_at_per_lot_risk": 0.5101
+   }
+  }
+ },
+ "full_window": {
+  "constant": {
+   "bars": 1677,
+   "vol": 0.08,
+   "cagr": 0.14630167077460743,
+   "sharpe": 1.7472925298204136,
+   "maxdd": -0.07583399953179726,
+   "turnover_per_bar": 0.0,
+   "cost_pa": 0.0,
+   "leverage_mean": 0.8039353382917885,
+   "worst_day": -0.054438798575678474
+  },
+  "rolling": {
+   "bars": 1617,
+   "vol": 0.0916580652126127,
+   "cagr": 0.16508938475435753,
+   "sharpe": 1.713366088812534,
+   "maxdd": -0.1475592704148223,
+   "turnover_per_bar": 0.020366586510195277,
+   "cost_pa": 0.002484723554243824,
+   "leverage_mean": 1.0144631432966023,
+   "worst_day": -0.04436738355446219
+  }
+ },
+ "common_window": {
+  "constant": {
+   "bars": 1617,
+   "vol": 0.0752266362175716,
+   "cagr": 0.14968637121002382,
+   "sharpe": 1.8923500595420792,
+   "maxdd": -0.062109465426604005,
+   "turnover_per_bar": 0.0,
+   "cost_pa": 0.0,
+   "leverage_mean": 0.8039353382917886,
+   "worst_day": -0.030780578194935376
+  },
+  "rolling": {
+   "bars": 1617,
+   "vol": 0.0916580652126127,
+   "cagr": 0.16508938475435753,
+   "sharpe": 1.713366088812534,
+   "maxdd": -0.1475592704148223,
+   "turnover_per_bar": 0.020366586510195277,
+   "cost_pa": 0.002484723554243824,
+   "leverage_mean": 1.0144631432966023,
+   "worst_day": -0.04436738355446219
+  }
+ },
+ "stress": {
+  "q": 0.05,
+  "rule": "ETF daily return <= its 5% quantile",
+  "constant": {
+   "n_days": 77,
+   "vol_pct": 8.574,
+   "mean_daily_pct": -0.5658,
+   "worst_day_pct": -3.0781,
+   "mean_leverage": 0.803935,
+   "mean_weight_sum": 0.803935
+  },
+  "rolling": {
+   "n_days": 77,
+   "vol_pct": 11.0002,
+   "mean_daily_pct": -0.6646,
+   "worst_day_pct": -4.4345,
+   "mean_leverage": 0.990061,
+   "mean_weight_sum": 0.990061
+  }
+ },
+ "verdict": {
+  "word": "ROLLING_RULER_ADDS_LEVERAGE_IN_STRESS",
+  "stress_leverage_gap": 0.186126,
+  "sharpe_gap": -0.179,
+  "cagr_gap_pp": 1.5403,
+  "vol_gap_pp": 1.6431,
+  "maxdd_gap_pp": -8.545,
+  "turnover_ratio": null,
+  "constant_per_book_vol_pct": 13.9019,
+  "rolling_per_book_vol_today_pct": 13.8908
+ },
+ "sentence": "常数尺把 8% 的组合波动翻成单书 13.90%，一年动 0 次仓；滚动尺今天翻成单书 13.89%（按期日相关矩阵），一年动 49 次。在 ETF 最差 77 天里，常数尺平均杠杆 0.8039、组合跑到 8.57%；滚动尺平均杠杆 0.9901、跑到 11.00%。全窗（共同 1617 bar）常数尺 CAGR 14.97% / 夏普 1.892 / 最深回撤 -6.21%，滚动尺 16.51% / 1.713 / -14.76%（差 +1.54pp 年化、-8.54pp 回撤）。两个口径的单书风险目标今天几乎一样（13.90% vs 13.89%），但金额差了 51%：风险目标一样不等于下一样多的钱，钱是按各自的波动倒推算出来的。",
+ "provenance": {
+  "parents": [
+   "results/three_book_wallet.json",
+   "results/three_book_breadth.json",
+   "results/three_book_risk_budget.json"
+  ],
+  "reused": [
+   "three_book_wallet.load_books/align/daily_vol/stats/TARGET_VOL/WALLET_CNY",
+   "three_book_breadth.corr_matrix/STRESS_Q/TRAIL"
+  ],
+  "not_new": "本面不重新定价任何一本书、不新造统计量：书来自父面加载器，相关算自父面同一算法，压力门沿用父面同一分位",
+  "honest_limit": [
+   "5bp/边换手成本是假设不是实测；真实冲击成本随名字与时段变化",
+   "滚动相关 60 根窗在相关突然跳变时滞后，跳变当天仍按旧相关定仓",
+   "书在窗口内的波动被当成可即时达成；没有建模保证金、借券费、最小交易单位",
+   "压力日集合仍是全窗 5% 分位（事后口径），只用来读两臂差异，不当作可交易信号"
+  ]
+ }
+}

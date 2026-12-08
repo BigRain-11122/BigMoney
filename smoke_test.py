@@ -8298,6 +8298,14 @@ def main() -> int:
              "scripts/etf_book_brake_sensitivity.py", ["--selftest"]),
             ("product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
              "scripts/etf_book_brake_sensitivity.py", ["--check"]),
+            # r2613: r2612 stopped at the multiplier (13.90% per book). This face asks the
+            # question that has to be answered every day -- how many points does each book
+            # get today -- and prints the constant ruler against a rolling one (60-bar corr
+            # and vol, strictly causal) on the worst days and over the full window.
+            ("product: three_book_size_tape (does the multiplier have to move with the tape?)",
+             "scripts/three_book_size_tape.py", ["selftest"]),
+            ("product: three_book_size_tape (today's tickets and both arms re-derive)",
+             "scripts/three_book_size_tape.py", ["check"]),
             # r2555: r2553 priced the width bill and r2554 showed the brakes never touch it;
             # neither asked what the wider book actually holds. Sweeping one book's width with
             # the attribution engine shows commodity weight falling 25.2% -> 11.2% while equity
