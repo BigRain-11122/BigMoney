@@ -94,6 +94,9 @@ def _load(path):
         return json.load(fh)
 
 
+VOLATILE = ("generated",)
+
+
 def _digest(path):
     if not os.path.exists(path):
         return None
@@ -102,6 +105,35 @@ def _digest(path):
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def _strip_volatile(obj):
+    if isinstance(obj, dict):
+        return {k: _strip_volatile(v) for k, v in obj.items() if k not in VOLATILE}
+    if isinstance(obj, list):
+        return [_strip_volatile(v) for v in obj]
+    return obj
+
+
+def _digest_face(path):
+    """Fingerprint a JSON receipt by what it says, not when it was written.
+
+    The check leg already excludes VOLATILE keys when it compares two faces; if the
+    fingerprint kept them, rewriting the same reading with a new `generated` stamp would
+    still read as "the input moved" and the face could never be brought back to OK
+    (r1934/r2602 kinship: STALE means the input changed, not that it was touched).
+    Non-JSON payloads fall back to a byte digest.
+    """
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            payload = json.load(fh)
+    except (ValueError, UnicodeDecodeError):
+        return _digest(path)
+    canon = json.dumps(_strip_volatile(payload), ensure_ascii=False, sort_keys=True,
+                       separators=(",", ":"))
+    return hashlib.sha256(canon.encode("utf-8")).hexdigest()
 
 
 # ------------------------------------------------------------------- doors
@@ -292,16 +324,16 @@ def build():
         "elected_line": line,
         "inputs": {
             "supply_candidates": {"path": os.path.relpath(SUPPLY, ROOT), "generated": (supply or {}).get("generated"),
-                                  "sha256": _digest(SUPPLY)},
+                                  "sha256": _digest_face(SUPPLY)},
             "elected_ruler_phases": {"path": os.path.relpath(PHASES, ROOT), "asof": (phases or {}).get("asof"),
-                                     "sha256": _digest(PHASES)},
+                                     "sha256": _digest_face(PHASES)},
             "ruler_election": {"path": os.path.relpath(ELECTION, ROOT), "asof": (election or {}).get("asof"),
-                               "sha256": _digest(ELECTION)},
+                               "sha256": _digest_face(ELECTION)},
             "capacity_frontier_wide": {"path": os.path.relpath(FRONTIER, ROOT),
-                                       "sha256": _digest(FRONTIER)},
+                                       "sha256": _digest_face(FRONTIER)},
             "width_vol_tradeoff": {"path": os.path.relpath(WIDTH_VT, ROOT),
                                    "evidence_cutoff": (wvt or {}).get("evidence_cutoff"),
-                                   "sha256": _digest(WIDTH_VT)},
+                                   "sha256": _digest_face(WIDTH_VT)},
         },
         "candidates": rows,
         "n_candidates": len(rows),
@@ -349,7 +381,8 @@ def _now():
 
 
 # ------------------------------------------------------------------- check
-VOLATILE = ("generated",)
+# VOLATILE is declared next to the digests: the comparison and the fingerprint
+# have to drop the same keys, or a face can never come back to OK.
 
 
 def _comparable(obj):
@@ -462,6 +495,33 @@ def selftest():
 
     # 10. the open-instruction never claims a door that is not shut
     leg("open_instruction_none", _open_instruction(None, yg, cg, rg).startswith("no door is shut"))
+
+    # 11. the fingerprint tracks what a receipt says, not when it was written: a run that
+    #     only moves `generated` must not make the face look stale (the 14:02/14:18 window
+    #     that reddened this leg was exactly that), while a real change must still show up.
+    import tempfile
+    fd, tmp = tempfile.mkstemp(suffix=".json")
+    os.close(fd)
+    try:
+        base = {"verdict": "NONE_PASSES_THE_FIRST_DOOR", "n_candidates": 4}
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(dict(base, generated="2026-12-08T14:02:16+0800"), fh, sort_keys=True)
+        first = _digest_face(tmp)
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(dict(base, generated="2026-12-08T15:00:00+0800"), fh, sort_keys=True)
+        leg("digest_ignores_run_stamp", _digest_face(tmp) == first)
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(dict(base, n_candidates=5, generated="2026-12-08T15:00:00+0800"),
+                      fh, sort_keys=True)
+        leg("digest_sees_real_change", _digest_face(tmp) != first)
+        with open(tmp, "w", encoding="utf-8") as fh:
+            json.dump(dict(base, generated="2026-12-08T14:02:16+0800"), fh, indent=1)
+        leg("digest_ignores_formatting", _digest_face(tmp) == first)
+    finally:
+        try:
+            os.remove(tmp)
+        except OSError:
+            pass
 
     if bad:
         print("SELFTEST FAILED %d/%d: %s" % (len(bad), ok + len(bad), ", ".join(bad)))
