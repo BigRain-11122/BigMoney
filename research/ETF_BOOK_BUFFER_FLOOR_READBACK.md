@@ -7,29 +7,29 @@ r1354 用五个臂拟合出 **%+.3fpp / 单位 k**，再沿这条线外推到 k=
 | 读数 | 值 |
 |---|---|
 | 拟合预测 (k=0.30) | +0.419pp |
-| 实测中位 | +0.683pp |
-| 差 | +0.264pp (容差 1.056pp) |
+| 实测中位 | +0.762pp |
+| 差 | +0.343pp (容差 1.056pp) |
 | 拟合自身最大样本内残差 | 0.352pp |
 
 判决：**HOLDS**
 
 | n | R | 中位 CAGR | 基线 | Δ |
 |---|---|---|---|---|
-| 3 | 10 | +12.16pp | +10.53pp | +1.640pp |
-| 3 | 20 | +9.76pp | +8.71pp | +1.045pp |
-| 3 | 40 | +6.06pp | +6.83pp | -0.765pp |
-| 5 | 10 | +12.31pp | +11.05pp | +1.255pp |
-| 5 | 20 | +9.79pp | +9.38pp | +0.405pp |
-| 5 | 40 | +8.06pp | +8.10pp | -0.030pp |
-| 8 | 10 | +12.22pp | +11.54pp | +0.680pp |
-| 8 | 20 | +10.00pp | +9.94pp | +0.060pp |
-| 8 | 40 | +8.60pp | +7.80pp | +0.795pp |
-| 12 | 10 | +11.64pp | +10.96pp | +0.685pp |
-| 12 | 20 | +9.82pp | +9.16pp | +0.655pp |
-| 12 | 40 | +8.37pp | +7.26pp | +1.105pp |
+| 3 | 10 | +12.16pp | +10.53pp | +1.635pp |
+| 3 | 20 | +9.76pp | +8.74pp | +1.015pp |
+| 3 | 40 | +6.06pp | +6.62pp | -0.565pp |
+| 5 | 10 | +12.31pp | +11.02pp | +1.290pp |
+| 5 | 20 | +9.79pp | +9.01pp | +0.785pp |
+| 5 | 40 | +8.06pp | +7.61pp | +0.455pp |
+| 8 | 10 | +12.22pp | +11.48pp | +0.740pp |
+| 8 | 20 | +10.00pp | +9.81pp | +0.185pp |
+| 8 | 40 | +8.60pp | +7.71pp | +0.885pp |
+| 12 | 10 | +11.64pp | +10.97pp | +0.665pp |
+| 12 | 20 | +9.82pp | +9.16pp | +0.660pp |
+| 12 | 40 | +8.37pp | +7.14pp | +1.225pp |
 
 - the fit says +0.419pp at k=0.30 (slope +1.110, intercept +0.086)
-- the harvested arm's own 12 cells say +0.683pp (median)
-- gap +0.264pp against tolerance 1.056pp = 3.0x the fit's largest in-sample residual (0.352pp, floored at 0.05)
-- cell spread of the same arm: -0.765 .. +1.640pp (12 cells), i.e. the median is not the book
+- the harvested arm's own 12 cells say +0.762pp (median)
+- gap +0.344pp against tolerance 1.056pp = 3.0x the fit's largest in-sample residual (0.352pp, floored at 0.05)
+- cell spread of the same arm: -0.565 .. +1.635pp (12 cells), i.e. the median is not the book
 - the line predicts a point it never saw, on the widest gap it spans -- the extrapolated k is a continuation of a measured slope, not a guess

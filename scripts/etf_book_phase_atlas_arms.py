@@ -1678,7 +1678,11 @@ def readback_of(floor, arm, base):
             "rule": READBACK_RULE, "buffer_k": READBACK_K,
             "floor_face": os.path.basename(FLOOR_OUT), "arm_face": os.path.basename(READBACK_FACE),
             "predicted_pp": round(pred, 3), "observed_pp": round(obs, 3),
-            "gap_pp": round(gap, 3), "tolerance_pp": round(tol, 3),
+            # 印出来的三个数必须能自己加起来：gap 从**已舍入**的两个操作数算，
+            # 否则 0.762 - 0.419 = 0.343 与 gap 0.344 在页面上一对账就打架。判词仍用
+            # 未舍入的 (gap, tol)，改的只是公开读数之间的算术自洽（r1644 姊妹面）。
+            "gap_pp": round(abs(round(obs, 3) - round(pred, 3)), 3),
+            "tolerance_pp": round(tol, 3),
             "max_in_sample_residual_pp": round(max(resid), 3),
             "cells": rows, "verdict": label, "verdict_reasons": reasons}
 
