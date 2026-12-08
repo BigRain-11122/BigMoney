@@ -8306,6 +8306,14 @@ def main() -> int:
              "scripts/three_book_size_tape.py", ["selftest"]),
             ("product: three_book_size_tape (today's tickets and both arms re-derive)",
              "scripts/three_book_size_tape.py", ["check"]),
+            # r2614: that same ticket prints carry at 130 CNY because the ruler divides one
+            # book's vol expressed in index points by two books' vol expressed in returns.
+            # This face converts the column to return-on-notional and measures what the slip
+            # actually moved: performance by 5 thousandths of a Sharpe, leverage by 0.79 turns.
+            ("product: three_book_size_units (points vs returns: which column is off)",
+             "scripts/three_book_size_units.py", ["selftest"]),
+            ("product: three_book_size_units (the corrected ticket re-derives)",
+             "scripts/three_book_size_units.py", ["check"]),
             # r2555: r2553 priced the width bill and r2554 showed the brakes never touch it;
             # neither asked what the wider book actually holds. Sweeping one book's width with
             # the attribution engine shows commodity weight falling 25.2% -> 11.2% while equity
