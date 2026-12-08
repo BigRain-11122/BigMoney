@@ -1,13 +1,13 @@
 # does every mark in the carry book still have a quote behind it?
 
-verdict **BOOK_MARKS_SUPPORTED** | book (results\idx_fut_carry_paper\LEDGER.json) | generated 2026-12-08T09:35:19
+verdict **BOOK_MARKS_SUPPORTED** | book (results\idx_fut_carry_paper\LEDGER.json) | generated 2026-12-08T18:11:06
 
 34 bar(s) of 2 account(s) carry **0 mark(s) no contract panel on disk can reproduce**, holding **CNY 0** of absolute P&L. A bar that cannot be re-derived is not a wrong number -- it is a number whose evidence is gone.
 
 | product | holds | bars | last bar | panel last quote | unbacked | what they are |
 |---|---|---|---|---|---|---|
-| IC | IC2612 | 17 | 2026-12-07 | 2026-12-07 | 0 |  |
-| IM | IM2612 | 17 | 2026-12-07 | 2026-12-07 | 0 |  |
+| IC | IC2612 | 17 | 2026-12-07 | 2026-12-08 | 0 |  |
+| IM | IM2612 | 17 | 2026-12-07 | 2026-12-08 | 0 |  |
 
 ## the bars, one by one
 
@@ -15,8 +15,8 @@ verdict **BOOK_MARKS_SUPPORTED** | book (results\idx_fut_carry_paper\LEDGER.json
 
 | product | csv files | newest file | written | directory written |
 |---|---|---|---|---|
-| IC | 121 | IC2612.csv | 2026-12-07T23:01:26 | 2026-12-07T23:01:34 |
-| IM | 55 | IM2612.csv | 2026-12-07T23:01:34 | 2026-12-07T23:01:34 |
+| IC | 121 | IC2612.csv | 2026-12-08T18:10:57 | 2026-12-08T18:11:05 |
+| IM | 55 | IM2612.csv | 2026-12-08T18:11:05 | 2026-12-08T18:11:05 |
 
 A book bar dated after every file in the panel cannot have come from those files. When that is true the two readings above stop being symmetric: the splice reading needs a writer that is not on this disk, while the lost-row reading needs the panel to have gone backwards without a file being written. This face says which dates and which files; it does not pick between them.
 

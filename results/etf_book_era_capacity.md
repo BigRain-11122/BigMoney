@@ -1,18 +1,18 @@
 # ETF book -- capacity by year
 
-Generated 2026-12-07T18:52:47+08:00 (panel bar 2026-12-07). Line = 1.0% of the weakest slot's 20-bar ADV; lens = 1M (1,000,000 CNY).
+Generated 2026-12-08T18:24:03+08:00 (panel bar 2026-12-08). Line = 1.0% of the weakest slot's 20-bar ADV; lens = 1M (1,000,000 CNY).
 
 ## What the years say
 
 - the 1M lens fits in 10 of 11 measured years -- it starts fitting in 2016, and the last year that refused it is 2015
-- the same five-slot trade carried 602,440 CNY at the line in 2015 and 4,934,481 CNY on the latest bar -- 8.19x in 11 years, and that growth is the ETF market's, not the book's
-- this face's reading on the latest bar, 0.2027%, reproduces the gate's published 0.2027%
+- the same five-slot trade carried 602,440 CNY at the line in 2015 and 3,248,911 CNY on the latest bar -- 5.39x in 11 years, and that growth is the ETF market's, not the book's
+- this face's reading on the latest bar, 0.3078%, reproduces the gate's published 0.3078%
 
 ## Years
 
 | year | first bar | names | reading % of ADV | capital at the line (CNY) | per name (CNY) | binding | admits the lens |
 |---|---|---|---|---|---|---|---|
-| latest | 2026-12-07 | 5 | 0.2027 | 4,934,481 | 986,896 | 159887 | yes |
+| latest | 2026-12-08 | 5 | 0.3078 | 3,248,911 | 649,782 | 562060 | yes |
 | 2015 | 2015-01-05 | 5 | 1.6599 | 602,440 | 120,488 | 510010 | no |
 | 2016 | 2016-01-04 | 5 | 0.7243 | 1,380,733 | 276,146 | 518880 | yes |
 | 2017 | 2017-01-03 | 5 | 0.8671 | 1,153,242 | 230,648 | 159920 | yes |
