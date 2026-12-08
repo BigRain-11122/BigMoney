@@ -1,0 +1,812 @@
+{
+ "generated": "2026-12-08T10:29:15",
+ "face": "cb_gate_floor_occupancy",
+ "question": "the kill window is 1.32pp wide -- does the book ever sit in it, and can a floor line be set inside it at daily resolution?",
+ "evidence_cutoff": "2026-12-07",
+ "source_face": "results/cb_gate_floor_funding.json (same cells, replayed for the drawdown path)",
+ "spec": {
+  "refill_qs": [
+   0.8,
+   0.75,
+   0.7,
+   0.65,
+   0.6,
+   0.55,
+   0.5,
+   0.45
+  ],
+  "keep": 0.25,
+  "gate_q": 0.8,
+  "empty_band_refill_q": 0.8,
+  "bar_step_pp": 1.0,
+  "knife_bars": 10,
+  "jump_fraction": 0.5,
+  "window_tol_pp": 1e-06,
+  "window_source": "re-derived here via cb_gate_floor_funding.arm_b_verdict on the same cells",
+  "occupancy": "|drawdown| in [lo, hi] of the parent's kill window, counted per bar and per episode",
+  "jump": "max one-bar deepening taken while |dd| has reached lo -- the resolution a close-driven kill rule fires at"
+ },
+ "panel": {
+  "rows": 814125,
+  "codes": 1066,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-12-07"
+ },
+ "window": {
+  "lo_pp": 20.993904521676154,
+  "hi_pp": 22.317317133931592,
+  "width_pp": 1.3234126122554368,
+  "floors_inside": [
+   21,
+   22
+  ]
+ },
+ "window_verdict": "KILL_WINDOW_IS_1.32PP_WIDE",
+ "rows": [
+  {
+   "bars": 4717,
+   "bars_in_window": 72,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 72,
+   "share_of_life_in_window": 0.015263938944244222,
+   "n_episodes": 9,
+   "max_episode_bars": 40,
+   "max_episode_days": 64,
+   "episodes": [
+    {
+     "start_i": 2661,
+     "bars": 8,
+     "deepest_pp": 21.852285421202822,
+     "end_i": 2668,
+     "start": "2018-06-19",
+     "end": "2018-06-28",
+     "days": 10
+    },
+    {
+     "start_i": 2670,
+     "bars": 1,
+     "deepest_pp": 21.052636010701875,
+     "end_i": 2670,
+     "start": "2018-07-02",
+     "end": "2018-07-02",
+     "days": 1
+    },
+    {
+     "start_i": 2673,
+     "bars": 2,
+     "deepest_pp": 21.136471510251965,
+     "end_i": 2674,
+     "start": "2018-07-05",
+     "end": "2018-07-06",
+     "days": 2
+    },
+    {
+     "start_i": 2704,
+     "bars": 2,
+     "deepest_pp": 21.227324111388114,
+     "end_i": 2705,
+     "start": "2018-08-17",
+     "end": "2018-08-20",
+     "days": 4
+    },
+    {
+     "start_i": 2720,
+     "bars": 40,
+     "deepest_pp": 22.317317133931592,
+     "end_i": 2759,
+     "start": "2018-09-10",
+     "end": "2018-11-12",
+     "days": 64
+    },
+    {
+     "start_i": 2768,
+     "bars": 3,
+     "deepest_pp": 21.056586708779477,
+     "end_i": 2770,
+     "start": "2018-11-23",
+     "end": "2018-11-27",
+     "days": 5
+    },
+    {
+     "start_i": 2772,
+     "bars": 1,
+     "deepest_pp": 20.995605486244028,
+     "end_i": 2772,
+     "start": "2018-11-29",
+     "end": "2018-11-29",
+     "days": 1
+    },
+    {
+     "start_i": 2783,
+     "bars": 14,
+     "deepest_pp": 22.222885501759826,
+     "end_i": 2796,
+     "start": "2018-12-14",
+     "end": "2019-01-04",
+     "days": 22
+    },
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.993904521676154,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 22.317317133931592,
+   "deepest_date": "2018-10-18",
+   "current_dd_pp": 11.333656424159466,
+   "jumps": {
+    "max_deepen_pp": 2.8865424476928636,
+    "n_deepen": 40,
+    "median_deepen_pp": 0.09992529540082118,
+    "bars_at_least_half_window": 3
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.8,
+   "band_pp": 0.0,
+   "maxdd_pp": 22.317317133931592,
+   "breach_bar_at_window_top": 2742,
+   "verdict": "LINE_IS_DECIDED_BY_ONE_BAR"
+  },
+  {
+   "bars": 4717,
+   "bars_in_window": 1,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 1,
+   "share_of_life_in_window": 0.00021199915200339198,
+   "n_episodes": 1,
+   "max_episode_bars": 1,
+   "max_episode_days": 1,
+   "episodes": [
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.993904521676154,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 20.993904521676154,
+   "deepest_date": "2021-02-08",
+   "current_dd_pp": 9.189775985472505,
+   "jumps": {
+    "max_deepen_pp": 0.44625422384280133,
+    "n_deepen": 1,
+    "median_deepen_pp": 0.44625422384280133,
+    "bars_at_least_half_window": 0
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.75,
+   "band_pp": 5.000000000000004,
+   "maxdd_pp": 20.993904521676154,
+   "breach_bar_at_window_top": null,
+   "verdict": "WINDOW_IS_A_KNIFE_EDGE"
+  },
+  {
+   "bars": 4717,
+   "bars_in_window": 1,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 1,
+   "share_of_life_in_window": 0.00021199915200339198,
+   "n_episodes": 1,
+   "max_episode_bars": 1,
+   "max_episode_days": 1,
+   "episodes": [
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.99390452167622,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 20.99390452167622,
+   "deepest_date": "2021-02-08",
+   "current_dd_pp": 9.189775985472481,
+   "jumps": {
+    "max_deepen_pp": 0.44625422384280133,
+    "n_deepen": 1,
+    "median_deepen_pp": 0.44625422384280133,
+    "bars_at_least_half_window": 0
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.7,
+   "band_pp": 10.000000000000009,
+   "maxdd_pp": 20.99390452167622,
+   "breach_bar_at_window_top": null,
+   "verdict": "WINDOW_IS_A_KNIFE_EDGE"
+  },
+  {
+   "bars": 4717,
+   "bars_in_window": 1,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 1,
+   "share_of_life_in_window": 0.00021199915200339198,
+   "n_episodes": 1,
+   "max_episode_bars": 1,
+   "max_episode_days": 1,
+   "episodes": [
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.99390452167622,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 20.99390452167622,
+   "deepest_date": "2021-02-08",
+   "current_dd_pp": 9.189775985472648,
+   "jumps": {
+    "max_deepen_pp": 0.44625422384280133,
+    "n_deepen": 1,
+    "median_deepen_pp": 0.44625422384280133,
+    "bars_at_least_half_window": 0
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.65,
+   "band_pp": 15.000000000000002,
+   "maxdd_pp": 20.99390452167622,
+   "breach_bar_at_window_top": null,
+   "verdict": "WINDOW_IS_A_KNIFE_EDGE"
+  },
+  {
+   "bars": 4717,
+   "bars_in_window": 1,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 1,
+   "share_of_life_in_window": 0.00021199915200339198,
+   "n_episodes": 1,
+   "max_episode_bars": 1,
+   "max_episode_days": 1,
+   "episodes": [
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.99390452167622,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 20.99390452167622,
+   "deepest_date": "2021-02-08",
+   "current_dd_pp": 9.18977598547256,
+   "jumps": {
+    "max_deepen_pp": 0.44625422384280133,
+    "n_deepen": 1,
+    "median_deepen_pp": 0.44625422384280133,
+    "bars_at_least_half_window": 0
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.6,
+   "band_pp": 20.000000000000007,
+   "maxdd_pp": 20.99390452167622,
+   "breach_bar_at_window_top": null,
+   "verdict": "WINDOW_IS_A_KNIFE_EDGE"
+  },
+  {
+   "bars": 4717,
+   "bars_in_window": 1,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 1,
+   "share_of_life_in_window": 0.00021199915200339198,
+   "n_episodes": 1,
+   "max_episode_bars": 1,
+   "max_episode_days": 1,
+   "episodes": [
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.99390452167623,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 20.99390452167623,
+   "deepest_date": "2021-02-08",
+   "current_dd_pp": 9.189775945666845,
+   "jumps": {
+    "max_deepen_pp": 0.44625422384279023,
+    "n_deepen": 1,
+    "median_deepen_pp": 0.44625422384279023,
+    "bars_at_least_half_window": 0
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.55,
+   "band_pp": 25.0,
+   "maxdd_pp": 20.99390452167623,
+   "breach_bar_at_window_top": null,
+   "verdict": "WINDOW_IS_A_KNIFE_EDGE"
+  },
+  {
+   "bars": 4717,
+   "bars_in_window": 1,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 1,
+   "share_of_life_in_window": 0.00021199915200339198,
+   "n_episodes": 1,
+   "max_episode_bars": 1,
+   "max_episode_days": 1,
+   "episodes": [
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.993904521676242,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 20.993904521676242,
+   "deepest_date": "2021-02-08",
+   "current_dd_pp": 9.189775945666579,
+   "jumps": {
+    "max_deepen_pp": 0.44625422384280133,
+    "n_deepen": 1,
+    "median_deepen_pp": 0.44625422384280133,
+    "bars_at_least_half_window": 0
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.5,
+   "band_pp": 30.000000000000004,
+   "maxdd_pp": 20.993904521676242,
+   "breach_bar_at_window_top": null,
+   "verdict": "WINDOW_IS_A_KNIFE_EDGE"
+  },
+  {
+   "bars": 4717,
+   "bars_in_window": 1,
+   "bars_below_window": 0,
+   "bars_at_or_below_floor": 1,
+   "share_of_life_in_window": 0.00021199915200339198,
+   "n_episodes": 1,
+   "max_episode_bars": 1,
+   "max_episode_days": 1,
+   "episodes": [
+    {
+     "start_i": 3306,
+     "bars": 1,
+     "deepest_pp": 20.99390452167623,
+     "end_i": 3306,
+     "start": "2021-02-08",
+     "end": "2021-02-08",
+     "days": 1
+    }
+   ],
+   "deepest_pp": 20.99390452167623,
+   "deepest_date": "2021-02-08",
+   "current_dd_pp": 9.189775945666645,
+   "jumps": {
+    "max_deepen_pp": 0.44625422384280133,
+    "n_deepen": 1,
+    "median_deepen_pp": 0.44625422384280133,
+    "bars_at_least_half_window": 0
+   },
+   "window_width_pp": 1.3234126122554368,
+   "refill_q": 0.45,
+   "band_pp": 35.0,
+   "maxdd_pp": 20.99390452167623,
+   "breach_bar_at_window_top": null,
+   "verdict": "WINDOW_IS_A_KNIFE_EDGE"
+  }
+ ],
+ "ladder": {
+  "refill_q": 0.8,
+  "buckets": [
+   {
+    "bucket_pp": [
+     0.0,
+     1.0
+    ],
+    "bars": 418,
+    "deepest_pp": 0.9963143499519211
+   },
+   {
+    "bucket_pp": [
+     1.0,
+     2.0
+    ],
+    "bars": 343,
+    "deepest_pp": 1.994171231933306
+   },
+   {
+    "bucket_pp": [
+     2.0,
+     3.0
+    ],
+    "bars": 310,
+    "deepest_pp": 2.989593778241406
+   },
+   {
+    "bucket_pp": [
+     3.0,
+     4.0
+    ],
+    "bars": 208,
+    "deepest_pp": 3.9995530052758688
+   },
+   {
+    "bucket_pp": [
+     4.0,
+     5.0
+    ],
+    "bars": 371,
+    "deepest_pp": 4.998326404827658
+   },
+   {
+    "bucket_pp": [
+     5.0,
+     6.0
+    ],
+    "bars": 386,
+    "deepest_pp": 5.997307735196089
+   },
+   {
+    "bucket_pp": [
+     6.0,
+     7.0
+    ],
+    "bars": 459,
+    "deepest_pp": 6.9997509667483975
+   },
+   {
+    "bucket_pp": [
+     7.0,
+     8.0
+    ],
+    "bars": 373,
+    "deepest_pp": 7.997820270955646
+   },
+   {
+    "bucket_pp": [
+     8.0,
+     9.0
+    ],
+    "bars": 159,
+    "deepest_pp": 8.995761885306786
+   },
+   {
+    "bucket_pp": [
+     9.0,
+     10.0
+    ],
+    "bars": 79,
+    "deepest_pp": 9.975779995996614
+   },
+   {
+    "bucket_pp": [
+     10.0,
+     11.0
+    ],
+    "bars": 69,
+    "deepest_pp": 10.985141984691671
+   },
+   {
+    "bucket_pp": [
+     11.0,
+     12.0
+    ],
+    "bars": 30,
+    "deepest_pp": 11.912350197211186
+   },
+   {
+    "bucket_pp": [
+     12.0,
+     13.0
+    ],
+    "bars": 16,
+    "deepest_pp": 12.98604861647874
+   },
+   {
+    "bucket_pp": [
+     13.0,
+     14.0
+    ],
+    "bars": 12,
+    "deepest_pp": 13.922874646211048
+   },
+   {
+    "bucket_pp": [
+     14.0,
+     15.0
+    ],
+    "bars": 48,
+    "deepest_pp": 14.995725174652797
+   },
+   {
+    "bucket_pp": [
+     15.0,
+     16.0
+    ],
+    "bars": 132,
+    "deepest_pp": 15.997844703355968
+   },
+   {
+    "bucket_pp": [
+     16.0,
+     17.0
+    ],
+    "bars": 505,
+    "deepest_pp": 16.99950387847512
+   },
+   {
+    "bucket_pp": [
+     17.0,
+     18.0
+    ],
+    "bars": 44,
+    "deepest_pp": 17.991445252276648
+   },
+   {
+    "bucket_pp": [
+     18.0,
+     19.0
+    ],
+    "bars": 28,
+    "deepest_pp": 18.990812289241944
+   },
+   {
+    "bucket_pp": [
+     19.0,
+     20.0
+    ],
+    "bars": 30,
+    "deepest_pp": 19.993327813278817
+   },
+   {
+    "bucket_pp": [
+     20.0,
+     21.0
+    ],
+    "bars": 54,
+    "deepest_pp": 20.995795032330612
+   },
+   {
+    "bucket_pp": [
+     21.0,
+     22.0
+    ],
+    "bars": 58,
+    "deepest_pp": 21.975959018397507
+   },
+   {
+    "bucket_pp": [
+     22.0,
+     23.0
+    ],
+    "bars": 11,
+    "deepest_pp": 22.317317133931592
+   },
+   {
+    "bucket_pp": [
+     23.0,
+     24.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     24.0,
+     25.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     25.0,
+     26.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     26.0,
+     27.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     27.0,
+     28.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     28.0,
+     29.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     29.0,
+     30.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     30.0,
+     31.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     31.0,
+     32.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     32.0,
+     33.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     33.0,
+     34.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     34.0,
+     35.0
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   },
+   {
+    "bucket_pp": [
+     35.0,
+     null
+    ],
+    "bars": 0,
+    "deepest_pp": 0.0
+   }
+  ],
+  "window_split": [
+   {
+    "bucket_pp": [
+     20.0,
+     21.0
+    ],
+    "bars": 3
+   },
+   {
+    "bucket_pp": [
+     21.0,
+     22.0
+    ],
+    "bars": 58
+   },
+   {
+    "bucket_pp": [
+     22.0,
+     23.0
+    ],
+    "bars": 11
+   }
+  ]
+ },
+ "verdict": "LINE_IS_DECIDED_BY_ONE_BAR",
+ "reading": {
+  "window_pp": [
+   20.993904521676154,
+   22.317317133931592
+  ],
+  "window_width_pp": 1.3234126122554368,
+  "floors_inside": [
+   21,
+   22
+  ],
+  "empty_band_bars_in_window": 72,
+  "empty_band_bars_below_window": 0,
+  "empty_band_days_in_window": 110,
+  "empty_band_episodes": 9,
+  "empty_band_max_episode_bars": 40,
+  "one_bar_jump_pp": 2.8865424476928636,
+  "one_bar_jump_as_share_of_window": 2.18113566469149,
+  "bars_that_jump_half_the_window": 3,
+  "deepest_pp": 22.317317133931592,
+  "deepest_date": "2018-10-18",
+  "current_dd_pp": 11.333656424159466,
+  "price_of_the_window_read_at_bars": {
+   "bars_gained_min": 0,
+   "bars_gained_max": 0,
+   "cells_never_breaching": 7,
+   "cells": [
+    {
+     "refill_q": 0.8,
+     "band_pp": 0.0,
+     "breach_bar": 2742,
+     "bars_gained_vs_empty": 0,
+     "never_breaches": false
+    },
+    {
+     "refill_q": 0.75,
+     "band_pp": 5.000000000000004,
+     "breach_bar": null,
+     "bars_gained_vs_empty": null,
+     "never_breaches": true
+    },
+    {
+     "refill_q": 0.7,
+     "band_pp": 10.000000000000009,
+     "breach_bar": null,
+     "bars_gained_vs_empty": null,
+     "never_breaches": true
+    },
+    {
+     "refill_q": 0.65,
+     "band_pp": 15.000000000000002,
+     "breach_bar": null,
+     "bars_gained_vs_empty": null,
+     "never_breaches": true
+    },
+    {
+     "refill_q": 0.6,
+     "band_pp": 20.000000000000007,
+     "breach_bar": null,
+     "bars_gained_vs_empty": null,
+     "never_breaches": true
+    },
+    {
+     "refill_q": 0.55,
+     "band_pp": 25.0,
+     "breach_bar": null,
+     "bars_gained_vs_empty": null,
+     "never_breaches": true
+    },
+    {
+     "refill_q": 0.5,
+     "band_pp": 30.000000000000004,
+     "breach_bar": null,
+     "bars_gained_vs_empty": null,
+     "never_breaches": true
+    },
+    {
+     "refill_q": 0.45,
+     "band_pp": 35.0,
+     "breach_bar": null,
+     "bars_gained_vs_empty": null,
+     "never_breaches": true
+    }
+   ]
+  },
+  "why_bars_not_years": "a kill rule fires on a close; a band that adds years but no bars adds nothing a rule can use",
+  "cross_face_window_matches_parent": true
+ },
+ "note": "occupancy only -- nothing selected, no ledger row, no SEED"
+}

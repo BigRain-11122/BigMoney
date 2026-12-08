@@ -2205,9 +2205,9 @@
   },
   "round_closed_at": "2026-11-30T17:52:00+08:00",
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
-  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state)",
-  "round_label": "r2303 warm_start_history_counterfactual",
-  "round_no": 2599,
+  "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
+  "round_label": "r2601 cb_gate_floor_occupancy",
+  "round_no": 2601,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3628,5 +3628,16 @@
     "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept",
     "s7": "Bigmoney-IterationLoop idempotent no-op (bm-c pin=0); LoopWatchdog re-registered (S4U flip refused, known); pre-commit / pre-push claws reinstalled from Tools/git-hooks; attrition guard CLEAN",
     "next": "(a) the band is now priced as insurance: the only open question left is whether the account actually runs anything in the 21-22% floor band -- that is a capital question, not a grid one; (b) chain legs 186+ resume from the journal once contention clears; (c) run compute_audit / pool_dualrun / attrition on a clean window (skipped this round for contention)"
+  },
+  "r2601": {
+    "watermark": "green (watermark_red red=false, lane=healthy)",
+    "smoke_inherited": "SMOKE_FINISHED 877/877 PASS at 2026-12-08T09:27:19 -- adopted per r2412, no second smoke started",
+    "product": "scripts/cb_gate_floor_occupancy.py + results/cb_gate_floor_occupancy.json + research/CB-GATE-FLOOR-OCCUPANCY.md + qa/cb-gate-floor-occupancy-r2601.md: the r2596 leftover (does the account ever sit in the 21-22% floor band?) answered at bar resolution. The empty band sits inside the 1.32pp kill window for 72 bars / 110 days / 9 episodes (longest 40 bars), but one close deepens it by 2.89pp = 218% of the window -> LINE_IS_DECIDED_BY_ONE_BAR: a kill floor cannot be set at an integer inside the window, it has to carry a buffer. Every 5-35pp band cell reaches the window for exactly 1 bar and never breaches its top floor, so the band removes the breach instead of delaying it.",
+    "verify": "selftest 18/18 PASS; run rc0; check CHECK OK (window 20.99..22.32pp re-derived and equal to cb_gate_floor_funding arm_b.window within 1e-6pp; occupancy 72 bars re-derives; ladder split 3+58+11 == 72). Two negative controls fired live (hand-edited verdict -> CHECK FAILED rc1; both window edges shifted 0.5pp and kept internally consistent -> CHECK FAILED rc1 on three legs).",
+    "self_caught": "(1) jump_stats sign inverted (drawdown is stored negative) -- an empty deepen list returned 0 and the first run looked green; L5/L6 caught it; (2) L4 assumed one synthetic bar per bucket while 1.1pp and 1.9pp share one; (3) bars_in_window was counted with no upper bound while the ladder split was bounded by hi -- split into bars_in_window/bars_below_window and both check legs updated; (4) a literal %% on the card.",
+    "contention": "rc3 CONTENTION (peers pid 8656 (24h) / pid 4568 interactive, 85 shared faces written before this round) -> new-file faces only: no shared science face touched; S6 chain NOT run (chain still 185/510); compute_audit / pool_dualrun / attrition skipped for the same reason",
+    "orphans": "orphans=1 (D:\\ComfyUI resident server, parent dead, not this company, probe read-only, not killed)",
+    "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept",
+    "next": "(a) if a floor is to be set at all, set it on a slower statistic (monthly close / 20-day mean depth) and price what that changes; (b) run the skipped verification legs (compute_audit / pool_dualrun / attrition) and resume the chain at leg 186 once contention clears; (c) the band question is now closed from both ends -- funding: never wins when sizing is allowed; occupancy: the window cannot hold a line -- so the only open item is the account's own floor number, which is a capital item"
   }
 }
