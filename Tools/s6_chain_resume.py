@@ -913,38 +913,86 @@ def selftest():
                        "CHECK FAILED: 12.03 vs 11.76 | wrote results/x.json") == "STILL_RED",
           classify_red(3, "wrote results/x.json"))
 
+    # r2622: `--max-legs` and `--json` were the only two flags that did NOT accept the
+    # `--flag=value` spelling the sibling s6_chain_bmc.py uses. A detached launcher
+    # (`pythonw ... run --max-legs=300`) therefore died on "unknown argument" into a
+    # stream nobody reads, left no lock and no journal row, and the chain stayed dead.
+    # Both spellings have to mean the same thing; an unknown flag still has to refuse.
+    check("--flag=value parses the same as --flag value",
+          parse_args(["run", "--round=7", "--max-legs=30", "--budget-sec=90"])
+          == parse_args(["run", "--round", "7", "--max-legs", "30", "--budget-sec", "90"]),
+          str(parse_args(["run", "--max-legs=30"])))
+
+    def _rejects(argv):
+        try:
+            parse_args(argv)
+            return False
+        except ValueError:
+            return True
+
+    check("a flag with no value, or an unknown flag, still refuses (never a silent run)",
+          _rejects(["run", "--max-legs"]) and _rejects(["run", "--nope"]),
+          "a missing value or an unknown flag was accepted")
+    check("dry-run and the status default survive the rewrite",
+          parse_args(["--dry-run"])[0] == "status"
+          and parse_args(["--dry-run"])[1]["dry_run"] is True,
+          str(parse_args(["--dry-run"])))
+
     print("selftest: %d/%d passed" % (len(ran) - len(fails), len(ran)))
     return 0 if not fails else 1
 
 
 # ---------------------------------------------------------------- cli
-def main():
-    args = sys.argv[1:]
+def parse_args(argv):
+    """(mode, opts) from argv.
+
+    `--round=7` and `--round 7` mean the same thing for EVERY flag. The sibling
+    s6_chain_bmc.py documents the `=` form while this runner documented the space
+    form, so an operator who carries one habit into the other tool used to get
+    "unknown argument" and -- when the launch is detached, where nothing reads
+    stdout -- no trace of it at all (r2622).
+    """
+    argv = list(argv)
     mode = "status"
-    if args and not args[0].startswith("-"):
-        mode = args.pop(0)
+    if argv and not argv[0].startswith("-"):
+        mode = argv.pop(0)
+    opts = {"round": None, "budget": 480, "max_legs": None,
+            "json": None, "dry_run": False}
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        key, val = (a.split("=", 1) + [None])[:2] if "=" in a else (a, None)
+        if key == "--dry-run":
+            opts["dry_run"] = True; i += 1
+            continue
+        if key not in ("--round", "--budget-sec", "--max-legs", "--json"):
+            raise ValueError(a)
+        if val is None:
+            if i + 1 >= len(argv):
+                raise ValueError(a)
+            val = argv[i + 1]; i += 2
+        else:
+            i += 1
+        if key == "--round":
+            opts["round"] = val
+        elif key == "--budget-sec":
+            opts["budget"] = int(val)
+        elif key == "--max-legs":
+            opts["max_legs"] = int(val)
+        else:
+            opts["json"] = val
+    return mode, opts
+
+
+def main():
+    try:
+        mode, opts = parse_args(sys.argv[1:])
+    except ValueError as e:
+        print("unknown argument: %r" % (str(e),)); sys.exit(2)
     if mode == "selftest":
         sys.exit(selftest())
-    round_no, budget, max_legs, json_out, dry_run = None, 480, None, None, False
-    i = 0
-    while i < len(args):
-        a = args[i]
-        if a == "--dry-run":
-            dry_run = True; i += 1
-        elif a == "--round":
-            round_no = args[i + 1]; i += 2
-        elif a.startswith("--round="):
-            round_no = a.split("=", 1)[1]; i += 1
-        elif a == "--budget-sec":
-            budget = int(args[i + 1]); i += 2
-        elif a.startswith("--budget-sec="):
-            budget = int(a.split("=", 1)[1]); i += 1
-        elif a == "--max-legs":
-            max_legs = int(args[i + 1]); i += 2
-        elif a == "--json":
-            json_out = args[i + 1]; i += 2
-        else:
-            print("unknown argument: %r" % (a,)); sys.exit(2)
+    round_no, budget = opts["round"], opts["budget"]
+    max_legs, json_out, dry_run = opts["max_legs"], opts["json"], opts["dry_run"]
     if mode == "status":
         sys.exit(cmd_status(round_no, json_out))
     if mode == "run":
