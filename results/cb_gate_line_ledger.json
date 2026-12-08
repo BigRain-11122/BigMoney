@@ -1,0 +1,316 @@
+{
+ "face": "cb_gate_line_ledger",
+ "question": "cb_gate 闸族该关线（route A）还是立成转债策略线（route B）",
+ "rule_frozen": {
+  "frozen": "r2598 before first run",
+  "witness": "C1 书上有闸的输入 / C2 臂是规则 / C3 点估计为正 / C4 配对区间下界>0；四条全过才算开线证人，缺字段按不满足计",
+  "why_absent_fails": "一个从不说不的判据等于永远放行（r2576）"
+ },
+ "evidence_cutoff": "2026-12-07",
+ "upstream_cutoffs": [
+  "2026-11-27",
+  "2026-12-07"
+ ],
+ "book": {
+  "carries_gate_input": true,
+  "reader": "cheapness percentile over the convertible-bond pool (cb_drawdown_anatomy.cheapness_series -> pct_series)",
+  "codes": 1066,
+  "bars": 4717,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-12-07",
+  "metrics_source": "results/cb_gate_dial.json:book.metrics",
+  "cagr": 0.07420217603337487,
+  "sharpe": 0.7639846764940392,
+  "maxdd": -0.22588481873937416,
+  "vol": 0.10069972208308624,
+  "bars_on_own_axis": null
+ },
+ "production_book": {
+  "label": "nobond_vt08",
+  "carries_gate_input": false,
+  "cagr": 0.1148,
+  "sharpe": 1.131,
+  "maxdd": -0.1021
+ },
+ "faces": [
+  {
+   "face": "cb_injury_insurance",
+   "file": "results/cb_injury_insurance.json",
+   "kind": "rule",
+   "kind_why": "开关式保险（挡住=清仓 / 不挡=满仓）是这张面预注册的两条路之一",
+   "cmp_why": "面自己只印判词，未留同口径数值字段",
+   "present": true,
+   "token": "COSTS_CAGR_AND_BUYS_NO_SHARPE",
+   "evidence_cutoff": "2026-11-27",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": true,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_dial",
+   "file": "results/cb_gate_dial.json",
+   "kind": "rule",
+   "kind_why": "keeps 网格在第一次运行前冻结；keep=0.25 是中间档判词选出的档",
+   "cmp_why": "父面只印各档读数，配对区间在下游 cb_gate_dial_oos",
+   "present": true,
+   "token": "THE_MIDDLE_BEATS_BOTH_ENDS",
+   "evidence_cutoff": "2026-11-27",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": true,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_dial_oos",
+   "file": "results/cb_gate_dial_oos.json",
+   "kind": "rule",
+   "kind_why": "同一档 keep=0.25 的样本外复核，规则在 face 里已冻结",
+   "cmp_why": "keep=0.25 对不设闸（keep=1.00），配对自助 2000 次",
+   "present": true,
+   "token": "THE_DIAL_IS_NOT_PROVEN",
+   "evidence_cutoff": "2026-11-27",
+   "point": 0.1105970905250172,
+   "ci_lo": -0.14943661093202298,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": true,
+    "c3_point_pos": true,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_dial_perm",
+   "file": "results/cb_gate_dial_perm.json",
+   "kind": "rule",
+   "kind_why": "同一档 keep=0.25 的日期置换复核",
+   "cmp_why": "面印置换 p 与对照臂，数值不作为「对比较对象」的读数",
+   "present": true,
+   "token": "THE_EDGE_LEANS_ON_THESE_DATES_BUT_DOES_NOT_CLEAR_5_PCT",
+   "evidence_cutoff": "2026-11-27",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": true,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_x_vol",
+   "file": "results/cb_gate_x_vol.json",
+   "kind": "best_cell",
+   "kind_why": "q=0.40 是五格里点估计最高的一格，face 自己声明它不是规则",
+   "cmp_why": "q=0.40 混合臂对闸端（keep=0.25）",
+   "present": true,
+   "token": "AN_INTERIOR_MIX_BEATS_ONLY_ONE_ALONE_ARM",
+   "evidence_cutoff": "2026-11-27",
+   "point": 0.05389237764302934,
+   "ci_lo": -0.03959473873632513,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": false,
+    "c3_point_pos": true,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_x_vol_robust",
+   "file": "results/cb_gate_x_vol_robust.json",
+   "kind": "best_cell",
+   "kind_why": "被压测对象仍是 q=0.40 那一格，face 自陈不改它的身份",
+   "cmp_why": "phase_10（face 自报最脆的一根轴）对同格重校准的平剪发",
+   "present": true,
+   "token": "THE_EDGE_OVER_A_FLAT_HAIRCUT_SURVIVES_EVERY_DECLARED_PERTURBATION",
+   "evidence_cutoff": "2026-11-27",
+   "point": 0.018305109529918262,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": false,
+    "c3_point_pos": true,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_band_census",
+   "file": "results/cb_gate_band_census.json",
+   "kind": "descriptive",
+   "kind_why": "整张网格的符号计数，不选出任何一格",
+   "cmp_why": "描述面，无单臂比较",
+   "present": true,
+   "token": "BAND_SIGN_MOST_CELLS_BEAT_UNGATED",
+   "evidence_cutoff": "2026-12-07",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": false,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_band_walkforward",
+   "file": "results/cb_gate_band_walkforward.json",
+   "kind": "best_cell",
+   "kind_why": "在 6 个组合里比谁更好，属于挑组合",
+   "cmp_why": "面印分位与计数，无对比较对象的配对区间",
+   "present": true,
+   "token": "WALKFORWARD_NO_BETTER_THAN_RANDOM_PICK",
+   "evidence_cutoff": "2026-12-07",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": false,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_hysteresis",
+   "file": "results/cb_gate_hysteresis.json",
+   "kind": "best_cell",
+   "kind_why": "8 条死区带扫完之后挑最高夏普",
+   "cmp_why": "refill_q=0.70 那条窄带减去空带（父面）的夏普差",
+   "present": true,
+   "token": "HYSTERESIS_CUTS_BOTH_WAYS",
+   "evidence_cutoff": "2026-12-07",
+   "point": 0.02048791753933943,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": false,
+    "c3_point_pos": true,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_band_geometry",
+   "file": "results/cb_gate_band_geometry.json",
+   "kind": "best_cell",
+   "kind_why": "keep×refill 网格里数「多少格高过同等暴露恒定书」",
+   "cmp_why": "面印逐格差值，无单个规则臂的配对区间",
+   "present": true,
+   "token": "SHAPE_ADDS_BEYOND_LEVEL_IN_MOST_CELLS",
+   "evidence_cutoff": "2026-12-07",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": false,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_floor_funding",
+   "file": "results/cb_gate_floor_funding.json",
+   "kind": "rule",
+   "kind_why": "两臂（允许减仓 / 不许减仓）是资金问题的预注册臂",
+   "cmp_why": "面印窗口宽度与缩仓幅度，非「对比较对象」的点估计",
+   "present": true,
+   "token": "SIZING_NEVER_PREFERS_THE_BAND + KILL_WINDOW_IS_1.32PP_WIDE",
+   "evidence_cutoff": "2026-12-07",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": true,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_floor_terminal",
+   "file": "results/cb_gate_floor_terminal.json",
+   "kind": "rule",
+   "kind_why": "地板终局判词，臂在 face 里预注册",
+   "cmp_why": "面逐个带子印「付不付得起自己」，无单一配对区间",
+   "present": true,
+   "token": "NO_BAND_PAYS_FOR_ITSELF",
+   "evidence_cutoff": "2026-12-07",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": true,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_gate_transfer_audit",
+   "file": "results/cb_gate_transfer_audit.json",
+   "kind": "audit",
+   "kind_why": "迁移审计：只回答闸的输入在不在生产书上",
+   "cmp_why": "审计面，无臂",
+   "present": true,
+   "token": "GATE_INPUT_ABSENT_ON_THE_PRODUCTION_BOOK",
+   "evidence_cutoff": "2026-12-07",
+   "point": null,
+   "ci_lo": null,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": false,
+    "c3_point_pos": false,
+    "c4_ci_sep": false
+   }
+  },
+  {
+   "face": "cb_dial_vs_voltarget",
+   "file": "results/cb_dial_vs_voltarget.json",
+   "kind": "rule",
+   "kind_why": "便宜闸对波动率旋钮，两个机制都在 face 里冻结",
+   "cmp_why": "便宜闸减去波动率旋钮（面原印反方向，本读法取反号并记录）",
+   "present": true,
+   "token": "NOT_SEPARATED_ON_THIS_SAMPLE",
+   "evidence_cutoff": "2026-11-27",
+   "point": 0.12556069495449507,
+   "ci_lo": -0.1309684556794233,
+   "conditions": {
+    "c1_input": true,
+    "c2_rule": true,
+    "c3_point_pos": true,
+    "c4_ci_sep": false
+   }
+  }
+ ],
+ "token": "LINE_CLOSES_NO_WITNESS",
+ "witnesses": [],
+ "counts": {
+  "faces": 14,
+  "rule_faces": 7,
+  "point_positive": 5,
+  "ci_separated": 0,
+  "witnesses": 0
+ },
+ "near_miss": {
+  "face": "cb_dial_vs_voltarget",
+  "point": 0.12556069495449507,
+  "ci_lo": -0.1309684556794233,
+  "missed": [
+   "c4_ci_sep"
+  ]
+ },
+ "book_has_input": true,
+ "production_has_input": false,
+ "verdict_token": "LINE_CLOSES_NO_WITNESS",
+ "reopener": {
+  "condition": "出现一个 rule 臂：在带闸输入的书上，点估计为正且配对区间下界>0；且该臂能迁到生产书（或生产书自己长出这一列）",
+  "or_route_b": "立 P1 转债策略线票（总经理署名即有效，O-20260930-1620 下放面）",
+  "checkable_by": "python scripts/cb_gate_line_ledger.py check"
+ },
+ "note": "本面零重算：所有数字从已发布面逐字读，face 的 kind 是读法不是重判。闸自己的书（转债池）留了 19.4 年的可读面，关的是闸不是书。",
+ "generated": "2026-12-08T07:58:55+08:00"
+}
