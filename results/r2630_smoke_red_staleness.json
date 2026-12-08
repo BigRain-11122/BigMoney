@@ -1,0 +1,40 @@
+{
+ "ts": "2026-12-09T00:44:09",
+ "machine": "bm-c",
+ "round": 2630,
+ "smoke_ts": "2026-12-08T20:42:42",
+ "smoke_legs": 883,
+ "pass": 852,
+ "fail": 29,
+ "contention": {
+  "verdict": "CONTENTION",
+  "evidence": "results/_repo_write_contention.bm-c.json",
+  "peers": "3 codely.exe sessions (parent 23452) + detached s6 chain driver pid31744? pid31764 round=2609 at 410/510 legs"
+ },
+ "triage_states": {
+  "SKIPPED_KIND": 7,
+  "HEALED_SINCE": 4,
+  "UNKNOWN": 17,
+  "STILL_RED": 1
+ },
+ "triage_kinds": {
+  "OTHER": 18,
+  "STALE_MOVED": 5,
+  "PARITY": 6
+ },
+ "triage_source": "results/_smoke_red_triage.bm-c.json (existing r2473 tool re-ran STALE/PARITY legs)",
+ "still_red": [
+  {
+   "name": "product: etf_book_premium_choice (road arithmetic still re-derives)",
+   "detail": "exit=2 | {\"ok\": false, \"problems\": [\"STALE nav evidence is other session (source_dating.j"
+  }
+ ],
+ "mtime_coarse": {
+  "mapped_newer_than_smoke": 9,
+  "mapped_older_than_smoke": [],
+  "unmapped": 20
+ },
+ "verdict": "NOT_29_INDEPENDENT_DEFECTS",
+ "evidence_cutoff": "2026-12-08",
+ "note": "Primary: smoke_red_triage rerun = 4 HEALED_SINCE, 1 STILL_RED (a STALE nav-evidence owned by the concurrent session, not a code defect), 17 UNKNOWN + 7 SKIPPED (their legs are not plain tuple commands so the tool cannot rerun them). Secondary mtime signal is coarse: name->file mapping only resolves a subset (see mapped_older for the only truly-old candidates). Chain driver for round 2609 still advancing (410/510) and republishes faces; next CLEAN round should (a) let the chain finish, (b) re-run smoke fresh, (c) look only at mapped_older faces."
+}

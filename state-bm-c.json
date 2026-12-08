@@ -1,14 +1,10 @@
 {
   "?λ": "healthy",
-  "CEO 三行": {
-    "当前活": "把 12-08 收盘推到的六张分析面写手跑完（残差否决层/溢价前向/换票选择/日变动/额度缺口/波动窗相位），并重生成 CEO 页吃新额度缺口",
-    "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_k_gap.json（2026-12-08 21:2x·规则要 k=0.456630 额度只给 0.431646·五名各少一手共 24,995.70 元·159655 只需 +0.0002pp 补回一手）",
-    "下个里程碑": "把 29 红里「面停在 12-07」族剩下的写手按上游依赖序跑完并复核（≤24h），再修三条算术缺陷（cut_order_gap L14 / placebo 1.240534 / decision_line 舍入）"
-  },
+  "CEO 三行": "当前活: r2630 老旧冒烟红三分类判定(contention保护态) | 最近实物: results/r2630_smoke_red_staleness.json 00:4x | 下个里程碑: 待链(round2609 410/510)收口后干净窗重跑全量冒烟",
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
   "activity": "r2624: 溢价闸的三条空白腿第一次在读者页上被标价，而且带着尺子的证人。闸只能给同日同源有价的腿定价（5 腿里 2 腿，+8,252.24 元），其余三条印「没有金额」——诚实但不可交易。r2623 的面用另一把尺子（同日公布净值 × 当日官方收盘）先复现闸自己那两条有价腿 2/2，再给三条定价：五腿合计 7,249.77 元（净折价 1,002.47 元），破线要三腿平均各偏 -2.9948%，同尺子 783 个三腿都有数的交易日里最差一天 -1.9954%，那天仍是 3,086.93 元。本轮把这条证据接进 CEO 一页纸：第二读数带证人计数、闸自己的合计并排不被覆盖、缺面/换日印理由不印数。判词 BREACH_HOLDS_UNDER_WORST_JOINT_DAY。自检 4 新腿 ALL PASS，中文页散文普查 new=0。",
-  "activity_now": "r2624: wire the r2623 unpriced-bounds face into the CEO one-pager as a SECOND reading (witness count travels with the number; the gate's own sum is not overwritten; a missing or other-session face prints a reason and no number). 7,249.77 CNY across all five legs vs 8,252.24 on the gate's 2; break-even needs -2.9948% average and 783 joint days never came within 6x of it.",
-  "activity_now_round": 2624,
+  "activity_now": "r2630 smoke_red triage under contention: 4 healed/1 cross-session-stale/22 not-rerun; not 29 defects",
+  "activity_now_round": 2630,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2207,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2629,
+  "round_no": 2630,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3713,5 +3709,8 @@
     "s6": "chain IN_FLIGHT round 2609 done=253/510, resident_red 5 unchanged; not rerun per contention law",
     "next": "(a) weld worst-on-n_missing into data_lane_freshness itself once a clean window opens (<=24h); (b) moneyflow source must return before the 20td tolerance exhausts in 8 sessions",
     "unverified": "no board edit (shared face, contention); 20td tolerance design unexamined; today_pending semantics unaudited; p=0.10 single host single window"
-  }
+  },
+  "artifacts_r2630": [
+    "results/r2630_smoke_red_staleness.json"
+  ]
 }
