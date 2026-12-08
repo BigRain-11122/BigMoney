@@ -5,16 +5,16 @@
   "results",
   "docs"
  ],
- "files_scanned": 16460,
+ "files_scanned": 16463,
  "n_hits": 1126,
  "counts": {
   "closed-round-evidence": 303,
   "code-string": 46,
   "contract-template": 154,
-  "frozen-evidence": 372,
+  "frozen-evidence": 371,
   "machine-status": 1,
   "pool-record": 100,
-  "self-census": 150
+  "self-census": 151
  },
  "gated_buckets": [
   "live-face",
@@ -210,10 +210,9 @@
    ]
   },
   "frozen-evidence": {
-   "n": 372,
+   "n": 371,
    "files": [
     "results/_dec_origin.md",
-    "results/_dec_origin_now.md",
     "results/_hb_fields_r2631.json",
     "results/_quarantine/20261004T1630_r686bmb_scratch/_r686bmb_decisions_fresh.md",
     "results/_quarantine/20261007-1105_r671bmc_rr_predup/round_reports-bm-c.md",
@@ -236,20 +235,12 @@
     "results/_r1024bma_rollback_side/results__runnable_pool.json",
     "results/_r1024bma_rollback_side/round_reports-bm-c.md",
     "results/_r103bmc_classify.json",
-    "results/_r1054bmc_canon_rows.json"
+    "results/_r1054bmc_canon_rows.json",
+    "results/_r106bmc_classify.json"
    ],
    "sample": [
     {
      "file": "results/_dec_origin.md",
-     "json_path": "L288",
-     "key": null,
-     "kind": "printf-token",
-     "token": "%s",
-     "bucket": "frozen-evidence",
-     "text": "> **本轮落账与推送实况（如实）**：三件正文（decisions 第 69 批／research 依据件／reflection 复盘行）定向 add 后本地 commit 成立（`e3ed5cfc6`）；`git push origin HEAD:main` 被拒 **non-fast-forward**（ahead **734**／behind **320**），与 D-09/D-17 记载"
-    },
-    {
-     "file": "results/_dec_origin_now.md",
      "json_path": "L288",
      "key": null,
      "kind": "printf-token",
@@ -283,6 +274,15 @@
      "token": "% i",
      "bucket": "frozen-evidence",
      "text": "2026-09-28T13:22:00+08:00 | round 165 addendum bm-c | push-storm 收口: push 拒 non-fast-forward(他机 bm-b r384 维护链同窗先落) -> pull --rebase 撞 13-UU -> 分类器 13/13 GREEN 零 UNKNOWN -> 6 ALL_FACES 面 merge_lane_vie"
+    },
+    {
+     "file": "results/_quarantine/20261007-1105_r671bmc_rr_predup/round_reports-bm-c.md",
+     "json_path": "L250",
+     "key": null,
+     "kind": "doubled-percent",
+     "token": "%%",
+     "bucket": "frozen-evidence",
+     "text": "%s | round 171 addendum bm-c | dept:策略+研究 (CEO 令 O-20260928-1506 同轮执行: 链锦标赛批认领+预注册冻结) | 轮中 CEO 令随 rebase 折入（origin f49d7ef0 15:07:21·本机轮首双扫时未达=陈树盲窗 r239 族如实披露·S7 收尾 fetch 捕获）→同轮执行 per O-1730: (1) T-20"
     }
    ]
   },
@@ -360,7 +360,7 @@
    ]
   },
   "self-census": {
-   "n": 150,
+   "n": 151,
    "files": [
     "results/_r2112bmc_page_fmt_guard.scan.json",
     "results/corpus_text_integrity.json",
