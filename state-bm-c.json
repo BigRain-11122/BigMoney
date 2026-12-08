@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2628,
+  "round_no": 2629,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3701,5 +3701,17 @@
     "progress_before": "done=108/510",
     "first_leg": "etf_book_pre2020 refresh (17 min, 246.5s CPU, alive)",
     "note": "detached on purpose: r2412 showed a chain inherits this shell's job object and dies with the round; the first launch this round died instantly because of the --max-legs= spelling -- that is the defect fixed here"
+  },
+  "r2629": {
+    "watermark": "green (watermark_red red=false, lane=healthy, 23:56:03)",
+    "product": "Tools/lane_worst_truth.py -- the freshness board ranks worst among verdict!=in_sync only, so moneyflow (12 trading days behind, window 20) never enters the ranking while ah_panel (2 days, no window) is reported as worst. Verdict WORST_HID_BEHIND_TOLERANCE; hidden=[moneyflow 12, sina_mf 10] = 22 days; moneyflow first to exhaust at 8 sessions (12/20).",
+    "verify": "selftest 15/15 PASS rc0; run rc0 -> results/lane_worst_truth.bm-c.json; check rc0 CHECK OK (board worst=ah_panel 2 / true worst=moneyflow 12 / hidden=2)",
+    "source_probe": "update_moneyflow.fetch_one 10x 600519 = 9 RemoteDisconnected + 1 KeyError (p=0.10); 3 symbols first round 3/3 refused -> push source near-unusable from this host today; gap is a source problem, not a gate problem",
+    "contention": "rc=3 CONTENTION (3 hosts alive; 28 shared faces peer-written) -> new-file face only, no shared-face edits, no S6 chain rerun",
+    "orphans": "orphans=1 (Tools/fleet/art_line.py --loop pid 35240, dead parent, CPU stalled; group fleet face, not ours; probe read-only)",
+    "smoke": "SMOKE_FINISHED 881 legs / 852 pass / 29 fail @2026-12-08T20:42:42 (adopted, not rerun)",
+    "s6": "chain IN_FLIGHT round 2609 done=253/510, resident_red 5 unchanged; not rerun per contention law",
+    "next": "(a) weld worst-on-n_missing into data_lane_freshness itself once a clean window opens (<=24h); (b) moneyflow source must return before the 20td tolerance exhausts in 8 sessions",
+    "unverified": "no board edit (shared face, contention); 20td tolerance design unexamined; today_pending semantics unaudited; p=0.10 single host single window"
   }
 }

@@ -1,0 +1,183 @@
+{
+ "schema": "lane-worst-truth/v1",
+ "evidence_cutoff": "2026-12-08",
+ "machine": "bm-c",
+ "board_path": "results/data_lane_freshness.json",
+ "board_as_of": "2026-12-08T17:15:46",
+ "board_verdict": "attention",
+ "board_counts": {
+  "retired": 1,
+  "in_sync": 5,
+  "stalled": 1,
+  "today_pending": 9
+ },
+ "verdict": "WORST_HID_BEHIND_TOLERANCE",
+ "detail": {
+  "why": "板报 worst=ah_panel（2 天），全表最大缺口是 moneyflow（12 天）；2 条 in_sync 车道带着合计 22 天缺口被挡在排位之外",
+  "board_worst": "ah_panel",
+  "board_worst_missing": 2,
+  "true_worst": "moneyflow",
+  "true_worst_missing": 12,
+  "hidden_lanes": [
+   "moneyflow",
+   "sina_mf"
+  ],
+  "hidden_days_total": 22,
+  "tolerance": [
+   {
+    "lane": "moneyflow",
+    "missing": 12,
+    "window": 20,
+    "headroom": 8,
+    "tail": "2026-11-20"
+   },
+   {
+    "lane": "sina_mf",
+    "missing": 10,
+    "window": 20,
+    "headroom": 10,
+    "tail": "2026-11-24"
+   }
+  ],
+  "first_tolerance_exhaustion": {
+   "lane": "moneyflow",
+   "headroom": 8,
+   "window": 20,
+   "missing": 12
+  },
+  "retired_lanes": [
+   "options"
+  ],
+  "rows": [
+   {
+    "lane": "options",
+    "verdict": "retired",
+    "n_missing": 44,
+    "window_trading_days": null,
+    "tail": "2026-09-30",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "moneyflow",
+    "verdict": "in_sync",
+    "n_missing": 12,
+    "window_trading_days": 20,
+    "tail": "2026-11-20",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "sina_mf",
+    "verdict": "in_sync",
+    "n_missing": 10,
+    "window_trading_days": 20,
+    "tail": "2026-11-24",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "ah_panel",
+    "verdict": "stalled",
+    "n_missing": 2,
+    "window_trading_days": null,
+    "tail": "2026-12-04",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "astock_daily",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "cb_panel",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "futures",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "heat",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "lhb",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "lhb_inst",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "repo",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "ths_panel",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "zt_pool",
+    "verdict": "today_pending",
+    "n_missing": 1,
+    "window_trading_days": null,
+    "tail": "2026-12-07",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "etf_panel",
+    "verdict": "in_sync",
+    "n_missing": 0,
+    "window_trading_days": null,
+    "tail": "2026-12-08",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "marks",
+    "verdict": "in_sync",
+    "n_missing": 0,
+    "window_trading_days": null,
+    "tail": "2026-12-08",
+    "expected": "2026-12-08"
+   },
+   {
+    "lane": "minute_feed",
+    "verdict": "in_sync",
+    "n_missing": 0,
+    "window_trading_days": null,
+    "tail": "2026-12-08",
+    "expected": "2026-12-08"
+   }
+  ]
+ },
+ "note": "只读面：不重算任何车道、不改板。容差是采集器自己的 no-op 规则（window_basis 逐字），本面把它当**读数**，不当判据。"
+}
