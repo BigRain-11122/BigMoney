@@ -1,4 +1,4 @@
-﻿{
+{
   "?λ": "healthy",
   "CEO 三行": "当前活: bm-b 静默 951h 后按接管门接回 A 股日线面板车道（--takeover 声明+分离续拉），并推进 S6 链 | 最近实物: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\astock_daily_update_status.json（03:47 接管·续拉 pid 5856 在写 per/*.csv·todo 4712/5227）＋冒烟收口 881/881 PASS（03:34:48） | 下个里程碑: A 股面板 12-04→12-08 覆盖过 90%（D4 红块转绿）（≤48h）",
   "active_lane": "astock-daily lane takeover / s6 chain closure",
@@ -580,7 +580,7 @@
   "last_orders_read_at": "2026-12-03T05:18:31+08:00",
   "last_orders_read_note": "r1645: orders_delta=true (74,283 B, +1,617 B vs watermark 72,666 B); tail rows are the 11-13 21:55 BigStream mv0001 row already consumed at r1642 -> zero BigMoney action; fleet/orders 114 files vs 241 acks, unacked=[]",
   "last_orders_seen": "3fa305a67467413d0c34d2de7458124b0bcec84368fb8983fcd265938d53edc8",
-  "last_orders_sha": "1710b0080cbbee71848a5ab472cf66de1a456f0c12c25245751d26bc92bc85a8",
+  "last_orders_sha": "1710b0080cbbee71",
   "last_orders_sha1": "110e2839",
   "last_orders_sha_method": "content-bytes sha256 of git cat-file blob origin/main:docs/orders.md (no 2>&1, no PS string round-trip: r1911/r2048)",
   "last_orders_sha_note": "r1868: orders_delta=true consumed from origin blob (sha256 1838670b703a2e07); the ack set is unchanged and the stem-normalised difference against fleet/orders/*.md is 0 (--bm-x suffix vs timestamp-only ack forms; strict full-name matching would report 100 phantom gaps, all of them older than 2026-10-27).",
@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2638,
+  "round_no": 2639,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3718,5 +3718,17 @@
   "round_t2636_verify": "basis_timing_frames run rc0 + check rc0 'frames and bridge reproduce, page block byte-equal'; live_usage_day_words check rc0 PRINTED_DATES_AGREE unmapped=0 + selftest 41/41; reader_text_audit run rc0 PASS; chain --only record written (3 legs, all rc0).",
   "round_t2636_next": "remaining chain reds are lane-source/upstream (update_repo, fundamental, phase atlases, limitup sellability) -- not arithmetic; A-share lane still pulling (todo 4712/5227) and blocks D4.",
   "round_t2636_contention": "rc0 CLEAN (3 hosts alive, peers idle, 0 attributable writes in the 45min window)",
-  "round_t2636_orphans": "1 (astock daily refresher pid 5856, parent dead but CPU advancing -- the lane pull, read-only not killed)"
+  "round_t2636_orphans": "1 (astock daily refresher pid 5856, parent dead but CPU advancing -- the lane pull, read-only not killed)",
+  "round_t2639_note": "PRODUCT: scripts/etf_book_name_leave_one_out.py + results/etf_book_name_leave_one_out.json + research/ETF_BOOK_NAME_LEAVE_ONE_OUT.md + qa/name-leave-one-out-r2639.md -- the sibling of r2634 leave-one-YEAR. Exact per-name attribution (sum(name)+sum(cost)==total, residual 3.11e-15; curve == engine max|dev|=0.00e+00) on the nobond_vt08 book: 121 names paid, top1 518800 gold ETF 15.30%, top3 33.92%, top5 48.92%, n_eff 11.32. Leave-one-name-out (drop the name from the universe, re-rank the score, re-run the book): each single top-5 drop RAISES cagr (-0.27/-0.39/-0.17/-0.23pp) except 159980 (+0.49pp); all five together cost 1.19pp -> 10.18% / SR 1.044 / maxDD -10.30%. Verdict BROAD_BASED at the name level; the top-8 are 7 gold/metals ETFs, so the breadth is a theme-level bet, not a name-level one.",
+  "round_t2639_verify": "selftest 15/15 PASS rc0; run rc0; check rc0 CHECK OK (closure 3.11e-15, verdict BROAD_BASED, 121 names held); engine equality 0.00e+00; negative controls live in selftest L13/L14/L15 (typed verdict / broken closure / cost-row mismatch each refused rc1) and L6 (dropping the best synthetic name cannot improve the book).",
+  "round_t2639_contention": "rc3 CONTENTION (peers pid 8656/4568 alive; ambiguous writes include the atlas arms rebuild outputs) -> new-file faces only; no shared science face edited; S6 chain NOT rerun (chain COMPLETE_WITH_RED 496/510, resident_red=14).",
+  "round_t2639_orphans": "1 (Tools/fleet/art_line.py --loop, parent dead, CPU stalled; group fleet face, not this company; probe read-only)",
+  "round_t2639_smoke": "SMOKE_FINISHED 881 legs / 881 pass / 0 fail at 2026-12-09T03:34:48 -- adopted per r2412, no second smoke started",
+  "s05_r2639": "fleet/orders 119 vs ack 380 -> unacked 0 (the rc4 was a BOM defect, see state_encoding_r2639); group orders.md sha16 1710b008: the only BigMoney row (D-20261108-14, 11-08) is already implemented -- data_lane_freshness reads config/lane_hosts.json UNION (lines 163/275) and the four B-CITY3D/B-XIDUDU cards are in fleet/backlog.md rows 19-22 -> zero action, watermark advanced",
+  "d19_r2639": "decisions.md origin blob sha256 79e3083b (unchanged vs last_decisions_sha) -> zero action, watermark kept",
+  "guard_r2639": "pool_dualrun ZERO-DRIFT (750 entries, streak 51, cutoff 05:03:19); compute_audit rc0 FLAG pool_starvation+supply_floor (calendar: 4 candidates refused/undecidable; width N35_R20 carries 104.0% of the floor); py_watermark py_low_with_work_cands (local_batch=true, refresh_lock=astock_daily -> legitimate idle whitelist); attrition 4 ledgers CLEAN (3 historical shrinks healed)",
+  "s6_r2639": "chain round 2609 COMPLETE_WITH_RED done=496/510 resident_red=14. Attribution re-run: SOURCE_DOWN 1 / NOT_A_CHECK 3 / UPSTREAM_MISSING 7 / UNEXPLAINED 1 (etf_book_phase_atlas_arms: chain rc=2, re-ask rc=1) / PASSED_ON_REASK 2. The UNEXPLAINED one is not a mystery in substance -- its own tail says buffer_k10 is priced on 12-07 while buffer_k20/k40 were re-derived on 12-08, i.e. the r2638 mixed-world root cause; the bucket vocabulary simply has no word for 'disagree with a re-derivation' (candidate improvement, not done under contention).",
+  "dup_writer_r2639": "r2638 addendum claimed pid 34844 (pythonw via Start-Process) was killed by the tool shell job object at buffer_k40; it was still alive at 05:12:42 spawning a cost05 child while the sanctioned relaunch pid 29880 was already running -> two identical rebuilds raced the same 11 arm faces for ~7 min. By 05:23 34844 was gone and only 29880 remained (single writer now); the survivor is finishing buffer_k05_cost20 per results/_atlas_arms_rebuild_r2638b.out.txt. Pit law: a missing/truncated RedirectStandardOutput log is not evidence of death (r2445 third offence) -- liveness is read from the pid, not from the log.",
+  "state_encoding_r2639": "Tools/orders_ack_scan returned rc4 FACE DIVERGENCE because state-bm-c.json carried a UTF-8 BOM (an earlier round wrote it through a PowerShell path). Fixed here: the state is re-written as UTF-8 WITHOUT BOM, indent 2 + trailing newline. The format is byte-identical to the old text apart from the intended edits: json.dumps(indent=2) + newline reproduces it exactly (verified before writing).",
+  "round_t2639_next": "(a) re-run Tools/orders_ack_scan to confirm rc0 after the BOM fix; (b) once the atlas rebuild lands, re-run s6_red_attrib and expect the three atlas reds to clear; (c) weld the name face as a smoke/chain leg once contention clears (new-file only today); (d) the theme axis (gold/metals) is readable only from the symbols -- a theme cap would be a new prereg, not a tweak."
 }
