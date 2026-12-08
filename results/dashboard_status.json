@@ -4,7 +4,7 @@
     "stage": "筹备期 · Pre-Seed",
     "capital": 1000000,
     "nav": 1.0,
-    "generated_at": "2026-12-08T11:03:07"
+    "generated_at": "2026-12-09T05:46:01"
   },
   "health": {
     "smoke": {
@@ -17,31 +17,31 @@
       "net_type": "LAN",
       "hotspot": false,
       "allow_heavy_sync": true,
-      "detected_at": "2026-12-08T03:03:07+00:00"
+      "detected_at": "2026-12-08T21:46:02+00:00"
     }
   },
   "data": {
     "n_core": 48,
-    "latest_bar": "2026-12-07",
+    "latest_bar": "2026-12-08",
     "stale_days": 1,
     "fresh": true,
     "update": {
       "present": true,
-      "last_run": "2026-12-08 09:29:42",
-      "age_min": 93,
+      "last_run": "2026-12-08 17:15:42",
+      "age_min": 750,
       "symbols": 48,
       "total_new_rows": 0,
       "failures": 0,
       "overlap_mismatches": 0,
-      "data_cutoff": "2026-12-07",
+      "data_cutoff": "2026-12-08",
       "status": "warn",
-      "text": "更新链 93分未跑"
+      "text": "更新链 750分未跑"
     },
     "heat": {
       "present": true,
       "l1_verdict": "no-op: 2026-12-07 close is stale: the 2026-12-08 session opened at 09:15:00 and the live ranking has moved on (a missed day stays missing)",
       "l1_snapshots": 9,
-      "l1_updated": "2026-12-08 09:30:34",
+      "l1_updated": "2026-12-08 14:57:43",
       "l2_updated": "2026-09-23 21:21:10",
       "l2_done": 97,
       "l2_target": 100,
@@ -56,12 +56,12 @@
       "varieties": 10,
       "planned": 10,
       "last_attempt": "2026-12-07T22:44:25",
-      "age_min": 738,
+      "age_min": 1861,
       "cutoff": "2026-12-07",
       "errors": 0,
       "rows_total": 26083,
-      "status": "ok",
-      "text": "期货链 10 品种在库"
+      "status": "warn",
+      "text": "期货链 31h 未跑"
     },
     "moneyflow": {
       "present": true,
@@ -74,24 +74,24 @@
       "failures": 0,
       "conn_stopped": false,
       "mismatches": 0,
-      "last_attempt": "2026-12-08T09:40:46",
-      "age_min": 82,
+      "last_attempt": "2026-12-08T19:19:37",
+      "age_min": 626,
       "status": "ok",
       "text": "资金流面板 5226/5226 只 · cutoff 2026-11-20"
     },
     "repo": {
       "present": true,
       "terms": 11,
-      "planned": 10,
-      "errors": 1,
+      "planned": 3,
+      "errors": 0,
       "quarantined": 0,
-      "rows_total": 32300,
-      "cutoff": "2026-12-07",
-      "mode": "full-history pull, append-only local, overlap-verified",
-      "last_attempt": "2026-12-08T09:37:38",
-      "age_min": 85,
-      "status": "bad",
-      "text": "逆回购梯 1 员失败"
+      "rows_total": 10857,
+      "cutoff": "2026-12-08",
+      "mode": "no-op: cutoff covered",
+      "last_attempt": "2026-12-09T05:39:24",
+      "age_min": 6,
+      "status": "ok",
+      "text": "逆回购梯 11/3 员"
     },
     "options": {
       "present": true,
@@ -104,22 +104,22 @@
       "mismatches": 0,
       "enum_fails": 0,
       "last_attempt": "2026-10-09T10:35:14",
-      "age_min": 86427,
+      "age_min": 87550,
       "status": "ok",
       "text": "期权 pass 2026-09-30"
     },
     "fund_premium": {
       "present": true,
       "lane_owner": "bm-c",
-      "mode": "no-op: before close",
-      "nav_date": "2026-12-03",
-      "rows": 1717,
+      "mode": "no-op: fresh",
+      "nav_date": "2026-12-07",
+      "rows": 1719,
       "last_error": null,
       "nav_done": 48,
       "nav_total": 48,
       "coverage": 1.0,
-      "last_attempt": "2026-12-08T10:58:53",
-      "age_min": 3,
+      "last_attempt": "2026-12-08T23:49:24",
+      "age_min": 356,
       "status": "ok",
       "text": "NAV 覆盖 100%"
     },
@@ -127,14 +127,14 @@
       "present": true,
       "mode": "refresh",
       "complete": false,
-      "cutoff": "2026-12-04",
+      "cutoff": "2026-12-08",
       "mapped_pairs": 211,
-      "fresh_pairs": 179,
-      "pulled_rows": 180,
+      "fresh_pairs": 161,
+      "pulled_rows": 329,
       "quarantined": 31,
       "mapping_error": "em page 1: RemoteDisconnected: Remote end closed connection without response",
-      "last_attempt": "2026-12-04 19:24:55",
-      "age_min": 5257,
+      "last_attempt": "2026-12-08 23:49:24",
+      "age_min": 356,
       "status": "bad",
       "text": "AH 映射源失败"
     },
@@ -151,32 +151,32 @@
           "name": "日线核心",
           "lane": "全机",
           "present": true,
-          "ts": "2026-12-08 09:29:42",
-          "age_min": 93,
-          "cutoff": "2026-12-07",
+          "ts": "2026-12-08 17:15:42",
+          "age_min": 750,
+          "cutoff": "2026-12-08",
           "mode": null,
           "status": "ok",
-          "text": "cutoff 2026-12-07"
+          "text": "cutoff 2026-12-08"
         },
         {
           "id": "lhb",
           "name": "龙虎榜",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08 09:30:31",
-          "age_min": 92,
+          "ts": "2026-12-08 17:17:54",
+          "age_min": 747,
           "cutoff": "2026-12-07",
-          "mode": "no-op: cutoff 2026-12-07 covers latest disclosure window (2026-12-07)",
+          "mode": "fetch_fail: ConnectionError: ('Connection aborted.', ConnectionResetError(10054,",
           "status": "ok",
-          "text": "no-op: cutoff 2026-12-07 covers late"
+          "text": "fetch_fail: ConnectionError: ('Conne"
         },
         {
           "id": "zt_pool",
           "name": "涨停池四面",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08 09:30:34",
-          "age_min": 92,
+          "ts": "2026-12-08 14:57:43",
+          "age_min": 888,
           "cutoff": "2026-12-07",
           "mode": "no-op: panel covers all bar-landed trading days",
           "status": "ok",
@@ -187,8 +187,8 @@
           "name": "人气榜",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08 09:30:34",
-          "age_min": 92,
+          "ts": "2026-12-08 14:57:43",
+          "age_min": 888,
           "cutoff": null,
           "mode": "no-op: 2026-12-07 close is stale: the 2026-12-08 session opened at 09:15:00 and ",
           "status": "ok",
@@ -199,8 +199,8 @@
           "name": "期货主力",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08T09:30:35",
-          "age_min": 92,
+          "ts": "2026-12-08T14:57:43",
+          "age_min": 888,
           "cutoff": "2026-12-07",
           "mode": "no-op: cutoff covered",
           "status": "ok",
@@ -211,12 +211,12 @@
           "name": "逆回购梯",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08T09:37:38",
-          "age_min": 85,
-          "cutoff": "2026-12-07",
-          "mode": "full-history pull, append-only local, overlap-verified",
+          "ts": "2026-12-09T05:39:24",
+          "age_min": 6,
+          "cutoff": "2026-12-08",
+          "mode": "no-op: cutoff covered",
           "status": "ok",
-          "text": "full-history pull, append-only local"
+          "text": "no-op: cutoff covered"
         },
         {
           "id": "options",
@@ -224,7 +224,7 @@
           "lane": "bm-a",
           "present": true,
           "ts": "2026-10-09T10:35:14",
-          "age_min": 86427,
+          "age_min": 87550,
           "cutoff": null,
           "mode": "spawn: detached refresh",
           "status": "warn",
@@ -235,8 +235,8 @@
           "name": "主力资金流",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08T09:40:46",
-          "age_min": 82,
+          "ts": "2026-12-08T19:19:37",
+          "age_min": 626,
           "cutoff": "2026-11-20",
           "mode": "no-op: panel fresh",
           "status": "ok",
@@ -247,8 +247,8 @@
           "name": "Sina四档流",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08T09:41:17",
-          "age_min": 81,
+          "ts": "2026-12-08T19:21:24",
+          "age_min": 624,
           "cutoff": "2026-11-24",
           "mode": "no-op: panel fresh",
           "status": "ok",
@@ -259,20 +259,20 @@
           "name": "THS聚合流",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08T10:58:53",
-          "age_min": 3,
-          "cutoff": "2026-12-07",
-          "mode": "no-op: daily 2026-12-07.csv already collected (same-day idempotent)",
+          "ts": "2026-12-08T23:57:07",
+          "age_min": 348,
+          "cutoff": "2026-12-08",
+          "mode": "complete: 2026-12-08 rows=5221 pages=105",
           "status": "ok",
-          "text": "no-op: daily 2026-12-07.csv al"
+          "text": "complete: 2026-12-08 rows=5221"
         },
         {
           "id": "fundamental",
           "name": "财务资格",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08 11:00:00",
-          "age_min": 2,
+          "ts": "2026-12-09 05:44:31",
+          "age_min": 1,
           "cutoff": null,
           "mode": null,
           "status": "bad",
@@ -283,8 +283,8 @@
           "name": "财报三面",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-08T11:00:01",
-          "age_min": 2,
+          "ts": "2026-12-08T23:52:26",
+          "age_min": 353,
           "cutoff": "20260930",
           "mode": "no_op",
           "status": "ok",
@@ -295,9 +295,9 @@
           "name": "AH溢价",
           "lane": "bm-a",
           "present": true,
-          "ts": "2026-12-04 19:24:55",
-          "age_min": 5257,
-          "cutoff": "2026-12-04",
+          "ts": "2026-12-08 23:49:24",
+          "age_min": 356,
+          "cutoff": "2026-12-08",
           "mode": "refresh",
           "status": "warn",
           "text": "refresh"
@@ -307,21 +307,21 @@
           "name": "个股日线qfq",
           "lane": "bm-b",
           "present": true,
-          "ts": "2026-12-08T09:41:20",
-          "age_min": 81,
-          "cutoff": "2026-12-07",
-          "mode": "refresh in progress (todo=4134/5227, quarantined=97, settled=0)",
+          "ts": "2026-12-09T04:49:46",
+          "age_min": 55,
+          "cutoff": "2026-12-08",
+          "mode": "refresh in progress (lock alive)",
           "status": "warn",
-          "text": "refresh in progress (todo=4134/5227, qua"
+          "text": "refresh in progress (lock alive)"
         },
         {
           "id": "etf_daily",
           "name": "五员ETF",
           "lane": "bm-b",
           "present": true,
-          "ts": "2026-12-08T09:41:39",
-          "age_min": 81,
-          "cutoff": "2026-12-07",
+          "ts": "2026-12-08T19:21:48",
+          "age_min": 623,
+          "cutoff": "2026-12-08",
           "mode": "no-op: panel cutoff covered",
           "status": "ok",
           "text": "no-op: panel cutoff covered"
@@ -331,8 +331,8 @@
           "name": "ETF分钟",
           "lane": "bm-b",
           "present": true,
-          "ts": "2026-12-08T10:58:12",
-          "age_min": 4,
+          "ts": "2026-12-08T23:49:04",
+          "age_min": 356,
           "cutoff": null,
           "mode": null,
           "status": "ok",
@@ -343,12 +343,12 @@
           "name": "基金NAV",
           "lane": "bm-c",
           "present": true,
-          "ts": "2026-12-08T10:58:53",
-          "age_min": 3,
+          "ts": "2026-12-08T23:49:24",
+          "age_min": 356,
           "cutoff": null,
-          "mode": "no-op: before close",
+          "mode": "no-op: fresh",
           "status": "ok",
-          "text": "no-op: before close"
+          "text": "no-op: fresh"
         },
         {
           "id": "fund_history",
@@ -356,7 +356,7 @@
           "lane": "bm-c",
           "present": true,
           "ts": "2026-10-02T15:40:03",
-          "age_min": 96202,
+          "age_min": 97325,
           "cutoff": null,
           "mode": null,
           "status": "ok",
@@ -367,21 +367,45 @@
     },
     "lane_freshness": {
       "present": true,
-      "as_of": "2026-12-08T11:02:20",
+      "as_of": "2026-12-09T05:44:48",
       "verdict": "attention",
       "n_lanes": 16,
       "n_auditable": 15,
       "counts": {
         "retired": 1,
-        "in_sync": 14,
-        "behind_1d": 1
+        "in_sync": 11,
+        "behind_1d": 4
       },
-      "expected": "2026-12-07",
-      "worst": "ah_panel",
+      "expected": "2026-12-08",
+      "worst": "futures",
       "behind": [
         {
-          "lane": "ah_panel",
-          "tail": "2026-12-04",
+          "lane": "futures",
+          "tail": "2026-12-07",
+          "n_missing": 1,
+          "verdict": "behind_1d",
+          "copy_verdict": null,
+          "why": null
+        },
+        {
+          "lane": "heat",
+          "tail": "2026-12-07",
+          "n_missing": 1,
+          "verdict": "behind_1d",
+          "copy_verdict": null,
+          "why": null
+        },
+        {
+          "lane": "lhb",
+          "tail": "2026-12-07",
+          "n_missing": 1,
+          "verdict": "behind_1d",
+          "copy_verdict": null,
+          "why": null
+        },
+        {
+          "lane": "zt_pool",
+          "tail": "2026-12-07",
           "n_missing": 1,
           "verdict": "behind_1d",
           "copy_verdict": null,
@@ -395,25 +419,25 @@
             "lane": "moneyflow",
             "host": "bm-c",
             "tail": "2026-11-20",
-            "days_behind": 11,
+            "days_behind": 12,
             "window_trading_days": 20,
-            "sessions_left": 10,
+            "sessions_left": 9,
             "verdict": "in_sync",
             "basis": "采集器自己的 no-op 规则：只有面板尾部落后超过 20 个交易日才刷新",
             "basis_repeat": false,
-            "sentence": "`moneyflow`：尾部 2026-11-20，落后官方日历 **11** 个交易日，滚动窗 **20** 个交易日 → 还可再走 **10** 个交易日才欠一次刷新（差距超过 20 即读 `stalled`）。依据：采集器自己的 no-op 规则：只有面板尾部落后超过 20 个交易日才刷新"
+            "sentence": "`moneyflow`：尾部 2026-11-20，落后官方日历 **12** 个交易日，滚动窗 **20** 个交易日 → 还可再走 **9** 个交易日才欠一次刷新（差距超过 20 即读 `stalled`）。依据：采集器自己的 no-op 规则：只有面板尾部落后超过 20 个交易日才刷新"
           },
           {
             "lane": "sina_mf",
             "host": "bm-c",
             "tail": "2026-11-24",
-            "days_behind": 9,
+            "days_behind": 10,
             "window_trading_days": 20,
-            "sessions_left": 12,
+            "sessions_left": 11,
             "verdict": "in_sync",
             "basis": "采集器自己的 no-op 规则：只有面板尾部落后超过 20 个交易日才刷新",
             "basis_repeat": true,
-            "sentence": "`sina_mf`：尾部 2026-11-24，落后官方日历 **9** 个交易日，滚动窗 **20** 个交易日 → 还可再走 **12** 个交易日才欠一次刷新（差距超过 20 即读 `stalled`）。依据同上（本节首行）"
+            "sentence": "`sina_mf`：尾部 2026-11-24，落后官方日历 **10** 个交易日，滚动窗 **20** 个交易日 → 还可再走 **11** 个交易日才欠一次刷新（差距超过 20 即读 `stalled`）。依据同上（本节首行）"
           }
         ]
       },
@@ -435,19 +459,19 @@
       "hosts": {
         "bm-a": {
           "last_seen": "2026-11-18T19:53:03+08:00",
-          "age_h": 471.15,
+          "age_h": 489.86,
           "alive": false,
           "lanes_unverifiable": []
         },
         "bm-b": {
           "last_seen": "2026-10-30T12:43:06+08:00",
-          "age_h": 934.32,
+          "age_h": 953.03,
           "alive": false,
           "lanes_unverifiable": []
         },
         "bm-c": {
-          "last_seen": "2026-12-08T10:36:04+08:00",
-          "age_h": 0.44,
+          "last_seen": "2026-12-09T05:25:18+08:00",
+          "age_h": 0.33,
           "alive": true,
           "lanes_unverifiable": []
         }
@@ -467,19 +491,19 @@
         "labels": {
           "moneyflow": "宿主自己写的封套",
           "sina_mf": "宿主自己写的封套",
+          "futures": "申报接管",
+          "heat": "申报接管",
+          "lhb": "申报接管",
+          "zt_pool": "宿主本机副本",
           "ah_panel": "宿主本机副本",
           "astock_daily": "申报接管",
           "cb_panel": "宿主本机副本",
           "etf_panel": "宿主自己写的封套",
-          "futures": "申报接管",
-          "heat": "申报接管",
-          "lhb": "申报接管",
           "lhb_inst": "宿主自己写的封套",
           "marks": "申报接管",
           "minute_feed": "宿主本机副本",
           "repo": "申报接管",
-          "ths_panel": "宿主自己写的封套",
-          "zt_pool": "宿主本机副本"
+          "ths_panel": "宿主自己写的封套"
         }
       },
       "local_replicas": {
@@ -508,8 +532,8 @@
     },
     "lane_ownership": {
       "present": true,
-      "as_of": "2026-12-08T11:02:47",
-      "source_freshness_as_of": "2026-12-08T11:02:20",
+      "as_of": "2026-12-09T05:45:44",
+      "source_freshness_as_of": "2026-12-09T05:44:48",
       "n_lanes": 16,
       "n_owned": 16,
       "n_declared_but_unobserved": 5,
@@ -522,35 +546,35 @@
       "by_host": {
         "bm-c": {
           "lanes": [
+            "zt_pool",
             "ah_panel",
             "cb_panel",
-            "minute_feed",
-            "zt_pool"
+            "minute_feed"
           ]
         }
       }
     },
     "token": {
       "present": true,
-      "generated": "2026-12-08 08:02:17",
+      "generated": "2026-12-08 23:56:59",
       "mandate_est": 15701,
-      "codely_context_est": 13440,
+      "codely_context_est": 14111,
       "state_est": 15889,
       "report_est": 2445517,
       "delta_state": 0,
       "delta_report": 0,
-      "delta_prev": "2026-12-08 04:32:57"
+      "delta_prev": "2026-12-08 11:03:09"
     },
     "watermark": {
       "present": true,
       "py_tail": [
-        0.1,
-        92.2,
-        3.5,
-        3.5,
-        0.1
+        0.4,
+        0.5,
+        29.4,
+        0.5,
+        0.0
       ],
-      "last_sample": "2026-12-08 09:29:40",
+      "last_sample": "2026-12-09 05:45:13",
       "red": false,
       "lane": "healthy",
       "zombies_killed": [],
@@ -576,28 +600,28 @@
     "saturation": {
       "present": true,
       "py_tail": [
-        5.9,
-        0.6,
         0.0,
-        0.9,
-        3.6,
+        0.0,
         3.5,
-        4.0,
         0.1,
-        92.2,
+        0.1,
         3.5,
-        3.5,
-        0.1
+        0.0,
+        0.4,
+        0.5,
+        29.4,
+        0.5,
+        0.0
       ],
-      "py_last_sample": "2026-12-08 09:29:40",
+      "py_last_sample": "2026-12-09 05:45:13",
       "pool_ready": 0,
       "pool_waiting": 0,
       "ready_ids": [],
       "load_state": "idle-starvation",
       "starvation_flag": true,
       "starvation_candidate": true,
-      "audit_ts": "2026-12-08 09:29:32",
-      "starvation_flags_recent": 87
+      "audit_ts": "2026-12-09 05:45:22",
+      "starvation_flags_recent": 88
     },
     "engine": {
       "present": true,
@@ -617,7 +641,7 @@
           "source": "machine_health_union",
           "union_util": "round-closed",
           "heartbeat_ts": "2026-11-18T19:53:03+08:00",
-          "heartbeat_age_min": 28269.8
+          "heartbeat_age_min": 29392.7
         },
         {
           "machine_id": "bm-b",
@@ -632,18 +656,18 @@
           "source": "machine_health_union",
           "union_util": "green",
           "heartbeat_ts": "2026-10-30T12:44:54+08:00",
-          "heartbeat_age_min": 56057.9
+          "heartbeat_age_min": 57180.8
         },
         {
           "machine_id": "bm-c",
-          "py_cpu_pct": 4.7,
+          "py_cpu_pct": 0.0,
           "engine_alive": true,
-          "heartbeat_age_sec": 41.0,
+          "heartbeat_age_sec": 39.0,
           "active_burns": [],
           "queue_depth": 0,
           "shards_done_total": 0,
           "last_shard_done_at": null,
-          "ts": "2026-12-08T11:02:07+08:00",
+          "ts": "2026-12-09T05:45:06+08:00",
           "source": "live_face"
         }
       ],
@@ -957,16 +981,16 @@
     },
     "regime": {
       "present": true,
-      "asof": "2026-12-07",
+      "asof": "2026-12-08",
       "mode": "shadow",
       "state": "RED",
       "state_cn": "红·危机",
-      "raw_level": "RED",
-      "days_in_state": 24,
+      "raw_level": "ORANGE",
+      "days_in_state": 25,
       "triggers": [
-        "R-配3 major bear (regime.py)",
         "hs300<MA200 (#10 collected)",
         "vol20>p80 (3y)",
+        "R-配3 major bear (regime.py)",
         "breadth 0.85>=65%",
         "breadth 0.88>=80% slope -0.0417<0",
         "breadth 0.88>=65%",
@@ -1053,7 +1077,7 @@
       "audit": {
         "present": true,
         "generated": "2026-10-09 17:03:57",
-        "age_days": 59,
+        "age_days": 60,
         "checks": 7,
         "ok": 3,
         "findings": 38,
@@ -1070,16 +1094,16 @@
     },
     "daily_report": {
       "present": true,
-      "report_date": "2026-12-08",
-      "generated_at": "2026-12-08 11:02:32",
+      "report_date": "2026-12-09",
+      "generated_at": "2026-12-09 05:45:33",
       "traders": 6,
-      "equity_cny": 5950487.14,
+      "equity_cny": 5957389.42,
       "positions": 18,
       "token_line": {
         "total_state_tokens_est": 15889,
         "total_report_tokens_est": 2445517,
         "delta_vs_prev": {
-          "prev_generated": "2026-12-08 04:32:57",
+          "prev_generated": "2026-12-08 11:03:09",
           "state_tokens_growth": 0,
           "report_tokens_growth": 0,
           "mandate_growth": 0
@@ -1269,12 +1293,12 @@
       "present": true,
       "verdict": "SAME_DAY",
       "faces": {
-        "card": "2026-12-07",
-        "ticket": "2026-12-07",
-        "page": "2026-12-07"
+        "card": "2026-12-08",
+        "ticket": "2026-12-08",
+        "page": "2026-12-08"
       },
       "missing": [],
-      "detail": "all three papers priced the 2026-12-07 bar"
+      "detail": "all three papers priced the 2026-12-08 bar"
     },
     "trial_labor": {
       "present": true,
@@ -1875,7 +1899,7 @@
       {
         "id": "bm-a",
         "last_seen": "2026-11-18T19:53:03+08:00",
-        "age_min": 28270.1,
+        "age_min": 29393.0,
         "health": "bad",
         "cpu_cores": 32,
         "idle_ram_gb": null,
@@ -2015,7 +2039,7 @@
       {
         "id": "bm-b",
         "last_seen": "2026-10-30T12:43:06+08:00",
-        "age_min": 56060.0,
+        "age_min": 57182.9,
         "health": "bad",
         "cpu_cores": 16,
         "idle_ram_gb": 9.53,
@@ -2144,14 +2168,14 @@
       },
       {
         "id": "bm-c",
-        "last_seen": "2026-12-08T10:36+08:00",
-        "age_min": 27.1,
+        "last_seen": "2026-12-09T05:25:18+08:00",
+        "age_min": 20.7,
         "health": "ok",
         "cpu_cores": 32,
-        "idle_ram_gb": null,
-        "gpu_idle_vram_mb": 13221,
-        "current_task": "round 2601: cb_gate_floor_occupancy (LINE_IS_DECIDED_BY_ONE_BAR)",
-        "verdict": "green",
+        "idle_ram_gb": 12.0,
+        "gpu_idle_vram_mb": 13502,
+        "current_task": "r2639: the book's money by ticker -- exact per-name attribution + leave-one-name-out on the nobond_vt08 book",
+        "verdict": "healthy",
         "orders_ack": [
           "O-2026-09-26-2335-bm-a",
           "O-2026-09-26-2335-bm-a.md",
@@ -2534,7 +2558,7 @@
           "O-20261016-2148-bm-a",
           "O-20261018-0948-bm-a"
         ],
-        "clock_read": "2026-12-08T10:36:04+08:00",
+        "clock_read": "2026-12-09T05:25:18+08:00",
         "round_no": 127
       }
     ],
@@ -3860,19 +3884,19 @@
     "n_claimed": 47,
     "n_done": 136,
     "audit": {
-      "ts": "2026-12-08 09:29:32",
+      "ts": "2026-12-09 05:45:22",
       "verdict": "FLAG:pool_starvation,supply_floor",
       "flags": [
         "pool_starvation",
         "supply_floor"
       ],
-      "cpu_total_pct": 21.0,
+      "cpu_total_pct": 16.0,
       "py_cpu_pct": 0.0,
       "cores": 32,
-      "py_procs": 8,
+      "py_procs": 9,
       "zombies": 0,
-      "gpu_util_pct": 2.0,
-      "gpu_mem_used_mb": 3145.0,
+      "gpu_util_pct": 0.0,
+      "gpu_mem_used_mb": 2902.0,
       "rogue_apps": []
     },
     "p1d": {
@@ -3917,10 +3941,10 @@
       "gates_date": "2026-10-14 19:22"
     },
     "lhb": {
-      "verdict": "no-op: cutoff 2026-12-07 covers latest disclosure window (2026-12-07)",
+      "verdict": "fetch_fail: ConnectionError: ('Connection aborted.', ConnectionResetError(10054, '远程主机强迫关闭了一个现有的连接。', None, 10054, None))",
       "cutoff": "2026-12-07",
-      "updated": "2026-12-08 09:30:31",
-      "new_rows": 0
+      "updated": "2026-12-08 17:17:54",
+      "new_rows": null
     }
   },
   "research": {
@@ -4038,7 +4062,7 @@
   },
   "strategy": {
     "n_combos": 432,
-    "n_status_only_skipped": 6,
+    "n_status_only_skipped": 7,
     "sharpe_med": 0.099,
     "sharpe_max": 0.436,
     "ar_med": 0.0043,
@@ -4223,7 +4247,7 @@
         "cost_x2_sharpe": 0.5242,
         "cost_x2_survive": true,
         "paper_months": 2,
-        "paper_as_of": "2026-12-07"
+        "paper_as_of": "2026-12-08"
       },
       {
         "id": "COMPOSITE-CE-02",
@@ -4237,7 +4261,7 @@
         "cost_x2_sharpe": 0.4495,
         "cost_x2_survive": true,
         "paper_months": 2,
-        "paper_as_of": "2026-12-07"
+        "paper_as_of": "2026-12-08"
       },
       {
         "id": "DROUGHT-CE-01",
@@ -4251,7 +4275,7 @@
         "cost_x2_sharpe": 0.59,
         "cost_x2_survive": true,
         "paper_months": 2,
-        "paper_as_of": "2026-12-07"
+        "paper_as_of": "2026-12-08"
       },
       {
         "id": "ENGULF-CE-01",
@@ -4265,7 +4289,7 @@
         "cost_x2_sharpe": 0.4147,
         "cost_x2_survive": true,
         "paper_months": 2,
-        "paper_as_of": "2026-12-07"
+        "paper_as_of": "2026-12-08"
       },
       {
         "id": "NEEDLE-DE-01",
@@ -4279,7 +4303,7 @@
         "cost_x2_sharpe": 0.574,
         "cost_x2_survive": true,
         "paper_months": 2,
-        "paper_as_of": "2026-12-07"
+        "paper_as_of": "2026-12-08"
       },
       {
         "id": "VOLATILITY-CE-01",
@@ -4293,7 +4317,7 @@
         "cost_x2_sharpe": 0.5338,
         "cost_x2_survive": true,
         "paper_months": 2,
-        "paper_as_of": "2026-12-07"
+        "paper_as_of": "2026-12-08"
       }
     ],
     "levels": [
@@ -4337,8 +4361,8 @@
         "n_pass": 22,
         "n_drift": 0,
         "months_total": 44,
-        "data_cutoff": "2026-12-07",
-        "generated": "2026-12-08T11:00:05+08:00",
+        "data_cutoff": "2026-12-08",
+        "generated": "2026-12-08T23:53:27+08:00",
         "window_semantics": "guarded"
       },
       "promotion": {
@@ -4349,7 +4373,7 @@
           "g2_full": 0,
           "t22_beat_passive": 0
         },
-        "generated": "2026-12-08T11:00:05+08:00"
+        "generated": "2026-12-08T23:53:28+08:00"
       }
     },
     "paper_started": true,
@@ -4357,9 +4381,9 @@
       "started": true,
       "n_active": 6,
       "months_tracked": 12,
-      "trades": 47,
-      "bars": 288,
-      "last_update": "2026-12-07 16:25:06",
+      "trades": 48,
+      "bars": 294,
+      "last_update": "2026-12-08 16:16:12",
       "paper_start": "2026-09-23",
       "first_check": "2026-10-31",
       "month_progress": 1.0,
@@ -4372,7 +4396,7 @@
         "NEEDLE-DE-01",
         "VOLATILITY-CE-01"
       ],
-      "marks_as_of": "2026-12-08T11:02:19",
+      "marks_as_of": "2026-12-08T23:56:06",
       "marks_coverage_pct": 55.32,
       "marks_closed_days": 47,
       "marks_captured": 26,
@@ -4403,7 +4427,7 @@
       "marks_last_captured": "2026-12-08",
       "fill_verify_tier": "marks",
       "fill_verify_verdict": "PASS",
-      "fill_verify_day": "2026-12-07",
+      "fill_verify_day": "2026-12-08",
       "fill_verify_matched": 1
     },
     "scorecard": {
@@ -4420,12 +4444,12 @@
         "grade": "S",
         "total": 87.05
       },
-      "generated": "2026-12-08T09:30:15",
+      "generated": "2026-12-08T17:16:15",
       "status": "ok",
       "text": "记分卡 6 员评级 S×2 A×4 B×0 C×0",
       "three_card": {
         "present": true,
-        "generated": "2026-12-08T09:30:25",
+        "generated": "2026-12-08T17:16:30",
         "n_strategy_cards": 6,
         "n_trader_cards": 28,
         "n_portfolio_cards": 7,
@@ -4487,11 +4511,11 @@
       "text": "交易员 COMPOSITE-CE-01/COMPOSITE-CE-02/DROUGHT-CE-01/ENGULF-CE-01/NEEDLE-DE-01/VOLATILITY-CE-01 过全 G2 门禁链持证上岗（INTERN）· paper 跟踪进行中，≥6 个月才可谈实盘"
     },
     {
-      "time": "2026-12-07 16:25:06",
-      "text": "paper 跟踪进行中 · 6 员在册 · 累计 12 个月 · 窗口 47 笔（每日自动 accrue · 锚定门禁先行）"
+      "time": "2026-12-08 16:16:12",
+      "text": "paper 跟踪进行中 · 6 员在册 · 累计 12 个月 · 窗口 48 笔（每日自动 accrue · 锚定门禁先行）"
     },
     {
-      "time": "2026-12-07 16:25:06",
+      "time": "2026-12-08 16:16:12",
       "text": "x2 看守 · 6 员薄垫看护（COMPOSITE-CE-01/COMPOSITE-CE-02/DROUGHT-CE-01/ENGULF-CE-01/NEEDLE-DE-01/VOLATILITY-CE-01）· margin<0.05 或不存活即 probation（T-04 F3 升级链）"
     },
     {
@@ -4503,35 +4527,35 @@
       "text": "门禁链定案（试验账本 N=1148403）：432基线灭 → G1' 3员 → G2 0 → J14 0 → J15 1员 → J19 2员 → LFC 债金池 0员 → NSP1 新信号 2候选 → G2_NSP1 深化 0员 → SLEEVE_P3 袖并入收线 → P-4 动物园批一 0候选·袖2 → P-4 批二股票池 0员幸存（累计 6 员注册编制）"
     },
     {
-      "time": "2026-12-08 09:29:42",
-      "text": "数据链 · 日线更新 48 符号 · 新增 0 行 · 失败 0 · cutoff 2026-12-07"
+      "time": "2026-12-08 17:15:42",
+      "text": "数据链 · 日线更新 48 符号 · 新增 0 行 · 失败 0 · cutoff 2026-12-08"
     },
     {
-      "time": "2026-12-08 09:30:34",
+      "time": "2026-12-08 14:57:43",
       "text": "热度链 · L1 人气榜快照 9 份 · L2 回填 97/100 件 · 拒 3（真短史） · era 2025-09-23→2026-09-23"
     },
     {
       "time": "2026-12-07T22:44:25",
-      "text": "期货链 · C 层 10 品种主力连续 · 26k 行 · cutoff 2026-12-07 · 12h 前"
+      "text": "期货链 · C 层 10 品种主力连续 · 26k 行 · cutoff 2026-12-07 · 31h 前"
     },
     {
-      "time": "2026-12-08T09:40:46",
+      "time": "2026-12-08T19:19:37",
       "text": "数据链 · 资金流面板 5226/5226 只 · cutoff 2026-11-20（MF_COLLECTOR 前向 · bm-a R63）"
     },
     {
-      "time": "2026-12-08 08:02:17",
-      "text": "本地化 · token 粗估 状态 15889 · 报告 2445517 · 回合固定载入 13440（byte/3.5 代理口径 · O-2325）"
+      "time": "2026-12-08 23:56:59",
+      "text": "本地化 · token 粗估 状态 15889 · 报告 2445517 · 回合固定载入 14111（byte/3.5 代理口径 · O-2325）"
     },
     {
-      "time": "2026-12-08 09:29:40",
-      "text": "算力水位 · py 0.1→92.2→3.5→3.5→0.1% · 绿 · 近段红牌 0 次 · 僵尸处置 0 例（watchdog C7 · O-1626 判定即处置）"
+      "time": "2026-12-09 05:45:13",
+      "text": "算力水位 · py 0.4→0.5→29.4→0.5→0.0% · 绿 · 近段红牌 0 次 · 僵尸处置 0 例（watchdog C7 · O-1626 判定即处置）"
     },
     {
-      "time": "2026-12-08 09:29:32",
-      "text": "满载面 · 池 ready 0/0 · 本机 py 5.9→0.6→0.0→0.9→3.6→3.5→4.0→0.1→92.2→3.5→3.5→0.1% · 态 idle-starvation · 🚩池饿旗 · 近百采样旗 87 次（第七旗池饿 · O-20260925-1137 · 旗=供给义务非烧数许可）"
+      "time": "2026-12-09 05:45:22",
+      "text": "满载面 · 池 ready 0/0 · 本机 py 0.0→0.0→3.5→0.1→0.1→3.5→0.0→0.4→0.5→29.4→0.5→0.0% · 态 idle-starvation · 🚩池饿旗 · 近百采样旗 88 次（第七旗池饿 · O-20260925-1137 · 旗=供给义务非烧数许可）"
     },
     {
-      "time": "2026-12-08T09:30:15",
+      "time": "2026-12-08T17:16:15",
       "text": "P-6 记分卡 · 记分卡 6 员评级 S×2 A×4 B×0 C×0 · 最优 VOLATILITY-CE-01 S 87.05 分（评价面 · hr 仍为唯一编制权）"
     },
     {
@@ -4539,8 +4563,8 @@
       "text": "研究线 · 因子账本 N=653421 · P-A LHB 3/4 过门 · P-1c 股票池 GTJA 21/181 · WQ 11/82 · WQ 腿完成 · P-1d 扩展槽 1/10 过门 · P-1d gdhs quarterly 2/3 quarterly-frequency · 热度 L2 0/4 过门 · XLIB 跨库合成 K4 V2 剃刀差收线（双系列口径 · 引擎账本 N=1148403 另计）"
     },
     {
-      "time": "2026-12-07",
-      "text": "行情防线 · 红·危机 · 在态 24 日 · shadow 记录（触发：R-配3 major bear (regime.py)；hs300<MA200 (#10 collected)；vol20>p80 (3y)；breadth 0.85>=65%；breadth 0.88>=80% slope -0.0417<0；breadth 0.88>=65%；event window (appendix A)）"
+      "time": "2026-12-08",
+      "text": "行情防线 · 红·危机 · 在态 25 日 · shadow 记录（触发：hs300<MA200 (#10 collected)；vol20>p80 (3y)；R-配3 major bear (regime.py)；breadth 0.85>=65%；breadth 0.88>=80% slope -0.0417<0；breadth 0.88>=65%；event window (appendix A)）"
     },
     {
       "time": "2026-09-24 00:54:38",
@@ -4575,8 +4599,8 @@
     "siblings": [
       {
         "name": "Bigmoney · 回测节点（本机）",
-        "last_active": "12-08 10:45",
-        "age_min": 17.6,
+        "last_active": "12-09 05:30",
+        "age_min": 15.8,
         "alive": true
       }
     ]

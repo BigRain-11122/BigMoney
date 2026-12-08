@@ -1,0 +1,62 @@
+{
+ "round": "2609",
+ "chain_verdict": "COMPLETE_WITH_RED",
+ "generated": "2026-12-09T05:39:24",
+ "n_reds": 5,
+ "tally": {
+  "BLOCKED_SOURCE": 1,
+  "HEALED": 4
+ },
+ "rows": [
+  {
+   "leg": "lane_source_truth",
+   "journal_rc": 3,
+   "class": "BLOCKED_SOURCE",
+   "rc": 3,
+   "elapsed_sec": 1.0,
+   "tail": "wrote results\\lane_source_truth.json",
+   "tail_lines": "astock_daily   PASS                   panel_tail=2026-12-08 expected=2026-12-08 files=40/5221 log_fail=0/0 |                why: panel tail 2026-12-08 == expected 2026-12-08 read from sample 40/5221; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify` | etf_panel      PASS                   panel_tail=2026-12-08 expected=2026-12-08 files=40/936 log_fail=0/0 |                why: panel tail 2026-12-08 == expected 2026-12-08 read from sample 40/936; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify` | moneyflow      SOURCE_DOWN            panel_tail=2026-11-20 expected=2026-12-08 files=40/5228 log_fail=40/40 |                why: panel tail 2026-11-20 < expected 2026-12-08 and 40 of 40 logged lines are source-failure verbs | wrote results\\lane_source_truth.json",
+   "refreshed": null
+  },
+  {
+   "leg": "update_repo",
+   "journal_rc": 2,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.5,
+   "tail": "no-op: local cutoff 2026-12-08 covers expected complete-bar date 2026-12-08 -> zero network",
+   "tail_lines": "TAKEOVER: declared stale takeover of bm-a repo-rates lane by bm-c -- owner bm-a heartbeat silent 489.8h >= 120min | no-op: local cutoff 2026-12-08 covers expected complete-bar date 2026-12-08 -> zero network",
+   "refreshed": null
+  },
+  {
+   "leg": "etf_book_atlas_family",
+   "journal_rc": 2,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.1,
+   "tail": "CHECK OK: 11 arm faces priced one world 432dfe8c4783e23d (bar 2026-12-08, spanning)",
+   "tail_lines": "CHECK OK: 11 arm faces priced one world 432dfe8c4783e23d (bar 2026-12-08, spanning)",
+   "refreshed": null
+  },
+  {
+   "leg": "etf_book_phase_atlas_arms",
+   "journal_rc": 2,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.1,
+   "tail": "  priced bar 2026-12-08 comes from ENGINE runs (10 arm faces x 280 cells each); this leg only re-aggregates them -- the bar does not advance here, so its age is data debt",
+   "tail_lines": "arms face matches its own sources on cutoff 2026-12-08: buffer_k05=NOT-SEPARABLE | cost05=NOT-SEPARABLE | cost20=REJECT | cost40=REJECT | buffer_k10=NOT-SEPARABLE | buffer_k20=NOT-SEPARABLE | buffer_k02=NOT-SEPARABLE | buffer_k40=NOT-SEPARABLE | buffer_k05_cost20=REJECT | cost0=NOT-SEPARABLE |   priced bar 2026-12-08 comes from ENGINE runs (10 arm faces x 280 cells each); this leg only re-aggregates them -- the bar does not advance here, so its age is data debt",
+   "refreshed": null
+  },
+  {
+   "leg": "etf_book_buffer_floor",
+   "journal_rc": 2,
+   "class": "HEALED",
+   "rc": 0,
+   "elapsed_sec": 0.1,
+   "tail": "floor face matches its own sources on cutoff 2026-12-08: UNREACHABLE_BY_CONSTRUCTION (k required 5.278)",
+   "tail_lines": "floor face matches its own sources on cutoff 2026-12-08: UNREACHABLE_BY_CONSTRUCTION (k required 5.278)",
+   "refreshed": null
+  }
+ ]
+}
