@@ -2,16 +2,16 @@
  "artifact": "etf_premium_unpriced_bounds",
  "machine": "bm-c",
  "session": "2026-12-08",
- "generated": "2026-12-08T22:09:58",
+ "generated": "2026-12-09T01:27:16",
  "evidence_cutoff": "2026-12-08",
  "gate": {
   "face": "results/etf_premium/PREMIUM-2026-12-08.json",
-  "priced_legs": 2,
+  "priced_legs": 1,
   "unpriced_legs": 3,
-  "total_over_nav_cny": 8252.24,
+  "total_over_nav_cny": -6.79,
   "hurdle_cny": 500.0,
-  "exposure_cny": 1866.95,
-  "verdict": "breached"
+  "exposure_cny": 1100.25,
+  "verdict": "unproven"
  },
  "ruler_witness": {
   "legs": [
@@ -32,14 +32,14 @@
     "panel_close": 1.927,
     "panel_date": "2026-12-08",
     "price_on_session": true,
-    "gate_nav": 1.7584,
-    "dating_nav": 1.7584,
-    "nav_date": "2026-12-08",
-    "nav_on_session": true
+    "gate_nav": 1.7607,
+    "dating_nav": 1.7558,
+    "nav_date": "2026-12-09",
+    "nav_on_session": false
    }
   ],
   "n_priced": 2,
-  "proven": true,
+  "proven": false,
   "basis": "the gate's own priced legs are re-read against the in-repo panic-free sources: official close on the session bar and the dating face's same-day sina NAV"
  },
  "repricing": {
@@ -91,17 +91,17 @@
  },
  "breakeven": {
   "hurdle_cny": 500.0,
-  "gate_total_cny": 8252.24,
+  "gate_total_cny": -6.79,
   "unpriced_amount_cny": 258860.8,
   "point": {
-   "need_sum_cny": -7752.24,
-   "need_mean_premium_pct": -2.994752
+   "need_sum_cny": 506.79,
+   "need_mean_premium_pct": 0.195777
   },
   "with_priced_ambiguity": {
-   "priced_low_cny": 6385.29,
-   "exposure_cny": 1866.95,
-   "need_sum_cny": -5885.29,
-   "need_mean_premium_pct": -2.273535
+   "priced_low_cny": -1107.04,
+   "exposure_cny": 1100.25,
+   "need_sum_cny": 1607.04,
+   "need_mean_premium_pct": 0.620812
   }
  },
  "history": {
@@ -224,11 +224,11 @@
     }
    ],
    "days_at_or_below": {
-    "point": 0,
-    "with_priced_ambiguity": 0
+    "point": 442,
+    "with_priced_ambiguity": 632
    },
-   "worst_day_total_cny": 3086.93,
-   "worst_day_holds": true
+   "worst_day_total_cny": -5172.1,
+   "worst_day_holds": false
   },
   "as_published": {
    "ruler": "the panel's stored premium column (nav_date lags the bar -- negative control only, never used)",
@@ -343,10 +343,10 @@
     }
    ],
    "days_at_or_below": {
-    "point": 5,
-    "with_priced_ambiguity": 11
+    "point": 397,
+    "with_priced_ambiguity": 536
    },
-   "worst_day_total_cny": -10886.12,
+   "worst_day_total_cny": -19145.15,
    "worst_day_holds": false
   },
   "glitches": {
@@ -363,17 +363,17 @@
   "nav_disagreements": [],
   "n_nav_disagreements": 0
  },
- "repriced_total_cny": 7249.77,
- "repriced_margin_over_hurdle_cny": 6749.77,
- "repriced_verdict": "BREACH_HOLDS",
- "verdict": "BREACH_HOLDS_UNDER_WORST_JOINT_DAY",
- "reason": "the worst joint day (-1.9954%) leaves the total at 3086.93, above the 500 hurdle",
+ "repriced_total_cny": -1009.26,
+ "repriced_margin_over_hurdle_cny": -1509.26,
+ "repriced_verdict": null,
+ "verdict": "GATE_NOT_BREACHED",
+ "reason": "the gate does not claim a breach; there is nothing to bound",
  "caveats": [
   "the same-day history rebuild takes each day's NAV from a later row whose nav_date is that day, so it carries finalised NAVs, not the evening flash; restatements would show up as nav_disagreements",
   "the three legs are one market exposure: the joint day is the unit, not three independent samples",
   "the break-even is arithmetic on today's amounts; it is not a forecast that the legs will or will not go there",
   "the as-published history column is printed only as a control: its lagged NAV manufactures deep discounts (2025-04-07 reads -7.39% there while that day was a premium on same-day NAV)"
  ],
- "inputs_digest": "42c17b803d0a5e5e63335ff2a08d96f7eaf9a282e8cf97aa4471365a9c5d3d40",
- "elapsed_sec": 0.07
+ "inputs_digest": "97edd9d684bf9609c1210846db0b895e37ed7a6ef71caf6fd8eb6a0bcdcee3e8",
+ "elapsed_sec": 0.08
 }
