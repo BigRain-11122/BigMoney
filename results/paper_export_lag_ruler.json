@@ -1,0 +1,178 @@
+{
+ "face": "paper_export_lag_ruler",
+ "why": "a one-bar-behind export is excused only against that bar's own committed ledger; rebuilding yesterday from today's holdings fails on every rebalance day",
+ "evidence_cutoff": "2026-12-07",
+ "export_cutoff": "2026-12-07",
+ "ledger_cutoffs": [
+  "2026-12-08"
+ ],
+ "n_rows": 6,
+ "counts": {
+  "ONE_BAR_LAG_EXPLAINED": 6
+ },
+ "n_unexplained": 0,
+ "n_without_history": 0,
+ "residue_total_abs_cny": 0,
+ "verdict": "EXPORT_IS_A_COPY_OF_ITS_OWN_BAR",
+ "rulers": {
+  "this_face": "compare export row with the ledger committed on the export's bar",
+  "old_face_branch": "rebuild the previous bar from today's holdings at previous closes -- identical only when nothing traded"
+ },
+ "rows": [
+  {
+   "trader": "COMPOSITE-CE-01",
+   "export_cutoff": "2026-12-07",
+   "ledger_cutoff": "2026-12-08",
+   "export_equity_cny": 994961.98,
+   "export_positions_value_cny": 865236.83,
+   "ledger_equity_cny": 998674.91,
+   "ledger_positions_value_cny": 868949.77,
+   "old_ruler": {
+    "prior_bar_equity_cny": 994961.97896,
+    "prior_bar_positions_value_cny": 865236.83896
+   },
+   "historical_ledger_sha": "fa37b024ab",
+   "tolerance_cny": 0.071,
+   "historical_equity_cny": 994961.98,
+   "historical_positions_value_cny": 865236.83,
+   "residue_equity_cny": 0.0,
+   "residue_positions_cny": 0.0,
+   "state": "ONE_BAR_LAG_EXPLAINED",
+   "holding_change_since_export": {
+    "added_since_export": [],
+    "gone_since_export": [],
+    "resized": []
+   }
+  },
+  {
+   "trader": "COMPOSITE-CE-02",
+   "export_cutoff": "2026-12-07",
+   "ledger_cutoff": "2026-12-08",
+   "export_equity_cny": 980042.27,
+   "export_positions_value_cny": 751323.4,
+   "ledger_equity_cny": 982104.38,
+   "ledger_positions_value_cny": 635168.24,
+   "old_ruler": {
+    "prior_bar_equity_cny": 979887.90482,
+    "prior_bar_positions_value_cny": 632951.76482
+   },
+   "historical_ledger_sha": "fa37b024ab",
+   "tolerance_cny": 0.101,
+   "historical_equity_cny": 980042.27,
+   "historical_positions_value_cny": 751323.4,
+   "residue_equity_cny": 0.0,
+   "residue_positions_cny": 0.0,
+   "state": "ONE_BAR_LAG_EXPLAINED",
+   "holding_change_since_export": {
+    "added_since_export": [],
+    "gone_since_export": [
+     "510050"
+    ],
+    "resized": []
+   }
+  },
+  {
+   "trader": "DROUGHT-CE-01",
+   "export_cutoff": "2026-12-07",
+   "ledger_cutoff": "2026-12-08",
+   "export_equity_cny": 994450.43,
+   "export_positions_value_cny": 0.0,
+   "ledger_equity_cny": 994450.43,
+   "ledger_positions_value_cny": 0.0,
+   "old_ruler": {
+    "prior_bar_equity_cny": 994450.43,
+    "prior_bar_positions_value_cny": 0.0
+   },
+   "historical_ledger_sha": "fa37b024ab",
+   "tolerance_cny": 0.021,
+   "historical_equity_cny": 994450.43,
+   "historical_positions_value_cny": 0.0,
+   "residue_equity_cny": 0.0,
+   "residue_positions_cny": 0.0,
+   "state": "ONE_BAR_LAG_EXPLAINED",
+   "holding_change_since_export": {
+    "added_since_export": [],
+    "gone_since_export": [],
+    "resized": []
+   }
+  },
+  {
+   "trader": "ENGULF-CE-01",
+   "export_cutoff": "2026-12-07",
+   "ledger_cutoff": "2026-12-08",
+   "export_equity_cny": 988582.44,
+   "export_positions_value_cny": 0.0,
+   "ledger_equity_cny": 989740.06,
+   "ledger_positions_value_cny": 51222.82,
+   "old_ruler": {
+    "prior_bar_equity_cny": 988381.36852,
+    "prior_bar_positions_value_cny": 49864.12852
+   },
+   "historical_ledger_sha": "fa37b024ab",
+   "tolerance_cny": 0.021,
+   "historical_equity_cny": 988582.44,
+   "historical_positions_value_cny": 0.0,
+   "residue_equity_cny": 0.0,
+   "residue_positions_cny": 0.0,
+   "state": "ONE_BAR_LAG_EXPLAINED",
+   "holding_change_since_export": {
+    "added_since_export": [
+     "512980"
+    ],
+    "gone_since_export": [],
+    "resized": []
+   }
+  },
+  {
+   "trader": "NEEDLE-DE-01",
+   "export_cutoff": "2026-12-07",
+   "ledger_cutoff": "2026-12-08",
+   "export_equity_cny": 1000000.0,
+   "export_positions_value_cny": 0.0,
+   "ledger_equity_cny": 1000000.0,
+   "ledger_positions_value_cny": 0.0,
+   "old_ruler": {
+    "prior_bar_equity_cny": 1000000.0,
+    "prior_bar_positions_value_cny": 0.0
+   },
+   "historical_ledger_sha": "fa37b024ab",
+   "tolerance_cny": 0.021,
+   "historical_equity_cny": 1000000.0,
+   "historical_positions_value_cny": 0.0,
+   "residue_equity_cny": 0.0,
+   "residue_positions_cny": 0.0,
+   "state": "ONE_BAR_LAG_EXPLAINED",
+   "holding_change_since_export": {
+    "added_since_export": [],
+    "gone_since_export": [],
+    "resized": []
+   }
+  },
+  {
+   "trader": "VOLATILITY-CE-01",
+   "export_cutoff": "2026-12-07",
+   "ledger_cutoff": "2026-12-08",
+   "export_equity_cny": 992450.02,
+   "export_positions_value_cny": 401605.21,
+   "ledger_equity_cny": 992419.64,
+   "ledger_positions_value_cny": 401574.82,
+   "old_ruler": {
+    "prior_bar_equity_cny": 992450.02464,
+    "prior_bar_positions_value_cny": 401605.20464
+   },
+   "historical_ledger_sha": "fa37b024ab",
+   "tolerance_cny": 0.071,
+   "historical_equity_cny": 992450.02,
+   "historical_positions_value_cny": 401605.21,
+   "residue_equity_cny": 0.0,
+   "residue_positions_cny": 0.0,
+   "state": "ONE_BAR_LAG_EXPLAINED",
+   "holding_change_since_export": {
+    "added_since_export": [],
+    "gone_since_export": [],
+    "resized": []
+   }
+  }
+ ],
+ "generated": "2026-12-08T17:51:58+08:00"
+}
