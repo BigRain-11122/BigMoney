@@ -1,0 +1,220 @@
+{
+ "generated": "2026-12-08T11:04:25",
+ "face": "cb_gate_floor_witness",
+ "question": "the parent's verdict rests on one bar -- which bar, is it real, and does the window survive deleting it?",
+ "evidence_cutoff": "2026-12-07",
+ "source_face": "results/cb_gate_floor_occupancy.json",
+ "upstream": {
+  "parent_generated": "2026-12-08T10:29:15",
+  "parent_verdict": "LINE_IS_DECIDED_BY_ONE_BAR",
+  "parent_one_bar_jump_pp": 2.8865424476928636,
+  "parent_deepest_pp": 22.317317133931592,
+  "parent_deepest_date": "2018-10-18"
+ },
+ "spec": {
+  "flip_line": 0.35,
+  "codes_share_min": 0.9,
+  "tail_pct": 0.05,
+  "width_tol_pp": 0.2,
+  "window_tol_pp": 1e-06,
+  "witness": "max one-bar deepening taken while |dd| is at or past the window floor",
+  "edge": "the deepest drawdown bar of the empty band -- it sets the upper edge",
+  "audit": "day names vs that year's median, cross-section median return percentile, |r|>35% count",
+  "counterfactual": "delete the bar (carry the prior equity point), re-derive the window with the parent's arm_b_verdict"
+ },
+ "panel": {
+  "rows": 814125,
+  "codes": 1066,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-12-07"
+ },
+ "window": {
+  "lo_pp": 20.993904521676154,
+  "hi_pp": 22.317317133931592,
+  "width_pp": 1.3234126122554368,
+  "floors_inside": [
+   21,
+   22
+  ]
+ },
+ "witness": {
+  "deepen_pp": 2.8865424476928636,
+  "prev_date": "2018-06-15",
+  "date": "2018-06-19",
+  "dd_before_pp": 18.440169190160518,
+  "dd_after_pp": 21.32671163785338,
+  "i": 2661,
+  "audit": {
+   "names": 70,
+   "year_median_names": 72.0,
+   "names_share_of_year": 0.9722222222222222,
+   "median_r": -0.030512134056241424,
+   "median_r_pctile": 0.004240882103477523,
+   "flip_names": 0,
+   "verdict": "WITNESS_IS_A_REAL_MARKET_DAY",
+   "why": "the median name returned -3.05% (percentile 0.42), 70 names, no |r|>35% print"
+  }
+ },
+ "edge": {
+  "date": "2018-10-18",
+  "dd_pp": 22.317317133931592,
+  "i": 2742,
+  "audit": {
+   "names": 94,
+   "year_median_names": 72.0,
+   "names_share_of_year": 1.3055555555555556,
+   "median_r": -0.005568721881962446,
+   "median_r_pctile": 0.10114503816793893,
+   "flip_names": 0,
+   "verdict": "WITNESS_IS_NOT_A_MARKET_DAY",
+   "why": "the cross-section's median return is at the 10.1 percentile, not the bottom 5%"
+  }
+ },
+ "counterfactual": {
+  "base": {
+   "verdict": "KILL_WINDOW_IS_1.32PP_WIDE",
+   "window": {
+    "lo_pp": 20.993904521676154,
+    "hi_pp": 22.317317133931592,
+    "width_pp": 1.3234126122554368,
+    "floors_inside": [
+     21,
+     22
+    ]
+   },
+   "maxdds_pp": {
+    "0.80": 22.317317133931592,
+    "0.75": 20.993904521676154,
+    "0.70": 20.99390452167622,
+    "0.65": 20.99390452167622,
+    "0.60": 20.99390452167622,
+    "0.55": 20.99390452167623,
+    "0.50": 20.993904521676242,
+    "0.45": 20.99390452167623
+   }
+  },
+  "drop_witness": {
+   "dropped": "2018-06-19",
+   "verdict": "KILL_WINDOW_IS_1.32PP_WIDE",
+   "window": {
+    "lo_pp": 20.993904521676154,
+    "hi_pp": 22.317317133931592,
+    "width_pp": 1.3234126122554368,
+    "floors_inside": [
+     21,
+     22
+    ]
+   },
+   "maxdds_pp": {
+    "0.80": 22.317317133931592,
+    "0.75": 20.993904521676154,
+    "0.70": 20.99390452167622,
+    "0.65": 20.99390452167622,
+    "0.60": 20.99390452167622,
+    "0.55": 20.99390452167623,
+    "0.50": 20.993904521676242,
+    "0.45": 20.99390452167623
+   }
+  },
+  "drop_edge": {
+   "dropped": "2018-10-18",
+   "verdict": "KILL_WINDOW_IS_1.23PP_WIDE",
+   "window": {
+    "lo_pp": 20.993904521676154,
+    "hi_pp": 22.222885501759826,
+    "width_pp": 1.2289809800836715,
+    "floors_inside": [
+     21,
+     22
+    ]
+   },
+   "maxdds_pp": {
+    "0.80": 22.222885501759826,
+    "0.75": 20.993904521676154,
+    "0.70": 20.99390452167622,
+    "0.65": 20.99390452167622,
+    "0.60": 20.99390452167622,
+    "0.55": 20.99390452167623,
+    "0.50": 20.993904521676242,
+    "0.45": 20.99390452167623
+   }
+  }
+ },
+ "floor_sweep": [
+  {
+   "floor_pp": 20.99,
+   "first_breach_date": "2018-06-19",
+   "first_breach_bar": 2661,
+   "dd_at_breach_pp": 21.32671163785338,
+   "edge": "lower"
+  },
+  {
+   "floor_pp": 21.0,
+   "first_breach_date": "2018-06-19",
+   "first_breach_bar": 2661,
+   "dd_at_breach_pp": 21.32671163785338,
+   "edge": "inside"
+  },
+  {
+   "floor_pp": 22.0,
+   "first_breach_date": "2018-10-16",
+   "first_breach_bar": 2740,
+   "dd_at_breach_pp": 22.086884591997404,
+   "edge": "inside"
+  },
+  {
+   "floor_pp": 22.32,
+   "first_breach_date": null,
+   "first_breach_bar": null,
+   "dd_at_breach_pp": null,
+   "edge": "upper"
+  }
+ ],
+ "floor_sweep_span": [
+  {
+   "from_pp": 20.99,
+   "to_pp": 21.0,
+   "days": 0
+  },
+  {
+   "from_pp": 21.0,
+   "to_pp": 22.0,
+   "days": 79
+  },
+  {
+   "from_pp": 22.0,
+   "to_pp": 22.32,
+   "days": null
+  }
+ ],
+ "reading": {
+  "window_pp": [
+   20.993904521676154,
+   22.317317133931592
+  ],
+  "window_width_pp": 1.3234126122554368,
+  "witness_date": "2018-06-19",
+  "witness_prev_date": "2018-06-15",
+  "witness_deepen_pp": 2.8865424476928636,
+  "witness_as_share_of_window": 2.18113566469149,
+  "witness_dd_before_pp": 18.440169190160518,
+  "witness_dd_after_pp": 21.32671163785338,
+  "edge_date": "2018-10-18",
+  "edge_dd_pp": 22.317317133931592,
+  "edge_sets_upper_edge": true,
+  "deepen_bars": 40,
+  "second_deepen_pp": 0.7148817209509217,
+  "the_witness_is_not_the_deepest_bar": true,
+  "window_after_dropping_witness_pp": [
+   20.993904521676154,
+   22.317317133931592
+  ],
+  "window_after_dropping_edge_pp": [
+   20.993904521676154,
+   22.222885501759826
+  ],
+  "why_this_is_not_a_defect": "a defect would print |r|>35% names and a thin bar; this day has neither"
+ },
+ "verdict": "WINDOW_SURVIVES_ITS_DECIDING_BARS",
+ "note": "witness audit only -- nothing selected, no ledger row, no SEED, no cell becomes a rule"
+}
