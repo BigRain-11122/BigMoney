@@ -1,6 +1,6 @@
 {
  "machine": "bm-c",
- "generated": "2026-12-08T23:36:58+0800",
+ "generated": "2026-12-09T05:27:41+0800",
  "verdict": "ALL_ATTRIBUTED",
  "resident_red_from_chain": [
   {
@@ -22,12 +22,49 @@
   {
    "leg": "etf_book_buffer_floor",
    "rc": "2"
+  },
+  {
+   "leg": "fundamental",
+   "rc": "2"
+  },
+  {
+   "leg": "regime_cap_breach_timeline",
+   "rc": "3"
+  },
+  {
+   "leg": "reader_text_audit",
+   "rc": "1"
+  },
+  {
+   "leg": "premium_choice",
+   "rc": "2"
+  },
+  {
+   "leg": "live_usage_day_words",
+   "rc": "1"
+  },
+  {
+   "leg": "divlowvol_panel_freshness",
+   "rc": "2"
+  },
+  {
+   "leg": "limitup_broken_board_w2_tradable",
+   "rc": "3"
+  },
+  {
+   "leg": "limitup_broken_board_w2_sellability",
+   "rc": "3"
+  },
+  {
+   "leg": "basis_timing_frames",
+   "rc": "1"
   }
  ],
  "buckets": {
   "SOURCE_DOWN": 1,
-  "NOT_A_CHECK": 1,
-  "UPSTREAM_MISSING": 3
+  "NOT_A_CHECK": 3,
+  "PASSED_ON_REASK": 4,
+  "UPSTREAM_MISSING": 6
  },
  "needs_a_look": [],
  "rows": [
@@ -41,7 +78,7 @@
     "results/lane_source_truth.json"
    ],
    "rc": 3,
-   "elapsed_sec": 1.1,
+   "elapsed_sec": 1.2,
    "bucket": "SOURCE_DOWN",
    "matched": "source_down",
    "wrote": [
@@ -74,13 +111,13 @@
     "scripts/etf_book_atlas_arms_rebuild.py",
     "--check-world"
    ],
-   "rc": 2,
+   "rc": 0,
    "elapsed_sec": 0.1,
-   "bucket": "UPSTREAM_MISSING",
-   "matched": "stale",
+   "bucket": "PASSED_ON_REASK",
+   "matched": "",
    "wrote": [],
    "wrote_count": 0,
-   "tail": "stale: 8 of 11 arm faces are not on world 432dfe8c4783e23d (bar 2026-12-08) -- buffer_k10@2026-12-07/behind, buffer_k20@2026-12-07/behind, buffer_k40@2026-12-07/behind, cost0@2026-12-07/behind, cost05@2026-12-04/behind, cost20@2026-12-04/behind, cost40@2026-12-04/behind, buffer_k05_cost20@2026-12-04/behind",
+   "tail": "CHECK OK: 11 arm faces priced one world 432dfe8c4783e23d (bar 2026-12-08, spanning)",
    "chain_rc": "2"
   },
   {
@@ -90,13 +127,13 @@
     "scripts/etf_book_phase_atlas_arms.py",
     "--check"
    ],
-   "rc": 2,
+   "rc": 0,
    "elapsed_sec": 0.1,
-   "bucket": "UPSTREAM_MISSING",
-   "matched": "stale",
+   "bucket": "PASSED_ON_REASK",
+   "matched": "",
    "wrote": [],
    "wrote_count": 0,
-   "tail": "face is stale: MIXED_WORLDS -- 8 arm face(s) priced on another panel (432dfe8c4783e23d,88a32646bfc409ac,d271aab67d1e8200); the remedy is an engine re-price of [buffer_k05_cost20,buffer_k10,buffer_k20,buffer_k40,cost0,cost05,cost20,cost40], not a re-aggregation",
+   "tail": "arms face matches its own sources on cutoff 2026-12-08: buffer_k05=NOT-SEPARABLE | cost05=NOT-SEPARABLE | cost20=REJECT | cost40=REJECT | buffer_k10=NOT-SEPARABLE | buffer_k20=NOT-SEPARABLE | buffer_k02=NOT-SEPARABLE | buffer_k40=NOT-SEPARABLE | buffer_k05_cost20=REJECT | cost0=NOT-SEPARABLE\n  priced bar 2026-12-08 comes from ENGINE runs (10 arm faces x 280 cells each); this leg only re-aggregates them -- the bar does not advance here, so its age is data debt",
    "chain_rc": "2"
   },
   {
@@ -112,8 +149,153 @@
    "matched": "stale",
    "wrote": [],
    "wrote_count": 0,
-   "tail": "floor is stale: priced on cutoff '2026-12-07' -- a source face is priced later than this one (etf_book_phase_atlas.json(2026-12-08>2026-12-07),etf_book_phase_atlas_buffer_k05.json(2026-12-08>2026-12-07),etf_book_phase_atlas_buffer_k02.json(2026-12-08>2026-12-07)); drift=.arms.buffer_k02.median_band_pp (6.878 vs 6.841); .arms.buffer_k02.median_delta_pp (0.025 vs -0.02); .arms.buffer_k05.median_band_pp (6.729 vs 6.802); .arms.buffer_k05.median_delta_pp (0.02 vs 0.037); .arms.buffer_k10 (only on one side); .arms.buffer_k20 (only on one side); .arms.buffer_k40 (only on",
+   "tail": "...or is stale: priced on cutoff '2026-12-07' -- a source face is priced later than this one (etf_book_phase_atlas.json(2026-12-08>2026-12-07),etf_book_phase_atlas_buffer_k05.json(2026-12-08>2026-12-07),etf_book_phase_atlas_cost05.json(2026-12-08>2026-12-07),etf_book_phase_atlas_cost20.json(20); drift=.arms.buffer_k02.median_band_pp (6.878 vs 6.841); .arms.buffer_k02.median_delta_pp (0.025 vs -0.02); .arms.buffer_k05.median_band_pp (6.729 vs 6.802); .arms.buffer_k05.median_delta_pp (0.02 vs 0.037); .arms.buffer_k10.median_band_pp (6.574 vs 6.61); .arms.buffer_k10.median_delta_pp (0.087 vs 0.112);",
    "chain_rc": "2"
+  },
+  {
+   "leg": "fundamental",
+   "rc": "2",
+   "chain_rc": "2",
+   "bucket": "NOT_A_CHECK",
+   "matched": "",
+   "wrote": [],
+   "wrote_count": 0,
+   "elapsed_sec": 0.0,
+   "argv": [
+    "python",
+    "scripts/update_fundamental.py"
+   ],
+   "tail": "这条腿只声明了一条命令（scripts/update_fundamental.py），没有只读半边可复问；从这里重跑它等于做一次 refresh，故不跑"
+  },
+  {
+   "leg": "regime_cap_breach_timeline",
+   "argv": [
+    "python",
+    "scripts/regime_cap_breach_timeline.py",
+    "check"
+   ],
+   "rc": 3,
+   "elapsed_sec": 0.5,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "stale",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "check: STALE face\n  verdict now=FACES_ARE_ONE_GENERATION_APART (published=FACES_ARE_ONE_GENERATION_APART)",
+   "chain_rc": "3"
+  },
+  {
+   "leg": "reader_text_audit",
+   "rc": "1",
+   "chain_rc": "1",
+   "bucket": "NOT_A_CHECK",
+   "matched": "",
+   "wrote": [],
+   "wrote_count": 0,
+   "elapsed_sec": 0.0,
+   "argv": [
+    "python",
+    "scripts/reader_text_audit.py",
+    "run"
+   ],
+   "tail": "这条腿只声明了一条命令（scripts/reader_text_audit.py run），没有只读半边可复问；从这里重跑它等于做一次 refresh，故不跑"
+  },
+  {
+   "leg": "premium_choice",
+   "argv": [
+    "python",
+    "scripts/etf_book_premium_choice.py",
+    "--check"
+   ],
+   "rc": 0,
+   "elapsed_sec": 0.9,
+   "bucket": "PASSED_ON_REASK",
+   "matched": "",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "...ct\": \"NO_PROVEN_SWAP_LEG\", \"moved_inputs\": [], \"tenure_windows\": 1.5789, \"re_derived_from_inputs\": [\"premium_pct\", \"premium_cny\", \"stretched\", \"saving CNY\", \"per-window give-up\", \"break-even windows/years\", \"p*\", \"window-ruler word\", \"annual-ruler word\", \"billing on the published 3.0 pp line (excess, saving, p*, flip)\", \"denominator-date evidence (status per leg)\", \"face word\"], \"not_re_derived\": [\"ranking scores (panel build ~60s)\", \"measured seat tenure (same build)\", \"class lines (owned by etf_book_premium_line_class; only the block's internals are re-derived against the line it printed)\"]}",
+   "chain_rc": "2"
+  },
+  {
+   "leg": "live_usage_day_words",
+   "argv": [
+    "python",
+    "scripts/live_usage_day_words.py",
+    "check"
+   ],
+   "rc": 0,
+   "elapsed_sec": 0.2,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "stale",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "...ims 0 | stale 0 | honest-forms 4\n  DATE-BUCKETS identifier=14, quoted_producer_sentence=10, receipt_ledger=1\n  HONEST-DAY ③ 六员分配与当前持仓 | - 今日尚未有 bar（上一场收盘档·09:15 起随源点亮）——在场 2 员照挂上一场收盘\n  HONEST-DAY ③ 六员分配与当前持仓 | - 510050：上一场收盘 2.887（上一场收盘档（今日 09:15 起随源点亮））\n  HONEST-DAY ③ 六员分配与当前持仓 | - 511010：上一场收盘 140.684（上一场收盘档（今日 09:15 起随源点亮））\n  HONEST-DAY ⑥ ETF 复合书 · 前向实绩（生产候选·纯读出） | - 这一笔**不并进上面的净值**：前向账本自己写着「现金腿按 0 计息」（如实披露、不建模），所以它是「这段现金按今天的利率值多少」的读数，不是已经赚到的钱。\n**一页纸上 187 处日期逐句对上了它引用的那张面**（140 条规则，0 处判不了，0 处无规则可核）；日词 20 行全部自带日期，其中 0 处拿「今天」说数的地方落在本页自己的 bar（2026-12-08）上。这一面核的是「句子写的日子 == 那个字段写的日子」，不核那个字段本身对不对。",
+   "chain_rc": "1"
+  },
+  {
+   "leg": "divlowvol_panel_freshness",
+   "argv": [
+    "python",
+    "scripts/divlowvol_panel_freshness.py",
+    "check"
+   ],
+   "rc": 2,
+   "elapsed_sec": 7.9,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "behind",
+   "wrote": [
+    "results\\divlowvol_panel_freshness.json"
+   ],
+   "wrote_count": 1,
+   "tail": "DIVLOWVOL-PANEL PENDING_SOURCE rc=2\n  the source's newest bar 2026-12-07 is still arriving (1918 of 5221 symbol files carry it, 3298 still on 2026-12-04) -- the panel stops at 2026-12-04, so neither 'behind' nor 'current' can be claimed; rebuilding now would bake a partial bar into the panel\n  panel=2026-12-04 source=2026-12-07 (astock_daily/_progress.json settled exp(max))",
+   "chain_rc": "2"
+  },
+  {
+   "leg": "limitup_broken_board_w2_tradable",
+   "argv": [
+    "python",
+    "scripts/limitup_broken_board_w2_tradable.py",
+    "--check"
+   ],
+   "rc": 3,
+   "elapsed_sec": 0.2,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "stale",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "STALE: face priced cutoff 2026-12-04, collector settled 2026-12-07",
+   "chain_rc": "3"
+  },
+  {
+   "leg": "limitup_broken_board_w2_sellability",
+   "argv": [
+    "python",
+    "scripts/limitup_broken_board_w2_sellability.py",
+    "--check"
+   ],
+   "rc": 3,
+   "elapsed_sec": 0.2,
+   "bucket": "UPSTREAM_MISSING",
+   "matched": "stale",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "STALE: face priced cutoff 2026-12-04, collector settled 2026-12-07",
+   "chain_rc": "3"
+  },
+  {
+   "leg": "basis_timing_frames",
+   "argv": [
+    "python",
+    "scripts/basis_timing_frames.py",
+    "check"
+   ],
+   "rc": 0,
+   "elapsed_sec": 0.8,
+   "bucket": "PASSED_ON_REASK",
+   "matched": "",
+   "wrote": [],
+   "wrote_count": 0,
+   "tail": "CHECK OK: 2 product(s), frames and bridge reproduce, page block byte-equal",
+   "chain_rc": "1"
   }
  ],
  "note": "bucket 来自该腿自己的 check 输出，不是猜的；wrote 列出那次 check 期间 mtime 变了的文件（检查分支是否真的只读）"
