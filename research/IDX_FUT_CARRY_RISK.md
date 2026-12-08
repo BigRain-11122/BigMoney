@@ -1,51 +1,51 @@
 # index-futures carry: what it is worth in risk units
 
-Generated 2026-12-07T09:14:00 · evidence cutoff 2026-12-04 · `scripts/idx_fut_carry_risk.py`
+Generated 2026-12-08T09:30:45 · evidence cutoff 2026-12-07 · `scripts/idx_fut_carry_risk.py`
 
 The roll book (hold the deepest-open-interest contract, switch at the same close) is the one `idx_fut_real_nav` publishes in rupees of carry per year. This page asks the only question that allocates money: at the desk's own 8% volatility target, does that carry buy anything the adopted book does not already buy, and does it move with it?
 
 ## the book it is compared against
 
-- nobond_vt08_adopted: 11.57% a year compounded, vol 10.32%, Sharpe 1.113, max drawdown -10.21%, worst year 1.79%, underwater run up to 207 bars
-- the last drawdown **has not healed**: still under water for 82 bars at the last bar (a censored duration is not a fast recovery)
+- nobond_vt08_adopted: 11.42% a year compounded, vol 10.33%, Sharpe 1.099, max drawdown -10.21%, worst year 0.79%, underwater run up to 207 bars
+- the last drawdown **has not healed**: still under water for 83 bars at the last bar (a censored duration is not a fast recovery)
 
 ## each product, in its own risk units
 
 | product | years | carry %/yr | vol % | Sharpe | max DD % | underwater bars (still open) | worst year % |
 |---|---|---|---|---|---|---|---|
-| IC | 8.08 | 8.78 | 5.92 | 1.452 | -5.64 | 174 (5) | -0.82 |
-| IF | 8.08 | 3.62 | 4.46 | 0.820 | -6.55 | 300 (5) | -3.15 |
-| IM | 4.34 | 10.22 | 6.83 | 1.459 | -5.05 | 122 (3) | 4.44 |
-| IH | 8.08 | 2.46 | 4.47 | 0.566 | -7.42 | 479 (5) | -3.63 |
+| IC | 8.08 | 8.84 | 5.92 | 1.461 | -5.64 | 174 (6) | -0.82 |
+| IF | 8.08 | 3.67 | 4.46 | 0.831 | -6.55 | 300 (6) | -3.15 |
+| IM | 4.34 | 10.31 | 6.83 | 1.471 | -5.05 | 122 (0) | 4.44 |
+| IH | 8.08 | 2.48 | 4.47 | 0.571 | -7.42 | 479 (6) | -3.63 |
 ## the caliber the carry column rides on
 
 Which days count as roll days moves the annualised carry by more than this sleeve's whole margin over the book, so the column above travels with both rulers the roll-mask face publishes for the same products (`results/idx_fut_roll_gap.json`, read, not recomputed). This face's own series performs every max-open-interest switch and drops no days, so neither ruler below is this face's own treatment.
 
 | product | this face carry %/yr | threshold ruler %/yr | calendar ruler %/yr | rulers disagree by pp | roll days the threshold ruler misses |
 |---|---|---|---|---|---|
-| IC | 8.78 | 2.93 | 9.86 | 6.93 | 106 |
-| IF | 3.62 | 1.76 | 5.91 | 4.15 | 110 |
-| IM | 10.22 | 5.95 | 12.14 | 6.20 | 42 |
-| IH | 2.46 | 1.33 | 5.46 | 4.13 | 106 |
+| IC | 8.84 | 2.98 | 9.91 | 6.93 | 106 |
+| IF | 3.67 | 1.80 | 5.95 | 4.15 | 110 |
+| IM | 10.31 | 6.03 | 12.22 | 6.19 | 42 |
+| IH | 2.48 | 1.35 | 5.47 | 4.12 | 106 |
 
 - **IC**: the two published rulers disagree by 6.93 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
 - **IF**: the two published rulers disagree by 4.15 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
-- **IM**: the two published rulers disagree by 6.20 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
-- **IH**: the two published rulers disagree by 4.13 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
+- **IM**: the two published rulers disagree by 6.19 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
+- **IH**: the two published rulers disagree by 4.12 pp on the same window; a single carry figure inside that band is a caliber choice, not a measurement.
 
 ## at the desk's 8% volatility target
 
 | product | leverage to 8% vol | carry %/yr | max DD % | corr with the book | best blend lam | blend Sharpe gain | verdict |
 |---|---|---|---|---|---|---|---|
-| IC | x1.35 | 11.96 | -7.61 | -0.041 | 0.30 | +0.325 | SLEEVE_CANDIDATE |
-| IF | x1.79 | 6.43 | -11.62 | 0.049 | 0.30 | +0.133 | REFUSE |
-| IM | x1.17 | 12.02 | -5.89 | -0.063 | 0.30 | +0.388 | SLEEVE_CANDIDATE |
-| IH | x1.79 | 4.30 | -13.13 | 0.053 | 0.30 | +0.086 | REFUSE |
+| IC | x1.35 | 12.04 | -7.61 | -0.042 | 0.30 | +0.329 | SLEEVE_CANDIDATE |
+| IF | x1.79 | 6.53 | -11.62 | 0.047 | 0.30 | +0.136 | REFUSE |
+| IM | x1.17 | 12.13 | -5.89 | -0.065 | 0.30 | +0.392 | SLEEVE_CANDIDATE |
+| IH | x1.79 | 4.33 | -13.14 | 0.052 | 0.30 | +0.088 | REFUSE |
 
-- **IC**: carry 11.96% at target risk, corr -0.041, blend Sharpe +0.325
-- **IF**: at 8.0% vol the sleeve earns 6.43% against the book's 11.57%
-- **IM**: carry 12.02% at target risk, corr -0.063, blend Sharpe +0.388
-- **IH**: at 8.0% vol the sleeve earns 4.30% against the book's 11.57%
+- **IC**: carry 12.04% at target risk, corr -0.042, blend Sharpe +0.329
+- **IF**: at 8.0% vol the sleeve earns 6.53% against the book's 11.42%
+- **IM**: carry 12.13% at target risk, corr -0.065, blend Sharpe +0.392
+- **IH**: at 8.0% vol the sleeve earns 4.33% against the book's 11.42%
 
 ## the form this desk can actually hold
 
@@ -53,10 +53,10 @@ The daily spread above is futures minus index: it is the *excess* return, and is
 
 | product | long the future %/yr | the matching ETF %/yr | gap pp | dividend drift pp | gap net of dividend pp |
 |---|---|---|---|---|---|
-| IC | 13.99 | 4.15 | +9.85 | 0.88 | +8.96 |
-| IF | 6.09 | 2.46 | +3.63 | 1.80 | +1.83 |
-| IM | 6.30 | -3.21 | +9.51 | 2.92 | +6.58 |
-| IH | 3.65 | - | - | 0.00 | - |
+| IC | 13.92 | 4.02 | +9.90 | 0.88 | +9.02 |
+| IF | 6.10 | 2.40 | +3.70 | 1.79 | +1.90 |
+| IM | 6.03 | -3.53 | +9.56 | 2.96 | +6.59 |
+| IH | 3.66 | - | - | 0.00 | - |
 
 The gap column is GROSS of a structural drift that is not a futures market reading: the ETF is paid the basket's cash dividend and the price index the future tracks is not. The drift column is the basis face's own C3 control arm (results/idx_fut_basis.json), measured on this repo's panel -- it is not a dividend announcement. Where that control could not be read the net column is blank, not equal to the gross one.
 - **IC leg priced, level change disclosed**: 1 share conversion(s) removed (2015-04-15 x3.486); level change is not a return
@@ -69,13 +69,13 @@ Every number above buys at the close it decides at. A desk decides after the clo
 
 | product | futures open→open %/yr | ETF open→open %/yr | gap pp | gap at closes pp | gap after cost (file floor) pp | gap after cost (measured median) pp |
 |---|---|---|---|---|---|---|
-| IC | 14.20 | 4.97 | +9.23 | +9.85 | +9.12 | +6.83 |
-| IF | 5.68 | 3.14 | +2.54 | +3.63 | +2.40 | +0.71 |
-| IM | 7.53 | -1.86 | +9.39 | +9.51 | +9.31 | +7.90 |
-| IH | 3.40 | - | - | - | - | - |
-- **IC**: holds at both ends of the cost band: +9.12 pp/yr at the exchange file, +6.83 pp/yr at the measured median (63 rolls, drag 0.12 / 2.41 pp/yr)
-- **IF**: holds at both ends of the cost band: +2.40 pp/yr at the exchange file, +0.71 pp/yr at the measured median (74 rolls, drag 0.14 / 1.82 pp/yr)
-- **IM**: holds at both ends of the cost band: +9.31 pp/yr at the exchange file, +7.90 pp/yr at the measured median (23 rolls, drag 0.08 / 1.50 pp/yr)
+| IC | 13.58 | 4.42 | +9.16 | +9.90 | +9.04 | +6.76 |
+| IF | 5.36 | 2.86 | +2.50 | +3.70 | +2.36 | +0.68 |
+| IM | 6.21 | -3.14 | +9.36 | +9.56 | +9.28 | +7.86 |
+| IH | 3.30 | - | - | - | - | - |
+- **IC**: holds at both ends of the cost band: +9.04 pp/yr at the exchange file, +6.76 pp/yr at the measured median (63 rolls, drag 0.12 / 2.40 pp/yr)
+- **IF**: holds at both ends of the cost band: +2.36 pp/yr at the exchange file, +0.68 pp/yr at the measured median (74 rolls, drag 0.14 / 1.82 pp/yr)
+- **IM**: holds at both ends of the cost band: +9.28 pp/yr at the exchange file, +7.86 pp/yr at the measured median (23 rolls, drag 0.08 / 1.50 pp/yr)
 - **IH**: no open-to-open gap is printed because the other leg could not be priced (no ETF is mapped to this index, so there is no other leg to price); that is a missing price, not a zero gap
 - **IC leg priced, with the level change disclosed**: 1 share conversion(s) removed at the open (2015-04-15 x3.486); the level change is not a return
 - **IM leg priced, with the level change disclosed**: 1 share conversion(s) removed at the open (2022-09-05 x2.763); the level change is not a return
@@ -87,10 +87,10 @@ Margin is not the capital: a book that cannot fund its own drawdown is not holdi
 
 | product | margin 10% | margin 12% | margin 15% |
 |---|---|---|---|
-| IC | 56.14% on capital, DD 36.06% | 49.78% on capital, DD 31.97% | 42.54% on capital, DD 27.32% |
-| IF | 21.88% on capital, DD 39.57% | 19.52% on capital, DD 35.31% | 16.80% on capital, DD 30.39% |
-| IM | 67.95% on capital, DD 33.54% | 59.98% on capital, DD 29.61% | 51.00% on capital, DD 25.18% |
-| IH | 14.13% on capital, DD 42.61% | 12.68% on capital, DD 38.22% | 10.98% on capital, DD 33.11% |
+| IC | 56.52% on capital, DD 36.06% | 50.11% on capital, DD 31.97% | 42.83% on capital, DD 27.32% |
+| IF | 22.20% on capital, DD 39.57% | 19.80% on capital, DD 35.31% | 17.05% on capital, DD 30.39% |
+| IM | 68.54% on capital, DD 33.54% | 60.50% on capital, DD 29.61% | 51.44% on capital, DD 25.18% |
+| IH | 14.24% on capital, DD 42.61% | 12.78% on capital, DD 38.22% | 11.07% on capital, DD 33.11% |
 
 ### the same carry sized against the index's worst drawdown
 
@@ -98,10 +98,10 @@ The table above buffers the margin with the drawdown this window produced. That 
 
 | product | index worst DD % | margin 10% | margin 12% | margin 15% |
 |---|---|---|---|---|
-| IC | 72.42 | 10.65% on capital, DD 87.87% | 10.40% on capital, DD 85.78% | 10.04% on capital, DD 82.84% |
-| IF | 72.30 | 4.40% on capital, DD 87.85% | 4.29% on capital, DD 85.77% | 4.15% on capital, DD 82.82% |
-| IM | 72.35 | 12.41% on capital, DD 87.86% | 12.12% on capital, DD 85.77% | 11.71% on capital, DD 82.83% |
-| IH | 72.41 | 2.99% on capital, DD 87.86% | 2.92% on capital, DD 85.78% | 2.82% on capital, DD 82.84% |
+| IC | 72.42 | 10.72% on capital, DD 87.87% | 10.47% on capital, DD 85.78% | 10.11% on capital, DD 82.84% |
+| IF | 72.30 | 4.46% on capital, DD 87.85% | 4.36% on capital, DD 85.77% | 4.21% on capital, DD 82.82% |
+| IM | 72.35 | 12.52% on capital, DD 87.86% | 12.23% on capital, DD 85.77% | 11.81% on capital, DD 82.83% |
+| IH | 72.41 | 3.01% on capital, DD 87.86% | 2.94% on capital, DD 85.78% | 2.84% on capital, DD 82.84% |
 
 The four holes sit within 0.11 pp of each other (72.30 to 72.42): these indices fell in the same crisis, so the buffer is one market-wide number, not four independent ones -- holding several products does not shrink it.
 
@@ -113,37 +113,37 @@ The four holes sit within 0.11 pp of each other (72.30 to 72.42): these indices 
 
 | lam | leverage | ann % | vol % | Sharpe | max DD % |
 |---|---|---|---|---|---|
-| 0.00 | x0.97 | 11.13 | 10.00 | 1.113 | -9.91 |
-| 0.10 | x1.08 | 12.05 | 10.00 | 1.205 | -9.79 |
-| 0.20 | x1.21 | 13.13 | 10.00 | 1.313 | -9.60 |
-| 0.30 | x1.36 | 14.38 | 10.00 | 1.438 | -9.27 |
+| 0.00 | x0.97 | 10.99 | 10.00 | 1.099 | -9.90 |
+| 0.10 | x1.08 | 11.92 | 10.00 | 1.192 | -9.79 |
+| 0.20 | x1.21 | 13.01 | 10.00 | 1.301 | -9.59 |
+| 0.30 | x1.36 | 14.28 | 10.00 | 1.428 | -9.27 |
 
 **IF**
 
 | lam | leverage | ann % | vol % | Sharpe | max DD % |
 |---|---|---|---|---|---|
-| 0.00 | x0.97 | 11.13 | 10.00 | 1.113 | -9.91 |
-| 0.10 | x1.07 | 11.52 | 10.00 | 1.152 | -9.79 |
-| 0.20 | x1.20 | 11.96 | 10.00 | 1.196 | -9.62 |
-| 0.30 | x1.35 | 12.46 | 10.00 | 1.246 | -9.36 |
+| 0.00 | x0.97 | 10.99 | 10.00 | 1.099 | -9.90 |
+| 0.10 | x1.07 | 11.39 | 10.00 | 1.139 | -9.79 |
+| 0.20 | x1.20 | 11.84 | 10.00 | 1.184 | -9.62 |
+| 0.30 | x1.35 | 12.35 | 10.00 | 1.235 | -9.36 |
 
 **IM**
 
 | lam | leverage | ann % | vol % | Sharpe | max DD % |
 |---|---|---|---|---|---|
-| 0.00 | x1.02 | 15.12 | 10.00 | 1.512 | -10.42 |
-| 0.10 | x1.14 | 16.28 | 10.00 | 1.628 | -10.24 |
-| 0.20 | x1.27 | 17.59 | 10.00 | 1.759 | -9.93 |
-| 0.30 | x1.42 | 19.00 | 10.00 | 1.900 | -9.41 |
+| 0.00 | x1.02 | 14.89 | 10.00 | 1.489 | -10.41 |
+| 0.10 | x1.14 | 16.06 | 10.00 | 1.606 | -10.23 |
+| 0.20 | x1.27 | 17.38 | 10.00 | 1.738 | -9.92 |
+| 0.30 | x1.42 | 18.81 | 10.00 | 1.881 | -9.41 |
 
 **IH**
 
 | lam | leverage | ann % | vol % | Sharpe | max DD % |
 |---|---|---|---|---|---|
-| 0.00 | x0.97 | 11.13 | 10.00 | 1.113 | -9.91 |
-| 0.10 | x1.07 | 11.39 | 10.00 | 1.139 | -9.81 |
-| 0.20 | x1.20 | 11.69 | 10.00 | 1.169 | -9.67 |
-| 0.30 | x1.35 | 11.99 | 10.00 | 1.199 | -9.44 |
+| 0.00 | x0.97 | 10.99 | 10.00 | 1.099 | -9.90 |
+| 0.10 | x1.07 | 11.26 | 10.00 | 1.126 | -9.81 |
+| 0.20 | x1.20 | 11.56 | 10.00 | 1.156 | -9.67 |
+| 0.30 | x1.35 | 11.87 | 10.00 | 1.187 | -9.44 |
 
 ## honest limits
 

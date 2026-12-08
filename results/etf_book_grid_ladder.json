@@ -1,8 +1,8 @@
 {
  "artifact": "etf_book_grid_ladder",
  "machine": "bm-c",
- "generated": "2026-12-07T10:52:11",
- "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-08T12:12:24",
+ "evidence_cutoff": "2026-12-07",
  "prereg": {
   "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md",
   "sha256": "2bb95945dd89bc39428290063722d96a48144e036a944f2b1dab9d9d1308630e",
@@ -24,9 +24,9 @@
    "commodity",
    "convertible"
   ],
-  "symbols": 1545,
+  "symbols": 1548,
   "flips_repaired": 169,
-  "sessions": 5295,
+  "sessions": 5296,
   "n_hold": 5,
   "rebal": 20,
   "vol_target": 0.08,
@@ -40,20 +40,20 @@
   "unpriced_trades": 0,
   "turnover_per_year": 13.4711,
   "cost_assumed_bp": 10.0,
-  "cost_assumed_pp": 1.2981,
-  "cagr_free_pct": 12.93,
-  "sharpe_free": 1.258,
+  "cost_assumed_pp": 1.2965,
+  "cagr_free_pct": 12.77,
+  "sharpe_free": 1.244,
   "maxdd_free_pct": -10.03,
-  "cagr_const_pct": 11.48,
-  "sharpe_const": 1.131,
+  "cagr_const_pct": 11.32,
+  "sharpe_const": 1.117,
   "maxdd_const_pct": -10.21,
   "rungs": [
    {
     "k": 1,
     "cost_side_bp": 3.5338,
-    "cost_pp": 0.4587,
-    "cagr_pct": 12.42,
-    "sharpe": 1.213,
+    "cost_pp": 0.4582,
+    "cagr_pct": 12.25,
+    "sharpe": 1.199,
     "maxdd_pct": -10.12,
     "n_trades": 728,
     "n_rebal": 84,
@@ -62,9 +62,9 @@
    {
     "k": 2,
     "cost_side_bp": 8.6013,
-    "cost_pp": 1.1165,
-    "cagr_pct": 11.69,
-    "sharpe": 1.149,
+    "cost_pp": 1.1152,
+    "cagr_pct": 11.53,
+    "sharpe": 1.135,
     "maxdd_pct": -10.26,
     "n_trades": 728,
     "n_rebal": 84,
@@ -73,17 +73,17 @@
    {
     "k": 3,
     "cost_side_bp": 13.6689,
-    "cost_pp": 1.7743,
-    "cagr_pct": 10.96,
-    "sharpe": 1.083,
+    "cost_pp": 1.7722,
+    "cagr_pct": 10.8,
+    "sharpe": 1.07,
     "maxdd_pct": -10.39,
     "n_trades": 728,
     "n_rebal": 84,
     "unpriced_trades": 0
    }
   ],
-  "years": 6.92,
-  "sessions": 1677,
+  "years": 6.93,
+  "sessions": 1678,
   "k_breakeven": {
    "rel": ">3",
    "k": 3
@@ -94,11 +94,11 @@
  },
  "control": {
   "hook_vs_scalar_max_abs_gap": 0.0,
-  "published_nobond_vt08_cagr_pct": 11.48,
+  "published_nobond_vt08_cagr_pct": 11.32,
   "my_const_minus_published_pp": 0.0,
   "floor_face_cost_floor_bp": 3.5338,
   "k1_minus_floor_face_bp": 0.0,
-  "floor_face_cagr_pct": 12.42,
+  "floor_face_cagr_pct": 12.25,
   "k1_minus_floor_face_cagr_pp": 0.0,
   "note": "three pins on 'this is the same book': the cost_fn hook reproduces the scalar run bit for bit, my constant stream reproduces the published nobond_vt08 CAGR, and my k=1 rung reproduces the floor face's one-grid cost"
  },
@@ -723,7 +723,7 @@
   "min_cagr_keep_pct": 2.0
  },
  "verdict": "LADDER_ROBUST_TO_THREE_GRIDS",
- "verdict_note": "one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.42% / +11.69% / +10.96% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
+ "verdict_note": "one grid costs 3.53 bp/side (0.46 pp/yr), two 8.60 (1.12), three 13.67 (1.77) -- CAGR +12.25% / +11.53% / +10.80% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
  "claim": "the same per-name quotation grid used for the one-step floor is stacked to 1/2/3 levels of walk on the production engine's exact path, yielding the break-even depth at the frozen +2.0%/yr keep line",
  "caveats": [
   "depth is charged in whole levels per fill, not from each order's measured size.",

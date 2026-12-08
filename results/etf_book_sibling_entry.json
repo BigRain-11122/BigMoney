@@ -1,8 +1,8 @@
 {
  "artifact": "etf_book_sibling_entry",
- "session": "2026-12-07",
+ "session": "2026-12-08",
  "board_source": "sina_nav_not_iopv",
- "ticket": "TICKET-2026-12-04.json",
+ "ticket": "TICKET-2026-12-07.json",
  "criteria": {
   "liq_floor_cny": 20000000.0,
   "material_gap_pp": 0.5,
@@ -12,8 +12,8 @@
   "legs": [
    {
     "symbol": "510760",
-    "amount_cny": 86262.9,
-    "premium_pct": -0.191,
+    "amount_cny": 86275.2,
+    "premium_pct": -0.0079,
     "label": "上证指数ETF",
     "index": null,
     "sibling_count": 0,
@@ -26,9 +26,9 @@
    },
    {
     "symbol": "512040",
-    "amount_cny": 86240.7,
-    "premium_pct": -0.1572,
-    "label": "价值ETF",
+    "amount_cny": 86300.5,
+    "premium_pct": null,
+    "label": null,
     "index": null,
     "sibling_count": 0,
     "cheapest": null,
@@ -36,12 +36,12 @@
     "basket_gain_cny": null,
     "family_floor_pct": null,
     "verdict": "CANNOT_VERIFY",
-    "why": "label 价值ETF names no other live ticker on this board (no sibling group)"
+    "why": "this ticker is not on the session board at all"
    },
    {
     "symbol": "159655",
-    "amount_cny": 86150.4,
-    "premium_pct": 6.5729,
+    "amount_cny": 86141.0,
+    "premium_pct": 9.5883,
     "label": "标普ETF",
     "index": null,
     "sibling_count": 0,
@@ -54,9 +54,9 @@
    },
    {
     "symbol": "513690",
-    "amount_cny": 86222.4,
-    "premium_pct": -0.5376,
-    "label": "港股红利ETF",
+    "amount_cny": 86247.0,
+    "premium_pct": null,
+    "label": null,
     "index": null,
     "sibling_count": 0,
     "cheapest": null,
@@ -64,13 +64,13 @@
     "basket_gain_cny": null,
     "family_floor_pct": null,
     "verdict": "CANNOT_VERIFY",
-    "why": "label 港股红利ETF names no other live ticker on this board (no sibling group)"
+    "why": "this ticker is not on the session board at all"
    },
    {
     "symbol": "159519",
     "amount_cny": 86197.8,
-    "premium_pct": -1.1261,
-    "label": "港股国企",
+    "premium_pct": null,
+    "label": null,
     "index": null,
     "sibling_count": 0,
     "cheapest": null,
@@ -78,10 +78,10 @@
     "basket_gain_cny": null,
     "family_floor_pct": null,
     "verdict": "CANNOT_VERIFY",
-    "why": "label 港股国企 names no other live ticker on this board (no sibling group)"
+    "why": "this ticker is not on the session board at all"
    }
   ],
-  "planned_amount_cny": 431074.2,
+  "planned_amount_cny": 431161.5,
   "swappable_legs": 0,
   "unverifiable_legs": 5,
   "basket_gain_cny": 0.0,
@@ -89,7 +89,7 @@
   "all_priced_gain_cny": 0.0,
   "gain_share_of_order_pct": 0.0
  },
- "sentence": "the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,074",
+ "sentence": "the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,162",
  "families": [
   {
    "index": "NDX100",
@@ -98,16 +98,16 @@
    "cheapest": {
     "code": "513110",
     "name": "纳指ETF华泰柏瑞",
-    "premium_pct": 10.9902
+    "premium_pct": 16.4518
    },
    "dearest": {
     "code": "513100",
     "name": "纳指ETF国泰",
-    "premium_pct": 15.0188
+    "premium_pct": 20.3641
    },
-   "min_pct": 10.9902,
+   "min_pct": 16.4518,
    "members_at_a_discount": 0,
-   "spread_pp": 4.0286
+   "spread_pp": 3.9123
   },
   {
    "index": "US50",
@@ -116,14 +116,14 @@
    "cheapest": {
     "code": "513850",
     "name": "美国50ETF易方达",
-    "premium_pct": 6.1541
+    "premium_pct": 10.056
    },
    "dearest": {
     "code": "513850",
     "name": "美国50ETF易方达",
-    "premium_pct": 6.1541
+    "premium_pct": 10.056
    },
-   "min_pct": 6.1541,
+   "min_pct": 10.056,
    "members_at_a_discount": 0,
    "spread_pp": 0.0
   }
@@ -134,14 +134,14 @@
   "科创综指ETF": 13,
   "银行ETF": 12,
   "科创50ETF": 12,
-  "沪深300ETF": 11,
   "光伏ETF": 11,
   "科创芯片ETF": 11,
   "科创芯片设计ETF": 11,
   "科创100ETF": 11,
-  "证券ETF": 10
+  "证券ETF": 10,
+  "科创人工智能ETF": 10
  },
- "unresolved_names": 1662,
+ "unresolved_names": 1582,
  "dead_label_phrases": [],
  "caveats": [
   "the label is read from the NAME, not from a fund document: two tickers that carry different words for the same basket are not merged, and under-merging can only understate the saving",

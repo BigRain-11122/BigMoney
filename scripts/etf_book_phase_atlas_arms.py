@@ -1924,6 +1924,21 @@ def _selftest():
             OUT_JSON = os.path.join(td, "missing.json")
             rc = check()
             chk(rc == 2, "a missing face is stale, not inconsistent (rc=%r)" % rc)
+
+            # L11d r2601: the writer must not advance a face it did not change. Otherwise
+            # etf_book_reader_faces (mtime-based) reads red every morning between the arms
+            # leg and the reader leg on a world that never moved.
+            same = tmp + ".same"
+            chk(_write_if_changed(same, "unchanged-probe\n") is True,
+                "the first write creates the face")
+            os.utime(same, (os.path.getmtime(same) - 7200,) * 2)
+            before = os.path.getmtime(same)
+            wrote = _write_if_changed(same, "unchanged-probe\n")
+            chk(wrote is False and os.path.getmtime(same) == before,
+                "an unchanged face is not rewritten (mtime held)")
+            wrote = _write_if_changed(same, "changed-probe\n")
+            chk(wrote is True and os.path.getmtime(same) > before,
+                "a changed face is rewritten (mtime advances)")
         finally:
             OUT_JSON = keep
 
@@ -2829,6 +2844,27 @@ def _split_explains(drift):
     return all(any(tok in d for tok in ok) for d in drift)
 
 
+def _write_if_changed(path, text):
+    """Rewriting an unchanged world must not make this face look newer than its readers.
+
+    r2601: build() is deterministic (same inputs -> same bytes), so the old unconditional
+    write advanced ARMS' mtime every round while nothing moved. etf_book_reader_faces judges
+    "did the readers lag the width family" by mtime, so it went red every morning between the
+    arms leg and the reader leg and the chain paid ~90s to re-emit two faces that were
+    already right (r1850 family: red has to mean something moved). Returns True if the file
+    was actually written.
+    """
+    try:
+        with open(path, encoding="utf-8", newline="") as fh:
+            if fh.read() == text:
+                return False
+    except OSError:
+        pass
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
+    return True
+
+
 def check():
     """Gate: the published face must equal a re-derivation from the four arm faces.
     Two red states, and the difference matters (r1346): a face whose SOURCE has advanced past
@@ -3052,15 +3088,14 @@ def main(argv):
               "and research/ETF_BOOK_BUFFER_RESOLUTION_FLOOR.md")
         return 0
     p = build()
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(p, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    body = json.dumps(p, ensure_ascii=False, indent=1) + "\n"
+    moved = _write_if_changed(OUT_JSON, body)
     md = os.path.join(ROOT, "research", "ETF_BOOK_PHASE_ATLAS_ARMS.md")
-    with open(md, "w", encoding="utf-8") as f:
-        f.write(render_md(p))
+    _write_if_changed(md, render_md(p))
     for name, a in p["arms"].items():
         print("%-10s %-14s median_band %.2fpp" % (name, a["verdict"], a["median_band_pp"]))
-    print("wrote", os.path.relpath(OUT_JSON, ROOT), "and research/ETF_BOOK_PHASE_ATLAS_ARMS.md")
+    print(("wrote" if moved else "unchanged") + " " + os.path.relpath(OUT_JSON, ROOT)
+          + " and research/ETF_BOOK_PHASE_ATLAS_ARMS.md")
     return 0
 
 

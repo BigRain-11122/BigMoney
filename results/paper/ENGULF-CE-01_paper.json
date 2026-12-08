@@ -24,7 +24,7 @@
     }
   },
   "paper_start": "2026-09-23",
-  "bars": 48,
+  "bars": 49,
   "months_tracked": 2,
   "monthly_returns": [
     -0.0135,
@@ -58,16 +58,16 @@
     },
     {
       "month": "2026-12",
-      "return": -0.0031,
-      "bars": 5,
+      "return": -0.0019,
+      "bars": 6,
       "month_ended": false,
       "full_from_hire": true,
       "counted": false
     }
   ],
   "window_metrics": {
-    "annual_return": -0.0585,
-    "sharpe": -1.4564,
+    "annual_return": -0.0517,
+    "sharpe": -1.2885,
     "max_drawdown": -0.0191,
     "win_rate": 0.4444,
     "profit_factor": 0.3673,
@@ -85,7 +85,7 @@
       "sell_deferred": 0,
       "violations": 0
     },
-    "scaled_entries": 7,
+    "scaled_entries": 8,
     "dd_control_days_de_risked": 0,
     "dd_control_scaled_entries": 0,
     "dd_control_state_end": "normal",
@@ -93,25 +93,25 @@
   },
   "cost_x2_check": {
     "status": "ok",
-    "paper_window_sharpe_x2": -1.5384,
+    "paper_window_sharpe_x2": -1.3783,
     "skill_bar": 0.4004,
     "survive": false,
-    "margin": -1.9388,
+    "margin": -1.7787,
     "note": "rolling x2-cost safety on paper window to date"
   },
   "x2_watch": {
     "status": "probation",
     "probation": true,
-    "margin": -1.9388,
+    "margin": -1.7787,
     "survive": false,
     "source": "paper_window"
   },
-  "cutoff": "2026-12-07",
-  "updated": "2026-12-07 16:25:03",
+  "cutoff": "2026-12-08",
+  "updated": "2026-12-08 16:16:10",
   "risk_regime": {
-    "is_major_bear": true,
-    "position_cap": 0.2,
-    "as_of": "2026-12-07"
+    "is_major_bear": false,
+    "position_cap": 0.8,
+    "as_of": "2026-12-08"
   },
   "regime_guard": {
     "mode": "enforce",
@@ -119,7 +119,6 @@
     "active_from": "2026-10-01",
     "gate_note": null,
     "v3_state_tail": {
-      "2026-11-24": "YELLOW",
       "2026-11-25": "YELLOW",
       "2026-11-26": "YELLOW",
       "2026-11-27": "YELLOW",
@@ -128,17 +127,18 @@
       "2026-12-02": "YELLOW",
       "2026-12-03": "YELLOW",
       "2026-12-04": "YELLOW",
-      "2026-12-07": "YELLOW"
+      "2026-12-07": "YELLOW",
+      "2026-12-08": "YELLOW"
     },
     "enforced": {
       "active_from": "2026-10-01",
-      "days_enforced": 43,
+      "days_enforced": 44,
       "entries_blocked": 0,
-      "entries_halved": 7
+      "entries_halved": 8
     },
     "shadow_ref": {
       "state": "RED",
-      "asof": "2026-12-04"
+      "asof": "2026-12-07"
     },
     "note": "v3-enforced paper window (T-21); exits never forced; RED new-cash parking is structurally inert in paper (fixed INITIAL_CASH) -- live-gate concern, disclosed"
   },
@@ -150,7 +150,7 @@
     "deferred_days_total": 0,
     "first_deferred_date": null,
     "window_semantics": "guarded",
-    "as_of": "2026-12-07 16:25:03",
+    "as_of": "2026-12-08 16:16:10",
     "note": "composition: buy_rejected_n may include T-21 regime-matrix drops (guard faces ANDed on the buy leg)",
     "consolidation": {
       "enabled": true,
@@ -166,20 +166,31 @@
       "note": "buy_rejected_n in forward_guard may include consolidation drops when composed (C4 AND composition)"
     }
   },
-  "open_positions": [],
+  "open_positions": [
+    {
+      "symbol": "512980",
+      "quantity": 67934.78,
+      "cost_price": 0.736,
+      "high_watermark": 0.736,
+      "hold_days": 1,
+      "last_close": 0.754,
+      "market_value_cny": 51222.82,
+      "unrealized_pnl_cny": 1222.83
+    }
+  ],
   "capital": {
     "initial_cash_cny": 1000000.0,
-    "equity_cny": 988582.44,
-    "positions_value_cny": 0,
-    "cash_cny": 988582.44,
+    "equity_cny": 989740.06,
+    "positions_value_cny": 51222.82,
+    "cash_cny": 938517.24,
     "cash_derivation": "equity - positions mark (paper plane runs no parking leg; T-09 cash_parking never wired here)",
     "denomination": "CNY"
   },
   "no_future_data": "closed bars only; signal T close -> T+1 open (engine contract)",
   "pending_entries": [
     {
-      "symbol": "512980",
-      "queued_date": "2026-12-07"
+      "symbol": "159915",
+      "queued_date": "2026-12-08"
     }
   ]
 }

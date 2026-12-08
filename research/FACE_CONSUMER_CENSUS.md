@@ -4,15 +4,15 @@ evidence set: `results/**/*.json` (depth <= 2), readable against `scripts/`, `To
 
 | tier | faces | what it means |
 | --- | --- | --- |
-| CODE_MULTI | 905 | >=2 source files name this face |
-| CODE_SINGLE | 1057 | exactly one source file names it (producer or lone reader) |
+| CODE_MULTI | 923 | >=2 source files name this face |
+| CODE_SINGLE | 1064 | exactly one source file names it (producer or lone reader) |
 | PROSE_ONLY | 79 | only docs/research names it |
 | ORPHAN | 384 | nothing names it (undated only) |
-| DATED_CODE | 393 | dated snapshot, named somewhere |
-| DATED_ORPHAN | 662 | dated snapshot, named nowhere |
-| SCRATCH | 4643 | not a face (receipts / backups / hash scratch) |
+| DATED_CODE | 397 | dated snapshot, named somewhere |
+| DATED_ORPHAN | 682 | dated snapshot, named nowhere |
+| SCRATCH | 4671 | not a face (receipts / backups / hash scratch) |
 
-undated faces: **2425** of 8123 (dated snapshots and scratch excluded from every verdict below)
+undated faces: **2450** of 8200 (dated snapshots and scratch excluded from every verdict below)
 
 ## undated faces nothing names (384)
 
@@ -64,7 +64,7 @@ undated faces: **2425** of 8123 (dated snapshots and scratch excluded from every
 - `results/bench_robust_ma_index.json` ← `research/BENCH-VERDICT-BOOK.md`、`research/BENCH_COST_STAMP_CENSUS.md`
 - `results/bench_trend_single_AU_long.json` ← `research/BENCH-VERDICT-BOOK.md`、`research/BENCH_COST_STAMP_CENSUS.md`
 
-## named by exactly one source file (1057, 83 money-ish)
+## named by exactly one source file (1064, 83 money-ish)
 
 One file naming a face is not a consumer: it is usually the producer. These are the first place to look when asking "is this number read?"
 
@@ -81,7 +81,7 @@ One file naming a face is not a consumer: it is usually the producer. These are 
 - `results/carry_im_same_rule.json` ← `scripts/carry_im_same_rule.py`
 - `results/carry_three_lines_common_window.json` ← `scripts/carry_three_lines_common_window.py`
 - `results/cash_shelf_total_return_audit.json` ← `scripts/cash_shelf_total_return_audit.py`
+- `results/cb_gate_line_ledger.json` ← `scripts/cb_gate_line_ledger.py`
 - `results/core_ddctl_probe.json` ← `scripts/cn_core_ddctl_p1.py`
-- `results/cycle_position_census.json` ← `scripts/cycle_position_census.py`
 
-`generated` 2026-12-07T10:25:38+08:00 · every count above is a face count, not a read count.
+`generated` 2026-12-08T11:29:11+08:00 · every count above is a face count, not a read count.

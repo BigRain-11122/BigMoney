@@ -12,9 +12,9 @@
   },
   "mixed": false,
   "denominator": "the session's published unit NAV, NOT an intraday IOPV",
-  "fetched_at": "2026-12-07T17:57:26+0800",
+  "fetched_at": "2026-12-07T23:39:16+0800",
   "rows": 1669,
-  "nav_board": "not read -- every premium is IOPV-only"
+  "nav_board": "same-day unit NAV board (fund_etf_fund_daily_em) used as the second source"
  },
  "cross_check": {
   "basis": "premium recomputed from price/IOPV; the board's own 折价率 column is only compared",
@@ -74,18 +74,18 @@
    "name": "标普ETF",
    "class": "crossborder",
    "amount_cny": 86141.0,
-   "premium_pct": 6.5729,
-   "band": "stretched",
-   "trust": "iopv+same-day-nav",
+   "premium_pct": 8.5844,
+   "band": "unverified",
+   "trust": "iopv-only",
    "date_proof": "evidence-face-other-session",
    "date_move_pct": -0.676,
    "date_ambiguous_pp": null,
-   "over_nav_cny": 5661.99,
-   "iopv": 1.7922,
+   "over_nav_cny": null,
+   "iopv": 1.759,
    "price": 1.91,
    "source": "sina_nav_not_iopv",
    "nav_session": "2026-12-07",
-   "denominator_nav": 1.7922,
+   "denominator_nav": 1.759,
    "board_reading": null
   },
   {
@@ -127,15 +127,15 @@
    "board_reading": null
   }
  ],
- "priced_legs": 5,
- "unverified_legs": 0,
+ "priced_legs": 4,
+ "unverified_legs": 1,
  "over_hurdle": {
   "hurdle_cny": 500.0,
-  "total_over_nav_cny": 3927.18,
-  "priced_amount_cny": 431161.5,
-  "share_of_plan_pct": 0.9108,
-  "breached": true,
-  "verdict": "breached",
+  "total_over_nav_cny": -1734.81,
+  "priced_amount_cny": 345020.5,
+  "share_of_plan_pct": -0.5028,
+  "breached": false,
+  "verdict": "unproven",
   "unproven": [
    {
     "symbol": "510760",
@@ -150,13 +150,6 @@
     "move_pct": 2.0287,
     "amount_cny": 86300.5,
     "exposure_cny": 1750.78
-   },
-   {
-    "symbol": "159655",
-    "date_proof": "evidence-face-other-session",
-    "move_pct": -0.676,
-    "amount_cny": 86141.0,
-    "exposure_cny": 582.31
    },
    {
     "symbol": "513690",
@@ -174,8 +167,8 @@
    }
   ],
   "settled_by_rebase": [],
-  "exposure_cny": 3416.64,
-  "bounded_total_cny": 7343.82,
+  "exposure_cny": 2834.33,
+  "bounded_total_cny": 1099.52,
   "basis": "sum over priced legs only; unverified legs carry no CNY figure and are excluded, never counted as zero. A priced leg whose date is only a label adds at most |its own move| x amount to the sum -- that move is the largest difference the two candidate NAV days can carry -- so the gate certifies a saving only when even that worst case stays under the threshold."
  },
  "denominator_rebasis": {
@@ -185,38 +178,38 @@
   "basis": "a leg whose own denominator date is not this session is re-priced on the session's published unit NAV when the NAV board carries one; the board's own reading stays in board_reading. With no same-day NAV the leg is nav-cross-date: it keeps the percentage the board printed, carries no CNY, and never claims to be this session's premium."
  },
  "dispersion": {
-  "n": 630,
+  "n": 564,
   "amount_floor_cny": 20000000.0,
-  "median_pct": -0.1297,
-  "p10_pct": -0.692,
-  "p90_pct": 0.4201,
-  "share_at_par": 0.6302,
-  "share_stretched": 0.1365,
+  "median_pct": -0.1352,
+  "p10_pct": -0.5482,
+  "p90_pct": 0.2166,
+  "share_at_par": 0.6684,
+  "share_stretched": 0.0869,
   "top_premium": [
    {
-    "symbol": "159509",
-    "name": "纳指科技",
-    "pct": 32.8821
+    "symbol": "513310",
+    "name": "中韩半导体ETF华泰柏瑞",
+    "pct": 8.2756
    },
    {
-    "symbol": "159696",
-    "name": "纳100ETF",
-    "pct": 16.1095
+    "symbol": "159985",
+    "name": "豆粕ETF",
+    "pct": 6.5218
    },
    {
-    "symbol": "159501",
-    "name": "纳指基金",
-    "pct": 15.4758
+    "symbol": "159812",
+    "name": "黄金基金",
+    "pct": 3.51
    },
    {
-    "symbol": "513100",
-    "name": "纳指ETF国泰",
-    "pct": 15.0188
+    "symbol": "159834",
+    "name": "金ETF",
+    "pct": 3.4523
    },
    {
-    "symbol": "159659",
-    "name": "纳指",
-    "pct": 13.3571
+    "symbol": "518880",
+    "name": "黄金ETF华安",
+    "pct": 3.445
    }
   ],
   "top_discount": [
@@ -224,16 +217,6 @@
     "symbol": "515880",
     "name": "通信ETF国泰",
     "pct": -4.9087
-   },
-   {
-    "symbol": "159687",
-    "name": "亚太精选",
-    "pct": -4.6245
-   },
-   {
-    "symbol": "513360",
-    "name": "教育ETF博时",
-    "pct": -3.4702
    },
    {
     "symbol": "159552",
@@ -244,6 +227,16 @@
     "symbol": "159532",
     "name": "2000E",
     "pct": -1.9666
+   },
+   {
+    "symbol": "516620",
+    "name": "影视ETF国泰",
+    "pct": -1.8664
+   },
+   {
+    "symbol": "159387",
+    "name": "创业新能",
+    "pct": -1.6144
    }
   ],
   "cross_date": {
@@ -262,8 +255,8 @@
   "basis": "each row carries the date its own denominator belongs to; never inferred",
   "session": "2026-12-07",
   "rows_total": 1669,
-  "rows_dated": 1547,
-  "rows_same_session": 1545,
+  "rows_dated": 1469,
+  "rows_same_session": 1467,
   "legs_dated": 5,
   "legs_lagging": [],
   "verdict": "mixed"
@@ -272,7 +265,7 @@
   "available": true,
   "face": "results/etf_nav/source_dating.json",
   "board_session": "2026-12-04",
-  "generated": "2026-12-07T19:50:52+0800",
+  "generated": "2026-12-07T23:36:47+0800",
   "min_move_pct": 1.0,
   "n_legs": 5,
   "by_proof": {
@@ -284,7 +277,6 @@
   "ambiguity_charged": [
    "510760",
    "512040",
-   "159655",
    "513690",
    "159519"
   ],

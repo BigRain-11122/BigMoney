@@ -9,7 +9,7 @@
 | item | value |
 |---|---|
 | evidence cutoff | 2026-12-04 |
-| panel freshness | OK |
+| panel freshness | STALE |
 | tradable events (from r2374 filter) | 108831 |
 | t+2 closed at the down-limit | 2650 |
 | exits that had to wait for an open | 2638 |
@@ -86,6 +86,7 @@ x1 survives (+0.214%) but x3 cost does not (-0.307%): the window is thin by cost
 等待卖出的代价（同批事件配对）：炸板可交易集 -0.053% / 全市场对照 -0.014% = **3.8 倍**——被封在跌停里的概率本身就集中在这类票上，所以这不是市场级的噪音，而是这个窗口自己的入场税。
 
 <!-- END READINGS -->
+
 
 
 

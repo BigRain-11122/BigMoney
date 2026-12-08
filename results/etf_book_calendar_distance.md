@@ -1,6 +1,6 @@
 # Calendar distance: how far each refusal is from flipping
 
-asof 2026-12-07T18:20:18+08:00 | evidence_cutoff 2026
+asof 2026-12-08T11:07:48+08:00 | evidence_cutoff 2026
 
 **WAIT_ON_A_WATCHABLE_NUMBER** — nobond_base is 1.12pp of 2026 return away from ADMIT; the remaining 1 cohort(s) must return 1.09%
 

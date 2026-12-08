@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-07T10:48:58",
- "probe_sha": "b5fc27c3502b9a41ff5af443a71bb1e49e4ca5498681a4c0acbd037930d5a7ec",
+ "generated": "2026-12-08T12:04:08",
+ "probe_sha": "a6a5c52ca983cd418cee281175c3f00ac1f3d0312d25826455d11dd21288553f",
  "law": "r1311/r1850/r1935: bar-only faces cannot say 'my input was rewritten'; a check that never prints STALE never gets paid for by the chain",
- "n_faces": 5610,
- "n_chain_leg_scripts": 433,
+ "n_faces": 5660,
+ "n_chain_leg_scripts": 437,
  "skipped_one_shot_scripts": 1484,
  "n_aggregator_scripts_excluded": 6,
  "aggregator_scripts": [
@@ -15,16 +15,16 @@
   "scripts/science_gates.py"
  ],
  "counts": {
-  "BAR_ONLY": 916,
+  "BAR_ONLY": 939,
   "PINNED": 7,
-  "UNANCHORED": 4640,
+  "UNANCHORED": 4667,
   "UNREADABLE": 47
  },
- "chain_driven_faces": 363,
+ "chain_driven_faces": 368,
  "chain_driven_counts": {
-  "BAR_ONLY": 307,
+  "BAR_ONLY": 311,
   "PINNED": 3,
-  "UNANCHORED": 53
+  "UNANCHORED": 54
  },
  "chain_driven_blind": [
   "aggressive_family.json",
@@ -113,8 +113,10 @@
   "etf_book_cap_trim_toll.json",
   "etf_book_capacity_at_size.json",
   "etf_book_capacity_edge.json",
+  "etf_book_capacity_partial_fill.json",
   "etf_book_capacity_shortfall.json",
   "etf_book_capacity_ticket.json",
+  "etf_book_capacity_worst_day.json",
   "etf_book_card_track.json",
   "etf_book_cash_caliber_band.json",
   "etf_book_cash_ladder.json",
@@ -199,6 +201,7 @@
   "etf_book_phase_stub.json",
   "etf_book_pre2020.json",
   "etf_book_premium_choice.json",
+  "etf_book_premium_line_class.json",
   "etf_book_rank_ladder_width.json",
   "etf_book_rebal_adoption.json",
   "etf_book_rebalance_permission.json",
@@ -251,6 +254,7 @@
   "etf_book_year_boundary.json",
   "etf_book_year_caliber.json",
   "etf_book_year_concentration_money.json",
+  "etf_book_year_gate_nfree_ruler.json",
   "etf_book_year_line_reach.json",
   "etf_label_census.json",
   "etf_lowvol_book.json",
@@ -340,6 +344,7 @@
   "chain_contract_word_audit.json",
   "chain_writer_audit.json",
   "compute_audit.json",
+  "corpus_text_integrity.json",
   "count_only_claims.json",
   "crash_fuse.json",
   "divlowvol_panel_freshness.json",
@@ -450,6 +455,14 @@
    ]
   },
   {
+   "face": "update_status.json",
+   "kind": "UNANCHORED",
+   "reads_faces": 110,
+   "writers": [
+    "scripts/update_daily.py"
+   ]
+  },
+  {
    "face": "etf_book_phase_atlas_arms.json",
    "kind": "UNANCHORED",
    "reads_faces": 109,
@@ -464,14 +477,6 @@
    "reads_faces": 108,
    "writers": [
     "scripts/etf_book_premium_leak.py"
-   ]
-  },
-  {
-   "face": "update_status.json",
-   "kind": "UNANCHORED",
-   "reads_faces": 108,
-   "writers": [
-    "scripts/update_daily.py"
    ]
   },
   {
@@ -497,6 +502,15 @@
    "reads_faces": 98,
    "writers": [
     "scripts/etf_book_rebalance_permission.py"
+   ]
+  },
+  {
+   "face": "etf_nobond_vt.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 95,
+   "writers": [
+    "scripts/defensive_ruler_decision_impact.py",
+    "scripts/defensive_ruler_flip_subperiods.py"
    ]
   },
   {
@@ -543,15 +557,6 @@
    ]
   },
   {
-   "face": "etf_nobond_vt.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 90,
-   "writers": [
-    "scripts/defensive_ruler_decision_impact.py",
-    "scripts/defensive_ruler_flip_subperiods.py"
-   ]
-  },
-  {
    "face": "etf_book_floor_ledger.json",
    "kind": "BAR_ONLY",
    "reads_faces": 89,
@@ -595,6 +600,14 @@
    ]
   },
   {
+   "face": "lane_roster_disk_audit.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 83,
+   "writers": [
+    "scripts/lane_roster_disk_audit.py"
+   ]
+  },
+  {
    "face": "idx_fut_carry_open_capital.json",
    "kind": "BAR_ONLY",
    "reads_faces": 82,
@@ -604,17 +617,9 @@
    ]
   },
   {
-   "face": "lane_roster_disk_audit.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 82,
-   "writers": [
-    "scripts/lane_roster_disk_audit.py"
-   ]
-  },
-  {
    "face": "etf_book_vol_target_gate.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 80,
+   "reads_faces": 81,
    "writers": [
     "scripts/etf_book_vol_target_gate.py"
    ]
@@ -1021,6 +1026,14 @@
    ]
   },
   {
+   "face": "etf_book_phase_gate.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 52,
+   "writers": [
+    "scripts/candidate_year_gate_phases.py"
+   ]
+  },
+  {
    "face": "etf_book_size_rulers_decision.json",
    "kind": "BAR_ONLY",
    "reads_faces": 51,
@@ -1038,11 +1051,11 @@
    ]
   },
   {
-   "face": "etf_book_phase_gate.json",
+   "face": "futures_panel_gaps.json",
    "kind": "BAR_ONLY",
    "reads_faces": 49,
    "writers": [
-    "scripts/candidate_year_gate_phases.py"
+    "scripts/futures_panel_gaps.py"
    ]
   },
   {
@@ -1069,14 +1082,6 @@
    "writers": [
     "scripts/etf_book_cap_beta_units.py",
     "scripts/regime_cap_binding_days.py"
-   ]
-  },
-  {
-   "face": "futures_panel_gaps.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 47,
-   "writers": [
-    "scripts/futures_panel_gaps.py"
    ]
   },
   {
@@ -1188,6 +1193,15 @@
    ]
   },
   {
+   "face": "etf_book_premium_choice.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 42,
+   "writers": [
+    "scripts/etf_book_premium_choice.py",
+    "scripts/etf_book_premium_line_class.py"
+   ]
+  },
+  {
    "face": "futures_book_marks.json",
    "kind": "BAR_ONLY",
    "reads_faces": 42,
@@ -1225,15 +1239,6 @@
    "reads_faces": 41,
    "writers": [
     "scripts/etf_book_open_gap.py"
-   ]
-  },
-  {
-   "face": "etf_book_premium_choice.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 41,
-   "writers": [
-    "scripts/etf_book_premium_choice.py",
-    "scripts/etf_book_premium_roads.py"
    ]
   },
   {
@@ -1284,7 +1289,7 @@
   {
    "face": "supply_candidates.json",
    "kind": "UNANCHORED",
-   "reads_faces": 34,
+   "reads_faces": 35,
    "writers": [
     "scripts/supply_candidate_face.py"
    ]
@@ -1348,20 +1353,20 @@
    ]
   },
   {
+   "face": "etf_wide_update_status.json",
+   "kind": "UNANCHORED",
+   "reads_faces": 24,
+   "writers": [
+    "scripts/etf_book_capacity_at_size.py",
+    "scripts/etf_book_lookahead_audit.py"
+   ]
+  },
+  {
    "face": "compute_audit.json",
    "kind": "UNANCHORED",
    "reads_faces": 23,
    "writers": [
     "scripts/compute_audit.py"
-   ]
-  },
-  {
-   "face": "etf_wide_update_status.json",
-   "kind": "UNANCHORED",
-   "reads_faces": 22,
-   "writers": [
-    "scripts/etf_book_capacity_at_size.py",
-    "scripts/etf_book_lookahead_audit.py"
    ]
   },
   {
@@ -1472,6 +1477,15 @@
    ]
   },
   {
+   "face": "live_book_section_bars.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 17,
+   "writers": [
+    "scripts/live_book_section_bars.py",
+    "scripts/section_artifact_age.py"
+   ]
+  },
+  {
    "face": "smoke_red_triage.json",
    "kind": "UNANCHORED",
    "reads_faces": 17,
@@ -1494,15 +1508,6 @@
    "reads_faces": 16,
    "writers": [
     "scripts/etf_book_swap_freshness.py"
-   ]
-  },
-  {
-   "face": "live_book_section_bars.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 16,
-   "writers": [
-    "scripts/live_book_section_bars.py",
-    "scripts/section_artifact_age.py"
    ]
   },
   {
@@ -1779,6 +1784,14 @@
    ]
   },
   {
+   "face": "etf_book_rank_ladder_width.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 9,
+   "writers": [
+    "scripts/etf_book_rank_ladder_width.py"
+   ]
+  },
+  {
    "face": "idx_fut_carry_decision_face.json",
    "kind": "BAR_ONLY",
    "reads_faces": 9,
@@ -1804,6 +1817,15 @@
    ]
   },
   {
+   "face": "corpus_text_integrity.json",
+   "kind": "UNANCHORED",
+   "reads_faces": 8,
+   "writers": [
+    "scripts/corpus_text_integrity.py",
+    "scripts/reader_text_audit.py"
+   ]
+  },
+  {
    "face": "etf_book_phase_depth.json",
    "kind": "BAR_ONLY",
    "reads_faces": 8,
@@ -1818,6 +1840,14 @@
    "writers": [
     "scripts/etf_book_cadence_comparable.py",
     "scripts/etf_book_cadence_start_dates.py"
+   ]
+  },
+  {
+   "face": "reader_text_audit.json",
+   "kind": "UNANCHORED",
+   "reads_faces": 8,
+   "writers": [
+    "scripts/reader_text_audit.py"
    ]
   },
   {
@@ -1925,14 +1955,6 @@
    "reads_faces": 6,
    "writers": [
     "scripts/idx_fut_carry_rebudget_floor.py"
-   ]
-  },
-  {
-   "face": "reader_text_audit.json",
-   "kind": "UNANCHORED",
-   "reads_faces": 6,
-   "writers": [
-    "scripts/reader_text_audit.py"
    ]
   },
   {
@@ -2765,19 +2787,19 @@
    ]
   },
   {
+   "face": "etf_book_premium_line_class.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 1,
+   "writers": [
+    "scripts/etf_book_premium_line_class.py"
+   ]
+  },
+  {
    "face": "etf_book_premium_phases.json",
    "kind": "UNANCHORED",
    "reads_faces": 1,
    "writers": [
     "scripts/etf_book_premium_phases.py"
-   ]
-  },
-  {
-   "face": "etf_book_rank_ladder_width.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 1,
-   "writers": [
-    "scripts/etf_book_rank_ladder_width.py"
    ]
   },
   {
@@ -2827,6 +2849,14 @@
    "reads_faces": 1,
    "writers": [
     "scripts/etf_book_year_concentration_money.py"
+   ]
+  },
+  {
+   "face": "etf_book_year_gate_nfree_ruler.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 1,
+   "writers": [
+    "scripts/etf_book_year_gate_nfree_ruler.py"
    ]
   },
   {
@@ -2942,6 +2972,7 @@
   "etf_book_period_slice.json",
   "gate_recheck_a158.json",
   "g2_overlap_census_p2.json",
+  "cb_gate_floor_funding.json",
   "decision_chain_e2e.json",
   "etf_book_cap_beta_units.json",
   "etf_book_raise_arm_noise.json",
@@ -2951,6 +2982,7 @@
   "aggr_fullpool_battery.json",
   "astock_resid_veto_layer.json",
   "cash_shelf_wait_payback.json",
+  "cb_gate_floor_occupancy.json",
   "corr_watch.json",
   "current_market_stable_profit.json",
   "decision_chain_v2.json",
@@ -3055,6 +3087,8 @@
   "cash_shelf_total_return_audit.json",
   "cb_dual_low_legs.json",
   "cb_gate_dial_perm.json",
+  "cb_gate_floor_narrow_witness.json",
+  "cb_gate_floor_witness.json",
   "cb_two_leg_combo.json",
   "census_588000_fullhist.json",
   "cny_window_p1.json",
@@ -3085,7 +3119,10 @@
   "etf_book_cap_switch_ticket.json",
   "etf_book_cap_trim_toll.json",
   "etf_book_capacity_floor_book.json",
+  "etf_book_capacity_impact_pricing.json",
+  "etf_book_capacity_partial_fill.json",
   "etf_book_capacity_shortfall.json",
+  "etf_book_capacity_worst_day.json",
   "etf_book_card_track.json",
   "etf_book_cash_caliber_band.json",
   "etf_book_cash_lock_gap.json",
@@ -3135,6 +3172,8 @@
   "etf_book_open_slicing.json",
   "etf_book_overnight_gap.json",
   "etf_book_phase_gate.json",
+  "etf_book_phase_gate_horizon_grid.json",
+  "etf_book_phase_gate_start_sweep.json",
   "etf_book_pre2020.json",
   "etf_book_pre2020_voltarget.json",
   "etf_book_pre2020_vt_arms.json",
@@ -3155,7 +3194,6 @@
   "etf_book_tail_dependence.json",
   "etf_book_toll_scope.json",
   "etf_book_top5_pricing.json",
-  "etf_book_underwater.json",
   "etf_book_universe_lock.json",
   "etf_book_veto_decomposition.json",
   "etf_book_veto_window_sweep.json",
@@ -3173,6 +3211,8 @@
   "etf_book_year_attribution.json",
   "etf_book_year_concentration_money.json",
   "etf_book_year_gate_idlecarry.json",
+  "etf_book_year_gate_length_policy.json",
+  "etf_book_year_gate_nfree_ruler.json",
   "etf_daily_reversal.json",
   "etf_distribution_bias.json",
   "etf_equity_alpha_lag_attribution.json",
@@ -3285,7 +3325,7 @@
   "zh_page_prose_census.json",
   "zt_pool_first_reader.json"
  ],
- "worklist_count": 347,
+ "worklist_count": 357,
  "faces": [
   {
    "face": "00373948.json",
@@ -7077,6 +7117,32 @@
   },
   {
    "face": "_hb_r2559.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_hb_r2567.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_hb_r2571.json",
    "kind": "UNANCHORED",
    "pin_keys": [],
    "bar_keys": [],
@@ -27691,6 +27757,19 @@
    "reads_faces": 0
   },
   {
+   "face": "_r2562bmc_s6_chain.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
    "face": "_r2562bmc_s6_chain.only-chain_contract_word_audit.json",
    "kind": "UNANCHORED",
    "pin_keys": [],
@@ -27705,6 +27784,19 @@
   },
   {
    "face": "_r2562bmc_s6_chain.only-etf_book_veto_window_sweep.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2566bmc_s6_chain.only-etf_book_capacity_worst_day.json",
    "kind": "UNANCHORED",
    "pin_keys": [],
    "bar_keys": [],
@@ -27743,12 +27835,259 @@
    "reads_faces": 0
   },
   {
+   "face": "_r2570bmc_s6_chain.only-etf_book_premium_line_class.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2571bmc_s6_chain.only-etf_book_premium_line_class.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2572bmc_s6_chain.only-etf_book_capacity_partial_fill.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2572bmc_s6_chain.only-premium_choice.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2579bmc_s6_chain.only-max-legs8.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2581bmc_s6_chain.only-alias_census-alias_stability-capacity+45-cc659a16.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2581bmc_s6_chain.only-calendar_distance-ceo_page_card_days-c+26-105ec717.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2581bmc_s6_chain.only-calendar_distance-etf_book_ceo_page-ye+6-c8c22c8d.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2581bmc_s6_chain.only-chain_contract_word_audit-paper_equity+3-69842cf5.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2581bmc_s6_chain.only-swap_convergence-swap_effect-swap_fres+9-a9318d7b.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2583_check_sweep.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2583bmc_s6_chain.only-capacity_ticket-etf_book_ahead_day_wei+17-af631bf0.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2583bmc_s6_chain.only-etf_book_ceo_page-etf_book_width_retur+13-8fe1a217.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2586bmc_s6_chain.only-capacity_ticket-capital_union_decision+12-d0a90f41.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2586bmc_s6_chain.only-etf_book_card_track-etf_book_order-etf+4-a85e57d7.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2586bmc_s6_chain.only-premium_choice-premium_choice_write.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2588bmc_s6_chain.only-capital_union_decision-late_sheet_price.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2588bmc_s6_chain.only-etf_book_band_ruler-ticket_band.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
    "face": "_r258bmc_zoo_eligibility_scan.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
    "bar_keys": [
     "evidence_cutoff"
    ],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2594_heartbeat_fields.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
    "writers": [],
    "n_writers": 0,
    "writer_has_check": false,
@@ -27771,6 +28110,19 @@
    "self_heals": false,
    "chain_driven": false,
    "reads_faces": 3
+  },
+  {
+   "face": "_r2600bmc_s6_chain.only-etf_book_year_gate_nfree_ruler.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
   },
   {
    "face": "_r260bmc_w9_d6_cells_probe_facts.json",
@@ -40060,7 +40412,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 6
+   "reads_faces": 8
   },
   {
    "face": "_r707bmc_codely_minisplit.json",
@@ -54730,6 +55082,19 @@
    "reads_faces": 0
   },
   {
+   "face": "_s6reds_r2574.bm-c.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
    "face": "_sentinel_bm-c.json",
    "kind": "UNANCHORED",
    "pin_keys": [],
@@ -63612,7 +63977,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 1
+   "reads_faces": 14
   },
   {
    "face": "cb_drawdown_anatomy.json",
@@ -63685,6 +64050,57 @@
    "reads_faces": 1
   },
   {
+   "face": "cb_gate_band_census.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_band_census.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 15
+  },
+  {
+   "face": "cb_gate_band_geometry.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_band_geometry.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 14
+  },
+  {
+   "face": "cb_gate_band_walkforward.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_band_walkforward.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 14
+  },
+  {
    "face": "cb_gate_dial.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -63693,15 +64109,16 @@
    ],
    "writers": [
     "scripts/cb_dial_vs_voltarget.py",
+    "scripts/cb_gate_band_census.py",
     "scripts/cb_gate_dial.py",
     "scripts/cb_gate_x_vol.py"
    ],
-   "n_writers": 3,
+   "n_writers": 4,
    "writer_has_check": true,
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 2
+   "reads_faces": 14
   },
   {
    "face": "cb_gate_dial_oos.json",
@@ -63719,7 +64136,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 1
+   "reads_faces": 14
   },
   {
    "face": "cb_gate_dial_perm.json",
@@ -63736,7 +64153,144 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 1
+   "reads_faces": 14
+  },
+  {
+   "face": "cb_gate_floor_funding.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_floor_funding.py",
+    "scripts/cb_gate_floor_occupancy.py",
+    "scripts/cb_gate_floor_witness.py"
+   ],
+   "n_writers": 3,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 17
+  },
+  {
+   "face": "cb_gate_floor_narrow_witness.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_floor_narrow_witness.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "cb_gate_floor_occupancy.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_floor_occupancy.py",
+    "scripts/cb_gate_floor_witness.py"
+   ],
+   "n_writers": 2,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 2
+  },
+  {
+   "face": "cb_gate_floor_terminal.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_floor_terminal.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 15
+  },
+  {
+   "face": "cb_gate_floor_witness.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_floor_witness.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 2
+  },
+  {
+   "face": "cb_gate_hysteresis.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_hysteresis.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 15
+  },
+  {
+   "face": "cb_gate_line_ledger.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 14
+  },
+  {
+   "face": "cb_gate_transfer_audit.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/cb_gate_transfer_audit.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 15
   },
   {
    "face": "cb_gate_x_vol.json",
@@ -63754,7 +64308,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 2
+   "reads_faces": 14
   },
   {
    "face": "cb_gate_x_vol_robust.json",
@@ -63771,7 +64325,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 1
+   "reads_faces": 14
   },
   {
    "face": "cb_injury_insurance.json",
@@ -63788,7 +64342,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 1
+   "reads_faces": 15
   },
   {
    "face": "cb_issue_size_capacity.json",
@@ -64131,7 +64685,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 6
+   "reads_faces": 8
   },
   {
    "face": "claim_strand.bm-c.json",
@@ -64410,14 +64964,15 @@
    "pin_keys": [],
    "bar_keys": [],
    "writers": [
-    "scripts/corpus_text_integrity.py"
+    "scripts/corpus_text_integrity.py",
+    "scripts/reader_text_audit.py"
    ],
-   "n_writers": 1,
+   "n_writers": 2,
    "writer_has_check": false,
-   "writer_says_stale": false,
+   "writer_says_stale": true,
    "self_heals": false,
-   "chain_driven": false,
-   "reads_faces": 0
+   "chain_driven": true,
+   "reads_faces": 8
   },
   {
    "face": "corr_watch.json",
@@ -66772,6 +67327,40 @@
    "reads_faces": 75
   },
   {
+   "face": "etf_book_capacity_impact_pricing.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_capacity_impact_pricing.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "etf_book_capacity_partial_fill.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_capacity_partial_fill.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": true,
+   "reads_faces": 0
+  },
+  {
    "face": "etf_book_capacity_rule.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -66819,6 +67408,23 @@
    "self_heals": true,
    "chain_driven": true,
    "reads_faces": 70
+  },
+  {
+   "face": "etf_book_capacity_worst_day.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_capacity_worst_day.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": true,
+   "reads_faces": 0
   },
   {
    "face": "etf_book_card_track.json",
@@ -69111,7 +69717,75 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 49
+   "reads_faces": 52
+  },
+  {
+   "face": "etf_book_phase_gate_horizon_grid.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff",
+    "asof"
+   ],
+   "writers": [
+    "scripts/etf_book_phase_gate_horizon_grid.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 2
+  },
+  {
+   "face": "etf_book_phase_gate_sides.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [
+    "scripts/etf_book_phase_gate_sides.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 1
+  },
+  {
+   "face": "etf_book_phase_gate_start_sweep.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "asof",
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_phase_gate_start_sweep.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 1
+  },
+  {
+   "face": "etf_book_phase_gate_third_word.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_phase_gate_third_word.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 2
   },
   {
    "face": "etf_book_phase_k_curve.json",
@@ -69312,14 +69986,15 @@
    ],
    "writers": [
     "scripts/etf_book_premium_choice.py",
+    "scripts/etf_book_premium_line_class.py",
     "scripts/etf_book_premium_roads.py"
    ],
-   "n_writers": 2,
+   "n_writers": 3,
    "writer_has_check": true,
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 41
+   "reads_faces": 42
   },
   {
    "face": "etf_book_premium_leak.json",
@@ -69335,6 +70010,23 @@
    "self_heals": true,
    "chain_driven": true,
    "reads_faces": 108
+  },
+  {
+   "face": "etf_book_premium_line_class.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_premium_line_class.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": true,
+   "reads_faces": 1
   },
   {
    "face": "etf_book_premium_phases.json",
@@ -69452,7 +70144,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 1
+   "reads_faces": 9
   },
   {
    "face": "etf_book_rebal_adoption.json",
@@ -70383,8 +71075,8 @@
    ],
    "n_writers": 1,
    "writer_has_check": true,
-   "writer_says_stale": false,
-   "self_heals": false,
+   "writer_says_stale": true,
+   "self_heals": true,
    "chain_driven": true,
    "reads_faces": 71
   },
@@ -70634,7 +71326,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 80
+   "reads_faces": 81
   },
   {
    "face": "etf_book_vol_target_tracking.json",
@@ -71126,6 +71818,41 @@
    "reads_faces": 12
   },
   {
+   "face": "etf_book_year_gate_length_policy.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_year_gate_length_policy.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 1
+  },
+  {
+   "face": "etf_book_year_gate_nfree_ruler.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff",
+    "asof"
+   ],
+   "writers": [
+    "scripts/etf_book_year_gate_nfree_ruler.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": false,
+   "writer_says_stale": true,
+   "self_heals": false,
+   "chain_driven": true,
+   "reads_faces": 1
+  },
+  {
    "face": "etf_book_year_gate_vote.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -71464,7 +72191,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 90
+   "reads_faces": 95
   },
   {
    "face": "etf_paper_marks.json",
@@ -71623,17 +72350,36 @@
    "reads_faces": 0
   },
   {
+   "face": "etf_robust_grid_books.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_robust_grid_books.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 1
+  },
+  {
    "face": "etf_robust_pf.json",
    "kind": "UNANCHORED",
    "pin_keys": [],
    "bar_keys": [],
-   "writers": [],
-   "n_writers": 0,
-   "writer_has_check": false,
-   "writer_says_stale": false,
-   "self_heals": false,
+   "writers": [
+    "scripts/etf_robust_grid_books.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 8
+   "reads_faces": 9
   },
   {
    "face": "etf_robust_pf_repair.json",
@@ -72068,7 +72814,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 22
+   "reads_faces": 24
   },
   {
    "face": "event_exec_gate.json",
@@ -72374,6 +73120,21 @@
    "self_heals": false,
    "chain_driven": false,
    "reads_faces": 0
+  },
+  {
+   "face": "face_panel_generation_census.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [
+    "Tools/face_panel_generation_census.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 1
   },
   {
    "face": "face_regression_guard.json",
@@ -73178,7 +73939,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 47
+   "reads_faces": 49
   },
   {
    "face": "futures_panel_provenance.json",
@@ -74898,7 +75659,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 82
+   "reads_faces": 83
   },
   {
    "face": "lane_silence.bm-a.json",
@@ -75295,7 +76056,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 16
+   "reads_faces": 17
   },
   {
    "face": "live_usage_day_words.json",
@@ -75771,6 +76532,23 @@
    "reads_faces": 3
   },
   {
+   "face": "moneyflow_datacenter_probe.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/moneyflow_datacenter_probe.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 2
+  },
+  {
    "face": "moneyflow_dc_gate.json",
    "kind": "UNANCHORED",
    "pin_keys": [],
@@ -75812,6 +76590,23 @@
    "self_heals": true,
    "chain_driven": true,
    "reads_faces": 1
+  },
+  {
+   "face": "moneyflow_endpoint_matrix.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/moneyflow_datacenter_probe.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 2
   },
   {
    "face": "moneyflow_history_probe.json",
@@ -75906,7 +76701,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 32
+   "reads_faces": 34
   },
   {
    "face": "month_exam_readiness.json",
@@ -77237,7 +78032,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 6
+   "reads_faces": 8
   },
   {
    "face": "rebalance_day_funding.json",
@@ -77787,7 +78582,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 8
+   "reads_faces": 10
   },
   {
    "face": "runnable_pool.json",
@@ -78616,7 +79411,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 34
+   "reads_faces": 35
   },
   {
    "face": "t101_v4_a10_regimecombo.json",
@@ -79700,7 +80495,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 108
+   "reads_faces": 110
   },
   {
    "face": "update_status_sim.json",

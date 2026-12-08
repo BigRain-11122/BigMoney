@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-07T10:11:43",
+ "as_of": "2026-12-08T11:02:19",
  "lane_start": "2026-09-24",
  "first_trading_day_seen": "1990-12-19",
- "last_trading_day_seen": "2026-12-07",
+ "last_trading_day_seen": "2026-12-08",
  "capture_window_open": true,
  "counters": {
-  "trading_days_since_lane_start": 47,
-  "closed_days": 46,
-  "captured": 25,
+  "trading_days_since_lane_start": 48,
+  "closed_days": 47,
+  "captured": 26,
   "holes": 21,
   "pending": 0,
-  "coverage_pct_closed": 54.35
+  "coverage_pct_closed": 55.32
  },
  "holes": [
   "2026-10-22",
@@ -38,9 +38,9 @@
  "lane_owner": "bm-b",
  "holes_by_cause": {
   "host_offhours": 9,
-  "takeover_possible": 3,
+  "takeover_possible": 4,
   "lane_missed": 1,
-  "host_down": 8
+  "host_down": 7
  },
  "hole_detail": [
   {
@@ -125,10 +125,10 @@
   },
   {
    "date": "2026-12-03",
-   "cause": "host_down"
+   "cause": "takeover_possible"
   }
  ],
- "last_captured": "2026-12-07",
+ "last_captured": "2026-12-08",
  "verdict": "holes=21",
  "days": [
   {
@@ -402,7 +402,7 @@
   {
    "date": "2026-12-03",
    "status": "missing_historical",
-   "cause": "host_down"
+   "cause": "takeover_possible"
   },
   {
    "date": "2026-12-04",
@@ -414,8 +414,15 @@
   {
    "date": "2026-12-07",
    "status": "captured",
-   "rows": 3,
-   "non_forced": 3,
+   "rows": 11,
+   "non_forced": 11,
+   "traders": 0
+  },
+  {
+   "date": "2026-12-08",
+   "status": "captured",
+   "rows": 4,
+   "non_forced": 4,
    "traders": 0
   }
  ],
@@ -424,7 +431,7 @@
   "data_face_machine": "bm-c",
   "writer_machine": "bm-c",
   "took_over_by": "bm-c",
-  "took_over_at": "2026-12-07T09:55:00",
-  "reason": "owner bm-b silent 909.2h >= 120min"
+  "took_over_at": "2026-12-08T10:55:00",
+  "reason": "owner bm-b silent 934.2h >= 120min"
  }
 }

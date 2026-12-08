@@ -3,24 +3,24 @@
     "always_cap": {
       "cost_cny": 2347.44,
       "cost_sensitivity": {
-        "0": 28012.78,
-        "13.041": 25665.34,
-        "26.082": 23317.9
+        "0": 23742.47,
+        "13.041": 21395.03,
+        "26.082": 19047.59
       },
-      "delta_gross_cny": 28012.78,
-      "delta_net_cny": 25665.34,
+      "delta_gross_cny": 23742.47,
+      "delta_net_cny": 21395.03,
       "per_trader": {
         "COMPOSITE-CE-01": {
           "cost_cny": 978.94,
-          "delta_cny": 11933.24,
-          "excess_cny": 29431995.55,
-          "sessions_bound": 43
+          "delta_cny": 9261.71,
+          "excess_cny": 30000582.68,
+          "sessions_bound": 44
         },
         "COMPOSITE-CE-02": {
           "cost_cny": 978.14,
-          "delta_cny": 14170.28,
-          "excess_cny": 26460808.39,
-          "sessions_bound": 43
+          "delta_cny": 12862.53,
+          "excess_cny": 27014689.44,
+          "sessions_bound": 44
         },
         "DROUGHT-CE-01": {
           "cost_cny": 0.0,
@@ -36,9 +36,9 @@
         },
         "VOLATILITY-CE-01": {
           "cost_cny": 390.36,
-          "delta_cny": 2384.41,
-          "excess_cny": 10123696.22,
-          "sessions_bound": 43
+          "delta_cny": 2093.38,
+          "excess_cny": 10326340.98,
+          "sessions_bound": 44
         }
       },
       "rows": [
@@ -2726,10 +2726,70 @@
           "trader": "VOLATILITY-CE-01",
           "unpriced_legs": [],
           "weight": 0.404222
+        },
+        {
+          "binds": true,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": -2671.53,
+          "priced_share": 1.0,
+          "r_deployed": 0.00472881,
+          "r_repo": 3.0274e-05,
+          "target": 0.2,
+          "trader": "COMPOSITE-CE-01",
+          "unpriced_legs": [],
+          "weight": 0.773291
+        },
+        {
+          "binds": true,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": -1307.75,
+          "priced_share": 1.0,
+          "r_deployed": 0.00239135,
+          "r_repo": 3.0274e-05,
+          "target": 0.2,
+          "trader": "COMPOSITE-CE-02",
+          "unpriced_legs": [],
+          "weight": 0.766196
+        },
+        {
+          "binds": false,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": 0.0,
+          "priced_share": 1.0,
+          "r_deployed": -0.00136054,
+          "r_repo": 3.0274e-05,
+          "target": 0.04948,
+          "trader": "ENGULF-CE-01",
+          "unpriced_legs": [],
+          "weight": 0.04948
+        },
+        {
+          "binds": true,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": -291.02,
+          "priced_share": 1.0,
+          "r_deployed": 0.0014664,
+          "r_repo": 3.0274e-05,
+          "target": 0.2,
+          "trader": "VOLATILITY-CE-01",
+          "unpriced_legs": [],
+          "weight": 0.404307
         }
       ],
-      "sessions_bound": 43,
-      "sessions_matched": 44,
+      "sessions_bound": 44,
+      "sessions_matched": 45,
       "sessions_skipped": 0
     },
     "bear_rule": {
@@ -3322,24 +3382,24 @@
     "red_label": {
       "cost_cny": 3171.34,
       "cost_sensitivity": {
-        "0": 5800.14,
-        "13.041": 2628.8,
-        "26.082": -542.55
+        "0": 1529.84,
+        "13.041": -1641.5,
+        "26.082": -4812.85
       },
-      "delta_gross_cny": 5800.14,
-      "delta_net_cny": 2628.8,
+      "delta_gross_cny": 1529.84,
+      "delta_net_cny": -1641.5,
       "per_trader": {
         "COMPOSITE-CE-01": {
           "cost_cny": 1461.57,
-          "delta_cny": 2355.28,
-          "excess_cny": 13835474.29,
-          "sessions_bound": 20
+          "delta_cny": -316.25,
+          "excess_cny": 14404061.41,
+          "sessions_bound": 21
         },
         "COMPOSITE-CE-02": {
           "cost_cny": 1184.0,
-          "delta_cny": 4830.97,
-          "excess_cny": 11789210.29,
-          "sessions_bound": 20
+          "delta_cny": 3523.22,
+          "excess_cny": 12343091.34,
+          "sessions_bound": 21
         },
         "DROUGHT-CE-01": {
           "cost_cny": 0.0,
@@ -3355,9 +3415,9 @@
         },
         "VOLATILITY-CE-01": {
           "cost_cny": 525.77,
-          "delta_cny": -910.95,
-          "excess_cny": 3965433.83,
-          "sessions_bound": 20
+          "delta_cny": -1201.97,
+          "excess_cny": 4168078.58,
+          "sessions_bound": 21
         }
       },
       "rows": [
@@ -4620,10 +4680,70 @@
           "trader": "VOLATILITY-CE-01",
           "unpriced_legs": [],
           "weight": 0.404222
+        },
+        {
+          "binds": true,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": -2671.53,
+          "priced_share": 1.0,
+          "r_deployed": 0.00472881,
+          "r_repo": 3.0274e-05,
+          "target": 0.2,
+          "trader": "COMPOSITE-CE-01",
+          "unpriced_legs": [],
+          "weight": 0.773291
+        },
+        {
+          "binds": true,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": -1307.75,
+          "priced_share": 1.0,
+          "r_deployed": 0.00239135,
+          "r_repo": 3.0274e-05,
+          "target": 0.2,
+          "trader": "COMPOSITE-CE-02",
+          "unpriced_legs": [],
+          "weight": 0.766196
+        },
+        {
+          "binds": false,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": 0.0,
+          "priced_share": 1.0,
+          "r_deployed": -0.00136054,
+          "r_repo": 3.0274e-05,
+          "target": 0.04948,
+          "trader": "ENGULF-CE-01",
+          "unpriced_legs": [],
+          "weight": 0.04948
+        },
+        {
+          "binds": true,
+          "bound": true,
+          "cost_cny": 0.0,
+          "d0": "2026-12-04",
+          "d1": "2026-12-07",
+          "delta_cny": -291.02,
+          "priced_share": 1.0,
+          "r_deployed": 0.0014664,
+          "r_repo": 3.0274e-05,
+          "target": 0.2,
+          "trader": "VOLATILITY-CE-01",
+          "unpriced_legs": [],
+          "weight": 0.404307
         }
       ],
-      "sessions_bound": 20,
-      "sessions_matched": 21,
+      "sessions_bound": 21,
+      "sessions_matched": 22,
       "sessions_skipped": 0
     }
   },
@@ -4647,42 +4767,42 @@
     "total_without_largest_cny": -9627.57
   },
   "cross_gate": {
-    "checked": 270,
+    "checked": 276,
     "mismatches": [],
     "status": "AGREE"
   },
   "error_budget_cny": 335.08,
-  "evidence_cutoff": "2026-12-04",
+  "evidence_cutoff": "2026-12-07",
   "export_span": {
     "first": "2026-09-24",
-    "last": "2026-12-04",
-    "sessions": 45
+    "last": "2026-12-07",
+    "sessions": 46
   },
-  "generated": "2026-12-04T19:29:22+08:00",
+  "generated": "2026-12-08T11:02:30+08:00",
   "implementation": {
     "bear": "firm/risk/regime.py::major_bear_series",
     "cap": "firm/risk/regime.py::CAP_MAJOR_BEAR",
     "cost_bp_side": 13.041,
     "flip_repair": "scripts/etf_equity_alpha.py::repair_flips"
   },
-  "inputs_digest": "6fec7e49368e5f97",
+  "inputs_digest": "811e0b027cbb7b08",
   "limits": [
     "绑定会话 9 个（2026-10-30、2026-11-16、2026-11-17、2026-11-18、2026-11-19、2026-11-20、2026-11-24、2026-11-25、2026-11-26），其中 5 个落在 2026-11-16..11-20 这段回撤里。在一个下跌窗口里少持仓按构造就会赢——这个数说明的是「这段行情里守帽更省」，不是「帽子长期免费赚钱」。",
     "单场依赖：2026-11-19 一天 +12854.22 元，其余 8 场合计 -9627.57 元——总量是这一天的形状，不是一条每场都成立的规律。",
-    "有交易日的 33 个会话对不参与价格基准校验（账本记的是成交价，这张面只看得见收盘）；绑定会话里若当天有交易，账户实现的路径与本面的当期差本来就不是一回事。",
+    "有交易日的 34 个会话对不参与价格基准校验（账本记的是成交价，这张面只看得见收盘）；绑定会话里若当天有交易，账户实现的路径与本面的当期差本来就不是一回事。",
     "只覆盖六员纸盘账户；ETF 复合书按自己的规则不在本梯子里。",
     "成本只在毛差之外按每个绑定片段一次卖出计入净额列，来回一趟由 26.082bp 的敏感列代表。"
   ],
   "model": {
     "clean_pairs": 11,
-    "deployed_mv_cny": 95502195.24,
+    "deployed_mv_cny": 97468624.35,
     "error_money_cny": 496.07,
     "max_abs_pp": 0.003649,
     "mean_abs_pp": 0.001249,
     "mean_equity_cny": 993614.32,
     "n_account_sessions": 40,
     "priced_share": 1.0,
-    "traded_pairs_excluded": 33,
+    "traded_pairs_excluded": 34,
     "unpriced_mv_cny": 0.0
   },
   "notes": [],
@@ -4692,14 +4812,16 @@
   },
   "problems_hard": [],
   "schema": "regime-cap-enforced-counterfactual/v1",
-  "sentence": "按规则原文（大熊市）守帽，这 9 个会话合计比实际多赚 3226.67 元；按 RED 标签的 20 个会话算则是 +5800.14 元；一直压在 20% 的参照臂 43 个会话是 +28012.78 元。但这笔钱不是一场一场攒出来的：2026-11-19 一天就 +12854.22 元，其余 8 场合计 -9627.57 元。这是把每个会话的当期差相加，不是重跑账户，卖出后的后续成交没有重演。",
+  "sentence": "按规则原文（大熊市）守帽，这 9 个会话合计比实际多赚 3226.67 元；按 RED 标签的 21 个会话算则是 +1529.84 元；一直压在 20% 的参照臂 44 个会话是 +23742.47 元。但这笔钱不是一场一场攒出来的：2026-11-19 一天就 +12854.22 元，其余 8 场合计 -9627.57 元。这是把每个会话的当期差相加，不是重跑账户，卖出后的后续成交没有重演。",
   "uncovered": {
-    "bear_sessions_outside_pairs": [],
+    "bear_sessions_outside_pairs": [
+      "2026-12-07"
+    ],
     "red_sessions_outside_pairs": [
-      "2026-12-04"
+      "2026-12-07"
     ],
     "sessions_without_a_next_export": [
-      "2026-12-04"
+      "2026-12-07"
     ]
   },
   "verdict": "ENFORCING_THE_CAP_WOULD_HAVE_PAID_3226_67_CNY"

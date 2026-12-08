@@ -1,46 +1,57 @@
 {
  "aggregate": {
   "cross_face_ladder": {
-   "delta_pp": {},
-   "ladder_cutoff": "2026-12-03",
-   "matched": false
+   "delta_pp": {
+    "1": -0.001326,
+    "2": -0.003336,
+    "3": -0.005346
+   },
+   "ladder_cutoff": "2026-12-07",
+   "matched": true
   },
-  "gross_cagr_pct": 12.93,
-  "negative_by_depth": [],
+  "gross_cagr_pct": 12.77,
+  "negative_by_depth": [
+   {
+    "gross_pct": 1.635,
+    "k": 3,
+    "net_pct": -0.596,
+    "year": 2026
+   }
+  ],
   "per_depth": {
    "1": {
-    "cagr_pct": 12.42,
+    "cagr_pct": 12.25,
     "cost_pp": 3.174,
-    "cost_pp_per_year": 0.459,
+    "cost_pp_per_year": 0.458,
     "maxdd_pct": -10.12,
     "n_attributed": 84,
     "n_rebal": 84,
     "path_divergence_pp": 0.0,
-    "sharpe": 1.213,
+    "sharpe": 1.199,
     "sum_gap": 0.0,
     "unpriced_trades": 0
    },
    "2": {
-    "cagr_pct": 11.69,
+    "cagr_pct": 11.53,
     "cost_pp": 7.725,
-    "cost_pp_per_year": 1.117,
+    "cost_pp_per_year": 1.115,
     "maxdd_pct": -10.26,
     "n_attributed": 84,
     "n_rebal": 84,
     "path_divergence_pp": 0.0,
-    "sharpe": 1.149,
-    "sum_gap": 1.3877787807814457e-17,
+    "sharpe": 1.135,
+    "sum_gap": 0.0,
     "unpriced_trades": 0
    },
    "3": {
-    "cagr_pct": 10.96,
+    "cagr_pct": 10.8,
     "cost_pp": 12.276,
-    "cost_pp_per_year": 1.774,
+    "cost_pp_per_year": 1.772,
     "maxdd_pct": -10.39,
     "n_attributed": 84,
     "n_rebal": 84,
     "path_divergence_pp": 0.0,
-    "sharpe": 1.083,
+    "sharpe": 1.07,
     "sum_gap": 0.0,
     "unpriced_trades": 0
    }
@@ -48,13 +59,13 @@
   "worst_cell": {
    "cost_cny_per_1m": 22180.0,
    "cost_pp": 2.218,
-   "cost_pp_series": 2.252,
+   "cost_pp_series": 2.232,
    "k": 3,
-   "net_pct": 0.3,
-   "share_pct": 86.9,
+   "net_pct": -0.596,
+   "share_pct": 135.62,
    "year": 2026
   },
-  "years": 6.92
+  "years": 6.93
  },
  "caliber": "成本＝决策日归年的 sum|Δw|×该档边成本；毛利＝零成本序列年内首尾；净利(k)＝该档序列年内首尾；成本占毛利比在毛利≤0 的年份不印。三档不是同一条成交路径（成本影响净值与波动目标），path_divergence_pp 印出这条差异。判词只描述成本/深度相对本书自己的毛利，不是「书好/书坏」判断。",
  "controls": {
@@ -64,12 +75,12 @@
   "hook_vs_scalar_max_delta": 0.0,
   "monotone_violations": []
  },
- "evidence_cutoff": "2026-12-04",
- "generated": "2026-12-04T17:00:40+08:00",
+ "evidence_cutoff": "2026-12-07",
+ "generated": "2026-12-08T12:13:51+08:00",
  "panel": {
   "first_bar": "2020-01-03",
-  "n_bars": 1677,
-  "n_cols": 1545,
+  "n_bars": 1678,
+  "n_cols": 1548,
   "n_flip_repaired": 169
  },
  "rows": [
@@ -318,37 +329,37 @@
     "1": {
      "cost_cny_per_1m": 5514.7,
      "cost_pp": 0.551,
-     "cost_pp_series": 0.564,
-     "net_pct": 1.988,
-     "share_pct": 21.61
+     "cost_pp_series": 0.559,
+     "net_pct": 1.076,
+     "share_pct": 33.72
     },
     "2": {
      "cost_cny_per_1m": 13847.3,
      "cost_pp": 1.385,
-     "cost_pp_series": 1.411,
-     "net_pct": 1.141,
-     "share_pct": 54.25
+     "cost_pp_series": 1.399,
+     "net_pct": 0.237,
+     "share_pct": 84.67
     },
     "3": {
      "cost_cny_per_1m": 22180.0,
      "cost_pp": 2.218,
-     "cost_pp_series": 2.252,
-     "net_pct": 0.3,
-     "share_pct": 86.9
+     "cost_pp_series": 2.232,
+     "net_pct": -0.596,
+     "share_pct": 135.62
     }
    },
-   "first_k_negative": null,
-   "gross_pct": 2.552,
-   "n_bars": 223,
+   "first_k_negative": 3,
+   "gross_pct": 1.635,
+   "n_bars": 224,
    "partial": true,
    "step": {
     "2": {
      "cost_pp": 0.834,
-     "share_pp": 32.64
+     "share_pp": 50.95
     },
     "3": {
      "cost_pp": 0.833,
-     "share_pp": 32.65
+     "share_pp": 50.95
     }
    },
    "year": 2026
@@ -370,5 +381,5 @@
   "start": "2020-01-01",
   "vol_target": 0.08
  },
- "verdict": "DEPTH_EATS_HALF_A_YEAR"
+ "verdict": "DEPTH_COST_EXCEEDS_A_YEAR"
 }

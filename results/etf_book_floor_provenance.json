@@ -5,29 +5,29 @@
  "identity": [
   {
    "cell": "baseline_published",
-   "k": 0.4566302862732047,
-   "beta": 0.43799109698198774,
+   "k": 0.4566302862732046,
+   "beta": 0.4379910969819878,
    "k_x_beta": 0.2,
    "err_vs_target": 0.0
   },
   {
    "cell": "window",
-   "k": 0.7490078933279849,
-   "beta": 0.26701988294323825,
+   "k": 0.7490078933279842,
+   "beta": 0.2670198829432385,
    "k_x_beta": 0.2,
    "err_vs_target": 0.0
   },
   {
    "cell": "universe",
-   "k": 0.4316458355765037,
-   "beta": 0.46334282301804475,
+   "k": 0.4316458355765038,
+   "beta": 0.46334282301804464,
    "k_x_beta": 0.2,
    "err_vs_target": 0.0
   },
   {
    "cell": "window_x_universe",
-   "k": 0.6671776681428272,
-   "beta": 0.2997702254584227,
+   "k": 0.6671776681428268,
+   "beta": 0.29977022545842286,
    "k_x_beta": 0.2,
    "err_vs_target": 0.0
   },
@@ -44,43 +44,43 @@
  "grid": {
   "common|all": {
    "cell": "window",
-   "k": 0.7490078933279849,
-   "beta": 0.26701988294323825,
+   "k": 0.7490078933279842,
+   "beta": 0.2670198829432385,
    "bars": 771,
    "note": ""
   },
   "common|graded": {
    "cell": "window_x_universe",
-   "k": 0.6671776681428272,
-   "beta": 0.2997702254584227,
+   "k": 0.6671776681428268,
+   "beta": 0.29977022545842286,
    "bars": 771,
    "note": ""
   },
   "full|all": {
    "cell": "baseline_published",
-   "k": 0.4566302862732047,
-   "beta": 0.43799109698198774,
-   "bars": 1678,
+   "k": 0.4566302862732046,
+   "beta": 0.4379910969819878,
+   "bars": 1679,
    "note": ""
   },
   "full|graded": {
    "cell": "universe",
-   "k": 0.4316458355765037,
-   "beta": 0.46334282301804475,
-   "bars": 1678,
+   "k": 0.4316458355765038,
+   "beta": 0.46334282301804464,
+   "bars": 1679,
    "note": ""
   }
  },
  "grid_missing": [],
  "effects": {
-  "floor_full_window": 0.4316458355765037,
-  "floor_common_window": 0.6671776681428272,
-  "floor_all_universe": 0.4566302862732047,
-  "floor_graded_universe": 0.4316458355765037,
-  "floor_full_all": 0.4566302862732047,
-  "floor_full_graded": 0.4316458355765037,
-  "floor_common_all": 0.7490078933279849,
-  "floor_common_graded": 0.6671776681428272,
+  "floor_full_window": 0.4316458355765038,
+  "floor_common_window": 0.6671776681428268,
+  "floor_all_universe": 0.4566302862732046,
+  "floor_graded_universe": 0.4316458355765038,
+  "floor_full_all": 0.4566302862732046,
+  "floor_full_graded": 0.4316458355765038,
+  "floor_common_all": 0.7490078933279842,
+  "floor_common_graded": 0.6671776681428268,
   "window_effect_k": -0.235532,
   "window_effect_pp": -23.55,
   "window_effect_cny": -235531.83,
@@ -98,19 +98,19 @@
  },
  "issuing_cell": {
   "cell": "universe",
-  "beta": 0.46334282301804475,
-  "k": 0.4316458355765037,
-  "bars": 1678,
+  "beta": 0.46334282301804464,
+  "k": 0.4316458355765038,
+  "bars": 1679,
   "window": "full",
   "universe": "graded (equity,commodity,convertible)"
  },
  "published_floor": 0.431646,
- "evidence_cutoff": "2026-12-04",
- "generated": "2026-12-04T19:45:53+0800",
+ "evidence_cutoff": "2026-12-07",
+ "generated": "2026-12-07T22:05:06+0800",
  "verdict": "FLOOR_IS_A_BETA_RECIPROCAL",
  "issuing_cell_is_the_floor": true,
  "issuing_cell_delta_pp": -0.0,
- "sentence": "the floor is not a version of the rule: k*beta == 0.2000 on all 5 cells, so the floor is the target divided by the largest beta measured -- issued by `universe` (1678 bars). Of the -21.05pp between the widest floor (k=0.456630) and the narrowest (k=0.667178), -23.55pp (112%) comes from shrinking the window from the full panel to 1678 bars and only 2.50pp from grading the universe on that same short stretch (2.50pp if the universe is graded on the full panel); the two knobs interact by -5.68pp. Read as money on CNY 1,000,000 NAV: the window alone accounts for CNY -235,532 of the gap.",
+ "sentence": "the floor is not a version of the rule: k*beta == 0.2000 on all 5 cells, so the floor is the target divided by the largest beta measured -- issued by `universe` (1679 bars). Of the -21.05pp between the widest floor (k=0.456630) and the narrowest (k=0.667178), -23.55pp (112%) comes from shrinking the window from the full panel to 1679 bars and only 2.50pp from grading the universe on that same short stretch (2.50pp if the universe is graded on the full panel); the two knobs interact by -5.68pp. Read as money on CNY 1,000,000 NAV: the window alone accounts for CNY -235,532 of the gap.",
  "not_measured": [
   "the short window is one calendar stretch (2025-07..2026-10), not a sample of stretches: a rolling 306-bar beta path would say whether the window knob is a level shift or a phase effect, and this face does not compute it",
   "whether a longer window is the RIGHT window: this face only prices the knob, it does not elect one (r1446's caliber prereg)",

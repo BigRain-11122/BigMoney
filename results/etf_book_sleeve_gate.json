@@ -1,8 +1,8 @@
 {
- "ts": "2026-12-04 18:10:47",
+ "ts": "2026-12-08 01:27:57",
  "script": "scripts/etf_book_sleeve_gate.py",
  "face": "results/etf_book_sleeve_gate.json",
- "evidence_cutoff": "2026-12-04",
+ "evidence_cutoff": "2026-12-07",
  "criteria": {
   "sleeve_class": "commodity",
   "n_hold": 12,
@@ -26,11 +26,11 @@
  },
  "execution": "decide at close t -> fill at open t+1 -> hold to next decision",
  "panel": {
-  "columns": 1545,
-  "bars": 5295,
+  "columns": 1548,
+  "bars": 5296,
   "flips_repaired": 169,
   "sleeve_symbols": 42,
-  "digest": "88a32646bfc409ac"
+  "digest": "d271aab67d1e8200"
  },
  "book": {
   "n_hold": 12,
@@ -42,10 +42,10 @@
  },
  "identity": {
   "zero_gate_vs_baseline_max_abs": 0.0,
-  "bars_compared": 1677,
+  "bars_compared": 1678,
   "cross_face_delete_sleeve": {
-   "reference_delta_cagr_pp": -3.9,
-   "mine_delta_cagr_pp": -3.9,
+   "reference_delta_cagr_pp": -3.89,
+   "mine_delta_cagr_pp": -3.89,
    "gap_pp": 0.0,
    "same_cutoff": true,
    "reference_status": "ok",
@@ -56,11 +56,11 @@
  },
  "baseline": {
   "full": {
-   "cagr": 0.0963,
-   "sharpe": 0.994,
+   "cagr": 0.0946,
+   "sharpe": 0.978,
    "maxdd": -0.1132,
-   "vol": 0.1015,
-   "years": 6.92
+   "vol": 0.1016,
+   "years": 6.93
   },
   "is": {
    "cagr": 0.0417,
@@ -70,22 +70,22 @@
    "years": 3.99
   },
   "oos": {
-   "cagr": 0.1763,
-   "sharpe": 1.662,
+   "cagr": 0.1717,
+   "sharpe": 1.624,
    "maxdd": -0.1031,
-   "vol": 0.1051,
-   "years": 2.92
+   "vol": 0.1052,
+   "years": 2.93
   }
  },
  "arms": {
   "gate_trend": {
    "stats": {
     "full": {
-     "cagr": 0.0914,
-     "sharpe": 0.938,
+     "cagr": 0.0897,
+     "sharpe": 0.923,
      "maxdd": -0.1459,
-     "vol": 0.1026,
-     "years": 6.92
+     "vol": 0.1027,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0249,
@@ -95,27 +95,27 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1894,
-     "sharpe": 1.742,
+     "cagr": 0.1847,
+     "sharpe": 1.704,
      "maxdd": -0.1031,
-     "vol": 0.107,
-     "years": 2.92
+     "vol": 0.1071,
+     "years": 2.93
     }
    },
    "off_decisions": 21,
    "off_share": 0.25,
    "delta_cagr_pp": -0.49,
-   "delta_sharpe": -0.056,
+   "delta_sharpe": -0.055,
    "delta_maxdd_pp": -3.27
   },
   "placebo_trend": {
    "stats": {
     "full": {
-     "cagr": 0.0898,
-     "sharpe": 0.933,
+     "cagr": 0.0881,
+     "sharpe": 0.917,
      "maxdd": -0.139,
      "vol": 0.1014,
-     "years": 6.92
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0287,
@@ -125,11 +125,11 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1791,
-     "sharpe": 1.703,
+     "cagr": 0.1745,
+     "sharpe": 1.664,
      "maxdd": -0.106,
-     "vol": 0.104,
-     "years": 2.92
+     "vol": 0.1041,
+     "years": 2.93
     }
    },
    "off_decisions": 21,
@@ -141,11 +141,11 @@
   "gate_vol": {
    "stats": {
     "full": {
-     "cagr": 0.0958,
-     "sharpe": 0.994,
+     "cagr": 0.0941,
+     "sharpe": 0.978,
      "maxdd": -0.1053,
      "vol": 0.101,
-     "years": 6.92
+     "years": 6.93
     },
     "is": {
      "cagr": 0.045,
@@ -155,11 +155,11 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1699,
-     "sharpe": 1.626,
+     "cagr": 0.1654,
+     "sharpe": 1.587,
      "maxdd": -0.1053,
-     "vol": 0.1039,
-     "years": 2.92
+     "vol": 0.104,
+     "years": 2.93
     }
    },
    "off_decisions": 25,
@@ -171,11 +171,11 @@
   "placebo_vol": {
    "stats": {
     "full": {
-     "cagr": 0.0755,
-     "sharpe": 0.793,
+     "cagr": 0.0738,
+     "sharpe": 0.778,
      "maxdd": -0.1688,
-     "vol": 0.102,
-     "years": 6.92
+     "vol": 0.1021,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0224,
@@ -185,27 +185,27 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1531,
-     "sharpe": 1.462,
+     "cagr": 0.1486,
+     "sharpe": 1.424,
      "maxdd": -0.1031,
-     "vol": 0.1053,
-     "years": 2.92
+     "vol": 0.1054,
+     "years": 2.93
     }
    },
    "off_decisions": 25,
    "off_share": 0.2976,
    "delta_cagr_pp": -2.08,
-   "delta_sharpe": -0.201,
+   "delta_sharpe": -0.2,
    "delta_maxdd_pp": -5.56
   },
   "gate_drawdown": {
    "stats": {
     "full": {
-     "cagr": 0.0937,
-     "sharpe": 0.964,
+     "cagr": 0.092,
+     "sharpe": 0.948,
      "maxdd": -0.1276,
-     "vol": 0.1021,
-     "years": 6.92
+     "vol": 0.1022,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0374,
@@ -215,11 +215,11 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1762,
-     "sharpe": 1.647,
+     "cagr": 0.1716,
+     "sharpe": 1.609,
      "maxdd": -0.106,
-     "vol": 0.1061,
-     "years": 2.92
+     "vol": 0.1062,
+     "years": 2.93
     }
    },
    "off_decisions": 14,
@@ -231,11 +231,11 @@
   "placebo_drawdown": {
    "stats": {
     "full": {
-     "cagr": 0.0913,
-     "sharpe": 0.947,
+     "cagr": 0.0896,
+     "sharpe": 0.931,
      "maxdd": -0.1265,
-     "vol": 0.1014,
-     "years": 6.92
+     "vol": 0.1015,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0328,
@@ -245,11 +245,11 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1764,
-     "sharpe": 1.667,
+     "cagr": 0.1719,
+     "sharpe": 1.629,
      "maxdd": -0.1031,
-     "vol": 0.1048,
-     "years": 2.92
+     "vol": 0.1049,
+     "years": 2.93
     }
    },
    "off_decisions": 14,
@@ -261,11 +261,11 @@
   "delete_sleeve": {
    "stats": {
     "full": {
-     "cagr": 0.0573,
-     "sharpe": 0.629,
+     "cagr": 0.0557,
+     "sharpe": 0.613,
      "maxdd": -0.2221,
-     "vol": 0.1002,
-     "years": 6.92
+     "vol": 0.1003,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0106,
@@ -275,16 +275,16 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1245,
-     "sharpe": 1.255,
+     "cagr": 0.1202,
+     "sharpe": 1.216,
      "maxdd": -0.1078,
-     "vol": 0.1015,
-     "years": 2.92
+     "vol": 0.1016,
+     "years": 2.93
     }
    },
    "off_decisions": 84,
    "off_share": 1.0,
-   "delta_cagr_pp": -3.9,
+   "delta_cagr_pp": -3.89,
    "delta_sharpe": -0.365,
    "delta_maxdd_pp": -10.89
   }
@@ -299,11 +299,11 @@
    "placebo_turnover": 0.968,
    "stats": {
     "full": {
-     "cagr": 0.0914,
-     "sharpe": 0.938,
+     "cagr": 0.0897,
+     "sharpe": 0.923,
      "maxdd": -0.1459,
-     "vol": 0.1026,
-     "years": 6.92
+     "vol": 0.1027,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0249,
@@ -313,20 +313,20 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1894,
-     "sharpe": 1.742,
+     "cagr": 0.1847,
+     "sharpe": 1.704,
      "maxdd": -0.1031,
-     "vol": 0.107,
-     "years": 2.92
+     "vol": 0.1071,
+     "years": 2.93
     }
    },
    "placebo_stats": {
     "full": {
-     "cagr": 0.0898,
-     "sharpe": 0.933,
+     "cagr": 0.0881,
+     "sharpe": 0.917,
      "maxdd": -0.139,
      "vol": 0.1014,
-     "years": 6.92
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0287,
@@ -336,23 +336,23 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1791,
-     "sharpe": 1.703,
+     "cagr": 0.1745,
+     "sharpe": 1.664,
      "maxdd": -0.106,
-     "vol": 0.104,
-     "years": 2.92
+     "vol": 0.1041,
+     "years": 2.93
     }
    },
    "judgement": {
     "verdict": "NO_GATE",
     "reasons": [
      "drawdown gain -3.27 pp vs baseline (needs >= 1.0)",
-     "CAGR kept 0.949 of baseline (needs >= 0.95)",
+     "CAGR kept 0.948 of baseline (needs >= 0.95)",
      "beats placebo by -0.69 pp drawdown / 0.16 pp CAGR (needs +0.5 or +0.5)"
     ],
     "numbers": {
      "dd_gain_pp": -3.27,
-     "cagr_keep": 0.9491,
+     "cagr_keep": 0.9482,
      "placebo_dd_edge_pp": -0.69,
      "placebo_cagr_edge_pp": 0.16
     }
@@ -367,11 +367,11 @@
    "placebo_turnover": 0.974,
    "stats": {
     "full": {
-     "cagr": 0.0958,
-     "sharpe": 0.994,
+     "cagr": 0.0941,
+     "sharpe": 0.978,
      "maxdd": -0.1053,
      "vol": 0.101,
-     "years": 6.92
+     "years": 6.93
     },
     "is": {
      "cagr": 0.045,
@@ -381,20 +381,20 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1699,
-     "sharpe": 1.626,
+     "cagr": 0.1654,
+     "sharpe": 1.587,
      "maxdd": -0.1053,
-     "vol": 0.1039,
-     "years": 2.92
+     "vol": 0.104,
+     "years": 2.93
     }
    },
    "placebo_stats": {
     "full": {
-     "cagr": 0.0755,
-     "sharpe": 0.793,
+     "cagr": 0.0738,
+     "sharpe": 0.778,
      "maxdd": -0.1688,
-     "vol": 0.102,
-     "years": 6.92
+     "vol": 0.1021,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0224,
@@ -404,11 +404,11 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1531,
-     "sharpe": 1.462,
+     "cagr": 0.1486,
+     "sharpe": 1.424,
      "maxdd": -0.1031,
-     "vol": 0.1053,
-     "years": 2.92
+     "vol": 0.1054,
+     "years": 2.93
     }
    },
    "judgement": {
@@ -420,7 +420,7 @@
     ],
     "numbers": {
      "dd_gain_pp": 0.79,
-     "cagr_keep": 0.9948,
+     "cagr_keep": 0.9947,
      "placebo_dd_edge_pp": 6.35,
      "placebo_cagr_edge_pp": 2.03
     }
@@ -435,11 +435,11 @@
    "placebo_turnover": 0.946,
    "stats": {
     "full": {
-     "cagr": 0.0937,
-     "sharpe": 0.964,
+     "cagr": 0.092,
+     "sharpe": 0.948,
      "maxdd": -0.1276,
-     "vol": 0.1021,
-     "years": 6.92
+     "vol": 0.1022,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0374,
@@ -449,20 +449,20 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1762,
-     "sharpe": 1.647,
+     "cagr": 0.1716,
+     "sharpe": 1.609,
      "maxdd": -0.106,
-     "vol": 0.1061,
-     "years": 2.92
+     "vol": 0.1062,
+     "years": 2.93
     }
    },
    "placebo_stats": {
     "full": {
-     "cagr": 0.0913,
-     "sharpe": 0.947,
+     "cagr": 0.0896,
+     "sharpe": 0.931,
      "maxdd": -0.1265,
-     "vol": 0.1014,
-     "years": 6.92
+     "vol": 0.1015,
+     "years": 6.93
     },
     "is": {
      "cagr": 0.0328,
@@ -472,11 +472,11 @@
      "years": 3.99
     },
     "oos": {
-     "cagr": 0.1764,
-     "sharpe": 1.667,
+     "cagr": 0.1719,
+     "sharpe": 1.629,
      "maxdd": -0.1031,
-     "vol": 0.1048,
-     "years": 2.92
+     "vol": 0.1049,
+     "years": 2.93
     }
    },
    "judgement": {
@@ -488,7 +488,7 @@
     ],
     "numbers": {
      "dd_gain_pp": -1.44,
-     "cagr_keep": 0.973,
+     "cagr_keep": 0.9725,
      "placebo_dd_edge_pp": -0.11,
      "placebo_cagr_edge_pp": 0.24
     }

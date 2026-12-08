@@ -1,16 +1,16 @@
 {
  "artifact": "etf_top200_overnight_cell",
  "machine": "bm-c",
- "generated": "2026-12-04T20:43:55",
- "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-08T12:06:33",
+ "evidence_cutoff": "2026-12-07",
  "prereg": {
   "path": "research/PREREG-20261204-ETF-TOP200-OVERNIGHT.md",
   "sha256": "083e5a98414f0dee3df5b221bfad198229ce0c0f9f1fd84e33c448500226bd64",
   "mtime": "2026-12-04T10:37:44"
  },
  "universe": {
-  "symbols": 1699,
-  "sessions": 1678,
+  "symbols": 1700,
+  "sessions": 1679,
   "k": 200,
   "adv_win": 60
  },
@@ -19,7 +19,7 @@
   "mean_bp": -8.2503,
   "t": -2.647,
   "n": 329,
-  "p_one_sided": 0.015,
+  "p_one_sided": 0.017,
   "perm_n": 1000,
   "neg_years": 7,
   "years": 7,
@@ -36,8 +36,8 @@
  },
  "rival_reads": {
   "static_adv_top50": {
-   "mean_bp": -1.5744,
-   "t": -0.562,
+   "mean_bp": -1.6802,
+   "t": -0.593,
    "n": 329,
    "note": "ranked by the whole-window mean turnover (contains the future); printed to show what the causal ruler changes, never to decide"
   },
@@ -61,7 +61,7 @@
  "null": {
   "kind": "circular rotation of the all-weekday series, read at the same Thursday positions",
   "n": 1000,
-  "all_weekday_sessions": 1618,
+  "all_weekday_sessions": 1619,
   "why_not_shuffle_the_thursday_series": "every shuffle of that series keeps its mean, so it can never say zero"
  },
  "claim": "confirmatory, not discovery: one cell of a 10-comparison family already seen in r2454; the tier number there was look-ahead and this cell is the first actable reading",

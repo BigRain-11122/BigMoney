@@ -1,6 +1,6 @@
 {
- "evidence_cutoff": "2026-12-04",
- "universe": 1654,
+ "evidence_cutoff": "2026-12-07",
+ "universe": 1657,
  "question": "E205 priced a per-factor IC sign; E208 priced all 64 vectors on one window. The operator's actual procedure is neither: pick one vector from history and run it. Does trailing-Sharpe re-selection of the 64 vectors earn anything point-in-time, on the declared cells, against the equal-weight control?",
  "declared": {
   "cells": [
@@ -138,17 +138,17 @@
    "rebal": 20,
    "n_hold": 12,
    "control": {
-    "cagr": 0.0144,
-    "sharpe": 0.173,
+    "cagr": 0.0136,
+    "sharpe": 0.168,
     "maxdd": -0.4013,
-    "bars": 1677,
+    "bars": 1678,
     "traded": true
    },
    "prod": {
-    "cagr": 0.0609,
+    "cagr": 0.0608,
     "sharpe": 0.646,
     "maxdd": -0.1207,
-    "bars": 1678,
+    "bars": 1679,
     "traded": true,
     "signs": {
      "mom_12_1": 1.0,
@@ -164,22 +164,22 @@
     "cagr": 0.0842,
     "sharpe": 0.384,
     "maxdd": -0.225,
-    "bars": 1678,
+    "bars": 1679,
     "traded": true
    },
    "variants": {
     "S60_L250": {
      "reselect": 60,
      "lookback": 250,
-     "cagr": -0.0503,
-     "sharpe": -0.314,
+     "cagr": -0.0487,
+     "sharpe": -0.302,
      "maxdd": -0.4022,
-     "bars": 1429,
+     "bars": 1430,
      "beat_control": false,
      "positive": false,
      "n_events": 24,
      "picks_distinct": 13,
-     "mean_lift_per_bar": -5.041e-05,
+     "mean_lift_per_bar": -3.535e-05,
      "lift_positive_frac": 0.5833,
      "events": [
       {
@@ -387,7 +387,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00044514,
-       "fwd_mean_all": -0.00138147
+       "fwd_mean_all": -0.00138154
       },
       {
        "date": "2026-09-22",
@@ -395,24 +395,24 @@
        "trailing_sharpe": 1.6598,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00185538,
-       "fwd_mean_all": -0.00302801
+       "fwd_mean": -0.00162374,
+       "fwd_mean_all": -0.00315775
       }
      ]
     },
     "S60_L500": {
      "reselect": 60,
      "lookback": 500,
-     "cagr": -0.0736,
-     "sharpe": -0.445,
+     "cagr": -0.0716,
+     "sharpe": -0.431,
      "maxdd": -0.3513,
-     "bars": 1179,
+     "bars": 1180,
      "beat_control": false,
      "positive": false,
      "n_events": 20,
      "picks_distinct": 9,
-     "mean_lift_per_bar": -0.00022194,
-     "lift_positive_frac": 0.45,
+     "mean_lift_per_bar": -0.00019739,
+     "lift_positive_frac": 0.5,
      "events": [
       {
        "date": "2022-01-24",
@@ -583,7 +583,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00143878,
-       "fwd_mean_all": -0.00150816
+       "fwd_mean_all": -0.00150873
       },
       {
        "date": "2026-10-14",
@@ -591,23 +591,23 @@
        "trailing_sharpe": 1.6071,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0023713,
-       "fwd_mean_all": -0.00209531
+       "fwd_mean": -0.00206704,
+       "fwd_mean_all": -0.00228145
       }
      ]
     },
     "S120_L250": {
      "reselect": 120,
      "lookback": 250,
-     "cagr": -0.0059,
-     "sharpe": 0.029,
+     "cagr": -0.0069,
+     "sharpe": 0.022,
      "maxdd": -0.238,
-     "bars": 1429,
+     "bars": 1430,
      "beat_control": false,
      "positive": false,
      "n_events": 12,
      "picks_distinct": 8,
-     "mean_lift_per_bar": 0.00013846,
+     "mean_lift_per_bar": 0.00014041,
      "lift_positive_frac": 0.6667,
      "events": [
       {
@@ -715,23 +715,23 @@
        "trailing_sharpe": 2.7017,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0009617,
-       "fwd_mean_all": -0.00211327
+       "fwd_mean": -0.001005,
+       "fwd_mean_all": -0.00218002
       }
      ]
     },
     "S120_L500": {
      "reselect": 120,
      "lookback": 500,
-     "cagr": -0.0387,
-     "sharpe": -0.134,
+     "cagr": -0.0447,
+     "sharpe": -0.169,
      "maxdd": -0.371,
-     "bars": 1179,
+     "bars": 1180,
      "beat_control": false,
      "positive": false,
      "n_events": 10,
      "picks_distinct": 8,
-     "mean_lift_per_bar": -3.978e-05,
+     "mean_lift_per_bar": -6.154e-05,
      "lift_positive_frac": 0.6,
      "events": [
       {
@@ -821,23 +821,23 @@
        "trailing_sharpe": 1.4364,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00128124,
-       "fwd_mean_all": -0.00173583
+       "fwd_mean": -0.00157615,
+       "fwd_mean_all": -0.00181314
       }
      ]
     },
     "S250_L250": {
      "reselect": 250,
      "lookback": 250,
-     "cagr": -0.0433,
-     "sharpe": -0.24,
+     "cagr": -0.0427,
+     "sharpe": -0.236,
      "maxdd": -0.5301,
-     "bars": 1429,
+     "bars": 1430,
      "beat_control": false,
      "positive": false,
      "n_events": 6,
      "picks_distinct": 6,
-     "mean_lift_per_bar": 1.696e-05,
+     "mean_lift_per_bar": 2.78e-05,
      "lift_positive_frac": 0.5,
      "events": [
       {
@@ -891,8 +891,8 @@
        "trailing_sharpe": 2.4752,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00024436,
-       "fwd_mean_all": -0.00112113
+       "fwd_mean": -0.00022551,
+       "fwd_mean_all": -0.00116732
       }
      ]
     },
@@ -902,12 +902,12 @@
      "cagr": -0.0361,
      "sharpe": -0.154,
      "maxdd": -0.4823,
-     "bars": 1179,
+     "bars": 1180,
      "beat_control": false,
      "positive": false,
      "n_events": 5,
      "picks_distinct": 4,
-     "mean_lift_per_bar": 2.561e-05,
+     "mean_lift_per_bar": 3.449e-05,
      "lift_positive_frac": 0.4,
      "events": [
       {
@@ -952,8 +952,8 @@
        "trailing_sharpe": 1.7758,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": 0.00015883,
-       "fwd_mean_all": -0.00112113
+       "fwd_mean": 0.00015705,
+       "fwd_mean_all": -0.00116732
       }
      ]
     }
@@ -963,17 +963,17 @@
    "rebal": 20,
    "n_hold": 5,
    "control": {
-    "cagr": 0.0144,
-    "sharpe": 0.173,
+    "cagr": 0.0136,
+    "sharpe": 0.168,
     "maxdd": -0.4013,
-    "bars": 1677,
+    "bars": 1678,
     "traded": true
    },
    "prod": {
-    "cagr": 0.0745,
+    "cagr": 0.0744,
     "sharpe": 0.78,
     "maxdd": -0.1538,
-    "bars": 1678,
+    "bars": 1679,
     "traded": true,
     "signs": {
      "mom_12_1": 1.0,
@@ -989,22 +989,22 @@
     "cagr": 0.1222,
     "sharpe": 0.341,
     "maxdd": -0.2977,
-    "bars": 1678,
+    "bars": 1679,
     "traded": true
    },
    "variants": {
     "S60_L250": {
      "reselect": 60,
      "lookback": 250,
-     "cagr": -0.0526,
-     "sharpe": -0.155,
+     "cagr": -0.0576,
+     "sharpe": -0.18,
      "maxdd": -0.5348,
-     "bars": 1429,
+     "bars": 1430,
      "beat_control": false,
      "positive": false,
      "n_events": 24,
      "picks_distinct": 14,
-     "mean_lift_per_bar": -4.207e-05,
+     "mean_lift_per_bar": -6.026e-05,
      "lift_positive_frac": 0.5417,
      "events": [
       {
@@ -1212,7 +1212,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": -0.00416397,
-       "fwd_mean_all": -0.00106214
+       "fwd_mean_all": -0.00106314
       },
       {
        "date": "2026-09-22",
@@ -1220,23 +1220,23 @@
        "trailing_sharpe": 1.3168,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00351758,
-       "fwd_mean_all": -0.00306297
+       "fwd_mean": -0.00408548,
+       "fwd_mean_all": -0.00319349
       }
      ]
     },
     "S60_L500": {
      "reselect": 60,
      "lookback": 500,
-     "cagr": -0.0574,
-     "sharpe": -0.363,
+     "cagr": -0.0562,
+     "sharpe": -0.354,
      "maxdd": -0.2727,
-     "bars": 1179,
+     "bars": 1180,
      "beat_control": false,
      "positive": false,
      "n_events": 20,
      "picks_distinct": 8,
-     "mean_lift_per_bar": -0.00014697,
+     "mean_lift_per_bar": -0.00012927,
      "lift_positive_frac": 0.45,
      "events": [
       {
@@ -1408,7 +1408,7 @@
        "rank": 1,
        "n_valid": 64,
        "fwd_mean": 0.00041432,
-       "fwd_mean_all": -0.00125501
+       "fwd_mean_all": -0.0012554
       },
       {
        "date": "2026-10-14",
@@ -1416,23 +1416,23 @@
        "trailing_sharpe": 1.6749,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00091109,
-       "fwd_mean_all": -0.0021491
+       "fwd_mean": -0.00074589,
+       "fwd_mean_all": -0.00233747
       }
      ]
     },
     "S120_L250": {
      "reselect": 120,
      "lookback": 250,
-     "cagr": -0.0546,
-     "sharpe": -0.137,
+     "cagr": -0.0597,
+     "sharpe": -0.161,
      "maxdd": -0.6092,
-     "bars": 1429,
+     "bars": 1430,
      "beat_control": false,
      "positive": false,
      "n_events": 12,
      "picks_distinct": 9,
-     "mean_lift_per_bar": -6.318e-05,
+     "mean_lift_per_bar": -7.755e-05,
      "lift_positive_frac": 0.6667,
      "events": [
       {
@@ -1540,23 +1540,23 @@
        "trailing_sharpe": 2.4249,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.0055669,
-       "fwd_mean_all": -0.0019514
+       "fwd_mean": -0.00580883,
+       "fwd_mean_all": -0.00202082
       }
      ]
     },
     "S120_L500": {
      "reselect": 120,
      "lookback": 500,
-     "cagr": -0.0547,
-     "sharpe": -0.215,
+     "cagr": -0.0536,
+     "sharpe": -0.208,
      "maxdd": -0.3228,
-     "bars": 1179,
+     "bars": 1180,
      "beat_control": false,
      "positive": false,
      "n_events": 10,
      "picks_distinct": 6,
-     "mean_lift_per_bar": -0.00010034,
+     "mean_lift_per_bar": -8.666e-05,
      "lift_positive_frac": 0.5,
      "events": [
       {
@@ -1646,23 +1646,23 @@
        "trailing_sharpe": 1.7575,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -9.961e-05,
-       "fwd_mean_all": -0.0016017
+       "fwd_mean": -4.273e-05,
+       "fwd_mean_all": -0.00168167
       }
      ]
     },
     "S250_L250": {
      "reselect": 250,
      "lookback": 250,
-     "cagr": -0.0411,
-     "sharpe": -0.125,
+     "cagr": -0.0402,
+     "sharpe": -0.12,
      "maxdd": -0.3923,
-     "bars": 1429,
+     "bars": 1430,
      "beat_control": false,
      "positive": false,
      "n_events": 6,
      "picks_distinct": 5,
-     "mean_lift_per_bar": 2.116e-05,
+     "mean_lift_per_bar": 3.468e-05,
      "lift_positive_frac": 0.5,
      "events": [
       {
@@ -1716,23 +1716,23 @@
        "trailing_sharpe": 2.4802,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00037818,
-       "fwd_mean_all": -0.00091131
+       "fwd_mean": -0.00034516,
+       "fwd_mean_all": -0.0009594
       }
      ]
     },
     "S250_L500": {
      "reselect": 250,
      "lookback": 500,
-     "cagr": -0.0329,
-     "sharpe": -0.101,
+     "cagr": -0.0317,
+     "sharpe": -0.094,
      "maxdd": -0.3694,
-     "bars": 1179,
+     "bars": 1180,
      "beat_control": false,
      "positive": false,
      "n_events": 5,
      "picks_distinct": 5,
-     "mean_lift_per_bar": -8.44e-06,
+     "mean_lift_per_bar": 7.78e-06,
      "lift_positive_frac": 0.6,
      "events": [
       {
@@ -1777,8 +1777,8 @@
        "trailing_sharpe": 1.9222,
        "rank": 1,
        "n_valid": 64,
-       "fwd_mean": -0.00037818,
-       "fwd_mean_all": -0.00091131
+       "fwd_mean": -0.00034516,
+       "fwd_mean_all": -0.0009594
       }
      ]
     }
@@ -1790,145 +1790,145 @@
    {
     "cell": "R20_N12",
     "variant": "S60_L250",
-    "cagr": -0.0503,
-    "sharpe": -0.314,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0609,
+    "cagr": -0.0487,
+    "sharpe": -0.302,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": -5.041e-05
+    "mean_lift_per_bar": -3.535e-05
    },
    {
     "cell": "R20_N12",
     "variant": "S60_L500",
-    "cagr": -0.0736,
-    "sharpe": -0.445,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0609,
+    "cagr": -0.0716,
+    "sharpe": -0.431,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00022194
+    "mean_lift_per_bar": -0.00019739
    },
    {
     "cell": "R20_N12",
     "variant": "S120_L250",
-    "cagr": -0.0059,
-    "sharpe": 0.029,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0609,
+    "cagr": -0.0069,
+    "sharpe": 0.022,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": 0.00013846
+    "mean_lift_per_bar": 0.00014041
    },
    {
     "cell": "R20_N12",
     "variant": "S120_L500",
-    "cagr": -0.0387,
-    "sharpe": -0.134,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0609,
+    "cagr": -0.0447,
+    "sharpe": -0.169,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": -3.978e-05
+    "mean_lift_per_bar": -6.154e-05
    },
    {
     "cell": "R20_N12",
     "variant": "S250_L250",
-    "cagr": -0.0433,
-    "sharpe": -0.24,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0609,
+    "cagr": -0.0427,
+    "sharpe": -0.236,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": 1.696e-05
+    "mean_lift_per_bar": 2.78e-05
    },
    {
     "cell": "R20_N12",
     "variant": "S250_L500",
     "cagr": -0.0361,
     "sharpe": -0.154,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0609,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0608,
     "beat_control": false,
-    "mean_lift_per_bar": 2.561e-05
+    "mean_lift_per_bar": 3.449e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S60_L250",
-    "cagr": -0.0526,
-    "sharpe": -0.155,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0745,
+    "cagr": -0.0576,
+    "sharpe": -0.18,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0744,
     "beat_control": false,
-    "mean_lift_per_bar": -4.207e-05
+    "mean_lift_per_bar": -6.026e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S60_L500",
-    "cagr": -0.0574,
-    "sharpe": -0.363,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0745,
+    "cagr": -0.0562,
+    "sharpe": -0.354,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0744,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00014697
+    "mean_lift_per_bar": -0.00012927
    },
    {
     "cell": "R20_N5",
     "variant": "S120_L250",
-    "cagr": -0.0546,
-    "sharpe": -0.137,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0745,
+    "cagr": -0.0597,
+    "sharpe": -0.161,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0744,
     "beat_control": false,
-    "mean_lift_per_bar": -6.318e-05
+    "mean_lift_per_bar": -7.755e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S120_L500",
-    "cagr": -0.0547,
-    "sharpe": -0.215,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0745,
+    "cagr": -0.0536,
+    "sharpe": -0.208,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0744,
     "beat_control": false,
-    "mean_lift_per_bar": -0.00010034
+    "mean_lift_per_bar": -8.666e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S250_L250",
-    "cagr": -0.0411,
-    "sharpe": -0.125,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0745,
+    "cagr": -0.0402,
+    "sharpe": -0.12,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0744,
     "beat_control": false,
-    "mean_lift_per_bar": 2.116e-05
+    "mean_lift_per_bar": 3.468e-05
    },
    {
     "cell": "R20_N5",
     "variant": "S250_L500",
-    "cagr": -0.0329,
-    "sharpe": -0.101,
-    "control_cagr": 0.0144,
-    "prod_cagr": 0.0745,
+    "cagr": -0.0317,
+    "sharpe": -0.094,
+    "control_cagr": 0.0136,
+    "prod_cagr": 0.0744,
     "beat_control": false,
-    "mean_lift_per_bar": -8.44e-06
+    "mean_lift_per_bar": 7.78e-06
    }
   ],
   "verdict": "pit_combo_no_value",
   "n": 12,
   "n_beat": 0,
   "n_positive": 0,
-  "median_cagr": -0.0468,
-  "median_d_cagr_vs_control": -0.0612,
+  "median_cagr": -0.0467,
+  "median_d_cagr_vs_control": -0.0603,
   "prod_cagr_by_cell": {
-   "R20_N12": 0.0609,
-   "R20_N5": 0.0745
+   "R20_N12": 0.0608,
+   "R20_N5": 0.0744
   },
   "best_cagr_by_cell": {
    "R20_N12": 0.0842,
    "R20_N5": 0.1222
   },
   "control_cagr_by_cell": {
-   "R20_N12": 0.0144,
-   "R20_N5": 0.0144
+   "R20_N12": 0.0136,
+   "R20_N5": 0.0136
   },
-  "oracle_minus_pit_median_pp": 0.1145,
+  "oracle_minus_pit_median_pp": 0.1143,
   "n_trials_declared": 64,
-  "elapsed_s": 117.3
+  "elapsed_s": 138.4
  },
  "caveats": [
   "Both oracle arms (PROD, BEST) are in-sample by construction: their signs were read off this panel (E205/E208). Only the PIT arms are candidates for a live claim.",

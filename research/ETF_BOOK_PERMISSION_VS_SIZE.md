@@ -5,7 +5,7 @@
 ## 一句话
 
 - 在 2026-12-07 这一档，同一张 ¥1,000,000 的单上挂着 3 个词，别把它们读成一件事：整手面在 2026-12-07 读 **TRADABLE_AT_1000000**（5 名各至少 1 手、残差 0.1644% NAV）——它数的是 100 份一手，不是许可；许可词见下一条，两本不同的书各说各的。
-- 许可词有两个，各属一本不同的书：这张票实际记的构造 **ticket_construction_plain_plus_overlay** 读 **ADMIT**（五项全过：Y1_positive_years_share、Y2_median_positive、Y3_worst_year、Y4_top2_share、C1_capacity）；被判的那本书 **nobond_vt08_adopted** 读 **UNADJUDICABLE_PHASE**，没过的是 Y4_top2_share（两年集中度 70.66% vs 线 70.00%）——两个词不是同一个测量的两种读法，票的词说「这张票能记」，书的词说「这本书的年份形状过不过线」。
+- 许可词有两个，各属一本不同的书：这张票实际记的构造 **ticket_construction_plain_plus_overlay** 读 **ADMIT**（五项全过：Y1_positive_years_share、Y2_median_positive、Y3_worst_year、Y4_top2_share、C1_capacity）；被判的那本书 **nobond_vt08_adopted** 读 **UNADJUDICABLE_PHASE**，没过的是 Y4_top2_share（两年集中度 71.45% vs 线 70.00%）——两个词不是同一个测量的两种读法，票的词说「这张票能记」，书的词说「这本书的年份形状过不过线」。
 - 本条要回答的是「改尺寸能不能换来许可」：从 250,000 到 4,000,000，两年份额恒为 71.45%（线 70.00%），到线的距离恒为 -3.93pp——换成本金只是同一段距离值不同的钱（-14,114 → -225,816），所以**缩放这张单不会让判词翻面**。
 - 要翻面，改的是**年形状**不是本金：2025 那一年少 3.93pp，换成当时 100 万本金上就是 -56,454 元，top-2 才回到线下——这与「等几年再说」是两件事，也与「买小一点」是两件事。
 - 哪张回执说话：**etf_book_wrapper_year_gate**（cutoff 2026-12-07），因为它读的是这张单所在的那一档；etf_book_partial_year_caliber 也留着，但它回答的是另一个问题（换口径会不会换词）——在三种口径下这本书都读 ADMIT，所以它没有资格把词改回 ADMIT。

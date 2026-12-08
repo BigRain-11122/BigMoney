@@ -1,6 +1,6 @@
 # Does a census headline agree with the arms inside it?
 
-generated 2026-12-07T10:32:47+08:00 · cutoff 2026-11-26 · **HEADLINE_OVERSTATES_MERIT**
+generated 2026-12-08T11:43:08+08:00 · cutoff 2026-11-26 · **HEADLINE_OVERSTATES_MERIT**
 
 3 census faces read · 59 skipped (non-census or unreadable) · **1 flagged**
 
@@ -29,4 +29,4 @@ and an arm at +9% that cleared all five checks produce the same headline word.
 * it does not reload panels; every number is read off published faces
 * it does not decide whether a census space is worth another burn -- it only says whether its headline is supported by its own arms
 
-inputs digest `96f86f1bffe2f1e9…`
+inputs digest `9608f1894d8c73d6…`

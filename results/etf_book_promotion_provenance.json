@@ -1,8 +1,8 @@
 {
  "elapsed_sec": 0.0,
- "evidence_cutoff": "2026-12-02",
+ "evidence_cutoff": "2026-12-07",
  "face": "etf_book_promotion_provenance",
- "generated": "2026-12-03T02:02:51+08:00",
+ "generated": "2026-12-07T23:36:09+08:00",
  "honest": [
   "SAME_MECHANISM is read off the name the publishing face chose, not off a rerun: two rows sharing an arm prefix are reported as one mechanism at several settings, and neither setting is re-measured here.",
   "SAME_NUMBERS_TWICE is a claim about the two published numbers only: two rows that agree on CAGR and top-2 share may still differ in cost, window or capacity, and this face does not read those.",
@@ -14,12 +14,11 @@
  "mechanism_groups": [
   {
    "arms": [
-    "nobond_vt08_adopted",
-    "nobond_vt08_floor_0.00"
+    "nobond_vt08_adopted"
    ],
-   "n_rows": 2,
+   "n_rows": 1,
    "numbers": [
-    "11.4800/0.707100"
+    "11.3200/0.714500"
    ],
    "settings": [
     "(no sleeve)"
@@ -61,7 +60,19 @@
    ],
    "n_rows": 1,
    "numbers": [
-    "15.8300/0.700500"
+    "15.8300/0.700100"
+   ],
+   "settings": [
+    "(no sleeve)"
+   ]
+  },
+  {
+   "arms": [
+    "nobond_vt08_floor_0.00"
+   ],
+   "n_rows": 1,
+   "numbers": [
+    "11.4800/0.706600"
    ],
    "settings": [
     "(no sleeve)"
@@ -76,10 +87,10 @@
   "nobond_vt08_floor_0.00",
   "nobond_vt08_floor_1.00"
  ],
- "n_distinct_numbers": 6,
- "n_distinct_things": 11,
+ "n_distinct_numbers": 7,
+ "n_distinct_things": 12,
  "n_faces": 5,
- "n_mechanisms": 4,
+ "n_mechanisms": 5,
  "n_named": 8,
  "n_promoted_rows": 13,
  "n_rows_without_name": 5,
@@ -87,27 +98,21 @@
  "question": "if the concentration check stopped vetoing, how many of the seven readings it would promote are distinct things -- and how many of those are the same mechanism under a published name?",
  "rows": [
   {
-   "also_published_by": [
-    "results/etf_book_scale_floor.json",
-    "results/etf_book_year_gate/YEAR-GATE.json"
-   ],
+   "also_published_by": [],
    "at": "/books/0",
    "book": "nobond_vt08_adopted",
-   "cagr_pct": 11.48,
+   "cagr_pct": 11.32,
    "face": "results/etf_book_year_gate/YEAR-GATE.json",
-   "fingerprint": "11.4800/0.707100",
+   "fingerprint": "11.3200/0.714500",
    "from": "CONDITIONAL",
    "mechanism": "nobond_vt08_adopted",
    "mechanism_rows": 1,
    "settings": null,
-   "shared_name_span": [
-    "nobond",
-    "vt08"
-   ],
+   "shared_name_span": null,
    "sleeve": null,
    "to": "ADMIT",
-   "top2_share": 0.7071,
-   "verdict": "SAME_NUMBERS_TWICE"
+   "top2_share": 0.7145,
+   "verdict": "SINGLE"
   },
   {
    "also_published_by": [],
@@ -201,7 +206,7 @@
    "book": "nobond_vt08_floor_1.00",
    "cagr_pct": 15.83,
    "face": "results/etf_book_scale_floor.json",
-   "fingerprint": "15.8300/0.700500",
+   "fingerprint": "15.8300/0.700100",
    "from": "CONDITIONAL",
    "mechanism": "nobond_vt08_floor_1.00",
    "mechanism_rows": 1,
@@ -209,31 +214,25 @@
    "shared_name_span": null,
    "sleeve": null,
    "to": "ADMIT",
-   "top2_share": 0.7005,
+   "top2_share": 0.7001,
    "verdict": "SWEEP_MEMBER"
   },
   {
-   "also_published_by": [
-    "results/etf_book_scale_floor.json",
-    "results/etf_book_year_gate/YEAR-GATE.json"
-   ],
+   "also_published_by": [],
    "at": "/arms/0",
    "book": "nobond_vt08_floor_0.00",
    "cagr_pct": 11.48,
    "face": "results/etf_book_scale_floor.json",
-   "fingerprint": "11.4800/0.707100",
+   "fingerprint": "11.4800/0.706600",
    "from": "CONDITIONAL",
    "mechanism": "nobond_vt08_floor_0.00",
    "mechanism_rows": 1,
    "settings": null,
-   "shared_name_span": [
-    "nobond",
-    "vt08"
-   ],
+   "shared_name_span": null,
    "sleeve": null,
    "to": "ADMIT",
-   "top2_share": 0.7071,
-   "verdict": "SAME_NUMBERS_TWICE"
+   "top2_share": 0.7066,
+   "verdict": "SWEEP_MEMBER"
   },
   {
    "also_published_by": [
@@ -352,9 +351,9 @@
   "results/etf_book_year_gate_idlecarry.json": 1
  },
  "rule_read": "results/etf_book_year_gate_vote.json::rules.R2_advisory.changed",
- "sentence": "13 promoted reading(s) carry 6 distinct pair(s) of the two published numbers; nobond_vt08_adopted and nobond_vt08_floor_0.00 carry the same two numbers and are one mechanism; n12_forward_arm is one mechanism at 3 settings (cash_zero/gc001_roll/ladder3); cash_zero_control and n5_gate_arm carry the same two numbers and are one mechanism; 5 row(s) carry no name at all and sit in no mechanism.",
+ "sentence": "13 promoted reading(s) carry 7 distinct pair(s) of the two published numbers; n12_forward_arm is one mechanism at 3 settings (cash_zero/gc001_roll/ladder3); cash_zero_control and n5_gate_arm carry the same two numbers and are one mechanism; 5 row(s) carry no name at all and sit in no mechanism.",
  "source_digests": {
-  "results/etf_book_year_gate_vote.json": "43c0aa17386de6026ce8154b1907c8e59088dd9d0610b396e4cb35e43247189c"
+  "results/etf_book_year_gate_vote.json": "a070f8abf8ea88f65accf63ae871b5fba65eb008e4ae3935a85296b93be91a16"
  },
  "source_faces": [
   "results/etf_book_year_gate_vote.json"

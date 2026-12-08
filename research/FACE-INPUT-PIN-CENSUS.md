@@ -1,6 +1,6 @@
 # 面输入指纹普查：谁能说出「我的输入被重写过」
 
-> 生成：2026-12-07T10:48:58 · 工具 `scripts/face_input_pin_census.py` · 面 `results/face_input_pin_census.json`
+> 生成：2026-12-08T12:04:08 · 工具 `scripts/face_input_pin_census.py` · 面 `results/face_input_pin_census.json`
 
 只问三件事，全部按**已发布载荷的值形态**判定，不猜关键词：面里有没有输入指纹（dict[str,hex]）、只记了分支日期、还是什么都没有。再把面连回字面提到它文件名的写者，看那个写者有没有 `def check(` 与 `STALE` 这个词面——链的修复契约就是这个词（r1850）。
 
@@ -9,10 +9,10 @@
 | 形态 | 面数 | 它能不能回答 |
 |---|---|---|
 | PINNED（带输入指纹） | 7 | 「同一根 bar 上我的输入被重写过吗」——能 |
-| BAR_ONLY（只记分支日期） | 916 | 只能答「我比输入旧吗」，答不出上面那句 |
-| UNANCHORED / UNREADABLE | 4687 | 自检只重算自己 = 没有「我过期了」这个状态（r1935） |
+| BAR_ONLY（只记分支日期） | 939 | 只能答「我比输入旧吗」，答不出上面那句 |
+| UNANCHORED / UNREADABLE | 4714 | 自检只重算自己 = 没有「我过期了」这个状态（r1935） |
 
-**待补指纹工单（BAR_ONLY × 有写者 × 不会自愈）= 347 张**
+**待补指纹工单（BAR_ONLY × 有写者 × 不会自愈）= 357 张**
 
 | 面 | 写者数 | 写者 | 记的日期键 |
 |---|---|---|---|
@@ -20,6 +20,8 @@
 | `aggr_fullpool_battery.json` | 2 | scripts/aggr_capacity_probe.py, scripts/aggr_fullpool_battery.py | evidence_cutoff |
 | `astock_resid_veto_layer.json` | 2 | scripts/astock_resid_veto_layer.py, scripts/resid_veto_pool_audit.py | evidence_cutoff |
 | `cash_shelf_wait_payback.json` | 2 | scripts/cash_shelf_wait_payback.py, scripts/cash_shelf_year_by_year.py | evidence_cutoff |
+| `cb_gate_floor_funding.json` | 3 | scripts/cb_gate_floor_funding.py, scripts/cb_gate_floor_occupancy.py | evidence_cutoff |
+| `cb_gate_floor_occupancy.json` | 2 | scripts/cb_gate_floor_occupancy.py, scripts/cb_gate_floor_witness.py | evidence_cutoff |
 | `corr_watch.json` | 2 | scripts/ce_admission_intake.py, scripts/corr_watch.py | evidence_cutoff |
 | `current_market_stable_profit.json` | 2 | scripts/spm_j4_attribution.py, scripts/t28_stable_profit.py | evidence_cutoff |
 | `decision_chain_e2e.json` | 3 | scripts/decision_chain_e2e.py, scripts/decision_chain_v2.py | evidence_cutoff |
@@ -53,8 +55,6 @@
 | `idx_fut_carry_capital.json` | 2 | scripts/idx_fut_carry_capital.py, scripts/idx_fut_leverage_washout.py | evidence_cutoff |
 | `idx_fut_contract_roll.json` | 3 | scripts/etf_book_ih_hedge.py, scripts/idx_fut_contract_roll.py | evidence_cutoff |
 | `idx_fut_roll_cost.json` | 2 | scripts/idx_fut_roll_cost.py, scripts/idx_fut_roll_tenor.py | evidence_cutoff |
-| `idx_fut_roll_gap.json` | 2 | scripts/idx_fut_basis.py, scripts/idx_fut_roll_gap.py | evidence_cutoff |
-| `minute_intraday_momentum_payoff.json` | 2 | scripts/minute_intraday_momentum_payoff.py, scripts/minute_intraday_reversal_judgment.py | evidence_cutoff |
 | `portfolio_iv6.json` | 3 | scripts/corr_watch.py, scripts/iv6_portfolio.py | evidence_cutoff |
 
 ## 边界（如实）

@@ -7,7 +7,7 @@
 | item | value |
 |---|---|
 | evidence cutoff | 2026-12-04 |
-| panel freshness | OK |
+| panel freshness | STALE |
 | price-limit era starts | 19961216 |
 | pre-limit touches dropped | 4479 |
 | broken-at-t events (priced) | 115052 |
@@ -71,6 +71,7 @@
 **verdict: COST_KILLS_THE_WINDOW**
 
 <!-- END READINGS -->
+
 
 
 

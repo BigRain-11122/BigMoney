@@ -4,7 +4,7 @@ The roll book switches both legs at the same close, so the seam itself is free b
 
 This page measures it from the only tape the repo has: each contract's own daily high and low. Corwin-Schultz (2012) effective spread from daily high/low, 20-day rolling median, one-bar lag; imported from etf_book_cost_tape.cs_spread. Per roll the cost is half the incumbent's spread plus half the successor's plus the fee, priced at the roll date with the estimator's own one-bar lag.
 
-Evidence cutoff: `2026-12-04`  ·  generated 2026-12-07T09:13:56
+Evidence cutoff: `2026-12-07`  ·  generated 2026-12-08T09:30:41
 
 ## §一 The measured cost of one roll (bp, per product)
 
@@ -12,8 +12,8 @@ Evidence cutoff: `2026-12-04`  ·  generated 2026-12-07T09:13:56
 |---|---|---|---|---|---|---|---|---|---|
 | IF | 74 | 9.16 | 9.77 | **19.843** | 20.49 | 30.272 | 74.252 | 13.5% | 6 |
 | IC | 63 | 7.8 | 17.66 | **30.792** | 32.16 | 44.554 | 83.529 | 7.9% | 6 |
-| IH | 89 | 11.02 | 7.076 | **21.071** | 22.175 | 32.284 | 70.121 | 16.9% | 6 |
-| IM | 23 | 5.3 | 11.342 | **28.232** | 31.441 | 43.59 | 100.46 | 4.3% | 0 |
+| IH | 89 | 11.01 | 7.076 | **21.071** | 22.175 | 32.284 | 70.121 | 16.9% | 6 |
+| IM | 23 | 5.29 | 11.342 | **28.232** | 31.441 | 43.59 | 100.46 | 4.3% | 0 |
 
 The last two columns are the honesty of the estimate. `at or under 1.5bp` is the share of rolls whose range implies a spread no wider than the document floor -- a face that only printed the median would hide that the floor is met on a minority of rolls, and would also hide that the rest of the distribution is the estimator saturating rather than the market quoting. `unpriced` counts rolls where the cache could not price a leg; those are filled with that product's own median and the count is printed rather than the roll being dropped.
 
@@ -21,10 +21,10 @@ The last two columns are the honesty of the estimate. `at or under 1.5bp` is the
 
 | product | discount gross | breakeven bp/roll | net @1.5bp (published) | net @measured median | net @measured p75 |
 |---|---|---|---|---|---|
-| IF | **3.621** | 6.78 | 3.48 | **1.80** | 0.85 |
-| IC | **8.78** | 74.11 | 8.66 | **6.38** | 5.30 |
-| IH | **2.463** | 0.0 | 2.30 | **0.14** | -1.09 |
-| IM | **10.224** | 136.33 | 10.14 | **8.73** | 7.91 |
+| IF | **3.673** | 7.35 | 3.54 | **1.85** | 0.90 |
+| IC | **8.839** | 74.9 | 8.72 | **6.44** | 5.36 |
+| IH | **2.482** | 0.0 | 2.32 | **0.16** | -1.07 |
+| IM | **10.313** | 138.13 | 10.23 | **8.82** | 8.01 |
 
 Admission line 3.0%/yr, the same one the basis pages use.
 

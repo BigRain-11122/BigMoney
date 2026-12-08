@@ -1,38 +1,38 @@
 {
  "schema": "etf-book-live-net-track/v1",
  "artifact": "etf_book_live_net_track",
- "generated": "2026-12-04T21:35:54+08:00",
- "evidence_cutoff": "2026-12-04",
+ "generated": "2026-12-08T05:23:46+08:00",
+ "evidence_cutoff": "2026-12-07",
  "verdict": "TOO_SHORT_TO_JUDGE",
  "verdict_rule": "fewer than 60 spans -> TOO_SHORT_TO_JUDGE; otherwise the sign of the 10bp net chain. The sign of a 17-span chain is a readout, not a reading of the book's edge.",
  "question": "the published live track is gross of the ticket's cost and of cash carry; what did the same bars actually leave a holder?",
  "window": {
   "first_bar": "2026-11-06",
-  "last_bar": "2026-12-04",
-  "spans": 20
+  "last_bar": "2026-12-07",
+  "spans": 21
  },
  "cost_arms": [
   "10bp",
   "5bp"
  ],
  "gross": {
-  "recomputed_cum_pct": -0.3376,
-  "published_cum_pct": -0.338,
-  "gap_pp": 0.0004,
+  "recomputed_cum_pct": -0.2359,
+  "published_cum_pct": -0.236,
+  "gap_pp": 0.0001,
   "agree": true,
   "tolerance_pp": 0.05
  },
  "charges": {
   "traded_share_of_capital_pct": 31.38,
   "cost_pp_at_10bp": 0.0314,
-  "carry_pp_at_10bp": 0.0431,
-  "cash_rate_note": "sh511880 trailing 20 bars to 2026-12-04: 1.25%/yr"
+  "carry_pp_at_10bp": 0.049,
+  "cash_rate_note": "sh511880 trailing 20 bars to 2026-12-07: 1.18%/yr"
  },
  "arms": {
   "5bp": {
    "cost_pp": 0.0157,
-   "carry_pp": 0.0431,
-   "net_cum_pct": -0.3102,
+   "carry_pp": 0.049,
+   "net_cum_pct": -0.2026,
    "chain": [
     {
      "bar": "2026-11-09",
@@ -376,13 +376,30 @@
       "513690"
      ],
      "unpriced_actions": []
+    },
+    {
+     "bar": "2026-12-07",
+     "ret_pct": 0.1021,
+     "traded_cny": 0.0,
+     "cost_pp": 0.0,
+     "cash_weight_pct": 56.89,
+     "days": 3,
+     "carry_pp": 0.00583,
+     "carried_symbols": [
+      "159519",
+      "159655",
+      "510760",
+      "512040",
+      "513690"
+     ],
+     "unpriced_actions": []
     }
    ]
   },
   "10bp": {
    "cost_pp": 0.0314,
-   "carry_pp": 0.0431,
-   "net_cum_pct": -0.3259,
+   "carry_pp": 0.049,
+   "net_cum_pct": -0.2183,
    "chain": [
     {
      "bar": "2026-11-09",
@@ -726,17 +743,34 @@
       "513690"
      ],
      "unpriced_actions": []
+    },
+    {
+     "bar": "2026-12-07",
+     "ret_pct": 0.1021,
+     "traded_cny": 0.0,
+     "cost_pp": 0.0,
+     "cash_weight_pct": 56.89,
+     "days": 3,
+     "carry_pp": 0.00583,
+     "carried_symbols": [
+      "159519",
+      "159655",
+      "510760",
+      "512040",
+      "513690"
+     ],
+     "unpriced_actions": []
     }
    ]
   }
  },
  "missing_marks": [],
- "not_annualised": "20 spans: nothing is annualised, by design",
+ "not_annualised": "21 spans: nothing is annualised, by design",
  "inputs": {
   "ledger": "results/etf_book_positions/LEDGER.json",
-  "ledger_sha256": "6205e33b306c7279100bc06b36573572fcf62cc57191a5fc7e2b2b2b817e9c46",
+  "ledger_sha256": "e682b66a9cefb50376c60be7db8492d807cc4444e6fb9952f5e0be9667b1c9d4",
   "published_face": "results/etf_book_live_track.json",
   "cash_proxy": "sh511880"
  },
- "sentence": "the ledger's own bars (2026-11-06 -> 2026-12-04, 20 spans) earned -0.338% gross; the ticket traded 31.4% of capital and took -0.031pp, the 57%-ish cash leg added +0.043pp (sh511880 trailing 20 bars to 2026-12-04: 1.25%/yr), so at 5bp/side the first month goes from -0.338% gross to -0.310% net; at 10bp/side the first month goes from -0.338% gross to -0.326% net. 17 spans: nothing is annualised."
+ "sentence": "the ledger's own bars (2026-11-06 -> 2026-12-07, 21 spans) earned -0.236% gross; the ticket traded 31.4% of capital and took -0.031pp, the 57%-ish cash leg added +0.049pp (sh511880 trailing 20 bars to 2026-12-07: 1.18%/yr), so at 5bp/side the first month goes from -0.236% gross to -0.203% net; at 10bp/side the first month goes from -0.236% gross to -0.218% net. 17 spans: nothing is annualised."
 }

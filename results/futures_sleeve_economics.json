@@ -1,5 +1,5 @@
 {
- "evidence_cutoff": "2026-12-04",
+ "evidence_cutoff": "2026-12-07",
  "universe": {
   "varieties": [
    "AU",
@@ -13,7 +13,7 @@
    "TF",
    "TS"
   ],
-  "bars": 4606
+  "bars": 4607
  },
  "model": {
   "sizing": "risk parity at 8% vol, |w|<=2.0, gross<=3.0 (r1297 model)",
@@ -58,35 +58,35 @@
  },
  "note": "exploratory slice 2; feasibility arithmetic, not a tradeable claim",
  "contract_notional_cny": {
-  "AU": 791620,
-  "IC": 1314000,
-  "IF": 1190640,
-  "IH": 839820,
-  "IM": 1258960,
-  "RB": 30520,
-  "SC": 600600,
-  "T": 1102150,
-  "TF": 1069600,
-  "TS": 2055040
+  "AU": 809120,
+  "IC": 1265720,
+  "IF": 1192200,
+  "IH": 841020,
+  "IM": 1192120,
+  "RB": 30260,
+  "SC": 603400,
+  "T": 1103200,
+  "TF": 1070050,
+  "TS": 2055680
  },
  "capital_floor": {
-  "cny": 7756999,
+  "cny": 7345168,
   "per_variety_cny": {
-   "IM": 7756999,
-   "IC": 6475516,
-   "IF": 4812500,
-   "SC": 4471936,
-   "IH": 2688410,
-   "AU": 1506791,
-   "TS": 1224344,
-   "T": 814380,
-   "TF": 748476,
-   "RB": 99227
+   "IM": 7345168,
+   "IC": 6237588,
+   "IF": 4818806,
+   "SC": 4492785,
+   "IH": 2692251,
+   "AU": 1540101,
+   "TS": 1224725,
+   "T": 815156,
+   "TF": 748791,
+   "RB": 98382
   },
   "why": "max over varieties of unit_notional / max|w| -- the variety needing the most capital to hold one lot sets the floor"
  },
  "gross_and_margin": {
-  "gross_notional_leverage_mean": 1.601,
+  "gross_notional_leverage_mean": 1.602,
   "gross_notional_leverage_max": 3.0,
   "margin_required_frac_mean": 0.0659,
   "margin_required_frac_max": 0.1633,
@@ -95,129 +95,129 @@
  "capital_sweep": [
   {
    "capital": 300000.0,
-   "corr_to_continuous": 0.3012,
-   "continuous_cagr": 0.0133,
+   "corr_to_continuous": 0.304,
+   "continuous_cagr": 0.0135,
    "lot_cagr": 0.0034,
-   "cagr_gap_pp": -0.99,
-   "lot_sharpe": 0.281,
-   "lot_maxdd": -0.0916,
-   "notional_placed_frac": 0.0982,
-   "turnover_total": 28.79,
-   "mean_total_lots": 0.44,
+   "cagr_gap_pp": -1.01,
+   "lot_sharpe": 0.277,
+   "lot_maxdd": -0.0908,
+   "notional_placed_frac": 0.098,
+   "turnover_total": 28.75,
+   "mean_total_lots": 0.45,
    "max_total_lots": 3.0,
-   "margin_peak_frac": 0.0275
+   "margin_peak_frac": 0.0272
   },
   {
    "capital": 500000.0,
-   "corr_to_continuous": 0.3683,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": 0.0032,
-   "cagr_gap_pp": -1.01,
-   "lot_sharpe": 0.21,
-   "lot_maxdd": -0.099,
-   "notional_placed_frac": 0.1288,
-   "turnover_total": 36.01,
-   "mean_total_lots": 1.05,
+   "corr_to_continuous": 0.3699,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": 0.0033,
+   "cagr_gap_pp": -1.02,
+   "lot_sharpe": 0.219,
+   "lot_maxdd": -0.0993,
+   "notional_placed_frac": 0.1289,
+   "turnover_total": 36.92,
+   "mean_total_lots": 1.07,
    "max_total_lots": 5.0,
-   "margin_peak_frac": 0.0275
+   "margin_peak_frac": 0.0272
   },
   {
    "capital": 1000000.0,
-   "corr_to_continuous": 0.4245,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": 0.0014,
+   "corr_to_continuous": 0.4254,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": 0.0016,
    "cagr_gap_pp": -1.19,
-   "lot_sharpe": 0.084,
-   "lot_maxdd": -0.1091,
-   "notional_placed_frac": 0.1657,
-   "turnover_total": 117.12,
-   "mean_total_lots": 2.55,
+   "lot_sharpe": 0.096,
+   "lot_maxdd": -0.1096,
+   "notional_placed_frac": 0.1659,
+   "turnover_total": 117.89,
+   "mean_total_lots": 2.58,
    "max_total_lots": 10.0,
-   "margin_peak_frac": 0.0572
+   "margin_peak_frac": 0.0571
   },
   {
    "capital": 2000000.0,
    "corr_to_continuous": 0.6323,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": 0.0021,
-   "cagr_gap_pp": -1.12,
-   "lot_sharpe": 0.097,
-   "lot_maxdd": -0.1128,
-   "notional_placed_frac": 0.4077,
-   "turnover_total": 516.22,
-   "mean_total_lots": 6.52,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": 0.0024,
+   "cagr_gap_pp": -1.11,
+   "lot_sharpe": 0.109,
+   "lot_maxdd": -0.1136,
+   "notional_placed_frac": 0.4075,
+   "turnover_total": 516.78,
+   "mean_total_lots": 6.57,
    "max_total_lots": 20.0,
-   "margin_peak_frac": 0.0818
+   "margin_peak_frac": 0.0825
   },
   {
    "capital": 3000000.0,
-   "corr_to_continuous": 0.6568,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": -0.0026,
-   "cagr_gap_pp": -1.59,
-   "lot_sharpe": -0.076,
-   "lot_maxdd": -0.1198,
-   "notional_placed_frac": 0.4734,
-   "turnover_total": 626.56,
-   "mean_total_lots": 10.4,
+   "corr_to_continuous": 0.6566,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": -0.0023,
+   "cagr_gap_pp": -1.58,
+   "lot_sharpe": -0.065,
+   "lot_maxdd": -0.1157,
+   "notional_placed_frac": 0.4713,
+   "turnover_total": 626.01,
+   "mean_total_lots": 10.47,
    "max_total_lots": 30.0,
-   "margin_peak_frac": 0.0844
+   "margin_peak_frac": 0.085
   },
   {
    "capital": 5000000.0,
-   "corr_to_continuous": 0.7216,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": 0.003,
-   "cagr_gap_pp": -1.03,
-   "lot_sharpe": 0.108,
-   "lot_maxdd": -0.0952,
-   "notional_placed_frac": 0.6564,
-   "turnover_total": 758.29,
-   "mean_total_lots": 18.4,
+   "corr_to_continuous": 0.7195,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": 0.0038,
+   "cagr_gap_pp": -0.97,
+   "lot_sharpe": 0.133,
+   "lot_maxdd": -0.0949,
+   "notional_placed_frac": 0.646,
+   "turnover_total": 756.77,
+   "mean_total_lots": 18.5,
    "max_total_lots": 51.0,
-   "margin_peak_frac": 0.0968
+   "margin_peak_frac": 0.0948
   },
   {
    "capital": 10000000.0,
-   "corr_to_continuous": 0.8509,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": 0.0088,
-   "cagr_gap_pp": -0.45,
-   "lot_sharpe": 0.241,
-   "lot_maxdd": -0.0945,
-   "notional_placed_frac": 0.8179,
-   "turnover_total": 862.66,
-   "mean_total_lots": 38.81,
-   "max_total_lots": 102.0,
-   "margin_peak_frac": 0.1292
+   "corr_to_continuous": 0.8523,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": 0.0099,
+   "cagr_gap_pp": -0.36,
+   "lot_sharpe": 0.268,
+   "lot_maxdd": -0.0937,
+   "notional_placed_frac": 0.8165,
+   "turnover_total": 863.14,
+   "mean_total_lots": 39.05,
+   "max_total_lots": 103.0,
+   "margin_peak_frac": 0.1282
   },
   {
    "capital": 20000000.0,
-   "corr_to_continuous": 0.9682,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": 0.0091,
-   "cagr_gap_pp": -0.42,
-   "lot_sharpe": 0.219,
-   "lot_maxdd": -0.1041,
-   "notional_placed_frac": 0.9115,
-   "turnover_total": 939.86,
-   "mean_total_lots": 80.55,
-   "max_total_lots": 205.0,
-   "margin_peak_frac": 0.1444
+   "corr_to_continuous": 0.9703,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": 0.0097,
+   "cagr_gap_pp": -0.38,
+   "lot_sharpe": 0.23,
+   "lot_maxdd": -0.1005,
+   "notional_placed_frac": 0.9112,
+   "turnover_total": 940.54,
+   "mean_total_lots": 81.04,
+   "max_total_lots": 207.0,
+   "margin_peak_frac": 0.1432
   },
   {
    "capital": 50000000.0,
-   "corr_to_continuous": 0.9963,
-   "continuous_cagr": 0.0133,
-   "lot_cagr": 0.013,
-   "cagr_gap_pp": -0.03,
-   "lot_sharpe": 0.277,
-   "lot_maxdd": -0.1056,
-   "notional_placed_frac": 0.9643,
-   "turnover_total": 985.59,
-   "mean_total_lots": 205.45,
-   "max_total_lots": 513.0,
-   "margin_peak_frac": 0.157
+   "corr_to_continuous": 0.9966,
+   "continuous_cagr": 0.0135,
+   "lot_cagr": 0.0136,
+   "cagr_gap_pp": 0.01,
+   "lot_sharpe": 0.289,
+   "lot_maxdd": -0.1034,
+   "notional_placed_frac": 0.9644,
+   "turnover_total": 984.8,
+   "mean_total_lots": 206.61,
+   "max_total_lots": 518.0,
+   "margin_peak_frac": 0.1574
   }
  ],
  "cost_grid_at_ref_capital": {
@@ -226,242 +226,242 @@
    "comm0.5bp_roll0bp": {
     "annual_roll_drag": 0.0,
     "lot": {
-     "cagr": 0.0017,
-     "sharpe": 0.101,
-     "maxdd": -0.1086
+     "cagr": 0.0019,
+     "sharpe": 0.113,
+     "maxdd": -0.1091
     },
-    "lot_oos": -0.0101,
+    "lot_oos": -0.0092,
     "continuous": {
-     "cagr": 0.0161,
-     "sharpe": 0.315,
+     "cagr": 0.0163,
+     "sharpe": 0.319,
      "maxdd": -0.1079
     },
-    "continuous_oos": 0.0289
+    "continuous_oos": 0.0301
    },
    "comm0.5bp_roll5bp": {
     "annual_roll_drag": 0.0067,
     "lot": {
-     "cagr": -0.0048,
-     "sharpe": -0.253,
-     "maxdd": -0.1207
+     "cagr": -0.0045,
+     "sharpe": -0.24,
+     "maxdd": -0.1213
     },
-    "lot_oos": -0.0165,
+    "lot_oos": -0.0155,
     "continuous": {
-     "cagr": 0.0095,
-     "sharpe": 0.199,
+     "cagr": 0.0097,
+     "sharpe": 0.203,
      "maxdd": -0.1126
     },
-    "continuous_oos": 0.0223
+    "continuous_oos": 0.0236
    },
    "comm0.5bp_roll10bp": {
     "annual_roll_drag": 0.0133,
     "lot": {
-     "cagr": -0.0112,
-     "sharpe": -0.61,
-     "maxdd": -0.1924
+     "cagr": -0.011,
+     "sharpe": -0.596,
+     "maxdd": -0.1898
     },
-    "lot_oos": -0.0228,
+    "lot_oos": -0.0218,
     "continuous": {
-     "cagr": 0.003,
-     "sharpe": 0.082,
+     "cagr": 0.0032,
+     "sharpe": 0.086,
      "maxdd": -0.1329
     },
-    "continuous_oos": 0.0158
+    "continuous_oos": 0.017
    },
    "comm0.5bp_roll20bp": {
     "annual_roll_drag": 0.0266,
     "lot": {
-     "cagr": -0.0241,
-     "sharpe": -1.33,
-     "maxdd": -0.3697
+     "cagr": -0.0239,
+     "sharpe": -1.315,
+     "maxdd": -0.3676
     },
-    "lot_oos": -0.0355,
+    "lot_oos": -0.0345,
     "continuous": {
-     "cagr": -0.0101,
-     "sharpe": -0.154,
-     "maxdd": -0.2416
+     "cagr": -0.0099,
+     "sharpe": -0.15,
+     "maxdd": -0.2415
     },
-    "continuous_oos": 0.0026
+    "continuous_oos": 0.0038
    },
    "comm1.0bp_roll0bp": {
     "annual_roll_drag": 0.0,
     "lot": {
-     "cagr": 0.0014,
-     "sharpe": 0.084,
-     "maxdd": -0.1091
+     "cagr": 0.0016,
+     "sharpe": 0.096,
+     "maxdd": -0.1096
     },
-    "lot_oos": -0.0105,
+    "lot_oos": -0.0095,
     "continuous": {
-     "cagr": 0.0133,
-     "sharpe": 0.267,
+     "cagr": 0.0135,
+     "sharpe": 0.271,
      "maxdd": -0.1119
     },
-    "continuous_oos": 0.0237
+    "continuous_oos": 0.025
    },
    "comm1.0bp_roll5bp": {
     "annual_roll_drag": 0.0067,
     "lot": {
-     "cagr": -0.0051,
-     "sharpe": -0.27,
-     "maxdd": -0.1212
+     "cagr": -0.0049,
+     "sharpe": -0.257,
+     "maxdd": -0.1218
     },
-    "lot_oos": -0.0168,
+    "lot_oos": -0.0158,
     "continuous": {
-     "cagr": 0.0068,
-     "sharpe": 0.151,
+     "cagr": 0.007,
+     "sharpe": 0.155,
      "maxdd": -0.1205
     },
-    "continuous_oos": 0.0172
+    "continuous_oos": 0.0184
    },
    "comm1.0bp_roll10bp": {
     "annual_roll_drag": 0.0133,
     "lot": {
-     "cagr": -0.0115,
-     "sharpe": -0.626,
-     "maxdd": -0.1971
+     "cagr": -0.0113,
+     "sharpe": -0.613,
+     "maxdd": -0.1945
     },
-    "lot_oos": -0.0231,
+    "lot_oos": -0.0222,
     "continuous": {
-     "cagr": 0.0003,
-     "sharpe": 0.034,
-     "maxdd": -0.1406
+     "cagr": 0.0005,
+     "sharpe": 0.038,
+     "maxdd": -0.1405
     },
-    "continuous_oos": 0.0107
+    "continuous_oos": 0.0119
    },
    "comm1.0bp_roll20bp": {
     "annual_roll_drag": 0.0266,
     "lot": {
-     "cagr": -0.0244,
-     "sharpe": -1.347,
-     "maxdd": -0.3734
+     "cagr": -0.0242,
+     "sharpe": -1.332,
+     "maxdd": -0.3713
     },
-    "lot_oos": -0.0358,
+    "lot_oos": -0.0348,
     "continuous": {
-     "cagr": -0.0127,
-     "sharpe": -0.202,
+     "cagr": -0.0125,
+     "sharpe": -0.199,
      "maxdd": -0.2559
     },
-    "continuous_oos": -0.0024
+    "continuous_oos": -0.0012
    },
    "comm2.0bp_roll0bp": {
     "annual_roll_drag": 0.0,
     "lot": {
-     "cagr": 0.0007,
-     "sharpe": 0.05,
-     "maxdd": -0.1101
+     "cagr": 0.001,
+     "sharpe": 0.062,
+     "maxdd": -0.1107
     },
-    "lot_oos": -0.0112,
+    "lot_oos": -0.0102,
     "continuous": {
-     "cagr": 0.0079,
-     "sharpe": 0.171,
+     "cagr": 0.0081,
+     "sharpe": 0.174,
      "maxdd": -0.133
     },
-    "continuous_oos": 0.0135
+    "continuous_oos": 0.0147
    },
    "comm2.0bp_roll5bp": {
     "annual_roll_drag": 0.0067,
     "lot": {
-     "cagr": -0.0057,
-     "sharpe": -0.304,
-     "maxdd": -0.1222
+     "cagr": -0.0055,
+     "sharpe": -0.291,
+     "maxdd": -0.1228
     },
-    "lot_oos": -0.0175,
+    "lot_oos": -0.0165,
     "continuous": {
-     "cagr": 0.0014,
-     "sharpe": 0.055,
+     "cagr": 0.0016,
+     "sharpe": 0.058,
      "maxdd": -0.1425
     },
-    "continuous_oos": 0.007
+    "continuous_oos": 0.0083
    },
    "comm2.0bp_roll10bp": {
     "annual_roll_drag": 0.0133,
     "lot": {
-     "cagr": -0.0121,
-     "sharpe": -0.66,
-     "maxdd": -0.2064
+     "cagr": -0.0119,
+     "sharpe": -0.647,
+     "maxdd": -0.204
     },
-    "lot_oos": -0.0238,
+    "lot_oos": -0.0228,
     "continuous": {
-     "cagr": -0.005,
-     "sharpe": -0.062,
+     "cagr": -0.0048,
+     "sharpe": -0.059,
      "maxdd": -0.1574
     },
-    "continuous_oos": 0.0005
+    "continuous_oos": 0.0018
    },
    "comm2.0bp_roll20bp": {
     "annual_roll_drag": 0.0266,
     "lot": {
-     "cagr": -0.025,
-     "sharpe": -1.381,
-     "maxdd": -0.3806
+     "cagr": -0.0248,
+     "sharpe": -1.366,
+     "maxdd": -0.3787
     },
-    "lot_oos": -0.0364,
+    "lot_oos": -0.0355,
     "continuous": {
-     "cagr": -0.018,
-     "sharpe": -0.298,
-     "maxdd": -0.2998
+     "cagr": -0.0178,
+     "sharpe": -0.295,
+     "maxdd": -0.2997
     },
-    "continuous_oos": -0.0125
+    "continuous_oos": -0.0112
    },
    "comm5.0bp_roll0bp": {
     "annual_roll_drag": 0.0,
     "lot": {
-     "cagr": -0.0011,
-     "sharpe": -0.052,
-     "maxdd": -0.1131
+     "cagr": -0.0009,
+     "sharpe": -0.04,
+     "maxdd": -0.1138
     },
-    "lot_oos": -0.0132,
+    "lot_oos": -0.0122,
     "continuous": {
-     "cagr": -0.0081,
-     "sharpe": -0.118,
+     "cagr": -0.0079,
+     "sharpe": -0.114,
      "maxdd": -0.1966
     },
-    "continuous_oos": -0.0168
+    "continuous_oos": -0.0154
    },
    "comm5.0bp_roll5bp": {
     "annual_roll_drag": 0.0067,
     "lot": {
-     "cagr": -0.0075,
-     "sharpe": -0.405,
-     "maxdd": -0.1411
+     "cagr": -0.0073,
+     "sharpe": -0.393,
+     "maxdd": -0.1397
     },
-    "lot_oos": -0.0195,
+    "lot_oos": -0.0186,
     "continuous": {
-     "cagr": -0.0145,
-     "sharpe": -0.234,
+     "cagr": -0.0143,
+     "sharpe": -0.23,
      "maxdd": -0.2545
     },
-    "continuous_oos": -0.023
+    "continuous_oos": -0.0217
    },
    "comm5.0bp_roll10bp": {
     "annual_roll_drag": 0.0133,
     "lot": {
-     "cagr": -0.014,
-     "sharpe": -0.761,
-     "maxdd": -0.2338
+     "cagr": -0.0138,
+     "sharpe": -0.748,
+     "maxdd": -0.2316
     },
-    "lot_oos": -0.0258,
+    "lot_oos": -0.0249,
     "continuous": {
-     "cagr": -0.0209,
-     "sharpe": -0.351,
+     "cagr": -0.0207,
+     "sharpe": -0.347,
      "maxdd": -0.3355
     },
-    "continuous_oos": -0.0293
+    "continuous_oos": -0.028
    },
    "comm5.0bp_roll20bp": {
     "annual_roll_drag": 0.0266,
     "lot": {
-     "cagr": -0.0268,
-     "sharpe": -1.479,
-     "maxdd": -0.402
+     "cagr": -0.0266,
+     "sharpe": -1.465,
+     "maxdd": -0.4003
     },
-    "lot_oos": -0.0384,
+    "lot_oos": -0.0375,
     "continuous": {
-     "cagr": -0.0337,
-     "sharpe": -0.586,
+     "cagr": -0.0335,
+     "sharpe": -0.583,
      "maxdd": -0.4789
     },
-    "continuous_oos": -0.0419
+    "continuous_oos": -0.0406
    }
   }
  },
@@ -479,14 +479,14 @@
  },
  "roll_drag_zero_check": 0.0,
  "roll_cost_bp_per_roll_tick_based": {
-  "AU": 0.505,
-  "IC": 0.609,
-  "IF": 1.008,
-  "IH": 1.429,
-  "IM": 0.635,
-  "RB": 6.553,
-  "SC": 3.33,
-  "T": 0.907,
+  "AU": 0.494,
+  "IC": 0.632,
+  "IF": 1.007,
+  "IH": 1.427,
+  "IM": 0.671,
+  "RB": 6.609,
+  "SC": 3.315,
+  "T": 0.906,
   "TF": 0.935,
   "TS": 0.389
  },
@@ -506,17 +506,17 @@
     "TS": 0.00017
    },
    "lot": {
-    "cagr": 0.0003,
-    "sharpe": 0.028,
-    "maxdd": -0.1111
+    "cagr": 0.0005,
+    "sharpe": 0.04,
+    "maxdd": -0.1117
    },
-   "lot_oos": -0.0115,
+   "lot_oos": -0.0105,
    "continuous": {
-    "cagr": 0.0147,
-    "sharpe": 0.291,
+    "cagr": 0.0149,
+    "sharpe": 0.295,
     "maxdd": -0.1088
    },
-   "continuous_oos": 0.0275
+   "continuous_oos": 0.0288
   },
   "comm1.0bp": {
    "annual_roll_drag": 0.0014,
@@ -533,17 +533,17 @@
     "TS": 0.00017
    },
    "lot": {
-    "cagr": 0.0,
-    "sharpe": 0.011,
-    "maxdd": -0.1116
+    "cagr": 0.0002,
+    "sharpe": 0.022,
+    "maxdd": -0.1122
    },
-   "lot_oos": -0.0118,
+   "lot_oos": -0.0108,
    "continuous": {
-    "cagr": 0.012,
-    "sharpe": 0.243,
+    "cagr": 0.0122,
+    "sharpe": 0.246,
     "maxdd": -0.1129
    },
-   "continuous_oos": 0.0224
+   "continuous_oos": 0.0236
   },
   "comm2.0bp": {
    "annual_roll_drag": 0.0014,
@@ -560,17 +560,17 @@
     "TS": 0.00017
    },
    "lot": {
-    "cagr": -0.0006,
-    "sharpe": -0.023,
-    "maxdd": -0.1126
+    "cagr": -0.0004,
+    "sharpe": -0.012,
+    "maxdd": -0.1132
    },
-   "lot_oos": -0.0125,
+   "lot_oos": -0.0115,
    "continuous": {
-    "cagr": 0.0066,
-    "sharpe": 0.147,
+    "cagr": 0.0068,
+    "sharpe": 0.15,
     "maxdd": -0.135
    },
-   "continuous_oos": 0.0121
+   "continuous_oos": 0.0134
   },
   "comm5.0bp": {
    "annual_roll_drag": 0.0014,
@@ -587,21 +587,21 @@
     "TS": 0.00017
    },
    "lot": {
-    "cagr": -0.0025,
-    "sharpe": -0.125,
-    "maxdd": -0.1157
+    "cagr": -0.0023,
+    "sharpe": -0.114,
+    "maxdd": -0.1163
    },
-   "lot_oos": -0.0145,
+   "lot_oos": -0.0136,
    "continuous": {
-    "cagr": -0.0095,
-    "sharpe": -0.142,
-    "maxdd": -0.2078
+    "cagr": -0.0093,
+    "sharpe": -0.139,
+    "maxdd": -0.2079
    },
-   "continuous_oos": -0.0181
+   "continuous_oos": -0.0168
   }
  },
  "friction_attribution": {
-  "turnover_per_year": 53.05,
+  "turnover_per_year": 53.02,
   "commission_drag_at_1bp": 0.0053,
   "roll_drag_tick_based": 0.0014,
   "roll_drag_at_10bp_uniform": 0.0133,
@@ -610,13 +610,13 @@
  "verdict": {
   "best_lot_cagr": {
    "cell": "comm0.5bp_roll0bp",
-   "cagr": 0.0017
+   "cagr": 0.0019
   },
   "worst_lot_cagr": {
    "cell": "comm5.0bp_roll20bp",
-   "cagr": -0.0268
+   "cagr": -0.0266
   },
-  "capital_floor_cny": 7756999,
+  "capital_floor_cny": 7345168,
   "reads": "a sleeve whose CAGR is the difference between the best and worst cell of this grid is a cost artefact, not a return stream"
  }
 }

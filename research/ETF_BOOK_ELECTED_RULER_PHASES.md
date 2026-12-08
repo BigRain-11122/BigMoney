@@ -33,10 +33,10 @@ REFUSAL_SURVIVES_ON_EVERY_PHASE —— 选举出的尺子（`years_for_half`，�
 
 | 书 | 相位 | 选举尺子逐相位 | 同词拒收 | 值域 | 退化相位 | 印出的 Y4 逐相位 | Y4 判词 |
 |---|---|---|---|---|---|---|---|
-| nobond_vt08_adopted | 5 | 1/2/2/2/1 | 5/5 | 1~2 | 0 | 0.7066/0.7751/0.7914/0.7962/0.8203 | REFUSAL_IS_PHASE_STABLE |
-| nobond_base | 5 | 2/2/2/2/2 | 5/5 | 2~2 | 0 | 0.7001/0.6678/0.8467/0.8758/0.8543 | REFUSAL_IS_PHASE_LUCK |
-| nobond_vt08_floor_050 | 5 | 2/2/2/2/1 | 5/5 | 1~2 | 0 | 0.6624/0.7287/0.7819/0.7982/0.8304 | REFUSAL_IS_PHASE_LUCK |
-| all_classes_published | 1 | 1 | 1/1 | 1~1 | 0 | 0.8048 | SINGLE_PHASE_READING |
+| nobond_vt08_adopted | 5 | 1/2/2/2/1 | 5/5 | 1~2 | 0 | 0.7145/0.7796/0.7916/0.8095/0.8316 | REFUSAL_IS_PHASE_STABLE |
+| nobond_base | 5 | 2/2/2/2/1 | 5/5 | 1~2 | 0 | 0.7069/0.6702/0.8470/0.8873/0.8658 | REFUSAL_IS_PHASE_LUCK |
+| nobond_vt08_floor_050 | 5 | 2/2/2/2/1 | 5/5 | 1~2 | 0 | 0.6694/0.7325/0.7822/0.8108/0.8410 | REFUSAL_IS_PHASE_LUCK |
+| all_classes_published | 1 | 1 | 1/1 | 1~1 | 0 | 0.8046 | SINGLE_PHASE_READING |
 
 ## 供给日历上的候选，本面覆盖到什么程度
 
@@ -69,11 +69,3 @@ python scripts/etf_book_elected_ruler_phases.py check      # 0.2s
 python scripts/etf_book_elected_ruler_phases.py run
 ```
 
-## 消费面（r2550 接线）
-
-- `scripts/compute_audit.py::supply_floor_why` 把本面的判词抄进供给地板的 `what_would_move_it` 与
-  `phase_stability_measured`（字段：ruler / line / printed_reason_ruler / books[].refuse_n 等），
-  只有 `refuse_n == phases` 且 `admit_n == 0` 的书才算「相位稳定拒绝」——判词词条本身不承重。
-- `scripts/daily_report.py` 从同一份结构化字段生成中文句（不粘贴英文原句，r1582 腿），
-  所以 CEO 日报的「供给底线为什么红」现在会写明：换届尺子下三本 5/5 全拒、页面印的 Y4 只让其中两本看着像运气。
-- 本面仍是观察面：两个消费方都只搬运，不改线、不改准入。

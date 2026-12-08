@@ -24,7 +24,7 @@
     }
   },
   "paper_start": "2026-09-23",
-  "bars": 48,
+  "bars": 49,
   "months_tracked": 2,
   "monthly_returns": [
     -0.0078,
@@ -59,15 +59,15 @@
     {
       "month": "2026-12",
       "return": 0.0,
-      "bars": 5,
+      "bars": 6,
       "month_ended": false,
       "full_from_hire": true,
       "counted": false
     }
   ],
   "window_metrics": {
-    "annual_return": -0.0288,
-    "sharpe": -2.5659,
+    "annual_return": -0.0282,
+    "sharpe": -2.5389,
     "max_drawdown": -0.0081,
     "win_rate": 0.5,
     "profit_factor": 0.3038,
@@ -89,25 +89,25 @@
   },
   "cost_x2_check": {
     "status": "ok",
-    "paper_window_sharpe_x2": -2.7206,
+    "paper_window_sharpe_x2": -2.6919,
     "skill_bar": 0.4004,
     "survive": false,
-    "margin": -3.121,
+    "margin": -3.0923,
     "note": "rolling x2-cost safety on paper window to date"
   },
   "x2_watch": {
     "status": "probation",
     "probation": true,
-    "margin": -3.121,
+    "margin": -3.0923,
     "survive": false,
     "source": "paper_window"
   },
-  "cutoff": "2026-12-07",
-  "updated": "2026-12-07 16:25:01",
+  "cutoff": "2026-12-08",
+  "updated": "2026-12-08 16:16:08",
   "risk_regime": {
-    "is_major_bear": true,
-    "position_cap": 0.2,
-    "as_of": "2026-12-07"
+    "is_major_bear": false,
+    "position_cap": 0.8,
+    "as_of": "2026-12-08"
   },
   "regime_guard": {
     "mode": "enforce",
@@ -115,7 +115,6 @@
     "active_from": "2026-10-01",
     "gate_note": null,
     "v3_state_tail": {
-      "2026-11-24": "YELLOW",
       "2026-11-25": "YELLOW",
       "2026-11-26": "YELLOW",
       "2026-11-27": "YELLOW",
@@ -124,17 +123,18 @@
       "2026-12-02": "YELLOW",
       "2026-12-03": "YELLOW",
       "2026-12-04": "YELLOW",
-      "2026-12-07": "YELLOW"
+      "2026-12-07": "YELLOW",
+      "2026-12-08": "YELLOW"
     },
     "enforced": {
       "active_from": "2026-10-01",
-      "days_enforced": 43,
+      "days_enforced": 44,
       "entries_blocked": 0,
       "entries_halved": 3
     },
     "shadow_ref": {
       "state": "RED",
-      "asof": "2026-12-04"
+      "asof": "2026-12-07"
     },
     "note": "v3-enforced paper window (T-21); exits never forced; RED new-cash parking is structurally inert in paper (fixed INITIAL_CASH) -- live-gate concern, disclosed"
   },
@@ -146,7 +146,7 @@
     "deferred_days_total": 0,
     "first_deferred_date": null,
     "window_semantics": "guarded",
-    "as_of": "2026-12-07 16:25:01",
+    "as_of": "2026-12-08 16:16:08",
     "note": "composition: buy_rejected_n may include T-21 regime-matrix drops (guard faces ANDed on the buy leg)",
     "consolidation": {
       "enabled": true,

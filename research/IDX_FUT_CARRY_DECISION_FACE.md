@@ -3,13 +3,13 @@
 四张面各自回答了一个子问题，没有一张回答「今天这本书做什么」。本面把决定写在唯一一处，
 其余各面只读它（r1266：没有字面消费面的裁决不算裁决）。
 
-> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-07T09:16:35+0800，证据截止 2026-11-24。
+> 本文件由 `python scripts/idx_fut_carry_decision_face.py run` 生成，**不要手改**。生成时刻 2026-12-08T09:35:22+0800，证据截止 2026-11-24。
 
 ## 判词
 
 `NO_ORDER_ON_BOTH_LEGS`
 
-**NO_ORDER_ON_BOTH_LEGS -- IC 口径已定（9.65-9.68%）但本金差 187,223 元；IM 无口径（无可采信尺子）**
+**NO_ORDER_ON_BOTH_LEGS -- IC 口径已定（9.65-9.68%）但本金差 190,562 元；IM 无口径（无可采信尺子）**
 
 ## 尺子准入（本面唯一的新东西）
 
@@ -19,8 +19,8 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 
 - 为什么：会计口径已定，但本金买不到一手首档
 - 可报区间：**9.65% – 9.68%** 年化（区间内差 0.030pp）
-- 相对停车的净超额：**119,998 – 120,379 元/年**
-- 本金：一档 1,187,223 元，账面 1,000,000 元，差 187,223 元
+- 相对停车的净超额：**119,443 – 119,823 元/年**
+- 本金：一档 1,190,562 元，账面 1,000,000 元，差 190,562 元
 - 容量：468.45 手（1% ADV 线）
 - 准入前那张面给的区间：2.76% – 9.68%，差 6.92 pp
 
@@ -32,16 +32,16 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 
 - 会改判的条件：capital at the first executable rung
     - today_cny: 1,000,000.00
-    - needed_cny: 1,187,223.00
-    - gap_cny: 187,223.00
-    - gap_pct_of_book: 18.72
+    - needed_cny: 1,190,562.00
+    - gap_cny: 190,562.00
+    - gap_pct_of_book: 19.06
 
 ### IM -- `NO_ORDER_ACCOUNTING_UNSETTLED`
 
 - 为什么：这个品种没有任何一把尺子的移仓日会计被采信，所以连一个年化都不该报
 - 可报区间：**无可报数**（口径未定）
 - 相对停车的净超额：不报（无口径）
-- 本金：一档 1,172,895 元，账面 1,000,000 元，差 172,895 元
+- 本金：一档 1,174,649 元，账面 1,000,000 元，差 174,649 元
 - 容量：752.15 手（1% ADV 线）
 - 准入前那张面给的区间：5.74% – 11.96%，差 6.22 pp
 
@@ -57,9 +57,9 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
     - note: the sample is not the problem (calendar=51 pairs, strictest=60 pairs clear the face's own min_pairs=30); what has to change is the reading itself, which is why no amount of money today moves this gate
 - 会改判的条件：capital at the first executable rung
     - today_cny: 1,000,000.00
-    - needed_cny: 1,172,895.38
-    - gap_cny: 172,895.38
-    - gap_pct_of_book: 17.29
+    - needed_cny: 1,174,649.12
+    - gap_cny: 174,649.12
+    - gap_pct_of_book: 17.46
 
 ## 本面不重算的东西
 
@@ -69,7 +69,7 @@ a ruler may be quoted only if the roll-step face says its roll-day accounting is
 
 ## 输入面
 
-- price: `results/idx_fut_carry_always_on_price.json` (digest fe3289f7fa556e6d)
-- capacity: `results/idx_fut_carry_capacity_lots.json` (digest 4b9d1a29e57384bb)
-- roll: `results/idx_fut_carry_roll_step_reversal.json` (digest b02a377d05fb72e2)
-- open_capital: `results/idx_fut_carry_open_capital.json` (digest 400148ff97191161)
+- price: `results/idx_fut_carry_always_on_price.json` (digest d21f47def6d5219a)
+- capacity: `results/idx_fut_carry_capacity_lots.json` (digest 1e407ee9c080d3d4)
+- roll: `results/idx_fut_carry_roll_step_reversal.json` (digest 867b3c02a0f33b4a)
+- open_capital: `results/idx_fut_carry_open_capital.json` (digest 4b5254f42bb81e42)

@@ -5,10 +5,10 @@
  "evidence_cutoff": "2026-12-07",
  "decision_bar": "2026-12-07",
  "snapshot": "data/etf_premium/snap/2026-12-07.csv",
- "snapshot_symbols": 1547,
+ "snapshot_symbols": 1469,
  "nav_evidence": {
-  "status": "other session",
-  "session": "2026-12-04",
+  "status": "ok",
+  "session": "2026-12-07",
   "face": "results/etf_nav/source_dating.json"
  },
  "criteria": {
@@ -61,7 +61,7 @@
   "slope_annualised": 0.12099654941161608,
   "corr_median": 0.04602338420646848
  },
- "cash_annual_pct": 1.105,
+ "cash_annual_pct": 1.015,
  "legs": [
   {
    "symbol": "510760",
@@ -70,9 +70,20 @@
    "premium_pct": -0.191022,
    "premium_cny": -164.8,
    "stretched": false,
-   "leg_score": 0.440021,
-   "nav_evidence": null,
-   "premium_is_session_native": null,
+   "leg_score": 0.43982,
+   "nav_evidence": {
+    "status": "unproven",
+    "board_position": "UNDECIDABLE",
+    "sina_position": "UNDECIDABLE",
+    "sina_nav_date": "2026-12-07",
+    "board_nav": 1.2566,
+    "sina_nav": 1.2564,
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.254,
+    "move_pct": -0.7126
+   },
+   "premium_is_session_native": false,
    "roads": [],
    "verdict": "NOT_STRETCHED",
    "annual_ruler": null,
@@ -87,8 +98,19 @@
    "premium_cny": -135.64,
    "stretched": false,
    "leg_score": 0.633581,
-   "nav_evidence": null,
-   "premium_is_session_native": null,
+   "nav_evidence": {
+    "status": "same-session",
+    "board_position": "SAME_SESSION",
+    "sina_position": "SAME_SESSION",
+    "sina_nav_date": "2026-12-07",
+    "board_nav": 1.2088,
+    "sina_nav": 1.2089,
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.207,
+    "move_pct": 2.0287
+   },
+   "premium_is_session_native": true,
    "roads": [],
    "verdict": "NOT_STRETCHED",
    "annual_ruler": null,
@@ -99,12 +121,23 @@
    "symbol": "159655",
    "class": "crossborder",
    "amount_cny": 86141.0,
-   "premium_pct": 6.572927,
-   "premium_cny": 5661.99,
+   "premium_pct": 8.584423,
+   "premium_cny": 7394.71,
    "stretched": true,
-   "leg_score": 0.464461,
-   "nav_evidence": null,
-   "premium_is_session_native": null,
+   "leg_score": 0.46426,
+   "nav_evidence": {
+    "status": "unproven",
+    "board_position": "NO_DATA",
+    "sina_position": "UNDECIDABLE",
+    "sina_nav_date": "2026-12-07",
+    "board_nav": null,
+    "sina_nav": 1.759,
+    "days_beyond_session": null,
+    "board_missing": true,
+    "last_close": 1.91,
+    "move_pct": -0.676
+   },
+   "premium_is_session_native": false,
    "roads": [
     {
      "road": "A_buy_as_printed",
@@ -117,51 +150,51 @@
      "breakeven_tenure_windows": null,
      "breakeven_tenure_years": null,
      "pays_over_book_tenure": null,
-     "note": "baseline: pay 5662 CNY of premium once, substitute nothing, so there is neither a saving nor a give-up to compare"
+     "note": "baseline: pay 7395 CNY of premium once, substitute nothing, so there is neither a saving nor a give-up to compare"
     },
     {
      "road": "B_same_market_twin",
      "amount_cny": 86141.0,
-     "saving_cny_once": 3689.85,
-     "giveup_cny_per_window": 113.65,
-     "giveup_pp_per_year": 1.6623,
+     "saving_cny_once": 4030.91,
+     "giveup_cny_per_window": 113.48,
+     "giveup_pp_per_year": 1.6599,
      "windows_of_giveup_affordable": null,
-     "breakeven_convergence_p": 0.0308,
-     "breakeven_tenure_windows": 32.468,
-     "breakeven_tenure_years": 2.5768,
+     "breakeven_convergence_p": 0.028153,
+     "breakeven_tenure_windows": 35.521,
+     "breakeven_tenure_years": 2.8191,
      "pays_over_book_tenure": true,
      "floor_convergence_p": 0.5,
-     "note": "the swap pays for itself if the premium gap closes by more than 3.1% before exit; it takes 32.5 windows of give-up to eat the whole saving",
+     "note": "the swap pays for itself if the premium gap closes by more than 2.8% before exit; it takes 35.5 windows of give-up to eat the whole saving",
      "twin": {
       "symbol": "159502",
       "market": "us_sp500",
-      "premium_pct": 2.289422135161612,
+      "premium_pct": 3.90498694192265,
       "score": 0.3270740927462113,
-      "score_gap": 0.13738680881229182
+      "score_gap": 0.1371856420450418
      },
      "billing": {
       "published_line": {
        "line_pp": 3.0,
-       "leg_excess_pp": 3.5729,
-       "twin_excess_pp": 0.0,
-       "saving_pp": 3.5729,
-       "saving_cny": 3077.76,
-       "escapes_the_line": true,
-       "breakeven_convergence_p": 0.036925,
-       "verdict": "ESCAPES_THE_LINE"
+       "leg_excess_pp": 5.5844,
+       "twin_excess_pp": 0.905,
+       "saving_pp": 4.6794,
+       "saving_cny": 4030.91,
+       "escapes_the_line": false,
+       "breakeven_convergence_p": 0.028153,
+       "verdict": "TWIN_ALSO_ABOVE_THE_LINE"
       },
       "class_line": {
        "line_pp": 7.6364,
-       "leg_excess_pp": 0.0,
+       "leg_excess_pp": 0.948,
        "twin_excess_pp": 0.0,
-       "saving_pp": 0.0,
-       "saving_cny": 0.0,
-       "escapes_the_line": false,
-       "breakeven_convergence_p": null,
-       "verdict": "LEG_INSIDE_THE_LINE"
+       "saving_pp": 0.948,
+       "saving_cny": 816.64,
+       "escapes_the_line": true,
+       "breakeven_convergence_p": 0.13896,
+       "verdict": "ESCAPES_THE_LINE"
       },
       "class_line_state": "CALIBRATED",
-      "p_full": 0.0308,
+      "p_full": 0.028153,
       "flips_on_published_line": false,
       "flips_on_class_line": false
      }
@@ -169,23 +202,23 @@
     {
      "road": "C_drop_to_cash",
      "amount_cny": 86141.0,
-     "saving_cny_once": 5661.99,
-     "giveup_cny_per_window": 308.66,
+     "saving_cny_once": 7394.71,
+     "giveup_cny_per_window": 314.65,
      "giveup_pp_per_year": null,
      "windows_of_giveup_affordable": null,
-     "breakeven_convergence_p": 0.054514,
-     "breakeven_tenure_windows": 18.344,
-     "breakeven_tenure_years": 1.4559,
+     "breakeven_convergence_p": 0.04255,
+     "breakeven_tenure_windows": 23.502,
+     "breakeven_tenure_years": 1.8652,
      "pays_over_book_tenure": true,
      "floor_convergence_p": 0.5,
-     "note": "the swap pays for itself if the premium gap closes by more than 5.5% before exit; it takes 18.3 windows of give-up to eat the whole saving"
+     "note": "the swap pays for itself if the premium gap closes by more than 4.3% before exit; it takes 23.5 windows of give-up to eat the whole saving"
     }
    ],
    "verdict": "STRETCHED_ON_UNPROVEN_NAV",
    "annual_ruler": "SWAP",
    "rulers_disagree": false,
-   "unproven_reason": "NAV_UNPROVEN",
-   "note": "nothing on the evidence face places this leg's denominator on this session -- so the 5662 CNY premium and the 3% convergence below are arithmetic on an unproven denominator, and this face does not swap on them"
+   "unproven_reason": "NAV_MISSING_IN_BOARD",
+   "note": "the board carries no NAV for this session at all, so no denominator exists to price the premium against -- so the 7395 CNY premium and the 3% convergence below are arithmetic on an unproven denominator, and this face does not swap on them"
   },
   {
    "symbol": "513690",
@@ -194,9 +227,20 @@
    "premium_pct": -0.537634,
    "premium_cny": -463.69,
    "stretched": false,
-   "leg_score": 0.481775,
-   "nav_evidence": null,
-   "premium_is_session_native": null,
+   "leg_score": 0.481574,
+   "nav_evidence": {
+    "status": "unproven",
+    "board_position": "UNDECIDABLE",
+    "sina_position": "UNDECIDABLE",
+    "sina_nav_date": "2026-12-07",
+    "board_nav": 1.1215,
+    "sina_nav": 1.116,
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.11,
+    "move_pct": 0.5435
+   },
+   "premium_is_session_native": false,
    "roads": [],
    "verdict": "NOT_STRETCHED",
    "annual_ruler": null,
@@ -211,8 +255,19 @@
    "premium_cny": -970.68,
    "stretched": false,
    "leg_score": null,
-   "nav_evidence": null,
-   "premium_is_session_native": null,
+   "nav_evidence": {
+    "status": "unproven",
+    "board_position": "UNDECIDABLE",
+    "sina_position": "UNDECIDABLE",
+    "sina_nav_date": "2026-12-07",
+    "board_nav": 1.6908,
+    "sina_nav": 1.6961,
+    "days_beyond_session": null,
+    "board_missing": false,
+    "last_close": 1.677,
+    "move_pct": 0.0
+   },
+   "premium_is_session_native": false,
    "roads": [],
    "verdict": "NOT_STRETCHED",
    "annual_ruler": null,
@@ -225,25 +280,25 @@
   "legs": 5,
   "stretched_legs": 1,
   "roads_priced": 2,
-  "best_saving_cny": 5661.99,
-  "best_giveup_cny_per_window": 113.65,
+  "best_saving_cny": 7394.71,
+  "best_giveup_cny_per_window": 113.48,
   "rulers_disagreeing_legs": 0,
   "billing_flips": 0
  },
  "inputs": {
-  "key": "29f5f55f3aac786bab9b27712346a590a2323f649dd57fdd66f95345d8dffedd",
+  "key": "6d3019c4cf4a18bb4b79fe41926f9816a8d6cad0dcac4409e554a4fd2d0d34c4",
   "sig": {
    "panel_files": 1725,
-   "panel_bytes": 94131206,
-   "panel_newest_mtime_ns": 1796638470892654900,
+   "panel_bytes": 94131831,
+   "panel_newest_mtime_ns": 1796677580700896400,
    "panel_names_sha": "469d156b7e2bda77",
    "ticket": "TICKET-2026-12-07.json",
-   "ticket_sha": "f2ff35d333bed7e0",
+   "ticket_sha": "fc15c38d4f06c3a3",
    "snapshot": "2026-12-07.csv",
-   "snapshot_sha": "2bbd0b5f6e126204",
+   "snapshot_sha": "d93aee940ead3299",
    "script_sha": "82b8a9a7a99bfa7a",
    "swap_script_sha": "d0241298ce7c26c3",
-   "nav_evidence_sha": "99a389a0d4f02afd"
+   "nav_evidence_sha": "53db5c13a11546b3"
   }
  }
 }

@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-04 18:34:32",
- "elapsed_sec": 45.6,
- "evidence_cutoff": "2026-12-04",
- "bars": 1677,
+ "generated": "2026-12-07 20:15:41",
+ "elapsed_sec": 56.0,
+ "evidence_cutoff": "2026-12-07",
+ "bars": 1678,
  "question": "is the book's growth spread over its bars, or carried by a handful? priced with drop-best arms against a random-drop placebo",
  "criteria": {
   "k_drops": [
@@ -24,61 +24,61 @@
   "cost_bp": 10.0,
   "vol_target": 0.08,
   "carry": "ladder3 (GC007/GC014/GC028) commission charged",
-  "mean_exposure": 0.7112
+  "mean_exposure": 0.7113
  },
  "baseline": {
-  "cagr": 0.0908,
-  "sharpe": 0.952,
+  "cagr": 0.0911,
+  "sharpe": 0.955,
   "maxdd": -0.1259,
   "vol": 0.1003,
-  "years": 6.92
+  "years": 6.93
  },
- "top_share": 0.0623,
+ "top_share": 0.0622,
  "top_share_n": 10,
  "best_month": {
   "month": "2025-08",
-  "cagr_without_it": 0.0802,
-  "cagr_delta_pp": -1.06
+  "cagr_without_it": 0.0807,
+  "cagr_delta_pp": -1.04
  },
  "drops": [
   {
    "k": 1,
-   "cagr": 0.0851,
-   "sharpe": 0.905,
+   "cagr": 0.0854,
+   "sharpe": 0.909,
    "maxdd": -0.1259,
    "cagr_delta_pp": -0.57,
    "placebo_pct": 0.0,
-   "placebo_cagr_p05": 0.093,
-   "placebo_cagr_p50": 0.0945
+   "placebo_cagr_p05": 0.0933,
+   "placebo_cagr_p50": 0.0949
   },
   {
    "k": 5,
-   "cagr": 0.0686,
-   "sharpe": 0.76,
+   "cagr": 0.0689,
+   "sharpe": 0.764,
    "maxdd": -0.1259,
    "cagr_delta_pp": -2.22,
    "placebo_pct": 0.0,
-   "placebo_cagr_p05": 0.0908,
-   "placebo_cagr_p50": 0.0942
+   "placebo_cagr_p05": 0.0909,
+   "placebo_cagr_p50": 0.0946
   },
   {
    "k": 10,
-   "cagr": 0.0522,
-   "sharpe": 0.605,
+   "cagr": 0.0525,
+   "sharpe": 0.609,
    "maxdd": -0.1259,
    "cagr_delta_pp": -3.86,
    "placebo_pct": 0.0,
-   "placebo_cagr_p05": 0.0887,
-   "placebo_cagr_p50": 0.0939
+   "placebo_cagr_p05": 0.0889,
+   "placebo_cagr_p50": 0.0946
   }
  ],
  "panel": {
-  "n_instruments": 1654,
+  "n_instruments": 1657,
   "flips_repaired": 169,
-  "digest": "88a32646bfc409ac",
-  "bars_named": 5295,
+  "digest": "c706a3f31a238b60",
+  "bars_named": 5296,
   "first_bar": "2005-02-23",
-  "last_bar": "2026-12-04",
+  "last_bar": "2026-12-07",
   "covers": [
    "close",
    "open",
@@ -86,10 +86,10 @@
   ],
   "sibling_faces": {
    "priced_face": "prefixed (sh|sz<code>.csv; _dedupe prefers it)",
-   "priced_tail": "2026-12-04",
-   "bare_face_tail": "2026-12-04",
+   "priced_tail": "2026-12-07",
+   "bare_face_tail": "2026-12-07",
    "bare_face_symbols": 49,
-   "wide_face_tail": "2026-12-04",
+   "wide_face_tail": "2026-12-07",
    "wide_face_symbols": 1676,
    "priced_face_lags_bare_sessions": null
   }
@@ -110,7 +110,7 @@
    "years": 6.92
   },
   "note": "the sibling publishes NAV to its own cutoff; a headline difference is either the extra bars this face has or a second implementation -- the bar-level diff separates the two",
-  "headline_delta_pp": -0.55
+  "headline_delta_pp": -0.52
  },
  "bars_series": [
   {
@@ -6820,6 +6820,10 @@
   {
    "d": "2026-12-04",
    "r": -0.007408
+  },
+  {
+   "d": "2026-12-07",
+   "r": 0.002861
   }
  ],
  "notes": [
@@ -6829,14 +6833,14 @@
   "a book that survives losing its best 10 bars is a book; one that does not is a jackpot that already paid"
  ],
  "inputs": {
-  "panel_last_bar": "2026-12-04"
+  "panel_last_bar": "2026-12-07"
  },
  "verdict": {
   "state": "ROBUST_TO_TAILS",
-  "why": "the 10 best bars are only 6% of the up-move and the book keeps 57% of its cagr without its 10 best bars",
-  "top_share": 0.0623,
-  "cagr_after_drop5": 0.0686,
-  "cagr_after_drop10": 0.0522,
+  "why": "the 10 best bars are only 6% of the up-move and the book keeps 58% of its cagr without its 10 best bars",
+  "top_share": 0.0622,
+  "cagr_after_drop5": 0.0689,
+  "cagr_after_drop10": 0.0525,
   "placebo_pct_drop5": 0.0,
   "placebo_pct_drop10": 0.0
  }

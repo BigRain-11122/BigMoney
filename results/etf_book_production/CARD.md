@@ -24,14 +24,14 @@ Row 1 is the engine as coded (score off bar d's close, paid bar d's *open*); row
 
 **Panel digest:** `d271aab67d1e8200` (5296 bars x 1657 symbols, 2005-02-23->2026-12-07, covers close/open/amount) -- the executable sheet and the forward ledger print the same fingerprint only when all three priced one panel, on the same blocks.
 
-**Priced day: SAME_DAY** -- card 2026-12-07 / ticket 2026-12-07 / page 2026-12-07 (compared at 2026-12-08 08:53:40); this card, the executable sheet and the CEO page all priced the same closing bar.
+**Priced day: SAME_DAY** -- card 2026-12-07 / ticket 2026-12-07 / page 2026-12-07 (compared at 2026-12-08 10:47:42); this card, the executable sheet and the CEO page all priced the same closing bar.
 
-**Family coherence: MIXED_WORLDS** -- 11 faces priced 3 different panels (88a32646, c706a3f3, d271aab6): per-cell deltas across worlds are world differences, not rule effects.
-1 of 10 arms priced the card's own panel and keep their labels (buffer_k02); the 9 withheld one(s) still price another panel (buffer_k05, buffer_k05_cost20, buffer_k10, buffer_k20, buffer_k40, cost0, cost05, cost20, cost40), so their verdicts are not part of this reading.
+**Family coherence: MIXED_WORLDS** -- 11 faces priced 2 different panels (88a32646, d271aab6): per-cell deltas across worlds are world differences, not rule effects.
+6 of 10 arms priced the card's own panel and keep their labels (buffer_k02, buffer_k05, buffer_k10, buffer_k20, buffer_k40, cost0); the 4 withheld one(s) still price another panel (buffer_k05_cost20, cost05, cost20, cost40), so their verdicts are not part of this reading.
 
 **Label null: 96.3% REJECT** -- the same rule called an effect-free panel REJECT in that share of 20000 trials, so a published REJECT carries almost no information; the rare branch (NOT-SEPARABLE 3.7%, ADOPT 0.0%) is the one that reads.
 
-**Width floor: an extrapolation that holds its test point** (priced at the unseen k=0.30 the line predicted +0.419pp and the arm's own cells said +0.762pp -- gap 0.343pp against a 1.056pp tolerance) -- the name count is still continued past the last measured arm, but the point it never saw sits on the line.
+**Width floor: an extrapolation, and its own test point refutes it.** The name count comes from continuing a fitted line past its last measured arm; priced at the unseen k=0.30 the line predicted +0.387pp and the arm's own cells said +0.762pp -- gap 0.375pp against a 0.178pp tolerance, so the read-back face publishes REFUTED. Read the width as an extrapolation with no support at that distance, not as a measurement.
 
 **Today (2026-12-07 bar): HOLD: 2 bars until the next decision point** (last grid decision 2026-11-11).
 

@@ -1,23 +1,23 @@
 {
- "evidence_cutoff": "2026-12-04",
+ "evidence_cutoff": "2026-12-07",
  "clock": {
   "cell": "RED_COOL",
-  "asof": "2026-12-04",
+  "asof": "2026-12-07",
   "regime_state": "RED",
-  "regime_asof": "2026-12-04",
-  "days_in_state": 23
+  "regime_asof": "2026-12-07",
+  "days_in_state": 24
  },
  "ladder_cap": 0.2,
  "ladder_rule": "REGIME_GUARD v3 政体阶梯（RED 20%/ORANGE 50%/YELLOW 65%/GREEN 80%/GREEN×HOT 95%）",
  "engine": {
   "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）",
-  "as_of": "2026-12-04",
-  "close": 4.08,
-  "ma250": 4.6337,
-  "dd_from_250d_high": -0.1986,
+  "as_of": "2026-12-07",
+  "close": 4.063,
+  "ma250": 4.6315,
+  "dd_from_250d_high": -0.2019,
   "below_ma250": true,
-  "is_major_bear": false,
-  "position_cap": 0.8
+  "is_major_bear": true,
+  "position_cap": 0.2
  },
  "cap_sources": {
   "verdict": "CAP_SOURCES_AGREE",
@@ -29,7 +29,7 @@
   "other_rules": [
    {
     "source": "paper_engine",
-    "cap": 0.8,
+    "cap": 0.2,
     "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）"
    }
   ],
@@ -42,7 +42,7 @@
    },
    {
     "source": "paper_engine",
-    "cap": 0.8,
+    "cap": 0.2,
     "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）",
     "status": "other_rule"
    }
@@ -52,62 +52,50 @@
   {
    "name": "COMPOSITE-CE-01",
    "kind": "ladder",
-   "deployed_weight": 0.7733,
-   "deployed_cny": 766946.17,
-   "equity_cny": 991795.21,
+   "deployed_weight": 0.8696,
+   "deployed_cny": 865236.83,
+   "equity_cny": 994961.98,
    "status": "above_cap",
-   "gap_pp": 57.33,
-   "headroom_pp": -57.33,
-   "multiple_of_cap": 3.87,
-   "excess_cny": 568587.13
+   "gap_pp": 66.96,
+   "headroom_pp": -66.96,
+   "multiple_of_cap": 4.35,
+   "excess_cny": 666244.43
   },
   {
    "name": "COMPOSITE-CE-02",
    "kind": "ladder",
-   "deployed_weight": 0.7662,
-   "deployed_cny": 749531.03,
-   "equity_cny": 978249.89,
+   "deployed_weight": 0.7666,
+   "deployed_cny": 751323.4,
+   "equity_cny": 980042.27,
    "status": "above_cap",
-   "gap_pp": 56.62,
-   "headroom_pp": -56.62,
+   "gap_pp": 56.66,
+   "headroom_pp": -56.66,
    "multiple_of_cap": 3.83,
-   "excess_cny": 553881.05
+   "excess_cny": 555314.95
   },
   {
    "name": "ETF-BOOK (beta x vol target, own rule)",
    "kind": "own_rule",
    "deployed_weight": 0.4316,
-   "deployed_cny": 431074.2,
+   "deployed_cny": 431161.5,
    "equity_cny": 1000000.0,
    "status": "own_rule",
    "gap_pp": 23.16,
    "headroom_pp": -23.16,
    "multiple_of_cap": 2.16,
-   "excess_cny": 231074.2
+   "excess_cny": 231161.5
   },
   {
    "name": "VOLATILITY-CE-01",
    "kind": "ladder",
-   "deployed_weight": 0.4043,
-   "deployed_cny": 401017.15,
-   "equity_cny": 991861.96,
+   "deployed_weight": 0.4047,
+   "deployed_cny": 401605.21,
+   "equity_cny": 992450.02,
    "status": "above_cap",
-   "gap_pp": 20.43,
-   "headroom_pp": -20.43,
+   "gap_pp": 20.47,
+   "headroom_pp": -20.47,
    "multiple_of_cap": 2.02,
-   "excess_cny": 202644.76
-  },
-  {
-   "name": "ENGULF-CE-01",
-   "kind": "ladder",
-   "deployed_weight": 0.0495,
-   "deployed_cny": 48934.76,
-   "equity_cny": 988978.71,
-   "status": "inside_cap",
-   "gap_pp": -15.05,
-   "headroom_pp": 15.05,
-   "multiple_of_cap": 0.25,
-   "excess_cny": 0.0
+   "excess_cny": 203115.21
   },
   {
    "name": "DROUGHT-CE-01",
@@ -115,6 +103,18 @@
    "deployed_weight": 0.0,
    "deployed_cny": 0,
    "equity_cny": 994450.43,
+   "status": "inside_cap",
+   "gap_pp": -20.0,
+   "headroom_pp": 20.0,
+   "multiple_of_cap": 0.0,
+   "excess_cny": 0.0
+  },
+  {
+   "name": "ENGULF-CE-01",
+   "kind": "ladder",
+   "deployed_weight": 0.0,
+   "deployed_cny": 0,
+   "equity_cny": 988582.44,
    "status": "inside_cap",
    "gap_pp": -20.0,
    "headroom_pp": 20.0,
@@ -135,25 +135,32 @@
   }
  ],
  "under_engine": {
-  "cap": 0.8,
+  "cap": 0.2,
   "n_compared": 6,
-  "n_above": 0,
-  "total_excess_cny": null,
-  "n_excess_measured": 0,
-  "worst_above": null,
+  "n_above": 3,
+  "total_excess_cny": 1424674.59,
+  "n_excess_measured": 3,
+  "worst_above": {
+   "name": "COMPOSITE-CE-01",
+   "deployed_weight": 0.8696,
+   "gap_pp": 66.96,
+   "excess_cny": 666244.43
+  },
   "rule": "风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）",
-  "verdict": "INSIDE_CAP"
+  "verdict": "ABOVE_CAP"
  },
  "last_day_moves": {
-  "date": "2026-12-04",
-  "prev_date": "2026-12-03",
+  "date": "2026-12-07",
+  "prev_date": "2026-12-04",
   "accounts": {
    "COMPOSITE-CE-01": {
-    "prev_weight": 0.9601,
-    "entries": []
+    "prev_weight": 0.7733,
+    "entries": [
+     "513500"
+    ]
    },
    "COMPOSITE-CE-02": {
-    "prev_weight": 0.7984,
+    "prev_weight": 0.7662,
     "entries": []
    },
    "DROUGHT-CE-01": {
@@ -161,7 +168,7 @@
     "entries": []
    },
    "ENGULF-CE-01": {
-    "prev_weight": 0.0508,
+    "prev_weight": 0.0495,
     "entries": []
    },
    "NEEDLE-DE-01": {
@@ -169,7 +176,7 @@
     "entries": []
    },
    "VOLATILITY-CE-01": {
-    "prev_weight": 0.4042,
+    "prev_weight": 0.4043,
     "entries": []
    }
   }
@@ -180,13 +187,13 @@
   "n_compared": 6,
   "n_above": 3
  },
- "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 80%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 77.3%（超 57.3pp，是帽子的 3.87 倍）。该户上一交易日 96.0%。按帽子折算，已能折算的 3 户合计高出 1325113 元（其中 COMPOSITE-CE-01 一户 568587 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 80% 单户总仓位帽重判：6 户全部在帽子以内。",
+ "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 20%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 87.0%（超 67.0pp，是帽子的 4.35 倍）。该户上一交易日 77.3%；当日有 1 笔新开仓（513500）。按帽子折算，已能折算的 3 户合计高出 1424675 元（其中 COMPOSITE-CE-01 一户 666244 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 20% 单户总仓位帽重判：还有 3/6 户在上方（最高 COMPOSITE-CE-01 仓位 87.0%，超 67.0pp）。这两顶帽子折算的是同一批账户、同一笔钱（就是上面那 1424675 元），不是第二处亏空。",
  "engine_caps_seen": {
-  "COMPOSITE-CE-01_paper.json": 0.8,
-  "COMPOSITE-CE-02_paper.json": 0.8,
-  "DROUGHT-CE-01_paper.json": 0.8,
-  "ENGULF-CE-01_paper.json": 0.8,
-  "NEEDLE-DE-01_paper.json": 0.8,
-  "VOLATILITY-CE-01_paper.json": 0.8
+  "COMPOSITE-CE-01_paper.json": 0.2,
+  "COMPOSITE-CE-02_paper.json": 0.2,
+  "DROUGHT-CE-01_paper.json": 0.2,
+  "ENGULF-CE-01_paper.json": 0.2,
+  "NEEDLE-DE-01_paper.json": 0.2,
+  "VOLATILITY-CE-01_paper.json": 0.2
  }
 }
