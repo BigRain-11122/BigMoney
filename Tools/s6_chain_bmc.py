@@ -3785,6 +3785,25 @@ LEGS = [
     ("etf_book_capacity_partial_fill",
      ["python", "scripts/etf_book_capacity_partial_fill.py", "--check"],
      ["python", "scripts/etf_book_capacity_partial_fill.py"]),
+    # r2643: three faces in this repo answered "how much can this book hold" with 1% ADV
+    # ceilings of 0.94M, 4.59M and 20M. This leg puts two ADV rulers (the fill bar's own
+    # traded value / the name's 20-bar median) x three quantiles side by side on ONE book
+    # and ONE fill list: the 20,000,000 floor is 13.2%-24.0% of ADV, not 1% (1% capacity
+    # 0.83-0.94M). Its check reproduces the published `etf_book_capacity_rule` flat-arm
+    # ceiling to 2e-6 and re-derives the tail x smoothing identity.
+    ("etf_book_capacity_ruler_matrix",
+     ["python", "scripts/etf_book_capacity_ruler_matrix.py", "check"],
+     ["python", "scripts/etf_book_capacity_ruler_matrix.py", "run"]),
+    # r2644: r2643 measured the walkforward 5-name book and said so -- the delivered basket
+    # is `nobond_vt08` (bond-free, 8% vol target), whose de-levered size asks a smaller share
+    # of ADV for the same NAV. Reading its own engine diag back into fills: the 20,000,000
+    # floor is 10.7%-25.1% of ADV (mean scale 0.697, full size only 15.5% of rebalances) and
+    # 1% participation buys 0.80-1.88M. The check refuses a face whose CAGR no longer
+    # reproduces `etf_nobond_vt.json`'s nobond_vt08 (absolute drift 0.0, tol 1e-6) -- the
+    # fills would then not be the production book's.
+    ("etf_book_capacity_production_fills",
+     ["python", "scripts/etf_book_capacity_production_fills.py", "check"],
+     ["python", "scripts/etf_book_capacity_production_fills.py", "run"]),
     # r2570: r1773's "stretched = 3.0pp over the basket" is ONE number applied to every asset
     # class the ticket can hold, and it was read off domestic equity funds. Measured on the
     # premium panel (48 funds, 2020-01-02..2026-09-24): bond p95 = 0.31pp, commodity 2.83pp,

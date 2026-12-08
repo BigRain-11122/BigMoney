@@ -1,0 +1,116 @@
+{
+ "ts": "2026-12-09 07:00:22",
+ "evidence_cutoff": "2026-12-08",
+ "script": "scripts/etf_book_capacity_production_fills.py",
+ "book": {
+  "label": "nobond_vt08",
+  "engine": "etf_robust_pf.open_to_open_equity",
+  "universe": 1548,
+  "n_hold": 5,
+  "rebal": 20,
+  "vol_target": 0.08,
+  "cost": 0.001,
+  "flips_repaired": 169,
+  "turnover_mean": 1.0691,
+  "fills": 84,
+  "fills_missing_adv_any": 0,
+  "cagr": 0.1137,
+  "sharpe": 1.121,
+  "maxdd": -0.1021
+ },
+ "size": {
+  "n": 84,
+  "mean": 0.696658,
+  "median": 0.705338,
+  "min": 0.297467,
+  "max": 1.0,
+  "share_full_size": 0.154762,
+  "share_below_half": 0.214286
+ },
+ "rulers": {
+  "adv_1d": {
+   "p50": 5.32902235627577e-09,
+   "p90": 8.697176352496197e-09,
+   "p99": 1.0490262071047457e-08
+  },
+  "adv_20d_median": {
+   "p50": 5.378488861481109e-09,
+   "p90": 9.343142045595645e-09,
+   "p99": 1.2566079603568901e-08
+  }
+ },
+ "capacity_cny": {
+  "adv_1d": {
+   "cap_1_pct": {
+    "p50": 1876516.8,
+    "p90": 1149798.5,
+    "p99": 953265.0
+   },
+   "cap_5_pct": {
+    "p50": 9382584.0,
+    "p90": 5748992.3,
+    "p99": 4766325.2
+   }
+  },
+  "adv_20d_median": {
+   "cap_1_pct": {
+    "p50": 1859258.3,
+    "p90": 1070303.8,
+    "p99": 795793.1
+   },
+   "cap_5_pct": {
+    "p50": 9296291.4,
+    "p90": 5351518.8,
+    "p99": 3978965.7
+   }
+  }
+ },
+ "floor_cny": 20000000.0,
+ "floor_participation": {
+  "adv_1d": {
+   "p50": 0.10658,
+   "p90": 0.173944,
+   "p99": 0.209805
+  },
+  "adv_20d_median": {
+   "p50": 0.10757,
+   "p90": 0.186863,
+   "p99": 0.251322
+  }
+ },
+ "spread": {
+  "tail_factor_p90_over_p50": 1.632,
+  "smooth_factor_1d_over_20d_at_p50": 0.9908,
+  "total_strictness_1d_p90_over_20d_p50": 1.617,
+  "identity_tail_times_smooth": 1.617,
+  "units": "strictness ratios: >1 means the numerator ruler allows a smaller book"
+ },
+ "vs_walkforward_5name": {
+  "parent_path": "results/etf_book_capacity_ruler_matrix.json",
+  "parent_cutoff": "2026-12-08",
+  "ratio": {
+   "adv_1d": {
+    "p50": 1.2485,
+    "p90": 1.2184,
+    "p99": 1.3636
+   },
+   "adv_20d_median": {
+    "p50": 1.2286,
+    "p90": 1.2842,
+    "p99": 2.5512
+   }
+  }
+ },
+ "reproduction": {
+  "status": "REPRODUCED",
+  "mine_cagr": 0.1137,
+  "parent_cagr": 0.1137,
+  "abs_drift": 0.0,
+  "tol": 1e-06,
+  "parent_path": "results/etf_nobond_vt.json",
+  "parent_cutoff": "2026-12-08"
+ },
+ "verdict": "FLOOR_IS_MULTI_PERCENT",
+ "rule": "capacity = cap / quantile(max_i |dw_i| / adv_i); participation scales linearly in NAV",
+ "method_note": "Fills are read off the production engine's own diag (selected names + the vol-target scale in force at each rebalance), so the weight path is the one the printed CAGR used -- not a re-derivation. ADV is read one bar before the fill on both rulers. The vol target de-levers, so the same NAV is a smaller trade; the ratio to the walkforward book is that scale effect, printed beside the mean scale rather than argued."
+}

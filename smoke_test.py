@@ -8401,6 +8401,23 @@ def main() -> int:
              "scripts/etf_book_capacity_partial_fill.py", ["--selftest"]),
             ("product: etf_book_capacity_partial_fill (verdict and gate reading re-derive)",
              "scripts/etf_book_capacity_partial_fill.py", ["--check"]),
+            # r2643: two ADV rulers on one book. Selftest pins the percent-vs-fraction unit
+            # (the r1292 trap), the spike-robust 20d median (a huge print on the fill bar
+            # must not move it), the missing-ADV counter, the three-way verdict, the capacity
+            # table keys and the tail x smoothing identity.
+            ("product: etf_book_capacity_ruler_matrix (two rulers, unit trap, verdicts)",
+             "scripts/etf_book_capacity_ruler_matrix.py", ["--selftest"]),
+            ("product: etf_book_capacity_ruler_matrix (verdict and reproduction re-derive)",
+             "scripts/etf_book_capacity_ruler_matrix.py", ["check"]),
+            # r2644: the production book's own fills (scale/n_hold off the engine diag).
+            # Selftest pins the fill rebuild (weights sum to the vol-target scale, first fill
+            # starts from cash, a wrong-width diag raises), the scale statistics, the
+            # inverse-capacity arithmetic and the PARENT_ABSENT state; check refuses a face
+            # whose CAGR no longer reproduces etf_nobond_vt.json's nobond_vt08.
+            ("product: etf_book_capacity_production_fills (fill rebuild, scale, capacity)",
+             "scripts/etf_book_capacity_production_fills.py", ["selftest"]),
+            ("product: etf_book_capacity_production_fills (verdict and reproduction re-derive)",
+             "scripts/etf_book_capacity_production_fills.py", ["check"]),
             # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
             # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
             # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of
