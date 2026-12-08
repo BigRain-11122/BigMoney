@@ -1,7 +1,7 @@
 {
- "schema": "three-book-breadth/v1",
+ "schema": "three-book-breadth/v2",
  "face": "three_book_breadth",
- "generated": "2026-12-08T12:30:43+08:00",
+ "generated": "2026-12-08T12:52:11+08:00",
  "evidence_cutoff": "2026-12-07",
  "question": "do the three books add up to three independent bets?",
  "window": {
@@ -226,6 +226,64 @@
     }
    }
   },
+  "trailing_8pct": {
+   "window": 60,
+   "units": "%/day at 8% vol, each bar sized by target/vol(t-1)",
+   "status": "ok",
+   "n_days": 77,
+   "n_bars_used": 1617,
+   "by_book": {
+    "etf": {
+     "cond_mean_pct": -1.2366,
+     "cond_median_pct": -1.0957,
+     "uncond_mean_pct": 0.0437
+    },
+    "cb": {
+     "cond_mean_pct": -0.099,
+     "cond_median_pct": -0.0551,
+     "uncond_mean_pct": 0.0099
+    },
+    "carry": {
+     "cond_mean_pct": 0.2129,
+     "cond_median_pct": 0.1725,
+     "uncond_mean_pct": 0.0584
+    }
+   },
+   "vol_at_stress_pct": {
+    "etf": 10.1606,
+    "cb": 11.0083,
+    "carry": 30652.0671
+   },
+   "vol_full_sample_pct": {
+    "etf": 10.4394,
+    "cb": 12.8753,
+    "carry": 35508.6857
+   },
+   "vol_units": {
+    "etf": "% annualised",
+    "cb": "% annualised",
+    "carry": "index points per lot per day, annualised (carry's own unit)"
+   },
+   "risk_gap_pp": {
+    "etf": -0.2788,
+    "cb": -1.867,
+    "carry": -4856.6186
+   },
+   "verdict": "HEDGES_MIXED_IN_STRESS",
+   "full_window_on_same_days_pct": {
+    "etf": -1.1227,
+    "cb": -0.0756,
+    "carry": 0.2214
+   },
+   "ruler_gap_pp": {
+    "etf": -0.1139,
+    "cb": -0.0234,
+    "carry": -0.0085
+   },
+   "n_days_dropped_warmup": 7,
+   "verdict_robust": true,
+   "reading": "SAME_VERDICT_UNDER_BOTH_RULERS"
+  },
   "cond_corr": {
    "etf_cb": 0.2007,
    "etf_carry": 0.2322,
@@ -246,6 +304,33 @@
    "rules": "cond corr(etf,cb) or cond corr(etf,carry) > line -> CO_MOVE; else both scaled conditional means > 0 -> LEAN; one of two -> MIXED; neither -> NEUTRAL"
   }
  },
+ "trailing_breadth": {
+  "question": "does the breadth reading survive a ruler that sizes each bar on vol(t-1) instead of the full-sample vol?",
+  "window_bars": 1617,
+  "warmup_bars_dropped": 60,
+  "corr": [
+   [
+    1.0,
+    0.071529,
+    -0.034625
+   ],
+   [
+    0.071529,
+    1.0,
+    0.037803
+   ],
+   [
+    -0.034625,
+    0.037803,
+    1.0
+   ]
+  ],
+  "participation": 2.984591,
+  "participation_full_window": 2.975537,
+  "delta": 0.0091,
+  "verdict": "THREE_BOOKS_NEARLY_THREE_BETS",
+  "verdict_full_window": "THREE_BOOKS_NEARLY_THREE_BETS"
+ },
  "company_breadth": {
   "within_book_n_eff": 1.284,
   "source": "results/etf_robust_grid_books.json",
@@ -263,5 +348,5 @@
   },
   "ann_days": 244.0
  },
- "sentence": "三本书在日收益层面约等于 2.98 个独立赌注（相关矩阵特征值参与率，bootstrap 90% 带 2.92~2.99）；压力日（ETF 最差 5% 的 84 天）按 8% 风险口径：可转债 -0.10%/日、carry +0.19%/日（无条件 +0.02% / +0.05%）-> HEDGES_MIXED_IN_STRESS。书内 n_eff 1.284（r2605 面读数）x 书间 2.98 = 公司级约 3.82 个独立赌注（块独立假设下）。"
+ "sentence": "三本书在日收益层面约等于 2.98 个独立赌注（相关矩阵特征值参与率，bootstrap 90% 带 2.92~2.99）；压力日（ETF 最差 5% 的 84 天）按 8% 风险口径：可转债 -0.10%/日、carry +0.19%/日（无条件 +0.02% / +0.05%）-> HEDGES_MIXED_IN_STRESS。换成 t-1 已知波动定仓（因果尺）后压力日读数：可转债 -0.10%/日、carry +0.21%/日 -> SAME_VERDICT_UNDER_BOTH_RULERS；书间 PR +0.009（全窗 2.976 -> 因果 2.985）。书内 n_eff 1.284（r2605 面读数）x 书间 2.98 = 公司级约 3.82 个独立赌注（块独立假设下）。"
 }

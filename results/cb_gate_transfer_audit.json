@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T07:37:17",
+ "generated": "2026-12-08T12:57:55",
  "face": "cb_gate_transfer_audit",
  "question": "the gate that was deepened for six faces -- which book does it measure, and can it be put on the money we actually run?",
  "evidence_cutoff": "2026-12-07",
@@ -54,12 +54,12 @@
  "production_book": {
   "present": true,
   "label": "nobond_vt08",
-  "cagr": 0.1148,
-  "sharpe": 1.131,
+  "cagr": 0.1132,
+  "sharpe": 1.117,
   "maxdd": -0.1021,
   "vol": 0.1049,
-  "years": 6.92,
-  "evidence_cutoff": "2026-12-04",
+  "years": 6.93,
+  "evidence_cutoff": "2026-12-07",
   "caliber": "decide at close t, own from open t+1 (entry_lag=1) vs the decision bar's own open (entry_lag=0, every printed number)",
   "inputs": "six-factor cross-sectional rank (mom_12_1 / price_position / drawdown_60 / adx_14 positive, vol_60 / intraday_range negative) plus an 8% volatility target"
  },
@@ -88,21 +88,21 @@
   {
    "dimension": "cagr_pct",
    "gate_book": 8.45,
-   "production_book": 11.48,
+   "production_book": 11.32,
    "same_domain": false,
    "why": "different asset book, different return source"
   },
   {
    "dimension": "sharpe",
    "gate_book": 0.831,
-   "production_book": 1.131,
+   "production_book": 1.117,
    "same_domain": false,
    "why": "different book"
   },
   {
    "dimension": "derisk_mechanism",
    "gate_book": "valuation gate: cheapness pct >= 0.80 -> keep=0.25",
-   "production_book": "volatility target 8%% (position scaling on realised covariance)",
+   "production_book": "volatility target 8% (position scaling on realised covariance)",
    "same_domain": false,
    "why": "two different de-risking levers; stacking them would be the same fact counted twice (r2432 family)"
   }

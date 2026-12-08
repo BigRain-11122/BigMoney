@@ -7,7 +7,7 @@
 - **判词 `GATE_INPUT_ABSENT_ON_THE_PRODUCTION_BOOK`**。
 - 闸的门读的是 **cheapness percentile over the convertible-bond pool (cb_drawdown_anatomy.cheapness_series -> pct_series)**。
 - 它量在 1066 只转债、4717 根 bar（2007-07-12 ~ 2026-12-07）的池子上；生产书 `nobond_vt08` 的输入是 six-factor cross-sectional rank (mom_12_1 / price_position / drawdown_60 / adx_14 positive, vol_60 / intraday_range negative) plus an 8% volatility target。
-- 两本书的最深坑差得很远：闸的书 **-25.16%**，生产书 **-10.21%**；年化 **8.45%** vs **11.48%**。
+- 两本书的最深坑差得很远：闸的书 **-25.16%**，生产书 **-10.21%**；年化 **8.45%** vs **11.32%**。
 - 闸在自己的书上早就判负了：`NO_BAND_PAYS_FOR_ITSELF`（0/78 格保险划算）与 `SIZING_NEVER_PREFERS_THE_BAND + KILL_WINDOW_IS_1.32PP_WIDE`。
 
 ## 对照表
@@ -17,9 +17,9 @@
 | asset_domain | convertible-bond pool (1066 codes, 4717 bars) | ETF universe (nobond arms; cross-border legs included) | **否** | one book trades convertible bonds, the other trades ETFs |
 | gate_input | cheapness percentile over the convertible-bond pool (cb_drawdown_anatomy.cheapness_series -> pct_series) | six-factor cross-sectional rank (mom_12_1 / price_position / drawdown_60 / adx_14 positive, vol_60 / intraday_range negative) plus an 8% volatility target | **否** | the gate reads a cheapness percentile that the production book has no such series for; scaling the line does not create the input |
 | worst_hole | -25.16 | -10.21 | **否** | the gate was tuned on a book that digs roughly twice as deep |
-| cagr_pct | 8.45 | 11.48 | **否** | different asset book, different return source |
-| sharpe | 0.831 | 1.131 | **否** | different book |
-| derisk_mechanism | valuation gate: cheapness pct >= 0.80 -> keep=0.25 | volatility target 8%% (position scaling on realised covariance) | **否** | two different de-risking levers; stacking them would be the same fact counted twice (r2432 family) |
+| cagr_pct | 8.45 | 11.32 | **否** | different asset book, different return source |
+| sharpe | 0.831 | 1.117 | **否** | different book |
+| derisk_mechanism | valuation gate: cheapness pct >= 0.80 -> keep=0.25 | volatility target 8% (position scaling on realised covariance) | **否** | two different de-risking levers; stacking them would be the same fact counted twice (r2432 family) |
 
 ## 两条出路（不是旋钮）
 

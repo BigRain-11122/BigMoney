@@ -203,7 +203,7 @@ def compare_rows(gate_input, gate_book, prod):
         "dimension": "derisk_mechanism",
         "gate_book": "valuation gate: cheapness pct >= %.2f -> keep=%.2f"
                      % (float(gate_input.get("gate_q") or 0), float(gate_input.get("keep") or 0)),
-        "production_book": "volatility target 8%% (position scaling on realised covariance)",
+        "production_book": "volatility target 8% (position scaling on realised covariance)",
         "same_domain": False,
         "why": "two different de-risking levers; stacking them would be the same fact "
                "counted twice (r2432 family)",

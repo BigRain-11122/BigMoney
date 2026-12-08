@@ -58,7 +58,7 @@ import three_book_wallet as W
 FACE = os.path.join(ROOT, "results", "three_book_breadth.json")
 DOC = os.path.join(ROOT, "research", "THREE-BOOK-BREADTH.md")
 RESMD = os.path.join(ROOT, "results", "three_book_breadth.md")
-SCHEMA = "three-book-breadth/v1"
+SCHEMA = "three-book-breadth/v2"
 
 ORDER = ["etf", "cb", "carry"]
 TZ = timezone(timedelta(hours=8))
@@ -67,6 +67,7 @@ BLOCK = 20               # circular block bootstrap block length, bars
 REPS = 2000              # bootstrap draws
 SEED = 20261208          # fixed so reruns are byte-identical
 ROLL = 60                # rolling PR window, bars
+TRAIL = 60               # trailing vol window for the causal risk ruler, bars
 NEAR_THREE = 2.5         # verdict thresholds on the daily PR
 ABOUT_TWO = 1.75
 STRESS_CORR_LINE = 0.30  # conditional corr above this = hedges co-move in stress
@@ -185,6 +186,40 @@ def by_year(df) -> dict:
     return out
 
 
+def trailing_vol(ser, win=TRAIL, ann=W.ANN_DAYS):
+    """Realised vol as known at the close of bar t-1 (strictly causal).
+
+    `W.vol_scale` divides by the FULL-SAMPLE vol, which is a ruler that only exists
+    after the fact: on 2020-03-16 it already knows how violent April will be.  A risk
+    budget sizes positions with what it has seen, so the stress block is re-priced on
+    this ruler as well and the two are printed side by side instead of picking one.
+    """
+    r = pd.Series(ser, dtype=float)
+    v = r.rolling(win, min_periods=win).std(ddof=1) * math.sqrt(ann)
+    return v.shift(1)
+
+
+# A trailing vol this small is float residue on a flat stretch, not a risk budget.
+# Without the floor the implied leverage is 1e9x and every reading becomes a lie.
+TRAIL_VOL_FLOOR = 0.01
+
+
+def vol_scale_trailing(ser, win=TRAIL, target=W.TARGET_VOL, floor=TRAIL_VOL_FLOOR):
+    """Scale each bar by target / vol_known_at_t_minus_1 (causal, no look-ahead)."""
+    r = pd.Series(ser, dtype=float)
+    v = trailing_vol(r, win).clip(lower=floor)
+    return r * (target / v)
+
+
+def vol_scale_trailing_df(df, win=TRAIL, target=W.TARGET_VOL, floor=TRAIL_VOL_FLOOR):
+    """Column-wise causal vol scaling, column order preserved."""
+    cols = list(df.columns)
+    return pd.DataFrame(
+        {k: vol_scale_trailing(df[k], win, target, floor) for k in cols},
+        index=df.index,
+    )[cols]
+
+
 def _cond_corr(sub, a, b):
     x = sub[a].to_numpy(dtype=float)
     y = sub[b].to_numpy(dtype=float)
@@ -194,13 +229,32 @@ def _cond_corr(sub, a, b):
     return round(float(np.corrcoef(x, y)[0, 1]), 4)
 
 
-def stress_block(df, scaled, q=STRESS_Q) -> dict:
-    """Conditional reading on the ETF book's worst `q` days.  Two rulers, because the
-    three books are not in the same units:
+def stress_verdict(cond_corr, pos) -> str:
+    """The stress rule, in one place so the two rulers cannot drift apart."""
+    if cond_corr["etf_cb"] is not None and (
+            cond_corr["etf_cb"] > STRESS_CORR_LINE
+            or (cond_corr["etf_carry"] or 0.0) > STRESS_CORR_LINE):
+        return "HEDGES_CO_MOVE_IN_STRESS"
+    if pos["cb"] and pos["carry"]:
+        return "HEDGES_LEAN_AGAINST_STRESS"
+    if pos["cb"] or pos["carry"]:
+        return "HEDGES_MIXED_IN_STRESS"
+    return "HEDGES_NEUTRAL_IN_STRESS"
+
+
+def stress_block(df, scaled, tscaled=None, q=STRESS_Q) -> dict:
+    """Conditional reading on the ETF book's worst `q` days.  Three rulers, because
+    the three books are not in the same units and because "8% vol" is itself two
+    different instructions:
       * native: etf/cb in bp/day of NAV, carry in index points per lot per day
         (carry's published unit -- printing it as 'bp' would be a unit lie);
-      * scaled: every book scaled to the same 8% vol budget, so the numbers are
-        comparable risk-normalized %/day.  This is the ruler the verdict uses."""
+      * scaled (full-window): each book scaled by its FULL-SAMPLE vol.  This is the
+        ruler r2606 printed; it is a look-ahead on the risk side and is kept only as
+        the reference the trailing ruler is compared against;
+      * trailing: each bar scaled by target / vol known at t-1.  This is what a risk
+        budget could actually have done, so it is the ruler the robustness verdict
+        uses.  Where the two disagree, the disagreement is printed, not averaged.
+    """
     etf = df["etf"]
     thr = float(np.quantile(etf.to_numpy(dtype=float), q))
     mask = etf <= thr
@@ -234,16 +288,66 @@ def stress_block(df, scaled, q=STRESS_Q) -> dict:
     }
     win = {k: round(float((sub[k] > 0).mean()), 4) for k in ("cb", "carry")}
     pos = {k: ris[k]["cond_mean_pct"] > 0 for k in ("cb", "carry")}
-    if cond_corr["etf_cb"] is not None and (
-            cond_corr["etf_cb"] > STRESS_CORR_LINE
-            or (cond_corr["etf_carry"] or 0.0) > STRESS_CORR_LINE):
-        sv = "HEDGES_CO_MOVE_IN_STRESS"
-    elif pos["cb"] and pos["carry"]:
-        sv = "HEDGES_LEAN_AGAINST_STRESS"
-    elif pos["cb"] or pos["carry"]:
-        sv = "HEDGES_MIXED_IN_STRESS"
-    else:
-        sv = "HEDGES_NEUTRAL_IN_STRESS"
+    sv = stress_verdict(cond_corr, pos)
+
+    # ---- trailing (causal) ruler -------------------------------------------
+    trail = {
+        "window": TRAIL,
+        "units": "%/day at 8% vol, each bar sized by target/vol(t-1)",
+        "status": "not_provided",
+    }
+    if tscaled is not None:
+        ok = tscaled.notna().all(axis=1) & mask
+        tsub = tscaled[ok]
+        trail = {
+            "window": TRAIL,
+            "units": "%/day at 8% vol, each bar sized by target/vol(t-1)",
+            "status": "ok",
+            "n_days": int(ok.sum()),
+            "n_bars_used": int(tscaled.notna().all(axis=1).sum()),
+            "by_book": {
+                k: {
+                    "cond_mean_pct": round(float(tsub[k].mean()) * 100.0, 4),
+                    "cond_median_pct": round(float(tsub[k].median()) * 100.0, 4),
+                    "uncond_mean_pct": round(
+                        float(tscaled[k].dropna().mean()) * 100.0, 4),
+                } for k in ORDER
+            },
+            "vol_at_stress_pct": {
+                k: round(float(trailing_vol(df[k])[ok].mean()) * 100.0, 4)
+                for k in ORDER
+            },
+            "vol_full_sample_pct": {
+                k: round(float(W.daily_vol(df[k])) * 100.0, 4) for k in ORDER
+            },
+            "vol_units": {
+                "etf": "% annualised",
+                "cb": "% annualised",
+                "carry": "index points per lot per day, annualised (carry's own unit)",
+            },
+        }
+        trail["risk_gap_pp"] = {
+            k: round(trail["vol_at_stress_pct"][k] - trail["vol_full_sample_pct"][k], 4)
+            for k in ORDER
+        }
+        tpos = {k: trail["by_book"][k]["cond_mean_pct"] > 0 for k in ("cb", "carry")}
+        trail["verdict"] = stress_verdict(cond_corr, tpos)
+        # Same days on both rulers.  The trailing scaler needs 60 warm-up bars, so 7 of
+        # the 84 stress days have no causal reading; comparing 77 days against 84 would
+        # print the sample change as a ruler change (r2386: one ruler, or say why not).
+        same = {k: round(float(scaled[ok][k].mean()) * 100.0, 4) for k in ORDER}
+        trail["full_window_on_same_days_pct"] = same
+        trail["ruler_gap_pp"] = {
+            k: round(trail["by_book"][k]["cond_mean_pct"] - same[k], 4) for k in ORDER
+        }
+        trail["n_days_dropped_warmup"] = int(mask.sum()) - int(ok.sum())
+        trail["verdict_robust"] = bool(trail["verdict"] == sv)
+        if trail["verdict_robust"]:
+            trail["reading"] = "SAME_VERDICT_UNDER_BOTH_RULERS"
+        else:
+            trail["reading"] = ("VERDICT_DEPENDS_ON_THE_RULER: full-window %s vs "
+                                "trailing %s" % (sv, trail["verdict"]))
+
     return {
         "q": q,
         "rule": "ETF daily return <= its %.0f%% quantile" % (q * 100),
@@ -256,6 +360,7 @@ def stress_block(df, scaled, q=STRESS_Q) -> dict:
             "units": "%/day at 8% vol (each book scaled to the same risk budget)",
             "by_book": ris,
         },
+        "trailing_8pct": trail,
         "cond_corr": cond_corr,
         "uncond_corr": {
             "etf_cb": round(float(base[0, 1]), 4),
@@ -332,6 +437,13 @@ def build(write=True, quiet=False):
     for k in ORDER:
         scaled[k], _ = W.vol_scale(df[k])
     sdf = pd.DataFrame(scaled)[ORDER]
+    # The same books on the ruler a risk budget could actually have used: every bar
+    # sized by target/vol(t-1).  Dropping the warm-up bars is the price of causality.
+    tscaled = vol_scale_trailing_df(df)[ORDER]
+    tok = tscaled.notna().all(axis=1)
+    tdf = tscaled[tok]
+    Mt = corr_matrix(tdf)
+    eigt = eigen_of(Mt)
     blend = sdf.mean(axis=1)
     vol_blend = float(W.daily_vol(blend))
     dr = round(float(W.TARGET_VOL) / vol_blend, 4) if vol_blend > 0 else None
@@ -380,7 +492,19 @@ def build(write=True, quiet=False):
         "bootstrap": bootstrap_pr(df),
         "rolling": rolling_pr(df),
         "by_year": by_year(df),
-        "stress": stress_block(df, sdf),
+        "stress": stress_block(df, sdf, tscaled=tscaled),
+        "trailing_breadth": {
+            "question": "does the breadth reading survive a ruler that sizes each bar "
+                        "on vol(t-1) instead of the full-sample vol?",
+            "window_bars": int(len(tdf)),
+            "warmup_bars_dropped": int(n - len(tdf)),
+            "corr": [[round(float(x), 6) for x in row] for row in Mt],
+            "participation": eigt["participation"],
+            "participation_full_window": eig["participation"],
+            "delta": round(float(eigt["participation"] - eig["participation"]), 4),
+            "verdict": verdict_of(eigt["participation"]),
+            "verdict_full_window": verdict_of(eig["participation"]),
+        },
         "company_breadth": company_breadth(eig["participation"], cutoff),
         "verdict": verdict_of(eig["participation"]),
         "provenance": {
@@ -395,10 +519,22 @@ def build(write=True, quiet=False):
 
     cb = face["company_breadth"]
     sc = face["stress"]["scaled_8pct"]["by_book"]
+    tr = face["stress"]["trailing_8pct"]
+    tb = face["trailing_breadth"]
+    trail_txt = ""
+    if tr.get("status") == "ok":
+        trail_txt = (
+            "换成 t-1 已知波动定仓（因果尺）后压力日读数：可转债 %+.2f%%/日、carry %+.2f%%/日 -> %s；"
+            "书间 PR %+.3f（全窗 %.3f -> 因果 %.3f）。"
+            % (tr["by_book"]["cb"]["cond_mean_pct"], tr["by_book"]["carry"]["cond_mean_pct"],
+               tr["reading"], tb["delta"], tb["participation_full_window"],
+               tb["participation"])
+        )
     face["sentence"] = (
         "三本书在日收益层面约等于 %.2f 个独立赌注（相关矩阵特征值参与率，"
         "bootstrap 90%% 带 %.2f~%.2f）；压力日（ETF 最差 %.0f%% 的 %d 天）按 8%% 风险口径："
         "可转债 %+.2f%%/日、carry %+.2f%%/日（无条件 %+.2f%% / %+.2f%%）-> %s。"
+        "%s"
         "书内 n_eff %s（r2605 面读数）x 书间 %.2f = 公司级约 %s 个独立赌注（块独立假设下）。"
         % (
             eig["participation"], face["bootstrap"]["pr_p05"], face["bootstrap"]["pr_p95"],
@@ -406,6 +542,7 @@ def build(write=True, quiet=False):
             sc["cb"]["cond_mean_pct"], sc["carry"]["cond_mean_pct"],
             sc["cb"]["uncond_mean_pct"], sc["carry"]["uncond_mean_pct"],
             face["stress"]["verdict"],
+            trail_txt,
             ("%.3f" % cb["within_book_n_eff"]) if cb["within_book_n_eff"] is not None else "n/a",
             eig["participation"],
             ("%.2f" % cb["estimate"]) if cb["estimate"] is not None else "n/a",
@@ -492,6 +629,73 @@ def verify_face(face: dict, live: dict) -> dict:
                                      "HEDGES_MIXED_IN_STRESS",
                                      "HEDGES_NEUTRAL_IN_STRESS"):
         failures.append("stress.verdict missing or unknown: %s" % stress.get("verdict"))
+
+    # The trailing ruler must be internally consistent with the full-window one:
+    # same rule, same verdict set, and a robustness flag that actually follows from
+    # the two verdicts (r1850: a flag nobody can recompute is not a check).
+    tr = stress.get("trailing_8pct") or {}
+    if tr.get("status") not in ("ok", "not_provided"):
+        failures.append("stress.trailing_8pct.status unknown: %s" % tr.get("status"))
+    elif tr.get("status") == "ok":
+        tn = tr.get("n_days")
+        if not isinstance(tn, int) or tn > int(nd or 0):
+            failures.append("trailing n_days %s must be an int <= stress n_days %s"
+                            % (tn, nd))
+        bb = tr.get("by_book") or {}
+        if set(bb) != set(ORDER):
+            failures.append("trailing by_book keys %s != %s" % (sorted(bb), ORDER))
+        else:
+            for k in ORDER:
+                for key in ("cond_mean_pct", "cond_median_pct", "uncond_mean_pct"):
+                    if not isinstance(bb[k].get(key), (int, float)):
+                        failures.append("trailing by_book[%s].%s not a number" % (k, key))
+            tpos = {k: bb[k]["cond_mean_pct"] > 0 for k in ("cb", "carry")}
+            if tr.get("verdict") != stress_verdict(face["stress"]["cond_corr"], tpos):
+                failures.append("trailing verdict %s does not follow from trailing means"
+                                % tr.get("verdict"))
+            expected_robust = bool(tr.get("verdict") == stress.get("verdict"))
+            if bool(tr.get("verdict_robust")) != expected_robust:
+                failures.append("verdict_robust %s != (trailing verdict == full-window "
+                                "verdict) %s" % (tr.get("verdict_robust"), expected_robust))
+            if expected_robust and tr.get("reading") != "SAME_VERDICT_UNDER_BOTH_RULERS":
+                failures.append("reading missing on a robust verdict")
+            if not expected_robust and "DEPENDS_ON_THE_RULER" not in str(tr.get("reading")):
+                failures.append("reading does not name the ruler dependence")
+            same = tr.get("full_window_on_same_days_pct") or {}
+            if set(same) != set(ORDER):
+                failures.append("trailing full_window_on_same_days_pct keys %s != %s"
+                                % (sorted(same), ORDER))
+            else:
+                for k in ORDER:
+                    if abs(float(tr["ruler_gap_pp"][k])
+                           - (float(bb[k]["cond_mean_pct"]) - float(same[k]))) > 1e-3:
+                        failures.append("ruler_gap_pp[%s] is not trailing - full (same days)" % k)
+            if tr.get("n_days_dropped_warmup") != int(nd or 0) - int(tn or 0):
+                failures.append("n_days_dropped_warmup %s != stress n_days - trailing n_days"
+                                % tr.get("n_days_dropped_warmup"))
+
+    tb = face.get("trailing_breadth") or {}
+    tp = tb.get("participation")
+    if not isinstance(tp, (int, float)) or not (1.0 - 1e-6 <= float(tp) <= 3.0 + 1e-6):
+        failures.append("trailing_breadth.participation out of [1,3]: %s" % tp)
+    else:
+        if tb.get("verdict") != verdict_of(float(tp)):
+            failures.append("trailing_breadth.verdict %s does not follow from PR %.4f"
+                            % (tb.get("verdict"), float(tp)))
+        if abs(float(tb.get("delta") or 0.0)
+               - (float(tp) - float(tb.get("participation_full_window") or 0.0))) > 1e-4:
+            failures.append("trailing_breadth.delta is not trailing - full PR")
+        tm = tb.get("corr")
+        if not tm or len(tm) != 3 or any(len(r) != 3 for r in tm):
+            failures.append("trailing_breadth.corr missing or not 3x3")
+        else:
+            TM = np.asarray(tm, dtype=float)
+            if not np.allclose(TM, TM.T, atol=1e-9):
+                failures.append("trailing corr not symmetric")
+            if float(np.max(np.abs(np.diag(TM) - 1.0))) > 1e-9:
+                failures.append("trailing corr diagonal not 1")
+            if float(np.linalg.eigvalsh(TM).min()) < -1e-8:
+                failures.append("trailing corr not PSD")
 
     if face.get("verdict") != verdict_of(float(ed.get("participation") or 0.0)):
         failures.append("verdict %s does not match participation %s"
@@ -628,6 +832,45 @@ def render_md(face):
     out.append("- 压力日里可转债为正的比例 **%.1f%%**、carry 为正 **%.1f%%** → `%s`"
                % (s["hedge_win_pct"]["cb"] * 100, s["hedge_win_pct"]["carry"] * 100,
                   s["verdict"]))
+    tr = s.get("trailing_8pct") or {}
+    if tr.get("status") == "ok":
+        out.append("")
+        out.append("### 5b. 换一把「当时看得见」的尺子（因果口径）\n")
+        out.append("- 上面那张表的 8%% 缩放用的是**全窗波动**——它在 2020-03-16 就已经知道 4 月会有多剧烈。"
+                   "真实风控只能按 **t-1 已知波动**定仓，所以同一批压力日再用因果尺重算一遍（窗口 %d bar，"
+                   "暖机丢弃 %d 根，**两把尺子只在都能读的 %d 天里比**；压力日中有 %d 天落在暖机期，"
+                   "因果尺上无读数，不拿 %d 天去比 %d 天）"
+                   % (tr["window"], face["window"]["bars"] - tr["n_bars_used"],
+                      tr["n_days"], tr.get("n_days_dropped_warmup", 0),
+                      tr["n_days"], s["n_days"]))
+        out.append("")
+        out.append("| 书 | 因果口径 压力日均值 %/日 | 全窗口径 同日集均值 %/日 | 两把尺子差 | 压力日实际波动 | 全窗波动 | 风险差 |")
+        out.append("|---|---|---|---|---|---|---|")
+        for k in ORDER:
+            # carry is quoted in index points per lot per day; printing it with a
+            # percent sign would be the same unit lie the native table already avoids.
+            if k == "carry":
+                vs = "%s 点" % format(round(tr["vol_at_stress_pct"][k]), ",")
+                vf = "%s 点" % format(round(tr["vol_full_sample_pct"][k]), ",")
+                rg = "%+d 点" % round(tr["risk_gap_pp"][k])
+            else:
+                vs = "%.2f%%" % tr["vol_at_stress_pct"][k]
+                vf = "%.2f%%" % tr["vol_full_sample_pct"][k]
+                rg = "%+.2f pp" % tr["risk_gap_pp"][k]
+            out.append("| %s | %+.3f%% | %+.3f%% | %+.3f pp | %s | %s | %s |" % (
+                k, tr["by_book"][k]["cond_mean_pct"],
+                tr["full_window_on_same_days_pct"][k],
+                tr["ruler_gap_pp"][k], vs, vf, rg))
+        out.append("")
+        out.append("- 判词：因果尺 **%s** vs 全窗尺 **%s** → `%s`"
+                   % (tr["verdict"], s["verdict"], tr["reading"]))
+        tb = face["trailing_breadth"]
+        out.append("- 书间 PR 也跟着换尺：全窗 **%.3f** → 因果 **%.3f**（差 %+.3f），"
+                   "口径 = 三本书各自按 t-1 波动定仓后的日收益相关矩阵（暖机 %d 根不计）"
+                   % (tb["participation_full_window"], tb["participation"], tb["delta"],
+                      tb["warmup_bars_dropped"]))
+        out.append("- 因果尺上的风险差说明了什么：压力日实际波动比全窗波动**高**多少，就是全窗缩放"
+                   "在那些天**低配**了多少。压力日波动低于全窗的书，才是真正「平时就已经在承担」的那本。")
     out.append("")
     out.append("## 6. 公司级组合（块独立假设下）\n")
     out.append("- 书内：r2605 的 ETF 稳健网格 18 格 = 9 本，n_eff **%s**（读数取自其发布面）"
@@ -645,7 +888,9 @@ def render_md(face):
     out.append("3. 年度 PR 只有 60~250 个观测支撑，逐年表看方向，不当判据。")
     out.append("4. 三本书的序列末端日期由交集决定；某本书停更会整段缩短窗口（窗口两端已印在 §1）。")
     out.append("5. `x*y` 组合只在**块独立**假设下成立；三本书若有共同的宏观/流动性因子，真实公司级赌注数更少。")
-    out.append("6. 8% 缩放用的是**全窗波动**（父面 `three_book_wallet` 的口径，本面沿用）：§4 的等风险参照读数不是可交易轨迹，真实实施要滚动估计波动并把缩放误差计进成本。")
+    out.append("6. §4 的分散比与等风险参照读数用的是**全窗波动**（父面 `three_book_wallet` 的口径，本面沿用）：它不是可交易轨迹，真实实施要滚动估计波动并把缩放误差计进成本。")
+    out.append("7. §5b 的因果尺只把**风险预算**做成实时的（每 bar 按 t-1 波动定仓），没有把**换手成本、融资/利息、以及波动估计误差**计进读数；窗口固定 %d bar，暖机期直接丢弃（压力日可用天数已印在表头）。" % TRAIL)
+    out.append("8. 因果尺与全窗尺**不同答时不给平均**：`VERDICT_DEPENDS_ON_THE_RULER` 就是承认「这个结论需要选一把尺子才成立」，而不是把两把尺子平均成一个更舒服的数。")
     out.append("7. 压力日的门是**全窗 5% 分位**（事后才知道哪些天最差）；§5 回答的是「条件在已实现的最差日上，另外两本做了什么」，不是可预知的事件日。")
     out.append("")
     out.append("## 8. 复现\n")
@@ -713,6 +958,40 @@ def selftest():
         and abs(st["native"]["cb"]["cond"] - 150.0) < 1e-6
         and st["hedge_win_pct"]["cb"] == 1.0)
 
+    # 8b-8d trailing (causal) risk ruler
+    lr = pd.Series(rng.standard_normal(400) * 0.012, index=idx[:400])
+    sc_a = vol_scale_trailing(lr)
+    mutated = lr.copy()
+    mutated.iloc[-1] = 5.0          # a monster bar on the last day
+    sc_b = vol_scale_trailing(mutated)
+    leg("trailing scaler is causal: a future bar cannot change the past",
+        bool(np.allclose(sc_a.iloc[:-1].to_numpy(), sc_b.iloc[:-1].to_numpy(),
+                         equal_nan=True)))
+    leg("trailing scaler needs a full warm-up window",
+        int(sc_a.isna().sum()) == TRAIL)
+    stat = sc_a.dropna()
+    leg("trailing scaler re-risks a stationary series to ~target vol",
+        abs(float(W.daily_vol(stat)) - W.TARGET_VOL) < 0.02)
+    flat = pd.Series([0.001] * 300, index=idx[:300])
+    sf_flat = vol_scale_trailing(flat)
+    leg("flat series floors instead of exploding",
+        bool(np.all(np.isfinite(sf_flat.dropna().to_numpy())))
+        and float(np.nanmax(np.abs(sf_flat.to_numpy()))) < 1e3)
+
+    # 8e the stress block prints a trailing ruler and its robustness flag follows
+    #    from the two verdicts, not from a constant
+    long_df = pd.DataFrame({
+        "etf": rng.standard_normal(400) * 0.01,
+        "cb": rng.standard_normal(400) * 0.004,
+        "carry": rng.standard_normal(400) * 0.002,
+    }, index=idx[:400])
+    st2 = stress_block(long_df, long_df, tscaled=vol_scale_trailing_df(long_df), q=0.1)
+    leg("stress block carries a trailing ruler with a recomputable flag",
+        st2["trailing_8pct"]["status"] == "ok"
+        and st2["trailing_8pct"]["verdict_robust"]
+        == (st2["trailing_8pct"]["verdict"] == st2["verdict"])
+        and set(st2["trailing_8pct"]["by_book"]) == set(ORDER))
+
     # 9 bootstrap determinism + ordering
     bb1 = bootstrap_pr(sd, block=2, reps=50, seed=11)
     bb2 = bootstrap_pr(sd, block=2, reps=50, seed=11)
@@ -729,7 +1008,23 @@ def selftest():
         "eigen": {"daily": {"values": [1.2, 0.9, 0.9], "participation": 2.941176}},
         "correlation": {"daily": {"matrix": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]}},
         "bootstrap": {"pr_p05": 2.5, "pr_p50": 2.8, "pr_p95": 3.0},
-        "stress": {"n_days": 1, "verdict": "HEDGES_NEUTRAL_IN_STRESS"},
+        "stress": {"n_days": 1, "verdict": "HEDGES_NEUTRAL_IN_STRESS",
+                   "cond_corr": {"etf_cb": 0.0, "etf_carry": 0.0},
+                   "trailing_8pct": {
+                       "status": "ok", "n_days": 1, "verdict": "HEDGES_NEUTRAL_IN_STRESS",
+                       "verdict_robust": True,
+                       "reading": "SAME_VERDICT_UNDER_BOTH_RULERS",
+                       "n_days_dropped_warmup": 0,
+                       "ruler_gap_pp": {k: 0.1 for k in ORDER},
+                       "full_window_on_same_days_pct": {k: -0.2 for k in ORDER},
+                       "by_book": {k: {"cond_mean_pct": -0.1, "cond_median_pct": -0.1,
+                                       "uncond_mean_pct": 0.05} for k in ORDER}}},
+        "trailing_breadth": {"window_bars": 3, "warmup_bars_dropped": 0,
+                             "corr": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+                             "participation": 3.0, "participation_full_window": 2.941176,
+                             "delta": 0.058824,
+                             "verdict": "THREE_BOOKS_NEARLY_THREE_BETS",
+                             "verdict_full_window": "THREE_BOOKS_NEARLY_THREE_BETS"},
         "verdict": "THREE_BOOKS_NEARLY_THREE_BETS",
         "by_year": {"2026": {"pr": 3.0}},
     }
