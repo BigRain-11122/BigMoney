@@ -1,0 +1,93 @@
+{
+ "tool": "panel_digest_scope",
+ "generated": "2026-12-08T19:34:07+08:00",
+ "question": "what is the panel fingerprint a fingerprint of, and why do 27 faces stay stale after their writer runs?",
+ "verdict": "WORLD_LEVEL_FINGERPRINT",
+ "live": {
+  "digest": "432dfe8c4783e23d",
+  "blocks": [
+   "close",
+   "open",
+   "amount"
+  ],
+  "bars": 5297,
+  "columns": 1657,
+  "last_bar": "2026-12-08",
+  "amount_columns": 1657
+ },
+ "sensitivity": [
+  {
+   "arm": "full",
+   "digest": "432dfe8c4783e23d",
+   "expected_flip": null,
+   "flipped": false
+  },
+  {
+   "arm": "index_plus_one_bar",
+   "digest": "79e40b66693018e7",
+   "expected_flip": true,
+   "flipped": true
+  },
+  {
+   "arm": "one_column_removed",
+   "digest": "f3e0bc4270b83888",
+   "expected_flip": true,
+   "flipped": true
+  },
+  {
+   "arm": "value_moved_1e-9_below_grid",
+   "digest": "432dfe8c4783e23d",
+   "expected_flip": false,
+   "flipped": false
+  },
+  {
+   "arm": "value_moved_1pct_above_grid",
+   "digest": "f75c74f759f6d401",
+   "expected_flip": true,
+   "flipped": true
+  }
+ ],
+ "counterfactual": {
+  "cut_bar": "2026-12-07",
+  "cut_digest": "47ff37090865f70d",
+  "reproduces_a_laggard_stamp": false,
+  "laggard_generations": {
+   "c109748a1bda3748": 1,
+   "c706a3f31a238b60": 4,
+   "d271aab67d1e8200": 15
+  },
+  "note": "a cut that reproduced a laggard would mean that face priced yesterday's world; a cut that reproduces nothing means the world definition itself moved (columns added, rows back-filled)"
+ },
+ "universe": {
+  "readable": true,
+  "files": 1725,
+  "touched_in_window": 1719,
+  "window_hours": 72,
+  "tail_bars": [
+   {
+    "bar": "2026-12-08",
+    "files": 1717
+   },
+   {
+    "bar": "2026-12-07",
+    "files": 2
+   },
+   {
+    "bar": "2026-09-04",
+    "files": 1
+   },
+   {
+    "bar": "2026-09-22",
+    "files": 1
+   },
+   {
+    "bar": "2026-11-12",
+    "files": 1
+   }
+  ],
+  "distinct_tail_bars": 8
+ },
+ "census_source": "results/face_panel_generation_census.json",
+ "census_n_laggards": 27,
+ "elapsed_sec": 39.0
+}
