@@ -7,8 +7,8 @@
   },
   "active_lane": "chain red roster: a face reporting a dead source is not a face being broken",
   "activity": "r2548：供给地板的「不可裁」是它印的那把尺子的话，不是书的话。r1429 选出半衰期尺子并证明拒收在它下面成立，但每本书只读一次（相位门中位表）。本轮同一批五个相位先按选举尺子（years_for_half ≥3）读、再按印出的 Y4 读：三本有相位集的书在选举尺子上 5/5 相位同词拒收（1/2/2/2/1、2/2/2/2/2、2/2/2/2/1），0 退化相位；Y4 在 2 本上相位混合（0.6678→0.8758、0.6624→0.8304），只在 adopted 上稳定。判词 REFUSAL_SURVIVES_ON_EVERY_PHASE：同一条供给红，换尺子换出两个不同的动作（换书 vs 改闸），纸面现在指向后者。",
-  "activity_now": "r2594: the moneyflow collector was quitting on a source it had just read from -- 3 refusals in a row stops a collector against a source measured at 1 in 5, so the panel has been parked on its 2026-11-20 tail while printing SOURCE_DOWN. The stop rule is now evidence-based (selftest 29/29), and three probes this round show the source is hard-refused today, so the fix is a precondition, not a cure.",
-  "activity_now_round": 2592,
+  "activity_now": "r2610: four resident_red faces cleared -- year_caliber (check PASS, primary=effective_years), admit_cost_ladder (refresh -> PASS_IS_A_COST_ASSUMPTION, n_arms=4 survivors_20bp=[]), day_delta (DATA_ADVANCED, 13045 moves, 0 unexplained), astock_resid_veto_layer (cutoff 2026-12-07 == panel frontier, VETO_ADDS_VALUE, coverage 0.366 vs sample 0.375)",
+  "activity_now_round": 2610,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -70,7 +70,7 @@
     "methodology": "knowledge/METHODOLOGY_ASSETS.md",
     "script": "scripts/astock_resid_veto_book_sticky.py"
   },
-  "attrition": "scan r2517: CLEAN (4 ledger files, 3 historical shrinks healed) -> results/_attrition_guard_scan.json",
+  "attrition": "scan r2610: CLEAN rc0 (4 ledger files, 3 historical shrinks healed) -> results/_attrition_guard_scan.json",
   "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
   "batch": "none (chain 2209 owns the shared tree; new-file-only round)",
   "behind_origin": 0,
@@ -143,12 +143,12 @@
     "stopped": "2026-12-03T08:13 (round budget; killed at a leg boundary, 0 nonzero)"
   },
   "chain_state": {
-    "done": 385,
-    "remaining": 86,
-    "round": 2503,
-    "slice": "24 legs rc0 355s",
-    "total": 476,
-    "verdict": "IN_FLIGHT"
+    "round": 2610,
+    "slice": "named 6/6 rc0 + 20-leg slice 19/20 rc0",
+    "verdict": "IN_FLIGHT",
+    "nonzero": [
+      "lane_source_truth=3 (moneyflow source truly down: panel tail 2026-11-20 vs expected 2026-12-07, 40/40 logged source-failure verbs; r2575 measured 1-in-5 reach, r2594 fixed the stop rule; the repair is a pool job, 11-15h)"
+    ]
   },
   "chain_verdict": "点名单腿 6/6 rc0（liquidity_select_write 含 +refresh 55.1s、liquidity_era_write、data_lane x2、etf_book_ceo_page、etf_book_day_delta 含 +refresh）+ 全量冒烟 794/794；未跑完整 392 腿链",
   "chain_writer_audit": {
@@ -165,7 +165,7 @@
     "task": "HQ-ProductionClaim"
   },
   "cli_read": "2026-12-04T08:07:32+08:00",
-  "clock_read": "2026-12-08T04:35:08+08:00",
+  "clock_read": "2026-12-08T14:08:01+08:00",
   "clock_read_source": "system clock at round close (bm-c)",
   "clock_tz": "+08:00",
   "codely_live_count": 2,
@@ -174,7 +174,7 @@
   "competition_r2048": "repo_write_contention rc=0 CLEAN（对端 interactive 宿主全部退出，本窗唯一宿主 pid 74292）→ 本轮恢复跑共享面：S6 链全量（--round 2048 --all）在后台进行中，全量冒烟已跑 758/765 PASS / 6 FAIL / 1 UNVERIFIED（红项全属 STALE 与 CEO 页刷新类）",
   "competition_r2055": "repo_write_contention rc=3 CONTENTION：对端 interactive pid 80112（21:08 起，57.1min）与 pid 33360（21:09 起，56.3min）在写共享面（8 张研究面 peer-only write）-> 按 r1907 只落新增文件面，未改共享代码/数据面，未跑 S6 链与全量冒烟",
   "competition_r2192": "rc=3 CONTENTION（peer interactive pid 30500 自 21:54 存活 115min；peer 先写 12 张共享面、重叠窗内不可归因 13 张；证据 results/_repo_write_contention.bm-c.json）-> 按 r1907/r1927 只落新增文件面：未改 Tools/s6_chain_bmc.py、未碰 smoke_test.py、未跑 S6 链、未改 CEO 页",
-  "contention": "rc0 PEER_IDLE_ALIVE",
+  "contention": "rc0 PEER_IDLE_ALIVE (4 hosts, all idle, repo_writers=0)",
   "contention_r2146": "rc=3 CONTENTION（对端 interactive pid 107624 自 11:49）；本轮只落新增文件面、未跑 S6 链",
   "contention_r2167": "repo_write_contention rc=0 CLEAN（fewer than two codely hosts alive）→ 本轮动共享面并跑点名单腿",
   "contention_r2167_note": "probe rc=0 CLEAN counts codely hosts only; Bigmoney-IterationLoop was Running and non-author scripts (bench_core.py, block_red_triage.py, etf_book_premium_phases.py) were dirty in the tree -- planned-task executors are the probe's known blind spot (r2164 family), so every commit this round was path-limited",
@@ -338,7 +338,7 @@
   "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
   "current_activity": "product round r2576 (phase gate sides)",
   "current_round_note": "converts the free-bar penalty into a per-side fee so the whole 5/10/20bp cost grid can be read on the ruler the book actually pays; no published face touched",
-  "current_task": "r2581: wide ETF panel 12-04 -> 12-07 (1717/1725) then republish the reader families; 19 smoke reds -> 2 at last batch, both healed",
+  "current_task": "r2610 closed: four resident_red faces re-derived on the 2026-12-07 panel",
   "current_task_at": "2026-11-27T09:24:38+08:00",
   "current_task_short": "r2009 nobond ticket",
   "current_task_ts": "2026-11-22T15:03:59+08:00",
@@ -459,7 +459,7 @@
   "delivery_r2455": "pushed ed2b68f915 + 75364ee6a1; rev-list origin/main..HEAD=0 after fetch; tree clean",
   "delivery_state": "HEAD pushed this round; see delivery_check",
   "dept": "策略/风控",
-  "did": "S6 chain 321->340/476 (+20 legs, 19 rc0, 84s; live_usage_day_words rc1 -> fixed: added 2 claim rules for (6)'s forward-vs-cash window pair and provenance stamp, etf_book_vs_cash.first_bar/last_bar/generated/cutoff; check unmapped 4->0 verdict PRINTED_DATES_AGREE rc0; selftest 41/41; leg re-run rc0). regime_cap_compliance_cost + regime_cap_binding_days re-run rc0 (were STALE not broken). fundamental still rc2 (sina Read timed out = source, not us). pool_dualrun ZERO-DRIFT streak 51; attrition CLEAN; orphans=0; contention rc0; orders unacked=0",
+  "did": "six named chain legs rc0 (admit_cost_ladder_write 40.0s REFRESH_NOOP, admit_cost_ladder, astock_resid_veto_layer, year_caliber, etf_book_day_delta_write, etf_book_day_delta); 20-leg slice 19/20 rc0; attrition CLEAN; smoke r2609 in flight",
   "did_round": 2192,
   "donchian_repair_r2144": {
     "card_flips": [
@@ -2207,7 +2207,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2609,
+  "round_no": 2610,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3639,5 +3639,52 @@
     "orphans": "orphans=1 (D:\\ComfyUI resident server, parent dead, not this company, probe read-only, not killed)",
     "s05": "fleet/orders 119 vs ack set 380 -> unacked 0; group decisions.md origin blob sha256 79e3083b unchanged -> zero action, watermark kept",
     "next": "(a) if a floor is to be set at all, set it on a slower statistic (monthly close / 20-day mean depth) and price what that changes; (b) run the skipped verification legs (compute_audit / pool_dualrun / attrition) and resume the chain at leg 186 once contention clears; (c) the band question is now closed from both ends -- funding: never wins when sizing is allowed; occupancy: the window cannot hold a line -- so the only open item is the account's own floor number, which is a capital item"
-  }
+  },
+  "contention_r2610": {
+    "probe": "Tools/repo_write_contention.py --lookback-min 45",
+    "rc": 0,
+    "verdict": "PEER_IDLE_ALIVE",
+    "evidence": "results/_repo_write_contention.bm-c.json",
+    "peer_pids": [
+      8656,
+      4568,
+      35140
+    ],
+    "policy": "shared faces writable; named chain legs + 20-leg slice run; no second smoke"
+  },
+  "resident_red_cleared_r2610": [
+    "etf_book_year_caliber",
+    "etf_book_admit_cost_ladder",
+    "etf_book_day_delta",
+    "astock_resid_veto_layer"
+  ],
+  "d19_r2610": {
+    "action": "watermark advanced on orders only; zero execution action",
+    "decisions": {
+      "sha16": "79e3083b85c130b8",
+      "changed": false
+    },
+    "orders": {
+      "sha16": "fc2d85b3851cbb7e",
+      "changed": true,
+      "note": "newest origin row is 2026-12-03 20:50 (bm-c games cleanup, already done); zero rows name BigMoney/quant"
+    },
+    "origin_commit": "9df7c27e5c79d0905feead6d31ad5eb283f72f92"
+  },
+  "s05_r2610": {
+    "tool": "Tools/orders_ack_scan.py",
+    "orders": 119,
+    "acks": 380,
+    "unacked": [],
+    "face_divergence": {
+      "heart_only": [],
+      "state_only": []
+    },
+    "verdict": "CLEAN"
+  },
+  "smoke_r2610": {
+    "file": "results/_smoke_r2609.out.txt",
+    "note": "detached run r2609 in flight at round close; r2608 summary was 872/877 PASS, 4 FAIL -> all four cleared this round by re-derive"
+  },
+  "cron_note_r2610": "no cron writer this round"
 }
