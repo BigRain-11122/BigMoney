@@ -1,0 +1,227 @@
+{
+ "generated": "2026-12-08T11:29:06",
+ "face": "cb_gate_floor_narrow_witness",
+ "question": "the window's lower edge is set by the seven bands, but all seven print the same hole -- seven witnesses, or one bar printed seven times?",
+ "evidence_cutoff": "2026-12-07",
+ "source_face": "results/cb_gate_floor_occupancy.json",
+ "upstream": {
+  "parent_generated": "2026-12-08T10:29:15",
+  "parent_verdict": "LINE_IS_DECIDED_BY_ONE_BAR",
+  "parent_deepest_pp": 22.317317133931592,
+  "parent_deepest_date": "2018-10-18"
+ },
+ "spec": {
+  "same_bar_tol_pp": 1e-09,
+  "return_tol_pct": 1e-09,
+  "episode_min_bars": 2,
+  "window_tol_pp": 1e-06,
+  "shared_bar": "every non-empty band names the same peak bar and the same trough bar",
+  "together": "all eight cells print the same close-to-close return on every bar of the episode",
+  "market": "compounded daily medians of the panel's own universe over the episode"
+ },
+ "panel": {
+  "rows": 814125,
+  "codes": 1066,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-12-07"
+ },
+ "window": {
+  "lo_pp": 20.993904521676154,
+  "hi_pp": 22.317317133931592,
+  "width_pp": 1.3234126122554368,
+  "floors_inside": [
+   21,
+   22
+  ]
+ },
+ "bands": [
+  {
+   "refill_q": 0.8,
+   "band_pp": 0.0,
+   "maxdd_pp": 22.317317133931592,
+   "trough_i": 2742,
+   "trough_date": "2018-10-18",
+   "trough_eq": 2.0213935636453737,
+   "peak_i": 1914,
+   "peak_date": "2015-05-27",
+   "peak_eq": 2.602116056071891,
+   "episode_bars": 828,
+   "episode_return_pct": -22.317317133931592
+  },
+  {
+   "refill_q": 0.75,
+   "band_pp": 5.000000000000004,
+   "maxdd_pp": 20.993904521676154,
+   "trough_i": 3306,
+   "trough_date": "2021-02-08",
+   "trough_eq": 2.486792770285459,
+   "peak_i": 3232,
+   "peak_date": "2020-10-26",
+   "peak_eq": 3.1475960876559665,
+   "episode_bars": 74,
+   "episode_return_pct": -20.993904521676154
+  },
+  {
+   "refill_q": 0.7,
+   "band_pp": 10.000000000000009,
+   "maxdd_pp": 20.99390452167622,
+   "trough_i": 3306,
+   "trough_date": "2021-02-08",
+   "trough_eq": 2.524299726745287,
+   "peak_i": 3232,
+   "peak_date": "2020-10-26",
+   "peak_eq": 3.1950695847738197,
+   "episode_bars": 74,
+   "episode_return_pct": -20.99390452167622
+  },
+  {
+   "refill_q": 0.65,
+   "band_pp": 15.000000000000002,
+   "maxdd_pp": 20.99390452167622,
+   "trough_i": 3306,
+   "trough_date": "2021-02-08",
+   "trough_eq": 2.524299726745287,
+   "peak_i": 3232,
+   "peak_date": "2020-10-26",
+   "peak_eq": 3.1950695847738197,
+   "episode_bars": 74,
+   "episode_return_pct": -20.99390452167622
+  },
+  {
+   "refill_q": 0.6,
+   "band_pp": 20.000000000000007,
+   "maxdd_pp": 20.99390452167622,
+   "trough_i": 3306,
+   "trough_date": "2021-02-08",
+   "trough_eq": 2.385954702396961,
+   "peak_i": 3232,
+   "peak_date": "2020-10-26",
+   "peak_eq": 3.0199628116688473,
+   "episode_bars": 74,
+   "episode_return_pct": -20.99390452167622
+  },
+  {
+   "refill_q": 0.55,
+   "band_pp": 25.0,
+   "maxdd_pp": 20.99390452167623,
+   "trough_i": 3306,
+   "trough_date": "2021-02-08",
+   "trough_eq": 2.3384787884108205,
+   "peak_i": 3232,
+   "peak_date": "2020-10-26",
+   "peak_eq": 2.9598713545493576,
+   "episode_bars": 74,
+   "episode_return_pct": -20.99390452167623
+  },
+  {
+   "refill_q": 0.5,
+   "band_pp": 30.000000000000004,
+   "maxdd_pp": 20.993904521676242,
+   "trough_i": 3306,
+   "trough_date": "2021-02-08",
+   "trough_eq": 2.362688906025185,
+   "peak_i": 3232,
+   "peak_date": "2020-10-26",
+   "peak_eq": 2.9905147086700623,
+   "episode_bars": 74,
+   "episode_return_pct": -20.993904521676242
+  },
+  {
+   "refill_q": 0.45,
+   "band_pp": 35.0,
+   "maxdd_pp": 20.99390452167623,
+   "trough_i": 3306,
+   "trough_date": "2021-02-08",
+   "trough_eq": 2.380035780401102,
+   "peak_i": 3232,
+   "peak_date": "2020-10-26",
+   "peak_eq": 3.0124710833913975,
+   "episode_bars": 74,
+   "episode_return_pct": -20.99390452167623
+  }
+ ],
+ "shared_bar": {
+  "n_bands": 7,
+  "trough_dates": [
+   "2021-02-08"
+  ],
+  "n_distinct_trough": 1,
+  "peak_dates": [
+   "2020-10-26"
+  ],
+  "n_distinct_peak": 1,
+  "maxdd_spread_pp": 8.881784197001252e-14,
+  "one_bar": true
+ },
+ "audit": {
+  "names": 343,
+  "year_median_names": 370.0,
+  "names_share_of_year": 0.927027027027027,
+  "median_r": 0.0,
+  "median_r_pctile": 0.48282442748091603,
+  "flip_names": 0,
+  "verdict": "WITNESS_IS_NOT_A_MARKET_DAY",
+  "why": "the cross-section's median return is at the 48.3 percentile, not the bottom 5%"
+ },
+ "together": {
+  "n_bars": 74,
+  "max_spread_pct": 4.440892098500626e-14,
+  "max_spread_i": 3260,
+  "same_book": true
+ },
+ "market": {
+  "days": 75,
+  "cum_pct": -14.58029610018039,
+  "first_date": "2020-10-26",
+  "last_date": "2021-02-08"
+ },
+ "counterfactual": {
+  "dropped": "2021-02-08",
+  "verdict": "KILL_WINDOW_IS_1.77PP_WIDE",
+  "window": {
+   "lo_pp": 20.547650297833354,
+   "hi_pp": 22.317317133931592,
+   "width_pp": 1.7696668360982382,
+   "floors_inside": [
+    21,
+    22
+   ]
+  },
+  "shared_after": {
+   "n_bands": 7,
+   "trough_dates": [
+    "2021-02-05"
+   ],
+   "n_distinct_trough": 1,
+   "peak_dates": [
+    "2020-10-26"
+   ],
+   "n_distinct_peak": 1,
+   "maxdd_spread_pp": 8.881784197001252e-14,
+   "one_bar": true
+  }
+ },
+ "reading": {
+  "window_pp": [
+   20.993904521676154,
+   22.317317133931592
+  ],
+  "window_width_pp": 1.3234126122554368,
+  "n_bands": 7,
+  "n_distinct_trough_bars": 1,
+  "n_distinct_peak_bars": 1,
+  "maxdd_spread_pp": 8.881784197001252e-14,
+  "lower_edge_bar": "2021-02-08",
+  "lower_edge_peak_date": "2020-10-26",
+  "lower_edge_episode_bars": 74,
+  "lower_edge_book_return_pct": -20.993904521676154,
+  "lower_edge_market_return_pct": -14.58029610018039,
+  "lower_edge_excess_pp": -6.413608421495763,
+  "upper_edge_bar": "2018-10-18",
+  "upper_edge_pp": 22.317317133931592,
+  "the_two_edges_are_different_animals": true,
+  "why": "the upper edge is a market-wide crash (r2602 audit), the lower edge is the book's own bleed -- the seven bands never separate across it"
+ },
+ "verdict": "SEVEN_BANDS_ARE_ONE_BAR",
+ "note": "witness audit only -- nothing selected, no ledger row, no SEED, no cell becomes a rule"
+}
