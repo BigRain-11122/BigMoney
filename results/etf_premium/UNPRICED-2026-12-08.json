@@ -1,0 +1,379 @@
+{
+ "artifact": "etf_premium_unpriced_bounds",
+ "machine": "bm-c",
+ "session": "2026-12-08",
+ "generated": "2026-12-08T22:09:58",
+ "evidence_cutoff": "2026-12-08",
+ "gate": {
+  "face": "results/etf_premium/PREMIUM-2026-12-08.json",
+  "priced_legs": 2,
+  "unpriced_legs": 3,
+  "total_over_nav_cny": 8252.24,
+  "hurdle_cny": 500.0,
+  "exposure_cny": 1866.95,
+  "verdict": "breached"
+ },
+ "ruler_witness": {
+  "legs": [
+   {
+    "symbol": "510760",
+    "gate_price": 1.27,
+    "panel_close": 1.27,
+    "panel_date": "2026-12-08",
+    "price_on_session": true,
+    "gate_nav": 1.2701,
+    "dating_nav": 1.2701,
+    "nav_date": "2026-12-08",
+    "nav_on_session": true
+   },
+   {
+    "symbol": "159655",
+    "gate_price": 1.927,
+    "panel_close": 1.927,
+    "panel_date": "2026-12-08",
+    "price_on_session": true,
+    "gate_nav": 1.7584,
+    "dating_nav": 1.7584,
+    "nav_date": "2026-12-08",
+    "nav_on_session": true
+   }
+  ],
+  "n_priced": 2,
+  "proven": true,
+  "basis": "the gate's own priced legs are re-read against the in-repo panic-free sources: official close on the session bar and the dating face's same-day sina NAV"
+ },
+ "repricing": {
+  "ruler": "same-day sina published NAV x official close (the gate's own)",
+  "legs": [
+   {
+    "symbol": "512040",
+    "amount_cny": 86273.2,
+    "nav": 1.2192,
+    "nav_date": "2026-12-08",
+    "close": 1.222,
+    "close_date": "2026-12-08",
+    "panel": "data/daily/sh512040.csv",
+    "premium_pct": 0.2297,
+    "over_nav_cny": 198.17,
+    "status": "PRICED_SAME_DAY"
+   },
+   {
+    "symbol": "513690",
+    "amount_cny": 86301.0,
+    "nav": 1.126,
+    "nav_date": "2026-12-08",
+    "close": 1.115,
+    "close_date": "2026-12-08",
+    "panel": "data/daily/sh513690.csv",
+    "premium_pct": -0.9769,
+    "over_nav_cny": -843.07,
+    "status": "PRICED_SAME_DAY"
+   },
+   {
+    "symbol": "159519",
+    "amount_cny": 86286.6,
+    "nav": 1.689,
+    "nav_date": "2026-12-08",
+    "close": 1.682,
+    "close_date": "2026-12-08",
+    "panel": "data/daily/sz159519.csv",
+    "premium_pct": -0.4144,
+    "over_nav_cny": -357.57,
+    "status": "PRICED_SAME_DAY"
+   }
+  ],
+  "n_unpriced": 3,
+  "n_repriced": 3,
+  "refused": [],
+  "total_amount_cny": 258860.8,
+  "sum_over_nav_cny": -1002.47,
+  "mean_premium_pct": -0.3873
+ },
+ "breakeven": {
+  "hurdle_cny": 500.0,
+  "gate_total_cny": 8252.24,
+  "unpriced_amount_cny": 258860.8,
+  "point": {
+   "need_sum_cny": -7752.24,
+   "need_mean_premium_pct": -2.994752
+  },
+  "with_priced_ambiguity": {
+   "priced_low_cny": 6385.29,
+   "exposure_cny": 1866.95,
+   "need_sum_cny": -5885.29,
+   "need_mean_premium_pct": -2.273535
+  }
+ },
+ "history": {
+  "panel": "results/etf_premium/premium_history.csv",
+  "symbols": [
+   "512040",
+   "513690",
+   "159519"
+  ],
+  "same_day": {
+   "ruler": "close / same-day published NAV (rebuilt from the panel's nav column keyed by nav_date)",
+   "n_joint_days": 783,
+   "window": [
+    "2023-08-31",
+    "2026-12-01"
+   ],
+   "mean_pct": 0.117,
+   "sd_pct": 0.6116,
+   "percentiles": {
+    "p0": -1.9954,
+    "p1": -0.8823,
+    "p5": -0.7485,
+    "p25": -0.3697,
+    "p50": 0.0853,
+    "p75": 0.5106,
+    "p95": 1.1922,
+    "p99": 1.7042,
+    "p100": 2.3893
+   },
+   "worst_days": [
+    {
+     "day": "2024-10-11",
+     "legs": {
+      "512040": -0.1602,
+      "513690": -2.8685,
+      "159519": -2.9571
+     },
+     "mean_pct": -1.9954
+    },
+    {
+     "day": "2026-06-16",
+     "legs": {
+      "512040": -0.0587,
+      "513690": -1.6901,
+      "159519": -1.3816
+     },
+     "mean_pct": -1.0435
+    },
+    {
+     "day": "2026-09-17",
+     "legs": {
+      "512040": -0.0084,
+      "513690": -1.5379,
+      "159519": -1.5288
+     },
+     "mean_pct": -1.0251
+    },
+    {
+     "day": "2026-06-18",
+     "legs": {
+      "512040": 0.0341,
+      "513690": -1.6802,
+      "159519": -1.4183
+     },
+     "mean_pct": -1.0215
+    },
+    {
+     "day": "2026-12-01",
+     "legs": {
+      "512040": -0.1423,
+      "513690": -1.5252,
+      "159519": -1.2167
+     },
+     "mean_pct": -0.9615
+    },
+    {
+     "day": "2026-09-08",
+     "legs": {
+      "512040": 0.0,
+      "513690": -1.3664,
+      "159519": -1.4162
+     },
+     "mean_pct": -0.9276
+    },
+    {
+     "day": "2026-09-02",
+     "legs": {
+      "512040": -0.0247,
+      "513690": -1.331,
+      "159519": -1.3108
+     },
+     "mean_pct": -0.8889
+    },
+    {
+     "day": "2026-11-02",
+     "legs": {
+      "512040": -0.0338,
+      "513690": -1.2838,
+      "159519": -1.3347
+     },
+     "mean_pct": -0.8841
+    },
+    {
+     "day": "2026-02-02",
+     "legs": {
+      "512040": -0.0825,
+      "513690": -1.3024,
+      "159519": -1.2607
+     },
+     "mean_pct": -0.8819
+    },
+    {
+     "day": "2026-06-17",
+     "legs": {
+      "512040": 0.0253,
+      "513690": -1.6245,
+      "159519": -1.0351
+     },
+     "mean_pct": -0.8782
+    }
+   ],
+   "days_at_or_below": {
+    "point": 0,
+    "with_priced_ambiguity": 0
+   },
+   "worst_day_total_cny": 3086.93,
+   "worst_day_holds": true
+  },
+  "as_published": {
+   "ruler": "the panel's stored premium column (nav_date lags the bar -- negative control only, never used)",
+   "n_joint_days": 791,
+   "window": [
+    "2023-08-31",
+    "2026-12-08"
+   ],
+   "mean_pct": 0.166,
+   "sd_pct": 1.1382,
+   "percentiles": {
+    "p0": -7.3933,
+    "p1": -2.5035,
+    "p5": -1.5686,
+    "p25": -0.5164,
+    "p50": 0.186,
+    "p75": 0.8414,
+    "p95": 1.9963,
+    "p99": 2.8511,
+    "p100": 4.193
+   },
+   "worst_days": [
+    {
+     "day": "2025-04-07",
+     "legs": {
+      "512040": -8.208,
+      "513690": -6.9392,
+      "159519": -7.0328
+     },
+     "mean_pct": -7.3933
+    },
+    {
+     "day": "2024-10-09",
+     "legs": {
+      "512040": -8.3415,
+      "513690": -3.4368,
+      "159519": -3.747
+     },
+     "mean_pct": -5.1749
+    },
+    {
+     "day": "2023-12-13",
+     "legs": {
+      "512040": -11.6462,
+      "513690": -1.679,
+      "159519": -0.4297
+     },
+     "mean_pct": -4.5844
+    },
+    {
+     "day": "2026-02-02",
+     "legs": {
+      "512040": -3.2438,
+      "513690": -3.1641,
+      "159519": -3.8719
+     },
+     "mean_pct": -3.4266
+    },
+    {
+     "day": "2026-03-23",
+     "legs": {
+      "512040": -3.7589,
+      "513690": -3.111,
+      "159519": -2.8947
+     },
+     "mean_pct": -3.2548
+    },
+    {
+     "day": "2026-06-18",
+     "legs": {
+      "512040": -1.2387,
+      "513690": -3.8809,
+      "159519": -3.5377
+     },
+     "mean_pct": -2.8859
+    },
+    {
+     "day": "2024-01-22",
+     "legs": {
+      "512040": -3.9775,
+      "513690": -2.8122,
+      "159519": -1.6707
+     },
+     "mean_pct": -2.8201
+    },
+    {
+     "day": "2024-10-11",
+     "legs": {
+      "512040": -2.4823,
+      "513690": -2.847,
+      "159519": -2.9423
+     },
+     "mean_pct": -2.7572
+    },
+    {
+     "day": "2026-10-22",
+     "legs": {
+      "512040": -1.6561,
+      "513690": -2.9951,
+      "159519": -2.7745
+     },
+     "mean_pct": -2.4753
+    },
+    {
+     "day": "2024-08-05",
+     "legs": {
+      "512040": -1.6146,
+      "513690": -2.1077,
+      "159519": -3.314
+     },
+     "mean_pct": -2.3454
+    }
+   ],
+   "days_at_or_below": {
+    "point": 5,
+    "with_priced_ambiguity": 11
+   },
+   "worst_day_total_cny": -10886.12,
+   "worst_day_holds": false
+  },
+  "glitches": {
+   "threshold_pct": 25.0,
+   "count": 1,
+   "rows": [
+    {
+     "symbol": "512040",
+     "day": "2023-10-10",
+     "premium_pct": 100.0862
+    }
+   ]
+  },
+  "nav_disagreements": [],
+  "n_nav_disagreements": 0
+ },
+ "repriced_total_cny": 7249.77,
+ "repriced_margin_over_hurdle_cny": 6749.77,
+ "repriced_verdict": "BREACH_HOLDS",
+ "verdict": "BREACH_HOLDS_UNDER_WORST_JOINT_DAY",
+ "reason": "the worst joint day (-1.9954%) leaves the total at 3086.93, above the 500 hurdle",
+ "caveats": [
+  "the same-day history rebuild takes each day's NAV from a later row whose nav_date is that day, so it carries finalised NAVs, not the evening flash; restatements would show up as nav_disagreements",
+  "the three legs are one market exposure: the joint day is the unit, not three independent samples",
+  "the break-even is arithmetic on today's amounts; it is not a forecast that the legs will or will not go there",
+  "the as-published history column is printed only as a control: its lagged NAV manufactures deep discounts (2025-04-07 reads -7.39% there while that day was a premium on same-day NAV)"
+ ],
+ "inputs_digest": "42c17b803d0a5e5e63335ff2a08d96f7eaf9a282e8cf97aa4471365a9c5d3d40",
+ "elapsed_sec": 0.07
+}
