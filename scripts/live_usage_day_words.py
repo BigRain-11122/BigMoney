@@ -80,6 +80,12 @@ CLAIM_RULES = [
     (re.compile(r"截止 " + _D + " · 涨停池"), ["risk_tape.cutoff"]),
     (re.compile(r"杀跌日（bar " + _D + r"）"), ["risk_tape.cutoff"]),
     (re.compile(r"较 " + _D + " 收盘"), ["freshness.expected_bar"]),
+
+    # r2636: the section-0 pending-lanes sentence names the lane board's own expected
+    # bar (ceo_live_usage prints dl.expected) and no rule read it -- so every morning
+    # with a pending lane the page carried one date nobody could check and this leg
+    # read rc1 while the date was in fact the expected bar. Mapping debt, not content.
+    (re.compile(r"最后落盘的那一天，不是 " + _D), ["freshness.expected_bar"]),
     (re.compile(r"今日 [+\-−]?¥[\d,]+（对比 " + _D + r"）"), ["rollup.day_prior"]),
     # r1929: the idle-cash line prints the repo vehicle's own window (two dates from one
     # other face), so the rule claims both dates in one match -- mapping only the prose
