@@ -1,5 +1,23 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2680（2026-12-10 05:3x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
+> 本块覆盖 r2676→r2680（回购面板 12-09 三面复算 / tearsheet 推进 12-09 / 链分离启动器 / 本轮 LIVE+THS）。
+
+**本线产物（可核）**
+
+| 产物 | 状态 |
+|---|---|
+| r2680 `docs/live_usage/LIVE-2026-12-10.md`（+ .json 孪生 + latest 指针）：政体 **RED**（连续 26 日）· 帽 20% · 六员权益 ¥5,917,759（-1.37%）· 风险面 12-09 涨停 53/跌停 7/炸板 21/强势 136/封板率 71.6% | 已交付 |
+| r2680 `docs/daily_report/REPORT-2026-12-10.md`（+ .json，5 面聚合；总权益 ¥5,917,758.63；在册 6 员 marks 12-09） | 已交付 |
+| r2680 THS 全单面板 12-09 补齐：`data/ths_ggzjl/daily/2026-12-09.csv` **5,222 数据行**、status cutoff 2026-12-09 / exit 0；`data_lane_freshness` 复算后供给面 **13 追平/2 落后 → 14 追平/1 落后** | 已交付 |
+| r2680 `results/etf_book_pre2020.json` 随链腿刷到 cutoff 2026-12-09（950.5s）：**A_pre 2015-19 书 −2.17%/−3.08% vs 等权 +3.90%（超额 −6.07pp）；B_pre 2020+ 同池书 +4.41%/+8.10% vs 等权 +2.70%** → 书的超额是 2020 后现象（与 r2655 ADVANTAGE_IS_ERA 同向；面自声明 measurement 非 verdict） | 已核（测量非判决） |
+| r2677 `scripts/etf_book_tearsheet.py` 推到 12-09 并过控制臂（重算复现已发布 cell，delta 全 0；年化 11.46% / 夏普 1.129 / 回撤 −10.21%） | 已交付 |
+| r2679 `Tools/run_chain_detached.py`：pythonw 壳 + CREATE_NO_WINDOW 子进程 + 转录 `CHARGE/EXIT` 两行——修掉「裸 pythonw 下 sys.stdout=None 第一句 print 就打死 runner」与「前台切片随工具壳 job object 连坐」两条白死根因 | 已交付 |
+| r2676 回购面板 12-09 关死（11/11 合约齐，`update_repo --takeover` 接手 bm-a 失联车道）+ 现金三面同 bar 复算（净 1.7652% / `CALIBER_BAND_IS_DECORATIVE` / 闲置现金 ADMIT 6/6 每百万每年 5,900 元） | 已交付 |
+| S6 链：round 2676 journal **110/514**（第 110 腿 `etf_book_pre2020` 950s 长活完成）；余 **404 腿**，分离切片 60 腿/600s 节奏已收；resident red 2 条照录（`lane_source_truth`=BLOCKED_SOURCE moneyflow 源关外因；`astock_veto_coverage_noise`=上游 astock qfq 全宇宙刷新在飞） | 进行中·可续 |
+| 未完成（如实）：①AH 面板 12-09 未补齐——`ah_panel_puller` 05:10:25 spawn 后子进程早退（census 05:11:05 写入 _universe_tx.json 后无进展、status 停 12-08 / exit 2 历史 mapping_error=EM RemoteDisconnected），30min spawn 节流至 05:40；②`compute_audit` 供给地板 ready 0/floor 3 已连续 ~2,734min（cause=calendar：4 候选全 refuse/undecidable；容量缺口=宽度，N35_R20 承载 104.0%）；③`Bigmoney-LoopWatchdog` S4U 翻转仍「拒绝访问」=需提权（r2481 起同形） | 未完成·如实记 |
+
 ## 5x 幂等快照 · r2525（2026-12-06 16:3x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
 
