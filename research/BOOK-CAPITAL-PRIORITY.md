@@ -1,6 +1,6 @@
 # 资本优先级板（哪本书今天能拿钱）
 
-generated 2026-12-09T15:53:33+0800 | evidence_cutoff 2026-12-09T12:24:08+0800 | 契约 book_capital_priority v1
+generated 2026-12-09T16:02:37+0800 | evidence_cutoff 2026-12-09T12:24:08+0800 | 契约 book_capital_priority v1
 
 **今天只有 etf_nobond_vt08_adopted 能拿资本，上限 1,531,131 元；被判负 3 本（cb_dual_low_top20、grid_sleeve_p1、wild_route_s1）；未测 1 本（rev_osc_std）**
 
@@ -34,6 +34,7 @@ generated 2026-12-09T15:53:33+0800 | evidence_cutoff 2026-12-09T12:24:08+0800 | 
 - **etf_nobond_vt08_adopted**：`ORDER_RULER_IS_TIGHTER` 两把尺差 **10.6 倍**
   - 下单这把（1% of ADV）：**1,531,131 元** ← 本表「能拿多少」用的是它｜`results\etf_book_capacity_rule.json`
   - 闸门这把（5% of ADV）：16,244,555 元｜只管 C1 过不过，不是下单尺寸｜`results\etf_book_year_gate\YEAR-GATE.json`
+  - 今天实际下的：**431,231 元**（NAV 的 43.12% · k=0.431646 · `NO_CUT_OWED`）→ `ORDER_WITHIN_CEILING`
   - 读法：把闸门那个数当本金会**高估 10.6 倍**；C1 只在问「这本书够不够大值得跑」，从没说过「你可以放这么多」。
 
 ## 诚实边界

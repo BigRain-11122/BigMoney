@@ -141,7 +141,30 @@ def _num(v, unit: str) -> str:
 # --------------------------------------------------------------------------
 # per-book readers -- literal numbers from each producer face
 # --------------------------------------------------------------------------
-def read_etf(yg: dict, lp: dict, cap_rule: dict) -> dict:
+def _today_order(dl: dict, ceiling_cny: float) -> dict:
+    """What the desk actually ordered today, against the ceiling this board
+    prints.  A capacity number the reader can compare to nothing is a number
+    the reader will misplace (r1275); this puts both on the same line."""
+    row = dl.get("row") or {}
+    size = row.get("size_cny") or {}
+    ordered = float(size.get("ordered") or 0.0)
+    nav = float(size.get("nav") or 0.0)
+    over = ordered > ceiling_cny > 0
+    return {
+        "decision_date": row.get("decision_date"),
+        "evidence_cutoff": row.get("evidence_cutoff"),
+        "verdict": row.get("verdict"),
+        "k": row.get("order_k"),
+        "ordered_cny": round(ordered, 2),
+        "nav_cny": round(nav, 2),
+        "share_of_nav_pct": round(ordered / nav * 100.0, 2) if nav else None,
+        "ceiling_cny": round(float(ceiling_cny), 2),
+        "verdict_vs_ceiling": "ORDER_EXCEEDS_CEILING" if over else "ORDER_WITHIN_CEILING",
+        "source": SOURCES["decision_line"],
+    }
+
+
+def read_etf(yg: dict, lp: dict, cap_rule: dict, dl: dict) -> dict:
     """The book the desk actually holds: nobond_vt08_adopted.
 
     Two capacity rulers exist for this one book and they disagree by 10.6x:
@@ -207,6 +230,7 @@ def read_etf(yg: dict, lp: dict, cap_rule: dict) -> dict:
             "verdict": ("ORDER_RULER_IS_TIGHTER" if order_capacity < gate_capacity
                         else "GATE_RULER_IS_TIGHTER"),
         },
+        "today_order": _today_order(dl, order_capacity),
         "extra": {
             "single_cell_verdict": (yg.get("decision") or {}).get("verdict"),
             "oos_sharpe": ((yg.get("decision") or {}).get("reads") or {}).get("oos_sharpe"),
@@ -351,7 +375,7 @@ def build() -> dict:
     wild = _load(SOURCES["wild"])
     revosc = _load(SOURCES["revosc"])
 
-    rows = [read_etf(yg, lp, cap_rule), read_cb(duel), read_grid(grid),
+    rows = [read_etf(yg, lp, cap_rule, dl), read_cb(duel), read_grid(grid),
             read_wild(wild), read_revosc(revosc)]
     rows.sort(key=lambda r: (STATE_ORDER.get(r["state"], 9), r["book"]))
 
@@ -575,6 +599,19 @@ def selftest() -> int:
     leg("L11b", abs(gate_cny / order_cny - 10.61) < 0.02, "%.3f" % (gate_cny / order_cny))
     leg("L11c", may_take != gate_cny, "the gate number leaked into may_take")
 
+    # L12 today's order is printed against the very ceiling the reader sees
+    to = _today_order({"row": {"decision_date": "2026-12-09", "order_k": 0.431646,
+                               "verdict": "NO_CUT_OWED",
+                               "size_cny": {"ordered": 431231.0, "nav": 1000000.0}}},
+                      may_take)
+    leg("L12a", to["ordered_cny"] == 431231.0, str(to["ordered_cny"]))
+    leg("L12b", to["verdict_vs_ceiling"] == "ORDER_WITHIN_CEILING", to["verdict_vs_ceiling"])
+    leg("L12c", abs(to["share_of_nav_pct"] - 43.12) < 1e-6, str(to["share_of_nav_pct"]))
+    to_over = _today_order({"row": {"size_cny": {"ordered": 2_000_000.0,
+                                                 "nav": 1_000_000.0}}}, may_take)
+    leg("L12d", to_over["verdict_vs_ceiling"] == "ORDER_EXCEEDS_CEILING",
+        to_over["verdict_vs_ceiling"])
+
     print("selftest %d/%d PASS" % (ok, ok + len(bad)))
     for b in bad:
         print("  FAIL", b)
@@ -662,6 +699,12 @@ def _write_md(out: dict) -> None:
                  % (float(o["participation"]) * 100, "{:,.0f}".format(float(o["cny"])), o["source"]))
         L.append("  - 闸门这把（%.0f%% of ADV）：%s 元｜只管 C1 过不过，不是下单尺寸｜`%s`"
                  % (float(g["participation"]) * 100, "{:,.0f}".format(float(g["cny"])), g["source"]))
+        to = r.get("today_order") or {}
+        if to:
+            L.append("  - 今天实际下的：**%s 元**（NAV 的 %.2f%% · k=%s · `%s`）→ `%s`"
+                     % ("{:,.0f}".format(float(to.get("ordered_cny") or 0)),
+                        float(to.get("share_of_nav_pct") or 0), to.get("k"),
+                        to.get("verdict"), to.get("verdict_vs_ceiling")))
         L.append("  - 读法：把闸门那个数当本金会**高估 %.1f 倍**；C1 只在问「这本书够不够大值得跑」，"
                  "从没说过「你可以放这么多」。"
                  % ((float(g["cny"]) / float(o["cny"])) if float(o["cny"]) else 0.0))
