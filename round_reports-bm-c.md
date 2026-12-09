@@ -224,3 +224,4 @@
 
 | 2026-12-10T04:3x+08:00 | 2677 delivery | bm-c | **送达自证**：commit **dde1640562** 已推 origin/main（`194cf61c23..dde1640562`），`git rev-list --left-right --count origin/main...HEAD` = **0/0**；`git ls-tree -r origin/main` 命中 `qa/tearsheet-1209-r2677.md` / `results/etf_book_tearsheet.json` → **本地未达 origin commit 数=0**。提交 **10 件 / 359 插入 / 289 删除**（产品面 2 + QA 1 + 账本 2 + 守护证据 4 + 报告 1）；生产面另有一大批未提交派生件属前几轮/他宿主历史面，本轮按「轮首脏只定向 add」不吞。链切片收口时 `IN_FLIGHT`（done **82/514**，mean 6.0s/leg，paid 493.6s，余 432 腿留待下一轮）；`register_loop_task` phase ok（pin=0，first fire 04:20）；`register_watchdog_task` **S4U 翻转被拒（需提权）→ 默认 principal**（LogonType 回归面照录）；pre-commit / pre-push 爪与 Tools/git-hooks **CR 归一后 MATCH**。孤儿面=0。 |
 
+> **补记（r2677 收尾复核·04:3x）**：链切片在收口后继续推进，resident red 由 1 条变 **2 条**——新增 stock_veto_coverage_noise rc=3（与 r2675 同族：源噪声非脚本错，照录不掩盖）；lane_source_truth rc3 仍在（moneyflow 源关外因）。链本轮**未停**（last leg 0.3 min 前写入），余量按 60 腿/片留待下一轮。
