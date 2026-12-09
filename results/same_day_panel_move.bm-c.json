@@ -1,0 +1,49 @@
+{
+  "schema": "same-day-panel-move/v1",
+  "kind": "same_day_panel_move_probe",
+  "machine": "fluxgroup",
+  "face": "results\\book_mix_resid_placebo.json",
+  "face_generated": "2026-12-09T07:42:02+08:00",
+  "verdict": "UNMOVED",
+  "detail": {
+    "date_diff": {},
+    "coverage_diff": {},
+    "same": {
+      "resid_cutoff": "2026-12-08",
+      "etf_cutoff": "2026-12-08",
+      "resid_panel_tail": "2026-12-08",
+      "etf_panel_tail": "2026-12-08",
+      "etf_universe": 1548,
+      "etf_flips_repaired": 169
+    }
+  },
+  "blind_spot": {
+    "observed_on_face": 1.240447,
+    "snapshot_keys": [
+      "etf_cutoff",
+      "etf_flips_repaired",
+      "etf_mean_turnover",
+      "etf_panel_tail",
+      "etf_universe",
+      "resid_cutoff",
+      "resid_panel_tail"
+    ],
+    "missing_axis": "resid_periods (73 consumed periods; cutoff is the upstream face's, not this window's)",
+    "resid_fingerprint_now": {
+      "n": 73,
+      "sha256": "d38fbaa2d07ff081",
+      "first": "2020-11-03",
+      "last": "2026-11-11"
+    },
+    "how_to_tell": "re-run this face's own check: if it still reports a different observed value while this probe says UNMOVED, the difference lives in the series, not in the cutoff pair"
+  },
+  "resid_fingerprint": {
+    "n": 73,
+    "sha256": "d38fbaa2d07ff081",
+    "first": "2020-11-03",
+    "last": "2026-11-11"
+  },
+  "resid_fingerprint_error": null,
+  "upstream_error": null,
+  "method": "compare the input snapshot the face carried against the snapshot the upstream produces now; a cutoff date that did not move while the coverage keys did means the panel filled inside the same day (r2379), which is a STALE input, not a contradiction (r2611)"
+}
