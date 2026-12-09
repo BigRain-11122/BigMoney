@@ -2204,7 +2204,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2678,
+  "round_no": 2679,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3849,5 +3849,12 @@
     "refresh_lock_lanes": [
       "astock_daily"
     ]
-  }
+  },
+  "s0_r2679": "machine_id=bm-c; fetch 0 ahead/0 behind (git fetch rc0, origin/main 8c19fd432d); orphans=0 (probe read-only); contention rc0 PEER_IDLE_ALIVE (3 hosts, 2 interactive idle, 0 writes inside the 45min overlap; evidence results/_repo_write_contention.bm-c.json)",
+  "s05_r2679": "fleet/orders 119 vs heartbeat ack 380 -> unacked=[] (124 stale notes carried); group decisions.md origin blob 250,706B sha16 c10c245eb1408329 == last_decisions_sha -> zero action; group orders.md 130,606B sha16 01a44482ade858a1 unchanged since r2678 (no new BigMoney rows); inbox unread 0",
+  "s1_r2679": "smoke_reuse_probe SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) -- reused, no second smoke started",
+  "tooling_r2679": "new Tools/run_chain_detached.py (pythonw wrapper + CREATE_NO_WINDOW python child + transcript with CHARGE/EXIT lines). Root cause it closes: bare pythonw has sys.stdout=None so the first print killed the runner silently; and a foreground slice dies with the tool shell job object. First live catch: the round-2679 charge was refused rc3 NO_RUN (resume may only continue a round that has a chain_start; real round is 2676) -- that refusal was previously invisible.",
+  "s6_r2679": "chain slice charged detached at 04:55:12 for round 2676 (60 legs / 600s) and still alive at close; it sat on leg 110 scripts/etf_book_pre2020.py refresh (pid 7296, 222s CPU, 2.0GB RSS) -- legitimate long leg, its own face still 2026-12-08. Zero legs completed this round; journal done=109/514, resident_red=2 (lane_source_truth rc3 source-down; astock_veto_coverage_noise rc3 with the astock qfq refresh pid 17228 in flight since 03:06).",
+  "guard_r2679": "pool_dualrun ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19); attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed); compute_audit FLAG:pool_starvation,supply_floor (cause=calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, zero ADMIT; priced ceiling 13,794,151 = 69.0% of the 20M floor, width N35_R20 carries 104.0%); py_watermark py_low_with_work_cands (local_batch=true, refresh_lock=astock_daily -> legitimate idle whitelist)",
+  "next_r2679": "(a) let the detached 2676 slice finish and read its journal rows before claiming any leg; (b) if leg 110 keeps costing >10min per slice, split it out of the resume path and run it on its own schedule instead of paying for it every slice; (c) chain still has ~403 legs unwritten; (d) both resident reds remain external (moneyflow source down, astock panel mid-refresh) -- re-ask after their sources return, do not rebuild them."
 }
