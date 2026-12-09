@@ -5,43 +5,43 @@
  "evidence_cutoff": "2026-12-09",
  "beta_target": 0.2,
  "size_tol": 0.005,
- "k_now": 0.431646,
+ "k_now": 0.402137,
  "k_rule": 0.45663,
  "nav_cny": 1000000.0,
- "book_amount_cny": 431180.4,
- "cash_amount_cny": 568819.6,
+ "book_amount_cny": 401811.1,
+ "cash_amount_cny": 598188.9,
  "readings": {
   "baseline_published": {
    "k": 0.45663,
-   "delta_vs_now_pp": 2.5,
+   "delta_vs_now_pp": 5.45,
    "kind": "circular",
    "why": "the construction the ticket was priced from (k == k_now by identity)",
    "bars": 1681
   },
   "window": {
    "k": 0.411747,
-   "delta_vs_now_pp": -1.99,
+   "delta_vs_now_pp": 0.96,
    "kind": "path",
    "why": "measured on 406 bars",
    "bars": 406
   },
   "universe": {
    "k": 0.431646,
-   "delta_vs_now_pp": -0.0,
+   "delta_vs_now_pp": 2.95,
    "kind": "path",
    "why": "measured on 1681 bars",
    "bars": 1681
   },
   "window_x_universe": {
    "k": 0.402137,
-   "delta_vs_now_pp": -2.95,
+   "delta_vs_now_pp": 0.0,
    "kind": "path",
    "why": "measured on 406 bars",
    "bars": 406
   },
   "denominator": {
    "k": 0.291915,
-   "delta_vs_now_pp": -13.97,
+   "delta_vs_now_pp": -11.02,
    "kind": "static",
    "why": "static composition, not a path: only comparable with the path rows because it is divided by covered weight",
    "bars": 406
@@ -68,15 +68,19 @@
   "priced_bar": "2026-11-20"
  },
  "permitted_k": 0.402137,
- "permitted_book_cny": 401671.0,
- "cut_k": 0.029509,
- "cut_pp": 2.95,
- "cut_cny": 29509.0,
+ "permitted_book_cny": 401811.0,
+ "cut_k": 0.0,
+ "cut_pp": 0.0,
+ "cut_cny": 0.0,
  "supporters": [
-  "universe"
+  "universe",
+  "window",
+  "window_x_universe"
  ],
  "supporters_path": [
-  "universe"
+  "universe",
+  "window",
+  "window_x_universe"
  ],
  "supporters_static": [],
  "keep_allowed": true,
@@ -86,7 +90,7 @@
   "why": "a ruler that permits a LARGER size is read as permission for this one; the permitting reading need not be a decision path (E456: the rulers are not additive and not interchangeable)"
  },
  "verdict": "KEEP_SUPPORTED_BY_INDEPENDENT_PATH",
- "sentence": "keeping k=0.431646 is supported by 1 independent path reading(s) (universe); the permitting floor over all path readings is k=0.402137",
+ "sentence": "keeping k=0.402137 is supported by 3 independent path reading(s) (universe, window, window_x_universe); the permitting floor over all path readings is k=0.402137",
  "supply_side": {
   "book": "nobond_vt08_adopted",
   "verdict": "CAPACITY_LIMITED",
@@ -104,5 +108,5 @@
   "the cost of the cut: the ticket's own reprice delta (CNY 91.7 at the 11-06 bar) is not carried into the gate, and a 6.72pp cut pays one more round of 8bp"
  ],
  "elapsed_sec": 0.0,
- "generated": "2026-12-09T19:54:17+0800"
+ "generated": "2026-12-09T20:19:55+0800"
 }

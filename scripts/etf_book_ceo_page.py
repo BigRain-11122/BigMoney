@@ -7010,6 +7010,37 @@ def trading_days_after(cal_dates, anchor, n):
     return later[int(n) - 1]
 
 
+def _weekday_days_after(anchor, n):
+    """r2667: the n-th Mon-Fri strictly after `anchor`, for when the official
+    calendar runs out.
+
+    Why this exists: data/exchange_calendar.csv is the official sina list and it
+    stops at the last published year (2026-12-31 today). A 20-session horizon
+    from 2026-12-09 lands in 2027, so `trading_days_after` returns None and the
+    page printed "这一问答不了" -- which a reader takes as "there is no next
+    rebalance". The State Council has not published the 2027 holidays, so any
+    date here is an ESTIMATE; the caller must label it as one on the page rather
+    than pass it off as the official calendar. Skipping the holiday list can only
+    move the date EARLIER than the true session (a weekday that turns out to be a
+    holiday), never later -- the page says so.
+    """
+    import datetime as _d
+    if not anchor or not n or int(n) <= 0:
+        return None
+    try:
+        cur = _d.date.fromisoformat(str(anchor)[:10])
+    except ValueError:
+        return None
+    left = int(n)
+    for _ in range(400):          # bounded: 400 weekdays is > 1.5 years
+        cur += _d.timedelta(days=1)
+        if cur.weekday() < 5:
+            left -= 1
+            if left == 0:
+                return cur.isoformat()
+    return None
+
+
 def calendar_dates(path=CAL):
     out = []
     with open(path, encoding="utf-8") as fh:
@@ -7307,6 +7338,13 @@ def cash_money_face(cash_amount, ticket=None, panel_dir=REPO_DIR, tail=CASH_MONE
             # r1719: consuming the block verbatim also means consuming the forward window the
             # ticket priced -- recomputing it here would be the second clock on one page.
             out["forward"] = (ticket.get("cash_leg") or {}).get("forward")
+            # r2667: "the ticket said it has no window" and "we never read one" are two
+            # different facts, and the caller below can only tell them apart by a flag.
+            # Without it the initial `forward: None` reads as an explicit claim and the
+            # page prints "这一问答不了" on every ticket, including ones that carry the
+            # window (r2475 family: a key that always exists is not evidence it was read).
+            # Only a NON-NULL block was actually read; a null one leaves the derive path open.
+            out["forward_claimed"] = out["forward"] is not None
             out["next_bar"] = (next_bar
                                or ((ticket.get("next_decision") or {}).get("grid") or {}).get("next_bar")
                                or (out["forward"] or {}).get("end_session"))
@@ -7474,7 +7512,21 @@ def cash_money_block(cm, page_day=None):
         # from the same two rates and the same next bar (never from a page clock).
         # An explicit `forward: null` means "the sheet says it has no such reading" -- do not
         # silently recompute a substitute; only a block that never claimed one is derived here.
-        _fwd = cm["forward"] if "forward" in cm else _ORD2.cash_forward_window(b, cm.get("next_bar"))
+        # r2667: `"forward" in cm` was ALWAYS true (the face's initial dict carries the key),
+        # so the derive branch could never run and every page read the ticket's null as "no
+        # window exists". A block that carries a window still wins; a null key (never read)
+        # and a block the ticket itself could not price ("不知道下一张单落在哪一天") both
+        # leave the derive path open -- this page knows the next decision bar even when the
+        # ticket did not, so re-deriving here is not a second clock, it is the same clock.
+        _fwd = cm.get("forward")
+        if _fwd is None:
+            if not cm.get("forward_claimed"):
+                _fwd = _ORD2.cash_forward_window(b, cm.get("next_bar"))
+        elif _fwd.get("verdict") == "CANNOT_PRICE" and cm.get("next_bar"):
+            # The ticket could not price its own window ("不知道下一张单落在哪一天") while
+            # this page DOES know the next decision bar. Re-derive rather than print the
+            # ticket's refusal as if the window were unpriceable for everyone.
+            _fwd = _ORD2.cash_forward_window(b, cm.get("next_bar"))
         _fwd_lines = _ORD2.cash_forward_md(_fwd)
     except Exception:
         _fwd_lines = []
@@ -10180,6 +10232,16 @@ def build(with_stress=False, window_label=None):
     _ag_live = agreement_face(agree, _pf_live)
     cal = calendar_dates() if os.path.exists(CAL) else []
     next_reb = trading_days_after(cal, tk.get("evidence_cutoff"), tk.get("next_decision_bars"))
+    # r2667: the official calendar stops at the last published year, so a horizon that
+    # crosses New Year has no session list to count in. Printing None there reads as
+    # "there is no next rebalance"; estimating silently would pass a weekday run for the
+    # official list. Do the estimate, and carry the fact that it IS an estimate so the
+    # page can say which one it is.
+    next_reb_estimated = False
+    if next_reb is None:
+        next_reb = _weekday_days_after(tk.get("evidence_cutoff"),
+                                       tk.get("next_decision_bars"))
+        next_reb_estimated = next_reb is not None
     today = dt.date.today().isoformat()
 
     page = {
@@ -10211,6 +10273,9 @@ def build(with_stress=False, window_label=None):
         "book_decided_at": tk.get("book_decided_at"),
         "next_decision_bars": tk.get("next_decision_bars"),
         "next_rebalance_date": next_reb,
+        # r2667: True when the date above came from the weekday run (official 2027
+        # sessions not published yet), so the page can say which ruler it used.
+        "next_rebalance_estimated": next_reb_estimated,
         "order": [{"symbol": o.get("symbol"), "class": o.get("class"),
                    "class_zh": CLASS_ZH.get(o.get("class"), o.get("class")),
                    "weight": o.get("weight"), "price": o.get("price"),
@@ -11128,6 +11193,13 @@ def render_md(p, sb=None, page_stamp=None):
         add("- 下次换仓：**%s**（就是今天，收盘后出新 bar 再算）" % p["next_rebalance_date"])
     else:
         add("- 下次换仓：**%s**（还有 %s 个交易日）" % (p["next_rebalance_date"], p["next_decision_bars"]))
+    # r2667: name the ruler. A weekday estimate is not the official session list, and a
+    # reader who is not told will treat it as one. Skipping the (unpublished) 2027
+    # holidays can only move the date earlier, never later -- say that too.
+    if p.get("next_rebalance_estimated"):
+        add("  - 这一天是按周一到周五推的**估算**：`data/exchange_calendar.csv` 只到已公布年份的最后一天，"
+            "下一年的交易日还没公布。漏掉的法定假日只会让真日子**更晚**、不会更早，"
+            "所以到了那几天请以交易所日历为准。")
     fwd = p["forward"]
     if fwd["nav"]:
         add("- 前向账本：起始 %s 净值 1.0000 -> %s 净值 **%.4f**（%+.2f%%），共 %d 个交易日"
@@ -16842,7 +16914,11 @@ def selftest():
         and "假设利率不动" in _fwd_line and "今天" not in _fwd_line
         and _fwd_line in _fwd_txt, _fwd_line[:400])
     _no_fwd_txt = "\n".join(cash_money_block(
-        {"status": "ok", "block": _fwd_blk, "forward": None, "next_bar": None}))
+        {"status": "ok", "block": _fwd_blk, "forward": None,
+         # r2667: the block is the ticket's, and it says it has no window -- that is a
+         # reading, not a missing one. Without the flag the block would be re-derived from
+         # next_bar, which is exactly the silent substitute this leg forbids.
+         "forward_claimed": True, "next_bar": None}))
     # L304b (r1749): the ticket now prices commission on the window it prints. Paired: a
     # fee-carrying block must reach the page with what the account banks, and a block written
     # before the fee existed must say its figure is gross rather than pass for the net one.

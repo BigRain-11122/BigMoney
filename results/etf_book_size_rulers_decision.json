@@ -1,7 +1,7 @@
 {
- "k_now": 0.431646,
+ "k_now": 0.402137,
  "nav_cny": 1000000.0,
- "deployed_now_cny": 431646.0,
+ "deployed_now_cny": 402137.0,
  "cells_readable": [
   "baseline_published",
   "denominator",
@@ -13,23 +13,23 @@
  "rulers": {
   "baseline_published": {
    "k": 0.45663,
-   "delta_vs_now_pp": 2.5
+   "delta_vs_now_pp": 5.45
   },
   "window": {
    "k": 0.411747,
-   "delta_vs_now_pp": -1.99
+   "delta_vs_now_pp": 0.96
   },
   "universe": {
    "k": 0.431646,
-   "delta_vs_now_pp": -0.0
+   "delta_vs_now_pp": 2.95
   },
   "window_x_universe": {
    "k": 0.402137,
-   "delta_vs_now_pp": -2.95
+   "delta_vs_now_pp": 0.0
   },
   "denominator": {
    "k": 0.291915,
-   "delta_vs_now_pp": -13.97
+   "delta_vs_now_pp": -11.02
   }
  },
  "k_floor": 0.291915,
@@ -41,13 +41,13 @@
  "deployed_ceiling_cny": 456630.29,
  "range_pp": 16.47,
  "widest_mover": "denominator",
- "widest_mover_pp": -13.97,
- "n_below_money": 3,
- "n_above_money": 1,
+ "widest_mover_pp": -11.02,
+ "n_below_money": 1,
+ "n_above_money": 3,
  "the_size_in_force_is_the_floor": false,
  "the_size_in_force_is_the_ceiling": false,
  "verdict": "SIZE_IS_A_RULER_CHOICE",
- "sentence": "the same rule priced on the same panel lands between k=0.291915 and k=0.456630 (16.47pp of range, widest mover=denominator -13.97pp); the money sits inside that range at k=0.431646 -- 3 readings below it, 1 above it, floor CNY 291,915 against CNY 431,646 deployed",
+ "sentence": "the same rule priced on the same panel lands between k=0.291915 and k=0.456630 (16.47pp of range, widest mover=denominator -11.02pp); the money sits inside that range at k=0.402137 -- 1 readings below it, 3 above it, floor CNY 291,915 against CNY 402,137 deployed",
  "face": "etf_book_size_rulers_decision",
  "evidence_cutoff": "2026-12-09",
  "ticket_file": "TICKET-2026-12-09.json",
@@ -105,7 +105,7 @@
   }
  },
  "cell_notes": {
-  "denominator": "the sized mix is 43.2% invested; dividing by covered weight puts it on the path's denominator (r1448 unit note)"
+  "denominator": "the sized mix is 40.2% invested; dividing by covered weight puts it on the path's denominator (r1448 unit note)"
  },
  "arms": {
   "published": {
@@ -140,6 +140,6 @@
   "3. if the declared size is the floor rather than the ceiling, sign the risk budget it implies (target 0.20 is a budget, not an optimum -- r1447)",
   "4. carry the chosen size into the 2026-12-09 ticket and print the three unused readings next to it so the choice stays visible"
  ],
- "elapsed_sec": 42.2,
- "generated": "2026-12-09T19:54:17+0800"
+ "elapsed_sec": 41.5,
+ "generated": "2026-12-09T20:20:45+0800"
 }

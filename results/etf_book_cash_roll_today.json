@@ -1,7 +1,7 @@
 {
  "face": "etf_book_cash_roll_today",
  "question": "which repo tenor does the book's uninvested sleeve roll into today, and is the answer constrained by the next decision bar?",
- "generated": "2026-12-09T07:45:08+0800",
+ "generated": "2026-12-09T20:39:52+0800",
  "panel_last_bars": {
   "GC001": "2026-12-08",
   "GC003": "2026-12-08",
@@ -17,25 +17,30 @@
  },
  "inputs": {
   "permission_face": "results\\etf_book_cut_order_gap.json",
-  "permission_sha256": "1602f7da0796e4630b388461532736dc2272fd54247923c15d85ddc7c977426a",
+  "permission_sha256": "a1eb062ee2c009f8498dc5c50b84ac35db1de0f02f02d17b7d609299f5105ad6",
   "repo_panel_sha256": "69d6c7cef934a3a3712285863ec1fe94883f7efa796a5a2c47afa48faff9c87f",
   "nav_cny": 1000000.0,
-  "ordered_book_cny": 431231.0,
-  "cash_cny": 568769.0,
-  "book_as_of": "2026-12-08",
+  "ordered_book_cny": 401811.0,
+  "cash_cny": 598189.0,
+  "book_as_of": "2026-12-09",
   "decision_date": "2026-12-09",
   "repo_panel_as_of": "2026-12-08"
+ },
+ "panel_lag": {
+  "book_as_of": "2026-12-09",
+  "repo_panel_as_of": "2026-12-08",
+  "note": "the repo panel is behind the book bar; the quotes are read off their own last bar and never ffilled"
  },
  "as_of": "2026-12-08",
  "decision_date": "2026-12-09",
  "window_days": 1,
- "cash_cny": 568769.0,
+ "cash_cny": 598189.0,
  "placeable": {
   "sh_cny": 500000.0,
-  "sz_cny": 68000.0,
-  "leftover_cny": 769.0,
-  "placed_cny": 568000.0,
-  "cash_cny": 568769.0
+  "sz_cny": 98000.0,
+  "leftover_cny": 189.0,
+  "placed_cny": 598000.0,
+  "cash_cny": 598189.0
  },
  "eligible": [
   {
@@ -219,9 +224,9 @@
   "fits_before_decision": true,
   "window_return_pct": 0.0015
  },
- "worth_vs_daily_roll_cny_year": -17.0,
- "worth_vs_daily_roll_cny_window": -0.07,
+ "worth_vs_daily_roll_cny_year": -24.5,
+ "worth_vs_daily_roll_cny_window": -0.1,
  "verdict": "ROLL_GC001_TODAY",
- "sentence": "the sleeve is worth 0.58%/yr net on 2026-12-08 and rolling it every day is already the best tenor that gets the cash back by 2026-12-09 -- the ladder buys -17.00 CNY a year, which is nothing",
+ "sentence": "the sleeve is worth 0.58%/yr net on 2026-12-08 and rolling it every day is already the best tenor that gets the cash back by 2026-12-09 -- the ladder buys -24.50 CNY a year, which is nothing",
  "elapsed_sec": 0.08
 }

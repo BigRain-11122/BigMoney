@@ -3,21 +3,21 @@
  "decision_date": "2026-12-09",
  "ticket_file": "TICKET-2026-12-09.json",
  "evidence_cutoff": "2026-12-09",
- "k_now": 0.431646,
+ "k_now": 0.402137,
  "k_rule": 0.45663,
  "sizing_source": "rule_same_bar_outcome",
  "base_bar": "2026-12-09",
  "book_decided_at": "2026-12-09",
  "as_of": "2026-12-09",
- "k_rule_capped_by_floor": 0.431646,
+ "k_rule_capped_by_floor": 0.402137,
  "permitted_k": 0.402137,
- "gap_k": 0.029509,
- "gap_pp": 2.95,
+ "gap_k": 0.0,
+ "gap_pp": 0.0,
  "nav_cny": 1000000.0,
- "ordered_book_cny": 431180.0,
- "permitted_book_cny": 401671.0,
- "cut_cny": 29509.0,
- "order_exceeds_permission": true,
+ "ordered_book_cny": 401811.0,
+ "permitted_book_cny": 401811.0,
+ "cut_cny": 0.0,
+ "order_exceeds_permission": false,
  "permission_readers": [
   "Tools/face_input_staleness.py",
   "scripts/check_summary.py",
@@ -43,73 +43,18 @@
   "scripts/etf_book_order.py"
  ],
  "permission_is_binding": true,
- "verdict": "ORDER_EXCEEDS_PERMISSION_BUT_WIRED",
- "sentence": "the ticket orders k=0.431646 (CNY 431,180) against a permission of 0.402137 (CNY 401,671) -- CNY 29,509 over -- and 18 module(s) read the permission, 2 of which apply the trim: scripts/etf_book_ceo_page.py, scripts/etf_book_order.py",
- "trim": {
-  "basis": "the 11-06 pick set; the 11-11 decision bar re-derives the names, so these rows are illustrative while the sleeve total is exact",
-  "n_legs": 5,
-  "target_weight_per_leg": 0.080427,
-  "legs": [
-   {
-    "symbol": "512040",
-    "price": 1.216,
-    "lots_now": 709,
-    "lots_target": 660,
-    "lots_sell": 49,
-    "sell_cny": 5958.4,
-    "priced": true
-   },
-   {
-    "symbol": "159209",
-    "price": 1.083,
-    "lots_now": 797,
-    "lots_target": 741,
-    "lots_sell": 56,
-    "sell_cny": 6064.8,
-    "priced": true
-   },
-   {
-    "symbol": "510100",
-    "price": 2.901,
-    "lots_now": 297,
-    "lots_target": 276,
-    "lots_sell": 21,
-    "sell_cny": 6092.1,
-    "priced": true
-   },
-   {
-    "symbol": "159207",
-    "price": 1.218,
-    "lots_now": 708,
-    "lots_target": 659,
-    "lots_sell": 49,
-    "sell_cny": 5968.2,
-    "priced": true
-   },
-   {
-    "symbol": "159758",
-    "price": 1.022,
-    "lots_now": 844,
-    "lots_target": 786,
-    "lots_sell": 58,
-    "sell_cny": 5927.6,
-    "priced": true
-   }
-  ],
-  "lots_sell_total": 233,
-  "sold_cny": 30011.1,
-  "k_after_integer_lots": 0.401635,
-  "trim_within_permission": true
- },
+ "verdict": "ORDER_WITHIN_PERMISSION",
+ "sentence": "the ticket orders k=0.402137 (CNY 401,811) and the permission allows 0.402137 (CNY 401,811): no cut is owed on 2026-12-09",
+ "trim": null,
  "cost": {
   "cost_bp_per_side": 8.0,
-  "tx_cny_one_side": 24.01,
+  "tx_cny_one_side": 0.19,
   "repo_rate_pct": 0.95,
   "repo_rate_date": "2026-12-08",
-  "carry_cny_per_year": 280.34,
+  "carry_cny_per_year": 0.0,
   "giveup_cny_per_year_ex_post": {
-   "book_realized": 3245.99,
-   "same_beta_benchmark": 525.26
+   "book_realized": 0.0,
+   "same_beta_benchmark": 0.0
   },
   "note": "give-up is the sleeve's own realized CAGR minus the observed repo rate on the trimmed amount: an ex-post reading, not a forecast, and it is the price of obeying a gate that failed on concentration, not a return estimate"
  },
@@ -121,11 +66,11 @@
  "repo_source": "data/repo_daily/GC001.csv (observed close)",
  "upstream": {
   "input": "results/etf_book_rebalance_permission.json",
-  "generated": "2026-12-09T19:54:17+0800",
+  "generated": "2026-12-09T20:19:55+0800",
   "permitted_k": 0.402137,
-  "k_now": 0.431646,
+  "k_now": 0.402137,
   "decision_date": "2026-12-09"
  },
- "elapsed_sec": 2.59,
- "generated": "2026-12-09T19:56:40+0800"
+ "elapsed_sec": 2.71,
+ "generated": "2026-12-09T20:37:25+0800"
 }

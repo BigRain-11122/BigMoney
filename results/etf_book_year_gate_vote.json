@@ -1,8 +1,8 @@
 {
- "evidence_cutoff": "2026-12-08",
+ "evidence_cutoff": "2026-12-09",
  "evidence_cutoff_note": "the newest cutoff among the faces read; the books inside keep their own cutoff, printed in their producing face",
  "face": "etf_book_year_gate_vote",
- "generated": "2026-12-09T13:06:53+0800",
+ "generated": "2026-12-09T20:22:14+0800",
  "honest": [
   "no engine call and no repricing: every word below is a word an earlier face already printed, so a difference is a difference in the rule",
   "R2 can only ever promote a book whose every non-Y4 check is True; a book with an unmeasured (null) check stays where it was, because unknown is not a pass",
@@ -12,8 +12,8 @@
  ],
  "n_distinct_names": 42,
  "n_readings": 153,
- "n_y4_false": 110,
- "n_y4_is_the_only_false_check": 10,
+ "n_y4_false": 108,
+ "n_y4_is_the_only_false_check": 7,
  "n_y4_only_and_published_admit": 0,
  "n_y4_unknown": 0,
  "names": [
@@ -87,21 +87,21 @@
   {
    "at": "/books/1",
    "book": "nobond_base",
-   "cagr_pct": 15.69,
+   "cagr_pct": 15.8,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
     "Y3_worst_year": true,
-    "Y4_top2_share": false
+    "Y4_top2_share": true
    },
    "face": "results/etf_book_year_gate/YEAR-GATE.json",
-   "published": "CONDITIONAL",
-   "top2_share": 0.7046,
+   "published": "ADMIT",
+   "top2_share": 0.6998,
    "words": {
-    "R0_status_quo": "CONDITIONAL",
-    "R1_veto": "REFUSE",
-    "R2_advisory": "CONDITIONAL"
+    "R0_status_quo": "ADMIT",
+    "R1_veto": "ADMIT",
+    "R2_advisory": "ADMIT"
    },
    "y4_is_the_only_false_check": false,
    "y4_unknown": false
@@ -109,7 +109,7 @@
   {
    "at": "/books/0",
    "book": "nobond_vt08_adopted",
-   "cagr_pct": 11.37,
+   "cagr_pct": 11.46,
    "checks": {
     "C1_capacity": false,
     "Y1_positive_years_share": true,
@@ -119,7 +119,7 @@
    },
    "face": "results/etf_book_year_gate/YEAR-GATE.json",
    "published": "CAPACITY_LIMITED",
-   "top2_share": 0.7119,
+   "top2_share": 0.7064,
    "words": {
     "R0_status_quo": "CAPACITY_LIMITED",
     "R1_veto": "REFUSE",
@@ -131,7 +131,7 @@
   {
    "at": "/books/2",
    "book": "ticket_construction_plain_plus_overlay",
-   "cagr_pct": 7.16,
+   "cagr_pct": 7.1,
    "checks": {
     "C1_capacity": true,
     "Y1_positive_years_share": true,
@@ -141,7 +141,7 @@
    },
    "face": "results/etf_book_year_gate/WRAPPER-GATE.json",
    "published": "ADMIT",
-   "top2_share": 0.6652,
+   "top2_share": 0.6698,
    "words": {
     "R0_status_quo": "ADMIT",
     "R1_veto": "ADMIT",
@@ -153,7 +153,7 @@
   {
    "at": "/books/1",
    "book": "book_plus_execution_wrapper",
-   "cagr_pct": 11.5,
+   "cagr_pct": 11.61,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -163,7 +163,7 @@
    },
    "face": "results/etf_book_year_gate/WRAPPER-GATE.json",
    "published": "CONDITIONAL",
-   "top2_share": 0.7607,
+   "top2_share": 0.7544,
    "words": {
     "R0_status_quo": "CONDITIONAL",
     "R1_veto": "REFUSE",
@@ -175,7 +175,7 @@
   {
    "at": "/books/0",
    "book": "plain_book_n5_r20_vt08",
-   "cagr_pct": 11.53,
+   "cagr_pct": 11.64,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -185,7 +185,7 @@
    },
    "face": "results/etf_book_year_gate/WRAPPER-GATE.json",
    "published": "CONDITIONAL",
-   "top2_share": 0.7591,
+   "top2_share": 0.7528,
    "words": {
     "R0_status_quo": "CONDITIONAL",
     "R1_veto": "REFUSE",
@@ -967,7 +967,7 @@
   {
    "at": "/rules/4",
    "book": null,
-   "cagr_pct": 0.1232,
+   "cagr_pct": 0.1244,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -977,7 +977,7 @@
    },
    "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
    "published": "CONDITIONAL",
-   "top2_share": 0.817,
+   "top2_share": 0.81,
    "words": {
     "R0_status_quo": "CONDITIONAL",
     "R1_veto": "REFUSE",
@@ -989,7 +989,7 @@
   {
    "at": "/rules/3",
    "book": null,
-   "cagr_pct": 0.1432,
+   "cagr_pct": 0.1442,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -999,7 +999,7 @@
    },
    "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
    "published": "CONDITIONAL",
-   "top2_share": 0.7498,
+   "top2_share": 0.7453,
    "words": {
     "R0_status_quo": "CONDITIONAL",
     "R1_veto": "REFUSE",
@@ -1011,7 +1011,7 @@
   {
    "at": "/rules/2",
    "book": null,
-   "cagr_pct": 0.1197,
+   "cagr_pct": 0.1203,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -1021,7 +1021,7 @@
    },
    "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
    "published": "CONDITIONAL",
-   "top2_share": 0.7774,
+   "top2_share": 0.7741,
    "words": {
     "R0_status_quo": "CONDITIONAL",
     "R1_veto": "REFUSE",
@@ -1033,7 +1033,7 @@
   {
    "at": "/rules/1",
    "book": null,
-   "cagr_pct": 0.1137,
+   "cagr_pct": 0.1146,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -1043,7 +1043,7 @@
    },
    "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
    "published": "CONDITIONAL",
-   "top2_share": 0.7119,
+   "top2_share": 0.7064,
    "words": {
     "R0_status_quo": "CONDITIONAL",
     "R1_veto": "REFUSE",
@@ -1055,21 +1055,21 @@
   {
    "at": "/rules/0",
    "book": null,
-   "cagr_pct": 0.1569,
+   "cagr_pct": 0.158,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
     "Y3_worst_year": true,
-    "Y4_top2_share": false
+    "Y4_top2_share": true
    },
    "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
-   "published": "CONDITIONAL",
-   "top2_share": 0.7046,
+   "published": "ADMIT",
+   "top2_share": 0.6998,
    "words": {
-    "R0_status_quo": "CONDITIONAL",
-    "R1_veto": "REFUSE",
-    "R2_advisory": "CONDITIONAL"
+    "R0_status_quo": "ADMIT",
+    "R1_veto": "ADMIT",
+    "R2_advisory": "ADMIT"
    },
    "y4_is_the_only_false_check": false,
    "y4_unknown": false
@@ -3257,21 +3257,21 @@
    "book": null,
    "cagr_pct": null,
    "checks": {
-    "C1_capacity": true,
+    "C1_capacity": false,
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
     "Y3_worst_year": true,
     "Y4_top2_share": false
    },
    "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-   "published": "CONDITIONAL",
+   "published": "CAPACITY_LIMITED",
    "top2_share": null,
    "words": {
-    "R0_status_quo": "CONDITIONAL",
+    "R0_status_quo": "CAPACITY_LIMITED",
     "R1_veto": "REFUSE",
-    "R2_advisory": "ADMIT"
+    "R2_advisory": "CAPACITY_LIMITED"
    },
-   "y4_is_the_only_false_check": true,
+   "y4_is_the_only_false_check": false,
    "y4_unknown": false
   },
   {
@@ -3279,21 +3279,21 @@
    "book": null,
    "cagr_pct": null,
    "checks": {
-    "C1_capacity": true,
+    "C1_capacity": false,
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
     "Y3_worst_year": true,
     "Y4_top2_share": false
    },
    "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-   "published": "CONDITIONAL",
+   "published": "CAPACITY_LIMITED",
    "top2_share": null,
    "words": {
-    "R0_status_quo": "CONDITIONAL",
+    "R0_status_quo": "CAPACITY_LIMITED",
     "R1_veto": "REFUSE",
-    "R2_advisory": "ADMIT"
+    "R2_advisory": "CAPACITY_LIMITED"
    },
-   "y4_is_the_only_false_check": true,
+   "y4_is_the_only_false_check": false,
    "y4_unknown": false
   },
   {
@@ -3301,27 +3301,27 @@
    "book": null,
    "cagr_pct": null,
    "checks": {
-    "C1_capacity": true,
+    "C1_capacity": false,
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
     "Y3_worst_year": true,
     "Y4_top2_share": false
    },
    "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-   "published": "CONDITIONAL",
+   "published": "CAPACITY_LIMITED",
    "top2_share": null,
    "words": {
-    "R0_status_quo": "CONDITIONAL",
+    "R0_status_quo": "CAPACITY_LIMITED",
     "R1_veto": "REFUSE",
-    "R2_advisory": "ADMIT"
+    "R2_advisory": "CAPACITY_LIMITED"
    },
-   "y4_is_the_only_false_check": true,
+   "y4_is_the_only_false_check": false,
    "y4_unknown": false
   },
   {
    "at": "/books/2",
    "book": "permission_cap_from_decision_date",
-   "cagr_pct": 7.16,
+   "cagr_pct": 7.1,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -3331,7 +3331,7 @@
    },
    "face": "results/etf_book_cut_gate_pass/CUT-GATE-PASS.json",
    "published": "ADMIT",
-   "top2_share": 0.6652,
+   "top2_share": 0.6698,
    "words": {
     "R0_status_quo": "ADMIT",
     "R1_veto": "ADMIT",
@@ -3343,7 +3343,7 @@
   {
    "at": "/books/1",
    "book": "permission_cap_applied_history",
-   "cagr_pct": 6.84,
+   "cagr_pct": 6.54,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -3353,7 +3353,7 @@
    },
    "face": "results/etf_book_cut_gate_pass/CUT-GATE-PASS.json",
    "published": "ADMIT",
-   "top2_share": 0.6504,
+   "top2_share": 0.6442,
    "words": {
     "R0_status_quo": "ADMIT",
     "R1_veto": "ADMIT",
@@ -3365,7 +3365,7 @@
   {
    "at": "/books/0",
    "book": "ticket_k_no_cut",
-   "cagr_pct": 7.16,
+   "cagr_pct": 7.1,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
@@ -3375,7 +3375,7 @@
    },
    "face": "results/etf_book_cut_gate_pass/CUT-GATE-PASS.json",
    "published": "ADMIT",
-   "top2_share": 0.6652,
+   "top2_share": 0.6698,
    "words": {
     "R0_status_quo": "ADMIT",
     "R1_veto": "ADMIT",
@@ -3440,11 +3440,18 @@
      "n_quoted": 1
     },
     "results/etf_book_cut_gate_pass/CUT-GATE-PASS.json": {
-     "max": 7.16,
-     "median": 7.16,
-     "min": 6.84,
+     "max": 7.1,
+     "median": 7.1,
+     "min": 6.54,
      "n_missing": 0,
      "n_quoted": 3
+    },
+    "results/etf_book_derisk_rule/DERISK-RULE.json": {
+     "max": 0.158,
+     "median": 0.158,
+     "min": 0.158,
+     "n_missing": 0,
+     "n_quoted": 1
     },
     "results/etf_book_gate_knobs.json": {
      "max": 12.18,
@@ -3475,9 +3482,16 @@
      "n_quoted": 5
     },
     "results/etf_book_year_gate/WRAPPER-GATE.json": {
-     "max": 7.16,
-     "median": 7.16,
-     "min": 7.16,
+     "max": 7.1,
+     "median": 7.1,
+     "min": 7.1,
+     "n_missing": 0,
+     "n_quoted": 1
+    },
+    "results/etf_book_year_gate/YEAR-GATE.json": {
+     "max": 15.8,
+     "median": 15.8,
+     "min": 15.8,
      "n_missing": 0,
      "n_quoted": 1
     },
@@ -3490,9 +3504,9 @@
     }
    },
    "changed": [],
-   "n_admit": 35,
+   "n_admit": 37,
    "n_changed_vs_published": 0,
-   "n_not_admit": 118
+   "n_not_admit": 116
   },
   "R1_veto": {
    "admitted_cagr_by_face": {
@@ -3504,11 +3518,18 @@
      "n_quoted": 1
     },
     "results/etf_book_cut_gate_pass/CUT-GATE-PASS.json": {
-     "max": 7.16,
-     "median": 7.16,
-     "min": 6.84,
+     "max": 7.1,
+     "median": 7.1,
+     "min": 6.54,
      "n_missing": 0,
      "n_quoted": 3
+    },
+    "results/etf_book_derisk_rule/DERISK-RULE.json": {
+     "max": 0.158,
+     "median": 0.158,
+     "min": 0.158,
+     "n_missing": 0,
+     "n_quoted": 1
     },
     "results/etf_book_gate_knobs.json": {
      "max": 12.18,
@@ -3539,9 +3560,16 @@
      "n_quoted": 5
     },
     "results/etf_book_year_gate/WRAPPER-GATE.json": {
-     "max": 7.16,
-     "median": 7.16,
-     "min": 7.16,
+     "max": 7.1,
+     "median": 7.1,
+     "min": 7.1,
+     "n_missing": 0,
+     "n_quoted": 1
+    },
+    "results/etf_book_year_gate/YEAR-GATE.json": {
+     "max": 15.8,
+     "median": 15.8,
+     "min": 15.8,
      "n_missing": 0,
      "n_quoted": 1
     },
@@ -3564,40 +3592,31 @@
      "top2_share": 0.8043
     },
     {
-     "at": "/books/1",
-     "book": "nobond_base",
-     "cagr_pct": 15.69,
-     "face": "results/etf_book_year_gate/YEAR-GATE.json",
-     "from": "CONDITIONAL",
-     "to": "REFUSE",
-     "top2_share": 0.7046
-    },
-    {
      "at": "/books/0",
      "book": "nobond_vt08_adopted",
-     "cagr_pct": 11.37,
+     "cagr_pct": 11.46,
      "face": "results/etf_book_year_gate/YEAR-GATE.json",
      "from": "CAPACITY_LIMITED",
      "to": "REFUSE",
-     "top2_share": 0.7119
+     "top2_share": 0.7064
     },
     {
      "at": "/books/1",
      "book": "book_plus_execution_wrapper",
-     "cagr_pct": 11.5,
+     "cagr_pct": 11.61,
      "face": "results/etf_book_year_gate/WRAPPER-GATE.json",
      "from": "CONDITIONAL",
      "to": "REFUSE",
-     "top2_share": 0.7607
+     "top2_share": 0.7544
     },
     {
      "at": "/books/0",
      "book": "plain_book_n5_r20_vt08",
-     "cagr_pct": 11.53,
+     "cagr_pct": 11.64,
      "face": "results/etf_book_year_gate/WRAPPER-GATE.json",
      "from": "CONDITIONAL",
      "to": "REFUSE",
-     "top2_share": 0.7591
+     "top2_share": 0.7528
     },
     {
      "at": "/rungs/6",
@@ -3782,47 +3801,38 @@
     {
      "at": "/rules/4",
      "book": null,
-     "cagr_pct": 0.1232,
+     "cagr_pct": 0.1244,
      "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
      "from": "CONDITIONAL",
      "to": "REFUSE",
-     "top2_share": 0.817
+     "top2_share": 0.81
     },
     {
      "at": "/rules/3",
      "book": null,
-     "cagr_pct": 0.1432,
+     "cagr_pct": 0.1442,
      "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
      "from": "CONDITIONAL",
      "to": "REFUSE",
-     "top2_share": 0.7498
+     "top2_share": 0.7453
     },
     {
      "at": "/rules/2",
      "book": null,
-     "cagr_pct": 0.1197,
+     "cagr_pct": 0.1203,
      "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
      "from": "CONDITIONAL",
      "to": "REFUSE",
-     "top2_share": 0.7774
+     "top2_share": 0.7741
     },
     {
      "at": "/rules/1",
      "book": null,
-     "cagr_pct": 0.1137,
+     "cagr_pct": 0.1146,
      "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
      "from": "CONDITIONAL",
      "to": "REFUSE",
-     "top2_share": 0.7119
-    },
-    {
-     "at": "/rules/0",
-     "book": null,
-     "cagr_pct": 0.1569,
-     "face": "results/etf_book_derisk_rule/DERISK-RULE.json",
-     "from": "CONDITIONAL",
-     "to": "REFUSE",
-     "top2_share": 0.7046
+     "top2_share": 0.7064
     },
     {
      "at": "/cost_stress",
@@ -4333,7 +4343,7 @@
      "book": null,
      "cagr_pct": null,
      "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-     "from": "CONDITIONAL",
+     "from": "CAPACITY_LIMITED",
      "to": "REFUSE",
      "top2_share": null
     },
@@ -4342,7 +4352,7 @@
      "book": null,
      "cagr_pct": null,
      "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-     "from": "CONDITIONAL",
+     "from": "CAPACITY_LIMITED",
      "to": "REFUSE",
      "top2_share": null
     },
@@ -4351,7 +4361,7 @@
      "book": null,
      "cagr_pct": null,
      "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-     "from": "CONDITIONAL",
+     "from": "CAPACITY_LIMITED",
      "to": "REFUSE",
      "top2_share": null
     },
@@ -4365,9 +4375,9 @@
      "top2_share": 0.7934
     }
    ],
-   "n_admit": 35,
-   "n_changed_vs_published": 90,
-   "n_not_admit": 118
+   "n_admit": 37,
+   "n_changed_vs_published": 88,
+   "n_not_admit": 116
   },
   "R2_advisory": {
    "admitted_cagr_by_face": {
@@ -4379,11 +4389,18 @@
      "n_quoted": 1
     },
     "results/etf_book_cut_gate_pass/CUT-GATE-PASS.json": {
-     "max": 7.16,
-     "median": 7.16,
-     "min": 6.84,
+     "max": 7.1,
+     "median": 7.1,
+     "min": 6.54,
      "n_missing": 0,
      "n_quoted": 3
+    },
+    "results/etf_book_derisk_rule/DERISK-RULE.json": {
+     "max": 0.158,
+     "median": 0.158,
+     "min": 0.158,
+     "n_missing": 0,
+     "n_quoted": 1
     },
     "results/etf_book_gate_knobs.json": {
      "max": 12.18,
@@ -4396,7 +4413,7 @@
      "max": null,
      "median": null,
      "min": null,
-     "n_missing": 25,
+     "n_missing": 22,
      "n_quoted": 0
     },
     "results/etf_book_vt_ladder/VT-LADDER.json": {
@@ -4414,9 +4431,16 @@
      "n_quoted": 5
     },
     "results/etf_book_year_gate/WRAPPER-GATE.json": {
-     "max": 7.16,
-     "median": 7.16,
-     "min": 7.16,
+     "max": 7.1,
+     "median": 7.1,
+     "min": 7.1,
+     "n_missing": 0,
+     "n_quoted": 1
+    },
+    "results/etf_book_year_gate/YEAR-GATE.json": {
+     "max": 15.8,
+     "median": 15.8,
+     "min": 15.8,
      "n_missing": 0,
      "n_quoted": 1
     },
@@ -4491,38 +4515,11 @@
      "from": "CONDITIONAL",
      "to": "ADMIT",
      "top2_share": null
-    },
-    {
-     "at": "/rows/0/calibers/P",
-     "book": null,
-     "cagr_pct": null,
-     "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-     "from": "CONDITIONAL",
-     "to": "ADMIT",
-     "top2_share": null
-    },
-    {
-     "at": "/rows/0/calibers/B",
-     "book": null,
-     "cagr_pct": null,
-     "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-     "from": "CONDITIONAL",
-     "to": "ADMIT",
-     "top2_share": null
-    },
-    {
-     "at": "/rows/0/calibers/A",
-     "book": null,
-     "cagr_pct": null,
-     "face": "results/etf_book_partial_year_caliber/CALIBER.json",
-     "from": "CONDITIONAL",
-     "to": "ADMIT",
-     "top2_share": null
     }
    ],
-   "n_admit": 45,
-   "n_changed_vs_published": 10,
-   "n_not_admit": 108
+   "n_admit": 44,
+   "n_changed_vs_published": 7,
+   "n_not_admit": 109
   }
  },
  "rules_note": {

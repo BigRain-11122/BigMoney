@@ -1,33 +1,32 @@
 {
  "script": "scripts/live_book_section_bars.py",
- "ts": "2026-12-09 19:58:59",
+ "ts": "2026-12-09 21:02:36",
  "page": {
   "path": "docs/live_book/LIVE-BOOK-20261209.md",
   "json": "docs/live_book/LIVE-BOOK-20261209.json"
  },
  "verdict": "PAGE_MIXES_BARS",
- "sentence": "页面头部写着按 2026-12-09 定价，但 75 个带日期的节里只有 30 节真在这一天；其余 45 节不在这一天（最旧停在 2026-11-11（最差 width_fit 落后 20 个交易日）），另外 6 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事；3 节欠一个日期（underwater、cost_depth_year、grid_ladder）——这一桶才是可以催的。这 45 节里，41 节的产物有同名链腿在守；4 节（cash_handshake, cash_ladder, cash_money, cash_yield）是这一页每次生成时自己重算的，停的正是它读的那块面板的最后一天：data/repo_daily/GC001.csv（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-08）、data/repo_daily（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-08）——落后的是那块面板，不是没人重跑这节；`data/repo_daily` 末行 2026-12-08；最后写入 14.4 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 504.1 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-08；最后写入 14.4 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 504.1 h 前——是那条车道停了，不是页面慢；1 节（width_fit 停在 2026-11-11）的日期是它自己的定价输入（按票面那一行定价），重跑守它的腿读的还是同一行——要它站到页头那根 bar 上，得换一张更晚决策日的票面，不是催它重算；另外 1 节 sample_window（2020-01-01 至 2026-12-08） 讲的是一整段固定窗口，它印的日期就是那段窗口自己的终点，不是某一根 bar 没跟上——要它站到页头那根 bar 上，等于把整段窗口重新定价一遍；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-09）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
+ "sentence": "页面头部写着按 2026-12-09 定价，但 76 个带日期的节里只有 33 节真在这一天；其余 43 节不在这一天（最旧停在 2026-11-11（最差 width_fit 落后 20 个交易日）），另外 5 节根本没有日期——它们不是同一根 bar 上的数，读的时候不能互相加减。2 节按设计没有 bar（sources=指针块（只列它引用的文件，本身不是一次测量）、authority=人事年龄（机器多久没写心跳，时间量不是价格日））——它们本来就不量某一天，催它们补日期是催不动的事；2 节欠一个日期（cost_depth_year、grid_ladder）——这一桶才是可以催的。这 43 节里，39 节的产物有同名链腿在守；4 节（cash_handshake, cash_ladder, cash_money, cash_yield）是这一页每次生成时自己重算的，停的正是它读的那块面板的最后一天：data/repo_daily/GC001.csv（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-08）、data/repo_daily（update_repo.py / bm-a · T-88 车道，本机只读，末行 2026-12-08）——落后的是那块面板，不是没人重跑这节；`data/repo_daily` 末行 2026-12-08；最后写入 15.5 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 505.2 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-08；最后写入 15.5 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 505.2 h 前——是那条车道停了，不是页面慢；1 节（width_fit 停在 2026-11-11）的日期是它自己的定价输入（按票面那一行定价），重跑守它的腿读的还是同一行——要它站到页头那根 bar 上，得换一张更晚决策日的票面，不是催它重算；另外 1 节 sample_window（2020-01-01 至 2026-12-08） 讲的是一整段固定窗口，它印的日期就是那段窗口自己的终点，不是某一根 bar 没跟上——要它站到页头那根 bar 上，等于把整段窗口重新定价一遍；其中 1 节自己就带着两根以上的日期（fleet：2026-10-30/2026-11-18/2026-12-09）——它们不是「没写日期」，是写了两天的数，本面不替它们挑一天。",
  "evidence_cutoff": "2026-12-09",
  "headline_bar": "2026-12-09",
  "headline_field": "priced_bar",
- "n_sections": 75,
- "n_on_headline": 30,
+ "n_sections": 76,
+ "n_on_headline": 33,
  "unknown_sections": [
   "sources",
-  "underwater",
   "cost_depth_year",
   "grid_ladder",
   "authority",
   "fleet"
  ],
  "bars": {
-  "2026-12-09": 30,
-  "2026-12-08": 42,
+  "2026-12-09": 33,
+  "2026-12-08": 40,
   "2026-12-07": 1,
   "2026-12-02": 1,
   "2026-11-11": 1
  },
- "n_off_headline": 45,
+ "n_off_headline": 43,
  "off_headline": [
   {
    "key": "width_fit",
@@ -80,27 +79,6 @@
    "guarded_by": [
     "etf_book_lookahead",
     "etf_book_lookahead_write"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "ahead_day_weight",
-   "bar": "2026-12-08",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "etf_book_ahead_day_weight"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -349,27 +327,6 @@
    "ahead_of_headline": false,
    "guarded_by": [
     "etf_book_cost_tape"
-   ],
-   "provenance": "chain_leg",
-   "window": null,
-   "window_bound": false,
-   "pricing_mode": null,
-   "refresh_reprices": null,
-   "panel": null,
-   "panel_last_bar": null,
-   "panel_last_write": null,
-   "owner_machine": null,
-   "owner_runner": null,
-   "panel_owner": null
-  },
-  {
-   "key": "do_or_wait",
-   "bar": "2026-12-08",
-   "field": "evidence_cutoff",
-   "lag_sessions": 1,
-   "ahead_of_headline": false,
-   "guarded_by": [
-    "do_or_wait"
    ],
    "provenance": "chain_leg",
    "window": null,
@@ -1025,10 +982,11 @@
   "cost_tape": "2026-12-08",
   "vol_window": "2026-12-08",
   "vol_window_edge": "2026-12-08",
-  "ahead_day_weight": "2026-12-08",
+  "ahead_day_weight": "2026-12-09",
   "lookahead": "2026-12-07",
   "causal_rebuild": "2026-12-08",
   "research_arc": "2026-12-08",
+  "underwater": "2026-12-09",
   "sample_window": "2026-12-08",
   "universe_lock": "2026-12-08",
   "entry_gate": "2026-12-08",
@@ -1054,7 +1012,7 @@
   "vol_target_gate": "2026-12-08",
   "positions": "2026-12-09",
   "executed": "2026-12-09",
-  "do_or_wait": "2026-12-08",
+  "do_or_wait": "2026-12-09",
   "supply_capacity": "2026-12-09",
   "band_ruler": "2026-12-09",
   "window_label": "2026-12-09",
@@ -1090,10 +1048,10 @@
    "panel": "data/repo_daily",
    "panel_last_bar": "2026-12-08",
    "panel_last_write": "2026-12-09T05:34:47",
-   "panel_write_age_h": 14.4,
+   "panel_write_age_h": 15.5,
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
-   "owner_heartbeat_age_h": 504.1,
+   "owner_heartbeat_age_h": 505.2,
    "owner_state": "quiet",
    "sections": [
     "cash_ladder"
@@ -1103,10 +1061,10 @@
    "panel": "data/repo_daily/GC001.csv",
    "panel_last_bar": "2026-12-08",
    "panel_last_write": "2026-12-09T05:34:18",
-   "panel_write_age_h": 14.4,
+   "panel_write_age_h": 15.5,
    "owner_machine": "bm-a",
    "owner_runner": "update_repo.py",
-   "owner_heartbeat_age_h": 504.1,
+   "owner_heartbeat_age_h": 505.2,
    "owner_state": "quiet",
    "sections": [
     "cash_handshake",
@@ -1115,7 +1073,7 @@
    ]
   }
  ],
- "page_computed_debt_sentence": "`data/repo_daily` 末行 2026-12-08；最后写入 14.4 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 504.1 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-08；最后写入 14.4 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 504.1 h 前——是那条车道停了，不是页面慢",
+ "page_computed_debt_sentence": "`data/repo_daily` 末行 2026-12-08；最后写入 15.5 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 505.2 h 前——是那条车道停了，不是页面慢；`data/repo_daily/GC001.csv` 末行 2026-12-08；最后写入 15.5 h 前；属主 bm-a（update_repo.py） 自己的心跳停在 505.2 h 前——是那条车道停了，不是页面慢",
  "n_no_writer": 0,
  "no_writer": [],
  "n_engine_priced": 0,
@@ -1150,9 +1108,8 @@
    "reason": "human_ages"
   }
  ],
- "n_stamp_missing": 3,
+ "n_stamp_missing": 2,
  "stamp_missing": [
-  "underwater",
   "cost_depth_year",
   "grid_ladder"
  ],
