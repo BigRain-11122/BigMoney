@@ -1,6 +1,6 @@
 {
   "?λ": "healthy",
-  "CEO 三行": "当前活: 把今日冒烟 5 红按写手在跑链里的位置判成「等」还是「修」｜最近实物: K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\smoke_red_chain_eta.bm-c.json（判词 SOME_WAITING_SOME_MOVED·1 条写手已跑 rc=0，4 条待跑 ETA 6~33min）｜下个里程碑: 链跑完（约 70~80 分钟后）复问同一张面并重跑冒烟（≤24h）",
+  "CEO 三行": "当前活: 给转债双低书拍一张信用照（今天这本书买的是什么信用）｜最近实物: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\cb_dual_low_credit_face.json（2026-12-09 · 今日 top10 全投资级床 low/spec=0 · 近半年 11/12 次调仓含 low/spec 均值 27.5% · low/spec 20 日中位 -0.155%/胜率 46.6%）｜下个里程碑: 给双低信号加评级下限做预注册回测（≤48h）",
   "active_lane": "etf book capacity: cash vs names split (r2641)",
   "activity": "r2624: 溢价闸的三条空白腿第一次在读者页上被标价，而且带着尺子的证人。闸只能给同日同源有价的腿定价（5 腿里 2 腿，+8,252.24 元），其余三条印「没有金额」——诚实但不可交易。r2623 的面用另一把尺子（同日公布净值 × 当日官方收盘）先复现闸自己那两条有价腿 2/2，再给三条定价：五腿合计 7,249.77 元（净折价 1,002.47 元），破线要三腿平均各偏 -2.9948%，同尺子 783 个三腿都有数的交易日里最差一天 -1.9954%，那天仍是 3,086.93 元。本轮把这条证据接进 CEO 一页纸：第二读数带证人计数、闸自己的合计并排不被覆盖、缺面/换日印理由不印数。判词 BREACH_HOLDS_UNDER_WORST_JOINT_DAY。自检 4 新腿 ALL PASS，中文页散文普查 new=0。",
   "activity_now": "r2648: 5 smoke reds = 5 pending writer legs in the running chain (verdict ALL_WAITING_ON_CHAIN, zero defects today)",
@@ -170,7 +170,7 @@
   "competition_r2048": "repo_write_contention rc=0 CLEAN（对端 interactive 宿主全部退出，本窗唯一宿主 pid 74292）→ 本轮恢复跑共享面：S6 链全量（--round 2048 --all）在后台进行中，全量冒烟已跑 758/765 PASS / 6 FAIL / 1 UNVERIFIED（红项全属 STALE 与 CEO 页刷新类）",
   "competition_r2055": "repo_write_contention rc=3 CONTENTION：对端 interactive pid 80112（21:08 起，57.1min）与 pid 33360（21:09 起，56.3min）在写共享面（8 张研究面 peer-only write）-> 按 r1907 只落新增文件面，未改共享代码/数据面，未跑 S6 链与全量冒烟",
   "competition_r2192": "rc=3 CONTENTION（peer interactive pid 30500 自 21:54 存活 115min；peer 先写 12 张共享面、重叠窗内不可归因 13 张；证据 results/_repo_write_contention.bm-c.json）-> 按 r1907/r1927 只落新增文件面：未改 Tools/s6_chain_bmc.py、未碰 smoke_test.py、未跑 S6 链、未改 CEO 页",
-  "contention": "rc3 CONTENTION (3 hosts alive; 2 interactive peers) -> new-file faces only, no shared-face writes, no chain rerun",
+  "contention": "rc3 CONTENTION (3 hosts alive; 111 shared faces written by another host before round start) -> new-file faces only, no shared-face writes, no chain rerun (r1907)",
   "contention_r2146": "rc=3 CONTENTION（对端 interactive pid 107624 自 11:49）；本轮只落新增文件面、未跑 S6 链",
   "contention_r2167": "repo_write_contention rc=0 CLEAN（fewer than two codely hosts alive）→ 本轮动共享面并跑点名单腿",
   "contention_r2167_note": "probe rc=0 CLEAN counts codely hosts only; Bigmoney-IterationLoop was Running and non-author scripts (bench_core.py, block_red_triage.py, etf_book_premium_phases.py) were dirty in the tree -- planned-task executors are the probe's known blind spot (r2164 family), so every commit this round was path-limited",
@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2648,
+  "round_no": 2649,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3199,7 +3199,7 @@
     "next": "(a) confirm the group-repo push landed (ls-tree origin/main must read 8,057 paths) and leave a receipt in cph4/fleet/receipts/; (b) full smoke run (~1142s, needs a window longer than 10 min) to prove the new r2180 leg goes green on live data; (c) heat close-window first real takeover (<=48h)"
   },
   "ˮλ": "healthy",
-  "下个里程碑": "查 2020-01 起跑窗是不是边界伪影：nobond_base 的 ADMIT 在 2020-01-08、floor_050 的 ADMIT 在 2020-01-01，两本书的分歧都只来自面板最开头那一个相位（≤48h）",
+  "下个里程碑": "双低信号加评级下限（AA- 及以上）的预注册回测：先证明下限是改善还是只是砍掉样本（≤48h）",
   "下个里程碑_due": "2026-12-08T21:00:00+08:00",
   "下个里程碑_r2199": "共享面回落补 r2193-r2199 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
   "下个里程碑_r2200": "共享面回落补 r2193-r2200 载体欠账（链腿/冒烟腿/CEO 页小节），窗 <=48h",
@@ -3217,7 +3217,7 @@
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=8, orphans=1 = ComfyUI resident server pid14972 listening 8188 (not this company's face, read-only, not killed), resident_servers=1",
   "当前任务": "r2576: re-read the phase gate's third word off the observed phase set -- 3 of 12 caliber rows spend 'cannot tell' on a unanimous phase set",
   "当前任务_en": "r2044: the wait is not a price offset but a cost -- park the unspent cash in the published cash leg and the five-session build-out nets 166.6 CNY at p95 instead of 264.5",
-  "当前活": "残差否决小盘书离产线还差什么：本轮证明它的钱来自每 20 天重挑一次——冻结成买入持有一年只保住 93.7%（1.1812/1.2606），且冻结后与随机挑同样多的票没有区别（落在冻结随机带第 62.7 百分位）；所以这本书必须按 20 日节奏跑，0.337 换手≈1pp/年买回≈8pp/年。剩下缺口仍是风险侧（回撤 −29%，r2529 三路全败）",
+  "当前活": "给转债双低书拍信用照：评级快照只用在今天的截面上（无前视），历史分层块标 look_ahead 仅作量级参考",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3228,7 +3228,7 @@
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
   "最新实物": "research/IDX-FUT-BASIS-FUNDING.md + qa/work-bank-supply-word-face-r2315.md @2026-11-30T08:3x",
-  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ASTOCK-RESID-VETO-BOOK-STICKY.md + results/astock_resid_veto_book_sticky.json（2026-12-06T21:0x）",
+  "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\cb_dual_low_credit_face.json + research/CB-DUAL-LOW-CREDIT-FACE.md（2026-12-09T09:5x）",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
   "未验证_2446": "S6 链未跑（与全量冒烟同窗会互相换代，r2437 判例）——下一窗从 results/_s6chain_progress.bm-c.jsonl 续；全量冒烟本轮已 0 FAIL，故不重跑",
@@ -3752,5 +3752,10 @@
     "s6": "full chain STARTED this round (pid 39236, 08:21:11); journal at completion",
     "admission_gap": "refreshed, check OK verdict=NONE_PASSES_THE_FIRST_DOOR"
   },
-  "artifact": "results/smoke_red_chain_eta.bm-c.json"
+  "artifact": "results/smoke_red_chain_eta.bm-c.json",
+  "s1_r2649": "SMOKE_FINISHED 888 legs / 883 pass / 5 fail @ 2026-12-09T09:15:39 (adopted, not re-run); all five are writer-owned legs of the in-flight chain (r2648 ETA face), zero defects today",
+  "s05_r2649": "orders 119 files vs heartbeat ack 380 -> unacked=[]; group decisions.md sha16 79e3083b85c130b8 == state watermark -> zero action; inbox unread 0",
+  "s6_note_r2649": "chain round 2647 IN_FLIGHT 362/513 at 09:5x (5 resident reds: update_daily rc2, lane_source_truth rc3, astock_veto_coverage_noise rc3, regime_cap_breach_timeline rc3, live_usage_day_words rc1); full chain deliberately not restarted under CONTENTION",
+  "s7_r2649": "state round_no 2648->2649 (2-space indent preserved); heartbeat via heartbeat_write apply (merge-only)",
+  "notes_r2649": "new face cb_dual_low_credit_face: selftest 13/13, run rc0, check OK; top10 low/spec=0 today vs 11/12 recent rebalances holding 1-5 (mean 2.75); 20-bar medians: AA- +0.118% best, low/spec -0.155% win 46.6% (only sub-50% bucket)"
 }

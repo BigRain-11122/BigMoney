@@ -1,0 +1,412 @@
+{
+ "face": "cb_dual_low_credit_face",
+ "generated": "2026-12-09T09:43:02",
+ "evidence_cutoff": "2026-12-08",
+ "verdict": "INVESTMENT_GRADE_ONLY",
+ "reading": {
+  "asof_bar": "2026-12-08",
+  "n_hold": 10,
+  "n_eligible": 163,
+  "low_grade_weight": 0.0,
+  "low_grade_definition": [
+   "low/spec"
+  ],
+  "composition_counts": {
+   "AAA": 2,
+   "AA+": 3,
+   "AA": 3,
+   "AA-": 1,
+   "A+": 1,
+   "A/A-": 0,
+   "low/spec": 0,
+   "UNRATED": 0
+  },
+  "composition_weights": {
+   "AAA": 0.2,
+   "AA+": 0.3,
+   "AA": 0.3,
+   "AA-": 0.1,
+   "A+": 0.1,
+   "A/A-": 0.0,
+   "low/spec": 0.0,
+   "UNRATED": 0.0
+  }
+ },
+ "top": [
+  {
+   "code": "110095",
+   "name": "双良转债",
+   "rating": "AA-",
+   "bucket": "AA-",
+   "close": 100.336,
+   "conv_premium": 26.0471,
+   "pure_bond_premium": -5.6224,
+   "issue_size_yi": 26.0,
+   "dual_low": 126.3831
+  },
+  {
+   "code": "118034",
+   "name": "晶能转债",
+   "rating": "AA+sti",
+   "bucket": "AA+",
+   "close": 105.312,
+   "conv_premium": 24.5379,
+   "pure_bond_premium": -1.4873,
+   "issue_size_yi": 100.0,
+   "dual_low": 129.8499
+  },
+  {
+   "code": "113691",
+   "name": "和邦转债",
+   "rating": "AA",
+   "bucket": "AA",
+   "close": 116.739,
+   "conv_premium": 24.1904,
+   "pure_bond_premium": 10.241,
+   "issue_size_yi": 46.0,
+   "dual_low": 140.9294
+  },
+  {
+   "code": "113695",
+   "name": "华辰转债",
+   "rating": "A+",
+   "bucket": "A+",
+   "close": 142.271,
+   "conv_premium": 2.526,
+   "pure_bond_premium": 49.2437,
+   "issue_size_yi": 4.6,
+   "dual_low": 144.797
+  },
+  {
+   "code": "127084",
+   "name": "柳工转2",
+   "rating": "AAA",
+   "bucket": "AAA",
+   "close": 130.523,
+   "conv_premium": 18.704,
+   "pure_bond_premium": 16.837,
+   "issue_size_yi": 30.0,
+   "dual_low": 149.227
+  },
+  {
+   "code": "110098",
+   "name": "南药转债",
+   "rating": "AA+",
+   "bucket": "AA+",
+   "close": 127.418,
+   "conv_premium": 24.0985,
+   "pure_bond_premium": 22.2011,
+   "issue_size_yi": 10.81491,
+   "dual_low": 151.5165
+  },
+  {
+   "code": "127089",
+   "name": "晶澳转债",
+   "rating": "AA+sti",
+   "bucket": "AA+",
+   "close": 92.723,
+   "conv_premium": 59.6199,
+   "pure_bond_premium": -12.8603,
+   "issue_size_yi": 89.603077,
+   "dual_low": 152.3429
+  },
+  {
+   "code": "111017",
+   "name": "蓝天转债",
+   "rating": "AA",
+   "bucket": "AA",
+   "close": 118.096,
+   "conv_premium": 34.5093,
+   "pure_bond_premium": 9.5859,
+   "issue_size_yi": 8.7,
+   "dual_low": 152.6053
+  },
+  {
+   "code": "110097",
+   "name": "天润转债",
+   "rating": "AA",
+   "bucket": "AA",
+   "close": 139.281,
+   "conv_premium": 14.1853,
+   "pure_bond_premium": 31.494,
+   "issue_size_yi": 9.9,
+   "dual_low": 153.4663
+  },
+  {
+   "code": "113066",
+   "name": "平煤转债",
+   "rating": "AAA",
+   "bucket": "AAA",
+   "close": 126.31,
+   "conv_premium": 27.3341,
+   "pure_bond_premium": 19.202,
+   "issue_size_yi": 29.0,
+   "dual_low": 153.6441
+  }
+ ],
+ "rating_snapshot": {
+  "path": "data/cb_bond_list.json",
+  "fetched_at": "2026-11-14T23:14:33",
+  "n_bonds": 1067,
+  "boundary": "current rating: no look-ahead on today's cross-section; look-ahead when mapped onto past bars"
+ },
+ "parent": {
+  "path": "results/cb_dual_low.json",
+  "n_hold": 10,
+  "rebal": 10,
+  "evidence_cutoff": "2026-12-08",
+  "rules": {
+   "signal": "双低 = 收盘价 + 转股溢价率(%)",
+   "execution": "t 收盘出信号，t+1 收盘成交",
+   "delisting": "面板消失按最后可得收盘价清仓（不允许逃脱）",
+   "cost_bp_per_side": 10.0,
+   "filters": "价格 80~200；深度实值（价≥130 且溢价≤1%）剔除"
+  }
+ },
+ "history_reference": {
+  "fwd_bars": 20,
+  "n_obs": 702775,
+  "n_extreme_dropped": 0,
+  "extreme_bounds": [
+   -0.9,
+   1.5
+  ],
+  "look_ahead": true,
+  "by_bucket": {
+   "AAA": {
+    "n": 74998,
+    "mean": 0.00227,
+    "median": 0.00076,
+    "win": 0.5141,
+    "p10": -0.0383,
+    "p90": 0.04353
+   },
+   "AA+": {
+    "n": 80517,
+    "mean": 0.0028,
+    "median": 0.00072,
+    "win": 0.5094,
+    "p10": -0.05239,
+    "p90": 0.05832
+   },
+   "AA": {
+    "n": 184493,
+    "mean": 0.00477,
+    "median": 0.00044,
+    "win": 0.5048,
+    "p10": -0.05547,
+    "p90": 0.06644
+   },
+   "AA-": {
+    "n": 181948,
+    "mean": 0.0053,
+    "median": 0.00118,
+    "win": 0.5111,
+    "p10": -0.06207,
+    "p90": 0.07224
+   },
+   "A+": {
+    "n": 98443,
+    "mean": 0.00512,
+    "median": 0.00019,
+    "win": 0.5019,
+    "p10": -0.06792,
+    "p90": 0.07721
+   },
+   "A/A-": {
+    "n": 52762,
+    "mean": 0.00377,
+    "median": -0.00039,
+    "win": 0.4913,
+    "p10": -0.06361,
+    "p90": 0.07009
+   },
+   "low/spec": {
+    "n": 29614,
+    "mean": 0.00162,
+    "median": -0.00155,
+    "win": 0.466,
+    "p10": -0.06988,
+    "p90": 0.06751
+   },
+   "UNRATED": {
+    "n": 0
+   }
+  }
+ },
+ "recent_rebalances": [
+  {
+   "date": "2026-06-17",
+   "n": 10,
+   "counts": {
+    "AAA": 1,
+    "AA+": 0,
+    "AA": 2,
+    "AA-": 2,
+    "A+": 0,
+    "A/A-": 2,
+    "low/spec": 3,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-07-02",
+   "n": 10,
+   "counts": {
+    "AAA": 1,
+    "AA+": 0,
+    "AA": 2,
+    "AA-": 1,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 5,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-07-16",
+   "n": 10,
+   "counts": {
+    "AAA": 1,
+    "AA+": 0,
+    "AA": 4,
+    "AA-": 1,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 3,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-07-30",
+   "n": 10,
+   "counts": {
+    "AAA": 3,
+    "AA+": 0,
+    "AA": 3,
+    "AA-": 1,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 2,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-08-13",
+   "n": 10,
+   "counts": {
+    "AAA": 2,
+    "AA+": 0,
+    "AA": 4,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 3,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-08-27",
+   "n": 10,
+   "counts": {
+    "AAA": 3,
+    "AA+": 0,
+    "AA": 3,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 3,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-09-10",
+   "n": 10,
+   "counts": {
+    "AAA": 2,
+    "AA+": 1,
+    "AA": 3,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 3,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-09-24",
+   "n": 10,
+   "counts": {
+    "AAA": 2,
+    "AA+": 2,
+    "AA": 2,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 3,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-10-16",
+   "n": 10,
+   "counts": {
+    "AAA": 3,
+    "AA+": 1,
+    "AA": 2,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 3,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-10-30",
+   "n": 10,
+   "counts": {
+    "AAA": 5,
+    "AA+": 1,
+    "AA": 1,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 2,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-11-13",
+   "n": 10,
+   "counts": {
+    "AAA": 4,
+    "AA+": 1,
+    "AA": 2,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 2,
+    "UNRATED": 0
+   }
+  },
+  {
+   "date": "2026-11-27",
+   "n": 10,
+   "counts": {
+    "AAA": 6,
+    "AA+": 1,
+    "AA": 2,
+    "AA-": 0,
+    "A+": 0,
+    "A/A-": 1,
+    "low/spec": 0,
+    "UNRATED": 0
+   }
+  }
+ ],
+ "caveats": [
+  "the rating snapshot is a point-in-time vendor string, not a rating history; recent upgrades/downgrades are stamped retroactively",
+  "issue_size is fixed at issuance (not a snapshot) and is printed for context only",
+  "no cost, no execution, no gate: this face measures exposure, it does not choose"
+ ]
+}
