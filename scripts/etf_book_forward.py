@@ -2762,9 +2762,10 @@ def selftest():
     drag = max([abs(d) for _, d in moved] or [0.0])
     yrs = max(len(bars_pub) / 250.0, 1e-9)
     chk("basket turnover: a cost sweep moves only on the fill that follows a rebalance",
-        (not moved and first_reb is None) or starts_at_fill,
-        "moved=%d first_move=%s first_rebalance_in_window=%s"
-        % (len(moved), first_move, first_reb))
+        (not moved and (first_reb is None or first_reb >= len(bars_pub) - 1))
+        or starts_at_fill,
+        "moved=%d first_move=%s first_rebalance_in_window=%s last_index=%d"
+        % (len(moved), first_move, first_reb, len(bars_pub) - 1))
     chk("basket turnover: the drag it books is its own published friction, never larger",
         all(d >= -1e-12 for _, d in moved)
         and drag / float(bench["bars"][-1]["nav"] or 1.0) * 1e4 / yrs

@@ -1,8 +1,8 @@
 {
  "face": "etf_book_supply_gate_decision",
  "question": "two receipts read separately -- does the caliber dispute (r1445) and the blind ruler (r1444) combine into one answer for the 2026-11-11 rebalance?",
- "generated": "2026-12-08T11:11:43+0800",
- "evidence_cutoff": "2026-12-07",
+ "generated": "2026-12-09T22:15:01+0800",
+ "evidence_cutoff": "2026-12-09",
  "forward": {
   "composite": "RULER_BLIND",
   "reads": {
@@ -19,9 +19,9 @@
    "name": "nobond_vt08_adopted",
    "class": "INVARIANT",
    "words": {
-    "A": "CONDITIONAL",
-    "B": "CONDITIONAL",
-    "P": "CONDITIONAL"
+    "A": "CAPACITY_LIMITED",
+    "B": "CAPACITY_LIMITED",
+    "P": "CAPACITY_LIMITED"
    },
    "moving_checks": [],
    "reason": "the calendar word is identical under all three calibers"
@@ -342,9 +342,9 @@
    "candidate": "nobond_vt08_adopted",
    "class": "INVARIANT",
    "words": {
-    "A": "CONDITIONAL",
-    "B": "CONDITIONAL",
-    "P": "CONDITIONAL"
+    "A": "CAPACITY_LIMITED",
+    "B": "CAPACITY_LIMITED",
+    "P": "CAPACITY_LIMITED"
    },
    "moving_checks": [],
    "calendar_state": "UNADJUDICABLE_PHASE",
@@ -352,13 +352,13 @@
    "failing_checks": [
     "Y4_top2_share"
    ],
-   "top2_share_frac_A": 0.7145,
+   "top2_share_frac_A": 0.7119,
    "top2_share_frac_full_only": 0.7169,
-   "top2_share_pct_A": 71.45,
+   "top2_share_pct_A": 71.19,
    "top2_share_pct_full_only": 71.69,
    "nav_cny": 1000000.0,
    "book_weight": 0.431646,
-   "book_amount_cny": 431161.5,
+   "book_amount_cny": 431230.7,
    "names_in_ticket": 5
   },
   "money_constructions_that_are_gifts": [
@@ -383,25 +383,25 @@
      "path": "results/etf_book_ticket_floor.json",
      "field": "verdict",
      "word": "TRADABLE_AT_1000000",
-     "evidence_cutoff": "2026-12-07",
-     "asof_bar": "2026-12-07",
-     "sha16": "9f12c7a97de6a807"
+     "evidence_cutoff": "2026-12-08",
+     "asof_bar": "2026-12-08",
+     "sha16": "1d665cb9cfc0d490"
     },
     {
      "path": "results/etf_book_ticket_band.json",
      "field": "verdict",
      "word": "BOTH_LINES_HOLD_AT_SIGNED",
-     "evidence_cutoff": "2026-12-07",
+     "evidence_cutoff": "2026-12-08",
      "asof_bar": null,
-     "sha16": "7953b8463fc51204"
+     "sha16": "ef590f6cf0a940d9"
     },
     {
      "path": "results/capital_union_decision.json",
      "field": "etf_book.ticket_verdict",
      "word": "TRADABLE_AT_1000000",
-     "evidence_cutoff": "2026-12-07",
+     "evidence_cutoff": "2026-12-08",
      "asof_bar": null,
-     "sha16": "1c54397ba1670b73"
+     "sha16": "50e05bd644131d52"
     }
    ]
   },
@@ -491,7 +491,7 @@
  "sources": {
   "caliber": {
    "path": "results/etf_book_partial_year_caliber/CALIBER.json",
-   "sha16": "79083780c9565e8c"
+   "sha16": "bbede4dbdee81362"
   },
   "forward": {
    "path": "results/etf_book_ruler_forward/RULER-FORWARD.json",
@@ -499,11 +499,11 @@
   },
   "gap": {
    "path": "results/etf_book_execution_admission_gap.json",
-   "sha16": "8b6e2184a1014430"
+   "sha16": "bfd346af65897986"
   },
   "wrapper": {
    "path": "results/etf_book_year_gate/WRAPPER-GATE.json",
-   "sha16": "ebc20668ada70597"
+   "sha16": "ea207f7d3b507c53"
   }
  }
 }

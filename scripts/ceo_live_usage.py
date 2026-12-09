@@ -8669,8 +8669,21 @@ def selftest() -> int:
         # and NO number (r98) -- and the block self-stamps the ticket it priced,
         # because the producer is another script on another trip (r1781).
         _pm1 = p1.get("etf_premium") or {}
+        _eo1 = p1.get("etf_order") or {}
+        _pm_tk1 = _pm1.get("ticket")
+        _eo_tk1 = _eo1.get("file")
+        _diff1 = bool(_pm1.get("present") and _pm_tk1 and _eo_tk1
+                      and _pm_tk1 != _eo_tk1)
         if not _pm1.get("present"):
             print("  [SKIP] premium block: the face is absent")
+        elif _diff1:
+            # r2668: the face priced an OLDER ticket than this page's executable order.
+            # render_md refuses to quote it by design; the contract is now the refusal --
+            # the page names the face's ticket and prints none of its money.
+            check("a premium face on another ticket is refused, not quoted (r1781/r2668)",
+                  "不是同一张" in md1 and str(_pm_tk1) in md1
+                  and (_pm1.get("premium_paid_cny") is None
+                       or _fmt_cny(abs(_pm1["premium_paid_cny"])) not in md1))
         else:
             _paid1 = _pm1.get("premium_paid_cny")
             check("the page says what part of the build order is premium (r1820)",

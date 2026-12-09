@@ -441,10 +441,20 @@ def selftest():
 
     # L2 units: the face prints premium in PERCENT, the panel in fractions. A leg whose
     # premium is 7.2 must not be compared against a line expressed as 0.03.
-    leg0 = pub_stretched[0]
-    chk(leg0["premium_pct"] > 0.5, "premium_pct is a percent, not a fraction: %s"
-        % leg0["premium_pct"])
-    chk(leg0["premium_pct"] > PUBLISHED_LINE_PP, "published flag must follow the percent ruler")
+    # r2668: proved on a synthetic leg -- the old form indexed `pub_stretched[0]` and went
+    # red with IndexError on a session where nothing crossed the 3 pp line.
+    _syn0 = today_legs({"legs": [{"symbol": "AAA", "class": "eq", "premium_pct": 3.4,
+                                 "stretched": True, "amount_cny": 10000.0}]},
+                      {"eq": {"state": "CALIBRATED", "line_pp": 2.0}}, None)[0]
+    chk(_syn0["premium_pp"] == 3.4 and _syn0["excess_over_published_pp"] == 0.4
+        and _syn0["excess_over_class_pp"] == 1.4,
+        "3.4 percent must stay 3.4 pp with pp-over-line excess: %s"
+        % json.dumps(_syn0, ensure_ascii=False)[:160])
+    # ... and every flagged leg on the live face follows that same percent ruler
+    chk(all(float(l["premium_pct"]) > PUBLISHED_LINE_PP
+            for l in pub_stretched if l.get("premium_pct") is not None),
+        "a flagged leg must sit above the percent line: %s"
+        % [(l.get("symbol"), l.get("premium_pct")) for l in pub_stretched])
 
     # L3 per-class quantiles are computed inside the class, never pooled
     syn = pd.DataFrame({"premium": np.concatenate([np.zeros(400), np.full(400, 0.10)]),

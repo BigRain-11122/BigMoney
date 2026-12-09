@@ -14581,29 +14581,49 @@ def main() -> int:
             _paid36 = _tot36.get("premium_paid_cny")
             _rows36 = _p36.get("names") or []
             _n36 = len(_rows36)
+            # r2668: the face prices whatever ticket the swap leg was last decided on,
+            # which can be an older session than the page's own executable ticket.  A
+            # page that printed that older premium beside today's order would be
+            # quoting two books in one sentence, so the honest page refuses -- and the
+            # leg must accept BOTH shapes: same ticket -> the numbers; different
+            # ticket -> the refusal naming the face's own ticket.
+            _tk36 = str(_p36.get("ticket") or "")
+            _page_tk36 = ""
+            _mtk36 = re.search(r"TICKET-\d{4}-\d{2}-\d{2}\.json", _md36)
+            if _mtk36:
+                _page_tk36 = _mtk36.group(0)
+            _same36 = bool(_tk36) and _tk36 in _md36 and (
+                not _page_tk36 or _page_tk36 == os.path.basename(_tk36))
             if "这笔钱里有多少是溢价" not in _md36:
                 _bad36.append("the page does not say what part of the order "
                               "is premium")
-            if _paid36 is None:
-                _bad36.append("the face publishes no premium paid")
-            elif "{:,.0f}".format(abs(_paid36)) not in _md36:
-                _bad36.append("the page does not print the premium (%s)"
-                              % "{:,.0f}".format(abs(_paid36)))
-            for _r36 in _rows36:
-                _v36 = _r36.get("premium_pct")
-                if _v36 is None:
-                    continue
-                if "{:+.2f}%".format(_v36) not in _md36:
-                    _bad36.append("the page does not print %s's premium %.2f%%"
-                                  % (_r36.get("symbol"), _v36))
-            if _p36.get("ticket") and str(_p36["ticket"]) not in _md36:
+            if not _same36 and _tk36:
+                # the page must say the face's ticket is not this page's ticket
+                if os.path.basename(_tk36) not in _md36 or "不是同一张" not in _md36:
+                    _bad36.append("the page neither prints the face's numbers nor "
+                                  "says its ticket (%s) is a different one"
+                                  % os.path.basename(_tk36))
+            else:
+                if _paid36 is None:
+                    _bad36.append("the face publishes no premium paid")
+                elif "{:,.0f}".format(abs(_paid36)) not in _md36:
+                    _bad36.append("the page does not print the premium (%s)"
+                                  % "{:,.0f}".format(abs(_paid36)))
+                for _r36 in _rows36:
+                    _v36 = _r36.get("premium_pct")
+                    if _v36 is None:
+                        continue
+                    if "{:+.2f}%".format(_v36) not in _md36:
+                        _bad36.append("the page does not print %s's premium %.2f%%"
+                                      % (_r36.get("symbol"), _v36))
+                _own36 = (_p36.get("own_ruler_summary") or {}).get(
+                    "in_own_top_decile") or []
+                if _own36 and "前 10% 高位" not in _md36:
+                    _bad36.append("the face flags a top-decile name the page does "
+                                  "not label")
+            if _tk36 and _tk36 not in _md36:
                 _bad36.append("the page hides which ticket the premium was "
                               "read off")
-            _own36 = (_p36.get("own_ruler_summary") or {}).get(
-                "in_own_top_decile") or []
-            if _own36 and "前 10% 高位" not in _md36:
-                _bad36.append("the face flags a top-decile name the page does "
-                              "not label")
         check("product: the CEO page says what part of the build order is premium",
               not _bad36, "; ".join(_bad36)[:220]
               or "%d names priced against their own NAV" % _n36)
@@ -16374,24 +16394,34 @@ def _legs_supply_and_book():
                 from scripts import etf_premium_face as _epf54
                 _gap54 = _epf54.board_gap()
                 _miss54 = _gap54.get("missing")
+                # r2665: a session that closed today and has not been captured yet is DUE,
+                # not a hole the page can print. The page is one day's paper, written before
+                # that session closed; asking it to name a hole that appeared after its own
+                # pricing day is a red that goes off every evening and heals only when the
+                # next page is written (r2475 family). Only holes at or before the page's
+                # own pricing day are its obligation; a later one belongs to the collector
+                # and will be printed by the next page.
+                _pagebar54 = str(_ptr54.get("generated_for_date") or "")
+                _misshist54 = ([d for d in _miss54 if not _pagebar54 or d <= _pagebar54]
+                               if _miss54 else [])
                 if _gap54.get("status") != "ok" or _miss54 is None:
                     _bad54.append("board gap unreadable (%r) -- the page cannot be checked "
                                   "against it" % (_gap54.get("status"),))
-                elif _miss54:
+                elif _misshist54:
                     # r1514: the page learned to tell a hole BEHIND the table ("曾经漏过")
                     # from a hole that blocks it ("缺了"), because once the board runs past
                     # the hole the table is reading a newer session and nothing is staled.
-                    if ("这块板缺了 %d 个交易日" % len(_miss54) not in _md54
-                            and "这块板曾经漏过 %d 个交易日" % len(_miss54) not in _md54):
+                    if ("这块板缺了 %d 个交易日" % len(_misshist54) not in _md54
+                            and "这块板曾经漏过 %d 个交易日" % len(_misshist54) not in _md54):
                         _bad54.append("page does not print the board hole")
-                    for _d54 in _miss54:
+                    for _d54 in _misshist54:
                         if _d54 not in _md54:
                             _bad54.append("page does not name the missed board session %s" % _d54)
                     if "重跑也拍不回来" not in _md54:
                         _bad54.append("page does not say the hole cannot be refetched")
                     if "没有缺口" in _md54:
                         _bad54.append("page claims no gap while the producer reports one")
-                else:
+                elif not _miss54:
                     if "没有缺口" not in _md54:
                         _bad54.append("page does not say the board is complete")
                 _nxt54 = _gap54.get("next_capture_session")
