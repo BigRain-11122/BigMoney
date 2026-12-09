@@ -1,0 +1,220 @@
+{
+ "evidence_cutoff": "2026-12-09",
+ "face": "descriptive mix placebo; selects no arm, changes no book, places no order",
+ "universe": {
+  "varieties": [
+   "AU",
+   "IC",
+   "IF",
+   "IH",
+   "IM",
+   "RB",
+   "SC",
+   "T",
+   "TF",
+   "TS"
+  ],
+  "bars": 4609,
+  "start": "2008-01-09",
+  "source": "data/futures_daily main-continuous (sina)"
+ },
+ "model": {
+  "sizing": "probe engine (risk parity, |w|<=2.0, gross<=3.0)",
+  "execution": "weights decided at close t, held over t->t+1",
+  "cost_per_side": 0.0001,
+  "lookback": 60,
+  "theta_hold": 0.02,
+  "placebo": "circular shift of the sleeve's daily returns over the common window; n-1 shifts, no seed, alignment destroyed only"
+ },
+ "not_modelled": "margin, financing/carry, roll cost, contract multipliers (same caveats as the probe); cost fixed at the probe's 1bp/side",
+ "sleeve": {
+  "base": {
+   "turnover_total": 1012.49,
+   "sum_gross_return": 0.3863,
+   "sign_flip_days": 1143
+  },
+  "hold": {
+   "turnover_total": 167.44,
+   "sum_gross_return": 0.3088,
+   "sign_flip_days": 367
+  }
+ },
+ "actual": {
+  "etf_alone": {
+   "label": "etf_alone",
+   "years": 6.93,
+   "cagr": 0.0962,
+   "vol": 0.1015,
+   "sharpe": 0.992,
+   "maxdd": -0.1132,
+   "worst_year": -0.0175,
+   "neg_years": 1
+  },
+  "base": {
+   "common_window": [
+    "2020-01-06",
+    "2026-12-09"
+   ],
+   "n": 1679,
+   "sleeve_sharpe": 0.4914,
+   "book_sharpe": 0.9921,
+   "corr": 0.072,
+   "sleeve_vol": 0.0705,
+   "book_vol": 0.1015,
+   "equal_vol_scale": 1.4404,
+   "blend_raw": {
+    "blend33": 1.0747,
+    "blend50": 1.0601
+   },
+   "blend_eqvol": {
+    "blend33": 1.0766,
+    "blend50": 1.0132
+   }
+  },
+  "hold": {
+   "common_window": [
+    "2020-01-06",
+    "2026-12-09"
+   ],
+   "n": 1679,
+   "sleeve_sharpe": 0.5673,
+   "book_sharpe": 0.9921,
+   "corr": 0.1173,
+   "sleeve_vol": 0.065,
+   "book_vol": 0.1015,
+   "equal_vol_scale": 1.5627,
+   "blend_raw": {
+    "blend33": 1.0816,
+    "blend50": 1.0852
+   },
+   "blend_eqvol": {
+    "blend33": 1.0911,
+    "blend50": 1.0433
+   }
+  }
+ },
+ "placebo": {
+  "base_blend33_raw": {
+   "label": "base blend33 raw",
+   "weight_sleeve": 0.3333,
+   "actual_blend_sharpe": 1.0747,
+   "placebo_n": 1678,
+   "placebo_median": 1.0986,
+   "placebo_p05": 1.0845,
+   "placebo_p95": 1.1118,
+   "placebo_max": 1.124,
+   "actual_pct_rank": 0.0018,
+   "p_one_sided": 0.9982,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  },
+  "base_blend33_eqvol": {
+   "label": "base blend33 equal-vol",
+   "weight_sleeve": 0.3333,
+   "actual_blend_sharpe": 1.0766,
+   "placebo_n": 1678,
+   "placebo_median": 1.1074,
+   "placebo_p05": 1.0892,
+   "placebo_p95": 1.1247,
+   "placebo_max": 1.1408,
+   "actual_pct_rank": 0.0018,
+   "p_one_sided": 0.9982,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  },
+  "base_blend50_raw": {
+   "label": "base blend50 raw",
+   "weight_sleeve": 0.5,
+   "actual_blend_sharpe": 1.0601,
+   "placebo_n": 1678,
+   "placebo_median": 1.0955,
+   "placebo_p05": 1.0745,
+   "placebo_p95": 1.1156,
+   "placebo_max": 1.1345,
+   "actual_pct_rank": 0.0018,
+   "p_one_sided": 0.9982,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  },
+  "base_blend50_eqvol": {
+   "label": "base blend50 equal-vol",
+   "weight_sleeve": 0.5,
+   "actual_blend_sharpe": 1.0132,
+   "placebo_n": 1678,
+   "placebo_median": 1.0493,
+   "placebo_p05": 1.0278,
+   "placebo_p95": 1.0699,
+   "placebo_max": 1.0893,
+   "actual_pct_rank": 0.0018,
+   "p_one_sided": 0.9982,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  },
+  "hold_blend33_raw": {
+   "label": "hold blend33 raw",
+   "weight_sleeve": 0.3333,
+   "actual_blend_sharpe": 1.0816,
+   "placebo_n": 1678,
+   "placebo_median": 1.118,
+   "placebo_p05": 1.1047,
+   "placebo_p95": 1.1309,
+   "placebo_max": 1.1477,
+   "actual_pct_rank": 0.0,
+   "p_one_sided": 1.0,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  },
+  "hold_blend33_eqvol": {
+   "label": "hold blend33 equal-vol",
+   "weight_sleeve": 0.3333,
+   "actual_blend_sharpe": 1.0911,
+   "placebo_n": 1678,
+   "placebo_median": 1.1414,
+   "placebo_p05": 1.1228,
+   "placebo_p95": 1.1596,
+   "placebo_max": 1.1838,
+   "actual_pct_rank": 0.0,
+   "p_one_sided": 1.0,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  },
+  "hold_blend50_raw": {
+   "label": "hold blend50 raw",
+   "weight_sleeve": 0.5,
+   "actual_blend_sharpe": 1.0852,
+   "placebo_n": 1678,
+   "placebo_median": 1.1418,
+   "placebo_p05": 1.1207,
+   "placebo_p95": 1.1626,
+   "placebo_max": 1.1903,
+   "actual_pct_rank": 0.0,
+   "p_one_sided": 1.0,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  },
+  "hold_blend50_eqvol": {
+   "label": "hold blend50 equal-vol",
+   "weight_sleeve": 0.5,
+   "actual_blend_sharpe": 1.0433,
+   "placebo_n": 1678,
+   "placebo_median": 1.103,
+   "placebo_p05": 1.0807,
+   "placebo_p95": 1.1252,
+   "placebo_max": 1.155,
+   "actual_pct_rank": 0.0,
+   "p_one_sided": 1.0,
+   "verdict": "MIX_GAIN_IS_ARITHMETIC"
+  }
+ },
+ "verdict": {
+  "headline_arm": "base blend33 raw",
+  "verdict": "MIX_GAIN_IS_ARITHMETIC",
+  "p_one_sided": 0.9982,
+  "actual_blend_sharpe": 1.0747,
+  "placebo_median": 1.0986,
+  "lift_vs_median": -0.0239,
+  "reading": "MIX_GAIN_IS_ARITHMETIC means any shift of the same sleeve does the same job: the card's 0.072 Sharpe lift is what mixing arithmetic buys from a low-correlation stream, not a regime alignment this sleeve earns."
+ },
+ "etf_book": {
+  "names": 1548,
+  "flips_repaired": 169,
+  "cutoff": "2026-12-09"
+ },
+ "common_window": [
+  "2020-01-06",
+  "2026-12-09"
+ ]
+}
