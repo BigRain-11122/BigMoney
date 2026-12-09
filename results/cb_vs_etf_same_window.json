@@ -1,0 +1,132 @@
+{
+ "face": "cb_vs_etf_same_window",
+ "script": "scripts/cb_vs_etf_same_window.py",
+ "generated": "2026-12-09T14:52:10",
+ "evidence_cutoff": "2026-12-08",
+ "window": {
+  "start": "2020-01-03",
+  "end": "2026-12-07",
+  "bars": 1678,
+  "note": "all four arms reindexed to the common trading days and each renormalised by its own first level on that window"
+ },
+ "rule": {
+  "rebal_days": 20,
+  "cost_bp_per_side": 10.0,
+  "cb_n_hold": 20,
+  "etf_n_hold": 5,
+  "etf_vol_target": 0.08,
+  "etf_entry_lag": 1,
+  "cb_execution": "signal on bar t-1, trade at bar t close (engine default)"
+ },
+ "arms": {
+  "cb_pool_all": {
+   "label": "cb_pool_all",
+   "n": 1678,
+   "years": 6.93,
+   "cagr_pct": 5.8802,
+   "vol_pct": 12.7162,
+   "sharpe": 0.5313,
+   "maxdd_pct": -19.3288,
+   "meta": {
+    "rebalances": 86,
+    "avg_holds": 20.0,
+    "annual_turnover": 8.958873791259442,
+    "panel_rows": 703437
+   }
+  },
+  "cb_ew": {
+   "label": "cb_ew",
+   "n": 1678,
+   "years": 6.93,
+   "cagr_pct": 7.8912,
+   "vol_pct": 12.8026,
+   "sharpe": 0.6817,
+   "maxdd_pct": -20.291,
+   "meta": {
+    "rebalances": 86,
+    "avg_holds": 373.6279069767442,
+    "annual_turnover": 1.7260045239634307,
+    "panel_rows": 703437
+   }
+  },
+  "etf_nobond_vt08": {
+   "label": "etf_nobond_vt08",
+   "n": 1678,
+   "years": 6.93,
+   "cagr_pct": 10.298,
+   "vol_pct": 10.6092,
+   "sharpe": 1.015,
+   "maxdd_pct": -9.8561,
+   "meta": {
+    "universe": 1548,
+    "flips_repaired": 169,
+    "turnover": 1.069,
+    "entry_lag": 1,
+    "vol_target": 0.08,
+    "n_hold": 5
+   }
+  },
+  "etf_ew": {
+   "label": "etf_ew",
+   "n": 1678,
+   "years": 6.93,
+   "cagr_pct": 3.5093,
+   "vol_pct": 20.2991,
+   "sharpe": 0.2784,
+   "maxdd_pct": -39.5073,
+   "meta": {
+    "universe": 1548,
+    "n_hold": "all-eligible"
+   }
+  }
+ },
+ "selection_vs_own_bench": {
+  "cb_selection_vs_own_ew_pp": -2.011,
+  "etf_selection_vs_own_ew_pp": 6.7887
+ },
+ "head_to_head": {
+  "cb_vs_etf": {
+   "gap_cagr_pp": -4.4178,
+   "gap_sharpe": -0.4837,
+   "corr_daily": 0.0768
+  },
+  "mix_50_50": {
+   "label": "mix_50_50",
+   "n": 1677,
+   "years": 6.92,
+   "cagr_pct": 8.4394,
+   "vol_pct": 8.5897,
+   "sharpe": 1.0244,
+   "maxdd_pct": -10.7738
+  },
+  "placebo": {
+   "n_shifts": 1676,
+   "observed_mix_sharpe": 1.020303,
+   "shift_median_sharpe": 1.058744,
+   "shift_p95_sharpe": 1.080179,
+   "shift_max_sharpe": 1.115036,
+   "p_single_sided": 0.997613,
+   "sharpe_caliber": "annualised, same as _stats (mean*252/(std*sqrt(252)))",
+   "note": "p counts shifts whose mixed sharpe is >= the observed one: large p means any alignment does as well, so the observed gain is arithmetic"
+  }
+ },
+ "verdict": {
+  "token": "WEAKER_BUT_NOT_THE_SAME_THING",
+  "one_line": "转债书更弱（年化差 -4.42pp、夏普差 -0.484）但不与 ETF 同源（相关 0.077）——混合也没吃到可归因的增益（夏普 1.024，安慰剂 p=0.998）；注意混合夏普虽然略高于两者，但平移 p=0.998 说明那是任何对齐都拿得到的算术，不是两本书配合得好。",
+  "criteria": {
+   "corr_twin": 0.8,
+   "corr_divers": 0.5,
+   "gap_cagr_pp": 1.0,
+   "gap_sr": 0.1,
+   "placebo_p": 0.1
+  },
+  "mix_beats_both": true,
+  "placebo_p": 0.997613
+ },
+ "limits": [
+  "转债面与 ETF 面都不是 PIT 宇宙（现存标的回看）= 幸存者偏差，两本同病，比值受影响小于绝对值",
+  "转债侧成交在信号后一根 bar 的收盘价（引擎缺省），ETF 侧 entry_lag=1 成交在次日开盘，两者都不是最保守口径，ETF 侧已更严",
+  "50/50 混合是日再平衡的算术混合，不是可执行组合（未计两腿各自的申赎门与停牌）",
+  "平移安慰剂只测试「对齐」这一维，不测试两本书各自的参数不确定性"
+ ]
+}
