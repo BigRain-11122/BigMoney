@@ -1,0 +1,3436 @@
+{
+ "artifact": "etf_book_year_outlier_loo",
+ "question": "r2687: all 16 cells fail Y4_top2_share; is one year (2025) carrying that failure?  remove each year in turn from the frozen gate's own rows and re-read it, then price the remaining book",
+ "evidence_cutoff": "2026-12-09",
+ "inputs": {
+  "frontier": "results/etf_book_capacity_year_frontier.json",
+  "frontier_cutoff": "2026-12-09",
+  "year_rows": "published rows of the frontier artifact (frozen)"
+ },
+ "rule": {
+  "gate": "scripts/candidate_year_gate.py year_checks/verdict (imported)",
+  "y4_line": 0.7,
+  "y3_line_pp": -15.0,
+  "c1_floor_cny": 20000000.0,
+  "gate_caliber": "top2 share of the annual SUM (negative years included)",
+  "diagnostic_caliber": "top2 share of the POSITIVE-year sum (printed, no verdict)",
+  "n_change": "7 years -> 6; the 2/n floor of the statistic moves 28.6% -> 33.3%",
+  "cagr_line_pct": 6.0
+ },
+ "cells": [
+  {
+   "cell": "N20_R20",
+   "n_hold": 20,
+   "vol_target": null,
+   "aum_5pct": 13797450.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 65.7668,
+     "sum": 92.0224,
+     "pos_sum": 103.498,
+     "top2_share": 0.7147,
+     "gains_share": 0.6354
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.126578,
+    "throughput_cny": 1746453.6261
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 38.5625,
+     "sum": 48.31,
+     "pos_sum": 59.7856,
+     "top2_share": 0.7982,
+     "gains_share": 0.645
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.069158,
+    "throughput_cny": 954204.0471
+   },
+   "cagr_ex_2025": 0.069158,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 22.0544,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8607,
+     "gains_share": 0.7394,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 9.9224,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8011,
+     "gains_share": 0.7028,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -11.4756,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6354,
+     "gains_share": 0.6354,
+     "y4_pass": true,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": false
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 7.1901,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.7753,
+     "gains_share": 0.6829,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 16.5081,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8709,
+     "gains_share": 0.756,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 43.7124,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.7982,
+     "gains_share": 0.645,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 4.1106,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.7481,
+     "gains_share": 0.6617,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 22.0544,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 9.9224,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -11.4756,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 7.1901,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 16.5081,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 43.7124,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.1106,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N20_R20_VT12",
+   "n_hold": 20,
+   "vol_target": 0.12,
+   "aum_5pct": 15508811.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 57.9524,
+     "sum": 75.4541,
+     "pos_sum": 86.7713,
+     "top2_share": 0.768,
+     "gains_share": 0.6679
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.102743,
+    "throughput_cny": 1593421.768573
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 26.7701,
+     "sum": 32.4866,
+     "pos_sum": 43.8038,
+     "top2_share": 0.824,
+     "gains_share": 0.6111
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.047324,
+    "throughput_cny": 733938.971764
+   },
+   "cagr_ex_2025": 0.047324,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 11.7852,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9102,
+     "gains_share": 0.7728,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 8.6592,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8676,
+     "gains_share": 0.7419,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -11.3172,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6679,
+     "gains_share": 0.6679,
+     "y4_pass": true,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": false
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 6.765,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8437,
+     "gains_share": 0.7243,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 14.9849,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9055,
+     "gains_share": 0.7627,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 42.9675,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.824,
+     "gains_share": 0.6111,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 1.6095,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.7848,
+     "gains_share": 0.6805,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 11.7852,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.6592,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -11.3172,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 6.765,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 14.9849,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 42.9675,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.6095,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N20_R20_VT10",
+   "n_hold": 20,
+   "vol_target": 0.1,
+   "aum_5pct": 15816962.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 50.4909,
+     "sum": 63.7721,
+     "pos_sum": 75.1082,
+     "top2_share": 0.7917,
+     "gains_share": 0.6722
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.08702,
+    "throughput_cny": 1376392.03324
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 22.3527,
+     "sum": 26.1895,
+     "pos_sum": 37.5256,
+     "top2_share": 0.8535,
+     "gains_share": 0.5957
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.038124,
+    "throughput_cny": 603005.8592879999
+   },
+   "cagr_ex_2025": 0.038124,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 9.4444,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9294,
+     "gains_share": 0.7689,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 8.4105,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.912,
+     "gains_share": 0.757,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -11.3361,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6722,
+     "gains_share": 0.6722,
+     "y4_pass": true,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": false
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 6.21,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8772,
+     "gains_share": 0.7328,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 12.9083,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9246,
+     "gains_share": 0.7561,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 37.5826,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8535,
+     "gains_share": 0.5957,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 0.5524,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.7987,
+     "gains_share": 0.6772,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 9.4444,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.4105,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -11.3361,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 6.21,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 12.9083,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 37.5826,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.5524,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N20_R20_VT08",
+   "n_hold": 20,
+   "vol_target": 0.08,
+   "aum_5pct": 18169169.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 41.3988,
+     "sum": 51.3199,
+     "pos_sum": 61.8784,
+     "top2_share": 0.8067,
+     "gains_share": 0.669
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.070603,
+    "throughput_cny": 1282797.838907
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 17.7282,
+     "sum": 19.9862,
+     "pos_sum": 30.5447,
+     "top2_share": 0.887,
+     "gains_share": 0.5804
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.029324,
+    "throughput_cny": 532792.711756
+   },
+   "cagr_ex_2025": 0.029324,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 7.6631,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9483,
+     "gains_share": 0.7636,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 7.0621,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9354,
+     "gains_share": 0.7552,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -10.5585,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.669,
+     "gains_share": 0.669,
+     "y4_pass": true,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": false
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 5.5541,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9046,
+     "gains_share": 0.735,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 10.0651,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9453,
+     "gains_share": 0.7526,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 31.3337,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.887,
+     "gains_share": 0.5804,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 0.2003,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.8098,
+     "gains_share": 0.6712,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 7.6631,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.0621,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -10.5585,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 5.5541,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 10.0651,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 31.3337,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.2003,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N30_R20",
+   "n_hold": 30,
+   "vol_target": null,
+   "aum_5pct": 18031391.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 77.1124,
+     "sum": 96.4883,
+     "pos_sum": 110.6051,
+     "top2_share": 0.7992,
+     "gains_share": 0.6972
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.128608,
+    "throughput_cny": 2318981.133728
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 42.4744,
+     "sum": 47.651,
+     "pos_sum": 61.7678,
+     "top2_share": 0.8914,
+     "gains_share": 0.6876
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "verdict": "CAPACITY_LIMITED",
+    "cagr": 0.065685,
+    "throughput_cny": 1184391.917835
+   },
+   "cagr_ex_2025": 0.065685,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 28.2751,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9241,
+     "gains_share": 0.7657,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 7.9654,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8711,
+     "gains_share": 0.7513,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -14.1168,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6972,
+     "gains_share": 0.6972,
+     "y4_pass": true,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": false
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 5.0551,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8434,
+     "gains_share": 0.7306,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 14.1993,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9371,
+     "gains_share": 0.7999,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 48.8373,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8914,
+     "gains_share": 0.6876,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 6.2729,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.8548,
+     "gains_share": 0.7391,
+     "y4_pass": false,
+     "verdict": "CAPACITY_LIMITED",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": false
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 28.2751,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.9654,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -14.1168,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 5.0551,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 14.1993,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 48.8373,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.2729,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N30_R20_VT12",
+   "n_hold": 30,
+   "vol_target": 0.12,
+   "aum_5pct": 20996733.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 60.3267,
+     "sum": 73.4331,
+     "pos_sum": 87.4795,
+     "top2_share": 0.8215,
+     "gains_share": 0.6896
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.097776,
+    "throughput_cny": 2052976.565808
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 28.0337,
+     "sum": 29.1942,
+     "pos_sum": 43.2406,
+     "top2_share": 0.9602,
+     "gains_share": 0.6483
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.041275,
+    "throughput_cny": 866640.1545749999
+   },
+   "cagr_ex_2025": 0.041275,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 16.0878,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9798,
+     "gains_share": 0.787,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 6.3909,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8998,
+     "gains_share": 0.744,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -14.0464,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6896,
+     "gains_share": 0.6896,
+     "y4_pass": true,
+     "verdict": "ADMIT",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 4.2498,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.872,
+     "gains_share": 0.7248,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 11.9459,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9811,
+     "gains_share": 0.7987,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 44.2389,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9602,
+     "gains_share": 0.6483,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 4.5662,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.876,
+     "gains_share": 0.7276,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 16.0878,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.3909,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -14.0464,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.2498,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 11.9459,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.2389,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.5662,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N30_R20_VT10",
+   "n_hold": 30,
+   "vol_target": 0.1,
+   "aum_5pct": 21979854.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 50.9538,
+     "sum": 58.8252,
+     "pos_sum": 72.3977,
+     "top2_share": 0.8662,
+     "gains_share": 0.7038
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.078636,
+    "throughput_cny": 1728407.799144
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 22.5953,
+     "sum": 21.042,
+     "pos_sum": 34.6145,
+     "top2_share": 1.0738,
+     "gains_share": 0.6528
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.0299,
+    "throughput_cny": 657197.6346
+   },
+   "cagr_ex_2025": 0.0299,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 13.1706,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.034,
+     "gains_share": 0.7971,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 5.6242,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9578,
+     "gains_share": 0.7631,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -13.5725,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.7038,
+     "gains_share": 0.7038,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 3.3943,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9192,
+     "gains_share": 0.7384,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 9.4247,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0314,
+     "gains_share": 0.8091,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 37.7832,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0738,
+     "gains_share": 0.6528,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 3.0007,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.9127,
+     "gains_share": 0.7342,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 13.1706,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.6242,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -13.5725,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.3943,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.4247,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 37.7832,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 3.0007,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N30_R20_VT08",
+   "n_hold": 30,
+   "vol_target": 0.08,
+   "aum_5pct": 23684904.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 40.9109,
+     "sum": 45.1999,
+     "pos_sum": 57.308,
+     "top2_share": 0.9051,
+     "gains_share": 0.7139
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.061271,
+    "throughput_cny": 1451197.752984
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 17.5604,
+     "sum": 14.8691,
+     "pos_sum": 26.9772,
+     "top2_share": 1.181,
+     "gains_share": 0.6509
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.021481,
+    "throughput_cny": 508775.422824
+   },
+   "cagr_ex_2025": 0.021481,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 10.5801,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0777,
+     "gains_share": 0.7985,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 4.5092,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0054,
+     "gains_share": 0.7748,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -12.1081,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.7139,
+     "gains_share": 0.7139,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 2.9806,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.969,
+     "gains_share": 0.753,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 6.9803,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0704,
+     "gains_share": 0.8129,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 30.3308,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.181,
+     "gains_share": 0.6509,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 1.927,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.9454,
+     "gains_share": 0.7387,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 10.5801,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.5092,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -12.1081,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.9806,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 6.9803,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 30.3308,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.927,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N35_R20",
+   "n_hold": 35,
+   "vol_target": null,
+   "aum_5pct": 20808745.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 77.5929,
+     "sum": 97.5782,
+     "pos_sum": 113.0376,
+     "top2_share": 0.7952,
+     "gains_share": 0.6864
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.128864,
+    "throughput_cny": 2681498.1156800003
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 44.475,
+     "sum": 48.1537,
+     "pos_sum": 63.6131,
+     "top2_share": 0.9236,
+     "gains_share": 0.6991
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.065322,
+    "throughput_cny": 1359268.84089
+   },
+   "cagr_ex_2025": 0.065322,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 28.1684,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.947,
+     "gains_share": 0.7745,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 8.1628,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8678,
+     "gains_share": 0.7399,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -15.4594,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6864,
+     "gains_share": 0.6864,
+     "y4_pass": true,
+     "verdict": "ADMIT",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 3.7668,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8271,
+     "gains_share": 0.7101,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 16.3066,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9547,
+     "gains_share": 0.8022,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 49.4245,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9236,
+     "gains_share": 0.6991,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 7.2085,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.8586,
+     "gains_share": 0.7332,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 28.1684,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.1628,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.4594,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.7668,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 16.3066,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 49.4245,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 7.2085,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N35_R20_VT12",
+   "n_hold": 35,
+   "vol_target": 0.12,
+   "aum_5pct": 22442075.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 59.4453,
+     "sum": 71.6368,
+     "pos_sum": 87.3845,
+     "top2_share": 0.8298,
+     "gains_share": 0.6803
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.094435,
+    "throughput_cny": 2119317.3526250003
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 30.1139,
+     "sum": 28.7574,
+     "pos_sum": 44.5051,
+     "top2_share": 1.0472,
+     "gains_share": 0.6766
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.039526,
+    "throughput_cny": 887045.4564499999
+   },
+   "cagr_ex_2025": 0.039526,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 16.5659,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0246,
+     "gains_share": 0.7968,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 6.0966,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.907,
+     "gains_share": 0.7313,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -15.7477,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6803,
+     "gains_share": 0.6803,
+     "y4_pass": true,
+     "verdict": "ADMIT",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 2.8304,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.864,
+     "gains_share": 0.703,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 13.548,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0234,
+     "gains_share": 0.8051,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 42.8794,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0472,
+     "gains_share": 0.6766,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 5.4642,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.8983,
+     "gains_share": 0.7256,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 16.5659,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0966,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.7477,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.8304,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 13.548,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 42.8794,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.4642,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N35_R20_VT10",
+   "n_hold": 35,
+   "vol_target": 0.1,
+   "aum_5pct": 23523558.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 49.9244,
+     "sum": 56.578,
+     "pos_sum": 71.9944,
+     "top2_share": 0.8824,
+     "gains_share": 0.6934
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.074757,
+    "throughput_cny": 1758550.625406
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 24.2109,
+     "sum": 20.1705,
+     "pos_sum": 35.5869,
+     "top2_share": 1.2003,
+     "gains_share": 0.6803
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.027684,
+    "throughput_cny": 651226.179672
+   },
+   "cagr_ex_2025": 0.027684,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 13.5169,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0938,
+     "gains_share": 0.8055,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 5.1869,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9715,
+     "gains_share": 0.7473,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -15.4164,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6934,
+     "gains_share": 0.6934,
+     "y4_pass": true,
+     "verdict": "ADMIT",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 2.1695,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9176,
+     "gains_share": 0.715,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 10.694,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0881,
+     "gains_share": 0.8144,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 36.4075,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.2003,
+     "gains_share": 0.6803,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 4.0196,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.9499,
+     "gains_share": 0.7345,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 13.5169,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.1869,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.4164,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.1695,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 10.694,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 36.4075,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.0196,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N35_R20_VT08",
+   "n_hold": 35,
+   "vol_target": 0.08,
+   "aum_5pct": 27155464.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 40.1521,
+     "sum": 43.9221,
+     "pos_sum": 57.056,
+     "top2_share": 0.9142,
+     "gains_share": 0.7037
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.059086,
+    "throughput_cny": 1604507.745904
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 19.0546,
+     "sum": 14.6155,
+     "pos_sum": 27.7494,
+     "top2_share": 1.3037,
+     "gains_share": 0.6867
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.020539,
+    "throughput_cny": 557746.0750960001
+   },
+   "cagr_ex_2025": 0.020539,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 10.8455,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.1342,
+     "gains_share": 0.8118,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 4.1687,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.01,
+     "gains_share": 0.7592,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -13.1339,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.7037,
+     "gains_share": 0.7037,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 1.9589,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9568,
+     "gains_share": 0.7288,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 8.2091,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.1243,
+     "gains_share": 0.822,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 29.3066,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.3037,
+     "gains_share": 0.6867,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 2.5672,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.9709,
+     "gains_share": 0.7369,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 10.8455,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.1687,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -13.1339,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.9589,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 8.2091,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 29.3066,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.5672,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N40_R20",
+   "n_hold": 40,
+   "vol_target": null,
+   "aum_5pct": 22952664.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 76.222,
+     "sum": 94.5057,
+     "pos_sum": 110.7238,
+     "top2_share": 0.8065,
+     "gains_share": 0.6884
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.124618,
+    "throughput_cny": 2860315.0823520003
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 44.4381,
+     "sum": 44.8177,
+     "pos_sum": 61.0358,
+     "top2_share": 0.9915,
+     "gains_share": 0.7281
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.061045,
+    "throughput_cny": 1401145.37388
+   },
+   "cagr_ex_2025": 0.061045,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 26.534,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9944,
+     "gains_share": 0.8029,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 6.8366,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8694,
+     "gains_share": 0.7337,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -16.2181,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6884,
+     "gains_share": 0.6884,
+     "y4_pass": true,
+     "verdict": "ADMIT",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 2.4825,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8283,
+     "gains_share": 0.7042,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 17.9041,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.995,
+     "gains_share": 0.8212,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 49.688,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9915,
+     "gains_share": 0.7281,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 7.2786,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.8738,
+     "gains_share": 0.7368,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 26.534,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.8366,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -16.2181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.4825,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 17.9041,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 49.688,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 7.2786,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N40_R20_VT12",
+   "n_hold": 40,
+   "vol_target": 0.12,
+   "aum_5pct": 25254595.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 57.3727,
+     "sum": 67.529,
+     "pos_sum": 83.8655,
+     "top2_share": 0.8496,
+     "gains_share": 0.6841
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.088789,
+    "throughput_cny": 2242330.2354550003
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 29.703,
+     "sum": 25.1152,
+     "pos_sum": 41.4517,
+     "top2_share": 1.1827,
+     "gains_share": 0.7166
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.03465,
+    "throughput_cny": 875071.71675
+   },
+   "cagr_ex_2025": 0.03465,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 14.9589,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0873,
+     "gains_share": 0.8295,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 4.5802,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9114,
+     "gains_share": 0.7236,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -16.3365,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6841,
+     "gains_share": 0.6841,
+     "y4_pass": true,
+     "verdict": "ADMIT",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 1.3676,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.8672,
+     "gains_share": 0.6954,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 14.7441,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0869,
+     "gains_share": 0.83,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 42.4138,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.1827,
+     "gains_share": 0.7166,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 5.8009,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.9294,
+     "gains_share": 0.7349,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 14.9589,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.5802,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -16.3365,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.3676,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 14.7441,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 42.4138,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.8009,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N40_R20_VT10",
+   "n_hold": 40,
+   "vol_target": 0.1,
+   "aum_5pct": 27124343.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 48.4252,
+     "sum": 53.7732,
+     "pos_sum": 69.3505,
+     "top2_share": 0.9005,
+     "gains_share": 0.6983
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.071079,
+    "throughput_cny": 1927971.176097
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 23.925,
+     "sum": 17.6266,
+     "pos_sum": 33.2039,
+     "top2_share": 1.3573,
+     "gains_share": 0.7205
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "REFUSE",
+    "cagr": 0.02445,
+    "throughput_cny": 663190.18635
+   },
+   "cagr_ex_2025": 0.02445,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 12.2786,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.1518,
+     "gains_share": 0.8374,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 3.8567,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9701,
+     "gains_share": 0.7394,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -15.5773,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.6983,
+     "gains_share": 0.6983,
+     "y4_pass": true,
+     "verdict": "ADMIT",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": true,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 0.9931,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9175,
+     "gains_share": 0.7084,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 11.6464,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.1495,
+     "gains_share": 0.8392,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 36.1466,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.3573,
+     "gains_share": 0.7205,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 4.4291,
+     "partial": true,
+     "years": 6,
+     "top2_share": 0.9814,
+     "gains_share": 0.7459,
+     "y4_pass": false,
+     "verdict": "REFUSE",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": false,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 12.2786,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.8567,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.5773,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 0.9931,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 11.6464,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 36.1466,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.4291,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "cell": "N40_R20_VT08",
+   "n_hold": 40,
+   "vol_target": 0.08,
+   "aum_5pct": 31575414.0,
+   "full": {
+    "shares": {
+     "years": 7,
+     "top2": 39.0143,
+     "sum": 41.627,
+     "pos_sum": 54.7148,
+     "top2_share": 0.9372,
+     "gains_share": 0.713
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.056108,
+    "throughput_cny": 1771633.328712
+   },
+   "ex_2025": {
+    "years": 6,
+    "shares": {
+     "years": 6,
+     "top2": 18.8862,
+     "sum": 12.4772,
+     "pos_sum": 25.565,
+     "top2_share": 1.5137,
+     "gains_share": 0.7388
+    },
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "verdict": "CONDITIONAL",
+    "cagr": 0.017847,
+    "throughput_cny": 563526.413658
+   },
+   "cagr_ex_2025": 0.017847,
+   "loo": {
+    "2020": {
+     "dropped_net_pct": 9.8645,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.2018,
+     "gains_share": 0.8511,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2021": {
+     "dropped_net_pct": 3.1171,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.0131,
+     "gains_share": 0.7561,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2022": {
+     "dropped_net_pct": -13.0878,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.713,
+     "gains_share": 0.713,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2023": {
+     "dropped_net_pct": 0.806,
+     "partial": false,
+     "years": 6,
+     "top2_share": 0.9557,
+     "gains_share": 0.7237,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2024": {
+     "dropped_net_pct": 9.0217,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.1966,
+     "gains_share": 0.8538,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2025": {
+     "dropped_net_pct": 29.1498,
+     "partial": false,
+     "years": 6,
+     "top2_share": 1.5137,
+     "gains_share": 0.7388,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    },
+    "2026": {
+     "dropped_net_pct": 2.7557,
+     "partial": true,
+     "years": 6,
+     "top2_share": 1.0037,
+     "gains_share": 0.7509,
+     "y4_pass": false,
+     "verdict": "CONDITIONAL",
+     "checks": {
+      "Y1_positive_years_share": true,
+      "Y2_median_positive": true,
+      "Y3_worst_year": true,
+      "Y4_top2_share": false,
+      "C1_capacity": true
+     }
+    }
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 9.8645,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.1171,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -13.0878,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 0.806,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.0217,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 29.1498,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.7557,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  }
+ ],
+ "repro": {
+  "cells": {
+   "N20_R20": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N20_R20_VT12": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N20_R20_VT10": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N20_R20_VT08": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N30_R20": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N30_R20_VT12": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N30_R20_VT10": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N30_R20_VT08": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N35_R20": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N35_R20_VT12": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N35_R20_VT10": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N35_R20_VT08": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N40_R20": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N40_R20_VT12": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N40_R20_VT10": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   },
+   "N40_R20_VT08": {
+    "max_row_drift_pp": 0.0,
+    "capacity_rel_drift": 0.0,
+    "reproduced": true
+   }
+  },
+  "row_tol_pp": 1e-06,
+  "ok": true
+ },
+ "flips_repaired": 169,
+ "cells_count": 16,
+ "full_y4_fail_cells": 16,
+ "ex_2025_y4_pass_cells": 0,
+ "ex_2025_y4_pass_list": [],
+ "loo_y4_pass_by_year": {
+  "2022": [
+   "N20_R20",
+   "N20_R20_VT12",
+   "N20_R20_VT10",
+   "N20_R20_VT08",
+   "N30_R20",
+   "N30_R20_VT12",
+   "N35_R20",
+   "N35_R20_VT12",
+   "N35_R20_VT10",
+   "N40_R20",
+   "N40_R20_VT12",
+   "N40_R20_VT10"
+  ]
+ },
+ "year_shape_word": "ANOTHER_SINGLE_YEAR_FLIPS_Y4",
+ "caliber_word": "CALIBER_EXPLAINS_ONLY_PART",
+ "caliber_explained_cells": 12,
+ "money_word": "EX_2025_TAKES_SOME_CELLS_WITH_IT",
+ "money_clears_cells": 4,
+ "cagr_line_pct": 6.0,
+ "worst_full_share": 0.9372,
+ "best_full_share": 0.7147,
+ "line_must_reach_to_change_any_cell": 0.7147,
+ "verdict": "THE_LINE_REACTS_TO_A_LOSS_YEAR_NOT_TO_THE_BEST_YEAR",
+ "method_note": "ex-2025 CAGR prices the 2025 leg at zero on the realized level curve (the curve is joined across the gap); it is counterfactual arithmetic, not a re-simulated book. Year rows come from the published r2687 artifact, so the gate side is pure arithmetic on the same inputs the earlier verdict was issued on. The gains-share column exists to show how much of the Y4 failure is the denominator; it never issues a verdict."
+}
