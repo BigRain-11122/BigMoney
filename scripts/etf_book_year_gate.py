@@ -19,8 +19,12 @@ no cohorts, so the same 60-bar unit is used here as a window count
 the honest reading; 2020 (starts 2020-01-02) reaches 4 and is not.
 
 Capacity is derived, not declared: the book holds five names equally, so the money
-that can be put on in one day at 5% participation is 5 x 0.05 x (20-bar median
-amount of the name in each slot), taken from the same panel the pricing uses.
+that can be put on in one day at 5% participation is 5 x 0.05 x min(20-bar median
+amount across the five slots) -- the binding name is the smallest one, not their sum
+(r2653; r2645 measured the sum ruler at 2.003x the slot ruler on 2026-12-08, and the
+sum is only defensible for an ADV-weighted book). The gate also prints what the
+20M floor costs the weakest name, because "20M" means nothing until it is a
+participation rate.
 
 Usage:
     python scripts/etf_book_year_gate.py run
@@ -70,17 +74,26 @@ def yearly_returns(ser: pd.Series) -> dict:
 
 
 def capacity_cny(picks: list[str], amt: pd.DataFrame) -> float | None:
+    """r2653: an equal-weight book must fill its weakest name, not the sum of the five.
+
+    The gate's own decision block has priced `adv_weakest` since r1684, while this
+    diagnostic C1 check was still adding the slots up -- the same file scored capacity on
+    two rulers, and r2645 measured the gap at 2.003x (sum 32.5M vs slot 16.2M on
+    2026-12-08). Equal weight: each name gets AUM/n, so the money that can go in on one
+    day at 5% participation is n * 5% * min(ADV). The sum ruler is only right for an
+    ADV-weighted book, and this one is not.
+    """
     if not picks:
         return None
-    total = 0.0
+    advs = []
     for sym in picks:
         if sym not in amt.columns:
             return None
         med = float(amt[sym].tail(20).median())
         if not np.isfinite(med):
             return None
-        total += PARTICIPATION * med
-    return total
+        advs.append(med)
+    return len(advs) * PARTICIPATION * min(advs)
 
 
 def _block(name: str, years: dict, capacity: float | None, ser: pd.Series | None,
@@ -311,7 +324,14 @@ def run() -> int:
                  "flips_repaired": int(n_flip),
                  "bond_free_universe": len(cols),
                  "live_picks": picks,
-                 "live_picks_asof": str(last.date())},
+                 "live_picks_asof": str(last.date()),
+                 # r2653: a floor in yuan says nothing until it is a participation rate --
+                 # 20M / n / min(ADV) is what the weakest live name has to absorb.
+                 "capacity_floor_participation_pct": (
+                     None if not (picks and adv_weakest) else
+                     round(G.CAPACITY_FLOOR_CNY / (len(picks) * adv_weakest) * 100.0, 3)),
+                 "capacity_floor_note": ("what the floor costs the weakest live name: "
+                                         "floor / n / min(ADV) as a participation rate")},
         "books": arms,
         "caliber": cal,
         "decision": decision,
@@ -512,10 +532,14 @@ def selftest() -> int:
     _chk(b3["capacity_checked"] is False and b3["checks"]["C1_capacity"] is None,
          "missing capacity is unchecked, not passed", errs)
 
-    # capacity math
+    # capacity math -- r2653: equal weight binds on the WEAKEST name, not the sum
     amt = pd.DataFrame({"A": [1e8] * 30, "B": [2e8] * 30})
-    _chk(abs(capacity_cny(["A", "B"], amt) - (0.05 * 1e8 + 0.05 * 2e8)) < 1.0,
-         "capacity = 5% participation per slot summed", errs)
+    _chk(abs(capacity_cny(["A", "B"], amt) - (2 * 0.05 * 1e8)) < 1.0,
+         "equal-weight capacity = n * 5% * min(ADV), not the sum", errs)
+    _chk(capacity_cny(["A", "B"], amt) < (0.05 * 1e8 + 0.05 * 2e8) - 1.0,
+         "the sum ruler would overstate an equal-weight book", errs)
+    _chk(abs(capacity_cny(["A", "A"], amt) - (2 * 0.05 * 1e8)) < 1.0,
+         "two equal names: min == both, so the ruler reduces to the sum", errs)
     _chk(capacity_cny(["A", "MISSING"], amt) is None, "a slot with no panel -> None, not a number", errs)
 
     # r1570: the freshness word decides whether the chain may buy a rebuild. Behind = stale

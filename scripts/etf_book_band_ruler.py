@@ -701,6 +701,33 @@ def _ledger_last_bar():
     return max(d) if d else None
 
 
+def _page_moves(stored, live):
+    """Name every number the operator page prints differently from the snapshot the
+    identity arms were priced against.
+
+    r2630: the arms are priced against the page the run sees; the page is rewritten later
+    in the same chain pass (it quotes the ticket/card faces, not this one), so a face that
+    only re-derives from its own stored cells cannot see its control move. Measured on
+    2026-12-08: arms stored against ticket 2024+ = 11.94 while the 23:42 page printed 12.07
+    (delta 0.13 > the 0.125 tolerance), the smoke leg that re-reads the arms went red, and
+    this check kept saying OK -- so nothing ever paid the re-price (r1850 family).
+
+    Pure: both sides are dicts shaped like `_published_band()`.
+    """
+    moves = []
+    for key, label in (("ticket_oos", "ticket 2024+"), ("card_full", "card full"),
+                       ("card_oos", "card 2024+")):
+        a, b = (stored or {}).get(key), (live or {}).get(key)
+        if a is None or b is None:
+            moves.append("%s unreadable (%r -> %r)" % (label, a, b))
+        elif abs(float(a) - float(b)) > 1e-6:
+            moves.append("%s %.2f -> %.2f" % (label, float(a), float(b)))
+    if (stored or {}).get("priced_bar") != (live or {}).get("priced_bar"):
+        moves.append("bar %s -> %s"
+                     % ((stored or {}).get("priced_bar"), (live or {}).get("priced_bar")))
+    return moves
+
+
 def check(path=OUT_JSON, stamp=None, panel_bar=None):
     doc = read_published(path)
     if doc.get("status") != "ok":
@@ -734,6 +761,28 @@ def check(path=OUT_JSON, stamp=None, panel_bar=None):
     if panel_bar and _pb and str(_pb) < str(panel_bar):
         print("CHECK FAILED: priced panel reaches %s, the core48 panel is on %s -- stale, "
               "rerun reprices it on the panel's bar" % (_pb, panel_bar))
+        return 2
+    # r2630: the identity arms were priced against the numbers the operator page printed
+    # when the run happened. The page is rewritten later in the same chain pass (it quotes
+    # the ticket/card faces, not this one), and nothing above looks at it -- so the arms
+    # can hold a number the page no longer prints while this check says OK, and the smoke
+    # leg that re-reads the arms stays red with no repair path (r1850 family: a check that
+    # cannot see its own input move never pays its writer). Compare the stored snapshot with
+    # the live page and say the contract word so the chain pays one re-price.
+    _pf = doc.get("published_faces") or {}
+    if not _pf:
+        print("CHECK FAILED: the face carries no page snapshot (predates r2630) -- stale, "
+              "rerun re-prices the arms and stores the page they were priced against")
+        return 2
+    _live = _published_band()
+    if _live.get("error"):
+        print("CHECK FAILED: the operator page cannot be read (%s)" % _live["error"])
+        return 1
+    _moves = _page_moves(_pf, _live)
+    if _moves:
+        print("CHECK FAILED: the operator page moved since these identity arms were priced "
+              "(%s) -- stale, rerun re-prices the arms on the page's own numbers"
+              % "; ".join(_moves))
         return 2
     # r2226: "check OK" and the face's own verdict are two different objects. Printing
     # "check OK: IDENTITY_FAILED" reads as one sentence saying both "fine" and "failed";
@@ -863,6 +912,9 @@ def selftest():
                                card=dict(_base["panels"]["card"], last_bar="2099-01-01"))
             d["verdict"] = decide(dict(d, dial_prices=dial_prices(d)))
             d["panel"] = seed
+            # r2630: these legs isolate the panel-stamp gate; the page-move gate would
+            # otherwise fire on the fixture's inherited snapshot and hide what is tested.
+            d["published_faces"] = _published_band()
             with open(_fx, "w", encoding="utf-8") as fh:
                 json.dump(d, fh)
             return _fx
@@ -887,6 +939,7 @@ def selftest():
                                card=dict(_base["panels"]["card"], last_bar=_lb_now or "2099-01-01"))
             d["verdict"] = decide(dict(d, dial_prices=dial_prices(d)))
             d["panel"] = seed
+            d["published_faces"] = _published_band()          # r2630: see _face()
             with open(_fx, "w", encoding="utf-8") as fh:
                 json.dump(d, fh)
             return _fx
@@ -931,6 +984,25 @@ def selftest():
             globals()["PAGE_JSON"] = _keep2
     chk("the published side's bar reaches the reader",
         _pub2.get("priced_bar") == "2026-11-12")
+
+    # L12 (r2630): the arms are priced against a page that is rewritten later in the same
+    # chain pass. The check must see that move and say STALE -- otherwise the face keeps
+    # claiming a control it no longer has and nothing pays the re-price (the 2026-12-08
+    # red: stored 11.94 vs page 12.07, delta 0.13 over a 0.125 tolerance).
+    _snap = {"priced_bar": "2026-12-08", "ticket_oos": 11.94,
+             "card_full": 9.52, "card_oos": 17.32}
+    chk("an unmoved page names no move", _page_moves(_snap, dict(_snap)) == [])
+    chk("a moved ticket cell is named with both numbers",
+        _page_moves(_snap, dict(_snap, ticket_oos=12.07))
+        == ["ticket 2024+ 11.94 -> 12.07"])
+    chk("a page on another bar is a move even at identical numbers",
+        "bar 2026-12-08 -> 2026-12-05"
+        in _page_moves(_snap, dict(_snap, priced_bar="2026-12-05")))
+    chk("an unreadable published cell fails closed",
+        any("unreadable" in m
+            for m in _page_moves(_snap, dict(_snap, card_full=None))))
+    chk("a snapshot with no page at all fails closed",
+        len(_page_moves({}, _snap)) >= 3)
 
     print("selftest: %d/%d" % (ok, ok + len(fail)))
     for f in fail:

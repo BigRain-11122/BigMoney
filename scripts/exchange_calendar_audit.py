@@ -311,6 +311,25 @@ def expected_last_day(days, now):
     return upto[-1] if upto else None, past
 
 
+def is_source_lag(lag_sessions, expected, now):
+    """True when the ONLY missing bar is today's own.
+
+    r2615: a panel whose producer publishes in the evening (the whole-universe ETF
+    daily pull paces at 2.5s per symbol, the premium snapshot lands after 20:00) is
+    one session behind between the 15:30 accept time and the evening delivery --
+    that is the source not having published yet, not a face that needs a rebuild.
+    Two things keep this from swallowing a real outage: the lag must be exactly one
+    session (a feed that stopped shows two or more by the next accept time), and the
+    missing bar must be the calendar's own today (E136: a face may not adjudicate
+    its own freshness -- the calendar says which bar is due). Same word the panel
+    audit above already prints for this exact situation, so one situation keeps one
+    name.
+    """
+    if lag_sessions != 1 or not expected or now is None:
+        return False
+    return str(expected) == now.date().isoformat()
+
+
 def audit(days, tails, now, missing_window=MISSING_WINDOW,
           active_lag_days=5, coverage_share=0.90, stale_scope=None):
     """Judge the panel by its MAINTAINED cohort, not by its oldest file.

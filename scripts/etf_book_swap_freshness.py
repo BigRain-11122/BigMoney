@@ -80,6 +80,14 @@ LEGS = [
 FRESH = "FRESH"
 STALE = "STALE"
 INCONSISTENT = "INCONSISTENT"
+# r2615: between the 15:30 accept time and the evening delivery of the day's bar, all ten
+# faces are one session behind -- not because anybody failed, but because the sources that
+# feed them (a 2.5s-paced whole-universe pull, a post-20:00 premium snapshot) have not
+# published yet. Paying the producers then re-emits the same bar ten times and calls it a
+# failure, and a page red on the same hours every evening is the r1850 trap. SOURCE_LAG is
+# the word the panel audit already uses for exactly this; a face that stays behind past the
+# next accept time shows lag 2 and turns STALE.
+SOURCE_LAG = "SOURCE_LAG"
 
 # r1287: three of these legs are not a machine's lane at all -- they are children of one
 # snapshot directory (`data/etf_premium/snap/<session>.csv`), and that directory is fed by a

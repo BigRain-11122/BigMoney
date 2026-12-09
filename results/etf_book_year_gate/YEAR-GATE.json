@@ -1,6 +1,6 @@
 {
  "face": "etf_book_year_gate",
- "asof": "2026-12-08T16:54:47+0800",
+ "asof": "2026-12-09T12:24:08+0800",
  "cell": "N5_R20_10bp",
  "gate_rules": {
   "source": "scripts/candidate_year_gate.py (imported, not copied)",
@@ -23,14 +23,16 @@
    "562060",
    "515300"
   ],
-  "live_picks_asof": "2026-12-08"
+  "live_picks_asof": "2026-12-08",
+  "capacity_floor_participation_pct": 6.156,
+  "capacity_floor_note": "what the floor costs the weakest live name: floor / n / min(ADV) as a participation rate"
  },
  "books": [
   {
-   "verdict": "CONDITIONAL",
+   "verdict": "CAPACITY_LIMITED",
    "capacity_checked": true,
    "cagr_pct": 11.37,
-   "capacity_cny_1day_5pct": 32543371.0,
+   "capacity_cny_1day_5pct": 16244555.0,
    "year_metrics": {
     "years": 7,
     "positive_years": 7,
@@ -47,7 +49,7 @@
     "Y2_median_positive": true,
     "Y3_worst_year": true,
     "Y4_top2_share": false,
-    "C1_capacity": true
+    "C1_capacity": false
    },
    "years": [
     {
@@ -136,9 +138,9 @@
    "top2_share_full_only_note": "the frozen line reads the net sum (partial years included); reading only complete years gives 0.7169",
    "prior": {
     "verdict": "CONDITIONAL",
-    "top2_share": 0.7145
+    "top2_share": 0.7119
    },
-   "verdict_changed_from_prior": false
+   "verdict_changed_from_prior": true
   },
   {
    "verdict": "CONDITIONAL",
@@ -240,7 +242,7 @@
    "top2_share_full_only_note": "the frozen line reads the net sum (partial years included); reading only complete years gives 0.7236",
    "prior": {
     "verdict": "CONDITIONAL",
-    "top2_share": 0.7069
+    "top2_share": 0.7046
    },
    "verdict_changed_from_prior": false
   },
@@ -255,8 +257,8 @@
     "median": 2.73,
     "worst": -1.17,
     "best": 36.34,
-    "annual_sum": 63.49,
-    "top2_share": 0.8044,
+    "annual_sum": 63.5,
+    "top2_share": 0.8043,
     "worst_full_only": -1.17,
     "top2_share_full_only": 0.8137
    },
@@ -306,7 +308,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 0.73,
+     "net_pct": 0.74,
      "cohorts": 3,
      "partial": true
     }
@@ -314,7 +316,7 @@
    "partial_years": [
     {
      "year": "2026",
-     "net_pct": 0.73,
+     "net_pct": 0.74,
      "cohorts": 3,
      "approx_months_of_evidence": 8.6
     }
@@ -329,7 +331,7 @@
     "2023": 2.73,
     "2024": 7.92,
     "2025": 36.34,
-    "2026": 0.73
+    "2026": 0.74
    },
    "yearly_bars": {
     "2020": null,
@@ -340,7 +342,7 @@
     "2025": null,
     "2026": null
    },
-   "margin_to_line": -0.1044,
+   "margin_to_line": -0.1043,
    "top2_share_full_only_note": "the frozen line reads the net sum (partial years included); reading only complete years gives 0.8137",
    "prior": {
     "verdict": "CONDITIONAL",
@@ -358,14 +360,14 @@
    "top2_share_pct": 71.19,
    "passes": false,
    "cagr_pct": 11.37,
-   "verdict": "CONDITIONAL"
+   "verdict": "CAPACITY_LIMITED"
   },
   "entry_lag1": {
    "top2_share": 0.7436,
    "top2_share_pct": 74.36,
    "passes": false,
    "cagr_pct": 10.34,
-   "verdict": "CONDITIONAL"
+   "verdict": "CAPACITY_LIMITED"
   },
   "top2_gap_pp": 3.17,
   "verdict": "CALIBER_KEEPS_Y4",
@@ -417,16 +419,16 @@
   "adv_note": "the weakest of the live five slots (20-bar median turnover), not their sum: an equal-weight book must fill its worst name"
  },
  "prior": {
-  "asof": "2026-12-08T16:45:24+0800",
-  "data_last": "2026-12-07",
+  "asof": "2026-12-08T16:54:47+0800",
+  "data_last": "2026-12-08",
   "books": {
    "nobond_vt08_adopted": {
     "verdict": "CONDITIONAL",
-    "top2_share": 0.7145
+    "top2_share": 0.7119
    },
    "nobond_base": {
     "verdict": "CONDITIONAL",
-    "top2_share": 0.7069
+    "top2_share": 0.7046
    },
    "all_classes_published": {
     "verdict": "CONDITIONAL",
@@ -440,5 +442,5 @@
   "capacity is derived from the current five slots at 5% participation, not from a stated AUM",
   "the published all-classes arm carries no bar counts; its 2026 partial flag is inferred from the calendar and printed as such"
  ],
- "elapsed_sec": 37.5
+ "elapsed_sec": 51.7
 }

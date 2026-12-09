@@ -228,6 +228,44 @@ def _series():
     return dates, ra, rb, inputs
 
 
+def series_fingerprint(dates, ra, rb):
+    """The ruler the ``inputs`` snapshot is blind to.
+
+    ``inputs.resid_cutoff``/``etf_cutoff`` are the two upstream faces' published
+    cutoffs, not the numbers this face consumes: on 2026-12-09 a panel backfill
+    rewrote bars inside the same cutoff pair, so the re-derived best-mix Sharpe
+    moved 1.240447 -> 1.240835 while every compared key stayed identical and
+    the check printed ``CHECK FAILED`` where the honest word is ``STALE``
+    (r2611: the fingerprint and the comparison must use the same ruler).  The
+    fingerprint below covers the aligned series this face actually prices --
+    dates, sleeve returns, book returns -- normalized so a rewrite of the same
+    numbers is not a movement.
+    """
+    import hashlib
+
+    blob = "\n".join("%s|%.12f|%.12f" % (str(d), float(a), float(b))
+                     for d, a, b in zip(dates, ra, rb))
+    return {
+        "n": len(dates),
+        "sha256": hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16],
+        "first": str(dates[0]) if dates else None,
+        "last": str(dates[-1]) if dates else None,
+    }
+
+
+def series_moved(recorded, now):
+    """Pure classifier: did the priced series change since the face read it?"""
+    if not recorded or not now:
+        return False, ""
+    if recorded.get("sha256") == now.get("sha256"):
+        return False, ""
+    return True, ("the resid series moved under the same cutoffs "
+                  "(n %s -> %s, %s -> %s, sha %s -> %s)"
+                  % (recorded.get("n"), now.get("n"),
+                     recorded.get("first"), now.get("first"),
+                     recorded.get("sha256"), now.get("sha256")))
+
+
 def run() -> int:
     dates, ra, rb, inputs = _series()
     if len(ra) < MIN_PERIODS:
@@ -250,6 +288,7 @@ def run() -> int:
             "upstream_face": "results/book_mix_resid_etf.json",
         },
         "inputs": inputs,
+        "series_fingerprint": series_fingerprint(dates, ra, rb),
         "control": table,
         "verdict": table["verdict"],
         "verdict_detail": table["verdict_detail"],
@@ -313,12 +352,19 @@ def cmd_check() -> int:
         print("check STALE: " + "; ".join(stale))
         return 3
 
-    # 2. the observed row must re-derive from the same series
+    # 2. the observed row must re-derive from the same series.  A series that
+    #    moved under the same cutoffs is STALE (re-run the writer), never a
+    #    contradiction: the numbers on disk describe the series as it was read.
     try:
         dates, ra, rb, _ = _series()
     except Exception as exc:  # pragma: no cover
         print("CHECK FAILED: cannot re-derive series: %s" % exc)
         return 1
+    moved, why = series_moved(face.get("series_fingerprint"),
+                              series_fingerprint(dates, ra, rb))
+    if moved:
+        print("check STALE: %s (re-run the face)" % why)
+        return 3
     check_tbl = placebo_table(dates, ra, rb)
     o_disk = (face.get("control") or {}).get("observed") or {}
     o_now = check_tbl["observed"]
@@ -427,7 +473,29 @@ def selftest() -> int:
     leg("self-pairing shows no alignment gain", tz["verdict"] != "MIX_GAIN_NEEDS_ALIGNMENT",
         tz["verdict"])
 
-    total = 19
+    # 10. the series fingerprint: same numbers -> same ruler, a restated bar or
+    #     an appended one -> a movement.  This is the axis the cutoff snapshot
+    #     could not see (r2611), so it gets its own legs.
+    dts = ["2026-01-%02d" % (i + 1) for i in range(30)]
+    fa = list(rng.normal(0.001, 0.01, 30))
+    fb = list(rng.normal(0.0005, 0.008, 30))
+    fp0 = series_fingerprint(dts, fa, fb)
+    leg("fingerprint is stable for the same series",
+        series_fingerprint(dts, list(fa), list(fb))["sha256"] == fp0["sha256"])
+    restated = list(fa)
+    restated[7] = restated[7] + 1e-6
+    fp1 = series_fingerprint(dts, restated, fb)
+    leg("fingerprint moves when one bar is restated",
+        fp1["sha256"] != fp0["sha256"] and fp1["n"] == fp0["n"])
+    fp2 = series_fingerprint(dts + ["2026-01-31"], fa + [0.0], fb + [0.0])
+    leg("fingerprint moves when a bar is appended", fp2["sha256"] != fp0["sha256"])
+    leg("series_moved: identical -> False", series_moved(fp0, dict(fp0))[0] is False)
+    leg("series_moved: restated -> True and names the movement",
+        series_moved(fp0, fp1)[0] is True and "moved" in series_moved(fp0, fp1)[1])
+    leg("series_moved: absent fingerprint -> not called a movement",
+        series_moved(None, fp0)[0] is False and series_moved(fp0, None)[0] is False)
+
+    total = 25
     print("selftest: %d/%d PASS" % (total - fails, total))
     return 0 if fails == 0 else 1
 
