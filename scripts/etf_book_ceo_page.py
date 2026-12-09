@@ -15764,8 +15764,13 @@ def selftest():
         and ahead_day_weight_face(__file__) is None)
     _md_adw = render_md(dict(page, ahead_day_weight=_adw_moved),
                         sb=section_bars_face(page))
+    # r2656: the live page can itself carry an ahead section (2026-12-09: three did), and
+    # this leg read that as "the scale printed without a face". The comparison side is a
+    # page with the face stripped, so the leg tests the branch rather than today's data.
+    _page_wo_adw = dict((k, v) for k, v in page.items() if k != "ahead_day_weight")
     chk("L199f page: the scale sits on the rendered page when (and only when) a section is ahead",
-        "量级参照" in _md_adw and "量级参照" not in render_md(page, sb=section_bars_face(page)))
+        "量级参照" in _md_adw
+        and "量级参照" not in render_md(_page_wo_adw, sb=section_bars_face(page)))
     _md_sb = render_md(page, sb=section_bars_face(page))
     chk("L200 page: the dated-sections sentence is on the rendered page, and only with a face",
         "个带日期的节" in _md_sb and "个带日期的节" not in render_md(page))

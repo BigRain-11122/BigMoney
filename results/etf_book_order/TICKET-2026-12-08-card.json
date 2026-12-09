@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-12-08",
  "capital_cny": 1000000.0,
- "generated": "2026-12-09T07:44:46+08:00",
+ "generated": "2026-12-09T13:06:18+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.9094,
  "config": {
@@ -477,10 +477,10 @@
   "admission": {
    "readable": true,
    "path": "results/etf_book_year_gate/YEAR-GATE.json",
-   "asof": "2026-12-08T16:54:47+0800",
+   "asof": "2026-12-09T12:24:08+0800",
    "data_last": "2026-12-08",
-   "prior_asof": "2026-12-08T16:45:24+0800",
-   "prior_data_last": "2026-12-07",
+   "prior_asof": "2026-12-08T16:54:47+0800",
+   "prior_data_last": "2026-12-08",
    "line": 0.7,
    "book": "nobond_vt08_adopted",
    "found": true,
@@ -523,9 +523,9 @@
    },
    "last_bar": "2026-12-08",
    "prior_identity": {
-    "asof": "2026-12-08T16:45:24+0800",
-    "data_last": "2026-12-07",
-    "digest": "06adcd74269c40c7"
+    "asof": "2026-12-08T16:54:47+0800",
+    "data_last": "2026-12-08",
+    "digest": "882b24abd9378114"
    },
    "decision_verdict": "ADMIT",
    "decision_book": "nobond_vt08_adopted",
@@ -581,30 +581,31 @@
     "gap_pp": 3.17,
     "sentence": "the book's own concentration line reads 71.19% on the decision bar and 74.36% once the picks can only be owned from the next open (line 70.00%); the verdict does not move with the caliber"
    },
-   "verdict": "CONDITIONAL",
+   "verdict": "CAPACITY_LIMITED",
    "failed": [
-    "Y4_top2_share"
+    "Y4_top2_share",
+    "C1_capacity"
    ],
    "checks": {
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
     "Y3_worst_year": true,
     "Y4_top2_share": false,
-    "C1_capacity": true
+    "C1_capacity": false
    },
    "top2_share": 0.7119,
    "top2_share_full_only": 0.7169,
    "margin_to_line": -0.0119,
    "prior": {
     "verdict": "CONDITIONAL",
-    "top2_share": 0.7145
+    "top2_share": 0.7119
    },
-   "verdict_changed": false,
+   "verdict_changed": true,
    "positive_years": 7,
    "years": 7,
    "median": 7.2967,
    "worst": 0.5737,
-   "capacity_cny": 32543371.0,
+   "capacity_cny": 16244555.0,
    "trails_ledger": false
   }
  },
@@ -801,8 +802,8 @@
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "3 of 4 published REJECTs stand on their own cells (buffer_k05_cost20, cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 4,
+   "detail": "all 3 REJECTs keep their median beyond the family-wise threshold under exact sign flipping, so their cells agree on a direction that noise does not",
+   "n_reject": 3,
    "n_reject_standing": 3,
    "standing": [
     "buffer_k05_cost20",
@@ -810,14 +811,15 @@
     "cost40"
    ],
    "overturned": [
-    "buffer_k10",
+    "buffer_k20",
+    "buffer_k40",
     "cost0",
     "cost05"
    ],
-   "overstated": [
-    "buffer_k10"
-   ],
+   "overstated": [],
    "understated": [
+    "buffer_k20",
+    "buffer_k40",
     "cost0",
     "cost05"
    ],
@@ -845,22 +847,22 @@
     },
     {
      "arm": "buffer_k10",
-     "frozen_label": "REJECT",
-     "verdict": "NOT-SEPARABLE",
-     "sign_cells": 12,
-     "cells_positive": 5
-    },
-    {
-     "arm": "buffer_k20",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
      "cells_positive": 9
     },
     {
+     "arm": "buffer_k20",
+     "frozen_label": "NOT-SEPARABLE",
+     "verdict": "SPLIT",
+     "sign_cells": 11,
+     "cells_positive": 9
+    },
+    {
      "arm": "buffer_k40",
      "frozen_label": "NOT-SEPARABLE",
-     "verdict": "NOT-SEPARABLE",
+     "verdict": "SPLIT",
      "sign_cells": 12,
      "cells_positive": 10
     },
@@ -893,7 +895,7 @@
      "cells_positive": 0
     }
    ],
-   "verdict": "SOME_REJECTS_STAND",
+   "verdict": "EVERY_PUBLISHED_REJECT_STANDS",
    "evidence_cutoff": "2026-12-08",
    "bar_now": "2026-12-08"
   },
@@ -927,13 +929,13 @@
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.387pp at k=0.30 (slope +1.398, intercept -0.032); the harvested arm's own 12 cells say +0.657pp (median); gap +0.270pp against tolerance 0.178pp = 3.0x the fit's largest in-sample residual (0.059pp, floored at 0.05); cell spread of the same arm: -0.730 .. +1.440pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
+   "detail": "the fit says +0.350pp at k=0.30 (slope +1.280, intercept -0.033); the harvested arm's own 12 cells say +0.657pp (median); gap +0.307pp against tolerance 0.248pp = 3.0x the fit's largest in-sample residual (0.083pp, floored at 0.05); cell spread of the same arm: -0.730 .. +1.440pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
    "verdict": "REFUTED",
    "buffer_k": 0.3,
-   "predicted_pp": 0.387,
+   "predicted_pp": 0.35,
    "observed_pp": 0.657,
-   "gap_pp": 0.27,
-   "tolerance_pp": 0.178,
+   "gap_pp": 0.307,
+   "tolerance_pp": 0.248,
    "evidence_cutoff": "2026-10-29"
   }
  }

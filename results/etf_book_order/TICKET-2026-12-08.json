@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-08",
  "beta_target": 0.2,
- "generated": "2026-12-09T07:44:44+08:00",
+ "generated": "2026-12-09T13:05:51+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -512,10 +512,10 @@
    "spread_vs_tail_cny": -2226.0,
    "spread_vs_window_cny": -6391.0,
    "book_rate": {
-    "pct": 1.7661,
-    "annual_cny": 10045.0,
+    "pct": 1.7657,
+    "annual_cny": 10043.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-08T18:10:42",
+    "asof": "2026-12-09T10:37:30",
     "book_cagr_without_pct": 11.37,
     "book_cagr_with_pct": 11.95,
     "basis": "as_coded",
@@ -528,8 +528,8 @@
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
     "declared_gap_pp": -2.18,
-    "gap_vs_spot_bp": -81.61,
-    "gap_vs_spot_cny": -4642.0,
+    "gap_vs_spot_bp": -81.57,
+    "gap_vs_spot_cny": -4639.0,
     "per_year_net_pct": {
      "2020": 2.335,
      "2021": 2.143,
@@ -578,7 +578,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-09 07:44:44",
+   "at": "2026-12-09 13:05:51",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -1062,9 +1062,9 @@
    "last": null,
    "rows_detail": [],
    "panel_missing_symbols": [],
-   "repo_quotes": 3783,
-   "rate_latest_bar": "2026-12-07",
-   "rate_latest": 1.015,
+   "repo_quotes": 3784,
+   "rate_latest_bar": "2026-12-08",
+   "rate_latest": 0.95,
    "valued_upto_bar": "2026-12-08"
   },
   "accrual_rows": [],
@@ -1083,13 +1083,13 @@
    "legs_first_bar": 440926.8,
    "legs_last_bar": 431230.7,
    "legs_ret": -0.02199027,
-   "cash_interest_cny": 530.51,
+   "cash_interest_cny": 545.33,
    "identity_delta_cny": 0.0,
    "identity_status": "PRICED_BAR",
    "identity_holds": true,
    "base_bar_missing_closes": [],
    "base_bar_last_priced_day": "2026-12-08",
-   "rf_missing_bars": 1,
+   "rf_missing_bars": 0,
    "stale_bars": 0
   },
   "engine_book": {
@@ -1548,7 +1548,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-09T07:44:45",
+  "generated": "2026-12-09T13:05:51",
   "evidence_cutoff": "2026-12-08",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1695,7 +1695,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-09T07:44:45",
+  "generated": "2026-12-09T13:05:51",
   "evidence_cutoff": "2026-12-08",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -1860,14 +1860,14 @@
       "road": "C_drop_to_cash",
       "label": "C 落现金腿",
       "saving_cny_once": 8135.72,
-      "giveup_cny_per_window": 183.49,
+      "giveup_cny_per_window": 187.93,
       "giveup_pp_per_year": null,
-      "breakeven_tenure_windows": 44.339,
-      "breakeven_tenure_years": 3.519,
-      "breakeven_convergence_p": 0.022553,
+      "breakeven_tenure_windows": 43.291,
+      "breakeven_tenure_years": 3.4358,
+      "breakeven_convergence_p": 0.0231,
       "floor_convergence_p": 0.5,
       "twin": null,
-      "note": "the swap pays for itself if the premium gap closes by more than 2.3% before exit; it takes 44.3 windows of give-up to eat the whole saving"
+      "note": "the swap pays for itself if the premium gap closes by more than 2.3% before exit; it takes 43.3 windows of give-up to eat the whole saving"
      }
     ]
    }
@@ -2192,8 +2192,8 @@
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "3 of 4 published REJECTs stand on their own cells (buffer_k05_cost20, cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 4,
+   "detail": "all 3 REJECTs keep their median beyond the family-wise threshold under exact sign flipping, so their cells agree on a direction that noise does not",
+   "n_reject": 3,
    "n_reject_standing": 3,
    "standing": [
     "buffer_k05_cost20",
@@ -2201,14 +2201,15 @@
     "cost40"
    ],
    "overturned": [
-    "buffer_k10",
+    "buffer_k20",
+    "buffer_k40",
     "cost0",
     "cost05"
    ],
-   "overstated": [
-    "buffer_k10"
-   ],
+   "overstated": [],
    "understated": [
+    "buffer_k20",
+    "buffer_k40",
     "cost0",
     "cost05"
    ],
@@ -2236,22 +2237,22 @@
     },
     {
      "arm": "buffer_k10",
-     "frozen_label": "REJECT",
-     "verdict": "NOT-SEPARABLE",
-     "sign_cells": 12,
-     "cells_positive": 5
-    },
-    {
-     "arm": "buffer_k20",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
      "cells_positive": 9
     },
     {
+     "arm": "buffer_k20",
+     "frozen_label": "NOT-SEPARABLE",
+     "verdict": "SPLIT",
+     "sign_cells": 11,
+     "cells_positive": 9
+    },
+    {
      "arm": "buffer_k40",
      "frozen_label": "NOT-SEPARABLE",
-     "verdict": "NOT-SEPARABLE",
+     "verdict": "SPLIT",
      "sign_cells": 12,
      "cells_positive": 10
     },
@@ -2284,7 +2285,7 @@
      "cells_positive": 0
     }
    ],
-   "verdict": "SOME_REJECTS_STAND",
+   "verdict": "EVERY_PUBLISHED_REJECT_STANDS",
    "evidence_cutoff": "2026-12-08",
    "bar_now": "2026-12-08"
   },
@@ -2318,13 +2319,13 @@
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.387pp at k=0.30 (slope +1.398, intercept -0.032); the harvested arm's own 12 cells say +0.657pp (median); gap +0.270pp against tolerance 0.178pp = 3.0x the fit's largest in-sample residual (0.059pp, floored at 0.05); cell spread of the same arm: -0.730 .. +1.440pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
+   "detail": "the fit says +0.350pp at k=0.30 (slope +1.280, intercept -0.033); the harvested arm's own 12 cells say +0.657pp (median); gap +0.307pp against tolerance 0.248pp = 3.0x the fit's largest in-sample residual (0.083pp, floored at 0.05); cell spread of the same arm: -0.730 .. +1.440pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
    "verdict": "REFUTED",
    "buffer_k": 0.3,
-   "predicted_pp": 0.387,
+   "predicted_pp": 0.35,
    "observed_pp": 0.657,
-   "gap_pp": 0.27,
-   "tolerance_pp": 0.178,
+   "gap_pp": 0.307,
+   "tolerance_pp": 0.248,
    "evidence_cutoff": "2026-10-29"
   }
  },
@@ -2545,21 +2546,21 @@
  },
  "carry_split": {
   "artifact": "results/etf_book_return_regime.json",
-  "artifact_sha16": "bdee9621d72bce40",
+  "artifact_sha16": "dd71942c68377ad3",
   "evidence_cutoff": "2026-12-08",
   "beta": 0.2,
   "beta_requested": 0.2,
   "observed_pct": 12.07,
-  "flat_today_pct": 11.68,
+  "flat_today_pct": 11.63,
   "zero_pct": 11.04,
   "carry_pp": 1.03,
-  "flat_rate_cost_pp": 0.39,
+  "flat_rate_cost_pp": 0.44,
   "carry_share_pct": 8.5,
-  "pp_per_100bp": 0.409,
+  "pp_per_100bp": 0.432,
   "cash_share": 0.5654,
-  "rate_today_pct": 1.015,
-  "rate_today_date": "2026-12-07",
-  "rate_observed_pct": 1.9697,
+  "rate_today_pct": 0.95,
+  "rate_today_date": "2026-12-08",
+  "rate_observed_pct": 1.9691,
   "identity_matched": true
  },
  "restatements": {
