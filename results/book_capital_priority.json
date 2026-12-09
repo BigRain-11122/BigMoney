@@ -1,0 +1,307 @@
+{
+ "face": "book_capital_priority",
+ "generated": "2026-12-09T15:53:33+0800",
+ "evidence_cutoff": "2026-12-09T12:24:08+0800",
+ "question": "in what order may these books take money today, and what single line binds each one",
+ "rule": {
+  "states": [
+   "CAPITAL_OK",
+   "CAPITAL_LIMITED",
+   "UNMEASURED",
+   "NO_CAPITAL_SELECTION_NEGATIVE",
+   "NO_CAPITAL_SCIENCE_GATE_FAILED"
+  ],
+  "ordering": "capital-taking books first, then unmeasured, then rejected; never a pass for UNMEASURED",
+  "lines": {
+   "capacity_floor_cny": 20000000.0,
+   "top2_share_max": 0.7,
+   "year_gate_majority": 0.5
+  },
+  "no_rejudging": "every reading is taken literally from its producer face; this face moves no line"
+ },
+ "capital_budget_today_cny": 1531131.0,
+ "books_taking_capital": [
+  "etf_nobond_vt08_adopted"
+ ],
+ "rows": [
+  {
+   "book": "etf_nobond_vt08_adopted",
+   "state": "CAPITAL_LIMITED",
+   "may_take_capital_cny": 1531131.0,
+   "capital_basis": "the desk's own 1% participation ceiling (CNY 1,531,131); the gate's 5%-ADV reading is CNY 16,244,555 and is a gate, not an order size",
+   "literal_token": "CAPACITY_LIMITED",
+   "source_face": "results\\etf_book_year_gate\\YEAR-GATE.json",
+   "source_cutoff": "2026-12-09T12:24:08+0800",
+   "binding_lines": [
+    {
+     "metric": "Y4_top2_share_max",
+     "unit": "fraction",
+     "have": 0.7119,
+     "need": 0.7,
+     "gap": -0.0119,
+     "gap_pct_points": -1.19,
+     "gap_share_of_line_pct": null,
+     "passed": false,
+     "note": "2024+2025 carry the book; the line is a concentration ceiling"
+    },
+    {
+     "metric": "C1_capacity_floor_cny",
+     "unit": "money",
+     "have": 16244555.0,
+     "need": 20000000.0,
+     "gap": 3755445.0,
+     "gap_pct_points": null,
+     "gap_share_of_line_pct": 18.7772,
+     "passed": false,
+     "note": "gate ruler: 5% of one-day ADV on the weakest of the five slots, not the sum"
+    },
+    {
+     "metric": "year_gate_admit_share_all",
+     "unit": "fraction",
+     "have": 0.2222,
+     "need": 0.5,
+     "gap": 0.2778,
+     "gap_pct_points": 27.78,
+     "gap_share_of_line_pct": null,
+     "passed": false,
+     "note": "share of cut cells that ADMIT; the 50% majority line is fixed"
+    }
+   ],
+   "capacity_rulers": {
+    "order_ruler": {
+     "participation": 0.01,
+     "cny": 1531131.0,
+     "source": "results\\etf_book_capacity_rule.json",
+     "binds": "an order"
+    },
+    "gate_ruler": {
+     "participation": 0.05,
+     "cny": 16244555.0,
+     "source": "results\\etf_book_year_gate\\YEAR-GATE.json",
+     "binds": "the C1 pass/fail only"
+    },
+    "ratio": 10.61,
+    "verdict": "ORDER_RULER_IS_TIGHTER"
+   },
+   "extra": {
+    "single_cell_verdict": "ADMIT",
+    "oos_sharpe": 1.7277,
+    "cagr_after_cost_pct": 11.37,
+    "positive_years": 7,
+    "years": 7,
+    "worst_year_pct": 0.5737,
+    "policy": {
+     "S1_SINGLE_LONGEST": "CONDITIONAL",
+     "S2_GRID_H4_MAJORITY": "REFUSE",
+     "S3_GRID_ALL_MAJORITY": "REFUSE"
+    },
+    "policy_state": "SINGLE_ONLY_NOT_REFUSED",
+    "admit_by_horizon": {
+     "4": {
+      "cells": 42,
+      "admit": 8
+     },
+     "5": {
+      "cells": 30,
+      "admit": 10
+     },
+     "6": {
+      "cells": 18,
+      "admit": 2
+     }
+    }
+   }
+  },
+  {
+   "book": "rev_osc_std",
+   "state": "UNMEASURED",
+   "may_take_capital_cny": null,
+   "capital_basis": "paper marks stop at 2026-10-29; no live verdict face",
+   "literal_token": "NO_LIVE_VERDICT",
+   "source_face": "results\\system_v1_paper\\REV-OSC-STD_paper.json",
+   "source_cutoff": "2026-10-29",
+   "binding_lines": [],
+   "extra": {
+    "marks": 19,
+    "last_mark": "2026-10-29",
+    "note": "no measurement is not zero -- this book has to be re-measured before it can be ranked"
+   }
+  },
+  {
+   "book": "cb_dual_low_top20",
+   "state": "NO_CAPITAL_SELECTION_NEGATIVE",
+   "may_take_capital_cny": 0.0,
+   "capital_basis": "selection loses to its own equal-weight pool",
+   "literal_token": "WEAKER_BUT_NOT_THE_SAME_THING",
+   "source_face": "results\\cb_vs_etf_same_window.json",
+   "source_cutoff": "2026-12-08",
+   "binding_lines": [
+    {
+     "metric": "cagr_gap_vs_own_ew_pp",
+     "unit": "percent",
+     "have": 5.8802,
+     "need": 7.8912,
+     "gap": 2.011,
+     "gap_pct_points": 2.011,
+     "gap_share_of_line_pct": null,
+     "passed": false,
+     "note": "a book must first beat its own pool before it can ask for a tier"
+    },
+    {
+     "metric": "cagr_gap_vs_etf_pp",
+     "unit": "percent",
+     "have": -4.4178,
+     "need": 0.0,
+     "gap": 4.4178,
+     "gap_pct_points": 4.4178,
+     "gap_share_of_line_pct": null,
+     "passed": false,
+     "note": "head-to-head against the ETF production candidate, same window"
+    }
+   ],
+   "extra": {
+    "pool_cagr_pct": 5.8802,
+    "own_ew_cagr_pct": 7.8912,
+    "pool_sharpe": 0.5313,
+    "own_ew_sharpe": 0.6817,
+    "corr_daily": 0.0768,
+    "placebo_p": 0.997613,
+    "selection_block": {
+     "cb_selection_vs_own_ew_pp": -2.011,
+     "etf_selection_vs_own_ew_pp": 6.7887
+    }
+   }
+  },
+  {
+   "book": "grid_sleeve_p1",
+   "state": "NO_CAPITAL_SCIENCE_GATE_FAILED",
+   "may_take_capital_cny": 0.0,
+   "capital_basis": "G1' science gate: 0/5 cells pass",
+   "literal_token": "SURVIVORS_0_OF_5",
+   "source_face": "results\\grid_sleeve_p1.json",
+   "source_cutoff": "2026-09-24",
+   "binding_lines": [
+    {
+     "metric": "best_cell_sharpe_vs_g1_line",
+     "unit": "ratio",
+     "have": 0.522328,
+     "need": 1.1634,
+     "gap": 0.641072,
+     "gap_pct_points": null,
+     "gap_share_of_line_pct": null,
+     "passed": false,
+     "note": "best of five instruments: 511010"
+    }
+   ],
+   "extra": {
+    "cells": 5,
+    "g1_pass": 0,
+    "best_cell": "511010",
+    "per_cell": [
+     {
+      "code": "510300",
+      "sharpe_full": 0.003,
+      "g1_pass": false
+     },
+     {
+      "code": "159915",
+      "sharpe_full": 0.0533,
+      "g1_pass": false
+     },
+     {
+      "code": "512880",
+      "sharpe_full": -0.2162,
+      "g1_pass": false
+     },
+     {
+      "code": "518880",
+      "sharpe_full": 0.4235,
+      "g1_pass": false
+     },
+     {
+      "code": "511010",
+      "sharpe_full": 0.5223,
+      "g1_pass": false
+     }
+    ]
+   }
+  },
+  {
+   "book": "wild_route_s1",
+   "state": "NO_CAPITAL_SCIENCE_GATE_FAILED",
+   "may_take_capital_cny": 0.0,
+   "capital_basis": "G1' science gate: 0/25 cells pass",
+   "literal_token": "G1_PASS_0_OF_25",
+   "source_face": "results\\wild_route\\wild_route_s1.json",
+   "source_cutoff": "2026-09-22",
+   "binding_lines": [
+    {
+     "metric": "best_cell_sharpe_vs_g1_line",
+     "unit": "ratio",
+     "have": 0.2693,
+     "need": 0.5606,
+     "gap": 0.2913,
+     "gap_pct_points": null,
+     "gap_share_of_line_pct": null,
+     "passed": false,
+     "note": "best of 25 cells: P09c_space_open|full|W_full|x1"
+    }
+   ],
+   "extra": {
+    "cells": 25,
+    "g1_pass": 0,
+    "n_eff": 1619,
+    "n_cells_declared": 1569,
+    "pbo": "register_eligible"
+   }
+  }
+ ],
+ "counts": {
+  "CAPITAL_OK": 0,
+  "CAPITAL_LIMITED": 1,
+  "UNMEASURED": 1,
+  "NO_CAPITAL_SELECTION_NEGATIVE": 1,
+  "NO_CAPITAL_SCIENCE_GATE_FAILED": 2
+ },
+ "headline": {
+  "token": "ONE_BOOK_MAY_TAKE_CAPITAL",
+  "nominee": "etf_nobond_vt08_adopted",
+  "capital_budget_today_cny": 1531131.0,
+  "rejected": [
+   "cb_dual_low_top20",
+   "grid_sleeve_p1",
+   "wild_route_s1"
+  ],
+  "unmeasured": [
+   "rev_osc_std"
+  ],
+  "one_line_zh": "今天只有 etf_nobond_vt08_adopted 能拿资本，上限 1,531,131 元；被判负 3 本（cb_dual_low_top20、grid_sleeve_p1、wild_route_s1）；未测 1 本（rev_osc_std）"
+ },
+ "source_fingerprints": {
+  "year_gate": "caf3e88bb203dce2",
+  "length_policy": "7c7173e4a96c91d9",
+  "decision_line": "9973fcc8d42bf9d2",
+  "capacity_rule": "ccc8d7023f1ff6c3",
+  "cb_duel": "13325c744d9acef2",
+  "grid": "4c2f98a8a50cd408",
+  "wild": "a8cf49bd44b016de",
+  "revosc": "645d2f754cdf128b"
+ },
+ "sources": {
+  "year_gate": "results\\etf_book_year_gate\\YEAR-GATE.json",
+  "length_policy": "results\\etf_book_year_gate_length_policy.json",
+  "decision_line": "results\\etf_book_decision_line.json",
+  "capacity_rule": "results\\etf_book_capacity_rule.json",
+  "cb_duel": "results\\cb_vs_etf_same_window.json",
+  "grid": "results\\grid_sleeve_p1.json",
+  "wild": "results\\wild_route\\wild_route_s1.json",
+  "revosc": "results\\system_v1_paper\\REV-OSC-STD_paper.json"
+ },
+ "limits": [
+  "this face answers ordering, not size-at-risk: a CAPITAL_LIMITED book still needs its own order sheet",
+  "two capacity rulers exist for the same book (1% of ADV for an order, 5% for the C1 gate) and they differ by 10.6x; the order ruler is the one in the money column, both are printed",
+  "the order ruler moves with the panel, so every number here is re-read at build time and never carried over",
+  "GRID and WILD are judged by their own frozen batches; a new batch would have to be registered before they move",
+  "REV-OSC has no live verdict face and is printed as UNMEASURED, never as zero"
+ ]
+}
