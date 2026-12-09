@@ -1,50 +1,50 @@
 {
- "verdict": "NO_CUT_OWED",
+ "verdict": "SIZE_AT_THE_PERMISSION_THE_GATE_DOES_NOT_MOVE",
  "missing": [],
  "conflicts": [],
  "row": {
   "decision_date": "2026-12-09",
-  "evidence_cutoff": "2026-12-08",
+  "evidence_cutoff": "2026-12-09",
   "order_k": 0.431646,
-  "permission_k": 0.431646,
-  "cut_k": 0.0,
+  "permission_k": 0.402137,
+  "cut_k": 0.029509,
   "size_cny": {
-   "ordered": 431231.0,
-   "permitted": 431231.0,
-   "refused": 0.0,
+   "ordered": 431180.0,
+   "permitted": 401671.0,
+   "refused": 29509.0,
    "nav": 1000000.0
   },
   "trim": {
-   "lots": null,
-   "cny": null,
-   "k_after": null,
-   "legs": 0,
-   "basis": null
+   "lots": 233,
+   "cny": 30011.1,
+   "k_after": 0.401635,
+   "legs": 5,
+   "basis": "the 11-06 pick set; the 11-11 decision bar re-derives the names, so these rows are illustrative while the sleeve total is exact"
   },
   "price_of_obeying": {
-   "tx_cny_one_side": 0.0,
-   "carry_cny_per_year": 0.0,
-   "giveup_cny_per_year_ex_post": 0.0
+   "tx_cny_one_side": 24.01,
+   "carry_cny_per_year": 280.34,
+   "giveup_cny_per_year_ex_post": 3245.99
   },
   "gate": {
    "held_book": "nobond_vt08_adopted",
    "held_verdict": "CAPACITY_LIMITED",
-   "held_top2_share": 0.7119,
+   "held_top2_share": 0.7064,
    "held_top2_share_full_years_only": 0.7169,
    "held_note": "this is the overlay book the desk actually holds; the ticket arm below is a different object",
    "ticket_arm_verdict": "ADMIT",
-   "ticket_arm_top2_share": 0.6652,
+   "ticket_arm_top2_share": 0.6698,
    "ticket_arm_top2_share_full_years_only": 0.7759,
    "capped_arm_verdict": "ADMIT",
-   "capped_arm_top2_share": 0.6504,
+   "capped_arm_top2_share": 0.6442,
    "implementable_arm_verdict": "ADMIT",
-   "cap_binding_share": 0.3299,
+   "cap_binding_share": 0.3303,
    "gate_flips": false,
-   "top2_share_delta_pp": -1.48,
-   "cagr_delta_pp": -0.32
+   "top2_share_delta_pp": -2.56,
+   "cagr_delta_pp": -0.56
   },
-  "verdict": "NO_CUT_OWED",
-  "sentence": "on 2026-12-09 the ticket orders k=0.431646 under a permission of 0.431646: no cut is owed, so the only question left is whether the next decision bar re-sizes over the floor (it does unless the same trim is applied there); filling this sheet one open late costs about 1,113 CNY of NAV on 1,000,000 (median over 420 sheets; waiting helped on 41% of them, t=-4.56), and this sheet owes no trim at all, so being a day late is the only price on it; today-or-wait: NOTHING_OWED_TODAY (cheapest at k=0, +0 CNY vs today)",
+  "verdict": "SIZE_AT_THE_PERMISSION_THE_GATE_DOES_NOT_MOVE",
+  "sentence": "on 2026-12-09 sell 233 lots (CNY 30011) from the 5-leg sleeve so it lands at k=0.401635 under a permission of 0.402137; the calendar gate reads ADMIT -> ADMIT, so obeying is free on the gate face and costs CNY 24.01 one side plus CNY 280.34/yr of carry, against CNY 3245.99/yr of foregone return; filling this sheet one open late costs about 1,113 CNY of NAV on 1,000,000 (median over 420 sheets; waiting helped on 41% of them, t=-4.56), -46x the trim's own 24.01 CNY one-side toll; today-or-wait: NOTHING_OWED_TODAY (cheapest at k=0, +0 CNY vs today)",
   "late_sheet": {
    "status": "OK",
    "face": "results/etf_book_late_sheet_price.json",
@@ -52,11 +52,11 @@
    "verdict": "MEAN_IS_PRICED_EACH_SHEET_IS_NOT",
    "capital_cny": 1000000.0,
    "events": 420,
-   "median_cny_one_sheet": -1113.0047813069798,
-   "mean_bps_one_sheet": -11.942497567073787,
-   "t": -4.555624751641297,
+   "median_cny_one_sheet": -1113.0047813069802,
+   "mean_bps_one_sheet": -11.942497567073797,
+   "t": -4.5556247516413,
    "share_late_helps": 0.40714285714285714,
-   "aggregate_pp_per_year": -1.9000000000000004,
+   "aggregate_pp_per_year": -1.8900000000000001,
    "note": "this is one sheet's price on the face's stated capital, not the aggregate arm; on this book the per-sheet prices add up to that arm exactly"
   },
   "do_or_wait": {
@@ -126,6 +126,6 @@
   }
  },
  "face": "etf_book_decision_line",
- "asof": "2026-12-09T13:53:54+0800",
+ "asof": "2026-12-09T19:58:06+0800",
  "elapsed_sec": 0.0
 }

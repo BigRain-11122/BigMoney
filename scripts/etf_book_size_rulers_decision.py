@@ -149,7 +149,23 @@ def decision_date(sheet=None, clock=None):
         return out
     nd = clock.next_decision(as_of)
     if not nd.get("bar"):
+        # r2666: the official calendar runs out after the sheet's own session, and the clock
+        # then honestly answers "no further grid bar".  Typing the fallback in here signs the
+        # table for a session already spent -- measured on 2026-12-09: sheet as_of_bar=12-09,
+        # clock exhausted, signature 2026-11-11 (nineteen sessions back), so the permission
+        # block demanded a cut dated a month ago and the decision line read two receipts that
+        # could never agree.  The session in force is the one the sheet itself decided at.
         out["why"] = nd.get("why") or "clock returned no decision bar"
+        last = sheet.get("last_decision_bar")
+        if last:
+            out["date"] = last
+            out["source"] = "sheet_last_decision_bar"
+            out["why"] = (out["why"] + "; the clock cannot name a future grid bar, so this "
+                          "table signs for the session the sheet itself decided at (%s)" % last)
+            return out
+        out["stale"] = True
+        out["why"] = (out["why"] + "; the sheet carries no last_decision_bar either, so this "
+                      "is the typed-in fallback and it is older than the sheet")
         return out
     out["date"] = nd["bar"]
     out["source"] = "next_decision_clock"
@@ -728,6 +744,20 @@ def selftest():
     leg(blind["date"] == DECISION_DATE_FALLBACK and blind["source"] == "fallback_inline"
         and "no grid bar" in (blind["why"] or ""),
         "L12 a clock that cannot answer must fall back WITH the reason, not silently: %r" % (blind,))
+
+    # L12b (r2666) an exhausted calendar is not a licence to sign for an older session: the
+    # sheet's own last_decision_bar is the session in force, and the permission block built
+    # from this date must not demand a cut dated before the sheet it serves.
+    exhausted = decision_date(sheet={"as_of_bar": cal[20], "last_decision_bar": cal[20]},
+                              clock=_Clock(cal, None, "no grid bar"))
+    leg(exhausted["date"] == cal[20] and exhausted["source"] == "sheet_last_decision_bar"
+        and "no grid bar" in (exhausted["why"] or ""),
+        "L12b an exhausted clock must sign for the sheet's own session, got %r" % (exhausted,))
+    leg(exhausted["date"] >= cal[20] and exhausted["date"] > DECISION_DATE_FALLBACK,
+        "L12b the signature must never land before the sheet it serves, got %r" % (exhausted["date"],))
+    blind_stale = decision_date(sheet={"as_of_bar": cal[20]}, clock=_Clock(cal, None, "no grid bar"))
+    leg(blind_stale.get("stale") is True,
+        "L12b a typed-in fallback must be flagged as older-than-the-sheet, got %r" % (blind_stale,))
 
     nosheet = decision_date(sheet={}, clock=clk)
     leg(nosheet["source"] == "fallback_inline" and "as_of_bar" in (nosheet["why"] or ""),

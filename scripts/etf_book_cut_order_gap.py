@@ -180,7 +180,14 @@ def trim_legs(legs, permitted, nav, und):
     out = []
     sold = 0.0
     kept = 0.0
-    target_w = (permitted / float(n_hold)) if n_hold else None
+    # r2666: `k_after` below is (legs + the undeployed cash the receipt counts as deployed),
+    # so targeting `permitted` on the legs alone lands the book `und/100` ABOVE the permission
+    # it is obeying -- measured live on 2026-12-09: permitted 0.402137, legs floored to
+    # 0.401810, k_after 0.402277 > permission by 0.00014 (CNY 140), which made the decision
+    # line print TRIM_DOES_NOT_REACH_PERMISSION for a trim that obeyed every rule it knew.
+    # Target the legs at what is left after that cash: one arithmetic, both numbers.
+    room = permitted - und / 100.0
+    target_w = (max(room, 0.0) / float(n_hold)) if n_hold else None
     for row in legs:
         px = float(row.get("price") or 0.0)
         cur_lots = int(row.get("lots") or 0)
@@ -557,6 +564,18 @@ def selftest():
     leg(d["trim"]["k_after_integer_lots"] <= d["permitted_k"] + IDENT_TOL,
         "L5 k_after=%r > permitted=%r" % (d["trim"]["k_after_integer_lots"], d["permitted_k"]))
     leg(d["trim"]["trim_within_permission"] is True, "L5 flag=%r" % d["trim"]["trim_within_permission"])
+
+    # L5b (r2666) the undeployed cash is part of k_after, so it must be part of the target.
+    # One leg priced so the floor lands exactly on the permission, plus 0.5pp of cash: a
+    # target that ignores the cash lands 0.005 over; the live case hid this behind the
+    # rounding slack of five legs until the permission moved.
+    legs = [{"symbol": "X", "price": 100.0, "lots": 55}]
+    d = plan_cut(_perm(k=0.5), _tk(0.555, legs=legs, und=0.5), rate, rdate, readers=[])
+    leg(d["trim"]["k_after_integer_lots"] <= 0.5 + IDENT_TOL,
+        "L5b cash-in-target k_after=%r > permitted 0.5" % (d["trim"]["k_after_integer_lots"],))
+    leg(d["trim"]["legs"][0]["lots_target"] == 49,
+        "L5b the floor must leave room for the cash, target=%r"
+        % (d["trim"]["legs"][0]["lots_target"],))
 
     # L6 the lot boundary: exact division takes every lot it can, one fen more per lot
     # takes one fewer -- a floor that rounds up would pass the first and fail the second
