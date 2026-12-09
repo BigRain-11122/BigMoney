@@ -322,7 +322,15 @@ def _regime_face():
 def build_call():
     regime = _regime_face()
     heat = _heat_face()
-    asof = heat.get("asof") if heat.get("asof") else regime.get("asof")
+    # The clock's bar is the newest bar either face can price. A heat face that lags must not
+    # drag the whole clock back a day: it is carried with its own date and a stale flag, so the
+    # reader sees "this axis is one generation behind" instead of an under-dated page (r1934:
+    # an input that moved is STALE, not zero; r1850: a leg that silently rolls back never looks
+    # stale, so nobody ever fixes it -- that is how this face sat on 12-07 while the regime face
+    # and the export face had both moved to 12-08).
+    r_asof, h_asof = regime.get("asof"), heat.get("asof")
+    asof = max(r_asof, h_asof) if (r_asof and h_asof) else (r_asof or h_asof)
+    heat_stale = bool(asof and h_asof and h_asof != asof)
     board = _momentum_board(asof) if asof else []
     state = regime.get("state", "UNDETERMINED")
     heatv = heat.get("heat", "UNDETERMINED")
@@ -342,6 +350,8 @@ def build_call():
         "regime_v3": regime,
         "heat_composite": {k: heat.get(k) for k in
                            ("rows_last_day", "net_buy_sum_yuan", "rolling250_p80_rows", "heat")},
+        "heat_asof": h_asof,
+        "heat_stale": heat_stale,
         "sector_board_top8": board[:8],
         "sector_board_bottom5": board[-5:],
         "fresh_universe_n": len(board),
@@ -375,6 +385,9 @@ def render_md(call):
     cmp_net = ">" if (net_yi or 0) > 0 else "<="
     L.append(f"- **L1 热度复合**：{h.get('heat')}（LHB 当日 {rows_lh} 行 {cmp_rows} 滚动250日p80 {p80} 且 净买 "
              f"{round(net_yi / 1e8, 2) if net_yi is not None else 'N/A'} 亿 {cmp_net} 0）")
+    if call.get("heat_stale"):
+        L.append(f"  - ⚠ **热度轴陈旧**：该轴最新只到 {call.get('heat_asof')}（时钟 bar 取 {call.get('asof')}）；"
+                 f"其余各轴按 {call.get('asof')} 读，热度值仍是 {call.get('heat_asof')} 那一天的读数。")
     L.append(f"- **L2 板块面**（core48 新鲜 {call['fresh_universe_n']} 件，r20 强势榜）：")
     for r0 in call["sector_board_top8"][:8]:
         L.append(f"  - {r0['symbol']}: r5 {r0['r5']:+.1%} · r20 {r0['r20']:+.1%} · r60 {r0['r60']:+.1%}")
@@ -500,7 +513,21 @@ def selftest():
     c5 = build_call()
     assert c5["clock_cell"] == "FACE_ERROR_HOT", c5["clock_cell"]
     assert c5["active_sleeves"] == ["UNDETERMINED -- face error, no instruction issued (honest)"]
-    print("market_clock_call selftest: PASS (8 evidence-driven L3 legs + ladder + render + fail-closed)")
+    # [9] a heat face one generation behind must not drag the clock back a day: the bar follows
+    # the newest face and the lag is disclosed (r1934/r2386) -- this is the branch that was
+    # absorbing a day silently while the page printed an under-dated bar
+    _profile_cards_face = _synthetic_cards_face
+    _regime_face = lambda: {"state": "RED", "asof": "2026-09-25", "days_in_state": 1, "triggers": []}
+    _heat_face = lambda: dict(heat, asof="2026-09-24")
+    c6 = build_call()
+    assert c6["asof"] == "2026-09-25", c6["asof"]
+    assert c6["heat_stale"] is True and c6["heat_asof"] == "2026-09-24", c6["heat_stale"]
+    assert "热度轴陈旧" in render_md(c6)
+    # [10] same-day faces are not stale -- the flag is a reading, not a constant
+    _heat_face = lambda: dict(heat, asof="2026-09-25")
+    c7 = build_call()
+    assert c7["heat_stale"] is False, c7["heat_stale"]
+    print("market_clock_call selftest: PASS (8 evidence-driven L3 legs + stale heat axis + ladder + render + fail-closed)")
     return 0
 
 

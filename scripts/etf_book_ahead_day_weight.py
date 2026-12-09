@@ -26,6 +26,7 @@ Usage:
 """
 import glob
 import io
+import hashlib
 import json
 import os
 import sys
@@ -41,11 +42,40 @@ SCHEMA = "etf_book_ahead_day_weight/v1"
 # `annual_cny_spot` in the unit bucket and printed a yuan jump as a "non-money" move.
 MONEY_TOKEN = "_cny"
 SKIP_KEYS = ("schema", "generated", "ts", "elapsed_sec", "wall_clock", "built_at")
+# The same names, but applied at every depth: a page rewrite that only moves a run stamp is
+# the same input, and a check that cannot tell "rewritten" from "changed" never says STALE
+# (r2611: the fingerprint and the comparison must use the same ruler).
+VOLATILE_KEYS = SKIP_KEYS
 
 
 def _load(path):
     with io.open(path, encoding="utf-8") as fh:
         return json.load(fh)
+
+
+def _normalise(obj):
+    """Drop run stamps at every level; everything else is content."""
+    if isinstance(obj, dict):
+        return {k: _normalise(v) for k, v in obj.items() if k not in VOLATILE_KEYS}
+    if isinstance(obj, list):
+        return [_normalise(v) for v in obj]
+    return obj
+
+
+def _fingerprint(doc):
+    """sha256 of the normalised content: stamp-only rewrites keep it, real edits move it."""
+    blob = json.dumps(_normalise(doc or {}), ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def _inputs(prev_doc, today_doc):
+    """The three documents this face is a function of, fingerprinted on content."""
+    return {
+        "audit": _fingerprint(_load(AUDIT)) if os.path.exists(AUDIT) else None,
+        "prev_page": _fingerprint(prev_doc),
+        "today_page": _fingerprint(today_doc),
+    }
 
 
 def flatten(obj, prefix=""):
@@ -232,6 +262,18 @@ def _selftest():
     # 9: the documents are flattened through lists too, and run metadata never counts as a leaf
     assert flatten({"a": [{"b": 1}], "schema": "x"}) == {"/a/0/b": 1}
     ok += 1
+    # 10: two rewrites that only move run stamps are the same input (r2611) -- at every depth
+    a = {"generated": "2026-12-08T10:00:00", "x": 1, "nested": {"ts": "a", "y": 2}}
+    b = {"generated": "2026-12-08T15:30:00", "x": 1, "nested": {"ts": "b", "y": 2}}
+    assert _fingerprint(a) == _fingerprint(b), (_fingerprint(a), _fingerprint(b))
+    ok += 1
+    # 11: a real content change must move the fingerprint
+    c = {"generated": "2026-12-08T10:00:00", "x": 1, "nested": {"ts": "a", "y": 3}}
+    assert _fingerprint(a) != _fingerprint(c)
+    ok += 1
+    # 12: key order is not content -- a re-serialised page keeps its fingerprint
+    assert _fingerprint({"a": 1, "b": 2}) == _fingerprint({"b": 2, "a": 1})
+    ok += 1
     # No hand-written denominator: the first version of this line printed "9/8 PASS" the
     # moment a leg was added, which is a report that cannot be trusted about itself.
     print("selftest %d legs PASS" % ok)
@@ -268,6 +310,7 @@ def run():
         "to_page": os.path.relpath(today_path, ROOT).replace(os.sep, "/"),
         "n_shared_leaves": face["one_book_day"]["n_shared_leaves"],
     }
+    face["inputs"] = _inputs(prev_doc, today_doc)
     with io.open(OUT, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(face, ensure_ascii=False, indent=1))
     print("verdict=%s ahead=%d moved=%d all_identical=%d not_comparable=%d headline=%s"
@@ -304,12 +347,22 @@ def check():
                            "from_page": os.path.relpath(prev_path, ROOT).replace(os.sep, "/"),
                            "to_page": os.path.relpath(today_path, ROOT).replace(os.sep, "/"),
                            "n_shared_leaves": cur["one_book_day"]["n_shared_leaves"]}
+    cur["inputs"] = _inputs(prev_doc, today_doc)
     pub = _load(OUT)
     if pub == cur:
         print("OK: %s re-derives (%s, ahead=%d)"
               % (os.path.relpath(OUT, ROOT).replace(os.sep, "/"), cur["verdict"],
                  cur["n_ahead"]))
         return 0
+    # A page rewritten under the same bar moves the leaves without moving the cutoff: that is
+    # the input changing, so the chain must be paid to re-run (r1850). Stamp-only rewrites do
+    # not reach this branch -- the fingerprint ignores them.
+    pub_inputs, cur_inputs = pub.get("inputs"), cur.get("inputs")
+    if pub_inputs is not None and pub_inputs != cur_inputs:
+        print("STALE: input content moved (audit %s->%s, today page %s->%s)"
+              % ((pub_inputs or {}).get("audit"), (cur_inputs or {}).get("audit"),
+                 (pub_inputs or {}).get("today_page"), (cur_inputs or {}).get("today_page")))
+        return 3
     moved = ((pub.get("one_book_day") or {}).get("to") != (cur.get("one_book_day") or {}).get("to")
              or pub.get("evidence_cutoff") != cur.get("evidence_cutoff")
              or pub.get("n_ahead") != cur.get("n_ahead"))
