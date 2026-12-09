@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2646,
+  "round_no": 2647,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3750,5 +3750,10 @@
   "s05_r2645": "orders 119 vs ack 380 -> unacked=[]; group decisions.md content hash 692fc771fb84a059 == last_decisions_seen (r2616 value; the 79e3083 watermark predates the group repo rewrite noted at r2617) -> zero action, watermark aligned to a ruler this file can reproduce; inbox unread 0",
   "s1_r2645": "adopted SMOKE_FINISHED 885 legs / 876 pass / 9 fail (2026-12-09T07:26:07); 2 repaired this round (chain_contract_word_audit STALE -> re-derived rc0; ruler_matrix smoke leg flag --selftest -> selftest), 7 carried with named owners",
   "s6_note_r2645": "chain selftest 20/20 PASS (513 legs, +1 r2645 capacity leg); full chain not run (product round); pool_dualrun ZERO-DRIFT 750/streak 51; attrition CLEAN 4 ledgers",
-  "s7_r2645": "state round_no 2644->2645; heartbeat via heartbeat_write apply (merge-only); scheduled tasks skipped per CEO 2026-10-17 cleanup order"
+  "s7_r2645": "state round_no 2644->2645; heartbeat via heartbeat_write apply (merge-only); scheduled tasks skipped per CEO 2026-10-17 cleanup order",
+  "r2647": {
+    "note": "smoke r2647 adopted: 887 legs / 883 pass / 4 fail, all attributed; the cash-leg red was fixed by redrawing the CEO page against the 07:44 ticket (net_annual_cny 4,021/yr); the other 3 reds are mid-chain face-vs-page states (page leg idx302 not reached yet); admission_gap refreshed -> check OK",
+    "s6": "full chain STARTED this round (pid 39236, 08:21:11); journal at completion",
+    "admission_gap": "refreshed, check OK verdict=NONE_PASSES_THE_FIRST_DOOR"
+  }
 }
