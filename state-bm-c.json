@@ -1,10 +1,10 @@
 {
   "?λ": "healthy",
-  "CEO 三行": "当前活: 现金架三面与准入缺口按 12-09 面板重推、关掉 12-08 的现金口径开口 · 最近实物: results/etf_book_cash_caliber_band.json (03:11 · 净 1.7652% · cutoff 12-09) · 下个里程碑: 回购面板 11/11 齐后重 derive（下次可重试 03:18 之后）",
+  "CEO 三行": "当前活: S6 链切片续跑（102→111 全 rc0） · 最近实物: results/_s6chain_reds.r2678.json (04:29 · 两红定性：源关/上游刷新中) · 下个里程碑: 链余 403 腿按分离切片推进（下一轮 pythonw 起跑，避免 >5min 腿被看门狗杀）",
   "active_lane": "etf book 2026-12-09 收敛 · 现金架三面 + 准入缺口重推 + 链 86-104 腿",
-  "activity": "r2624: 溢价闸的三条空白腿第一次在读者页上被标价，而且带着尺子的证人。闸只能给同日同源有价的腿定价（5 腿里 2 腿，+8,252.24 元），其余三条印「没有金额」——诚实但不可交易。r2623 的面用另一把尺子（同日公布净值 × 当日官方收盘）先复现闸自己那两条有价腿 2/2，再给三条定价：五腿合计 7,249.77 元（净折价 1,002.47 元），破线要三腿平均各偏 -2.9948%，同尺子 783 个三腿都有数的交易日里最差一天 -1.9954%，那天仍是 3,086.93 元。本轮把这条证据接进 CEO 一页纸：第二读数带证人计数、闸自己的合计并排不被覆盖、缺面/换日印理由不印数。判词 BREACH_HOLDS_UNDER_WORST_JOINT_DAY。自检 4 新腿 ALL PASS，中文页散文普查 new=0。",
-  "activity_now": "r2652: 硬红的真因是 inputs 快照只记日期尺、没记本面真正消费的 73 期序列（placebo 重算两次字节相同，快照逐键 UNMOVED）",
-  "activity_now_round": 2652,
+  "activity": "r2678: chain resume slice paid 10 legs (i=102..111) all rc0 in 274s; the two resident reds were re-asked with their own probes (lane_source_truth=BLOCKED_SOURCE moneyflow source down; astock_veto_coverage_noise=STILL_RED because the astock qfq panel is mid-refresh since 03:06, 5,224 files, last per-file write 04:28); the second slice stalled >5 min on leg 112 etf_book_pre2020_write and was killed by the shell silence watchdog -- next slice must be detached",
+  "activity_now": "r2678: 链切片付 10 腿全 rc0；次切片卡在 leg 112 etf_book_pre2020_write （>5min 无 journal 行）被工具看门狗杀掉 → 下轮改分离启动",
+  "activity_now_round": 2678,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -66,7 +66,7 @@
     "methodology": "knowledge/METHODOLOGY_ASSETS.md",
     "script": "scripts/astock_resid_veto_book_sticky.py"
   },
-  "attrition": "scan r2610: CLEAN rc0 (4 ledger files, 3 historical shrinks healed) -> results/_attrition_guard_scan.json",
+  "attrition": "scan r2678: CLEAN rc0 (4 ledger files, 3 historical shrinks healed) -> results/_attrition_guard_scan.json",
   "attrition_r2362": "CLEAN rc0 (4 ledger files, 3 historical shrinks healed)",
   "batch": "none (chain 2209 owns the shared tree; new-file-only round)",
   "behind_origin": 0,
@@ -110,13 +110,13 @@
   "carrier_debt_r2450": "待共享面回落补：①smoke_test.py 一条腿（divlowvol_live_track selftest 已被家族腿覆盖？需确认并补 check 腿）；②「进度句进入逐字节核心」同族面扫一遍（本面已治）；③链片 r2444 收口后复跑该腿（在飞不可动）",
   "carrier_debt_r2515": "etf_book_cost_ruler_gap has no S6 chain leg and no smoke leg (both shared faces, contention rc=3); wire after etf_book_entry_lag. Also owed: no cost-axis re-run (5/10/20bp) -- the face converts, it does not re-price.",
   "cash_yardstick_r2157_debt_paid": "bench_census_arm_contradiction was an r1282 orphan (no chain leg, no smoke leg) and had already gone STALE; now a check/run leg at position 390",
-  "chain": "resume round 2503 slice: 14 legs rc0 in 268s (20-leg/240s cap honoured by the runner's own budget) -> chain 404 -> 418 of 481; remaining=58, verdict IN_FLIGHT; five faces wired this round (--only 5/5 rc0 in 3.9s) are at the table tail and not yet reached by resume",
+  "chain": "resume round 2676 slice: 10 legs rc0 in 274s (i=102..111; paid cumulative 942s); second slice (120s budget) never finished its first leg -- leg 112 etf_book_pre2020_write ran >5 min with no journal row and was killed by the tool's 5-minute silence watchdog. Detach the next slice (pythonw).",
   "chain_contract_word_audit": {
     "moved": "16 -> 14 (liquidity_select / liquidity_era left the list)",
     "n_candidates": 14,
     "verdict": "STRUCTURAL_RISK_ONLY"
   },
-  "chain_note": "r2193: 竞争窗 rc=3 -> S6 链未跑（连续第 10 轮）；本面为新增文件面，无共享面改动",
+  "chain_note": "r2678: 壳内切片被 5 分钟静默看门狗杀掉（两次实弹：300s 预算 10 腿后杀；120s 预算卡在 leg 112 无 journal 行被 kill）。正法=pythonw 分离启动。",
   "chain_r2412": {
     "closeout_note": "the chain inherited this session's job object, so it could not outlive the round; killed explicitly rather than left as a reparented orphan (the r2411 failure this round's probe now detects for smokes)",
     "command": "Tools/s6_chain_bmc.py --round 2412 --all",
@@ -139,14 +139,15 @@
     "stopped": "2026-12-03T08:13 (round budget; killed at a leg boundary, 0 nonzero)"
   },
   "chain_state": {
-    "round": 2610,
-    "slice": "named 6/6 rc0 + 20-leg slice 19/20 rc0",
+    "round": 2678,
+    "slice": "10 legs rc0 (i=102..111) + second slice killed on leg 112",
     "verdict": "IN_FLIGHT",
     "nonzero": [
-      "lane_source_truth=3 (moneyflow source truly down: panel tail 2026-11-20 vs expected 2026-12-07, 40/40 logged source-failure verbs; r2575 measured 1-in-5 reach, r2594 fixed the stop rule; the repair is a pool job, 11-15h)"
+      "lane_source_truth=3 (moneyflow source down, external)",
+      "astock_veto_coverage_noise=3 (upstream astock qfq panel mid-refresh since 03:06)"
     ]
   },
-  "chain_verdict": "点名单腿 6/6 rc0（liquidity_select_write 含 +refresh 55.1s、liquidity_era_write、data_lane x2、etf_book_ceo_page、etf_book_day_delta 含 +refresh）+ 全量冒烟 794/794；未跑完整 392 腿链",
+  "chain_verdict": "10/10 rc0 on the paid slice; remaining 403 legs; next slice must be detached",
   "chain_writer_audit": {
     "known_baseline": 29,
     "note": "not re-enumerated this round: the face fixed here never appeared in that enumeration (it had no leg at all)",
@@ -160,8 +161,8 @@
     "state": "registered (FOUND)",
     "task": "HQ-ProductionClaim"
   },
-  "cli_read": "2026-12-04T08:07:32+08:00",
-  "clock_read": "2026-12-09T16:52:00+08:00",
+  "cli_read": "2026-12-10T04:43:45+08:00",
+  "clock_read": "2026-12-10T04:43:45+08:00",
   "clock_read_source": "system clock at round close (bm-c)",
   "clock_tz": "+08:00",
   "codely_live_count": 2,
@@ -330,14 +331,14 @@
   "cpu_total_pct": 12.0,
   "cpu_util_pct": 10.0,
   "cpus": 32,
-  "cur_task": "r2515: cost ruler gap (ticket 10bp vs real 19.74bp/side on the production cell)",
+  "cur_task": "r2678: chain slice i=102..111 rc0 + reds classified (1 blocked source, 1 upstream mid-refresh)",
   "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
-  "current_activity": "product round r2576 (phase gate sides)",
+  "current_activity": "round 2678 chain slice + reds re-ask",
   "current_round_note": "converts the free-bar penalty into a per-side fee so the whole 5/10/20bp cost grid can be read on the ruler the book actually pays; no published face touched",
-  "current_task": "r2648: map the five smoke reds to their writer legs in the running chain (positions, not adjectives)",
+  "current_task": "r2678: chain slice i=102..111 rc0 + reds classified (1 blocked source, 1 upstream mid-refresh)",
   "current_task_at": "2026-11-27T09:24:38+08:00",
-  "current_task_short": "r2009 nobond ticket",
-  "current_task_ts": "2026-11-22T15:03:59+08:00",
+  "current_task_short": "r2678 chain slice + reds",
+  "current_task_ts": "2026-12-10T04:43:45+08:00",
   "d19": "decisions.md origin 250,586B sha 79e3083b85c1 == watermark (no new rows); orders.md 115,550B sha 9ff2f31c == watermark; fleet/orders 119 vs ack 275 -> unacked 0",
   "d19_r2412": {
     "action": "zero",
@@ -612,7 +613,7 @@
   "last_round_summary": "r2579 year-gate length policy: three declared window policies (single cell / h=4 majority / all-cell majority) over the same 270 cells; no book admits under either majority (best 25.56% of cells, so the line would have to drop below 26%); the only single-cell ADMIT is floor_050, the book whose every phase sits below the line",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-09T17:04:31+08:00",
+  "last_round_ts": "2026-12-10T04:43:45+08:00",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -1845,7 +1846,7 @@
   "recent_artifact": "Tools/s6_chain_resume.py (2026-12-08 22:0x: --flag=value accepted for every flag, selftest 36/36)",
   "repo_contention": "rc=3 CONTENTION peer interactive pid=76004 alive (21:35 start, 21:53 writing research/ETF_BOOK_*.md); S6 chain pid 59588 at 354/446 legs -> new-files-only round",
   "report_sweep_r2209": "The r2208 row was one instance, not the defect: a file-wide sweep of round_reports-bm-c.md found 13 table rows with literal %s/%d slots (8 of them heads), 55 double-percent escapes, and 7 rows that had also lost their leading pipe. Repaired mechanically without inventing values: lost timestamp -> '(ts-lost · 行由 <sha> 落盘)' with the sha from git blame HEAD (working-tree blame returns 0000000), lost round -> '(round-lost)' (line 1905 names the bracketing rounds r1682/r1683b instead of guessing 1683), other slots -> '(值丢失)', '%%' -> '%'. Final check: zero placeholders in the file. 8 scripts results/_r2209bmc_fix_*.py, all committed.",
-  "round": 2663,
+  "round": "r2678",
   "round_1685_next": "next (P0): the second P1 candidate from the same order -- moneyflow/LHB IC reference batch (20 min, lane already claimed and parked on a source-blocked panel). Second: the basis face now needs the two things it explicitly did not do -- roll slippage + margin occupancy, and monthly vs quarterly roll -- before anyone sizes a position on it; and the discount-width timing test (basis percentile vs next 20d carry) is the cheapest way to turn a static premium into a rule.",
   "round_1685_note": "PRODUCT. O-20261114-2325 section 3 P1 named two candidates; the first (index-futures basis) was still PARTIAL because nobody had started it. Started and closed the kill test in one pass. The premium is real and decision-sized: net carry (futures carry minus the ETF that would otherwise be held) is IC +4.16%/yr and IM +6.00%/yr against the frozen 3.0% bar, IF +0.80 and IH +1.74 fail it -- OPEN. The number a reader must not miss is that the discount died in 2021-2024 (IC -3.19%/yr in 2024) and came back in 2025-2026 (IC +11.0/+9.4, IM +14.4/+11.7): the nine-year median blends a dead era with a live one, so both are printed. Data bias handled first: sina's main-continuous series is raw, so a roll is a price step a holder never eats; rolls are detected as a basis step 8x the median step and excluded, the gap reported separately. Index panel fetched and cached (4 indices, 2017-01-17..2026-11-13). One self-exposure: C3 was written as |ETF-index|<=1%/yr assuming a one-for-one tracker; this repo's own panel says the funds accrue +1.77/+0.88/+2.96%/yr of dividends the price index does not, so the ruler was revised to a dividend band plus net-of-drift carry and the original is preserved in verdict.criteria_revision -- read under the original ruler the face goes back to KILL. Selftest 9/9, pushed a3a7d8dace.",
   "round_1686_next": "next (P0): the order named moneyflow/LHB IC reference batch as the second P1 candidate and it stays claimed; the panel was source-blocked, so check the collector self-heal before starting. Second: if the basis line is kept alive, the only untried axis is roll timing (monthly vs quarterly) and the discount-width timing test (basis percentile vs next 20d carry) -- both change the notional percentage, neither changes the dilution that kills the money face at 8% vol.",
@@ -2203,7 +2204,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2677,
+  "round_no": 2678,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3781,5 +3782,72 @@
   "s05_r2670": "fleet/orders 119 vs heartbeat ack 380 -> unacked=[] (124 stale notes carried); group decisions.md origin blob 250,706B sha16 c10c245eb1408329 == last_decisions_sha -> zero action",
   "s6_note_r2670": "full 514-leg chain not re-driven; pool_dualrun_reconcile ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19); attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed)",
   "s7_r2670": "state round_no 2669->2670 (line-level patch, 2-space indent, no BOM); heartbeat via heartbeat_write apply (merge-only)",
-  "next_r2670": "(a) re-run the full 889-leg suite in a detached window to confirm 6->0 (due 2026-12-11); (b) moneyflow / sina_mf source outage still external (lane_source_truth rc3); (c) book page PAGE_MIXES_BARS disclosure untouched"
+  "next_r2670": "(a) re-run the full 889-leg suite in a detached window to confirm 6->0 (due 2026-12-11); (b) moneyflow / sina_mf source outage still external (lane_source_truth rc3); (c) book page PAGE_MIXES_BARS disclosure untouched",
+  "contention_r2678": {
+    "evidence": "results/_repo_write_contention.bm-c.json",
+    "probe": "Tools/repo_write_contention.py --lookback-min 45",
+    "rc": 0,
+    "verdict": "PEER_IDLE_ALIVE",
+    "why": "3 hosts alive, none doing work; 0 writes inside the overlap window (91 face writes predate the round)",
+    "policy": "only own evidence faces written; chain slice ran; shared code untouched"
+  },
+  "d19_r2678": {
+    "action": "watermark advanced on orders only; zero execution action",
+    "decisions": {
+      "bytes": 250706,
+      "sha16": "c10c245eb1408329",
+      "match": true
+    },
+    "orders": {
+      "bytes": 130606,
+      "sha16": "01a44482ade858a1",
+      "match": false,
+      "note": "new rows since the last recorded watermark are Biggame/silicon-earth 2026-12-03 orders; zero rows name BigMoney/quant"
+    },
+    "fleet_orders": {
+      "files": 119,
+      "acks": 380,
+      "unacked": 0
+    }
+  },
+  "reds_r2678": {
+    "evidence": "results/_s6chain_reds.r2678.json",
+    "lane_source_truth": {
+      "journal_rc": 3,
+      "now_rc": 3,
+      "class": "BLOCKED_SOURCE",
+      "wrote": "results/lane_source_truth.json"
+    },
+    "astock_veto_coverage_noise": {
+      "journal_rc": 3,
+      "now_rc": 3,
+      "class": "STILL_RED",
+      "cause": "12-09: 951 eligible names vs 414 scored; upstream astock qfq panel mid-refresh (refresh pid alive since 03:06, 5,224 files, last write 04:28)"
+    },
+    "tally": "BLOCKED_SOURCE=1, STILL_RED=1"
+  },
+  "smoke_r2678": "SMOKE_FINISHED: 889 legs, 889 pass, 0 fail (results/_smoke_r2671c.out.txt, 2026-12-10T01:56:00) -- reused, not re-run",
+  "pool_dualrun_r2678": "ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19)",
+  "compute_audit_r2678": {
+    "verdict": "FLAG:pool_starvation,supply_floor",
+    "pool_ready": 0,
+    "py_cpu_pct": 0.2,
+    "cpu_total_pct": 16.0,
+    "gpu_util_pct": 0.0,
+    "gpu_mem_used_mb": 2975.0,
+    "rogue_apps": [],
+    "supply_floor": "breach (ready 0 < floor 3); cause=calendar: 4 candidates in the calendar reading, 3 UNADJUDICABLE_PHASE, 1 CONDITIONAL, none ADMIT; capacity gap is width (N35_R20 carries 20,808,745 = 104.0% of floor)"
+  },
+  "py_watermark_r2678": {
+    "verdict": "insufficient_history",
+    "window": {
+      "n": 1,
+      "span_min": 0.0
+    },
+    "pool_ready_count": 0,
+    "local_batch_running": true,
+    "refresh_lock_lanes": [
+      "astock_daily"
+    ]
+  }
 }
