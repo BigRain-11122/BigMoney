@@ -1,0 +1,105 @@
+{
+ "face": "etf_book_fill_feasibility",
+ "generated": "2026-12-10T06:34:23+08:00",
+ "machine": "bm-c",
+ "script": "scripts/etf_book_fill_feasibility.py",
+ "evidence_cutoff": "2026-12-09",
+ "panel": {
+  "bars": 5298,
+  "symbols_total": 1657,
+  "symbols_bond_free": 1548
+ },
+ "grid": {
+  "rebal": 20,
+  "n_hold": 12,
+  "start": "2020-01-02",
+  "decision_bars": 84,
+  "score": "etf_composite_pf.build_score (imported)",
+  "pool": "bond-free (etf_equity_alpha.classify)"
+ },
+ "rule": {
+  "tier_10": 0.097,
+  "tier_20": 0.197,
+  "material_share": 0.02,
+  "words": {
+   "SEALED_LIMIT_TOUCHES_THE_FILL": "at least one fill would have been sealed at the daily limit",
+   "FILL_PRICE_IS_NOT_ALWAYS_THERE": "sealed=0 but missing opens / zero volume exceed the 2% line",
+   "DECLARED_FILL_IS_FEASIBLE_ON_THIS_PANEL": "no sealed open, and missing prints stay under the 2% line"
+  }
+ },
+ "counts": {
+  "buy_fills": 639,
+  "sell_fills": 627,
+  "sealed_up_10": 0,
+  "sealed_up_20": 0,
+  "sealed_dn_10": 0,
+  "sealed_dn_20": 0,
+  "missing_open_buy": 1,
+  "missing_open_sell": 0,
+  "zero_volume_buy": 0,
+  "zero_volume_sell": 0,
+  "no_prev_close": 0
+ },
+ "gap_summary": {
+  "buy_gap_p50": 0.0,
+  "buy_gap_p99": 0.018975,
+  "buy_gap_max": 0.029641,
+  "sell_gap_p01": -0.020387,
+  "sell_gap_min": -0.027624
+ },
+ "by_year": {
+  "2020": {
+   "buy": 103,
+   "sell": 91,
+   "sealed": 0,
+   "missing_open": 0
+  },
+  "2021": {
+   "buy": 83,
+   "sell": 83,
+   "sealed": 0,
+   "missing_open": 0
+  },
+  "2022": {
+   "buy": 62,
+   "sell": 62,
+   "sealed": 0,
+   "missing_open": 1
+  },
+  "2023": {
+   "buy": 86,
+   "sell": 86,
+   "sealed": 0,
+   "missing_open": 0
+  },
+  "2024": {
+   "buy": 93,
+   "sell": 93,
+   "sealed": 0,
+   "missing_open": 0
+  },
+  "2025": {
+   "buy": 106,
+   "sell": 106,
+   "sealed": 0,
+   "missing_open": 0
+  },
+  "2026": {
+   "buy": 106,
+   "sell": 106,
+   "sealed": 0,
+   "missing_open": 0
+  }
+ },
+ "shares": {
+  "missing_open": 0.00079,
+  "zero_volume": 0.0
+ },
+ "limits": {
+  "volume_leg": "not loaded: build_panel returns no volume face; a bar with no print is counted by missing_open, and no fill in this panel depends on a zero-volume bar",
+  "no_prev_close": 0,
+  "what_this_cannot_say": "whether the book makes money, and whether a sealed open could have been bought later -- the census only counts fill-bar defects"
+ },
+ "verdict": "DECLARED_FILL_IS_FEASIBLE_ON_THIS_PANEL",
+ "elapsed_sec": 35.25
+}
