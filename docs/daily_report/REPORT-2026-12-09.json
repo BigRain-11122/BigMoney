@@ -1,13 +1,13 @@
 {
  "report_date": "2026-12-09",
- "generated_at": "2026-12-09 05:45:33",
+ "generated_at": "2026-12-09 18:45:42",
  "combat": {
   "paper_summary": {
    "traders": 6,
-   "total_equity_cny": 5957389.42,
-   "total_positions": 18,
-   "entries_today": 1,
-   "exits_today": 1,
+   "total_equity_cny": 5953021.63,
+   "total_positions": 20,
+   "entries_today": 2,
+   "exits_today": 0,
    "exits_not_derivable_first_snapshot": false
   },
   "traders": [
@@ -15,9 +15,9 @@
     "trader": "COMPOSITE-CE-01",
     "capital_cny": {
      "initial": 1000000.0,
-     "equity": 998674.91,
-     "positions_value": 868949.77,
-     "cash": 129725.14,
+     "equity": 996651.93,
+     "positions_value": 766733.14,
+     "cash": 229918.79,
      "denomination": "CNY"
     },
     "positions": 5,
@@ -31,12 +31,12 @@
     "trader": "COMPOSITE-CE-02",
     "capital_cny": {
      "initial": 1000000.0,
-     "equity": 982104.38,
-     "positions_value": 635168.24,
-     "cash": 346936.14,
+     "equity": 980325.19,
+     "positions_value": 630221.79,
+     "cash": 350103.4,
      "denomination": "CNY"
     },
-    "positions": 7,
+    "positions": 8,
     "dd": -0.038,
     "guard": {
      "mode": "enforce",
@@ -63,12 +63,12 @@
     "trader": "ENGULF-CE-01",
     "capital_cny": {
      "initial": 1000000.0,
-     "equity": 989740.06,
-     "positions_value": 51222.82,
-     "cash": 938517.24,
+     "equity": 989206.2,
+     "positions_value": 100754.17,
+     "cash": 888452.03,
      "denomination": "CNY"
     },
-    "positions": 1,
+    "positions": 2,
     "dd": -0.0191,
     "guard": {
      "mode": "enforce",
@@ -95,8 +95,8 @@
     "trader": "VOLATILITY-CE-01",
     "capital_cny": {
      "initial": 1000000.0,
-     "equity": 992419.64,
-     "positions_value": 401574.82,
+     "equity": 992387.88,
+     "positions_value": 401543.06,
      "cash": 590844.82,
      "denomination": "CNY"
     },
@@ -273,14 +273,14 @@
    }
   ],
   "market_clock": {
-   "asof": "2026-12-07",
+   "asof": "2026-12-09",
    "clock_cell": "RED_COOL",
    "position_cap_ladder": 0.2,
    "active_sleeves": [
     "air-defense cash leg ACTIVATED (structural cash >=80%; strategy risk-leg NOT activated -- no RED-state evidence)"
    ]
   },
-  "marks_asof": "2026-12-08"
+  "marks_asof": "2026-12-09"
  },
  "live_usage": {
   "status": "ok",
@@ -294,22 +294,22 @@
   "md_link": "../live_usage/LIVE-2026-12-09.md"
  },
  "rd": {
-  "commits_24h": 85,
-  "result_jsons_landed_24h": 429,
+  "commits_24h": 82,
+  "result_jsons_landed_24h": 431,
   "digests_landed_24h": 0,
   "prereg_md_touched_24h": 188,
   "compute_audit_latest": {
-   "ts": "2026-12-09 05:45:22",
-   "py_cpu_pct": 0.0,
+   "ts": "2026-12-09 16:46:50",
+   "py_cpu_pct": 0.2,
    "flags": [
     "pool_starvation",
     "supply_floor"
    ],
    "verdict": "FLAG:pool_starvation,supply_floor"
   },
-  "watermark_verdict": "py_low_with_work_cands",
+  "watermark_verdict": "insufficient_history",
   "pool_keys_n": 6,
-  "batch_in_flight": true
+  "batch_in_flight": false
  },
  "decisions_tail": [
   "- 2026-09-26 09:32 · T-74 市场时钟组合=六层既有件集成（v3 政体×热度复合×三军名册×选股面×仓位帽），零新策略族 · 理由=O-0932 CEO 令+反重复铁律（收敛声明入票） · 指针=research/MARKET_CLOCK_COMBO.md s0 v1.0",
@@ -650,9 +650,9 @@
  ],
  "token_line": {
   "total_state_tokens_est": 15889,
-  "total_report_tokens_est": 2445517,
+  "total_report_tokens_est": 2447917,
   "delta_vs_prev": {
-   "prev_generated": "2026-12-08 11:03:09",
+   "prev_generated": "2026-12-09 11:41:38",
    "state_tokens_growth": 0,
    "report_tokens_growth": 0,
    "mandate_growth": 0
@@ -829,63 +829,63 @@
     "supply_why": null
    },
    "bm-c": {
-    "latest_ts": "2026-12-09 05:45:22",
-    "py_pct": 0.0,
-    "cpu_pct": 16.0,
+    "latest_ts": "2026-12-09 16:46:50",
+    "py_pct": 0.2,
+    "cpu_pct": 23.0,
     "ready": 0,
-    "streak_min": 1327.6,
+    "streak_min": 1989.1,
     "verdict": "FLAG:pool_starvation,supply_floor",
     "py_series_tail": [
      [
-      "16:06",
-      0.1
+      "08:15",
+      15.0
      ],
      [
-      "16:55",
-      0.0
+      "08:21",
+      4.9
      ],
      [
-      "17:15",
+      "09:48",
+      6.2
+     ],
+     [
+      "10:25",
+      11.9
+     ],
+     [
+      "10:26",
+      11.7
+     ],
+     [
+      "10:27",
+      7.0
+     ],
+     [
+      "10:33",
+      5.8
+     ],
+     [
+      "13:13",
+      11.4
+     ],
+     [
+      "14:21",
       0.6
      ],
      [
-      "01:10",
-      0.2
+      "14:53",
+      4.8
      ],
      [
-      "01:27",
-      0.0
-     ],
-     [
-      "03:17",
-      5.0
-     ],
-     [
-      "03:48",
-      7.9
-     ],
-     [
-      "04:16",
+      "15:53",
       0.5
      ],
      [
-      "04:37",
-      0.0
-     ],
-     [
-      "04:56",
-      41.1
-     ],
-     [
-      "05:23",
-      0.1
-     ],
-     [
-      "05:45",
-      0.0
+      "16:46",
+      0.2
      ]
     ],
-    "today_samples": 9,
+    "today_samples": 25,
     "today_floor_ok": 0,
     "today_sla_flags": 0,
     "today_supply_gap_flags": 0,
@@ -907,7 +907,7 @@
        ],
        "unchecked_checks": null,
        "superseded_words": [
-        "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
+        "CAPACITY_LIMITED via Y4_top2_share, C1_capacity [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
        ]
       },
       {
@@ -971,7 +971,7 @@
      },
      "superseded_words": {
       "nobond_vt08_adopted": [
-       "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
+       "CAPACITY_LIMITED via Y4_top2_share, C1_capacity [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
       ],
       "nobond_base": [
        "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
@@ -1017,7 +1017,7 @@
        }
       ]
      },
-     "sentence": "4 candidate(s) in the calendar reading; 1 cannot be judged because the phase spread is wider than the distance to the line (nobond_vt08_adopted); 2 because the phases disagree (nobond_base, nobond_vt08_floor_050); 1 was judged and none of the kept readings reads ADMIT (all_classes_published: CONDITIONAL via Y4_top2_share); columns nobody measured: all_classes_published: C1_capacity; readings the merge discarded: nobond_vt08_adopted: CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json], nobond_base: CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]; phase stability on the elected ruler: nobond_vt08_adopted REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_base REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_vt08_floor_050 REFUSAL_IS_PHASE_STABLE (5/5 refuse), all_classes_published SINGLE_PHASE_READING (1/1 refuse)。即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20；反推的宽度已经实测：N35_R20 承载 20,808,745（地板的 104.0%），所以这条缺口是宽度问题，不是年限问题",
+     "sentence": "4 candidate(s) in the calendar reading; 1 cannot be judged because the phase spread is wider than the distance to the line (nobond_vt08_adopted); 2 because the phases disagree (nobond_base, nobond_vt08_floor_050); 1 was judged and none of the kept readings reads ADMIT (all_classes_published: CONDITIONAL via Y4_top2_share); columns nobody measured: all_classes_published: C1_capacity; readings the merge discarded: nobond_vt08_adopted: CAPACITY_LIMITED via Y4_top2_share, C1_capacity [single_phase · results/etf_book_year_gate/YEAR-GATE.json], nobond_base: CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]; phase stability on the elected ruler: nobond_vt08_adopted REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_base REFUSAL_IS_PHASE_STABLE (5/5 refuse), nobond_vt08_floor_050 REFUSAL_IS_PHASE_STABLE (5/5 refuse), all_classes_published SINGLE_PHASE_READING (1/1 refuse)。即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20；反推的宽度已经实测：N35_R20 承载 20,808,745（地板的 104.0%），所以这条缺口是宽度问题，不是年限问题",
      "capacity_sentence": "即使有一个候选过闸，已定价的最高上限 13,794,151 也只有地板的 69.0%（差 6,205,849），该上限出自 priced_envelope_R20；反推的宽度已经实测：N35_R20 承载 20,808,745（地板的 104.0%），所以这条缺口是宽度问题，不是年限问题"
     }
    }
@@ -1079,7 +1079,7 @@
      "readable": true,
      "window_min": 60.0,
      "audit_batches": 0,
-     "audit_ts": "2026-12-09 05:45:22"
+     "audit_ts": "2026-12-09 16:46:50"
     }
    }
   },
@@ -1099,31 +1099,31 @@
  },
  "pnl_attribution": {
   "status": "ok",
-  "asof": "2026-12-08",
+  "asof": "2026-12-09",
   "report_day": "2026-12-09",
-  "asof_note": "面板 marks asof=2026-12-08（当日 bar 未出=前交易日口径，如实标注）",
+  "asof_note": null,
   "paper6": {
    "rows": [
     {
      "trader": "COMPOSITE-CE-01",
-     "equity_cny": 998674.91,
-     "day_pnl_cny": 3712.93,
-     "day_ret": 0.003732,
+     "equity_cny": 996651.93,
+     "day_pnl_cny": -2022.98,
+     "day_ret": -0.002026,
      "status": "ok",
      "top_position": {
       "symbol": "159996",
-      "unrealized_pnl_cny": 10789.09
+      "unrealized_pnl_cny": 3783.19
      }
     },
     {
      "trader": "COMPOSITE-CE-02",
-     "equity_cny": 982104.38,
-     "day_pnl_cny": 2062.11,
-     "day_ret": 0.002104,
+     "equity_cny": 980325.19,
+     "day_pnl_cny": -1779.19,
+     "day_ret": -0.001812,
      "status": "ok",
      "top_position": {
       "symbol": "159996",
-      "unrealized_pnl_cny": 6740.34
+      "unrealized_pnl_cny": 2363.5
      }
     },
     {
@@ -1136,13 +1136,13 @@
     },
     {
      "trader": "ENGULF-CE-01",
-     "equity_cny": 989740.06,
-     "day_pnl_cny": 1157.62,
-     "day_ret": 0.001171,
+     "equity_cny": 989206.2,
+     "day_pnl_cny": -533.86,
+     "day_ret": -0.000539,
      "status": "ok",
      "top_position": {
       "symbol": "512980",
-      "unrealized_pnl_cny": 1222.83
+      "unrealized_pnl_cny": 883.15
      }
     },
     {
@@ -1155,19 +1155,19 @@
     },
     {
      "trader": "VOLATILITY-CE-01",
-     "equity_cny": 992419.64,
-     "day_pnl_cny": -30.38,
-     "day_ret": -3.1e-05,
+     "equity_cny": 992387.88,
+     "day_pnl_cny": -31.76,
+     "day_ret": -3.2e-05,
      "status": "ok",
      "top_position": {
       "symbol": "511090",
-      "unrealized_pnl_cny": 920.33
+      "unrealized_pnl_cny": 972.05
      }
     }
    ],
-   "asof": "2026-12-08",
-   "prior": "2026-12-07",
-   "family_day_pnl_cny": 6902.28
+   "asof": "2026-12-09",
+   "prior": "2026-12-08",
+   "family_day_pnl_cny": -4367.79
   },
   "families": [
    {
@@ -1535,7 +1535,7 @@
     "missing_n": 0
    }
   ],
-  "grand_day_pnl_cny": 48084.34,
+  "grand_day_pnl_cny": 36814.27,
   "accounts_attributed": 40,
   "accounts_missing": 0,
   "method_note": "日对日差分=各面自带序列尾两行/六员逐日 export 链（聚合面零新判据）",
@@ -1688,13 +1688,12 @@
     "key": "zt",
     "label": "涨停池",
     "status": "ok",
-    "cutoff": "2026-12-07",
-    "count": 51,
-    "prev_cutoff": "2026-12-04",
-    "prev_count": 37,
-    "days_tracked": 43,
+    "cutoff": "2026-12-08",
+    "count": 108,
+    "prev_cutoff": "2026-12-07",
+    "prev_count": 51,
+    "days_tracked": 44,
     "series": {
-     "2026-11-24": 55,
      "2026-11-25": 51,
      "2026-11-26": 65,
      "2026-11-27": 417,
@@ -1703,23 +1702,23 @@
      "2026-12-02": 85,
      "2026-12-03": 88,
      "2026-12-04": 37,
-     "2026-12-07": 51
+     "2026-12-07": 51,
+     "2026-12-08": 108
     },
-    "asked_through": "2026-12-07",
+    "asked_through": "2026-12-08",
     "empty_days": [],
     "empty_days_count": 0,
     "ladder": {
-     "1": 41,
-     "2": 5,
+     "1": 95,
+     "2": 9,
      "3": 3,
-     "4": 2
+     "4": 1
     },
     "top_streak": {
      "streak": 4,
-     "n": 2,
+     "n": 1,
      "names": [
-      "华映科技",
-      "格尔软件"
+      "电科网安"
      ]
     }
    },
@@ -1727,13 +1726,12 @@
     "key": "zbgc",
     "label": "炸板池",
     "status": "ok",
-    "cutoff": "2026-12-07",
-    "count": 23,
-    "prev_cutoff": "2026-12-04",
-    "prev_count": 27,
-    "days_tracked": 43,
+    "cutoff": "2026-12-08",
+    "count": 25,
+    "prev_cutoff": "2026-12-07",
+    "prev_count": 23,
+    "days_tracked": 44,
     "series": {
-     "2026-11-24": 68,
      "2026-11-25": 30,
      "2026-11-26": 29,
      "2026-11-27": 42,
@@ -1742,9 +1740,10 @@
      "2026-12-02": 29,
      "2026-12-03": 27,
      "2026-12-04": 27,
-     "2026-12-07": 23
+     "2026-12-07": 23,
+     "2026-12-08": 25
     },
-    "asked_through": "2026-12-07",
+    "asked_through": "2026-12-08",
     "empty_days": [],
     "empty_days_count": 0
    },
@@ -1752,13 +1751,12 @@
     "key": "dtgc",
     "label": "跌停池",
     "status": "ok",
-    "cutoff": "2026-12-07",
-    "count": 42,
-    "prev_cutoff": "2026-12-04",
-    "prev_count": 57,
-    "days_tracked": 37,
+    "cutoff": "2026-12-08",
+    "count": 4,
+    "prev_cutoff": "2026-12-07",
+    "prev_count": 42,
+    "days_tracked": 38,
     "series": {
-     "2026-11-19": 68,
      "2026-11-20": 58,
      "2026-11-23": 3,
      "2026-11-24": 2,
@@ -1767,9 +1765,10 @@
      "2026-12-01": 16,
      "2026-12-03": 15,
      "2026-12-04": 57,
-     "2026-12-07": 42
+     "2026-12-07": 42,
+     "2026-12-08": 4
     },
-    "asked_through": "2026-12-07",
+    "asked_through": "2026-12-08",
     "empty_days": [
      "2026-11-10",
      "2026-11-11",
@@ -1783,13 +1782,12 @@
     "key": "strong",
     "label": "强势池",
     "status": "ok",
-    "cutoff": "2026-12-07",
-    "count": 133,
-    "prev_cutoff": "2026-12-04",
-    "prev_count": 137,
-    "days_tracked": 43,
+    "cutoff": "2026-12-08",
+    "count": 166,
+    "prev_cutoff": "2026-12-07",
+    "prev_count": 133,
+    "days_tracked": 44,
     "series": {
-     "2026-11-24": 85,
      "2026-11-25": 80,
      "2026-11-26": 78,
      "2026-11-27": 99,
@@ -1798,54 +1796,47 @@
      "2026-12-02": 226,
      "2026-12-03": 142,
      "2026-12-04": 137,
-     "2026-12-07": 133
+     "2026-12-07": 133,
+     "2026-12-08": 166
     },
-    "asked_through": "2026-12-07",
+    "asked_through": "2026-12-08",
     "empty_days": [],
     "empty_days_count": 0
    }
   },
-  "cutoff": "2026-12-07",
+  "cutoff": "2026-12-08",
   "cutoffs": [
-   "2026-12-07"
+   "2026-12-08"
   ],
   "aligned": true,
   "freshness": {
    "status": "stale",
-   "expected_last_bar_day": "2026-12-08",
+   "expected_last_bar_day": "2026-12-09",
    "behind_days": 1,
    "behind": [
-    "2026-12-08"
+    "2026-12-09"
    ],
    "lane_owner": "bm-c",
    "read_on": "bm-c",
-   "note": "读到的是 2026-12-07 的副本：最后采集日 2026-12-07，比应有最新 bar 日 2026-12-08 落后 1 个交易日（车道宿主 bm-c）"
+   "note": "读到的是 2026-12-08 的副本：最后采集日 2026-12-08，比应有最新 bar 日 2026-12-09 落后 1 个交易日（车道宿主 bm-c）"
   },
-  "seal_rate": 0.6892,
-  "down_over_up": 0.824,
+  "seal_rate": 0.812,
+  "down_over_up": 0.037,
   "kill_day": false,
   "ladder": {
-   "1": 41,
-   "2": 5,
+   "1": 95,
+   "2": 9,
    "3": 3,
-   "4": 2
+   "4": 1
   },
   "top_streak": {
    "streak": 4,
-   "n": 2,
+   "n": 1,
    "names": [
-    "华映科技",
-    "格尔软件"
+    "电科网安"
    ]
   },
   "series": [
-   {
-    "date": "2026-11-24",
-    "zt": 55,
-    "zbgc": 68,
-    "dtgc": 2,
-    "seal_rate": 0.4472
-   },
    {
     "date": "2026-11-25",
     "zt": 51,
@@ -1908,12 +1899,19 @@
     "zbgc": 23,
     "dtgc": 42,
     "seal_rate": 0.6892
+   },
+   {
+    "date": "2026-12-08",
+    "zt": 108,
+    "zbgc": 25,
+    "dtgc": 4,
+    "seal_rate": 0.812
    }
   ]
  },
  "lane_authority": {
   "present": true,
-  "as_of": "2026-12-09T05:44:48",
+  "as_of": "2026-12-09T15:22:14",
   "verdict": "attention",
   "observer": "bm-c",
   "sentence": "以本机 bm-c 的盘为基准：15 条在役车道的数字全都落在本机盘上，其中 15 条有署名可核实。",
@@ -1933,24 +1931,24 @@
   "labels": {
    "moneyflow": "宿主自己写的封套",
    "sina_mf": "宿主自己写的封套",
-   "futures": "申报接管",
-   "heat": "申报接管",
    "lhb": "申报接管",
-   "zt_pool": "宿主本机副本",
    "ah_panel": "宿主本机副本",
    "astock_daily": "申报接管",
    "cb_panel": "宿主本机副本",
    "etf_panel": "宿主自己写的封套",
+   "futures": "申报接管",
+   "heat": "申报接管",
    "lhb_inst": "宿主自己写的封套",
    "marks": "申报接管",
    "minute_feed": "宿主本机副本",
    "repo": "申报接管",
-   "ths_panel": "宿主自己写的封套"
+   "ths_panel": "宿主自己写的封套",
+   "zt_pool": "宿主本机副本"
   }
  },
  "lane_window": {
   "present": true,
-  "as_of": "2026-12-09T05:44:48",
+  "as_of": "2026-12-09T15:22:14",
   "n": 2,
   "windows": [
    {
@@ -1982,29 +1980,29 @@
  "lane_silence": {
   "present": true,
   "machine": "bm-c",
-  "verdict": "OPEN_SILENCE",
+  "verdict": "SILENT_GAP",
   "threshold_min": 90,
   "window_days": 3,
-  "median_gap_min": 1.3,
-  "rounds_in_window": 87,
-  "rounds_in_ledger": 87,
-  "gaps_over_threshold_count": 4,
+  "median_gap_min": 3.0,
+  "rounds_in_window": 114,
+  "rounds_in_ledger": 114,
+  "gaps_over_threshold_count": 7,
   "longest_silence": {
-   "from": "2026-12-07T09:00",
-   "gap_high_min": 249.0,
-   "gap_low_min": 231.0,
+   "from": "2026-12-08T10:35",
+   "gap_high_min": 849.0,
+   "gap_low_min": 849.0,
    "quiet_window_min": 0.0,
-   "to": "2026-12-07T13:00",
-   "unexplained_high_min": 249.0,
-   "unexplained_low_min": 231.0
+   "to": "2026-12-09T00:44",
+   "unexplained_high_min": 849.0,
+   "unexplained_low_min": 849.0
   },
   "open_gap": {
-   "gap_high_min": 400.8,
-   "gap_low_min": 400.8,
+   "gap_high_min": 36.7,
+   "gap_low_min": 36.7,
    "quiet_window_min": 0.0,
-   "since": "2026-12-08T10:35",
-   "unexplained_high_min": 400.8,
-   "unexplained_low_min": 400.8
+   "since": "2026-12-09T13:45",
+   "unexplained_high_min": 36.7,
+   "unexplained_low_min": 36.7
   },
   "gaps_over_threshold": [
    {
@@ -2042,11 +2040,38 @@
     "to": "2026-12-08T10:35",
     "unexplained_high_min": 155.0,
     "unexplained_low_min": 146.0
+   },
+   {
+    "from": "2026-12-08T10:35",
+    "gap_high_min": 849.0,
+    "gap_low_min": 849.0,
+    "quiet_window_min": 0.0,
+    "to": "2026-12-09T00:44",
+    "unexplained_high_min": 849.0,
+    "unexplained_low_min": 849.0
+   },
+   {
+    "from": "2026-12-09T01:36",
+    "gap_high_min": 108.0,
+    "gap_low_min": 108.0,
+    "quiet_window_min": 0.0,
+    "to": "2026-12-09T03:24",
+    "unexplained_high_min": 108.0,
+    "unexplained_low_min": 108.0
+   },
+   {
+    "from": "2026-12-09T08:00",
+    "gap_high_min": 212.0,
+    "gap_low_min": 203.0,
+    "quiet_window_min": 0.0,
+    "to": "2026-12-09T11:32",
+    "unexplained_high_min": 212.0,
+    "unexplained_low_min": 203.0
    }
   ],
-  "evidence_cutoff": "2026-12-08",
-  "generated": "2026-12-08T17:15:49",
-  "silence_verdict": "OPEN_SILENCE",
+  "evidence_cutoff": "2026-12-09",
+  "generated": "2026-12-09T14:21:44",
+  "silence_verdict": "SILENT_GAP",
   "lane_tasks": {
    "absent": [],
    "disabled": [],
@@ -2066,12 +2091,12 @@
    "verdict": "LANE_ENABLED",
    "why": "every probeable lane task is switched on; the silence (if any) is not a switch"
   },
-  "sentence": "bm-c：窗内 87 轮 / 3 天，相邻间隔中位数 1.3 分钟，超过 90 分钟且无解释的空档 4 处；最长静默 2026-12-07T09:00 → 2026-12-07T13:00（231.0–249.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-08T10:35 起（未解释 400.8–400.8 分钟）。"
+  "sentence": "bm-c：窗内 114 轮 / 3 天，相邻间隔中位数 3.0 分钟，超过 90 分钟且无解释的空档 7 处；最长静默 2026-12-08T10:35 → 2026-12-09T00:44（849.0–849.0 分钟，其中 0.0 分钟由其申报的静默窗解释）；仍未恢复，自 2026-12-09T13:45 起（未解释 36.7–36.7 分钟）。"
  },
  "cap_vs_book": {
   "status": "ok",
   "source": "results/regime_cap_vs_book.json",
-  "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（账户文件里另写着 80%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 87.0%（超 67.0pp，是帽子的 4.35 倍）。该户上一交易日 87.0%。按帽子折算，已能折算的 3 户合计高出 1311053 元（其中 COMPOSITE-CE-01 一户 669215 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 80% 单户总仓位帽重判：还有 1/6 户在上方（最高 COMPOSITE-CE-01 仓位 87.0%，超 7.0pp）。按同一算法折算，已能折算的 1 户合计高出 70010 元（其中 COMPOSITE-CE-01 一户 70010 元）。",
+  "sentence": "市场状态 RED 把新增风险的股票敞口压在上限 20%。（这顶帽子按 2026-12-09 的时钟铸出，但 heat@2026-12-07 落后一天——帽值混着两个日子的读数，不能当作同一天的帽子读。）（账户文件里另写着 20%（paper_engine），那是另一条规则——风配3 R-配3（跌破 MA250 且自 250 日高点回撤≥20% 才压到 20%）——不是同一顶帽子的矛盾读数。） 3/6 个阶梯管辖账户站在帽子上方；最高的是 COMPOSITE-CE-01，仓位 76.9%（超 56.9pp，是帽子的 3.85 倍）。该户上一交易日 87.0%。按帽子折算，已能折算的 3 户合计高出 1204625 元（其中 COMPOSITE-CE-01 一户 567403 元）。帽子只挡新开仓，并不强制卖出。按铁律 2 的 20% 单户总仓位帽重判：还有 3/6 户在上方（最高 COMPOSITE-CE-01 仓位 76.9%，超 56.9pp）。这两顶帽子折算的是同一批账户、同一笔钱（就是上面那 1204625 元），不是第二处亏空。",
   "cap": 0.2,
   "cap_verdict": "CAP_SOURCES_AGREE",
   "book_verdict": "ABOVE_CAP",
@@ -2079,18 +2104,30 @@
   "n_above": 3,
   "widest_above": {
    "name": "COMPOSITE-CE-01",
-   "deployed_weight": 0.8701,
-   "gap_pp": 67.01,
-   "multiple_of_cap": 4.35
+   "deployed_weight": 0.7693,
+   "gap_pp": 56.93,
+   "multiple_of_cap": 3.85
   },
   "state": "RED",
-  "priced_on": "2026-12-08",
+  "priced_on": "2026-12-09",
+  "clock_axis": {
+   "verdict": "CAP_MINTED_ON_STALE_AXIS",
+   "bar": "2026-12-09",
+   "heat_asof": "2026-12-07",
+   "heat_stale": true,
+   "declared_cap": 0.2,
+   "cap_matches_ladder": true,
+   "stale_axes": [
+    "heat@2026-12-07"
+   ],
+   "problem": null
+  },
   "trim_toll": {
    "status": "ok",
    "source": "results/etf_book_cap_trim_toll.json",
    "sentence": "帽子的价目表：沿 β 面 69 个窗里 24 个超帽、累计多拿 2,631,404 元，严格跟着帽子卖光再买回付 4,210 元，净值的 0.42%；今天这笔要卖 19,543 元（144 手整手·往返 31 元），还不到帽子自己的噪声带 58,920 元（±5.9pp），按日读数属尺子分辨率以内（trim 账截止 2026-11-24）",
    "evidence_cutoff": "2026-11-24",
-   "generated": "2026-12-08T19:26:27",
+   "generated": "2026-12-09T08:41:09",
    "verdict_day": "TRIM_IS_INSIDE_THE_RULER",
    "verdict_path": "CAP_BINDS_SOME_WINDOWS",
    "trim_cny": 19543.03,
@@ -2104,19 +2141,19 @@
  },
  "etf_book": {
   "status": "ok",
-  "priced_bar": "2026-12-08",
-  "book_decided_at": "2026-11-11",
-  "next_rebalance_date": "2026-12-09",
+  "priced_bar": "2026-12-09",
+  "book_decided_at": "2026-12-09",
+  "next_rebalance_date": null,
   "capital_cny": 1000000.0,
-  "book_amount_cny": 431230.7,
-  "cash_amount_cny": 568769.3,
+  "book_amount_cny": 431180.4,
+  "cash_amount_cny": 568819.6,
   "n_hold": 5,
   "k_now": 0.431646,
   "today_action": {
-   "mode": "hold",
+   "mode": "rebalance",
    "holding": true,
-   "book_decided_at": "2026-11-11",
-   "priced_bar": "2026-12-08",
+   "book_decided_at": "2026-12-09",
+   "priced_bar": "2026-12-09",
    "next_trade_date": "2026-12-09",
    "trade_day_is_today": true,
    "cost_if_retraded_pct_per_year": 17.27,
@@ -2131,7 +2168,7 @@
    "book_bar": "2026-11-11",
    "book_n_hold": 12,
    "ticket_n_hold": 5,
-   "names_overlap": 5
+   "names_overlap": 2
   },
   "vs_basket": {
    "bar": "2026-12-08",
@@ -2154,7 +2191,7 @@
     },
     "years_for_80pct_power": {
      "pre-2020 measured alpha (single arm)": 133.3,
-     "in-window measured alpha (single arm)": 15.5
+     "in-window measured alpha (single arm)": 15.2
     },
     "candidate_sources": {
      "pre-2020 measured alpha (single arm)": {
@@ -2165,7 +2202,7 @@
      "in-window measured alpha (single arm)": {
       "file": "results/etf_book_spanning.json",
       "field": "arms.book.full.alpha_annual",
-      "edge_pp_per_year": 5.95
+      "edge_pp_per_year": 6.02
      }
     }
    }
@@ -2215,7 +2252,7 @@
      "universe",
      "window"
     ],
-    "why": "the table's rows are not one ruler: window +4.46pp、universe +0.43pp、ordering -0.41pp per year on the book the operator actually holds. The gap between the top row and the card row is the sum of these dials, not a property of the strategy.",
+    "why": "the table's rows are not one ruler: window +4.40pp、universe +0.43pp、ordering -0.64pp per year on the book the operator actually holds. The gap between the top row and the card row is the sum of these dials, not a property of the strategy.",
     "criteria": "ROWS_NOT_COMPARABLE iff at least one dial moves the held config by >= tol_pp_per_year on at least one window; SAME_RULER if none does. The published gap between row 1 and row 3 is decomposed into these dials, and no dial's price is inferred from another."
    }
   },
@@ -2223,8 +2260,8 @@
    "status": "ok",
    "artifact": "results/etf_book_premium_leak.json",
    "ticket": "TICKET-2026-12-08.json",
-   "sheet_ticket": "TICKET-2026-12-08.json",
-   "ticket_matches_sheet": true,
+   "sheet_ticket": "TICKET-2026-12-09.json",
+   "ticket_matches_sheet": false,
    "session": "2026-12-08",
    "ticket_session": "2026-12-08",
    "session_match": true,
@@ -2307,39 +2344,39 @@
   },
   "order": [
    {
-    "symbol": "510760",
-    "class_zh": "A股",
-    "lots": 679,
-    "amount_cny": 86233.0,
-    "price": 1.27
-   },
-   {
     "symbol": "512040",
     "class_zh": "A股",
-    "lots": 706,
-    "amount_cny": 86273.2,
-    "price": 1.222
+    "lots": 709,
+    "amount_cny": 86214.4,
+    "price": 1.216
    },
    {
-    "symbol": "159655",
-    "class_zh": "跨境",
-    "lots": 447,
-    "amount_cny": 86136.9,
-    "price": 1.927
+    "symbol": "159209",
+    "class_zh": "A股",
+    "lots": 797,
+    "amount_cny": 86315.1,
+    "price": 1.083
    },
    {
-    "symbol": "513690",
-    "class_zh": "跨境",
-    "lots": 774,
-    "amount_cny": 86301.0,
-    "price": 1.115
+    "symbol": "510100",
+    "class_zh": "A股",
+    "lots": 297,
+    "amount_cny": 86159.7,
+    "price": 2.901
    },
    {
-    "symbol": "159519",
-    "class_zh": "跨境",
-    "lots": 513,
-    "amount_cny": 86286.6,
-    "price": 1.682
+    "symbol": "159207",
+    "class_zh": "A股",
+    "lots": 708,
+    "amount_cny": 86234.4,
+    "price": 1.218
+   },
+   {
+    "symbol": "159758",
+    "class_zh": "A股",
+    "lots": 844,
+    "amount_cny": 86256.8,
+    "price": 1.022
    }
   ],
   "feed_status": "current",

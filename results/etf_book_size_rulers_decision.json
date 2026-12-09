@@ -16,89 +16,89 @@
    "delta_vs_now_pp": 2.5
   },
   "window": {
-   "k": 0.749008,
-   "delta_vs_now_pp": 31.74
+   "k": 0.411747,
+   "delta_vs_now_pp": -1.99
   },
   "universe": {
    "k": 0.431646,
    "delta_vs_now_pp": -0.0
   },
   "window_x_universe": {
-   "k": 0.667178,
-   "delta_vs_now_pp": 23.55
+   "k": 0.402137,
+   "delta_vs_now_pp": -2.95
   },
   "denominator": {
-   "k": 0.343508,
-   "delta_vs_now_pp": -8.81
+   "k": 0.291915,
+   "delta_vs_now_pp": -13.97
   }
  },
- "k_floor": 0.343508,
+ "k_floor": 0.291915,
  "k_floor_semantics": "min k across every ruler (NOT the issued floor; see k_issued)",
  "k_issued": 0.431646,
  "k_issued_cell": "universe",
- "k_ceiling": 0.749008,
- "deployed_floor_cny": 343508.04,
- "deployed_ceiling_cny": 749007.89,
- "range_pp": 40.55,
- "widest_mover": "window",
- "widest_mover_pp": 31.74,
- "n_below_money": 1,
- "n_above_money": 3,
+ "k_ceiling": 0.45663,
+ "deployed_floor_cny": 291914.98,
+ "deployed_ceiling_cny": 456630.29,
+ "range_pp": 16.47,
+ "widest_mover": "denominator",
+ "widest_mover_pp": -13.97,
+ "n_below_money": 3,
+ "n_above_money": 1,
  "the_size_in_force_is_the_floor": false,
  "the_size_in_force_is_the_ceiling": false,
  "verdict": "SIZE_IS_A_RULER_CHOICE",
- "sentence": "the same rule priced on the same panel lands between k=0.343508 and k=0.749008 (40.55pp of range, widest mover=window +31.74pp); the money sits inside that range at k=0.431646 -- 1 readings below it, 3 above it, floor CNY 343,508 against CNY 431,646 deployed",
+ "sentence": "the same rule priced on the same panel lands between k=0.291915 and k=0.456630 (16.47pp of range, widest mover=denominator -13.97pp); the money sits inside that range at k=0.431646 -- 3 readings below it, 1 above it, floor CNY 291,915 against CNY 431,646 deployed",
  "face": "etf_book_size_rulers_decision",
- "evidence_cutoff": "2026-12-08",
- "ticket_file": "TICKET-2026-12-08.json",
- "decision_date": "2026-12-09",
- "decision_date_source": "next_decision_clock",
+ "evidence_cutoff": "2026-12-09",
+ "ticket_file": "TICKET-2026-12-09.json",
+ "decision_date": "2026-11-11",
+ "decision_date_source": "fallback_inline",
  "decision_date_rolling": null,
- "decision_date_why": "",
+ "decision_date_why": "官方日历里 '2026-12-09' 之后没有落在相位 0 的交易日",
  "beta_target": 0.2,
  "panel_work": "run",
  "market_proxy": "510300",
  "window": {
-  "first": "2023-09-01",
-  "last": "2026-11-11",
-  "limited_by": "159519"
+  "first": "2025-04-10",
+  "last": "2026-12-09",
+  "limited_by": "159207"
  },
  "cells": {
   "baseline_published": {
-   "beta": 0.4379910969819878,
-   "k": 0.4566302862732046,
-   "k_today": 0.4566302862732046,
-   "beta_today": 0.4379910969819878,
+   "beta": 0.43799109698198785,
+   "k": 0.45663028627320457,
+   "k_today": 0.45663028627320457,
+   "beta_today": 0.43799109698198785,
    "as_of_bar": "2026-11-20",
-   "bars": 1680,
+   "bars": 1681,
    "universe": "all classes on the panel",
    "window": "full"
   },
   "window": {
-   "beta": 0.2670198829432382,
-   "k": 0.749007893327985,
-   "bars": 771,
+   "beta": 0.4857352638632671,
+   "k": 0.4117469224064806,
+   "bars": 406,
    "universe": "all classes on the panel",
-   "window": "common (2023-09-01..2026-11-11)"
+   "window": "common (2025-04-10..2026-12-09)"
   },
   "universe": {
    "beta": 0.4633428230180445,
    "k": 0.43164583557650393,
-   "bars": 1680,
+   "bars": 1681,
    "universe": "graded (equity,commodity,convertible)",
    "window": "full"
   },
   "window_x_universe": {
-   "beta": 0.29977022545842275,
-   "k": 0.6671776681428271,
-   "bars": 771,
+   "beta": 0.49734289898233686,
+   "k": 0.4021370374629658,
+   "bars": 406,
    "universe": "graded (equity,commodity,convertible)",
-   "window": "common (2023-09-01..2026-11-11)"
+   "window": "common (2025-04-10..2026-12-09)"
   },
   "denominator": {
-   "beta": 0.582228,
-   "k": 0.3435080415232521,
-   "bars": 771,
+   "beta": 0.685131,
+   "k": 0.29191497684384443,
+   "bars": 406,
    "universe": "today's 5 names, 100% invested",
    "window": "common",
    "note": "static composition, not a path: only comparable with the path rows because it is divided by covered weight"
@@ -127,19 +127,19 @@
   "ticket_k_reproduced": true,
   "ticket_book_amount_is_k_times_nav_minus_lots": true,
   "window_recomputed_matches_receipt": true,
-  "graded_k_reproduces_split_receipt": null
+  "graded_k_reproduces_split_receipt": true
  },
  "identity_broken": [],
- "graded_split_receipt_ticket": "TICKET-2026-12-07.json",
- "graded_split_leg_note": "graded k not judged here: the split receipt priced TICKET-2026-12-07.json, this table TICKET-2026-12-08.json (its own chain leg rebuilds it)",
+ "graded_split_receipt_ticket": "TICKET-2026-12-09.json",
+ "graded_split_leg_note": null,
  "ticket_k_reproduced_on_bar": "2026-11-20",
- "ticket_book_decided_at": "2026-11-11",
+ "ticket_book_decided_at": "2026-12-09",
  "prereg_requirements": [
   "1. fix the ruler before looking: which window (common vs full) and which universe (all vs graded) is the declared measurement universe",
   "2. fix the denominator rule (path beta, or static mix divided by covered weight) and forbid mixing the two inside one table",
   "3. if the declared size is the floor rather than the ceiling, sign the risk budget it implies (target 0.20 is a budget, not an optimum -- r1447)",
-  "4. carry the chosen size into the 2026-12-09 ticket and print the three unused readings next to it so the choice stays visible"
+  "4. carry the chosen size into the 2026-11-11 ticket and print the three unused readings next to it so the choice stays visible"
  ],
- "elapsed_sec": 43.4,
- "generated": "2026-12-08T18:35:35+0800"
+ "elapsed_sec": 52.8,
+ "generated": "2026-12-09T18:53:55+0800"
 }

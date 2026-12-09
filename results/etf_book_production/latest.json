@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-09 07:44:03",
- "evidence_cutoff": "2026-12-08",
+ "ts": "2026-12-09 18:28:50",
+ "evidence_cutoff": "2026-12-09",
  "feed_status": {
-  "ticket_bar": "2026-12-08",
-  "expected_bar": "2026-12-08",
+  "ticket_bar": "2026-12-09",
+  "expected_bar": "2026-12-09",
   "lag_days": 0,
   "status": "current",
   "detail": "the ticket is priced on the newest official bar that must exist"
@@ -17,11 +17,11 @@
   "sentence": "本面的数字算在**已修复**的面板上：**169 处**单日超过 35% 的报价翻转（份额变动被读成暴跌，涉及 159 只票）在任何测量之前都已抹平为 0% 日（`etf_equity_alpha.repair_flips`）。本面板 1657 列。修与不修的差额已单独立面：results/etf_book_flip_contamination.json。",
   "neutralised": true,
   "panel_digest": {
-   "digest": "432dfe8c4783e23d",
-   "dates": 5297,
+   "digest": "5faf51a35964bfd8",
+   "dates": 5298,
    "columns": 1657,
    "first": "2005-02-23",
-   "last": "2026-12-08",
+   "last": "2026-12-09",
    "blocks": [
     "close",
     "open",
@@ -166,8 +166,8 @@
   "signflip": {
    "artifact": "results/etf_book_arms_signflip.json",
    "status": "ok",
-   "detail": "3 of 4 published REJECTs stand on their own cells (buffer_k05_cost20, cost20, cost40); the rest are inside sign noise and must not be read as findings",
-   "n_reject": 4,
+   "detail": "all 3 REJECTs keep their median beyond the family-wise threshold under exact sign flipping, so their cells agree on a direction that noise does not",
+   "n_reject": 3,
    "n_reject_standing": 3,
    "standing": [
     "buffer_k05_cost20",
@@ -175,14 +175,15 @@
     "cost40"
    ],
    "overturned": [
-    "buffer_k10",
+    "buffer_k20",
+    "buffer_k40",
     "cost0",
     "cost05"
    ],
-   "overstated": [
-    "buffer_k10"
-   ],
+   "overstated": [],
    "understated": [
+    "buffer_k20",
+    "buffer_k40",
     "cost0",
     "cost05"
    ],
@@ -210,22 +211,22 @@
     },
     {
      "arm": "buffer_k10",
-     "frozen_label": "REJECT",
-     "verdict": "NOT-SEPARABLE",
-     "sign_cells": 12,
-     "cells_positive": 5
-    },
-    {
-     "arm": "buffer_k20",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
      "cells_positive": 9
     },
     {
+     "arm": "buffer_k20",
+     "frozen_label": "NOT-SEPARABLE",
+     "verdict": "SPLIT",
+     "sign_cells": 11,
+     "cells_positive": 9
+    },
+    {
      "arm": "buffer_k40",
      "frozen_label": "NOT-SEPARABLE",
-     "verdict": "NOT-SEPARABLE",
+     "verdict": "SPLIT",
      "sign_cells": 12,
      "cells_positive": 10
     },
@@ -258,7 +259,7 @@
      "cells_positive": 0
     }
    ],
-   "verdict": "SOME_REJECTS_STAND",
+   "verdict": "EVERY_PUBLISHED_REJECT_STANDS",
    "evidence_cutoff": "2026-12-08",
    "bar_now": "2026-12-08"
   },
@@ -292,26 +293,26 @@
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.387pp at k=0.30 (slope +1.398, intercept -0.032); the harvested arm's own 12 cells say +0.657pp (median); gap +0.270pp against tolerance 0.178pp = 3.0x the fit's largest in-sample residual (0.059pp, floored at 0.05); cell spread of the same arm: -0.730 .. +1.440pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
+   "detail": "the fit says +0.350pp at k=0.30 (slope +1.280, intercept -0.033); the harvested arm's own 12 cells say +0.657pp (median); gap +0.307pp against tolerance 0.248pp = 3.0x the fit's largest in-sample residual (0.083pp, floored at 0.05); cell spread of the same arm: -0.730 .. +1.440pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
    "verdict": "REFUTED",
    "buffer_k": 0.3,
-   "predicted_pp": 0.387,
+   "predicted_pp": 0.35,
    "observed_pp": 0.657,
-   "gap_pp": 0.27,
-   "tolerance_pp": 0.178,
+   "gap_pp": 0.307,
+   "tolerance_pp": 0.248,
    "evidence_cutoff": "2026-10-29"
   }
  },
  "priced_faces": {
   "faces": {
-   "card": "2026-12-08",
+   "card": "2026-12-09",
    "ticket": "2026-12-08",
    "page": "2026-12-08"
   },
-  "verdict": "SAME_DAY",
-  "detail": "all three papers priced the 2026-12-08 bar",
+  "verdict": "DIFFERENT_DAYS",
+  "detail": "priced on different bars: card 2026-12-09 / ticket 2026-12-08 / page 2026-12-08",
   "missing": [],
-  "same_day": true
+  "same_day": false
  },
  "live_book": {
   "available": true,
@@ -322,12 +323,12 @@
   "card_rule": "vol",
   "ticket_k": 0.431646,
   "ticket_is_prefix_of_card": true,
-  "same_priced_bar": true,
+  "same_priced_bar": false,
   "same_priced_bar_then": true,
   "card_bar_then": "2026-12-08",
   "gap_pp": -1.4,
   "source": "results/etf_book_order/latest.json",
-  "card_bar": "2026-12-08"
+  "card_bar": "2026-12-09"
  },
  "script": "scripts/etf_book_production.py",
  "config": {
@@ -348,8 +349,8 @@
  "backtest": {
   "n5_base": {
    "full": {
-    "cagr": 0.1569,
-    "sharpe": 1.01,
+    "cagr": 0.158,
+    "sharpe": 1.016,
     "maxdd": -0.1577,
     "vol": 0.1635,
     "years": 6.93
@@ -362,8 +363,8 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2224,
-    "sharpe": 1.413,
+    "cagr": 0.2253,
+    "sharpe": 1.428,
     "maxdd": -0.1577,
     "vol": 0.1569,
     "years": 2.93
@@ -375,8 +376,8 @@
   },
   "n5_vt08": {
    "full": {
-    "cagr": 0.1137,
-    "sharpe": 1.121,
+    "cagr": 0.1146,
+    "sharpe": 1.129,
     "maxdd": -0.1021,
     "vol": 0.1049,
     "years": 6.93
@@ -389,8 +390,8 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.189,
-    "sharpe": 1.728,
+    "cagr": 0.1914,
+    "sharpe": 1.747,
     "maxdd": -0.1021,
     "vol": 0.1078,
     "years": 2.93
@@ -402,8 +403,8 @@
   },
   "n8_base": {
    "full": {
-    "cagr": 0.1489,
-    "sharpe": 0.991,
+    "cagr": 0.1501,
+    "sharpe": 0.998,
     "maxdd": -0.1598,
     "vol": 0.1585,
     "years": 6.93
@@ -416,10 +417,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2331,
-    "sharpe": 1.485,
+    "cagr": 0.2361,
+    "sharpe": 1.501,
     "maxdd": -0.1481,
-    "vol": 0.1553,
+    "vol": 0.1552,
     "years": 2.93
    },
    "turnover_per_decision": 1.378,
@@ -429,8 +430,8 @@
   },
   "n8_vt08": {
    "full": {
-    "cagr": 0.1055,
-    "sharpe": 1.055,
+    "cagr": 0.1065,
+    "sharpe": 1.063,
     "maxdd": -0.1056,
     "vol": 0.1042,
     "years": 6.93
@@ -443,8 +444,8 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1869,
-    "sharpe": 1.729,
+    "cagr": 0.1893,
+    "sharpe": 1.749,
     "maxdd": -0.1014,
     "vol": 0.1066,
     "years": 2.93
@@ -456,10 +457,10 @@
   },
   "n12_base": {
    "full": {
-    "cagr": 0.1429,
-    "sharpe": 0.99,
+    "cagr": 0.144,
+    "sharpe": 0.997,
     "maxdd": -0.1514,
-    "vol": 0.1522,
+    "vol": 0.1521,
     "years": 6.93
    },
    "is": {
@@ -470,10 +471,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2305,
-    "sharpe": 1.539,
+    "cagr": 0.2331,
+    "sharpe": 1.554,
     "maxdd": -0.122,
-    "vol": 0.1476,
+    "vol": 0.1475,
     "years": 2.93
    },
    "turnover_per_decision": 1.262,
@@ -483,8 +484,8 @@
   },
   "n12_vt08": {
    "full": {
-    "cagr": 0.0952,
-    "sharpe": 0.983,
+    "cagr": 0.0962,
+    "sharpe": 0.992,
     "maxdd": -0.1132,
     "vol": 0.1015,
     "years": 6.93
@@ -497,8 +498,8 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1732,
-    "sharpe": 1.637,
+    "cagr": 0.1755,
+    "sharpe": 1.656,
     "maxdd": -0.1031,
     "vol": 0.1051,
     "years": 2.93
@@ -510,8 +511,8 @@
   },
   "n12_vt08_declared": {
    "full": {
-    "cagr": 0.0822,
-    "sharpe": 0.856,
+    "cagr": 0.0828,
+    "sharpe": 0.862,
     "maxdd": -0.1664,
     "vol": 0.1021,
     "years": 6.93
@@ -524,8 +525,8 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1658,
-    "sharpe": 1.589,
+    "cagr": 0.1673,
+    "sharpe": 1.602,
     "maxdd": -0.1133,
     "vol": 0.104,
     "years": 2.93
@@ -558,10 +559,10 @@
   "headline": "target 8% -> delivered 10.2% over the full window (1.27x)"
  },
  "execution_basis": {
-  "as_coded_cagr": 0.0952,
-  "declared_cagr": 0.0822,
-  "as_coded_sharpe": 0.983,
-  "declared_sharpe": 0.856,
+  "as_coded_cagr": 0.0962,
+  "declared_cagr": 0.0828,
+  "as_coded_sharpe": 0.992,
+  "declared_sharpe": 0.862,
   "as_coded_maxdd": -0.1132,
   "declared_maxdd": -0.1664,
   "tol_pp": 0.25,
@@ -569,9 +570,9 @@
    "as_coded": "score(bar d) selects, the book earns open[d] -> open[d+1]",
    "declared": "score(bar d-1) selects, the book earns open[d] -> open[d+1]"
   },
-  "gap_pp": 1.3,
+  "gap_pp": 1.34,
   "verdict": "SAME_OPEN_ARM",
-  "sentence": "**Execution basis: the as-coded row is the arm this book cannot actually trade.** It ranks on bar d's close and is paid bar d's *open* -- a price set before the information it ranks on. The fill the card itself declares (*decide at close t, fill at open t+1*) earns **8.22%/yr, Sharpe 0.86, max drawdown -16.6%**, i.e. 1.30pp/yr below the printed cell; size positions off the declared arm and read the printed one as an upper bound the desk cannot reach."
+  "sentence": "**Execution basis: the as-coded row is the arm this book cannot actually trade.** It ranks on bar d's close and is paid bar d's *open* -- a price set before the information it ranks on. The fill the card itself declares (*decide at close t, fill at open t+1*) earns **8.28%/yr, Sharpe 0.86, max drawdown -16.6%**, i.e. 1.34pp/yr below the printed cell; size positions off the declared arm and read the printed one as an upper bound the desk cannot reach."
  },
  "research_exhaustion": {
   "artifact": "results/etf_book_production/latest.json",
@@ -647,161 +648,161 @@
   "tail_is_mostly_a_middle_effect": true
  },
  "sheet": {
-  "as_of_bar": "2026-12-08",
-  "decision": "HOLD: 1 bars until the next decision point",
-  "is_grid_decision_bar": false,
-  "last_decision_bar": "2026-11-11",
-  "book_decided_at": "2026-11-11",
-  "bars_until_next_decision": 1,
+  "as_of_bar": "2026-12-09",
+  "decision": "REBALANCE: this bar's close is a decision point -- place at next open",
+  "is_grid_decision_bar": true,
+  "last_decision_bar": "2026-12-09",
+  "book_decided_at": "2026-12-09",
+  "bars_until_next_decision": 0,
   "capital_cny": 1000000.0,
   "target_vol": 0.08,
-  "realised_book_vol_60d": 0.088,
-  "risk_scale": 0.9094,
-  "cash_weight": 0.0906,
-  "cash_amount_cny": 90616.0,
-  "cash_executable_cny": 91579.0,
+  "realised_book_vol_60d": 0.0949,
+  "risk_scale": 0.8428,
+  "cash_weight": 0.1572,
+  "cash_amount_cny": 157216.0,
+  "cash_executable_cny": 158001.0,
   "amount_column": "executable",
-  "book_target_cny": 909384.0,
-  "book_executable_cny": 908421.0,
-  "lot_residual_cny": 963.0,
-  "lot_residual_pct_nav": 0.0963,
+  "book_target_cny": 842784.0,
+  "book_executable_cny": 841999.0,
+  "lot_residual_cny": 785.0,
+  "lot_residual_pct_nav": 0.0785,
   "legs": [
-   {
-    "symbol": "510760",
-    "name": "上证指数ETF国泰",
-    "class": "equity",
-    "score": 0.644,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.27,
-    "lots_100": 59600,
-    "actual_amount_cny": 75692.0
-   },
    {
     "symbol": "512040",
     "name": "价值ETF富国",
     "class": "equity",
-    "score": 0.5982,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.222,
-    "lots_100": 62000,
-    "actual_amount_cny": 75764.0
+    "score": 0.7779,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.216,
+    "lots_100": 57700,
+    "actual_amount_cny": 70163.0
    },
    {
-    "symbol": "159655",
-    "name": "标普500ETF华夏",
+    "symbol": "159209",
+    "name": "红利质量ETF招商",
     "class": "equity",
-    "score": 0.5938,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.927,
-    "lots_100": 39300,
-    "actual_amount_cny": 75731.0
+    "score": 0.6673,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.083,
+    "lots_100": 64800,
+    "actual_amount_cny": 70178.0
    },
    {
-    "symbol": "513690",
-    "name": "港股红利ETF博时",
+    "symbol": "510100",
+    "name": "上证50ETF易方达",
     "class": "equity",
-    "score": 0.59,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.115,
-    "lots_100": 67900,
-    "actual_amount_cny": 75708.0
-   },
-   {
-    "symbol": "159519",
-    "name": "港股国企ETF国泰",
-    "class": "equity",
-    "score": 0.5889,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.6820000000000002,
-    "lots_100": 45000,
-    "actual_amount_cny": 75690.0
-   },
-   {
-    "symbol": "513650",
-    "name": "标普500ETF南方",
-    "class": "equity",
-    "score": 0.5802,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.918,
-    "lots_100": 39500,
-    "actual_amount_cny": 75761.0
-   },
-   {
-    "symbol": "510210",
-    "name": "上证指数ETF富国",
-    "class": "equity",
-    "score": 0.566,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 0.9490000000000001,
-    "lots_100": 79800,
-    "actual_amount_cny": 75730.0
-   },
-   {
-    "symbol": "562060",
-    "name": "标普A股红利ETF华宝",
-    "class": "equity",
-    "score": 0.5599,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 0.627,
-    "lots_100": 120800,
-    "actual_amount_cny": 75742.0
-   },
-   {
-    "symbol": "513630",
-    "name": "港股低波红利ETF摩根",
-    "class": "equity",
-    "score": 0.5397,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.5690000000000002,
-    "lots_100": 48200,
-    "actual_amount_cny": 75626.0
+    "score": 0.6279,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 2.901,
+    "lots_100": 24200,
+    "actual_amount_cny": 70204.0
    },
    {
     "symbol": "159207",
     "name": "高股息ETF广发",
     "class": "equity",
-    "score": 0.5361,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 1.227,
-    "lots_100": 61700,
-    "actual_amount_cny": 75706.0
+    "score": 0.6164,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.218,
+    "lots_100": 57600,
+    "actual_amount_cny": 70157.0
+   },
+   {
+    "symbol": "159758",
+    "name": "红利质量ETF华夏",
+    "class": "equity",
+    "score": 0.5875,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.022,
+    "lots_100": 68700,
+    "actual_amount_cny": 70211.0
+   },
+   {
+    "symbol": "562060",
+    "name": "标普A股红利ETF华宝",
+    "class": "equity",
+    "score": 0.5529,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 0.621,
+    "lots_100": 113000,
+    "actual_amount_cny": 70173.0
+   },
+   {
+    "symbol": "159569",
+    "name": "港股红利低波ETF景顺",
+    "class": "equity",
+    "score": 0.5411,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.345,
+    "lots_100": 52200,
+    "actual_amount_cny": 70209.0
+   },
+   {
+    "symbol": "515300",
+    "name": "300红利低波ETF嘉实",
+    "class": "equity",
+    "score": 0.5259,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.412,
+    "lots_100": 49700,
+    "actual_amount_cny": 70176.0
+   },
+   {
+    "symbol": "561580",
+    "name": "央企红利ETF华泰柏瑞",
+    "class": "equity",
+    "score": 0.5206,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.302,
+    "lots_100": 53900,
+    "actual_amount_cny": 70178.0
+   },
+   {
+    "symbol": "159549",
+    "name": "红利低波ETF天弘",
+    "class": "equity",
+    "score": 0.515,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.253,
+    "lots_100": 56000,
+    "actual_amount_cny": 70168.0
    },
    {
     "symbol": "513500",
     "name": "标普500ETF博时",
     "class": "equity",
-    "score": 0.5315,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 2.555,
-    "lots_100": 29600,
-    "actual_amount_cny": 75628.0
+    "score": 0.5039,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 2.546,
+    "lots_100": 27500,
+    "actual_amount_cny": 70015.0
    },
    {
-    "symbol": "511180",
-    "name": "可转债ETF海富通",
-    "class": "convertible",
-    "score": 0.5312,
-    "weight": 0.0758,
-    "amount_cny": 75782.0,
-    "ref_price": 11.29,
-    "lots_100": 6700,
-    "actual_amount_cny": 75643.0
+    "symbol": "159697",
+    "name": "石油ETF鹏华",
+    "class": "equity",
+    "score": 0.4945,
+    "weight": 0.0702,
+    "amount_cny": 70232.0,
+    "ref_price": 1.2309999999999999,
+    "lots_100": 57000,
+    "actual_amount_cny": 70167.0
    }
   ]
  },
  "caveats": [
-  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -25.0% and -18.3% and the share of resamples worse than -20% between 2.1% and 15.9%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-08.json.",
+  "THE DRAWDOWN LINE ABOVE IS A MEDIAN, NOT A TAIL: it is priced on one ordering of the trading days. Bootstrapping this book's own return path at blocks 1/5/10/20/40/60/120/250 (the block is a free parameter) puts the 5th-percentile drawdown between -25.0% and -18.3% and the share of resamples worse than -20% between 2.1% and 15.9%. Size against the p5 column. See results/etf_book_bootstrap/BLOCKS-2026-12-08.json (band priced on the 2026-12-08 bar, older than this card's 2026-12-09 -- stale, its tail can only be too narrow).",
   "THE SIX FACTOR DIRECTIONS WERE CHOSEN WITH HINDSIGHT: every published number here uses a fixed sign block, and those signs are exactly this panel's full-sample IC signs (6 of 6 factors match). Re-priced with signs estimated only from already-realised windows, the same engine returns -10.67%/yr (Sharpe -0.40) against +6.09%/yr (+0.65) for the fixed signs -- and reversing the trailing sign does not recover it (-1.93%/yr). Read the headline as the size of a period, not the size of a rule. See results/etf_sign_pit.json.",
   "ONE REGIME, NOT A VERIFIED EDGE: on the 223 ETFs that existed before 2020, priced 2015-2019 (a window this card never covered) the same engine returned -4.97%/yr against +4.05%/yr equal weight = -9.02pp excess, worse in 6 of 6 grid cells, random-score p=0.99. The published CAGR is the 2020+ regime, not a property of the factors. That cell is bond-inclusive, 5 names wide and has no sizing rule; 'The 2015-2019 reconciliation' below prices what each of those differences is worth. See results/etf_book_pre2020.json.",
   "THE COMMODITY SLEEVE IS MOSTLY METAL BETA WITH A MODEST RANKING OVERLAY: it produced 30.1% of gross return; the same engine restricted to the 41 commodity ETFs returned +16.31%/yr against +11.45%/yr for holding those names equally (+4.86pp), and the deepest-turnover commodity name (518880) returned +13.91%/yr passively, i.e. the book beat holding the metal by +2.40pp. Read the sleeve as commodity/gold exposure plus a small selection add-on, not a commodity ranking that pays. See results/etf_book_commodity_split.json.",

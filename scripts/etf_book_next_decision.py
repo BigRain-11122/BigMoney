@@ -120,16 +120,24 @@ def phase_of(days, bar, rebal):
 
 
 def next_grid(days, as_of, phase, rebal):
-    """First official session after `as_of` that lands on `phase`."""
+    """First official session after `as_of` that lands on `phase`.
+
+    r2665: when the calendar runs out before that session exists, the answer is not a date
+    and must not be dressed as one -- the caller gets `exhausted` plus the tail it saw, so
+    the face can say "the calendar ends before the next grid bar" instead of raising on a
+    None (2026-12-09: the sheet's bar reached the tail and this crashed etf_book_order).
+    """
     i = index_of(days, as_of)
     if i is None or phase is None:
-        return {"bar": None, "bars_away": None, "index": None}
+        return {"bar": None, "bars_away": None, "index": None, "exhausted": False}
     j = i + 1
     while j < len(days):
         if j % int(rebal) == int(phase):
-            return {"bar": days[j], "bars_away": j - i, "index": j}
+            return {"bar": days[j], "bars_away": j - i, "index": j, "exhausted": False}
         j += 1
-    return {"bar": None, "bars_away": None, "index": None}
+    return {"bar": None, "bars_away": None, "index": None, "exhausted": True,
+            "as_of_index": i, "scanned": max(0, len(days) - 1 - i),
+            "calendar_last": days[-1] if days else None}
 
 
 def bars_between(days, a, b):
@@ -287,14 +295,31 @@ def assess(now=None, days=None, faces=None, rebal=None):
     else:
         nxt = next_grid(days, as_of, phase, rebal)
         grid.update({"next_bar": nxt["bar"], "bars_away": nxt["bars_away"]})
+        if nxt["bar"] is None:
+            # r2665: an empty answer has a reason, and the reason has to reach the reader
+            # (a silent `why` was what made sentence() crash on %d with None).
+            grid["why"] = (
+                "官方日历止于 %s：从 %s（第 %d 根）起只剩 %d 个交易日，"
+                "排不到下一个相位日（每 %d 根一次）——日历推进越过下一个相位日后再问"
+                % (nxt.get("calendar_last") or (days[-1] if days else "?"), as_of,
+                   int(nxt.get("as_of_index") or 0) + 1, int(nxt.get("scanned") or 0), rebal))
         # the panel-start rule (index 0 of the calendar) should agree; when it does not, the
         # anchor won and the disagreement is published rather than averaged away.
         origin = next_grid(days, as_of, 0, rebal)
-        grid["crosscheck"] = {"rule": "official calendar origin mod rebal == 0",
-                              "next_bar": origin["bar"],
-                              "agrees": origin["bar"] == nxt["bar"],
-                              "note": ("面板起点与日历原点同相位" if origin["bar"] == nxt["bar"]
-                                       else "同一天，两条规则的答案不同——锚点为准，差异随件披露")}
+        if nxt["bar"] is None and origin["bar"] is None:
+            # two unreadable rules are not an agreement (r2665: `None == None` printed True)
+            cross = {"rule": "official calendar origin mod rebal == 0", "next_bar": None,
+                     "agrees": None,
+                     "note": "两条规则都排不出下一根（日历尾部不足一个网格周期），这不是一致"}
+        elif origin["bar"] == nxt["bar"]:
+            cross = {"rule": "official calendar origin mod rebal == 0",
+                     "next_bar": origin["bar"], "agrees": True,
+                     "note": "面板起点与日历原点同相位"}
+        else:
+            cross = {"rule": "official calendar origin mod rebal == 0",
+                     "next_bar": origin["bar"], "agrees": False,
+                     "note": "同一天，两条规则的答案不同——锚点为准，差异随件披露"}
+        grid["crosscheck"] = cross
 
     for c in claims:
         c["bars_from_sheet"] = (bars_between(days, as_of, c["printed"])
@@ -349,8 +374,11 @@ def assess(now=None, days=None, faces=None, rebal=None):
 
 def sentence(face):
     g = face["grid"]
-    if g["next_bar"] is None and g["why"]:
-        return "下一根决策 bar 读不出来：%s。" % g["why"]
+    if g["next_bar"] is None:
+        # r2665: one branch for every empty answer -- `why` being empty must not fall through
+        # into the %d below (that crash took the whole order ticket down on 2026-12-09).
+        why = g.get("why") or "网格排不出下一根（日历尾部不足一个周期），不拿最近一根 bar 顶替"
+        return "下一根决策 bar 读不出来：%s。" % why
     head = ("下一根决策 bar = %s（锚点 %s 起每 %d 根，距 %s %d 根）。"
             % (g["next_bar"], g["anchor_bar"], g["rebal"], g["as_of"], g["bars_away"]))
     if face["verdict"] == AGREE:
@@ -566,6 +594,26 @@ def selftest():
     leg("L20 the live anchor 2026-10-14 sits on the grid the calendar implies",
         index_of(live_days, "2026-10-14") is not None
         and index_of(live_days, "2026-10-14") % 20 == 0, "")
+
+    # r2665 live defect (2026-12-09): the sheet's bar reached the calendar tail, so the next
+    # grid bar does not exist yet. That is an empty answer WITH a reason -- it must not crash
+    # the order ticket, and two unreadable rules must not be printed as agreement.
+    tail = cal[:50]                       # ends at index 49, before the next grid bar cal[60]
+    tail_faces = {"production": {"sheet": {"as_of_bar": cal[49], "last_decision_bar": anchor,
+                                           "bars_until_next_decision": 11}},
+                  "permission": {"decision_date": cal[49]},
+                  "swap_units": {"next_decision_bar": {"bar": cal[49], "grid": 20,
+                                                       "grid_source": "import"}},
+                  "ledger": []}
+    ft = assess(now=dt.datetime(2026, 12, 9, 5, 30), days=tail, faces=tail_faces, rebal=20)
+    leg("L21 a calendar that ends before the next grid bar reads UNKNOWN with a reason",
+        ft["verdict"] == UNKNOWN and ft["grid"]["next_bar"] is None and bool(ft["grid"]["why"]),
+        ft["grid"].get("why"))
+    leg("L22 the sentence survives an empty answer (no %d on None)",
+        isinstance(ft.get("sentence"), str) and "读不出来" in ft["sentence"], ft.get("sentence"))
+    leg("L23 two rules that cannot answer are not printed as agreement",
+        (ft["grid"].get("crosscheck") or {}).get("agrees") is None,
+        ft["grid"].get("crosscheck"))
 
     passed = sum(1 for _, ok, _ in legs if ok)
     for name, ok, detail in legs:
