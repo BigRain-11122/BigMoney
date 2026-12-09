@@ -1,0 +1,134 @@
+{
+ "schema": "smoke-red-chain-eta/v1",
+ "machine": "bm-c",
+ "generated": "2026-12-09T09:31:13+0800",
+ "verdict": "SOME_WAITING_SOME_MOVED",
+ "smoke": {
+  "path": "results/_smoke_r2647b.out.txt",
+  "mtime": "2026-12-09T09:15:39",
+  "fail_rows": 5
+ },
+ "chain": {
+  "round": "2647",
+  "done": 246,
+  "n": 513,
+  "last_ts": "2026-12-09T09:30:23",
+  "mean_sec": 7.87,
+  "quiet_sec": 50.1,
+  "running": true,
+  "eta_finish_min": 35.0
+ },
+ "counts": {
+  "WAITING_ON_CHAIN": 4,
+  "WRITER_RAN_AFTER_SMOKE": 1
+ },
+ "rows": [
+  {
+   "red": "product: CEO one-pager (bars, dates and cash constraints agree)",
+   "exit": "1",
+   "detail": "selftest: FAIL ['risk tape agrees with daily report §九 (cross-face parity)']",
+   "why": "the parity counterpart is today's daily report section 9; the page itself is redrawn by etf_book_ceo_page",
+   "writers": [
+    {
+     "leg": "daily_report",
+     "order": 302,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 7.3
+    },
+    {
+     "leg": "etf_book_ceo_page",
+     "order": 238,
+     "status": "done",
+     "done_ts": "2026-12-09T09:29:11",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 7.3
+  },
+  {
+   "red": "product: data lane freshness board agrees with the lanes and the calendar",
+   "exit": "",
+   "detail": "heat=2026-12-07==2026-12-08 heat_copy_on=bm-c heat_offhost=False zt=2026-12-07==2026-12-08 face_computed_on=bm-c here=bm-c expected=2026-12-08==2026-12-08 verdict=attention counts={'retired': 1, 'in_sync': 11, 'behind_1d': 4} auditable=15/16",
+   "why": "the board is re-derived at the close leg, after the lane update legs have run",
+   "writers": [
+    {
+     "leg": "data_lane_freshness_close",
+     "order": 292,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 6.0
+    },
+    {
+     "leg": "data_lane_freshness",
+     "order": 11,
+     "status": "done",
+     "done_ts": "2026-12-09T08:24:29",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 6.0
+  },
+  {
+   "red": "product: capital_union_decision (published union re-derives from the three faces)",
+   "exit": "3",
+   "detail": "STALE face drifted: union, carry_book -- rerun to republish",
+   "why": "the face's own leg checks, then republishes when the union moved",
+   "writers": [
+    {
+     "leg": "capital_union_decision",
+     "order": 229,
+     "status": "done",
+     "done_ts": "2026-12-09T09:28:23",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
+   "exit": "1",
+   "detail": "CHECK FAILED: observed best_mix_sharpe 1.240447 != re-derived 1.240968",
+   "why": "the published placebo is re-derived by its own leg",
+   "writers": [
+    {
+     "leg": "book_mix_resid_placebo",
+     "order": 492,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 32.3
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 32.3
+  },
+  {
+   "red": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
+   "exit": "1",
+   "detail": "STALE: upstream receipts moved since this face was written (admission)",
+   "why": "the arms are re-derived by their own leg",
+   "writers": [
+    {
+     "leg": "etf_book_brake_sensitivity",
+     "order": 499,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 33.2
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 33.2
+  }
+ ],
+ "note": "位置取自链自己的 progress.jsonl（i=N+1 完成序）与 LEGS 表（AST·同一解析器）；ETA=剩余腿数×最近 60 腿均值，墙钟会漂；WAITING_ON_CHAIN 不是缺陷，是还没轮到"
+}

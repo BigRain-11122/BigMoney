@@ -1,10 +1,10 @@
 {
   "?λ": "healthy",
-  "CEO 三行": "当前活: 把 2000 万容量闸门下丢的那一半按每根 bar 拆成「现金没进场」和「名字买不到」| 最近实物: K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_capacity_cash_vs_names.json（2026-12-09 06:10 · 判词 NAMES_DOMINANT · N5 缺口 7.41pp=1.95 现金+5.46 名字）＋ K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF_BOOK_CAPACITY_CASH_VS_NAMES.md | 下个里程碑: 把名字腿里的漂移与省下的手续费彻底分开，并把闸门/参与率两把尺子钉死（≤48h）",
+  "CEO 三行": "当前活: 把今日冒烟 5 红按写手在跑链里的位置判成「等」还是「修」｜最近实物: K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\smoke_red_chain_eta.bm-c.json（判词 SOME_WAITING_SOME_MOVED·1 条写手已跑 rc=0，4 条待跑 ETA 6~33min）｜下个里程碑: 链跑完（约 70~80 分钟后）复问同一张面并重跑冒烟（≤24h）",
   "active_lane": "etf book capacity: cash vs names split (r2641)",
   "activity": "r2624: 溢价闸的三条空白腿第一次在读者页上被标价，而且带着尺子的证人。闸只能给同日同源有价的腿定价（5 腿里 2 腿，+8,252.24 元），其余三条印「没有金额」——诚实但不可交易。r2623 的面用另一把尺子（同日公布净值 × 当日官方收盘）先复现闸自己那两条有价腿 2/2，再给三条定价：五腿合计 7,249.77 元（净折价 1,002.47 元），破线要三腿平均各偏 -2.9948%，同尺子 783 个三腿都有数的交易日里最差一天 -1.9954%，那天仍是 3,086.93 元。本轮把这条证据接进 CEO 一页纸：第二读数带证人计数、闸自己的合计并排不被覆盖、缺面/换日印理由不印数。判词 BREACH_HOLDS_UNDER_WORST_JOINT_DAY。自检 4 新腿 ALL PASS，中文页散文普查 new=0。",
-  "activity_now": "r2642: the names leg understates itself -- at the company gate N5's 5.465pp is +7.354pp drift minus 1.889pp fee it never paid (135%), N35's 3.889pp is +4.649 minus 0.760 (120%). A third counterfactual (same names, fully invested, paying the plain leg's fee) splits the names leg into drift and fee_saved; the split closes to 0.00e+00 on all 12 cells and the cash/names columns are bit-identical to r2641 (same engine, only a decomposition added).",
-  "activity_now_round": "r2642",
+  "activity_now": "r2648: 5 smoke reds = 5 pending writer legs in the running chain (verdict ALL_WAITING_ON_CHAIN, zero defects today)",
+  "activity_now_round": 2648,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -170,7 +170,7 @@
   "competition_r2048": "repo_write_contention rc=0 CLEAN（对端 interactive 宿主全部退出，本窗唯一宿主 pid 74292）→ 本轮恢复跑共享面：S6 链全量（--round 2048 --all）在后台进行中，全量冒烟已跑 758/765 PASS / 6 FAIL / 1 UNVERIFIED（红项全属 STALE 与 CEO 页刷新类）",
   "competition_r2055": "repo_write_contention rc=3 CONTENTION：对端 interactive pid 80112（21:08 起，57.1min）与 pid 33360（21:09 起，56.3min）在写共享面（8 张研究面 peer-only write）-> 按 r1907 只落新增文件面，未改共享代码/数据面，未跑 S6 链与全量冒烟",
   "competition_r2192": "rc=3 CONTENTION（peer interactive pid 30500 自 21:54 存活 115min；peer 先写 12 张共享面、重叠窗内不可归因 13 张；证据 results/_repo_write_contention.bm-c.json）-> 按 r1907/r1927 只落新增文件面：未改 Tools/s6_chain_bmc.py、未碰 smoke_test.py、未跑 S6 链、未改 CEO 页",
-  "contention": "rc0 PEER_IDLE_ALIVE (4 hosts, all idle, repo_writers=0)",
+  "contention": "rc3 CONTENTION (3 hosts alive; 2 interactive peers) -> new-file faces only, no shared-face writes, no chain rerun",
   "contention_r2146": "rc=3 CONTENTION（对端 interactive pid 107624 自 11:49）；本轮只落新增文件面、未跑 S6 链",
   "contention_r2167": "repo_write_contention rc=0 CLEAN（fewer than two codely hosts alive）→ 本轮动共享面并跑点名单腿",
   "contention_r2167_note": "probe rc=0 CLEAN counts codely hosts only; Bigmoney-IterationLoop was Running and non-author scripts (bench_core.py, block_red_triage.py, etf_book_premium_phases.py) were dirty in the tree -- planned-task executors are the probe's known blind spot (r2164 family), so every commit this round was path-limited",
@@ -334,7 +334,7 @@
   "current": "r2009: the production candidate's order ticket -- 73.5% invested, 26.5% cash, three capital sizes in whole lots",
   "current_activity": "product round r2576 (phase gate sides)",
   "current_round_note": "converts the free-bar penalty into a per-side fee so the whole 5/10/20bp cost grid can be read on the ruler the book actually pays; no published face touched",
-  "current_task": "r2622 closed: the chain-dead window's root cause -- a launcher that refused `--flag=value` into a stream nobody reads",
+  "current_task": "r2648: map the five smoke reds to their writer legs in the running chain (positions, not adjectives)",
   "current_task_at": "2026-11-27T09:24:38+08:00",
   "current_task_short": "r2009 nobond ticket",
   "current_task_ts": "2026-11-22T15:03:59+08:00",
@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2647,
+  "round_no": 2648,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3512,9 +3512,9 @@
   "round_t2567_reds": "smoke adopted at round start = SMOKE_RUNNING 352/577 -> finished 871 legs / 868 pass / 3 fail, all three triaged in-round: contract-word audit (re-paid after the leg table grew) rc0; fleet unwired-script leg was naming MY untracked script (heals on commit); etf_book_day_delta STALE (LIVE-BOOK moved 978149c5->0b11e031) -> rerun -> check OK DATA_ADVANCED unexplained=0",
   "水印": "green",
   "ceo_lines": {
-    "当前活": "一本账的判决跟着「你数了几年」变，不是因为尺子不准，是因为多算一年真的换了这本书；把尺子换成与年数无关的口径只砍掉三分之一的翻转（24→15），且只在相邻长度有效、跳一个长度反而更差。",
-    "last_artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF-BOOK-YEAR-GATE-NFREE-RULER.md + results/etf_book_year_gate_nfree_ruler.json（2026-12-07 16:5x）+ 可跑脚本 scripts/etf_book_year_gate_nfree_ruler.py（selftest 20/20·run rc0 270 格·check rc0）",
-    "next_milestone": "把这条结论落到供给日历正文：年门引用一律带长度、只用 h=4 多数档（r2579 S2），并把「换尺子」标记为已关闭支线（≤48h）"
+    "当前活": "把今日冒烟 5 红按写手在跑链里的位置判成「等」还是「修」",
+    "last_artifact": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\smoke_red_chain_eta.bm-c.json（2026-12-09 09:47·判词 SOME_WAITING_SOME_MOVED·1 条写手已跑 rc=0、4 条待跑 ETA 6~33min）+ Tools/smoke_red_chain_eta.py（selftest 19/19）",
+    "next_milestone": "链跑完（约 70~80 分钟后）复问同一张面并重跑冒烟，确认 5 红归零（≤24h）"
   },
   "last_seen_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green.",
   "round_t2577_note": "起跑日扫描：三本账的 ADMIT 全是「样本开头那半年」的产物，不是这本书的属性。41 个起跑日（2020-01-01..2022-11-23，每 20 bar 一个，每点至少留 4 年样本）逐本重跑冻结年门：nobond_vt08_adopted 只在 5/41 起跑日 ADMIT（12.2%），nobond_base 4/41（9.8%），nobond_vt08_floor_050 7/41（17.1%）——三本 top-2 中位数 0.7927/0.7917/0.7927 几乎一字不差，70% 线落在起跑分布的尾部，所以「ADMIT」不是在读这本书，是在读窗口从哪天开始。更硬的一条：三本的 ADMIT 起跑日全挤在前 118/148/155 天里（全在 2020 年上半年），2020-07 之后的 23 个起跑日一本都没过线（admits_after_first_year=0）——r2576 那两枚单相位 ADMIT 是早样本效应，不是随机抽中。诚实面：冻结的 90 天边界旗因此读 False（实测聚簇 118-155 天），规则不追改，改为在状态旁印admit_start_span_days/admits_after_first_year 两个描述计数（已在 rule 里标为读后新增、不参与状态）。",
@@ -3551,11 +3551,7 @@
   "watermark_r2583": "green",
   "chain_done": 185,
   "chain_total": 510,
-  "ceo_three_lines": {
-    "current": "把「更浅的那个坑值不值 0.5-2.2pp 年化」从网格题改成了资金题：允许减仓就没有任何一道地板会选细带，不许减仓时那条带的价值正好是 1.32pp 宽的一扇窗。",
-    "last_artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\CB-GATE-FLOOR-FUNDING.md（2026-12-08 06:5x·8 格×26 地板×3 缓冲·check CHECK_OK）",
-    "next_milestone": "把「多活 3.2 年」这件事接进真金面（账户是否真在 21%-22% 地板区间运行·≤48h），并把链从 185/510 继续推"
-  },
+  "ceo_three_lines": "当前活: 把今日冒烟 5 红按写手在跑链里的位置判成「等」还是「修」｜最近实物: K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\smoke_red_chain_eta.bm-c.json（判词 SOME_WAITING_SOME_MOVED·1 条写手已跑 rc=0，4 条待跑 ETA 6~33min）｜下个里程碑: 链跑完（约 70~80 分钟后）复问同一张面并重跑冒烟（≤24h）",
   "s6_note_r2586": "the dead session's 4-leg slice already closed at 23:44 (chain_done, nonzero=[]); this round re-ran the verification legs instead (dualrun / compute_audit / py_watermark / update_daily / attrition) and paid the five smoke reds face by face. Full 510-leg chain NOT run this round.",
   "r2586": {
     "watermark": "green (watermark_red red=false, lane=healthy)",
@@ -3755,5 +3751,6 @@
     "note": "smoke r2647 adopted: 887 legs / 883 pass / 4 fail, all attributed; the cash-leg red was fixed by redrawing the CEO page against the 07:44 ticket (net_annual_cny 4,021/yr); the other 3 reds are mid-chain face-vs-page states (page leg idx302 not reached yet); admission_gap refreshed -> check OK",
     "s6": "full chain STARTED this round (pid 39236, 08:21:11); journal at completion",
     "admission_gap": "refreshed, check OK verdict=NONE_PASSES_THE_FIRST_DOOR"
-  }
+  },
+  "artifact": "results/smoke_red_chain_eta.bm-c.json"
 }
