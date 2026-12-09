@@ -24456,7 +24456,7 @@
    ],
    "lane": "cpu-only",
    "lane_owner": "bm-c",
-   "status": "running",
+   "status": "done",
    "deliverable": "results/etf_book_atlas_arms_rebuild.json",
    "evidence_cutoff": "2026-12-08",
    "entered_at": "2026-12-09T04:58:00+08:00",
@@ -24471,8 +24471,10 @@
      "key": "atlas-arms-all-0of1",
      "owner": "bm-c",
      "owner_since": "2026-12-09T05:02:00+08:00",
-     "status": "running",
-     "checkpoint": "results/etf_book_atlas_arms_rebuild.json"
+     "status": "done",
+     "checkpoint": "results/etf_book_atlas_arms_rebuild.json",
+     "done_at": "2026-12-10 02:14:41",
+     "done_by": "bm-c r2672"
     }
    ],
    "consumer_plan": "etf_book_atlas_family + etf_book_phase_atlas_arms + etf_book_buffer_floor (three red legs, one root cause)",
@@ -24480,7 +24482,12 @@
    "log": "results/_atlas_arms_rebuild_r2638b.out.txt",
    "launcher_pid": 40720,
    "first_attempt_log": "results/_atlas_arms_rebuild_r2638.out.txt",
-   "progress_note": "first attempt (Start-Process pythonw, pid 34844) completed buffer_k10 rc=0 and buffer_k20 rc=0, then was killed by the tool shell's job object at buffer_k40 (r2445 again: a console child dies with the job; RedirectStandardOutput also left the log truncated). Restarted via CIM Win32_Process (pid 40720 -> python 29880, detached from the job) at 05:02; it resumes at buffer_k40."
+   "progress_note": "first attempt (Start-Process pythonw, pid 34844) completed buffer_k10 rc=0 and buffer_k20 rc=0, then was killed by the tool shell's job object at buffer_k40 (r2445 again: a console child dies with the job; RedirectStandardOutput also left the log truncated). Restarted via CIM Win32_Process (pid 40720 -> python 29880, detached from the job) at 05:02; it resumes at buffer_k40.",
+   "outcome": "complete",
+   "closed_by": "bm-c r2672",
+   "closed_at": "2026-12-10 02:15:35",
+   "result_ref": "results/etf_book_atlas_arms_rebuild.json",
+   "settle_note": "r2672 bm-c: the rebuild face itself already carried the finished verdict (REBUILT / ONE_WORLD / left=[] / audit rc 0-0, generated 2026-12-09T05:18:24+0800) while entry+shard still read running and no rebuild process was alive; settled from the face, not re-run."
   }
  ],
  "law_ref": "O-20260924-2100 s2 + research/COMPUTE_AUDIT.md v2.0 §七 (执行/算力分离)",
