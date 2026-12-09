@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-09",
- "generated": "2026-12-09T08:49:40",
+ "generated": "2026-12-09T10:23:46",
  "market": {
   "state": "RED",
   "asof": "2026-12-08",
@@ -413,10 +413,10 @@
   "cash_cny": 4000473.77,
   "equity_cny": 5957389.42,
   "share_pct": 67.151,
-  "cny_per_year": 70652.37,
+  "cny_per_year": 70636.37,
   "n_priced": 6,
   "vehicle": {
-   "rate_pct_per_year": 1.7661,
+   "rate_pct_per_year": 1.7657,
    "contract": "GC001 daily roll",
    "source": "results/etf_book_idle_cash.json",
    "window_start": "2020-01-03",
@@ -427,7 +427,7 @@
  "intraday": {
   "feed": "T-104 minute_feed (rolling 1m archive, bm-b lane)",
   "today": "2026-12-09",
-  "asof": null,
+  "asof": "2026-12-09 09:34:00",
   "n_held_with_feed": 2,
   "n_live": 0,
   "rows": [
@@ -443,12 +443,12 @@
    },
    {
     "symbol": "510050",
-    "status": "PREV_SESSION",
-    "latest_bar": null,
-    "latest_close": 2.887,
+    "status": "LAGGED",
+    "latest_bar": "2026-12-09 09:34:00",
+    "latest_close": 2.893,
     "prev_session_close": 2.887,
-    "day_change_pct": null,
-    "note": "上一场收盘档（今日 09:15 起随源点亮）"
+    "day_change_pct": 0.21,
+    "age_min": 49.8
    },
    {
     "symbol": "511010",
@@ -611,7 +611,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 90687.9
+    "last_append_age_min": 90782.0
    },
    {
     "family": "FUND-VALUE-P1",
@@ -619,7 +619,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91532.3
+    "last_append_age_min": 91626.4
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -627,7 +627,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 88325.7
+    "last_append_age_min": 88419.8
    }
   ]
  },
@@ -734,7 +734,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-09T00:11:43",
+  "generated": "2026-12-09T09:43:38",
   "cutoff": "2026-12-08",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -801,7 +801,7 @@
   "file": "TICKET-2026-12-08.json",
   "bar": "2026-12-08",
   "decision_bar": "2026-12-08",
-  "generated": "2026-12-09T07:44:44+08:00",
+  "generated": "2026-12-09T09:14:11+08:00",
   "rows": [
    {
     "symbol": "510760",
@@ -1285,7 +1285,7 @@
   "input_order": {
    "derived": "results/etf_book_order/latest.json",
    "sentence": "",
-   "generated": "2026-12-08T23:56:36+08:00",
+   "generated": "2026-12-09T09:37:35+08:00",
    "lag_sec": null,
    "state": "FRESH",
    "pairs_compared": 2
@@ -2172,7 +2172,7 @@
  "carry_dial": {
   "present": true,
   "path": "results/carry_risk_dial_vs_book.json",
-  "generated": "2026-12-09T00:58:31+08:00",
+  "generated": "2026-12-09T09:57:18+08:00",
   "cutoff": "2026-12-08",
   "rung": "1/1",
   "verdict": "DIAL_FITS_EVERY_SESSION",
@@ -2266,8 +2266,8 @@
     "cash_worth_pp": 1.31,
     "same_exposure_pp": 1.14,
     "asymmetry_pp": 0.17,
-    "p_no_cash": 0.548,
-    "p_with_cash": 0.4,
+    "p_no_cash": 0.556,
+    "p_with_cash": 0.424,
     "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_with_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_moved": false,
@@ -2278,7 +2278,7 @@
     "same_exposure_pp": 1.13,
     "asymmetry_pp": 0.21,
     "p_no_cash": 0.06,
-    "p_with_cash": 0.004,
+    "p_with_cash": 0.008,
     "word_no_cash": "TIMING_ALIGNED",
     "word_with_cash": "TIMING_ALIGNED",
     "word_moved": false,
@@ -2288,27 +2288,27 @@
     "cash_worth_pp": 1.32,
     "same_exposure_pp": 1.12,
     "asymmetry_pp": 0.2,
-    "p_no_cash": 0.16,
-    "p_with_cash": 0.048,
+    "p_no_cash": 0.156,
+    "p_with_cash": 0.056,
     "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_with_cash": "TIMING_ALIGNED",
     "word_moved": true,
-    "borderline": false
+    "borderline": true
    },
    "IM": {
     "cash_worth_pp": 0.78,
     "same_exposure_pp": 0.75,
     "asymmetry_pp": 0.03,
-    "p_no_cash": 0.584,
-    "p_with_cash": 0.524,
+    "p_no_cash": 0.604,
+    "p_with_cash": 0.548,
     "word_no_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_with_cash": "NOT_DISTINGUISHABLE_FROM_SHIFTED_WEIGHTS",
     "word_moved": false,
     "borderline": false
    }
   },
-  "evidence_cutoff": "2026-12-07",
-  "source_generated": "2026-12-08T12:05:25+08:00"
+  "evidence_cutoff": "2026-12-08",
+  "source_generated": "2026-12-09T10:15:13+08:00"
  },
  "carry_membership": {
   "present": true,
@@ -2977,7 +2977,7 @@
  "wallet_ride": {
   "present": true,
   "path": "results/three_book_wallet_ride.json",
-  "generated": "2026-12-09T01:17:25+08:00",
+  "generated": "2026-12-09T10:02:25+08:00",
   "cutoff": "2026-12-08",
   "window": {
    "first": "2020-01-06",
@@ -3130,17 +3130,17 @@
  "answer_book": {
   "present": true,
   "path": "results/bench_verdict_book.json",
-  "generated": "2026-12-09T01:37:58+08:00",
-  "cutoff": "2026-12-08",
+  "generated": "2026-12-09T10:08:14+08:00",
+  "cutoff": "2026-12-09",
   "frame_bridge_generated": "2026-12-09T04:12:07+08:00",
   "frame_bridge_cutoff": "2026-12-07",
-  "n_rows": 103,
-  "n_questions": 4,
+  "n_rows": 105,
+  "n_questions": 5,
   "dispositions": {
-   "CANDIDATE": 6,
+   "CANDIDATE": 7,
    "DATA_GAP": 1,
    "EXHAUSTED": 77,
-   "OTHER": 18,
+   "OTHER": 19,
    "REVALIDATED": 1
   },
   "questions": [
@@ -3158,13 +3158,13 @@
     "capital": [
      {
       "what": "资本线 IC",
-      "text": "首档 1 手要 ￥1,190,562，本金 ￥1,000,000，差 ￥190,562（19.06%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-08T18:11:07+08:00"
+      "text": "首档 1 手要 ￥1,188,122，本金 ￥1,000,000，差 ￥188,122（18.81%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-09T08:35:27+08:00"
      },
      {
       "what": "资本线 IM",
-      "text": "首档 1 手要 ￥1,174,649，本金 ￥1,000,000，差 ￥174,649（17.46%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-08T18:11:07+08:00"
+      "text": "首档 1 手要 ￥1,172,708，本金 ￥1,000,000，差 ￥172,708（17.27%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-09T08:35:27+08:00"
      }
     ],
     "face_verdict": null,
@@ -3183,7 +3183,7 @@
        "sym": "IM",
        "carry": 9.580024441424317,
        "account": 1.015132169336952,
-       "account_with_cash": 1.8,
+       "account_with_cash": 1.79,
        "breakeven": 8.56
       }
      ],
@@ -3207,13 +3207,13 @@
     "capital": [
      {
       "what": "资本线 IC",
-      "text": "首档 1 手要 ￥1,190,562，本金 ￥1,000,000，差 ￥190,562（19.06%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-08T18:11:07+08:00"
+      "text": "首档 1 手要 ￥1,188,122，本金 ￥1,000,000，差 ￥188,122（18.81%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-09T08:35:27+08:00"
      },
      {
       "what": "资本线 IM",
-      "text": "首档 1 手要 ￥1,174,649，本金 ￥1,000,000，差 ￥174,649（17.46%）；可执行票状态 WITHDRAWN",
-      "source": "results/idx_fut_carry_open_capital.json @2026-12-08T18:11:07+08:00"
+      "text": "首档 1 手要 ￥1,172,708，本金 ￥1,000,000，差 ￥172,708（17.27%）；可执行票状态 WITHDRAWN",
+      "source": "results/idx_fut_carry_open_capital.json @2026-12-09T08:35:27+08:00"
      }
     ],
     "face_verdict": null,
@@ -3232,7 +3232,7 @@
        "sym": "IM",
        "carry": 9.580024441424317,
        "account": 1.015132169336952,
-       "account_with_cash": 1.8,
+       "account_with_cash": 1.79,
        "breakeven": 8.56
       }
      ],
@@ -3254,28 +3254,47 @@
     ],
     "ann_pct": 4.99,
     "mdd_pct": -21.74,
-    "capacity": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3985.5× 本书",
-    "capacity_source": "results/bench_cmdty_capacity.json @2026-12-08T11:56:02+08:00",
+    "capacity": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3981.8× 本书",
+    "capacity_source": "results/bench_cmdty_capacity.json @2026-12-09T10:07:45+08:00",
     "capital": [
      {
       "what": "资本线 AU",
-      "text": "首档 1 手要 ￥4,554,806，本金 ￥1,000,000，差 ￥3,554,806（355.48%）；可执行票状态 WITHDRAWN",
-      "source": "results/bench_cmdty_open_capital.json @2026-12-08T11:56:05+08:00"
+      "text": "首档 1 手要 ￥4,536,362，本金 ￥1,000,000，差 ￥3,536,362（353.64%）；可执行票状态 WITHDRAWN",
+      "source": "results/bench_cmdty_open_capital.json @2026-12-09T10:07:47+08:00"
      },
      {
       "what": "资本线 RB",
-      "text": "首档 1 手要 ￥60,717，本金 ￥1,000,000 够，余 ￥939,283（93.93%）；可执行票状态 OPEN",
-      "source": "results/bench_cmdty_open_capital.json @2026-12-08T11:56:05+08:00"
+      "text": "首档 1 手要 ￥60,560，本金 ￥1,000,000 够，余 ￥939,440（93.94%）；可执行票状态 OPEN",
+      "source": "results/bench_cmdty_open_capital.json @2026-12-09T10:07:47+08:00"
      },
      {
       "what": "资本线 SC",
-      "text": "首档 1 手要 ￥7,310,131，本金 ￥1,000,000，差 ￥6,310,131（631.01%）；可执行票状态 WITHDRAWN",
-      "source": "results/bench_cmdty_open_capital.json @2026-12-08T11:56:05+08:00"
+      "text": "首档 1 手要 ￥7,326,361，本金 ￥1,000,000，差 ￥6,326,361（632.64%）；可执行票状态 WITHDRAWN",
+      "source": "results/bench_cmdty_open_capital.json @2026-12-09T10:07:47+08:00"
      }
     ],
     "face_verdict": "这张卡自己的证据面判 **CENSUS_LEANS_POSITIVE**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：14 臂里 2 臂 GO，面判词描述的是空间、不下单，看臂；已 GO 的 tsmom lookback=120,skip=21 ls、tsmom lookback=250,skip=21 ls，最近的未过臂 tsmom lookback=250,skip=21 long 年化 4.54%，它的面没公布检查明细，只给读数：夏普 0.752、样本外年化 8.39%. 复验的价：不值得再烧——面的话由自家 2/14 臂 GO 支撑，缺的是票不是证据",
     "condition": "面认这个结论（未过） 且 成本按声明的 bp 计 且 AU/SC 首档 1 手买得起（未过） 且 RB 首档 1 手买得起 且 容量至少 1 倍本书。今天卡在：面判词、资本线 AU、资本线 SC",
     "blocked_on": "面判词、资本线 AU、资本线 SC",
+    "frame_bridge": null
+   },
+   {
+    "id": "fut_trend_volfilter",
+    "family": "期货趋势族",
+    "verdicts": [
+     "GO"
+    ],
+    "arms": [
+     "variant=B_filtered"
+    ],
+    "ann_pct": 8.36,
+    "mdd_pct": -23.18,
+    "capacity": "没有任何面量过这本书的容量（未测，不是零）",
+    "capacity_source": null,
+    "capital": [],
+    "face_verdict": "这张卡自己的证据面判 **FILTER_NO_EFFECT**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：2 臂里 1 臂 GO；已 GO 的 B_filtered，最近的未过臂 A_unfiltered 年化 9.05%，置换 p=0，它的面没公布检查明细，只给读数：夏普 0.754、样本外年化 18.78%. 复验的价：要 24.1 年数据才拉进目标分辨率→超过二十年，不是计划",
+    "condition": "面认这个结论（未过） 且 成本按声明的 bp 计 且 容量至少 1 倍本书（未测）。今天卡在：面判词；另有未测：容量",
+    "blocked_on": "面判词；另有未测：容量",
     "frame_bridge": null
    },
    {
@@ -3290,23 +3309,23 @@
     ],
     "ann_pct": 4.99,
     "mdd_pct": -21.74,
-    "capacity": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3985.5× 本书",
-    "capacity_source": "results/bench_cmdty_capacity.json @2026-12-08T11:56:02+08:00",
+    "capacity": "CAPACITY_OK_FOR_THIS_BOOK·总容量 3981.8× 本书",
+    "capacity_source": "results/bench_cmdty_capacity.json @2026-12-09T10:07:45+08:00",
     "capital": [
      {
       "what": "资本线 AU",
-      "text": "首档 1 手要 ￥4,554,806，本金 ￥1,000,000，差 ￥3,554,806（355.48%）；可执行票状态 WITHDRAWN",
-      "source": "results/bench_cmdty_open_capital.json @2026-12-08T11:56:05+08:00"
+      "text": "首档 1 手要 ￥4,536,362，本金 ￥1,000,000，差 ￥3,536,362（353.64%）；可执行票状态 WITHDRAWN",
+      "source": "results/bench_cmdty_open_capital.json @2026-12-09T10:07:47+08:00"
      },
      {
       "what": "资本线 RB",
-      "text": "首档 1 手要 ￥60,717，本金 ￥1,000,000 够，余 ￥939,283（93.93%）；可执行票状态 OPEN",
-      "source": "results/bench_cmdty_open_capital.json @2026-12-08T11:56:05+08:00"
+      "text": "首档 1 手要 ￥60,560，本金 ￥1,000,000 够，余 ￥939,440（93.94%）；可执行票状态 OPEN",
+      "source": "results/bench_cmdty_open_capital.json @2026-12-09T10:07:47+08:00"
      },
      {
       "what": "资本线 SC",
-      "text": "首档 1 手要 ￥7,310,131，本金 ￥1,000,000，差 ￥6,310,131（631.01%）；可执行票状态 WITHDRAWN",
-      "source": "results/bench_cmdty_open_capital.json @2026-12-08T11:56:05+08:00"
+      "text": "首档 1 手要 ￥7,326,361，本金 ￥1,000,000，差 ￥6,326,361（632.64%）；可执行票状态 WITHDRAWN",
+      "source": "results/bench_cmdty_open_capital.json @2026-12-09T10:07:47+08:00"
      }
     ],
     "face_verdict": "这张卡自己的证据面判 **UNSTABLE_ACROSS_PARAMS**，行上的 GO 是单臂/单相读数——面自己没认这个 GO。差在哪：3 臂里 2 臂 GO；已 GO 的 120d、250d，最近的未过臂 60d 年化 1.52%，低于它自己的分辨率线 3.86%（还差 2.34pp），挡它的检查 H1 全程、H2 样本外、H5 置换，置换 p=0.45. 复验的价：不值得再烧——分辨率 3.86pp 已细于目标 5pp，读出 1.52%：测得够，却没有 edge",
@@ -3458,50 +3477,22 @@
  },
  "data_lanes": {
   "status": "ok",
-  "as_of": "2026-12-09T08:24:27",
+  "as_of": "2026-12-09T09:37:16",
   "verdict": "attention",
   "counts": {
    "retired": 1,
-   "in_sync": 11,
-   "behind_1d": 4
+   "in_sync": 14,
+   "behind_1d": 1
   },
   "n_lanes": 16,
   "machine": "bm-c",
   "expected": "2026-12-08",
   "rows": [
    {
-    "lane": "futures",
-    "host": "bm-a",
-    "host_alive": false,
-    "host_age_h": 492.52,
-    "state": "behind_1d",
-    "tail": "2026-12-07",
-    "expected": "2026-12-08",
-    "missing_days": [
-     "2026-12-08"
-    ],
-    "loss_mode": null,
-    "takeover_capable": true
-   },
-   {
-    "lane": "heat",
-    "host": "bm-a",
-    "host_alive": false,
-    "host_age_h": 492.52,
-    "state": "behind_1d",
-    "tail": "2026-12-07",
-    "expected": "2026-12-08",
-    "missing_days": [
-     "2026-12-08"
-    ],
-    "loss_mode": "a missed day is permanent: the guba rank is a live rolling list with no retrievable history (HEAT_ATTENTION_SPEC §1)",
-    "takeover_capable": true
-   },
-   {
     "lane": "lhb",
     "host": "bm-a",
     "host_alive": false,
-    "host_age_h": 492.52,
+    "host_age_h": 493.74,
     "state": "behind_1d",
     "tail": "2026-12-07",
     "expected": "2026-12-08",
@@ -3509,26 +3500,12 @@
      "2026-12-08"
     ],
     "loss_mode": null,
-    "takeover_capable": true
-   },
-   {
-    "lane": "zt_pool",
-    "host": "bm-c",
-    "host_alive": true,
-    "host_age_h": 0.56,
-    "state": "behind_1d",
-    "tail": "2026-12-07",
-    "expected": "2026-12-08",
-    "missing_days": [
-     "2026-12-08"
-    ],
-    "loss_mode": "pool day slices are terminal at the close; no superset arrives later",
     "takeover_capable": true
    }
   ],
   "hosts": {
    "bm-a": {
-    "age_h": 492.52,
+    "age_h": 493.74,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
@@ -3539,7 +3516,7 @@
     }
    },
    "bm-b": {
-    "age_h": 955.69,
+    "age_h": 956.9,
     "alive": false,
     "silent_waiting": [],
     "silent_taken_over": {
