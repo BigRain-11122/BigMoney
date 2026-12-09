@@ -193,6 +193,12 @@ LEGS = [
     ("update_cb_dual_low",
      ["python", "scripts/cb_dual_low.py", "check"],
      ["python", "scripts/cb_dual_low.py", "update"]),
+    # r2650: the credit-proxy floor face rides behind the book it measures. Its check is a
+    # bar-day comparison (r1934/r2475) so the chain pays nothing on a settled day; the
+    # refresh re-prices 12 arms + 3 random baselines + 2 cost checks (~40s) once per window.
+    ("cb_dual_low_credit_proxy_floor",
+     ["python", "scripts/cb_dual_low_credit_proxy_floor.py", "check"],
+     ["python", "scripts/cb_dual_low_credit_proxy_floor.py", "run"]),
     # r2172: the dual-low book could be followed, but nobody had printed whether the
     # twenty names it names can actually be held at a given capital -- one board lot is
     # `close*10` CNY, so the dearest name (lot 1,293) needs a 25,850 CNY book before it

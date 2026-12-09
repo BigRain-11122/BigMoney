@@ -8428,6 +8428,13 @@ def main() -> int:
              "scripts/etf_book_capacity_slot_vs_sum.py", ["selftest"]),
             ("product: etf_book_capacity_slot_vs_sum (verdict and ledger re-derive)",
              "scripts/etf_book_capacity_slot_vs_sum.py", ["check"]),
+            # r2650: the dual-low book's cheapest names are not necessarily its worst credits;
+            # the probe prices a pure-premium floor (no rating snapshot, so no look-ahead) and
+            # the engine keeps its opt-in arms on their own selftest legs.
+            ("product: cb_dual_low_credit_proxy_floor (floor arms re-derive)",
+             "scripts/cb_dual_low_credit_proxy_floor.py", ["selftest"]),
+            ("product: cb_dual_low_credit_proxy_floor (verdict is on the panel's own bar)",
+             "scripts/cb_dual_low_credit_proxy_floor.py", ["check"]),
             # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
             # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
             # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of

@@ -494,6 +494,23 @@ def selftest() -> int:
     leg("L10 the live face is either a date or honestly absent",
         live is None or (len(live) == 10 and live[4] == "-"), f"got {live!r}")
 
+    # r2650: the credit-proxy floor is opt-in; the default pool must be untouched.
+    import pandas as _pd
+    day = _pd.DataFrame({
+        "code": ["A", "B", "C", "D"],
+        "close": [100.0, 101.0, 102.0, 103.0],
+        "conv_premium": [10.0, 12.0, 14.0, 16.0],
+        "pure_bond_premium": [-20.0, 0.0, 30.0, None],
+    })
+    leg("L11 with no floor the pool is what it always was",
+        list(_eligible(day, 80, 200, None, 130, 1.0)["code"]) == ["A", "B", "C", "D"])
+    kept = list(_eligible(day, 80, 200, None, 130, 1.0, pbp_floor=0.0)["code"])
+    leg("L12 a floor keeps names at or above their bond floor (inclusive)",
+        kept == ["B", "C"], f"got {kept}")
+    kept = list(_eligible(day, 80, 200, None, 130, 1.0, pbp_floor=10.0)["code"])
+    leg("L13 a missing bond value cannot be judged, so it leaves with the floor on",
+        kept == ["C"], f"got {kept}")
+
     print(f"cb_dual_low selftest {ok}/{ok + fail}", flush=True)
     return 0 if fail == 0 else 1
 
@@ -510,8 +527,14 @@ def _load_panel():
     return df.sort_values(["date", "code"]).reset_index(drop=True)
 
 
-def _eligible(day_df, min_price, max_price, max_premium, itm_price, itm_premium) -> "object":
-    """单日可投池。itm_* 用来剔除深度实值（强赎高危）券。"""
+def _eligible(day_df, min_price, max_price, max_premium, itm_price, itm_premium,
+              pbp_floor=None, pbp_floor_quantile=None) -> "object":
+    """单日可投池。itm_* 用来剔除深度实值（强赎高危）券。
+
+    ``pbp_floor`` (r2650, default None = 老行为逐字不动): 纯债溢价下限，单位=百分点。
+    价格跌破纯债价值越多，市场越是在给违约定价而不是给转股期权定价；下限就是
+    「不买市场已经在怀疑还本的那一档」。缺纯债价值的券判不了——判不了不算合格
+    （r1671），下限开启时一并出池。"""
     d = day_df
     m = (d["close"] >= min_price) & (d["close"] <= max_price)
     if max_premium is not None:
@@ -519,6 +542,15 @@ def _eligible(day_df, min_price, max_price, max_premium, itm_price, itm_premium)
     if itm_price is not None:
         itm = (d["close"] >= itm_price) & (d["conv_premium"].notna()) & (d["conv_premium"] <= itm_premium)
         m &= ~itm
+    if pbp_floor is not None:
+        m &= d["pure_bond_premium"].notna() & (d["pure_bond_premium"] >= pbp_floor)
+    if pbp_floor_quantile is not None:
+        # 相对尺：在这天已经过价格/实值筛的池子里砍掉最便宜的那一档信用。
+        # 绝对下限会随年代漂移（2015 年的中位纯债溢价和 2026 年不是一个数），
+        # 相对尺保证每次调仓砍掉的是同一比例，代价是它永远砍得掉东西。
+        col = d["pure_bond_premium"][m]
+        cut = col.quantile(float(pbp_floor_quantile))
+        m &= d["pure_bond_premium"].notna() & (d["pure_bond_premium"] >= cut)
     return d[m]
 
 
@@ -553,7 +585,8 @@ def _yearly(equity, dates):
 
 def _backtest(panel, *, n_hold=20, rebal=20, phase=0, cost_bp=10.0,
               min_price=80.0, max_price=200.0, max_premium=None,
-              itm_price=130.0, itm_premium=1.0, bench=False):
+              itm_price=130.0, itm_premium=1.0, bench=False, pbp_floor=None,
+              pbp_floor_quantile=None, random_seed=None):
     """日频 mark-to-market + 周期性调仓。
 
     trade day d：目标权重由 d-1 的截面算出，按 d 的收盘成交（1 bar 延迟）。
@@ -604,11 +637,18 @@ def _backtest(panel, *, n_hold=20, rebal=20, phase=0, cost_bp=10.0,
         day_df = by_date.get(sig_date)
         if day_df is None or day_df.empty:
             continue
-        pool = _eligible(day_df, min_price, max_price, max_premium, itm_price, itm_premium)
+        pool = _eligible(day_df, min_price, max_price, max_premium, itm_price, itm_premium,
+                         pbp_floor=pbp_floor, pbp_floor_quantile=pbp_floor_quantile)
         if len(pool) < n_hold:
             continue
         if bench:
             picks = list(pool["code"])
+            w = 1.0 / len(picks)
+        elif random_seed is not None:
+            # r2650: 随机信号基线——同一池、同一网格、同一成本，只把「挑哪 20 个」
+            # 换成可复现的随机抽样。它答的是「这条线的收益有多少是排序给的」。
+            rng = np.random.default_rng(int(random_seed) * 100003 + int(i))
+            picks = list(rng.choice(sorted(pool["code"].tolist()), size=n_hold, replace=False))
             w = 1.0 / len(picks)
         else:
             pool = pool.assign(score=pool["close"] + pool["conv_premium"].fillna(50.0))
@@ -660,6 +700,8 @@ def _backtest(panel, *, n_hold=20, rebal=20, phase=0, cost_bp=10.0,
         "n_hold": n_hold, "rebal": rebal, "phase": phase, "cost_bp": cost_bp,
         "min_price": min_price, "max_price": max_price, "max_premium": max_premium,
         "itm_price": itm_price, "itm_premium": itm_premium, "bench": bench,
+        "pbp_floor": pbp_floor, "pbp_floor_quantile": pbp_floor_quantile,
+        "random_seed": random_seed,
         "avg_turnover_per_rebal": (turnover_sum / n_rebal) if n_rebal else None,
         "rebalances": n_rebal,
         "annual_turnover": (turnover_sum / max(m.get("years", 1), 1e-9)) if n_rebal else None,

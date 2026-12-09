@@ -492,6 +492,12 @@ CLAIM_RULES = [
      ["cap_vs_book.priced_on"]),
     (re.compile(r"(?P<sym>\d{6})：[\d.]+（[+\-]?[\d.]+%·LAGGED·bar " + _D),
      ["intraday.rows[symbol={sym}].latest_bar"]),
+    # r2650: the same row prints under a second status word. `LAGGED` was claimed; `LIVE`
+    # (a quote whose bar is the running session's) was not -- so the first morning the feed
+    # lit up intraday, section ③ carried a date no rule could read and this leg went red
+    # while the date was exactly `intraday.rows[].latest_bar`. Same field, same row.
+    (re.compile(r"(?P<sym>\d{6})：[\d.]+（[+\-−]?[\d.]+%·LIVE·bar " + _D),
+     ["intraday.rows[symbol={sym}].latest_bar"]),
     # r2510: ⑥'s forward-vs-cash block was published without mapping rules, so its own window
     # pair and its provenance stamp (4 printed dates) stayed unclaimed and the leg could never
     # be green. Both sentences quote fields this page already carries on `etf_book_vs_cash`,

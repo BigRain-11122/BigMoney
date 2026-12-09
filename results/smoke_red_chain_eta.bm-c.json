@@ -1,7 +1,7 @@
 {
  "schema": "smoke-red-chain-eta/v1",
  "machine": "bm-c",
- "generated": "2026-12-09T09:31:13+0800",
+ "generated": "2026-12-09T10:00:15+0800",
  "verdict": "SOME_WAITING_SOME_MOVED",
  "smoke": {
   "path": "results/_smoke_r2647b.out.txt",
@@ -10,17 +10,17 @@
  },
  "chain": {
   "round": "2647",
-  "done": 246,
+  "done": 432,
   "n": 513,
-  "last_ts": "2026-12-09T09:30:23",
-  "mean_sec": 7.87,
-  "quiet_sec": 50.1,
+  "last_ts": "2026-12-09T10:00:11",
+  "mean_sec": 14.78,
+  "quiet_sec": 4.7,
   "running": true,
-  "eta_finish_min": 35.0
+  "eta_finish_min": 20.0
  },
  "counts": {
-  "WAITING_ON_CHAIN": 4,
-  "WRITER_RAN_AFTER_SMOKE": 1
+  "WAITING_ON_CHAIN": 2,
+  "WRITER_RAN_AFTER_SMOKE": 3
  },
  "rows": [
   {
@@ -32,10 +32,10 @@
     {
      "leg": "daily_report",
      "order": 302,
-     "status": "pending",
-     "done_ts": null,
-     "rc": null,
-     "eta_min": 7.3
+     "status": "done",
+     "done_ts": "2026-12-09T09:37:27",
+     "rc": 0,
+     "eta_min": 0.0
     },
     {
      "leg": "etf_book_ceo_page",
@@ -46,8 +46,8 @@
      "eta_min": 0.0
     }
    ],
-   "verdict": "WAITING_ON_CHAIN",
-   "eta_min": 7.3
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
   },
   {
    "red": "product: data lane freshness board agrees with the lanes and the calendar",
@@ -58,10 +58,10 @@
     {
      "leg": "data_lane_freshness_close",
      "order": 292,
-     "status": "pending",
-     "done_ts": null,
-     "rc": null,
-     "eta_min": 6.0
+     "status": "done",
+     "done_ts": "2026-12-09T09:37:18",
+     "rc": 0,
+     "eta_min": 0.0
     },
     {
      "leg": "data_lane_freshness",
@@ -72,8 +72,8 @@
      "eta_min": 0.0
     }
    ],
-   "verdict": "WAITING_ON_CHAIN",
-   "eta_min": 6.0
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
   },
   {
    "red": "product: capital_union_decision (published union re-derives from the three faces)",
@@ -105,11 +105,11 @@
      "status": "pending",
      "done_ts": null,
      "rc": null,
-     "eta_min": 32.3
+     "eta_min": 14.8
     }
    ],
    "verdict": "WAITING_ON_CHAIN",
-   "eta_min": 32.3
+   "eta_min": 14.8
   },
   {
    "red": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
@@ -123,11 +123,11 @@
      "status": "pending",
      "done_ts": null,
      "rc": null,
-     "eta_min": 33.2
+     "eta_min": 16.5
     }
    ],
    "verdict": "WAITING_ON_CHAIN",
-   "eta_min": 33.2
+   "eta_min": 16.5
   }
  ],
  "note": "位置取自链自己的 progress.jsonl（i=N+1 完成序）与 LEGS 表（AST·同一解析器）；ETA=剩余腿数×最近 60 腿均值，墙钟会漂；WAITING_ON_CHAIN 不是缺陷，是还没轮到"

@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2649,
+  "round_no": 2650,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3512,9 +3512,9 @@
   "round_t2567_reds": "smoke adopted at round start = SMOKE_RUNNING 352/577 -> finished 871 legs / 868 pass / 3 fail, all three triaged in-round: contract-word audit (re-paid after the leg table grew) rc0; fleet unwired-script leg was naming MY untracked script (heals on commit); etf_book_day_delta STALE (LIVE-BOOK moved 978149c5->0b11e031) -> rerun -> check OK DATA_ADVANCED unexplained=0",
   "水印": "green",
   "ceo_lines": {
-    "当前活": "把今日冒烟 5 红按写手在跑链里的位置判成「等」还是「修」",
-    "last_artifact": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\smoke_red_chain_eta.bm-c.json（2026-12-09 09:47·判词 SOME_WAITING_SOME_MOVED·1 条写手已跑 rc=0、4 条待跑 ETA 6~33min）+ Tools/smoke_red_chain_eta.py（selftest 19/19）",
-    "next_milestone": "链跑完（约 70~80 分钟后）复问同一张面并重跑冒烟，确认 5 红归零（≤24h）"
+    "当前活": "把「双低书最便宜的一档是不是最差的信用」量成可下单的判词（纯债溢价下限 7 臂 + 随机基线）",
+    "last_artifact": "K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\results\\\\cb_dual_low_credit_proxy_floor.json（2026-12-09 10:3x·判词 FLOOR_COSTS_RETURN_CUTS_DRAWDOWN·基线 8.45%/0.831/-25.2%，7 条信用下限臂全部掉收益掉夏普、只留排序本事的 28%）+ scripts/cb_dual_low_credit_proxy_floor.py（selftest 16/16）",
+    "next_milestone": "链续跑到 514 后重画 CEO 页、复跑全量冒烟，确认 r2648 的 5 条红归零（≤24h）"
   },
   "last_seen_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green.",
   "round_t2577_note": "起跑日扫描：三本账的 ADMIT 全是「样本开头那半年」的产物，不是这本书的属性。41 个起跑日（2020-01-01..2022-11-23，每 20 bar 一个，每点至少留 4 年样本）逐本重跑冻结年门：nobond_vt08_adopted 只在 5/41 起跑日 ADMIT（12.2%），nobond_base 4/41（9.8%），nobond_vt08_floor_050 7/41（17.1%）——三本 top-2 中位数 0.7927/0.7917/0.7927 几乎一字不差，70% 线落在起跑分布的尾部，所以「ADMIT」不是在读这本书，是在读窗口从哪天开始。更硬的一条：三本的 ADMIT 起跑日全挤在前 118/148/155 天里（全在 2020 年上半年），2020-07 之后的 23 个起跑日一本都没过线（admits_after_first_year=0）——r2576 那两枚单相位 ADMIT 是早样本效应，不是随机抽中。诚实面：冻结的 90 天边界旗因此读 False（实测聚簇 118-155 天），规则不追改，改为在状态旁印admit_start_span_days/admits_after_first_year 两个描述计数（已在 rule 里标为读后新增、不参与状态）。",
