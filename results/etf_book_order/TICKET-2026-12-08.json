@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-08",
  "beta_target": 0.2,
- "generated": "2026-12-09T13:05:51+08:00",
+ "generated": "2026-12-09T18:25:25+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.431646,
@@ -275,10 +275,10 @@
  },
  "feed_status": {
   "ticket_bar": "2026-12-08",
-  "expected_bar": "2026-12-08",
-  "lag_days": 0,
-  "status": "current",
-  "detail": "the ticket is priced on the newest official bar that must exist"
+  "expected_bar": "2026-12-09",
+  "lag_days": 1,
+  "status": "stale_feed",
+  "detail": "the bar this ticket is priced on is 1 official day(s) behind the market; the signal is that old"
  },
  "k_now": 0.431646,
  "k_rule": 0.45663,
@@ -321,7 +321,7 @@
   "card_priced_bar": "2026-12-08",
   "ticket_priced_bar": "2026-12-08",
   "same_priced_bar": true,
-  "card_feed_status": "current"
+  "card_feed_status": "stale_feed"
  },
  "next_decision_bars": 1,
  "ticket": {
@@ -515,7 +515,7 @@
     "pct": 1.7657,
     "annual_cny": 10043.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-09T10:37:30",
+    "asof": "2026-12-09T14:25:19",
     "book_cagr_without_pct": 11.37,
     "book_cagr_with_pct": 11.95,
     "basis": "as_coded",
@@ -578,7 +578,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-09 13:05:51",
+   "at": "2026-12-09 18:25:24",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -721,12 +721,12 @@
  "swap_trigger": {
   "artifact": "etf_book_swap_trigger",
   "session": "2026-12-08",
-  "ticket": "TICKET-2026-12-07.json",
+  "ticket": "TICKET-2026-12-08.json",
   "source_face": "results/etf_book_sibling_gap.json",
   "inputs": {
    "gap": {
     "path": "results/etf_book_sibling_gap.json",
-    "sha256": "d396d9af911f2f0e22cc1c9b383d96b3b66da80f7ee19a9fbc4ad7773773618e"
+    "sha256": "6071d460d3f429c692ce07e17e9dbfd5c27c567138fcdfccec4f0a2fc2466960"
    }
   },
   "criteria": {
@@ -1548,7 +1548,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-09T13:05:51",
+  "generated": "2026-12-09T18:25:25",
   "evidence_cutoff": "2026-12-08",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1695,8 +1695,8 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-09T13:05:51",
-  "evidence_cutoff": "2026-12-08",
+  "generated": "2026-12-09T18:25:29",
+  "evidence_cutoff": "2026-12-09",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
   "legs": [
@@ -1706,9 +1706,10 @@
     "face": "results/etf_book_sibling_entry.json",
     "field": "session",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close",
+    "waiting_on": "waiting on data/etf_premium/snap/2026-12-09.csv (newest copy here: 2026-12-08, written 2026-12-08T22:40:46; lane owner bm-c writes it; this copy cannot)"
    },
    {
     "leg": "sibling_gap",
@@ -1716,9 +1717,10 @@
     "face": "results/etf_book_sibling_gap.json",
     "field": "session",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close",
+    "waiting_on": "waiting on data/etf_premium/snap/2026-12-09.csv (newest copy here: 2026-12-08, written 2026-12-08T22:40:46; lane owner bm-c writes it; this copy cannot)"
    },
    {
     "leg": "swap_trigger",
@@ -1726,9 +1728,10 @@
     "face": "results/etf_book_swap_trigger.json",
     "field": "session",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close",
+    "waiting_on": "waiting on data/etf_premium/snap/2026-12-09.csv (newest copy here: 2026-12-08, written 2026-12-08T22:40:46; lane owner bm-c writes it; this copy cannot)"
    },
    {
     "leg": "swap_stack",
@@ -1736,9 +1739,9 @@
     "face": "results/etf_book_swap_stack.json",
     "field": "asof",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close"
    },
    {
     "leg": "swap_toll",
@@ -1746,9 +1749,9 @@
     "face": "results/etf_book_swap_toll.json",
     "field": "bar",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close"
    },
    {
     "leg": "toll_scope",
@@ -1756,9 +1759,9 @@
     "face": "results/etf_book_toll_scope.json",
     "field": "bar",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close"
    },
    {
     "leg": "swap_convergence",
@@ -1766,9 +1769,9 @@
     "face": "results/etf_book_swap_convergence.json",
     "field": "bar",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close"
    },
    {
     "leg": "swap_effect",
@@ -1776,9 +1779,9 @@
     "face": "results/etf_book_swap_effect.json",
     "field": "bar",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close"
    },
    {
     "leg": "swap_units",
@@ -1786,9 +1789,9 @@
     "face": "results/etf_book_swap_units.json",
     "field": "bar",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close"
    },
    {
     "leg": "swap_track",
@@ -1796,16 +1799,27 @@
     "face": "results/etf_book_swap_track.json",
     "field": "bar",
     "bar": "2026-12-08",
-    "lag_sessions": 0,
-    "status": "FRESH",
-    "reason": "on the 2026-12-08 close"
+    "lag_sessions": 1,
+    "status": "STALE",
+    "reason": "1 session(s) behind the 2026-12-09 close"
    }
   ],
   "n_legs": 10,
-  "stale_legs": [],
+  "stale_legs": [
+   "sibling_entry",
+   "sibling_gap",
+   "swap_trigger",
+   "swap_stack",
+   "swap_toll",
+   "toll_scope",
+   "swap_convergence",
+   "swap_effect",
+   "swap_units",
+   "swap_track"
+  ],
   "inconsistent_legs": [],
-  "verdict": "FRESH",
-  "sentence": "Every one of the 10 faces in the swap section is on the 2026-12-08 close.",
+  "verdict": "STALE",
+  "sentence": "STALE: 10 of 10 faces are older than the 2026-12-09 close -- worst sibling_entry on 2026-12-08 (1 session(s) behind the 2026-12-09 close). waiting on data/etf_premium/snap/2026-12-09.csv (newest copy here: 2026-12-08, written 2026-12-08T22:40:46; lane owner bm-c writes it; this copy cannot)",
   "caveats": [
    "The bar-to-be comes from the official exchange calendar, never from this chain's own panels: a panel cannot say which session should already be printed (r1286).",
    "A face AHEAD of the calendar is not stale -- its producer would not make it true, so the chain must keep it red instead of paying a refresh (r1345).",

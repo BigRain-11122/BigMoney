@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T18:43:35+0800",
+ "generated": "2026-12-10T00:06:32+0800",
  "script": "scripts/etf_book_band_ruler.py",
  "criteria": {
   "tol_pp_per_year": 0.25,
@@ -392,10 +392,10 @@
   }
  },
  "identity": {
-  "ticket 2024+ (page prints 12.07%) reproduced on its own ruler": {
+  "ticket 2024+ (page prints 11.95%) reproduced on its own ruler": {
    "measured_pp": 11.95,
-   "published_pp": 12.07,
-   "delta_pp": -0.12,
+   "published_pp": 11.95,
+   "delta_pp": 0.0,
    "pass": true,
    "priced_bar": "2026-12-09"
   },
@@ -448,9 +448,9 @@
   "rows": [
    {
     "label": "5 名·可执行单口径（本单这份账）",
-    "full": 7.59,
+    "full": 7.53,
     "is": 3.9,
-    "oos": 12.07
+    "oos": 11.95
    },
    {
     "label": "5 名·beta 覆盖",
@@ -465,8 +465,8 @@
     "oos": 17.55
    }
   ],
-  "ticket": 7.59,
-  "ticket_oos": 12.07,
+  "ticket": 7.53,
+  "ticket_oos": 11.95,
   "card_full": 9.62,
   "card_oos": 17.55,
   "row_labels": [
@@ -511,5 +511,5 @@
   "why": "the table's rows are not one ruler: window +4.40pp、universe +0.43pp、ordering -0.64pp per year on the book the operator actually holds. The gap between the top row and the card row is the sum of these dials, not a property of the strategy.",
   "criteria": "ROWS_NOT_COMPARABLE iff at least one dial moves the held config by >= tol_pp_per_year on at least one window; SAME_RULER if none does. The published gap between row 1 and row 3 is decomposed into these dials, and no dial's price is inferred from another."
  },
- "elapsed_sec": 85.0
+ "elapsed_sec": 84.9
 }

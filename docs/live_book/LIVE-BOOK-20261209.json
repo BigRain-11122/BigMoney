@@ -1,6 +1,6 @@
 {
  "schema": "etf-book-ceo-page/v1",
- "generated_for_date": "2026-12-09",
+ "generated_for_date": "2026-12-10",
  "evidence_cutoff": "2026-12-09",
  "priced_bar": "2026-12-09",
  "feed_status": "current",
@@ -734,7 +734,7 @@
   "book_decided_at": "2026-12-09",
   "priced_bar": "2026-12-09",
   "next_trade_date": "2026-12-09",
-  "trade_day_is_today": true,
+  "trade_day_is_today": false,
   "cost_if_retraded_pct_per_year": 16.09,
   "cost_basis": "2 sides x 8.0 bp x 250 sessions x book share 0.4021, on capital"
  },
@@ -750,13 +750,13 @@
   "found": true,
   "caliber": "decision_block",
   "phase": {
-   "asof": "2026-12-08T22:30:38+08:00",
+   "asof": "2026-12-09T23:18:52+08:00",
    "state": "UNADJUDICABLE_PHASE",
-   "median_top2_share": 0.7748,
-   "spread_pp": 11.96,
-   "margin_pp": 7.48,
-   "single_phase_verdict": "CONDITIONAL",
-   "data_last": "2026-12-08",
+   "median_top2_share": 0.7738,
+   "spread_pp": 11.75,
+   "margin_pp": 7.38,
+   "single_phase_verdict": "CAPACITY_LIMITED",
+   "data_last": "2026-12-09",
    "path": "results/etf_book_phase_gate.json"
   },
   "phase_admission": {
@@ -873,7 +873,7 @@
   "trails_ledger": false,
   "status": "ok",
   "evidence_cutoff": "2026-12-09",
-  "panel_gap": true,
+  "panel_gap": false,
   "clash": true
  },
  "era_capacity": {
@@ -6623,7 +6623,7 @@
   "consistency": {
    "generated": {
     "permission": "2026-12-09T20:19:55+0800",
-    "gap": "2026-12-09T21:19:34+0800",
+    "gap": "2026-12-09T22:20:01+0800",
     "ledger": "2026-12-09T20:39:31+0800"
    },
    "permission_vs_gap": true,
@@ -6647,7 +6647,7 @@
   "permission_floor": 0.402137,
   "short_total_cny": 54391.6,
   "short_share_of_book_pct": 11.9115,
-  "account_base_gap_cny": 25449.6,
+  "account_base_gap_cny": 54818.9,
   "verdict": "FLOOR_CUT_THIS_SHEET",
   "cheapest_next_lot": {
    "lots_at_rule": 893,
@@ -6719,34 +6719,19 @@
  "premium_leak": {
   "status": "ok",
   "artifact": "results/etf_book_premium_leak.json",
-  "session": "2026-12-08",
-  "ticket_session": "2026-12-08",
+  "session": "2026-12-09",
+  "ticket_session": "2026-12-09",
   "session_match": true,
-  "ticket": "TICKET-2026-12-08.json",
+  "ticket": "TICKET-2026-12-09.json",
   "verdict": "PARTIAL",
-  "verdict_reason": "3 of 5 names unverifiable; the total covers only the verified",
+  "verdict_reason": "2 of 5 names unverifiable; the total covers only the verified",
   "names": [
-   {
-    "symbol": "510760",
-    "class": "equity",
-    "price": 1.27,
-    "shares": 67900.0,
-    "amount_cny": 86233.0,
-    "nav_session": "2026-12-08",
-    "status": "OK",
-    "iopv": 1.2701,
-    "premium_pct": -0.0079,
-    "premium_paid_cny": -6.79,
-    "market_pctile": 53.21,
-    "market_rank": 626,
-    "market_n": 1338
-   },
    {
     "symbol": "512040",
     "class": "equity",
-    "price": 1.222,
-    "shares": 70600.0,
-    "amount_cny": 86273.2,
+    "price": 1.216,
+    "shares": 66100.0,
+    "amount_cny": 80377.6,
     "nav_session": null,
     "status": "NO_IOPV_ROW",
     "iopv": null,
@@ -6757,28 +6742,43 @@
     "market_n": null
    },
    {
-    "symbol": "159655",
-    "class": "crossborder",
-    "price": 1.927,
-    "shares": 44700.0,
-    "amount_cny": 86136.9,
-    "nav_session": "2026-12-08",
+    "symbol": "159209",
+    "class": "equity",
+    "price": 1.083,
+    "shares": 74200.0,
+    "amount_cny": 80358.6,
+    "nav_session": "2026-12-09",
     "status": "OK",
-    "iopv": 1.7607,
-    "premium_pct": 9.4451,
-    "premium_paid_cny": 7433.61,
-    "market_pctile": 98.51,
-    "market_rank": 20,
-    "market_n": 1338
+    "iopv": 1.0844,
+    "premium_pct": -0.1291,
+    "premium_paid_cny": -103.88,
+    "market_pctile": 38.34,
+    "market_rank": 764,
+    "market_n": 1239
    },
    {
-    "symbol": "513690",
-    "class": "crossborder",
-    "price": 1.115,
-    "shares": 77400.0,
-    "amount_cny": 86301.0,
+    "symbol": "510100",
+    "class": "equity",
+    "price": 2.901,
+    "shares": 27700.0,
+    "amount_cny": 80357.7,
+    "nav_session": "2026-12-09",
+    "status": "OK",
+    "iopv": 2.8992,
+    "premium_pct": 0.0621,
+    "premium_paid_cny": 49.86,
+    "market_pctile": 77.72,
+    "market_rank": 276,
+    "market_n": 1239
+   },
+   {
+    "symbol": "159207",
+    "class": "equity",
+    "price": 1.218,
+    "shares": 66000.0,
+    "amount_cny": 80388.0,
     "nav_session": null,
-    "status": "NO_IOPV_ROW",
+    "status": "IOPV_UNUSABLE",
     "iopv": null,
     "premium_pct": null,
     "premium_paid_cny": null,
@@ -6787,45 +6787,43 @@
     "market_n": null
    },
    {
-    "symbol": "159519",
-    "class": "crossborder",
-    "price": 1.682,
-    "shares": 51300.0,
-    "amount_cny": 86286.6,
-    "nav_session": null,
-    "status": "NO_IOPV_ROW",
-    "iopv": null,
-    "premium_pct": null,
-    "premium_paid_cny": null,
-    "market_pctile": null,
-    "market_rank": null,
-    "market_n": null
+    "symbol": "159758",
+    "class": "equity",
+    "price": 1.022,
+    "shares": 78600.0,
+    "amount_cny": 80329.2,
+    "nav_session": "2026-12-09",
+    "status": "OK",
+    "iopv": 1.0224,
+    "premium_pct": -0.0391,
+    "premium_paid_cny": -31.44,
+    "market_pctile": 56.74,
+    "market_rank": 536,
+    "market_n": 1239
    }
   ],
   "totals": {
    "n_names": 5,
-   "n_verified": 2,
-   "n_unverifiable": 3,
+   "n_verified": 3,
+   "n_unverifiable": 2,
    "n_cross_session": 0,
    "cross_session_symbols": [],
    "cross_session_amount_cny": 0,
-   "premium_paid_cny": 7426.82,
-   "verified_amount_cny": 172369.9,
-   "book_amount_cny": 431230.7,
+   "premium_paid_cny": -85.46,
+   "verified_amount_cny": 241045.5,
+   "book_amount_cny": 401811.1,
    "nav_cny": 1000000.0,
-   "premium_share_of_order_pct": 1.7222,
-   "premium_share_of_nav_pct": 0.7427,
-   "book_cagr_pct": 12.07,
-   "years_of_backtest_return_paid": 0.36
+   "premium_share_of_order_pct": -0.0213,
+   "premium_share_of_nav_pct": -0.0085,
+   "book_cagr_pct": 11.95,
+   "years_of_backtest_return_paid": -0.0
   },
-  "premium_names": [
-   "159655"
-  ],
+  "premium_names": [],
   "stress": {
-   "if_premium_reverts_to_zero_cny": -7426.82,
-   "if_premium_reverts_to_zero_pct_of_nav": -0.7427,
-   "if_premium_reverts_to_own_median_cny": -6423.41,
-   "if_premium_reverts_to_own_median_pct_of_nav": -0.6423,
+   "if_premium_reverts_to_zero_cny": 85.46,
+   "if_premium_reverts_to_zero_pct_of_nav": 0.0085,
+   "if_premium_reverts_to_own_median_cny": -0.0,
+   "if_premium_reverts_to_own_median_pct_of_nav": -0.0,
    "note": "reversion is a stress, not a forecast: the gap can persist while the sleeve stays hard to buy. Zero is the outer bound; each fund's own median is the realistic one -- these funds normally live above NAV."
   },
   "rulers": {
@@ -6833,92 +6831,73 @@
    "history": "close / published unit NAV - 1, disclosure-lagged (NOT the same quantity, printed separately, never blended)"
   },
   "nav_ruler_history": {
-   "510760": {
-    "symbol": "510760",
-    "n_obs": 31,
-    "status": "OK",
-    "median_pct": -0.0861,
-    "max_pct": 2.1188,
-    "min_pct": -1.5,
-    "first_day": "2026-09-24",
-    "last_day": "2026-12-07",
-    "last_pct": -0.2069,
-    "nav_prev_rows": 0,
-    "nav_prev_share_pct": 0.0
-   },
    "512040": {
     "symbol": "512040",
-    "n_obs": 31,
+    "n_obs": 32,
     "status": "OK",
-    "median_pct": -0.0676,
+    "median_pct": -0.063,
     "max_pct": 0.7182,
     "min_pct": -1.3591,
     "first_day": "2026-09-24",
-    "last_day": "2026-12-07",
-    "last_pct": -0.1489,
+    "last_day": "2026-12-09",
+    "last_pct": 0.0329,
     "nav_prev_rows": 0,
     "nav_prev_share_pct": 0.0
    },
-   "159655": {
-    "symbol": "159655",
-    "n_obs": 29,
+   "159209": {
+    "symbol": "159209",
+    "n_obs": 32,
     "status": "OK",
-    "median_pct": 7.4632,
-    "max_pct": 9.1737,
-    "min_pct": 5.9133,
+    "median_pct": -0.1225,
+    "max_pct": 0.7181,
+    "min_pct": -1.4296,
     "first_day": "2026-09-24",
-    "last_day": "2026-12-07",
-    "last_pct": 7.7209,
-    "nav_prev_rows": 22,
-    "nav_prev_share_pct": 75.86
-   },
-   "513690": {
-    "symbol": "513690",
-    "n_obs": 31,
-    "status": "OK",
-    "median_pct": -0.9927,
-    "max_pct": 1.1803,
-    "min_pct": -2.3195,
-    "first_day": "2026-09-24",
-    "last_day": "2026-12-07",
-    "last_pct": -1.0254,
+    "last_day": "2026-12-09",
+    "last_pct": -0.1291,
     "nav_prev_rows": 0,
     "nav_prev_share_pct": 0.0
    },
-   "159519": {
-    "symbol": "159519",
-    "n_obs": 31,
+   "510100": {
+    "symbol": "510100",
+    "n_obs": 32,
     "status": "OK",
-    "median_pct": -0.8311,
-    "max_pct": 0.4115,
-    "min_pct": -2.0037,
+    "median_pct": -0.0279,
+    "max_pct": 0.4773,
+    "min_pct": -0.8908,
     "first_day": "2026-09-24",
-    "last_day": "2026-12-07",
-    "last_pct": -0.8162,
+    "last_day": "2026-12-09",
+    "last_pct": -0.062,
+    "nav_prev_rows": 0,
+    "nav_prev_share_pct": 0.0
+   },
+   "159207": {
+    "symbol": "159207",
+    "n_obs": 32,
+    "status": "OK",
+    "median_pct": 0.0256,
+    "max_pct": 1.0399,
+    "min_pct": -1.5767,
+    "first_day": "2026-09-24",
+    "last_day": "2026-12-09",
+    "last_pct": 0.0,
+    "nav_prev_rows": 0,
+    "nav_prev_share_pct": 0.0
+   },
+   "159758": {
+    "symbol": "159758",
+    "n_obs": 32,
+    "status": "OK",
+    "median_pct": -0.0586,
+    "max_pct": 0.8754,
+    "min_pct": -2.175,
+    "first_day": "2026-09-24",
+    "last_day": "2026-12-09",
+    "last_pct": -0.0489,
     "nav_prev_rows": 0,
     "nav_prev_share_pct": 0.0
    }
   },
   "own_ruler": {
-   "510760": {
-    "symbol": "510760",
-    "ruler": "close / published unit NAV - 1 (this fund's own history, one ruler, paired by date)",
-    "price_path": "data\\daily\\sh510760.csv",
-    "nav_path": "data\\etf_premium\\nav_history\\510760.csv",
-    "status": "OK",
-    "n_obs": 1508,
-    "first_day": "2020-09-09",
-    "last_day": "2026-12-01",
-    "median_pct": 0.0093,
-    "p10_pct": -0.167,
-    "p90_pct": 0.2145,
-    "min_pct": -0.5452,
-    "max_pct": 4.883,
-    "last_pct": -0.1335,
-    "last_pctile": 14.66,
-    "last_rank": 1287,
-    "above_own_median_pp": -0.1427
-   },
    "512040": {
     "symbol": "512040",
     "ruler": "close / published unit NAV - 1 (this fund's own history, one ruler, paired by date)",
@@ -6938,77 +6917,99 @@
     "last_rank": 1362,
     "above_own_median_pp": -0.0901
    },
-   "159655": {
-    "symbol": "159655",
+   "159209": {
+    "symbol": "159209",
     "ruler": "close / published unit NAV - 1 (this fund's own history, one ruler, paired by date)",
-    "price_path": "data\\daily\\sz159655.csv",
-    "nav_path": "data\\etf_premium\\nav_history\\159655.csv",
-    "status": "OK",
-    "n_obs": 995,
-    "first_day": "2022-10-25",
-    "last_day": "2026-11-30",
-    "median_pct": 1.2647,
-    "p10_pct": -0.6376,
-    "p90_pct": 6.4415,
-    "min_pct": -8.5098,
-    "max_pct": 17.5308,
-    "last_pct": 8.383,
-    "last_pctile": 95.98,
-    "last_rank": 40,
-    "above_own_median_pp": 7.1183
+    "price_path": "data\\daily\\sz159209.csv",
+    "nav_path": null,
+    "status": "NO_LOCAL_HISTORY",
+    "n_obs": 0,
+    "median_pct": null,
+    "p10_pct": null,
+    "p90_pct": null,
+    "min_pct": null,
+    "max_pct": null,
+    "last_pct": null,
+    "last_pctile": null,
+    "last_rank": null,
+    "above_own_median_pp": null,
+    "first_day": null,
+    "last_day": null
    },
-   "513690": {
-    "symbol": "513690",
+   "510100": {
+    "symbol": "510100",
     "ruler": "close / published unit NAV - 1 (this fund's own history, one ruler, paired by date)",
-    "price_path": "data\\daily\\sh513690.csv",
-    "nav_path": "data\\etf_premium\\nav_history\\513690.csv",
-    "status": "OK",
-    "n_obs": 1343,
-    "first_day": "2021-05-20",
-    "last_day": "2026-12-01",
-    "median_pct": -0.0688,
-    "p10_pct": -1.0657,
-    "p90_pct": 1.1913,
-    "min_pct": -10.4632,
-    "max_pct": 4.1083,
-    "last_pct": -1.5252,
-    "last_pctile": 2.9,
-    "last_rank": 1304,
-    "above_own_median_pp": -1.4563
+    "price_path": "data\\daily\\sh510100.csv",
+    "nav_path": null,
+    "status": "NO_LOCAL_HISTORY",
+    "n_obs": 0,
+    "median_pct": null,
+    "p10_pct": null,
+    "p90_pct": null,
+    "min_pct": null,
+    "max_pct": null,
+    "last_pct": null,
+    "last_pctile": null,
+    "last_rank": null,
+    "above_own_median_pp": null,
+    "first_day": null,
+    "last_day": null
    },
-   "159519": {
-    "symbol": "159519",
+   "159207": {
+    "symbol": "159207",
     "ruler": "close / published unit NAV - 1 (this fund's own history, one ruler, paired by date)",
-    "price_path": "data\\daily\\sz159519.csv",
-    "nav_path": "data\\etf_premium\\nav_history\\159519.csv",
-    "status": "OK",
-    "n_obs": 786,
-    "first_day": "2023-08-31",
-    "last_day": "2026-12-01",
-    "median_pct": 0.141,
-    "p10_pct": -0.9058,
-    "p90_pct": 1.5074,
-    "min_pct": -2.9571,
-    "max_pct": 4.0993,
-    "last_pct": -1.2167,
-    "last_pctile": 2.42,
-    "last_rank": 767,
-    "above_own_median_pp": -1.3577
+    "price_path": "data\\daily\\sz159207.csv",
+    "nav_path": null,
+    "status": "NO_LOCAL_HISTORY",
+    "n_obs": 0,
+    "median_pct": null,
+    "p10_pct": null,
+    "p90_pct": null,
+    "min_pct": null,
+    "max_pct": null,
+    "last_pct": null,
+    "last_pctile": null,
+    "last_rank": null,
+    "above_own_median_pp": null,
+    "first_day": null,
+    "last_day": null
+   },
+   "159758": {
+    "symbol": "159758",
+    "ruler": "close / published unit NAV - 1 (this fund's own history, one ruler, paired by date)",
+    "price_path": "data\\daily\\sz159758.csv",
+    "nav_path": null,
+    "status": "NO_LOCAL_HISTORY",
+    "n_obs": 0,
+    "median_pct": null,
+    "p10_pct": null,
+    "p90_pct": null,
+    "min_pct": null,
+    "max_pct": null,
+    "last_pct": null,
+    "last_pctile": null,
+    "last_rank": null,
+    "above_own_median_pp": null,
+    "first_day": null,
+    "last_day": null
    }
   },
   "own_ruler_summary": {
    "ruler": "close / published unit NAV - 1 (this fund's own history, one ruler, paired by date)",
    "top_decile_pctile": 90.0,
    "n_names": 5,
-   "n_readable": 5,
-   "n_unreadable": 0,
-   "unreadable": [],
-   "in_own_top_decile": [
-    "159655"
+   "n_readable": 1,
+   "n_unreadable": 4,
+   "unreadable": [
+    "159209",
+    "510100",
+    "159207",
+    "159758"
    ],
-   "revert_to_own_median_cny": 6423.41,
+   "in_own_top_decile": [],
+   "revert_to_own_median_cny": 0.0,
    "revert_note": "stress, not a forecast: it gives back only the part ABOVE each fund's own median premium, and only for names this order is buying",
-   "verdict": "SOME_NAMES_ABOVE_OWN_TOP_DECILE"
+   "verdict": "NO_NAME_ABOVE_OWN_TOP_DECILE"
   },
   "own_criteria": {
    "min_obs": 60,
@@ -38303,7 +38304,7 @@
   "unexplained": [],
   "unexplained_total_cny": 0,
   "unexplained_unpriced_rows": 0,
-  "ledger_action": "updated",
+  "ledger_action": "kept",
   "ledger_row": {
    "bar": "2026-12-09",
    "kind": "execution",
@@ -38497,7 +38498,7 @@
   "inputs": {
    "cut_order_gap": {
     "cutoff": "2026-12-09",
-    "digest": "e3320257e46a48b1"
+    "digest": "afcf26972c08adfa"
    },
    "late_sheet_price": {
     "cutoff": "2026-12-09",
@@ -38916,10 +38917,10 @@
    }
   },
   "identity": {
-   "ticket 2024+ (page prints 12.07%) reproduced on its own ruler": {
+   "ticket 2024+ (page prints 11.95%) reproduced on its own ruler": {
     "measured_pp": 11.95,
-    "published_pp": 12.07,
-    "delta_pp": -0.12,
+    "published_pp": 11.95,
+    "delta_pp": 0.0,
     "pass": true,
     "priced_bar": "2026-12-09"
    },
@@ -38976,9 +38977,9 @@
    "rows": [
     {
      "label": "5 名·可执行单口径（本单这份账）",
-     "full": 7.59,
+     "full": 7.53,
      "is": 3.9,
-     "oos": 12.07
+     "oos": 11.95
     },
     {
      "label": "5 名·beta 覆盖",
@@ -38993,8 +38994,8 @@
      "oos": 17.55
     }
    ],
-   "ticket": 7.59,
-   "ticket_oos": 12.07,
+   "ticket": 7.53,
+   "ticket_oos": 11.95,
    "card_full": 9.62,
    "card_oos": 17.55,
    "row_labels": [
@@ -39083,55 +39084,55 @@
  },
  "envelope": {
   "status": "ok",
-  "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_bootstrap\\ENVELOPE-2026-12-08.json",
-  "evidence_cutoff": "2026-12-08",
+  "artifact": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_bootstrap\\ENVELOPE-2026-12-09.json",
+  "evidence_cutoff": "2026-12-09",
   "block": 20,
   "n_resamples": 2000,
-  "bars": 1679,
+  "bars": 1680,
   "cagr": {
-   "1": 0.013750287552492163,
-   "5": 0.036402982791660085,
-   "25": 0.07122798857997326,
-   "50": 0.09680062708856452,
-   "75": 0.12316842954855817,
-   "95": 0.1640937367061278,
-   "99": 0.19340030375669454
+   "1": 0.015525520352157377,
+   "5": 0.037875750868801475,
+   "25": 0.07333903432620203,
+   "50": 0.0980749047811269,
+   "75": 0.12384484541537383,
+   "95": 0.16528208644184014,
+   "99": 0.19582545005292415
   },
   "sharpe": {
-   "1": 0.18764266720504313,
-   "5": 0.4191964305868121,
-   "25": 0.7487234900261898,
-   "50": 0.9818274355288117,
-   "75": 1.2209592269223326,
-   "95": 1.5828264528906195,
-   "99": 1.7722251429372053
+   "1": 0.20765894981643912,
+   "5": 0.42980140309228837,
+   "25": 0.7663134002325822,
+   "50": 0.9925466757768707,
+   "75": 1.229927878600056,
+   "95": 1.578821838695719,
+   "99": 1.831380126155988
   },
   "maxdd": {
-   "1": -0.2555984708995477,
-   "5": -0.20646573002294763,
-   "25": -0.15552462720530838,
-   "50": -0.12933858695274697,
-   "75": -0.1092093665480609,
-   "95": -0.08790551866175063,
-   "99": -0.07460157700826116
+   "1": -0.25698317532654336,
+   "5": -0.20402788319194784,
+   "25": -0.1548261537038767,
+   "50": -0.12750544694995203,
+   "75": -0.10783457414551345,
+   "95": -0.08836601076515392,
+   "99": -0.0748489212993642
   },
   "point": {
-   "cagr": 0.0952,
-   "sharpe": 0.983,
+   "cagr": 0.0962,
+   "sharpe": 0.992,
    "maxdd": -0.1132
   },
   "point_pctile": {
    "cagr": 48.1,
-   "sharpe": 50.3,
-   "maxdd": 70.0
+   "sharpe": 49.9,
+   "maxdd": 68.7
   },
   "shares": {
-   "cagr_le_zero": 0.003,
-   "maxdd_le_line": 0.06,
+   "cagr_le_zero": 0.004,
+   "maxdd_le_line": 0.059,
    "n_resamples": 2000
   },
   "reconciliation": "same_object",
-  "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.64%/9.68%/16.41% per year, Sharpe 0.42/0.98/1.58, maxDD -20.65%/-12.93%/-8.79%; the published point estimate 9.52% sits at the 48.1 pctile; 0.3% of resamples lose money and 6.0% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.79%/9.81%/16.53% per year, Sharpe 0.43/0.99/1.58, maxDD -20.40%/-12.75%/-8.84%; the published point estimate 9.62% sits at the 48.1 pctile; 0.4% of resamples lose money and 5.9% break a -20% drawdown | these are the published book's own numbers: this series reads 9.62% against the production cell n12_vt08 at 9.62%"
  },
  "stress": {
   "n_days": 5298,
@@ -39202,10 +39203,10 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 506.4,
+  "owner_silent_h": 508.3,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 506.4 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 508.3 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {

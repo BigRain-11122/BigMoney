@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-09",
- "generated": "2026-12-09T22:20:52",
+ "generated": "2026-12-09T22:47:40",
  "market": {
   "state": "RED",
   "asof": "2026-12-09",
@@ -483,7 +483,7 @@
     "latest_close": 2.891,
     "prev_session_close": 2.887,
     "day_change_pct": 0.14,
-    "age_min": 440.9
+    "age_min": 467.7
    },
    {
     "symbol": "511010",
@@ -646,7 +646,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91499.1
+    "last_append_age_min": 91525.9
    },
    {
     "family": "FUND-VALUE-P1",
@@ -654,7 +654,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 92343.6
+    "last_append_age_min": 92370.3
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -662,7 +662,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 89136.9
+    "last_append_age_min": 89163.7
    }
   ]
  },
@@ -769,7 +769,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-09T22:15:13",
+  "generated": "2026-12-09T22:34:26",
   "cutoff": "2026-12-09",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -1488,27 +1488,20 @@
  "etf_premium": {
   "present": true,
   "verdict": "PARTIAL",
-  "verdict_reason": "3 of 5 names unverifiable; the total covers only the verified",
-  "ticket": "TICKET-2026-12-08.json",
-  "ticket_session": "2026-12-08",
-  "iopv_session": "2026-12-08",
+  "verdict_reason": "2 of 5 names unverifiable; the total covers only the verified",
+  "ticket": "TICKET-2026-12-09.json",
+  "ticket_session": "2026-12-09",
+  "iopv_session": "2026-12-09",
   "session_match": true,
-  "premium_paid_cny": 7426.82,
-  "premium_share_of_order_pct": 1.7222,
-  "premium_share_of_nav_pct": 0.7427,
-  "verified_amount_cny": 172369.9,
-  "n_verified": 2,
-  "n_unverifiable": 3,
-  "book_cagr_pct": 12.07,
-  "years_of_backtest_return_paid": 0.36,
+  "premium_paid_cny": -85.46,
+  "premium_share_of_order_pct": -0.0213,
+  "premium_share_of_nav_pct": -0.0085,
+  "verified_amount_cny": 241045.5,
+  "n_verified": 3,
+  "n_unverifiable": 2,
+  "book_cagr_pct": 11.95,
+  "years_of_backtest_return_paid": -0.0,
   "rows": [
-   {
-    "symbol": "510760",
-    "premium_pct": -0.0079,
-    "premium_paid_cny": -6.79,
-    "market_pctile": 53.21,
-    "status": "OK"
-   },
    {
     "symbol": "512040",
     "premium_pct": null,
@@ -1517,70 +1510,75 @@
     "status": "NO_IOPV_ROW"
    },
    {
-    "symbol": "159655",
-    "premium_pct": 9.4451,
-    "premium_paid_cny": 7433.61,
-    "market_pctile": 98.51,
+    "symbol": "159209",
+    "premium_pct": -0.1291,
+    "premium_paid_cny": -103.88,
+    "market_pctile": 38.34,
     "status": "OK"
    },
    {
-    "symbol": "513690",
-    "premium_pct": null,
-    "premium_paid_cny": null,
-    "market_pctile": null,
-    "status": "NO_IOPV_ROW"
+    "symbol": "510100",
+    "premium_pct": 0.0621,
+    "premium_paid_cny": 49.86,
+    "market_pctile": 77.72,
+    "status": "OK"
    },
    {
-    "symbol": "159519",
+    "symbol": "159207",
     "premium_pct": null,
     "premium_paid_cny": null,
     "market_pctile": null,
-    "status": "NO_IOPV_ROW"
+    "status": "IOPV_UNUSABLE"
+   },
+   {
+    "symbol": "159758",
+    "premium_pct": -0.0391,
+    "premium_paid_cny": -31.44,
+    "market_pctile": 56.74,
+    "status": "OK"
    }
   ],
   "stress": {
-   "if_premium_reverts_to_zero_cny": -7426.82,
-   "if_premium_reverts_to_zero_pct_of_nav": -0.7427,
-   "if_premium_reverts_to_own_median_cny": -6423.41,
-   "if_premium_reverts_to_own_median_pct_of_nav": -0.6423,
+   "if_premium_reverts_to_zero_cny": 85.46,
+   "if_premium_reverts_to_zero_pct_of_nav": 0.0085,
+   "if_premium_reverts_to_own_median_cny": -0.0,
+   "if_premium_reverts_to_own_median_pct_of_nav": -0.0,
    "note": "reversion is a stress, not a forecast: the gap can persist while the sleeve stays hard to buy. Zero is the outer bound; each fund's own median is the realistic one -- these funds normally live above NAV."
   },
   "own_top_decile_pctile": 90.0,
-  "own_in_top_decile": [
-   "159655"
-  ],
-  "own_verdict": "SOME_NAMES_ABOVE_OWN_TOP_DECILE",
-  "own_revert_cny": 6423.41,
+  "own_in_top_decile": [],
+  "own_verdict": "NO_NAME_ABOVE_OWN_TOP_DECILE",
+  "own_revert_cny": 0.0,
   "own_revert_note": "stress, not a forecast: it gives back only the part ABOVE each fund's own median premium, and only for names this order is buying",
   "nav_ruler": {
-   "510760": {
-    "status": "OK",
-    "n_obs": 31,
-    "median_pct": -0.0861,
-    "nav_prev_share_pct": 0.0
-   },
    "512040": {
     "status": "OK",
     "n_obs": 31,
     "median_pct": -0.0676,
     "nav_prev_share_pct": 0.0
    },
-   "159655": {
-    "status": "OK",
-    "n_obs": 29,
-    "median_pct": 7.4632,
-    "nav_prev_share_pct": 75.86
-   },
-   "513690": {
+   "159209": {
     "status": "OK",
     "n_obs": 31,
-    "median_pct": -0.9927,
+    "median_pct": -0.1192,
     "nav_prev_share_pct": 0.0
    },
-   "159519": {
+   "510100": {
     "status": "OK",
     "n_obs": 31,
-    "median_pct": -0.8311,
+    "median_pct": -0.0278,
+    "nav_prev_share_pct": 0.0
+   },
+   "159207": {
+    "status": "OK",
+    "n_obs": 31,
+    "median_pct": 0.0343,
+    "nav_prev_share_pct": 0.0
+   },
+   "159758": {
+    "status": "OK",
+    "n_obs": 31,
+    "median_pct": -0.0684,
     "nav_prev_share_pct": 0.0
    }
   },

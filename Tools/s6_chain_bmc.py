@@ -2457,6 +2457,27 @@ LEGS = [
      ["python", "scripts/etf_book_premium_choice.py", "--if-stale"]),
     ("premium_choice",
      ["python", "scripts/etf_book_premium_choice.py", "--check"]),
+    # r2213, moved here by r2668: the premium book's NAV board is one batch stamp for 1,676
+    # rows with no per-row date, so "which day is this number from" used to be answered by
+    # trusting a label. This face asks each instrument's own price path instead. The probe is
+    # local (~2s, re-derives every printed label); the writer costs one network sweep (~90s,
+    # 42 throttled requests, no panel touch). It reads data/etf_premium/snap/ and the day's
+    # ticket, both written earlier in this table.
+    #
+    # Why it moved (r2668): premium_choice prices its denominator-date evidence from this very
+    # face. On 2026-12-09 the ticket advanced to 12-09, the nav face was still 12-08, and the
+    # choice face rebuilt against it -- so the same pass ended with premium_choice red and only
+    # the NEXT round's chain could clear it (writer-after-reader, the r1651/E569 class).
+    # Running the producer first makes one pass enough.
+    #
+    # r2214: the flag is spelled `--sample=0`, not `--sample 0`. Tools/chain_writer_audit.py
+    # keys a writer to its reader on (script, scope), and scope drops flags but keeps bare
+    # positional tokens -- so `--sample 0` gave the writer scope ("0",) while its check had
+    # scope (), and the census reported WRITER_MODE_EXISTS_NOT_ON_CHAIN for a face that was in
+    # fact paired. One `=` is what makes the two legs the same subject.
+    ("etf_nav_source_dating",
+     ["python", "scripts/etf_nav_source_dating.py", "check"],
+     ["python", "scripts/etf_nav_source_dating.py", "run", "--sample=0"]),
     # r1530: the ten faces below carry `check` legs only, and a check can prove a face is
     # self-consistent with the world it was built in -- never that the world moved on. The
     # entry, the gap history and the trigger therefore sat on the 2026-11-06 close while the
@@ -3236,20 +3257,9 @@ LEGS = [
     ("panel_consumer_staleness",
      ["python", "scripts/panel_consumer_staleness.py", "check"],
      ["python", "scripts/panel_consumer_staleness.py", "run"]),
-    # r2213: the premium book's NAV board is one batch stamp for 1,676 rows with no per-row
-    # date, so "which day is this number from" used to be answered by trusting a label. This
-    # face asks each instrument's own price path instead. The probe is local (~2s, re-derives
-    # every printed label); the writer costs one network sweep (~90s, 42 throttled requests, no
-    # panel touch). It reads data/etf_premium/snap/, not a face another leg writes.
-    #
-    # r2214: the flag is spelled `--sample=0`, not `--sample 0`. Tools/chain_writer_audit.py
-    # keys a writer to its reader on (script, scope), and scope drops flags but keeps bare
-    # positional tokens -- so `--sample 0` gave the writer scope ("0",) while its check had
-    # scope (), and the census reported WRITER_MODE_EXISTS_NOT_ON_CHAIN for a face that was in
-    # fact paired. One `=` is what makes the two legs the same subject.
-    ("etf_nav_source_dating",
-     ["python", "scripts/etf_nav_source_dating.py", "check"],
-     ["python", "scripts/etf_nav_source_dating.py", "run", "--sample=0"]),
+    # r2668: the nav-dating producer now lives at the premium block above (it used to sit
+    # here); premium_choice re-derives its denominator-date evidence from that face, so the
+    # writer has to run before the reader in the same pass.
     # r2224: the one obstacle the answer book keeps naming. r2221 taught it to print
     # "脸级判词" and r2223 put that line on the CEO page; the reader's next question is
     # what clearing it would cost. This face prices it from numbers the evidence faces
