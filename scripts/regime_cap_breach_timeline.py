@@ -72,6 +72,7 @@ DOC_PATH = os.path.join(_ROOT, "research", "REGIME-CAP-BREACH-TIMELINE.md")
 EXPORT_DIR = os.path.join(PATHS.results_dir, "paper_export")
 CAPFACE = os.path.join(PATHS.results_dir, "regime_cap_vs_book.json")
 REGFACE = os.path.join(PATHS.results_dir, "regime_state.json")
+CLOCKFACE = os.path.join(PATHS.results_dir, "market_clock", "call_latest.json")
 
 BINDING_STATE = "RED"          # R-配3 caps only while the major-bear state holds
 EXCESS_TOL = 0.01              # one fen: published faces print cents
@@ -108,6 +109,26 @@ def load_cap_face(path=None):
             accounts[a["name"]] = float(a["excess_cny"])
     return {"cap": float(cap), "cutoff": pay.get("evidence_cutoff"),
             "accounts": accounts, "problem": None}
+
+
+def load_clock_axis(path=None):
+    """Which day the cap in use was minted on, and whether every axis sits on that day.
+
+    The cap is not a constant this face may assume: it is the ladder rung of a clock cell,
+    and the cell is read off three axes. One of them (LHB heat) can be a day behind the bar
+    the clock is pinned to, so the cap is a reading minted on a mixed basis. Before r2663
+    neither the cap face nor this face said so -- the number looked like today's and was
+    half yesterday's (r1850 family: a leg that silently falls back can never be healed).
+    A missing clock face is disclosed here, never valued at zero.
+    """
+    path = path or CLOCKFACE
+    pay, err = _read_json(path)
+    if err:
+        return {"bar": None, "cell": None, "heat_asof": None, "heat_stale": None,
+                "declared_cap": None, "problem": err}
+    return {"bar": pay.get("asof"), "cell": pay.get("clock_cell"),
+            "heat_asof": pay.get("heat_asof"), "heat_stale": pay.get("heat_stale"),
+            "declared_cap": pay.get("position_cap_ladder"), "problem": None}
 
 
 def load_regime_labels(path=None):
@@ -349,11 +370,13 @@ def measure_account(name, series, labels, cap, rate):
     }
 
 
-def build(exports=None, labels_face=None, cap_face=None, rate=None, notes=None):
+def build(exports=None, labels_face=None, cap_face=None, rate=None, notes=None,
+          clock_face=None):
     rate = X1_SELL_RATE if rate is None else float(rate)
     exports = exports if exports is not None else load_exports()
     labels_face = labels_face if labels_face is not None else load_regime_labels()
     cap_face = cap_face if cap_face is not None else load_cap_face()
+    clock_face = clock_face if clock_face is not None else load_clock_axis()
 
     cap = cap_face.get("cap")
     labels = labels_face.get("labels") or {}
@@ -363,6 +386,36 @@ def build(exports=None, labels_face=None, cap_face=None, rate=None, notes=None):
         problems.append(cap_face["problem"])
     if labels_face.get("problem"):
         problems.append(labels_face["problem"])
+
+    clock = {"bar": clock_face.get("bar"), "cell": clock_face.get("cell"),
+             "declared_cap": clock_face.get("declared_cap"),
+             "heat_asof": clock_face.get("heat_asof"),
+             "heat_stale": clock_face.get("heat_stale"),
+             "bar_vs_export": None, "cap_matches_clock": None,
+             "stale_axes": [], "problem": clock_face.get("problem")}
+    if clock["problem"]:
+        problems.append(clock["problem"])
+    if clock["bar"] and dates:
+        tail = dates[-1]
+        clock["bar_vs_export"] = ("older" if clock["bar"] < tail
+                                  else "newer" if clock["bar"] > tail else "same_day")
+    if isinstance(clock["declared_cap"], (int, float)) and cap is not None:
+        clock["cap_matches_clock"] = abs(float(clock["declared_cap"]) - float(cap)) <= 1e-9
+    if clock.get("heat_stale"):
+        clock["stale_axes"].append("heat@%s" % (clock.get("heat_asof") or "unknown"))
+    if clock["bar_vs_export"] == "older":
+        clock["stale_axes"].append("clock_bar@%s" % clock["bar"])
+
+    if cap is None or not dates:
+        axis_verdict = "NOT_JUDGED"
+    elif clock["problem"]:
+        axis_verdict = "CLOCK_FACE_UNREADABLE"
+    elif clock["cap_matches_clock"] is False:
+        axis_verdict = "CAP_FROM_A_DIFFERENT_LADDER"
+    elif clock["stale_axes"]:
+        axis_verdict = "CAP_MINTED_ON_STALE_AXIS"
+    else:
+        axis_verdict = "AXES_ON_ONE_DAY"
 
     payload = {
         "schema": SCHEMA,
@@ -382,6 +435,8 @@ def build(exports=None, labels_face=None, cap_face=None, rate=None, notes=None):
         "labels_span": {"first": labels_face.get("first"), "last": labels_face.get("last"),
                         "labelled_sessions": len(labels)},
         "cap_face_cutoff": cap_face.get("cutoff"),
+        "clock_axis": clock,
+        "axis_verdict": axis_verdict,
         "binding_sessions": 0,
         "accounts": [],
         "cross_gate_mismatches": [],
@@ -542,6 +597,32 @@ def render_md(payload):
                  % payload.get("rate_bp_one_way", 0))
     lines.append("- 分类与帽值不手抄：帽值读自已发布帽面，逐户超帽金额做交叉门（容差 1 分）。")
     lines.append("")
+    ck = payload.get("clock_axis") or {}
+    lines.append("## 帽值是从哪一天的时钟上摘下来的")
+    lines.append("")
+    if ck.get("bar") is None:
+        lines.append("- 读不到时钟面（%s）——帽值仍读自已发布帽面，但「它推自哪一天」本面无法自证。"
+                     % (ck.get("problem") or "missing"))
+    else:
+        lines.append("- 时钟 bar＝**%s**，格＝`%s`，时钟声明的帽＝%s，本面读到的帽面＝%s → %s"
+                     % (ck.get("bar"), ck.get("cell") or "—",
+                        ("%.0f%%" % (ck["declared_cap"] * 100))
+                        if isinstance(ck.get("declared_cap"), (int, float)) else "读不到",
+                        ("%.0f%%" % (cap * 100)) if cap else "读不到",
+                        "两处一致" if ck.get("cap_matches_clock") else
+                        ("两处不一致" if ck.get("cap_matches_clock") is False else "无法比对")))
+        if ck.get("stale_axes"):
+            lines.append("- ⚠ **混合读日（%s）**：%s——格与帽由不同日子的轴拼出，"
+                         "不是同一天的全部读数。"
+                         % (payload.get("axis_verdict"),
+                            "、".join("`%s`" % a for a in ck["stale_axes"])))
+        else:
+            lines.append("- 各轴同日在 %s，帽值不是跨日拼出来的。" % ck.get("bar"))
+        if ck.get("bar_vs_export") == "older":
+            lines.append("- ⚠ 时钟 bar 比最后一个导出会话（%s）旧：帽值按更早那天判，"
+                         "本面度量的仓位已经走到后面去了。"
+                         % (payload.get("export_span") or {}).get("last"))
+    lines.append("")
     lines.append("## 逐户（以最后一个导出会话为准）")
     lines.append("")
     lines.append("| 账户 | 仓位 | 超帽(元) | 生效会话 | 其中超帽 | 合规回合 | 快速买回 | 距上次合规(会话) |")
@@ -649,7 +730,8 @@ def run():
 
 CHECK_KEYS = ("verdict", "cap", "binding_sessions", "latest_session", "n_above_latest",
               "total_excess_latest_cny", "episodes_total", "reversals_total",
-              "carried_back_share_max", "round_trip_friction_cny")
+              "carried_back_share_max", "round_trip_friction_cny",
+              "axis_verdict", "clock_axis")
 
 
 def _diff(published, fresh):
@@ -865,6 +947,43 @@ def _selftest():
     tampered["total_excess_latest_cny"] += 1.0
     chk("check catches a hand-edited excess", _diff(tampered, fresh) != [])
     chk("check passes on the untouched payload", _diff(fresh, fresh) == [])
+
+    # 13b. the clock axis: which day the cap was minted on, and whether every axis is on it
+    ex20 = _exports([("2026-11-20", {"T-1": 200000.0})])
+    lab20 = {"labels": {"2026-11-20": "RED"}, "first": "2026-11-20", "last": "2026-11-20",
+             "problem": None}
+    same = {"bar": "2026-11-20", "cell": "RED_COOL", "declared_cap": 0.2,
+            "heat_asof": "2026-11-20", "heat_stale": False, "problem": None}
+    p = build(exports=ex20, labels_face=lab20, cap_face=CAP_OK, clock_face=same)
+    chk("clock and exports on one day -> AXES_ON_ONE_DAY",
+        p["axis_verdict"] == "AXES_ON_ONE_DAY" and p["clock_axis"]["cap_matches_clock"] is True)
+    chk("a same-day cap is not printed as a mixed read",
+        "混合读日" not in render_md(p))
+
+    lag = dict(same, bar="2026-11-19", heat_stale=True, heat_asof="2026-11-18")
+    p = build(exports=ex20, labels_face=lab20, cap_face=CAP_OK, clock_face=lag)
+    chk("clock bar older than the export tail -> CAP_MINTED_ON_STALE_AXIS",
+        p["axis_verdict"] == "CAP_MINTED_ON_STALE_AXIS")
+    chk("both stale axes are named, with their own dates",
+        p["clock_axis"]["stale_axes"] == ["heat@2026-11-18", "clock_bar@2026-11-19"])
+    chk("the mixed read is printed, not absorbed", "混合读日" in render_md(p))
+    chk("a lagging clock bar is called out against the export tail",
+        "比最后一个导出会话" in render_md(p))
+
+    diff_ladder = dict(same, declared_cap=0.65)
+    p = build(exports=ex20, labels_face=lab20, cap_face=CAP_OK, clock_face=diff_ladder)
+    chk("a cap face that is not the clock's ladder -> CAP_FROM_A_DIFFERENT_LADDER",
+        p["axis_verdict"] == "CAP_FROM_A_DIFFERENT_LADDER"
+        and p["clock_axis"]["cap_matches_clock"] is False)
+
+    p = build(exports=ex20, labels_face=lab20, cap_face=CAP_OK,
+              clock_face={"bar": None, "cell": None, "declared_cap": None, "heat_asof": None,
+                          "heat_stale": None, "problem": "missing: clock face"})
+    chk("a missing clock face is disclosed, not valued as zero",
+        p["axis_verdict"] == "CLOCK_FACE_UNREADABLE"
+        and any("clock face" in x for x in p["input_problems"]))
+    chk("a missing clock face does not stop the cap verdict",
+        p["verdict"] != "NOT_JUDGED" and p["axis_verdict"] != "NOT_JUDGED")
 
     # 14. the selftest must never write the published face (r1929 lesson)
     before = os.path.getmtime(OUT) if os.path.isfile(OUT) else None
