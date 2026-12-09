@@ -2203,7 +2203,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2669,
+  "round_no": 2670,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3773,5 +3773,13 @@
   "s6_note_r2662": "chain 2657 complete_with_red 506/514; 3 reds healed this round (etf_book_ahead_day_weight fingerprint ruler, market_clock stale heat axis + regime_cap_breach_timeline re-derive, import_git_coverage rc0); 5 remain honest-external (moneyflow SOURCE_DOWN, update_lhb bm-a lane source reset, divlowvol + limitup x2 PENDING_SOURCE 4521/5221 bars landed)",
   "s7_r2662": "attrition_ledger_guard rc0 CLEAN (4 ledgers, 3 historical shrinks healed); py_watermark rc0 insufficient_history; state 2661->2662 (2-space indent preserved); heartbeat 1-space preserved",
   "product_r2662": "market_clock bar now follows the newest face (12-08) and discloses the heat axis one day behind (heat_stale=true, heat_asof=2026-12-07); cap face 12-07->12-08; timeline verdict FACES_ARE_ONE_GENERATION_APART -> CAP_MET_ONCE_THEN_RELEVERAGED (24 binding sessions, 4 compliant episodes, 3 reversals, 1,311,053 CNY excess); etf_book_ahead_day_weight check now fingerprints normalised content (12 self-test legs) so a page rewrite under the same bar reads STALE instead of CHECK FAILED; import_git_coverage rc0 (3301 files / 24126 imports / 0 missing)",
-  "orphans_r2662": "orphans=2 (probe read-only, not killed, reported)"
+  "orphans_r2662": "orphans=2 (probe read-only, not killed, reported)",
+  "round_r2670": "adopted SMOKE_FINISHED 882/889 PASS, 6 FAIL, 1 UNVERIFIED (r2412, no second smoke); all seven were STALE, not wrong -- the 12-09 bar and its ticket/book were already on disk from r2669 and every consumer face still held a 12-08 reading",
+  "product_r2670": "producer-order re-derivation of seven faces: etf_book_entry_price (ENTRY_PRICE_IS_THE_COMMISSION_FLOOR, one-lot floor 14,894 / clean entry 284,900), etf_book_ticket_floor (TRADABLE_AT_1000000, residual 0.0927% NAV), etf_book_ticket_band (BOTH_LINES_HOLD_AT_SIGNED, impact 0.4046%, both-hold ceiling 2,527,000), etf_book_capacity_ticket (TRADABLE_IN_EVERY_READ_SESSION, floor 4,132.48), etf_book_day_delta (DATA_ADVANCED, 5 readings moved with the bar), etf_book_promotion_provenance (CHECK_OK 7 rows / 6 distinct / 2 mechanisms), idx_fut_proxy_noise (PROXY_NOT_A_SUBSTITUTE; noise 34.2/20.8/23.1 bp/day)",
+  "verify_r2670": "each face's own check after its run, rc0 with the verdict quoted above; entry_price ok:true problems=[]; ticket_floor ok:true; ticket_band ok:true moved_inputs=[]; capacity_ticket ok:true; day_delta rc0 DATA_ADVANCED; promotion CHECK_OK; idx_fut_proxy_noise rc0. qa/six-stale-r2670.md carries the before/after table",
+  "s0_r2670": "machine_id=bm-c; fetch 0 ahead/0 behind; orphans=0 (probe read-only, nothing to adopt); first contention probe rc3 CONTENTION (36 faces predate the round, 0 inside the overlap), 20-min recheck rc0 PEER_IDLE_ALIVE -> shared faces allowed",
+  "s05_r2670": "fleet/orders 119 vs heartbeat ack 380 -> unacked=[] (124 stale notes carried); group decisions.md origin blob 250,706B sha16 c10c245eb1408329 == last_decisions_sha -> zero action",
+  "s6_note_r2670": "full 514-leg chain not re-driven; pool_dualrun_reconcile ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19); attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed)",
+  "s7_r2670": "state round_no 2669->2670 (line-level patch, 2-space indent, no BOM); heartbeat via heartbeat_write apply (merge-only)",
+  "next_r2670": "(a) re-run the full 889-leg suite in a detached window to confirm 6->0 (due 2026-12-11); (b) moneyflow / sina_mf source outage still external (lane_source_truth rc3); (c) book page PAGE_MIXES_BARS disclosure untouched"
 }
