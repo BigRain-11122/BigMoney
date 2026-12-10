@@ -18390,7 +18390,13 @@ def _finish() -> int:
             # one-off ticket and the k=5/10/20 impact arms from the published rows; a moved
             # ladder or an arm whose retention no longer recomputes goes red here.
             ("the 9.4M rung's ticket and impact recompute",
-             [sys.executable, "scripts/etf_book_ladder_ticket_impact.py", "check"])):
+             [sys.executable, "scripts/etf_book_ladder_ticket_impact.py", "check"]),
+            # r2706: the ladder's last rung carries 22.9M and its ENTRY ticket had never been
+            # priced. This leg recomputes the one-off rows/totals from the published ladder row
+            # (join on the ceiling, 5-yuan rounding band) and the rung-3 comparison from r2705's
+            # face; a moved ladder or a moved rung-3 ticket goes red here.
+            ("the 22.9M rung's entry ticket recomputes",
+             [sys.executable, "scripts/etf_book_ladder_r6_entry_ticket.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

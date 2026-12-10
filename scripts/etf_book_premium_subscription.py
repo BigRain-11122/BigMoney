@@ -1706,6 +1706,10 @@ def _check_episodes(l):
     bad = []
     sym = l["symbol"]
     if not runs:
+        # a leg with zero sessions has no episodes to table; a leg with sessions
+        # and no table is the red this check exists for (r1850 family)
+        if l.get("n_sessions") == 0:
+            return []
         return ["%s: no run table" % sym]
     if e.get("n_episodes") != len(runs):
         bad.append("%s: n_episodes %r != %d runs" % (sym, e.get("n_episodes"), len(runs)))
@@ -2046,11 +2050,14 @@ def check(doc=None):
         c = l["block_contrast"]
         if c["verdict"] == "BLOCK_WIDENS_PREMIUM" and not (c.get("gap_pp") or 0) > 1.0:
             bad.append("%s: BLOCK_WIDENS_PREMIUM with gap <= 1pp" % l["symbol"])
-        if l.get("board_premium_pct") is not None:
+        if l.get("latest_pct") is not None and l.get("board_premium_pct") is not None:
             want = l["latest_pct"] - l["board_premium_pct"]
             got = l.get("ruler_gap_pp")
             if got is None or abs(got - want) > 1e-6:
                 bad.append("%s: ruler gap %r is not latest - board (%.4f)" % (l["symbol"], got, want))
+        elif l.get("latest_pct") is None and l.get("ruler_gap_pp") is not None:
+            # an UNPRICED leg (no premium history yet) cannot own a ruler gap
+            bad.append("%s: no latest premium but a ruler gap is printed" % l["symbol"])
         bad.extend(_check_episodes(l))
         bad.extend(_check_excluded_contrast(l))
     bad.extend(_check_cadence(doc, page=not explicit))

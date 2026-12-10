@@ -279,6 +279,15 @@ LEGS = [
     ("etf_book_ladder_ticket_impact",
      ["python", "scripts/etf_book_ladder_ticket_impact.py", "check"],
      ["python", "scripts/etf_book_ladder_ticket_impact.py", "run"]),
+    # r2706: r2705 priced rung 3 (9.42M); this leg prices the ladder's LAST rung
+    # (22,944,115) on the same arithmetic -- picks/scale from the published ladder,
+    # the ceiling re-derived with ceilings_for (the 2-yuan gap is six-decimal scale
+    # rounding), and the one-off rows/totals imported from r2705. It does NOT replay
+    # the engine: the annual impact toll at 22.9M is the next gate, and the page says
+    # so. A moved ladder or a moved rung-3 ticket goes red on check.
+    ("etf_book_ladder_r6_entry_ticket",
+     ["python", "scripts/etf_book_ladder_r6_entry_ticket.py", "check"],
+     ["python", "scripts/etf_book_ladder_r6_entry_ticket.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

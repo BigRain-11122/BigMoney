@@ -1,0 +1,213 @@
+{
+ "schema": "etf-book-ladder-r6-entry-ticket/v1",
+ "generated": "2026-12-10T14:43:45+08:00",
+ "evidence_cutoff": "2026-12-09",
+ "source": {
+  "ladder": "results/etf_book_capacity_ladder.json",
+  "ladder_sha16": "a259dd1faa15c92c",
+  "ticket_rung3": "results/etf_book_ladder_ticket_impact.json",
+  "ticket_rung3_sha16": "58d77a39852c32b0",
+  "ruler": "etf_book_binding_leg_swap.ceilings_for",
+  "ticket_arithmetic": "etf_book_ladder_ticket_impact.one_off_rows / one_off_totals",
+  "panel_flips_repaired": 169
+ },
+ "criteria": {
+  "target_rung": 6,
+  "base_rung": 0,
+  "k_values": [
+   5.0,
+   10.0,
+   20.0
+  ],
+  "ceil_tol_cny": 5.0,
+  "payback_week_td": 5.0,
+  "payback_month_td": 21.0
+ },
+ "target": {
+  "rung": 6,
+  "ceiling_cny": 22944115.0,
+  "picks": [
+   "512040",
+   "159209",
+   "510100",
+   "159207",
+   "515300",
+   "561580",
+   "513500",
+   "510760",
+   "515100",
+   "510180",
+   "510980",
+   "159307"
+  ],
+  "scale": 0.884878,
+  "n": 12,
+  "decided_bar": "2026-12-09",
+  "is_decision_bar": true,
+  "priced_on_bar": "2026-12-09",
+  "cagr_full": 0.0957,
+  "cagr_oos": 0.1742,
+  "maxdd_full": -0.1132,
+  "multiple_vs_base": 12.801835
+ },
+ "baseline": {
+  "rung": 0,
+  "ceiling_cny": 1792252.0,
+  "cagr_full": 0.0962
+ },
+ "join": {
+  "ok": true,
+  "published_ceiling_cny": 22944115.0,
+  "derived_ceiling_cny": 22944113.0,
+  "diff_cny": -2.0,
+  "tol_cny": 5.0,
+  "missing_names": [],
+  "why": "derived with the published six-decimal scale; the gap is scale rounding"
+ },
+ "one_off": {
+  "rows": [
+   {
+    "symbol": "512040",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 219438523.9,
+    "participation": 0.00771011,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159209",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 86767391.7,
+    "participation": 0.01949921,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510100",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 171933117.0,
+    "participation": 0.00984043,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159207",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 144958717.7,
+    "participation": 0.01167157,
+    "missing_adv": false
+   },
+   {
+    "symbol": "515300",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 127638038.2,
+    "participation": 0.01325542,
+    "missing_adv": false
+   },
+   {
+    "symbol": "561580",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 86306596.2,
+    "participation": 0.01960331,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513500",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 239220545.7,
+    "participation": 0.00707253,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510760",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 540544854.6,
+    "participation": 0.00312998,
+    "missing_adv": false
+   },
+   {
+    "symbol": "515100",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 106763259.7,
+    "participation": 0.01584717,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510180",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 65526966.7,
+    "participation": 0.02581983,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510980",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 82472942.5,
+    "participation": 0.02051455,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159307",
+    "weight": 0.0737398333,
+    "notional_cny": 1691895.22,
+    "adv_cny": 85406896.2,
+    "participation": 0.01980982,
+    "missing_adv": false
+   }
+  ],
+  "totals": {
+   "k_5": {
+    "impact_bp_side_weighted": 5.8351,
+    "cost_bp": 15.8351,
+    "cost_cny": 32149.53
+   },
+   "k_10": {
+    "impact_bp_side_weighted": 11.6701,
+    "cost_bp": 21.6701,
+    "cost_cny": 43996.33
+   },
+   "k_20": {
+    "impact_bp_side_weighted": 23.3403,
+    "cost_bp": 33.3403,
+    "cost_cny": 67689.91
+   }
+  },
+  "invested_cny": 20302742.64,
+  "cash_cny": 2641372.36,
+  "nav_cny": 22944115.0,
+  "max_participation": 0.02581983
+ },
+ "money": {
+  "annual_net_target_flat_cny": 2195751.81,
+  "annual_net_baseline_flat_cny": 172414.64,
+  "annual_extra_flat_cny": 2023337.16
+ },
+ "payback_days_k10": 5.48,
+ "payback_flag": "ONE_OFF_IS_A_MONTH",
+ "compare_rung3": {
+  "ceiling_cny": 9422421.0,
+  "cost_bp_k10": 17.6288,
+  "cost_cny_k10": 13849.43,
+  "payback_days_k10": 5.43,
+  "capital_multiple": 2.435055,
+  "cost_bp_multiple": 1.229244,
+  "note": "rung 3 is r2705's face; both tickets are the same arithmetic"
+ },
+ "scaling": "SUBLINEAR",
+ "verdict": "R6_ENTRY_IS_A_MONTH",
+ "elapsed_sec": 49.3,
+ "sentences": [
+  "梯子最后一级 22,944,115 元（基线书的 12.80 倍）：今天一次性建仓 21.67bp、43,996 元（k=10，最挤名字 2.58% 参与率），按这一级自己的平成本年化 9.57%，比基线书低 0.05pp；一次性门票按平成本回本 5.48 个交易日。",
+  "和 r2705 的 9.42M 那一级放在同一把尺子上：9,422,421 元那一级 17.63bp / 13,849 元 / 5.43 个交易日；这一级资本是它的 2.44 倍、门票率只是 1.23 倍（平方根在成本这一侧也成立）——贵的是「持有」不是「进场」，年度冲击这一级还没量，是下一张面。",
+  "口径：picks/scale 取自已发布梯子第 6 级，上限用尺子自己重推（差 -2 元＝scale 六位小数舍入）；年化与回本都是平 10bp 读数，不含这一级自己的年度冲击、税与日内路径。"
+ ],
+ "sentence": "梯子最后一级 22,944,115 元（基线书的 12.80 倍）：今天一次性建仓 21.67bp、43,996 元（k=10，最挤名字 2.58% 参与率），按这一级自己的平成本年化 9.57%，比基线书低 0.05pp；一次性门票按平成本回本 5.48 个交易日。"
+}
