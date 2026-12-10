@@ -1,0 +1,265 @@
+{
+ "artifact": "etf_book_fill_window_price",
+ "schema": "etf_book_fill_window_price/v1",
+ "script": "scripts/etf_book_fill_window_price.py",
+ "generated": "2026-12-11T02:14:25+08:00",
+ "evidence_cutoff": "2026-12-10",
+ "machine": "bm-c",
+ "bot": "round 2731",
+ "criteria": {
+  "book": "bond-free (equity + commodity + convertible), n_hold=5, vol_target=0.08",
+  "arm": "rebal=10, the arm r2727 refused at 2,000 万",
+  "engine": "etf_robust_pf.open_to_open_equity (diag replay, next-open fill)",
+  "base_bp": 5.29,
+  "impact": "5.29 + 10.0*sqrt(p/1%) bp, p = per-day slice / ADV20",
+  "share_of_adv_max": 0.05,
+  "windows_days": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   10,
+   20
+  ],
+  "fill_price": "equal-weighted mean of the first min(T, days_needed) opens",
+  "repro_gate_pp": 0.05,
+  "cheaper_than_3d_bp": 0.5,
+  "frozen": "written before the first run; the tape, the windows and the charge are not tuned here"
+ },
+ "repro": {
+  "cagr_pct": 13.9016,
+  "published": 13.9,
+  "tol_pp": 0.05,
+  "passed": true
+ },
+ "n_decisions": 169,
+ "by_capital": [
+  {
+   "capital_cny": 20000000.0,
+   "curve": {
+    "1": {
+     "filled_cny": 2681819431.35,
+     "filled_pct": 84.3881,
+     "legs_clipped": 409,
+     "missing_adv_legs": 0,
+     "impact_bp": 20.1019,
+     "drift_bp": 0.0,
+     "total_bp": 20.1019,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.0
+    },
+    "2": {
+     "filled_cny": 3058808743.84,
+     "filled_pct": 96.2508,
+     "legs_clipped": 152,
+     "missing_adv_legs": 0,
+     "impact_bp": 17.9466,
+     "drift_bp": -2.7173,
+     "total_bp": 15.2293,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.496
+    },
+    "3": {
+     "filled_cny": 3158104945.4,
+     "filled_pct": 99.3753,
+     "legs_clipped": 46,
+     "missing_adv_legs": 0,
+     "impact_bp": 16.2725,
+     "drift_bp": -2.7894,
+     "total_bp": 13.4831,
+     "drift_p50_bp": -1.6827,
+     "drift_share_helped": 0.5135
+    },
+    "5": {
+     "filled_cny": 3177957882.71,
+     "filled_pct": 100.0,
+     "legs_clipped": 3,
+     "missing_adv_legs": 0,
+     "impact_bp": 13.9509,
+     "drift_bp": -0.5086,
+     "total_bp": 13.4424,
+     "drift_p50_bp": -2.1075,
+     "drift_share_helped": 0.5069
+    },
+    "8": {
+     "filled_cny": 3177957882.71,
+     "filled_pct": 100.0,
+     "legs_clipped": 3,
+     "missing_adv_legs": 0,
+     "impact_bp": 12.1703,
+     "drift_bp": 3.1227,
+     "total_bp": 15.293,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4982
+    },
+    "10": {
+     "filled_cny": 3177957882.71,
+     "filled_pct": 100.0,
+     "legs_clipped": 3,
+     "missing_adv_legs": 0,
+     "impact_bp": 11.4607,
+     "drift_bp": 6.4054,
+     "total_bp": 17.8661,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.496
+    },
+    "20": {
+     "filled_cny": 3177957882.71,
+     "filled_pct": 100.0,
+     "legs_clipped": 3,
+     "missing_adv_legs": 0,
+     "impact_bp": 9.716,
+     "drift_bp": 16.6262,
+     "total_bp": 26.3422,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4975
+    }
+   },
+   "windows_order": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    10,
+    20
+   ],
+   "judgement": {
+    "verdict": "THREE_DAYS_IS_THE_KNEE",
+    "detail": {
+     "one_shot_total_bp": 20.1019,
+     "one_shot_filled_pct": 84.3881,
+     "spread_saving_bp": 6.6595,
+     "baseline_days": 3,
+     "baseline_total_bp": 13.4831,
+     "beyond_baseline_saving_bp": 0.0407,
+     "best_days": 5,
+     "best_total_bp": 13.4424,
+     "best_filled_pct": 100.0,
+     "impact_falls_bp": 2.3216,
+     "drift_moves_bp": 2.2808
+    }
+   },
+   "sentence": "20000000 元：一次性下单付 20.10 bp、只成交 84.4%；摊到 5 天付 13.44 bp、成交 100.0%——分摊本身省 6.66 bp，再往上放慢最多只省 0.04 bp。"
+  },
+  {
+   "capital_cny": 50000000.0,
+   "curve": {
+    "1": {
+     "filled_cny": 5090111691.63,
+     "filled_pct": 64.0677,
+     "legs_clipped": 705,
+     "missing_adv_legs": 0,
+     "impact_bp": 22.7333,
+     "drift_bp": 0.0,
+     "total_bp": 22.7333,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.0
+    },
+    "2": {
+     "filled_cny": 6322255384.32,
+     "filled_pct": 79.5763,
+     "legs_clipped": 477,
+     "missing_adv_legs": 0,
+     "impact_bp": 20.7627,
+     "drift_bp": -3.188,
+     "total_bp": 17.5747,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.496
+    },
+    "3": {
+     "filled_cny": 6995464673.63,
+     "filled_pct": 88.0498,
+     "legs_clipped": 353,
+     "missing_adv_legs": 0,
+     "impact_bp": 19.6745,
+     "drift_bp": -3.078,
+     "total_bp": 16.5964,
+     "drift_p50_bp": -1.6827,
+     "drift_share_helped": 0.5135
+    },
+    "5": {
+     "filled_cny": 7645313417.78,
+     "filled_pct": 96.2293,
+     "legs_clipped": 155,
+     "missing_adv_legs": 0,
+     "impact_bp": 18.0157,
+     "drift_bp": -0.1203,
+     "total_bp": 17.8954,
+     "drift_p50_bp": -2.1075,
+     "drift_share_helped": 0.5069
+    },
+    "8": {
+     "filled_cny": 7913994687.11,
+     "filled_pct": 99.6111,
+     "legs_clipped": 37,
+     "missing_adv_legs": 0,
+     "impact_bp": 16.0742,
+     "drift_bp": 3.0246,
+     "total_bp": 19.0988,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4982
+    },
+    "10": {
+     "filled_cny": 7943442626.34,
+     "filled_pct": 99.9817,
+     "legs_clipped": 11,
+     "missing_adv_legs": 0,
+     "impact_bp": 15.0423,
+     "drift_bp": 6.4032,
+     "total_bp": 21.4454,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.496
+    },
+    "20": {
+     "filled_cny": 7944894706.77,
+     "filled_pct": 100.0,
+     "legs_clipped": 6,
+     "missing_adv_legs": 0,
+     "impact_bp": 12.2881,
+     "drift_bp": 16.6262,
+     "total_bp": 28.9143,
+     "drift_p50_bp": 0.0,
+     "drift_share_helped": 0.4975
+    }
+   },
+   "windows_order": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    10,
+    20
+   ],
+   "judgement": {
+    "verdict": "THREE_DAYS_IS_THE_KNEE",
+    "detail": {
+     "one_shot_total_bp": 22.7333,
+     "one_shot_filled_pct": 64.0677,
+     "spread_saving_bp": 6.1369,
+     "baseline_days": 3,
+     "baseline_total_bp": 16.5964,
+     "beyond_baseline_saving_bp": 0.0,
+     "best_days": 3,
+     "best_total_bp": 16.5964,
+     "best_filled_pct": 88.0498,
+     "impact_falls_bp": 0.0,
+     "drift_moves_bp": 0.0
+    }
+   },
+   "sentence": "50000000 元：一次性下单付 22.73 bp、只成交 64.1%；摊到 3 天付 16.60 bp、成交 88.0%——分摊本身省 6.14 bp，再往上放慢最多只省 0.00 bp。"
+  }
+ ],
+ "reading": "两个数必须一起读：冲击 bp 随窗口变长而下降（在窗口足够长、可以每天少买之后），等待 bp 是真实开盘价的平均偏离（正号=等来的成交价比次日开盘更贵）。判词分两问：分摊（T>1）本身省不省钱，和越过基线（T=3）再放慢还省不省钱——第二问的答案可能是「不省」，但第一问的答案仍是「省」，两者不能互相冒充。成交率 <100% 的窗口意味着窗口装不下这笔钱，它印出的低 bp 是「少买」省出来的，不是「买得更便宜」。",
+ "honest": [
+  "等待 bp 是历史实现值的均值，不是预测；它带着市场的 beta——上涨市里分批买入按构造必然更贵，下跌市里必然更便宜。面里同时印了中位数与「等待帮了忙的腿占比」，不让均值单独变成判词。",
+  "口径差（与 r2727 不可直接相减）：r2727 的 24.46 bp/35.60 bp 按**整笔**参与度计价且不截断（那笔钱在模型里照买）；本面 T=1 的读数按 5% 上限计价、装不下的名义额不买。前者是成本上界，后者是能成交部分的均价。两者比较的落点是同一张表里的 T=1 与 T=3，不是跨面减 24.46。",
+  "每天等额买、单日不超过 ADV 的 5%；窗口装不下的腿按 r2727 同口径截断，未成交部分永不交易。",
+  "ADV20 用面板自己的成交额列，取决策日前一根 bar。",
+  "窗口是一个网格不是优化器：本面报告每个窗口付多少钱，不宣称最优执行表。",
+  "探索面：无预注册行、不记账本。"
+ ],
+ "elapsed_sec": 58.646
+}
