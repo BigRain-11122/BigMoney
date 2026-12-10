@@ -50,6 +50,7 @@ T_BAR = 2.0            # the line the verdict word turns on
 STALE_LOOKBACK_DAYS = 30
 OUT = "etf_book_survivorship_probe.json"
 DOC = os.path.join(E.PATHS.root, "research", "ETF_BOOK_SURVIVORSHIP_PROBE.md")
+SURVIVAL = os.path.join(E.PATHS.root, "results", "etf_pool_survival.json")
 
 
 def forward_ret(openp, h=H):
@@ -138,23 +139,41 @@ def year_breakdown(rows, a, b):
 
 
 def tail_census(close):
-    """How alive is the panel? A universe that never dies is the hole itself."""
+    """Reference the pool census instead of re-classifying it.
+
+    `scripts/etf_pool_survival.py` (bm-c r1319, results/etf_pool_survival.json) already
+    counts which symbols stop printing, and r1236 priced what one death costs. A second
+    set of thresholds for the same defect is the second copy of one bug (E289), so the
+    death count below is CITED, never recomputed here. What this face adds is only the
+    bar-side fact its own forward leg needs: which columns still print on the panel's
+    last bar -- that is the coverage the buckets are drawn on, not a survival verdict.
+    """
     panel_last = pd.Timestamp(close.index[-1])
     last = close.apply(lambda s: s.last_valid_index()).dropna()
     lag = (panel_last - pd.to_datetime(last)).dt.days
-    stopped = lag[lag > STALE_LOOKBACK_DAYS].sort_values(ascending=False)
-    detail = [{"symbol": str(k), "last_bar": str(pd.Timestamp(last[k]).date()),
-               "lag_days": int(v)} for k, v in stopped.head(8).items()]
-    return {
+    out = {
         "panel_last_bar": str(panel_last.date()),
         "names": int(len(lag)),
         "on_panel_last_bar": int((lag <= 3).sum()),
-        "lag_4_to_30d": int(((lag > 3) & (lag <= STALE_LOOKBACK_DAYS)).sum()),
-        "lag_over_30d": int((lag > STALE_LOOKBACK_DAYS).sum()),
-        "oldest_tail_lag_days": int(lag.max()) if len(lag) else None,
-        "stopped_detail": detail,
-        "death_coverage_pct": round(float((lag > STALE_LOOKBACK_DAYS).mean()) * 100, 2),
+        "lag_over_30d_this_face": int((lag > STALE_LOOKBACK_DAYS).sum()),
     }
+    cens = {}
+    if os.path.exists(SURVIVAL):
+        try:
+            with open(SURVIVAL, encoding="utf-8") as f:
+                cens = json.load(f)
+        except Exception:
+            cens = {}
+    out["census"] = {
+        "source": os.path.relpath(SURVIVAL, E.PATHS.root),
+        "evidence_cutoff": cens.get("evidence_cutoff"),
+        "counts": cens.get("counts") or {},
+        "eligible": cens.get("eligible"),
+        "dead_share_of_eligible_pct": cens.get("dead_share_of_eligible_pct"),
+        "dead_symbols": [x.get("symbol") for x in (cens.get("dead") or [])][:8],
+        "cited_not_recomputed": True,
+    }
+    return out
 
 
 def listing_census(close, start=START):
@@ -280,14 +299,20 @@ def check(payload=None, live="disk"):
     if payload.get("verdict") == "GATE_COSTS_MONEY" and d["mean"] <= 0:
         print("check: the verdict says the gate costs money, the diff is %.3fpp" % d["mean"])
         return 1
-    # a hole counted as zero is the one thing this face must never print
+    # the death count must be CITED from the pool census, not recomputed here (E289)
     holes = payload.get("holes") or {}
-    if "death_coverage_pct" not in (holes.get("panel") or {}):
-        print("check: the panel hole is not printed")
+    panel_hole = holes.get("panel") or {}
+    cens = panel_hole.get("census") or {}
+    if not cens.get("cited_not_recomputed"):
+        print("check: the death count is not cited from the pool census (E289)")
+        return 1
+    if panel_hole.get("on_panel_last_bar") is None:
+        print("check: the panel coverage this face priced on is not printed")
         return 1
     print("check: OK -- verdict %s on t=%.2f, out-of-gate diff %.3fpp over %d periods, "
-          "panel hole printed"
-          % (payload.get("verdict"), d["t"], d["mean"], int(d.get("periods") or 0)))
+          "coverage %d/%d, census cited"
+          % (payload.get("verdict"), d["t"], d["mean"], int(d.get("periods") or 0),
+             int(panel_hole["on_panel_last_bar"]), int(panel_hole.get("names") or 0)))
     return 0
 
 
@@ -383,7 +408,8 @@ def selftest():
     base = {"inputs": {"panel_last_bar": "2026-12-10"}, "diffs_pp": {"out_small_minus_in":
             {"mean": -0.5, "t": -2.4, "periods": 30}},
             "verdict": "GATE_ALSO_FILTERS_OUT_THE_WEAK",
-            "holes": {"panel": {"death_coverage_pct": 0.06, "lag_over_30d": 1}}}
+            "holes": {"panel": {"on_panel_last_bar": 1653, "names": 1658,
+                                "census": {"cited_not_recomputed": True}}}}
     if drift(base, live="2026-12-10"):
         print("selftest FAIL: a face on the panel's own bar was called stale")
         ok = False
@@ -432,29 +458,34 @@ def render(payload):
     lines.append("")
     lines.append(payload["reading"] + "。")
     lines.append("")
-    lines.append("## 洞有多大（这是本轮唯一能直接量到的部分）")
+    lines.append("## 洞有多大（引用普查，不重算）")
     lines.append("")
     p = h["panel"]
+    c = p.get("census") or {}
     lines.append("| 读数 | 值 |")
     lines.append("|---|---|")
-    lines.append("| 面板末 bar 上还有报价的标的 | %d / %d |" % (p["on_panel_last_bar"], p["names"]))
-    lines.append("| 末 bar 落后 4-30 天 | %d |" % p["lag_4_to_30d"])
-    lines.append("| 末 bar 落后 30 天以上（停了就没回来） | %d |" % p["lag_over_30d"])
-    lines.append("| 死亡记录覆盖率 | %.2f%% |" % p["death_coverage_pct"])
-    lines.append("| 最久一只落后天数 | %s |" % p["oldest_tail_lag_days"])
+    lines.append("| 面板末 bar 上还有报价的标的（本面的定价底座） | %d / %d |"
+                 % (p["on_panel_last_bar"], p["names"]))
+    lines.append("| 普查口径的停止打印（引用 `%s`） | %s 只 / 可用池 %s |"
+                 % (c.get("source") or "缺席", (c.get("counts") or {}).get("dead", "—"),
+                    c.get("eligible", "—")))
+    _dshare = c.get("dead_share_of_eligible_pct")
+    lines.append("| 普查口径的死亡占比 | %s |"
+                 % ("—" if _dshare is None else "%.2f%%" % float(_dshare)))
+    lines.append("| 普查截止 | %s |" % c.get("evidence_cutoff", "—"))
     lines.append("")
-    if p["lag_over_30d"] == 0:
-        lines.append("面板里没有任何一只标的停了就没再回来，这正是偏差本身：A 股 ETF 清盘就直接从"
-                     "行情里消失，而这本书在历史上永远不可能持有一只在持有期内死掉的基金。")
-    else:
-        lines.append("面板里能看到的死亡只有 %d 只（占 %.2f%%）：" % (p["lag_over_30d"], p["death_coverage_pct"]))
+    dead = c.get("dead_symbols") or []
+    if dead:
+        lines.append("普查点名的那几只：%s。" % "、".join(str(x) for x in dead))
         lines.append("")
-        for x in p.get("stopped_detail") or []:
-            lines.append("- %s：最后报价 %s，落后 %d 天" % (x["symbol"], x["last_bar"], x["lag_days"]))
-        lines.append("")
-        lines.append("这个数字本身就是偏差的刻度：A 股 2020 年以来清盘的 ETF 远不止 %d 只，"
-                     "而面板只留下了这些，所以这本书在历史上永远不可能持有一只在持有期内死掉的基金。"
-                     % p["lag_over_30d"])
+    lines.append("这一节的死亡计数来自 `scripts/etf_pool_survival.py`（r1319）的普查件，本面**不重做分类**——"
+                 "同一件事写两套阈值就是同一个缺陷的第二份拷贝（E289）。本面只加一个它自己前瞻腿需要的量："
+                 "哪些列在面板末 bar 上还在打印。")
+    lines.append("")
+    lines.append("A 股 ETF 清盘就直接从行情里消失，所以这本书在历史上永远不可能持有一只在持有期内死掉的"
+                 "基金。这个洞已经被 r1236 定过价：要把 8.46% 吃干净，需要**每年 44.8% 的持仓清盘**，"
+                 "判定 `HOLE_CANNOT_EXPLAIN_THE_EDGE`（见 `research/ETF_BOOK_SURVIVORSHIP_HOLE.md`）。"
+                 "本面问的是另一半问题：流动性门有没有顺手把将要死的挡在门外。")
     lines.append("")
     lines.append("## 上市分布（票池是随时间长出来的）")
     lines.append("")
@@ -516,15 +547,17 @@ def main():
     text = render(payload)
     with open(DOC, "w", encoding="utf-8") as f:
         f.write(text)
-    print("%s | verdict %s | out-of-gate small minus in: %s pp (t=%s, %d periods)"
-          % (payload["verdict"], payload["verdict"],
+    print("%s | out-of-gate small minus in: %s pp (t=%s, %d periods)"
+          % (payload["verdict"],
              payload["diffs_pp"]["out_small_minus_in"]["mean"],
              payload["diffs_pp"]["out_small_minus_in"]["t"],
              payload["diffs_pp"]["out_small_minus_in"]["periods"]))
-    print("panel hole: %d/%d names on the panel's last bar, %d names lag >30d"
-          % (payload["holes"]["panel"]["on_panel_last_bar"],
-             payload["holes"]["panel"]["names"],
-             payload["holes"]["panel"]["lag_over_30d"]))
+    pn = payload["holes"]["panel"]
+    cens = pn.get("census") or {}
+    print("panel coverage: %d/%d names print on the panel's last bar; "
+          "census (cited) says %s dead of %s"
+          % (pn["on_panel_last_bar"], pn["names"],
+             (cens.get("counts") or {}).get("dead"), cens.get("eligible")))
     print("wrote results/%s and %s" % (OUT, os.path.relpath(DOC, E.PATHS.root)))
     return 0
 
