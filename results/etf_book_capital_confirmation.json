@@ -1,0 +1,241 @@
+{
+ "schema": "etf-book-capital-confirmation/v1",
+ "evidence_cutoff": "2026-12-09",
+ "source_face": {
+  "path": "results/etf_book_order/TICKET-2026-12-09.json",
+  "priced_bar": "2026-12-09"
+ },
+ "caliber": {
+  "tail_sessions": 120,
+  "pct": 0.05,
+  "lot_shares": 100,
+  "rules": [
+   "one-shot build, not a rebalance",
+   "k is the invested fraction of NAV; cash = 1 - k by construction",
+   "whole-lot execution floors each name, so executable <= intended notional",
+   "k_allow(X) scales the whole book weight; exact only for an unchanged name set",
+   "sessions are the union of names' sessions (suspensions do not constrain)",
+   "no future bars: amounts after priced_bar are dropped"
+  ]
+ },
+ "book": {
+  "signed_nav_cny": 1000000.0,
+  "k_now": 0.402137,
+  "n_hold": 5
+ },
+ "strict_ceiling_cny": 13881650.0,
+ "strict_ceiling_binding": "159758",
+ "strict_ceiling_day": "2026-08-17",
+ "invested_notional_cap_cny": 5582325.0,
+ "saturation": {
+  "capital_at_design_weight_cny": 13881650.0,
+  "marginal_investable_cny_per_cny": 0.402137,
+  "marginal_investable_above_ceiling_cny_per_cny": 0.0,
+  "statement": "every yuan of capital above the strict ceiling buys zero additional stock; the invested notional is fixed at ceiling x k_now"
+ },
+ "signed_proposal": {
+  "capital_cny": 1000000.0,
+  "k_allow": 5.582325,
+  "k_used": 0.402137,
+  "weight_cut_pct": 0.0,
+  "investable_cny": 402137.0,
+  "cash_cny": 597863.0,
+  "cash_share": 0.597863,
+  "marginal_investable_cny_per_cny": 0.402137,
+  "lots_executed_cny": 401811.1,
+  "lots_residual_cny": 325.9,
+  "lots": {
+   "512040": 661,
+   "159209": 742,
+   "510100": 277,
+   "159207": 660,
+   "159758": 786
+  },
+  "verdict": "FITS_AT_CURRENT_WEIGHT"
+ },
+ "ladder": [
+  {
+   "capital_cny": 1000000.0,
+   "k_allow": 5.582325,
+   "k_used": 0.402137,
+   "weight_cut_pct": 0.0,
+   "investable_cny": 402137.0,
+   "cash_cny": 597863.0,
+   "cash_share": 0.597863,
+   "marginal_investable_cny_per_cny": 0.402137,
+   "lots_executed_cny": 401811.1,
+   "lots_residual_cny": 325.9,
+   "lots": {
+    "512040": 661,
+    "159209": 742,
+    "510100": 277,
+    "159207": 660,
+    "159758": 786
+   },
+   "verdict": "FITS_AT_CURRENT_WEIGHT"
+  },
+  {
+   "capital_cny": 5000000.0,
+   "k_allow": 1.116465,
+   "k_used": 0.402137,
+   "weight_cut_pct": 0.0,
+   "investable_cny": 2010685.0,
+   "cash_cny": 2989315.0,
+   "cash_share": 0.597863,
+   "marginal_investable_cny_per_cny": 0.402137,
+   "lots_executed_cny": 2010444.3,
+   "lots_residual_cny": 240.7,
+   "lots": {
+    "512040": 3307,
+    "159209": 3713,
+    "510100": 1386,
+    "159207": 3301,
+    "159758": 3934
+   },
+   "verdict": "FITS_AT_CURRENT_WEIGHT"
+  },
+  {
+   "capital_cny": 10000000.0,
+   "k_allow": 0.558233,
+   "k_used": 0.402137,
+   "weight_cut_pct": 0.0,
+   "investable_cny": 4021370.0,
+   "cash_cny": 5978630.0,
+   "cash_share": 0.597863,
+   "marginal_investable_cny_per_cny": 0.402137,
+   "lots_executed_cny": 4021112.6,
+   "lots_residual_cny": 257.4,
+   "lots": {
+    "512040": 6614,
+    "159209": 7426,
+    "510100": 2772,
+    "159207": 6603,
+    "159758": 7869
+   },
+   "verdict": "FITS_AT_CURRENT_WEIGHT"
+  },
+  {
+   "capital_cny": 13881649.82,
+   "k_allow": 0.402137,
+   "k_used": 0.402137,
+   "weight_cut_pct": 0.0,
+   "investable_cny": 5582325.01,
+   "cash_cny": 8299324.81,
+   "cash_share": 0.597863,
+   "marginal_investable_cny_per_cny": 0.402137,
+   "lots_executed_cny": 5581922.4,
+   "lots_residual_cny": 402.61,
+   "lots": {
+    "512040": 9181,
+    "159209": 10308,
+    "510100": 3848,
+    "159207": 9166,
+    "159758": 10924
+   },
+   "verdict": "FITS_AT_CURRENT_WEIGHT"
+  },
+  {
+   "capital_cny": 20000000.0,
+   "k_allow": 0.279116,
+   "k_used": 0.279116,
+   "weight_cut_pct": 30.5918,
+   "investable_cny": 5582325.01,
+   "cash_cny": 14417674.99,
+   "cash_share": 0.720884,
+   "marginal_investable_cny_per_cny": 0.0,
+   "lots_executed_cny": 5581922.4,
+   "lots_residual_cny": 402.61,
+   "lots": {
+    "512040": 9181,
+    "159209": 10308,
+    "510100": 3848,
+    "159207": 9166,
+    "159758": 10924
+   },
+   "verdict": "WEIGHT_MUST_DROP_TO_K"
+  },
+  {
+   "capital_cny": 30000000.0,
+   "k_allow": 0.186078,
+   "k_used": 0.186078,
+   "weight_cut_pct": 53.7278,
+   "investable_cny": 5582325.01,
+   "cash_cny": 24417674.99,
+   "cash_share": 0.813922,
+   "marginal_investable_cny_per_cny": 0.0,
+   "lots_executed_cny": 5581922.4,
+   "lots_residual_cny": 402.61,
+   "lots": {
+    "512040": 9181,
+    "159209": 10308,
+    "510100": 3848,
+    "159207": 9166,
+    "159758": 10924
+   },
+   "verdict": "WEIGHT_MUST_DROP_TO_K"
+  },
+  {
+   "capital_cny": 50000000.0,
+   "k_allow": 0.111647,
+   "k_used": 0.111647,
+   "weight_cut_pct": 72.2367,
+   "investable_cny": 5582325.01,
+   "cash_cny": 44417674.99,
+   "cash_share": 0.888353,
+   "marginal_investable_cny_per_cny": 0.0,
+   "lots_executed_cny": 5581922.4,
+   "lots_residual_cny": 402.61,
+   "lots": {
+    "512040": 9181,
+    "159209": 10308,
+    "510100": 3848,
+    "159207": 9166,
+    "159758": 10924
+   },
+   "verdict": "WEIGHT_MUST_DROP_TO_K"
+  },
+  {
+   "capital_cny": 100000000.0,
+   "k_allow": 0.055823,
+   "k_used": 0.055823,
+   "weight_cut_pct": 86.1184,
+   "investable_cny": 5582325.01,
+   "cash_cny": 94417674.99,
+   "cash_share": 0.944177,
+   "marginal_investable_cny_per_cny": 0.0,
+   "lots_executed_cny": 5581922.4,
+   "lots_residual_cny": 402.61,
+   "lots": {
+    "512040": 9181,
+    "159209": 10308,
+    "510100": 3848,
+    "159207": 9166,
+    "159758": 10924
+   },
+   "verdict": "WEIGHT_MUST_DROP_TO_K"
+  }
+ ],
+ "missing": [],
+ "verdict": "FITS_AT_CURRENT_WEIGHT",
+ "verdict_basis": "proposed capital vs strict ceiling at 5% participation, trailing 120 sessions",
+ "unverified": [
+  "120 sessions is a window, not all history -- thinner suspended/extreme days outside it are not covered",
+  "ADV is daily traded value, not intraday depth; the opening auction is not modelled",
+  "one-shot build only; a rebalance carries a sell leg this face does not price",
+  "k_allow(X) assumes the same names; a new bar with new names needs a fresh run",
+  "cutting k adds cash by construction -- this face prices the fit, not the opportunity cost of holding cash"
+ ],
+ "generated": "2026-12-10T10:58:24+08:00",
+ "cross_check": {
+  "status": "MATCH",
+  "published": 13881650.0,
+  "recomputed": 13881650.0,
+  "lots": {
+   "512040": 661,
+   "159209": 742,
+   "510100": 277,
+   "159207": 660,
+   "159758": 786
+  }
+ }
+}

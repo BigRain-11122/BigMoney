@@ -18341,7 +18341,16 @@ def _finish() -> int:
             # repeating the census on the same bar + weight (a different k is a different
             # book, reported WEIGHT_DIFFERS, not a drift) and self-heals on a stale bar.
             ("the order capacity gate puts the signed capital under its thinnest-day ceiling",
-             [sys.executable, "scripts/etf_book_order_capacity_gate.py", "check"])):
+             [sys.executable, "scripts/etf_book_order_capacity_gate.py", "check"]),
+            # r2697: "weight must drop to 0.2791" is a fraction; the person signing the wire
+            # needs yuan. The capital confirmation gate prints the invested-notional cap
+            # (ceiling x k_now = 5,582,325 CNY, no wallet size can exceed it), the cash every
+            # yuan above the ceiling becomes, and the whole-lot grid at the weight the capital
+            # allows. Its check goes red if the recomputed ceiling stops repeating the capacity
+            # gate on the same bar (drift) or the lot grid stops reproducing the ticket's own
+            # lots (LOT_DIFFERS -- one face is wrong about how much stock the money buys).
+            ("the capital confirmation gate says how much of the signed capital buys stock",
+             [sys.executable, "scripts/etf_book_capital_confirmation.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

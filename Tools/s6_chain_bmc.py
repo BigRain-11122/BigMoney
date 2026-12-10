@@ -185,6 +185,17 @@ LEGS = [
     ("etf_book_order_capacity_gate",
      ["python", "scripts/etf_book_order_capacity_gate.py", "check"],
      ["python", "scripts/etf_book_order_capacity_gate.py", "run"]),
+    # r2697: the expansion table answers "what fraction of the book", not "how many yuan".
+    # This gate is the pre-trade confirmation: signed capital vs the strict ceiling, the
+    # invested-notional cap (ceiling x k_now) that no wallet size can exceed, the cash that
+    # every yuan above the ceiling becomes, and the whole-lot executable grid at the weight
+    # the capital allows. Its check requires the recomputed ceiling to repeat the capacity
+    # gate on the same bar (drift = red) AND the signed-capital lot grid to reproduce the
+    # ticket's own lots (LOT_DIFFERS = red -- one of the two faces is wrong about how much
+    # stock the money buys); a moved bar is STALE (self-heal).
+    ("etf_book_capital_confirmation",
+     ["python", "scripts/etf_book_capital_confirmation.py", "check"],
+     ["python", "scripts/etf_book_capital_confirmation.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that
