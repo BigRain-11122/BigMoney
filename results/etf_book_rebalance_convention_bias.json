@@ -1,0 +1,78 @@
+{
+  "schema": "etf-book-rebalance-convention-bias/v1",
+  "evidence_cutoff": "2026-12-10",
+  "generated": "2026-12-11T07:51:29",
+  "config": {
+    "rebal": 20,
+    "n_hold": 5,
+    "vol_target": 0.08,
+    "entry_lag": 1,
+    "cost": 0.001,
+    "capital_cny": 20000000.0,
+    "members": 1549,
+    "flips_repaired": 169,
+    "decisions": 85
+  },
+  "arms": {
+    "constant_weight": {
+      "label": "arm",
+      "years": 6.93,
+      "start_level": 1.0,
+      "cagr": 0.118,
+      "vol": 0.1059,
+      "sharpe": 1.149,
+      "maxdd": -0.097,
+      "worst_year": 0.0399,
+      "neg_years": 0,
+      "worst_month": -0.0325,
+      "pos_months_pct": 0.614
+    },
+    "drifting_weights": {
+      "label": "arm",
+      "years": 6.93,
+      "start_level": 1.0,
+      "cagr": 0.1164,
+      "vol": 0.1066,
+      "sharpe": 1.128,
+      "maxdd": -0.0971,
+      "worst_year": 0.0385,
+      "neg_years": 0,
+      "worst_month": -0.0326,
+      "pos_months_pct": 0.614
+    },
+    "published_net": {
+      "label": "arm",
+      "years": 6.93,
+      "start_level": 0.9993,
+      "cagr": 0.1035,
+      "vol": 0.106,
+      "sharpe": 1.02,
+      "maxdd": -0.0986,
+      "worst_year": 0.0238,
+      "neg_years": 0,
+      "worst_month": -0.0338,
+      "pos_months_pct": 0.614
+    }
+  },
+  "bias_pp_per_year": 0.16,
+  "bias_cny_per_year_at_capital": 32000.0,
+  "bias_by_year_pp": {
+    "2020": 0.299,
+    "2021": 0.2914,
+    "2022": 0.1426,
+    "2023": 0.0773,
+    "2024": 0.0235,
+    "2025": -0.0109,
+    "2026": 0.2562
+  },
+  "years_positive": 6,
+  "years_measured": 7,
+  "verdict": "PUBLISHED_IS_OPTIMISTIC_BY_THE_REBALANCE_BONUS",
+  "replay_engine_max_rel_gap": 1.1102230246251565e-15,
+  "read": "A constant-weight portfolio earns the diversification return for free; a real book only collects it at the next rebalance. bias_pp is gross of cost, so it is the size of the convention, not a claim about net money. Cost turnover under drift is slightly different from the engine's target-to-target turnover and is NOT repriced here.",
+  "sources": [
+    "scripts/etf_robust_pf.py::open_to_open_equity",
+    "scripts/etf_composite_pf.py::build_panel/build_score",
+    "scripts/etf_equity_alpha.py::stats2"
+  ]
+}
