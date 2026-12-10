@@ -1,0 +1,1662 @@
+{
+ "face": "etf_book_phase_first_year",
+ "schema": "etf_book_phase_first_year/v1",
+ "generated": "2026-12-11T05:27:07+08:00",
+ "evidence_cutoff": "2026-12-10",
+ "machine": "bm-c",
+ "question": "r2576 left one question open: is the 2020-01 start window a boundary artifact? Measured by re-reading the same books in 12-month years from each phase's own start.",
+ "rule": {
+  "line_top2_share": 0.7,
+  "phase_set": [
+   "2020-01-01",
+   "2020-01-08",
+   "2020-01-15",
+   "2020-01-22",
+   "2020-01-29"
+  ],
+  "readings": {
+   "published": "calendar years, first year truncated by the phase start (the phase gate's own table)",
+   "anniversary": "12-month blocks counted from the phase start date; no calendar truncation",
+   "drop_first": "the first calendar year removed (sensitivity)"
+  },
+  "side": "PASS when top-2 share <= line, else FAIL",
+  "aggregate": "ALL_PASS / ALL_FAIL / MIXED / INCOMPLETE over the five phases",
+  "verdict": "driven by published vs anniversary (the two full-year conventions); drop_first is a rider",
+  "book_verdicts": {
+   "FAILS_ON_BOTH_YEAR_CONVENTIONS": "both full-year conventions fail on every phase",
+   "MIXED_ON_BOTH_YEAR_CONVENTIONS": "both full-year conventions are mixed",
+   "PASSES_ON_BOTH_YEAR_CONVENTIONS": "both full-year conventions pass on every phase",
+   "YEAR_CONVENTION_DECIDES": "the two full-year conventions disagree",
+   "INCOMPLETE_READINGS": "some phase has no defined top-2 share"
+  },
+  "face_verdict": {
+   "FIRST_YEAR_WINDOW_IS_NOT_THE_ARTIFACT": "every book keeps its aggregate when the calendar truncation is removed",
+   "FIRST_YEAR_WINDOW_IS_THE_ARTIFACT": "at least one book changes its aggregate between the two full-year conventions -- the start window is doing the talking",
+   "REPRO_GATE_FAILED": "the face cannot reproduce the published phase table, so it refuses to judge the book (r1850 family)"
+  },
+  "first_year_vs_other_years": "descriptive: is the first calendar year's phase spread the widest, the narrowest, or in between",
+  "frozen": "written before the first run; the tape, the phases and the line are imported, not tuned here"
+ },
+ "source_phase_gate": {
+  "path": "results/etf_book_phase_gate.json",
+  "sha16": "85a19c6d23038bee",
+  "asof": "2026-12-10T19:55:54+08:00",
+  "last_bar": "2026-12-10"
+ },
+ "data": {
+  "panel_bars": 5299,
+  "panel_columns": 1549,
+  "panel_last_bar": "2026-12-10",
+  "flips_repaired": 169,
+  "capacity_from": "results/etf_book_year_gate/YEAR-GATE.json"
+ },
+ "repro": {
+  "tolerance": 5e-05,
+  "max_abs_drift": 5e-05,
+  "passed": true
+ },
+ "books": [
+  {
+   "book": "nobond_vt08_adopted",
+   "vol_target": 0.08,
+   "vol_floor": 0.0,
+   "phase_rows": [
+    {
+     "start": "2020-01-01",
+     "first_year": "2020",
+     "first_year_bars": 242,
+     "first_year_return_pct": 7.2967,
+     "years": {
+      "2020": {
+       "net_pct": 7.2967,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2021": {
+       "net_pct": 7.3132,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": 2.8393,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 5.473,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 14.9913,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 43.0627,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": 1.0057,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 7.2967,
+       "bars": 242,
+       "from": "2020-01-03",
+       "to": "2020-12-31"
+      },
+      "Y2": {
+       "net_pct": 7.3132,
+       "bars": 243,
+       "from": "2021-01-04",
+       "to": "2021-12-31"
+      },
+      "Y3": {
+       "net_pct": 2.8393,
+       "bars": 242,
+       "from": "2022-01-04",
+       "to": "2022-12-30"
+      },
+      "Y4": {
+       "net_pct": 5.4981,
+       "bars": 243,
+       "from": "2023-01-03",
+       "to": "2024-01-02"
+      },
+      "Y5": {
+       "net_pct": 14.8396,
+       "bars": 242,
+       "from": "2024-01-03",
+       "to": "2025-01-02"
+      },
+      "Y6": {
+       "net_pct": 42.4354,
+       "bars": 242,
+       "from": "2025-01-03",
+       "to": "2025-12-31"
+      },
+      "Y7": {
+       "net_pct": 1.0057,
+       "bars": 227,
+       "from": "2026-01-05",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.7081,
+     "turnover": 1.071,
+     "published_top2": 0.708132,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.705114,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.777316,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-08",
+     "first_year": "2020",
+     "first_year_bars": 238,
+     "first_year_return_pct": 6.9162,
+     "years": {
+      "2020": {
+       "net_pct": 6.9162,
+       "bars": 238,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 3.0635,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": 0.7794,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 14.1691,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 23.4099,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 39.5386,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -6.2673,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 9.9551,
+       "bars": 243,
+       "from": "2020-01-09",
+       "to": "2021-01-08"
+      },
+      "Y2": {
+       "net_pct": 0.8659,
+       "bars": 242,
+       "from": "2021-01-11",
+       "to": "2022-01-07"
+      },
+      "Y3": {
+       "net_pct": 1.6978,
+       "bars": 242,
+       "from": "2022-01-10",
+       "to": "2023-01-06"
+      },
+      "Y4": {
+       "net_pct": 13.1641,
+       "bars": 243,
+       "from": "2023-01-09",
+       "to": "2024-01-08"
+      },
+      "Y5": {
+       "net_pct": 23.1758,
+       "bars": 242,
+       "from": "2024-01-09",
+       "to": "2025-01-08"
+      },
+      "Y6": {
+       "net_pct": 40.9247,
+       "bars": 242,
+       "from": "2025-01-09",
+       "to": "2026-01-08"
+      },
+      "Y7": {
+       "net_pct": -6.6354,
+       "bars": 223,
+       "from": "2026-01-09",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.7713,
+     "turnover": 1.041,
+     "published_top2": 0.771339,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.770921,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.842761,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-15",
+     "first_year": "2020",
+     "first_year_bars": 233,
+     "first_year_return_pct": 14.1683,
+     "years": {
+      "2020": {
+       "net_pct": 14.1683,
+       "bars": 233,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 10.2901,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -12.0867,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 3.9225,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 22.4433,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 24.9357,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -2.8897,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 17.1571,
+       "bars": 243,
+       "from": "2020-01-16",
+       "to": "2021-01-15"
+      },
+      "Y2": {
+       "net_pct": 7.6409,
+       "bars": 242,
+       "from": "2021-01-18",
+       "to": "2022-01-14"
+      },
+      "Y3": {
+       "net_pct": -9.0704,
+       "bars": 242,
+       "from": "2022-01-17",
+       "to": "2023-01-13"
+      },
+      "Y4": {
+       "net_pct": 2.8937,
+       "bars": 243,
+       "from": "2023-01-16",
+       "to": "2024-01-15"
+      },
+      "Y5": {
+       "net_pct": 21.2357,
+       "bars": 242,
+       "from": "2024-01-16",
+       "to": "2025-01-15"
+      },
+      "Y6": {
+       "net_pct": 28.9492,
+       "bars": 242,
+       "from": "2025-01-16",
+       "to": "2026-01-15"
+      },
+      "Y7": {
+       "net_pct": -6.4016,
+       "bars": 218,
+       "from": "2026-01-16",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.7795,
+     "turnover": 1.107,
+     "published_top2": 0.779471,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.804186,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 1.016386,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-22",
+     "first_year": "2020",
+     "first_year_bars": 228,
+     "first_year_return_pct": 18.2386,
+     "years": {
+      "2020": {
+       "net_pct": 18.2386,
+       "bars": 228,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 9.3231,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -1.6865,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 2.6739,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 4.0568,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 22.3104,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -4.0455,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 20.0711,
+       "bars": 243,
+       "from": "2020-01-23",
+       "to": "2021-01-22"
+      },
+      "Y2": {
+       "net_pct": 7.7722,
+       "bars": 242,
+       "from": "2021-01-25",
+       "to": "2022-01-21"
+      },
+      "Y3": {
+       "net_pct": 1.5581,
+       "bars": 242,
+       "from": "2022-01-24",
+       "to": "2023-01-20"
+      },
+      "Y4": {
+       "net_pct": 2.2264,
+       "bars": 243,
+       "from": "2023-01-30",
+       "to": "2024-01-22"
+      },
+      "Y5": {
+       "net_pct": 2.4674,
+       "bars": 242,
+       "from": "2024-01-23",
+       "to": "2025-01-22"
+      },
+      "Y6": {
+       "net_pct": 26.8443,
+       "bars": 242,
+       "from": "2025-01-23",
+       "to": "2026-01-22"
+      },
+      "Y7": {
+       "net_pct": -7.8239,
+       "bars": 213,
+       "from": "2026-01-23",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.7971,
+     "turnover": 1.074,
+     "published_top2": 0.797099,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.88327,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.969397,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-29",
+     "first_year": "2020",
+     "first_year_bars": 226,
+     "first_year_return_pct": 14.728,
+     "years": {
+      "2020": {
+       "net_pct": 14.728,
+       "bars": 226,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 6.5397,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -3.9842,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 10.1634,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 4.3865,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 35.6294,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -6.3372,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 16.474,
+       "bars": 249,
+       "from": "2020-02-04",
+       "to": "2021-02-03"
+      },
+      "Y2": {
+       "net_pct": 4.6065,
+       "bars": 239,
+       "from": "2021-02-04",
+       "to": "2022-01-28"
+      },
+      "Y3": {
+       "net_pct": -0.0061,
+       "bars": 242,
+       "from": "2022-02-07",
+       "to": "2023-02-03"
+      },
+      "Y4": {
+       "net_pct": 10.0972,
+       "bars": 247,
+       "from": "2023-02-06",
+       "to": "2024-02-02"
+      },
+      "Y5": {
+       "net_pct": 3.2117,
+       "bars": 236,
+       "from": "2024-02-05",
+       "to": "2025-01-27"
+      },
+      "Y6": {
+       "net_pct": 34.333,
+       "bars": 247,
+       "from": "2025-02-05",
+       "to": "2026-02-03"
+      },
+      "Y7": {
+       "net_pct": -7.6319,
+       "bars": 205,
+       "from": "2026-02-04",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.8238,
+     "turnover": 1.105,
+     "published_top2": 0.823834,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.831751,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.986964,
+     "drop_first_side": "FAIL"
+    }
+   ],
+   "aggregates": {
+    "published": {
+     "aggregate": "ALL_FAIL",
+     "n_pass": 0,
+     "n_fail": 5,
+     "n_missing": 0,
+     "min_top2": 0.708132,
+     "max_top2": 0.823834,
+     "line_inside_interval": false
+    },
+    "anniversary": {
+     "aggregate": "ALL_FAIL",
+     "n_pass": 0,
+     "n_fail": 5,
+     "n_missing": 0,
+     "min_top2": 0.705114,
+     "max_top2": 0.88327,
+     "line_inside_interval": false
+    },
+    "drop_first": {
+     "aggregate": "ALL_FAIL",
+     "n_pass": 0,
+     "n_fail": 5,
+     "n_missing": 0,
+     "min_top2": 0.777316,
+     "max_top2": 1.016386,
+     "line_inside_interval": false
+    }
+   },
+   "verdict": "FAILS_ON_BOTH_YEAR_CONVENTIONS",
+   "published_vs_anniversary_agree": true,
+   "drop_first_differs": false,
+   "per_year_spread_pp": {
+    "2020": 11.3223,
+    "2021": 7.2266,
+    "2022": 14.926,
+    "2023": 11.4952,
+    "2024": 19.3532,
+    "2025": 20.7522,
+    "2026": 7.3428
+   },
+   "years_over_10pp": 5,
+   "first_year_vs_other_years": "FIRST_YEAR_IS_TYPICAL",
+   "first_year_spread_pp": 11.3223,
+   "max_year_spread_pp": 20.7522,
+   "median_year_spread_pp": 11.4952,
+   "repro_max_abs_drift": 3.9e-05,
+   "repro_passed": true
+  },
+  {
+   "book": "nobond_base",
+   "vol_target": null,
+   "vol_floor": 0.0,
+   "phase_rows": [
+    {
+     "start": "2020-01-01",
+     "first_year": "2020",
+     "first_year_bars": 242,
+     "first_year_return_pct": 25.9901,
+     "years": {
+      "2020": {
+       "net_pct": 25.9901,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2021": {
+       "net_pct": 9.5219,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": 2.3313,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 5.2676,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 13.3353,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 53.7327,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": 3.4465,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 25.9901,
+       "bars": 242,
+       "from": "2020-01-03",
+       "to": "2020-12-31"
+      },
+      "Y2": {
+       "net_pct": 9.5219,
+       "bars": 243,
+       "from": "2021-01-04",
+       "to": "2021-12-31"
+      },
+      "Y3": {
+       "net_pct": 2.3313,
+       "bars": 242,
+       "from": "2022-01-04",
+       "to": "2022-12-30"
+      },
+      "Y4": {
+       "net_pct": 5.2959,
+       "bars": 243,
+       "from": "2023-01-03",
+       "to": "2024-01-02"
+      },
+      "Y5": {
+       "net_pct": 13.1357,
+       "bars": 242,
+       "from": "2024-01-03",
+       "to": "2025-01-02"
+      },
+      "Y6": {
+       "net_pct": 52.4538,
+       "bars": 242,
+       "from": "2025-01-03",
+       "to": "2025-12-31"
+      },
+      "Y7": {
+       "net_pct": 3.4465,
+       "bars": 227,
+       "from": "2026-01-05",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.7016,
+     "turnover": 1.513,
+     "published_top2": 0.701628,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.699297,
+     "anniversary_side": "PASS",
+     "drop_first_top2": 0.765307,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-08",
+     "first_year": "2020",
+     "first_year_bars": 238,
+     "first_year_return_pct": 26.65,
+     "years": {
+      "2020": {
+       "net_pct": 26.65,
+       "bars": 238,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 5.7793,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": 1.5289,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 22.1927,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 35.7054,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 64.3459,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -5.9346,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 34.9783,
+       "bars": 243,
+       "from": "2020-01-09",
+       "to": "2021-01-08"
+      },
+      "Y2": {
+       "net_pct": 1.0424,
+       "bars": 242,
+       "from": "2021-01-11",
+       "to": "2022-01-07"
+      },
+      "Y3": {
+       "net_pct": 2.4495,
+       "bars": 242,
+       "from": "2022-01-10",
+       "to": "2023-01-06"
+      },
+      "Y4": {
+       "net_pct": 21.1148,
+       "bars": 243,
+       "from": "2023-01-09",
+       "to": "2024-01-08"
+      },
+      "Y5": {
+       "net_pct": 32.7081,
+       "bars": 242,
+       "from": "2024-01-09",
+       "to": "2025-01-08"
+      },
+      "Y6": {
+       "net_pct": 70.2683,
+       "bars": 242,
+       "from": "2025-01-09",
+       "to": "2026-01-08"
+      },
+      "Y7": {
+       "net_pct": -7.008,
+       "bars": 223,
+       "from": "2026-01-09",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.6658,
+     "turnover": 1.536,
+     "published_top2": 0.665821,
+     "published_side": "PASS",
+     "anniversary_top2": 0.676595,
+     "anniversary_side": "PASS",
+     "drop_first_top2": 0.809361,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-15",
+     "first_year": "2020",
+     "first_year_bars": 233,
+     "first_year_return_pct": 42.0727,
+     "years": {
+      "2020": {
+       "net_pct": 42.0727,
+       "bars": 233,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 10.4882,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -18.2718,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 4.5043,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 31.1582,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 38.477,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -12.1288,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 47.9696,
+       "bars": 243,
+       "from": "2020-01-16",
+       "to": "2021-01-15"
+      },
+      "Y2": {
+       "net_pct": 6.9069,
+       "bars": 242,
+       "from": "2021-01-18",
+       "to": "2022-01-14"
+      },
+      "Y3": {
+       "net_pct": -14.6697,
+       "bars": 242,
+       "from": "2022-01-17",
+       "to": "2023-01-13"
+      },
+      "Y4": {
+       "net_pct": 3.4097,
+       "bars": 243,
+       "from": "2023-01-16",
+       "to": "2024-01-15"
+      },
+      "Y5": {
+       "net_pct": 28.7907,
+       "bars": 242,
+       "from": "2024-01-16",
+       "to": "2025-01-15"
+      },
+      "Y6": {
+       "net_pct": 42.7604,
+       "bars": 242,
+       "from": "2025-01-16",
+       "to": "2026-01-15"
+      },
+      "Y7": {
+       "net_pct": -15.7788,
+       "bars": 218,
+       "from": "2026-01-16",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.8364,
+     "turnover": 1.626,
+     "published_top2": 0.836447,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.91288,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 1.284139,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-22",
+     "first_year": "2020",
+     "first_year_bars": 228,
+     "first_year_return_pct": 40.2869,
+     "years": {
+      "2020": {
+       "net_pct": 40.2869,
+       "bars": 228,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 7.6663,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -1.3862,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 4.7929,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 3.6924,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 36.2126,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -4.0008,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 44.6646,
+       "bars": 243,
+       "from": "2020-01-23",
+       "to": "2021-01-22"
+      },
+      "Y2": {
+       "net_pct": 4.8639,
+       "bars": 242,
+       "from": "2021-01-25",
+       "to": "2022-01-21"
+      },
+      "Y3": {
+       "net_pct": 2.4334,
+       "bars": 242,
+       "from": "2022-01-24",
+       "to": "2023-01-20"
+      },
+      "Y4": {
+       "net_pct": 4.172,
+       "bars": 243,
+       "from": "2023-01-30",
+       "to": "2024-01-22"
+      },
+      "Y5": {
+       "net_pct": 2.1529,
+       "bars": 242,
+       "from": "2024-01-23",
+       "to": "2025-01-22"
+      },
+      "Y6": {
+       "net_pct": 45.6645,
+       "bars": 242,
+       "from": "2025-01-23",
+       "to": "2026-01-22"
+      },
+      "Y7": {
+       "net_pct": -10.7561,
+       "bars": 213,
+       "from": "2026-01-23",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.8766,
+     "turnover": 1.517,
+     "published_top2": 0.876643,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.969247,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.934048,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-29",
+     "first_year": "2020",
+     "first_year_bars": 226,
+     "first_year_return_pct": 37.038,
+     "years": {
+      "2020": {
+       "net_pct": 37.038,
+       "bars": 226,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 10.2831,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -4.2379,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 11.4526,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 7.0748,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 52.1045,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -9.8134,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 42.1698,
+       "bars": 249,
+       "from": "2020-02-04",
+       "to": "2021-02-03"
+      },
+      "Y2": {
+       "net_pct": 7.5664,
+       "bars": 239,
+       "from": "2021-02-04",
+       "to": "2022-01-28"
+      },
+      "Y3": {
+       "net_pct": 0.6065,
+       "bars": 242,
+       "from": "2022-02-07",
+       "to": "2023-02-03"
+      },
+      "Y4": {
+       "net_pct": 10.7791,
+       "bars": 247,
+       "from": "2023-02-06",
+       "to": "2024-02-02"
+      },
+      "Y5": {
+       "net_pct": 7.1105,
+       "bars": 236,
+       "from": "2024-02-05",
+       "to": "2025-01-27"
+      },
+      "Y6": {
+       "net_pct": 48.7671,
+       "bars": 247,
+       "from": "2025-02-05",
+       "to": "2026-02-03"
+      },
+      "Y7": {
+       "net_pct": -11.8907,
+       "bars": 205,
+       "from": "2026-02-04",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.8579,
+     "turnover": 1.555,
+     "published_top2": 0.85795,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.865171,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.950546,
+     "drop_first_side": "FAIL"
+    }
+   ],
+   "aggregates": {
+    "published": {
+     "aggregate": "MIXED",
+     "n_pass": 1,
+     "n_fail": 4,
+     "n_missing": 0,
+     "min_top2": 0.665821,
+     "max_top2": 0.876643,
+     "line_inside_interval": true
+    },
+    "anniversary": {
+     "aggregate": "MIXED",
+     "n_pass": 2,
+     "n_fail": 3,
+     "n_missing": 0,
+     "min_top2": 0.676595,
+     "max_top2": 0.969247,
+     "line_inside_interval": true
+    },
+    "drop_first": {
+     "aggregate": "ALL_FAIL",
+     "n_pass": 0,
+     "n_fail": 5,
+     "n_missing": 0,
+     "min_top2": 0.765307,
+     "max_top2": 1.284139,
+     "line_inside_interval": false
+    }
+   },
+   "verdict": "MIXED_ON_BOTH_YEAR_CONVENTIONS",
+   "published_vs_anniversary_agree": true,
+   "drop_first_differs": true,
+   "per_year_spread_pp": {
+    "2020": 16.0826,
+    "2021": 4.709,
+    "2022": 20.6031,
+    "2023": 17.6884,
+    "2024": 32.013,
+    "2025": 28.1333,
+    "2026": 15.5753
+   },
+   "years_over_10pp": 6,
+   "first_year_vs_other_years": "FIRST_YEAR_IS_TYPICAL",
+   "first_year_spread_pp": 16.0826,
+   "max_year_spread_pp": 32.013,
+   "median_year_spread_pp": 17.6884,
+   "repro_max_abs_drift": 5e-05,
+   "repro_passed": true
+  },
+  {
+   "book": "nobond_vt08_floor_050",
+   "vol_target": 0.08,
+   "vol_floor": 0.5,
+   "phase_rows": [
+    {
+     "start": "2020-01-01",
+     "first_year": "2020",
+     "first_year_bars": 242,
+     "first_year_return_pct": 12.1483,
+     "years": {
+      "2020": {
+       "net_pct": 12.1483,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2021": {
+       "net_pct": 7.3176,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": 3.0014,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 5.473,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 14.6053,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 42.6541,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": 1.0653,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 12.1483,
+       "bars": 242,
+       "from": "2020-01-03",
+       "to": "2020-12-31"
+      },
+      "Y2": {
+       "net_pct": 7.3176,
+       "bars": 243,
+       "from": "2021-01-04",
+       "to": "2021-12-31"
+      },
+      "Y3": {
+       "net_pct": 3.0014,
+       "bars": 242,
+       "from": "2022-01-04",
+       "to": "2022-12-30"
+      },
+      "Y4": {
+       "net_pct": 5.4981,
+       "bars": 243,
+       "from": "2023-01-03",
+       "to": "2024-01-02"
+      },
+      "Y5": {
+       "net_pct": 14.4541,
+       "bars": 242,
+       "from": "2024-01-03",
+       "to": "2025-01-02"
+      },
+      "Y6": {
+       "net_pct": 42.0285,
+       "bars": 242,
+       "from": "2025-01-03",
+       "to": "2025-12-31"
+      },
+      "Y7": {
+       "net_pct": 1.0653,
+       "bars": 227,
+       "from": "2026-01-05",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.6638,
+     "turnover": 1.094,
+     "published_top2": 0.663761,
+     "published_side": "PASS",
+     "anniversary_top2": 0.660513,
+     "anniversary_side": "PASS",
+     "drop_first_top2": 0.772557,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-08",
+     "first_year": "2020",
+     "first_year_bars": 238,
+     "first_year_return_pct": 11.0808,
+     "years": {
+      "2020": {
+       "net_pct": 11.0808,
+       "bars": 238,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 3.5899,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": 1.1199,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 14.1691,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 25.3298,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 39.5792,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -5.3864,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 14.7554,
+       "bars": 243,
+       "from": "2020-01-09",
+       "to": "2021-01-08"
+      },
+      "Y2": {
+       "net_pct": 0.9679,
+       "bars": 242,
+       "from": "2021-01-11",
+       "to": "2022-01-07"
+      },
+      "Y3": {
+       "net_pct": 2.0414,
+       "bars": 242,
+       "from": "2022-01-10",
+       "to": "2023-01-06"
+      },
+      "Y4": {
+       "net_pct": 13.1641,
+       "bars": 243,
+       "from": "2023-01-09",
+       "to": "2024-01-08"
+      },
+      "Y5": {
+       "net_pct": 24.1436,
+       "bars": 242,
+       "from": "2024-01-09",
+       "to": "2025-01-08"
+      },
+      "Y6": {
+       "net_pct": 42.0654,
+       "bars": 242,
+       "from": "2025-01-09",
+       "to": "2026-01-08"
+      },
+      "Y7": {
+       "net_pct": -5.9299,
+       "bars": 223,
+       "from": "2026-01-09",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.7254,
+     "turnover": 1.08,
+     "published_top2": 0.725384,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.725914,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.827905,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-15",
+     "first_year": "2020",
+     "first_year_bars": 233,
+     "first_year_return_pct": 17.7602,
+     "years": {
+      "2020": {
+       "net_pct": 17.7602,
+       "bars": 233,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 10.0528,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -12.3518,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 3.823,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 23.1855,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 25.0608,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -4.9342,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 20.8228,
+       "bars": 243,
+       "from": "2020-01-16",
+       "to": "2021-01-15"
+      },
+      "Y2": {
+       "net_pct": 7.4382,
+       "bars": 242,
+       "from": "2021-01-18",
+       "to": "2022-01-14"
+      },
+      "Y3": {
+       "net_pct": -9.3447,
+       "bars": 242,
+       "from": "2022-01-17",
+       "to": "2023-01-13"
+      },
+      "Y4": {
+       "net_pct": 2.7951,
+       "bars": 243,
+       "from": "2023-01-16",
+       "to": "2024-01-15"
+      },
+      "Y5": {
+       "net_pct": 21.9019,
+       "bars": 242,
+       "from": "2024-01-16",
+       "to": "2025-01-15"
+      },
+      "Y6": {
+       "net_pct": 28.9801,
+       "bars": 242,
+       "from": "2025-01-16",
+       "to": "2026-01-15"
+      },
+      "Y7": {
+       "net_pct": -8.3721,
+       "bars": 218,
+       "from": "2026-01-16",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.7708,
+     "turnover": 1.135,
+     "published_top2": 0.770754,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.792291,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 1.076062,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-22",
+     "first_year": "2020",
+     "first_year_bars": 228,
+     "first_year_return_pct": 20.4992,
+     "years": {
+      "2020": {
+       "net_pct": 20.4992,
+       "bars": 228,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 9.3522,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -1.8003,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 2.6739,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 4.6265,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 22.462,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -4.0455,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 22.4495,
+       "bars": 243,
+       "from": "2020-01-23",
+       "to": "2021-01-22"
+      },
+      "Y2": {
+       "net_pct": 7.7722,
+       "bars": 242,
+       "from": "2021-01-25",
+       "to": "2022-01-21"
+      },
+      "Y3": {
+       "net_pct": 1.4405,
+       "bars": 242,
+       "from": "2022-01-24",
+       "to": "2023-01-20"
+      },
+      "Y4": {
+       "net_pct": 2.2264,
+       "bars": 243,
+       "from": "2023-01-30",
+       "to": "2024-01-22"
+      },
+      "Y5": {
+       "net_pct": 3.017,
+       "bars": 242,
+       "from": "2024-01-23",
+       "to": "2025-01-22"
+      },
+      "Y6": {
+       "net_pct": 27.0158,
+       "bars": 242,
+       "from": "2025-01-23",
+       "to": "2026-01-22"
+      },
+      "Y7": {
+       "net_pct": -7.8239,
+       "bars": 213,
+       "from": "2026-01-23",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.799,
+     "turnover": 1.09,
+     "published_top2": 0.799011,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.881773,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.956277,
+     "drop_first_side": "FAIL"
+    },
+    {
+     "start": "2020-01-29",
+     "first_year": "2020",
+     "first_year_bars": 226,
+     "first_year_return_pct": 18.7418,
+     "years": {
+      "2020": {
+       "net_pct": 18.7418,
+       "bars": 226,
+       "cohorts": 3
+      },
+      "2021": {
+       "net_pct": 6.8689,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2022": {
+       "net_pct": -3.8348,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2023": {
+       "net_pct": 10.1634,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2024": {
+       "net_pct": 4.1353,
+       "bars": 242,
+       "cohorts": 4
+      },
+      "2025": {
+       "net_pct": 35.9281,
+       "bars": 243,
+       "cohorts": 4
+      },
+      "2026": {
+       "net_pct": -6.4291,
+       "bars": 227,
+       "cohorts": 3
+      }
+     },
+     "anniversary": {
+      "Y1": {
+       "net_pct": 21.0726,
+       "bars": 249,
+       "from": "2020-02-04",
+       "to": "2021-02-03"
+      },
+      "Y2": {
+       "net_pct": 4.7151,
+       "bars": 239,
+       "from": "2021-02-04",
+       "to": "2022-01-28"
+      },
+      "Y3": {
+       "net_pct": 0.1495,
+       "bars": 242,
+       "from": "2022-02-07",
+       "to": "2023-02-03"
+      },
+      "Y4": {
+       "net_pct": 10.0972,
+       "bars": 247,
+       "from": "2023-02-06",
+       "to": "2024-02-02"
+      },
+      "Y5": {
+       "net_pct": 3.0881,
+       "bars": 236,
+       "from": "2024-02-05",
+       "to": "2025-01-27"
+      },
+      "Y6": {
+       "net_pct": 34.3242,
+       "bars": 247,
+       "from": "2025-02-05",
+       "to": "2026-02-03"
+      },
+      "Y7": {
+       "net_pct": -7.7226,
+       "bars": 205,
+       "from": "2026-02-04",
+       "to": "2026-12-10"
+      }
+     },
+     "receipt_top2_pct": 0.8337,
+     "turnover": 1.135,
+     "published_top2": 0.833719,
+     "published_side": "FAIL",
+     "anniversary_top2": 0.842869,
+     "anniversary_side": "FAIL",
+     "drop_first_top2": 0.984193,
+     "drop_first_side": "FAIL"
+    }
+   ],
+   "aggregates": {
+    "published": {
+     "aggregate": "MIXED",
+     "n_pass": 1,
+     "n_fail": 4,
+     "n_missing": 0,
+     "min_top2": 0.663761,
+     "max_top2": 0.833719,
+     "line_inside_interval": true
+    },
+    "anniversary": {
+     "aggregate": "MIXED",
+     "n_pass": 1,
+     "n_fail": 4,
+     "n_missing": 0,
+     "min_top2": 0.660513,
+     "max_top2": 0.881773,
+     "line_inside_interval": true
+    },
+    "drop_first": {
+     "aggregate": "ALL_FAIL",
+     "n_pass": 0,
+     "n_fail": 5,
+     "n_missing": 0,
+     "min_top2": 0.772557,
+     "max_top2": 1.076062,
+     "line_inside_interval": false
+    }
+   },
+   "verdict": "MIXED_ON_BOTH_YEAR_CONVENTIONS",
+   "published_vs_anniversary_agree": true,
+   "drop_first_differs": true,
+   "per_year_spread_pp": {
+    "2020": 9.4184,
+    "2021": 6.4629,
+    "2022": 15.3533,
+    "2023": 11.4952,
+    "2024": 21.1945,
+    "2025": 20.192,
+    "2026": 7.4943
+   },
+   "years_over_10pp": 4,
+   "first_year_vs_other_years": "FIRST_YEAR_IS_TYPICAL",
+   "first_year_spread_pp": 9.4184,
+   "max_year_spread_pp": 21.1945,
+   "median_year_spread_pp": 11.4952,
+   "repro_max_abs_drift": 4.6e-05,
+   "repro_passed": true
+  }
+ ],
+ "verdict": "FIRST_YEAR_WINDOW_IS_NOT_THE_ARTIFACT",
+ "sentence": "去掉日历截断，三本书的结论都不换——首年窗口不是伪影，每一年都在跟着调仓日历动",
+ "honest": [
+  "五个相位只跨一个 20-bar 调仓块（0/5/10/15/20 bar），高度相关；「一致」的信息量比五个独立样本低。",
+  "周年块像日历年一样在年界处断开，链条不是严格可乘的——这是门自己的口径。",
+  "最后一个周年块是部分年（2026 只到面板截点），按门的口径计入。",
+  "drop_first 对 2020-01-01 那个相位也拿掉了完整的一年——它是敏感性，不是建议。",
+  "本面不改任何门、线、收据；供给日历仍按冻结规则读相位门。",
+  "年度和不为正时 top-2 份额没有定义，读作 INCOMPLETE 而不是硬凑一个数。",
+  "五个相位不是五个未来；这里量的是同一段磁带的路径依赖，不是预测。"
+ ],
+ "elapsed_sec": 65.7
+}
