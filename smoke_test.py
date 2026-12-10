@@ -18315,7 +18315,13 @@ def _finish() -> int:
             # cell off the two published inputs, and goes red if either input drifted or the
             # widest admissible cell moved without the face being re-derived.
             ("the split-capacity face recomputes every wallet off the same two inputs",
-             [sys.executable, "scripts/etf_book_split_capacity_alloc.py", "check"])):
+             [sys.executable, "scripts/etf_book_split_capacity_alloc.py", "check"]),
+            # r2693: the split face argued from published caps; this face measures what that
+            # argument assumed -- the cells' actual name lists. Its check goes red if the
+            # engine's books stop being list-identical across vol targets, if the nesting
+            # breaks, or if any cell stops reproducing the published frontier.
+            ("the cell-overlap witness proves the 16 cells hold 4 nested name lists",
+             [sys.executable, "scripts/etf_book_cell_overlap_witness.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

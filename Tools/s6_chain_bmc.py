@@ -151,6 +151,15 @@ LEGS = [
     ("etf_book_split_capacity_alloc",
      ["python", "scripts/etf_book_split_capacity_alloc.py", "check"],
      ["python", "scripts/etf_book_split_capacity_alloc.py", "run"]),
+    # r2693: r2692 argued split-from-caps; this leg asks the question that argument assumed --
+    # do the 16 cells actually hold different names? Measured from the engine's own books:
+    # no. Same-n cells are list-identical, small-n books are strict subsets of large-n books,
+    # and every pair's joint capacity sits on the shared-budget line. It replays the panel
+    # (about 100s on a full run), so its check is cheap and its refresh is a full re-derive;
+    # an upstream bar moving forward heals here rather than leaving a red for a round.
+    ("etf_book_cell_overlap_witness",
+     ["python", "scripts/etf_book_cell_overlap_witness.py", "check"],
+     ["python", "scripts/etf_book_cell_overlap_witness.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that
