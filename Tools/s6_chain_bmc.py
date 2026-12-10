@@ -224,6 +224,16 @@ LEGS = [
     ("etf_book_forward_capacity",
      ["python", "scripts/etf_book_forward_capacity.py", "check"],
      ["python", "scripts/etf_book_forward_capacity.py", "run"]),
+    # r2701: r2700 priced the ceiling and named ONE leg as the whole number. This leg asks the
+    # question that follows -- if that leg were simply not in the pool, what would the book earn
+    # and how much would it carry. Both arms run the card's own engine (next-open fill, 10bp/side,
+    # 8% de-lever-only) and the same thin-day ruler, so neither is re-implemented. A leg that
+    # never appears in a historical decision is reported as LEG_NEVER_PRICED_BY_HISTORY -- a
+    # 0.00pp delta there is a measuring gap, not a bargain (r2603 family). Its check re-derives
+    # both arms' ceilings from the tape and shouts STALE when the quoted card moves.
+    ("etf_book_binding_leg_swap",
+     ["python", "scripts/etf_book_binding_leg_swap.py", "check"],
+     ["python", "scripts/etf_book_binding_leg_swap.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

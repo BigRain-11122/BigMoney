@@ -1,0 +1,309 @@
+{
+ "schema": "etf-book-binding-leg-swap/v1",
+ "generated": "2026-12-10T12:32:48+08:00",
+ "leg": "159549",
+ "evidence_cutoff": "2026-12-09",
+ "source": {
+  "engine": "etf_book_production.backtest / etf_robust_pf.open_to_open_equity",
+  "ruler": "etf_book_thin_day_census.amount_map + etf_book_order_capacity_gate.per_name_ceiling",
+  "card_sha16": "a7780e1cee235738",
+  "ticket_sha16": "1e81a6ecac10b71a",
+  "panel_flips_repaired": 169
+ },
+ "criteria": {
+  "pct": 0.05,
+  "tail": 120,
+  "n_hold": 12,
+  "rebal": 20,
+  "cost_per_side": 0.001,
+  "vol_target": 0.08,
+  "weight": "(1/n)*scale -- the book's own executed weight",
+  "fill": "decide at close d -> fill at open d+1",
+  "verdict_rules": [
+   "the leg was never picked in any historical decision -> LEG_NEVER_PRICED_BY_HISTORY (the return delta is zero by construction, so this face measures capacity only)",
+   "exclusion did not take (the leg is still in the arm's book) -> EXCLUSION_DID_NOT_TAKE",
+   "a held name has no 120-session tape -> UNMEASURABLE (the ceiling is a lower bound)",
+   "ceiling multiple < 1.2x -> SWAP_DOES_NOT_MOVE_THE_CEILING",
+   "full-window CAGR delta <= -0.50pp -> CAPACITY_IS_PAID_IN_RETURN",
+   "full-window CAGR delta >= -0.20pp and ceiling multiple >= 2.0x -> DROP_IS_CHEAP",
+   "otherwise -> SWAP_IS_MARGINAL"
+  ]
+ },
+ "baseline": {
+  "n": 12,
+  "scale": 0.842784,
+  "names": [
+   {
+    "symbol": "159549",
+    "weight": 0.0702320405,
+    "min_amount_cny": 2517470.0,
+    "min_amount_date": "2026-08-13",
+    "strict_ceiling_cny": 1792252.0
+   },
+   {
+    "symbol": "159697",
+    "weight": 0.0702320405,
+    "min_amount_cny": 8855516.0,
+    "min_amount_date": "2026-12-03",
+    "strict_ceiling_cny": 6304470.0
+   },
+   {
+    "symbol": "159569",
+    "weight": 0.0702320405,
+    "min_amount_cny": 12329961.0,
+    "min_amount_date": "2026-10-19",
+    "strict_ceiling_cny": 8778017.0
+   },
+   {
+    "symbol": "562060",
+    "weight": 0.0702320405,
+    "min_amount_cny": 13093540.0,
+    "min_amount_date": "2026-07-27",
+    "strict_ceiling_cny": 9321629.0
+   },
+   {
+    "symbol": "159758",
+    "weight": 0.0702320405,
+    "min_amount_cny": 22329189.0,
+    "min_amount_date": "2026-08-17",
+    "strict_ceiling_cny": 15896725.0
+   },
+   {
+    "symbol": "159207",
+    "weight": 0.0702320405,
+    "min_amount_cny": 43374243.0,
+    "min_amount_date": "2026-09-17",
+    "strict_ceiling_cny": 30879242.0
+   },
+   {
+    "symbol": "561580",
+    "weight": 0.0702320405,
+    "min_amount_cny": 47757444.0,
+    "min_amount_date": "2026-06-24",
+    "strict_ceiling_cny": 33999755.0
+   },
+   {
+    "symbol": "159209",
+    "weight": 0.0702320405,
+    "min_amount_cny": 53228537.0,
+    "min_amount_date": "2026-12-03",
+    "strict_ceiling_cny": 37894768.0
+   },
+   {
+    "symbol": "513500",
+    "weight": 0.0702320405,
+    "min_amount_cny": 68621782.0,
+    "min_amount_date": "2026-12-09",
+    "strict_ceiling_cny": 48853615.0
+   },
+   {
+    "symbol": "515300",
+    "weight": 0.0702320405,
+    "min_amount_cny": 71177309.0,
+    "min_amount_date": "2026-09-15",
+    "strict_ceiling_cny": 50672961.0
+   },
+   {
+    "symbol": "510100",
+    "weight": 0.0702320405,
+    "min_amount_cny": 103683164.0,
+    "min_amount_date": "2026-12-09",
+    "strict_ceiling_cny": 73814717.0
+   },
+   {
+    "symbol": "512040",
+    "weight": 0.0702320405,
+    "min_amount_cny": 105477985.0,
+    "min_amount_date": "2026-12-02",
+    "strict_ceiling_cny": 75092496.0
+   }
+  ],
+  "names_unmeasured": [],
+  "strict_ceiling_cny": 1792252.0,
+  "strict_ceiling_binding": "159549",
+  "strict_ceiling_day": "2026-08-13",
+  "binding_min_amount_cny": 2517470.0,
+  "cagr_full": 0.0962,
+  "sharpe_full": 0.992,
+  "maxdd_full": -0.1132,
+  "vol_full": 0.1015,
+  "cagr_is": 0.0417,
+  "sharpe_is": 0.479,
+  "maxdd_is": -0.1132,
+  "vol_is": 0.0988,
+  "cagr_oos": 0.1755,
+  "sharpe_oos": 1.656,
+  "maxdd_oos": -0.1031,
+  "vol_oos": 0.1051,
+  "picks": [
+   "512040",
+   "159209",
+   "510100",
+   "159207",
+   "159758",
+   "562060",
+   "159569",
+   "515300",
+   "561580",
+   "159549",
+   "513500",
+   "159697"
+  ],
+  "decided_bar": "2026-12-09",
+  "is_decision_bar": true
+ },
+ "excluded": {
+  "n": 12,
+  "scale": 0.82111,
+  "names": [
+   {
+    "symbol": "159697",
+    "weight": 0.068425801,
+    "min_amount_cny": 8855516.0,
+    "min_amount_date": "2026-12-03",
+    "strict_ceiling_cny": 6470890.0
+   },
+   {
+    "symbol": "159569",
+    "weight": 0.068425801,
+    "min_amount_cny": 12329961.0,
+    "min_amount_date": "2026-10-19",
+    "strict_ceiling_cny": 9009731.0
+   },
+   {
+    "symbol": "562060",
+    "weight": 0.068425801,
+    "min_amount_cny": 13093540.0,
+    "min_amount_date": "2026-07-27",
+    "strict_ceiling_cny": 9567692.0
+   },
+   {
+    "symbol": "159758",
+    "weight": 0.068425801,
+    "min_amount_cny": 22329189.0,
+    "min_amount_date": "2026-08-17",
+    "strict_ceiling_cny": 16316352.0
+   },
+   {
+    "symbol": "159207",
+    "weight": 0.068425801,
+    "min_amount_cny": 43374243.0,
+    "min_amount_date": "2026-09-17",
+    "strict_ceiling_cny": 31694363.0
+   },
+   {
+    "symbol": "561580",
+    "weight": 0.068425801,
+    "min_amount_cny": 47757444.0,
+    "min_amount_date": "2026-06-24",
+    "strict_ceiling_cny": 34897249.0
+   },
+   {
+    "symbol": "159209",
+    "weight": 0.068425801,
+    "min_amount_cny": 53228537.0,
+    "min_amount_date": "2026-12-03",
+    "strict_ceiling_cny": 38895078.0
+   },
+   {
+    "symbol": "513500",
+    "weight": 0.068425801,
+    "min_amount_cny": 68621782.0,
+    "min_amount_date": "2026-12-09",
+    "strict_ceiling_cny": 50143207.0
+   },
+   {
+    "symbol": "515300",
+    "weight": 0.068425801,
+    "min_amount_cny": 71177309.0,
+    "min_amount_date": "2026-09-15",
+    "strict_ceiling_cny": 52010578.0
+   },
+   {
+    "symbol": "510100",
+    "weight": 0.068425801,
+    "min_amount_cny": 103683164.0,
+    "min_amount_date": "2026-12-09",
+    "strict_ceiling_cny": 75763208.0
+   },
+   {
+    "symbol": "512040",
+    "weight": 0.068425801,
+    "min_amount_cny": 105477985.0,
+    "min_amount_date": "2026-12-02",
+    "strict_ceiling_cny": 77074717.0
+   },
+   {
+    "symbol": "510760",
+    "weight": 0.068425801,
+    "min_amount_cny": 123928680.0,
+    "min_amount_date": "2026-08-12",
+    "strict_ceiling_cny": 90556982.0
+   }
+  ],
+  "names_unmeasured": [],
+  "strict_ceiling_cny": 6470890.0,
+  "strict_ceiling_binding": "159697",
+  "strict_ceiling_day": "2026-12-03",
+  "binding_min_amount_cny": 8855516.0,
+  "cagr_full": 0.0962,
+  "sharpe_full": 0.992,
+  "maxdd_full": -0.1132,
+  "vol_full": 0.1015,
+  "cagr_is": 0.0417,
+  "sharpe_is": 0.479,
+  "maxdd_is": -0.1132,
+  "vol_is": 0.0988,
+  "cagr_oos": 0.1755,
+  "sharpe_oos": 1.656,
+  "maxdd_oos": -0.1031,
+  "vol_oos": 0.1051,
+  "picks": [
+   "512040",
+   "159209",
+   "510100",
+   "159207",
+   "159758",
+   "562060",
+   "159569",
+   "515300",
+   "561580",
+   "513500",
+   "159697",
+   "510760"
+  ],
+  "decided_bar": "2026-12-09",
+  "is_decision_bar": true
+ },
+ "history": {
+  "decisions": 84,
+  "leg_picks": 0,
+  "series_max_abs_diff": 0.0,
+  "read": "the leg never appears in a historical decision, so the two return paths are the same by construction and the delta prices nothing"
+ },
+ "delta": {
+  "capacity_gain_cny": 4678638.0,
+  "capacity_multiple": 3.610479999464361,
+  "cagr_delta_pp_full": 0.0,
+  "sharpe_delta_full": 0.0,
+  "maxdd_delta_pp_full": 0.0,
+  "cagr_delta_pp_oos": 0.0,
+  "swap_rate_cny_per_pp": null
+ },
+ "verdict": "LEG_NEVER_PRICED_BY_HISTORY",
+ "peer": {
+  "present": true,
+  "ticket_weighted_ceiling_cny": 1793888.0,
+  "ticket_weighted_binding": "159549",
+  "weight_convention": "ticket weight 0.070168/leg (r2699/r2700)",
+  "note": "quoted beside this face's (1/n)*scale weights; the two conventions are never subtracted from each other"
+ },
+ "caveats": [
+  "ETF pool is today's listed set: survivorship is in the equity sleeve on both arms.",
+  "The substitute is the engine's own 12th pick, not a judgement that it is a better leg.",
+  "The excluded arm keeps n_hold=12, so its weights are 1/12 of the same scale -- the comparison isolates the leg, not the book size.",
+  "Ceilings use the book's own weights ((1/n)*scale); the card's 1,793,888 uses the ticket's 0.070168/leg and is quoted, never compared as a ranking."
+ ],
+ "elapsed_sec": 43.5,
+ "sentence": "去掉 159549，这本书的容量从 1,792,252 变成 6,470,890（3.61 倍）——但两条收益路径逐位相同：它在 84 次历史决策里一次都没被选中过，净值最大差 0.0。所以 0.00pp 不是「换掉不要钱」，是「历史从没为这只腿定过价」；容量是真的，收益代价未测。"
+}

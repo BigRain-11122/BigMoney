@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2700,
+  "round_no": 2701,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3901,5 +3901,17 @@
     "s6": "chain driven by the peer host; new leg check rc0 standalone; s6_chain_bmc --selftest 20/20 PASS (524 legs unique)",
     "s7": "state 2699->2700 (line-level patch, CRLF, no BOM); heartbeat via heartbeat_write apply (merge-only)",
     "next": "(a) the same ceiling read on the switch ticket (sells only) so a rebalance is priced, not just a fresh buy; (b) 159549 is the whole story -- ask whether a 12-name book that drops it still carries its excess; (c) wire the ceiling into the CEO page section that prints the sheet"
+  },
+  "r2701": {
+    "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+    "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main d9e3ece844); orphans=0 (py_faces=6, killed=[]); contention rc0 PEER_IDLE_ALIVE (3 hosts, peers 8656/4568 interactive idle, 0 attributable writes; 5 writes inside the 45min overlap predate the round)",
+    "s1_smoke": "SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) reused per r2412, no second smoke started",
+    "s05": "fleet/orders 119 vs ack 380 -> unacked=[] (124 stale notes); group decisions.md 250,706B sha16 c10c245eb1408329 == last_decisions_sha -> zero action; inbox unread 0",
+    "product": "scripts/etf_book_binding_leg_swap.py + results/etf_book_binding_leg_swap.json + research/ETF_BOOK_BINDING_LEG_SWAP.md + qa/binding-leg-swap-r2701.md + new chain leg in Tools/s6_chain_bmc.py",
+    "product_read": "the leg that sets the whole ceiling (159549) can be dropped for 3.61x the capacity -- 1,792,252 -> 6,470,890 CNY -- but the return cost is NOT measured: it was held in 0 of 84 historical decisions, so both equity paths are identical by construction (per-bar max abs diff 0.0). Verdict LEG_NEVER_PRICED_BY_HISTORY; the substitute is the engine's own 12th pick (510760) and 159697 becomes the new binding leg at 6,470,890",
+    "verify": "selftest 19/19 PASS; run rc0 (evidence 2026-12-09, 12/12 legs measurable on both arms, names_unmeasured empty); check rc0 'CHECK OK legs=12/12 ceiling 1,792,252 -> 6,470,890 verdict=LEG_NEVER_PRICED_BY_HISTORY'; s6_chain_bmc --selftest 20/20 PASS with the new leg registered",
+    "self_caught": "(a) first version printed DROP_IS_CHEAP off a 0.00pp delta -- but the leg never appears in a historical decision, so the zero is constructive, not measured; added LEG_NEVER_PRICED_BY_HISTORY + history.leg_picks (counted off the engine's own diag rows) + per-bar NAV diff, pinned by selftest L13/L13b/L13c. (b) publishing weights rounded to 6 dp broke check with a 19-CNY phantom drift -> publish 10 dp",
+    "guard": "pool_dualrun ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19); attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed); compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (gpu_unauthorized names an uv-installed python.exe at 0% GPU util = the session toolchain, not a burn; supply floor is calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, 0 ADMIT); py_watermark py_low_board_clear (board closed, bandit empty -> legitimate idle whitelist)",
+    "next": "(a) the return cost of dropping a leg is still unmeasured -- run the same swap on a leg that WAS held in history (the diag rows name which), where the two paths actually diverge; (b) let the chain leg run once and read its row before claiming it is wired end to end; (c) the 159549 question becomes answerable only after it survives one rebalance -- revisit then instead of re-asking a 0-history leg"
   }
 }
