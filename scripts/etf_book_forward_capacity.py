@@ -280,6 +280,39 @@ def build(capital=None, ticket=None, peer=None, rows=None, bar=None):
     else:
         cap_doc, unmeasured = (t.get("capital_cny"), [])
     cap = float(capital) if capital else (float(cap_doc) if cap_doc else None)
+    # r2735: an empty ticket is a STATE, not a missing measurement. r2734 taught the
+    # ticket writer to publish `NO_PENDING_DECISION` with rows=[]; this face used to
+    # read that as "nothing to measure" and stayed red for ever, which is the r2522
+    # family (the remedy path blocked by the writer's own no-op door). Publish the
+    # empty state instead, carrying the ledger sha16 so a moved ledger is still STALE.
+    if not rows and (str(t.get("verdict") or "").upper() == "NO_PENDING_DECISION"
+                     or not ((t.get("target_ticket") or {}).get("rows"))):
+        payload = dict(base)
+        payload.update({
+            "evidence_cutoff": (str(bar)[:10] if bar else t.get("evidence_cutoff")),
+            "ledger_sha16": (t.get("source") or {}).get("ledger_sha16"),
+            "signed_capital_cny": None,
+            "scale": None,
+            "strict_ceiling_cny": None,
+            "strict_ceiling_binding": None,
+            "strict_ceiling_day": None,
+            "headroom_ratio": None,
+            "k_allow": None,
+            "verdict": "NO_PENDING_DECISION",
+            "summary": {"verdict": "NO_PENDING_DECISION"},
+            "names": [],
+            "names_unmeasured": [],
+            "ladder": [],
+            "peer": peer_quote(peer if peer is not None else _read_json(PEER)),
+            "caveats": [
+                "空单是一种状态，不是一个读数：它不告诉你这本书能装多少钱",
+                "账本自己的战绩在票面上逐字搬运，本页不重算",
+            ],
+        })
+        payload["sentence"] = (
+            "前向整手单今天没有待执行决策（%s）——没有单子就没有可量的规模，"
+            "今天不印上限。" % (payload.get("evidence_cutoff") or "?"))
+        return payload
     scale = ((t.get("decision") or {}).get("scale"))
     ceil = ceiling_rows(rows)
     # the ruler returns ceilings only; the ticket's own amount rides along for the page
@@ -414,6 +447,20 @@ def check_payload(p, t, peer=None, tol=DRIFT_ABS):
         return problems, stale
     if t is None:
         return ["面在盘上，票面却没了（先跑 run）"], stale
+    # r2735: an empty published face is only green while the ticket is still empty and
+    # the ledger it names has not moved. A ticket that grew rows makes the empty face
+    # a stale copy; a moved ledger sha16 is STALE, not a defect (r1934).
+    if str(p.get("verdict") or "").upper() == "NO_PENDING_DECISION":
+        tr = ((t.get("target_ticket") or {}).get("rows") or [])
+        if tr:
+            problems.append("空面夹着票（票面已有 %d 行，重跑 run）" % len(tr))
+        want_sha = (t.get("source") or {}).get("ledger_sha16")
+        have_sha = p.get("ledger_sha16")
+        if have_sha and want_sha and have_sha != want_sha:
+            stale.append("账本 sha16 已从 %s 移到 %s" % (have_sha, want_sha))
+        elif not have_sha:
+            problems.append("空面没有点名账本")
+        return problems, stale
     rows, bar, cap_doc, unmeasured = ticket_rows(t)
     if p.get("evidence_cutoff") and bar and p["evidence_cutoff"] != bar:
         stale.append("票面 bar 已从 %s 移到 %s" % (p["evidence_cutoff"], bar))
@@ -475,6 +522,10 @@ def check():
         return 1
     if stale:
         return 1
+    if str(p.get("verdict") or "").upper() == "NO_PENDING_DECISION":
+        print("CHECK OK verdict=NO_PENDING_DECISION ledger_sha16=%s"
+              % (p.get("ledger_sha16") or "-"))
+        return 0
     print("CHECK OK ceiling=%s binding=%s verdict=%s"
           % (f"{p['strict_ceiling_cny']:,.0f}", p.get("strict_ceiling_binding"),
              p.get("verdict")))
@@ -599,7 +650,24 @@ def selftest():
     ck("real ticket yields a named verdict",
        real["verdict"] in {"ORDER_FITS_INSIDE_CEILING", "ORDER_AT_CEILING",
                            "ORDER_BREACHES_CEILING", "UNMEASURABLE_AT_THIS_SIZE",
-                           "NO_TICKET", "NO_HELD_NAME"})
+                           "NO_TICKET", "NO_HELD_NAME", "NO_PENDING_DECISION"})
+
+    # --- r2735: an empty ticket publishes a state, and that state is checkable
+    empty_t = {"verdict": "NO_PENDING_DECISION", "evidence_cutoff": "2026-12-10",
+               "capital_cny": None, "source": {"ledger_sha16": "deadbeefdeadbeef"},
+               "target_ticket": {"rows": []}}
+    e = build(ticket=empty_t, peer={})
+    ck("empty ticket -> NO_PENDING_DECISION, no number",
+       e["verdict"] == "NO_PENDING_DECISION" and e["strict_ceiling_cny"] is None
+       and e["names"] == [] and e["ledger_sha16"] == "deadbeefdeadbeef")
+    prob, st = check_payload(e, empty_t, {})
+    ck("empty face checks clean against its own empty ticket", not prob and not st)
+    grew = dict(empty_t, target_ticket={"rows": [{"symbol": "AAA", "actual_cny": 1.0}]})
+    prob2, _ = check_payload(e, grew, {})
+    ck("empty face夹着票 -> red, not a silent pass", bool(prob2))
+    moved = dict(empty_t, source={"ledger_sha16": "cafebabecafebabe"})
+    prob3, st3 = check_payload(e, moved, {})
+    ck("moved ledger sha16 -> STALE, not a defect", bool(st3) and not prob3)
 
     print("selftest: %s" % ("ALL PASS" if not fails else "FAIL %s" % fails))
     return 0 if not fails else 1

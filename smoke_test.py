@@ -18425,6 +18425,13 @@ def _finish() -> int:
             # verdict that stops following the numbers goes red here.
             ("the tracked book's capacity ceiling is on the page",
              [sys.executable, "scripts/etf_book_forward_capacity.py", "check"]),
+            # r2735: r2726 wrote a preregistration card (rebal10_capacity_at_capital) and
+            # nothing consumed it. This leg buys the arm on the same bond-free book: two
+            # rebalance schedules, two capitals, 5% of each name's 20-day median traded
+            # value. It re-derives every rung from the tape, so a moved panel or an arm
+            # whose retention no longer recomputes goes red here.
+            ("the rebal=10 arm is bought or refused at both capitals",
+             [sys.executable, "scripts/etf_book_rebal10_capacity.py", "--check"]),
             # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
             # rate whose standard error is about its own size. This leg asks whether the
             # forward ledger keeps holding the dropped legs -- reading the held book

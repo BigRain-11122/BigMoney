@@ -259,6 +259,15 @@ LEGS = [
     ("etf_book_held_leg_forward_watch",
      ["python", "scripts/etf_book_held_leg_forward_watch.py", "check"],
      ["python", "scripts/etf_book_held_leg_forward_watch.py", "run"]),
+    # r2735: r2726 wrote a preregistration card (rebal10_capacity_at_capital) and nothing
+    # consumed it -- WORK-BANK stayed at 28 while the supply face kept printing W1 RED.
+    # This leg buys the arm: rebal=10 vs rebal=20 on the same bond-free book at 20M/50M,
+    # 5% of each name's 20-day median traded value, each arm paying its own measured tape
+    # cost. Today: +2.85pp/yr at 20M but the paired 1,680-day difference is t=1.58 (p=0.115),
+    # so ARM_UNDECIDABLE_AT_20M; at 50M the median fill needs 6.47 days and the lever brakes.
+    ("etf_book_rebal10_capacity",
+     ["python", "scripts/etf_book_rebal10_capacity.py", "--check"],
+     ["python", "scripts/etf_book_rebal10_capacity.py"]),
     # r2704: two instruments point at the same 20M floor and were being quoted side by side.
     # The width path (r2686) reaches it only at N35/N40 and those cells REFUSE on Y4_top2_share,
     # deepening the only loss year as width grows. The leg-swap ladder (r2702) reaches it at

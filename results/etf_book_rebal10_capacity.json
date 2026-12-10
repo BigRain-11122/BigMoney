@@ -1,0 +1,189 @@
+{
+ "schema": "etf_book_rebal10_capacity/v1",
+ "script": "scripts/etf_book_rebal10_capacity.py",
+ "generated": "2026-12-11T04:31:41",
+ "evidence_cutoff": "2026-12-10",
+ "machine": "bm-c",
+ "criteria": {
+  "card": "research/WORK-BANK-PROPOSAL-bm-c-r2726.json::rebal10_capacity_at_capital",
+  "book": "bond-free (equity + commodity + convertible), n_hold=5, vol_target=0.08",
+  "engine": "etf_walkforward_capacity.run_book (control) + etf_book_capacity_partial_fill.run_book_partial (gated), no re-implementation",
+  "ruler": "P.rebalance_capacity on amt = 20-day median traded value; pct = 0.05",
+  "capitals_cny": [
+   20000000.0,
+   50000000.0
+  ],
+  "cost_bp_side": {
+   "rebal20": 4.59,
+   "rebal10": 5.29
+  },
+  "H1_cagr_vs_control_pp": 0.0,
+  "H2_min_cagr_pct": 5.0,
+  "H3_share_of_adv_max": 0.05,
+  "H4_fill_days_max": 3.0,
+  "H5_p": 0.05,
+  "H5_test": "paired daily return difference, Newey-West (lags=20), two-sided",
+  "frozen": "written before the first run; the tape, the capital ladder and the charge are not tuned here"
+ },
+ "panel": {
+  "symbols": 1549,
+  "bars": 5299,
+  "flip_prints_repaired": 169,
+  "last_bar": "2026-12-10"
+ },
+ "plain": {
+  "rebal20": {
+   "cagr_pct": 16.91
+  },
+  "rebal10": {
+   "cagr_pct": 22.03
+  }
+ },
+ "gated": {
+  "rebal20": [
+   {
+    "capital_cny": 20000000.0,
+    "cagr_pct": 13.23,
+    "sharpe": 1.058,
+    "maxdd_pct": -13.96,
+    "retention_vs_plain": 0.7823772915434655,
+    "n_partial_rebalances": 83,
+    "avg_cash_w": 0.02148058245928559,
+    "max_cash_w": 0.6943249131249999,
+    "fill_days": {
+     "n": 83,
+     "median": 2.5893466775055427,
+     "p90": 3.680705558364233,
+     "max": 4.048599196177278
+    }
+   },
+   {
+    "capital_cny": 50000000.0,
+    "cagr_pct": 10.31,
+    "sharpe": 0.955,
+    "maxdd_pct": -14.19,
+    "retention_vs_plain": 0.6096984033116499,
+    "n_partial_rebalances": 85,
+    "avg_cash_w": 0.07008903726529445,
+    "max_cash_w": 0.8777299652499999,
+    "fill_days": {
+     "n": 85,
+     "median": 6.33439267816165,
+     "p90": 9.135071358362513,
+     "max": 9.859372175983108
+    }
+   }
+  ],
+  "rebal10": [
+   {
+    "capital_cny": 20000000.0,
+    "cagr_pct": 16.08,
+    "sharpe": 1.177,
+    "maxdd_pct": -13.29,
+    "retention_vs_plain": 0.7299137539718564,
+    "n_partial_rebalances": 162,
+    "avg_cash_w": 0.007571885804421965,
+    "max_cash_w": 0.6943249131249999,
+    "fill_days": {
+     "n": 162,
+     "median": 2.6218893509677614,
+     "p90": 3.7916351308988117,
+     "max": 5.517700860981366
+    }
+   },
+   {
+    "capital_cny": 50000000.0,
+    "cagr_pct": 12.06,
+    "sharpe": 1.021,
+    "maxdd_pct": -14.17,
+    "retention_vs_plain": 0.5474353154788925,
+    "n_partial_rebalances": 169,
+    "avg_cash_w": 0.029098745443173726,
+    "max_cash_w": 0.8777299652499999,
+    "fill_days": {
+     "n": 169,
+     "median": 6.4733666937638565,
+     "p90": 9.243859952549272,
+     "max": 9.863022248384215
+    }
+   }
+  ]
+ },
+ "H3_assertion": {
+  "2e+07": {
+   "max_share": 0.05000000000000002,
+   "name": "510150",
+   "day": "2020-11-17",
+   "binding_bars": 162
+  },
+  "5e+07": {
+   "max_share": 0.05000000000000002,
+   "name": "159941",
+   "day": "2021-06-01",
+   "binding_bars": 169
+  }
+ },
+ "judgement": [
+  {
+   "capital_cny": 20000000.0,
+   "cagr_treated_pct": 16.08,
+   "cagr_control_pct": 13.23,
+   "H1_gap_pp": 2.849999999999998,
+   "H1_pass": true,
+   "H2_pass": true,
+   "H3_max_share": 0.05000000000000002,
+   "H3_pass": true,
+   "H4_median_fill_days": 2.6218893509677614,
+   "H4_pass": true,
+   "H5": {
+    "n": 1680,
+    "mean": 0.00010784850935940282,
+    "t": 1.576996676981034,
+    "p": 0.11479628969433753
+   },
+   "H5_pass": false,
+   "retention_treated": 0.7299137539718564,
+   "retention_control": 0.7823772915434655,
+   "avg_cash_treated": 0.007571885804421965,
+   "avg_cash_control": 0.02148058245928559,
+   "pass": false,
+   "point_estimate_ok": true,
+   "capital_verdict": "UNDECIDABLE"
+  },
+  {
+   "capital_cny": 50000000.0,
+   "cagr_treated_pct": 12.06,
+   "cagr_control_pct": 10.31,
+   "H1_gap_pp": 1.75,
+   "H1_pass": true,
+   "H2_pass": true,
+   "H3_max_share": 0.05000000000000002,
+   "H3_pass": true,
+   "H4_median_fill_days": 6.4733666937638565,
+   "H4_pass": false,
+   "H5": {
+    "n": 1680,
+    "mean": 6.967061963859631e-05,
+    "t": 1.5256669722746914,
+    "p": 0.12709282382469966
+   },
+   "H5_pass": false,
+   "retention_treated": 0.5474353154788925,
+   "retention_control": 0.6096984033116499,
+   "avg_cash_treated": 0.029098745443173726,
+   "avg_cash_control": 0.07008903726529445,
+   "pass": false,
+   "point_estimate_ok": false,
+   "capital_verdict": "FAILS"
+  }
+ ],
+ "verdict": "ARM_UNDECIDABLE_AT_20M",
+ "honest": [
+  "one panel, one cutoff, N5 on R20 -- not a family sweep",
+  "the gate is modeled as a proportional partial fill (r2572); a real desk may cross, work the order, or pay impact instead",
+  "cost is each arm's own measured tape cost, not a stress multiple",
+  "H5 tests whether the two arms differ at all; a significant gap does not say which one is right for the desk",
+  "no ticket, no adoption, not investment advice"
+ ],
+ "elapsed_sec": 59.0
+}

@@ -2,7 +2,7 @@
  "schema": "etf-book-forward-capacity/v1",
  "source": {
   "ticket": "results/etf_book_forward_ticket.json",
-  "ticket_sha16": "1e81a6ecac10b71a"
+  "ticket_sha16": "181549c56c957a7f"
  },
  "criteria": {
   "pct": 0.05,
@@ -11,165 +11,22 @@
   "numerator": "the r2699 ticket's own whole-lot amount over its own capital -- not 1/n",
   "verdict_rule": "binding ceiling >= capital FITS / within 1.05x AT_CEILING / beyond BREACHES"
  },
- "evidence_cutoff": "2026-12-09",
- "signed_capital_cny": 1000000.0,
- "scale": 0.842784,
- "strict_ceiling_cny": 1793888.0,
- "strict_ceiling_binding": "159549",
- "strict_ceiling_day": "2026-08-13",
- "headroom_ratio": 1.793888,
- "k_allow": 1.511860104192,
- "verdict": "ORDER_FITS_INSIDE_CEILING",
+ "evidence_cutoff": "2026-12-10",
+ "ledger_sha16": "86be69c20fb0a921",
+ "signed_capital_cny": null,
+ "scale": null,
+ "strict_ceiling_cny": null,
+ "strict_ceiling_binding": null,
+ "strict_ceiling_day": null,
+ "headroom_ratio": null,
+ "k_allow": null,
+ "verdict": "NO_PENDING_DECISION",
  "summary": {
-  "strict_ceiling_cny": 1793888.0,
-  "strict_ceiling_binding": "159549",
-  "strict_ceiling_day": "2026-08-13",
-  "headroom_ratio": 1.793888,
-  "signed_capital_cny": 1000000.0,
-  "scale": 0.842784,
-  "k_allow": 1.511860104192,
-  "k_allow_unbounded": true,
-  "verdict": "ORDER_FITS_INSIDE_CEILING",
-  "names_unmeasured": [],
-  "binding_min_amount_cny": 2517470.0
+  "verdict": "NO_PENDING_DECISION"
  },
- "names": [
-  {
-   "symbol": "159549",
-   "weight": 0.070168,
-   "min_amount_cny": 2517470.0,
-   "min_amount_date": "2026-08-13",
-   "strict_ceiling_cny": 1793888.0,
-   "amount_cny": 70168.0
-  },
-  {
-   "symbol": "159697",
-   "weight": 0.070167,
-   "min_amount_cny": 8855516.0,
-   "min_amount_date": "2026-12-03",
-   "strict_ceiling_cny": 6310314.0,
-   "amount_cny": 70167.0
-  },
-  {
-   "symbol": "159569",
-   "weight": 0.070209,
-   "min_amount_cny": 12329961.0,
-   "min_amount_date": "2026-10-19",
-   "strict_ceiling_cny": 8780898.0,
-   "amount_cny": 70209.0
-  },
-  {
-   "symbol": "562060",
-   "weight": 0.070173,
-   "min_amount_cny": 13093540.0,
-   "min_amount_date": "2026-07-27",
-   "strict_ceiling_cny": 9329471.0,
-   "amount_cny": 70173.0
-  },
-  {
-   "symbol": "159758",
-   "weight": 0.0702114,
-   "min_amount_cny": 22329189.0,
-   "min_amount_date": "2026-08-17",
-   "strict_ceiling_cny": 15901398.0,
-   "amount_cny": 70211.4
-  },
-  {
-   "symbol": "159207",
-   "weight": 0.0701568,
-   "min_amount_cny": 43374243.0,
-   "min_amount_date": "2026-09-17",
-   "strict_ceiling_cny": 30912358.0,
-   "amount_cny": 70156.8
-  },
-  {
-   "symbol": "561580",
-   "weight": 0.0701778,
-   "min_amount_cny": 47757444.0,
-   "min_amount_date": "2026-06-24",
-   "strict_ceiling_cny": 34026034.0,
-   "amount_cny": 70177.8
-  },
-  {
-   "symbol": "159209",
-   "weight": 0.07017839999999999,
-   "min_amount_cny": 53228537.0,
-   "min_amount_date": "2026-12-03",
-   "strict_ceiling_cny": 37923732.0,
-   "amount_cny": 70178.4
-  },
-  {
-   "symbol": "513500",
-   "weight": 0.070015,
-   "min_amount_cny": 68621782.0,
-   "min_amount_date": "2026-12-09",
-   "strict_ceiling_cny": 49005057.0,
-   "amount_cny": 70015.0
-  },
-  {
-   "symbol": "515300",
-   "weight": 0.0701764,
-   "min_amount_cny": 71177309.0,
-   "min_amount_date": "2026-09-15",
-   "strict_ceiling_cny": 50713138.0,
-   "amount_cny": 70176.4
-  },
-  {
-   "symbol": "510100",
-   "weight": 0.0702042,
-   "min_amount_cny": 103683164.0,
-   "min_amount_date": "2026-12-09",
-   "strict_ceiling_cny": 73843989.0,
-   "amount_cny": 70204.2
-  },
-  {
-   "symbol": "512040",
-   "weight": 0.0701632,
-   "min_amount_cny": 105477985.0,
-   "min_amount_date": "2026-12-02",
-   "strict_ceiling_cny": 75166173.0,
-   "amount_cny": 70163.2
-  }
- ],
+ "names": [],
  "names_unmeasured": [],
- "ladder": [
-  {
-   "capital_cny": 1000000.0,
-   "util_pct": 55.7448,
-   "verdict": "ORDER_FITS_INSIDE_CEILING",
-   "binding": "159549"
-  },
-  {
-   "capital_cny": 3000000.0,
-   "util_pct": 167.2345,
-   "verdict": "ORDER_BREACHES_CEILING",
-   "binding": "159549"
-  },
-  {
-   "capital_cny": 5000000.0,
-   "util_pct": 278.7242,
-   "verdict": "ORDER_BREACHES_CEILING",
-   "binding": "159549"
-  },
-  {
-   "capital_cny": 10000000.0,
-   "util_pct": 557.4484,
-   "verdict": "ORDER_BREACHES_CEILING",
-   "binding": "159549"
-  },
-  {
-   "capital_cny": 20000000.0,
-   "util_pct": 1114.8968,
-   "verdict": "ORDER_BREACHES_CEILING",
-   "binding": "159549"
-  },
-  {
-   "capital_cny": 50000000.0,
-   "util_pct": 2787.242,
-   "verdict": "ORDER_BREACHES_CEILING",
-   "binding": "159549"
-  }
- ],
+ "ladder": [],
  "peer": {
   "present": true,
   "book": "执行单（5 名 · beta 0.2）——另一本书",
@@ -193,13 +50,9 @@
   "note": "两本不是同一本书：本页只把各自的上限并排印出来，谁的数大不代表谁更好——上限只说明「这条街能吃多少钱」"
  },
  "caveats": [
-  "上限用的是「最薄一天」的口径：它假设你在那一天也要把这一席全部买进，不是日均口径",
-  "成交额是收盘价×成交量的估计，且按 120 日窗口取，窗口换一天数字会动",
-  "5% 是闸选的线，不是量出来的线；换线每个上限按同一比例移动",
-  "上限量的是「能不能过这条街」，不是「过街要付多少」：冲击成本另一条腿",
-  "「今天装得下」不等于「这笔钱明天也装得下」——最薄的一天换掉，上限就换",
-  "k_allow 是「本金不变、把书缩到多大」的比例，不是建议仓位"
+  "空单是一种状态，不是一个读数：它不告诉你这本书能装多少钱",
+  "账本自己的战绩在票面上逐字搬运，本页不重算"
  ],
- "sentence": "有战绩的那本书（12 名）在 1,000,000 元本金下：最紧的一席是 **159549**，它最薄的一天（2026-08-13）只成交 2,517,470 元，按 5% 线这本书最多只能装 **1,793,888 元** → **今天装得下**。余量 1.79 倍。同一把尺子量**另一本**（执行单那本 5 名）的上限是 13,881,650 元——两本不是同一本书，本页并排给数，不比高下。",
- "generated": "2026-12-10T12:10:10+08:00"
+ "sentence": "前向整手单今天没有待执行决策（2026-12-10）——没有单子就没有可量的规模，今天不印上限。",
+ "generated": "2026-12-11T04:35:14+08:00"
 }

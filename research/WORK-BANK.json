@@ -1224,7 +1224,52 @@
    },
    "answered_at": "2026-12-09T04:52:00+08:00",
    "source": "r2637 bm-c"
+  },
+  {
+   "id": "rebal10_capacity_at_capital",
+   "type": "capacity",
+   "question": "rebal=10（bond-free、n_hold=5、vol_target=0.08、成本=实测 5.29bp/边）这条臂，在 2,000 万与 5,000 万本金下按各名 20 日均额 ADV 口径，单名单次下单 <= 该名当日成交额 5% 时，净年化是否仍 >= 控制臂（rebal=20）且不低于 5%？",
+   "rule": "adv_share_ceiling",
+   "products": [
+    "bond-free ETF universe (equity + commodity + convertible)"
+   ],
+   "params": {
+    "n_hold": 5,
+    "rebal": 10,
+    "vol_target": 0.08,
+    "cost_bp_side": 5.29,
+    "capital_cny": [
+     20000000,
+     50000000
+    ],
+    "adv_window": 20,
+    "max_share_of_adv": 0.05
+   },
+   "cost_bp_side": 5.29,
+   "target_vol": 0.08,
+   "crit": {
+    "H1_cagr_vs_control_pp": 0.0,
+    "H2_min_cagr_pct": 5.0,
+    "H3_share_of_adv_max": 0.05,
+    "H4_fill_days_max": 3,
+    "H5_p": 0.05
+   },
+   "target_edge_pp": 1.0,
+   "exit_axis": "rebalance schedule (rebal=10 vs rebal=20); no stop, the arm is bought and held on its own calendar",
+   "decides": "(a) rebal=10 这条杠杆能不能进生产配置，还是只在低本金下成立；(b) 若只在 2,000 万成立，容量上限写进 LIVE 页的仓位阶梯",
+   "raised_by": "W1_supply 红块（no open question left）·r2726 bm-c",
+   "status": "answered",
+   "queued_at": "2026-12-10T23:5x+08:00",
+   "answer": {
+    "result": "results/etf_book_rebal10_capacity.json",
+    "page": "research/ETF_BOOK_REBAL10_CAPACITY.md",
+    "verdict": "ARM_UNDECIDABLE_AT_20M",
+    "reading": "20M 档 rebal=10 16.08% vs 控制臂 13.23%（+2.85pp/年 = 57 万元）、5% ADV 单名 5.00%、中位成交 2.62 天全过，但 1,680 日配对差 t=1.58（p=0.115）分不出是优势还是噪声；50M 档中位成交 6.47 天，杠杆变刹车",
+    "decides_answered": "(a) 2,000 万档点估计全面优于控制臂但统计上分不出——不写进生产配置，留作「低本金下可以更大」的观察；(b) 5,000 万档不做"
+   },
+   "answered_at": "2026-12-11T04:5x+08:00",
+   "source": "r2735 bm-c (consumed r2726 card)"
   }
  ],
- "updated": "2026-12-09T04:52:00+08:00"
+ "updated": "2026-12-11T04:5x+08:00"
 }
