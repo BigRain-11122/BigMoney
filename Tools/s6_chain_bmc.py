@@ -160,6 +160,21 @@ LEGS = [
     ("etf_book_cell_overlap_witness",
      ["python", "scripts/etf_book_cell_overlap_witness.py", "check"],
      ["python", "scripts/etf_book_cell_overlap_witness.py", "run"]),
+    # r2694: every capacity face before this one measured the *history* (p90 rebalance);
+    # this one measures today's five names at today's 40.2% risk weight, with the thin-day
+    # (120d p10) ladder reading the verdict. Its check goes red if the live book's priced
+    # bar moves without the face being re-derived.
+    ("etf_book_today_capacity",
+     ["python", "scripts/etf_book_today_capacity.py", "check"],
+     ["python", "scripts/etf_book_today_capacity.py", "run"]),
+    # r2695: r2694 quoted one quantile (p10) and left the other ten percent unsaid. This leg
+    # recomputes the same question on all 120 sessions, counts the sessions the ticket would
+    # breach 5% on, and prints the every-session ceiling. Its check requires the recomputed
+    # p10 to still repeat the upstream face (drift = red) and the bar to be current (stale
+    # = self-heal).
+    ("etf_book_thin_day_census",
+     ["python", "scripts/etf_book_thin_day_census.py", "check"],
+     ["python", "scripts/etf_book_thin_day_census.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

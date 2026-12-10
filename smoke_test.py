@@ -18321,7 +18321,19 @@ def _finish() -> int:
             # engine's books stop being list-identical across vol targets, if the nesting
             # breaks, or if any cell stops reproducing the published frontier.
             ("the cell-overlap witness proves the 16 cells hold 4 nested name lists",
-             [sys.executable, "scripts/etf_book_cell_overlap_witness.py", "check"])):
+             [sys.executable, "scripts/etf_book_cell_overlap_witness.py", "check"]),
+            # r2694: the build-capacity face prices today's five names at their own risk
+            # weight. Its check goes red if the live book's priced bar moves without the
+            # face being re-derived (stale self-heals, drift does not).
+            ("the build-capacity face prices today's five names off the live ticket",
+             [sys.executable, "scripts/etf_book_today_capacity.py", "check"]),
+            # r2695: one quantile is not a promise. The census counts the sessions of the
+            # 120-day window on which the ticket would breach 5% and prints the
+            # every-session ceiling; its check requires the recomputed p10 to repeat the
+            # upstream face, so a drifted volume panel goes red here instead of silently
+            # moving the ceiling.
+            ("the thin-day census counts the sessions the ticket does not fit",
+             [sys.executable, "scripts/etf_book_thin_day_census.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

@@ -1,0 +1,194 @@
+{
+ "schema": "etf-book-thin-day-census/v1",
+ "evidence_cutoff": "2026-12-09",
+ "source_face": {
+  "path": "docs/live_book/LIVE-BOOK-20261209.json",
+  "priced_bar": "2026-12-09"
+ },
+ "caliber": {
+  "tail_sessions": 120,
+  "pct": 0.05,
+  "rules": [
+   "one-shot build, not a rebalance",
+   "breach is strictly over pct; util == pct is a fit",
+   "sessions are the union of names' sessions (suspensions do not constrain)",
+   "no future bars: amounts after priced_bar are dropped",
+   "cash leg excluded by construction (weight > 0 only)"
+  ]
+ },
+ "book": {
+  "capital_cny": 1000000.0,
+  "n_hold": 5
+ },
+ "strict_ceiling_cny": 13881650.0,
+ "strict_ceiling_binding": "159758",
+ "strict_ceiling_day": "2026-08-17",
+ "p10_ceiling_cny": 18653536.0,
+ "p10_ceiling_binding": "159758",
+ "signed_capital": {
+  "capital_cny": 1000000.0,
+  "breach_sessions": 0,
+  "worst_session": {
+   "date": "2026-08-17",
+   "util_pct": 0.3602,
+   "amount_over_capital": null,
+   "binding": "159758"
+  }
+ },
+ "ladder": {
+  "1000000": {
+   "capital_cny": 1000000.0,
+   "breach_sessions": 0,
+   "breach_dates": [],
+   "worst_session": {
+    "date": "2026-08-17",
+    "util_pct": 0.3602,
+    "amount_over_capital": null,
+    "binding": "159758"
+   }
+  },
+  "3000000": {
+   "capital_cny": 3000000.0,
+   "breach_sessions": 0,
+   "breach_dates": [],
+   "worst_session": {
+    "date": "2026-08-17",
+    "util_pct": 1.0806,
+    "amount_over_capital": null,
+    "binding": "159758"
+   }
+  },
+  "5000000": {
+   "capital_cny": 5000000.0,
+   "breach_sessions": 0,
+   "breach_dates": [],
+   "worst_session": {
+    "date": "2026-08-17",
+    "util_pct": 1.8009,
+    "amount_over_capital": null,
+    "binding": "159758"
+   }
+  },
+  "10000000": {
+   "capital_cny": 10000000.0,
+   "breach_sessions": 0,
+   "breach_dates": [],
+   "worst_session": {
+    "date": "2026-08-17",
+    "util_pct": 3.6019,
+    "amount_over_capital": null,
+    "binding": "159758"
+   }
+  },
+  "20000000": {
+   "capital_cny": 20000000.0,
+   "breach_sessions": 18,
+   "breach_dates": [
+    "2026-08-04",
+    "2026-08-07",
+    "2026-08-12",
+    "2026-08-14",
+    "2026-08-17"
+   ],
+   "worst_session": {
+    "date": "2026-08-17",
+    "util_pct": 7.2038,
+    "amount_over_capital": null,
+    "binding": "159758"
+   }
+  },
+  "50000000": {
+   "capital_cny": 50000000.0,
+   "breach_sessions": 102,
+   "breach_dates": [
+    "2026-06-16",
+    "2026-06-17",
+    "2026-06-18",
+    "2026-06-22",
+    "2026-06-24"
+   ],
+   "worst_session": {
+    "date": "2026-08-17",
+    "util_pct": 18.0094,
+    "amount_over_capital": null,
+    "binding": "159758"
+   }
+  }
+ },
+ "names": [
+  {
+   "symbol": "512040",
+   "weight": 0.080427,
+   "price": 1.216,
+   "sessions": 120,
+   "min_amount_cny": 105477985.0,
+   "min_amount_date": "2026-12-02",
+   "p10_amount_cny": 162007583.3,
+   "strict_ceiling_cny": 65573741.0,
+   "p10_ceiling_cny": 100717162.0,
+   "breach_sessions_at_signed": 0
+  },
+  {
+   "symbol": "159209",
+   "weight": 0.080427,
+   "price": 1.083,
+   "sessions": 120,
+   "min_amount_cny": 53228537.0,
+   "min_amount_date": "2026-12-03",
+   "p10_amount_cny": 70390599.6,
+   "strict_ceiling_cny": 33091211.0,
+   "p10_ceiling_cny": 43760553.0,
+   "breach_sessions_at_signed": 0
+  },
+  {
+   "symbol": "510100",
+   "weight": 0.080427,
+   "price": 2.901,
+   "sessions": 120,
+   "min_amount_cny": 103683164.0,
+   "min_amount_date": "2026-12-09",
+   "p10_amount_cny": 151232214.1,
+   "strict_ceiling_cny": 64457933.0,
+   "p10_ceiling_cny": 94018311.0,
+   "breach_sessions_at_signed": 0
+  },
+  {
+   "symbol": "159207",
+   "weight": 0.080427,
+   "price": 1.218,
+   "sessions": 120,
+   "min_amount_cny": 43374243.0,
+   "min_amount_date": "2026-09-17",
+   "p10_amount_cny": 68986283.5,
+   "strict_ceiling_cny": 26964976.0,
+   "p10_ceiling_cny": 42887515.0,
+   "breach_sessions_at_signed": 0
+  },
+  {
+   "symbol": "159758",
+   "weight": 0.080427,
+   "price": 1.022,
+   "sessions": 120,
+   "min_amount_cny": 22329189.0,
+   "min_amount_date": "2026-08-17",
+   "p10_amount_cny": 30004958.0,
+   "strict_ceiling_cny": 13881650.0,
+   "p10_ceiling_cny": 18653536.0,
+   "breach_sessions_at_signed": 0
+  }
+ ],
+ "missing": [],
+ "verdict": "TICKET_FITS_EVERY_SESSION",
+ "verdict_basis": "signed capital, 5% participation, trailing 120 sessions",
+ "unverified": [
+  "sessions are the union of names' sessions -- a name that did not trade does not constrain that day, so a suspension makes this census optimistic",
+  "ADV is daily traded value, not an intraday depth model; the opening auction is not modelled",
+  "one-shot build only; a rebalance carries a sell leg this face does not price"
+ ],
+ "cross_check": {
+  "status": "MATCH",
+  "published": 18653536.0,
+  "recomputed": 18653536.0
+ },
+ "generated": "2026-12-10T10:17:01+08:00"
+}
