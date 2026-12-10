@@ -2231,7 +2231,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2718,
+  "round_no": 2719,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -4063,5 +4063,18 @@
     "s6": "chain NOT re-run: the peer's 538-leg slice had already consumed the 12-10 bar at 20:20:36 (all rc0, remaining=0); this round only paid the four writers on the ticket chain",
     "s7": "state round_no 2716->2718 (byte-level value patch + single-record insert, file newline preserved, json.loads self-proof); heartbeat via fleet/machines/bm-c.json rewrite; scheduled tasks parked per CEO 2026-10-17 cleanup order",
     "next": "(a) re-issue the 12-10 permission on TICKET-2026-12-10 (floor_ledger says REISSUE_REQUIRED) -> then decision_line / CEO one-pager / capital_yield / premium_* re-derive down the same chain; (b) take the r2718 smoke verdict at face value once it finishes and only then re-derive the remaining 12-09 faces; (c) the 5-name width escape at 2.47M CNY is the number the desk should read next to the 12-name card"
+  },
+  "r2719": {
+    "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+    "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main 97cbc1a8c6); orphans=0 (py_faces=10, killed=[]); contention rc0 PEER_IDLE_ALIVE (3 hosts, 2 interactive idle, 0 attributable writes in the 45min window; evidence results/_repo_write_contention.bm-c.json)",
+    "s1_smoke": "inherited run pid 14852 from r2718 died at 856/912 legs (SMOKE_STALE_STAMP, 21:01:02, interrupted legs not evidence) -> restarted detached as results/_smoke_r2719.out.txt at 21:03 (pid 38456, 132 legs at 63s); still RUNNING at close -- NOT claimed green",
+    "s05": "orders_ack_scan: 119 orders vs 380 acks -> unacked=[]; decisions.md sha16 unchanged -> zero action; inbox unread 0",
+    "product": "the 12-10 permission was RE-ISSUED onto TICKET-2026-12-10: results/etf_book_rebalance_permission.json (decision_date 2026-12-09 = the ticket's own book_decided_at, evidence_cutoff 2026-12-10; KEEP_SUPPORTED_BY_INDEPENDENT_PATH, k_now=permitted_k=0.402137, permitted_book 401,694) -> results/etf_book_floor_ledger.json appended row #13 (TICKET-2026-12-10, 0.402137, issued 20:55:18; verdict REISSUE_REQUIRED -> REAPPLY_REQUIRED, ticket_superseded=false, floor_kind=CURRENT_TICKET) -> results/etf_book_decision_line.json NO_CUT_OWED -> docs/live_book/LIVE-BOOK-20261210.md/.json (5 names, 401,694 book / 598,306 cash, next rebalance 2027-01-06; re-price drift page: today is a no-touch day) -> results/etf_book_capital_yield.json (10 rungs, 5.8545% at k_now, 100M -> 2.0399%)",
+    "product_read": "the permit now answers the current ticket instead of yesterday's: the same floor 0.402137 is in force under a ticket whose base_bar/as_of is 2026-12-10 (book_decided_at 2026-12-09), so the desk-sized book is 401,694 CNY = 40.2% and the floor ledger reads REAPPLY_REQUIRED (a live, inherited cap) rather than REISSUE_REQUIRED (a stale permit). The CEO page's own bar audit is honest about the mix: 13/74 dated sections sit on the headline bar 2026-12-10, 61 on older bars (worst live_quote 2026-11-18, behind 16td) and 7 carry no date -- PAGE_MIXES_BARS, disclosed not hidden",
+    "verify": "permit check 6/6 OK; floor ledger check CHECK_OK floor=0.402137 verdict=REAPPLY_REQUIRED rows=13; decision_line run rc0; ceo_page run rc0 (wrote LIVE-BOOK-20261210 + live_book_section_bars); capital_yield run rc0; pool_dualrun ZERO-DRIFT (750, streak 51); attrition CLEAN (4 ledgers, 3 historical shrinks healed); py_watermark py_low_with_work_cands (local_batch=1 smoke, legal)",
+    "guard": "compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, 0 ADMIT; priced ceiling 13,794,151 = 69.0% of floor; width N35_R20 104.0%)",
+    "s6": "full chain NOT re-run this round: the peer slice finished the 12-10 bar at 20:20:36 (r2718 note) and this round only paid the permit/floor/decision/CEO-page/yield writers plus the probes; smoke restart carries the suite forward",
+    "s7": "state round_no 2718->2719 (single-record insert, 2-space indent, LF preserved, json.loads self-proof); heartbeat 1-space preserved",
+    "next": "(a) take the r2719 smoke verdict at face value when it closes (pid 38456) and repair only the reds it names; (b) the 5-name width escape at 2.47M CNY still stands next to the 12-name card; (c) live_quote is bm-a's silent lane (heartbeat 529h) -- the page already discloses it, do not re-derive it as if it were ours"
   }
 }
