@@ -2210,7 +2210,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-"round_no": 2709,
+"round_no": 2710,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3955,5 +3955,18 @@
       "s6": "detached slice charged against round 2676 at 14:17 (pythonw Tools/run_chain_detached.py results/_s6chain_r2705.out.txt 2676 60 600, wrapper pid 23896 / child 32580); journal at leg 349/529 when the round closed",
       "s7": "state round_no 2704->2705 (value-matched line patch, CRLF, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); hooks match Tools/git-hooks; scheduled tasks parked per CEO 2026-10-17 cleanup order",
       "next": "(a) put the same ticket-impact ruler on the other two roads to 20M (width N35_R20 @20.8M and ladder rung 6 @22.9M) and ask which is cheaper per yuan under impact; (b) find local evidence to calibrate k (realised paper fills vs the 10bp assumption)"
+  },
+  "r2710": {
+      "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+      "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main c604873fd8); orphans=0 (py_faces=10, killed=[]); contention rc=3 CONTENTION (4 hosts alive, 32 shared faces written before the round by another host, 10 unattributable inside the overlap) -> r1907 multi-host rule: new-file faces only, no shared-face edits, no S6 chain rerun",
+      "s1_smoke": "SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) reused per r2412, no second suite",
+      "s05": "fleet/orders 119 vs ack 380 -> unacked=[] (124 stale notes); group decisions.md (subsidiaries/cph4) origin blob 256,527B sha16 1915b1bb5e78460c == watermark -> zero action; group orders tail 2026-12-03, none for this desk; inbox empty",
+      "product": "scripts/etf_book_class_cap_year_axis.py + results/etf_book_class_cap_year_axis.json + research/ETF_BOOK_CLASS_CAP_YEAR_AXIS.md + qa/class-cap-year-axis-r2710.md",
+      "product_read": "capping names per asset class does NOT fix the width book's Y4: across six rungs (no cap / 15 / 10 / 7 / 5 / 3 names per class) the top-2 share never reaches 70% - best is 75.88% at cap 5 - and the book must shrink to 8-32 names, cutting the 5% capacity from 20,808,745 to 5.95M-15.05M. What the cap DOES fix is Y3: the worst year lifts from -15.46pp to -8.07..-11.80pp and all five capped rungs pass Y3. Verdict CAP_DOES_NOT_FIX_THE_YEAR_GATE: Y3 and Y4 are not the same defect - class capping treats the equity-vs-other split, while Y4 is clustering inside the equity sleeve (2024 +16.3% / 2025 +49.4% are the top two years on every rung).",
+      "verify": "selftest 13/13 PASS; run rc0 (55.4s, base reproduces 0.1289/0.903/0.934 at published precision, drift 0.0/0.0/0.0); check rc0 CHECK OK cell=N35_R20 rungs=6 verdict=CAP_DOES_NOT_FIX_THE_YEAR_GATE; render -> research page",
+      "self_caught": "(a) the first cap was a soft constraint - freed slots were refilled from the leftovers, so the union was always the plain top-35 set and the curve was bit-identical (L11 red on first run); rebuilt as a hard cap where the book may be shorter and weights are 1/n_actual; (b) rung_word compared the signed cagr delta against +0.50, so a -1.00pp cost read as 'free' - now bands on abs(), L5 pins all four words; (c) E.START / E.IS_END do not exist on etf_composite_pf (START lives in etf_walkforward_capacity, the IS/OOS boundary in etf_book_production) - two first runs died on AttributeError, fixed by importing instead of copying the constants",
+      "guard": "pool_dualrun / attrition / compute_audit / py_watermark NOT run this round: contention rc=3 (r1907), shared faces untouched; the data faces stay at the 15:26 slice on disk",
+      "s7": "state round_no 2709->2710 (byte-level single-record patch, CRLF preserved, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled tasks parked per CEO 2026-10-17 cleanup order",
+      "next": "(a) Y4 is an equity-internal clustering problem - build the industry-neutral selection (the panel's ETF names carry industry markers) and read the same frozen gate; (b) the class cap bought Y3 at a 5.8M-14.9M capacity price, so if Y3 ever binds on the production book the cheap fix is the cap, not cash - price that trade on the production candidate; (c) register the chain/smoke legs for this face in the next non-contention round"
   }
 }
