@@ -18396,7 +18396,12 @@ def _finish() -> int:
             # (join on the ceiling, 5-yuan rounding band) and the rung-3 comparison from r2705's
             # face; a moved ladder or a moved rung-3 ticket goes red here.
             ("the 22.9M rung's entry ticket recomputes",
-             [sys.executable, "scripts/etf_book_ladder_r6_entry_ticket.py", "check"])):
+             [sys.executable, "scripts/etf_book_ladder_r6_entry_ticket.py", "check"]),
+            # r2707: rung 6's ANNUAL holding toll -- the same book replayed at its own
+            # ceiling through ImpactCost; this leg recomputes the toll, its share of net
+            # and the rung-3 elasticity from the printed arms; a moved ladder goes red.
+            ("the 22.9M rung's holding toll recomputes",
+             [sys.executable, "scripts/etf_book_ladder_r6_holding_toll.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

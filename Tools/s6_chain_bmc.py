@@ -288,6 +288,14 @@ LEGS = [
     ("etf_book_ladder_r6_entry_ticket",
      ["python", "scripts/etf_book_ladder_r6_entry_ticket.py", "check"],
      ["python", "scripts/etf_book_ladder_r6_entry_ticket.py", "run"]),
+    # r2707: r2706 priced rung 6's ENTRY ticket; this leg prices HOLDING it -- the same
+    # book replayed through ImpactCost at its OWN 22.9M ceiling (k=5/10/20), the annual
+    # toll against the flat arm, its share of net, and the toll-to-entry ratio against
+    # r2706's ticket. It does not rebuild the ladder: rung 6's dropped list is re-masked
+    # and joined against the published picks/scale/ceiling/flat-cagr (all four must match).
+    ("etf_book_ladder_r6_holding_toll",
+     ["python", "scripts/etf_book_ladder_r6_holding_toll.py", "check"],
+     ["python", "scripts/etf_book_ladder_r6_holding_toll.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that
