@@ -18333,7 +18333,15 @@ def _finish() -> int:
             # upstream face, so a drifted volume panel goes red here instead of silently
             # moving the ceiling.
             ("the thin-day census counts the sessions the ticket does not fit",
-             [sys.executable, "scripts/etf_book_thin_day_census.py", "check"])):
+             [sys.executable, "scripts/etf_book_thin_day_census.py", "check"]),
+            # r2696: the census lives on its own page; the order sheet showed a signed capital
+            # with no ceiling next to it. The capacity gate reads the executable ticket (not
+            # the live book) and puts signed capital vs the strict ceiling on one page, plus
+            # the capital expansion table. Its check goes red if the recomputed ceiling stops
+            # repeating the census on the same bar + weight (a different k is a different
+            # book, reported WEIGHT_DIFFERS, not a drift) and self-heals on a stale bar.
+            ("the order capacity gate puts the signed capital under its thinnest-day ceiling",
+             [sys.executable, "scripts/etf_book_order_capacity_gate.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

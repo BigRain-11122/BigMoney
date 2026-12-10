@@ -175,6 +175,16 @@ LEGS = [
     ("etf_book_thin_day_census",
      ["python", "scripts/etf_book_thin_day_census.py", "check"],
      ["python", "scripts/etf_book_thin_day_census.py", "run"]),
+    # r2696: the census (r2695) lives on its own page; the trader opening ORDER-<bar>.md saw a
+    # signed capital with no ceiling next to it. This leg reads the executable ticket (not the
+    # live book) and prints signed capital vs the strict ceiling, plus the capital expansion
+    # table (k_allow(X): at capital X the book weight must stay under k_allow). Its check
+    # requires the recomputed ceiling to repeat the census on the same bar + weight (drift =
+    # red; a different k is a different book, reported as WEIGHT_DIFFERS not a drift), and
+    # self-heals on a stale bar.
+    ("etf_book_order_capacity_gate",
+     ["python", "scripts/etf_book_order_capacity_gate.py", "check"],
+     ["python", "scripts/etf_book_order_capacity_gate.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

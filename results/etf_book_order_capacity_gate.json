@@ -1,0 +1,123 @@
+{
+ "schema": "etf-book-order-capacity-gate/v1",
+ "evidence_cutoff": "2026-12-09",
+ "source_face": {
+  "path": "results/etf_book_order/TICKET-2026-12-09.json",
+  "priced_bar": "2026-12-09"
+ },
+ "caliber": {
+  "tail_sessions": 120,
+  "pct": 0.05,
+  "rules": [
+   "one-shot build, not a rebalance",
+   "breach is strictly over pct; util == pct is a fit",
+   "sessions are the union of names' sessions (suspensions do not constrain)",
+   "no future bars: amounts after priced_bar are dropped",
+   "cash leg excluded by construction (weight > 0 only)",
+   "k_allow(X) scales the whole book weight; exact only for an unchanged name set"
+  ]
+ },
+ "book": {
+  "signed_nav_cny": 1000000.0,
+  "k_now": 0.402137,
+  "n_hold": 5
+ },
+ "strict_ceiling_cny": 13881650.0,
+ "strict_ceiling_binding": "159758",
+ "strict_ceiling_day": "2026-08-17",
+ "headroom_ratio": 13.88165,
+ "signed_capital": {
+  "capital_cny": 1000000.0,
+  "breach_sessions": 0,
+  "worst_session": {
+   "date": "2026-08-17",
+   "util_pct": 0.3602,
+   "amount_over_capital": null,
+   "binding": "159758"
+  }
+ },
+ "expansion": {
+  "1000000": {
+   "capital_cny": 1000000.0,
+   "k_allow": 5.582325,
+   "fits_at_current_k": true
+  },
+  "3000000": {
+   "capital_cny": 3000000.0,
+   "k_allow": 1.860775,
+   "fits_at_current_k": true
+  },
+  "5000000": {
+   "capital_cny": 5000000.0,
+   "k_allow": 1.116465,
+   "fits_at_current_k": true
+  },
+  "10000000": {
+   "capital_cny": 10000000.0,
+   "k_allow": 0.558233,
+   "fits_at_current_k": true
+  },
+  "20000000": {
+   "capital_cny": 20000000.0,
+   "k_allow": 0.279116,
+   "fits_at_current_k": false
+  },
+  "50000000": {
+   "capital_cny": 50000000.0,
+   "k_allow": 0.111647,
+   "fits_at_current_k": false
+  }
+ },
+ "names": [
+  {
+   "symbol": "512040",
+   "weight": 0.080427,
+   "min_amount_cny": 105477985.0,
+   "min_amount_date": "2026-12-02",
+   "strict_ceiling_cny": 65573741.0
+  },
+  {
+   "symbol": "159209",
+   "weight": 0.080427,
+   "min_amount_cny": 53228537.0,
+   "min_amount_date": "2026-12-03",
+   "strict_ceiling_cny": 33091211.0
+  },
+  {
+   "symbol": "510100",
+   "weight": 0.080427,
+   "min_amount_cny": 103683164.0,
+   "min_amount_date": "2026-12-09",
+   "strict_ceiling_cny": 64457933.0
+  },
+  {
+   "symbol": "159207",
+   "weight": 0.080427,
+   "min_amount_cny": 43374243.0,
+   "min_amount_date": "2026-09-17",
+   "strict_ceiling_cny": 26964976.0
+  },
+  {
+   "symbol": "159758",
+   "weight": 0.080427,
+   "min_amount_cny": 22329189.0,
+   "min_amount_date": "2026-08-17",
+   "strict_ceiling_cny": 13881650.0
+  }
+ ],
+ "missing": [],
+ "verdict": "ORDER_FITS_INSIDE_CEILING",
+ "verdict_basis": "signed ticket NAV vs strict ceiling at 5% participation, trailing 120 sessions",
+ "unverified": [
+  "sessions are the union of names' sessions -- a suspension makes the ceiling optimistic",
+  "ADV is daily traded value, not an intraday depth model; the opening auction is not modelled",
+  "one-shot build only; a rebalance carries a sell leg this face does not price",
+  "k_allow(X) assumes the same names; a new bar with new names needs a fresh run"
+ ],
+ "generated": "2026-12-10T10:39:09+08:00",
+ "cross_check": {
+  "status": "MATCH",
+  "published": 13881650.0,
+  "recomputed": 13881650.0
+ }
+}
