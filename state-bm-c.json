@@ -567,9 +567,9 @@
   "last_decisions_read_at": "2026-12-07T10:54:53+08:00",
   "last_decisions_read_note": "r2566: docs/decisions.md origin blob raw sha256 79e3083b85c1 (250,586B) == 回锚后的水位；上一轮存的 692fc771fb84 在任何提交里都找不到对应 blob = 伪哈希（r1911 族），已回锚真值；最新决策日 2026-11-24，无 12 月行 -> 零动作。fleet/orders 119 文件/109 号 vs ack 380：归一化(去 .md、去 -bm-x、8-8-4 数字式对齐)后未回执 0；裸集差会报 109 假未回执。",
   "last_decisions_seen": "692fc771fb84a059",
-  "last_decisions_sha": "c10c245eb1408329",
+"last_decisions_sha": "1915b1bb5e78460c",
   "last_decisions_sha_method": "sha256 of origin blob bytes (git cat-file, no 2>&1)",
-  "last_decisions_sha_note": "r1958 改为字节级真值（此前存的 c6f4989f… 是 PowerShell 字符串往返的伪哈希，r1911 判例族）；ID 集最新日 20261119 未变 | r2566: r2565 写入的 692fc771 是伪哈希（git log --all 全史无此 blob），回锚 origin blob 79e3083b85c1",
+"last_decisions_sha_note": "r1958 改为字节级真值（此前存的 c6f4989f… 是 PowerShell 字符串往返的伪哈希，r1911 判例族）；ID 集最新日 20261119 未变 | r2566: r2565 写入的 692fc771 是伪哈希（git log --all 全史无此 blob），回锚 origin blob 79e3083b85c1 | r2702: 集团仓 2026-12-09 两线重排，文件移到 subsidiaries/cph4/docs/decisions.md，新路径 origin blob 256,527B sha16 1915b1bb5e78460c；内容尾部仍为第 78 批 2026-11-19，零新决策行，换的只是路径",
   "last_decisions_tip_commit": "814eaf2387840fe3cc94a40113b8b682e8cb12c8",
   "last_decisions_watermark": "79e3083b85c1@d4e4882/250586",
   "last_decisions_watermark_v2": "v2:BigRain-11122/FluxGroup@d4e48822b93ede592a90ed5188e40521e7a7180a/250586#79e3083b85c130b8b57363d1ce4850520704cfbdf3fc41b8277e7e5ee39d6e16",
@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2701,
+"round_no": 2702,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3913,5 +3913,17 @@
     "self_caught": "(a) first version printed DROP_IS_CHEAP off a 0.00pp delta -- but the leg never appears in a historical decision, so the zero is constructive, not measured; added LEG_NEVER_PRICED_BY_HISTORY + history.leg_picks (counted off the engine's own diag rows) + per-bar NAV diff, pinned by selftest L13/L13b/L13c. (b) publishing weights rounded to 6 dp broke check with a 19-CNY phantom drift -> publish 10 dp",
     "guard": "pool_dualrun ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19); attrition_ledger_guard CLEAN (4 ledgers, 3 historical shrinks healed); compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (gpu_unauthorized names an uv-installed python.exe at 0% GPU util = the session toolchain, not a burn; supply floor is calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, 0 ADMIT); py_watermark py_low_board_clear (board closed, bandit empty -> legitimate idle whitelist)",
     "next": "(a) the return cost of dropping a leg is still unmeasured -- run the same swap on a leg that WAS held in history (the diag rows name which), where the two paths actually diverge; (b) let the chain leg run once and read its row before claiming it is wired end to end; (c) the 159549 question becomes answerable only after it survives one rebalance -- revisit then instead of re-asking a 0-history leg"
+  },
+  "r2702": {
+    "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+    "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main 868ba0d9de); orphans=0 (py_faces=6, killed=[]); contention rc0 PEER_IDLE_ALIVE (3 hosts, peers 8656/4568 interactive idle, 0 attributable writes)",
+    "s1_smoke": "SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) reused per r2412, no second smoke started",
+    "s05": "fleet/orders 119 vs ack 380 -> unacked=[] (124 stale notes); group decisions.md MOVED by the 2026-12-09 two-line restructure: origin/main:subsidiaries/cph4/docs/decisions.md 256,527B sha16 1915b1bb5e78460c, tail still batch 78 (2026-11-19) -> zero new decision rows; group orders.md tail 2026-12-03, nothing addressed to quant; inbox unread 0",
+    "product": "scripts/etf_book_capacity_ladder.py + results/etf_book_capacity_ladder.json + research/ETF_BOOK_CAPACITY_LADDER.md + qa/capacity-ladder-r2702.md + new chain leg in Tools/s6_chain_bmc.py",
+    "product_read": "the capacity ladder: 6 rungs lift the book 1,792,252 -> 22,944,115 (12.80x); the first leg history ACTUALLY held is dropped at rung 3 (159569, held 1/84 in the rung before) for -0.02pp; the 20M capital step is reached at rung 6 after dropping 6 legs of which only 2 were ever held (159569 1x, 562060 2x) for -0.05pp full / -0.13pp OOS, maxdd unchanged at -11.32%; verdict HELD_LEGS_ARE_NOT_WHERE_CAPACITY_STOPS",
+    "verify": "selftest 11/11 PASS; run rc0 6 rungs 48.0s evidence 2026-12-09 all legs measurable; check rc0 CHECK OK; s6_chain_bmc --selftest 20/20 PASS; chain legs 526 unique 526 with the new leg",
+    "self_caught": "(a) first loop never built the next rung at k=0 (rung 1 would have been a copy of rung 0) -> build the next counterfactual at the end of every iteration, diag and stats from the same run; (b) check mixed up the leg dropped INTO a rung with that rung own binding leg, so every rung reported a dropped-set mismatch -> always use the rung own strict_ceiling_binding; (c) target_rung payload lacked cagr_oos and render_md read it -> KeyError after JSON was written (stale face); added the four stats fields and re-ran",
+    "guard": "pool_dualrun ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19); attrition_ledger_guard CLEAN (4 ledgers, healed rows); compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (gpu_unauthorized = the uv python at 0% GPU util, session toolchain; supply floor is calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, 0 ADMIT; the audit capacity sentence says the gap is width, and this round measured width on the ladder: 22.9M at 12.8x with 2 held legs, -0.05pp); py_watermark py_low_board_clear",
+    "next": "(a) price the ladder rungs as an actual executable switch (turnover/tax/impact at the 9.4M rung) rather than a pool exclusion; (b) take the rung-3 book (159569 dropped) forward on the forward ledger and see whether the 1/84 held count grows; (c) the audit width answer and this ladder answer are two different instruments on the same 20M floor -- reconcile them in one face before quoting either to the CEO"
   }
 }

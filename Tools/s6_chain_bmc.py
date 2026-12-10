@@ -234,6 +234,18 @@ LEGS = [
     ("etf_book_binding_leg_swap",
      ["python", "scripts/etf_book_binding_leg_swap.py", "check"],
      ["python", "scripts/etf_book_binding_leg_swap.py", "run"]),
+    # r2702: r2701 priced ONE leg drop and the answer was empty -- the leg was held in 0 of 84
+    # decisions, so the 0.00pp was a measuring gap, not a free swap. This leg walks the capacity
+    # ladder upward: each rung blanks the previous rung's binding leg (the ruler picks it, never
+    # the hand), re-runs the same engine on the cumulative blanked score, and reports the held
+    # count in BOTH the baseline book and the rung before the drop -- so a leg that was never
+    # held on the card but IS held in the counterfactual is not mistaken for free. It stops at
+    # the capital target (20M) / rung cap / a ceiling that stalls. Its check re-derives every
+    # rung's ceiling from the tape and refuses a dropped set that is not the previous binding
+    # leg; a moved capacity card is STALE = self-heal, never a false red.
+    ("etf_book_capacity_ladder",
+     ["python", "scripts/etf_book_capacity_ladder.py", "check"],
+     ["python", "scripts/etf_book_capacity_ladder.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that
