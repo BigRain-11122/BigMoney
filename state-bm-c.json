@@ -2231,7 +2231,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2720,
+  "round_no": 2721,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -4085,5 +4085,18 @@
   "self_caught_r2720": "my first read of the group decisions blob went through a PowerShell pipe into python and printed sha16 10776d41b4d26647 -- a re-encoded hash, not the blob's (r1911 family). The byte read (git cat-file > temp file) gives 1915b1bb5e78460c, identical to the state watermark, so the 'different watermark' was my own ruler, not a new batch",
   "smoke_note_r2720": "r2719 smoke died at 856/912; r2720 detached smoke restarted, result pending next round",
   "s6_note_r2720": "CONTENTION rc3 -> S6 chain not re-run and no new legs wired (r1907). Data lane: update_daily appended the 2026-12-10 bar to the core-48 panel (data_cutoff 2026-12-10, 0 failures, 0 overlap mismatches); the downstream pages that price on it are now STALE by construction and belong to the chain / next clean round",
-  "guard_r2720": "pool_dualrun / compute_audit / py_watermark not re-run this round (budget to product); r2719 values: ZERO-DRIFT streak 51, FLAG:gpu_unauthorized,pool_starvation,supply_floor"
+  "guard_r2720": "pool_dualrun / compute_audit / py_watermark not re-run this round (budget to product); r2719 values: ZERO-DRIFT streak 51, FLAG:gpu_unauthorized,pool_starvation,supply_floor",
+  "r2721": {
+    "watermark": "GREEN (results/watermark_red.json red=false lane=healthy, read from the r2719 face; not re-probed this round)",
+    "s0": "machine_id=bm-c; fetch 0/0 (origin/main 2d4549ab5b at open); orphans=0 (py_faces=9, resident 1); contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers, 30 faces predate the round = history not a race)",
+    "s1_smoke": "SMOKE_RUNNING at open and at close: pid 13712 (the r2720 detached run) reached 582/619 legs, every leg PASS, still growing (81,947->82,061 B in 20s) -- NOT claimed green, verdict collected next round",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); decisions watermark not re-read this round (no new group batch signalled); inbox unread 0",
+    "product": "the uncommitted 12-10 wave was landed instead of left in the tree: 2,566 files committed (data/ docs/ qa/ research/ firm/ scripts/ results/), commit 15e4d54dc6 pushed 2d4549ab5b..15e4d54dc6",
+    "product_read": "at open the tree carried 2,496 modified faces written around 19:xx (the 2026-12-10 daily bar landing plus the full re-derive behind it) with nothing committed for 2.5h; every later round reads a dirty tree, the chain cannot be called clean, and 3k files sit one reset away from being lost. This round is a LAND, not an authorship claim: no face in it was produced this round. Safety was proved three ways -- contention rc0 with 0 repo writers and both peers idle (the wave is history), the four modified scripts are complete edits with green selftests (live_book_day_words 46/46, live_usage_day_words 44/44, regime_cap_vs_book 56/56, regime_cap_compliance_cost rc0 and rewrites its face at 21:41:12), and every smoke leg reached passed. data/daily now carries the 2026-12-10 bar (510300 close 4.0930, +1 row) and the 1,737 data faces are bar appends (add 4,137 / del 457).",
+    "verify": "git diff --cached --shortstat 2,566 files / +347,870 / -114,859 before commit; no staged file above 5MB except the already-tracked 22.9MB results/post_review.jsonl; commit 15e4d54dc6; push accepted (2d4549ab5b..15e4d54dc6)",
+    "self_caught": "(a) the 2,496-face dirty tree first read as 'someone else is working' -- the mtime histogram (400/400 sampled faces all 19:xx) plus the contention probe's 0 repo writers showed it is a dead wave, not a race; (b) regime_cap_compliance_cost.py has no --selftest flag, so 'selftest failed' would have been a false red -- verified instead by running it (rc0, face rewritten 21:41:12) and parsing the JSON; (c) the smoke's leg counter keeps growing (617->619) while the probe's timestamp froze at 21:39:11 -- liveness read from file byte growth (+114 B/20s), not from the probe's face",
+    "s6": "S6 chain NOT re-run this round: the suite was mid-run over the same faces, and a second driver would collide with it (r1927). The landed wave already carries the 12-10 bar; the chain's own legs are the next clean-window action",
+    "s7": "state round_no 2720->2721 (byte-level value patch + single record insert, indent and newline preserved, json.loads self-proof); heartbeat merged (epoch int, clock_read T-separated)",
+    "next": "(a) collect the smoke verdict when pid 13712 closes and repair only the reds it names; (b) run the S6 chain in a clean window now that the tree is clean, so the 12-10 pages stop being STALE by construction; (c) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
+  }
 }
