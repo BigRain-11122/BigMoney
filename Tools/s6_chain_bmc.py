@@ -205,6 +205,16 @@ LEGS = [
     ("etf_book_capital_yield",
      ["python", "scripts/etf_book_capital_yield.py", "check"],
      ["python", "scripts/etf_book_capital_yield.py", "run"]),
+    # r2699: the page has been printing two different books side by side -- the 12-name
+    # ledger (34 forward bars, the only real track record) and a 5-name ticket it does not
+    # own. This face converts the ledger's own `pending_fill` into lots (target sheet) and
+    # into what actually has to trade (held book -> pending book), so the tracked book has
+    # a sheet to follow. Its check requires the lot arithmetic to conserve capital and every
+    # leg to stay inside its target (drift = red) and holds the ledger's sha16 (a moved
+    # ledger is STALE = self-heal, never a false red).
+    ("etf_book_forward_ticket",
+     ["python", "scripts/etf_book_forward_ticket.py", "check"],
+     ["python", "scripts/etf_book_forward_ticket.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

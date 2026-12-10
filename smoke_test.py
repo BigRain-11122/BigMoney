@@ -18357,7 +18357,14 @@ def _finish() -> int:
             # finite target from the identity, so a drifted ceiling / weight / equity CAGR /
             # repo quote goes red here instead of silently moving the yield curve.
             ("the capital yield face prices what a yuan earns at every wallet size",
-             [sys.executable, "scripts/etf_book_capital_yield.py", "check"])):
+             [sys.executable, "scripts/etf_book_capital_yield.py", "check"]),
+            # r2699: the 12-name ledger is the only config with a forward record, and until
+            # now it had no executable sheet -- the page printed a 5-name ticket for a book
+            # it does not own. This face turns the ledger's own pending_fill into lots and
+            # into the held->pending switch. Its check re-derives the lot arithmetic from the
+            # sheet (drift = red) and holds the ledger's sha16 (moved ledger = STALE).
+            ("the 12-name ledger has its own whole-lot sheet",
+             [sys.executable, "scripts/etf_book_forward_ticket.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",
