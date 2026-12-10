@@ -134,7 +134,7 @@ def year_axis_verdict(rungs, join_ok, target=CAPITAL_TARGET):
 
 
 # ---------------------------------------------------------------- build
-def rebuild_ladder(panel=None):
+def rebuild_ladder(panel=None, return_series=False):
     """L.build's loop, keeping each rung's equity series.
 
     Same ruler, same engine, same stop conditions -- the only addition is the
@@ -154,6 +154,7 @@ def rebuild_ladder(panel=None):
     base_held = L.held_counter(diag_cur)
 
     rungs, stopped, dropped = [], "max_rungs", []
+    series = []
     score_cur, prev_held, prev_stats = score, base_held, stats_cur
     base_ceiling = None
 
@@ -180,6 +181,7 @@ def rebuild_ladder(panel=None):
             and rungs[0].get("cagr_full") is not None else None)
         arm.update(year_word(ser_cur, arm.get("strict_ceiling_cny")))
         rungs.append(arm)
+        series.append(ser_cur)
         prev_held, prev_stats = L.held_counter(diag_cur), stats_cur
 
         if arm.get("names_unmeasured"):
@@ -206,7 +208,8 @@ def rebuild_ladder(panel=None):
         stats_cur, diag_cur, ser_cur = L._run_arm(close, openp, amt, score_cur)
 
     return {"bar": bar, "rungs": rungs, "stopped": stopped, "n_flip": n_flip,
-            "decisions": len(diag_cur), "base_held": base_held}
+            "decisions": len(diag_cur), "base_held": base_held,
+            "series": series if return_series else None}
 
 
 def width_contrast():

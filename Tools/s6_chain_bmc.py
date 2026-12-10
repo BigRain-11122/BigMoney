@@ -333,6 +333,17 @@ LEGS = [
     ("etf_book_year_gate_benchmark_ruler",
      ["python", "scripts/etf_book_year_gate_benchmark_ruler.py", "check"],
      ["python", "scripts/etf_book_year_gate_benchmark_ruler.py", "run"]),
+    # r2713: r2712's benchmark ruler said the WIDTH book's Y4 is the market's two years. The
+    # capacity ladder (r2702/r2704) reaches 20M with the same check failing -- is that ALSO the
+    # market table? This leg puts the same two benchmarks on every rung's own series: the
+    # target rung (22,944,115) reads book top-2 76.11% (2024+2025), excess vs pool_eq 95.21%
+    # and vs 510300 71.9% -- both above 70% on all seven rungs. Verdict: the ladder's Y4
+    # SURVIVES in excess (it is this book's own alpha, not the market's year table), the
+    # opposite answer from the width book. A moved ladder (join fails) or a rung face that
+    # no longer recomputes goes red here.
+    ("etf_book_ladder_benchmark_ruler",
+     ["python", "scripts/etf_book_ladder_benchmark_ruler.py", "check"],
+     ["python", "scripts/etf_book_ladder_benchmark_ruler.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

@@ -18422,7 +18422,12 @@ def _finish() -> int:
             # 510300, and on the two excess series. The leg recomputes the verdict from the
             # stored readings, so a gate line or a benchmark that moves goes red here.
             ("the width book's year gate reads the market table",
-             [sys.executable, "scripts/etf_book_year_gate_benchmark_ruler.py", "check"])):
+             [sys.executable, "scripts/etf_book_year_gate_benchmark_ruler.py", "check"]),
+            # r2713: the same two benchmarks on every ladder rung's own series. The leg
+            # recomputes each rung's verdict from the stored faces and the ladder aggregate
+            # from the target rung, so a moved ladder or a drifted rung face goes red here.
+            ("the capacity ladder's year gate survives in excess",
+             [sys.executable, "scripts/etf_book_ladder_benchmark_ruler.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

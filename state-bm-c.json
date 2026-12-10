@@ -2210,7 +2210,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-"round_no": 2712,
+"round_no": 2713,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3982,5 +3982,19 @@
     "s6": "detached slice charged against round 2676 at 17:32 (pythonw Tools/run_chain_detached.py results/_s6chain_r2712.out.txt 2676 60 600); first attempt with round=2712 was honestly refused (no chain_start for that round) -> rerun with the round that has one",
     "s7": "state round_no 2711->2712 (byte-level value patch + single-record insert, CRLF preserved, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled tasks parked per CEO 2026-10-17 cleanup order",
     "next": "(a) the excess top-2 is 2025+2026, i.e. the alpha itself leans on the last two years -- measure whether that is a 2025/2026 commodity+equity regime gift or a persistent edge (rolling 24m windows); (b) the gate question this round answers is 'what does Y4 measure', NOT 'what should replace it' -- any change of the gate needs its own prereg; (c) put the same three-series ruler on the 20M ladder books (r2702 rung 3/6) to see whether the capacity path's Y4 is market-shaped too"
+  },
+  "r2713": {
+    "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+    "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main c604873fd8 at open; r2712 pushed to edd058473b during the round); orphans=0 (py_faces=6, killed=[]); contention rc0 PEER_IDLE_ALIVE (3 hosts idle at probe time, 0 attributable writes, 5 faces inside the 45min window predate the round) -> shared faces editable, append-only edits used",
+    "s1_smoke": "SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) reused per r2412, no second suite",
+    "s05": "fleet/orders 119 vs ack 380 -> unacked=[]; group decisions.md (subsidiaries/cph4) origin blob 256,527B sha16 1915b1bb5e78460c == watermark -> zero action; inbox unread 0",
+    "product": "scripts/etf_book_ladder_benchmark_ruler.py + results/etf_book_ladder_benchmark_ruler.json + research/ETF_BOOK_LADDER_BENCHMARK_RULER.md + qa/ladder-benchmark-ruler-r2713.md + chain leg + smoke leg; etf_book_ladder_year_axis.py got an additive return_series parameter (default False)",
+    "product_read": "r2712 said the WIDTH book's Y4 is the market's two years. The capacity ladder reaches 20M with the same check failing -- but its excess is not market-shaped: target rung 6 (22,944,115, 12 names) reads book top-2 76.11% (2025+2024), excess vs pool_eq 95.21% (top-2 2022+2023) and vs 510300 71.90% (2025+2022) -- both above 70% on all seven rungs. The two years the ladder's alpha concentrates in are the two years the benchmarks lost ~20%: what Y4 measures here is the book's own defence, not the market's earning years. Verdict THE_LADDER_Y4_SURVIVES_IN_EXCESS (the opposite answer from the width book).",
+    "verify": "selftest 13/13 PASS; run rc0 48.2s (join ok, 7 rungs, max ceiling gap 0.0 CNY); check rc0 CHECK OK target_rung=6 year_word=CONDITIONAL book_top2=0.7611 excess_pool_eq=0.9521; render rc0 (3,364B page); etf_book_ladder_year_axis selftest 15/15 + check CHECK OK (no regression); s6_chain_bmc --selftest 20/20 PASS legs 536/536 unique; py_compile rc0",
+    "self_caught": "(a) target_rung read strict_ceiling_cny while build() wrote ceiling_cny -> the first run printed LADDER_NEVER_REACHES_THE_FLOOR on a ladder whose rung 6 carries 22.9M; fixed both keys + selftest L4b pins the record shape; (b) I read the excess top-2 by eye as 2025+2026 (14.37/14.50) when it is 2022+2023 (17.46/14.93) -- top2_face sorts signed values, so the two big loss years never enter; selftest L13 pins it and pins the >100% share when the denominator carries a negative year; (c) L2 fixture arithmetic 15/19=78.9% contradicted its own assertion, rebuilt as four years 15/23=65.2%",
+    "guard": "pool_dualrun ZERO-DRIFT (750, streak 51, cutoff 2026-12-09 05:03:19); compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (uv python at 0% GPU = session toolchain; supply floor calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, 0 ADMIT); py_watermark py_low_board_clear",
+    "s6": "the 17:32 slice died after leg 481/536 (budget); status showed INTERRUPTED, no IN_FLIGHT; new detached slice charged against round 2676 at 18:00 (pythonw Tools/run_chain_detached.py results/_s6chain_r2713.out.txt 2676 60 600, pid 24556), leg 486/536 at close; the new leg sits at the end of the 536-leg table",
+    "s7": "state round_no 2712->2713 (byte-level value patch + single-record insert, CRLF preserved, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled tasks parked per CEO 2026-10-17 cleanup order",
+    "next": "(a) the ladder's excess top-2 (2022+2023) is defence in the two crash years -- ask whether the Y4 gate should be read on the excess face at all, as its own prereg, not as a patch; (b) the width book's excess leans on 2025+2026 while the ladder's leans on 2022-2023: measure both on rolling 24m windows to see which shape is durable; (c) register the ladder face in the smoke suite roster and let the live chain slice reach the new leg"
   }
 }
