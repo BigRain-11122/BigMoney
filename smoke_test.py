@@ -18401,7 +18401,13 @@ def _finish() -> int:
             # ceiling through ImpactCost; this leg recomputes the toll, its share of net
             # and the rung-3 elasticity from the printed arms; a moved ladder goes red.
             ("the 22.9M rung's holding toll recomputes",
-             [sys.executable, "scripts/etf_book_ladder_r6_holding_toll.py", "check"])):
+             [sys.executable, "scripts/etf_book_ladder_r6_holding_toll.py", "check"]),
+            # r2709: the width route's year-gate refusal, priced against a cash leg. This leg
+            # re-reads every weight's four year checks from the printed year rows, re-runs the
+            # Y4 headroom arithmetic, and asserts w* is the largest clearing weight; a moved
+            # cash panel or a moved gate line goes red here instead of on the page.
+            ("the width book's cash-leg gate recomputes",
+             [sys.executable, "scripts/etf_book_width_gate_headroom.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

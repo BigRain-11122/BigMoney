@@ -296,6 +296,14 @@ LEGS = [
     ("etf_book_ladder_r6_holding_toll",
      ["python", "scripts/etf_book_ladder_r6_holding_toll.py", "check"],
      ["python", "scripts/etf_book_ladder_r6_holding_toll.py", "run"]),
+    # r2709: r2708 printed the width route's year-gate refusal (worst -15.46pp, top-2 79.5%)
+    # but never priced the obvious repair. This leg blends the same N35_R20 book with the
+    # GC001 cash leg across a weight grid and prints the four year checks, CAGR and the
+    # 1/w-scaled capacity per weight, plus the Y4 headroom in pp. Verdict is imported from
+    # candidate_year_gate; the reproduction gate joins both cells against the wide frontier.
+    ("etf_book_width_gate_headroom",
+     ["python", "scripts/etf_book_width_gate_headroom.py", "check"],
+     ["python", "scripts/etf_book_width_gate_headroom.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

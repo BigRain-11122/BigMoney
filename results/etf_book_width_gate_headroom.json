@@ -1,0 +1,2986 @@
+{
+ "artifact": "etf_book_width_gate_headroom",
+ "question": "how much of the 35-name width's calendar refusal can a cash leg buy, and what does that cash cost in CAGR?",
+ "evidence_cutoff": "2026-12-09",
+ "cell": "N35_R20",
+ "capacity_source": "results/etf_capacity_frontier_wide.json::cells[N35_R20]",
+ "gate": "scripts/candidate_year_gate.py year_checks/verdict (frozen; imported)",
+ "gate_lines": {
+  "Y3_worst_year_pp": -15.0,
+  "Y4_top2_share_max": 0.7,
+  "C1_capacity_cny": 20000000.0
+ },
+ "cash_leg": {
+  "source": "data/repo_daily/GC001.csv",
+  "day_convention": "close/100/365 per trading day",
+  "mean_daily_pct": 0.005387
+ },
+ "repro": {
+  "drift": {
+   "cell": {
+    "cell": "N35_R20",
+    "cagr": 0.1289,
+    "sharpe": 0.903,
+    "published_cagr": 0.129,
+    "published_sharpe": 0.903,
+    "rel_drift": 0.000775
+   },
+   "parent": {
+    "cell": "N20_R20",
+    "cagr": 0.1266,
+    "sharpe": 0.906,
+    "published_cagr": 0.1268,
+    "published_sharpe": 0.907,
+    "rel_drift": 0.001577
+   }
+  },
+  "tol": 0.005,
+  "reproduced": true
+ },
+ "baseline": {
+  "w": 1.0,
+  "cagr": 0.1289,
+  "sharpe": 0.903,
+  "maxdd": -0.2608,
+  "worst_year_pp": -15.4594,
+  "top2_share": 0.7952,
+  "capacity_cny": 20808745.0,
+  "checks": {
+   "Y1_positive_years_share": true,
+   "Y2_median_positive": true,
+   "Y3_worst_year": false,
+   "Y4_top2_share": false,
+   "C1_capacity": true
+  },
+  "headroom": {
+   "top2_pp": 77.5929,
+   "rest_pp": 19.9853,
+   "sum_pp": 97.5782,
+   "need_rest_pp": 33.2541,
+   "need_rest_delta_pp": 13.2688,
+   "need_top2_drop_pp": null
+  }
+ },
+ "scan": [
+  {
+   "w": 1.0,
+   "cagr": 0.1289,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "capacity_cny": 20808745.0,
+   "worst_year_pp": -15.4594,
+   "top2_share": 0.7952,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 2,
+   "c1_ok": true,
+   "verdict": "REFUSE",
+   "headroom": {
+    "top2_pp": 77.5929,
+    "rest_pp": 19.9853,
+    "sum_pp": 97.5782,
+    "need_rest_pp": 33.2541,
+    "need_rest_delta_pp": 13.2688,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 28.1684,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.1628,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.4594,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.7668,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 16.3066,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 49.4245,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 7.2085,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.975,
+   "cagr": 0.1261,
+   "sharpe": 0.905,
+   "maxdd": -0.2547,
+   "capacity_cny": 21342302.56,
+   "worst_year_pp": -15.0579,
+   "top2_share": 0.7933,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 2,
+   "c1_ok": true,
+   "verdict": "REFUSE",
+   "headroom": {
+    "top2_pp": 75.517,
+    "rest_pp": 19.6789,
+    "sum_pp": 95.1959,
+    "need_rest_pp": 32.3644,
+    "need_rest_delta_pp": 12.6855,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 27.4964,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.0246,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.0579,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.723,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 15.9222,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 48.0206,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 7.067,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.95,
+   "cagr": 0.1234,
+   "sharpe": 0.908,
+   "maxdd": -0.2486,
+   "capacity_cny": 21903942.11,
+   "worst_year_pp": -14.6554,
+   "top2_share": 0.7913,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 73.4513,
+    "rest_pp": 19.3707,
+    "sum_pp": 92.822,
+    "need_rest_pp": 31.4791,
+    "need_rest_delta_pp": 12.1084,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 26.824,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.8849,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -14.6554,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.6785,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 15.5383,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 46.6273,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.9244,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.925,
+   "cagr": 0.1206,
+   "sharpe": 0.91,
+   "maxdd": -0.2425,
+   "capacity_cny": 22495940.54,
+   "worst_year_pp": -14.2519,
+   "top2_share": 0.7893,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 71.3962,
+    "rest_pp": 19.0609,
+    "sum_pp": 90.4571,
+    "need_rest_pp": 30.5984,
+    "need_rest_delta_pp": 11.5375,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 26.1515,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.7438,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -14.2519,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.6334,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 15.1547,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 45.2447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.7809,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.9,
+   "cagr": 0.1179,
+   "sharpe": 0.913,
+   "maxdd": -0.2363,
+   "capacity_cny": 23120827.78,
+   "worst_year_pp": -13.8474,
+   "top2_share": 0.7872,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 69.3514,
+    "rest_pp": 18.7493,
+    "sum_pp": 88.1007,
+    "need_rest_pp": 29.722,
+    "need_rest_delta_pp": 10.9727,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 25.4788,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.6012,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -13.8474,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.5877,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 14.7715,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 43.8726,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.6363,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.875,
+   "cagr": 0.1151,
+   "sharpe": 0.916,
+   "maxdd": -0.2301,
+   "capacity_cny": 23781422.86,
+   "worst_year_pp": -13.4421,
+   "top2_share": 0.785,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 67.317,
+    "rest_pp": 18.436,
+    "sum_pp": 85.753,
+    "need_rest_pp": 28.8501,
+    "need_rest_delta_pp": 10.4141,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 24.806,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.4572,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -13.4421,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.5414,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 14.3887,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 42.511,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.4908,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.85,
+   "cagr": 0.1123,
+   "sharpe": 0.919,
+   "maxdd": -0.2238,
+   "capacity_cny": 24480876.47,
+   "worst_year_pp": -13.0357,
+   "top2_share": 0.7828,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 65.293,
+    "rest_pp": 18.121,
+    "sum_pp": 83.414,
+    "need_rest_pp": 27.9827,
+    "need_rest_delta_pp": 9.8617,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 24.1331,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.3117,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -13.0357,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.4944,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 14.0063,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 41.1599,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.3443,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.825,
+   "cagr": 0.1095,
+   "sharpe": 0.922,
+   "maxdd": -0.2175,
+   "capacity_cny": 25222721.21,
+   "worst_year_pp": -12.6284,
+   "top2_share": 0.7804,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 63.2794,
+    "rest_pp": 17.8044,
+    "sum_pp": 81.0838,
+    "need_rest_pp": 27.1197,
+    "need_rest_delta_pp": 9.3153,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 23.4602,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.1648,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -12.6284,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.4468,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 13.6243,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 39.8192,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.1969,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.8,
+   "cagr": 0.1067,
+   "sharpe": 0.925,
+   "maxdd": -0.2111,
+   "capacity_cny": 26010931.25,
+   "worst_year_pp": -12.2202,
+   "top2_share": 0.778,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 61.2761,
+    "rest_pp": 17.486,
+    "sum_pp": 78.7621,
+    "need_rest_pp": 26.2612,
+    "need_rest_delta_pp": 8.7752,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 22.7873,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.0165,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -12.2202,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.3985,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 13.2428,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 38.4888,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.0484,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.775,
+   "cagr": 0.1039,
+   "sharpe": 0.929,
+   "maxdd": -0.2047,
+   "capacity_cny": 26849993.55,
+   "worst_year_pp": -11.811,
+   "top2_share": 0.7755,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 59.2832,
+    "rest_pp": 17.166,
+    "sum_pp": 76.4492,
+    "need_rest_pp": 25.4071,
+    "need_rest_delta_pp": 8.2411,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 22.1145,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.8668,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -11.811,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.3496,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 12.8616,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 37.1687,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.899,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.75,
+   "cagr": 0.1011,
+   "sharpe": 0.933,
+   "maxdd": -0.1983,
+   "capacity_cny": 27744993.33,
+   "worst_year_pp": -11.4009,
+   "top2_share": 0.7728,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 57.3007,
+    "rest_pp": 16.8443,
+    "sum_pp": 74.145,
+    "need_rest_pp": 24.5574,
+    "need_rest_delta_pp": 7.7131,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 21.4418,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.7156,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -11.4009,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.3001,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 12.4809,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 35.8589,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.7486,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.725,
+   "cagr": 0.0983,
+   "sharpe": 0.937,
+   "maxdd": -0.1918,
+   "capacity_cny": 28701717.24,
+   "worst_year_pp": -10.9898,
+   "top2_share": 0.7701,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 55.3286,
+    "rest_pp": 16.5213,
+    "sum_pp": 71.8499,
+    "need_rest_pp": 23.7123,
+    "need_rest_delta_pp": 7.191,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 20.7693,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.5631,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -10.9898,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.25,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 12.1007,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 34.5593,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.5973,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.7,
+   "cagr": 0.0954,
+   "sharpe": 0.941,
+   "maxdd": -0.1853,
+   "capacity_cny": 29726778.57,
+   "worst_year_pp": -10.5779,
+   "top2_share": 0.7672,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 53.3668,
+    "rest_pp": 16.1963,
+    "sum_pp": 69.5631,
+    "need_rest_pp": 22.8715,
+    "need_rest_delta_pp": 6.6752,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 20.097,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.4092,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -10.5779,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.1992,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 11.7208,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 33.2698,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.445,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.675,
+   "cagr": 0.0926,
+   "sharpe": 0.946,
+   "maxdd": -0.1787,
+   "capacity_cny": 30827770.37,
+   "worst_year_pp": -10.165,
+   "top2_share": 0.7641,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 51.4153,
+    "rest_pp": 15.8698,
+    "sum_pp": 67.2851,
+    "need_rest_pp": 22.0351,
+    "need_rest_delta_pp": 6.1653,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 19.4249,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.2538,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -10.165,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.1478,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 11.3414,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 31.9904,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.2918,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.65,
+   "cagr": 0.0897,
+   "sharpe": 0.951,
+   "maxdd": -0.1721,
+   "capacity_cny": 32013453.85,
+   "worst_year_pp": -9.7512,
+   "top2_share": 0.761,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 49.474,
+    "rest_pp": 15.5418,
+    "sum_pp": 65.0158,
+    "need_rest_pp": 21.2031,
+    "need_rest_delta_pp": 5.6613,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 18.753,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0971,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -9.7512,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.0958,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 10.9624,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 30.721,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 5.1377,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.625,
+   "cagr": 0.0869,
+   "sharpe": 0.956,
+   "maxdd": -0.1655,
+   "capacity_cny": 33293992.0,
+   "worst_year_pp": -9.3365,
+   "top2_share": 0.7576,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 47.5431,
+    "rest_pp": 15.2122,
+    "sum_pp": 62.7553,
+    "need_rest_pp": 20.3756,
+    "need_rest_delta_pp": 5.1634,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 18.0815,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.939,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -9.3365,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.0432,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 10.5839,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 29.4616,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.9826,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.6,
+   "cagr": 0.084,
+   "sharpe": 0.962,
+   "maxdd": -0.1588,
+   "capacity_cny": 34681241.67,
+   "worst_year_pp": -8.9209,
+   "top2_share": 0.754,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 45.6225,
+    "rest_pp": 14.8809,
+    "sum_pp": 60.5034,
+    "need_rest_pp": 19.5525,
+    "need_rest_delta_pp": 4.6716,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 17.4104,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.7796,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -8.9209,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.9899,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 10.2058,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 28.2121,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.8265,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.575,
+   "cagr": 0.0811,
+   "sharpe": 0.969,
+   "maxdd": -0.152,
+   "capacity_cny": 36189121.74,
+   "worst_year_pp": -8.5043,
+   "top2_share": 0.7503,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 43.7121,
+    "rest_pp": 14.5482,
+    "sum_pp": 58.2603,
+    "need_rest_pp": 18.7338,
+    "need_rest_delta_pp": 4.1856,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 16.7396,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.6187,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -8.5043,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.936,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.8282,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 26.9725,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.6696,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.55,
+   "cagr": 0.0782,
+   "sharpe": 0.976,
+   "maxdd": -0.1452,
+   "capacity_cny": 37834081.82,
+   "worst_year_pp": -8.0869,
+   "top2_share": 0.7463,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 41.812,
+    "rest_pp": 14.2139,
+    "sum_pp": 56.0259,
+    "need_rest_pp": 17.9194,
+    "need_rest_delta_pp": 3.7055,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 16.0693,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.4566,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -8.0869,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.8815,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.451,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 25.7427,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.5117,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.525,
+   "cagr": 0.0754,
+   "sharpe": 0.983,
+   "maxdd": -0.1384,
+   "capacity_cny": 39635704.76,
+   "worst_year_pp": -7.6686,
+   "top2_share": 0.742,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 39.9222,
+    "rest_pp": 13.878,
+    "sum_pp": 53.8002,
+    "need_rest_pp": 17.1095,
+    "need_rest_delta_pp": 3.2315,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 15.3995,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.293,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -7.6686,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.8264,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.0743,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 24.5227,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.3529,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.5,
+   "cagr": 0.0725,
+   "sharpe": 0.992,
+   "maxdd": -0.1315,
+   "capacity_cny": 41617490.0,
+   "worst_year_pp": -7.2494,
+   "top2_share": 0.7375,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 38.0425,
+    "rest_pp": 13.5408,
+    "sum_pp": 51.5833,
+    "need_rest_pp": 16.3039,
+    "need_rest_delta_pp": 2.7631,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 14.7302,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.1282,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -7.2494,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.7707,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 8.698,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 23.3123,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.1933,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.475,
+   "cagr": 0.0696,
+   "sharpe": 1.001,
+   "maxdd": -0.1246,
+   "capacity_cny": 43807884.21,
+   "worst_year_pp": -6.8293,
+   "top2_share": 0.7326,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 36.1731,
+    "rest_pp": 13.2019,
+    "sum_pp": 49.375,
+    "need_rest_pp": 15.5028,
+    "need_rest_delta_pp": 2.3009,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 14.0614,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.962,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -6.8293,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.7143,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 8.3222,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 22.1117,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 4.0327,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.45,
+   "cagr": 0.0666,
+   "sharpe": 1.012,
+   "maxdd": -0.1176,
+   "capacity_cny": 46241655.56,
+   "worst_year_pp": -6.4084,
+   "top2_share": 0.7274,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 34.3139,
+    "rest_pp": 12.8615,
+    "sum_pp": 47.1754,
+    "need_rest_pp": 14.706,
+    "need_rest_delta_pp": 1.8445,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 13.3933,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.7945,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -6.4084,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.6573,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 7.9469,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 20.9206,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 3.8712,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.425,
+   "cagr": 0.0637,
+   "sharpe": 1.023,
+   "maxdd": -0.1106,
+   "capacity_cny": 48961752.94,
+   "worst_year_pp": -5.9865,
+   "top2_share": 0.7217,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 32.4649,
+    "rest_pp": 12.5197,
+    "sum_pp": 44.9846,
+    "need_rest_pp": 13.9135,
+    "need_rest_delta_pp": 1.3938,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 12.7258,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.6256,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -5.9865,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.5997,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 7.5721,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 19.7391,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 3.7088,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.4,
+   "cagr": 0.0608,
+   "sharpe": 1.036,
+   "maxdd": -0.1036,
+   "capacity_cny": 52021862.5,
+   "worst_year_pp": -5.5638,
+   "top2_share": 0.7155,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 30.6261,
+    "rest_pp": 12.1764,
+    "sum_pp": 42.8025,
+    "need_rest_pp": 13.1255,
+    "need_rest_delta_pp": 0.9491,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 12.059,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.4555,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -5.5638,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.5415,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 7.1977,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 18.5671,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 3.5455,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.375,
+   "cagr": 0.0579,
+   "sharpe": 1.051,
+   "maxdd": -0.0965,
+   "capacity_cny": 55489986.67,
+   "worst_year_pp": -5.1403,
+   "top2_share": 0.7088,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 28.7974,
+    "rest_pp": 11.8315,
+    "sum_pp": 40.6289,
+    "need_rest_pp": 12.3417,
+    "need_rest_delta_pp": 0.5102,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 11.3929,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.284,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -5.1403,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.4826,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 6.8238,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 17.4045,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 3.3814,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.35,
+   "cagr": 0.0549,
+   "sharpe": 1.068,
+   "maxdd": -0.0893,
+   "capacity_cny": 59453557.14,
+   "worst_year_pp": -4.7159,
+   "top2_share": 0.7014,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_pass": 3,
+   "c1_ok": true,
+   "verdict": "CONDITIONAL",
+   "headroom": {
+    "top2_pp": 26.9788,
+    "rest_pp": 11.4852,
+    "sum_pp": 38.464,
+    "need_rest_pp": 11.5623,
+    "need_rest_delta_pp": 0.0771,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 10.7275,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.1112,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -4.7159,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.4232,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 6.4504,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 16.2513,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 3.2163,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.325,
+   "cagr": 0.052,
+   "sharpe": 1.088,
+   "maxdd": -0.0821,
+   "capacity_cny": 64026907.69,
+   "worst_year_pp": -4.2906,
+   "top2_share": 0.6932,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 25.1704,
+    "rest_pp": 11.1376,
+    "sum_pp": 36.308,
+    "need_rest_pp": 10.7873,
+    "need_rest_delta_pp": -0.3503,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 10.0629,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.9372,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -4.2906,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.3631,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 6.0775,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 15.1075,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 3.0504,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.3,
+   "cagr": 0.049,
+   "sharpe": 1.11,
+   "maxdd": -0.0749,
+   "capacity_cny": 69362483.33,
+   "worst_year_pp": -3.8645,
+   "top2_share": 0.6842,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 23.3721,
+    "rest_pp": 10.7886,
+    "sum_pp": 34.1607,
+    "need_rest_pp": 10.0166,
+    "need_rest_delta_pp": -0.772,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 9.3992,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.7619,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -3.8645,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.3024,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 5.7051,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 13.9729,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.8837,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.275,
+   "cagr": 0.0461,
+   "sharpe": 1.137,
+   "maxdd": -0.0676,
+   "capacity_cny": 75668163.64,
+   "worst_year_pp": -3.4375,
+   "top2_share": 0.674,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 21.5839,
+    "rest_pp": 10.438,
+    "sum_pp": 32.0219,
+    "need_rest_pp": 9.2502,
+    "need_rest_delta_pp": -1.1878,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 8.7363,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.5852,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -3.4375,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.2411,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 5.3332,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 12.8476,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.716,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.25,
+   "cagr": 0.0431,
+   "sharpe": 1.17,
+   "maxdd": -0.0603,
+   "capacity_cny": 83234980.0,
+   "worst_year_pp": -3.0097,
+   "top2_share": 0.6626,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 19.8058,
+    "rest_pp": 10.0863,
+    "sum_pp": 29.8921,
+    "need_rest_pp": 8.4882,
+    "need_rest_delta_pp": -1.5981,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 8.0743,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.4074,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -3.0097,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.1792,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 4.9618,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 11.7315,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.5476,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.225,
+   "cagr": 0.0401,
+   "sharpe": 1.209,
+   "maxdd": -0.0529,
+   "capacity_cny": 92483311.11,
+   "worst_year_pp": -2.5811,
+   "top2_share": 0.6495,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 18.0376,
+    "rest_pp": 9.7329,
+    "sum_pp": 27.7705,
+    "need_rest_pp": 7.7304,
+    "need_rest_delta_pp": -2.0025,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 7.4132,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.2282,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -2.5811,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.1167,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 4.5909,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 10.6244,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.3782,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.2,
+   "cagr": 0.0372,
+   "sharpe": 1.259,
+   "maxdd": -0.0455,
+   "capacity_cny": 104043725.0,
+   "worst_year_pp": -2.1516,
+   "top2_share": 0.6345,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 16.2796,
+    "rest_pp": 9.3785,
+    "sum_pp": 25.6581,
+    "need_rest_pp": 6.977,
+    "need_rest_delta_pp": -2.4015,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 6.7531,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 3.0479,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -2.1516,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 2.0536,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 4.2205,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 9.5265,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.2081,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.175,
+   "cagr": 0.0342,
+   "sharpe": 1.322,
+   "maxdd": -0.038,
+   "capacity_cny": 118907114.29,
+   "worst_year_pp": -1.7214,
+   "top2_share": 0.617,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 14.5316,
+    "rest_pp": 9.0223,
+    "sum_pp": 23.5539,
+    "need_rest_pp": 6.2278,
+    "need_rest_delta_pp": -2.7945,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 6.094,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 2.8662,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7214,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.9899,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 3.8506,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 8.4376,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 2.037,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.15,
+   "cagr": 0.0312,
+   "sharpe": 1.407,
+   "maxdd": -0.0305,
+   "capacity_cny": 138724966.67,
+   "worst_year_pp": -1.2903,
+   "top2_share": 0.5962,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 12.7936,
+    "rest_pp": 8.665,
+    "sum_pp": 21.4586,
+    "need_rest_pp": 5.483,
+    "need_rest_delta_pp": -3.182,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 5.436,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 2.6834,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.2903,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.9255,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 3.4812,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 7.3576,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.8652,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.125,
+   "cagr": 0.0282,
+   "sharpe": 1.526,
+   "maxdd": -0.0229,
+   "capacity_cny": 166469960.0,
+   "worst_year_pp": -0.8584,
+   "top2_share": 0.5712,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 11.0656,
+    "rest_pp": 8.3063,
+    "sum_pp": 19.3719,
+    "need_rest_pp": 4.7424,
+    "need_rest_delta_pp": -3.5639,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 4.779,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 2.4993,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -0.8584,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.8606,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 3.1123,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 6.2866,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.6925,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.1,
+   "cagr": 0.0252,
+   "sharpe": 1.703,
+   "maxdd": -0.0153,
+   "capacity_cny": 208087450.0,
+   "worst_year_pp": -0.4257,
+   "top2_share": 0.5405,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 9.3475,
+    "rest_pp": 7.9463,
+    "sum_pp": 17.2938,
+    "need_rest_pp": 4.0061,
+    "need_rest_delta_pp": -3.9402,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 4.1231,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 2.314,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -0.4257,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.795,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 2.744,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 5.2244,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.519,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.075,
+   "cagr": 0.0222,
+   "sharpe": 1.999,
+   "maxdd": -0.0097,
+   "capacity_cny": 277449933.33,
+   "worst_year_pp": 0.0078,
+   "top2_share": 0.5018,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 7.6394,
+    "rest_pp": 7.585,
+    "sum_pp": 15.2244,
+    "need_rest_pp": 3.274,
+    "need_rest_delta_pp": -4.311,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 3.4684,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 2.1274,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": 0.0078,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.7289,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 2.3762,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 4.171,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.3447,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.05,
+   "cagr": 0.0192,
+   "sharpe": 2.591,
+   "maxdd": -0.0062,
+   "capacity_cny": 416174900.0,
+   "worst_year_pp": 0.442,
+   "top2_share": 0.4513,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 5.9412,
+    "rest_pp": 7.2223,
+    "sum_pp": 13.1635,
+    "need_rest_pp": 2.5462,
+    "need_rest_delta_pp": -4.6761,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 2.8148,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 1.9397,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": 0.442,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.6621,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 2.0089,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 3.1264,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.1696,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.025,
+   "cagr": 0.0162,
+   "sharpe": 4.359,
+   "maxdd": -0.0029,
+   "capacity_cny": 832349800.0,
+   "worst_year_pp": 0.8771,
+   "top2_share": 0.3828,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": true
+   },
+   "year_pass": 4,
+   "c1_ok": true,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 4.2529,
+    "rest_pp": 6.8585,
+    "sum_pp": 11.1114,
+    "need_rest_pp": 1.8227,
+    "need_rest_delta_pp": -5.0358,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 2.1624,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 1.7508,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": 0.8771,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.5948,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 1.6421,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 2.0905,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.9937,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  },
+  {
+   "w": 0.0,
+   "cagr": 0.0131,
+   "sharpe": 46.428,
+   "maxdd": 0.0,
+   "capacity_cny": null,
+   "worst_year_pp": 0.8169,
+   "top2_share": 0.3405,
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": true,
+    "C1_capacity": null
+   },
+   "year_pass": 4,
+   "c1_ok": false,
+   "verdict": "ADMIT",
+   "headroom": {
+    "top2_pp": 3.0874,
+    "rest_pp": 5.9802,
+    "sum_pp": 9.0676,
+    "need_rest_pp": 1.3232,
+    "need_rest_delta_pp": -4.657,
+    "need_top2_drop_pp": null
+   },
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 1.5113,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 1.5606,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": 1.3129,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 1.5268,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 1.2759,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 1.0632,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.8169,
+     "cohorts": 4,
+     "partial": true
+    }
+   ]
+  }
+ ],
+ "w_star": 0.325,
+ "w_star_cagr": 0.052,
+ "w_star_capacity_cny": 64026907.69,
+ "w_that_clears_y3_only": 0.95,
+ "production_line_cagr": 0.10439999999999999,
+ "production_line_source": "caliber.production_cagr_lag1_pct",
+ "production_face": "results/etf_nobond_vt.json",
+ "verdict": "CASH_LEG_IS_TOO_EXPENSIVE",
+ "method_note": "cash blend is applied on daily returns (w*book + (1-w)*cash) then rebuilt into a curve; capacity scales as base/w because the cash leg consumes no ADV; Y4 is a share so cash helps only through the denominator -- the scan prints where that stops paying"
+}
