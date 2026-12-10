@@ -2,18 +2,18 @@
  "artifact": "etf_book_capacity_at_size",
  "face": "results/etf_book_capacity_at_size.json",
  "script": "scripts/etf_book_capacity_at_size.py",
- "ticket_file": "results/etf_book_order/TICKET-2026-12-08.json",
- "ticket_stem": "2026-12-08",
- "bar": "2026-12-08",
- "panel_bar": "2026-12-08",
- "evidence_cutoff": "2026-12-08",
- "book_weight": 0.431646,
- "cash_cny": 568769.3,
+ "ticket_file": "results/etf_book_order/TICKET-2026-12-10.json",
+ "ticket_stem": "2026-12-10",
+ "bar": "2026-12-10",
+ "panel_bar": "2026-12-10",
+ "evidence_cutoff": "2026-12-10",
+ "book_weight": 0.402137,
+ "cash_cny": 598306.4,
  "published": {
   "lens": "1M",
   "capital_cny": 1000000.0,
   "per_name_cny": 200000.0,
-  "impact_pct_of_adv": 0.3078
+  "impact_pct_of_adv": 0.4046
  },
  "criteria": {
   "line_pct": 1.0,
@@ -24,69 +24,63 @@
  "verdict": "ADMIT_AT_THIS_SIZE",
  "rows": [
   {
-   "sym": "510760",
-   "amount_cny": 86233.0,
-   "lots": 679,
-   "adv_cny": 577320681.96,
-   "share": 0.00014936759186755754
-  },
-  {
    "sym": "512040",
-   "amount_cny": 86273.2,
-   "lots": 706,
+   "amount_cny": 80341.8,
+   "lots": 658,
    "adv_cny": 221184338.8,
-   "share": 0.0003900511241766991
+   "share": 0.00036323457815844927
   },
   {
-   "sym": "159655",
-   "amount_cny": 86136.9,
-   "lots": 447,
-   "adv_cny": 218129218.33,
-   "share": 0.0003948893259704268
+   "sym": "159209",
+   "amount_cny": 80368.2,
+   "lots": 738,
+   "adv_cny": 93786139.42,
+   "share": 0.0008569304643249859
   },
   {
-   "sym": "513690",
-   "amount_cny": 86301.0,
-   "lots": 774,
-   "adv_cny": 98585557.15,
-   "share": 0.0008753919183992763
+   "sym": "510100",
+   "amount_cny": 80205.6,
+   "lots": 276,
+   "adv_cny": 198536001.28,
+   "share": 0.0004039851688514979
   },
   {
-   "sym": "159519",
-   "amount_cny": 86286.6,
-   "lots": 513,
-   "adv_cny": 22573420.76,
-   "share": 0.0038224866723222542
+   "sym": "159207",
+   "amount_cny": 80360.0,
+   "lots": 656,
+   "adv_cny": 128021537.05,
+   "share": 0.0006277068831873615
+  },
+  {
+   "sym": "159758",
+   "amount_cny": 80418.0,
+   "lots": 780,
+   "adv_cny": 49428969.94,
+   "share": 0.0016269406400635446
   }
  ],
  "summary": {
   "n_names": 5,
   "n_measurable": 5,
   "line_pct": 1.0,
-  "spent_cny": 431230.7,
-  "reading_pct": 0.3822,
-  "binding": "159519",
-  "headroom_cny_at_line": 1128141.8,
+  "spent_cny": 401693.6,
+  "reading_pct": 0.1627,
+  "binding": "159758",
+  "headroom_cny_at_line": 2469012.02,
   "verdict": "ADMIT_AT_THIS_SIZE",
-  "binding_amount_cny": 86286.6,
-  "headroom_multiple": 2.61609806852976,
+  "binding_amount_cny": 80418.0,
+  "headroom_multiple": 6.146505749956477,
   "unmeasurable": [],
   "rejected_amounts": []
  },
  "name_set": {
   "same_book": false,
-  "n_overlap": 1,
+  "n_overlap": 4,
   "only_in_ticket": [
-   "159519",
-   "159655",
-   "510760",
-   "513690"
+   "510100"
   ],
   "only_in_published": [
-   "159207",
-   "159209",
-   "515300",
-   "562060"
+   "515300"
   ]
  },
  "pricing": {
@@ -95,32 +89,32 @@
   "cost_per_side_bp": 13.041,
   "sell_side_bp": 13.041,
   "money": {
-   "spent_cny": 431230.7,
-   "entry_cost_cny": 562.37,
-   "exit_cost_cny": 562.37,
-   "round_trip_cost_cny": 1124.74,
+   "spent_cny": 401693.6,
+   "entry_cost_cny": 523.85,
+   "exit_cost_cny": 523.85,
+   "round_trip_cost_cny": 1047.7,
    "round_trip_cost_pct_of_order": 0.2608
   }
  },
- "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159519 占它自己成交额的 0.3822%，闸线 1.00% → **过线**。注意：准入面印的 0.3078% 是**另一组名字**量的（只有 1 个重合，它量的是 159207、159209、515300、562060），两个数不是同一把尺子上的同一件事。",
+ "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159758 占它自己成交额的 0.1627%，闸线 1.00% → **过线**。注意：准入面印的 0.4046% 是**另一组名字**量的（只有 4 个重合，它量的是 515300），两个数不是同一把尺子上的同一件事。",
  "caveats": [
   "成交额用的是闸自己的口径（收盘价×成交量，中位再取中位），是估计值而且是阶梯状的",
   "「1% ADV」是闸选的线，不是量出来的线；换线，每个数按同一比例移动",
   "这里量的是「这张单能不能从这个市场的成交额里过」，不是「下单后价格会被推到哪」：冲击成本是另一条腿（既有回测里按 8bp/边记）",
   "「装得下」不等于「免费」：pricing.money 一行给出这张单自己的双边成本（费率单源 knowledge.cost_spec，禁手抄）",
-  "放大倍数 x2.6161 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
+  "放大倍数 x6.1465 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
  ],
  "inputs": {
   "signature": {
    "daily_files": 1725,
-   "daily_bytes": 94228707,
-   "daily_newest_mtime_ns": 1796719764122312500,
+   "daily_bytes": 94345243,
+   "daily_newest_mtime_ns": 1796903217385979600,
    "daily_names_sha": "469d156b7e2bda77",
-   "ticket": "TICKET-2026-12-08.json",
-   "ticket_sha": "7f1df1d00de07933cd0a55f31707969c43c019d87187fea025c5a28abf507f4e",
-   "status_sha": "d3cf455c04034376837bc7526cad5eebbf3039df766522da62d900d16b788cce",
+   "ticket": "TICKET-2026-12-10.json",
+   "ticket_sha": "b035806bcc6c06d88e8d6100bedc93a5b37f3024570716ab87552ad07cfb8026",
+   "status_sha": "d60ef8f19b34ef661f2616ef28f844119f13196e71a5a635aa2539cb0b2808d5",
    "script_sha": "e4f175619c4030d1ced347e74936fa3c5fc7db47adc78334446e699ce34e83e0"
   },
-  "key": "bc346cbdae2082349f4e6bc7eda9b41078578ca5d10e43c7b1e3173dfd1840e6"
+  "key": "7ecbddab49b8941a2a5e91aaa61f806bfd2b7b7a4525d78cbb197080e4c7b436"
  }
 }
