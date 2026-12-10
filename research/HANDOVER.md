@@ -1164,3 +1164,15 @@ Open (honest):
 | r2494-r2495 S6 链续跑：`s6_chain_resume.py run --round 2490` 两片合计 **42→77/472**（65 腿全 rc0），期货/ETF 书面全部重定价到 2026-12-04 官方 bar；链状态 INTERRUPTED 可续（余 395 腿 ≈ 5 片） | 在飞·可续 |
 | 冒烟：r2370 的 12 FAIL 已收敛到 **837/837 PASS**（2026-12-06 00:25:31，r2495 采信不重跑） | 已修 |
 | 遗留未做：moneyflow 通道决策（源侧封锁·禁重试）；S6 余 395 腿；astock_daily 尾日采样 PASS 但全扫 75.23%，不能升格为面板判词 | 未完成·如实记 |
+
+## 5x 幂等快照 · r2725（2026-12-10 23:5x · bm-c）
+> 覆盖 r2496→r2725（上一条 5x 快照停在 r2495）。本节只列本机能核实到证据的项（近期 12-10 波为主）；未逐轮枚举=如实限定。
+
+| 产物 | 状态 |
+|---|---|
+| r2720 `scripts/repo_year_end_cash.py` + `results/repo_year_end_cash.json`：年末现金到底贵不贵 → 判词 YEAR_END_PREMIUM_FADED_OR_UNRELIABLE（近六年末最后三日平均 +1.25pp，60 万现金一次窗口只值 18~41 元；2017 那种 +714 元是旧资金面时代）；selftest 15/15 | 已发布 |
+| r2724 `smoke_test.py` 终态面修复：`_finish` 先写 finished 随后 post-summary 探针腿翻回 running，每次正常跑完留 running+死 pid → 下一轮白付第二张冒烟。正法=_TERMINAL 终态锁 + 终态写移到 post 腿之后 + 新自检腿 | 已修（未整跑验证） |
+| r2725 `scripts/etf_book_execution_exhaustion.py` + `results/etf_book_execution_exhaustion.json`：执行细节六维度（开盘切片/隔夜择时/强制持有/退出流动性/跳过退出/因果重建）全穷尽，0 可采纳杠杆，最好一维 +0.49pp/年相位不稳 → 判决 EXECUTION_LAYER_EXHAUSTED；selftest 11/11 | 已发布 |
+| 12-10 面板落地：`data/daily` 带 2026-12-10 bar（510300 收 4.0930）；r2721 落地 19:xx 死波 2,566 面；S6 全链 r2722 在飞重 derive 全链面（152/538） | 在飞·可续 |
+| ETF 复合书 12-10 最新读数：nav 0.9968（-0.32%，现金 15.7%，12 只持仓）；book_pair_blend DIVERSIFICATION_PAYS（夏普 1.120）；etf_book_dividend_credit DIVIDENDS_ARE_NOISE | 已发布 |
+| 遗留未做：r2724 冒烟终态面修复未端到端整跑验证（r2725 冒烟在跑，归下轮采信）；S6 链 152/538 未跑完，73 红未清零；执行面六维 cutoff 不统一（11-06~12-10）旧面未重算 | 未完成·如实记 |
