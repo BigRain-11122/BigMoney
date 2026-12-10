@@ -322,6 +322,17 @@ LEGS = [
     ("etf_book_industry_neutral_year_axis",
      ["python", "scripts/etf_book_industry_neutral_year_axis.py", "check"],
      ["python", "scripts/etf_book_industry_neutral_year_axis.py", "run"]),
+    # r2712: r2711 closed with "Y4's numerator is which YEAR paid, not which industry paid".
+    # This leg asks the layer above: does the same frozen gate read the BOOK or the MARKET?
+    # Two benchmarks go through the identical execution chain (same eligibility, same 20-day
+    # rebalance, same COST): a pool equal-weight (zero stock selection) and 510300 buy-and-hold.
+    # The gate is then read on the absolute series AND on book-minus-benchmark excess. Verdict:
+    # the gate reads the market's two years (pool_eq 168%, hs300 597%, both REFUSE; the book's
+    # excess 65%/58% sit inside 70%), and the book's top-2 years (2020+2025) are exactly the
+    # benchmarks' top-2 years.
+    ("etf_book_year_gate_benchmark_ruler",
+     ["python", "scripts/etf_book_year_gate_benchmark_ruler.py", "check"],
+     ["python", "scripts/etf_book_year_gate_benchmark_ruler.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

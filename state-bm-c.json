@@ -2210,7 +2210,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-"round_no": 2711,
+"round_no": 2712,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3968,5 +3968,19 @@
       "guard": "pool_dualrun / attrition / compute_audit / py_watermark NOT run this round: contention rc=3 (r1907), shared faces untouched; the data faces stay at the 15:26 slice on disk",
       "s7": "state round_no 2709->2710 (byte-level single-record patch, CRLF preserved, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled tasks parked per CEO 2026-10-17 cleanup order",
       "next": "(a) Y4 is an equity-internal clustering problem - build the industry-neutral selection (the panel's ETF names carry industry markers) and read the same frozen gate; (b) the class cap bought Y3 at a 5.8M-14.9M capacity price, so if Y3 ever binds on the production book the cheap fix is the cap, not cash - price that trade on the production candidate; (c) register the chain/smoke legs for this face in the next non-contention round"
+  },
+  "r2712": {
+    "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+    "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main 2bbeaf2e9f); orphans=0 (py_faces=6, killed=[]); contention rc0 PEER_IDLE_ALIVE (3 hosts idle, 0 attributable writes in the 45min overlap, 2 ambiguous faces = this desk's own QUANT-BLOCK-BOARD pair)",
+    "s1_smoke": "SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) reused per r2412, no second suite",
+    "s05": "fleet/orders 119 vs ack 392 -> unacked=[]; group decisions.md (subsidiaries/cph4) 256,527B sha16 1915b1bb5e78460c == watermark -> zero action; inbox unread 0",
+    "product": "scripts/etf_book_year_gate_benchmark_ruler.py + results/etf_book_year_gate_benchmark_ruler.json + research/ETF_BOOK_YEAR_GATE_BENCHMARK_RULER.md + qa/year-gate-benchmark-ruler-r2712.md + chain leg + smoke leg",
+    "product_read": "the frozen Y4 gate read on three series and two excess series: the book's top-2 share is 79.52% (2025+2020), the SAME gate on a pool equal-weight is 168.37% and on 510300 is 597.21% -- both benchmarks REFUSE themselves -- while book-minus-benchmark excess is 65.04% (pool_eq) and 58.37% (hs300), inside the 70% line. The book's top-2 years are exactly the benchmarks' top-2 years (2/2). Verdict Y4_IS_THE_MARKET_TABLE: the gate's numerator is the market's two years, not this book's own year concentration. Honest caveat kept on the page: the pool_eq excess (65.04%) sits near the line and its top-2 is 2025+2026, so the excess itself leans on the last two years.",
+    "verify": "selftest 10/10 PASS; run rc0 39.2s join=True (0.1289/0.903 at published precision, drift 0.0); check rc0 CHECK OK cell=N35_R20 book_top2=0.7952 pool_eq_abs=1.6837 pool_eq_excess=0.6504; render rc0 (2800B page); s6_chain_bmc --selftest 20/20 PASS with the new leg registered, and the detached slice itself ran the new leg: 'leg 35/535 ... rc=0 1.1s CHECK OK ... Y4_IS_THE_MARKET_TABLE'",
+    "self_caught": "(a) selftest L4 compared the equal-weight arm against a single-name curve without the eligibility gate in the way: MIN_HIST=120 meant the 120-bar fixture never became eligible, so the arm was flat at 1.0 and the leg failed at 0.062 -- added min_hist/min_amt pass-through (production default unchanged) and pinned the arm to the single-name curve; (b) L5/L6 fixtures put the +100% on close while the execution chain reads open-to-open, so the arm measured 1.0 instead of 1.5 -- fixed the fixture opens; (c) the first drawdown of the first-turnover cost assertion used turnover 2.0, but weights sum to 1.0 so the first buy from cash is turnover 1.0 -- assertion corrected, not the code",
+    "guard": "pool_dualrun ZERO-DRIFT (750, streak 51, cutoff 2026-12-09 05:03:19); attrition CLEAN (4 ledgers, 3 historical shrinks healed); compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (gpu_unauthorized = uv python.exe at 0% GPU util, session toolchain; supply floor is calendar, the gate words are the same ones this round shows are market-shaped); py_watermark py_low_board_clear",
+    "s6": "detached slice charged against round 2676 at 17:32 (pythonw Tools/run_chain_detached.py results/_s6chain_r2712.out.txt 2676 60 600); first attempt with round=2712 was honestly refused (no chain_start for that round) -> rerun with the round that has one",
+    "s7": "state round_no 2711->2712 (byte-level value patch + single-record insert, CRLF preserved, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled tasks parked per CEO 2026-10-17 cleanup order",
+    "next": "(a) the excess top-2 is 2025+2026, i.e. the alpha itself leans on the last two years -- measure whether that is a 2025/2026 commodity+equity regime gift or a persistent edge (rolling 24m windows); (b) the gate question this round answers is 'what does Y4 measure', NOT 'what should replace it' -- any change of the gate needs its own prereg; (c) put the same three-series ruler on the 20M ladder books (r2702 rung 3/6) to see whether the capacity path's Y4 is market-shaped too"
   }
 }

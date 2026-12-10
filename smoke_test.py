@@ -18417,7 +18417,12 @@ def _finish() -> int:
             # every rung's gate word, asserts the cap is respected in the last book, and
             # that the coverage counts add up to the panel size.
             ("the width book's industry-cap gate recomputes",
-             [sys.executable, "scripts/etf_book_industry_neutral_year_axis.py", "check"])):
+             [sys.executable, "scripts/etf_book_industry_neutral_year_axis.py", "check"]),
+            # r2712: the same frozen year gate read on the book, on a pool equal-weight, on
+            # 510300, and on the two excess series. The leg recomputes the verdict from the
+            # stored readings, so a gate line or a benchmark that moves goes red here.
+            ("the width book's year gate reads the market table",
+             [sys.executable, "scripts/etf_book_year_gate_benchmark_ruler.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",
