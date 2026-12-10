@@ -268,12 +268,6 @@ def build(led, prices, prices_held, capital=None):
         switch["held_bar"] = held_bar
         switch["held_names"] = held.get("names")
 
-    led_bars = led.get("bars") or []
-    last = led_bars[-1] if led_bars else {}
-    bench = ((led.get("benchmark") or {}).get("bars") or [])
-    blast = bench[-1] if bench else {}
-    sig = (led.get("benchmark") or {}).get("significance") or {}
-
     cost_cny = _num(pf.get("cost_cny"))
     out = {
         "schema": SCHEMA,
@@ -314,23 +308,7 @@ def build(led, prices, prices_held, capital=None):
             "invested_pct": round(100.0 * invested / cap, 4),
         },
         "switch_ticket": switch,
-        "ledger_record": {
-            "bars": len(led_bars),
-            "seed_bar": (led.get("seed") or {}).get("bar"),
-            "nav": last.get("nav"),
-            "return_pct": round(100.0 * (last.get("nav") - 1.0), 4) if last.get("nav") else None,
-            "book_dd_pct": round(100.0 * last["dd"], 4) if last.get("dd") is not None else None,
-            "basket_nav": blast.get("nav"),
-            "basket_return_pct": round(100.0 * (blast.get("nav") - 1.0), 4)
-                                 if blast.get("nav") else None,
-            "excess_pp": round(100.0 * blast["excess"], 4) if blast.get("excess") is not None else None,
-            "noise_band_pp_at_published": sig.get("noise_band_pp_at_published"),
-            "verdict": "READING_INSIDE_NOISE_BAND"
-                       if sig.get("noise_band_pp_at_published") is not None
-                       and blast.get("excess") is not None
-                       and abs(100.0 * blast["excess"]) < sig["noise_band_pp_at_published"]
-                       else "OUTSIDE_NOISE_BAND",
-        },
+        "ledger_record": _ledger_record(led),
         "verdict": verdict,
         "caveats": [
             "the ETF pool is today's listed set: survivorship still sits in the equity sleeve",
@@ -345,9 +323,94 @@ def build(led, prices, prices_held, capital=None):
     return out, None
 
 
+# ------------------------------------------------------------------ helpers (face shape)
+def _ledger_record(led):
+    """The ledger's own track record -- identical on a ticket and on an empty face."""
+    led_bars = led.get("bars") or []
+    last = led_bars[-1] if led_bars else {}
+    bench = ((led.get("benchmark") or {}).get("bars") or [])
+    blast = bench[-1] if bench else {}
+    sig = (led.get("benchmark") or {}).get("significance") or {}
+    return {
+        "bars": len(led_bars),
+        "seed_bar": (led.get("seed") or {}).get("bar"),
+        "nav": last.get("nav"),
+        "return_pct": round(100.0 * (last.get("nav") - 1.0), 4) if last.get("nav") else None,
+        "book_dd_pct": round(100.0 * last["dd"], 4) if last.get("dd") is not None else None,
+        "basket_nav": blast.get("nav"),
+        "basket_return_pct": round(100.0 * (blast.get("nav") - 1.0), 4)
+                             if blast.get("nav") else None,
+        "excess_pp": round(100.0 * blast["excess"], 4) if blast.get("excess") is not None else None,
+        "noise_band_pp_at_published": sig.get("noise_band_pp_at_published"),
+        "verdict": "READING_INSIDE_NOISE_BAND"
+                   if sig.get("noise_band_pp_at_published") is not None
+                   and blast.get("excess") is not None
+                   and abs(100.0 * blast["excess"]) < sig["noise_band_pp_at_published"]
+                   else "OUTSIDE_NOISE_BAND",
+    }
+
+
+def build_no_pending(led):
+    """The face when the ledger has nothing pending.
+
+    r2734: the writer used to refuse to write here, so `check` compared a sheet from an
+    older ledger against today's sha and stayed red for ever (r2522: the repair path
+    blocked by the writer's own no-op door). This face keeps the ledger fingerprint and
+    the record, and says in one line that there is nothing to buy today.
+    """
+    led_bars = led.get("bars") or []
+    last = led_bars[-1] if led_bars else {}
+    cutoff = last.get("bar") or (led.get("seed") or {}).get("bar")
+    out = {
+        "schema": SCHEMA,
+        "generated": _now_iso(),
+        "evidence_cutoff": cutoff,
+        "capital_cny": None,
+        "source": {
+            "ledger": os.path.relpath(LEDGER, ROOT).replace("\\", "/"),
+            "ledger_sha16": _sha16(LEDGER) if os.path.exists(LEDGER) else None,
+            "decided_bar": None,
+            "config": {k: (led.get("config") or {}).get(k) for k in
+                       ("n_hold", "rebal", "cost_per_side", "vol_target")},
+        },
+        "decision": None,
+        "pricing": None,
+        "target_ticket": {"rows": [], "legs": 0},
+        "switch_ticket": None,
+        "ledger_record": _ledger_record(led),
+        "verdict": "NO_PENDING_DECISION",
+        "sentence": "the 12-name ledger has no pending decision (%s): there is no ticket "
+                    "to work today; the last ticket on file is for an earlier bar and is "
+                    "not actionable" % (cutoff or "no bar"),
+        "caveats": [
+            "an empty ticket is a state, not a reading: it says nothing about the book",
+            "the ledger's own record below is carried verbatim and is not re-priced here",
+        ],
+    }
+    return out
+
+
+def _publish(out):
+    os.makedirs(os.path.dirname(RESULT), exist_ok=True)
+    with open(RESULT, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(out, fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    os.makedirs(os.path.dirname(PAGE), exist_ok=True)
+    with open(PAGE, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(zh_page(out))
+
+
 # ------------------------------------------------------------------ cross check
 def cross_check(o, led=None):
     """Two independent arithmetic identities the sheet must satisfy."""
+    if o.get("verdict") == "NO_PENDING_DECISION":
+        # An honest empty face: no rows by construction, but the claim it makes has to
+        # be the claim it holds -- an empty ticket that carries a ticket is a lie.
+        if (o.get("target_ticket") or {}).get("rows") or (o.get("decision") or {}).get("bar"):
+            return "MISMATCH", [{"what": "a no-pending face carries a ticket"}]
+        if not (o.get("source") or {}).get("ledger_sha16"):
+            return "MISMATCH", [{"what": "a no-pending face names no ledger"}]
+        return "MATCH", []
     problems = []
     tt = o.get("target_ticket") or {}
     rows = tt.get("rows") or []
@@ -388,7 +451,16 @@ def run(capital=None):
     bar = pf.get("decided_bar")
     names = pf.get("pending_names") or []
     if not bar or not names:
-        print("NO_FACE: ledger has no pending_fill (nothing decided yet)", flush=True)
+        # r2734: a writer that refuses to write leaves the checker red for ever (r2522).
+        # The honest product is a face that says there is nothing pending and carries the
+        # ledger's own fingerprint, so yesterday's ticket cannot be read as today's.
+        out = build_no_pending(led)
+        st, detail = cross_check(out, led)
+        out["cross_check"] = {"status": st, "detail": detail}
+        _publish(out)
+        print("NO_FACE: ledger has no pending_fill (nothing decided yet) -- wrote the "
+              "NO_PENDING face (ledger %s)" % (out["source"]["ledger_sha16"] or "no sha"),
+              flush=True)
         return 3
     books = led.get("books") or {}
     held_bar = None
@@ -416,12 +488,7 @@ def run(capital=None):
         print("CROSS_CHECK FAILED: %s" % json.dumps(detail, ensure_ascii=False), flush=True)
         return 2
     os.makedirs(os.path.dirname(RESULT), exist_ok=True)
-    with open(RESULT, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(out, fh, ensure_ascii=False, indent=1)
-        fh.write("\n")
-    os.makedirs(os.path.dirname(PAGE), exist_ok=True)
-    with open(PAGE, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(zh_page(out))
+    _publish(out)
     tt = out["target_ticket"]
     print("OK forward ticket written: %d legs, verdict=%s" % (tt["legs"], out["verdict"]), flush=True)
     print("   capital %.0f | invested %.0f (%.2f%%) | cash %.0f (%.2f%%)"
@@ -462,6 +529,36 @@ def check():
 
 # ------------------------------------------------------------------ page
 def zh_page(o):
+    if o.get("verdict") == "NO_PENDING_DECISION":
+        lr = o.get("ledger_record") or {}
+        return "\n".join([
+            "# 12 名账本自己的整手单（今天没有待办决策）",
+            "",
+            "> 生成 %s · 截止 bar **%s** · 账本指纹 %s"
+            % (o.get("generated"), o.get("evidence_cutoff"),
+               (o.get("source") or {}).get("ledger_sha16")),
+            "",
+            "**判词：%s**" % o.get("verdict"),
+            "",
+            o.get("sentence") or "",
+            "",
+            "## 账本自己的战绩（原样搬运，不在本页重新定价）",
+            "",
+            "| 项 | 读数 |",
+            "|---|---|",
+            "| 已记 bar 数 | %s |" % lr.get("bars"),
+            "| 起点 bar | %s |" % lr.get("seed_bar"),
+            "| 净值 | %s |" % lr.get("nav"),
+            "| 累计收益 | %s%% |" % lr.get("return_pct"),
+            "| 回撤 | %s%% |" % lr.get("book_dd_pct"),
+            "| 对照篮子收益 | %s%% |" % lr.get("basket_return_pct"),
+            "| 超额 | %s pp |" % lr.get("excess_pp"),
+            "| 噪声带 | %s pp |" % lr.get("noise_band_pp_at_published"),
+            "| 读数判词 | %s |" % lr.get("verdict"),
+            "",
+            "## 诚实注记",
+            "",
+        ] + ["- %s" % c for c in (o.get("caveats") or [])]) + "\n"
     tt = o.get("target_ticket") or {}
     lr = o.get("ledger_record") or {}
     sw = o.get("switch_ticket") or {}
@@ -643,6 +740,17 @@ def selftest():
         verdict_for(r12, i12, 1000000.0, 0.842784) == "TRADABLE_AT_1000000")
     leg("L18b that sheet really sits ~15.8%% in cash",
         abs((1000000.0 - i12) / 1000000.0 - 0.1572) < 0.01)
+    # L19/L20 r2734: an empty face is a state, and the state must be the state it claims
+    empty_ok = {"verdict": "NO_PENDING_DECISION",
+                "target_ticket": {"rows": [], "legs": 0},
+                "decision": None,
+                "source": {"ledger_sha16": "0123456789abcdef"}}
+    leg("L19 a no-pending face passes when it carries no ticket",
+        cross_check(empty_ok)[0] == "MATCH")
+    empty_bad = json.loads(json.dumps(empty_ok))
+    empty_bad["target_ticket"]["rows"] = list(rows)
+    leg("L20 the same face fails when a ticket rides inside it",
+        cross_check(empty_bad)[0] == "MISMATCH")
 
     print("selftest %d/%d PASS" % (ok, ok + fail), flush=True)
     return 0 if fail == 0 else 1

@@ -1,12 +1,12 @@
 {
  "kind": "etf_book_width_fit",
  "script": "scripts/etf_book_width_fit.py",
- "generated": "2026-12-10T08:40:52",
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-11T03:58:04",
+ "evidence_cutoff": "2026-12-10",
  "decision_bar": "2026-12-09",
  "amount_window_end": "2026-12-09",
  "amount_window_bars": 20,
- "panel_last_bar": "2026-12-09",
+ "panel_last_bar": "2026-12-10",
  "bar_source": "ticket_decision_bar",
  "pricing": {
   "mode": "ticket_row",
@@ -27,16 +27,16 @@
  "gate_live_picks": [
   "512040",
   "159209",
-  "510100",
+  "515300",
   "159207",
   "159758"
  ],
  "ticket": {
-  "path": "results/etf_book_order/TICKET-2026-12-09.json",
+  "path": "results/etf_book_order/TICKET-2026-12-10.json",
   "asof": null,
   "decision_bar": "2026-12-09",
   "amount_window_end": "2026-12-09",
-  "panel_last_bar": "2026-12-09",
+  "panel_last_bar": "2026-12-10",
   "nav_cny": 1000000.0,
   "widths": [
    5,
@@ -48,7 +48,7 @@
   ]
  },
  "ticket_agreement": {
-  "ticket_face": "results/etf_book_order/TICKET-2026-12-09.json",
+  "ticket_face": "results/etf_book_order/TICKET-2026-12-10.json",
   "decision_bar": "2026-12-09",
   "checks": [
    {
@@ -110,7 +110,7 @@
   "gate_picks": [
    "512040",
    "159209",
-   "510100",
+   "515300",
    "159207",
    "159758"
   ],
@@ -118,11 +118,10 @@
    "159207",
    "159209",
    "159758",
-   "510100",
    "512040"
   ],
-  "shared_n": 5,
-  "note": "准入闸的容量读数在它自己的排名上算（5 只），本表在票面决策日排名上算（5 只），两边共同名字 5 只：两个数回答的是两个问题，不得相加，也不得把闸的读数当成「本书装不装得下」。",
+  "shared_n": 4,
+  "note": "准入闸的容量读数在它自己的排名上算（5 只），本表在票面决策日排名上算（5 只），两边共同名字 4 只：两个数回答的是两个问题，不得相加，也不得把闸的读数当成「本书装不装得下」。",
   "same_rule_on_this_book": {
    "rule": "per-name impact <= 1.00% of that name's ADV",
    "gate_verdict": "ADMIT",
@@ -132,7 +131,7 @@
    "book_fits": true,
    "gate_fits": true,
    "status": "SAME_VERDICT",
-   "sentence": "同一条规矩（单名冲击 ≤ 1.00% ADV）分别读两本书：闸的 5 只 0.4046% → 过线，本册的 5 只 0.4046% → 过线 —— **结论相同**。所以那 1/5 的重合差不改今天的判断：闸拒的和本册被拒的是同一件事（每名买太多），要改的是宽度或单子大小，不是名册。"
+   "sentence": "同一条规矩（单名冲击 ≤ 1.00% ADV）分别读两本书：闸的 5 只 0.4046% → 过线，本册的 5 只 0.4046% → 过线 —— **结论相同**。所以那 1/5 的重合差不改这张单的判断：闸拒的和本册被拒的是同一件事（每名买太多），要改的是宽度或单子大小，不是名册。"
   }
  },
  "live_picks": [
@@ -395,6 +394,6 @@
   "ADV is the gate's own reading: median of the slot's last 20 values of `close x volume` (itself a rolling 20-bar median), so both steps are causal.",
   "The binding slot is the worst ADV among the n names, never their sum: an equal-weight book must fill its worst name.",
   "A name whose ADV cannot be read makes that width's weakest-slot reading incomplete, and it is listed rather than silently dropped.",
-  "The ranking bar and the turnover window both end on the TICKET's decision bar (2026-12-09); the panel runs to 2026-12-09. Numbers from the two bars are not interchangeable."
+  "The ranking bar and the turnover window both end on the TICKET's decision bar (2026-12-09); the panel runs to 2026-12-10. Numbers from the two bars are not interchangeable."
  ]
 }
