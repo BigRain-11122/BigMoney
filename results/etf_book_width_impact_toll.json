@@ -1,0 +1,873 @@
+{
+ "schema": "etf-book-width-impact-toll/v1",
+ "generated": "2026-12-10T15:47:29+08:00",
+ "evidence_cutoff": "2026-12-09",
+ "source": {
+  "wide_frontier": "results/etf_capacity_frontier_wide.json",
+  "wide_sha16": "dd7727635f781d31",
+  "year_gate": "results/etf_book_width_year_gate.json",
+  "year_gate_sha16": "a3edf66b7d5d7944",
+  "ladder_toll": "results/etf_book_ladder_r6_holding_toll.json",
+  "ladder_toll_sha16": "fcb63cb4aac736af",
+  "ticket_rung3": "results/etf_book_ladder_ticket_impact.json",
+  "ticket_rung3_sha16": "58d77a39852c32b0",
+  "engine": "R.open_to_open_equity via T.cost_fn_for / C.ImpactCost",
+  "panel_flips_repaired": 169
+ },
+ "criteria": {
+  "cell": "N35_R20",
+  "n_hold": 35,
+  "rebal": 20,
+  "vol_target": null,
+  "k_values": [
+   5.0,
+   10.0,
+   20.0
+  ],
+  "base_bp": 10.0,
+  "repro_tol": 0.005,
+  "toll_small_pp": -0.5,
+  "toll_eats_pp": -1.5,
+  "same_band": 0.1,
+  "capacity_floor_cny": 20000000.0
+ },
+ "target": {
+  "cell": "N35_R20",
+  "ceiling_cny": 20808745.0,
+  "ceiling_source": "results/etf_capacity_frontier_wide.json::cells[N35_R20].aum_5pct",
+  "n_picks": 35,
+  "picks": [
+   "510760",
+   "512040",
+   "159655",
+   "513690",
+   "159519",
+   "513650",
+   "510210",
+   "562060",
+   "513630",
+   "159207",
+   "513500",
+   "511180",
+   "513190",
+   "513140",
+   "159612",
+   "159569",
+   "513920",
+   "159549",
+   "159996",
+   "510980",
+   "561300",
+   "520550",
+   "510100",
+   "515300",
+   "517900",
+   "159281",
+   "159561",
+   "159525",
+   "510230",
+   "159307",
+   "513800",
+   "159758",
+   "159547",
+   "513080",
+   "513950"
+  ],
+  "scale": 1.0,
+  "decided_bar": "2026-11-11",
+  "is_decision_bar": true,
+  "published": {
+   "cagr": 0.129,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "turnover": 0.93,
+   "aum_1pct": 4161749.0,
+   "aum_5pct": 20808745.0
+  }
+ },
+ "join": {
+  "ok": true,
+  "cell": "N35_R20",
+  "cagr_published": 0.129,
+  "cagr_rerun": 0.1289,
+  "cagr_rel_drift": 0.00077519,
+  "cagr_pub_drift": 0.0,
+  "sharpe_published": 0.903,
+  "sharpe_rerun": 0.903,
+  "sharpe_rel_drift": 0.0,
+  "sharpe_pub_drift": 0.0,
+  "turnover_published": 0.93,
+  "turnover_rerun": 0.934,
+  "turnover_rel_drift": 0.00430108,
+  "turnover_pub_drift": 0.0,
+  "tol": 0.005,
+  "gate": "relative drift at the published precision",
+  "config": {
+   "n_hold": 35,
+   "rebal": 20,
+   "vol_target": null,
+   "cost_bp": 10.0
+  }
+ },
+ "flat": {
+  "cagr_full": 0.1289,
+  "cagr_oos": 0.2367,
+  "maxdd_full": -0.2608,
+  "sharpe_full": 0.903,
+  "turnover_per_decision": 0.934,
+  "n_hold": 35,
+  "rebal": 20
+ },
+ "entry": {
+  "priced_on_bar": "2026-11-11",
+  "is_decision_bar": true,
+  "nav_cny": 20808745.0,
+  "invested_cny": 20808744.95,
+  "cash_cny": 0.05,
+  "n_names": 35,
+  "rows": [
+   {
+    "symbol": "510760",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 598154099.3,
+    "participation": 0.00099395,
+    "missing_adv": false
+   },
+   {
+    "symbol": "512040",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 227457376.8,
+    "participation": 0.00261383,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159655",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 199274957.0,
+    "participation": 0.00298349,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513690",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 96135542.3,
+    "participation": 0.00618435,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159519",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 26963505.9,
+    "participation": 0.02204964,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513650",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 520151672.2,
+    "participation": 0.001143,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510210",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 904172555.2,
+    "participation": 0.00065755,
+    "missing_adv": false
+   },
+   {
+    "symbol": "562060",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 65020852.9,
+    "participation": 0.00914377,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513630",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 274366536.9,
+    "participation": 0.00216694,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159207",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 125920694.7,
+    "participation": 0.00472151,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513500",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 360061424.6,
+    "participation": 0.00165121,
+    "missing_adv": false
+   },
+   {
+    "symbol": "511180",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 1980570985.9,
+    "participation": 0.00030018,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513190",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 343251947.2,
+    "participation": 0.00173207,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513140",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 52688334.0,
+    "participation": 0.01128401,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159612",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 34549731.1,
+    "participation": 0.01720811,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159569",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 76441448.2,
+    "participation": 0.00777766,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513920",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 80126703.3,
+    "participation": 0.00741994,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159549",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 20876018.2,
+    "participation": 0.02847936,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159996",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 40514255.8,
+    "participation": 0.01467473,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510980",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 114647934.6,
+    "participation": 0.00518575,
+    "missing_adv": false
+   },
+   {
+    "symbol": "561300",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 55301664.5,
+    "participation": 0.01075077,
+    "missing_adv": false
+   },
+   {
+    "symbol": "520550",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 46123735.7,
+    "participation": 0.01289001,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510100",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 203786594.9,
+    "participation": 0.00291744,
+    "missing_adv": false
+   },
+   {
+    "symbol": "515300",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 129982447.7,
+    "participation": 0.00457397,
+    "missing_adv": false
+   },
+   {
+    "symbol": "517900",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 30196719.6,
+    "participation": 0.01968875,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159281",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 26657718.5,
+    "participation": 0.02230257,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159561",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 89787682.0,
+    "participation": 0.00662157,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159525",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 31607689.9,
+    "participation": 0.01880984,
+    "missing_adv": false
+   },
+   {
+    "symbol": "510230",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 112668159.8,
+    "participation": 0.00527687,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159307",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 98331682.4,
+    "participation": 0.00604623,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513800",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 84366324.9,
+    "participation": 0.00704707,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159758",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 52945158.9,
+    "participation": 0.01122927,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159547",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 140254694.1,
+    "participation": 0.00423897,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513080",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 54741352.5,
+    "participation": 0.01086081,
+    "missing_adv": false
+   },
+   {
+    "symbol": "513950",
+    "weight": 0.0285714286,
+    "notional_cny": 594535.57,
+    "adv_cny": 26211138.6,
+    "participation": 0.02268255,
+    "missing_adv": false
+   }
+  ],
+  "totals": {
+   "k_5": {
+    "impact_bp_side_weighted": 4.3075,
+    "cost_bp": 14.3075,
+    "cost_cny": 29772.13
+   },
+   "k_10": {
+    "impact_bp_side_weighted": 8.615,
+    "cost_bp": 18.615,
+    "cost_cny": 38735.52
+   },
+   "k_20": {
+    "impact_bp_side_weighted": 17.23,
+    "cost_bp": 27.23,
+    "cost_cny": 56662.29
+   }
+  },
+  "today_variant": {
+   "priced_on_bar": "2026-12-09",
+   "rows": [
+    {
+     "symbol": "510760",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 540544854.6,
+     "participation": 0.00109988,
+     "missing_adv": false
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 219438523.9,
+     "participation": 0.00270935,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159655",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 183454209.0,
+     "participation": 0.00324078,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513690",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 92527531.1,
+     "participation": 0.0064255,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159519",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 16907903.6,
+     "participation": 0.03516318,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513650",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 488569272.9,
+     "participation": 0.00121689,
+     "missing_adv": false
+    },
+    {
+     "symbol": "510210",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 821770244.1,
+     "participation": 0.00072348,
+     "missing_adv": false
+    },
+    {
+     "symbol": "562060",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 57922889.6,
+     "participation": 0.01026426,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513630",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 202023308.8,
+     "participation": 0.00294291,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 144958717.7,
+     "participation": 0.00410141,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 239220545.7,
+     "participation": 0.0024853,
+     "missing_adv": false
+    },
+    {
+     "symbol": "511180",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 2132152736.9,
+     "participation": 0.00027884,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513190",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 310525863.6,
+     "participation": 0.00191461,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513140",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 44064834.5,
+     "participation": 0.01349229,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159612",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 25404031.5,
+     "participation": 0.0234032,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159569",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 62543190.4,
+     "participation": 0.009506,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513920",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 58630814.8,
+     "participation": 0.01014033,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159549",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 22779224.4,
+     "participation": 0.0260999,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159996",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 53140448.5,
+     "participation": 0.011188,
+     "missing_adv": false
+    },
+    {
+     "symbol": "510980",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 82472942.5,
+     "participation": 0.00720886,
+     "missing_adv": false
+    },
+    {
+     "symbol": "561300",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 38367443.9,
+     "participation": 0.01549583,
+     "missing_adv": false
+    },
+    {
+     "symbol": "520550",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 42263445.1,
+     "participation": 0.01406737,
+     "missing_adv": false
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 171933117.0,
+     "participation": 0.00345795,
+     "missing_adv": false
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 127638038.2,
+     "participation": 0.00465798,
+     "missing_adv": false
+    },
+    {
+     "symbol": "517900",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 25158896.4,
+     "participation": 0.02363123,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159281",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 28267660.6,
+     "participation": 0.02103236,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159561",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 84398971.1,
+     "participation": 0.00704435,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159525",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 28446164.2,
+     "participation": 0.02090038,
+     "missing_adv": false
+    },
+    {
+     "symbol": "510230",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 88063398.5,
+     "participation": 0.00675122,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159307",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 85406896.2,
+     "participation": 0.00696121,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513800",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 89325471.2,
+     "participation": 0.00665583,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159758",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 49795171.2,
+     "participation": 0.01193962,
+     "missing_adv": false
+    },
+    {
+     "symbol": "159547",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 130979723.3,
+     "participation": 0.00453914,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513080",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 58301517.3,
+     "participation": 0.0101976,
+     "missing_adv": false
+    },
+    {
+     "symbol": "513950",
+     "weight": 0.0285714286,
+     "notional_cny": 594535.57,
+     "adv_cny": 22190996.8,
+     "participation": 0.02679175,
+     "missing_adv": false
+    }
+   ],
+   "totals": {
+    "k_5": {
+     "impact_bp_side_weighted": 4.5814,
+     "cost_bp": 14.5814,
+     "cost_cny": 30342.02
+    },
+    "k_10": {
+     "impact_bp_side_weighted": 9.1628,
+     "cost_bp": 19.1628,
+     "cost_cny": 39875.29
+    },
+    "k_20": {
+     "impact_bp_side_weighted": 18.3255,
+     "cost_bp": 28.3255,
+     "cost_cny": 58941.83
+    }
+   }
+  },
+  "money": {
+   "annual_net_target_flat_cny": 2682247.2305,
+   "annual_net_baseline_flat_cny": 172414.6424,
+   "annual_extra_flat_cny": 2509832.5881
+  },
+  "payback_days_k10": 3.89,
+  "payback_flag": "ONE_OFF_IS_A_WEEK"
+ },
+ "arms": [
+  {
+   "cagr_full": 0.1231,
+   "cagr_oos": 0.2293,
+   "maxdd_full": -0.2646,
+   "sharpe_full": 0.868,
+   "turnover_per_decision": 0.934,
+   "k_bp": 5.0,
+   "retention_full": 0.955004,
+   "delta_pp_vs_flat": -0.58,
+   "annual_toll_cny": 120690.721
+  },
+  {
+   "cagr_full": 0.1173,
+   "cagr_oos": 0.2219,
+   "maxdd_full": -0.2684,
+   "sharpe_full": 0.833,
+   "turnover_per_decision": 0.934,
+   "n_decisions": 84,
+   "impact_bp_side_mean": 9.5439,
+   "impact_bp_side_p95": 11.6624,
+   "participation_max": 0.109506,
+   "participation_p95": 0.05292115,
+   "participation_median": 0.008325,
+   "missing_adv_decisions": 0,
+   "k_bp": 10.0,
+   "retention_full": 0.910008,
+   "delta_pp_vs_flat": -1.16,
+   "annual_toll_cny": 241381.442
+  },
+  {
+   "cagr_full": 0.1058,
+   "cagr_oos": 0.2072,
+   "maxdd_full": -0.2759,
+   "sharpe_full": 0.762,
+   "turnover_per_decision": 0.934,
+   "k_bp": 20.0,
+   "retention_full": 0.820791,
+   "delta_pp_vs_flat": -2.31,
+   "annual_toll_cny": 480682.0095
+  }
+ ],
+ "routes": [
+  {
+   "route": "baseline",
+   "label": "基线书（12 名·8% 波动目标）",
+   "ceiling_cny": 1792252.0,
+   "flat_cagr": 0.0962,
+   "maxdd_full": -0.1132,
+   "k10_cagr": 0.0917,
+   "k10_toll_pp": -0.45,
+   "net_annual_k10_cny": 164349.5084,
+   "entry_bp_k10": 14.1211,
+   "source": "results/etf_book_ladder_ticket_impact.json::baseline"
+  },
+  {
+   "route": "ladder_r3",
+   "label": "梯子第 3 级（12 名·9.42M）",
+   "ceiling_cny": 9422421.0,
+   "flat_cagr": 0.096,
+   "maxdd_full": -0.1132,
+   "k10_cagr": 0.0857,
+   "k10_toll_pp": -1.03,
+   "net_annual_k10_cny": 807501.4797,
+   "entry_bp_k10": 17.6288,
+   "entry_cny_k10": 13849.43,
+   "source": "results/etf_book_ladder_ticket_impact.json::target"
+  },
+  {
+   "route": "ladder_r6",
+   "label": "梯子第 6 级（12 名·22.9M）",
+   "ceiling_cny": 22944115.0,
+   "flat_cagr": 0.0957,
+   "maxdd_full": -0.1132,
+   "k10_cagr": 0.0796,
+   "k10_toll_pp": -1.61,
+   "net_annual_k10_cny": 1826351.554,
+   "entry_bp_k10": 21.6701,
+   "entry_cny_k10": 43996.33,
+   "source": "results/etf_book_ladder_r6_holding_toll.json::target"
+  },
+  {
+   "route": "width_n35",
+   "label": "宽度 N35_R20（35 名·20.8M·无波动目标）",
+   "ceiling_cny": 20808745.0,
+   "flat_cagr": 0.1289,
+   "maxdd_full": -0.2608,
+   "k10_cagr": 0.1173,
+   "k10_toll_pp": -1.16,
+   "net_annual_k10_cny": 2440865.7885,
+   "entry_bp_k10": 18.615,
+   "entry_cny_k10": 38735.52,
+   "source": "results/etf_book_width_impact_toll.json::target"
+  }
+ ],
+ "compare": {
+  "per_yuan_vs_r6": "WIDTH_IS_THE_CHEAPER_PER_YUAN",
+  "per_yuan_ratio_vs_r6": 0.720497,
+  "net_money_leader": {
+   "route": "width_n35",
+   "net_annual_k10_cny": 2440865.7885
+  },
+  "entry_bp_vs_r6": 0.859018
+ },
+ "year_gate": {
+  "source": "results/etf_book_width_year_gate.json",
+  "source_sha16": "a3edf66b7d5d7944",
+  "cell": "N35_R20",
+  "gate_verdict": "REFUSE",
+  "checks": {
+   "Y1_positive_years_share": true,
+   "Y2_median_positive": true,
+   "Y3_worst_year": false,
+   "Y4_top2_share": false,
+   "C1_capacity": true
+  },
+  "worst_year_pp": -15.4594,
+  "top2_share": 0.7952,
+  "capacity_cny": 20808745.0
+ },
+ "verdict": "K_DEPENDENT",
+ "toll_words": [
+  "price",
+  "price",
+  "eats"
+ ],
+ "elapsed_sec": 50.9,
+ "sentences": [
+  "宽度路线 N35_R20（20,808,745 元，35 名等权、不降杠杆）自己的平成本年化 12.89%；把这本书按它自己的容量重放 84 次历史决策，k=10 的平方根冲击把年化压到 11.73%（保留 91.0%），一年少赚 241,381 元。",
+  "三档 k 的持有费落在不同档位（k_5 -0.58pp / k_10 -1.16pp / k_20 -2.31pp）：冲击系数本机没有标定，这条面不挑一个好看的说。",
+  "进场成本：一次性 18.615 bp（38,736 元，最挤名字参与率 2.85%），按平成本多出来的年收益回本 3.89 个交易日。",
+  "和梯子末级（22.9M，k=10 持有费 -1.61pp）同尺比每元钱：宽度 -1.16pp，比值 0.720，判 WIDTH_IS_THE_CHEAPER_PER_YUAN——同样的容量工作，宽度按名字摊得更薄。",
+  "净钱：k=10 下宽度书一年约 2,440,866 元，是四条路线里最多的（多出来的不是免费的——它的最大回撤 -26.1%，而基线书是 -11.3%）。",
+  "但冻结年门对这本书的判词是 **REFUSE**：最差年 -15.46pp（地板 -15.0）、前两年占比 79.5%（上限 70%）——便宜的是**这本被年门拒绝的书**的容量，不是一张可入册的牌照。"
+ ],
+ "sentence": "宽度路线 N35_R20（20,808,745 元，35 名等权、不降杠杆）自己的平成本年化 12.89%；把这本书按它自己的容量重放 84 次历史决策，k=10 的平方根冲击把年化压到 11.73%（保留 91.0%），一年少赚 241,381 元。"
+}
