@@ -1,6 +1,6 @@
 {
   "script": "scripts/etf_book_hysteresis.py",
-  "evidence_cutoff": "2026-12-07",
+  "evidence_cutoff": "2026-12-09",
   "units": {
     "k": "buffer in units of the bar's cross-sectional score sd",
     "cagr": "fraction per year (0.0962 = 9.62%/yr)",
@@ -24,28 +24,28 @@
     ]
   },
   "control": {
-    "published": 0.0946,
-    "measured": 0.0946,
+    "published": 0.0962,
+    "measured": 0.0962,
     "delta_pp": 0.0,
     "within_tol": true,
     "published_turnover": 0.929,
     "measured_turnover": 0.929
   },
   "margin_census": {
-    "n_decisions": 84,
+    "n_decisions": 85,
     "skipped": 0,
     "cut_sd_q": {
       "0.1": 0.0022,
       "0.25": 0.0065,
-      "0.5": 0.0222,
-      "0.75": 0.0515,
-      "0.9": 0.11
+      "0.5": 0.0219,
+      "0.75": 0.0514,
+      "0.9": 0.1096
     },
-    "cut_score_median": 0.0071,
+    "cut_score_median": 0.00689,
     "share_within": {
-      "0.05": 0.7262,
-      "0.1": 0.869,
-      "0.2": 0.9881,
+      "0.05": 0.7294,
+      "0.1": 0.8706,
+      "0.2": 0.9882,
       "0.5": 1.0,
       "1.0": 1.0
     },
@@ -553,6 +553,12 @@
         "cut_score": 0.008432472502358901,
         "cut_sd": 0.031260519276766346,
         "n_eligible": 580
+      },
+      {
+        "date": "2026-12-09",
+        "cut_score": 0.0009642716873912716,
+        "cut_sd": 0.003073090684601223,
+        "n_eligible": 565
       }
     ]
   },
@@ -569,10 +575,10 @@
       "trades": 84,
       "stats": {
         "full": {
-          "cagr": 0.0946,
-          "sharpe": 0.978,
+          "cagr": 0.0962,
+          "sharpe": 0.992,
           "maxdd": -0.1132,
-          "vol": 0.1016,
+          "vol": 0.1015,
           "worst_year": -0.0175,
           "neg_years": 1
         },
@@ -585,11 +591,11 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1717,
-          "sharpe": 1.624,
+          "cagr": 0.1755,
+          "sharpe": 1.656,
           "maxdd": -0.1031,
-          "vol": 0.1052,
-          "worst_year": 0.0068,
+          "vol": 0.1051,
+          "worst_year": 0.0174,
           "neg_years": 0
         }
       }
@@ -600,8 +606,8 @@
       "trades": 84,
       "stats": {
         "full": {
-          "cagr": 0.0942,
-          "sharpe": 0.982,
+          "cagr": 0.0958,
+          "sharpe": 0.997,
           "maxdd": -0.1159,
           "vol": 0.1006,
           "worst_year": -0.022,
@@ -616,11 +622,11 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1718,
-          "sharpe": 1.651,
+          "cagr": 0.1757,
+          "sharpe": 1.684,
           "maxdd": -0.0916,
-          "vol": 0.1034,
-          "worst_year": 0.0004,
+          "vol": 0.1033,
+          "worst_year": 0.0109,
           "neg_years": 0
         }
       }
@@ -631,12 +637,12 @@
       "trades": 84,
       "stats": {
         "full": {
-          "cagr": 0.0954,
-          "sharpe": 0.99,
+          "cagr": 0.0969,
+          "sharpe": 1.004,
           "maxdd": -0.127,
           "vol": 0.101,
           "worst_year": -0.0337,
-          "neg_years": 2
+          "neg_years": 1
         },
         "is": {
           "cagr": 0.0396,
@@ -647,12 +653,12 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1768,
-          "sharpe": 1.677,
+          "cagr": 0.1807,
+          "sharpe": 1.709,
           "maxdd": -0.0916,
-          "vol": 0.1045,
-          "worst_year": -0.0007,
-          "neg_years": 1
+          "vol": 0.1044,
+          "worst_year": 0.0098,
+          "neg_years": 0
         }
       }
     },
@@ -662,12 +668,12 @@
       "trades": 84,
       "stats": {
         "full": {
-          "cagr": 0.095,
-          "sharpe": 0.991,
+          "cagr": 0.0966,
+          "sharpe": 1.006,
           "maxdd": -0.1248,
-          "vol": 0.1005,
+          "vol": 0.1004,
           "worst_year": -0.0356,
-          "neg_years": 2
+          "neg_years": 1
         },
         "is": {
           "cagr": 0.0419,
@@ -678,12 +684,12 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.172,
-          "sharpe": 1.633,
+          "cagr": 0.1758,
+          "sharpe": 1.665,
           "maxdd": -0.0916,
-          "vol": 0.1047,
-          "worst_year": -0.0067,
-          "neg_years": 1
+          "vol": 0.1046,
+          "worst_year": 0.0038,
+          "neg_years": 0
         }
       }
     },
@@ -693,12 +699,12 @@
       "trades": 84,
       "stats": {
         "full": {
-          "cagr": 0.0951,
-          "sharpe": 0.982,
+          "cagr": 0.0964,
+          "sharpe": 0.995,
           "maxdd": -0.1234,
-          "vol": 0.1016,
+          "vol": 0.1015,
           "worst_year": -0.0454,
-          "neg_years": 2
+          "neg_years": 1
         },
         "is": {
           "cagr": 0.0422,
@@ -709,12 +715,12 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1717,
-          "sharpe": 1.59,
+          "cagr": 0.1751,
+          "sharpe": 1.618,
           "maxdd": -0.0951,
-          "vol": 0.1076,
-          "worst_year": -0.0072,
-          "neg_years": 1
+          "vol": 0.1075,
+          "worst_year": 0.0021,
+          "neg_years": 0
         }
       }
     },
@@ -724,12 +730,12 @@
       "trades": 84,
       "stats": {
         "full": {
-          "cagr": 0.0974,
-          "sharpe": 1.006,
+          "cagr": 0.0989,
+          "sharpe": 1.02,
           "maxdd": -0.1336,
           "vol": 0.1013,
           "worst_year": -0.0634,
-          "neg_years": 2
+          "neg_years": 1
         },
         "is": {
           "cagr": 0.0463,
@@ -740,12 +746,12 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1716,
-          "sharpe": 1.575,
+          "cagr": 0.1752,
+          "sharpe": 1.604,
           "maxdd": -0.0951,
-          "vol": 0.1086,
-          "worst_year": -0.0044,
-          "neg_years": 1
+          "vol": 0.1085,
+          "worst_year": 0.0054,
+          "neg_years": 0
         }
       }
     }

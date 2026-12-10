@@ -370,9 +370,7 @@ def build(write=False, quiet=False):
                 own_range_max = max(own_range_max, abs(cur - prev) / prev * 100.0)
                 have_range = True
 
-    ue = cap_face.get("under_engine") or {}
-    pub_total = ue.get("total_excess_cny")
-    pub_n = ue.get("n_excess_measured")
+    pub_total, pub_n, pub_scope = _published_sum_arm(cap_face)
     # Third answer (r2215 / r2465): the published face may DECLARE that it never
     # measured excess -- n_excess_measured == 0 because at ITS cap (0.80) every
     # account sat inside, while this face prices a different, tighter ladder rung.
@@ -384,6 +382,10 @@ def build(write=False, quiet=False):
         sum_state = ("NOT_MEASURED_UPSTREAM" if pub_declared_unmeasured
                      else "PUBLISHED_NULL_UNDECLARED")
         sum_matches = None
+    elif pub_scope.startswith("under_engine@"):
+        # a number from another rung is not evidence for or against this one
+        sum_matches = None
+        sum_state = "PUBLISHED_ON_A_DIFFERENT_RUNG"
     else:
         sum_matches = abs(total_excess - float(pub_total)) <= CASH_EPS
         sum_state = "MATCH" if sum_matches else "MISMATCH"
@@ -391,6 +393,7 @@ def build(write=False, quiet=False):
         "total_excess_cny": _money(total_excess),
         "published_total_excess_cny": _money(pub_total),
         "published_n_excess_measured": pub_n,
+        "published_scope": pub_scope,
         "sum_state": sum_state,
         "per_account_matches": all(r["matches_published"] for r in face["accounts"]),
         "sum_matches_published": sum_matches,
@@ -657,6 +660,28 @@ def _compare(a, b, prefix=""):
 
 # ---------------------------------------------------------------- selftest
 
+def _published_sum_arm(cap_face):
+    """Which published number this face may compare its own sum with.
+
+    r2664 bm-c: a control arm must read the SAME arithmetic it prices. The published cap
+    face carries two judgments -- the ladder rung (0.20) and, under `under_engine`, the
+    engine's looser ceiling (0.80). Summing this face's rows at the ladder rung and then
+    comparing against the 0.80 total read 1,311,053 vs 70,010 and called it a failure
+    (r2465). Preference: `excess_at_ladder_cap` (same rung); a face that predates that
+    field is NAMED by the rung its only sum answers, never silently mis-compared.
+    """
+    ue = cap_face.get("under_engine") or {}
+    lad = cap_face.get("excess_at_ladder_cap") or {}
+    if isinstance(lad.get("total_excess_cny"), (int, float)) or lad.get("n_excess_measured") is not None:
+        return lad.get("total_excess_cny"), lad.get("n_excess_measured"), "ladder_cap"
+    if ue.get("n_excess_measured") is not None and ue.get("cap") is not None \
+            and cap_face.get("ladder_cap") is not None \
+            and abs(float(ue["cap"]) - float(cap_face["ladder_cap"])) > 1e-9:
+        return (ue.get("total_excess_cny"), ue.get("n_excess_measured"),
+                "under_engine@%.2f" % float(ue["cap"]))
+    return ue.get("total_excess_cny"), ue.get("n_excess_measured"), "under_engine"
+
+
 def selftest():
     fails, ok = [], []
 
@@ -765,6 +790,26 @@ def selftest():
              "L10b a moved input is STALE", "rc=%r txt=%r" % (rc_stale, buf.getvalue()[:200]))
     finally:
         shutil.rmtree(tmpd, ignore_errors=True)
+
+    # L11 r2664: read the published sum from the same rung, and name the rung when we cannot.
+    t, n, s = _published_sum_arm({"ladder_cap": 0.20,
+                                  "excess_at_ladder_cap": {"cap": 0.20, "total_excess_cny": 1311053.04,
+                                                           "n_excess_measured": 3},
+                                  "under_engine": {"cap": 0.80, "total_excess_cny": 70009.84,
+                                                   "n_excess_measured": 1}})
+    want(t == 1311053.04 and n == 3 and s == "ladder_cap",
+         "L11 the ladder-rung sum wins over the other rung's total", "got %r %r %r" % (t, n, s))
+    t, n, s = _published_sum_arm({"ladder_cap": 0.20,
+                                  "under_engine": {"cap": 0.80, "total_excess_cny": 70009.84,
+                                                   "n_excess_measured": 1}})
+    want(t == 70009.84 and s == "under_engine@0.80",
+         "L11b a face with only the other rung's sum is named, not silently compared",
+         "got %r %r %r" % (t, n, s))
+    t, n, s = _published_sum_arm({"ladder_cap": 0.20,
+                                  "under_engine": {"cap": 0.20, "total_excess_cny": 12.5,
+                                                   "n_excess_measured": 1}})
+    want(t == 12.5 and s == "under_engine",
+         "L11c the same rung under the legacy key stays comparable", "got %r %r %r" % (t, n, s))
 
     print("selftest: %d/%d PASS" % (len(ok), len(ok) + len(fails)))
     for f in fails:

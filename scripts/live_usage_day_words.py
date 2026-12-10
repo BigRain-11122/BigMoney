@@ -196,8 +196,13 @@ CLAIM_RULES = [
      ["etf_permission.permission_cutoff"]),
     (re.compile(r"etf_book_permission_vs_size\.json`?（generated " + _D + r"T[\d:+]+·cutoff " + _D),
      ["etf_permission.generated", "etf_permission.cutoff"]),
+    # r2717: these three sentences print the ticket's own bar on the right-hand side -- the
+    # producer formats eo["bar"] for the second date. The first date is the account's mark bar
+    # ("账面零成交" / "账上那本") or its holdings bar ("账面持仓 bar"). Claiming declaration_bar
+    # (the bar of the last declaration, which by design lags) called a correct page a liar on
+    # the first day the two differ -- r2475: a claim must name the field that issued the date.
     (re.compile(r"（" + _D + r" → " + _D + r"，账面零成交）"),
-     ["etf_order.delta.current_bar", "etf_order.delta.declaration_bar"]),
+     ["etf_order.delta.mark_account_bar", "etf_order.bar"]),
     (re.compile(r"账上那本按 " + _D + r" 的价、票面按 " + _D + r" 的价"),
      ["etf_order.delta.mark_account_bar", "etf_order.bar"]),
     (re.compile(r"账面持仓 bar " + _D + r" → 票面 bar " + _D),
@@ -243,12 +248,11 @@ CLAIM_RULES = [
      ["etf_order.admission.years.oos_start"]),
     (re.compile(r"最近一笔 [\d.]+%（" + _D + r"）"),
      ["etf_order.cash_leg.bands.spot.as_of"]),
-    (re.compile(r"账面持仓 bar " + _D + r" → 票面 bar " + _D),
-     ["etf_order.delta.current_bar", "etf_order.delta.declaration_bar"]),
-    (re.compile(r"账上那本按 " + _D + r" 的价、票面按 " + _D + r" 的价"),
-     ["etf_order.delta.mark_account_bar", "etf_order.delta.declaration_bar"]),
-    (re.compile(r"（" + _D + r" → " + _D + r"，账面零成交）"),
-     ["etf_order.delta.current_bar", "etf_order.delta.declaration_bar"]),
+    # r2717: these three shapes were each declared twice (here and in the ticket block above,
+    # which now names mark_account_bar/current_bar -> etf_order.bar). Two rules for one
+    # sentence do not give two pieces of evidence -- they gave each printed date two claims,
+    # so one wrong pair read as two mismatches and the right pair could never be seen to win.
+    # The rules above are the single copy; this block keeps only what is not declared there.
     (re.compile(r"换仓差量面[^）]*·bar " + _D), ["etf_order.delta.current_bar"]),
     (re.compile(r"上一次决策 bar " + _D), ["etf_order.book_decided_bar"]),
     (re.compile(r"WITHDRAW_FROM_TICKET`（" + _D), ["carry_book.decided"]),
@@ -314,8 +318,25 @@ CLAIM_RULES = [
      ["etf_punctuality.evidence_cutoff"]),
     (re.compile(r"换成日历日期就是 \*\*" + _D + r"\*\*"),
      ["etf_order.next_decision_face.date"]),
+    # r2717: this sentence prints the capacity face's session and then THIS PAGE's ticket bar
+    # (the producer formats _cap["session"] and eo["bar"]). It used to claim
+    # etf_capacity_at_size.bar for the right-hand date, a face that is not the one the
+    # sentence quotes -- the same defect, one sentence over. The 同规模 variant names its own
+    # face (etf_capacity_at_size.bar) and must therefore come first, because the generic
+    # pattern matches inside it.
+    (re.compile(r"同规模容量面量的是 " + _D + r" 的盘口，与这一页票面的 " + _D),
+     ["etf_capacity_at_size.bar", "etf_order.bar"]),
     (re.compile(r"容量面量的是 " + _D + r" 的盘口，与这一页票面的 " + _D),
-     ["etf_capacity.session", "etf_capacity_at_size.bar"]),
+     ["etf_capacity.session", "etf_order.bar"]),
+    # r2717: two section-6 sentences printed dated evidence with no rule at all (the unmapped
+    # bucket is a debt, not a decoration, r1671). Each date is named by the field its sentence
+    # quotes: the cash-roll "no tenor ... on X ... on or before Y" prints the quote day and the
+    # ticket's decision day; the open-gap line prints that face's own cutoff and this page's
+    # ticket bar.
+    (re.compile(r"no tenor has a quote on " + _D + r" that matures on or before " + _D),
+     ["etf_order.cash_roll.as_of", "etf_order.cash_roll.decision_date"]),
+    (re.compile(r"开盘间隔面量的是 " + _D + r" 的数据，与这一页票面的 " + _D),
+     ["etf_open_gap.evidence_cutoff", "etf_order.bar"]),
     (re.compile(r"idx_fut_carry_margin\.json`｜generated " + _D + r"T[\d:+]+｜cutoff " + _D),
      ["carry_margin.source_generated", "carry_margin.evidence_cutoff"]),
     (re.compile(r"idx_fut_carry_risk\.json`｜generated " + _D + r"T[\d:+]+｜cutoff " + _D),
@@ -507,6 +528,21 @@ CLAIM_RULES = [
     (re.compile(r"etf_book_forward_vs_cash\.json`?（generated " + _D +
                 r"T[\d:+]+·cutoff " + _D),
      ["etf_book_vs_cash.generated", "etf_book_vs_cash.cutoff"]),
+    # r2664 bm-c: ② now prints the clock bar the cap was minted on and the heat axis that
+    # sits behind it, by date. Both are fields the cap face carries through `read_published`
+    # (clock_axis.bar / .heat_asof), so the sentence is read against the face that issued it
+    # instead of sitting unpaid (r2475: a dated sentence with no rule is a mapping debt).
+    (re.compile(r"这顶帽子按 " + _D + r" 的时钟铸出，但 heat@" + _D + r" 落后一天"),
+     ["cap_vs_book.clock_axis.bar", "cap_vs_book.clock_axis.heat_asof"]),
+    # r2669 bm-c: ⑥'s "which book is this page" line (r1580) names both books' decision
+    # bars and then the ticket's own file name -- three printed days, none claimed, so the
+    # leg could only say "this sentence cannot be dated" while the page JSON already carries
+    # both days (`book_identity.ledger.bar` / `book_identity.ticket.bar`). Mapping debt,
+    # not a content defect (r2475 family): the rule claims the file-name date too, so the
+    # whole line is read as one paper instead of one claim plus one orphan.
+    (re.compile(r"决策 bar " + _D + r"（`results/etf_book_forward/LEDGER\.json`）｜执行单 = .*? · 决策 bar "
+                + _D + r"（`results/etf_book_order/TICKET-" + _D + r"\.json`）"),
+     ["book_identity.ledger.bar", "book_identity.ticket.bar", "book_identity.ticket.bar"]),
 ]
 
 # A date that rides inside a file name (`TICKET-2026-11-17.json`) names a paper; it does not
@@ -570,6 +606,11 @@ DAY_CLAIM_RULES = [
 DAY_HONEST_RULES = [
     re.compile(r"今日尚未有 ?bar"),
     re.compile(r"今日 09:15 起随源点亮"),
+    # r2669 bm-c: ⑥ prints an explicit "no day today" when the books behind the section
+    # cannot agree on one day (「换成日历日期：今天不印」). It promises no number and names
+    # the reason, so there is no day for a reader to mis-date -- the same family as
+    # 「今日尚未有 bar」; it was counted as debt only because no rule matched (r2346).
+    re.compile(r"换成日历日期：\*\*今天不印\*\*"),
     # r2346: "I am not printing a number today" is the cure in the same family as
     # "今日尚未有 bar" -- the sentence promises no number, so there is nothing for a reader
     # to mis-date.  Three lines on the 2026-12-01 page (empty premium face, missing gate
@@ -965,6 +1006,41 @@ def selftest():
     c10 = census(d10, p9)
     leg("L10 a provenance date the field does not carry is a mismatch",
         c10["verdict"] == "PRINTED_DATE_MISMATCH", c10["verdict"])
+
+    # L10b/L10c (r2717) the ticket-bar sentences. On 2026-12-10 the page printed its own ticket
+    # bar next to a declaration bar that by design lags one session, and the audit called four
+    # correct lines liars. Pin both halves: with bar != declaration_bar the sentence stays
+    # green and the RIGHT-HAND date is read against etf_order.bar; move etf_order.bar off the
+    # printed date and the same sentence must go red (a rule that matches the shape but reads
+    # no field would pass both, r1471 family).
+    d10b = doc(day="2026-11-13", bar="2026-11-13", prior="2026-11-12")
+    d10b["etf_order"] = {"bar": "2026-11-13", "decision_bar": "2026-11-13",
+                         "generated": "2026-11-13T10:00:00+08:00",
+                         "delta": {"current_bar": "2026-11-12",
+                                   "mark_account_bar": "2026-11-12",
+                                   "declaration_bar": "2026-11-12"}}
+    p10b = page(day="2026-11-13", bar="2026-11-13", prior="2026-11-12", amount="1,234") + "\n" + "\n".join([
+        "- **今天要做的动作**（同一张票面里的换仓差量·账面持仓 bar 2026-11-12"
+        " → 票面 bar 2026-11-13）：换仓：一部分卖出、一部分买入",
+        "- 也和这一句一起读：票面自标「目标动过、但没有成交记录解释这次移动」"
+        "（2026-11-12 → 2026-11-13，账面零成交）——所以这一段是把账面拉到今天这张单。",
+    ])
+    c10b = census(d10b, p10b)
+    dc10b = c10b["date_claims"]
+    leg("L10b a lagging declaration bar does not make a correct ticket line red",
+        dc10b.get("n_mismatch") == 0 and dc10b.get("n_unmapped") == 0,
+        "mismatch=%s unmapped=%s" % (dc10b.get("n_mismatch"), dc10b.get("n_unmapped")))
+    leg("L10c the right-hand date of a ticket line is read against etf_order.bar",
+        any(r.get("field") == "etf_order.bar" and r.get("date") == "2026-11-13"
+            for r in dc10b.get("claims") or [])
+        and not any(r.get("field") == "etf_order.delta.declaration_bar"
+                    for r in dc10b.get("claims") or []),
+        sorted({(r.get("field"), r.get("date")) for r in dc10b.get("claims") or []}))
+    d10c = dict(d10b)
+    d10c["etf_order"] = dict(d10b["etf_order"], bar="2026-11-12")
+    c10c = census(d10c, p10b)
+    leg("L10d moving the ticket bar off the printed date turns the line red",
+        c10c["verdict"] == "PRINTED_DATE_MISMATCH", c10c["verdict"])
 
     # L11 (r1849) section 6's premium sentence: the producer now stamps the premium face's own
     # session, so the line is self-dated and the date is read against that field. All three

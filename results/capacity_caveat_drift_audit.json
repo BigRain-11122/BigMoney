@@ -1,19 +1,19 @@
 {
  "artifact": "capacity_caveat_drift_audit",
- "generated": "2026-12-08T07:03:00+08:00",
- "evidence_cutoff": "2026-12-07",
+ "generated": "2026-12-10T04:03:19+08:00",
+ "evidence_cutoff": "2026-12-09",
  "question": "a decision face prints a caveat whose numbers contradict its own body; recompute the disputed one from the raw panel so the fix is not a matter of opinion",
  "face": "results/capital_marginal_road.json",
  "source_face": "results/etf_book_capacity_edge.json",
  "claims": [
   {
    "index": 0,
-   "excerpt": "The ETF book's 11.48% is net of its own 10bp-per-side cost assumption; at 1,000,000 CNY the capacity face reads 0.2027% of ADV on 159887 (worst in its 60-session window 0.2222%), s",
+   "excerpt": "The ETF book's 11.46% is net of its own 10bp-per-side cost assumption; at 1,000,000 CNY the capacity face reads 0.4046% of ADV on 159758 (worst in its 60-session window 0.5623%), s",
    "checks": [
     {
      "claim": "etf anniversary rate printed in prose",
-     "claimed_pct": 11.48,
-     "body_pct": 11.48,
+     "claimed_pct": 11.46,
+     "body_pct": 11.46,
      "agrees": true
     },
     {
@@ -32,15 +32,15 @@
   "line_pct": 1.0,
   "window_sessions": 60,
   "window_span": [
-   "2026-09-07",
-   "2026-12-07"
+   "2026-09-09",
+   "2026-12-09"
   ],
   "picks": [
-   "515300",
    "512040",
-   "515020",
-   "512820",
-   "159887"
+   "159209",
+   "510100",
+   "159207",
+   "159758"
   ],
   "convention_A": {
    "adv": "median of slot's last 20 close x volume",
@@ -48,7 +48,7 @@
    "passes": 60,
    "pass_rate_pct": 100.0,
    "fail_bars": [],
-   "worst_reading_pct": 0.2222
+   "worst_reading_pct": 0.5623
   },
   "convention_B": {
    "adv": "median of last 20 values of the 20-bar rolling median",

@@ -1,32 +1,32 @@
 {
-  "ts": "2026-12-09T04:49:46",
-  "mode": "refresh in progress (lock alive)",
+  "ts": "2026-12-10T06:01:01",
+  "mode": "refresh incomplete (checkpoint preserved)",
   "panel": {
     "complete": false,
-    "cutoff": "2026-12-08",
+    "cutoff": "2026-12-09",
     "cutoff_is": "max tail across all per/*.csv -- read coverage_pct/coverage_90 before calling the panel current",
-    "coverage_pct": 16.1,
-    "coverage_90": "2026-12-04",
+    "coverage_pct": 28.9,
+    "coverage_90": "2026-12-08",
     "coverage_floor_pct": 90,
     "dates_tail": [
       [
+        "2026-12-09",
+        1509
+      ],
+      [
         "2026-12-08",
-        839
+        3566
       ],
       [
         "2026-12-07",
-        1077
+        3
       ],
       [
         "2026-12-04",
-        3300
+        139
       ],
       [
         "2026-12-03",
-        1
-      ],
-      [
-        "2026-11-30",
         1
       ],
       [
@@ -34,7 +34,7 @@
         1
       ]
     ],
-    "universe_n": 5227,
+    "universe_n": 5228,
     "per_files": 5221
   },
   "claim": "T-2026-09-26-87-bm-b-astock-daily-collector",
@@ -49,36 +49,36 @@
     "9": 392
   },
   "last_refresh": {
-    "todo": 5220,
-    "fetched": 509,
-    "appended": 517,
+    "todo": 4674,
+    "fetched": 963,
+    "appended": 967,
     "readjusted": 2,
     "readjusted_tail": [
-      "000600@1996-06-06",
-      "001219@2021-10-21"
+      "001279@2024-10-11",
+      "001282@2023-05-24"
     ],
     "failures_tail": [
-      "001248:conn:ReadTimeout",
-      "001312:conn:ReadTimeout",
-      "001316:conn:ReadTimeout",
-      "001335:conn:ReadTimeout",
-      "001373:conn:ReadTimeout",
-      "001696:conn:ReadTimeout",
-      "002022:conn:ReadTimeout",
-      "002026:conn:ReadTimeout",
-      "002030:conn:ReadTimeout",
-      "002034:conn:ReadTimeout",
-      "002035:conn:ReadTimeout",
-      "002036:conn:ReadTimeout"
+      "002476:conn:ReadTimeout",
+      "002492:conn:ReadTimeout",
+      "002495:conn:ReadTimeout",
+      "002518:conn:ReadTimeout",
+      "002536:conn:ReadTimeout",
+      "002539:conn:ReadTimeout",
+      "002541:conn:ReadTimeout",
+      "002544:conn:ReadTimeout",
+      "002580:conn:ReadTimeout",
+      "002597:conn:ReadTimeout",
+      "002599:conn:ReadTimeout",
+      "002601:conn:ReadTimeout"
     ],
-    "failures_n": 58,
+    "failures_n": 88,
     "conn_stopped": true,
-    "elapsed_min": 105.9,
-    "vwap_anchor_max": 0.090926,
+    "elapsed_min": 174.3,
+    "vwap_anchor_max": 0.116678,
     "repull": false
   },
   "quarantined_n": 97,
-  "last_spawn_attempt": "2026-12-09T03:47:14",
+  "last_spawn_attempt": "2026-12-10T03:06:42",
   "settled_n": 0,
   "settled": [],
   "per_files_on_disk": 5221,
@@ -90,8 +90,8 @@
   "takeover": {
     "owner": "bm-b",
     "by": "bm-c",
-    "reason": "owner bm-b silent 952.1h >= 120min",
-    "ts": "2026-12-09T04:49:46"
+    "reason": "owner bm-b silent 974.4h >= 120min",
+    "ts": "2026-12-10T03:06:42"
   },
   "authority": {
     "lane_owner": "bm-b",
@@ -99,8 +99,8 @@
     "data_face_machine": "bm-c",
     "declared_takeover": true,
     "took_over_by": "bm-c",
-    "took_over_at": "2026-12-09T04:49:46",
-    "reason": "owner bm-b silent 952.1h >= 120min"
+    "took_over_at": "2026-12-10T03:06:42",
+    "reason": "owner bm-b silent 974.4h >= 120min"
   },
   "machine": "bm-c",
   "quarantined": [
@@ -202,6 +202,6 @@
     "688845",
     "689009"
   ],
-  "spawn_reason": "refresh in progress: panel incomplete at cutoff 2026-12-08 (coverage 16.1%, 90% date 2026-12-04)",
+  "spawn_reason": "panel incomplete at cutoff 2026-12-09 (coverage 10.5%, expected 2026-12-09) -> continuation refresh, not a first pull",
   "spawn_mode": "continuation"
 }

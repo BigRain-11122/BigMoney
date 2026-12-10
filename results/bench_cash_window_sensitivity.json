@@ -1,6 +1,6 @@
 {
   "kind": "bench_cash_window_sensitivity",
-  "generated": "2026-11-23T05:38:29+0800",
+  "generated": "2026-12-10T04:02:46+0800",
   "script": "scripts/bench_cash_window_sensitivity.py",
   "question": "for a decision taken today, does 'this book is worth what cash earns' survive the choice of how far back the cash rate is read?",
   "criteria": {
@@ -38,20 +38,20 @@
     "source": "results/bench_repo_ladder.json::baseline.net_cagr (GC001 overnight roll, 2011-2026)",
     "window": [
       "2011-05-13",
-      "2026-11-20"
+      "2026-12-09"
     ],
-    "points": 3772,
+    "points": 3785,
     "lend_log": {
-      "lends": 3771,
-      "employed_days": 5670,
-      "calendar_days": 5670,
+      "lends": 3784,
+      "employed_days": 5689,
+      "calendar_days": 5689,
       "idle_days": 0,
       "utilisation": 1.0,
       "missing_quotes": 0
     },
-    "full_cagr": 0.024938,
+    "full_cagr": 0.024888,
     "published_full": 0.024947,
-    "anchor_gap_pp": -0.0009,
+    "anchor_gap_pp": -0.0059,
     "short_window_constant": 0.01777,
     "short_window_source": "results/capital_placement.json::config.cash_net_annual"
   },
@@ -60,175 +60,175 @@
       "lookback": 21,
       "lookback_bars": 21,
       "window": [
-        "2026-10-22",
-        "2026-11-20"
+        "2026-11-10",
+        "2026-12-09"
       ],
-      "cash_cagr": 0.0092,
-      "cash_money_on_capital": 9200.45
+      "cash_cagr": 0.009827,
+      "cash_money_on_capital": 9826.98
     },
     {
       "lookback": 63,
       "lookback_bars": 63,
       "window": [
-        "2026-08-17",
-        "2026-11-20"
+        "2026-09-03",
+        "2026-12-09"
       ],
-      "cash_cagr": 0.009762,
-      "cash_money_on_capital": 9762.26
+      "cash_cagr": 0.009883,
+      "cash_money_on_capital": 9882.68
     },
     {
       "lookback": 126,
       "lookback_bars": 126,
       "window": [
-        "2026-05-19",
-        "2026-11-20"
+        "2026-06-05",
+        "2026-12-09"
       ],
-      "cash_cagr": 0.009858,
-      "cash_money_on_capital": 9858.24
+      "cash_cagr": 0.009871,
+      "cash_money_on_capital": 9871.35
     },
     {
       "lookback": 252,
       "lookback_bars": 252,
       "window": [
-        "2025-11-06",
-        "2026-11-20"
+        "2025-11-25",
+        "2026-12-09"
       ],
-      "cash_cagr": 0.010659,
-      "cash_money_on_capital": 10659.4
+      "cash_cagr": 0.010618,
+      "cash_money_on_capital": 10617.67
     },
     {
       "lookback": 504,
       "lookback_bars": 504,
       "window": [
-        "2024-10-24",
-        "2026-11-20"
+        "2024-11-12",
+        "2026-12-09"
       ],
-      "cash_cagr": 0.012614,
-      "cash_money_on_capital": 12613.53
+      "cash_cagr": 0.012503,
+      "cash_money_on_capital": 12502.72
     },
     {
       "lookback": 1008,
       "lookback_bars": 1008,
       "window": [
-        "2022-09-20",
-        "2026-11-20"
+        "2022-10-14",
+        "2026-12-09"
       ],
-      "cash_cagr": 0.016197,
-      "cash_money_on_capital": 16196.59
+      "cash_cagr": 0.015989,
+      "cash_money_on_capital": 15989.17
     },
     {
       "lookback": "full",
       "lookback_bars": null,
       "window": [
         "2011-05-13",
-        "2026-11-20"
+        "2026-12-09"
       ],
-      "cash_cagr": 0.024938,
-      "cash_money_on_capital": 24937.63
+      "cash_cagr": 0.024888,
+      "cash_money_on_capital": 24888.31
     }
   ],
   "panel": {
-    "universe_after_class_filter": 1528,
+    "universe_after_class_filter": 1548,
     "flips_repaired": 169,
-    "bars": 5285,
+    "bars": 5298,
     "window": [
       "2005-02-23",
-      "2026-11-20"
+      "2026-12-09"
     ]
   },
   "arms": [
     {
       "arm": "tuned_composite_6",
       "n_trials": 58,
-      "bars": 1667,
+      "bars": 1680,
       "window": [
         "2020-01-03",
-        "2026-11-20"
+        "2026-12-09"
       ],
       "cells": [
         {
           "lookback": 21,
           "lookback_bars": 21,
           "book_window": [
-            "2026-10-22",
-            "2026-11-20"
+            "2026-11-10",
+            "2026-12-09"
           ],
-          "book_cagr": -0.330133,
-          "cash_cagr": 0.0092,
-          "excess_pp": -33.9333,
-          "excess_cny": -339333.0
+          "book_cagr": -0.203581,
+          "cash_cagr": 0.009827,
+          "excess_pp": -21.3408,
+          "excess_cny": -213408.0
         },
         {
           "lookback": 63,
           "lookback_bars": 63,
           "book_window": [
-            "2026-08-17",
-            "2026-11-20"
+            "2026-09-03",
+            "2026-12-09"
           ],
-          "book_cagr": -0.162917,
-          "cash_cagr": 0.009762,
-          "excess_pp": -17.2679,
-          "excess_cny": -172679.0
+          "book_cagr": -0.134784,
+          "cash_cagr": 0.009883,
+          "excess_pp": -14.4666,
+          "excess_cny": -144666.0
         },
         {
           "lookback": 126,
           "lookback_bars": 126,
           "book_window": [
-            "2026-05-19",
-            "2026-11-20"
+            "2026-06-05",
+            "2026-12-09"
           ],
-          "book_cagr": -0.034505,
-          "cash_cagr": 0.009858,
-          "excess_pp": -4.4363,
-          "excess_cny": -44363.0
+          "book_cagr": -0.051015,
+          "cash_cagr": 0.009871,
+          "excess_pp": -6.0886,
+          "excess_cny": -60886.0
         },
         {
           "lookback": 252,
           "lookback_bars": 252,
           "book_window": [
-            "2025-11-06",
-            "2026-11-20"
+            "2025-11-25",
+            "2026-12-09"
           ],
-          "book_cagr": 0.015705,
-          "cash_cagr": 0.010659,
-          "excess_pp": 0.5046,
-          "excess_cny": 5046.0
+          "book_cagr": 0.025292,
+          "cash_cagr": 0.010618,
+          "excess_pp": 1.4674,
+          "excess_cny": 14674.0
         },
         {
           "lookback": 504,
           "lookback_bars": 504,
           "book_window": [
-            "2024-10-24",
-            "2026-11-20"
+            "2024-11-12",
+            "2026-12-09"
           ],
-          "book_cagr": 0.197292,
-          "cash_cagr": 0.012614,
-          "excess_pp": 18.4678,
-          "excess_cny": 184678.0
+          "book_cagr": 0.205657,
+          "cash_cagr": 0.012503,
+          "excess_pp": 19.3154,
+          "excess_cny": 193154.0
         },
         {
           "lookback": 1008,
           "lookback_bars": 1008,
           "book_window": [
-            "2022-09-20",
-            "2026-11-20"
+            "2022-10-14",
+            "2026-12-09"
           ],
-          "book_cagr": 0.159637,
-          "cash_cagr": 0.016197,
-          "excess_pp": 14.3441,
-          "excess_cny": 143441.0
+          "book_cagr": 0.161659,
+          "cash_cagr": 0.015989,
+          "excess_pp": 14.567,
+          "excess_cny": 145670.0
         },
         {
           "lookback": "full",
           "lookback_bars": null,
           "book_window": [
             "2020-01-03",
-            "2026-11-20"
+            "2026-12-09"
           ],
-          "book_cagr": 0.111514,
-          "cash_cagr": 0.024938,
-          "excess_pp": 8.6576,
-          "excess_cny": 86576.0
+          "book_cagr": 0.114557,
+          "cash_cagr": 0.024888,
+          "excess_pp": 8.9669,
+          "excess_cny": 89669.0
         }
       ],
       "signs_seen": [
@@ -240,108 +240,108 @@
         126,
         252
       ],
-      "excess_full_t": 2.3855,
-      "excess_full_bars": 1666,
-      "aligned_bars_with_cash": 1666,
+      "excess_full_t": 2.4678,
+      "excess_full_bars": 1679,
+      "aligned_bars_with_cash": 1679,
       "reproduction": {
         "published_cagr": 0.1116,
         "published_sharpe": 1.101,
-        "cagr_gap_pp": -0.0086,
-        "cagr_within_tol": true
+        "cagr_gap_pp": 0.2957,
+        "cagr_within_tol": false
       }
     },
     {
       "arm": "single_mom_12_1",
       "n_trials": 6,
-      "bars": 1667,
+      "bars": 1680,
       "window": [
         "2020-01-03",
-        "2026-11-20"
+        "2026-12-09"
       ],
       "cells": [
         {
           "lookback": 21,
           "lookback_bars": 21,
           "book_window": [
-            "2026-10-22",
-            "2026-11-20"
+            "2026-11-10",
+            "2026-12-09"
           ],
-          "book_cagr": -0.360549,
-          "cash_cagr": 0.0092,
-          "excess_pp": -36.975,
-          "excess_cny": -369750.0
+          "book_cagr": -0.011321,
+          "cash_cagr": 0.009827,
+          "excess_pp": -2.1148,
+          "excess_cny": -21148.0
         },
         {
           "lookback": 63,
           "lookback_bars": 63,
           "book_window": [
-            "2026-08-17",
-            "2026-11-20"
+            "2026-09-03",
+            "2026-12-09"
           ],
-          "book_cagr": -0.227915,
-          "cash_cagr": 0.009762,
-          "excess_pp": -23.7678,
-          "excess_cny": -237678.0
+          "book_cagr": -0.175456,
+          "cash_cagr": 0.009883,
+          "excess_pp": -18.5338,
+          "excess_cny": -185338.0
         },
         {
           "lookback": 126,
           "lookback_bars": 126,
           "book_window": [
-            "2026-05-19",
-            "2026-11-20"
+            "2026-06-05",
+            "2026-12-09"
           ],
-          "book_cagr": -0.143451,
-          "cash_cagr": 0.009858,
-          "excess_pp": -15.331,
-          "excess_cny": -153310.0
+          "book_cagr": -0.145542,
+          "cash_cagr": 0.009871,
+          "excess_pp": -15.5414,
+          "excess_cny": -155414.0
         },
         {
           "lookback": 252,
           "lookback_bars": 252,
           "book_window": [
-            "2025-11-06",
-            "2026-11-20"
+            "2025-11-25",
+            "2026-12-09"
           ],
-          "book_cagr": -0.044113,
-          "cash_cagr": 0.010659,
-          "excess_pp": -5.4772,
-          "excess_cny": -54772.0
+          "book_cagr": -0.031173,
+          "cash_cagr": 0.010618,
+          "excess_pp": -4.179,
+          "excess_cny": -41790.0
         },
         {
           "lookback": 504,
           "lookback_bars": 504,
           "book_window": [
-            "2024-10-24",
-            "2026-11-20"
+            "2024-11-12",
+            "2026-12-09"
           ],
-          "book_cagr": 0.017716,
-          "cash_cagr": 0.012614,
-          "excess_pp": 0.5102,
-          "excess_cny": 5102.0
+          "book_cagr": 0.014948,
+          "cash_cagr": 0.012503,
+          "excess_pp": 0.2445,
+          "excess_cny": 2445.0
         },
         {
           "lookback": 1008,
           "lookback_bars": 1008,
           "book_window": [
-            "2022-09-20",
-            "2026-11-20"
+            "2022-10-14",
+            "2026-12-09"
           ],
-          "book_cagr": 0.019572,
-          "cash_cagr": 0.016197,
-          "excess_pp": 0.3376,
-          "excess_cny": 3376.0
+          "book_cagr": 0.021573,
+          "cash_cagr": 0.015989,
+          "excess_pp": 0.5584,
+          "excess_cny": 5584.0
         },
         {
           "lookback": "full",
           "lookback_bars": null,
           "book_window": [
             "2020-01-03",
-            "2026-11-20"
+            "2026-12-09"
           ],
-          "book_cagr": 0.037503,
-          "cash_cagr": 0.024938,
-          "excess_pp": 1.2566,
-          "excess_cny": 12566.0
+          "book_cagr": 0.038936,
+          "cash_cagr": 0.024888,
+          "excess_pp": 1.4047,
+          "excess_cny": 14047.0
         }
       ],
       "signs_seen": [
@@ -353,108 +353,108 @@
         252,
         504
       ],
-      "excess_full_t": 0.7108,
-      "excess_full_bars": 1666,
-      "aligned_bars_with_cash": 1666,
+      "excess_full_t": 0.7575,
+      "excess_full_bars": 1679,
+      "aligned_bars_with_cash": 1679,
       "reproduction": {
         "published_cagr": 0.0375,
         "published_sharpe": 0.488,
-        "cagr_gap_pp": 0.0003,
+        "cagr_gap_pp": 0.1436,
         "cagr_within_tol": true
       }
     },
     {
       "arm": "single_vol_60_low",
       "n_trials": 6,
-      "bars": 1667,
+      "bars": 1680,
       "window": [
         "2020-01-03",
-        "2026-11-20"
+        "2026-12-09"
       ],
       "cells": [
         {
           "lookback": 21,
           "lookback_bars": 21,
           "book_window": [
-            "2026-10-22",
-            "2026-11-20"
+            "2026-11-10",
+            "2026-12-09"
           ],
-          "book_cagr": 0.098766,
-          "cash_cagr": 0.0092,
-          "excess_pp": 8.9566,
-          "excess_cny": 89566.0
+          "book_cagr": 0.02411,
+          "cash_cagr": 0.009827,
+          "excess_pp": 1.4283,
+          "excess_cny": 14283.0
         },
         {
           "lookback": 63,
           "lookback_bars": 63,
           "book_window": [
-            "2026-08-17",
-            "2026-11-20"
+            "2026-09-03",
+            "2026-12-09"
           ],
-          "book_cagr": -0.167163,
-          "cash_cagr": 0.009762,
-          "excess_pp": -17.6926,
-          "excess_cny": -176926.0
+          "book_cagr": -0.135167,
+          "cash_cagr": 0.009883,
+          "excess_pp": -14.505,
+          "excess_cny": -145050.0
         },
         {
           "lookback": 126,
           "lookback_bars": 126,
           "book_window": [
-            "2026-05-19",
-            "2026-11-20"
+            "2026-06-05",
+            "2026-12-09"
           ],
-          "book_cagr": -0.13777,
-          "cash_cagr": 0.009858,
-          "excess_pp": -14.7628,
-          "excess_cny": -147628.0
+          "book_cagr": -0.108467,
+          "cash_cagr": 0.009871,
+          "excess_pp": -11.8338,
+          "excess_cny": -118338.0
         },
         {
           "lookback": 252,
           "lookback_bars": 252,
           "book_window": [
-            "2025-11-06",
-            "2026-11-20"
+            "2025-11-25",
+            "2026-12-09"
           ],
-          "book_cagr": -0.092945,
-          "cash_cagr": 0.010659,
-          "excess_pp": -10.3604,
-          "excess_cny": -103604.0
+          "book_cagr": -0.070056,
+          "cash_cagr": 0.010618,
+          "excess_pp": -8.0674,
+          "excess_cny": -80674.0
         },
         {
           "lookback": 504,
           "lookback_bars": 504,
           "book_window": [
-            "2024-10-24",
-            "2026-11-20"
+            "2024-11-12",
+            "2026-12-09"
           ],
-          "book_cagr": 0.031246,
-          "cash_cagr": 0.012614,
-          "excess_pp": 1.8632,
-          "excess_cny": 18632.0
+          "book_cagr": 0.044109,
+          "cash_cagr": 0.012503,
+          "excess_pp": 3.1606,
+          "excess_cny": 31606.0
         },
         {
           "lookback": 1008,
           "lookback_bars": 1008,
           "book_window": [
-            "2022-09-20",
-            "2026-11-20"
+            "2022-10-14",
+            "2026-12-09"
           ],
-          "book_cagr": 0.092101,
-          "cash_cagr": 0.016197,
-          "excess_pp": 7.5905,
-          "excess_cny": 75905.0
+          "book_cagr": 0.091277,
+          "cash_cagr": 0.015989,
+          "excess_pp": 7.5288,
+          "excess_cny": 75288.0
         },
         {
           "lookback": "full",
           "lookback_bars": null,
           "book_window": [
             "2020-01-03",
-            "2026-11-20"
+            "2026-12-09"
           ],
-          "book_cagr": 0.070485,
-          "cash_cagr": 0.024938,
-          "excess_pp": 4.5547,
-          "excess_cny": 45547.0
+          "book_cagr": 0.080102,
+          "cash_cagr": 0.024888,
+          "excess_pp": 5.5213,
+          "excess_cny": 55213.0
         }
       ],
       "signs_seen": [
@@ -466,108 +466,108 @@
         21,
         63
       ],
-      "excess_full_t": 1.3501,
-      "excess_full_bars": 1666,
-      "aligned_bars_with_cash": 1666,
+      "excess_full_t": 1.5842,
+      "excess_full_bars": 1679,
+      "aligned_bars_with_cash": 1679,
       "reproduction": {
         "published_cagr": 0.0705,
         "published_sharpe": 0.687,
-        "cagr_gap_pp": -0.0015,
-        "cagr_within_tol": true
+        "cagr_gap_pp": 0.9602,
+        "cagr_within_tol": false
       }
     },
     {
       "arm": "random_pick_5",
       "n_trials": 1,
-      "bars": 1667,
+      "bars": 1680,
       "window": [
         "2020-01-03",
-        "2026-11-20"
+        "2026-12-09"
       ],
       "cells": [
         {
           "lookback": 21,
           "lookback_bars": 21,
           "book_window": [
-            "2026-10-22",
-            "2026-11-20"
+            "2026-11-10",
+            "2026-12-09"
           ],
-          "book_cagr": -0.375446,
-          "cash_cagr": 0.0092,
-          "excess_pp": -38.4647,
-          "excess_cny": -384647.0
+          "book_cagr": -0.158369,
+          "cash_cagr": 0.009827,
+          "excess_pp": -16.8196,
+          "excess_cny": -168196.0
         },
         {
           "lookback": 63,
           "lookback_bars": 63,
           "book_window": [
-            "2026-08-17",
-            "2026-11-20"
+            "2026-09-03",
+            "2026-12-09"
           ],
-          "book_cagr": -0.24073,
-          "cash_cagr": 0.009762,
-          "excess_pp": -25.0492,
-          "excess_cny": -250492.0
+          "book_cagr": -0.166506,
+          "cash_cagr": 0.009883,
+          "excess_pp": -17.6389,
+          "excess_cny": -176389.0
         },
         {
           "lookback": 126,
           "lookback_bars": 126,
           "book_window": [
-            "2026-05-19",
-            "2026-11-20"
+            "2026-06-05",
+            "2026-12-09"
           ],
-          "book_cagr": -0.149459,
-          "cash_cagr": 0.009858,
-          "excess_pp": -15.9317,
-          "excess_cny": -159317.0
+          "book_cagr": -0.084435,
+          "cash_cagr": 0.009871,
+          "excess_pp": -9.4306,
+          "excess_cny": -94306.0
         },
         {
           "lookback": 252,
           "lookback_bars": 252,
           "book_window": [
-            "2025-11-06",
-            "2026-11-20"
+            "2025-11-25",
+            "2026-12-09"
           ],
-          "book_cagr": -0.056924,
-          "cash_cagr": 0.010659,
-          "excess_pp": -6.7584,
-          "excess_cny": -67584.0
+          "book_cagr": -0.026055,
+          "cash_cagr": 0.010618,
+          "excess_pp": -3.6672,
+          "excess_cny": -36672.0
         },
         {
           "lookback": 504,
           "lookback_bars": 504,
           "book_window": [
-            "2024-10-24",
-            "2026-11-20"
+            "2024-11-12",
+            "2026-12-09"
           ],
-          "book_cagr": 0.022248,
-          "cash_cagr": 0.012614,
-          "excess_pp": 0.9635,
-          "excess_cny": 9635.0
+          "book_cagr": 0.036462,
+          "cash_cagr": 0.012503,
+          "excess_pp": 2.3959,
+          "excess_cny": 23959.0
         },
         {
           "lookback": 1008,
           "lookback_bars": 1008,
           "book_window": [
-            "2022-09-20",
-            "2026-11-20"
+            "2022-10-14",
+            "2026-12-09"
           ],
-          "book_cagr": -0.000403,
-          "cash_cagr": 0.016197,
-          "excess_pp": -1.6599,
-          "excess_cny": -16599.0
+          "book_cagr": 0.014449,
+          "cash_cagr": 0.015989,
+          "excess_pp": -0.154,
+          "excess_cny": -1540.0
         },
         {
           "lookback": "full",
           "lookback_bars": null,
           "book_window": [
             "2020-01-03",
-            "2026-11-20"
+            "2026-12-09"
           ],
-          "book_cagr": -0.003833,
-          "cash_cagr": 0.024938,
-          "excess_pp": -2.8771,
-          "excess_cny": -28771.0
+          "book_cagr": 0.001451,
+          "cash_cagr": 0.024888,
+          "excess_pp": -2.3437,
+          "excess_cny": -23437.0
         }
       ],
       "signs_seen": [
@@ -579,14 +579,14 @@
         252,
         504
       ],
-      "excess_full_t": -0.521,
-      "excess_full_bars": 1666,
-      "aligned_bars_with_cash": 1666,
+      "excess_full_t": -0.3648,
+      "excess_full_bars": 1679,
+      "aligned_bars_with_cash": 1679,
       "reproduction": {
         "published_cagr": -0.0038,
         "published_sharpe": 0.0,
-        "cagr_gap_pp": -0.0033,
-        "cagr_within_tol": true
+        "cagr_gap_pp": 0.5251,
+        "cagr_within_tol": false
       }
     }
   ],
@@ -596,23 +596,23 @@
       "arms": [
         {
           "arm": "tuned_composite_6",
-          "excess_pp": 0.5046,
-          "excess_cny": 5046.0
-        },
-        {
-          "arm": "single_mom_12_1",
-          "excess_pp": -5.4772,
-          "excess_cny": -54772.0
+          "excess_pp": 1.4674,
+          "excess_cny": 14674.0
         },
         {
           "arm": "random_pick_5",
-          "excess_pp": -6.7584,
-          "excess_cny": -67584.0
+          "excess_pp": -3.6672,
+          "excess_cny": -36672.0
+        },
+        {
+          "arm": "single_mom_12_1",
+          "excess_pp": -4.179,
+          "excess_cny": -41790.0
         },
         {
           "arm": "single_vol_60_low",
-          "excess_pp": -10.3604,
-          "excess_cny": -103604.0
+          "excess_pp": -8.0674,
+          "excess_cny": -80674.0
         }
       ],
       "arms_above_cash": [
@@ -624,23 +624,23 @@
       "arms": [
         {
           "arm": "tuned_composite_6",
-          "excess_pp": 18.4678,
-          "excess_cny": 184678.0
+          "excess_pp": 19.3154,
+          "excess_cny": 193154.0
         },
         {
           "arm": "single_vol_60_low",
-          "excess_pp": 1.8632,
-          "excess_cny": 18632.0
+          "excess_pp": 3.1606,
+          "excess_cny": 31606.0
         },
         {
           "arm": "random_pick_5",
-          "excess_pp": 0.9635,
-          "excess_cny": 9635.0
+          "excess_pp": 2.3959,
+          "excess_cny": 23959.0
         },
         {
           "arm": "single_mom_12_1",
-          "excess_pp": 0.5102,
-          "excess_cny": 5102.0
+          "excess_pp": 0.2445,
+          "excess_cny": 2445.0
         }
       ],
       "arms_above_cash": [
@@ -663,7 +663,7 @@
       "random_pick_5"
     ]
   },
-  "evidence_cutoff": "2026-11-20",
+  "evidence_cutoff": "2026-12-09",
   "evidence_cutoff_source": "panel last bar (the arms' own series end here)",
   "honest": [
     "the daily excess t does not correct for overlapping 20-bar holding periods; it is a scale reference, not a significance claim",
@@ -672,5 +672,5 @@
     "cash is one vehicle (SSE GC001 net of commission); other liquid legs may carry a different window profile",
     "no lookback was added after seeing a result; the ladder is the frozen question"
   ],
-  "elapsed_sec": 59.4
+  "elapsed_sec": 49.6
 }

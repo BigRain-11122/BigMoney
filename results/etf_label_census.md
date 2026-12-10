@@ -1,18 +1,18 @@
 # The board's own labels, adjudicated by its own prices
 
-Session: 2026-12-08  |  ruler: median |day change| of the gap <= 0.30 pp on >= 120 common days
+Session: 2026-12-09  |  ruler: median |day change| of the gap <= 0.30 pp on >= 120 common days
 
-81 of 1126 labels are written on two or more live tickers; the price history calls 70 of those one basket, 6 a family and 5 none at all. 76 groups of true substitutes survive the clique test and 10 carry a premium spread over 0.50 pp (25592 CNY on a 100000 CNY swap)
+67 of 1083 labels are written on two or more live tickers; the price history calls 59 of those one basket, 4 a family and 4 none at all. 63 groups of true substitutes survive the clique test and 8 carry a premium spread over 0.50 pp (11931 CNY on a 100000 CNY swap)
 
 | reading | value |
 |---|---|
-| board rows / labels | 1589 / 1126 |
-| labels on >= 2 live tickers | 81 |
-| pairs / priced pairs | 428 / 406 |
-| ONE_BASKET / MIXED / NOT_A_BASKET / UNPRICED | 70 / 6 / 5 / 0 |
-| groups of true substitutes (clique) | 76 |
-| groups over the 0.50 pp line | 10 |
-| their cost on a 100000 CNY swap | 25592 CNY |
+| board rows / labels | 1509 / 1083 |
+| labels on >= 2 live tickers | 67 |
+| pairs / priced pairs | 377 / 355 |
+| ONE_BASKET / MIXED / NOT_A_BASKET / UNPRICED | 59 / 4 / 4 / 0 |
+| groups of true substitutes (clique) | 63 |
+| groups over the 0.50 pp line | 8 |
+| their cost on a 100000 CNY swap | 11931 CNY |
 | labels whose class rests on a subset of their pairs | 3 |
 
 A class read off a subset is marked `*` below; the unpriced pairs are listed in the JSON under each family's `unpriced` key (short history or no panel), and a pair that could not be priced is never counted as a basket.
@@ -23,34 +23,29 @@ Partial: 银行ETF (21/28 priced), 科创50ETF (55/66 priced), 港股通信息�
 
 | label | class | live | priced pairs | worst median pp |
 |---|---|---|---|---|
-| 消费ETF | MIXED | 3 | 3 | 0.557 |
-| 通信ETF | NOT_A_BASKET | 3 | 3 | 0.527 |
-| 创新药ETF | MIXED | 4 | 6 | 0.434 |
-| 卫星ETF | MIXED | 5 | 10 | 0.431 |
-| 港股科技ETF | NOT_A_BASKET | 2 | 1 | 0.415 |
-| 港股通科技ETF | MIXED | 3 | 3 | 0.402 |
-| 电池ETF | MIXED | 3 | 3 | 0.386 |
-| 半导体设备ETF | MIXED | 3 | 3 | 0.369 |
-| 港股通创新药ETF | NOT_A_BASKET | 2 | 1 | 0.355 |
-| 港股创新药ETF | NOT_A_BASKET | 2 | 1 | 0.335 |
+| 消费ETF | NOT_A_BASKET | 2 | 1 | 0.558 |
+| 通信ETF | NOT_A_BASKET | 2 | 1 | 0.528 |
+| 创新药ETF | MIXED | 3 | 3 | 0.434 |
+| 卫星ETF | MIXED | 5 | 10 | 0.433 |
+| 港股通科技ETF | NOT_A_BASKET | 2 | 1 | 0.402 |
+| 电池ETF | MIXED | 3 | 3 | 0.385 |
+| 半导体设备ETF | MIXED | 3 | 3 | 0.370 |
 | 医药ETF | NOT_A_BASKET | 2 | 1 | 0.307 |
 
 ## the groups a reader may switch inside
 
 | label(s) | members | cheapest | dearest | spread pp | cost CNY |
 |---|---|---|---|---|---|
-| 军工ETF | 512560, 512660, 512680, 512810 | 512810 (-0.11%) | 512560 (3.97%) | 4.08 | 4076 |
-| 纳指ETF | 159941, 513100, 513110, 513870 | 513110 (16.45%) | 513100 (20.36%) | 3.91 | 3912 |
-| 有色金属ETF | 512400, 516650 | 516650 (0.02%) | 512400 (3.67%) | 3.65 | 3648 |
-| 中证1000ETF | 512100, 560010, 560110 | 560010 (0.12%) | 512100 (3.40%) | 3.28 | 3280 |
-| 科创芯片ETF | 588200, 588290, 588750, 588810, 588890, 588920, 588990, 589100, 589130, 589160, 589190 | 588920 (0.07%) | 588750 (3.24%) | 3.17 | 3174 |
-| 工程机械ETF | 515970, 560280 | 515970 (-0.12%) | 560280 (1.98%) | 2.10 | 2098 |
-| 标普500ETF | 513500, 513650 | 513650 (9.70%) | 513500 (11.40%) | 1.70 | 1702 |
-| 农业ETF | 159825, 516810 | 159825 (0.10%) | 516810 (1.69%) | 1.60 | 1596 |
-| 日经ETF | 159866, 513520 | 159866 (1.40%) | 513520 (2.93%) | 1.53 | 1533 |
-| 恒生生物科技ETF | 513280, 513930 | 513280 (-1.49%) | 513930 (-0.92%) | 0.57 | 574 |
+| 纳指ETF | 159941, 513110 | 513110 (15.28%) | 159941 (17.76%) | 2.48 | 2479 |
+| 标普500ETF | 513500, 513650 | 513650 (9.24%) | 513500 (11.29%) | 2.05 | 2047 |
+| 恒生生物科技ETF | 513280, 513930 | 513930 (-2.85%) | 513280 (-1.33%) | 1.52 | 1519 |
+| 黄金ETF | 159934, 518660, 518800, 518850, 518880 | 518880 (-0.85%) | 518850 (0.66%) | 1.51 | 1512 |
+| 金ETF | 159834, 518600, 518680 | 518680 (-0.82%) | 159834 (0.60%) | 1.42 | 1416 |
+| 科创芯片ETF | 588200, 588290, 588750, 588810, 588890, 588920, 588990, 589100, 589130, 589160, 589190 | 588920 (-0.12%) | 588990 (1.20%) | 1.32 | 1316 |
+| 恒生科技ETF | 513010, 513130, 513180, 513260, 513380, 513580, 520570, 520920 | 513380 (-1.25%) | 513130 (-0.41%) | 0.83 | 833 |
+| 恒生ETF | 159920, 513660 | 513660 (-1.25%) | 159920 (-0.44%) | 0.81 | 808 |
 
-66 further groups are one basket but their premium spread is under the 0.50 pp materiality line (A500, 德国ETF, 电力ETF, 稀土ETF, 旅游ETF, 传媒ETF, 医疗ETF, 金ETF, 证券ETF, 券商ETF, 软件ETF, 影视ETF, 光伏ETF, 游戏ETF, 化工ETF, 银行ETF, 恒生ETF, 消费ETF, 黄金ETF, 芯片ETF, 电子ETF, 上证50ETF, 上证指数ETF, 沪深300ETF, 中证500ETF, 红利ETF, 货币ETF, A500ETF, 房地产ETF, 卫星ETF, 红利低波ETF, 日经225ETF, 恒生科技ETF, 港股通互联网ETF, 港股通消费ETF, 港股通科技ETF, 港股通医药ETF, 港股通信息技术ETF, 港股互联网ETF, 新能源车ETF, 创新药ETF, 大数据ETF, 新能源ETF, 金融科技ETF, 云计算ETF, 中证500增强ETF, 电网设备ETF, 机器人ETF, 半导体设备ETF, 消费电子ETF, 电池ETF, 绿色电力ETF, 中证2000ETF, 科创50ETF, 科创新材料ETF, 科创成长ETF, 科创100ETF, 科创200ETF, 科创创业ETF, 科创50增强ETF, 科创半导体设备ETF, 科创人工智能ETF, 科创新能源ETF, 科创综指ETF, 科创芯片设计ETF, 科创创新药ETF).
+55 further groups are one basket but their premium spread is under the 0.50 pp materiality line (A500, 德国ETF, 电力ETF, 稀土ETF, 旅游ETF, 传媒ETF, 医疗ETF, 证券ETF, 券商ETF, 软件ETF, 影视ETF, 光伏ETF, 日经ETF, 化工ETF, 银行ETF, 芯片ETF, 电子ETF, 上证50ETF, 上证指数ETF, 沪深300ETF, 中证500ETF, 红利ETF, A500ETF, 中证1000ETF, 房地产ETF, 有色金属ETF, 军工ETF, 卫星ETF, 日经225ETF, 港股通互联网ETF, 港股通消费ETF, 港股通信息技术ETF, 新能源车ETF, 创新药ETF, 大数据ETF, 工程机械ETF, 新能源ETF, 金融科技ETF, 云计算ETF, 电网设备ETF, 机器人ETF, 半导体设备ETF, 消费电子ETF, 电池ETF, 中证2000ETF, 科创50ETF, 科创新材料ETF, 科创成长ETF, 科创100ETF, 科创200ETF, 科创创业ETF, 科创50增强ETF, 科创人工智能ETF, 科创综指ETF, 科创芯片设计ETF).
 
 ## what this face does not say
 

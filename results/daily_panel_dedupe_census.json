@@ -408,12 +408,12 @@
    "live",
    "monitor"
   ],
-  "files_mentioning_daily": 1303,
+  "files_mentioning_daily": 1342,
   "counts": {
-   "MENTIONS_ONLY": 1145,
-   "SINGLE_FILE": 93,
-   "GLOB_DEDUPES": 3,
-   "GLOB_NO_DEDUPE": 42,
+   "MENTIONS_ONLY": 1179,
+   "SINGLE_FILE": 94,
+   "GLOB_DEDUPES": 5,
+   "GLOB_NO_DEDUPE": 44,
    "PER_FILE_WRITER": 20
   },
   "exposed": [
@@ -445,6 +445,7 @@
    "scripts/p2_null_calibration.py",
    "scripts/p4_batch1_screen_gm.py",
    "scripts/p4_batch2_gates.py",
+   "scripts/panel_jump_nature_census.py",
    "scripts/pool_audit.py",
    "scripts/regime_calibration.py",
    "scripts/shortline_p1_ic.py",
@@ -457,6 +458,7 @@
    "scripts/update_daily.py",
    "scripts/update_fund_premium.py",
    "scripts/update_lhb.py",
+   "scripts/update_moneyflow.py",
    "scripts/update_ths_panel.py",
    "scripts/update_zt_pool.py"
   ],
@@ -468,6 +470,16 @@
    },
    {
     "path": "scripts/daily_panel_dedupe_census.py",
+    "verdict": "GLOB_DEDUPES",
+    "carries_dedupe_token": true
+   },
+   {
+    "path": "scripts/daily_panel_read_shape_audit.py",
+    "verdict": "GLOB_DEDUPES",
+    "carries_dedupe_token": true
+   },
+   {
+    "path": "scripts/daily_twin_agreement_census.py",
     "verdict": "GLOB_DEDUPES",
     "carries_dedupe_token": true
    },
@@ -617,6 +629,11 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/panel_jump_nature_census.py",
+    "verdict": "GLOB_NO_DEDUPE",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/pool_audit.py",
     "verdict": "GLOB_NO_DEDUPE",
     "carries_dedupe_token": false
@@ -673,6 +690,11 @@
    },
    {
     "path": "scripts/update_lhb.py",
+    "verdict": "GLOB_NO_DEDUPE",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/update_moneyflow.py",
     "verdict": "GLOB_NO_DEDUPE",
     "carries_dedupe_token": false
    },
@@ -1043,6 +1065,11 @@
    },
    {
     "path": "Tools/_r212_rebase_resolve.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "Tools/_r2640_closeout.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -3212,6 +3239,11 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "Tools/smoke_red_chain_eta.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "Tools/smoke_red_triage.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
@@ -3347,7 +3379,42 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/astock_resid_veto_book_random.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/astock_resid_veto_book_risk.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/astock_resid_veto_book_sticky.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/astock_resid_veto_layer.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/astock_resid_veto_size_dense.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/astock_resid_veto_size_era.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/astock_resid_veto_size_split.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/astock_resid_veto_year_cost.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -3717,7 +3784,17 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/book_capital_priority.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/book_deflated_expectation.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/book_mix_resid_etf.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -3852,7 +3929,32 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/cb_gate_band_walkforward.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/cb_gate_dial_oos.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/cb_gate_floor_narrow_witness.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/cb_gate_floor_occupancy.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/cb_gate_floor_terminal.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/cb_gate_floor_witness.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -3868,6 +3970,11 @@
    },
    {
     "path": "scripts/cb_two_leg_combo.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/cb_vs_etf_same_window.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -4242,6 +4349,11 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/etf_book_beta_holding_ruler.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/etf_book_bets_face.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
@@ -4273,6 +4385,11 @@
    },
    {
     "path": "scripts/etf_book_cagr_reconcile.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/etf_book_capacity_impact_pricing.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -4402,6 +4519,11 @@
     "carries_dedupe_token": true
    },
    {
+    "path": "scripts/etf_book_forward_vs_cash.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/etf_book_gate_knobs.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
@@ -4498,6 +4620,11 @@
    },
    {
     "path": "scripts/etf_book_month_concentration.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/etf_book_name_leave_one_out.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -4600,6 +4727,11 @@
     "path": "scripts/etf_book_punctuality.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": true
+   },
+   {
+    "path": "scripts/etf_book_resid_repair.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
    },
    {
     "path": "scripts/etf_book_search_rent.py",
@@ -4772,6 +4904,11 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/etf_book_year_leave_one_out.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/etf_breadth_sweep.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
@@ -4843,6 +4980,11 @@
    },
    {
     "path": "scripts/etf_premium_sina.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/etf_robust_grid_books.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -5332,6 +5474,11 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/lane_source_truth.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/lfc_p1_screen.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
@@ -5492,12 +5639,32 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/moneyflow_dc_daily.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/moneyflow_egress_truth.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/moneyflow_history_probe.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/moneyflow_ic_census.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
    {
     "path": "scripts/moneyflow_ic_reference.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/moneyflow_source_switch_probe.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -5643,6 +5810,11 @@
    },
    {
     "path": "scripts/panel_coverage_report.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/panel_digest_scope.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -6077,12 +6249,32 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/three_book_breadth.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/three_book_drawdown_diary.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/three_book_risk_budget.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/three_book_rulers.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/three_book_size_tape.py",
+    "verdict": "MENTIONS_ONLY",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/three_book_size_units.py",
     "verdict": "MENTIONS_ONLY",
     "carries_dedupe_token": false
    },
@@ -6447,6 +6639,11 @@
     "carries_dedupe_token": false
    },
    {
+    "path": "scripts/etf_premium_unpriced_bounds.py",
+    "verdict": "PER_FILE_WRITER",
+    "carries_dedupe_token": false
+   },
+   {
     "path": "scripts/etf_top200_grid_rule.py",
     "verdict": "PER_FILE_WRITER",
     "carries_dedupe_token": false
@@ -6498,11 +6695,6 @@
    },
    {
     "path": "scripts/update_intraday_marks.py",
-    "verdict": "PER_FILE_WRITER",
-    "carries_dedupe_token": false
-   },
-   {
-    "path": "scripts/update_moneyflow.py",
     "verdict": "PER_FILE_WRITER",
     "carries_dedupe_token": false
    },
@@ -6788,6 +6980,11 @@
    },
    {
     "path": "scripts/money_premium_carry_audit.py",
+    "verdict": "SINGLE_FILE",
+    "carries_dedupe_token": false
+   },
+   {
+    "path": "scripts/moneyflow_datacenter_probe.py",
     "verdict": "SINGLE_FILE",
     "carries_dedupe_token": false
    },

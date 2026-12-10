@@ -2,7 +2,7 @@
  "evidence_cutoff": "2026-12-09",
  "evidence_cutoff_note": "the newest cutoff among the faces read; the books inside keep their own cutoff, printed in their producing face",
  "face": "etf_book_year_gate_vote",
- "generated": "2026-12-10T18:56:42+0800",
+ "generated": "2026-12-10T19:57:18+0800",
  "honest": [
   "no engine call and no repricing: every word below is a word an earlier face already printed, so a difference is a difference in the rule",
   "R2 can only ever promote a book whose every non-Y4 check is True; a book with an unmeasured (null) check stays where it was, because unknown is not a pass",
@@ -12,7 +12,7 @@
  ],
  "n_distinct_names": 42,
  "n_readings": 153,
- "n_y4_false": 101,
+ "n_y4_false": 102,
  "n_y4_is_the_only_false_check": 7,
  "n_y4_only_and_published_admit": 0,
  "n_y4_unknown": 0,
@@ -87,21 +87,21 @@
   {
    "at": "/books/1",
    "book": "nobond_base",
-   "cagr_pct": 15.8,
+   "cagr_pct": 15.75,
    "checks": {
     "C1_capacity": null,
     "Y1_positive_years_share": true,
     "Y2_median_positive": true,
     "Y3_worst_year": true,
-    "Y4_top2_share": true
+    "Y4_top2_share": false
    },
    "face": "results/etf_book_year_gate/YEAR-GATE.json",
-   "published": "ADMIT",
-   "top2_share": 0.6998,
+   "published": "CONDITIONAL",
+   "top2_share": 0.7016,
    "words": {
-    "R0_status_quo": "ADMIT",
-    "R1_veto": "ADMIT",
-    "R2_advisory": "ADMIT"
+    "R0_status_quo": "CONDITIONAL",
+    "R1_veto": "REFUSE",
+    "R2_advisory": "CONDITIONAL"
    },
    "y4_is_the_only_false_check": false,
    "y4_unknown": false
@@ -109,7 +109,7 @@
   {
    "at": "/books/0",
    "book": "nobond_vt08_adopted",
-   "cagr_pct": 11.46,
+   "cagr_pct": 11.43,
    "checks": {
     "C1_capacity": false,
     "Y1_positive_years_share": true,
@@ -119,7 +119,7 @@
    },
    "face": "results/etf_book_year_gate/YEAR-GATE.json",
    "published": "CAPACITY_LIMITED",
-   "top2_share": 0.7064,
+   "top2_share": 0.7081,
    "words": {
     "R0_status_quo": "CAPACITY_LIMITED",
     "R1_veto": "REFUSE",
@@ -3488,13 +3488,6 @@
      "n_missing": 0,
      "n_quoted": 1
     },
-    "results/etf_book_year_gate/YEAR-GATE.json": {
-     "max": 15.8,
-     "median": 15.8,
-     "min": 15.8,
-     "n_missing": 0,
-     "n_quoted": 1
-    },
     "results/etf_book_year_gate_idlecarry.json": {
      "max": 12.13,
      "median": 12.13,
@@ -3504,9 +3497,9 @@
     }
    },
    "changed": [],
-   "n_admit": 43,
+   "n_admit": 42,
    "n_changed_vs_published": 0,
-   "n_not_admit": 110
+   "n_not_admit": 111
   },
   "R1_veto": {
    "admitted_cagr_by_face": {
@@ -3566,13 +3559,6 @@
      "n_missing": 0,
      "n_quoted": 1
     },
-    "results/etf_book_year_gate/YEAR-GATE.json": {
-     "max": 15.8,
-     "median": 15.8,
-     "min": 15.8,
-     "n_missing": 0,
-     "n_quoted": 1
-    },
     "results/etf_book_year_gate_idlecarry.json": {
      "max": 12.13,
      "median": 12.13,
@@ -3592,13 +3578,22 @@
      "top2_share": 0.8043
     },
     {
+     "at": "/books/1",
+     "book": "nobond_base",
+     "cagr_pct": 15.75,
+     "face": "results/etf_book_year_gate/YEAR-GATE.json",
+     "from": "CONDITIONAL",
+     "to": "REFUSE",
+     "top2_share": 0.7016
+    },
+    {
      "at": "/books/0",
      "book": "nobond_vt08_adopted",
-     "cagr_pct": 11.46,
+     "cagr_pct": 11.43,
      "face": "results/etf_book_year_gate/YEAR-GATE.json",
      "from": "CAPACITY_LIMITED",
      "to": "REFUSE",
-     "top2_share": 0.7064
+     "top2_share": 0.7081
     },
     {
      "at": "/books/1",
@@ -4312,9 +4307,9 @@
      "top2_share": 0.7934
     }
    ],
-   "n_admit": 43,
-   "n_changed_vs_published": 81,
-   "n_not_admit": 110
+   "n_admit": 42,
+   "n_changed_vs_published": 82,
+   "n_not_admit": 111
   },
   "R2_advisory": {
    "admitted_cagr_by_face": {
@@ -4371,13 +4366,6 @@
      "max": 7.1,
      "median": 7.1,
      "min": 7.1,
-     "n_missing": 0,
-     "n_quoted": 1
-    },
-    "results/etf_book_year_gate/YEAR-GATE.json": {
-     "max": 15.8,
-     "median": 15.8,
-     "min": 15.8,
      "n_missing": 0,
      "n_quoted": 1
     },
@@ -4454,9 +4442,9 @@
      "top2_share": null
     }
    ],
-   "n_admit": 50,
+   "n_admit": 49,
    "n_changed_vs_published": 7,
-   "n_not_admit": 103
+   "n_not_admit": 104
   }
  },
  "rules_note": {

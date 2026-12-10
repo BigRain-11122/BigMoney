@@ -1,0 +1,421 @@
+{
+ "evidence_cutoff": "2026-12-08",
+ "script": "scripts/etf_book_nav_envelope.py",
+ "question": "how much of the published envelope is the block length rather than the book?",
+ "arm_set": [
+  1,
+  5,
+  10,
+  20,
+  40,
+  60,
+  120,
+  250
+ ],
+ "arms": [
+  {
+   "file": "ENVELOPE-2026-12-08-b1.json",
+   "block": 1,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.0013254190994861426,
+    "5": 0.031226800460062844,
+    "25": 0.06778982330040517,
+    "50": 0.09490319033918748,
+    "75": 0.12315371383353907,
+    "95": 0.16575038355880006,
+    "99": 0.19055270072703287
+   },
+   "sharpe": {
+    "1": 0.06511797026047529,
+    "5": 0.35385897205551453,
+    "25": 0.7037144372057674,
+    "50": 0.9626375906895003,
+    "75": 1.231243256260136,
+    "95": 1.6207375259860086,
+    "99": 1.8425392644636032
+   },
+   "maxdd": {
+    "1": -0.30963260392518877,
+    "5": -0.250495747216669,
+    "25": -0.1793971163088267,
+    "50": -0.14767463886398774,
+    "75": -0.12064627644948689,
+    "95": -0.09291114850912907,
+    "99": -0.08018735934833529
+   },
+   "point_pctile": {
+    "cagr": 50.2,
+    "sharpe": 51.8,
+    "maxdd": 81.2
+   },
+   "shares": {
+    "cagr_le_zero": 0.009,
+    "maxdd_le_line": 0.159,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=1 bars): CAGR p5/p50/p95 = 3.12%/9.49%/16.58% per year, Sharpe 0.35/0.96/1.62, maxDD -25.05%/-14.77%/-9.29%; the published point estimate 9.52% sits at the 50.2 pctile; 0.9% of resamples lose money and 15.9% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  },
+  {
+   "file": "ENVELOPE-2026-12-08-b5.json",
+   "block": 5,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.0074938751305200085,
+    "5": 0.029909498325490492,
+    "25": 0.06674343180891879,
+    "50": 0.09526338623624664,
+    "75": 0.12535787336771376,
+    "95": 0.1642183210290692,
+    "99": 0.19864722572009977
+   },
+   "sharpe": {
+    "1": 0.12516933937187086,
+    "5": 0.3460372996185111,
+    "25": 0.6964140416212024,
+    "50": 0.9758700927149101,
+    "75": 1.2465487192114022,
+    "95": 1.6130327865265242,
+    "99": 1.895304026604563
+   },
+   "maxdd": {
+    "1": -0.2995284217594769,
+    "5": -0.24681692915568973,
+    "25": -0.17718914588947518,
+    "50": -0.14394984708471315,
+    "75": -0.12033786920339551,
+    "95": -0.09440783745425597,
+    "99": -0.07943190853467355
+   },
+   "point_pctile": {
+    "cagr": 49.8,
+    "sharpe": 51.0,
+    "maxdd": 82.2
+   },
+   "shares": {
+    "cagr_le_zero": 0.006,
+    "maxdd_le_line": 0.145,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=5 bars): CAGR p5/p50/p95 = 2.99%/9.53%/16.42% per year, Sharpe 0.35/0.98/1.61, maxDD -24.68%/-14.39%/-9.44%; the published point estimate 9.52% sits at the 49.8 pctile; 0.6% of resamples lose money and 14.5% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  },
+  {
+   "file": "ENVELOPE-2026-12-08-b10.json",
+   "block": 10,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.011767575991665943,
+    "5": 0.031795599695308444,
+    "25": 0.06738345399650991,
+    "50": 0.09657692958013442,
+    "75": 0.12390261990536378,
+    "95": 0.16471444471373084,
+    "99": 0.20265108089794778
+   },
+   "sharpe": {
+    "1": 0.16462141521776844,
+    "5": 0.3651079306365029,
+    "25": 0.7074714631952497,
+    "50": 0.9785826667548743,
+    "75": 1.233612757738417,
+    "95": 1.5971774738601396,
+    "99": 1.908959000433384
+   },
+   "maxdd": {
+    "1": -0.27889787719866244,
+    "5": -0.22368378201178094,
+    "25": -0.16809986562680856,
+    "50": -0.1390686995972667,
+    "75": -0.11550813080282768,
+    "95": -0.09257217588524949,
+    "99": -0.08132442178296345
+   },
+   "point_pctile": {
+    "cagr": 48.8,
+    "sharpe": 50.5,
+    "maxdd": 77.6
+   },
+   "shares": {
+    "cagr_le_zero": 0.005,
+    "maxdd_le_line": 0.11,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=10 bars): CAGR p5/p50/p95 = 3.18%/9.66%/16.47% per year, Sharpe 0.37/0.98/1.60, maxDD -22.37%/-13.91%/-9.26%; the published point estimate 9.52% sits at the 48.8 pctile; 0.5% of resamples lose money and 11.0% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  },
+  {
+   "file": "ENVELOPE-2026-12-08.json",
+   "block": 20,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.013750287552492163,
+    "5": 0.036402982791660085,
+    "25": 0.07122798857997326,
+    "50": 0.09680062708856452,
+    "75": 0.12316842954855817,
+    "95": 0.1640937367061278,
+    "99": 0.19340030375669454
+   },
+   "sharpe": {
+    "1": 0.18764266720504313,
+    "5": 0.4191964305868121,
+    "25": 0.7487234900261898,
+    "50": 0.9818274355288117,
+    "75": 1.2209592269223326,
+    "95": 1.5828264528906195,
+    "99": 1.7722251429372053
+   },
+   "maxdd": {
+    "1": -0.2555984708995477,
+    "5": -0.20646573002294763,
+    "25": -0.15552462720530838,
+    "50": -0.12933858695274697,
+    "75": -0.1092093665480609,
+    "95": -0.08790551866175063,
+    "99": -0.07460157700826116
+   },
+   "point_pctile": {
+    "cagr": 48.1,
+    "sharpe": 50.3,
+    "maxdd": 70.0
+   },
+   "shares": {
+    "cagr_le_zero": 0.003,
+    "maxdd_le_line": 0.06,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=20 bars): CAGR p5/p50/p95 = 3.64%/9.68%/16.41% per year, Sharpe 0.42/0.98/1.58, maxDD -20.65%/-12.93%/-8.79%; the published point estimate 9.52% sits at the 48.1 pctile; 0.3% of resamples lose money and 6.0% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  },
+  {
+   "file": "ENVELOPE-2026-12-08-b40.json",
+   "block": 40,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.014731758662373605,
+    "5": 0.03650462183079058,
+    "25": 0.07021869076162013,
+    "50": 0.09455732586712406,
+    "75": 0.12099085765689405,
+    "95": 0.16030702299976038,
+    "99": 0.19295755993911431
+   },
+   "sharpe": {
+    "1": 0.20249144480503822,
+    "5": 0.41733586386788785,
+    "25": 0.7410318978546429,
+    "50": 0.9633156399325266,
+    "75": 1.198159773062175,
+    "95": 1.5436597681792903,
+    "99": 1.796557058735795
+   },
+   "maxdd": {
+    "1": -0.2529466158645584,
+    "5": -0.21032040015304493,
+    "25": -0.1544580421978407,
+    "50": -0.12869585730744193,
+    "75": -0.10775629393144934,
+    "95": -0.08426197665584023,
+    "99": -0.0724219484141266
+   },
+   "point_pctile": {
+    "cagr": 50.8,
+    "sharpe": 52.0,
+    "maxdd": 67.0
+   },
+   "shares": {
+    "cagr_le_zero": 0.004,
+    "maxdd_le_line": 0.071,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=40 bars): CAGR p5/p50/p95 = 3.65%/9.46%/16.03% per year, Sharpe 0.42/0.96/1.54, maxDD -21.03%/-12.87%/-8.43%; the published point estimate 9.52% sits at the 50.8 pctile; 0.4% of resamples lose money and 7.1% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  },
+  {
+   "file": "ENVELOPE-2026-12-08-b60.json",
+   "block": 60,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.01138304273643881,
+    "5": 0.031997866122781035,
+    "25": 0.06831080090654817,
+    "50": 0.09501297819526167,
+    "75": 0.12211869496464445,
+    "95": 0.16854151814099602,
+    "99": 0.19817971136238546
+   },
+   "sharpe": {
+    "1": 0.16217218345384374,
+    "5": 0.3717083298529584,
+    "25": 0.7201574151393942,
+    "50": 0.9706686910742652,
+    "75": 1.2190598533523906,
+    "95": 1.5926906300707007,
+    "99": 1.8103820030304252
+   },
+   "maxdd": {
+    "1": -0.2535630262912834,
+    "5": -0.2127588083939137,
+    "25": -0.1566166970328282,
+    "50": -0.13071337780892817,
+    "75": -0.107560150221992,
+    "95": -0.08382424043049373,
+    "99": -0.07319322318439993
+   },
+   "point_pctile": {
+    "cagr": 50.2,
+    "sharpe": 51.6,
+    "maxdd": 69.5
+   },
+   "shares": {
+    "cagr_le_zero": 0.003,
+    "maxdd_le_line": 0.069,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=60 bars): CAGR p5/p50/p95 = 3.20%/9.50%/16.85% per year, Sharpe 0.37/0.97/1.59, maxDD -21.28%/-13.07%/-8.38%; the published point estimate 9.52% sits at the 50.2 pctile; 0.3% of resamples lose money and 6.9% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  },
+  {
+   "file": "ENVELOPE-2026-12-08-b120.json",
+   "block": 120,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.005644816159424392,
+    "5": 0.03012271498718543,
+    "25": 0.06657841813772053,
+    "50": 0.09374628520026174,
+    "75": 0.12402367937080844,
+    "95": 0.1754634155970054,
+    "99": 0.20817080316808492
+   },
+   "sharpe": {
+    "1": 0.107254871154733,
+    "5": 0.3575186980098363,
+    "25": 0.7073097162710952,
+    "50": 0.9618961155245501,
+    "75": 1.2270976552467308,
+    "95": 1.6388439594675481,
+    "99": 1.8963410778664107
+   },
+   "maxdd": {
+    "1": -0.26957656283064735,
+    "5": -0.21214197432864088,
+    "25": -0.16035155522680544,
+    "50": -0.13376236877227227,
+    "75": -0.1103915687608325,
+    "95": -0.08852901598453956,
+    "99": -0.07364678440704218
+   },
+   "point_pctile": {
+    "cagr": 51.1,
+    "sharpe": 52.5,
+    "maxdd": 73.0
+   },
+   "shares": {
+    "cagr_le_zero": 0.005,
+    "maxdd_le_line": 0.076,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=120 bars): CAGR p5/p50/p95 = 3.01%/9.37%/17.55% per year, Sharpe 0.36/0.96/1.64, maxDD -21.21%/-13.38%/-8.85%; the published point estimate 9.52% sits at the 51.1 pctile; 0.5% of resamples lose money and 7.6% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  },
+  {
+   "file": "ENVELOPE-2026-12-08-b250.json",
+   "block": 250,
+   "n_resamples": 2000,
+   "cagr": {
+    "1": 0.012527300191392766,
+    "5": 0.031058723243599373,
+    "25": 0.06362775797022041,
+    "50": 0.09218883802110467,
+    "75": 0.12608510943221224,
+    "95": 0.17663861118000565,
+    "99": 0.21038329477995796
+   },
+   "sharpe": {
+    "1": 0.16989778922388227,
+    "5": 0.3682820214556562,
+    "25": 0.686739403028335,
+    "50": 0.9511020954869405,
+    "75": 1.2242912883369947,
+    "95": 1.6101751597588951,
+    "99": 1.8446801744187442
+   },
+   "maxdd": {
+    "1": -0.21341755945843724,
+    "5": -0.1825596172918432,
+    "25": -0.14688710429647944,
+    "50": -0.12657803071880097,
+    "75": -0.11165424434172003,
+    "95": -0.09611819966606486,
+    "99": -0.07838525307907022
+   },
+   "point_pctile": {
+    "cagr": 52.3,
+    "sharpe": 53.5,
+    "maxdd": 73.8
+   },
+   "shares": {
+    "cagr_le_zero": 0.002,
+    "maxdd_le_line": 0.021,
+    "n_resamples": 2000
+   },
+   "reading": "block bootstrap (2000 resamples, block=250 bars): CAGR p5/p50/p95 = 3.11%/9.22%/17.66% per year, Sharpe 0.37/0.95/1.61, maxDD -18.26%/-12.66%/-9.61%; the published point estimate 9.52% sits at the 52.3 pctile; 0.2% of resamples lose money and 2.1% break a -20% drawdown | these are the published book's own numbers: this series reads 9.52% against the production cell n12_vt08 at 9.52%"
+  }
+ ],
+ "arm_pcts_refreshed": [],
+ "spread": {
+  "cagr_p1": {
+   "min": 0.0013254190994861426,
+   "max": 0.014731758662373605,
+   "range": 0.013406339562887462
+  },
+  "cagr_p5": {
+   "min": 0.029909498325490492,
+   "max": 0.03650462183079058,
+   "range": 0.006595123505300091
+  },
+  "cagr_p50": {
+   "min": 0.09218883802110467,
+   "max": 0.09680062708856452,
+   "range": 0.004611789067459848
+  },
+  "cagr_p95": {
+   "min": 0.16030702299976038,
+   "max": 0.17663861118000565,
+   "range": 0.01633158818024527
+  },
+  "cagr_p99": {
+   "min": 0.19055270072703287,
+   "max": 0.21038329477995796,
+   "range": 0.019830594052925088
+  },
+  "maxdd_p1": {
+   "min": -0.30963260392518877,
+   "max": -0.21341755945843724,
+   "range": 0.09621504446675153
+  },
+  "maxdd_p5": {
+   "min": -0.250495747216669,
+   "max": -0.1825596172918432,
+   "range": 0.06793612992482581
+  },
+  "maxdd_p50": {
+   "min": -0.14767463886398774,
+   "max": -0.12657803071880097,
+   "range": 0.021096608145186768
+  },
+  "point_pctile_cagr": {
+   "min": 48.1,
+   "max": 52.3
+  },
+  "dd_break_share": {
+   "min": 0.021,
+   "max": 0.159
+  }
+ },
+ "thresholds_note": "the three readings below were fixed AFTER the arms were run, and are descriptive cut-offs (5 pctile pts / 3 pp / 1 pp), not gates: they name which sentences survive the parameter and which do not",
+ "reading": "block length 1/5/10/20/40/60/120/250: the headline's LOCATION is stable (point pctile 48.1 to 52.3, CAGR p50 9.22 to 9.68%/yr) while the TAIL is not (CAGR p5 2.99 to 3.65%, maxDD p5 -25.05 to -18.26%, share breaking -20% 2.1% to 15.9%); the worst 1% reads maxDD p1 -30.96 to -21.34% and CAGR p1 0.13 to 1.47%/yr",
+ "ultra_tail_published": true,
+ "readings": {
+  "headline_not_a_lucky_path": true,
+  "drawdown_tail_is_block_dependent": true,
+  "ultra_tail_is_block_dependent": true,
+  "median_cagr_stable": true
+ }
+}

@@ -1,14 +1,14 @@
 {
  "face": "book_pair_blend",
- "generated_at": "2026-12-07T17:29:34+08:00",
- "evidence_cutoff": "2026-12-04",
+ "generated_at": "2026-12-10T02:14:56+08:00",
+ "evidence_cutoff": "2026-12-09",
  "question": "one wallet, two books: does splitting beat picking the better one?",
  "window": {
   "first": "2020-01-03",
-  "last": "2026-12-04",
-  "bars": 1677,
+  "last": "2026-12-09",
+  "bars": 1680,
   "why": "the overlap only -- cb runs since 2007, etf since 2020; a blend cannot be priced on days one of the books does not exist",
-  "cb_full_history_years": 19.406,
+  "cb_full_history_years": 19.411,
   "note_on_overlap_bias": "the overlap is the recent six years; cb's full-history CAGR is printed beside it, not blended with it"
  },
  "caliber": {
@@ -24,29 +24,29 @@
    "arm": "n_hold=20 rebal=20 cost=10bp phase=0",
    "execution": "signal at close t, filled at close t+1",
    "full_history": {
-    "cagr": 0.0844703573,
-    "sharpe": 0.8308876074,
+    "cagr": 0.0844455504,
+    "sharpe": 0.8307110177,
     "maxdd": -0.2515729308,
-    "vol": 0.1045827489,
-    "bars": 4717,
+    "vol": 0.1045606378,
+    "bars": 4719,
     "first": "2007-07-12",
-    "last": "2026-12-07",
-    "annual_turnover": 4.9886219071
+    "last": "2026-12-09",
+    "annual_turnover": 4.9872146794
    },
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25278979,
-    "mtime": "2026-12-07T17:28:14"
+    "size": 25290507,
+    "mtime": "2026-12-10T02:13:05"
    },
    "in_window": {
-    "bars": 1677,
-    "years": 6.919,
-    "cagr": 0.0669787257,
-    "sharpe": 0.5713346357,
+    "bars": 1680,
+    "years": 6.932,
+    "cagr": 0.0668421362,
+    "sharpe": 0.5708236052,
     "maxdd": -0.2156516504,
-    "vol": 0.1287911496,
+    "vol": 0.1286761228,
     "first": "2020-01-03",
-    "last": "2026-12-04",
+    "last": "2026-12-09",
     "yearly": {
      "2020": 0.1076090973,
      "2021": 0.3324968291,
@@ -65,12 +65,12 @@
    "published": {
     "face": "results/cb_dual_low.json",
     "arm": "grid cell N20/R20/10bp",
-    "cagr": 0.0844703573,
-    "sharpe": 0.8308876074,
+    "cagr": 0.0844455504,
+    "sharpe": 0.8307110177,
     "maxdd": -0.2515729308,
     "reproduced_here": {
-     "cagr": 0.0844703573,
-     "sharpe": 0.8308876074,
+     "cagr": 0.0844455504,
+     "sharpe": 0.8307110177,
      "maxdd": -0.2515729308
     },
     "diff_pp": {
@@ -85,31 +85,31 @@
    "arm": "nobond_vt08 vol_target=8% n_hold=5 rebal=20 cost=10bp entry_lag=1",
    "execution": "decide at close t, own from the open of t+1",
    "full_history": {
-    "cagr": 0.1045,
-    "sharpe": 1.029,
+    "cagr": 0.1044,
+    "sharpe": 1.027,
     "maxdd": -0.0986,
     "vol": 0.1061,
-    "bars": 1677,
+    "bars": 1680,
     "first": "2020-01-03",
-    "last": "2026-12-04",
+    "last": "2026-12-09",
     "turnover": 1.07
    },
-   "universe": 1545,
+   "universe": 1548,
    "flips_repaired": 169,
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/daily/510300.csv",
-    "size": 102865,
-    "mtime": "2026-12-07T16:23:42"
+    "size": 102985,
+    "mtime": "2026-12-09T18:19:37"
    },
    "in_window": {
-    "bars": 1677,
-    "years": 6.919,
-    "cagr": 0.104540904,
-    "sharpe": 1.0121155481,
+    "bars": 1680,
+    "years": 6.932,
+    "cagr": 0.1043781321,
+    "sharpe": 1.0109002041,
     "maxdd": -0.0985610805,
-    "vol": 0.104363877,
+    "vol": 0.1043607588,
     "first": "2020-01-03",
-    "last": "2026-12-04",
+    "last": "2026-12-09",
     "yearly": {
      "2020": 0.0638869396,
      "2021": 0.0488705284,
@@ -117,7 +117,7 @@
      "2023": 0.023839174,
      "2024": 0.1286791809,
      "2025": 0.4247368213,
-     "2026": 0.0315643881
+     "2026": 0.0319146293
     },
     "worst_year": 0.023839174,
     "best_year": 0.4247368213,
@@ -128,12 +128,12 @@
    "published": {
     "face": "results/etf_nobond_vt.json",
     "arm": "nobond_vt08 lag1",
-    "cagr": 0.1045,
-    "sharpe": 1.029,
+    "cagr": 0.1044,
+    "sharpe": 1.027,
     "maxdd": -0.0986,
     "reproduced_here": {
-     "cagr": 0.1045,
-     "sharpe": 1.029,
+     "cagr": 0.1044,
+     "sharpe": 1.027,
      "maxdd": -0.0986
     },
     "diff_pp": {
@@ -145,23 +145,23 @@
   }
  },
  "correlation": {
-  "daily": 0.0873,
+  "daily": 0.0872,
   "monthly": 0.1182,
-  "n_days": 1676,
+  "n_days": 1679,
   "n_months": 83,
   "months_both_down": 19,
   "months_both_down_pct": 0.2289
  },
  "blends": [
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.1046714477,
-   "sharpe": 1.0232304738,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.1045082054,
+   "sharpe": 1.0219946669,
    "maxdd": -0.0985610805,
-   "vol": 0.1043516885,
+   "vol": 0.1043485958,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0718665296,
     "2021": 0.0488705284,
@@ -169,7 +169,7 @@
     "2023": 0.023839174,
     "2024": 0.1286791809,
     "2025": 0.4247368213,
-    "2026": 0.0315643881
+    "2026": 0.0319146293
    },
    "worst_year": 0.023839174,
    "best_year": 0.4247368213,
@@ -181,14 +181,14 @@
    "annual_turnover": 1.07
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.1020880393,
-   "sharpe": 1.0776124225,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.1019258065,
+   "sharpe": 1.076307167,
    "maxdd": -0.0914934515,
-   "vol": 0.0959114273,
+   "vol": 0.0959052089,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0765557588,
     "2021": 0.0753759054,
@@ -196,9 +196,9 @@
     "2023": 0.0197016486,
     "2024": 0.1448595828,
     "2025": 0.3833415407,
-    "2026": 0.0078785231
+    "2026": 0.0081923855
    },
-   "worst_year": 0.0078785231,
+   "worst_year": 0.0081923855,
    "best_year": 0.3833415407,
    "neg_years": 0,
    "months": 83,
@@ -208,14 +208,14 @@
    "annual_turnover": 1.462
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.099235804,
-   "sharpe": 1.1165363894,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0990749542,
+   "sharpe": 1.1152230895,
    "maxdd": -0.0850597294,
-   "vol": 0.0895043497,
+   "vol": 0.0894917078,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0808305884,
     "2021": 0.1023000492,
@@ -223,26 +223,26 @@
     "2023": 0.0154664052,
     "2024": 0.1608005023,
     "2025": 0.3428485752,
-    "2026": -0.0153977897
+    "2026": -0.0151201381
    },
-   "worst_year": -0.0153977897,
+   "worst_year": -0.0151201381,
    "best_year": 0.3428485752,
    "neg_years": 1,
    "months": 83,
    "pos_months_pct": 0.6385542169,
    "w_cb": 0.2,
    "w_etf": 0.8,
-   "annual_turnover": 1.854
+   "annual_turnover": 1.853
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0961171135,
-   "sharpe": 1.127658743,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0959580161,
+   "sharpe": 1.1264198756,
    "maxdd": -0.0898135022,
-   "vol": 0.085588288,
+   "vol": 0.0855657613,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0846862682,
     "2021": 0.1296412683,
@@ -250,26 +250,26 @@
     "2023": 0.0111348229,
     "2024": 0.1764866835,
     "2025": 0.3032491155,
-    "2026": -0.0382677018
+    "2026": -0.0380260381
    },
-   "worst_year": -0.0382677018,
+   "worst_year": -0.0380260381,
    "best_year": 0.3032491155,
    "neg_years": 1,
    "months": 83,
    "pos_months_pct": 0.6024096386,
    "w_cb": 0.3,
    "w_etf": 0.7,
-   "annual_turnover": 2.246
+   "annual_turnover": 2.245
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0927345157,
-   "sharpe": 1.1015694152,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0925775355,
+   "sharpe": 1.1004774126,
    "maxdd": -0.1082599773,
-   "vol": 0.0845102432,
+   "vol": 0.0844749091,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0881185095,
     "2021": 0.1573975501,
@@ -277,9 +277,9 @@
     "2023": 0.0067083052,
     "2024": 0.1919029748,
     "2025": 0.2645340356,
-    "2026": -0.0607344604
+    "2026": -0.0605285098
    },
-   "worst_year": -0.0607344604,
+   "worst_year": -0.0605285098,
    "best_year": 0.2645340356,
    "neg_years": 2,
    "months": 83,
@@ -289,14 +289,14 @@
    "annual_turnover": 2.637
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0890907317,
-   "sharpe": 1.0381686339,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0889362285,
+   "sharpe": 1.0372514065,
    "maxdd": -0.1264395237,
-   "vol": 0.0863765425,
+   "vol": 0.0863266939,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.091123492,
     "2021": 0.1855665546,
@@ -304,9 +304,9 @@
     "2023": 0.0021882795,
     "2024": 0.2070343523,
     "2025": 0.2266939096,
-    "2026": -0.0828014038
+    "2026": -0.0826308425
    },
-   "worst_year": -0.0828014038,
+   "worst_year": -0.0826308425,
    "best_year": 0.2266939096,
    "neg_years": 2,
    "months": 83,
@@ -316,14 +316,14 @@
    "annual_turnover": 3.029
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0851886523,
-   "sharpe": 0.947769634,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0850369806,
+   "sharpe": 0.9470066585,
    "maxdd": -0.1443531435,
-   "vol": 0.0910062233,
+   "vol": 0.0909415358,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0936978703,
     "2021": 0.2141456079,
@@ -331,26 +331,26 @@
     "2023": -0.0024238039,
     "2024": 0.221865943,
     "2025": 0.1897190291,
-    "2026": -0.1044719576
+    "2026": -0.1043364153
    },
-   "worst_year": -0.1044719576,
+   "worst_year": -0.1043364153,
    "best_year": 0.221865943,
    "neg_years": 3,
    "months": 83,
    "pos_months_pct": 0.5301204819,
    "w_cb": 0.6,
    "w_etf": 0.4,
-   "annual_turnover": 3.421
+   "annual_turnover": 3.42
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0810313349,
-   "sharpe": 0.8451561615,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0808828433,
+   "sharpe": 0.8445046508,
    "maxdd": -0.1620019188,
-   "vol": 0.0980084588,
+   "vol": 0.0979295912,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.09583878,
     "2021": 0.2431316967,
@@ -358,26 +358,26 @@
     "2023": -0.0071264722,
     "2024": 0.2363830473,
     "2025": 0.1535994196,
-    "2026": -0.1257496302
+    "2026": -0.1256486931
    },
-   "worst_year": -0.1257496302,
+   "worst_year": -0.1256486931,
    "best_year": 0.2431316967,
    "neg_years": 3,
    "months": 83,
    "pos_months_pct": 0.5301204819,
    "w_cb": 0.7,
    "w_etf": 0.3,
-   "annual_turnover": 3.813
+   "annual_turnover": 3.812
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0766219996,
-   "sharpe": 0.7427363614,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0764770305,
+   "sharpe": 0.7421568534,
    "maxdd": -0.1794553602,
-   "vol": 0.1069181137,
+   "vol": 0.106826138,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0975438426,
     "2021": 0.2725214623,
@@ -385,26 +385,26 @@
     "2023": -0.0119182311,
     "2024": 0.2505711626,
     "2025": 0.1183248574,
-    "2026": -0.1466380088
+    "2026": -0.1465712224
    },
-   "worst_year": -0.1466380088,
+   "worst_year": -0.1465712224,
    "best_year": 0.2725214623,
    "neg_years": 3,
    "months": 83,
    "pos_months_pct": 0.5301204819,
    "w_cb": 0.8,
    "w_etf": 0.2,
-   "annual_turnover": 4.205
+   "annual_turnover": 4.204
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0719640257,
-   "sharpe": 0.6478312964,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.0718229146,
+   "sharpe": 0.6472970869,
    "maxdd": -0.1974966056,
-   "vol": 0.1173013546,
+   "vol": 0.1171973538,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.0988111692,
     "2021": 0.302311195,
@@ -412,26 +412,26 @@
     "2023": -0.0167975653,
     "2024": 0.2644160055,
     "2025": 0.0838848855,
-    "2026": -0.1671407555
+    "2026": -0.1671076267
    },
-   "worst_year": -0.1671407555,
+   "worst_year": -0.1671076267,
    "best_year": 0.302311195,
    "neg_years": 3,
    "months": 83,
    "pos_months_pct": 0.5180722892,
    "w_cb": 0.9,
    "w_etf": 0.1,
-   "annual_turnover": 4.597
+   "annual_turnover": 4.595
   },
   {
-   "bars": 1676,
-   "years": 6.91,
-   "cagr": 0.0670609476,
-   "sharpe": 0.563429434,
+   "bars": 1679,
+   "years": 6.924,
+   "cagr": 0.066924023,
+   "sharpe": 0.5629251926,
    "maxdd": -0.2156516504,
-   "vol": 0.1288022992,
+   "vol": 0.1286871896,
    "first": "2020-01-06",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "yearly": {
     "2020": 0.099639364,
     "2021": 0.3324968291,
@@ -448,57 +448,57 @@
    "pos_months_pct": 0.5180722892,
    "w_cb": 1.0,
    "w_etf": 0.0,
-   "annual_turnover": 4.989
+   "annual_turnover": 4.987
   }
  ],
  "best": {
   "w_cb": 0.3,
-  "cagr": 0.0961171135,
-  "sharpe": 1.127658743,
+  "cagr": 0.0959580161,
+  "sharpe": 1.1264198756,
   "maxdd": -0.0898135022,
-  "vol": 0.085588288,
-  "worst_year": -0.0382677018
+  "vol": 0.0855657613,
+  "worst_year": -0.0380260381
  },
  "reconciliation": {
   "why": "the two edge weights must land on the two parents measured on this same window -- if they do not, this face is not blending the published books",
-  "w1_cagr": 0.0670609476,
-  "cb_in_window_cagr": 0.0669787257,
+  "w1_cagr": 0.066924023,
+  "cb_in_window_cagr": 0.0668421362,
   "w1_matches_cb": true,
-  "w0_cagr": 0.1046714477,
-  "etf_in_window_cagr": 0.104540904,
+  "w0_cagr": 0.1045082054,
+  "etf_in_window_cagr": 0.1043781321,
   "w0_matches_etf": true
  },
  "verdict": {
   "word": "DIVERSIFICATION_PAYS",
   "sharpe_gain_vs_best_parent": 0.1155,
-  "sentence": "Splitting the wallet beats either book on its own: 30% convertible / 70% ETF gives Sharpe 1.128 (vs 0.571 and 1.012), worst year -3.8%, max drawdown -9.0%; the two books move together on the daily tape (corr 0.0873) and go down in 23% of months together -- read the gain as +0.12 Sharpe, not as insurance"
+  "sentence": "Splitting the wallet beats either book on its own: 30% convertible / 70% ETF gives Sharpe 1.126 (vs 0.571 and 1.011), worst year -3.8%, max drawdown -9.0%; the two books move together on the daily tape (corr 0.0872) and go down in 23% of months together -- read the gain as +0.12 Sharpe, not as insurance"
  },
  "live": {
   "note": "read from each book's published live picks; this face does not re-derive holdings",
   "cb": {
    "face": "results/cb_book_ticket_floor.json",
-   "bar": "2026-12-07",
-   "one_lot_floor_cny": 28650.0,
-   "clean_capital_cny": 601323,
+   "bar": "2026-12-09",
+   "one_lot_floor_cny": 28962.6,
+   "clean_capital_cny": 578893,
    "why_it_matters": "a 30% convertible sleeve of a small wallet may be below one lot -- read this beside the weight"
   },
   "etf": {
    "face": "results/etf_nobond_vt.json",
-   "as_of": "2026-12-04",
+   "as_of": "2026-12-09",
    "picks": [
-    "515300",
     "512040",
-    "513140",
+    "159209",
+    "510100",
     "159207",
-    "515020"
+    "159758"
    ]
   }
  },
  "executable_floor": {
-  "cb_one_lot_floor_cny": 28650.0,
+  "cb_one_lot_floor_cny": 28962.6,
   "w_cb": 0.3,
-  "min_wallet_cny": 95500.0,
-  "sentence": "a 30% convertible sleeve needs the wallet to be at least 95,500 CNY before the twenty-name book fits in it at all"
+  "min_wallet_cny": 96542.0,
+  "sentence": "a 30% convertible sleeve needs the wallet to be at least 96,542 CNY before the twenty-name book fits in it at all"
  },
  "unverified": [
   "no rebalancing cost between the two wallets is modelled",

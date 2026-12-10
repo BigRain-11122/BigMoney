@@ -1,7 +1,7 @@
 {
  "tool": "etf_book_vol_target_gate",
- "evidence_cutoff": "2026-12-07",
- "generated": "2026-12-08T11:23:26",
+ "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-10T14:43:25",
  "question": "is there a vol target under which this book clears the calendar today, rather than after the N years r1428 estimated?",
  "rule": {
   "arms": [
@@ -43,25 +43,25 @@
   "does_not_change_production": "this file prices alternative scalings of the same selection; it wires nothing and adopts nothing",
   "frozen_before_read": true
  },
- "capacity_cny_1day_5pct": 38114546.0,
+ "capacity_cny_1day_5pct": 12357242.0,
  "panel": {
-  "digest": "d271aab67d1e8200",
-  "last_bar": "2026-12-07",
-  "priced_last_bar": "2026-12-07",
+  "digest": "5faf51a35964bfd8",
+  "last_bar": "2026-12-09",
+  "priced_last_bar": "2026-12-09",
   "symbols": 1548,
-  "bars": 5296
+  "bars": 5298
  },
  "arms": [
   {
    "arm": "unscaled",
    "word": "REFUSED",
-   "reason": "gate CONDITIONAL,REFUSE; ruler FAIL years_for_half",
+   "reason": "gate CAPACITY_LIMITED; ruler FAIL years_for_half",
    "gate_verdicts": [
-    "CONDITIONAL",
-    "ADMIT",
-    "REFUSE",
-    "CONDITIONAL",
-    "CONDITIONAL"
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED"
    ],
    "rulers": {
     "effective_years": {
@@ -71,8 +71,8 @@
      "unit": "years (exp of entropy over gross shares)",
      "phases": 5,
      "phases_read": 5,
-     "median": 4.772679,
-     "spread": 1.675512,
+     "median": 4.696112,
+     "spread": 1.699114,
      "side": "pass",
      "state": "PASS"
     },
@@ -92,8 +92,8 @@
    "phases": 5,
    "vol_target": null,
    "money": {
-    "cagr_pct": 13.59,
-    "sharpe": 0.912,
+    "cagr_pct": 13.76,
+    "sharpe": 0.921,
     "maxdd_pct": -18.4,
     "turnover": 1.54
    },
@@ -101,25 +101,25 @@
     {
      "start": "2020-01-01",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
-      "Y4_top2_share": false,
-      "C1_capacity": true
+      "Y4_top2_share": true,
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 112.773969,
-      "gross_sum_pct": 112.773969,
-      "net_top2_share": 0.706926,
-      "gross_top2_share": 0.706926,
-      "effective_years": 4.317691,
+      "net_sum_pct": 113.914584,
+      "gross_sum_pct": 113.914584,
+      "net_top2_share": 0.699847,
+      "gross_top2_share": 0.699847,
+      "effective_years": 4.410365,
       "years_for_half": 2
      },
-     "cagr_pct": 15.63,
-     "sharpe": 1.007,
+     "cagr_pct": 15.8,
+     "sharpe": 1.016,
      "maxdd_pct": -15.77,
      "turnover": 1.51,
      "year_net_pct": {
@@ -129,31 +129,31 @@
       "2023": 5.2676,
       "2024": 13.3353,
       "2025": 53.7327,
-      "2026": 2.5949
+      "2026": 3.7356
      }
     },
     {
      "start": "2020-01-08",
      "years": 7,
-     "gate_verdict": "ADMIT",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": true,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 149.293095,
-      "gross_sum_pct": 163.111326,
-      "net_top2_share": 0.670167,
-      "gross_top2_share": 0.613393,
-      "effective_years": 4.772679,
+      "net_sum_pct": 150.818204,
+      "gross_sum_pct": 161.586217,
+      "net_top2_share": 0.66339,
+      "gross_top2_share": 0.619182,
+      "effective_years": 4.696112,
       "years_for_half": 2
      },
-     "cagr_pct": 20.15,
-     "sharpe": 1.191,
+     "cagr_pct": 20.42,
+     "sharpe": 1.204,
      "maxdd_pct": -17.56,
      "turnover": 1.54,
      "year_net_pct": {
@@ -163,31 +163,31 @@
       "2023": 22.1927,
       "2024": 35.7054,
       "2025": 64.3459,
-      "2026": -6.9091
+      "2026": -5.384
      }
     },
     {
      "start": "2020-01-15",
      "years": 7,
-     "gate_verdict": "REFUSE",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": false,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 95.105155,
-      "gross_sum_pct": 158.295619,
-      "net_top2_share": 0.846954,
-      "gross_top2_share": 0.508856,
-      "effective_years": 5.780956,
+      "net_sum_pct": 96.879589,
+      "gross_sum_pct": 156.521184,
+      "net_top2_share": 0.831441,
+      "gross_top2_share": 0.514625,
+      "effective_years": 5.72977,
       "years_for_half": 2
      },
-     "cagr_pct": 11.92,
-     "sharpe": 0.706,
+     "cagr_pct": 12.24,
+     "sharpe": 0.721,
      "maxdd_pct": -25.14,
      "turnover": 1.63,
      "year_net_pct": {
@@ -197,31 +197,31 @@
       "2023": 4.5043,
       "2024": 31.1582,
       "2025": 38.477,
-      "2026": -13.3235
+      "2026": -11.549
      }
     },
     {
      "start": "2020-01-22",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 86.214754,
-      "gross_sum_pct": 99.087485,
-      "net_top2_share": 0.887313,
-      "gross_top2_share": 0.77204,
-      "effective_years": 4.105444,
+      "net_sum_pct": 87.29123,
+      "gross_sum_pct": 98.011009,
+      "net_top2_share": 0.876371,
+      "gross_top2_share": 0.780519,
+      "effective_years": 4.030656,
       "years_for_half": 2
      },
-     "cagr_pct": 11.68,
-     "sharpe": 0.76,
+     "cagr_pct": 11.85,
+     "sharpe": 0.77,
      "maxdd_pct": -19.19,
      "turnover": 1.52,
      "year_net_pct": {
@@ -231,31 +231,31 @@
       "2023": 4.7929,
       "2024": 3.6924,
       "2025": 36.2126,
-      "2026": -5.0502
+      "2026": -3.9737
      }
     },
     {
      "start": "2020-01-29",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 102.954246,
-      "gross_sum_pct": 132.95183,
-      "net_top2_share": 0.865845,
-      "gross_top2_share": 0.670487,
-      "effective_years": 4.961636,
+      "net_sum_pct": 103.889026,
+      "gross_sum_pct": 132.01705,
+      "net_top2_share": 0.858054,
+      "gross_top2_share": 0.675234,
+      "effective_years": 4.928248,
       "years_for_half": 1
      },
-     "cagr_pct": 13.59,
-     "sharpe": 0.912,
+     "cagr_pct": 13.76,
+     "sharpe": 0.921,
      "maxdd_pct": -18.4,
      "turnover": 1.55,
      "year_net_pct": {
@@ -265,7 +265,7 @@
       "2023": 11.4526,
       "2024": 7.0748,
       "2025": 52.1045,
-      "2026": -10.7609
+      "2026": -9.8261
      }
     }
    ]
@@ -273,13 +273,13 @@
   {
    "arm": "vt08",
    "word": "REFUSED",
-   "reason": "gate CONDITIONAL; ruler FAIL years_for_half",
+   "reason": "gate CAPACITY_LIMITED; ruler FAIL years_for_half",
    "gate_verdicts": [
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL"
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED"
    ],
    "rulers": {
     "effective_years": {
@@ -289,8 +289,8 @@
      "unit": "years (exp of entropy over gross shares)",
      "phases": 5,
      "phases_read": 5,
-     "median": 5.015661,
-     "spread": 1.801225,
+     "median": 4.94901,
+     "spread": 1.499135,
      "side": "pass",
      "state": "PASS"
     },
@@ -310,8 +310,8 @@
    "phases": 5,
    "vol_target": 0.08,
    "money": {
-    "cagr_pct": 8.22,
-    "sharpe": 0.857,
+    "cagr_pct": 8.42,
+    "sharpe": 0.866,
     "maxdd_pct": -13.6,
     "turnover": 1.07
    },
@@ -319,25 +319,25 @@
     {
      "start": "2020-01-01",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 81.249648,
-      "gross_sum_pct": 81.249648,
-      "net_top2_share": 0.714514,
-      "gross_top2_share": 0.714514,
-      "effective_years": 4.053456,
+      "net_sum_pct": 82.188608,
+      "gross_sum_pct": 82.188608,
+      "net_top2_share": 0.706351,
+      "gross_top2_share": 0.706351,
+      "effective_years": 4.212917,
       "years_for_half": 1
      },
-     "cagr_pct": 11.32,
-     "sharpe": 1.117,
+     "cagr_pct": 11.46,
+     "sharpe": 1.129,
      "maxdd_pct": -10.21,
      "turnover": 1.07,
      "year_net_pct": {
@@ -347,31 +347,31 @@
       "2023": 5.473,
       "2024": 14.9913,
       "2025": 43.0627,
-      "2026": 0.2734
+      "2026": 1.2124
      }
     },
     {
      "start": "2020-01-08",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 80.744339,
-      "gross_sum_pct": 95.009073,
-      "net_top2_share": 0.779603,
-      "gross_top2_share": 0.662553,
-      "effective_years": 4.613747,
+      "net_sum_pct": 82.097031,
+      "gross_sum_pct": 93.656381,
+      "net_top2_share": 0.766758,
+      "gross_top2_share": 0.672122,
+      "effective_years": 4.537446,
       "years_for_half": 2
      },
-     "cagr_pct": 11.11,
-     "sharpe": 1.057,
+     "cagr_pct": 11.33,
+     "sharpe": 1.076,
      "maxdd_pct": -13.68,
      "turnover": 1.04,
      "year_net_pct": {
@@ -381,31 +381,31 @@
       "2023": 14.1691,
       "2024": 23.4099,
       "2025": 39.5386,
-      "2026": -7.1324
+      "2026": -5.7797
      }
     },
     {
      "start": "2020-01-15",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 59.849669,
-      "gross_sum_pct": 91.669979,
-      "net_top2_share": 0.791632,
-      "gross_top2_share": 0.516842,
-      "effective_years": 5.854681,
+      "net_sum_pct": 61.232769,
+      "gross_sum_pct": 90.286879,
+      "net_top2_share": 0.773751,
+      "gross_top2_share": 0.52476,
+      "effective_years": 5.712052,
       "years_for_half": 2
      },
-     "cagr_pct": 8.21,
-     "sharpe": 0.766,
+     "cagr_pct": 8.42,
+     "sharpe": 0.784,
      "maxdd_pct": -15.78,
      "turnover": 1.11,
      "year_net_pct": {
@@ -415,31 +415,31 @@
       "2023": 3.9225,
       "2024": 22.4433,
       "2025": 24.9357,
-      "2026": -3.8235
+      "2026": -2.4404
      }
     },
     {
      "start": "2020-01-22",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 50.089268,
-      "gross_sum_pct": 63.116214,
-      "net_top2_share": 0.809535,
-      "gross_top2_share": 0.64245,
-      "effective_years": 5.015661,
+      "net_sum_pct": 50.89091,
+      "gross_sum_pct": 62.314572,
+      "net_top2_share": 0.796783,
+      "gross_top2_share": 0.650715,
+      "effective_years": 4.94901,
       "years_for_half": 2
      },
-     "cagr_pct": 7.08,
-     "sharpe": 0.682,
+     "cagr_pct": 7.2,
+     "sharpe": 0.693,
      "maxdd_pct": -13.6,
      "turnover": 1.07,
      "year_net_pct": {
@@ -449,31 +449,31 @@
       "2023": 2.6739,
       "2024": 4.0568,
       "2025": 22.3104,
-      "2026": -4.8269
+      "2026": -4.0253
      }
     },
     {
      "start": "2020-01-29",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 60.557975,
-      "gross_sum_pct": 82.335816,
-      "net_top2_share": 0.831555,
-      "gross_top2_share": 0.611609,
-      "effective_years": 5.157068,
+      "net_sum_pct": 61.117977,
+      "gross_sum_pct": 81.775815,
+      "net_top2_share": 0.823936,
+      "gross_top2_share": 0.615797,
+      "effective_years": 5.126205,
       "years_for_half": 1
      },
-     "cagr_pct": 8.22,
-     "sharpe": 0.857,
+     "cagr_pct": 8.31,
+     "sharpe": 0.866,
      "maxdd_pct": -12.45,
      "turnover": 1.11,
      "year_net_pct": {
@@ -483,7 +483,7 @@
       "2023": 10.1634,
       "2024": 4.3865,
       "2025": 35.6294,
-      "2026": -6.9047
+      "2026": -6.3447
      }
     }
    ]
@@ -491,13 +491,13 @@
   {
    "arm": "vt06",
    "word": "REFUSED",
-   "reason": "gate CONDITIONAL; ruler FAIL years_for_half",
+   "reason": "gate CAPACITY_LIMITED; ruler FAIL years_for_half",
    "gate_verdicts": [
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL"
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED"
    ],
    "rulers": {
     "effective_years": {
@@ -507,8 +507,8 @@
      "unit": "years (exp of entropy over gross shares)",
      "phases": 5,
      "phases_read": 5,
-     "median": 4.913218,
-     "spread": 1.805017,
+     "median": 4.84451,
+     "spread": 1.513697,
      "side": "pass",
      "state": "PASS"
     },
@@ -528,8 +528,8 @@
    "phases": 5,
    "vol_target": 0.06,
    "money": {
-    "cagr_pct": 6.28,
-    "sharpe": 0.823,
+    "cagr_pct": 6.44,
+    "sharpe": 0.831,
     "maxdd_pct": -10.34,
     "turnover": 0.84
    },
@@ -537,25 +537,25 @@
     {
      "start": "2020-01-01",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 62.376087,
-      "gross_sum_pct": 62.376087,
-      "net_top2_share": 0.719844,
-      "gross_top2_share": 0.719844,
-      "effective_years": 4.154689,
+      "net_sum_pct": 63.079961,
+      "gross_sum_pct": 63.079961,
+      "net_top2_share": 0.711812,
+      "gross_top2_share": 0.711812,
+      "effective_years": 4.307629,
       "years_for_half": 2
      },
-     "cagr_pct": 8.84,
-     "sharpe": 1.132,
+     "cagr_pct": 8.94,
+     "sharpe": 1.144,
      "maxdd_pct": -7.74,
      "turnover": 0.84,
      "year_net_pct": {
@@ -565,31 +565,31 @@
       "2023": 4.1644,
       "2024": 13.8903,
       "2025": 31.0108,
-      "2026": 0.2751
+      "2026": 0.979
      }
     },
     {
      "start": "2020-01-08",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 59.742263,
-      "gross_sum_pct": 70.385515,
-      "net_top2_share": 0.771899,
-      "gross_top2_share": 0.655178,
-      "effective_years": 4.644394,
+      "net_sum_pct": 60.776035,
+      "gross_sum_pct": 69.351743,
+      "net_top2_share": 0.75877,
+      "gross_top2_share": 0.664944,
+      "effective_years": 4.565915,
       "years_for_half": 2
      },
-     "cagr_pct": 8.39,
-     "sharpe": 1.053,
+     "cagr_pct": 8.55,
+     "sharpe": 1.071,
      "maxdd_pct": -10.34,
      "turnover": 0.8,
      "year_net_pct": {
@@ -599,31 +599,31 @@
       "2023": 10.7812,
       "2024": 17.5374,
       "2025": 28.5776,
-      "2026": -5.3216
+      "2026": -4.2879
      }
     },
     {
      "start": "2020-01-15",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 44.808115,
-      "gross_sum_pct": 69.177914,
-      "net_top2_share": 0.782856,
-      "gross_top2_share": 0.507074,
-      "effective_years": 5.959706,
+      "net_sum_pct": 45.853754,
+      "gross_sum_pct": 68.132275,
+      "net_top2_share": 0.765004,
+      "gross_top2_share": 0.514856,
+      "effective_years": 5.821326,
       "years_for_half": 2
      },
-     "cagr_pct": 6.28,
-     "sharpe": 0.76,
+     "cagr_pct": 6.44,
+     "sharpe": 0.777,
      "maxdd_pct": -12.18,
      "turnover": 0.86,
      "year_net_pct": {
@@ -633,31 +633,31 @@
       "2023": 3.5433,
       "2024": 16.7264,
       "2025": 18.3519,
-      "2026": -3.0337
+      "2026": -1.988
      }
     },
     {
      "start": "2020-01-22",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 36.282977,
-      "gross_sum_pct": 46.571693,
-      "net_top2_share": 0.829277,
-      "gross_top2_share": 0.646071,
-      "effective_years": 4.913218,
+      "net_sum_pct": 36.891889,
+      "gross_sum_pct": 45.962781,
+      "net_top2_share": 0.81559,
+      "gross_top2_share": 0.654631,
+      "effective_years": 4.84451,
       "years_for_half": 2
      },
-     "cagr_pct": 5.19,
-     "sharpe": 0.644,
+     "cagr_pct": 5.28,
+     "sharpe": 0.655,
      "maxdd_pct": -10.35,
      "turnover": 0.83,
      "year_net_pct": {
@@ -667,31 +667,31 @@
       "2023": 0.9213,
       "2024": 3.3589,
       "2025": 16.46,
-      "2026": -3.5618
+      "2026": -2.9529
      }
     },
     {
      "start": "2020-01-29",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 44.294506,
-      "gross_sum_pct": 61.581949,
-      "net_top2_share": 0.846822,
-      "gross_top2_share": 0.6091,
-      "effective_years": 5.194534,
+      "net_sum_pct": 44.722386,
+      "gross_sum_pct": 61.154069,
+      "net_top2_share": 0.83872,
+      "gross_top2_share": 0.613362,
+      "effective_years": 5.162949,
       "years_for_half": 1
      },
-     "cagr_pct": 6.12,
-     "sharpe": 0.823,
+     "cagr_pct": 6.18,
+     "sharpe": 0.831,
      "maxdd_pct": -10.13,
      "turnover": 0.87,
      "year_net_pct": {
@@ -701,7 +701,7 @@
       "2023": 7.3106,
       "2024": 3.0702,
       "2025": 26.5572,
-      "2026": -5.1565
+      "2026": -4.7287
      }
     }
    ]
@@ -709,13 +709,13 @@
   {
    "arm": "vt04",
    "word": "REFUSED",
-   "reason": "gate CONDITIONAL,REFUSE; ruler FAIL years_for_half",
+   "reason": "gate CAPACITY_LIMITED; ruler FAIL years_for_half",
    "gate_verdicts": [
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "REFUSE",
-    "CONDITIONAL"
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED"
    ],
    "rulers": {
     "effective_years": {
@@ -725,8 +725,8 @@
      "unit": "years (exp of entropy over gross shares)",
      "phases": 5,
      "phases_read": 5,
-     "median": 4.730396,
-     "spread": 1.704823,
+     "median": 4.649553,
+     "spread": 1.410137,
      "side": "pass",
      "state": "PASS"
     },
@@ -746,8 +746,8 @@
    "phases": 5,
    "vol_target": 0.04,
    "money": {
-    "cagr_pct": 4.21,
-    "sharpe": 0.794,
+    "cagr_pct": 4.31,
+    "sharpe": 0.802,
     "maxdd_pct": -6.95,
     "turnover": 0.56
    },
@@ -755,25 +755,25 @@
     {
      "start": "2020-01-01",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 40.861525,
-      "gross_sum_pct": 40.861525,
-      "net_top2_share": 0.709354,
-      "gross_top2_share": 0.709354,
-      "effective_years": 4.25695,
+      "net_sum_pct": 41.330325,
+      "gross_sum_pct": 41.330325,
+      "net_top2_share": 0.701308,
+      "gross_top2_share": 0.701308,
+      "effective_years": 4.408324,
       "years_for_half": 2
      },
-     "cagr_pct": 5.88,
-     "sharpe": 1.126,
+     "cagr_pct": 5.95,
+     "sharpe": 1.138,
      "maxdd_pct": -5.21,
      "turnover": 0.56,
      "year_net_pct": {
@@ -783,31 +783,31 @@
       "2023": 2.8034,
       "2024": 9.1328,
       "2025": 19.8525,
-      "2026": 0.23
+      "2026": 0.6988
      }
     },
     {
      "start": "2020-01-08",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 39.165722,
-      "gross_sum_pct": 46.221415,
-      "net_top2_share": 0.761322,
-      "gross_top2_share": 0.645106,
-      "effective_years": 4.730396,
+      "net_sum_pct": 39.867602,
+      "gross_sum_pct": 45.519535,
+      "net_top2_share": 0.747919,
+      "gross_top2_share": 0.655053,
+      "effective_years": 4.649553,
       "years_for_half": 2
      },
-     "cagr_pct": 5.61,
-     "sharpe": 1.054,
+     "cagr_pct": 5.72,
+     "sharpe": 1.072,
      "maxdd_pct": -6.95,
      "turnover": 0.53,
      "year_net_pct": {
@@ -817,31 +817,31 @@
       "2023": 7.2396,
       "2024": 11.4573,
       "2025": 18.3604,
-      "2026": -3.5278
+      "2026": -2.826
      }
     },
     {
      "start": "2020-01-15",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 29.389627,
-      "gross_sum_pct": 45.656683,
-      "net_top2_share": 0.78216,
-      "gross_top2_share": 0.503483,
-      "effective_years": 5.961773,
+      "net_sum_pct": 30.094199,
+      "gross_sum_pct": 44.952112,
+      "net_top2_share": 0.763848,
+      "gross_top2_share": 0.511375,
+      "effective_years": 5.818461,
       "years_for_half": 2
      },
-     "cagr_pct": 4.21,
-     "sharpe": 0.751,
+     "cagr_pct": 4.31,
+     "sharpe": 0.768,
      "maxdd_pct": -8.25,
      "turnover": 0.58,
      "year_net_pct": {
@@ -851,31 +851,31 @@
       "2023": 2.2791,
       "2024": 10.9859,
       "2025": 12.0015,
-      "2026": -1.9742
+      "2026": -1.2696
      }
     },
     {
      "start": "2020-01-22",
      "years": 7,
-     "gate_verdict": "REFUSE",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": false,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 23.44626,
-      "gross_sum_pct": 30.233215,
-      "net_top2_share": 0.845956,
-      "gross_top2_share": 0.65605,
-      "effective_years": 4.646816,
+      "net_sum_pct": 23.857158,
+      "gross_sum_pct": 29.822318,
+      "net_top2_share": 0.831386,
+      "gross_top2_share": 0.665089,
+      "effective_years": 4.576174,
       "years_for_half": 2
      },
-     "cagr_pct": 3.4,
-     "sharpe": 0.619,
+     "cagr_pct": 3.46,
+     "sharpe": 0.629,
      "maxdd_pct": -7.0,
      "turnover": 0.56,
      "year_net_pct": {
@@ -885,31 +885,31 @@
       "2023": -0.0515,
       "2024": 2.2996,
       "2025": 10.7907,
-      "2026": -2.3345
+      "2026": -1.9236
      }
     },
     {
      "start": "2020-01-29",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 28.638248,
-      "gross_sum_pct": 40.065335,
-      "net_top2_share": 0.849947,
-      "gross_top2_share": 0.607533,
-      "effective_years": 5.239613,
+      "net_sum_pct": 28.928713,
+      "gross_sum_pct": 39.77487,
+      "net_top2_share": 0.841413,
+      "gross_top2_share": 0.611969,
+      "effective_years": 5.207412,
       "years_for_half": 1
      },
-     "cagr_pct": 4.05,
-     "sharpe": 0.794,
+     "cagr_pct": 4.09,
+     "sharpe": 0.802,
      "maxdd_pct": -6.82,
      "turnover": 0.59,
      "year_net_pct": {
@@ -919,7 +919,7 @@
       "2023": 4.501,
       "2024": 2.1094,
       "2025": 17.1033,
-      "2026": -3.4218
+      "2026": -3.1313
      }
     }
    ]
@@ -927,13 +927,13 @@
   {
    "arm": "vt03",
    "word": "REFUSED",
-   "reason": "gate CONDITIONAL; ruler FAIL years_for_half",
+   "reason": "gate CAPACITY_LIMITED; ruler FAIL years_for_half",
    "gate_verdicts": [
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL"
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED"
    ],
    "rulers": {
     "effective_years": {
@@ -943,8 +943,8 @@
      "unit": "years (exp of entropy over gross shares)",
      "phases": 5,
      "phases_read": 5,
-     "median": 4.770965,
-     "spread": 1.667024,
+     "median": 4.688927,
+     "spread": 1.370487,
      "side": "pass",
      "state": "PASS"
     },
@@ -964,8 +964,8 @@
    "phases": 5,
    "vol_target": 0.03,
    "money": {
-    "cagr_pct": 3.17,
-    "sharpe": 0.794,
+    "cagr_pct": 3.25,
+    "sharpe": 0.802,
     "maxdd_pct": -5.23,
     "turnover": 0.42
    },
@@ -973,25 +973,25 @@
     {
      "start": "2020-01-01",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
-      "Y4_top2_share": false,
-      "C1_capacity": true
+      "Y4_top2_share": true,
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 30.387918,
-      "gross_sum_pct": 30.387918,
-      "net_top2_share": 0.703995,
-      "gross_top2_share": 0.703995,
-      "effective_years": 4.308496,
+      "net_sum_pct": 30.739289,
+      "gross_sum_pct": 30.739289,
+      "net_top2_share": 0.695948,
+      "gross_top2_share": 0.695948,
+      "effective_years": 4.459152,
       "years_for_half": 2
      },
-     "cagr_pct": 4.41,
-     "sharpe": 1.126,
+     "cagr_pct": 4.46,
+     "sharpe": 1.138,
      "maxdd_pct": -3.93,
      "turnover": 0.42,
      "year_net_pct": {
@@ -1001,31 +1001,31 @@
       "2023": 2.1177,
       "2024": 6.8017,
       "2025": 14.5912,
-      "2026": 0.19
+      "2026": 0.5413
      }
     },
     {
      "start": "2020-01-08",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 29.09049,
-      "gross_sum_pct": 34.366501,
-      "net_top2_share": 0.757091,
-      "gross_top2_share": 0.640861,
-      "effective_years": 4.770965,
+      "net_sum_pct": 29.62162,
+      "gross_sum_pct": 33.835371,
+      "net_top2_share": 0.743516,
+      "gross_top2_share": 0.650921,
+      "effective_years": 4.688927,
       "years_for_half": 2
      },
-     "cagr_pct": 4.21,
-     "sharpe": 1.054,
+     "cagr_pct": 4.29,
+     "sharpe": 1.072,
      "maxdd_pct": -5.23,
      "turnover": 0.4,
      "year_net_pct": {
@@ -1035,31 +1035,31 @@
       "2023": 5.4071,
       "2024": 8.5058,
       "2025": 13.5183,
-      "2026": -2.638
+      "2026": -2.1069
      }
     },
     {
      "start": "2020-01-15",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 21.920891,
-      "gross_sum_pct": 34.128048,
-      "net_top2_share": 0.779652,
-      "gross_top2_share": 0.500781,
-      "effective_years": 5.97552,
+      "net_sum_pct": 22.452027,
+      "gross_sum_pct": 33.596912,
+      "net_top2_share": 0.761209,
+      "gross_top2_share": 0.508698,
+      "effective_years": 5.829639,
       "years_for_half": 2
      },
-     "cagr_pct": 3.17,
-     "sharpe": 0.751,
+     "cagr_pct": 3.25,
+     "sharpe": 0.768,
      "maxdd_pct": -6.24,
      "turnover": 0.43,
      "year_net_pct": {
@@ -1069,31 +1069,31 @@
       "2023": 1.7405,
       "2024": 8.1769,
       "2025": 8.9138,
-      "2026": -1.4622
+      "2026": -0.9311
      }
     },
     {
      "start": "2020-01-22",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 17.599291,
-      "gross_sum_pct": 22.545537,
-      "net_top2_share": 0.840333,
-      "gross_top2_share": 0.655973,
-      "effective_years": 4.61485,
+      "net_sum_pct": 17.909275,
+      "gross_sum_pct": 22.235553,
+      "net_top2_share": 0.825788,
+      "gross_top2_share": 0.665118,
+      "effective_years": 4.54315,
       "years_for_half": 2
      },
-     "cagr_pct": 2.57,
-     "sharpe": 0.619,
+     "cagr_pct": 2.62,
+     "sharpe": 0.629,
      "maxdd_pct": -5.29,
      "turnover": 0.42,
      "year_net_pct": {
@@ -1103,31 +1103,31 @@
       "2023": 0.0075,
       "2024": 1.7469,
       "2025": 8.0245,
-      "2026": -1.7355
+      "2026": -1.4255
      }
     },
     {
      "start": "2020-01-29",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 21.310939,
-      "gross_sum_pct": 29.843321,
-      "net_top2_share": 0.845189,
-      "gross_top2_share": 0.603544,
-      "effective_years": 5.275724,
+      "net_sum_pct": 21.530729,
+      "gross_sum_pct": 29.623531,
+      "net_top2_share": 0.836561,
+      "gross_top2_share": 0.608022,
+      "effective_years": 5.243205,
       "years_for_half": 1
      },
-     "cagr_pct": 3.05,
-     "sharpe": 0.794,
+     "cagr_pct": 3.08,
+     "sharpe": 0.802,
      "maxdd_pct": -5.14,
      "turnover": 0.44,
      "year_net_pct": {
@@ -1137,7 +1137,7 @@
       "2023": 3.3973,
       "2024": 1.6051,
       "2025": 12.6078,
-      "2026": -2.56
+      "2026": -2.3403
      }
     }
    ]
@@ -1145,13 +1145,13 @@
   {
    "arm": "vt02",
    "word": "REFUSED",
-   "reason": "gate CONDITIONAL; ruler FAIL years_for_half",
+   "reason": "gate CAPACITY_LIMITED; ruler FAIL years_for_half",
    "gate_verdicts": [
-    "ADMIT",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL",
-    "CONDITIONAL"
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED",
+    "CAPACITY_LIMITED"
    ],
    "rulers": {
     "effective_years": {
@@ -1161,8 +1161,8 @@
      "unit": "years (exp of entropy over gross shares)",
      "phases": 5,
      "phases_read": 5,
-     "median": 4.811143,
-     "spread": 1.629217,
+     "median": 4.727906,
+     "spread": 1.330746,
      "side": "pass",
      "state": "PASS"
     },
@@ -1182,8 +1182,8 @@
    "phases": 5,
    "vol_target": 0.02,
    "money": {
-    "cagr_pct": 2.13,
-    "sharpe": 0.794,
+    "cagr_pct": 2.18,
+    "sharpe": 0.802,
     "maxdd_pct": -3.5,
     "turnover": 0.28
    },
@@ -1191,25 +1191,25 @@
     {
      "start": "2020-01-01",
      "years": 7,
-     "gate_verdict": "ADMIT",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": true,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 20.089675,
-      "gross_sum_pct": 20.089675,
-      "net_top2_share": 0.698644,
-      "gross_top2_share": 0.698644,
-      "effective_years": 4.359697,
+      "net_sum_pct": 20.323741,
+      "gross_sum_pct": 20.323741,
+      "net_top2_share": 0.690597,
+      "gross_top2_share": 0.690597,
+      "effective_years": 4.509659,
       "years_for_half": 2
      },
-     "cagr_pct": 2.94,
-     "sharpe": 1.126,
+     "cagr_pct": 2.97,
+     "sharpe": 1.138,
      "maxdd_pct": -2.64,
      "turnover": 0.28,
      "year_net_pct": {
@@ -1219,31 +1219,31 @@
       "2023": 1.4217,
       "2024": 4.5025,
       "2025": 9.533,
-      "2026": 0.1383
+      "2026": 0.3723
      }
     },
     {
      "start": "2020-01-08",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 19.207248,
-      "gross_sum_pct": 22.713714,
-      "net_top2_share": 0.752851,
-      "gross_top2_share": 0.636628,
-      "effective_years": 4.811143,
+      "net_sum_pct": 19.564461,
+      "gross_sum_pct": 22.356501,
+      "net_top2_share": 0.739105,
+      "gross_top2_share": 0.6468,
+      "effective_years": 4.727906,
       "years_for_half": 2
      },
-     "cagr_pct": 2.81,
-     "sharpe": 1.054,
+     "cagr_pct": 2.86,
+     "sharpe": 1.072,
      "maxdd_pct": -3.5,
      "turnover": 0.27,
      "year_net_pct": {
@@ -1253,31 +1253,31 @@
       "2023": 3.5894,
       "2024": 5.6128,
       "2025": 8.8474,
-      "2026": -1.7532
+      "2026": -1.396
      }
     },
     {
      "start": "2020-01-15",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 14.531682,
-      "gross_sum_pct": 22.673992,
-      "net_top2_share": 0.777177,
-      "gross_top2_share": 0.49809,
-      "effective_years": 5.988914,
+      "net_sum_pct": 14.887534,
+      "gross_sum_pct": 22.31814,
+      "net_top2_share": 0.7586,
+      "gross_top2_share": 0.506032,
+      "effective_years": 5.840405,
       "years_for_half": 2
      },
-     "cagr_pct": 2.13,
-     "sharpe": 0.751,
+     "cagr_pct": 2.18,
+     "sharpe": 0.768,
      "maxdd_pct": -4.19,
      "turnover": 0.29,
      "year_net_pct": {
@@ -1287,31 +1287,31 @@
       "2023": 1.1808,
       "2024": 5.4093,
       "2025": 5.8844,
-      "2026": -0.9624
+      "2026": -0.6066
      }
     },
     {
      "start": "2020-01-22",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 11.741367,
-      "gross_sum_pct": 14.994002,
-      "net_top2_share": 0.834721,
-      "gross_top2_share": 0.653646,
-      "effective_years": 4.666659,
+      "net_sum_pct": 11.949207,
+      "gross_sum_pct": 14.786161,
+      "net_top2_share": 0.820202,
+      "gross_top2_share": 0.662834,
+      "effective_years": 4.593758,
       "years_for_half": 2
      },
-     "cagr_pct": 1.73,
-     "sharpe": 0.619,
+     "cagr_pct": 1.76,
+     "sharpe": 0.63,
      "maxdd_pct": -3.55,
      "turnover": 0.28,
      "year_net_pct": {
@@ -1321,31 +1321,31 @@
       "2023": 0.0357,
       "2024": 1.1791,
       "2025": 5.3039,
-      "2026": -1.1466
+      "2026": -0.9387
      }
     },
     {
      "start": "2020-01-29",
      "years": 7,
-     "gate_verdict": "CONDITIONAL",
+     "gate_verdict": "CAPACITY_LIMITED",
      "checks": {
       "Y1_positive_years_share": true,
       "Y2_median_positive": true,
       "Y3_worst_year": true,
       "Y4_top2_share": false,
-      "C1_capacity": true
+      "C1_capacity": false
      },
      "calibers": {
       "years": 7,
-      "net_sum_pct": 14.097294,
-      "gross_sum_pct": 19.759716,
-      "net_top2_share": 0.840418,
-      "gross_top2_share": 0.599584,
-      "effective_years": 5.311227,
+      "net_sum_pct": 14.245109,
+      "gross_sum_pct": 19.611901,
+      "net_top2_share": 0.831697,
+      "gross_top2_share": 0.604104,
+      "effective_years": 5.278391,
       "years_for_half": 1
      },
-     "cagr_pct": 2.04,
-     "sharpe": 0.794,
+     "cagr_pct": 2.06,
+     "sharpe": 0.802,
      "maxdd_pct": -3.44,
      "turnover": 0.29,
      "year_net_pct": {
@@ -1355,7 +1355,7 @@
       "2023": 2.2788,
       "2024": 1.0853,
       "2025": 8.2614,
-      "2026": -1.7023
+      "2026": -1.5545
      }
     }
    ]
@@ -1369,19 +1369,19 @@
    "arms_compared": 6,
    "pairs": 25,
    "unreadable_pairs": 0,
-   "max_abs_delta": 0.910217,
+   "max_abs_delta": 0.918354,
    "invariant": false,
    "median_by_arm": {
-    "unscaled": 4.772679,
-    "vt08": 5.015661,
-    "vt06": 4.913218,
-    "vt04": 4.730396,
-    "vt03": 4.770965,
-    "vt02": 4.811143
+    "unscaled": 4.696112,
+    "vt08": 4.94901,
+    "vt06": 4.84451,
+    "vt04": 4.649553,
+    "vt03": 4.688927,
+    "vt02": 4.727906
    },
-   "median_range": 0.285265,
+   "median_range": 0.299457,
    "arms_admitted": [],
-   "reason": "scaling does move this ruler (max |d| 0.910217) but the arm median moves 0.285265 and no arm admits: de-risking is not an admission lever here"
+   "reason": "scaling does move this ruler (max |d| 0.918354) but the arm median moves 0.299457 and no arm admits: de-risking is not an admission lever here"
   },
   "years_for_half": {
    "ruler": "years_for_half",
@@ -1405,5 +1405,5 @@
   }
  },
  "verdict_reading": "no arm clears it; the wait in r1428 is not a scaling artifact",
- "elapsed_sec": 129.0
+ "elapsed_sec": 106.1
 }

@@ -1,20 +1,20 @@
 {
  "artifact": "etf_book_exec_delta",
- "bar": "2026-12-07",
+ "bar": "2026-12-09",
  "book_window": {
-  "calendar_days": 27,
+  "calendar_days": 29,
   "from_bar": "2026-11-10",
   "is_today": false,
-  "to_bar": "2026-12-07"
+  "to_bar": "2026-12-09"
  },
- "cash_after_cny": 565453.5,
+ "cash_after_cny": 598188.9,
  "cash_before_cny": 607595.1,
- "cash_recon_cny": -3385.0,
+ "cash_recon_cny": 0.0,
  "cash_recon_ex_mark_cny": 0.0,
  "current_bar": "2026-11-10",
  "current_book_from": {
   "bar": "2026-11-10",
-  "declared_bar": "2026-12-07",
+  "declared_bar": "2026-12-09",
   "kind": "execution",
   "source": "book_before_declaration"
  },
@@ -22,71 +22,60 @@
  "current_total_cny": 392404.9,
  "declaration": {
   "actions": 0,
-  "appeared": [],
-  "bar": "2026-12-07",
-  "cny_moved": 3333.8,
-  "from_bar": "2026-12-04",
+  "appeared": [
+   "159207",
+   "159209",
+   "159758",
+   "510100"
+  ],
+  "bar": "2026-12-09",
+  "cny_moved": 671863.0,
+  "from_bar": "2026-12-08",
   "lots_changed": [
    {
-    "expected_lots": 448,
-    "symbol": "159655",
-    "target_lots": 451
-   },
-   {
-    "expected_lots": 683,
-    "symbol": "510760",
-    "target_lots": 688
-   },
-   {
-    "expected_lots": 729,
+    "expected_lots": 706,
     "symbol": "512040",
-    "target_lots": 715
-   },
-   {
-    "expected_lots": 781,
-    "symbol": "513690",
-    "target_lots": 777
+    "target_lots": 661
    }
   ],
   "status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
-  "vanished": []
+  "vanished": [
+   "159519",
+   "159655",
+   "510760",
+   "513690"
+  ]
  },
- "entry_book_cny": 431161.5,
+ "entry_book_cny": 401811.1,
  "entry_rows": 5,
  "entry_sheet_moved": {},
- "evidence_cutoff": "2026-12-07",
- "gross_buy_cny": 356014.5,
- "gross_sell_cny": 313872.9,
+ "evidence_cutoff": "2026-12-09",
+ "gross_buy_cny": 401811.1,
+ "gross_sell_cny": 392404.9,
  "held_not_in_target": [
   "159263",
   "159513",
-  "159577"
+  "159577",
+  "513690"
  ],
  "in_target_not_held": [
-  "159519",
-  "159655",
-  "510760",
+  "159207",
+  "159209",
+  "159758",
+  "510100",
   "512040"
  ],
  "ledger_risk_book_cny": 392404.9,
- "ledger_row_risk_book_cny": 431161.5,
+ "ledger_row_risk_book_cny": 401811.1,
  "mark": {
   "account_bar": "2026-11-10",
-  "bar": "2026-12-07",
-  "drift_cny": -3385.0,
-  "note": "账上那本按 2026-11-10 的价、票面按 2026-12-07 的价：保留腿重估的差额单列，不并进现金对账",
-  "rows": [
-   {
-    "account_price": 1.16,
-    "lots": 677,
-    "mark_cny": -3385.0,
-    "sheet_price": 1.11,
-    "symbol": "513690"
-   }
-  ]
+  "bar": "2026-12-09",
+  "drift_cny": 0.0,
+  "note": "账上那本按 2026-11-10 的价、票面按 2026-12-09 的价：保留腿重估的差额单列，不并进现金对账",
+  "rows": []
  },
- "net_cash_cny": 42141.6,
- "positions_source": "face@2026-12-07",
+ "net_cash_cny": 9406.2,
+ "positions_source": "face@2026-12-09",
  "refused": null,
  "row_unexplained": null,
  "rows": [
@@ -113,6 +102,17 @@
    "target_lots": 0
   },
   {
+   "amount_cny": 78532.0,
+   "current_lots": 677,
+   "delta_lots": -677,
+   "held": true,
+   "in_target": false,
+   "price": 1.16,
+   "side": "SELL",
+   "symbol": "513690",
+   "target_lots": 0
+  },
+  {
    "amount_cny": 78470.7,
    "current_lots": 473,
    "delta_lots": -473,
@@ -124,72 +124,72 @@
    "target_lots": 0
   },
   {
-   "amount_cny": 86300.5,
+   "amount_cny": 80388.0,
    "current_lots": 0,
-   "delta_lots": 715,
+   "delta_lots": 660,
    "held": false,
    "in_target": true,
-   "price": 1.207,
+   "price": 1.218,
+   "side": "BUY",
+   "symbol": "159207",
+   "target_lots": 660
+  },
+  {
+   "amount_cny": 80377.6,
+   "current_lots": 0,
+   "delta_lots": 661,
+   "held": false,
+   "in_target": true,
+   "price": 1.216,
    "side": "BUY",
    "symbol": "512040",
-   "target_lots": 715
+   "target_lots": 661
   },
   {
-   "amount_cny": 86275.2,
+   "amount_cny": 80358.6,
    "current_lots": 0,
-   "delta_lots": 688,
+   "delta_lots": 742,
    "held": false,
    "in_target": true,
-   "price": 1.254,
+   "price": 1.083,
    "side": "BUY",
-   "symbol": "510760",
-   "target_lots": 688
+   "symbol": "159209",
+   "target_lots": 742
   },
   {
-   "amount_cny": 86197.8,
+   "amount_cny": 80357.7,
    "current_lots": 0,
-   "delta_lots": 514,
+   "delta_lots": 277,
    "held": false,
    "in_target": true,
-   "price": 1.677,
+   "price": 2.901,
    "side": "BUY",
-   "symbol": "159519",
-   "target_lots": 514
+   "symbol": "510100",
+   "target_lots": 277
   },
   {
-   "amount_cny": 86141.0,
+   "amount_cny": 80329.2,
    "current_lots": 0,
-   "delta_lots": 451,
+   "delta_lots": 786,
    "held": false,
    "in_target": true,
-   "price": 1.91,
+   "price": 1.022,
    "side": "BUY",
-   "symbol": "159655",
-   "target_lots": 451
-  },
-  {
-   "amount_cny": 11100.0,
-   "current_lots": 677,
-   "delta_lots": 100,
-   "held": true,
-   "in_target": true,
-   "price": 1.11,
-   "side": "BUY",
-   "symbol": "513690",
-   "target_lots": 777
+   "symbol": "159758",
+   "target_lots": 786
   }
  ],
- "sheet_book_cny": 431646.0,
- "sheet_cash_cny": 568838.5,
+ "sheet_book_cny": 402137.0,
+ "sheet_cash_cny": 598188.9,
  "swap_book_cny": null,
  "swap_bought": [],
  "target_note": null,
  "target_rows": 5,
  "target_source": "entry_sheet",
- "target_total_cny": 431161.5,
- "ticket_file": "TICKET-2026-12-07.json",
- "turnover_cny": 669887.4,
- "turnover_share_of_book_pct": 170.71,
+ "target_total_cny": 401811.1,
+ "ticket_file": "TICKET-2026-12-09.json",
+ "turnover_cny": 794216.0,
+ "turnover_share_of_book_pct": 202.4,
  "unpriced_rows": [],
  "verdict": "SHEET_IMPLIES_A_SWAP"
 }

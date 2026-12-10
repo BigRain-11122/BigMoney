@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-10T18:50:24+0800",
+ "generated": "2026-12-10T19:53:22+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "2a691a7bb9067fd49304fb55b11c06f5a6233501871819cf59673497ce126cc4",
- "n_legs": 536,
- "n_writer_legs": 277,
- "n_candidates": 26,
- "n_probed": 26,
+ "chain_sha256": "b2bba418f9df84094e32fa792d7931b985873c1c11288847950bee82df77733e",
+ "n_legs": 538,
+ "n_writer_legs": 279,
+ "n_candidates": 28,
+ "n_probed": 28,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 16.3,
+ "elapsed_sec": 17.6,
  "rows": [
   {
    "leg": "etf_book_ladder_year_axis",
@@ -166,7 +166,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "规则要 **0.456630**、额度只给 **0.402137**（差 5.45pp）：这张单因此少买 **90 手 + 101 手 + 37 手 + 89 手 + 107 手**，按各自的价折成 **54,391.60 元**。 想先补回**一手**，最便宜的是 **159758**：159758 的额度上调 **0.0020pp** 就够买它那一手，其余每名各要 0.0197~0.1102pp。"
+   "first_line": "规则要 **0.456630**、额度只给 **0.402137**（差 5.45pp）：这张单因此少买 **89 手 + 100 手 + 38 手 + 89 手 + 105 手**，按各自的价折成 **54,527.70 元**。 想先补回**一手**，最便宜的是 **512040**：512040 的额度上调 **0.0183pp** 就够买它那一手，其余每名各要 0.0248~0.0468pp。"
   },
   {
    "leg": "sibling_entry",
@@ -182,7 +182,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,180"
+   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 401,811"
   },
   {
    "leg": "toll_scope",
@@ -457,6 +457,39 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "selftest 12/12 PASS"
+  },
+  {
+   "leg": "etf_book_delivery_arm_excess",
+   "script": "scripts/etf_book_delivery_arm_excess.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_delivery_arm_excess.py",
+    "check"
+   ],
+   "script_sha256": "079d25eb073ff86249f8ef86db00ce99351bbd0770722af566468bacf64eab36",
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check ok: DELIVERY_SHAPE_DIFFERS_FROM_WIDTH, delivery ARM_MIXED, 57 windows, reproduction drift cagr 0.0e+00"
+  },
+  {
+   "leg": "etf_book_voltarget_dial",
+   "script": "scripts/etf_book_voltarget_dial.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_voltarget_dial.py",
+    "check"
+   ],
+   "script_sha256": "ae17d24f66429f28f5960b92ebe13ef6463b5e85a21cfcb4f5a5e6c93f7f3399",
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK: verdict=EIGHT_IS_A_BUDGET_TWELVE_IS_A_LABEL joint=3/3 vt08_bind=0.845238 vt12_bind=0.440476"
   }
  ]
 }

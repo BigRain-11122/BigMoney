@@ -1,6 +1,6 @@
 # The sleeve's premium reading: how much of it is which bonds we hold?
 
-generated 2026-12-07T22:43:47+08:00 · evidence cutoff 2026-12-07 · bar 2026-12-07
+generated 2026-12-10T02:21:02+08:00 · evidence cutoff 2026-12-09 · bar 2026-12-09
 
 **THE_SWAP_ALONE_CAN_CHANGE_THE_BUCKET**
 

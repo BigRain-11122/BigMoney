@@ -1,18 +1,18 @@
 {
- "generated": "2026-12-01T02:27:38+08:00",
+ "generated": "2026-12-10T03:55:16+08:00",
  "machine": "bm-c",
  "face": "etf_paper_marks",
- "evidence_cutoff": "2026-11-30",
+ "evidence_cutoff": "2026-12-08",
  "ledger": {
   "path": "results/etf_paper/ledger.jsonl",
-  "sha256": "8f915f7025c4c2f19fe9a8de1dcce8b8332790d43e966df2dda6e1e31ecaf943",
-  "rows": 23,
+  "sha256": "655c0baed021c468e2b490f3f113048ba4993b9ad7bcd0d42e01e21b4b92f139",
+  "rows": 28,
   "span": [
    "2026-10-23",
-   "2026-11-30"
+   "2026-12-08"
   ],
   "rows_with_period_return": 3,
-  "upstream_defect": "etf_paper_signal writes period_return/nav, but only 3 of 23 rows carry a non-null period_return; this face recomputes money from the weights instead of trusting those fields"
+  "upstream_defect": "etf_paper_signal writes period_return/nav, but only 3 of 28 rows carry a non-null period_return; this face recomputes money from the weights instead of trusting those fields"
  },
  "method": {
   "entry": "open of first bar strictly after previous as_of",
@@ -328,61 +328,131 @@
    "equal_weight_nav": 1.007781,
    "entry_fallback": [],
    "missing": []
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-01",
+   "entry_bar": "2026-12-01",
+   "exit_bar": "2026-12-01",
+   "period_return": 0.006498,
+   "engaged_weight": 0.79655,
+   "cash_weight_prev": 0.20345,
+   "nav": 1.014348,
+   "equal_weight_return": 0.008158,
+   "equal_weight_nav": 1.016002,
+   "entry_fallback": [],
+   "missing": []
+  },
+  {
+   "from": "2026-12-01",
+   "to": "2026-12-02",
+   "entry_bar": "2026-12-02",
+   "exit_bar": "2026-12-02",
+   "period_return": 7.4e-05,
+   "engaged_weight": 0.79399,
+   "cash_weight_prev": 0.20601,
+   "nav": 1.014423,
+   "equal_weight_return": 9.3e-05,
+   "equal_weight_nav": 1.016096,
+   "entry_fallback": [],
+   "missing": []
+  },
+  {
+   "from": "2026-12-02",
+   "to": "2026-12-04",
+   "entry_bar": "2026-12-03",
+   "exit_bar": "2026-12-04",
+   "period_return": 0.004008,
+   "engaged_weight": 0.81586,
+   "cash_weight_prev": 0.18414,
+   "nav": 1.018488,
+   "equal_weight_return": 0.004912,
+   "equal_weight_nav": 1.021087,
+   "entry_fallback": [],
+   "missing": []
+  },
+  {
+   "from": "2026-12-04",
+   "to": "2026-12-07",
+   "entry_bar": "2026-12-07",
+   "exit_bar": "2026-12-07",
+   "period_return": 0.007073,
+   "engaged_weight": 0.818481,
+   "cash_weight_prev": 0.181519,
+   "nav": 1.025692,
+   "equal_weight_return": 0.007443,
+   "equal_weight_nav": 1.028687,
+   "entry_fallback": [],
+   "missing": []
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-08",
+   "entry_bar": "2026-12-08",
+   "exit_bar": "2026-12-08",
+   "period_return": -0.000407,
+   "engaged_weight": 0.8253,
+   "cash_weight_prev": 0.1747,
+   "nav": 1.025275,
+   "equal_weight_return": -0.001743,
+   "equal_weight_nav": 1.026895,
+   "entry_fallback": [],
+   "missing": []
   }
  ],
  "summary": {
-  "periods": 22,
-  "calendar_days": 26,
-  "cumulative_return": 0.0078,
-  "mean_period": 0.000359,
+  "periods": 27,
+  "calendar_days": 32,
+  "cumulative_return": 0.025276,
+  "mean_period": 0.000931,
   "worst_period": -0.00622,
   "best_period": 0.007084,
-  "win_rate": 0.5,
-  "period_vol": 0.003398,
+  "win_rate": 0.5556,
+  "period_vol": 0.003565,
   "max_drawdown": -0.015434,
   "annualised_arith": null,
   "sharpe_arith": null,
   "arithmetic_extrapolation_NOT_READABLE": {
-   "annualised_arith": 0.076492,
-   "sharpe_arith": 1.5417
+   "annualised_arith": 0.197962,
+   "sharpe_arith": 3.8087
   },
-  "suppressed_because": "22 holding periods < frozen floor 60: annualised return and Sharpe are an extrapolation of a month, not a measurement"
+  "suppressed_because": "27 holding periods < frozen floor 60: annualised return and Sharpe are an extrapolation of a month, not a measurement"
  },
  "baseline_equal_weight": {
-  "periods": 22,
-  "calendar_days": 26,
-  "cumulative_return": 0.007779,
-  "mean_period": 0.000358,
+  "periods": 27,
+  "calendar_days": 32,
+  "cumulative_return": 0.026893,
+  "mean_period": 0.00099,
   "worst_period": -0.006132,
-  "best_period": 0.007084,
-  "win_rate": 0.5,
-  "period_vol": 0.003382,
+  "best_period": 0.008158,
+  "win_rate": 0.5556,
+  "period_vol": 0.00375,
   "max_drawdown": -0.015493,
   "annualised_arith": null,
   "sharpe_arith": null,
   "arithmetic_extrapolation_NOT_READABLE": {
-   "annualised_arith": 0.076278,
-   "sharpe_arith": 1.5448
+   "annualised_arith": 0.210522,
+   "sharpe_arith": 3.8501
   },
-  "suppressed_because": "22 holding periods < frozen floor 60: annualised return and Sharpe are an extrapolation of a month, not a measurement"
+  "suppressed_because": "27 holding periods < frozen floor 60: annualised return and Sharpe are an extrapolation of a month, not a measurement"
  },
  "weighting_observation": {
   "periods_where_scored_weights_equal_flat": 12,
-  "of_periods": 22,
+  "of_periods": 27,
   "why_it_matters": "when the scored book holds every name at the same weight it cannot beat or lose to the flat baseline -- the only live decision in those periods is WHICH ten names, so the selection, not the sizing, is what is being tested"
  },
  "verdict": "NOT_INFORMATIVE_YET",
- "verdict_because": "only 22 forward holding periods (frozen floor 60 bars): no forward claim is made either way; the point of this face is that the book now records money at all",
+ "verdict_because": "only 27 forward holding periods (frozen floor 60 bars): no forward claim is made either way; the point of this face is that the book now records money at all",
  "caveats": [
-  "forward length is tiny (22 holding periods); nothing here overrides the backtest, it only shows what happened after the book started recording",
+  "forward length is tiny (27 holding periods); nothing here overrides the backtest, it only shows what happened after the book started recording",
   "weights are treated as constant inside a period; the live book re-scales daily on the 8% vol target, so a long gap between ledger rows is approximated",
   "no dividends beyond the ETF's own price series; no commission modelled here (the ticket face already prices friction)"
  ],
  "n_flips_repaired": 169,
  "panel": {
-  "cutoff": "2026-11-30",
-  "rows": 5291,
-  "cols": 1647
+  "cutoff": "2026-12-09",
+  "rows": 5298,
+  "cols": 1657
  },
- "elapsed_sec": 36.3
+ "elapsed_sec": 33.2
 }

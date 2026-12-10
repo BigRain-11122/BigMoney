@@ -1,6 +1,6 @@
 # 基准拿到的是不是同一天的白条
 
-- 证据面：`results\etf_book_benchmark_caliber.json`（cutoff 2026-12-07，池 1548 只，修复假跳 169 格）
+- 证据面：`results\etf_book_benchmark_caliber.json`（cutoff 2026-12-09，池 1548 只，修复假跳 169 格）
 - 口径：book/等权都按 20 bar 换仓、10bp/边；510300 一次买入。lag0=决策当日开盘建仓（已发布口径），lag1=次日开盘建仓（可成交口径）
 
 ## 判词：**EXCESS_SURVIVES_ONE_RULER**
@@ -9,19 +9,19 @@ each subject's discount is measured as its own lag0-lag1 spread; the excess is o
 
 | 主体 | 换仓次数 | 每次换掉 | lag0 | lag1 | 白条 pp | 决策日自身涨跌 | 夏普(lag1) | 回撤(lag1) |
 |---|---|---|---|---|---|---|---|---|
-| book_base | 84 | 1.51× | +15.63% | +15.27% | +0.36 | +21.9bp | 0.978 | -0.1623 |
-| book_vt08 | 84 | 1.07× | +11.32% | +10.30% | +1.02 | +21.9bp | 1.015 | -0.0986 |
-| ew_pool | 84 | 0.20× | +3.49% | +3.46% | +0.03 | +28.6bp | 0.273 | -0.3976 |
-| hs300 | 1 | - | -0.20% | -0.20% | +0.00 | - | 0.089 | -0.4668 |
+| book_base | 84 | 1.51× | +15.80% | +15.44% | +0.36 | +21.9bp | 0.988 | -0.1623 |
+| book_vt08 | 84 | 1.07× | +11.46% | +10.44% | +1.02 | +21.9bp | 1.027 | -0.0986 |
+| ew_pool | 84 | 0.20× | +3.64% | +3.61% | +0.03 | +28.6bp | 0.28 | -0.3976 |
+| hs300 | 1 | - | -0.17% | -0.17% | +0.00 | - | 0.091 | -0.4668 |
 
 ## 超额在两把尺子上
 
 | 比什么 | 印刷口径超额 | 同一口径超额 | 缩水 pp | 判词 |
 |---|---|---|---|---|
-| book_base − ew_pool | +12.14 | +11.81 | +0.33 | EXCESS_SURVIVES_ONE_RULER |
-| book_base − hs300 | +15.83 | +15.47 | +0.36 | EXCESS_SURVIVES_ONE_RULER |
-| book_vt08 − ew_pool | +7.83 | +6.84 | +0.99 | EXCESS_SURVIVES_ONE_RULER |
-| book_vt08 − hs300 | +11.52 | +10.50 | +1.02 | EXCESS_SURVIVES_ONE_RULER |
+| book_base − ew_pool | +12.16 | +11.83 | +0.33 | EXCESS_SURVIVES_ONE_RULER |
+| book_base − hs300 | +15.97 | +15.61 | +0.36 | EXCESS_SURVIVES_ONE_RULER |
+| book_vt08 − ew_pool | +7.82 | +6.83 | +0.99 | EXCESS_SURVIVES_ONE_RULER |
+| book_vt08 − hs300 | +11.63 | +10.61 | +1.02 | EXCESS_SURVIVES_ONE_RULER |
 
 ## 读法
 

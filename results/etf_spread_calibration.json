@@ -1,8 +1,8 @@
 {
  "artifact": "etf_spread_calibration",
  "machine": "bm-c",
- "generated": "2026-12-08T12:07:48",
- "evidence_cutoff": "2026-12-07",
+ "generated": "2026-12-10T18:03:20",
+ "evidence_cutoff": "2026-12-09",
  "prereg": {
   "path": "research/PREREG-20261204-ETF-SPREAD-CALIBRATION.md",
   "sha256": "a1027dca4cae71b176e398f0d859350af81c554891185b5224236133392517b6",
@@ -16,88 +16,88 @@
  "universe": {
   "symbols_with_minute": 10,
   "calibratable": 5,
-  "daily_symbols": 1700,
-  "sessions": 1679
+  "daily_symbols": 1706,
+  "sessions": 1681
  },
  "calibration": {
-  "shrink": 0.410084,
-  "shrink_floor": 0.200561,
-  "shrink_ceiling": 0.60912,
+  "shrink": 0.402146,
+  "shrink_floor": 0.200281,
+  "shrink_ceiling": 0.610229,
   "cs_median_bp": 19.1266,
-  "minute_bracket_median_bp": 6.5956,
-  "ratio_median": 2.439,
+  "minute_bracket_median_bp": 6.5962,
+  "ratio_median": 2.487,
   "min_names": 3,
   "min_cs_bp": 1.0
  },
  "per_symbol": {
   "510050": {
    "minute": {
-    "bars": 12768,
+    "bars": 13159,
     "tick": 0.001,
-    "tick_bp": 3.4698,
-    "med_range_bp": 6.9396,
-    "best_bp": 5.2047,
-    "zero_range_share": 0.0085,
-    "last": "2026-12-08",
-    "last_close": 2.882
+    "tick_bp": 3.4602,
+    "med_range_bp": 6.9348,
+    "best_bp": 5.1975,
+    "zero_range_share": 0.0086,
+    "last": "2026-12-10",
+    "last_close": 2.89
    },
    "daily": {
     "file": "sh510050.csv",
-    "cs_bp": 12.6918,
-    "cs_last_bp": 33.5259,
-    "med_range_bp": 114.2699,
-    "last": "2026-12-07"
+    "cs_bp": 12.9244,
+    "cs_last_bp": 37.0101,
+    "med_range_bp": 113.0838,
+    "last": "2026-12-09"
    },
-   "ratio": 2.4385,
-   "shrink_full": 0.410084,
-   "shrink_floor": 0.273389,
-   "shrink_ceiling": 0.546778
+   "ratio": 2.4867,
+   "shrink_full": 0.402146,
+   "shrink_floor": 0.267726,
+   "shrink_ceiling": 0.536566
   },
   "510300": {
    "minute": {
-    "bars": 12768,
+    "bars": 13159,
     "tick": 0.001,
-    "tick_bp": 2.454,
-    "med_range_bp": 7.3819,
-    "best_bp": 4.9179,
-    "zero_range_share": 0.0042,
-    "last": "2026-12-08",
-    "last_close": 4.075
+    "tick_bp": 2.4516,
+    "med_range_bp": 7.3674,
+    "best_bp": 4.9095,
+    "zero_range_share": 0.0043,
+    "last": "2026-12-10",
+    "last_close": 4.079
    },
    "daily": {
     "file": "sh510300.csv",
-    "cs_bp": 12.2357,
-    "cs_last_bp": 29.4973,
-    "med_range_bp": 128.763,
-    "last": "2026-12-07"
+    "cs_bp": 12.2408,
+    "cs_last_bp": 29.4741,
+    "med_range_bp": 129.0655,
+    "last": "2026-12-09"
    },
-   "ratio": 2.488,
-   "shrink_full": 0.40193,
-   "shrink_floor": 0.200561,
-   "shrink_ceiling": 0.603308
+   "ratio": 2.4933,
+   "shrink_full": 0.401077,
+   "shrink_floor": 0.200281,
+   "shrink_ceiling": 0.601872
   },
   "510500": {
    "minute": {
-    "bars": 12768,
+    "bars": 13159,
     "tick": 0.001,
-    "tick_bp": 1.5408,
-    "med_range_bp": 11.6504,
-    "best_bp": 6.5956,
-    "zero_range_share": 0.0042,
-    "last": "2026-12-08",
-    "last_close": 6.49
+    "tick_bp": 1.5207,
+    "med_range_bp": 11.6716,
+    "best_bp": 6.5962,
+    "zero_range_share": 0.0043,
+    "last": "2026-12-10",
+    "last_close": 6.576
    },
    "daily": {
     "file": "sh510500.csv",
     "cs_bp": 19.1266,
     "cs_last_bp": 38.206,
-    "med_range_bp": 209.8583,
-    "last": "2026-12-07"
+    "med_range_bp": 210.4191,
+    "last": "2026-12-09"
    },
-   "ratio": 2.8999,
-   "shrink_full": 0.344839,
-   "shrink_floor": 0.080558,
-   "shrink_ceiling": 0.60912
+   "ratio": 2.8996,
+   "shrink_full": 0.34487,
+   "shrink_floor": 0.079507,
+   "shrink_ceiling": 0.610229
   },
   "511010": {
    "minute": {
@@ -114,8 +114,8 @@
     "file": "sh511010.csv",
     "cs_bp": 0.9082,
     "cs_last_bp": 1.2849,
-    "med_range_bp": 6.0977,
-    "last": "2026-12-07"
+    "med_range_bp": 6.087,
+    "last": "2026-12-09"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -133,9 +133,9 @@
    "daily": {
     "file": "sh511880.csv",
     "cs_bp": 0.0264,
-    "cs_last_bp": 0.215,
-    "med_range_bp": 0.9984,
-    "last": "2026-12-07"
+    "cs_last_bp": 0.1917,
+    "med_range_bp": 1.0431,
+    "last": "2026-12-09"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -155,32 +155,32 @@
     "cs_bp": 0.0,
     "cs_last_bp": 0.1404,
     "med_range_bp": 0.6,
-    "last": "2026-12-07"
+    "last": "2026-12-09"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
   "512100": {
    "minute": {
-    "bars": 12768,
+    "bars": 13159,
     "tick": 0.001,
-    "tick_bp": 4.0306,
-    "med_range_bp": 14.8699,
-    "best_bp": 9.4503,
-    "zero_range_share": 0.0042,
-    "last": "2026-12-08",
-    "last_close": 2.481
+    "tick_bp": 3.9872,
+    "med_range_bp": 14.892,
+    "best_bp": 9.4396,
+    "zero_range_share": 0.0043,
+    "last": "2026-12-10",
+    "last_close": 2.508
    },
    "daily": {
     "file": "sh512100.csv",
     "cs_bp": 20.2777,
     "cs_last_bp": 0.0,
-    "med_range_bp": 211.2399,
-    "last": "2026-12-07"
+    "med_range_bp": 214.1347,
+    "last": "2026-12-09"
    },
-   "ratio": 2.1457,
-   "shrink_full": 0.466044,
-   "shrink_floor": 0.19877,
-   "shrink_ceiling": 0.733313
+   "ratio": 2.1482,
+   "shrink_full": 0.465516,
+   "shrink_floor": 0.19663,
+   "shrink_ceiling": 0.734403
   },
   "513100": {
    "minute": {
@@ -197,8 +197,8 @@
     "file": "sh513100.csv",
     "cs_bp": 0.0,
     "cs_last_bp": 0.0,
-    "med_range_bp": 112.4954,
-    "last": "2026-12-07"
+    "med_range_bp": 113.2154,
+    "last": "2026-12-09"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
@@ -217,59 +217,59 @@
     "file": "sh518880.csv",
     "cs_bp": 0.0,
     "cs_last_bp": 0.0,
-    "med_range_bp": 87.3953,
-    "last": "2026-12-07"
+    "med_range_bp": 87.4327,
+    "last": "2026-12-09"
    },
    "excluded": "daily CS absent or degenerate (< 1.0 bp) -- a money fund's high==low bar says nothing about the bid-ask"
   },
   "588000": {
    "minute": {
-    "bars": 12768,
+    "bars": 13159,
     "tick": 0.001,
-    "tick_bp": 7.0472,
-    "med_range_bp": 21.9941,
-    "best_bp": 14.5207,
-    "zero_range_share": 0.0042,
-    "last": "2026-12-08",
-    "last_close": 1.419
+    "tick_bp": 6.7751,
+    "med_range_bp": 21.8818,
+    "best_bp": 14.3285,
+    "zero_range_share": 0.0043,
+    "last": "2026-12-10",
+    "last_close": 1.476
    },
    "daily": {
     "file": "sh588000.csv",
-    "cs_bp": 20.5311,
-    "cs_last_bp": 47.7592,
-    "med_range_bp": 329.3249,
-    "last": "2026-12-07"
+    "cs_bp": 20.7149,
+    "cs_last_bp": 91.4572,
+    "med_range_bp": 332.4475,
+    "last": "2026-12-09"
    },
-   "ratio": 1.4139,
-   "shrink_full": 0.707254,
-   "shrink_floor": 0.343245,
-   "shrink_ceiling": 1.071258
+   "ratio": 1.4457,
+   "shrink_full": 0.6917,
+   "shrink_floor": 0.327064,
+   "shrink_ceiling": 1.056331
   }
  },
  "repricing": {
   "cs_only_bp": 18.6202,
   "impact_bp_side": 1.0,
   "cost_as_read_bp": 20.6202,
-  "cost_calibrated_bp": 9.6358,
-  "cost_floor_bp": 5.7345,
-  "cost_ceiling_bp": 13.3419,
+  "cost_calibrated_bp": 9.488,
+  "cost_floor_bp": 5.7293,
+  "cost_ceiling_bp": 13.3626,
   "net_as_read_pp": -6.432,
-  "net_calibrated_pp": -0.72,
-  "net_floor_pp": 1.308,
-  "net_ceiling_pp": -2.648
+  "net_calibrated_pp": -0.644,
+  "net_floor_pp": 1.311,
+  "net_ceiling_pp": -2.658
  },
  "sensitivity_one_name": {
   "symbol": "510300",
-  "tick_bp": 2.454,
-  "shrink": 0.200561,
-  "cost_bp": 5.7345,
-  "net_pp": 1.308,
+  "tick_bp": 2.4516,
+  "shrink": 0.200281,
+  "cost_bp": 5.7293,
+  "net_pp": 1.311,
   "per_name_one_tick_net_pp": {
-   "510050": 0.603,
-   "510300": 1.308,
-   "510500": 2.47,
-   "512100": 1.326,
-   "588000": -0.073
+   "510050": 0.658,
+   "510300": 1.311,
+   "510500": 2.48,
+   "512100": 1.346,
+   "588000": 0.083
   },
   "clears_gate_at_one_tick": [
    "510500"
@@ -280,7 +280,7 @@
   "mean_bp": -8.2503,
   "t": -2.647,
   "n": 329,
-  "p_one_sided": 0.017,
+  "p_one_sided": 0.021,
   "perm_n": 1000,
   "neg_years": 7,
   "years": 7
@@ -295,7 +295,7 @@
   "repriced_on": "parent top-200 Thursday tier, cost = CS x shrink + 2 x 1.0 bp"
  },
  "verdict": "CLOSE_LINE",
- "verdict_note": "daily CS median 19.13 bp vs minute bracket 6.60 bp -> shrink 0.4101 (the daily read is 2.4x the instrument's own resolution); re-priced net -0.72 pp/yr is under the +2.0 pp gate -> CLOSE_LINE",
+ "verdict_note": "daily CS median 19.13 bp vs minute bracket 6.60 bp -> shrink 0.4021 (the daily read is 2.5x the instrument's own resolution); re-priced net -0.64 pp/yr is under the +2.0 pp gate -> CLOSE_LINE",
  "claim": "the daily Corwin-Schultz read is calibrated against a minute-resolution bracket (tick floor, 1-minute range ceiling) so a channel cost can be quoted at a resolution the instrument actually has",
  "caveats": [
   "minute archive covers ten symbols (5 broad + 5 others), NOT a sample of the top-200; extrapolating the shrink to far less liquid names understates their true spread (optimistic).",

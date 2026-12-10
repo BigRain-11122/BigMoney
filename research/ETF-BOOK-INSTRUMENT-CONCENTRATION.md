@@ -17,40 +17,40 @@ at the line it sits on.
 <!-- BEGIN GENERATED (scripts/etf_book_instrument_concentration.py write) -->
 | reading | value |
 |---|---|
-| book (all bars) | CAGR **15.08%**, vol 16.36%, Sharpe 0.966, maxDD -16.04% |
-| 2020-2023 / 2024+ | 10.22% / 21.72% |
-| distinct ETFs held | **122** (of a 1539-name bond-free universe) |
-| names that made money | 72 of 122 |
-| gross gains / gross losses | +153.39 log% / -43.59 log% |
-| biggest single name | **6.97%** of all |contribution| |
-| top-3 / top-5 names | 15.49% / 22.07% |
-| effective number of bets | 48 (= 1/HHI, HHI 0.02081) |
+| book (all bars) | CAGR **15.98%**, vol 16.35%, Sharpe 1.016, maxDD -15.77% |
+| 2020-2023 / 2024+ | 11.12% / 22.53% |
+| distinct ETFs held | **121** (of a 1548-name bond-free universe) |
+| names that made money | 72 of 121 |
+| gross gains / gross losses | +156.97 log% / -41.47 log% |
+| biggest single name | **6.92%** of all |contribution| |
+| top-3 / top-5 names | 15.38% / 21.91% |
+| effective number of bets | 47 (= 1/HHI, HHI 0.02106) |
 | names needed for 80% of the gains | **30** |
-| the book with the top name's slot in cash | 12.90% CAGR |
-| ...top 3 in cash | 10.38% |
-| ...top 5 in cash | 8.46% |
-| where the money came from | equity 51.5%, commodity 46.5%, convertible 2.0% -- equity is overstated: it contains 7 gold ETFs |
-| mean turnover per rebalance | 1.53 (129 legs over 2020-01-03..2026-11-27) |
-| classifier defects found | **7** names (8.45% of |contribution|) listed as gold but labelled equity: 518600 金ETF广发, 518680 金ETF富国, 159830 金ETF天弘, 159831 金ETF嘉实 |
+| the book with the top name's slot in cash | 13.80% CAGR |
+| ...top 3 in cash | 11.27% |
+| ...top 5 in cash | 9.34% |
+| where the money came from | equity 53.9%, commodity 44.2%, convertible 1.9% -- equity is overstated: it contains 7 gold ETFs |
+| mean turnover per rebalance | 1.51 (127 legs over 2020-01-03..2026-12-09) |
+| classifier defects found | **7** names (8.38% of |contribution|) listed as gold but labelled equity: 518600 金ETF广发, 518680 金ETF富国, 159830 金ETF天弘, 159831 金ETF嘉实 |
 
 Top 12 names by gross log contribution (percent of the book's own log return, so the column sums to the total gross, not to 100):
 
 | symbol | class | gross | cost | net | share of |contrib| | held (rebalances) |
 |---|---|---|---|---|---|---|
-| 518800 | commodity | +13.726% | -0.560% | +13.165% | 6.97% | 22 |
-| 518880 | commodity | +9.149% | -0.721% | +8.429% | 4.64% | 24 |
-| 159937 | commodity | +7.639% | -0.480% | +7.159% | 3.88% | 21 |
-| 159934 | commodity | +6.649% | -0.520% | +6.128% | 3.38% | 21 |
-| 159980 | commodity | +6.309% | -0.320% | +5.989% | 3.20% | 12 |
-| 518600 | equity | +6.074% | -0.080% | +5.994% | 3.08% | 4 |
-| 518660 | commodity | +5.808% | -0.080% | +5.728% | 2.95% | 2 |
-| 518680 | equity | +5.554% | -0.160% | +5.394% | 2.82% | 5 |
-| 513300 | equity | +4.777% | -0.080% | +4.697% | 2.43% | 3 |
-| 513100 | equity | +4.777% | -0.320% | +4.456% | 2.42% | 12 |
-| 159952 | equity | +4.380% | -0.080% | +4.300% | 2.22% | 2 |
-| 159915 | equity | +4.338% | -0.080% | +4.258% | 2.20% | 2 |
+| 518800 | commodity | +13.726% | -0.560% | +13.165% | 6.92% | 22 |
+| 518880 | commodity | +9.149% | -0.721% | +8.428% | 4.61% | 24 |
+| 159937 | commodity | +7.639% | -0.480% | +7.159% | 3.85% | 21 |
+| 159934 | commodity | +6.649% | -0.520% | +6.129% | 3.35% | 21 |
+| 159980 | commodity | +6.307% | -0.320% | +5.987% | 3.18% | 12 |
+| 513100 | equity | +6.147% | -0.320% | +5.826% | 3.10% | 13 |
+| 518600 | equity | +6.074% | -0.080% | +5.994% | 3.06% | 4 |
+| 518660 | commodity | +5.808% | -0.080% | +5.728% | 2.93% | 2 |
+| 518680 | equity | +5.554% | -0.160% | +5.394% | 2.80% | 5 |
+| 513300 | equity | +4.777% | -0.080% | +4.697% | 2.41% | 3 |
+| 159952 | equity | +4.380% | -0.080% | +4.300% | 2.21% | 2 |
+| 159915 | equity | +4.338% | -0.080% | +4.258% | 2.19% | 2 |
 
-Reproduction: replica drift vs `etf_robust_pf.open_to_open_equity` = 0.0e+00; attribution identity residual = 4.4e-11; at the upstream face's own cutoff (2026-11-27) this book gives 14.9036% vs published 14.9000% (diff 0.0036 pp).
+Reproduction: replica drift vs `etf_robust_pf.open_to_open_equity` = 0.0e+00; attribution identity residual = 3.9e-11; at the upstream face's own cutoff (2026-12-09) this book gives 15.8038% vs published 15.8000% (diff 0.0038 pp).
 <!-- END GENERATED -->
 
 ## Why this is the question worth asking

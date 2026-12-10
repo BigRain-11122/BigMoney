@@ -8,37 +8,49 @@
 
 | 字段 | 值 |
 | --- | --- |
-| 代际 | `c706a3f31a238b60` |
-| digest | `c706a3f31a238b60` |
-| 尾 bar | 2026-12-07 |
+| 代际 | `432dfe8c4783e23d` |
+| digest | `432dfe8c4783e23d` |
+| 尾 bar | 2026-12-08 |
 | 来源 | canonical_reader |
 
 ## 判词
 
-**GENERATIONS_DIVERGE** — 29 张带戳面 / 3 个代际 / 10 张落后。
+**GENERATIONS_DIVERGE** — 29 张带戳面 / 5 个代际 / 27 张落后。
 
 ## 代际分布
 
 | 代际 | 面数 | evidence_cutoff | 活代 |
 | --- | --- | --- | --- |
-| `c706a3f31a238b60` | 19 | 2026-12-07 | **是** |
-| `88a32646bfc409ac` | 9 | 2026-12-04 |  |
+| `432dfe8c4783e23d` | 2 | 2026-12-08 | **是** |
+| `d271aab67d1e8200` | 18 | 2026-12-07 |  |
+| `88a32646bfc409ac` | 4 | 2026-12-04 |  |
+| `c706a3f31a238b60` | 4 | 2026-12-07 |  |
 | `c109748a1bda3748` | 1 | 2026-12-07 |  |
 
-## 落后清单（前 10 / 共 10）
+## 落后清单（前 20 / 共 27）
 
 | 面 | 代际 | 定价日 | 落盘 |
 | --- | --- | --- | --- |
-| `results/ths_panel_landing.json` | `c109748a1bda3748` | 2026-12-07 | 2026-12-07T21:09:34+08:00 |
-| `results/etf_book_phase_atlas_cost40.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T09:03:54+08:00 |
-| `results/etf_book_phase_atlas_cost20.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T08:58:36+08:00 |
-| `results/etf_book_phase_atlas_cost05.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T08:53:53+08:00 |
-| `results/etf_book_phase_atlas_cost0.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T08:49:15+08:00 |
-| `results/etf_book_phase_atlas_buffer_k40.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T05:33:22+08:00 |
-| `results/etf_book_phase_atlas_buffer_k20.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T05:28:47+08:00 |
-| `results/etf_book_phase_atlas_buffer_k10.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T05:24:13+08:00 |
-| `results/etf_book_phase_atlas_buffer_k05_cost20.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-06T09:08:19+08:00 |
-| `results/etf_book_phase_atlas_buffer_k05.json` | `88a32646bfc409ac` | 2026-12-04 | 2026-12-04T18:51:51+08:00 |
+| `results/ths_panel_landing.json` | `c109748a1bda3748` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_class_label_audit.json` | `c706a3f31a238b60` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_window_label.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T02:43:42+08:00 |
+| `results/etf_book_vol_window_phase.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_vol_window_edge.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_vol_target_gate.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T11:23:26+08:00 |
+| `results/etf_book_tail_dependence.json` | `c706a3f31a238b60` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_sleeve_paths.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_sleeve_gate.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_seasoning.json` | `c706a3f31a238b60` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_phase_atlas_cost0.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T10:46:34+08:00 |
+| `results/etf_book_phase_atlas_buffer_k40.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T10:41:26+08:00 |
+| `results/etf_book_phase_atlas_buffer_k20.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T06:43:31+08:00 |
+| `results/etf_book_phase_atlas_buffer_k10.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T06:38:53+08:00 |
+| `results/etf_book_phase_atlas_buffer_k05.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T06:34:07+08:00 |
+| `results/etf_book_phase_atlas_buffer_k02.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T10:36:25+08:00 |
+| `results/etf_book_phase_atlas.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T08:35:37+08:00 |
+| `results/etf_book_month_concentration.json` | `c706a3f31a238b60` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
+| `results/etf_book_forward/LEDGER.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T09:43:53+08:00 |
+| `results/etf_book_exposure_ladder.json` | `d271aab67d1e8200` | 2026-12-07 | 2026-12-08T05:06:20+08:00 |
 
 ## 怎么读这张面
 

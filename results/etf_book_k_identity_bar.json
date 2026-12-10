@@ -1,18 +1,18 @@
 {
-  "ticket_k_rule": 0.458463,
-  "k_at_the_priced_bar": 0.458463,
-  "k_at_book_decided_at": 0.460253,
-  "priced_bar_field": "2026-11-24",
+  "ticket_k_rule": 0.45663,
+  "k_at_the_priced_bar": 0.45663,
+  "k_at_book_decided_at": 0.45663,
+  "priced_bar_field": "2026-12-09",
   "priced_bar": "2026-11-20",
-  "book_decided_at": "2026-11-11",
-  "leg_bar": "2026-10-23",
-  "dk_pp": -0.179,
-  "dk_cny_at_ticket": -1790.0,
+  "book_decided_at": "2026-12-09",
+  "leg_bar": "2026-11-20",
+  "dk_pp": -0.0,
+  "dk_cny_at_ticket": -0.0,
   "schedule_hits": [
     {
       "index": 77,
       "bar": "2026-11-20",
-      "k": 0.458463
+      "k": 0.45663
     }
   ],
   "legs": {
@@ -21,85 +21,88 @@
     "that_point_is_the_last_step_at_or_before_the_priced_bar": true,
     "the_leg_bar_has_a_step_of_its_own": true,
     "both_values_come_from_one_schedule": true,
-    "the_ticket_row_and_the_leg_row_are_different_steps": true,
-    "the_two_steps_are_adjacent": true
+    "the_ticket_row_and_the_leg_row_are_different_steps": false,
+    "the_two_steps_are_adjacent": false
   },
-  "identity_broken": [],
-  "verdict": "IDENTITY_INTACT_LEG_READS_A_DIFFERENT_STEP",
-  "sentence": "the ticket's k=0.458463 is 2026-11-20 on the schedule and is the last step at or before 2026-11-24; the leg reads 2026-10-23 (k=0.460253) -- one step earlier, 0.1790pp apart. The identity holds and the disagreeing leg is reading a different bar, not catching a break.",
+  "identity_broken": [
+    "the_ticket_row_and_the_leg_row_are_different_steps",
+    "the_two_steps_are_adjacent"
+  ],
+  "verdict": "IDENTITY_STILL_BROKEN",
+  "sentence": "the leg and the ticket read the SAME step (2026-11-20, k=0.456630); whatever turned that leg red, it is not the bar, and this face's diagnosis does not apply.",
   "face": "etf_book_k_identity_bar",
   "schema": "etf-book-k-identity-bar/v1",
-  "ticket_file": "TICKET-2026-11-24.json",
-  "evidence_cutoff": "2026-11-24",
-  "ticket_generated": "2026-11-24T18:36:52+08:00",
+  "ticket_file": "TICKET-2026-12-09.json",
+  "evidence_cutoff": "2026-12-09",
+  "ticket_generated": "2026-12-10T00:06:29+08:00",
   "sizing_source": "rule_same_bar_outcome",
-  "sizing_reason": "the executed account for 2026-11-24 was written by this bar's own sheet, so it is this ticket's outcome and cannot size it",
+  "sizing_reason": "the executed account for 2026-12-09 was written by this bar's own sheet, so it is this ticket's outcome and cannot size it",
   "schedule_tail": [
     {
       "bar": "2026-09-17",
-      "k": 0.458808,
-      "beta": 0.435912
+      "k": 0.456955,
+      "beta": 0.43768
     },
     {
       "bar": "2026-10-23",
-      "k": 0.460253,
-      "beta": 0.434543
+      "k": 0.458398,
+      "beta": 0.436302
     },
     {
       "bar": "2026-11-20",
-      "k": 0.458463,
-      "beta": 0.43624
+      "k": 0.45663,
+      "beta": 0.437991
     }
   ],
   "drift": {
     "n_steps": 78,
     "n_diffs": 77,
-    "abs_step_pp_median": 0.2599,
-    "abs_step_pp_max": 6.7573,
-    "n_negative_steps": 24,
-    "n_steps_where_a_0_179pp_gap_would_turn_red": 46
+    "abs_step_pp_median": 0.2608,
+    "abs_step_pp_max": 6.7261,
+    "n_negative_steps": 25,
+    "n_steps_where_a_0_179pp_gap_would_turn_red": 45
   },
   "panel": {
-    "last_panel_bar": "2026-11-24",
-    "n_panel_bars": 5287,
-    "n_symbols": 1530
+    "last_panel_bar": "2026-12-09",
+    "n_panel_bars": 5298,
+    "n_symbols": 1547
   },
   "blast_radius": [
     {
       "face": "results/etf_book_size_rulers_decision.json",
       "on_disk": true,
-      "verdict": "IDENTITY_BROKEN",
-      "generated": "2026-11-24T17:25:28+0800",
-      "evidence_cutoff": "2026-11-24",
-      "why": "a ruler disagrees with a published number (ticket_k_reproduced); the table is not evidence until that is resolved",
-      "mtime": 1795512328.0705786
+      "verdict": "SIZE_IS_A_RULER_CHOICE",
+      "generated": "2026-12-09T22:35:15+0800",
+      "evidence_cutoff": "2026-12-09",
+      "why": "the same rule priced on the same panel lands between k=0.291915 and k=0.456630 (16.47pp of range, widest mover=denominator -11.02pp); the money sits inside that range at k=0.402137 -- 1 readings below it, 3 above it, floor CNY 291,915 against CNY 402,137 deployed",
+      "mtime": 1796826915.9285917
     },
     {
       "face": "results/etf_book_rebalance_permission.json",
       "on_disk": true,
-      "verdict": "UNREADABLE",
-      "generated": "2026-11-24T18:58:55+0800",
-      "evidence_cutoff": "2026-11-24",
-      "why": "a reading could not be classified (baseline_published); an unclassified reading is not a vote for the size in force",
-      "mtime": 1795517935.4020226
+      "verdict": "KEEP_SUPPORTED_BY_INDEPENDENT_PATH",
+      "generated": "2026-12-09T20:19:55+0800",
+      "evidence_cutoff": "2026-12-09",
+      "why": "keeping k=0.402137 is supported by 3 independent path reading(s) (universe, window, window_x_universe); the permitting floor over all path readings is k=0.402137",
+      "mtime": 1796818795.7544172
     },
     {
       "face": "results/etf_book_cut_order_gap.json",
       "on_disk": true,
-      "verdict": "UNREADABLE",
-      "generated": "2026-11-24T18:59:00+0800",
-      "evidence_cutoff": null,
-      "why": "the ticket or the permission is missing k_now/permitted_k/nav",
-      "mtime": 1795517940.4668028
+      "verdict": "ORDER_WITHIN_PERMISSION",
+      "generated": "2026-12-09T22:20:01+0800",
+      "evidence_cutoff": "2026-12-09",
+      "why": "the ticket orders k=0.402137 (CNY 401,811) and the permission allows 0.402137 (CNY 401,811): no cut is owed on 2026-12-09",
+      "mtime": 1796826001.9147446
     },
     {
       "face": "results/etf_book_k_gap.json",
       "on_disk": true,
       "verdict": "FLOOR_CUT_THIS_SHEET",
       "generated": null,
-      "evidence_cutoff": "2026-11-20",
+      "evidence_cutoff": "2026-12-09",
       "why": null,
-      "mtime": 1795179214.2235844
+      "mtime": 1796829303.339185
     }
   ],
   "patch": "# scripts/etf_book_size_rulers_decision.py, inside run()\n-    cells[\"baseline_published\"], k_dec_bar, k_at_dec = baseline_cell(arms[\"published\"], tk)\n+    priced_bar = tk.get(\"base_bar\") or tk.get(\"as_of\") or tk.get(\"book_decided_at\")\n+    cells[\"baseline_published\"], k_dec_bar, k_at_dec = baseline_cell(\n+        arms[\"published\"], dict(tk, book_decided_at=priced_bar))\n+    # the leg must then read the step the ticket was priced on, not the roster decision\n\n# why this is the right bar and not a tolerance: k moves only on a schedule step, so the\n# step at or before base_bar IS the size in force on base_bar (step_in_force's own rule).\n# Widening the leg's tolerance to a whole step (0.1pp) would also turn it green -- and\n# would hide a genuine break between two adjacent rows. Fix the bar, keep the tolerance at\n# the 6dp storage precision the ticket and the faces share.\n",

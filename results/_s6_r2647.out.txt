@@ -1,0 +1,514 @@
+  0 dualrun                0.2s [pool_dualrun] ZERO-DRIFT (merged view == shared blob, 750 entries, drift-free streak 51, cutoff 2026-12-09 05
+  0 supply_calendar        0.9s supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE v
+  0 supply_candidates      1.0s supply_candidate_face: AGENDA_DEBT ready=0 startable=0 shortfall=3
+  0 compute_audit          8.9s {"ts": "2026-12-09 08:21:21", "machine": "bm-c", "audit_version": "v2.4.3", "cpu_total_pct": 16.0, "py_cpu_pct
+  0 ladder_write           0.2s [ladder]   blocked: INNOVATION-QUOTA-SLOT-3 (prereg closed (已判决): research/INNOVATION_QUOTA_W3_PREREG.md)
+  0 ladder_face            0.9s [ladder-face]   INNOVATION-QUOTA-SLOT-3: blocked (prereg closed (已判决): research/INNOVATION_QUOTA_W3_PREREG.md)
+  0 py_watermark           6.6s {"ts": "2026-12-09 08:21:29", "epoch": 1796775684.0, "machine": "bm-c", "cpu_total_pct": 65.0, "cores": 32, "p
+  2 update_daily         173.1s status -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\update_status.json
+  0 cal_audit              3.0s data_lag_audit: in_sync | calendar 1990-12-19..2026-12-31 (8797d) | expected 2026-12-08 | active 1720/1725 sym
+  0 data_lane_tail_certification     1.3s verdict=certified counts={'lanes': 5, 'lanes_reused': 4, 'files_scanned': 10658, 'sample_disagreed': 0, 'lanes
+  0 data_lane_freshness     1.9s verdict=attention counts={'retired': 1, 'in_sync': 11, 'behind_1d': 4} worst=futures
+  3 lane_source_truth      1.1s wrote results\lane_source_truth.json
+  0 moneyflow_egress_truth     0.1s check OK: verdict=EGRESS_LEVEL_BLOCK alive=- digest_holds=False (6 cells) | matrix is 0.1h old (< 12h) and the
+  0 etf_book_forward_vs_cash     0.6s CHECK OK 2026-12-08 book=0.999994 cash=1.001565 spread=-15.7bp
+  0 lane_ownership_declaration     0.1s   OWNERSHIP_UNIQUE | 16 lanes | conflicts: none | config overrides code: ['options', 'moneyflow', 'zt_pool', '
+  0 lane_silence           2.1s   SILENT 2026-12-09T01:36 -> 2026-12-09T03:24 : gap 108.0..108.0 min, quiet 0.0 min, unexplained 108.0..108.0 
+  0 market_regime          0.9s   trigger: vol20>p80 (3y)
+  0 scorecard             36.4s strategy_scorecard: 6 strategy / 28 trader / 7 portfolio cards -> K:\Fluxgroup\FluxGroup\quant\bigmoney\result
+  0 market_clock           6.9s call written: K:\Fluxgroup\FluxGroup\quant\bigmoney\results\market_clock\CALL-2026-12-07.md cell=RED_COOL slee
+  0 update_lhb             0.7s no-op: <30min since last fetch attempt (min-interval guard)
+  0 update_lhb_inst        0.7s lhb_inst: no-op (cutoff 2026-12-08 == expected 2026-12-08)
+  0 update_cb_dual_low     0.2s check OK: published bar == expected 2026-12-08, panel stamp 25284829B/2026-12-08T17:20:02
+  0 cb_book_ticket_floor     0.1s CHECK OK: priced on panel bar 2026-12-08 (20 names), stamp matches
+  0 book_pair_blend        0.1s {"ok": true, "problems": [], "window": "2026-12-08", "verdict": "DIVERSIFICATION_PAYS"}
+  0 book_pair_years        0.1s {"ok": true, "problems": [], "years": 7, "cutoff": "2026-12-08", "verdict": "DIVERSIFICATION_CUSHIONS_CB_DOWN_
+  0 book_pair_rebalance     0.1s {"ok": true, "problems": [], "target_w_cb": 0.3, "verdict": "REBALANCE_PAYS"}
+  0 book_pair_weight_rule     0.1s {"ok": true, "problems": [], "target_w_cb": 0.3, "verdict": "THE_RULE_LOSES_TO_HOLDING_THE_SPLIT"}
+  0 book_pair_worst_windows     0.1s {"ok": true, "problems": []}
+  0 book_pair_split_ci     0.1s {"ok": true, "problems": [], "verdict": "CUSHION_SEPARABLE_POSITIVE"}
+  0 book_pair_cushion_regime    51.4s {"ok": true, "verdict": "CUSHION_DIFFERENCE_NOT_SEPARABLE", "problems": [], "kind": "CHECK OK"} +refresh(rc=0,51.1s)
+  0 book_pair_sleeve_premium    51.0s {"ok": true, "verdict": "THE_ANSWER_DEPENDS_ON_WHICH_RULER", "problems": [], "kind": "CHECK OK"} +refresh(rc=0,50.8s)
+  0 book_pair_sleeve_turnover    51.1s {"ok": true, "verdict": "THE_SWAP_ALONE_CAN_CHANGE_THE_BUCKET", "problems": [], "kind": "CHECK OK"} +refresh(rc=0,50.9s)
+  0 update_zt_pool        23.1s updated: +11384 rows, cutoffs {'zt': '2026-12-08', 'zbgc': '2026-12-08', 'dtgc': '2026-12-08', 'strong': '2026
+  0 update_heat           10.8s snapshot landed: as_of=2026-12-08 fetched_at=2026-12-09 08:28 n_rows=100 (total snapshots=10)
+  0 update_futures        61.1s   SC: +1 rows -> 2112 total 2018-03-26..2026-12-08
+  0 idx_fut_basis          0.3s   IM CSI1000 carry med +9.03%/yr trim +6.94%/yr  basis -0.05%  idx -2.95%/yr mdd -41.6%
+  0 idx_fut_basis_timing     0.4s IM RULE spread full=0.418 stride=0.133 h1=0.046 h2=0.578 rho=-0.241 latest_pct=96.2
+  0 idx_fut_basis_wait     0.5s IM HOLD-ALWAYS A=3.96 B=1.95 C=1.85 in=27.7% lev=0.30 B-A=-2.01
+  0 treasury_curve_spread     0.4s }
+  0 treasury_curve_mask_audit     0.6s {"verdicts": ["KILL"], "ann": {"published": -9.54, "none": -13.0, "market_kept": -9.75, "single_only": -12.45}
+  0 treasury_curve_page     0.3s CHECK_OK block matches face (871 chars, line endings normalised) +refresh(rc=0,0.1s)
+  0 smoke_red_triage       0.1s evidence -> results/smoke_red_triage.json
+  0 smoke_red_recheck      0.7s recheck face matches the smoke roster (2026-12-09T08:12:34) +refresh(rc=0,0.5s)
+  0 idx_fut_roll_gap       0.7s }
+  0 idx_fut_contract_roll     0.5s contract roll: cutoff=2026-12-08 recall_size=16.2 recall_cal=49.6 admitted=['IC', 'IF', 'IM'] -> K:\Fluxgroup\
+  0 idx_fut_real_nav       0.4s real-roll book: admitted gross=['IC', 'IF', 'IM'] net=['IC', 'IF', 'IM'] weakest breakeven=7.39bp (cutoff 2026
+  0 idx_fut_roll_cost      2.7s roll cost: measured median {'IF': 19.843, 'IC': 30.792, 'IH': 21.071, 'IM': 28.232} | admitted floor=['IC', 'I
+  0 idx_fut_roll_tenor     5.7s check: face re-derives exactly (4 products, cutoff=2026-11-20) +refresh(rc=0,1.9s)
+  0 idx_fut_carry_risk    50.9s   IH: carry 2.50%/yr vol 4.47% mdd -7.42% | @8%vol x1.79 -> 4.37% (mdd -13.14%) corr 0.052 | REFUSE
+  0 idx_fut_carry_capital     0.2s page block replaced (research\IDX_FUT_BASIS_VERDICT.md, face 2026-12-09T08:30:32)
+  0 etf_book_ih_hedge      0.1s one lot 841800 vs 1beta target 74617 at 1M (11.28x) ; capital for one lot at 1beta 11281574
+  0 etf_book_ih_tail_ci    18.9s tail TAIL_BETA_IS_REAL | hedge HEDGE_NOT_MEASURABLE | dsharpe -0.023 [-0.101, 0.063]
+  0 etf_book_lot_floor     0.2s wrote results\etf_book_lot_floor.json and research\ETF_BOOK_LOT_FLOOR.md
+  0 etf_book_seat_mde      0.8s {"published": "SEAT_TARGET_NOT_REACHED", "recomputed": "SEAT_TARGET_NOT_REACHED", "seats": 30, "checks": {"ver
+  0 lane_roster_disk_audit     1.6s   heat: LOCAL_COPY_ONLY -- this panel is gitignored (machine-local) and the lane is bm-a's -- what was read he
+  0 count_only_claims      1.1s {"host": "bm-c", "verdict_counts": {"NAMES_PARTIAL": 3, "COUNT_DISAGREES": 1, "COUNT_CHECKED_LOCAL": 1, "COUNT
+  0 event_exec_gate      171.5s {"families": {"lhb_bought": {"verdict": "NOT_TRADABLE", "info": 1.8284, "gap": 1.4854, "cost": 0.0009, "net": 
+  0 event_exec_gate_audit     2.4s {"scanned": 4600, "claiming_admission": {"published": 5, "probe": 252}, "unpriced": {"published_trading": 0, "
+  0 divlowvol_live_track    18.5s {"face": "DIVLOWVOL-LIVE-TRACK", "list_as_of": "2026-12-02", "entry_bar": "2026-12-03", "cutoff": "2026-12-08"
+  0 divlowvol_live_track_check    18.3s CHECK_OK DIVLOWVOL-LIVE-TRACK window 2026-12-03..2026-12-08 n=20 ret=-0.64% net=-0.73% (cost ROTATION 9.38bp) 
+  0 idx_fut_leverage_washout     0.2s     10000000: 28 lots -> WIPED 2023-10-19 (day 300, equity 3777685, -62.2% of capital, mdd -69.2%)
+  0 etf_book_idle_cash    49.1s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_idle_cash.json
+  0 etf_book_cash_caliber_band     1.3s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_cash_caliber_band.json
+  0 update_index_daily     0.2s index_daily: no-op (all 4 codes cover 2026-12-08)
+  0 idx_fut_desk_sheet     0.3s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\research\IDX_FUT_DESK_SHEET.md
+  0 idx_fut_carry_paper     0.3s   IM: ticket 4 lot(s) vs 0.85 at the 8% vol target (hedged arm)
+  0 update_futures_contracts     8.7s {"verdict": "ALREADY_CURRENT", "panel_max_before": "2026-12-08", "panel_max_after": "2026-12-08", "live": ["IC
+  0 futures_panel_provenance     0.3s census: 418 on disk / 335 with bars / 4 at cutoff / 331 dead tails (TAILS_ARE_EXPIRY_NOT_STALL | SOME_CONTRACT
+  0 futures_panel_gaps     0.2s   probe IH1809 ok=True rows=0 first=None last=None
+  0 futures_book_marks     0.2s futures_book_marks: verdict BOOK_MARKS_SUPPORTED | 0 unbacked mark(s) | CNY 0
+  0 idx_fut_carry_capital_ladder     0.1s IM: 1 lot = 93,817 CNY/yr (9.3817% of 1,000,000) | budget at 8% = 80,000 | readings 0/1/4 -> THE_RULER_DECIDES
+  0 idx_fut_carry_sizing_spec     0.1s IM rule=0 lots (0.8527) state=BELOW_FIRST_RUNG ticket=4/OUT_OF_RULER first_rung=1,172,708
+  0 idx_fut_carry_open_capital     0.1s cheapest_to_open=IM 1,172,708
+  0 idx_fut_carry_margin     0.1s   保证金不是门槛：保证金臂要追平波动臂首档，需要初始保证金率到 91.4%、95.0%（IC/IM 各自的临界值），而现实中券商收 12-15%。所以开仓资金线仍由 8% 波动尺决定；保证金只吃掉其中一部分现金，不改变
+  0 idx_fut_carry_always_on_price     0.3s CHECK_OK idx_fut_carry_always_on_price (2 products, verdict PAYS_ON_ITS_WORST_RULER_BUT_THE_RATE_IS_RULER_BOUN +refresh(rc=0,0.1s)
+  0 idx_fut_carry_roll_step_reversal     4.1s CHECK_OK verdict=MIXED_BY_PRODUCT cutoff=2026-12-08 +refresh(rc=0,1.3s)
+  0 idx_fut_carry_capacity_lots     0.5s CHECK_OK idx_fut_carry_capacity_lots (2026-12-08, verdict MARKET_IS_NOT_THE_GATE) +refresh(rc=0,0.2s)
+  0 idx_fut_carry_decision_face     0.3s CHECK_OK cutoff=2026-11-24 verdict=NO_ORDER_ON_BOTH_LEGS +refresh(rc=0,0.1s)
+  0 capital_substitution     0.3s -- check OK +refresh(rc=0,0.1s)
+  0 futures_tsmom_signal     0.8s [tsmom] adopted tsmom60_strength_hold_2pct: flips 1479->415, same_day=True, differs=-
+  0 futures_overlay_sweep    47.4s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\results\futures_overlay_sweep.json
+  0 futures_overlay_fliprate    51.6s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\research\ETF_BOOK_FUTURES_FLIPRATE.md
+  0 futures_overlay_fliprate_paths    63.7s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\research\FUTURES_OVERLAY_FLIPRATE_PATHS.md
+  0 update_repo            0.5s no-op: local cutoff 2026-12-08 covers expected complete-bar date 2026-12-08 -> zero network
+  0 update_options         0.2s [RETIRED] update_options: options face closed per O-20261009-1105 (consumer audit: historical wave-2 batch onl
+  0 update_moneyflow       0.2s spawned detached rank pass: rank stamp 2026-11-20 lags expected 2026-12-08
+  0 moneyflow_dc_forward    28.4s OK moneyflow_dc panel cutoff 2026-12-08 covers complete-bar 2026-12-08 (5210 files)
+  0 update_sina_mf         0.2s no-op: panel cutoff 2026-11-24 within 20 trading days of 2026-12-08 (rolling 250td window keeps it gapless) ->
+  0 update_astock_daily     2.0s refresh already in progress (lock alive) -> no-op
+  0 astock_resid_veto_layer     0.2s OK cutoff 2026-12-08 == panel frontier 2026-12-08, coverage 0.338 vs sample 0.425 (sample 40 files)
+  3 astock_veto_coverage_noise    24.9s STALE: on 2026-12-08 I scored 1993 eligible names, the veto face scored 1716, and the upstream says unsettled_ +refresh(rc=0,24.5s)
+  0 limitup_gapdown_t1_rule     0.6s CHECK_OK limitup_gapdown_t1_rule: False
+  0 update_etf_daily       0.2s no-op: panel cutoff 2026-12-08 covers expected complete-bar date 2026-12-08 -> zero network
+  0 update_etf_wide_quote    37.4s }
+  0 update_etf_wide        1.5s }
+  0 cash_shelf_build_out_plan    35.2s CHECK OK  5 rows re-derived from the panel and r2041
+  0 cash_shelf_inflight_carry    37.5s CHECK OK  5 shelves, 17 priced shelf-tier rows, evidence_cutoff 2026-12-08
+  0 cash_shelf_catchup_rotation     4.0s CHECK OK results/cash_shelf_catchup_rotation.json (6 configs, 119 rebalances)
+  0 etf_book_cap_trim_toll     0.3s CHECK OK +refresh(rc=0,0.1s)
+  0 etf_book_cap_beta_power     0.3s CHECK OK +refresh(rc=0,0.1s)
+  0 capital_marginal_road     0.3s CHECK OK results/capital_marginal_road.json (verdict=THE_STEP_IS_PRICED_WORSE_BUT_THE_RICHER_BOOK_HAS_ROOM, cu +refresh(rc=0,0.1s)
+  0 etf_book_dividend_credit     1.0s check ok: lag1 credit +0.33 pp/yr, coverage 27.6%, verdict DIVIDENDS_ARE_NOISE
+  0 etf_book_forward      46.6s POWER (80% at 5% two-sided, sd 8.36%/yr): smallest edge this ledger can resolve is 6m 33.1pp/yr, 1y 23.4pp/yr,
+  0 json_face_guard       19.7s   skipped 4 file(s) over 4194304 bytes or unreadable
+  0 chain_writer_audit     0.1s wrote results\chain_writer_audit.json
+  0 chain_writer_audit_check     0.1s check: 6 faces checked, 6 known check-only, 0 newly paired
+  0 chain_contract_word_audit     0.3s {"ok": true, "problems": [], "verdict": "STRUCTURAL_RISK_ONLY", "moved_inputs": [], "n_current": 23}
+  0 face_orphan_census    69.4s CHECK_OK EVERY_CITED_FACE_IS_IN_GIT_OR_MACHINE_LOCAL_BY_DESIGN cited=1831 orphan=0 hard=0 deleted=0 dead_advis +refresh(rc=0,23.1s)
+  0 etf_book_settle_audit     4.9s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_forward_settle_audit.json
+  0 etf_book_spanning     61.9s }
+  0 etf_book_pre2020_write     0.8s {"mode": "refresh", "status": "REFRESH_NOOP", "face_bar": "2026-12-08", "upstream_bar": "2026-12-08", "ran": f
+  0 etf_book_universe_lock_write     0.8s {"mode": "refresh", "status": "REFRESH_NOOP", "face_bar": "2026-12-08", "upstream_bar": "2026-12-08", "ran": f
+  0 etf_book_universe_lock     0.8s CHECK OK: MIXED_ACROSS_PHASES (delta +0.10pp over 4 phases, control reproduces both published arms)
+  0 etf_sign_pit          68.9s }
+  0 etf_sign_enum         60.0s }
+  0 etf_sign_stability    62.6s }
+  0 etf_sign_prior         0.1s verdict=peeking_loses_to_the_textbook stored=peeking_loses_to_the_textbook all_ok=True reasons=none
+  0 etf_sign_cells       122.3s }
+  0 etf_lowvol_book       39.9s }
+  0 etf_sign_pit_combo   144.1s }
+  0 etf_book_block_write     0.9s -> results\etf_book_bootstrap\BLOCKS-2026-12-08.json
+  0 etf_book_production    64.9s }
+  0 etf_book_causal_headline    53.5s   No further change is called for on this face: the card's table prints both arms with their basis in the row 
+  0 etf_book_causal_rebuild   116.3s   audits: A3=True A4=True A5=True
+  0 etf_book_overnight_gap    98.6s   audits: A6=True A7=True A8=True
+  0 etf_book_open_slicing   112.6s cutoff   2026-12-08   111.6s
+  0 etf_book_exit_liquidity    52.8s verdict MIXED_ACROSS_PHASES | share_below_gate mean 0.0422 | drag 0.2143 pp/yr | 52.0s
+  0 etf_book_forced_hold    58.9s verdict CENSORED_TAIL_IS_IMMATERIAL | tail 111/3984 priced 111 open_at_end 0 | 0.046 pp/yr (range 0.0078..0.09
+  0 etf_book_min_capital   376.5s   10000000  wan2.5+0     6.33%   +0.56pp      0.00%      166818
+  0 etf_book_entry_gate    88.0s }
+  0 etf_book_underwater    53.5s }
+  0 etf_book_lookahead_write     0.9s {"mode": "refresh", "status": "REFRESH_NOOP", "face_bar": "2026-12-07", "upstream_bar": "2026-12-07", "ran": f
+  0 etf_book_lookahead     0.9s CHECK OK: LOOKAHEAD_PRESENT · one-bar price 1.33 pp/yr · mark basis -0.40 pp/yr · 163 faces inherit it
+  0 etf_book_return_regime    45.4s wrote results\etf_book_return_regime.json
+  0 etf_book_bets_face     0.1s }
+  0 etf_book_concentration    64.2s CHECK OK: criteria echoed, identity exact (3.3e-15), control inert, verdict BROAD|SURVIVES_WITHOUT_TOP3 reprod
+  0 year_gate_write        0.8s 27/27 PASS
+  0 year_concentration_money     0.1s   最薄的那一本是 nobond_base：top-2 份额 70.46% 对 70.00% 的线，只差 0.46pp；换成钱，就是 2025 年那一年只要多印（或少印）1.75pp、当时本金上 29,524 元，判词就
+  0 phase_gate_write       0.8s PASS phase face and yearly gate are both on 2026-12-08
+  0 phase_depth_write      8.6s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 phase_depth            0.9s nobond_vt08_adopted: UNADJUDICABLE_PHASE at depth 5 (spread 11.96pp vs margin 7.48pp) -> UNADJUDICABLE_PHASE a
+  0 y4_denominator_refresh     0.9s REFRESH_NOOP: face is current
+  0 y4_denominator         0.8s CHECK OK: 40 phases x 3 denominators reproduce; source sha pinned; page block byte-identical
+  0 phase_stub_write       9.7s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 phase_stub             0.8s nobond_vt08_adopted: STUB_IS_THE_SPREAD (spread 112.65pp judged -> 53.95pp full-only, keep 0.479); even on ful
+  0 phase_admission_write     0.8s {"ok": true, "state": "REFUSED_AT_SOME_PHASE", "phases": 5, "evidence_cutoff": "2026-12-08"}
+  0 start_grid_write       0.8s {"ok": true, "state": "REFUSED_AT_SOME_PHASE", "starts": 25, "evidence_cutoff": "2026-12-08"}
+  0 era_grid_write         0.8s {"ok": true, "state": "ADMIT_AT_EVERY_PHASE", "anchors": 11, "evidence_cutoff": "2026-12-08", "eras": 4}
+  0 era_capacity_write     0.8s {"ok": true, "problems": [], "verdict": "LINE_CROSSED_INSIDE_THE_WINDOW"}
+  0 era_roster_write       0.8s {"ok": true, "problems": [], "repro": {"checked": 11, "mismatched": []}}
+  0 liquidity_select_write     1.1s {"ok": true, "problems": [], "verdict": "SUBSTITUTION_NOT_SEPARABLE"}
+  0 liquidity_era_write     1.1s {"ok": true, "problems": [], "notes": [], "verdict": "NOT_SEPARABLE_IN_THIS_ERA"}
+  0 capacity_shortfall_write     0.8s check ok verdict=CAPACITY_BINDS_AT_NEGLIGIBLE_COST published=CAPACITY_BINDS_AT_NEGLIGIBLE_COST f_rows_check=84
+  0 target_price_write     0.1s [check] 5 target row(s) re-derived, 0 mismatch
+  0 deploy_price_write     0.1s [check] 3 scenario(s) re-derived, 0 mismatch
+  0 positions_ledger_write     0.9s wrote results/etf_book_positions.json + results/etf_book_positions/LEDGER.json
+  0 etf_book_live_track     0.7s OK 23 rows, 22 transitions, last bar 2026-12-08, cum 0.122% vs bench -0.873%
+  0 premium_percentile_write     3.4s }
+  0 etf_book_live_widths_pre     0.4s live-width face matches its own sources on cutoff 2026-12-08: COIN_FLIP_INSIDE_ENGINE_DISAGREEMENT (paired gap +refresh(rc=0,0.1s)
+  0 etf_book_order        53.2s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_order\TICKET-2026-12-08.json
+  0 etf_book_return_regime_identity     0.9s CHECK OK the identity still reproduces the ticket it names (rebuilt 0.1207 vs published 0.1207 on 2026-12-08)
+  0 etf_book_base_basis_audit     0.1s lane guard: docs/live_book is bm-a's face; this machine (bm-c) stdout-only, zero writes
+  0 etf_book_exec_delta     0.1s wrote results\etf_book_exec_delta.json
+  0 etf_book_exec_delta_check     0.1s CHECK_OK rows=8 turnover=669618.10 verdict=SHEET_IMPLIES_A_SWAP
+  0 etf_book_live_net_track     1.0s OK net(10bp) +0.141% gross +0.122% agree=True
+  0 etf_book_order_card     1.0s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_order\ORDER-2026-12-08-card.md
+  0 entry_price_write      0.8s {"ok": true, "verdict": "ENTRY_PRICE_IS_THE_COMMISSION_FLOOR", "rungs": 8, "problems": []}
+  0 etf_book_size_rulers_write    57.5s }
+  0 etf_book_restatement_shadow     1.0s wrote results\etf_book_order\restatement_shadow.json
+  0 etf_premium            0.6s fetch: no-op -- before the 15:30 close -- an intraday board is not the session
+  0 etf_book_flip_contamination    60.1s 169 flip prints on the panel move the book's own numbers by +1.15pp of annual return, +1.18pp of drawdown and 
+  0 etf_book_shock_day    37.2s the book's realized beta to 510300 is 0.12 over its whole history and 0.20 on the last 250 bars (the ticket tr
+  0 etf_book_card_track    39.0s GATE rc=0 AGREE_ON_ROUNDED_SCALE
+  0 etf_book_volgate      78.6s wrote results\etf_book_volgate\VOLGATE-2026-12-08.json
+  0 etf_book_width_audit    44.0s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_width_audit.json
+  0 etf_book_capacity_rule    54.1s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_capacity_rule.json
+  0 etf_book_capacity_floor_gap     0.1s etf_book_capacity_floor_gap: FLOOR_BEYOND_PRICED_ENVELOPE | floor 20000000 | best 13794151 (priced_envelope_R2
+  0 futures_sleeve_economics     2.6s [check] FRESH face=panel=2026-12-08 +refresh(rc=0,1.2s)
+  0 capital_placement      0.1s wrote results\capital_placement.json + research\CAPITAL_PLACEMENT.md
+  0 etf_book_cagr_reconcile     0.8s reconcile OK cutoff=2026-12-08 card=9.52% ticket=13.02% total=3.50pp interaction=-1.26pp
+  0 etf_book_hysteresis     0.8s hysteresis face OK (cutoff 2026-12-08, grid [0.0, 0.05, 0.1, 0.2, 0.35, 0.5])
+  0 etf_book_buffer_adoption     0.8s buffer-adoption face OK (cutoff 2026-12-08, verdict COST_KNOB_ONLY, 60 cells)
+  0 etf_book_hysteresis_paths     0.8s CHECK OK: 4 arms, 100 cells, family=MIXED_NO_SURVIVOR
+  0 etf_book_buffer_price_of_size     0.8s CHECK OK: 4 arms, 80 cells, cost_ref=20.26bp at 10M
+  0 etf_book_sleeve_gate    77.1s check OK (0 problem(s), verdict NO_GATE)
+  0 etf_book_sleeve_paths    38.8s check ok: 15 paths, face verdict NO_GATE reproduced from the rows
+  0 etf_book_exposure_timing    39.0s CHECK OK: AVERAGE_EXPOSURE_ONLY (timing -1.06pp)
+  0 etf_book_exposure_ladder    38.1s CHECK OK: CONSTANT_LADDER_DOMINATES (best fixed const_0.70, 3/4 phases)
+  0 etf_book_fill_venue     0.8s CHECK OK: INFORMATION_DOMINATES (gap +1.14pp, recovered -0.03pp, share -0.0263, budget NONE)
+  0 etf_book_vol_window_phase    38.7s vol-window phases: ADOPT_WINDOW | best 30d 4/4 phases | paired MIXED_ACROSS_PHASES | identity PASS | 2026-12-0
+  0 etf_book_vol_window_edge    39.5s vol-window edge: EDGE_AT_FLOOR | best 20d vs shipped 60 | rule ADOPT_WINDOW | paired MIXED_ACROSS_PHASES | 202
+  0 etf_book_nav_envelope     0.9s OK: 2000 resample rows re-judged, every percentile and share matches
+  0 etf_book_tail_dependence     1.1s check: verdict ROBUST_TO_TAILS (stored ROBUST_TO_TAILS) OK | top share reproduced OK
+  0 etf_book_block_length     0.9s OK: 8 block arms re-judged against their own rows (1, 5, 10, 20, 40, 60, 120, 250)
+  0 etf_book_voltarget_tail     1.0s OK: 5 paired block arms re-judged against their rows
+  0 etf_book_quantile_floor    14.3s OK: 8 arms, 52 pairs re-derived from rows; every percentile, interval, permutation p and verdict matches
+  0 etf_book_atlas_family     0.1s CHECK OK: 11 arm faces priced one world 432dfe8c4783e23d (bar 2026-12-08, spanning)
+  0 etf_book_phase_atlas_write     8.2s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 etf_book_phase_atlas     0.8s CHECK OK: 12 cells re-derived from 280 rows; verdict=CONFIG_ORDER_WITHIN_PHASE_NOISE; spread 4.75pp vs band 6.
+  0 etf_book_phase_atlas_arms     0.1s   priced bar 2026-12-08 comes from ENGINE runs (10 arm faces x 280 cells each); this leg only re-aggregates th
+  0 etf_book_buffer_floor     0.1s floor face matches its own sources on cutoff 2026-12-08: UNREACHABLE_BY_CONSTRUCTION (k required 5.278)
+  0 etf_book_width_floor     0.1s width face matches its own sources on cutoff 2026-12-08: DIRECTION_NOT_A_SIZE (width required 109.78)
+  0 etf_book_buffer_readback     0.3s readback matches its own sources: REFUTED (predicted +0.350, observed +0.657) +refresh(rc=0,0.1s)
+  0 etf_book_live_widths     0.1s live-width face matches its own sources on cutoff 2026-12-08: COIN_FLIP_INSIDE_ENGINE_DISAGREEMENT (paired gap
+  0 etf_book_reader_faces     0.1s ok reader faces newer than the width family (card +12936s, sheet +14147s)
+  0 etf_book_rule_null     0.9s null face matches a re-simulation (seed 20261030, 20000 trials): REJECT_IS_THE_DEFAULT +refresh(rc=0,0.3s)
+  0 etf_book_arms_signflip     0.5s sign-flip face matches a rebuild: 3/3 REJECTs stand (2026-12-08) +refresh(rc=0,0.2s)
+  0 etf_book_atlas_toll_ladder     0.2s OK: toll ladder ORDERING_NEVER_CLEARS_ITS_BAND (5 rungs, break-even None bp) / buffer ladder SINGLE_RUNG_CROSS
+  0 etf_book_leg_attribution    38.4s FACE-OK 2026-12-08 (3 arms, production 8.30pp/yr = plain +9.97 + fill drag -1.67)
+  0 etf_book_voltarget_lag     0.8s FACE OK results/etf_book_voltarget_lag.json verdict=KEEP arms=4 lag_slots=79
+  0 etf_book_voltarget_phase     0.8s voltarget_phase --check OK {'cells': 16, 'share_up': 1.0, 'median_pp': 1.5, 'noise_pp': 1.81} -> within noise:
+  0 etf_book_cost_tape    37.0s {"check": "OK", "problems": [], "verdict": "CONSERVATIVE | SURVIVES"}
+  0 etf_book_band_ruler    39.2s check OK (this face is self-consistent): published verdict=ROWS_NOT_COMPARABLE | window +4.46pp, universe +0.4
+  0 etf_book_window_label     1.2s check OK: ROW_LABELED_BY_WINDOW | gap +4.48 pp/yr | full 7.59% / 2020-2023 3.9 / 2024+ 12.07% | 2026-12-08
+  0 etf_book_live_quote     0.1s host=bm-c: etf_book_live_quote is bm-a's face -- honest no-op
+  0 etf_book_premium_leak_write     1.2s   vs its own median: CNY -6,423 (-0.64% of NAV); vs zero: CNY -7,427
+  0 label_census           1.0s {"ok": true, "problems": [], "labels_multi": 81, "groups": 76, "shared_pairs_crosschecked": 1, "pairs_rederive
+  0 alias_census           8.4s {"ok": true, "problems": [], "families": 34, "chains": 45}
+  0 harvest_census         0.3s CHECK OK problems=[] rows=948 measured=781
+  0 alias_stability        0.3s {"artifact": "etf_alias_stability", "ok": true, "problems": [], "n_pairs": 736, "verdict": "WINDOW_LUCK"}
+  0 capacity_edge          0.1s {"ok": true, "problems": []}
+  0 etf_book_month_concentration     0.9s CHECK OK verdict=THE_MONEY_IS_SPREAD_OVER_THE_CALENDAR n_whole=82 positive_share=0.597561 top_k_share=0.21211 
+  0 etf_book_year_boundary     0.8s CHECK OK verdict=THE_LINE_READS_THE_CALENDAR fail_n=3/12 span=2020-01-03..2026-12-08 calendar=0.7119 line=0.70
+  0 capacity_caveat_drift_audit    32.8s CHECK OK verdict=CAVEAT_AGREES_WITH_BODY_AND_RECOMPUTE A=60/60 B=60/60 cutoff=2026-12-08 +refresh(rc=0,32.6s)
+  0 capacity_ticket        0.8s {"ok": true, "problems": [], "verdict": "TRADABLE_IN_EVERY_READ_SESSION"}
+  0 ticket_band            1.3s {"ok": true, "problems": [], "verdict": "BOTH_LINES_HOLD_AT_SIGNED", "moved_inputs": ["the ticket results/etf_
+  0 ticket_floor_write     0.8s {"ok": true, "verdict": "TRADABLE_AT_1000000", "capital_cny": 1000000, "problems": []}
+  0 etf_book_sell_plan     0.1s CHECK_OK rungs=5 deepest=235,048 sentence=yes doc=yes
+  0 capital_union_decision     0.3s OK: face matches a fresh rebuild +refresh(rc=0,0.1s)
+  0 etf_book_width_fit     0.1s CHECK_OK width 5 IS the ticket's live row on bar 2026-11-11 (1.0649%) and every row re-derives
+  0 etf_book_width_return     0.1s CHECK_OK both roads re-derive from the printed rows (WIDEN_IS_CHEAPER, gap 2.3662 pp)
+  0 etf_book_width_neighbors     0.1s CHECK_OK SIX_NAMES_SURVIVES_EVERY_CLOCK across clocks 10/20/40
+  0 etf_book_closed_axes     0.1s check ok: verdict=NO_AXIS_REACHES_THE_FLOOR axes=4/4 sentence=215 chars
+  0 etf_book_k_gap         0.1s wrote results\etf_book_k_gap.json
+  0 etf_book_cohort_age     0.9s CHECK OK arms=6 universe=1548 verdict=SURVIVES_HISTORY_CUT mature3_gap=-0.96pp
+  0 etf_book_universe_birth     0.9s CHECK OK arms=4 universe=1548 verdict=NO_NEW_PRODUCT_EFFECT | SPREAD_ACROSS_NAMES existed_gap=0.67pp top3_gap=
+  0 lane_roster_disk_audit_pre_page     1.5s   heat: LOCAL_COPY_ONLY -- this panel is gitignored (machine-local) and the lane is bm-a's -- what was read he
+  0 etf_book_ceo_page     43.9s etf_book_ceo_page: no new bar -- today is 2026-12-09, the pricing day is 2026-12-08 and that page already exis
+  0 etf_book_day_delta_write     0.6s   DATA_ADVANCED          /window_label/verdict/gap_pp  4.41 -> 4.48
+  0 etf_book_day_delta     0.5s check OK: verdict=DATA_ADVANCED moved=11955 unexplained=0 (re-derived from the published pages)
+  0 page_repeat_guard      0.1s [repeat] 4 face(s) scanned, 0 repeated sentence(s)
+  0 etf_book_beta_menu     1.2s etf_book_beta_menu check: CHECK OK (ticket on 2026-12-08)
+  0 etf_book_beta_estimator_hitrate     0.9s CHECK_OK: EXPANDING_CLOSEST_ON_LOW_POWER cutoff=2026-12-04
+  0 etf_book_beta_reachability     0.9s CHECK OK: 4 tiers, H=250, 34 points, eff=2.72
+  0 etf_book_beta_holding_ruler     0.1s CHECK_OK verdict=ONE_WINDOW_MEASURES_A_DIFFERENT_BOOK windows=4 basis=ledger_panel_repair_flips
+  0 etf_book_width_null_production    67.7s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_width_null_production.json
+  0 etf_book_width_positive_control    67.5s RESOLUTION the ladder ran out before the ruler did: at the noisiest level sampled (oracle 2% of the score's va
+  0 etf_paper_signal      39.1s   sleeve 1 next_due None est 2026-12-11 pos 5299 anchor pos n 5
+  0 etf_book_size_rulers     0.1s [check] 7 field(s) re-derived, 0 mismatch
+  0 rebalance_permission_write     0.1s }
+  0 rebalance_permission     0.1s [check] 6/6 OK
+  0 cut_gate_pass_write     0.8s no-op: receipt already priced at permission k=0.431646 on decision date 2026-12-09 (panel cutoff 2026-12-08) -
+  0 cut_gate_pass          0.8s 15/15 PASS
+  0 cut_order_gap_write     2.8s }
+  0 cut_order_gap          2.9s [check] 9/9 OK
+  0 cash_roll_today        0.9s }
+  0 open_gap_write         0.7s }
+  0 open_gap               0.7s check 5/5 PASS
+  0 capacity_at_size_write    32.7s {"artifact": "etf_book_capacity_at_size", "ok": true, "no_op": false, "reason": "INPUTS_CHANGED", "input_key":
+  0 capacity_at_size       0.1s {"ok": true, "problems": [], "verdict": "ADMIT_AT_THIS_SIZE", "reading_pct": 0.3822}
+  0 decision_line_write     0.1s   -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_decision_line.json
+  0 decision_line          0.1s CHECK_OK 4 fields re-derived from the same receipts
+  0 wrapper_year_gate      0.8s 15/15 PASS
+  0 scale_floor            0.8s CHECK_OK floor=0 verdict=CONDITIONAL top2=0.7119 (year gate 0.7119) arms=7
+  0 permission_persistence    39.7s [check] CHECK_OK (6 leg(s) checked)
+  0 floor_ledger           0.3s CHECK_OK floor=0.431646 verdict=REISSUE_REQUIRED rows=11
+  0 floor_toll_write      40.7s {"face": "etf_book_floor_toll", "verdict": "CONTINUOUS_EQUALS_DECISIONS", "control_ok": true, "control_gap": 0
+  0 floor_toll             0.9s [check] CHECK_OK  verdict=CONTINUOUS_EQUALS_DECISIONS  |dk|=0.0  price_of_obedience=0.32pp/yr
+  0 etf_book_registry      0.1s wrote results\etf_book_registry.json
+  0 regime_thermo          0.6s regime_thermo_build: Money02 bars panel absent on this machine -- stdout-only honest no-op
+  0 regime_dualarm         0.1s regime_gate_dualarm: not lane owner (bm-b), honest no-op
+  0 rev_osc_export         0.6s rev_osc_signal_export: lane guard (owner=bm-b, this=bm-c) -- stdout-only honest no-op
+  0 minute_feed           23.0s update_minute_feed: done, +20 rows across 5 symbols (kind=gated)
+  0 minute_feed_first_reader     0.7s CHECK OK: face matches the feed on disk (cutoff 2026-12-09) +refresh(rc=0,0.2s)
+  0 ths_panel              0.3s no-op: daily 2026-12-08.csv already collected (same-day idempotent) -> zero network
+  0 ah_panel               0.2s spawned detached refresh: panel not complete (first run or prior fuse-stop)
+  0 fund_premium           0.1s no-op: before 15:30:00 (close-data alignment, update_heat precedent)
+  0 fundamental          119.5s status -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\fundamental_status.json
+  0 b_layer                0.7s verdict -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\fundamental_b_layer_filter.json
+  0 fund_statements        1.8s no-op: panel complete: 87 periods x 3 faces cover latest statutory-complete 20260930 -> zero network
+  0 t24_paper              1.6s prospect tracking: OK pass=22/22 drift=0 months_total=44 cutoff=2026-12-08
+  0 t24_promote            0.3s promotion gate: eligible=0/22 legs_pass={'paper_months': 22, 'g2_full': 0, 't22_beat_passive': 0} cutoff=2026-
+  0 aggr_paper            16.0s aggr paper: marks already at panel cutoff 2026-12-08 -- no-op (idempotent)
+  0 alloc_paper            0.6s no-op: alloc_paper lane owned by bm-b, not this machine (bm-c)
+  0 grid_paper             0.7s grid paper: marks already at panel cutoff 2026-12-08 -- no-op (idempotent)
+  0 system_v1              0.7s system_v1_paper: lane guard (owner=bm-a, this=bm-c) -- stdout-only honest no-op
+  0 marks_capture         12.1s intraday_marks: tick suppressed (Q4 slimming, all traders <5.0bp, no state change) -- no evidence value lost
+  0 marks_coverage         0.2s   permanent holes: 2026-10-22 (host_offhours), 2026-10-23 (host_offhours), 2026-10-26 (takeover_possible), 202
+  0 t35_export             0.2s -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\paper_export\export-2026-12-08.json + latest.json
+  0 scorecard_daily        0.4s scorecard written: K:\Fluxgroup\FluxGroup\quant\bigmoney\results\daily_scorecard.html traders: 6 o1600 rows: 6
+  0 paper_equity_recheck     0.2s paper_equity_recheck: verdict=PASS traders=6 total_equity=5957389.42 problems=0 price_lags=0 unverified=0 read
+  0 data_lane_freshness_close     2.0s verdict=attention counts={'retired': 1, 'in_sync': 14, 'behind_1d': 1} worst=lhb
+  0 regime_cap_vs_book     0.6s cap=CAP_SOURCES_AGREE | book=ABOVE_CAP | wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\regime_cap_vs_boo
+  0 regime_cap_compliance_cost     0.2s check ok: 0 account(s) re-priced against 2026-12-07, every printed number matches
+  0 regime_cap_measure_sizes     0.9s check ok (verdict=FACES_ARE_ONE_GENERATION_APART total=1,311,053 equity=177,394 gap=1,133,659)
+  0 regime_cap_breach_pnl     0.8s {"rc": 0, "problems": []}
+  3 regime_cap_breach_timeline     0.4s   verdict now=FACES_ARE_ONE_GENERATION_APART (published=FACES_ARE_ONE_GENERATION_APART) +refresh(rc=0,0.1s)
+  0 regime_cap_binding_days     0.6s CHECK OK: 47 sessions, 10 bear, 24 RED -- all derivation keys agree
+  0 regime_cap_breach_cash_vs_repo     0.6s {"rc": 0, "problems": []}
+  0 regime_cap_enforced_counterfactual     3.0s CHECK OK | ENFORCING_THE_CAP_WOULD_HAVE_COST_1306_60_CNY | digest 416ee916484a5eb5 +refresh(rc=0,1.0s)
+  0 paper_cash_value       0.1s accounts=6 cash=4000473.77 cny_per_year=70636.37 wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\paper_cas
+  0 daily_report           2.0s daily report written: REPORT-2026-12-09.md/.json faces=5 token=1
+  0 ceo_live_usage         1.2s ceo_live_usage: K:\Fluxgroup\FluxGroup\quant\bigmoney\docs\live_usage\LIVE-2026-12-09.md (+ .json twin + LIVE-
+  0 repo_quote_arrival     6.6s [repo_quote_arrival] CHECK_OK 3783 sessions, steady median lag 1 day(s) | pages 21, behind 0 (PAGE_AT_FRONTIER +refresh(rc=0,2.1s)
+  0 machine_health_write     0.1s machine-health: rebuilt 3 entries (was=ok) kept=- gaps=-
+  0 machine_health_face     0.1s machine-health: OK machines=3 dropped_junk=0 fields=8/8 bm-a,bm-b,bm-c
+  0 t35_open_fill_verify     0.2s open_fill_verify day=2026-12-08: PASS (tier marks, matched 1, dropped 0, breach 0, zero-pending traders 5) -> 
+  0 face_input_staleness     0.1s verdict=FRESH compared=3 stale=0 unreadable=0 -> results/face_input_staleness.json
+  0 build_status          18.5s   factors=10 backtest=432combos/0pass traders=6 milestones=5/7
+  0 token_meter            0.1s L2 local-LLM legs: 0 today / 14 total (~0 tokens today, by_cmd={'retro': 3, 'selftest': 8, 'ask': 1, 'review':
+  0 gpu_face               0.7s {"ack_after": 380, "ack_before": 380, "applied": ["gpu_face", "gpu_note", "gpu_face_ts", "gpu_free_mib", "gpu_
+  0 tree_shrink            5.2s tree-shrink guard CLEAN: 20 commit(s) in K:\Fluxgroup\FluxGroup\quant\bigmoney, tip has 38400 file(s), no unre
+  0 tree_shrink_group      2.4s tree-shrink guard CLEAN: group origin/main @ K:\Fluxgroup\FluxGroup, 8 commit(s), tip 7860 file(s)
+  0 tree_shrink_gates      0.2s tree-shrink gates wired: bigmoney pre-push installed+matches source, canonical gate 4 tokens present | group g
+  0 group_root_sweep       5.7s   resolver users: Tools/content_loop_step.py, Tools/d19_check.py, Tools/git-atomic-push-bmc.py, Tools/krea2_kf
+  0 group_root_dialect_census     2.3s [d11]   research/IM_IC_PAIR.md FROZEN_PREREG_SHA(8ee695f3cc5f7a26) frozen at 8003833e62, 1 amendment(s) since
+  0 etf_pool_survival      1.6s   -> K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_pool_survival.json
+  0 reader_text_audit    103.6s   self-census        151
+  0 premium_phases         0.8s premium_phases --check OK {'phases': 4, 'positive_phases': 4, 'median_pp': 6.54} -> level: the premium is posi
+  0 year_caliber           0.9s check PASS: primary=effective_years composite=FAIL
+  0 half_year_provenance_write    52.2s wrote results\etf_book_half_year_provenance.json in 51.4s
+  0 half_year_provenance     0.8s check PASS: 3 book(s), 0 problem(s)
+  0 supply_calendar_refresh     0.9s supply_calendar_face: no candidate passes its calendar (4 refused): nobond_vt08_adopted: UNADJUDICABLE_PHASE v
+  0 book_2025_repro        8.1s check OK: verdict PHASE_FRAGILE, beta BETA_EXPLAINS
+  0 sign_flip_phase        0.8s OK results/etf_sign_flip_phase_test.json verdict=PHASE_FRAGILE cells=40 median=+1.25pp
+  0 calendar_distance      0.4s   all_classes_published      FINITE_DISTANCE        9.47
+  0 concentration_levers_write     8.8s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel and the quoted receipt are unmoved)
+  0 concentration_levers     0.8s [check] CHECK_OK  verdict=Y4_PASSABLE_WITHOUT_A_TOLL  arms=7  control_cagr=11.3700
+  0 admit_cost_ladder_write    32.8s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel and both quoted faces are unmoved)
+  0 admit_cost_ladder      0.8s [check] OK | verdict=PASS_IS_A_COST_ASSUMPTION | n_arms=4 survivors_20bp=[] | problems=[]
+  0 premium_leak           0.1s [check] CHECK_OK verdict=PARTIAL premium=CNY 7426.82 (1.72% of the order) names>=95.0 pctile: 159655
+  0 premium_session_delta_write     0.1s WROTE PREMIUM-SESSION-DELTA.json sessions=2026-12-07,2026-12-08 verdict=PREMIUM_WIDENED total_delta=899.28
+  0 premium_session_delta     0.1s CHECK_OK rows=2 sessions=2026-12-07,2026-12-08 verdict=PREMIUM_WIDENED total_delta=899.28 excluded=0/0
+  0 premium_choice_write    38.1s {"verdict": "NO_PROVEN_SWAP_LEG", "totals": {"legs": 5, "stretched_legs": 1, "roads_priced": 2, "best_saving_c
+  0 premium_choice         0.9s {"ok": true, "problems": [], "verdict": "NO_PROVEN_SWAP_LEG", "moved_inputs": [], "tenure_windows": 1.5789, "r
+  0 swap_freshness         0.1s [swap_freshness] Every one of the 10 faces in the swap section is on the 2026-12-08 close.
+  0 next_decision          0.9s CHECK_OK verdict=AGREE next=2026-12-09 claims=3 off_grid=0
+  0 k_grid                 0.9s [check] OK verdict=GRID_COSTS delta=-0.28pp spread=0.45pp | decision phase 0, overlay phase 7 | ledger 37/37 o
+  0 ceo_page_ticket_days     1.0s verdict AGREE | both papers write priced 2026-12-08 and data cut 2026-12-08
+  0 ceo_page_card_days     1.0s verdict AGREE | both papers write priced 2026-12-08 and data cut 2026-12-08
+  0 live_book_section_bars     0.3s [check] CHECK_OK verdict=PAGE_MIXES_BARS headline=2026-12-08 off=14 unknown=5
+  0 section_artifact_age     2.8s CHECK OK n_off_headline=14 by_reason={'no_writer_named': 14} +refresh(rc=0,0.9s)
+  0 live_book_day_words     0.1s   PRINTED-UNDER 最坏的日子长什么样（同一批票，整段历史）
+  1 live_usage_day_words     0.4s **一页纸上 15 行日词都自带日期，但 1 处日期没有规则可核 / 0 处字段缺失**——核不了的不算对上，这一面不给绿。 +refresh(rc=1,0.1s)
+  0 daily_report_day_words     0.1s **战报上 36 处日期逐句对上了它引用的那张面**（29 条规则，0 处判不了）；另有 16 处日期落在成文约定/票号上（计数不核）、40 处只是「JSON 里也有这一天」；日词 3 行没有一行坐在别的 bar 上（本
+  0 sibling_entry          0.1s [sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap sav
+  0 sibling_gap            0.1s [sibling_gap] CHECK_OK no pair carries a gap that can be read: 1 pair(s) unverifiable or immaterial
+  0 swap_trigger           0.9s CHECK_OK: 1 pair(s), threshold 0.16 pp = one exchange (2 sides); manoeuvre 0.32 pp (4 sides) is published, not
+  0 swap_stack             0.1s CHECK_OK: NOTHING_TO_NET (results/etf_book_swap_stack.json, 0 action(s))
+  0 swap_toll              0.1s CHECK_OK rows=0
+  0 toll_scope             0.1s CHECK_OK
+  0 swap_convergence       0.1s CHECK_OK measured=0
+  0 swap_effect            0.1s CHECK_OK rows=0 level=None path=None combined=None
+  0 swap_units             0.1s CHECK_OK rows=0 shares=None lots=None realised=None
+  0 swap_track             0.8s CHECK_OK rows=0 drift=None merge_sigma=None
+  0 positions_ledger       0.9s CHECK_OK: PRINTED_ROWS_REBUILD_THE_BOOK (results/etf_book_positions.json, 0 gap row(s), ledger 23 bar(s))
+  0 positions_unpriced_bar     0.9s }
+  0 floor_memory_write    60.3s wrote K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_floor_memory.json in 59.4s
+  0 floor_memory           0.8s CHECK_OK verdict=REJECT cells=20
+  0 floor_provenance_write     0.1s REFRESH_NOOP evidence_cutoff=2026-12-08 (0.0s)
+  0 floor_provenance       0.1s CHECK_OK floor=0.431646 verdict=FLOOR_IS_A_BETA_RECIPROCAL window_pp=-23.55 universe_pp=2.5
+  0 execution_admission_gap     0.1s next: two legal sentences on one desk: the ticket executes nobond_vt08_adopted at book_weight 0.432 while the 
+  0 partial_year_caliber     0.1s [caliber] wrote results\etf_book_partial_year_caliber\CALIBER.json
+  0 supply_gate_decision     0.1s   the executed book's word does not depend on the caliber choice (A and P agree), so the caliber argument cann
+  0 permission_vs_size_write     0.9s {"face": "etf_book_permission_vs_size", "verdict": "SIZE_IS_THE_ONLY_KNOB", "permission": "ADMIT", "lot": "TRA
+  0 permission_vs_size     0.9s CHECK OK: permission=ADMIT lot=TRADABLE_AT_1000000 verdict=SIZE_IS_THE_ONLY_KNOB rows=5
+  0 year_line_reach_write    52.3s VERDICT REACHED_BY_A_CELL | best=N5_R10_10bp top2=0.657352 gap=-4.2648 | cells=12 | 51.4s
+  0 year_line_reach        0.9s CHECK OK (12 cells, verdict REACHED_BY_A_CELL)
+  0 live_size_provenance_write    44.1s wrote results/etf_book_live_size_provenance/SIZE-PROVENANCE.json | verdict=DIFFERENT_BOOK_AND_SIZE | k_beta=0.
+  0 live_size_provenance     0.1s check: 12/12
+  0 etf_book_class_beta_split     0.1s [check] priced on TICKET-2026-12-08.json (newest ticket), beta_hat 0.437991 -- in step
+  0 punctuality_write      8.2s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 punctuality            0.8s check 6/6
+  0 derisk_rule_write     69.2s }
+  0 derisk_rule            1.1s CHECK_OK rules=5 answer=NO_RULE_CLEARS_BOTH
+  0 late_sheet_price       0.8s check 10/10
+  0 do_or_wait            65.4s check 13/13 +refresh(rc=0,63.7s)
+  0 cash_vehicle_write     1.4s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_cash_vehicle.json
+  0 cash_vehicle           0.9s 18/18 PASS
+  0 vt_ladder              9.6s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 vt_ladder_check        0.8s CHECK_OK rungs=7 answer=LADDER_HAS_RUNG
+  0 vt_phases              8.5s NO-OP panel has not moved past 2026-12-08 since the face was priced (pid 35128)
+  0 vt_phases_check        0.8s CHECK_OK books=7 answer=NO_RUNG_SURVIVES
+  0 weight_provenance_write     9.1s REFRESH_NOOP asof=2026-12-08 (the panel has not moved)
+  0 weight_provenance      1.0s 11/11
+  0 admission_eta_write    57.0s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_book_admission_eta.json
+  0 admission_eta          0.9s eta check: identity_ok=True max|d|=0.0 books=3
+  0 ruler_election_write     0.9s wrote results\etf_book_admission_ruler_election.json elapsed 0.0
+  0 ruler_election         0.9s check OK | elected years_for_half | witness REFUSE | floor {'effective_years': 3, 'years_for_half': 5} | refus
+  0 refusal_caliber_adoption_write     0.9s adoption: ADOPT reason_after=years_for_half failing=- books=6 cells=22 identity_max=0.0
+  0 refusal_caliber_adoption     0.9s check OK: verdict=ADOPT derived from 5 conditions
+  0 vol_target_gate       40.2s check OK
+  0 beta_paths_write       8.4s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 beta_paths             0.1s CHECK UNDECIDABLE @ 2026-12-08 :: the two windows differ by 0.0165 beta=1.65pp of size, and the same book over
+  0 sizing_prereg_write     8.3s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 sizing_prereg          0.1s CHECK PREREG_PINNED @ 2026-12-08 :: the floor is signed by a 306-bar window and the reading carries 12.16pp of
+  0 ladderdropcarrier      1.0s {"leg": "tilt3ladderdropcarrier", "file": "results\\e43_tilt_4member\\LADDERDROPCARRIER-20261027.json", "verdi
+  0 reviewwindowcross      3.5s {"leg": "reviewwindowcross", "file": "results\\reviewwindow_cross\\REVIEWWINDOWCROSS-20261208.json", "verdict"
+  0 card_ledger_guard      0.2s card_ledger_guard: CLEAN head=656 tree=656 max=692->692 lost=[] levels={'##': 376, '###': 280}  | out-of-order
+  0 reviewwindowfloor      4.8s {"leg": "reviewwindowfloor", "file": "results\\reviewwindow_floor\\REVIEWWINDOWFLOOR-20261208.json", "verdict"
+  0 premium_percentile     0.2s check: OK (5 legs, 6576 observations)
+  0 premium_persistence_write     3.8s   159519  LAG_DOMINATED       n=791  med=  0.22% today=  -2.55% share>0=0.559 lag_spread= 3.42
+  0 premium_persistence     0.1s [persistence] CHECK_OK verdict=TODAYS_PREMIUM_IS_A_CONVENTION (4 leg(s) (510760,512040,513690,159519) move mor
+  0 premium_forward_write     3.0s wrote results\etf_premium\PREMIUM-FORWARD.json
+  0 premium_forward        3.1s OK: sample 3600c87ce854 (5 legs) is on the ledger; changed_from_previous=True
+  0 premium_subscription_write     0.2s no-op: the published face already prices 2026-12-08, every leg still ends where its panel ends, and no NAV sta
+  0 premium_subscription     0.1s check OK
+  0 face_consumer_census    18.6s wrote results/face_consumer_census.json and research/FACE_CONSUMER_CENSUS.md
+  0 e33_ladder_census      0.1s wrote results/e33_ladder_census.json and research/E33_LADDER_CENSUS.md
+  0 etf_book_lot_ladder    44.2s md -> K:\Fluxgroup\FluxGroup\quant\bigmoney\research\ETF_BOOK_LOT_LADDER.md
+  0 etf_book_entry_lag    68.0s md -> K:\Fluxgroup\FluxGroup\quant\bigmoney\research\ETF_BOOK_ENTRY_LAG.md
+  0 etf_nobond_vt         43.3s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_nobond_vt.json
+  0 etf_nobond_ticket      0.1s check ok: 5 picks, scale 0.7142, 3 tickets, verdict TRADABLE_AT_1M
+  0 holder_patience        0.9s CHECK OK: control reproduced on 2026-12-08, 20 rules x 2 calibers, verdict EVERY_RULE_IN_THE_GRID_COSTS, page=
+  0 holder_patience_pre2020     0.9s OK: two windows, controls reproduced, page block matches (etf_book_holder_patience_pre2020)
+  0 paired_book_ticket     0.1s CHECK OK: 6 wallets on bar 2026-12-08, first full hold at 97,787 CNY
+  0 rebal_adoption_write     8.4s REFRESH_NOOP evidence_cutoff=2026-12-08 (the panel has not moved)
+  0 rebal_adoption         0.9s [check] CHECK_OK  verdict=PHASE_DEPENDENT  cells=20  phases=5  pass_share_10bp=0.40
+  0 etf_equity_alpha     218.2s saved K:\Fluxgroup\FluxGroup\quant\bigmoney\results\etf_equity_alpha.json
+  0 etf_book_promotion_provenance     0.1s CHECK_OK 13 promoted rows, 12 distinct things, 5 mechanisms, re-derived from results/etf_book_year_gate_vote.j
+  0 trial_labor_direction_audit     0.1s CHECK OK: DIRECTION_BLIND_MEMBERS_NAMED | faces 5 | admitted 2 | negative 2
+  0 etf_book_defense_spells     0.8s CHECK OK 17 spells, 1679 bars, defensive 54.7%
+  0 idx_fut_carry_rent_by_component     0.1s CHECK_OK rungs=2 engine=1/1 band=0/1 rent=MIXED_RENT rebudget=REBUDGETING_WOULD_HELP
+  0 idx_fut_carry_rebudget_floor     0.3s CHECK_OK idx_fut_carry_rebudget_floor (verdict WINDOW_OPEN, rung 1/1) +refresh(rc=0,0.1s)
+  0 carry_risk_dial_vs_book     0.3s CHECK_OK carry_risk_dial_vs_book (verdict DIAL_FITS_EVERY_SESSION, same-size SAME_SIZE_INSIDE_EVERY_SESSION) +refresh(rc=0,0.1s)
+  0 cadence_regime_split    36.4s CHECK_OK REGIME_SPLIT_CONSISTENT cells=142 holes=50
+  0 cadence_cell_independence     0.2s CHECK_OK CELL_INDEPENDENCE_CONSISTENT copies=14 verdict=WIDENING_IS_NOT_STRUCTURAL
+  0 bench_cash_yardstick    10.4s CHECK OK: 18 faces / 19 arms re-derived from the cash tape +refresh(rc=0,3.3s)
+  0 bench_census_arm_contradiction     0.5s CHECK_OK 3 faces, 1 flagged, decision HEADLINE_OVERSTATES_MERIT +refresh(rc=0,0.2s)
+  0 cadence_comparable     0.5s CHECK OK 5 rungs, 200 matched pairs, word=MATCHED_SIGN_HOLDS | MATCHED_SEPARATION_FAILS | CROSS_SET_OVERSTATES +refresh(rc=0,0.2s)
+  0 cadence_start_dates    35.9s CHECK OK 44 cells, 22 starts, to_cutoff median -2.560 pp, one-year median 0.060 pp
+  0 three_book_wallet     89.3s OK three_book_wallet: 1678 bars to 2026-12-08, best inside gate Sharpe 1.114 +refresh(rc=0,46.0s)
+  0 three_book_wallet_holdout    42.8s OK three_book_wallet_holdout: 1178 bars, 5 refits, REFITTING_HURTS +refresh(rc=0,41.5s)
+  0 three_book_wallet_ladder    47.1s OK three_book_wallet_ladder: 15 rungs to 2026-12-08, first lot at 1,137,862 CNY, gate closes at 2,275,725 +refresh(rc=0,45.9s)
+  0 three_book_wallet_target_knob     0.6s check ok: 6 arms, THE_KNOB_CROSSED_A_FLOOR_AND_JUMPED, 8% best 0.0685/1.114
+  0 three_book_wallet_ride    44.1s check: OK -- no upstream drift; wallet arm reproduces the parent's published best_inside_gate; verdict A_YEAR_ +refresh(rc=0,42.9s)
+  0 ceo_page_wallet_ride     1.5s OK page is at least as new as the ride face (2s margin) +refresh(rc=0,1.3s)
+  0 etf_book_bond_bear_stress     0.9s check ok: 4 arms, base 8.95% -> flat 7.72%, gate 0.0
+  0 etf_book_leverage_budget    80.1s check ok: 4 arms, THE_BOOK_ALREADY_RUNS_ABOVE_ITS_TARGET (vol gap -2.44 pp), base 10.42%/SR 1.003 +refresh(rc=0,78.9s)
+  0 import_git_coverage   129.6s OK 3294 files / 24063 imports / 0 missing / chain 0 missing in git (headline EVERY_IMPORTED_MODULE_AND_EVERY_N +refresh(rc=0,43.8s)
+  0 panel_consumer_staleness   105.6s CHECK OK: UNLABELED_DRIFT_OR_DEFECT:2 -- 118 asked, 12 stale, 2 unlabeled, lane tail 2026-12-08 +refresh(rc=0,104.5s)
+  0 etf_nav_source_dating     0.2s CHECK_OK rows=205 decidable=144 board_same=131 board_prev=0 sina_prev=7 gap_set_rows=36 ticket_legs=5 ticket_d
+  0 bench_face_verdict_cost     0.4s OK results\bench_face_verdict_cost.json re-derives byte-for-byte (modulo generated) +refresh(rc=0,0.1s)
+  0 bench_cmdty_capacity     2.0s OK results\bench_cmdty_capacity.json re-derives (modulo generated) +refresh(rc=0,0.7s)
+  0 bench_cmdty_open_capital     2.2s OK results\bench_cmdty_open_capital.json re-derives (modulo generated) +refresh(rc=0,0.7s)
+  0 bench_cmdty_impact_funding    25.2s CHECK OK: 2 arm(s), verdict=COSTS_WERE_NEVER_THE_GAP, reproduction={'250d': True, '120d': True} +refresh(rc=0,23.9s)
+  0 bench_verdict_book     0.4s OK results\bench_verdict_book.json re-derives byte-for-byte (modulo generated) +refresh(rc=0,0.1s)
+  0 work_bank_supply_truth     0.3s OK supply face matches a fresh build of the bank+queue +refresh(rc=0,0.1s)
+  0 book_page_inputs      47.3s OK LIVE-BOOK-20261208.json is at least as new as all 68 faces it quotes (widest margin 61399.7 min) +refresh(rc=0,47.0s)
+  0 ceo_page_answer_book     1.6s ceo_live_usage: OK -- the page is at least as new as all 49 face(s) it quotes +refresh(rc=0,1.2s)
+  0 etf_book_drawdown_horizon     0.8s check OK  verdict=FULL_PATH_DEPTH_IS_MOSTLY_TIME  n_boot=2000  cutoff=2026-11-27
+  0 etf_book_recovery_wait     0.8s check OK  verdict=TYPICALLY_WEEKS_WITH_ONE_LONG_TAIL  n_starts=1679  cutoff=2026-12-08
+  0 smoke_negcontrol_vacuity     0.1s {"verdict": "PUBLISHED_CONTROLS_SPEAK", "silent_published_controls": [], "page_generation": "2026-12-09T10:08:
+  0 divlowvol_rebalance_gap     0.8s CHECK_OK gap -0.71pp DELAY_GAIN_PP window 2026-12-01..2026-12-08
+  2 divlowvol_panel_freshness     1.1s   panel=2026-12-04 source=2026-12-08 (astock_daily/_progress.json settled exp(max))
+  0 etf_book_return_attribution     0.8s CHECK OK (2026-11-30, verdict=BROAD_BOOK)
+  0 etf_book_exposure_crowding     0.8s CHECK OK (2026-11-30, drop=MIXED, crowding=CONCENTRATED_ENTRIES)
+  0 limitup_broken_board_t1_legal     0.6s PAGE OK
+  0 face_input_pin_census   291.2s OK: nothing under results/ or scripts/ moved since the census was published +refresh(rc=0,135.1s)
+  3 limitup_broken_board_w2_tradable    17.2s STALE: face priced cutoff 2026-12-04, collector settled 2026-12-08 +refresh(rc=0,16.8s)
+  3 limitup_broken_board_w2_sellability    29.1s STALE: face priced cutoff 2026-12-04, collector settled 2026-12-08 +refresh(rc=0,28.7s)
+  0 rebalance_day_funding     0.8s OK rebalance_day_funding: 83 periods, gap +0.94pp, verdict UNDERPOWERED_GAP_BELOW_LINE, cutoff 2026-10-15
+  0 idx_fut_sawtooth_basis_attribution     2.8s CHECK OK: 1 pair(s) re-derived, face matches +refresh(rc=0,0.9s)
+  0 idx_fut_sawtooth_orderable     6.6s OK cutoff=2026-12-08 verdict=NOT_ORDERABLE_AFTER_TOLL bars=2383 +refresh(rc=0,5.3s)
+  0 basis_timing_basket     2.4s {"ok": true, "evidence_cutoff": "2026-12-08", "verdict": "BASKET_THIN"} +refresh(rc=0,0.8s)
+  0 basis_timing_control     4.5s CHECK OK: 4 product(s) reproduce; page block matches +refresh(rc=0,1.6s)
+  1 basis_timing_frames     0.8s CHECK FAILED: IM null.share_as_adverse: recomputed 0.004 vs face 0.012
+  0 basis_timing_cash     13.1s OK: 4 products, cutoff 2026-12-08, verdict CASH_LEG_MOVES_THE_VERDICT +refresh(rc=0,4.4s)
+  0 etf_book_nobond_vt08_curve     0.1s CHECK OK: 2 curves re-derived from the published curve alone
+  0 etf_weekday_overnight     0.2s check ok: NO_EDGE, worst Thu net 0.34 pp, t=-0.83, 6/7 negative years (panel 2026-12-08 == face 2026-12-08)
+  0 etf_top200_overnight_cell     0.2s check ok: NO_EDGE, Thu -8.25 bp t=-2.647 p=0.015, 7/7 negative years (panel 2026-12-08 == face 2026-12-08)
+  0 etf_top200_overnight_cost_leg     0.2s check ok: INDETERMINATE, Thu -8.25 bp t=-2.647 p=0.015, cost 20.62 bp, net -6.43 pp/yr, 7/7 negative years (pa
+  0 etf_spread_calibration    47.5s CHECK OK: shrink=0.4095 cost 9.62 bp (floor 5.73 / ceiling 13.35) net -0.71 pp verdict=CLOSE_LINE (panel 2026- +refresh(rc=0,15.5s)
+  0 etf_top200_tick_floor    17.6s CHECK OK: one tick 8.79 bp (median 7.88) floor 10.79 bp vs gross -7.55 bp -> net -1.68 pp verdict=OPEN_IN_BUCK
+  0 etf_top200_grid_rule    14.1s CHECK OK: one step 8.79 bp (median 7.88) floor 10.79 bp vs gross -7.55 bp -> net -1.68 pp verdict=CLOSE_LINE_N
+  0 etf_book_grid_floor    42.6s CHECK OK: constant 10.00 bp/side = 1.30 pp/yr vs measured grid 3.53 bp/side = 0.46 pp/yr -> CAGR +11.37% vs +1
+  0 etf_book_grid_ladder    43.1s CHECK OK: k1 3.53 bp/side -> CAGR +12.30%; k2 8.60 -> +11.57%; k3 13.67 -> +10.84%; break-even >3 3; verdict=L
+  0 etf_book_cost_depth_year    42.8s CHECK OK: cutoff 2026-12-08, verdict=DEPTH_COST_EXCEEDS_A_YEAR
+  0 etf_book_ahead_day_weight     0.5s OK: results/etf_book_ahead_day_weight.json re-derives (AHEAD_DAY_IS_FLAT, ahead=1) +refresh(rc=0,0.2s)
+  0 etf_book_lag_yearbook     0.9s CHECK_OK verdict=PENALTY_NOT_UNIFORM spread=-1.03pp range=-3.10..+1.98pp
+  0 etf_book_benchmark_caliber     0.8s CHECK_OK verdict=EXCESS_SURVIVES_ONE_RULER max_shrink=+1.03pp comparisons_moved=4
+  0 etf_book_free_day_leverage     0.8s CHECK_OK verdict=FREE_DAY_SCALES_WITH_LEVERAGE ratio=2.835 selection=+0.76pp leverage=+0.25pp shares=0.74/0.24
+  0 astock_resid_veto_size_split     0.2s CHECK_OK verdict=VETO_LIVES_IN_SMALL_CAP periods=73 edge=0.2652pp
+  0 astock_resid_veto_size_dense     0.2s CHECK_OK verdict=PHASE_LUCK base_t=2.18 dense_naive_t=4.08 dense_nw_t=2.54 dense_phase_min_t=1.50
+  0 astock_resid_veto_size_era     0.2s CHECK_OK verdict=EDGE_EVERY_YEAR focus=small pooled=0.3434pp t=5.49 years=6/6 top=2024@0.26
+  0 astock_resid_veto_year_cost     0.2s CHECK_OK verdict=EDGE_SURVIVES_COST focus=small gross=0.3434pp net=0.3151pp cost=0.0283pp t_net=5.04
+  0 astock_resid_veto_ic_year     0.2s CHECK_OK verdict=IC_DECAYS pooled_ic=-0.0611 t=-4.69 neg_share=0.71
+  0 astock_resid_veto_roll     0.2s CHECK_OK verdict=WITHIN_NORMAL_TROUGH W=6 net=0.3119pp t=1.81 pct=0.36 blocks=11 streak=1
+  0 astock_resid_veto_book_risk     0.2s CHECK_OK verdict=VETO_ADDS_RETURN_ONLY cagr_a=0.1321 cagr_b=0.1755 sharpe_a=0.551 sharpe_b=0.670 dd_a=-0.2959 
+  0 astock_resid_veto_risk_cap     0.2s CHECK_OK verdict=CAP_COSTS_TOO_MUCH timing=VOL_TIMING_IS_NOISE raw_cagr=0.1755 raw_dd=-0.2912 arms=8
+  0 book_mix_resid_etf     0.2s CHECK_OK  rho=0.12377567410624721  verdict=MIX_BEATS_BOTH  cutoff=2026-10-14
+  1 book_mix_resid_placebo    59.2s CHECK FAILED: observed best_mix_sharpe 1.240447 != re-derived 1.240608
+  0 astock_resid_veto_book_sticky     0.2s CHECK_OK verdict=HOLD_MATCHES_TRADING_PICK_IS_NOISE cutoff=2026-12-04 ratio=0.937 pct=62.7
+  0 etf_book_beta_estimator_spread     0.9s CHECK_OK: FACES_ARE_THE_SAME_RULER cutoff=2026-12-04 band=0.1716pp
+  0 etf_book_beta_delivery_policy     0.9s CHECK_OK MIN_POLICY_IS_THE_GRADED_BETA_AND_IT_IS_NOT_THE_SHORTFALL | window=LONG_WINDOW_DIFFERS_BUT_NEVER_BIND
+  0 etf_book_elected_ruler_phases     0.8s CHECK OK books=4 headline=REFUSAL_SURVIVES_ON_EVERY_PHASE cutoff=2026-12-08
+  0 etf_book_width_vol_tradeoff     0.8s check OK verdict=VOL_TARGET_FIXES_RISK_BUT_COSTS_RETURN arms=4 cutoff=2026-12-04
+  0 etf_book_admission_gap     2.4s OK verdict=NONE_PASSES_THE_FIRST_DOOR candidates=4 rows_re-derive_from_receipts +refresh(rc=0,0.8s)
+  0 etf_book_brake_sensitivity   127.9s OK verdict=IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT arms=6 iron_fires=0 +refresh(rc=0,63.2s)
+  0 etf_book_class_weight_by_width     0.8s {"ok": true, "problems": [], "verdict": "WIDTH_BUYS_EQUITY", "arm": "N35_R20", "owner": "equity"}
+  0 etf_book_drawdown_mechanism     0.8s {"ok": true, "problems": [], "verdict": "THE_RANKING_MADE_IT_WORSE", "lever": "BETA_CAP_DOES_NOT_PAY_FOR_ITSEL
+  0 etf_book_resid_repair     0.8s {"ok": true, "problems": [], "verdict": "REPAIR_PARTIAL", "window_dd_gain_pp": 4.4349}
+  0 etf_book_veto_decomposition     0.8s {"ok": true, "problems": [], "verdict": "THE_GAIN_IS_MOSTLY_SELECTION", "total_pp": 4.4349, "selection_leg_pp"
+  0 etf_book_commodity_floor_attribution     0.8s {"ok": true, "problems": [], "verdict": "FLOOR_TOO_SMALL_TO_MATTER", "arm": 0.15}
+  0 etf_book_rank_ladder_width     0.8s {"ok": true, "problems": [], "verdict": "TAIL_RANKS_CARRY_THE_WIDTH_DAMAGE", "window": null}
+  0 etf_book_veto_window_sweep     0.8s {"ok": true, "problems": [], "verdict": "MIXED", "n_windows": 24, "fresh_share": 0.4286, "fresh_median_pp": 0.
+  0 etf_book_capacity_worst_day     0.8s {"ok": true, "problems": [], "verdict": "NO_REBALANCE_CLEARS_THE_GATE"}
+  0 etf_book_capacity_partial_fill     0.8s {"ok": true, "problems": [], "verdict": "PARTIAL_KEEPS_MORE_THAN_DEFER"}
+  0 etf_book_capacity_ruler_matrix     0.8s CHECK OK: FLOOR_IS_MULTI_PERCENT floor=20000000 cutoff 2026-12-08
+  0 etf_book_capacity_production_fills     0.8s CHECK OK: FLOOR_IS_MULTI_PERCENT floor=20000000 cutoff 2026-12-08 | fill p50=10.6580%
+  0 etf_book_capacity_slot_vs_sum     0.1s CHECK OK: C1_PASS_IS_A_SUM_ARTIFACT | sum 32543371 vs slot 16244314 | C1 sum=True slot=False
+  0 etf_book_premium_line_class    32.3s }
+  0 etf_book_year_gate_nfree_ruler     0.1s flip entries (verdict decided by how many years were counted): A 24 / B 16 / C 28 / D 15; ADMITs over 270 cell
+NONZERO: update_daily=2, lane_source_truth=3, astock_veto_coverage_noise=3, regime_cap_breach_timeline=3, live_usage_day_words=1, divlowvol_panel_freshness=2, limitup_broken_board_w2_tradable=3, limitup_broken_board_w2_sellability=3, basis_timing_frames=1, book_mix_resid_placebo=1

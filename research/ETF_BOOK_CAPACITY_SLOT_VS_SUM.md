@@ -85,8 +85,11 @@ three that contradicts its own stated premise.
 
 ## Next
 
-1. Decide the ruler: C1 on the sum is defensible only if the book is ADV-weighted; if it stays
-   equal-weight, C1 must read `n × 0.05 × min(ADV)` (one-line change, flips the adopted book to
-   `CAPACITY_LIMITED`).
-2. Whichever ruler wins, print the floor's participation on the gate's own card — the number
-   that matters to a reader is "20M = X% of the weakest name", not the capacity alone.
+1. ~~Decide the ruler~~ — **landed r2653**: `etf_book_year_gate.capacity_cny` now reads
+   `n × 0.05 × min(ADV)`. The adopted book flips to `CAPACITY_LIMITED` (capacity 16,244,555 vs
+   floor 20,000,000) exactly as predicted here; the `decision` block (three measurable readings)
+   is untouched and still ADMIT, so the receipt says both sentences without merging them.
+2. ~~Print the floor's participation~~ — **landed r2653**: the gate now publishes
+   `data.capacity_floor_participation_pct` = **6.156%**, the same 6.156% this face derived
+   independently. Two paths, one number.
+

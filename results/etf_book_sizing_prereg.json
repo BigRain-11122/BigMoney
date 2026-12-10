@@ -14,20 +14,20 @@
     "zone": "outside"
    }
   ],
-  "inside_pp": 12.16,
-  "noise_pp": 12.16,
+  "inside_pp": 12.15,
+  "noise_pp": 12.15,
   "production_effect": "advisory in v1 -- the ticket's k is unchanged until the band reproduces twice",
   "unit": "pp of k",
-  "warn_pp": 24.32
+  "warn_pp": 24.3
  },
- "bars_paired": 1679,
+ "bars_paired": 1680,
  "beta_target": 0.2,
  "cap": {
   "binding": {
    "bars_capped": 0,
    "beta_at_max": null,
    "binds": false,
-   "decision_bars": 1553,
+   "decision_bars": 1554,
    "first_capped": null,
    "k_raw_max": null,
    "last_capped": null,
@@ -35,11 +35,11 @@
    "share_capped": 0.0
   },
   "capped_arm": {
-   "bars": 1551,
-   "cagr": 0.07940405944029916,
-   "mdd": -0.05688370966693512,
-   "sharpe": 1.3313211553714843,
-   "vol": 0.0586956904779796
+   "bars": 1552,
+   "cagr": 0.07882554966479227,
+   "mdd": -0.05688370966693446,
+   "sharpe": 1.3222671612239785,
+   "vol": 0.05869186820278246
   },
   "delta_cagr_pp": 0.0,
   "delta_mdd_pp": 0.0,
@@ -47,13 +47,13 @@
   "estimator_in_production": "expanding beta (etf_phase_beta_target.k_schedule)",
   "expanding_beta_min": 0.4222,
   "rule": "k = min(1.0, beta_target / beta) -- de-risking only, never leverage",
-  "sentence": "under the estimator production actually uses (expanding beta, its minimum over the whole path is 0.4222) the clip never meets its edge in 1553 decision bars -- there is no leverage to withhold; under the fixed-window estimator the clip fires on 17 of 69 readings (2024-08-22..2025-12-18, k_raw up to 3.0106, withholding up to 93.357pp of risk) and removing it would have bought 9.8pp of CAGR with -0.0105 of Sharpe over MDD -11.501pp -> CAP_COSTS_NOTHING_RISK_ADJUSTED.",
+  "sentence": "under the estimator production actually uses (expanding beta, its minimum over the whole path is 0.4222) the clip never meets its edge in 1554 decision bars -- there is no leverage to withhold; under the fixed-window estimator the clip fires on 17 of 69 readings (2024-08-22..2025-12-18, k_raw up to 3.0106, withholding up to 93.357pp of risk) and removing it would have bought 9.787pp of CAGR with -0.0086 of Sharpe over MDD -11.501pp -> CAP_COSTS_NOTHING_RISK_ADJUSTED.",
   "uncapped_arm": {
-   "bars": 1551,
-   "cagr": 0.07940405944029916,
-   "mdd": -0.05688370966693512,
-   "sharpe": 1.3313211553714843,
-   "vol": 0.0586956904779796
+   "bars": 1552,
+   "cagr": 0.07882554966479227,
+   "mdd": -0.05688370966693446,
+   "sharpe": 1.3222671612239785,
+   "vol": 0.05869186820278246
   },
   "verdict": "CAP_NEVER_BINDS",
   "window_estimator_arm": {
@@ -69,23 +69,23 @@
     "share_capped": 0.246377
    },
    "capped_arm": {
-    "bars": 1373,
-    "cagr": 0.14108297602774167,
-    "mdd": -0.1384267522648005,
-    "sharpe": 1.223727330258636,
-    "vol": 0.11310186283149953
+    "bars": 1374,
+    "cagr": 0.14040896403799508,
+    "mdd": -0.13842675226479895,
+    "sharpe": 1.218819780507729,
+    "vol": 0.11306919970587763
    },
-   "delta_cagr_pp": 9.8,
+   "delta_cagr_pp": 9.787,
    "delta_mdd_pp": -11.501,
-   "delta_sharpe": -0.0105,
+   "delta_sharpe": -0.0086,
    "estimator": "trailing 306-bar beta (the floor's own reading)",
    "note": "this estimator does not size the book; it is reported because the desk has been arguing about the window, not about the engine rule",
    "uncapped_arm": {
-    "bars": 1373,
-    "cagr": 0.23908462023600463,
-    "mdd": -0.25343397308648574,
-    "sharpe": 1.2132459569392144,
-    "vol": 0.192308580438562
+    "bars": 1374,
+    "cagr": 0.2382784624085399,
+    "mdd": -0.25343397308648485,
+    "sharpe": 1.2101949356611537,
+    "vol": 0.1922447866755106
    },
    "verdict": "CAP_COSTS_NOTHING_RISK_ADJUSTED"
   }
@@ -128,10 +128,10 @@
    "windows": 11
   }
  },
- "evidence_cutoff": "2026-12-08",
+ "evidence_cutoff": "2026-12-09",
  "face": "etf_book_sizing_prereg",
  "noise_source": "results/etf_book_beta_paths.json (block bootstrap, r1475)",
- "sentence": "the floor is signed by a 306-bar window and the reading carries 12.16pp of its own k-noise, so the band is fixed at +/-12.16pp (warn at 24.32pp, refuse beyond) and the window may change only by amendment; under the production estimator the de-lever-only clip binds nowhere: 0 of 1553 decision bars are capped and 2020_2022, 2023, 2026 stay uncapped, while under the floor's own window estimator it binds 17 times -- its removal is CAP_NEVER_BINDS on the estimator that actually sizes the book",
+ "sentence": "the floor is signed by a 306-bar window and the reading carries 12.15pp of its own k-noise, so the band is fixed at +/-12.15pp (warn at 24.3pp, refuse beyond) and the window may change only by amendment; under the production estimator the de-lever-only clip binds nowhere: 0 of 1554 decision bars are capped and 2020_2022, 2023, 2026 stay uncapped, while under the floor's own window estimator it binds 17 times -- its removal is CAP_NEVER_BINDS on the estimator that actually sizes the book",
  "symbols_graded": 1547,
  "verdict": "PREREG_PINNED",
  "window_pin": {
@@ -140,6 +140,6 @@
   "length": 306,
   "may_change_only_by": "pre-registered amendment (new receipt), never per round",
   "ruler_face": "results/etf_book_size_rulers_decision.json",
-  "why": "the reading carries 12.16pp of its own k-noise; re-choosing the window inside that noise is arithmetic below the ruler's resolution"
+  "why": "the reading carries 12.15pp of its own k-noise; re-choosing the window inside that noise is arithmetic below the ruler's resolution"
  }
 }

@@ -1,7 +1,7 @@
 {
  "face": "etf_book_floor_toll",
- "asof": "2026-12-08T10:58:09+0800",
- "evidence_cutoff": "2026-12-07",
+ "asof": "2026-12-10T09:32:57+0800",
+ "evidence_cutoff": "2026-12-09",
  "criteria": {
   "path_tol": 1e-09,
   "toll_tol_pp": 0.05,
@@ -9,17 +9,17 @@
   "beta_target": 0.2
  },
  "permission": {
-  "permitted_k": 0.431646,
-  "k_now": 0.431646,
+  "permitted_k": 0.402137,
+  "k_now": 0.402137,
   "cut_k": 0.0,
   "decision_date": "2026-12-09",
-  "generated": "2026-12-08T10:55:16+0800",
+  "generated": "2026-12-10T09:22:37+0800",
   "verdict": "KEEP_SUPPORTED_BY_INDEPENDENT_PATH"
  },
  "window": {
   "first": "2020-07-16",
-  "last": "2026-12-07",
-  "bars": 1551,
+  "last": "2026-12-09",
+  "bars": 1553,
   "decisions": 78
  },
  "control": {
@@ -32,18 +32,18 @@
  },
  "arms": {
   "ticket_k_no_cut": {
-   "cagr_pct": 7.09,
-   "sharpe": 1.285,
+   "cagr_pct": 7.1,
+   "sharpe": 1.286,
    "mdd_pct": -5.75,
    "vol_pct": 5.67,
    "k_last": 0.46033,
-   "k_mean": 0.360178,
+   "k_mean": 0.360307,
    "k_max": 0.478823,
    "overage": {
-    "n_bars": 1551,
-    "n_over": 511,
-    "max_overage": 0.047177,
-    "mean_overage": 0.010693
+    "n_bars": 1553,
+    "n_over": 513,
+    "max_overage": 0.076686,
+    "mean_overage": 0.020464
    },
    "turnover": {
     "n_moves": 77,
@@ -52,42 +52,42 @@
    "note": "the size the ticket orders today"
   },
   "cap_at_decisions": {
-   "cagr_pct": 6.78,
-   "sharpe": 1.289,
+   "cagr_pct": 6.54,
+   "sharpe": 1.297,
    "mdd_pct": -5.75,
-   "vol_pct": 5.4,
-   "k_last": 0.431646,
-   "k_mean": 0.349485,
-   "k_max": 0.431646,
+   "vol_pct": 5.18,
+   "k_last": 0.402137,
+   "k_mean": 0.339844,
+   "k_max": 0.402137,
    "overage": {
-    "n_bars": 1551,
+    "n_bars": 1553,
     "n_over": 0,
     "max_overage": 0.0,
     "mean_overage": 0.0
    },
    "turnover": {
     "n_moves": 52,
-    "sum_abs_dk": 0.243411
+    "sum_abs_dk": 0.213902
    },
    "note": "the sheet's trim, re-applied at each decision"
   },
   "cap_every_bar": {
-   "cagr_pct": 6.78,
-   "sharpe": 1.289,
+   "cagr_pct": 6.54,
+   "sharpe": 1.297,
    "mdd_pct": -5.75,
-   "vol_pct": 5.4,
-   "k_last": 0.431646,
-   "k_mean": 0.349485,
-   "k_max": 0.431646,
+   "vol_pct": 5.18,
+   "k_last": 0.402137,
+   "k_mean": 0.339844,
+   "k_max": 0.402137,
    "overage": {
-    "n_bars": 1551,
+    "n_bars": 1553,
     "n_over": 0,
     "max_overage": 0.0,
     "mean_overage": 0.0
    },
    "turnover": {
     "n_moves": 52,
-    "sum_abs_dk": 0.243411
+    "sum_abs_dk": 0.213902
    },
    "note": "COUNTERFACTUAL: the floor applied on every bar"
   }
@@ -100,18 +100,18 @@
  },
  "obedience": {
   "cagr_pct": {
-   "ticket_k_no_cut": 7.09,
-   "cap_at_decisions": 6.78,
-   "cap_every_bar": 6.78
+   "ticket_k_no_cut": 7.1,
+   "cap_at_decisions": 6.54,
+   "cap_every_bar": 6.54
   },
-  "price_of_obedience_pp_per_yr": 0.31,
-  "turnover_delta_units": -0.098568,
-  "turnover_fee_proxy_pp_per_yr": -0.0013,
+  "price_of_obedience_pp_per_yr": 0.56,
+  "turnover_delta_units": -0.128077,
+  "turnover_fee_proxy_pp_per_yr": -0.0017,
   "uncut_overage": {
-   "n_bars": 1551,
-   "n_over": 511,
-   "max_overage": 0.047177,
-   "mean_overage": 0.010693
+   "n_bars": 1553,
+   "n_over": 513,
+   "max_overage": 0.076686,
+   "mean_overage": 0.020464
   }
  },
  "toll": {
@@ -123,5 +123,5 @@
  },
  "verdict": "CONTINUOUS_EQUALS_DECISIONS",
  "sentence": "clipping every bar and clipping at each decision produce the same path (max |dk| 0.0e+00) -- continuous enforcement adds no safety and costs nothing, so it is not a work item",
- "elapsed_sec": 44.9
+ "elapsed_sec": 37.34
 }

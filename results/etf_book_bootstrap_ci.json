@@ -1,8 +1,8 @@
 {
- "evidence_cutoff": "2026-12-03",
+ "evidence_cutoff": "2026-12-09",
  "script": "scripts/etf_book_bootstrap_ci.py",
  "arm": "nobond_vt08",
- "universe": 1542,
+ "universe": 1548,
  "flips_repaired": 169,
  "turnover": 1.07,
  "method": {
@@ -10,86 +10,86 @@
   "block_bars": 20,
   "n_boot": 2000,
   "seed": 20261130,
-  "n_bars": 1675,
-  "yrs_fixed": 6.9158,
+  "n_bars": 1679,
+  "yrs_fixed": 6.9322,
   "execution": "entry_lag=0 (decision bar's own open), as every printed nobond_vt08 number"
  },
  "point": {
-  "cagr": 0.1148,
+  "cagr": 0.1146,
   "vol": 0.1049,
-  "sharpe": 1.131,
+  "sharpe": 1.129,
   "maxdd": -0.1021,
-  "worst_year": 0.0114
+  "worst_year": 0.0121
  },
  "reference": {
   "source": "results/etf_nobond_vt.json",
-  "evidence_cutoff": "2026-12-02",
-  "cagr": 0.1148,
-  "sharpe": 1.131,
+  "evidence_cutoff": "2026-12-09",
+  "cagr": 0.1146,
+  "sharpe": 1.129,
   "maxdd": -0.1021
  },
  "reproduce": {
-  "same_cutoff": false,
+  "same_cutoff": true,
   "diffs": {
    "cagr": 0.0,
    "sharpe": 0.0,
    "maxdd": 0.0
   },
-  "verdict": "CUTOFF_ADVANCED"
+  "verdict": "REPRODUCED"
  },
  "distribution": {
   "cagr": {
-   "mean": 0.115,
-   "p5": 0.0489,
-   "p10": 0.0631,
-   "p25": 0.086,
-   "p50": 0.1142,
-   "p75": 0.1427,
-   "p90": 0.1703,
-   "p95": 0.1844
+   "mean": 0.1152,
+   "p5": 0.0497,
+   "p10": 0.0647,
+   "p25": 0.0865,
+   "p50": 0.1144,
+   "p75": 0.1418,
+   "p90": 0.1692,
+   "p95": 0.1849
   },
   "sharpe": {
-   "mean": 1.1292,
-   "p5": 0.5321,
-   "p10": 0.6494,
-   "p25": 0.8759,
-   "p50": 1.1266,
-   "p75": 1.3751,
-   "p90": 1.61,
-   "p95": 1.7404
+   "mean": 1.132,
+   "p5": 0.5403,
+   "p10": 0.6714,
+   "p25": 0.8843,
+   "p50": 1.1345,
+   "p75": 1.3723,
+   "p90": 1.6169,
+   "p95": 1.7313
   },
   "maxdd": {
-   "mean": -0.1338,
-   "p5": -0.2011,
-   "p10": -0.1803,
-   "p25": -0.1529,
-   "p50": -0.1277,
-   "p75": -0.1088,
-   "p90": -0.0947,
+   "mean": -0.1342,
+   "p5": -0.2022,
+   "p10": -0.1831,
+   "p25": -0.1535,
+   "p50": -0.128,
+   "p75": -0.108,
+   "p90": -0.0939,
    "p95": -0.0862
   }
  },
  "probabilities": {
-  "cagr_le_0": 0.0015,
-  "sharpe_lt_070": 0.1145,
-  "maxdd_lt_m15": 0.2725
+  "cagr_le_0": 0.002,
+  "sharpe_lt_070": 0.1125,
+  "maxdd_lt_m15": 0.2755
  },
  "concentration": {
   "drop_top_k": [
    {
     "k_best_bars_removed": 5,
-    "cagr": 0.0902,
-    "delta_pp_vs_point": -2.459
+    "cagr": 0.0901,
+    "delta_pp_vs_point": -2.4505
    },
    {
     "k_best_bars_removed": 10,
     "cagr": 0.0712,
-    "delta_pp_vs_point": -4.3578
+    "delta_pp_vs_point": -4.3446
    },
    {
     "k_best_bars_removed": 20,
     "cagr": 0.0422,
-    "delta_pp_vs_point": -7.2623
+    "delta_pp_vs_point": -7.2421
    }
   ]
  },

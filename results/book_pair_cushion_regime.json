@@ -1,7 +1,7 @@
 {
  "face": "results/book_pair_cushion_regime.json",
- "generated_at": "2026-12-07T22:41:58+08:00",
- "evidence_cutoff": "2026-12-07",
+ "generated_at": "2026-12-10T02:19:29+08:00",
+ "evidence_cutoff": "2026-12-09",
  "question": "Is the 30/70 cushion a permanent property of the sleeve, or only what a cheap convertible market pays?",
  "caliber": {
   "weight": "read from results/book_pair_blend.json best.w_cb",
@@ -13,7 +13,7 @@
  "window": {
   "first": "2020-02-29",
   "last": "2026-12-31",
-  "last_bar": "2026-12-07",
+  "last_bar": "2026-12-09",
   "final_month_is_month_to_date": true,
   "months": 83,
   "labelled_months": 82,
@@ -26,20 +26,20 @@
    "w_cb": 0.3,
    "stamp": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results/book_pair_blend.json",
-    "size": 13515,
-    "mtime": "2026-12-07T17:29:34"
+    "size": 13531,
+    "mtime": "2026-12-10T02:14:56"
    }
   },
   "cb": {
    "arm": "n_hold=20 rebal=20 cost=10bp phase=0",
-   "bars": 4717,
-   "cagr": 0.08447035733225028,
-   "sharpe": 0.8308876074237976,
-   "last": "2026-12-07",
+   "bars": 4719,
+   "cagr": 0.08444555040462043,
+   "sharpe": 0.8307110176802682,
+   "last": "2026-12-09",
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/cb_panel.csv.gz",
-    "size": 25278979,
-    "mtime": "2026-12-07T17:28:14"
+    "size": 25290507,
+    "mtime": "2026-12-10T02:13:05"
    }
   },
   "etf": {
@@ -48,12 +48,12 @@
    "execution": "decide at close t, own from the open of t+1",
    "panel": {
     "path": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\data/daily/510300.csv",
-    "size": 102865,
-    "mtime": "2026-12-07T16:23:42"
+    "size": 102985,
+    "mtime": "2026-12-09T18:19:37"
    },
    "universe": 1548
   },
-  "premium_days": 4717
+  "premium_days": 4719
  },
  "regimes": {
   "cheap": {
@@ -76,55 +76,55 @@
   },
   "rich": {
    "months": 47,
-   "mean_month_pct": 0.303,
-   "down_months": 23,
-   "cushion_pp": 0.245,
-   "down_improved": 11,
-   "up_months": 24,
-   "give_pp": -0.7
+   "mean_month_pct": 0.316,
+   "down_months": 22,
+   "cushion_pp": 0.25,
+   "down_improved": 10,
+   "up_months": 25,
+   "give_pp": -0.678
   }
  },
  "sides": {
-  "rich_down_months": 23,
+  "rich_down_months": 22,
   "rest_down_months": 9,
   "min_side_required": 8
  },
  "cushion_difference": {
-  "point_pp": -0.43,
-  "lo_pp": -1.314,
-  "hi_pp": 0.635,
-  "share_le_0": 0.7967,
-  "n": 32,
+  "point_pp": -0.425,
+  "lo_pp": -1.341,
+  "hi_pp": 0.653,
+  "share_le_0": 0.7984,
+  "n": 31,
   "block_len": 3,
-  "draws": 3960
+  "draws": 3963
  },
  "rule": {
   "rule": {
-   "cagr": 0.102069,
-   "sharpe": 1.444049,
+   "cagr": 0.103123,
+   "sharpe": 1.459636,
    "maxdd": -0.041006,
-   "vol": 0.069182,
+   "vol": 0.0691,
    "months": 82,
    "worst_month": -0.035048,
-   "pos_pct": 0.6098
+   "pos_pct": 0.622
   },
   "always_on": {
-   "cagr": 0.096434,
-   "sharpe": 1.294401,
+   "cagr": 0.097482,
+   "sharpe": 1.308527,
    "maxdd": -0.074049,
-   "vol": 0.073418,
+   "vol": 0.073358,
    "months": 82,
    "worst_month": -0.035745,
    "pos_pct": 0.6098
   },
   "matched_exposure": {
-   "cagr": 0.0843,
-   "sharpe": 1.344017,
+   "cagr": 0.085337,
+   "sharpe": 1.360931,
    "maxdd": -0.041649,
-   "vol": 0.061802,
+   "vol": 0.061738,
    "months": 82,
    "worst_month": -0.02882,
-   "pos_pct": 0.6341
+   "pos_pct": 0.6463
   },
   "avg_cb_exposure": 0.4268,
   "switches": 11,
@@ -213,7 +213,7 @@
    -0.00647617,
    -0.00668833,
    -0.01170674,
-   -0.00077521
+   0.00577233
   ],
   "matched_rets": [
    -0.00897319,
@@ -297,11 +297,11 @@
    -0.0098291,
    -0.01157681,
    -0.01588017,
-   -0.00039239
+   0.00615515
   ]
  },
  "rule_verdict": "THE_RULE_BEATS_ITS_OWN_EXPOSURE",
- "rule_verdict_edge": 0.1,
+ "rule_verdict_edge": 0.0987,
  "rule_edge_band": {
   "point_pp": 0.14,
   "lo_pp": 0.024,
@@ -319,9 +319,9 @@
   "months": 82
  },
  "current": {
-  "asof": "2026-12-07",
-  "median_conv_premium_pct": 70.147,
-  "percentile_in_own_history": 0.9818,
+  "asof": "2026-12-09",
+  "median_conv_premium_pct": 67.754,
+  "percentile_in_own_history": 0.9797,
   "last_label": 2,
   "last_label_name": "rich",
   "label_asof_month_end": "2026-12-31",
@@ -337,27 +337,27 @@
  },
  "reconciliation": {
   "ok": true,
-  "bars": 1677,
-  "bars_want": 1677,
-  "cagr": 0.0669787257,
-  "cagr_want": 0.0669787257,
-  "sharpe": 0.5713346357,
-  "sharpe_want": 0.5713346357,
+  "bars": 1680,
+  "bars_want": 1680,
+  "cagr": 0.0668421362,
+  "cagr_want": 0.0668421362,
+  "sharpe": 0.5708236052,
+  "sharpe_want": 0.5708236052,
   "window": [
    "2020-01-03",
-   "2026-12-04"
+   "2026-12-09"
   ]
  },
  "verdict": "CUSHION_DIFFERENCE_NOT_SEPARABLE",
  "verdict_band": {
-  "lo_pp": -1.314,
-  "hi_pp": 0.635
+  "lo_pp": -1.341,
+  "hi_pp": 0.653
  },
  "unverified": [
   "the premium regime is a market-wide median; the sleeve holds 20 bonds, so a market-rich month need not be a sleeve-rich month",
   "the rule is priced on monthly switches only; intra-month runs are not modelled",
   "the cb arm and the etf arm are the parents' published arms -- this face does not re-test them",
-  "there is one window: 2020-02-29..2026-12-07. The CB market was rich in 47 of 82 labelled months and in cash in 47 of them, so the rule reads mostly as 'be out of the sleeve when it is expensive' over a single premium cycle -- a repeated reading is what would make its 0.14 pp a month edge durable",
+  "there is one window: 2020-02-29..2026-12-09. The CB market was rich in 47 of 82 labelled months and in cash in 47 of them, so the rule reads mostly as 'be out of the sleeve when it is expensive' over a single premium cycle -- a repeated reading is what would make its 0.14 pp a month edge durable",
   "the cheap side holds only 3 falling months -- the cheap-vs-rich split is printed for the record and is not evidence of anything"
  ]
 }

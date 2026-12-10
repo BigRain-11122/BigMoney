@@ -1,20 +1,20 @@
 # Cited faces: what a clone can open, and what points nowhere
 
-generated 2026-12-08T09:45:04+08:00 | evidence_cutoff 2026-12-08 | machine bm-c
+generated 2026-12-10T04:32:12+08:00 | evidence_cutoff 2026-12-10 | machine bm-c
 
 **Verdict: `EVERY_CITED_FACE_IS_IN_GIT_OR_MACHINE_LOCAL_BY_DESIGN`**
 
-1817 face paths are literally named by a committed reader. 1606 are on disk and in git, 34 are machine-local by `.gitignore` policy, and **0 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
+1841 face paths are literally named by a committed reader. 1630 are on disk and in git, 34 are machine-local by `.gitignore` policy, and **0 are on disk but unreadable from a fresh clone** -- the r1783/r1987 defect.
 
-Citations live inside a `selftest` / `test_*` / `*_fixture` function are excluded (29 paths): those readers are exercising their own missing-input branch with a path that *must* not exist, and publishing it would be the wrong fix. Without that exclusion this census reported 167 "dead pointers", and the first draft counted `a.json` and `deadbeef.json` as evidence.
+Citations live inside a `selftest` / `test_*` / `*_fixture` function are excluded (30 paths): those readers are exercising their own missing-input branch with a path that *must* not exist, and publishing it would be the wrong fix. Without that exclusion this census reported 167 "dead pointers", and the first draft counted `a.json` and `deadbeef.json` as evidence.
 
 | state | count | reading |
 |---|---|---|
-| TRACKED | 1606 | clone opens it |
+| TRACKED | 1630 | clone opens it |
 | IGNORED | 34 | machine-local by policy, never published |
-| NEGATIVE_FIXTURE | 29 | named only by a test — must be missing |
+| NEGATIVE_FIXTURE | 30 | named only by a test — must be missing |
 | DOCUMENTED_EXAMPLE | 13 | named only inside a usage line / docstring |
-| FIXTURE_LITERAL | 117 | a string inside a data literal, never an `open()` argument |
+| FIXTURE_LITERAL | 116 | a string inside a data literal, never an `open()` argument |
 | TEMPLATE_PLACEHOLDER | 14 | the *shape* of a name (`REPORT-YYYYMMDD.md`) |
 | ROUND_ARTIFACT | 0 | `_r####bm?` round bookkeeping |
 | MACHINE_SCOPED | 0 | another machine's local state |

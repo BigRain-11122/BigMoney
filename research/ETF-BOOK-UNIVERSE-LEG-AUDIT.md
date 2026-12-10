@@ -1,10 +1,10 @@
 # ETF book — universe-leg audit (does each file join as the instrument it is?)
 
-Evidence tail: **2026-11-27** · files scanned: **1725** · live stems: **1724** · verdict: **FAKE_MEMBERS_RANKED**
+Evidence tail: **2026-12-09** · files scanned: **1725** · live stems: **1724** · verdict: **FAKE_MEMBERS_RANKED**
 
 ## Reading
 
-the loader's key rule leaves 1 non-live file(s) with their own key; the widest is 510880_t73, which cleared both gates on 2850 session(s) while printing bars -- each such session is a day the cross-section could rank that file a second time next to the live face it duplicates; 48 twin group(s) do collapse to one key, so _dedupe removes them (benign); 1 live code(s) sit behind the 2026-11-27 tail yet are still past both gates at their own last bar, so a decision made on them would be priced on a stale bar: sz159650.
+the loader's key rule leaves 1 non-live file(s) with their own key; the widest is 510880_t73, which cleared both gates on 2850 session(s) while printing bars -- each such session is a day the cross-section could rank that file a second time next to the live face it duplicates; 48 twin group(s) do collapse to one key, so _dedupe removes them (benign); 6 live code(s) lag the 2026-12-09 tail but none is still selectable.
 
 ## Fake members (own key, but not a live code)
 
@@ -69,9 +69,10 @@ the loader's key rule leaves 1 non-live file(s) with their own key; the widest i
 
 | stem | file | last | ref tail | bars | over gate at tail |
 |---|---|---|---|---:|---|
-| sh512390 | sh512390.csv | 2026-09-04 | 2026-11-27 | 1877 | no |
-| sh530080 | sh530080.csv | 2026-11-12 | 2026-11-27 | 435 | no |
-| sz159528 | sz159528.csv | 2026-11-18 | 2026-11-27 | 607 | no |
-| sh563280 | sh563280.csv | 2026-11-23 | 2026-11-27 | 631 | no |
-| sz159650 | sz159650.csv | 2026-11-25 | 2026-11-27 | 989 | yes |
+| sh512390 | sh512390.csv | 2026-09-04 | 2026-12-09 | 1877 | no |
+| sh530080 | sh530080.csv | 2026-11-12 | 2026-12-09 | 435 | no |
+| sz159528 | sz159528.csv | 2026-11-18 | 2026-12-09 | 607 | no |
+| sh563280 | sh563280.csv | 2026-11-23 | 2026-12-09 | 631 | no |
+| sh512970 | sh512970.csv | 2026-12-02 | 2026-12-09 | 1712 | no |
+| sz159336 | sz159336.csv | 2026-12-07 | 2026-12-09 | 444 | no |
 

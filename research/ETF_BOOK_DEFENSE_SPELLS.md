@@ -2,20 +2,20 @@
 
 **verdict** `DEFENCE_IS_A_SPELL_NOT_A_STATE` / `A_HALF_LIFE_YOU_CAN_BUDGET`
 
-cell N5_R20_10bp · evidence_cutoff 2026-12-07 · panel 1678 bars from 2005-02-23
+cell N5_R20_10bp · evidence_cutoff 2026-12-09 · panel 1680 bars from 2005-02-23
 
-The book is defensive (equity weight <= 0) on **918 of 1678 bars (54.7%)**, in **17 spells**;
-a spell lasts a median **20 bars** (p90 **108**, longest **198**).
+The book is defensive (equity weight <= 0) on **920 of 1680 bars (54.8%)**, in **17 spells**;
+a spell lasts a median **20 bars** (p90 **108**, longest **200**).
 
 While defensive the book earns **2.49%/yr**; while offensive **17.23%/yr**.
-Forced to hold the eligible equity sleeve over the same defensive bars instead, the rule is worth **-0.0811 log** in total (**-81127 CNY** on the 1000000 ticket), helping in **9 of 17 spells**;
+Forced to hold the eligible equity sleeve over the same defensive bars instead, the rule is worth **-0.0936 log** in total (**-93552 CNY** on the 1000000 ticket), helping in **9 of 17 spells**;
 its worst call was 2024-08-16 (80 bars, -0.2060 log vs equities)
 
-What the -81127 bought: inside the defensive bars the equity sleeve's worst peak-to-trough was **-31.4%** while the book's was **-5.8%**; over the whole sample the book's max drawdown is **-13.4%** against the sleeve's **-53.1%** -- the defence did not add return, it bought the journey.
+What the -93552 bought: inside the defensive bars the equity sleeve's worst peak-to-trough was **-31.4%** while the book's was **-5.8%**; over the whole sample the book's max drawdown is **-13.4%** against the sleeve's **-53.1%** -- the defence did not add return, it bought the journey.
 
 Re-entry sticks less often than it feels: **0 of 16** spell ends are back in defence inside 20 bars (0.0%).
 
-**Today (2026-12-07): the book is defensive, this spell is 198 bars old, and 0.0% of prior spells ran at least as long.**
+**Today (2026-12-09): the book is defensive, this spell is 200 bars old, and 0.0% of prior spells ran at least as long.**
 
 | start | end | bars | cal days | book log | equity log (same bars) | book - equity |
 |---|---|---:|---:|---:|---:|---:|
@@ -35,9 +35,9 @@ Re-entry sticks less often than it feels: **0 of 16** spell ends are back in def
 | 2024-08-16 | 2024-12-16 | 80 | 122 | +0.0054 | +0.2114 | -0.2060 |
 | 2025-01-15 | 2025-02-19 | 20 | 35 | +0.0313 | +0.0779 | -0.0466 |
 | 2025-12-12 | 2026-01-12 | 20 | 31 | -0.0023 | +0.0847 | -0.0870 |
-| 2026-02-10 | 2026-12-07 | 198 | 300 | +0.0016 | -0.2032 | +0.2048 |
+| 2026-02-10 | 2026-12-09 | 200 | 302 | +0.0018 | -0.1906 | +0.1924 |
 
-tags: `n_spells=17` / `defensive_pct=54.7` / `bars_median=20` / `bars_p90=108` / `defense_added_log=-0.0811` / `false_start_pct=0.0`
+tags: `n_spells=17` / `defensive_pct=54.8` / `bars_median=20` / `bars_p90=108` / `defense_added_log=-0.0936` / `false_start_pct=0.0`
 
 ## caveats
 

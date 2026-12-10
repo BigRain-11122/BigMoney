@@ -1,0 +1,286 @@
+{
+ "benchmark": {
+  "n": 3866,
+  "ret_pct": -1.7582,
+  "what": "equal weight of every symbol with a bar on both entry_bar and cutoff"
+ },
+ "best": {
+  "code": "600861",
+  "ret_pct": 7.5337
+ },
+ "caliber": {
+  "cost": "charged on the sleeve only (the two rulers stay gross, so the net excess is the conservative reading); per-side rates from knowledge.cost_spec routed per symbol -- see the `cost` block",
+  "entry": "first bar strictly after list_as_of (no same-bar entry)",
+  "etf_pair": "the only ruler the reader can actually buy: 512890+510880 equal weight, the pair frozen by DIV_LOWVOL_P1. Its price face carries no distributions, so its return is a lower bound and the excess over it is an upper bound -- discount it accordingly",
+  "exit": "last bar at or before cutoff, per name",
+  "panel": "data/astock_daily/per (sina qfq -- dividends embedded in the return)",
+  "unbuyable": "no bar inside the fill window -> carried as cash 0%, counted"
+ },
+ "cost": {
+  "basis": "sleeve only -- the two rulers are left gross and the page says so, so the net excess is the conservative reading",
+  "bought_weight": 0.3,
+  "drag_bp": 9.3846,
+  "drag_pct": 0.093846,
+  "fresh_entry_bp": 13.141,
+  "n_bought": 6,
+  "n_held": 20,
+  "n_holdings": 20,
+  "n_sold": 6,
+  "per_side_buy_bp": 13.141,
+  "per_side_sell_bp": 18.141,
+  "scenario": "ROTATION",
+  "sold_weight": 0.3,
+  "source": "knowledge.cost_spec.x1_side_rate / x1_sell_side_rate, fee schedule routed per symbol by knowledge.rules.fee_schedule_for(code) (stock: +0.1bp transfer both sides, +5bp stamp tax sell-side only)"
+ },
+ "cutoff": "2026-12-08",
+ "degenerate_interval": false,
+ "entry_bar": "2026-12-03",
+ "etf_pair_benchmark": {
+  "legs": [
+   {
+    "entry": "2026-12-03",
+    "exit": "2026-12-08",
+    "leg": "sh512890",
+    "ret_pct": 0.8078,
+    "split_adjusted": true
+   },
+   {
+    "entry": "2026-12-03",
+    "exit": "2026-12-08",
+    "leg": "sh510880",
+    "ret_pct": 1.5093,
+    "split_adjusted": false
+   }
+  ],
+  "n_legs": 2,
+  "ret_pct": 1.1585,
+  "sessions": 4,
+  "what": "dividend pair 50/50 equal weight (512890+510880, the instrument pair frozen by DIV_LOWVOL_P1), same entry/mark window",
+  "why": null
+ },
+ "etf_pair_excess_net_pp": -0.223,
+ "etf_pair_excess_pp": -0.1292,
+ "excess_net_pp": 2.6937,
+ "excess_pp": 2.7876,
+ "face": "DIVLOWVOL-LIVE-TRACK",
+ "list_age": {
+  "next_rule_entry": null,
+  "panel_last_bar": "2026-12-08",
+  "rebalance_due": false,
+  "why_no_new_list": "还没有到下一个换仓日（本页截止 2026-12-08）",
+  "why_no_new_list_id": "no month-start has passed since publication (cutoff 2026-12-08)"
+ },
+ "list_as_of": "2026-12-02",
+ "measured_to_earlier_bar": [
+  {
+   "code": "603551",
+   "last_bar": "2026-12-04"
+  },
+  {
+   "code": "603801",
+   "last_bar": "2026-12-04"
+  },
+  {
+   "code": "603833",
+   "last_bar": "2026-12-04"
+  },
+  {
+   "code": "605266",
+   "last_bar": "2026-12-04"
+  }
+ ],
+ "n_measured": 20,
+ "n_measured_to_earlier_bar": 4,
+ "n_picks": 20,
+ "n_unbuyable": 0,
+ "panel_bar_coverage": {
+  "bar": "2026-12-08",
+  "n_symbols": 3869,
+  "n_symbols_prev": 4001,
+  "prev_bar": "2026-12-07"
+ },
+ "portfolio_ret_net_pct": 0.9355,
+ "portfolio_ret_pct": 1.0293,
+ "provisional_window": false,
+ "rows": [
+  {
+   "code": "000513",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 2.137,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "000915",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 1.414,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "002004",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 0.9804,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "002170",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 0.0,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "002441",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": -0.4884,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "002572",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 3.8123,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "002763",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 2.0438,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "301283",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": -4.5188,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "600153",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 3.3376,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "600329",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 2.7604,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "600351",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 2.2838,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "600861",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 7.5337,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "600866",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 5.1643,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "601216",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 2.2917,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "603111",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": -0.8881,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "603165",
+   "entry": "2026-12-03",
+   "exit": "2026-12-08",
+   "ret_pct": 1.6544,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "603551",
+   "entry": "2026-12-03",
+   "exit": "2026-12-04",
+   "ret_pct": -2.5704,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "603801",
+   "entry": "2026-12-03",
+   "exit": "2026-12-04",
+   "ret_pct": -3.0303,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "603833",
+   "entry": "2026-12-03",
+   "exit": "2026-12-04",
+   "ret_pct": -0.6104,
+   "unbuyable": false,
+   "weight": 0.05
+  },
+  {
+   "code": "605266",
+   "entry": "2026-12-03",
+   "exit": "2026-12-04",
+   "ret_pct": -2.7205,
+   "unbuyable": false,
+   "weight": 0.05
+  }
+ ],
+ "sleeve": "Top-20 by yield_ttm desc within low-vol half, EW, monthly",
+ "status": "RESEARCH_READOUT_ZERO_JUDGED_CLAIMS",
+ "style_benchmark": {
+  "n": 2093,
+  "n_screened": 5220,
+  "ret_pct": -0.4917,
+  "vol_lookback": 60,
+  "vol_median": 0.03072,
+  "why": null
+ },
+ "style_excess_net_pp": 1.4272,
+ "style_excess_pp": 1.521,
+ "unbuyable": [],
+ "weights_sum": 1.0,
+ "window_sessions": 4,
+ "worst": {
+  "code": "301283",
+  "ret_pct": -4.5188
+ }
+}

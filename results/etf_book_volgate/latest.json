@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-08T10:22:11+0800",
+ "generated": "2026-12-10T06:56:23+0800",
  "script": "scripts/etf_book_volgate.py",
  "question": "does zoo #96's volume state machine improve the production book?",
- "evidence_cutoff": "2026-12-07",
+ "evidence_cutoff": "2026-12-09",
  "criteria": {
   "call": "does the volume state machine improve the production book it is gated on?",
   "passes": {
@@ -34,14 +34,14 @@
  },
  "book": {
   "cell": "n5_rebal20_vt0.08",
-  "panel_digest": "d271aab67d1e8200",
+  "panel_digest": "5faf51a35964bfd8",
   "flips_repaired": 169,
   "series_first": "2020-01-03",
-  "series_last": "2026-12-07",
+  "series_last": "2026-12-09",
   "published_cell": {
    "full": {
-    "cagr": 0.1132,
-    "sharpe": 1.117,
+    "cagr": 0.1146,
+    "sharpe": 1.129,
     "maxdd": -0.1021,
     "vol": 0.1049,
     "years": 6.93
@@ -54,20 +54,20 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.188,
-    "sharpe": 1.719,
+    "cagr": 0.1914,
+    "sharpe": 1.747,
     "maxdd": -0.1021,
-    "vol": 0.1079,
+    "vol": 0.1078,
     "years": 2.93
    },
    "turnover_per_decision": 1.069
   },
   "base_cell": {
    "full": {
-    "cagr": 0.1563,
-    "sharpe": 1.007,
+    "cagr": 0.158,
+    "sharpe": 1.016,
     "maxdd": -0.1577,
-    "vol": 0.1636,
+    "vol": 0.1635,
     "years": 6.93
    },
    "is": {
@@ -78,10 +78,10 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.2212,
-    "sharpe": 1.406,
+    "cagr": 0.2253,
+    "sharpe": 1.428,
     "maxdd": -0.1577,
-    "vol": 0.157,
+    "vol": 0.1569,
     "years": 2.93
    },
    "turnover_per_decision": 1.512
@@ -89,21 +89,21 @@
  },
  "state": {
   "rule": "HMA(amount_sum,5)/HMA(amount_sum,100) vs 1.150 / 0.810874",
-  "bars": 1679,
+  "bars": 1681,
   "coverage": {
-   "min": 1285,
-   "median": 4859
+   "min": 1506,
+   "median": 4860
   },
-  "risk_on_share": 0.3851,
-  "last_bar": "2026-12-07",
+  "risk_on_share": 0.3846,
+  "last_bar": "2026-12-09",
   "last_state": 1,
-  "last_volume_index": 0.6533
+  "last_volume_index": 0.447
  },
  "arms": {
   "control": {
    "full": {
-    "cagr": 0.1132,
-    "sharpe": 1.117,
+    "cagr": 0.1146,
+    "sharpe": 1.129,
     "maxdd": -0.1021,
     "vol": 0.1049,
     "years": 6.93
@@ -116,21 +116,21 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.188,
-    "sharpe": 1.719,
+    "cagr": 0.1914,
+    "sharpe": 1.747,
     "maxdd": -0.1021,
-    "vol": 0.1079,
+    "vol": 0.1078,
     "years": 2.93
    },
    "exposure_share": 1.0,
    "switches": 0,
    "switches_per_year": 0.0,
-   "identity_max_abs_diff": 4.884981308350689e-15
+   "identity_max_abs_diff": 6.661338147750939e-16
   },
   "gate_long": {
    "full": {
-    "cagr": 0.0143,
-    "sharpe": 0.251,
+    "cagr": 0.0142,
+    "sharpe": 0.249,
     "maxdd": -0.1856,
     "vol": 0.0682,
     "years": 6.93
@@ -143,20 +143,20 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0472,
-    "sharpe": 0.651,
+    "cagr": 0.0468,
+    "sharpe": 0.645,
     "maxdd": -0.1014,
-    "vol": 0.0787,
+    "vol": 0.0786,
     "years": 2.93
    },
-   "exposure_share": 0.3851,
-   "switches": 296,
-   "switches_per_year": 42.71
+   "exposure_share": 0.3846,
+   "switches": 298,
+   "switches_per_year": 43.0
   },
   "gate_mid": {
    "full": {
-    "cagr": 0.0084,
-    "sharpe": 0.16,
+    "cagr": 0.0096,
+    "sharpe": 0.177,
     "maxdd": -0.1465,
     "vol": 0.0702,
     "years": 6.93
@@ -169,20 +169,20 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0359,
-    "sharpe": 0.53,
+    "cagr": 0.0388,
+    "sharpe": 0.568,
     "maxdd": -0.1194,
     "vol": 0.0748,
     "years": 2.93
    },
-   "exposure_share": 0.3851,
-   "switches": 296,
-   "switches_per_year": 42.71
+   "exposure_share": 0.3846,
+   "switches": 298,
+   "switches_per_year": 43.0
   },
   "gate_half": {
    "full": {
-    "cagr": 0.0637,
-    "sharpe": 0.88,
+    "cagr": 0.0643,
+    "sharpe": 0.888,
     "maxdd": -0.0756,
     "vol": 0.0764,
     "years": 6.93
@@ -195,20 +195,20 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.1162,
-    "sharpe": 1.365,
+    "cagr": 0.1175,
+    "sharpe": 1.38,
     "maxdd": -0.0756,
-    "vol": 0.0867,
+    "vol": 0.0866,
     "years": 2.93
    },
-   "exposure_share": 0.3851,
-   "switches": 296,
-   "switches_per_year": 42.71
+   "exposure_share": 0.3846,
+   "switches": 298,
+   "switches_per_year": 43.0
   },
   "gate_long_x": {
    "full": {
-    "cagr": 0.0012,
-    "sharpe": 0.052,
+    "cagr": 0.001,
+    "sharpe": 0.049,
     "maxdd": -0.2322,
     "vol": 0.0684,
     "years": 6.93
@@ -221,22 +221,22 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0328,
-    "sharpe": 0.467,
+    "cagr": 0.0323,
+    "sharpe": 0.46,
     "maxdd": -0.11,
-    "vol": 0.0789,
+    "vol": 0.0788,
     "years": 2.93
    },
-   "exposure_share": 0.3851,
-   "switches": 296,
-   "switches_per_year": 42.71
+   "exposure_share": 0.3846,
+   "switches": 298,
+   "switches_per_year": 43.0
   },
   "gate_long_base": {
    "full": {
-    "cagr": 0.047,
-    "sharpe": 0.492,
+    "cagr": 0.0468,
+    "sharpe": 0.491,
     "maxdd": -0.2304,
-    "vol": 0.1093,
+    "vol": 0.1092,
     "years": 6.93
    },
    "is": {
@@ -247,35 +247,35 @@
     "years": 3.99
    },
    "oos": {
-    "cagr": 0.0669,
-    "sharpe": 0.642,
+    "cagr": 0.0664,
+    "sharpe": 0.638,
     "maxdd": -0.1435,
-    "vol": 0.1156,
+    "vol": 0.1155,
     "years": 2.93
    },
-   "exposure_share": 0.3851,
-   "switches": 296,
-   "switches_per_year": 42.71
+   "exposure_share": 0.3846,
+   "switches": 298,
+   "switches_per_year": 43.0
   }
  },
  "excess_pp": {
-  "gate_long": -9.89,
-  "gate_mid": -10.48,
-  "gate_half": -4.95,
-  "gate_long_x": -11.2,
-  "gate_long_base": -6.62
+  "gate_long": -10.04,
+  "gate_mid": -10.5,
+  "gate_half": -5.03,
+  "gate_long_x": -11.36,
+  "gate_long_base": -6.78
  },
  "null": {
   "draws": 200,
-  "mean_pp": -11.455,
-  "p95_pp": -8.775,
-  "p_value": 0.165
+  "mean_pp": -11.68,
+  "p95_pp": -8.6,
+  "p_value": 0.195
  },
  "null_mirror": {
   "draws": 200,
-  "mean_pp": -8.852,
-  "p95_pp": -5.781,
-  "p_value": 0.84
+  "mean_pp": -8.822,
+  "p95_pp": -5.248,
+  "p_value": 0.805
  },
  "deviations": [
   "the gated arm keeps paying the book's internal turnover while flat (the engine's curve already carries it), so every gated reading here is a floor",
@@ -284,10 +284,10 @@
  ],
  "verdict": "REFUSE_AS_OVERLAY",
  "verdict_reasons": [
-  "gated CAGR -9.89pp/yr is not above the book",
-  "phase null p=0.165 does not beat 5%",
+  "gated CAGR -10.04pp/yr is not above the book",
+  "phase null p=0.195 does not beat 5%",
   "gated max drawdown -18.56% is worse than the book's -10.21%",
-  "at 13.041bp per side the gate gives the excess back (-11.20pp/yr)"
+  "at 13.041bp per side the gate gives the excess back (-11.36pp/yr)"
  ],
- "elapsed_sec": 130.3
+ "elapsed_sec": 76.8
 }

@@ -1,6 +1,6 @@
 {
- "evidence_cutoff": "2026-11-27",
- "generated": "2026-11-30T17:27:03",
+ "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-10T03:52:56",
  "script": "scripts/etf_book_universe_leg_impact.py",
  "cell": {
   "rebal": 20,
@@ -11,27 +11,14 @@
   "material_pp": 0.002
  },
  "universe": {
-  "n_files_loaded": 1696,
-  "n_keys_as_shipped": 1648,
-  "n_keys_live_only": 1647,
-  "dropped": [
-   "510880_t73"
-  ],
-  "live_of": {
-   "510880_t73": "510880"
-  },
-  "dropped_bars": {
-   "510880_t73": 4784
-  },
-  "dropped_eligible_bars": {
-   "510880_t73": 2860
-  },
-  "dropped_first_last": {
-   "510880_t73": [
-    "2007-01-18",
-    "2026-09-22"
-   ]
-  }
+  "n_files_loaded": 1706,
+  "n_keys_as_shipped": 1657,
+  "n_keys_live_only": 1657,
+  "dropped": [],
+  "live_of": {},
+  "dropped_bars": {},
+  "dropped_eligible_bars": {},
+  "dropped_first_last": {}
  },
  "column_independence": {
   "factors_checked": 6,
@@ -39,56 +26,49 @@
   "max_abs_diff": 0.0,
   "identical": true
  },
- "twin_price_check": {
-  "n_common": 4784,
-  "max_abs_rel_diff": 0.0,
-  "median_abs_rel_diff": 0.0,
-  "first_common": "2007-01-18",
-  "last_common": "2026-09-22",
-  "identical": true
- },
+ "twin_price_check": null,
  "arms": {
   "A_as_shipped": {
-   "cagr": 0.092798,
-   "vol": 0.103707,
-   "sharpe": 0.9427,
+   "cagr": 0.088816,
+   "vol": 0.102496,
+   "sharpe": 0.9155,
    "maxdd": -0.125438,
    "worst_year": -0.009392,
-   "years": 6.8994,
-   "bars": 1672,
+   "years": 6.9322,
+   "bars": 1680,
    "rule": "panel as build_panel() builds it (non-live stems keep their own key)",
-   "turnover": 1.2595,
+   "turnover": 1.2548,
    "equity_first": 1.01075231,
-   "equity_last": 1.86443058,
+   "equity_last": 1.82314668,
    "first_bar": "2020-01-03",
-   "last_bar": "2026-11-27",
-   "keys": 1648
+   "last_bar": "2026-12-09",
+   "keys": 1657
   },
   "B_live_only": {
-   "cagr": 0.089272,
-   "vol": 0.102739,
-   "sharpe": 0.9178,
+   "cagr": 0.088816,
+   "vol": 0.102496,
+   "sharpe": 0.9155,
    "maxdd": -0.125438,
    "worst_year": -0.009392,
-   "years": 6.8994,
-   "bars": 1672,
+   "years": 6.9322,
+   "bars": 1680,
    "rule": "same prices, every key that is not a live six-digit code dropped",
    "turnover": 1.2548,
    "equity_first": 1.01075231,
-   "equity_last": 1.82332309,
+   "equity_last": 1.82314668,
    "first_bar": "2020-01-03",
-   "last_bar": "2026-11-27",
-   "keys": 1647
+   "last_bar": "2026-12-09",
+   "keys": 1657
   }
  },
  "census_as_shipped": {
   "n_decisions": 84,
-  "n_with_fake": 1,
-  "n_double_seat": 1,
+  "n_with_fake": 0,
+  "n_double_seat": 0,
   "n_fake_without_twin": 0,
-  "first_double": "2021-08-25",
-  "last_double": "2021-08-25",
-  "double_weight_share": 0.4
+  "first_double": null,
+  "last_double": null,
+  "double_weight_share": 0.0
  },
  "census_live_only": {
   "n_decisions": 84,
@@ -100,41 +80,17 @@
   "double_weight_share": 0.0
  },
  "list_diff": {
-  "n_dates_differ": 1,
-  "n_names_differ_total": 2,
-  "n_dates_order_only": 3,
-  "dates": [
-   {
-    "date": "2021-08-25",
-    "as_shipped": [
-     "511880",
-     "515450",
-     "513500",
-     "510880_t73",
-     "510880"
-    ],
-    "live_only": [
-     "511880",
-     "515450",
-     "513500",
-     "510880",
-     "511010"
-    ],
-    "only_as_shipped": [
-     "510880_t73"
-    ],
-    "only_live_only": [
-     "511010"
-    ]
-   }
-  ]
+  "n_dates_differ": 0,
+  "n_names_differ_total": 0,
+  "n_dates_order_only": 0,
+  "dates": []
  },
  "halves": {
   "is": {
    "A_as_shipped": {
-    "cagr": 0.05373,
-    "vol": 0.107266,
-    "sharpe": 0.5605,
+    "cagr": 0.047853,
+    "vol": 0.105637,
+    "sharpe": 0.5126,
     "maxdd": -0.125438,
     "worst_year": -0.009392,
     "years": 3.9863,
@@ -152,35 +108,35 @@
   },
   "oos": {
    "A_as_shipped": {
-    "cagr": 0.149466,
-    "vol": 0.098647,
-    "sharpe": 1.5208,
+    "cagr": 0.147637,
+    "vol": 0.098096,
+    "sharpe": 1.5117,
     "maxdd": -0.091339,
-    "worst_year": 0.010681,
-    "years": 2.9021,
-    "bars": 703
+    "worst_year": 0.010583,
+    "years": 2.935,
+    "bars": 711
    },
    "B_live_only": {
-    "cagr": 0.149466,
-    "vol": 0.098647,
-    "sharpe": 1.5208,
+    "cagr": 0.147637,
+    "vol": 0.098096,
+    "sharpe": 1.5117,
     "maxdd": -0.091339,
-    "worst_year": 0.010681,
-    "years": 2.9021,
-    "bars": 703
+    "worst_year": 0.010583,
+    "years": 2.935,
+    "bars": 711
    }
   }
  },
  "cagr_gap_pp": {
-  "is": 0.5877,
+  "is": 0.0,
   "oos": 0.0
  },
- "gap_pp": 0.3526,
+ "gap_pp": 0.0,
  "dd_gap_pp": 0.0,
- "turnover_gap": 0.0048,
+ "turnover_gap": 0.0,
  "latest": {
   "A_as_shipped": {
-   "panel_tail": "2026-11-27",
+   "panel_tail": "2026-12-09",
    "last_rebalance_date": "2026-11-11",
    "picks": [
     "511160",
@@ -190,23 +146,16 @@
     "511360"
    ],
    "own_last_bar": {
-    "511160": "2026-11-27",
-    "511580": "2026-11-27",
-    "159650": "2026-11-25",
-    "159651": "2026-11-27",
-    "511360": "2026-11-27"
+    "511160": "2026-12-09",
+    "511580": "2026-12-09",
+    "159650": "2026-12-09",
+    "159651": "2026-12-09",
+    "511360": "2026-12-09"
    },
-   "stale_in_book": [
-    {
-     "name": "159650",
-     "last_bar": "2026-11-25",
-     "sessions_behind": 2,
-     "panel_tail": "2026-11-27"
-    }
-   ]
+   "stale_in_book": []
   },
   "B_live_only": {
-   "panel_tail": "2026-11-27",
+   "panel_tail": "2026-12-09",
    "last_rebalance_date": "2026-11-11",
    "picks": [
     "511160",
@@ -216,24 +165,17 @@
     "511360"
    ],
    "own_last_bar": {
-    "511160": "2026-11-27",
-    "511580": "2026-11-27",
-    "159650": "2026-11-25",
-    "159651": "2026-11-27",
-    "511360": "2026-11-27"
+    "511160": "2026-12-09",
+    "511580": "2026-12-09",
+    "159650": "2026-12-09",
+    "159651": "2026-12-09",
+    "511360": "2026-12-09"
    },
-   "stale_in_book": [
-    {
-     "name": "159650",
-     "last_bar": "2026-11-25",
-     "sessions_behind": 2,
-     "panel_tail": "2026-11-27"
-    }
-   ]
+   "stale_in_book": []
   }
  },
  "flips_repaired": 169,
- "verdict": "DOUBLE_SEAT_MOVED_MONEY",
- "verdict_reason": "the book held the fake seat next to its live twin on 1 rebalance(s) (2021-08-25..2021-08-25, 2 of 5 slots on one ETF) and the CAGR gap vs the live-only panel is +0.35 pp with a +0.00 pp drawdown difference",
- "anchor_tail_bar": "2026-11-27"
+ "verdict": "FAKE_NEVER_SEATED",
+ "verdict_reason": "no rebalance in this arm's window ever picked a non-live key; the defect is structural (it can be ranked) rather than realised",
+ "anchor_tail_bar": "2026-12-09"
 }

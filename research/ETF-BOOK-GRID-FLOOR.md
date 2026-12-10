@@ -9,28 +9,28 @@
 一格宽度只用决策日**之前**的 250 根收盘（严格因果）；读不出一格的名字按常数记账并计数，不剔除。
 
 <!-- GRID-FLOOR:begin -->
-**判词 `ASSUMED_SIDE_COST_COVERS_GRID`** ｜ cutoff 2026-12-08 ｜ 重平 84 次 ｜ 已定价名字 121 ｜ 成交名义可定价 100.0% ｜ 读不出一格 0 笔
+**判词 `ASSUMED_SIDE_COST_COVERS_GRID`** ｜ cutoff 2026-12-10 ｜ 重平 85 次 ｜ 已定价名字 124 ｜ 成交名义可定价 100.0% ｜ 读不出一格 0 笔
 
-traded notional costs 10.00 bp/side at the constant (the production assumption) and 3.53 bp/side at the measured grid -> 1.30 vs 0.46 pp/yr of cost, a +0.84 pp/yr gap; the measured floor sits AT OR BELOW the constant, so the published net edge is not overstated by the spread assumption (the constant is conservative)
+traded notional costs 10.00 bp/side at the constant (the production assumption) and 3.55 bp/side at the measured grid -> 1.31 vs 0.47 pp/yr of cost, a +0.85 pp/yr gap; the measured floor sits AT OR BELOW the constant, so the published net edge is not overstated by the spread assumption (the constant is conservative)
 
 | 口径 | 每边 bp | 年成本 pp | CAGR % |
 |---|---|---|---|
-| 零成本（上界） | 0.00 | 0.00 | +12.81 |
-| 常数假设（生产口径 10 bp） | 10.00 | 1.30 | +11.37 |
-| 实测栅格地板（半格 + 1 bp） | 3.53 | 0.46 | +12.30 |
+| 零成本（上界） | 0.00 | 0.00 | +12.89 |
+| 常数假设（生产口径 10 bp） | 10.00 | 1.31 | +11.43 |
+| 实测栅格地板（半格 + 1 bp） | 3.55 | 0.47 | +12.37 |
 
 | 名字 | 成交名义占比 | 单边地板 bp | 一格 bp | 价格 |
 |---|---|---|---|---|
-| 518880 | 6.6% | 2.15 | 2.29 | 9.244 |
-| 518800 | 5.2% | 2.13 | 2.25 | 9.132 |
-| 159937 | 4.5% | 2.14 | 2.28 | 6.787 |
-| 159934 | 4.5% | 2.15 | 2.28 | 6.730 |
-| 513500 | 4.2% | 3.29 | 4.60 | 2.716 |
+| 518880 | 6.5% | 2.15 | 2.29 | 9.244 |
+| 518800 | 5.1% | 2.13 | 2.25 | 9.132 |
+| 159937 | 4.4% | 2.14 | 2.28 | 6.787 |
+| 159934 | 4.4% | 2.15 | 2.28 | 6.730 |
+| 513500 | 4.1% | 3.29 | 4.60 | 2.716 |
 | 511380 | 4.0% | 1.43 | 0.85 | 13.845 |
-| 511180 | 3.8% | 1.45 | 0.90 | 12.680 |
-| 510760 | 3.2% | 5.49 | 8.96 | 1.283 |
+| 511180 | 3.7% | 1.45 | 0.90 | 12.680 |
+| 510760 | 3.4% | 5.46 | 8.92 | 1.265 |
 | 159980 | 3.1% | 4.13 | 6.39 | 2.195 |
-| 513100 | 2.8% | 3.19 | 4.14 | 2.233 |
+| 513100 | 2.7% | 3.19 | 4.14 | 2.233 |
 
 <!-- GRID-FLOOR:end -->
 

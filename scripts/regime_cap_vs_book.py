@@ -175,7 +175,45 @@ def judge(rows, cap, tol=CAP_TOL):
             "n_excess_measured": len(measured)}
 
 
-def sentence(state, cap, judged, capcheck, under_engine=None, moves=None):
+def clock_axis(clock_payload, ladder_cap):
+    """Which day the cap this face prints was minted on (r2664, r2663 follow-through).
+
+    The cap is the ladder rung of a clock cell, and the cell is read off three axes.
+    One of them (LHB heat) can sit a session behind the bar the clock is pinned to, so
+    the cap is a reading minted on a mixed basis. r2663 said so on the timeline face
+    that *reads* this one; this face -- the one that owns the number -- was still
+    silent, so anyone opening results/regime_cap_vs_book.json saw a value that looked
+    like one day's reading and was half yesterday's (r1850 family: a leg that falls
+    back silently can never be healed). A missing clock face is disclosed here, never
+    read as "axes agree".
+    """
+    called = clock_payload or {}
+    bar = called.get("asof")
+    heat_asof = called.get("heat_asof")
+    heat_stale = called.get("heat_stale")
+    declared = called.get("position_cap_ladder")
+    declared = float(declared) if isinstance(declared, (int, float)) else None
+    stale_axes = ["heat@%s" % (heat_asof or "unknown")] if heat_stale else []
+    problem = None
+    if not bar or not called.get("regime_v3"):
+        problem = "clock face unreadable (no bar or no regime block)"
+    cap_matches = (None if (declared is None or ladder_cap is None)
+                   else abs(declared - float(ladder_cap)) <= 1e-9)
+    if problem:
+        verdict = "CLOCK_FACE_UNREADABLE"
+    elif cap_matches is False:
+        verdict = "CAP_FROM_A_DIFFERENT_LADDER"
+    elif stale_axes:
+        verdict = "CAP_MINTED_ON_STALE_AXIS"
+    else:
+        verdict = "AXES_ON_ONE_DAY"
+    return {"verdict": verdict, "bar": bar, "heat_asof": heat_asof,
+            "heat_stale": heat_stale, "declared_cap": declared,
+            "cap_matches_ladder": cap_matches, "stale_axes": stale_axes,
+            "problem": problem}
+
+
+def sentence(state, cap, judged, capcheck, under_engine=None, moves=None, axes=None):
     """One plain-language line: what the cap is, who is over it, and by how much.
 
     r1582: this sentence is printed inside two Chinese pages (CEO 一页纸 §② and
@@ -189,6 +227,12 @@ def sentence(state, cap, judged, capcheck, under_engine=None, moves=None):
         return ("市场状态为 %s，阶梯没有给出对应的帽子——这里没有任何读数可以当作超帽。"
                 % (state or "未知"))
     head = "市场状态 %s 把新增风险的股票敞口压在上限 %.0f%%。" % (state or "未知", cap * 100)
+    # r2664: a cap minted on a mixed axis says so where the cap is printed -- the bar
+    # and the lagging axis by date, never "今天" for a number that is half yesterday's.
+    if axes and axes.get("stale_axes"):
+        head += ("（这顶帽子按 %s 的时钟铸出，但 %s 落后一天——帽值混着两个日子的读数，"
+                 "不能当作同一天的帽子读。）" % (axes.get("bar") or "未知",
+                                                "、".join(axes["stale_axes"])))
     if capcheck.get("verdict") == "CAP_SOURCES_DISAGREE":
         bad = [r["source"] for r in capcheck["rows"] if r["status"] == "disagrees"]
         head += "（帽子来源互相矛盾：%s——这处差额按未解决读。）" % "、".join(bad)
@@ -395,11 +439,13 @@ def collect():
                         "deployed_weight": worst_engine["deployed_weight"],
                         "gap_pp": worst_engine["gap_pp"],
                         "excess_cny": worst_engine.get("excess_cny")})}
+    axis = clock_axis(clock, ladder_cap)
     return {
         "evidence_cutoff": clock.get("asof") or export.get("export_date"),
         "clock": {"cell": clock.get("clock_cell"), "asof": clock_asof,
                   "regime_state": state, "regime_asof": engine_asof,
                   "days_in_state": (clock.get("regime_v3") or {}).get("days_in_state")},
+        "clock_axis": axis,
         "ladder_cap": ladder_cap,
         "ladder_rule": LADDER_RULE,
         "engine": engine_detail,
@@ -408,10 +454,17 @@ def collect():
         "under_engine": dict(under_engine, rule=ENGINE_RULE,
                              verdict=judged_engine.get("verdict")),
         "last_day_moves": moves,
+        # r2664: the sum of the breach priced at THIS face's ladder rung, published so a
+        # consumer (regime_cap_compliance_cost) can compare like with like instead of
+        # summing this face's rows and then comparing against the other rung's total
+        # (r2465: two readings must sit in the same arithmetic before they may disagree).
+        "excess_at_ladder_cap": {"cap": ladder_cap,
+                                 "total_excess_cny": judged["total_excess_cny"],
+                                 "n_excess_measured": judged["n_excess_measured"]},
         "verdict": {"cap": capcheck["verdict"], "book": judged["verdict"],
                     "n_compared": judged["n_compared"], "n_above": judged["n_above"]},
         "sentence": sentence(state, ladder_cap, judged, capcheck,
-                             under_engine=under_engine, moves=moves),
+                             under_engine=under_engine, moves=moves, axes=axis),
         "engine_caps_seen": engine_caps,
     }
 
@@ -550,6 +603,10 @@ def read_published(path=None, trim_toll_path=None):
             "multiple_of_cap": widest.get("multiple_of_cap")}),
         "state": clock.get("regime_state"),
         "priced_on": clock.get("regime_asof"),
+        # r2664: the axes the cap was minted on travel with the verdict, so a page that
+        # prints the cap can also print which day each of its axes sat on (a reader that
+        # quotes the sentence needs the fields the sentence names, not a re-derivation).
+        "clock_axis": face.get("clock_axis") or {},
         # r2081: the cap's own price tag travels with the verdict, so a page that
         # prints "over by 0.94pp" cannot omit that the trim it implies is inside the
         # same face's band and that obeying the cap has a toll.
@@ -845,6 +902,38 @@ def _selftest():
             read_published(_vf, trim_toll_path=_tt)["trim_toll"]["status"] == "ok")
         chk("an absent verdict face still reads absent (never 'everything inside')",
             read_published(os.path.join(td, "absent.json"))["status"] == "absent")
+
+    # --- r2664: the cap face says which day its own number was minted on -----------------
+    _clk = {"asof": "2026-12-08", "clock_cell": "RED_COOL",
+            "regime_v3": {"state": "RED", "asof": "2026-12-08"},
+            "position_cap_ladder": 0.20, "heat_asof": "2026-12-08", "heat_stale": False}
+    ax = clock_axis(_clk, 0.20)
+    chk("clock and cap on one day -> AXES_ON_ONE_DAY with no stale axis",
+        ax["verdict"] == "AXES_ON_ONE_DAY" and ax["stale_axes"] == [])
+    _clk2 = dict(_clk, heat_asof="2026-12-07", heat_stale=True)
+    ax2 = clock_axis(_clk2, 0.20)
+    chk("a heat axis a session behind -> CAP_MINTED_ON_STALE_AXIS and the date is named",
+        ax2["verdict"] == "CAP_MINTED_ON_STALE_AXIS"
+        and ax2["stale_axes"] == ["heat@2026-12-07"] and ax2["bar"] == "2026-12-08")
+    _clk3 = dict(_clk, position_cap_ladder=0.50)
+    chk("a clock reading a different rung is named, never averaged into this cap",
+        clock_axis(_clk3, 0.20)["verdict"] == "CAP_FROM_A_DIFFERENT_LADDER"
+        and clock_axis(_clk3, 0.20)["cap_matches_ladder"] is False)
+    chk("a missing clock face is unreadable, never 'axes agree'",
+        clock_axis({}, 0.20)["verdict"] == "CLOCK_FACE_UNREADABLE"
+        and clock_axis(None, None)["verdict"] == "CLOCK_FACE_UNREADABLE")
+    _j = judge([{"name": "WIDE", "kind": "ladder", "deployed_weight": 0.60}], 0.20)
+    _cc = cap_agreement({"ladder": {"cap": 0.20, "rule": LADDER_RULE}}, 0.20,
+                        ladder_rule=LADDER_RULE)
+    s_ax = sentence("RED", 0.20, _j, _cc, axes=ax2)
+    chk("the sentence prints the lagging axis by date, not 'today'",
+        "heat@2026-12-07" in s_ax and "2026-12-08" in s_ax and "两个日子" in s_ax)
+    chk("the sentence stays silent about axes when they all sit on one day",
+        "heat@" not in sentence("RED", 0.20, _j, _cc, axes=ax)
+        and "heat@" not in sentence("RED", 0.20, _j, _cc))
+    chk("a state the ladder does not name keeps the no-cap sentence (no axis claim)",
+        sentence("PURPLE", None, _j, _cc, axes=ax2).startswith("市场状态为")
+        and "heat@" not in sentence("PURPLE", None, _j, _cc, axes=ax2))
 
     print("selftest %d/%d PASS" % (ok, ok))
     return 0

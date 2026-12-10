@@ -1,18 +1,18 @@
 {
  "schema": "smoke-red-recheck/v1",
  "machine_id": "bm-c",
- "generated": "2026-12-08T14:58:49+0800",
+ "generated": "2026-12-10T02:22:08+0800",
  "source_triage": "results/smoke_red_triage.json",
- "source_ts": "2026-12-08T14:47:51",
+ "source_ts": "2026-12-10T01:56:01",
  "budget_sec": 420.0,
- "elapsed_sec": 62.5,
- "legs": 1,
+ "elapsed_sec": 0.2,
+ "legs": 0,
  "still_red": 0,
- "now_green": 1,
+ "now_green": 0,
  "green_but_mapping_guessed": 0,
  "guessed_rows": 0,
  "counts": {
-  "GREEN": 1,
+  "GREEN": 0,
   "GREEN_ENTRY_GUESSED": 0,
   "RED_CONTRADICTION": 0,
   "RED_STALE": 0,
@@ -25,27 +25,5 @@
   "NOT_RUN": 0
  },
  "newly_dirty_paths": [],
- "rows": [
-  {
-   "leg": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
-   "face": "etf_book_brake_sensitivity",
-   "triage_class": "STALE_OR_MISSING",
-   "triage_subject": "published arms re-derive on the same engine",
-   "mapping": "table",
-   "argv_tail": [
-    "--check"
-   ],
-   "script": "scripts/etf_book_brake_sensitivity.py",
-   "verdict": "GREEN",
-   "argv": [
-    "--check"
-   ],
-   "rc": 0,
-   "line": "OK verdict=IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT arms=6 iron_fires=0",
-   "check_wrote_face": false,
-   "restored": false,
-   "collateral_writes": [],
-   "collateral_restored": []
-  }
- ]
+ "rows": []
 }

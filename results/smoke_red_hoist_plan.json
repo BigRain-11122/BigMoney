@@ -1,0 +1,234 @@
+{
+ "schema": "smoke-red-hoist-plan/v1",
+ "generated": "2026-12-09T00:11:52+0800",
+ "inputs": {
+  "triage": "results\\_smoke_red_triage.bm-c.json",
+  "inline_leg_map": "results\\smoke_inline_leg_map.bm-c.json",
+  "smoke_ts": null
+ },
+ "reds": 29,
+ "askable_before": 5,
+ "askable_after": 19,
+ "verdict": "HOIST_PLAN_PARTIAL",
+ "bucket_counts": {
+  "ALREADY_ASKABLE": 5,
+  "HOIST_NOW": 14,
+  "NOT_IN_SUITE": 3,
+  "SKIPPED_BY_POLICY": 7
+ },
+ "buckets": {
+  "ALREADY_ASKABLE": [
+   "product: etf_book_premium_forward (every bucket re-derives)",
+   "product: etf_book_day_delta (published verdict still re-derives)",
+   "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
+   "product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
+   "product: etf_book_premium_choice (road arithmetic still re-derives)"
+  ],
+  "HOIST_NOW": [
+   "product: the book envelope says whose book it describes",
+   "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "product: the order sheet prints the floor's per-name cut, not only its total",
+   "product: the two adjudications on the sheet read the same panel",
+   "product: the executable ticket decomposes its own headline",
+   "product: three faces of one book price one panel, and the digest can move",
+   "product: the sleeve-gate answer survives a moved decision grid",
+   "product: the CEO page's sections each name the bar they were priced on",
+   "product: the window grid's floor is the engine's, measured not assumed",
+   "product: the sheet prints what the price did after a reading like today's",
+   "product: the expectation table's rows name the ruler that priced each one",
+   "product: the row the operator reads has a full-window number in its full window column",
+   "product: the CEO page prices the whole book in one line",
+   "product: the battle report carries the book it is about"
+  ],
+  "NOT_IN_SUITE": [
+   "product: the executable sheet is sized from the account it will trade, and every published face carries that same k",
+   "product: the page's per-name floor cut reproduces the k_gap face row by row",
+   "product: the wallet's ladder and knob answer their contracts and print their verdicts"
+  ],
+  "SKIPPED_BY_POLICY": [
+   "product: etf_book_start_grid (refusals and steps re-derived from its rows)",
+   "product: etf_book_cut_order_gap (does the permission bind the order)",
+   "product: etf_book_cut_order_gap (gap and consumers re-derived)",
+   "product: etf_book_decision_line (row re-derived from the receipts)",
+   "product: etf_book_cash_roll_today (instruction re-derived from disk)",
+   "product: the ticket behind the page states the same two days (link walk)",
+   "product: CEO one-pager (bars, dates and cash constraints agree)"
+  ]
+ },
+ "rows": [
+  {
+   "leg": "product: etf_book_start_grid (refusals and steps re-derived from its rows)",
+   "state": "SKIPPED_KIND",
+   "shape": "ready",
+   "bucket": "SKIPPED_BY_POLICY"
+  },
+  {
+   "leg": "product: etf_book_premium_forward (every bucket re-derives)",
+   "state": "HEALED_SINCE",
+   "shape": "ready",
+   "bucket": "ALREADY_ASKABLE"
+  },
+  {
+   "leg": "product: etf_book_cut_order_gap (does the permission bind the order)",
+   "state": "SKIPPED_KIND",
+   "shape": "ready",
+   "bucket": "SKIPPED_BY_POLICY"
+  },
+  {
+   "leg": "product: etf_book_cut_order_gap (gap and consumers re-derived)",
+   "state": "SKIPPED_KIND",
+   "shape": "ready",
+   "bucket": "SKIPPED_BY_POLICY"
+  },
+  {
+   "leg": "product: etf_book_decision_line (row re-derived from the receipts)",
+   "state": "SKIPPED_KIND",
+   "shape": "ready",
+   "bucket": "SKIPPED_BY_POLICY"
+  },
+  {
+   "leg": "product: etf_book_cash_roll_today (instruction re-derived from disk)",
+   "state": "SKIPPED_KIND",
+   "shape": "ready",
+   "bucket": "SKIPPED_BY_POLICY"
+  },
+  {
+   "leg": "product: the ticket behind the page states the same two days (link walk)",
+   "state": "SKIPPED_KIND",
+   "shape": "ready",
+   "bucket": "SKIPPED_BY_POLICY"
+  },
+  {
+   "leg": "product: CEO one-pager (bars, dates and cash constraints agree)",
+   "state": "SKIPPED_KIND",
+   "shape": "ready",
+   "bucket": "SKIPPED_BY_POLICY"
+  },
+  {
+   "leg": "product: the book envelope says whose book it describes",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the order sheet prints the floor's per-name cut, not only its total",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the two adjudications on the sheet read the same panel",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: etf_book_day_delta (published verdict still re-derives)",
+   "state": "HEALED_SINCE",
+   "shape": "ready",
+   "bucket": "ALREADY_ASKABLE"
+  },
+  {
+   "leg": "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
+   "state": "HEALED_SINCE",
+   "shape": "ready",
+   "bucket": "ALREADY_ASKABLE"
+  },
+  {
+   "leg": "product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
+   "state": "HEALED_SINCE",
+   "shape": "ready",
+   "bucket": "ALREADY_ASKABLE"
+  },
+  {
+   "leg": "product: etf_book_premium_choice (road arithmetic still re-derives)",
+   "state": "STILL_RED",
+   "shape": "ready",
+   "bucket": "ALREADY_ASKABLE"
+  },
+  {
+   "leg": "product: the executable ticket decomposes its own headline",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: three faces of one book price one panel, and the digest can move",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the sleeve-gate answer survives a moved decision grid",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the CEO page's sections each name the bar they were priced on",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the window grid's floor is the engine's, measured not assumed",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the sheet prints what the price did after a reading like today's",
+   "state": "UNKNOWN",
+   "shape": "one_hop",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the row the operator reads has a full-window number in its full window column",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the CEO page prices the whole book in one line",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the battle report carries the book it is about",
+   "state": "UNKNOWN",
+   "shape": "ready",
+   "bucket": "HOIST_NOW"
+  },
+  {
+   "leg": "product: the executable sheet is sized from the account it will trade, and every published face carries that same k",
+   "state": "UNKNOWN",
+   "shape": null,
+   "bucket": "NOT_IN_SUITE"
+  },
+  {
+   "leg": "product: the page's per-name floor cut reproduces the k_gap face row by row",
+   "state": "UNKNOWN",
+   "shape": null,
+   "bucket": "NOT_IN_SUITE"
+  },
+  {
+   "leg": "product: the wallet's ladder and knob answer their contracts and print their verdicts",
+   "state": "UNKNOWN",
+   "shape": null,
+   "bucket": "NOT_IN_SUITE"
+  }
+ ]
+}

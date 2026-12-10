@@ -1,27 +1,27 @@
 # 把调仓改成 10 日？——先给这条规则做采纳轮
 
-> 面：`results/etf_book_rebal_adoption.json` ｜ 脚本：`scripts/etf_book_rebal_adoption.py` ｜ 面板截止：2026-12-07 ｜ 判据在首跑前冻结
+> 面：`results/etf_book_rebal_adoption.json` ｜ 脚本：`scripts/etf_book_rebal_adoption.py` ｜ 面板截止：2026-12-09 ｜ 判据在首跑前冻结
 
 ## 一句话
 
-PHASE_DEPENDENT —— the gate passes on only 40% of 5 phase cells (floor 60%); the control book passes 20% of the same calendars, so the verdict word itself moves with the phase；the return effect itself is +1.19pp median and positive in 80% of cells, so the lever is not what fails -- the gate pass is；at 20bp/side the same change is +0.09pp median, so the return edge is a cost assumption as well；the faster grid trades +10.01 more units per year, which at the 10bp step costs 1.00pp -- against an edge of +1.19pp (the edge survives the extra fee)
+PHASE_DEPENDENT —— the gate passes on only 40% of 5 phase cells (floor 60%); the control book passes 20% of the same calendars, so the verdict word itself moves with the phase；the return effect itself is +1.26pp median and positive in 80% of cells, so the lever is not what fails -- the gate pass is；at 20bp/side the same change is +0.13pp median, so the return edge is a cost assumption as well；the faster grid trades +10.00 more units per year, which at the 10bp step costs 1.00pp -- against an edge of +1.26pp (the edge survives the extra fee)
 
 ## 控制臂复现
 
 | 项 | 值 |
 | --- | --- |
-| 本轮控制臂 CAGR | 11.3200% |
-| 已发布 nobond_vt08 | 11.3200% |
+| 本轮控制臂 CAGR | 11.4600% |
+| 已发布 nobond_vt08 | 11.4600% |
 | 逐年行逐位相等 | 是 |
 
 ## 相位 × 成本网格
 
 | 成本 | 相位数 | 候选过 Y4 占比 | 控制过 Y4 占比 | 中位 ΔCAGR | 最差 ΔCAGR | 收益不降占比 | 中位 ΔSharpe | 中位 Δ年换手 | 中位 Δ每决策换手 | 候选 top-2 相位 IQR | 中位到线距离 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 10bp | 5 | 40% | 20% | +1.19pp | -0.04pp | 100% | +0.091 | +10.010 | -0.1307 | 0.0732 | +6.75pp |
-| 20bp | 5 | 0% | 0% | +0.09pp | -1.16pp | 60% | -0.003 | +10.010 | -0.1307 | 0.0837 | +16.45pp |
+| 10bp | 5 | 40% | 20% | +1.26pp | -0.14pp | 100% | +0.096 | +10.002 | -0.1307 | 0.0797 | +6.10pp |
+| 20bp | 5 | 0% | 0% | +0.13pp | -1.24pp | 60% | +0.002 | +10.002 | -0.1307 | 0.0821 | +16.63pp |
 
-**成本算术**：更快的网格每年多交易 +10.01 个单位，按 10bp 的假设差就是 1.00pp——而这条规则在 10bp 下的中位收益优势是 +1.19pp（优势盖过手续费）；实测两档成本间的中位 CAGR 位移是 +1.10pp。
+**成本算术**：更快的网格每年多交易 +10.00 个单位，按 10bp 的假设差就是 1.00pp——而这条规则在 10bp 下的中位收益优势是 +1.26pp（优势盖过手续费）；实测两档成本间的中位 CAGR 位移是 +1.13pp。
 
 逐相位行见 JSON 的 `summary.by_cost.<bp>.rows`。
 

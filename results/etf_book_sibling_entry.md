@@ -1,4 +1,4 @@
-# 同指数换票面 · 2026-12-08
+# 同指数换票面 · 2026-12-10
 
 问题只有一个：**同一篮子在不同代码下卖，今天最便宜的那个要多少溢价？**
 
@@ -10,31 +10,31 @@
 
 | 代码 | 名称 | 指数标签 | 溢价% | 家族最便宜 | 差(pp) | 同现金多买篮子(CNY) | 判 |
 |---|---|---|---|---|---|---|---|
-| 510760 | 上证指数ETF | — | -0.008 | — | — | — | CANNOT_VERIFY |
 | 512040 | — | — | — | — | — | — | CANNOT_VERIFY |
-| 159655 | 标普ETF | — | +9.588 | — | — | — | CANNOT_VERIFY |
-| 513690 | — | — | — | — | — | — | CANNOT_VERIFY |
-| 159519 | — | — | — | — | — | — | CANNOT_VERIFY |
+| 159209 | 红利质量 | — | +0.073 | — | — | — | CANNOT_VERIFY |
+| 510100 | 上证50ETF | — | +0.138 | — | — | — | CANNOT_VERIFY |
+| 159207 | 高股息 | — | -0.057 | — | — | — | CANNOT_VERIFY |
+| 159758 | 红利50 | — | — | — | — | — | CANNOT_VERIFY |
 
-**合计：同现金可多买篮子 0 元，占本单 431,162 元 的 0.0%。**
+**合计：同现金可多买篮子 0 元，占本单 401,811 元 的 0.0%。**
 
 ## 同一指数在市场上卖几个价
 
 | 指数 | 成员 | 可交易 | 最便宜 | 最贵 | 价差(pp) | 贴水成员 |
 |---|---|---|---|---|---|---|
-| NDX100 | 6 | 6 | 513110 +16.45% | 513100 +20.36% | 3.91 | 0 |
-| US50 | 1 | 1 | 513850 +10.06% | 513850 +10.06% | 0.00 | 0 |
+| NDX100 | 2 | 2 | 513110 +14.27% | 159941 +16.84% | 2.57 | 0 |
+| US50 | 1 | 1 | 513850 +8.71% | 513850 +8.71% | 0.00 | 0 |
 
 这些家族里**没有一只贴水**：最便宜的那一档就是**通道价**。书的错误只在「挑了家族里最贵的那只」，不在「买这个指数」——换票能省，但省不掉通道本身的溢价。
 
 ## 未验证
 
-- 510760 无法核验：label 上证指数ETF names no other live ticker on this board (no sibling group)
 - 512040 无法核验：this ticker is not on the session board at all
-- 159655 无法核验：label 标普ETF names no other live ticker on this board (no sibling group)
-- 513690 无法核验：this ticker is not on the session board at all
-- 159519 无法核验：this ticker is not on the session board at all
-- 无法解析标签的名称 1582 个（不合并，只会低估节省）
+- 159209 无法核验：label 红利质量 names no other live ticker on this board (no sibling group)
+- 510100 无法核验：label 上证50ETF names no other live ticker on this board (no sibling group)
+- 159207 无法核验：label 高股息 names no other live ticker on this board (no sibling group)
+- 159758 无法核验：label 红利50 names no other live ticker on this board (no sibling group)
+- 无法解析标签的名称 1506 个（不合并，只会低估节省）
 
 ## 诚实边界
 

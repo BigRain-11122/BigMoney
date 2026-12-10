@@ -1,10 +1,10 @@
 {
  "artifact": "etf_alias_stability",
- "evidence_cutoff": "2026-12-08",
- "session": "2026-12-08",
+ "evidence_cutoff": "2026-12-09",
+ "session": "2026-12-09",
  "panel": {
-  "window_from": "2025-11-27",
-  "window_to": "2026-12-08",
+  "window_from": "2025-11-28",
+  "window_to": "2026-12-09",
   "window_days": 250
  },
  "source_faces": {
@@ -26,163 +26,137 @@
  "windows": [
   {
    "label": "T",
-   "from": "2025-11-27",
-   "to": "2026-12-08",
+   "from": "2025-11-28",
+   "to": "2026-12-09",
    "days": 250,
-   "n_in_screen": 551,
-   "n_excluded_short": 53
+   "n_in_screen": 491,
+   "n_excluded_short": 45
   },
   {
    "label": "T-1y",
-   "from": "2024-11-18",
-   "to": "2025-11-26",
+   "from": "2024-11-19",
+   "to": "2025-11-27",
    "days": 250,
-   "n_in_screen": 418,
-   "n_excluded_short": 135
+   "n_in_screen": 374,
+   "n_excluded_short": 118
   },
   {
    "label": "T-2y",
-   "from": "2023-11-06",
-   "to": "2024-11-15",
+   "from": "2023-11-07",
+   "to": "2024-11-18",
    "days": 250,
-   "n_in_screen": 352,
-   "n_excluded_short": 81
+   "n_in_screen": 315,
+   "n_excluded_short": 72
   },
   {
    "label": "T-3y",
-   "from": "2022-10-26",
-   "to": "2023-11-03",
+   "from": "2022-10-27",
+   "to": "2023-11-06",
    "days": 250,
-   "n_in_screen": 286,
-   "n_excluded_short": 69
+   "n_in_screen": 256,
+   "n_excluded_short": 60
   },
   {
    "label": "T-4y",
-   "from": "2021-10-15",
-   "to": "2022-10-25",
+   "from": "2021-10-18",
+   "to": "2022-10-26",
    "days": 250,
-   "n_in_screen": 216,
-   "n_excluded_short": 69
+   "n_in_screen": 195,
+   "n_excluded_short": 66
   }
  ],
  "board": {
-  "n_rows": 1589,
-  "n_live": 610,
-  "n_with_panel": 604,
-  "n_in_screen": 551,
-  "n_pairs": 151525,
+  "n_rows": 1509,
+  "n_live": 540,
+  "n_with_panel": 536,
+  "n_in_screen": 491,
+  "n_pairs": 120295,
   "verdict_counts_today": {
-   "DAYS_APART": 149801,
-   "SAME_BASKET": 736,
-   "WALKS_APART": 988
+   "DAYS_APART": 118839,
+   "SAME_BASKET": 615,
+   "WALKS_APART": 841
   },
-  "n_accepted_today": 736
+  "n_accepted_today": 615
  },
  "stability": {
-  "n_pairs": 736,
-  "n_measurable_before": 472,
-  "n_held_every_window": 140,
-  "n_refused_somewhere": 332,
-  "n_not_measurable": 264,
-  "hold_rate": 0.2966,
+  "n_pairs": 615,
+  "n_measurable_before": 399,
+  "n_held_every_window": 145,
+  "n_refused_somewhere": 254,
+  "n_not_measurable": 216,
+  "hold_rate": 0.3634,
   "refused_by_gate": {
-   "DAYS_APART": 30,
-   "WALKS_APART": 323
+   "DAYS_APART": 12,
+   "WALKS_APART": 252
   },
   "verdict": "WINDOW_LUCK",
   "per_window": [
    {
     "label": "T-1y",
-    "measured": 470,
-    "same_basket": 291,
-    "refused_days_apart": 4,
-    "refused_walks_apart": 175,
-    "no_history": 266,
-    "share": 0.6191
+    "measured": 399,
+    "same_basket": 243,
+    "refused_days_apart": 1,
+    "refused_walks_apart": 155,
+    "no_history": 216,
+    "share": 0.609
    },
    {
     "label": "T-2y",
-    "measured": 354,
-    "same_basket": 191,
-    "refused_days_apart": 15,
-    "refused_walks_apart": 148,
-    "no_history": 382,
-    "share": 0.5395
+    "measured": 272,
+    "same_basket": 157,
+    "refused_days_apart": 4,
+    "refused_walks_apart": 111,
+    "no_history": 343,
+    "share": 0.5772
    },
    {
     "label": "T-3y",
-    "measured": 275,
-    "same_basket": 151,
-    "refused_days_apart": 9,
-    "refused_walks_apart": 115,
-    "no_history": 461,
-    "share": 0.5491
+    "measured": 225,
+    "same_basket": 124,
+    "refused_days_apart": 5,
+    "refused_walks_apart": 96,
+    "no_history": 390,
+    "share": 0.5511
    },
    {
     "label": "T-4y",
-    "measured": 196,
-    "same_basket": 108,
-    "refused_days_apart": 9,
-    "refused_walks_apart": 79,
-    "no_history": 540,
-    "share": 0.551
+    "measured": 168,
+    "same_basket": 104,
+    "refused_days_apart": 7,
+    "refused_walks_apart": 57,
+    "no_history": 447,
+    "share": 0.619
    }
   ],
   "by_trials": {
    "1": {
-    "pairs": 113,
+    "pairs": 121,
     "held_every_window": 52,
-    "rate": 0.4602
+    "rate": 0.4298
    },
    "2": {
-    "pairs": 81,
-    "held_every_window": 20,
-    "rate": 0.2469
+    "pairs": 49,
+    "held_every_window": 17,
+    "rate": 0.3469
    },
    "3": {
-    "pairs": 92,
-    "held_every_window": 26,
-    "rate": 0.2826
+    "pairs": 71,
+    "held_every_window": 25,
+    "rate": 0.3521
    },
    "4": {
-    "pairs": 186,
-    "held_every_window": 42,
-    "rate": 0.2258
+    "pairs": 158,
+    "held_every_window": 51,
+    "rate": 0.3228
    }
   },
-  "pooled_per_window_rate": 0.5722,
-  "held_if_windows_were_independent": 128.35,
+  "pooled_per_window_rate": 0.5902,
+  "held_if_windows_were_independent": 122.25,
   "refused": [
-   {
-    "pair": [
-     "159001",
-     "511620"
-    ],
-    "refused_by": [
-     [
-      "T-4y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 4
-   },
    {
     "pair": [
      "159300",
      "159330"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 1
-   },
-   {
-    "pair": [
-     "159300",
-     "159352"
     ],
     "refused_by": [
      [
@@ -220,60 +194,8 @@
    },
    {
     "pair": [
-     "159310",
-     "516350"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 1
-   },
-   {
-    "pair": [
-     "159315",
-     "517520"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 1
-   },
-   {
-    "pair": [
-     "159327",
-     "560780"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 1
-   },
-   {
-    "pair": [
      "159330",
-     "159352"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 1
-   },
-   {
-    "pair": [
-     "159330",
-     "159593"
+     "159361"
     ],
     "refused_by": [
      [
@@ -312,6 +234,19 @@
    {
     "pair": [
      "159338",
+     "159352"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159338",
      "159673"
     ],
     "refused_by": [
@@ -338,7 +273,7 @@
    {
     "pair": [
      "159338",
-     "515390"
+     "515310"
     ],
     "refused_by": [
      [
@@ -363,8 +298,21 @@
    },
    {
     "pair": [
+     "159338",
+     "563330"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
      "159339",
-     "159351"
+     "159361"
     ],
     "refused_by": [
      [
@@ -378,6 +326,32 @@
     "pair": [
      "159339",
      "515390"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159339",
+     "563220"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159351",
+     "159361"
     ],
     "refused_by": [
      [
@@ -455,6 +429,19 @@
    {
     "pair": [
      "159352",
+     "159925"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159352",
      "510360"
     ],
     "refused_by": [
@@ -507,7 +494,33 @@
    {
     "pair": [
      "159353",
-     "560610"
+     "159925"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159353",
+     "510360"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159353",
+     "515310"
     ],
     "refused_by": [
      [
@@ -532,12 +545,51 @@
    },
    {
     "pair": [
-     "159507",
-     "159695"
+     "159361",
+     "159673"
     ],
     "refused_by": [
      [
-      "T-2y",
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159361",
+     "515310"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159361",
+     "515390"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
+      "WALKS_APART"
+     ]
+    ],
+    "trials": 1
+   },
+   {
+    "pair": [
+     "159361",
+     "563330"
+    ],
+    "refused_by": [
+     [
+      "T-1y",
       "WALKS_APART"
      ]
     ],
@@ -573,19 +625,6 @@
      [
       "T-2y",
       "WALKS_APART"
-     ]
-    ],
-    "trials": 2
-   },
-   {
-    "pair": [
-     "159513",
-     "513300"
-    ],
-    "refused_by": [
-     [
-      "T-2y",
-      "DAYS_APART"
      ]
     ],
     "trials": 2
@@ -632,50 +671,7 @@
    {
     "pair": [
      "159526",
-     "159551"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 1
-   },
-   {
-    "pair": [
-     "159532",
-     "563300"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ],
-     [
-      "T-2y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 2
-   },
-   {
-    "pair": [
-     "159549",
-     "512890"
-    ],
-    "refused_by": [
-     [
-      "T-1y",
-      "WALKS_APART"
-     ]
-    ],
-    "trials": 1
-   },
-   {
-    "pair": [
-     "159549",
-     "515100"
+     "159770"
     ],
     "refused_by": [
      [
@@ -686,16 +682,8 @@
     "trials": 1
    }
   ],
-  "refused_total": 332,
+  "refused_total": 254,
   "not_measurable": [
-   [
-    "159101",
-    "159128"
-   ],
-   [
-    "159101",
-    "159636"
-   ],
    [
     "159102",
     "159615"
@@ -713,12 +701,8 @@
     "513200"
    ],
    [
-    "159102",
-    "513700"
-   ],
-   [
     "159105",
-    "159615"
+    "159718"
    ],
    [
     "159105",
@@ -729,28 +713,12 @@
     "513280"
    ],
    [
-    "159105",
-    "513700"
-   ],
-   [
     "159107",
     "159256"
    ],
    [
-    "159128",
-    "159636"
-   ],
-   [
-    "159133",
-    "516120"
-   ],
-   [
     "159201",
     "159222"
-   ],
-   [
-    "159201",
-    "159223"
    ],
    [
     "159202",
@@ -761,14 +729,6 @@
     "159908"
    ],
    [
-    "159205",
-    "159977"
-   ],
-   [
-    "159213",
-    "159551"
-   ],
-   [
     "159213",
     "159770"
    ],
@@ -777,20 +737,12 @@
     "560770"
    ],
    [
-    "159217",
-    "159286"
-   ],
-   [
-    "159217",
-    "159570"
+    "159213",
+    "562500"
    ],
    [
     "159218",
     "563530"
-   ],
-   [
-    "159227",
-    "159267"
    ],
    [
     "159232",
@@ -826,10 +778,6 @@
    ],
    [
     "159269",
-    "159747"
-   ],
-   [
-    "159269",
     "513020"
    ],
    [
@@ -845,75 +793,97 @@
     "513980"
    ],
    [
-    "159269",
-    "520860"
+    "159278",
+    "159530"
+   ],
+   [
+    "159300",
+    "159358"
+   ],
+   [
+    "159300",
+    "159359"
+   ],
+   [
+    "159300",
+    "159360"
+   ],
+   [
+    "159300",
+    "512020"
+   ],
+   [
+    "159321",
+    "517400"
+   ],
+   [
+    "159321",
+    "517520"
+   ],
+   [
+    "159330",
+    "159356"
+   ],
+   [
+    "159330",
+    "159359"
+   ],
+   [
+    "159330",
+    "563880"
+   ],
+   [
+    "159338",
+    "510320"
+   ],
+   [
+    "159338",
+    "512020"
+   ],
+   [
+    "159338",
+    "563880"
    ]
   ]
  },
  "crosscheck": {
   "census_present": true,
-  "census_session": "2026-12-08",
+  "census_session": "2026-12-09",
   "census_window": [
-   "2025-11-27",
-   "2026-12-08"
+   "2025-11-28",
+   "2026-12-09"
   ],
-  "census_n_in_screen": 551,
-  "census_same_basket": 736,
+  "census_n_in_screen": 491,
+  "census_same_basket": 615,
   "same_window": true,
   "same_universe": true,
   "rule_identity_ok": true,
   "note": "同一窗同一宇宙：两份实现必须给出同样的对数，否则是规则漂移而不是口径差"
  },
  "families": {
-  "n_alias": 34,
-  "n_cross_name": 22,
-  "n_chains": 45,
-  "n_over_material_line": 3,
-  "total_cost_cny": 2438.6,
-  "cost_where_every_pair_held_cny": 501.1,
+  "n_alias": 32,
+  "n_cross_name": 18,
+  "n_chains": 36,
+  "n_over_material_line": 2,
+  "total_cost_cny": 1047.8,
+  "cost_where_every_pair_held_cny": 0,
   "rows": [
    {
     "members": [
-     "159101",
-     "159128",
-     "159636"
+     "159839",
+     "159859"
     ],
     "names": [
-     "港科ETF",
-     "港科技30",
-     "港科技TH"
+     "生物药",
+     "生物药30"
     ],
     "money": {
-     "cheapest": "159128",
-     "cheapest_premium_pp": -1.1885,
-     "dearest": "159636",
-     "dearest_premium_pp": -0.6874,
-     "spread_pp": 0.5011,
-     "cost_cny": 501.1,
-     "material": true
-    },
-    "pair_stability": {
-     "n_pairs": 3,
-     "n_held_every_window": 3,
-     "all_pairs_hold": true
-    }
-   },
-   {
-    "members": [
-     "159605",
-     "159607"
-    ],
-    "names": [
-     "中概互联",
-     "互联中概"
-    ],
-    "money": {
-     "cheapest": "159607",
-     "cheapest_premium_pp": 1.285,
-     "dearest": "159605",
-     "dearest_premium_pp": 2.2296,
-     "spread_pp": 0.9447,
-     "cost_cny": 944.7,
+     "cheapest": "159859",
+     "cheapest_premium_pp": -0.1702,
+     "dearest": "159839",
+     "dearest_premium_pp": 0.365,
+     "spread_pp": 0.5351,
+     "cost_cny": 535.1,
      "material": true
     },
     "pair_stability": {
@@ -933,11 +903,11 @@
     ],
     "money": {
      "cheapest": "159866",
-     "cheapest_premium_pp": 1.3984,
+     "cheapest_premium_pp": 1.6576,
      "dearest": "513000",
-     "dearest_premium_pp": 2.3911,
-     "spread_pp": 0.9928,
-     "cost_cny": 992.8,
+     "dearest_premium_pp": 2.1704,
+     "spread_pp": 0.5127,
+     "cost_cny": 512.7,
      "material": true
     },
     "pair_stability": {
@@ -948,7 +918,7 @@
    }
   ]
  },
- "sentence": "这张盘口有 736 对异名同篮；把同样两道门放到前 4 个年度窗上重问一遍，每窗只留下（T-1y 61.9%、T-2y 53.9%、T-3y 54.9%、T-4y 55.1%），能数到的 472 对里 140 对每窗都过（29.7%），332 对被某一窗拒过（日级 30 对 / 年级 323 对），264 对历史不够没法问——判词 WINDOW_LUCK。把每个历史窗当独立抽样，每窗 57.2% 的通过率下这些对应该活下来 128.3 对，实测 140 对——所以这不是「某些对不稳」而是这道年级线落在刀口上。过 0.50pp 物质线的 3 组一共 2,439 元的选择成本，其中每一对都过所有窗的只有 501 元。",
+ "sentence": "这张盘口有 615 对异名同篮；把同样两道门放到前 4 个年度窗上重问一遍，每窗只留下（T-1y 60.9%、T-2y 57.7%、T-3y 55.1%、T-4y 61.9%），能数到的 399 对里 145 对每窗都过（36.3%），254 对被某一窗拒过（日级 12 对 / 年级 252 对），216 对历史不够没法问——判词 WINDOW_LUCK。把每个历史窗当独立抽样，每窗 59.0% 的通过率下这些对应该活下来 122.2 对，实测 145 对——所以这不是「某些对不稳」而是这道年级线落在刀口上。过 0.50pp 物质线的 2 组一共 1,048 元的选择成本，其中每一对都过所有窗的只有 0 元。",
  "caveats": [
   "the earlier windows re-ask the SAME two gates of the SAME two tickers; a pair that holds in all of them is stable in price behaviour, not certified as the same asset",
   "earlier windows carry membership only: premiums exist for one session on this board, so no earlier money number is published (a prior-year cost would be invented)",

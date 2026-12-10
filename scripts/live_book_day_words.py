@@ -113,6 +113,19 @@ CLAIM_RULES = [
     (re.compile(r"今天这一档读在 " + _D + r" 那天"), ["capacity_ticket.evidence_cutoff"]),
     (re.compile(r"「今天的报价」是 " + _D + r" 的"), ["carry_regime.quote_date"]),
     (re.compile(r"面板尾 " + _D + r" 落后"), ["carry_regime.evidence_cutoff"]),
+    # r2664 bm-c: the cap sentence now names two days in one breath -- the clock bar the cap
+    # was minted on and the heat axis that sits behind it. Both dates are issued by the cap
+    # face itself (cap_vs_book.clock_axis.bar / .heat_asof, carried through read_published),
+    # so the page can be checked against the field, not left as prose nobody pays for.
+    (re.compile(r"这顶帽子按 " + _D + r" 的时钟铸出，但 heat@" + _D + r" 落后一天"),
+     ["cap_vs_book.clock_axis.bar", "cap_vs_book.clock_axis.heat_asof"]),
+    # r2664 bm-c: the rebalance-day paragraph on the book page prints three days in one
+    # breath -- the bar this page is priced on and the bar that will land after tonight's
+    # close. Both are fields the page already carries (etf_order.bar / the next decision
+    # face's own date), so the sentence can be checked instead of read.
+    (re.compile(r"本页按 \*\*" + _D + r"\*\* 的收盘价定价；\*\*" + _D + r" 收盘后"),
+     ["priced_bar", "next_rebalance_date"]),
+    (re.compile(r"下次换仓：\*\*" + _D + r"\*\*"), ["next_rebalance_date"]),
     (re.compile(r"注意这一行定价在 \*\*" + _D + r"\*\* 那根 bar"),
      ["cash_caliber.quote_date"]),
     (re.compile(r"（本页 bar " + _D + r"）"), ["priced_bar"]),
@@ -899,6 +912,11 @@ def selftest():
         ("今天这一档读在 2026-11-20 那天", 1),
         ("表里那句「今天的报价」是 2026-11-19 的", 1),
         ("比这张表自己的面板尾 2026-11-20 落后 1 根 bar", 1),
+        ("这顶帽子按 2026-12-08 的时钟铸出，但 heat@2026-12-07 落后一天——帽值混着两个日子的读数，"
+         "不能当作同一天的帽子读。", 2),
+        ("这套组合上一次定稿 **2026-11-11**，本页按 **2026-12-08** 的收盘价定价；"
+         "**2026-12-09 收盘后（15:00）**的新 bar 才是这次换仓的定价 bar", 2),
+        ("- 下次换仓：**2026-12-09**（就是今天，收盘后出新 bar 再算）", 1),
         ("注意这一行定价在 **2026-11-19** 那根 bar（本页 bar 2026-11-20）", 1),
         ("（本页 bar 2026-11-20）", 1),
         ("上一次族面重定价的回执付的是世界 `?`（2026-11-20T18:02:26+0800）", 1),

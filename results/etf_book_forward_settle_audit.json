@@ -1,7 +1,7 @@
 {
  "schema": "etf-book-forward-settle-audit/v1",
- "generated": "2026-12-08T09:45:59+0800",
- "evidence_cutoff": "2026-12-07",
+ "generated": "2026-12-10T04:32:39+0800",
+ "evidence_cutoff": "2026-12-09",
  "ledger": {
   "path": "results\\etf_book_forward\\LEDGER.json",
   "status": "live",
@@ -37,16 +37,16 @@
    "2026-12-02",
    "2026-12-03",
    "2026-12-04",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09"
   ],
   "drift": {
    "faces": [],
    "max_abs": 1.000000082740371e-10,
-   "checked_bars": 32,
+   "checked_bars": 34,
    "gate": "settled_bars_only",
    "settled_bars": [
-    "2026-11-23",
-    "2026-11-24",
     "2026-11-25",
     "2026-11-26",
     "2026-11-27",
@@ -54,12 +54,14 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
    ],
    "provisional_bars": [
-    "2026-12-07"
+    "2026-12-09"
    ],
-   "carry_last_bar": "2026-12-07",
+   "carry_last_bar": "2026-12-09",
    "settled_faces": [],
    "provisional_faces": [],
    "benchmark_settled_faces": [],
@@ -100,7 +102,9 @@
     "2026-12-02": "PANEL_SAME",
     "2026-12-03": "PANEL_SAME",
     "2026-12-04": "PANEL_SAME",
-    "2026-12-07": "PANEL_SAME"
+    "2026-12-07": "PANEL_SAME",
+    "2026-12-08": "PANEL_SAME",
+    "2026-12-09": "PANEL_SAME"
    },
    "panel_fp_legacy_bars": [],
    "panel_fp_backfilled_bars": [
@@ -136,8 +140,6 @@
   "daily_dir": "data\\daily",
   "universe_symbols": 1725,
   "coverage_by_day": {
-   "2026-11-24": 1719,
-   "2026-11-25": 1719,
    "2026-11-26": 1718,
    "2026-11-27": 1720,
    "2026-11-30": 1720,
@@ -145,11 +147,11 @@
    "2026-12-02": 1716,
    "2026-12-03": 1715,
    "2026-12-04": 1719,
-   "2026-12-07": 1718
+   "2026-12-07": 1718,
+   "2026-12-08": 1717,
+   "2026-12-09": 1718
   },
   "pending_symbols_by_day": {
-   "2026-11-24": 6,
-   "2026-11-25": 6,
    "2026-11-26": 7,
    "2026-11-27": 5,
    "2026-11-30": 5,
@@ -157,7 +159,9 @@
    "2026-12-02": 9,
    "2026-12-03": 10,
    "2026-12-04": 6,
-   "2026-12-07": 7
+   "2026-12-07": 7,
+   "2026-12-08": 8,
+   "2026-12-09": 7
   }
  },
  "classification": {
@@ -193,10 +197,12 @@
    "2026-12-01",
    "2026-12-02",
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08"
   ],
   "provisional": [
-   "2026-12-07"
+   "2026-12-09"
   ],
   "drifted_bars": [],
   "max_abs": 1.000000082740371e-10,
@@ -204,14 +210,14 @@
    "drift_faces_are_provisional": true,
    "no_settled_bar_drifted": true,
    "worst_within_tol": true,
-   "checked_bars": 32,
-   "published_bars": 32
+   "checked_bars": 34,
+   "published_bars": 34
   },
-  "newest_bar": "2026-12-07",
-  "panel_last_date": "2026-12-07"
+  "newest_bar": "2026-12-09",
+  "panel_last_date": "2026-12-09"
  },
  "restatement": {
-  "n_restated": 18,
+  "n_restated": 20,
   "restated_bars": [
    {
     "bar": "2026-10-29",
@@ -225,8 +231,8 @@
     "rescaled_known": false,
     "chain_verdict": "not_measured",
     "restated_at": "2026-10-30T19:18:29+0800",
-    "tail_rows_total": 26,
-    "tail_rows_settled": 25,
+    "tail_rows_total": 28,
+    "tail_rows_settled": 27,
     "restated_value_fails_gate_now": false,
     "history_status": "published_value_never_committed",
     "history_note": "no committed ledger still carried nav 1.014536476 for 2026-10-29 -- the movement happened between commits",
@@ -244,8 +250,8 @@
     "rescaled_known": false,
     "chain_verdict": "not_measured",
     "restated_at": "2026-11-05T20:29:33+0800",
-    "tail_rows_total": 24,
-    "tail_rows_settled": 23,
+    "tail_rows_total": 26,
+    "tail_rows_settled": 25,
     "restated_value_fails_gate_now": false,
     "history_status": "published_value_never_committed",
     "history_note": "no committed ledger still carried nav 1.0037553579 for 2026-11-03 -- the movement happened between commits",
@@ -263,8 +269,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-13T23:20:05+0800",
-    "tail_rows_total": 17,
-    "tail_rows_settled": 16,
+    "tail_rows_total": 19,
+    "tail_rows_settled": 18,
     "restated_value_fails_gate_now": false
    },
    {
@@ -279,8 +285,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-16T18:21:44+0800",
-    "tail_rows_total": 16,
-    "tail_rows_settled": 15,
+    "tail_rows_total": 18,
+    "tail_rows_settled": 17,
     "restated_value_fails_gate_now": false
    },
    {
@@ -295,8 +301,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-17T21:49:05+0800",
-    "tail_rows_total": 15,
-    "tail_rows_settled": 14,
+    "tail_rows_total": 17,
+    "tail_rows_settled": 16,
     "restated_value_fails_gate_now": false
    },
    {
@@ -311,8 +317,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-19T13:50:38+0800",
-    "tail_rows_total": 14,
-    "tail_rows_settled": 13,
+    "tail_rows_total": 16,
+    "tail_rows_settled": 15,
     "restated_value_fails_gate_now": false
    },
    {
@@ -327,8 +333,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-19T23:45:13+0800",
-    "tail_rows_total": 13,
-    "tail_rows_settled": 12,
+    "tail_rows_total": 15,
+    "tail_rows_settled": 14,
     "restated_value_fails_gate_now": false
    },
    {
@@ -343,8 +349,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-21T07:31:31+0800",
-    "tail_rows_total": 12,
-    "tail_rows_settled": 11,
+    "tail_rows_total": 14,
+    "tail_rows_settled": 13,
     "restated_value_fails_gate_now": false
    },
    {
@@ -359,8 +365,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-24T16:21:09+0800",
-    "tail_rows_total": 11,
-    "tail_rows_settled": 10,
+    "tail_rows_total": 13,
+    "tail_rows_settled": 12,
     "restated_value_fails_gate_now": false
    },
    {
@@ -375,8 +381,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-26T10:34:48+0800",
-    "tail_rows_total": 10,
-    "tail_rows_settled": 9,
+    "tail_rows_total": 12,
+    "tail_rows_settled": 11,
     "restated_value_fails_gate_now": false
    },
    {
@@ -391,8 +397,8 @@
     "rescaled_known": true,
     "chain_verdict": "intact",
     "restated_at": "2026-11-26T10:34:48+0800",
-    "tail_rows_total": 9,
-    "tail_rows_settled": 8,
+    "tail_rows_total": 11,
+    "tail_rows_settled": 10,
     "restated_value_fails_gate_now": false
    },
    {
@@ -407,8 +413,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-11-28T09:18:55+0800",
-    "tail_rows_total": 7,
-    "tail_rows_settled": 6,
+    "tail_rows_total": 9,
+    "tail_rows_settled": 8,
     "restated_value_fails_gate_now": false
    },
    {
@@ -423,8 +429,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-12-01T01:06:21+0800",
-    "tail_rows_total": 6,
-    "tail_rows_settled": 5,
+    "tail_rows_total": 8,
+    "tail_rows_settled": 7,
     "restated_value_fails_gate_now": false
    },
    {
@@ -439,8 +445,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-12-01T21:48:48+0800",
-    "tail_rows_total": 5,
-    "tail_rows_settled": 4,
+    "tail_rows_total": 7,
+    "tail_rows_settled": 6,
     "restated_value_fails_gate_now": false
    },
    {
@@ -455,8 +461,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-12-03T04:43:39+0800",
-    "tail_rows_total": 4,
-    "tail_rows_settled": 3,
+    "tail_rows_total": 6,
+    "tail_rows_settled": 5,
     "restated_value_fails_gate_now": false
    },
    {
@@ -471,8 +477,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-12-04T04:43:54+0800",
-    "tail_rows_total": 3,
-    "tail_rows_settled": 2,
+    "tail_rows_total": 5,
+    "tail_rows_settled": 4,
     "restated_value_fails_gate_now": false
    },
    {
@@ -487,8 +493,8 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-12-06T03:25:11+0800",
-    "tail_rows_total": 2,
-    "tail_rows_settled": 1,
+    "tail_rows_total": 4,
+    "tail_rows_settled": 3,
     "restated_value_fails_gate_now": false
    },
    {
@@ -503,12 +509,44 @@
     "rescaled_known": true,
     "chain_verdict": "broken",
     "restated_at": "2026-12-07T21:07:46+0800",
+    "tail_rows_total": 3,
+    "tail_rows_settled": 2,
+    "restated_value_fails_gate_now": false
+   },
+   {
+    "bar": "2026-12-07",
+    "now_settled": true,
+    "now_provisional": false,
+    "on_row": true,
+    "nav_published": 0.9928954269,
+    "nav_settled": 0.9928924258,
+    "nav_factor_applied": 0.999996977426,
+    "later_rows_rescaled": 1,
+    "rescaled_known": true,
+    "chain_verdict": "broken",
+    "restated_at": "2026-12-08T21:05:54+0800",
+    "tail_rows_total": 2,
+    "tail_rows_settled": 1,
+    "restated_value_fails_gate_now": false
+   },
+   {
+    "bar": "2026-12-08",
+    "now_settled": true,
+    "now_provisional": false,
+    "on_row": true,
+    "nav_published": 0.9999940605,
+    "nav_settled": 0.9999970831,
+    "nav_factor_applied": 1.000003022618,
+    "later_rows_rescaled": 1,
+    "rescaled_known": true,
+    "chain_verdict": "broken",
+    "restated_at": "2026-12-09T20:15:41+0800",
     "tail_rows_total": 1,
     "tail_rows_settled": 0,
     "restated_value_fails_gate_now": false
    }
   ],
-  "n_restated_now_settled": 18,
+  "n_restated_now_settled": 20,
   "chain_measured_on": [
    "2026-11-12",
    "2026-11-13",
@@ -525,7 +563,9 @@
    "2026-12-01",
    "2026-12-02",
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08"
   ],
   "chain_unmeasured_on": [
    "2026-10-29",
@@ -547,11 +587,13 @@
    "2026-12-01",
    "2026-12-02",
    "2026-12-03",
-   "2026-12-04"
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08"
   ],
   "fail_gate_now": [],
-  "settled_bars_policed_now": 31,
-  "ledger_checked_bars_field": 32,
+  "settled_bars_policed_now": 33,
+  "ledger_checked_bars_field": 34,
   "ledger_checked_bars_note": "the ledger's checked_bars counts published bars, not re-derived ones; settled_bars_policed_now is the set this audit makes a claim about",
   "checks": {
    "restated_settled_bars_reproduce": true,
@@ -562,23 +604,23 @@
   "verdict": "restatement_left_a_broken_chain"
  },
  "data_lag_audit": {
-  "as_of": "2026-12-08T09:29:42",
+  "as_of": "2026-12-10T03:28:49",
   "coverage_by_day": {
-   "2026-11-24": 1.0,
-   "2026-11-25": 1.0,
    "2026-11-26": 1.0,
    "2026-11-27": 1.0,
    "2026-11-30": 1.0,
    "2026-12-01": 1.0,
    "2026-12-02": 1.0,
-   "2026-12-03": 0.9994,
-   "2026-12-04": 0.9994,
-   "2026-12-07": 0.9988
+   "2026-12-03": 1.0,
+   "2026-12-04": 1.0,
+   "2026-12-07": 1.0,
+   "2026-12-08": 0.9994,
+   "2026-12-09": 0.9994
   },
-  "detail": "the maintained panel covers every official trading day it should by now; 5 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh530080 (source_ended; last bar 2026-11-12), sh563280 (source_ended; last bar 2026",
-  "ledger_last_bar": "2026-12-07"
+  "detail": "the maintained panel covers every official trading day it should by now; 6 file(s) sit outside the active cohort: 510880_t73 (declared_out_of_scope; last bar 2026-09-22), sh512390 (source_ended; last bar 2026-09-04), sh512970 (no_trade; last bar 2026-12-02), sh530080 (source_ended; last bar 2026-11-",
+  "ledger_last_bar": "2026-12-09"
  },
- "headline": "ledger re-derives clean | 18 published bar(s) restated after publication, 18 of them inside today's settled partition; chain verified on 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04; the record does not say how many later rows moved behind 2026-10-29, 2026-11-03; CHAIN BROKEN on 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04; every restated settled bar re-derives off the panel now",
+ "headline": "ledger re-derives clean | 20 published bar(s) restated after publication, 20 of them inside today's settled partition; chain verified on 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-24, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08; the record does not say how many later rows moved behind 2026-10-29, 2026-11-03; CHAIN BROKEN on 2026-11-12, 2026-11-13, 2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-23, 2026-11-26, 2026-11-27, 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03, 2026-12-04, 2026-12-07, 2026-12-08; every restated settled bar re-derives off the panel now",
  "recommended_rule": "A drift gate may only police SETTLED bars. The newest published bar is provisional until its panel date stops gaining symbols (coverage stable across consecutive runs); while it is provisional, a re-derivation mismatch is expected and must be reported, not frozen on -- and never bought with a history rewrite.",
  "caveats": [
   "Point-in-time coverage at pricing time is not recorded anywhere, so 'the panel was still filling' is inferred from the panel's current shape (post-close arrivals) plus the timestamp of the run that priced the bar, not observed directly.",

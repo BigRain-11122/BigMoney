@@ -19,9 +19,20 @@
       "checks_moved": [
         "Y4_top2_share"
       ],
+      "face": "year_gate",
+      "name": "nobond_base",
+      "top2_share": 0.6998,
+      "top2_share_full_only": 0.7236
+    },
+    {
+      "A": "ADMIT",
+      "P": "CONDITIONAL",
+      "checks_moved": [
+        "Y4_top2_share"
+      ],
       "face": "wrapper_gate",
       "name": "ticket_construction_plain_plus_overlay",
-      "top2_share": 0.6711,
+      "top2_share": 0.6698,
       "top2_share_full_only": 0.7759
     },
     {
@@ -44,18 +55,21 @@
   },
   "counts_by_caliber": {
     "A": {
-      "ADMIT": 7,
-      "CONDITIONAL": 15,
+      "ADMIT": 8,
+      "CAPACITY_LIMITED": 1,
+      "CONDITIONAL": 13,
       "REFUSE": 4
     },
     "B": {
       "ADMIT": 7,
-      "CONDITIONAL": 15,
+      "CAPACITY_LIMITED": 1,
+      "CONDITIONAL": 14,
       "REFUSE": 4
     },
     "P": {
       "ADMIT": 6,
-      "CONDITIONAL": 16,
+      "CAPACITY_LIMITED": 1,
+      "CONDITIONAL": 15,
       "REFUSE": 4
     }
   },
@@ -68,9 +82,20 @@
       "checks_moved": [
         "Y4_top2_share"
       ],
+      "face": "year_gate",
+      "name": "nobond_base",
+      "top2_share": 0.6998,
+      "top2_share_full_only": 0.7236
+    },
+    {
+      "A": "ADMIT",
+      "P": "CONDITIONAL",
+      "checks_moved": [
+        "Y4_top2_share"
+      ],
       "face": "wrapper_gate",
       "name": "ticket_construction_plain_plus_overlay",
-      "top2_share": 0.6711,
+      "top2_share": 0.6698,
       "top2_share_full_only": 0.7759
     },
     {
@@ -96,7 +121,7 @@
       "top2_share_full_only": 0.7176
     }
   ],
-  "generated": "2026-12-08T11:11:42+08:00",
+  "generated": "2026-12-10T14:20:21+08:00",
   "honest": [
     "no repricing and no engine call: every number is recomputed from the years block each receipt already published",
     "caliber P is a proposal; nothing in the chain reads it and production stays on A this round",
@@ -111,28 +136,28 @@
       "calibers": {
         "A": {
           "checks": {
-            "C1_capacity": true,
+            "C1_capacity": false,
             "Y1_positive_years_share": true,
             "Y2_median_positive": true,
             "Y3_worst_year": true,
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 81.2496,
+            "annual_sum": 82.1886,
             "best": 43.0627,
             "median": 7.2967,
             "positive_years": 7,
-            "top2_share": 0.7145,
+            "top2_share": 0.7064,
             "top2_share_full_only": 0.7169,
-            "worst": 0.2734,
+            "worst": 1.2124,
             "worst_full_only": 2.8393,
             "years": 7
           },
-          "verdict": "CONDITIONAL"
+          "verdict": "CAPACITY_LIMITED"
         },
         "B": {
           "checks": {
-            "C1_capacity": true,
+            "C1_capacity": false,
             "Y1_positive_years_share": true,
             "Y2_median_positive": true,
             "Y3_worst_year": true,
@@ -149,28 +174,28 @@
             "worst_full_only": 2.8393,
             "years": 6
           },
-          "verdict": "CONDITIONAL"
+          "verdict": "CAPACITY_LIMITED"
         },
         "P": {
           "checks": {
-            "C1_capacity": true,
+            "C1_capacity": false,
             "Y1_positive_years_share": true,
             "Y2_median_positive": true,
             "Y3_worst_year": true,
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 81.2496,
+            "annual_sum": 82.1886,
             "best": 43.0627,
             "median": 7.2967,
             "positive_years": 7,
-            "top2_share": 0.7145,
+            "top2_share": 0.7064,
             "top2_share_full_only": 0.7169,
-            "worst": 0.2734,
+            "worst": 1.2124,
             "worst_full_only": 2.8393,
             "years": 7
           },
-          "verdict": "CONDITIONAL"
+          "verdict": "CAPACITY_LIMITED"
         }
       },
       "checks_moved_A_to_B": [],
@@ -180,7 +205,7 @@
       "partial_years": [
         "2026"
       ],
-      "published_verdict": "CONDITIONAL",
+      "published_verdict": "CAPACITY_LIMITED",
       "source": "results/etf_book_year_gate/YEAR-GATE.json",
       "years": 7
     },
@@ -192,20 +217,20 @@
             "Y1_positive_years_share": true,
             "Y2_median_positive": true,
             "Y3_worst_year": true,
-            "Y4_top2_share": false
+            "Y4_top2_share": true
           },
           "metrics": {
-            "annual_sum": 112.774,
+            "annual_sum": 113.9146,
             "best": 53.7327,
             "median": 9.5219,
             "positive_years": 7,
-            "top2_share": 0.7069,
+            "top2_share": 0.6998,
             "top2_share_full_only": 0.7236,
             "worst": 2.3313,
             "worst_full_only": 2.3313,
             "years": 7
           },
-          "verdict": "CONDITIONAL"
+          "verdict": "ADMIT"
         },
         "B": {
           "checks": {
@@ -237,11 +262,11 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 112.774,
+            "annual_sum": 113.9146,
             "best": 53.7327,
             "median": 9.5219,
             "positive_years": 7,
-            "top2_share": 0.7069,
+            "top2_share": 0.6998,
             "top2_share_full_only": 0.7236,
             "worst": 2.3313,
             "worst_full_only": 2.3313,
@@ -250,14 +275,18 @@
           "verdict": "CONDITIONAL"
         }
       },
-      "checks_moved_A_to_B": [],
-      "checks_moved_A_to_P": [],
+      "checks_moved_A_to_B": [
+        "Y4_top2_share"
+      ],
+      "checks_moved_A_to_P": [
+        "Y4_top2_share"
+      ],
       "face": "year_gate",
       "name": "nobond_base",
       "partial_years": [
         "2026"
       ],
-      "published_verdict": "CONDITIONAL",
+      "published_verdict": "ADMIT",
       "source": "results/etf_book_year_gate/YEAR-GATE.json",
       "years": 7
     },
@@ -272,11 +301,11 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 63.47,
+            "annual_sum": 63.5,
             "best": 36.34,
             "median": 2.73,
             "positive_years": 6,
-            "top2_share": 0.8046,
+            "top2_share": 0.8043,
             "top2_share_full_only": 0.8137,
             "worst": -1.17,
             "worst_full_only": -1.17,
@@ -314,11 +343,11 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 63.47,
+            "annual_sum": 63.5,
             "best": 36.34,
             "median": 2.73,
             "positive_years": 6,
-            "top2_share": 0.8046,
+            "top2_share": 0.8043,
             "top2_share_full_only": 0.8137,
             "worst": -1.17,
             "worst_full_only": -1.17,
@@ -349,13 +378,13 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 76.1797,
+            "annual_sum": 77.1186,
             "best": 43.0627,
             "median": 5.473,
             "positive_years": 7,
-            "top2_share": 0.7621,
+            "top2_share": 0.7528,
             "top2_share_full_only": 0.7879,
-            "worst": 0.2734,
+            "worst": 1.2124,
             "worst_full_only": 2.8393,
             "years": 7
           },
@@ -391,13 +420,13 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 76.1797,
+            "annual_sum": 77.1186,
             "best": 43.0627,
             "median": 5.473,
             "positive_years": 7,
-            "top2_share": 0.7621,
+            "top2_share": 0.7528,
             "top2_share_full_only": 0.7879,
-            "worst": 0.2734,
+            "worst": 1.2124,
             "worst_full_only": 2.8393,
             "years": 7
           },
@@ -427,13 +456,13 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 76.0196,
+            "annual_sum": 76.9586,
             "best": 43.0627,
             "median": 5.473,
             "positive_years": 7,
-            "top2_share": 0.7637,
+            "top2_share": 0.7544,
             "top2_share_full_only": 0.7879,
-            "worst": 0.2734,
+            "worst": 1.2124,
             "worst_full_only": 2.8393,
             "years": 7
           },
@@ -469,13 +498,13 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 76.0196,
+            "annual_sum": 76.9586,
             "best": 43.0627,
             "median": 5.473,
             "positive_years": 7,
-            "top2_share": 0.7637,
+            "top2_share": 0.7544,
             "top2_share_full_only": 0.7879,
-            "worst": 0.2734,
+            "worst": 1.2124,
             "worst_full_only": 2.8393,
             "years": 7
           },
@@ -505,11 +534,11 @@
             "Y4_top2_share": true
           },
           "metrics": {
-            "annual_sum": 44.5804,
+            "annual_sum": 44.6649,
             "best": 23.1362,
-            "median": 3.2566,
+            "median": 3.3411,
             "positive_years": 7,
-            "top2_share": 0.6711,
+            "top2_share": 0.6698,
             "top2_share_full_only": 0.7759,
             "worst": 2.4039,
             "worst_full_only": 2.4039,
@@ -547,11 +576,11 @@
             "Y4_top2_share": false
           },
           "metrics": {
-            "annual_sum": 44.5804,
+            "annual_sum": 44.6649,
             "best": 23.1362,
-            "median": 3.2566,
+            "median": 3.3411,
             "positive_years": 7,
-            "top2_share": 0.6711,
+            "top2_share": 0.6698,
             "top2_share_full_only": 0.7759,
             "worst": 2.4039,
             "worst_full_only": 2.4039,

@@ -1,7 +1,7 @@
 {
  "face": "etf_book_supply_gate_decision",
  "question": "two receipts read separately -- does the caliber dispute (r1445) and the blind ruler (r1444) combine into one answer for the 2026-11-11 rebalance?",
- "generated": "2026-12-10T01:35:11+0800",
+ "generated": "2026-12-10T14:20:21+0800",
  "evidence_cutoff": "2026-12-09",
  "forward": {
   "composite": "RULER_BLIND",
@@ -29,14 +29,16 @@
   {
    "face": "year_gate",
    "name": "nobond_base",
-   "class": "INVARIANT",
+   "class": "MOVES_ON_BLIND_CHECK",
    "words": {
-    "A": "CONDITIONAL",
+    "A": "ADMIT",
     "B": "CONDITIONAL",
     "P": "CONDITIONAL"
    },
-   "moving_checks": [],
-   "reason": "the calendar word is identical under all three calibers"
+   "moving_checks": [
+    "Y4_top2_share"
+   ],
+   "reason": "word moves on Y4_top2_share; every moving check reads RULER_BLIND"
   },
   {
    "face": "year_gate",
@@ -350,15 +352,16 @@
    "calendar_state": "UNADJUDICABLE_PHASE",
    "calendar_sentence": "years_for_half median 2 vs line 3 (FAIL) -- refused on all 5 phases",
    "failing_checks": [
-    "Y4_top2_share"
+    "Y4_top2_share",
+    "C1_capacity"
    ],
-   "top2_share_frac_A": 0.7119,
+   "top2_share_frac_A": 0.7064,
    "top2_share_frac_full_only": 0.7169,
-   "top2_share_pct_A": 71.19,
+   "top2_share_pct_A": 70.64,
    "top2_share_pct_full_only": 71.69,
    "nav_cny": 1000000.0,
-   "book_weight": 0.431646,
-   "book_amount_cny": 431230.7,
+   "book_weight": 0.402137,
+   "book_amount_cny": 401811.1,
    "names_in_ticket": 5
   },
   "money_constructions_that_are_gifts": [
@@ -399,9 +402,9 @@
      "path": "results/capital_union_decision.json",
      "field": "etf_book.ticket_verdict",
      "word": "TRADABLE_AT_1000000",
-     "evidence_cutoff": "2026-12-08",
+     "evidence_cutoff": "2026-12-09",
      "asof_bar": null,
-     "sha16": "4a582276ffc55856"
+     "sha16": "91585a4f1a2b57f7"
     }
    ]
   },
@@ -427,6 +430,18 @@
    }
   ],
   "gift_arms": [
+   {
+    "face": "year_gate",
+    "name": "nobond_base",
+    "words": {
+     "A": "ADMIT",
+     "B": "CONDITIONAL",
+     "P": "CONDITIONAL"
+    },
+    "moving_checks": [
+     "Y4_top2_share"
+    ]
+   },
    {
     "face": "wrapper_gate",
     "name": "ticket_construction_plain_plus_overlay",
@@ -466,9 +481,9 @@
   ],
   "floored_arms": [],
   "class_counts": {
-   "INVARIANT": 22,
+   "INVARIANT": 21,
    "MOVES_ON_CONTROL_ONLY": 1,
-   "MOVES_ON_BLIND_CHECK": 3,
+   "MOVES_ON_BLIND_CHECK": 4,
    "MOVES_ON_SEEN_CHECK": 0,
    "UNREADABLE": 0
   },
@@ -491,7 +506,7 @@
  "sources": {
   "caliber": {
    "path": "results/etf_book_partial_year_caliber/CALIBER.json",
-   "sha16": "bbede4dbdee81362"
+   "sha16": "8e91b23d2083c462"
   },
   "forward": {
    "path": "results/etf_book_ruler_forward/RULER-FORWARD.json",
@@ -499,7 +514,7 @@
   },
   "gap": {
    "path": "results/etf_book_execution_admission_gap.json",
-   "sha16": "bfd346af65897986"
+   "sha16": "fc0af64d95cf027d"
   },
   "wrapper": {
    "path": "results/etf_book_year_gate/WRAPPER-GATE.json",
