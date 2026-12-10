@@ -2210,7 +2210,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-"round_no": 2713,
+"round_no": 2714,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3996,5 +3996,19 @@
     "s6": "the 17:32 slice died after leg 481/536 (budget); status showed INTERRUPTED, no IN_FLIGHT; new detached slice charged against round 2676 at 18:00 (pythonw Tools/run_chain_detached.py results/_s6chain_r2713.out.txt 2676 60 600, pid 24556), leg 486/536 at close; the new leg sits at the end of the 536-leg table",
     "s7": "state round_no 2712->2713 (byte-level value patch + single-record insert, CRLF preserved, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled tasks parked per CEO 2026-10-17 cleanup order",
     "next": "(a) the ladder's excess top-2 (2022+2023) is defence in the two crash years -- ask whether the Y4 gate should be read on the excess face at all, as its own prereg, not as a patch; (b) the width book's excess leans on 2025+2026 while the ladder's leans on 2022-2023: measure both on rolling 24m windows to see which shape is durable; (c) register the ladder face in the smoke suite roster and let the live chain slice reach the new leg"
+  },
+  "r2714": {
+    "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+    "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main cdf15c9327 at open); orphans=0 (py_faces=9, killed=[]); contention rc=3 CONTENTION (2 interactive hosts 8656/4568 alive, 72 shared faces written by another host before the round) -> new-file-only landing, no shared face, no S6 chain rerun (r1907)",
+    "s1_smoke": "SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) reused per r2412, no second suite",
+    "s05": "fleet/orders 119 vs ack 380 -> unacked=[]; inbox unread 0; group decisions.md not re-read this round (contention: shared faces read-only)",
+    "product": "scripts/etf_book_rolling_excess_shape.py + results/etf_book_rolling_excess_shape.json + research/ETF_BOOK_ROLLING_EXCESS_SHAPE.md + qa/rolling-excess-shape-r2714.md",
+    "product_read": "r2712/r2713 left two books with concentrated excess in different years (width 2025+2026 65.04%, ladder 2022+2023 95.21%). Rolling a 24-month window (504 bars, 21-bar step) over each book against two benchmarks: the width book is positive in 57/57 windows (median +8.97pp, best 3 windows only 12% of total) and in 3/3 disjoint two-year segments; the ladder is positive in 49/57 (86%, median +7.69pp) but only 2/3 disjoint segments -- its first segment (2020-01 -> 2022-01) is -8.02pp vs pool equal weight. So the width book's excess is an edge in every segment while the ladder's excess begins after 2022. Verdict WIDTH_IS_EDGE_LADDER_IS_NOT.",
+    "verify": "selftest 14/14 PASS; run rc0 51.5s (both books reproduce: width cagr 0.129->0.1289 drift 0.0001, sharpe 0.903->0.903 drift 0.0; ladder 7 rungs, max ceiling gap 0.0 CNY); check rc0 CHECK OK verdict=WIDTH_IS_EDGE_LADDER_IS_NOT; render rc0 (5,389B page)",
+    "self_caught": "(a) L4 fixture used a linear ramp as benchmark, so no two windows share the same ratio -- rebuilt with two geometric legs; (b) L5 asserted MIXED on a row that is EDGE_THROUGHOUT by its own numbers; (c) the page header said 'best 5 windows' from 5% of 57 rounded while the metrics use ceil -> 3; now prints the actual k",
+    "guard": "pool_dualrun ZERO-DRIFT (750, streak 51, cutoff 2026-12-09 05:03:19); py_watermark py_low_board_clear (cpu 18%, py 0%, board clear); attrition CLEAN (4 ledgers, 3 historical shrinks healed); compute_audit skipped this round (writes a shared face; contention)",
+    "s6": "not run: contention rc=3 forbids shared-face edits; the new leg is NOT registered in Tools/s6_chain_bmc.py nor in the smoke leg table this round (deliberate, landed as new files only)",
+    "s7": "state round_no 2713->2714 (byte-level value patch + single-record insert, CRLF preserved, no BOM, json.loads self-proof); heartbeat via heartbeat_write apply + gpu_face apply (merge-only); scheduled tasks parked per CEO 2026-10-17 cleanup order",
+    "next": "put the two answers side by side into an executable choice: the width book is positive in every disjoint segment but its absolute Y4 still refuses; decide (own prereg) whether the production candidate is the width book with a calendar overlay or the ladder rung 6 with a post-2022 entry rule, within 48h"
   }
 }
