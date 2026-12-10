@@ -1,7 +1,7 @@
 {
  "artifact": "results/etf_book_face_readers.json",
  "question": "for each face of the 'etf_book' family, is any reader outside the family line?",
- "generated": "2026-12-10T08:21:53+08:00",
+ "generated": "2026-12-10T08:25:38+08:00",
  "evidence_cutoff": "2026-12-10",
  "evidence_cutoff_src": "max over family faces (face_field>file_mtime)",
  "prefix": "etf_book",
@@ -10,6 +10,7 @@
  "n_has_production_reader": 64,
  "verdict": "FAMILY_MOSTLY_SELF_REFERENTIAL",
  "note": "SIBLING readers are the science chain: probe B reads probe A's face as a repro input. They prove the face is reproducible, not that anything consumes the answer.",
+ "scope_note": "Scope is the filename prefix only. The parent books of this line (etf_nobond_vt.json, etf_equity_alpha.json, etf_robust_pf.json) do not carry the prefix and are NOT counted here even though they are the heavily-read faces; a 'no reader' row below therefore says the probe's answer went nowhere, not that the line has no production book.",
  "rows": [
   {
    "face": "results/etf_book_2025_repro.json",

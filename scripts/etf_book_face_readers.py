@@ -158,6 +158,12 @@ def build(root=ROOT, prefix="etf_book"):
             "SIBLING readers are the science chain: probe B reads probe A's face as a repro "
             "input. They prove the face is reproducible, not that anything consumes the answer."
         ),
+        "scope_note": (
+            "Scope is the filename prefix only. The parent books of this line (etf_nobond_vt.json, "
+            "etf_equity_alpha.json, etf_robust_pf.json) do not carry the prefix and are NOT counted here "
+            "even though they are the heavily-read faces; a 'no reader' row below therefore says the "
+            "probe's answer went nowhere, not that the line has no production book."
+        ),
         "rows": rows,
     }
 

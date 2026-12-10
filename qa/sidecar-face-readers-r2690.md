@@ -37,8 +37,12 @@ python scripts/etf_book_face_readers.py check        # CHECK OK faces=337
 | `etf_book_width_year_gate.json` | NO_PRODUCTION_READER | 同上 |
 | `etf_book_year_outlier_loo.json` | NO_PRODUCTION_READER | 同上 |
 | `etf_book_capacity_year_frontier.json` | NO_PRODUCTION_READER | 3 refs = 自己 + 两个后继探针（r2688/r2689 拿它做输入） |
-| `etf_book_nobond_vt.json` | HAS_PRODUCTION_READER | 60 refs（其中 S6 链与多本纸盘） |
 | `etf_book_idle_cash.json` | HAS_PRODUCTION_READER | `ceo_live_usage.py` / `bench_bond_defensive.py` |
+| `etf_book_premium_leak.json` | HAS_PRODUCTION_READER | `ceo_live_usage.py` / `daily_report.py` |
+
+**射程声明（本表只覆盖 `etf_book*` 前缀）**：这条线的三本母本面**不带前缀、不在本表内**，而它们恰恰是
+重接线面——`etf_nobond_vt` 69 个代码文件引用（含 3 条冒烟腿）、`etf_equity_alpha` 246 个、
+`etf_robust_pf` 171 个。所以上面的「无读者」只说明**探针的答案没人用**，不说明这条线没有生产书。
 
 族内最常见的外部读者：`ceo_live_usage.py`、`daily_report.py`、`candidate_year_gate_phases.py`、
 `supply_calendar_face.py`、`capital_placement*.py`。
@@ -70,3 +74,8 @@ python scripts/etf_book_face_readers.py check        # CHECK OK faces=337
 第一次 `run` 时普查器按其文档同时重写了共享面 `research/FACE_CONSUMER_CENSUS.md` 与
 `results/face_consumer_census.json`——本轮处于 CONTENTION（rc3，禁改共享面），已立即
 `git checkout --` 复原两文件，`git status` 复核零残留。此后所有普查只走内存 + `--out` 新文件。
+
+**第二处自捕（本文件初版写错的名字）**：初版把母本面写成 `etf_book_nobond_vt.json`（不存在的名字，
+真名 `etf_nobond_vt.json`），并误称它在本族射程内——它不以 `etf_book` 开头，压根不进本表；
+初版「60 refs」也是普查口径，实测按 `scripts`+`Tools` 全量计为 **69 个代码文件 + 3 条冒烟腿**。
+已改为实测值并补射程声明；脚本 `scope_note` 字段同步写入，`selftest 14/14` / `check` 复跑通过。
