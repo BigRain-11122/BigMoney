@@ -215,6 +215,15 @@ LEGS = [
     ("etf_book_forward_ticket",
      ["python", "scripts/etf_book_forward_ticket.py", "check"],
      ["python", "scripts/etf_book_forward_ticket.py", "run"]),
+    # r2700: r2699 gave the tracked 12-name book a sheet; nobody then asked what capital that
+    # sheet can carry. This leg answers it with the r2696 thin-day ruler imported (5% of the
+    # thinnest traded value in 120 sessions), normalised into a ceiling, and quotes the desk
+    # sheet's own published ceiling beside it as ANOTHER book (r1580: printed side by side,
+    # never merged). Its check re-derives every per-name ceiling from the ticket + panel and
+    # refuses a verdict that does not follow them; a moved ticket is STALE = self-heal.
+    ("etf_book_forward_capacity",
+     ["python", "scripts/etf_book_forward_capacity.py", "check"],
+     ["python", "scripts/etf_book_forward_capacity.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

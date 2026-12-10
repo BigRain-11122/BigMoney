@@ -18364,7 +18364,13 @@ def _finish() -> int:
             # into the held->pending switch. Its check re-derives the lot arithmetic from the
             # sheet (drift = red) and holds the ledger's sha16 (moved ledger = STALE).
             ("the 12-name ledger has its own whole-lot sheet",
-             [sys.executable, "scripts/etf_book_forward_ticket.py", "check"])):
+             [sys.executable, "scripts/etf_book_forward_ticket.py", "check"]),
+            # r2700: the sheet above has a name and an amount per leg, and the page still had
+            # no answer to "how much money can this book take". Its check recomputes every
+            # per-name ceiling from the ticket's own weights, so a drifted ceiling or a
+            # verdict that stops following the numbers goes red here.
+            ("the tracked book's capacity ceiling is on the page",
+             [sys.executable, "scripts/etf_book_forward_capacity.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

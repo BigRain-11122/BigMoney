@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2699,
+  "round_no": 2700,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3892,5 +3892,14 @@
       "self_caught": "(1) dominance was first computed over all 16 cells, letting two cells that cannot carry 20M (util 145%/111%) 'dominate' the throughput champion -> restricted to carriers; (2) selftest L9 put a DENY cell in best_funded and caught my misread of the decomposition; (3) the ladder sort key pushed the no-vol-target baseline last, flipping every exchange-rate sign (L10); (4) default args bound the paths at import so the STALE branch could not be exercised at all -> resolved at call time, now rc1",
       "s6": "detached slice charged against round 2676 at 08:36 (pythonw Tools/run_chain_detached.py, 20 legs/540s)",
       "s7": "state 2689->2690 (line-level patch, CRLF, no BOM); heartbeat via heartbeat_write apply (merge-only)"
-    }
+    },
+  "r2700": {
+    "product": "scripts/etf_book_forward_capacity.py + results/etf_book_forward_capacity.json + research/ETF_BOOK_FORWARD_CAPACITY.md + qa/forward-capacity-r2700.md",
+    "read": "the book with a track record can take 1,793,888 CNY at the 5% thin-day line (binding 159549, thinnest day 2026-08-13 traded 2,517,470); 1M uses 55.74% of the ceiling, 3M already breaches 167.23%; the desk's 5-name sheet is quoted beside it at 13,881,650 as ANOTHER book, never compared as a ranking",
+    "verify": "selftest ALL PASS (18 legs); run rc0 ORDER_FITS_INSIDE_CEILING; check CHECK OK (per-name ceilings re-derived, verdict recomputed, peer quote un-stale)",
+    "self_caught": "(a) a ceiling published in whole yuan made capital==ceiling read as a 1.6e-8 breach -> verdict_at_capital subtracts CEILING_EPS 0.5 CNY (r2697 same lesson), legs pin exact-fit and 10%-over; (b) k_allow above 1 printed as a 151.1860% weight -> k_allow_unbounded flag, page prints \"unbounded (anything under 1.0 fits)\"",
+    "s6": "chain driven by the peer host; new leg check rc0 standalone; s6_chain_bmc --selftest 20/20 PASS (524 legs unique)",
+    "s7": "state 2699->2700 (line-level patch, CRLF, no BOM); heartbeat via heartbeat_write apply (merge-only)",
+    "next": "(a) the same ceiling read on the switch ticket (sells only) so a rebalance is priced, not just a fresh buy; (b) 159549 is the whole story -- ask whether a 12-name book that drops it still carries its excess; (c) wire the ceiling into the CEO page section that prints the sheet"
+  }
 }
