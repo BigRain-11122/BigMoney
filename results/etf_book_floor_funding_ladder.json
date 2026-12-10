@@ -1,0 +1,842 @@
+{
+ "artifact": "results/etf_book_floor_funding_ladder.json",
+ "question": "At exactly the one-day capacity floor, which cell earns the most, what does it risk in CNY, and what does the next cell cost?",
+ "evidence_cutoff": "2026-12-09",
+ "tape_bar": "2026-12-09",
+ "sources": {
+  "frontier": {
+   "path": "results/etf_book_capacity_year_frontier.json",
+   "cutoff": "2026-12-09",
+   "verdict": "NO_CELL_HOLDS_BOTH_WORDS"
+  },
+  "admission": {
+   "path": "results/etf_book_admission_rulers.json",
+   "cutoff": "2026-12-09",
+   "verdict": "THE_RULERS_SPLIT_THE_GRID"
+  }
+ },
+ "floor": {
+  "cny": 20000000.0,
+  "owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
+  "capital_read": 20000000.0
+ },
+ "grid": {
+  "n_hold": [
+   20,
+   30,
+   35,
+   40
+  ],
+  "vol_targets": [
+   0.08,
+   0.1,
+   0.12
+  ],
+  "n_cells": 16
+ },
+ "cells": [
+  {
+   "cell": "N20_R20",
+   "n_hold": 20,
+   "vol_target": null,
+   "cagr_pct": 12.66,
+   "maxdd_pct": -22.37,
+   "throughput_cny": 1746757.17,
+   "worst_year_pct": -11.4756,
+   "top2_share": 0.7147,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 13797450.0,
+   "carries_floor": false,
+   "utilization": 1.449543,
+   "headroom_cny": -6202550.0,
+   "annual_profit_cny": 2532000.0,
+   "drawdown_cny": -4474000.0,
+   "mar": 0.565937,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CAPACITY_LIMITED",
+   "in_funding_set": false,
+   "eligibility": "CANNOT_CARRY_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": null,
+   "dominated_by_funded": [],
+   "on_pareto_funded": null
+  },
+  {
+   "cell": "N20_R20_VT08",
+   "n_hold": 20,
+   "vol_target": 0.08,
+   "cagr_pct": 7.06,
+   "maxdd_pct": -19.35,
+   "throughput_cny": 1282743.33,
+   "worst_year_pct": -10.5585,
+   "top2_share": 0.8067,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 18169169.0,
+   "carries_floor": false,
+   "utilization": 1.100766,
+   "headroom_cny": -1830831.0,
+   "annual_profit_cny": 1412000.0,
+   "drawdown_cny": -3870000.0,
+   "mar": 0.364858,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CAPACITY_LIMITED",
+   "in_funding_set": false,
+   "eligibility": "CANNOT_CARRY_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": null,
+   "dominated_by_funded": [],
+   "on_pareto_funded": null
+  },
+  {
+   "cell": "N20_R20_VT10",
+   "n_hold": 20,
+   "vol_target": 0.1,
+   "cagr_pct": 8.7,
+   "maxdd_pct": -21.32,
+   "throughput_cny": 1376075.69,
+   "worst_year_pct": -11.3361,
+   "top2_share": 0.7917,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 15816962.0,
+   "carries_floor": false,
+   "utilization": 1.264465,
+   "headroom_cny": -4183038.0,
+   "annual_profit_cny": 1740000.0,
+   "drawdown_cny": -4264000.0,
+   "mar": 0.408068,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CAPACITY_LIMITED",
+   "in_funding_set": false,
+   "eligibility": "CANNOT_CARRY_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": null,
+   "dominated_by_funded": [],
+   "on_pareto_funded": null
+  },
+  {
+   "cell": "N20_R20_VT12",
+   "n_hold": 20,
+   "vol_target": 0.12,
+   "cagr_pct": 10.27,
+   "maxdd_pct": -22.02,
+   "throughput_cny": 1592754.89,
+   "worst_year_pct": -11.3172,
+   "top2_share": 0.768,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 15508811.0,
+   "carries_floor": false,
+   "utilization": 1.28959,
+   "headroom_cny": -4491189.0,
+   "annual_profit_cny": 2054000.0,
+   "drawdown_cny": -4404000.0,
+   "mar": 0.466394,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CAPACITY_LIMITED",
+   "in_funding_set": false,
+   "eligibility": "CANNOT_CARRY_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": null,
+   "dominated_by_funded": [],
+   "on_pareto_funded": null
+  },
+  {
+   "cell": "N30_R20",
+   "n_hold": 30,
+   "vol_target": null,
+   "cagr_pct": 12.86,
+   "maxdd_pct": -25.12,
+   "throughput_cny": 2318836.88,
+   "worst_year_pct": -14.1168,
+   "top2_share": 0.7992,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 18031391.0,
+   "carries_floor": false,
+   "utilization": 1.109177,
+   "headroom_cny": -1968609.0,
+   "annual_profit_cny": 2572000.0,
+   "drawdown_cny": -5024000.0,
+   "mar": 0.511943,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CAPACITY_LIMITED",
+   "in_funding_set": false,
+   "eligibility": "CANNOT_CARRY_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": null,
+   "dominated_by_funded": [],
+   "on_pareto_funded": null
+  },
+  {
+   "cell": "N30_R20_VT08",
+   "n_hold": 30,
+   "vol_target": 0.08,
+   "cagr_pct": 6.13,
+   "maxdd_pct": -19.97,
+   "throughput_cny": 1451884.62,
+   "worst_year_pct": -12.1081,
+   "top2_share": 0.9051,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 23684904.0,
+   "carries_floor": true,
+   "utilization": 0.84442,
+   "headroom_cny": 3684904.0,
+   "annual_profit_cny": 1226000.0,
+   "drawdown_cny": -3994000.0,
+   "mar": 0.30696,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CONDITIONAL",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": true,
+   "dominated_by_funded": [],
+   "on_pareto_funded": true
+  },
+  {
+   "cell": "N30_R20_VT10",
+   "n_hold": 30,
+   "vol_target": 0.1,
+   "cagr_pct": 7.86,
+   "maxdd_pct": -23.12,
+   "throughput_cny": 1727616.52,
+   "worst_year_pct": -13.5725,
+   "top2_share": 0.8662,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 21979854.0,
+   "carries_floor": true,
+   "utilization": 0.909924,
+   "headroom_cny": 1979854.0,
+   "annual_profit_cny": 1572000.0,
+   "drawdown_cny": -4624000.0,
+   "mar": 0.339965,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CONDITIONAL",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": true,
+   "dominated_by_funded": [],
+   "on_pareto_funded": true
+  },
+  {
+   "cell": "N30_R20_VT12",
+   "n_hold": 30,
+   "vol_target": 0.12,
+   "cagr_pct": 9.78,
+   "maxdd_pct": -24.36,
+   "throughput_cny": 2053480.49,
+   "worst_year_pct": -14.0464,
+   "top2_share": 0.8215,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 20996733.0,
+   "carries_floor": true,
+   "utilization": 0.952529,
+   "headroom_cny": 996733.0,
+   "annual_profit_cny": 1956000.0,
+   "drawdown_cny": -4872000.0,
+   "mar": 0.401478,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CONDITIONAL",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": true,
+   "dominated_by_funded": [],
+   "on_pareto_funded": true
+  },
+  {
+   "cell": "N35_R20",
+   "n_hold": 35,
+   "vol_target": null,
+   "cagr_pct": 12.89,
+   "maxdd_pct": -26.08,
+   "throughput_cny": 2682247.23,
+   "worst_year_pct": -15.4594,
+   "top2_share": 0.7952,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 20808745.0,
+   "carries_floor": true,
+   "utilization": 0.961134,
+   "headroom_cny": 808745.0,
+   "annual_profit_cny": 2578000.0,
+   "drawdown_cny": -5216000.0,
+   "mar": 0.494248,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "REFUSE",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [],
+   "on_pareto": true,
+   "dominated_by_funded": [],
+   "on_pareto_funded": true
+  },
+  {
+   "cell": "N35_R20_VT08",
+   "n_hold": 35,
+   "vol_target": 0.08,
+   "cagr_pct": 5.91,
+   "maxdd_pct": -20.58,
+   "throughput_cny": 1604887.92,
+   "worst_year_pct": -13.1339,
+   "top2_share": 0.9142,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 27155464.0,
+   "carries_floor": true,
+   "utilization": 0.7365,
+   "headroom_cny": 7155464.0,
+   "annual_profit_cny": 1182000.0,
+   "drawdown_cny": -4116000.0,
+   "mar": 0.287172,
+   "admission": "DENY",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CONDITIONAL",
+   "in_funding_set": false,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [
+    "N30_R20_VT08"
+   ],
+   "on_pareto": false,
+   "dominated_by_funded": [],
+   "on_pareto_funded": null
+  },
+  {
+   "cell": "N35_R20_VT10",
+   "n_hold": 35,
+   "vol_target": 0.1,
+   "cagr_pct": 7.48,
+   "maxdd_pct": -24.38,
+   "throughput_cny": 1759562.14,
+   "worst_year_pct": -15.4164,
+   "top2_share": 0.8824,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 23523558.0,
+   "carries_floor": true,
+   "utilization": 0.850212,
+   "headroom_cny": 3523558.0,
+   "annual_profit_cny": 1496000.0,
+   "drawdown_cny": -4876000.0,
+   "mar": 0.306809,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "REFUSE",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [
+    "N30_R20_VT10",
+    "N30_R20_VT12"
+   ],
+   "on_pareto": false,
+   "dominated_by_funded": [
+    "N30_R20_VT10",
+    "N30_R20_VT12"
+   ],
+   "on_pareto_funded": false
+  },
+  {
+   "cell": "N35_R20_VT12",
+   "n_hold": 35,
+   "vol_target": 0.12,
+   "cagr_pct": 9.44,
+   "maxdd_pct": -25.76,
+   "throughput_cny": 2118531.88,
+   "worst_year_pct": -15.7477,
+   "top2_share": 0.8298,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 22442075.0,
+   "carries_floor": true,
+   "utilization": 0.891183,
+   "headroom_cny": 2442075.0,
+   "annual_profit_cny": 1888000.0,
+   "drawdown_cny": -5152000.0,
+   "mar": 0.36646,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "REFUSE",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [
+    "N30_R20_VT12"
+   ],
+   "on_pareto": false,
+   "dominated_by_funded": [
+    "N30_R20_VT12"
+   ],
+   "on_pareto_funded": false
+  },
+  {
+   "cell": "N40_R20",
+   "n_hold": 40,
+   "vol_target": null,
+   "cagr_pct": 12.46,
+   "maxdd_pct": -26.66,
+   "throughput_cny": 2859901.93,
+   "worst_year_pct": -16.2181,
+   "top2_share": 0.8065,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 22952664.0,
+   "carries_floor": true,
+   "utilization": 0.871359,
+   "headroom_cny": 2952664.0,
+   "annual_profit_cny": 2492000.0,
+   "drawdown_cny": -5332000.0,
+   "mar": 0.467367,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "REFUSE",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [
+    "N35_R20"
+   ],
+   "on_pareto": false,
+   "dominated_by_funded": [
+    "N35_R20"
+   ],
+   "on_pareto_funded": false
+  },
+  {
+   "cell": "N40_R20_VT08",
+   "n_hold": 40,
+   "vol_target": 0.08,
+   "cagr_pct": 5.61,
+   "maxdd_pct": -20.49,
+   "throughput_cny": 1771380.73,
+   "worst_year_pct": -13.0878,
+   "top2_share": 0.9372,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 31575414.0,
+   "carries_floor": true,
+   "utilization": 0.633404,
+   "headroom_cny": 11575414.0,
+   "annual_profit_cny": 1122000.0,
+   "drawdown_cny": -4098000.0,
+   "mar": 0.273792,
+   "admission": "DENY",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "CONDITIONAL",
+   "in_funding_set": false,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [
+    "N30_R20_VT08"
+   ],
+   "on_pareto": false,
+   "dominated_by_funded": [],
+   "on_pareto_funded": null
+  },
+  {
+   "cell": "N40_R20_VT10",
+   "n_hold": 40,
+   "vol_target": 0.1,
+   "cagr_pct": 7.11,
+   "maxdd_pct": -24.47,
+   "throughput_cny": 1928540.79,
+   "worst_year_pct": -15.5773,
+   "top2_share": 0.9005,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 27124343.0,
+   "carries_floor": true,
+   "utilization": 0.737345,
+   "headroom_cny": 7124343.0,
+   "annual_profit_cny": 1422000.0,
+   "drawdown_cny": -4894000.0,
+   "mar": 0.29056,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "REFUSE",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [
+    "N30_R20_VT10",
+    "N30_R20_VT12",
+    "N35_R20_VT10"
+   ],
+   "on_pareto": false,
+   "dominated_by_funded": [
+    "N30_R20_VT10",
+    "N30_R20_VT12",
+    "N35_R20_VT10"
+   ],
+   "on_pareto_funded": false
+  },
+  {
+   "cell": "N40_R20_VT12",
+   "n_hold": 40,
+   "vol_target": 0.12,
+   "cagr_pct": 8.88,
+   "maxdd_pct": -26.17,
+   "throughput_cny": 2242608.04,
+   "worst_year_pct": -16.3365,
+   "top2_share": 0.8496,
+   "capital_cny": 20000000.0,
+   "aum_5pct": 25254595.0,
+   "carries_floor": true,
+   "utilization": 0.791935,
+   "headroom_cny": 5254595.0,
+   "annual_profit_cny": 1776000.0,
+   "drawdown_cny": -5234000.0,
+   "mar": 0.33932,
+   "admission": "ADMIT",
+   "admission_veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ],
+   "year_axis": "REFUSE",
+   "in_funding_set": true,
+   "eligibility": "CARRIES_THE_FLOOR",
+   "dominated_by": [
+    "N30_R20_VT12",
+    "N35_R20",
+    "N35_R20_VT12"
+   ],
+   "on_pareto": false,
+   "dominated_by_funded": [
+    "N30_R20_VT12",
+    "N35_R20",
+    "N35_R20_VT12"
+   ],
+   "on_pareto_funded": false
+  }
+ ],
+ "funding": {
+  "carriers": [
+   "N30_R20_VT08",
+   "N30_R20_VT10",
+   "N30_R20_VT12",
+   "N35_R20",
+   "N35_R20_VT08",
+   "N35_R20_VT10",
+   "N35_R20_VT12",
+   "N40_R20",
+   "N40_R20_VT08",
+   "N40_R20_VT10",
+   "N40_R20_VT12"
+  ],
+  "funded": [
+   "N30_R20_VT08",
+   "N30_R20_VT10",
+   "N30_R20_VT12",
+   "N35_R20",
+   "N35_R20_VT10",
+   "N35_R20_VT12",
+   "N40_R20",
+   "N40_R20_VT10",
+   "N40_R20_VT12"
+  ],
+  "funded_pareto": [
+   "N30_R20_VT08",
+   "N30_R20_VT10",
+   "N30_R20_VT12",
+   "N35_R20"
+  ],
+  "money_cell": "N35_R20",
+  "money_cell_profit_cny": 2578000.0,
+  "money_cell_drawdown_cny": -5216000.0,
+  "money_cell_utilization": 0.961134,
+  "money_cell_headroom_cny": 808745.0
+ },
+ "pareto": {
+  "cells": [
+   "N30_R20_VT08",
+   "N30_R20_VT10",
+   "N30_R20_VT12",
+   "N35_R20"
+  ],
+  "n": 4,
+  "word": "SOME_FUNDABLE_CELLS_ARE_DOMINATED_AT_THIS_CAPITAL"
+ },
+ "price": {
+  "best_all": {
+   "cell": "N35_R20",
+   "annual_profit_cny": 2578000.0
+  },
+  "best_floor": {
+   "cell": "N35_R20",
+   "annual_profit_cny": 2578000.0
+  },
+  "best_funded": {
+   "cell": "N35_R20",
+   "annual_profit_cny": 2578000.0
+  },
+  "n_carriers": 11,
+  "n_funded": 9,
+  "price_of_floor_cny": 0.0,
+  "price_of_admission_cny": 0.0
+ },
+ "exchange": {
+  "steps": [
+   {
+    "width": 20,
+    "from": "N20_R20",
+    "to": "N20_R20_VT08",
+    "d_profit_cny": -1120000.0,
+    "d_worst_year_pp": 0.9171,
+    "d_maxdd_pp": 3.02,
+    "d_capacity_cny": 4371719.0,
+    "cny_per_worst_year_pp": -1221240.87,
+    "to_admission": "ADMIT",
+    "to_carries_floor": false
+   },
+   {
+    "width": 20,
+    "from": "N20_R20_VT08",
+    "to": "N20_R20_VT10",
+    "d_profit_cny": 328000.0,
+    "d_worst_year_pp": -0.7776,
+    "d_maxdd_pp": -1.97,
+    "d_capacity_cny": -2352207.0,
+    "cny_per_worst_year_pp": -421810.7,
+    "to_admission": "ADMIT",
+    "to_carries_floor": false
+   },
+   {
+    "width": 20,
+    "from": "N20_R20_VT10",
+    "to": "N20_R20_VT12",
+    "d_profit_cny": 314000.0,
+    "d_worst_year_pp": 0.0189,
+    "d_maxdd_pp": -0.7,
+    "d_capacity_cny": -308151.0,
+    "cny_per_worst_year_pp": 16613756.61,
+    "to_admission": "ADMIT",
+    "to_carries_floor": false
+   },
+   {
+    "width": 30,
+    "from": "N30_R20",
+    "to": "N30_R20_VT08",
+    "d_profit_cny": -1346000.0,
+    "d_worst_year_pp": 2.0087,
+    "d_maxdd_pp": 5.15,
+    "d_capacity_cny": 5653513.0,
+    "cny_per_worst_year_pp": -670085.13,
+    "to_admission": "ADMIT",
+    "to_carries_floor": true
+   },
+   {
+    "width": 30,
+    "from": "N30_R20_VT08",
+    "to": "N30_R20_VT10",
+    "d_profit_cny": 346000.0,
+    "d_worst_year_pp": -1.4644,
+    "d_maxdd_pp": -3.15,
+    "d_capacity_cny": -1705050.0,
+    "cny_per_worst_year_pp": -236274.24,
+    "to_admission": "ADMIT",
+    "to_carries_floor": true
+   },
+   {
+    "width": 30,
+    "from": "N30_R20_VT10",
+    "to": "N30_R20_VT12",
+    "d_profit_cny": 384000.0,
+    "d_worst_year_pp": -0.4739,
+    "d_maxdd_pp": -1.24,
+    "d_capacity_cny": -983121.0,
+    "cny_per_worst_year_pp": -810297.53,
+    "to_admission": "ADMIT",
+    "to_carries_floor": true
+   },
+   {
+    "width": 35,
+    "from": "N35_R20",
+    "to": "N35_R20_VT08",
+    "d_profit_cny": -1396000.0,
+    "d_worst_year_pp": 2.3255,
+    "d_maxdd_pp": 5.5,
+    "d_capacity_cny": 6346719.0,
+    "cny_per_worst_year_pp": -600301.01,
+    "to_admission": "DENY",
+    "to_carries_floor": true
+   },
+   {
+    "width": 35,
+    "from": "N35_R20_VT08",
+    "to": "N35_R20_VT10",
+    "d_profit_cny": 314000.0,
+    "d_worst_year_pp": -2.2825,
+    "d_maxdd_pp": -3.8,
+    "d_capacity_cny": -3631906.0,
+    "cny_per_worst_year_pp": -137568.46,
+    "to_admission": "ADMIT",
+    "to_carries_floor": true
+   },
+   {
+    "width": 35,
+    "from": "N35_R20_VT10",
+    "to": "N35_R20_VT12",
+    "d_profit_cny": 392000.0,
+    "d_worst_year_pp": -0.3313,
+    "d_maxdd_pp": -1.38,
+    "d_capacity_cny": -1081483.0,
+    "cny_per_worst_year_pp": -1183217.63,
+    "to_admission": "ADMIT",
+    "to_carries_floor": true
+   },
+   {
+    "width": 40,
+    "from": "N40_R20",
+    "to": "N40_R20_VT08",
+    "d_profit_cny": -1370000.0,
+    "d_worst_year_pp": 3.1303,
+    "d_maxdd_pp": 6.17,
+    "d_capacity_cny": 8622750.0,
+    "cny_per_worst_year_pp": -437657.73,
+    "to_admission": "DENY",
+    "to_carries_floor": true
+   },
+   {
+    "width": 40,
+    "from": "N40_R20_VT08",
+    "to": "N40_R20_VT10",
+    "d_profit_cny": 300000.0,
+    "d_worst_year_pp": -2.4895,
+    "d_maxdd_pp": -3.98,
+    "d_capacity_cny": -4451071.0,
+    "cny_per_worst_year_pp": -120506.13,
+    "to_admission": "ADMIT",
+    "to_carries_floor": true
+   },
+   {
+    "width": 40,
+    "from": "N40_R20_VT10",
+    "to": "N40_R20_VT12",
+    "d_profit_cny": 354000.0,
+    "d_worst_year_pp": -0.7592,
+    "d_maxdd_pp": -1.7,
+    "d_capacity_cny": -1869748.0,
+    "cny_per_worst_year_pp": -466280.3,
+    "to_admission": "ADMIT",
+    "to_carries_floor": true
+   }
+  ],
+  "n_steps": 12,
+  "n_worst_year_improved": 5,
+  "n_worst_year_flat_or_worse": 7,
+  "best_worst_year_gain_pp": 3.1303,
+  "best_admission_legal_gain": {
+   "width": 30,
+   "from": "N30_R20",
+   "to": "N30_R20_VT08",
+   "d_profit_cny": -1346000.0,
+   "d_worst_year_pp": 2.0087,
+   "d_maxdd_pp": 5.15,
+   "d_capacity_cny": 5653513.0,
+   "cny_per_worst_year_pp": -670085.13,
+   "to_admission": "ADMIT",
+   "to_carries_floor": true
+  },
+  "best_gain_outside_admission": {
+   "width": 40,
+   "from": "N40_R20",
+   "to": "N40_R20_VT08",
+   "d_profit_cny": -1370000.0,
+   "d_worst_year_pp": 3.1303,
+   "d_maxdd_pp": 6.17,
+   "d_capacity_cny": 8622750.0,
+   "cny_per_worst_year_pp": -437657.73,
+   "to_admission": "DENY",
+   "to_carries_floor": true
+  },
+  "word": "THE_WORST_YEAR_MOVES_NON_MONOTONICALLY_WITH_LEVERAGE"
+ },
+ "rank": {
+  "argmax_profit": "N35_R20",
+  "argmax_profit_cny": 2578000.0,
+  "argmax_throughput": "N40_R20",
+  "argmax_throughput_cny": 2859901.93,
+  "same_cell": false,
+  "word": "THE_PROFIT_RANK_AND_THE_THROUGHPUT_RANK_DISAGREE"
+ },
+ "words": {
+  "ladder": "THE_MONEY_CELL_ALSO_CARRIES_THE_FLOOR",
+  "edge": "THE_MONEY_CELL_SITS_AT_THE_LIQUIDITY_EDGE",
+  "rank": "THE_PROFIT_RANK_AND_THE_THROUGHPUT_RANK_DISAGREE",
+  "exchange": "THE_WORST_YEAR_MOVES_NON_MONOTONICALLY_WITH_LEVERAGE",
+  "pareto": "SOME_FUNDABLE_CELLS_ARE_DOMINATED_AT_THIS_CAPITAL"
+ },
+ "honest": [
+  "annual_profit_cny and drawdown_cny are paper readings of the published equity curve at one capital; they are not a capital claim and not a promise.",
+  "the year axis has no veto (r1684 / O-20261114-2325); it is printed for the reader, not applied to the funding set.",
+  "dominance uses two objectives only (profit, drawdown). A third objective (worst year, capacity headroom, Sharpe) can reorder the set and is printed per row instead of being folded into one score.",
+  "every cell in the grid is a different book; the ladder compares cells at the same capital, not the same book over time.",
+  "no threshold is fitted here: floor and rulers are imported from scripts/candidate_year_gate.py and results/etf_book_admission_rulers.json."
+ ],
+ "repro": {
+  "status": "OK",
+  "problems": [],
+  "cagr_tol_pp": 0.005,
+  "aum_tol_cny": 0.5,
+  "throughput_tol_cny": 1.0
+ },
+ "elapsed_sec": 0.001,
+ "verdict": "THE_MONEY_CELL_ALSO_CARRIES_THE_FLOOR|THE_PROFIT_RANK_AND_THE_THROUGHPUT_RANK_DISAGREE|THE_MONEY_CELL_SITS_AT_THE_LIQUIDITY_EDGE|THE_WORST_YEAR_MOVES_NON_MONOTONICALLY_WITH_LEVERAGE"
+}
