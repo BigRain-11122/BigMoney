@@ -640,7 +640,7 @@
   "last_round_summary": "r2579 year-gate length policy: three declared window policies (single cell / h=4 majority / all-cell majority) over the same 270 cells; no book admits under either majority (best 25.56% of cells, so the line would have to drop below 26%); the only single-cell ADMIT is floor_050, the book whose every phase sits below the line",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-10T06:17:33+08:00",
+  "last_round_ts": "2026-12-10T22:15:00+08:00",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -1873,7 +1873,7 @@
   "recent_artifact": "Tools/s6_chain_resume.py (2026-12-08 22:0x: --flag=value accepted for every flag, selftest 36/36)",
   "repo_contention": "rc=3 CONTENTION peer interactive pid=76004 alive (21:35 start, 21:53 writing research/ETF_BOOK_*.md); S6 chain pid 59588 at 354/446 legs -> new-files-only round",
   "report_sweep_r2209": "The r2208 row was one instance, not the defect: a file-wide sweep of round_reports-bm-c.md found 13 table rows with literal %s/%d slots (8 of them heads), 55 double-percent escapes, and 7 rows that had also lost their leading pipe. Repaired mechanically without inventing values: lost timestamp -> '(ts-lost · 行由 <sha> 落盘)' with the sha from git blame HEAD (working-tree blame returns 0000000), lost round -> '(round-lost)' (line 1905 names the bracketing rounds r1682/r1683b instead of guessing 1683), other slots -> '(值丢失)', '%%' -> '%'. Final check: zero placeholders in the file. 8 scripts results/_r2209bmc_fix_*.py, all committed.",
-  "round": "r2720",
+  "round": "r2722",
   "round_1685_next": "next (P0): the second P1 candidate from the same order -- moneyflow/LHB IC reference batch (20 min, lane already claimed and parked on a source-blocked panel). Second: the basis face now needs the two things it explicitly did not do -- roll slippage + margin occupancy, and monthly vs quarterly roll -- before anyone sizes a position on it; and the discount-width timing test (basis percentile vs next 20d carry) is the cheapest way to turn a static premium into a rule.",
   "round_1685_note": "PRODUCT. O-20261114-2325 section 3 P1 named two candidates; the first (index-futures basis) was still PARTIAL because nobody had started it. Started and closed the kill test in one pass. The premium is real and decision-sized: net carry (futures carry minus the ETF that would otherwise be held) is IC +4.16%/yr and IM +6.00%/yr against the frozen 3.0% bar, IF +0.80 and IH +1.74 fail it -- OPEN. The number a reader must not miss is that the discount died in 2021-2024 (IC -3.19%/yr in 2024) and came back in 2025-2026 (IC +11.0/+9.4, IM +14.4/+11.7): the nine-year median blends a dead era with a live one, so both are printed. Data bias handled first: sina's main-continuous series is raw, so a roll is a price step a holder never eats; rolls are detected as a basis step 8x the median step and excluded, the gap reported separately. Index panel fetched and cached (4 indices, 2017-01-17..2026-11-13). One self-exposure: C3 was written as |ETF-index|<=1%/yr assuming a one-for-one tracker; this repo's own panel says the funds accrue +1.77/+0.88/+2.96%/yr of dividends the price index does not, so the ruler was revised to a dividend band plus net-of-drift carry and the original is preserved in verdict.criteria_revision -- read under the original ruler the face goes back to KILL. Selftest 9/9, pushed a3a7d8dace.",
   "round_1686_next": "next (P0): the order named moneyflow/LHB IC reference batch as the second P1 candidate and it stays claimed; the panel was source-blocked, so check the collector self-heal before starting. Second: if the basis line is kept alive, the only untried axis is roll timing (monthly vs quarterly) and the discount-width timing test (basis percentile vs next 20d carry) -- both change the notional percentage, neither changes the dilution that kills the money face at 8% vol.",
@@ -2231,7 +2231,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2721,
+  "round_no": 2722,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -4098,5 +4098,15 @@
     "s6": "S6 chain NOT re-run this round: the suite was mid-run over the same faces, and a second driver would collide with it (r1927). The landed wave already carries the 12-10 bar; the chain's own legs are the next clean-window action",
     "s7": "state round_no 2720->2721 (byte-level value patch + single record insert, indent and newline preserved, json.loads self-proof); heartbeat merged (epoch int, clock_read T-separated)",
     "next": "(a) collect the smoke verdict when pid 13712 closes and repair only the reds it names; (b) run the S6 chain in a clean window now that the tree is clean, so the 12-10 pages stop being STALE by construction; (c) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
+
+  },
+  "r2722": {
+    "watermark": "GREEN red=false lane=healthy (results/watermark_red.json 21:52 face; saturation_engine status rc0 idle)",
+    "s0": "machine_id=bm-c; fetch 0 ahead / 0 behind; orphan probe orphans=0 py_faces=9 resident=1; repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers)",
+    "s1_smoke": "adopted the r2721 detached smoke: it actually FINISHED 913 legs in 1263.4s (rc=1) -- the probe read its last progress stamp at 856/912 and called it a death, but the record line says 'wall clock: 1263.4s over 913 leg(s)'; 56 [FAIL] legs, all of them STALE faces behind the 2026-12-10 panel bar (etf_book_forward, day_delta, premium_*, label/alias census, swap/sibling faces ...). Not green.",
+    "s05": "orders_ack_scan/orders_diff: diff empty 119/119 acked; group decisions blob byte-read 256,527B sha16 1915b1bb5e78460c == self-held watermark -> zero new rows; no new group batch",
+    "s6": "full S6 chain started detached (pythonw Tools/s6_chain_bmc.py 2722, out=results/_r2722bmc_s6_chain.out.txt); at close it was past dualrun/py_watermark/update_daily/cal_audit/scorecard/market_clock -- this is the designated healer for the 56 STALE faces",
+    "s7": "state round_no 2721->2722 + round r2720->r2722 + last_round_ts, line-level patch, json.loads self-proof; heartbeat via heartbeat_write apply",
+    "next": "(a) collect the chain record results/_r2722bmc_s6_chain.json and the faces it refreshed; (b) re-run the smoke probe after the chain to confirm the 56 STALE reds are gone; (c) 5-name width escape at 2.47M vs the 12-name card still unread"
   }
 }
