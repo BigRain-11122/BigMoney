@@ -304,6 +304,24 @@ LEGS = [
     ("etf_book_width_gate_headroom",
      ["python", "scripts/etf_book_width_gate_headroom.py", "check"],
      ["python", "scripts/etf_book_width_gate_headroom.py", "run"]),
+    # r2710: r2709 said "change where the return comes from". The coarsest executable
+    # version is a per-ASSET-CLASS cap on the 35-name width book. This leg sweeps the cap
+    # and reads the FROZEN year gate (never a friendlier one). Verdict: every rung still
+    # fails Y4 (best 75.88%) while five of six turn Y3 green -- Y3 and Y4 are different
+    # defects. Reproduction gate joins the base arm against the wide frontier.
+    ("etf_book_class_cap_year_axis",
+     ["python", "scripts/etf_book_class_cap_year_axis.py", "check"],
+     ["python", "scripts/etf_book_class_cap_year_axis.py", "run"]),
+    # r2711: r2710 showed the class cap cannot move Y4 and named an industry-level
+    # neutralisation as the next (unbuilt) instrument. This leg builds it the cheapest
+    # honest way: industry labels read off the ETF name table (longest keyword match),
+    # broad/style and unmapped names each their own group, coverage printed. Same frozen
+    # year gate. Verdict: no rung brings Y4 under 70% (best 76.25%), and the year-by-group
+    # P&L shows 2025's +42.9% is spread across 科技/broad/commodity -- Y4 is a year
+    # concentration, not an industry one, so cross-sectional caps cannot repair it.
+    ("etf_book_industry_neutral_year_axis",
+     ["python", "scripts/etf_book_industry_neutral_year_axis.py", "check"],
+     ["python", "scripts/etf_book_industry_neutral_year_axis.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

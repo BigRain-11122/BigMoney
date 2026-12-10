@@ -1,0 +1,917 @@
+{
+ "schema": "etf-book-industry-neutral-year-axis/v1",
+ "generated": "2026-12-10T17:10:04",
+ "evidence_cutoff": "2026-12-09",
+ "source": {
+  "wide_frontier": "results/etf_capacity_frontier_wide.json",
+  "wide_frontier_sha16": "dd7727635f781d31",
+  "engine": "scripts/etf_walkforward_capacity.py::run_book (copied leg chain)",
+  "industry_map": "data/basic/etf_list.csv (name keywords, longest match)",
+  "year_gate": "scripts/candidate_year_gate.py"
+ },
+ "criteria": {
+  "cell": "N35_R20",
+  "n_hold": 35,
+  "rebal": 20,
+  "cost_per_side": 0.001,
+  "cap_grid": [
+   "base",
+   10,
+   7,
+   5,
+   3,
+   2,
+   1
+  ],
+  "capacity_pct": 0.05,
+  "capacity_quantile": 0.9,
+  "free_pp": 0.5,
+  "price_pp": 2.0,
+  "verdict_rules": [
+   "base does not reproduce -> INDUSTRY_CAP_BOOK_NOT_REPRODUCED",
+   "no rung brings Y4 <= 70% -> INDUSTRY_CAP_DOES_NOT_FIX_THE_YEAR_GATE",
+   "a rung clears Y4 at <= 0.50pp cagr cost -> INDUSTRY_CAP_FIXES_THE_GATE_FOR_FREE",
+   "a rung clears Y4 at <= 2.00pp cagr cost -> INDUSTRY_CAP_FIXES_THE_GATE_AT_A_PRICE",
+   "otherwise -> INDUSTRY_CAP_FIXES_THE_GATE_BUT_EATS_THE_BOOK"
+  ]
+ },
+ "coverage": {
+  "names": 1548,
+  "industry_named": 864,
+  "industry_share": 0.55814,
+  "broad": 496,
+  "unmapped": 188,
+  "groups": 22,
+  "top_groups": [
+   {
+    "group": "broad",
+    "names": 496
+   },
+   {
+    "group": "科技",
+    "names": 206
+   },
+   {
+    "group": "unmapped",
+    "names": 188
+   },
+   {
+    "group": "医药",
+    "names": 108
+   },
+   {
+    "group": "新能源",
+    "names": 95
+   },
+   {
+    "group": "消费",
+    "names": 83
+   },
+   {
+    "group": "半导体",
+    "names": 50
+   },
+   {
+    "group": "计算机",
+    "names": 44
+   }
+  ]
+ },
+ "join": {
+  "ok": true,
+  "cell": "N35_R20",
+  "cagr_published": 0.129,
+  "cagr_rerun": 0.1289,
+  "cagr_pub_drift": 0.0,
+  "sharpe_published": 0.903,
+  "sharpe_rerun": 0.903,
+  "sharpe_pub_drift": 0.0,
+  "turnover_published": 0.93,
+  "turnover_pub_drift": 0.0,
+  "tol": 0.005,
+  "gate": "relative drift at the published precision"
+ },
+ "base": {
+  "cagr": 0.1289,
+  "sharpe": 0.903,
+  "maxdd": -0.2608,
+  "year_group_pnl_pct": {
+   "2020": {
+    "total_pct": 29.0468,
+    "groups": [
+     {
+      "group": "broad",
+      "pnl_pct": 16.5051
+     },
+     {
+      "group": "unmapped",
+      "pnl_pct": 3.4378
+     },
+     {
+      "group": "医药",
+      "pnl_pct": 3.1688
+     },
+     {
+      "group": "commodity",
+      "pnl_pct": 1.8788
+     },
+     {
+      "group": "消费",
+      "pnl_pct": 1.481
+     },
+     {
+      "group": "军工",
+      "pnl_pct": 0.7926
+     }
+    ]
+   },
+   "2021": {
+    "total_pct": 11.7285,
+    "groups": [
+     {
+      "group": "broad",
+      "pnl_pct": 5.009
+     },
+     {
+      "group": "新能源",
+      "pnl_pct": 3.3907
+     },
+     {
+      "group": "医药",
+      "pnl_pct": 1.7457
+     },
+     {
+      "group": "能源",
+      "pnl_pct": 0.9021
+     },
+     {
+      "group": "通信",
+      "pnl_pct": -0.8626
+     },
+     {
+      "group": "军工",
+      "pnl_pct": -0.8614
+     }
+    ]
+   },
+   "2022": {
+    "total_pct": -14.7445,
+    "groups": [
+     {
+      "group": "broad",
+      "pnl_pct": -10.7159
+     },
+     {
+      "group": "commodity",
+      "pnl_pct": 1.861
+     },
+     {
+      "group": "unmapped",
+      "pnl_pct": -1.3936
+     },
+     {
+      "group": "环保",
+      "pnl_pct": 1.0345
+     },
+     {
+      "group": "科技",
+      "pnl_pct": -0.8582
+     },
+     {
+      "group": "新能源",
+      "pnl_pct": -0.8254
+     }
+    ]
+   },
+   "2023": {
+    "total_pct": 5.325,
+    "groups": [
+     {
+      "group": "broad",
+      "pnl_pct": 3.2471
+     },
+     {
+      "group": "unmapped",
+      "pnl_pct": 1.9374
+     },
+     {
+      "group": "commodity",
+      "pnl_pct": 1.8314
+     },
+     {
+      "group": "医药",
+      "pnl_pct": -0.4016
+     },
+     {
+      "group": "新能源",
+      "pnl_pct": -0.355
+     },
+     {
+      "group": "军工",
+      "pnl_pct": -0.2941
+     }
+    ]
+   },
+   "2024": {
+    "total_pct": 17.0292,
+    "groups": [
+     {
+      "group": "broad",
+      "pnl_pct": 5.6368
+     },
+     {
+      "group": "unmapped",
+      "pnl_pct": 3.1087
+     },
+     {
+      "group": "commodity",
+      "pnl_pct": 2.4956
+     },
+     {
+      "group": "证券",
+      "pnl_pct": 2.4081
+     },
+     {
+      "group": "银行",
+      "pnl_pct": 1.4773
+     },
+     {
+      "group": "金融",
+      "pnl_pct": 0.682
+     }
+    ]
+   },
+   "2025": {
+    "total_pct": 42.8682,
+    "groups": [
+     {
+      "group": "科技",
+      "pnl_pct": 14.3217
+     },
+     {
+      "group": "broad",
+      "pnl_pct": 11.5313
+     },
+     {
+      "group": "commodity",
+      "pnl_pct": 6.1303
+     },
+     {
+      "group": "unmapped",
+      "pnl_pct": 4.9056
+     },
+     {
+      "group": "银行",
+      "pnl_pct": 2.4015
+     },
+     {
+      "group": "半导体",
+      "pnl_pct": 2.1971
+     }
+    ]
+   },
+   "2026": {
+    "total_pct": 9.6543,
+    "groups": [
+     {
+      "group": "broad",
+      "pnl_pct": 5.6749
+     },
+     {
+      "group": "unmapped",
+      "pnl_pct": 4.0122
+     },
+     {
+      "group": "commodity",
+      "pnl_pct": 1.5125
+     },
+     {
+      "group": "金融",
+      "pnl_pct": -0.7121
+     },
+     {
+      "group": "消费",
+      "pnl_pct": -0.6688
+     },
+     {
+      "group": "材料",
+      "pnl_pct": -0.668
+     }
+    ]
+   }
+  },
+  "published": {
+   "cagr": 0.129,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "turnover": 0.93,
+   "aum_5pct": 20808745.0
+  }
+ },
+ "rungs": [
+  {
+   "cap": null,
+   "label": "base",
+   "cagr": 0.1289,
+   "cagr_oos": 0.2367,
+   "sharpe": 0.903,
+   "maxdd": -0.2608,
+   "turnover_per_decision": 0.933673,
+   "cagr_cost_pp_vs_base": 0.0,
+   "capacity_cny": 20808745.0,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 28.1684,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.1628,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.4594,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 3.7668,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 16.3066,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 49.4245,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 7.2085,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "gate": "REFUSE",
+   "top2_share": 0.7952,
+   "worst_year_pp": -15.4594,
+   "n_names_last": 35,
+   "n_names_min": 35,
+   "biggest_group_last": 24,
+   "biggest_group_share_max": 0.885714,
+   "last_decision_mix": {
+    "unmapped": 5,
+    "broad": 24,
+    "convertible": 1,
+    "金融": 3,
+    "消费": 1,
+    "银行": 1
+   },
+   "word": "Y4_STILL_FAILS"
+  },
+  {
+   "cap": 10,
+   "label": "cap10",
+   "cagr": 0.1362,
+   "cagr_oos": 0.2834,
+   "sharpe": 0.902,
+   "maxdd": -0.2758,
+   "turnover_per_decision": 0.962046,
+   "cagr_cost_pp_vs_base": 0.73,
+   "capacity_cny": 20103919.0,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 24.8171,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.2762,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -16.7201,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 0.8185,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 20.954,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 54.3774,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 11.3411,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "gate": "REFUSE",
+   "top2_share": 0.7625,
+   "worst_year_pp": -16.7201,
+   "n_names_last": 35,
+   "n_names_min": 26,
+   "biggest_group_last": 10,
+   "biggest_group_share_max": 0.384615,
+   "last_decision_mix": {
+    "unmapped": 8,
+    "broad": 10,
+    "convertible": 2,
+    "金融": 3,
+    "消费": 3,
+    "银行": 7,
+    "commodity": 1,
+    "医药": 1
+   },
+   "word": "Y4_STILL_FAILS"
+  },
+  {
+   "cap": 7,
+   "label": "cap7",
+   "cagr": 0.1316,
+   "cagr_oos": 0.2796,
+   "sharpe": 0.866,
+   "maxdd": -0.2761,
+   "turnover_per_decision": 0.956558,
+   "cagr_cost_pp_vs_base": 0.27,
+   "capacity_cny": 20114495.0,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 26.2762,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 7.155,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -17.2124,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": -0.6728,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 19.5751,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 53.6004,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 12.2509,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "gate": "REFUSE",
+   "top2_share": 0.7911,
+   "worst_year_pp": -17.2124,
+   "n_names_last": 35,
+   "n_names_min": 23,
+   "biggest_group_last": 7,
+   "biggest_group_share_max": 0.304348,
+   "last_decision_mix": {
+    "unmapped": 7,
+    "broad": 7,
+    "convertible": 2,
+    "金融": 3,
+    "消费": 3,
+    "银行": 7,
+    "commodity": 3,
+    "医药": 1,
+    "公用": 2
+   },
+   "word": "Y4_STILL_FAILS"
+  },
+  {
+   "cap": 5,
+   "label": "cap5",
+   "cagr": 0.1306,
+   "cagr_oos": 0.2617,
+   "sharpe": 0.85,
+   "maxdd": -0.2554,
+   "turnover_per_decision": 0.949439,
+   "cagr_cost_pp_vs_base": 0.17,
+   "capacity_cny": 20114495.0,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 28.3969,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 5.435,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -15.0858,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": -0.0372,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 19.8459,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 48.9746,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 11.1676,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "gate": "REFUSE",
+   "top2_share": 0.7839,
+   "worst_year_pp": -15.0858,
+   "n_names_last": 35,
+   "n_names_min": 21,
+   "biggest_group_last": 5,
+   "biggest_group_share_max": 0.238095,
+   "last_decision_mix": {
+    "unmapped": 5,
+    "broad": 5,
+    "convertible": 2,
+    "金融": 3,
+    "消费": 5,
+    "银行": 5,
+    "commodity": 4,
+    "医药": 2,
+    "公用": 3,
+    "交运": 1
+   },
+   "word": "Y4_STILL_FAILS"
+  },
+  {
+   "cap": 3,
+   "label": "cap3",
+   "cagr": 0.1066,
+   "cagr_oos": 0.2169,
+   "sharpe": 0.689,
+   "maxdd": -0.2538,
+   "turnover_per_decision": 1.007591,
+   "cagr_cost_pp_vs_base": -2.23,
+   "capacity_cny": 20678113.0,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 25.5176,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 4.6842,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -14.2603,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": -2.1506,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 15.3681,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 45.5274,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 6.5317,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "gate": "CONDITIONAL",
+   "top2_share": 0.8747,
+   "worst_year_pp": -14.2603,
+   "n_names_last": 35,
+   "n_names_min": 18,
+   "biggest_group_last": 3,
+   "biggest_group_share_max": 0.166667,
+   "last_decision_mix": {
+    "unmapped": 3,
+    "broad": 3,
+    "convertible": 2,
+    "金融": 3,
+    "消费": 3,
+    "银行": 3,
+    "commodity": 3,
+    "医药": 3,
+    "公用": 3,
+    "交运": 1,
+    "新能源": 1,
+    "科技": 3,
+    "能源": 1,
+    "材料": 1,
+    "证券": 2
+   },
+   "word": "Y4_STILL_FAILS"
+  },
+  {
+   "cap": 2,
+   "label": "cap2",
+   "cagr": 0.0986,
+   "cagr_oos": 0.1876,
+   "sharpe": 0.622,
+   "maxdd": -0.2604,
+   "turnover_per_decision": 0.973443,
+   "cagr_cost_pp_vs_base": -3.03,
+   "capacity_cny": 17575047.0,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 26.1246,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 8.2671,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -18.2949,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 0.5675,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 17.399,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 42.8432,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 0.0492,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "gate": "CAPACITY_LIMITED",
+   "top2_share": 0.8962,
+   "worst_year_pp": -18.2949,
+   "n_names_last": 35,
+   "n_names_min": 15,
+   "biggest_group_last": 2,
+   "biggest_group_share_max": 0.133333,
+   "last_decision_mix": {
+    "unmapped": 2,
+    "broad": 2,
+    "convertible": 2,
+    "金融": 2,
+    "消费": 2,
+    "银行": 2,
+    "commodity": 2,
+    "医药": 2,
+    "公用": 2,
+    "交运": 1,
+    "新能源": 2,
+    "科技": 2,
+    "能源": 2,
+    "材料": 2,
+    "证券": 2,
+    "军工": 2,
+    "制造": 1,
+    "传媒": 2,
+    "半导体": 1
+   },
+   "word": "Y4_STILL_FAILS"
+  },
+  {
+   "cap": 1,
+   "label": "cap1",
+   "cagr": 0.0826,
+   "cagr_oos": 0.1659,
+   "sharpe": 0.531,
+   "maxdd": -0.3064,
+   "turnover_per_decision": 1.112008,
+   "cagr_cost_pp_vs_base": -4.63,
+   "capacity_cny": 11580069.0,
+   "years": [
+    {
+     "year": "2020",
+     "net_pct": 22.804,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 10.8637,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -19.7571,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": -2.3154,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 17.5979,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 41.9156,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": -4.6777,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "checks": {
+    "Y1_positive_years_share": false,
+    "Y2_median_positive": true,
+    "Y3_worst_year": false,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "gate": "CAPACITY_LIMITED",
+   "top2_share": 0.9742,
+   "worst_year_pp": -19.7571,
+   "n_names_last": 23,
+   "n_names_min": 10,
+   "biggest_group_last": 1,
+   "biggest_group_share_max": 0.1,
+   "last_decision_mix": {
+    "unmapped": 1,
+    "broad": 1,
+    "convertible": 1,
+    "金融": 1,
+    "消费": 1,
+    "银行": 1,
+    "commodity": 1,
+    "医药": 1,
+    "公用": 1,
+    "交运": 1,
+    "新能源": 1,
+    "科技": 1,
+    "能源": 1,
+    "材料": 1,
+    "证券": 1,
+    "军工": 1,
+    "制造": 1,
+    "传媒": 1,
+    "半导体": 1,
+    "计算机": 1,
+    "电子": 1,
+    "地产": 1,
+    "通信": 1
+   },
+   "word": "Y4_STILL_FAILS"
+  }
+ ],
+ "cheapest_clearing_rung": null,
+ "verdict": "INDUSTRY_CAP_DOES_NOT_FIX_THE_YEAR_GATE",
+ "elapsed_sec": 66.0,
+ "sentences": [
+  "宽度书 N35_R20（35 名等权、不降杠杆）平成本年化 12.89%，冻结年门判 REFUSE（最差年 -15.46pp、前两年占比 79.52%）。行业标签能看到 1548 个名字里的 864 个（55.81%），496 个宽基/风格、188 个未映射。",
+  "按行业封顶：7 档里没有任何一档把前两年占比压到 70% 以下——最好的一档（每行业 10 名）也只到 76.25%。",
+  "最差年从 -15.46pp 抬到 -14.26pp，1 个封顶档的 Y3 转绿；5% 容量从 20,808,745 掉到 20,678,113–20,678,113。",
+  "这几年的钱按行业拆开：2024 年 +17.03%（broad +5.64pp、unmapped +3.11pp、commodity +2.50pp）；2025 年 +42.87%（科技 +14.32pp、broad +11.53pp、commodity +6.13pp）；2026 年 +9.65%（broad +5.67pp、unmapped +4.01pp、commodity +1.51pp）——Y4 的分子是「哪一年在赚钱」，不是「哪个行业在赚钱」，横截面分散改不了它。"
+ ],
+ "sentence": "宽度书 N35_R20（35 名等权、不降杠杆）平成本年化 12.89%，冻结年门判 REFUSE（最差年 -15.46pp、前两年占比 79.52%）。行业标签能看到 1548 个名字里的 864 个（55.81%），496 个宽基/风格、188 个未映射。"
+}

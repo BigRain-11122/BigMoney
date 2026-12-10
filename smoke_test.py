@@ -18407,7 +18407,17 @@ def _finish() -> int:
             # Y4 headroom arithmetic, and asserts w* is the largest clearing weight; a moved
             # cash panel or a moved gate line goes red here instead of on the page.
             ("the width book's cash-leg gate recomputes",
-             [sys.executable, "scripts/etf_book_width_gate_headroom.py", "check"])):
+             [sys.executable, "scripts/etf_book_width_gate_headroom.py", "check"]),
+            # r2710: the per-asset-class cap sweep. This leg recomputes every rung's gate
+            # word from its own checks and asserts the cap is respected in the last book,
+            # so a moved gate line or a padded book goes red here instead of on the page.
+            ("the width book's class-cap gate recomputes",
+             [sys.executable, "scripts/etf_book_class_cap_year_axis.py", "check"]),
+            # r2711: the industry cap sweep plus the year-by-group P&L. This leg recomputes
+            # every rung's gate word, asserts the cap is respected in the last book, and
+            # that the coverage counts add up to the panel size.
+            ("the width book's industry-cap gate recomputes",
+             [sys.executable, "scripts/etf_book_industry_neutral_year_axis.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",
