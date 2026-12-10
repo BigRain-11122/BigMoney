@@ -271,6 +271,14 @@ LEGS = [
     ("etf_book_ladder_year_axis",
      ["python", "scripts/etf_book_ladder_year_axis.py", "check"],
      ["python", "scripts/etf_book_ladder_year_axis.py", "run"]),
+    # r2705: the ladder's "-0.02pp" is a flat-10bp reading; at the rung's own 9.42M ceiling
+    # the book pays the square-root impact its size implies. This leg prices the one-off
+    # ticket (names/weights/ADV/participation from book_in_force), replays the SAME book
+    # through ImpactCost at k=5/10/20, and puts the rung ticket against the baseline ticket
+    # on one ruler. A moved ladder or a prefix that no longer reproduces goes red on check.
+    ("etf_book_ladder_ticket_impact",
+     ["python", "scripts/etf_book_ladder_ticket_impact.py", "check"],
+     ["python", "scripts/etf_book_ladder_ticket_impact.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

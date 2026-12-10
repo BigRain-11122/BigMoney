@@ -18384,7 +18384,13 @@ def _finish() -> int:
             # own ceiling, and joins the rebuilt rungs back against the published ladder --
             # a moved ladder or a year word that no longer recomputes goes red here.
             ("the ladder's rung books carry a recomputable year word",
-             [sys.executable, "scripts/etf_book_ladder_year_axis.py", "check"])):
+             [sys.executable, "scripts/etf_book_ladder_year_axis.py", "check"]),
+            # r2705: the ladder quotes "-0.02pp" at a flat 10bp, but the rung carries 9.42M
+            # and pays the square-root impact its own size implies. This leg recomputes the
+            # one-off ticket and the k=5/10/20 impact arms from the published rows; a moved
+            # ladder or an arm whose retention no longer recomputes goes red here.
+            ("the 9.4M rung's ticket and impact recompute",
+             [sys.executable, "scripts/etf_book_ladder_ticket_impact.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",
