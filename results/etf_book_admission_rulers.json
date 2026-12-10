@@ -1,0 +1,1641 @@
+{
+ "artifact": "etf_book_admission_rulers",
+ "question": "r2686/r2687 printed REFUSE on the year axis for all 16 cells; the live veto rulers (S1/A1/K1) were never asked on the same grid, so a reader could not tell refused from described",
+ "evidence_cutoff": "2026-12-09",
+ "tape_bar": "2026-12-09",
+ "rulers_imported": {
+  "module": "scripts/candidate_year_gate.py",
+  "oos_sharpe_min": 0.7,
+  "oos_start": "2024-01-01",
+  "cagr_min_pct": 6.0,
+  "impact_max_pct_of_adv": 1.0,
+  "k1_veto_capital_cny": 1000000.0,
+  "disclosed_lenses": [
+   "1M",
+   "10M"
+  ],
+  "year_diagnostics_no_veto": [
+   "Y1_positive_years_share",
+   "Y2_median_positive",
+   "Y3_worst_year",
+   "Y4_top2_share"
+  ]
+ },
+ "grid": {
+  "n_hold": [
+   20,
+   30,
+   35,
+   40
+  ],
+  "vol_targets": [
+   0.08,
+   0.1,
+   0.12
+  ],
+  "rebal": 20,
+  "cells": 16
+ },
+ "k1_recipe": "today's tape = last score row + last 20 bars of amount, the same recipe as etf_book_phase_admission.live_picks; history = the same ruler asked at every engine rebalance date with as-of rolling medians",
+ "cells": [
+  {
+   "cell": "N20_R20",
+   "n_hold": 20,
+   "vol_target": null,
+   "cagr_pct": 12.66,
+   "oos_sharpe": 1.4982,
+   "aum_5pct": 13797450.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 20,
+    "advs_n": 20,
+    "weakest_name": "159549",
+    "weakest_adv_cny": 22797910.2,
+    "k1_need_cny": 5000000.0,
+    "k1_margin": 4.5596
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 2.8763,
+    "p50": 4.0223,
+    "min": 1.1138,
+    "max": 12.1017,
+    "binds_dates": 0,
+    "today_percentile": 0.7857
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.4982,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 12.66,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 50000.0,
+       "impact_pct_of_adv": 0.2193,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 500000.0,
+       "impact_pct_of_adv": 2.1932,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CAPACITY_LIMITED",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 9.9224,
+     "worst": -11.4756,
+     "best": 43.7124,
+     "annual_sum": 92.0224,
+     "top2_share": 0.7147,
+     "worst_full_only": -11.4756,
+     "top2_share_full_only": 0.7481
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N20_R20_VT12",
+   "n_hold": 20,
+   "vol_target": 0.12,
+   "cagr_pct": 10.27,
+   "oos_sharpe": 1.4534,
+   "aum_5pct": 15508811.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 20,
+    "advs_n": 20,
+    "weakest_name": "159549",
+    "weakest_adv_cny": 22797910.2,
+    "k1_need_cny": 5000000.0,
+    "k1_margin": 4.5596
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 2.8763,
+    "p50": 4.0223,
+    "min": 1.1138,
+    "max": 12.1017,
+    "binds_dates": 0,
+    "today_percentile": 0.7857
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.4534,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 10.27,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 50000.0,
+       "impact_pct_of_adv": 0.2193,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 500000.0,
+       "impact_pct_of_adv": 2.1932,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CAPACITY_LIMITED",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 8.6592,
+     "worst": -11.3172,
+     "best": 42.9675,
+     "annual_sum": 75.4541,
+     "top2_share": 0.768,
+     "worst_full_only": -11.3172,
+     "top2_share_full_only": 0.7848
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N20_R20_VT10",
+   "n_hold": 20,
+   "vol_target": 0.1,
+   "cagr_pct": 8.7,
+   "oos_sharpe": 1.3958,
+   "aum_5pct": 15816962.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 20,
+    "advs_n": 20,
+    "weakest_name": "159549",
+    "weakest_adv_cny": 22797910.2,
+    "k1_need_cny": 5000000.0,
+    "k1_margin": 4.5596
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 2.8763,
+    "p50": 4.0223,
+    "min": 1.1138,
+    "max": 12.1017,
+    "binds_dates": 0,
+    "today_percentile": 0.7857
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.3958,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 8.7,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 50000.0,
+       "impact_pct_of_adv": 0.2193,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 500000.0,
+       "impact_pct_of_adv": 2.1932,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CAPACITY_LIMITED",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 8.4105,
+     "worst": -11.3361,
+     "best": 37.5826,
+     "annual_sum": 63.7721,
+     "top2_share": 0.7917,
+     "worst_full_only": -11.3361,
+     "top2_share_full_only": 0.7987
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N20_R20_VT08",
+   "n_hold": 20,
+   "vol_target": 0.08,
+   "cagr_pct": 7.06,
+   "oos_sharpe": 1.3726,
+   "aum_5pct": 18169169.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 20,
+    "advs_n": 20,
+    "weakest_name": "159549",
+    "weakest_adv_cny": 22797910.2,
+    "k1_need_cny": 5000000.0,
+    "k1_margin": 4.5596
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 2.8763,
+    "p50": 4.0223,
+    "min": 1.1138,
+    "max": 12.1017,
+    "binds_dates": 0,
+    "today_percentile": 0.7857
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.3726,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 7.06,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 50000.0,
+       "impact_pct_of_adv": 0.2193,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 500000.0,
+       "impact_pct_of_adv": 2.1932,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CAPACITY_LIMITED",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 7.0621,
+     "worst": -10.5585,
+     "best": 31.3337,
+     "annual_sum": 51.3199,
+     "top2_share": 0.8067,
+     "worst_full_only": -10.5585,
+     "top2_share_full_only": 0.8098
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N30_R20",
+   "n_hold": 30,
+   "vol_target": null,
+   "cagr_pct": 12.86,
+   "oos_sharpe": 1.5847,
+   "aum_5pct": 18031391.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 30,
+    "advs_n": 30,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 3333333.3333,
+    "k1_margin": 6.2795
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 3.7669,
+    "p50": 5.7834,
+    "min": 1.2349,
+    "max": 7.3513,
+    "binds_dates": 0,
+    "today_percentile": 0.7262
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.5847,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 12.86,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 33333.0,
+       "impact_pct_of_adv": 0.1592,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 333333.0,
+       "impact_pct_of_adv": 1.5925,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CAPACITY_LIMITED",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": false
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 7.9654,
+     "worst": -14.1168,
+     "best": 48.8373,
+     "annual_sum": 96.4883,
+     "top2_share": 0.7992,
+     "worst_full_only": -14.1168,
+     "top2_share_full_only": 0.8548
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N30_R20_VT12",
+   "n_hold": 30,
+   "vol_target": 0.12,
+   "cagr_pct": 9.78,
+   "oos_sharpe": 1.5046,
+   "aum_5pct": 20996733.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 30,
+    "advs_n": 30,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 3333333.3333,
+    "k1_margin": 6.2795
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 3.7669,
+    "p50": 5.7834,
+    "min": 1.2349,
+    "max": 7.3513,
+    "binds_dates": 0,
+    "today_percentile": 0.7262
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.5046,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 9.78,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 33333.0,
+       "impact_pct_of_adv": 0.1592,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 333333.0,
+       "impact_pct_of_adv": 1.5925,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CONDITIONAL",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 6.3909,
+     "worst": -14.0464,
+     "best": 44.2389,
+     "annual_sum": 73.4331,
+     "top2_share": 0.8215,
+     "worst_full_only": -14.0464,
+     "top2_share_full_only": 0.876
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N30_R20_VT10",
+   "n_hold": 30,
+   "vol_target": 0.1,
+   "cagr_pct": 7.86,
+   "oos_sharpe": 1.4013,
+   "aum_5pct": 21979854.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 30,
+    "advs_n": 30,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 3333333.3333,
+    "k1_margin": 6.2795
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 3.7669,
+    "p50": 5.7834,
+    "min": 1.2349,
+    "max": 7.3513,
+    "binds_dates": 0,
+    "today_percentile": 0.7262
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.4013,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 7.86,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 33333.0,
+       "impact_pct_of_adv": 0.1592,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 333333.0,
+       "impact_pct_of_adv": 1.5925,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CONDITIONAL",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 5.6242,
+     "worst": -13.5725,
+     "best": 37.7832,
+     "annual_sum": 58.8252,
+     "top2_share": 0.8662,
+     "worst_full_only": -13.5725,
+     "top2_share_full_only": 0.9127
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N30_R20_VT08",
+   "n_hold": 30,
+   "vol_target": 0.08,
+   "cagr_pct": 6.13,
+   "oos_sharpe": 1.3293,
+   "aum_5pct": 23684904.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 30,
+    "advs_n": 30,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 3333333.3333,
+    "k1_margin": 6.2795
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 3.7669,
+    "p50": 5.7834,
+    "min": 1.2349,
+    "max": 7.3513,
+    "binds_dates": 0,
+    "today_percentile": 0.7262
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.3293,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 6.13,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 33333.0,
+       "impact_pct_of_adv": 0.1592,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 333333.0,
+       "impact_pct_of_adv": 1.5925,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CONDITIONAL",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 4.5092,
+     "worst": -12.1081,
+     "best": 30.3308,
+     "annual_sum": 45.1999,
+     "top2_share": 0.9051,
+     "worst_full_only": -12.1081,
+     "top2_share_full_only": 0.9454
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N35_R20",
+   "n_hold": 35,
+   "vol_target": null,
+   "cagr_pct": 12.89,
+   "oos_sharpe": 1.6248,
+   "aum_5pct": 20808745.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 35,
+    "advs_n": 35,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2857142.8571,
+    "k1_margin": 7.3261
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.3947,
+    "p50": 6.4802,
+    "min": 1.4407,
+    "max": 8.5765,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.6248,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 12.89,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 28571.0,
+       "impact_pct_of_adv": 0.1365,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 285714.0,
+       "impact_pct_of_adv": 1.365,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "REFUSE",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 8.1628,
+     "worst": -15.4594,
+     "best": 49.4245,
+     "annual_sum": 97.5782,
+     "top2_share": 0.7952,
+     "worst_full_only": -15.4594,
+     "top2_share_full_only": 0.8586
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N35_R20_VT12",
+   "n_hold": 35,
+   "vol_target": 0.12,
+   "cagr_pct": 9.44,
+   "oos_sharpe": 1.5223,
+   "aum_5pct": 22442075.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 35,
+    "advs_n": 35,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2857142.8571,
+    "k1_margin": 7.3261
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.3947,
+    "p50": 6.4802,
+    "min": 1.4407,
+    "max": 8.5765,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.5223,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 9.44,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 28571.0,
+       "impact_pct_of_adv": 0.1365,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 285714.0,
+       "impact_pct_of_adv": 1.365,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "REFUSE",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 6.0966,
+     "worst": -15.7477,
+     "best": 42.8794,
+     "annual_sum": 71.6368,
+     "top2_share": 0.8298,
+     "worst_full_only": -15.7477,
+     "top2_share_full_only": 0.8983
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N35_R20_VT10",
+   "n_hold": 35,
+   "vol_target": 0.1,
+   "cagr_pct": 7.48,
+   "oos_sharpe": 1.4173,
+   "aum_5pct": 23523558.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 35,
+    "advs_n": 35,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2857142.8571,
+    "k1_margin": 7.3261
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.3947,
+    "p50": 6.4802,
+    "min": 1.4407,
+    "max": 8.5765,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.4173,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 7.48,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 28571.0,
+       "impact_pct_of_adv": 0.1365,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 285714.0,
+       "impact_pct_of_adv": 1.365,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "REFUSE",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 5.1869,
+     "worst": -15.4164,
+     "best": 36.4075,
+     "annual_sum": 56.578,
+     "top2_share": 0.8824,
+     "worst_full_only": -15.4164,
+     "top2_share_full_only": 0.9499
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N35_R20_VT08",
+   "n_hold": 35,
+   "vol_target": 0.08,
+   "cagr_pct": 5.91,
+   "oos_sharpe": 1.3409,
+   "aum_5pct": 27155464.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 35,
+    "advs_n": 35,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2857142.8571,
+    "k1_margin": 7.3261
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.3947,
+    "p50": 6.4802,
+    "min": 1.4407,
+    "max": 8.5765,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "DENY",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.3409,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 5.91,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 28571.0,
+       "impact_pct_of_adv": 0.1365,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 285714.0,
+       "impact_pct_of_adv": 1.365,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": false,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [
+     "A1_cagr_after_cost"
+    ],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CONDITIONAL",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 4.1687,
+     "worst": -13.1339,
+     "best": 29.3066,
+     "annual_sum": 43.9221,
+     "top2_share": 0.9142,
+     "worst_full_only": -13.1339,
+     "top2_share_full_only": 0.9709
+    }
+   },
+   "axes": "AGREE_NOT_PASS"
+  },
+  {
+   "cell": "N40_R20",
+   "n_hold": 40,
+   "vol_target": null,
+   "cagr_pct": 12.46,
+   "oos_sharpe": 1.6337,
+   "aum_5pct": 22952664.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 40,
+    "advs_n": 40,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2500000.0,
+    "k1_margin": 8.3727
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.7853,
+    "p50": 7.2016,
+    "min": 1.6465,
+    "max": 9.8017,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.6337,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 12.46,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 25000.0,
+       "impact_pct_of_adv": 0.1194,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 250000.0,
+       "impact_pct_of_adv": 1.1944,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "REFUSE",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 7.2786,
+     "worst": -16.2181,
+     "best": 49.688,
+     "annual_sum": 94.5057,
+     "top2_share": 0.8065,
+     "worst_full_only": -16.2181,
+     "top2_share_full_only": 0.8738
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N40_R20_VT12",
+   "n_hold": 40,
+   "vol_target": 0.12,
+   "cagr_pct": 8.88,
+   "oos_sharpe": 1.5363,
+   "aum_5pct": 25254595.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 40,
+    "advs_n": 40,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2500000.0,
+    "k1_margin": 8.3727
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.7853,
+    "p50": 7.2016,
+    "min": 1.6465,
+    "max": 9.8017,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.5363,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 8.88,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 25000.0,
+       "impact_pct_of_adv": 0.1194,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 250000.0,
+       "impact_pct_of_adv": 1.1944,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "REFUSE",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 5.8009,
+     "worst": -16.3365,
+     "best": 42.4138,
+     "annual_sum": 67.529,
+     "top2_share": 0.8496,
+     "worst_full_only": -16.3365,
+     "top2_share_full_only": 0.9294
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N40_R20_VT10",
+   "n_hold": 40,
+   "vol_target": 0.1,
+   "cagr_pct": 7.11,
+   "oos_sharpe": 1.4392,
+   "aum_5pct": 27124343.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 40,
+    "advs_n": 40,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2500000.0,
+    "k1_margin": 8.3727
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.7853,
+    "p50": 7.2016,
+    "min": 1.6465,
+    "max": 9.8017,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "ADMIT",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.4392,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 7.11,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 25000.0,
+       "impact_pct_of_adv": 0.1194,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 250000.0,
+       "impact_pct_of_adv": 1.1944,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": true,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "REFUSE",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": false,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 4.4291,
+     "worst": -15.5773,
+     "best": 36.1466,
+     "annual_sum": 53.7732,
+     "top2_share": 0.9005,
+     "worst_full_only": -15.5773,
+     "top2_share_full_only": 0.9814
+    }
+   },
+   "axes": "RULERS_ADMIT_YEAR_DOES_NOT"
+  },
+  {
+   "cell": "N40_R20_VT08",
+   "n_hold": 40,
+   "vol_target": 0.08,
+   "cagr_pct": 5.61,
+   "oos_sharpe": 1.3561,
+   "aum_5pct": 31575414.0,
+   "tape": {
+    "tape_bar": "2026-12-09",
+    "picks": 40,
+    "advs_n": 40,
+    "weakest_name": "515710",
+    "weakest_adv_cny": 20931781.31375,
+    "k1_need_cny": 2500000.0,
+    "k1_margin": 8.3727
+   },
+   "k1_history": {
+    "dates": 84,
+    "p10": 4.7853,
+    "p50": 7.2016,
+    "min": 1.6465,
+    "max": 9.8017,
+    "binds_dates": 0,
+    "today_percentile": 0.75
+   },
+   "decision": {
+    "verdict": "DENY",
+    "veto_rulers": [
+     "S1_oos_sharpe",
+     "A1_cagr_after_cost",
+     "K1_capacity_1pct_adv"
+    ],
+    "reads": {
+     "oos_sharpe": 1.3561,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 5.61,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 25000.0,
+       "impact_pct_of_adv": 0.1194,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 250000.0,
+       "impact_pct_of_adv": 1.1944,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "checks": {
+     "S1_oos_sharpe": true,
+     "A1_cagr_after_cost": false,
+     "K1_capacity_1pct_adv": true
+    },
+    "failed_checks": [
+     "A1_cagr_after_cost"
+    ],
+    "diagnostics_have_no_veto": [
+     "Y1_positive_years_share",
+     "Y2_median_positive",
+     "Y3_worst_year",
+     "Y4_top2_share"
+    ]
+   },
+   "year_axis": {
+    "verdict": "CONDITIONAL",
+    "checks": {
+     "Y1_positive_years_share": true,
+     "Y2_median_positive": true,
+     "Y3_worst_year": true,
+     "Y4_top2_share": false,
+     "C1_capacity": true
+    },
+    "year_metrics": {
+     "years": 7,
+     "positive_years": 6,
+     "median": 3.1171,
+     "worst": -13.0878,
+     "best": 29.1498,
+     "annual_sum": 41.627,
+     "top2_share": 0.9372,
+     "worst_full_only": -13.0878,
+     "top2_share_full_only": 1.0037
+    }
+   },
+   "axes": "AGREE_NOT_PASS"
+  }
+ ],
+ "repro": {
+  "frontier": "etf_book_capacity_year_frontier.json",
+  "cells": {
+   "N20_R20": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N20_R20_VT12": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N20_R20_VT10": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N20_R20_VT08": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N30_R20": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N30_R20_VT12": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N30_R20_VT10": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N30_R20_VT08": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N35_R20": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N35_R20_VT12": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N35_R20_VT10": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N35_R20_VT08": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N40_R20": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N40_R20_VT12": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N40_R20_VT10": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   },
+   "N40_R20_VT08": {
+    "cagr_rel_drift": 0.0,
+    "aum_rel_drift": 0.0,
+    "year_verdict_matches": true,
+    "reproduced": true
+   }
+  },
+  "cagr_tol": 0.005,
+  "cap_tol": 0.02,
+  "cutoff_frontier": "2026-12-09",
+  "cutoff_this_run": "2026-12-09",
+  "cutoff_matched": true,
+  "status": "PASSED",
+  "reproduced": true
+ },
+ "grid_verdict": "THE_RULERS_SPLIT_THE_GRID",
+ "axes_grid_word": "THE_TWO_AXES_DISAGREE_ON_SOME_CELLS",
+ "tape_word": "TODAYS_TAPE_IS_TYPICAL_OR_BETTER_ON_EVERY_CELL",
+ "k1_binds_word": "K1_NEVER_BINDS_ON_THIS_TAPE_HISTORY",
+ "floor_and_admission": {
+  "floor_cny": 20000000.0,
+  "cells": [
+   "N30_R20_VT12",
+   "N30_R20_VT10",
+   "N30_R20_VT08",
+   "N35_R20",
+   "N35_R20_VT12",
+   "N35_R20_VT10",
+   "N40_R20",
+   "N40_R20_VT12",
+   "N40_R20_VT10"
+  ],
+  "n_cells": 9,
+  "best_cagr_cell": "N35_R20",
+  "best_cagr_pct": 12.89,
+  "note": "cells that clear the frozen 20M one-day floor at 5% ADV and pass S1/A1/K1 on today's tape; no capital claim is made by this face"
+ },
+ "flips_repaired": 169,
+ "honest": [
+  "K1 is a reading of today's tape; the history column says where today sits in the tape distribution, it does not re-decide the gate",
+  "the year axis is printed as a DIAGNOSTIC because r1684 demoted it; this face does not reinstate it and does not retire it",
+  "no weight, gate line, cost or capital claim is changed; the 10M lens is disclosed by decision_block and is not a veto",
+  "cagr here is on total capital (the engine's own equity), same caliber as r2687"
+ ],
+ "elapsed_sec": 93.1,
+ "verdict": "THE_RULERS_SPLIT_THE_GRID"
+}
