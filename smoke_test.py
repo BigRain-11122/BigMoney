@@ -18370,7 +18370,15 @@ def _finish() -> int:
             # per-name ceiling from the ticket's own weights, so a drifted ceiling or a
             # verdict that stops following the numbers goes red here.
             ("the tracked book's capacity ceiling is on the page",
-             [sys.executable, "scripts/etf_book_forward_capacity.py", "check"])):
+             [sys.executable, "scripts/etf_book_forward_capacity.py", "check"]),
+            # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
+            # rate whose standard error is about its own size. This leg asks whether the
+            # forward ledger keeps holding the dropped legs -- reading the held book
+            # (bars[].panel_fp_names) and the pending sheet as TWO records (r1290), and
+            # testing on DECISION CYCLES not bars (r2579). Its check re-derives every row
+            # from the two published faces, so a moved ladder/ledger goes red here.
+            ("the dropped legs' forward hold rate is on the page",
+             [sys.executable, "scripts/etf_book_held_leg_forward_watch.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

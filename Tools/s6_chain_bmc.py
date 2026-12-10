@@ -246,6 +246,19 @@ LEGS = [
     ("etf_book_capacity_ladder",
      ["python", "scripts/etf_book_capacity_ladder.py", "check"],
      ["python", "scripts/etf_book_capacity_ladder.py", "run"]),
+    # r2703: the capacity ladder priced dropping 159569 at -0.02pp, but 1/84 is a RATE whose
+    # standard error is about its own size -- one held decision, one empty one, and the verdict
+    # flips. This leg asks the forward question: does the paper ledger keep holding the dropped
+    # legs? It reads the ladder's dropped set and the forward LEDGER twice -- bars[].panel_fp_names
+    # is what the account actually holds, pending_fill.pending_names is what the last decision
+    # WANTS (only a fill when fills_at_bar is set; r1290's exact defect is treating the two as one
+    # record). Statistical unit is the DECISION CYCLE, not the bar (r2579: a cycle holds the book
+    # for REBAL bars, so those bars are one draw). Today: 159569 is pending-only (1/84 has not
+    # moved), while 562060 is held 20/34 bars but only 1 realised cycle -- too few to overturn the
+    # historical rate. Re-derives every row from the two published faces; a moved face is STALE.
+    ("etf_book_held_leg_forward_watch",
+     ["python", "scripts/etf_book_held_leg_forward_watch.py", "check"],
+     ["python", "scripts/etf_book_held_leg_forward_watch.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that
