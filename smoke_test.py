@@ -18378,7 +18378,13 @@ def _finish() -> int:
             # testing on DECISION CYCLES not bars (r2579). Its check re-derives every row
             # from the two published faces, so a moved ladder/ledger goes red here.
             ("the dropped legs' forward hold rate is on the page",
-             [sys.executable, "scripts/etf_book_held_leg_forward_watch.py", "check"])):
+             [sys.executable, "scripts/etf_book_held_leg_forward_watch.py", "check"]),
+            # r2704: the width path and the leg-swap ladder both point at the same 20M floor.
+            # This leg puts the SAME frozen year gate on the ladder's rung books, each at its
+            # own ceiling, and joins the rebuilt rungs back against the published ladder --
+            # a moved ladder or a year word that no longer recomputes goes red here.
+            ("the ladder's rung books carry a recomputable year word",
+             [sys.executable, "scripts/etf_book_ladder_year_axis.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

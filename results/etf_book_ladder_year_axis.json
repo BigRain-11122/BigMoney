@@ -1,0 +1,1680 @@
+{
+ "schema": "etf-book-ladder-year-axis/v1",
+ "generated": "2026-12-10T13:42:04+08:00",
+ "evidence_cutoff": "2026-12-09",
+ "source": {
+  "engine": "etf_book_capacity_ladder._run_arm (the ladder's own runs)",
+  "ruler": "etf_book_binding_leg_swap.ceilings_for",
+  "year_gate": "candidate_year_gate.year_checks / verdict",
+  "year_rows": "etf_book_width_year_gate.year_rows",
+  "ladder_sha16": "a259dd1faa15c92c",
+  "panel_flips_repaired": 169
+ },
+ "criteria": {
+  "capital_floor_cny": 20000000.0,
+  "max_rungs": 8,
+  "min_move_multiple": 1.2,
+  "ceiling_tol_cny": 1.0,
+  "worst_year_floor_pp": -15.0,
+  "top2_share_max": 0.7,
+  "positive_years_share_min": 0.7,
+  "verdict_rules": [
+   "the rebuilt rungs do not reproduce the published ladder (ceiling or picks) -> LADDER_NOT_REPRODUCED",
+   "no rung's own ceiling reaches the capital floor -> LADDER_NEVER_REACHES_THE_FLOOR",
+   "the first floor-reaching rung's year word is ADMIT -> THE_LADDER_CLEARS_BOTH_AXES",
+   "that word is CONDITIONAL -> THE_LADDER_REACHES_THE_FLOOR_WITH_ONE_YEAR_CHECK_FAILING",
+   "that word is REFUSE -> THE_LADDER_REACHES_THE_FLOOR_BUT_THE_YEARS_REFUSE_IT",
+   "that word is CAPACITY_LIMITED (floor check false at its own ceiling) -> UNMEASURABLE"
+  ]
+ },
+ "history": {
+  "decisions": 84,
+  "baseline_held": {
+   "513100": 23,
+   "512160": 12,
+   "159905": 5,
+   "510310": 11,
+   "512990": 6,
+   "510880": 18,
+   "510710": 6,
+   "510330": 5,
+   "512090": 15,
+   "159901": 9,
+   "159920": 3,
+   "510900": 1,
+   "513500": 29,
+   "159952": 2,
+   "159915": 2,
+   "518800": 37,
+   "513050": 6,
+   "159938": 3,
+   "159929": 2,
+   "159937": 37,
+   "518880": 40,
+   "159934": 38,
+   "159919": 5,
+   "510050": 4,
+   "512010": 2,
+   "512690": 5,
+   "510850": 3,
+   "159928": 5,
+   "512290": 1,
+   "159948": 3,
+   "159949": 2,
+   "159922": 10,
+   "159902": 3,
+   "510150": 2,
+   "510390": 1,
+   "159966": 2,
+   "512510": 1,
+   "159941": 14,
+   "510630": 1,
+   "510580": 7,
+   "510510": 9,
+   "510210": 24,
+   "515000": 1,
+   "512170": 2,
+   "159967": 1,
+   "512380": 3,
+   "510300": 2,
+   "515650": 3,
+   "512910": 2,
+   "510350": 3,
+   "515350": 1,
+   "510100": 6,
+   "510800": 3,
+   "515390": 2,
+   "515800": 5,
+   "159980": 27,
+   "515180": 16,
+   "512100": 8,
+   "159968": 3,
+   "512500": 11,
+   "510500": 7,
+   "159996": 3,
+   "515220": 1,
+   "511380": 33,
+   "515770": 1,
+   "515080": 15,
+   "512580": 2,
+   "512950": 1,
+   "512400": 1,
+   "515450": 19,
+   "159982": 2,
+   "511180": 34,
+   "510760": 31,
+   "512700": 8,
+   "512800": 7,
+   "515750": 1,
+   "510180": 3,
+   "159981": 1,
+   "159985": 8,
+   "510650": 1,
+   "512040": 6,
+   "159825": 1,
+   "516310": 4,
+   "516910": 1,
+   "512820": 6,
+   "515290": 9,
+   "516950": 1,
+   "516970": 1,
+   "159887": 9,
+   "510230": 3,
+   "561350": 4,
+   "561550": 3,
+   "159845": 3,
+   "513530": 2,
+   "515100": 6,
+   "159611": 2,
+   "512890": 10,
+   "159610": 1,
+   "516300": 1,
+   "513300": 8,
+   "518680": 8,
+   "159612": 8,
+   "159866": 1,
+   "560880": 3,
+   "159632": 6,
+   "159633": 2,
+   "159629": 1,
+   "159888": 1,
+   "513030": 4,
+   "517180": 2,
+   "159662": 1,
+   "517090": 1,
+   "159930": 1,
+   "159601": 1,
+   "159831": 4,
+   "513650": 7,
+   "159659": 3,
+   "513110": 5,
+   "159925": 2,
+   "159501": 4,
+   "513390": 3,
+   "513800": 2,
+   "561580": 2,
+   "513080": 1,
+   "513000": 1,
+   "513880": 2,
+   "518850": 7,
+   "513190": 2,
+   "159519": 5,
+   "513690": 4,
+   "513850": 5,
+   "513870": 5,
+   "159660": 1,
+   "159655": 4,
+   "513730": 1,
+   "159696": 2,
+   "518660": 6,
+   "518600": 5,
+   "518890": 3,
+   "513630": 6,
+   "159726": 1,
+   "513950": 5,
+   "159830": 3,
+   "159834": 4,
+   "518860": 2,
+   "159812": 2,
+   "510980": 7,
+   "159561": 3,
+   "159545": 4,
+   "513910": 3,
+   "159680": 2,
+   "159552": 3,
+   "159628": 1,
+   "588080": 1,
+   "588000": 1,
+   "588090": 1,
+   "588050": 1,
+   "563330": 4,
+   "159333": 1,
+   "513140": 3,
+   "520890": 2,
+   "159357": 1,
+   "563220": 1,
+   "159339": 1,
+   "563880": 2,
+   "563800": 2,
+   "520550": 1,
+   "159361": 1,
+   "512020": 1,
+   "159525": 2,
+   "515300": 3,
+   "562060": 2,
+   "159547": 2,
+   "159581": 2,
+   "159569": 1,
+   "159307": 3,
+   "563020": 2,
+   "510360": 2,
+   "562660": 1,
+   "563000": 1,
+   "515380": 1,
+   "159577": 2,
+   "561300": 1,
+   "513400": 3,
+   "517900": 2,
+   "513550": 1,
+   "159329": 1,
+   "159263": 2,
+   "159281": 1,
+   "515020": 1,
+   "159207": 3
+  }
+ },
+ "join": {
+  "ok": true,
+  "why": null,
+  "compared": 7,
+  "published_sha16": "a259dd1faa15c92c",
+  "max_abs_ceiling_gap_cny": 0.0
+ },
+ "rungs": [
+  {
+   "n": 12,
+   "scale": 0.842784,
+   "names": [
+    {
+     "symbol": "159549",
+     "weight": 0.0702320405,
+     "min_amount_cny": 2517470.0,
+     "min_amount_date": "2026-08-13",
+     "strict_ceiling_cny": 1792252.0
+    },
+    {
+     "symbol": "159697",
+     "weight": 0.0702320405,
+     "min_amount_cny": 8855516.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 6304470.0
+    },
+    {
+     "symbol": "159569",
+     "weight": 0.0702320405,
+     "min_amount_cny": 12329961.0,
+     "min_amount_date": "2026-10-19",
+     "strict_ceiling_cny": 8778017.0
+    },
+    {
+     "symbol": "562060",
+     "weight": 0.0702320405,
+     "min_amount_cny": 13093540.0,
+     "min_amount_date": "2026-07-27",
+     "strict_ceiling_cny": 9321629.0
+    },
+    {
+     "symbol": "159758",
+     "weight": 0.0702320405,
+     "min_amount_cny": 22329189.0,
+     "min_amount_date": "2026-08-17",
+     "strict_ceiling_cny": 15896725.0
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.0702320405,
+     "min_amount_cny": 43374243.0,
+     "min_amount_date": "2026-09-17",
+     "strict_ceiling_cny": 30879242.0
+    },
+    {
+     "symbol": "561580",
+     "weight": 0.0702320405,
+     "min_amount_cny": 47757444.0,
+     "min_amount_date": "2026-06-24",
+     "strict_ceiling_cny": 33999755.0
+    },
+    {
+     "symbol": "159209",
+     "weight": 0.0702320405,
+     "min_amount_cny": 53228537.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 37894768.0
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.0702320405,
+     "min_amount_cny": 68621782.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 48853615.0
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.0702320405,
+     "min_amount_cny": 71177309.0,
+     "min_amount_date": "2026-09-15",
+     "strict_ceiling_cny": 50672961.0
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.0702320405,
+     "min_amount_cny": 103683164.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 73814717.0
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.0702320405,
+     "min_amount_cny": 105477985.0,
+     "min_amount_date": "2026-12-02",
+     "strict_ceiling_cny": 75092496.0
+    }
+   ],
+   "names_unmeasured": [],
+   "strict_ceiling_cny": 1792252.0,
+   "strict_ceiling_binding": "159549",
+   "strict_ceiling_day": "2026-08-13",
+   "binding_min_amount_cny": 2517470.0,
+   "cagr_full": 0.0962,
+   "sharpe_full": 0.992,
+   "maxdd_full": -0.1132,
+   "vol_full": 0.1015,
+   "cagr_is": 0.0417,
+   "sharpe_is": 0.479,
+   "maxdd_is": -0.1132,
+   "vol_is": 0.0988,
+   "cagr_oos": 0.1755,
+   "sharpe_oos": 1.656,
+   "maxdd_oos": -0.1031,
+   "vol_oos": 0.1051,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "159758",
+    "562060",
+    "159569",
+    "515300",
+    "561580",
+    "159549",
+    "513500",
+    "159697"
+   ],
+   "decided_bar": "2026-12-09",
+   "is_decision_bar": true,
+   "rung": 0,
+   "dropped": [],
+   "leg_dropped": null,
+   "leg_held_in_baseline": null,
+   "leg_held_in_prev_rung": null,
+   "multiple_vs_base": 1.0,
+   "cagr_delta_pp_vs_base": null,
+   "year_rows": [
+    {
+     "year": "2020",
+     "net_pct": 6.1021,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0764,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7532,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.9447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.2827,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.7404,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 6,
+    "median": 6.0764,
+    "worst": -1.7532,
+    "best": 44.181,
+    "annual_sum": 70.5741,
+    "top2_share": 0.7576,
+    "worst_full_only": -1.7532,
+    "top2_share_full_only": 0.7767
+   },
+   "year_checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "year_verdict": "CAPACITY_LIMITED"
+  },
+  {
+   "n": 12,
+   "scale": 0.82111,
+   "names": [
+    {
+     "symbol": "159697",
+     "weight": 0.068425801,
+     "min_amount_cny": 8855516.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 6470890.0
+    },
+    {
+     "symbol": "159569",
+     "weight": 0.068425801,
+     "min_amount_cny": 12329961.0,
+     "min_amount_date": "2026-10-19",
+     "strict_ceiling_cny": 9009731.0
+    },
+    {
+     "symbol": "562060",
+     "weight": 0.068425801,
+     "min_amount_cny": 13093540.0,
+     "min_amount_date": "2026-07-27",
+     "strict_ceiling_cny": 9567692.0
+    },
+    {
+     "symbol": "159758",
+     "weight": 0.068425801,
+     "min_amount_cny": 22329189.0,
+     "min_amount_date": "2026-08-17",
+     "strict_ceiling_cny": 16316352.0
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.068425801,
+     "min_amount_cny": 43374243.0,
+     "min_amount_date": "2026-09-17",
+     "strict_ceiling_cny": 31694363.0
+    },
+    {
+     "symbol": "561580",
+     "weight": 0.068425801,
+     "min_amount_cny": 47757444.0,
+     "min_amount_date": "2026-06-24",
+     "strict_ceiling_cny": 34897249.0
+    },
+    {
+     "symbol": "159209",
+     "weight": 0.068425801,
+     "min_amount_cny": 53228537.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 38895078.0
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.068425801,
+     "min_amount_cny": 68621782.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 50143207.0
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.068425801,
+     "min_amount_cny": 71177309.0,
+     "min_amount_date": "2026-09-15",
+     "strict_ceiling_cny": 52010578.0
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.068425801,
+     "min_amount_cny": 103683164.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 75763208.0
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.068425801,
+     "min_amount_cny": 105477985.0,
+     "min_amount_date": "2026-12-02",
+     "strict_ceiling_cny": 77074717.0
+    },
+    {
+     "symbol": "510760",
+     "weight": 0.068425801,
+     "min_amount_cny": 123928680.0,
+     "min_amount_date": "2026-08-12",
+     "strict_ceiling_cny": 90556982.0
+    }
+   ],
+   "names_unmeasured": [],
+   "strict_ceiling_cny": 6470890.0,
+   "strict_ceiling_binding": "159697",
+   "strict_ceiling_day": "2026-12-03",
+   "binding_min_amount_cny": 8855516.0,
+   "cagr_full": 0.0962,
+   "sharpe_full": 0.992,
+   "maxdd_full": -0.1132,
+   "vol_full": 0.1015,
+   "cagr_is": 0.0417,
+   "sharpe_is": 0.479,
+   "maxdd_is": -0.1132,
+   "vol_is": 0.0988,
+   "cagr_oos": 0.1755,
+   "sharpe_oos": 1.656,
+   "maxdd_oos": -0.1031,
+   "vol_oos": 0.1051,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "159758",
+    "562060",
+    "159569",
+    "515300",
+    "561580",
+    "513500",
+    "159697",
+    "510760"
+   ],
+   "decided_bar": "2026-12-09",
+   "is_decision_bar": true,
+   "rung": 1,
+   "dropped": [
+    "159549"
+   ],
+   "leg_dropped": "159549",
+   "leg_held_in_baseline": 0,
+   "leg_held_in_prev_rung": 0,
+   "multiple_vs_base": 3.61048,
+   "cagr_delta_pp_vs_base": 0.0,
+   "year_rows": [
+    {
+     "year": "2020",
+     "net_pct": 6.1021,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0764,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7532,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.9447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.2827,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.7404,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 6,
+    "median": 6.0764,
+    "worst": -1.7532,
+    "best": 44.181,
+    "annual_sum": 70.5741,
+    "top2_share": 0.7576,
+    "worst_full_only": -1.7532,
+    "top2_share_full_only": 0.7767
+   },
+   "year_checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "year_verdict": "CAPACITY_LIMITED"
+  },
+  {
+   "n": 12,
+   "scale": 0.858787,
+   "names": [
+    {
+     "symbol": "159569",
+     "weight": 0.0715655893,
+     "min_amount_cny": 12329961.0,
+     "min_amount_date": "2026-10-19",
+     "strict_ceiling_cny": 8614448.0
+    },
+    {
+     "symbol": "562060",
+     "weight": 0.0715655893,
+     "min_amount_cny": 13093540.0,
+     "min_amount_date": "2026-07-27",
+     "strict_ceiling_cny": 9147930.0
+    },
+    {
+     "symbol": "159758",
+     "weight": 0.0715655893,
+     "min_amount_cny": 22329189.0,
+     "min_amount_date": "2026-08-17",
+     "strict_ceiling_cny": 15600507.0
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.0715655893,
+     "min_amount_cny": 43374243.0,
+     "min_amount_date": "2026-09-17",
+     "strict_ceiling_cny": 30303840.0
+    },
+    {
+     "symbol": "561580",
+     "weight": 0.0715655893,
+     "min_amount_cny": 47757444.0,
+     "min_amount_date": "2026-06-24",
+     "strict_ceiling_cny": 33366206.0
+    },
+    {
+     "symbol": "159209",
+     "weight": 0.0715655893,
+     "min_amount_cny": 53228537.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 37188639.0
+    },
+    {
+     "symbol": "515100",
+     "weight": 0.0715655893,
+     "min_amount_cny": 61398864.0,
+     "min_amount_date": "2026-09-29",
+     "strict_ceiling_cny": 42896918.0
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.0715655893,
+     "min_amount_cny": 68621782.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 47943280.0
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.0715655893,
+     "min_amount_cny": 71177309.0,
+     "min_amount_date": "2026-09-15",
+     "strict_ceiling_cny": 49728724.0
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.0715655893,
+     "min_amount_cny": 103683164.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 72439258.0
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.0715655893,
+     "min_amount_cny": 105477985.0,
+     "min_amount_date": "2026-12-02",
+     "strict_ceiling_cny": 73693227.0
+    },
+    {
+     "symbol": "510760",
+     "weight": 0.0715655893,
+     "min_amount_cny": 123928680.0,
+     "min_amount_date": "2026-08-12",
+     "strict_ceiling_cny": 86583986.0
+    }
+   ],
+   "names_unmeasured": [],
+   "strict_ceiling_cny": 8614448.0,
+   "strict_ceiling_binding": "159569",
+   "strict_ceiling_day": "2026-10-19",
+   "binding_min_amount_cny": 12329961.0,
+   "cagr_full": 0.0962,
+   "sharpe_full": 0.992,
+   "maxdd_full": -0.1132,
+   "vol_full": 0.1015,
+   "cagr_is": 0.0417,
+   "sharpe_is": 0.479,
+   "maxdd_is": -0.1132,
+   "vol_is": 0.0988,
+   "cagr_oos": 0.1755,
+   "sharpe_oos": 1.656,
+   "maxdd_oos": -0.1031,
+   "vol_oos": 0.1051,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "159758",
+    "562060",
+    "159569",
+    "515300",
+    "561580",
+    "513500",
+    "510760",
+    "515100"
+   ],
+   "decided_bar": "2026-12-09",
+   "is_decision_bar": true,
+   "rung": 2,
+   "dropped": [
+    "159549",
+    "159697"
+   ],
+   "leg_dropped": "159697",
+   "leg_held_in_baseline": 0,
+   "leg_held_in_prev_rung": 0,
+   "multiple_vs_base": 4.806494,
+   "cagr_delta_pp_vs_base": 0.0,
+   "year_rows": [
+    {
+     "year": "2020",
+     "net_pct": 6.1021,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0764,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7532,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.9447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.2827,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.7404,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 6,
+    "median": 6.0764,
+    "worst": -1.7532,
+    "best": 44.181,
+    "annual_sum": 70.5741,
+    "top2_share": 0.7576,
+    "worst_full_only": -1.7532,
+    "top2_share_full_only": 0.7767
+   },
+   "year_checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "year_verdict": "CAPACITY_LIMITED"
+  },
+  {
+   "n": 12,
+   "scale": 0.833769,
+   "names": [
+    {
+     "symbol": "562060",
+     "weight": 0.0694807652,
+     "min_amount_cny": 13093540.0,
+     "min_amount_date": "2026-07-27",
+     "strict_ceiling_cny": 9422421.0
+    },
+    {
+     "symbol": "159758",
+     "weight": 0.0694807652,
+     "min_amount_cny": 22329189.0,
+     "min_amount_date": "2026-08-17",
+     "strict_ceiling_cny": 16068612.0
+    },
+    {
+     "symbol": "510180",
+     "weight": 0.0694807652,
+     "min_amount_cny": 38378873.0,
+     "min_amount_date": "2026-09-01",
+     "strict_ceiling_cny": 27618344.0
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.0694807652,
+     "min_amount_cny": 43374243.0,
+     "min_amount_date": "2026-09-17",
+     "strict_ceiling_cny": 31213130.0
+    },
+    {
+     "symbol": "561580",
+     "weight": 0.0694807652,
+     "min_amount_cny": 47757444.0,
+     "min_amount_date": "2026-06-24",
+     "strict_ceiling_cny": 34367385.0
+    },
+    {
+     "symbol": "159209",
+     "weight": 0.0694807652,
+     "min_amount_cny": 53228537.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 38304513.0
+    },
+    {
+     "symbol": "515100",
+     "weight": 0.0694807652,
+     "min_amount_cny": 61398864.0,
+     "min_amount_date": "2026-09-29",
+     "strict_ceiling_cny": 44184073.0
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.0694807652,
+     "min_amount_cny": 68621782.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 49381855.0
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.0694807652,
+     "min_amount_cny": 71177309.0,
+     "min_amount_date": "2026-09-15",
+     "strict_ceiling_cny": 51220873.0
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.0694807652,
+     "min_amount_cny": 103683164.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 74612854.0
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.0694807652,
+     "min_amount_cny": 105477985.0,
+     "min_amount_date": "2026-12-02",
+     "strict_ceiling_cny": 75904450.0
+    },
+    {
+     "symbol": "510760",
+     "weight": 0.0694807652,
+     "min_amount_cny": 123928680.0,
+     "min_amount_date": "2026-08-12",
+     "strict_ceiling_cny": 89182006.0
+    }
+   ],
+   "names_unmeasured": [],
+   "strict_ceiling_cny": 9422421.0,
+   "strict_ceiling_binding": "562060",
+   "strict_ceiling_day": "2026-07-27",
+   "binding_min_amount_cny": 13093540.0,
+   "cagr_full": 0.096,
+   "sharpe_full": 0.99,
+   "maxdd_full": -0.1132,
+   "vol_full": 0.1016,
+   "cagr_is": 0.0417,
+   "sharpe_is": 0.479,
+   "maxdd_is": -0.1132,
+   "vol_is": 0.0988,
+   "cagr_oos": 0.1752,
+   "sharpe_oos": 1.651,
+   "maxdd_oos": -0.1031,
+   "vol_oos": 0.1053,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "159758",
+    "562060",
+    "515300",
+    "561580",
+    "513500",
+    "510760",
+    "515100",
+    "510180"
+   ],
+   "decided_bar": "2026-12-09",
+   "is_decision_bar": true,
+   "rung": 3,
+   "dropped": [
+    "159549",
+    "159697",
+    "159569"
+   ],
+   "leg_dropped": "159569",
+   "leg_held_in_baseline": 1,
+   "leg_held_in_prev_rung": 1,
+   "multiple_vs_base": 5.257308,
+   "cagr_delta_pp_vs_base": -0.02,
+   "year_rows": [
+    {
+     "year": "2020",
+     "net_pct": 6.1021,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0764,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7532,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.9447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.2827,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.6466,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 6,
+    "median": 6.0764,
+    "worst": -1.7532,
+    "best": 44.181,
+    "annual_sum": 70.4803,
+    "top2_share": 0.7586,
+    "worst_full_only": -1.7532,
+    "top2_share_full_only": 0.7767
+   },
+   "year_checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "year_verdict": "CAPACITY_LIMITED"
+  },
+  {
+   "n": 12,
+   "scale": 0.809771,
+   "names": [
+    {
+     "symbol": "159731",
+     "weight": 0.0674808988,
+     "min_amount_cny": 18842019.0,
+     "min_amount_date": "2026-12-01",
+     "strict_ceiling_cny": 13961002.0
+    },
+    {
+     "symbol": "159758",
+     "weight": 0.0674808988,
+     "min_amount_cny": 22329189.0,
+     "min_amount_date": "2026-08-17",
+     "strict_ceiling_cny": 16544822.0
+    },
+    {
+     "symbol": "510180",
+     "weight": 0.0674808988,
+     "min_amount_cny": 38378873.0,
+     "min_amount_date": "2026-09-01",
+     "strict_ceiling_cny": 28436842.0
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.0674808988,
+     "min_amount_cny": 43374243.0,
+     "min_amount_date": "2026-09-17",
+     "strict_ceiling_cny": 32138163.0
+    },
+    {
+     "symbol": "561580",
+     "weight": 0.0674808988,
+     "min_amount_cny": 47757444.0,
+     "min_amount_date": "2026-06-24",
+     "strict_ceiling_cny": 35385898.0
+    },
+    {
+     "symbol": "159209",
+     "weight": 0.0674808988,
+     "min_amount_cny": 53228537.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 39439707.0
+    },
+    {
+     "symbol": "515100",
+     "weight": 0.0674808988,
+     "min_amount_cny": 61398864.0,
+     "min_amount_date": "2026-09-29",
+     "strict_ceiling_cny": 45493514.0
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.0674808988,
+     "min_amount_cny": 68621782.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 50845338.0
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.0674808988,
+     "min_amount_cny": 71177309.0,
+     "min_amount_date": "2026-09-15",
+     "strict_ceiling_cny": 52738857.0
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.0674808988,
+     "min_amount_cny": 103683164.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 76824083.0
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.0674808988,
+     "min_amount_cny": 105477985.0,
+     "min_amount_date": "2026-12-02",
+     "strict_ceiling_cny": 78153957.0
+    },
+    {
+     "symbol": "510760",
+     "weight": 0.0674808988,
+     "min_amount_cny": 123928680.0,
+     "min_amount_date": "2026-08-12",
+     "strict_ceiling_cny": 91825007.0
+    }
+   ],
+   "names_unmeasured": [],
+   "strict_ceiling_cny": 13961002.0,
+   "strict_ceiling_binding": "159731",
+   "strict_ceiling_day": "2026-12-01",
+   "binding_min_amount_cny": 18842019.0,
+   "cagr_full": 0.0957,
+   "sharpe_full": 0.988,
+   "maxdd_full": -0.1132,
+   "vol_full": 0.1015,
+   "cagr_is": 0.0417,
+   "sharpe_is": 0.479,
+   "maxdd_is": -0.1132,
+   "vol_is": 0.0988,
+   "cagr_oos": 0.1742,
+   "sharpe_oos": 1.646,
+   "maxdd_oos": -0.1031,
+   "vol_oos": 0.105,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "159758",
+    "515300",
+    "561580",
+    "513500",
+    "510760",
+    "515100",
+    "510180",
+    "159731"
+   ],
+   "decided_bar": "2026-12-09",
+   "is_decision_bar": true,
+   "rung": 4,
+   "dropped": [
+    "159549",
+    "159697",
+    "159569",
+    "562060"
+   ],
+   "leg_dropped": "562060",
+   "leg_held_in_baseline": 2,
+   "leg_held_in_prev_rung": 2,
+   "multiple_vs_base": 7.789642,
+   "cagr_delta_pp_vs_base": -0.05,
+   "year_rows": [
+    {
+     "year": "2020",
+     "net_pct": 6.1021,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0764,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7532,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.9447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.2827,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.4092,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 6,
+    "median": 6.0764,
+    "worst": -1.7532,
+    "best": 44.181,
+    "annual_sum": 70.2429,
+    "top2_share": 0.7611,
+    "worst_full_only": -1.7532,
+    "top2_share_full_only": 0.7767
+   },
+   "year_checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "year_verdict": "CAPACITY_LIMITED"
+  },
+  {
+   "n": 12,
+   "scale": 0.806259,
+   "names": [
+    {
+     "symbol": "159758",
+     "weight": 0.0671882768,
+     "min_amount_cny": 22329189.0,
+     "min_amount_date": "2026-08-17",
+     "strict_ceiling_cny": 16616879.0
+    },
+    {
+     "symbol": "510980",
+     "weight": 0.0671882768,
+     "min_amount_cny": 33837901.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 25181403.0
+    },
+    {
+     "symbol": "510180",
+     "weight": 0.0671882768,
+     "min_amount_cny": 38378873.0,
+     "min_amount_date": "2026-09-01",
+     "strict_ceiling_cny": 28560692.0
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.0671882768,
+     "min_amount_cny": 43374243.0,
+     "min_amount_date": "2026-09-17",
+     "strict_ceiling_cny": 32278133.0
+    },
+    {
+     "symbol": "561580",
+     "weight": 0.0671882768,
+     "min_amount_cny": 47757444.0,
+     "min_amount_date": "2026-06-24",
+     "strict_ceiling_cny": 35540013.0
+    },
+    {
+     "symbol": "159209",
+     "weight": 0.0671882768,
+     "min_amount_cny": 53228537.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 39611477.0
+    },
+    {
+     "symbol": "515100",
+     "weight": 0.0671882768,
+     "min_amount_cny": 61398864.0,
+     "min_amount_date": "2026-09-29",
+     "strict_ceiling_cny": 45691650.0
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.0671882768,
+     "min_amount_cny": 68621782.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 51066782.0
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.0671882768,
+     "min_amount_cny": 71177309.0,
+     "min_amount_date": "2026-09-15",
+     "strict_ceiling_cny": 52968548.0
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.0671882768,
+     "min_amount_cny": 103683164.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 77158672.0
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.0671882768,
+     "min_amount_cny": 105477985.0,
+     "min_amount_date": "2026-12-02",
+     "strict_ceiling_cny": 78494337.0
+    },
+    {
+     "symbol": "510760",
+     "weight": 0.0671882768,
+     "min_amount_cny": 123928680.0,
+     "min_amount_date": "2026-08-12",
+     "strict_ceiling_cny": 92224928.0
+    }
+   ],
+   "names_unmeasured": [],
+   "strict_ceiling_cny": 16616879.0,
+   "strict_ceiling_binding": "159758",
+   "strict_ceiling_day": "2026-08-17",
+   "binding_min_amount_cny": 22329189.0,
+   "cagr_full": 0.0957,
+   "sharpe_full": 0.988,
+   "maxdd_full": -0.1132,
+   "vol_full": 0.1015,
+   "cagr_is": 0.0417,
+   "sharpe_is": 0.479,
+   "maxdd_is": -0.1132,
+   "vol_is": 0.0988,
+   "cagr_oos": 0.1742,
+   "sharpe_oos": 1.646,
+   "maxdd_oos": -0.1031,
+   "vol_oos": 0.105,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "159758",
+    "515300",
+    "561580",
+    "513500",
+    "510760",
+    "515100",
+    "510180",
+    "510980"
+   ],
+   "decided_bar": "2026-12-09",
+   "is_decision_bar": true,
+   "rung": 5,
+   "dropped": [
+    "159549",
+    "159697",
+    "159569",
+    "562060",
+    "159731"
+   ],
+   "leg_dropped": "159731",
+   "leg_held_in_baseline": 0,
+   "leg_held_in_prev_rung": 0,
+   "multiple_vs_base": 9.271508,
+   "cagr_delta_pp_vs_base": -0.05,
+   "year_rows": [
+    {
+     "year": "2020",
+     "net_pct": 6.1021,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0764,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7532,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.9447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.2827,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.4092,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 6,
+    "median": 6.0764,
+    "worst": -1.7532,
+    "best": 44.181,
+    "annual_sum": 70.2429,
+    "top2_share": 0.7611,
+    "worst_full_only": -1.7532,
+    "top2_share_full_only": 0.7767
+   },
+   "year_checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": false
+   },
+   "year_verdict": "CAPACITY_LIMITED"
+  },
+  {
+   "n": 12,
+   "scale": 0.884878,
+   "names": [
+    {
+     "symbol": "510980",
+     "weight": 0.0737398265,
+     "min_amount_cny": 33837901.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 22944115.0
+    },
+    {
+     "symbol": "510180",
+     "weight": 0.0737398265,
+     "min_amount_cny": 38378873.0,
+     "min_amount_date": "2026-09-01",
+     "strict_ceiling_cny": 26023165.0
+    },
+    {
+     "symbol": "159207",
+     "weight": 0.0737398265,
+     "min_amount_cny": 43374243.0,
+     "min_amount_date": "2026-09-17",
+     "strict_ceiling_cny": 29410323.0
+    },
+    {
+     "symbol": "159307",
+     "weight": 0.0737398265,
+     "min_amount_cny": 45386275.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 30774601.0
+    },
+    {
+     "symbol": "561580",
+     "weight": 0.0737398265,
+     "min_amount_cny": 47757444.0,
+     "min_amount_date": "2026-06-24",
+     "strict_ceiling_cny": 32382395.0
+    },
+    {
+     "symbol": "159209",
+     "weight": 0.0737398265,
+     "min_amount_cny": 53228537.0,
+     "min_amount_date": "2026-12-03",
+     "strict_ceiling_cny": 36092122.0
+    },
+    {
+     "symbol": "515100",
+     "weight": 0.0737398265,
+     "min_amount_cny": 61398864.0,
+     "min_amount_date": "2026-09-29",
+     "strict_ceiling_cny": 41632091.0
+    },
+    {
+     "symbol": "513500",
+     "weight": 0.0737398265,
+     "min_amount_cny": 68621782.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 46529661.0
+    },
+    {
+     "symbol": "515300",
+     "weight": 0.0737398265,
+     "min_amount_cny": 71177309.0,
+     "min_amount_date": "2026-09-15",
+     "strict_ceiling_cny": 48262460.0
+    },
+    {
+     "symbol": "510100",
+     "weight": 0.0737398265,
+     "min_amount_cny": 103683164.0,
+     "min_amount_date": "2026-12-09",
+     "strict_ceiling_cny": 70303369.0
+    },
+    {
+     "symbol": "512040",
+     "weight": 0.0737398265,
+     "min_amount_cny": 105477985.0,
+     "min_amount_date": "2026-12-02",
+     "strict_ceiling_cny": 71520364.0
+    },
+    {
+     "symbol": "510760",
+     "weight": 0.0737398265,
+     "min_amount_cny": 123928680.0,
+     "min_amount_date": "2026-08-12",
+     "strict_ceiling_cny": 84031036.0
+    }
+   ],
+   "names_unmeasured": [],
+   "strict_ceiling_cny": 22944115.0,
+   "strict_ceiling_binding": "510980",
+   "strict_ceiling_day": "2026-12-09",
+   "binding_min_amount_cny": 33837901.0,
+   "cagr_full": 0.0957,
+   "sharpe_full": 0.988,
+   "maxdd_full": -0.1132,
+   "vol_full": 0.1015,
+   "cagr_is": 0.0417,
+   "sharpe_is": 0.479,
+   "maxdd_is": -0.1132,
+   "vol_is": 0.0988,
+   "cagr_oos": 0.1742,
+   "sharpe_oos": 1.646,
+   "maxdd_oos": -0.1031,
+   "vol_oos": 0.105,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "515300",
+    "561580",
+    "513500",
+    "510760",
+    "515100",
+    "510180",
+    "510980",
+    "159307"
+   ],
+   "decided_bar": "2026-12-09",
+   "is_decision_bar": true,
+   "rung": 6,
+   "dropped": [
+    "159549",
+    "159697",
+    "159569",
+    "562060",
+    "159731",
+    "159758"
+   ],
+   "leg_dropped": "159758",
+   "leg_held_in_baseline": 0,
+   "leg_held_in_prev_rung": 0,
+   "multiple_vs_base": 12.801835,
+   "cagr_delta_pp_vs_base": -0.05,
+   "year_rows": [
+    {
+     "year": "2020",
+     "net_pct": 6.1021,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2021",
+     "net_pct": 6.0764,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2022",
+     "net_pct": -1.7532,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2023",
+     "net_pct": 4.9447,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2024",
+     "net_pct": 9.2827,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2025",
+     "net_pct": 44.181,
+     "cohorts": 4,
+     "partial": false
+    },
+    {
+     "year": "2026",
+     "net_pct": 1.4092,
+     "cohorts": 4,
+     "partial": true
+    }
+   ],
+   "year_metrics": {
+    "years": 7,
+    "positive_years": 6,
+    "median": 6.0764,
+    "worst": -1.7532,
+    "best": 44.181,
+    "annual_sum": 70.2429,
+    "top2_share": 0.7611,
+    "worst_full_only": -1.7532,
+    "top2_share_full_only": 0.7767
+   },
+   "year_checks": {
+    "Y1_positive_years_share": true,
+    "Y2_median_positive": true,
+    "Y3_worst_year": true,
+    "Y4_top2_share": false,
+    "C1_capacity": true
+   },
+   "year_verdict": "CONDITIONAL"
+  }
+ ],
+ "year_shift_vs_base": [
+  {
+   "rung": 1,
+   "worst_year_pp_vs_base": 0.0,
+   "top2_share_vs_base": 0.0
+  },
+  {
+   "rung": 2,
+   "worst_year_pp_vs_base": 0.0,
+   "top2_share_vs_base": 0.0
+  },
+  {
+   "rung": 3,
+   "worst_year_pp_vs_base": 0.0,
+   "top2_share_vs_base": 0.001
+  },
+  {
+   "rung": 4,
+   "worst_year_pp_vs_base": 0.0,
+   "top2_share_vs_base": 0.0035
+  },
+  {
+   "rung": 5,
+   "worst_year_pp_vs_base": 0.0,
+   "top2_share_vs_base": 0.0035
+  },
+  {
+   "rung": 6,
+   "worst_year_pp_vs_base": 0.0,
+   "top2_share_vs_base": 0.0035
+  }
+ ],
+ "target_rung": {
+  "rung": 6,
+  "leg": "159758",
+  "ceiling_cny": 22944115.0,
+  "multiple_vs_base": 12.801835,
+  "year_verdict": "CONDITIONAL",
+  "failed_checks": [
+   "Y4_top2_share"
+  ],
+  "worst_year": -1.7532,
+  "top2_share": 0.7611,
+  "cagr_delta_pp_vs_base": -0.05
+ },
+ "width_contrast": {
+  "source_sha16": "a3edf66b7d5d7944",
+  "reaching_cells": [
+   "N35_R20",
+   "N40_R20"
+  ],
+  "reaching_verdicts": {
+   "N35_R20": "REFUSE",
+   "N40_R20": "REFUSE"
+  },
+  "headline": null
+ },
+ "verdict": "THE_LADDER_REACHES_THE_FLOOR_WITH_ONE_YEAR_CHECK_FAILING",
+ "stop_reason": "target_reached",
+ "elapsed_sec": 51.9,
+ "sentences": [
+  "第 6 级把自己的容量抬到 22,944,115（12.80x，年化相对基线 -0.05pp），同一把冻结年门在它自己的容量上给的词是 CONDITIONAL。",
+  "只差一项 Y4_top2_share：最差年 -1.75pp（线 -15.0），前两年占比 76.1%（线 70%）。但这一项在基线书上就已经失败（75.8%）——换腿只把它挪了 +0.35pp，Y4 是这段收益历史的性质，不是容量或腿位的性质。",
+  "和基线书相比，这一级最差年 +0.00pp、前两年占比 +0.4pp；基线书自己的年词是 CAPACITY_LIMITED。",
+  "宽度面那边：够到地板的格子 N35_R20、N40_R20，年词 N35_R20=REFUSE、N40_R20=REFUSE。"
+ ],
+ "sentence": "第 6 级把自己的容量抬到 22,944,115（12.80x，年化相对基线 -0.05pp），同一把冻结年门在它自己的容量上给的词是 CONDITIONAL。"
+}

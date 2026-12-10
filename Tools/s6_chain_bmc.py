@@ -259,6 +259,18 @@ LEGS = [
     ("etf_book_held_leg_forward_watch",
      ["python", "scripts/etf_book_held_leg_forward_watch.py", "check"],
      ["python", "scripts/etf_book_held_leg_forward_watch.py", "run"]),
+    # r2704: two instruments point at the same 20M floor and were being quoted side by side.
+    # The width path (r2686) reaches it only at N35/N40 and those cells REFUSE on Y4_top2_share,
+    # deepening the only loss year as width grows. The leg-swap ladder (r2702) reaches it at
+    # rung 6 -- but nobody had run the SAME frozen year gate on the rung books. This leg does:
+    # it rebuilds the ladder's rungs (join_published proves they are the published books), keeps
+    # each rung's equity series, and prints the gate word at that rung's OWN ceiling. Today:
+    # rung 6 = 22,944,115 -> CONDITIONAL (only Y4_top2_share fails, and it already fails on the
+    # base book at 75.8%), worst year flat at -1.75pp through all seven rungs -- swapping legs
+    # buys capacity WITHOUT touching the year axis, which is the opposite of what adding width did.
+    ("etf_book_ladder_year_axis",
+     ["python", "scripts/etf_book_ladder_year_axis.py", "check"],
+     ["python", "scripts/etf_book_ladder_year_axis.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

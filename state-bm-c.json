@@ -2208,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-"round_no": 2703,
+"round_no": 2704,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3925,5 +3925,19 @@
     "self_caught": "(a) first loop never built the next rung at k=0 (rung 1 would have been a copy of rung 0) -> build the next counterfactual at the end of every iteration, diag and stats from the same run; (b) check mixed up the leg dropped INTO a rung with that rung own binding leg, so every rung reported a dropped-set mismatch -> always use the rung own strict_ceiling_binding; (c) target_rung payload lacked cagr_oos and render_md read it -> KeyError after JSON was written (stale face); added the four stats fields and re-ran",
     "guard": "pool_dualrun ZERO-DRIFT (750 entries, streak 51, cutoff 2026-12-09 05:03:19); attrition_ledger_guard CLEAN (4 ledgers, healed rows); compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (gpu_unauthorized = the uv python at 0% GPU util, session toolchain; supply floor is calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, 0 ADMIT; the audit capacity sentence says the gap is width, and this round measured width on the ladder: 22.9M at 12.8x with 2 held legs, -0.05pp); py_watermark py_low_board_clear",
     "next": "(a) price the ladder rungs as an actual executable switch (turnover/tax/impact at the 9.4M rung) rather than a pool exclusion; (b) take the rung-3 book (159569 dropped) forward on the forward ledger and see whether the 1/84 held count grows; (c) the audit width answer and this ladder answer are two different instruments on the same 20M floor -- reconcile them in one face before quoting either to the CEO"
+  },
+  "r2704": {
+      "watermark": "GREEN (results/watermark_red.json red=false, lane=healthy)",
+      "s0": "machine_id=bm-c; fetch 0 ahead/0 behind (origin/main b822af5203); orphans=0 (py_faces=6, killed=[]); contention rc0 PEER_IDLE_ALIVE (3 hosts, 0 attributable writes, 1 write inside the overlap) ",
+      "s1_smoke": "SMOKE_FINISHED 889 legs / 889 pass / 0 fail (2026-12-10T01:56:00) reused per r2412, no second smoke started",
+      "s05": "fleet/orders 119 vs ack 380 -> unacked=[]; group decisions.md (subsidiaries/cph4) 256,527B sha16 1915b1bb5e78460c == watermark -> zero action; inbox unread 0",
+      "product": "scripts/etf_book_ladder_year_axis.py + results/etf_book_ladder_year_axis.json + research/ETF_BOOK_LADDER_YEAR_AXIS.md + qa/ladder-year-axis-r2704.md + chain leg + smoke leg",
+      "product_read": "the leg-swap ladder that reaches 20M clears the SAME frozen year gate as CONDITIONAL, not REFUSE: rung 6 carries 22,944,115 with only Y4_top2_share failing (76.11% > 70%), and Y4 already fails on the base book (75.76%) -- swapping legs moves it +0.35pp while the worst year stays flat at -1.75pp through all seven rungs. Contrast: the width path's floor-reaching cells N35_R20/N40_R20 both REFUSE on the same check and deepen the only loss year (-11.48 -> -16.22pp). Verdict THE_LADDER_REACHES_THE_FLOOR_WITH_ONE_YEAR_CHECK_FAILING",
+      "verify": "selftest 15/15 PASS; run rc0 (7 rungs, join=True against the published ladder, 51.9s); check rc0 CHECK OK rungs=7 target_rung=6 year_verdict=CONDITIONAL; s6_chain_bmc --selftest 20/20 PASS (528/528 unique); smoke leg live rc0",
+      "self_caught": "(a) the first -20% synthetic year was built by scaling and re-normalising the curve; the gate word did not move and the leg failed -- a loose 'in (CONDITIONAL, REFUSE)' assertion would have passed without measuring anything; rebuilt as explicit per-year returns. (b) the join is the premise: a rebuilt rung that is not the published book would make the year reading a reading of another book -- ceilings (1-yuan tolerance) and picks are compared rung for rung, LADDER_NOT_REPRODUCED otherwise",
+      "guard": "pool_dualrun ZERO-DRIFT (750, streak 51, cutoff 2026-12-09 05:03:19); attrition CLEAN (4 ledgers, 1 historical shrink healed); compute_audit FLAG:gpu_unauthorized,pool_starvation,supply_floor (gpu_unauthorized = uv python at 0% GPU util, session toolchain; supply floor is calendar: 3 UNADJUDICABLE_PHASE + 1 CONDITIONAL, 0 ADMIT); py_watermark py_low_board_clear",
+      "s6": "detached slice charged against round 2676 at 13:48 (pythonw Tools/run_chain_detached.py, pid 40444, 60 legs/600s); journal grew 3,192,200 -> 3,193,710 B in 8s",
+      "s7": "state 2703->2704 (line-level patch, CRLF, no BOM); register_loop_task phase ok (pin 0, first fire 13:50); register_watchdog_task S4U flip refused (access denied, needs elevation) -> default principal",
+      "next": "(a) price the ladder switch as an executable ticket (turnover/impact at the 9.4M rung), not a pool exclusion; (b) Y4 at 70% fails on every rung AND on the base book -- decide whether it is a gate or a description before quoting it upward; (c) let the detached chain slice finish and read its rows"
   }
 }
