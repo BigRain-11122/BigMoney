@@ -233,6 +233,12 @@ ETF_CAPACITY_SIZE_REL = "results/etf_book_capacity_at_size.json"
 # ladder vs the ticket's own permission); the page quotes it, never recomputes it.
 ETF_DO_OR_WAIT_JSON = os.path.join(ROOT, "results", "etf_book_do_or_wait.json")
 ETF_DO_OR_WAIT_REL = "results/etf_book_do_or_wait.json"
+# r2733: the sheet says what to do today; a reader handing a real amount to the desk
+# still has to know how the order gets worked.  results/etf_book_fill_window_beta.json
+# priced the same ticket one-shot vs spread over 1/2/3/5/8/10/20 days on this book's own
+# tape (impact falls with the window, the waiting term rises).  Read-only: quoted.
+ETF_FILL_WINDOW_JSON = os.path.join(ROOT, "results", "etf_book_fill_window_beta.json")
+ETF_FILL_WINDOW_REL = "results/etf_book_fill_window_beta.json"
 # r1829: every line on the sheet is priced at the decision bar's close and filled at the
 # next open, and the page's own caveat said only "开盘成交价会不同" -- a promise nobody
 # measured.  results/etf_book_open_gap.json measures that gap on the ticket's own five
@@ -2711,6 +2717,48 @@ def _etf_capacity_at_size_face():
     }
 
 
+def _etf_fill_window_face():
+    """r2733: how a large order gets worked, priced on this book's own tape.
+
+    The sheet answers "what to do today"; a reader about to hand 2,000 万 to the desk
+    also needs "buy it all at once, or spread it".  r2731 priced that on these very
+    legs and r2732 split the waiting term into market beta and residual.  Read-only
+    here: the curve is quoted exactly as measured, never rescaled to today's ticket
+    (E685: a number travels with its ruler), and a face on another bar is refused by
+    the caller rather than re-based.
+    """
+    d = _read_json(ETF_FILL_WINDOW_JSON)
+    if not d:
+        return {"present": False, "note": "成交窗口面未产出（缺面不读 0）"}
+    caps = d.get("by_capital") or []
+    if not caps:
+        return {"present": False,
+                "note": "成交窗口面没有档位（不冒充有曲线）"}
+
+    def _pick(target):
+        for c in caps:
+            try:
+                if abs(float(c.get("capital_cny") or 0.0) - target) < 1.0:
+                    return c
+            except (TypeError, ValueError):
+                continue
+        return None
+
+    big = _pick(20000000.0) or caps[0]
+    huge = _pick(50000000.0)
+    return {
+        "present": True,
+        "file": ETF_FILL_WINDOW_REL,
+        "schema": d.get("schema"),
+        "evidence_cutoff": d.get("evidence_cutoff"),
+        "capital_cny": big.get("capital_cny"),
+        "curve": big.get("curve") or {},
+        "second_capital_cny": (huge or {}).get("capital_cny"),
+        "second_curve": (huge or {}).get("curve") or {},
+        "honest": d.get("honest") or [],
+    }
+
+
 def _etf_open_gap_face():
     """r1829: how far the next open sits from the close this sheet is priced at.
 
@@ -4097,6 +4145,7 @@ def build_payload(day: str) -> dict:
         "etf_capacity": _etf_capacity_face(),
         "etf_capacity_at_size": _etf_capacity_at_size_face(),
         "etf_punctuality": _etf_punctuality_face(),
+        "etf_fill_window": _etf_fill_window_face(),
         "etf_open_gap": _etf_open_gap_face(),
         "idle_cash": _idle_cash_face(),
         "book_identity": _book_identity_face(),
@@ -5273,6 +5322,55 @@ def render_md(p: dict) -> str:
             L.append("    - 出处：`{}`（计价截止 {}·与票面 bar 同日）".format(
                 _pw.get("file") or "results/etf_book_do_or_wait.json",
                 str(_pw.get("evidence_cutoff"))[:10]))
+        # ---- r2733: the lines above say WHEN to trade; a reader actually handing this
+        # amount over also needs HOW.  The fill-window face priced the same ticket
+        # one-shot vs 3/5/20 days on these legs; every number below is quoted from it.
+        _fw = p.get("etf_fill_window") or {}
+        if not _fw.get("present"):
+            L.append("  - **要真把一笔大钱装进去，怎么下单**：{}".format(
+                _fw.get("note") or "成交窗口面未产出（缺面不读 0）"))
+        elif (_fw.get("evidence_cutoff") and eo.get("bar")
+              and str(_fw.get("evidence_cutoff"))[:10] != str(eo.get("bar"))[:10]):
+            # E685: the curve was measured on another session's tape.  Printing the
+            # days beside today's ticket would read as advice about today's order.
+            L.append("  - **要真把一笔大钱装进去，怎么下单**：成交窗口面量的是另一个"
+                     "盘口，与这一页票面不是同一天——今天不印这个数")
+        else:
+            _fwc = _fw.get("curve") or {}
+            _f1 = _fwc.get("1") or {}
+            _f3 = _fwc.get("3") or {}
+            _f5 = _fwc.get("5") or {}
+            _f8 = _fwc.get("8") or {}
+            _f20 = _fwc.get("20") or {}
+            if _f1.get("total_bp") is not None and _f3.get("total_bp") is not None:
+                _fwline = ("  - **要真把一笔大钱装进去，怎么下单**（盘口 {} · 同一笔 "
+                           "¥{}）：一次性下单付 **{:.2f}bp**、只成交 **{:.1f}%**；"
+                           "摊 **3 天** 付 **{:.2f}bp**、成交 **{:.1f}%**").format(
+                               str(_fw.get("evidence_cutoff"))[:10],
+                               _fmt_cny(_fw.get("capital_cny") or 0.0),
+                               float(_f1.get("total_bp")),
+                               float(_f1.get("filled_pct") or 0.0),
+                               float(_f3.get("total_bp")),
+                               float(_f3.get("filled_pct") or 0.0))
+                if _f5.get("total_bp") is not None:
+                    _fwline += "；摊 5 天 {:.2f}bp".format(float(_f5.get("total_bp")))
+                if _f8.get("total_bp") is not None:
+                    _fwline += "、8 天 {:.2f}bp".format(float(_f8.get("total_bp")))
+                if _f20.get("total_bp") is not None:
+                    _fwline += ("；摊到 20 天又回到 **{:.2f}bp**"
+                                "（冲击项降到 {:.2f}bp，等待项 +{:.2f}bp 把它吃回去）"
+                                ).format(float(_f20.get("total_bp")),
+                                         float(_f20.get("impact_bp") or 0.0),
+                                         float(_f20.get("resid_bp") or 0.0))
+                L.append(_fwline + "。")
+                L.append("    - 这张曲线能站住的只有一句：**别一次性买完**——"
+                         "总价在 3 天见底（添 5 天只差 {:.2f}bp），再往后等不再省、"
+                         "越等越贵。这是读数不是判决，它不带「明天该买几天」的建议。"
+                         .format(float(abs(float(_f5.get("total_bp") or 0.0)
+                                           - float(_f3.get("total_bp") or 0.0)))))
+                L.append("    - 出处：`{}`（盘口 {}）+ `results/etf_book_fill_window_price.json`。"
+                         .format(_fw.get("file") or ETF_FILL_WINDOW_REL,
+                                 str(_fw.get("evidence_cutoff"))[:10]))
         # ---- r1786: the sheet also says when it will change again; a reader who
         # has followed it should not have to guess how long the position stands.
         _nd = eo.get("next_decision_bars")

@@ -42,8 +42,8 @@ CAPACITY_KILLS_THE_LEVER -- 20M: 9.03% vs control 12.21% (eq cost 24.46bp, p95 1
 
 - K=10.0 bp at 1% ADV is a convention from etf_book_capacity, not recalibrated on this book
 - ADV20 is the panel's own amount column, one bar behind the fill
-- the clipped curve assumes the finished part fills at the 5%% cap for exactly max_days days; the price drifting away while the order is worked is not modelled
+- the clipped curve assumes the finished part fills at the 5% cap for exactly max_days days; the price drifting away while the order is worked is not modelled
 - both arms share one engine, one window and one cost model; the only difference is the cadence
 - exploratory: no preregistration row, no ledger booking
 
-_generated 2026-12-11T00:20:45 · 57.4s_
+_generated 2026-12-11T03:03:41 · 56.7s_

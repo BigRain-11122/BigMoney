@@ -543,6 +543,14 @@ CLAIM_RULES = [
     (re.compile(r"决策 bar " + _D + r"（`results/etf_book_forward/LEDGER\.json`）｜执行单 = .*? · 决策 bar "
                 + _D + r"（`results/etf_book_order/TICKET-" + _D + r"\.json`）"),
      ["book_identity.ledger.bar", "book_identity.ticket.bar", "book_identity.ticket.bar"]),
+    # r2733 bm-c: ⑥'s new execution note quotes the fill-window face, which priced the
+    # same ticket one-shot vs 3/5/8/20 days.  The sentence names the panel it was measured
+    # on; that day is `etf_fill_window.evidence_cutoff` on this page's own JSON, so the
+    # line is checkable rather than exempt (r2475: name the field that issued the date).
+    (re.compile(r"\*\*要真把一笔大钱装进去，怎么下单\*\*（盘口 " + _D),
+     ["etf_fill_window.evidence_cutoff"]),
+    (re.compile(r"`results/etf_book_fill_window_beta\.json`（盘口 " + _D + r"）"),
+     ["etf_fill_window.evidence_cutoff"]),
 ]
 
 # A date that rides inside a file name (`TICKET-2026-11-17.json`) names a paper; it does not

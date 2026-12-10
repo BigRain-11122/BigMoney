@@ -492,7 +492,7 @@ def run(capitals=CAPITALS, k_bp=IMPACT_K_BP):
             "K=%.1f bp at 1%% ADV is a convention from etf_book_capacity, not "
             "recalibrated on this book" % IMPACT_K_BP,
             "ADV20 is the panel's own amount column, one bar behind the fill",
-            "the clipped curve assumes the finished part fills at the 5%% cap for "
+            "the clipped curve assumes the finished part fills at the 5% cap for "
             "exactly max_days days; the price drifting away while the order is worked "
             "is not modelled",
             "both arms share one engine, one window and one cost model; the only "
