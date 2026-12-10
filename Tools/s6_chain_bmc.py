@@ -196,6 +196,15 @@ LEGS = [
     ("etf_book_capital_confirmation",
      ["python", "scripts/etf_book_capital_confirmation.py", "check"],
      ["python", "scripts/etf_book_capital_confirmation.py", "run"]),
+    # r2698: the confirmation gate prints the *fraction* (k must drop) and leaves the cash's
+    # opportunity cost unverified. This face prices it: yield(X) = k_used(X)*equity_yield +
+    # (1-k_used(X))*cash_yield, with equity from etf_equity_alpha's lag1 CAGR and cash from
+    # the GC001 close. Its check requires every ladder rung and every finite target to
+    # re-derive from the identity (drift = red) and holds input sha16 fingerprints (a moved
+    # input is STALE = self-heal).
+    ("etf_book_capital_yield",
+     ["python", "scripts/etf_book_capital_yield.py", "check"],
+     ["python", "scripts/etf_book_capital_yield.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

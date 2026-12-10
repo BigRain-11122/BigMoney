@@ -1,0 +1,214 @@
+{
+ "schema": "etf_book_capital_yield/1",
+ "artifact": "etf_book_capital_yield",
+ "script": "scripts/etf_book_capital_yield.py",
+ "face": "results/etf_book_capital_yield.json",
+ "page": "research/ETF_BOOK_CAPITAL_YIELD.md",
+ "evidence_cutoff": "2026-12-09",
+ "book": {
+  "signed_nav_cny": 1000000.0,
+  "k_now": 0.402137,
+  "equity_yield": 0.1233,
+  "equity_yield_lag0": 0.128,
+  "equity_turnover": 1.56,
+  "equity_maxdd": -0.2715,
+  "cash_yield": 0.01425,
+  "cash_panel_date": "2026-12-09",
+  "cash_panel_close_pct": 1.425
+ },
+ "capacity": {
+  "strict_ceiling_cny": 13881650.0,
+  "binding_symbol": "159758",
+  "binding_day": "2026-08-17",
+  "invested_notional_cap_cny": 5582325.0
+ },
+ "book_yield_at_k_now": 0.05810304,
+ "signed_capital_yield": 0.05810304,
+ "ladder": [
+  {
+   "capital_cny": 1000000.0,
+   "k_used": 0.402137,
+   "cash_share": 0.597863,
+   "equity_contribution": 0.049583492,
+   "cash_contribution": 0.008519548,
+   "total_yield": 0.05810304,
+   "marginal_yield_on_next_yuan": 0.05810304,
+   "stock_bought_cny": 402137.0,
+   "stance": "FLAT_AT_BOOK_WEIGHT"
+  },
+  {
+   "capital_cny": 3000000.0,
+   "k_used": 0.402137,
+   "cash_share": 0.597863,
+   "equity_contribution": 0.049583492,
+   "cash_contribution": 0.008519548,
+   "total_yield": 0.05810304,
+   "marginal_yield_on_next_yuan": 0.05810304,
+   "stock_bought_cny": 1206411.0,
+   "stance": "FLAT_AT_BOOK_WEIGHT"
+  },
+  {
+   "capital_cny": 5000000.0,
+   "k_used": 0.402137,
+   "cash_share": 0.597863,
+   "equity_contribution": 0.049583492,
+   "cash_contribution": 0.008519548,
+   "total_yield": 0.05810304,
+   "marginal_yield_on_next_yuan": 0.05810304,
+   "stock_bought_cny": 2010685.0,
+   "stance": "FLAT_AT_BOOK_WEIGHT"
+  },
+  {
+   "capital_cny": 10000000.0,
+   "k_used": 0.402137,
+   "cash_share": 0.597863,
+   "equity_contribution": 0.049583492,
+   "cash_contribution": 0.008519548,
+   "total_yield": 0.05810304,
+   "marginal_yield_on_next_yuan": 0.05810304,
+   "stock_bought_cny": 4021370.0,
+   "stance": "FLAT_AT_BOOK_WEIGHT"
+  },
+  {
+   "capital_cny": 13881650.0,
+   "k_used": 0.402137,
+   "cash_share": 0.597863,
+   "equity_contribution": 0.049583492,
+   "cash_contribution": 0.008519548,
+   "total_yield": 0.05810304,
+   "marginal_yield_on_next_yuan": 0.05810304,
+   "stock_bought_cny": 5582325.09,
+   "stance": "FLAT_AT_BOOK_WEIGHT"
+  },
+  {
+   "capital_cny": 15000000.0,
+   "k_used": 0.372155006,
+   "cash_share": 0.627844994,
+   "equity_contribution": 0.045886712,
+   "cash_contribution": 0.008946791,
+   "total_yield": 0.054833503,
+   "marginal_yield_on_next_yuan": 0.01425,
+   "stock_bought_cny": 5582325.09,
+   "stance": "EVERY_EXTRA_YUAN_IS_CASH"
+  },
+  {
+   "capital_cny": 20000000.0,
+   "k_used": 0.279116254,
+   "cash_share": 0.720883746,
+   "equity_contribution": 0.034415034,
+   "cash_contribution": 0.010272593,
+   "total_yield": 0.044687628,
+   "marginal_yield_on_next_yuan": 0.01425,
+   "stock_bought_cny": 5582325.09,
+   "stance": "EVERY_EXTRA_YUAN_IS_CASH"
+  },
+  {
+   "capital_cny": 30000000.0,
+   "k_used": 0.186077503,
+   "cash_share": 0.813922497,
+   "equity_contribution": 0.022943356,
+   "cash_contribution": 0.011598396,
+   "total_yield": 0.034541752,
+   "marginal_yield_on_next_yuan": 0.01425,
+   "stock_bought_cny": 5582325.09,
+   "stance": "EVERY_EXTRA_YUAN_IS_CASH"
+  },
+  {
+   "capital_cny": 50000000.0,
+   "k_used": 0.111646502,
+   "cash_share": 0.888353498,
+   "equity_contribution": 0.013766014,
+   "cash_contribution": 0.012659037,
+   "total_yield": 0.026425051,
+   "marginal_yield_on_next_yuan": 0.01425,
+   "stock_bought_cny": 5582325.09,
+   "stance": "EVERY_EXTRA_YUAN_IS_CASH"
+  },
+  {
+   "capital_cny": 100000000.0,
+   "k_used": 0.055823251,
+   "cash_share": 0.944176749,
+   "equity_contribution": 0.006883007,
+   "cash_contribution": 0.013454519,
+   "total_yield": 0.020337526,
+   "marginal_yield_on_next_yuan": 0.01425,
+   "stock_bought_cny": 5582325.09,
+   "stance": "EVERY_EXTRA_YUAN_IS_CASH"
+  }
+ ],
+ "targets": [
+  {
+   "target_yield": 0.06,
+   "status": "NO_FINITE_CAPITAL",
+   "max_capital_cny": null,
+   "back_substituted_yield": null
+  },
+  {
+   "target_yield": 0.05,
+   "status": "FINITE",
+   "max_capital_cny": 17028043.37,
+   "back_substituted_yield": 0.05,
+   "above_ceiling": true
+  },
+  {
+   "target_yield": 0.04,
+   "status": "FINITE",
+   "max_capital_cny": 23640875.75,
+   "back_substituted_yield": 0.04,
+   "above_ceiling": true
+  },
+  {
+   "target_yield": 0.03,
+   "status": "FINITE",
+   "max_capital_cny": 38650955.6,
+   "back_substituted_yield": 0.03,
+   "above_ceiling": true
+  }
+ ],
+ "verdict": "YIELD_FLAT_TO_CEILING_THEN_DECAYS_TO_CASH",
+ "sentence": "上限 13,881,650 元以内，这本书按 40.214% 的仓位每年赚 5.810%；过了上限，每一元只赚 1.425% 的现金利率——签 1 亿时年化被稀释到 2.034%",
+ "caliber": {
+  "identity": "yield(X) = k_used(X)*equity_yield + (1-k_used(X))*cash_yield",
+  "k_used": "min(k_now, ceiling*k_now/X) -- r2697 ladder in closed form",
+  "equity_yield": "equity_only arm, entry_lag1_cagr (decide at close t, own from open t+1)",
+  "cash_yield": "GC001 last close on the panel, annualised percent / 100",
+  "frozen_weights": "today's book weights held forever; NOT the book's own long-run CAGR, which rebalances between asset classes",
+  "not_modelled": [
+   "cash drag on rebalancing",
+   "repo lot floor (100k SH / 1k SZ)",
+   "slippage",
+   "tax"
+  ]
+ },
+ "inputs": {
+  "capital_face": {
+   "path": "results/etf_book_capital_confirmation.json",
+   "sha16": "c942601dd9af41cf"
+  },
+  "equity_face": {
+   "path": "results/etf_equity_alpha.json",
+   "sha16": "21c7ced1ce6fd5c8"
+  },
+  "cash_panel": {
+   "path": "data/repo_daily/GC001.csv",
+   "sha16": "2d58745271c81e0f"
+  }
+ },
+ "unverified": [
+  "the 120-session window is not the full history; a thinner session outside it is unpriced",
+  "ADV is daily turnover, not book depth; opening-auction availability is not modelled",
+  "the equity yield is the arm's own full-window CAGR, not a forecast",
+  "cash is priced at one GC001 close, not at its forward curve",
+  "the frozen-weight identity assumes the ticket's five names stay the book"
+ ],
+ "cross_check": {
+  "status": "MATCH",
+  "detail": {
+   "ceiling": 13881650.0,
+   "k_now": 0.402137,
+   "equity_yield": 0.1233,
+   "cash_yield": 0.01425
+  }
+ },
+ "generated": "2026-12-10T11:20:37+08:00"
+}

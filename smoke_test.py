@@ -18350,7 +18350,14 @@ def _finish() -> int:
             # gate on the same bar (drift) or the lot grid stops reproducing the ticket's own
             # lots (LOT_DIFFERS -- one face is wrong about how much stock the money buys).
             ("the capital confirmation gate says how much of the signed capital buys stock",
-             [sys.executable, "scripts/etf_book_capital_confirmation.py", "check"])):
+             [sys.executable, "scripts/etf_book_capital_confirmation.py", "check"]),
+            # r2698: the confirmation gate leaves the cash's opportunity cost unverified.
+            # This face prices it as one weighted identity (k_used*equity_yield +
+            # (1-k_used)*cash_yield). Its check re-derives every ladder rung and every
+            # finite target from the identity, so a drifted ceiling / weight / equity CAGR /
+            # repo quote goes red here instead of silently moving the yield curve.
+            ("the capital yield face prices what a yuan earns at every wallet size",
+             [sys.executable, "scripts/etf_book_capital_yield.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",
