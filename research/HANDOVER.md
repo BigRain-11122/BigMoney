@@ -1,5 +1,21 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2690（2026-12-10 08:5x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
+> 本块覆盖 r2681→r2690（r2686 宽度×年门 / r2687 容量-年轴前沿 / r2688 剔除年 / r2689 准入尺子 / r2690 资金阶梯；旁车窗=r2690 face-readers 普查）。
+
+**本线产物（可核）**
+
+| 产物 | 状态 |
+|---|---|
+| r2690 `scripts/etf_book_floor_funding_ladder.py` + `results/etf_book_floor_funding_ladder.json`：把「2000 万地板」翻成人民币。**C=20,000,000 时承载 11 格 / 地板∩准入 9 格 / 承载前沿 4 格**（N35_R20 · N30_VT12 · N30_VT10 · N30_VT08）；利润冠军 **N35_R20 = 2,578,000 元/年、最坏回撤 −5,216,000、占自己 5%ADV 预算 96.1%（余量 808,745）**；吞吐冠军 N40_R20 在同一资本上只赚 2,492,000（**少 86,000**、回撤深 116,000）→ 被 N35_R20 支配；`price_of_floor=0`、`price_of_admission=0`；12 个相邻波动目标步 **5 步改善最差年 / 7 步更差**，唯一过准入的大改善=宽度 30 R20→VT08（+2.01pp / −134.6 万/年 / CAGR 6.13%，离 A1 仅 0.13pp）。selftest 15/15 · run rc0 · check CHECK OK | 已交付 |
+| r2689 `scripts/etf_book_admission_rulers.py`：S1/A1/K1 与年轴并排印在同一 16 格——14/16 ADMIT，只有最深降杠杆两格撞 A1（5.91%/5.61%），K1 在 84 个调仓日 × 16 格一次未咬住；`floor_and_admission=9 格` | 已交付 |
+| r2688 `scripts/etf_book_year_outlier_loo.py`：剔除单年逐格重读——剔 2025（最好年）16/16 格更差，剔 2022（唯一亏损年）12/16 格翻过；判词 `THE_LINE_REACTS_TO_A_LOSS_YEAR_NOT_TO_THE_BEST_YEAR` | 已交付 |
+| r2687 `scripts/etf_book_capacity_year_frontier.py`：宽度×波动目标 16 格前沿，容量与最差年反向；r2686 的宽度年门面（N35_R20 达地板 104.0%，但年轴 REFUSE） | 已交付 |
+| r2690 旁车窗 `scripts/etf_book_face_readers.py`：337 个 `results/etf_book_*.json` 面里 **273 个无生产读者**；本轮的资金阶梯面正好给 capacity_year_frontier 与 admission_rulers 补上第一个生产消费者（普查面未重跑，计数未更新） | 已核（旁车窗） |
+| S6 链：round 2676 journal **225/514 IN_FLIGHT**（分离切片 20 腿/540s 节奏在跑，mean 28.1s/leg，余 ≈132min）；resident red 6 条照录（`lane_source_truth` rc3=BLOCKED_SOURCE moneyflow 源关外因；`astock_veto_coverage_noise` rc3=上游 astock qfq 刷新在飞；`etf_book_restatement_shadow` rc3；`atlas_family`/`phase_atlas_arms`/`buffer_floor` rc2） | 进行中·可续 |
+| 未完成（如实）：①`Bigmoney-LoopWatchdog` S4U 翻转仍「拒绝访问」=需提权（r2481 起同形，非本轮引入）；②89 腿冒烟自 2026-12-10T01:56:00 的 889/889 转录采信，本轮未复跑；③`compute_audit` 供给地板 ready 0/floor 3（AGENDA_DEBT · cause=calendar · 已定价上限 13,794,151=地板 69.0% · 宽度 N35_R20 承载 104.0%）；④资金阶梯只量了一个资本点（2000 万），1000 万/3000 万走廊未测 | 未完成·如实记 |
+
 ## 5x 幂等快照 · r2680（2026-12-10 05:3x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
 > 本块覆盖 r2676→r2680（回购面板 12-09 三面复算 / tearsheet 推进 12-09 / 链分离启动器 / 本轮 LIVE+THS）。
