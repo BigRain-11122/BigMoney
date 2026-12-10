@@ -1,6 +1,6 @@
 {
   "?λ": "healthy",
-  "CEO 三行": "当前活=量清楚这本书买不到的那一类标的（清盘 ETF），以及流动性门顺手盖住了多少｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF_BOOK_SURVIVORSHIP_PROBE.md（死亡名单引用普查 5 只/1,707 · 门外小票 +0.128pp / t=1.19 · 2020 年门外反而 -0.22pp）｜下个里程碑=CONTENTION 解除后把 80 项陈旧发布面追到 2026-12-10（≤48h）",
+  "CEO 三行": "当前活=把数据供给面追平：LHB 车道接管补 12-10（+75 行），THS 面板 12-10 在盘；车道板 15/15 全绿｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-11.md（⓪b 供给面：15 条追平 / 0 条落后，参照日 2026-12-10）｜下个里程碑=等在飞 S6 链（406/540）收尾后跑全量冒烟复核，把 stale 族清零（≤48h）",
   "artifacts_r2694": {
     "result": "results/etf_book_today_capacity.json",
     "doc": "research/ETF_BOOK_TODAY_CAPACITY.md",
@@ -27,9 +27,9 @@
   },
   "next_r2706": "price the annual impact toll at the rung's own 22.9M (same book replayed at k=5/10/20), then put the three routes to 20M on one ruler (width N35_R20 / rung 6 / rung 3); window <=48h, due 2026-12-12",
   "active_lane": "dept:数据 / live-faces",
-  "activity": "round 2729",
-  "activity_now": "r2729: the 20M gate screens size, not death -- the panel records one dead fund in 1,658, and the names it cannot buy walk the same as the names it can (+0.13pp, t=1.19)",
-  "activity_now_round": 2729,
+  "activity": "round 2730",
+  "activity_now": "r2730: the supply board is all green -- lhb takes over bm-a's silent lane and lands 12-10 (+75 rows), ths_panel 12-10 confirmed on disk, 15/15 lanes in sync",
+  "activity_now_round": 2730,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -481,7 +481,7 @@
   "delivery_r2455": "pushed ed2b68f915 + 75364ee6a1; rev-list origin/main..HEAD=0 after fetch; tree clean",
   "delivery_state": "HEAD pushed this round; see delivery_check",
   "dept": "策略/风控",
-  "did": "six named chain legs rc0 (admit_cost_ladder_write 40.0s REFRESH_NOOP, admit_cost_ladder, astock_resid_veto_layer, year_caliber, etf_book_day_delta_write, etf_book_day_delta); 20-leg slice 19/20 rc0; attrition CLEAN; smoke r2609 in flight",
+  "did": "took over bm-a's silent lhb lane (--takeover, 533.9h silent) and landed 2026-12-10: +75 rows, cutoff 12-09->12-10, 269,993 total; confirmed ths_panel 2026-12-10.csv on disk (428,744B, 5,222 rows) and refreshed its status cutoff via the gate; re-ran data_lane_freshness -> all_fresh 15/15 (was 13 in_sync / 2 behind_1d); rebuilt the CEO one-pager so face 0b reads 15 fresh / 0 behind; collected the orphan face (pid 26104, parent DEAD, CPU stalled) ; attrition guard CLEAN; adopted in-flight S6 chain r2722 (406/540) for the stale family instead of starting a second chain",
   "did_round": 2192,
   "donchian_repair_r2144": {
     "card_flips": [
@@ -642,11 +642,11 @@
   "last_round_summary": "r2579 year-gate length policy: three declared window policies (single cell / h=4 majority / all-cell majority) over the same 270 cells; no book admits under either majority (best 25.56% of cells, so the line would have to drop below 26%); the only single-cell ADMIT is floor_050, the book whose every phase sits below the line",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-11T01:25:26+08:00",
+  "last_round_ts": "2026-12-11T01:52:05+08:00",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
-  "last_seen": "2026-12-11T01:35:03+08:00",
+  "last_seen": "2026-12-11T01:52:05+08:00",
   "last_seen_at": "2026-11-29T04:17:42+08:00",
   "last_seen_round_utc": "2026-12-02T16:38:07Z",
   "last_task": "r2088 red-leg recovery: six faces re-derived to green, 29-leg recheck 14 GREEN, s6 4/4 rc0",
@@ -684,7 +684,7 @@
     "splice_map": "results/moneyflow_splice_map.json (CONTINUITY_NOT_ASSUMABLE)"
   },
   "new_files_only_round": false,
-  "next": "r2595：①源若转活，第一条成功的 rank pass 会把面板往前推一天——核对 appended 与实际 tail，别只看 mode；②daykline 有 11 个交易日的空洞是 rank 面补不了的历史（clist 无历史），源恢复后需要一次显式 gap-fill（refresh，5226 只×2.5s≈3.6h），现在被 20td 的 stale_gate 挡着不会自己跑；③工作树里 280+ 今日产物面仍未提交，下一次开窗逐面按自身判据定生死，禁 git add -A",
+  "next": "r2731: S6 chain 406/540 is still flying -- do not start a second chain; when it finishes, re-run the full smoke and consume its summary; the remaining non-stale reds are mostly bm-a-owned single-writer faces (dashboard_status windows, monitor.build_status) that bm-c may not write",
   "next_action": "the audit proves the board file cannot date its own rows; next is to make the premium face take its denominator only from a source that prints a date (sina fu_ field 7), and to print 'cross-date, no money' for rows whose dated source is not the session - the rule r2211 already applies to one leg, generalised to the whole board",
   "next_milestone": "查 2020-01 起跑窗是不是边界伪影：nobond_base 的 ADMIT 在 2020-01-08、floor_050 的 ADMIT 在 2020-01-01，两本书的分歧都只来自面板最开头那一个相位（≤48h）",
   "next_pick": {
@@ -2233,7 +2233,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2729,
+  "round_no": 2730,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -3541,7 +3541,7 @@
   "round_t2567_next": "(a) price the partial-fill arm (buy what the gate bears, keep the rest in cash) -- the one capacity lever not yet measured, and the only one that keeps every rebalance alive; (b) r2566's item 3 is answered for the day-to-day channel only: the ladder's own capacity rise (name bigger vs turnover lower) still is not split -- needs a forced-turnover control on the floored book; (c) r2548 chain still has ~380 legs left (Tools/s6_chain_resume.py)",
   "round_t2567_reds": "smoke adopted at round start = SMOKE_RUNNING 352/577 -> finished 871 legs / 868 pass / 3 fail, all three triaged in-round: contract-word audit (re-paid after the leg table grew) rc0; fleet unwired-script leg was naming MY untracked script (heals on commit); etf_book_day_delta STALE (LIVE-BOOK moved 978149c5->0b11e031) -> rerun -> check OK DATA_ADVANCED unexplained=0",
   "水印": "GREEN red=false lane=healthy",
-  "ceo_lines": "当前活=量清楚这本书买不到的那一类标的（清盘 ETF），以及流动性门顺手盖住了多少｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF_BOOK_SURVIVORSHIP_PROBE.md（死亡名单引用普查 5 只/1,707 · 门外小票 +0.128pp / t=1.19 · 2020 年门外反而 -0.22pp）｜下个里程碑=CONTENTION 解除后把 80 项陈旧发布面追到 2026-12-10（≤48h）",
+  "ceo_lines": "当前活=把数据供给面追平：LHB 车道接管补 12-10（+75 行），THS 面板 12-10 在盘；车道板 15/15 全绿｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-11.md（⓪b 供给面：15 条追平 / 0 条落后，参照日 2026-12-10）｜下个里程碑=等在飞 S6 链（406/540）收尾后跑全量冒烟复核，把 stale 族清零（≤48h）",
   "last_seen_note": "r2576 CONTENTION (2 hosts alive, 20 peer-only shared faces) -> new files only, no S6 chain. Smoke r2575 was still running at 696/697 legs; not claimed green.",
   "round_t2577_note": "起跑日扫描：三本账的 ADMIT 全是「样本开头那半年」的产物，不是这本书的属性。41 个起跑日（2020-01-01..2022-11-23，每 20 bar 一个，每点至少留 4 年样本）逐本重跑冻结年门：nobond_vt08_adopted 只在 5/41 起跑日 ADMIT（12.2%），nobond_base 4/41（9.8%），nobond_vt08_floor_050 7/41（17.1%）——三本 top-2 中位数 0.7927/0.7917/0.7927 几乎一字不差，70% 线落在起跑分布的尾部，所以「ADMIT」不是在读这本书，是在读窗口从哪天开始。更硬的一条：三本的 ADMIT 起跑日全挤在前 118/148/155 天里（全在 2020 年上半年），2020-07 之后的 23 个起跑日一本都没过线（admits_after_first_year=0）——r2576 那两枚单相位 ADMIT 是早样本效应，不是随机抽中。诚实面：冻结的 90 天边界旗因此读 False（实测聚簇 118-155 天），规则不追改，改为在状态旁印admit_start_span_days/admits_after_first_year 两个描述计数（已在 rule 里标为读后新增、不参与状态）。",
   "round_t2577_verify": "selftest 19/19 rc0（负控三条：一致回执过 check、改一个 state 即红、与生产者分歧即红、样本短于 4 年不出网格）；run rc0 120.2s（41 起跑日/本·1545 只·5295 bar·cutoff 2026-12-04）；check rc0 CHECK OK starts=41 三本全 ADMIT_IS_START_LUCK；生产者重叠 5/5 起跑日逐字一致、0 分歧（同一引擎同一数，只读得更宽）；annotate rc0（描述计数与 evidence_cutoff 回填）。冒烟面：adopt 上一轮在飞的 r2576 全量 877 腿 876 过 1 红——红腿 etf_book_brake_sensitivity STALE（上游 admission 指纹移动），正确子命令 --check 复验仍 STALE，refresh 后该文件只动 1 行（admission sha 6932→d170，六臂数字与判词一字未变），--check 复跑 rc0 OK。本轮 CONTENTION（三宿主活）→ 只落新增面，未接 S6 链腿/冒烟腿（共享面）。",
@@ -3577,7 +3577,7 @@
   "watermark_r2583": "green",
   "chain_done": 185,
   "chain_total": 510,
-  "ceo_three_lines": "当前活=量清楚这本书买不到的那一类标的（清盘 ETF），以及流动性门顺手盖住了多少｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF_BOOK_SURVIVORSHIP_PROBE.md（死亡名单引用普查 5 只/1,707 · 门外小票 +0.128pp / t=1.19 · 2020 年门外反而 -0.22pp）｜下个里程碑=CONTENTION 解除后把 80 项陈旧发布面追到 2026-12-10（≤48h）",
+  "ceo_three_lines": "当前活=把数据供给面追平：LHB 车道接管补 12-10（+75 行），THS 面板 12-10 在盘；车道板 15/15 全绿｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-11.md（⓪b 供给面：15 条追平 / 0 条落后，参照日 2026-12-10）｜下个里程碑=等在飞 S6 链（406/540）收尾后跑全量冒烟复核，把 stale 族清零（≤48h）",
   "s6_note_r2586": "the dead session's 4-leg slice already closed at 23:44 (chain_done, nonzero=[]); this round re-ran the verification legs instead (dualrun / compute_audit / py_watermark / update_daily / attrition) and paid the five smoke reds face by face. Full 510-leg chain NOT run this round.",
   "r2586": {
     "watermark": "green (watermark_red red=false, lane=healthy)",
@@ -3778,7 +3778,7 @@
     "s6": "full chain STARTED this round (pid 39236, 08:21:11); journal at completion",
     "admission_gap": "refreshed, check OK verdict=NONE_PASSES_THE_FIRST_DOOR"
   },
-  "artifact": "results/etf_book_survivorship_probe.json",
+  "artifact": "results/data_lane_freshness.json",
   "s1_r2649": "SMOKE_FINISHED 888 legs / 883 pass / 5 fail @ 2026-12-09T09:15:39 (adopted, not re-run); all five are writer-owned legs of the in-flight chain (r2648 ETA face), zero defects today",
   "s05_r2649": "orders 119 files vs heartbeat ack 380 -> unacked=[]; group decisions.md sha16 79e3083b85c130b8 == state watermark -> zero action; inbox unread 0",
   "s6_note_r2649": "chain round 2647 IN_FLIGHT 362/513 at 09:5x (5 resident reds: update_daily rc2, lane_source_truth rc3, astock_veto_coverage_noise rc3, regime_cap_breach_timeline rc3, live_usage_day_words rc1); full chain deliberately not restarted under CONTENTION",
@@ -4108,7 +4108,15 @@
   },
   "s7_r2725": "state round_no 2724->2725 (2-space indent kept); heartbeat merge-only apply; new product face scripts/etf_book_execution_exhaustion.py -> EXECUTION_LAYER_EXHAUSTED (6/6 execution-detail faces exhausted, best +0.49pp/gap_rank); selftest 11/11",
   "s7_r2726": "state round_no 2725->2726 (byte-level value patch, indent/newline preserved, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled-task legs skipped per CEO 2026-10-17 cleanup order",
-  "artifact_doc": "research/ETF_BOOK_SURVIVORSHIP_PROBE.md",
-  "artifact_qa": "qa/survivorship-probe-r2729.md",
-  "artifact_read": "survivorship probe cutoff 2026-12-10 (rev 2, census-cited): 1653/1658 names print on the panel's last bar; death list CITED from results/etf_pool_survival.json (5 of 1,707 = 0.29%), hole already priced by r1236 (44.8%yr breakeven, HOLE_CANNOT_EXPLAIN_THE_EDGE); out-of-gate small minus in-gate +0.128pp per 20 bars (t=1.19, 84 periods) -> GATE_IS_SIZE_NOT_QUALITY; by year 2020 -0.224pp, 2021 +0.255pp, 2022 +0.058pp; self-reported: first dedupe used -SimpleMatch and missed r1236/r1319, now fixed"
+  "artifact_doc": "docs/live_usage/LIVE-2026-12-11.md",
+  "artifact_qa": "qa/lane-freshness-close-r2730.md",
+  "artifact_read": "data_lane_freshness verdict=all_fresh, in_sync=15, behind_1d=0, retired=1, as_of 2026-12-11 02:0x; lhb cutoff 2026-12-09 -> 2026-12-10 (+75 rows, total 269,993); ths_panel daily/2026-12-10.csv 428,744B / 5,222 rows; CEO page 0b: 15 lanes in sync / 0 behind, reference day 2026-12-10",
+  "artifacts_r2730": {
+    "lane_board": "results/data_lane_freshness.json",
+    "lane_board_doc": "docs/data_lanes/FRESHNESS.md",
+    "ceo_page": "docs/live_usage/LIVE-2026-12-11.md",
+    "lhb_status": "results/lhb_update_status.json",
+    "qa": "qa/lane-freshness-close-r2730.md",
+    "verdict": "ALL_LANES_FRESH"
+  }
 }
