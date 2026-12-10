@@ -481,7 +481,7 @@
   "delivery_r2455": "pushed ed2b68f915 + 75364ee6a1; rev-list origin/main..HEAD=0 after fetch; tree clean",
   "delivery_state": "HEAD pushed this round; see delivery_check",
   "dept": "策略/风控",
-  "did": "took over bm-a's silent lhb lane (--takeover, 533.9h silent) and landed 2026-12-10: +75 rows, cutoff 12-09->12-10, 269,993 total; confirmed ths_panel 2026-12-10.csv on disk (428,744B, 5,222 rows) and refreshed its status cutoff via the gate; re-ran data_lane_freshness -> all_fresh 15/15 (was 13 in_sync / 2 behind_1d); rebuilt the CEO one-pager so face 0b reads 15 fresh / 0 behind; collected the orphan face (pid 26104, parent DEAD, CPU stalled) ; attrition guard CLEAN; adopted in-flight S6 chain r2722 (406/540) for the stale family instead of starting a second chain",
+  "did": "took over bm-a's silent lhb lane (--takeover, 533.9h silent) and landed 2026-12-10: +75 rows, cutoff 12-09->12-10, 269,993 total; confirmed ths_panel 2026-12-10.csv on disk (428,744B, 5,222 rows) and refreshed its status cutoff via the gate; re-ran data_lane_freshness -> all_fresh 15/15 (was 13 in_sync / 2 behind_1d); rebuilt the CEO one-pager so face 0b reads 15 fresh / 0 behind; collected the orphan face (pid 26104, parent DEAD, CPU stalled) ; attrition guard CLEAN; adopted in-flight S6 chain r2722 (406/540) for the stale family instead of starting a second chain; second deeper fix: the cap face was minted on heat@12-09 only because the chain runs market_clock before update_heat -- re-minted clock -> cap_vs_book -> CEO page, clock_axis now AXES_ON_ONE_DAY (heat_asof 2026-12-10, stale_axes empty), the page's 'heat is a day behind' sentence is gone because the data moved, not the wording",
   "did_round": 2192,
   "donchian_repair_r2144": {
     "card_flips": [
@@ -642,11 +642,11 @@
   "last_round_summary": "r2579 year-gate length policy: three declared window policies (single cell / h=4 majority / all-cell majority) over the same 270 cells; no book admits under either majority (best 25.56% of cells, so the line would have to drop below 26%); the only single-cell ADMIT is floor_050, the book whose every phase sits below the line",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-11T01:52:05+08:00",
+  "last_round_ts": "2026-12-11T01:59:35+08:00",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
-  "last_seen": "2026-12-11T01:52:05+08:00",
+  "last_seen": "2026-12-11T01:59:35+08:00",
   "last_seen_at": "2026-11-29T04:17:42+08:00",
   "last_seen_round_utc": "2026-12-02T16:38:07Z",
   "last_task": "r2088 red-leg recovery: six faces re-derived to green, 29-leg recheck 14 GREEN, s6 4/4 rc0",
@@ -4110,7 +4110,7 @@
   "s7_r2726": "state round_no 2725->2726 (byte-level value patch, indent/newline preserved, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled-task legs skipped per CEO 2026-10-17 cleanup order",
   "artifact_doc": "docs/live_usage/LIVE-2026-12-11.md",
   "artifact_qa": "qa/lane-freshness-close-r2730.md",
-  "artifact_read": "data_lane_freshness verdict=all_fresh, in_sync=15, behind_1d=0, retired=1, as_of 2026-12-11 02:0x; lhb cutoff 2026-12-09 -> 2026-12-10 (+75 rows, total 269,993); ths_panel daily/2026-12-10.csv 428,744B / 5,222 rows; CEO page 0b: 15 lanes in sync / 0 behind, reference day 2026-12-10",
+  "artifact_read": "data_lane_freshness verdict=all_fresh, in_sync=15, behind_1d=0, retired=1, as_of 2026-12-11 02:0x; lhb cutoff 2026-12-09 -> 2026-12-10 (+75 rows, total 269,993); ths_panel daily/2026-12-10.csv 428,744B / 5,222 rows; CEO page 0b: 15 lanes in sync / 0 behind, reference day 2026-12-10 | cap_vs_book.clock_axis: AXES_ON_ONE_DAY (bar=2026-12-10, heat_asof=2026-12-10, stale_axes=[])",
   "artifacts_r2730": {
     "lane_board": "results/data_lane_freshness.json",
     "lane_board_doc": "docs/data_lanes/FRESHNESS.md",

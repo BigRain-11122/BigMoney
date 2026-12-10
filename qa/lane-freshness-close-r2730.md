@@ -41,3 +41,20 @@
   该摘要 23:57 生成时 stale 族正被在飞链治理，本轮复核的几条（CEO 页 490→494 PASS、ticket-days/card-days AGREE）
   均已自愈，待链收尾后一次性复核更省。
 - `dashboard_status` 窗口读数落后（moneyflow 8/sina_mf 10 vs board 7/9）是 bm-a 单写面，bm-c 不可写。
+
+## 追加：帽子轴的第二层（同窗治愈）
+
+车道板全绿之后，CEO 页 ② 仍写「这顶帽子按 2026-12-10 的时钟铸出，但 heat@2026-12-09 落后一天」。
+查因果链：`market_clock_call`（22:12）在链里排在 `update_heat`（22:26）之前，于是 clock face 把
+`heat_stale=true / heat_asof=2026-12-09` 记死；cap 面按设计如实印 `CAP_MINTED_ON_STALE_AXIS`，页面照抄。
+heat 22:26 已追到 12-10 —— 页面读的是两个上游之间 14 分钟的时序缝。
+
+| # | 检查 | 证据 | 状态 |
+|---|---|---|---|
+| 18 | heat 面板真值 | `results/heat_update_status.json`：`latest_snapshot=2026-12-10`、`verdict=snapshot 2026-12-10 landed`、12 份快照 | PASS |
+| 19 | 时钟面重铸 | `market_clock_call.py run` → `CALL-2026-12-10.md` cell=RED_COOL；`call_latest.json` 的 `heat_stale` 转 false | PASS |
+| 20 | cap 面重铸 | `regime_cap_vs_book.py` → `clock_axis.verdict=AXES_ON_ONE_DAY`，`heat_asof=2026-12-10`，`stale_axes=[]` | PASS |
+| 21 | 页面句子随之变对（不是改措辞） | LIVE-2026-12-11 重跑后 `'落后一天' in text` = **False**；句子消失由数据驱动 | PASS |
+| 22 | 单写守卫未被绕过 | 重跑时 `lane_io single-writer guard: l3_activation_table host=bm-a -> skip`（该面按规矩跳过） | PASS |
+
+**教训（已入 CODELY.md r2730 条）**：上游晚到一步，下游会把这一秒印成永久缺陷；修它是重排/重铸，不是改句子。
