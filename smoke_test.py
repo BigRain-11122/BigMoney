@@ -3209,6 +3209,17 @@ def main() -> int:
              "scripts/etf_book_delivery_arm_excess.py", ["selftest"]),
             ("product: etf_book_delivery_arm_excess (published shape re-derived)",
              "scripts/etf_book_delivery_arm_excess.py", ["check"]),
+            # r2716: results/etf_nobond_vt.json publishes three vol-target arms and the 12%
+            # one had never been read next to the 8% one. The legs pin that the dial face
+            # separates a real risk budget from a label by two readings the CAGR column
+            # cannot show -- the binding share (does the knob ever take size off the book)
+            # and Calmar (the knob's whole trade is return for drawdown) -- that every pp is
+            # also printed in yuan at the stored capital, and that the published verdict
+            # re-derives from the arms' own numbers instead of agreeing with itself.
+            ("product: etf_book_voltarget_dial (one dial, two kinds of knob)",
+             "scripts/etf_book_voltarget_dial.py", ["selftest"]),
+            ("product: etf_book_voltarget_dial (verdict re-derived from the arms)",
+             "scripts/etf_book_voltarget_dial.py", ["check"]),
             # r2335: the holder-patience face prices the reader's own stop-loss on the frozen
             # path, and now also replays it on the book's own IS/OOS split. The legs pin that
             # the window reader is its own reader (a window's hold arm must equal the hold arm

@@ -4064,6 +4064,23 @@ LEGS = [
     ("etf_book_year_gate_nfree_ruler",
      ["python", "scripts/etf_book_year_gate_nfree_ruler.py", "check"],
      ["python", "scripts/etf_book_year_gate_nfree_ruler.py", "run"]),
+    # r2715: r2714's "edge throughout" was measured on the 35-name width book, not on the
+    # book the desk would buy. This leg pins the delivery-arm face: every arm is priced in
+    # the caliber the money is executed in (entry_lag=1), the reproduction gate reads at
+    # published precision, and every pp is also printed in yuan at the stored capital.
+    # Registered late (r2716) -- r2715 ran under a contention probe and deliberately did
+    # not touch the shared leg table.
+    ("etf_book_delivery_arm_excess",
+     ["python", "scripts/etf_book_delivery_arm_excess.py", "check"],
+     ["python", "scripts/etf_book_delivery_arm_excess.py", "run"]),
+    # r2716: results/etf_nobond_vt.json publishes three vol-target arms (no target / 8% /
+    # 12%) and the 12% one had never been read next to the 8% one. This leg re-derives the
+    # dial face: the binding share (does the knob ever take size off the book), Calmar (the
+    # knob's whole trade is return for drawdown), the rolling excess shape on r2714's ruler,
+    # and the money columns at the stored capital. Verdict: EIGHT_IS_A_BUDGET_TWELVE_IS_A_LABEL.
+    ("etf_book_voltarget_dial",
+     ["python", "scripts/etf_book_voltarget_dial.py", "check"],
+     ["python", "scripts/etf_book_voltarget_dial.py"]),
 ]
 
 
