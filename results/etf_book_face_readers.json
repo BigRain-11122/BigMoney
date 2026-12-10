@@ -1,0 +1,5480 @@
+{
+ "artifact": "results/etf_book_face_readers.json",
+ "question": "for each face of the 'etf_book' family, is any reader outside the family line?",
+ "generated": "2026-12-10T08:21:53+08:00",
+ "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff_src": "max over family faces (face_field>file_mtime)",
+ "prefix": "etf_book",
+ "faces": 337,
+ "n_no_production_reader": 273,
+ "n_has_production_reader": 64,
+ "verdict": "FAMILY_MOSTLY_SELF_REFERENTIAL",
+ "note": "SIBLING readers are the science chain: probe B reads probe A's face as a repro input. They prove the face is reproducible, not that anything consumes the answer.",
+ "rows": [
+  {
+   "face": "results/etf_book_2025_repro.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_2026_recurrence.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_admission_eta.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_admission_gap.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_brake_sensitivity.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_admission_refusal_caliber_adoption.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_admission_ruler_election.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_admission_gap.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_admission_rulers.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_face_readers.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_ahead_day_weight.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_arms_signflip.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_atlas_arms_rebuild.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_atlas_family_refresh.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "ORPHAN",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_bakeoff.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_band_ruler.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_band_ruler_staleness.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_k_grid.py",
+    "scripts/etf_book_window_label.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_band_ruler_staleness.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_base_basis_audit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-17",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_benchmark_caliber.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_beta_delivery_policy.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_beta_estimator_hitrate.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_beta_menu.py",
+    "scripts/etf_book_beta_reachability.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_beta_estimator_spread.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_beta_holding_ruler.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_beta_paths.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cap_beta_power.py",
+    "scripts/etf_book_cap_beta_units.py",
+    "scripts/etf_book_cap_trim_toll.py",
+    "scripts/etf_book_sizing_prereg.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_beta_reachability.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_beta_holding_ruler.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_bets_face.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_bond_bear_stress.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_book_mde.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_bootstrap/etf_book_voltarget_tail.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_nav_envelope.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-29",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_bootstrap_ci.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_drawdown_horizon.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_brake_sensitivity.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_breadth.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-23",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_bridge.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-23",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_buffer_adoption.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_hysteresis.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_buffer_price_of_size.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-29",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_buffer_resolution_floor.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cadence_cell_independence.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_cadence_comparable.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cadence_start_dates.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cadence_h2_spread.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-25",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cadence_jitter.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cadence_regime_predict.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cadence_sign_freeze.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-26",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_cadence_regime_split.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cadence_cell_independence.py",
+    "scripts/etf_book_cadence_regime_predict.py",
+    "scripts/etf_book_cadence_sign_freeze.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cadence_sign_freeze.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-25",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cadence_start_dates.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_calendar_book.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-10",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_calendar_distance.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_cap_beta_power.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cap_beta_units.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cap_beta_power.py",
+    "scripts/etf_book_cap_trim_toll.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cap_policy_arms.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cap_switch_ticket.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_buffer_price_of_size.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-23",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_carry.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-23",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_carry_n12.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "PROSE_ONLY",
+   "face_cutoff": "2026-10-23",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_cash_vs_names.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_floor_book.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_impact_pricing.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_partial_fill.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_production_fills.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_capacity_slot_vs_sum.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_ruler_matrix.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_capacity_production_fills.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_shortfall.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-19",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_slot_vs_sum.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_ticket.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_worst_day.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_year_frontier.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_admission_rulers.py",
+    "scripts/etf_book_year_outlier_loo.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cash_caliber_band.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cash_lock_gap.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cash_odds.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_loss_onset.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cash_vehicle.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_idle_cash.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_year_gate_idlecarry.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_causal_headline.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_causal_rebuild.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_churn_hold.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_class_beta_split.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_size_rulers_decision.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_class_weight_by_width.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_closed_axes.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cohort_age.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_commodity_floor.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_commodity_floor_attribution.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_rank_ladder_width.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_commodity_split.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_class_weight_by_width.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-26",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_concentration.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_concentration_levers.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_admit_cost_ladder.py",
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_corr_select.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_closed_axes.py",
+    "scripts/etf_book_evidence_horizon.py",
+    "scripts/etf_book_period_slice.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-01",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cost_depth_year.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cost_ruler_gap.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cost_year_split.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_crossborder_split.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_day_concentration.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_day_delta.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_defense_spells.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_deploy_price.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_derisk_timing.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-01",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_dip_entry_odds.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "PROSE_ONLY",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_dividend_credit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_drawdown_guard.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-30",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_drawdown_horizon.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_recovery_wait.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_drawdown_mechanism.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_effective_bets.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cap_policy_arms.py",
+    "scripts/etf_book_cap_switch_ticket.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-01",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_era_roster.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_closed_axes.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-01",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_evidence_horizon.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_execution_admission_gap.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_supply_gate_decision.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_exit_liquidity.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_forced_hold.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_exit_tax.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-06",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_exposure_crowding.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-30",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_exposure_ladder.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_exposure_timing.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_fill_feasibility.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_fill_venue.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-30",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_flip_contamination.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_book_return_regime.py",
+    "scripts/etf_book_shock_day.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_flip_reach.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-25",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_floor_ledger.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_floor_memory.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_floor_memory.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_floor_provenance.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_size_rulers_decision.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_forced_hold.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_forward_settle_audit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_free_day_leverage.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_gate_causal.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_gate_knobs.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cash_lock_gap.py",
+    "scripts/etf_book_gate_causal.py",
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_gate_raise_noise.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_book_mde.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_gate_raise_price.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 16,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_book_mde.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_churn_hold.py",
+    "scripts/etf_book_corr_select.py",
+    "scripts/etf_book_evidence_horizon.py",
+    "scripts/etf_book_gate_raise_noise.py",
+    "scripts/etf_book_money_mde.py",
+    "scripts/etf_book_month_condition.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_gold_dependence.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_grid_floor.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_grid_ladder.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_grid_ladder.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_cost_depth_year.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_headroom_two_readings.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_hysteresis.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_hysteresis_paths.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_hysteresis_paths.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_buffer_price_of_size.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-29",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_ih_hedge.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_ih_tail_ci.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_k_grid.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_k_identity_bar.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_k_leg_rehearsal.py",
+    "scripts/etf_book_rebalance_permission.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_k_leg_rehearsal.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_lag_yearbook.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_late_sheet_price.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_decision_line.py",
+    "scripts/etf_book_do_or_wait.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_leverage_budget.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_liquidity_era.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_liquidity_select.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_liquidity_era.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_live_net_track.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_live_track.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_live_net_track.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_live_width_ruler.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_losing_odds.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cash_odds.py",
+    "scripts/etf_book_dip_entry_odds.py",
+    "scripts/etf_book_loss_onset.py",
+    "scripts/etf_book_recovery_wait.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_loss_onset.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "PROSE_ONLY",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_lot_floor.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_lot_ladder.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_min_capital.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_min_capital_by_class.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-25",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_money_mde.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_seat_mde.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_month_concentration.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_month_condition.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_name_leave_one_out.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_next_decision.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_nobond_vt08_curve.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_curve_publish.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_open_slicing.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_overnight_gap.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_pair.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-26",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_passive_mix.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_premium_phases.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_book_window_decomp.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-27",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_passive_same_vol.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "PROSE_ONLY",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_period_slice.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_churn_hold.py",
+    "scripts/etf_book_month_condition.py",
+    "scripts/etf_book_seat_hold.py",
+    "scripts/etf_book_window_split.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_permission_persistence.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_floor_ledger.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_admission.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_arms.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 6,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_arms_signflip.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_book_reader_faces.py",
+    "scripts/etf_book_rule_null.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k02.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cadence_comparable.py",
+    "scripts/etf_book_phase_atlas_arms.py",
+    "scripts/etf_book_phase_atlas_k_axis.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k05.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py",
+    "scripts/etf_book_phase_atlas_k_axis.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k05_cost05.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "ORPHAN",
+   "face_cutoff": "2026-10-29",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k05_cost20.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k10.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py",
+    "scripts/etf_book_phase_atlas_k_axis.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k20.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py",
+    "scripts/etf_book_phase_atlas_k_axis.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k30.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cadence_comparable.py",
+    "scripts/etf_book_phase_atlas_arms.py",
+    "scripts/etf_book_phase_atlas_k_axis.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-29",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_buffer_k40.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py",
+    "scripts/etf_book_phase_atlas_k_axis.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_cost0.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_cost05.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_cost20.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_cost40.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_atlas_k_axis.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_gate_horizon_grid.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_year_gate_length_policy.py",
+    "scripts/etf_book_year_gate_nfree_ruler.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_gate_sides.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-07",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_phase_gate_start_sweep.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_gate_third_word.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-07",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_k_curve.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_pairing.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cadence_jitter.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_statistic_shape.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_stub.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_pool_origin.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_pre2020_voltarget.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_pre2020_vt_arms.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2019-12-31",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_pre2020_vt_arms.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_holder_patience_pre2020.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2019-12-31",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_pre2020_wf.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_pre2020_voltarget.py",
+    "scripts/etf_book_spanning_pre2020.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-27",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_prehistory.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_premium_line_class.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_premium_choice.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-09-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_premium_phases.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_premium_swap.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_promotion_provenance.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_publish_decision.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_capacity_floor_gap.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_punctuality.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_raise_arm_noise.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_book_mde.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_gate_raise_noise.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_rebal_adoption.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 5,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cadence_cell_independence.py",
+    "scripts/etf_book_cadence_comparable.py",
+    "scripts/etf_book_cadence_h2_spread.py",
+    "scripts/etf_book_cadence_regime_split.py",
+    "scripts/etf_book_cadence_start_dates.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_recovery_wait.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_registry.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_resid_repair.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_top5_pricing.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_return_attribution.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-30",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_rule_k_topup.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "ORPHAN",
+   "face_cutoff": "2026-12-03",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_rule_null.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_scale_floor.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_seasoning.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-07",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_seat_alarm_reach.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_gate_raise_price.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_seat_mde.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_closed_axes.py",
+    "scripts/etf_book_deploy_price.py",
+    "scripts/etf_book_target_price.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_seat_mde_rebaseline.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_seat_mde.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-03",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_sell_plan.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_shock_day.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_sizing_prereg.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_skip_the_exit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_sleeve_cap.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-08",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_sleeve_cap_phases.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_window_sensitivity.py",
+    "scripts/etf_book_year_caliber.py",
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-22",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_sleeve_paths.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_sleeve_gate.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_stagger_publish.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_spanning.py",
+    "scripts/etf_book_spanning_pre2020.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-26",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_survivor_bound.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-19",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_survivorship_hole.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-30",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_swap_convergence.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_swap_effect.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_toll_scope.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_swap_effect.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_swap_units.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_swap_stack.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 8,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_positions.py",
+    "scripts/etf_book_swap_convergence.py",
+    "scripts/etf_book_swap_effect.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_swap_toll.py",
+    "scripts/etf_book_swap_track.py",
+    "scripts/etf_book_swap_units.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_swap_toll.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_toll_scope.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_swap_track.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_swap_units.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_next_decision.py",
+    "scripts/etf_book_positions.py",
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_tail_dependence.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_tearsheet.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_2026_recurrence.py",
+    "scripts/etf_book_year_leave_one_out.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_theme_split.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "PROSE_ONLY",
+   "face_cutoff": "2026-11-29",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_ticket_band.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_supply_gate_decision.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_tilt_neutral.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_closed_axes.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-01",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_toll_scope.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_top5_pricing.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_capacity_floor_book.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_tsmom.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_turnover.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-23",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_underwater.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_underwater_ticket_book.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_underwater_ticket_book.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_universe_birth.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_universe_leg_audit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_universe_leg_impact.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_universe_lock.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_unreadable_rail_floor.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-25",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_veto_decomposition.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_veto_window_sweep.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_causal.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_vol_causal_pin.py",
+    "scripts/etf_book_vol_causal_seed.py",
+    "scripts/etf_book_vol_causal_stress.py",
+    "scripts/etf_book_vol_causal_warmup.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_causal_pin.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_causal_seed.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_vol_causal_pin.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_causal_stress.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_causal_warmup.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_promise.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_vol_causal.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_target_tracking.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_window_edge.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_window_phase.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_vol_window_edge.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_voltarget_lag.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-28",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_voltarget_phase.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_vol_window_phase.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-28",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_weight_scheme.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-30",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_audit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_bridge.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_bar_ladder.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-17",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_cross.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-10-29",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_curve.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_width_curve_bare.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_curve_bare.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_fit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_width_bar_ladder.py",
+    "scripts/etf_book_width_return.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-01",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_neighbors.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-18",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_width_null_production.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_width_positive_control.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_positive_control.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_resolution_floor.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py"
+   ],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_return.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_width_neighbors.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_vol_tradeoff.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_admission_gap.py",
+    "scripts/etf_book_brake_sensitivity.py",
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_width_year_gate.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_window_label.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_window_split.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_winner_frame_audit.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_y4_denominator.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_attribution.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_2025_repro.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-06",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_boundary.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_concentration_money.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_permission_vs_size.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_gate_idlecarry.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_gate_nfree_ruler.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_gate_vote.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_promotion_provenance.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_leave_one_out.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_line_reach.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_outlier_loo.json",
+   "verdict": "NO_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_admit_cost_ladder.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/compute_audit.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_atlas_toll_ladder.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/smoke_inline_leg_checks.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_width_cross.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_buffer_floor_readback.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 2,
+   "n_gate": 2,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [
+    "Tools/money_rounding_gap.py",
+    "Tools/money_rounding_gap_fix.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_phase_atlas_arms.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-29",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cagr_reconcile.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/capital_placement.py",
+    "scripts/capital_placement_rent_audit.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cap_trim_toll.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/regime_cap_vs_book.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_at_size.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_edge.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 6,
+   "production_readers": [
+    "scripts/capacity_caveat_drift_audit.py",
+    "scripts/capital_marginal_road.py",
+    "scripts/capital_union_decision.py",
+    "scripts/carry_risk_dial_vs_book.py",
+    "scripts/ceo_live_usage.py",
+    "scripts/idx_fut_carry_rebudget_floor.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_capacity_ticket.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_ticket_band.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_capacity_floor_gap.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/etf_capacity_frontier_wide.py",
+    "scripts/supply_candidate_face.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_width_year_gate.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_capacity_rule.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/book_capital_priority.py",
+    "scripts/capital_placement.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cagr_reconcile.py",
+    "scripts/etf_book_capacity_floor_gap.py",
+    "scripts/etf_book_capacity_ruler_matrix.py",
+    "scripts/etf_book_publish_decision.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_card_track.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/smoke_inline_leg_checks.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cash_ladder.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/bench_cash_vehicle_window.py",
+    "scripts/bench_defensive_sleeve_vehicle.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_cash_vehicle.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-27",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cash_rate_flip.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/capital_marginal_road.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-24",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cash_roll_today.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 3,
+   "production_readers": [
+    "scripts/book_same_window.py",
+    "scripts/ceo_live_usage.py",
+    "scripts/wallet_scale_ladder.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_cost_tape.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/live_book_section_bars.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_cut_order_gap.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 9,
+   "n_gate": 1,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/smoke_red_root_cause.py"
+   ],
+   "gate_readers": [
+    "Tools/face_input_staleness.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_cash_roll_today.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_decision_line.py",
+    "scripts/etf_book_do_or_wait.py",
+    "scripts/etf_book_floor_ledger.py",
+    "scripts/etf_book_k_identity_bar.py",
+    "scripts/etf_book_k_leg_rehearsal.py",
+    "scripts/etf_book_permission_persistence.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_decision_line.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/book_capital_priority.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_do_or_wait.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_decision_line.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_elected_ruler_phases.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/compute_audit.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_admission_gap.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_entry_gate.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 1,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [
+    "Tools/_r1753bmc_card.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_book_seat_alarm_reach.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_entry_lag.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/etf_equity_alpha.py",
+    "scripts/etf_nobond_vt.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_entry_price.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_entry_window_yield.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/carry_entry_window_yield.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_drawdown_horizon.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_era_capacity.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_era_roster.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_era_grid.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_exec_delta.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 1,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [
+    "Tools/face_input_staleness.py"
+   ],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_forward_vs_cash.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_half_year_provenance.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/supply_calendar_face.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_2025_repro.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_holder_patience.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/ceo_live_usage.py",
+    "scripts/daily_report.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_holder_patience_pre2020.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_holder_patience_pre2020.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_idle_cash.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 10,
+   "n_gate": 1,
+   "n_production": 4,
+   "production_readers": [
+    "scripts/bench_bond_defensive.py",
+    "scripts/ceo_live_usage.py",
+    "scripts/live_usage_day_words.py",
+    "scripts/paper_cash_value.py"
+   ],
+   "gate_readers": [
+    "Tools/s6_chain_bmc.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_book_mde.py",
+    "scripts/etf_book_cash_caliber_band.py",
+    "scripts/etf_book_cash_rate_flip.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_gate_raise_noise.py",
+    "scripts/etf_book_gate_raise_price.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_raise_arm_noise.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_instrument_concentration.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/etf_class_label_audit.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_k_gap.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/smoke_inline_leg_checks.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_k_identity_bar.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_rule_k_topup.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_lookahead_audit.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/live_book_section_bars.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_causal_headline.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_fill_venue.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_nobond_ticket.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/cb_union_lens.py",
+    "scripts/paired_book_ticket.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_open_gap.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_permission_vs_size.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_SINGLE",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_depth.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 1,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/compute_audit.py"
+   ],
+   "gate_readers": [
+    "Tools/_r1921bmc_closeout.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_phase_statistic_shape.py",
+    "scripts/etf_book_y4_denominator.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_phase_gate.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 0,
+   "n_sibling": 13,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/candidate_year_gate_phases.py",
+    "scripts/supply_calendar_face.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_admission_eta.py",
+    "scripts/etf_book_admission_ruler_election.py",
+    "scripts/etf_book_calendar_distance.py",
+    "scripts/etf_book_elected_ruler_phases.py",
+    "scripts/etf_book_execution_admission_gap.py",
+    "scripts/etf_book_gate_forward_content.py",
+    "scripts/etf_book_half_year_provenance.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_positions.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 5,
+   "n_gate": 1,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/policy_engine.py",
+    "scripts/smoke_inline_leg_checks.py"
+   ],
+   "gate_readers": [
+    "Tools/face_input_staleness.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_base_basis_audit.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_exec_delta.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_swap_units.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_pre2020.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 2,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/ceo_live_usage.py",
+    "scripts/live_usage_day_words.py"
+   ],
+   "gate_readers": [
+    "Tools/_r1305bmc_closeout.py",
+    "Tools/_r1305bmc_postscript.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_pre2020_vt_arms.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_book_window_decomp.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_premium_choice.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_premium_line_class.py",
+    "scripts/etf_book_premium_roads.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_premium_leak.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/ceo_live_usage.py",
+    "scripts/daily_report.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-10",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_rank_ladder_width.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/reader_text_audit.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_rebalance_permission.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 11,
+   "n_gate": 1,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/smoke_red_root_cause.py"
+   ],
+   "gate_readers": [
+    "Tools/face_input_staleness.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_cut_gate_pass.py",
+    "scripts/etf_book_cut_order_gap.py",
+    "scripts/etf_book_floor_ledger.py",
+    "scripts/etf_book_floor_provenance.py",
+    "scripts/etf_book_floor_toll.py",
+    "scripts/etf_book_k_identity_bar.py",
+    "scripts/etf_book_k_leg_rehearsal.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_rent_horse_race.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/bench_cash_window_sensitivity.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_winner_frame_audit.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-20",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_return_regime.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/live_book_section_bars.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_beta_menu.py",
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_search_rent.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 1,
+   "n_gate": 0,
+   "n_production": 3,
+   "production_readers": [
+    "scripts/book_deflated_expectation.py",
+    "scripts/book_pay_vs_cash_ruler.py",
+    "scripts/capital_placement_rent_audit.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_evidence_horizon.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-23",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_seat_hold.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 1,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [
+    "Tools/_r1769bmc_close.py"
+   ],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-13",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_sibling_entry.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 3,
+   "production_readers": [
+    "scripts/etf_alias_census.py",
+    "scripts/etf_alias_stability.py",
+    "scripts/etf_label_census.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_sibling_gap.py",
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_sibling_gap.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 7,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/etf_label_census.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_swap_convergence.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_swap_track.py",
+    "scripts/etf_book_swap_trigger.py",
+    "scripts/etf_book_toll_scope.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_size_rulers_decision.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 7,
+   "n_gate": 1,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/smoke_red_root_cause.py"
+   ],
+   "gate_readers": [
+    "Tools/s6_chain_bmc.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_floor_provenance.py",
+    "scripts/etf_book_headroom_two_readings.py",
+    "scripts/etf_book_k_identity_bar.py",
+    "scripts/etf_book_k_leg_rehearsal.py",
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_rebalance_permission.py",
+    "scripts/etf_book_sizing_prereg.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_sleeve_gate.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 1,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [
+    "Tools/s6_chain_bmc.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_book_sleeve_paths.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_spanning.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 7,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/capital_placement.py",
+    "scripts/capital_placement_rent_audit.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_atlas_arms_rebuild.py",
+    "scripts/etf_book_cagr_reconcile.py",
+    "scripts/etf_book_forward.py",
+    "scripts/etf_book_pre2020.py",
+    "scripts/etf_book_production.py",
+    "scripts/etf_book_spanning_pre2020.py",
+    "scripts/etf_book_universe_lock.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_spanning_pre2020.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 3,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/live_book_section_bars.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_forward.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-27",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_start_grid.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_era_grid.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_swap_freshness.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 1,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [
+    "Tools/face_input_staleness.py"
+   ],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_swap_trigger.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 6,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/etf_swap_harvest_census.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_order.py",
+    "scripts/etf_book_swap_convergence.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_swap_stack.py",
+    "scripts/etf_book_swap_toll.py",
+    "scripts/etf_book_toll_scope.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_target_price.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/ceo_live_usage.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_deploy_price.py",
+    "scripts/etf_book_order.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-02",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_ticket_floor.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 0,
+   "n_production": 2,
+   "production_readers": [
+    "scripts/capital_marginal_road.py",
+    "scripts/capital_union_decision.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_entry_price.py",
+    "scripts/etf_book_nobond_ticket.py",
+    "scripts/etf_book_permission_vs_size.py",
+    "scripts/etf_book_supply_gate_decision.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_vol_target_gate.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 1,
+   "n_production": 0,
+   "production_readers": [],
+   "gate_readers": [
+    "Tools/face_panel_generation_census.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_year_gate_vote.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-08",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_window_decomp.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 2,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/round_open_absorb.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [
+    "scripts/etf_book_pre2020_wf.py",
+    "scripts/etf_book_production.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-10-28",
+   "face_cutoff_src": "file_mtime"
+  },
+  {
+   "face": "results/etf_book_window_sensitivity.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/supply_calendar_face.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-11-06",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  },
+  {
+   "face": "results/etf_book_year_caliber.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 4,
+   "n_gate": 2,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/candidate_year_gate_phases.py"
+   ],
+   "gate_readers": [
+    "Tools/_r1426bmc_addendum.py",
+    "Tools/_r1426bmc_closeout.py"
+   ],
+   "sibling_readers": [
+    "scripts/etf_book_admission_eta.py",
+    "scripts/etf_book_admission_refusal_caliber_adoption.py",
+    "scripts/etf_book_admission_ruler_election.py",
+    "scripts/etf_book_gate_forward_content.py"
+   ],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-09",
+   "face_cutoff_src": "face_field:asof"
+  },
+  {
+   "face": "results/etf_book_year_gate_length_policy.json",
+   "verdict": "HAS_PRODUCTION_READER",
+   "n_self": 1,
+   "n_sibling": 0,
+   "n_gate": 0,
+   "n_production": 1,
+   "production_readers": [
+    "scripts/book_capital_priority.py"
+   ],
+   "gate_readers": [],
+   "sibling_readers": [],
+   "census_tier": "CODE_MULTI",
+   "face_cutoff": "2026-12-04",
+   "face_cutoff_src": "face_field:evidence_cutoff"
+  }
+ ]
+}
