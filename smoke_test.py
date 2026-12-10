@@ -41,10 +41,18 @@ PROGRESS_EVERY_S = 3.0
 PROGRESS_PATH = os.path.join("logs", "smoke_progress.json")
 _PROGRESS_AT = [None]
 _PROGRESS_T0 = [None]
+# r2724: _finish used to write the terminal face BEFORE its post-summary
+# probe legs; every check() after that republished state="running" (throttled,
+# forced on red), so a run that ended normally left the face saying "running"
+# with a dead pid -- the next round's probe read that as SMOKE_STALE_STAMP and
+# paid a second full suite (r2722). Once terminal, stay terminal.
+_TERMINAL = [False]
 
 
-def _progress_write(force: bool = False, state: str = "running"):
+def _progress_write(force: bool = False, state=None):
     """Republish the run so far; throttled unless forced or red."""
+    if state is None:
+        state = "finished" if _TERMINAL[0] else "running"
     _now = time.monotonic()
     if _PROGRESS_T0[0] is None:
         _PROGRESS_T0[0] = _now
@@ -76,6 +84,41 @@ def _progress_write(force: bool = False, state: str = "running"):
     except Exception:
         return None
     return rec
+
+
+def _progress_lock_selftest():
+    """r2724: once _finish has closed the face, a later check() must not reopen it.
+
+    The r2722 suite ran to completion (913 legs, wall-clock line printed) and the
+    next window still read SMOKE_STALE_STAMP: _finish wrote state="finished" and
+    then its post-summary probe legs called check(), which republished the face
+    with state="running" under a pid that was about to exit. The probe could not
+    tell that finished run from a killed one and paid a second full suite.
+    """
+    global PROGRESS_PATH
+    import shutil
+    import tempfile
+    saved_path, saved_at, saved_terminal = PROGRESS_PATH, _PROGRESS_AT[0], _TERMINAL[0]
+    tmp = tempfile.mkdtemp(prefix="smoke-lock-")
+    try:
+        PROGRESS_PATH = os.path.join(tmp, "p.json")
+        _TERMINAL[0] = False
+        _PROGRESS_AT[0] = None
+        _progress_write(force=True)
+        before = json.load(open(PROGRESS_PATH, encoding="utf-8")).get("state")
+        _TERMINAL[0] = True
+        _PROGRESS_AT[0] = None
+        _progress_write(force=True, state="finished")
+        _PROGRESS_AT[0] = None
+        _progress_write()          # exactly what a post-summary check() does
+        after = json.load(open(PROGRESS_PATH, encoding="utf-8")).get("state")
+        return before == "running" and after == "finished", \
+            "before=%s after=%s" % (before, after)
+    finally:
+        PROGRESS_PATH = saved_path
+        _PROGRESS_AT[0] = saved_at
+        _TERMINAL[0] = saved_terminal
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def check(name: str, ok: bool, detail: str = ""):
@@ -1018,6 +1061,12 @@ def main() -> int:
               _txt.replace("\n", " / ")[:150])
     finally:
         PERF[:] = _saved_perf
+    # r2724: the progress face is a mechanism too -- it is the only thing that
+    # tells the next round whether a suite is still flying. A finished run
+    # must never leave it saying "running".
+    _lock_ok, _lock_txt = _progress_lock_selftest()
+    check("harness: a terminal progress face cannot be republished as running",
+          _lock_ok, _lock_txt)
     # r1861: the snapshot guard is a mechanism too, so it gets a leg. A face
     # rewritten after the run started must be named; one written before it must
     # not be. Asserted on the time base so no fixture has to age on disk.
@@ -18302,21 +18351,6 @@ def _verdict_record(path=None):
 
 
 def _finish() -> int:
-    n_pass = sum(1 for _, ok, _ in RESULTS if ok) - len(UNSETTLED) - len(KILLED)
-    n_fail = sum(1 for _, ok, _ in RESULTS if not ok)
-    _n_unv = len(UNSETTLED) + len(KILLED)
-    _tail = (" , %d UNVERIFIED" % _n_unv) if _n_unv else ""
-    print(f"\nSummary: {n_pass}/{len(RESULTS)} PASS, {n_fail} FAIL{_tail}")
-    _progress_write(force=True, state="finished")
-    if UNSETTLED:
-        print("unverified: a face these legs compare was rewritten mid-run -- "
-              + " | ".join("%s [%s]" % (u["name"][:70], ",".join(u["moved"]))
-                           for u in UNSETTLED))
-    if KILLED:
-        print("unverified: a child this leg judges was killed before it answered -- "
-              + " | ".join("%s [%s %s]" % (k["name"][:70], k.get("hex") or k.get("rc"),
-                                           (k.get("why") or "").split("(")[0].strip())
-                           for k in KILLED))
     # r2220: two faces this round were written and wired to the chain but had no leg here,
     # so the only thing that would notice them rotting was a person (r1282 orphan class).
     # Both probes are offline and cheap; the legs go red if either self-check stops passing.
@@ -18458,6 +18492,22 @@ def _finish() -> int:
                   (_tail220[-1][:160] if _tail220 else repr(_p220.stderr)[:160]))
         except Exception as _e220:                                   # noqa: BLE001
             check("product: " + _n220, False, repr(_e220)[:160])
+    n_pass = sum(1 for _, ok, _ in RESULTS if ok) - len(UNSETTLED) - len(KILLED)
+    n_fail = sum(1 for _, ok, _ in RESULTS if not ok)
+    _n_unv = len(UNSETTLED) + len(KILLED)
+    _tail = (" , %d UNVERIFIED" % _n_unv) if _n_unv else ""
+    print(f"\nSummary: {n_pass}/{len(RESULTS)} PASS, {n_fail} FAIL{_tail}")
+    _TERMINAL[0] = True
+    _progress_write(force=True, state="finished")
+    if UNSETTLED:
+        print("unverified: a face these legs compare was rewritten mid-run -- "
+              + " | ".join("%s [%s]" % (u["name"][:70], ",".join(u["moved"]))
+                           for u in UNSETTLED))
+    if KILLED:
+        print("unverified: a child this leg judges was killed before it answered -- "
+              + " | ".join("%s [%s %s]" % (k["name"][:70], k.get("hex") or k.get("rc"),
+                                           (k.get("why") or "").split("(")[0].strip())
+                           for k in KILLED))
     try:
         _rec = _verdict_record()
         print("record: logs/smoke_legs.json failed=%d%s"
