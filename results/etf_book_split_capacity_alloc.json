@@ -1,0 +1,309 @@
+{
+ "artifact": "etf_book_split_capacity_alloc",
+ "question": "Split the money across parameter cells of the same book -- does capacity add? If not, how many independent books does each wallet need?",
+ "evidence_cutoff": "2026-12-09",
+ "tape_bar": "2026-12-09",
+ "floor_cny": 20000000.0,
+ "rules": {
+  "admissible": "decision.verdict == 'ADMIT' (S1 oos_sharpe, A1 cagr after cost, K1 1% ADV)",
+  "cap_ruler": "aum_5pct per cell = the capital at which the thinnest name reaches 5% ADV",
+  "shared_pool": "all cells of this book draw on the same name universe; the 5% ADV budget is per name, so caps do not add",
+  "blind_stack": "caps treated as additive, filled by CAGR descending -- an upper bound that is NOT investable as drawn (reference only)",
+  "book_count": "ceil(wallet / widest admissible cell)"
+ },
+ "cells_seen": 16,
+ "admit_cells": 14,
+ "deny_cells": 2,
+ "deny_examples": [
+  {
+   "cell": "N40_R20_VT08",
+   "cagr_pct": 5.61,
+   "cap_5pct_cny": 31575414.0,
+   "veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ]
+  },
+  {
+   "cell": "N35_R20_VT08",
+   "cagr_pct": 5.91,
+   "cap_5pct_cny": 27155464.0,
+   "veto_rulers": [
+    "S1_oos_sharpe",
+    "A1_cagr_after_cost",
+    "K1_capacity_1pct_adv"
+   ]
+  }
+ ],
+ "capacity": {
+  "widest_admit_cell": "N40_R20_VT10",
+  "widest_admit_cagr_pct": 7.11,
+  "widest_admit_cap_cny": 27124343.0,
+  "widest_any_cell": "N40_R20_VT08",
+  "widest_any_cagr_pct": 5.61,
+  "widest_any_cap_cny": 31575414.0,
+  "sum_admit_cap_cny": 290091254.0,
+  "sum_over_widest_ratio": 10.6949
+ },
+ "book_ladder": [
+  {
+   "cagr_floor_pct": 12.0,
+   "cell": "N40_R20",
+   "cagr_pct": 12.46,
+   "cap_5pct_cny": 22952664.0,
+   "books_for_30m": 2,
+   "books_for_100m": 5
+  },
+  {
+   "cagr_floor_pct": 10.0,
+   "cell": "N40_R20",
+   "cagr_pct": 12.46,
+   "cap_5pct_cny": 22952664.0,
+   "books_for_30m": 2,
+   "books_for_100m": 5
+  },
+  {
+   "cagr_floor_pct": 8.0,
+   "cell": "N40_R20_VT12",
+   "cagr_pct": 8.88,
+   "cap_5pct_cny": 25254595.0,
+   "books_for_30m": 2,
+   "books_for_100m": 4
+  },
+  {
+   "cagr_floor_pct": 7.0,
+   "cell": "N40_R20_VT10",
+   "cagr_pct": 7.11,
+   "cap_5pct_cny": 27124343.0,
+   "books_for_30m": 2,
+   "books_for_100m": 4
+  }
+ ],
+ "levels": [
+  {
+   "capital_cny": 10000000.0,
+   "blind_stack": {
+    "picks": [
+     {
+      "cell": "N35_R20",
+      "cagr_pct": 12.89,
+      "money_cny": 10000000.0,
+      "cap_5pct_cny": 20808745.0,
+      "fill_pct_of_cap": 48.0567
+     }
+    ],
+    "n_cells": 1,
+    "spent_cny": 10000000.0,
+    "cash_left_cny": 0.0,
+    "annual_profit_cny": 1289000.0,
+    "weighted_cagr_pct": 12.89
+   },
+   "single_best_admit_cell": {
+    "cell": "N35_R20",
+    "cagr_pct": 12.89,
+    "cap_5pct_cny": 20808745.0,
+    "deployable_cny": 10000000.0,
+    "cash_left_cny": 0.0,
+    "annual_profit_cny": 1289000.0,
+    "fits": true
+   },
+   "split_premium_cny": 0.0,
+   "books_needed_at_admit_max": 1,
+   "fits_one_book_at_admit_max": true,
+   "fits_one_book_at_any_cell": true
+  },
+  {
+   "capital_cny": 20000000.0,
+   "blind_stack": {
+    "picks": [
+     {
+      "cell": "N35_R20",
+      "cagr_pct": 12.89,
+      "money_cny": 20000000.0,
+      "cap_5pct_cny": 20808745.0,
+      "fill_pct_of_cap": 96.1134
+     }
+    ],
+    "n_cells": 1,
+    "spent_cny": 20000000.0,
+    "cash_left_cny": 0.0,
+    "annual_profit_cny": 2578000.0,
+    "weighted_cagr_pct": 12.89
+   },
+   "single_best_admit_cell": {
+    "cell": "N35_R20",
+    "cagr_pct": 12.89,
+    "cap_5pct_cny": 20808745.0,
+    "deployable_cny": 20000000.0,
+    "cash_left_cny": 0.0,
+    "annual_profit_cny": 2578000.0,
+    "fits": true
+   },
+   "split_premium_cny": 0.0,
+   "books_needed_at_admit_max": 1,
+   "fits_one_book_at_admit_max": true,
+   "fits_one_book_at_any_cell": true
+  },
+  {
+   "capital_cny": 30000000.0,
+   "blind_stack": {
+    "picks": [
+     {
+      "cell": "N35_R20",
+      "cagr_pct": 12.89,
+      "money_cny": 20808745.0,
+      "cap_5pct_cny": 20808745.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N30_R20",
+      "cagr_pct": 12.86,
+      "money_cny": 9191255.0,
+      "cap_5pct_cny": 18031391.0,
+      "fill_pct_of_cap": 50.9736
+     }
+    ],
+    "n_cells": 2,
+    "spent_cny": 30000000.0,
+    "cash_left_cny": 0.0,
+    "annual_profit_cny": 3864242.62,
+    "weighted_cagr_pct": 12.880809
+   },
+   "single_best_admit_cell": {
+    "cell": "N40_R20_VT10",
+    "cagr_pct": 7.11,
+    "cap_5pct_cny": 27124343.0,
+    "deployable_cny": 27124343.0,
+    "cash_left_cny": 2875657.0,
+    "annual_profit_cny": 1928540.79,
+    "fits": false
+   },
+   "split_premium_cny": 1935701.83,
+   "books_needed_at_admit_max": 2,
+   "fits_one_book_at_admit_max": false,
+   "fits_one_book_at_any_cell": true
+  },
+  {
+   "capital_cny": 50000000.0,
+   "blind_stack": {
+    "picks": [
+     {
+      "cell": "N35_R20",
+      "cagr_pct": 12.89,
+      "money_cny": 20808745.0,
+      "cap_5pct_cny": 20808745.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N30_R20",
+      "cagr_pct": 12.86,
+      "money_cny": 18031391.0,
+      "cap_5pct_cny": 18031391.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N20_R20",
+      "cagr_pct": 12.66,
+      "money_cny": 11159864.0,
+      "cap_5pct_cny": 13797450.0,
+      "fill_pct_of_cap": 80.8835
+     }
+    ],
+    "n_cells": 3,
+    "spent_cny": 50000000.0,
+    "cash_left_cny": 0.0,
+    "annual_profit_cny": 6413922.9,
+    "weighted_cagr_pct": 12.827846
+   },
+   "single_best_admit_cell": {
+    "cell": "N40_R20_VT10",
+    "cagr_pct": 7.11,
+    "cap_5pct_cny": 27124343.0,
+    "deployable_cny": 27124343.0,
+    "cash_left_cny": 22875657.0,
+    "annual_profit_cny": 1928540.79,
+    "fits": false
+   },
+   "split_premium_cny": 4485382.11,
+   "books_needed_at_admit_max": 2,
+   "fits_one_book_at_admit_max": false,
+   "fits_one_book_at_any_cell": false
+  },
+  {
+   "capital_cny": 100000000.0,
+   "blind_stack": {
+    "picks": [
+     {
+      "cell": "N35_R20",
+      "cagr_pct": 12.89,
+      "money_cny": 20808745.0,
+      "cap_5pct_cny": 20808745.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N30_R20",
+      "cagr_pct": 12.86,
+      "money_cny": 18031391.0,
+      "cap_5pct_cny": 18031391.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N20_R20",
+      "cagr_pct": 12.66,
+      "money_cny": 13797450.0,
+      "cap_5pct_cny": 13797450.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N40_R20",
+      "cagr_pct": 12.46,
+      "money_cny": 22952664.0,
+      "cap_5pct_cny": 22952664.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N20_R20_VT12",
+      "cagr_pct": 10.27,
+      "money_cny": 15508811.0,
+      "cap_5pct_cny": 15508811.0,
+      "fill_pct_of_cap": 100.0
+     },
+     {
+      "cell": "N30_R20_VT12",
+      "cagr_pct": 9.78,
+      "money_cny": 8900939.0,
+      "cap_5pct_cny": 20996733.0,
+      "fill_pct_of_cap": 42.392
+     }
+    ],
+    "n_cells": 6,
+    "spent_cny": 100000000.0,
+    "cash_left_cny": 0.0,
+    "annual_profit_cny": 12071009.94,
+    "weighted_cagr_pct": 12.07101
+   },
+   "single_best_admit_cell": {
+    "cell": "N40_R20_VT10",
+    "cagr_pct": 7.11,
+    "cap_5pct_cny": 27124343.0,
+    "deployable_cny": 27124343.0,
+    "cash_left_cny": 72875657.0,
+    "annual_profit_cny": 1928540.79,
+    "fits": false
+   },
+   "split_premium_cny": 10142469.15,
+   "books_needed_at_admit_max": 4,
+   "fits_one_book_at_admit_max": false,
+   "fits_one_book_at_any_cell": false
+  }
+ ],
+ "verdict": "SPLIT_CAPACITY_IS_BOOK_BOUND",
+ "honest": [
+  "The blind stack is an arithmetic upper bound; its cells share names so the 5% ADV budget would be spent twice. It is printed to price the story, not to recommend it.",
+  "Name-level overlap between cells is not measured here; the shared-pool reading is the conservative pole of the interval [widest cell, sum of cells]. Measuring the overlap needs each cell's holding list, which these published faces do not carry.",
+  "aum_5pct is the 5% ADV ruler; the 1% ADV ruler (K1) is roughly 20x tighter and is reported per cell as cap_1pct_cny but not used for the wallet table.",
+  "Readings are paper, not a capacity or return promise."
+ ],
+ "generated_utc": "2026-12-10T01:15:21Z"
+}

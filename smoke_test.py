@@ -18309,7 +18309,13 @@ def _finish() -> int:
             # Its check fails if the 20M level stops repeating the ladder's money cell, or if
             # the upstream cutoffs moved without the corridor being re-derived.
             ("the capital corridor repeats the ladder's own money cell and stays fresh",
-             [sys.executable, "scripts/etf_book_capital_corridor.py", "check"])):
+             [sys.executable, "scripts/etf_book_capital_corridor.py", "check"]),
+            # r2692: the split face prices the one move the corridor invites -- buying several
+            # cells instead of one. Its check recomputes every wallet's blind stack and single
+            # cell off the two published inputs, and goes red if either input drifted or the
+            # widest admissible cell moved without the face being re-derived.
+            ("the split-capacity face recomputes every wallet off the same two inputs",
+             [sys.executable, "scripts/etf_book_split_capacity_alloc.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

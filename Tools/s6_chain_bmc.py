@@ -143,6 +143,14 @@ LEGS = [
     ("etf_book_capital_corridor",
      ["python", "scripts/etf_book_capital_corridor.py", "check"],
      ["python", "scripts/etf_book_capital_corridor.py", "run"]),
+    # r2692: the corridor quotes one cell per wallet; this leg asks the obvious follow-up --
+    # can the money be split across cells instead? It cannot: the cells share one name pool,
+    # so the per-name 5% ADV budget does not add, and what actually grows capacity is another
+    # book, not another parameter cell. Reads the corridor's two input faces, so an upstream
+    # bar moving forward heals here in ~1s instead of leaving a red for a round.
+    ("etf_book_split_capacity_alloc",
+     ["python", "scripts/etf_book_split_capacity_alloc.py", "check"],
+     ["python", "scripts/etf_book_split_capacity_alloc.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that
