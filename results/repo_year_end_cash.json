@@ -1,0 +1,2092 @@
+{
+ "schema": "repo_year_end_cash/v1",
+ "face": "repo_year_end_cash",
+ "evidence_cutoff": "2026-12-09",
+ "cash_cny": 598306.4,
+ "conventions": {
+  "quote_units": "panel prints an annualised percent (1.425 == 1.425%/yr)",
+  "per_day_identity": "per-calendar-day interest = quote_pct/365, independent of how many days one trade ties the money up",
+  "money": "extra = cash * premium_pp/100 * days_out/365, days_out = calendar days from the window's first quote to the first trading day after its last quote",
+  "windows": "last N trading days of each December, trading days taken from the panel",
+  "quote_band": "(0, 200) -- outside is a panel defect, dropped and counted"
+ },
+ "per_year": [
+  {
+   "year": 2012,
+   "quotes": 243,
+   "baseline_median_pct": 2.475,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2012-12-31",
+     "last": "2012-12-31",
+     "median_pct": 3.005,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2012-12-31",
+       "close_pct": 3.005
+      }
+     ],
+     "premium_pp": 0.5299999999999998,
+     "extra_cny_if_cash": 34.75094706849314
+    },
+    "N3": {
+     "n": 3,
+     "first": "2012-12-27",
+     "last": "2012-12-31",
+     "median_pct": 6.02,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2012-12-27",
+       "close_pct": 6.02
+      },
+      {
+       "date": "2012-12-28",
+       "close_pct": 21.34
+      },
+      {
+       "date": "2012-12-31",
+       "close_pct": 3.005
+      }
+     ],
+     "premium_pp": 3.5449999999999995,
+     "extra_cny_if_cash": 464.8758768219177
+    },
+    "N5": {
+     "n": 5,
+     "first": "2012-12-25",
+     "last": "2012-12-31",
+     "median_pct": 6.02,
+     "days_out": 10,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2012-12-25",
+       "close_pct": 2.6
+      },
+      {
+       "date": "2012-12-26",
+       "close_pct": 6.62
+      },
+      {
+       "date": "2012-12-27",
+       "close_pct": 6.02
+      },
+      {
+       "date": "2012-12-28",
+       "close_pct": 21.34
+      },
+      {
+       "date": "2012-12-31",
+       "close_pct": 3.005
+      }
+     ],
+     "premium_pp": 3.5449999999999995,
+     "extra_cny_if_cash": 581.0948460273971
+    },
+    "N10": {
+     "n": 10,
+     "first": "2012-12-18",
+     "last": "2012-12-31",
+     "median_pct": 5.172499999999999,
+     "days_out": 17,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2012-12-18",
+       "close_pct": 2.705
+      },
+      {
+       "date": "2012-12-19",
+       "close_pct": 5.33
+      },
+      {
+       "date": "2012-12-20",
+       "close_pct": 5.015
+      },
+      {
+       "date": "2012-12-21",
+       "close_pct": 5.985
+      },
+      {
+       "date": "2012-12-24",
+       "close_pct": 2.215
+      },
+      {
+       "date": "2012-12-25",
+       "close_pct": 2.6
+      },
+      {
+       "date": "2012-12-26",
+       "close_pct": 6.62
+      },
+      {
+       "date": "2012-12-27",
+       "close_pct": 6.02
+      },
+      {
+       "date": "2012-12-28",
+       "close_pct": 21.34
+      },
+      {
+       "date": "2012-12-31",
+       "close_pct": 3.005
+      }
+     ],
+     "premium_pp": 2.6974999999999993,
+     "extra_cny_if_cash": 751.694129808219
+    }
+   }
+  },
+  {
+   "year": 2013,
+   "quotes": 238,
+   "baseline_median_pct": 2.9025,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2013-12-31",
+     "last": "2013-12-31",
+     "median_pct": 1.375,
+     "days_out": 2,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2013-12-31",
+       "close_pct": 1.375
+      }
+     ],
+     "premium_pp": -1.5274999999999999,
+     "extra_cny_if_cash": -50.07742608219178
+    },
+    "N3": {
+     "n": 3,
+     "first": "2013-12-27",
+     "last": "2013-12-31",
+     "median_pct": 7.16,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2013-12-27",
+       "close_pct": 20.25
+      },
+      {
+       "date": "2013-12-30",
+       "close_pct": 7.16
+      },
+      {
+       "date": "2013-12-31",
+       "close_pct": 1.375
+      }
+     ],
+     "premium_pp": 4.2575,
+     "extra_cny_if_cash": 418.7325202191781
+    },
+    "N5": {
+     "n": 5,
+     "first": "2013-12-25",
+     "last": "2013-12-31",
+     "median_pct": 5.235,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2013-12-25",
+       "close_pct": 5.235
+      },
+      {
+       "date": "2013-12-26",
+       "close_pct": 2.705
+      },
+      {
+       "date": "2013-12-27",
+       "close_pct": 20.25
+      },
+      {
+       "date": "2013-12-30",
+       "close_pct": 7.16
+      },
+      {
+       "date": "2013-12-31",
+       "close_pct": 1.375
+      }
+     ],
+     "premium_pp": 2.3325000000000005,
+     "extra_cny_if_cash": 305.8739020273973
+    },
+    "N10": {
+     "n": 10,
+     "first": "2013-12-18",
+     "last": "2013-12-31",
+     "median_pct": 6.04,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2013-12-18",
+       "close_pct": 5.76
+      },
+      {
+       "date": "2013-12-19",
+       "close_pct": 3.545
+      },
+      {
+       "date": "2013-12-20",
+       "close_pct": 7.17
+      },
+      {
+       "date": "2013-12-23",
+       "close_pct": 6.56
+      },
+      {
+       "date": "2013-12-24",
+       "close_pct": 6.32
+      },
+      {
+       "date": "2013-12-25",
+       "close_pct": 5.235
+      },
+      {
+       "date": "2013-12-26",
+       "close_pct": 2.705
+      },
+      {
+       "date": "2013-12-27",
+       "close_pct": 20.25
+      },
+      {
+       "date": "2013-12-30",
+       "close_pct": 7.16
+      },
+      {
+       "date": "2013-12-31",
+       "close_pct": 1.375
+      }
+     ],
+     "premium_pp": 3.1375,
+     "extra_cny_if_cash": 771.4464369863014
+    }
+   }
+  },
+  {
+   "year": 2014,
+   "quotes": 245,
+   "baseline_median_pct": 2.62,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2014-12-31",
+     "last": "2014-12-31",
+     "median_pct": 1.285,
+     "days_out": 5,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2014-12-31",
+       "close_pct": 1.285
+      }
+     ],
+     "premium_pp": -1.3350000000000002,
+     "extra_cny_if_cash": -109.4163073972603
+    },
+    "N3": {
+     "n": 3,
+     "first": "2014-12-29",
+     "last": "2014-12-31",
+     "median_pct": 1.6,
+     "days_out": 7,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2014-12-29",
+       "close_pct": 3.24
+      },
+      {
+       "date": "2014-12-30",
+       "close_pct": 1.6
+      },
+      {
+       "date": "2014-12-31",
+       "close_pct": 1.285
+      }
+     ],
+     "premium_pp": -1.02,
+     "extra_cny_if_cash": -117.03856701369864
+    },
+    "N5": {
+     "n": 5,
+     "first": "2014-12-25",
+     "last": "2014-12-31",
+     "median_pct": 2.105,
+     "days_out": 11,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2014-12-25",
+       "close_pct": 2.105
+      },
+      {
+       "date": "2014-12-26",
+       "close_pct": 3.205
+      },
+      {
+       "date": "2014-12-29",
+       "close_pct": 3.24
+      },
+      {
+       "date": "2014-12-30",
+       "close_pct": 1.6
+      },
+      {
+       "date": "2014-12-31",
+       "close_pct": 1.285
+      }
+     ],
+     "premium_pp": -0.5150000000000001,
+     "extra_cny_if_cash": -92.8604316712329
+    },
+    "N10": {
+     "n": 10,
+     "first": "2014-12-18",
+     "last": "2014-12-31",
+     "median_pct": 2.115,
+     "days_out": 18,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2014-12-18",
+       "close_pct": 0.685
+      },
+      {
+       "date": "2014-12-19",
+       "close_pct": 2.275
+      },
+      {
+       "date": "2014-12-22",
+       "close_pct": 7.065
+      },
+      {
+       "date": "2014-12-23",
+       "close_pct": 2.125
+      },
+      {
+       "date": "2014-12-24",
+       "close_pct": 1.735
+      },
+      {
+       "date": "2014-12-25",
+       "close_pct": 2.105
+      },
+      {
+       "date": "2014-12-26",
+       "close_pct": 3.205
+      },
+      {
+       "date": "2014-12-29",
+       "close_pct": 3.24
+      },
+      {
+       "date": "2014-12-30",
+       "close_pct": 1.6
+      },
+      {
+       "date": "2014-12-31",
+       "close_pct": 1.285
+      }
+     ],
+     "premium_pp": -0.5049999999999999,
+     "extra_cny_if_cash": -149.00288153424657
+    }
+   }
+  },
+  {
+   "year": 2015,
+   "quotes": 244,
+   "baseline_median_pct": 1.08,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2015-12-31",
+     "last": "2015-12-31",
+     "median_pct": 4.205,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2015-12-31",
+       "close_pct": 4.205
+      }
+     ],
+     "premium_pp": 3.125,
+     "extra_cny_if_cash": 204.89945205479452
+    },
+    "N3": {
+     "n": 3,
+     "first": "2015-12-29",
+     "last": "2015-12-31",
+     "median_pct": 2.63,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2015-12-29",
+       "close_pct": 2.29
+      },
+      {
+       "date": "2015-12-30",
+       "close_pct": 2.63
+      },
+      {
+       "date": "2015-12-31",
+       "close_pct": 4.205
+      }
+     ],
+     "premium_pp": 1.5499999999999998,
+     "extra_cny_if_cash": 152.4451923287671
+    },
+    "N5": {
+     "n": 5,
+     "first": "2015-12-25",
+     "last": "2015-12-31",
+     "median_pct": 2.82,
+     "days_out": 10,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2015-12-25",
+       "close_pct": 3.745
+      },
+      {
+       "date": "2015-12-28",
+       "close_pct": 2.82
+      },
+      {
+       "date": "2015-12-29",
+       "close_pct": 2.29
+      },
+      {
+       "date": "2015-12-30",
+       "close_pct": 2.63
+      },
+      {
+       "date": "2015-12-31",
+       "close_pct": 4.205
+      }
+     ],
+     "premium_pp": 1.7399999999999998,
+     "extra_cny_if_cash": 285.22003726027395
+    },
+    "N10": {
+     "n": 10,
+     "first": "2015-12-18",
+     "last": "2015-12-31",
+     "median_pct": 2.7249999999999996,
+     "days_out": 17,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2015-12-18",
+       "close_pct": 1.465
+      },
+      {
+       "date": "2015-12-21",
+       "close_pct": 2.525
+      },
+      {
+       "date": "2015-12-22",
+       "close_pct": 1.95
+      },
+      {
+       "date": "2015-12-23",
+       "close_pct": 3.56
+      },
+      {
+       "date": "2015-12-24",
+       "close_pct": 6.36
+      },
+      {
+       "date": "2015-12-25",
+       "close_pct": 3.745
+      },
+      {
+       "date": "2015-12-28",
+       "close_pct": 2.82
+      },
+      {
+       "date": "2015-12-29",
+       "close_pct": 2.29
+      },
+      {
+       "date": "2015-12-30",
+       "close_pct": 2.63
+      },
+      {
+       "date": "2015-12-31",
+       "close_pct": 4.205
+      }
+     ],
+     "premium_pp": 1.6449999999999996,
+     "extra_cny_if_cash": 458.4010541369862
+    }
+   }
+  },
+  {
+   "year": 2016,
+   "quotes": 244,
+   "baseline_median_pct": 2.1825,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2016-12-30",
+     "last": "2016-12-30",
+     "median_pct": 0.52,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2016-12-30",
+       "close_pct": 0.52
+      }
+     ],
+     "premium_pp": -1.6625,
+     "extra_cny_if_cash": -109.0065084931507
+    },
+    "N3": {
+     "n": 3,
+     "first": "2016-12-28",
+     "last": "2016-12-30",
+     "median_pct": 0.55,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2016-12-28",
+       "close_pct": 2.61
+      },
+      {
+       "date": "2016-12-29",
+       "close_pct": 0.55
+      },
+      {
+       "date": "2016-12-30",
+       "close_pct": 0.52
+      }
+     ],
+     "premium_pp": -1.6325,
+     "extra_cny_if_cash": -160.55921063013702
+    },
+    "N5": {
+     "n": 5,
+     "first": "2016-12-26",
+     "last": "2016-12-30",
+     "median_pct": 2.135,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2016-12-26",
+       "close_pct": 2.135
+      },
+      {
+       "date": "2016-12-27",
+       "close_pct": 18.55
+      },
+      {
+       "date": "2016-12-28",
+       "close_pct": 2.61
+      },
+      {
+       "date": "2016-12-29",
+       "close_pct": 0.55
+      },
+      {
+       "date": "2016-12-30",
+       "close_pct": 0.52
+      }
+     ],
+     "premium_pp": -0.04750000000000032,
+     "extra_cny_if_cash": -6.228943342465795
+    },
+    "N10": {
+     "n": 10,
+     "first": "2016-12-19",
+     "last": "2016-12-30",
+     "median_pct": 2.5725,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2016-12-19",
+       "close_pct": 2.535
+      },
+      {
+       "date": "2016-12-20",
+       "close_pct": 1.73
+      },
+      {
+       "date": "2016-12-21",
+       "close_pct": 2.88
+      },
+      {
+       "date": "2016-12-22",
+       "close_pct": 6.255
+      },
+      {
+       "date": "2016-12-23",
+       "close_pct": 5.92
+      },
+      {
+       "date": "2016-12-26",
+       "close_pct": 2.135
+      },
+      {
+       "date": "2016-12-27",
+       "close_pct": 18.55
+      },
+      {
+       "date": "2016-12-28",
+       "close_pct": 2.61
+      },
+      {
+       "date": "2016-12-29",
+       "close_pct": 0.55
+      },
+      {
+       "date": "2016-12-30",
+       "close_pct": 0.52
+      }
+     ],
+     "premium_pp": 0.3899999999999997,
+     "extra_cny_if_cash": 95.89294356164376
+    }
+   }
+  },
+  {
+   "year": 2017,
+   "quotes": 244,
+   "baseline_median_pct": 3.6475,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2017-12-29",
+     "last": "2017-12-29",
+     "median_pct": 14.53,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2017-12-29",
+       "close_pct": 14.53
+      }
+     ],
+     "premium_pp": 10.8825,
+     "extra_cny_if_cash": 713.5418518356165
+    },
+    "N3": {
+     "n": 3,
+     "first": "2017-12-27",
+     "last": "2017-12-29",
+     "median_pct": 14.53,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2017-12-27",
+       "close_pct": 12.57
+      },
+      {
+       "date": "2017-12-28",
+       "close_pct": 17.695
+      },
+      {
+       "date": "2017-12-29",
+       "close_pct": 14.53
+      }
+     ],
+     "premium_pp": 10.8825,
+     "extra_cny_if_cash": 1070.3127777534246
+    },
+    "N5": {
+     "n": 5,
+     "first": "2017-12-25",
+     "last": "2017-12-29",
+     "median_pct": 12.57,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2017-12-25",
+       "close_pct": 4.49
+      },
+      {
+       "date": "2017-12-26",
+       "close_pct": 8.36
+      },
+      {
+       "date": "2017-12-27",
+       "close_pct": 12.57
+      },
+      {
+       "date": "2017-12-28",
+       "close_pct": 17.695
+      },
+      {
+       "date": "2017-12-29",
+       "close_pct": 14.53
+      }
+     ],
+     "premium_pp": 8.9225,
+     "extra_cny_if_cash": 1170.0578310136987
+    },
+    "N10": {
+     "n": 10,
+     "first": "2017-12-18",
+     "last": "2017-12-29",
+     "median_pct": 4.6175,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2017-12-18",
+       "close_pct": 4.42
+      },
+      {
+       "date": "2017-12-19",
+       "close_pct": 4.745
+      },
+      {
+       "date": "2017-12-20",
+       "close_pct": 3.86
+      },
+      {
+       "date": "2017-12-21",
+       "close_pct": 2.59
+      },
+      {
+       "date": "2017-12-22",
+       "close_pct": 3.65
+      },
+      {
+       "date": "2017-12-25",
+       "close_pct": 4.49
+      },
+      {
+       "date": "2017-12-26",
+       "close_pct": 8.36
+      },
+      {
+       "date": "2017-12-27",
+       "close_pct": 12.57
+      },
+      {
+       "date": "2017-12-28",
+       "close_pct": 17.695
+      },
+      {
+       "date": "2017-12-29",
+       "close_pct": 14.53
+      }
+     ],
+     "premium_pp": 0.9699999999999998,
+     "extra_cny_if_cash": 238.5029621917808
+    }
+   }
+  },
+  {
+   "year": 2018,
+   "quotes": 243,
+   "baseline_median_pct": 2.81,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2018-12-28",
+     "last": "2018-12-28",
+     "median_pct": 4.47,
+     "days_out": 5,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2018-12-28",
+       "close_pct": 4.47
+      }
+     ],
+     "premium_pp": 1.6599999999999997,
+     "extra_cny_if_cash": 136.05323616438355
+    },
+    "N3": {
+     "n": 3,
+     "first": "2018-12-26",
+     "last": "2018-12-28",
+     "median_pct": 5.505,
+     "days_out": 7,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2018-12-26",
+       "close_pct": 5.505
+      },
+      {
+       "date": "2018-12-27",
+       "close_pct": 7.785
+      },
+      {
+       "date": "2018-12-28",
+       "close_pct": 4.47
+      }
+     ],
+     "premium_pp": 2.695,
+     "extra_cny_if_cash": 309.2342530410958
+    },
+    "N5": {
+     "n": 5,
+     "first": "2018-12-24",
+     "last": "2018-12-28",
+     "median_pct": 4.47,
+     "days_out": 9,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2018-12-24",
+       "close_pct": 3.475
+      },
+      {
+       "date": "2018-12-25",
+       "close_pct": 3.84
+      },
+      {
+       "date": "2018-12-26",
+       "close_pct": 5.505
+      },
+      {
+       "date": "2018-12-27",
+       "close_pct": 7.785
+      },
+      {
+       "date": "2018-12-28",
+       "close_pct": 4.47
+      }
+     ],
+     "premium_pp": 1.6599999999999997,
+     "extra_cny_if_cash": 244.89582509589036
+    },
+    "N10": {
+     "n": 10,
+     "first": "2018-12-17",
+     "last": "2018-12-28",
+     "median_pct": 3.7199999999999998,
+     "days_out": 16,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2018-12-17",
+       "close_pct": 3.56
+      },
+      {
+       "date": "2018-12-18",
+       "close_pct": 3.63
+      },
+      {
+       "date": "2018-12-19",
+       "close_pct": 3.645
+      },
+      {
+       "date": "2018-12-20",
+       "close_pct": 3.45
+      },
+      {
+       "date": "2018-12-21",
+       "close_pct": 3.795
+      },
+      {
+       "date": "2018-12-24",
+       "close_pct": 3.475
+      },
+      {
+       "date": "2018-12-25",
+       "close_pct": 3.84
+      },
+      {
+       "date": "2018-12-26",
+       "close_pct": 5.505
+      },
+      {
+       "date": "2018-12-27",
+       "close_pct": 7.785
+      },
+      {
+       "date": "2018-12-28",
+       "close_pct": 4.47
+      }
+     ],
+     "premium_pp": 0.9099999999999997,
+     "extra_cny_if_cash": 238.66688175342458
+    }
+   }
+  },
+  {
+   "year": 2019,
+   "quotes": 244,
+   "baseline_median_pct": 2.6975,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2019-12-31",
+     "last": "2019-12-31",
+     "median_pct": 2.945,
+     "days_out": 2,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2019-12-31",
+       "close_pct": 2.945
+      }
+     ],
+     "premium_pp": 0.24750000000000005,
+     "extra_cny_if_cash": 8.114018301369864
+    },
+    "N3": {
+     "n": 3,
+     "first": "2019-12-27",
+     "last": "2019-12-31",
+     "median_pct": 2.945,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2019-12-27",
+       "close_pct": 2.865
+      },
+      {
+       "date": "2019-12-30",
+       "close_pct": 3.055
+      },
+      {
+       "date": "2019-12-31",
+       "close_pct": 2.945
+      }
+     ],
+     "premium_pp": 0.24750000000000005,
+     "extra_cny_if_cash": 24.34205490410959
+    },
+    "N5": {
+     "n": 5,
+     "first": "2019-12-25",
+     "last": "2019-12-31",
+     "median_pct": 2.865,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2019-12-25",
+       "close_pct": 2.58
+      },
+      {
+       "date": "2019-12-26",
+       "close_pct": 2.67
+      },
+      {
+       "date": "2019-12-27",
+       "close_pct": 2.865
+      },
+      {
+       "date": "2019-12-30",
+       "close_pct": 3.055
+      },
+      {
+       "date": "2019-12-31",
+       "close_pct": 2.945
+      }
+     ],
+     "premium_pp": 0.16750000000000043,
+     "extra_cny_if_cash": 21.96522126027403
+    },
+    "N10": {
+     "n": 10,
+     "first": "2019-12-18",
+     "last": "2019-12-31",
+     "median_pct": 2.6075,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2019-12-18",
+       "close_pct": 2.23
+      },
+      {
+       "date": "2019-12-19",
+       "close_pct": 2.02
+      },
+      {
+       "date": "2019-12-20",
+       "close_pct": 2.535
+      },
+      {
+       "date": "2019-12-23",
+       "close_pct": 2.635
+      },
+      {
+       "date": "2019-12-24",
+       "close_pct": 2.56
+      },
+      {
+       "date": "2019-12-25",
+       "close_pct": 2.58
+      },
+      {
+       "date": "2019-12-26",
+       "close_pct": 2.67
+      },
+      {
+       "date": "2019-12-27",
+       "close_pct": 2.865
+      },
+      {
+       "date": "2019-12-30",
+       "close_pct": 3.055
+      },
+      {
+       "date": "2019-12-31",
+       "close_pct": 2.945
+      }
+     ],
+     "premium_pp": -0.08999999999999986,
+     "extra_cny_if_cash": -22.129140821917773
+    }
+   }
+  },
+  {
+   "year": 2020,
+   "quotes": 243,
+   "baseline_median_pct": 2.125,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2020-12-31",
+     "last": "2020-12-31",
+     "median_pct": 4.095,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2020-12-31",
+       "close_pct": 4.095
+      }
+     ],
+     "premium_pp": 1.9699999999999998,
+     "extra_cny_if_cash": 129.16861457534247
+    },
+    "N3": {
+     "n": 3,
+     "first": "2020-12-29",
+     "last": "2020-12-31",
+     "median_pct": 3.995,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2020-12-29",
+       "close_pct": 3.995
+      },
+      {
+       "date": "2020-12-30",
+       "close_pct": 3.435
+      },
+      {
+       "date": "2020-12-31",
+       "close_pct": 4.095
+      }
+     ],
+     "premium_pp": 1.87,
+     "extra_cny_if_cash": 183.91774816438357
+    },
+    "N5": {
+     "n": 5,
+     "first": "2020-12-25",
+     "last": "2020-12-31",
+     "median_pct": 3.635,
+     "days_out": 10,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2020-12-25",
+       "close_pct": 3.6
+      },
+      {
+       "date": "2020-12-28",
+       "close_pct": 3.635
+      },
+      {
+       "date": "2020-12-29",
+       "close_pct": 3.995
+      },
+      {
+       "date": "2020-12-30",
+       "close_pct": 3.435
+      },
+      {
+       "date": "2020-12-31",
+       "close_pct": 4.095
+      }
+     ],
+     "premium_pp": 1.5099999999999998,
+     "extra_cny_if_cash": 247.51853808219172
+    },
+    "N10": {
+     "n": 10,
+     "first": "2020-12-18",
+     "last": "2020-12-31",
+     "median_pct": 3.25,
+     "days_out": 17,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2020-12-18",
+       "close_pct": 3.065
+      },
+      {
+       "date": "2020-12-21",
+       "close_pct": 2.98
+      },
+      {
+       "date": "2020-12-22",
+       "close_pct": 2.82
+      },
+      {
+       "date": "2020-12-23",
+       "close_pct": 2.62
+      },
+      {
+       "date": "2020-12-24",
+       "close_pct": 2.5
+      },
+      {
+       "date": "2020-12-25",
+       "close_pct": 3.6
+      },
+      {
+       "date": "2020-12-28",
+       "close_pct": 3.635
+      },
+      {
+       "date": "2020-12-29",
+       "close_pct": 3.995
+      },
+      {
+       "date": "2020-12-30",
+       "close_pct": 3.435
+      },
+      {
+       "date": "2020-12-31",
+       "close_pct": 4.095
+      }
+     ],
+     "premium_pp": 1.125,
+     "extra_cny_if_cash": 313.49616164383565
+    }
+   }
+  },
+  {
+   "year": 2021,
+   "quotes": 243,
+   "baseline_median_pct": 2.165,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2021-12-31",
+     "last": "2021-12-31",
+     "median_pct": 5.39,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2021-12-31",
+       "close_pct": 5.39
+      }
+     ],
+     "premium_pp": 3.2249999999999996,
+     "extra_cny_if_cash": 211.45623452054792
+    },
+    "N3": {
+     "n": 3,
+     "first": "2021-12-29",
+     "last": "2021-12-31",
+     "median_pct": 5.08,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2021-12-29",
+       "close_pct": 5.08
+      },
+      {
+       "date": "2021-12-30",
+       "close_pct": 4.325
+      },
+      {
+       "date": "2021-12-31",
+       "close_pct": 5.39
+      }
+     ],
+     "premium_pp": 2.915,
+     "extra_cny_if_cash": 286.6953133150685
+    },
+    "N5": {
+     "n": 5,
+     "first": "2021-12-27",
+     "last": "2021-12-31",
+     "median_pct": 4.325,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2021-12-27",
+       "close_pct": 3.235
+      },
+      {
+       "date": "2021-12-28",
+       "close_pct": 3.565
+      },
+      {
+       "date": "2021-12-29",
+       "close_pct": 5.08
+      },
+      {
+       "date": "2021-12-30",
+       "close_pct": 4.325
+      },
+      {
+       "date": "2021-12-31",
+       "close_pct": 5.39
+      }
+     ],
+     "premium_pp": 2.16,
+     "extra_cny_if_cash": 283.25300252054797
+    },
+    "N10": {
+     "n": 10,
+     "first": "2021-12-20",
+     "last": "2021-12-31",
+     "median_pct": 3.1574999999999998,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2021-12-20",
+       "close_pct": 2.455
+      },
+      {
+       "date": "2021-12-21",
+       "close_pct": 1.965
+      },
+      {
+       "date": "2021-12-22",
+       "close_pct": 2.04
+      },
+      {
+       "date": "2021-12-23",
+       "close_pct": 2.255
+      },
+      {
+       "date": "2021-12-24",
+       "close_pct": 3.08
+      },
+      {
+       "date": "2021-12-27",
+       "close_pct": 3.235
+      },
+      {
+       "date": "2021-12-28",
+       "close_pct": 3.565
+      },
+      {
+       "date": "2021-12-29",
+       "close_pct": 5.08
+      },
+      {
+       "date": "2021-12-30",
+       "close_pct": 4.325
+      },
+      {
+       "date": "2021-12-31",
+       "close_pct": 5.39
+      }
+     ],
+     "premium_pp": 0.9924999999999997,
+     "extra_cny_if_cash": 244.0352473972602
+    }
+   }
+  },
+  {
+   "year": 2022,
+   "quotes": 242,
+   "baseline_median_pct": 1.785,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2022-12-30",
+     "last": "2022-12-30",
+     "median_pct": 3.73,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2022-12-30",
+       "close_pct": 3.73
+      }
+     ],
+     "premium_pp": 1.945,
+     "extra_cny_if_cash": 127.52941895890413
+    },
+    "N3": {
+     "n": 3,
+     "first": "2022-12-28",
+     "last": "2022-12-30",
+     "median_pct": 4.935,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2022-12-28",
+       "close_pct": 4.935
+      },
+      {
+       "date": "2022-12-29",
+       "close_pct": 4.94
+      },
+      {
+       "date": "2022-12-30",
+       "close_pct": 3.73
+      }
+     ],
+     "premium_pp": 3.1499999999999995,
+     "extra_cny_if_cash": 309.8079715068493
+    },
+    "N5": {
+     "n": 5,
+     "first": "2022-12-26",
+     "last": "2022-12-30",
+     "median_pct": 3.73,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2022-12-26",
+       "close_pct": 3.24
+      },
+      {
+       "date": "2022-12-27",
+       "close_pct": 3.515
+      },
+      {
+       "date": "2022-12-28",
+       "close_pct": 4.935
+      },
+      {
+       "date": "2022-12-29",
+       "close_pct": 4.94
+      },
+      {
+       "date": "2022-12-30",
+       "close_pct": 3.73
+      }
+     ],
+     "premium_pp": 1.945,
+     "extra_cny_if_cash": 255.05883791780826
+    },
+    "N10": {
+     "n": 10,
+     "first": "2022-12-19",
+     "last": "2022-12-30",
+     "median_pct": 3.3675,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2022-12-19",
+       "close_pct": 2.205
+      },
+      {
+       "date": "2022-12-20",
+       "close_pct": 2.065
+      },
+      {
+       "date": "2022-12-21",
+       "close_pct": 2.005
+      },
+      {
+       "date": "2022-12-22",
+       "close_pct": 1.97
+      },
+      {
+       "date": "2022-12-23",
+       "close_pct": 3.495
+      },
+      {
+       "date": "2022-12-26",
+       "close_pct": 3.24
+      },
+      {
+       "date": "2022-12-27",
+       "close_pct": 3.515
+      },
+      {
+       "date": "2022-12-28",
+       "close_pct": 4.935
+      },
+      {
+       "date": "2022-12-29",
+       "close_pct": 4.94
+      },
+      {
+       "date": "2022-12-30",
+       "close_pct": 3.73
+      }
+     ],
+     "premium_pp": 1.5825000000000002,
+     "extra_cny_if_cash": 389.1040594520548
+    }
+   }
+  },
+  {
+   "year": 2023,
+   "quotes": 242,
+   "baseline_median_pct": 2.07,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2023-12-29",
+     "last": "2023-12-29",
+     "median_pct": 2.345,
+     "days_out": 4,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2023-12-29",
+       "close_pct": 2.345
+      }
+     ],
+     "premium_pp": 0.27500000000000036,
+     "extra_cny_if_cash": 18.031151780821943
+    },
+    "N3": {
+     "n": 3,
+     "first": "2023-12-27",
+     "last": "2023-12-29",
+     "median_pct": 3.31,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2023-12-27",
+       "close_pct": 3.31
+      },
+      {
+       "date": "2023-12-28",
+       "close_pct": 3.635
+      },
+      {
+       "date": "2023-12-29",
+       "close_pct": 2.345
+      }
+     ],
+     "premium_pp": 1.2400000000000002,
+     "extra_cny_if_cash": 121.95615386301371
+    },
+    "N5": {
+     "n": 5,
+     "first": "2023-12-25",
+     "last": "2023-12-29",
+     "median_pct": 2.705,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2023-12-25",
+       "close_pct": 2.395
+      },
+      {
+       "date": "2023-12-26",
+       "close_pct": 2.705
+      },
+      {
+       "date": "2023-12-27",
+       "close_pct": 3.31
+      },
+      {
+       "date": "2023-12-28",
+       "close_pct": 3.635
+      },
+      {
+       "date": "2023-12-29",
+       "close_pct": 2.345
+      }
+     ],
+     "premium_pp": 0.6350000000000002,
+     "extra_cny_if_cash": 83.27113731506853
+    },
+    "N10": {
+     "n": 10,
+     "first": "2023-12-18",
+     "last": "2023-12-29",
+     "median_pct": 2.41,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2023-12-18",
+       "close_pct": 2.405
+      },
+      {
+       "date": "2023-12-19",
+       "close_pct": 2.435
+      },
+      {
+       "date": "2023-12-20",
+       "close_pct": 2.22
+      },
+      {
+       "date": "2023-12-21",
+       "close_pct": 2.165
+      },
+      {
+       "date": "2023-12-22",
+       "close_pct": 2.415
+      },
+      {
+       "date": "2023-12-25",
+       "close_pct": 2.395
+      },
+      {
+       "date": "2023-12-26",
+       "close_pct": 2.705
+      },
+      {
+       "date": "2023-12-27",
+       "close_pct": 3.31
+      },
+      {
+       "date": "2023-12-28",
+       "close_pct": 3.635
+      },
+      {
+       "date": "2023-12-29",
+       "close_pct": 2.345
+      }
+     ],
+     "premium_pp": 0.3400000000000003,
+     "extra_cny_if_cash": 83.59897643835623
+    }
+   }
+  },
+  {
+   "year": 2024,
+   "quotes": 242,
+   "baseline_median_pct": 1.86,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2024-12-31",
+     "last": "2024-12-31",
+     "median_pct": 1.79,
+     "days_out": 2,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2024-12-31",
+       "close_pct": 1.79
+      }
+     ],
+     "premium_pp": -0.07000000000000006,
+     "extra_cny_if_cash": -2.294873863013701
+    },
+    "N3": {
+     "n": 3,
+     "first": "2024-12-27",
+     "last": "2024-12-31",
+     "median_pct": 2.04,
+     "days_out": 6,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2024-12-27",
+       "close_pct": 2.04
+      },
+      {
+       "date": "2024-12-30",
+       "close_pct": 2.58
+      },
+      {
+       "date": "2024-12-31",
+       "close_pct": 1.79
+      }
+     ],
+     "premium_pp": 0.17999999999999994,
+     "extra_cny_if_cash": 17.70331265753424
+    },
+    "N5": {
+     "n": 5,
+     "first": "2024-12-25",
+     "last": "2024-12-31",
+     "median_pct": 1.97,
+     "days_out": 8,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2024-12-25",
+       "close_pct": 1.97
+      },
+      {
+       "date": "2024-12-26",
+       "close_pct": 1.655
+      },
+      {
+       "date": "2024-12-27",
+       "close_pct": 2.04
+      },
+      {
+       "date": "2024-12-30",
+       "close_pct": 2.58
+      },
+      {
+       "date": "2024-12-31",
+       "close_pct": 1.79
+      }
+     ],
+     "premium_pp": 0.10999999999999988,
+     "extra_cny_if_cash": 14.424921424657517
+    },
+    "N10": {
+     "n": 10,
+     "first": "2024-12-18",
+     "last": "2024-12-31",
+     "median_pct": 1.85,
+     "days_out": 15,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2024-12-18",
+       "close_pct": 1.91
+      },
+      {
+       "date": "2024-12-19",
+       "close_pct": 1.485
+      },
+      {
+       "date": "2024-12-20",
+       "close_pct": 1.61
+      },
+      {
+       "date": "2024-12-23",
+       "close_pct": 1.605
+      },
+      {
+       "date": "2024-12-24",
+       "close_pct": 1.965
+      },
+      {
+       "date": "2024-12-25",
+       "close_pct": 1.97
+      },
+      {
+       "date": "2024-12-26",
+       "close_pct": 1.655
+      },
+      {
+       "date": "2024-12-27",
+       "close_pct": 2.04
+      },
+      {
+       "date": "2024-12-30",
+       "close_pct": 2.58
+      },
+      {
+       "date": "2024-12-31",
+       "close_pct": 1.79
+      }
+     ],
+     "premium_pp": -0.010000000000000009,
+     "extra_cny_if_cash": -2.4587934246575367
+    }
+   }
+  },
+  {
+   "year": 2025,
+   "quotes": 243,
+   "baseline_median_pct": 1.505,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2025-12-31",
+     "last": "2025-12-31",
+     "median_pct": 1.86,
+     "days_out": 5,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2025-12-31",
+       "close_pct": 1.86
+      }
+     ],
+     "premium_pp": 0.3550000000000002,
+     "extra_cny_if_cash": 29.09572219178084
+    },
+    "N3": {
+     "n": 3,
+     "first": "2025-12-29",
+     "last": "2025-12-31",
+     "median_pct": 1.86,
+     "days_out": 7,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2025-12-29",
+       "close_pct": 1.835
+      },
+      {
+       "date": "2025-12-30",
+       "close_pct": 2.035
+      },
+      {
+       "date": "2025-12-31",
+       "close_pct": 1.86
+      }
+     ],
+     "premium_pp": 0.3550000000000002,
+     "extra_cny_if_cash": 40.73401106849318
+    },
+    "N5": {
+     "n": 5,
+     "first": "2025-12-25",
+     "last": "2025-12-31",
+     "median_pct": 1.835,
+     "days_out": 11,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2025-12-25",
+       "close_pct": 1.35
+      },
+      {
+       "date": "2025-12-26",
+       "close_pct": 1.685
+      },
+      {
+       "date": "2025-12-29",
+       "close_pct": 1.835
+      },
+      {
+       "date": "2025-12-30",
+       "close_pct": 2.035
+      },
+      {
+       "date": "2025-12-31",
+       "close_pct": 1.86
+      }
+     ],
+     "premium_pp": 0.33000000000000007,
+     "extra_cny_if_cash": 59.502800876712335
+    },
+    "N10": {
+     "n": 10,
+     "first": "2025-12-18",
+     "last": "2025-12-31",
+     "median_pct": 1.725,
+     "days_out": 18,
+     "days_approx": false,
+     "quotes": [
+      {
+       "date": "2025-12-18",
+       "close_pct": 1.22
+      },
+      {
+       "date": "2025-12-19",
+       "close_pct": 1.48
+      },
+      {
+       "date": "2025-12-22",
+       "close_pct": 1.52
+      },
+      {
+       "date": "2025-12-23",
+       "close_pct": 1.855
+      },
+      {
+       "date": "2025-12-24",
+       "close_pct": 1.765
+      },
+      {
+       "date": "2025-12-25",
+       "close_pct": 1.35
+      },
+      {
+       "date": "2025-12-26",
+       "close_pct": 1.685
+      },
+      {
+       "date": "2025-12-29",
+       "close_pct": 1.835
+      },
+      {
+       "date": "2025-12-30",
+       "close_pct": 2.035
+      },
+      {
+       "date": "2025-12-31",
+       "close_pct": 1.86
+      }
+     ],
+     "premium_pp": 0.2200000000000002,
+     "extra_cny_if_cash": 64.91214641095895
+    }
+   }
+  },
+  {
+   "year": 2026,
+   "quotes": 226,
+   "baseline_median_pct": 1.37,
+   "windows": {
+    "N1": {
+     "n": 1,
+     "first": "2026-12-09",
+     "last": "2026-12-09",
+     "median_pct": 1.425,
+     "days_out": 1,
+     "days_approx": true,
+     "quotes": [
+      {
+       "date": "2026-12-09",
+       "close_pct": 1.425
+      }
+     ],
+     "premium_pp": 0.05499999999999994,
+     "extra_cny_if_cash": 0.9015575890410948
+    },
+    "N3": {
+     "n": 3,
+     "first": "2026-12-07",
+     "last": "2026-12-09",
+     "median_pct": 1.015,
+     "days_out": 3,
+     "days_approx": true,
+     "quotes": [
+      {
+       "date": "2026-12-07",
+       "close_pct": 1.015
+      },
+      {
+       "date": "2026-12-08",
+       "close_pct": 0.95
+      },
+      {
+       "date": "2026-12-09",
+       "close_pct": 1.425
+      }
+     ],
+     "premium_pp": -0.3550000000000002,
+     "extra_cny_if_cash": -17.457433315068506
+    },
+    "N5": {
+     "n": 5,
+     "first": "2026-12-03",
+     "last": "2026-12-09",
+     "median_pct": 1.105,
+     "days_out": 7,
+     "days_approx": true,
+     "quotes": [
+      {
+       "date": "2026-12-03",
+       "close_pct": 1.165
+      },
+      {
+       "date": "2026-12-04",
+       "close_pct": 1.105
+      },
+      {
+       "date": "2026-12-07",
+       "close_pct": 1.015
+      },
+      {
+       "date": "2026-12-08",
+       "close_pct": 0.95
+      },
+      {
+       "date": "2026-12-09",
+       "close_pct": 1.425
+      }
+     ],
+     "premium_pp": -0.2650000000000001,
+     "extra_cny_if_cash": -30.407078684931523
+    }
+   }
+  }
+ ],
+ "gc7_cross_ruler": [
+  {
+   "year": 2012,
+   "baseline_median_pct": 2.91,
+   "window_median_pct": 6.8,
+   "premium_pp": 3.8899999999999997
+  },
+  {
+   "year": 2013,
+   "baseline_median_pct": 3.615,
+   "window_median_pct": 6.835,
+   "premium_pp": 3.2199999999999998
+  },
+  {
+   "year": 2014,
+   "baseline_median_pct": 3.515,
+   "window_median_pct": 2.49,
+   "premium_pp": -1.025
+  },
+  {
+   "year": 2015,
+   "baseline_median_pct": 2.1550000000000002,
+   "window_median_pct": 2.305,
+   "premium_pp": 0.1499999999999999
+  },
+  {
+   "year": 2016,
+   "baseline_median_pct": 2.335,
+   "window_median_pct": 2.195,
+   "premium_pp": -0.14000000000000012
+  },
+  {
+   "year": 2017,
+   "baseline_median_pct": 3.8375000000000004,
+   "window_median_pct": 12.905,
+   "premium_pp": 9.067499999999999
+  },
+  {
+   "year": 2018,
+   "baseline_median_pct": 3.13,
+   "window_median_pct": 6.865,
+   "premium_pp": 3.7350000000000003
+  },
+  {
+   "year": 2019,
+   "baseline_median_pct": 2.7725,
+   "window_median_pct": 3.015,
+   "premium_pp": 0.24250000000000016
+  },
+  {
+   "year": 2020,
+   "baseline_median_pct": 2.385,
+   "window_median_pct": 3.65,
+   "premium_pp": 1.2650000000000001
+  },
+  {
+   "year": 2021,
+   "baseline_median_pct": 2.27,
+   "window_median_pct": 3.99,
+   "premium_pp": 1.7200000000000002
+  },
+  {
+   "year": 2022,
+   "baseline_median_pct": 1.9024999999999999,
+   "window_median_pct": 4.06,
+   "premium_pp": 2.1574999999999998
+  },
+  {
+   "year": 2023,
+   "baseline_median_pct": 2.2350000000000003,
+   "window_median_pct": 3.28,
+   "premium_pp": 1.0449999999999995
+  },
+  {
+   "year": 2024,
+   "baseline_median_pct": 1.9125,
+   "window_median_pct": 2.13,
+   "premium_pp": 0.2174999999999998
+  },
+  {
+   "year": 2025,
+   "baseline_median_pct": 1.59,
+   "window_median_pct": 2.025,
+   "premium_pp": 0.43499999999999983
+  },
+  {
+   "year": 2026,
+   "baseline_median_pct": 1.42,
+   "window_median_pct": 1.275,
+   "premium_pp": -0.14500000000000002
+  }
+ ],
+ "era_summary": [
+  {
+   "era": "2011-2015",
+   "years": 4,
+   "mean_premium_pp": 2.083125,
+   "median_premium_pp": 2.5474999999999994,
+   "positive_years": 3,
+   "share_positive": 0.75
+  },
+  {
+   "era": "2016-2020",
+   "years": 5,
+   "mean_premium_pp": 2.8125,
+   "median_premium_pp": 1.87,
+   "positive_years": 4,
+   "share_positive": 0.8
+  },
+  {
+   "era": "2021-2026",
+   "years": 6,
+   "mean_premium_pp": 1.2474999999999998,
+   "median_premium_pp": 0.7975000000000002,
+   "positive_years": 5,
+   "share_positive": 0.8333333333333334
+  }
+ ],
+ "this_year": {
+  "year": 2026,
+  "dec_quotes_so_far": 7,
+  "dec_median_so_far_pct": 1.105,
+  "last_bar": "2026-12-09",
+  "last_close_pct": 1.425,
+  "baseline_median_pct": 1.37,
+  "last_premium_pp": 0.05499999999999994
+ },
+ "skipped_years": [
+  {
+   "year": 2011,
+   "days": 159,
+   "why": "coverage_below_floor"
+  }
+ ],
+ "verdict": "YEAR_END_PREMIUM_FADED_OR_UNRELIABLE",
+ "sentence": "the last 6 Decembers do not pay a reliable premium (+1.25 pp mean, 5/6 positive); on 2026-12-09 the quote printed 1.425% (0.05 pp vs this year's median)",
+ "not_measured": [
+  "the panel is the exchange's closing quote, not the rate a specific order filled at; size (598k on a 1-day repo) is far below the market's depth but that is asserted here, not measured",
+  "forward-looking December 2026 payouts are unknown: the face prints where this year stands, not where it will end",
+  "GC001 is one leg; switching to GC007 or a money-market ETF inside the window is a different vehicle question already owned by ETF_BOOK_CASH_VEHICLE.md"
+ ],
+ "generated": "2026-12-10T21:23:51+0800",
+ "elapsed_sec": 0.03,
+ "inputs": {
+  "GC001": {
+   "path": "data\\repo_daily\\GC001.csv",
+   "bytes": 153906,
+   "sha256": "2d58745271c81e0f680c9eb349d6d307a067a6a621e2e5cc7ca8731020f197ab",
+   "rows": 3785,
+   "dropped": 0,
+   "first": "2011-05-13",
+   "last": "2026-12-09"
+  },
+  "GC007": {
+   "path": "data\\repo_daily\\GC007.csv",
+   "bytes": 149938,
+   "sha256": "d912a5a1195181976da16880978d5cd09f7d7a5823662622d82432b43b8e4922",
+   "rows": 3785,
+   "dropped": 0,
+   "first": "2011-05-13",
+   "last": "2026-12-09"
+  },
+  "cash_source": "results\\etf_book_rebalance_permission.json:cash_amount_cny"
+ }
+}
