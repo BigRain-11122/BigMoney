@@ -644,11 +644,13 @@ def bench_block(dates, rebal_days, base_bar, cost=None):
     rows, turns = [], []
     for i, d in enumerate(dates):
         filled = False
+        turn_here = 0.0
         if i > 0:
             prev = dates[i - 1]
             open_d = op_b.loc[d].where(np.isfinite(op_b.loc[d]), px_b.loc[d])
             if pending is not None:
                 new, turn = pending
+                turn_here = float(turn)
                 if held:
                     r = _leg(held, px_b.loc[prev], open_d)
                     if r is not None:
@@ -678,7 +680,7 @@ def bench_block(dates, rebal_days, base_bar, cost=None):
                 drift_w = {k: v / tot for k, v in drifted.items()}
                 turn = 0.5 * sum(abs(drift_w.get(k, 0.0) - w[k]) for k in keys)
             pending = (dict(w), turn)
-        rows.append((d, {"nav": nav, "filled": filled}))
+        rows.append((d, {"nav": nav, "filled": filled, "turn": turn_here}))
     base = None
     bars = []
     for d, m in rows:
@@ -688,7 +690,7 @@ def bench_block(dates, rebal_days, base_bar, cost=None):
                 continue
             base = m["nav"]
         bars.append({"bar": bar, "nav": round(m["nav"] / base, 10),
-                     "filled": m["filled"]})
+                     "filled": m["filled"], "turn": round(float(m.get("turn") or 0.0), 10)})
     mean_turn = float(np.mean(turns)) if turns else 0.0
     per_year = 244.0 / CONFIG["rebal"]
     return {
@@ -2760,19 +2762,44 @@ def selftest():
                       and first_move > first_reb and bars_pub[first_move - 1] in rebals
                       and all(pos[bar] >= first_move for bar, _ in moved))
     drag = max([abs(d) for _, d in moved] or [0.0])
-    yrs = max(len(bars_pub) / 250.0, 1e-9)
+    n_fill_win = sum(1 for b in bench["bars"] if b.get("filled"))
     chk("basket turnover: a cost sweep moves only on the fill that follows a rebalance",
         (not moved and (first_reb is None or first_reb >= len(bars_pub) - 1))
         or starts_at_fill,
         "moved=%d first_move=%s first_rebalance_in_window=%s last_index=%d"
         % (len(moved), first_move, first_reb, len(bars_pub) - 1))
+    # r2722: this leg used to annualise the window's drag over `bars/250` years and compare
+    # it with the block's own 12.2 fills/yr -- on a 6-bar window holding one fill that
+    # ratio is 20/6 = 3.33 by construction, so it measured the window's fill density and
+    # went red on a correct series (realized 5.97 vs published 1.78 bp/yr, 2026-12-10).
+    # The honest identity is per fill: the level shift it books cannot exceed
+    # cost x turnover of the fills inside the window.
+    drag_frac = drag / float(bench["bars"][-1]["nav"] or 1.0)
+    win_turn = sum(float(b.get("turn") or 0.0) for b in bench["bars"])
+    cap_frac = float(CONFIG["cost_per_side"]) * win_turn
+    # the charge compounds on the smaller arm, so the gap relative to its own nav is
+    # c/(1-c), not c: ~1.4e-5 relative here. 1e-4 admits the algebra, not a second charge.
     chk("basket turnover: the drag it books is its own published friction, never larger",
         all(d >= -1e-12 for _, d in moved)
-        and drag / float(bench["bars"][-1]["nav"] or 1.0) * 1e4 / yrs
-        <= 3.0 * float(fr["bp_per_year_charged"]),
-        "realized=%.2fbp/yr published=%.2fbp/yr drift_turn/decision=%.4f"
-        % (drag / float(bench["bars"][-1]["nav"] or 1.0) * 1e4 / yrs,
-           float(fr["bp_per_year_charged"]), float(fr["turnover_per_decision"])))
+        and drag_frac <= cap_frac * (1.0 + 1e-4) + 1e-12,
+        "realized=%.4fbp of nav cap=%.4fbp (cost=%.1fbp x window_turn=%.6f x fills=%d)"
+        % (drag_frac * 1e4, cap_frac * 1e4, float(CONFIG["cost_per_side"]) * 1e4,
+           win_turn, n_fill_win))
+    # negative control (r2722): the same gate has to reject a double charge, or it is a
+    # ceiling that cannot bite.
+    if n_fill_win <= 0:
+        chk("basket turnover: the gate rejects a double charge (negative control)",
+            True, "window holds no fill -- nothing to double")
+    else:
+        b_x2 = bench_block(dates, rebal_days, mid_bar,
+                           cost=2.0 * float(CONFIG["cost_per_side"]))
+        drag_x2 = 0.0
+        for a, b in zip(b_free["bars"], b_x2["bars"]):
+            drag_x2 = max(drag_x2, float(a["nav"]) - float(b["nav"]))
+        drag_x2_frac = drag_x2 / float(b_x2["bars"][-1]["nav"] or 1.0)
+        chk("basket turnover: the gate rejects a double charge (negative control)",
+            drag_x2_frac > cap_frac * (1.0 + 1e-6) + 1e-12,
+            "double-charge drag=%.4fbp vs cap=%.4fbp" % (drag_x2_frac * 1e4, cap_frac * 1e4))
     # the book's nav must ride the same bar list as the basket, or the gap is a calendar
     led_b = {"bars": _indexed(marks0, mid_bar)}
     wired = _bench_with_book(led_b["bars"], dates, mid_bar)
