@@ -1,6 +1,8 @@
 {
   "?λ": "healthy",
-  "CEO 三行": "当前活: S6 链切片续跑（102→111 全 rc0） · 最近实物: results/_s6chain_reds.r2678.json (04:29 · 两红定性：源关/上游刷新中) · 下个里程碑: 链余 403 腿按分离切片推进（下一轮 pythonw 起跑，避免 >5min 腿被看门狗杀）",
+  "CEO 三行": "当前活=量「今天这五名持仓」的建仓容量（不是历史调仓容量） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_today_capacity.json（薄日 1,865 万/均值日 3,830 万·约束名 159758）+ research\\ETF_BOOK_TODAY_CAPACITY.md | 下个里程碑=接 S6 链腿+冒烟腿并把薄日容量写进票面（非竞争窗，≤48h）",
+  "artifacts_r2694": {"result": "results/etf_book_today_capacity.json", "doc": "research/ETF_BOOK_TODAY_CAPACITY.md", "qa": "qa/today-capacity-r2694.md", "script": "scripts/etf_book_today_capacity.py", "verdict": "TODAY_BUILD_IS_MODERATE", "thin5": 18653536.0, "mean5": 38304243.0, "binding": "159758"},
+  "next_r2694": "(a) wire the face as an S6 leg + smoke legs in a non-contention window (<=48h); (b) put the thin-day capacity line onto the ticket (shared face, own window, <=48h); (c) cash leg has no ADV -- do not extend it there; (d) chain is driven by the peer host, do not restart",
   "active_lane": "dept:数据 / live-faces",
   "activity": "r2678: chain resume slice paid 10 legs (i=102..111) all rc0 in 274s; the two resident reds were re-asked with their own probes (lane_source_truth=BLOCKED_SOURCE moneyflow source down; astock_veto_coverage_noise=STILL_RED because the astock qfq panel is mid-refresh since 03:06, 5,224 files, last per-file write 04:28); the second slice stalled >5 min on leg 112 etf_book_pre2020_write and was killed by the shell silence watchdog -- next slice must be detached",
   "activity_now": "r2680: LIVE/REPORT 2026-12-10 生成 + THS 面板 12-09 补齐(5222行) + 车道板刷新(14追平/1落后) + 链110/514",
@@ -2206,7 +2208,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2693,
+  "round_no": 2694,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
