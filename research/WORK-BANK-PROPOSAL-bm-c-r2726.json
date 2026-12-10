@@ -1,0 +1,27 @@
+{
+ "face": "work_bank_proposal",
+ "round": "bm-c r2726",
+ "why": "W1 RED 的句子是「no open question left; blocked on data: options_vol_premium」——期权那条按 T-67 §2 前向史冻结律本来就不可答。本轮的 r2726 面（results/etf_book_lever_cost_truth.json）把 levers 面留下的那句「过门取决于成本假设」结清了：rebal=10 这条臂在自己的磁带上付 5.29 bp/边，门要 16.33 bp/边 才翻，冻结的 20bp 压力测试是实测的 3.78 倍。所以这条杠杆现在是**成本上过门**，不是「条件过门」。它剩下的唯一未答面是容量：12→10 日调仓把换手从 91 推到 159，且成交的名字从 124 个涨到 161 个，在 2,000 万本金下每名单次下单会占该名当日成交额多少、会不会把账面 ppm 变成不可能成交。这不是「再试一次成本」，是新的一面。",
+ "schema_ref": "research/WORK-BANK.json",
+ "power_note": "这是决策卡不是寻利卡：成本侧已结案（实测 5.29 < 破门 16.33，余量 3.09x），所以本条的唯一可错方向是容量——如果这条臂在 2,000 万下达不到控制臂的净年化，那么「+1.26pp」只是纸面数。判据写成「两档本金都不失血」而不是「找到更大的钱」，这样一条过不了就真能关线；功效由 168 个被定价决策和 161 个名字的 ADV 面板支撑，不靠抽样。",
+ "items": [
+  {
+   "id": "rebal10_capacity_at_capital",
+   "question": "rebal=10（bond-free、n_hold=5、vol_target=0.08、成本=实测 5.29bp/边）这条臂，在 2,000 万与 5,000 万本金下按各名 20 日均额 ADV 口径，单名单次下单 ≤ 该名当日成交额 5% 时，净年化是否仍 ≥ 控制臂（rebal=20）且不低于 5%？",
+   "type": "capacity",
+   "rule": "adv_share_ceiling",
+   "products": ["bond-free ETF universe (equity + commodity + convertible)"],
+   "params": {"n_hold": 5, "rebal": 10, "vol_target": 0.08, "cost_bp_side": 5.29, "capital_cny": [20000000, 50000000], "adv_window": 20, "max_share_of_adv": 0.05},
+   "cost_bp_side": 5.29,
+   "target_vol": 0.08,
+   "crit": {"H1_cagr_vs_control_pp": 0.0, "H2_min_cagr_pct": 5.0, "H3_share_of_adv_max": 0.05, "H4_fill_days_max": 3, "H5_p": 0.05},
+   "target_edge_pp": 1.0,
+   "decides": "(a) rebal=10 这条杠杆能不能进生产配置，还是只在低本金下成立；(b) 若只在 2,000 万成立，容量上限写进 LIVE 页的仓位阶梯",
+   "status": "proposed",
+   "proposed_at": "2026-12-10T23:5x+08:00",
+   "proposed_by": "bm-c",
+   "spawned_by": "results/etf_book_lever_cost_truth.json",
+   "judging_notes": "禁复用 etf_book_capacity_ladder 的宽度梯度当答案——那一面量的是 n_hold 宽度，这条问的是 rebal 频率带来的换手与名字扩散（124→161）；两者的瓶颈不同名。"
+  }
+ ]
+}

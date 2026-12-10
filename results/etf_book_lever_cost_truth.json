@@ -1,0 +1,203 @@
+{
+ "schema": "etf_book_lever_cost_truth/v1",
+ "script": "scripts/etf_book_lever_cost_truth.py",
+ "face": "results/etf_book_lever_cost_truth.json",
+ "evidence_cutoff": "2026-12-10",
+ "question": "the levers face rejected rebal=10 at a made-up 20 bp/side -- what does that arm pay on its own tape, and at what cost does its gate flip?",
+ "engine": "etf_composite_pf.build_panel/build_score + etf_equity_alpha.repair_flips + etf_robust_pf.open_to_open_equity, the calls etf_book_concentration_levers.run makes; gate = its gate_of()",
+ "estimator": "etf_book_cost_tape Corwin-Schultz tape, turnover-weighted, 60% coverage floor",
+ "criteria": {
+  "book": "bond-free (equity + commodity + convertible), n_hold=5, vol_target=0.08",
+  "control_must_reproduce": "results/etf_nobond_vt.json label=nobond_vt08, and every published calendar year, before any lever is priced",
+  "control_cagr_tol_pp": 0.05,
+  "control_year_tol_pp": 0.01,
+  "gate": "candidate_year_gate, the same frozen checks the levers face uses",
+  "pass_state": "ADMIT",
+  "breakpoint": "smallest cost (bp/side) at which the rebal=10 arm stops being ADMIT",
+  "min_coverage": 0.6,
+  "cost_stress_bp_frozen": 20.0,
+  "survives_margin": "measured cost must sit below the breakpoint by >= 1.5x",
+  "frozen": "written before the first run; the tape and the gate are not tuned here"
+ },
+ "panel": {
+  "symbols": 1549,
+  "bars": 5299,
+  "flip_prints_repaired": 169,
+  "tape_symbols": 1535,
+  "last_bar": "2026-12-10"
+ },
+ "control": {
+  "cagr_pct": 11.43,
+  "sharpe": 1.126,
+  "verdict": "CONDITIONAL",
+  "published_cagr_pct": 11.46,
+  "cagr_gap_pp": -0.03,
+  "year_gaps_pp": {},
+  "reproduces_published": true,
+  "tolerance_pp": {
+   "cagr": 0.05,
+   "year": 0.01
+  }
+ },
+ "tape_cost": {
+  "20": {
+   "rebal": 20,
+   "equivalent_cost_bp": 4.59,
+   "turnover_total": 91.0531,
+   "cost_money_total": 0.041812,
+   "decisions": 85,
+   "priced": 85,
+   "dropped_low_coverage": 0,
+   "min_coverage": 1.0,
+   "traded_names": 124
+  },
+  "10": {
+   "rebal": 10,
+   "equivalent_cost_bp": 5.29,
+   "turnover_total": 158.8979,
+   "cost_money_total": 0.084131,
+   "decisions": 169,
+   "priced": 168,
+   "dropped_low_coverage": 0,
+   "min_coverage": 1.0,
+   "traded_names": 161
+  }
+ },
+ "upper_p75": {
+  "equivalent_cost_bp": 7.68,
+  "priced": 168,
+  "names": 161
+ },
+ "ladder": [
+  {
+   "arm": "rebal=10@5.0bp",
+   "cost_bp": 5.0,
+   "cagr_pct": 13.98,
+   "sharpe": 1.333,
+   "maxdd_pct": -9.97,
+   "turnover": 0.940224,
+   "top2_share": 0.6316,
+   "verdict": "ADMIT"
+  },
+  {
+   "arm": "rebal=10@8.0bp",
+   "cost_bp": 8.0,
+   "cagr_pct": 13.2,
+   "sharpe": 1.267,
+   "maxdd_pct": -10.08,
+   "turnover": 0.940224,
+   "top2_share": 0.647,
+   "verdict": "ADMIT"
+  },
+  {
+   "arm": "rebal=10@10.0bp",
+   "cost_bp": 10.0,
+   "cagr_pct": 12.68,
+   "sharpe": 1.222,
+   "maxdd_pct": -10.32,
+   "turnover": 0.940224,
+   "top2_share": 0.6582,
+   "verdict": "ADMIT"
+  },
+  {
+   "arm": "rebal=10@12.0bp",
+   "cost_bp": 12.0,
+   "cagr_pct": 12.17,
+   "sharpe": 1.177,
+   "maxdd_pct": -10.55,
+   "turnover": 0.940224,
+   "top2_share": 0.6703,
+   "verdict": "ADMIT"
+  },
+  {
+   "arm": "rebal=10@15.0bp",
+   "cost_bp": 15.0,
+   "cagr_pct": 11.4,
+   "sharpe": 1.11,
+   "maxdd_pct": -10.91,
+   "turnover": 0.940224,
+   "top2_share": 0.6904,
+   "verdict": "ADMIT"
+  },
+  {
+   "arm": "rebal=10@20.0bp",
+   "cost_bp": 20.0,
+   "cagr_pct": 10.14,
+   "sharpe": 0.998,
+   "maxdd_pct": -11.49,
+   "turnover": 0.940224,
+   "top2_share": 0.7298,
+   "verdict": "CONDITIONAL"
+  },
+  {
+   "arm": "rebal=10@25.0bp",
+   "cost_bp": 25.0,
+   "cagr_pct": 8.89,
+   "sharpe": 0.885,
+   "maxdd_pct": -12.76,
+   "turnover": 0.940224,
+   "top2_share": 0.7792,
+   "verdict": "CONDITIONAL"
+  },
+  {
+   "arm": "rebal=10@30.0bp",
+   "cost_bp": 30.0,
+   "cagr_pct": 7.65,
+   "sharpe": 0.772,
+   "maxdd_pct": -14.15,
+   "turnover": 0.940224,
+   "top2_share": 0.8432,
+   "verdict": "CONDITIONAL"
+  },
+  {
+   "arm": "rebal=10@40.0bp",
+   "cost_bp": 40.0,
+   "cagr_pct": 5.21,
+   "sharpe": 0.547,
+   "maxdd_pct": -16.88,
+   "turnover": 0.940224,
+   "top2_share": 1.0583,
+   "verdict": "CONDITIONAL"
+  }
+ ],
+ "ladder_monotone_in_cost": true,
+ "breakpoint": {
+  "last_pass_bp": 16.33,
+  "first_fail_bp": 16.41,
+  "resolution_bp": 0.08
+ },
+ "at_measured_cost": {
+  "cost_bp": 5.29,
+  "cagr_pct": 13.9,
+  "sharpe": 1.327,
+  "maxdd_pct": -9.97,
+  "turnover": 0.940224,
+  "top2_share": 0.633,
+  "verdict": "ADMIT"
+ },
+ "at_upper_p75": {
+  "cost_bp": 7.68,
+  "cagr_pct": 13.28,
+  "sharpe": 1.274,
+  "maxdd_pct": -10.04,
+  "top2_share": 0.6453,
+  "verdict": "ADMIT"
+ },
+ "at_frozen_stress_20bp": {
+  "cost_bp": 20.0,
+  "cagr_pct": 10.14,
+  "sharpe": 0.998,
+  "top2_share": 0.7298,
+  "verdict": "CONDITIONAL"
+ },
+ "stress_multiple_of_measured": 3.78,
+ "verdict": "LEVER_SURVIVES_THE_TAPE_WITH_MARGIN",
+ "honest": [
+  "the tape is a high/low estimator, not a quote tape: it is an upper reading of the effective spread (etf_spread_calibration measured ~2.4x for the daily reading), so a measured cost above the breakpoint would be strong evidence, and a measured cost below it is the weaker claim this face makes",
+  "the gate is one frozen rule (candidate_year_gate) on one book; a different safer gate would move the breakpoint and this face does not re-tune it",
+  "the breakpoint is located by bisection, which assumes the gate is monotone in cost between the bracket endpoints; the coarse ladder is printed so a reader can see whether that assumption held across the whole range"
+ ],
+ "generated": "2026-12-10T23:54:11",
+ "elapsed_sec": 91.8,
+ "sentence": "rebal=10 这条臂在它自己成交的那些名字上，按各名高低价量出来的成本是 5.29 bp/边（每名取自己 p75 的上界口径 7.68 bp），它的门在 16.33 与 16.41 bp/边 之间翻转，所以当时那个 20 bp 压力测试相当于实测成本的 3.8 倍——实测离破门点还有 3.09 倍余量，「过门取决于成本假设」这句话加上价格刻度后不成立。"
+}
