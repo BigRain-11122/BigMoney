@@ -1,0 +1,198 @@
+{
+ "schema": "etf_book_rebal_capacity/v1",
+ "script": "scripts/etf_book_rebal_capacity.py",
+ "face": "rebal10_capacity_at_capital",
+ "evidence_cutoff": "2026-12-10",
+ "question": "rebal=10 (bond-free, n_hold=5, vol_target=0.08, 5.29 bp/side) at 20M / 50M CNY under a 5% of ADV20 single-order share and a 3-day fill, does it still beat rebal=20 and clear 5%?",
+ "criteria": {
+  "book": "bond-free (equity + commodity + convertible), n_hold=5, vol_target=0.08",
+  "engine": "etf_robust_pf.open_to_open_equity (next-open fill, open-to-open return)",
+  "control": "rebal=20 at flat 4.59 bp/side, must reproduce r2726 to 0.05 pp",
+  "lever": "rebal=10, per-name 5.29 + 10.0*sqrt(p/1%) bp",
+  "adv_convention": "20-day mean amount, one bar before the fill",
+  "share_of_adv_max": 0.05,
+  "fill_days_max": 3,
+  "H1_cagr_vs_control_pp": 0.0,
+  "H2_min_cagr_pct": 5.0,
+  "H3_share_of_adv_max": 0.05,
+  "H4_fill_days_max": 3,
+  "H5_p": 0.05,
+  "frozen": "written before the first run; the tape, the gate and the clip are not tuned here"
+ },
+ "panel": {
+  "bars": 1681,
+  "first": "2020-01-03",
+  "last": "2026-12-10",
+  "names": 1549,
+  "n_hold": 5,
+  "target_vol": 0.08,
+  "flips_repaired": 169
+ },
+ "verify": {
+  "rebal": 20,
+  "cost_bp": 10.0,
+  "cagr_pct": 11.4264,
+  "published_cagr_pct": 11.43,
+  "reproduces_published": true
+ },
+ "control": {
+  "rebal": 20,
+  "cagr_pct": 12.2149,
+  "cost_bp": 4.59,
+  "sharpe": 1.1911,
+  "mdd_pct": -10.1159,
+  "turnover_total": 1.0712,
+  "years": {
+   "2020": 7.7968,
+   "2021": 7.9956,
+   "2022": 3.442,
+   "2023": 6.5063,
+   "2024": 15.8204,
+   "2025": 44.0907,
+   "2026": 1.8145
+  }
+ },
+ "lever_flat": {
+  "rebal": 10,
+  "cost_bp": 5.29,
+  "cagr_pct": 13.9016,
+  "published_cagr_pct": 13.9,
+  "reproduces_published": true,
+  "sharpe": 1.3215,
+  "mdd_pct": -9.9745,
+  "years": {
+   "2020": 13.0484,
+   "2021": 8.7149,
+   "2022": 0.0174,
+   "2023": 15.6578,
+   "2024": 17.8799,
+   "2025": 45.6166,
+   "2026": -0.6221
+  }
+ },
+ "rungs": [
+  {
+   "capital_cny": 20000000.0,
+   "lever_per_name": {
+    "cagr_pct": 9.0284,
+    "sharpe": 0.8933,
+    "mdd_pct": -11.6573,
+    "years": {
+     "2020": 10.4945,
+     "2021": 3.2792,
+     "2022": -3.6063,
+     "2023": 8.9513,
+     "2024": 12.5577,
+     "2025": 39.6011,
+     "2026": -4.9072
+    },
+    "final_nav": 1.832858,
+    "bars": 1681,
+    "execution": {
+     "legs": 1373,
+     "missing_adv_legs": 0,
+     "turnover_total": 158.897894,
+     "equivalent_cost_bp": 24.4605,
+     "max_participation": 0.21266929,
+     "participation_p50": 0.02092303,
+     "participation_p95": 0.12791308,
+     "participation_p99": 0.18087379,
+     "fill_days_max": 5,
+     "fill_days_p95": 3.0,
+     "legs_over_1_day": 409,
+     "legs_over_cap": 43,
+     "capacity_ceiling_cny": 14106409.05
+    }
+   },
+   "lever_clipped": {
+    "cagr_pct": 9.1223,
+    "sharpe": 2.8947,
+    "mdd_pct": -10.8502,
+    "clipped_legs": 40,
+    "clipped_cny": 14378395.14,
+    "missing_adv_legs": 0
+   },
+   "control_cagr_pct": 12.2149,
+   "judge": {
+    "H1_cagr_vs_control_pp": -3.1865,
+    "H1_pass": false,
+    "H2_cagr_pct": 9.0284,
+    "H2_pass": true,
+    "H3_max_participation": 0.21266929,
+    "H3_pass": false,
+    "H4_fill_days_max": 5,
+    "H4_pass": false,
+    "H5_t": -1.2478,
+    "H5_pass": false
+   },
+   "passes": false
+  },
+  {
+   "capital_cny": 50000000.0,
+   "lever_per_name": {
+    "cagr_pct": 6.2876,
+    "sharpe": 0.6429,
+    "mdd_pct": -14.2346,
+    "years": {
+     "2020": 9.0355,
+     "2021": 0.2398,
+     "2022": -5.6549,
+     "2023": 5.225,
+     "2024": 9.5704,
+     "2025": 36.2142,
+     "2026": -7.316
+    },
+    "final_nav": 1.534493,
+    "bars": 1681,
+    "execution": {
+     "legs": 1373,
+     "missing_adv_legs": 0,
+     "turnover_total": 158.897894,
+     "equivalent_cost_bp": 35.6011,
+     "max_participation": 0.53167323,
+     "participation_p50": 0.05230756,
+     "participation_p95": 0.31978269,
+     "participation_p99": 0.45218447,
+     "fill_days_max": 11,
+     "fill_days_p95": 7.0,
+     "legs_over_1_day": 705,
+     "legs_over_cap": 348,
+     "capacity_ceiling_cny": 14106409.05
+    }
+   },
+   "lever_clipped": {
+    "cagr_pct": 7.1461,
+    "sharpe": 2.4625,
+    "mdd_pct": -11.6255,
+    "clipped_legs": 305,
+    "clipped_cny": 628954551.82,
+    "missing_adv_legs": 0
+   },
+   "control_cagr_pct": 12.2149,
+   "judge": {
+    "H1_cagr_vs_control_pp": -5.9273,
+    "H1_pass": false,
+    "H2_cagr_pct": 6.2876,
+    "H2_pass": true,
+    "H3_max_participation": 0.53167323,
+    "H3_pass": false,
+    "H4_fill_days_max": 11,
+    "H4_pass": false,
+    "H5_t": -2.3157,
+    "H5_pass": true
+   },
+   "passes": false
+  }
+ ],
+ "verdict": "CAPACITY_KILLS_THE_LEVER",
+ "honest": [
+  "K=10.0 bp at 1% ADV is a convention from etf_book_capacity, not recalibrated on this book",
+  "ADV20 is the panel's own amount column, one bar behind the fill",
+  "the clipped curve assumes the finished part fills at the 5%% cap for exactly max_days days; the price drifting away while the order is worked is not modelled",
+  "both arms share one engine, one window and one cost model; the only difference is the cadence",
+  "exploratory: no preregistration row, no ledger booking"
+ ],
+ "generated": "2026-12-11T00:20:45",
+ "elapsed_sec": 57.4,
+ "sentence": "CAPACITY_KILLS_THE_LEVER -- 20M: 9.03% vs control 12.21% (eq cost 24.46bp, p95 12.791%, 5 days); 50M: 6.29% vs control 12.21% (eq cost 35.60bp, p95 31.978%, 11 days). The lever's cost is settled (r2726); what this face adds is that at 5% of ADV and 3 fill days, the cadence does not survive the tape at any rung"
+}
