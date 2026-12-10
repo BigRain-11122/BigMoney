@@ -1,0 +1,273 @@
+{
+ "schema": "etf_book_cap_weight_path/v1",
+ "script": "scripts/etf_book_cap_weight_path.py",
+ "face": "cap_weight_at_capital",
+ "evidence_cutoff": "2026-12-10",
+ "question": "at 20M CNY, if each name's weight is capped by its own 3-day 5%-of-ADV20 budget (water-filling), does the bond-free book fill the whole wallet, and what does that cost in return -- versus trimming the seat to the equal-weight ceiling and parking the remainder in repo?",
+ "criteria": {
+  "book": "bond-free (equity + commodity + convertible), n_hold=5, rebal=20, vol_target=0.08",
+  "engine": "etf_robust_pf.open_to_open_equity (next-open fill, open-to-open return)",
+  "identity": "weight_hook returning 1/n must reproduce the default path bit for bit",
+  "reproduction": "equal weight @ 4.59 bp must reproduce 12.2149% to 0.05 pp",
+  "budget": "per name: 3 days x 5% of ADV20 (one bar before the fill)",
+  "arms": "A equal_flat / B equal_cost / C capw(w_max=0.20, weights may only be taken away) / D capw(w_max=0.40) / E capw(w_max=1.0) / F trim-to-ceiling plus cash",
+  "cash_rate": "repo GC001 close, last 250 bars, annualised percent",
+  "verdict_pp": 0.2,
+  "frozen": "written before the first run; the tape, the gate and the threshold are not tuned here"
+ },
+ "panel": {
+  "capital_cny": 20000000.0,
+  "bars": 1681,
+  "first": "2020-01-03",
+  "last": "2026-12-10",
+  "names": 1549,
+  "n_hold": 5,
+  "rebal": 20,
+  "target_vol": 0.08,
+  "flips_repaired": 169
+ },
+ "gates": {
+  "reproduction": {
+   "cagr_pct": 12.2149,
+   "published_cagr_pct": 12.2149,
+   "tol_pp": 0.05,
+   "pass": true
+  },
+  "identity": {
+   "cagr_pct": 12.21487,
+   "gap_pp": 0.0,
+   "pass": true
+  }
+ },
+ "arms": {
+  "A_equal_flat": {
+   "cagr_pct": 12.2149,
+   "sharpe": 1.1911,
+   "mdd_pct": -10.1159,
+   "turnover_total": 1.0712,
+   "years": {
+    "2020": 7.7968,
+    "2021": 7.9956,
+    "2022": 3.442,
+    "2023": 6.5063,
+    "2024": 15.8204,
+    "2025": 44.0907,
+    "2026": 1.8145
+   }
+  },
+  "B_equal_cost": {
+   "cagr_pct": 9.4863,
+   "sharpe": 0.9457,
+   "mdd_pct": -10.4339,
+   "turnover_total": 1.0712,
+   "years": {
+    "2020": 6.335,
+    "2021": 4.8853,
+    "2022": 1.3785,
+    "2023": 2.4072,
+    "2024": 13.329,
+    "2025": 40.7542,
+    "2026": -0.5266
+   },
+   "execution": {
+    "legs": 737,
+    "missing_adv_legs": 0,
+    "turnover_total": 91.053104,
+    "equivalent_cost_bp": 23.5139,
+    "max_participation": 0.22929917,
+    "participation_p50": 0.02269425,
+    "participation_p95": 0.13201221,
+    "participation_p99": 0.18773999,
+    "fill_days_max": 5,
+    "fill_days_p95": 3.0,
+    "legs_over_1_day": 231,
+    "legs_over_cap": 27,
+    "capacity_ceiling_cny": 13083344.41
+   }
+  },
+  "C_capw_tight": {
+   "cagr_pct": 9.4863,
+   "sharpe": 0.9457,
+   "mdd_pct": -10.4339,
+   "turnover_total": 1.0712,
+   "years": {
+    "2020": 6.335,
+    "2021": 4.8853,
+    "2022": 1.3785,
+    "2023": 2.4072,
+    "2024": 13.329,
+    "2025": 40.7542,
+    "2026": -0.5266
+   },
+   "execution": {
+    "legs": 737,
+    "missing_adv_legs": 0,
+    "turnover_total": 91.053104,
+    "equivalent_cost_bp": 23.5139,
+    "max_participation": 0.22929917,
+    "participation_p50": 0.02269425,
+    "participation_p95": 0.13201221,
+    "participation_p99": 0.18773999,
+    "fill_days_max": 5,
+    "fill_days_p95": 3.0,
+    "legs_over_1_day": 231,
+    "legs_over_cap": 27,
+    "capacity_ceiling_cny": 13083344.41
+   },
+   "weights": {
+    "decisions": 85,
+    "missing_adv_legs": 0,
+    "fillable_share": 0.576471,
+    "equal_feasible_share": 0.576471,
+    "equal_weight_share": 1.0,
+    "sum_cap_p05_cny": 29523368.7,
+    "sum_cap_p50_cny": 107025471.91,
+    "sum_cap_p95_cny": 453936956.33,
+    "w_max_p50": 0.2,
+    "w_max_p95": 0.2,
+    "w_min_p50": 0.2,
+    "w_min_p05": 0.2
+   },
+   "cap_bp": 0.2
+  },
+  "D_capw_loose": {
+   "cagr_pct": 9.5322,
+   "sharpe": 0.949,
+   "mdd_pct": -10.4198,
+   "turnover_total": 1.0705,
+   "years": {
+    "2020": 5.8304,
+    "2021": 5.417,
+    "2022": 1.2724,
+    "2023": 2.6081,
+    "2024": 13.443,
+    "2025": 40.9646,
+    "2026": -0.597
+   },
+   "execution": {
+    "legs": 737,
+    "missing_adv_legs": 0,
+    "turnover_total": 90.996724,
+    "equivalent_cost_bp": 23.1245,
+    "max_participation": 0.25178199,
+    "participation_p50": 0.0231862,
+    "participation_p95": 0.12631543,
+    "participation_p99": 0.15,
+    "fill_days_max": 6,
+    "fill_days_p95": 3.0,
+    "legs_over_1_day": 229,
+    "legs_over_cap": 7,
+    "capacity_ceiling_cny": 11915069.65
+   },
+   "weights": {
+    "decisions": 85,
+    "missing_adv_legs": 0,
+    "fillable_share": 1.0,
+    "equal_feasible_share": 0.576471,
+    "equal_weight_share": 0.576471,
+    "sum_cap_p05_cny": 29523368.7,
+    "sum_cap_p50_cny": 107025471.91,
+    "sum_cap_p95_cny": 453936956.33,
+    "w_max_p50": 0.2,
+    "w_max_p95": 0.22845399,
+    "w_min_p50": 0.2,
+    "w_min_p05": 0.15306969
+   },
+   "cap_bp": 0.4
+  },
+  "E_capw_free": {
+   "cagr_pct": 9.5322,
+   "sharpe": 0.949,
+   "mdd_pct": -10.4198,
+   "turnover_total": 1.0705,
+   "years": {
+    "2020": 5.8304,
+    "2021": 5.417,
+    "2022": 1.2724,
+    "2023": 2.6081,
+    "2024": 13.443,
+    "2025": 40.9646,
+    "2026": -0.597
+   },
+   "execution": {
+    "legs": 737,
+    "missing_adv_legs": 0,
+    "turnover_total": 90.996724,
+    "equivalent_cost_bp": 23.1245,
+    "max_participation": 0.25178199,
+    "participation_p50": 0.0231862,
+    "participation_p95": 0.12631543,
+    "participation_p99": 0.15,
+    "fill_days_max": 6,
+    "fill_days_p95": 3.0,
+    "legs_over_1_day": 229,
+    "legs_over_cap": 7,
+    "capacity_ceiling_cny": 11915069.65
+   },
+   "weights": {
+    "decisions": 85,
+    "missing_adv_legs": 0,
+    "fillable_share": 1.0,
+    "equal_feasible_share": 0.576471,
+    "equal_weight_share": 0.576471,
+    "sum_cap_p05_cny": 29523368.7,
+    "sum_cap_p50_cny": 107025471.91,
+    "sum_cap_p95_cny": 453936956.33,
+    "w_max_p50": 0.2,
+    "w_max_p95": 0.22845399,
+    "w_min_p50": 0.2,
+    "w_min_p05": 0.15306969
+   },
+   "cap_bp": 1.0
+  },
+  "F_trim_cash": {
+   "cagr_pct": 8.4467,
+   "sharpe": 1.259,
+   "mdd_pct": -6.6351,
+   "years": {
+    "2020": 5.7022,
+    "2021": 5.7486,
+    "2022": 2.7859,
+    "2023": 4.7587,
+    "2024": 10.6945,
+    "2025": 27.7964,
+    "2026": 1.6943
+   },
+   "invested_fraction": 0.654167,
+   "cash_fraction": 0.345833,
+   "cash_rate_pct": 1.3407,
+   "cash_source": "repo GC001 close, last 250 bars",
+   "ceiling_cny": 13083344.41
+  }
+ },
+ "judge": {
+  "delta_pp": 0.0459,
+  "threshold_pp": 0.2,
+  "fills_the_gate": false,
+  "best_capw_arm": "D_capw_loose",
+  "equal_cost_cagr_pct": 9.4863,
+  "capw_best_cagr_pct": 9.5322,
+  "trim_cash_cagr_pct": 8.4467,
+  "trim_cash_gap_pp": -1.0855,
+  "recommendation": "D 容量水填充(帽=2/n)",
+  "verdict": "CAP_WEIGHTING_FITS_BUT_STILL_TAXED"
+ },
+ "verdict": "CAP_WEIGHTING_FITS_BUT_STILL_TAXED",
+ "paired_t_capw_vs_equal": {
+  "C_capw_tight": null,
+  "D_capw_loose": 0.4021,
+  "E_capw_free": 0.4021
+ },
+ "honest": [
+  "K=10.0 bp at 1% ADV is a convention from etf_book_capacity, not recalibrated on this book",
+  "the cost hook prices each leg at the full capital; the vol target can only de-lever, so realised orders are smaller and the tax is an upper bound",
+  "a name with no ADV at the decision gets an unconstrained budget equal to its equal share and is counted in the weights block",
+  "water-filling moves weights whenever the incumbent set changes, so turnover rises by construction; realised turnover is printed in every arm",
+  "the trim arm prices the book at its own measured flat tape cost and assumes the trimmed part earns the last-250-bar repo rate every day; it ignores the cost of moving money in and out of repo",
+  "the wallet is a constant, not a path: cash earned by the book is never re-invested and the ADV panel still uses the same 20-day amount column",
+  "exploratory: no preregistration row, no ledger booking"
+ ],
+ "generated": "2026-12-11T00:55:10",
+ "elapsed_sec": 53.4,
+ "sentence": "CAP_WEIGHTING_FITS_BUT_STILL_TAXED -- 等权在 20M 上最紧那一席决定整本书只能装 13.1M；把权重按各自预算水填充（帽 2/n）后，权重层面 100% 的决策点能装下、42% 的决策点权重真的变了，年化 9.53%（等权真实成本 9.49%，差 +0.05pp），但最紧那条腿仍要 6 天才做完；削到上限 + 现金只有 8.45%（-1.09pp）；建议=**D 容量水填充(帽=2/n)**（+21.7 万元/年对削仓）"
+}
