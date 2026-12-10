@@ -136,6 +136,13 @@ LEGS = [
     ("etf_book_forward_vs_cash",
      ["python", "scripts/etf_book_forward_vs_cash.py", "--check"],
      ["python", "scripts/etf_book_forward_vs_cash.py"]),
+    # r2691: the corridor asks one wallet question three ways (10M / 20M / 30M) through
+    # the ladder's own builder. Its check fails when the 20M level stops repeating the
+    # ladder's money cell; its refresh re-derives in ~10ms, so an upstream bar moving
+    # forward heals here instead of leaving a red for a round.
+    ("etf_book_capital_corridor",
+     ["python", "scripts/etf_book_capital_corridor.py", "check"],
+     ["python", "scripts/etf_book_capital_corridor.py", "run"]),
     # r1249 (bm-a): D-20261104-05 asks @BigMoney, by 2026-11-06 12:00, to name ONE host per lane
     # with evidence, or the 2026-11-08 task re-enable stays refused (a double-run on the money
     # side is worse than a stopped lane). The answer already exists but in two places that

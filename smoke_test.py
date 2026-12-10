@@ -18304,7 +18304,12 @@ def _finish() -> int:
             ("bench_verdict_book speaks OK/STALE/FAILED, never one word for both",
              [sys.executable, "scripts/bench_verdict_book.py", "--check"]),
             ("the red-block triage asks the bank whether the question was already paid for",
-             [sys.executable, "scripts/block_red_triage.py", "--selftest"])):
+             [sys.executable, "scripts/block_red_triage.py", "--selftest"]),
+            # r2691: the corridor face walks 10M/20M/30M through the ladder's own builder.
+            # Its check fails if the 20M level stops repeating the ladder's money cell, or if
+            # the upstream cutoffs moved without the corridor being re-derived.
+            ("the capital corridor repeats the ladder's own money cell and stays fresh",
+             [sys.executable, "scripts/etf_book_capital_corridor.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

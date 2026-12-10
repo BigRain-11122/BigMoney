@@ -1,0 +1,291 @@
+{
+ "artifact": "results/etf_book_capital_corridor.json",
+ "question": "Walking 10M -> 20M -> 30M: which cell can carry each wallet, what does the buyable money cell earn at that wallet, and where does the corridor end?",
+ "evidence_cutoff": "2026-12-09",
+ "tape_bar": "2026-12-09",
+ "sources": {
+  "ladder": {
+   "path": "results/etf_book_floor_funding_ladder.json",
+   "builder": "scripts/etf_book_floor_funding_ladder.py::build(capital=)",
+   "cutoff": "2026-12-09",
+   "verdict": "THE_MONEY_CELL_ALSO_CARRIES_THE_FLOOR|THE_PROFIT_RANK_AND_THE_THROUGHPUT_RANK_DISAGREE|THE_MONEY_CELL_HAS_HEADROOM|THE_WORST_YEAR_MOVES_NON_MONOTONICALLY_WITH_LEVERAGE"
+  }
+ },
+ "rule": {
+  "capitals_cny": [
+   10000000.0,
+   20000000.0,
+   30000000.0
+  ],
+  "realisable_money_cell": "max annual_profit_cny over cells whose aum_5pct >= capital; an unbuyable cell's profit is not a choice",
+  "quoted_money_cell": "max annual_profit_cny over every cell at this capital (the r2690 reading); printed for the gap only"
+ },
+ "levels": [
+  {
+   "capital_cny": 10000000.0,
+   "n_cells": 16,
+   "n_carriers": 16,
+   "carriers": [
+    "N20_R20",
+    "N20_R20_VT08",
+    "N20_R20_VT10",
+    "N20_R20_VT12",
+    "N30_R20",
+    "N30_R20_VT08",
+    "N30_R20_VT10",
+    "N30_R20_VT12",
+    "N35_R20",
+    "N35_R20_VT08",
+    "N35_R20_VT10",
+    "N35_R20_VT12",
+    "N40_R20",
+    "N40_R20_VT08",
+    "N40_R20_VT10",
+    "N40_R20_VT12"
+   ],
+   "quoted_money_cell": "N35_R20",
+   "quoted_money_profit_cny": 1289000.0,
+   "quoted_money_carries": true,
+   "realisable_money_cell": "N35_R20",
+   "realisable_money_cagr_pct": 12.89,
+   "realisable_money_profit_cny": 1289000.0,
+   "realisable_money_drawdown_cny": -2608000.0,
+   "realisable_money_maxdd_pct": -26.08,
+   "realisable_money_utilization": 0.480567,
+   "realisable_money_headroom_cny": 10808745.0,
+   "unbuyable_profit_cny": 0.0,
+   "widest_carrier": "N40_R20_VT08",
+   "widest_carrier_aum_5pct": 31575414.0
+  },
+  {
+   "capital_cny": 20000000.0,
+   "n_cells": 16,
+   "n_carriers": 11,
+   "carriers": [
+    "N30_R20_VT08",
+    "N30_R20_VT10",
+    "N30_R20_VT12",
+    "N35_R20",
+    "N35_R20_VT08",
+    "N35_R20_VT10",
+    "N35_R20_VT12",
+    "N40_R20",
+    "N40_R20_VT08",
+    "N40_R20_VT10",
+    "N40_R20_VT12"
+   ],
+   "quoted_money_cell": "N35_R20",
+   "quoted_money_profit_cny": 2578000.0,
+   "quoted_money_carries": true,
+   "realisable_money_cell": "N35_R20",
+   "realisable_money_cagr_pct": 12.89,
+   "realisable_money_profit_cny": 2578000.0,
+   "realisable_money_drawdown_cny": -5216000.0,
+   "realisable_money_maxdd_pct": -26.08,
+   "realisable_money_utilization": 0.961134,
+   "realisable_money_headroom_cny": 808745.0,
+   "unbuyable_profit_cny": 0.0,
+   "widest_carrier": "N40_R20_VT08",
+   "widest_carrier_aum_5pct": 31575414.0
+  },
+  {
+   "capital_cny": 30000000.0,
+   "n_cells": 16,
+   "n_carriers": 1,
+   "carriers": [
+    "N40_R20_VT08"
+   ],
+   "quoted_money_cell": "N35_R20",
+   "quoted_money_profit_cny": 3867000.0,
+   "quoted_money_carries": false,
+   "realisable_money_cell": "N40_R20_VT08",
+   "realisable_money_cagr_pct": 5.61,
+   "realisable_money_profit_cny": 1683000.0,
+   "realisable_money_drawdown_cny": -6147000.0,
+   "realisable_money_maxdd_pct": -20.49,
+   "realisable_money_utilization": 0.950106,
+   "realisable_money_headroom_cny": 1575414.0,
+   "unbuyable_profit_cny": 2184000.0,
+   "widest_carrier": "N40_R20_VT08",
+   "widest_carrier_aum_5pct": 31575414.0
+  }
+ ],
+ "staircase": {
+  "capital_cny": 10000000.0,
+  "cells": [
+   {
+    "cell": "N40_R20_VT08",
+    "aum_5pct": 31575414.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.316702,
+    "cagr_pct": 5.61,
+    "annual_profit_cny": 561000.0
+   },
+   {
+    "cell": "N35_R20_VT08",
+    "aum_5pct": 27155464.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.36825,
+    "cagr_pct": 5.91,
+    "annual_profit_cny": 591000.0
+   },
+   {
+    "cell": "N40_R20_VT10",
+    "aum_5pct": 27124343.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.368673,
+    "cagr_pct": 7.11,
+    "annual_profit_cny": 711000.0
+   },
+   {
+    "cell": "N40_R20_VT12",
+    "aum_5pct": 25254595.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.395968,
+    "cagr_pct": 8.88,
+    "annual_profit_cny": 888000.0
+   },
+   {
+    "cell": "N30_R20_VT08",
+    "aum_5pct": 23684904.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.42221,
+    "cagr_pct": 6.13,
+    "annual_profit_cny": 613000.0
+   },
+   {
+    "cell": "N35_R20_VT10",
+    "aum_5pct": 23523558.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.425106,
+    "cagr_pct": 7.48,
+    "annual_profit_cny": 748000.0
+   },
+   {
+    "cell": "N40_R20",
+    "aum_5pct": 22952664.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.435679,
+    "cagr_pct": 12.46,
+    "annual_profit_cny": 1246000.0
+   },
+   {
+    "cell": "N35_R20_VT12",
+    "aum_5pct": 22442075.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.445592,
+    "cagr_pct": 9.44,
+    "annual_profit_cny": 944000.0
+   },
+   {
+    "cell": "N30_R20_VT10",
+    "aum_5pct": 21979854.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.454962,
+    "cagr_pct": 7.86,
+    "annual_profit_cny": 786000.0
+   },
+   {
+    "cell": "N30_R20_VT12",
+    "aum_5pct": 20996733.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.476265,
+    "cagr_pct": 9.78,
+    "annual_profit_cny": 978000.0
+   },
+   {
+    "cell": "N35_R20",
+    "aum_5pct": 20808745.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.480567,
+    "cagr_pct": 12.89,
+    "annual_profit_cny": 1289000.0
+   },
+   {
+    "cell": "N20_R20_VT08",
+    "aum_5pct": 18169169.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.550383,
+    "cagr_pct": 7.06,
+    "annual_profit_cny": 706000.0
+   },
+   {
+    "cell": "N30_R20",
+    "aum_5pct": 18031391.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.554588,
+    "cagr_pct": 12.86,
+    "annual_profit_cny": 1286000.0
+   },
+   {
+    "cell": "N20_R20_VT10",
+    "aum_5pct": 15816962.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.632233,
+    "cagr_pct": 8.7,
+    "annual_profit_cny": 870000.0
+   },
+   {
+    "cell": "N20_R20_VT12",
+    "aum_5pct": 15508811.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.644795,
+    "cagr_pct": 10.27,
+    "annual_profit_cny": 1027000.0
+   },
+   {
+    "cell": "N20_R20",
+    "aum_5pct": 13797450.0,
+    "carries": true,
+    "short_by_cny": null,
+    "utilization": 0.724772,
+    "cagr_pct": 12.66,
+    "annual_profit_cny": 1266000.0
+   }
+  ]
+ },
+ "ceiling": {
+  "cell": "N40_R20_VT08",
+  "aum_5pct": 31575414.0,
+  "carries_largest_wallet": true,
+  "cagr_pct": 5.61,
+  "maxdd_pct": -20.49,
+  "profit_at_largest_wallet_cny": 1683000.0
+ },
+ "words": {
+  "money": "MONEY_FALLS_AS_CAPITAL_RISES",
+  "ceiling": "CEILING_IS_ONE_CELL",
+  "quoting": "QUOTED_PROFIT_IS_UNBUYABLE_AT_THIS_WALLET",
+  "n_levels_quoting_ahead": 1
+ },
+ "honest": [
+  "profit and drawdown at a wallet are paper readings of the published equity curve scaled to that wallet; they are not a capital claim and not a promise.",
+  "a cell above its own 5%-of-ADV capacity is not a choice: its quoted profit is arithmetic (capital x cagr), not something the market lets you buy.",
+  "this face holds ONE cell per wallet. Splitting one wallet across several cells is a different question (capacity allocation) and is not priced here.",
+  "every level reads the same frozen grid; the corridor compares wallets at one cutoff, not one book over time.",
+  "no threshold is fitted here: the grid, CAGRs and capacities are imported from scripts/etf_book_floor_funding_ladder.py, itself reading the published receipts."
+ ],
+ "repro": {
+  "status": "OK",
+  "problems": [],
+  "profit_tol_cny": 0.5,
+  "carrier_tol_cny": 0.5
+ },
+ "elapsed_sec": 0.007,
+ "verdict": "MONEY_FALLS_AS_CAPITAL_RISES|CEILING_IS_ONE_CELL|QUOTED_PROFIT_IS_UNBUYABLE_AT_THIS_WALLET"
+}
