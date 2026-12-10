@@ -3200,6 +3200,15 @@ def main() -> int:
              "scripts/etf_book_year_gate.py", ["selftest"]),
             ("product: etf_book_year_gate (published verdicts re-derived)",
              "scripts/etf_book_year_gate.py", ["check"]),
+            # r2715: r2714's "edge throughout" was measured on the 35-name width book, not on
+            # the book the desk would actually buy. The legs pin that the delivery arm is read
+            # in the caliber the money is executed in (entry_lag=1, not the lag0 headline), that
+            # the reproduction gate reads at published precision, and that every pp is also
+            # printed in yuan at the stored capital.
+            ("product: etf_book_delivery_arm_excess (the ruler, not the research arm)",
+             "scripts/etf_book_delivery_arm_excess.py", ["selftest"]),
+            ("product: etf_book_delivery_arm_excess (published shape re-derived)",
+             "scripts/etf_book_delivery_arm_excess.py", ["check"]),
             # r2335: the holder-patience face prices the reader's own stop-loss on the frozen
             # path, and now also replays it on the book's own IS/OOS split. The legs pin that
             # the window reader is its own reader (a window's hold arm must equal the hold arm

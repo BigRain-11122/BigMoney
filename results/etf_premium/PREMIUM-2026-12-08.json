@@ -12,9 +12,9 @@
   },
   "mixed": false,
   "denominator": "the session's published unit NAV, NOT an intraday IOPV",
-  "fetched_at": "2026-12-08T16:21:35+0800",
+  "fetched_at": "2026-12-08T22:40:48+0800",
   "rows": 1589,
-  "nav_board": "not read -- every premium is IOPV-only"
+  "nav_board": "same-day unit NAV board (fund_etf_fund_daily_em) used as the second source"
  },
  "cross_check": {
   "basis": "premium recomputed from price/IOPV; the board's own 折价率 column is only compared",
@@ -80,18 +80,18 @@
    "name": "标普ETF",
    "class": "crossborder",
    "amount_cny": 86136.9,
-   "premium_pct": 9.5883,
-   "band": "stretched",
-   "trust": "iopv+same-day-nav",
+   "premium_pct": 9.4451,
+   "band": "unverified",
+   "trust": "iopv-only",
    "date_proof": "evidence-face-other-session",
    "date_move_pct": 0.8901,
    "date_ambiguous_pp": null,
-   "over_nav_cny": 8259.03,
-   "iopv": 1.7584,
+   "over_nav_cny": null,
+   "iopv": 1.7607,
    "price": 1.927,
    "source": "sina_nav_not_iopv",
    "nav_session": "2026-12-08",
-   "denominator_nav": 1.7584,
+   "denominator_nav": 1.7607,
    "board_reading": null
   },
   {
@@ -145,15 +145,15 @@
    }
   }
  ],
- "priced_legs": 2,
- "unverified_legs": 0,
+ "priced_legs": 1,
+ "unverified_legs": 1,
  "over_hurdle": {
   "hurdle_cny": 500.0,
-  "total_over_nav_cny": 8252.24,
-  "priced_amount_cny": 172369.9,
-  "share_of_plan_pct": 4.7875,
-  "breached": true,
-  "verdict": "breached",
+  "total_over_nav_cny": -6.79,
+  "priced_amount_cny": 86233.0,
+  "share_of_plan_pct": -0.0079,
+  "breached": false,
+  "verdict": "unproven",
   "unproven": [
    {
     "symbol": "510760",
@@ -161,18 +161,11 @@
     "move_pct": 1.2759,
     "amount_cny": 86233.0,
     "exposure_cny": 1100.25
-   },
-   {
-    "symbol": "159655",
-    "date_proof": "evidence-face-other-session",
-    "move_pct": 0.8901,
-    "amount_cny": 86136.9,
-    "exposure_cny": 766.7
    }
   ],
   "settled_by_rebase": [],
-  "exposure_cny": 1866.95,
-  "bounded_total_cny": 10119.19,
+  "exposure_cny": 1100.25,
+  "bounded_total_cny": 1093.46,
   "basis": "sum over priced legs only; unverified legs carry no CNY figure and are excluded, never counted as zero. A priced leg whose date is only a label adds at most |its own move| x amount to the sum -- that move is the largest difference the two candidate NAV days can carry -- so the gate certifies a saving only when even that worst case stays under the threshold."
  },
  "denominator_rebasis": {
@@ -182,38 +175,38 @@
   "basis": "a leg whose own denominator date is not this session is re-priced on the session's published unit NAV when the NAV board carries one; the board's own reading stays in board_reading. With no same-day NAV the leg is nav-cross-date: it keeps the percentage the board printed, carries no CNY, and never claims to be this session's premium."
  },
  "dispersion": {
-  "n": 549,
+  "n": 521,
   "amount_floor_cny": 20000000.0,
-  "median_pct": 0.0,
-  "p10_pct": -0.5433,
-  "p90_pct": 1.2898,
-  "share_at_par": 0.6776,
-  "share_stretched": 0.133,
+  "median_pct": -0.015,
+  "p10_pct": -0.5904,
+  "p90_pct": 0.3289,
+  "share_at_par": 0.6929,
+  "share_stretched": 0.0902,
   "top_premium": [
    {
-    "symbol": "159509",
-    "name": "纳指科技",
-    "pct": 40.5852
+    "symbol": "513310",
+    "name": "中韩半导体ETF华泰柏瑞",
+    "pct": 10.3053
    },
    {
-    "symbol": "159501",
-    "name": "纳指基金",
-    "pct": 21.0206
+    "symbol": "159985",
+    "name": "豆粕ETF",
+    "pct": 7.0425
    },
    {
-    "symbol": "513100",
-    "name": "纳指ETF国泰",
-    "pct": 20.3641
+    "symbol": "159531",
+    "name": "中证2000",
+    "pct": 4.2767
    },
    {
-    "symbol": "159659",
-    "name": "纳指",
-    "pct": 18.88
+    "symbol": "512660",
+    "name": "军工ETF国泰",
+    "pct": 4.0758
    },
    {
-    "symbol": "513870",
-    "name": "纳指ETF富国",
-    "pct": 18.5897
+    "symbol": "512560",
+    "name": "军工ETF易方达",
+    "pct": 3.9704
    }
   ],
   "top_discount": [
@@ -244,12 +237,11 @@
    }
   ],
   "cross_date": {
-   "n": 2,
+   "n": 1,
    "n_liquid": 0,
-   "mean_pct": 1.6093,
+   "mean_pct": 2.9636,
    "max_pct": 2.9636,
    "dates": [
-    "2026-11-16",
     "2026-12-07"
    ],
    "amount_cny": 0.0
@@ -259,8 +251,8 @@
   "basis": "each row carries the date its own denominator belongs to; never inferred",
   "session": "2026-12-08",
   "rows_total": 1589,
-  "rows_dated": 1399,
-  "rows_same_session": 1397,
+  "rows_dated": 1338,
+  "rows_same_session": 1337,
   "legs_dated": 2,
   "legs_lagging": [],
   "verdict": "mixed"
@@ -279,8 +271,7 @@
   "label_only": [],
   "rebased_onto_session": [],
   "ambiguity_charged": [
-   "510760",
-   "159655"
+   "510760"
   ],
   "ambiguity_settled_by_rebase": [],
   "why": null,

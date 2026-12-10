@@ -1,0 +1,2094 @@
+{
+ "schema": "etf-book-delivery-arm-excess/v1",
+ "generated": "2026-12-10T18:46:04+08:00",
+ "evidence_cutoff": "2026-12-09",
+ "params": {
+  "n_hold": 5,
+  "rebal": 20,
+  "cost": 0.001,
+  "start": "2020-01-01",
+  "vol_target": 0.08,
+  "entry_lag": 1,
+  "window_bars": 504,
+  "step_bars": 21,
+  "window_years": 2.0,
+  "late_cut": "2025-01-01",
+  "min_windows": 8,
+  "pos_edge": 0.7,
+  "gift_line": 0.5,
+  "market_sym": "510300",
+  "capital_target_cny": 20000000.0
+ },
+ "panel": {
+  "flips_repaired": 169,
+  "last_bar": "2026-12-09",
+  "n_names": 1548
+ },
+ "join": {
+  "ok": true,
+  "tol": {
+   "cagr": 5e-05,
+   "sharpe": 0.0005
+  },
+  "cagr_published": 0.1044,
+  "cagr_rerun": 0.1044,
+  "cagr_drift": 0.0,
+  "sharpe_published": 1.027,
+  "sharpe_rerun": 1.027,
+  "sharpe_drift": 0.0,
+  "caliber": "entry_lag=1 (next open) -- the published lag1 block"
+ },
+ "arms": {
+  "delivery": {
+   "label": "delivery",
+   "vol_target": 0.08,
+   "entry_lag": 1,
+   "cagr": 0.1044,
+   "sharpe": 1.027,
+   "maxdd": -0.0986,
+   "vol": 0.1061,
+   "turnover": 1.069,
+   "n_bars": 1680
+  },
+  "no_vt": {
+   "label": "no_vt",
+   "vol_target": null,
+   "entry_lag": 1,
+   "cagr": 0.1544,
+   "sharpe": 0.988,
+   "maxdd": -0.1623,
+   "vol": 0.1652,
+   "turnover": 1.512,
+   "n_bars": 1680
+  }
+ },
+ "bench": {
+  "pool_eq": {
+   "n_bars": 1680,
+   "n_turn_rows": 84
+  },
+  "hs300": {
+   "n_bars": 1680
+  }
+ },
+ "rolling": {
+  "delivery": {
+   "pool_eq": {
+    "metrics": {
+     "n_windows": 57,
+     "positive_share": 0.8596,
+     "median_pp": 8.7811,
+     "worst_pp": -8.0871,
+     "best_pp": 22.778,
+     "last_pp": 19.6842,
+     "total_pp": 506.9949,
+     "gift_top_k": 3,
+     "gift_concentration": 0.1314,
+     "longest_positive_run": 43,
+     "early_n": 34,
+     "late_n": 23,
+     "early_median_pp": 11.0558,
+     "late_median_pp": 7.1735
+    },
+    "word": "ARM_MIXED",
+    "word_raw": "ARM_EDGE_THROUGHOUT",
+    "windows": [
+     {
+      "start": "2020-01-03",
+      "end": "2022-01-28",
+      "book_ann_pp": 5.1394,
+      "bench_ann_pp": 13.2265,
+      "excess_pp": -8.0871
+     },
+     {
+      "start": "2020-02-11",
+      "end": "2022-03-07",
+      "book_ann_pp": 7.9912,
+      "bench_ann_pp": 12.0602,
+      "excess_pp": -4.0689
+     },
+     {
+      "start": "2020-03-11",
+      "end": "2022-04-07",
+      "book_ann_pp": 8.5336,
+      "bench_ann_pp": 7.1029,
+      "excess_pp": 1.4306
+     },
+     {
+      "start": "2020-04-10",
+      "end": "2022-05-11",
+      "book_ann_pp": 6.0109,
+      "bench_ann_pp": 5.2925,
+      "excess_pp": 0.7184
+     },
+     {
+      "start": "2020-05-14",
+      "end": "2022-06-10",
+      "book_ann_pp": 5.9129,
+      "bench_ann_pp": 7.2932,
+      "excess_pp": -1.3804
+     },
+     {
+      "start": "2020-06-12",
+      "end": "2022-07-11",
+      "book_ann_pp": 6.6486,
+      "bench_ann_pp": 10.0996,
+      "excess_pp": -3.451
+     },
+     {
+      "start": "2020-07-15",
+      "end": "2022-08-09",
+      "book_ann_pp": 1.4258,
+      "bench_ann_pp": -2.4473,
+      "excess_pp": 3.8731
+     },
+     {
+      "start": "2020-08-13",
+      "end": "2022-09-07",
+      "book_ann_pp": 2.4337,
+      "bench_ann_pp": -2.8844,
+      "excess_pp": 5.3182
+     },
+     {
+      "start": "2020-09-11",
+      "end": "2022-10-14",
+      "book_ann_pp": 2.8162,
+      "bench_ann_pp": -4.8856,
+      "excess_pp": 7.7018
+     },
+     {
+      "start": "2020-10-20",
+      "end": "2022-11-14",
+      "book_ann_pp": 3.9397,
+      "bench_ann_pp": -4.8414,
+      "excess_pp": 8.7811
+     },
+     {
+      "start": "2020-11-18",
+      "end": "2022-12-13",
+      "book_ann_pp": 3.4642,
+      "bench_ann_pp": -4.2628,
+      "excess_pp": 7.727
+     },
+     {
+      "start": "2020-12-17",
+      "end": "2023-01-12",
+      "book_ann_pp": 5.5571,
+      "bench_ann_pp": -4.1396,
+      "excess_pp": 9.6967
+     },
+     {
+      "start": "2021-01-18",
+      "end": "2023-02-17",
+      "book_ann_pp": 4.4602,
+      "bench_ann_pp": -6.7255,
+      "excess_pp": 11.1857
+     },
+     {
+      "start": "2021-02-23",
+      "end": "2023-03-20",
+      "book_ann_pp": 3.3721,
+      "bench_ann_pp": -8.4803,
+      "excess_pp": 11.8524
+     },
+     {
+      "start": "2021-03-24",
+      "end": "2023-04-19",
+      "book_ann_pp": 5.1887,
+      "bench_ann_pp": -1.5396,
+      "excess_pp": 6.7283
+     },
+     {
+      "start": "2021-04-23",
+      "end": "2023-05-23",
+      "book_ann_pp": 4.1421,
+      "bench_ann_pp": -6.2014,
+      "excess_pp": 10.3435
+     },
+     {
+      "start": "2021-05-27",
+      "end": "2023-06-21",
+      "book_ann_pp": 5.6392,
+      "bench_ann_pp": -7.8748,
+      "excess_pp": 13.514
+     },
+     {
+      "start": "2021-06-28",
+      "end": "2023-07-24",
+      "book_ann_pp": 7.4637,
+      "bench_ann_pp": -10.5749,
+      "excess_pp": 18.0386
+     },
+     {
+      "start": "2021-07-27",
+      "end": "2023-08-22",
+      "book_ann_pp": 6.4576,
+      "bench_ann_pp": -11.7442,
+      "excess_pp": 18.2017
+     },
+     {
+      "start": "2021-08-25",
+      "end": "2023-09-20",
+      "book_ann_pp": 6.6512,
+      "bench_ann_pp": -12.9491,
+      "excess_pp": 19.6003
+     },
+     {
+      "start": "2021-09-27",
+      "end": "2023-10-27",
+      "book_ann_pp": 2.5487,
+      "bench_ann_pp": -14.4728,
+      "excess_pp": 17.0215
+     },
+     {
+      "start": "2021-11-02",
+      "end": "2023-11-27",
+      "book_ann_pp": 2.9515,
+      "bench_ann_pp": -12.9221,
+      "excess_pp": 15.8736
+     },
+     {
+      "start": "2021-12-01",
+      "end": "2023-12-26",
+      "book_ann_pp": 3.3225,
+      "bench_ann_pp": -15.876,
+      "excess_pp": 19.1985
+     },
+     {
+      "start": "2021-12-30",
+      "end": "2024-01-25",
+      "book_ann_pp": 2.1766,
+      "bench_ann_pp": -17.4871,
+      "excess_pp": 19.6637
+     },
+     {
+      "start": "2022-02-07",
+      "end": "2024-03-04",
+      "book_ann_pp": 5.2333,
+      "bench_ann_pp": -11.7067,
+      "excess_pp": 16.94
+     },
+     {
+      "start": "2022-03-08",
+      "end": "2024-04-02",
+      "book_ann_pp": 5.1867,
+      "bench_ann_pp": -8.9069,
+      "excess_pp": 14.0937
+     },
+     {
+      "start": "2022-04-08",
+      "end": "2024-05-08",
+      "book_ann_pp": 6.9836,
+      "bench_ann_pp": -6.6438,
+      "excess_pp": 13.6274
+     },
+     {
+      "start": "2022-05-12",
+      "end": "2024-06-06",
+      "book_ann_pp": 10.145,
+      "bench_ann_pp": -4.1679,
+      "excess_pp": 14.3129
+     },
+     {
+      "start": "2022-06-13",
+      "end": "2024-07-08",
+      "book_ann_pp": 12.2958,
+      "bench_ann_pp": -10.4822,
+      "excess_pp": 22.778
+     },
+     {
+      "start": "2022-07-12",
+      "end": "2024-08-06",
+      "book_ann_pp": 8.7852,
+      "bench_ann_pp": -13.0987,
+      "excess_pp": 21.8839
+     },
+     {
+      "start": "2022-08-10",
+      "end": "2024-09-04",
+      "book_ann_pp": 8.5689,
+      "bench_ann_pp": -13.3998,
+      "excess_pp": 21.9687
+     },
+     {
+      "start": "2022-09-08",
+      "end": "2024-10-14",
+      "book_ann_pp": 7.6189,
+      "bench_ann_pp": -3.3071,
+      "excess_pp": 10.9259
+     },
+     {
+      "start": "2022-10-17",
+      "end": "2024-11-12",
+      "book_ann_pp": 8.8967,
+      "bench_ann_pp": 4.9334,
+      "excess_pp": 3.9633
+     },
+     {
+      "start": "2022-11-15",
+      "end": "2024-12-11",
+      "book_ann_pp": 8.639,
+      "bench_ann_pp": 2.1476,
+      "excess_pp": 6.4915
+     },
+     {
+      "start": "2022-12-14",
+      "end": "2025-01-10",
+      "book_ann_pp": 9.1754,
+      "bench_ann_pp": -2.7269,
+      "excess_pp": 11.9023
+     },
+     {
+      "start": "2023-01-13",
+      "end": "2025-02-18",
+      "book_ann_pp": 9.5032,
+      "bench_ann_pp": 0.8093,
+      "excess_pp": 8.694
+     },
+     {
+      "start": "2023-02-20",
+      "end": "2025-03-19",
+      "book_ann_pp": 10.4405,
+      "bench_ann_pp": 1.8449,
+      "excess_pp": 8.5956
+     },
+     {
+      "start": "2023-03-21",
+      "end": "2025-04-18",
+      "book_ann_pp": 13.7358,
+      "bench_ann_pp": -1.3788,
+      "excess_pp": 15.1145
+     },
+     {
+      "start": "2023-04-20",
+      "end": "2025-05-22",
+      "book_ann_pp": 12.319,
+      "bench_ann_pp": -1.2267,
+      "excess_pp": 13.5457
+     },
+     {
+      "start": "2023-05-24",
+      "end": "2025-06-23",
+      "book_ann_pp": 13.2313,
+      "bench_ann_pp": 1.3421,
+      "excess_pp": 11.8892
+     },
+     {
+      "start": "2023-06-26",
+      "end": "2025-07-22",
+      "book_ann_pp": 13.3258,
+      "bench_ann_pp": 5.9703,
+      "excess_pp": 7.3555
+     },
+     {
+      "start": "2023-07-25",
+      "end": "2025-08-20",
+      "book_ann_pp": 15.0987,
+      "bench_ann_pp": 8.6119,
+      "excess_pp": 6.4867
+     },
+     {
+      "start": "2023-08-23",
+      "end": "2025-09-18",
+      "book_ann_pp": 17.866,
+      "bench_ann_pp": 15.9165,
+      "excess_pp": 1.9494
+     },
+     {
+      "start": "2023-09-21",
+      "end": "2025-10-27",
+      "book_ann_pp": 25.6413,
+      "bench_ann_pp": 18.4678,
+      "excess_pp": 7.1735
+     },
+     {
+      "start": "2023-10-30",
+      "end": "2025-11-25",
+      "book_ann_pp": 26.5292,
+      "bench_ann_pp": 16.7636,
+      "excess_pp": 9.7656
+     },
+     {
+      "start": "2023-11-28",
+      "end": "2025-12-24",
+      "book_ann_pp": 27.665,
+      "bench_ann_pp": 17.6985,
+      "excess_pp": 9.9665
+     },
+     {
+      "start": "2023-12-27",
+      "end": "2026-01-26",
+      "book_ann_pp": 29.177,
+      "bench_ann_pp": 26.4823,
+      "excess_pp": 2.6947
+     },
+     {
+      "start": "2024-01-26",
+      "end": "2026-03-04",
+      "book_ann_pp": 29.2383,
+      "bench_ann_pp": 25.1984,
+      "excess_pp": 4.0399
+     },
+     {
+      "start": "2024-03-05",
+      "end": "2026-04-02",
+      "book_ann_pp": 25.098,
+      "bench_ann_pp": 20.7636,
+      "excess_pp": 4.3343
+     },
+     {
+      "start": "2024-04-03",
+      "end": "2026-05-07",
+      "book_ann_pp": 23.8256,
+      "bench_ann_pp": 25.9112,
+      "excess_pp": -2.0856
+     },
+     {
+      "start": "2024-05-09",
+      "end": "2026-06-05",
+      "book_ann_pp": 24.1931,
+      "bench_ann_pp": 23.3327,
+      "excess_pp": 0.8604
+     },
+     {
+      "start": "2024-06-07",
+      "end": "2026-07-07",
+      "book_ann_pp": 22.5559,
+      "bench_ann_pp": 24.8571,
+      "excess_pp": -2.3012
+     },
+     {
+      "start": "2024-07-09",
+      "end": "2026-08-05",
+      "book_ann_pp": 21.1991,
+      "bench_ann_pp": 24.8389,
+      "excess_pp": -3.6398
+     },
+     {
+      "start": "2024-08-07",
+      "end": "2026-09-03",
+      "book_ann_pp": 24.6814,
+      "bench_ann_pp": 26.5536,
+      "excess_pp": -1.8723
+     },
+     {
+      "start": "2024-09-05",
+      "end": "2026-10-12",
+      "book_ann_pp": 25.2708,
+      "bench_ann_pp": 24.6078,
+      "excess_pp": 0.663
+     },
+     {
+      "start": "2024-10-15",
+      "end": "2026-11-10",
+      "book_ann_pp": 24.8419,
+      "bench_ann_pp": 9.1298,
+      "excess_pp": 15.7122
+     },
+     {
+      "start": "2024-11-13",
+      "end": "2026-12-09",
+      "book_ann_pp": 23.5274,
+      "bench_ann_pp": 3.8432,
+      "excess_pp": 19.6842
+     }
+    ],
+    "years": {
+     "2022": {
+      "n": 11,
+      "positive": 7,
+      "median_pp": 1.4306,
+      "worst_pp": -8.0871,
+      "best_pp": 8.7811
+     },
+     "2023": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 14.6938,
+      "worst_pp": 6.7283,
+      "best_pp": 19.6003
+     },
+     "2024": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 14.3129,
+      "worst_pp": 3.9633,
+      "best_pp": 22.778
+     },
+     "2025": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 9.2298,
+      "worst_pp": 1.9494,
+      "best_pp": 15.1145
+     },
+     "2026": {
+      "n": 11,
+      "positive": 7,
+      "median_pp": 0.8604,
+      "worst_pp": -3.6398,
+      "best_pp": 19.6842
+     }
+    },
+    "disjoint": {
+     "rows": [
+      {
+       "start": "2020-01-03",
+       "end": "2022-01-28",
+       "excess_pp": -8.0871
+      },
+      {
+       "start": "2022-02-07",
+       "end": "2024-03-04",
+       "excess_pp": 16.94
+      },
+      {
+       "start": "2024-03-05",
+       "end": "2026-04-02",
+       "excess_pp": 4.3343
+      }
+     ],
+     "n": 3,
+     "positive": 2
+    },
+    "money": {
+     "median_pp_per_year_cny": 1756220.0,
+     "worst_window_cny": -1617420.0,
+     "last_window_cny": 3936840.0,
+     "capital_cny": 20000000.0
+    }
+   },
+   "hs300": {
+    "metrics": {
+     "n_windows": 57,
+     "positive_share": 0.9825,
+     "median_pp": 12.6958,
+     "worst_pp": -0.489,
+     "best_pp": 24.4838,
+     "last_pp": 24.4838,
+     "total_pp": 717.9558,
+     "gift_top_k": 3,
+     "gift_concentration": 0.0966,
+     "longest_positive_run": 56,
+     "early_n": 34,
+     "late_n": 23,
+     "early_median_pp": 14.5289,
+     "late_median_pp": 11.0001
+    },
+    "word": "ARM_MIXED",
+    "word_raw": "ARM_EDGE_THROUGHOUT",
+    "windows": [
+     {
+      "start": "2020-01-03",
+      "end": "2022-01-28",
+      "book_ann_pp": 5.1394,
+      "bench_ann_pp": 5.6284,
+      "excess_pp": -0.489
+     },
+     {
+      "start": "2020-02-11",
+      "end": "2022-03-07",
+      "book_ann_pp": 7.9912,
+      "bench_ann_pp": 6.8036,
+      "excess_pp": 1.1876
+     },
+     {
+      "start": "2020-03-11",
+      "end": "2022-04-07",
+      "book_ann_pp": 8.5336,
+      "bench_ann_pp": 1.9308,
+      "excess_pp": 6.6027
+     },
+     {
+      "start": "2020-04-10",
+      "end": "2022-05-11",
+      "book_ann_pp": 6.0109,
+      "bench_ann_pp": 1.7459,
+      "excess_pp": 4.265
+     },
+     {
+      "start": "2020-05-14",
+      "end": "2022-06-10",
+      "book_ann_pp": 5.9129,
+      "bench_ann_pp": 2.7416,
+      "excess_pp": 3.1713
+     },
+     {
+      "start": "2020-06-12",
+      "end": "2022-07-11",
+      "book_ann_pp": 6.6486,
+      "bench_ann_pp": 5.9321,
+      "excess_pp": 0.7165
+     },
+     {
+      "start": "2020-07-15",
+      "end": "2022-08-09",
+      "book_ann_pp": 1.4258,
+      "bench_ann_pp": -7.0156,
+      "excess_pp": 8.4415
+     },
+     {
+      "start": "2020-08-13",
+      "end": "2022-09-07",
+      "book_ann_pp": 2.4337,
+      "bench_ann_pp": -6.7836,
+      "excess_pp": 9.2174
+     },
+     {
+      "start": "2020-09-11",
+      "end": "2022-10-14",
+      "book_ann_pp": 2.8162,
+      "bench_ann_pp": -8.7879,
+      "excess_pp": 11.6041
+     },
+     {
+      "start": "2020-10-20",
+      "end": "2022-11-14",
+      "book_ann_pp": 3.9397,
+      "bench_ann_pp": -9.9874,
+      "excess_pp": 13.9271
+     },
+     {
+      "start": "2020-11-18",
+      "end": "2022-12-13",
+      "book_ann_pp": 3.4642,
+      "bench_ann_pp": -9.9955,
+      "excess_pp": 13.4597
+     },
+     {
+      "start": "2020-12-17",
+      "end": "2023-01-12",
+      "book_ann_pp": 5.5571,
+      "bench_ann_pp": -9.8322,
+      "excess_pp": 15.3893
+     },
+     {
+      "start": "2021-01-18",
+      "end": "2023-02-17",
+      "book_ann_pp": 4.4602,
+      "bench_ann_pp": -13.4319,
+      "excess_pp": 17.8921
+     },
+     {
+      "start": "2021-02-23",
+      "end": "2023-03-20",
+      "book_ann_pp": 3.3721,
+      "bench_ann_pp": -15.5943,
+      "excess_pp": 18.9664
+     },
+     {
+      "start": "2021-03-24",
+      "end": "2023-04-19",
+      "book_ann_pp": 5.1887,
+      "bench_ann_pp": -8.7422,
+      "excess_pp": 13.9309
+     },
+     {
+      "start": "2021-04-23",
+      "end": "2023-05-23",
+      "book_ann_pp": 4.1421,
+      "bench_ann_pp": -11.6398,
+      "excess_pp": 15.7819
+     },
+     {
+      "start": "2021-05-27",
+      "end": "2023-06-21",
+      "book_ann_pp": 5.6392,
+      "bench_ann_pp": -13.9964,
+      "excess_pp": 19.6356
+     },
+     {
+      "start": "2021-06-28",
+      "end": "2023-07-24",
+      "book_ann_pp": 7.4637,
+      "bench_ann_pp": -14.371,
+      "excess_pp": 21.8347
+     },
+     {
+      "start": "2021-07-27",
+      "end": "2023-08-22",
+      "book_ann_pp": 6.4576,
+      "bench_ann_pp": -12.4317,
+      "excess_pp": 18.8893
+     },
+     {
+      "start": "2021-08-25",
+      "end": "2023-09-20",
+      "book_ann_pp": 6.6512,
+      "bench_ann_pp": -12.6881,
+      "excess_pp": 19.3393
+     },
+     {
+      "start": "2021-09-27",
+      "end": "2023-10-27",
+      "book_ann_pp": 2.5487,
+      "bench_ann_pp": -14.9853,
+      "excess_pp": 17.534
+     },
+     {
+      "start": "2021-11-02",
+      "end": "2023-11-27",
+      "book_ann_pp": 2.9515,
+      "bench_ann_pp": -14.7756,
+      "excess_pp": 17.7271
+     },
+     {
+      "start": "2021-12-01",
+      "end": "2023-12-26",
+      "book_ann_pp": 3.3225,
+      "bench_ann_pp": -16.6351,
+      "excess_pp": 19.9576
+     },
+     {
+      "start": "2021-12-30",
+      "end": "2024-01-25",
+      "book_ann_pp": 2.1766,
+      "bench_ann_pp": -18.8043,
+      "excess_pp": 20.9809
+     },
+     {
+      "start": "2022-02-07",
+      "end": "2024-03-04",
+      "book_ann_pp": 5.2333,
+      "bench_ann_pp": -12.6857,
+      "excess_pp": 17.919
+     },
+     {
+      "start": "2022-03-08",
+      "end": "2024-04-02",
+      "book_ann_pp": 5.1867,
+      "bench_ann_pp": -9.212,
+      "excess_pp": 14.3987
+     },
+     {
+      "start": "2022-04-08",
+      "end": "2024-05-08",
+      "book_ann_pp": 6.9836,
+      "bench_ann_pp": -6.9553,
+      "excess_pp": 13.9388
+     },
+     {
+      "start": "2022-05-12",
+      "end": "2024-06-06",
+      "book_ann_pp": 10.145,
+      "bench_ann_pp": -4.514,
+      "excess_pp": 14.659
+     },
+     {
+      "start": "2022-06-13",
+      "end": "2024-07-08",
+      "book_ann_pp": 12.2958,
+      "bench_ann_pp": -9.4619,
+      "excess_pp": 21.7577
+     },
+     {
+      "start": "2022-07-12",
+      "end": "2024-08-06",
+      "book_ann_pp": 8.7852,
+      "bench_ann_pp": -11.5528,
+      "excess_pp": 20.338
+     },
+     {
+      "start": "2022-08-10",
+      "end": "2024-09-04",
+      "book_ann_pp": 8.5689,
+      "bench_ann_pp": -10.9653,
+      "excess_pp": 19.5342
+     },
+     {
+      "start": "2022-09-08",
+      "end": "2024-10-14",
+      "book_ann_pp": 7.6189,
+      "bench_ann_pp": -1.6631,
+      "excess_pp": 9.282
+     },
+     {
+      "start": "2022-10-17",
+      "end": "2024-11-12",
+      "book_ann_pp": 8.8967,
+      "bench_ann_pp": 3.965,
+      "excess_pp": 4.9317
+     },
+     {
+      "start": "2022-11-15",
+      "end": "2024-12-11",
+      "book_ann_pp": 8.639,
+      "bench_ann_pp": 3.0255,
+      "excess_pp": 5.6135
+     },
+     {
+      "start": "2022-12-14",
+      "end": "2025-01-10",
+      "book_ann_pp": 9.1754,
+      "bench_ann_pp": -1.8246,
+      "excess_pp": 11.0001
+     },
+     {
+      "start": "2023-01-13",
+      "end": "2025-02-18",
+      "book_ann_pp": 9.5032,
+      "bench_ann_pp": -0.6625,
+      "excess_pp": 10.1657
+     },
+     {
+      "start": "2023-02-20",
+      "end": "2025-03-19",
+      "book_ann_pp": 10.4405,
+      "bench_ann_pp": 0.7901,
+      "excess_pp": 9.6504
+     },
+     {
+      "start": "2023-03-21",
+      "end": "2025-04-18",
+      "book_ann_pp": 13.7358,
+      "bench_ann_pp": -1.0966,
+      "excess_pp": 14.8323
+     },
+     {
+      "start": "2023-04-20",
+      "end": "2025-05-22",
+      "book_ann_pp": 12.319,
+      "bench_ann_pp": -1.2216,
+      "excess_pp": 13.5407
+     },
+     {
+      "start": "2023-05-24",
+      "end": "2025-06-23",
+      "book_ann_pp": 13.2313,
+      "bench_ann_pp": -0.4238,
+      "excess_pp": 13.6551
+     },
+     {
+      "start": "2023-06-26",
+      "end": "2025-07-22",
+      "book_ann_pp": 13.3258,
+      "bench_ann_pp": 3.7202,
+      "excess_pp": 9.6055
+     },
+     {
+      "start": "2023-07-25",
+      "end": "2025-08-20",
+      "book_ann_pp": 15.0987,
+      "bench_ann_pp": 4.6739,
+      "excess_pp": 10.4247
+     },
+     {
+      "start": "2023-08-23",
+      "end": "2025-09-18",
+      "book_ann_pp": 17.866,
+      "bench_ann_pp": 10.5344,
+      "excess_pp": 7.3316
+     },
+     {
+      "start": "2023-09-21",
+      "end": "2025-10-27",
+      "book_ann_pp": 25.6413,
+      "bench_ann_pp": 12.9456,
+      "excess_pp": 12.6958
+     },
+     {
+      "start": "2023-10-30",
+      "end": "2025-11-25",
+      "book_ann_pp": 26.5292,
+      "bench_ann_pp": 12.4498,
+      "excess_pp": 14.0794
+     },
+     {
+      "start": "2023-11-28",
+      "end": "2025-12-24",
+      "book_ann_pp": 27.665,
+      "bench_ann_pp": 15.1466,
+      "excess_pp": 12.5184
+     },
+     {
+      "start": "2023-12-27",
+      "end": "2026-01-26",
+      "book_ann_pp": 29.177,
+      "bench_ann_pp": 17.7928,
+      "excess_pp": 11.3841
+     },
+     {
+      "start": "2024-01-26",
+      "end": "2026-03-04",
+      "book_ann_pp": 29.2383,
+      "bench_ann_pp": 18.0775,
+      "excess_pp": 11.1607
+     },
+     {
+      "start": "2024-03-05",
+      "end": "2026-04-02",
+      "book_ann_pp": 25.098,
+      "bench_ann_pp": 13.4108,
+      "excess_pp": 11.6871
+     },
+     {
+      "start": "2024-04-03",
+      "end": "2026-05-07",
+      "book_ann_pp": 23.8256,
+      "bench_ann_pp": 17.2156,
+      "excess_pp": 6.61
+     },
+     {
+      "start": "2024-05-09",
+      "end": "2026-06-05",
+      "book_ann_pp": 24.1931,
+      "bench_ann_pp": 16.4507,
+      "excess_pp": 7.7424
+     },
+     {
+      "start": "2024-06-07",
+      "end": "2026-07-07",
+      "book_ann_pp": 22.5559,
+      "bench_ann_pp": 16.1333,
+      "excess_pp": 6.4226
+     },
+     {
+      "start": "2024-07-09",
+      "end": "2026-08-05",
+      "book_ann_pp": 21.1991,
+      "bench_ann_pp": 16.0746,
+      "excess_pp": 5.1245
+     },
+     {
+      "start": "2024-08-07",
+      "end": "2026-09-03",
+      "book_ann_pp": 24.6814,
+      "bench_ann_pp": 16.6901,
+      "excess_pp": 7.9912
+     },
+     {
+      "start": "2024-09-05",
+      "end": "2026-10-12",
+      "book_ann_pp": 25.2708,
+      "bench_ann_pp": 14.8085,
+      "excess_pp": 10.4623
+     },
+     {
+      "start": "2024-10-15",
+      "end": "2026-11-10",
+      "book_ann_pp": 24.8419,
+      "bench_ann_pp": 1.7902,
+      "excess_pp": 23.0518
+     },
+     {
+      "start": "2024-11-13",
+      "end": "2026-12-09",
+      "book_ann_pp": 23.5274,
+      "bench_ann_pp": -0.9564,
+      "excess_pp": 24.4838
+     }
+    ],
+    "years": {
+     "2022": {
+      "n": 11,
+      "positive": 10,
+      "median_pp": 6.6027,
+      "worst_pp": -0.489,
+      "best_pp": 13.9271
+     },
+     "2023": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 18.3907,
+      "worst_pp": 13.9309,
+      "best_pp": 21.8347
+     },
+     "2024": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 14.659,
+      "worst_pp": 4.9317,
+      "best_pp": 21.7577
+     },
+     "2025": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 11.7592,
+      "worst_pp": 7.3316,
+      "best_pp": 14.8323
+     },
+     "2026": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 10.4623,
+      "worst_pp": 5.1245,
+      "best_pp": 24.4838
+     }
+    },
+    "disjoint": {
+     "rows": [
+      {
+       "start": "2020-01-03",
+       "end": "2022-01-28",
+       "excess_pp": -0.489
+      },
+      {
+       "start": "2022-02-07",
+       "end": "2024-03-04",
+       "excess_pp": 17.919
+      },
+      {
+       "start": "2024-03-05",
+       "end": "2026-04-02",
+       "excess_pp": 11.6871
+      }
+     ],
+     "n": 3,
+     "positive": 2
+    },
+    "money": {
+     "median_pp_per_year_cny": 2539160.0,
+     "worst_window_cny": -97800.0,
+     "last_window_cny": 4896760.0,
+     "capital_cny": 20000000.0
+    }
+   }
+  },
+  "no_vt": {
+   "pool_eq": {
+    "metrics": {
+     "n_windows": 57,
+     "positive_share": 1.0,
+     "median_pp": 11.769,
+     "worst_pp": 2.3754,
+     "best_pp": 28.7399,
+     "last_pp": 28.7399,
+     "total_pp": 715.3552,
+     "gift_top_k": 3,
+     "gift_concentration": 0.1089,
+     "longest_positive_run": 57,
+     "early_n": 34,
+     "late_n": 23,
+     "early_median_pp": 11.967,
+     "late_median_pp": 11.7302
+    },
+    "word": "ARM_EDGE_THROUGHOUT",
+    "word_raw": "ARM_EDGE_THROUGHOUT",
+    "windows": [
+     {
+      "start": "2020-01-03",
+      "end": "2022-01-28",
+      "book_ann_pp": 15.6019,
+      "bench_ann_pp": 13.2265,
+      "excess_pp": 2.3754
+     },
+     {
+      "start": "2020-02-11",
+      "end": "2022-03-07",
+      "book_ann_pp": 18.6935,
+      "bench_ann_pp": 12.0602,
+      "excess_pp": 6.6333
+     },
+     {
+      "start": "2020-03-11",
+      "end": "2022-04-07",
+      "book_ann_pp": 20.6515,
+      "bench_ann_pp": 7.1029,
+      "excess_pp": 13.5486
+     },
+     {
+      "start": "2020-04-10",
+      "end": "2022-05-11",
+      "book_ann_pp": 16.2292,
+      "bench_ann_pp": 5.2925,
+      "excess_pp": 10.9367
+     },
+     {
+      "start": "2020-05-14",
+      "end": "2022-06-10",
+      "book_ann_pp": 15.4902,
+      "bench_ann_pp": 7.2932,
+      "excess_pp": 8.1969
+     },
+     {
+      "start": "2020-06-12",
+      "end": "2022-07-11",
+      "book_ann_pp": 17.2181,
+      "bench_ann_pp": 10.0996,
+      "excess_pp": 7.1184
+     },
+     {
+      "start": "2020-07-15",
+      "end": "2022-08-09",
+      "book_ann_pp": 1.7543,
+      "bench_ann_pp": -2.4473,
+      "excess_pp": 4.2016
+     },
+     {
+      "start": "2020-08-13",
+      "end": "2022-09-07",
+      "book_ann_pp": 3.8215,
+      "bench_ann_pp": -2.8844,
+      "excess_pp": 6.7059
+     },
+     {
+      "start": "2020-09-11",
+      "end": "2022-10-14",
+      "book_ann_pp": 6.0934,
+      "bench_ann_pp": -4.8856,
+      "excess_pp": 10.9789
+     },
+     {
+      "start": "2020-10-20",
+      "end": "2022-11-14",
+      "book_ann_pp": 6.7279,
+      "bench_ann_pp": -4.8414,
+      "excess_pp": 11.5693
+     },
+     {
+      "start": "2020-11-18",
+      "end": "2022-12-13",
+      "book_ann_pp": 5.307,
+      "bench_ann_pp": -4.2628,
+      "excess_pp": 9.5698
+     },
+     {
+      "start": "2020-12-17",
+      "end": "2023-01-12",
+      "book_ann_pp": 7.8181,
+      "bench_ann_pp": -4.1396,
+      "excess_pp": 11.9577
+     },
+     {
+      "start": "2021-01-18",
+      "end": "2023-02-17",
+      "book_ann_pp": 5.2507,
+      "bench_ann_pp": -6.7255,
+      "excess_pp": 11.9762
+     },
+     {
+      "start": "2021-02-23",
+      "end": "2023-03-20",
+      "book_ann_pp": 3.2887,
+      "bench_ann_pp": -8.4803,
+      "excess_pp": 11.769
+     },
+     {
+      "start": "2021-03-24",
+      "end": "2023-04-19",
+      "book_ann_pp": 6.1711,
+      "bench_ann_pp": -1.5396,
+      "excess_pp": 7.7107
+     },
+     {
+      "start": "2021-04-23",
+      "end": "2023-05-23",
+      "book_ann_pp": 4.4241,
+      "bench_ann_pp": -6.2014,
+      "excess_pp": 10.6256
+     },
+     {
+      "start": "2021-05-27",
+      "end": "2023-06-21",
+      "book_ann_pp": 5.3601,
+      "bench_ann_pp": -7.8748,
+      "excess_pp": 13.2349
+     },
+     {
+      "start": "2021-06-28",
+      "end": "2023-07-24",
+      "book_ann_pp": 7.9858,
+      "bench_ann_pp": -10.5749,
+      "excess_pp": 18.5607
+     },
+     {
+      "start": "2021-07-27",
+      "end": "2023-08-22",
+      "book_ann_pp": 6.9207,
+      "bench_ann_pp": -11.7442,
+      "excess_pp": 18.6648
+     },
+     {
+      "start": "2021-08-25",
+      "end": "2023-09-20",
+      "book_ann_pp": 7.319,
+      "bench_ann_pp": -12.9491,
+      "excess_pp": 20.2682
+     },
+     {
+      "start": "2021-09-27",
+      "end": "2023-10-27",
+      "book_ann_pp": 2.4619,
+      "bench_ann_pp": -14.4728,
+      "excess_pp": 16.9347
+     },
+     {
+      "start": "2021-11-02",
+      "end": "2023-11-27",
+      "book_ann_pp": 2.8527,
+      "bench_ann_pp": -12.9221,
+      "excess_pp": 15.7748
+     },
+     {
+      "start": "2021-12-01",
+      "end": "2023-12-26",
+      "book_ann_pp": 3.3726,
+      "bench_ann_pp": -15.876,
+      "excess_pp": 19.2486
+     },
+     {
+      "start": "2021-12-30",
+      "end": "2024-01-25",
+      "book_ann_pp": 2.147,
+      "bench_ann_pp": -17.4871,
+      "excess_pp": 19.6341
+     },
+     {
+      "start": "2022-02-07",
+      "end": "2024-03-04",
+      "book_ann_pp": 5.2378,
+      "bench_ann_pp": -11.7067,
+      "excess_pp": 16.9445
+     },
+     {
+      "start": "2022-03-08",
+      "end": "2024-04-02",
+      "book_ann_pp": 5.3573,
+      "bench_ann_pp": -8.9069,
+      "excess_pp": 14.2643
+     },
+     {
+      "start": "2022-04-08",
+      "end": "2024-05-08",
+      "book_ann_pp": 6.9266,
+      "bench_ann_pp": -6.6438,
+      "excess_pp": 13.5704
+     },
+     {
+      "start": "2022-05-12",
+      "end": "2024-06-06",
+      "book_ann_pp": 11.3366,
+      "bench_ann_pp": -4.1679,
+      "excess_pp": 15.5045
+     },
+     {
+      "start": "2022-06-13",
+      "end": "2024-07-08",
+      "book_ann_pp": 14.1935,
+      "bench_ann_pp": -10.4822,
+      "excess_pp": 24.6757
+     },
+     {
+      "start": "2022-07-12",
+      "end": "2024-08-06",
+      "book_ann_pp": 7.8999,
+      "bench_ann_pp": -13.0987,
+      "excess_pp": 20.9986
+     },
+     {
+      "start": "2022-08-10",
+      "end": "2024-09-04",
+      "book_ann_pp": 8.0269,
+      "bench_ann_pp": -13.3998,
+      "excess_pp": 21.4267
+     },
+     {
+      "start": "2022-09-08",
+      "end": "2024-10-14",
+      "book_ann_pp": 6.499,
+      "bench_ann_pp": -3.3071,
+      "excess_pp": 9.806
+     },
+     {
+      "start": "2022-10-17",
+      "end": "2024-11-12",
+      "book_ann_pp": 7.9017,
+      "bench_ann_pp": 4.9334,
+      "excess_pp": 2.9683
+     },
+     {
+      "start": "2022-11-15",
+      "end": "2024-12-11",
+      "book_ann_pp": 8.5477,
+      "bench_ann_pp": 2.1476,
+      "excess_pp": 6.4001
+     },
+     {
+      "start": "2022-12-14",
+      "end": "2025-01-10",
+      "book_ann_pp": 10.3615,
+      "bench_ann_pp": -2.7269,
+      "excess_pp": 13.0883
+     },
+     {
+      "start": "2023-01-13",
+      "end": "2025-02-18",
+      "book_ann_pp": 11.5894,
+      "bench_ann_pp": 0.8093,
+      "excess_pp": 10.7802
+     },
+     {
+      "start": "2023-02-20",
+      "end": "2025-03-19",
+      "book_ann_pp": 13.585,
+      "bench_ann_pp": 1.8449,
+      "excess_pp": 11.7401
+     },
+     {
+      "start": "2023-03-21",
+      "end": "2025-04-18",
+      "book_ann_pp": 18.5176,
+      "bench_ann_pp": -1.3788,
+      "excess_pp": 19.8963
+     },
+     {
+      "start": "2023-04-20",
+      "end": "2025-05-22",
+      "book_ann_pp": 15.987,
+      "bench_ann_pp": -1.2267,
+      "excess_pp": 17.2137
+     },
+     {
+      "start": "2023-05-24",
+      "end": "2025-06-23",
+      "book_ann_pp": 17.3575,
+      "bench_ann_pp": 1.3421,
+      "excess_pp": 16.0153
+     },
+     {
+      "start": "2023-06-26",
+      "end": "2025-07-22",
+      "book_ann_pp": 18.3828,
+      "bench_ann_pp": 5.9703,
+      "excess_pp": 12.4125
+     },
+     {
+      "start": "2023-07-25",
+      "end": "2025-08-20",
+      "book_ann_pp": 20.3421,
+      "bench_ann_pp": 8.6119,
+      "excess_pp": 11.7302
+     },
+     {
+      "start": "2023-08-23",
+      "end": "2025-09-18",
+      "book_ann_pp": 23.4102,
+      "bench_ann_pp": 15.9165,
+      "excess_pp": 7.4937
+     },
+     {
+      "start": "2023-09-21",
+      "end": "2025-10-27",
+      "book_ann_pp": 31.5325,
+      "bench_ann_pp": 18.4678,
+      "excess_pp": 13.0647
+     },
+     {
+      "start": "2023-10-30",
+      "end": "2025-11-25",
+      "book_ann_pp": 32.2519,
+      "bench_ann_pp": 16.7636,
+      "excess_pp": 15.4883
+     },
+     {
+      "start": "2023-11-28",
+      "end": "2025-12-24",
+      "book_ann_pp": 33.2648,
+      "bench_ann_pp": 17.6985,
+      "excess_pp": 15.5664
+     },
+     {
+      "start": "2023-12-27",
+      "end": "2026-01-26",
+      "book_ann_pp": 34.8707,
+      "bench_ann_pp": 26.4823,
+      "excess_pp": 8.3885
+     },
+     {
+      "start": "2024-01-26",
+      "end": "2026-03-04",
+      "book_ann_pp": 34.9714,
+      "bench_ann_pp": 25.1984,
+      "excess_pp": 9.773
+     },
+     {
+      "start": "2024-03-05",
+      "end": "2026-04-02",
+      "book_ann_pp": 29.6514,
+      "bench_ann_pp": 20.7636,
+      "excess_pp": 8.8878
+     },
+     {
+      "start": "2024-04-03",
+      "end": "2026-05-07",
+      "book_ann_pp": 29.7258,
+      "bench_ann_pp": 25.9112,
+      "excess_pp": 3.8146
+     },
+     {
+      "start": "2024-05-09",
+      "end": "2026-06-05",
+      "book_ann_pp": 31.326,
+      "bench_ann_pp": 23.3327,
+      "excess_pp": 7.9933
+     },
+     {
+      "start": "2024-06-07",
+      "end": "2026-07-07",
+      "book_ann_pp": 29.6613,
+      "bench_ann_pp": 24.8571,
+      "excess_pp": 4.8042
+     },
+     {
+      "start": "2024-07-09",
+      "end": "2026-08-05",
+      "book_ann_pp": 27.3593,
+      "bench_ann_pp": 24.8389,
+      "excess_pp": 2.5204
+     },
+     {
+      "start": "2024-08-07",
+      "end": "2026-09-03",
+      "book_ann_pp": 33.7118,
+      "bench_ann_pp": 26.5536,
+      "excess_pp": 7.1582
+     },
+     {
+      "start": "2024-09-05",
+      "end": "2026-10-12",
+      "book_ann_pp": 34.1817,
+      "bench_ann_pp": 24.6078,
+      "excess_pp": 9.5739
+     },
+     {
+      "start": "2024-10-15",
+      "end": "2026-11-10",
+      "book_ann_pp": 33.5875,
+      "bench_ann_pp": 9.1298,
+      "excess_pp": 24.4578
+     },
+     {
+      "start": "2024-11-13",
+      "end": "2026-12-09",
+      "book_ann_pp": 32.5831,
+      "bench_ann_pp": 3.8432,
+      "excess_pp": 28.7399
+     }
+    ],
+    "years": {
+     "2022": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 8.1969,
+      "worst_pp": 2.3754,
+      "best_pp": 13.5486
+     },
+     "2023": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 14.5049,
+      "worst_pp": 7.7107,
+      "best_pp": 20.2682
+     },
+     "2024": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 15.5045,
+      "worst_pp": 2.9683,
+      "best_pp": 24.6757
+     },
+     "2025": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 13.0765,
+      "worst_pp": 7.4937,
+      "best_pp": 19.8963
+     },
+     "2026": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 8.3885,
+      "worst_pp": 2.5204,
+      "best_pp": 28.7399
+     }
+    },
+    "disjoint": {
+     "rows": [
+      {
+       "start": "2020-01-03",
+       "end": "2022-01-28",
+       "excess_pp": 2.3754
+      },
+      {
+       "start": "2022-02-07",
+       "end": "2024-03-04",
+       "excess_pp": 16.9445
+      },
+      {
+       "start": "2024-03-05",
+       "end": "2026-04-02",
+       "excess_pp": 8.8878
+      }
+     ],
+     "n": 3,
+     "positive": 3
+    },
+    "money": {
+     "median_pp_per_year_cny": 2353800.0,
+     "worst_window_cny": 475080.0,
+     "last_window_cny": 5747980.0,
+     "capital_cny": 20000000.0
+    }
+   },
+   "hs300": {
+    "metrics": {
+     "n_windows": 57,
+     "positive_share": 1.0,
+     "median_pp": 16.7153,
+     "worst_pp": 3.9367,
+     "best_pp": 33.5395,
+     "last_pp": 33.5395,
+     "total_pp": 926.3163,
+     "gift_top_k": 3,
+     "gift_concentration": 0.0961,
+     "longest_positive_run": 57,
+     "early_n": 34,
+     "late_n": 23,
+     "early_median_pp": 16.3896,
+     "late_median_pp": 16.8938
+    },
+    "word": "ARM_EDGE_THROUGHOUT",
+    "word_raw": "ARM_EDGE_THROUGHOUT",
+    "windows": [
+     {
+      "start": "2020-01-03",
+      "end": "2022-01-28",
+      "book_ann_pp": 15.6019,
+      "bench_ann_pp": 5.6284,
+      "excess_pp": 9.9735
+     },
+     {
+      "start": "2020-02-11",
+      "end": "2022-03-07",
+      "book_ann_pp": 18.6935,
+      "bench_ann_pp": 6.8036,
+      "excess_pp": 11.8899
+     },
+     {
+      "start": "2020-03-11",
+      "end": "2022-04-07",
+      "book_ann_pp": 20.6515,
+      "bench_ann_pp": 1.9308,
+      "excess_pp": 18.7207
+     },
+     {
+      "start": "2020-04-10",
+      "end": "2022-05-11",
+      "book_ann_pp": 16.2292,
+      "bench_ann_pp": 1.7459,
+      "excess_pp": 14.4833
+     },
+     {
+      "start": "2020-05-14",
+      "end": "2022-06-10",
+      "book_ann_pp": 15.4902,
+      "bench_ann_pp": 2.7416,
+      "excess_pp": 12.7486
+     },
+     {
+      "start": "2020-06-12",
+      "end": "2022-07-11",
+      "book_ann_pp": 17.2181,
+      "bench_ann_pp": 5.9321,
+      "excess_pp": 11.286
+     },
+     {
+      "start": "2020-07-15",
+      "end": "2022-08-09",
+      "book_ann_pp": 1.7543,
+      "bench_ann_pp": -7.0156,
+      "excess_pp": 8.77
+     },
+     {
+      "start": "2020-08-13",
+      "end": "2022-09-07",
+      "book_ann_pp": 3.8215,
+      "bench_ann_pp": -6.7836,
+      "excess_pp": 10.6051
+     },
+     {
+      "start": "2020-09-11",
+      "end": "2022-10-14",
+      "book_ann_pp": 6.0934,
+      "bench_ann_pp": -8.7879,
+      "excess_pp": 14.8812
+     },
+     {
+      "start": "2020-10-20",
+      "end": "2022-11-14",
+      "book_ann_pp": 6.7279,
+      "bench_ann_pp": -9.9874,
+      "excess_pp": 16.7153
+     },
+     {
+      "start": "2020-11-18",
+      "end": "2022-12-13",
+      "book_ann_pp": 5.307,
+      "bench_ann_pp": -9.9955,
+      "excess_pp": 15.3025
+     },
+     {
+      "start": "2020-12-17",
+      "end": "2023-01-12",
+      "book_ann_pp": 7.8181,
+      "bench_ann_pp": -9.8322,
+      "excess_pp": 17.6503
+     },
+     {
+      "start": "2021-01-18",
+      "end": "2023-02-17",
+      "book_ann_pp": 5.2507,
+      "bench_ann_pp": -13.4319,
+      "excess_pp": 18.6826
+     },
+     {
+      "start": "2021-02-23",
+      "end": "2023-03-20",
+      "book_ann_pp": 3.2887,
+      "bench_ann_pp": -15.5943,
+      "excess_pp": 18.883
+     },
+     {
+      "start": "2021-03-24",
+      "end": "2023-04-19",
+      "book_ann_pp": 6.1711,
+      "bench_ann_pp": -8.7422,
+      "excess_pp": 14.9133
+     },
+     {
+      "start": "2021-04-23",
+      "end": "2023-05-23",
+      "book_ann_pp": 4.4241,
+      "bench_ann_pp": -11.6398,
+      "excess_pp": 16.064
+     },
+     {
+      "start": "2021-05-27",
+      "end": "2023-06-21",
+      "book_ann_pp": 5.3601,
+      "bench_ann_pp": -13.9964,
+      "excess_pp": 19.3565
+     },
+     {
+      "start": "2021-06-28",
+      "end": "2023-07-24",
+      "book_ann_pp": 7.9858,
+      "bench_ann_pp": -14.371,
+      "excess_pp": 22.3569
+     },
+     {
+      "start": "2021-07-27",
+      "end": "2023-08-22",
+      "book_ann_pp": 6.9207,
+      "bench_ann_pp": -12.4317,
+      "excess_pp": 19.3524
+     },
+     {
+      "start": "2021-08-25",
+      "end": "2023-09-20",
+      "book_ann_pp": 7.319,
+      "bench_ann_pp": -12.6881,
+      "excess_pp": 20.0072
+     },
+     {
+      "start": "2021-09-27",
+      "end": "2023-10-27",
+      "book_ann_pp": 2.4619,
+      "bench_ann_pp": -14.9853,
+      "excess_pp": 17.4472
+     },
+     {
+      "start": "2021-11-02",
+      "end": "2023-11-27",
+      "book_ann_pp": 2.8527,
+      "bench_ann_pp": -14.7756,
+      "excess_pp": 17.6283
+     },
+     {
+      "start": "2021-12-01",
+      "end": "2023-12-26",
+      "book_ann_pp": 3.3726,
+      "bench_ann_pp": -16.6351,
+      "excess_pp": 20.0078
+     },
+     {
+      "start": "2021-12-30",
+      "end": "2024-01-25",
+      "book_ann_pp": 2.147,
+      "bench_ann_pp": -18.8043,
+      "excess_pp": 20.9513
+     },
+     {
+      "start": "2022-02-07",
+      "end": "2024-03-04",
+      "book_ann_pp": 5.2378,
+      "bench_ann_pp": -12.6857,
+      "excess_pp": 17.9235
+     },
+     {
+      "start": "2022-03-08",
+      "end": "2024-04-02",
+      "book_ann_pp": 5.3573,
+      "bench_ann_pp": -9.212,
+      "excess_pp": 14.5693
+     },
+     {
+      "start": "2022-04-08",
+      "end": "2024-05-08",
+      "book_ann_pp": 6.9266,
+      "bench_ann_pp": -6.9553,
+      "excess_pp": 13.8819
+     },
+     {
+      "start": "2022-05-12",
+      "end": "2024-06-06",
+      "book_ann_pp": 11.3366,
+      "bench_ann_pp": -4.514,
+      "excess_pp": 15.8506
+     },
+     {
+      "start": "2022-06-13",
+      "end": "2024-07-08",
+      "book_ann_pp": 14.1935,
+      "bench_ann_pp": -9.4619,
+      "excess_pp": 23.6554
+     },
+     {
+      "start": "2022-07-12",
+      "end": "2024-08-06",
+      "book_ann_pp": 7.8999,
+      "bench_ann_pp": -11.5528,
+      "excess_pp": 19.4527
+     },
+     {
+      "start": "2022-08-10",
+      "end": "2024-09-04",
+      "book_ann_pp": 8.0269,
+      "bench_ann_pp": -10.9653,
+      "excess_pp": 18.9922
+     },
+     {
+      "start": "2022-09-08",
+      "end": "2024-10-14",
+      "book_ann_pp": 6.499,
+      "bench_ann_pp": -1.6631,
+      "excess_pp": 8.1621
+     },
+     {
+      "start": "2022-10-17",
+      "end": "2024-11-12",
+      "book_ann_pp": 7.9017,
+      "bench_ann_pp": 3.965,
+      "excess_pp": 3.9367
+     },
+     {
+      "start": "2022-11-15",
+      "end": "2024-12-11",
+      "book_ann_pp": 8.5477,
+      "bench_ann_pp": 3.0255,
+      "excess_pp": 5.5221
+     },
+     {
+      "start": "2022-12-14",
+      "end": "2025-01-10",
+      "book_ann_pp": 10.3615,
+      "bench_ann_pp": -1.8246,
+      "excess_pp": 12.1861
+     },
+     {
+      "start": "2023-01-13",
+      "end": "2025-02-18",
+      "book_ann_pp": 11.5894,
+      "bench_ann_pp": -0.6625,
+      "excess_pp": 12.2519
+     },
+     {
+      "start": "2023-02-20",
+      "end": "2025-03-19",
+      "book_ann_pp": 13.585,
+      "bench_ann_pp": 0.7901,
+      "excess_pp": 12.7948
+     },
+     {
+      "start": "2023-03-21",
+      "end": "2025-04-18",
+      "book_ann_pp": 18.5176,
+      "bench_ann_pp": -1.0966,
+      "excess_pp": 19.6141
+     },
+     {
+      "start": "2023-04-20",
+      "end": "2025-05-22",
+      "book_ann_pp": 15.987,
+      "bench_ann_pp": -1.2216,
+      "excess_pp": 17.2087
+     },
+     {
+      "start": "2023-05-24",
+      "end": "2025-06-23",
+      "book_ann_pp": 17.3575,
+      "bench_ann_pp": -0.4238,
+      "excess_pp": 17.7812
+     },
+     {
+      "start": "2023-06-26",
+      "end": "2025-07-22",
+      "book_ann_pp": 18.3828,
+      "bench_ann_pp": 3.7202,
+      "excess_pp": 14.6626
+     },
+     {
+      "start": "2023-07-25",
+      "end": "2025-08-20",
+      "book_ann_pp": 20.3421,
+      "bench_ann_pp": 4.6739,
+      "excess_pp": 15.6682
+     },
+     {
+      "start": "2023-08-23",
+      "end": "2025-09-18",
+      "book_ann_pp": 23.4102,
+      "bench_ann_pp": 10.5344,
+      "excess_pp": 12.8758
+     },
+     {
+      "start": "2023-09-21",
+      "end": "2025-10-27",
+      "book_ann_pp": 31.5325,
+      "bench_ann_pp": 12.9456,
+      "excess_pp": 18.5869
+     },
+     {
+      "start": "2023-10-30",
+      "end": "2025-11-25",
+      "book_ann_pp": 32.2519,
+      "bench_ann_pp": 12.4498,
+      "excess_pp": 19.8021
+     },
+     {
+      "start": "2023-11-28",
+      "end": "2025-12-24",
+      "book_ann_pp": 33.2648,
+      "bench_ann_pp": 15.1466,
+      "excess_pp": 18.1182
+     },
+     {
+      "start": "2023-12-27",
+      "end": "2026-01-26",
+      "book_ann_pp": 34.8707,
+      "bench_ann_pp": 17.7928,
+      "excess_pp": 17.0779
+     },
+     {
+      "start": "2024-01-26",
+      "end": "2026-03-04",
+      "book_ann_pp": 34.9714,
+      "bench_ann_pp": 18.0775,
+      "excess_pp": 16.8938
+     },
+     {
+      "start": "2024-03-05",
+      "end": "2026-04-02",
+      "book_ann_pp": 29.6514,
+      "bench_ann_pp": 13.4108,
+      "excess_pp": 16.2406
+     },
+     {
+      "start": "2024-04-03",
+      "end": "2026-05-07",
+      "book_ann_pp": 29.7258,
+      "bench_ann_pp": 17.2156,
+      "excess_pp": 12.5102
+     },
+     {
+      "start": "2024-05-09",
+      "end": "2026-06-05",
+      "book_ann_pp": 31.326,
+      "bench_ann_pp": 16.4507,
+      "excess_pp": 14.8753
+     },
+     {
+      "start": "2024-06-07",
+      "end": "2026-07-07",
+      "book_ann_pp": 29.6613,
+      "bench_ann_pp": 16.1333,
+      "excess_pp": 13.528
+     },
+     {
+      "start": "2024-07-09",
+      "end": "2026-08-05",
+      "book_ann_pp": 27.3593,
+      "bench_ann_pp": 16.0746,
+      "excess_pp": 11.2847
+     },
+     {
+      "start": "2024-08-07",
+      "end": "2026-09-03",
+      "book_ann_pp": 33.7118,
+      "bench_ann_pp": 16.6901,
+      "excess_pp": 17.0217
+     },
+     {
+      "start": "2024-09-05",
+      "end": "2026-10-12",
+      "book_ann_pp": 34.1817,
+      "bench_ann_pp": 14.8085,
+      "excess_pp": 19.3732
+     },
+     {
+      "start": "2024-10-15",
+      "end": "2026-11-10",
+      "book_ann_pp": 33.5875,
+      "bench_ann_pp": 1.7902,
+      "excess_pp": 31.7974
+     },
+     {
+      "start": "2024-11-13",
+      "end": "2026-12-09",
+      "book_ann_pp": 32.5831,
+      "bench_ann_pp": -0.9564,
+      "excess_pp": 33.5395
+     }
+    ],
+    "years": {
+     "2022": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 12.7486,
+      "worst_pp": 8.77,
+      "best_pp": 18.7207
+     },
+     "2023": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 18.7828,
+      "worst_pp": 14.9133,
+      "best_pp": 22.3569
+     },
+     "2024": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 15.8506,
+      "worst_pp": 3.9367,
+      "best_pp": 23.6554
+     },
+     "2025": {
+      "n": 12,
+      "positive": 12,
+      "median_pp": 16.4384,
+      "worst_pp": 12.1861,
+      "best_pp": 19.8021
+     },
+     "2026": {
+      "n": 11,
+      "positive": 11,
+      "median_pp": 16.8938,
+      "worst_pp": 11.2847,
+      "best_pp": 33.5395
+     }
+    },
+    "disjoint": {
+     "rows": [
+      {
+       "start": "2020-01-03",
+       "end": "2022-01-28",
+       "excess_pp": 9.9735
+      },
+      {
+       "start": "2022-02-07",
+       "end": "2024-03-04",
+       "excess_pp": 17.9235
+      },
+      {
+       "start": "2024-03-05",
+       "end": "2026-04-02",
+       "excess_pp": 16.2406
+      }
+     ],
+     "n": 3,
+     "positive": 3
+    },
+    "money": {
+     "median_pp_per_year_cny": 3343060.0,
+     "worst_window_cny": 787340.0,
+     "last_window_cny": 6707900.0,
+     "capital_cny": 20000000.0
+    }
+   }
+  }
+ },
+ "words": {
+  "delivery": {
+   "pool_eq": "ARM_MIXED",
+   "hs300": "ARM_MIXED"
+  },
+  "no_vt": {
+   "pool_eq": "ARM_EDGE_THROUGHOUT",
+   "hs300": "ARM_EDGE_THROUGHOUT"
+  }
+ },
+ "words_raw": {
+  "delivery": {
+   "pool_eq": "ARM_EDGE_THROUGHOUT",
+   "hs300": "ARM_EDGE_THROUGHOUT"
+  },
+  "no_vt": {
+   "pool_eq": "ARM_EDGE_THROUGHOUT",
+   "hs300": "ARM_EDGE_THROUGHOUT"
+  }
+ },
+ "scale_profile": {
+  "overall": {
+   "n": 84,
+   "mean_scale": 0.6967,
+   "min_scale": 0.2975,
+   "max_scale": 1.0
+  },
+  "segments": [
+   {
+    "n": 25,
+    "mean_scale": 0.5849,
+    "min_scale": 0.2975,
+    "max_scale": 1.0,
+    "start": "2020-01-03",
+    "end": "2022-01-28",
+    "excess_pp": -8.0871
+   },
+   {
+    "n": 25,
+    "mean_scale": 0.8312,
+    "min_scale": 0.4619,
+    "max_scale": 1.0,
+    "start": "2022-02-07",
+    "end": "2024-03-04",
+    "excess_pp": 16.94
+   },
+   {
+    "n": 25,
+    "mean_scale": 0.688,
+    "min_scale": 0.4089,
+    "max_scale": 1.0,
+    "start": "2024-03-05",
+    "end": "2026-04-02",
+    "excess_pp": 4.3343
+   }
+  ],
+  "rule": "scale is the vol-target multiplier applied to the 5-name book; 0.45 = 45 cents of the book on"
+ },
+ "width_book": {
+  "source": "results/etf_book_rolling_excess_shape.json",
+  "verdict": "WIDTH_IS_EDGE_LADDER_IS_NOT",
+  "pool_eq_word": "ARM_EDGE_THROUGHOUT"
+ },
+ "verdict": "DELIVERY_SHAPE_DIFFERS_FROM_WIDTH",
+ "verdict_hs300": "DELIVERY_SHAPE_DIFFERS_FROM_WIDTH",
+ "elapsed_sec": 50.09,
+ "sentences": [
+  "宽度书那种「全程超额」没有传到要下单的那本书上：去债+8%波动目标（次日开盘口径）：57 个窗口里 86% 为正、中位 +8.78pp（约 1,756,220 元/年）、合计 +507.0pp -> ARM_MIXED。宽度书的形状是研究臂的性质，不该当成桌面上的承诺。",
+  "不重叠两年段里 2/3 段为正（这是有效独立样本，滚动窗口的 57 个高度重叠）。",
+  "对照臂（同宇宙、同口径、只是关掉 8% 波动目标）：不控波动：57 个窗口里 100% 为正、中位 +11.77pp（约 2,353,800 元/年）、合计 +715.4pp -> ARM_EDGE_THROUGHOUT。",
+  "那 -8.09pp 是从哪来的：8% 波动目标在最差那一段（2020-01-03 → 2022-01-28）把仓位平均压到 58%（最低 30%），同段不控波动的臂是 +2.38pp。差额是仓位，不是选股。",
+  "复现：重建的次日开盘曲线 10.44% CAGR / 夏普 1.027，与发布面 10.44% / 1.027 对齐（同口径 1.02pp 的代价已含在里面）。"
+ ],
+ "sentence": "宽度书那种「全程超额」没有传到要下单的那本书上：去债+8%波动目标（次日开盘口径）：57 个窗口里 86% 为正、中位 +8.78pp（约 1,756,220 元/年）、合计 +507.0pp -> ARM_MIXED。宽度书的形状是研究臂的性质，不该当成桌面上的承诺。"
+}

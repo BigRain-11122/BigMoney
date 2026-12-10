@@ -2,22 +2,88 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-09T07:28:00+0800",
+ "generated": "2026-12-10T18:50:24+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "c247e83423c550ca9e936eebc9d465b15af164788486f41c781fbac2aea4ec78",
- "n_legs": 513,
- "n_writer_legs": 254,
- "n_candidates": 23,
- "n_probed": 23,
+ "chain_sha256": "2a691a7bb9067fd49304fb55b11c06f5a6233501871819cf59673497ce126cc4",
+ "n_legs": 536,
+ "n_writer_legs": 277,
+ "n_candidates": 26,
+ "n_probed": 26,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 13.1,
+ "elapsed_sec": 16.3,
  "rows": [
+  {
+   "leg": "etf_book_ladder_year_axis",
+   "script": "scripts/etf_book_ladder_year_axis.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_ladder_year_axis.py",
+    "check"
+   ],
+   "script_sha256": "65b2464af615ddbad9bfb4a55176e5230a7a091e0d23b0b73ed661c0c076ef45",
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK rungs=7 target_rung=6 year_verdict=CONDITIONAL verdict=THE_LADDER_REACHES_THE_FLOOR_WITH_ONE_YEAR_CHECK_FAILING"
+  },
+  {
+   "leg": "etf_book_width_gate_headroom",
+   "script": "scripts/etf_book_width_gate_headroom.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_width_gate_headroom.py",
+    "check"
+   ],
+   "script_sha256": "c077663aaab902b7401705ddaef42b6972f49d6f6918d1165d1a22afba71f5ec",
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: CASH_LEG_IS_TOO_EXPENSIVE | w_star 0.325 | cagr 0.052 | cutoff 2026-12-09"
+  },
+  {
+   "leg": "etf_book_class_cap_year_axis",
+   "script": "scripts/etf_book_class_cap_year_axis.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_class_cap_year_axis.py",
+    "check"
+   ],
+   "script_sha256": "2e71d65452591d51c122e34f1e42cbcd404da4b5d02e26e48b7aa146589b908d",
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: cell=N35_R20 rungs=6 verdict=CAP_DOES_NOT_FIX_THE_YEAR_GATE cheapest=None"
+  },
+  {
+   "leg": "etf_book_industry_neutral_year_axis",
+   "script": "scripts/etf_book_industry_neutral_year_axis.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_industry_neutral_year_axis.py",
+    "check"
+   ],
+   "script_sha256": "fe58742bc5f6327c817e254c283b7029796fda5fab254efcfd15b75082df0263",
+   "drift_words": [
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK: cell=N35_R20 rungs=7 verdict=INDUSTRY_CAP_DOES_NOT_FIX_THE_YEAR_GATE cheapest=None"
+  },
   {
    "leg": "etf_book_seat_mde",
    "script": "scripts/etf_book_seat_mde.py",
@@ -100,7 +166,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "规则要 **0.456630**、额度只给 **0.431646**（差 2.50pp）：这张单因此少买 **40 手 + 41 手 + 26 手 + 45 手 + 29 手**，按各自的价折成 **24,995.70 元**。 想先补回**一手**，最便宜的是 **159655**：159655 的额度上调 **0.0002pp** 就够买它那一手，其余每名各要 0.0154~0.0628pp。"
+   "first_line": "规则要 **0.456630**、额度只给 **0.402137**（差 5.45pp）：这张单因此少买 **90 手 + 101 手 + 37 手 + 89 手 + 107 手**，按各自的价折成 **54,391.60 元**。 想先补回**一手**，最便宜的是 **159758**：159758 的额度上调 **0.0020pp** 就够买它那一手，其余每名各要 0.0197~0.1102pp。"
   },
   {
    "leg": "sibling_entry",
@@ -116,7 +182,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,162"
+   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 431,180"
   },
   {
    "leg": "toll_scope",
@@ -215,22 +281,6 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "check ok: 4 arms, base 8.95% -> flat 7.72%, gate 0.0"
-  },
-  {
-   "leg": "basis_timing_frames",
-   "script": "scripts/basis_timing_frames.py",
-   "check_cmd": [
-    "python",
-    "scripts/basis_timing_frames.py",
-    "check"
-   ],
-   "script_sha256": "a46188186f9dfc5531e9dd72d35d57ee8dd4ba417d58bd09ed8dce10f3980926",
-   "drift_words": [
-    "moved"
-   ],
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "CHECK OK: 2 product(s), frames and bridge reproduce, page block byte-equal"
   },
   {
    "leg": "etf_book_width_vol_tradeoff",

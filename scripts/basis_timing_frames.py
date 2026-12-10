@@ -431,10 +431,59 @@ def _synthetic(beta_align=0.0, roll_jump=None, n=400, seed=7):
     return rows
 
 
-def check(face=None):
+def _date_str(x):
+    return str(x)[:10]
+
+
+def panel_cutoffs(series_fn=None):
+    """Last bar each product's panel now holds -- read from the panels, not the face."""
+    series_fn = series_fn or pbt.series
+    out = {}
+    for code in PRODUCTS:
+        try:
+            dates, _fut, _idx = series_fn(code)
+        except Exception:
+            continue
+        if len(dates):
+            out[code] = _date_str(dates[-1])
+    return out
+
+
+def stale_word(face, cut):
+    """STALE when the panels advanced since this face was built (r1934/r2475).
+
+    Without this arm every moved bar lands in the check below as CHECK FAILED -- a
+    red the chain never pays a writer for, because `run_leg` only buys a rebuild when
+    the probe literally says STALE. That is how this face sat on 2026-12-08 while the
+    panels moved on (r2715).
+    """
+    if not cut:
+        return None
+    face_cut = face.get("evidence_cutoff")
+    products = face.get("products") or {}
+    moved = []
+    for code, last in sorted(cut.items()):
+        if code not in products:
+            continue
+        was = _date_str(products[code].get("last") or "")
+        if was and was != last:
+            moved.append("%s %s->%s" % (code, was, last))
+    if moved:
+        return "panels advanced since this face was built (%s)" % ", ".join(moved)
+    if face_cut and face_cut != max(cut.values()):
+        return "panel cutoff %s != face evidence_cutoff %s" % (max(cut.values()), face_cut)
+    return None
+
+
+def check(face=None, series_fn=None):
     """Recompute every printed figure from the panels; rc1 on any disagreement."""
     face = face or read_json(FACE, None)
     if not face:
+        return 1
+    cut = panel_cutoffs(series_fn)
+    stale = stale_word(face, cut)
+    if stale:
+        print("STALE: %s -- pay the writer, this face is old, not wrong" % stale)
         return 1
     bad = []
     for code, st in face["products"].items():
@@ -602,6 +651,35 @@ def selftest():
         finally:
             write_text(PAGE, original)
     leg("L17 check() rejects an edited page block (rc1, restores)", _neg_page)
+
+    # r2715: a moved panel must speak the chain's word, and the same panels must not.
+    class _D:                       # minimal stand-in for a bar date
+        def __init__(self, s):
+            self.s = s
+
+        def __str__(self):
+            return self.s
+
+    def _stub(last):
+        return lambda code: ([_D("2020-01-01"), _D(last)], None, None)
+
+    def _neg_stale():
+        face = {"evidence_cutoff": "2026-12-08",
+                "products": {"IC": {"last": "2026-12-08"}, "IM": {"last": "2026-12-08"}}}
+        w = stale_word(face, panel_cutoffs(_stub("2026-12-10")))
+        return bool(w) and "advanced" in w
+    leg("L18 a moved panel reads STALE, not CHECK FAILED (r1934/r2475)", _neg_stale)
+
+    def _neg_current():
+        face = {"evidence_cutoff": "2026-12-10",
+                "products": {"IC": {"last": "2026-12-10"}, "IM": {"last": "2026-12-10"}}}
+        return stale_word(face, panel_cutoffs(_stub("2026-12-10"))) is None
+    leg("L19 same panels -> no STALE word (a green face must stay green)", _neg_current)
+
+    def _neg_unknown():
+        face = {"evidence_cutoff": "2026-12-08", "products": {}}
+        return stale_word(face, {"ZZ": "2026-12-10"}) in (None, "panel cutoff 2026-12-10 != face evidence_cutoff 2026-12-08")
+    leg("L20 a product the face does not carry cannot fake a move", _neg_unknown)
 
     passed = sum(1 for _, ok in legs if ok)
     for name, ok in legs:

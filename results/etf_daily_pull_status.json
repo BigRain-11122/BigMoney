@@ -1,13 +1,13 @@
 {
- "ts": "2026-12-08T09:41:39",
+ "ts": "2026-12-10T18:55:41",
  "machine": "bm-c",
  "lane_owner": "bm-c",
  "status": "ok",
- "last_attempt": "2026-12-08T09:41:39",
- "mode": "no-op: panel cutoff covered",
- "no_op_reason": "panel cutoff 2026-12-07 covers expected complete-bar date 2026-12-07",
- "expected_cutoff": "2026-12-07",
- "data_cutoff": "2026-12-07",
+ "last_attempt": "2026-12-10T18:55:41",
+ "mode": "full-history pull, append-only, overlap-verified, all-or-nothing panel write",
+ "no_op_reason": "panel cutoff 2026-12-09 covers expected complete-bar date 2026-12-09",
+ "expected_cutoff": "2026-12-09",
+ "data_cutoff": "2026-12-09",
  "members_planned": [
   "510300",
   "510050",
@@ -18,64 +18,64 @@
  "takeover": {
   "owner": "bm-b",
   "by": "bm-c",
-  "reason": "owner bm-b silent 843.1h >= 120min",
-  "ts": "2026-12-04T15:47:32"
+  "reason": "owner bm-b silent 990.2h >= 120min",
+  "ts": "2026-12-10T18:55:41"
  },
  "per_member": [
   {
    "code": "510300",
    "tier": "tier1-HS300",
    "appended": 0,
-   "overlap": 3529,
+   "overlap": 3533,
    "mismatch": null,
    "error": null,
-   "rows_local": 3529,
+   "rows_local": 3533,
    "first": "2012-05-28",
-   "last": "2026-12-03"
+   "last": "2026-12-09"
   },
   {
    "code": "510050",
    "tier": "tier1-SSE50",
    "appended": 0,
-   "overlap": 5294,
+   "overlap": 5298,
    "mismatch": null,
    "error": null,
-   "rows_local": 5294,
+   "rows_local": 5298,
    "first": "2005-02-23",
-   "last": "2026-12-03"
+   "last": "2026-12-09"
   },
   {
    "code": "510500",
    "tier": "tier2-CSI500",
    "appended": 0,
-   "overlap": 3332,
+   "overlap": 3336,
    "mismatch": null,
    "error": null,
-   "rows_local": 3332,
+   "rows_local": 3336,
    "first": "2013-03-15",
-   "last": "2026-12-03"
+   "last": "2026-12-09"
   },
   {
    "code": "512100",
    "tier": "tier2-CSI1000",
    "appended": 0,
-   "overlap": 2448,
+   "overlap": 2452,
    "mismatch": null,
    "error": null,
-   "rows_local": 2448,
+   "rows_local": 2452,
    "first": "2016-11-04",
-   "last": "2026-12-03"
+   "last": "2026-12-09"
   },
   {
    "code": "588000",
    "tier": "tier2-STAR50-20cm",
    "appended": 0,
-   "overlap": 1468,
+   "overlap": 1472,
    "mismatch": null,
    "error": null,
-   "rows_local": 1468,
+   "rows_local": 1472,
    "first": "2020-11-16",
-   "last": "2026-12-03"
+   "last": "2026-12-09"
   }
  ],
  "files_written": 5,
@@ -84,7 +84,7 @@
   "failures": 0,
   "mismatches": 0,
   "total_appended": 0,
-  "data_cutoff": "2026-12-04",
+  "data_cutoff": "2026-12-10",
   "quote_topup_appended": 5
  },
  "claim": "T-2026-09-28-111-bm-b-five-member-etf-daily-refresh-leg",
@@ -95,15 +95,15 @@
   "data_face_machine": "bm-c",
   "declared_takeover": true,
   "took_over_by": "bm-c",
-  "took_over_at": "2026-12-08T09:41:39",
-  "reason": "owner bm-b silent 933.0h >= 120min"
+  "took_over_at": "2026-12-10T18:55:41",
+  "reason": "owner bm-b silent 990.2h >= 120min"
  },
  "quote_topup": {
   "status": "appended",
-  "target": "2026-12-04",
+  "target": "2026-12-10",
   "appended": 5,
   "refused": [],
-  "detail": "5/5 lagging core files topped up from the batch quote face at 2026-12-04"
+  "detail": "5/5 lagging core files topped up from the batch quote face at 2026-12-10"
  },
  "last_attempt_topup": "2026-11-11T15:49:33"
 }
