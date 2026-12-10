@@ -642,7 +642,7 @@
   "last_round_summary": "r2579 year-gate length policy: three declared window policies (single cell / h=4 majority / all-cell majority) over the same 270 cells; no book admits under either majority (best 25.56% of cells, so the line would have to drop below 26%); the only single-cell ADMIT is floor_050, the book whose every phase sits below the line",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-10T23:18:23+08:00",
+  "last_round_ts": "2026-12-10 23:35:29",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -2233,7 +2233,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2724,
+  "round_no": 2725,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -4100,7 +4100,6 @@
     "s6": "S6 chain NOT re-run this round: the suite was mid-run over the same faces, and a second driver would collide with it (r1927). The landed wave already carries the 12-10 bar; the chain's own legs are the next clean-window action",
     "s7": "state round_no 2720->2721 (byte-level value patch + single record insert, indent and newline preserved, json.loads self-proof); heartbeat merged (epoch int, clock_read T-separated)",
     "next": "(a) collect the smoke verdict when pid 13712 closes and repair only the reds it names; (b) run the S6 chain in a clean window now that the tree is clean, so the 12-10 pages stop being STALE by construction; (c) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
-
   },
   "r2722": {
     "watermark": "GREEN red=false lane=healthy (results/watermark_red.json 21:52 face; saturation_engine status rc0 idle)",
@@ -4110,5 +4109,6 @@
     "s6": "full S6 chain started detached (pythonw Tools/s6_chain_bmc.py 2722, out=results/_r2722bmc_s6_chain.out.txt); at close it was past dualrun/py_watermark/update_daily/cal_audit/scorecard/market_clock -- this is the designated healer for the 56 STALE faces",
     "s7": "state round_no 2721->2722 + round r2720->r2722 + last_round_ts, line-level patch, json.loads self-proof; heartbeat via heartbeat_write apply",
     "next": "(a) collect the chain record results/_r2722bmc_s6_chain.json and the faces it refreshed; (b) re-run the smoke probe after the chain to confirm the 56 STALE reds are gone; (c) 5-name width escape at 2.47M vs the 12-name card still unread"
-  }
+  },
+  "s7_r2725": "state round_no 2724->2725 (2-space indent kept); heartbeat merge-only apply; new product face scripts/etf_book_execution_exhaustion.py -> EXECUTION_LAYER_EXHAUSTED (6/6 execution-detail faces exhausted, best +0.49pp/gap_rank); selftest 11/11"
 }
