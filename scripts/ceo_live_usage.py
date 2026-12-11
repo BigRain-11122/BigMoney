@@ -269,6 +269,15 @@ ETF_FILL_WINDOW_REL = "results/etf_book_fill_window_beta.json"
 # tiers are different books and are never blended.  Read-only: quoted, never rescaled.
 ETF_SPLIT_FILL_JSON = os.path.join(ROOT, "results", "etf_book_split_fill.json")
 ETF_SPLIT_FILL_REL = "results/etf_book_split_fill.json"
+# r2772: r2768 built one read-only gate that answers the seven questions a desk asks
+# before acting on the ETF book (what base is the ticket priced from / does the book
+# admit money / do candidates pass the first door / does the capital fit / has the iron
+# brake ever fired / is anything owed today / how far apart are the faces' bars).  Nothing
+# showed it, so the gate sat one generation behind the faces it judges while the reader
+# was still expected to run a dozen commands.  Quoted per check; UNMEASURED stays apart
+# from PASS (r1850: "zero" and "not measured" are different things).
+ETF_PREFLIGHT_JSON = os.path.join(ROOT, "results", "etf_book_preflight.json")
+ETF_PREFLIGHT_REL = "results/etf_book_preflight.json"
 # r1829: every line on the sheet is priced at the decision bar's close and filled at the
 # next open, and the page's own caveat said only "开盘成交价会不同" -- a promise nobody
 # measured.  results/etf_book_open_gap.json measures that gap on the ticket's own five
@@ -3093,6 +3102,70 @@ def _etf_split_fill_face():
     }
 
 
+_PF_NAMES_ZH = {
+    "order_base": "下单基础（这张票按哪个已执行账户定基）",
+    "admission_decision": "准入判决（这本书收不收钱）",
+    "candidate_funnel": "候选漏斗（新候选过不过第一道门）",
+    "capital_fit": "资本装得下吗（签的钱 vs 严格上限）",
+    "brake": "铁闸（月度刹车真的拉过吗）",
+    "do_or_wait": "欠不欠东西（该动手还是该等）",
+    "cutoff_spread": "口径散布（各面自己的 bar 相差几天）",
+}
+_PF_FACE_ZH = {"order": "票面", "year_gate": "年门", "capital": "资本",
+               "brake": "铁闸", "do_or_wait": "欠不欠", "delivery": "交付臂"}
+
+
+def _etf_preflight_face():
+    """r2772: the seven questions a desk asks before acting, answered once.
+
+    r2768 wrote results/etf_book_preflight.json as a read-only gate and nothing consumed
+    it, so it sat one generation behind the faces it judges.  This face quotes it -- the
+    per-check state, the number that decided each one, and the gate's own counts.  A
+    missing face, or a face whose checks cannot be read, refuses instead of printing a
+    pass: an unmeasured gate is not a green gate.
+    """
+    d = _read_json(ETF_PREFLIGHT_JSON)
+    if not d:
+        return {"present": False, "note": "开盘前门未产出（缺面不读 0）"}
+    checks = []
+    for c in (d.get("checks") or []):
+        if not isinstance(c, dict) or not c.get("id"):
+            continue
+        checks.append({"id": c.get("id"),
+                       "name_zh": _PF_NAMES_ZH.get(str(c.get("id")), str(c.get("id"))),
+                       "state": c.get("state"),
+                       "why": c.get("why"),
+                       "reading": c.get("reading") or {}})
+    if not checks:
+        return {"present": False, "note": "门在，但一条检查也读不出（不冒充有判定）"}
+    counts = {}
+    for c in checks:
+        key = str(c.get("state") or "UNKNOWN")
+        counts[key] = counts.get(key, 0) + 1
+    # r2772: the two dates the block prints (newest / oldest of the faces it quotes) are
+    # lifted to their own addressable field.  A list index is not a field path, so a page
+    # that printed them out of `checks[...].reading` would carry two dates no rule could
+    # claim (r2475: a printed date with no rule is debt).
+    spread = {}
+    for c in checks:
+        if c.get("id") == "cutoff_spread":
+            rd = c.get("reading") or {}
+            spread = {"newest": rd.get("newest"), "oldest": rd.get("oldest"),
+                      "gap_days": rd.get("gap_days"),
+                      "n_faces": len(rd.get("faces") or []),
+                      "oldest_faces": [str((r or {}).get("face"))
+                                       for r in (rd.get("oldest_faces") or [])]}
+    return {"present": True,
+            "file": ETF_PREFLIGHT_REL,
+            "generated": d.get("generated"),
+            "overall": d.get("overall"),
+            "rc": d.get("rc"),
+            "counts": counts,
+            "n": len(checks),
+            "spread": spread,
+            "checks": checks}
+
+
 def _etf_open_gap_face():
     """r1829: how far the next open sits from the close this sheet is priced at.
 
@@ -4503,6 +4576,8 @@ def build_payload(day: str) -> dict:
         # r2771: the curves above are 2,000 万 sized; this face answers the same
         # "how do we work it" on the book's own capital and its 1 % line.
         "etf_split_fill": _etf_split_fill_face(),
+        # r2772: may the desk act at all today -- one verdict over the seven gates.
+        "etf_preflight": _etf_preflight_face(),
         "etf_open_gap": _etf_open_gap_face(),
         "idle_cash": _idle_cash_face(),
         "book_identity": _book_identity_face(),
@@ -4822,6 +4897,116 @@ def render_md(p: dict) -> str:
              "（core48 价<MA20 占比≥80% 且 5 日斜率为负）/ 沪深300<MA200 "
              "熔断线；GREEN×HOT 满热档=GREEN 政体态+温度计 HOT 复合"
              "（v1.3 已接线 results/market_clock/call_latest.json）。")
+    # ---- r2772: the cap above says how much, §⑥ says what the book has earned, and the
+    # ticket says what to trade -- none of them answer "may the desk act at all today".
+    # r2768 built that gate as one read-only file and nothing showed it.  Every sentence
+    # below is rebuilt in Chinese from the gate's own fields (r2532: a producer's English
+    # line is not this page's sentence); the states and the numbers are quoted, never
+    # re-derived, and an UNMEASURED check is printed as 「量不了」 rather than counted
+    # among the passes.
+    _pf = p.get("etf_preflight") or {}
+    L.append("")
+    L.append("## ②b 开盘前七问门（机械化·纯读出）")
+    L.append("")
+    if not _pf.get("present"):
+        L.append("- {}".format(_pf.get("note") or "开盘前门未产出（缺面不读 0）"))
+    else:
+        _pc = _pf.get("counts") or {}
+        _pn = int(_pf.get("n") or len(_pf.get("checks") or []))
+        L.append("- **一句话**：判词 **{}** —— {} 个门里 **{} 个过 / {} 个警告 / {} 个红 / "
+                 "{} 个量不了**。{}".format(
+                     _pf.get("overall"), _pn,
+                     _pc.get("PASS", 0), _pc.get("WARN", 0),
+                     _pc.get("FAIL", 0), _pc.get("UNMEASURED", 0),
+                     "没有一道门挡住下单。" if not _pc.get("FAIL")
+                     else "有门是红的——照这张票下单之前，先把红的那道补上。"))
+        for _c in (_pf.get("checks") or []):
+            _st = str(_c.get("state") or "?")
+            _rd = _c.get("reading") or {}
+            _nm = _c.get("name_zh") or _c.get("id")
+            if _c.get("id") == "order_base":
+                if _st == "UNMEASURED":
+                    L.append("  - **量不了**·{}：还没有按已执行账户定过基（基状态 stale、基 bar 空），"
+                             "规模读的是规则 k={:.4f}，不是从实盘核出来的——这一项记「量不了」，"
+                             "不记过。".format(_nm, float(_rd.get("k_rule") or 0.0)))
+                elif _st == "FAIL":
+                    L.append("  - **红**·{}：票面的规模按一条陈旧的基算（基 bar {}），"
+                             "账户已在跑——照它下单，依据是过期的。".format(
+                                 _nm, _rd.get("base_bar") or "空"))
+                else:
+                    L.append("  - **过**·{}：基不是 stale，规模 k={:.4f} 与规则 k={:.4f} 一起过。"
+                             .format(_nm, float(_rd.get("k_now") or 0.0),
+                                     float(_rd.get("k_rule") or 0.0)))
+            elif _c.get("id") == "admission_decision":
+                _v = str(_rd.get("verdict") or "")
+                if _st == "PASS":
+                    L.append("  - **过**·{}：判词 **{}**（这本书 {}），不过项 {} 条。".format(
+                        _nm, _v, _rd.get("book") or "?", len(_rd.get("failed_checks") or [])))
+                else:
+                    L.append("  - **{}**·{}：判词 **{}**。".format(
+                        "红" if _st == "FAIL" else "量不了", _nm, _v or "未印"))
+            elif _c.get("id") == "candidate_funnel":
+                _v = str(_rd.get("verdict") or "")
+                if _st == "WARN":
+                    L.append("  - **警告**·{}：判词 **{}** —— {} 个候选里第一道门 0 个过"
+                             "（当选线 {}）——这一轮没有新钱进来；不是坏事，但也不记过。".format(
+                                 _nm, _v, int(_rd.get("n_candidates") or 0),
+                                 int(_rd.get("elected_line") or 0)))
+                else:
+                    L.append("  - **{}**·{}：判词 **{}**（{} 个候选）。".format(
+                        "过" if _st == "PASS" else ("红" if _st == "FAIL" else "量不了"),
+                        _nm, _v or "未印", int(_rd.get("n_candidates") or 0)))
+            elif _c.get("id") == "capital_fit":
+                _v = str(_rd.get("verdict") or "")
+                if _st == "PASS":
+                    L.append("  - **过**·{}：判词 **{}** ——签的这笔钱在严格上限之内，装得下。"
+                             .format(_nm, _v))
+                else:
+                    L.append("  - **{}**·{}：判词 **{}** ——这笔钱按现在的钱包装不下，"
+                             "要么降仓要么加分批。".format(
+                                 "红" if _st == "FAIL" else "量不了", _nm, _v or "未印"))
+            elif _c.get("id") == "brake":
+                if _st == "WARN":
+                    L.append("  - **警告**·{}：判词 **{}** ——月度刹车历史上从未触发，"
+                             "再收紧的线只会让它更深：这道门现在是休眠的，记警告不记过。"
+                             .format(_nm, str(_rd.get("verdict") or "")))
+                else:
+                    L.append("  - **{}**·{}：判词 **{}**。".format(
+                        "过" if _st == "PASS" else ("红" if _st == "FAIL" else "量不了"),
+                        _nm, str(_rd.get("verdict") or "未印")))
+            elif _c.get("id") == "do_or_wait":
+                _v = str(_rd.get("verdict") or "")
+                if _st == "PASS" and "NOTHING_OWED" in _v.upper():
+                    L.append("  - **过**·{}：判词 **{}** ——这一版不欠任何东西，该动手不该等。"
+                             .format(_nm, _v))
+                elif _st == "FAIL":
+                    L.append("  - **红**·{}：判词 **{}** ——这一版有东西欠着，先补再动。".format(
+                        _nm, _v or "未印"))
+                else:
+                    L.append("  - **{}**·{}：判词 **{}**。".format(
+                        "警告" if _st == "WARN" else "量不了", _nm, _v or "未印"))
+            elif _c.get("id") == "cutoff_spread":
+                _sp = _pf.get("spread") or {}
+                _gap = _sp.get("gap_days")
+                _old = [k for k in (_sp.get("oldest_faces") or []) if k]
+                _old_zh = "、".join(_PF_FACE_ZH.get(k, k) for k in _old) or "?"
+                if _st in ("PASS", "WARN") and _gap is not None:
+                    L.append("  - **{}**·{}：{} 张带日期的面里最新 {}、最旧 {}，相差 {} 天"
+                             "（窗口 3 天；最旧的是{}）——这一页引用的数字不全是同一天的，"
+                             "差多少写在这里。".format(
+                                 "过" if _st == "PASS" else "警告", _nm,
+                                 _sp.get("n_faces") or "?", _sp.get("newest") or "?",
+                                 _sp.get("oldest") or "?", int(_gap), _old_zh))
+                else:
+                    L.append("  - **{}**·{}：最旧的面比最新的落后 {} 天，已经超出能引用的窗口。"
+                             .format("红" if _st == "FAIL" else "量不了", _nm,
+                                     int(_gap) if _gap is not None else "?"))
+            else:
+                L.append("  - **{}**·{}".format(
+                    {"PASS": "过", "WARN": "警告", "FAIL": "红"}.get(_st, "量不了"), _nm))
+        L.append("  - 出处：`{}`（生产者 `scripts/etf_book_preflight.py`，生成 {}；"
+                 "这条腿已接进 S6 链，每轮按当下的面重算，不再是手工产物）".format(
+                     _pf.get("file") or ETF_PREFLIGHT_REL, _pf.get("generated") or "?"))
     L.append("")
     L.append("## ③ 六员分配与当前持仓")
     L.append("")
@@ -9313,6 +9498,65 @@ def selftest() -> int:
                 check("a split-fill face on another bar is refused, not re-based (r2771)",
                       "不是同一天" in _sf_line(_mdsfbar)
                       and _fmt_cny(_sfp1.get("capital_cny")) not in _sf_line(_mdsfbar))
+            # ---- r2772: the preflight gate reaches the page, and its UNMEASURED check
+            # is not counted among the passes (r1850: "zero" and "not measured" are
+            # different things).  The producer's `why` sentences are English -- they are
+            # used here only as a boolean, never pasted (r2532).  Scoped to §②b (r2082).
+            _pfp1 = p1.get("etf_preflight") or {}
+            if not _pfp1.get("present"):
+                print("  [SKIP] preflight on the CEO page: the face is absent")
+            else:
+                def _pf_block(md):
+                    """The ②b section only, from its heading up to the next ## heading."""
+                    out, on = [], False
+                    for _ln in md.splitlines():
+                        if "开盘前七问门" in _ln:
+                            on = True
+                            continue
+                        if on and _ln.startswith("## "):
+                            break
+                        if on:
+                            out.append(_ln)
+                    return "\n".join(out)
+
+                _pfb = _pf_block(md1)
+                _pfc = _pfp1.get("counts") or {}
+                check("the preflight verdict and its four counts reach the page (r2772)",
+                      str(_pfp1.get("overall")) in _pfb
+                      and "{} 个过".format(_pfc.get("PASS", 0)) in _pfb
+                      and "{} 个警告".format(_pfc.get("WARN", 0)) in _pfb
+                      and "{} 个红".format(_pfc.get("FAIL", 0)) in _pfb
+                      and "{} 个量不了".format(_pfc.get("UNMEASURED", 0)) in _pfb)
+                check("an UNMEASURED check is printed as 量不了, never folded into 过 "
+                      "(r2772/r1850)",
+                      ("量不了" in _pfb) == (int(_pfc.get("UNMEASURED") or 0) > 0)
+                      and all(not (c.get("state") == "UNMEASURED"
+                                   and ("**过**·" + str(c.get("name_zh") or "")) in _pfb)
+                              for c in (_pfp1.get("checks") or [])))
+                # the producer's English why sentence must not appear verbatim
+                _pf_why = next((str(c.get("why")) for c in (_pfp1.get("checks") or [])
+                                if c.get("why") and len(str(c.get("why"))) > 24), "")
+                check("the gate's English why sentences are not pasted onto the page "
+                      "(r2772/r2532)",
+                      (not _pf_why) or _pf_why[:24] not in _pfb)
+                _degpf = json.loads(json.dumps(p1))
+                _degpf["etf_preflight"] = {
+                    "present": False, "note": "开盘前门未产出（缺面不读 0）"}
+                _mdpf = render_md(_degpf)
+                check("a missing preflight face prints a refusal, never a verdict (r2772)",
+                      "缺面不读 0" in _pf_block(_mdpf)
+                      and str(_pfp1.get("overall")) not in _pf_block(_mdpf))
+                _degpff = json.loads(json.dumps(p1))
+                _pff = dict(_degpff.get("etf_preflight") or {})
+                _pff["counts"] = dict(_pfc)
+                _pff["counts"]["FAIL"] = 1
+                _pff["overall"] = "FAIL"
+                _degpff["etf_preflight"] = _pff
+                _mdpff = render_md(_degpff)
+                check("a FAIL on the gate says out loud that a red door blocks today "
+                      "(r2772)",
+                      "有门是红的" in _pf_block(_mdpff)
+                      and "没有一道门挡住今天下单" not in _pf_block(_mdpff))
             # ---- r2759: the money-weighted answer (and its weakest link) on the page
             # the CEO opens.  Every assertion is scoped to the ⑩e section (r2082: a
             # number elsewhere on the page is not evidence about this block).

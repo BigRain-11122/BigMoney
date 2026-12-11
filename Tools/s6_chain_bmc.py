@@ -4218,6 +4218,14 @@ LEGS = [
     ("etf_book_2026_recurrence",
      ["python", "scripts/etf_book_2026_recurrence.py", "check"],
      ["python", "scripts/etf_book_2026_recurrence.py", "run"]),
+    # r2772: r2768 wrote the preflight gate (seven questions a desk asks before acting)
+    # and gave it no leg -- so the one face whose whole job is "is anything wrong right
+    # now" sat one generation behind the faces it judges, and the CEO page had no way to
+    # show it. It is pure read + one write (~1s), so it runs every row rather than
+    # probing: its reading IS the present tense, and a check would only compare a stamp
+    # against itself. rc!=0 is recorded, never fatal -- a red door must be reported by
+    # the page it feeds, not hidden by a chain that aborts.
+    ("etf_book_preflight", ["python", "scripts/etf_book_preflight.py"]),
     # r2766: the CEO page is the last consumer in this table (see the note at `daily_report`).
     # Its inputs include the ticket, the fill-window pair, the year-gate family, punctuality,
     # late_sheet_price, do_or_wait and the capacity faces -- every one of them is refreshed

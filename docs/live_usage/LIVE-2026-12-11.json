@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T21:24:27",
+ "generated": "2026-12-11T21:46:48",
  "market": {
   "state": "RED",
   "asof": "2026-12-11",
@@ -641,7 +641,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94322.7
+    "last_append_age_min": 94345.0
    },
    {
     "family": "FUND-VALUE-P1",
@@ -649,7 +649,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 95167.1
+    "last_append_age_min": 95189.5
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -657,7 +657,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91960.4
+    "last_append_age_min": 91982.8
    }
   ]
  },
@@ -2348,6 +2348,212 @@
    "over_3d_pct": 0.962
   },
   "ticket_line": "split over 2 fills, each capped at 1% of ADV; the same-day uncapped arm is the published convention"
+ },
+ "etf_preflight": {
+  "present": true,
+  "file": "results/etf_book_preflight.json",
+  "generated": "2026-12-11T21:46:36+08:00",
+  "overall": "WARN_PASS",
+  "rc": 0,
+  "counts": {
+   "UNMEASURED": 1,
+   "PASS": 4,
+   "WARN": 2
+  },
+  "n": 7,
+  "spread": {
+   "newest": "2026-12-11",
+   "oldest": "2026-12-09",
+   "gap_days": 2,
+   "n_faces": 6,
+   "oldest_faces": [
+    "capital",
+    "delivery"
+   ]
+  },
+  "checks": [
+   {
+    "id": "order_base",
+    "name_zh": "下单基础（这张票按哪个已执行账户定基）",
+    "state": "UNMEASURED",
+    "why": "no executed account exists yet: k is the rule value, so there is no base to drift from",
+    "reading": {
+     "base_status": "stale",
+     "base_bar": null,
+     "k_now": 0.402137,
+     "k_rule": 0.45663,
+     "sizing_reason": "no executed account to size from (base stale)",
+     "ticket": "TICKET-2026-12-11.json",
+     "as_of": "2026-12-11",
+     "sizing_source": "rule"
+    }
+   },
+   {
+    "id": "admission_decision",
+    "name_zh": "准入判决（这本书收不收钱）",
+    "state": "PASS",
+    "why": "every veto ruler passes (S1 out-of-sample sharpe, A1 post-cost CAGR, K1 capacity)",
+    "reading": {
+     "verdict": "ADMIT",
+     "book": "nobond_vt08_adopted",
+     "failed_checks": [],
+     "reads": {
+      "oos_sharpe": 1.736,
+      "oos_sharpe_min": 0.7,
+      "oos_start": "2024-01-01",
+      "cagr_after_cost_pct": 11.42,
+      "cagr_min_pct": 6.0,
+      "capacity_by_capital": {
+       "1M": {
+        "capital_cny": 1000000.0,
+        "per_name_cny": 200000.0,
+        "impact_pct_of_adv": 0.8766,
+        "within_1pct": true
+       },
+       "10M": {
+        "capital_cny": 10000000.0,
+        "per_name_cny": 2000000.0,
+        "impact_pct_of_adv": 8.7655,
+        "within_1pct": false
+       }
+      },
+      "capacity_veto_lens": "1M",
+      "impact_max_pct_of_adv": 1.0
+     },
+     "asof": "2026-12-11T19:23:29+0800",
+     "cell": "N5_R20_10bp"
+    }
+   },
+   {
+    "id": "candidate_funnel",
+    "name_zh": "候选漏斗（新候选过不过第一道门）",
+    "state": "WARN",
+    "why": "no candidate clears the first door; the growth pool is empty, the production book is not affected",
+    "reading": {
+     "verdict": "NONE_PASSES_THE_FIRST_DOOR",
+     "n_candidates": 4,
+     "elected_line": 3,
+     "state_of_face": "neither admits nor refuses (its own words)"
+    }
+   },
+   {
+    "id": "capital_fit",
+    "name_zh": "资本装得下吗（签的钱 vs 严格上限）",
+    "state": "PASS",
+    "why": "signed capital sits inside the strict ceiling at 5% participation",
+    "reading": {
+     "verdict": "FITS_AT_CURRENT_WEIGHT",
+     "verdict_basis": "proposed capital vs strict ceiling at 5% participation, trailing 120 sessions",
+     "strict_ceiling_cny": 13881650.0,
+     "marginal_investable_per_cny": 0.402137,
+     "evidence_cutoff": "2026-12-09"
+    }
+   },
+   {
+    "id": "brake",
+    "name_zh": "铁闸（月度刹车真的拉过吗）",
+    "state": "WARN",
+    "why": "the brake never fires on this book; do not present it as protection",
+    "reading": {
+     "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
+     "evidence_cutoff": "2026-12-10",
+     "reading": {
+      "iron_line": -0.08,
+      "iron_fires": 0,
+      "raw_maxdd": -0.2608,
+      "narrow_raw_dd": -0.2237,
+      "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
+      "read": "the written -8% month brake does not fire once on this book, so it cannot be credited with any of the -26% drawdown; a drawdown line is a different control from the three that exist",
+      "lines_reaching_narrow_dd": [],
+      "first_line_that_reaches": null,
+      "tighter_deepens": [
+       {
+        "tighter": "month_-6",
+        "looser": "month_-7",
+        "tighter_maxdd": -0.2871,
+        "looser_maxdd": -0.2608,
+        "deepen_pp": 2.63,
+        "tighter_cagr_cost_pp": 1.55
+       }
+      ],
+      "drawdown_line_arm": {
+       "label": "dd_-20_half",
+       "fires_n": 25,
+       "maxdd": -0.2561,
+       "dd_saved_pp": 0.47,
+       "cagr_cost_pp": 2.58,
+       "note": "a de-risking brake (half size below -20%) is the control the rule book does not have; it is measured here only to price it"
+      }
+     }
+    }
+   },
+   {
+    "id": "do_or_wait",
+    "name_zh": "欠不欠东西（该动手还是该等）",
+    "state": "PASS",
+    "why": "nothing owed: doing nothing is the baseline and the cheapest rung",
+    "reading": {
+     "verdict": "NOTHING_OWED_TODAY",
+     "sentence": "nothing is owed today (the ticket orders k under its own permission), so the baseline is 'do nothing'. doing it today is the cheapest rung of the ladder (every wait is more expensive); across k=1..10 the waits span +1830 .. +4027 CNY vs today. One open late is worth -1,159 CNY of NAV on the median sheet with waiting helping on 41% of them (t=-4.64), so the mean is priced but a single sheet is still a coin flip.",
+     "evidence_cutoff": "2026-12-11"
+    }
+   },
+   {
+    "id": "cutoff_spread",
+    "name_zh": "口径散布（各面自己的 bar 相差几天）",
+    "state": "PASS",
+    "why": "all dated faces sit inside the same window",
+    "reading": {
+     "newest": "2026-12-11",
+     "oldest": "2026-12-09",
+     "gap_days": 2,
+     "oldest_faces": [
+      {
+       "face": "capital",
+       "field": "evidence_cutoff",
+       "date": "2026-12-09"
+      },
+      {
+       "face": "delivery",
+       "field": "evidence_cutoff",
+       "date": "2026-12-09"
+      }
+     ],
+     "faces": [
+      {
+       "face": "order",
+       "field": "as_of",
+       "date": "2026-12-11"
+      },
+      {
+       "face": "year_gate",
+       "field": "asof",
+       "date": "2026-12-11"
+      },
+      {
+       "face": "capital",
+       "field": "evidence_cutoff",
+       "date": "2026-12-09"
+      },
+      {
+       "face": "brake",
+       "field": "evidence_cutoff",
+       "date": "2026-12-10"
+      },
+      {
+       "face": "do_or_wait",
+       "field": "evidence_cutoff",
+       "date": "2026-12-11"
+      },
+      {
+       "face": "delivery",
+       "field": "evidence_cutoff",
+       "date": "2026-12-09"
+      }
+     ]
+    }
+   }
+  ]
  },
  "etf_open_gap": {
   "present": true,

@@ -113,6 +113,14 @@ CLAIM_RULES = [
     # not prose) -- the file name is what makes the match unambiguous.
     (re.compile(r"出处：`results/etf_book_split_fill\.json`（口径 " + _D),
      ["etf_split_fill.evidence_cutoff"]),
+    # r2772: the preflight block's provenance line prints the gate's own generation stamp.
+    # The two sentences it introduces used to say 今天 with no rule behind them; they now
+    # say 这一版 and this rule pins the one date the block actually speaks about -- the
+    # gate's `generated`, which is re-stamped every chain run by construction.
+    (re.compile(r"出处：`results/etf_book_preflight\.json`（.*?生成 " + _D),
+     ["etf_preflight.generated"]),
+    (re.compile(r"张带日期的面里最新 " + _D + "、最旧 " + _D),
+     ["etf_preflight.spread.newest", "etf_preflight.spread.oldest"]),
     (re.compile(r"今日 [+\-−]?¥[\d,]+（对比 " + _D + r"）"), ["rollup.day_prior"]),
     # r1929: the idle-cash line prints the repo vehicle's own window (two dates from one
     # other face), so the rule claims both dates in one match -- mapping only the prose
