@@ -7438,9 +7438,11 @@ def render_md(p: dict) -> str:
         if _dc.get("lump_irr_pct") is not None:
             L.append(
                 "  - **日历买的是「不在最坏那天全押」，不是收益增强**："
-                "一次性投这本书中位 IRR **{:+.2f}%**；定投的终端只有一次性的 "
-                "**{:.1f}%**，**{:.1f}%** 的起点落进「不到 95%」——先问自己是"
-                "「现在有一笔钱」还是「每月有这笔钱」，两条路不是同一个问题".format(
+                "一次性投这本书中位 IRR **{:+.2f}%**；定投终端的**中位比值**只有"
+                "一次性的 **{:.1f}%**（每个起点各自比一次再取中位，"
+                "不是两个中位终端相除），**{:.1f}%** 的起点落进「不到 95%」——"
+                "先问自己是「现在有一笔钱」还是「每月有这笔钱」，"
+                "两条路不是同一个问题".format(
                     float(_dc["lump_irr_pct"]),
                     100.0 * float(_dc.get("dca_vs_lump_ratio") or 0.0),
                     100.0 * float(_dc.get("dca_drag_share") or 0.0)))
@@ -8978,6 +8980,9 @@ def selftest() -> int:
                           100.0 * float(_dcp1["dca_vs_lump_ratio"])) in _dcb
                       and "{:.1f}%".format(
                           100.0 * float(_dcp1["dca_drag_share"])) in _dcb)
+                check("the DCA-vs-lump ratio is named as a ratio of per-start ratios, "
+                      "not two median terminals divided (r2759/r2386)",
+                      "中位比值" in _dcb and "不是两个中位终端相除" in _dcb)
                 check("the DCA book is named as not the 12-name ledger (r2759)",
                       "不是 ⑥ 那本 12 名账本" in _dcb)
                 _dod1 = _dcp1.get("day_offset") or {}
