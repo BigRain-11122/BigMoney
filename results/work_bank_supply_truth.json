@@ -1,21 +1,20 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-11T20:05:13+08:00",
+ "generated": "2026-12-11T20:44:00+08:00",
  "bank_items": 33,
- "queue_cells": 36,
+ "queue_cells": 37,
  "counts": {
-  "ANSWERED": 31,
-  "BLOCKED": 1,
-  "UNTAKEN": 1
+  "ANSWERED": 32,
+  "BLOCKED": 1
  },
  "supply": {
-  "has_work_to_take": true,
-  "untaken": 1,
+  "has_work_to_take": false,
+  "untaken": 0,
   "in_flight": 0,
-  "answered": 31,
+  "answered": 32,
   "answered_unproven": 0,
-  "read_as_in_flight_if_naive": 31
+  "read_as_in_flight_if_naive": 32
  },
  "rows": [
   {
@@ -404,15 +403,15 @@
   },
   {
    "id": "execution_line_1pct_vs_5pct",
-   "bank_status": "open",
-   "cell_status": null,
-   "stale_cell": null,
-   "state": "UNTAKEN",
-   "verdict": null,
+   "bank_status": "answered",
+   "cell_status": "blocked",
+   "stale_cell": "blocked",
+   "state": "ANSWERED",
+   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
    "finished": null,
-   "result": null,
+   "result": "results/bench_execution_line_1pct_vs_5pct.json",
    "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
-   "evidence": null
+   "evidence": "inline answer + 3/3 evidence file(s) on disk"
   }
  ],
  "off_bank": [

@@ -1495,13 +1495,57 @@
    "target_edge_pp": 0.5,
    "exit_axis": "rebalance schedule (rebal=20); no stop -- splitting changes execution, not the signal",
    "decides": "(a) 实盘执行闸写 1% 还是 5%；(b) 若 1% 下必须分批，订单票要不要直接印「分 N 天、每天多少手」而不是一个当日金额；(c) 分批的额外成本要不要单独印在 LIVE 页容量行",
-   "status": "open",
-   "queued_at": "2026-12-11T20:05:06+08:00",
+   "status": "answered",
+   "queued_at": "2026-12-11T20:14:05+08:00",
    "proposed_by": "bm-c",
    "round": "r2767",
    "spawned_by": "results/etf_book_capacity_at_question.json（required 1.6112% vs CAP_BASE 1.00%）+ results/etf_book_order/ORDER-2026-12-11.md（5% 档报价）+ W1_supply 红（no open question left）",
    "power_note": "决策卡不是寻利卡：1% 与 5% 相差 5 倍容量，直接决定 2,471,448 元下不下得动。样本=同一批决策日 x 三个执行档（1/2/3 日），判据写成「2 日分批的年度损失上限 + 最坏腿天数」，任一条不过不算赢。0.5pp 的线取目标边际 1.0pp 的一半：分批成本若超过目标边际的一半，分批本身就把这笔钱的意义吃掉了。",
-   "judging_notes": "禁改金额、期数或持仓；禁只报均值（要中位与分布）；每一日子单仍受 1% ADV 约束，装不下的部分顺延而不是超量；成本按各日子单独立计，禁把一次成本摊成两次免费的；报告须把 k 与现金权重一起印（8% 波动目标下切单会改变 k 的路径）。"
+   "judging_notes": "禁改金额、期数或持仓；禁只报均值（要中位与分布）；每一日子单仍受 1% ADV 约束，装不下的部分顺延而不是超量；成本按各日子单独立计，禁把一次成本摊成两次免费的；报告须把 k 与现金权重一起印（8% 波动目标下切单会改变 k 的路径）。",
+   "answered_at": "2026-12-11T21:02+08:00",
+   "answered_by": "bm-c",
+   "answered_round": "r2769",
+   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
+   "answer": {
+    "result": "results/etf_book_split_fill.json",
+    "page": "research/ETF_BOOK_SPLIT_FILL.md",
+    "qa": "qa/split-fill-r2769.md",
+    "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
+    "reading": "同一批 84 个决策日、2,471,448 元、四臂：当日全额 10.35%（发布口径，复现差 0.00pp）；1 日守 1% 上限 10.51%（+0.16pp，成交时点运气）；2 日等权拆单 10.06%（-0.29pp，H1 线 0.5pp 过）与 3 日 10.06%。逐腿天数中位 2、p90 2，但最差腿要 5 天、0.96% 的腿超过 3 天（H2 线 3 天不过）→ 钱上几乎不疼，疼在尾巴：订单票须印「2 日等权、每日 ≤1% ADV、最薄腿最多 5 天」，或对最薄名字临时放到 ~1.7% ADV。",
+    "readings": {
+     "arms": {
+      "same_day_uncapped": {
+       "cagr": 0.1035,
+       "loss_pp": 0.0,
+       "worst_leg_days": 1
+      },
+      "split_1d_at_cap": {
+       "cagr": 0.1051,
+       "loss_pp": -0.16,
+       "worst_leg_days": 5
+      },
+      "split_2d_at_cap": {
+       "cagr": 0.1006,
+       "loss_pp": 0.29,
+       "worst_leg_days": 5,
+       "leg_days_p90": 2,
+       "over_3d_pct": 0.962
+      },
+      "split_3d_at_cap": {
+       "cagr": 0.1006,
+       "loss_pp": 0.29,
+       "worst_leg_days": 5,
+       "leg_days_p90": 3,
+       "over_3d_pct": 0.962
+      }
+     },
+     "mean_k": 0.6964,
+     "mean_cash": 0.3034,
+     "repro_vs_published_pp": 0.0,
+     "n_legs_2d": 728
+    },
+    "spawn_note": "基线与发布 nobond_vt08 lag1 逐点一致（10.35%）；首版把 |Δw|≈1e-12 的浮点残差也计成一日腿，3 日臂中位读 1，加 MATERIAL=1e-6 门槛后中位 3"
+   }
   }
  ],
  "updated": "2026-12-11"
