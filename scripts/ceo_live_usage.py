@@ -2717,6 +2717,33 @@ def _etf_capacity_at_size_face():
     }
 
 
+def _etf_card_capital_face():
+    """r2749: how much money the CARD's own book can take, on its own ruler.
+
+    r2747 measured the delivery card's capital capacity on the card's own twelve-name
+    book (8 % vol target) and r2748 printed the three readings on the order card; this
+    CEO page printed none of them, so a reader could price the 20,000,000 floor off
+    this page without ever meeting the number that says only 34.7 % of it holds on the
+    tightest day.  Read through the card's own reader so the two pages cannot disagree
+    about the same face (r2740: a second copy is a second ruler).
+    """
+    try:
+        if _scripts_dir not in sys.path:
+            sys.path.insert(0, _scripts_dir)
+        from etf_book_order import _capital_ruler_reading as _reader
+    except Exception:                                          # noqa: BLE001
+        return {"present": False,
+                "note": "读不到订单卡的资本尺子读取器（缺件不等于「2,000 万装得下」）"}
+    c = _reader()
+    if not c:
+        return {"present": False,
+                "note": "资本尺子面 `results/etf_book_card12_capacity_toll.json` 缺或读不出"
+                        "（缺面不读 0；缺面不等于「2,000 万装得下」）"}
+    c = dict(c)
+    c["present"] = True
+    return c
+
+
 def _etf_fill_window_face():
     """r2733: how a large order gets worked, priced on this book's own tape.
 
@@ -4144,6 +4171,10 @@ def build_payload(day: str) -> dict:
         "etf_premium_gate": _etf_premium_gate_face(_eo_face.get("bar")),
         "etf_capacity": _etf_capacity_face(),
         "etf_capacity_at_size": _etf_capacity_at_size_face(),
+        # r2749: the card's own book, on the card's own all-decision ruler.  The two
+        # faces above price THIS ticket's five names at THIS size; the floor the desk
+        # is quoted (20,000,000) is priced by this one, and only this one.
+        "etf_card_capital": _etf_card_capital_face(),
         "etf_punctuality": _etf_punctuality_face(),
         "etf_fill_window": _etf_fill_window_face(),
         "etf_open_gap": _etf_open_gap_face(),
@@ -5535,6 +5566,39 @@ def render_md(p: dict) -> str:
         L.append("    - 出处：`{}`（盘口 {}·计价截止 {}）".format(
             ETF_CAPACITY_REL, str(_cap.get("session") or "未标")[:10],
             str(_cap.get("evidence_cutoff") or "未标")[:10]))
+    # ---- r2749: everything above is about THIS ticket (¥100 万 on five names).  The
+    # card the desk is handed quotes a 20,000,000 floor, and r2747 measured that floor
+    # on the card's own twelve-name book: the all-decision minimum is 34.7 % of it.
+    # This page printed only the ticket-scaled readings, so a reader could price the
+    # floor here without ever meeting that number.  Same reader as the order card.
+    _cc = p.get("etf_card_capital") or {}
+    if _cc.get("present") and _cc.get("every_day_cny"):
+        _cce, _ccf = _cc.get("every_day_cny"), _cc.get("floor_cny")
+        _ccp = _cc.get("p90_cny")
+        L.append("    - **那张交付卡的书能装多少钱**（12 名·8% 波动目标·5% ADV 线·"
+                 "与本页这单不是同一本书）：全决策日最低 **¥{}**{}；九成日子（p90）"
+                 "**¥{}** —— 判词 `{}`".format(
+                     _fmt_cny(_cce),
+                     ("，是 ¥{} 地板的 **{:.1f}%**".format(_fmt_cny(_ccf),
+                                                      100.0 * float(_cce) / float(_ccf))
+                      if _ccf else ""),
+                     _fmt_cny(_ccp) if _ccp else "?",
+                     _cc.get("verdict") or "未知"))
+        L.append("      - 报价口径与订单卡同一句：**贴执行的下限用 ¥{}**（全决策日最低），"
+                 "p90 只作「九成日子」的说明、不得当承诺；`candidate_year_gate."
+                 "CAPACITY_FLOOR_CNY` 是预注册判据常量，本页不改它。".format(_fmt_cny(_cce)))
+        if _cc.get("published_cny") and _cc.get("untargeted_every_day_cny"):
+            L.append("      - 已发布过的 **¥{}** 是**无波动目标**那本书上的 **p90**；"
+                     "同一本书按全决策日最低只有 **¥{}** —— 三个数不是同一把尺子，"
+                     "不能互相替换。".format(_fmt_cny(_cc.get("published_cny")),
+                                     _fmt_cny(_cc.get("untargeted_every_day_cny"))))
+        L.append("      - 出处：`{}`（生产者 `scripts/etf_book_card12_capacity_toll.py`·"
+                 "generated {}·cutoff {}·本页只读不重算）".format(
+                     _cc.get("path"), _cc.get("generated") or "未标",
+                     _cc.get("evidence_cutoff") or "未标"))
+    else:
+        L.append("    - **那张交付卡的书能装多少钱**：{}（缺面不读 0）".format(
+            _cc.get("note") or "资本尺子面未产出"))
     # ---- r1829: the sheet is priced at a close and filled at the next open.  The
     # caveat "开盘成交价会不同" was the only word on it; measure it on the ticket's own
     # five names and give it in CNY on the ticket's own amount.  Never added to the
@@ -8418,6 +8482,40 @@ def selftest() -> int:
                       and "{:.4f}%".format(_csz1.get("reading_pct")) not in _mdt)
                 check("the same ticket still prints its reading (r1830)",
                       "{:.4f}%".format(_csz1.get("reading_pct")) in md1)
+            # ---- r2749: the card's own capital ruler on the CEO page.  r2747 measured
+            # it on the card's twelve-name book and r2748 printed it there; until this
+            # round the page printed only ticket-scaled readings, so the 20,000,000
+            # floor could be priced from a page that never mentioned its 34.7 %.
+            _ccp1 = p1.get("etf_card_capital") or {}
+            if not _ccp1.get("present") or not _ccp1.get("every_day_cny"):
+                print("  [SKIP] card capital ruler: the face is absent")
+            else:
+                _cce1, _ccf1 = _ccp1.get("every_day_cny"), _ccp1.get("floor_cny")
+                check("the card's own all-decision capacity reaches the CEO page (r2749)",
+                      "那张交付卡的书能装多少钱" in md1
+                      and _fmt_cny(_cce1) in md1)
+                check("the floor multiple is printed, not left for the reader to divide (r2749)",
+                      (_ccf1 is not None
+                       and _fmt_cny(_ccf1) in md1
+                       and "{:.1f}%".format(100.0 * float(_cce1) / float(_ccf1)) in md1))
+                check("p90 is labelled a nine-in-ten reading and not a commitment (r2749)",
+                      (_ccp1.get("p90_cny") is None
+                       or (_fmt_cny(_ccp1["p90_cny"]) in md1
+                           and "九成日子" in md1
+                           and "不得当承诺" in md1)))
+                check("the published figure is named as another book's p90 (r2749)",
+                      (_ccp1.get("published_cny") is None
+                       or _ccp1.get("untargeted_every_day_cny") is None
+                       or (_fmt_cny(_ccp1["published_cny"]) in md1
+                           and "不是同一把尺子" in md1)))
+                _degcc = json.loads(json.dumps(p1))
+                _degcc["etf_card_capital"] = {
+                    "present": False,
+                    "note": "资本尺子面未产出（缺面不读 0）"}
+                _mdcc = render_md(_degcc)
+                check("a missing card ruler prints a refusal, never ¥0 (r2749)",
+                      _fmt_cny(_cce1) not in _mdcc
+                      and "缺面不读 0" in _mdcc)
             # ---- r1828: the timing half.  A reader holding the action lines must be
             # able to read "today or tomorrow" on the same page, and must not be able to
             # read a cost that was measured on another bar.

@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2748,
+  "round_no": 2749,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -4177,8 +4177,8 @@
     "s7": "state round_no 2741->2742 (textual value patch, insertion order and LF endings preserved, json.loads self-proof); heartbeat merge-only (epoch int, clock_read T-separated); scheduled-task legs skipped per CEO 2026-10-17 cleanup order",
     "next": "(a) collect the detached check pid 39216 output (results/_r2742bmc_sinr_check.out.txt) and record whether the published face reproduces at published precision; (b) land the 698-face chain wave once pid 40444 stops writing; (c) run the full S6 chain in that same clean window; (d) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
   },
-  "delivery_r2743": "commits 11e7c31988 (ruler: panel_digest + three-way STALE gate + panel-check + chain/smoke legs), 5f85e22e5c (r2736 chain wave, 711 faces, 451 JSON / 5 parquet / 26 CSV verified before landing; writer pid 40444 collected as orphan first), 46674c4a64 (republish + card + QA). panel-check rc=0 digest 9cc14de801c01304. Full check detached pid 18192 -- next round takes its word, this round does not claim it. Not landed on purpose: 2 debug leftovers (_s6_r2736.err, _legnames.txt) and 6 root _* scratch files."
-,  "r2745": {
+  "delivery_r2743": "commits 11e7c31988 (ruler: panel_digest + three-way STALE gate + panel-check + chain/smoke legs), 5f85e22e5c (r2736 chain wave, 711 faces, 451 JSON / 5 parquet / 26 CSV verified before landing; writer pid 40444 collected as orphan first), 46674c4a64 (republish + card + QA). panel-check rc=0 digest 9cc14de801c01304. Full check detached pid 18192 -- next round takes its word, this round does not claim it. Not landed on purpose: 2 debug leftovers (_s6_r2736.err, _legnames.txt) and 6 root _* scratch files.",
+  "r2745": {
     "watermark": "GREEN (red=false lane=healthy, from the 10:36 face; pool_batch 0 / board_open 0 / local_batch 1)",
     "s0": "machine_id=bm-c; fetch 0 ahead / 0 behind; orphan_face_probe orphans=0 py_faces=7 resident=0; repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers)",
     "s1_smoke": "smoke_reuse_probe SMOKE_FINISHED 918 legs / 918 pass / 0 fail (2026-12-11T06:10:06) -- adopted as-is, no second suite started",
@@ -4189,5 +4189,12 @@
     "self_caught": "the --only batch was launched with pythonw so the 5-minute tool window could not reap it (r2579 family); the chain record came back as a bare list, not the dict shape earlier rounds printed -- the reader branches on type instead of assuming .get()",
     "s7": "state round_no 2744->2745 (byte-level regex value patch, CRLF preserved, json.loads self-proof); heartbeat merge-only",
     "next": "(a) the remaining ~530 chain legs still await a clean window -- run them in family batches, not one 30-minute call; (b) etf_book_capacity_rule's ladder section (breakeven_nav_vs_ew / peak_dollar_profit) has not been read against the 2.47M answer yet; (c) the 12-name card still quotes 20M and should carry the width-5 crossover"
+  },
+  "r2749": {
+    "what": "CEO page gains the card's own capital ruler (reader imported from etf_book_order)",
+    "artifact": "docs/live_usage/LIVE-2026-12-11.md",
+    "qa": "qa/live-page-card-capital-ruler-r2749.md",
+    "selftest": "ceo_live_usage selftest ALL PASS (+5 legs r2749)",
+    "ts": "2026-12-11T12:05:29+08:00"
   }
 }
