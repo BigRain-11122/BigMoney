@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2756,
+  "round_no": 2757,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -4244,5 +4244,20 @@
   },
   "last_product_r2756": "docs/live_usage/LIVE-2026-12-11.md L231-234 (three day-rulers + today's share) + qa/live5-capacity-days-r2756.md",
   "last_generated_r2756": "2026-12-11T14:29:42+08:00",
-  "delivery_r2756": "commit 81bda28436 (6 product faces) + deff31dacb (3 bookkeeping) pushed origin/main (e3a417f279..deff31dacb); rev-list 0/0; nine faces hit on origin tree -> local-behind-origin=0"
+  "delivery_r2756": "commit 81bda28436 (6 product faces) + deff31dacb (3 bookkeeping) pushed origin/main (e3a417f279..deff31dacb); rev-list 0/0; nine faces hit on origin tree -> local-behind-origin=0",
+ "r2757": {
+   "watermark": "GREEN (red=false lane=healthy, 14:38 face; pool_batch 0 / board_open 0 / local_batch 0)",
+   "s0": "machine_id=bm-c (fleet/machine.json); orphan_face_probe orphans=0 py_faces=3 resident=1; repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers, 0 write overlap)",
+   "s1_smoke": "smoke_reuse_probe SMOKE_FINISHED 918 legs / 918 pass / 0 fail (2026-12-11T06:10:06) -- adopted as-is, no second suite started",
+   "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group decisions blob 256,527B sha16 1915b1bb5e78460c == watermark; group orders 132,944B sha16 c6db87dd324b78d9 == watermark -> zero new rows, zero action; inbox unread 0",
+   "product": "scripts/etf_book_dca_money_weighted.py -> results/etf_book_dca_money_weighted.json + research/ETF_BOOK_DCA_MONEY_WEIGHTED.md + qa/dca-money-weighted-r2757.md; bank card 31 answered, card 32 opened",
+   "product_read": "every published return in this book is a TIME-weighted number from one lump on one day, while BEHAVIOR_GUARDRAILS authorises monthly contributions -- not the same quantity. 58 start months, 50k x 24 = 1.2M, same cutoff: DCA into the book median IRR +15.22% / terminal 2.00M; DCA into 510300 median IRR -0.11% / terminal 1.20M; median edge +14.58pp, weakest start +13.24pp, 58/58 wins -> DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX. The guardrail's price is printed too: DCA terminal is 93.2% of the same money bought on day one (63.8% of starts below 95%) -- the calendar rule avoids buying a top, it does not add return",
+   "verify": "selftest ALL PASS 8 legs (xirr single flow 10%, flat book 0%, same-day contribution misses its own bar, schedule on first trading bar, verdict follows readings, repro at published precision); check CHECK OK median_edge_pp=14.58 win=1.00 starts=58; H3 repro: this face's book CAGR 10.35% == etf_nobond_vt.caliber.production_cagr_lag1_pct 10.35%",
+   "supply": "W1_supply turned GREEN: work_bank_supply_truth now prints bank 32 / answered 27 / untaken 1 / in_flight 0 / stranded 0 and has_work_to_take=True; block_board red 2 -> 1 (only G6_ingest left, which is peer silence, not local work)",
+   "self_caught": "(a) first pass wrote the new bank card with status=queued, which supply_truth reads as STRANDED -- the canonical open state is 'open' and 'queued' means 'someone promised and never came back'; (b) I first quoted the lump-sum terminal as 224.6万 by multiplying the median ratio by the median DCA terminal -- recomputed the actual median (213.6万) instead of inferring it",
+   "guards": "attrition CLEAN (4 ledgers, 2 historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51); compute_audit rc0 flags=pool_starvation,supply_floor (calendar/structural); py_watermark py_low_board_clear (n=2, 20min)",
+   "s6_note": "full S6 chain NOT re-driven this round (the ~520 remaining legs still need a clean window; precedent r2745/r2755/r2756)",
+   "s7": "state round_no 2756->2757 (byte-level value patch, LF preserved, json.loads self-proof); heartbeat merge-only; scheduled-task legs skipped per CEO 2026-10-17 cleanup order",
+   "next": "(a) run the open card dca_calendar_day_sensitivity (month-internal day offsets 1/5/10/15/20, spread <=1pp) -- it is the bank's only untaken question; (b) put the two sentences from this face on the LIVE page; (c) the ~520 chain legs still await a clean window, by family batch"
+ }
 }
