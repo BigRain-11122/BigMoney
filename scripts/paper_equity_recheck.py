@@ -243,6 +243,53 @@ def prior_bar_positions_value(root: str, book: dict):
     return total
 
 
+def recorded_export_equities(root: str) -> list:
+    """[(bar, {trader: equity})] from the paper_export dailies, oldest first.
+
+    The one-bar excuse below rebuilds "yesterday" from the ledger's CURRENT
+    quantities. That arithmetic only holds when the book did not trade at the
+    latest bar; when it did, the pre-trade book is gone from the ledger and the
+    rebuilt number belongs to no bar at all. The export dailies are then the only
+    record of what the book was worth on each earlier bar, so a reader copy that
+    matches one of them is provably stale (r2780: the 12-11 06:19 scorecard copy
+    equalled the 12-09 export to the cent, while the ledger had already rotated).
+    """
+    out = []
+    pat = os.path.join(root, "results", "paper_export", "export-*.json")
+    for path in sorted(glob.glob(pat)):
+        bar = os.path.basename(path)[len("export-"):-len(".json")]
+        try:
+            exp = _load(path)
+        except (ValueError, OSError):
+            continue
+        rows = {}
+        for row in exp.get("traders") or []:
+            try:
+                rows[row.get("trader")] = float((row.get("capital_cny") or {})["equity"])
+            except (KeyError, TypeError, ValueError):
+                continue
+        if rows:
+            out.append((bar, rows))
+    return out
+
+
+def ledger_traded_at_cutoff(book: dict) -> bool:
+    """Does the ledger itself show a fill on its latest bar?
+
+    `hold_days` is written by the paper runner on the position row, so 1 means the
+    name was bought at this bar. An all-exit bar leaves no row behind and this
+    returns False -- that is a known blind spot, and the caller only uses it to
+    word the message, never to excuse a number.
+    """
+    for row in book.get("open_positions") or []:
+        try:
+            if float(row.get("hold_days")) <= 1.0:
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
 def check_trader(root: str, ledger: dict) -> dict:
     tid = ledger.get("trader")
     cap = ledger.get("capital") or {}
@@ -470,6 +517,30 @@ def check_readers(root: str, books: dict) -> tuple[dict, list]:
             # A copy written before this bar's close cannot carry it. Ask the cheap
             # question first: is the copy simply yesterday's marks?
             if bar_copyable(sc.get("generated"), book.get("cutoff")) is False:
+                # Before rebuilding "yesterday" from today's quantities, ask whether
+                # the copy equals a bar we actually recorded. After a rotation the
+                # rebuild belongs to no bar; the export daily does.
+                book_cut = str(book.get("cutoff") or "")[:10]
+                prov = None
+                for bar, rows in reversed(recorded_export_equities(root)):
+                    if bar >= book_cut:
+                        continue
+                    val = rows.get(tid)
+                    if val is not None and abs(stated - val) <= _tol(val):
+                        prov = (bar, val)
+                        break
+                if prov is not None:
+                    stale_rows.append({
+                        "trader": tid, "scorecard_cny": round(stated, 2),
+                        "ledger_cny": round(actual, 2),
+                        "stale_source_bar": prov[0],
+                        "source_equity_cny": round(prov[1], 2),
+                        "scorecard_generated": sc.get("generated"),
+                        "ledger_cutoff": book.get("cutoff"),
+                        "state": "STALE_BY_GENERATION",
+                        "why": "copy reproduces an earlier recorded export bar exactly",
+                    })
+                    continue
                 prev_eq = prior_bar_equity(root, book)
                 if prev_eq is not None:
                     rel = abs(stated - prev_eq) / max(1.0, abs(prev_eq))
@@ -487,9 +558,13 @@ def check_readers(root: str, books: dict) -> tuple[dict, list]:
                         continue
                     problems.append(
                         "R3 %s is older than the bar (%s < cutoff %s %02d:%02d) but does "
-                        "not reproduce the prior bar either: %.2f vs %.2f (rel %.2e)"
+                        "not reproduce the prior bar either: %.2f vs %.2f (rel %.2e)%s"
                         % (tid, sc.get("generated"), book.get("cutoff"), BAR_CLOSE_HOUR,
-                           BAR_CLOSE_MINUTE, stated, prev_eq, rel))
+                           BAR_CLOSE_MINUTE, stated, prev_eq, rel,
+                           " (the ledger traded at this bar, so the prior-bar rebuild "
+                           "uses post-trade quantities -- refresh the reader, this row "
+                           "alone does not say the book is wrong)"
+                           if ledger_traded_at_cutoff(book) else ""))
                     continue
             fresh_mismatch += 1
             problems.append(
@@ -591,6 +666,13 @@ def main(argv: list) -> int:
               "(ledger %s)" % (row["trader"], row["export_cutoff"], row["export_equity_cny"],
                                row["prior_bar_equity_cny"], row["ledger_cutoff"]))
     for row in (out["readers"].get("strategy_scorecard") or {}).get("stale") or []:
+        if "stale_source_bar" in row:
+            print("  STALE-COPY %s: scorecard %.2f = the recorded %s bar %.2f "
+                  "(ledger %.2f, d %+.2f)"
+                  % (row["trader"], row["scorecard_cny"], row["stale_source_bar"],
+                     row["source_equity_cny"], row["ledger_cny"],
+                     row["scorecard_cny"] - row["ledger_cny"]))
+            continue
         print("  STALE-COPY %s: scorecard %.2f = prior bar %.2f (ledger %.2f, d %+.2f)"
               % (row["trader"], row["scorecard_cny"], row["prior_bar_equity_cny"],
                  row["ledger_cny"], row["delta_vs_ledger_cny"]))
@@ -864,6 +946,32 @@ def selftest() -> int:
     out = case(lambda t: _sc(t, "2026-11-16T02:00:00", prior_eq + 270.0))
     leg("R3c a copy that is older than the bar but matches neither bar is still a breach",
         any("does not reproduce the prior bar" in p for p in out["problems"]),
+        out["problems"][:1])
+
+    def older_bar_copy(tmp):
+        # The book traded at the ledger's bar (the 159996 row is one day old), so the
+        # prior-bar rebuild speaks for no bar; the copy is provably the 11-13 book.
+        led = _load(os.path.join(tmp, "results", "paper", "FIX-01_paper.json"))
+        led["open_positions"][0]["hold_days"] = 1
+        _rewrite(tmp, led)
+        exp = _load(os.path.join(tmp, "results", "paper_export", "latest.json"))
+        old = {"export_date": "2026-11-13",
+               "traders": [{"trader": "FIX-01",
+                            "capital_cny": {"initial": 1000000.0, "equity": 999000.0,
+                                            "positions_value": 1368.0 + 1412.0,
+                                            "cash": 1000000.0 - 1368.0 - 1412.0}}],
+               "summary": {"total_equity_cny": 999000.0}}
+        _rewrite_json(tmp, os.path.join("results", "paper_export",
+                                        "export-2026-11-13.json"), old)
+        _sc(tmp, "2026-11-16T02:00:00", 999000.0)
+
+    out = case(older_bar_copy)
+    leg("R3e a copy that equals an earlier RECORDED bar after a rotation is stale, not a "
+        "breach (the prior-bar rebuild would use post-trade quantities)",
+        out["verdict"] == "PASS"
+        and (out["readers"].get("strategy_scorecard") or {}).get("state") == "STALE_BY_GENERATION"
+        and (out["readers"]["strategy_scorecard"]["stale"] or [{}])[0].get("stale_source_bar")
+        == "2026-11-13",
         out["problems"][:1])
 
     out = case(lambda t: _sc(t, "2026-11-16T16:00:00", prior_eq))
