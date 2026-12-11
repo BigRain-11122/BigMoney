@@ -518,9 +518,9 @@
   "free_ram_pct": 17.6,
   "free_vram_mb": 1147,
   "full_load_selfproof": {
-    "下个里程碑": "W280 prereg derive+freeze (r1128 FIRST ACTION); splice r1129; cycle+W281 seat r1130",
+    "下个里程碑": "把「定投这本书 vs 定投 510300」两句话 + 「哪一天都行（实测 ≤0.8pp）」接进 CEO 一页纸（≤48h）；银行剩 1 张开放卡 options_vol_premium",
     "占用一行": "CPU=W280 derive anchor SUPPLEMENT (t0_live_faces extract + 10-19 bar laggard papers stale-takeover) + S6 10/10; GPU=idle (resident ComfyUI listener only; MV/POOL burn faces owned by the lane runners, EngineTick in-service); NATS 心跳任务常设在役",
-    "最近实物": "results/_w280bmc_t0_live_faces.json + results/_r1127bmc_t0_faces_extract.py (r1127)"
+    "最近实物": "research/ETF_BOOK_DCA_DAY_OFFSET.md（2026-12-11 15:1x：五档日期中位 IRR 15.2972%~15.3541%，跨度 0.057pp）"
   },
   "full_smoke": {
     "how": "not run this round (contention rc=3; peer session is running results/_smoke_r2191.*)",
@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2757,
+  "round_no": 2758,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -3259,9 +3259,9 @@
   "名册更新_r2090": "名册在本轮提交之后又被一次冒烟推进（logs/smoke_legs.json ts 14:36:02 → 15:05:57，767 腿 760 PASS / 7 FAIL）；新装契约真的点火了一次：`smoke_red_recheck --check` 打 **STALE（14:36:02 -> 15:05:57）rc2** → 链腿自动付 **0.9s** 重问 → 面回到 15:05:57 且腿绿（2/2 rc0）。新读数：分诊 CONTRADICTION 1 / STALE_OR_MISSING 0 / UNCLASSIFIED 6；7 腿重问 1 真红（etf_book_promotion_provenance）+ 6 内联无可独立命令。轮报正文里的「18 FAIL @14:36:02」是那一刻的真读数，本节是同一轮内的更新版本，不追改正文。",
   "孤儿面": 0,
   "孤儿面_note": "round-zero orphan_face_probe: py_faces=8, orphans=1 = ComfyUI resident server pid14972 listening 8188 (not this company's face, read-only, not killed), resident_servers=1",
-  "当前任务": "r2736 修红：冒烟两条红清零（brake 面重 derive 到 12-10 收据、phase_first_year 绿面入 git）",
+  "当前任务": "r2758 消费银行第 32 卡：月内注资日敏感度（DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER）",
   "当前任务_en": "r2044: the wait is not a price offset but a cost -- park the unspent cash in the published cash leg and the five-session build-out nets 166.6 CNY at p95 instead of 264.5",
-  "当前活": "两条红各自归位：一条是面读的上游收据已动，一条是面绿了但只躺在盘上",
+  "当前活": "护栏一的「注资日随便哪天都行」已量出来：57 个公共起投月 × 5 档月内日期（1/5/10/15/20），中位 IRR 跨度仅 0.057pp、无一个起点出现 >2pp 的最好−最差、最坏单起点 0.74pp（银行第 32 卡答案）",
   "当前活_en": "r2207: cleared the face-lag family -- premium panel advanced by its own writer, ten ETF faces and two index-futures faces re-derived to 2026-11-27, CEO page re-released",
   "新判词_r2196": {
     "headline": "THE_CARRY_BOOK_CARES_LESS_ABOUT_WHEN_YOU_START_THAN_THE_ETF_BOOK",
@@ -3271,7 +3271,7 @@
     "spread_pp_hedged": 11.25
   },
   "最新判词": "HIGH_PREMIUM_PAYS",
-  "最新实物": "results/etf_book_brake_sensitivity.json（2026-12-11 05:5x 重 derive）+ scripts/etf_book_phase_first_year.py（新入 git）",
+  "最新实物": "results/etf_book_dca_day_offset.json（2026-12-11 15:1x）+ scripts/etf_book_dca_day_offset.py",
   "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_phase_first_year.json",
   "最近实物_update": "数据面板 data/daily/*.csv 到 2026-11-27（commit 2959a66aa8）",
   "未验证": "①链腿与冒烟腿未接（CONTENTION）；②全量冒烟未跑（~1142s）；③本面不建模搬钱成本、不换窗口重测；④block 自助对 32 个月的条件分布有抽样不确定性，L=12 只剩 6.8 块",
@@ -4133,7 +4133,7 @@
     "qa": "qa/lane-freshness-close-r2730.md",
     "verdict": "ALL_LANES_FRESH"
   },
-  "轮报告": "round_reports-bm-c.md r2754",
+  "轮报告": "round_reports-bm-c.md r2758",
   "watermark_r2736": "GREEN (red=false lane=healthy from the 00:00 face; not re-probed)",
   "smoke_note_r2736": "adopted SMOKE_FINISHED 916/918 PASS, 0 FAIL, 2 UNVERIFIED @05:35 (results/_smoke_r2736.out.txt); both reds fixed and re-verified in a detached re-run results/_smoke_r2737.out.txt (916/918, 0 FAIL, 2 UNVERIFIED -- the two UNVERIFIED are the honest 'a face these legs compare was rewritten mid-run' product legs, idx_fut_proxy_noise and idx_fut_roll_tenor)",
   "s7_r2736": "state round_no 2735->2736 (value-matched patch, insertion order kept, CRLF kept, json.loads verified); orders_ack_scan rc0 CLEAN (119 orders, 380 acks, 0 unacked); repo_write_contention rc0 CLEAN (2 peers idle, 0 repo writers); orphan_face_probe orphans=0; smoke 0 FAIL",

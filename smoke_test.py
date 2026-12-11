@@ -3269,6 +3269,15 @@ def main() -> int:
              "scripts/etf_book_voltarget_dial.py", ["selftest"]),
             ("product: etf_book_voltarget_dial (verdict re-derived from the arms)",
              "scripts/etf_book_voltarget_dial.py", ["check"]),
+            # r2758: card 31's DCA answer is only publishable if it is not an artefact of the
+            # day inside the month. These pin that the offset-1 schedule is card 31's own
+            # schedule bar for bar, that a 2.0pp gap is not counted as "more than 2pp", that
+            # the spread is measured between medians (one wild start is one vote), and that
+            # the published verdict re-derives from the face's own readings.
+            ("product: etf_book_dca_day_offset (only the day moved)",
+             "scripts/etf_book_dca_day_offset.py", ["selftest"]),
+            ("product: etf_book_dca_day_offset (verdict re-derived from the starts)",
+             "scripts/etf_book_dca_day_offset.py", ["check"]),
             # r2335: the holder-patience face prices the reader's own stop-loss on the frozen
             # path, and now also replays it on the book's own IS/OOS split. The legs pin that
             # the window reader is its own reader (a window's hold arm must equal the hold arm

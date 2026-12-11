@@ -4175,6 +4175,15 @@ LEGS = [
     ("etf_book_voltarget_dial",
      ["python", "scripts/etf_book_voltarget_dial.py", "check"],
      ["python", "scripts/etf_book_voltarget_dial.py"]),
+    # r2758: card 31 priced the guardrail's monthly contribution against DCA-ing 510300, but
+    # that answer is only worth publishing if it is not an artefact of which day inside the
+    # month the sweep happened to pick. This leg holds every card-31 parameter fixed and moves
+    # only the day offset (1/5/10/15/20), so the guardrail's sentence can carry the measured
+    # magnitude of "pick another day". Its check re-derives the verdict from the published
+    # readings; its refresh replays the panel (~90s), so it rides near the end.
+    ("etf_book_dca_day_offset",
+     ["python", "scripts/etf_book_dca_day_offset.py", "check"],
+     ["python", "scripts/etf_book_dca_day_offset.py", "run"]),
 ]
 
 
