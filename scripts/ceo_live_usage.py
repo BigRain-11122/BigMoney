@@ -2622,6 +2622,10 @@ def _next_decision_face(t):
         "off_grid_claims": [c.get("name") for c in
                             (nd.get("off_grid_claims") or [])],
         "agrees": nd.get("verdict") == "AGREE",
+        # r2764: when the official calendar runs out the face now publishes the arithmetic
+        # and an earliest date. Carry it verbatim -- the page must not do the stepping
+        # itself (a second implementation of the grid is what r1822/r1823 removed).
+        "projection": nd.get("projection"),
     }
 
 
@@ -5697,12 +5701,26 @@ def render_md(p: dict) -> str:
         elif _nfd.get("present"):
             _bad = (_nfd.get("wrong_claims") or []) + \
                    (_nfd.get("off_grid_claims") or [])
+            _pj = _nfd.get("projection") or {}
             if not _nfd.get("agrees") or _bad:
-                L.append("    - 换成日历日期：**今天不印**——票面自己的下次决策面"
-                         "签名对不上（判定 {}·对不上的面：{}）；三个面说不到一天，"
-                         "就不挑一个印。".format(
-                             _nfd.get("verdict") or "?",
-                             "、".join(_bad) if _bad else "未点名"))
+                if not _bad and (_nfd.get("verdict") == "UNKNOWN" and _pj.get("date")):
+                    # r2764: the three faces agree with each other; what ran out is the
+                    # official calendar (published years only). The face now publishes the
+                    # session arithmetic and an earliest date, so the reader gets a date
+                    # that names itself a projection instead of "今天不印".
+                    L.append("    - 换成日历日期：官方日历只到 {}，之后还差 {} 个交易日；"
+                             "按「周一至周五、减去已公布休市」推算**最早 {}**——"
+                             "这是推算不是官方日期，只会后移，每多一个未公布的工作日休市"
+                             "再后移一天。".format(
+                                 str(_nfd.get("calendar_last") or "?")[:10],
+                                 _pj.get("missing_sessions"),
+                                 _pj.get("date")))
+                else:
+                    L.append("    - 换成日历日期：**今天不印**——票面自己的下次决策面"
+                             "签名对不上（判定 {}·对不上的面：{}）；三个面说不到一天，"
+                             "就不挑一个印。".format(
+                                 _nfd.get("verdict") or "?",
+                                 "、".join(_bad) if _bad else "未点名"))
             elif (_nd is not None and _nfd.get("bars_away") is not None
                   and _nfd.get("bars_away") != _nd):
                 # r2438: the two counts need not start on the same bar. The face counts

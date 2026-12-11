@@ -347,6 +347,14 @@ CLAIM_RULES = [
      ["etf_punctuality.evidence_cutoff"]),
     (re.compile(r"换成日历日期就是 \*\*" + _D + r"\*\*"),
      ["etf_order.next_decision_face.date"]),
+    # r2764: when the official calendar runs out (it carries published years only) the
+    # next-decision block answers with a published projection instead of "今天不印". Both
+    # printed dates are fields on this page's own JSON: the tail the face read, and the
+    # estimate it signed. The estimate is claimable precisely because it is declared one.
+    (re.compile(r"换成日历日期：官方日历只到 " + _D + r"，之后还差 \d+ 个交易日；.*?"
+                r"推算\*\*最早 " + _D + r"\*\*"),
+     ["etf_order.next_decision_face.calendar_last",
+      "etf_order.next_decision_face.projection.date"]),
     # r2717: this sentence prints the capacity face's session and then THIS PAGE's ticket bar
     # (the producer formats _cap["session"] and eo["bar"]). It used to claim
     # etf_capacity_at_size.bar for the right-hand date, a face that is not the one the

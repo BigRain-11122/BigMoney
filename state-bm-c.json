@@ -2248,7 +2248,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2763,
+  "round_no": 2764,
   "delivery_r2762": "commit 0364bdee68 (16 files, +747/-99) pushed origin/main 04396c02db..0364bdee68; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN",
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
@@ -4283,5 +4283,20 @@
   "last_generated_r2760": "2026-12-11T16:34:58+08:00",
   "group_docs_path_r2760": "subsidiaries/cph4/docs/ (old docs/*.md removed on origin/main)",
   "delivery_r2760": "commits 22996c1b3d (5 files, +529 product) + 72e7df388b (3 files bookkeeping) pushed origin/main f9615f7248..72e7df388b; rev-list left/right = 0/0; ls-tree hits all four product faces (script/result/card/QA) -> local-not-on-origin=0",
-  "delivery_r2763": "commit 62e929ccef (13 files, +344/-97) pushed origin/main dea9a34808..62e929ccef; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN"
+  "delivery_r2763": "commit 62e929ccef (13 files, +344/-97) pushed origin/main dea9a34808..62e929ccef; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN",
+  "r2764": {
+    "watermark": "GREEN (red=false lane=healthy; face 17:52)",
+    "s0": "machine_id=bm-c; fetch 0/0; orphan_face_probe orphans=0 py_faces=3 resident=1; repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers, 0 overlapping writes) -> shared faces writable",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 918/918 pass @2026-12-11T06:10:06 -> carried, not re-run (r2412)",
+    "s05": "orders 119 / acks 380 / unacked=[]; group decisions origin blob sha16 1915b1bb5e78460c (256527B) == watermark, orders c6db87dd324b78d9 (132944B) == watermark -> zero action; inbox 0. NOTE: a PowerShell pipeline hash of the same blob read 10776d41b4d26647 with 151336B -- re-encoding, not a new row; raw-bytes hashing is the only comparable ruler",
+    "product": "scripts/etf_book_next_decision.py projection arm + scripts/ceo_live_usage.py reads it + scripts/live_usage_day_words.py two date claims -> results/etf_book_next_decision.json/.md + docs/live_usage/LIVE-2026-12-11.md line + qa/next-decision-projection-r2764.md",
+    "product_read": "the page told the CEO 'today we print no date -- the faces do not agree' for two rounds, and that reason was wrong: the three faces agree, what ran out is the official calendar (sina carries published years only, ends 2026-12-31) while the 20-session grid reaches 2027. The face now publishes the exact session arithmetic (19 needed, 15 covered, 4 missing) and an earliest date 2027-01-07 (weekday rule minus the declared 2027-01-01 closure), with the direction of error stated: a projection can only move later, one session per unpublished closure. Official answer stays UNKNOWN/None -- the projection never enters next_bar or the verdict",
+    "verify": "face selftest 29/29 (six new legs L24-L29); face check CHECK_OK; ceo_live_usage selftest ALL PASS; page check OK vs 56 quoted faces; live_usage_day_words 189 claims / 155 rules / 0 unmapped; zh_page_prose_census new=0; chain legs next_decision/ceo_live_usage/live_usage_day_words/etf_book_order/etf_book_order_card 5/5 rc=0 (etf_book_order 46.7s reissued the ticket so the embedded face carries the projection)",
+    "self_caught": "(a) the chain leg is named next_decision, not etf_book_next_decision -- --only with the script name returns rc2 unknown leg(s) and burns a call; (b) I re-ran exchange_calendar_audit.py first and the coverage tail stayed 2026-12-31: the source publishes published years only, so 'no 2027' is not our staleness; (c) the old page sentence blamed the three faces for disagreeing when the real cause was calendar coverage -- fixed the reason, not only the printed date",
+    "guards": "attrition CLEAN (4 ledgers, 2 historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51); compute_audit rc0 flags=pool_starvation,supply_floor (calendar/structural); py_watermark insufficient_history (open 0 / pool 0)",
+    "s6_note": "full 500+ leg chain NOT re-driven this round; five named legs only (precedent r2745/r2755/r2756/r2760)",
+    "next": "(a) when the official calendar publishes 2027 the projection must retire itself -- the face already does it by construction (projection is None whenever the calendar can answer), but the page needs one round of watching; (b) the order ticket's own line still says '3.25% of capacity' against the median-day ruler -- print it against the nine-in-ten day too; (c) the ~520 chain legs still await a clean window, by family batch"
+  },
+  "last_product_r2764": "results/etf_book_next_decision.json (projection arm) + docs/live_usage/LIVE-2026-12-11.md",
+  "last_generated_r2764": "2026-12-11T18:05:00+08:00"
 }

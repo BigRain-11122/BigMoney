@@ -14,29 +14,24 @@
  "claims": [
   {
    "agrees": null,
-   "bars_from_sheet": 0,
+   "bars_from_sheet": null,
    "face": "results/etf_book_production/latest.json",
    "key": "sheet.bars_until_next_decision",
    "name": "production_sheet",
-   "note": "2026-12-09 起第 0 根（面自己写的 bars_until_next_decision）",
-   "on_grid": true,
-   "printed": "2026-12-09",
-   "sheet": {
-    "as_of_bar": "2026-12-09",
-    "bars_until_next_decision": 0,
-    "is_grid_decision_bar": true,
-    "last_decision_bar": "2026-12-09"
-   }
+   "note": "官方日历没有越过 2026-12-10 的第 19 个交易日",
+   "on_grid": null,
+   "printed": null,
+   "unreadable": "calendar ends at 2026-12-31"
   },
   {
    "agrees": null,
-   "bars_from_sheet": -20,
+   "bars_from_sheet": -1,
    "face": "results/etf_book_rebalance_permission.json",
    "key": "decision_date",
    "name": "cut_permission",
    "note": "权限面自己签的决策日",
    "on_grid": true,
-   "printed": "2026-11-11"
+   "printed": "2026-12-09"
   },
   {
    "agrees": null,
@@ -51,12 +46,12 @@
    "unreadable": "next_decision_bar.bar=None"
   }
  ],
- "evidence_cutoff": "2026-12-09",
+ "evidence_cutoff": "2026-12-10",
  "grid": {
   "anchor_bar": "2026-12-09",
   "anchor_on_calendar": true,
   "anchor_source": "results/etf_book_production/latest.json#sheet.last_decision_bar",
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "bars_away": null,
   "crosscheck": {
    "agrees": null,
@@ -67,8 +62,21 @@
   "grid_source": "import",
   "next_bar": null,
   "phase": 0,
+  "projection": {
+   "assumed_closures": {
+    "2027-01-01": "元旦"
+   },
+   "covered_sessions": 15,
+   "date": "2027-01-07",
+   "later_if_one_more_closure": "2027-01-08",
+   "missing_sessions": 4,
+   "needed_sessions": 19,
+   "note": "推算只会后移不会提前：官方日历公布下一年的休市安排前，实际日期 ≥ 推算日，每多一个未公布的工作日休市再后移一个交易日。",
+   "projected": true,
+   "rule": "官方日历尾之后的交易日 = 周一至周五，减去已公布的固定休市日"
+  },
   "rebal": 20,
-  "why": "官方日历止于 2026-12-31：从 2026-12-09（第 8781 根）起只剩 16 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问"
+  "why": "官方日历止于 2026-12-31：从 2026-12-10（第 8782 根）起只剩 15 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问"
  },
  "ledger_trace": {
   "bars": [
@@ -80,7 +88,7 @@
    "2026-11-30"
   ],
   "first": "2024-01-02",
-  "last": "2026-12-09",
+  "last": "2026-12-10",
   "n_moves": 37,
   "off_grid": [
    "2026-08-21",
@@ -92,7 +100,20 @@
   ]
  },
  "off_grid_claims": [],
- "sentence": "下一根决策 bar 读不出来：官方日历止于 2026-12-31：从 2026-12-09（第 8781 根）起只剩 16 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问。",
+ "projection": {
+  "assumed_closures": {
+   "2027-01-01": "元旦"
+  },
+  "covered_sessions": 15,
+  "date": "2027-01-07",
+  "later_if_one_more_closure": "2027-01-08",
+  "missing_sessions": 4,
+  "needed_sessions": 19,
+  "note": "推算只会后移不会提前：官方日历公布下一年的休市安排前，实际日期 ≥ 推算日，每多一个未公布的工作日休市再后移一个交易日。",
+  "projected": true,
+  "rule": "官方日历尾之后的交易日 = 周一至周五，减去已公布的固定休市日"
+ },
+ "sentence": "下一根决策 bar 读不出来：官方日历止于 2026-12-31：从 2026-12-10（第 8782 根）起只剩 15 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问。按相位还差 19 个交易日，日历尾之后再走 4 个交易日；按「周一至周五，减去已公布的固定休市日」推算**最早**是 2027-01-07（已扣 2027-01-01 元旦）。这是推算不是官方日期：官方日历公布下一年后以此为准，且推算只会后移——每多一个未公布的工作日休市就再后移一个交易日（下一位 2027-01-08）。",
  "verdict": "UNKNOWN",
  "worst_gap_bars": null,
  "wrong_claims": []
@@ -101,5 +122,6 @@
 
 
 ## 下一根决策 bar 是哪一天（r1536）
-- **这一问答不了**：官方日历止于 2026-12-31：从 2026-12-09（第 8781 根）起只剩 16 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问。不拿最近一根 bar 顶替。
+- **这一问答不了**：官方日历止于 2026-12-31：从 2026-12-10（第 8782 根）起只剩 15 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问。不拿最近一根 bar 顶替。
+- **官方日历之外的推算**（不是官方日期）：还差 **19** 个交易日，日历尾之后再走 **4** 个；按「周一至周五、减去已公布休市」推算最早 **2027-01-07**（已扣 2027-01-01 元旦），下一位 2027-01-08。推算只会后移——每多一个未公布的工作日休市再后移一个交易日。
 

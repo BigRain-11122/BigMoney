@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T17:39:13",
+ "generated": "2026-12-11T18:01:46",
  "market": {
   "state": "RED",
   "asof": "2026-12-10",
@@ -645,7 +645,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94097.4
+    "last_append_age_min": 94120.0
    },
    {
     "family": "FUND-VALUE-P1",
@@ -653,7 +653,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94941.9
+    "last_append_age_min": 94964.5
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -661,7 +661,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91735.2
+    "last_append_age_min": 91757.8
    }
   ]
  },
@@ -836,7 +836,7 @@
   "file": "TICKET-2026-12-10.json",
   "bar": "2026-12-10",
   "decision_bar": "2026-12-10",
-  "generated": "2026-12-11T14:08:11+08:00",
+  "generated": "2026-12-11T18:01:40+08:00",
   "rows": [
    {
     "symbol": "512040",
@@ -898,11 +898,24 @@
    "calendar_source": "data/exchange_calendar.csv",
    "calendar_last": "2026-12-31",
    "verdict": "UNKNOWN",
-   "sentence": "下一根决策 bar 读不出来：官方日历止于 2026-12-31：从 2026-12-10（第 8782 根）起只剩 15 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问。",
+   "sentence": "下一根决策 bar 读不出来：官方日历止于 2026-12-31：从 2026-12-10（第 8782 根）起只剩 15 个交易日，排不到下一个相位日（每 20 根一次）——日历推进越过下一个相位日后再问。按相位还差 19 个交易日，日历尾之后再走 4 个交易日；按「周一至周五，减去已公布的固定休市日」推算**最早**是 2027-01-07（已扣 2027-01-01 元旦）。这是推算不是官方日期：官方日历公布下一年后以此为准，且推算只会后移——每多一个未公布的工作日休市就再后移一个交易日（下一位 2027-01-08）。",
    "n_claims": 3,
    "wrong_claims": [],
    "off_grid_claims": [],
-   "agrees": false
+   "agrees": false,
+   "projection": {
+    "projected": true,
+    "rule": "官方日历尾之后的交易日 = 周一至周五，减去已公布的固定休市日",
+    "needed_sessions": 19,
+    "covered_sessions": 15,
+    "missing_sessions": 4,
+    "date": "2027-01-07",
+    "later_if_one_more_closure": "2027-01-08",
+    "assumed_closures": {
+     "2027-01-01": "元旦"
+    },
+    "note": "推算只会后移不会提前：官方日历公布下一年的休市安排前，实际日期 ≥ 推算日，每多一个未公布的工作日休市再后移一个交易日。"
+   }
   },
   "book_decided_bar": "2026-12-09",
   "rebal": 20,

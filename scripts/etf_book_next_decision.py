@@ -146,6 +146,70 @@ def bars_between(days, a, b):
     return None if ia is None or ib is None else ib - ia
 
 
+# ------------------------------------------------------------------ projection
+# The official sina calendar carries published years only: it ends 2026-12-31 while the
+# 20-session grid reaches into 2027. Refusing to answer is correct (r2665) but leaves the
+# reader with nothing to act on; inventing a date and stamping it on `next_bar` is worse.
+# So the face publishes a *projection* that travels with its own rule, its own session
+# arithmetic and its own direction of error, and never enters `next_bar` or the verdict.
+PROJECTION_RULE = "官方日历尾之后的交易日 = 周一至周五，减去已公布的固定休市日"
+
+ASSUMED_CLOSURES = {
+    # statutory market closures that fall on a weekday: a calendar fact, not a forecast.
+    "2027-01-01": "元旦",
+}
+
+
+def _weekday_sessions(after, n, closures=None):
+    """`n` sessions after `after`, counting Mon-Fri and skipping declared closures."""
+    day = dt.date.fromisoformat(str(after)[:10])
+    out = []
+    while len(out) < int(n):
+        day += dt.timedelta(days=1)
+        if day.weekday() >= 5:
+            continue
+        if closures and day.isoformat() in closures:
+            continue
+        out.append(day.isoformat())
+    return out
+
+
+def project_next_bar(days, as_of, phase, rebal, closures=None):
+    """How many sessions are missing, and the earliest date the next grid bar can be.
+
+    The session count is exact arithmetic, not a guess: `next_grid` wants the first index
+    j > i with j % rebal == phase, so the distance is (phase - i) mod rebal, taken as rebal
+    when that lands on 0. Only the *dates* past the calendar tail are projected, and they
+    can only move later (an unpublished closure pushes them one session each), never earlier.
+    """
+    i = index_of(days, as_of)
+    if i is None or phase is None or not days:
+        return None
+    d = (int(phase) - i) % int(rebal)
+    if d == 0:
+        d = int(rebal)
+    covered = len(days) - 1 - i
+    if covered >= d:
+        return None                       # the official calendar already answers this
+    missing = d - covered
+    closures = ASSUMED_CLOSURES if closures is None else closures
+    steps = _weekday_sessions(days[-1], missing, closures)
+    date = steps[-1] if steps else None
+    later = _weekday_sessions(date, 1, closures)[0] if date else None
+    return {
+        "projected": True,
+        "rule": PROJECTION_RULE,
+        "needed_sessions": d,
+        "covered_sessions": covered,
+        "missing_sessions": missing,
+        "date": date,
+        "later_if_one_more_closure": later,
+        "assumed_closures": {k: v for k, v in sorted(closures.items()) if k > days[-1]},
+        "note": ("推算只会后移不会提前：官方日历公布下一年的休市安排前，实际日期 ≥ 推算日，"
+                 "每多一个未公布的工作日休市再后移一个交易日。"),
+    }
+
+
 def next_decision(as_of, days=None, rebal=None, anchor=None):
     """The clock, for producers that need the date and not the whole comparison.
 
@@ -285,7 +349,7 @@ def assess(now=None, days=None, faces=None, rebal=None):
             "anchor_bar": anchor, "anchor_source": "%s#sheet.last_decision_bar" % PRODUCTION,
             "anchor_on_calendar": index_of(days, anchor) is not None,
             "phase": phase, "next_bar": None, "bars_away": None, "crosscheck": None,
-            "why": ""}
+            "why": "", "projection": None}
     if not days:
         grid["why"] = "官方日历读不出来，任何日期都不印"
     elif index_of(days, as_of) is None:
@@ -303,6 +367,8 @@ def assess(now=None, days=None, faces=None, rebal=None):
                 "排不到下一个相位日（每 %d 根一次）——日历推进越过下一个相位日后再问"
                 % (nxt.get("calendar_last") or (days[-1] if days else "?"), as_of,
                    int(nxt.get("as_of_index") or 0) + 1, int(nxt.get("scanned") or 0), rebal))
+            # an empty official answer still owes the reader the arithmetic and an earliest date
+            grid["projection"] = project_next_bar(days, as_of, phase, rebal)
         # the panel-start rule (index 0 of the calendar) should agree; when it does not, the
         # anchor won and the disagreement is published rather than averaged away.
         origin = next_grid(days, as_of, 0, rebal)
@@ -358,6 +424,7 @@ def assess(now=None, days=None, faces=None, rebal=None):
         "worst_gap_bars": (max(gaps) if gaps else None),
         "ledger_trace": ledger_trace(days, led, rebal),
         "verdict": verdict,
+        "projection": grid.get("projection"),
     }
     face["sentence"] = sentence(face)
     face["caveats"] = [
@@ -378,7 +445,17 @@ def sentence(face):
         # r2665: one branch for every empty answer -- `why` being empty must not fall through
         # into the %d below (that crash took the whole order ticket down on 2026-12-09).
         why = g.get("why") or "网格排不出下一根（日历尾部不足一个周期），不拿最近一根 bar 顶替"
-        return "下一根决策 bar 读不出来：%s。" % why
+        pj = g.get("projection") or {}
+        if not pj.get("date"):
+            return "下一根决策 bar 读不出来：%s。" % why
+        closed = "、".join("%s %s" % (k, v) for k, v in sorted((pj.get("assumed_closures") or {}).items()))
+        return ("下一根决策 bar 读不出来：%s。按相位还差 %d 个交易日，日历尾之后再走 %d 个交易日；"
+                "按「周一至周五，减去已公布的固定休市日」推算**最早**是 %s%s。"
+                "这是推算不是官方日期：官方日历公布下一年后以此为准，且推算只会后移——"
+                "每多一个未公布的工作日休市就再后移一个交易日（下一位 %s）。"
+                % (why, int(pj.get("needed_sessions") or 0), int(pj.get("missing_sessions") or 0),
+                   pj["date"], ("（已扣 %s）" % closed) if closed else "",
+                   pj.get("later_if_one_more_closure") or "?"))
     head = ("下一根决策 bar = %s（锚点 %s 起每 %d 根，距 %s %d 根）。"
             % (g["next_bar"], g["anchor_bar"], g["rebal"], g["as_of"], g["bars_away"]))
     if face["verdict"] == AGREE:
@@ -401,7 +478,17 @@ def md_lines(face, heading="## 下一根决策 bar 是哪一天（r1536）"):
         return L
     g = face.get("grid") or {}
     if g.get("next_bar") is None:
-        L += ["- **这一问答不了**：%s。不拿最近一根 bar 顶替。" % (g.get("why") or "网格读不出"), ""]
+        L += ["- **这一问答不了**：%s。不拿最近一根 bar 顶替。" % (g.get("why") or "网格读不出")]
+        pj = g.get("projection") or {}
+        if pj.get("date"):
+            closed = "、".join("%s %s" % (k, v) for k, v in sorted((pj.get("assumed_closures") or {}).items()))
+            L += ["- **官方日历之外的推算**（不是官方日期）：还差 **%d** 个交易日，日历尾之后再走 **%d** 个；"
+                  "按「周一至周五、减去已公布休市」推算最早 **%s**%s，下一位 %s。"
+                  "推算只会后移——每多一个未公布的工作日休市再后移一个交易日。"
+                  % (int(pj.get("needed_sessions") or 0), int(pj.get("missing_sessions") or 0),
+                     pj["date"], ("（已扣 %s）" % closed) if closed else "",
+                     pj.get("later_if_one_more_closure") or "?")]
+        L += [""]
         return L
     L += ["- 下一根决策 bar：**%s**（距 %s %d 个交易日；锚点 `last_decision_bar` = %s，每 %d 根）。"
           % (g["next_bar"], g.get("as_of") or "?", int(g.get("bars_away") or 0),
@@ -457,6 +544,13 @@ def check():
     if (published.get("grid") or {}).get("next_bar") != (fresh.get("grid") or {}).get("next_bar"):
         problems.append("next_bar %s != %s" % ((published.get("grid") or {}).get("next_bar"),
                                                (fresh.get("grid") or {}).get("next_bar")))
+    # the projection is a published date too: if the arithmetic or the closure list moved,
+    # the face is stale and the reader must not keep yesterday's estimated date
+    pub_pj = (published.get("grid") or {}).get("projection") or {}
+    new_pj = (fresh.get("grid") or {}).get("projection") or {}
+    for key in ("date", "needed_sessions", "missing_sessions"):
+        if pub_pj.get(key) != new_pj.get(key):
+            problems.append("projection %s %s != %s" % (key, pub_pj.get(key), new_pj.get(key)))
     # every printed date must still be an official session, and the grid flag must still hold
     days = load_calendar()
     rebal = int((fresh.get("grid") or {}).get("rebal") or REBAL_FALLBACK)
@@ -614,6 +708,29 @@ def selftest():
     leg("L23 two rules that cannot answer are not printed as agreement",
         (ft["grid"].get("crosscheck") or {}).get("agrees") is None,
         ft["grid"].get("crosscheck"))
+
+    # r2764: an empty official answer still owes the reader the arithmetic and an earliest date.
+    pj = (ft.get("projection") or {})
+    leg("L24 the projection counts the sessions exactly (phase arithmetic, not a guess)",
+        pj.get("needed_sessions") == 11 and pj.get("covered_sessions") == 0
+        and pj.get("missing_sessions") == 11, pj)
+    leg("L25 a projection never becomes the official answer",
+        ft["grid"]["next_bar"] is None and ft["verdict"] == UNKNOWN and pj.get("projected") is True,
+        (ft["grid"].get("next_bar"), ft["verdict"], pj.get("projected")))
+    leg("L26 the projected date is a weekday after the calendar tail",
+        bool(pj.get("date")) and dt.date.fromisoformat(pj["date"]).weekday() < 5
+        and pj["date"] > tail[-1], (pj.get("date"), tail[-1]))
+    base = project_next_bar(tail, cal[49], 0, 20, closures={})
+    moved = project_next_bar(tail, cal[49], 0, 20, closures={"2026-11-25": "测试休市"})
+    leg("L27 an extra closure inside the window moves the date later, never earlier",
+        base.get("date") and moved.get("date") and moved["date"] > base["date"]
+        and moved.get("missing_sessions") == base.get("missing_sessions"),
+        (base.get("date"), moved.get("date")))
+    leg("L28 a calendar that can answer publishes no projection at all",
+        f.get("projection") is None and (f["grid"].get("projection") is None), f.get("projection"))
+    txt2 = "\n".join(md_lines(ft)) + " " + (ft.get("sentence") or "")
+    leg("L29 the reader sees the refusal and the estimate as two different things",
+        "读不出来" in txt2 and pj.get("date") and "推算" in txt2, txt2[:80])
 
     passed = sum(1 for _, ok, _ in legs if ok)
     for name, ok, detail in legs:
