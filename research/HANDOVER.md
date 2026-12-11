@@ -1,5 +1,22 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+
+## 5x 幂等快照 · r2740（2026-12-11 09:1x · bm-c）
+> 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
+> 本块覆盖 r2736→r2740（上一块 r2690 之后 5x 快照断档 50 轮，本轮补齐最近 5 轮；r2691-r2735 以轮报告为准）。
+
+**本线产物（可核）**
+
+| 产物 | 状态 |
+|---|---|
+| r2740 `scripts/etf_book_cash_carry.py` + `results/etf_book_cash_carry.json` + `research/ETF_BOOK_CASH_CARRY_R2740.md`：发布曲线的现金收益恒为零，按 GC001 收市利率给同一本书的未投资部分付息 → **10.35%→10.79% 年化、波动 10.60% 不变、夏普 1.020→1.058、回撤 −9.86%→−9.75%，+0.44pp/年 = 2,000 万上 88,000 元/年，7 年全正**；判词 `CASH_CARRY_IS_UNPRICED_MONEY`；前置断言 cash=False 逐点等于发布重放（0.0e+00）。selftest 8/8 · run rc0 · check CHECK OK；已登记 S6 链腿（543）与冒烟腿（919）。**查重**：同名旧卡 r1268 是旧生产档 +0.55pp，本卡改址 `_R2740` 且不复写旧卡 | 已交付 |
+| r2739 `scripts/etf_book_reanchor_cost_by_gross.py`：五档波动目标的毛敞口 0.362/0.696/0.890/0.964/0.999，**发布曲线白送的那一份随敞口线性长大（斜率 0.120pp/单位毛敞口、r²=0.993），日再锚的净得不是（r²=0.47，峰值在中段）**；判词 `REANCHOR_VALUE_IS_NOT_PROPORTIONAL`；顺带更正 r2737/r2738 卡里「仓位 40%」的前提（引擎 diag 平均毛敞口 0.696、今日 risk_scale 0.8428） | 已交付 |
+| r2738 `scripts/etf_book_rebalance_cost_price.py`：三臂各付自己磁带上的成本（引擎 91.05 换手 / 日锚 96.93 / 真书 91.05），**0.16pp 白送重定价后一分不少**；日再锚净 10.26% vs 真书 10.19%（+0.07pp/年，捞回 16bp 只付 9bp）；判词 `PUBLISHED_STILL_OPTIMISTIC_AFTER_COSTS`；前置断言 cost=0/cost=10bp 双复现 | 已交付 |
+| r2737 `scripts/etf_book_rebalance_convention_bias.py`：引擎每 bar 按决策权重计提=每天悄悄再平衡；同决策表换漂移权重重放 **11.80%→11.64%（−0.16pp/年 = 32,000 元/年）**，6/7 年为正；判词 `PUBLISHED_IS_OPTIMISTIC_BY_THE_REBALANCE_BONUS` | 已交付 |
+| r2736 `scripts/etf_book_brake_sensitivity.py` 重 derive（判词 `IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT`，iron_fires=0）+ `scripts/etf_book_phase_first_year.py` 入 origin（判词 `FIRST_YEAR_WINDOW_IS_NOT_THE_ARTIFACT`，五相位两种年口径逐位一致） | 已交付 |
+| S6 链 r2736 `--all` 已收（**540 腿 / 9 条非零**）：`etf_book_held_leg_forward_watch` 复核已 CHECK OK；`lane_source_truth` rc3=moneyflow 源关；`update_repo`/`fundamental` rc2=源失败（本机非车道宿主）；`atlas_family`/`phase_atlas_arms` 需 5 张臂面重定价（~845s，池作业）；**`regime_cap_binding_days` 是真缺陷**：同 evidence_cutoff 却判词不一致，根因=STALE 尺子只量导出窗口、不量 cap 面代际（cap 面 12-10 vs 导 12-09） | 进行中·可续 |
+| 未完成（如实）：①`regime_cap_binding_days` 的尺子未改（竞争态下共享面禁改，下个干净窗）；②5 张 atlas 臂面未重定价；③~720 件链波数据面仍暂存在索引未 land（链已收，待专门 land 轮）；④新冒烟腿要等下一张全量冒烟才是第一次跑；⑤`Bigmoney-LoopWatchdog` S4U 提权与计划任务按 CEO 2026-10-17 清理令停放 | 未完成·如实记 |
+
 ## 5x 幂等快照 · r2690（2026-12-10 08:5x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
 > 本块覆盖 r2681→r2690（r2686 宽度×年门 / r2687 容量-年轴前沿 / r2688 剔除年 / r2689 准入尺子 / r2690 资金阶梯；旁车窗=r2690 face-readers 普查）。
