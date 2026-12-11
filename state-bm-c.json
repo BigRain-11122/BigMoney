@@ -4365,6 +4365,8 @@
     "s6_note": "full 500+ leg chain NOT re-driven; only the two named page legs plus the guard batch",
     "s7": "state round_no 2770->2771 (format-preserving round trip asserted before write); heartbeat via heartbeat_write apply (merge-only)",
     "not_done": "(a) the 20M / 5% curve was neither edited nor re-checked this round; (b) smoke adopted from the 06:10 run, the new legs live in --selftest and are not registered as smoke legs; (c) the order sheet's own 'card lot recount mismatches: 3' note is pre-existing and untouched",
-    "next": "make the split instruction a shared chain face consumed by BOTH the ticket and the CEO page (one reading, no second implementation), and wire the r2768 preflight face into the S6 chain (<=48h)"
-  }
+    "next": "make the split instruction a shared chain face consumed by BOTH the ticket and the CEO page (one reading, no second implementation), and wire the r2768 preflight face into the S6 chain (<=48h)",
+    "delivery": "**送达自证**：commit **%s**（16 件，+2754/−2259）已推 origin/main（e393699bd2..%s）；fetch 后 `git rev-list --left-right --count HEAD...origin/main` = **0/0**；`git ls-tree -r --name-only origin/main` 三面命中（docs/live_usage/LIVE-2026-12-11.md / qa/split-fill-on-ceo-page-r2771.md / results/etf_book_split_fill.json）→ **本地未达 origin commit 数=0**。定向 pathspec 暂存 16 面，未吞他车道活面（Money02 lhb parquet、daily_report、firm/traders+paper marks、research/BENCH-*、results/bench_*、ARBITER 族、market_clock、live_book 派生面均未入暂存；轮首树脏 117 件全部是他车道机器面，本轮零触碰）。state 16/2、心跳 40/37（含 GPU/alias 面既有值，未见整档改写）；心跳两枚自捕当场修死：①`last_seen` 写成 `%H:%M`（无秒）→ heartbeat_ts_audit rc3 FORMAT_DRIFT → 改 `%H:%M:%S` 后 **ALL_CLEAN**；②`CEO 三行` 改后 `ceo_lines`/`ceo_three_lines` 未同步 → 一并写平。attrition 账本扫描 **CLEAN**（4 账本·历史缩行 healed）。集团 decisions/orders 两个 origin blob sha16 1915b1bb5e78460c / c6db87dd324b78d9 与自持水位一致（零新行）。钩子 pre-commit/pre-push 与源 CR 归一后恒等；fleet/inbox 未读 0。计划任务腿按 CEO 2026-10-17 清理令保持停用、未新建。孤儿面=0。"
+  },
+  "local_commits_not_on_origin": 0
 }
