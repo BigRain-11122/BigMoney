@@ -18483,6 +18483,15 @@ def _finish() -> int:
             # book annual_cny_at_10m was printed against.
             ("the two legs' capacities add up on one page with their own rulers",
              [sys.executable, "scripts/capital_two_legs.py", "--selftest"]),
+            # r2754: the 20M split is a weighted average of two published rates, which is
+            # only a book if the two daily return series behave like their averages. This
+            # leg pins the arithmetic of the joint face: identical series blend back to
+            # themselves, a blend's vol never exceeds the weighted average of the vols, the
+            # printed CAGR compounds back to the series' own end level, and the placebo of
+            # identical series sits at p=1.0 (so "diversification" cannot be minted from
+            # an alignment that does not exist).
+            ("the two legs priced together stay two legs",
+             [sys.executable, "scripts/capital_two_legs_risk.py", "--selftest"]),
             # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
             # rate whose standard error is about its own size. This leg asks whether the
             # forward ledger keeps holding the dropped legs -- reading the held book

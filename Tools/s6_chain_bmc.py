@@ -1285,6 +1285,17 @@ LEGS = [
     ("capital_two_legs",
      ["python", "scripts/capital_two_legs.py", "--check"],
      ["python", "scripts/capital_two_legs.py", "run"]),
+    # r2754: the 20M split prices two published rates as a weighted average, which is
+    # only a book if the two daily series behave like their averages. This face rebuilds
+    # both legs from their own engines on one calendar, prints the daily correlation, the
+    # blend's own Sharpe/drawdown, and a circular-shift placebo (all n-1 rotations, no
+    # seed) so "diversification" has to beat random alignment -- it does not, and the
+    # page says so. `check` re-reads the three input faces and goes STALE when any
+    # cutoff moves, and refuses a full-window ETF rebuild that misses the published
+    # 10.35% through the publisher's own reader. ~70s, offline, idempotent.
+    ("capital_two_legs_risk",
+     ["python", "scripts/capital_two_legs_risk.py", "--check"],
+     ["python", "scripts/capital_two_legs_risk.py", "run"]),
     # r1921: the supply floor refused four candidates with one sentence -- "phase spread wider
     # than the distance to the line" -- measured on FIVE weekly starts, and nothing had ever
     # asked whether five is enough. This face deepens the same generator (same anchor, same
