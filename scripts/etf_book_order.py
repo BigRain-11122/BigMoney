@@ -6281,6 +6281,68 @@ def _phase_admission_md(pa, ad, dec=False, grid="auto", era="auto", cap="auto",
     return L
 
 
+CARD12_CAPACITY_PATH = os.path.join(PATHS.results_dir, "etf_book_card12_capacity_toll.json")
+
+
+def _capital_ruler_reading(path=None):
+    """r2748: how much money this book can take, on the book's own all-decision ruler.
+
+    The card has quoted the 20,000,000 floor since it was written and the published
+    9,123,940 since r2746.  The face read here measured both on the card's own 12-name
+    book (8% vol target) and found the all-decision minimum -- the number that must
+    hold on the tightest day, not on nine days out of ten.
+    """
+    p = path or CARD12_CAPACITY_PATH
+    try:
+        with open(p, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:                                          # noqa: BLE001
+        return None
+    cap = ((d.get("capacity") or {}).get("caps") or {}).get("5%") or {}
+    unt = (d.get("capacity_untargeted") or {})
+    unt5 = (unt.get("caps") or {}).get("5%") or {}
+    if cap.get("min") is None or unt5.get("min") is None:
+        return None
+    return {"verdict": d.get("verdict"),
+            "capacity_state": d.get("capacity_state"),
+            "floor_cny": (d.get("config") or {}).get("capital_floor_cny"),
+            "every_day_cny": cap.get("min"),
+            "p90_cny": cap.get("p90"),
+            "published_cny": unt.get("published_aum_5pct"),
+            "untargeted_every_day_cny": unt5.get("min"),
+            "evidence_cutoff": d.get("evidence_cutoff"),
+            "generated": d.get("generated"),
+            "path": "results/etf_book_card12_capacity_toll.json"}
+
+
+def _capital_ruler_md(c):
+    """Print the three capacity numbers with the ruler each one was cut on."""
+    if not c:
+        return ["- **资本尺子这一轮没有读数**：`results/etf_book_card12_capacity_toll.json` "
+                "缺或读不出。缺这一行不等于「2,000 万装得下」。"]
+    f, e, p90 = c.get("floor_cny"), c.get("every_day_cny"), c.get("p90_cny")
+    w, u = c.get("published_cny"), c.get("untargeted_every_day_cny")
+    L = ["- **这笔钱能有多大（按这张卡自己的书与 5%% ADV 线）**：全决策日最低 **¥%s**%s；"
+         "九成日子（p90）**¥%s** —— 判词 `%s`"
+         % (format(int(e), ","),
+            ("，是 ¥%s 地板的 **%.1f%%**"
+             % (format(int(f), ","), 100.0 * float(e) / float(f))) if f else "",
+            format(int(p90), ",") if p90 else "?", c.get("verdict"))]
+    if w and u:
+        L.append("  - 已发布的 **¥%s** 是**无波动目标**那本书上的 **p90** 读数；同一本书按全决策日最低"
+                 "只有 **¥%s**（**%+.1f%%**）——「9.12M 能买」从来只是「九成日子能买」。"
+                 % (format(int(w), ","), format(int(u), ","),
+                    100.0 * (float(u) - float(w)) / float(w)))
+    L.append("  - 报价口径：**贴执行的下限用 ¥%s**（全决策日最低），p90 ¥%s 只作「九成日子」的说明，"
+             "不得当承诺；`candidate_year_gate.CAPACITY_FLOOR_CNY=¥%s` 是预注册判据常量，本页不改它。"
+             % (format(int(e), ","), format(int(p90), ",") if p90 else "?",
+                format(int(f), ",") if f else "?"))
+    L.append("  - 出处：`%s`（生产者 `scripts/etf_book_card12_capacity_toll.py`，cutoff %s；"
+             "本页只读不重算）"
+             % (c.get("path"), c.get("evidence_cutoff") or "未注明"))
+    return L
+
+
 def admission_md(ad, last_bar=None):
     """Print the gate's decision next to this sheet's fill, and say what it is not."""
     lines = ["## 准入判决（这本书能不能吃新增资本）"]
@@ -6389,6 +6451,7 @@ def admission_md(ad, last_bar=None):
                     float(ad.get("worst") or 0.0),
                     ("¥%s（一日 5%%）" % format(int(ad["capacity_cny"]), ","))
                     if ad.get("capacity_cny") else "未评估"))
+    lines += _capital_ruler_md(_capital_ruler_reading())
     if ad.get("trails_ledger"):
         lines.append("- **闸面数据停在 %s，账本已到 %s：上面这个判决不是按今天的面板算的。**"
                      % (ad.get("data_last"), ad.get("last_bar") or last_bar))
@@ -10151,6 +10214,35 @@ def selftest():
             _md_gone[-300:])
     finally:
         FIS.reader_line = _saved_reader
+
+    _cr_face = {"verdict": "FLOOR_BEYOND_THE_CARDS_OWN_RULER",
+                "config": {"capital_floor_cny": 20_000_000.0},
+                "capacity": {"caps": {"5%": {"min": 6_944_444.44, "p90": 12_019_230.77}}},
+                "capacity_untargeted": {"caps": {"5%": {"min": 6_024_096.39}},
+                                        "published_aum_5pct": 9_123_940.0},
+                "evidence_cutoff": "2026-12-10"}
+    import tempfile
+    _cr_fd, _cr_path = tempfile.mkstemp(suffix=".json")
+    with os.fdopen(_cr_fd, "w", encoding="utf-8") as _fh:
+        json.dump(_cr_face, _fh)
+    try:
+        _cr_norm = _capital_ruler_reading(_cr_path)
+    finally:
+        try:
+            os.remove(_cr_path)
+        except OSError:
+            pass
+    _cr_txt = "\n".join(_capital_ruler_md(_cr_norm))
+    chk("legBC the card quotes the all-decision minimum, not the p90",
+        _cr_norm is not None and "6,944,444" in _cr_txt and "34.7%" in _cr_txt
+        and "12,019,230" in _cr_txt and "FLOOR_BEYOND_THE_CARDS_OWN_RULER" in _cr_txt,
+        _cr_txt[-220:])
+    chk("legBD the p90 is named as a nine-in-ten-days reading, never a promise",
+        "九成日子" in _cr_txt and "不得当承诺" in _cr_txt
+        and "-34.0%" in _cr_txt, _cr_txt[-220:])
+    _cr_gone = "\n".join(_capital_ruler_md(None))
+    chk("legBE a missing face is not printed as capacity",
+        "没有读数" in _cr_gone and "2,000 万装得下" in _cr_gone, _cr_gone[-160:])
 
     print("selftest:", "PASS %d/%d" % (ok, total) if ok == total else "FAIL %d/%d" % (ok, total))
     return 0 if ok == total else 1
