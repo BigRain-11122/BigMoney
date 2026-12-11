@@ -1,13 +1,13 @@
-generated 2026-12-11T20:44:00+08:00
+generated 2026-12-11T22:12:06+08:00
 evidence_cutoff 2026-12-11
 
-银行 33 张卡 · 队列 37 格 · 已答 32 / 在飞 0 / 未取 0 / 数据阻塞 1 / 悬空 0 / 答了但证不出 0
+银行 35 张卡 · 队列 37 格 · 已答 33 / 在飞 0 / 未取 1 / 数据阻塞 1 / 悬空 0 / 答了但证不出 0
 
-供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 34 张卡」。
+供给判词 = 有题可取（未取 1 + 在飞 0）。
 
 另有 2 张卡的队列格是死通道（dca_calendar_day_sensitivity, execution_line_1pct_vs_5pct），但它们自己的答案面在盘上，所以按已答记；这些格子需要清理或退役，否则下一轮还会有人把它读成「在飞」。
 
-朴素读法会把 32 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 32 张。
+朴素读法会把 33 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 33 张。
 
 | 卡 | 银行状态 | 格状态 | 判词 | 完成 |
 |---|---|---|---|---|
@@ -44,6 +44,8 @@ evidence_cutoff 2026-12-11
 | dca_money_weighted_vs_index | answered | - | DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX | - |
 | dca_calendar_day_sensitivity | answered | blocked | DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER | - |
 | execution_line_1pct_vs_5pct | answered | blocked | WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS | - |
+| return_skew_seventh_factor | answered | - | NO_GAIN | - |
+| factor_family_saturation | open | - | - | - |
 
 队列里不属于银行的格 13 个——赚钱线（基差 carry/容量/时点）全在这一侧，银行里一张都没有，所以银行答完 18 张也不等于研究面见底。
 

@@ -18580,7 +18580,17 @@ def _finish() -> int:
             # recomputes each rung's verdict from the stored faces and the ladder aggregate
             # from the target rung, so a moved ladder or a drifted rung face goes red here.
             ("the capacity ladder's year gate survives in excess",
-             [sys.executable, "scripts/etf_book_ladder_benchmark_ruler.py", "check"])):
+             [sys.executable, "scripts/etf_book_ladder_benchmark_ruler.py", "check"]),
+            # r2773: the seven-question gate judges every face around it and had no leg here,
+            # so the only thing that would notice it rotting was a person (the r2220 class).
+            # Its check re-derives the verdict and the two printed dates off the face.
+            ("the seven-question preflight gate re-derives its own verdict",
+             [sys.executable, "scripts/etf_book_preflight.py", "check"]),
+            # r2773: the seventh-factor arm decides whether return_skew belongs in the book.
+            # Its check re-derives the verdict from the stored readings and refuses a face
+            # whose baseline no longer reproduces the published nobond_vt08 entry_lag1 CAGR.
+            ("the seventh-factor arm re-derives NO_GAIN off the published baseline",
+             [sys.executable, "scripts/etf_skew_seventh_factor.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

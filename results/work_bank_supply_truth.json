@@ -1,20 +1,21 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-11T20:44:00+08:00",
- "bank_items": 33,
+ "generated": "2026-12-11T22:12:06+08:00",
+ "bank_items": 35,
  "queue_cells": 37,
  "counts": {
-  "ANSWERED": 32,
-  "BLOCKED": 1
+  "ANSWERED": 33,
+  "BLOCKED": 1,
+  "UNTAKEN": 1
  },
  "supply": {
-  "has_work_to_take": false,
-  "untaken": 0,
+  "has_work_to_take": true,
+  "untaken": 1,
   "in_flight": 0,
-  "answered": 32,
+  "answered": 33,
   "answered_unproven": 0,
-  "read_as_in_flight_if_naive": 32
+  "read_as_in_flight_if_naive": 33
  },
  "rows": [
   {
@@ -412,6 +413,30 @@
    "result": "results/bench_execution_line_1pct_vs_5pct.json",
    "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
    "evidence": "inline answer + 3/3 evidence file(s) on disk"
+  },
+  {
+   "id": "return_skew_seventh_factor",
+   "bank_status": "answered",
+   "cell_status": null,
+   "stale_cell": null,
+   "state": "ANSWERED",
+   "verdict": "NO_GAIN",
+   "finished": null,
+   "result": null,
+   "question": "书的六个打分面里没有收益偏度。同一面板的 84 个因子面上 return_skew 的 20 日持有期 IC -0.0462（第 4 强，n=1551），且它读的是分布形状、不是位置或尺度。把它以 -1 号作第 7 个面加进书里，在唯一可执行口径（次日开盘、8% 波动目标、20 日调仓、持 5 名、10bp/边）下，全窗年化/夏普/最差年/样本外是否变好？",
+   "evidence": "inline answer + 2/2 evidence file(s) on disk"
+  },
+  {
+   "id": "factor_family_saturation",
+   "bank_status": "open",
+   "cell_status": null,
+   "stale_cell": null,
+   "state": "UNTAKEN",
+   "verdict": null,
+   "finished": null,
+   "result": null,
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "evidence": null
   }
  ],
  "off_bank": [

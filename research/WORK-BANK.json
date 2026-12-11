@@ -1546,6 +1546,122 @@
     },
     "spawn_note": "基线与发布 nobond_vt08 lag1 逐点一致（10.35%）；首版把 |Δw|≈1e-12 的浮点残差也计成一日腿，3 日臂中位读 1，加 MATERIAL=1e-6 门槛后中位 3"
    }
+  },
+  {
+   "id": "return_skew_seventh_factor",
+   "question": "书的六个打分面里没有收益偏度。同一面板的 84 个因子面上 return_skew 的 20 日持有期 IC -0.0462（第 4 强，n=1551），且它读的是分布形状、不是位置或尺度。把它以 -1 号作第 7 个面加进书里，在唯一可执行口径（次日开盘、8% 波动目标、20 日调仓、持 5 名、10bp/边）下，全窗年化/夏普/最差年/样本外是否变好？",
+   "type": "factor_arm",
+   "rule": "composite_score_signs_swap",
+   "products": [
+    "bond-free ETF universe (equity + commodity + convertible)"
+   ],
+   "params": {
+    "book": "nobond_vt08 (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, cost 10bp/side)",
+    "base_signs": {
+     "mom_12_1": 1.0,
+     "price_position": 1.0,
+     "drawdown_60": 1.0,
+     "adx_14": 1.0,
+     "vol_60": -1.0,
+     "intraday_range": -1.0
+    },
+    "arm_adds": {
+     "return_skew": -1.0
+    },
+    "engine": "scripts/etf_composite_pf.py::build_score (same function, swapped table)"
+   },
+   "cost_bp_side": 10.0,
+   "target_vol": 0.08,
+   "crit": {
+    "REPRO_pp_max": 0.01,
+    "H1_cagr_gain_pp_min": 0.5,
+    "H2_sharpe_not_lower": true,
+    "H3_worst_year_loss_pp_max": 1.0,
+    "H4_oos_cagr_not_lower": true
+   },
+   "target_edge_pp": 0.5,
+   "exit_axis": "rebalance schedule (rebal=20); no stop -- the arm changes the score, not the exit",
+   "decides": "六因子是否就是这本书的终点；若第 4 强的形状因子加上去反而更差，则风险/分布族已饱和，下一问应转向别的族或别的资产，而不是继续往打分里塞风险读数",
+   "data_ready": "ETF 日线面板（D3 绿）+ results/factor_ic.json 的 84 面 IC 表 + results/etf_nobond_vt.json 的已发布基线臂",
+   "raised_by": "块面看板 W1_supply 红（no open question left）；84 面 IC 表里第 4 强的面从未进入这本书",
+   "status": "answered",
+   "queued_at": "2026-12-11T22:10:00+08:00",
+   "proposed_by": "bm-c",
+   "round": "r2773",
+   "answered_by": "bm-c",
+   "answered_round": "r2773",
+   "answered_at": "2026-12-11T22:26:00+08:00",
+   "verdict": "NO_GAIN",
+   "answer": {
+    "result": "results/etf_skew_seventh_factor.json",
+    "page": "research/ETF_SKEW_SEVENTH_FACTOR.md",
+    "tool": "scripts/etf_skew_seventh_factor.py",
+    "verdict": "NO_GAIN",
+    "reading": "REPRO=0.00pp（基线臂逐位复现已发布 nobond_vt08 次日开盘年化 10.35%）。加偏度后：全窗 10.35%→8.02%（-2.33pp，H1 线 +0.50pp 反向）、夏普 1.019→0.836、最大回撤 -9.86%→-17.53%、最差年 +2.78%→-11.33%（2022 年，-14.10pp）、样本外 18.75%→16.04%。1,682 根 bar、85 个调仓决策。",
+    "readings": {
+     "base": {
+      "cagr": 0.1035,
+      "sharpe": 1.019,
+      "maxdd": -0.0986,
+      "worst_year": 0.027792,
+      "oos_cagr": 0.1875,
+      "turnover": 1.0712
+     },
+     "plus_skew": {
+      "cagr": 0.0802,
+      "sharpe": 0.836,
+      "maxdd": -0.1753,
+      "worst_year": -0.11325,
+      "oos_cagr": 0.1604,
+      "turnover": 1.0573
+     },
+     "repro_gap_pp": 0.0,
+     "mean_daily_score_rank_corr": 0.8965,
+     "identical_top5_decision_share": 0.0235,
+     "decision_count": 85
+    },
+    "why": "偏度与 vol_60/drawdown_60 同为风险读数：加进去等于把风险族权重从 2/6 提到 3/7，书的选股从『趋势好且不太贵』偏向『最不危险的五个』。2022 年这一偏向把它从 +3.15% 拖到 -11.33%——风险族在这个打分里已经饱和，第 7 个风险读数只稀释了动量与位置。"
+   }
+  },
+  {
+   "id": "factor_family_saturation",
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "type": "factor_arm",
+   "rule": "composite_score_family_scan",
+   "products": [
+    "bond-free ETF universe (equity + commodity + convertible)"
+   ],
+   "params": {
+    "book": "nobond_vt08 (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, cost 10bp/side)",
+    "engine": "scripts/etf_composite_pf.py::build_score (same function, swapped table)",
+    "families": {
+     "path": "ma_bias_20 (+0.0300 IC h10)",
+     "volume": "up_day_ratio_20 (+0.0282 IC h20)",
+     "extreme": "extreme_freq_20 (-0.0381 IC h20)",
+     "relative_strength": "rs_20_csi300 (+0.0287 IC h10)"
+    },
+    "note": "每族单独加（一次一族），不与彼此组合——组合后再判会重犯 r2605『格子的个数不是证据的个数』"
+   },
+   "cost_bp_side": 10.0,
+   "target_vol": 0.08,
+   "crit": {
+    "REPRO_pp_max": 0.01,
+    "H1_at_least_one_family_cagr_gain_pp_min": 0.5,
+    "H2_that_family_sharpe_not_lower": true,
+    "H3_that_family_worst_year_loss_pp_max": 1.0,
+    "H4_oos_cagr_not_lower": true,
+    "H5_all_families_fail": "书记载『六因子已饱和』并关闭这条线，不再往打分里加面"
+   },
+   "target_edge_pp": 0.5,
+   "exit_axis": "rebalance schedule (rebal=20); no stop -- the arm changes the score, not the exit",
+   "decides": "书的打分面是否就此定稿为六面；若全族都不过，则后续改进只能来自宇宙、成本、执行或资产类别，而不是更多因子",
+   "data_ready": "ETF 日线面板（D3 绿）+ results/factor_ic.json（四族 IC 均已测）+ results/etf_skew_seventh_factor.json 的臂机制（同脚本可扩族）",
+   "raised_by": "r2773 第七因子负结论直接推出：风险族饱和之后，剩下的族必须一次一族的量，不能继续凭 IC 表往里塞",
+   "status": "queued",
+   "queued_at": "2026-12-11T22:14:05+08:00",
+   "proposed_by": "bm-c",
+   "round": "r2773",
+   "power_note": "决策卡不是寻利卡：它决定这本书的最终形态。0.5pp 线取目标边际 1.0pp 的一半——低于半条线的增益不足以让一张已经上线的书换打分表。四族共用同一条复现门与同一批决策日。"
   }
  ],
  "updated": "2026-12-11"

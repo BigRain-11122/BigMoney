@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T20:05:13+08:00",
+ "generated": "2026-12-11T22:12:27+08:00",
  "version": "1.0",
  "target_edge_pp": 5.0,
  "blocks": 26,
@@ -114,7 +114,7 @@
     "data-quality-checker"
    ],
    "status": "GREEN",
-   "detail": "21.8h old",
+   "detail": "23.9h old",
    "cadence_h": 168,
    "on_red": "转债类格子停",
    "auto_fix": "python scripts/cb_dual_low.py fetch"
@@ -144,7 +144,7 @@
     "data-quality-checker"
    ],
    "status": "GREEN",
-   "detail": "12.3h old",
+   "detail": "14.4h old",
    "cadence_h": 24,
    "on_red": "无法判断数据是否停更",
    "auto_fix": "python scripts/data_lane_freshness.py run"
@@ -160,7 +160,7 @@
     "gate-rigor"
    ],
    "status": "GREEN",
-   "detail": "keys ok, 4.9h old",
+   "detail": "keys ok, 1.6h old",
    "cadence_h": 24,
    "on_red": "研究线断供",
    "auto_fix": "python scripts/bench_hub.py --selftest"
@@ -175,7 +175,7 @@
     "quant-backtest-gate"
    ],
    "status": "GREEN",
-   "detail": "7.4h old",
+   "detail": "9.6h old",
    "cadence_h": 1,
    "on_red": "执行器死→检查计划任务 Bigmoney-StrategyBench",
    "auto_fix": "python scripts/bench_hub.py --next"
@@ -191,7 +191,7 @@
     "gate-rigor"
    ],
    "status": "GREEN",
-   "detail": "keys ok, 7.4h old",
+   "detail": "keys ok, 9.6h old",
    "cadence_h": 24,
    "on_red": "判决不可信",
    "auto_fix": "python scripts/bench_power.py"
@@ -206,7 +206,7 @@
     "quant-backtest-gate"
    ],
    "status": "GREEN",
-   "detail": "7.4h old",
+   "detail": "9.6h old",
    "cadence_h": 12,
    "on_red": "旧结论可能在漂移而无人知",
    "auto_fix": "python scripts/bench_revalidate.py"
@@ -221,7 +221,7 @@
     "quant-backtest-gate"
    ],
    "status": "GREEN",
-   "detail": "keys ok, 52.7h old",
+   "detail": "keys ok, 54.9h old",
    "cadence_h": 168,
    "on_red": "发布数字不可引用",
    "auto_fix": "python scripts/bench_audit_fut_trend.py"
@@ -236,7 +236,7 @@
     "position-sizer"
    ],
    "status": "GREEN",
-   "detail": "13.0h old",
+   "detail": "15.2h old",
    "cadence_h": 24,
    "on_red": "生产书不可复现",
    "auto_fix": null
@@ -267,7 +267,7 @@
     "position-sizer"
    ],
    "status": "GREEN",
-   "detail": "13.8h old",
+   "detail": "15.9h old",
    "cadence_h": 72,
    "on_red": "不知道能装多少钱",
    "auto_fix": null
@@ -282,7 +282,7 @@
     "drawdown-circuit-breaker"
    ],
    "status": "GREEN",
-   "detail": "39.8h old",
+   "detail": "41.9h old",
    "cadence_h": 72,
    "on_red": "风控盲区",
    "auto_fix": "python scripts/etf_book_tearsheet.py run"
@@ -297,7 +297,7 @@
     "cost-ledger"
    ],
    "status": "GREEN",
-   "detail": "verdict=PASS, 12.3h old",
+   "detail": "verdict=PASS, 14.4h old",
    "cadence_h": 24,
    "on_red": "账面不可信",
    "auto_fix": null
@@ -312,7 +312,7 @@
     "cost-ledger"
    ],
    "status": "GREEN",
-   "detail": "4.9h old",
+   "detail": "1.6h old",
    "cadence_h": 24,
    "on_red": "无法复盘",
    "auto_fix": null
@@ -327,7 +327,7 @@
     "session-handoff"
    ],
    "status": "GREEN",
-   "detail": "75 files, newest 1.3h",
+   "detail": "75 files, newest 3.4h",
    "cadence_h": 24,
    "on_red": "读者看不到今天发生了什么",
    "auto_fix": null
@@ -342,7 +342,7 @@
     "signal-postmortem"
    ],
    "status": "GREEN",
-   "detail": "7.4h old",
+   "detail": "9.6h old",
    "cadence_h": 72,
    "on_red": "同一个坑会再踩",
    "auto_fix": "python scripts/bench_power.py"
@@ -357,7 +357,7 @@
     "fleet-ops"
    ],
    "status": "GREEN",
-   "detail": "0.4h old",
+   "detail": "0.3h old",
    "cadence_h": 24,
    "on_red": "CEO 看到的是旧数",
    "auto_fix": null
@@ -372,7 +372,7 @@
     "fleet-ops"
    ],
    "status": "GREEN",
-   "detail": "board 0.0h old",
+   "detail": "board 0.9h old",
    "cadence_h": 1,
    "on_red": "整条线可能在空转",
    "auto_fix": "python scripts/block_board.py --fix-safe"
@@ -419,7 +419,7 @@
     "fleet-ops"
    ],
    "status": "RED",
-   "detail": "diff is 279.2h old (max 168h) -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 404.6h old, diff 279.2h old",
+   "detail": "diff is 281.4h old (max 168h) -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 406.7h old, diff 281.4h old",
    "cadence_h": 24,
    "on_red": "读 reason：GAPS=按契约索取；peer has not spoken N h=对端沉默、本机无活可清，等对端重新出清单（禁把旧快照重算当验证）",
    "auto_fix": null
@@ -434,7 +434,7 @@
     "fleet-ops"
    ],
    "status": "N/A",
-   "detail": "duty 0.0% < floor 60.0% but nothing was offered (units=0, waiting=0, STATE.verdict=STARVED) -- the floor has no work to measure, so supply is the open question, not duty (0.0h old)",
+   "detail": "duty 0.0% < floor 60.0% but nothing was offered (units=0, waiting=0, STATE.verdict=STARVED) -- the floor has no work to measure, so supply is the open question, not duty (0.1h old)",
    "cadence_h": 1,
    "on_red": "看 STATE.verdict：STARVED=没有有效活可排（补 CPU-WORK 或补数据）；PARTIAL=被仲裁让路",
    "auto_fix": null

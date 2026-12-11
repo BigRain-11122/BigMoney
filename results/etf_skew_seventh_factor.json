@@ -1,0 +1,119 @@
+{
+  "schema": "etf-skew-seventh-factor/v1",
+  "evidence_cutoff": "2026-12-11",
+  "question": "The book scores six faces. results/factor_ic.json says the 4th-strongest face on the same panel is return_skew_h20 = -0.0462, unused. Does scoring with it (sign -1) make the executable book (next-open, 8% vol target) earn more?",
+  "criteria_frozen": {
+    "REPRO_pp": 0.01,
+    "H1_min_gain_pp": 0.5,
+    "H3_tolerance_pp": 1.0,
+    "OOS_start": "2024-01-01"
+  },
+  "arms": {
+    "base_six": {
+      "mom_12_1": 1.0,
+      "price_position": 1.0,
+      "drawdown_60": 1.0,
+      "adx_14": 1.0,
+      "vol_60": -1.0,
+      "intraday_range": -1.0
+    },
+    "plus_skew": {
+      "mom_12_1": 1.0,
+      "price_position": 1.0,
+      "drawdown_60": 1.0,
+      "adx_14": 1.0,
+      "vol_60": -1.0,
+      "intraday_range": -1.0,
+      "return_skew": -1.0
+    }
+  },
+  "universe": 1550,
+  "flips_repaired": 169,
+  "published": {
+    "face": "results/etf_nobond_vt.json",
+    "arm": "nobond_vt08",
+    "entry_lag1_cagr": 0.1035,
+    "evidence_cutoff": "2026-12-10"
+  },
+  "repro_gap_pp": 0.0,
+  "base": {
+    "label": "base_six",
+    "cagr": 0.1035,
+    "sharpe": 1.019,
+    "maxdd": -0.0986,
+    "oos_cagr": 0.1875,
+    "oos_sharpe": 1.699,
+    "years": {
+      "2020": 0.063887,
+      "2021": 0.058662,
+      "2022": 0.03152,
+      "2023": 0.027792,
+      "2024": 0.128947,
+      "2025": 0.424239,
+      "2026": 0.03116
+    },
+    "bars": 1682,
+    "first": "2020-01-03",
+    "last": "2026-12-11",
+    "worst_year": 0.027792,
+    "turnover": 1.0712
+  },
+  "plus": {
+    "label": "plus_skew",
+    "cagr": 0.0802,
+    "sharpe": 0.836,
+    "maxdd": -0.1753,
+    "oos_cagr": 0.1604,
+    "oos_sharpe": 1.63,
+    "years": {
+      "2020": 0.080121,
+      "2021": 0.079117,
+      "2022": -0.11325,
+      "2023": 0.067444,
+      "2024": 0.189242,
+      "2025": 0.29785,
+      "2026": 0.002639
+    },
+    "bars": 1682,
+    "first": "2020-01-03",
+    "last": "2026-12-11",
+    "worst_year": -0.11325,
+    "turnover": 1.0573
+  },
+  "checks": {
+    "REPRO": {
+      "pass": true,
+      "reading": 0.0
+    },
+    "H1_cagr_gain_pp": {
+      "pass": false,
+      "reading": -2.33
+    },
+    "H2_sharpe_not_lower": {
+      "pass": false,
+      "reading": -0.183
+    },
+    "H3_worst_year_pp": {
+      "pass": false,
+      "reading": -14.1042
+    },
+    "H4_oos_cagr_not_lower": {
+      "pass": false,
+      "reading": -0.0271
+    }
+  },
+  "verdict": "NO_GAIN",
+  "lift": {
+    "cagr_pp": -2.33,
+    "sharpe": -0.183,
+    "worst_year_pp": -14.1042,
+    "oos_cagr": -0.0271
+  },
+  "overlap": {
+    "mean_daily_score_rank_corr": 0.8965,
+    "min_daily_score_rank_corr": -1.0,
+    "identical_top5_decision_share": 0.0235,
+    "decision_count": 85,
+    "note": "If the picks barely move, a small CAGR difference is noise, not a leg. n_dec is the count of rebalance decisions, not an evidence count (r2605)."
+  }
+}
