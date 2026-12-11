@@ -6446,11 +6446,13 @@ def admission_md(ad, last_bar=None):
                              % (ad.get("verdict"), ph["state"], float(ph.get("spread_pp") or 0.0),
                                 float(ad.get("margin_to_line") or 0.0)))
     lines += _phase_admission_md(ad.get("phase_admission"), ad, _dec)
-    lines.append("- 其它读数：%s/%s 正年｜中位 %+.2fpp｜最差年 %+.2fpp｜容量 %s"
+    # r2750: 容量不在这行印。年闸面 `books[]` 的 5% 容量是 p90 口径的另一个数
+    # (¥12,357,242)，与下面三口径块 (¥6,944,444 / p90 ¥12,019,231) 并排时，读者会
+    # 把两个数读成两条证据 (r2475/r2531 族)。整页容量只有一个来源：下一块。
+    lines.append("- 其它读数：%s/%s 正年｜中位 %+.2fpp｜最差年 %+.2fpp（容量读数见下一条，"
+                 "整页只有一个来源）"
                  % (ad.get("positive_years"), ad.get("years"), float(ad.get("median") or 0.0),
-                    float(ad.get("worst") or 0.0),
-                    ("¥%s（一日 5%%）" % format(int(ad["capacity_cny"]), ","))
-                    if ad.get("capacity_cny") else "未评估"))
+                    float(ad.get("worst") or 0.0)))
     lines += _capital_ruler_md(_capital_ruler_reading())
     if ad.get("trails_ledger"):
         lines.append("- **闸面数据停在 %s，账本已到 %s：上面这个判决不是按今天的面板算的。**"
@@ -10243,6 +10245,13 @@ def selftest():
     _cr_gone = "\n".join(_capital_ruler_md(None))
     chk("legBE a missing face is not printed as capacity",
         "没有读数" in _cr_gone and "2,000 万装得下" in _cr_gone, _cr_gone[-160:])
+    # r2750: 整页容量只有一个来源——年闸面 books[] 的 5% 容量 (fixture: ¥25,910,932)
+    # 不再出现在准入块的交读数行里；否则读者会把 p90 旧行与三口径块读成两条证据。
+    _bf_md = "\n".join(admission_md(_a, "2026-11-11"))
+    chk("legBF the admission block prints capacity from one source only",
+        "（一日 5%）" not in _bf_md and "25,910,932" not in _bf_md
+        and "容量读数见下一条" in _bf_md,
+        [l for l in _bf_md.splitlines() if "其它读数" in l][:1])
 
     print("selftest:", "PASS %d/%d" % (ok, total) if ok == total else "FAIL %d/%d" % (ok, total))
     return 0 if ok == total else 1
