@@ -18458,6 +18458,13 @@ def _finish() -> int:
             # carry that stops following the cash weight goes red here.
             ("the book's cash sleeve is paid the repo coupon it was never charged",
              [sys.executable, "scripts/etf_book_cash_carry.py", "check"]),
+            # r2743: the reversal face's own check is a 17-minute full replay, so the
+            # smoke leg runs its selftest instead -- 24 legs pinning the point-in-time
+            # industry join, the engine identity, the cost arithmetic and (new) the
+            # three-way staleness gate that keeps "inputs moved" apart from "the code
+            # disagrees with itself" (r2611/r2475 family).
+            ("the reversal face can tell a moved panel from a broken ruler",
+             [sys.executable, "scripts/stock_industry_neutral_reversal.py", "--selftest"]),
             # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
             # rate whose standard error is about its own size. This leg asks whether the
             # forward ledger keeps holding the dropped legs -- reading the held book

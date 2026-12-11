@@ -57,6 +57,7 @@ Honest limits
   restricted to names still listed today -- delisted stocks are absent, which
   biases every arm upward and reversal/industry arms unevenly.
 """
+import hashlib
 import importlib.util
 import io
 import json
@@ -375,6 +376,7 @@ def build(with_holdings=True, quiet=False):
     out = {
         "generated": pd.Timestamp.now().isoformat(timespec="seconds"),
         "evidence_cutoff": str(close.index[-1].date()),
+        "panel_digest": _panel_digest(close, openp, vol),
         "panel": {"names": int(close.shape[1]), "bars": int(close.shape[0]),
                   "first": str(close.index.min().date()), "last": str(close.index.max().date())},
         "params": {
@@ -411,12 +413,77 @@ def _pub(x):
     return round(float(x), PUB_PREC)
 
 
+def _panel_digest(close, openp, vol):
+    """Content fingerprint of the panel the readings were priced on (r2611).
+
+    The updater keeps writing names for hours after a `run`, so the cutoff alone
+    cannot tell "inputs moved" from "the code is non-deterministic".  Hash the
+    matrices themselves -- NaN normalised to one sentinel so a rewrite that
+    changes nothing hashes the same.
+    """
+    h = hashlib.sha256()
+    for name, df in (("close", close), ("open", openp), ("vol", vol)):
+        h.update(name.encode("ascii"))
+        h.update(str(list(df.shape)).encode("ascii"))
+        h.update("\x1f".join(df.columns.astype(str)).encode("utf-8"))
+        a = np.ascontiguousarray(df.to_numpy(dtype="float64", copy=True))
+        a[~np.isfinite(a)] = -1.0e308
+        h.update(a.tobytes())
+    return h.hexdigest()[:16]
+
+
+def _stale_reason(pub, cur):
+    """Return (kind, msg) when the two faces are not comparable, else None.
+
+    STALE_CUTOFF   the panel grew another bar
+    STALE_CONTENT  same cutoff, but the panel bytes underneath moved
+    Legacy faces without a digest stay comparable (backward compatible).
+    """
+    pc, cc = pub.get("evidence_cutoff"), cur.get("evidence_cutoff")
+    if pc != cc:
+        return ("STALE_CUTOFF", "evidence_cutoff %s -> %s" % (pc, cc))
+    pd, cd = pub.get("panel_digest"), cur.get("panel_digest")
+    if pd and cd and pd != cd:
+        return ("STALE_CONTENT",
+                "panel moved under the same cutoff %s (%s -> %s) -- the updater "
+                "filled names after publish; re-run to republish" % (cc, pd, cd))
+    return None
+
+
+def panel_check():
+    """Cheap gate: has the panel under the published face moved? (r2743)
+
+    I/O only -- no replay.  A full `check` re-derives the entire book (~17 min),
+    which cannot be a per-round chain tax; this reads the panel, stamps its
+    digest and lets the chain pay one `run` only when the panel really moved.
+    """
+    pub = json.load(io.open(OUT_JSON, encoding="utf-8"))
+    prices = SC.load_universe()
+    close = pd.DataFrame({s: p["close"] for s, p in prices.items()}).sort_index().replace(0.0, np.nan)
+    openp = pd.DataFrame({s: p["open"] for s, p in prices.items()}).sort_index()
+    vol = pd.DataFrame({s: p["volume"] for s, p in prices.items()}).sort_index()
+    cur = {"evidence_cutoff": str(close.index[-1].date()),
+           "panel_digest": _panel_digest(close, openp, vol)}
+    stale = _stale_reason(pub, cur)
+    if stale is not None:
+        print("STALE: %s" % stale[1])
+        return 3
+    print("panel OK: cutoff=%s digest=%s names=%d bars=%d"
+          % (cur["evidence_cutoff"], cur["panel_digest"], close.shape[1], close.shape[0]))
+    return 0
+
+
 def check():
     pub = json.load(io.open(OUT_JSON, encoding="utf-8"))
     cur = build(with_holdings=False, quiet=True)
     drift = []
-    if pub.get("evidence_cutoff") != cur["evidence_cutoff"]:
-        drift.append("STALE: evidence_cutoff %s -> %s" % (pub.get("evidence_cutoff"), cur["evidence_cutoff"]))
+    stale = _stale_reason(pub, cur)
+    if stale is not None:
+        # Inputs moved: not a defect, the chain's cue to re-derive (r1850/r2475).
+        # rc=3 so a driver can tell heal from red.
+        print("STALE: %s" % stale[1])
+        print("check STALE (%s) -- re-run `run` to republish against the new panel" % stale[0])
+        return 3
     pmap = {r["label"]: r for r in pub["runs"]}
     cmap = {r["label"]: r for r in cur["runs"]}
     for lbl, r in cmap.items():
@@ -631,6 +698,29 @@ def _selftest():
     leg("L18 cost: equity drops by exactly one side of cost",
         abs(float(eq_series.iloc[-1]) - (1.0 - SC.COST)) < 1e-12)
 
+    # L19-L24: the staleness gate keeps three questions apart (r2611/r2475).
+    c1 = pd.DataFrame([[1.0, np.nan], [2.0, 3.0]], index=idx[:2], columns=["A", "B"])
+    c2 = c1.copy()
+    leg("L19 digest: identical panels hash the same",
+        _panel_digest(c1, c1, c1) == _panel_digest(c2, c2, c2))
+    c3 = c1.copy()
+    c3.iloc[0, 0] = 1.000001
+    leg("L20 digest: one-cell change moves it",
+        _panel_digest(c1, c1, c1) != _panel_digest(c3, c1, c1))
+    r21 = _stale_reason({"evidence_cutoff": "2026-12-10", "panel_digest": "aaaa"},
+                        {"evidence_cutoff": "2026-12-10", "panel_digest": "bbbb"})
+    leg("L21 gate: same cutoff + moved panel -> STALE_CONTENT (not MISMATCH)",
+        r21 is not None and r21[0] == "STALE_CONTENT")
+    r22 = _stale_reason({"evidence_cutoff": "2026-12-09", "panel_digest": "aaaa"},
+                        {"evidence_cutoff": "2026-12-10", "panel_digest": "aaaa"})
+    leg("L22 gate: cutoff move -> STALE_CUTOFF", r22 is not None and r22[0] == "STALE_CUTOFF")
+    leg("L23 gate: identical faces -> comparable",
+        _stale_reason({"evidence_cutoff": "2026-12-10", "panel_digest": "a"},
+                      {"evidence_cutoff": "2026-12-10", "panel_digest": "a"}) is None)
+    leg("L24 gate: legacy face without digest stays comparable",
+        _stale_reason({"evidence_cutoff": "2026-12-10"},
+                      {"evidence_cutoff": "2026-12-10", "panel_digest": "a"}) is None)
+
     print("\nselftest %d/%d PASS" % (ok, ok + len(fail)))
     if fail:
         print("FAILED:", fail)
@@ -647,11 +737,13 @@ def main(argv):
         return 0
     if argv[0] == "check":
         return check()
+    if argv[0] in ("panel-check", "panel_check"):
+        return panel_check()
     if argv[0] == "render":
         return render()
     if argv[0] == "--selftest" or argv[0] == "selftest":
         return _selftest()
-    print("usage: run | check | render | --selftest")
+    print("usage: run | check | panel-check | render | --selftest")
     return 2
 
 

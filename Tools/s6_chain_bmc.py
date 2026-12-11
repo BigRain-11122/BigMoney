@@ -1255,6 +1255,16 @@ LEGS = [
     ("cash_carry",
      ["python", "scripts/etf_book_cash_carry.py", "check"],
      ["python", "scripts/etf_book_cash_carry.py", "run"]),
+    # r2743: the r2742 face answered "is the A-share reversal edge stock selection
+    # or industry rotation" on a panel that kept filling names for three hours
+    # after publish -- 30 readings moved while evidence_cutoff stood still, and the
+    # old check read all 30 as defects (r2611 family: the ruler measured the wrong
+    # thing). The face now stamps a panel digest and panel-check answers the only
+    # question the chain needs; a full re-derive is paid once, only when the panel
+    # really moved. rc=3 STALE -> one `run`; rc=0 -> nothing to do.
+    ("industry_neutral_reversal_panel",
+     ["python", "scripts/stock_industry_neutral_reversal.py", "panel-check"],
+     ["python", "scripts/stock_industry_neutral_reversal.py", "run"]),
     # r1921: the supply floor refused four candidates with one sentence -- "phase spread wider
     # than the distance to the line" -- measured on FIVE weekly starts, and nothing had ever
     # asked whether five is enough. This face deepens the same generator (same anchor, same
