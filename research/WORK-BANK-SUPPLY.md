@@ -1,17 +1,13 @@
-generated 2026-12-11T14:55:55+08:00
+generated 2026-12-11T20:05:13+08:00
 evidence_cutoff 2026-12-11
 
-银行 32 张卡 · 队列 36 格 · 已答 27 / 在飞 1 / 未取 0 / 数据阻塞 1 / 悬空 0 / 答了但证不出 3
+银行 33 张卡 · 队列 36 格 · 已答 31 / 在飞 0 / 未取 1 / 数据阻塞 1 / 悬空 0 / 答了但证不出 0
 
-供给判词 = 有题可取（未取 0 + 在飞 1）。
+供给判词 = 有题可取（未取 1 + 在飞 0）。
 
-另有 3 张卡在银行里写着「已答」但证据读不出来。它们**不算可取**——重做一遍已答的题比修一个指针贵得多——但也不是干净，逐张点名它的指针：
+另有 1 张卡的队列格是死通道（dca_calendar_day_sensitivity），但它们自己的答案面在盘上，所以按已答记；这些格子需要清理或退役，否则下一轮还会有人把它读成「在飞」。
 
-* `rebal10_capacity_at_capital` — the card names no evidence file/token
-* `card12_capacity_toll_at_floor` — evidence pointer is not a file path (bm-c)
-* `dca_money_weighted_vs_index` — evidence pointer is not a file path (bm-c)
-
-朴素读法会把 28 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 28 张。
+朴素读法会把 31 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 31 张。
 
 | 卡 | 银行状态 | 格状态 | 判词 | 完成 |
 |---|---|---|---|---|
@@ -43,10 +39,11 @@ evidence_cutoff 2026-12-11
 | basis_timing_timing_vs_exposure | answered | - | IF +6.20% vs 1.48%（+4.72pp，移位 p=0.008）、IH +5.07% vs 1.42%（+3.65pp，p=0.056）两条腿过判；IC +3.05% vs 1.04%（+2.01pp，p=0.416）与 IM +1.01% vs -0.29%（+1.30pp，p=0.552）只是减仓，挑日子的信息量测不出来。当年过判的 IC/IM 恰是扛不住对照的两条。 | - |
 | minute_intraday_momentum_payoff | answered | done | NO_EDGE_AFTER_COST | 2026-12-03T18:39:27 |
 | fut_trend_volfilter | answered | done | FILTER_NO_EFFECT | 2026-12-09T04:35:20 |
-| rebal10_capacity_at_capital | answered | - | - | - |
+| rebal10_capacity_at_capital | answered | - | ARM_UNDECIDABLE_AT_20M | - |
 | card12_capacity_toll_at_floor | answered | - | - | - |
-| dca_money_weighted_vs_index | answered | - | - | - |
-| dca_calendar_day_sensitivity | queued | failed | - | - |
+| dca_money_weighted_vs_index | answered | - | DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX | - |
+| dca_calendar_day_sensitivity | answered | blocked | DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER | - |
+| execution_line_1pct_vs_5pct | open | - | - | - |
 
 队列里不属于银行的格 13 个——赚钱线（基差 carry/容量/时点）全在这一侧，银行里一张都没有，所以银行答完 18 张也不等于研究面见底。
 

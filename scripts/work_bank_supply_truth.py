@@ -97,6 +97,39 @@ def _quote_candidates(quote):
     return out
 
 
+# The card format that r2735 onwards uses carries a structured `answer` object
+# (result / page / qa / verdict / reading) instead of a hand-written
+# `answered_by` path. Those keys are the evidence; `answered_by` on the same
+# rows is the signature ("bm-c"), and a signature is not a file path.
+_ANSWER_PATH_KEYS = ("result", "page", "doc", "qa", "face", "evidence")
+
+
+def _answer_block(item):
+    ans = item.get("answer")
+    return ans if isinstance(ans, dict) else None
+
+
+def _answer_paths(item):
+    ans = _answer_block(item)
+    if not ans:
+        return []
+    out = []
+    for k in _ANSWER_PATH_KEYS:
+        for s in _split_sources(ans.get(k)):
+            if _is_path_like(s) and s not in out:
+                out.append(s)
+    return out
+
+
+def _verdict_of(item):
+    ans = _answer_block(item)
+    if ans is not None and ans.get("verdict"):
+        return ans.get("verdict")
+    if ans is None and isinstance(item.get("answer"), str):
+        return item.get("answer")
+    return item.get("answered_quote")
+
+
 def _paths_of(item):
     raw = [item.get("answered_by"), item.get("answer_pointer"), item.get("evidence")]
     paths = []
@@ -104,6 +137,9 @@ def _paths_of(item):
         for s in _split_sources(r):
             if _is_path_like(s) and s not in paths:
                 paths.append(s)
+    for s in _answer_paths(item):
+        if s not in paths:
+            paths.append(s)
     return paths
 
 
@@ -139,8 +175,13 @@ def _evidence_check(item, root=None):
     base = root or ROOT
     paths = _paths_of(item)
     quotes = _quote_candidates(item.get("answered_quote"))
-    inline = item.get("answer")
-    inline = inline.strip() if isinstance(inline, str) else ""
+    answer = item.get("answer")
+    block = _answer_block(item)
+    if block is not None:
+        # a structured answer block is itself the claim; its files are the proof
+        inline = json.dumps(block, ensure_ascii=False)
+    else:
+        inline = answer.strip() if isinstance(answer, str) else ""
     existing = [p for p in paths if os.path.exists(os.path.join(base, p))]
 
     if paths and quotes:
@@ -185,6 +226,15 @@ def classify(item, cell, root=None):
         st = (cell.get("status") or "").lower()
         if st == "done":
             return ANSWERED, cell.get("verdict"), None
+        if st == "blocked" and (item.get("status") or "").lower() == ANSWERED_STATE:
+            # A blocked cell is a dead channel, not a live one (r2767: the DCA
+            # day-offset card was answered on its own face at 15:08 while the
+            # generic cell gave up after 2 attempts at 15:14). Only the bank's
+            # own claim plus evidence on disk overturns it -- a pending or
+            # running cell still wins, because that one may really be moving.
+            ok, detail = _evidence_check(item, root)
+            if ok:
+                return ANSWERED, _verdict_of(item), detail
         if st in IN_FLIGHT_CELL_STATES:
             return IN_FLIGHT, None, None
         return IN_FLIGHT, None, None  # unknown cell state: treat as still moving
@@ -195,7 +245,7 @@ def classify(item, cell, root=None):
     if status == ANSWERED_STATE:
         ok, detail = _evidence_check(item, root)
         if ok:
-            return ANSWERED, item.get("answered_quote") or item.get("answer"), detail
+            return ANSWERED, _verdict_of(item), detail
         return ANSWERED_UNPROVEN, None, detail
     if status in OPEN_BANK_STATES:
         return UNTAKEN, None, None
@@ -214,10 +264,14 @@ def build(bank, queue, root=None):
         cid = item.get("id")
         cell = cells.get(cid)
         state, verdict, evidence = classify(item, cell, root=root)
+        stale_cell = None
+        if state == ANSWERED and (cell or {}).get("status") == "blocked":
+            stale_cell = "blocked"
         rows.append({
             "id": cid,
             "bank_status": item.get("status"),
             "cell_status": (cell or {}).get("status"),
+            "stale_cell": stale_cell,
             "state": state,
             "verdict": verdict if verdict is not None else (cell or {}).get("verdict"),
             "finished": (cell or {}).get("finished"),
@@ -287,6 +341,12 @@ def render(report):
     else:
         lines.append("供给判词 = 有题可取（未取 %d + 在飞 %d）。" % (s["untaken"], s["in_flight"]))
     lines.append("")
+    stale = [r for r in report["rows"] if r.get("stale_cell")]
+    if stale:
+        lines.append("另有 %d 张卡的队列格是死通道（%s），但它们自己的答案面在盘上，所以按已答记；"
+                     "这些格子需要清理或退役，否则下一轮还会有人把它读成「在飞」。"
+                     % (len(stale), ", ".join(r["id"] for r in stale)))
+        lines.append("")
     unproven = [r for r in report["rows"] if r["state"] == ANSWERED_UNPROVEN]
     if unproven:
         lines.append("另有 %d 张卡在银行里写着「已答」但证据读不出来。它们**不算可取**——重做一遍"
@@ -452,6 +512,43 @@ def selftest():
     checks.append(("an inline answer with a missing evidence file is unproven, named",
                    rb["rows"][0]["state"] == ANSWERED_UNPROVEN
                    and "qa/gone.md" in (rb["rows"][0]["evidence"] or "")))
+
+    # r2767: the card format from r2735 onwards carries a structured `answer`
+    # object, and its `answered_by` is the signature ("bm-c"), not a path. The
+    # reader used to look only at answered_by/answer_pointer/evidence, so three
+    # finished cards read as "answered but unproven" while their faces sat on disk.
+    struct = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                         "answered_by": "bm-c",
+                         "answer": {"result": "results/note.md",
+                                    "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER"}}]}
+    rs = build(struct, {"cells": []}, root=d)
+    checks.append(("a structured answer block proves itself from answer.result",
+                   rs["rows"][0]["state"] == ANSWERED))
+    checks.append(("the signature in answered_by is not used as evidence",
+                   rs["rows"][0]["state"] == ANSWERED
+                   and "bm-c" not in (rs["rows"][0]["evidence"] or "")))
+    checks.append(("the verdict is read from the answer block, not the whole dict",
+                   rs["rows"][0]["verdict"] == "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER"))
+
+    # r2767: a blocked cell is a dead channel (the generic cell gave up after 2
+    # attempts) while the card was answered on a face of its own. It must not be
+    # read as in flight, and the dead cell must still be named for clean-up.
+    stalled = build(struct, {"cells": [{"id": "pre", "status": "blocked"}]}, root=d)
+    checks.append(("a blocked cell does not hide a proven answer",
+                   stalled["rows"][0]["state"] == ANSWERED))
+    checks.append(("the dead cell is still named for clean-up",
+                   stalled["rows"][0].get("stale_cell") == "blocked"))
+    # the guard against over-fixing: a cell that may really be moving still wins
+    live = build(struct, {"cells": [{"id": "pre", "status": "running"}]}, root=d)
+    checks.append(("a running cell still wins over the bank's own claim",
+                   live["rows"][0]["state"] == IN_FLIGHT))
+    gone = {"items": [{"id": "pre", "status": ANSWERED_STATE,
+                       "answered_by": "bm-c",
+                       "answer": {"result": "results/no_such_own_face.json"}}]}
+    rg = build(gone, {"cells": []}, root=d)
+    checks.append(("a structured answer naming a missing face is unproven, named",
+                   rg["rows"][0]["state"] == ANSWERED_UNPROVEN
+                   and "no_such_own_face.json" in (rg["rows"][0]["evidence"] or "")))
 
     # r2314: the face has a reader in block_red_triage but no writer in the chain,
     # so its drift check must actually compare against a fresh build (r1282/r1850).
