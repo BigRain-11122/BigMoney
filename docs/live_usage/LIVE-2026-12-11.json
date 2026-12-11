@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T17:09:22",
+ "generated": "2026-12-11T17:39:13",
  "market": {
   "state": "RED",
   "asof": "2026-12-10",
@@ -645,7 +645,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94067.6
+    "last_append_age_min": 94097.4
    },
    {
     "family": "FUND-VALUE-P1",
@@ -653,7 +653,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94912.0
+    "last_append_age_min": 94941.9
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -661,7 +661,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91705.4
+    "last_append_age_min": 91735.2
    }
   ]
  },
@@ -1345,10 +1345,56 @@
   },
   "cash_roll": {
    "present": true,
-   "verdict": "NO_INSTRUCTION",
-   "reason": "no tenor has a quote on 2026-12-10 that matures on or before 2026-12-09",
+   "verdict": "ROLL_GC001_TODAY",
    "as_of": "2026-12-10",
-   "decision_date": "2026-12-09"
+   "decision_date": "2026-12-09",
+   "deadline": {
+    "binds": false,
+    "date": "2026-12-11",
+    "book_decided_at": "2026-12-09",
+    "reason": "the decision bar 2026-12-09 is at or behind the quote bar 2026-12-10 -- the next decision date is not printable, so only contracts that are back by the next bar are safe"
+   },
+   "window_days": 1,
+   "cash_cny": 598306.0,
+   "contract": "GC001",
+   "tenor_days": 1,
+   "net_ann_pct": 0.94,
+   "quoted_pct": 1.305,
+   "matures": "2026-12-11",
+   "placeable": {
+    "sh_cny": 500000.0,
+    "sz_cny": 98000.0,
+    "leftover_cny": 306.0,
+    "placed_cny": 598000.0,
+    "cash_cny": 598306.0
+   },
+   "worth_year_cny": -9.8,
+   "worth_window_cny": -0.1,
+   "locked_out": [
+    {
+     "contract": "GC182",
+     "quoted_pct": 1.265,
+     "tenor_days": 182,
+     "matures": "2027-06-10",
+     "late_days": 181
+    },
+    {
+     "contract": "GC091",
+     "quoted_pct": 1.29,
+     "tenor_days": 91,
+     "matures": "2027-03-11",
+     "late_days": 90
+    },
+    {
+     "contract": "GC028",
+     "quoted_pct": 1.325,
+     "tenor_days": 28,
+     "matures": "2027-01-07",
+     "late_days": 27
+    }
+   ],
+   "sentence": "the sleeve is worth 0.94%/yr net on 2026-12-10 and rolling it every day is already the best tenor that gets the cash back by 2026-12-11 -- the ladder buys -9.80 CNY a year, which is nothing -- deadline note: the decision bar 2026-12-09 is at or behind the quote bar 2026-12-10 -- the next decision date is not printable, so only contracts that are back by the next bar are safe",
+   "source_rel": "results/etf_book_cash_roll_today.json"
   }
  },
  "etf_entry_price": {

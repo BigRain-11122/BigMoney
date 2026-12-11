@@ -1,12 +1,12 @@
 {
  "face": "etf_book_cash_roll_today",
  "question": "which repo tenor does the book's uninvested sleeve roll into today, and is the answer constrained by the next decision bar?",
- "generated": "2026-12-11T01:09:55+0800",
+ "generated": "2026-12-11T17:35:11+0800",
  "panel_last_bars": {
   "GC001": "2026-12-10",
   "GC003": "2026-12-10",
   "GC004": "2026-12-10",
-  "GC007": "2026-12-09",
+  "GC007": "2026-12-10",
   "GC014": "2026-12-10",
   "GC028": "2026-12-10",
   "GC091": "2026-12-10",
@@ -17,8 +17,8 @@
  },
  "inputs": {
   "permission_face": "results\\etf_book_cut_order_gap.json",
-  "permission_sha256": "fb2232d27977f881a1398d5c1e1995e0380dd016360778ad4c2cb162d73be254",
-  "repo_panel_sha256": "5f855dd9fd5b874c8e97ea14fa7531930729e8dc7d0bb152587edec01c7583b5",
+  "permission_sha256": "adf3ace96412c275de0f9f1446ba0d3f4baa67745e3e3fcabfe790619ee9e805",
+  "repo_panel_sha256": "a161b1446aee03331e79e4acf1b4aac69c77ef211b23f9fc25a1f16b01bfef90",
   "nav_cny": 1000000.0,
   "ordered_book_cny": 401694.0,
   "cash_cny": 598306.0,
@@ -28,7 +28,13 @@
  },
  "as_of": "2026-12-10",
  "decision_date": "2026-12-09",
- "window_days": -1,
+ "window_days": 1,
+ "deadline": {
+  "binds": false,
+  "date": "2026-12-11",
+  "book_decided_at": "2026-12-09",
+  "reason": "the decision bar 2026-12-09 is at or behind the quote bar 2026-12-10 -- the next decision date is not printable, so only contracts that are back by the next bar are safe"
+ },
  "cash_cny": 598306.0,
  "placeable": {
   "sh_cny": 500000.0,
@@ -37,7 +43,32 @@
   "placed_cny": 598000.0,
   "cash_cny": 598306.0
  },
- "eligible": [],
+ "eligible": [
+  {
+   "contract": "GC001",
+   "tenor_days": 1,
+   "venue": "SH",
+   "quoted_pct": 1.305,
+   "fee_bp_per_contract": 0.1,
+   "fee_pp_per_year": 0.365,
+   "net_ann_pct": 0.94,
+   "matures": "2026-12-11",
+   "fits_before_decision": true,
+   "window_return_pct": 0.0026
+  },
+  {
+   "contract": "R-001",
+   "tenor_days": 1,
+   "venue": "SZ",
+   "quoted_pct": 1.295,
+   "fee_bp_per_contract": 0.1,
+   "fee_pp_per_year": 0.365,
+   "net_ann_pct": 0.93,
+   "matures": "2026-12-11",
+   "fits_before_decision": true,
+   "window_return_pct": 0.0025
+  }
+ ],
  "excluded_locked": [
   {
    "contract": "GC182",
@@ -49,8 +80,8 @@
    "net_ann_pct": 1.2048,
    "matures": "2027-06-10",
    "fits_before_decision": false,
-   "window_return_pct": -0.0033,
-   "locked_past_decision_days": 183
+   "window_return_pct": 0.0033,
+   "locked_past_decision_days": 181
   },
   {
    "contract": "GC091",
@@ -62,8 +93,8 @@
    "net_ann_pct": 1.1697,
    "matures": "2027-03-11",
    "fits_before_decision": false,
-   "window_return_pct": -0.0032,
-   "locked_past_decision_days": 92
+   "window_return_pct": 0.0032,
+   "locked_past_decision_days": 90
   },
   {
    "contract": "GC028",
@@ -75,8 +106,21 @@
    "net_ann_pct": 1.0643,
    "matures": "2027-01-07",
    "fits_before_decision": false,
-   "window_return_pct": -0.0029,
-   "locked_past_decision_days": 29
+   "window_return_pct": 0.0029,
+   "locked_past_decision_days": 27
+  },
+  {
+   "contract": "GC007",
+   "tenor_days": 7,
+   "venue": "SH",
+   "quoted_pct": 1.305,
+   "fee_bp_per_contract": 0.5,
+   "fee_pp_per_year": 0.2607,
+   "net_ann_pct": 1.0443,
+   "matures": "2026-12-17",
+   "fits_before_decision": false,
+   "window_return_pct": 0.0029,
+   "locked_past_decision_days": 6
   },
   {
    "contract": "GC014",
@@ -88,34 +132,8 @@
    "net_ann_pct": 1.0343,
    "matures": "2026-12-24",
    "fits_before_decision": false,
-   "window_return_pct": -0.0028,
-   "locked_past_decision_days": 15
-  },
-  {
-   "contract": "GC001",
-   "tenor_days": 1,
-   "venue": "SH",
-   "quoted_pct": 1.305,
-   "fee_bp_per_contract": 0.1,
-   "fee_pp_per_year": 0.365,
-   "net_ann_pct": 0.94,
-   "matures": "2026-12-11",
-   "fits_before_decision": false,
-   "window_return_pct": -0.0026,
-   "locked_past_decision_days": 2
-  },
-  {
-   "contract": "R-001",
-   "tenor_days": 1,
-   "venue": "SZ",
-   "quoted_pct": 1.295,
-   "fee_bp_per_contract": 0.1,
-   "fee_pp_per_year": 0.365,
-   "net_ann_pct": 0.93,
-   "matures": "2026-12-11",
-   "fits_before_decision": false,
-   "window_return_pct": -0.0025,
-   "locked_past_decision_days": 2
+   "window_return_pct": 0.0028,
+   "locked_past_decision_days": 13
   },
   {
    "contract": "R-003",
@@ -127,8 +145,8 @@
    "net_ann_pct": 0.915,
    "matures": "2026-12-13",
    "fits_before_decision": false,
-   "window_return_pct": -0.0025,
-   "locked_past_decision_days": 4
+   "window_return_pct": 0.0025,
+   "locked_past_decision_days": 2
   },
   {
    "contract": "GC003",
@@ -140,8 +158,8 @@
    "net_ann_pct": 0.91,
    "matures": "2026-12-13",
    "fits_before_decision": false,
-   "window_return_pct": -0.0025,
-   "locked_past_decision_days": 4
+   "window_return_pct": 0.0025,
+   "locked_past_decision_days": 2
   },
   {
    "contract": "GC004",
@@ -153,26 +171,56 @@
    "net_ann_pct": 0.91,
    "matures": "2026-12-14",
    "fits_before_decision": false,
-   "window_return_pct": -0.0025,
-   "locked_past_decision_days": 5
+   "window_return_pct": 0.0025,
+   "locked_past_decision_days": 3
   }
  ],
  "excluded_no_quote": [
-  {
-   "contract": "GC007",
-   "quote_bar": "2026-12-09",
-   "asked_bar": "2026-12-10"
-  },
   {
    "contract": "R-007",
    "quote_bar": "2026-12-09",
    "asked_bar": "2026-12-10"
   }
  ],
- "baseline": null,
- "best_sh": null,
- "best_sz": null,
- "verdict": "NO_INSTRUCTION",
- "reason": "no tenor has a quote on 2026-12-10 that matures on or before 2026-12-09",
+ "baseline": {
+  "contract": "GC001",
+  "tenor_days": 1,
+  "venue": "SH",
+  "quoted_pct": 1.305,
+  "fee_bp_per_contract": 0.1,
+  "fee_pp_per_year": 0.365,
+  "net_ann_pct": 0.94,
+  "matures": "2026-12-11",
+  "fits_before_decision": true,
+  "window_return_pct": 0.0026
+ },
+ "best_sh": {
+  "contract": "GC001",
+  "tenor_days": 1,
+  "venue": "SH",
+  "quoted_pct": 1.305,
+  "fee_bp_per_contract": 0.1,
+  "fee_pp_per_year": 0.365,
+  "net_ann_pct": 0.94,
+  "matures": "2026-12-11",
+  "fits_before_decision": true,
+  "window_return_pct": 0.0026
+ },
+ "best_sz": {
+  "contract": "R-001",
+  "tenor_days": 1,
+  "venue": "SZ",
+  "quoted_pct": 1.295,
+  "fee_bp_per_contract": 0.1,
+  "fee_pp_per_year": 0.365,
+  "net_ann_pct": 0.93,
+  "matures": "2026-12-11",
+  "fits_before_decision": true,
+  "window_return_pct": 0.0025
+ },
+ "worth_vs_daily_roll_cny_year": -9.8,
+ "worth_vs_daily_roll_cny_window": -0.1,
+ "verdict": "ROLL_GC001_TODAY",
+ "sentence": "the sleeve is worth 0.94%/yr net on 2026-12-10 and rolling it every day is already the best tenor that gets the cash back by 2026-12-11 -- the ladder buys -9.80 CNY a year, which is nothing -- deadline note: the decision bar 2026-12-09 is at or behind the quote bar 2026-12-10 -- the next decision date is not printable, so only contracts that are back by the next bar are safe",
  "elapsed_sec": 0.08
 }

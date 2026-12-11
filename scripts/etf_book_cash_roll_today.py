@@ -15,8 +15,11 @@ This face answers exactly that one question, from three files on disk:
 
 Rules that are not negotiable (each has a selftest leg):
 
-  * a contract opened today is never exited early, so a tenor only qualifies if its
-    maturity bar is at or before the decision date -- the cash must be raisable then;
+  * a contract opened today is never exited early, so a tenor only qualifies if its maturity
+    bar is at or before the deadline -- the cash must be raisable then.  The deadline is the
+    NEXT decision bar; when the permission face's own decision bar is already at or behind the
+    quote bar (r2763), that date is in the past and constrains nothing, and the next decision
+    date is not printable, so only contracts back by the next bar qualify;
   * the quote is that tenor's own close on the panel's last bar; if a tenor has no quote on
     that bar it is excluded and named, never ffilled from an older bar;
   * the fee is the exchange schedule in `etf_book_cash_ladder.FEE_BP`, annualised by the
@@ -85,7 +88,26 @@ def choose(cash_cny, as_of, decision_date, quotes, last_bars, fees=None):
 
     d0 = _dt.date.fromisoformat(as_of)
     d1 = _dt.date.fromisoformat(decision_date)
-    window_days = (d1 - d0).days
+    # r2763: the deadline is the NEXT decision bar, not the last one.  The permission face
+    # only carries the bar the current ticket was decided at; once the repo panel moves on,
+    # that date is behind the quote bar and the cash is owed to nobody on it.  Read as a
+    # maturity constraint it excludes every tenor forever (a 1-day contract matures the day
+    # after the quote, which is already past it) -- a line that can never answer.
+    # The next decision date is not printable (the ticket's own next-decision face reads
+    # UNKNOWN), so when the decision bar is at or behind the quote bar the only commitment
+    # that cannot be wrong is overnight: only contracts back by the next bar qualify.
+    deadline_binds = d1 > d0
+    if deadline_binds:
+        deadline = d1
+        deadline_reason = ("the decision bar %s is ahead of the quote bar %s: a tenor must "
+                           "mature on or before it" % (decision_date, as_of))
+    else:
+        deadline = d0 + _dt.timedelta(days=1)
+        deadline_reason = ("the decision bar %s is at or behind the quote bar %s -- the next "
+                           "decision date is not printable, so only contracts that are back "
+                           "by the next bar are safe" % (decision_date, as_of))
+    deadline_iso = deadline.isoformat()
+    window_days = (deadline - d0).days
 
     part = placeable(cash_cny)
     rows, excluded, missing = [], [], []
@@ -99,7 +121,7 @@ def choose(cash_cny, as_of, decision_date, quotes, last_bars, fees=None):
         fee_pp_year = fee_bp / 100.0 * (365.0 / tenor)
         net_ann = float(q) - fee_pp_year
         maturity = (d0 + _dt.timedelta(days=tenor)).isoformat()
-        fits = maturity <= decision_date
+        fits = maturity <= deadline_iso
         row = {"contract": name, "tenor_days": tenor, "venue": venue,
                "quoted_pct": round(float(q), 4),
                "fee_bp_per_contract": fee_bp,
@@ -112,7 +134,7 @@ def choose(cash_cny, as_of, decision_date, quotes, last_bars, fees=None):
             rows.append(row)
         else:
             row["locked_past_decision_days"] = (
-                _dt.date.fromisoformat(maturity) - d1).days
+                _dt.date.fromisoformat(maturity) - deadline).days
             excluded.append(row)
 
     base = next((r for r in rows if r["contract"] == "GC001"), None)
@@ -122,6 +144,8 @@ def choose(cash_cny, as_of, decision_date, quotes, last_bars, fees=None):
                   key=lambda r: r["net_ann_pct"], default=None)
 
     out = {"as_of": as_of, "decision_date": decision_date, "window_days": window_days,
+           "deadline": {"binds": deadline_binds, "date": deadline_iso,
+                        "book_decided_at": decision_date, "reason": deadline_reason},
            "cash_cny": part["cash_cny"], "placeable": part,
            "eligible": sorted(rows, key=lambda r: -r["net_ann_pct"]),
            "excluded_locked": sorted(excluded, key=lambda r: -r["net_ann_pct"]),
@@ -130,7 +154,7 @@ def choose(cash_cny, as_of, decision_date, quotes, last_bars, fees=None):
     if best_sh is None and best_sz is None:
         out["verdict"] = "NO_INSTRUCTION"
         out["reason"] = ("no tenor has a quote on %s that matures on or before %s"
-                         % (as_of, decision_date))
+                         % (as_of, deadline_iso))
         return out
 
     worth_year = 0.0
@@ -150,14 +174,16 @@ def choose(cash_cny, as_of, decision_date, quotes, last_bars, fees=None):
         out["sentence"] = ("the sleeve is worth %.2f%%/yr net on %s and rolling it every day "
                            "is already the best tenor that gets the cash back by %s -- the "
                            "ladder buys %.2f CNY a year, which is nothing"
-                           % (best_sh["net_ann_pct"], as_of, decision_date, worth_year))
+                           % (best_sh["net_ann_pct"], as_of, deadline_iso, worth_year))
     else:
         out["verdict"] = "ROLL_%s_TODAY" % name.replace("-", "")
         out["sentence"] = ("%s pays %.2f%%/yr net and still matures by %s; versus rolling "
                            "1-day every session it is worth %.2f CNY a year (%.2f CNY over "
                            "the %d days to the next decision)"
-                           % (name, (best_sh or best_sz)["net_ann_pct"], decision_date,
+                           % (name, (best_sh or best_sz)["net_ann_pct"], deadline_iso,
                               worth_year, worth_window, window_days))
+    if not deadline_binds:
+        out["sentence"] += (" -- deadline note: %s" % deadline_reason)
     return out
 
 
@@ -371,6 +397,22 @@ def selftest():
     leg("a decision date inside the window leaves only the 1-day contracts eligible",
         sorted(r["contract"] for r in out4["eligible"]) == ["GC001", "R-001"],
         str([r["contract"] for r in out4["eligible"]]))
+
+    # r2763: a deadline read off a bar that is already behind the quote bar must not silence
+    # the face -- the old code compared every maturity against that past bar, so nothing ever
+    # qualified and the CEO page printed "no instruction" on money that was sitting in cash.
+    bars_now = {k: "2026-12-10" for k in quotes}
+    out5 = choose(568120, "2026-12-10", "2026-12-09", quotes, bars_now)
+    leg("a decision bar behind the quote bar still yields an overnight instruction",
+        out5["verdict"] == "ROLL_GC001_TODAY"
+        and sorted(r["contract"] for r in out5["eligible"]) == ["GC001", "R-001"],
+        str([r["contract"] for r in out5["eligible"]]))
+    leg("the deadline names the bar it was read from and that it does not bind",
+        out5["deadline"]["binds"] is False
+        and out5["deadline"]["date"] == "2026-12-11"
+        and bool(out5["deadline"]["reason"]))
+    leg("a deadline ahead of the quote bar still binds (the old rule is kept intact)",
+        out["deadline"]["binds"] is True and out["deadline"]["date"] == "2026-12-09")
 
     # -- disk readers ----------------------------------------------------------------
     perm, q, b, problems = read_inputs()

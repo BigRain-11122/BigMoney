@@ -2290,6 +2290,7 @@ def _cash_roll_payload(d, ticket_bar=None, decision_date=None):
         "verdict": verdict,
         "as_of": d.get("as_of"),
         "decision_date": d.get("decision_date"),
+        "deadline": d.get("deadline") or {},
         "window_days": d.get("window_days"),
         "cash_cny": d.get("cash_cny"),
         "contract": best.get("contract"),
@@ -5430,11 +5431,19 @@ def render_md(p: dict) -> str:
             _ql = _cr.get("quote_lag") or {}
             _when = ("按 {} 的收盘报价，".format(_ql["quote_bar"])
                      if _ql.get("quote_bar") else "")
+            _dl = _cr.get("deadline") or {}
+            _dl_date = _dl.get("date") or _cr.get("decision_date")
+            if _dl.get("binds") is False:
+                _dl_txt = ("期限取下一根 bar（{}）：票面上的上次决策 bar {} 已经在报价 bar "
+                           "之后，下一次决策的日历日不印，所以只承诺隔夜".format(
+                               _dl_date, _cr.get("decision_date")))
+            else:
+                _dl_txt = "{} 的决策 bar 用得上钱".format(_dl_date)
             L.append("  - **今天这笔闲钱滚哪一档**：{}**{}**（{} 天）——报价 {}% · "
-                     "扣手续费后净 {}%/年，{} 到期，{} 的决策 bar 用得上钱。".format(
+                     "扣手续费后净 {}%/年，{} 到期；{}。".format(
                          _when, _cr.get("contract"), _cr.get("tenor_days"),
                          _cr.get("quoted_pct"), _cr.get("net_ann_pct"),
-                         _cr.get("matures"), _cr.get("decision_date")))
+                         _cr.get("matures"), _dl_txt))
             if _ql.get("quote_bar"):
                 L.append("    - 这两个日期不是一天：这张面读到的是 **{}** 的报价，票面 bar 是 "
                          "**{}**——利率面不往前补价（它自己写着 never ffilled），所以这一档按它"
@@ -5443,7 +5452,7 @@ def render_md(p: dict) -> str:
             _wy = _cr.get("worth_year_cny")
             _ww = _cr.get("worth_window_cny")
             if _wy is not None:
-                L.append("    - 比天天滚 GC001 多赚：**一年 ¥{}**（到下一次决策的 {} 天里 "
+                L.append("    - 比天天滚 GC001 多赚：**一年 ¥{}**（到期限的 {} 天里 "
                          "¥{}）——这是「选哪一档」的价值，不是已经赚到的钱。".format(
                              _fmt_cny(_wy), _cr.get("window_days") or "?",
                              _fmt_cny(_ww or 0)))
@@ -5453,7 +5462,7 @@ def render_md(p: dict) -> str:
                 # date -- the rule table cannot tell three identical-looking dates on one
                 # line apart, and a date no rule can read is a debt (r1671).
                 L.append("    - 看着更高但**现在不能碰**的档：{}。".format(
-                    "；".join("{} {}%（{} 天期），比决策日晚 {} 天到期".format(
+                    "；".join("{} {}%（{} 天期），比期限晚 {} 天到期".format(
                         r.get("contract"), r.get("quoted_pct"),
                         r.get("tenor_days") or "?", r.get("late_days")) for r in _lk)))
             _pl = _cr.get("placeable") or {}

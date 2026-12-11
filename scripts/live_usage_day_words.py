@@ -327,8 +327,15 @@ CLAIM_RULES = [
     # r1925: the roll block finally reaches the page (it used to refuse on any bar
     # mismatch), so its own dates have to resolve to the fields that issued them -- a
     # printed date no rule can read is a debt, not a decoration (r1671).
-    (re.compile(r"滚哪一档\*\*：.*?" + _D + r" 到期，" + _D + r" 的决策 bar"),
-     ["etf_order.cash_roll.matures", "etf_order.cash_roll.decision_date"]),
+    # r2763: the deadline is no longer "the last decision bar" -- when that bar sits at or
+    # behind the quote bar the block prints the next-bar deadline and the bar it came from,
+    # so both dates now resolve to etf_order.cash_roll.deadline.*.
+    (re.compile(r"滚哪一档\*\*：.*?" + _D + r" 到期；期限取下一根 bar（" + _D
+                + r"）：票面上的上次决策 bar " + _D),
+     ["etf_order.cash_roll.matures", "etf_order.cash_roll.deadline.date",
+      "etf_order.cash_roll.deadline.book_decided_at"]),
+    (re.compile(r"滚哪一档\*\*：.*?" + _D + r" 到期；" + _D + r" 的决策 bar 用得上钱"),
+     ["etf_order.cash_roll.matures", "etf_order.cash_roll.deadline.date"]),
     (re.compile(r"etf_book_cash_roll_today\.json`（本位 bar " + _D + r"·决策日 " + _D + r"）"),
      ["etf_order.cash_roll.as_of", "etf_order.cash_roll.decision_date"]),
     (re.compile(r"按 " + _D + r" 的收盘报价"),
