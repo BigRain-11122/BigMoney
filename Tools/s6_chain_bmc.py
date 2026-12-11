@@ -1247,6 +1247,14 @@ LEGS = [
     ("rebalance_cost_price",
      ["python", "scripts/etf_book_rebalance_cost_price.py", "check"],
      ["python", "scripts/etf_book_rebalance_cost_price.py", "run"]),
+    # r2740: the published replay never pays the un-invested slice (port = sum(w*r) with
+    # sum(w) = scale <= 1), so the cash sleeve earns zero while a holder can sweep it into
+    # GC001. This face charges that coupon on the same decisions and proves itself
+    # bit-identical to the published book at cash=False; its check re-derives the carry
+    # from the stored arms and refuses a repo panel that moved past the face's cutoff.
+    ("cash_carry",
+     ["python", "scripts/etf_book_cash_carry.py", "check"],
+     ["python", "scripts/etf_book_cash_carry.py", "run"]),
     # r1921: the supply floor refused four candidates with one sentence -- "phase spread wider
     # than the distance to the line" -- measured on FIVE weekly starts, and nothing had ever
     # asked whether five is enough. This face deepens the same generator (same anchor, same

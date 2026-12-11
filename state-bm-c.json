@@ -1,4 +1,5 @@
 {
+  "delivery_r2740": "commit 1da8b7f5a3 pushed origin/main (77dcefc512..1da8b7f5a3), then the close re-probe returned rc0 PEER_IDLE_ALIVE (both peers idle, 0 repo writers) so the registration debt was paid in the same round: cash_carry wired as an S6 chain leg (Tools/s6_chain_bmc.py, 542 -> 543 legs, --selftest 20/20 PASS) and as a smoke leg (smoke_test.py, 918 -> 919); py_compile green on both shared faces; second commit carries 2 files +14 lines",
   "r2740": {
     "watermark": "GREEN (red=false lane=healthy; not re-probed this round)",
     "s0": "machine_id=bm-c; fetch 0 ahead / 0 behind; orphan_face_probe orphans=0 py_faces=3 resident=1; repo_write_contention rc=3 CONTENTION (3 shared faces written inside the overlap = the r2736 chain's own final flush; both interactive peers idle) -> new-file faces only, S6 chain NOT re-driven",

@@ -18452,6 +18452,12 @@ def _finish() -> int:
             # stops following the threshold goes red here.
             ("the rebalancing gap survives paying each arm its own costs",
              [sys.executable, "scripts/etf_book_rebalance_cost_price.py", "check"]),
+            # r2740: the un-invested slice is never paid in the published replay. This leg
+            # re-derives the GC001 coupon from the face's own arms and re-asserts that the
+            # cash=False arm still equals the published book, so a moved repo panel or a
+            # carry that stops following the cash weight goes red here.
+            ("the book's cash sleeve is paid the repo coupon it was never charged",
+             [sys.executable, "scripts/etf_book_cash_carry.py", "check"]),
             # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
             # rate whose standard error is about its own size. This leg asks whether the
             # forward ledger keeps holding the dropped legs -- reading the held book
