@@ -1,0 +1,437 @@
+{
+ "face": "cb_dual_low_young_sleeve_risk",
+ "script": "scripts/cb_dual_low_young_sleeve_risk.py",
+ "generated": "2026-12-12T07:25:12+08:00",
+ "evidence_cutoff": "2026-12-11",
+ "question": "次新袖套（券龄<60 bar、8 槽等权）真正会怎么亏钱：是违约，还是价格？单次事件吃掉多少，袖套最多能占钱包多少？",
+ "spec": {
+  "ceiling_bars": 60,
+  "n_hold": 8,
+  "adopted_arm": "eq",
+  "cell": {
+   "rebal": 20,
+   "cost_bp": 10.0
+  },
+  "phase": 0,
+  "bad_end_px": 95.0,
+  "budgets_pct": [
+   1.0,
+   2.0,
+   3.0,
+   5.0,
+   10.0
+  ],
+  "horizons": [
+   20,
+   40
+  ],
+  "price_band": [
+   80.0,
+   200.0
+  ]
+ },
+ "census": {
+  "exchange_codes": 1062,
+  "neeq_codes_excluded": 4,
+  "name_years": 3349.0,
+  "ended": 886,
+  "alive_within_20_bars": 319,
+  "end_kind": {
+   "redeem": 715,
+   "par": 156,
+   "distress": 15,
+   "unknown": 0
+  },
+  "bad_ends": 15,
+  "bad_rate_per_100_name_years": 0.448,
+  "min_age_at_death_bars": 811,
+  "median_age_at_death_bars": 1018,
+  "n_bad_ends_inside_sleeve_window": 0,
+  "bad_end_rows": [
+   {
+    "code": "128100",
+    "name": "搜特转债",
+    "first": "2020-04-09",
+    "last": "2023-08-10",
+    "bars": 812,
+    "age_at_death_bars": 811,
+    "last_px": 18.0,
+    "last_bar_at_or_above_floor": "2023-04-13",
+    "loss_from_floor_pct": -77.65,
+    "worst_day_pct": -19.99
+   },
+   {
+    "code": "123015",
+    "name": "蓝盾转退",
+    "first": "2018-09-13",
+    "last": "2023-07-28",
+    "bars": 1181,
+    "age_at_death_bars": 1180,
+    "last_px": 26.93,
+    "last_bar_at_or_above_floor": "2023-07-07",
+    "loss_from_floor_pct": -82.4,
+    "worst_day_pct": -76.74
+   },
+   {
+    "code": "128085",
+    "name": "鸿达转债",
+    "first": "2020-01-08",
+    "last": "2024-03-15",
+    "bars": 1014,
+    "age_at_death_bars": 1013,
+    "last_px": 42.12,
+    "last_bar_at_or_above_floor": "2024-01-04",
+    "loss_from_floor_pct": -51.52,
+    "worst_day_pct": -21.9
+   },
+   {
+    "code": "110072",
+    "name": "广汇转债",
+    "first": "2020-09-15",
+    "last": "2024-08-27",
+    "bars": 958,
+    "age_at_death_bars": 957,
+    "last_px": 44.27,
+    "last_bar_at_or_above_floor": "2024-06-17",
+    "loss_from_floor_pct": -47.4,
+    "worst_day_pct": -20.0
+   },
+   {
+    "code": "128044",
+    "name": "岭南转债",
+    "first": "2018-09-04",
+    "last": "2026-12-01",
+    "bars": 1997,
+    "age_at_death_bars": 1996,
+    "last_px": 71.37,
+    "last_bar_at_or_above_floor": "2024-08-06",
+    "loss_from_floor_pct": -23.2,
+    "worst_day_pct": -20.0
+   },
+   {
+    "code": "128119",
+    "name": "龙大转债",
+    "first": "2020-08-07",
+    "last": "2026-07-16",
+    "bars": 1439,
+    "age_at_death_bars": 1438,
+    "last_px": 74.0,
+    "last_bar_at_or_above_floor": "2026-07-06",
+    "loss_from_floor_pct": -9.71,
+    "worst_day_pct": -14.58
+   },
+   {
+    "code": "118027",
+    "name": "宏图转债",
+    "first": "2022-12-22",
+    "last": "2026-12-03",
+    "bars": 956,
+    "age_at_death_bars": 955,
+    "last_px": 76.39,
+    "last_bar_at_or_above_floor": "2026-11-25",
+    "loss_from_floor_pct": -7.67,
+    "worst_day_pct": -14.28
+   },
+   {
+    "code": "110092",
+    "name": "三房转债",
+    "first": "2023-02-07",
+    "last": "2026-12-03",
+    "bars": 929,
+    "age_at_death_bars": 928,
+    "last_px": 78.03,
+    "last_bar_at_or_above_floor": "2026-11-20",
+    "loss_from_floor_pct": -3.14,
+    "worst_day_pct": -20.0
+   },
+   {
+    "code": "123099",
+    "name": "普利转退",
+    "first": "2021-03-08",
+    "last": "2025-05-21",
+    "bars": 1019,
+    "age_at_death_bars": 1018,
+    "last_px": 79.0,
+    "last_bar_at_or_above_floor": "2025-05-16",
+    "loss_from_floor_pct": -3.77,
+    "worst_day_pct": -20.0
+   },
+   {
+    "code": "110081",
+    "name": "闻泰转债",
+    "first": "2021-08-20",
+    "last": "2026-12-02",
+    "bars": 1279,
+    "age_at_death_bars": 1278,
+    "last_px": 79.17,
+    "last_bar_at_or_above_floor": "2026-11-30",
+    "loss_from_floor_pct": -2.15,
+    "worst_day_pct": -15.76
+   },
+   {
+    "code": "113575",
+    "name": "东时转债",
+    "first": "2020-04-30",
+    "last": "2026-12-01",
+    "bars": 1597,
+    "age_at_death_bars": 1596,
+    "last_px": 81.44,
+    "last_bar_at_or_above_floor": "2026-12-01",
+    "loss_from_floor_pct": 0.0,
+    "worst_day_pct": -23.17
+   },
+   {
+    "code": "128114",
+    "name": "正邦转债",
+    "first": "2020-07-15",
+    "last": "2024-01-30",
+    "bars": 864,
+    "age_at_death_bars": 863,
+    "last_px": 84.81,
+    "last_bar_at_or_above_floor": "2024-01-30",
+    "loss_from_floor_pct": 0.0,
+    "worst_day_pct": -12.67
+   },
+   {
+    "code": "127061",
+    "name": "美锦转债",
+    "first": "2022-05-30",
+    "last": "2026-12-02",
+    "bars": 1096,
+    "age_at_death_bars": 1095,
+    "last_px": 85.72,
+    "last_bar_at_or_above_floor": "2026-12-02",
+    "loss_from_floor_pct": 0.0,
+    "worst_day_pct": -13.24
+   },
+   {
+    "code": "127033",
+    "name": "中装转2",
+    "first": "2021-05-24",
+    "last": "2026-12-02",
+    "bars": 1342,
+    "age_at_death_bars": 1341,
+    "last_px": 89.73,
+    "last_bar_at_or_above_floor": "2026-12-02",
+    "loss_from_floor_pct": 0.0,
+    "worst_day_pct": -20.0
+   },
+   {
+    "code": "118020",
+    "name": "芳源转债",
+    "first": "2022-11-07",
+    "last": "2026-12-03",
+    "bars": 989,
+    "age_at_death_bars": 988,
+    "last_px": 91.46,
+    "last_bar_at_or_above_floor": "2026-12-03",
+    "loss_from_floor_pct": 0.0,
+    "worst_day_pct": -12.81
+   }
+  ]
+ },
+ "slot": {
+  "h20": {
+   "obs": 38620,
+   "worst": -0.3639690931272874,
+   "quantiles": {
+    "0.001": -0.2590019047498849,
+    "0.005": -0.20026385624790352,
+    "0.01": -0.16961648760972292,
+    "0.05": -0.10110362595048593
+   },
+   "n_le": {
+    "-40": 0,
+    "-30": 12,
+    "-20": 197,
+    "-10": 1993
+   },
+   "per_1000_le": {
+    "-40": 0.0,
+    "-30": 0.31,
+    "-20": 5.1,
+    "-10": 51.61
+   },
+   "worst_k": [
+    -0.3639690931272874,
+    -0.34468085106382973,
+    -0.342051282051282,
+    -0.3415130743843615,
+    -0.3298270537368746,
+    -0.3288227123035383
+   ]
+  },
+  "h40": {
+   "obs": 18883,
+   "worst": -0.39735933373958965,
+   "quantiles": {
+    "0.001": -0.3095286940240287,
+    "0.005": -0.25513648679413903,
+    "0.01": -0.2183253684497791,
+    "0.05": -0.14061382236335196
+   },
+   "n_le": {
+    "-40": 0,
+    "-30": 23,
+    "-20": 271,
+    "-10": 1985
+   },
+   "per_1000_le": {
+    "-40": 0.0,
+    "-30": 1.22,
+    "-20": 14.35,
+    "-10": 105.12
+   },
+   "worst_k": [
+    -0.39735933373958965,
+    -0.38305910474367355,
+    -0.35703100206541694,
+    -0.3529936660545916,
+    -0.3383510638297872,
+    -0.33427632973087507
+   ]
+  },
+  "ceiling_bars": 60,
+  "note": "h=59 在 60 bar 窗内无观测（券龄 0..59），如实跳过；h=40 即「持有到券龄上限」的最长可行窗口"
+ },
+ "sleeve": {
+  "eq": {
+   "cagr": 0.0987465228845743,
+   "sharpe": 0.7537811000830861,
+   "maxdd": -0.29901187604691426,
+   "vol": 0.15996751794736006,
+   "bars": 4140,
+   "avg_holds": 14.52450980392157,
+   "annual_turnover": 5.642076360020977,
+   "worst_window": -0.17513835351804774,
+   "worst_window_date": "2015-09-15",
+   "maxdd_date": "2024-09-23",
+   "worst_day": -0.09522030961298189,
+   "worst_day_date": "2015-08-24",
+   "worst_month": -0.12443894587713822,
+   "worst_year": -0.17466956411818857,
+   "n_days_le_5pct": 5,
+   "n_days_le_3pct": 41
+  },
+  "top8": {
+   "cagr": 0.06421605499054817,
+   "sharpe": 0.7014233681296206,
+   "maxdd": -0.17837583095173115,
+   "vol": 0.11019411339763625,
+   "bars": 4140,
+   "avg_holds": 8.0,
+   "annual_turnover": 3.9841192504322924,
+   "worst_window": -0.13160772340195348,
+   "worst_window_date": "2020-04-16",
+   "maxdd_date": "2026-03-23",
+   "worst_day": -0.0725961405626091,
+   "worst_day_date": "2020-03-23",
+   "worst_month": -0.1290019556684886,
+   "worst_year": -0.02962222409730353,
+   "n_days_le_5pct": 2,
+   "n_days_le_3pct": 12
+  }
+ },
+ "readings": {
+  "maxdd_adopted": -0.29901187604691426,
+  "worst_window_adopted": -0.17513835351804774,
+  "worst_slot_20bar_over_8": -0.049669916717448706,
+  "one_slot_to_zero": -0.125
+ },
+ "cap_curve_pct": {
+  "maxdd_adopted": {
+   "1": 3.34,
+   "2": 6.69,
+   "3": 10.03,
+   "5": 16.72,
+   "10": 33.44
+  },
+  "worst_window_adopted": {
+   "1": 5.71,
+   "2": 11.42,
+   "3": 17.13,
+   "5": 28.55,
+   "10": 57.1
+  },
+  "worst_slot_20bar_over_8": {
+   "1": 20.13,
+   "2": 40.27,
+   "3": 60.4,
+   "5": 100.66,
+   "10": 201.33
+  },
+  "one_slot_to_zero": {
+   "1": 8.0,
+   "2": 16.0,
+   "3": 24.0,
+   "5": 40.0,
+   "10": 80.0
+  }
+ },
+ "cap_detail_pct": {
+  "cap_maxdd_pct": [
+   3.3443487704251,
+   6.6886975408502,
+   10.0330463112753,
+   16.7217438521255,
+   33.443487704251
+  ],
+  "cap_one_zero_pct": [
+   8.0,
+   16.0,
+   24.0,
+   40.0,
+   80.0
+  ]
+ },
+ "verdict": "CREDIT_TAIL_OUT_OF_REACH_DRAWDOWN_BINDS_BEFORE_DEFAULTS",
+ "identity_leg": {
+  "source": "cb_dual_low_young_sleeve_ladder.json",
+  "ladder_cutoff": "2026-12-11",
+  "arms": {
+   "eq": {
+    "published": {
+     "cagr": 0.0987465228845743,
+     "sharpe": 0.7537811000830861,
+     "maxdd": -0.29901187604691426
+    },
+    "declared": {
+     "cagr": 0.0987465228845743,
+     "sharpe": 0.7537811000830861,
+     "maxdd": -0.29901187604691426
+    },
+    "abs_diff": {
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "maxdd": 0.0
+    },
+    "match_1e9": true
+   },
+   "top8": {
+    "published": {
+     "cagr": 0.06421605499054817,
+     "sharpe": 0.7014233681296206,
+     "maxdd": -0.17837583095173115
+    },
+    "declared": {
+     "cagr": 0.06421605499054817,
+     "sharpe": 0.7014233681296206,
+     "maxdd": -0.17837583095173115
+    },
+    "abs_diff": {
+     "cagr": 0.0,
+     "sharpe": 0.0,
+     "maxdd": 0.0
+    },
+    "match_1e9": true
+   }
+  }
+ },
+ "caveats": [
+  "「序列不再打印」不等于「违约」：正常到期/强赎/数据截断都会让序列停。本面按最后收盘分档（>110 强赎带 / 95~110 面值带 / <95 恶化带），只把最后一档算坏结局，但无法逐只排除数据截断——所以坏结局数是下界性质的读数，不是审计过的违约名单。",
+  "404xxx（4 只）是退市后转老三板的下半场，与交易所侧同一批债（搜特/蓝盾/鸿达/汇车），本面分开计，坏结局只数交易所那一次。",
+  "券龄 = 面板内 bar 数，是上市交易日数的下界（停牌日不进面板）。这个方向让「坏结局都在券龄 811 bar 之后」更强，不会更弱。",
+  "最坏值就是这段历史（2007-07-12 起）的最坏值，不是未来上限；袖套两臂都只用 2026-12-11 及以前的 bar。",
+  "槽位左尾量的是「当天买、h bar 后卖」的价格变化，不含成本；成本在引擎里按 10bp/边 计，不在这一层重复扣。"
+ ]
+}
