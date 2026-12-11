@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2755,
+  "round_no": 2756,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -4230,5 +4230,18 @@
   },
   "last_product_r2755": "results/etf_book_live5_capacity_quantiles.json",
   "last_generated_r2755": "2026-12-11T14:10:41+08:00",
-  "delivery_r2755": "commit ffc8c5024d pushed (0dac9e5cbe..ffc8c5024d); rev-list 0/0; four faces on origin ls-tree"
+  "delivery_r2755": "commit ffc8c5024d pushed (0dac9e5cbe..ffc8c5024d); rev-list 0/0; four faces on origin ls-tree",
+  "r2756": {
+    "s0": "machine_id=bm-c; fetch 0/0; orphans=0 (py_faces=2, resident=1); repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers)",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 918/918 pass @2026-12-11T06:10:06 -> carried, not re-run (r2412)",
+    "s05": "decisions origin blob sha16 1915b1bb5e78460c == watermark; orders c6db87dd324b78d9 == watermark -> zero action; fleet/orders 243 files / 260 acks / unacked=0; inbox 0",
+    "product": "scripts/ceo_live_usage.py -> docs/live_usage/LIVE-2026-12-11.md L231-234 + qa/live5-capacity-days-r2756.md",
+    "product_read": "the 5-name ticket's printed capacity 12,357,242 is a median-day reading (22.7% of 4166 decision days); nine days out of ten 4,372,787; actionable floor = recent-250 minimum 3,705,784; today's order 401,694 = 9.2% of the nine-in-ten day and 10.8% of the recent minimum",
+    "verify": "ceo_live_usage --selftest ALL PASS with 6 new r2756 legs; check OK against 52 quoted faces (51->52); run rc0; py_compile rc0; chain leg live5_capacity_quantiles 42.9s check OK",
+    "self_caught": "first version reused the card block's phrase '不是同一把尺子', so the new leg was green before the change; reworded to '三种日子是三个口径' and anchored the leg to that literal",
+    "guards": "pool_dualrun ZERO-DRIFT (751 entries, streak 51); attrition CLEAN (4 ledgers, 3 historical shrinks healed); compute_audit rc0 flags=pool_starvation,supply_floor (calendar/structural); py_watermark insufficient_history (first sample this window)",
+    "next": "the order ticket's 'this money is 3.25% of capacity' line divides by the median-day number; print it against the nine-in-ten day and the recent minimum as well (<=48h)"
+  },
+  "last_product_r2756": "docs/live_usage/LIVE-2026-12-11.md L231-234 (three day-rulers + today's share) + qa/live5-capacity-days-r2756.md",
+  "last_generated_r2756": "2026-12-11T14:29:42+08:00"
 }
