@@ -1269,7 +1269,48 @@
    },
    "answered_at": "2026-12-11T04:5x+08:00",
    "source": "r2735 bm-c (consumed r2726 card)"
+  },
+  {
+   "id": "card12_capacity_toll_at_floor",
+   "question": "交付卡（n_hold=12、vol_target=0.08、次日开盘成交、10bp/边）按 2,000 万地板报价；在卡自己的口径下，2,000 万这笔钱在每个决策日的单名参与率是否仍 <=5% ADV，年度冲击成本（k=5 平方根冲击尺子）是多少 pp/年，卡自己全决策日最低的容量上限是多少（不是入场日单点）？",
+   "type": "capacity",
+   "rule": "adv_share_ceiling",
+   "products": [
+    "bond-free ETF universe (equity + commodity + convertible)"
+   ],
+   "params": {
+    "n_hold": 12,
+    "rebal": 20,
+    "vol_target": 0.08,
+    "cost_bp_side": 10.0,
+    "capital_cny": [
+     20000000,
+     9123940
+    ],
+    "adv_window": 20,
+    "max_share_of_adv": 0.05,
+    "entry_lag": 1,
+    "impact_k": 5
+   },
+   "cost_bp_side": 10.0,
+   "target_vol": 0.08,
+   "crit": {
+    "H1_capacity_all_decisions_cny_min": 9123940,
+    "H2_toll_at_20m_pp_max": 1.5,
+    "H3_share_of_adv_max": 0.05,
+    "H4_repro_tol_pp": 0.05,
+    "H5_p": 0.05
+   },
+   "target_edge_pp": 1.0,
+   "decides": "(a) LIVE 页与交付卡是否继续按 2,000 万地板报价，还是改报实测容量上限；(b) 若这张卡在 2,000 万上不可成交，则 C1_capacity 那条 20M 地板只能由宽度路线承担，不能记在这张卡头上",
+   "status": "queued",
+   "queued_at": "2026-12-11T11:1x+08:00",
+   "proposed_by": "bm-c",
+   "round": "r2746",
+   "spawned_by": "results/etf_book_capacity_floor_gap.json + results/etf_book_live_size_provenance/SIZE-PROVENANCE.json",
+   "power_note": "决策卡不是寻利卡：地板 20M 是 C1_capacity 的判据常量，而这张卡自己已发布的容量（5% ADV）只有 9,123,940 = 地板的 45.6%。唯一能翻案的方向是「卡在 20M 上其实还成交得动」，所以判据写成参与率与 toll 两档都不越线，而不是找到更大的钱；过不了就真能关掉这条宽度替代线。",
+   "judging_notes": "禁复用 etf_book_capacity_rule 的 5 名前沿当答案（那是 adopted 5 名书、它自己的引擎），也禁复用 etf_book_width_impact_toll 的 N35@20.8M（另一本书、另一宽度）。这一条量的是卡自己 12 名在 2,000 万上的参与率与年度 toll，且容量取全决策日最低值而非入场日单点。"
   }
  ],
- "updated": "2026-12-11T04:5x+08:00"
+ "updated": "2026-12-11T11:1x+08:00"
 }

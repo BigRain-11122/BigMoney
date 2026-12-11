@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-12-10",
  "capital_cny": 1000000.0,
- "generated": "2026-12-11T07:32:04+08:00",
+ "generated": "2026-12-11T10:56:35+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.8428,
  "config": {
@@ -740,11 +740,10 @@
  },
  "family_coherence": {
   "artifact": "results/etf_book_phase_atlas_arms.json",
-  "verdict": "MIXED_WORLDS",
-  "detail": "11 faces priced 2 different panels (419f29d5, 432dfe8c): per-cell deltas across worlds are world differences, not rule effects",
+  "verdict": "ONE_WORLD",
+  "detail": "all 11 faces priced 419f29d59a95d613",
   "panels": [
-   "419f29d59a95d613",
-   "432dfe8c4783e23d"
+   "419f29d59a95d613"
   ],
   "arms": 10,
   "evidence_cutoff": "2026-12-10",
@@ -765,54 +764,38 @@
      "baseline",
      "buffer_k02",
      "buffer_k05",
+     "buffer_k05_cost20",
      "buffer_k10",
      "buffer_k20",
-     "buffer_k40"
-    ],
-    "last": "2026-12-10",
-    "bars": 5299,
-    "columns": 1658,
-    "bars_fewer_than_newest": 0
-   },
-   {
-    "digest": "432dfe8c4783e23d",
-    "faces": [
-     "buffer_k05_cost20",
+     "buffer_k40",
      "cost0",
      "cost05",
      "cost20",
      "cost40"
     ],
-    "last": "2026-12-08",
-    "bars": 5297,
-    "columns": 1657,
-    "bars_fewer_than_newest": 2
+    "last": "2026-12-10",
+    "bars": 5299,
+    "columns": 1658,
+    "bars_fewer_than_newest": 0
    }
   ],
-  "priced_same_panel": false,
+  "priced_same_panel": true,
   "comparable": [
    "buffer_k02",
    "buffer_k05",
+   "buffer_k05_cost20",
    "buffer_k10",
    "buffer_k20",
-   "buffer_k40"
-  ],
-  "withheld": [
-   "buffer_k05_cost20",
+   "buffer_k40",
    "cost0",
    "cost05",
    "cost20",
    "cost40"
   ],
+  "withheld": [],
   "cost_axis": {
-   "readable": false,
-   "withheld": [
-    "buffer_k05_cost20",
-    "cost0",
-    "cost05",
-    "cost20",
-    "cost40"
-   ],
+   "readable": true,
+   "withheld": [],
    "arms": [
     {
      "arm": "buffer_k02",
@@ -828,8 +811,8 @@
     },
     {
      "arm": "buffer_k05_cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "buffer k=0.05 at 20bp/side -- the interaction neither family tested: does a buffer that is harmless at 10bp recover any of the -1.41pp the 20bp toll costs?"
     },
     {
@@ -852,26 +835,26 @@
     },
     {
      "arm": "cost0",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "0bp/side on the whole grid (no toll at all) -- if the ordering only appears here, the ordering is bought with the toll and the 10bp reading stands"
     },
     {
      "arm": "cost05",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "5bp/side on the whole grid (half the production toll)"
     },
     {
      "arm": "cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
      "arm": "cost40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "40bp/side on the whole grid (4x the production toll -- does 'the cadence is quotable' have a toll ceiling, and does the ordering vanish first?)"
     }
    ]
@@ -939,7 +922,7 @@
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
      "sign_cells": 12,
-     "cells_positive": 10
+     "cells_positive": 9
     },
     {
      "arm": "buffer_k20",
@@ -990,32 +973,28 @@
   },
   "receipt": {
    "present": true,
-   "stale": true,
+   "stale": false,
    "group": "all",
    "group_arms": 11,
-   "group_verdict": "SPLIT_WORLDS",
-   "world": null,
+   "group_verdict": "ONE_WORLD",
+   "world": "419f29d59a95d613",
    "world_now": "419f29d59a95d613",
    "bar": "2026-12-10",
    "covers_family": true,
    "family": {
-    "stale_arms": [
-     "cost0",
-     "cost05",
-     "cost20",
-     "cost40",
-     "buffer_k05_cost20"
-    ],
+    "stale_arms": [],
     "total": 11
    },
-   "detail": "the run itself left 2 panels across its own faces (419f29d5, 432dfe8c)",
+   "detail": "the whole family (11 arms) paid for 419f29d5 -- still the family's world (bar 2026-12-10)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-11T07:29:53+0800",
-   "elapsed_sec": 845.1,
+   "generated": "2026-12-11T10:27:04+0800",
+   "elapsed_sec": 800.0,
    "rebuilt": [
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40"
+    "cost0",
+    "cost05",
+    "cost20",
+    "cost40",
+    "buffer_k05_cost20"
    ]
   },
   "floor_extrapolation": {
