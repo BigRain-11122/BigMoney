@@ -72,7 +72,7 @@ r2777 读 25 张票面时看到一个可疑现象：`k_now` 的 `floor_source.de
 | `run` | rc0，`GAP_IS_A_FORWARD_LABEL :: CADENCE_IS_BY_DESIGN` |
 | `check` | `CHECK_OK GAP_IS_A_FORWARD_LABEL grid=20/20 relabel=1 frozen=18/2.5685pp` rc0 |
 | 链腿 | 新登记 **etf_book_floor_refresh_cadence**（排在 order / size_rulers / floor_ledger / production / next_decision 之后），实弹 **0.2s rc0**；链 `--selftest` **20/20 PASS** |
-| 冒烟腿 | 新登记「the floor label re-derives GAP_IS_A_FORWARD_LABEL off the tickets」（920 → 921，本轮未跑全量） |
+| 冒烟腿 | 新登记「the floor label re-derives GAP_IS_A_FORWARD_LABEL off the tickets」（最近一次全量是 935 腿，本轮加一条 → 936；本轮未跑全量） |
 | 银行卡 | `floor_refresh_cadence` queued → **answered**；新 open 卡 `permit_value_clock_identifiability`；`work_bank_supply_truth` 重建后 `--verify` **rc0**（39 项 / answered 36 / stranded 0） |
 | 守卫 | attrition **CLEAN**（4 账本·3 处历史缩行 healed）· pool_dualrun **ZERO-DRIFT**（751·streak 51）· compute_audit rc0 `FLAG:pool_starvation,supply_floor`（既有日历债）· py_watermark **py_low_board_clear** |
 
