@@ -13,7 +13,7 @@
     "next": "(a) fix regime_cap_binding_days' STALE ruler in a CLEAN window (cap-face generation must be compared, not just evidence_cutoff) and re-derive the face; (b) the atlas family's 5 stale arm faces need an engine re-price -> runnable pool; (c) register etf_book_cash_carry as a chain + smoke leg when contention clears"
   },
   "?λ": "healthy",
-  "CEO 三行": "当前活=把数据供给面追平：LHB 车道接管补 12-10（+75 行），THS 面板 12-10 在盘；车道板 15/15 全绿｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-11.md（⓪b 供给面：15 条追平 / 0 条落后，参照日 2026-12-10）｜下个里程碑=等在飞 S6 链（406/540）收尾后跑全量冒烟复核，把 stale 族清零（≤48h）",
+  "CEO 三行": "当前活=把反转面的尺子修对：面板在发布后又补写 772 只票，旧检查把「输入移动」读成 30 条「读数错」；现在面里记内容指纹、check 三态（STALE/缺陷/OK）、链上挂 2 分钟的 panel-check 而不是 17 分钟的重推｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\stock_industry_neutral_reversal.json（09:52 重推，digest 9cc14de801c01304，判词 REVERSAL_HAS_NO_EDGE_ANYWHERE 不变）｜下个里程碑=分离 check（pid 18192）出词确认逐位一致 + 把 r2736 链波 711 面入库后的链复跑（≤48h）",
   "artifacts_r2694": {
     "result": "results/etf_book_today_capacity.json",
     "doc": "research/ETF_BOOK_TODAY_CAPACITY.md",
@@ -39,10 +39,10 @@
     "join_diff_cny": -2.0
   },
   "next_r2706": "price the annual impact toll at the rung's own 22.9M (same book replayed at k=5/10/20), then put the three routes to 20M on one ruler (width N35_R20 / rung 6 / rung 3); window <=48h, due 2026-12-12",
-  "active_lane": "dept:数据 / live-faces",
+  "active_lane": "dept:研究 / stock cross-section",
   "activity": "round 2730",
-  "activity_now": "r2730: the supply board is all green -- lhb takes over bm-a's silent lane and lands 12-10 (+75 rows), ths_panel 12-10 confirmed on disk, 15/15 lanes in sync",
-  "activity_now_round": 2730,
+  "activity_now": "r2743: the reversal face learns to tell a moved panel from a broken ruler -- panel_digest, three-way STALE gate, 2-minute panel-check on the chain; republished on the panel it actually ran on",
+  "activity_now_round": 2743,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2742,
+  "round_no": 2743,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -3792,7 +3792,7 @@
     "s6": "full chain STARTED this round (pid 39236, 08:21:11); journal at completion",
     "admission_gap": "refreshed, check OK verdict=NONE_PASSES_THE_FIRST_DOOR"
   },
-  "artifact": "results/data_lane_freshness.json",
+  "artifact": "results/stock_industry_neutral_reversal.json",
   "s1_r2649": "SMOKE_FINISHED 888 legs / 883 pass / 5 fail @ 2026-12-09T09:15:39 (adopted, not re-run); all five are writer-owned legs of the in-flight chain (r2648 ETA face), zero defects today",
   "s05_r2649": "orders 119 files vs heartbeat ack 380 -> unacked=[]; group decisions.md sha16 79e3083b85c130b8 == state watermark -> zero action; inbox unread 0",
   "s6_note_r2649": "chain round 2647 IN_FLIGHT 362/513 at 09:5x (5 resident reds: update_daily rc2, lane_source_truth rc3, astock_veto_coverage_noise rc3, regime_cap_breach_timeline rc3, live_usage_day_words rc1); full chain deliberately not restarted under CONTENTION",
@@ -4122,9 +4122,9 @@
   },
   "s7_r2725": "state round_no 2724->2725 (2-space indent kept); heartbeat merge-only apply; new product face scripts/etf_book_execution_exhaustion.py -> EXECUTION_LAYER_EXHAUSTED (6/6 execution-detail faces exhausted, best +0.49pp/gap_rank); selftest 11/11",
   "s7_r2726": "state round_no 2725->2726 (byte-level value patch, indent/newline preserved, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only); scheduled-task legs skipped per CEO 2026-10-17 cleanup order",
-  "artifact_doc": "docs/live_usage/LIVE-2026-12-11.md",
-  "artifact_qa": "qa/lane-freshness-close-r2730.md",
-  "artifact_read": "data_lane_freshness verdict=all_fresh, in_sync=15, behind_1d=0, retired=1, as_of 2026-12-11 02:0x; lhb cutoff 2026-12-09 -> 2026-12-10 (+75 rows, total 269,993); ths_panel daily/2026-12-10.csv 428,744B / 5,222 rows; CEO page 0b: 15 lanes in sync / 0 behind, reference day 2026-12-10 | cap_vs_book.clock_axis: AXES_ON_ONE_DAY (bar=2026-12-10, heat_asof=2026-12-10, stale_axes=[])",
+  "artifact_doc": "research/STOCK_INDUSTRY_NEUTRAL_REVERSAL.md",
+  "artifact_qa": "qa/reversal-panel-ruler-r2743.md",
+  "artifact_read": "panel_digest=9cc14de801c01304 cutoff 2026-12-10 (5124 names / 8783 bars); verdict REVERSAL_HAS_NO_EDGE_ANYWHERE unchanged; OOS cagr market -4.79% (excess -11.28pp), ind-demean -9.05% (-15.54pp), ind-rank -6.22% (-12.71pp), equal-weight +6.49%; 30 drift figures the old check printed match the republished face to the printed digit = the panel moved (772 name files written 06:00-09:00), not non-determinism; selftest 24/24, chain selftest 20/20, panel-check rc=0",
   "artifacts_r2730": {
     "lane_board": "results/data_lane_freshness.json",
     "lane_board_doc": "docs/data_lanes/FRESHNESS.md",
@@ -4176,5 +4176,6 @@
     "s6_note": "S6 chain NOT re-driven: the staged 698-face wave belongs to the r2736 detached chain, whose driver process is gone but whose update_astock_daily child (pid 40444) is still alive with its own face progress at 09:02; r2737's standing pointer says land that wave only after the chain closes, never mid-flight",
     "s7": "state round_no 2741->2742 (textual value patch, insertion order and LF endings preserved, json.loads self-proof); heartbeat merge-only (epoch int, clock_read T-separated); scheduled-task legs skipped per CEO 2026-10-17 cleanup order",
     "next": "(a) collect the detached check pid 39216 output (results/_r2742bmc_sinr_check.out.txt) and record whether the published face reproduces at published precision; (b) land the 698-face chain wave once pid 40444 stops writing; (c) run the full S6 chain in that same clean window; (d) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
-  }
+  },
+  "delivery_r2743": "commits 11e7c31988 (ruler: panel_digest + three-way STALE gate + panel-check + chain/smoke legs), 5f85e22e5c (r2736 chain wave, 711 faces, 451 JSON / 5 parquet / 26 CSV verified before landing; writer pid 40444 collected as orphan first), 46674c4a64 (republish + card + QA). panel-check rc=0 digest 9cc14de801c01304. Full check detached pid 18192 -- next round takes its word, this round does not claim it. Not landed on purpose: 2 debug leftovers (_s6_r2736.err, _legnames.txt) and 6 root _* scratch files."
 }
