@@ -2118,6 +2118,16 @@ LEGS = [
     ("etf_book_k_gap",
      ["python", "scripts/etf_book_k_gap.py"],
      ["python", "scripts/etf_book_k_gap.py"]),
+    # r2777: k_gap prices ONE sheet; the operator's three questions (which ruler pressed the
+    # difference, what it is worth a year in the book's own return, and whether it is a
+    # caliber or a day-to-day accident) need the series. It reads the same tickets and sits
+    # immediately after its producer, so one chain run keeps the panel on the order sheet's
+    # own bar. check re-derives every published number from the tickets: a moved ticket
+    # prints STALE (the chain pays the ~0.3s refresh), a tampered number prints CHECK
+    # FAILED (r1934: the two must not share a word).
+    ("etf_book_k_rule_gap_series",
+     ["python", "scripts/etf_book_k_rule_gap_series.py", "check"],
+     ["python", "scripts/etf_book_k_rule_gap_series.py", "run"]),
     # r2444: the cohort-age face (r2443: is the 11.5% carried by young listings?) was
     # published once by a human round and had no writer here -- the same r1282/r1322 class,
     # one generation away from being a permanent orphan. Wiring it in exposed the second

@@ -1,21 +1,22 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-11T23:22:13+08:00",
- "bank_items": 37,
- "queue_cells": 39,
+ "generated": "2026-12-11T23:41:10+08:00",
+ "bank_items": 38,
+ "queue_cells": 40,
  "counts": {
   "ANSWERED": 35,
   "BLOCKED": 1,
+  "IN_FLIGHT": 1,
   "UNTAKEN": 1
  },
  "supply": {
   "has_work_to_take": true,
   "untaken": 1,
-  "in_flight": 0,
+  "in_flight": 1,
   "answered": 35,
   "answered_unproven": 0,
-  "read_as_in_flight_if_naive": 35
+  "read_as_in_flight_if_naive": 36
  },
  "rows": [
   {
@@ -452,6 +453,18 @@
   },
   {
    "id": "k_rule_vs_ticket_gap_money",
+   "bank_status": "answered",
+   "cell_status": "failed",
+   "stale_cell": null,
+   "state": "IN_FLIGHT",
+   "verdict": null,
+   "finished": null,
+   "result": "results/bench_k_rule_vs_ticket_gap_money.json",
+   "question": "开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面上两个数并排放着——规则值 k_rule=0.45663、票面可执行值 k_now=0.402137，差 5.45pp。这 5.45pp 是几条尺子（universe / window / window_x_universe / rulers_floor=0.291915）里哪一条压出来的？压出来的这一档，在今天这张票上让这本书少投了多少钱、按这本书自己的期望收益算一年少赚多少？以及：这个差在过去 31 张票面上是稳定的（口径）还是每天变动（噪声）？",
+   "evidence": null
+  },
+  {
+   "id": "floor_refresh_cadence",
    "bank_status": "open",
    "cell_status": null,
    "stale_cell": null,
@@ -459,7 +472,7 @@
    "verdict": null,
    "finished": null,
    "result": null,
-   "question": "开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面上两个数并排放着——规则值 k_rule=0.45663、票面可执行值 k_now=0.402137，差 5.45pp。这 5.45pp 是几条尺子（universe / window / window_x_universe / rulers_floor=0.291915）里哪一条压出来的？压出来的这一档，在今天这张票上让这本书少投了多少钱、按这本书自己的期望收益算一年少赚多少？以及：这个差在过去 31 张票面上是稳定的（口径）还是每天变动（噪声）？",
+   "question": "r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date` 只有两个值——2026-11-11 与 2026-12-09。也就是说 11-12 到 12-08 这 21 个交易日里，权限地板一次都没有重测，而这期间规则值 `k_rule` 变了两次（0.460253→0.458463→0.45663）。这 21 天账面持有的是 12-09 那一次的决定：是节律本来如此（地板按周/月重测，不是按日），还是刷新腿断了、票面在用一个陈旧的授权？如果是后者，这一个月少投的本金按书本 10.35% 算是多少？以及：地板一旦冻结，是持续少投（可量化），还是会在下一次重测时一次性补回（不可量化）？",
    "evidence": null
   }
  ],

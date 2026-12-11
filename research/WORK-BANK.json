@@ -1815,11 +1815,66 @@
    "decides": "打开前七问门里唯一还写着 UNMEASURED 的那一格，是能变成可测的钱，还是必须继续印 UNMEASURED（以及为什么）",
    "data_ready": "results/etf_book_order/TICKET-*.json 31 张（2026-10-23..2026-12-11）+ results/etf_book_preflight.json 的 order_base 块",
    "raised_by": "r2772 preflight 的 order_base=UNMEASURED 与 r2776 复核（k_rule 0.45663 vs k_now 0.402137，5.45pp）",
-   "status": "open",
+   "status": "answered",
    "proposed_by": "bm-c",
    "round": "r2776",
-   "queued_at": "2026-12-11T23:2x:00+08:00",
-   "power_note": "这是记账式读数，不是寻利实验：目标边际为零，判据是「能不能定基」而不是「赚多少」。M4 的 UNMEASURED 是合法答案，禁为了有答案而编基数。"
+   "queued_at": "2026-12-11T23:34:05+08:00",
+   "power_note": "这是记账式读数，不是寻利实验：目标边际为零，判据是「能不能定基」而不是「赚多少」。M4 的 UNMEASURED 是合法答案，禁为了有答案而编基数。",
+   "answered_by": "bm-c",
+   "answered_round": "r2777",
+   "answered_at": "2026-12-11T23:44:00+08:00",
+   "verdict": "GAP_IS_CALIBER",
+   "answer": {
+    "result": "results/etf_book_k_rule_gap_series.json",
+    "page": "research/ETF_BOOK_K_RULE_GAP_SERIES.md",
+    "qa": "qa/k-rule-gap-series-r2777.md",
+    "tool": "scripts/etf_book_k_rule_gap_series.py",
+    "verdict": "GAP_IS_CALIBER",
+    "reading": "25 张日票面（不是卡上估的 31 张；另 10 张早于 k_rule 上线，按 no_k_rule 计入 n_without_rule）只落在 6 个水平上、中位连续 3.5 个交易日、绑定格只切换 1 次 → 差值是尺子，不是噪声。M2 哪条尺子：12-08→12-09 从 universe(0.431646) 换到 window_x_universe(0.402137)，-2.9509pp，票面差 +2.4984pp→+5.4493pp——5.45pp 里 54% 是一次换格。M3 钱（书本 entry_lag1 年化 10.35%）：每 1pp = 1,035 元/年；最新票 5.4493pp = 本金 54,493 元、年化 5,640 元/年，其中换格那 2.9509pp = 3,054 元/年。票面整手求和 54,520 元（比连续口径多 27 元，整手舍入界 1,440 元内）。M4 判词 GAP_IS_CALIBER。",
+    "wired": {
+     "chain_leg": "etf_book_k_rule_gap_series (Tools/s6_chain_bmc.py, r2777; 556->557)",
+     "smoke_leg": "the k-rule gap series re-derives GAP_IS_CALIBER off the tickets (smoke_test.py, r2777; 919->920)"
+    },
+    "caveats": [
+     "11-12..12-08 各票 floor_source.decision_date 均写着 2026-12-09 = 事后重生成，故连续天数按渲染结果算（r2439）",
+     "11-06 旧票面无 path_cells，绑定格记 unknown 并如实计入天数",
+     "钱按平均收益给边际本金定价，不是边际收益，未计融资成本（k<1 钱在现金腿）"
+    ]
+   }
+  },
+  {
+   "id": "floor_refresh_cadence",
+   "question": "r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date` 只有两个值——2026-11-11 与 2026-12-09。也就是说 11-12 到 12-08 这 21 个交易日里，权限地板一次都没有重测，而这期间规则值 `k_rule` 变了两次（0.460253→0.458463→0.45663）。这 21 天账面持有的是 12-09 那一次的决定：是节律本来如此（地板按周/月重测，不是按日），还是刷新腿断了、票面在用一个陈旧的授权？如果是后者，这一个月少投的本金按书本 10.35% 算是多少？以及：地板一旦冻结，是持续少投（可量化），还是会在下一次重测时一次性补回（不可量化）？",
+   "type": "operational_measurement",
+   "rule": "floor_refresh_cadence",
+   "products": [
+    "results/etf_book_order/TICKET-*.json（floor_source.decision_date）",
+    "results/etf_book_rebalance_permission.json（地板的生产者）",
+    "results/etf_book_k_rule_gap_series.json（r2777 的逐票面板）"
+   ],
+   "params": {
+    "book": "nobond_vt08 adopted (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, 10bp/side)",
+    "base": "floor_source.decision_date per ticket vs the ticket's own bar",
+    "note": "只读：不重测地板、不改权限面。这道题量的是「授权多久重测一次」与「冻结期的钱」，不是再选一次 k（r1852）"
+   },
+   "cost_bp_side": 10.0,
+   "target_vol": 0.08,
+   "crit": {
+    "C1_decision_date_series": "逐票给出 (bar, floor_source.decision_date, lag_days)，lag_days = bar - decision_date 的交易日数",
+    "C2_cadence_verdict": "CADENCE_IS_BY_DESIGN（重测节律=周/月，lag 分布集中且与权限面自述一致）/ REFRESH_IS_STALE（lag 超过权限面自述的节律，刷新腿断了）/ UNMEASURED（权限面没有自述节律，无法定基——合法答案）",
+    "C3_frozen_money": "冻结窗内少投的本金（Σ k_gap × NAV × 天数）折成一年多少钱，按书本 10.35%",
+    "C4_recoverability": "重测时是否一次性补回（k_now 跳升 vs 只跟上当日的 k_rule），给出可恢复/不可恢复两段的钱"
+   },
+   "target_edge_pp": null,
+   "exit_axis": "none -- read-only face over published tickets; no position is changed",
+   "decides": "权限地板到底多久重测一次；如果它断过，账面在一个月里少投的钱是能算的还是不能算的。这条决定了「开盘前七问门」里那一格该写一个数还是继续写 UNMEASURED",
+   "data_ready": "results/etf_book_order/TICKET-*.json 35 张（2026-11-06..2026-12-11）+ results/etf_book_rebalance_permission.json + r2777 的逐票面板",
+   "raised_by": "r2777 逐票面板的副产物：decision_date 只有 2026-11-11 / 2026-12-09 两个值",
+   "status": "open",
+   "proposed_by": "bm-c",
+   "round": "r2777",
+   "queued_at": "2026-12-11T23:46:00+08:00",
+   "power_note": "记账式读数，目标边际为零；判据是「这个授权多久重测一次」而不是「赚多少」。C2 的 UNMEASURED 是合法答案——权限面若没自述节律，就不能把「看起来很久没变」读成「刷新断了」（r2594：连着三次被拒不是源关了）"
   }
  ],
  "updated": "2026-12-11T23:2x+08:00"

@@ -18600,7 +18600,12 @@ def _finish() -> int:
             # in it. Its check re-derives GATE_WIDTH_IS_NOT_THE_SOURCE off the stored
             # readings and says STALE when the baseline it replayed moves.
             ("the liquidity-gate arm re-derives GATE_WIDTH_IS_NOT_THE_SOURCE",
-             [sys.executable, "scripts/etf_book_liquidity_gate_width.py", "check"])):
+             [sys.executable, "scripts/etf_book_liquidity_gate_width.py", "check"]),
+            # r2777: the k_rule-vs-k_now gap is a series, not a number. Its check re-derives
+            # the level count, the run lengths, the cell switch and the annual money from the
+            # tickets, and says STALE when a new ticket lands without the panel following.
+            ("the k-rule gap series re-derives GAP_IS_CALIBER off the tickets",
+             [sys.executable, "scripts/etf_book_k_rule_gap_series.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",
