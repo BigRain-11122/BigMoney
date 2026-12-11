@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-11",
  "beta_target": 0.2,
- "generated": "2026-12-11T19:07:45+08:00",
+ "generated": "2026-12-11T21:05:51+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.402137,
@@ -574,12 +574,12 @@
  "ledger": {
   "bars": 713,
   "nav": 1.45763981,
-  "rows_added": 1,
-  "engine_naive_vs_ledger": 0.0604015361,
+  "rows_added": 0,
+  "engine_naive_vs_ledger": null,
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-11 19:07:45",
+   "at": "2026-12-11 21:05:51",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -727,7 +727,7 @@
   "inputs": {
    "gap": {
     "path": "results/etf_book_sibling_gap.json",
-    "sha256": "64b00dabfdb623ee81ac9b7149231e89d42b989911ad70025f05ffda5fd11b42"
+    "sha256": "654584e3a1a08c6c7d0cc27c22ad34829ea307fb1e897fdb5e5af3258f6222cb"
    }
   },
   "criteria": {
@@ -758,11 +758,11 @@
     "index": "LBL:上证50ETF",
     "source_verdict": "GAP_IMMATERIAL",
     "today_gap_pp": 0.1275,
-    "mean_gap_pp": -65.6673,
+    "mean_gap_pp": -65.4945,
     "toll_pp": 0.16,
-    "today_excess_pp": 65.7948,
-    "window_share": 0.0,
-    "percentile": 100.0,
+    "today_excess_pp": 65.622,
+    "window_share": 0.0017,
+    "percentile": 99.83,
     "expiry": {
      "n_episodes": 1,
      "n_completed": 0,
@@ -1515,7 +1515,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-11T19:07:45",
+  "generated": "2026-12-11T21:05:51",
   "evidence_cutoff": "2026-12-10",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1669,7 +1669,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-11T19:07:50",
+  "generated": "2026-12-11T21:05:55",
   "evidence_cutoff": "2026-12-11",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -1712,88 +1712,81 @@
     "producer": "scripts/etf_book_swap_stack.py",
     "face": "results/etf_book_swap_stack.json",
     "field": "asof",
-    "bar": "2026-12-10",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-11 close"
+    "bar": "2026-12-11",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-11 close"
    },
    {
     "leg": "swap_toll",
     "producer": "scripts/etf_book_swap_toll.py",
     "face": "results/etf_book_swap_toll.json",
     "field": "bar",
-    "bar": "2026-12-10",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-11 close"
+    "bar": "2026-12-11",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-11 close"
    },
    {
     "leg": "toll_scope",
     "producer": "scripts/etf_book_toll_scope.py",
     "face": "results/etf_book_toll_scope.json",
     "field": "bar",
-    "bar": "2026-12-10",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-11 close"
+    "bar": "2026-12-11",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-11 close"
    },
    {
     "leg": "swap_convergence",
     "producer": "scripts/etf_book_swap_convergence.py",
     "face": "results/etf_book_swap_convergence.json",
     "field": "bar",
-    "bar": "2026-12-10",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-11 close"
+    "bar": "2026-12-11",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-11 close"
    },
    {
     "leg": "swap_effect",
     "producer": "scripts/etf_book_swap_effect.py",
     "face": "results/etf_book_swap_effect.json",
     "field": "bar",
-    "bar": "2026-12-10",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-11 close"
+    "bar": "2026-12-11",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-11 close"
    },
    {
     "leg": "swap_units",
     "producer": "scripts/etf_book_swap_units.py",
     "face": "results/etf_book_swap_units.json",
     "field": "bar",
-    "bar": "2026-12-10",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-11 close"
+    "bar": "2026-12-11",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-11 close"
    },
    {
     "leg": "swap_track",
     "producer": "scripts/etf_book_swap_track.py",
     "face": "results/etf_book_swap_track.json",
     "field": "bar",
-    "bar": "2026-12-10",
-    "lag_sessions": 1,
-    "status": "STALE",
-    "reason": "1 session(s) behind the 2026-12-11 close"
+    "bar": "2026-12-11",
+    "lag_sessions": 0,
+    "status": "FRESH",
+    "reason": "on the 2026-12-11 close"
    }
   ],
   "n_legs": 10,
   "stale_legs": [
    "sibling_entry",
    "sibling_gap",
-   "swap_trigger",
-   "swap_stack",
-   "swap_toll",
-   "toll_scope",
-   "swap_convergence",
-   "swap_effect",
-   "swap_units",
-   "swap_track"
+   "swap_trigger"
   ],
   "inconsistent_legs": [],
   "verdict": "STALE",
-  "sentence": "STALE: 10 of 10 faces are older than the 2026-12-11 close -- worst sibling_entry on 2026-12-10 (1 session(s) behind the 2026-12-11 close). waiting on data/etf_premium/snap/2026-12-11.csv (newest copy here: 2026-12-10, written 2026-12-10T18:53:49; lane owner bm-c writes it; this copy cannot)",
+  "sentence": "STALE: 3 of 10 faces are older than the 2026-12-11 close -- worst sibling_entry on 2026-12-10 (1 session(s) behind the 2026-12-11 close). waiting on data/etf_premium/snap/2026-12-11.csv (newest copy here: 2026-12-10, written 2026-12-10T18:53:49; lane owner bm-c writes it; this copy cannot)",
   "caveats": [
    "The bar-to-be comes from the official exchange calendar, never from this chain's own panels: a panel cannot say which session should already be printed (r1286).",
    "A face AHEAD of the calendar is not stale -- its producer would not make it true, so the chain must keep it red instead of paying a refresh (r1345).",
@@ -1857,15 +1850,15 @@
    "vol": 0.0888
   },
   "width_effect": {
-   "vol": {
-    "ticket_width_cagr": 0.1099,
-    "card_width_cagr": 0.1183,
-    "pp": 0.84
-   },
    "beta": {
     "ticket_width_cagr": 0.1051,
     "card_width_cagr": 0.0939,
     "pp": -1.12
+   },
+   "vol": {
+    "ticket_width_cagr": 0.1099,
+    "card_width_cagr": 0.1183,
+    "pp": 0.84
    }
   },
   "rules_differ": true,
@@ -2270,10 +2263,10 @@
   "faces": {
    "card": "2026-12-10",
    "ticket": "2026-12-11",
-   "page": "2026-12-10"
+   "page": "2026-12-11"
   },
   "verdict": "DIFFERENT_DAYS",
-  "detail": "priced on different bars: card 2026-12-10 / ticket 2026-12-11 / page 2026-12-10",
+  "detail": "priced on different bars: card 2026-12-10 / ticket 2026-12-11 / page 2026-12-11",
   "missing": [],
   "same_day": false
  },

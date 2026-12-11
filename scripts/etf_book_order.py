@@ -1828,6 +1828,100 @@ def _thin_day_share_md(per_seat_now, invested, printed_cap, mult, q):
     return bits
 
 
+SPLIT_FILL_FACE = "etf_book_split_fill.json"
+
+
+def split_fill_md(ticket, asof, results_dir=None):
+    """r2770: r2769 priced the 1% ADV split on a 2,471,448 ticket and wrote the answer down,
+    but the sheet an order is placed from still only said WHAT to trade, never over how many
+    days. This section carries that reading onto the sheet at the sheet's own size -- the
+    split arithmetic is not re-run here (no second implementation), the face is quoted and
+    the size ratio converted.
+
+    The instruction it prints is "2 equal fills, each <= 1% of ADV, the thinnest name up to
+    5 days". That tail belongs to the face's ticket (2.47M); this sheet's per-seat money is a
+    fraction of it, so the section says the tail is an UPPER BOUND here instead of borrowing
+    the number as if it were this sheet's own measurement.
+    """
+    L = ["", "## 这单要拆几天卖（r2770）"]
+    face = _json_face(SPLIT_FILL_FACE, results_dir)
+    if not face:
+        L.append("- 这一问答不了：`results/%s` 不在盘上（面缺失不造数）。" % SPLIT_FILL_FACE)
+        return L
+    arms = {}
+    for a in (face.get("arms") or []):
+        if isinstance(a, dict) and a.get("label"):
+            arms[a["label"]] = a
+    same = arms.get("same_day_uncapped") or {}
+    split2 = arms.get("split_2d_at_cap") or {}
+    q = face.get("question") or {}
+    crit = face.get("crit") or {}
+    verdict = face.get("verdict") or "?"
+    if not same or not split2:
+        L.append("- 面在，但读不出「一次性」与「2 日等权拆」两臂（判词 %s）——这一问答不了。"
+                 % verdict)
+        return L
+    leg2 = split2.get("leg_days") or {}
+    cap_share = q.get("max_share_of_adv")
+    L.append("- **怎么下**：这单拆 **%d 个交易日等权**，每天不超过该票 **%.1f%%** 的 20 日均额；"
+             "最薄的那只**最多 %d 天**才能卖完（面里最差腿的实测值）。"
+             % (int(split2.get("split_days") or 2),
+                100.0 * float(cap_share or 0.01),
+                int(leg2.get("worst") or 0)))
+    base_cagr = same.get("cagr")
+    split_cagr = split2.get("cagr")
+    loss = split2.get("loss_pp")
+    if base_cagr is not None and split_cagr is not None:
+        # loss_pp is already a percentage-point number (0.29), not a ratio -- the face's
+        # own field writes it that way and printing it *100 put 29.00pp on the sheet.
+        L.append("- 代价：同一本书按 1%% 线拆开卖，年化从 **%.2f%%** 到 **%.2f%%**，少 **%.2fpp/年**"
+                 "（面自己的上界 %.1fpp）；夏普 %.3f。判据和观测分开摆：税不是本页判的。"
+                 % (100.0 * float(base_cagr), 100.0 * float(split_cagr),
+                    float(loss or 0.0),
+                    float(crit.get("H1_loss_at_2d_pp_max") or 0.5),
+                    float(split2.get("sharpe") or 0.0)))
+    over3 = leg2.get("over_3d")
+    if leg2.get("n"):
+        # over_3d_pct is already a percentage (0.962 = 0.96%), not a ratio.
+        L.append("- 尾巴：**%s 条腿里 %s 条（%.2f%%）超过 3 天**，最差 **%d 天**——"
+                 "「3 天」不是上限，「%d 天」才装得下；这就是判词 **%s** 的来历"
+                 "（H2 上界 %d 天）。"
+                 % (format(int(leg2.get("n") or 0), ","),
+                    format(int(over3 or 0), ","),
+                    float(leg2.get("over_3d_pct") or 0.0),
+                    int(leg2.get("worst") or 0),
+                    int(leg2.get("worst") or 0), verdict,
+                    int(crit.get("H2_worst_leg_days_max") or 3)))
+    inv = None
+    seats = 0
+    try:
+        inv = float((ticket or {}).get("book_amount") or 0.0)
+        seats = len([r for r in ((ticket or {}).get("order") or []) if r.get("amount")])
+    except (TypeError, ValueError, AttributeError):
+        inv, seats = None, 0
+    face_cap = q.get("capital_cny")
+    face_seats = q.get("n_hold") or 0
+    if inv and inv > 0 and seats and face_cap and face_seats:
+        face_per = float(face_cap) / float(face_seats)
+        this_per = inv / float(seats)
+        if face_per > 0:
+            L.append("- 换到本单：那张面量的是 **¥%s** 资本 / %d 名（每名 ¥%s），本单风险腿 **¥%s** / "
+                     "%d 名（每名 ¥%s）——本单每名是它的 **%.1f%%**。同一把 1%% 尺子下，只要这几只的"
+                     "成交额不低于那张面最薄腿，本单每名一天就能装完：**%d 天是上界，不是预期**。"
+                     % (format(float(face_cap), ",.0f"), int(face_seats),
+                        format(face_per, ",.0f"), format(inv, ",.0f"), seats,
+                        format(this_per, ",.0f"), 100.0 * this_per / face_per,
+                        int(leg2.get("worst") or 0)))
+    face_cut = str(face.get("evidence_cutoff") or "")
+    if face_cut and asof and face_cut != str(asof):
+        L.append("- 口径：这张面按 **%s** 量，本票按 **%s** 定价（面比本票%s一根 bar）——"
+                 "本节读的是面自己的 bar，不与票面读数混算。"
+                 % (face_cut, str(asof), "新" if face_cut > str(asof) else "旧"))
+    L.append("- 出处：`results/%s`（生产者 `scripts/etf_book_split_fill.py`，判词 **%s**；"
+             "本页只读，不重跑拆单算术）。" % (SPLIT_FILL_FACE, verdict))
+    return L
+
+
 def capacity_per_seat_md(nav_cny, seats, book_weight=None, yg=None, q=None):
     """r1754: 「几个位置 × 每笔多大」与「这本书能装多少」并成一行。
 
@@ -3361,6 +3455,10 @@ def card(ticket, mk, sched, asof, beta, extra):
         # r1516: the sheet printed a TARGET and, elsewhere, a CURRENT book. The trades
         # between them were never written down -- this is that subtraction, name by name.
         L += EXD.md_lines(extra.get("exec_delta"))
+        # r2770: the section above says WHAT to trade; until now nothing on the sheet said
+        # over how many days. r2769 measured it on the 1% ADV line and the answer sat in a
+        # card nobody placing this order would open.
+        L += split_fill_md(ticket, asof)
         L += swap_trigger_md(extra.get("swap_trigger"))
         L += swap_stack_md(extra.get("swap_stack"))
         # r1522: every face above prices the swap on the way IN. This one prices the way out,
@@ -8614,6 +8712,41 @@ def selftest():
         "and no second percentage is invented (the median-day 16.67% still prints as a median)",
         "这一问答不了" in _cap_noq_md and "中位日" in _cap_noq_md and "16.67%" in _cap_noq_md
         and "50.00%" not in _cap_noq_md, _cap_noq_md[:200])
+
+    # r2770: 票面一直只说「下什么」，没说「拆几天卖」。那张面（r2769）已经在盘上，
+    # 但没人读——缺面/口径差/尺寸换算三件事都要在自检里钉死，否则下一轮又会印一句无源的话。
+    import tempfile as _sf_tf
+    _sf_dir = _sf_tf.mkdtemp(prefix="sf2770_")
+    _sf_fixture = {"evidence_cutoff": "2026-12-11",
+                   "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
+                   "question": {"capital_cny": 2471448, "n_hold": 5, "max_share_of_adv": 0.01},
+                   "crit": {"H1_loss_at_2d_pp_max": 0.5, "H2_worst_leg_days_max": 3},
+                   "arms": [{"label": "same_day_uncapped", "cagr": 0.1035, "sharpe": 1.019},
+                            {"label": "split_2d_at_cap", "cagr": 0.1006, "sharpe": 0.995,
+                             "split_days": 2, "loss_pp": 0.29,
+                             "leg_days": {"n": 728, "worst": 5, "over_3d": 7,
+                                          "over_3d_pct": 0.962}}]}
+    with open(os.path.join(_sf_dir, "etf_book_split_fill.json"), "w", encoding="utf-8") as _fh:
+        json.dump(_sf_fixture, _fh)
+    _sf_ticket = {"book_amount": 401693.60,
+                  "order": [{"symbol": s, "amount": 80000.0} for s in "ABCDE"]}
+    _sf_md = "\n".join(split_fill_md(_sf_ticket, "2026-12-10", results_dir=_sf_dir))
+    chk("legBHe split-fill: the sheet now prints over how many days to spread the trade -- "
+        "2 equal fills at 1.0% ADV, worst leg 5 days, 0.29pp/yr and the verdict verbatim",
+        "拆 **2 个交易日等权**" in _sf_md and "**1.0%**" in _sf_md and "最多 5 天" in _sf_md
+        and "0.29pp/年" in _sf_md and "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS" in _sf_md
+        and "0.96%" in _sf_md, _sf_md[:200])
+    chk("legBHf split-fill: the size conversion uses this sheet's own money against the face's "
+        "(80,339 vs 494,290 = 16.3%) and calls the face's tail an upper bound, not this "
+        "sheet's measurement",
+        "16.3%" in _sf_md and "上界，不是预期" in _sf_md, "")
+    chk("legBHg split-fill: a face measured on a different bar prints which bar each side sits "
+        "on instead of quietly mixing them",
+        "面比本票新一根 bar" in _sf_md and "2026-12-11" in _sf_md and "2026-12-10" in _sf_md, "")
+    _sf_absent = "\n".join(split_fill_md(_sf_ticket, "2026-12-10",
+                                         results_dir=os.path.join(_sf_dir, "nope")))
+    chk("legBHh split-fill: with no face the question is named unanswerable and no day count "
+        "is invented", "这一问答不了" in _sf_absent and "最多" not in _sf_absent, "")
 
     # r1755: 「最薄那天是 10.2 倍」是余量不是判定。最薄日压到座位线以下时，读者必须看到
     # 缺几只、那天最多能装几只，而不是一个听着还有余量的倍数。
