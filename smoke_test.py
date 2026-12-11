@@ -18432,6 +18432,26 @@ def _finish() -> int:
             # whose retention no longer recomputes goes red here.
             ("the rebal=10 arm is bought or refused at both capitals",
              [sys.executable, "scripts/etf_book_rebal10_capacity.py", "--check"]),
+            # r2736: r2576 asked whether the 2020-01 start window is a boundary artifact.
+            # This leg re-reads the same three books in 12-month years from each phase's
+            # own start and compares the aggregate against the calendar-year reading; a
+            # moved phase receipt, a moved panel or a verdict that stops following its own
+            # table goes red here.
+            ("the year gate's verdict survives removing the calendar truncation",
+             [sys.executable, "scripts/etf_book_phase_first_year.py", "--check"]),
+            # r2737: the engine books every bar at the decision weights, so the published
+            # curve earns a rebalancing return nobody performs. This leg recomputes that
+            # gross gap from the face's own two arms and re-asserts the replay==engine
+            # proof, so a moved panel or a verdict that stops following its numbers goes
+            # red here (r2737 landed the face; r2738 wired it).
+            ("the published book's free rebalancing return is measured, not assumed",
+             [sys.executable, "scripts/etf_book_rebalance_convention_bias.py", "check"]),
+            # r2738: the gross 0.16pp gap was left unpriced. This leg charges each arm for
+            # its own trades and re-derives the published-vs-real gap on net CAGR, so an
+            # arm whose net stops following its gross, a negative cost, or a verdict that
+            # stops following the threshold goes red here.
+            ("the rebalancing gap survives paying each arm its own costs",
+             [sys.executable, "scripts/etf_book_rebalance_cost_price.py", "check"]),
             # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
             # rate whose standard error is about its own size. This leg asks whether the
             # forward ledger keeps holding the dropped legs -- reading the held book

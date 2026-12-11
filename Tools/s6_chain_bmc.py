@@ -1222,6 +1222,31 @@ LEGS = [
     ("phase_gate_write",
      ["python", "scripts/candidate_year_gate_phases.py", "check"],
      ["python", "scripts/candidate_year_gate_phases.py", "run"]),
+    # r2736: r2576 asked whether the 2020-01 start window is a boundary artifact and left
+    # it open. This face answers it by re-reading the same three books in 12-month years
+    # from each phase's own start (no calendar truncation) and by printing how far every
+    # calendar year moves across the five weekly grids. It reads the phase receipt above,
+    # so it stays immediately after its writer; its check re-runs the engine (~1 min) so a
+    # drifted table goes red instead of being quoted.
+    ("phase_first_year",
+     ["python", "scripts/etf_book_phase_first_year.py", "--check"],
+     ["python", "scripts/etf_book_phase_first_year.py", "run"]),
+    # r2737: the engine books every bar at the decision weights, so the published curve
+    # earns a rebalancing return nobody performs. That face prices the convention gross of
+    # cost and says so. Its check recomputes the gap from its own two arms, so a moved
+    # panel or a verdict that stops following the numbers goes red here.
+    ("rebalance_convention_bias",
+     ["python", "scripts/etf_book_rebalance_convention_bias.py", "check"],
+     ["python", "scripts/etf_book_rebalance_convention_bias.py", "run"]),
+    # r2738: the gross gap above was 0.16pp/yr and its card admitted cost was not repriced.
+    # This face charges each arm for the trades it actually needs -- the engine's
+    # target-to-target, the daily anchor's per-bar drift, the real book's drift-back -- and
+    # proves itself against the engine twice (cost=0 and cost=10bp). Its check re-derives
+    # the verdict from the stored arms, so an arm whose net stops following its own gross
+    # goes red here.
+    ("rebalance_cost_price",
+     ["python", "scripts/etf_book_rebalance_cost_price.py", "check"],
+     ["python", "scripts/etf_book_rebalance_cost_price.py", "run"]),
     # r1921: the supply floor refused four candidates with one sentence -- "phase spread wider
     # than the distance to the line" -- measured on FIVE weekly starts, and nothing had ever
     # asked whether five is enough. This face deepens the same generator (same anchor, same

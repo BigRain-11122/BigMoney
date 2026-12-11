@@ -1,0 +1,140 @@
+{
+  "schema": "etf-book-rebalance-cost-price/v1",
+  "evidence_cutoff": "2026-12-10",
+  "generated": "2026-12-11T08:09:31",
+  "config": {
+    "rebal": 20,
+    "n_hold": 5,
+    "vol_target": 0.08,
+    "entry_lag": 1,
+    "cost_per_side": 0.001,
+    "capital_cny": 20000000.0,
+    "members": 1549,
+    "flips_repaired": 169,
+    "decisions": 85,
+    "years": 6.935
+  },
+  "arms": {
+    "published_engine": {
+      "gross": {
+        "label": "gross",
+        "years": 6.93,
+        "start_level": 1.0,
+        "cagr": 0.118,
+        "vol": 0.1059,
+        "sharpe": 1.149,
+        "maxdd": -0.097,
+        "worst_year": 0.0399,
+        "neg_years": 0,
+        "worst_month": -0.0325,
+        "pos_months_pct": 0.614
+      },
+      "net": {
+        "label": "net",
+        "years": 6.93,
+        "start_level": 0.9993,
+        "cagr": 0.1035,
+        "vol": 0.106,
+        "sharpe": 1.02,
+        "maxdd": -0.0986,
+        "worst_year": 0.0238,
+        "neg_years": 0,
+        "worst_month": -0.0338,
+        "pos_months_pct": 0.614
+      },
+      "cost_drag_pp_per_year": 1.45,
+      "total_turnover": 91.053104,
+      "mean_turnover_per_trade": 1.071213,
+      "trades": 85,
+      "trades_per_year": 12.257,
+      "turnover_per_year": 13.1295,
+      "decisions": 87
+    },
+    "const_daily_anchor": {
+      "gross": {
+        "label": "gross",
+        "years": 6.93,
+        "start_level": 1.0,
+        "cagr": 0.118,
+        "vol": 0.1059,
+        "sharpe": 1.149,
+        "maxdd": -0.097,
+        "worst_year": 0.0399,
+        "neg_years": 0,
+        "worst_month": -0.0325,
+        "pos_months_pct": 0.614
+      },
+      "net": {
+        "label": "net",
+        "years": 6.93,
+        "start_level": 0.9993,
+        "cagr": 0.1026,
+        "vol": 0.106,
+        "sharpe": 1.012,
+        "maxdd": -0.0988,
+        "worst_year": 0.023,
+        "neg_years": 0,
+        "worst_month": -0.0339,
+        "pos_months_pct": 0.614
+      },
+      "cost_drag_pp_per_year": 1.54,
+      "total_turnover": 96.933435,
+      "mean_turnover_per_trade": 0.057664,
+      "trades": 1681,
+      "trades_per_year": 242.394,
+      "turnover_per_year": 13.9775,
+      "decisions": 87
+    },
+    "real_book": {
+      "gross": {
+        "label": "gross",
+        "years": 6.93,
+        "start_level": 1.0,
+        "cagr": 0.1164,
+        "vol": 0.1066,
+        "sharpe": 1.128,
+        "maxdd": -0.0971,
+        "worst_year": 0.0385,
+        "neg_years": 0,
+        "worst_month": -0.0326,
+        "pos_months_pct": 0.614
+      },
+      "net": {
+        "label": "net",
+        "years": 6.93,
+        "start_level": 0.9993,
+        "cagr": 0.1019,
+        "vol": 0.1067,
+        "sharpe": 1.0,
+        "maxdd": -0.0989,
+        "worst_year": 0.0231,
+        "neg_years": 0,
+        "worst_month": -0.0338,
+        "pos_months_pct": 0.614
+      },
+      "cost_drag_pp_per_year": 1.45,
+      "total_turnover": 91.05015,
+      "mean_turnover_per_trade": 1.071178,
+      "trades": 85,
+      "trades_per_year": 12.257,
+      "turnover_per_year": 13.1291,
+      "decisions": 87
+    }
+  },
+  "gap_published_minus_real_net_pp_per_year": 0.16,
+  "gap_cny_per_year_at_capital": 32000.0,
+  "daily_anchor_penalty_pp_per_year": -0.09,
+  "daily_anchor_penalty_cny_per_year": -18000.0,
+  "daily_anchor_vs_real_book_pp_per_year": 0.07,
+  "daily_anchor_vs_real_book_cny_per_year": 14000.0,
+  "verdict": "PUBLISHED_STILL_OPTIMISTIC_AFTER_COSTS",
+  "replay_engine_max_rel_gap_gross": 1.1102230246251565e-15,
+  "replay_engine_max_rel_gap_net": 2.220446049250313e-16,
+  "read": "All three arms trade the same decision table on the same open-to-open channel at the same 10bp per side; they differ only in what they hold between decisions and therefore in what they must trade. const_daily_anchor is not a strategy -- it is the price of literally holding the published book.",
+  "sources": [
+    "scripts/etf_robust_pf.py::open_to_open_equity",
+    "scripts/etf_composite_pf.py::build_panel/build_score",
+    "scripts/etf_equity_alpha.py::stats2",
+    "scripts/etf_book_rebalance_convention_bias.py (gross-only predecessor)"
+  ]
+}
