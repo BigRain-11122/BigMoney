@@ -3395,6 +3395,15 @@ LEGS = [
     ("holder_patience_pre2020",
      ["python", "scripts/etf_book_holder_patience_pre2020.py", "check"],
      ["python", "scripts/etf_book_holder_patience_pre2020.py", "run"]),
+    # r2776: r2775 priced the liquidity gate (2,000万 -> 500万) and closed the universe axis,
+    # and published it with no driver at all -- the r1282 orphan class: the verdict would keep
+    # quoting one panel while the book reprices. It reads etf_nobond_vt's published
+    # entry_lag1 cagr as its reproduction gate, so it sits after that writer. check is a
+    # face-only recompute (~0.3s, no panel, no network); a moved baseline prints STALE and
+    # pays ~170s for `run` (both arms through the production engine, still no network).
+    ("etf_book_liquidity_gate_width",
+     ["python", "scripts/etf_book_liquidity_gate_width.py", "check"],
+     ["python", "scripts/etf_book_liquidity_gate_width.py", "run"]),
     # r2174: the blend face printed a split and a minimum wallet, but no order list -- and
     # its printed minimum (86,167) is one yuan short: at that wallet the CB sleeve budgets
     # 25,850.10 against a 25,850.20 lot rung and silently drops a name. This leg prices one

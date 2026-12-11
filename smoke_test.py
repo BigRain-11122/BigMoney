@@ -18595,7 +18595,12 @@ def _finish() -> int:
             # Its check re-derives every arm's verdict and the overall H5 verdict off the
             # stored readings, and says STALE when the published baseline it replayed moves.
             ("the four-family scan re-derives SIX_FACES_IS_FINAL off the published baseline",
-             [sys.executable, "scripts/etf_factor_family_scan.py", "check"])):
+             [sys.executable, "scripts/etf_factor_family_scan.py", "check"]),
+            # r2776: the liquidity-gate arm decides whether the universe axis has any money
+            # in it. Its check re-derives GATE_WIDTH_IS_NOT_THE_SOURCE off the stored
+            # readings and says STALE when the baseline it replayed moves.
+            ("the liquidity-gate arm re-derives GATE_WIDTH_IS_NOT_THE_SOURCE",
+             [sys.executable, "scripts/etf_book_liquidity_gate_width.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

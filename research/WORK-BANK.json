@@ -1767,11 +1767,60 @@
    "decides": "这本书的收益下一个来源是不是宇宙；若闸宽也不给钱，则只剩成本、执行与资产类别三条路，而这三条都要先算容量账（不是打分账）",
    "data_ready": "ETF 日线面板 + results/etf_nobond_vt.json 基线臂 + r2774 的臂机制（同脚本可扩参数轴）",
    "raised_by": "r2774 四族全败：打分面定稿后，改进只能来自宇宙/成本/执行/资产类别（该卡 decides 原文）",
-   "status": "open",
+   "status": "answered",
    "proposed_by": "bm-c",
    "round": "r2774",
-   "power_note": "0.5pp 线沿用 r2773 的口径（目标边际 1.0pp 的一半）；闸宽会同时抬高换手与冲击，所以 H2/H3 是这条臂的真门——收益涨但回撤跟着涨的闸宽不算改进。"
+   "power_note": "0.5pp 线沿用 r2773 的口径（目标边际 1.0pp 的一半）；闸宽会同时抬高换手与冲击，所以 H2/H3 是这条臂的真门——收益涨但回撤跟着涨的闸宽不算改进。",
+   "queued_at": "2026-12-11T22:54:05+08:00",
+   "answered_by": "bm-c",
+   "answered_round": "r2775",
+   "answered_at": "2026-12-11T23:09:05+08:00",
+   "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
+   "answer": {
+    "result": "results/etf_book_liquidity_gate_width.json",
+    "page": "research/ETF_BOOK_LIQUIDITY_GATE_WIDTH.md",
+    "qa": "qa/liquidity-gate-width-r2775.md",
+    "tool": "scripts/etf_book_liquidity_gate_width.py",
+    "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
+    "reading": "REPRO=0.00pp（基线臂逐位复现已发布 nobond_vt08 次日开盘年化 10.35%）。闸 2,000万→500万：全窗年化 10.35%→9.79%（-0.56pp）、夏普 1.019→0.958、最大回撤 -9.86%→-11.41%、最差年 +2.78%→+0.25%（-2.53pp）、样本外 18.75%→16.50%、换手 1.07→1.12。H1..H4 全 FAIL。宽度账：过闸标的 969→1,333（多 364 个窄档名字，其中只有 14 个真被买过；新名字 ADV20 中位 436 万 vs 被买过的 669 万），每次调仓候选中位 244→410，格子 523,093→844,108（+61%）。逐年差 2020 +0.97 / 2021 +2.02 / 2022 -2.07 / 2023 +1.49 / 2024 -1.68 / 2025 -2.00 / 2026 -2.86（pp）——不是熊市亏更多，是把仓位放在流动性最薄的日子。判词：闸宽不是来源，宇宙这一轴关闭。",
+    "wired": {
+     "chain_leg": "etf_book_liquidity_gate_width (Tools/s6_chain_bmc.py, r2776)",
+     "smoke_leg": "the liquidity-gate arm re-derives GATE_WIDTH_IS_NOT_THE_SOURCE (smoke_test.py, r2776)"
+    }
+   }
+  },
+  {
+   "id": "k_rule_vs_ticket_gap_money",
+   "question": "开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面上两个数并排放着——规则值 k_rule=0.45663、票面可执行值 k_now=0.402137，差 5.45pp。这 5.45pp 是几条尺子（universe / window / window_x_universe / rulers_floor=0.291915）里哪一条压出来的？压出来的这一档，在今天这张票上让这本书少投了多少钱、按这本书自己的期望收益算一年少赚多少？以及：这个差在过去 31 张票面上是稳定的（口径）还是每天变动（噪声）？",
+   "type": "operational_measurement",
+   "rule": "k_gap_to_money",
+   "products": [
+    "results/etf_book_order/TICKET-*.json（31 张票面）+ results/etf_book_preflight.json"
+   ],
+   "params": {
+    "book": "nobond_vt08 adopted (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, 10bp/side)",
+    "base": "ticket permission block: k_rule / k_now / path_floor / path_cells / rulers_floor / floor_source",
+    "note": "只读票面，不重跑引擎：这道题量的是口径差与它折成的钱，不是再选一次股（r1852：生产者已声明的事读者别再判一遍）"
+   },
+   "cost_bp_side": 10.0,
+   "target_vol": 0.08,
+   "crit": {
+    "M1_gap_definition": "k_gap_pp = (k_rule - k_now) * 100，逐票一行",
+    "M2_gap_is_caliber_not_noise": "31 张票上 k_now 的符号与来源（floor_source）必须逐张可溯；若来源逐日漂移则改记 STABLE=False 并给出漂移幅度",
+    "M3_money_per_gap_pp": "按票面 NAV 与这本书自己的年化给出「每 1pp k 差 = 多少元/年」，禁把杠杆倍率当预期收益",
+    "M4_verdict": "GAP_IS_CALIBER（差来自尺子选择，可命名）/ GAP_IS_NOISE（逐日变动，不可当读数）/ UNMEASURED（票面字段不足以定基，须诚实印 UNMEASURED）"
+   },
+   "target_edge_pp": null,
+   "exit_axis": "none -- read-only face over published tickets; no positions are changed",
+   "decides": "打开前七问门里唯一还写着 UNMEASURED 的那一格，是能变成可测的钱，还是必须继续印 UNMEASURED（以及为什么）",
+   "data_ready": "results/etf_book_order/TICKET-*.json 31 张（2026-10-23..2026-12-11）+ results/etf_book_preflight.json 的 order_base 块",
+   "raised_by": "r2772 preflight 的 order_base=UNMEASURED 与 r2776 复核（k_rule 0.45663 vs k_now 0.402137，5.45pp）",
+   "status": "open",
+   "proposed_by": "bm-c",
+   "round": "r2776",
+   "queued_at": "2026-12-11T23:2x:00+08:00",
+   "power_note": "这是记账式读数，不是寻利实验：目标边际为零，判据是「能不能定基」而不是「赚多少」。M4 的 UNMEASURED 是合法答案，禁为了有答案而编基数。"
   }
  ],
- "updated": "2026-12-11"
+ "updated": "2026-12-11T23:2x+08:00"
 }

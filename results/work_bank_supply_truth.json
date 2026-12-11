@@ -1,11 +1,11 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-11T22:41:41+08:00",
- "bank_items": 36,
- "queue_cells": 38,
+ "generated": "2026-12-11T23:22:13+08:00",
+ "bank_items": 37,
+ "queue_cells": 39,
  "counts": {
-  "ANSWERED": 34,
+  "ANSWERED": 35,
   "BLOCKED": 1,
   "UNTAKEN": 1
  },
@@ -13,9 +13,9 @@
   "has_work_to_take": true,
   "untaken": 1,
   "in_flight": 0,
-  "answered": 34,
+  "answered": 35,
   "answered_unproven": 0,
-  "read_as_in_flight_if_naive": 34
+  "read_as_in_flight_if_naive": 35
  },
  "rows": [
   {
@@ -440,6 +440,18 @@
   },
   {
    "id": "universe_liquidity_gate_width",
+   "bank_status": "answered",
+   "cell_status": "blocked",
+   "stale_cell": "blocked",
+   "state": "ANSWERED",
+   "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
+   "finished": null,
+   "result": "results/bench_universe_liquidity_gate_width.json",
+   "question": "打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
+   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+  },
+  {
+   "id": "k_rule_vs_ticket_gap_money",
    "bank_status": "open",
    "cell_status": null,
    "stale_cell": null,
@@ -447,7 +459,7 @@
    "verdict": null,
    "finished": null,
    "result": null,
-   "question": "打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
+   "question": "开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面上两个数并排放着——规则值 k_rule=0.45663、票面可执行值 k_now=0.402137，差 5.45pp。这 5.45pp 是几条尺子（universe / window / window_x_universe / rulers_floor=0.291915）里哪一条压出来的？压出来的这一档，在今天这张票上让这本书少投了多少钱、按这本书自己的期望收益算一年少赚多少？以及：这个差在过去 31 张票面上是稳定的（口径）还是每天变动（噪声）？",
    "evidence": null
   }
  ],
