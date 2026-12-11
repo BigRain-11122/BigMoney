@@ -37,6 +37,7 @@ Usage:
     python scripts/etf_book_underwater.py --selftest
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -56,6 +57,7 @@ N_HOLD = 12
 REBAL = 20
 VT = 0.08
 CONTROL_TOL = 5e-5
+CMDS = ("run", "check", "selftest")
 HORIZONS = (1, 2, 3)
 
 
@@ -418,6 +420,31 @@ def selftest():
     leg("L17 a face that names no world does not claim agreement (rc0, says incomparable)",
         _rc_bare == 0)
 
+    # r2782: a bare word used to be decoration -- `... check` fell through to the writer,
+    # rewrote the face and printed a success-looking summary (r2445 family). A "check"
+    # that rewrites can never say STALE, and a typo silently becomes a write.
+    _cli = _fixture("bbbb2222")
+    with open(_cli, "rb") as _fh:
+        _before = hashlib.sha256(_fh.read()).hexdigest()
+    _quiet = sys.stdout
+    try:
+        with open(os.devnull, "w", encoding="utf-8") as _dn:
+            sys.stdout = _dn
+            _rc_cli = main(["check", "--out", _cli])
+            _rc_bad = main(["chek", "--out", _cli])
+    finally:
+        sys.stdout = _quiet
+    with open(_cli, "rb") as _fh:
+        _after = hashlib.sha256(_fh.read()).hexdigest()
+    try:
+        os.unlink(_cli)
+    except OSError:
+        pass
+    leg("L18 `check` reads the face and never rewrites it", _before == _after
+        and _rc_cli in (0, 1))
+    leg("L19 an unknown word fails closed (rc2) and writes nothing",
+        _rc_bad == 2 and _before == _after)
+
     ok = sum(1 for _, v in legs if v)
     for name, v in legs:
         print(("PASS " if v else "FAIL ") + name)
@@ -432,9 +459,15 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args(argv)
-    if a.selftest:
+    # r2782: only the three declared words are accepted. A free-form word used to fall
+    # through to the writer (so `... check` rewrote the face and looked like a pass).
+    if a.cmd not in CMDS:
+        print("etf_book_underwater: unknown command %r (expected one of %s) -- refusing "
+              "to guess; nothing was written" % (a.cmd, "/".join(CMDS)))
+        return 2
+    if a.selftest or a.cmd == "selftest":
         return selftest()
-    if a.check:
+    if a.check or a.cmd == "check":
         return check(a.out)
     payload = run(a.out)
     return 0 if payload["verdict"] != "CONTROL_MISMATCH" else 3
