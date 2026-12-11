@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T16:09:57",
+ "generated": "2026-12-11T17:09:22",
  "market": {
   "state": "RED",
   "asof": "2026-12-10",
@@ -645,7 +645,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94008.2
+    "last_append_age_min": 94067.6
    },
    {
     "family": "FUND-VALUE-P1",
@@ -653,7 +653,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94852.6
+    "last_append_age_min": 94912.0
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -661,7 +661,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91645.9
+    "last_append_age_min": 91705.4
    }
   ]
  },
@@ -1707,6 +1707,139 @@
     "n_contribution_dates": 6840
    }
   }
+ },
+ "etf_2026": {
+  "present": true,
+  "file": "results/etf_book_2026_recurrence.json",
+  "generated": "2026-12-11 17:05:16",
+  "evidence_cutoff": "2026-12-10",
+  "verdict": "DEFENSE_YEAR_HELD_HALF_UNMOVED",
+  "question": "r1435: half of the book's net growth is supplied by 2025 (+43.06pp, 52.8% of net). Can that year be replayed? 2026 is the first forward test -- absolute replay, or defense that holds?",
+  "rows": [
+   {
+    "year": "2020",
+    "net_pct": 8.158,
+    "ew_pct": 4.5039,
+    "excess_pp": 3.654,
+    "scale": 0.449,
+    "toll_pp": -0.9337,
+    "decisions": 13
+   },
+   {
+    "year": "2021",
+    "net_pct": 8.315,
+    "ew_pct": 1.5967,
+    "excess_pp": 6.718,
+    "scale": 0.733,
+    "toll_pp": -1.1713,
+    "decisions": 12
+   },
+   {
+    "year": "2022",
+    "net_pct": 3.113,
+    "ew_pct": -7.211,
+    "excess_pp": 10.324,
+    "scale": 0.8,
+    "toll_pp": -1.0799,
+    "decisions": 12
+   },
+   {
+    "year": "2023",
+    "net_pct": 5.88,
+    "ew_pct": -3.6003,
+    "excess_pp": 9.48,
+    "scale": 0.858,
+    "toll_pp": -1.8015,
+    "decisions": 12
+   },
+   {
+    "year": "2024",
+    "net_pct": 15.019,
+    "ew_pct": 8.6525,
+    "excess_pp": 6.366,
+    "scale": 0.71,
+    "toll_pp": -1.3275,
+    "decisions": 12
+   },
+   {
+    "year": "2025",
+    "net_pct": 43.013,
+    "ew_pct": 21.3237,
+    "excess_pp": 21.689,
+    "scale": 0.665,
+    "toll_pp": -1.3231,
+    "decisions": 12
+   },
+   {
+    "year": "2026",
+    "net_pct": 1.464,
+    "ew_pct": -11.7566,
+    "excess_pp": 13.221,
+    "scale": 0.68,
+    "toll_pp": -1.4738,
+    "decisions": 12
+   }
+  ],
+  "y2026": {
+   "net_pct": 1.464,
+   "ew_pct": -11.757,
+   "excess_pp": 13.221,
+   "avg_scale": 0.68,
+   "scale_ref": 0.722,
+   "toll_pp": null,
+   "decisions": 12,
+   "sleeves": {
+    "commodity": 1.3236,
+    "convertible": 0.8054,
+    "equity": 0.7984
+   },
+   "top_names": [
+    {
+     "name": "513500",
+     "log_pp": 1.525,
+     "share_of_year": 1.0492,
+     "abs_share": 0.0839
+    },
+    {
+     "name": "159980",
+     "log_pp": 1.324,
+     "share_of_year": 0.9106,
+     "abs_share": 0.0728
+    },
+    {
+     "name": "159519",
+     "log_pp": -1.282,
+     "share_of_year": -0.8817,
+     "abs_share": 0.0705
+    }
+   ]
+  },
+  "calibers": {
+   "years": 7,
+   "net_sum_pct": 84.962,
+   "top2_share": 0.683035,
+   "years_for_half": 1,
+   "delta_years_for_half": 0
+  },
+  "ruler_faces": {
+   "line_pct": 0.7,
+   "this_share": 0.683035,
+   "this_side": "below",
+   "gate_share": 0.7081,
+   "gate_side": "above",
+   "gate_asof": "2026-12-10T19:47:55+0800",
+   "same_book_opposite_sides": true
+  },
+  "honest": [
+   "2026 is a PARTIAL year (through the cutoff bar, not 12-31); it is the first forward test, not a completed one",
+   "measurement, not a verdict: no gate line is moved, no ledger entry is made, the admission calendar is not re-run",
+   "book is open-to-open, 20-day rebalance, 10bp/side, 8% vol target; the equal-weight column is close-to-close daily rebalanced (tearsheet rule), so the two columns are not the same execution",
+   "years_for_half uses etf_book_year_caliber.calibers verbatim (arithmetic year-net sum); net<=0 prints None, never a pass",
+   "the two ruler faces differ only in the year table (which bar each year enters through), never in the data or the line -- both sides are printed, no label is changed",
+   "the gate receipt carries two words for one book: the cell decision is veto-only (S1/A1/K1) and reads ADMIT, the book-level verdict reads CAPACITY_LIMITED because Y4 is a diagnostic inside that verdict -- both are printed, neither is reconciled here",
+   "years_for_half on this single full window reads 1 while the supply calendar quotes a 2-year median across its 5 phase starts -- one window is not the phase set (r1934: same ruler, different table)",
+   "the older year-attribution face (cutoff 2026-11-06) stays on disk untouched"
+  ]
  },
  "etf_card_capital": {
   "verdict": "FLOOR_BEYOND_THE_CARDS_OWN_RULER",

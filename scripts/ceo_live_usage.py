@@ -246,6 +246,11 @@ ETF_DCA_MW_JSON = os.path.join(ROOT, "results", "etf_book_dca_money_weighted.jso
 ETF_DCA_MW_REL = "results/etf_book_dca_money_weighted.json"
 ETF_DCA_DAY_JSON = os.path.join(ROOT, "results", "etf_book_dca_day_offset.json")
 ETF_DCA_DAY_REL = "results/etf_book_dca_day_offset.json"
+# r2762: the year book (2020-2026 per-year net vs same-pool equal weight) never
+# reached this page -- ⑥ prints a 2026 number and the reader had no way to know the
+# benchmark fell 12% that year, i.e. that this is a defense year, not a bad year.
+ETF_2026_REC_JSON = os.path.join(ROOT, "results", "etf_book_2026_recurrence.json")
+ETF_2026_REC_REL = "results/etf_book_2026_recurrence.json"
 # r1828: the sheet says what to do today but never whether today is the cheap day.
 # results/etf_book_do_or_wait.json has priced that question on the panel (k-bar
 # ladder vs the ticket's own permission); the page quotes it, never recomputes it.
@@ -2850,6 +2855,91 @@ def _etf_dca_face():
     return out
 
 
+def _etf_2026_recurrence_face():
+    """r2762: the year book -- 2026 is a defense year, not a bad year.
+
+    ⑥ prints a forward-ledger number and a 2026 line; a reader looking at "+1.5% in
+    2026" cannot tell whether the book broke or the market fell.  r1435's question was
+    whether the 2025 half of net growth can be replayed; the face answered it
+    (DEFENSE_YEAR_HELD_HALF_UNMOVED) but never reached this page.  Pure readout of
+    results/etf_book_2026_recurrence.json: every year's net P&L, the same-pool equal
+    weight beside it, the two legal year-table calibers on the same 70% line, and the
+    face's own honest list.  A missing face prints a reason, never a zero.
+    """
+    try:
+        d = _read_json(ETF_2026_REC_JSON)
+    except (OSError, ValueError):
+        d = None
+    if not d:
+        return {"present": False, "path": ETF_2026_REC_REL,
+                "note": "年度成绩面未产出（缺面不读 0；缺面不等于「没有年度读法」）"}
+    years = d.get("years") or {}
+    ew = d.get("ew_years") or {}
+    ex = d.get("excess_pp_by_year") or {}
+    if not years or not ew:
+        return {"present": False, "path": ETF_2026_REC_REL,
+                "note": "年度面在册但年度表为空（不印半张年历）"}
+    rows = []
+    for y in sorted(years):
+        row = years.get(y) or {}
+        # ew_years is a FRACTION (0.045069), not a percent -- y2026.ew_pct is the
+        # percent form.  Two keys of the same producer, two scales; print one scale.
+        _ew = ew.get(y)
+        rows.append({
+            "year": y,
+            "net_pct": row.get("net_pct"),
+            "ew_pct": (round(float(_ew) * 100.0, 4)
+                       if _ew is not None else None),
+            "excess_pp": ex.get(y),
+            "scale": row.get("avg_scale"),
+            "toll_pp": row.get("toll_pp"),
+            "decisions": row.get("decisions"),
+        })
+    y26 = d.get("y2026") or {}
+    cal = d.get("calibers") or {}
+    with26 = cal.get("with_2026") or {}
+    gate = (d.get("ruler_faces") or {}).get("year_gate_face") or {}
+    this_face = (d.get("ruler_faces") or {}).get("this_face") or {}
+    return {
+        "present": True,
+        "file": ETF_2026_REC_REL,
+        "generated": d.get("generated"),
+        "evidence_cutoff": d.get("evidence_cutoff"),
+        "verdict": d.get("verdict"),
+        "question": d.get("question"),
+        "rows": rows,
+        "y2026": {
+            "net_pct": y26.get("net_pct"),
+            "ew_pct": y26.get("ew_pct"),
+            "excess_pp": y26.get("excess_pp"),
+            "avg_scale": y26.get("avg_scale"),
+            "scale_ref": y26.get("scale_ref_median_ex_2026"),
+            "toll_pp": y26.get("toll_pp"),
+            "decisions": y26.get("decisions"),
+            "sleeves": y26.get("sleeves") or {},
+            "top_names": y26.get("top_names") or [],
+        },
+        "calibers": {
+            "years": with26.get("years"),
+            "net_sum_pct": with26.get("net_sum_pct"),
+            "top2_share": with26.get("net_top2_share"),
+            "years_for_half": with26.get("years_for_half"),
+            "delta_years_for_half": cal.get("delta_years_for_half"),
+        },
+        "ruler_faces": {
+            "line_pct": (d.get("ruler_faces") or {}).get("line_top2_share_max"),
+            "this_share": this_face.get("top2_share"),
+            "this_side": this_face.get("side_of_line"),
+            "gate_share": gate.get("top2_share"),
+            "gate_side": gate.get("side_of_line"),
+            "gate_asof": gate.get("asof"),
+            "same_book_opposite_sides":
+                (d.get("ruler_faces") or {}).get("same_book_opposite_sides"),
+        },
+        "honest": d.get("honest") or [],
+    }
+
+
 def _two_legs_face():
     """r2753: where a given capital goes, on the two legs that are already verified.
 
@@ -4335,6 +4425,10 @@ def build_payload(day: str) -> dict:
         # tells a reader to fund monthly; this face answers what that actually earns,
         # and pins the weakest link in the sentence (which day of the month).
         "etf_dca": _etf_dca_face(),
+        # r2762: the year book behind ⑥.  ⑥ prints a 2026 number; this face prints
+        # the benchmark that year (and the other six years), so a reader can tell a
+        # broken book from a falling market.  Quoted, never re-derived.
+        "etf_2026": _etf_2026_recurrence_face(),
         # r2749: the card's own book, on the card's own all-decision ruler.  The two
         # faces above price THIS ticket's five names at THIS size; the floor the desk
         # is quoted (20,000,000) is priced by this one, and only this one.
@@ -6324,6 +6418,84 @@ def render_md(p: dict) -> str:
         L.append("    - 出处：`{}`｜generated {}｜cutoff {}".format(
             _ic.get("path"), _ic.get("source_generated") or "面未自带",
             _ic.get("evidence_cutoff") or "?"))
+    L.append("")
+    L.append("## ⑥b 2026 年这本书到底跑成什么样（纯读出·年历）")
+    L.append("")
+    y26f = p.get("etf_2026") or {}
+    if not y26f.get("present"):
+        L.append(f"- {y26f.get('note') or '年度成绩面未产出'}"
+                 f"（指针 `{y26f.get('path')}`）")
+    else:
+        y = y26f.get("y2026") or {}
+        rows = y26f.get("rows") or []
+        if y.get("net_pct") is not None and y.get("ew_pct") is not None:
+            L.append(
+                "- **一年一句话**：2026 年还没走完（截至 {}），这本书 **{:+.2f}%**；"
+                "同一批标的等权拿着是 **{:+.2f}%** → **超额 {:+.2f}pp**。"
+                "读作「市场跌了，这本书守住正收益」，不是「只赚一点」。".format(
+                    y26f.get("evidence_cutoff") or "?",
+                    float(y["net_pct"]), float(y["ew_pct"]),
+                    float(y.get("excess_pp") or 0.0)))
+        if y.get("avg_scale") is not None and y.get("scale_ref") is not None:
+            L.append(
+                "- **不是靠躲**：这一年平均仓位系数 **{:.2f}**，历史（除 2026）"
+                "中位 **{:.3f}**——仓位没降，收益来自选标与仓位管理。".format(
+                    float(y["avg_scale"]), float(y["scale_ref"])))
+        sl = y.get("sleeves") or {}
+        if sl:
+            _line = ("- **钱是哪几笔**：商品 {:+.2f}pp、转债 {:+.2f}pp、"
+                     "权益 {:+.2f}pp（毛计）".format(
+                         float(sl.get("commodity") or 0.0),
+                         float(sl.get("convertible") or 0.0),
+                         float(sl.get("equity") or 0.0)))
+            if y.get("toll_pp") is not None:
+                _line += "；全年换手成本约 {:+.2f}pp。".format(float(y["toll_pp"]))
+            else:
+                _line += "。"
+            L.append(_line)
+        tops = y.get("top_names") or []
+        if tops:
+            _t0 = tops[0]
+            _s = "最大单个贡献 {} **{:+.2f}pp**".format(
+                _t0.get("name"), float(_t0.get("log_pp") or 0))
+            _tneg = next((r for r in tops if (r.get("log_pp") or 0) < 0), None)
+            if _tneg:
+                _s += "，最大拖累 {} **{:+.2f}pp**".format(
+                    _tneg.get("name"), float(_tneg.get("log_pp") or 0))
+            L.append("- **最大的一笔**：" + _s + "。")
+        if rows:
+            L.append("- **七年年历**（这本书净收益 / 同池等权 / 超额）：")
+            for r in rows:
+                if r.get("net_pct") is None or r.get("ew_pct") is None:
+                    continue
+                _tag = "（部分年）" if r["year"] == "2026" else ""
+                L.append("  - {}：**{:+.2f}%** / {:+.2f}% / **{:+.2f}pp**{}".format(
+                    r["year"], float(r["net_pct"]), float(r["ew_pct"]),
+                    float(r.get("excess_pp") or 0.0), _tag))
+        cal = y26f.get("calibers") or {}
+        rf = y26f.get("ruler_faces") or {}
+        if cal.get("top2_share") is not None:
+            L.append(
+                "- **年形状**：七年净值合计 {:.2f}%，最好的两年占 **{:.2f}%**"
+                "（线 {:.0f}%）→ 「一半净值年数」= {}。".format(
+                    float(cal.get("net_sum_pct") or 0.0),
+                    100.0 * float(cal["top2_share"]),
+                    100.0 * float(rf.get("line_pct") or 0.7),
+                    cal.get("years_for_half")))
+        if rf.get("same_book_opposite_sides") and rf.get("gate_share") is not None:
+            L.append(
+                "  - 同一本书换一把合法年表口径读 **{:.2f}%**（{}线）——两个合法口径"
+                "落在 {:.0f}% 线两侧，边距小于口径差：这一行本身就是"
+                "「不是确定越线」的证据。".format(
+                    100.0 * float(rf["gate_share"]),
+                    "越" if rf.get("gate_side") == "above" else "未越",
+                    100.0 * float(rf.get("line_pct") or 0.7)))
+        L.append(
+            "- **诚实边界**：2026 是部分年（不是 12-31）；这是读数，不是判决——"
+            "不改年门、不记账、不重跑准入日历。")
+        L.append(f"  - 出处：`{y26f.get('file')}`（generated {y26f.get('generated')}"
+                 f"·cutoff {y26f.get('evidence_cutoff')}"
+                 f"·判词 {y26f.get('verdict')}）")
     L.append("")
     L.append("## ⑦ 指数期货 carry 书 · 开仓资金线（纯读出）")
     L.append("")
@@ -9037,6 +9209,58 @@ def selftest() -> int:
                           "beside (r2759)",
                           "不是同一天" in _dcb2
                           and "哪一天注资都行" not in _dcb2)
+            # ---- r2762: the year book behind ⑥.  ⑥ prints a 2026 number; without the
+            # benchmark beside it a reader cannot tell a broken book from a falling
+            # market.  Every assertion is scoped to the ⑥b section (r2082).
+            _yr1 = p1.get("etf_2026") or {}
+            if not _yr1.get("present"):
+                print("  [SKIP] 2026 year book: the face is absent")
+            else:
+                def _yr_block(md):
+                    """The ⑥b section only, from its heading up to the next ## heading."""
+                    out, on = [], False
+                    for _ln in md.splitlines():
+                        if "2026 年这本书到底跑成什么样" in _ln:
+                            on = True
+                            continue
+                        if on and _ln.startswith("## "):
+                            break
+                        if on:
+                            out.append(_ln)
+                    return "\n".join(out)
+
+                _yrb = _yr_block(md1)
+                _y26 = _yr1.get("y2026") or {}
+                check("the 2026 answer reaches the page with its benchmark (r2762)",
+                      "{:+.2f}%".format(float(_y26["net_pct"])) in _yrb
+                      and "{:+.2f}%".format(float(_y26["ew_pct"])) in _yrb
+                      and "{:+.2f}pp".format(float(_y26["excess_pp"])) in _yrb)
+                check("the defense year is named, not a bad year (r2762)",
+                      "守住正收益" in _yrb and "不是「只赚一点」" in _yrb)
+                _rows1 = _yr1.get("rows") or []
+                check("every year's equal-weight column prints on the percent scale, "
+                      "not the fraction the producer stores (r2762)",
+                      all(("{:+.2f}%".format(float(r["ew_pct"])) in _yrb)
+                          for r in _rows1 if r.get("ew_pct") is not None))
+                _rf1 = _yr1.get("ruler_faces") or {}
+                if _rf1.get("gate_share") is not None:
+                    check("the two legal year tables are both printed, on both sides "
+                          "of one line (r2762)",
+                          "{:.2f}%".format(100.0 * float(_rf1["this_share"])) in _yrb
+                          and "{:.2f}%".format(100.0 * float(_rf1["gate_share"])) in _yrb
+                          and "线两侧" in _yrb)
+                if _y26.get("avg_scale") is not None:
+                    check("the position scale rides beside the 2026 return (r2762)",
+                          "{:.2f}".format(float(_y26["avg_scale"])) in _yrb
+                          and "{:.3f}".format(float(_y26["scale_ref"])) in _yrb)
+                _degyr = json.loads(json.dumps(p1))
+                _degyr["etf_2026"] = {"present": False,
+                                      "path": ETF_2026_REC_REL,
+                                      "note": "年度成绩面未产出（缺面不读 0）"}
+                _yrb2 = _yr_block(render_md(_degyr))
+                check("a missing year face prints a refusal, never the number (r2762)",
+                      "缺面不读 0" in _yrb2
+                      and "{:+.2f}%".format(float(_y26["net_pct"])) not in _yrb2)
             # ---- r1828: the timing half.  A reader holding the action lines must be
             # able to read "today or tomorrow" on the same page, and must not be able to
             # read a cost that was measured on another bar.

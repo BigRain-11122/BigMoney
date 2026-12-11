@@ -3086,6 +3086,14 @@ def main() -> int:
             ("product: CEO usage page day words anchored (exit-code contract)",
              "scripts/live_usage_day_words.py", ["--selftest"]),
 
+            # r2762: ⑥b quotes the year face (2020-2026 per-year net vs same-pool equal
+            # weight) and that face had no smoke leg. Its selftest pins the three ways a
+            # year table lies: an uneven table that needs 2 years must say 2, a negative
+            # net sum must print None rather than pass, and two legal year-table calibers
+            # landing on opposite sides of one line must be flagged with a sentence.
+            ("product: 2026 year book (defense year, both year tables, both sides of a line)",
+             "scripts/etf_book_2026_recurrence.py", ["selftest"]),
+
             # r2761: the behavior guardrails are the D-20260930-41 canon, and every number
             # in it is derived from frozen burned faces. Without a leg, an anchor re-burn
             # would leave the canon printing yesterday's parameters with nothing red.

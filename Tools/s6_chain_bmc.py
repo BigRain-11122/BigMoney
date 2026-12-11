@@ -4193,6 +4193,14 @@ LEGS = [
     ("etf_book_capacity_at_question",
      ["python", "scripts/etf_book_capacity_at_question.py", "check"],
      ["python", "scripts/etf_book_capacity_at_question.py", "run"]),
+    # r2762: ⑥b quotes the year face (2020-2026 per-year net vs same-pool equal weight), and
+    # that face had no leg at all -- it sat at cutoff 2026-12-09 while the panel was at 12-10,
+    # i.e. the r2475 shape again (a reader face priced off a producer nobody refreshes). Its
+    # check now prints STALE (rc2) when the face is behind the panel's own last bar; run
+    # replays the walk (~40s), so it rides at the end.
+    ("etf_book_2026_recurrence",
+     ["python", "scripts/etf_book_2026_recurrence.py", "check"],
+     ["python", "scripts/etf_book_2026_recurrence.py", "run"]),
 ]
 
 

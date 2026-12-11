@@ -573,6 +573,14 @@ CLAIM_RULES = [
      ["etf_fill_window.evidence_cutoff"]),
     (re.compile(r"`results/etf_book_fill_window_beta\.json`（盘口 " + _D + r"）"),
      ["etf_fill_window.evidence_cutoff"]),
+    # r2762 bm-c: ⑥b's two dated sentences (the "截至" clause and the provenance line).
+    # Both days are fields the year face carries on this page's own JSON, so the lines
+    # are checkable rather than exempt (r2475: name the field that issued the date).
+    (re.compile(r"2026 年还没走完（截至 " + _D + r"）"),
+     ["etf_2026.evidence_cutoff"]),
+    (re.compile(r"出处：`results/etf_book_2026_recurrence\.json`（generated " + _D
+                + r".*?cutoff " + _D),
+     ["etf_2026.generated", "etf_2026.evidence_cutoff"]),
 ]
 
 # A date that rides inside a file name (`TICKET-2026-11-17.json`) names a paper; it does not

@@ -35,6 +35,11 @@ import etf_book_year_attribution as Y  # noqa: E402
 import etf_book_year_caliber as C  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "etf_book_2026_recurrence.json")
+# r2762: this face had no stale arm -- check() re-read the arithmetic only, so a face
+# frozen at 2026-12-09 read PASS forever and no chain could ever pay its refresh
+# (r1850: a check that can never say STALE is a red nobody can heal).  The probe is
+# the chain's own first-leg file (core name, same panel family the book reads).
+PANEL_PROBE = os.path.join(ROOT, "data", "daily", "510300.csv")
 REBAL, N_HOLD, COST, VOL_TARGET = Y.REBAL, Y.N_HOLD, Y.COST, Y.VOL_TARGET
 QUESTION = ("r1435: half of the book's net growth is supplied by 2025 (+43.06pp, "
             "52.8% of net). Can that year be replayed? 2026 is the first forward "
@@ -296,10 +301,37 @@ def run():
     return 0
 
 
+def panel_bar():
+    """The panel's own last bar, read off the chain's first-leg file (0.01s, no panel).
+
+    Missing file = None (never 0): a check that cannot read its ruler does not read clean.
+    """
+    try:
+        with open(PANEL_PROBE, encoding="utf-8") as fh:
+            last = fh.read().strip().splitlines()[-1]
+        return last.split(",")[0][:10]
+    except (OSError, IndexError):
+        return None
+
+
 def check():
-    """Re-read the published face and assert the arithmetic it claims holds."""
+    """Re-read the published face and assert the arithmetic it claims holds.
+
+    The stale arm comes first: a face that is behind the panel must say STALE (rc2),
+    because that is the only word the chain pays a refresh on (r1850).
+    """
     with open(OUT, encoding="utf-8") as fh:
         doc = json.load(fh)
+    face_bar = str(doc.get("evidence_cutoff") or "")[:10]
+    panel = panel_bar()
+    if panel is None:
+        print("CHECK UNVERIFIED: panel probe data/daily/510300.csv unreadable "
+              "(a check that cannot read its ruler does not read clean)")
+        return 1
+    if face_bar and panel > face_bar:
+        print("STALE: face cutoff %s behind panel bar %s "
+              "(the chain pays the refresh on this word)" % (face_bar, panel))
+        return 2
     bad = []
     if doc["book"]["identity_gap_vs_engine"] != 0.0:
         bad.append("replica gap %r" % doc["book"]["identity_gap_vs_engine"])
