@@ -1,0 +1,246 @@
+{
+ "schema": "etf-book-preflight/v1",
+ "generated": "2026-12-11T20:23:33+08:00",
+ "overall": "WARN_PASS",
+ "rc": 0,
+ "checks": [
+  {
+   "id": "order_base",
+   "question": "Is the ticket priced off a live base?",
+   "state": "UNMEASURED",
+   "reading": {
+    "base_status": "stale",
+    "base_bar": null,
+    "k_now": 0.402137,
+    "k_rule": 0.45663,
+    "sizing_reason": "no executed account to size from (base stale)",
+    "ticket": "TICKET-2026-12-11.json",
+    "as_of": "2026-12-11",
+    "sizing_source": "rule"
+   },
+   "why": "no executed account exists yet: k is the rule value, so there is no base to drift from",
+   "source": "results/etf_book_order/latest.json"
+  },
+  {
+   "id": "admission_decision",
+   "question": "Does the production book clear the three veto rulers?",
+   "state": "PASS",
+   "reading": {
+    "verdict": "ADMIT",
+    "book": "nobond_vt08_adopted",
+    "failed_checks": [],
+    "reads": {
+     "oos_sharpe": 1.736,
+     "oos_sharpe_min": 0.7,
+     "oos_start": "2024-01-01",
+     "cagr_after_cost_pct": 11.42,
+     "cagr_min_pct": 6.0,
+     "capacity_by_capital": {
+      "1M": {
+       "capital_cny": 1000000.0,
+       "per_name_cny": 200000.0,
+       "impact_pct_of_adv": 0.8766,
+       "within_1pct": true
+      },
+      "10M": {
+       "capital_cny": 10000000.0,
+       "per_name_cny": 2000000.0,
+       "impact_pct_of_adv": 8.7655,
+       "within_1pct": false
+      }
+     },
+     "capacity_veto_lens": "1M",
+     "impact_max_pct_of_adv": 1.0
+    },
+    "asof": "2026-12-11T19:23:29+0800",
+    "cell": "N5_R20_10bp"
+   },
+   "why": "every veto ruler passes (S1 out-of-sample sharpe, A1 post-cost CAGR, K1 capacity)",
+   "source": "results/etf_book_year_gate/YEAR-GATE.json"
+  },
+  {
+   "id": "candidate_funnel",
+   "question": "Is any new candidate able to enter the family?",
+   "state": "WARN",
+   "reading": {
+    "verdict": "NONE_PASSES_THE_FIRST_DOOR",
+    "n_candidates": 4,
+    "elected_line": 3,
+    "state_of_face": "neither admits nor refuses (its own words)"
+   },
+   "why": "no candidate clears the first door; the growth pool is empty, the production book is not affected",
+   "source": "results/etf_book_admission_gap.json"
+  },
+  {
+   "id": "capital_fit",
+   "question": "Does the money asked for fit the ceiling?",
+   "state": "PASS",
+   "reading": {
+    "verdict": "FITS_AT_CURRENT_WEIGHT",
+    "verdict_basis": "proposed capital vs strict ceiling at 5% participation, trailing 120 sessions",
+    "strict_ceiling_cny": 13881650.0,
+    "marginal_investable_per_cny": 0.402137,
+    "evidence_cutoff": "2026-12-09"
+   },
+   "why": "signed capital sits inside the strict ceiling at 5% participation",
+   "source": "results/etf_book_capital_confirmation.json"
+  },
+  {
+   "id": "brake",
+   "question": "Has the drawdown brake ever been armed in anger?",
+   "state": "WARN",
+   "reading": {
+    "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
+    "evidence_cutoff": "2026-12-10",
+    "reading": {
+     "iron_line": -0.08,
+     "iron_fires": 0,
+     "raw_maxdd": -0.2608,
+     "narrow_raw_dd": -0.2237,
+     "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
+     "read": "the written -8% month brake does not fire once on this book, so it cannot be credited with any of the -26% drawdown; a drawdown line is a different control from the three that exist",
+     "lines_reaching_narrow_dd": [],
+     "first_line_that_reaches": null,
+     "tighter_deepens": [
+      {
+       "tighter": "month_-6",
+       "looser": "month_-7",
+       "tighter_maxdd": -0.2871,
+       "looser_maxdd": -0.2608,
+       "deepen_pp": 2.63,
+       "tighter_cagr_cost_pp": 1.55
+      }
+     ],
+     "drawdown_line_arm": {
+      "label": "dd_-20_half",
+      "fires_n": 25,
+      "maxdd": -0.2561,
+      "dd_saved_pp": 0.47,
+      "cagr_cost_pp": 2.58,
+      "note": "a de-risking brake (half size below -20%) is the control the rule book does not have; it is measured here only to price it"
+     }
+    }
+   },
+   "why": "the brake never fires on this book; do not present it as protection",
+   "source": "results/etf_book_brake_sensitivity.json"
+  },
+  {
+   "id": "do_or_wait",
+   "question": "Is anything owed today?",
+   "state": "PASS",
+   "reading": {
+    "verdict": "NOTHING_OWED_TODAY",
+    "sentence": "nothing is owed today (the ticket orders k under its own permission), so the baseline is 'do nothing'. doing it today is the cheapest rung of the ladder (every wait is more expensive); across k=1..10 the waits span +1830 .. +4027 CNY vs today. One open late is worth -1,159 CNY of NAV on the median sheet with waiting helping on 41% of them (t=-4.64), so the mean is priced but a single sheet is still a coin flip.",
+    "evidence_cutoff": "2026-12-11"
+   },
+   "why": "nothing owed: doing nothing is the baseline and the cheapest rung",
+   "source": "results/etf_book_do_or_wait.json"
+  },
+  {
+   "id": "cutoff_spread",
+   "question": "How far apart are the faces this page quotes?",
+   "state": "PASS",
+   "reading": {
+    "newest": "2026-12-11",
+    "oldest": "2026-12-09",
+    "gap_days": 2,
+    "oldest_faces": [
+     {
+      "face": "capital",
+      "field": "evidence_cutoff",
+      "date": "2026-12-09"
+     },
+     {
+      "face": "delivery",
+      "field": "evidence_cutoff",
+      "date": "2026-12-09"
+     }
+    ],
+    "faces": [
+     {
+      "face": "order",
+      "field": "as_of",
+      "date": "2026-12-11"
+     },
+     {
+      "face": "year_gate",
+      "field": "asof",
+      "date": "2026-12-11"
+     },
+     {
+      "face": "capital",
+      "field": "evidence_cutoff",
+      "date": "2026-12-09"
+     },
+     {
+      "face": "brake",
+      "field": "evidence_cutoff",
+      "date": "2026-12-10"
+     },
+     {
+      "face": "do_or_wait",
+      "field": "evidence_cutoff",
+      "date": "2026-12-11"
+     },
+     {
+      "face": "delivery",
+      "field": "evidence_cutoff",
+      "date": "2026-12-09"
+     }
+    ]
+   },
+   "why": "all dated faces sit inside the same window",
+   "source": null
+  }
+ ],
+ "inputs": {
+  "order": {
+   "path": "results/etf_book_order/latest.json",
+   "state": "read",
+   "sha16": "51951fde79ba587f"
+  },
+  "year_gate": {
+   "path": "results/etf_book_year_gate/YEAR-GATE.json",
+   "state": "read",
+   "sha16": "be8f3e5a0fe932c2"
+  },
+  "admission_gap": {
+   "path": "results/etf_book_admission_gap.json",
+   "state": "read",
+   "sha16": "54e1e969141f2b73"
+  },
+  "capital": {
+   "path": "results/etf_book_capital_confirmation.json",
+   "state": "read",
+   "sha16": "c942601dd9af41cf"
+  },
+  "brake": {
+   "path": "results/etf_book_brake_sensitivity.json",
+   "state": "read",
+   "sha16": "979553fdcb1d7536"
+  },
+  "do_or_wait": {
+   "path": "results/etf_book_do_or_wait.json",
+   "state": "read",
+   "sha16": "64b6427cb690431a"
+  },
+  "delivery": {
+   "path": "results/etf_book_delivery_arm_excess.json",
+   "state": "read",
+   "sha16": "382ab844bada2117"
+  }
+ },
+ "caliber": {
+  "read_only": true,
+  "network": false,
+  "states": [
+   "PASS",
+   "WARN",
+   "FAIL",
+   "UNMEASURED"
+  ],
+  "not_a_verdict": "this page judges whether today's book faces agree with each other; it does not price capital, approve a candidate, or replace any gate",
+  "cutoff_warn_days": 3,
+  "cutoff_fail_days": 10
+ }
+}
