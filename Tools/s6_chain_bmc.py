@@ -4226,6 +4226,14 @@ LEGS = [
     # against itself. rc!=0 is recorded, never fatal -- a red door must be reported by
     # the page it feeds, not hidden by a chain that aborts.
     ("etf_book_preflight", ["python", "scripts/etf_book_preflight.py"]),
+    # r2774: the four-family scan closes the score at six faces. It sits after
+    # `etf_nobond_vt` (the ruler it replays) and before the CEO page. check is a read of
+    # the stored readings plus a comparison of the published baseline it replayed, so it
+    # can say STALE when that baseline is re-priced above it; run costs ~70s (panel build
+    # 34s + five arms), which is why it rides behind the check instead of running every row.
+    ("etf_factor_family_scan",
+     ["python", "scripts/etf_factor_family_scan.py", "check"],
+     ["python", "scripts/etf_factor_family_scan.py", "run"]),
     # r2766: the CEO page is the last consumer in this table (see the note at `daily_report`).
     # Its inputs include the ticket, the fill-window pair, the year-gate family, punctuality,
     # late_sheet_price, do_or_wait and the capacity faces -- every one of them is refreshed

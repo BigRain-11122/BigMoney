@@ -1,11 +1,11 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-11T22:12:06+08:00",
- "bank_items": 35,
- "queue_cells": 37,
+ "generated": "2026-12-11T22:41:41+08:00",
+ "bank_items": 36,
+ "queue_cells": 38,
  "counts": {
-  "ANSWERED": 33,
+  "ANSWERED": 34,
   "BLOCKED": 1,
   "UNTAKEN": 1
  },
@@ -13,9 +13,9 @@
   "has_work_to_take": true,
   "untaken": 1,
   "in_flight": 0,
-  "answered": 33,
+  "answered": 34,
   "answered_unproven": 0,
-  "read_as_in_flight_if_naive": 33
+  "read_as_in_flight_if_naive": 34
  },
  "rows": [
   {
@@ -428,6 +428,18 @@
   },
   {
    "id": "factor_family_saturation",
+   "bank_status": "answered",
+   "cell_status": "blocked",
+   "stale_cell": "blocked",
+   "state": "ANSWERED",
+   "verdict": "SIX_FACES_IS_FINAL",
+   "finished": null,
+   "result": "results/bench_factor_family_saturation.json",
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+  },
+  {
+   "id": "universe_liquidity_gate_width",
    "bank_status": "open",
    "cell_status": null,
    "stale_cell": null,
@@ -435,7 +447,7 @@
    "verdict": null,
    "finished": null,
    "result": null,
-   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "question": "打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
    "evidence": null
   }
  ],

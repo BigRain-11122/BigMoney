@@ -18590,7 +18590,12 @@ def _finish() -> int:
             # Its check re-derives the verdict from the stored readings and refuses a face
             # whose baseline no longer reproduces the published nobond_vt08 entry_lag1 CAGR.
             ("the seventh-factor arm re-derives NO_GAIN off the published baseline",
-             [sys.executable, "scripts/etf_skew_seventh_factor.py", "check"])):
+             [sys.executable, "scripts/etf_skew_seventh_factor.py", "check"]),
+            # r2774: the four-family scan decides whether the score is final at six faces.
+            # Its check re-derives every arm's verdict and the overall H5 verdict off the
+            # stored readings, and says STALE when the published baseline it replayed moves.
+            ("the four-family scan re-derives SIX_FACES_IS_FINAL off the published baseline",
+             [sys.executable, "scripts/etf_factor_family_scan.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

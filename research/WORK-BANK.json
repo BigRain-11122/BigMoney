@@ -1657,11 +1657,120 @@
    "decides": "书的打分面是否就此定稿为六面；若全族都不过，则后续改进只能来自宇宙、成本、执行或资产类别，而不是更多因子",
    "data_ready": "ETF 日线面板（D3 绿）+ results/factor_ic.json（四族 IC 均已测）+ results/etf_skew_seventh_factor.json 的臂机制（同脚本可扩族）",
    "raised_by": "r2773 第七因子负结论直接推出：风险族饱和之后，剩下的族必须一次一族的量，不能继续凭 IC 表往里塞",
-   "status": "queued",
+   "status": "answered",
    "queued_at": "2026-12-11T22:14:05+08:00",
    "proposed_by": "bm-c",
    "round": "r2773",
-   "power_note": "决策卡不是寻利卡：它决定这本书的最终形态。0.5pp 线取目标边际 1.0pp 的一半——低于半条线的增益不足以让一张已经上线的书换打分表。四族共用同一条复现门与同一批决策日。"
+   "power_note": "决策卡不是寻利卡：它决定这本书的最终形态。0.5pp 线取目标边际 1.0pp 的一半——低于半条线的增益不足以让一张已经上线的书换打分表。四族共用同一条复现门与同一批决策日。",
+   "answered_by": "bm-c",
+   "answered_round": "r2774",
+   "answered_at": "2026-12-11T22:5x:00+08:00",
+   "verdict": "SIX_FACES_IS_FINAL",
+   "answer": {
+    "result": "results/etf_factor_family_scan.json",
+    "page": "research/ETF_FACTOR_FAMILY_SCAN.md",
+    "qa": "qa/factor-family-scan-r2774.md",
+    "tool": "scripts/etf_factor_family_scan.py",
+    "verdict": "SIX_FACES_IS_FINAL",
+    "reading": "REPRO=0.00pp（基线臂逐位复现已发布 nobond_vt08 次日开盘年化 10.35%）。四族各加一个代表面、一次一族：路径族 ma_bias_20 -0.85pp（夏普 -0.085、最差年 -1.34pp）；量能族 up_day_ratio -0.25pp（夏普 -0.040、最差年 -1.04pp）；极值族 extreme_freq +0.25pp（夏普 +0.003、最差年 +0.11pp、样本外 +1.29pp，三条副线全绿但不到 0.50pp 线）；相对强度族 rs_20_csi300 -0.76pp（夏普 -0.038、最差年 +1.20pp）。没有一族过 H1，判词 SIX_FACES_IS_FINAL。1,682 根 bar、85 个调仓决策、去债宇宙 1,550 只。",
+    "readings": {
+     "repro_gap_pp": 0.0,
+     "base": {
+      "cagr": 0.1035,
+      "sharpe": 1.019,
+      "maxdd": -0.0986,
+      "worst_year": 0.027792,
+      "oos_cagr": 0.1875,
+      "turnover": 1.0712
+     },
+     "arms": {
+      "path": {
+       "cagr_pp": -0.85,
+       "sharpe": 0.934,
+       "worst_year_pp": -1.3378,
+       "oos_cagr": -0.028,
+       "verdict": "NO_GAIN",
+       "cagr": 0.095,
+       "maxdd": -0.0991,
+       "worst_year": 0.014414,
+       "identical_top5_share": 0.1294
+      },
+      "volume": {
+       "cagr_pp": -0.25,
+       "sharpe": 0.979,
+       "worst_year_pp": -1.0441,
+       "oos_cagr": -0.0095,
+       "verdict": "NO_GAIN",
+       "cagr": 0.101,
+       "maxdd": -0.1151,
+       "worst_year": 0.017351,
+       "identical_top5_share": 0.2588
+      },
+      "extreme": {
+       "cagr_pp": 0.25,
+       "sharpe": 1.022,
+       "worst_year_pp": 0.1145,
+       "oos_cagr": 0.0129,
+       "verdict": "NO_GAIN",
+       "cagr": 0.106,
+       "maxdd": -0.1142,
+       "worst_year": 0.028937,
+       "identical_top5_share": 0.2824
+      },
+      "relative_strength": {
+       "cagr_pp": -0.76,
+       "sharpe": 0.981,
+       "worst_year_pp": 1.1992,
+       "oos_cagr": -0.0395,
+       "verdict": "NO_GAIN",
+       "cagr": 0.0959,
+       "maxdd": -0.0991,
+       "worst_year": 0.039784,
+       "identical_top5_share": 0.1647
+      }
+     },
+     "universe": 1550,
+     "evidence_cutoff": "2026-12-11"
+    },
+    "why": "四族全败说明这不是「还没找对因子」，而是这本书的六面打分已经把面板上能付钱的横截面信息吃完了：三条臂是负的，唯一不付代价的极值族只值 +0.25pp（不到半条线）。按预注册 H5，这条线就此关闭——后续改进只能来自宇宙、成本、执行或资产类别，不再往打分里塞因子。"
+   }
+  },
+  {
+   "id": "universe_liquidity_gate_width",
+   "question": "打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
+   "type": "universe_arm",
+   "rule": "composite_score_universe_scan",
+   "products": [
+    "ETF 日线面板（D3 绿）"
+   ],
+   "params": {
+    "book": "nobond_vt08 (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, cost 10bp/side)",
+    "engine": "scripts/etf_composite_pf.py::build_score + scripts/etf_robust_pf.py::open_to_open_equity",
+    "gates_cny": {
+     "base": 20000000,
+     "arm": 5000000
+    },
+    "note": "引擎在 etf_robust_pf / etf_equity_alpha 内部直接读 E.MIN_AMT，所以臂必须用与 SIGNS 同一套 swap-restore 手法换常量并在 finally 复原；selftest 必须钉住「换完复原」与「闸真的松了」（两档下的票池大小不同）。"
+   },
+   "cost_bp_side": 10.0,
+   "target_vol": 0.08,
+   "crit": {
+    "REPRO_pp_max": 0.01,
+    "H1_gain_pp_min": 0.5,
+    "H2_sharpe_not_lower": true,
+    "H3_worst_year_loss_pp_max": 1.0,
+    "H4_oos_cagr_not_lower": true,
+    "H5_arm_fails": "闸宽不是来源；书记载并把「宇宙」这一轴也关掉，只剩成本/执行/资产类别"
+   },
+   "target_edge_pp": 0.5,
+   "exit_axis": "rebalance schedule (rebal=20); no stop -- the arm changes the eligible set, not the exit",
+   "decides": "这本书的收益下一个来源是不是宇宙；若闸宽也不给钱，则只剩成本、执行与资产类别三条路，而这三条都要先算容量账（不是打分账）",
+   "data_ready": "ETF 日线面板 + results/etf_nobond_vt.json 基线臂 + r2774 的臂机制（同脚本可扩参数轴）",
+   "raised_by": "r2774 四族全败：打分面定稿后，改进只能来自宇宙/成本/执行/资产类别（该卡 decides 原文）",
+   "status": "open",
+   "proposed_by": "bm-c",
+   "round": "r2774",
+   "power_note": "0.5pp 线沿用 r2773 的口径（目标边际 1.0pp 的一半）；闸宽会同时抬高换手与冲击，所以 H2/H3 是这条臂的真门——收益涨但回撤跟着涨的闸宽不算改进。"
   }
  ],
  "updated": "2026-12-11"
