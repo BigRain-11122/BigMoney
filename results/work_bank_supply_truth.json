@@ -1,22 +1,22 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-11T14:46:33+08:00",
+ "generated": "2026-12-11T14:55:55+08:00",
  "bank_items": 32,
- "queue_cells": 35,
+ "queue_cells": 36,
  "counts": {
   "ANSWERED": 27,
   "BLOCKED": 1,
   "ANSWERED_UNPROVEN": 3,
-  "UNTAKEN": 1
+  "IN_FLIGHT": 1
  },
  "supply": {
   "has_work_to_take": true,
-  "untaken": 1,
-  "in_flight": 0,
+  "untaken": 0,
+  "in_flight": 1,
   "answered": 27,
   "answered_unproven": 3,
-  "read_as_in_flight_if_naive": 27
+  "read_as_in_flight_if_naive": 28
  },
  "rows": [
   {
@@ -362,12 +362,12 @@
   },
   {
    "id": "dca_calendar_day_sensitivity",
-   "bank_status": "open",
-   "cell_status": null,
-   "state": "UNTAKEN",
+   "bank_status": "queued",
+   "cell_status": "failed",
+   "state": "IN_FLIGHT",
    "verdict": null,
    "finished": null,
-   "result": null,
+   "result": "results/bench_dca_calendar_day_sensitivity.json",
    "question": "护栏一规定注资在「每月首个交易日」。读者实际发薪日不一定是那天：把同一笔月度注资改到月内第 5/10/15/20 个交易日，58 个起投月的资金加权年化（IRR）中位差是否 <=1.0pp？若超过，护栏条文要不要改成固定日历日之外的口径？",
    "evidence": null
   }

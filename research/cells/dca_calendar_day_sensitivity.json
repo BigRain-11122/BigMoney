@@ -1,0 +1,40 @@
+{
+ "id": "dca_calendar_day_sensitivity",
+ "type": "money_weighted",
+ "rule": "dca_vs_index_dca",
+ "products": [
+  "bond-free ETF universe (equity + commodity + convertible)"
+ ],
+ "params": {
+  "n_hold": 5,
+  "rebal": 20,
+  "vol_target": 0.08,
+  "cost_bp_side": 10.0,
+  "entry_lag": 1,
+  "contrib_cny": 50000,
+  "contrib_months": 24,
+  "day_offsets": [
+   1,
+   5,
+   10,
+   15,
+   20
+  ],
+  "book_convention": "contributions booked at that bar's close, earn from the next bar"
+ },
+ "cost_bp_side": 10.0,
+ "target_vol": 0.08,
+ "crit": {
+  "H1_median_irr_spread_pp_max": 1.0,
+  "H2_share_starts_best_worst_gap_gt_2pp": 0.3,
+  "H3_repro_tol_pp": 0.05
+ },
+ "target_edge_pp": 1.0,
+ "exit_axis": "rebalance schedule (rebal=20); no stop",
+ "queued_at": "2026-12-11T15:0x+08:00",
+ "proposed_by": "bm-c",
+ "round": "r2757",
+ "spawned_by": "research/ETF_BOOK_DCA_MONEY_WEIGHTED.md（第 31 卡的自然姊妹面）+ W1_supply",
+ "power_note": "同一批贡献日、同一批面板、同一 cutoff，只挪月内位置；样本=58 起投月 x 5 个日偏移。判据写成「中位差 + 最好最差差距的分布」，任一条不过不算赢。",
+ "judging_notes": "禁改金额或期数；禁只报均值（要中位与分布）；这本书带 8% 波动目标，月末与月中的差别可能来自 k 的路径，报告须把 k 与现金权重一起印。"
+}

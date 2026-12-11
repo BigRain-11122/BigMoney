@@ -1,9 +1,9 @@
-generated 2026-12-11T14:46:33+08:00
+generated 2026-12-11T14:55:55+08:00
 evidence_cutoff 2026-12-11
 
-银行 32 张卡 · 队列 35 格 · 已答 27 / 在飞 0 / 未取 1 / 数据阻塞 1 / 悬空 0 / 答了但证不出 3
+银行 32 张卡 · 队列 36 格 · 已答 27 / 在飞 1 / 未取 0 / 数据阻塞 1 / 悬空 0 / 答了但证不出 3
 
-供给判词 = 有题可取（未取 1 + 在飞 0）。
+供给判词 = 有题可取（未取 0 + 在飞 1）。
 
 另有 3 张卡在银行里写着「已答」但证据读不出来。它们**不算可取**——重做一遍已答的题比修一个指针贵得多——但也不是干净，逐张点名它的指针：
 
@@ -11,7 +11,7 @@ evidence_cutoff 2026-12-11
 * `card12_capacity_toll_at_floor` — evidence pointer is not a file path (bm-c)
 * `dca_money_weighted_vs_index` — evidence pointer is not a file path (bm-c)
 
-朴素读法会把 27 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 27 张。
+朴素读法会把 28 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 28 张。
 
 | 卡 | 银行状态 | 格状态 | 判词 | 完成 |
 |---|---|---|---|---|
@@ -46,7 +46,7 @@ evidence_cutoff 2026-12-11
 | rebal10_capacity_at_capital | answered | - | - | - |
 | card12_capacity_toll_at_floor | answered | - | - | - |
 | dca_money_weighted_vs_index | answered | - | - | - |
-| dca_calendar_day_sensitivity | open | - | - | - |
+| dca_calendar_day_sensitivity | queued | failed | - | - |
 
 队列里不属于银行的格 13 个——赚钱线（基差 carry/容量/时点）全在这一侧，银行里一张都没有，所以银行答完 18 张也不等于研究面见底。
 
