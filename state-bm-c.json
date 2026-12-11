@@ -4322,8 +4322,11 @@
     "new_card": "execution_line_1pct_vs_5pct -- the two participation rulers differ 5x (CAP_BASE 1% vs max_share_of_adv 5%); at the 1% line today's 2,471,448 ticket needs 1.61% ADV and must split over days. Criteria H1 <=0.5pp annual loss at T+2 (half the 1.0pp target edge), H2 worst leg <=3 days, H3 repro 0.05pp; exit axis = rebalance schedule, no stop",
     "not_done": "(a) fund premium snapshot still returns NAV date 2026-12-10 at 20:01 -- the 2026-12-11 snap does not exist yet, so the 10 swap faces stay one session behind and the ticket keeps its STALE disclosure (source lag, not local work); (b) smoke leg for work_bank_supply_truth not registered (918 -> 919) -- next clean window; (c) full 500+ leg chain not re-driven",
     "s7": "state round_no 2766->2767 (2-space indent, LF kept, json.loads self-proof); heartbeat merge-only (epoch int, clock_read T-separated)",
-    "next": "(a) smoke leg for work_bank_supply_truth; (b) when the premium source publishes 12-11 the swap freshness run pays 10 producers and the ticket's swap section goes current; (c) card 33 needs an executor: split-day execution replay on the nobond_vt08 book (engine job, belongs in the pool)"
+    "next": "(a) smoke leg for work_bank_supply_truth; (b) when the premium source publishes 12-11 the swap freshness run pays 10 producers and the ticket's swap section goes current; (c) card 33 needs an executor: split-day execution replay on the nobond_vt08 book (engine job, belongs in the pool)",
+    "guards": "attrition CLEAN (4 ledgers, 3 historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); py_watermark py_low_board_clear (n=2, 27.4min span, open_tickets 0 / pool 0 / board 0)"
   },
   "last_product_r2767": "research/WORK-BANK-SUPPLY.md (bank 33 / answered 31 / open 1) + results/quant_block_board.json (red 1)",
-  "last_generated_r2767": "2026-12-11T20:06:00+08:00"
+  "last_generated_r2767": "2026-12-11T20:06:00+08:00",
+  "delivery_r2767": "commit b42d483974 (8 files, +523/-322 product: reader + card 33 + two faces) then 5085ef5377 (3 files bookkeeping: state/heartbeat/round report) pushed origin/main cb82afc710..5085ef5377; rev-list 0/0; four faces hit on origin tree -> local-behind-origin=0",
+  "codeli_water_r2767": "CODELY.md 50,315B after this round's lesson (49,216 + 1,099); under the 50KiB line 51,200B but above a 50,000B reading -- logged here so the next append triggers the hot/cold migration instead of a silent overrun"
 }
