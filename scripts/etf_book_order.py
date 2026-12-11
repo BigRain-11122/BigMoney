@@ -1788,7 +1788,47 @@ def _live5_quantile_md(q, cap=None):
     return bits
 
 
-def capacity_per_seat_md(nav_cny, seats, book_weight=None, yg=None):
+def _thin_day_share_md(per_seat_now, invested, printed_cap, mult, q):
+    """r2765: the same money, read on the thin days the printed capacity hides.
+
+    The line above says "you occupy 3% of the capacity, 31x from the wall" -- that
+    capacity is a MEDIAN day. On the thinnest days the same order is a much larger
+    share of the book, and that is the number an operator actually has to survive.
+    Read-only: the calibers come from the published quantile face, never re-cut here.
+    """
+    if not q:
+        return ["  - 薄日子上这笔钱占多少：这张面没有容量分布"
+                "（`results/etf_book_live5_capacity_quantiles.json` 缺席或没对上票面），"
+                "所以上面那个百分数只是**中位日**口径，不能读成「每天都能做」——"
+                "这一问答不了，本页不拿别的数顶。"]
+    w250 = (q.get("recent") or {}).get("window_250") or {}
+    thin = w250.get("every_day_cny")
+    p10 = w250.get("nine_in_ten_cny")
+    scope = ("近 250 个决策日（%s 起）" % (w250.get("first_day") or "?")) if thin is not None else "全决策日"
+    if thin is None:
+        thin = q.get("every_day_cny")
+        p10 = p10 if p10 is not None else q.get("nine_in_ten_cny")
+    if thin is None:
+        return []
+    try:
+        thin = float(thin)
+        inv = float(invested)
+    except (TypeError, ValueError):
+        return []
+    if thin <= 0 or inv <= 0:
+        return []
+    bits = ["  - **同一笔钱在薄日子上占多少（r2765）**：%s里，九成日子（p10 ¥%s）这笔钱占 **%.2f%%**，"
+            "最低那天（¥%s）占 **%.2f%%**——薄日子上离成交拖累只剩约 **%.1f 倍**，"
+            "不是上面按中位日算的 **%.0f 倍**。"
+            % (scope,
+               format(float(p10 or 0.0), ",.0f"), 100.0 * inv / float(p10) if p10 else 0.0,
+               format(thin, ",.0f"), 100.0 * inv / thin, thin / inv, float(mult or 0.0))]
+    bits.append("贴执行的下限取这一个（薄日子），九成日子只作说明；两个百分数同一公式、同一笔钱，"
+                "差的是分母那一天。")
+    return bits
+
+
+def capacity_per_seat_md(nav_cny, seats, book_weight=None, yg=None, q=None):
     """r1754: 「几个位置 × 每笔多大」与「这本书能装多少」并成一行。
 
     r1753 把宽度那轴换算成了位置数（池子有几只可挑 vs 本书几座）。读者下一步问的是
@@ -1840,7 +1880,9 @@ def capacity_per_seat_md(nav_cny, seats, book_weight=None, yg=None):
                format(cap, ",.0f"), n, format(per_seat_cap, ",.0f")))
     if cap_asof:
         tail += "容量用的是 %s 那批选中的槽。" % str(cap_asof)[:10]
-    return [head + tail] + _live5_quantile_md(_live5_quantile_reading(), cap)
+    _q = q if q is not None else _live5_quantile_reading()
+    return ([head + tail] + _thin_day_share_md(per_seat_now, invested, cap, mult, _q)
+            + _live5_quantile_md(_q, cap))
 
 
 def entry_gate_md(eg, seats=None, nav_cny=None, book_weight=None, capacity=None, reach="auto"):
@@ -8545,11 +8587,33 @@ def selftest():
         "and prints no multiple -- it never derives one from the pool's turnover",
         "这一问答不了" in _cap_absent and "倍" not in _cap_absent
         and "能吸收" not in _cap_absent, _cap_absent[:200])
-    _cap_noweight = "\n".join(capacity_per_seat_md(1_000_000.0, 5, None, _cap_face))
+    _cap_noweight = "\n".join(capacity_per_seat_md(1_000_000.0, 5, None, _cap_face, q={}))
     chk("leg48l capacity: without the sheet's book weight the line says it assumed a full "
         "book instead of silently dividing the whole capital into seats",
         "按满仓算" in _cap_noweight and "每个位置现在是 **¥200,000**" in _cap_noweight,
         _cap_noweight[:200])
+
+    # r2765: 「占容量 3.25%、离拖累 31 倍」是按中位日那个容量算的。薄日子上同一笔钱是几倍
+    # 的占用——读者要拿这个数去过日子，不是拿中位日。三个口径必须同屏，缺分布面就说答不了。
+    _cap_q = {"verdict": "PRINTED_IS_A_MEDIAN_DAY",
+              "printed_cny": 1200000.0, "share": 0.227, "n_days": 4166,
+              "every_day_cny": 500000.0, "nine_in_ten_cny": 900000.0,
+              "recent": {"window_250": {"every_day_cny": 400000.0,
+                                        "nine_in_ten_cny": 800000.0,
+                                        "printed_reachable_share": 0.296,
+                                        "first_day": "2025-12-01"}},
+              "cutoff": "2026-12-10"}
+    _cap_thin_md = "\n".join(capacity_per_seat_md(1_000_000.0, 5, 0.2, _cap_face, q=_cap_q))
+    chk("legBGc capacity: the same 200k is 16.67% of the median-day capacity but 50.00% of "
+        "the thinnest day in the recent 250 and 25.00% at p10 -- three calibers, one money",
+        "16.67%" in _cap_thin_md and "50.00%" in _cap_thin_md and "25.00%" in _cap_thin_md
+        and "**2.0 倍**" in _cap_thin_md and "2025-12-01" in _cap_thin_md,
+        [l for l in _cap_thin_md.splitlines() if "薄日子" in l][:1])
+    _cap_noq_md = "\n".join(capacity_per_seat_md(1_000_000.0, 5, 0.2, _cap_face, q={}))
+    chk("legBGd capacity: with no quantile face the thin-day question is named as unanswerable "
+        "and no second percentage is invented (the median-day 16.67% still prints as a median)",
+        "这一问答不了" in _cap_noq_md and "中位日" in _cap_noq_md and "16.67%" in _cap_noq_md
+        and "50.00%" not in _cap_noq_md, _cap_noq_md[:200])
 
     # r1755: 「最薄那天是 10.2 倍」是余量不是判定。最薄日压到座位线以下时，读者必须看到
     # 缺几只、那天最多能装几只，而不是一个听着还有余量的倍数。

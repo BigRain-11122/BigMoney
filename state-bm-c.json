@@ -41,8 +41,8 @@
   "next_r2706": "price the annual impact toll at the rung's own 22.9M (same book replayed at k=5/10/20), then put the three routes to 20M on one ruler (width N35_R20 / rung 6 / rung 3); window <=48h, due 2026-12-12",
   "active_lane": "dept:研究 / stock cross-section",
   "activity": "round 2730",
-  "activity_now": "r2759: the monthly-contribution answer reaches the page the CEO opens -- new 10e quotes two published faces (58 start months x three arms: book +15.22% vs 510300 -0.11%), prints the 6.8% price of calendar buying as a median of per-start ratios, and the day-of-month weak link (0.057pp spread, max 0.74pp)",
-  "activity_now_round": 2759,
+  "activity_now": "r2765: the ticket stops printing the occupancy on the median day alone -- the same 402,137 CNY is 3.25% of the printed 12,357,242 (30.7x from the wall) but 8.01% at the recent-250 p10 and 10.85% at its thinnest day (9.2x); three calibers on one line, same money, only the denominator day differs",
+  "activity_now_round": 2765,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -2248,7 +2248,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2764,
+  "round_no": 2765,
   "delivery_r2762": "commit 0364bdee68 (16 files, +747/-99) pushed origin/main 04396c02db..0364bdee68; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN",
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
@@ -4299,5 +4299,16 @@
   },
   "last_product_r2764": "results/etf_book_next_decision.json (projection arm) + docs/live_usage/LIVE-2026-12-11.md",
   "last_generated_r2764": "2026-12-11T18:05:00+08:00",
-  "delivery_r2764": "commit 3065fc6b87 (20 files, +504/-142) pushed origin/main 6ce96f74df..3065fc6b87; rev-list 0/0; six faces hit on origin tree -> local-not-on-origin=0"
+  "delivery_r2764": "commit 3065fc6b87 (20 files, +504/-142) pushed origin/main 6ce96f74df..3065fc6b87; rev-list 0/0; six faces hit on origin tree -> local-not-on-origin=0",
+  "r2765": {
+    "watermark": "GREEN (red=false lane=healthy, 18:10 face)",
+    "s0": "machine_id=bm-c; HEAD==origin 0/0 on entry; orphan_face_probe orphans=0 py_faces=4 resident=1; repo_write_contention rc=0 PEER_IDLE_ALIVE (peers 8656/4568 idle, 0 repo writers, 0 writes inside overlap)",
+    "s05": "fleet/orders 119 files vs heartbeat ack 380 -> unacked 0; group decisions.md origin blob 1915b1bb5e78460c (256,527B) == watermark; subsidiaries/cph4/docs/orders.md c6db87dd324b78d9 (132,944B) == watermark -> zero action",
+    "product": "scripts/etf_book_order.py::_thin_day_share_md + results/etf_book_order/ORDER-2026-12-10.md + qa/thin-day-occupancy-r2765.md",
+    "product_read": "the ticket printed \"you occupy 3.25% of the capacity, 30.7x from the wall\" -- a median-day reading. On the recent-250 thinnest day the same 402,137 is 10.85% (9.2x), at p10 8.01%. Three calibers on one line; the executable floor is the near-window minimum.",
+    "verify": "selftest 317/317 PASS (legBGc three calibers on a fixed fixture; legBGd missing face says unanswerable and invents no second percentage); run rc0 47s; chain legs etf_book_order + etf_book_order_card rc0 (46.6s/1.0s)",
+    "s6": "attrition CLEAN (4 ledgers, 3 historical shrinks healed); pool_dualrun ZERO-DRIFT streak 51 (751 entries); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar debt, existing); py_watermark py_low_board_clear",
+    "not_done": "(a) the CEO page was not given this sentence -- its 6,944,444 full-decision minimum belongs to the 12-name card book, not this 5-slot book; (b) full 500+ leg chain not run; (c) the 918-leg smoke was reused (06:10), the new legs live inside --selftest only; (d) card render still warns \"card lot recount mismatches: 3\" (pre-existing, untouched)",
+    "next": "(a) carry the thin-day capacity caliber into the next prereg capacity line (ticket 1.61% ADV vs 1.00%); (b) behavior_guardrails chain leg vs freeze note, pick one (<=48h)"
+  }
 }
