@@ -1,0 +1,335 @@
+{
+  "face": "etf_book_no_trade_band",
+  "generated_by": "scripts/etf_book_no_trade_band.py",
+  "machine": "bm-c",
+  "evidence_cutoff": "2026-12-11",
+  "panel_first_bar": "2005-02-23",
+  "universe": {
+    "name": "bond-free (equity+commodity+convertible)",
+    "names": 1550,
+    "cls_counts": {
+      "equity": 1506,
+      "commodity": 42,
+      "convertible": 2
+    }
+  },
+  "engine": "etf_robust_pf.open_to_open_equity (select_hook path; no engine edit)",
+  "caliber": {
+    "rebal": 20,
+    "n_hold": 5,
+    "cost_side": 0.001,
+    "vol_target": 0.08,
+    "entry_lag": 1,
+    "execution": "decision on close, held from next open"
+  },
+  "prereg": {
+    "frozen_arms": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      8
+    ],
+    "turnover_cut_line": 0.2,
+    "cagr_give_full_pp": 0.1,
+    "cagr_give_oos_pp": 0.25,
+    "too_small": 0.05,
+    "statement": "arms and the three-gate line were fixed before the run; no reading of sharpe moves the verdict"
+  },
+  "baseline": {
+    "label": "band_base",
+    "cagr": 0.1035,
+    "sharpe": 1.019,
+    "maxdd": -0.0986,
+    "turnover": 1.071213,
+    "cost_pp_yr": 1.35,
+    "is": {
+      "cagr": 0.0455,
+      "sharpe": 0.497,
+      "maxdd": -0.0986
+    },
+    "oos": {
+      "cagr": 0.1875,
+      "sharpe": 1.699,
+      "maxdd": -0.0979
+    },
+    "years": {
+      "2020": 6.39,
+      "2021": 4.89,
+      "2022": 2.88,
+      "2023": 2.38,
+      "2024": 12.87,
+      "2025": 42.47,
+      "2026": 2.65
+    }
+  },
+  "arms": [
+    {
+      "slack": 0,
+      "cagr": 0.1035,
+      "sharpe": 1.019,
+      "maxdd": -0.0986,
+      "is": {
+        "cagr": 0.0455,
+        "sharpe": 0.497,
+        "maxdd": -0.0986
+      },
+      "oos": {
+        "cagr": 0.1875,
+        "sharpe": 1.699,
+        "maxdd": -0.0979
+      },
+      "turnover": 1.071213,
+      "turnover_cut": 0.0,
+      "cost_pp_yr": 1.35,
+      "cost_saved_pp_yr": 0.0,
+      "cagr_give_full_pp": 0.0,
+      "cagr_give_oos_pp": 0.0,
+      "money_forgone_at_1m_cny_yr": 0.0,
+      "verdict": "BAND_TOO_SMALL",
+      "years": {
+        "2020": 6.39,
+        "2021": 4.89,
+        "2022": 2.88,
+        "2023": 2.38,
+        "2024": 12.87,
+        "2025": 42.47,
+        "2026": 2.65
+      }
+    },
+    {
+      "slack": 1,
+      "cagr": 0.1033,
+      "sharpe": 1.016,
+      "maxdd": -0.0986,
+      "is": {
+        "cagr": 0.051,
+        "sharpe": 0.547,
+        "maxdd": -0.0986
+      },
+      "oos": {
+        "cagr": 0.1788,
+        "sharpe": 1.632,
+        "maxdd": -0.0979
+      },
+      "turnover": 1.02361,
+      "turnover_cut": 0.044438,
+      "cost_pp_yr": 1.29,
+      "cost_saved_pp_yr": 0.06,
+      "cagr_give_full_pp": 0.02,
+      "cagr_give_oos_pp": 0.87,
+      "money_forgone_at_1m_cny_yr": 200.0,
+      "verdict": "BAND_TOO_SMALL",
+      "years": {
+        "2020": 5.9,
+        "2021": 5.56,
+        "2022": 3.32,
+        "2023": 3.9,
+        "2024": 10.81,
+        "2025": 42.56,
+        "2026": 2.25
+      }
+    },
+    {
+      "slack": 2,
+      "cagr": 0.0995,
+      "sharpe": 0.985,
+      "maxdd": -0.0983,
+      "is": {
+        "cagr": 0.0441,
+        "sharpe": 0.482,
+        "maxdd": -0.0983
+      },
+      "oos": {
+        "cagr": 0.1801,
+        "sharpe": 1.648,
+        "maxdd": -0.0899
+      },
+      "turnover": 0.999201,
+      "turnover_cut": 0.067225,
+      "cost_pp_yr": 1.259,
+      "cost_saved_pp_yr": 0.091,
+      "cagr_give_full_pp": 0.4,
+      "cagr_give_oos_pp": 0.74,
+      "money_forgone_at_1m_cny_yr": 4000.0,
+      "verdict": "BAND_COSTS",
+      "years": {
+        "2020": 5.79,
+        "2021": 5.56,
+        "2022": 1.57,
+        "2023": 3.06,
+        "2024": 10.88,
+        "2025": 42.65,
+        "2026": 2.46
+      }
+    },
+    {
+      "slack": 3,
+      "cagr": 0.1012,
+      "sharpe": 0.997,
+      "maxdd": -0.0983,
+      "is": {
+        "cagr": 0.0509,
+        "sharpe": 0.546,
+        "maxdd": -0.0983
+      },
+      "oos": {
+        "cagr": 0.174,
+        "sharpe": 1.592,
+        "maxdd": -0.0841
+      },
+      "turnover": 0.955223,
+      "turnover_cut": 0.108279,
+      "cost_pp_yr": 1.204,
+      "cost_saved_pp_yr": 0.146,
+      "cagr_give_full_pp": 0.23,
+      "cagr_give_oos_pp": 1.35,
+      "money_forgone_at_1m_cny_yr": 2300.0,
+      "verdict": "BAND_COSTS",
+      "years": {
+        "2020": 5.32,
+        "2021": 5.52,
+        "2022": 4.69,
+        "2023": 3.12,
+        "2024": 9.85,
+        "2025": 42.93,
+        "2026": 1.52
+      }
+    },
+    {
+      "slack": 5,
+      "cagr": 0.0982,
+      "sharpe": 0.991,
+      "maxdd": -0.0983,
+      "is": {
+        "cagr": 0.0474,
+        "sharpe": 0.524,
+        "maxdd": -0.0983
+      },
+      "oos": {
+        "cagr": 0.1717,
+        "sharpe": 1.6,
+        "maxdd": -0.0851
+      },
+      "turnover": 0.894319,
+      "turnover_cut": 0.165134,
+      "cost_pp_yr": 1.127,
+      "cost_saved_pp_yr": 0.223,
+      "cagr_give_full_pp": 0.53,
+      "cagr_give_oos_pp": 1.58,
+      "money_forgone_at_1m_cny_yr": 5300.0,
+      "verdict": "BAND_COSTS",
+      "years": {
+        "2020": 6.18,
+        "2021": 5.27,
+        "2022": 2.62,
+        "2023": 3.12,
+        "2024": 9.68,
+        "2025": 43.7,
+        "2026": 0.55
+      }
+    },
+    {
+      "slack": 8,
+      "cagr": 0.0929,
+      "sharpe": 0.939,
+      "maxdd": -0.1045,
+      "is": {
+        "cagr": 0.0383,
+        "sharpe": 0.434,
+        "maxdd": -0.1045
+      },
+      "oos": {
+        "cagr": 0.1722,
+        "sharpe": 1.595,
+        "maxdd": -0.0851
+      },
+      "turnover": 0.815818,
+      "turnover_cut": 0.238417,
+      "cost_pp_yr": 1.028,
+      "cost_saved_pp_yr": 0.322,
+      "cagr_give_full_pp": 1.06,
+      "cagr_give_oos_pp": 1.53,
+      "money_forgone_at_1m_cny_yr": 10600.0,
+      "verdict": "BAND_COSTS",
+      "years": {
+        "2020": 4.91,
+        "2021": 7.92,
+        "2022": -3.49,
+        "2023": 4.69,
+        "2024": 9.68,
+        "2025": 43.79,
+        "2026": 0.63
+      }
+    }
+  ],
+  "identity": {
+    "slack0_equals_plain_top5": true,
+    "max_abs_diff": 1.3322676295501878e-15
+  },
+  "verdict": "NO_TRADE_BAND_DOES_NOT_PAY",
+  "paying_arms": [],
+  "best_paying_arm": null,
+  "cheapest_cagr_arm": {
+    "slack": 0,
+    "cagr": 0.1035,
+    "sharpe": 1.019,
+    "maxdd": -0.0986,
+    "is": {
+      "cagr": 0.0455,
+      "sharpe": 0.497,
+      "maxdd": -0.0986
+    },
+    "oos": {
+      "cagr": 0.1875,
+      "sharpe": 1.699,
+      "maxdd": -0.0979
+    },
+    "turnover": 1.071213,
+    "turnover_cut": 0.0,
+    "cost_pp_yr": 1.35,
+    "cost_saved_pp_yr": 0.0,
+    "cagr_give_full_pp": 0.0,
+    "cagr_give_oos_pp": 0.0,
+    "money_forgone_at_1m_cny_yr": 0.0,
+    "verdict": "BAND_TOO_SMALL",
+    "years": {
+      "2020": 6.39,
+      "2021": 4.89,
+      "2022": 2.88,
+      "2023": 2.38,
+      "2024": 12.87,
+      "2025": 42.47,
+      "2026": 2.65
+    }
+  },
+  "live_picks": [
+    [
+      "512040",
+      0.756
+    ],
+    [
+      "515300",
+      0.674
+    ],
+    [
+      "159209",
+      0.636
+    ],
+    [
+      "159549",
+      0.624
+    ],
+    [
+      "159207",
+      0.623
+    ]
+  ],
+  "live_date": "2026-12-11",
+  "notes": [
+    "turnover is the engine's own mean per rebalance (one-sided weight change)",
+    "cost_pp_yr converts that turnover into pp per year at the declared cost side",
+    "a band that keeps a name through a collapse shows up in maxdd, printed per arm"
+  ]
+}
