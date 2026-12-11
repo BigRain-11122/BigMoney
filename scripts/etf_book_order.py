@@ -1727,6 +1727,67 @@ def arm_noise_md(face="auto"):
             return []
 
 
+def _live5_quantile_reading(path=None):
+    """r2755: the ticket's capacity number, read on its own ruler day by day.
+
+    The printed 12,357,242 asks the weakest live slot for 5% of its MEDIAN turnover,
+    which is a one-day-in-two reading. `results/etf_book_live5_capacity_quantiles.json`
+    walks the same ruler over every decision day and prints the share of days the
+    printed number actually holds. Read-only: this page quotes the face, never re-cuts it.
+    """
+    p = path or os.path.join(BASE, "results", "etf_book_live5_capacity_quantiles.json")
+    try:
+        with open(p, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except Exception:                                          # noqa: BLE001
+        return None
+    if not isinstance(d, dict) or d.get("verdict") in (None, "JOIN_FAILED"):
+        return None
+    printed = (d.get("printed") or {}).get("capacity_cny")
+    if printed is None:
+        return None
+    return {"verdict": d.get("verdict"),
+            "printed_cny": float(printed),
+            "share": (d.get("printed") or {}).get("reachable_share_of_days"),
+            "every_day_cny": d.get("every_day_cny"),
+            "nine_in_ten_cny": d.get("nine_in_ten_cny"),
+            "n_days": d.get("n_days"),
+            "recent": d.get("recent") or {},
+            "cutoff": d.get("evidence_cutoff"),
+            "path": "results/etf_book_live5_capacity_quantiles.json"}
+
+
+def _live5_quantile_md(q, cap=None):
+    """One line: which kind of day the printed capacity is, and which number to size on."""
+    if not q:
+        return []
+    if q.get("verdict") == "JOIN_FAILED":
+        return []          # a face that cannot reproduce the gate is not a second opinion
+    share = q.get("share")
+    if share is None:
+        return []
+    w250 = (q.get("recent") or {}).get("window_250") or {}
+    bits = ["- **那个容量是「中位日」的读数，不是「每天都能做」的读数（r2755）**：同一把尺子"
+            "逐日量了 **%d** 个决策日，票面 ¥%s 只有 **%.1f%%** 的日子（20 天里约 %.1f 天）"
+            "能在 5%% 参与率内做到；九成日子（p10）是 **¥%s**，全决策日最低 **¥%s**。"
+            % (int(q.get("n_days") or 0), format(q.get("printed_cny") or 0, ",.0f"),
+               100.0 * float(share), 20.0 * float(share),
+               format(q.get("nine_in_ten_cny") or 0, ",.0f"),
+               format(q.get("every_day_cny") or 0, ",.0f"))]
+    if w250.get("nine_in_ten_cny") is not None:
+        bits.append("  - 只看最近 250 个决策日（%s 起）：九成日子 ¥%s、全窗最低 ¥%s、票面可达 %.1f%%。"
+                    "贴执行的下限取**近窗最低 ¥%s**，九成日子只作说明，不拿中位日当承诺。"
+                    % (w250.get("first_day") or "?",
+                       format(w250.get("nine_in_ten_cny") or 0, ",.0f"),
+                       format(w250.get("every_day_cny") or 0, ",.0f"),
+                       100.0 * float(w250.get("printed_reachable_share") or 0.0),
+                       format(w250.get("every_day_cny") or 0, ",.0f")))
+    bits.append("  - 出处：`%s`（生产者 `scripts/etf_book_live5_capacity_quantiles.py`，"
+                "cutoff %s；本页只读，容量仍只有一个来源=上面那个年闸数）"
+                % (q.get("path"), q.get("cutoff") or "未注明"))
+    return bits
+
+
 def capacity_per_seat_md(nav_cny, seats, book_weight=None, yg=None):
     """r1754: 「几个位置 × 每笔多大」与「这本书能装多少」并成一行。
 
@@ -1779,7 +1840,7 @@ def capacity_per_seat_md(nav_cny, seats, book_weight=None, yg=None):
                format(cap, ",.0f"), n, format(per_seat_cap, ",.0f")))
     if cap_asof:
         tail += "容量用的是 %s 那批选中的槽。" % str(cap_asof)[:10]
-    return [head + tail]
+    return [head + tail] + _live5_quantile_md(_live5_quantile_reading(), cap)
 
 
 def entry_gate_md(eg, seats=None, nav_cny=None, book_weight=None, capacity=None, reach="auto"):
@@ -10252,6 +10313,28 @@ def selftest():
         "（一日 5%）" not in _bf_md and "25,910,932" not in _bf_md
         and "容量读数见下一条" in _bf_md,
         [l for l in _bf_md.splitlines() if "其它读数" in l][:1])
+
+    # r2755: the printed capacity is a MEDIAN-day reading; the ticket must say so on its
+    # own page, and must never invent the share when the day-by-day face is missing.
+    _q = {"verdict": "PRINTED_CAPACITY_IS_A_MEDIAN_DAY_READING", "printed_cny": 12357242.0,
+          "share": 0.2273, "every_day_cny": 147221.0, "nine_in_ten_cny": 4372787.0,
+          "n_days": 4166, "cutoff": "2026-12-10",
+          "recent": {"window_250": {"nine_in_ten_cny": 5022925.0,
+                                    "every_day_cny": 3705784.0,
+                                    "printed_reachable_share": 0.296,
+                                    "first_day": "2025-12-01"}},
+          "path": "results/etf_book_live5_capacity_quantiles.json"}
+    _q_md = "\n".join(_live5_quantile_md(_q, 12357242.0))
+    chk("legBG the ticket labels the printed capacity as a median-day reading",
+        "中位日" in _q_md and "22.7%" in _q_md and "4,372,787" in _q_md
+        and "147,221" in _q_md and "5,022,925" in _q_md and "四个" not in _q_md,
+        _q_md[-260:])
+    chk("legBGb a missing or unjoined day face prints no share at all",
+        _live5_quantile_md(None, 1.0) == []
+        and _live5_quantile_md({"verdict": "JOIN_FAILED", "share": 0.9}, 1.0) == []
+        and _live5_quantile_reading(os.path.join(BASE, "results", "_no_such_face.json"))
+        is None,
+        "empty list / None")
 
     print("selftest:", "PASS %d/%d" % (ok, total) if ok == total else "FAIL %d/%d" % (ok, total))
     return 0 if ok == total else 1

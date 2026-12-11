@@ -1296,6 +1296,17 @@ LEGS = [
     ("capital_two_legs_risk",
      ["python", "scripts/capital_two_legs_risk.py", "--check"],
      ["python", "scripts/capital_two_legs_risk.py", "run"]),
+    # r2755: the 5-name ticket prints ONE capacity number (5 x 5% x the weakest slot's
+    # MEDIAN 20-bar turnover). A median means half the days sit below it, so the printed
+    # number is a one-day-in-two reading -- the 12-name card has said "nine days out of
+    # ten" since r2747, the ticket had never measured it. This face walks the gate's own
+    # ruler over every decision day, must reproduce YEAR-GATE.json's capacity and live
+    # picks bit for bit at the last bar (else JOIN_FAILED, nothing published), and prints
+    # the share of days the printed number holds plus the p10 / all-days numbers.
+    # ~45s, offline, idempotent; the run only pays when `check` says the face is stale.
+    ("live5_capacity_quantiles",
+     ["python", "scripts/etf_book_live5_capacity_quantiles.py", "check"],
+     ["python", "scripts/etf_book_live5_capacity_quantiles.py", "run"]),
     # r1921: the supply floor refused four candidates with one sentence -- "phase spread wider
     # than the distance to the line" -- measured on FIVE weekly starts, and nothing had ever
     # asked whether five is enough. This face deepens the same generator (same anchor, same
