@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2743,
+  "round_no": 2745,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -3109,7 +3109,7 @@
   "ts_epoch": 1794812499,
   "unverified": "full smoke not run this round; chain tail 274 legs pending",
   "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
-  "updated": "2026-12-09T04:17+08:00",
+  "updated": "2026-12-11T10:29",
   "updated_at": "2026-12-10T04:19:18+08:00",
   "updated_by": "session r2330 (product, contention window)",
   "vcpu": 32,
@@ -4178,4 +4178,16 @@
     "next": "(a) collect the detached check pid 39216 output (results/_r2742bmc_sinr_check.out.txt) and record whether the published face reproduces at published precision; (b) land the 698-face chain wave once pid 40444 stops writing; (c) run the full S6 chain in that same clean window; (d) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
   },
   "delivery_r2743": "commits 11e7c31988 (ruler: panel_digest + three-way STALE gate + panel-check + chain/smoke legs), 5f85e22e5c (r2736 chain wave, 711 faces, 451 JSON / 5 parquet / 26 CSV verified before landing; writer pid 40444 collected as orphan first), 46674c4a64 (republish + card + QA). panel-check rc=0 digest 9cc14de801c01304. Full check detached pid 18192 -- next round takes its word, this round does not claim it. Not landed on purpose: 2 debug leftovers (_s6_r2736.err, _legnames.txt) and 6 root _* scratch files."
+,  "r2745": {
+    "watermark": "GREEN (red=false lane=healthy, from the 10:36 face; pool_batch 0 / board_open 0 / local_batch 1)",
+    "s0": "machine_id=bm-c; fetch 0 ahead / 0 behind; orphan_face_probe orphans=0 py_faces=7 resident=0; repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers)",
+    "s1_smoke": "smoke_reuse_probe SMOKE_FINISHED 918 legs / 918 pass / 0 fail (2026-12-11T06:10:06) -- adopted as-is, no second suite started",
+    "s05": "orders_ack_scan rc0 CLEAN (119 orders / 380 acks / unacked=[]); group decisions blob 256,527B sha16 1915b1bb5e78460c == watermark -> zero new rows; group orders.md has zero 2026-12 rows mentioning quant/BigMoney -> watermark advances, zero action; inbox unread 0",
+    "product": "S6 width/capacity family batch --only=10 legs, all rc=0, 10/10 (results/_r2745bmc_s6_chain.only-*.json); one face materially rewritten: results/etf_book_capacity_rule.json (evidence_cutoff 2026-12-10, 55.7s leg)",
+    "product_read": "the 5-name width is capacity-legal at the 2.47M CNY question: the frontier says deployable NAV 1.53M at 1% of p90 ADV, 3.07M at 2% (worst participation 4.28%), 7.67M at 5% -- so at 2.47M the 5-name book sits between the 1% and 2% rungs with cagr 6.73%/sharpe 0.836/annual profit 206,461 CNY, against the rule arm at 1.53M 6.95%/0.861/106,605; width 5 vs 6 neighbours re-derive SIX_NAMES_SURVIVES_EVERY_CLOCK on clocks 10/20/40; width_fit confirms width 5 IS the ticket's live row on bar 2026-12-09 (0.4046%)",
+    "verify": "chain record 10 legs / nonzero 0; guard legs attrition CLEAN (4 ledgers, 2 historical shrinks healed) and pool_dualrun ZERO-DRIFT (751 entries, streak 51) before any audit leg",
+    "self_caught": "the --only batch was launched with pythonw so the 5-minute tool window could not reap it (r2579 family); the chain record came back as a bare list, not the dict shape earlier rounds printed -- the reader branches on type instead of assuming .get()",
+    "s7": "state round_no 2744->2745 (byte-level regex value patch, CRLF preserved, json.loads self-proof); heartbeat merge-only",
+    "next": "(a) the remaining ~530 chain legs still await a clean window -- run them in family batches, not one 30-minute call; (b) etf_book_capacity_rule's ladder section (breakeven_nav_vs_ew / peak_dollar_profit) has not been read against the 2.47M answer yet; (c) the 12-name card still quotes 20M and should carry the width-5 crossover"
+  }
 }

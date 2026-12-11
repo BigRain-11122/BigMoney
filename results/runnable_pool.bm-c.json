@@ -24488,6 +24488,41 @@
    "closed_at": "2026-12-10 02:15:35",
    "result_ref": "results/etf_book_atlas_arms_rebuild.json",
    "settle_note": "r2672 bm-c: the rebuild face itself already carried the finished verdict (REBUILT / ONE_WORLD / left=[] / audit rc 0-0, generated 2026-12-09T05:18:24+0800) while entry+shard still read running and no rebuild process was alive; settled from the face, not re-run."
+  },
+  {
+   "id": "ATLAS-ARMS-ONEWORLD-20261211-R2741",
+   "title": "re-price the 5 phase-atlas arm faces still stamped on the 2026-12-08 panel: cost0 / cost05 / cost20 / cost40 / buffer_k05_cost20 are behind world 419f29d59a95d613 (bar 2026-12-10), so etf_book_atlas_family / etf_book_phase_atlas_arms / etf_book_buffer_floor stay red with one root cause.",
+   "target": "scripts/etf_book_atlas_arms_rebuild.py",
+   "runner": "scripts/etf_book_atlas_arms_rebuild.py",
+   "runner_args": [
+    "refresh",
+    "--budget=1100",
+    "--workers=8"
+   ],
+   "lane": "cpu-only",
+   "lane_owner": "bm-c",
+   "status": "open",
+   "deliverable": "results/etf_book_atlas_arms_rebuild.json",
+   "evidence_cutoff": "2026-12-10",
+   "entered_at": "2026-12-11T09:20:00+08:00",
+   "entered_by": "bm-c r2741",
+   "source": "r2741: `etf_book_atlas_arms_rebuild.py --check-world` rc=2 names 5/11 arm faces not on world 419f29d59a95d613 (bar 2026-12-10); the writer is a ~845s sweep, so it is pooled rather than run inline (COMPUTE_AUDIT v2 s7).",
+   "workers_plan": {
+    "workers": 8,
+    "priority": "BelowNormal"
+   },
+   "shards": [
+    {
+     "key": "atlas-arms-all-0of1",
+     "owner": "bm-c",
+     "owner_since": "2026-12-11T10:15:00+08:00",
+     "status": "claimed",
+     "checkpoint": "results/etf_book_atlas_arms_rebuild.json"
+    }
+   ],
+   "consumer_plan": "etf_book_atlas_family + etf_book_phase_atlas_arms + etf_book_buffer_floor (three red legs, one root cause)",
+   "claimed_by": "bm-c r2744",
+   "claimed_at": "2026-12-11T10:15:00+08:00"
   }
  ],
  "law_ref": "O-20260924-2100 s2 + research/COMPUTE_AUDIT.md v2.0 §七 (执行/算力分离)",
@@ -24502,7 +24537,7 @@
   "single_writer": "本文件只由轮(控制面)写; Tools/autofill.py 只读(运行态在 results/autofill_state.json + runner 自身 checkpoint)",
   "workers_plan": "O-20260924-2130 s1.1: ready 批注册必带 workers_plan（多核计划，如 {\"workers\": 12, \"priority\": \"BelowNormal\"}）；无多核计划不入池 (autofill C8 read-side 强制门)"
  },
- "updated_at": "2026-12-09 05:03:19",
+ "updated_at": "2026-12-11T10:15:00+08:00",
  "version": 1,
  "lane_machine": "bm-c"
 }
