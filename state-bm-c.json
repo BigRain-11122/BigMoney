@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2740,
+  "round_no": 2741,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
@@ -4147,5 +4147,20 @@
   "self_caught_r2737": "(a) first selftest legs encoded my intuitions, not the arithmetic -- L1 expected 1.5x on a doubling leg while a re-anchored book compounds 0.5*r (1.4065), and L2 asserted drift trails on a ramp when it leads; rewrote the legs to assert the product-of-path identity and pinned the drift/re-anchor sign on both a ramp and an oscillator; (b) the replay first re-anchored to target only at decisions, so the 'constant' arm silently drifted too (identical 1.4065 in both arms) -- caught by L1; (c) L1's expected product then sliced r[2:-1] and dropped the last bar -- the entry_lag=1 book earns from bar 2 onward, so the slice is r[2:]",
   "s6_note_r2737": "S6 chain NOT re-driven: the r2736 detached chain (pid 5332) is still writing shared faces; a second driver would collide (r1927/r1907). New face not registered as a chain leg this round for the same reason -> registration is the next clean-window action",
   "s7_r2737": "state round_no 2736->2737 (byte-level value patch, CRLF 4,128 preserved, json.loads self-proof); heartbeat fleet/machines/bm-c.json merge-only (epoch int, clock_read T-separated); scheduled tasks parked per CEO 2026-10-17 cleanup order",
-  "next_r2737": "(a) register etf_book_rebalance_convention_bias as an S6 chain + smoke leg in a clean window; (b) collect the r2736 chain record (results/_s6_r2736.log) and read each leg's rc at face value; (c) the 705 staged data files belong to that chain's wave -- land them only after the chain closes, never mid-flight"
+  "next_r2737": "(a) register etf_book_rebalance_convention_bias as an S6 chain + smoke leg in a clean window; (b) collect the r2736 chain record (results/_s6_r2736.log) and read each leg's rc at face value; (c) the 705 staged data files belong to that chain's wave -- land them only after the chain closes, never mid-flight",
+  "r2741": {
+    "watermark": "GREEN (red=false lane=healthy from the 09:02 face; not re-probed)",
+    "s0": "machine_id=bm-c (fleet/machine.json); fetch 0 ahead / 0 behind; orphan_face_probe orphans=0 py_faces=3 resident=1; repo_write_contention first rc3 CONTENTION (68 shared faces predate the round, both interactive peers idle) -> re-probed rc0 PEER_IDLE_ALIVE (0 repo writers, 65 history faces) so shared-face repair was allowed",
+    "s1_smoke": "smoke_reuse_probe SMOKE_FINISHED 918 legs / 918 pass / 0 fail (2026-12-11T06:10:06) -- adopted as-is, no second suite started",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are historical other-machine orders); group decisions blob 256,527B sha16 1915b1bb5e78460c == watermark -> zero new rows; group orders.md 132,944B sha16 c6db87dd324b78d9 (9 BigMoney mentions, all historical 11-08..11-18, zero rows for this company) -> watermark advances, zero action",
+    "product": "scripts/regime_cap_binding_days.py STALE-ruler repair + re-derive -> results/regime_cap_binding_days.json + research/REGIME-CAP-BINDING-DAYS.md + qa/regime-cap-binding-days-r2741.md",
+    "product_read": "the face has three inputs and the check only measured one: paper exports (12-09), cap face (12-10) and RED labels (12-10). When the cap face and the labels each advanced a bar, the fresh verdict legitimately became FACES_ARE_ONE_GENERATION_APART while evidence_cutoff (export-derived) did not move -- so check() printed CHECK FAILED, a red the chain never pays a writer to heal (r2475 family). Fix: record input_cutoffs{paper_exports,cap_face,red_labels} in the payload, judge_check() three-way, and let a moved input generation outrank an unchanged reading -- the face's self-reported as-of is itself a reading. Readings: 48 sessions, 25 RED, 11 bear, 14 RED-but-not-bear (11-02..12-08); compliance stops at 12-09 (one generation behind) and heals itself when the exports land 12-10",
+    "verify": "selftest 15/15 PASS (5 new legs: same-inputs->OK; cap_face moves alone->STALE naming cap_face; red_labels moves alone->STALE naming red_labels; same inputs/different reading->CHECK FAILED; legacy face without input_cutoffs->STALE); run rc0; check rc0 CHECK OK 48 sessions/11 bear/25 RED; smoke leg cap_family_wiring_problems() == []",
+    "self_caught": "first judge_check() compared readings before inputs, so 'inputs moved but every reading still agrees' returned OK and two new legs failed -- exactly the r2475 reverse (green face, stale receipt). A moved input now outranks diffs",
+    "pool": "enqueued ATLAS-ARMS-ONEWORLD-20261211-R2741 (refresh --budget=1100 --workers=8, bar 2026-12-10, world 419f29d59a95d613, ~845s) -- 5/11 arm faces stale, three red legs one root cause; the long sweep belongs in the pool (COMPUTE_AUDIT v2 s7)",
+    "guard": "attrition CLEAN (4 ledgers, historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51); py_watermark insufficient_history (n=1, legal); update_daily rc0 (cutoff 2026-12-10, pre-15:30 zero new rows = legal no-op)",
+    "s6_note": "full chain NOT re-driven this round: the round paid the repaired leg (check+run), the four guard legs and the 15:30 data gate; the remaining 540-leg sweep is the next clean-window action",
+    "s7": "state round_no 2740->2741 (value patch + single record, indent/newline preserved, json.loads self-proof); heartbeat merge-only",
+    "next": "(a) run the full S6 chain in a clean window and read each leg's rc at face value; (b) the atlas 5-arm re-price is in the pool -- collect it and re-check the three red legs; (c) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
+  }
 }

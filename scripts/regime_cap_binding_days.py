@@ -230,6 +230,15 @@ def build(exports=None, red_face=None, cap_face=None, mask=None, notes=None):
         # C2 top-level cutoff (science_gates.cutoff_meta), same reason as the sibling
         # face: without it a reader has to parse export_span to answer "how old is this".
         "evidence_cutoff": exports["dates"][-1] if exports["dates"] else None,
+        # r2741: the face has three inputs and only one of them is the exports. The cap face
+        # and the RED labels can advance a bar ahead of the paper exports (12-10 vs 12-09),
+        # and a check that only tracks the export cutoff reads that as "the reading is wrong".
+        # Record every input's generation so check() can pay a writer on STALE instead.
+        "input_cutoffs": {
+            "paper_exports": exports["dates"][-1] if exports["dates"] else None,
+            "cap_face": cap_face.get("cutoff"),
+            "red_labels": max(red_labels) if red_labels else None,
+        },
         "sessions": [],
         "accounts": [],
         "divergence": {},
@@ -376,6 +385,14 @@ def _sentence(payload):
                         "、".join(div["red_but_not_bear"])))
     bear_days = payload.get("bear_compliant_days") or []
     red_days = payload.get("red_compliant_days") or []
+    if payload.get("verdict") == "FACES_ARE_ONE_GENERATION_APART":
+        ic = payload.get("input_cutoffs") or {}
+        parts.append("但三张输入不在同一代：帽子面已走到 %s、RED 标签走到 %s，而纸盘导出停在 %s——"
+                     "合规只能在导出能覆盖的会话上量，所以这张面此刻只报「差一代」，"
+                     "不把旧读数当今天的结论。"
+                     % (ic.get("cap_face") or "读不到", ic.get("red_labels") or "读不到",
+                        ic.get("paper_exports") or "读不到"))
+        return "".join(parts)
     if payload.get("verdict") == "THE_ONE_COMPLIANT_DAY_IS_OUTSIDE_THE_BEAR":
         parts.append("上一张面（r1983）记的「唯一合规日」是 %s，而它不在大熊市里——"
                      "按规则原文那一天不构成合规，真正的熊市合规日是 **0** 天。"
@@ -414,6 +431,12 @@ def render_md(payload):
     lines.append("- 仓位 = `positions_value / equity`，逐会话取自 `results/paper_export/export-*.json`；"
                  "超帽 = `max(0, deployed - %.2f × equity)`，恰好等于帽子不算超；" % (cap or 0))
     lines.append("- 本面只覆盖六员纸盘账户；ETF 复合书按自己的规则不在本梯子里。")
+    _ic = payload.get("input_cutoffs") or {}
+    if _ic:
+        lines.append("- 输入代际（r2741）：纸盘导出 `%s` ｜ 帽子面 `%s` ｜ RED 标签 `%s`——"
+                     "三者不在同一代时判词只到「差一代」，不拿旧读数冒充今天的结论。"
+                     % (_ic.get("paper_exports") or "读不到", _ic.get("cap_face") or "读不到",
+                        _ic.get("red_labels") or "读不到"))
     lines.append("")
     lines.append("## 分叉")
     lines.append("")
@@ -485,6 +508,43 @@ CHECK_KEYS = ("verdict", "cap", "bear_span", "red_span", "divergence",
               "accounts", "cross_gate_mismatches")
 
 
+INPUT_KEYS = ("paper_exports", "cap_face", "red_labels")
+
+
+def _moved_inputs(published, fresh):
+    """Which upstream inputs changed generation since the face was written (r1934/r2475).
+
+    A face priced on an older bar is stale, not defective -- the chain pays a writer on the
+    word STALE only. The paper exports are the face's own cutoff, but the cap face and the
+    RED labels are inputs too, and they move independently (cap face at 12-10 while paper
+    exports stop at 12-09). A ruler that only tracks the export cutoff calls that a defect,
+    and then the red can never heal: the fix is to re-derive, but the chain refuses to pay
+    for a re-derive it did not ask for.
+    """
+    held = published.get("input_cutoffs") or {}
+    now = fresh.get("input_cutoffs") or {}
+    return ["%s %s -> %s" % (k, held.get(k), now.get(k))
+            for k in INPUT_KEYS if held.get(k) != now.get(k)]
+
+
+def judge_check(published, fresh):
+    """Three-way verdict: OK / STALE (inputs moved) / FAILED (same inputs, different reading).
+
+    A published face written before `input_cutoffs` existed reads as STALE on the first
+    check -- an honest "rebuild me", not a defect.
+    """
+    diffs = [k for k in CHECK_KEYS if published.get(k) != fresh.get(k)]
+    moved = _moved_inputs(published, fresh)
+    if moved:
+        # r2475: the receipt's as-of is part of what the face says. Even when every reading
+        # still agrees, a face that names an older generation of its inputs is stale -- the
+        # reader would take 12-09 as today while the cap face has already moved to 12-10.
+        return "STALE", diffs, moved
+    if diffs:
+        return "FAILED", diffs, moved
+    return "OK", [], []
+
+
 def check():
     """Re-derive from disk inputs and compare to what is published (no rewrite)."""
     published, err = _read_json(OUT)
@@ -494,20 +554,15 @@ def check():
         print("STALE: face missing or unreadable (%s) -- rebuild with run" % err)
         return 3
     fresh = build(mask=load_bear_mask())
-    diffs = []
-    for k in CHECK_KEYS:
-        if published.get(k) != fresh.get(k):
-            diffs.append(k)
-    if diffs:
-        # r1934: a face priced on an older cutoff is stale, not defective. The chain pays a
-        # writer on the word STALE only, and a bare "disagrees with a fresh derive" is exactly
-        # what one new bar produces -- so the cutoff exit has to come first. The held-back
-        # count keeps the republish honest about how much was not compared.
-        if published.get("evidence_cutoff") != fresh.get("evidence_cutoff"):
-            print("STALE: evidence_cutoff moved %s -> %s (%d derivation key(s) held back "
-                  "until republished)"
-                  % (published.get("evidence_cutoff"), fresh.get("evidence_cutoff"), len(diffs)))
-            return 3
+    state, diffs, moved = judge_check(published, fresh)
+    if state == "STALE":
+        # r1934: an input generation moved, so the derivation keys below it are expected to
+        # differ -- and even when they do not, the receipt is one generation behind. The
+        # held-back count keeps the republish honest about how much was not compared.
+        print("STALE: input generation moved (%s) -- %d derivation key(s) held back "
+              "until republished" % ("; ".join(moved), len(diffs)))
+        return 3
+    if state == "FAILED":
         print("CHECK FAILED: published face disagrees with a fresh derive on %s"
               % ", ".join(diffs))
         return 3
@@ -644,7 +699,44 @@ def _selftest():
     ok(p9["verdict"] == "READING_DOES_NOT_REPRODUCE_THE_PUBLISHED_FACE",
        "cross-gate mismatch -> STALE verdict, cap not printed as a reading")
 
-    # Leg 10: selftest must not touch the published face's mtime
+    # Leg 10-13 (r2741): the check's three-way ruler. A red that never says STALE never heals.
+    p10a = build(exports=exps8, red_face=red2, cap_face=cap_face8,
+                 mask=_mask_from([("2026-01-10", True)]))
+    p10b = build(exports=exps8, red_face=red2, cap_face=cap_face8,
+                 mask=_mask_from([("2026-01-10", True)]))
+    st, diffs10, moved10 = judge_check(p10a, p10b)
+    ok(st == "OK" and not diffs10 and not moved10,
+       "same inputs, same reading -> OK (got %s)" % st)
+
+    # the cap face advances a bar while the paper exports stand still: STALE, not a defect
+    cap_face11 = dict(cap_face8, cutoff="2026-01-11")
+    p10c = build(exports=exps8, red_face=red2, cap_face=cap_face11,
+                 mask=_mask_from([("2026-01-10", True)]))
+    st, diffs11, moved11 = judge_check(p10a, p10c)
+    ok(st == "STALE" and any(m.startswith("cap_face") for m in moved11),
+       "cap face generation moves alone -> STALE naming cap_face (got %s / %s)" % (st, moved11))
+
+    # the RED labels advance alone: same story, and the export cutoff never moved
+    red11 = {"labels": {"2026-01-10": "RED", "2026-01-11": "RED"}, "problem": None}
+    p10d = build(exports=exps8, red_face=red11, cap_face=cap_face8,
+                 mask=_mask_from([("2026-01-10", True)]))
+    st, diffs12, moved12 = judge_check(p10a, p10d)
+    ok(st == "STALE" and any(m.startswith("red_labels") for m in moved12),
+       "RED labels move alone -> STALE naming red_labels (got %s / %s)" % (st, moved12))
+
+    # same inputs but a different published reading: that one IS a defect
+    p10e = dict(p10a, verdict="CAP_NEVER_MET_WHILE_BEAR")
+    st, diffs13, moved13 = judge_check(p10e, p10b)
+    ok(st == "FAILED" and not moved13 and "verdict" in diffs13,
+       "same inputs, different reading -> CHECK FAILED (got %s / %s)" % (st, diffs13))
+
+    # a face written before input_cutoffs existed reads STALE -- an honest rebuild request
+    p10f = {k: v for k, v in p10a.items() if k != "input_cutoffs"}
+    st, _, moved14 = judge_check(p10f, p10b)
+    ok(st == "STALE" and len(moved14) == len(INPUT_KEYS),
+       "legacy face without input_cutoffs -> STALE (rebuild), got %s" % st)
+
+    # Leg 14: selftest must not touch the published face's mtime
     before = os.path.getmtime(OUT) if os.path.isfile(OUT) else None
     build(exports=exps, red_face=red, cap_face=cap_face, mask=mask)
     after = os.path.getmtime(OUT) if os.path.isfile(OUT) else None
@@ -654,7 +746,7 @@ def _selftest():
     if fails:
         print("SELFTEST FAILED: %d leg(s)" % len(fails))
         return 1
-    print("SELFTEST PASS (10/10)")
+    print("SELFTEST PASS (15/15)")
     return 0
 
 
