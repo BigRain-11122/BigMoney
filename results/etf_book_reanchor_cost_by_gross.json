@@ -1,0 +1,218 @@
+{
+ "schema": "etf-book-reanchor-cost-by-gross/v1",
+ "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-11T08:27:19",
+ "config": {
+  "rebal": 20,
+  "n_hold": 5,
+  "entry_lag": 1,
+  "cost_per_side": 0.001,
+  "capital_cny": 20000000.0,
+  "vol_targets": [
+   0.04,
+   0.08,
+   0.12,
+   0.16,
+   0.24
+  ],
+  "published_vol_target": 0.08,
+  "members": 1549,
+  "flips_repaired": 169,
+  "rel_band": 1.3
+ },
+ "ladder": [
+  {
+   "vol_target": 0.04,
+   "mean_gross": 0.361808,
+   "net_cagr": {
+    "engine": 0.0534,
+    "anchored": 0.0529,
+    "real_book": 0.0527
+   },
+   "free_pp": 0.05,
+   "paid_pp": 0.02,
+   "published_minus_real_pp": 0.07,
+   "paid_cny_per_year": 4000.0,
+   "free_cny_per_year": 10000.0,
+   "turnover_per_year": {
+    "anchored": 7.3972,
+    "real_book": 6.8948
+   },
+   "cost_drag_pp": {
+    "engine": 0.72,
+    "anchored": 0.77,
+    "real_book": 0.72
+   },
+   "trades_per_year": {
+    "anchored": 242.394,
+    "real_book": 12.257
+   },
+   "replay_engine_max_rel_gap": {
+    "gross": 2.220446049250313e-16,
+    "net": 2.220446049250313e-16
+   },
+   "anchor_identity_max_rel_gap_gross": 0.0,
+   "drift_vs_engine_max_rel_gap_gross": 0.00709956956448532
+  },
+  {
+   "vol_target": 0.08,
+   "mean_gross": 0.696362,
+   "net_cagr": {
+    "engine": 0.1035,
+    "anchored": 0.1026,
+    "real_book": 0.1019
+   },
+   "free_pp": 0.09,
+   "paid_pp": 0.07,
+   "published_minus_real_pp": 0.16,
+   "paid_cny_per_year": 14000.0,
+   "free_cny_per_year": 18000.0,
+   "turnover_per_year": {
+    "anchored": 13.9775,
+    "real_book": 13.1291
+   },
+   "cost_drag_pp": {
+    "engine": 1.45,
+    "anchored": 1.54,
+    "real_book": 1.45
+   },
+   "trades_per_year": {
+    "anchored": 242.394,
+    "real_book": 12.257
+   },
+   "replay_engine_max_rel_gap": {
+    "gross": 1.1102230246251565e-15,
+    "net": 2.220446049250313e-16
+   },
+   "anchor_identity_max_rel_gap_gross": 0.0,
+   "drift_vs_engine_max_rel_gap_gross": 0.010110140152641
+  },
+  {
+   "vol_target": 0.12,
+   "mean_gross": 0.889534,
+   "net_cagr": {
+    "engine": 0.1246,
+    "anchored": 0.1235,
+    "real_book": 0.1229
+   },
+   "free_pp": 0.11,
+   "paid_pp": 0.06,
+   "published_minus_real_pp": 0.17,
+   "paid_cny_per_year": 12000.0,
+   "free_cny_per_year": 22000.0,
+   "turnover_per_year": {
+    "anchored": 17.6982,
+    "real_book": 16.7085
+   },
+   "cost_drag_pp": {
+    "engine": 1.88,
+    "anchored": 1.99,
+    "real_book": 1.87
+   },
+   "trades_per_year": {
+    "anchored": 242.25,
+    "real_book": 12.257
+   },
+   "replay_engine_max_rel_gap": {
+    "gross": 4.440892098500626e-16,
+    "net": 2.220446049250313e-16
+   },
+   "anchor_identity_max_rel_gap_gross": 0.0,
+   "drift_vs_engine_max_rel_gap_gross": 0.011037933687983448
+  },
+  {
+   "vol_target": 0.16,
+   "mean_gross": 0.963954,
+   "net_cagr": {
+    "engine": 0.139,
+    "anchored": 0.1378,
+    "real_book": 0.1372
+   },
+   "free_pp": 0.12,
+   "paid_pp": 0.06,
+   "published_minus_real_pp": 0.18,
+   "paid_cny_per_year": 12000.0,
+   "free_cny_per_year": 24000.0,
+   "turnover_per_year": {
+    "anchored": 19.044,
+    "real_book": 17.9965
+   },
+   "cost_drag_pp": {
+    "engine": 2.05,
+    "anchored": 2.17,
+    "real_book": 2.05
+   },
+   "trades_per_year": {
+    "anchored": 242.25,
+    "real_book": 12.257
+   },
+   "replay_engine_max_rel_gap": {
+    "gross": 0.0,
+    "net": 0.0
+   },
+   "anchor_identity_max_rel_gap_gross": 0.0,
+   "drift_vs_engine_max_rel_gap_gross": 0.010484596883739039
+  },
+  {
+   "vol_target": 0.24,
+   "mean_gross": 0.998696,
+   "net_cagr": {
+    "engine": 0.1509,
+    "anchored": 0.1496,
+    "real_book": 0.1491
+   },
+   "free_pp": 0.13,
+   "paid_pp": 0.05,
+   "published_minus_real_pp": 0.18,
+   "paid_cny_per_year": 10000.0,
+   "free_cny_per_year": 26000.0,
+   "turnover_per_year": {
+    "anchored": 19.6315,
+    "real_book": 18.543
+   },
+   "cost_drag_pp": {
+    "engine": 2.13,
+    "anchored": 2.26,
+    "real_book": 2.13
+   },
+   "trades_per_year": {
+    "anchored": 242.25,
+    "real_book": 12.257
+   },
+   "replay_engine_max_rel_gap": {
+    "gross": 0.0,
+    "net": 0.0
+   },
+   "anchor_identity_max_rel_gap_gross": 0.0,
+   "drift_vs_engine_max_rel_gap_gross": 0.010707414618250533
+  }
+ ],
+ "fit": {
+  "paid_pp_vs_gross": {
+   "slope_pp_per_unit_gross": 0.05,
+   "r2": 0.4662
+  },
+  "free_pp_vs_gross": {
+   "slope_pp_per_unit_gross": 0.1201,
+   "r2": 0.993
+  }
+ },
+ "verdict": "REANCHOR_VALUE_IS_NOT_PROPORTIONAL",
+ "peer_crosscheck": {
+  "status": "COMPARED",
+  "face": "etf_book_rebalance_cost_price",
+  "cutoff": "2026-12-10",
+  "abs_diff": {
+   "engine": 0.0,
+   "anchored": 0.0,
+   "real_book": 0.0
+  },
+  "max_abs_diff": 0.0
+ },
+ "read": "One decision table per rung, one open-to-open channel, one 10bp per side; the arms differ only in what they hold between decisions and therefore in what they must trade. mean_gross is the time-average scale the sizing rule hands the book, so the rung with the highest mean_gross is the closest thing this book has to 'fully invested'.",
+ "sources": [
+  "scripts/etf_book_rebalance_cost_price.py::replay/_arm (single source, imported)",
+  "scripts/etf_robust_pf.py::open_to_open_equity",
+  "scripts/etf_composite_pf.py::build_panel/build_score"
+ ]
+}
