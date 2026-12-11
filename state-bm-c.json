@@ -655,7 +655,7 @@
   "last_round_summary": "r2579 year-gate length policy: three declared window policies (single cell / h=4 majority / all-cell majority) over the same 270 cells; no book admits under either majority (best 25.56% of cells, so the line would have to drop below 26%); the only single-cell ADMIT is floor_050, the book whose every phase sits below the line",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-11T09:05:00+08:00",
+  "last_round_ts": "2026-12-11T09:32:12+08:00",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -2246,7 +2246,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2741,
+  "round_no": 2742,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -4163,5 +4163,18 @@
     "s6_note": "full chain NOT re-driven this round: the round paid the repaired leg (check+run), the four guard legs and the 15:30 data gate; the remaining 540-leg sweep is the next clean-window action",
     "s7": "state round_no 2740->2741 (value patch + single record, indent/newline preserved, json.loads self-proof); heartbeat merge-only",
     "next": "(a) run the full S6 chain in a clean window and read each leg's rc at face value; (b) the atlas 5-arm re-price is in the pool -- collect it and re-check the three red legs; (c) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
+  },
+  "r2742": {
+    "watermark": "GREEN (red=false lane=healthy, from the 09:02 face; not re-probed)",
+    "s0": "machine_id=bm-c (fleet/machine.json); fetch 0 ahead / 0 behind (origin b40bae83e3 at open); orphan_face_probe orphans=1 py_faces=4 resident=1 (report only, no --kill); repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers, 31 history faces / 0 in overlap)",
+    "s1_smoke": "smoke_reuse_probe SMOKE_FINISHED 918 legs / 918 pass / 0 fail (2026-12-11T06:10:06) -- adopted as-is, no second suite started",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are historical other-machine orders); decisions.md watermark not re-read this round (no new group batch signalled); inbox unread 0",
+    "product": "landed the r2737 industry-neutral reversal face that never reached HEAD: scripts/stock_industry_neutral_reversal.py + results/stock_industry_neutral_reversal.json + research/STOCK_INDUSTRY_NEUTRAL_REVERSAL.md + qa/stock-industry-neutral-reversal-r2737.md, commit 038042969f",
+    "product_read": "stock_composite_pf left one hole: short-term reversal was the only factor family with a positive IC on the A-share panel, so is that money stock selection or sector selection? Three arms, engine/panel/cost imported from stock_composite_pf (zero re-implementation), rule pre-registered before the numbers. OOS 2024+ vs same-universe EW: market arm -5.08% cagr / 0.071 sharpe (excess -11.51pp), ind-demean -9.29% / -0.045 (-15.72pp), ind-rank -6.62% / -0.058 (-13.05pp) -> REVERSAL_HAS_NO_EDGE_ANYWHERE. Neutralising industry ownership does not rescue the reversal book, and the market arm does not earn the edge either: the 20d reversal money is not on this universe at all",
+    "verify": "selftest 18/18 PASS in the worktree; published face cutoff 2026-12-10, panel 5124 names x 8783 bars (1990-12-19..2026-12-10); commit 038042969f path-limited to the 4 faces (the 698 staged chain-wave faces left untouched); push accepted",
+    "self_caught": "(a) `python ... --check` printed only a usage line (rc2) -- the face's subcommands are run|check|render, so --check was never the flag; (b) the bare `check` then hung past the 5-minute tool window because check() re-derives the whole build to compare at published precision -- relaunched detached (python + redirect, pid 39216) instead of treating the kill as a verdict; (c) `git commit -- <path>` refuses paths git does not know, so the two untracked faces needed `git add` first -- the pathspec commit then left the 698-entry chain wave staged and uncommitted, which is the intended behaviour",
+    "s6_note": "S6 chain NOT re-driven: the staged 698-face wave belongs to the r2736 detached chain, whose driver process is gone but whose update_astock_daily child (pid 40444) is still alive with its own face progress at 09:02; r2737's standing pointer says land that wave only after the chain closes, never mid-flight",
+    "s7": "state round_no 2741->2742 (textual value patch, insertion order and LF endings preserved, json.loads self-proof); heartbeat merge-only (epoch int, clock_read T-separated); scheduled-task legs skipped per CEO 2026-10-17 cleanup order",
+    "next": "(a) collect the detached check pid 39216 output (results/_r2742bmc_sinr_check.out.txt) and record whether the published face reproduces at published precision; (b) land the 698-face chain wave once pid 40444 stops writing; (c) run the full S6 chain in that same clean window; (d) the 5-name width escape at 2.47M CNY still stands next to the 12-name card"
   }
 }
