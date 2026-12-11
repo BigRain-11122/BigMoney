@@ -1,5 +1,19 @@
 # Bigmoney 交接与成果收割指南（HANDOVER）
 
+## 5x 幂等快照 · r2750（2026-12-11 12:3x · bm-c）
+> 覆盖 r2741→r2750（上一条 5x 快照停在 r2740）。本块只列本机能核实到证据的项；逐轮权威=`round_reports-bm-c.md`。
+
+| 产物 | 状态 |
+|---|---|
+| r2744 相位 atlas 五臂重算：`etf_book_atlas_arms_rebuild.py refresh --budget=1100`（elapsed 800s / REBUILT 5 面 / world 419f29d59a95d613）：cost0/cost05/buffer_k05 由 REJECT 改判 **NOT-SEPARABLE**，cost20/cost40 仍 REJECT ——「成本档才是把结论从不可分推到拒绝的旋钮」；`--floor` 读 UNREACHABLE_BY_CONSTRUCTION（k=4.942）。S6 三条红腿转绿 | 已交付 |
+| r2745 宽度/容量族 10 腿成批（10/10 rc=0）：容量前沿 1% of p90 ADV → 可部署 1,533,884 元（年利润 106,605）/ 2% → 3,067,767 / 5% → 7,669,417；**2.47M 落在 1–2% 档之间=容量合法**；宽度 5 vs 6 在 10/20/40 三种时钟上均 `SIX_NAMES_SURVIVES_EVERY_CLOCK` | 已交付 |
+| r2746 关掉供给红：银行里唯一开放项「12 名卡按 2,000 万地板报价、而它自己的 5% 容量只有 9.12M」写成可判卡入册 → `block_board` 24 绿/2 红（`W1_supply` GREEN）；两红均非缺选题（G6_ingest 对端陈述 395.6h 未更新=不可信生产者；P1_cpu_fill duty 0%） | 已交付 |
+| r2747 `scripts/etf_book_card12_capacity_toll.py` + `results/etf_book_card12_capacity_toll.json` + 卡 + QA：2,000 万地板在交付卡自己的书上不成立——全决策日最低 **6,944,444 元 = 地板 34.7%**（p90 12,019,231）；2,000 万上最紧单名参与率 **14.40%**（闸 5%）；年度冲击费 k=5 −0.77pp/−154,000 元、k=10 −1.53pp、k=20 −3.04pp（`line_straddled_by_k=true`）；判词 `FLOOR_BEYOND_THE_CARDS_OWN_RULER`（H1 FAIL/H2 PASS/H3 FAIL/H4 PASS）。复现门零漂移 | 已交付 |
+| r2748 订单卡接资本尺子：`etf_book_order.py` 新增 `_capital_ruler_reading/_capital_ruler_md`，准入节并印三口径（6,944,444 / p90 12,019,231 / 已发布 9.12M 是无波动目标书 p90 → 同书全决策日最低 6,024,096）；selftest 312/312 | 已交付 |
+| r2749 LIVE 页接同一读取器（import 而非复写）：`ceo_live_usage.py` 新增 5 腿，`run` rc0 重生成 `docs/live_usage/LIVE-2026-12-11.md` L231-233，`check` rc0 | 已交付 |
+| r2750 订单卡整页容量单源：撤掉「其它读数」行里的年闸 p90 旧读数（12,357,242）——它与三口径块并排会被读成两条证据（r2475 族）；selftest **313/313**（legBF 钉死）+ 链腿 rc0 + QA | 已交付 |
+| 遗留未做（如实记）：① 5 名单 `ORDER-2026-12-10.md` L150/L365 仍印 12,357,242（同尺一致用法、缺「九成日子」标签）；② 余 ~525 条 S6 链腿按族分批；③ `P1_cpu_fill` duty 0% 需真 CPU 工作单元；④ moneyflow 面板未完成，IC 参考批（watermark next_pick claimed）不可跑 | 未完成·如实记 |
+
 
 ## 5x 幂等快照 · r2740（2026-12-11 09:1x · bm-c）
 > 授权口径不变：逐轮权威=`round_reports-bm-c.md` 全行在册 + `state-bm-c.json` 的 `round_no` 键；本块只做「产物清单与完成状态」。
