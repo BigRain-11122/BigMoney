@@ -1,0 +1,1091 @@
+{
+ "face": "cb_dual_low_young_sleeve_sheet",
+ "script": "scripts/cb_dual_low_young_sleeve_sheet.py",
+ "generated": "2026-12-12T07:41:29+08:00",
+ "evidence_cutoff": "2026-12-11",
+ "question": "次新袖套（券龄<上限、top8、20 bar 调仓）在今天这一格能不能真的下出去——有没有 8 只、最小钱包多少、最大钱包多少、与上一格换谁？",
+ "criterion": {
+  "n_hold": 8,
+  "cycle_bars": 20,
+  "participation": 0.02,
+  "band": [
+   80.0,
+   200.0
+  ],
+  "itm": [
+   130.0,
+   1.0
+  ],
+  "ref_wallet_cny": 1000000.0,
+  "wallet_grid_cny": [
+   10000.0,
+   20000.0,
+   50000.0,
+   100000.0,
+   500000.0,
+   1000000.0,
+   5000000.0,
+   20000000.0,
+   50000000.0
+  ],
+  "lot": "1 手 = 10 张 × 100 元面值；手数 = floor(每名名义 / (价×10))",
+  "lot_floor": "lo = k × max_i(一手成本)（等权下每名只分到 W/k；Σ 一手会低估地板）",
+  "pocket": "hi = k × min_i(参与率 × 规模亿 × 价/100 × 1e8)（与 r2793/r2795 同尺）",
+  "verdicts": [
+   "THIN_POOL_NO_TRADE",
+   "NO_WALLET_FITS",
+   "EXECUTABLE_IN_WALLET_BAND"
+  ],
+  "frozen_before_run": true
+ },
+ "upstream": {
+  "ladder_face": "results/cb_dual_low_young_sleeve_ladder.json",
+  "ladder_verdict": "DIVERSIFICATION_IS_CHEAP",
+  "ceiling_days": 60,
+  "ceiling_source": "ladder.detail.cstar（禁在本脚本里写死）",
+  "size_source": "data/cb_bond_list.json issue_size（固定事实）"
+ },
+ "data": {
+  "rows": 814829,
+  "codes": 1066,
+  "first_bar": "2007-07-12",
+  "last_bar": "2026-12-11",
+  "pool_k": 16
+ },
+ "picks": [
+  {
+   "code": "123291",
+   "name": "佐力转债",
+   "close": 132.41,
+   "conv_premium": 35.18999222,
+   "age": 20,
+   "score": 167.59999222,
+   "issue_size_yi": 13.709297
+  },
+  {
+   "code": "123289",
+   "name": "中科转债",
+   "close": 134.82,
+   "conv_premium": 37.9951087,
+   "age": 29,
+   "score": 172.8151087,
+   "issue_size_yi": 10.0
+  },
+  {
+   "code": "127120",
+   "name": "千红转债",
+   "close": 137.461,
+   "conv_premium": 38.97631811,
+   "age": 20,
+   "score": 176.43731811,
+   "issue_size_yi": 10.0
+  },
+  {
+   "code": "127116",
+   "name": "瑞鹄转02",
+   "close": 130.964,
+   "conv_premium": 66.08124815,
+   "age": 41,
+   "score": 197.04524815,
+   "issue_size_yi": 6.86
+  },
+  {
+   "code": "127119",
+   "name": "中鼎转03",
+   "close": 134.85,
+   "conv_premium": 65.37347973,
+   "age": 21,
+   "score": 200.22347973,
+   "issue_size_yi": 19.2
+  },
+  {
+   "code": "123286",
+   "name": "国科转债",
+   "close": 141.309,
+   "conv_premium": 67.05046811,
+   "age": 39,
+   "score": 208.35946811,
+   "issue_size_yi": 8.488
+  },
+  {
+   "code": "123288",
+   "name": "隆新转债",
+   "close": 123.764,
+   "conv_premium": 85.34015815,
+   "age": 39,
+   "score": 209.10415815,
+   "issue_size_yi": 9.6
+  },
+  {
+   "code": "113710",
+   "name": "四方转债",
+   "close": 127.6,
+   "conv_premium": 85.47526882,
+   "age": 51,
+   "score": 213.07526882,
+   "issue_size_yi": 10.23395
+  }
+ ],
+ "verdict": "EXECUTABLE_IN_WALLET_BAND",
+ "detail": {
+  "k": 16,
+  "lot_floor_cny": 11304.72,
+  "pocket_cny": 143746086.4,
+  "band_cny": [
+   11304.72,
+   143746086.4
+  ]
+ },
+ "wallet_grid": [
+  {
+   "wallet_cny": 10000.0,
+   "per_name_cny": 1250.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 0,
+     "cny": 0.0,
+     "notional_target_cny": 1250.0,
+     "participation": 0.0
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 0,
+     "cny": 0.0,
+     "notional_target_cny": 1250.0,
+     "participation": 0.0
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 0,
+     "cny": 0.0,
+     "notional_target_cny": 1250.0,
+     "participation": 0.0
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 0,
+     "cny": 0.0,
+     "notional_target_cny": 1250.0,
+     "participation": 0.0
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 0,
+     "cny": 0.0,
+     "notional_target_cny": 1250.0,
+     "participation": 0.0
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 0,
+     "cny": 0.0,
+     "notional_target_cny": 1250.0,
+     "participation": 0.0
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 1,
+     "cny": 1237.64,
+     "notional_target_cny": 1250.0,
+     "participation": 1.0416666666666667e-06
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 0,
+     "cny": 0.0,
+     "notional_target_cny": 1250.0,
+     "participation": 0.0
+    }
+   ],
+   "invested_cny": 1237.64,
+   "cash_left_cny": 8762.36,
+   "cash_drag_pct": 0.876236,
+   "all_names_have_a_lot": false
+  },
+  {
+   "wallet_cny": 20000.0,
+   "per_name_cny": 2500.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 1,
+     "cny": 1324.1,
+     "notional_target_cny": 2500.0,
+     "participation": 7.294320051567925e-07
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 1,
+     "cny": 1348.2,
+     "notional_target_cny": 2500.0,
+     "participation": 1e-06
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 1,
+     "cny": 1374.61,
+     "notional_target_cny": 2500.0,
+     "participation": 1e-06
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 1,
+     "cny": 1309.64,
+     "notional_target_cny": 2500.0,
+     "participation": 1.457725947521866e-06
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 1,
+     "cny": 1348.5,
+     "notional_target_cny": 2500.0,
+     "participation": 5.208333333333334e-07
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 1,
+     "cny": 1413.09,
+     "notional_target_cny": 2500.0,
+     "participation": 1.17813383600377e-06
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 2,
+     "cny": 2475.28,
+     "notional_target_cny": 2500.0,
+     "participation": 2.0833333333333334e-06
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 1,
+     "cny": 1276.0,
+     "notional_target_cny": 2500.0,
+     "participation": 9.771398140502934e-07
+    }
+   ],
+   "invested_cny": 11869.42,
+   "cash_left_cny": 8130.58,
+   "cash_drag_pct": 0.406529,
+   "all_names_have_a_lot": true
+  },
+  {
+   "wallet_cny": 50000.0,
+   "per_name_cny": 6250.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 4,
+     "cny": 5296.4,
+     "notional_target_cny": 6250.0,
+     "participation": 2.91772802062717e-06
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 4,
+     "cny": 5392.8,
+     "notional_target_cny": 6250.0,
+     "participation": 4e-06
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 4,
+     "cny": 5498.44,
+     "notional_target_cny": 6250.0,
+     "participation": 4e-06
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 4,
+     "cny": 5238.56,
+     "notional_target_cny": 6250.0,
+     "participation": 5.830903790087464e-06
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 4,
+     "cny": 5394.0,
+     "notional_target_cny": 6250.0,
+     "participation": 2.0833333333333334e-06
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 4,
+     "cny": 5652.36,
+     "notional_target_cny": 6250.0,
+     "participation": 4.71253534401508e-06
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 5,
+     "cny": 6188.200000000001,
+     "notional_target_cny": 6250.0,
+     "participation": 5.208333333333334e-06
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 4,
+     "cny": 5104.0,
+     "notional_target_cny": 6250.0,
+     "participation": 3.9085592562011735e-06
+    }
+   ],
+   "invested_cny": 43764.76,
+   "cash_left_cny": 6235.239999999998,
+   "cash_drag_pct": 0.12470479999999996,
+   "all_names_have_a_lot": true
+  },
+  {
+   "wallet_cny": 100000.0,
+   "per_name_cny": 12500.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 9,
+     "cny": 11916.9,
+     "notional_target_cny": 12500.0,
+     "participation": 6.5648880464111325e-06
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 9,
+     "cny": 12133.800000000001,
+     "notional_target_cny": 12500.0,
+     "participation": 9e-06
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 9,
+     "cny": 12371.49,
+     "notional_target_cny": 12500.0,
+     "participation": 9e-06
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 9,
+     "cny": 11786.76,
+     "notional_target_cny": 12500.0,
+     "participation": 1.3119533527696794e-05
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 9,
+     "cny": 12136.5,
+     "notional_target_cny": 12500.0,
+     "participation": 4.6875e-06
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 8,
+     "cny": 11304.72,
+     "notional_target_cny": 12500.0,
+     "participation": 9.42507068803016e-06
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 10,
+     "cny": 12376.400000000001,
+     "notional_target_cny": 12500.0,
+     "participation": 1.0416666666666668e-05
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 9,
+     "cny": 11484.0,
+     "notional_target_cny": 12500.0,
+     "participation": 8.79425832645264e-06
+    }
+   ],
+   "invested_cny": 95510.57,
+   "cash_left_cny": 4489.429999999993,
+   "cash_drag_pct": 0.04489429999999993,
+   "all_names_have_a_lot": true
+  },
+  {
+   "wallet_cny": 500000.0,
+   "per_name_cny": 62500.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 47,
+     "cny": 62232.7,
+     "notional_target_cny": 62500.0,
+     "participation": 3.4283304242369244e-05
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 46,
+     "cny": 62017.200000000004,
+     "notional_target_cny": 62500.0,
+     "participation": 4.6e-05
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 45,
+     "cny": 61857.45,
+     "notional_target_cny": 62500.0,
+     "participation": 4.4999999999999996e-05
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 47,
+     "cny": 61553.08,
+     "notional_target_cny": 62500.0,
+     "participation": 6.85131195335277e-05
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 46,
+     "cny": 62031.0,
+     "notional_target_cny": 62500.0,
+     "participation": 2.3958333333333334e-05
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 44,
+     "cny": 62175.96,
+     "notional_target_cny": 62500.0,
+     "participation": 5.183788878416588e-05
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 50,
+     "cny": 61882.00000000001,
+     "notional_target_cny": 62500.0,
+     "participation": 5.208333333333334e-05
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 48,
+     "cny": 61248.0,
+     "notional_target_cny": 62500.0,
+     "participation": 4.6902711074414085e-05
+    }
+   ],
+   "invested_cny": 494997.39,
+   "cash_left_cny": 5002.609999999986,
+   "cash_drag_pct": 0.010005219999999973,
+   "all_names_have_a_lot": true
+  },
+  {
+   "wallet_cny": 1000000.0,
+   "per_name_cny": 125000.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 94,
+     "cny": 124465.4,
+     "notional_target_cny": 125000.0,
+     "participation": 6.856660848473849e-05
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 92,
+     "cny": 124034.40000000001,
+     "notional_target_cny": 125000.0,
+     "participation": 9.2e-05
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 90,
+     "cny": 123714.9,
+     "notional_target_cny": 125000.0,
+     "participation": 8.999999999999999e-05
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 95,
+     "cny": 124415.8,
+     "notional_target_cny": 125000.0,
+     "participation": 0.00013848396501457726
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 92,
+     "cny": 124062.0,
+     "notional_target_cny": 125000.0,
+     "participation": 4.791666666666667e-05
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 88,
+     "cny": 124351.92,
+     "notional_target_cny": 125000.0,
+     "participation": 0.00010367577756833176
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 100,
+     "cny": 123764.00000000001,
+     "notional_target_cny": 125000.0,
+     "participation": 0.00010416666666666667
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 97,
+     "cny": 123772.0,
+     "notional_target_cny": 125000.0,
+     "participation": 9.478256196287845e-05
+    }
+   ],
+   "invested_cny": 992580.42,
+   "cash_left_cny": 7419.579999999958,
+   "cash_drag_pct": 0.007419579999999958,
+   "all_names_have_a_lot": true
+  },
+  {
+   "wallet_cny": 5000000.0,
+   "per_name_cny": 625000.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 472,
+     "cny": 624975.2,
+     "notional_target_cny": 625000.0,
+     "participation": 0.000344291906434006
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 463,
+     "cny": 624216.6,
+     "notional_target_cny": 625000.0,
+     "participation": 0.000463
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 454,
+     "cny": 624072.94,
+     "notional_target_cny": 625000.0,
+     "participation": 0.000454
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 477,
+     "cny": 624698.28,
+     "notional_target_cny": 625000.0,
+     "participation": 0.0006953352769679301
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 463,
+     "cny": 624355.5,
+     "notional_target_cny": 625000.0,
+     "participation": 0.00024114583333333334
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 442,
+     "cny": 624585.7799999999,
+     "notional_target_cny": 625000.0,
+     "participation": 0.0005207351555136663
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 504,
+     "cny": 623770.56,
+     "notional_target_cny": 625000.0,
+     "participation": 0.0005250000000000001
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 489,
+     "cny": 623964.0,
+     "notional_target_cny": 625000.0,
+     "participation": 0.00047782136907059344
+    }
+   ],
+   "invested_cny": 4994638.859999999,
+   "cash_left_cny": 5361.140000000596,
+   "cash_drag_pct": 0.0010722280000001192,
+   "all_names_have_a_lot": true
+  },
+  {
+   "wallet_cny": 20000000.0,
+   "per_name_cny": 2500000.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 1888,
+     "cny": 2499900.8,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.001377167625736024
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 1854,
+     "cny": 2499562.8000000003,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.0018540000000000002
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 1818,
+     "cny": 2499040.98,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.001818
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 1908,
+     "cny": 2498793.12,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.0027813411078717203
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 1853,
+     "cny": 2498770.5,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.0009651041666666666
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 1769,
+     "cny": 2499756.21,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.0020841187558906693
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 2019,
+     "cny": 2498795.16,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.002103125
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 1959,
+     "cny": 2499684.0,
+     "notional_target_cny": 2500000.0,
+     "participation": 0.0019142168957245248
+    }
+   ],
+   "invested_cny": 19994303.57,
+   "cash_left_cny": 5696.429999999702,
+   "cash_drag_pct": 0.0002848214999999851,
+   "all_names_have_a_lot": true
+  },
+  {
+   "wallet_cny": 50000000.0,
+   "per_name_cny": 6250000.0,
+   "rows": [
+    {
+     "code": "123291",
+     "name": "佐力转债",
+     "close": 132.41,
+     "lots": 4720,
+     "cny": 6249752.0,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.0034429190643400606
+    },
+    {
+     "code": "123289",
+     "name": "中科转债",
+     "close": 134.82,
+     "lots": 4635,
+     "cny": 6248907.0,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.004635
+    },
+    {
+     "code": "127120",
+     "name": "千红转债",
+     "close": 137.461,
+     "lots": 4546,
+     "cny": 6248977.06,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.004546
+    },
+    {
+     "code": "127116",
+     "name": "瑞鹄转02",
+     "close": 130.964,
+     "lots": 4772,
+     "cny": 6249602.08,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.006956268221574344
+    },
+    {
+     "code": "127119",
+     "name": "中鼎转03",
+     "close": 134.85,
+     "lots": 4634,
+     "cny": 6248949.0,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.0024135416666666667
+    },
+    {
+     "code": "123286",
+     "name": "国科转债",
+     "close": 141.309,
+     "lots": 4422,
+     "cny": 6248683.9799999995,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.005209707822808671
+    },
+    {
+     "code": "123288",
+     "name": "隆新转债",
+     "close": 123.764,
+     "lots": 5049,
+     "cny": 6248844.36,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.005259375
+    },
+    {
+     "code": "113710",
+     "name": "四方转债",
+     "close": 127.6,
+     "lots": 4898,
+     "cny": 6249848.0,
+     "notional_target_cny": 6250000.0,
+     "participation": 0.004786030809218337
+    }
+   ],
+   "invested_cny": 49993563.48,
+   "cash_left_cny": 6436.520000003278,
+   "cash_drag_pct": 0.00012873040000006556,
+   "all_names_have_a_lot": true
+  }
+ ],
+ "reference_sheet": {
+  "wallet_cny": 1000000.0,
+  "per_name_cny": 125000.0,
+  "rows": [
+   {
+    "code": "123291",
+    "name": "佐力转债",
+    "close": 132.41,
+    "lots": 94,
+    "cny": 124465.4,
+    "notional_target_cny": 125000.0,
+    "participation": 6.856660848473849e-05
+   },
+   {
+    "code": "123289",
+    "name": "中科转债",
+    "close": 134.82,
+    "lots": 92,
+    "cny": 124034.40000000001,
+    "notional_target_cny": 125000.0,
+    "participation": 9.2e-05
+   },
+   {
+    "code": "127120",
+    "name": "千红转债",
+    "close": 137.461,
+    "lots": 90,
+    "cny": 123714.9,
+    "notional_target_cny": 125000.0,
+    "participation": 8.999999999999999e-05
+   },
+   {
+    "code": "127116",
+    "name": "瑞鹄转02",
+    "close": 130.964,
+    "lots": 95,
+    "cny": 124415.8,
+    "notional_target_cny": 125000.0,
+    "participation": 0.00013848396501457726
+   },
+   {
+    "code": "127119",
+    "name": "中鼎转03",
+    "close": 134.85,
+    "lots": 92,
+    "cny": 124062.0,
+    "notional_target_cny": 125000.0,
+    "participation": 4.791666666666667e-05
+   },
+   {
+    "code": "123286",
+    "name": "国科转债",
+    "close": 141.309,
+    "lots": 88,
+    "cny": 124351.92,
+    "notional_target_cny": 125000.0,
+    "participation": 0.00010367577756833176
+   },
+   {
+    "code": "123288",
+    "name": "隆新转债",
+    "close": 123.764,
+    "lots": 100,
+    "cny": 123764.00000000001,
+    "notional_target_cny": 125000.0,
+    "participation": 0.00010416666666666667
+   },
+   {
+    "code": "113710",
+    "name": "四方转债",
+    "close": 127.6,
+    "lots": 97,
+    "cny": 123772.0,
+    "notional_target_cny": 125000.0,
+    "participation": 9.478256196287845e-05
+   }
+  ],
+  "invested_cny": 992580.42,
+  "cash_left_cny": 7419.579999999958,
+  "cash_drag_pct": 0.007419579999999958,
+  "all_names_have_a_lot": true
+ },
+ "rotation": {
+  "kept": [
+   "123291",
+   "123289",
+   "127120",
+   "127116",
+   "127119"
+  ],
+  "added": [
+   "123286",
+   "123288",
+   "113710"
+  ],
+  "dropped": [
+   "123277",
+   "123280",
+   "123278"
+  ],
+  "n_kept": 5,
+  "n_added": 3,
+  "n_dropped": 3,
+  "now_day": "2026-12-11",
+  "prev_day": "2026-11-13",
+  "now_codes": [
+   "123291",
+   "123289",
+   "127120",
+   "127116",
+   "127119",
+   "123286",
+   "123288",
+   "113710"
+  ],
+  "prev_codes": [
+   "123289",
+   "123291",
+   "127120",
+   "123277",
+   "127119",
+   "123280",
+   "127116",
+   "123278"
+  ],
+  "added_names": {
+   "123286": "国科转债",
+   "123288": "隆新转债",
+   "113710": "四方转债"
+  },
+  "dropped_names": {
+   "123277": "玉禾转债",
+   "123280": "三鑫转债",
+   "123278": "合金转债"
+  }
+ },
+ "thin_pool_census": {
+  "n": 24,
+  "share_ge_min": 0.8333333333333334,
+  "min": 5,
+  "median": 11,
+  "ks": [
+   16,
+   26,
+   27,
+   33,
+   23,
+   14,
+   7,
+   11,
+   12,
+   12,
+   13,
+   10,
+   8,
+   7,
+   6,
+   12,
+   9,
+   10,
+   10,
+   10,
+   9,
+   5,
+   8,
+   11
+  ]
+ },
+ "identity_leg": {
+  "declared_phase0": {
+   "cagr": 0.08442075803546012,
+   "sharpe": 0.8305345404816022,
+   "maxdd": -0.25157293077779863
+  },
+  "published_phase0": {
+   "phase": 0,
+   "cagr": 0.08442075803546012,
+   "sharpe": 0.8305345404816029,
+   "maxdd": -0.25157293077779863,
+   "yearly": {
+    "2007": 0.0,
+    "2008": 0.028198819710895107,
+    "2009": 0.15801294647323338,
+    "2010": 0.013558681892058333,
+    "2011": -0.05840595849139485,
+    "2012": 0.06339943132874248,
+    "2013": 0.03614197403805308,
+    "2014": 0.4545615171643862,
+    "2015": 0.22859781891245268,
+    "2016": -0.01168009535461123,
+    "2017": -0.040883114507059726,
+    "2018": -0.009610532252680715,
+    "2019": 0.44901072845677725,
+    "2020": 0.12101798876256686,
+    "2021": 0.3482987216706259,
+    "2022": -0.03005224356958014,
+    "2023": -0.014470363774501505,
+    "2024": 0.28880600536018153,
+    "2025": 0.04107641015945318,
+    "2026": -0.1824088544292337
+   }
+  },
+  "match": true
+ },
+ "caveats": [
+  "本面是研究态决策单，不是委托：不写注册件、不碰纸盘账户、不改引擎。",
+  "成交价用尾 bar 收盘做名义估算；真实下单是下一交易日，价格会变（票面只给手数与门限）。",
+  "券龄=面板内 bar 数（上市交易日下界），口子比现实更宽；薄池跳过调仓是被回测过的规则，本面不给「装不满也照样买」的替代打法（那会是与回测不同的书）。",
+  "参与率用发行规模×价/100 作成交额代理（同 r2793 口径），不是当日成交额；转债 T+0、无涨跌停之外的流动性还受盘口深度约束。",
+  "限价/滑点未建模：价差按 0 计，实际成本高于面内读数。",
+  "薄池普查窗=近 24 个 20 bar 周期（同期采样）；r2793 阶梯面是全史每 5 日采样，两个中位数不是同一批格子，不能互相当校验。"
+ ]
+}
