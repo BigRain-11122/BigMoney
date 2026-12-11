@@ -2272,7 +2272,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2770,
+  "round_no": 2771,
   "delivery_r2762": "commit 0364bdee68 (16 files, +747/-99) pushed origin/main 04396c02db..0364bdee68; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN",
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
@@ -4352,5 +4352,19 @@
   "last_product_r2767": "research/WORK-BANK-SUPPLY.md (bank 33 / answered 31 / open 1) + results/quant_block_board.json (red 1)",
   "last_generated_r2767": "2026-12-11T20:06:00+08:00",
   "delivery_r2767": "commit b42d483974 (8 files, +523/-322 product: reader + card 33 + two faces) then 5085ef5377 (3 files bookkeeping: state/heartbeat/round report) pushed origin/main cb82afc710..5085ef5377; rev-list 0/0; four faces hit on origin tree -> local-behind-origin=0",
-  "codeli_water_r2767": "CODELY.md 50,315B after this round's lesson (49,216 + 1,099); under the 50KiB line 51,200B but above a 50,000B reading -- logged here so the next append triggers the hot/cold migration instead of a silent overrun"
+  "codeli_water_r2767": "CODELY.md 50,315B after this round's lesson (49,216 + 1,099); under the 50KiB line 51,200B but above a 50,000B reading -- logged here so the next append triggers the hot/cold migration instead of a silent overrun",
+  "r2771": {
+    "watermark": "GREEN (red=false lane=healthy; face 20:56, not re-probed)",
+    "s0": "machine_id=bm-c; HEAD e393699bd2 (r2770 closeout) on entry, 0 ahead / 0 behind; orphan_face_probe orphans=0 py_faces=3 resident=1; repo_write_contention rc0 CLEAN (3 hosts alive, both interactive peers idle, 0 repo writers, 0 writes inside the 45-min overlap)",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 918/918 pass @2026-12-11T06:10:06 -> adopted, no re-run",
+    "s05": "orders_ack_scan: 120 order files vs 380 acks -> unacked=0; group decisions/orders origin blobs sha16 1915b1bb5e78460c / c6db87dd324b78d9 == held watermarks (zero new decision lines, zero new orders consumed this round)",
+    "product": "the CEO live page finally answers 'how many days does this order take' at ITS OWN capital: scripts/ceo_live_usage.py::_etf_split_fill_face + a ⑥-section block placed after the fill-window paragraph; LIVE-2026-12-11.md prints 2,471,448 CNY / 5 names / 1.0% ADV line, 2 equal fills, 10.06% vs 10.35% (-0.29pp/yr), thinnest leg 5 days, 7 of 728 legs over 3 days (0.96%), verdict WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS, and says the 20,000,000 curve above is a different bucket",
+    "evidence": "ceo_live_usage --selftest ALL PASS (6 new legs: money+both CAGR present / units not double-scaled 0.29pp vs 29.00pp and 0.96% vs 96.20% / tail printed in days / the two capital tiers kept apart / producer's English ticket line rebuilt in Chinese / missing face and cross-bar both refuse); run rc0; check OK vs 53 faces; live_usage_day_words PRINTED_DATES_AGREE rc0 (188 claims / 157 rules / 0 unmapped / 0 unverifiable); zh_page_prose_census new=0; chain legs --only=ceo_live_usage,live_usage_day_words 2/2 rc=0",
+    "selfcaught": "(a) the first version pasted the face's English ticket line verbatim onto the Chinese page (r2532 family) -- rewritten from the same two fields and pinned by a leg; (b) the provenance line's '口径 2026-12-11' dropped the day-word audit from PRINTED_DATES_AGREE to PRINTED_SELF_DATED (1 unmapped date) -- per r2475 a date with no rule is debt, so a CLAIM_RULE was added mapping it to etf_split_fill.evidence_cutoff and the audit returned to 188/157/0/0",
+    "guards": "attrition CLEAN (4 ledgers, historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); compute_audit rc0 FLAG:pool_starvation,supply_floor (pre-existing calendar gap, named); py_watermark py_low_board_clear",
+    "s6_note": "full 500+ leg chain NOT re-driven; only the two named page legs plus the guard batch",
+    "s7": "state round_no 2770->2771 (format-preserving round trip asserted before write); heartbeat via heartbeat_write apply (merge-only)",
+    "not_done": "(a) the 20M / 5% curve was neither edited nor re-checked this round; (b) smoke adopted from the 06:10 run, the new legs live in --selftest and are not registered as smoke legs; (c) the order sheet's own 'card lot recount mismatches: 3' note is pre-existing and untouched",
+    "next": "make the split instruction a shared chain face consumed by BOTH the ticket and the CEO page (one reading, no second implementation), and wire the r2768 preflight face into the S6 chain (<=48h)"
+  }
 }

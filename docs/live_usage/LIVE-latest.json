@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T19:39:29",
+ "generated": "2026-12-11T21:24:27",
  "market": {
   "state": "RED",
   "asof": "2026-12-11",
@@ -641,7 +641,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94217.7
+    "last_append_age_min": 94322.7
    },
    {
     "family": "FUND-VALUE-P1",
@@ -649,7 +649,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 95062.2
+    "last_append_age_min": 95167.1
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -657,7 +657,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91855.5
+    "last_append_age_min": 91960.4
    }
   ]
  },
@@ -832,7 +832,7 @@
   "file": "TICKET-2026-12-11.json",
   "bar": "2026-12-11",
   "decision_bar": "2026-12-11",
-  "generated": "2026-12-11T19:07:45+08:00",
+  "generated": "2026-12-11T21:05:51+08:00",
   "rows": [
    {
     "symbol": "512040",
@@ -2324,6 +2324,30 @@
    "窗口是一个网格不是优化器：本面报告每个窗口付多少钱、其中多少是 beta，不宣称最优执行表。",
    "探索面：无预注册行、不记账本。"
   ]
+ },
+ "etf_split_fill": {
+  "present": true,
+  "file": "results/etf_book_split_fill.json",
+  "evidence_cutoff": "2026-12-11",
+  "capital_cny": 2471448,
+  "max_share_of_adv": 0.01,
+  "n_hold": 5,
+  "verdict": "WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS",
+  "base": {
+   "label": "same_day_uncapped",
+   "cagr": 0.1035
+  },
+  "split": {
+   "label": "split_2d_at_cap",
+   "days": 2,
+   "cagr": 0.1006,
+   "loss_pp": 0.29,
+   "worst_leg_days": 5,
+   "legs": 728,
+   "over_3d": 7,
+   "over_3d_pct": 0.962
+  },
+  "ticket_line": "split over 2 fills, each capped at 1% of ADV; the same-day uncapped arm is the published convention"
  },
  "etf_open_gap": {
   "present": true,

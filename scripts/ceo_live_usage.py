@@ -262,6 +262,13 @@ ETF_DO_OR_WAIT_REL = "results/etf_book_do_or_wait.json"
 # tape (impact falls with the window, the waiting term rises).  Read-only: quoted.
 ETF_FILL_WINDOW_JSON = os.path.join(ROOT, "results", "etf_book_fill_window_beta.json")
 ETF_FILL_WINDOW_REL = "results/etf_book_fill_window_beta.json"
+# r2771: the fill-window curves above are 2,000 万 sized.  A reader handing over the
+# book's OWN capital works a 1 % line, where the question is not "how many bp" but
+# "how many days does the thinnest name need".  r2769 measured exactly that and its
+# own answer block asks this page to print it (answers.c_live_page); the two capital
+# tiers are different books and are never blended.  Read-only: quoted, never rescaled.
+ETF_SPLIT_FILL_JSON = os.path.join(ROOT, "results", "etf_book_split_fill.json")
+ETF_SPLIT_FILL_REL = "results/etf_book_split_fill.json"
 # r1829: every line on the sheet is priced at the decision bar's close and filled at the
 # next open, and the page's own caveat said only "开盘成交价会不同" -- a promise nobody
 # measured.  results/etf_book_open_gap.json measures that gap on the ticket's own five
@@ -3038,6 +3045,54 @@ def _etf_fill_window_face():
     }
 
 
+def _etf_split_fill_face():
+    """r2771: the 1 % line's own answer to "how many days does this take".
+
+    r2733 priced working a 2,000 万 order (5 % line).  The book's own capital is a
+    different tier on a tighter line, and r2769 (results/etf_book_split_fill.json)
+    measured the cost of splitting there -- its answer block names this page
+    (`answers.c_live_page`).  Read-only: both arms are quoted with the units they
+    publish (cagr is a fraction, loss_pp is already percentage points, over_3d_pct
+    is already a percent) and never recomputed here.  A face without the two arms
+    prints a refusal rather than a half ruler.
+    """
+    d = _read_json(ETF_SPLIT_FILL_JSON)
+    if not d:
+        return {"present": False, "note": "拆单面未产出（缺面不读 0）"}
+    q = d.get("question") or {}
+    arms = {}
+    for a in (d.get("arms") or []):
+        if isinstance(a, dict) and a.get("label"):
+            arms[str(a["label"])] = a
+    base = arms.get("same_day_uncapped") or {}
+    # the 2-day equal split is the arm the face's own ticket line names
+    split = arms.get("split_2d_at_cap") or {}
+    if base.get("cagr") is None or split.get("cagr") is None:
+        return {"present": False, "note": "拆单面缺 arm（不冒充有读数）"}
+    leg = split.get("leg_days") or {}
+    return {
+        "present": True,
+        "file": ETF_SPLIT_FILL_REL,
+        "evidence_cutoff": d.get("evidence_cutoff"),
+        "capital_cny": q.get("capital_cny"),
+        "max_share_of_adv": q.get("max_share_of_adv"),
+        "n_hold": q.get("n_hold"),
+        "verdict": d.get("verdict"),
+        "base": {"label": base.get("label"), "cagr": base.get("cagr")},
+        "split": {
+            "label": split.get("label"),
+            "days": split.get("split_days"),
+            "cagr": split.get("cagr"),
+            "loss_pp": split.get("loss_pp"),
+            "worst_leg_days": leg.get("worst"),
+            "legs": leg.get("n"),
+            "over_3d": leg.get("over_3d"),
+            "over_3d_pct": leg.get("over_3d_pct"),
+        },
+        "ticket_line": (d.get("answers") or {}).get("b_ticket_line"),
+    }
+
+
 def _etf_open_gap_face():
     """r1829: how far the next open sits from the close this sheet is priced at.
 
@@ -4445,6 +4500,9 @@ def build_payload(day: str) -> dict:
         "capital_two_legs": _two_legs_face(),
         "etf_punctuality": _etf_punctuality_face(),
         "etf_fill_window": _etf_fill_window_face(),
+        # r2771: the curves above are 2,000 万 sized; this face answers the same
+        # "how do we work it" on the book's own capital and its 1 % line.
+        "etf_split_fill": _etf_split_fill_face(),
         "etf_open_gap": _etf_open_gap_face(),
         "idle_cash": _idle_cash_face(),
         "book_identity": _book_identity_face(),
@@ -5678,6 +5736,57 @@ def render_md(p: dict) -> str:
                 L.append("    - 出处：`{}`（盘口 {}）+ `results/etf_book_fill_window_price.json`。"
                          .format(_fw.get("file") or ETF_FILL_WINDOW_REL,
                                  str(_fw.get("evidence_cutoff"))[:10]))
+        # ---- r2771: the block above prices a 2,000 万 order on the 5 % line.  The
+        # book's own capital is a different tier on a 1 % line, and there the binding
+        # question is not bp but days: r2769 measured it and its own answer block asks
+        # this page to print it.  Quoted as published; the two tiers never exchange
+        # numbers, and another session's tape is refused rather than re-based.
+        _sf = p.get("etf_split_fill") or {}
+        if not _sf.get("present"):
+            L.append("  - **这单要拆几天卖**（1% ADV 档）：{}".format(
+                _sf.get("note") or "拆单面未产出（缺面不读 0）"))
+        elif (_sf.get("evidence_cutoff") and eo.get("bar")
+              and str(_sf.get("evidence_cutoff"))[:10] != str(eo.get("bar"))[:10]):
+            L.append("  - **这单要拆几天卖**（1% ADV 档）：拆单面量的是 {} 的盘口，"
+                     "与这一页票面的 {} 不是同一天——今天不印这个数".format(
+                         str(_sf.get("evidence_cutoff"))[:10],
+                         str(eo.get("bar"))[:10]))
+        else:
+            _sfs = _sf.get("split") or {}
+            _sfb = _sf.get("base") or {}
+            _sfbra = ("与上面那条 ¥%s 的曲线不是同一个资本档"
+                      % _fmt_cny(_fw.get("capital_cny"))) if _fw.get("capital_cny") \
+                else "与上面那张大单不是同一个资本档"
+            L.append("  - **这单要拆几天卖**（¥{} · {} 名 · 闸线 {:.1f}% ADV，{}）："
+                     "**{} 个交易日等权、每天只占 1% ADV**；年化 **{:.2f}%**，"
+                     "当日一次买完是 {:.2f}%——一年少 **{:.2f}pp**；最薄的一条腿要 "
+                     "**{} 天**，{} 条腿里 {} 条超过 3 天（{:.2f}%）".format(
+                         _fmt_cny(_sf.get("capital_cny") or 0.0),
+                         _sf.get("n_hold") or "?",
+                         float(_sf.get("max_share_of_adv") or 0.0) * 100.0,
+                         _sfbra,
+                         _sfs.get("days") or "?",
+                         float(_sfs["cagr"]) * 100.0,
+                         float(_sfb["cagr"]) * 100.0,
+                         float(_sfs.get("loss_pp") or 0.0),
+                         _sfs.get("worst_leg_days") or "?",
+                         _sfs.get("legs") or "?",
+                         _sfs.get("over_3d") or 0,
+                         float(_sfs.get("over_3d_pct") or 0.0)))
+            if _sf.get("verdict"):
+                # r2771/r2532: the face's ticket line is published in English; this page
+                # speaks Chinese, and the sentence is rebuilt from the same two fields
+                # the line is built from (days + the ADV cap), never pasted verbatim.
+                L.append("    - 面自己的判词：**{}**——钱上几乎不疼，疼在尾巴"
+                         "（总量小的那些名字要更长的天数）；按这一档下单就是"
+                         "「分 {} 天等权买、每天不超过 {:.1f}% ADV」，"
+                         "同一天一次买完那档才是发布曲线用的口径。".format(
+                             _sf.get("verdict"),
+                             _sfs.get("days") or "?",
+                             float(_sf.get("max_share_of_adv") or 0.0) * 100.0))
+            L.append("    - 出处：`{}`（口径 {}·两个资本档的数不能互相借）".format(
+                _sf.get("file") or ETF_SPLIT_FILL_REL,
+                str(_sf.get("evidence_cutoff"))[:10]))
         # ---- r1786: the sheet also says when it will change again; a reader who
         # has followed it should not have to guess how long the position stands.
         _nd = eo.get("next_decision_bars")
@@ -9150,6 +9259,60 @@ def selftest() -> int:
                 check("a day-quantile face on another bar is refused, not re-based (r2756)",
                       "不是同一天" in _l5_line(_mdbarl5)
                       and _fmt_cny(_l5p1.get("printed_cny")) not in _l5_line(_mdbarl5))
+            # ---- r2771: the split-fill answer reaches THIS page at the 1 % tier, with
+            # the units the face actually publishes (cagr a fraction, loss_pp already
+            # percentage points, over_3d_pct already a percent -- r2770 printed 29.00pp
+            # once by multiplying an already-scaled field).  Every assertion is scoped
+            # to its own line (r2082).
+            _sfp1 = p1.get("etf_split_fill") or {}
+            if not _sfp1.get("present"):
+                print("  [SKIP] split-fill on the CEO page: the face is absent")
+            else:
+                def _sf_line(md):
+                    return next((ln for ln in md.splitlines()
+                                 if "这单要拆几天卖" in ln), "")
+
+                _sfs1 = _sfp1.get("split") or {}
+                _sfb1 = _sfp1.get("base") or {}
+                _sfl = _sf_line(md1)
+                check("the split-fill answer reaches the page with its own capital (r2771)",
+                      _fmt_cny(_sfp1.get("capital_cny")) in _sfl
+                      and "{:.2f}%".format(float(_sfs1["cagr"]) * 100.0) in _sfl
+                      and "{:.2f}%".format(float(_sfb1["cagr"]) * 100.0) in _sfl)
+                check("the published units are not scaled twice (r2771/r2770)",
+                      "{:.2f}pp".format(float(_sfs1["loss_pp"])) in _sfl
+                      and "{:.2f}pp".format(float(_sfs1["loss_pp"]) * 100.0) not in _sfl
+                      and "{:.2f}%".format(float(_sfs1["over_3d_pct"])) in _sfl
+                      and str(_sfs1.get("over_3d")) in _sfl
+                      and str(_sfs1.get("legs")) in _sfl)
+                check("the tail is printed as days, not folded into the average (r2771)",
+                      str(_sfs1.get("worst_leg_days")) in _sfl
+                      and str(_sfs1.get("days")) in _sfl)
+                check("the split-fill tier is named apart from the fill-window tier "
+                      "(r2771)",
+                      "不是同一个资本档" in _sfl
+                      and _fmt_cny(_sfp1.get("capital_cny")) != _fmt_cny(
+                          (p1.get("etf_fill_window") or {}).get("capital_cny")))
+                check("the producer's English ticket line is rebuilt in Chinese, not "
+                      "pasted (r2771/r2532)",
+                      "split over 2 fills" not in _sfl
+                      and "{:.1f}% ADV".format(
+                          float(_sfp1.get("max_share_of_adv") or 0.0) * 100.0) in _sfl)
+                _degsf = json.loads(json.dumps(p1))
+                _degsf["etf_split_fill"] = {
+                    "present": False, "note": "拆单面未产出（缺面不读 0）"}
+                _mdsf = render_md(_degsf)
+                check("a missing split-fill face prints a refusal, never the number (r2771)",
+                      "缺面不读 0" in _sf_line(_mdsf)
+                      and _fmt_cny(_sfp1.get("capital_cny")) not in _sf_line(_mdsf))
+                _degsfbar = json.loads(json.dumps(p1))
+                _sfbar = dict(_degsfbar.get("etf_split_fill") or {})
+                _sfbar["evidence_cutoff"] = "1999-01-01"
+                _degsfbar["etf_split_fill"] = _sfbar
+                _mdsfbar = render_md(_degsfbar)
+                check("a split-fill face on another bar is refused, not re-based (r2771)",
+                      "不是同一天" in _sf_line(_mdsfbar)
+                      and _fmt_cny(_sfp1.get("capital_cny")) not in _sf_line(_mdsfbar))
             # ---- r2759: the money-weighted answer (and its weakest link) on the page
             # the CEO opens.  Every assertion is scoped to the ⑩e section (r2082: a
             # number elsewhere on the page is not evidence about this block).

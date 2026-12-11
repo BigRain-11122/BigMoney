@@ -108,6 +108,11 @@ CLAIM_RULES = [
     (re.compile(r"出处：`results/etf_book_dca_money_weighted\.json`（generated " + _D
                 + r".*?cutoff " + _D),
      ["etf_dca.generated", "etf_dca.evidence_cutoff"]),
+    # r2771: the split-fill provenance line prints the face's own cutoff. Without a rule
+    # that date is a day nobody can check (r2475: a printed date with no rule is debt,
+    # not prose) -- the file name is what makes the match unambiguous.
+    (re.compile(r"出处：`results/etf_book_split_fill\.json`（口径 " + _D),
+     ["etf_split_fill.evidence_cutoff"]),
     (re.compile(r"今日 [+\-−]?¥[\d,]+（对比 " + _D + r"）"), ["rollup.day_prior"]),
     # r1929: the idle-cash line prints the repo vehicle's own window (two dates from one
     # other face), so the rule claims both dates in one match -- mapping only the prose

@@ -368,37 +368,41 @@
   },
   {
    "machine_file": "bm-c.json",
-   "key_count": 56,
+   "key_count": 486,
    "duplicate_case_keys": [],
    "unit_mislabels": [],
    "quantities": {
     "cpu_load_pct": {
      "verdict": "AGREE",
-     "canonical_median": 10.5,
+     "canonical_median": 3.9,
      "spread": 0.0,
      "tolerance": 2.0,
      "unit_mislabels": [],
      "named": [],
      "keys_read": [
-      "cpu_pct"
+      "cpu_pct",
+      "cpu_total_pct"
      ]
     },
     "ram_free_mb": {
      "verdict": "AGREE",
-     "canonical_median": 16773.12,
-     "spread": 0.0,
-     "tolerance": 335.4624,
+     "canonical_median": 42557.44,
+     "spread": 256.28399999999965,
+     "tolerance": 851.1488,
      "unit_mislabels": [],
      "named": [],
      "keys_read": [
-      "free_ram_gb"
+      "free_ram_mb",
+      "ram_free_gb",
+      "free_ram_gb",
+      "ram_free_gib"
      ]
     },
     "ram_total_mb": {
      "verdict": "AGREE",
-     "canonical_median": 57262.08,
-     "spread": 4.080000000001746,
-     "tolerance": 1145.2416,
+     "canonical_median": 57257.984,
+     "spread": 0.04299999999784632,
+     "tolerance": 1145.15968,
      "unit_mislabels": [],
      "named": [],
      "keys_read": [
@@ -409,12 +413,13 @@
     },
     "vram_free_mb": {
      "verdict": "AGREE",
-     "canonical_median": 13127.0,
-     "spread": 19.799999999999272,
-     "tolerance": 262.54,
+     "canonical_median": 13617.0,
+     "spread": 2.2000000000007276,
+     "tolerance": 272.34000000000003,
      "unit_mislabels": [],
      "named": [],
      "keys_read": [
+      "vram_free_mb",
       "gpu_free_mib",
       "gpu_free_mb",
       "gpu_free_vram_mb",
@@ -439,6 +444,8 @@
      "unit_mislabels": [],
      "named": [],
      "keys_read": [
+      "gpu_total_mib",
+      "gpu_total_mb",
       "gpu_mem_total_mib",
       "gpu_total_vram_mib"
      ]
