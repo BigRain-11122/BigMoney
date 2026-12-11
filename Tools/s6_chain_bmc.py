@@ -1275,6 +1275,16 @@ LEGS = [
     ("card12_capacity_toll",
      ["python", "scripts/etf_book_card12_capacity_toll.py", "check"],
      ["python", "scripts/etf_book_card12_capacity_toll.py", "run"]),
+    # r2752: the ETF book's capacity (worst decision day, 6.94M at 5% ADV) and the
+    # index-futures carry leg's capacity (4.32B at 1% ADV / 5% OI) each had a page
+    # and no page had both, so "what do we do with 20M" was a division nobody had
+    # written down. This face does only that division -- greedy fill to the higher
+    # published rate, each leg capped by its own published reading -- and prints
+    # which leg binds. Its check re-reads both faces and goes STALE if either rate
+    # or cap moved; ~0.2s, offline, idempotent.
+    ("capital_two_legs",
+     ["python", "scripts/capital_two_legs.py", "--check"],
+     ["python", "scripts/capital_two_legs.py", "run"]),
     # r1921: the supply floor refused four candidates with one sentence -- "phase spread wider
     # than the distance to the line" -- measured on FIVE weekly starts, and nothing had ever
     # asked whether five is enough. This face deepens the same generator (same anchor, same

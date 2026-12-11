@@ -18474,6 +18474,15 @@ def _finish() -> int:
             # the wrong quantile goes red here instead of on a CEO page.
             ("the card's own book answers the 20M floor on its own ruler",
              [sys.executable, "scripts/etf_book_card12_capacity_toll.py", "--selftest"]),
+            # r2752: the ETF book's worst-day cap and the carry leg's cap were each
+            # published and never put on one page, so "20M split between them" was an
+            # unwritten division. The selftest pins the allocation arithmetic (cap
+            # binding at 20M, unallocated money when both caps are full, monotone in
+            # capital) and the carry rate's own scale -- the first run printed it 10x
+            # (50.65%/yr) because rules.book_cny is the capacity denominator, not the
+            # book annual_cny_at_10m was printed against.
+            ("the two legs' capacities add up on one page with their own rulers",
+             [sys.executable, "scripts/capital_two_legs.py", "--selftest"]),
             # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
             # rate whose standard error is about its own size. This leg asks whether the
             # forward ledger keeps holding the dropped legs -- reading the held book
