@@ -623,6 +623,15 @@ CLAIM_RULES = [
     (re.compile(r"出处：`results/etf_book_2026_recurrence\.json`（generated " + _D
                 + r".*?cutoff " + _D),
      ["etf_2026.generated", "etf_2026.evidence_cutoff"]),
+    # r2784 bm-c: the premium gate's provenance line prints two days -- the session it
+    # priced and the day its prices were fetched -- and no rule read the fetch day, so
+    # every morning after a 01:xx run the page carried one unmapped date (the file-name
+    # day is already sorted as `identifier`). Both days ride on this page's own JSON
+    # under `etf_premium_gate` (`session` / `fetched_at`), so the line is checkable
+    # rather than exempt (r2475: name the field that issued the date).
+    (re.compile(r"出处：`results/etf_premium/PREMIUM-20\d{2}-\d{2}-\d{2}\.json`（场 " + _D
+                + r"·取价 " + _D + r"[^·]*·闸阈值是冻结常量）"),
+     ["etf_premium_gate.session", "etf_premium_gate.fetched_at"]),
 ]
 
 # A date that rides inside a file name (`TICKET-2026-11-17.json`) names a paper; it does not
@@ -1445,6 +1454,38 @@ def selftest():
         and any(r.get("field") == "etf_premium_choice.as_of"
                 for r in c19b["date_claims"].get("mismatches") or []),
         c19b["verdict"])
+
+    # L20 (r2784): the premium gate's provenance line prints two days -- the session it
+    # priced and the day its prices were fetched. The fetch day used to land in the
+    # unmapped bucket every morning after a 01:xx run; the rule reads
+    # `etf_premium_gate.session` / `.fetched_at`. Moving the fetch day must turn the same
+    # line red (a rule that only matched the shape and read no field would pass both
+    # halves, r1471 family).
+    d20 = doc(day="2026-11-14", bar="2026-11-13", prior="2026-11-13")
+    d20["etf_premium_gate"] = {"session": "2026-11-13",
+                               "fetched_at": "2026-11-14T01:48:16+0800"}
+    p20 = page(day="2026-11-14", bar="2026-11-13", prior="2026-11-13") + "\n" + "\n".join([
+        "- 出处：`results/etf_premium/PREMIUM-2026-11-13.json`"
+        "（场 2026-11-13·取价 2026-11-14T01:48:16+0800·闸阈值是冻结常量）",
+    ])
+    c20 = census(d20, p20)
+    dc20 = c20["date_claims"]
+    leg("L20 the premium gate's fetch day is read, not left unmapped",
+        dc20.get("n_unmapped") == 0 and dc20.get("n_mismatch") == 0
+        and any(r.get("field") == "etf_premium_gate.fetched_at"
+                for r in dc20.get("claims") or []),
+        "unmapped=%s mismatch=%s fields=%s"
+        % (dc20.get("n_unmapped"), dc20.get("n_mismatch"),
+           sorted({r.get("field") for r in dc20.get("claims") or []})))
+    d20b = dict(d20)
+    d20b["etf_premium_gate"] = dict(d20["etf_premium_gate"],
+                                    fetched_at="2026-11-13T01:00:00+0800")
+    c20b = census(d20b, p20)
+    leg("L20b a fetch day the field does not carry is a mismatch",
+        c20b["verdict"] == "PRINTED_DATE_MISMATCH"
+        and any(r.get("field") == "etf_premium_gate.fetched_at"
+                for r in c20b["date_claims"].get("mismatches") or []),
+        c20b["verdict"])
 
     print("live_usage_day_words selftest %d/%d" % (ok, total))
     return 0 if ok == total else 1

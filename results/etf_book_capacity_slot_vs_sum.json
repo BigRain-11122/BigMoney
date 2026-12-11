@@ -1,11 +1,11 @@
 {
- "ts": "2026-12-09 19:36:07",
+ "ts": "2026-12-12 03:42:34",
  "face": "etf_book_capacity_slot_vs_sum",
  "script": "scripts/etf_book_capacity_slot_vs_sum.py",
  "sources": {
   "gate": {
    "path": "results/etf_book_year_gate/YEAR-GATE.json",
-   "asof": "2026-12-09T18:36:00+0800",
+   "asof": "2026-12-11T19:23:29+0800",
    "cell": "N5_R20_10bp"
   },
   "fills": {
@@ -14,55 +14,55 @@
    "verdict": "FLOOR_IS_MULTI_PERCENT"
   }
  },
- "evidence_cutoff": "2026-12-09",
+ "evidence_cutoff": "2026-12-11",
  "floor_cny": 20000000.0,
  "participation_cap": 0.05,
  "live_picks": [
   "512040",
+  "515300",
   "159209",
-  "510100",
-  "159207",
-  "159758"
+  "159549",
+  "159207"
  ],
- "live_picks_asof": "2026-12-09",
+ "live_picks_asof": "2026-12-11",
  "n_slots": 5,
  "rulers": {
   "sum": {
    "formula": "0.05 * sum(ADV_live_slots)",
-   "capacity_cny": 12357242.0,
-   "adv_sum_implied_cny": 247144840.0,
+   "capacity_cny": 5704149.0,
+   "adv_sum_implied_cny": 114082980.0,
    "c1_pass": false,
    "published": true
   },
   "slot": {
    "formula": "n * 0.05 * min(ADV_live_slots)",
-   "adv_weakest_cny": 49430315.64,
+   "adv_weakest_cny": 22816073.94,
    "adv_recovered_from": {
-    "1M": 49431537.32,
-    "10M": 49429093.96
+    "1M": 22815423.23,
+    "10M": 22816724.66
    },
-   "adv_lens_spread": 4.9431537e-05,
-   "capacity_cny": 12357578.91,
+   "adv_lens_spread": 5.7041812e-05,
+   "capacity_cny": 5704018.49,
    "c1_pass": false,
-   "floor_participation_pct": 8.0922,
+   "floor_participation_pct": 17.5315,
    "published": false
   }
  },
- "sum_over_slot": 0.999973,
+ "sum_over_slot": 1.000023,
  "sum_over_slot_identity": {
   "read_order": "sum_over_slot measured on the two capacities; then checked against Σ/(n*min) of the same two ADV readings",
-  "by_adv": 0.999973
+  "by_adv": 1.000023
  },
  "sum_over_slot_confirms_adv_ratio": true,
  "ledger": {
-  "gate_sum_capacity_cny": 12357242.0,
-  "slot_live_capacity_cny": 12357578.91,
+  "gate_sum_capacity_cny": 5704149.0,
+  "slot_live_capacity_cny": 5704018.49,
   "fills_average_capacity_cny": 9382584.0,
   "fills_mean_scale": 0.696658,
   "fills_full_scale_capacity_cny": 6536452.2,
   "factors": {
-   "sum_to_slot": 0.999973,
-   "live_picks_to_average_rebalance": 1.890564,
+   "sum_to_slot": 1.000023,
+   "live_picks_to_average_rebalance": 0.872647,
    "full_scale_to_observed_scale": 1.435425
   },
   "closes_to": 9382584.0,
@@ -71,6 +71,6 @@
   "closes": true
  },
  "verdict": "C1_FAILS_ON_BOTH_RULERS",
- "sentence": "neither reading reaches the floor: sum 12357242, worst-name 12357579, floor 20000000",
+ "sentence": "neither reading reaches the floor: sum 5704149, worst-name 5704018, floor 20000000",
  "method_note": "The gate's C1 is scored at 5% of ADV by summing five slices. Under the book's own equal weights the binding name is the smallest, so the same five names hold n*0.05*min(ADV). The weakest ADV is recovered from the gate's decision block (per-name CNY / impact pct), which reads the same 20-bar median turnover. The fills ruler and its mean scale are read from the r2644 face, not recomputed. No prices are touched and no verdict of the gate is changed by this file: it prices the difference between the two rulers so the choice can be made explicitly."
 }
