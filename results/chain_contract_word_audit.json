@@ -2,7 +2,7 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-12T03:44:56+0800",
+ "generated": "2026-12-12T05:51:12+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
@@ -14,9 +14,9 @@
  "n_candidates": 29,
  "n_probed": 29,
  "deep": false,
- "n_permanent_red": 0,
- "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 19.5,
+ "n_permanent_red": 1,
+ "verdict": "PERMANENT_REDS_PRESENT",
+ "elapsed_sec": 19.2,
  "rows": [
   {
    "leg": "etf_book_ladder_year_axis",
@@ -501,9 +501,9 @@
    ],
    "script_sha256": "26cdc00825db8cd1477bfbcf7f9a0aeea6be5560e80e1b55475ce1d5e0a606f7",
    "drift_words": [],
-   "state": "CURRENT",
-   "rc": 0,
-   "first_line": "CHECK OK verdict=PARTICIPATION_CAP_BINDS_FIRST required_cap=1.6112% headroom=40.5x"
+   "state": "PERMANENT_RED",
+   "rc": 1,
+   "first_line": "CHECK FAILED upstream face cutoff 2026-12-11 != this face 2026-12-10"
   }
  ]
 }
