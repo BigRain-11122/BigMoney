@@ -14,7 +14,7 @@
     "not_done": "(a) chain/smoke legs not registered; (b) bank card not written; (c) matched-cadence EW ruler (20-day, paying the same bp) not computed; (d) 2020's -29pp not attributed; (e) full S6 chain (~560 legs) not run under contention; (f) capacity/impact at size is out of scope here",
     "next": "first rc0 window: register the chain leg before its consumers, bump the smoke leg, flip the two bank cards (permit_value + cost_margin), and compute the matched-cadence EW ruler -- <=48h",
     "CEO 三行": "当前活=量生产书每边最多能付多少成本（三把尺子：等权/纸带倍数/年门地板） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF_BOOK_COST_MARGIN.md（53.8bp/边 才输给等权，票面 10bp → 余量 43.8bp=100 万元/年@20M；纸带 5.88bp 的 9.06 倍；2020 年本来就输等权 29pp）＋ K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_cost_margin.json | 下个里程碑=第一干净窗补链腿/冒烟腿+落银行卡，并算同节奏等权尺子（≤48h）",
-    "delivery": "PENDING"
+    "delivery": "**送达自证**：commit **7576ae72d6**（8 件，+2016/−123）已推 origin/main（64b0fa73c0..7576ae72d6）；fetch 后 `git rev-list --left-right --count HEAD...origin/main` = **0/0**；`git ls-tree -r origin/main` 八件全命中（脚本 3f37ec0d37 / 结果 b5a28bbb75 / 研究面 43499ed17b / QA e3147c6275 / state 6634df6ef6 / 心跳 c750f6cb46 / 轮报 9c98634c47 / 探针证据 cd5dada590）→ **本地未达 origin commit 数=0**。定向 pathspec 暂存 8 面；轮首树脏 597 件全是 peer/他车道机器面（data/*、firm/traders、docs/live_book、daily_report 等），本轮零触碰未吞。state 18/1（文本插入 r2788 块 + round_no 行）、心跳 12/12（merge-only，类型保真：activity_now_round int、last_round str、heartbeat_epoch_utc int）、轮报 1 行（LF 保形）。attrition **CLEAN**（4 账本·3 处历史缩行 healed）；孤儿面=0；inbox 未读 0；集团 decisions blob sha16 1915b1bb5e78460c == 水位（零新决策行）；fleet/orders 差集 0。contention rc3 → 本轮只落新增文件面；链腿/冒烟腿/银行卡留待干净窗。"
   },
   "r2782": {
     "watermark": "GREEN (red=false lane=healthy; 02:46 face, chain py_watermark 02:53 rc0)",
