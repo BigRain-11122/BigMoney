@@ -808,6 +808,15 @@ def check():
     if face.get("schema") != SCHEMA:
         print("CHECK FAILED: schema %r != %r" % (face.get("schema"), SCHEMA))
         return 2
+    # r2766: same clock as the price face -- the live ticket's own bar.  Checked before
+    # the reproduction gate so a lagging face is STALE (chain pays the refresh) rather
+    # than a reproduction failure, which would stay red.
+    bar = W.live_ticket_bar()
+    if bar and str(face.get("evidence_cutoff") or "")[:10] != bar:
+        print("STALE: live ticket bar %s, face saw %s "
+              "(the chain pays the refresh on this word)"
+              % (bar, face.get("evidence_cutoff")))
+        return 2
     if not face.get("repro", {}).get("passed"):
         print("CHECK FAILED: reproduction gate did not pass")
         return 2

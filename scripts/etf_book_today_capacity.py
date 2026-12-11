@@ -328,7 +328,13 @@ def run():
 
 
 def check():
-    """Compare this face's stamp with its inputs; STALE is self-healing, not a defect."""
+    """Compare this face's stamp with its inputs; STALE is self-healing, not a defect.
+
+    r2766: the stale arm used to return 0 while printing STALE.  The chain only pays a
+    declared refresh when the probe exits non-zero (`s6_chain_bmc.run_leg`), so the face
+    sat two bars behind the live ticket and no chain run ever healed it -- the r1850
+    contract needs the word AND the exit code.
+    """
     if not os.path.exists(RESULT):
         print("MISSING_FACE")
         return 1
@@ -340,8 +346,9 @@ def check():
     cut, path, live = best
     want = live.get("priced_bar") or live.get("evidence_cutoff")
     if o.get("evidence_cutoff") != want:
-        print("STALE: live book priced_bar %s, face saw %s" % (want, o.get("evidence_cutoff")))
-        return 0
+        print("STALE: live book priced_bar %s, face saw %s "
+              "(the chain pays the refresh on this word)" % (want, o.get("evidence_cutoff")))
+        return 2
     if len(o.get("holdings") or []) != len(live.get("order") or []):
         print("CHECK FAILED: holdings count drifted")
         return 1

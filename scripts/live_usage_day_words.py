@@ -363,8 +363,22 @@ CLAIM_RULES = [
     # pattern matches inside it.
     (re.compile(r"同规模容量面量的是 " + _D + r" 的盘口，与这一页票面的 " + _D),
      ["etf_capacity_at_size.bar", "etf_order.bar"]),
-    (re.compile(r"容量面量的是 " + _D + r" 的盘口，与这一页票面的 " + _D),
+    # r2766 bm-c: the generic pattern matched INSIDE the 同规模 sentence, so the same two
+    # dates were claimed twice -- once by the face that issued them and once by
+    # `etf_capacity.session`.  While both faces stood on the same day the duplicate read
+    # "ok" and nobody saw it; the day the two faces split, the page grew a mismatch that
+    # was really one sentence checked against the wrong paper.  The lookbehind keeps the
+    # specific rule the only one that reads that line (the comment above always said the
+    # specific one has to win; now the regex enforces it).
+    (re.compile(r"(?<!同规模)容量面量的是 " + _D + r" 的盘口，与这一页票面的 " + _D),
      ["etf_capacity.session", "etf_order.bar"]),
+    # r2766 bm-c: ⑥'s "how much can the five seats absorb" line has a no-number form when
+    # the capacity-days face is on another session than the ticket.  Both printed days are
+    # fields this page's own JSON carries (the face's cutoff and the ticket's bar), so the
+    # line is checkable instead of debt (r2475: name the field that issued the date).
+    (re.compile(r"\*\*这本书的 5 个位置能吸收多少钱\*\*：容量日口径面量的是 " + _D
+                + r" 的日子，与这一页票面的 " + _D),
+     ["etf_live5_capacity_days.evidence_cutoff", "etf_order.bar"]),
     # r2717: two section-6 sentences printed dated evidence with no rule at all (the unmapped
     # bucket is a debt, not a decoration, r1671). Each date is named by the field its sentence
     # quotes: the cash-roll "no tenor ... on X ... on or before Y" prints the quote day and the
@@ -678,6 +692,11 @@ DAY_HONEST_RULES = [
     # give (未产出 / 读不到 / 零行 / 缺面 / 不冒充).  A line that just prints a reading and then
     # says "今天不印数" is a contradiction and stays debt (selftest L16c).
     re.compile(r"^(?!.*\d\.\d+%).*(?:未产出|读不到|零行|缺面|不冒充).*—+今天不印数\s*$"),
+    # r2766 bm-c: the fill-window note's "other tape" form prints no number and names why
+    # (「量的是另一个盘口，与这一页票面不是同一天」), so it belongs to the same honest
+    # no-number family as 「今天不印数」 -- the line was counted as debt only because the
+    # producer changed shape and no rule matched the new sentence.
+    re.compile(r"成交窗口面量的是另一个盘口，与这一页票面不是同一天——今天不印这个数\s*$"),
     # r1299: a quoted description of what a number IS (「这段现金按今天的利率值多少」 in a
     # sentence that says it is not folded into NAV) states the reading's nature, not a number
     # about a day. Anchored on the quote itself, so the same words outside 「」 stay unanchored.

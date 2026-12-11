@@ -77,6 +77,22 @@ JOIN_TOL = 1e-6          # relative: the join must be bit-for-bit at published p
 QS = (0.0, 10.0, 25.0, 50.0, 75.0, 90.0)
 
 
+def panel_bar():
+    """The panel's own last bar, read off one csv tail (0.01s).
+
+    r2766: the check used to spend a 45s build before it could say the face was stale, and
+    the word it printed ("cutoff moved") is not the chain's repair word -- so every chain
+    run paid 45s and no run ever refreshed the face.  r1850: the probe has to SAY STALE in
+    the chain's own vocabulary, and saying it has to be cheap.
+    """
+    try:
+        with open(os.path.join(ROOT, "data", "daily", "510300.csv"), encoding="utf-8") as f:
+            rows = f.read().strip().splitlines()
+        return rows[-1].split(",")[0]
+    except Exception:
+        return None
+
+
 # ------------------------------------------------------------------ small io
 def _read_json(path):
     try:
@@ -438,6 +454,21 @@ def check():
     if not d:
         print("CHECK FAILED: no result face")
         return 1
+    # r2766: two cheap clocks before the 45s build.  The face joins to the year gate's live
+    # picks, so it must stand on the gate's own session; and the gate itself must stand on
+    # the panel bar (the gate legs run earlier in the chain).  Either one behind = STALE in
+    # the chain's own word, which is what earns the paid refresh (r1850).
+    bar = panel_bar()
+    gate = _read_json(YEAR_GATE) or {}
+    gate_bar = str((gate.get("data") or {}).get("live_picks_asof") or "")[:10]
+    if bar and str(d.get("evidence_cutoff") or "")[:10] != str(bar)[:10]:
+        print("STALE: panel bar %s, face saw %s "
+              "(the chain pays the refresh on this word)" % (bar, d.get("evidence_cutoff")))
+        return 2
+    if gate_bar and str(d.get("evidence_cutoff") or "")[:10] != gate_bar:
+        print("STALE: year gate live picks %s, face saw %s "
+              "(the chain pays the refresh on this word)" % (gate_bar, d.get("evidence_cutoff")))
+        return 2
     fresh = build(publish=False)
     errs = []
     if fresh["verdict"] == "JOIN_FAILED":

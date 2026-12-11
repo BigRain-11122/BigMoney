@@ -1,8 +1,8 @@
 {
  "face": "etf_book_live5_capacity_quantiles",
  "schema": "etf-book-live5-capacity-quantiles/v1",
- "generated": "2026-12-11T14:04:52+08:00",
- "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-11T19:23:33+08:00",
+ "evidence_cutoff": "2026-12-11",
  "ruler": {
   "book": "nobond_vt08_adopted live 5 slots",
   "capacity_cny": "n x participation x min_i 20-bar median turnover_i",
@@ -14,99 +14,99 @@
   "note": "the printed capacity asks the weakest slot for 5% of its MEDIAN turnover; a distribution over days is what that median hides"
  },
  "join": {
-  "gate_capacity_cny": 12357242.0,
+  "gate_capacity_cny": 5704149.0,
   "gate_live_picks": [
    "512040",
-   "159209",
    "515300",
-   "159207",
-   "159758"
+   "159209",
+   "159549",
+   "159207"
   ],
-  "gate_picks_asof": "2026-12-10",
-  "here_capacity_cny": 12357242.0,
+  "gate_picks_asof": "2026-12-11",
+  "here_capacity_cny": 5704149.0,
   "here_picks": [
    "512040",
-   "159209",
    "515300",
-   "159207",
-   "159758"
+   "159209",
+   "159549",
+   "159207"
   ],
-  "here_picks_asof": "2026-12-10",
+  "here_picks_asof": "2026-12-11",
   "picks_match": true,
-  "rel_gap": 3.9349395132980375e-08,
+  "rel_gap": 0.0,
   "tolerance": 1e-06,
   "ok": true
  },
  "printed": {
-  "capacity_cny": 12357242.0,
+  "capacity_cny": 5704149.0,
   "source": "results/etf_book_year_gate/YEAR-GATE.json",
-  "reachable_share_of_days": 0.2273,
-  "days_in_twenty": 4.5,
-  "percentile_rank_of_history": 77.3
+  "reachable_share_of_days": 0.6904,
+  "days_in_twenty": 13.8,
+  "percentile_rank_of_history": 31.0
  },
  "quantiles_cny": {
   "p0": 147221.0,
-  "p10": 4372787.0,
+  "p10": 4372922.0,
   "p25": 5416793.0,
-  "p50": 7139307.0,
-  "p75": 11387680.0,
+  "p50": 7138200.0,
+  "p75": 11384946.0,
   "p90": 21456223.0
  },
  "every_day_cny": 147221.0,
- "nine_in_ten_cny": 4372787.0,
- "median_day_cny": 7139307.0,
+ "nine_in_ten_cny": 4372922.0,
+ "median_day_cny": 7138200.0,
  "recent": {
   "window_250": {
    "n_days": 250,
    "quantiles_cny": {
     "p0": 3705784.0,
-    "p10": 5022925.0,
+    "p10": 5058550.0,
     "p25": 5725695.0,
     "p50": 9381094.0,
     "p75": 15127164.0,
     "p90": 22160617.0
    },
    "every_day_cny": 3705784.0,
-   "nine_in_ten_cny": 5022925.0,
-   "printed_reachable_share": 0.296,
-   "first_day": "2025-12-01"
+   "nine_in_ten_cny": 5058550.0,
+   "printed_reachable_share": 0.76,
+   "first_day": "2025-12-02"
   },
   "window_500": {
    "n_days": 500,
    "quantiles_cny": {
     "p0": 1392258.0,
     "p10": 4488186.0,
-    "p25": 5449471.0,
+    "p25": 5493665.0,
     "p50": 6977750.0,
     "p75": 11069060.0,
     "p90": 18557294.0
    },
    "every_day_cny": 1392258.0,
    "nine_in_ten_cny": 4488186.0,
-   "printed_reachable_share": 0.214,
-   "first_day": "2024-11-20"
+   "printed_reachable_share": 0.704,
+   "first_day": "2024-11-21"
   }
  },
- "n_days": 4166,
+ "n_days": 4167,
  "first_day": "2008-01-14",
- "last_day": "2026-12-10",
+ "last_day": "2026-12-11",
  "grid": {
   "n_days": 209,
   "quantiles_cny": {
-   "p0": 1569320.0,
-   "p10": 4332636.0,
-   "p25": 5385843.0,
-   "p50": 6867333.0,
-   "p75": 10793016.0,
-   "p90": 18726985.0
+   "p0": 1674937.0,
+   "p10": 4305081.0,
+   "p25": 5463599.0,
+   "p50": 7038637.0,
+   "p75": 10823217.0,
+   "p90": 19626039.0
   },
-  "printed_reachable_share": 0.1914
+  "printed_reachable_share": 0.6938
  },
  "panel": {
-  "names": 1549,
-  "bars": 5299,
+  "names": 1550,
+  "bars": 5300,
   "first": "2005-02-23",
-  "last": "2026-12-10",
+  "last": "2026-12-11",
   "flips_repaired": 169,
   "amt_digest": "6b630c21aa9c38d2"
  },
@@ -116,6 +116,6 @@
   "why_not_joined": "the frontier cell is cut on its own universe and its own decision history; it is neighbouring evidence about the same width, not this book's ruler"
  },
  "verdict": "PRINTED_CAPACITY_IS_A_MEDIAN_DAY_READING",
- "sentence": "the printed 12,357,242 CNY is executable on 22.7% of decision days (4.5 of 20); nine days out of ten it is 4,372,787 and on the worst day 147,221",
- "elapsed_sec": 43.1
+ "sentence": "the printed 5,704,149 CNY is executable on 69.0% of decision days (13.8 of 20); nine days out of ten it is 4,372,922 and on the worst day 147,221",
+ "elapsed_sec": 45.5
 }

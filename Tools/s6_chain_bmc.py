@@ -1529,6 +1529,19 @@ LEGS = [
     # card, nothing re-ranked), so the operator's sheet cannot drift into the other book.
     # ~1s, offline, idempotent.
     ("etf_book_order_card", ["python", "scripts/etf_book_order.py", "card"]),
+    # r2766: the CEO page's "how do I actually place this order" line quotes the fill-window
+    # pair (price r2731 / beta decomposition r2733). Neither face had a leg here, so both
+    # only moved when somebody hand-ran them; on any day the ticket advanced first, the page
+    # refused to print the line (E685: measured on another tape) and nothing healed it --
+    # a published face with no writer on the chain is the r1471 shape. They ride after the
+    # ticket so the clock they check against (the ticket's own `as_of`) is the new bar.
+    # Price ~47s and beta ~59s; both are offline re-derives of the same panel.
+    ("etf_book_fill_window_price",
+     ["python", "scripts/etf_book_fill_window_price.py", "check"],
+     ["python", "scripts/etf_book_fill_window_price.py", "run"]),
+    ("etf_book_fill_window_beta",
+     ["python", "scripts/etf_book_fill_window_beta.py", "check"],
+     ["python", "scripts/etf_book_fill_window_beta.py", "run"]),
     # r1882: the lot floor (etf_book_ticket_floor) answers "can this account place the
     # sheet", and at the 2026-11-19 card that is 14,876 CNY. It does not answer what the
     # sheet COSTS there: a broker's CNY 5 minimum commission is charged per ticket, so
@@ -2506,7 +2519,12 @@ LEGS = [
     # Reads paper_export/latest.json + etf_book_idle_cash.json only; ~0.1s, no network.
     ("paper_cash_value", ["python", "scripts/paper_cash_value.py", "run"]),
     ("daily_report", ["python", "scripts/daily_report.py", "run"]),
-    ("ceo_live_usage", ["python", "scripts/ceo_live_usage.py"]),
+    # r2766: the page and its day-word audit moved to the END of this table. Three faces the
+    # page quotes (punctuality_write / late_sheet_price / do_or_wait) are refreshed at
+    # positions 3089-3129, i.e. AFTER this line -- so on every full chain run the page was
+    # written one bar behind its own inputs and its timing/execution blocks fell back to the
+    # honest no-number form even when the faces could have been had. The page is the last
+    # consumer in this table; it now runs after them (and after the year-gate family).
     # r1880: r1877 measured WHEN a repo quote lands (first commit whose csv reaches the
     # session) and left the page question open: the CEO page priced `spot 2026-11-19` on a
     # 11-20 page while 11-18/11-19 only arrived at 02:22 that morning -- was the page late,
@@ -2855,9 +2873,8 @@ LEGS = [
     # number was Friday's. The rules here are this page's own (24 of them), and a printed date
     # no rule claims stays unmapped, so a reworded sentence turns this leg red and names the
     # line rather than passing quietly. Reads the published artifact only (0.2s).
-    ("live_usage_day_words",
-     ["python", "scripts/live_usage_day_words.py", "check"],
-     ["python", "scripts/live_usage_day_words.py", "run"]),
+    # r2766: moved with `ceo_live_usage` to the end of the table (it must read the page that
+    # the final producer wrote, not one from 300 lines earlier).
     # r1674: the third paper, and the one that asks the question hardest (37 claimed dates,
     # 48 more sorted into buckets, 7 day words on 2026-11-14). Two things differ from the two
     # shorter papers and both are pinned by this leg: the bar is read per SENTENCE (this page
@@ -4201,6 +4218,16 @@ LEGS = [
     ("etf_book_2026_recurrence",
      ["python", "scripts/etf_book_2026_recurrence.py", "check"],
      ["python", "scripts/etf_book_2026_recurrence.py", "run"]),
+    # r2766: the CEO page is the last consumer in this table (see the note at `daily_report`).
+    # Its inputs include the ticket, the fill-window pair, the year-gate family, punctuality,
+    # late_sheet_price, do_or_wait and the capacity faces -- every one of them is refreshed
+    # above this line now, so one chain run produces a page that is current against all of
+    # them instead of one bar behind the late ones. The day-word audit rides immediately
+    # after it because it reads the page that was just written.
+    ("ceo_live_usage", ["python", "scripts/ceo_live_usage.py"]),
+    ("live_usage_day_words",
+     ["python", "scripts/live_usage_day_words.py", "check"],
+     ["python", "scripts/live_usage_day_words.py", "run"]),
 ]
 
 

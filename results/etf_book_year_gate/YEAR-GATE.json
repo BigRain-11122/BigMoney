@@ -1,6 +1,6 @@
 {
  "face": "etf_book_year_gate",
- "asof": "2026-12-10T19:47:55+0800",
+ "asof": "2026-12-11T19:23:29+0800",
  "cell": "N5_R20_10bp",
  "gate_rules": {
   "source": "scripts/candidate_year_gate.py (imported, not copied)",
@@ -11,36 +11,36 @@
   "cohorts_analog": "60-bar windows per calendar year"
  },
  "data": {
-  "bars": 1681,
+  "bars": 1682,
   "first": "2005-02-23",
-  "last": "2026-12-10",
+  "last": "2026-12-11",
   "flips_repaired": 169,
-  "bond_free_universe": 1549,
+  "bond_free_universe": 1550,
   "live_picks": [
    "512040",
-   "159209",
    "515300",
-   "159207",
-   "159758"
+   "159209",
+   "159549",
+   "159207"
   ],
-  "live_picks_asof": "2026-12-10",
-  "capacity_floor_participation_pct": 8.092,
+  "live_picks_asof": "2026-12-11",
+  "capacity_floor_participation_pct": 17.531,
   "capacity_floor_note": "what the floor costs the weakest live name: floor / n / min(ADV) as a participation rate"
  },
  "books": [
   {
    "verdict": "CAPACITY_LIMITED",
    "capacity_checked": true,
-   "cagr_pct": 11.43,
-   "capacity_cny_1day_5pct": 12357242.0,
+   "cagr_pct": 11.42,
+   "capacity_cny_1day_5pct": 5704149.0,
    "year_metrics": {
     "years": 7,
     "positive_years": 7,
     "median": 7.2967,
-    "worst": 1.0057,
+    "worst": 0.9726,
     "best": 43.0627,
-    "annual_sum": 81.9819,
-    "top2_share": 0.7081,
+    "annual_sum": 81.9488,
+    "top2_share": 0.7084,
     "worst_full_only": 2.8393,
     "top2_share_full_only": 0.7169
    },
@@ -54,43 +54,43 @@
    "years": [
     {
      "year": "2020",
-     "net_pct": 7.296685658205071,
+     "net_pct": 7.296685658205093,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2021",
-     "net_pct": 7.313244214551617,
+     "net_pct": 7.313244214551573,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2022",
-     "net_pct": 2.8392743924000596,
+     "net_pct": 2.8392743924002373,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2023",
-     "net_pct": 5.473011567332708,
+     "net_pct": 5.473011567332731,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2024",
-     "net_pct": 14.991338124936892,
+     "net_pct": 14.991338124936648,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2025",
-     "net_pct": 43.06268157181654,
+     "net_pct": 43.062681571816654,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2026",
-     "net_pct": 1.0056807842688809,
+     "net_pct": 0.9725775755511812,
      "cohorts": 3,
      "partial": true
     }
@@ -98,7 +98,7 @@
    "partial_years": [
     {
      "year": "2026",
-     "net_pct": 1.0056807842688809,
+     "net_pct": 0.9725775755511812,
      "cohorts": 3,
      "approx_months_of_evidence": 8.6
     }
@@ -107,13 +107,13 @@
    "book": "nobond_vt08_adopted",
    "note": "repriced here with the published engine; turnover/side 1.07",
    "yearly_returns_pct": {
-    "2020": 7.296685658205071,
-    "2021": 7.313244214551617,
-    "2022": 2.8392743924000596,
-    "2023": 5.473011567332708,
-    "2024": 14.991338124936892,
-    "2025": 43.06268157181654,
-    "2026": 1.0056807842688809
+    "2020": 7.296685658205093,
+    "2021": 7.313244214551573,
+    "2022": 2.8392743924002373,
+    "2023": 5.473011567332731,
+    "2024": 14.991338124936648,
+    "2025": 43.062681571816654,
+    "2026": 0.9725775755511812
    },
    "yearly_bars": {
     "2020": 242,
@@ -122,7 +122,7 @@
     "2023": 242,
     "2024": 242,
     "2025": 243,
-    "2026": 227
+    "2026": 228
    },
    "sizing_scale_by_year": {
     "2020": 0.449,
@@ -134,18 +134,18 @@
     "2026": 0.68
    },
    "sizing_note": "average position scale the 8% target applied per calendar year (1.0 = fully invested); this is what moves the calendar, not the selection",
-   "margin_to_line": -0.0081,
+   "margin_to_line": -0.0084,
    "top2_share_full_only_note": "the frozen line reads the net sum (partial years included); reading only complete years gives 0.7169",
    "prior": {
     "verdict": "CAPACITY_LIMITED",
-    "top2_share": 0.7064
+    "top2_share": 0.7081
    },
    "verdict_changed_from_prior": false
   },
   {
    "verdict": "CONDITIONAL",
    "capacity_checked": false,
-   "cagr_pct": 15.75,
+   "cagr_pct": 15.74,
    "capacity_cny_1day_5pct": null,
    "year_metrics": {
     "years": 7,
@@ -153,8 +153,8 @@
     "median": 9.5219,
     "worst": 2.3313,
     "best": 53.7327,
-    "annual_sum": 113.6256,
-    "top2_share": 0.7016,
+    "annual_sum": 113.5751,
+    "top2_share": 0.7019,
     "worst_full_only": 2.3313,
     "top2_share_full_only": 0.7236
    },
@@ -168,19 +168,19 @@
    "years": [
     {
      "year": "2020",
-     "net_pct": 25.990124543153435,
+     "net_pct": 25.990124543153502,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2021",
-     "net_pct": 9.521885183333234,
+     "net_pct": 9.521885183333346,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2022",
-     "net_pct": 2.3313486840225384,
+     "net_pct": 2.331348684022605,
      "cohorts": 4,
      "partial": false
     },
@@ -192,19 +192,19 @@
     },
     {
      "year": "2024",
-     "net_pct": 13.335336095193995,
+     "net_pct": 13.335336095193773,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2025",
-     "net_pct": 53.73270259039889,
+     "net_pct": 53.73270259039875,
      "cohorts": 4,
      "partial": false
     },
     {
      "year": "2026",
-     "net_pct": 3.446540231083839,
+     "net_pct": 3.396049345470753,
      "cohorts": 3,
      "partial": true
     }
@@ -212,7 +212,7 @@
    "partial_years": [
     {
      "year": "2026",
-     "net_pct": 3.446540231083839,
+     "net_pct": 3.396049345470753,
      "cohorts": 3,
      "approx_months_of_evidence": 8.6
     }
@@ -221,13 +221,13 @@
    "book": "nobond_base",
    "note": "repriced here with the published engine; turnover/side 1.51",
    "yearly_returns_pct": {
-    "2020": 25.990124543153435,
-    "2021": 9.521885183333234,
-    "2022": 2.3313486840225384,
+    "2020": 25.990124543153502,
+    "2021": 9.521885183333346,
+    "2022": 2.331348684022605,
     "2023": 5.267631844750542,
-    "2024": 13.335336095193995,
-    "2025": 53.73270259039889,
-    "2026": 3.446540231083839
+    "2024": 13.335336095193773,
+    "2025": 53.73270259039875,
+    "2026": 3.396049345470753
    },
    "yearly_bars": {
     "2020": 242,
@@ -236,15 +236,15 @@
     "2023": 242,
     "2024": 242,
     "2025": 243,
-    "2026": 227
+    "2026": 228
    },
-   "margin_to_line": -0.0016,
+   "margin_to_line": -0.0019,
    "top2_share_full_only_note": "the frozen line reads the net sum (partial years included); reading only complete years gives 0.7236",
    "prior": {
-    "verdict": "ADMIT",
-    "top2_share": 0.6998
+    "verdict": "CONDITIONAL",
+    "top2_share": 0.7016
    },
-   "verdict_changed_from_prior": true
+   "verdict_changed_from_prior": false
   },
   {
    "verdict": "CONDITIONAL",
@@ -257,8 +257,8 @@
     "median": 2.73,
     "worst": -1.17,
     "best": 36.34,
-    "annual_sum": 63.5,
-    "top2_share": 0.8043,
+    "annual_sum": 63.4,
+    "top2_share": 0.8055,
     "worst_full_only": -1.17,
     "top2_share_full_only": 0.8137
    },
@@ -308,7 +308,7 @@
     },
     {
      "year": "2026",
-     "net_pct": 0.74,
+     "net_pct": 0.64,
      "cohorts": 3,
      "partial": true
     }
@@ -316,7 +316,7 @@
    "partial_years": [
     {
      "year": "2026",
-     "net_pct": 0.74,
+     "net_pct": 0.64,
      "cohorts": 3,
      "approx_months_of_evidence": 8.6
     }
@@ -331,7 +331,7 @@
     "2023": 2.73,
     "2024": 7.92,
     "2025": 36.34,
-    "2026": 0.74
+    "2026": 0.64
    },
    "yearly_bars": {
     "2020": null,
@@ -342,7 +342,7 @@
     "2025": null,
     "2026": null
    },
-   "margin_to_line": -0.1043,
+   "margin_to_line": -0.1055,
    "top2_share_full_only_note": "the frozen line reads the net sum (partial years included); reading only complete years gives 0.8137",
    "prior": {
     "verdict": "CONDITIONAL",
@@ -356,22 +356,22 @@
   "line_top2_share_max": 0.7,
   "line_top2_share_max_pct": 70.0,
   "entry_lag0": {
-   "top2_share": 0.7081,
-   "top2_share_pct": 70.81,
+   "top2_share": 0.7084,
+   "top2_share_pct": 70.84,
    "passes": false,
-   "cagr_pct": 11.43,
+   "cagr_pct": 11.42,
    "verdict": "CAPACITY_LIMITED"
   },
   "entry_lag1": {
-   "top2_share": 0.7422,
-   "top2_share_pct": 74.22,
+   "top2_share": 0.7426,
+   "top2_share_pct": 74.26,
    "passes": false,
    "cagr_pct": 10.35,
    "verdict": "CAPACITY_LIMITED"
   },
-  "top2_gap_pp": 3.41,
+  "top2_gap_pp": 3.42,
   "verdict": "CALIBER_KEEPS_Y4",
-  "sentence": "the book's own concentration line reads 70.81% on the decision bar and 74.22% once the picks can only be owned from the next open (line 70.00%); the verdict does not move with the caliber"
+  "sentence": "the book's own concentration line reads 70.84% on the decision bar and 74.26% once the picks can only be owned from the next open (line 70.00%); the verdict does not move with the caliber"
  },
  "decision": {
   "verdict": "ADMIT",
@@ -381,22 +381,22 @@
    "K1_capacity_1pct_adv"
   ],
   "reads": {
-   "oos_sharpe": 1.7384,
+   "oos_sharpe": 1.736,
    "oos_sharpe_min": 0.7,
    "oos_start": "2024-01-01",
-   "cagr_after_cost_pct": 11.43,
+   "cagr_after_cost_pct": 11.42,
    "cagr_min_pct": 6.0,
    "capacity_by_capital": {
     "1M": {
      "capital_cny": 1000000.0,
      "per_name_cny": 200000.0,
-     "impact_pct_of_adv": 0.4046,
+     "impact_pct_of_adv": 0.8766,
      "within_1pct": true
     },
     "10M": {
      "capital_cny": 10000000.0,
      "per_name_cny": 2000000.0,
-     "impact_pct_of_adv": 4.0462,
+     "impact_pct_of_adv": 8.7655,
      "within_1pct": false
     }
    },
@@ -419,16 +419,16 @@
   "adv_note": "the weakest of the live five slots (20-bar median turnover), not their sum: an equal-weight book must fill its worst name"
  },
  "prior": {
-  "asof": "2026-12-10T19:41:47+0800",
-  "data_last": "2026-12-09",
+  "asof": "2026-12-10T19:47:55+0800",
+  "data_last": "2026-12-10",
   "books": {
    "nobond_vt08_adopted": {
     "verdict": "CAPACITY_LIMITED",
-    "top2_share": 0.7064
+    "top2_share": 0.7081
    },
    "nobond_base": {
-    "verdict": "ADMIT",
-    "top2_share": 0.6998
+    "verdict": "CONDITIONAL",
+    "top2_share": 0.7016
    },
    "all_classes_published": {
     "verdict": "CONDITIONAL",
@@ -442,5 +442,5 @@
   "capacity is derived from the current five slots at 5% participation, not from a stated AUM",
   "the published all-classes arm carries no bar counts; its 2026 partial flag is inferred from the calendar and printed as such"
  ],
- "elapsed_sec": 50.5
+ "elapsed_sec": 43.2
 }

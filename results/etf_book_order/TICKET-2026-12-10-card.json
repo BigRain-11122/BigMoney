@@ -2,7 +2,7 @@
  "kind": "card_config",
  "asof_bar": "2026-12-10",
  "capital_cny": 1000000.0,
- "generated": "2026-12-11T18:21:18+08:00",
+ "generated": "2026-12-11T19:07:52+08:00",
  "card_capital_cny": 1000000.0,
  "scale": 0.8428,
  "config": {
@@ -214,8 +214,8 @@
   "ledger_scale": 0.842784,
   "same_scale_as_ledger": true,
   "ledger_book_bar": "2026-12-09",
-  "ledger_last_bar": "2026-12-10",
-  "ledger_last_nav": 0.996786719,
+  "ledger_last_bar": "2026-12-11",
+  "ledger_last_nav": 0.995452375,
   "ledger_status": "live",
   "ledger_last_cash": 0.157216,
   "ledger_pending": null,
@@ -316,7 +316,7 @@
    "code": "no_pending",
    "problems": [],
    "checked": {
-    "head_bar": "2026-12-10",
+    "head_bar": "2026-12-11",
     "has_pending": false
    }
   },
@@ -344,7 +344,8 @@
    "2026-12-04",
    "2026-12-07",
    "2026-12-08",
-   "2026-12-09"
+   "2026-12-09",
+   "2026-12-10"
   ],
   "restatements": [
    {
@@ -514,6 +515,14 @@
     "nav_settled": 0.9946764139,
     "delta": 3.0065e-06,
     "reason": "published while the panel for that date was still gaining symbols"
+   },
+   {
+    "bar": "2026-12-10",
+    "ts": "2026-12-11T19:06:09+0800",
+    "nav_published": 0.996786719,
+    "nav_settled": 0.9967882278,
+    "delta": 1.5088e-06,
+    "reason": "published while the panel for that date was still gaining symbols"
    }
   ],
   "withdrawn_bars": [
@@ -527,7 +536,7 @@
     "reason": "published on a bar the panel's coverage gate has since refused; the panel's last bar is earlier than this date, so it can never re-derive"
    }
   ],
-  "ledger_bars_published": 35,
+  "ledger_bars_published": 36,
   "card_cash_weight": 0.1572,
   "card_cash_amount": 158285.0,
   "card_cash_is_executable": true,
@@ -593,7 +602,7 @@
     "asof": "2026-12-10T23:48:18+08:00",
     "path": "results/etf_book_phase_admission.json"
    },
-   "last_bar": "2026-12-10",
+   "last_bar": "2026-12-11",
    "prior_identity": {
     "asof": "2026-12-10T19:41:47+0800",
     "data_last": "2026-12-09",
@@ -678,17 +687,17 @@
    "median": 7.2967,
    "worst": 1.0057,
    "capacity_cny": 12357242.0,
-   "trails_ledger": false
+   "trails_ledger": true
   }
  },
  "decision": "HOLD: 19 bars until the next decision point",
  "bars_until_next_decision": 19,
  "feed": {
   "ticket_bar": "2026-12-10",
-  "expected_bar": "2026-12-10",
-  "lag_days": 0,
-  "status": "current",
-  "detail": "the ticket is priced on the newest official bar that must exist"
+  "expected_bar": "2026-12-11",
+  "lag_days": 1,
+  "status": "stale_feed",
+  "detail": "the bar this ticket is priced on is 1 official day(s) behind the market; the signal is that old"
  },
  "caveats": [
   "exploratory: no prereg, no verdict, not in the scorecard",

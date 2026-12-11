@@ -106,6 +106,33 @@ CRITERIA = {
 
 
 # --------------------------------------------------------------------------- panel
+LIVE_TICKET_POINTER = os.path.join(ROOT, "results", "etf_book_order", "latest.json")
+
+
+def live_ticket_bar():
+    """The bar the CEO page prices today's ticket on (the ticket's own `as_of`).
+
+    r2766: this face had no chain leg, so it only moved when somebody hand-ran it.  The
+    page refuses to print its how-to lines on a tape that is not the ticket's (E685), so
+    a lagging face silently removes a line from the one-pager and nothing heals it.  The
+    clock that matters is the ticket's, read from the pointer -- never the file name and
+    never the wall clock.
+    """
+    try:
+        with open(LIVE_TICKET_POINTER, encoding="utf-8") as f:
+            latest = json.load(f)
+        fname = latest.get("file")
+        if not fname:
+            return None
+        with open(os.path.join(os.path.dirname(LIVE_TICKET_POINTER), fname),
+                  encoding="utf-8") as f:
+            t = json.load(f)
+        bar = t.get("as_of") or latest.get("as_of")
+        return str(bar)[:10] if bar else None
+    except Exception:
+        return None
+
+
 def load_book():
     """The same bond-free book `etf_book_rebal_capacity` prices."""
     close, openp, amt, feats = F.build_panel()
@@ -465,6 +492,12 @@ def check():
         face = json.load(f)
     if face.get("schema") != SCHEMA:
         print("CHECK FAILED: schema %r != %r" % (face.get("schema"), SCHEMA))
+        return 2
+    bar = live_ticket_bar()
+    if bar and str(face.get("evidence_cutoff") or "")[:10] != bar:
+        print("STALE: live ticket bar %s, face saw %s "
+              "(the chain pays the refresh on this word)"
+              % (bar, face.get("evidence_cutoff")))
         return 2
     if not face.get("by_capital"):
         print("CHECK FAILED: no capital block")

@@ -77,6 +77,23 @@ LATE = os.path.join(ROOT, "results", "etf_book_late_sheet_price.json")
 OUT = os.path.join(ROOT, "results", "etf_book_do_or_wait.json")
 
 
+def panel_bar():
+    """The panel's own last bar, read off one csv tail (0.01s).
+
+    r2766: this face's `evidence_cutoff` is the panel bar, but its check only watched the
+    two receipts it consumes -- so the face sat one bar behind the ticket while the chain
+    called it current, and the CEO page's "today or in a few days" block silently fell back
+    to the no-number form (E685).  The chain pays a refresh only when the probe says STALE
+    (r1850), so the probe has to watch the clock the page compares against.
+    """
+    try:
+        with open(os.path.join(ROOT, "data", "daily", "510300.csv"), encoding="utf-8") as f:
+            rows = f.read().strip().splitlines()
+        return rows[-1].split(",")[0]
+    except Exception:
+        return None
+
+
 # --------------------------------------------------------------------- the ladder
 def _windows_for(events, k):
     """Per-event k-bar price, skipping decisions whose window runs off the panel."""
@@ -495,6 +512,12 @@ def check(out_path=None):
     path = out_path or OUT
     with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
+    bar = panel_bar()
+    face_bar = str(d.get("evidence_cutoff") or "")[:10]
+    if bar and face_bar and face_bar != str(bar)[:10]:
+        print("STALE: panel bar %s, face saw %s "
+              "(the chain pays the refresh on this word)" % (bar, face_bar))
+        return 2
     live = inputs_block()
     state = staleness(d.get("inputs"), live)
     if state == "unknown":

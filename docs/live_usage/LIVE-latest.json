@@ -2,23 +2,23 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T18:01:46",
+ "generated": "2026-12-11T19:39:29",
  "market": {
   "state": "RED",
-  "asof": "2026-12-10",
+  "asof": "2026-12-11",
   "mode": "shadow",
-  "days_in_state": 27,
+  "days_in_state": 28,
   "triggers": [
+   "R-配3 major bear (regime.py)",
    "hs300<MA200 (#10 collected)",
-   "vol20>p80 (3y)",
-   "event window (appendix A)"
+   "vol20>p80 (3y)"
   ],
-  "bench_close": 4.093,
-  "bench_ma200": 4.5958,
+  "bench_close": 4.067,
+  "bench_ma200": 4.5925,
   "clock_cell": "RED_COOL",
-  "clock_asof": "2026-12-10",
+  "clock_asof": "2026-12-11",
   "heat": "COOL",
-  "heat_basis": "LHB 当日 75 行 · 净买 15.96 亿 vs 250日 p80=96.0 行（温度计=COOL）"
+  "heat_basis": "LHB 当日 77 行 · 净买 15.30 亿 vs 250日 p80=96.0 行（温度计=COOL）"
  },
  "national_team": {
   "status": "存量高控·近期无已验证增持动作",
@@ -55,35 +55,35 @@
    "zt": {
     "label": "涨停池",
     "status": "ok",
-    "count": 59,
-    "cutoff": "2026-12-10",
-    "prev_count": 53,
-    "prev_cutoff": "2026-12-09",
-    "asked_through": "2026-12-10",
+    "count": 57,
+    "cutoff": "2026-12-11",
+    "prev_count": 59,
+    "prev_cutoff": "2026-12-10",
+    "asked_through": "2026-12-11",
     "empty_days": [],
     "empty_days_count": 0,
-    "delta": 6
+    "delta": -2
    },
    "zbgc": {
     "label": "炸板池",
     "status": "ok",
-    "count": 30,
-    "cutoff": "2026-12-10",
-    "prev_count": 21,
-    "prev_cutoff": "2026-12-09",
-    "asked_through": "2026-12-10",
+    "count": 15,
+    "cutoff": "2026-12-11",
+    "prev_count": 30,
+    "prev_cutoff": "2026-12-10",
+    "asked_through": "2026-12-11",
     "empty_days": [],
     "empty_days_count": 0,
-    "delta": 9
+    "delta": -15
    },
    "dtgc": {
     "label": "跌停池",
     "status": "ok",
-    "count": 1,
-    "cutoff": "2026-12-10",
-    "prev_count": 7,
-    "prev_cutoff": "2026-12-09",
-    "asked_through": "2026-12-10",
+    "count": 6,
+    "cutoff": "2026-12-11",
+    "prev_count": 1,
+    "prev_cutoff": "2026-12-10",
+    "asked_through": "2026-12-11",
     "empty_days": [
      "2026-11-10",
      "2026-11-11",
@@ -92,55 +92,51 @@
      "2026-12-02"
     ],
     "empty_days_count": 6,
-    "delta": -6
+    "delta": 5
    },
    "strong": {
     "label": "强势池",
     "status": "ok",
-    "count": 173,
-    "cutoff": "2026-12-10",
-    "prev_count": 136,
-    "prev_cutoff": "2026-12-09",
-    "asked_through": "2026-12-10",
+    "count": 183,
+    "cutoff": "2026-12-11",
+    "prev_count": 173,
+    "prev_cutoff": "2026-12-10",
+    "asked_through": "2026-12-11",
     "empty_days": [],
     "empty_days_count": 0,
-    "delta": 37
+    "delta": 10
    }
   },
   "status": "ok",
-  "cutoff": "2026-12-10",
+  "cutoff": "2026-12-11",
   "cutoffs": [
-   "2026-12-10"
+   "2026-12-11"
   ],
   "aligned": true,
-  "seal_rate": 0.6629,
+  "seal_rate": 0.7917,
   "ladder": {
-   "1": 46,
-   "2": 7,
-   "3": 4,
-   "4": 2
+   "1": 42,
+   "2": 11,
+   "3": 3,
+   "5": 1
   },
   "top_streak": {
-   "streak": 4,
-   "n": 2,
+   "streak": 5,
+   "n": 1,
    "names": [
-    "西安饮食",
-    "会稽山"
+    "西安饮食"
    ]
   },
-  "down_over_up": 0.017,
+  "down_over_up": 0.105,
   "kill_day": false,
   "kill_day_unavailable": null,
   "freshness": {
-   "status": "stale",
+   "status": "current",
    "expected_last_bar_day": "2026-12-11",
-   "behind_days": 1,
-   "behind": [
-    "2026-12-11"
-   ],
+   "behind_days": 0,
+   "behind": [],
    "lane_owner": "bm-c",
-   "read_on": "bm-c",
-   "note": "读到的是 2026-12-10 的副本：最后采集日 2026-12-10，比应有最新 bar 日 2026-12-11 落后 1 个交易日（车道宿主 bm-c）"
+   "read_on": "bm-c"
   }
  },
  "ladder": {
@@ -418,7 +414,7 @@
    "lots_total": 144,
    "inside_band": true
   },
-  "stale": false
+  "stale": true
  },
  "rollup": {
   "n_traders": 6,
@@ -645,7 +641,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94120.0
+    "last_append_age_min": 94217.7
    },
    {
     "family": "FUND-VALUE-P1",
@@ -653,7 +649,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94964.5
+    "last_append_age_min": 95062.2
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -661,7 +657,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91757.8
+    "last_append_age_min": 91855.5
    }
   ]
  },
@@ -670,13 +666,13 @@
   "path": "results/etf_book_forward/LEDGER.json",
   "status": "live",
   "first_bar": "2026-10-23",
-  "last_bar": "2026-12-10",
-  "n_bars": 35,
-  "book_nav": 0.996787,
-  "book_ret_pct": -0.321,
-  "bench_nav": 0.967282,
-  "bench_ret_pct": -3.272,
-  "excess_bp": 295.0,
+  "last_bar": "2026-12-11",
+  "n_bars": 36,
+  "book_nav": 0.995452,
+  "book_ret_pct": -0.455,
+  "bench_nav": 0.95255,
+  "bench_ret_pct": -4.745,
+  "excess_bp": 429.0,
   "book_max_dd_pct": -4.581,
   "bench_max_dd_pct": -7.184,
   "n_refills": 2,
@@ -684,25 +680,25 @@
   "n_hold": 12,
   "vol_target_pct": 8.0,
   "cost_bp_per_side": 10.0,
-  "published_bars": 35,
+  "published_bars": 36,
   "noise_band_pp": {
-   "1m": 4.69,
-   "3m": 8.124,
-   "1y": 16.383,
-   "3y": 28.376
+   "1m": 4.699,
+   "3m": 8.138,
+   "1y": 16.412,
+   "3y": 28.426
   },
   "min_detectable_edge_pp": {
-   "6m": 33.122,
-   "1y": 23.421,
-   "2y": 16.561,
-   "3y": 13.522
+   "6m": 33.181,
+   "1y": 23.462,
+   "2y": 16.59,
+   "3y": 13.546
   },
-  "years_for_80pct_power": 15.0,
+  "years_for_80pct_power": 15.1,
   "provisional_bars": [
-   "2026-12-10"
+   "2026-12-11"
   ],
   "drift_gate": "settled_bars_only",
-  "panel_last_bar": "2026-12-10",
+  "panel_last_bar": "2026-12-11",
   "cash_leg_note": "cash leg earns 0 in the ledger (disclosed, not modelled away)",
   "seed_capital_cny": 1000000.0,
   "seed_bar": "2026-10-23"
@@ -749,19 +745,19 @@
  "etf_book_vs_cash": {
   "present": true,
   "path": "results/etf_book_forward_vs_cash.json",
-  "generated": "2026-12-11T06:12:55+0800",
-  "cutoff": "2026-12-10",
+  "generated": "2026-12-11T19:05:16+0800",
+  "cutoff": "2026-12-11",
   "first_bar": "2026-10-23",
-  "last_bar": "2026-12-10",
-  "bars": 35,
-  "book_nav": 0.996787,
-  "book_pct": -0.321,
-  "cash_nav": 1.00163,
-  "cash_pct": 0.163,
+  "last_bar": "2026-12-11",
+  "bars": 36,
+  "book_nav": 0.995451,
+  "book_pct": -0.455,
+  "cash_nav": 1.001666,
+  "cash_pct": 0.167,
   "cash_ann_pct": 1.25,
-  "basket_nav": 0.967282,
-  "d_cash_bp": -48.4,
-  "noise_band_pp": 6.205,
+  "basket_nav": 0.95255,
+  "d_cash_bp": -62.2,
+  "noise_band_pp": 6.304,
   "inside_band": true,
   "cash_tape": "data/repo_daily/GC001.csv"
  },
@@ -833,60 +829,60 @@
  },
  "etf_order": {
   "present": true,
-  "file": "TICKET-2026-12-10.json",
-  "bar": "2026-12-10",
-  "decision_bar": "2026-12-10",
-  "generated": "2026-12-11T18:01:40+08:00",
+  "file": "TICKET-2026-12-11.json",
+  "bar": "2026-12-11",
+  "decision_bar": "2026-12-11",
+  "generated": "2026-12-11T19:07:45+08:00",
   "rows": [
    {
     "symbol": "512040",
-    "lots": 658,
-    "shares": 65800,
-    "amount_cny": 80341.8,
-    "price": 1.221,
+    "lots": 654,
+    "shares": 65400,
+    "amount_cny": 80376.6,
+    "price": 1.229,
     "note": ""
    },
    {
     "symbol": "159209",
-    "lots": 738,
-    "shares": 73800,
-    "amount_cny": 80368.2,
-    "price": 1.089,
+    "lots": 744,
+    "shares": 74400,
+    "amount_cny": 80426.4,
+    "price": 1.081,
     "note": ""
    },
    {
     "symbol": "510100",
-    "lots": 276,
-    "shares": 27600,
-    "amount_cny": 80205.6,
-    "price": 2.906,
+    "lots": 279,
+    "shares": 27900,
+    "amount_cny": 80352.0,
+    "price": 2.88,
     "note": ""
    },
    {
     "symbol": "159207",
-    "lots": 656,
-    "shares": 65600,
-    "amount_cny": 80360.0,
-    "price": 1.225,
+    "lots": 649,
+    "shares": 64900,
+    "amount_cny": 80411.1,
+    "price": 1.239,
     "note": ""
    },
    {
     "symbol": "159758",
-    "lots": 780,
-    "shares": 78000,
-    "amount_cny": 80418.0,
-    "price": 1.031,
+    "lots": 787,
+    "shares": 78700,
+    "amount_cny": 80352.7,
+    "price": 1.021,
     "note": ""
    }
   ],
   "n": 5,
   "nav_cny": 1000000.0,
-  "spent_cny": 401693.6,
-  "cash_left_cny": 598306.4,
+  "spent_cny": 401918.8,
+  "cash_left_cny": 598081.2,
   "book_weight": 0.402137,
   "cash_weight": 0.597863,
   "k_now": 0.402137,
-  "next_decision_bars": 19,
+  "next_decision_bars": 18,
   "next_decision_face": {
    "present": true,
    "date": null,
@@ -922,14 +918,14 @@
   "cost_bp_per_side": 8.0,
   "cash_leg": {
    "source": "data/repo_daily/GC001.csv",
-   "cash_cny": 598306.4,
+   "cash_cny": 598081.2,
    "fall_bp": 25.0,
    "bands": {
     "spot": {
      "label": "最近一笔",
      "pct": 1.305,
      "net_pct": 1.062,
-     "net_annual_cny": 6354.0,
+     "net_annual_cny": 6352.0,
      "as_of": "2026-12-10",
      "quotes": 250
     },
@@ -937,15 +933,15 @@
      "label": "250 日均",
      "pct": 1.3407,
      "net_pct": 1.0977,
-     "net_annual_cny": 6568.0,
+     "net_annual_cny": 6565.0,
      "as_of": null,
      "quotes": null
     },
     "window": {
      "label": "有记录以来",
-     "pct": 2.0721,
-     "net_pct": 1.8291,
-     "net_annual_cny": 10944.0,
+     "pct": 2.0714,
+     "net_pct": 1.8284,
+     "net_annual_cny": 10935.0,
      "as_of": null,
      "quotes": null
     }
@@ -1000,49 +996,49 @@
      "amount_cny": 78470.7
     },
     {
-     "symbol": "159758",
-     "price": 1.031,
-     "current_lots": 0,
-     "target_lots": 780,
-     "delta_lots": 780,
-     "side": "BUY",
-     "amount_cny": 80418.0
-    },
-    {
      "symbol": "159209",
-     "price": 1.089,
+     "price": 1.081,
      "current_lots": 0,
-     "target_lots": 738,
-     "delta_lots": 738,
+     "target_lots": 744,
+     "delta_lots": 744,
      "side": "BUY",
-     "amount_cny": 80368.2
+     "amount_cny": 80426.4
     },
     {
      "symbol": "159207",
-     "price": 1.225,
+     "price": 1.239,
      "current_lots": 0,
-     "target_lots": 656,
-     "delta_lots": 656,
+     "target_lots": 649,
+     "delta_lots": 649,
      "side": "BUY",
-     "amount_cny": 80360.0
+     "amount_cny": 80411.1
     },
     {
      "symbol": "512040",
-     "price": 1.221,
+     "price": 1.229,
      "current_lots": 0,
-     "target_lots": 658,
-     "delta_lots": 658,
+     "target_lots": 654,
+     "delta_lots": 654,
      "side": "BUY",
-     "amount_cny": 80341.8
+     "amount_cny": 80376.6
+    },
+    {
+     "symbol": "159758",
+     "price": 1.021,
+     "current_lots": 0,
+     "target_lots": 787,
+     "delta_lots": 787,
+     "side": "BUY",
+     "amount_cny": 80352.7
     },
     {
      "symbol": "510100",
-     "price": 2.906,
+     "price": 2.88,
      "current_lots": 0,
-     "target_lots": 276,
-     "delta_lots": 276,
+     "target_lots": 279,
+     "delta_lots": 279,
      "side": "BUY",
-     "amount_cny": 80205.6
+     "amount_cny": 80352.0
     }
    ],
    "sells": [
@@ -1085,58 +1081,58 @@
    ],
    "buys": [
     {
-     "symbol": "159758",
-     "price": 1.031,
-     "current_lots": 0,
-     "target_lots": 780,
-     "delta_lots": 780,
-     "side": "BUY",
-     "amount_cny": 80418.0
-    },
-    {
      "symbol": "159209",
-     "price": 1.089,
+     "price": 1.081,
      "current_lots": 0,
-     "target_lots": 738,
-     "delta_lots": 738,
+     "target_lots": 744,
+     "delta_lots": 744,
      "side": "BUY",
-     "amount_cny": 80368.2
+     "amount_cny": 80426.4
     },
     {
      "symbol": "159207",
-     "price": 1.225,
+     "price": 1.239,
      "current_lots": 0,
-     "target_lots": 656,
-     "delta_lots": 656,
+     "target_lots": 649,
+     "delta_lots": 649,
      "side": "BUY",
-     "amount_cny": 80360.0
+     "amount_cny": 80411.1
     },
     {
      "symbol": "512040",
-     "price": 1.221,
+     "price": 1.229,
      "current_lots": 0,
-     "target_lots": 658,
-     "delta_lots": 658,
+     "target_lots": 654,
+     "delta_lots": 654,
      "side": "BUY",
-     "amount_cny": 80341.8
+     "amount_cny": 80376.6
+    },
+    {
+     "symbol": "159758",
+     "price": 1.021,
+     "current_lots": 0,
+     "target_lots": 787,
+     "delta_lots": 787,
+     "side": "BUY",
+     "amount_cny": 80352.7
     },
     {
      "symbol": "510100",
-     "price": 2.906,
+     "price": 2.88,
      "current_lots": 0,
-     "target_lots": 276,
-     "delta_lots": 276,
+     "target_lots": 279,
+     "delta_lots": 279,
      "side": "BUY",
-     "amount_cny": 80205.6
+     "amount_cny": 80352.0
     }
    ],
    "gross_sell_cny": 392404.9,
-   "gross_buy_cny": 401693.6,
-   "turnover_cny": 794098.5,
-   "net_cash_cny": 9288.7,
+   "gross_buy_cny": 401918.8,
+   "turnover_cny": 794323.7,
+   "net_cash_cny": 9513.9,
    "cash_before_cny": 607595.1,
-   "cash_after_cny": 598306.4,
-   "turnover_share_pct": 202.37,
+   "cash_after_cny": 598081.2,
+   "turnover_share_pct": 202.42,
    "current_bar": "2026-11-10",
    "current_rows": 4,
    "target_rows": 5,
@@ -1145,7 +1141,7 @@
    "declaration_status": "UNEXPLAINED_TARGET_WITHOUT_TRADES",
    "declaration_bar": "2026-12-10",
    "declaration_actions": 0,
-   "positions_source": "face@2026-12-10"
+   "positions_source": "ticket_embedded"
   },
   "admission": {
    "present": true,
@@ -1357,57 +1353,11 @@
    "pairs_compared": 2
   },
   "cash_roll": {
-   "present": true,
+   "present": false,
    "verdict": "ROLL_GC001_TODAY",
    "as_of": "2026-12-10",
-   "decision_date": "2026-12-09",
-   "deadline": {
-    "binds": false,
-    "date": "2026-12-11",
-    "book_decided_at": "2026-12-09",
-    "reason": "the decision bar 2026-12-09 is at or behind the quote bar 2026-12-10 -- the next decision date is not printable, so only contracts that are back by the next bar are safe"
-   },
-   "window_days": 1,
-   "cash_cny": 598306.0,
-   "contract": "GC001",
-   "tenor_days": 1,
-   "net_ann_pct": 0.94,
-   "quoted_pct": 1.305,
-   "matures": "2026-12-11",
-   "placeable": {
-    "sh_cny": 500000.0,
-    "sz_cny": 98000.0,
-    "leftover_cny": 306.0,
-    "placed_cny": 598000.0,
-    "cash_cny": 598306.0
-   },
-   "worth_year_cny": -9.8,
-   "worth_window_cny": -0.1,
-   "locked_out": [
-    {
-     "contract": "GC182",
-     "quoted_pct": 1.265,
-     "tenor_days": 182,
-     "matures": "2027-06-10",
-     "late_days": 181
-    },
-    {
-     "contract": "GC091",
-     "quoted_pct": 1.29,
-     "tenor_days": 91,
-     "matures": "2027-03-11",
-     "late_days": 90
-    },
-    {
-     "contract": "GC028",
-     "quoted_pct": 1.325,
-     "tenor_days": 28,
-     "matures": "2027-01-07",
-     "late_days": 27
-    }
-   ],
-   "sentence": "the sleeve is worth 0.94%/yr net on 2026-12-10 and rolling it every day is already the best tenor that gets the cash back by 2026-12-11 -- the ladder buys -9.80 CNY a year, which is nothing -- deadline note: the decision bar 2026-12-09 is at or behind the quote bar 2026-12-10 -- the next decision date is not printable, so only contracts that are back by the next bar are safe",
-   "source_rel": "results/etf_book_cash_roll_today.json"
+   "ticket_bar": "2026-12-11",
+   "note": "滚仓面读的是 2026-12-10，这张票面读的是 2026-12-11——不是同一趟，今天不印这个数"
   }
  },
  "etf_entry_price": {
@@ -1619,55 +1569,29 @@
   "best_giveup_cny_per_window": 0.0
  },
  "etf_premium_gate": {
-  "present": true,
-  "path": "results/etf_premium/PREMIUM-2026-12-10.json",
-  "session": "2026-12-10",
-  "fetched_at": "2026-12-10T18:53:58+0800",
-  "ticket": "results/etf_book_order/TICKET-2026-12-10.json",
-  "n_legs": 5,
-  "n_priced": 0,
-  "hurdle_cny": 500.0,
-  "total_over_nav_cny": 0,
-  "priced_amount_cny": 0,
-  "share_of_plan_pct": null,
-  "bounded_total_cny": null,
-  "exposure_cny": null,
-  "verdict": "clean",
-  "breached": false,
-  "unproven": [],
-  "settled_by_rebase": [],
-  "no_figure_legs": [
-   "512040",
-   "159209",
-   "510100",
-   "159207",
-   "159758"
-  ],
-  "cross_ruler": {
-   "present": false,
-   "path": "results/etf_premium/UNPRICED-2026-12-10.json",
-   "note": "未定价腿的标价面未产出（缺面不读 0）"
-  }
+  "present": false,
+  "path": "results/etf_premium/PREMIUM-2026-12-11.json",
+  "note": "执行闸面未产出（缺面不读 0）"
  },
  "etf_capacity": {
   "present": true,
-  "session": "2026-12-10",
-  "evidence_cutoff": "2026-12-10",
-  "verdict": "ABOVE_LINE_EVERY_SESSION",
+  "session": "2026-12-11",
+  "evidence_cutoff": "2026-12-11",
+  "verdict": "COIN_FLIP_AT_THE_LINE",
   "line_pct": 1.0,
   "lens_cny": 1000000.0,
   "lens_tag": "1M",
   "per_name_cny": 200000.0,
-  "reading_today_pct": 0.4046,
-  "binding_today": "159758",
+  "reading_today_pct": 0.8766,
+  "binding_today": "159549",
   "n_sessions": 60,
-  "n_passes": 60,
+  "n_passes": 17,
   "n_unmeasurable": 0,
-  "capital_at_line_cny": 2471448.5,
-  "capital_median_cny": 2284762.06,
-  "capital_min_cny": 1778408.43,
-  "gap_to_lens_cny": -1471448.5,
-  "sentence": "同一笔单子（1,000,000 元、5 个名字等权），最近 60 个交易日里有 60 天过线、0 天不过线。今天这一行是 0.4046%（最弱的是 159758），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 2,471,448 元，离 1,000,000 元差 -1,471,448 元。这段窗里读数从 0.3956% 到 0.5623%，今天落在中间。按这段窗的中位算，上限是 2,284,762 元；按最差的一天算，只有 1,778,408 元——「装不下 100 万」这句要换成「平常装得下多少」。",
+  "capital_at_line_cny": 1140829.8,
+  "capital_median_cny": 850837.21,
+  "capital_min_cny": 340837.76,
+  "gap_to_lens_cny": -140829.8,
+  "sentence": "同一笔单子（1,000,000 元、5 个名字等权），按最近 60 个交易日各自的成交额重量一遍，有 17 天过线、43 天不过线（28.3%）——判决翻在了日历上，不是翻在这本书上。今天这一行是 0.8766%（最弱的是 159549），闸线 1.00%；把这把尺子倒过来读，在今天的成交额上能过的资本上限是 1,140,830 元，离 1,000,000 元差 -140,830 元。今天还是这段窗里最好的一天（读数最低），所以这个 DENY 不是当天的运气。按这段窗的中位算，上限是 850,837 元；按最差的一天算，只有 340,838 元——「装不下 100 万」这句要换成「平常装得下多少」。",
   "caveats": [
    "这笔单子固定成今天的选票、等权：量的是尺子的余量，不是「重新选票后那些天会填成什么样」",
    "成交额用的是闸自己的口径（收盘价×成交量、中位再取中位），不是成交明细：它是估计值而且是阶梯状的，所以读数一格一格跳",
@@ -1679,54 +1603,56 @@
  "etf_capacity_at_size": {
   "present": true,
   "verdict": "ADMIT_AT_THIS_SIZE",
-  "reading_pct": 0.1627,
+  "reading_pct": 0.1626,
   "binding": "159758",
   "line_pct": 1.0,
-  "spent_cny": 401693.6,
-  "headroom_cny": 2469012.02,
-  "headroom_multiple": 6.146505749956477,
+  "spent_cny": 401918.8,
+  "headroom_cny": 2472403.83,
+  "headroom_multiple": 6.1515008132894105,
   "n_names": 5,
   "n_measurable": 5,
   "unmeasurable": [],
-  "bar": "2026-12-10",
-  "panel_bar": "2026-12-10",
-  "ticket_file": "results/etf_book_order/TICKET-2026-12-10.json",
+  "bar": "2026-12-11",
+  "panel_bar": "2026-12-11",
+  "ticket_file": "results/etf_book_order/TICKET-2026-12-11.json",
   "name_set": {
    "same_book": false,
-   "n_overlap": 4,
+   "n_overlap": 3,
    "only_in_ticket": [
+    "159758",
     "510100"
    ],
    "only_in_published": [
+    "159549",
     "515300"
    ]
   },
-  "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159758 占它自己成交额的 0.1627%，闸线 1.00% → **过线**。注意：准入面印的 0.4046% 是**另一组名字**量的（只有 4 个重合，它量的是 515300），两个数不是同一把尺子上的同一件事。",
+  "sentence": "按今天这张单自己的五个名字、自己的金额量：最紧的一席 159758 占它自己成交额的 0.1626%，闸线 1.00% → **过线**。注意：准入面印的 0.8766% 是**另一组名字**量的（只有 3 个重合，它量的是 159549、515300），两个数不是同一把尺子上的同一件事。",
   "caveats": [
    "成交额用的是闸自己的口径（收盘价×成交量，中位再取中位），是估计值而且是阶梯状的",
    "「1% ADV」是闸选的线，不是量出来的线；换线，每个数按同一比例移动",
    "这里量的是「这张单能不能从这个市场的成交额里过」，不是「下单后价格会被推到哪」：冲击成本是另一条腿（既有回测里按 8bp/边记）",
    "「装得下」不等于「免费」：pricing.money 一行给出这张单自己的双边成本（费率单源 knowledge.cost_spec，禁手抄）",
-   "放大倍数 x6.1465 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
+   "放大倍数 x6.1515 是一个资本比例，不是一张能下的单：整数手与波动目标都可能把它压得更低"
   ]
  },
  "etf_live5_capacity_days": {
   "present": true,
   "file": "results/etf_book_live5_capacity_quantiles.json",
-  "generated": "2026-12-11T14:04:52+08:00",
-  "evidence_cutoff": "2026-12-10",
-  "n_days": 4166,
+  "generated": "2026-12-11T19:23:33+08:00",
+  "evidence_cutoff": "2026-12-11",
+  "n_days": 4167,
   "verdict": "PRINTED_CAPACITY_IS_A_MEDIAN_DAY_READING",
-  "printed_cny": 12357242.0,
-  "reachable_share": 0.2273,
-  "days_in_twenty": 4.5,
-  "percentile_rank": 77.3,
-  "nine_in_ten_cny": 4372787.0,
-  "median_day_cny": 7139307.0,
+  "printed_cny": 5704149.0,
+  "reachable_share": 0.6904,
+  "days_in_twenty": 13.8,
+  "percentile_rank": 31.0,
+  "nine_in_ten_cny": 4372922.0,
+  "median_day_cny": 7138200.0,
   "every_day_cny": 147221.0,
-  "recent_nine_in_ten_cny": 5022925.0,
+  "recent_nine_in_ten_cny": 5058550.0,
   "recent_every_day_cny": 3705784.0,
-  "recent_first_day": "2025-12-01",
+  "recent_first_day": "2025-12-02",
   "recent_n_days": 250
  },
  "etf_dca": {
@@ -1770,16 +1696,16 @@
  "etf_2026": {
   "present": true,
   "file": "results/etf_book_2026_recurrence.json",
-  "generated": "2026-12-11 17:05:16",
-  "evidence_cutoff": "2026-12-10",
+  "generated": "2026-12-11 19:09:35",
+  "evidence_cutoff": "2026-12-11",
   "verdict": "DEFENSE_YEAR_HELD_HALF_UNMOVED",
   "question": "r1435: half of the book's net growth is supplied by 2025 (+43.06pp, 52.8% of net). Can that year be replayed? 2026 is the first forward test -- absolute replay, or defense that holds?",
   "rows": [
    {
     "year": "2020",
     "net_pct": 8.158,
-    "ew_pct": 4.5039,
-    "excess_pp": 3.654,
+    "ew_pct": 4.501,
+    "excess_pp": 3.657,
     "scale": 0.449,
     "toll_pp": -0.9337,
     "decisions": 13
@@ -1787,8 +1713,8 @@
    {
     "year": "2021",
     "net_pct": 8.315,
-    "ew_pct": 1.5967,
-    "excess_pp": 6.718,
+    "ew_pct": 1.5957,
+    "excess_pp": 6.719,
     "scale": 0.733,
     "toll_pp": -1.1713,
     "decisions": 12
@@ -1796,8 +1722,8 @@
    {
     "year": "2022",
     "net_pct": 3.113,
-    "ew_pct": -7.211,
-    "excess_pp": 10.324,
+    "ew_pct": -7.2064,
+    "excess_pp": 10.319,
     "scale": 0.8,
     "toll_pp": -1.0799,
     "decisions": 12
@@ -1805,8 +1731,8 @@
    {
     "year": "2023",
     "net_pct": 5.88,
-    "ew_pct": -3.6003,
-    "excess_pp": 9.48,
+    "ew_pct": -3.5979,
+    "excess_pp": 9.478,
     "scale": 0.858,
     "toll_pp": -1.8015,
     "decisions": 12
@@ -1814,8 +1740,8 @@
    {
     "year": "2024",
     "net_pct": 15.019,
-    "ew_pct": 8.6525,
-    "excess_pp": 6.366,
+    "ew_pct": 8.6474,
+    "excess_pp": 6.372,
     "scale": 0.71,
     "toll_pp": -1.3275,
     "decisions": 12
@@ -1823,26 +1749,26 @@
    {
     "year": "2025",
     "net_pct": 43.013,
-    "ew_pct": 21.3237,
-    "excess_pp": 21.689,
+    "ew_pct": 21.3092,
+    "excess_pp": 21.704,
     "scale": 0.665,
     "toll_pp": -1.3231,
     "decisions": 12
    },
    {
     "year": "2026",
-    "net_pct": 1.464,
-    "ew_pct": -11.7566,
-    "excess_pp": 13.221,
+    "net_pct": 1.431,
+    "ew_pct": -12.6084,
+    "excess_pp": 14.039,
     "scale": 0.68,
     "toll_pp": -1.4738,
     "decisions": 12
    }
   ],
   "y2026": {
-   "net_pct": 1.464,
-   "ew_pct": -11.757,
-   "excess_pp": 13.221,
+   "net_pct": 1.431,
+   "ew_pct": -12.608,
+   "excess_pp": 14.039,
    "avg_scale": 0.68,
    "scale_ref": 0.722,
    "toll_pp": null,
@@ -1850,39 +1776,39 @@
    "sleeves": {
     "commodity": 1.3236,
     "convertible": 0.8054,
-    "equity": 0.7984
+    "equity": 0.7656
    },
    "top_names": [
     {
      "name": "513500",
      "log_pp": 1.525,
-     "share_of_year": 1.0492,
-     "abs_share": 0.0839
+     "share_of_year": 1.0734,
+     "abs_share": 0.0847
     },
     {
      "name": "159980",
      "log_pp": 1.324,
-     "share_of_year": 0.9106,
-     "abs_share": 0.0728
+     "share_of_year": 0.9316,
+     "abs_share": 0.0735
     },
     {
      "name": "159519",
      "log_pp": -1.282,
-     "share_of_year": -0.8817,
-     "abs_share": 0.0705
+     "share_of_year": -0.902,
+     "abs_share": 0.0712
     }
    ]
   },
   "calibers": {
    "years": 7,
-   "net_sum_pct": 84.962,
-   "top2_share": 0.683035,
+   "net_sum_pct": 84.929,
+   "top2_share": 0.6833,
    "years_for_half": 1,
    "delta_years_for_half": 0
   },
   "ruler_faces": {
    "line_pct": 0.7,
-   "this_share": 0.683035,
+   "this_share": 0.6833,
    "this_side": "below",
    "gate_share": 0.7081,
    "gate_side": "above",
@@ -1997,56 +1923,56 @@
   "rows": [
    {
     "k": 1,
-    "cost_cny": 1794.54,
-    "t": -4.581285287638767,
-    "share_late_helps": 0.40617577197149646,
+    "cost_cny": 1830.4,
+    "t": -4.644367580761495,
+    "share_late_helps": 0.4052132701421801,
     "separable": true
    },
    {
     "k": 2,
-    "cost_cny": 2572.46,
-    "t": -4.7437213712053365,
-    "share_late_helps": 0.4119047619047619,
+    "cost_cny": 2600.0,
+    "t": -4.785555836132712,
+    "share_late_helps": 0.41092636579572445,
     "separable": true
    },
    {
     "k": 3,
     "cost_cny": 2811.61,
-    "t": -4.185340530798044,
+    "t": -4.1853405307980385,
     "share_late_helps": 0.42857142857142855,
     "separable": true
    },
    {
     "k": 5,
     "cost_cny": 4026.6,
-    "t": -4.328495066300752,
+    "t": -4.328495066300761,
     "share_late_helps": 0.4166666666666667,
     "separable": true
    },
    {
     "k": 10,
     "cost_cny": 3862.71,
-    "t": -2.224952887638016,
+    "t": -2.2249528876380107,
     "share_late_helps": 0.44761904761904764,
     "separable": true
    }
   ],
   "one_open_late": {
-   "median_cny": -1151.0444073281546,
-   "mean_cny": -1794.5433101646177,
-   "t": -4.581285287638767,
-   "share_late_helps": 0.40617577197149646
+   "median_cny": -1159.3373627482704,
+   "mean_cny": -1830.401740762399,
+   "t": -4.644367580761495,
+   "share_late_helps": 0.4052132701421801
   },
-  "evidence_cutoff": "2026-12-10",
+  "evidence_cutoff": "2026-12-11",
   "capital_cny": 1000000.0,
-  "sentence": "nothing is owed today (the ticket orders k under its own permission), so the baseline is 'do nothing'. doing it today is the cheapest rung of the ladder (every wait is more expensive); across k=1..10 the waits span +1795 .. +4027 CNY vs today. One open late is worth -1,151 CNY of NAV on the median sheet with waiting helping on 41% of them (t=-4.58), so the mean is priced but a single sheet is still a coin flip.",
+  "sentence": "nothing is owed today (the ticket orders k under its own permission), so the baseline is 'do nothing'. doing it today is the cheapest rung of the ladder (every wait is more expensive); across k=1..10 the waits span +1830 .. +4027 CNY vs today. One open late is worth -1,159 CNY of NAV on the median sheet with waiting helping on 41% of them (t=-4.64), so the mean is priced but a single sheet is still a coin flip.",
   "file": "results/etf_book_do_or_wait.json"
  },
  "etf_fill_window": {
   "present": true,
   "file": "results/etf_book_fill_window_beta.json",
   "schema": "etf_book_fill_window_beta/v1",
-  "evidence_cutoff": "2026-12-10",
+  "evidence_cutoff": "2026-12-11",
   "capital_cny": 20000000.0,
   "curve": {
    "1": {
@@ -2074,148 +2000,148 @@
     "drift_sigma": null
    },
    "2": {
-    "filled_cny": 3058808743.84,
-    "filled_pct": 96.2508,
-    "legs_clipped": 152,
+    "filled_cny": 3059947705.06,
+    "filled_pct": 96.2866,
+    "legs_clipped": 150,
     "missing_adv_legs": 0,
-    "impact_bp": 17.9466,
-    "drift_bp": -2.7173,
-    "beta_bp": -1.4485,
-    "resid_bp": -1.2688,
-    "total_bp": 15.2293,
-    "hedged_bp": 16.6778,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 68.1908,
+    "impact_bp": 17.9143,
+    "drift_bp": -2.7604,
+    "beta_bp": -1.4733,
+    "resid_bp": -1.2871,
+    "total_bp": 15.1539,
+    "hedged_bp": 16.6272,
+    "drift_p50_bp": -0.0,
+    "drift_sd_bp": 68.3062,
     "drift_p05_bp": -100.1283,
-    "drift_p95_bp": 96.1477,
-    "drift_share_helped": 0.496,
+    "drift_p95_bp": 96.5751,
+    "drift_share_helped": 0.5004,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -0.9879,
-    "drift_se_bp": 2.0526,
-    "resid_se_bp": 1.6953,
-    "drift_sigma": 1.324
+    "ew_beta_component_bp": -1.0097,
+    "drift_se_bp": 2.0522,
+    "resid_se_bp": 1.695,
+    "drift_sigma": 1.345
    },
    "3": {
     "filled_cny": 3158104945.4,
     "filled_pct": 99.3753,
-    "legs_clipped": 46,
+    "legs_clipped": 44,
     "missing_adv_legs": 0,
-    "impact_bp": 16.2725,
-    "drift_bp": -2.7894,
-    "beta_bp": -2.6003,
-    "resid_bp": -0.1892,
-    "total_bp": 13.4831,
-    "hedged_bp": 16.0833,
-    "drift_p50_bp": -1.6827,
-    "drift_sd_bp": 105.7021,
+    "impact_bp": 16.2258,
+    "drift_bp": -2.8444,
+    "beta_bp": -2.6244,
+    "resid_bp": -0.2199,
+    "total_bp": 13.3814,
+    "hedged_bp": 16.0058,
+    "drift_p50_bp": -2.5329,
+    "drift_sd_bp": 105.7759,
     "drift_p05_bp": -143.4013,
     "drift_p95_bp": 147.5583,
-    "drift_share_helped": 0.5135,
+    "drift_share_helped": 0.5178,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.9221,
+    "ew_beta_component_bp": -1.9434,
     "drift_se_bp": 3.2305,
-    "resid_se_bp": 2.5854,
-    "drift_sigma": 0.863
+    "resid_se_bp": 2.5855,
+    "drift_sigma": 0.88
    },
    "5": {
     "filled_cny": 3177957882.71,
     "filled_pct": 100.0,
-    "legs_clipped": 3,
+    "legs_clipped": 1,
     "missing_adv_legs": 0,
-    "impact_bp": 13.9509,
-    "drift_bp": -0.5086,
-    "beta_bp": -2.6384,
-    "resid_bp": 2.1298,
-    "total_bp": 13.4424,
-    "hedged_bp": 16.0807,
-    "drift_p50_bp": -2.1075,
-    "drift_sd_bp": 157.1049,
+    "impact_bp": 13.9045,
+    "drift_bp": -0.5632,
+    "beta_bp": -2.6624,
+    "resid_bp": 2.0992,
+    "total_bp": 13.3413,
+    "hedged_bp": 16.0037,
+    "drift_p50_bp": -2.71,
+    "drift_sd_bp": 157.155,
     "drift_p05_bp": -213.0423,
     "drift_p95_bp": 226.3209,
-    "drift_share_helped": 0.5069,
+    "drift_share_helped": 0.5113,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.7003,
-    "drift_se_bp": 4.9091,
-    "resid_se_bp": 4.024,
-    "drift_sigma": 0.104
+    "ew_beta_component_bp": -1.7214,
+    "drift_se_bp": 4.9093,
+    "resid_se_bp": 4.0242,
+    "drift_sigma": 0.115
    },
    "8": {
     "filled_cny": 3177957882.71,
     "filled_pct": 100.0,
-    "legs_clipped": 3,
+    "legs_clipped": 1,
     "missing_adv_legs": 0,
-    "impact_bp": 12.1703,
-    "drift_bp": 3.1227,
-    "beta_bp": -2.5826,
-    "resid_bp": 5.7054,
-    "total_bp": 15.293,
-    "hedged_bp": 17.8756,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 210.582,
+    "impact_bp": 12.1238,
+    "drift_bp": 3.0681,
+    "beta_bp": -2.6067,
+    "resid_bp": 5.6748,
+    "total_bp": 15.192,
+    "hedged_bp": 17.7986,
+    "drift_p50_bp": -0.6553,
+    "drift_sd_bp": 210.62,
     "drift_p05_bp": -303.9048,
     "drift_p95_bp": 333.4046,
-    "drift_share_helped": 0.4982,
+    "drift_share_helped": 0.5025,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.4609,
-    "drift_se_bp": 6.6038,
-    "resid_se_bp": 5.5566,
-    "drift_sigma": 0.473
+    "ew_beta_component_bp": -1.4821,
+    "drift_se_bp": 6.6041,
+    "resid_se_bp": 5.5568,
+    "drift_sigma": 0.465
    },
    "10": {
     "filled_cny": 3177957882.71,
     "filled_pct": 100.0,
-    "legs_clipped": 3,
+    "legs_clipped": 1,
     "missing_adv_legs": 0,
-    "impact_bp": 11.4607,
-    "drift_bp": 6.4054,
-    "beta_bp": -2.6486,
-    "resid_bp": 9.054,
-    "total_bp": 17.8661,
-    "hedged_bp": 20.5147,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 235.1038,
+    "impact_bp": 11.4142,
+    "drift_bp": 6.3508,
+    "beta_bp": -2.6727,
+    "resid_bp": 9.0234,
+    "total_bp": 17.765,
+    "hedged_bp": 20.4377,
+    "drift_p50_bp": -0.2736,
+    "drift_sd_bp": 235.1384,
     "drift_p05_bp": -349.0403,
     "drift_p95_bp": 376.4857,
-    "drift_share_helped": 0.496,
+    "drift_share_helped": 0.5004,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.4132,
-    "drift_se_bp": 7.3619,
-    "resid_se_bp": 6.2032,
-    "drift_sigma": 0.87
+    "ew_beta_component_bp": -1.4343,
+    "drift_se_bp": 7.3623,
+    "resid_se_bp": 6.2036,
+    "drift_sigma": 0.863
    },
    "20": {
     "filled_cny": 3177957882.71,
     "filled_pct": 100.0,
-    "legs_clipped": 3,
+    "legs_clipped": 1,
     "missing_adv_legs": 0,
-    "impact_bp": 9.716,
-    "drift_bp": 16.6262,
-    "beta_bp": -4.9081,
-    "resid_bp": 21.5343,
-    "total_bp": 26.3422,
-    "hedged_bp": 31.2503,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 325.0603,
+    "impact_bp": 9.6669,
+    "drift_bp": 16.6183,
+    "beta_bp": -4.924,
+    "resid_bp": 21.5423,
+    "total_bp": 26.2852,
+    "hedged_bp": 31.2092,
+    "drift_p50_bp": -1.6502,
+    "drift_sd_bp": 325.0957,
     "drift_p05_bp": -474.7708,
     "drift_p95_bp": 512.5167,
-    "drift_share_helped": 0.4975,
+    "drift_share_helped": 0.5018,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -3.1971,
-    "drift_se_bp": 9.7981,
-    "resid_se_bp": 8.5916,
-    "drift_sigma": 1.697
+    "ew_beta_component_bp": -3.2105,
+    "drift_se_bp": 9.7969,
+    "resid_se_bp": 8.591,
+    "drift_sigma": 1.696
    }
   },
   "second_capital_cny": 50000000.0,
@@ -2245,148 +2171,148 @@
     "drift_sigma": null
    },
    "2": {
-    "filled_cny": 6322255384.32,
-    "filled_pct": 79.5763,
-    "legs_clipped": 477,
+    "filled_cny": 6328778630.49,
+    "filled_pct": 79.6584,
+    "legs_clipped": 474,
     "missing_adv_legs": 0,
-    "impact_bp": 20.7627,
-    "drift_bp": -3.188,
-    "beta_bp": -1.3441,
-    "resid_bp": -1.8439,
-    "total_bp": 17.5747,
-    "hedged_bp": 18.9188,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 68.1908,
+    "impact_bp": 20.7273,
+    "drift_bp": -3.1991,
+    "beta_bp": -1.3711,
+    "resid_bp": -1.828,
+    "total_bp": 17.5282,
+    "hedged_bp": 18.8993,
+    "drift_p50_bp": -0.0,
+    "drift_sd_bp": 68.3062,
     "drift_p05_bp": -100.1283,
-    "drift_p95_bp": 96.1477,
-    "drift_share_helped": 0.496,
+    "drift_p95_bp": 96.5751,
+    "drift_share_helped": 0.5004,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -0.8922,
-    "drift_se_bp": 2.1529,
-    "resid_se_bp": 1.7883,
-    "drift_sigma": 1.481
+    "ew_beta_component_bp": -0.9156,
+    "drift_se_bp": 2.1517,
+    "resid_se_bp": 1.7875,
+    "drift_sigma": 1.487
    },
    "3": {
-    "filled_cny": 6995464673.63,
-    "filled_pct": 88.0498,
-    "legs_clipped": 353,
+    "filled_cny": 6996603634.85,
+    "filled_pct": 88.0641,
+    "legs_clipped": 350,
     "missing_adv_legs": 0,
-    "impact_bp": 19.6745,
-    "drift_bp": -3.078,
-    "beta_bp": -2.1296,
-    "resid_bp": -0.9485,
-    "total_bp": 16.5964,
-    "hedged_bp": 18.726,
-    "drift_p50_bp": -1.6827,
-    "drift_sd_bp": 105.7021,
+    "impact_bp": 19.6136,
+    "drift_bp": -3.1082,
+    "beta_bp": -2.1574,
+    "resid_bp": -0.9508,
+    "total_bp": 16.5055,
+    "hedged_bp": 18.6629,
+    "drift_p50_bp": -2.5329,
+    "drift_sd_bp": 105.7759,
     "drift_p05_bp": -143.4013,
     "drift_p95_bp": 147.5583,
-    "drift_share_helped": 0.5135,
+    "drift_share_helped": 0.5178,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.3978,
-    "drift_se_bp": 3.3845,
-    "resid_se_bp": 2.6883,
-    "drift_sigma": 0.909
+    "ew_beta_component_bp": -1.4218,
+    "drift_se_bp": 3.3841,
+    "resid_se_bp": 2.6881,
+    "drift_sigma": 0.918
    },
    "5": {
-    "filled_cny": 7645313417.78,
-    "filled_pct": 96.2293,
-    "legs_clipped": 155,
+    "filled_cny": 7646452379.0,
+    "filled_pct": 96.2436,
+    "legs_clipped": 152,
     "missing_adv_legs": 0,
-    "impact_bp": 18.0157,
-    "drift_bp": -0.1203,
-    "beta_bp": -2.3715,
-    "resid_bp": 2.2512,
-    "total_bp": 17.8954,
-    "hedged_bp": 20.2669,
-    "drift_p50_bp": -2.1075,
-    "drift_sd_bp": 157.1049,
+    "impact_bp": 17.9603,
+    "drift_bp": -0.1483,
+    "beta_bp": -2.3969,
+    "resid_bp": 2.2486,
+    "total_bp": 17.812,
+    "hedged_bp": 20.2089,
+    "drift_p50_bp": -2.71,
+    "drift_sd_bp": 157.155,
     "drift_p05_bp": -213.0423,
     "drift_p95_bp": 226.3209,
-    "drift_share_helped": 0.5069,
+    "drift_share_helped": 0.5113,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.3794,
-    "drift_se_bp": 4.986,
-    "resid_se_bp": 4.093,
-    "drift_sigma": 0.024
+    "ew_beta_component_bp": -1.4014,
+    "drift_se_bp": 4.9857,
+    "resid_se_bp": 4.0927,
+    "drift_sigma": 0.03
    },
    "8": {
     "filled_cny": 7913994687.11,
     "filled_pct": 99.6111,
-    "legs_clipped": 37,
+    "legs_clipped": 34,
     "missing_adv_legs": 0,
-    "impact_bp": 16.0742,
-    "drift_bp": 3.0246,
-    "beta_bp": -2.5493,
-    "resid_bp": 5.5739,
-    "total_bp": 19.0988,
-    "hedged_bp": 21.6481,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 210.582,
+    "impact_bp": 16.0005,
+    "drift_bp": 2.9698,
+    "beta_bp": -2.5734,
+    "resid_bp": 5.5432,
+    "total_bp": 18.9703,
+    "hedged_bp": 21.5437,
+    "drift_p50_bp": -0.6553,
+    "drift_sd_bp": 210.62,
     "drift_p05_bp": -303.9048,
     "drift_p95_bp": 333.4046,
-    "drift_share_helped": 0.4982,
+    "drift_share_helped": 0.5025,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.4207,
-    "drift_se_bp": 6.6136,
-    "resid_se_bp": 5.5678,
-    "drift_sigma": 0.457
+    "ew_beta_component_bp": -1.442,
+    "drift_se_bp": 6.6139,
+    "resid_se_bp": 5.568,
+    "drift_sigma": 0.449
    },
    "10": {
     "filled_cny": 7943442626.34,
     "filled_pct": 99.9817,
-    "legs_clipped": 11,
+    "legs_clipped": 8,
     "missing_adv_legs": 0,
-    "impact_bp": 15.0423,
-    "drift_bp": 6.4032,
-    "beta_bp": -2.6518,
-    "resid_bp": 9.055,
-    "total_bp": 21.4454,
-    "hedged_bp": 24.0972,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 235.1038,
+    "impact_bp": 14.9688,
+    "drift_bp": 6.3485,
+    "beta_bp": -2.6758,
+    "resid_bp": 9.0244,
+    "total_bp": 21.3173,
+    "hedged_bp": 23.9932,
+    "drift_p50_bp": -0.2736,
+    "drift_sd_bp": 235.1384,
     "drift_p05_bp": -349.0403,
     "drift_p95_bp": 376.4857,
-    "drift_share_helped": 0.496,
+    "drift_share_helped": 0.5004,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -1.4152,
-    "drift_se_bp": 7.3624,
-    "resid_se_bp": 6.2038,
-    "drift_sigma": 0.87
+    "ew_beta_component_bp": -1.4364,
+    "drift_se_bp": 7.3629,
+    "resid_se_bp": 6.2042,
+    "drift_sigma": 0.862
    },
    "20": {
     "filled_cny": 7944894706.77,
     "filled_pct": 100.0,
-    "legs_clipped": 6,
+    "legs_clipped": 3,
     "missing_adv_legs": 0,
-    "impact_bp": 12.2881,
-    "drift_bp": 16.6262,
-    "beta_bp": -4.9081,
-    "resid_bp": 21.5343,
-    "total_bp": 28.9143,
-    "hedged_bp": 33.8224,
-    "drift_p50_bp": 0.0,
-    "drift_sd_bp": 325.0603,
+    "impact_bp": 12.2105,
+    "drift_bp": 16.6183,
+    "beta_bp": -4.924,
+    "resid_bp": 21.5423,
+    "total_bp": 28.8287,
+    "hedged_bp": 33.7528,
+    "drift_p50_bp": -1.6502,
+    "drift_sd_bp": 325.0957,
     "drift_p05_bp": -474.7708,
     "drift_p95_bp": 512.5167,
-    "drift_share_helped": 0.4975,
+    "drift_share_helped": 0.5018,
     "beta_missing_legs": 0,
     "beta_outside_band_legs": 196,
     "beta_mean": 0.4576,
-    "ew_beta_component_bp": -3.1971,
-    "drift_se_bp": 9.7981,
-    "resid_se_bp": 8.5916,
-    "drift_sigma": 1.697
+    "ew_beta_component_bp": -3.2105,
+    "drift_se_bp": 9.7969,
+    "resid_se_bp": 8.591,
+    "drift_sigma": 1.696
    }
   },
   "honest": [
@@ -2402,76 +2328,76 @@
  "etf_open_gap": {
   "present": true,
   "verdict": "OVERNIGHT_BAND_DWARFS_THE_FEE",
-  "evidence_cutoff": "2026-12-10",
-  "ticket": "TICKET-2026-12-10.json",
+  "evidence_cutoff": "2026-12-11",
+  "ticket": "TICKET-2026-12-11.json",
   "n_names": 5,
-  "traded_amount_cny": 401693.6,
+  "traded_amount_cny": 401918.8,
   "recent_sessions": 250,
   "recent": {
    "n": 1250,
    "median": 0.0,
-   "mean": -0.0009594530390752892,
-   "p20": -0.0031027236441897306,
-   "p80": 0.0009314461213484116,
-   "share_positive": 0.3072,
+   "mean": -0.0009837095880199708,
+   "p20": -0.0031471360565491708,
+   "p80": 0.000929714163084139,
+   "share_positive": 0.3048,
    "median_bp": 0.0,
-   "mean_bp": -9.5945,
-   "p20_bp": -31.0272,
-   "p80_bp": 9.3145
+   "mean_bp": -9.8371,
+   "p20_bp": -31.4714,
+   "p80_bp": 9.2971
   },
   "all_history": {
-   "n": 5706,
+   "n": 5711,
    "median": 0.0,
-   "mean": -0.0004089638625092949,
-   "p20": -0.0024721878862793423,
-   "p80": 0.0013076168682575329,
-   "share_positive": 0.3243953732912723,
+   "mean": -0.0004132362828736031,
+   "p20": -0.0024752475247523664,
+   "p80": 0.001304631441617854,
+   "share_positive": 0.3241113640343197,
    "median_bp": 0.0,
-   "mean_bp": -4.0896,
-   "p20_bp": -24.7219,
-   "p80_bp": 13.0762
+   "mean_bp": -4.1324,
+   "p20_bp": -24.7525,
+   "p80_bp": 13.0463
   },
   "money": {
    "median_cny": 0.0,
-   "band_cny": 1620.5,
+   "band_cny": 1638.56,
    "basis": "recent caliber (median) and the p20..p80 band, scaled by the ticket's own traded amount -- same ruler, no second estimator"
   },
-  "band_ratio_vs_fee": 2.5214,
-  "fee_double_sided_cny": 642.71,
+  "band_ratio_vs_fee": 2.548,
+  "fee_double_sided_cny": 643.07,
   "names": [
    {
     "symbol": "512040",
     "panel": "data/daily/sh512040.csv",
     "readable": true,
     "panel_first": "2018-11-29",
-    "panel_last": "2026-12-10",
-    "n_sessions": 1945,
+    "panel_last": "2026-12-11",
+    "n_sessions": 1946,
     "n_flips": 1,
     "n_undefined": 2,
     "calibers": {
      "recent": {
       "n": 250,
       "median": 0.0,
-      "mean": -0.0007074566691883058,
+      "mean": -0.0007137196166277237,
       "p20": -0.0025549895496296713,
       "p80": 0.0016038658206627868,
       "share_positive": 0.308,
       "median_bp": 0.0,
-      "mean_bp": -7.0746,
+      "mean_bp": -7.1372,
       "p20_bp": -25.5499,
       "p80_bp": 16.0387
      },
      "all_history": {
-      "n": 1945,
+      "n": 1946,
       "median": 0.0,
-      "mean": -0.0005812294617031712,
-      "p20": -0.002606995930252731,
-      "p80": 0.0012068560626503633,
-      "share_positive": 0.31722365038560413,
+      "mean": -0.0005821933738281966,
+      "p20": -0.0026064291920070426,
+      "p80": 0.0012062726176116367,
+      "share_positive": 0.3170606372045221,
       "median_bp": 0.0,
-      "mean_bp": -5.8123,
-      "p20_bp": -26.07,
-      "p80_bp": 12.0686
+      "mean_bp": -5.8219,
+      "p20_bp": -26.0643,
+      "p80_bp": 12.0627
      }
     }
    },
@@ -2480,34 +2406,34 @@
     "panel": "data/daily/sz159209.csv",
     "readable": true,
     "panel_first": "2025-03-25",
-    "panel_last": "2026-12-10",
-    "n_sessions": 417,
+    "panel_last": "2026-12-11",
+    "n_sessions": 418,
     "n_flips": 0,
     "n_undefined": 0,
     "calibers": {
      "recent": {
       "n": 250,
-      "median": -0.00039840637450194727,
-      "mean": -0.0008711061560193225,
-      "p20": -0.0031027236441897306,
+      "median": -0.0007987266307069585,
+      "mean": -0.0009003235148518507,
+      "p20": -0.0031433490349322963,
       "p80": 0.0009216715825332679,
-      "share_positive": 0.292,
-      "median_bp": -3.9841,
-      "mean_bp": -8.7111,
-      "p20_bp": -31.0272,
+      "share_positive": 0.288,
+      "median_bp": -7.9873,
+      "mean_bp": -9.0032,
+      "p20_bp": -31.4335,
       "p80_bp": 9.2167
      },
      "all_history": {
-      "n": 417,
+      "n": 418,
       "median": 0.0,
-      "mean": -0.0007266798315396041,
-      "p20": -0.0023072572309013263,
-      "p80": 0.0009996007984030887,
-      "share_positive": 0.302158273381295,
+      "mean": -0.0007403191513656445,
+      "p20": -0.002406538287232962,
+      "p80": 0.0009992015968062875,
+      "share_positive": 0.3014354066985646,
       "median_bp": 0.0,
-      "mean_bp": -7.2668,
-      "p20_bp": -23.0726,
-      "p80_bp": 9.996
+      "mean_bp": -7.4032,
+      "p20_bp": -24.0654,
+      "p80_bp": 9.992
      }
     }
    },
@@ -2516,34 +2442,34 @@
     "panel": "data/daily/sh510100.csv",
     "readable": true,
     "panel_first": "2019-10-09",
-    "panel_last": "2026-12-10",
-    "n_sessions": 1738,
+    "panel_last": "2026-12-11",
+    "n_sessions": 1739,
     "n_flips": 1,
     "n_undefined": 2,
     "calibers": {
      "recent": {
       "n": 250,
-      "median": -0.00033529077945293473,
-      "mean": -0.0011625536631933975,
-      "p20": -0.00401291980239351,
+      "median": -0.0003372154904207614,
+      "mean": -0.001202431854667361,
+      "p20": -0.004049403377510918,
       "p80": 0.0016603668344961076,
-      "share_positive": 0.376,
-      "median_bp": -3.3529,
-      "mean_bp": -11.6255,
-      "p20_bp": -40.1292,
+      "share_positive": 0.372,
+      "median_bp": -3.3722,
+      "mean_bp": -12.0243,
+      "p20_bp": -40.494,
       "p80_bp": 16.6037
      },
      "all_history": {
-      "n": 1738,
+      "n": 1739,
       "median": 0.0,
-      "mean": -0.00032037553832902824,
-      "p20": -0.002496257275213365,
-      "p80": 0.001481923691464982,
-      "share_positive": 0.32623705408515535,
+      "mean": -0.00032553410433167426,
+      "p20": -0.0025004204898811276,
+      "p80": 0.0014810457745861431,
+      "share_positive": 0.32604945370902816,
       "median_bp": 0.0,
-      "mean_bp": -3.2038,
-      "p20_bp": -24.9626,
-      "p80_bp": 14.8192
+      "mean_bp": -3.2553,
+      "p20_bp": -25.0042,
+      "p80_bp": 14.8105
      }
     }
    },
@@ -2552,34 +2478,34 @@
     "panel": "data/daily/sz159207.csv",
     "readable": true,
     "panel_first": "2025-04-09",
-    "panel_last": "2026-12-10",
-    "n_sessions": 407,
+    "panel_last": "2026-12-11",
+    "n_sessions": 408,
     "n_flips": 0,
     "n_undefined": 0,
     "calibers": {
      "recent": {
       "n": 250,
       "median": 0.0,
-      "mean": -0.0009500866336957459,
+      "mean": -0.0009845087613858726,
       "p20": -0.00253721506655018,
-      "p80": 0.0008689608280133322,
-      "share_positive": 0.284,
+      "p80": 0.0008688097306688292,
+      "share_positive": 0.28,
       "median_bp": 0.0,
-      "mean_bp": -9.5009,
+      "mean_bp": -9.8451,
       "p20_bp": -25.3722,
-      "p80_bp": 8.6896
+      "p80_bp": 8.6881
      },
      "all_history": {
-      "n": 407,
+      "n": 408,
       "median": 0.0,
-      "mean": -0.0006831029168643088,
-      "p20": -0.001804728623373597,
-      "p80": 0.0009005768358286036,
-      "share_positive": 0.3046683046683047,
+      "mean": -0.0006874310459696337,
+      "p20": -0.0018079945113285588,
+      "p80": 0.0009002527707563158,
+      "share_positive": 0.30392156862745096,
       "median_bp": 0.0,
-      "mean_bp": -6.831,
-      "p20_bp": -18.0473,
-      "p80_bp": 9.0058
+      "mean_bp": -6.8743,
+      "p20_bp": -18.0799,
+      "p80_bp": 9.0025
      }
     }
    },
@@ -2588,40 +2514,40 @@
     "panel": "data/daily/sz159758.csv",
     "readable": true,
     "panel_first": "2021-12-28",
-    "panel_last": "2026-12-10",
-    "n_sessions": 1199,
+    "panel_last": "2026-12-11",
+    "n_sessions": 1200,
     "n_flips": 0,
     "n_undefined": 0,
     "calibers": {
      "recent": {
       "n": 250,
       "median": 0.0,
-      "mean": -0.0011060620732796745,
-      "p20": -0.0029469662216699,
+      "mean": -0.001117564192567046,
+      "p20": -0.0030735776862442755,
       "p80": 0.0009314461213484116,
       "share_positive": 0.276,
       "median_bp": 0.0,
-      "mean_bp": -11.0606,
-      "p20_bp": -29.4697,
+      "mean_bp": -11.1756,
+      "p20_bp": -30.7358,
       "p80_bp": 9.3145
      },
      "all_history": {
-      "n": 1199,
+      "n": 1200,
       "median": 0.0,
-      "mean": -5.437484064531216e-05,
-      "p20": -0.0022841487279843475,
-      "p80": 0.0021017239703452263,
-      "share_positive": 0.347789824854045,
+      "mean": -5.917918880187112e-05,
+      "p20": -0.002286237332461627,
+      "p80": 0.002101282153239836,
+      "share_positive": 0.3475,
       "median_bp": 0.0,
-      "mean_bp": -0.5437,
-      "p20_bp": -22.8415,
-      "p80_bp": 21.0172
+      "mean_bp": -0.5918,
+      "p20_bp": -22.8624,
+      "p80_bp": 21.0128
      }
     }
    }
   ],
   "missing": [],
-  "sentence": "这张单按 2026-12-10 的收盘价定价，成交在下一交易日开盘。这 5 只票近 250 个交易日（每只各自最近的一窗）的隔夜跳空中位 +0.0bp、中间六成落 -31.0..+9.3bp；按本单 401,694 元建仓，这条带值 1,621 元，而整张单的双边成本是 643 元。",
+  "sentence": "这张单按 2026-12-11 的收盘价定价，成交在下一交易日开盘。这 5 只票近 250 个交易日（每只各自最近的一窗）的隔夜跳空中位 +0.0bp、中间六成落 -31.5..+9.3bp；按本单 401,919 元建仓，这条带值 1,639 元，而整张单的双边成本是 643 元。",
   "caveats": [
    "跳空不是成本：它同时把敞口 k 按同一比例搬家，没有付给任何人，不能与手续费相加",
    "两个口径（最近 250 个交易日 / 全史）都印，不平均：一个是这本书现在的价环境，一个是它见过的全部",
@@ -2652,7 +2578,7 @@
  },
  "book_identity": {
   "path_ledger": "results/etf_book_forward/LEDGER.json",
-  "path_ticket": "results/etf_book_order/TICKET-2026-12-10.json",
+  "path_ticket": "results/etf_book_order/TICKET-2026-12-11.json",
   "ledger": {
    "present": true,
    "bar": "2026-12-09",
@@ -2677,7 +2603,7 @@
   },
   "ticket": {
    "present": true,
-   "bar": "2026-12-10",
+   "bar": "2026-12-11",
    "n_hold": 5,
    "scale": 0.402137,
    "names": [
@@ -2688,8 +2614,8 @@
     "159758"
    ],
    "rule": "beta_target 0.20",
-   "book_amount_cny": 401693.6,
-   "cash_amount_cny": 598306.4
+   "book_amount_cny": 401918.8,
+   "cash_amount_cny": 598081.2
   },
   "comparable": false,
   "same_book": null,
@@ -2698,7 +2624,7 @@
   "scale_gap_pp": 44.06,
   "scale_gap_cny": 440647.0,
   "capital_cny": 1000000.0,
-  "note": "两侧不在同一决策 bar（账本 2026-12-09 / 执行单 2026-12-10）——只并排印，不做比较"
+  "note": "两侧不在同一决策 bar（账本 2026-12-09 / 执行单 2026-12-11）——只并排印，不做比较"
  },
  "carry_book": {
   "present": true,
@@ -4068,23 +3994,23 @@
    {
     "face": "etf_book",
     "label": "⑥ ETF 复合书",
-    "cutoff": "2026-12-10",
-    "owed_sessions": 1,
-    "state": "behind"
+    "cutoff": "2026-12-11",
+    "owed_sessions": 0,
+    "state": "current"
    },
    {
     "face": "risk_tape",
     "label": "③ 风险带（zt 四面板）",
-    "cutoff": "2026-12-10",
-    "owed_sessions": 1,
-    "state": "behind"
+    "cutoff": "2026-12-11",
+    "owed_sessions": 0,
+    "state": "current"
    },
    {
     "face": "market",
     "label": "① 市场政体态",
-    "cutoff": "2026-12-10",
-    "owed_sessions": 1,
-    "state": "behind"
+    "cutoff": "2026-12-11",
+    "owed_sessions": 0,
+    "state": "current"
    }
   ],
   "monthly": [
@@ -4097,10 +4023,10 @@
     "state": "current"
    }
   ],
-  "worst_face": "⑥ ETF 复合书",
-  "worst_owed_sessions": 1,
+  "worst_face": null,
+  "worst_owed_sessions": 0,
   "unreadable": [],
-  "book_panel_last_bar": "2026-12-10"
+  "book_panel_last_bar": "2026-12-11"
  },
  "data_lanes": {
   "status": "ok",

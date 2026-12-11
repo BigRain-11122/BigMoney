@@ -1,38 +1,38 @@
 {
  "face": "etf_book_forward_vs_cash",
- "generated": "2026-12-11T06:12:55+0800",
- "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-11T19:05:16+0800",
+ "evidence_cutoff": "2026-12-11",
  "question": "the forward book is published against an equal-weight basket and nothing else -- how does the same money compare with leaving it overnight on GC001?",
  "window": {
   "first_bar": "2026-10-23",
-  "last_bar": "2026-12-10",
-  "bars": 35,
+  "last_bar": "2026-12-11",
+  "bars": 36,
   "seed_note": "marks are indexed to 1.0 at this bar; nothing before it is a track record"
  },
  "arms": {
   "book": {
-   "nav": 0.996786719,
-   "total_pct": -0.3213280999999957
+   "nav": 0.9954508682,
+   "total_pct": -0.454913180000005
   },
   "cash_roll_gc001": {
-   "nav": 1.001630316678028,
-   "total_pct": 0.16303166780280431,
+   "nav": 1.00166612839209,
+   "total_pct": 0.1666128392090016,
    "ann_pct": 1.25
   },
   "basket_equal_weight": {
-   "nav": 0.9672819108,
-   "total_pct": -3.2718089199999967
+   "nav": 0.9525503852,
+   "total_pct": -4.744961479999999
   }
  },
  "yardsticks": {
-  "book_minus_cash_pp": -0.4843597678028,
-  "book_minus_basket_pp": 3.050280158304397,
+  "book_minus_cash_pp": -0.6215260192090066,
+  "book_minus_basket_pp": 4.503749477881147,
   "read": "one book, two rivals, opposite signs -- the basket line says the book is ahead, the cash line says the money would have been better off idle. Both are the same book."
  },
  "noise": {
-  "band_pp_at_published_bars": 6.205,
+  "band_pp_at_published_bars": 6.304,
   "inside_band": true,
-  "read": "this spread is inside the book's own noise band at 35 published bars -- a readout, not a verdict"
+  "read": "this spread is inside the book's own noise band at 36 published bars -- a readout, not a verdict"
  },
  "sources": {
   "ledger": "results/etf_book_forward/LEDGER.json",
