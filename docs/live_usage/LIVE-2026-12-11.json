@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T12:02:44",
+ "generated": "2026-12-11T13:22:32",
  "market": {
   "state": "RED",
   "asof": "2026-12-10",
@@ -642,7 +642,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 93760.9
+    "last_append_age_min": 93840.8
    },
    {
     "family": "FUND-VALUE-P1",
@@ -650,7 +650,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94605.4
+    "last_append_age_min": 94685.2
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -658,7 +658,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91398.7
+    "last_append_age_min": 91478.5
    }
   ]
  },
@@ -1660,6 +1660,81 @@
   "generated": "2026-12-11T11:26:22+08:00",
   "path": "results/etf_book_card12_capacity_toll.json",
   "present": true
+ },
+ "capital_two_legs": {
+  "present": true,
+  "path": "results/capital_two_legs.json",
+  "generated": "2026-12-11T13:02:10+08:00",
+  "evidence_cutoff": "2026-12-10",
+  "capital_cny": 20000000.0,
+  "etf_cny": 6944444.44,
+  "basis_cny": 13055555.559999999,
+  "unplaced_cny": 0.0,
+  "blended_pct": 6.9000694432700005,
+  "annual_cny": 1380013.8886540001,
+  "binding_leg": "etf",
+  "etf_rate_pct": 10.35,
+  "basis_rate_pct": 5.065,
+  "etf_cap_worst_cny": 6944444.44,
+  "basis_cap_cny": 4315504129.0,
+  "ladder": [
+   {
+    "capital_cny": 5000000.0,
+    "blended_pct": 10.35,
+    "annual_cny": 517500.0,
+    "unplaced_cny": 0.0,
+    "binding_leg": "none"
+   },
+   {
+    "capital_cny": 10000000.0,
+    "blended_pct": 8.73513888654,
+    "annual_cny": 873513.888654,
+    "unplaced_cny": 0.0,
+    "binding_leg": "etf"
+   },
+   {
+    "capital_cny": 20000000.0,
+    "blended_pct": 6.9000694432700005,
+    "annual_cny": 1380013.8886540001,
+    "unplaced_cny": 0.0,
+    "binding_leg": "etf"
+   },
+   {
+    "capital_cny": 50000000.0,
+    "blended_pct": 5.799027777308,
+    "annual_cny": 2899513.888654,
+    "unplaced_cny": 0.0,
+    "binding_leg": "etf"
+   },
+   {
+    "capital_cny": 200000000.0,
+    "blended_pct": 5.248506944327,
+    "annual_cny": 10497013.888654,
+    "unplaced_cny": 0.0,
+    "binding_leg": "etf"
+   },
+   {
+    "capital_cny": 1000000000.0,
+    "blended_pct": 5.101701388865401,
+    "annual_cny": 51017013.888654,
+    "unplaced_cny": 0.0,
+    "binding_leg": "etf"
+   },
+   {
+    "capital_cny": 5000000000.0,
+    "blended_pct": 4.3859806826678005,
+    "annual_cny": 219299034.13339,
+    "unplaced_cny": 677551426.5600004,
+    "binding_leg": "both"
+   }
+  ],
+  "limits": [
+   "leg returns are published backtest readings, not a promise; the ETF leg is 10.35%/yr under entry_lag=1, the carry leg is its published net carry rate",
+   "correlation between the two legs is not modelled: blending two rates into one number assumes both legs earn their own rate regardless of the other",
+   "futures margin funding cost is not charged (same caveat as the capacity face)",
+   "the ETF leg's binding capacity is the WORST decision day at 5% ADV; promising the p90 number instead is printed as its own row and is the weaker claim",
+   "no execution slippage beyond the published 10bp/side is added on either leg"
+  ]
  },
  "etf_punctuality": {
   "present": true,

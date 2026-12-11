@@ -2717,6 +2717,30 @@ def _etf_capacity_at_size_face():
     }
 
 
+def _two_legs_face():
+    """r2753: where a given capital goes, on the two legs that are already verified.
+
+    This page answers "what does the desk do today"; a reader with 2,000 万 also asks
+    "how much of it can go anywhere".  r2752 built that quotient
+    (results/capital_two_legs.json) but no page read it, so the answer lived one file
+    away from the only page he opens.  Read through the producer's own reader: a second
+    division by hand would be a second ruler (r2740).
+    """
+    try:
+        if _scripts_dir not in sys.path:
+            sys.path.insert(0, _scripts_dir)
+        from capital_two_legs import reading as _reader
+    except Exception:                                          # noqa: BLE001
+        return {"present": False,
+                "note": "读不到两腿分配面的读取器（缺件不等于「已经分好了」）"}
+    r = _reader()
+    if not r:
+        return {"present": False,
+                "note": "两腿分配面 `results/capital_two_legs.json` 缺或读不出"
+                        "（缺面不读 0）"}
+    return dict(r)
+
+
 def _etf_card_capital_face():
     """r2749: how much money the CARD's own book can take, on its own ruler.
 
@@ -4175,6 +4199,11 @@ def build_payload(day: str) -> dict:
         # faces above price THIS ticket's five names at THIS size; the floor the desk
         # is quoted (20,000,000) is priced by this one, and only this one.
         "etf_card_capital": _etf_card_capital_face(),
+        # r2753: the two verified legs on one quotient.  The block above says how much
+        # the card's book alone can take; this one says how a given capital splits
+        # between that book and the index-futures carry leg, each capped by its own
+        # published capacity.
+        "capital_two_legs": _two_legs_face(),
         "etf_punctuality": _etf_punctuality_face(),
         "etf_fill_window": _etf_fill_window_face(),
         "etf_open_gap": _etf_open_gap_face(),
@@ -5599,6 +5628,47 @@ def render_md(p: dict) -> str:
     else:
         L.append("    - **那张交付卡的书能装多少钱**：{}（缺面不读 0）".format(
             _cc.get("note") or "资本尺子面未产出"))
+    # ---- r2753: capacity alone leaves the division to the reader.  Two legs are
+    # verified on their own (the ETF book at 10.35 %/yr net of 10bp/side under the
+    # honest execution; the index-futures carry leg at its published net carry), and a
+    # reader with money to place had to divide the two himself -- a division that is
+    # not obvious, because the ETF book binds on its WORST decision day's turnover.
+    # The quotient is quoted as published; nothing is re-derived on this page.
+    _tl = p.get("capital_two_legs") or {}
+    if _tl.get("present") and _tl.get("annual_cny") is not None:
+        def _rate_txt(x):
+            return "?" if x is None else "%.2f" % float(x)
+        _tlk = _fmt_cny(_tl.get("capital_cny"))
+        L.append("    - **{} 该怎么分**（两条腿各自已验证·各按自己发布的容量封顶·"
+                 "与本页这单不是同一本书）：先填利率高的那条 —— ETF 书 {}%/yr 全放 "
+                 "**¥{}**（全决策日最低容量，封顶）→ 卡在这一条；股指基差腿 {}%/yr "
+                 "拿走剩下的 **¥{}**；合计 **¥{}/年 = {:.2f}%**，不是 {}%。".format(
+                     _tlk, _rate_txt(_tl.get("etf_rate_pct")), _fmt_cny(_tl.get("etf_cny")),
+                     _rate_txt(_tl.get("basis_rate_pct")), _fmt_cny(_tl.get("basis_cny")),
+                     _fmt_cny(_tl.get("annual_cny")), float(_tl.get("blended_pct")),
+                     _rate_txt(_tl.get("etf_rate_pct"))))
+        _tlrows = [r for r in (_tl.get("ladder") or [])
+                   if r.get("binding_leg") in ("etf", "basis", "both")]
+        if _tlrows:
+            L.append("      - 换个规模会换答案：{} —— 切点就是 ETF 书自己那 "
+                     "**¥{}** 的全决策日最低容量，不是资本。".format(
+                         "；".join("¥{}→{:.2f}%{}".format(
+                             _fmt_cny(r["capital_cny"]), r["blended_pct"],
+                             ("（有 ¥%s 放不下）" % _fmt_cny(r["unplaced_cny"]))
+                             if r.get("unplaced_cny") else "")
+                             for r in _tlrows),
+                         _fmt_cny(_tl.get("etf_cap_worst_cny"))))
+        L.append("      - 这个数不做的事：两条腿的相关性没有建模（把两个利率加权成一个，"
+                 "前提是各自挣到自己的利率）；基差腿按**分到的资本 1:1** 计息，"
+                 "没用保证金杠杆，也没给保证金计资金成本——真实杠杆会改变这条腿，"
+                 "不改变「ETF 先封顶」这个次序。")
+        L.append("      - 出处：`{}`（生产者 `scripts/capital_two_legs.py`·"
+                 "generated {}·cutoff {}·本页只读不重算）".format(
+                     _tl.get("path"), _tl.get("generated") or "未标",
+                     _tl.get("evidence_cutoff") or "未标"))
+    else:
+        L.append("    - **钱该怎么分到两条腿**：{}（缺面不读 0）".format(
+            _tl.get("note") or "两腿分配面未产出"))
     # ---- r1829: the sheet is priced at a close and filled at the next open.  The
     # caveat "开盘成交价会不同" was the only word on it; measure it on the ticket's own
     # five names and give it in CNY on the ticket's own amount.  Never added to the
@@ -8513,9 +8583,43 @@ def selftest() -> int:
                     "present": False,
                     "note": "资本尺子面未产出（缺面不读 0）"}
                 _mdcc = render_md(_degcc)
+                # r2753: the original leg asserted the card's capacity number was absent
+                # from the WHOLE page when the card face is missing.  That held only
+                # while no other block quoted the same capacity; the two-leg split now
+                # legitimately prints it as the amount placed.  Scope the refusal to its
+                # own line -- which is what it meant: that block must not carry a ¥.
+                _card_line = next((ln for ln in _mdcc.splitlines()
+                                   if "那张交付卡的书能装多少钱" in ln), "")
                 check("a missing card ruler prints a refusal, never ¥0 (r2749)",
-                      _fmt_cny(_cce1) not in _mdcc
-                      and "缺面不读 0" in _mdcc)
+                      "缺面不读 0" in _card_line and "¥" not in _card_line)
+            # ---- r2753: the two-leg quotient.  Capacity alone left the division to
+            # the reader; this leg pins that the same published numbers reach the page
+            # with the same cap arithmetic, and that the caveats travel with them.
+            _tlp1 = p1.get("capital_two_legs") or {}
+            if not _tlp1.get("present") or _tlp1.get("annual_cny") is None:
+                print("  [SKIP] two-leg capital split: the face is absent")
+            else:
+                _tlcn1 = _fmt_cny(_tlp1.get("capital_cny"))
+                check("where the capital goes reaches the CEO page (r2753)",
+                      "该怎么分" in md1
+                      and _tlcn1 in md1
+                      and _fmt_cny(_tlp1.get("annual_cny")) in md1)
+                check("the split quotes each leg's own cap, not a re-division (r2753)",
+                      _fmt_cny(_tlp1.get("etf_cny")) in md1
+                      and _fmt_cny(_tlp1.get("basis_cny")) in md1
+                      and "{:.2f}%".format(float(_tlp1.get("blended_pct"))) in md1)
+                check("the binding leg is named as the ETF book's own turnover (r2753)",
+                      "全决策日最低容量" in md1 and "不是资本" in md1)
+                check("the caveats travel with the number: no correlation, no margin (r2753)",
+                      "相关性没有建模" in md1 and "保证金" in md1)
+                _degtl = json.loads(json.dumps(p1))
+                _degtl["capital_two_legs"] = {
+                    "present": False,
+                    "note": "两腿分配面未产出（缺面不读 0）"}
+                _mdtl = render_md(_degtl)
+                check("a missing two-leg face prints a refusal, never a split (r2753)",
+                      _fmt_cny(_tlp1.get("annual_cny")) not in _mdtl
+                      and "缺面不读 0" in _mdtl)
             # ---- r1828: the timing half.  A reader holding the action lines must be
             # able to read "today or tomorrow" on the same page, and must not be able to
             # read a cost that was measured on another bar.

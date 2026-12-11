@@ -59,6 +59,54 @@ def load(path):
         return json.load(f)
 
 
+def reading(path=None):
+    """The published split, read back by any other page (r2753).
+
+    Two pages must not divide the same two capacities by hand.  The order card and the
+    CEO one-pager both answer "where does N 元 go", and a second division is a second
+    ruler (r2740).  Returns None when the face is absent or carries no 20M row: the
+    caller says it cannot read it instead of printing a zero (缺面不读 0).
+    """
+    p = path or OUT_JSON
+    try:
+        d = load(p)
+    except (OSError, ValueError):
+        return None
+    at20 = d.get("at_20m") or {}
+    if at20.get("annual_cny") is None or at20.get("blended_pct") is None:
+        return None
+    ladder = []
+    for row in (d.get("ladder") or []):
+        try:
+            ladder.append({"capital_cny": float(row["capital_cny"]),
+                           "blended_pct": float(row["blended_pct"]),
+                           "annual_cny": float(row["annual_cny"]),
+                           "unplaced_cny": float(row.get("unallocated_cny") or 0.0),
+                           "binding_leg": row.get("binding_leg") or "?"})
+        except (KeyError, TypeError, ValueError):
+            continue
+    faces = d.get("faces") or {}
+    return {
+        "present": True,
+        "path": os.path.relpath(p, ROOT).replace("\\", "/"),
+        "generated": d.get("generated"),
+        "evidence_cutoff": d.get("evidence_cutoff"),
+        "capital_cny": float(at20["capital_cny"]),
+        "etf_cny": float(at20.get("etf_cny") or 0.0),
+        "basis_cny": float(at20.get("basis_cny") or 0.0),
+        "unplaced_cny": float(at20.get("unallocated_cny") or 0.0),
+        "blended_pct": float(at20["blended_pct"]),
+        "annual_cny": float(at20["annual_cny"]),
+        "binding_leg": at20.get("binding_leg") or "?",
+        "etf_rate_pct": faces.get("etf_rate_pct"),
+        "basis_rate_pct": faces.get("basis_rate_pct"),
+        "etf_cap_worst_cny": faces.get("etf_cap_worst_cny"),
+        "basis_cap_cny": faces.get("basis_cap_cny"),
+        "ladder": ladder,
+        "limits": list(d.get("limits") or []),
+    }
+
+
 def read_faces():
     """The two published rates and the two published capacities, by their own names."""
     etf_cap = load(ETF_FACE)
