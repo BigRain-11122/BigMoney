@@ -608,7 +608,6 @@
   "last_decisions_seen": "692fc771fb84a059",
   "last_decisions_sha": "1915b1bb5e78460c",
   "last_decisions_path": "subsidiaries/cph4/docs/decisions.md",
-  "last_decisions_path_note": "r2724: group tree restructured 2026-12-09; docs/decisions.md gone from origin/main, ledger now at subsidiaries/cph4/docs/decisions.md with identical bytes 256,527B sha16 1915b1bb5e78460c",
   "last_decisions_sha_method": "sha256 of origin blob bytes (git cat-file, no 2>&1)",
   "last_decisions_sha_note": "r1958 改为字节级真值（此前存的 c6f4989f… 是 PowerShell 字符串往返的伪哈希，r1911 判例族）；ID 集最新日 20261119 未变 | r2566: r2565 写入的 692fc771 是伪哈希（git log --all 全史无此 blob），回锚 origin blob 79e3083b85c1 | r2702: 集团仓 2026-12-09 两线重排，文件移到 subsidiaries/cph4/docs/decisions.md，新路径 origin blob 256,527B sha16 1915b1bb5e78460c；内容尾部仍为第 78 批 2026-11-19，零新决策行，换的只是路径",
   "last_decisions_tip_commit": "814eaf2387840fe3cc94a40113b8b682e8cb12c8",
@@ -2249,7 +2248,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2759,
+  "round_no": 2760,
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
@@ -4264,5 +4263,21 @@
     "next": "(a) run the open card dca_calendar_day_sensitivity (month-internal day offsets 1/5/10/15/20, spread <=1pp) -- it is the bank's only untaken question; (b) put the two sentences from this face on the LIVE page; (c) the ~520 chain legs still await a clean window, by family batch"
   },
   "delivery_r2757": "commit 13fd1f07e5 pushed; rev-list 0/0; four faces hit on origin tree -> local-behind-origin=0",
-  "r2759": "10e on the CEO page: two published faces quoted (money-weighted three arms + day-of-month), 10 r2759 selftest legs ALL PASS, check OK vs 54 faces, run rc0, prose census new=0; self-caught the 93.2% ratio-vs-median mixup and fixed it (follow-up commit b825853af1)"
+  "r2759": "10e on the CEO page: two published faces quoted (money-weighted three arms + day-of-month), 10 r2759 selftest legs ALL PASS, check OK vs 54 faces, run rc0, prose census new=0; self-caught the 93.2% ratio-vs-median mixup and fixed it (follow-up commit b825853af1)",
+  "r2760": {
+    "watermark": "GREEN (red=false lane=healthy, 16:24 face; pool_batch 0 / board_open 0 / local_batch 0)",
+    "s0": "machine_id=bm-c; fetch 0 ahead / 0 behind; orphan_face_probe orphans=0 py_faces=4 resident=1; repo_write_contention rc0 PEER_IDLE_ALIVE (4 hosts alive, none writing, 0 repo writers) -- BUT a second codely session (pid 45704, started 15:56:53) holds uncommitted r2760 work on four shared faces (ceo_live_usage.py / live_usage_day_words.py / behavior_guardrails.py / etf_book_beta_menu.py, written 15:59-16:14)",
+    "s1_smoke": "smoke_reuse_probe SMOKE_FINISHED 918 legs / 918 pass / 0 fail (2026-12-11T06:10:06) -- adopted as-is, no second suite started",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group decisions and orders re-read from origin/main after the structure move -- the canonical path is now subsidiaries/cph4/docs/decisions.md (256,527B, sha16 1915b1bb5e78460c == watermark) and subsidiaries/cph4/docs/orders.md (132,944B, sha16 c6db87dd324b78d9 == watermark) -> zero new rows, zero action; the old docs/*.md paths no longer exist on origin/main (local group tree is 830 commits behind the restructure); inbox unread 0",
+    "product": "scripts/etf_book_capacity_at_question.py -> results/etf_book_capacity_at_question.json + research/ETF_BOOK_CAPACITY_AT_QUESTION.md + qa/capacity-at-question-r2760.md; chain leg etf_book_capacity_at_question registered in Tools/s6_chain_bmc.py",
+    "product_read": "two capacity rulers sit on the shelf ~65x apart -- the money ruler keeps the rule ahead of pool equal weight out to 1e8 NAV (headroom 40.5x), the 1% participation ceiling calls only 1,533,888 deployable -- and the live ticket's own line reads 2,471,448. Priced at that exact NAV: rule cagr 6.81% / sharpe 0.845 / maxdd -13.26% / annual profit 168,306 CNY / +5.17pp vs pool EW / cost 13.19bp per side; flat arm at the same NAV 6.17% / 0.663, so the cash leg still pays 0.64pp and 0.18 Sharpe at the capacity line while trading 22% less. Required participation 1.6112% of ADV (worst leg 3.44%) -> verdict PARTICIPATION_CAP_BINDS_FIRST: what limits 2.47M is market participation, not profitability",
+    "verify": "selftest 13/13 ALL PASS; run rc0 (question NAV pulled from the ticket, not hard-coded); check CHECK OK verdict=PARTICIPATION_CAP_BINDS_FIRST required_cap=1.6112% headroom=40.5x; chain leg --only=etf_book_capacity_at_question 0.8s CHECK OK; py_compile rc0 on both files",
+    "self_caught": "(a) first version hard-coded 2,470,000 while the ticket's own line is 2,471,448 -- now the ticket drives the question and the constant is only a fallback flagged fallback=true; (b) run() then still passed the constant into build(), so the ticket branch never ran and the face printed source=argument -- caught by reading the artifact; (c) the dollars columns were unreachable for the no-data selftest until _dollars() was split out (L12/L13)",
+    "host_note": "multi-host law r1907 applied: a co-resident session holds uncommitted work on four shared faces, so this round only added NEW files plus one additive chain-leg registration; no shared face was edited, the full S6 chain was NOT re-driven (single named leg instead) and docs/live_usage/* was left to that session",
+    "s7": "state round_no 2759->2760 (2-space indent kept, LF kept, json.loads self-proof); heartbeat merge-only (epoch int, clock_read T-separated)",
+    "next": "(a) put the 1.61% participation line on the CEO page once the co-resident session releases docs/live_usage/; (b) the 12-name card still quotes 20M and needs its own 5% line per name; (c) register the smoke leg for this face (chain leg is in, smoke leg is not)"
+  },
+  "last_product_r2760": "results/etf_book_capacity_at_question.json",
+  "last_generated_r2760": "2026-12-11T16:34:58+08:00",
+  "group_docs_path_r2760": "subsidiaries/cph4/docs/ (old docs/*.md removed on origin/main)"
 }
