@@ -3760,6 +3760,14 @@ def main() -> int:
              "scripts/etf_book_premium_leak.py", ["selftest"]),
             ("product: etf_book_premium_leak (published premium and rank re-derived)",
              "scripts/etf_book_premium_leak.py", ["check"]),
+            # r2781: the board's own universe can shrink under a ticket without any face
+            # saying so. These legs pin the three readings that separate a fetch hole from
+            # a suspension (traded share, self-feeding verdict, ticket money) and re-derive
+            # the published counts from the same snapshot bytes.
+            ("product: etf_premium_universe_audit (a lost name traded that day or it did not)",
+             "scripts/etf_premium_universe_audit.py", ["selftest"]),
+            ("product: etf_premium_universe_audit (decay, coverage and verdict re-derived)",
+             "scripts/etf_premium_universe_audit.py", ["check"]),
             # r1464: the premium is paid per ticker but charged per index. The legs pin the
             # house-stripping (a 4-character house must not eat a letter of the label, and a
             # board that repeats houses must derive them by itself), the basket arithmetic,

@@ -1930,12 +1930,108 @@
    "decides": "「许可在两档之间冻结」是事实还是观测假象；以及地板生产者是否需要一个自报重算 bar 的字段",
    "data_ready": "results/etf_book_floor_ledger.json 14 行（2026-11-06..2026-12-11）+ 35 张日票 + data/exchange_calendar.csv",
    "raised_by": "r2779 的副产物：值换档日与台账写行日完全重合，无法从已发布面分开",
-   "status": "open",
+   "status": "queued",
    "proposed_by": "bm-c",
    "round": "r2779",
-   "queued_at": "2026-12-12T01:4x+08:00",
+   "queued_at": "2026-12-12T01:34:05+08:00",
    "power_note": "记账式读数，目标边际为零；判据是「这根时钟能不能被识别」。CLOCK_IS_THE_OBSERVATION 是合法答案，禁把观测日程读成重算节律（r2594：看起来有节律不是有节律）。"
+  },
+  {
+   "id": "premium_universe_self_feeding",
+   "question": "r2780 的红说 etf_book_premium_leak 读到 NO_IOPV_SNAPSHOT：这是写入顺序（等写手落盘即愈），还是板子本身丢了名字（等多久都不会有）？票面那 20% 无法定价的腿里，到底有没有藏入场溢价？",
+   "type": "operational_measurement",
+   "rule": "universe_decay",
+   "products": [
+    "data/etf_premium/snap/<session>.csv（24 场，2026-11-06..2026-12-11）",
+    "data/daily/<prefix><code>.csv（名字消失那场有没有成交）",
+    "results/etf_book_order/TICKET-2026-12-11.json（缺哪条腿、多少钱）"
+   ],
+   "params": {
+    "loss_rule": "消失名在消失那场有 daily bar = 市场上有它；无本地面板 = unknown，不是没成交",
+    "probe": "同一会话 sina tape 只读探针，不回写任何已发布快照",
+    "note": "只读；不重跑溢价面、不改快照、不选股"
+   },
+   "crit": {
+    "C1_writer_lag": "快照落盘时刻 vs 冒烟读取时刻",
+    "C2_decay": "每场丢失名数 + 其中当日有成交的比例",
+    "C3_ticket_money": "最新票面缺腿的金额与占比，探针读数的溢价/折价",
+    "C4_recoverable": "全部丢失名逐一问源：仍打印本场 tape 的份额"
+   },
+   "decides": "这条洞是等还是修；下一场取数会不会自己愈；票面 20% 的盲区里有没有钱",
+   "status": "answered",
+   "queued_at": "2026-12-12T02:36:22+08:00",
+   "answer": {
+    "verdict": "UNIVERSE_DECAY_IS_SELF_FEEDING",
+    "result": "results/etf_premium_universe_audit.json",
+    "page": "research/ETF_PREMIUM_UNIVERSE_DECAY.md",
+    "qa": "qa/premium-universe-decay-r2781.md",
+    "tool": "scripts/etf_premium_universe_audit.py",
+    "fix": "scripts/etf_premium_sina.py（批内重试 + 宇宙并集）",
+    "readings": {
+     "writer_lag": "last_ok_session 2026-12-11 @ 2026-12-12T01:48:16 vs smoke 00:06:35 = 1h42m",
+     "board_max": 1670,
+     "board_latest": 1509,
+     "decay_n": 161,
+     "decay_pct": 9.6407,
+     "loss_events": {
+      "2026-11-30": {
+       "lost": 1,
+       "traded": 0,
+       "note": "159528 停牌，合法"
+      },
+      "2026-12-08": {
+       "lost": 80,
+       "traded": 78,
+       "unknown": 1,
+       "untraded": 1
+      },
+      "2026-12-09": {
+       "lost": 80,
+       "traded": 79,
+       "unknown": 1
+      }
+     },
+     "recovered": 0,
+     "ticket_unpriced_cny": 80376.6,
+     "ticket_unpriced_share_pct": 20.0,
+     "probe_512040_premium_pct": -0.0488,
+     "probe_512040_premium_cny": -39.22,
+     "face_visible_premium_cny": 190.88,
+     "with_probe_total_premium_cny": 151.66,
+     "recoverable": "160/161 still print the session (99.38%); the one that does not is 159528, the legitimate 11-30 suspension"
+    },
+    "one_line": "两层数据洞：快照晚到 1h42m（会自愈）；回退宇宙从最新快照读，两个 80 名批次静默失败后再也不请求（1,670→1,509，161 名永久丢失，其中 160 名源今天仍打印）。票面 20% 无法定价的那条腿探针读 -0.05% 折价，洞不藏成本；修法=批内重试+宇宙并集，历史快照不重写。",
+    "what_it_does_not_claim": "不宣称丢批次的原因；不宣称 12-11 板子本应 1,669 行（另有未成交/无面板）；探针是同一会话另一时刻读数；下一场取数才验证名字回到板上。",
+    "wired": {
+     "chain_leg": "etf_premium_universe_audit_write / etf_premium_universe_audit (Tools/s6_chain_bmc.py, r2781; 558->560)",
+     "smoke_leg": "etf_premium_universe_audit selftest + check (smoke_test.py, r2781; 935 -> 936+2)"
+    }
+   }
+  },
+  {
+   "id": "premium_universe_restore_check",
+   "question": "并集宇宙上线后的第一场取数（2026-12-14，周一），160 个可回补名真正回到板子上的有几个？如果少了，逐名归因是「批次又失败」「新一场不再打印」还是「无本地面板」——并集是否足以让这条面不再靠运气，需要这一场来回答。",
+   "type": "operational_measurement",
+   "rule": "universe_restore",
+   "products": [
+    "data/etf_premium/snap/2026-12-14.csv（下一场板子）",
+    "results/etf_premium_universe_probe_all.json（160/161 仍打印的收据，asof 2026-12-12）",
+    "results/etf_premium_universe_audit.json（per-session 行数）"
+   ],
+   "params": {
+    "baseline": "max_n=1670 @ 2026-11-20; latest_n=1509 @ 2026-12-11",
+    "expected": "下一场 latest_n 应显著高于 1509；160 为源仍打印的上限",
+    "note": "只读下一场快照与探针收据；不重写历史、不重定价"
+   },
+   "crit": {
+    "C1_restore_share": "下一场 n 相对 160 可回补名的恢复份额",
+    "C2_unrestored_attribution": "未回补逐名归因（batch_failed / not_printed_now / no_panel）",
+    "C3_two_strikes": "连续两场未回补=修复判负，需第二刀（按批次核对 requested/answered）"
+   },
+   "decides": "宇宙修复是否收口；要不要把「批次 answered/requested」做成持久账本",
+   "status": "open",
+   "queued_at": "2026-12-12T02:36:22+08:00"
   }
  ],
- "updated": "2026-12-12T01:4x+08:00"
+ "updated": "2026-12-12T02:36+08:00"
 }

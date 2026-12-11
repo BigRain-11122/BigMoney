@@ -1,11 +1,11 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-11",
- "generated": "2026-12-12T01:29:39+08:00",
- "bank_items": 39,
- "queue_cells": 41,
+ "generated": "2026-12-12T02:37:27+08:00",
+ "bank_items": 41,
+ "queue_cells": 42,
  "counts": {
-  "ANSWERED": 36,
+  "ANSWERED": 38,
   "BLOCKED": 1,
   "IN_FLIGHT": 1,
   "UNTAKEN": 1
@@ -14,9 +14,9 @@
   "has_work_to_take": true,
   "untaken": 1,
   "in_flight": 1,
-  "answered": 36,
+  "answered": 38,
   "answered_unproven": 0,
-  "read_as_in_flight_if_naive": 37
+  "read_as_in_flight_if_naive": 39
  },
  "rows": [
   {
@@ -467,16 +467,40 @@
    "id": "floor_refresh_cadence",
    "bank_status": "answered",
    "cell_status": "blocked",
+   "stale_cell": "blocked",
+   "state": "ANSWERED",
+   "verdict": "GAP_IS_A_FORWARD_LABEL",
+   "finished": null,
+   "result": "results/bench_floor_refresh_cadence.json",
+   "question": "r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date` 只有两个值——2026-11-11 与 2026-12-09。也就是说 11-12 到 12-08 这 21 个交易日里，权限地板一次都没有重测，而这期间规则值 `k_rule` 变了两次（0.460253→0.458463→0.45663）。这 21 天账面持有的是 12-09 那一次的决定：是节律本来如此（地板按周/月重测，不是按日），还是刷新腿断了、票面在用一个陈旧的授权？如果是后者，这一个月少投的本金按书本 10.35% 算是多少？以及：地板一旦冻结，是持续少投（可量化），还是会在下一次重测时一次性补回（不可量化）？",
+   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+  },
+  {
+   "id": "permit_value_clock_identifiability",
+   "bank_status": "queued",
+   "cell_status": "blocked",
    "stale_cell": null,
    "state": "IN_FLIGHT",
    "verdict": null,
    "finished": null,
-   "result": "results/bench_floor_refresh_cadence.json",
-   "question": "r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date` 只有两个值——2026-11-11 与 2026-12-09。也就是说 11-12 到 12-08 这 21 个交易日里，权限地板一次都没有重测，而这期间规则值 `k_rule` 变了两次（0.460253→0.458463→0.45663）。这 21 天账面持有的是 12-09 那一次的决定：是节律本来如此（地板按周/月重测，不是按日），还是刷新腿断了、票面在用一个陈旧的授权？如果是后者，这一个月少投的本金按书本 10.35% 算是多少？以及：地板一旦冻结，是持续少投（可量化），还是会在下一次重测时一次性补回（不可量化）？",
+   "result": "results/bench_permit_value_clock_identifiability.json",
+   "question": "r2779 把标签那一层解掉之后，还剩第三根时钟没定性：permitted_k 这根值自己在 25 个交易日里换过 4 档（0.393073 → 0.432195 → 0.435003 → 0.431646 → 0.402137），换档日 11-11 / 11-20 / 11-30 / 12-09 正好都是地板台账写过行的日子（间隔 7/6/7 个交易日）。问题是：这说明许可值有一条自己的重算节律，还是说它只是在「观察它的那只眼睛睁开时」才被记下来——即值的变化与台账的观测日程不可分？如果是后者，那么「许可在两档之间冻结」这句话是事实还是观测假象？以及：能不能从已发布面里把这两根时钟分开，还是必须让生产者在签发时自报重算 bar？",
    "evidence": null
   },
   {
-   "id": "permit_value_clock_identifiability",
+   "id": "premium_universe_self_feeding",
+   "bank_status": "answered",
+   "cell_status": null,
+   "stale_cell": null,
+   "state": "ANSWERED",
+   "verdict": "UNIVERSE_DECAY_IS_SELF_FEEDING",
+   "finished": null,
+   "result": null,
+   "question": "r2780 的红说 etf_book_premium_leak 读到 NO_IOPV_SNAPSHOT：这是写入顺序（等写手落盘即愈），还是板子本身丢了名字（等多久都不会有）？票面那 20% 无法定价的腿里，到底有没有藏入场溢价？",
+   "evidence": "inline answer + 3/3 evidence file(s) on disk"
+  },
+  {
+   "id": "premium_universe_restore_check",
    "bank_status": "open",
    "cell_status": null,
    "stale_cell": null,
@@ -484,7 +508,7 @@
    "verdict": null,
    "finished": null,
    "result": null,
-   "question": "r2779 把标签那一层解掉之后，还剩第三根时钟没定性：permitted_k 这根值自己在 25 个交易日里换过 4 档（0.393073 → 0.432195 → 0.435003 → 0.431646 → 0.402137），换档日 11-11 / 11-20 / 11-30 / 12-09 正好都是地板台账写过行的日子（间隔 7/6/7 个交易日）。问题是：这说明许可值有一条自己的重算节律，还是说它只是在「观察它的那只眼睛睁开时」才被记下来——即值的变化与台账的观测日程不可分？如果是后者，那么「许可在两档之间冻结」这句话是事实还是观测假象？以及：能不能从已发布面里把这两根时钟分开，还是必须让生产者在签发时自报重算 bar？",
+   "question": "并集宇宙上线后的第一场取数（2026-12-14，周一），160 个可回补名真正回到板子上的有几个？如果少了，逐名归因是「批次又失败」「新一场不再打印」还是「无本地面板」——并集是否足以让这条面不再靠运气，需要这一场来回答。",
    "evidence": null
   }
  ],

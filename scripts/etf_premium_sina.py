@@ -36,6 +36,8 @@ HEADERS = {"Referer": "https://finance.sina.com.cn/",
            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
 BATCH = 80          # symbols per request; the endpoint tolerates ~100
 THROTTLE_S = 0.4    # between batches -- this is a fallback, not a scraping job
+RETRIES = 1         # r2781: one silent batch failure used to cost 80 names forever
+RETRY_SLEEP_S = 1.2 # between attempts on the same batch; the endpoint is rate-limited
 
 
 def sina_symbol(code: str):
@@ -119,37 +121,70 @@ def split_nav(payload: str):
     return name, nav_today, nav_prev, session, chg, check
 
 
-def sina_board(codes, batch=BATCH, throttle=THROTTLE_S, getter=None):
+def sina_board(codes, batch=BATCH, throttle=THROTTLE_S, getter=None,
+               retries=RETRIES, retry_sleep=RETRY_SLEEP_S):
     """Batch-read quotes and NAVs -> DataFrame(code, name, price, amount, session, nav).
 
     `getter(symbols)` returns the raw response text; injected so the selftest never
     touches the network. Rows the source did not answer stay missing -- an absent
     quote is a hole in the reading, never a zero.
+
+    r2781: a failed batch is retried before it is accepted as a hole.  On 2026-12-08
+    and again on 12-09 exactly one 80-symbol batch failed silently (the names traded
+    that day -- their daily bars exist), and because the fallback universe is read
+    from the newest snapshot, those 160 names could never be requested again.  A
+    retry is the cheap half of the repair; `universe_codes` is the other half.
     """
     getter = getter or _get
     syms = [s for s in (sina_symbol(c) for c in codes) if s]
     quotes, navs = {}, {}
+    failed = []
     for i in range(0, len(syms), batch):
         chunk = syms[i:i + batch]
         # The NAV endpoint is addressed by bare code (`fu_510300`), not by the quote's
         # exchange-prefixed symbol -- one request still carries both markets.
         nav_syms = ["fu_" + s[2:] for s in chunk]
-        try:
-            text = getter(chunk)
-        except Exception as exc:                                  # noqa: BLE001
-            print("batch %d failed: %s: %s" % (i // batch, type(exc).__name__, str(exc)[:120]))
+        text = None
+        for attempt in range(retries + 1):
             try:
-                navs.update(parse_quote(getter(nav_syms)))
-            except Exception:                                     # noqa: BLE001
-                pass
+                text = getter(chunk)
+                break
+            except Exception as exc:                              # noqa: BLE001
+                if attempt >= retries:
+                    print("batch %d failed after %d attempt(s): %s: %s"
+                          % (i // batch, attempt + 1, type(exc).__name__, str(exc)[:120]))
+                    failed.append({"batch": i // batch, "kind": "quote", "n": len(chunk)})
+                else:
+                    time.sleep(retry_sleep)
+        if text is None:
+            # still read the NAVs: a quote failure must not also erase the denominators
+            for attempt in range(retries + 1):
+                try:
+                    navs.update(parse_quote(getter(nav_syms)))
+                    break
+                except Exception:                                 # noqa: BLE001
+                    if attempt >= retries:
+                        failed.append({"batch": i // batch, "kind": "nav", "n": len(chunk)})
+                    else:
+                        time.sleep(retry_sleep)
             continue
         quotes.update(parse_quote(text))
-        try:
-            navs.update(parse_quote(getter(nav_syms)))
-        except Exception as exc:                                  # noqa: BLE001
-            print("nav batch %d failed: %s" % (i // batch, str(exc)[:100]))
+        for attempt in range(retries + 1):
+            try:
+                navs.update(parse_quote(getter(nav_syms)))
+                break
+            except Exception as exc:                              # noqa: BLE001
+                if attempt >= retries:
+                    print("nav batch %d failed after %d attempt(s): %s"
+                          % (i // batch, attempt + 1, str(exc)[:100]))
+                    failed.append({"batch": i // batch, "kind": "nav", "n": len(chunk)})
+                else:
+                    time.sleep(retry_sleep)
         if throttle and i + batch < len(syms):
             time.sleep(throttle)
+    if failed:
+        print("board: %d failed batch(es) persist after retry -> %d name(s) stay missing"
+              % (len(failed), sum(f["n"] for f in failed)))
     rows = []
     for code, sym in ((str(c).zfill(6), sina_symbol(c)) for c in codes):
         if not sym:
@@ -229,18 +264,50 @@ def target_only(df, target):
     return df[mask].copy(), df[~mask].copy()
 
 
+def universe_codes(snap_dir=SNAP_DIR):
+    """Every code this lane has ever published a snapshot for -> (codes, n_files).
+
+    r2781: the universe used to be `the newest snapshot's codes`.  A single dropped
+    batch therefore deleted its 80 names from every later request: the snapshot lost
+    them, the next universe was read from that snapshot, and nothing could ever ask
+    for them again (2026-12-08 and 12-09 each lost one batch, 160 names in total, and
+    512040 sat in the 12-08 batch while its daily bar printed on every later session).
+    The union over the snapshots on disk is the smallest universe that cannot forget a
+    name on its own; a name the source no longer prints simply stays missing -- an
+    absent row, never a zero.
+    """
+    codes = set()
+    files = 0
+    if os.path.isdir(snap_dir):
+        for n in sorted(os.listdir(snap_dir)):
+            if not n.endswith(".csv"):
+                continue
+            p = os.path.join(snap_dir, n)
+            try:
+                if os.path.getsize(p) <= 0:
+                    continue
+                df = pd.read_csv(p, usecols=["code"], dtype={"code": str})
+            except Exception:                                     # noqa: BLE001
+                continue
+            files += 1
+            codes.update(df["code"].astype(str).str.zfill(6))
+    return sorted(codes), files
+
+
 def board_for_session(target, **kw):
     """The board sina is printing, checked to be `target` -> (frame, source name).
 
-    The universe comes from the newest local snapshot: this is a fallback for a session
-    the lane already knows the membership of, not a discovery mechanism. If sina's own
-    session field disagrees with the session we were asked for, that is a refusal -- the
-    alternative is filing one day's tape under another day's name.
+    The universe is the union of every snapshot on disk (r2781) -- this is a fallback
+    for a session the lane already knows the membership of, not a discovery mechanism.
+    If sina's own session field disagrees with the session we were asked for, that is a
+    refusal -- the alternative is filing one day's tape under another day's name.
     """
-    _sess, _path, snap = newest_snapshot()
-    if snap is None or not len(snap):
+    codes, n_files = universe_codes()
+    if not codes:
         raise RuntimeError("no local snapshot to define the universe")
-    codes = list(snap["code"].astype(str).str.zfill(6))
+    _sess, _path, _snap = newest_snapshot()
+    print("fallback universe: %d code(s) from %d snapshot file(s), newest %s"
+          % (len(codes), n_files, _sess))
     df = board_frame(codes, **kw)
     df, off = target_only(df, target)
     seen = (sorted({str(d) for d in off["数据日期"].dropna()})
@@ -382,6 +449,43 @@ def _selftest():
     empty_keep, all_off = target_only(mixed, "2026-12-01")
     leg("target_only: a board with no target rows comes back empty (the caller refuses)",
         len(empty_keep) == 0 and len(all_off) == 2)
+
+    # r2781: a batch that fails once is retried, and a batch that keeps failing stays a
+    # hole.  Two legs, because the repair must change neither side of that contract.
+    calls = {"n": 0}
+
+    def flaky(syms):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise OSError("connection reset")
+        return "\n".join('var hq_str_%s="%s";' % (s, fixture[s]) for s in syms if s in fixture)
+
+    df2 = sina_board(["510300", "159915"], getter=flaky, retries=1, retry_sleep=0,
+                     throttle=0)
+    leg("retry: one failed batch is re-read instead of costing its names",
+        calls["n"] == 3 and pd.notna(df2.loc[0, "price"]) and pd.notna(df2.loc[1, "price"]))
+
+    def always_fail(syms):
+        raise OSError("still down")
+
+    df3 = sina_board(["510300"], getter=always_fail, retries=1, retry_sleep=0, throttle=0)
+    leg("retry: a batch that keeps failing leaves a missing row, never a zero",
+        len(df3) == 1 and pd.isna(df3.loc[0, "price"]) and pd.isna(df3.loc[0, "premium_pct"]))
+
+    # r2781: the universe is the union of the snapshots on disk, so a name lost by one
+    # bad day can be asked for again tomorrow.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        pd.DataFrame({"code": ["510300", "512040"], "price": [1.0, 1.0]}).to_csv(
+            os.path.join(td, "2026-12-07.csv"), index=False)
+        pd.DataFrame({"code": ["510300"], "price": [1.0]}).to_csv(
+            os.path.join(td, "2026-12-08.csv"), index=False)
+        uni, nfiles = universe_codes(td)
+        leg("universe: a code dropped from the newest snapshot is still in the universe",
+            uni == ["510300", "512040"] and nfiles == 2)
+        leg("universe: the newest snapshot alone would have forgotten it",
+            "512040" not in pd.read_csv(os.path.join(td, "2026-12-08.csv"),
+                                        dtype={"code": str})["code"].tolist())
 
     print("selftest: %d/%d PASS" % (ok, total))
     return 0 if ok == total else 1

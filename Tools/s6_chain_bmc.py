@@ -1581,6 +1581,15 @@ LEGS = [
     # writes exactly one snapshot per session and never files an intraday board as the
     # close. <1s when it no-ops; one spot-board pull when it fires.
     ("etf_premium", ["python", "scripts/etf_premium_face.py", "fetch"]),
+    # r2781: the fallback board is fetched in 80-symbol batches; one silently failed on
+    # 2026-12-08 and one on 12-09, and because the fetch universe was read from the
+    # NEWEST snapshot, those 160 names could never be requested again (1,670 -> 1,509).
+    # The code repair lives in etf_premium_sina (retry + union universe); this leg keeps
+    # the receipt, so the next decay is visible the day it happens instead of through a
+    # red smoke leg days later. Offline, ~2s; `check` re-derives the counts from the
+    # same snapshot bytes and names STALE when the board moves under it.
+    ("etf_premium_universe_audit_write",
+     ["python", "scripts/etf_premium_universe_audit.py", "run", "--probe"]),
     # r1175: the book publishes an annual return and a drawdown, and never what a bad
     # open costs. Two legs answer that, and the ORDER matters: the contamination face
     # runs first because the shock face quotes it (one reader, E270) -- behind it, the
@@ -2762,6 +2771,11 @@ LEGS = [
     # from the ticket's own bar and that session's IOPV (0.3s, no repricing).
     ("premium_leak",
      ["python", "scripts/etf_book_premium_leak.py", "check"]),
+    # r2781: `NO_IOPV_SNAPSHOT` was answered as "data plane" two layers deep -- a late
+    # session writer (heals) and a self-feeding fallback universe (does not). This leg
+    # sits behind the writer above so the audit always reads the board the day produced.
+    ("etf_premium_universe_audit",
+     ["python", "scripts/etf_premium_universe_audit.py", "check"]),
     # r1510: premium_leak prices ONE board. Two boards are on disk now and nothing joined
     # them, so "is the toll on this sheet getting cheaper or dearer" had no artifact. `check`
     # re-derives every published rate/Cny/total from the two faces and refuses drift (0.1s).
