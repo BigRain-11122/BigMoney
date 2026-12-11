@@ -1265,6 +1265,16 @@ LEGS = [
     ("industry_neutral_reversal_panel",
      ["python", "scripts/stock_industry_neutral_reversal.py", "panel-check"],
      ["python", "scripts/stock_industry_neutral_reversal.py", "run"]),
+    # r2747: the delivery card is quoted at a 20M floor while its own published
+    # capacity is 9.12M -- the card bank wrote the missing question down (r2746) and
+    # this face prices it on the card's own ruler: per-decision |dw|/ADV20 on the
+    # 12-name / R20 / 8%-vol book, the all-decisions MINIMUM (the card asks for the
+    # min, the frontier publishes a p90), and the k=5 square-root toll at 20M.
+    # Its check is cheap (input fingerprints + internal arithmetic); the run is a
+    # full engine replay and stays in the pool's cadence, not in a 10-minute round.
+    ("card12_capacity_toll",
+     ["python", "scripts/etf_book_card12_capacity_toll.py", "check"],
+     ["python", "scripts/etf_book_card12_capacity_toll.py", "run"]),
     # r1921: the supply floor refused four candidates with one sentence -- "phase spread wider
     # than the distance to the line" -- measured on FIVE weekly starts, and nothing had ever
     # asked whether five is enough. This face deepens the same generator (same anchor, same

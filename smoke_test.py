@@ -18465,6 +18465,15 @@ def _finish() -> int:
             # disagrees with itself" (r2611/r2475 family).
             ("the reversal face can tell a moved panel from a broken ruler",
              [sys.executable, "scripts/stock_industry_neutral_reversal.py", "--selftest"]),
+            # r2747: the 20M floor is quoted on the delivery card, and this face asks
+            # whether the card's own book can carry it -- the all-decisions minimum of
+            # |dw|/ADV20 (the frontier publishes a p90, the card asks for the min) and
+            # the k=5 toll at 20M. The smoke leg runs its selftest: the 20 legs pin the
+            # quantile split, the diag->trade identity, the dropped-name exit, the
+            # capital linearity and the verdict table, so a reader that starts reading
+            # the wrong quantile goes red here instead of on a CEO page.
+            ("the card's own book answers the 20M floor on its own ruler",
+             [sys.executable, "scripts/etf_book_card12_capacity_toll.py", "--selftest"]),
             # r2703: the capacity ladder prices dropping 159569 at -0.02pp, but 1/84 is a
             # rate whose standard error is about its own size. This leg asks whether the
             # forward ledger keeps holding the dropped legs -- reading the held book

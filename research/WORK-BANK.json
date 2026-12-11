@@ -1303,13 +1303,35 @@
    },
    "target_edge_pp": 1.0,
    "decides": "(a) LIVE 页与交付卡是否继续按 2,000 万地板报价，还是改报实测容量上限；(b) 若这张卡在 2,000 万上不可成交，则 C1_capacity 那条 20M 地板只能由宽度路线承担，不能记在这张卡头上",
-   "status": "queued",
+   "status": "answered",
    "queued_at": "2026-12-11T11:1x+08:00",
    "proposed_by": "bm-c",
    "round": "r2746",
    "spawned_by": "results/etf_book_capacity_floor_gap.json + results/etf_book_live_size_provenance/SIZE-PROVENANCE.json",
    "power_note": "决策卡不是寻利卡：地板 20M 是 C1_capacity 的判据常量，而这张卡自己已发布的容量（5% ADV）只有 9,123,940 = 地板的 45.6%。唯一能翻案的方向是「卡在 20M 上其实还成交得动」，所以判据写成参与率与 toll 两档都不越线，而不是找到更大的钱；过不了就真能关掉这条宽度替代线。",
-   "judging_notes": "禁复用 etf_book_capacity_rule 的 5 名前沿当答案（那是 adopted 5 名书、它自己的引擎），也禁复用 etf_book_width_impact_toll 的 N35@20.8M（另一本书、另一宽度）。这一条量的是卡自己 12 名在 2,000 万上的参与率与年度 toll，且容量取全决策日最低值而非入场日单点。"
+   "judging_notes": "禁复用 etf_book_capacity_rule 的 5 名前沿当答案（那是 adopted 5 名书、它自己的引擎），也禁复用 etf_book_width_impact_toll 的 N35@20.8M（另一本书、另一宽度）。这一条量的是卡自己 12 名在 2,000 万上的参与率与年度 toll，且容量取全决策日最低值而非入场日单点。",
+   "answered_at": "2026-12-11T11:2x+08:00",
+   "answered_by": "bm-c",
+   "answered_round": "r2747",
+   "verdict": "FLOOR_BEYOND_THE_CARDS_OWN_RULER",
+   "answer": {
+    "evidence": "results/etf_book_card12_capacity_toll.json",
+    "script": "scripts/etf_book_card12_capacity_toll.py",
+    "qa": "qa/card12-capacity-toll-r2747.md",
+    "evidence_cutoff": "2026-12-10",
+    "capacity_all_decisions_cny_min_5pct": 6944444.44,
+    "capacity_p90_cny_5pct": 12019230.77,
+    "share_of_adv_at_20m": 0.144,
+    "share_of_adv_at_published_9123940": 0.06569237,
+    "toll_at_20m_k5_pp": -0.77,
+    "toll_at_20m_k10_pp": -1.53,
+    "toll_at_20m_k20_pp": -3.04,
+    "annual_toll_cny_at_20m_k5": -154000.0,
+    "published_ceiling_is": "a p90 reading on the UN-targeted 12-name book (9,157,509 rerun)",
+    "published_ceiling_all_days_min_cny": 6024096.39,
+    "decides_resolved": "LIVE 页/交付卡改按全决策日最低容量 6,944,444 元报价（或按 p90 12,019,231 元并标注典型日）；2,000 万地板在这本书上不成立，只能由宽度路线 N35@20.8M 承担",
+    "judging": "H1 FAIL / H2 PASS / H3 FAIL / H4 PASS；卡闸在系数上不稳健（k=10 已越 1.5pp）"
+   }
   }
  ],
  "updated": "2026-12-11T11:1x+08:00"
