@@ -228,6 +228,13 @@ ETF_CAPACITY_REL = "results/etf_book_capacity_edge.json"
 # r1827: the same question asked of THIS ticket's own five names and its own amounts
 ETF_CAPACITY_SIZE_JSON = os.path.join(ROOT, "results", "etf_book_capacity_at_size.json")
 ETF_CAPACITY_SIZE_REL = "results/etf_book_capacity_at_size.json"
+# r2756: the at-size face answers "does THIS order fit"; the capacity the 5-name ticket
+# prints is a MEDIAN-day reading of the year gate's own ruler.  r2755 walked that rule
+# across every decision day (results/etf_book_live5_capacity_quantiles.json); the ticket
+# carries the line, this page did not.  Read-only: quoted as published, never re-based.
+ETF_LIVE5_CAP_DAYS_JSON = os.path.join(ROOT, "results",
+                                       "etf_book_live5_capacity_quantiles.json")
+ETF_LIVE5_CAP_DAYS_REL = "results/etf_book_live5_capacity_quantiles.json"
 # r1828: the sheet says what to do today but never whether today is the cheap day.
 # results/etf_book_do_or_wait.json has priced that question on the panel (k-bar
 # ladder vs the ticket's own permission); the page quotes it, never recomputes it.
@@ -2717,6 +2724,46 @@ def _etf_capacity_at_size_face():
     }
 
 
+def _etf_live5_capacity_days_face():
+    """r2756: the capacity the 5-name ticket prints is a MEDIAN-day number.
+
+    The order card now carries r2755's line ("this number is executable on 22.7 % of
+    decision days"); the only page the CEO opens printed nothing, so a reader could
+    price the ticket's capacity as if every session could fill it.  Read-only: the
+    three rulers (median day / nine-in-ten day / recent all-decision minimum) travel
+    with their own names, and the face is refused when it was measured on another bar
+    (r1830 family: a number travels with its ruler).  A missing face is a reason,
+    never a zero.
+    """
+    d = _read_json(ETF_LIVE5_CAP_DAYS_JSON)
+    if not d:
+        return {"present": False,
+                "note": "容量日口径面未产出（缺面不读 0；缺面不等于「每天都能做」）"}
+    printed = d.get("printed") or {}
+    if printed.get("capacity_cny") is None:
+        return {"present": False, "note": "容量日口径面没有票面读数（不印半张尺子）"}
+    recent = (d.get("recent") or {}).get("window_250") or {}
+    return {
+        "present": True,
+        "file": ETF_LIVE5_CAP_DAYS_REL,
+        "generated": d.get("generated"),
+        "evidence_cutoff": d.get("evidence_cutoff"),
+        "n_days": d.get("n_days"),
+        "verdict": d.get("verdict"),
+        "printed_cny": printed.get("capacity_cny"),
+        "reachable_share": printed.get("reachable_share_of_days"),
+        "days_in_twenty": printed.get("days_in_twenty"),
+        "percentile_rank": printed.get("percentile_rank_of_history"),
+        "nine_in_ten_cny": d.get("nine_in_ten_cny"),
+        "median_day_cny": d.get("median_day_cny"),
+        "every_day_cny": d.get("every_day_cny"),
+        "recent_nine_in_ten_cny": recent.get("nine_in_ten_cny"),
+        "recent_every_day_cny": recent.get("every_day_cny"),
+        "recent_first_day": recent.get("first_day"),
+        "recent_n_days": recent.get("n_days"),
+    }
+
+
 def _two_legs_face():
     """r2753: where a given capital goes, on the two legs that are already verified.
 
@@ -4195,6 +4242,9 @@ def build_payload(day: str) -> dict:
         "etf_premium_gate": _etf_premium_gate_face(_eo_face.get("bar")),
         "etf_capacity": _etf_capacity_face(),
         "etf_capacity_at_size": _etf_capacity_at_size_face(),
+        # r2756: the ticket's printed capacity is a median-day reading of the year
+        # gate's ruler; this face carries the share of days it is executable on.
+        "etf_live5_capacity_days": _etf_live5_capacity_days_face(),
         # r2749: the card's own book, on the card's own all-decision ruler.  The two
         # faces above price THIS ticket's five names at THIS size; the floor the desk
         # is quoted (20,000,000) is priced by this one, and only this one.
@@ -5595,6 +5645,54 @@ def render_md(p: dict) -> str:
         L.append("    - 出处：`{}`（盘口 {}·计价截止 {}）".format(
             ETF_CAPACITY_REL, str(_cap.get("session") or "未标")[:10],
             str(_cap.get("evidence_cutoff") or "未标")[:10]))
+    # ---- r2756: the capacity the 5-name ticket prints (5 x 5 % x weakest median ADV)
+    # is a MEDIAN-day reading, and the ticket now says so.  The page printed nothing,
+    # so a reader could read that number as "every session".  Quote the face's own
+    # three rulers and put today's money against the two EXECUTABLE ones -- never
+    # against the median, which is by construction half the days.
+    _l5 = p.get("etf_live5_capacity_days") or {}
+    _l5_bar_ok = (not _l5.get("evidence_cutoff") or not eo.get("bar")
+                  or str(_l5.get("evidence_cutoff"))[:10] == str(eo.get("bar"))[:10])
+    if _l5.get("present") and _l5_bar_ok:
+        _l5_share = _l5.get("reachable_share")
+        L.append("  - **这本书的 5 个位置能吸收多少钱**（5% 参与率·年闸同一把尺子·"
+                 "不是上面那条 1% 闸线）：票面 **¥{}** 是**中位日**读数——{} 个决策日里"
+                 "只有 **{:.1f}%**（20 天里约 {} 天）做得到；九成日子 **¥{}**；"
+                 "贴执行的下限取**近 {} 个决策日的最低 ¥{}**。".format(
+                     _fmt_cny(_l5.get("printed_cny")),
+                     int(_l5.get("n_days") or 0),
+                     100.0 * float(_l5_share or 0.0),
+                     "%.1f" % float(_l5.get("days_in_twenty") or 0.0),
+                     _fmt_cny(_l5.get("nine_in_ten_cny")),
+                     int(_l5.get("recent_n_days") or 0),
+                     _fmt_cny(_l5.get("recent_every_day_cny"))))
+        _l5_sp = eo.get("spent_cny")
+        if (_l5_sp and _l5.get("nine_in_ten_cny")
+                and _l5.get("recent_every_day_cny")):
+            L.append("    - 把今天这单放上去：投出去的 **¥{}** 是九成日子那档的 "
+                     "**{:.1f}%**、是近窗最低那天的 **{:.1f}%**——这一行说的是"
+                     "**装得下**，不是**该下**。".format(
+                         _fmt_cny(_l5_sp),
+                         100.0 * float(_l5_sp) / float(_l5["nine_in_ten_cny"]),
+                         100.0 * float(_l5_sp) / float(_l5["recent_every_day_cny"])))
+        L.append("    - 三种日子是三个口径，不能互相替换：中位日（票面）/ 九成日子（p10）"
+                 "/ 近窗全决策日最低（贴执行下限）；全史最低 ¥{} 落在早年薄盘的日子，"
+                 "只作历史说明，不当今天的下限。".format(
+                     _fmt_cny(_l5.get("every_day_cny"))))
+        L.append("    - 出处：`{}`（生产者 `scripts/etf_book_live5_capacity_quantiles.py`·"
+                 "generated {}·cutoff {}·本页只读不重算·判词 `{}`）".format(
+                     _l5.get("file"), _l5.get("generated") or "未标",
+                     _l5.get("evidence_cutoff") or "未标",
+                     _l5.get("verdict") or "未标"))
+    else:
+        if _l5.get("present"):
+            _l5_note = ("容量日口径面量的是 {} 的日子，与这一页票面的 {} 不是同一天"
+                        "——今天不印这个数".format(
+                            str(_l5.get("evidence_cutoff") or "未标")[:10],
+                            str(eo.get("bar") or "未标")[:10]))
+        else:
+            _l5_note = _l5.get("note") or "容量日口径面未产出（缺面不读 0）"
+        L.append("  - **这本书的 5 个位置能吸收多少钱**：{}".format(_l5_note))
     # ---- r2749: everything above is about THIS ticket (¥100 万 on five names).  The
     # card the desk is handed quotes a 20,000,000 floor, and r2747 measured that floor
     # on the card's own twelve-name book: the all-decision minimum is 34.7 % of it.
@@ -8620,6 +8718,54 @@ def selftest() -> int:
                 check("a missing two-leg face prints a refusal, never a split (r2753)",
                       _fmt_cny(_tlp1.get("annual_cny")) not in _mdtl
                       and "缺面不读 0" in _mdtl)
+            # ---- r2756: the capacity the ticket prints is a MEDIAN-day number.  Pin
+            # that the three rulers reach the page under their own names, that today's
+            # money is measured against the executable ones (never the median), and
+            # that a face on another bar is refused rather than re-based.  Refusals are
+            # scoped to their own line (r2082: a number elsewhere on the page is not
+            # evidence about this block).
+            _l5p1 = p1.get("etf_live5_capacity_days") or {}
+            if not _l5p1.get("present"):
+                print("  [SKIP] live5 capacity day-quantiles: the face is absent")
+            else:
+                def _l5_line(md):
+                    return next((ln for ln in md.splitlines()
+                                 if "这本书的 5 个位置能吸收多少钱" in ln), "")
+                check("the ticket's capacity is labelled by the kind of day it needs (r2756)",
+                      _fmt_cny(_l5p1.get("printed_cny")) in _l5_line(md1)
+                      and _fmt_cny(_l5p1.get("nine_in_ten_cny")) in _l5_line(md1)
+                      and _fmt_cny(_l5p1.get("recent_every_day_cny")) in _l5_line(md1))
+                check("the share of days is printed with its denominator (r2756)",
+                      "{:.1f}%".format(
+                          100.0 * float(_l5p1.get("reachable_share") or 0.0)) in _l5_line(md1)
+                      and str(int(_l5p1.get("n_days") or 0)) in _l5_line(md1))
+                _l5sp1 = _eo1.get("spent_cny")
+                if _l5sp1 and _l5p1.get("nine_in_ten_cny") and _l5p1.get("recent_every_day_cny"):
+                    check("today's money is measured against the executable day, not "
+                          "the median (r2756)",
+                          "{:.1f}%".format(
+                              100.0 * float(_l5sp1) / float(_l5p1["nine_in_ten_cny"])) in md1
+                          and "{:.1f}%".format(
+                              100.0 * float(_l5sp1)
+                              / float(_l5p1["recent_every_day_cny"])) in md1)
+                check("the three rulers are named as not interchangeable (r2756)",
+                      "三种日子是三个口径" in md1 and "贴执行下限" in md1)
+                _degl5 = json.loads(json.dumps(p1))
+                _degl5["etf_live5_capacity_days"] = {
+                    "present": False, "note": "容量日口径面未产出（缺面不读 0）"}
+                _mdl5 = render_md(_degl5)
+                check("a missing day-quantile face prints a refusal, never the "
+                      "printed number (r2756)",
+                      "缺面不读 0" in _l5_line(_mdl5)
+                      and _fmt_cny(_l5p1.get("printed_cny")) not in _l5_line(_mdl5))
+                _degbarl5 = json.loads(json.dumps(p1))
+                _bl5 = dict(_degbarl5.get("etf_live5_capacity_days") or {})
+                _bl5["evidence_cutoff"] = "1999-01-01"
+                _degbarl5["etf_live5_capacity_days"] = _bl5
+                _mdbarl5 = render_md(_degbarl5)
+                check("a day-quantile face on another bar is refused, not re-based (r2756)",
+                      "不是同一天" in _l5_line(_mdbarl5)
+                      and _fmt_cny(_l5p1.get("printed_cny")) not in _l5_line(_mdbarl5))
             # ---- r1828: the timing half.  A reader holding the action lines must be
             # able to read "today or tomorrow" on the same page, and must not be able to
             # read a cost that was measured on another bar.
