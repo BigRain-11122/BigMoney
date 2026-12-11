@@ -63,6 +63,10 @@ STRESS_WINDOWS = (1, 5, 20)
 # page (the writer line) so it cannot be mistaken for the owner writing.
 MACHINE = os.path.join(BASE, "fleet", "machine.json")
 HOST = "bm-a"
+# r2760: the reader who adds money every month asks a second question the ticket never
+# answered -- "which day do I send it". The answer belongs to guardrail one
+# (research/BEHAVIOR_GUARDRAILS.md) and was measured on this same book; the page quotes it.
+DCA_DAY_JSON = os.path.join(PATHS.results_dir, "etf_book_dca_day_offset.json")
 
 
 def machine_id():
@@ -214,6 +218,45 @@ def delivery_face(page_asof=None, path=HITRATE_JSON, horizon=DELIVERY_HORIZON):
             "on_page_bar": (page_asof is not None
                             and str(bar or "") == str(page_asof)),
             "tiers": tiers}
+
+
+def contribution_face(path=DCA_DAY_JSON):
+    """Which day of the month the monthly contribution lands on -- measured, not asserted.
+
+    r2760. Guardrail one pins the contribution to a calendar day; r2758 measured whether
+    that day earns anything (five within-month offsets, same book, same starts) and the
+    answer was no. The reading is owned by the guardrail face, so this page quotes it
+    verbatim: a re-burn changes the sentence, and a reading struck on another book is
+    printed as a mismatch rather than passed off as this ticket's answer (r2543 family).
+
+    Absent face -> None; the page then says it has no number, never "the day does not matter".
+    """
+    try:
+        with open(path, encoding="utf-8") as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict):
+        return None
+    book = ((d.get("criteria") or {}).get("book")) or ""
+    if not book.startswith("bond-free, n_hold=5, rebal=20, vol_target=0.08"):
+        return {"mismatch": True, "book": book or "?",
+                "source": os.path.relpath(path, BASE).replace(os.sep, "/")}
+    crit = d.get("criteria") or {}
+    cash = d.get("cash_path") or {}
+    return {"source": os.path.relpath(path, BASE).replace(os.sep, "/"),
+            "cutoff": d.get("evidence_cutoff"),
+            "n_starts": d.get("n_starts"),
+            "offsets": {str(k): float(v)
+                        for k, v in (d.get("median_irr_pct_by_offset") or {}).items()},
+            "spread_pp": d.get("median_irr_spread_pp"),
+            "spread_line_pp": crit.get("H1_median_irr_spread_pp_max"),
+            "gap_pp": crit.get("gap_pp"),
+            "max_gap_pp": d.get("max_gap_pp"),
+            "share_starts_gap_gt_2pp": d.get("share_starts_gap_gt_2pp"),
+            "cash_median_scale": cash.get("median_scale"),
+            "cash_median_weight": cash.get("median_cash_weight"),
+            "verdict": d.get("verdict")}
 
 
 def ceo_page_face(asof, doc_dir=CEO_DIR):
@@ -448,7 +491,7 @@ def caveats_list():
 
 
 def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None, writer=None,
-           delivery=None):
+           delivery=None, contribution=None):
     # r1684: the page used to open with "今天的票" while every price on it was struck on the
     # decision bar -- the 11-06 page said 今天 over a 10-14 book, sixteen sessions stale and
     # four sessions past the rebalance that should have replaced it. A ticket is the one paper
@@ -550,6 +593,35 @@ def render(menu, asof, dec_bar, nav, caveats, recon=None, staleness=None, writer
             L += ["", "> 这张表只有 **%.2f** 个独立前瞻窗（门槛 %.0f）——点估计这么来的，"
                   "撑不起「谁更准」的定论；但它足以否掉「票面 β 就是会到手」（r2520/r2537）。"
                   % (float(eff), float(need))]
+    # r2760: the monthly-contribution question, answered from the face that measured it.
+    L += ["", "## 每月加钱投哪一天（定投日）", ""]
+    if contribution == "absent":
+        L += ["> 注：定投日面（`%s`）不在盘上，这一节不给数——不是「哪一天都一样」。"
+              % os.path.relpath(DCA_DAY_JSON, BASE).replace(os.sep, "/"), ""]
+    elif isinstance(contribution, dict) and contribution.get("mismatch"):
+        L += ["> 注意：盘上那张定投日面量在**另一本书**上（`%s`），与本页的票不是同一本，"
+              "这一节因此不给数（r2543：两把尺子不能拼成一句话）。"
+              % (contribution.get("book") or "?"), ""]
+    elif isinstance(contribution, dict):
+        offs = contribution.get("offsets") or {}
+        L += ["> 同一本书、同一批起点，只把每月注资日从月初挪开——读自 `%s`"
+              "（cutoff %s），不是本页现算。"
+              % (contribution.get("source") or "?", contribution.get("cutoff") or "?"), "",
+              "| 注资日 | 中位年化 IRR |", "|---|---|"]
+        for key in sorted(offs, key=lambda x: int(x)):
+            L.append("| 月内第 %s 个交易日 | %.2f%% |" % (key, offs[key]))
+        L += ["", "5 个偏移中位差 **%.2fpp**（判线 %.1fpp），逐起点最大差 **%.2fpp**、"
+              "**%d** 个起点里没有一个越过 %spp —— 注资日不是收益变量，固定日只为纪律。"
+              % (contribution.get("spread_pp") or 0.0,
+                 contribution.get("spread_line_pp") or 1.0,
+                 contribution.get("max_gap_pp") or 0.0,
+                 contribution.get("n_starts") or 0,
+                 ("%g" % contribution["gap_pp"]) if contribution.get("gap_pp") else "2")]
+        if contribution.get("cash_median_scale") is not None:
+            L += ["", "> 注资当天平均只有 **%.1f%%** 落进书里（现金腿权重 %.1f%%）："
+                  "定投先买书，留多少现金由书自己决定。"
+                  % (contribution["cash_median_scale"] * 100.0,
+                     (contribution.get("cash_median_weight") or 0.0) * 100.0)]
     for r in menu:
         tk = r.get("ticket")
         L += ["", "## β=%.2f（k=%.3f）" % (r["beta"], r["k"] or 0.0), ""]
@@ -650,6 +722,7 @@ def run(nav=NAV, betas=BETAS):
     recon = reconcile_page(menu, ceo_page_face(asof), dec_bar=dec_bar,
                            ticket_at=_ticket_at(score, close, dec_bar, nav, cls_map))
     dlv = delivery_face(asof)
+    contrib = contribution_face()
 
     caveats = caveats_list()
     caveats.append("面板口径=翻转修复后（修 %d 处单日报价翻转，与可执行票同一块面板）："
@@ -660,8 +733,9 @@ def run(nav=NAV, betas=BETAS):
                "nav": float(nav), "rebal": O.REBAL, "n_hold": O.N_HOLD,
                "cost_bp_per_side": O.COST_BP, "betas": list(map(float, betas)),
                "menu": menu, "published_source": os.path.relpath(REGIME_JSON, BASE),
-               "published_found": bool(pub), "ceo_page_recon": recon,
+               "published_found": bool(pub),                "ceo_page_recon": recon,
                "delivery_face": dlv,
+               "contribution_day_face": contrib,
                "panel_basis": basis,
                "ticket_age": staleness,
                "writer": take or {"writer": mid, "owner": HOST, "took_over": False},
@@ -677,7 +751,8 @@ def run(nav=NAV, betas=BETAS):
     with open(md, "w", encoding="utf-8", newline="\n") as f:
         f.write(render(menu, asof, None if dec_bar is None else str(dec_bar.date()), nav,
                        caveats, recon=recon, staleness=staleness, writer=take,
-                       delivery=dlv if dlv else "absent"))
+                       delivery=dlv if dlv else "absent",
+                       contribution=contrib if contrib else "absent"))
     with open(os.path.join(OUT_DIR, "latest.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"evidence_cutoff": asof, "menu": os.path.relpath(js, BASE),
                    "page": os.path.relpath(md, BASE)}, f, ensure_ascii=False, indent=1)
@@ -1142,6 +1217,43 @@ def selftest():
     chk("L52 recon: without that basis the lots differ and size_field names the comparison",
         not r_old["ok"] and r_old["size_field"] == "rule_at_decided_bar"
         and any("lots" in d for d in r_old["diffs"]))
+
+    # L53-L55 (r2760). The ticket now answers "which day do I send the money". Three legs:
+    # an absent face must say it has no number (not "the day does not matter"), a face struck
+    # on another book must be refused rather than quoted, and a same-book face must reach the
+    # page carrying its own digits (never a number typed into this script).
+    cpath = os.path.join(OUT_DIR, "_selftest_dca_day.json")
+    chk("L53 contribution face absent -> None, page says it has no number",
+        contribution_face(cpath) is None
+        and "不在盘上" in render(menu, "2026-12-04", "2026-12-04", 100_000.0, ["c"],
+                                 contribution="absent"))
+    other_book = {"criteria": {"book": "bond-free, n_hold=12, rebal=20, vol_target=0.08",
+                               "H1_median_irr_spread_pp_max": 1.0, "gap_pp": 2.0},
+                  "median_irr_pct_by_offset": {"1": 1.0}, "median_irr_spread_pp": 0.0,
+                  "n_starts": 3, "max_gap_pp": 0.0, "share_starts_gap_gt_2pp": 0.0,
+                  "verdict": "X", "evidence_cutoff": "2026-12-04", "cash_path": {}}
+    with open(cpath, "w", encoding="utf-8") as fh:
+        json.dump(other_book, fh)
+    chk("L54 a face on another book is refused, not quoted",
+        (contribution_face(cpath) or {}).get("mismatch") is True
+        and "另一本书" in render(menu, "2026-12-04", "2026-12-04", 100_000.0, ["c"],
+                                 contribution=contribution_face(cpath)))
+    same_book = json.loads(json.dumps(other_book))
+    same_book["criteria"]["book"] = "bond-free, n_hold=5, rebal=20, vol_target=0.08, 10bp/side"
+    same_book["median_irr_pct_by_offset"] = {"1": 7.0, "5": 7.4}
+    same_book["median_irr_spread_pp"] = 0.4
+    same_book["max_gap_pp"] = 0.9
+    same_book["n_starts"] = 12
+    with open(cpath, "w", encoding="utf-8") as fh:
+        json.dump(same_book, fh)
+    page_c = render(menu, "2026-12-04", "2026-12-04", 100_000.0, ["c"],
+                    contribution=contribution_face(cpath))
+    chk("L55 same-book face reaches the page with its own digits",
+        "7.40%" in page_c and "0.40pp" in page_c and "0.90pp" in page_c)
+    try:
+        os.remove(cpath)
+    except OSError:
+        pass
 
     total = ran[0]
     if fails:

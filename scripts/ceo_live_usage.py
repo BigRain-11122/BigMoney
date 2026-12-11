@@ -5757,18 +5757,26 @@ def render_md(p: dict) -> str:
                      int(_l5.get("recent_n_days") or 0),
                      _fmt_cny(_l5.get("recent_every_day_cny"))))
         _l5_sp = eo.get("spent_cny")
+        # r2760: these two lines said 今天 while the ticket they describe was priced on
+        # eo["bar"]. The audit could only report them as unreadable days (PRINTED_BUT_
+        # UNANCHORED). Name the bar the number belongs to instead of borrowing the reader's
+        # day; with no bar on the face the sentence carries no day word at all.
+        _l5_bar = str(eo.get("bar") or "")[:10]
+        _l5_day_phrase = ("把**%s** 这张单放上去" % _l5_bar) if _l5_bar else "把手上这张单放上去"
+        _l5_floor_phrase = ("不当**%s** 这天的下限" % _l5_bar) if _l5_bar else "不当这一天的下限"
         if (_l5_sp and _l5.get("nine_in_ten_cny")
                 and _l5.get("recent_every_day_cny")):
-            L.append("    - 把今天这单放上去：投出去的 **¥{}** 是九成日子那档的 "
+            L.append("    - {}：投出去的 **¥{}** 是九成日子那档的 "
                      "**{:.1f}%**、是近窗最低那天的 **{:.1f}%**——这一行说的是"
                      "**装得下**，不是**该下**。".format(
+                         _l5_day_phrase,
                          _fmt_cny(_l5_sp),
                          100.0 * float(_l5_sp) / float(_l5["nine_in_ten_cny"]),
                          100.0 * float(_l5_sp) / float(_l5["recent_every_day_cny"])))
         L.append("    - 三种日子是三个口径，不能互相替换：中位日（票面）/ 九成日子（p10）"
                  "/ 近窗全决策日最低（贴执行下限）；全史最低 ¥{} 落在早年薄盘的日子，"
-                 "只作历史说明，不当今天的下限。".format(
-                     _fmt_cny(_l5.get("every_day_cny"))))
+                 "只作历史说明，{}。".format(
+                     _fmt_cny(_l5.get("every_day_cny")), _l5_floor_phrase))
         L.append("    - 出处：`{}`（生产者 `scripts/etf_book_live5_capacity_quantiles.py`·"
                  "generated {}·cutoff {}·本页只读不重算·判词 `{}`）".format(
                      _l5.get("file"), _l5.get("generated") or "未标",

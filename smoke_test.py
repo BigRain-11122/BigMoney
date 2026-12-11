@@ -3077,6 +3077,21 @@ def main() -> int:
             ("product: daily-report day words and printed dates agree with their own faces",
              "scripts/daily_report_day_words.py", ["--selftest"]),
 
+            # r2761: the CEO usage page is the fourth paper, and its day-word audit had no
+            # smoke leg at all -- r2760 healed two 「今天」 lines that borrowed the reader's
+            # day for the ticket's bar, and nothing in the smoke would notice the sentence
+            # coming back. Its legs pin what the page can and cannot claim: a date with no
+            # rule is a named debt rather than clean, and a producer's own generated/cutoff
+            # pair anchors only the lines that name that producer's file.
+            ("product: CEO usage page day words anchored (exit-code contract)",
+             "scripts/live_usage_day_words.py", ["--selftest"]),
+
+            # r2761: the behavior guardrails are the D-20260930-41 canon, and every number
+            # in it is derived from frozen burned faces. Without a leg, an anchor re-burn
+            # would leave the canon printing yesterday's parameters with nothing red.
+            ("product: behavior guardrails anchors derived, not copied",
+             "scripts/behavior_guardrails.py", ["selftest"]),
+
             # r1409: the textbook dual-momentum rotation (zoo #82) priced on the published
             # book's own panel. Its legs pin the two ways a gate can lie about itself: a name
             # that fails the 60-bar absolute gate must be unselectable (not merely ranked

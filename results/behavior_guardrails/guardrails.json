@@ -52,12 +52,38 @@
     {
       "check": "R1 citation present in frozen canon",
       "pass": true
+    },
+    {
+      "check": "day-of-month verdict DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER",
+      "pass": true
+    },
+    {
+      "check": "day-of-month median spread under its own line (5 offsets)",
+      "pass": true
+    },
+    {
+      "check": "no start moves >2pp on a day-of-month change",
+      "pass": true
+    },
+    {
+      "check": "guarded book == the clause's book (bond-free/5/20/0.08 lag1)",
+      "pass": true
+    },
+    {
+      "check": "day-offset repro of the money-weighted face is exact",
+      "pass": true
+    },
+    {
+      "check": "DCA into the book beats DCA into 510300 on every start",
+      "pass": true
     }
   ],
   "anchor_evidence_cutoffs": {
     "account_cost_tax": "2026-09-29",
     "allocation_policy_scan": "2026-09-22",
     "cross_start_robustness": "2026-09-22",
+    "etf_book_dca_day_offset": "2026-12-10",
+    "etf_book_dca_money_weighted": "2026-12-10",
     "face_a_allstart_worst": 0.04428781414314886
   },
   "berth_msg": "fleet/inbox/processed/MSG-20260930-2235-bmc-ALL-d41-5-behavior-guardrails-berth.md",
@@ -65,11 +91,37 @@
   "data_gap": "本件不涉轨道正典 §五缺项 1-6 面（零个股面/零新数据面）；C1 窗前历史未测如实披露（canon §4）",
   "guardrails": {
     "g1_dca": {
+      "anchor_dca_vs_index": {
+        "median_irr_edge_pp": 14.5752,
+        "share_starts_book_wins": 1.0,
+        "source_face": "results/etf_book_dca_money_weighted.json",
+        "verdict": "DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX"
+      },
+      "contribution_cash_leg": "注资当天只有 73.3% 落进书里（现金腿权重 26.7%），78.3% 的注资日落在降杠杆的书里 —— 定投先买书、书自己再决定留多少现金",
+      "contribution_day_readings": {
+        "max_gap_pp": 0.7373,
+        "median_gap_pp": 0.1823,
+        "n_starts": 57,
+        "offsets_median_irr_pct": {
+          "1": 15.3313,
+          "10": 15.3541,
+          "15": 15.3124,
+          "20": 15.2972,
+          "5": 15.3341
+        },
+        "printed_ceiling_pp": 0.8,
+        "repro_vs_card31_pp": 0.0,
+        "source_face": "results/etf_book_dca_day_offset.json",
+        "spread_line_pp": 1.0,
+        "spread_pp": 0.0569,
+        "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER"
+      },
+      "contribution_day_rule": "月内哪一天投都一样：5 个偏移的年化中位差 0.06pp（线 1.0pp），逐起点最大差 0.74pp、57 个起点里没有一个越过 2pp —— 固定日只是为了把「什么时候买」变成日历动作",
       "leg_policy": "减腿不减额：金额不足先集中 ≤3 腿各 ≥临界票，禁拆单到临界票以下",
       "market_trigger": "forbidden (confirmation-type entry timing is on the falsified list)",
       "mechanism": "把入场决策从情绪面移到日历面（-7.43%/年行为损耗主形态=择时入场）",
       "min_leg_ticket_yuan": 20000.0,
-      "rule": "固定日历日（每月首个交易日收盘）固定金额按目标权重买入"
+      "rule": "固定日历日（每月首个交易日收盘，换成月内任一日读数一样）固定金额按目标权重买入"
     },
     "g2_threshold_rebalance": {
       "anchor_monthly_cost_drag_bp": 3.09,

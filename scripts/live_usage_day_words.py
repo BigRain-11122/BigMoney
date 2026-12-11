@@ -86,6 +86,28 @@ CLAIM_RULES = [
     # with a pending lane the page carried one date nobody could check and this leg
     # read rc1 while the date was in fact the expected bar. Mapping debt, not content.
     (re.compile(r"最后落盘的那一天，不是 " + _D), ["freshness.expected_bar"]),
+    # r2760: the 5-position capacity block speaks about the ticket's own bar and used to say
+    # 今天 instead, so two lines of the CEO page were days no rule could read
+    # (PRINTED_BUT_UNANCHORED). Both sentences now print the bar the order was sized on;
+    # that field is etf_order.bar -- the face that produced the money, not the reader's day.
+    (re.compile(r"把\*\*" + _D + r"\*\* 这张单放上去"), ["etf_order.bar"]),
+    (re.compile(r"不当\*\*" + _D + r"\*\* 这天的下限"), ["etf_order.bar"]),
+    # r2760: four provenance lines print their producer's generated/cutoff pair and no rule
+    # claimed either date, so once the day-word defect above was fixed this face fell through
+    # to PRINTED_SELF_DATED (8 unmapped dates). Each rule names the page field carrying that
+    # same pair -- the file name in the sentence is what makes the match unambiguous.
+    (re.compile(r"出处：`results/etf_book_live5_capacity_quantiles\.json`（.*?generated " + _D
+                + r".*?cutoff " + _D),
+     ["etf_live5_capacity_days.generated", "etf_live5_capacity_days.evidence_cutoff"]),
+    (re.compile(r"出处：`results/etf_book_card12_capacity_toll\.json`（.*?generated " + _D
+                + r".*?cutoff " + _D),
+     ["etf_card_capital.generated", "etf_card_capital.evidence_cutoff"]),
+    (re.compile(r"出处：`results/capital_two_legs\.json`（.*?generated " + _D
+                + r".*?cutoff " + _D),
+     ["capital_two_legs.generated", "capital_two_legs.evidence_cutoff"]),
+    (re.compile(r"出处：`results/etf_book_dca_money_weighted\.json`（generated " + _D
+                + r".*?cutoff " + _D),
+     ["etf_dca.generated", "etf_dca.evidence_cutoff"]),
     (re.compile(r"今日 [+\-−]?¥[\d,]+（对比 " + _D + r"）"), ["rollup.day_prior"]),
     # r1929: the idle-cash line prints the repo vehicle's own window (two dates from one
     # other face), so the rule claims both dates in one match -- mapping only the prose

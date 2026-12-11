@@ -37,6 +37,11 @@ if hasattr(sys.stdout, "encoding") and sys.stdout.encoding \
 ANCHOR_FACE_A = os.path.join(_REPO_ROOT, "results", "cross_start_robustness", "scan.json")
 ANCHOR_ALLOC = os.path.join(_REPO_ROOT, "results", "allocation_policy_scan", "scan.json")
 ANCHOR_COST = os.path.join(_REPO_ROOT, "results", "account_cost_tax.json")
+# r2760: guardrail one pins the contribution to a calendar day. Whether that day earns
+# anything is measurable, so the answer is imported from the two faces that measured it
+# (r2758 day-of-month offsets, r2757 money-weighted DCA) instead of being asserted.
+ANCHOR_DCA_DAY = os.path.join(_REPO_ROOT, "results", "etf_book_dca_day_offset.json")
+ANCHOR_DCA_MONEY = os.path.join(_REPO_ROOT, "results", "etf_book_dca_money_weighted.json")
 CANON_PATH = os.path.join(_REPO_ROOT, "research", "BEHAVIOR_GUARDRAILS.md")
 OUT_DIR = os.path.join(_REPO_ROOT, "results", "behavior_guardrails")
 OUT_JSON = os.path.join(OUT_DIR, "guardrails.json")
@@ -56,10 +61,12 @@ def _load_json(path):
 
 
 def load_anchors():
-    """Fail-closed read of the three frozen faces + canon citation check."""
+    """Fail-closed read of the five frozen faces + canon citation check."""
     fa = _load_json(ANCHOR_FACE_A)
     al = _load_json(ANCHOR_ALLOC)
     co = _load_json(ANCHOR_COST)
+    dd = _load_json(ANCHOR_DCA_DAY)
+    dm = _load_json(ANCHOR_DCA_MONEY)
     with open(CANON_PATH, "r", encoding="utf-8") as f:
         canon_text = f.read()
 
@@ -86,6 +93,41 @@ def load_anchors():
     rt_bp = co["etf_face_a_flat"]["round_trip_bp"]
     side_bp = co["etf_face_a_flat"]["side_buy_bp"]
     crit_ticket = co["min_commission_critical_ticket_yuan"]
+
+    # --- anchor dca: which day of the month the contribution lands on ---
+    # Both faces must describe the same book as guardrail one does (bond-free, 5 names,
+    # 20-bar rebalance, 8% vol target, entry_lag=1), otherwise "the day does not matter"
+    # would be measured on a different book than the one the clause tells the reader to buy.
+    dca_day = {
+        "evidence_cutoff": dd["evidence_cutoff"],
+        "panel_last_bar": dd["panel"]["last_bar"],
+        "book": dd["criteria"]["book"],
+        "n_starts": dd["n_starts"],
+        "offsets": {str(k): v for k, v in dd["median_irr_pct_by_offset"].items()},
+        "spread_pp": dd["median_irr_spread_pp"],
+        "spread_line_pp": dd["criteria"]["H1_median_irr_spread_pp_max"],
+        "median_gap_pp": dd["median_gap_pp"],
+        "max_gap_pp": dd["max_gap_pp"],
+        "share_starts_gap_gt_2pp": dd["share_starts_gap_gt_2pp"],
+        "verdict": dd["verdict"],
+        "repro_vs_card31_pp": dd["repro_vs_card31_pp"],
+        "cash_median_scale": dd["cash_path"]["median_scale"],
+        "cash_median_weight": dd["cash_path"]["median_cash_weight"],
+        "share_contrib_into_delevered": dd["cash_path"]["share_contributions_into_delevered_book"],
+    }
+    dca_money = {
+        "evidence_cutoff": dm["evidence_cutoff"],
+        "n_starts": dm["n_starts"],
+        "median_book_irr_pct": dm["median_book_irr_pct"],
+        "median_index_irr_pct": dm["median_index_irr_pct"],
+        "median_irr_edge_pp": dm["median_irr_edge_pp"],
+        "edge_line_pp": dm["criteria"]["H1_median_irr_edge_pp"],
+        "share_starts_book_wins": dm["share_starts_book_wins"],
+        "verdict": dm["verdict"],
+    }
+    # The printed ceiling is the face's own worst offset, rounded up to one decimal --
+    # derived, never hand-copied, so the sentence on the page cannot outlive its evidence.
+    dca_day["printed_ceiling_pp"] = math.ceil(dca_day["max_gap_pp"] * 10.0) / 10.0
 
     # --- citation-in-canon machine check (R1 must live in the frozen canon;
     # accept both ASCII hyphen and U+2212 minus spellings of -7.43%) ---
@@ -127,6 +169,8 @@ def load_anchors():
             "min_commission_critical_ticket_yuan": crit_ticket,
             "tax_face": co["tax_face"],
         },
+        "dca_day": dca_day,
+        "dca_money": dca_money,
         "canon_citation_ok": citation_ok,
     }
 
@@ -134,17 +178,50 @@ def load_anchors():
 def derive_guardrails(a):
     """Mechanical derivation of the four guardrail parameter sets."""
     fa, al, co = a["face_a"], a["alloc"], a["cost"]
+    dd, dm = a["dca_day"], a["dca_money"]
 
     # G4-C3: maxDD review trigger = whole-% round of 2.0x frozen face-A maxDD
     c3_trigger = -(math.ceil(2.0 * abs(fa["maxdd"]) * 100) / 100)
 
     guardrails = {
         "g1_dca": {
-            "rule": "固定日历日（每月首个交易日收盘）固定金额按目标权重买入",
+            "rule": "固定日历日（每月首个交易日收盘，换成月内任一日读数一样）固定金额按目标权重买入",
             "market_trigger": "forbidden (confirmation-type entry timing is on the falsified list)",
             "min_leg_ticket_yuan": co["min_commission_critical_ticket_yuan"],
             "leg_policy": "减腿不减额：金额不足先集中 ≤3 腿各 ≥临界票，禁拆单到临界票以下",
             "mechanism": "把入场决策从情绪面移到日历面（-7.43%/年行为损耗主形态=择时入场）",
+            # r2760: the fixed day is a discipline device, not a return device -- measured,
+            # not assumed. Five within-month offsets (1st/5th/10th/15th/20th trading bar)
+            # on the same book, same starts, same contribution schedule.
+            "contribution_day_rule": (
+                "月内哪一天投都一样：%d 个偏移的年化中位差 %.2fpp（线 %.1fpp），"
+                "逐起点最大差 %.2fpp、%d 个起点里没有一个越过 2pp —— 固定日只是为了"
+                "把「什么时候买」变成日历动作" % (
+                    len(dd["offsets"]), dd["spread_pp"], dd["spread_line_pp"],
+                    dd["max_gap_pp"], dd["n_starts"])),
+            "contribution_day_readings": {
+                "offsets_median_irr_pct": dd["offsets"],
+                "spread_pp": dd["spread_pp"],
+                "spread_line_pp": dd["spread_line_pp"],
+                "median_gap_pp": dd["median_gap_pp"],
+                "max_gap_pp": dd["max_gap_pp"],
+                "printed_ceiling_pp": dd["printed_ceiling_pp"],
+                "n_starts": dd["n_starts"],
+                "verdict": dd["verdict"],
+                "repro_vs_card31_pp": dd["repro_vs_card31_pp"],
+                "source_face": "results/etf_book_dca_day_offset.json",
+            },
+            "contribution_cash_leg": (
+                "注资当天只有 %.1f%% 落进书里（现金腿权重 %.1f%%），%.1f%% 的注资日落在"
+                "降杠杆的书里 —— 定投先买书、书自己再决定留多少现金" % (
+                    dd["cash_median_scale"] * 100.0, dd["cash_median_weight"] * 100.0,
+                    dd["share_contrib_into_delevered"] * 100.0)),
+            "anchor_dca_vs_index": {
+                "median_irr_edge_pp": dm["median_irr_edge_pp"],
+                "share_starts_book_wins": dm["share_starts_book_wins"],
+                "verdict": dm["verdict"],
+                "source_face": "results/etf_book_dca_money_weighted.json",
+            },
         },
         "g2_threshold_rebalance": {
             "rule": "目标权重 ±5pp 绝对偏离带（threshold5），月末检查，带内零动作，带外机械修正回目标权",
@@ -206,6 +283,23 @@ def _anchor_assertions(a):
          abs(co["min_commission_critical_ticket_yuan"] - 20000.0) < 1e-6),
         ("R1 citation present in frozen canon", a["canon_citation_ok"]),
     ]
+    # --- r2760: the contribution-day claim is only as good as the face under it ---
+    dd, dm = a["dca_day"], a["dca_money"]
+    checks += [
+        ("day-of-month verdict DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER",
+         dd["verdict"] == "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER"),
+        ("day-of-month median spread under its own line (5 offsets)",
+         len(dd["offsets"]) == 5 and dd["spread_pp"] < dd["spread_line_pp"]),
+        ("no start moves >2pp on a day-of-month change",
+         dd["share_starts_gap_gt_2pp"] == 0.0 and dd["max_gap_pp"] < 2.0),
+        ("guarded book == the clause's book (bond-free/5/20/0.08 lag1)",
+         dd["book"].startswith("bond-free, n_hold=5, rebal=20, vol_target=0.08")),
+        ("day-offset repro of the money-weighted face is exact",
+         abs(dd["repro_vs_card31_pp"]) <= 0.05),
+        ("DCA into the book beats DCA into 510300 on every start",
+         dm["verdict"] == "DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX"
+         and dm["share_starts_book_wins"] == 1.0 and dm["median_irr_edge_pp"] > dm["edge_line_pp"]),
+    ]
     failed = [name for name, ok in checks if not ok]
     return checks, failed
 
@@ -232,6 +326,8 @@ def compute():
             "cross_start_robustness": fa["evidence_cutoff"],
             "allocation_policy_scan": al["evidence_cutoff"],
             "account_cost_tax": co["evidence_cutoff"],
+            "etf_book_dca_day_offset": a["dca_day"]["evidence_cutoff"],
+            "etf_book_dca_money_weighted": a["dca_money"]["evidence_cutoff"],
         },
         "guardrails": guardrails,
         "account_constraints": {
@@ -261,6 +357,7 @@ def _fmt_pct(x, digits=2):
 def render_ceo_card(a, data):
     """CEO one-page card (plain-language law: numbers direct, one-line verdicts)."""
     fa, al, co = a["face_a"], a["alloc"], a["cost"]
+    dd, dm = a["dca_day"], a["dca_money"]
     g = data["guardrails"]
     c3 = g["g4_abandonment_criteria"]["c3_maxdd_review"]["threshold_maxdd"]
     lines = [
@@ -276,6 +373,9 @@ def render_ceo_card(a, data):
         f"1. **定投**：每月首个交易日、固定金额买入，**不许看行情做决定**；"
         f"单腿每笔 ≥ ¥{co['min_commission_critical_ticket_yuan']:,.0f}"
         "（低于这个数佣金按 ¥5 底收，费率翻倍——钱少就少买几条腿，不拆小单）。",
+        f"   **哪个交易日投都一样**：把注资日从月初挪到第 5/10/15/20 个交易日，"
+        f"中位年化只差 {dd['spread_pp']:.2f} 个百分点，逐起点最大差 {dd['max_gap_pp']:.2f} 个百分点，"
+        f"{dd['n_starts']} 个起点没有一个超过 2pp——固定日是为了纪律，不是为了收益。",
         f"2. **阈值再平衡**：涨跌偏离目标 ±5 个百分点才动，月末查一次，动=机械修正回目标。"
         f"实测成本几乎为零（月频再平衡一年只拖累 {g['g2_threshold_rebalance']['anchor_monthly_cost_drag_bp']:.1f} 个基点），"
         f"且 ±5pp 带与月频日历在 300 格扫描里过判率同为 {g['g2_threshold_rebalance']['anchor_threshold5_pass_rate']}。",
@@ -298,6 +398,11 @@ def render_ceo_card(a, data):
         f"年内 −20% 概率最高 9.7%，而满仓沪深300 是 38.5%（最大回撤 −46%）。",
         f"- 成本口径：ETF 一买一卖 {_fmt_pct(co['etf_round_trip_bp'] / 1e4, 3)}（26.082 个基点）；"
         "个人炒股赚的差价免个税、ETF 免印花税（政策引用，非自测）。",
+        f"- 每月 5 万、连投 24 个月进这本书：{dm['n_starts']} 个起点里中位 IRR "
+        f"{dm['median_book_irr_pct']:.2f}%、同一日历改投 510300 是 {dm['median_index_irr_pct']:.2f}%"
+        f"（差 {dm['median_irr_edge_pp']:.2f} 个百分点，"
+        f"{int(round(dm['share_starts_book_wins'] * dm['n_starts']))}/{dm['n_starts']} 个起点赢）；"
+        f"注资当天平均只有 {dd['cash_median_scale'] * 100:.1f}% 落进书里，其余是现金腿。",
         "",
         "## 边界（诚实面）",
         "",
@@ -315,6 +420,8 @@ def cmd_probe():
     for name, path in [("cross_start_robustness", ANCHOR_FACE_A),
                        ("allocation_policy_scan", ANCHOR_ALLOC),
                        ("account_cost_tax", ANCHOR_COST),
+                       ("etf_book_dca_day_offset", ANCHOR_DCA_DAY),
+                       ("etf_book_dca_money_weighted", ANCHOR_DCA_MONEY),
                        ("canon BEHAVIOR_GUARDRAILS.md", CANON_PATH)]:
         present = os.path.exists(path)
         print(f"[{'PASS' if present else 'MISS'}] {name}: {os.path.relpath(path, _REPO_ROOT)}")
@@ -364,6 +471,18 @@ def cmd_selftest():
     g = d["guardrails"]
     check("G1 min leg ticket = ¥20,000 (derived from #4)",
           g["g1_dca"]["min_leg_ticket_yuan"] == 20000.0)
+    # r2760: the day-of-month reading is derived from the face, and its printed ceiling is
+    # the face's own worst offset rounded up -- a re-burn with a wider spread moves the
+    # sentence, a re-burn that stays inside changes nothing printed.
+    cd = g["g1_dca"]["contribution_day_readings"]
+    check("G1 contribution day: 5 offsets, spread under the 1.0pp line",
+          len(cd["offsets_median_irr_pct"]) == 5 and cd["spread_pp"] < cd["spread_line_pp"])
+    check("G1 contribution day: printed ceiling derives from max_gap (ceil to 0.1pp)",
+          abs(cd["printed_ceiling_pp"] - math.ceil(cd["max_gap_pp"] * 10.0) / 10.0) < 1e-12
+          and cd["printed_ceiling_pp"] >= cd["max_gap_pp"])
+    check("G1 contribution day: rule sentence carries the measured numbers",
+          "%.2fpp" % cd["max_gap_pp"] in g["g1_dca"]["contribution_day_rule"]
+          or "%.2f" % cd["max_gap_pp"] in g["g1_dca"]["contribution_day_rule"])
     check("G2 band = ±5pp", g["g2_threshold_rebalance"]["band_pp"] == 5.0)
     check("G2 threshold5 co-rate 69/75",
           g["g2_threshold_rebalance"]["anchor_threshold5_pass_rate"] == "69/75")
