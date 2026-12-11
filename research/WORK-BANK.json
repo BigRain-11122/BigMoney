@@ -1870,12 +1870,72 @@
    "decides": "权限地板到底多久重测一次；如果它断过，账面在一个月里少投的钱是能算的还是不能算的。这条决定了「开盘前七问门」里那一格该写一个数还是继续写 UNMEASURED",
    "data_ready": "results/etf_book_order/TICKET-*.json 35 张（2026-11-06..2026-12-11）+ results/etf_book_rebalance_permission.json + r2777 的逐票面板",
    "raised_by": "r2777 逐票面板的副产物：decision_date 只有 2026-11-11 / 2026-12-09 两个值",
-   "status": "open",
+   "status": "answered",
    "proposed_by": "bm-c",
    "round": "r2777",
-   "queued_at": "2026-12-11T23:46:00+08:00",
-   "power_note": "记账式读数，目标边际为零；判据是「这个授权多久重测一次」而不是「赚多少」。C2 的 UNMEASURED 是合法答案——权限面若没自述节律，就不能把「看起来很久没变」读成「刷新断了」（r2594：连着三次被拒不是源关了）"
+   "queued_at": "2026-12-12T00:14:05+08:00",
+   "power_note": "记账式读数，目标边际为零；判据是「这个授权多久重测一次」而不是「赚多少」。C2 的 UNMEASURED 是合法答案——权限面若没自述节律，就不能把「看起来很久没变」读成「刷新断了」（r2594：连着三次被拒不是源关了）",
+   "answered_by": "bm-c",
+   "answered_round": "r2779",
+   "answered_at": "2026-12-12T01:4x+08:00",
+   "verdict": "GAP_IS_A_FORWARD_LABEL",
+   "answer": {
+    "verdict": "GAP_IS_A_FORWARD_LABEL",
+    "c2_cadence": "CADENCE_IS_BY_DESIGN",
+    "result": "results/etf_book_floor_refresh_cadence.json",
+    "page": "research/ETF_BOOK_FLOOR_REFRESH_CADENCE.md",
+    "qa": "qa/floor-refresh-cadence-r2779.md",
+    "tool": "scripts/etf_book_floor_refresh_cadence.py",
+    "readings": {
+     "grid_td": 20,
+     "observed_gap_td": 20,
+     "grid_verdict": "GRID_CONFIRMED",
+     "relabel_events": 1,
+     "max_ahead_td": 19,
+     "frozen_window": "2026-11-12..2026-12-08 (18 sessions)",
+     "frozen_avg_gap_pp": 2.5685,
+     "frozen_avg_under_cny": 25685,
+     "frozen_annual_carry_cny": 2658,
+     "recoverability": "GAP_WIDENED 2.4984pp -> 5.4493pp (+2.9509pp)"
+    },
+    "one_line": "decision_date 是许可签的那根 bar（bar 到之前是未来日期），不是上次重测日；同一张 11-12 票在台账里只有标签从 11-11 滚到 12-09、permitted_k 一模一样；网格 20 个交易日成立；冻结窗 18 场平均少投 25,685 元（2,658 元/年）；到 12-09 网格 bar 许可没有补回，缺口反而走宽 2.95pp。",
+    "what_it_does_not_claim": "不重测地板、不改仓位；少投的钱按书本平均收益定价，不是已实现损失"
+   }
+  },
+  {
+   "id": "permit_value_clock_identifiability",
+   "question": "r2779 把标签那一层解掉之后，还剩第三根时钟没定性：permitted_k 这根值自己在 25 个交易日里换过 4 档（0.393073 → 0.432195 → 0.435003 → 0.431646 → 0.402137），换档日 11-11 / 11-20 / 11-30 / 12-09 正好都是地板台账写过行的日子（间隔 7/6/7 个交易日）。问题是：这说明许可值有一条自己的重算节律，还是说它只是在「观察它的那只眼睛睁开时」才被记下来——即值的变化与台账的观测日程不可分？如果是后者，那么「许可在两档之间冻结」这句话是事实还是观测假象？以及：能不能从已发布面里把这两根时钟分开，还是必须让生产者在签发时自报重算 bar？",
+   "type": "operational_measurement",
+   "rule": "permit_value_clock",
+   "products": [
+    "results/etf_book_floor_ledger.json（14 行签发台账，含 issued_at / decision_date / permitted_k）",
+    "results/etf_book_order/TICKET-*.json（逐票 floor_source.floor）",
+    "results/etf_book_rebalance_permission.json（当前时刻对象）"
+   ],
+   "params": {
+    "book": "nobond_vt08 adopted (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, 10bp/side)",
+    "base": "ledger issued_at set vs the trading calendar; permitted_k level runs vs ticket bars",
+    "note": "只读：不重跑权限面、不改地板。这道题问的是「这根时钟能不能被识别」，不是再选一次 k（r1852/r2594）"
+   },
+   "cost_bp_side": 10.0,
+   "target_vol": 0.08,
+   "crit": {
+    "C1_issue_dates": "台账 issued_at 逐行落到交易日，给出观测日程表",
+    "C2_value_switch_dates": "permitted_k 换档日逐日给出，并与 C1 求交",
+    "C3_identifiability": "CLOCK_IDENTIFIABLE（换档日落在观测日程之外，说明值有自己的重算节律）/ CLOCK_IS_THE_OBSERVATION（每次换档都恰好是台账写行的日子，两根时钟不可分——合法答案）/ UNMEASURED（台账行不足）",
+    "C4_what_would_separate_them": "若要分开，生产者必须在签发时自报「这次是重算还是复述」；给出最小字段建议"
+   },
+   "target_edge_pp": null,
+   "exit_axis": "none -- read-only face over published ledger rows and tickets",
+   "decides": "「许可在两档之间冻结」是事实还是观测假象；以及地板生产者是否需要一个自报重算 bar 的字段",
+   "data_ready": "results/etf_book_floor_ledger.json 14 行（2026-11-06..2026-12-11）+ 35 张日票 + data/exchange_calendar.csv",
+   "raised_by": "r2779 的副产物：值换档日与台账写行日完全重合，无法从已发布面分开",
+   "status": "open",
+   "proposed_by": "bm-c",
+   "round": "r2779",
+   "queued_at": "2026-12-12T01:4x+08:00",
+   "power_note": "记账式读数，目标边际为零；判据是「这根时钟能不能被识别」。CLOCK_IS_THE_OBSERVATION 是合法答案，禁把观测日程读成重算节律（r2594：看起来有节律不是有节律）。"
   }
  ],
- "updated": "2026-12-11T23:2x+08:00"
+ "updated": "2026-12-12T01:4x+08:00"
 }

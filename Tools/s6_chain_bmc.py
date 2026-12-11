@@ -2836,6 +2836,17 @@ LEGS = [
     ("k_grid",
      ["python", "scripts/etf_book_k_grid.py", "--check"],
      ["python", "scripts/etf_book_k_grid.py", "run"]),
+    # r2779: the ticket's `floor_source.decision_date` is not a "last measured" stamp -- it
+    # is the decision bar the permit signs for, and before that bar it is a FUTURE date
+    # (TICKET-2026-11-12 was generated 11-13 carrying 12-09). r2777 read the 19-session
+    # distance as "three weeks without a re-measurement"; this leg re-derives the label
+    # series, the RELABEL event that proves the label rolled while the permit did not, the
+    # 20-session grid, the under-deployed capital over the frozen stretch, and whether the
+    # grid bar caught up (it widened). It sits after its producers -- order, size rulers,
+    # floor ledger, production sheet, next decision -- so one chain run reads them fresh.
+    ("etf_book_floor_refresh_cadence",
+     ["python", "scripts/etf_book_floor_refresh_cadence.py", "check"],
+     ["python", "scripts/etf_book_floor_refresh_cadence.py", "run"]),
     # r1541: the page prints the bar it was priced on and the bar its numbers are cut at, but
     # BOTH are copied out of the ticket while the page is built -- printed alone they compare
     # one document with itself. This leg walks the path the published page names and re-reads

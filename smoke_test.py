@@ -18605,7 +18605,12 @@ def _finish() -> int:
             # the level count, the run lengths, the cell switch and the annual money from the
             # tickets, and says STALE when a new ticket lands without the panel following.
             ("the k-rule gap series re-derives GAP_IS_CALIBER off the tickets",
-             [sys.executable, "scripts/etf_book_k_rule_gap_series.py", "check"])):
+             [sys.executable, "scripts/etf_book_k_rule_gap_series.py", "check"]),
+            # r2779: decision_date is the bar the permit signs for, not the day it was last
+            # measured. Its check re-derives the label series, the ledger relabel, the
+            # 20-session grid, the frozen-window money and the widening at the grid bar.
+            ("the floor label re-derives GAP_IS_A_FORWARD_LABEL off the tickets",
+             [sys.executable, "scripts/etf_book_floor_refresh_cadence.py", "check"])):
         try:
             _p220 = subprocess.run(_c220, cwd=os.path.dirname(os.path.abspath(__file__)),
                                    capture_output=True, text=True, encoding="utf-8",

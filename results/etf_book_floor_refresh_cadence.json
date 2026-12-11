@@ -1,0 +1,519 @@
+{
+ "face": "etf_book_floor_refresh_cadence",
+ "schema": "etf-book-floor-refresh-cadence/v1",
+ "question": "权限地板多久重测一次；冻结窗内少投的本金折一年多少钱；重测时会不会补回",
+ "evidence_cutoff": "2026-12-11",
+ "ticket_file": "TICKET-2026-12-11.json",
+ "book_arm": "nobond_vt08",
+ "cagr_pp": 10.35,
+ "cagr_source": "import:etf_book_k_rule_gap_series",
+ "book_evidence_cutoff": "2026-12-11",
+ "grid": {
+  "anchors": [
+   "2026-11-11",
+   "2026-12-09"
+  ],
+  "observed_gap_td": 20,
+  "grid_td": 20,
+  "verdict": "GRID_CONFIRMED"
+ },
+ "decision_date_source": "sheet_last_decision_bar",
+ "decision_date_why": "官方日历里 '2026-12-10' 之后没有落在相位 0 的交易日; the clock cannot name a future grid bar, so this table signs for the session the sheet itself decided at (2026-12-09)",
+ "label_series": [
+  {
+   "bar": "2026-11-09",
+   "decision_date": "2026-11-11",
+   "ahead_td": 2,
+   "permitted_k": 0.393073,
+   "k_now": 0.393073,
+   "k_rule": 0.460253,
+   "generated": null
+  },
+  {
+   "bar": "2026-11-10",
+   "decision_date": "2026-11-11",
+   "ahead_td": 1,
+   "permitted_k": 0.393073,
+   "k_now": 0.393073,
+   "k_rule": 0.460253,
+   "generated": null
+  },
+  {
+   "bar": "2026-11-11",
+   "decision_date": "2026-11-11",
+   "ahead_td": 0,
+   "permitted_k": 0.432195,
+   "k_now": 0.432195,
+   "k_rule": 0.460253,
+   "generated": null
+  },
+  {
+   "bar": "2026-11-12",
+   "decision_date": "2026-12-09",
+   "ahead_td": 19,
+   "permitted_k": 0.432195,
+   "k_now": 0.432195,
+   "k_rule": 0.460253,
+   "generated": "2026-11-13T05:57:02+08:00"
+  },
+  {
+   "bar": "2026-11-13",
+   "decision_date": "2026-12-09",
+   "ahead_td": 18,
+   "permitted_k": 0.432195,
+   "k_now": 0.432195,
+   "k_rule": 0.460253,
+   "generated": "2026-11-16T15:57:53+08:00"
+  },
+  {
+   "bar": "2026-11-16",
+   "decision_date": "2026-12-09",
+   "ahead_td": 17,
+   "permitted_k": 0.432195,
+   "k_now": 0.432195,
+   "k_rule": 0.460253,
+   "generated": "2026-11-17T15:44:36+08:00"
+  },
+  {
+   "bar": "2026-11-17",
+   "decision_date": "2026-12-09",
+   "ahead_td": 16,
+   "permitted_k": 0.432195,
+   "k_now": 0.432195,
+   "k_rule": 0.460253,
+   "generated": "2026-11-18T17:18:51+08:00"
+  },
+  {
+   "bar": "2026-11-18",
+   "decision_date": "2026-12-09",
+   "ahead_td": 15,
+   "permitted_k": 0.432195,
+   "k_now": 0.432195,
+   "k_rule": 0.460253,
+   "generated": "2026-11-19T14:20:13+08:00"
+  },
+  {
+   "bar": "2026-11-19",
+   "decision_date": "2026-12-09",
+   "ahead_td": 14,
+   "permitted_k": 0.432195,
+   "k_now": 0.432195,
+   "k_rule": 0.460253,
+   "generated": "2026-11-20T13:28:59+08:00"
+  },
+  {
+   "bar": "2026-11-20",
+   "decision_date": "2026-12-09",
+   "ahead_td": 13,
+   "permitted_k": 0.435003,
+   "k_now": 0.435003,
+   "k_rule": 0.460253,
+   "generated": "2026-11-23T15:18:42+08:00"
+  },
+  {
+   "bar": "2026-11-24",
+   "decision_date": "2026-12-09",
+   "ahead_td": 11,
+   "permitted_k": 0.435003,
+   "k_now": 0.435003,
+   "k_rule": 0.458463,
+   "generated": "2026-11-25T14:36:09+08:00"
+  },
+  {
+   "bar": "2026-11-25",
+   "decision_date": "2026-12-09",
+   "ahead_td": 10,
+   "permitted_k": 0.435003,
+   "k_now": 0.435003,
+   "k_rule": 0.458463,
+   "generated": "2026-11-26T11:44:25+08:00"
+  },
+  {
+   "bar": "2026-11-26",
+   "decision_date": "2026-12-09",
+   "ahead_td": 9,
+   "permitted_k": 0.435003,
+   "k_now": 0.435003,
+   "k_rule": 0.458463,
+   "generated": "2026-11-27T15:44:24+08:00"
+  },
+  {
+   "bar": "2026-11-27",
+   "decision_date": "2026-12-09",
+   "ahead_td": 8,
+   "permitted_k": 0.435003,
+   "k_now": 0.435003,
+   "k_rule": 0.458463,
+   "generated": "2026-11-30T16:29:20+08:00"
+  },
+  {
+   "bar": "2026-11-30",
+   "decision_date": "2026-12-09",
+   "ahead_td": 7,
+   "permitted_k": 0.431646,
+   "k_now": 0.431646,
+   "k_rule": 0.45663,
+   "generated": "2026-12-01T18:57:40+08:00"
+  },
+  {
+   "bar": "2026-12-01",
+   "decision_date": "2026-12-09",
+   "ahead_td": 6,
+   "permitted_k": 0.431646,
+   "k_now": 0.431646,
+   "k_rule": 0.45663,
+   "generated": "2026-12-02T16:44:44+08:00"
+  },
+  {
+   "bar": "2026-12-02",
+   "decision_date": "2026-12-09",
+   "ahead_td": 5,
+   "permitted_k": 0.431646,
+   "k_now": 0.431646,
+   "k_rule": 0.45663,
+   "generated": "2026-12-03T20:46:14+08:00"
+  },
+  {
+   "bar": "2026-12-03",
+   "decision_date": "2026-12-09",
+   "ahead_td": 4,
+   "permitted_k": 0.431646,
+   "k_now": 0.431646,
+   "k_rule": 0.45663,
+   "generated": "2026-12-04T08:01:42+08:00"
+  },
+  {
+   "bar": "2026-12-04",
+   "decision_date": "2026-12-09",
+   "ahead_td": 3,
+   "permitted_k": 0.431646,
+   "k_now": 0.431646,
+   "k_rule": 0.45663,
+   "generated": "2026-12-07T09:51:05+08:00"
+  },
+  {
+   "bar": "2026-12-07",
+   "decision_date": "2026-12-09",
+   "ahead_td": 2,
+   "permitted_k": 0.431646,
+   "k_now": 0.431646,
+   "k_rule": 0.45663,
+   "generated": "2026-12-08T16:47:46+08:00"
+  },
+  {
+   "bar": "2026-12-08",
+   "decision_date": "2026-12-09",
+   "ahead_td": 1,
+   "permitted_k": 0.431646,
+   "k_now": 0.431646,
+   "k_rule": 0.45663,
+   "generated": "2026-12-09T18:25:25+08:00"
+  },
+  {
+   "bar": "2026-12-09",
+   "decision_date": "2026-12-09",
+   "ahead_td": 0,
+   "permitted_k": 0.402137,
+   "k_now": 0.402137,
+   "k_rule": 0.45663,
+   "generated": "2026-12-10T08:10:38+08:00"
+  },
+  {
+   "bar": "2026-12-10",
+   "decision_date": "2026-12-09",
+   "ahead_td": -1,
+   "permitted_k": 0.402137,
+   "k_now": 0.402137,
+   "k_rule": 0.45663,
+   "generated": "2026-12-11T18:21:13+08:00"
+  },
+  {
+   "bar": "2026-12-11",
+   "decision_date": "2026-12-09",
+   "ahead_td": -2,
+   "permitted_k": 0.402137,
+   "k_now": 0.402137,
+   "k_rule": 0.45663,
+   "generated": "2026-12-11T21:05:51+08:00"
+  }
+ ],
+ "label_runs": [
+  {
+   "decision_date": "2026-11-11",
+   "permitted_k": 0.393073,
+   "start": "2026-11-09",
+   "end": "2026-11-10",
+   "n_days": 2
+  },
+  {
+   "decision_date": "2026-11-11",
+   "permitted_k": 0.432195,
+   "start": "2026-11-11",
+   "end": "2026-11-11",
+   "n_days": 1
+  },
+  {
+   "decision_date": "2026-12-09",
+   "permitted_k": 0.432195,
+   "start": "2026-11-12",
+   "end": "2026-11-19",
+   "n_days": 6
+  },
+  {
+   "decision_date": "2026-12-09",
+   "permitted_k": 0.435003,
+   "start": "2026-11-20",
+   "end": "2026-11-27",
+   "n_days": 5
+  },
+  {
+   "decision_date": "2026-12-09",
+   "permitted_k": 0.431646,
+   "start": "2026-11-30",
+   "end": "2026-12-08",
+   "n_days": 7
+  },
+  {
+   "decision_date": "2026-12-09",
+   "permitted_k": 0.402137,
+   "start": "2026-12-09",
+   "end": "2026-12-11",
+   "n_days": 3
+  }
+ ],
+ "n_with_label": 24,
+ "n_ahead": 20,
+ "max_ahead_td": 19,
+ "relabels": [
+  {
+   "ticket_file": "TICKET-2026-11-12.json",
+   "evidence_cutoff": "2026-11-12",
+   "decision_dates": [
+    "2026-11-11",
+    "2026-12-09"
+   ],
+   "permitted_k": 0.432195,
+   "n_permitted_k_levels": 1,
+   "kind": "RELABEL",
+   "issued_at": [
+    "2026-11-12T16:53:05+0800",
+    "2026-11-13T20:56:25+0800"
+   ]
+  }
+ ],
+ "n_relabel": 1,
+ "n_reissue": 0,
+ "money": {
+  "n_sessions_with_both": 25,
+  "per_session": [
+   {
+    "bar": "2026-11-06",
+    "nav_cny": 1000000.0,
+    "gap_pp": 6.718,
+    "gap_cny": 67180.0
+   },
+   {
+    "bar": "2026-11-09",
+    "nav_cny": 1000000.0,
+    "gap_pp": 6.718,
+    "gap_cny": 67180.0
+   },
+   {
+    "bar": "2026-11-10",
+    "nav_cny": 1000000.0,
+    "gap_pp": 6.718,
+    "gap_cny": 67180.0
+   },
+   {
+    "bar": "2026-11-11",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.8058,
+    "gap_cny": 28058.0
+   },
+   {
+    "bar": "2026-11-12",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.8058,
+    "gap_cny": 28058.0
+   },
+   {
+    "bar": "2026-11-13",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.8058,
+    "gap_cny": 28058.0
+   },
+   {
+    "bar": "2026-11-16",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.8058,
+    "gap_cny": 28058.0
+   },
+   {
+    "bar": "2026-11-17",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.8058,
+    "gap_cny": 28058.0
+   },
+   {
+    "bar": "2026-11-18",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.8058,
+    "gap_cny": 28058.0
+   },
+   {
+    "bar": "2026-11-19",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.8058,
+    "gap_cny": 28058.0
+   },
+   {
+    "bar": "2026-11-20",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.525,
+    "gap_cny": 25250.0
+   },
+   {
+    "bar": "2026-11-24",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.346,
+    "gap_cny": 23460.0
+   },
+   {
+    "bar": "2026-11-25",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.346,
+    "gap_cny": 23460.0
+   },
+   {
+    "bar": "2026-11-26",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.346,
+    "gap_cny": 23460.0
+   },
+   {
+    "bar": "2026-11-27",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.346,
+    "gap_cny": 23460.0
+   },
+   {
+    "bar": "2026-11-30",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.4984,
+    "gap_cny": 24984.0
+   },
+   {
+    "bar": "2026-12-01",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.4984,
+    "gap_cny": 24984.0
+   },
+   {
+    "bar": "2026-12-02",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.4984,
+    "gap_cny": 24984.0
+   },
+   {
+    "bar": "2026-12-03",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.4984,
+    "gap_cny": 24984.0
+   },
+   {
+    "bar": "2026-12-04",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.4984,
+    "gap_cny": 24984.0
+   },
+   {
+    "bar": "2026-12-07",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.4984,
+    "gap_cny": 24984.0
+   },
+   {
+    "bar": "2026-12-08",
+    "nav_cny": 1000000.0,
+    "gap_pp": 2.4984,
+    "gap_cny": 24984.0
+   },
+   {
+    "bar": "2026-12-09",
+    "nav_cny": 1000000.0,
+    "gap_pp": 5.4493,
+    "gap_cny": 54493.0
+   },
+   {
+    "bar": "2026-12-10",
+    "nav_cny": 1000000.0,
+    "gap_pp": 5.4493,
+    "gap_cny": 54493.0
+   },
+   {
+    "bar": "2026-12-11",
+    "nav_cny": 1000000.0,
+    "gap_pp": 5.4493,
+    "gap_cny": 54493.0
+   }
+  ],
+  "sample": {
+   "n_sessions": 25,
+   "first_bar": "2026-11-06",
+   "last_bar": "2026-12-11",
+   "avg_gap_pp": 3.4216,
+   "avg_under_cny": 34216.0,
+   "annual_carry_cny": 3541.0,
+   "window_carry_cny": 351.0
+  },
+  "frozen_window": {
+   "n_sessions": 18,
+   "first_bar": "2026-11-12",
+   "last_bar": "2026-12-08",
+   "avg_gap_pp": 2.5685,
+   "avg_under_cny": 25685.0,
+   "annual_carry_cny": 2658.0,
+   "window_carry_cny": 190.0,
+   "decision_date": "2026-12-09",
+   "ahead_td_range": [
+    19,
+    1
+   ],
+   "calendar_span_td": 18
+  },
+  "latest": {
+   "bar": "2026-12-11",
+   "nav_cny": 1000000.0,
+   "gap_pp": 5.4493,
+   "gap_cny": 54493.0
+  },
+  "cagr_pct": 10.35
+ },
+ "recoverability": {
+  "before_bar": "2026-12-08",
+  "after_bar": "2026-12-09",
+  "gap_before_pp": 2.4984,
+  "gap_after_pp": 5.4493,
+  "gap_delta_pp": 2.9509,
+  "k_now_before": 0.431646,
+  "k_now_after": 0.402137,
+  "k_rule_before": 0.45663,
+  "k_rule_after": 0.45663,
+  "verdict": "GAP_WIDENED"
+ },
+ "evidence_for_semantics": [
+  "A ticket generated BEFORE the date it carries cannot be reporting a measurement: 2026-11-09 was generated None and carries decision_date 2026-11-11 (2 sessions ahead).",
+  "The same ticket is in the append-only ledger twice with the same permitted_k and the same cutoff and two different labels (1 relabel event(s)); a stale refresh would move the permit, not the label.",
+  "Today's producer names the semantics: decision_date_source=sheet_last_decision_bar, and says the clock cannot name a future phase-0 bar so it signs for the session the sheet decided at."
+ ],
+ "c2_cadence": "CADENCE_IS_BY_DESIGN",
+ "verdict": "GAP_IS_A_FORWARD_LABEL",
+ "sentence": "票面上的 decision_date 不是「上次重测日」，而是这张许可签的那根决策 bar——在 bar 到来之前它是一个未来日期（同一张 11-12 票在台账里留下两条行，permitted_k 与 cutoff 完全相同，只有标签从 11-11 滚到 12-09）。真实网格是 20 个交易日（台账两根锚 bar 相距 20 根，GRID_CONFIRMED）；冻结窗 2026-11-12..2026-12-08（18 个交易日，标签前瞻 19~1 根）里平均少投 25,685 元，按书本 10.35% 折 2,658 元/年；到 2026-12-09 这根网格 bar，许可没有补回，缺口 GAP_WIDENED 反而从 2.4984pp 走宽到 5.4493pp。",
+ "what_this_does_not_claim": [
+  "不重测地板、不改权限面、不改任何仓位（r1852：生产者已声明的事读者不再判一遍）",
+  "不宣称 k_rule 是正确尺寸；本面只量许可与规则之间的差额值多少钱",
+  "少投的钱按书本平均收益定价，不是已实现的损失；钱停在现金腿，未计融资成本",
+  "不是信号、不是建议"
+ ],
+ "generated": "2026-12-12T01:27:18+0800"
+}
