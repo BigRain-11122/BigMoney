@@ -1,0 +1,626 @@
+{
+ "C1_schedules": {
+  "comparable_from": "2026-11-11",
+  "comparable_n": 22,
+  "ledger_n": 14,
+  "ledger_row_dates": [
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-20",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11"
+  ],
+  "producer_rows_n": 62,
+  "producer_window_last_values": [
+   "2026-10-14",
+   "2026-11-11",
+   "2026-12-09"
+  ],
+  "ticket_n": 25,
+  "ticket_sessions": [
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10",
+   "2026-11-11",
+   "2026-11-12",
+   "2026-11-13",
+   "2026-11-16",
+   "2026-11-17",
+   "2026-11-18",
+   "2026-11-19",
+   "2026-11-20",
+   "2026-11-24",
+   "2026-11-25",
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-30",
+   "2026-12-01",
+   "2026-12-02",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11"
+  ]
+ },
+ "C2_value_series": {
+  "coincidence": {
+   "covered": 3,
+   "ledger_rows": 14,
+   "switches": 3,
+   "ticket_sessions": 22
+  },
+  "comparable_from": "2026-11-11",
+  "dense_eye_runs": [
+   {
+    "from": "2026-11-11",
+    "n": 7,
+    "to": "2026-11-19",
+    "value": 0.432195
+   },
+   {
+    "from": "2026-11-20",
+    "n": 5,
+    "to": "2026-11-27",
+    "value": 0.435003
+   },
+   {
+    "from": "2026-11-30",
+    "n": 7,
+    "to": "2026-12-08",
+    "value": 0.431646
+   },
+   {
+    "from": "2026-12-09",
+    "n": 3,
+    "to": "2026-12-11",
+    "value": 0.402137
+   }
+  ],
+  "excluded_pre_comparable": [
+   "2026-11-06",
+   "2026-11-09",
+   "2026-11-10"
+  ],
+  "ledger_runs": [
+   {
+    "from": "2026-11-06",
+    "n": 3,
+    "to": "2026-11-10",
+    "value": 0.393073
+   },
+   {
+    "from": "2026-11-11",
+    "n": 3,
+    "to": "2026-11-13",
+    "value": 0.432195
+   },
+   {
+    "from": "2026-11-20",
+    "n": 1,
+    "to": "2026-11-20",
+    "value": 0.435003
+   },
+   {
+    "from": "2026-11-30",
+    "n": 4,
+    "to": "2026-12-03",
+    "value": 0.431646
+   },
+   {
+    "from": "2026-12-09",
+    "n": 3,
+    "to": "2026-12-11",
+    "value": 0.402137
+   }
+  ],
+  "ledger_switch_sessions": [
+   "2026-11-11",
+   "2026-11-20",
+   "2026-11-30",
+   "2026-12-09"
+  ],
+  "switch_legs": [
+   {
+    "leg": "cell_moved_in_place",
+    "session": "2026-11-20"
+   },
+   {
+    "leg": "cell_moved_in_place",
+    "session": "2026-11-30"
+   },
+   {
+    "leg": "window_advanced",
+    "session": "2026-12-09"
+   }
+  ],
+  "switch_sessions": [
+   "2026-11-20",
+   "2026-11-30",
+   "2026-12-09"
+  ],
+  "switch_share_of_dense_schedule": 0.13636363636363635,
+  "switches_on_ledger_rows": [
+   "2026-11-20",
+   "2026-11-30",
+   "2026-12-09"
+  ]
+ },
+ "C2b_cells_are_step_functions": {
+  "universe": {
+   "n_observations": 22,
+   "n_values": 3,
+   "switch_sessions": [
+    "2026-11-20",
+    "2026-11-30"
+   ]
+  },
+  "window": {
+   "n_observations": 22,
+   "n_values": 3,
+   "switch_sessions": [
+    "2026-11-30",
+    "2026-12-09"
+   ]
+  },
+  "window_x_universe": {
+   "n_observations": 22,
+   "n_values": 3,
+   "switch_sessions": [
+    "2026-11-30",
+    "2026-12-09"
+   ]
+  }
+ },
+ "C3_identifiability": {
+  "argmin_series": [
+   {
+    "cell": "universe",
+    "committed_at": "2026-11-11T20:06"
+   },
+   {
+    "cell": "window_x_universe",
+    "committed_at": "2026-12-09T22:23"
+   }
+  ],
+  "final": "CLOCK_IDENTIFIABLE",
+  "layer_dense_ruler": "IDENTIFIABLE",
+  "layer_ledger_ruler": "CLOCK_IS_THE_OBSERVATION",
+  "layer_producer_window": "WINDOW_DOES_NOT_ADVANCE_PER_SESSION",
+  "measured": [
+   "the dense ticket series (one file per session)",
+   "each cell's own step count over the same span",
+   "the ledger's row dates"
+  ],
+  "not_measured": [
+   "whether the cells were re-computed on sessions with no commit -- the commit log is sparse and is not a per-session computation record",
+   "the producer's own `recomputed_at_bar` -- the field does not exist yet"
+  ],
+  "switch_legs": [
+   {
+    "leg": "cell_moved_in_place",
+    "session": "2026-11-20"
+   },
+   {
+    "leg": "cell_moved_in_place",
+    "session": "2026-11-30"
+   },
+   {
+    "leg": "window_advanced",
+    "session": "2026-12-09"
+   }
+  ],
+  "why": "a recorder that writes when the value moves is always coincident with the value's moves; the dense eye shows the cells themselves sit still, which is what makes 'frozen' a fact about the value",
+  "window_moves": {
+   "2026-11-11": {
+    "from": "2026-10-14",
+    "to": "2026-11-11"
+   },
+   "2026-12-09": {
+    "from": "2026-11-11",
+    "to": "2026-12-09"
+   }
+  }
+ },
+ "C3b_producer_window_series": [
+  {
+   "committed_at": "2026-11-08T23:57",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-09T09:39",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-09T12:35",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-09T12:59",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-09T13:45",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-09T14:13",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-09T15:07",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-09T21:31",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-10T19:32",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-10-14"
+  },
+  {
+   "committed_at": "2026-11-11T16:54",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-11T17:00",
+   "k_issued": null,
+   "k_issued_cell": null,
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-11T20:06",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-12T17:25",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-12T19:58",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-13T09:25",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-14T01:44",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-14T02:24",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-14T18:42",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-14T23:05",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-16T13:44",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-16T17:05",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-16T18:19",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-16T20:29",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-16T21:43",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-17T01:50",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-17T19:13",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-18T00:48",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-18T18:22",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-19T18:07",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-20T02:55",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-20T13:33",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-20T17:20",
+   "k_issued": 0.432195,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-20T21:21",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-21T08:38",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-21T10:02",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-21T12:46",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-22T05:14",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-22T10:25",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-22T16:14",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-22T20:05",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-25T09:47",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-26T08:55",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-27T16:09",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-28T07:09",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-11-28T15:45",
+   "k_issued": 0.435003,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-01T09:06",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-01T23:42",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-03T12:01",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-04T00:23",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-04T09:50",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-04T20:54",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-06T05:07",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-07T18:28",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-07T19:04",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-08T16:57",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-08T18:44",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-11-11"
+  },
+  {
+   "committed_at": "2026-12-09T19:08",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-12-09"
+  },
+  {
+   "committed_at": "2026-12-09T20:04",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-12-09"
+  },
+  {
+   "committed_at": "2026-12-09T21:04",
+   "k_issued": 0.431646,
+   "k_issued_cell": "universe",
+   "window_last": "2026-12-09"
+  },
+  {
+   "committed_at": "2026-12-09T22:23",
+   "k_issued": 0.402137,
+   "k_issued_cell": "window_x_universe",
+   "window_last": "2026-12-09"
+  },
+  {
+   "committed_at": "2026-12-10T21:42",
+   "k_issued": 0.402137,
+   "k_issued_cell": "window_x_universe",
+   "window_last": "2026-12-09"
+  },
+  {
+   "committed_at": "2026-12-11T09:50",
+   "k_issued": 0.402137,
+   "k_issued_cell": "window_x_universe",
+   "window_last": "2026-12-09"
+  }
+ ],
+ "C4_minimal_fields": [
+  "recomputed_at_bar -- the bar the cells were last computed from (today the reader must infer it from `window.last`)",
+  "value_carried_since_bar -- the bar at which permitted_k last changed; makes 'frozen' a published fact instead of an inference",
+  "argmin_cell -- already published as `k_issued_cell` on the rulers face, but not copied onto the permission receipt or the ticket"
+ ],
+ "answer_sentence": "the value is a genuine step function, not an observation artifact: 3 switches in 22 comparable sessions, and each of the three cells it is the minimum of took only 3/3/3 distinct values over the same span -- the value sits still on most days because the quantiles sit still, not because nobody computed them. The ledger's row dates coincide with every switch because a recorder writes when the value moves; that coincidence is structural and cannot separate the clocks. What the published faces CANNOT answer is whether the cells were re-computed every session: the only receipt-level history is the commit log (62 snapshots, window anchor moved 2 time(s)), and a sparse commit log is not a per-session computation record.",
+ "evidence_cutoff": "2026-12-11",
+ "face": "etf_book_permit_value_clock",
+ "question": "§C3: is the permit value frozen between levels because the value is frozen, or because nobody was looking?",
+ "sources": {
+  "calendar": "data/exchange_calendar.csv",
+  "ledger": "results/etf_book_floor_ledger.json",
+  "rulers_history": "git log -- results/etf_book_size_rulers_decision.json",
+  "tickets": "results/etf_book_order/TICKET-*.json"
+ },
+ "verdict": "CLOCK_IDENTIFIABLE"
+}
