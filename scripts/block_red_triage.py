@@ -23,6 +23,12 @@ states what the producer actually wrote, and classifies the row:
   UNINFORMATIVE           red today, and the same spec would call a real gap
                           green tomorrow -- the number printed is not the
                           number a reader needs
+  EXTERNAL_WAIT           the row is correctly red, and nothing on this machine
+                          can clear it: the peer has not spoken within the
+                          spec's own window
+  NO_WORK                 the row's pass condition cannot be reached because
+                          the window was offered no work (a duty floor over a
+                          zero denominator); the open question is supply
 
 Every non-REAL row also carries the one-line patch and a proof: the row is
 re-scored under the patched predicate **against the real files**, so the patch
@@ -39,6 +45,7 @@ Read-only.  Writes `results/block_red_triage.json` and the rendered block of
 from __future__ import annotations
 
 import datetime as dt
+import glob
 import io
 import json
 import os
@@ -190,6 +197,46 @@ def ingest_sides_distinct(diff):
     }
 
 
+def newest_handover_face(globpat=os.path.join("research", "INGEST", "DIFF-*.json")):
+    """The face the board actually judged: newest cross-machine diff, latest.* excluded.
+
+    r2743: this reader re-described `DIFF-latest.json` while the board judged the
+    newest `DIFF-<machine>-<date>.json`.  Two files, one question, so the caption
+    explained a self-diff that no row had been scored on (r2715 family: the same
+    shape has to be measured on the same book).
+    """
+    abs_pat = globpat if os.path.isabs(globpat) else os.path.join(ROOT, globpat)
+    cands = [q for q in glob.glob(abs_pat)
+             if "latest" not in os.path.basename(q).lower() and q.lower().endswith(".json")]
+    return max(cands, key=os.path.getmtime) if cands else None
+
+
+def stamp_age_h(s, now=None):
+    """Age in hours of an ISO stamp written by the peer, or None if unreadable."""
+    if not s:
+        return None
+    try:
+        d = dt.datetime.fromisoformat(str(s).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=dt.timezone.utc)
+    now = now or dt.datetime.now().astimezone()
+    return (now - d).total_seconds() / 3600.0
+
+
+def handover_state(diff, face_path=None):
+    """ingest_sides_distinct plus the two clocks a reader needs to colour the row."""
+    d = ingest_sides_distinct(diff)
+    d["peer_age_h"] = stamp_age_h((diff.get("theirs") or {}).get("generated"))
+    if face_path and os.path.exists(face_path):
+        d["face_age_h"] = (dt.datetime.now().timestamp() - os.path.getmtime(face_path)) / 3600.0
+    else:
+        d["face_age_h"] = None
+    d["face"] = os.path.basename(face_path) if face_path else None
+    return d
+
+
 # ---------------------------------------------------------------------------------------
 # independent probes (deliberately NOT block_board's implementation)
 # ---------------------------------------------------------------------------------------
@@ -315,26 +362,126 @@ def triage_row(row, spec, ctx):
 
     if pid == "G6_ingest":
         d = ctx["diff"]
+        # accept either the pre-digested shape (machine_theirs/identical_lanes) or a
+        # raw diff document; one reader must not depend on which one it was handed
+        if "machine_theirs" not in d:
+            d = dict(ingest_sides_distinct(d))
+            d.setdefault("peer_age_h", None)
+            d.setdefault("face", None)
+        probe_spec = (spec.get("probe") or {}) if isinstance(spec, dict) else {}
+        max_peer = float(probe_spec.get("max_peer_age_h", 48))
+        peer_age = d.get("peer_age_h")
+        same_side = (not d.get("machine_theirs") or not d.get("machine_ours")
+                     or str(d.get("machine_theirs")).upper()
+                     == str(d.get("machine_ours")).upper())
+        face = d.get("face") or "no DIFF-*.json yet"
+        if same_side:
+            cls = "FALSE_GREEN_PRODUCER"
+            why = ("the label hides that the ingest lane has never verified anything -- "
+                   "a green there would be worse than the red")
+            patch = ("the producer (ingest diff writer) must take the two sides from two "
+                     "different machines; until then the artefact's COMPLETE is a tautology "
+                     "and no handover has ever been measured")
+            proof = ("%d/%d lanes identical, machine '%s' on both sides, generated '%s' on both "
+                     "sides -> the diff compares a tree with itself (face %s)"
+                     % (d.get("identical_lanes"), d.get("lanes"), d.get("machine_theirs"),
+                        "same" if d.get("same_generated") else "different", face))
+        elif peer_age is None:
+            cls = "REAL"
+            why = ("the peer's statement carries no readable stamp, so its silence cannot be "
+                   "told apart from its absence -- the row is red for the right reason")
+            patch = None
+            proof = "peer statement stamp unreadable on face %s" % face
+        elif peer_age > max_peer:
+            cls = "EXTERNAL_WAIT"
+            why = ("nothing on this machine clears it: the peer's own statement is older than "
+                   "the spec's window, and the block's on_red says wait for a fresh inventory "
+                   "instead of re-deriving COMPLETE from an old snapshot")
+            patch = None
+            proof = ("%s -> %s: %s, peer statement %.1fh old > %.0fh (face %s, %d/%d lanes identical)"
+                     % (d.get("machine_theirs"), d.get("machine_ours"), d.get("verdict"),
+                        peer_age, max_peer, face, d.get("identical_lanes"), d.get("lanes")))
+        elif d.get("verdict") == "COMPLETE":
+            cls = "DRIFT"
+            why = "the peer is current and the diff is complete -- the board row predates the face"
+            patch = "re-run python scripts/block_board.py after the diff is rebuilt"
+            proof = "peer statement %.1fh old, verdict COMPLETE (face %s)" % (peer_age, face)
+        else:
+            cls = "REAL"
+            why = ("the peer is current and the diff still reports gaps, so the delivery really "
+                   "is incomplete")
+            patch = None
+            proof = ("%s -> %s: %s, peer statement %.1fh old (face %s)"
+                     % (d.get("machine_theirs"), d.get("machine_ours"), d.get("verdict"),
+                        peer_age, face))
+        fresh = peer_age is not None and peer_age <= max_peer
+        measured = bool(d.get("trustworthy") and fresh)
         return {
             "id": pid,
             "board_status": row["status"],
             "board_detail": row["detail"],
-            "class": "FALSE_GREEN_PRODUCER",
+            "class": cls,
             "producer_wrote": d,
-            "reader_counts": {"reader_refuses_self_diff": not d["trustworthy"]},
-            "true_state": {
-                "handover_measured": d["trustworthy"],
-                "verdict_trustworthy": d["trustworthy"],
-                "row_would_be": "GREEN" if d["trustworthy"] else "RED",
+            "reader_counts": {
+                "reader_refuses_self_diff": not d.get("trustworthy"),
+                "peer_statement_age_h": round(peer_age, 1) if peer_age is not None else None,
+                "max_peer_age_h": max_peer,
+                "face": face,
             },
-            "patch": ("the producer (ingest diff writer) must take the two sides from two different machines; "
-                      "until then the artefact's COMPLETE is a tautology and no handover has ever been measured"),
-            "proof": ("%d/%d lanes identical, machine '%s' on both sides, generated '%s' on both sides -> the diff "
-                      "compares a tree with itself" % (d["identical_lanes"], d["lanes"], d["machine_theirs"],
-                                                       "same" if d["same_generated"] else "different")),
-            "why_it_matters": ("the row reads 'no handover received' while the file on disk says COMPLETE; the "
-                               "reader is right to refuse but the label hides that the ingest lane has never "
-                               "verified anything -- a green here would be worse than the red"),
+            "true_state": {
+                "handover_measured": measured,
+                "verdict_trustworthy": measured,
+                "row_would_be": ("GREEN" if measured and d.get("verdict") == "COMPLETE"
+                                 else "RED"),
+            },
+            "patch": patch,
+            "proof": proof,
+            "why_it_matters": why,
+        }
+
+    if pid == "P1_cpu_fill":
+        s = ctx.get("cpu_fill") or {}
+        probe_spec = (spec.get("probe") or {}) if isinstance(spec, dict) else {}
+        floor = float(probe_spec.get("floor_pct", 60))
+        duty = s.get("duty_pct_of_slots", s.get("duty"))
+        units = s.get("units_done")
+        waiting = s.get("units_waiting")
+        verdict = str(s.get("verdict") or "").upper()
+        if not s:
+            cls = "NO_FACE"
+            proof = "results/cpu_fill/STATE.json is missing -- the standing worker has no state"
+        elif not units and not waiting and verdict == "STARVED":
+            # r2743: the floor is busy/available; with an empty offer it has no denominator.
+            cls = "NO_WORK"
+            proof = ("duty %s%% < floor %.0f%% but units=0, waiting=0, verdict=STARVED -> "
+                     "the floor has no work to measure" % (duty, floor))
+        elif waiting:
+            cls = "REAL"
+            proof = ("%s unit(s) waiting and duty %s%% < floor %.0f%% -> work exists and is "
+                     "not being consumed" % (waiting, duty, floor))
+        elif duty is not None and float(duty) >= floor:
+            cls = "DRIFT"
+            proof = "duty %s%% >= floor %.0f%% while the board still says red" % (duty, floor)
+        else:
+            cls = "REAL"
+            proof = ("duty %s%% < floor %.0f%% with verdict=%s"
+                     % (duty, floor, verdict or "n/a"))
+        return {
+            "id": pid,
+            "board_status": row["status"],
+            "board_detail": row["detail"],
+            "class": cls,
+            "producer_wrote": {"verdict": verdict or None, "duty_pct_of_slots": duty,
+                               "units_done": units, "units_waiting": waiting},
+            "reader_counts": {"floor_pct": floor},
+            "true_state": {"row_would_be": ("GREEN" if cls in ("NO_WORK", "DRIFT") else "RED")},
+            "patch": ("scripts/block_board.py::probe_duty -- return N/A (ok=None) when "
+                      "units_done=0, units_waiting=0 and STATE.verdict=STARVED instead of "
+                      "RED on a zero denominator" if cls == "NO_WORK" else None),
+            "proof": proof,
+            "why_it_matters": ("a floor whose pass condition cannot be reached with no work "
+                               "leaks red forever, and the line learns to skip the page" if cls == "NO_WORK"
+                               else "the row names the machine, not the supply"),
         }
 
     if pid == "D6_cash_rate":
@@ -408,10 +555,20 @@ def build():
         with io.open(QUEUE, encoding="utf-8") as f:
             queue = json.load(f)
     diff = {}
-    diff_path = os.path.join(ROOT, "research", "INGEST", "DIFF-latest.json")
-    if os.path.exists(diff_path):
+    # The face must be the one the board judged (r2743: this reader used to read
+    # DIFF-latest.json while the board read the newest DIFF-<machine>-<date>.json).
+    diff_path = newest_handover_face()
+    if diff_path and os.path.exists(diff_path):
         with io.open(diff_path, encoding="utf-8") as f:
             diff = json.load(f)
+    cpu_fill = {}
+    cf_path = os.path.join(ROOT, "results", "cpu_fill", "STATE.json")
+    if os.path.exists(cf_path):
+        try:
+            with io.open(cf_path, encoding="utf-8") as f:
+                cpu_fill = json.load(f)
+        except Exception:
+            cpu_fill = {}
 
     calendar = load_calendar()
     modal, hist, nfiles = modal_bar(os.path.join(ROOT, "data", "repo_daily"))
@@ -432,12 +589,13 @@ def build():
     }
 
     pend = sum(1 for c in (queue.get("cells") or []) if c.get("status") in ("pending", "failed"))
+    empty_diff = {"trustworthy": False, "lanes": 0, "identical_lanes": 0,
+                  "machine_theirs": None, "machine_ours": None, "same_generated": None,
+                  "verdict": None, "peer_age_h": None, "face_age_h": None,
+                  "face": os.path.basename(diff_path) if diff_path else None}
     ctx = {"bank": bank, "queue_pending": pend, "answered": load_answered(),
-           "diff": ingest_sides_distinct(diff) if diff else {"trustworthy": False, "lanes": 0,
-                                                             "identical_lanes": 0, "machine_theirs": None,
-                                                             "machine_ours": None, "same_generated": None,
-                                                             "verdict": None},
-           "cash": cash}
+           "diff": handover_state(diff, diff_path) if diff else empty_diff,
+           "cash": cash, "cpu_fill": cpu_fill}
 
     reds = [r for r in board["rows"] if r["status"] == "RED"]
     rows = [triage_row(r, specs.get(r["id"], {}), ctx) for r in reds]
@@ -450,9 +608,13 @@ def build():
                                                and (r["reader_counts"].get("sessions_behind") or 0) > 0)]
     false_reds = [r["id"] for r in rows if r["class"] == "FALSE_RED_READER"]
     untrusted = [r["id"] for r in rows if r["class"] == "FALSE_GREEN_PRODUCER"]
+    external_waits = [r["id"] for r in rows if r["class"] == "EXTERNAL_WAIT"]
+    no_work = [r["id"] for r in rows if r["class"] == "NO_WORK"]
     payload = {
         "generated": now.isoformat(timespec="seconds"),
         "evidence_cutoff": str(max(calendar)) if calendar else str(today),
+        "diff_face": (os.path.relpath(diff_path, ROOT).replace("\\", "/")
+                      if diff_path else None),
         "board": {"rows": len(board["rows"]), "red": len(reds),
                   "line_state_printed": board.get("line_state"),
                   "queue_pending": pend,
@@ -467,6 +629,8 @@ def build():
         "real_gaps": real_gaps,
         "false_reds": false_reds,
         "untrusted_verdicts": untrusted,
+        "external_waits": external_waits,
+        "no_work": no_work,
         "reds": rows,
         "history": bank_vocab_history(),
     }
@@ -494,6 +658,12 @@ def render_block(p):
         elif r["class"] == "FALSE_GREEN_PRODUCER":
             truth = "no handover has ever been measured (the file says **%s**)" % (
                 r["producer_wrote"].get("verdict"),)
+        elif r["class"] == "EXTERNAL_WAIT":
+            truth = ("peer statement is **%sh** old (window %sh) -- nothing here clears it"
+                     % (r["reader_counts"].get("peer_statement_age_h"),
+                        r["reader_counts"].get("max_peer_age_h")))
+        elif r["class"] == "NO_WORK":
+            truth = "**no work was offered** -- the floor has no denominator"
         elif r["id"] == "D6_cash_rate":
             truth = "**%d session(s)** behind last complete bar %s (printed %sd)" % (
                 r["reader_counts"]["sessions_behind"],
@@ -508,6 +678,9 @@ def render_block(p):
               "- real gap(s): **%s** · false red(s): **%s** · untrusted verdict(s): **%s**"
               % (", ".join(p["real_gaps"]) or "none", ", ".join(p["false_reds"]) or "none",
                  ", ".join(p["untrusted_verdicts"]) or "none"),
+              "- waiting on someone else: **%s** · rows with no work to measure: **%s** · diff face read: `%s`"
+              % (", ".join(p.get("external_waits") or []) or "none",
+                 ", ".join(p.get("no_work") or []) or "none", p.get("diff_face")),
               "- line state printed **%s** -> honest **%s** (bench pending %d, bank claimable %d)"
               % (b["line_state_printed"], b["line_state_honest"], b["queue_pending"],
                  b["bank_claimable"]),
@@ -774,6 +947,63 @@ def selftest():
                        {}, {"bank": {}, "queue_pending": 0, "diff": ingest_sides_distinct(d), "cash": {}})
         assert r["class"] == "FALSE_GREEN_PRODUCER" and r["true_state"]["handover_measured"] is False
 
+    def t_stamp_age_h():
+        tz8 = dt.timezone(dt.timedelta(hours=8))
+        now = dt.datetime(2026, 12, 11, 12, 0, tzinfo=tz8)
+        assert stamp_age_h("2026-12-11T00:00:00+08:00", now) == 12.0
+        assert stamp_age_h("not a stamp", now) is None
+        assert stamp_age_h(None, now) is None
+
+    def t_handover_external_wait():
+        tz8 = dt.timezone(dt.timedelta(hours=8))
+        old = (dt.datetime.now(tz8) - dt.timedelta(hours=250)).isoformat(timespec="seconds")
+        d = handover_state({"theirs": {"machine": "DASHENG", "generated": old},
+                            "ours": {"machine": "FLUXGROUP",
+                                     "generated": dt.datetime.now(tz8).isoformat(timespec="seconds")},
+                            "lanes": _lanes(3, same=False), "verdict": "COMPLETE"})
+        d["face"] = "DIFF-DASHENG-20261201.json"
+        spec = {"probe": {"max_peer_age_h": 48}}
+        r = triage_row({"id": "G6_ingest", "status": "RED", "detail": "peer silent"},
+                       spec, {"bank": {}, "queue_pending": 0, "diff": d, "cash": {}, "cpu_fill": {}})
+        assert r["class"] == "EXTERNAL_WAIT", r["class"]
+        assert r["true_state"]["handover_measured"] is False
+        assert r["true_state"]["row_would_be"] == "RED", r["true_state"]
+        assert r["patch"] is None, "an external wait has no local patch"
+        assert "250.0h" in r["proof"], r["proof"]
+
+    def t_handover_drift_when_peer_fresh():
+        tz8 = dt.timezone(dt.timedelta(hours=8))
+        fresh = (dt.datetime.now(tz8) - dt.timedelta(hours=3)).isoformat(timespec="seconds")
+        d = handover_state({"theirs": {"machine": "DASHENG", "generated": fresh},
+                            "ours": {"machine": "FLUXGROUP",
+                                     "generated": dt.datetime.now(tz8).isoformat(timespec="seconds")},
+                            "lanes": _lanes(3, same=False), "verdict": "COMPLETE"})
+        d["face"] = "DIFF-DASHENG-20261211.json"
+        spec = {"probe": {"max_peer_age_h": 48}}
+        r = triage_row({"id": "G6_ingest", "status": "RED", "detail": "diff old"},
+                       spec, {"bank": {}, "queue_pending": 0, "diff": d, "cash": {}, "cpu_fill": {}})
+        assert r["class"] == "DRIFT", r["class"]
+        assert r["true_state"]["row_would_be"] == "GREEN", r["true_state"]
+
+    def t_duty_no_work_is_not_a_red():
+        spec = {"probe": {"floor_pct": 60, "max_age_h": 2}}
+        r = triage_row({"id": "P1_cpu_fill", "status": "RED", "detail": "duty 0% < floor 60%"},
+                       spec, {"bank": {}, "queue_pending": 0, "diff": {}, "cash": {},
+                              "cpu_fill": {"duty_pct_of_slots": 0.0, "units_done": 0,
+                                           "units_waiting": 0, "verdict": "STARVED"}})
+        assert r["class"] == "NO_WORK", r["class"]
+        assert r["true_state"]["row_would_be"] == "GREEN"
+        assert "no work to measure" in r["proof"], r["proof"]
+
+    def t_duty_with_waiting_units_stays_real():
+        spec = {"probe": {"floor_pct": 60}}
+        r = triage_row({"id": "P1_cpu_fill", "status": "RED", "detail": "duty 0% < floor 60%"},
+                       spec, {"bank": {}, "queue_pending": 0, "diff": {}, "cash": {},
+                              "cpu_fill": {"duty_pct_of_slots": 0.0, "units_done": 0,
+                                           "units_waiting": 4, "verdict": "STARVED"}})
+        assert r["class"] == "REAL", r["class"]
+        assert r["true_state"]["row_would_be"] == "RED"
+
     def t_class_cash_uninformative():
         cash = {"modal_bar": "2026-11-20", "files": 11, "hist": {}, "allowance_days": 4,
                 "printed_lag": 5, "honest_lag": 4, "horizon": "2026-11-24", "sessions": 2}
@@ -835,6 +1065,12 @@ def selftest():
         ("one unconsumed queued card keeps the row a reader false red",
          t_class_false_red_when_one_queued_is_unanswered),
         ("a self-diff classifies as a producer false green", t_class_ingest),
+        ("a peer stamp's age is read in hours", t_stamp_age_h),
+        ("a silent peer is an external wait, not a producer lie", t_handover_external_wait),
+        ("a fresh peer with a complete diff means the row is stale", t_handover_drift_when_peer_fresh),
+        ("a duty floor over zero offered work is N/A, not a red", t_duty_no_work_is_not_a_red),
+        ("waiting units under the floor is still a real red",
+         t_duty_with_waiting_units_stays_real),
         ("the cash row classifies as uninformative", t_class_cash_uninformative),
         ("a nine-day cash gap is a real red", t_class_cash_real),
         ("a current cash panel under a red row is drift", t_class_cash_drift),
@@ -860,6 +1096,9 @@ def main():
           % (", ".join(p["real_gaps"]) or "none", ", ".join(p["false_reds"]) or "none",
              ", ".join(p["untrusted_verdicts"]) or "none",
              b["line_state_printed"], b["line_state_honest"]))
+    print("  waiting on someone else: %s · no work to measure: %s · diff face %s"
+          % (", ".join(p.get("external_waits") or []) or "none",
+             ", ".join(p.get("no_work") or []) or "none", p.get("diff_face")))
     print("  face -> results/block_red_triage.json ; doc -> research/BLOCK_RED_TRIAGE.md")
     return 0
 

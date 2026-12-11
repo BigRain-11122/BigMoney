@@ -555,6 +555,13 @@ def probe_duty(spec):
     Reads results/cpu_fill/STATE.json: duty = busy core-seconds / available
     core-seconds over the last window. Below the floor means the machine is
     idling again, which is the exact failure this block exists to catch.
+
+    r2743: duty is busy/available, so a floor only measures anything when the
+    window was offered work at all. With units_done=0, units_waiting=0 and
+    STATE.verdict=STARVED the machine had nothing to fill, and "0% < 60%" is a
+    division by zero wearing a red badge -- the open question is supply, not
+    duty. That window returns None (N/A) and spells the headroom out, because a
+    gate whose pass condition cannot be reached leaks red forever (r2579).
     """
     d = read_json_any(p(spec["path"]))
     if not d:
@@ -566,10 +573,18 @@ def probe_duty(spec):
     floor = float(spec.get("floor_pct", 60))
     if duty is None:
         return False, "state has no duty_pct_of_slots"
+    units = d.get("units_done")
+    waiting = d.get("units_waiting")
+    verdict = str(d.get("verdict") or "").upper()
+    age_txt = f"{age:.1f}h old" if age is not None else "age unreadable"
     if duty < floor:
+        if not units and not waiting and verdict == "STARVED":
+            return None, (f"duty {duty}% < floor {floor}% but nothing was offered "
+                          f"(units=0, waiting=0, STATE.verdict=STARVED) -- the floor has no "
+                          f"work to measure, so supply is the open question, not duty ({age_txt})")
         return False, (f"duty {duty}% < floor {floor}% "
-                       f"(units={d.get('units_done')}, waiting={d.get('units_waiting')})")
-    return True, f"duty {duty}% >= {floor}% · units={d.get('units_done')} · {age:.1f}h old"
+                       f"(units={units}, waiting={waiting}, verdict={verdict or 'n/a'})")
+    return True, f"duty {duty}% >= {floor}% · units={units} · {age_txt}"
 
 
 PROBES = {
@@ -603,11 +618,16 @@ def build():
     rows = []
     for b in reg["blocks"]:
         ok, detail = run_block(b)
+        # ok is None when the probe had nothing to measure (r2743: a duty floor
+        # over a window that offered no work). N/A is its own state -- folding
+        # it into GREEN would claim a measurement and folding it into RED would
+        # claim a failure, and neither happened.
+        status = "N/A" if ok is None else ("GREEN" if ok else "RED")
         rows.append({
             "id": b["id"], "group": b["group"], "name": b["name"],
             "granularity": b.get("granularity"),
             "seat": b["seat"], "skills": b.get("skills", []),
-            "status": "GREEN" if ok else "RED",
+            "status": status,
             "detail": detail,
             "cadence_h": b.get("cadence_h"),
             "on_red": b.get("on_red"),
@@ -616,9 +636,9 @@ def build():
 
     groups = {}
     for r in rows:
-        g = groups.setdefault(r["group"], {"total": 0, "green": 0, "red": 0})
+        g = groups.setdefault(r["group"], {"total": 0, "green": 0, "red": 0, "na": 0})
         g["total"] += 1
-        g["green" if r["status"] == "GREEN" else "red"] += 1
+        g[{"GREEN": "green", "RED": "red"}.get(r["status"], "na")] += 1
 
     # idle vs starving: an empty research queue is legitimate idle only if every
     # block is green. If blocks are red while the queue is empty, that is a
@@ -641,11 +661,13 @@ def build():
         "version": reg.get("version"),
         "target_edge_pp": reg.get("target_edge_pp"),
         "blocks": len(rows),
-        "green": len(rows) - len(red),
+        "green": sum(1 for r in rows if r["status"] == "GREEN"),
         "red": len(red),
+        "na": sum(1 for r in rows if r["status"] == "N/A"),
         "groups": groups,
         "queue_pending": pending,
         "line_state": state,
+        "red_ids": [r["id"] for r in red],
         "rows": rows,
     }
 
@@ -653,16 +675,19 @@ def build():
 def render_md(payload):
     lines = ["# 量化线块面看板", "",
              f"generated {payload['generated']} | 块面 {payload['blocks']} · "
-             f"绿 {payload['green']} · 红 {payload['red']} | 队列待跑 {payload['queue_pending']} | "
+             f"绿 {payload['green']} · 红 {payload['red']} · 不适用 {payload.get('na', 0)} | "
+             f"队列待跑 {payload['queue_pending']} | "
              f"线态 **{payload['line_state']}**", "",
              "线态读法：BUSY=队列有活；LEGIT_IDLE=全绿且无 pending（合法的空转）；"
-             "STARVING=有红块却没活可干（等于断供）。", ""]
+             "STARVING=有红块却没活可干（等于断供）。不适用=该窗口没有可测的活"
+             "（如占空比的分母为零），既不是通过也不是失败。", ""]
     for g, s in payload["groups"].items():
-        lines.append(f"- {g}：{s['green']}/{s['total']} 绿")
+        na = f" · 不适用 {s['na']}" if s.get("na") else ""
+        lines.append(f"- {g}：{s['green']}/{s['total']} 绿{na}")
     lines += ["", "| 块面 | 粒度 | 席位 | 技能 | 状态 | 证据 | 红了怎么办 |",
               "|---|---|---|---|---|---|---|"]
     for r in payload["rows"]:
-        mark = "🟢" if r["status"] == "GREEN" else "🔴"
+        mark = {"GREEN": "🟢", "RED": "🔴", "N/A": "⬜"}[r["status"]]
         lines.append(f"| {r['name']}（{r['id']}） | {r['granularity']} | {r['seat']} | "
                      f"{', '.join(r['skills']) or '—'} | {mark} {r['status']} | {r['detail']} | "
                      f"{r['on_red'] if r['status'] == 'RED' else '—'} |")
@@ -747,6 +772,56 @@ def _selftest_supply_probe():
     return fails
 
 
+def _selftest_duty_na():
+    """A floor only measures a window that was offered work (r2743).
+
+    Legs: nothing offered -> N/A (not RED); work offered but unconsumed -> RED
+    and the red names the waiting count; busy -> GREEN; a stale state is still
+    RED no matter what duty says.
+    """
+    fails = []
+    orig_read = globals()["read_json_any"]
+    orig_age = globals()["age_h"]
+    spec = {"path": "results/cpu_fill/STATE.json", "floor_pct": 60, "max_age_h": 2}
+
+    def install(payload, age=0.2):
+        globals()["read_json_any"] = lambda path: payload
+        globals()["age_h"] = lambda path: age
+
+    try:
+        install({"duty_pct_of_slots": 0.0, "units_done": 0, "units_waiting": 0,
+                 "verdict": "STARVED"})
+        ok, detail = probe_duty(spec)
+        if ok is not None:
+            fails.append("zero work offered must be N/A, not %r: %s" % (ok, detail))
+        if "nothing was offered" not in detail:
+            fails.append("the N/A must say why the floor is inapplicable: %s" % detail)
+
+        install({"duty_pct_of_slots": 0.0, "units_done": 0, "units_waiting": 3,
+                 "verdict": "STARVED"})
+        ok, detail = probe_duty(spec)
+        if ok is not False:
+            fails.append("three waiting units with 0%% duty is a real red, got %r" % (ok,))
+        if "waiting=3" not in detail:
+            fails.append("the red must name the waiting count: %s" % detail)
+
+        install({"duty_pct_of_slots": 82.5, "units_done": 9, "units_waiting": 0,
+                 "verdict": "BUSY"})
+        ok, detail = probe_duty(spec)
+        if ok is not True:
+            fails.append("a busy window stays green, got %r" % (ok,))
+
+        install({"duty_pct_of_slots": 0.0, "units_done": 0, "units_waiting": 0,
+                 "verdict": "STARVED"}, age=5.0)
+        ok, detail = probe_duty(spec)
+        if ok is not False or "old" not in detail:
+            fails.append("a stale state is red even when it is starved: %r %s" % (ok, detail))
+    finally:
+        globals()["read_json_any"] = orig_read
+        globals()["age_h"] = orig_age
+    return fails
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fix-safe", action="store_true")
@@ -759,15 +834,17 @@ def main():
         git_fails, git_note = _selftest_git_reach()
         ingest_fails, n_ingest = _selftest_ingest_probe()
         supply_fails = _selftest_supply_probe()
-        fails += git_fails + ingest_fails + supply_fails
+        duty_fails = _selftest_duty_na()
+        fails += git_fails + ingest_fails + supply_fails + duty_fails
+        total = 11 + 2 + n_ingest + 4 + 4
         if fails:
             print("SELFTEST FAILED (%d):" % len(fails))
             for x in fails:
                 print("  -", x)
             return 3
         print("SELFTEST %d/%d PASS (cost stamp guard 11, git reach 2, handover probe %d, "
-              "supply vocabulary 4) + %s"
-              % (11 + 2 + n_ingest + 4, 11 + 2 + n_ingest + 4, n_ingest, git_note))
+              "supply vocabulary 4, duty N/A 4) + %s"
+              % (total, total, n_ingest, git_note))
         return 0
 
     payload = build()

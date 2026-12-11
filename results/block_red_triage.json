@@ -1,9 +1,10 @@
 {
-  "generated": "2026-12-03T04:58:26+08:00",
-  "evidence_cutoff": "2026-12-02",
+  "generated": "2026-12-11T12:41:53+08:00",
+  "evidence_cutoff": "2026-12-10",
+  "diff_face": "research/INGEST/DIFF-DASHENG-20261124.json",
   "board": {
     "rows": 26,
-    "red": 3,
+    "red": 2,
     "line_state_printed": "STARVING",
     "queue_pending": 0,
     "bank_claimable": 0,
@@ -11,42 +12,44 @@
     "line_state_honest": "STARVING"
   },
   "cash_panel": {
-    "modal_bar": "2026-12-02",
+    "modal_bar": "2026-12-10",
     "files": 11,
     "hist": {
-      "2026-12-02": 11
+      "2026-12-10": 10,
+      "2026-12-09": 1
     },
     "allowance_days": 4,
     "printed_lag": 1,
     "honest_lag": 0,
-    "horizon": "2026-12-02",
+    "horizon": "2026-12-10",
     "sessions": 0,
-    "calendar_sessions": 1676,
-    "calendar_last": "2026-12-02"
+    "calendar_sessions": 1682,
+    "calendar_last": "2026-12-10"
   },
   "class_counts": {
     "REAL": 1,
-    "FALSE_GREEN_PRODUCER": 1,
-    "UNCLASSIFIED": 1
+    "EXTERNAL_WAIT": 1
   },
   "real_gaps": [
     "W1_supply"
   ],
   "false_reds": [],
-  "untrusted_verdicts": [
+  "untrusted_verdicts": [],
+  "external_waits": [
     "G6_ingest"
   ],
+  "no_work": [],
   "reds": [
     {
       "id": "W1_supply",
       "board_status": "RED",
-      "board_detail": "no open question left; blocked on data: options_vol_premium, minute_intraday_reversal",
+      "board_detail": "no open question left; blocked on data: options_vol_premium",
       "class": "REAL",
       "producer_wrote": {
-        "bank_items": 26,
+        "bank_items": 30,
         "bank_status_hist": {
-          "answered": 24,
-          "blocked": 2
+          "answered": 29,
+          "blocked": 1
         },
         "bench_queue_pending": 0,
         "claimable_but_already_answered": 0
@@ -59,78 +62,74 @@
         "row_would_be": "RED"
       },
       "patch": "scripts/block_board.py::probe_supply -- count CLAIMABLE = ('open','queued','ready','todo') instead of ('open',), and read the same set in build()'s line_state",
-      "proof": "bank=26 items in {'answered': 24, 'blocked': 2}; 0 of the 0 claimable ones already have a verdict (results/work_bank_supply_truth.json); shipped reader counts 0 -> RED; patched predicate counts 0 unconsumed -> RED",
+      "proof": "bank=30 items in {'answered': 29, 'blocked': 1}; 0 of the 0 claimable ones already have a verdict (results/work_bank_supply_truth.json); shipped reader counts 0 -> RED; patched predicate counts 0 unconsumed -> RED",
       "why_it_matters": "every round the board hands the line the same 'refill the bank' instruction; this row is red for the right reason (nothing startable) even though 0 cards carry status=queued -- they are answers, not work, and 0 remain unconsumed"
     },
     {
       "id": "G6_ingest",
       "board_status": "RED",
-      "board_detail": "peer has not spoken in 196.9h (max 48h) (their tree 482 commits behind): nothing is unexplained, but a silent machine is not a verified handover -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 196.9h old, diff 71.5h old",
-      "class": "FALSE_GREEN_PRODUCER",
+      "board_detail": "diff is 271.8h old (max 168h) -- DASHENG -> FLUXGROUP: COMPLETE, 0 unexplained row(s), peer statement 397.2h old, diff 271.8h old",
+      "class": "EXTERNAL_WAIT",
       "producer_wrote": {
-        "machine_theirs": "FLUXGROUP",
+        "machine_theirs": "DASHENG",
         "machine_ours": "FLUXGROUP",
-        "machine_differs": false,
+        "machine_differs": true,
         "lanes": 15,
-        "identical_lanes": 15,
-        "same_generated": true,
-        "trustworthy": false,
-        "verdict": "COMPLETE"
+        "identical_lanes": 0,
+        "same_generated": false,
+        "trustworthy": true,
+        "verdict": "COMPLETE",
+        "peer_age_h": 397.22167631444444,
+        "face_age_h": 271.85961456173,
+        "face": "DIFF-DASHENG-20261124.json"
       },
       "reader_counts": {
-        "reader_refuses_self_diff": true
+        "reader_refuses_self_diff": false,
+        "peer_statement_age_h": 397.2,
+        "max_peer_age_h": 48.0,
+        "face": "DIFF-DASHENG-20261124.json"
       },
       "true_state": {
         "handover_measured": false,
         "verdict_trustworthy": false,
         "row_would_be": "RED"
       },
-      "patch": "the producer (ingest diff writer) must take the two sides from two different machines; until then the artefact's COMPLETE is a tautology and no handover has ever been measured",
-      "proof": "15/15 lanes identical, machine 'FLUXGROUP' on both sides, generated 'same' on both sides -> the diff compares a tree with itself",
-      "why_it_matters": "the row reads 'no handover received' while the file on disk says COMPLETE; the reader is right to refuse but the label hides that the ingest lane has never verified anything -- a green here would be worse than the red"
-    },
-    {
-      "id": "P1_cpu_fill",
-      "board_status": "RED",
-      "board_detail": "duty 0.0% < floor 60.0% (units=0, waiting=0)",
-      "class": "UNCLASSIFIED",
       "patch": null,
-      "proof": "no independent probe for this probe type yet"
+      "proof": "DASHENG -> FLUXGROUP: COMPLETE, peer statement 397.2h old > 48h (face DIFF-DASHENG-20261124.json, 0/15 lanes identical)",
+      "why_it_matters": "nothing on this machine clears it: the peer's own statement is older than the spec's window, and the block's on_red says wait for a fresh inventory instead of re-deriving COMPLETE from an old snapshot"
     }
   ],
   "history": [
     {
-      "commit": "9f686df744",
+      "commit": "6d0662610a",
       "hist": {
-        "answered": 24,
-        "blocked": 2
+        "answered": 29,
+        "blocked": 1
       },
       "reader_counts": 0
     },
     {
-      "commit": "9335609458",
+      "commit": "f899eda269",
       "hist": {
-        "answered": 22,
-        "blocked": 2,
+        "answered": 28,
+        "blocked": 1,
         "queued": 1
       },
       "reader_counts": 0
     },
     {
-      "commit": "0dee4fc087",
+      "commit": "0832b8b025",
       "hist": {
-        "answered": 21,
-        "queued": 2,
-        "blocked": 2
+        "answered": 28,
+        "blocked": 1
       },
       "reader_counts": 0
     },
     {
-      "commit": "50e94ec2fa",
+      "commit": "972bb71cfa",
       "hist": {
-        "answered": 19,
-        "queued": 1,
-        "blocked": 2
+        "answered": 27,
+        "blocked": 1
       },
       "reader_counts": 0
     }
