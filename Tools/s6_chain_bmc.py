@@ -4184,6 +4184,15 @@ LEGS = [
     ("etf_book_dca_day_offset",
      ["python", "scripts/etf_book_dca_day_offset.py", "check"],
      ["python", "scripts/etf_book_dca_day_offset.py", "run"]),
+    # r2760: two capacity rulers sit on the shelf ~65x apart -- the money ruler keeps the rule
+    # ahead of pool equal weight out to 1e8 NAV, the 1% participation ceiling calls only
+    # 1.53M deployable -- and the live ticket's own line reads 2.47M. This leg prices that
+    # line directly and says which ruler binds there, so the answer follows the ticket
+    # instead of being re-derived by hand. Its check re-reads the published readings; its
+    # refresh re-walks the panel (~60s), so it rides at the end.
+    ("etf_book_capacity_at_question",
+     ["python", "scripts/etf_book_capacity_at_question.py", "check"],
+     ["python", "scripts/etf_book_capacity_at_question.py", "run"]),
 ]
 
 

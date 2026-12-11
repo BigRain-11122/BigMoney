@@ -1,0 +1,99 @@
+{
+ "ts": "2026-12-11 16:31:38",
+ "evidence_cutoff": "2026-12-10",
+ "script": "scripts/etf_book_capacity_at_question.py",
+ "question_nav_cny": 2471448.0,
+ "ticket": {
+  "source": "results/etf_book_order/TICKET-2026-12-10.json",
+  "nav_from_ticket_cny": 2471448.0,
+  "used_nav_cny": 2471448.0,
+  "detail": {
+   "bar": "2026-12-10",
+   "width": 5,
+   "picks": [
+    "512040",
+    "159209",
+    "510100",
+    "159207",
+    "159758"
+   ],
+   "per_name_cny": 200000.0,
+   "impact_pct_of_adv": 0.4046,
+   "adv_weakest_cny": 49428970.0,
+   "adv_weakest_sym": "159758"
+  },
+  "fallback": false
+ },
+ "arms_at_question_nav": {
+  "rule": {
+   "nav_cny": 2471448.0,
+   "bars": 1682,
+   "years": 6.94,
+   "cagr": 0.0681,
+   "vol": 0.0854,
+   "sharpe": 0.845,
+   "maxdd": -0.1326,
+   "dd_date": "2020-03-17",
+   "turnover": 82.8766,
+   "missing_adv_legs": 0,
+   "bars_charged": 154.0,
+   "participation_max_p90": 0.016112,
+   "participation_worst": 0.034448,
+   "cost_bp_avg_per_side": 13.192,
+   "excess_vs_ew_pp": 5.17,
+   "excess_vs_own_8bp_pp": -0.66,
+   "annual_profit_cny": 168306.0,
+   "annual_profit_vs_own_8bp_cny": -16312.0,
+   "total_profit_cny": 1431710.0
+  },
+  "flat": {
+   "nav_cny": 2471448.0,
+   "bars": 1682,
+   "years": 6.94,
+   "cagr": 0.0617,
+   "vol": 0.1018,
+   "sharpe": 0.663,
+   "maxdd": -0.1326,
+   "dd_date": "2020-03-17",
+   "turnover": 106.6,
+   "missing_adv_legs": 0,
+   "bars_charged": 85.0,
+   "participation_max_p90": 0.026112,
+   "participation_worst": 0.039776,
+   "cost_bp_avg_per_side": 14.159,
+   "excess_vs_ew_pp": 4.53,
+   "excess_vs_own_8bp_pp": -1.01,
+   "annual_profit_cny": 152488.0,
+   "annual_profit_vs_own_8bp_cny": -24962.0,
+   "total_profit_cny": 1271807.0
+  }
+ },
+ "pool_equal_weight": {
+  "label": "pool equal weight",
+  "bars": 1681,
+  "years": 6.93,
+  "start_level": 1.001,
+  "total_ret": 0.1196,
+  "cagr": 0.0164,
+  "vol": 0.1852,
+  "sharpe": 0.184,
+  "maxdd": -0.4013
+ },
+ "rulers": {
+  "money": {
+   "breakeven_nav_vs_ew_cny": 100000000.0,
+   "headroom_multiple": 40.462,
+   "source": "results/etf_book_capacity_rule.json:breakeven_nav_vs_ew.rule",
+   "face_cutoff": "2026-12-10"
+  },
+  "participation": {
+   "cap_base_pct_of_adv": 1.0,
+   "deployable_nav_at_cap_base_cny": 1533888.2,
+   "required_cap_pct_at_question_nav": 1.6112,
+   "worst_leg_pct_of_adv_at_question_nav": 3.4448,
+   "source": "results/etf_book_capacity_rule.json:participation_ceiling_1pct_adv.rule"
+  }
+ },
+ "verdict": "PARTICIPATION_CAP_BINDS_FIRST",
+ "method_note": "the ticket's NAV is priced directly through CR.curve (rule and flat arms, 8bp base + 10bp*sqrt(p/1%) impact on ADV known one bar before the fill); the two rulers are quoted from the published capacity face at its own cutoff, and the participation ruler is scaled linearly in NAV because participation is linear in NAV"
+}
