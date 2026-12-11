@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-11T05:11:22+0800",
+ "generated": "2026-12-11T19:28:22+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "1d929bfec2c2cb553837193f1e88ed67d1c310e1a40e8bf401ee0fa7dbe01da4",
- "n_legs": 540,
- "n_writer_legs": 281,
- "n_candidates": 28,
- "n_probed": 28,
+ "chain_sha256": "f988ecb6714e1a65dcedd0fe57cb41636bddc62e144df6e1745aa97b9c2fa468",
+ "n_legs": 553,
+ "n_writer_legs": 294,
+ "n_candidates": 29,
+ "n_probed": 29,
  "deep": false,
  "n_permanent_red": 0,
  "verdict": "STRUCTURAL_RISK_ONLY",
- "elapsed_sec": 17.3,
+ "elapsed_sec": 24.1,
  "rows": [
   {
    "leg": "etf_book_ladder_year_axis",
@@ -166,7 +166,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "规则要 **0.456630**、额度只给 **0.402137**（差 5.45pp）：这张单因此少买 **89 手 + 100 手 + 38 手 + 89 手 + 105 手**，按各自的价折成 **54,527.70 元**。 想先补回**一手**，最便宜的是 **512040**：512040 的额度上调 **0.0183pp** 就够买它那一手，其余每名各要 0.0248~0.0468pp。"
+   "first_line": "规则要 **0.456630**、额度只给 **0.402137**（差 5.45pp）：这张单因此少买 **89 手 + 100 手 + 38 手 + 88 手 + 107 手**，按各自的价折成 **54,520.00 元**。 想先补回**一手**，最便宜的是 **159758**：159758 的额度上调 **0.0137pp** 就够买它那一手，其余每名各要 0.0360~0.1063pp。"
   },
   {
    "leg": "sibling_entry",
@@ -182,7 +182,7 @@
    ],
    "state": "CURRENT",
    "rc": 0,
-   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 401,811"
+   "first_line": "[sibling_entry] CHECK_OK the ticket already buys the cheapest live ticker of every index it holds: no swap saves anything on 401,694"
   },
   {
    "leg": "toll_scope",
@@ -490,6 +490,20 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "check OK: verdict=EIGHT_IS_A_BUDGET_TWELVE_IS_A_LABEL joint=3/3 vt08_bind=0.845238 vt12_bind=0.440476"
+  },
+  {
+   "leg": "etf_book_capacity_at_question",
+   "script": "scripts/etf_book_capacity_at_question.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_capacity_at_question.py",
+    "check"
+   ],
+   "script_sha256": "26cdc00825db8cd1477bfbcf7f9a0aeea6be5560e80e1b55475ce1d5e0a606f7",
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK verdict=PARTICIPATION_CAP_BINDS_FIRST required_cap=1.6112% headroom=40.5x"
   }
  ]
 }
