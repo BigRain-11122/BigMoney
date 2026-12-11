@@ -1,21 +1,21 @@
 {
  "face": "etf_book_cut_order_gap",
  "decision_date": "2026-12-09",
- "ticket_file": "TICKET-2026-12-09.json",
- "evidence_cutoff": "2026-12-09",
+ "ticket_file": "TICKET-2026-12-10.json",
+ "evidence_cutoff": "2026-12-10",
  "k_now": 0.402137,
  "k_rule": 0.45663,
  "sizing_source": "rule_same_bar_outcome",
- "base_bar": "2026-12-09",
+ "base_bar": "2026-12-10",
  "book_decided_at": "2026-12-09",
- "as_of": "2026-12-09",
+ "as_of": "2026-12-10",
  "k_rule_capped_by_floor": 0.402137,
  "permitted_k": 0.402137,
  "gap_k": 0.0,
  "gap_pp": 0.0,
  "nav_cny": 1000000.0,
- "ordered_book_cny": 401811.0,
- "permitted_book_cny": 401811.0,
+ "ordered_book_cny": 401694.0,
+ "permitted_book_cny": 401694.0,
  "cut_cny": 0.0,
  "order_exceeds_permission": false,
  "permission_readers": [
@@ -36,6 +36,7 @@
   "scripts/etf_book_permission_persistence.py",
   "scripts/etf_book_swap_stack.py",
   "scripts/etf_book_unreadable_rail_floor.py",
+  "scripts/repo_year_end_cash.py",
   "scripts/smoke_red_root_cause.py"
  ],
  "permission_enforcers": [
@@ -44,13 +45,13 @@
  ],
  "permission_is_binding": true,
  "verdict": "ORDER_WITHIN_PERMISSION",
- "sentence": "the ticket orders k=0.402137 (CNY 401,811) and the permission allows 0.402137 (CNY 401,811): no cut is owed on 2026-12-09",
+ "sentence": "the ticket orders k=0.402137 (CNY 401,694) and the permission allows 0.402137 (CNY 401,694): no cut is owed on 2026-12-09",
  "trim": null,
  "cost": {
   "cost_bp_per_side": 8.0,
-  "tx_cny_one_side": 0.19,
-  "repo_rate_pct": 1.425,
-  "repo_rate_date": "2026-12-09",
+  "tx_cny_one_side": 0.37,
+  "repo_rate_pct": 1.305,
+  "repo_rate_date": "2026-12-10",
   "carry_cny_per_year": 0.0,
   "giveup_cny_per_year_ex_post": {
    "book_realized": 0.0,
@@ -66,11 +67,11 @@
  "repo_source": "data/repo_daily/GC001.csv (observed close)",
  "upstream": {
   "input": "results/etf_book_rebalance_permission.json",
-  "generated": "2026-12-10T09:22:37+0800",
+  "generated": "2026-12-11T07:39:38+0800",
   "permitted_k": 0.402137,
   "k_now": 0.402137,
   "decision_date": "2026-12-09"
  },
- "elapsed_sec": 2.84,
- "generated": "2026-12-10T09:22:42+0800"
+ "elapsed_sec": 27.92,
+ "generated": "2026-12-11T07:40:08+0800"
 }

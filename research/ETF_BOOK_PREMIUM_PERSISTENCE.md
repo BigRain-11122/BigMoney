@@ -1,6 +1,6 @@
 # Premium persistence -- is today's cross-border premium a condition or a convention?
 
-Ticket: `results\etf_book_order\TICKET-2026-12-09.json` (session 2026-12-09, read from `base_bar`)
+Ticket: `results\etf_book_order\TICKET-2026-12-10.json` (session 2026-12-10, read from `base_bar`)
 
 ## Answer
 
@@ -8,7 +8,7 @@ Ticket: `results\etf_book_order\TICKET-2026-12-09.json` (session 2026-12-09, rea
 
 | leg | class | n | median % | today % | share>0 | half-life (sess) | crossings/100 | lag spread (today) | verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| 512040 | equity | 1924 | 0.02 | 1.78 | 0.506 | 0.2 | 47.5 | 2.55 | **LAG_DOMINATED** |
+| 512040 | equity | 1925 | 0.02 | 2.20 | 0.506 | 0.2 | 47.5 | 2.56 | **LAG_DOMINATED** |
 | 159209 | equity | 0 | - | - | - | - | - | - | **UNPRICED** |
 | 510100 | equity | 0 | - | - | - | - | - | - | **UNPRICED** |
 | 159207 | equity | 0 | - | - | - | - | - | - | **UNPRICED** |

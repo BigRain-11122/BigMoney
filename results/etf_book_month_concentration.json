@@ -1,17 +1,17 @@
 {
-  "ts": "2026-12-10 08:39:24",
+  "ts": "2026-12-11 00:54:52",
   "script": "scripts/etf_book_month_concentration.py",
   "face": "results/etf_book_month_concentration.json",
-  "evidence_cutoff": "2026-12-09",
+  "evidence_cutoff": "2026-12-10",
   "window": [
     "2020-01-03",
-    "2026-12-09"
+    "2026-12-10"
   ],
-  "bars": 1680,
+  "bars": 1681,
   "panel": {
-    "columns": 1548,
+    "columns": 1549,
     "flips_repaired": 169,
-    "digest": "5faf51a35964bfd8"
+    "digest": "419f29d59a95d613"
   },
   "arm": {
     "n_hold": 12,
@@ -27,9 +27,9 @@
     "min_whole_months": 24
   },
   "identity": {
-    "total_engine": 0.890166683,
-    "total_months": 0.890166683,
-    "gap": 1.3322676295501878e-15,
+    "total_engine": 0.884412772,
+    "total_months": 0.884412772,
+    "gap": 6.661338147750939e-15,
     "ok": true
   },
   "months": {
@@ -56,11 +56,11 @@
   "leave_out": {
     "base": {
       "label": "full",
-      "years": 6.92,
+      "years": 6.93,
       "start_level": 0.9929,
-      "cagr": 0.0974,
+      "cagr": 0.0969,
       "vol": 0.1015,
-      "sharpe": 1.003,
+      "sharpe": 0.998,
       "maxdd": -0.1132,
       "worst_year": -0.0175,
       "neg_years": 1.0,
@@ -69,18 +69,18 @@
     },
     "after_removing_top_k": {
       "label": "full",
-      "years": 6.92,
+      "years": 6.93,
       "start_level": 0.9929,
-      "cagr": 0.0621,
+      "cagr": 0.0616,
       "vol": 0.0971,
-      "sharpe": 0.694,
+      "sharpe": 0.689,
       "maxdd": -0.1177,
       "worst_year": -0.0806,
       "neg_years": 1.0,
       "worst_month": -0.0312,
       "pos_months_pct": 0.566
     },
-    "cagr_kept_share": 0.637577
+    "cagr_kept_share": 0.635707
   },
   "rolling_12m": {
     "n": 82,
@@ -105,18 +105,18 @@
     },
     "oos": {
       "label": "oos",
-      "years": 2.93,
+      "years": 2.94,
       "start_level": 1.1759,
-      "cagr": 0.1755,
+      "cagr": 0.1741,
       "vol": 0.1051,
-      "sharpe": 1.656,
+      "sharpe": 1.644,
       "maxdd": -0.1031,
-      "worst_year": 0.0174,
+      "worst_year": 0.0143,
       "neg_years": 0.0,
       "worst_month": -0.0249,
       "pos_months_pct": 0.686
     }
   },
   "verdict": "THE_MONEY_IS_SPREAD_OVER_THE_CALENDAR",
-  "sentence": "**The book earns in 49 of its 82 whole months (60%), and its three best months carry 21% of the positive months' total.** Removing those three months sets the year from 9.74% to 6.21% (64% kept); a rolling 12-month window was negative 9% of the time. Verdict: THE_MONEY_IS_SPREAD_OVER_THE_CALENDAR."
+  "sentence": "**The book earns in 49 of its 82 whole months (60%), and its three best months carry 21% of the positive months' total.** Removing those three months sets the year from 9.69% to 6.16% (64% kept); a rolling 12-month window was negative 9% of the time. Verdict: THE_MONEY_IS_SPREAD_OVER_THE_CALENDAR."
 }

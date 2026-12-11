@@ -1,34 +1,7 @@
 {
- "evidence_cutoff": "2026-12-10",
+ "evidence_cutoff": "2026-12-11",
  "gaps_explained_by_quiet_window": [],
  "gaps_over_threshold": [
-  {
-   "from": "2026-12-07T09:00",
-   "gap_high_min": 249.0,
-   "gap_low_min": 231.0,
-   "quiet_window_min": 0.0,
-   "to": "2026-12-07T13:00",
-   "unexplained_high_min": 249.0,
-   "unexplained_low_min": 231.0
-  },
-  {
-   "from": "2026-12-07T16:00",
-   "gap_high_min": 129.0,
-   "gap_low_min": 111.0,
-   "quiet_window_min": 0.0,
-   "to": "2026-12-07T18:00",
-   "unexplained_high_min": 129.0,
-   "unexplained_low_min": 111.0
-  },
-  {
-   "from": "2026-12-07T19:33",
-   "gap_high_min": 156.0,
-   "gap_low_min": 147.0,
-   "quiet_window_min": 0.0,
-   "to": "2026-12-07T22:00",
-   "unexplained_high_min": 156.0,
-   "unexplained_low_min": 147.0
-  },
   {
    "from": "2026-12-08T08:00",
    "gap_high_min": 155.0,
@@ -73,10 +46,28 @@
    "to": "2026-12-10T00:00",
    "unexplained_high_min": 129.0,
    "unexplained_low_min": 111.0
+  },
+  {
+   "from": "2026-12-10T19:00",
+   "gap_high_min": 129.0,
+   "gap_low_min": 111.0,
+   "quiet_window_min": 0.0,
+   "to": "2026-12-10T21:00",
+   "unexplained_high_min": 129.0,
+   "unexplained_low_min": 111.0
+  },
+  {
+   "from": "2026-12-10T21:00",
+   "gap_high_min": 429.0,
+   "gap_low_min": 411.0,
+   "quiet_window_min": 0.0,
+   "to": "2026-12-11T04:00",
+   "unexplained_high_min": 429.0,
+   "unexplained_low_min": 411.0
   }
  ],
- "gaps_over_threshold_count": 8,
- "generated": "2026-12-10T03:29:00",
+ "gaps_over_threshold_count": 7,
+ "generated": "2026-12-11T06:19:28",
  "lane_tasks": {
   "absent": [],
   "disabled": [],
@@ -89,8 +80,8 @@
   "probeable": 3,
   "states": {
    "Bigmoney-IterationLoop": "Running",
-   "Bigmoney-LoopWatchdog": "Running",
-   "Bigmoney-SatEngine-bm-b": "Running"
+   "Bigmoney-LoopWatchdog": "Ready",
+   "Bigmoney-SatEngine-bm-b": "Ready"
   },
   "threshold_min": 90,
   "verdict": "LANE_ENABLED",
@@ -106,19 +97,19 @@
   "unexplained_low_min": 849.0
  },
  "machine": "bm-c",
- "median_gap_min": 5.0,
+ "median_gap_min": 0.0,
  "open_gap": {
-  "gap_high_min": 29.0,
-  "gap_low_min": 20.0,
+  "gap_high_min": 79.5,
+  "gap_low_min": 70.5,
   "quiet_window_min": 0.0,
-  "since": "2026-12-10T03:00",
-  "unexplained_high_min": 29.0,
-  "unexplained_low_min": 20.0
+  "since": "2026-12-11T05:00",
+  "unexplained_high_min": 79.5,
+  "unexplained_low_min": 70.5
  },
  "parse_precision_note": "stamps recorded with an 'x' digit are read as a 9-minute interval; a gap is only called when its pessimistic end clears the threshold",
  "quiet_windows": [],
- "rounds_in_ledger": 141,
- "rounds_in_window": 137,
+ "rounds_in_ledger": 228,
+ "rounds_in_window": 150,
  "silence_verdict": "SILENT_GAP",
  "source": "round_reports-bm-c.md",
  "threshold_min": 90,

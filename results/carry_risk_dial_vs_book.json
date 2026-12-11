@@ -1,13 +1,13 @@
 {
  "book": {
-  "ann_compound_pct": 28.3971,
-  "days": 1062,
+  "ann_compound_pct": 28.3059,
+  "days": 1063,
   "equity_weight": 0.4347,
   "span": [
    "2022-07-25",
-   "2026-12-09"
+   "2026-12-10"
   ],
-  "vol_pct": 14.1175,
+  "vol_pct": 14.1117,
   "weights_x_nav": {
    "IC_leg": 1.1538,
    "IM_leg": 1.08688,
@@ -21,15 +21,15 @@
   "names": [
    "512040",
    "159209",
-   "510100",
+   "515300",
    "159207",
    "159758"
   ],
   "same_size_reading": {
    "median": {
-    "capacity_cny": 2235209.91,
+    "capacity_cny": 2284762.06,
     "fits": true,
-    "share_of_line_pct": 19.4478,
+    "share_of_line_pct": 19.0261,
     "sleeve_money_cny": 434700.0
    },
    "today": {
@@ -46,11 +46,11 @@
    }
   },
   "sleeve_money_cny": 434700.0,
-  "today_bar": "2026-12-09",
+  "today_bar": "2026-12-10",
   "weights_reading": {
    "median": {
-    "capacity_cny": 2235209.91,
-    "capacity_nav_cny": 5141959.77,
+    "capacity_cny": 2284762.06,
+    "capacity_nav_cny": 5255951.37,
     "dial_fits": true
    },
    "today": {
@@ -68,48 +68,48 @@
  "cross_face": {
   "median_and_worst": "CROSS_FACE_MATCHES",
   "today": {
-   "capacity_face_bar": "2026-12-09",
+   "capacity_face_bar": "2026-12-10",
    "capacity_face_cny": 2471448.5,
    "delta_cny": 0.0,
-   "floor_face_bar": "2026-12-09",
+   "floor_face_bar": "2026-12-10",
    "floor_face_cny": 2471448.5,
    "why": "the two faces read different bars: the floor face takes the equity panel's own last bar, the capacity face its own session. Both are printed; this face reads the floor face because it is the face that owns this book's window"
   }
  },
  "dial": {
-  "capital_where_risk_is_dial_cny": 1764687.5,
-  "cost_of_the_dial_pp": 12.3052,
-  "excess_over_dial_pp": 6.1175,
-  "multiple_of_lens_nav": 1.764687,
+  "capital_where_risk_is_dial_cny": 1763962.5,
+  "cost_of_the_dial_pp": 12.2591,
+  "excess_over_dial_pp": 6.1117,
+  "multiple_of_lens_nav": 1.763963,
   "pct": 8.0,
-  "return_at_that_capital_pct": 16.0919,
+  "return_at_that_capital_pct": 16.0468,
   "sharpe_unchanged_because": "return and vol both divide by the same capital; the dial is a size, not a quality",
-  "vol_money_cny_per_year": 141175.0
+  "vol_money_cny_per_year": 141117.0
  },
  "dial_window": {
-  "lower_cny": 1764687.5,
-  "sleeve_weight_that_would_fit_at_dial_capital_median": 1.266632,
-  "upper_median_cny": 5141959.77,
+  "lower_cny": 1763962.5,
+  "sleeve_weight_that_would_fit_at_dial_capital_median": 1.295244,
+  "upper_median_cny": 5255951.37,
   "upper_today_cny": 5685411.78,
   "upper_worst_cny": 4091116.7,
-  "width_today_cny": 3920724.28
+  "width_today_cny": 3921449.28
  },
- "evidence_cutoff": "2026-12-09",
- "generated": "2026-12-10T15:24:18+08:00",
+ "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-11T08:08:22+08:00",
  "inputs": {
   "capacity_edge": {
    "path": "results/etf_book_capacity_edge.json",
-   "sha256": "5717ee3debd89ffacbe127c4e346b20c71eb58e68728b795d84e425b48b097a5"
+   "sha256": "c5e39a99c24e5fad71a399716c58c3ecc34442a8e83d8b5354d3d8b575a62924"
   },
   "dial_pct": 8.0,
   "nav_cny": 1000000.0,
   "rebudget_floor": {
    "path": "results/idx_fut_carry_rebudget_floor.json",
-   "sha256": "4b52d1d055db027c97c0f34f08c582fb7cd93d6aaed0dd82230d91b82168c7e3"
+   "sha256": "4d92e763cd82efcc14870bbbf968ba3b9e443d22ee32736057553f8dfa3a9099"
   },
   "rent_by_component": {
    "path": "results/idx_fut_carry_rent_by_component.json",
-   "sha256": "1039e1f112d8222449172bcad07a6e2eb77c719364fc111795aef850153d8530"
+   "sha256": "d6c899c024aa82db4e05cf38424d28ae66bc6d8ae2ae568ed2e0a71e289a9b2d"
   }
  },
  "kind": "carry_risk_dial_vs_book",
@@ -131,11 +131,11 @@
  },
  "rung": "1/1",
  "schema": "carry-risk-dial-vs-book/v1",
- "sentence": "这本书实测年波动 **14.12%**，按 100 万本金算是 **141,175 元**——要把这笔波动压到 8%，资本得是 **1,764,688 元**（今天的 1.765 倍）。代价是账面年化从 28.40% 摊薄到 **16.09%**（夏普不变：8% 是尺码不是质量）。权益袖在所有 session 都容得下（最紧的一天 4,091,117 元 ≥ 1,764,688 元）。换个读法（book 就是今天这个钱数、加资本只做稀释）：袖子的 434,700 元占今天那条线的 17.6%、中位 19.4%、最紧的一天 **24.4%**。",
+ "sentence": "这本书实测年波动 **14.11%**，按 100 万本金算是 **141,117 元**——要把这笔波动压到 8%，资本得是 **1,763,962 元**（今天的 1.764 倍）。代价是账面年化从 28.31% 摊薄到 **16.05%**（夏普不变：8% 是尺码不是质量）。权益袖在所有 session 都容得下（最紧的一天 4,091,117 元 ≥ 1,763,962 元）。换个读法（book 就是今天这个钱数、加资本只做稀释）：袖子的 434,700 元占今天那条线的 17.6%、中位 19.0%、最紧的一天 **24.4%**。",
  "upstream_cutoffs": {
-  "capacity_edge": "2026-12-09",
+  "capacity_edge": "2026-12-10",
   "rebudget_floor": null,
-  "rent_by_component": "2026-12-09"
+  "rent_by_component": "2026-12-10"
  },
  "verdict": "DIAL_FITS_EVERY_SESSION",
  "verdict_same_size": "SAME_SIZE_INSIDE_EVERY_SESSION"

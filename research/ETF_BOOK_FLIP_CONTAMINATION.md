@@ -1,6 +1,6 @@
 # ETF book -- quote-flip contamination in its published numbers
 
-Evidence cutoff 2026-12-09 · production rule untouched · repair = `etf_equity_alpha.repair_flips` (imported, not re-written)
+Evidence cutoff 2026-12-10 · production rule untouched · repair = `etf_equity_alpha.repair_flips` (imported, not re-written)
 
 ## The answer
 
@@ -10,16 +10,16 @@ Verdict: **MATERIAL** (band: 0.50pp CAGR / 0.50pp drawdown / 0.10 Sharpe).
 
 ## The panel
 
-1657 symbols x 5298 bars; **169** flip prints flattened (159 of 1657 symbols carry at least one, on 126 distinct days).
+1658 symbols x 5299 bars; **169** flip prints flattened (159 of 1658 symbols carry at least one, on 126 distinct days).
 
 | window | bars | | CAGR | Sharpe | max drawdown | worst day |
 | --- | --- | --- | --- | --- | --- | --- |
-| full_history | 1553 | raw | 6.39% | 1.037 | -6.85% | -4.68% (2025-07-07) |
-| full_history | 1553 | clean | 7.53% | 1.316 | -5.67% | -2.87% (2025-04-23) |
-| full_history | 1553 | **delta** | **+1.14pp** | **+0.279** | **+1.18pp** | |
-| since_inception | 583 | raw | 15.94% | 0.979 | -12.92% | -9.66% (2025-07-07) |
-| since_inception | 583 | clean | 21.12% | 1.319 | -12.92% | -6.07% (2025-04-23) |
-| since_inception | 583 | **delta** | **+5.18pp** | **+0.340** | **+0.00pp** | |
+| full_history | 1554 | raw | 6.43% | 1.043 | -6.85% | -4.68% (2025-07-07) |
+| full_history | 1554 | clean | 7.57% | 1.322 | -5.67% | -2.87% (2025-04-23) |
+| full_history | 1554 | **delta** | **+1.14pp** | **+0.279** | **+1.18pp** | |
+| since_inception | 584 | raw | 16.10% | 0.988 | -12.92% | -9.66% (2025-07-07) |
+| since_inception | 584 | clean | 21.29% | 1.328 | -12.92% | -6.07% (2025-04-23) |
+| since_inception | 584 | **delta** | **+5.19pp** | **+0.340** | **+0.00pp** | |
 
 ## The ten deepest prints on the panel
 

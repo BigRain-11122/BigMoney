@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|
 | 0 | 6.43 | 6.78 | no | n8/R10 | +5.43 | +0.28 |
 | 5 | 5.58 | 6.75 | no | n8/R10 | +4.60 | +0.37 |
-| 10 | 4.72 | 6.72 | no | n8/R10 | +3.72 | +0.46 |
+| 10 | 4.79 | 6.72 | no | n8/R10 | +3.71 | +0.42 |
 | 20 | 3.13 | 6.65 | no | n8/R10 | +2.08 | +0.70 |
 | 40 | 2.72 | 6.53 | no | n8/R20 | -1.28 | +1.11 |
 
@@ -16,7 +16,7 @@ verdict: **ORDERING_NEVER_CLEARS_ITS_BAND**
 
 - spread falls from 6.43pp at 0bp to 2.72pp at 40bp (rank corr -1.000)
 - median cell band stays 6.78 -> 6.53pp across the same rungs (band is not the mover)
-- at the production toll (8bp) interpolated spread 5.07pp vs band 6.73pp
+- at the production toll (8bp) interpolated spread 5.10pp vs band 6.73pp
 - the FAST cadence is worth +5.43pp at 0bp and -1.28pp at 40bp -- the ranking of the cadence knob inverts at 40bp/side
 - the width knob moves the other way: +0.28 -> +1.11pp (rank corr +1.000), i.e. wider is worth more as the toll rises
 - no rung clears its own band: at zero cost the spread is already 6.43pp against a 6.78pp band, so the ordering never rose above its own noise -- the toll only narrows it further (2.72pp at 40bp)
@@ -25,13 +25,13 @@ verdict: **ORDERING_NEVER_CLEARS_ITS_BAND**
 
 | buffer k | spread pp | band pp | clears |
 |---|---|---|---|
-| 0.00 | 4.72 | 6.72 | no |
-| 0.02 | 4.54 | 6.68 | no |
-| 0.05 | 4.61 | 6.56 | no |
-| 0.10 | 5.55 | 6.42 | no |
-| 0.20 | 5.28 | 6.30 | no |
+| 0.00 | 4.79 | 6.72 | no |
+| 0.02 | 4.56 | 6.68 | no |
+| 0.05 | 4.64 | 6.56 | no |
+| 0.10 | 5.51 | 6.44 | no |
+| 0.20 | 5.29 | 6.37 | no |
 | 0.30 | 6.25 | 5.89 | yes |
-| 0.40 | 6.07 | 6.25 | no |
+| 0.40 | 6.09 | 6.21 | no |
 
 verdict: **SINGLE_RUNG_CROSSING_IS_ONE_DRAW**
 

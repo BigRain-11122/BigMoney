@@ -10,8 +10,8 @@
   "delta_pp": 0.0,
   "note": "phase 0 is the published window, so it must reproduce the published arm",
   "passes": true,
-  "published_cagr": 0.0962,
-  "recomputed_cagr": 0.0962,
+  "published_cagr": 0.0957,
+  "recomputed_cagr": 0.0957,
   "tolerance_pp": 0.5
  },
  "criteria": {
@@ -26,45 +26,45 @@
  "engine": "etf_book_passive_mix.price_window -- the exact function that produced the published premium; no re-implementation",
  "phases": [
   {
-   "book_cagr": 0.0962,
+   "book_cagr": 0.0957,
    "book_maxdd": -0.1132,
-   "book_sharpe": 0.992,
-   "book_turnover_per_decision": 0.9291,
+   "book_sharpe": 0.987,
+   "book_turnover_per_decision": 0.9321,
    "decisions": 85,
    "first_decision": "2020-01-02",
    "last_decision": "2026-12-09",
    "phase": 0,
-   "premium_pp": 6.78,
+   "premium_pp": 6.71,
    "start": "2020-01-02",
-   "static_cagr": 0.0284,
-   "static_maxdd": -0.2297,
-   "static_sharpe": 0.357,
-   "static_turnover_per_decision": 0.0882,
+   "static_cagr": 0.0286,
+   "static_maxdd": -0.2302,
+   "static_sharpe": 0.36,
+   "static_turnover_per_decision": 0.0881,
    "static_weights": {
-    "commodity": 0.252381,
-    "convertible": 0.080952,
-    "equity": 0.666667
+    "commodity": 0.249412,
+    "convertible": 0.08,
+    "equity": 0.670588
    },
    "vol_delivered": {
     "book": 0.1015,
     "static_mix": 0.0939,
-    "static_mix_no_overlay": 0.1734
+    "static_mix_no_overlay": 0.1738
    }
   },
   {
-   "book_cagr": 0.0921,
+   "book_cagr": 0.0912,
    "book_maxdd": -0.1599,
-   "book_sharpe": 0.913,
+   "book_sharpe": 0.905,
    "book_turnover_per_decision": 0.9592,
    "decisions": 84,
    "first_decision": "2020-01-09",
    "last_decision": "2026-11-18",
    "phase": 1,
-   "premium_pp": 6.49,
+   "premium_pp": 6.35,
    "start": "2020-01-09",
-   "static_cagr": 0.0272,
+   "static_cagr": 0.0277,
    "static_maxdd": -0.2259,
-   "static_sharpe": 0.345,
+   "static_sharpe": 0.351,
    "static_turnover_per_decision": 0.0906,
    "static_weights": {
     "commodity": 0.271429,
@@ -72,25 +72,25 @@
     "equity": 0.642857
    },
    "vol_delivered": {
-    "book": 0.1067,
-    "static_mix": 0.0938,
+    "book": 0.1066,
+    "static_mix": 0.0937,
     "static_mix_no_overlay": 0.1716
    }
   },
   {
-   "book_cagr": 0.0845,
+   "book_cagr": 0.0838,
    "book_maxdd": -0.1627,
-   "book_sharpe": 0.851,
+   "book_sharpe": 0.844,
    "book_turnover_per_decision": 0.999,
    "decisions": 84,
    "first_decision": "2020-01-16",
    "last_decision": "2026-11-25",
    "phase": 2,
-   "premium_pp": 5.21,
+   "premium_pp": 5.09,
    "start": "2020-01-16",
-   "static_cagr": 0.0324,
+   "static_cagr": 0.0329,
    "static_maxdd": -0.2335,
-   "static_sharpe": 0.402,
+   "static_sharpe": 0.407,
    "static_turnover_per_decision": 0.0871,
    "static_weights": {
     "commodity": 0.245238,
@@ -104,19 +104,19 @@
    }
   },
   {
-   "book_cagr": 0.1058,
+   "book_cagr": 0.1054,
    "book_maxdd": -0.1557,
-   "book_sharpe": 1.108,
+   "book_sharpe": 1.104,
    "book_turnover_per_decision": 0.9649,
    "decisions": 84,
    "first_decision": "2020-01-23",
    "last_decision": "2026-12-02",
    "phase": 3,
-   "premium_pp": 7.08,
+   "premium_pp": 7.0,
    "start": "2020-01-23",
-   "static_cagr": 0.035,
+   "static_cagr": 0.0354,
    "static_maxdd": -0.231,
-   "static_sharpe": 0.431,
+   "static_sharpe": 0.436,
    "static_turnover_per_decision": 0.0888,
    "static_weights": {
     "commodity": 0.230952,
@@ -130,48 +130,48 @@
    }
   }
  ],
- "question": "the card's headline is +6.78pp/yr of selection premium on one decision calendar -- does that premium survive four phases of that calendar?",
+ "question": "the card's headline is +6.71pp/yr of selection premium on one decision calendar -- does that premium survive four phases of that calendar?",
  "ranges": {
   "book_cagr": {
-   "max": 0.1058,
-   "min": 0.0845,
-   "spread": 0.0213
+   "max": 0.1054,
+   "min": 0.0838,
+   "spread": 0.0216
   },
   "book_sharpe": {
-   "max": 1.108,
-   "min": 0.851,
-   "spread": 0.257
+   "max": 1.104,
+   "min": 0.844,
+   "spread": 0.26
   },
   "premium_pp": {
-   "max": 7.08,
-   "min": 5.21,
-   "spread": 1.87
+   "max": 7.0,
+   "min": 5.09,
+   "spread": 1.91
   },
   "static_cagr": {
-   "max": 0.035,
-   "min": 0.0272,
-   "spread": 0.0078
+   "max": 0.0354,
+   "min": 0.0277,
+   "spread": 0.0077
   }
  },
  "schema": "etf_book_premium_phases/v1",
  "summary": {
   "floor_pp": 2.0,
-  "max_pp": 7.08,
-  "median_pp": 6.63,
-  "min_pp": 5.21,
+  "max_pp": 7.0,
+  "median_pp": 6.53,
+  "min_pp": 5.09,
   "n_phases": 4,
   "n_priced": 4,
   "positive_phases": 4,
   "positive_share": 1.0,
-  "spread_pp": 1.87,
+  "spread_pp": 1.91,
   "status": "priced"
  },
  "upstream": {
   "artifact": "results/etf_book_production/latest.json",
-  "evidence_cutoff": "2026-12-09",
-  "published_cagr": 0.0962,
-  "ts": "2026-12-10 08:09:56"
+  "evidence_cutoff": "2026-12-10",
+  "published_cagr": 0.0957,
+  "ts": "2026-12-11 00:44:51"
  },
- "verdict": "level: the premium is positive on 4/4 phases (median +6.63pp/yr, floor 2.00) -- the card's headline is a level, not one decision sequence",
+ "verdict": "level: the premium is positive on 4/4 phases (median +6.53pp/yr, floor 2.00) -- the card's headline is a level, not one decision sequence",
  "window": "2020-01-01..panel end (every phase)"
 }

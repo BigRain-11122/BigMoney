@@ -4,7 +4,7 @@
 
 **判词：QUARTERLY_WINS_ON_EVERY_COST_BAND**
 
-证据 cutoff `2026-11-20` ｜ generated 2026-12-10T03:30:55
+证据 cutoff `2026-11-20` ｜ generated 2026-12-11T06:20:17
 
 - IF: front pays +0.14pp/yr more gross for +7.67 extra rolls/yr (break-even 1.824 bp/roll; winner at measured median = quarterly)
 - IC: front pays -0.32pp/yr more gross for +7.67 extra rolls/yr (the front already earns no more gross than the quarter contract, so no per-roll cost makes the monthly policy win; winner at measured median = quarterly)
@@ -41,10 +41,10 @@
 
 | 品种 | 一手名义 | 月移 元/年 | 季移 元/年 | 差 元/年（中位成本档） |
 |---|---|---|---|---|
-| IF | 1198754.0 | 11484.0 | 28051.0 | -16567.0 |
-| IC | 1298832.0 | 45511.0 | 80359.0 | -34848.0 |
-| IH | 847108.0 | -2219.0 | 11851.0 | -14070.0 |
-| IM | 1223185.0 | 70786.0 | 106870.0 | -36084.0 |
+| IF | 1205084.0 | 11545.0 | 28199.0 | -16654.0 |
+| IC | 1312290.0 | 45983.0 | 81191.0 | -35209.0 |
+| IH | 846852.0 | -2219.0 | 11847.0 | -14066.0 |
+| IM | 1237619.0 | 71621.0 | 108131.0 | -36510.0 |
 
 ## §四 逐年（毛 carry %，避免一个总数字抹平结构）
 

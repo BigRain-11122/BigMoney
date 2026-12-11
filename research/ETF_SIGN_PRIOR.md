@@ -1,6 +1,6 @@
 # ETF book -- hindsight signs or textbook signs?
 
-_generated 2026-12-10T05:31:43+08:00 | evidence cutoff 2026-12-09 | source face results/etf_sign_stability.json (64 arms, digest 16bc9eff908b)_
+_generated 2026-12-10T23:17:46+08:00 | evidence cutoff 2026-12-10 | source face results/etf_sign_stability.json (64 arms, digest e98046699172)_
 
 ## The question
 
@@ -27,11 +27,11 @@ The textbook key `mom_12_1+|price_position+|drawdown_60+|adx_14+|vol_60-|intrada
 
 | arm | IS cagr (rank) | OOS cagr (rank) |
 |---|---|---|
-| **textbook / production** | +2.32% (7/64) | +12.05% (9/64) |
-| in-sample best (what peeking picks) | +4.81% (1/64) | -4.49% (45/64) |
+| **textbook / production** | +2.32% (7/64) | +11.97% (9/64) |
+| in-sample best (what peeking picks) | +4.81% (1/64) | -4.29% (46/64) |
 | out-of-sample best (hindsight only) | -4.72% (35/64) | +30.46% (1/64) |
-| every prior flipped | -5.21% (38/64) | +5.98% (19/64) |
-| median of all 64 (no information) | -4.17% | +2.10% |
+| every prior flipped | -5.21% (38/64) | +6.58% (18/64) |
+| median of all 64 (no information) | -4.17% | +2.07% |
 
 Prior arm top-quartile in **both** halves: **yes** (shared set size 7 of 64). 37 of 64 arms earn a positive OOS cagr -- the panel itself was kind, which is why the comparison is against the median arm and not against zero.
 
@@ -39,7 +39,7 @@ Prior arm top-quartile in **both** halves: **yes** (shared set size 7 of 64). 37
 
 **`peeking_loses_to_the_textbook`**
 
-Reading: the production sign set is the textbook sign set. Peeking at the panel picks the in-sample-best arm, and that arm's out-of-sample number is -4.49% against a median arm of +2.10% -- so on this panel hindsight was not merely unnecessary, it was worse. The `signs_in_sample` flag on this book therefore records a **fact about how the config was written**, not a hidden premium in the published return.
+Reading: the production sign set is the textbook sign set. Peeking at the panel picks the in-sample-best arm, and that arm's out-of-sample number is -4.29% against a median arm of +2.07% -- so on this panel hindsight was not merely unnecessary, it was worse. The `signs_in_sample` flag on this book therefore records a **fact about how the config was written**, not a hidden premium in the published return.
 
 ## Caveats
 

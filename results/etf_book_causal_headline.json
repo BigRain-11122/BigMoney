@@ -1,45 +1,45 @@
 {
  "arms": {
   "as_coded": {
-   "bars": 1680,
-   "cagr": 0.0962,
-   "cagr_pp": 9.62,
+   "bars": 1681,
+   "cagr": 0.0957,
+   "cagr_pp": 9.57,
    "convention": "lag 0: score(bar d) selects, the book earns open[d] -> open[d+1]",
    "lag": 0,
    "maxdd": -0.1132,
    "maxdd_pp": -11.32,
-   "sharpe": 0.992,
-   "turnover_per_decision": 0.929,
+   "sharpe": 0.987,
+   "turnover_per_decision": 0.932,
    "vol": 0.1015
   },
   "declared": {
-   "bars": 1680,
-   "cagr": 0.0828,
-   "cagr_pp": 8.28,
+   "bars": 1681,
+   "cagr": 0.0821,
+   "cagr_pp": 8.21,
    "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the same lattice point as 'decide at close d, fill at open d+1', which is what the card's config.execution string claims",
    "lag": 1,
    "maxdd": -0.1664,
    "maxdd_pp": -16.64,
-   "sharpe": 0.862,
-   "turnover_per_decision": 0.946,
+   "sharpe": 0.856,
+   "turnover_per_decision": 0.948,
    "vol": 0.1021
   },
   "ledger_live": {
-   "cagr": 0.0913,
-   "cagr_pp": 9.13,
+   "cagr": 0.0916,
+   "cagr_pp": 9.16,
    "carry_note": "ladder3 (GC007/GC014/GC028) commission charged",
    "convention": "etf_book_forward: decide at close d, fill open d+1, mark to close, repo ladder credited",
    "maxdd": -0.1259,
    "maxdd_pp": -12.59,
-   "sharpe": 0.957,
-   "vol": 0.1003
+   "sharpe": 0.96,
+   "vol": 0.1002
   }
  },
  "claim": {
   "execution": "decide at close t -> fill at open t+1 -> hold to next rebalance",
   "payload_bars_window": "full",
-  "payload_cagr": 0.0962,
-  "payload_sharpe": 0.992,
+  "payload_cagr": 0.0957,
+  "payload_sharpe": 0.987,
   "reads_as_next_open_fill": true,
   "source": "results\\etf_book_production\\latest.json"
  },
@@ -54,22 +54,22 @@
  },
  "criteria_digest": "{\"conventions\": {\"as_coded\": \"lag 0: score(bar d) selects, the book earns open[d] -> open[d+1]\", \"declared\": \"lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the same lattice point as 'decide at close d, fill at open d+1', which is what the card's config.execution string claims\"}, \"frozen\": \"thresholds and the reading rule were written before the first run; --check re-derives the verdict from the published rows and refuses a face whose criteria moved\", \"tol_pp\": 0.25, \"verdict_rule\": \"CONSISTENT iff |printed_cagr - declared_cagr| <= tol_pp; else, iff the printed number reproduces the as-coded arm (|printed - as_coded| <= tol_pp): DISCLOSED when the card also publishes a declared arm that agrees with this face's declared arm to within tol_pp on BOTH arms, DISCLOSURE_DISAGREES when it publishes one that does not, and EXECUTION_CLAIM_MISMATCH when the card publishes no declared arm at all; PRINTED_MATCHES_NEITHER_ARM when both sides are readable but the printed number reproduces neither arm; CANNOT_VERIFY when a side is unreadable (an unreadable disclosure is not evidence of a breach)\"}",
  "disclosure": {
-  "as_coded_cagr": 0.0962,
-  "declared_cagr": 0.0828,
-  "gap_pp": 1.34,
+  "as_coded_cagr": 0.0957,
+  "declared_cagr": 0.0821,
+  "gap_pp": 1.36,
   "present": true,
   "source": "results\\etf_book_production\\latest.json",
   "verdict": "SAME_OPEN_ARM"
  },
- "elapsed_sec": 45.2,
- "evidence_cutoff": "2026-12-09",
- "generated": "2026-12-10T05:48:51+0800",
+ "elapsed_sec": 46.3,
+ "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-11T06:42:47+0800",
  "panel": {
-  "bars": 5298,
+  "bars": 5299,
   "first_bar": "2005-02-23",
   "flips_repaired": 169,
-  "last_bar": "2026-12-09",
-  "symbols": 1548
+  "last_bar": "2026-12-10",
+  "symbols": 1549
  },
  "printed": {
   "cagr": 0.096,
@@ -80,7 +80,7 @@
     "label": "2020-01 onwards -- as coded"
    },
    "declared": {
-    "cagr": 0.083,
+    "cagr": 0.08199999999999999,
     "label": "2020-01 onwards -- declared fill (close t -> open t+1)"
    }
   },
@@ -92,23 +92,23 @@
     "raw": "| 2020-01 onwards -- as coded | 9.6% | 0.99 | -11.3% | 10.2% | 8% (1.27x) |"
    },
    {
-    "cagr": 0.083,
+    "cagr": 0.08199999999999999,
     "label": "2020-01 onwards -- declared fill (close t -> open t+1)",
-    "raw": "| 2020-01 onwards -- declared fill (close t -> open t+1) | 8.3% | 0.86 | -16.6% | 10.2% | 8% (1.28x) |"
+    "raw": "| 2020-01 onwards -- declared fill (close t -> open t+1) | 8.2% | 0.86 | -16.6% | 10.2% | 8% (1.28x) |"
    }
   ],
   "source": "results\\etf_book_production\\CARD.md"
  },
- "recommendation": "No further change is called for on this face: the card's table prints both arms with their basis in the row label (declared 8.30%/yr, as-coded 9.60%/yr) and both cells are this face's own measurements, so the operator can size off the tradeable row without reading prose.",
+ "recommendation": "No further change is called for on this face: the card's table prints both arms with their basis in the row label (declared 8.20%/yr, as-coded 9.60%/yr) and both cells are this face's own measurements, so the operator can size off the tradeable row without reading prose.",
  "script": "scripts/etf_book_causal_headline.py",
  "verdict": {
-  "printed_vs_as_coded_pp": 0.02,
-  "printed_vs_declared_pp": -1.32,
+  "printed_vs_as_coded_pp": -0.03,
+  "printed_vs_declared_pp": -1.39,
   "row_as_coded_pp": 9.6,
-  "row_declared_pp": 8.3,
-  "row_vs_face_as_coded_pp": -0.02,
-  "row_vs_face_declared_pp": 0.02,
+  "row_declared_pp": 8.2,
+  "row_vs_face_as_coded_pp": 0.03,
+  "row_vs_face_declared_pp": -0.01,
   "state": "TABLE_PRINTS_BOTH_ARMS",
-  "why": "the card's own table labels both arms (declared row 8.30%/yr, as-coded row 9.60%/yr); each labelled cell is this face's own measurement of the arm it names (+0.02pp and -0.02pp), so the eye cannot land on a number the sheet does not also label"
+  "why": "the card's own table labels both arms (declared row 8.20%/yr, as-coded row 9.60%/yr); each labelled cell is this face's own measurement of the arm it names (-0.01pp and +0.03pp), so the eye cannot land on a number the sheet does not also label"
  }
 }

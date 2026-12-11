@@ -1,8 +1,8 @@
 {
  "face": "etf_book_supply_gate_decision",
  "question": "two receipts read separately -- does the caliber dispute (r1445) and the blind ruler (r1444) combine into one answer for the 2026-11-11 rebalance?",
- "generated": "2026-12-10T14:20:21+0800",
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-11T07:52:47+0800",
+ "evidence_cutoff": "2026-12-10",
  "forward": {
   "composite": "RULER_BLIND",
   "reads": {
@@ -29,16 +29,14 @@
   {
    "face": "year_gate",
    "name": "nobond_base",
-   "class": "MOVES_ON_BLIND_CHECK",
+   "class": "INVARIANT",
    "words": {
-    "A": "ADMIT",
+    "A": "CONDITIONAL",
     "B": "CONDITIONAL",
     "P": "CONDITIONAL"
    },
-   "moving_checks": [
-    "Y4_top2_share"
-   ],
-   "reason": "word moves on Y4_top2_share; every moving check reads RULER_BLIND"
+   "moving_checks": [],
+   "reason": "the calendar word is identical under all three calibers"
   },
   {
    "face": "year_gate",
@@ -355,13 +353,13 @@
     "Y4_top2_share",
     "C1_capacity"
    ],
-   "top2_share_frac_A": 0.7064,
+   "top2_share_frac_A": 0.7081,
    "top2_share_frac_full_only": 0.7169,
-   "top2_share_pct_A": 70.64,
+   "top2_share_pct_A": 70.81,
    "top2_share_pct_full_only": 71.69,
    "nav_cny": 1000000.0,
    "book_weight": 0.402137,
-   "book_amount_cny": 401811.1,
+   "book_amount_cny": 401693.6,
    "names_in_ticket": 5
   },
   "money_constructions_that_are_gifts": [
@@ -386,25 +384,25 @@
      "path": "results/etf_book_ticket_floor.json",
      "field": "verdict",
      "word": "TRADABLE_AT_1000000",
-     "evidence_cutoff": "2026-12-09",
-     "asof_bar": "2026-12-09",
-     "sha16": "6d247963a9b3fbb6"
+     "evidence_cutoff": "2026-12-10",
+     "asof_bar": "2026-12-10",
+     "sha16": "234d5f65ecc9a6d9"
     },
     {
      "path": "results/etf_book_ticket_band.json",
      "field": "verdict",
      "word": "BOTH_LINES_HOLD_AT_SIGNED",
-     "evidence_cutoff": "2026-12-09",
+     "evidence_cutoff": "2026-12-10",
      "asof_bar": null,
-     "sha16": "ad5bd3e8e75bf5b5"
+     "sha16": "0f9d90977dae3ee2"
     },
     {
      "path": "results/capital_union_decision.json",
      "field": "etf_book.ticket_verdict",
      "word": "TRADABLE_AT_1000000",
-     "evidence_cutoff": "2026-12-09",
+     "evidence_cutoff": "2026-12-10",
      "asof_bar": null,
-     "sha16": "91585a4f1a2b57f7"
+     "sha16": "efdef31aaa391912"
     }
    ]
   },
@@ -430,18 +428,6 @@
    }
   ],
   "gift_arms": [
-   {
-    "face": "year_gate",
-    "name": "nobond_base",
-    "words": {
-     "A": "ADMIT",
-     "B": "CONDITIONAL",
-     "P": "CONDITIONAL"
-    },
-    "moving_checks": [
-     "Y4_top2_share"
-    ]
-   },
    {
     "face": "wrapper_gate",
     "name": "ticket_construction_plain_plus_overlay",
@@ -481,9 +467,9 @@
   ],
   "floored_arms": [],
   "class_counts": {
-   "INVARIANT": 21,
+   "INVARIANT": 22,
    "MOVES_ON_CONTROL_ONLY": 1,
-   "MOVES_ON_BLIND_CHECK": 4,
+   "MOVES_ON_BLIND_CHECK": 3,
    "MOVES_ON_SEEN_CHECK": 0,
    "UNREADABLE": 0
   },
@@ -506,7 +492,7 @@
  "sources": {
   "caliber": {
    "path": "results/etf_book_partial_year_caliber/CALIBER.json",
-   "sha16": "8e91b23d2083c462"
+   "sha16": "68af0267834aae65"
   },
   "forward": {
    "path": "results/etf_book_ruler_forward/RULER-FORWARD.json",
@@ -514,11 +500,11 @@
   },
   "gap": {
    "path": "results/etf_book_execution_admission_gap.json",
-   "sha16": "fc0af64d95cf027d"
+   "sha16": "5303a668dd67b0f3"
   },
   "wrapper": {
    "path": "results/etf_book_year_gate/WRAPPER-GATE.json",
-   "sha16": "ea207f7d3b507c53"
+   "sha16": "2babebff83b0b7b2"
   }
  }
 }

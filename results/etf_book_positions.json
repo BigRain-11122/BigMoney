@@ -14,7 +14,7 @@
  "unexplained": [],
  "unexplained_total_cny": 0,
  "unexplained_unpriced_rows": 0,
- "ledger_action": "added",
+ "ledger_action": "kept",
  "ledger_row": {
   "bar": "2026-12-10",
   "kind": "execution",
@@ -175,9 +175,9 @@
   "last": null,
   "rows_detail": [],
   "panel_missing_symbols": [],
-  "repo_quotes": 3785,
-  "rate_latest_bar": "2026-12-09",
-  "rate_latest": 1.425,
+  "repo_quotes": 3786,
+  "rate_latest_bar": "2026-12-10",
+  "rate_latest": 1.305,
   "valued_upto_bar": "2026-12-10"
  },
  "accrual_rows": [],
@@ -196,13 +196,13 @@
   "legs_first_bar": 394196.6,
   "legs_last_bar": 401693.6,
   "legs_ret": 0.01901843,
-  "cash_interest_cny": 548.38,
+  "cash_interest_cny": 569.79,
   "identity_delta_cny": 0.0,
   "identity_status": "PRICED_BAR",
   "identity_holds": true,
   "base_bar_missing_closes": [],
   "base_bar_last_priced_day": "2026-12-10",
-  "rf_missing_bars": 1,
+  "rf_missing_bars": 0,
   "stale_bars": 0
  },
  "engine_book": {
@@ -228,9 +228,24 @@
   "trail_starts_with_this_version": true,
   "trail_covers_bar": null,
   "page_block": {
-   "bar": "2026-12-09",
-   "same_bar": false
-  }
+   "bar": "2026-12-10",
+   "same_bar": true,
+   "lots": {
+    "159207": 656,
+    "159209": 738,
+    "159758": 780,
+    "510100": 276,
+    "512040": 658
+   },
+   "cash_cny": 598306.0
+  },
+  "page_vs_ledger_lots": [],
+  "page_vs_ledger_cash": {
+   "page": 598306.0,
+   "ledger": 598306.4,
+   "page_minus_ledger": -0.4
+  },
+  "page_vs_ledger_agree": false
  },
  "caveats": [
   "the reconciliation compares two documents, not two accounts: it says what the printed rows leave behind relative to the book the same face declares, and it cannot see whether the broker actually filled those lots",

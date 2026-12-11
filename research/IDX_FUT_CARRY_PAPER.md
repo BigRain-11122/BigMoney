@@ -1,6 +1,6 @@
 # the carry sleeve, booked forward
 
-evidence cutoff: **2026-12-09** | contract bars to **2026-12-09** | generated 2026-12-10T04:16:34 | source judgement: `results/idx_fut_desk_sheet.json`
+evidence cutoff: **2026-12-10** | contract bars to **2026-12-10** | generated 2026-12-11T06:24:30 | source judgement: `results/idx_fut_desk_sheet.json`
 
 The two dates are printed because they are two dates: the ticket is judged on the continuous panel and the contract cache can lag it by a few sessions, so a ticket stamped with the judgement date is not a fill at that date.
 
@@ -10,35 +10,35 @@ Forward lines only.  The forward series starts at the anchor below and grows one
 
 | product | contract | lots | notional | since | bars | NAV (CNY) | P&L | index leg | discount leg | max DD | rolls |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| IC | IC2612 | 4 | 800 x spot | 2026-11-13 | 19 | 1,080,000.00 | +8.0000% | +22,617 | +57,383 | -6.574% | 0 |
-| IM | IM2612 | 4 | 800 x spot | 2026-11-13 | 19 | 862,240.00 | -13.7760% | -190,625 | +52,865 | -15.000% | 0 |
+| IC | IC2612 | 4 | 800 x spot | 2026-11-13 | 20 | 1,132,800.00 | +13.2800% | +75,699 | +57,101 | -2.007% | 0 |
+| IM | IM2612 | 4 | 800 x spot | 2026-11-13 | 20 | 915,360.00 | -8.4640% | -133,617 | +48,977 | -9.763% | 0 |
 
 ## replay (the same position over the last 1 year -- a backtest, kept apart)
 
 | product | window | days | total | of which index | of which discount | max DD |
 |---|---|---|---|---|---|---|
-| IC | 2025-12-09..2026-12-09 | 242 | +10.06% of capital | -49.98% | +60.05% | -80.63% |
-| IM | 2025-12-09..2026-12-09 | 242 | -24.61% of capital | -100.72% | +76.12% | -91.59% |
+| IC | 2025-12-10..2026-12-10 | 242 | +13.12% of capital | -47.34% | +60.46% | -81.28% |
+| IM | 2025-12-10..2026-12-10 | 242 | -21.18% of capital | -97.13% | +75.94% | -92.27% |
 
 **Read the two legs together.**  The ticket's headline carry is an *excess* number: it is what the future earns over the index, not what the account earns.  At this size the index leg dominates the absolute line, so a year that looks like a broken carry can be a working carry inside a falling index -- and the reverse.  Sizing is therefore a decision about the index exposure, not about the discount.
 
 ## the same position at the 8% vol target (two arms, because they are two trades)
 
-Vol is measured on the same replay window as the block above (2025-12-09..2026-12-09, 242 bar(s)), not on the full contract history, so it answers 'what would this size have put on the table this year' rather than 'how volatile is the discount forever'.
+Vol is measured on the same replay window as the block above (2025-12-10..2026-12-10, 242 bar(s)), not on the full contract history, so it answers 'what would this size have put on the table this year' rather than 'how volatile is the discount forever'.
 
 | product | arm | vol of 1 lot | lots for 8% | lots at or below | capital for 1 lot | this ticket's lots | vol of those lots |
 |---|---|---|---|---|---|---|---|
-| IC | index + carry | 470,966 CNY/yr (47.10% of capital) | 0.17 | 0 | 5,887,069 | 4 | 188.39% |
-| IC | carry only | 95,050 CNY/yr (9.51% of capital) | 0.84 | 0 | 1,188,121 | 4 | 38.02% |
-| IM | index + carry | 458,107 CNY/yr (45.81% of capital) | 0.17 | 0 | 5,726,340 | 4 | 183.24% |
-| IM | carry only | 93,842 CNY/yr (9.38% of capital) | 0.85 | 0 | 1,173,026 | 4 | 37.54% |
+| IC | index + carry | 471,123 CNY/yr (47.11% of capital) | 0.17 | 0 | 5,889,032 | 4 | 188.45% |
+| IC | carry only | 95,032 CNY/yr (9.50% of capital) | 0.84 | 0 | 1,187,905 | 4 | 38.01% |
+| IM | index + carry | 458,288 CNY/yr (45.83% of capital) | 0.17 | 0 | 5,728,595 | 4 | 183.32% |
+| IM | carry only | 93,849 CNY/yr (9.38% of capital) | 0.85 | 0 | 1,173,107 | 4 | 37.54% |
 
 ## what the hedge costs (the short leg's carry, not an estimate)
 
 | product | long carry | cheapest hedge | hedge cost | net carry | verdict | index corr |
 |---|---|---|---|---|---|---|
-| IC | 6.799 pp/yr | short IF | 0.702 pp/yr | +6.097 pp/yr | HEDGE_KEEPS_THE_CARRY | 0.883 |
-| IM | 7.755 pp/yr | short IF | 0.702 pp/yr | +7.053 pp/yr | HEDGE_KEEPS_THE_CARRY | 0.828 |
+| IC | 6.766 pp/yr | short IF | 0.735 pp/yr | +6.031 pp/yr | HEDGE_KEEPS_THE_CARRY | 0.884 |
+| IM | 7.818 pp/yr | short IF | 0.735 pp/yr | +7.083 pp/yr | HEDGE_KEEPS_THE_CARRY | 0.828 |
 
 **Read the two arms together.**  The ticket sizes on drawdown survival -- how many lots survive the drawdown this sleeve has already seen.  That is a different ruler from the book's 8% vol target: unhedged, one lot is mostly index beta, so the target buys a fraction of a lot; hedged to the discount it buys a whole lot or more.  The hedge is priced at the short leg's own carry, which is why the cheap hedge is the contract sitting nearest par -- shorting a leg that carries as much as the long one hands the sleeve away, and that shows up as a negative net carry rather than as a caveat.
 
@@ -49,12 +49,12 @@ Basis risk is printed as the daily-return correlation of the two indices: a cros
 | product | budget at the target | vol of 1 lot (hedged) | lots if the target is a ceiling | nearest integer | the ticket's lots | verdict |
 |---|---|---|---|---|---|---|
 | IC | 80,000 CNY | 95,050 CNY | 0 | 1 | 4 | THE_RULER_DECIDES_THE_LOTS |
-| IM | 80,000 CNY | 93,817 CNY | 0 | 1 | 4 | THE_RULER_DECIDES_THE_LOTS |
+| IM | 80,000 CNY | 93,842 CNY | 0 | 1 | 4 | THE_RULER_DECIDES_THE_LOTS |
 
 **Read this beside the fraction above.**  The same sentence -- "8% vol target" -- names three positions: 0 / 1 / 4 lots at 1,000,000 CNY.  Each way out has a price, and the page prints it whole:
 
-- **IC**  A keep 8%: one lot needs 1,188,122 CNY; B keep 1,000,000 CNY: one lot needs 9.5050%; C keep both: 0 lot.
-- **IM**  A keep 8%: one lot needs 1,172,708 CNY; B keep 1,000,000 CNY: one lot needs 9.3817%; C keep both: 0 lot.
+- **IC**  A keep 8%: one lot needs 1,188,121 CNY; B keep 1,000,000 CNY: one lot needs 9.5050%; C keep both: 0 lot.
+- **IM**  A keep 8%: one lot needs 1,173,026 CNY; B keep 1,000,000 CNY: one lot needs 9.3842%; C keep both: 0 lot.
 
 ### the road this book runs on: A_keep_target_raise_capital
 
@@ -62,23 +62,23 @@ Target **8%**, read as **hard_cap_vol_le_target** (decided 2026-11-17 in bm-c ro
 
 | product | lots the adopted ruler allows now | first executable rung (CNY) | gap to that rung (CNY) | the desk's lots | the desk's lots against the ruler | capital those lots would need (CNY) |
 |---|---|---|---|---|---|---|
-| IC | **0** | 1,188,122 | 188,122 | 4 | OUT_OF_RULER (4.75x the budget) | 4,752,488 |
-| IM | **0** | 1,172,708 | 172,708 | 4 | OUT_OF_RULER (4.69x the budget) | 4,690,832 |
+| IC | **0** | 1,188,121 | 188,121 | 4 | OUT_OF_RULER (4.75x the budget) | 4,752,484 |
+| IM | **0** | 1,173,026 | 173,026 | 4 | OUT_OF_RULER (4.69x the budget) | 4,692,102 |
 
 Zero lots at this capital is the rule's answer, not a missing measurement: one hedged lot's annualised vol is larger than the whole budget, so the sleeve sits below its first rung. The desk's size is printed beside the ruler and **not rewritten** -- it is an input to this book, and a conformance flag is the honest way to carry a disagreement.
 
 ### what it costs to open this book
 
-To open this book at all needs 1,172,708 CNY of capital (IM account). IC is 188,122 CNY short of its first lot (capital 1,000,000, gap 18.81%). IM is 172,708 CNY short of its first lot (capital 1,000,000, gap 17.27%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.
+To open this book at all needs 1,173,026 CNY of capital (IM account). IC is 188,121 CNY short of its first lot (capital 1,000,000, gap 18.81%). IM is 173,026 CNY short of its first lot (capital 1,000,000, gap 17.30%). IC: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0; IM: the desk's 4 lot(s) are withdrawn from the ticket and the executable line is 0. The forward paper series that ran on 8 lot(s) across the accounts is kept and labelled FUNDED_BY_A_LARGER_CAPITAL: it is what a larger account would have done, not what this one can. It comes back the moment the capital does.
 
-Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-12-10T02:45:45+08:00, cutoff 2026-12-09), so a reader can see which pass it came from.
+Funding line read from `results/idx_fut_carry_open_capital.json` (generated 2026-12-10T22:36:06+08:00, cutoff 2026-12-10), so a reader can see which pass it came from.
 
 | product | executable lots | desk lots withdrawn | forward paper lots (relabelled) | first rung (CNY) | gap at this capital (CNY) | capital those desk lots would need (CNY) |
 |---|---|---|---|---|---|---|
-| IC | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,188,122 | 188,122 | 4,752,488 |
-| IM | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,172,708 | 172,708 | 4,690,832 |
+| IC | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,188,121 | 188,121 | 4,752,484 |
+| IM | **0** | 4 | 4 (FUNDED_BY_A_LARGER_CAPITAL) | 1,173,026 | 173,026 | 4,692,102 |
 
-Cheapest way in: **IM** at 1,172,708 CNY; both legs together 2,360,830 CNY. Decision **WITHDRAW_FROM_TICKET** (2026-11-17, bm-c round 1780). Fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve
+Cheapest way in: **IM** at 1,173,026 CNY; both legs together 2,361,146 CNY. Decision **WITHDRAW_FROM_TICKET** (2026-11-17, bm-c round 1780). Fund the account to the first rung and re-run: the same rule hands the ticket back one lot and this file prints it -- the withdrawal is conditional on capital, not a judgement about the sleeve
 
 Scope of the withdrawal: the executable ticket only. The forward paper series is an append-only evidence line: it is re-labelled FUNDED_BY_A_LARGER_CAPITAL, never rewritten, truncated or deleted
 

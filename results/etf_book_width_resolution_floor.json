@@ -6,53 +6,53 @@
   "slope_pp_per_name": "pp of median CAGR per additional name",
   "ruler_pp": "the baseline grid's median per-cell band (p95-p05)"
  },
- "evidence_cutoff": "2026-12-09",
+ "evidence_cutoff": "2026-12-10",
  "rule": {
   "min_rungs": 4,
   "sign_agreement_min": 0.75,
   "priced_width_max": 20,
   "frozen": "written before the first read of the width floor: the axis is the published baseline grid's own medians, the ruler is the same baseline median cell band the buffer floor used, and the sign test runs before the slope"
  },
- "ruler_pp": 6.718,
+ "ruler_pp": 6.72,
  "widths": {
   "3": {
    "n_hold": 3,
    "cadences": 3,
-   "median_cagr_pp": 8.855,
+   "median_cagr_pp": 8.82,
    "by_cadence": {
-    "10": 10.74,
-    "20": 8.855,
-    "40": 6.815
+    "10": 10.685,
+    "20": 8.82,
+    "40": 6.73
    }
   },
   "5": {
    "n_hold": 5,
    "cadences": 3,
-   "median_cagr_pp": 9.165,
+   "median_cagr_pp": 9.08,
    "by_cadence": {
-    "10": 11.16,
-    "20": 9.165,
-    "40": 7.815
+    "10": 11.135,
+    "20": 9.08,
+    "40": 7.73
    }
   },
   "8": {
    "n_hold": 8,
    "cadences": 3,
-   "median_cagr_pp": 9.98,
+   "median_cagr_pp": 9.92,
    "by_cadence": {
-    "10": 11.54,
-    "20": 9.98,
-    "40": 7.86
+    "10": 11.515,
+    "20": 9.92,
+    "40": 7.82
    }
   },
   "12": {
    "n_hold": 12,
    "cadences": 3,
-   "median_cagr_pp": 9.325,
+   "median_cagr_pp": 9.24,
    "by_cadence": {
-    "10": 11.025,
-    "20": 9.325,
-    "40": 7.27
+    "10": 10.96,
+    "20": 9.24,
+    "40": 7.225
    }
   }
  },
@@ -61,7 +61,7 @@
    "rebal": 10,
    "from": 3,
    "to": 5,
-   "step_pp": 0.42,
+   "step_pp": 0.45,
    "up": true
   },
   {
@@ -75,28 +75,28 @@
    "rebal": 10,
    "from": 8,
    "to": 12,
-   "step_pp": -0.515,
+   "step_pp": -0.555,
    "up": false
   },
   {
    "rebal": 20,
    "from": 3,
    "to": 5,
-   "step_pp": 0.31,
+   "step_pp": 0.26,
    "up": true
   },
   {
    "rebal": 20,
    "from": 5,
    "to": 8,
-   "step_pp": 0.815,
+   "step_pp": 0.84,
    "up": true
   },
   {
    "rebal": 20,
    "from": 8,
    "to": 12,
-   "step_pp": -0.655,
+   "step_pp": -0.68,
    "up": false
   },
   {
@@ -110,14 +110,14 @@
    "rebal": 40,
    "from": 5,
    "to": 8,
-   "step_pp": 0.045,
+   "step_pp": 0.09,
    "up": true
   },
   {
    "rebal": 40,
    "from": 8,
    "to": 12,
-   "step_pp": -0.59,
+   "step_pp": -0.595,
    "up": false
   }
  ],
@@ -193,24 +193,24 @@
   "sign_flips_by_cadence": true
  },
  "fit": {
-  "slope_pp_per_name": 0.0621,
-  "intercept_pp": 8.8968,
-  "r2": 0.2624,
+  "slope_pp_per_name": 0.0583,
+  "intercept_pp": 8.8572,
+  "r2": 0.2359,
   "n_points": 4
  },
- "dn_required": 108.25,
- "width_required": 111.25,
- "sweep_span_pp": 0.47,
- "sweep_share_of_ruler": 0.07,
+ "dn_required": 115.35,
+ "width_required": 118.35,
+ "sweep_span_pp": 0.42,
+ "sweep_share_of_ruler": 0.0625,
  "verdict": "DIRECTION_NOT_A_SIZE",
  "verdict_reasons": [
   "9 rungs over 4 widths (need >= 4)",
   "6 of 9 rungs point up (sign agreement 0.667; floor 0.75) -- a line through a hill has a slope, so the sign test runs first",
   "peak width 8 with turnover inside the tested grid = True",
-  "slope +0.0621pp per name, r2 0.262 on 4 widths",
-  "ruler = median cell band 6.72pp; names of runway required = 108.25",
-  "width required = 111.2 (thinnest tested 3 + runway; widest PRICED rung = 20)",
-  "the whole ladder spans 0.470pp = 0.070 of the ruler",
+  "slope +0.0583pp per name, r2 0.236 on 4 widths",
+  "ruler = median cell band 6.72pp; names of runway required = 115.35",
+  "width required = 118.3 (thinnest tested 3 + runway; widest PRICED rung = 20)",
+  "the whole ladder spans 0.420pp = 0.062 of the ruler",
   "the rungs disagree about the sign, so no single number of names buys the ruler: width is a trade (CAGR against capacity), not a resolution knob",
   "cross-check on the capacity face's own engine (7 rungs, 0.429 up): sign flips between cadences = True -- a hill that a second engine cannot reproduce is a panel artefact, not a property of width"
  ]

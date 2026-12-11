@@ -1,10 +1,10 @@
 # ETF book -- decision margins and a hysteresis buffer
 
-Window ends 2026-12-09 | 12-name book, 20-bar cadence, 10bp/side, vol target 8%
+Window ends 2026-12-10 | 12-name book, 20-bar cadence, 10bp/side, vol target 8%
 
 ## Control arm (must hold before any other arm is read)
 
-k=0 reproduces the published n12_vt08 cell: 9.62% vs 9.62% (delta +0.000pp, within tolerance)
+k=0 reproduces the published n12_vt08 cell: 9.57% vs 9.57% (delta +0.000pp, within tolerance)
 
 ## How close are the decisions?
 
@@ -17,18 +17,18 @@ k=0 reproduces the published n12_vt08 cell: 9.62% vs 9.62% (delta +0.000pp, with
 
 Decisions whose cut margin is under 0.10 sd: **87%**; under 0.25 sd: 0%.
 
-Trades actually made: 590 pairs, median gap 0.971 sd; 3% of them were decided by less than 0.10 sd.
+Trades actually made: 597 pairs, median gap 0.958 sd; 3% of them were decided by less than 0.10 sd.
 
 ## Buffer arms
 
 | k (sd) | turnover/decision | CAGR full | Sharpe | maxDD | IS CAGR | OOS CAGR | OOS Sharpe |
 |---|---|---|---|---|---|---|---|
-| 0.00 | 0.929 | 9.62% | 0.992 | -11.32% | 4.17% | 17.55% | 1.656 |
-| 0.05 | 0.891 | 9.58% | 0.997 | -11.59% | 4.09% | 17.57% | 1.684 |
-| 0.10 | 0.878 | 9.69% | 1.004 | -12.70% | 3.96% | 18.07% | 1.709 |
-| 0.20 | 0.836 | 9.66% | 1.006 | -12.48% | 4.19% | 17.58% | 1.665 |
-| 0.35 | 0.765 | 9.64% | 0.995 | -12.34% | 4.22% | 17.51% | 1.618 |
-| 0.50 | 0.706 | 9.89% | 1.020 | -13.36% | 4.63% | 17.52% | 1.604 |
+| 0.00 | 0.932 | 9.57% | 0.987 | -11.32% | 4.17% | 17.41% | 1.644 |
+| 0.05 | 0.893 | 9.52% | 0.991 | -11.59% | 4.09% | 17.41% | 1.670 |
+| 0.10 | 0.880 | 9.64% | 0.999 | -12.70% | 3.96% | 17.91% | 1.696 |
+| 0.20 | 0.837 | 9.60% | 1.000 | -12.48% | 4.19% | 17.44% | 1.653 |
+| 0.35 | 0.762 | 9.60% | 0.990 | -12.34% | 4.22% | 17.39% | 1.608 |
+| 0.50 | 0.704 | 9.85% | 1.016 | -13.36% | 4.63% | 17.40% | 1.594 |
 
 ## Caveats
 

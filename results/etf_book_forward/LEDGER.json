@@ -1003,8 +1003,8 @@
   },
   {
    "bar": "2026-12-09",
-   "nav": 0.9946794204,
-   "dd": -0.021024,
+   "nav": 0.9946764139,
+   "dd": -0.021027,
    "cash": 0.090616,
    "carry": 3.2936e-06,
    "n_held": 12,
@@ -1023,6 +1023,38 @@
     "513630",
     "513650",
     "513690",
+    "562060"
+   ],
+   "provisional": false,
+   "nav_published": 0.9946794204,
+   "dd_published": -0.021024,
+   "cash_published": 0.090616,
+   "nav_factor_applied": 0.999996977418,
+   "later_rows_rescaled": 1,
+   "restated_at": "2026-12-10T22:49:54+0800"
+  },
+  {
+   "bar": "2026-12-10",
+   "nav": 0.996786719,
+   "dd": -0.01895,
+   "cash": 0.157216,
+   "carry": 3.2936e-06,
+   "n_held": 12,
+   "filled": true,
+   "turn": 1.190312,
+   "panel_fp": "25d21769c12d77cd",
+   "panel_fp_names": [
+    "159207",
+    "159209",
+    "159549",
+    "159569",
+    "159697",
+    "159758",
+    "510100",
+    "512040",
+    "513500",
+    "515300",
+    "561580",
     "562060"
    ],
    "provisional": true
@@ -1094,10 +1126,9 @@
  "drift": {
   "faces": [],
   "max_abs": 1.000000082740371e-10,
-  "checked_bars": 34,
+  "checked_bars": 35,
   "gate": "settled_bars_only",
   "settled_bars": [
-   "2026-11-25",
    "2026-11-26",
    "2026-11-27",
    "2026-11-30",
@@ -1106,12 +1137,13 @@
    "2026-12-03",
    "2026-12-04",
    "2026-12-07",
-   "2026-12-08"
-  ],
-  "provisional_bars": [
+   "2026-12-08",
    "2026-12-09"
   ],
-  "carry_last_bar": "2026-12-09",
+  "provisional_bars": [
+   "2026-12-10"
+  ],
+  "carry_last_bar": "2026-12-10",
   "settled_faces": [],
   "provisional_faces": [],
   "benchmark_settled_faces": [],
@@ -1154,7 +1186,8 @@
    "2026-12-04": "PANEL_SAME",
    "2026-12-07": "PANEL_SAME",
    "2026-12-08": "PANEL_SAME",
-   "2026-12-09": "PANEL_SAME"
+   "2026-12-09": "PANEL_SAME",
+   "2026-12-10": "PANEL_SAME"
   },
   "panel_fp_legacy_bars": [],
   "panel_fp_backfilled_bars": [
@@ -1203,21 +1236,6 @@
   }
  ],
  "runs": [
-  {
-   "ts": "2026-11-19T13:50:42+0800",
-   "new_bars": 0,
-   "last_bar": "2026-11-18"
-  },
-  {
-   "ts": "2026-11-19T16:15:17+0800",
-   "new_bars": 1,
-   "last_bar": "2026-11-19"
-  },
-  {
-   "ts": "2026-11-19T23:45:19+0800",
-   "new_bars": 0,
-   "last_bar": "2026-11-19"
-  },
   {
    "ts": "2026-11-20T00:13:31+0800",
    "new_bars": 0,
@@ -1402,15 +1420,30 @@
    "ts": "2026-12-10T03:12:37+0800",
    "new_bars": 0,
    "last_bar": "2026-12-09"
+  },
+  {
+   "ts": "2026-12-10T22:39:02+0800",
+   "new_bars": 1,
+   "last_bar": "2026-12-10"
+  },
+  {
+   "ts": "2026-12-10T22:49:59+0800",
+   "new_bars": 0,
+   "last_bar": "2026-12-10"
+  },
+  {
+   "ts": "2026-12-11T06:30:33+0800",
+   "new_bars": 0,
+   "last_bar": "2026-12-10"
   }
  ],
  "panel": {
-  "n_instruments": 1657,
+  "n_instruments": 1658,
   "flips_repaired": 169,
-  "digest": "5faf51a35964bfd8",
-  "bars_named": 5298,
+  "digest": "419f29d59a95d613",
+  "bars_named": 5299,
   "first_bar": "2005-02-23",
-  "last_bar": "2026-12-09",
+  "last_bar": "2026-12-10",
   "covers": [
    "close",
    "open",
@@ -1418,10 +1451,10 @@
   ],
   "sibling_faces": {
    "priced_face": "prefixed (sh|sz<code>.csv; _dedupe prefers it)",
-   "priced_tail": "2026-12-09",
-   "bare_face_tail": "2026-12-09",
+   "priced_tail": "2026-12-10",
+   "bare_face_tail": "2026-12-10",
    "bare_face_symbols": 49,
-   "wide_face_tail": "2026-12-09",
+   "wide_face_tail": "2026-12-10",
    "wide_face_symbols": 1676,
    "priced_face_lags_bare_sessions": null
   }
@@ -1460,6 +1493,7 @@
     "bar": "2026-10-23",
     "nav": 1.0,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0,
     "excess": 0.0
    },
@@ -1467,6 +1501,7 @@
     "bar": "2026-10-26",
     "nav": 0.9988775459,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0010304509,
     "excess": 0.0021553243
    },
@@ -1474,6 +1509,7 @@
     "bar": "2026-10-27",
     "nav": 0.9964905156,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0039951687,
     "excess": 0.0075310833
    },
@@ -1481,6 +1517,7 @@
     "bar": "2026-10-28",
     "nav": 1.0073762652,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0154166137,
     "excess": 0.007981475
    },
@@ -1488,6 +1525,7 @@
     "bar": "2026-10-29",
     "nav": 1.0022314905,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0145314121,
     "excess": 0.0122725356
    },
@@ -1495,6 +1533,7 @@
     "bar": "2026-10-30",
     "nav": 0.9902396044,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.008599472,
     "excess": 0.0185408335
    },
@@ -1502,6 +1541,7 @@
     "bar": "2026-11-02",
     "nav": 0.9867847717,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0099577266,
     "excess": 0.023483292
    },
@@ -1509,6 +1549,7 @@
     "bar": "2026-11-03",
     "nav": 0.983769355,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0037561821,
     "excess": 0.0203165783
    },
@@ -1516,6 +1557,7 @@
     "bar": "2026-11-04",
     "nav": 1.0012639216,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0120725673,
     "excess": 0.0107950017
    },
@@ -1523,6 +1565,7 @@
     "bar": "2026-11-05",
     "nav": 1.0068215926,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0128559605,
     "excess": 0.0059934828
    },
@@ -1530,6 +1573,7 @@
     "bar": "2026-11-06",
     "nav": 0.9897244383,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0005213531,
     "excess": 0.010909011
    },
@@ -1537,6 +1581,7 @@
     "bar": "2026-11-09",
     "nav": 0.9919232983,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.999324216,
     "excess": 0.0074611794
    },
@@ -1544,6 +1589,7 @@
     "bar": "2026-11-10",
     "nav": 1.0007208492,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0119022178,
     "excess": 0.0111733143
    },
@@ -1551,6 +1597,7 @@
     "bar": "2026-11-11",
     "nav": 1.000832789,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0160407434,
     "excess": 0.0151952999
    },
@@ -1558,6 +1605,7 @@
     "bar": "2026-11-12",
     "nav": 0.9908607225,
     "filled": true,
+    "turn": 0.0062235398,
     "book_nav": 1.0110284683,
     "excess": 0.0203537645
    },
@@ -1565,6 +1613,7 @@
     "bar": "2026-11-13",
     "nav": 0.9862785895,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0108993106,
     "excess": 0.0249632521
    },
@@ -1572,6 +1621,7 @@
     "bar": "2026-11-16",
     "nav": 0.9765895222,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0068071635,
     "excess": 0.0309420085
    },
@@ -1579,6 +1629,7 @@
     "bar": "2026-11-17",
     "nav": 0.9749964488,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0037812718,
     "excess": 0.0295230029
    },
@@ -1586,6 +1637,7 @@
     "bar": "2026-11-18",
     "nav": 0.970162748,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 1.0020464916,
     "excess": 0.0328643247
    },
@@ -1593,6 +1645,7 @@
     "bar": "2026-11-19",
     "nav": 0.9683029843,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9980460659,
     "excess": 0.0307167096
    },
@@ -1600,6 +1653,7 @@
     "bar": "2026-11-20",
     "nav": 0.9440629206,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9800317259,
     "excess": 0.0381000085
    },
@@ -1607,6 +1661,7 @@
     "bar": "2026-11-23",
     "nav": 0.9453036275,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9769682251,
     "excess": 0.0334967482
    },
@@ -1614,6 +1669,7 @@
     "bar": "2026-11-24",
     "nav": 0.9551308926,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9810786023,
     "excess": 0.0271666532
    },
@@ -1621,6 +1677,7 @@
     "bar": "2026-11-25",
     "nav": 0.9350032309,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9694970571,
     "excess": 0.0368916652
    },
@@ -1628,6 +1685,7 @@
     "bar": "2026-11-26",
     "nav": 0.9403370845,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9737458854,
     "excess": 0.035528537
    },
@@ -1635,6 +1693,7 @@
     "bar": "2026-11-27",
     "nav": 0.96174843,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9886231743,
     "excess": 0.0279436321
    },
@@ -1642,6 +1701,7 @@
     "bar": "2026-11-30",
     "nav": 0.9694406787,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9952569003,
     "excess": 0.0266300168
    },
@@ -1649,6 +1709,7 @@
     "bar": "2026-12-01",
     "nav": 0.9687967062,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9945668336,
     "excess": 0.0266001394
    },
@@ -1656,6 +1717,7 @@
     "bar": "2026-12-02",
     "nav": 0.9648643052,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9964479384,
     "excess": 0.0327337565
    },
@@ -1663,6 +1725,7 @@
     "bar": "2026-12-03",
     "nav": 0.969796789,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9974493913,
     "excess": 0.0285138109
    },
@@ -1670,6 +1733,7 @@
     "bar": "2026-12-04",
     "nav": 0.9604583885,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9900602179,
     "excess": 0.0308205225
    },
@@ -1677,6 +1741,7 @@
     "bar": "2026-12-07",
     "nav": 0.9648135606,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9928924258,
     "excess": 0.0291028924
    },
@@ -1684,6 +1749,7 @@
     "bar": "2026-12-08",
     "nav": 0.9696520538,
     "filled": false,
+    "turn": 0.0,
     "book_nav": 0.9999970831,
     "excess": 0.031294761
    },
@@ -1691,46 +1757,55 @@
     "bar": "2026-12-09",
     "nav": 0.9636651469,
     "filled": false,
-    "book_nav": 0.9946794204,
-    "excess": 0.0321836621
+    "turn": 0.0,
+    "book_nav": 0.9946764139,
+    "excess": 0.0321805423
+   },
+   {
+    "bar": "2026-12-10",
+    "nav": 0.9672819108,
+    "filled": true,
+    "turn": 0.0143299959,
+    "book_nav": 0.996786719,
+    "excess": 0.0305028016
    }
   ],
   "rebalance_friction": {
-   "turnover_per_decision": 0.014599,
+   "turnover_per_decision": 0.014596,
    "bp_per_year_charged": 1.781,
    "charged": true,
    "note": "weight drift a real equal-weight basket must re-equalise. It IS booked: this basket pays `cost x turnover` at every fill, and so does the book -- the same convention on both arms. The number beside this note is the size of that charge, not an extra one to add on top (the old wording said 'charged on neither arm' while the fill loop multiplied by it)."
   },
-  "decisions": 84,
+  "decisions": 85,
   "latest": {
-   "bar": "2026-12-09",
-   "book_nav": 0.9946794204,
-   "basket_nav": 0.9636651469,
-   "excess_pp": 3.2184
+   "bar": "2026-12-10",
+   "book_nav": 0.996786719,
+   "basket_nav": 0.9672819108,
+   "excess_pp": 3.0503
   },
   "significance": {
    "available": true,
-   "bars_used": 1680,
-   "windows": "2020-01-02..2026-12-09",
-   "daily_vol_pct": 0.53525,
-   "annual_vol_pct": 8.361,
+   "bars_used": 1681,
+   "windows": "2020-01-02..2026-12-10",
+   "daily_vol_pct": 0.53511,
+   "annual_vol_pct": 8.359,
    "noise_band_pp": {
-    "1m": 4.692,
-    "3m": 8.126,
-    "1y": 16.387,
-    "3y": 28.384
+    "1m": 4.69,
+    "3m": 8.124,
+    "1y": 16.383,
+    "3y": 28.376
    },
-   "noise_band_pp_at_published": 6.117,
-   "published_bars": 34,
+   "noise_band_pp_at_published": 6.205,
+   "published_bars": 35,
    "bars_needed_for_edge": {
-    "3pp/yr": 7581,
-    "5pp/yr": 2730,
-    "10pp/yr": 683
+    "3pp/yr": 7577,
+    "5pp/yr": 2728,
+    "10pp/yr": 682
    },
    "min_detectable_edge_pp": {
-    "1y": 16.722,
-    "3y": 9.654,
-    "5y": 7.478
+    "1y": 16.717,
+    "3y": 9.652,
+    "5y": 7.476
    },
    "power": {
     "units": {
@@ -1741,16 +1816,16 @@
     "power": 0.8,
     "alpha_two_sided": 0.05,
     "z": 2.802,
-    "annual_vol_pct": 8.361,
+    "annual_vol_pct": 8.359,
     "min_detectable_edge_pp": {
-     "6m": 33.131,
-     "1y": 23.427,
-     "2y": 16.566,
-     "3y": 13.526
+     "6m": 33.122,
+     "1y": 23.421,
+     "2y": 16.561,
+     "3y": 13.522
     },
     "years_for_80pct_power": {
-     "pre-2020 measured alpha (single arm)": 133.2,
-     "in-window measured alpha (single arm)": 15.1
+     "pre-2020 measured alpha (single arm)": 133.1,
+     "in-window measured alpha (single arm)": 15.0
     },
     "candidate_sources": {
      "pre-2020 measured alpha (single arm)": {
@@ -1761,13 +1836,13 @@
      "in-window measured alpha (single arm)": {
       "file": "results/etf_book_spanning.json",
       "field": "arms.book.full.alpha_annual",
-      "edge_pp_per_year": 6.02
+      "edge_pp_per_year": 6.04
      }
     },
     "available": true,
     "read": "a spread inside these bands is not evidence either way: at 12 months this ledger can only resolve edges above its 1y band, and the two edges this book actually published need years, not months"
    },
-   "book_cagr_pct_on_same_window": 9.157,
+   "book_cagr_pct_on_same_window": 9.185,
    "read": "a spread smaller than the band at the bar count it was measured over is indistinguishable from noise; the band shrinks as sqrt(bars), not faster"
   }
  },
@@ -2245,10 +2320,33 @@
      "gate": 1.1010000000000002e-09
     }
    ]
+  },
+  {
+   "ts": "2026-12-10T22:49:54+0800",
+   "bar": "2026-12-09",
+   "reason": "published while the panel for that date was still gaining symbols",
+   "panel_last_date": "2026-12-10",
+   "nav_published": 0.9946794204,
+   "nav_settled": 0.9946764139,
+   "dd_published": -0.021024,
+   "cash_published": 0.090616,
+   "delta": 3.0065e-06,
+   "nav_factor_applied": 0.999996977418,
+   "later_rows_rescaled": 1,
+   "chain_checked_bars": 1,
+   "chain_intact": false,
+   "chain_breaks": [
+    {
+     "bar": "2026-12-10",
+     "expected_from_panel": 0.9967897319,
+     "ledger_after_rescale": 0.996786719,
+     "gate": 1.1010000000000002e-09
+    }
+   ]
   }
  ],
  "ledger_history": {
-  "bars": 34,
+  "bars": 35,
   "restated_bars": [
    {
     "bar": "2026-10-29",
@@ -2489,10 +2587,22 @@
     "rescaled_known": true,
     "restated_at": "2026-12-09T20:15:41+0800",
     "chain_intact": false
+   },
+   {
+    "bar": "2026-12-09",
+    "on_row": true,
+    "nav_published": 0.9946794204,
+    "nav_settled": 0.9946764139,
+    "delta": 3.0065e-06,
+    "nav_factor_applied": 0.999996977418,
+    "later_rows_rescaled": 1,
+    "rescaled_known": true,
+    "restated_at": "2026-12-10T22:49:54+0800",
+    "chain_intact": false
    }
   ],
-  "n_restated": 20,
-  "n_restated_on_row": 18,
+  "n_restated": 21,
+  "n_restated_on_row": 19,
   "withdrawn": [
    {
     "bar": "2026-11-02",
@@ -2500,57 +2610,9 @@
    }
   ],
   "n_withdrawn": 1,
-  "verdict": "20 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
+  "verdict": "21 published bar(s) were restated after publication (2 recorded before rows carried the published value)"
  },
- "pending_fill": {
-  "decided_bar": "2026-12-09",
-  "fills_at_bar": null,
-  "pending_scale": 0.842784,
-  "pending_names": [
-   "159207",
-   "159209",
-   "159549",
-   "159569",
-   "159697",
-   "159758",
-   "510100",
-   "512040",
-   "513500",
-   "515300",
-   "561580",
-   "562060"
-  ],
-  "n_pending": 12,
-  "held_scale": 0.909384,
-  "held_cash": 0.090616,
-  "names_added": [
-   "159209",
-   "159549",
-   "159569",
-   "159697",
-   "159758",
-   "510100",
-   "515300",
-   "561580"
-  ],
-  "names_dropped": [
-   "159519",
-   "159655",
-   "510210",
-   "510760",
-   "511180",
-   "513630",
-   "513650",
-   "513690"
-  ],
-  "turnover": 1.190312,
-  "cost_bp_of_nav": 11.9,
-  "cost_cny": 1183.98,
-  "capital_cny": 1000000.0,
-  "marked_bar": "2026-12-09",
-  "marked_bar_holds": "the book held DURING that bar; the pending book fills after it",
-  "cost_basis": "turnover x 0.001 per side x nav at the close of the decision bar"
- },
+ "pending_fill": null,
  "fill_log": [
   {
    "bar": "2026-11-12",
@@ -2597,18 +2659,59 @@
     "derived_at": "2026-11-12T16:25:37+0800",
     "note": "this receipt was published before rosters existed; the names are the engine's own replay of the same panel, attached only because the turnover matches"
    }
+  },
+  {
+   "bar": "2026-12-10",
+   "fills_at_bar": "2026-12-10",
+   "turnover": 1.190312,
+   "cost_bp_of_nav": 11.9,
+   "capital_cny": 1000000.0,
+   "cost_cny": 1186.49,
+   "basis": "turnover x 0.001 per side x nav of the bar that fills it",
+   "roster": {
+    "entered": [
+     "159209",
+     "159549",
+     "159569",
+     "159697",
+     "159758",
+     "510100",
+     "515300",
+     "561580"
+    ],
+    "exited": [
+     "159519",
+     "159655",
+     "510210",
+     "510760",
+     "511180",
+     "513630",
+     "513650",
+     "513690"
+    ],
+    "kept": [
+     "159207",
+     "512040",
+     "513500",
+     "562060"
+    ],
+    "n_before": 12,
+    "n_after": 12,
+    "scale_before": 0.909384,
+    "scale_after": 0.842784,
+    "turnover": 1.190312,
+    "source": "engine state at the fill",
+    "derived_at": "2026-12-10T22:39:02+0800"
+   }
   }
  ],
  "pending_fill_check": {
   "ok": true,
-  "code": "ok",
+  "code": "no_pending",
   "problems": [],
   "checked": {
-   "head_bar": "2026-12-09",
-   "has_pending": true,
-   "decided_bar": "2026-12-09",
-   "fills_at_bar": null,
-   "turnover": 1.190312
+   "head_bar": "2026-12-10",
+   "has_pending": false
   }
  },
  "fill_log_check": {
@@ -2616,9 +2719,10 @@
   "code": "ok",
   "problems": [],
   "checked": {
-   "entries": 1,
+   "entries": 2,
    "bars": [
-    "2026-11-12"
+    "2026-11-12",
+    "2026-12-10"
    ]
   }
  }

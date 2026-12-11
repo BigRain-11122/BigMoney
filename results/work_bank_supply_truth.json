@@ -1,19 +1,20 @@
 {
  "schema": "work-bank-supply-truth/v1",
  "evidence_cutoff": "2026-12-10",
- "generated": "2026-12-10T17:36:33+08:00",
- "bank_items": 28,
+ "generated": "2026-12-11T08:19:48+08:00",
+ "bank_items": 29,
  "queue_cells": 35,
  "counts": {
   "ANSWERED": 27,
-  "BLOCKED": 1
+  "BLOCKED": 1,
+  "ANSWERED_UNPROVEN": 1
  },
  "supply": {
   "has_work_to_take": false,
   "untaken": 0,
   "in_flight": 0,
   "answered": 27,
-  "answered_unproven": 0,
+  "answered_unproven": 1,
   "read_as_in_flight_if_naive": 27
  },
  "rows": [
@@ -324,6 +325,17 @@
    "result": "results/bench_fut_trend_volfilter.json",
    "question": "十个期货品种上的 50/200 均线趋势，在波动爬升时关掉仓位（组合风险代理进入近 250 日 80 分位以上即平仓），能不能在同样的风险下留下更多钱？",
    "evidence": null
+  },
+  {
+   "id": "rebal10_capacity_at_capital",
+   "bank_status": "answered",
+   "cell_status": null,
+   "state": "ANSWERED_UNPROVEN",
+   "verdict": null,
+   "finished": null,
+   "result": null,
+   "question": "rebal=10（bond-free、n_hold=5、vol_target=0.08、成本=实测 5.29bp/边）这条臂，在 2,000 万与 5,000 万本金下按各名 20 日均额 ADV 口径，单名单次下单 <= 该名当日成交额 5% 时，净年化是否仍 >= 控制臂（rebal=20）且不低于 5%？",
+   "evidence": "the card names no evidence file/token"
   }
  ],
  "off_bank": [

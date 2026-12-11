@@ -10,103 +10,103 @@
  "buffer_k": 0.3,
  "floor_face": "etf_book_buffer_resolution_floor.json",
  "arm_face": "etf_book_phase_atlas_buffer_k30.json",
- "predicted_pp": 0.35,
- "observed_pp": 0.655,
- "gap_pp": 0.305,
- "tolerance_pp": 0.248,
- "max_in_sample_residual_pp": 0.083,
+ "predicted_pp": 0.376,
+ "observed_pp": 0.71,
+ "gap_pp": 0.334,
+ "tolerance_pp": 0.223,
+ "max_in_sample_residual_pp": 0.074,
  "cells": [
   {
    "n_hold": 3,
    "rebal": 10,
    "median_cagr_pp": 12.165,
-   "baseline_cagr_pp": 10.74,
-   "delta_pp": 1.425
+   "baseline_cagr_pp": 10.685,
+   "delta_pp": 1.48
   },
   {
    "n_hold": 3,
    "rebal": 20,
    "median_cagr_pp": 9.755,
-   "baseline_cagr_pp": 8.855,
-   "delta_pp": 0.9
+   "baseline_cagr_pp": 8.82,
+   "delta_pp": 0.935
   },
   {
    "n_hold": 3,
    "rebal": 40,
    "median_cagr_pp": 6.06,
-   "baseline_cagr_pp": 6.815,
-   "delta_pp": -0.755
+   "baseline_cagr_pp": 6.73,
+   "delta_pp": -0.67
   },
   {
    "n_hold": 5,
    "rebal": 10,
    "median_cagr_pp": 12.31,
-   "baseline_cagr_pp": 11.16,
-   "delta_pp": 1.15
+   "baseline_cagr_pp": 11.135,
+   "delta_pp": 1.175
   },
   {
    "n_hold": 5,
    "rebal": 20,
    "median_cagr_pp": 9.79,
-   "baseline_cagr_pp": 9.165,
-   "delta_pp": 0.625
+   "baseline_cagr_pp": 9.08,
+   "delta_pp": 0.71
   },
   {
    "n_hold": 5,
    "rebal": 40,
    "median_cagr_pp": 8.065,
-   "baseline_cagr_pp": 7.815,
-   "delta_pp": 0.25
+   "baseline_cagr_pp": 7.73,
+   "delta_pp": 0.335
   },
   {
    "n_hold": 8,
    "rebal": 10,
    "median_cagr_pp": 12.225,
-   "baseline_cagr_pp": 11.54,
-   "delta_pp": 0.685
+   "baseline_cagr_pp": 11.515,
+   "delta_pp": 0.71
   },
   {
    "n_hold": 8,
    "rebal": 20,
    "median_cagr_pp": 10.0,
-   "baseline_cagr_pp": 9.98,
-   "delta_pp": 0.02
+   "baseline_cagr_pp": 9.92,
+   "delta_pp": 0.08
   },
   {
    "n_hold": 8,
    "rebal": 40,
    "median_cagr_pp": 8.6,
-   "baseline_cagr_pp": 7.86,
-   "delta_pp": 0.74
+   "baseline_cagr_pp": 7.82,
+   "delta_pp": 0.78
   },
   {
    "n_hold": 12,
    "rebal": 10,
    "median_cagr_pp": 11.64,
-   "baseline_cagr_pp": 11.025,
-   "delta_pp": 0.615
+   "baseline_cagr_pp": 10.96,
+   "delta_pp": 0.68
   },
   {
    "n_hold": 12,
    "rebal": 20,
    "median_cagr_pp": 9.82,
-   "baseline_cagr_pp": 9.325,
-   "delta_pp": 0.495
+   "baseline_cagr_pp": 9.24,
+   "delta_pp": 0.58
   },
   {
    "n_hold": 12,
    "rebal": 40,
    "median_cagr_pp": 8.365,
-   "baseline_cagr_pp": 7.27,
-   "delta_pp": 1.095
+   "baseline_cagr_pp": 7.225,
+   "delta_pp": 1.14
   }
  ],
  "verdict": "REFUTED",
  "verdict_reasons": [
-  "the fit says +0.350pp at k=0.30 (slope +1.280, intercept -0.033)",
-  "the harvested arm's own 12 cells say +0.655pp (median)",
-  "gap +0.305pp against tolerance 0.248pp = 3.0x the fit's largest in-sample residual (0.083pp, floored at 0.05)",
-  "cell spread of the same arm: -0.755 .. +1.425pp (12 cells), i.e. the median is not the book",
+  "the fit says +0.376pp at k=0.30 (slope +1.367, intercept -0.034)",
+  "the harvested arm's own 12 cells say +0.710pp (median)",
+  "gap +0.334pp against tolerance 0.223pp = 3.0x the fit's largest in-sample residual (0.074pp, floored at 0.05)",
+  "cell spread of the same arm: -0.670 .. +1.480pp (12 cells), i.e. the median is not the book",
   "the line misses the point it never saw by more than its own residual band: the k the floor reports is an extrapolation with no support"
  ]
 }

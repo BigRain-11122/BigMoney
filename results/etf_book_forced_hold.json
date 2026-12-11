@@ -1,8 +1,8 @@
 {
  "schema": "etf_book_forced_hold/v1",
- "generated": "2026-12-10 05:54:46",
- "elapsed_sec": 45.6,
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-11 06:50:17",
+ "elapsed_sec": 62.1,
+ "evidence_cutoff": "2026-12-10",
  "question": "r1237 reported 109 positions (2.78%) as outside_cap with no price attached; what are they worth when sold at the first print available?",
  "arm": "declared fill (score held one bar back, close t -> open t+1); rows imported from etf_book_exit_liquidity.measure_positions, never re-typed",
  "config": {
@@ -36,9 +36,9 @@
   },
   "anchor_note": "the numbers this face reproduced when the control was written; kept as a disclosure, never as the gate (a frozen count cannot police a forward-accumulating census)",
   "measured": {
-   "positions_total": 3984,
-   "outside_cap_total": 111,
-   "share_below_gate_mean": 0.0422
+   "positions_total": 3996,
+   "outside_cap_total": 112,
+   "share_below_gate_mean": 0.0423
   },
   "tolerances": {
    "counts_rel": 0.02,
@@ -47,11 +47,11 @@
   "artifact": "results\\etf_book_exit_liquidity.json",
   "same_census": true,
   "reproduced": true,
-  "sibling_cutoff": "2026-12-09",
+  "sibling_cutoff": "2026-12-10",
   "expected": {
-   "positions_total": 3984,
-   "outside_cap_total": 111,
-   "share_below_gate_mean": 0.0422
+   "positions_total": 3996,
+   "outside_cap_total": 112,
+   "share_below_gate_mean": 0.0423
   },
   "state": "same_cutoff"
  },
@@ -63,23 +63,23 @@
  ],
  "panel": {
   "shape": [
-   5298,
-   1548
+   5299,
+   1549
   ],
   "flips_repaired": 169,
   "first": "2005-02-23",
-  "last": "2026-12-09"
+  "last": "2026-12-10"
  },
  "summary": {
   "phases": [
    {
-    "tail_positions": 25,
-    "priced": 25,
+    "tail_positions": 26,
+    "priced": 26,
     "open_at_end": 0,
-    "pp_per_year": 0.0258,
-    "mean_ret": 7.1e-05,
-    "weight_ceiling_pp": 20.1644,
-    "gate_wait_pp_per_year": 1.1783,
+    "pp_per_year": 0.005,
+    "mean_ret": 1.3e-05,
+    "weight_ceiling_pp": 21.1431,
+    "gate_wait_pp_per_year": 1.1653,
     "gate_wait_median_bars": 64.0,
     "rows": [
      {
@@ -431,16 +431,30 @@
       "delta_ret": 0.00176991,
       "sold_at_first_print": true,
       "weight_share": 0.063595
+     },
+     {
+      "name": "159519",
+      "exit": "2026-12-09",
+      "weight": 0.083333,
+      "ref_px": 1.699,
+      "ref_px_src": "exit_bar",
+      "sale_bars": 1,
+      "sale_to": "2026-12-10",
+      "open_at_end": false,
+      "outcome": "sold_at_first_print",
+      "delta_ret": -0.01706886,
+      "sold_at_first_print": true,
+      "weight_share": 0.083333
      }
     ],
-    "positions_in_phase": 996,
-    "tail_share_of_positions": 0.0251,
+    "positions_in_phase": 1008,
+    "tail_share_of_positions": 0.0258,
     "phase": 0,
     "phase_start": "2020-01-02",
-    "holds": 83,
-    "span_years": 6.858,
-    "share_below_gate": 0.0392,
-    "positions": 996,
+    "holds": 84,
+    "span_years": 6.935,
+    "share_below_gate": 0.0397,
+    "positions": 1008,
     "mean_sale_bars": 1.0
    },
    {
@@ -1711,21 +1725,21 @@
     "mean_sale_bars": 1.0
    }
   ],
-  "positions_total": 3984,
-  "outside_cap_total": 111,
+  "positions_total": 3996,
+  "outside_cap_total": 112,
   "open_at_end_total": 0,
-  "share_below_gate_mean": 0.0422,
-  "pp_per_year_mean": 0.046,
-  "pp_per_year_min": 0.0078,
+  "share_below_gate_mean": 0.0423,
+  "pp_per_year_mean": 0.0408,
+  "pp_per_year_min": 0.005,
   "pp_per_year_max": 0.0937,
-  "gate_wait_pp_per_year_mean": 1.1867,
+  "gate_wait_pp_per_year_mean": 1.1835,
   "verdict": "CENSORED_TAIL_IS_IMMATERIAL",
-  "tail_total": 111,
-  "tail_share": 0.0279,
-  "pp_mean": 0.046,
-  "pp_min": 0.0078,
+  "tail_total": 112,
+  "tail_share": 0.028,
+  "pp_mean": 0.0408,
+  "pp_min": 0.005,
   "pp_max": 0.0937,
-  "priced_total": 111,
+  "priced_total": 112,
   "control": {
    "historical_anchor": {
     "positions_total": 3924,
@@ -1734,9 +1748,9 @@
    },
    "anchor_note": "the numbers this face reproduced when the control was written; kept as a disclosure, never as the gate (a frozen count cannot police a forward-accumulating census)",
    "measured": {
-    "positions_total": 3984,
-    "outside_cap_total": 111,
-    "share_below_gate_mean": 0.0422
+    "positions_total": 3996,
+    "outside_cap_total": 112,
+    "share_below_gate_mean": 0.0423
    },
    "tolerances": {
     "counts_rel": 0.02,
@@ -1745,11 +1759,11 @@
    "artifact": "results\\etf_book_exit_liquidity.json",
    "same_census": true,
    "reproduced": true,
-   "sibling_cutoff": "2026-12-09",
+   "sibling_cutoff": "2026-12-10",
    "expected": {
-    "positions_total": 3984,
-    "outside_cap_total": 111,
-    "share_below_gate_mean": 0.0422
+    "positions_total": 3996,
+    "outside_cap_total": 112,
+    "share_below_gate_mean": 0.0423
    },
    "state": "same_cutoff"
   }

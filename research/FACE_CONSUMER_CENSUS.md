@@ -4,15 +4,15 @@ evidence set: `results/**/*.json` (depth <= 2), readable against `scripts/`, `To
 
 | tier | faces | what it means |
 | --- | --- | --- |
-| CODE_MULTI | 953 | >=2 source files name this face |
-| CODE_SINGLE | 1085 | exactly one source file names it (producer or lone reader) |
+| CODE_MULTI | 962 | >=2 source files name this face |
+| CODE_SINGLE | 1098 | exactly one source file names it (producer or lone reader) |
 | PROSE_ONLY | 80 | only docs/research names it |
 | ORPHAN | 391 | nothing names it (undated only) |
-| DATED_CODE | 408 | dated snapshot, named somewhere |
-| DATED_ORPHAN | 720 | dated snapshot, named nowhere |
-| SCRATCH | 4767 | not a face (receipts / backups / hash scratch) |
+| DATED_CODE | 412 | dated snapshot, named somewhere |
+| DATED_ORPHAN | 739 | dated snapshot, named nowhere |
+| SCRATCH | 4777 | not a face (receipts / backups / hash scratch) |
 
-undated faces: **2509** of 8404 (dated snapshots and scratch excluded from every verdict below)
+undated faces: **2531** of 8459 (dated snapshots and scratch excluded from every verdict below)
 
 ## undated faces nothing names (391)
 
@@ -64,7 +64,7 @@ undated faces: **2509** of 8404 (dated snapshots and scratch excluded from every
 - `results/bench_robust_donchian_index.json` ← `research/BENCH-VERDICT-BOOK.md`、`research/BENCH_COST_STAMP_CENSUS.md`
 - `results/bench_robust_ma_index.json` ← `research/BENCH-VERDICT-BOOK.md`、`research/BENCH_COST_STAMP_CENSUS.md`
 
-## named by exactly one source file (1085, 89 money-ish)
+## named by exactly one source file (1098, 89 money-ish)
 
 One file naming a face is not a consumer: it is usually the producer. These are the first place to look when asking "is this number read?"
 
@@ -84,4 +84,4 @@ One file naming a face is not a consumer: it is usually the producer. These are 
 - `results/cash_shelf_total_return_audit.json` ← `scripts/cash_shelf_total_return_audit.py`
 - `results/cb_gate_line_ledger.json` ← `scripts/cb_gate_line_ledger.py`
 
-`generated` 2026-12-10T14:49:01+08:00 · every count above is a face count, not a read count.
+`generated` 2026-12-11T08:01:45+08:00 · every count above is a face count, not a read count.

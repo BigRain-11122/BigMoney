@@ -1,9 +1,13 @@
-generated 2026-12-10T17:36:33+08:00
+generated 2026-12-11T08:19:48+08:00
 evidence_cutoff 2026-12-10
 
-银行 28 张卡 · 队列 35 格 · 已答 27 / 在飞 0 / 未取 0 / 数据阻塞 1 / 悬空 0 / 答了但证不出 0
+银行 29 张卡 · 队列 35 格 · 已答 27 / 在飞 0 / 未取 0 / 数据阻塞 1 / 悬空 0 / 答了但证不出 1
 
-供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 29 张卡」。
+供给判词 = **无题可取**（未取 0 + 在飞 0）。红是真的红，但它的意思不是「队列坏了」而是「没人写下第 30 张卡」。
+
+另有 1 张卡在银行里写着「已答」但证据读不出来。它们**不算可取**——重做一遍已答的题比修一个指针贵得多——但也不是干净，逐张点名它的指针：
+
+* `rebal10_capacity_at_capital` — the card names no evidence file/token
 
 朴素读法会把 27 张已答卡读成在飞（`queued` 一旦写下就再没人翻面），差 27 张。
 
@@ -37,6 +41,7 @@ evidence_cutoff 2026-12-10
 | basis_timing_timing_vs_exposure | answered | - | IF +6.20% vs 1.48%（+4.72pp，移位 p=0.008）、IH +5.07% vs 1.42%（+3.65pp，p=0.056）两条腿过判；IC +3.05% vs 1.04%（+2.01pp，p=0.416）与 IM +1.01% vs -0.29%（+1.30pp，p=0.552）只是减仓，挑日子的信息量测不出来。当年过判的 IC/IM 恰是扛不住对照的两条。 | - |
 | minute_intraday_momentum_payoff | answered | done | NO_EDGE_AFTER_COST | 2026-12-03T18:39:27 |
 | fut_trend_volfilter | answered | done | FILTER_NO_EFFECT | 2026-12-09T04:35:20 |
+| rebal10_capacity_at_capital | answered | - | - | - |
 
 队列里不属于银行的格 13 个——赚钱线（基差 carry/容量/时点）全在这一侧，银行里一张都没有，所以银行答完 18 张也不等于研究面见底。
 

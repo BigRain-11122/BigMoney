@@ -2,7 +2,7 @@
 
 **Question.** Every name this book holds passed a 20-bar median turnover gate of 2000 万元 on the bar it was ranked. Nothing checks the same number on the bar it is sold. How often is the book asked to exit into a name it would not be allowed to buy, how long does the queue last, and what is the wait worth?
 
-**Panel.** 1548 funds x 5298 bars, 2005-02-23..2026-12-09, 169 quote flips repaired (the production panel's own repair, imported not copied).
+**Panel.** 1549 funds x 5299 bars, 2005-02-23..2026-12-10, 169 quote flips repaired (the production panel's own repair, imported not copied).
 
 **Arm.** declared fill (score held one bar back, close t -> open t+1); as-coded not measured.
 
@@ -10,20 +10,20 @@
 
 | phase | start | holds | positions | exit below gate | no bar | deferred | outside cap | share below | mean defer (bars) | drag (pp/yr) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 0 | 2020-01-02 | 83 | 996 | 39 | 0 | 14 | 25 | 3.92% | 10.57 | +0.427 |
+| 0 | 2020-01-02 | 84 | 1008 | 40 | 0 | 14 | 26 | 3.97% | 10.57 | +0.423 |
 | 1 | 2020-01-09 | 83 | 996 | 46 | 0 | 18 | 28 | 4.62% | 6.83 | +0.126 |
 | 2 | 2020-01-16 | 83 | 996 | 47 | 0 | 13 | 34 | 4.72% | 7.69 | +0.014 |
 | 3 | 2020-01-23 | 83 | 996 | 36 | 0 | 12 | 24 | 3.61% | 10.33 | +0.290 |
 
-Totals over 3984 positions: 168 exits below the buy gate (4.22%), 0 with no bar at all, 111 that never found a qualifying bar inside 20 bars.
+Totals over 3996 positions: 169 exits below the buy gate (4.23%), 0 with no bar at all, 112 that never found a qualifying bar inside 20 bars.
 
-**Verdict: `MIXED_ACROSS_PHASES`** (mean share below gate 0.0422, mean drag 0.2143 pp/yr, range 0.0138..0.4273).
+**Verdict: `MIXED_ACROSS_PHASES`** (mean share below gate 0.0423, mean drag 0.2131 pp/yr, range 0.0138..0.4226).
 
 The two readings behind that verdict, printed separately because the frozen rule requires both to be small (or both to be large) before it names a side:
 
-- **incidence**: 4.22% of held positions must be sold on a bar where the name would not pass the buy gate -- above the no-constraint line (2%), below the real-gate line (5%);
+- **incidence**: 4.23% of held positions must be sold on a bar where the name would not pass the buy gate -- above the no-constraint line (2%), below the real-gate line (5%);
 - **price**: the wait is worth +0.21 pp/yr on average and every phase sits inside +-0.57 pp of zero, so the queue is real but the money is not in it;
-- **the censored tail**: 111 of 3984 positions (2.79%) never found a qualifying bar inside 20 bars at all and are counted as outside_cap, not as a zero return -- those are forced holds, and they are the half of this face the panel cannot price.
+- **the censored tail**: 112 of 3996 positions (2.80%) never found a qualifying bar inside 20 bars at all and are counted as outside_cap, not as a zero return -- those are forced holds, and they are the half of this face the panel cannot price.
 
 ## 它量的是什么，不是什么
 

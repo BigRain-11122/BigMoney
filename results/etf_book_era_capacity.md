@@ -1,6 +1,6 @@
 # ETF book -- capacity by year
 
-Generated 2026-12-09T18:57:03+08:00 (panel bar 2026-12-09). Line = 1.0% of the weakest slot's 20-bar ADV; lens = 1M (1,000,000 CNY).
+Generated 2026-12-10T23:51:28+08:00 (panel bar 2026-12-10). Line = 1.0% of the weakest slot's 20-bar ADV; lens = 1M (1,000,000 CNY).
 
 ## What the years say
 
@@ -12,7 +12,7 @@ Generated 2026-12-09T18:57:03+08:00 (panel bar 2026-12-09). Line = 1.0% of the w
 
 | year | first bar | names | reading % of ADV | capital at the line (CNY) | per name (CNY) | binding | admits the lens |
 |---|---|---|---|---|---|---|---|
-| latest | 2026-12-09 | 5 | 0.4046 | 2,471,448 | 494,289 | 159758 | yes |
+| latest | 2026-12-10 | 5 | 0.4046 | 2,471,448 | 494,289 | 159758 | yes |
 | 2015 | 2015-01-05 | 5 | 1.6599 | 602,440 | 120,488 | 510010 | no |
 | 2016 | 2016-01-04 | 5 | 0.7243 | 1,380,733 | 276,146 | 518880 | yes |
 | 2017 | 2017-01-03 | 5 | 0.8671 | 1,153,242 | 230,648 | 159920 | yes |

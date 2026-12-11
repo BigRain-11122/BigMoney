@@ -1,6 +1,6 @@
 {
   "script": "scripts/etf_book_hysteresis.py",
-  "evidence_cutoff": "2026-12-09",
+  "evidence_cutoff": "2026-12-10",
   "units": {
     "k": "buffer in units of the bar's cross-sectional score sd",
     "cagr": "fraction per year (0.0962 = 9.62%/yr)",
@@ -12,7 +12,7 @@
     "rebal": 20,
     "cost_bp": 10.0,
     "vol_target": 0.08,
-    "universe": 1548,
+    "universe": 1549,
     "flips_repaired": 169,
     "grid": [
       0.0,
@@ -24,12 +24,12 @@
     ]
   },
   "control": {
-    "published": 0.0962,
-    "measured": 0.0962,
+    "published": 0.0957,
+    "measured": 0.0957,
     "delta_pp": 0.0,
     "within_tol": true,
-    "published_turnover": 0.929,
-    "measured_turnover": 0.929
+    "published_turnover": 0.932,
+    "measured_turnover": 0.932
   },
   "margin_census": {
     "n_decisions": 85,
@@ -544,39 +544,39 @@
       },
       {
         "date": "2026-10-14",
-        "cut_score": 0.0053595364947108814,
-        "cut_sd": 0.01381347068491107,
+        "cut_score": 0.005331038767022456,
+        "cut_sd": 0.013739723378942257,
         "n_eligible": 536
       },
       {
         "date": "2026-11-11",
-        "cut_score": 0.008432472502358901,
-        "cut_sd": 0.031260519276766346,
+        "cut_score": 0.008391983686401261,
+        "cut_sd": 0.031108072845073675,
         "n_eligible": 580
       },
       {
         "date": "2026-12-09",
-        "cut_score": 0.0009642716873912716,
-        "cut_sd": 0.003073090684601223,
+        "cut_score": 0.0009087888121557808,
+        "cut_sd": 0.002896428709750161,
         "n_eligible": 565
       }
     ]
   },
   "trade_margins": {
-    "n_pairs": 590,
-    "gap_sd_median": 0.9708,
-    "share_under_0p10sd": 0.0271,
-    "share_under_0p25sd": 0.0915
+    "n_pairs": 597,
+    "gap_sd_median": 0.9583,
+    "share_under_0p10sd": 0.0285,
+    "share_under_0p25sd": 0.0938
   },
   "arms": [
     {
       "k": 0.0,
-      "turnover_per_decision": 0.929,
-      "trades": 84,
+      "turnover_per_decision": 0.932,
+      "trades": 85,
       "stats": {
         "full": {
-          "cagr": 0.0962,
-          "sharpe": 0.992,
+          "cagr": 0.0957,
+          "sharpe": 0.987,
           "maxdd": -0.1132,
           "vol": 0.1015,
           "worst_year": -0.0175,
@@ -591,23 +591,23 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1755,
-          "sharpe": 1.656,
+          "cagr": 0.1741,
+          "sharpe": 1.644,
           "maxdd": -0.1031,
           "vol": 0.1051,
-          "worst_year": 0.0174,
+          "worst_year": 0.0143,
           "neg_years": 0
         }
       }
     },
     {
       "k": 0.05,
-      "turnover_per_decision": 0.891,
-      "trades": 84,
+      "turnover_per_decision": 0.893,
+      "trades": 85,
       "stats": {
         "full": {
-          "cagr": 0.0958,
-          "sharpe": 0.997,
+          "cagr": 0.0952,
+          "sharpe": 0.991,
           "maxdd": -0.1159,
           "vol": 0.1006,
           "worst_year": -0.022,
@@ -622,25 +622,25 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1757,
-          "sharpe": 1.684,
+          "cagr": 0.1741,
+          "sharpe": 1.67,
           "maxdd": -0.0916,
           "vol": 0.1033,
-          "worst_year": 0.0109,
+          "worst_year": 0.0074,
           "neg_years": 0
         }
       }
     },
     {
       "k": 0.1,
-      "turnover_per_decision": 0.878,
-      "trades": 84,
+      "turnover_per_decision": 0.88,
+      "trades": 85,
       "stats": {
         "full": {
-          "cagr": 0.0969,
-          "sharpe": 1.004,
+          "cagr": 0.0964,
+          "sharpe": 0.999,
           "maxdd": -0.127,
-          "vol": 0.101,
+          "vol": 0.1009,
           "worst_year": -0.0337,
           "neg_years": 1
         },
@@ -653,23 +653,23 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1807,
-          "sharpe": 1.709,
+          "cagr": 0.1791,
+          "sharpe": 1.696,
           "maxdd": -0.0916,
           "vol": 0.1044,
-          "worst_year": 0.0098,
+          "worst_year": 0.0063,
           "neg_years": 0
         }
       }
     },
     {
       "k": 0.2,
-      "turnover_per_decision": 0.836,
-      "trades": 84,
+      "turnover_per_decision": 0.837,
+      "trades": 85,
       "stats": {
         "full": {
-          "cagr": 0.0966,
-          "sharpe": 1.006,
+          "cagr": 0.096,
+          "sharpe": 1.0,
           "maxdd": -0.1248,
           "vol": 0.1004,
           "worst_year": -0.0356,
@@ -684,27 +684,27 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1758,
-          "sharpe": 1.665,
+          "cagr": 0.1744,
+          "sharpe": 1.653,
           "maxdd": -0.0916,
           "vol": 0.1046,
-          "worst_year": 0.0038,
+          "worst_year": 0.0006,
           "neg_years": 0
         }
       }
     },
     {
       "k": 0.35,
-      "turnover_per_decision": 0.765,
-      "trades": 84,
+      "turnover_per_decision": 0.762,
+      "trades": 85,
       "stats": {
         "full": {
-          "cagr": 0.0964,
-          "sharpe": 0.995,
+          "cagr": 0.096,
+          "sharpe": 0.99,
           "maxdd": -0.1234,
           "vol": 0.1015,
           "worst_year": -0.0454,
-          "neg_years": 1
+          "neg_years": 2
         },
         "is": {
           "cagr": 0.0422,
@@ -715,25 +715,25 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1751,
-          "sharpe": 1.618,
+          "cagr": 0.1739,
+          "sharpe": 1.608,
           "maxdd": -0.0951,
-          "vol": 0.1075,
-          "worst_year": 0.0021,
-          "neg_years": 0
+          "vol": 0.1074,
+          "worst_year": -0.0005,
+          "neg_years": 1
         }
       }
     },
     {
       "k": 0.5,
-      "turnover_per_decision": 0.706,
-      "trades": 84,
+      "turnover_per_decision": 0.704,
+      "trades": 85,
       "stats": {
         "full": {
-          "cagr": 0.0989,
-          "sharpe": 1.02,
+          "cagr": 0.0985,
+          "sharpe": 1.016,
           "maxdd": -0.1336,
-          "vol": 0.1013,
+          "vol": 0.1012,
           "worst_year": -0.0634,
           "neg_years": 1
         },
@@ -746,11 +746,11 @@
           "neg_years": 1
         },
         "oos": {
-          "cagr": 0.1752,
-          "sharpe": 1.604,
+          "cagr": 0.174,
+          "sharpe": 1.594,
           "maxdd": -0.0951,
           "vol": 0.1085,
-          "worst_year": 0.0054,
+          "worst_year": 0.003,
           "neg_years": 0
         }
       }

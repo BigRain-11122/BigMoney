@@ -1,7 +1,7 @@
 {
  "evidence_cutoff": "2026-12-10",
  "beta_target": 0.2,
- "generated": "2026-12-11T04:37:21+08:00",
+ "generated": "2026-12-11T07:32:03+08:00",
  "permission": {
   "status": "within_permission",
   "k_now": 0.402137,
@@ -512,10 +512,10 @@
    "spread_vs_tail_cny": -213.0,
    "spread_vs_window_cny": -4590.0,
    "book_rate": {
-    "pct": 1.7652,
-    "annual_cny": 10561.0,
+    "pct": 1.7649,
+    "annual_cny": 10560.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-10T22:35:15",
+    "asof": "2026-12-11T06:24:27",
     "book_cagr_without_pct": 11.43,
     "book_cagr_with_pct": 12.01,
     "basis": "as_coded",
@@ -528,8 +528,8 @@
      "convention": "lag +1: score(bar d-1) selects, the book earns open[d] -> open[d+1] -- the execution the card's config.execution string claims (decide at the close of bar d, fill at the open of bar d+1)"
     },
     "declared_gap_pp": -2.21,
-    "gap_vs_spot_bp": -46.02,
-    "gap_vs_spot_cny": -2753.0,
+    "gap_vs_spot_bp": -45.99,
+    "gap_vs_spot_cny": -2752.0,
     "per_year_net_pct": {
      "2020": 2.335,
      "2021": 2.143,
@@ -578,7 +578,7 @@
   "withdrawn_now": [],
   "withdrawal_note": "ledger withdrew 1 bar(s) at 2026-11-09 23:54:02 because the price panel then ended 2026-11-06 (2026-11-09); the panel has since carried 2026-11-09 again and that ledger row is live -- the withdrawal stays on record but it is not this sheet's pricing bar",
   "reinstatements": {
-   "at": "2026-12-11 04:37:21",
+   "at": "2026-12-11 07:32:02",
    "n_reinstated": 1,
    "rewritten": [],
    "verbatim_identical": [
@@ -1553,7 +1553,7 @@
  },
  "next_decision": {
   "artifact": "etf_book_next_decision",
-  "generated": "2026-12-11T04:37:21",
+  "generated": "2026-12-11T07:32:03",
   "evidence_cutoff": "2026-12-10",
   "calendar_source": "data/exchange_calendar.csv",
   "calendar_last": "2026-12-31",
@@ -1696,7 +1696,7 @@
  },
  "swap_freshness": {
   "artifact": "etf_book_swap_freshness",
-  "generated": "2026-12-11T04:37:21",
+  "generated": "2026-12-11T07:32:03",
   "evidence_cutoff": "2026-12-10",
   "calendar_source": "data/exchange_calendar.csv",
   "close_accept_time": "15:30",
@@ -1870,15 +1870,15 @@
    "vol": 0.0888
   },
   "width_effect": {
-   "beta": {
-    "ticket_width_cagr": 0.1051,
-    "card_width_cagr": 0.0939,
-    "pp": -1.12
-   },
    "vol": {
     "ticket_width_cagr": 0.1099,
     "card_width_cagr": 0.1183,
     "pp": 0.84
+   },
+   "beta": {
+    "ticket_width_cagr": 0.1051,
+    "card_width_cagr": 0.0939,
+    "pp": -1.12
    }
   },
   "rules_differ": true,
@@ -2033,7 +2033,10 @@
     "faces": [
      "baseline",
      "buffer_k02",
-     "buffer_k05"
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40"
     ],
     "last": "2026-12-10",
     "bars": 5299,
@@ -2044,9 +2047,6 @@
     "digest": "432dfe8c4783e23d",
     "faces": [
      "buffer_k05_cost20",
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
      "cost0",
      "cost05",
      "cost20",
@@ -2061,13 +2061,13 @@
   "priced_same_panel": false,
   "comparable": [
    "buffer_k02",
-   "buffer_k05"
+   "buffer_k05",
+   "buffer_k10",
+   "buffer_k20",
+   "buffer_k40"
   ],
   "withheld": [
    "buffer_k05_cost20",
-   "buffer_k10",
-   "buffer_k20",
-   "buffer_k40",
    "cost0",
    "cost05",
    "cost20",
@@ -2077,9 +2077,6 @@
    "readable": false,
    "withheld": [
     "buffer_k05_cost20",
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40",
     "cost0",
     "cost05",
     "cost20",
@@ -2106,20 +2103,20 @@
     },
     {
      "arm": "buffer_k10",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)"
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
@@ -2272,9 +2269,6 @@
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
      "cost0",
      "cost05",
      "cost20",
@@ -2285,24 +2279,24 @@
    },
    "detail": "the run itself left 2 panels across its own faces (419f29d5, 432dfe8c)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-11T00:43:35+0800",
-   "elapsed_sec": 835.4,
+   "generated": "2026-12-11T07:29:53+0800",
+   "elapsed_sec": 845.1,
    "rebuilt": [
-    "base",
-    "buffer_k02",
-    "buffer_k05"
+    "buffer_k10",
+    "buffer_k20",
+    "buffer_k40"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.350pp at k=0.30 (slope +1.280, intercept -0.033); the harvested arm's own 12 cells say +0.710pp (median); gap +0.360pp against tolerance 0.248pp = 3.0x the fit's largest in-sample residual (0.083pp, floored at 0.05); cell spread of the same arm: -0.670 .. +1.480pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
+   "detail": "the fit says +0.376pp at k=0.30 (slope +1.367, intercept -0.034); the harvested arm's own 12 cells say +0.710pp (median); gap +0.334pp against tolerance 0.223pp = 3.0x the fit's largest in-sample residual (0.074pp, floored at 0.05); cell spread of the same arm: -0.670 .. +1.480pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
    "verdict": "REFUTED",
    "buffer_k": 0.3,
-   "predicted_pp": 0.35,
+   "predicted_pp": 0.376,
    "observed_pp": 0.71,
-   "gap_pp": 0.36,
-   "tolerance_pp": 0.248,
+   "gap_pp": 0.334,
+   "tolerance_pp": 0.223,
    "evidence_cutoff": "2026-10-29"
   }
  },

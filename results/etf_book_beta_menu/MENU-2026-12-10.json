@@ -1,0 +1,505 @@
+{
+ "betas": [
+  0.1,
+  0.2,
+  0.3,
+  0.5
+ ],
+ "book_decided_at": "2026-12-09",
+ "caveats": [
+  "票池=现存 ETF，存在幸存者偏差",
+  "票面按收盘价折算，未计冲击成本与涨跌停",
+  "k 每 20 个交易日重算，段内实际β仍会漂移",
+  "回测列读自 results/etf_book_return_regime.json（observed 档），非本页现算",
+  "最坏窗口=决策日权重摆回整段面板的复利最坏 N 日，现金 0 息，非策略实际路径",
+  "GC001 单期限且滚动假设零费；**「该做梯队」这句话本身有价格**：同一块面板上的三种期限政策都已定价（`etf_book_cash_lock_gap.json`，cutoff 2026-11-13，判 **CALLABLE_LADDER_HOLDS**）——按日历把每一档停到下一个决策日之前（callable）年化 **12.15%**，与隔夜滚动 12.13% 差 +0.02pp；不看日历硬锁 7/14/28 天（locked）只有 **8.98%**，因为 **88.0%** 的买单在钱到期之前就到了（55 次），最坏时现金短 **55.1%**。所以梯队的期限必须跟着调仓日历走。",
+  "面板口径=翻转修复后（修 169 处单日报价翻转，与可执行票同一块面板）：未修时同一规则在这块面板上读出的 k 高约 1.10pp，那是读数差不是两本书（r2542）"
+ ],
+ "ceo_page_recon": {
+  "checked": [
+   "names=5",
+   "lots",
+   "book+cash",
+   "decided_bar"
+  ],
+  "diffs": [],
+  "k_field": "k_rule",
+  "k_now": 0.402137,
+  "matched_beta": 0.2,
+  "matched_k": 0.45663,
+  "ok": true,
+  "page": "docs\\live_book\\LIVE-BOOK-20261210.json",
+  "page_k": 0.45663,
+  "size_field": "page_k_now@2026-12-10"
+ },
+ "cost_bp_per_side": 8.0,
+ "delivery_face": {
+  "cutoff": "2026-12-04",
+  "effective_independent": 2.72,
+  "estimator": "expanding",
+  "horizon": 250,
+  "min_independent": 10.0,
+  "n_points": 34,
+  "on_page_bar": false,
+  "panel_basis": {
+   "basis": "repair_flips",
+   "flip_prints_repaired": 169,
+   "order_sheet_repairs": true,
+   "why": "a single-day quote flip is a share-count artefact with no price behind it; the executable ticket repairs it before sizing, so a delivery reading on the raw panel is 0.4-1.8pp optimistic"
+  },
+  "panel_last_bar": "2026-12-04",
+  "source": "results/etf_book_beta_estimator_hitrate.json",
+  "step": 20,
+  "tiers": {
+   "0.1": {
+    "delivered": 0.063975,
+    "hit_2pp": 0.2353,
+    "mean_err": -0.036025,
+    "n": 34
+   },
+   "0.2": {
+    "delivered": 0.12795,
+    "hit_2pp": 0.1176,
+    "mean_err": -0.07205,
+    "n": 34
+   },
+   "0.3": {
+    "delivered": 0.19192399999999998,
+    "hit_2pp": 0.1176,
+    "mean_err": -0.108076,
+    "n": 34
+   },
+   "0.5": {
+    "delivered": 0.28559,
+    "hit_2pp": 0.0882,
+    "mean_err": -0.21441,
+    "n": 34
+   }
+  },
+  "verdict": "EXPANDING_CLOSEST_ON_LOW_POWER"
+ },
+ "evidence_cutoff": "2026-12-10",
+ "menu": [
+  {
+   "beta": 0.1,
+   "k": 0.228315,
+   "published": {
+    "bars": 712,
+    "cagr_pct": 6.78,
+    "cash_share": 0.7827,
+    "last_bar": "2026-12-10",
+    "maxdd_pct": -2.73,
+    "sharpe": 1.846
+   },
+   "stress": {
+    "capital_cny": 1000000.0,
+    "first": "2005-02-23",
+    "last": "2026-12-10",
+    "n_days": 5299,
+    "worst": {
+     "1d": {
+      "cny": -12555.0,
+      "end_date": "2025-04-07",
+      "pct": -1.26
+     },
+     "20d": {
+      "cny": -17619.0,
+      "end_date": "2026-06-08",
+      "pct": -1.76
+     },
+     "5d": {
+      "cny": -14345.0,
+      "end_date": "2026-03-23",
+      "pct": -1.43
+     }
+    }
+   },
+   "ticket": {
+    "basket_drift": [],
+    "beta_k": 0.228315,
+    "beta_k_rule": null,
+    "book_amount": 227874.4,
+    "book_weight": 0.228315,
+    "cash_amount": 772125.6,
+    "cash_leg": "GC001 (1-day repo, observed close)",
+    "cash_weight": 0.771685,
+    "nav": 1000000.0,
+    "order": [
+     {
+      "amount": 45600.0,
+      "class": "equity",
+      "lots": 375,
+      "note": "",
+      "price": 1.216,
+      "shares": 37500,
+      "symbol": "512040",
+      "weight": 0.045663
+     },
+     {
+      "amount": 45594.3,
+      "class": "equity",
+      "lots": 421,
+      "note": "",
+      "price": 1.083,
+      "shares": 42100,
+      "symbol": "159209",
+      "weight": 0.045663
+     },
+     {
+      "amount": 45545.7,
+      "class": "equity",
+      "lots": 157,
+      "note": "",
+      "price": 2.901,
+      "shares": 15700,
+      "symbol": "510100",
+      "weight": 0.045663
+     },
+     {
+      "amount": 45553.2,
+      "class": "equity",
+      "lots": 374,
+      "note": "",
+      "price": 1.218,
+      "shares": 37400,
+      "symbol": "159207",
+      "weight": 0.045663
+     },
+     {
+      "amount": 45581.2,
+      "class": "equity",
+      "lots": 446,
+      "note": "",
+      "price": 1.022,
+      "shares": 44600,
+      "symbol": "159758",
+      "weight": 0.045663
+     }
+    ],
+    "underspend_pct": 0.0441
+   }
+  },
+  {
+   "beta": 0.2,
+   "k": 0.45663,
+   "published": {
+    "bars": 712,
+    "cagr_pct": 12.03,
+    "cash_share": 0.5654,
+    "last_bar": "2026-12-10",
+    "maxdd_pct": -5.67,
+    "sharpe": 1.642
+   },
+   "stress": {
+    "capital_cny": 1000000.0,
+    "first": "2005-02-23",
+    "last": "2026-12-10",
+    "n_days": 5299,
+    "worst": {
+     "1d": {
+      "cny": -25111.0,
+      "end_date": "2025-04-07",
+      "pct": -2.51
+     },
+     "20d": {
+      "cny": -34988.0,
+      "end_date": "2026-06-08",
+      "pct": -3.5
+     },
+     "5d": {
+      "cny": -28568.0,
+      "end_date": "2026-03-23",
+      "pct": -2.86
+     }
+    }
+   },
+   "ticket": {
+    "basket_drift": [],
+    "beta_k": 0.45663,
+    "beta_k_rule": null,
+    "book_amount": 456202.7,
+    "book_weight": 0.45663,
+    "cash_amount": 543797.3,
+    "cash_leg": "GC001 (1-day repo, observed close)",
+    "cash_weight": 0.54337,
+    "nav": 1000000.0,
+    "order": [
+     {
+      "amount": 91321.6,
+      "class": "equity",
+      "lots": 751,
+      "note": "",
+      "price": 1.216,
+      "shares": 75100,
+      "symbol": "512040",
+      "weight": 0.091326
+     },
+     {
+      "amount": 91296.9,
+      "class": "equity",
+      "lots": 843,
+      "note": "",
+      "price": 1.083,
+      "shares": 84300,
+      "symbol": "159209",
+      "weight": 0.091326
+     },
+     {
+      "amount": 91091.4,
+      "class": "equity",
+      "lots": 314,
+      "note": "",
+      "price": 2.901,
+      "shares": 31400,
+      "symbol": "510100",
+      "weight": 0.091326
+     },
+     {
+      "amount": 91228.2,
+      "class": "equity",
+      "lots": 749,
+      "note": "",
+      "price": 1.218,
+      "shares": 74900,
+      "symbol": "159207",
+      "weight": 0.091326
+     },
+     {
+      "amount": 91264.6,
+      "class": "equity",
+      "lots": 893,
+      "note": "",
+      "price": 1.022,
+      "shares": 89300,
+      "symbol": "159758",
+      "weight": 0.091326
+     }
+    ],
+    "underspend_pct": 0.0428
+   }
+  },
+  {
+   "beta": 0.3,
+   "k": 0.684945,
+   "published": {
+    "bars": 712,
+    "cagr_pct": 17.38,
+    "cash_share": 0.348,
+    "last_bar": "2026-12-10",
+    "maxdd_pct": -8.56,
+    "sharpe": 1.583
+   },
+   "stress": {
+    "capital_cny": 1000000.0,
+    "first": "2005-02-23",
+    "last": "2026-12-10",
+    "n_days": 5299,
+    "worst": {
+     "1d": {
+      "cny": -37666.0,
+      "end_date": "2025-04-07",
+      "pct": -3.77
+     },
+     "20d": {
+      "cny": -52112.0,
+      "end_date": "2026-06-08",
+      "pct": -5.21
+     },
+     "5d": {
+      "cny": -42671.0,
+      "end_date": "2026-03-23",
+      "pct": -4.27
+     }
+    }
+   },
+   "ticket": {
+    "basket_drift": [],
+    "beta_k": 0.684945,
+    "beta_k_rule": null,
+    "book_amount": 684591.2,
+    "book_weight": 0.684945,
+    "cash_amount": 315408.8,
+    "cash_leg": "GC001 (1-day repo, observed close)",
+    "cash_weight": 0.315055,
+    "nav": 1000000.0,
+    "order": [
+     {
+      "amount": 136921.6,
+      "class": "equity",
+      "lots": 1126,
+      "note": "",
+      "price": 1.216,
+      "shares": 112600,
+      "symbol": "512040",
+      "weight": 0.136989
+     },
+     {
+      "amount": 136891.2,
+      "class": "equity",
+      "lots": 1264,
+      "note": "",
+      "price": 1.083,
+      "shares": 126400,
+      "symbol": "159209",
+      "weight": 0.136989
+     },
+     {
+      "amount": 136927.2,
+      "class": "equity",
+      "lots": 472,
+      "note": "",
+      "price": 2.901,
+      "shares": 47200,
+      "symbol": "510100",
+      "weight": 0.136989
+     },
+     {
+      "amount": 136903.2,
+      "class": "equity",
+      "lots": 1124,
+      "note": "",
+      "price": 1.218,
+      "shares": 112400,
+      "symbol": "159207",
+      "weight": 0.136989
+     },
+     {
+      "amount": 136948.0,
+      "class": "equity",
+      "lots": 1340,
+      "note": "",
+      "price": 1.022,
+      "shares": 134000,
+      "symbol": "159758",
+      "weight": 0.136989
+     }
+    ],
+    "underspend_pct": 0.0354
+   }
+  },
+  {
+   "beta": 0.5,
+   "k": 1.0,
+   "published": {
+    "bars": 712,
+    "cagr_pct": 25.1,
+    "cash_share": 0.0199,
+    "last_bar": "2026-12-10",
+    "maxdd_pct": -14.13,
+    "sharpe": 1.542
+   },
+   "stress": {
+    "capital_cny": 1000000.0,
+    "first": "2005-02-23",
+    "last": "2026-12-10",
+    "n_days": 5299,
+    "worst": {
+     "1d": {
+      "cny": -54992.0,
+      "end_date": "2025-04-07",
+      "pct": -5.5
+     },
+     "20d": {
+      "cny": -75341.0,
+      "end_date": "2026-06-08",
+      "pct": -7.53
+     },
+     "5d": {
+      "cny": -61936.0,
+      "end_date": "2026-03-23",
+      "pct": -6.19
+     }
+    }
+   },
+   "ticket": {
+    "basket_drift": [],
+    "beta_k": 1.0,
+    "beta_k_rule": null,
+    "book_amount": 999609.9,
+    "book_weight": 1.0,
+    "cash_amount": 390.1,
+    "cash_leg": "GC001 (1-day repo, observed close)",
+    "cash_weight": 0.0,
+    "nav": 1000000.0,
+    "order": [
+     {
+      "amount": 199910.4,
+      "class": "equity",
+      "lots": 1644,
+      "note": "",
+      "price": 1.216,
+      "shares": 164400,
+      "symbol": "512040",
+      "weight": 0.2
+     },
+     {
+      "amount": 199921.8,
+      "class": "equity",
+      "lots": 1846,
+      "note": "",
+      "price": 1.083,
+      "shares": 184600,
+      "symbol": "159209",
+      "weight": 0.2
+     },
+     {
+      "amount": 199878.9,
+      "class": "equity",
+      "lots": 689,
+      "note": "",
+      "price": 2.901,
+      "shares": 68900,
+      "symbol": "510100",
+      "weight": 0.2
+     },
+     {
+      "amount": 199995.6,
+      "class": "equity",
+      "lots": 1642,
+      "note": "",
+      "price": 1.218,
+      "shares": 164200,
+      "symbol": "159207",
+      "weight": 0.2
+     },
+     {
+      "amount": 199903.2,
+      "class": "equity",
+      "lots": 1956,
+      "note": "",
+      "price": 1.022,
+      "shares": 195600,
+      "symbol": "159758",
+      "weight": 0.2
+     }
+    ],
+    "underspend_pct": 0.039
+   }
+  }
+ ],
+ "n_hold": 5,
+ "nav": 1000000.0,
+ "panel_basis": {
+  "basis": "repair_flips",
+  "flip_prints_repaired": 169,
+  "why": "the executable ticket sizes on this basis; two faces on two bases is a difference with no price behind it"
+ },
+ "published_found": true,
+ "published_source": "results\\etf_book_return_regime.json",
+ "rebal": 20,
+ "ticket_age": {
+  "decided_at": "2026-12-09",
+  "page_day": "2026-12-10",
+  "rebal_every": 20,
+  "td_gap": 1,
+  "td_to_next_rebalance": 19
+ },
+ "writer": {
+  "gate_h": 6.0,
+  "owner": "bm-a",
+  "owner_silent_h": 533.2,
+  "took_over": true,
+  "why": "bm-a has not written its own heartbeat for 533.2 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "writer": "bm-c"
+ }
+}

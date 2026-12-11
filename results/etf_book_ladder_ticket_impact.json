@@ -1,12 +1,12 @@
 {
  "schema": "etf-book-ladder-ticket-impact/v1",
- "generated": "2026-12-10T14:14:59+08:00",
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-11T06:15:43+08:00",
+ "evidence_cutoff": "2026-12-10",
  "source": {
   "engine": "etf_book_capacity_ladder._run_arm / etf_robust_pf.open_to_open_equity",
   "ruler": "etf_book_binding_leg_swap.ceilings_for (5% of the thinnest of 120 sessions)",
   "cost_model": "etf_book_capacity.ImpactCost (base + k*sqrt(participation/1%) per side)",
-  "ladder_sha16": "a259dd1faa15c92c",
+  "ladder_sha16": "3509b1871d6f9ff5",
   "panel_flips_repaired": 169
  },
  "criteria": {
@@ -38,8 +38,8 @@
  "join": {
   "ok": true,
   "why": null,
-  "compared": 4,
-  "published_sha16": "a259dd1faa15c92c",
+  "compared": 2,
+  "published_sha16": "3509b1871d6f9ff5",
   "max_abs_ceiling_gap_cny": 0.0
  },
  "rungs_prefix": [
@@ -67,7 +67,7 @@
    "rung": 1,
    "strict_ceiling_cny": 6470890.0,
    "leg_dropped": "159549",
-   "leg_held_in_prev_rung": 0,
+   "leg_held_in_prev_rung": 1,
    "picks": [
     "512040",
     "159209",
@@ -82,58 +82,16 @@
     "159697",
     "510760"
    ]
-  },
-  {
-   "rung": 2,
-   "strict_ceiling_cny": 8614448.0,
-   "leg_dropped": "159697",
-   "leg_held_in_prev_rung": 0,
-   "picks": [
-    "512040",
-    "159209",
-    "510100",
-    "159207",
-    "159758",
-    "562060",
-    "159569",
-    "515300",
-    "561580",
-    "513500",
-    "510760",
-    "515100"
-   ]
-  },
-  {
-   "rung": 3,
-   "strict_ceiling_cny": 9422421.0,
-   "leg_dropped": "159569",
-   "leg_held_in_prev_rung": 1,
-   "picks": [
-    "512040",
-    "159209",
-    "510100",
-    "159207",
-    "159758",
-    "562060",
-    "515300",
-    "561580",
-    "513500",
-    "510760",
-    "515100",
-    "510180"
-   ]
   }
  ],
  "target": {
-  "rung": 3,
-  "leg": "159569",
+  "rung": 1,
+  "leg": "159549",
   "dropped": [
-   "159549",
-   "159697",
-   "159569"
+   "159549"
   ],
-  "ceiling_cny": 9422421.0,
-  "multiple_vs_base": 5.257308,
+  "ceiling_cny": 6470890.0,
+  "multiple_vs_base": 3.61048,
   "picks": [
    "512040",
    "159209",
@@ -141,60 +99,60 @@
    "159207",
    "159758",
    "562060",
+   "159569",
    "515300",
    "561580",
    "513500",
-   "510760",
-   "515100",
-   "510180"
+   "159697",
+   "510760"
   ],
-  "scale": 0.833769,
+  "scale": 0.82111,
   "decided_bar": "2026-12-09",
-  "is_decision_bar": true,
+  "is_decision_bar": false,
   "flat": {
-   "cagr_full": 0.096,
-   "cagr_oos": 0.1752,
+   "cagr_full": 0.0958,
+   "cagr_oos": 0.1745,
    "maxdd_full": -0.1132,
-   "sharpe_full": 0.99,
-   "turnover_per_decision": 0.929
+   "sharpe_full": 0.989,
+   "turnover_per_decision": 0.93
   },
   "impact": [
    {
-    "cagr_full": 0.0909,
-    "cagr_oos": 0.1692,
-    "maxdd_full": -0.1182,
-    "sharpe_full": 0.942,
-    "turnover_per_decision": 0.929,
+    "cagr_full": 0.0914,
+    "cagr_oos": 0.1694,
+    "maxdd_full": -0.1174,
+    "sharpe_full": 0.948,
+    "turnover_per_decision": 0.93,
     "k_bp": 5.0,
-    "retention_full": 0.946875,
-    "delta_pp_vs_flat": -0.51
+    "retention_full": 0.954071,
+    "delta_pp_vs_flat": -0.44
    },
    {
-    "cagr_full": 0.0857,
-    "cagr_oos": 0.1632,
-    "maxdd_full": -0.1233,
-    "sharpe_full": 0.893,
-    "turnover_per_decision": 0.929,
-    "n_decisions": 84,
-    "impact_bp_side_mean": 8.4597,
-    "impact_bp_side_p95": 12.3323,
-    "participation_max": 0.059324,
-    "participation_p95": 0.04660935,
-    "participation_median": 0.004154,
+    "cagr_full": 0.0871,
+    "cagr_oos": 0.1643,
+    "maxdd_full": -0.1215,
+    "sharpe_full": 0.907,
+    "turnover_per_decision": 0.93,
+    "n_decisions": 85,
+    "impact_bp_side_mean": 7.0097,
+    "impact_bp_side_p95": 10.2126,
+    "participation_max": 0.040741,
+    "participation_p95": 0.0317968,
+    "participation_median": 0.002842,
     "missing_adv_decisions": 0,
     "k_bp": 10.0,
-    "retention_full": 0.892708,
-    "delta_pp_vs_flat": -1.03
+    "retention_full": 0.909186,
+    "delta_pp_vs_flat": -0.87
    },
    {
-    "cagr_full": 0.0754,
-    "cagr_oos": 0.1514,
-    "maxdd_full": -0.1333,
-    "sharpe_full": 0.795,
-    "turnover_per_decision": 0.929,
+    "cagr_full": 0.0785,
+    "cagr_oos": 0.1542,
+    "maxdd_full": -0.1298,
+    "sharpe_full": 0.824,
+    "turnover_per_decision": 0.93,
     "k_bp": 20.0,
-    "retention_full": 0.785417,
-    "delta_pp_vs_flat": -2.06
+    "retention_full": 0.819415,
+    "delta_pp_vs_flat": -1.73
    }
   ]
  },
@@ -216,208 +174,204 @@
   ],
   "scale": 0.842784,
   "decided_bar": "2026-12-09",
-  "is_decision_bar": true,
+  "is_decision_bar": false,
   "flat": {
-   "cagr_full": 0.0962,
-   "cagr_oos": 0.1755,
+   "cagr_full": 0.0957,
+   "cagr_oos": 0.1741,
    "maxdd_full": -0.1132,
-   "sharpe_full": 0.992,
-   "turnover_per_decision": 0.929
+   "sharpe_full": 0.987,
+   "turnover_per_decision": 0.932
   },
   "impact": [
    {
-    "cagr_full": 0.0939,
-    "cagr_oos": 0.1729,
+    "cagr_full": 0.0934,
+    "cagr_oos": 0.1714,
     "maxdd_full": -0.1154,
-    "sharpe_full": 0.971,
-    "turnover_per_decision": 0.929,
+    "sharpe_full": 0.966,
+    "turnover_per_decision": 0.932,
     "k_bp": 5.0,
-    "retention_full": 0.976091,
+    "retention_full": 0.975967,
     "delta_pp_vs_flat": -0.23
    },
    {
-    "cagr_full": 0.0917,
-    "cagr_oos": 0.1703,
+    "cagr_full": 0.0911,
+    "cagr_oos": 0.1688,
     "maxdd_full": -0.1176,
-    "sharpe_full": 0.95,
-    "turnover_per_decision": 0.929,
-    "n_decisions": 84,
-    "impact_bp_side_mean": 3.6915,
-    "impact_bp_side_p95": 5.3784,
+    "sharpe_full": 0.944,
+    "turnover_per_decision": 0.932,
+    "n_decisions": 85,
+    "impact_bp_side_mean": 3.6911,
+    "impact_bp_side_p95": 5.3746,
     "participation_max": 0.011284,
-    "participation_p95": 0.00886545,
-    "participation_median": 0.00079,
+    "participation_p95": 0.0088066,
+    "participation_median": 0.000787,
     "missing_adv_decisions": 0,
     "k_bp": 10.0,
-    "retention_full": 0.953222,
-    "delta_pp_vs_flat": -0.45
+    "retention_full": 0.951933,
+    "delta_pp_vs_flat": -0.46
    },
    {
-    "cagr_full": 0.0872,
-    "cagr_oos": 0.1651,
+    "cagr_full": 0.0865,
+    "cagr_oos": 0.1634,
     "maxdd_full": -0.122,
-    "sharpe_full": 0.907,
-    "turnover_per_decision": 0.929,
+    "sharpe_full": 0.901,
+    "turnover_per_decision": 0.932,
     "k_bp": 20.0,
-    "retention_full": 0.906445,
-    "delta_pp_vs_flat": -0.9
+    "retention_full": 0.903866,
+    "delta_pp_vs_flat": -0.92
    }
   ]
  },
  "deltas_pp_vs_baseline": {
-  "k_5": -0.3,
-  "k_10": -0.6,
-  "k_20": -1.18
+  "k_5": -0.2,
+  "k_10": -0.4,
+  "k_20": -0.8
  },
  "one_off": {
   "priced_on_bar": "2026-12-09",
-  "is_decision_bar": true,
-  "nav_cny": 9422421.0,
-  "invested_cny": 7856124.24,
-  "cash_cny": 1566296.76,
+  "is_decision_bar": false,
+  "nav_cny": 6470890.0,
+  "invested_cny": 5313309.96,
+  "cash_cny": 1157580.04,
   "rows": [
    {
     "symbol": "512040",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 219438523.9,
-    "participation": 0.00298342,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 221184338.8,
+    "participation": 0.00200184,
     "missing_adv": false
    },
    {
     "symbol": "159209",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 86767391.7,
-    "participation": 0.0075452,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 88968299.7,
+    "participation": 0.00497678,
     "missing_adv": false
    },
    {
     "symbol": "510100",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 171933117.0,
-    "participation": 0.00380774,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 182732721.6,
+    "participation": 0.00242308,
     "missing_adv": false
    },
    {
     "symbol": "159207",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 144958717.7,
-    "participation": 0.0045163,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 143009791.3,
+    "participation": 0.00309612,
     "missing_adv": false
    },
    {
     "symbol": "159758",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 49795171.2,
-    "participation": 0.0131474,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 49676663.3,
+    "participation": 0.00891316,
     "missing_adv": false
    },
    {
     "symbol": "562060",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 57922889.6,
-    "participation": 0.01130256,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 58009035.7,
+    "participation": 0.00763288,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159569",
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 62543190.4,
+    "participation": 0.00707952,
     "missing_adv": false
    },
    {
     "symbol": "515300",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 127638038.2,
-    "participation": 0.00512917,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 128724456.7,
+    "participation": 0.00343972,
     "missing_adv": false
    },
    {
     "symbol": "561580",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
     "adv_cny": 86306596.2,
-    "participation": 0.00758548,
+    "participation": 0.00513027,
     "missing_adv": false
    },
    {
     "symbol": "513500",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
     "adv_cny": 239220545.7,
-    "participation": 0.00273671,
+    "participation": 0.00185091,
+    "missing_adv": false
+   },
+   {
+    "symbol": "159697",
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 29954517.6,
+    "participation": 0.0147816,
     "missing_adv": false
    },
    {
     "symbol": "510760",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 540544854.6,
-    "participation": 0.00121114,
-    "missing_adv": false
-   },
-   {
-    "symbol": "515100",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 106763259.7,
-    "participation": 0.00613204,
-    "missing_adv": false
-   },
-   {
-    "symbol": "510180",
-    "weight": 0.0694807652,
-    "notional_cny": 654677.02,
-    "adv_cny": 65526966.7,
-    "participation": 0.00999096,
+    "weight": 0.068425801,
+    "notional_cny": 442775.83,
+    "adv_cny": 536561905.2,
+    "participation": 0.00082521,
     "missing_adv": false
    }
   ],
   "totals": {
    "k_5": {
-    "impact_bp_side_weighted": 3.8144,
-    "cost_bp": 13.8144,
-    "cost_cny": 10852.78
+    "impact_bp_side_weighted": 3.3736,
+    "cost_bp": 13.3736,
+    "cost_cny": 7105.83
    },
    "k_10": {
-    "impact_bp_side_weighted": 7.6288,
-    "cost_bp": 17.6288,
-    "cost_cny": 13849.43
+    "impact_bp_side_weighted": 6.7473,
+    "cost_bp": 16.7473,
+    "cost_cny": 8898.35
    },
    "k_20": {
-    "impact_bp_side_weighted": 15.2577,
-    "cost_bp": 25.2577,
-    "cost_cny": 19842.73
+    "impact_bp_side_weighted": 13.4946,
+    "cost_bp": 23.4946,
+    "cost_cny": 12483.4
    }
   },
   "leave_vs_baseline": [
-   "159549",
-   "159569",
-   "159697"
+   "159549"
   ],
   "enter_vs_baseline": [
-   "510180",
-   "510760",
-   "515100"
+   "510760"
   ],
-  "payback_days_k10": 5.43,
+  "payback_days_k10": 5.6,
   "payback_flag": "ONE_OFF_IS_A_MONTH"
  },
  "money": {
-  "nav_target_cny": 9422421.0,
+  "nav_target_cny": 6470890.0,
   "nav_baseline_cny": 1792252.0,
-  "extra_capital_cny": 7630169.0,
-  "annual_net_target_cny": 807501.48,
-  "annual_net_baseline_cny": 164349.51,
-  "annual_extra_cny": 643151.97
+  "extra_capital_cny": 4678638.0,
+  "annual_net_target_cny": 563614.52,
+  "annual_net_baseline_cny": 163274.16,
+  "annual_extra_cny": 400340.36
  },
  "verdict": "K_DEPENDENT",
  "stop_reason": "held_rung_found",
- "elapsed_sec": 53.7,
+ "elapsed_sec": 48.5,
  "sentences": [
-  "第 3 级（丢 159569）自己的容量是 9,422,421（5.26x）；把这一级的书全买进去，一次性票面成本 17.6 bp（13,849 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.60% 压到 8.57%（-1.03pp），在同一把尺子下与基线书差 -0.60pp。",
-  "三档 k 给出的方向不一致（k_5=-0.30pp、k_10=-0.60pp、k_20=-1.18pp）：冲击系数本机没有标定，这条面不挑一个好看的说。",
-  "和基线书相比，这一级换掉的是 159549、159569、159697，顶上来的是 510180、510760、515100。"
+  "第 1 级（丢 159549）自己的容量是 6,470,890（3.61x）；把这一级的书全买进去，一次性票面成本 16.7 bp（8,898 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.58% 压到 8.71%（-0.87pp），在同一把尺子下与基线书差 -0.40pp。",
+  "三档 k 给出的方向不一致（k_5=-0.20pp、k_10=-0.40pp、k_20=-0.80pp）：冲击系数本机没有标定，这条面不挑一个好看的说。",
+  "和基线书相比，这一级换掉的是 159549，顶上来的是 510760。"
  ],
- "sentence": "第 3 级（丢 159569）自己的容量是 9,422,421（5.26x）；把这一级的书全买进去，一次性票面成本 17.6 bp（13,849 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.60% 压到 8.57%（-1.03pp），在同一把尺子下与基线书差 -0.60pp。"
+ "sentence": "第 1 级（丢 159549）自己的容量是 6,470,890（3.61x）；把这一级的书全买进去，一次性票面成本 16.7 bp（8,898 元），按这一级的规模重放 84 次历史决策，冲击把全窗年化从 9.58% 压到 8.71%（-0.87pp），在同一把尺子下与基线书差 -0.40pp。"
 }

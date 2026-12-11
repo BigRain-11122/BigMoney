@@ -1,7 +1,7 @@
 {
  "script": "scripts/etf_book_shock_day.py",
  "face": "results/etf_book_shock_day.json",
- "evidence_cutoff": "2026-12-09",
+ "evidence_cutoff": "2026-12-10",
  "market": "510300",
  "production_rule": {
   "beta_target": 0.2,
@@ -25,41 +25,41 @@
   "frozen": "constants above were written before the first run; the loader refuses a face that echoes others"
  },
  "ticket": {
-  "file": "results/etf_book_order/TICKET-2026-12-09.json",
-  "as_of": "2026-12-09",
+  "file": "results/etf_book_order/TICKET-2026-12-10.json",
+  "as_of": "2026-12-10",
   "nav": 1000000.0,
-  "book_amount": 401811.1,
-  "cash_amount": 598188.9,
+  "book_amount": 401693.6,
+  "cash_amount": 598306.4,
   "deployed_share": 0.402137,
   "beta_target": 0.2
  },
  "beta": {
-  "full": 0.122129,
-  "recent": 0.205088,
+  "full": 0.122172,
+  "recent": 0.20576,
   "recent_bars": 250,
-  "bars": 1553
+  "bars": 1554
  },
  "book_distribution": {
-  "bars": 1552,
+  "bars": 1553,
   "worst": -0.046772,
   "worst_date": "2025-07-07",
   "second_worst": -0.029755,
-  "p01": -0.012164,
-  "p05": -0.005306,
-  "p50": 0.000294,
-  "mean": 0.00026349,
-  "sd": 0.00403454
+  "p01": -0.012163,
+  "p05": -0.005302,
+  "p50": 0.000297,
+  "mean": 0.00026492,
+  "sd": 0.00403363
  },
  "market_distribution": {
-  "bars": 1553,
+  "bars": 1554,
   "worst": -0.088395,
   "worst_date": "2024-10-09",
   "second_worst": -0.066684,
-  "p01": -0.030096,
-  "p05": -0.017055,
-  "p50": -0.000245,
-  "mean": -3.724e-05,
-  "sd": 0.01157998
+  "p01": -0.030086,
+  "p05": -0.017051,
+  "p50": -0.000243,
+  "mean": -3.342e-05,
+  "sd": 0.01157723
  },
  "conditional_stress": {
   "n_days": 20,
@@ -175,20 +175,20 @@
  "scenarios": [
   {
    "market_shock": -0.03,
-   "book_return": -0.00366387,
-   "cny": -3663.87,
+   "book_return": -0.00366516,
+   "cny": -3665.16,
    "naive_deployed_cny": -12064.11
   },
   {
    "market_shock": -0.05,
-   "book_return": -0.00610645,
-   "cny": -6106.45,
+   "book_return": -0.0061086,
+   "cny": -6108.6,
    "naive_deployed_cny": -20106.85
   },
   {
    "market_shock": -0.08,
-   "book_return": -0.00977032,
-   "cny": -9770.32,
+   "book_return": -0.00977376,
+   "cny": -9773.76,
    "naive_deployed_cny": -32170.96
   }
  ],

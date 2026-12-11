@@ -1,6 +1,6 @@
 {
  "face": "etf_book_admission_gap",
- "generated": "2026-12-10T20:17:39+0800",
+ "generated": "2026-12-11T08:33:21+0800",
  "evidence_cutoff": "2026-12-04",
  "question": "for every candidate the calendar refuses, which of the three doors is shut, and what would open the first shut one?",
  "rule": {
@@ -37,8 +37,8 @@
  "inputs": {
   "supply_candidates": {
    "path": "results\\supply_candidates.json",
-   "generated": "2026-12-10T03:28:30+0800",
-   "sha256": "a8dc667ba322339b4d7ee5c8c3ac35815b33acac399e6409863636e8844ee7b0"
+   "generated": "2026-12-11T06:17:46+0800",
+   "sha256": "9d24ef8e76167233314306a0934008fa0b398bd1faf01956fb17d61df037c6f6"
   },
   "elected_ruler_phases": {
    "path": "results\\etf_book_elected_ruler_phases.json",
@@ -47,8 +47,8 @@
   },
   "ruler_election": {
    "path": "results\\etf_book_admission_ruler_election.json",
-   "asof": "2026-12-10T14:40:55",
-   "sha256": "bc48a3048a85e45126bbe21fe7415a4320994a8afebb3bb9dd2004cd94a21b17"
+   "asof": "2026-12-11T07:58:15",
+   "sha256": "b699003542e475b3b5ba0baa7fd97e6712e9af9fd984ac10f846be76874706a3"
   },
   "capacity_frontier_wide": {
    "path": "results\\etf_capacity_frontier_wide.json",
@@ -156,16 +156,16 @@
    "receipt": "results/etf_book_phase_gate.json",
    "calendar_state": "UNADJUDICABLE_PHASE",
    "superseded_words": [
-    "ADMIT [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
+    "CONDITIONAL via Y4_top2_share [single_phase · results/etf_book_year_gate/YEAR-GATE.json]"
    ],
    "doors": [
     {
      "gate": "year_axis",
      "printed_state": "UNADJUDICABLE_PHASE",
      "printed_failing_checks": [
+      "Y4_top2_share",
       "C1_capacity",
-      "Y3_worst_year",
-      "Y4_top2_share"
+      "Y3_worst_year"
      ],
      "printed_undecidable_because": "phase_spread_wider_than_margin",
      "elected_ruler": "years_for_half",

@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-10T17:45:37",
- "probe_sha": "d3f26d90725466ef149ec5201cd8f19d19ba2792045e563ca0861f77a68fbbc5",
+ "generated": "2026-12-11T08:25:10",
+ "probe_sha": "5b76581046b8ba8599b3b953f2d48a780d24497f2400194cfe37ebcc3dc9e180",
  "law": "r1311/r1850/r1935: bar-only faces cannot say 'my input was rewritten'; a check that never prints STALE never gets paid for by the chain",
- "n_faces": 5820,
- "n_chain_leg_scripts": 462,
- "skipped_one_shot_scripts": 1488,
+ "n_faces": 5846,
+ "n_chain_leg_scripts": 469,
+ "skipped_one_shot_scripts": 1490,
  "n_aggregator_scripts_excluded": 6,
  "aggregator_scripts": [
   "scripts/ceo_live_usage.py",
@@ -15,14 +15,14 @@
   "scripts/science_gates.py"
  ],
  "counts": {
-  "BAR_ONLY": 992,
+  "BAR_ONLY": 1009,
   "PINNED": 7,
-  "UNANCHORED": 4774,
+  "UNANCHORED": 4783,
   "UNREADABLE": 47
  },
- "chain_driven_faces": 377,
+ "chain_driven_faces": 380,
  "chain_driven_counts": {
-  "BAR_ONLY": 320,
+  "BAR_ONLY": 323,
   "PINNED": 3,
   "UNANCHORED": 54
  },
@@ -203,18 +203,21 @@
   "etf_book_phase_atlas.json",
   "etf_book_phase_atlas_buffer_k30.json",
   "etf_book_phase_depth.json",
+  "etf_book_phase_first_year.json",
   "etf_book_phase_gate.json",
   "etf_book_phase_stub.json",
   "etf_book_pre2020.json",
   "etf_book_premium_choice.json",
   "etf_book_premium_line_class.json",
   "etf_book_rank_ladder_width.json",
+  "etf_book_rebal10_capacity.json",
   "etf_book_rebal_adoption.json",
   "etf_book_rebalance_permission.json",
   "etf_book_recovery_wait.json",
   "etf_book_resid_repair.json",
   "etf_book_return_attribution.json",
   "etf_book_return_regime.json",
+  "etf_book_rolling_excess_shape.json",
   "etf_book_rule_null.json",
   "etf_book_scale_floor.json",
   "etf_book_seat_mde.json",
@@ -406,7 +409,7 @@
   {
    "face": "etf_book_idle_cash.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 132,
+   "reads_faces": 134,
    "writers": [
     "scripts/etf_book_book_mde.py",
     "scripts/etf_book_cash_caliber_band.py"
@@ -415,7 +418,7 @@
   {
    "face": "data_lane_freshness.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 123,
+   "reads_faces": 125,
    "writers": [
     "scripts/data_lane_freshness.py"
    ]
@@ -423,7 +426,7 @@
   {
    "face": "etf_book_pre2020.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 117,
+   "reads_faces": 119,
    "writers": [
     "scripts/etf_book_pre2020.py"
    ]
@@ -431,7 +434,7 @@
   {
    "face": "etf_book_capacity_edge.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 116,
+   "reads_faces": 118,
    "writers": [
     "scripts/capacity_caveat_drift_audit.py",
     "scripts/capital_union_decision.py"
@@ -440,7 +443,7 @@
   {
    "face": "etf_book_era_capacity.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 116,
+   "reads_faces": 118,
    "writers": [
     "scripts/etf_book_era_capacity.py",
     "scripts/etf_book_era_roster.py"
@@ -449,7 +452,7 @@
   {
    "face": "idx_fut_carry_risk.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 112,
+   "reads_faces": 114,
    "writers": [
     "scripts/idx_fut_carry_risk.py"
    ]
@@ -461,6 +464,14 @@
    "writers": [
     "scripts/aggr_capacity_probe.py",
     "scripts/aggr_fullpool_battery.py"
+   ]
+  },
+  {
+   "face": "etf_book_premium_leak.json",
+   "kind": "UNANCHORED",
+   "reads_faces": 110,
+   "writers": [
+    "scripts/etf_book_premium_leak.py"
    ]
   },
   {
@@ -481,17 +492,9 @@
    ]
   },
   {
-   "face": "etf_book_premium_leak.json",
-   "kind": "UNANCHORED",
-   "reads_faces": 108,
-   "writers": [
-    "scripts/etf_book_premium_leak.py"
-   ]
-  },
-  {
    "face": "etf_book_do_or_wait.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 106,
+   "reads_faces": 108,
    "writers": [
     "scripts/etf_book_do_or_wait.py"
    ]
@@ -499,10 +502,18 @@
   {
    "face": "etf_nobond_vt.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 104,
+   "reads_faces": 108,
    "writers": [
     "scripts/defensive_ruler_decision_impact.py",
     "scripts/defensive_ruler_flip_subperiods.py"
+   ]
+  },
+  {
+   "face": "etf_book_rebalance_permission.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 100,
+   "writers": [
+    "scripts/etf_book_rebalance_permission.py"
    ]
   },
   {
@@ -512,14 +523,6 @@
    "writers": [
     "scripts/etf_book_book_mde.py",
     "scripts/etf_book_churn_hold.py"
-   ]
-  },
-  {
-   "face": "etf_book_rebalance_permission.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 98,
-   "writers": [
-    "scripts/etf_book_rebalance_permission.py"
    ]
   },
   {
@@ -600,12 +603,30 @@
    ]
   },
   {
+   "face": "cb_dual_low.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 84,
+   "writers": [
+    "scripts/cb_delisting_pool.py",
+    "scripts/cb_dual_low.py"
+   ]
+  },
+  {
    "face": "etf_book_cut_order_gap.json",
    "kind": "BAR_ONLY",
    "reads_faces": 84,
    "writers": [
     "scripts/etf_book_cash_roll_today.py",
     "scripts/etf_book_cut_order_gap.py"
+   ]
+  },
+  {
+   "face": "idx_fut_carry_open_capital.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 84,
+   "writers": [
+    "scripts/capital_union_decision.py",
+    "scripts/idx_fut_basis_capital_ladder.py"
    ]
   },
   {
@@ -626,21 +647,28 @@
    ]
   },
   {
-   "face": "cb_dual_low.json",
+   "face": "regime_state.json",
    "kind": "BAR_ONLY",
    "reads_faces": 82,
    "writers": [
-    "scripts/cb_delisting_pool.py",
-    "scripts/cb_dual_low.py"
+    "scripts/market_regime.py",
+    "scripts/regime_cap_binding_days.py"
    ]
   },
   {
-   "face": "idx_fut_carry_open_capital.json",
+   "face": "etf_book_causal_rebuild.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 82,
+   "reads_faces": 81,
    "writers": [
-    "scripts/capital_union_decision.py",
-    "scripts/idx_fut_basis_capital_ladder.py"
+    "scripts/etf_book_causal_rebuild.py"
+   ]
+  },
+  {
+   "face": "etf_book_overnight_gap.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 81,
+   "writers": [
+    "scripts/etf_book_overnight_gap.py"
    ]
   },
   {
@@ -652,37 +680,12 @@
    ]
   },
   {
-   "face": "regime_state.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 80,
-   "writers": [
-    "scripts/market_regime.py",
-    "scripts/regime_cap_binding_days.py"
-   ]
-  },
-  {
    "face": "etf_book_arms_signflip.json",
    "kind": "BAR_ONLY",
    "reads_faces": 79,
    "writers": [
     "scripts/etf_book_arms_signflip.py",
     "scripts/etf_book_production.py"
-   ]
-  },
-  {
-   "face": "etf_book_causal_rebuild.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 79,
-   "writers": [
-    "scripts/etf_book_causal_rebuild.py"
-   ]
-  },
-  {
-   "face": "etf_book_overnight_gap.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 79,
-   "writers": [
-    "scripts/etf_book_overnight_gap.py"
    ]
   },
   {
@@ -744,6 +747,23 @@
    "writers": [
     "scripts/etf_label_census.py",
     "scripts/etf_swap_harvest_census.py"
+   ]
+  },
+  {
+   "face": "etf_book_exit_liquidity.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 73,
+   "writers": [
+    "scripts/etf_book_exit_liquidity.py",
+    "scripts/etf_book_forced_hold.py"
+   ]
+  },
+  {
+   "face": "etf_book_forced_hold.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 73,
+   "writers": [
+    "scripts/etf_book_forced_hold.py"
    ]
   },
   {
@@ -921,28 +941,11 @@
    ]
   },
   {
-   "face": "etf_book_exit_liquidity.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 70,
-   "writers": [
-    "scripts/etf_book_exit_liquidity.py",
-    "scripts/etf_book_forced_hold.py"
-   ]
-  },
-  {
    "face": "etf_book_exposure_timing.json",
    "kind": "BAR_ONLY",
    "reads_faces": 70,
    "writers": [
     "scripts/etf_book_exposure_timing.py"
-   ]
-  },
-  {
-   "face": "etf_book_forced_hold.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 70,
-   "writers": [
-    "scripts/etf_book_forced_hold.py"
    ]
   },
   {
@@ -996,7 +999,7 @@
   {
    "face": "etf_book_entry_price.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 67,
+   "reads_faces": 69,
    "writers": [
     "scripts/etf_book_entry_price.py"
    ]
@@ -1004,7 +1007,7 @@
   {
    "face": "etf_book_target_price.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 67,
+   "reads_faces": 69,
    "writers": [
     "scripts/etf_book_deploy_price.py",
     "scripts/etf_book_target_price.py"
@@ -1013,7 +1016,7 @@
   {
    "face": "etf_book_era_grid.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 66,
+   "reads_faces": 68,
    "writers": [
     "scripts/etf_book_era_grid.py"
    ]
@@ -1021,7 +1024,7 @@
   {
    "face": "etf_book_start_grid.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 66,
+   "reads_faces": 68,
    "writers": [
     "scripts/etf_book_era_grid.py",
     "scripts/etf_book_start_grid.py"
@@ -1030,7 +1033,7 @@
   {
    "face": "cb_book_ticket_floor.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 52,
+   "reads_faces": 54,
    "writers": [
     "scripts/cb_book_ticket_floor.py"
    ]
@@ -1038,9 +1041,17 @@
   {
    "face": "etf_book_phase_gate.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 52,
+   "reads_faces": 53,
    "writers": [
     "scripts/candidate_year_gate_phases.py"
+   ]
+  },
+  {
+   "face": "bench_verdict_book.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 52,
+   "writers": [
+    "scripts/bench_verdict_book.py"
    ]
   },
   {
@@ -1053,17 +1064,9 @@
    ]
   },
   {
-   "face": "bench_verdict_book.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 50,
-   "writers": [
-    "scripts/bench_verdict_book.py"
-   ]
-  },
-  {
    "face": "futures_panel_gaps.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 49,
+   "reads_faces": 51,
    "writers": [
     "scripts/futures_panel_gaps.py"
    ]
@@ -1071,7 +1074,7 @@
   {
    "face": "idx_fut_carry_margin.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 49,
+   "reads_faces": 51,
    "writers": [
     "scripts/idx_fut_carry_always_on_price.py",
     "scripts/idx_fut_carry_margin.py"
@@ -1080,7 +1083,7 @@
   {
    "face": "etf_book_cash_roll_today.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 48,
+   "reads_faces": 50,
    "writers": [
     "scripts/etf_book_cash_roll_today.py"
    ]
@@ -1088,7 +1091,7 @@
   {
    "face": "regime_cap_vs_book.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 48,
+   "reads_faces": 50,
    "writers": [
     "scripts/etf_book_cap_beta_units.py",
     "scripts/regime_cap_binding_days.py"
@@ -1097,10 +1100,35 @@
   {
    "face": "capital_substitution.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 46,
+   "reads_faces": 48,
    "writers": [
     "scripts/capital_substitution.py",
     "scripts/capital_substitution_edge.py"
+   ]
+  },
+  {
+   "face": "three_book_wallet_ride.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 48,
+   "writers": [
+    "Tools/probe_ceo_page_wallet_ride.py",
+    "scripts/three_book_wallet_ride.py"
+   ]
+  },
+  {
+   "face": "book_mix_resid_etf.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 46,
+   "writers": [
+    "scripts/book_mix_resid_etf.py"
+   ]
+  },
+  {
+   "face": "carry_risk_dial_vs_book.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 46,
+   "writers": [
+    "scripts/carry_risk_dial_vs_book.py"
    ]
   },
   {
@@ -1121,34 +1149,9 @@
    ]
   },
   {
-   "face": "three_book_wallet_ride.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 46,
-   "writers": [
-    "Tools/probe_ceo_page_wallet_ride.py",
-    "scripts/three_book_wallet_ride.py"
-   ]
-  },
-  {
-   "face": "book_mix_resid_etf.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 44,
-   "writers": [
-    "scripts/book_mix_resid_etf.py"
-   ]
-  },
-  {
-   "face": "carry_risk_dial_vs_book.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 44,
-   "writers": [
-    "scripts/carry_risk_dial_vs_book.py"
-   ]
-  },
-  {
    "face": "idx_fut_basis_timing.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 44,
+   "reads_faces": 46,
    "writers": [
     "scripts/idx_fut_basis_timing.py"
    ]
@@ -1156,7 +1159,7 @@
   {
    "face": "book_pair_cushion_regime.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 43,
+   "reads_faces": 45,
    "writers": [
     "scripts/book_pair_cushion_regime.py"
    ]
@@ -1164,7 +1167,7 @@
   {
    "face": "book_pair_rebalance.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 43,
+   "reads_faces": 45,
    "writers": [
     "scripts/book_pair_rebalance.py"
    ]
@@ -1172,7 +1175,7 @@
   {
    "face": "etf_sign_prior.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 43,
+   "reads_faces": 45,
    "writers": [
     "scripts/etf_sign_prior.py"
    ]
@@ -1180,7 +1183,7 @@
   {
    "face": "paper_cash_value.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 43,
+   "reads_faces": 45,
    "writers": [
     "scripts/ceo_page_two_vintages.py",
     "scripts/paper_cash_value.py"
@@ -1189,7 +1192,7 @@
   {
    "face": "book_pair_sleeve_premium.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 42,
+   "reads_faces": 44,
    "writers": [
     "scripts/book_pair_sleeve_premium.py"
    ]
@@ -1197,7 +1200,7 @@
   {
    "face": "etf_book_capacity_at_size.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 42,
+   "reads_faces": 44,
    "writers": [
     "scripts/etf_book_capacity_at_size.py"
    ]
@@ -1205,7 +1208,7 @@
   {
    "face": "etf_book_premium_choice.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 42,
+   "reads_faces": 44,
    "writers": [
     "scripts/etf_book_premium_choice.py",
     "scripts/etf_book_premium_line_class.py"
@@ -1214,7 +1217,7 @@
   {
    "face": "futures_book_marks.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 42,
+   "reads_faces": 44,
    "writers": [
     "scripts/futures_book_marks.py"
    ]
@@ -1222,7 +1225,7 @@
   {
    "face": "futures_panel_provenance.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 42,
+   "reads_faces": 44,
    "writers": [
     "scripts/futures_panel_provenance.py"
    ]
@@ -1230,7 +1233,7 @@
   {
    "face": "book_pair_sleeve_turnover.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 41,
+   "reads_faces": 43,
    "writers": [
     "scripts/book_pair_sleeve_turnover.py"
    ]
@@ -1238,7 +1241,7 @@
   {
    "face": "etf_book_forward_vs_cash.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 41,
+   "reads_faces": 43,
    "writers": [
     "scripts/etf_book_forward_vs_cash.py"
    ]
@@ -1246,7 +1249,7 @@
   {
    "face": "etf_book_open_gap.json",
    "kind": "BAR_ONLY",
-   "reads_faces": 41,
+   "reads_faces": 43,
    "writers": [
     "scripts/etf_book_open_gap.py"
    ]
@@ -1389,6 +1392,14 @@
    ]
   },
   {
+   "face": "etf_book_open_slicing.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 21,
+   "writers": [
+    "scripts/etf_book_open_slicing.py"
+   ]
+  },
+  {
    "face": "etf_book_phase_atlas_buffer_k30.json",
    "kind": "BAR_ONLY",
    "reads_faces": 20,
@@ -1461,14 +1472,6 @@
    "reads_faces": 17,
    "writers": [
     "scripts/etf_book_phase_atlas_arms.py"
-   ]
-  },
-  {
-   "face": "etf_book_open_slicing.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 17,
-   "writers": [
-    "scripts/etf_book_open_slicing.py"
    ]
   },
   {
@@ -2333,6 +2336,15 @@
    ]
   },
   {
+   "face": "etf_pool_survival.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 3,
+   "writers": [
+    "scripts/etf_book_survivorship_hole.py",
+    "scripts/etf_pool_survival.py"
+   ]
+  },
+  {
    "face": "etf_top200_overnight_cost_leg.json",
    "kind": "BAR_ONLY",
    "reads_faces": 3,
@@ -2536,6 +2548,14 @@
    ]
   },
   {
+   "face": "etf_book_rolling_excess_shape.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 2,
+   "writers": [
+    "scripts/etf_book_delivery_arm_excess.py"
+   ]
+  },
+  {
    "face": "etf_book_split_capacity_alloc.json",
    "kind": "BAR_ONLY",
    "reads_faces": 2,
@@ -2566,15 +2586,6 @@
    "reads_faces": 2,
    "writers": [
     "scripts/etf_book_width_gate_headroom.py"
-   ]
-  },
-  {
-   "face": "etf_pool_survival.json",
-   "kind": "BAR_ONLY",
-   "reads_faces": 2,
-   "writers": [
-    "scripts/etf_book_survivorship_hole.py",
-    "scripts/etf_pool_survival.py"
    ]
   },
   {
@@ -2866,6 +2877,14 @@
    "reads_faces": 1,
    "writers": [
     "scripts/etf_book_curve_publish.py"
+   ]
+  },
+  {
+   "face": "etf_book_phase_first_year.json",
+   "kind": "BAR_ONLY",
+   "reads_faces": 1,
+   "writers": [
+    "scripts/etf_book_phase_first_year.py"
    ]
   },
   {
@@ -3233,12 +3252,15 @@
   "etf_book_evidence_horizon.json",
   "etf_book_exec_delta.json",
   "etf_book_execution_admission_gap.json",
+  "etf_book_execution_exhaustion.json",
   "etf_book_exit_tax.json",
   "etf_book_exposure_ladder.json",
   "etf_book_exposure_timing.json",
   "etf_book_face_readers.json",
   "etf_book_fill_feasibility.json",
   "etf_book_fill_venue.json",
+  "etf_book_fill_window_beta.json",
+  "etf_book_fill_window_price.json",
   "etf_book_floor_ledger.json",
   "etf_book_floor_memory.json",
   "etf_book_forced_hold.json",
@@ -3252,6 +3274,7 @@
   "etf_book_ih_tail_ci.json",
   "etf_book_k_gap.json",
   "etf_book_k_leg_rehearsal.json",
+  "etf_book_lever_cost_truth.json",
   "etf_book_lot_floor.json",
   "etf_book_lot_ladder.json",
   "etf_book_min_capital.json",
@@ -3271,6 +3294,7 @@
   "etf_book_rebalance_permission.json",
   "etf_book_rent_horse_race.json",
   "etf_book_resid_repair.json",
+  "etf_book_rolling_excess_shape.json",
   "etf_book_seasoning.json",
   "etf_book_seat_hold.json",
   "etf_book_shock_day.json",
@@ -3419,7 +3443,7 @@
   "zh_page_prose_census.json",
   "zt_pool_first_reader.json"
  ],
- "worklist_count": 369,
+ "worklist_count": 374,
  "faces": [
   {
    "face": "00373948.json",
@@ -29609,7 +29633,124 @@
    "reads_faces": 0
   },
   {
+   "face": "_r2715bmc_s6_chain.only-swap_freshness.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2716bmc_hb_fields.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2717bmc_s6_chain.only-ceo_live_usage-decision_line-decision+8-1bdf251d.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2717bmc_s6_chain.only-ceo_live_usage-live_book_day_words-live_usage_day_words.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2717bmc_s6_chain.only-etf_book_order.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2717bmc_s6_chain.only-live_usage_day_words.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2722bmc_s6_chain.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
    "face": "_r272bmc_extreme_day_prior_probe.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2734_fail_legs.json",
+   "kind": "UNANCHORED",
+   "pin_keys": [],
+   "bar_keys": [],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "_r2736bmc_s6_chain.only-phase_first_year.json",
    "kind": "UNANCHORED",
    "pin_keys": [],
    "bar_keys": [],
@@ -64131,7 +64272,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 50
+   "reads_faces": 52
   },
   {
    "face": "bf61f789.json",
@@ -64354,7 +64495,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 44
+   "reads_faces": 46
   },
   {
    "face": "book_mix_resid_placebo.json",
@@ -64408,7 +64549,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 43
+   "reads_faces": 45
   },
   {
    "face": "book_pair_rebalance.json",
@@ -64425,7 +64566,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 43
+   "reads_faces": 45
   },
   {
    "face": "book_pair_sleeve_premium.json",
@@ -64442,7 +64583,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 42
+   "reads_faces": 44
   },
   {
    "face": "book_pair_sleeve_turnover.json",
@@ -64459,7 +64600,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 41
+   "reads_faces": 43
   },
   {
    "face": "book_pair_split_ci.json",
@@ -64952,7 +65093,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 46
+   "reads_faces": 48
   },
   {
    "face": "capital_substitution_edge.json",
@@ -65084,7 +65225,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 44
+   "reads_faces": 46
   },
   {
    "face": "carry_three_lines_common_window.json",
@@ -65328,7 +65469,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 52
+   "reads_faces": 54
   },
   {
    "face": "cb_data_probe.json",
@@ -65432,7 +65573,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 82
+   "reads_faces": 84
   },
   {
    "face": "cb_dual_low_credit_face.json",
@@ -67150,7 +67291,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 123
+   "reads_faces": 125
   },
   {
    "face": "data_lane_tail_certification.json",
@@ -68777,6 +68918,23 @@
    "reads_faces": 3
   },
   {
+   "face": "etf_book_cap_weight_path.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_cap_weight_path.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
    "face": "etf_book_capacity.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -68808,7 +68966,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 42
+   "reads_faces": 44
   },
   {
    "face": "etf_book_capacity_carry.json",
@@ -68876,7 +69034,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 116
+   "reads_faces": 118
   },
   {
    "face": "etf_book_capacity_floor_book.json",
@@ -68940,7 +69098,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 8
+   "reads_faces": 9
   },
   {
    "face": "etf_book_capacity_partial_fill.json",
@@ -69138,7 +69296,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 2
+   "reads_faces": 4
   },
   {
    "face": "etf_book_card_track.json",
@@ -69259,7 +69417,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 48
+   "reads_faces": 50
   },
   {
    "face": "etf_book_cash_vehicle.json",
@@ -69311,7 +69469,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 79
+   "reads_faces": 81
   },
   {
    "face": "etf_book_cell_overlap_witness.json",
@@ -69708,6 +69866,21 @@
    "reads_faces": 0
   },
   {
+   "face": "etf_book_delivery_arm_excess.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 2
+  },
+  {
    "face": "etf_book_deploy_price.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -69788,7 +69961,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 106
+   "reads_faces": 108
   },
   {
    "face": "etf_book_drawdown_guard.json",
@@ -69925,7 +70098,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 67
+   "reads_faces": 69
   },
   {
    "face": "etf_book_entry_window_yield.json",
@@ -69958,7 +70131,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 116
+   "reads_faces": 118
   },
   {
    "face": "etf_book_era_grid.json",
@@ -69976,7 +70149,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 66
+   "reads_faces": 68
   },
   {
    "face": "etf_book_era_roster.json",
@@ -70050,6 +70223,23 @@
    "reads_faces": 5
   },
   {
+   "face": "etf_book_execution_exhaustion.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_execution_exhaustion.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 6
+  },
+  {
    "face": "etf_book_exit_liquidity.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -70065,7 +70255,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 70
+   "reads_faces": 73
   },
   {
    "face": "etf_book_exit_tax.json",
@@ -70188,6 +70378,40 @@
    "reads_faces": 1
   },
   {
+   "face": "etf_book_fill_window_beta.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_fill_window_beta.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 43
+  },
+  {
+   "face": "etf_book_fill_window_price.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_fill_window_price.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 43
+  },
+  {
    "face": "etf_book_flip_contamination.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -70305,7 +70529,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 70
+   "reads_faces": 73
   },
   {
    "face": "etf_book_forward_capacity.json",
@@ -70369,7 +70593,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 41
+   "reads_faces": 43
   },
   {
    "face": "etf_book_free_day_leverage.json",
@@ -70577,7 +70801,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 46
+   "reads_faces": 48
   },
   {
    "face": "etf_book_holder_patience_pre2020.json",
@@ -70592,7 +70816,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 41
+   "reads_faces": 43
   },
   {
    "face": "etf_book_hysteresis.json",
@@ -70647,7 +70871,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 132
+   "reads_faces": 134
   },
   {
    "face": "etf_book_ih_hedge.json",
@@ -70787,6 +71011,21 @@
    "reads_faces": 4
   },
   {
+   "face": "etf_book_ladder_benchmark_ruler.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 1
+  },
+  {
    "face": "etf_book_ladder_r6_entry_ticket.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -70877,6 +71116,23 @@
    "self_heals": false,
    "chain_driven": false,
    "reads_faces": 3
+  },
+  {
+   "face": "etf_book_lever_cost_truth.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_lever_cost_truth.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 2
   },
   {
    "face": "etf_book_leverage_budget.json",
@@ -71234,7 +71490,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 41
+   "reads_faces": 43
   },
   {
    "face": "etf_book_open_slicing.json",
@@ -71251,7 +71507,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 17
+   "reads_faces": 21
   },
   {
    "face": "etf_book_order_capacity_gate.json",
@@ -71283,7 +71539,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 79
+   "reads_faces": 81
   },
   {
    "face": "etf_book_pair.json",
@@ -71380,7 +71636,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 41
+   "reads_faces": 43
   },
   {
    "face": "etf_book_phase_admission.json",
@@ -71652,6 +71908,23 @@
    "reads_faces": 8
   },
   {
+   "face": "etf_book_phase_first_year.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_phase_first_year.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": true,
+   "reads_faces": 1
+  },
+  {
    "face": "etf_book_phase_gate.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -71666,7 +71939,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 52
+   "reads_faces": 53
   },
   {
    "face": "etf_book_phase_gate_horizon_grid.json",
@@ -71857,7 +72130,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 117
+   "reads_faces": 119
   },
   {
    "face": "etf_book_pre2020_voltarget.json",
@@ -71943,7 +72216,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 42
+   "reads_faces": 44
   },
   {
    "face": "etf_book_premium_leak.json",
@@ -71958,7 +72231,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 108
+   "reads_faces": 110
   },
   {
    "face": "etf_book_premium_line_class.json",
@@ -72096,6 +72369,23 @@
    "reads_faces": 9
   },
   {
+   "face": "etf_book_rebal10_capacity.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_rebal10_capacity.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": true,
+   "reads_faces": 0
+  },
+  {
    "face": "etf_book_rebal_adoption.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -72116,6 +72406,53 @@
    "reads_faces": 8
   },
   {
+   "face": "etf_book_rebal_capacity.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_rebal_capacity.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 1
+  },
+  {
+   "face": "etf_book_rebalance_convention_bias.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
+   "face": "etf_book_rebalance_cost_price.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 0
+  },
+  {
    "face": "etf_book_rebalance_permission.json",
    "kind": "BAR_ONLY",
    "pin_keys": [],
@@ -72130,7 +72467,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 98
+   "reads_faces": 100
   },
   {
    "face": "etf_book_recovery_wait.json",
@@ -72233,6 +72570,23 @@
    "self_heals": true,
    "chain_driven": true,
    "reads_faces": 88
+  },
+  {
+   "face": "etf_book_rolling_excess_shape.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_delivery_arm_excess.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": true,
+   "reads_faces": 2
   },
   {
    "face": "etf_book_rule_k_topup.json",
@@ -72510,7 +72864,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": false,
-   "reads_faces": 0
+   "reads_faces": 6
   },
   {
    "face": "etf_book_sleeve_cap.json",
@@ -72660,7 +73014,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 66
+   "reads_faces": 68
   },
   {
    "face": "etf_book_survivor_bound.json",
@@ -72693,6 +73047,23 @@
    "writer_has_check": true,
    "writer_says_stale": false,
    "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 1
+  },
+  {
+   "face": "etf_book_survivorship_probe.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/etf_book_survivorship_probe.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
    "chain_driven": false,
    "reads_faces": 1
   },
@@ -72878,7 +73249,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 67
+   "reads_faces": 69
   },
   {
    "face": "etf_book_tearsheet.json",
@@ -73374,6 +73745,21 @@
    "self_heals": false,
    "chain_driven": true,
    "reads_faces": 72
+  },
+  {
+   "face": "etf_book_voltarget_dial.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [],
+   "n_writers": 0,
+   "writer_has_check": false,
+   "writer_says_stale": false,
+   "self_heals": false,
+   "chain_driven": false,
+   "reads_faces": 1
   },
   {
    "face": "etf_book_voltarget_lag.json",
@@ -74280,14 +74666,14 @@
     "scripts/defensive_ruler_decision_impact.py",
     "scripts/defensive_ruler_flip_subperiods.py",
     "scripts/etf_book_bond_bear_stress.py",
-    "scripts/etf_book_holder_patience.py"
+    "scripts/etf_book_delivery_arm_excess.py"
    ],
-   "n_writers": 8,
+   "n_writers": 10,
    "writer_has_check": true,
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 104
+   "reads_faces": 108
   },
   {
    "face": "etf_paper_marks.json",
@@ -74430,7 +74816,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 2
+   "reads_faces": 3
   },
   {
    "face": "etf_premium_sina_probe.json",
@@ -74607,7 +74993,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 43
+   "reads_faces": 45
   },
   {
    "face": "etf_sign_stability.json",
@@ -75956,7 +76342,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 42
+   "reads_faces": 44
   },
   {
    "face": "futures_contracts_refresh.json",
@@ -76036,7 +76422,7 @@
    "writer_says_stale": true,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 49
+   "reads_faces": 51
   },
   {
    "face": "futures_panel_provenance.json",
@@ -76053,7 +76439,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 42
+   "reads_faces": 44
   },
   {
    "face": "futures_sleeve_economics.json",
@@ -76823,7 +77209,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 44
+   "reads_faces": 46
   },
   {
    "face": "idx_fut_basis_wait.json",
@@ -77154,7 +77540,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 49
+   "reads_faces": 51
   },
   {
    "face": "idx_fut_carry_one_lot_ruler.json",
@@ -77191,7 +77577,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 82
+   "reads_faces": 84
   },
   {
    "face": "idx_fut_carry_pause_price.json",
@@ -77292,7 +77678,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": true,
-   "reads_faces": 112
+   "reads_faces": 114
   },
   {
    "face": "idx_fut_carry_roll_step_reversal.json",
@@ -79568,7 +79954,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 43
+   "reads_faces": 45
   },
   {
    "face": "paper_equity_recheck.json",
@@ -79888,7 +80274,7 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
-   "reads_faces": 57
+   "reads_faces": 59
   },
   {
    "face": "portfolio_blend_tournament_run1_void.json",
@@ -80428,7 +80814,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 48
+   "reads_faces": 50
   },
   {
    "face": "regime_deep_replay.json",
@@ -80556,7 +80942,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 80
+   "reads_faces": 82
   },
   {
    "face": "repo_capacity_at_size.json",
@@ -80637,6 +81023,23 @@
    "self_heals": false,
    "chain_driven": false,
    "reads_faces": 20
+  },
+  {
+   "face": "repo_year_end_cash.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/repo_year_end_cash.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
+   "reads_faces": 2
   },
   {
    "face": "resid_veto_pool_audit.json",
@@ -81587,6 +81990,23 @@
    "writer_says_stale": false,
    "self_heals": false,
    "chain_driven": false,
+   "reads_faces": 2
+  },
+  {
+   "face": "stock_industry_neutral_reversal.json",
+   "kind": "BAR_ONLY",
+   "pin_keys": [],
+   "bar_keys": [
+    "evidence_cutoff"
+   ],
+   "writers": [
+    "scripts/stock_industry_neutral_reversal.py"
+   ],
+   "n_writers": 1,
+   "writer_has_check": true,
+   "writer_says_stale": true,
+   "self_heals": true,
+   "chain_driven": false,
    "reads_faces": 1
   },
   {
@@ -82354,7 +82774,7 @@
    "writer_says_stale": true,
    "self_heals": true,
    "chain_driven": true,
-   "reads_faces": 46
+   "reads_faces": 48
   },
   {
    "face": "three_book_wallet_target_knob.json",

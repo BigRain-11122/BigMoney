@@ -3,7 +3,7 @@
   "moneyflow",
   "sina_mf"
  ],
- "generated": "2026-12-10T03:32:17",
+ "generated": "2026-12-11T06:21:18",
  "host": "bm-c",
  "lanes": [
   {
@@ -147,16 +147,16 @@
     {
      "key": "fresh_pairs",
      "path": "/fresh_pairs",
-     "value": 161
+     "value": 163
     }
    ],
    "face": "results/ah_panel_status.json",
    "host": "bm-c",
    "lane": "ah_panel",
    "names": {
-    "kind": "dict",
-    "n": 31,
-    "path": "/quarantined"
+    "kind": "list",
+    "n": 18,
+    "path": "/quarantine_released"
    },
    "names_cover_claims": [],
    "owner": "bm-a",
@@ -164,7 +164,7 @@
    "panel_files_here": 188,
    "tracked": false,
    "verdict": "NAMES_PARTIAL",
-   "why": "the receipt names 31 members at /quarantined while the number it quotes is universe_em_total=211; the named set is not the quoted set"
+   "why": "the receipt names 18 members at /quarantine_released while the number it quotes is universe_em_total=211; the named set is not the quoted set"
   },
   {
    "claim": {
@@ -261,16 +261,18 @@
    "lane": "repo",
    "names": {
     "kind": "list",
-    "n": 6,
+    "n": 11,
     "path": "/terms_planned"
    },
-   "names_cover_claims": [],
+   "names_cover_claims": [
+    "terms"
+   ],
    "owner": "bm-a",
    "panel": "data/repo_daily",
    "panel_files_here": 11,
    "tracked": true,
-   "verdict": "NAMES_PARTIAL",
-   "why": "the receipt names 6 members at /terms_planned while the number it quotes is terms=11; the named set is not the quoted set"
+   "verdict": "NAMES_IN_FACE",
+   "why": "the receipt lists 11 members at /terms_planned and that count is one of its own claims (terms), so the quoted number can be read member by member"
   },
   {
    "claim_fields": [],
@@ -304,7 +306,7 @@
     {
      "key": "coverage_total",
      "path": "/coverage_total",
-     "value": 1719
+     "value": 1716
     }
    ],
    "face": "results/etf_wide_update_status.json",
@@ -349,8 +351,8 @@
   "COUNT_CHECKED_TRACKED": 1,
   "COUNT_DISAGREES": 1,
   "COUNT_RECONCILED": 1,
-  "NAMES_IN_FACE": 1,
-  "NAMES_PARTIAL": 3,
+  "NAMES_IN_FACE": 2,
+  "NAMES_PARTIAL": 2,
   "NO_COVERAGE_CLAIM": 2,
   "NO_MEMBER_LAYOUT": 2
  }

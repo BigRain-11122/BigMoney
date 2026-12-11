@@ -1,7 +1,7 @@
 {
  "schema": "basis-timing-frames/v1",
- "generated": "2026-12-10T18:49:53+08:00",
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-11T02:28:39+08:00",
+ "evidence_cutoff": "2026-12-10",
  "rule": {
   "weight": "clamp((80-percentile)/60,0,1)",
   "window": 250,
@@ -18,102 +18,102 @@
  "identity_resid_pp": 1e-06,
  "products": {
   "IC": {
-   "days": 2400,
+   "days": 2401,
    "first": "2017-01-18",
-   "last": "2026-12-09",
-   "avg_weight": 0.4958,
+   "last": "2026-12-10",
+   "avg_weight": 0.4956,
    "carry_on_notional": {
-    "geo_pp": 10.270077262878674,
-    "arith_pp": 9.83125610359293,
-    "vol_pp": 3.2610525872626583,
+    "geo_pp": 10.265587446149404,
+    "arith_pp": 9.827161452987518,
+    "vol_pp": 3.2603984314855783,
     "excluded_roll_days": 22
    },
    "account": {
-    "geo_pp": 3.0687648262155864,
-    "arith_pp": 4.31504759363052,
-    "vol_pp": 16.046233559202022
+    "geo_pp": 3.0674673012665687,
+    "arith_pp": 4.313250405961369,
+    "vol_pp": 16.042891236129456
    },
    "constant_weight": {
-    "geo_pp": 1.018098786508248,
-    "arith_pp": 1.6900178198039961,
-    "vol_pp": 11.633505723261939
+    "geo_pp": 1.0692711868124594,
+    "arith_pp": 1.7399449302317676,
+    "vol_pp": 11.627322348250377
    },
    "bridge": {
-    "carry_arith_pp": 9.83125610359293,
-    "beta_arith_pp": -5.732137807030528,
-    "roll_gap_arith_pp": 0.21592797559318958,
-    "net_arith_pp": 4.31504759363052,
-    "residual_pp": -1.3214749285950234e-06,
-    "beta_level_arith_pp": 1.545719188950723,
-    "beta_cov_arith_pp": -7.277856995981251,
-    "corr_weight_index": -0.05354687267214703
+    "carry_arith_pp": 9.827161452987518,
+    "beta_arith_pp": -5.729750411025933,
+    "roll_gap_arith_pp": 0.21583804307524157,
+    "net_arith_pp": 4.313250405961369,
+    "residual_pp": -1.320924543080082e-06,
+    "beta_level_arith_pp": 1.5966185340124617,
+    "beta_cov_arith_pp": -7.326368945038395,
+    "corr_weight_index": -0.05390257446165655
    },
    "beta_alignment_null": {
-    "actual_pp": -7.28,
+    "actual_pp": -7.33,
     "n_shifts": 250,
-    "median_pp": 2.42,
-    "p05_pp": -2.8,
-    "p95_pp": 6.69,
+    "median_pp": 2.34,
+    "p05_pp": -2.57,
+    "p95_pp": 6.81,
     "share_as_adverse": 0.0
    },
    "drag_pp": 1.25
   },
   "IM": {
-   "days": 1062,
+   "days": 1063,
    "first": "2022-07-25",
-   "last": "2026-12-09",
-   "avg_weight": 0.5266,
+   "last": "2026-12-10",
+   "avg_weight": 0.5261,
    "carry_on_notional": {
-    "geo_pp": 9.561146747480564,
-    "arith_pp": 9.190083301587729,
-    "vol_pp": 3.3826962381904884,
+    "geo_pp": 9.551735753828972,
+    "arith_pp": 9.181437879855284,
+    "vol_pp": 3.3811514096948367,
     "excluded_roll_days": 18
    },
    "account": {
-    "geo_pp": 1.0132107802862222,
-    "arith_pp": 2.648703631716083,
-    "vol_pp": 18.095923682557142
+    "geo_pp": 1.0122528106876194,
+    "arith_pp": 2.6462119067568013,
+    "vol_pp": 18.087402685661306
    },
    "constant_weight": {
-    "geo_pp": -0.5250613231403078,
-    "arith_pp": 0.49424296002522816,
-    "vol_pp": 14.297297198585976
+    "geo_pp": -0.3927399942522336,
+    "arith_pp": 0.6246709599757564,
+    "vol_pp": 14.279734448476091
    },
    "bridge": {
-    "carry_arith_pp": 9.190083301587729,
-    "beta_arith_pp": -7.364629039457871,
-    "roll_gap_arith_pp": 0.8232483886001214,
-    "net_arith_pp": 2.648703631716083,
-    "residual_pp": -9.80986103460424e-07,
-    "beta_level_arith_pp": 0.04440347925841351,
-    "beta_cov_arith_pp": -7.409032518716284,
-    "corr_weight_index": -0.04605245136312269
+    "carry_arith_pp": 9.181437879855284,
+    "beta_arith_pp": -7.35770088419968,
+    "roll_gap_arith_pp": 0.8224739310379388,
+    "net_arith_pp": 2.6462119067568013,
+    "residual_pp": -9.800632581047353e-07,
+    "beta_level_arith_pp": 0.18683368265982106,
+    "beta_cov_arith_pp": -7.544534566859501,
+    "corr_weight_index": -0.04688949383213617
    },
    "beta_alignment_null": {
-    "actual_pp": -7.41,
+    "actual_pp": -7.54,
     "n_shifts": 250,
-    "median_pp": 2.83,
-    "p05_pp": -4.53,
-    "p95_pp": 10.72,
-    "share_as_adverse": 0.004
+    "median_pp": 2.7,
+    "p05_pp": -4.37,
+    "p95_pp": 11.09,
+    "share_as_adverse": 0.008
    },
-   "drag_pp": 1.64
+   "drag_pp": 1.63
   }
  },
  "verdicts": {
   "IC": {
    "word": "THE_BETA_ALIGNMENT_EATS_THE_CARRY",
-   "why": "carry 10.27% vs account 3.07% (7.20pp): the rule holds 0.4958 average weight but its exposure covaries -7.28pp/yr with the index, corr(w, r_i)=-0.054, and only 0.0% of 250 shifted copies of its own weight series are as adverse (p<0.004)"
+   "why": "carry 10.27% vs account 3.07% (7.20pp): the rule holds 0.4956 average weight but its exposure covaries -7.33pp/yr with the index, corr(w, r_i)=-0.054, and only 0.0% of 250 shifted copies of its own weight series are as adverse (p<0.004)"
   },
   "IM": {
    "word": "THE_BETA_ALIGNMENT_EATS_THE_CARRY",
-   "why": "carry 9.56% vs account 1.01% (8.55pp): the rule holds 0.5266 average weight but its exposure covaries -7.41pp/yr with the index, corr(w, r_i)=-0.046, and only 0.4% of 250 shifted copies of its own weight series are as adverse (p=0.004)"
+   "why": "carry 9.55% vs account 1.01% (8.54pp): the rule holds 0.5261 average weight but its exposure covaries -7.54pp/yr with the index, corr(w, r_i)=-0.047, and only 0.8% of 250 shifted copies of its own weight series are as adverse (p=0.008)"
   }
  },
  "verdict": "THE_BETA_ALIGNMENT_EATS_THE_CARRY",
  "hedge_breakeven_pp": {
   "IC": 7.2,
-  "IM": 8.55
+  "IM": 8.54
  },
  "what_this_does_not_claim": "the hedged container does not exist here: the carry frame strips beta for free. hedge_breakeven_pp is the ceiling on what a real hedge (borrow, tracking error, a second leg's cost) may pay, not a quote for one."
 }

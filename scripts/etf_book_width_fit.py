@@ -415,7 +415,7 @@ def same_rule(g, live_row):
     if out["status"] == "SAME_VERDICT":
         out["sentence"] = (
             "同一条规矩（单名冲击 ≤ %.2f%% ADV）分别读两本书：闸的 %d 只 %.4f%% → %s，"
-            "本册的 %d 只 %.4f%% → %s —— **结论相同**。所以那 1/%d 的重合差不改今天的判断："
+            "本册的 %d 只 %.4f%% → %s —— **结论相同**。所以那 1/%d 的重合差不改这张单的判断："
             "闸拒的和本册被拒的是同一件事（每名买太多），要改的是宽度或单子大小，不是名册。"
             % (line, len(g.get("live_picks") or []) or 5, impact_gate,
                "过线" if gate_fits else "不过线",

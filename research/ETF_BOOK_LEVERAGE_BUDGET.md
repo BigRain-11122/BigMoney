@@ -3,41 +3,41 @@
 <!-- ETF-BOOK-LEVERAGE-BUDGET:BEGIN -->
 **verdict** `THE_BOOK_ALREADY_RUNS_ABOVE_ITS_TARGET`
 
-the published book delivers 10.44% vol against an 8% target (2.44 pp over) with the sizing rule capped at 1.00x -- there is no gap for leverage to close, only an overshoot for it to deepen.
+the published book delivers 10.44% vol against an 8% target (2.43 pp over) with the sizing rule capped at 1.00x -- there is no gap for leverage to close, only an overshoot for it to deepen.
 
 r2198 printed 'reaching 8% would take 1.31x leverage'. Two things are worth separating: the 1.31x belongs to the MIXED wallet (its 6.12% vol), not to this book, which runs at 10.44% vol on its own; and the production sizing rule is cap=1.0, so it can only lever down. This face prices both: what the rule could do at a higher cap, and what the mixed wallet's 1.31x costs to fund.
 
-generated 2026-12-10T16:27:47+08:00 | cutoff 2026-12-09 | borrow rate 6%/yr | target 8%
+generated 2026-12-11T08:15:04+08:00 | cutoff 2026-12-10 | borrow rate 6%/yr | target 8%
 
 | cap | gross cagr | gross Sharpe | net cagr | net Sharpe | net vol | net maxDD | financing pp | leverage days | max scale |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1.00x | 10.52% | 1.011 | 10.52% | 1.011 | 10.44% | -9.86% | 0.00 | 0.0% | 1.00 |
-| 1.25x | 10.77% | 1.014 | 10.63% | 1.002 | 10.66% | -9.86% | 0.14 | 15.5% | 1.25 |
-| 1.50x | 10.81% | 1.008 | 10.63% | 0.993 | 10.76% | -9.92% | 0.18 | 15.5% | 1.50 |
-| 2.00x | 10.81% | 1.008 | 10.63% | 0.993 | 10.76% | -9.92% | 0.18 | 15.5% | 1.50 |
+| 1.00x | 10.43% | 1.004 | 10.43% | 1.004 | 10.44% | -9.86% | 0.00 | 0.0% | 1.00 |
+| 1.25x | 10.69% | 1.007 | 10.55% | 0.995 | 10.65% | -9.86% | 0.14 | 15.5% | 1.25 |
+| 1.50x | 10.73% | 1.001 | 10.55% | 0.986 | 10.76% | -9.92% | 0.18 | 15.5% | 1.50 |
+| 2.00x | 10.73% | 1.001 | 10.55% | 0.986 | 10.76% | -9.92% | 0.18 | 15.5% | 1.50 |
 
 `cap 1.00x` is the published book (the sizing rule may only de-lever). Its reconciliation against `book_pair_blend.load_etf()` is 0.0 -- zero means this face rebuilds the parent exactly and only adds the leverage question.
 
 ### where the 1.31x actually lives
 
-r2198's `1.31x` is the **mixed wallet** (ETF 65% / convertible 35% / carry 0%), not this book. That face already prints what the mix earns rescaled to 8% vol, gross of borrowing: **9.11%** a year for 1.3078x leverage. Charge the leverage a 6% funding rate and it becomes:
+r2198's `1.31x` is the **mixed wallet** (ETF 65% / convertible 35% / carry 0%), not this book. That face already prints what the mix earns rescaled to 8% vol, gross of borrowing: **9.05%** a year for 1.3078x leverage. Charge the leverage a 6% funding rate and it becomes:
 
 | reading | cagr | vol | Sharpe |
 |---|---:|---:|---:|
-| the mix as published | 6.89% | 6.12% | 1.121 |
-| same mix at 1.3078x, gross (parent's own number) | 9.11% | 8.00% | 1.139 |
-| same mix at 1.3078x, net of 1.85 pp financing | 7.26% | 8.00% | 0.908 |
+| the mix as published | 6.85% | 6.12% | 1.114 |
+| same mix at 1.3078x, gross (parent's own number) | 9.05% | 8.00% | 1.132 |
+| same mix at 1.3078x, net of 1.85 pp financing | 7.21% | 8.00% | 0.901 |
 
-the middle row is not quite the parent's arithmetic: it prints 9.1100% for the 8% rescale while 6.8940% x 1.3078x = 9.0160%, and Sharpe therefore reads 1.139 rather than 1.121. The gap (0.09 pp) is the parent's, printed here so a reader who multiplies the two numbers is not left thinking they made a mistake; the net row uses the parent's printed number, because that is the one the reader was handed.
+the middle row is not quite the parent's arithmetic: it prints 9.0549% for the 8% rescale while 6.8527% x 1.3078x = 8.9620%, and Sharpe therefore reads 1.132 rather than 1.114. The gap (0.09 pp) is the parent's, printed here so a reader who multiplies the two numbers is not left thinking they made a mistake; the net row uses the parent's printed number, because that is the one the reader was handed.
 
-**LEVERAGE_TO_THE_TARGET_COSTS_MORE_SHARPE_THAN_IT_BUYS_VOL** -- buying the last 1.88 pp of volatility pays 0.37 pp of CAGR and costs 0.213 of Sharpe. The borrowed rupee is dearer than the risk it buys.
+**LEVERAGE_TO_THE_TARGET_COSTS_MORE_SHARPE_THAN_IT_BUYS_VOL** -- buying the last 1.88 pp of volatility pays 0.36 pp of CAGR and costs 0.213 of Sharpe. The borrowed rupee is dearer than the risk it buys.
 
 annualised rates are added linearly: a 1.3078x book pays 0.3078 of a 6% rate on its borrowed share; a real margin account has haircuts and roll rules this does not model
 
 ### what the numbers say
 
 - the published book runs at 10.44% vol against an 8% target, i.e. 2.44 pp OVER it, not under. An overshoot with a rule that can only de-lever means the 60-bar estimate ran low exactly when vol was rising: the cap cannot correct a book that is already too risky
-- raising the cap does almost nothing: the best levered arm (cap_1.25) adds 0.22 pp of vol, 0.25 pp/yr of gross CAGR, 0.11 pp of net CAGR, and its Sharpe is 1.002 vs the published 1.011. Drawdown does not move at all (-9.86% in every arm) -- this face does not locate which days set that figure, so it states the fact and leaves the explanation open rather than inventing one
+- raising the cap does almost nothing: the best levered arm (cap_1.25) adds 0.22 pp of vol, 0.25 pp/yr of gross CAGR, 0.11 pp of net CAGR, and its Sharpe is 0.995 vs the published 1.004. Drawdown does not move at all (-9.86% in every arm) -- this face does not locate which days set that figure, so it states the fact and leaves the explanation open rather than inventing one
 - levered decisions are rare by construction: the cap only binds in calm windows, and even at 2.00x the book is levered on 15.5% of days, never above 1.50x -- which is why the 1.50x and 2.00x rows are identical. A cap nobody reaches is not a setting, it is a ceiling that never binds
 
 ### what this face refuses to hide

@@ -1,21 +1,21 @@
 # Which day is this NAV from?
 
-board session: 2026-12-09 · rows with a price: 7 · minimum move that can date a row: 1.0%
+board session: 2026-12-10 · rows with a price: 41 · minimum move that can date a row: 1.0%
 
 ## Verdict
 
-- ALL: CANNOT_VERIFY -- only 1 rows moved >= 1.0%
+- ALL: BOTH_CURRENT -- 12/12 on today's path in both sources
 - TICKET: EVERY_LEG_DATED -- 0/5 dated; 5 undecidable (price barely moved: 512040, 159209, 510100, 159207, 159758)
 
-## The legs on the ticket (TICKET-2026-12-09.json)
+## The legs on the ticket (TICKET-2026-12-10.json)
 
 | leg | class | amount CNY | board | sina | source date | board t | sina t | move% | status |
 |---|---|---|---|---|---|---|---|---|---|
-| 512040 | equity | 80377.6 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-09 | n/a | n/a | -0.49 | UNDECIDABLE |
-| 159209 | equity | 80358.6 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-09 | n/a | n/a | -0.37 | UNDECIDABLE |
-| 510100 | equity | 80357.7 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-09 | n/a | n/a | 0.07 | UNDECIDABLE |
-| 159207 | equity | 80388.0 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-09 | n/a | n/a | -0.73 | UNDECIDABLE |
-| 159758 | equity | 80329.2 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-09 | n/a | n/a | -0.58 | UNDECIDABLE |
+| 512040 | equity | 80341.8 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-10 | n/a | n/a | 0.41 | UNDECIDABLE |
+| 159209 | equity | 80368.2 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-10 | n/a | n/a | 0.55 | UNDECIDABLE |
+| 510100 | equity | 80205.6 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-10 | n/a | n/a | 0.17 | UNDECIDABLE |
+| 159207 | equity | 80360.0 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-10 | n/a | n/a | 0.57 | UNDECIDABLE |
+| 159758 | equity | 80418.0 | NO_DATA (board has no row) | UNDECIDABLE | 2026-12-10 | n/a | n/a | 0.88 | UNDECIDABLE |
 
 A leg marked `UNDECIDABLE` is one whose price barely moved: its NAV cannot be
 placed on either day from price alone, which is a refusal, not a clean bill.
@@ -27,7 +27,7 @@ denominator for that leg is unproven on this face.
 
 | group | rows | decidable | board SAME | board PREV | board beyond: capped | beyond: agreed | beyond: sources disagree | sina SAME | sina PREV | sina missing |
 |---|---|---|---|---|---|---|---|---|---|---|
-| all tickers | 7 | 1 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
+| all tickers | 41 | 12 | 12 | 0 | 0 | 0 | 0 | 12 | 0 | 1 |
 | r2212 gap set | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 Legend: SAME_SESSION = the number sits on today's close path; PREV_SESSION = it

@@ -8,7 +8,7 @@ ticket `TICKET-2026-12-10.json` | evidence cutoff 2026-12-10 | decision date 202
 |---|---|---|---|---|
 | baseline_published | 0.456630 | +5.45 | circular | the construction the ticket was priced from (k == k_now by identity) |
 | window | 0.411747 | +0.96 | path | measured on 406 bars |
-| universe | 0.431646 | +2.95 | path | measured on 1681 bars |
+| universe | 0.431646 | +2.95 | path | measured on 1682 bars |
 | window_x_universe | 0.402137 | +0.00 | path | measured on 406 bars |
 | denominator | 0.291915 | -11.02 | static | static composition, not a path: only comparable with the path rows because it is divided by covered weight |
 

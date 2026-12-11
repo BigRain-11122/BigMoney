@@ -20,8 +20,8 @@ If the right column is all zeros this is not a fit: **k = beta_target / beta**.
 |---|---|---|---|
 | common|all | window | 0.411747 | 406 |
 | common|graded | window_x_universe | 0.402137 | 406 |
-| full|all | baseline_published | 0.456630 | 1681 |
-| full|graded | universe | 0.431646 | 1681 |
+| full|all | baseline_published | 0.456630 | 1682 |
+| full|graded | universe | 0.431646 | 1682 |
 
 | effect | k | pp | CNY on 1,000,000 |
 |---|---|---|---|
@@ -46,4 +46,4 @@ If the right column is all zeros this is not a fit: **k = beta_target / beta**.
 - whether a longer window is the RIGHT window: this face only prices the knob, it does not elect one (r1446's caliber prereg)
 - the floor's own drift as the window slides: today's 306 bars end 2026-10-14, so the floor will be re-issued on a different stretch next month
 
-_evidence cutoff 2026-12-09_
+_evidence cutoff 2026-12-10_

@@ -1,93 +1,156 @@
 {
  "schema": "panel_consumer_staleness/v1",
- "generated": "2026-12-10T17:36:00",
- "generated_epoch": 1796895360,
- "evidence_cutoff": "2026-12-09",
- "daily_lane_tail": "2026-12-09",
+ "generated": "2026-12-11T08:19:44",
+ "generated_epoch": 1796948384,
+ "evidence_cutoff": "2026-12-10",
+ "daily_lane_tail": "2026-12-10",
  "n_daily_files": 1724,
  "panel_module": {
   "path": "scripts/etf_composite_pf.py",
   "sha256": "ab0f8cae3607589922bbd033e6195755fa2bd11aa6547c5ac68eff7d48ad0a43"
  },
  "coverage": {
-  "consumers_scanned": 267,
-  "consumers_with_check": 131,
-  "consumers_without_check": 136,
-  "asked_and_answered": 119,
-  "stale_named_by_a_chain_leg": 4,
+  "consumers_scanned": 278,
+  "consumers_with_check": 141,
+  "consumers_without_check": 137,
+  "asked_and_answered": 129,
+  "stale_named_by_a_chain_leg": 0,
   "unlabeled_named_by_a_chain_leg": 0,
-  "elapsed_sec": 124.4,
+  "elapsed_sec": 143.3,
   "per_check_budget_sec": 45,
   "total_budget_sec": 480
  },
  "buckets": {
+  "stale": 14,
   "timeout": 12,
-  "ok": 111,
-  "unlabeled": 1,
-  "stale": 7
+  "ok": 112,
+  "unlabeled": 3
  },
  "stale": [
   {
-   "script": "scripts/etf_book_curve_publish.py",
+   "script": "scripts/bench_cash_window_sensitivity.py",
+   "rc": 1,
+   "sec": 38.2,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "- STALE: face is priced on 2026-12-09, panel now ends 2026-12-10",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/daily_twin_agreement_census.py",
+   "rc": 3,
+   "sec": 0.8,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE 159901 AGREE_OVERLAP/1680 bars -> AGREE_OVERLAP/1681 bars ; 159915 AGREE_OVERLAP/1680 bars -> AGREE_OVERLAP/1681 bars ; 159919 AGREE_OVERLAP/1681 bars -> AGREE_OVERLAP/1682 bars ; 159920 AGREE_O",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/defensive_ruler_flip_subperiods.py",
+   "rc": 3,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE: source bytes moved: results/etf_nobond_vt.json",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_entry_window_yield.py",
+   "rc": 1,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "- STALE: face cutoff 2026-12-09 != panel last bar 2026-12-10",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_instrument_concentration.py",
+   "rc": 1,
+   "sec": 0.9,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "- STALE upstream etf_nobond_vt.json bytes moved (a081cce6e93be8e5 -> 99da25a49fe76acd)",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_k_identity_bar.py",
    "rc": 3,
    "sec": 0.1,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE: published face results/etf_nobond_vt.json moved under this curve",
-   "named_by_chain": true
+   "line": "STALE newest ticket moved: TICKET-2026-12-09.json -> TICKET-2026-12-10.json",
+   "named_by_chain": false
   },
   {
-   "script": "scripts/etf_book_free_day_leverage.py",
+   "script": "scripts/etf_book_losing_odds.py",
    "rc": 3,
-   "sec": 1.4,
+   "sec": 0.9,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE face cutoff 2026-12-08 behind the production card's bar 2026-12-09 -- rerun `run`",
-   "named_by_chain": true
-  },
-  {
-   "script": "scripts/etf_book_lag_yearbook.py",
-   "rc": 3,
-   "sec": 1.3,
-   "bucket": "stale",
-   "word": "stale",
-   "line": "STALE face cutoff 2026-12-08 behind the production card's bar 2026-12-09 -- rerun `run`",
-   "named_by_chain": true
+   "line": "STALE face priced bar 2026-12-09, results/etf_nobond_vt.json carries 2026-12-10 -- re-derive, this face is behind the panel it is built on",
+   "named_by_chain": false
   },
   {
    "script": "scripts/etf_book_name_leave_one_out.py",
    "rc": 0,
-   "sec": 1.2,
+   "sec": 0.9,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE: face priced on 2026-12-08, panel tail is 2026-12-09 -- run this writer",
+   "line": "STALE: face priced on 2026-12-08, panel tail is 2026-12-10 -- run this writer",
    "named_by_chain": false
   },
   {
-   "script": "scripts/etf_book_year_gate.py",
-   "rc": 2,
-   "sec": 1.4,
+   "script": "scripts/etf_book_universe_leg_impact.py",
+   "rc": 3,
+   "sec": 1.1,
    "bucket": "stale",
    "word": "stale",
-   "line": "stale: gate panel is on 2026-12-09 while the official calendar expects 2026-12-10",
-   "named_by_chain": true
+   "line": "STALE: panel 2026-12-09 behind daily lane 2026-12-10 -- re-run derive()",
+   "named_by_chain": false
   },
   {
-   "script": "scripts/etf_paper_marks.py",
+   "script": "scripts/etf_book_width_impact_toll.py",
+   "rc": 1,
+   "sec": 1.0,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "CHECK FAILED: ladder toll moved (STALE); rung-3 ticket moved (STALE); cutoff vs ladder face",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_class_label_audit.py",
    "rc": 3,
    "sec": 1.0,
    "bucket": "stale",
    "word": "stale",
-   "line": "STALE ledger bytes moved since this face was written (655c0baed021 -> 32f46146652a)",
+   "line": "STALE FACE_BEHIND_INPUT data/basic/etf_list.csv or data/daily moved since this face was written",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_paper_marks.py",
+   "rc": 3,
+   "sec": 0.7,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE ledger bytes moved since this face was written (655c0baed021 -> 3738d0455b4b)",
    "named_by_chain": false
   },
   {
    "script": "scripts/etf_robust_grid_books.py",
    "rc": 0,
-   "sec": 1.4,
+   "sec": 1.0,
    "bucket": "stale",
    "word": "stale",
    "line": "STALE_PANEL: worst |mine - published| = 0.0620 > 0.002 -- the published grid was built on an earlier panel; this face re-ran on the live one. Cost arithmetic is verified from the drops instead (see a)",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/live_picks_tradability_audit.py",
+   "rc": 3,
+   "sec": 2.1,
+   "bucket": "stale",
+   "word": "stale",
+   "line": "STALE: cutoff 2026-12-09 -> 2026-12-10",
    "named_by_chain": false
   }
  ],
@@ -95,36 +158,36 @@
   {
    "script": "scripts/daily_panel_dedupe_census.py",
    "rc": 1,
-   "sec": 2.7,
+   "sec": 2.6,
    "bucket": "unlabeled",
    "word": "",
-   "line": "consumers.counts published={'MENTIONS_ONLY': 1179, 'SINGLE_FILE': 94, 'GLOB_DEDUPES': 5, 'GLOB_NO_DEDUPE': 44, 'PER_FILE_WRITER': 20} fresh={'MENTIONS_ONLY': 1189, 'SINGLE_FILE': 94, 'GLOB_DEDUPES': 5",
+   "line": "consumers.counts published={'MENTIONS_ONLY': 1179, 'SINGLE_FILE': 94, 'GLOB_DEDUPES': 5, 'GLOB_NO_DEDUPE': 44, 'PER_FILE_WRITER': 20} fresh={'MENTIONS_ONLY': 1198, 'SINGLE_FILE': 94, 'GLOB_DEDUPES': 5",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_bootstrap_ci.py",
+   "rc": 3,
+   "sec": 0.9,
+   "bucket": "unlabeled",
+   "word": "",
+   "line": "- sharpe does not match the reference face at the same cutoff",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_universe_leg_audit.py",
+   "rc": 3,
+   "sec": 11.4,
+   "bucket": "unlabeled",
+   "word": "",
+   "line": "- laggards moved: {'sh512390': '2026-09-04', 'sh530080': '2026-11-12', 'sz159528': '2026-11-18', 'sh563280': '2026-11-23', 'sh512970': '2026-12-02', 'sz159336': '2026-12-07'} -> {'sh512390': '2026-09-",
    "named_by_chain": false
   }
  ],
  "timeout": [
   {
-   "script": "scripts/bench_cash_window_sensitivity.py",
-   "rc": null,
-   "sec": 45.4,
-   "bucket": "timeout",
-   "word": "timeout",
-   "line": "no answer in 45s (a check that costs a run)",
-   "named_by_chain": false
-  },
-  {
    "script": "scripts/bench_defensive_sleeve_vehicle.py",
    "rc": null,
-   "sec": 45.4,
-   "bucket": "timeout",
-   "word": "timeout",
-   "line": "no answer in 45s (a check that costs a run)",
-   "named_by_chain": false
-  },
-  {
-   "script": "scripts/defensive_ruler_flip_subperiods.py",
-   "rc": null,
-   "sec": 45.4,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -133,7 +196,7 @@
   {
    "script": "scripts/etf_book_band_ruler.py",
    "rc": null,
-   "sec": 45.3,
+   "sec": 45.2,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -150,6 +213,15 @@
   },
   {
    "script": "scripts/etf_book_calendar_book.py",
+   "rc": null,
+   "sec": 45.1,
+   "bucket": "timeout",
+   "word": "timeout",
+   "line": "no answer in 45s (a check that costs a run)",
+   "named_by_chain": false
+  },
+  {
+   "script": "scripts/etf_book_cap_weight_path.py",
    "rc": null,
    "sec": 45.2,
    "bucket": "timeout",
@@ -169,7 +241,7 @@
   {
    "script": "scripts/etf_book_fill_feasibility.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.1,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -187,7 +259,7 @@
   {
    "script": "scripts/etf_book_grid_ladder.py",
    "rc": null,
-   "sec": 45.2,
+   "sec": 45.1,
    "bucket": "timeout",
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
@@ -201,6 +273,15 @@
    "word": "timeout",
    "line": "no answer in 45s (a check that costs a run)",
    "named_by_chain": true
+  },
+  {
+   "script": "scripts/etf_book_rebal_capacity.py",
+   "rc": null,
+   "sec": 45.1,
+   "bucket": "timeout",
+   "word": "timeout",
+   "line": "no answer in 45s (a check that costs a run)",
+   "named_by_chain": false
   },
   {
    "script": "scripts/etf_book_skip_the_exit.py",
@@ -284,6 +365,7 @@
   "scripts/etf_book_production.py",
   "scripts/etf_book_raise_arm_noise.py",
   "scripts/etf_book_rank_ladder_width.py",
+  "scripts/etf_book_rebal10_capacity.py",
   "scripts/etf_book_resid_repair.py",
   "scripts/etf_book_rule_k_topup.py",
   "scripts/etf_book_seat_hold.py",
@@ -358,5 +440,5 @@
   "named_by_chain only means the chain text mentions that script; whether it is named as a reader or a writer is Tools/chain_writer_audit.py's question",
   "budget-capped entries are printed as timeout/not_covered rather than dropped silently"
  ],
- "verdict": "UNLABELED_DRIFT_OR_DEFECT:1"
+ "verdict": "UNLABELED_DRIFT_OR_DEFECT:3"
 }

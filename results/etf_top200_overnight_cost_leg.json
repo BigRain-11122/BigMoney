@@ -1,8 +1,8 @@
 {
  "artifact": "etf_top200_overnight_cost_leg",
  "machine": "bm-c",
- "generated": "2026-12-10T18:02:33",
- "evidence_cutoff": "2026-12-09",
+ "generated": "2026-12-11T02:30:09",
+ "evidence_cutoff": "2026-12-10",
  "prereg": {
   "path": "research/PREREG-20261204-ETF-TOP200-OVERNIGHT-COST.md",
   "sha256": "6a62afc6e30e8c50aa281aea55658156bdb0fcd1ae2f0e37577178360fedc2c8",
@@ -17,7 +17,7 @@
  },
  "universe": {
   "symbols": 1706,
-  "sessions": 1681,
+  "sessions": 1682,
   "k": 200,
   "adv_win": 60
  },
@@ -26,7 +26,7 @@
   "mean_bp": -8.2503,
   "t": -2.647,
   "n": 329,
-  "p_one_sided": 0.021,
+  "p_one_sided": 0.017,
   "perm_n": 1000,
   "cost_rt_bp": 20.6202,
   "cost_n_sessions": 329,
@@ -54,7 +54,7 @@
  },
  "estimator_validity": {
   "valid": false,
-  "median_bp": 17.902,
+  "median_bp": 13.788,
   "threshold_bp": 5.0,
   "per_name_bp": {
    "sh563360.csv": 24.345,
@@ -63,15 +63,15 @@
    "511090.csv": 2.446,
    "sh511090.csv": 2.446,
    "sz159352.csv": 21.29,
-   "510300.csv": 12.241,
-   "sh510300.csv": 12.241,
-   "588000.csv": 20.715,
-   "sh588000.csv": 20.715
+   "510300.csv": 12.487,
+   "sh510300.csv": 12.487,
+   "sh513310.csv": 0.0,
+   "588000.csv": 20.899
   },
-  "why": "the estimator reads 17.90 bp on the 10 most liquid equity names -- a daily range, not a bid-ask; the cost arm cannot decide"
+  "why": "the estimator reads 13.79 bp on the 10 most liquid equity names -- a daily range, not a bid-ask; the cost arm cannot decide"
  },
  "verdict": "INDETERMINATE",
- "verdict_note": "INDETERMINATE_COST: the Corwin-Schultz estimator reads 17.90 bp on the 10 most liquid names (a daily range, not a bid-ask), so the cost arm cannot decide; the statistical legs (t/p) still read NO_EDGE, so the direction stays open at the statistical boundary and is NOT closed",
+ "verdict_note": "INDETERMINATE_COST: the Corwin-Schultz estimator reads 13.79 bp on the 10 most liquid names (a daily range, not a bid-ask), so the cost arm cannot decide; the statistical legs (t/p) still read NO_EDGE, so the direction stays open at the statistical boundary and is NOT closed",
  "claim": "confirmatory re-price of the r2457 cell: same tier, same four legs, only the cost input changes from an assumption to a measurement",
  "caveats": [
   "Corwin-Schultz is a proxy, not a quote tape; wide-range days read volatility as spread (p75 is the pessimistic bound, this cell uses the median).",

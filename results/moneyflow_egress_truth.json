@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T02:10:49",
+ "generated": "2026-12-10T22:13:10",
  "machine": "bm-c",
  "verdict": "EGRESS_LEVEL_BLOCK",
  "why": "every cell on 1 egress(es) (direct) refused: no local retry pays",
@@ -14,45 +14,45 @@
  },
  "panel": {
   "tail": "2026-11-20",
-  "expected": "2026-12-09",
-  "why": "panel tail 2026-11-20 < expected 2026-12-09 and 40 of 40 logged lines are source-failure verbs"
+  "expected": "2026-12-10",
+  "why": "panel tail 2026-11-20 < expected 2026-12-10 and 40 of 40 logged lines are source-failure verbs"
  },
  "matrix": {
   "clist_rank|push2|direct": {
    "ok": false,
-   "ms": 10720.7,
+   "ms": 7610.7,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "fflow_daykline|push2|direct": {
    "ok": false,
-   "ms": 123.4,
+   "ms": 50.9,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "stock_get|push2|direct": {
    "ok": false,
-   "ms": 135.2,
+   "ms": 71.6,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "clist_rank|push2his|direct": {
    "ok": false,
-   "ms": 69.5,
+   "ms": 671.7,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "fflow_daykline|push2his|direct": {
    "ok": false,
-   "ms": 62.4,
+   "ms": 217.8,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "stock_get|push2his|direct": {
    "ok": false,
-   "ms": 20018.3,
+   "ms": 720.7,
    "bytes": 0,
-   "verb": "URLError: <urlopen error _ssl.c:1015: The handshake operation timed out>"
+   "verb": "RemoteDisconnected: Remote end closed connection without response"
   }
  },
  "rule": "a cell is OK only if bytes came back; a closed local port is never listed as a failed egress (r2503); the panel ruler is read from results/lane_source_truth.json, not re-derived (r2386)"

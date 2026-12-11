@@ -6,16 +6,16 @@ session `2026-12-10` | ticket `TICKET-2026-12-09.json` | source `results\etf_boo
 
 | leg | sibling | index | today gap | history mean | sd | days | percentile | verdict |
 |---|---|---|---|---|---|---|---|---|
-| 510100 | 510050 上证50ETF华夏 | LBL:上证50ETF | 0.1275 pp | -65.5675 pp | 37.6835 | 1740 | 99.89 | NO_GAP |
+| 510100 | 510050 上证50ETF华夏 | LBL:上证50ETF | 0.1275 pp | -65.6673 pp | 37.7057 | 1741 | 100.0 | NO_GAP |
 
 ## 510100 -> 510050 (NO_GAP)
 
 today's gap is under the 0.5 pp materiality line: nothing to swap
 
-- window 2019-10-09..2026-12-09 (1740 common sessions), reconstructed gap mean -65.5675 pp, median -72.2744 pp, sd 37.6835 pp
-- today z = 1.743, percentile = 99.89, positive on 0% of sessions
-- half-split means -93.6224 pp / -37.5126 pp; last 250 sessions mean -2.3274 pp
-- NAV-base offset pinned today = 0.2178 pp (the raw close ratio level, 0.35 pp, is not a premium)
+- window 2019-10-09..2026-12-10 (1741 common sessions), reconstructed gap mean -65.6673 pp, median -72.412 pp, sd 37.7057 pp
+- today z = 1.745, percentile = 100.0, positive on 0% of sessions
+- half-split means -93.76 pp / -37.6069 pp; last 250 sessions mean -2.4413 pp
+- NAV-base offset pinned today = 0.3554 pp (the raw close ratio level, 0.48 pp, is not a premium)
 - 2 step(s) > 3.0 sd: 2023-02-13 +17.48pp, 2025-03-10 +69.75pp
 
 ## legs the sibling face could not price
