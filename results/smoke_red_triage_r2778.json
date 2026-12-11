@@ -1,0 +1,991 @@
+{
+ "source_ts": "2026-12-12T00:06:35",
+ "legs": 935,
+ "pass": 850,
+ "fail": 81,
+ "unverified": 4,
+ "counts": {
+  "EXCEPTION": 0,
+  "SUBCHAIN_FAILED": 1,
+  "CONTRADICTION": 10,
+  "STALE_OR_MISSING": 36,
+  "UNCLASSIFIED": 34
+ },
+ "rows": [
+  {
+   "leg": "product: carry roll-step reversal (is the roll-day step paid later)",
+   "subject": "is the roll-day step paid later",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE: panel moved (2026-12-10 -> 2026-12-11) -- rebuild this face"
+  },
+  {
+   "leg": "product: every index panel reaches the futures panel's last bar",
+   "subject": "product: every index panel reaches the futures panel's last bar",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "index tails={'sh000016': '2026-12-10', 'sh000300': '2026-12-11', 'sh000852': '2026-12-11', 'sh000905': '2026-12-11'} futures tail=2026-12-11 behind={'sh000016': '2026-12-10'} vendor tails={'sh000300': '2026-12-11', 'sh000852': '2026-12-11', 'sh000905': '2026-12-11'}(observed 2026-12-11)"
+  },
+  {
+   "leg": "product: etf_book_year_caliber (published reading re-derived, nothing renamed)",
+   "subject": "published reading re-derived, nothing renamed",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | CHECK_STALE"
+  },
+  {
+   "leg": "product: etf_book_holder_patience (every rule and window re-derived)",
+   "subject": "every rule and window re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 |   - upstream nobond_vt08 cagr 0.1142 != face-recorded 0.1143 (STALE)"
+  },
+  {
+   "leg": "product: etf_book_holder_patience_pre2020 (both windows re-derived)",
+   "subject": "both windows re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE (1 problem(s))"
+  },
+  {
+   "leg": "product: etf_book_phase_admission (verdicts re-derived from its rows)",
+   "subject": "verdicts re-derived from its rows",
+   "class": "UNCLASSIFIED",
+   "empty_detail": true,
+   "detail": "exit=3 | }"
+  },
+  {
+   "leg": "product: etf_book_start_grid (refusals and steps re-derived from its rows)",
+   "subject": "refusals and steps re-derived from its rows",
+   "class": "UNCLASSIFIED",
+   "empty_detail": true,
+   "detail": "exit=3 | }"
+  },
+  {
+   "leg": "product: etf_book_era_capacity (ceilings and the latest bar re-derived)",
+   "subject": "ceilings and the latest bar re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | {\"ok\": false, \"problems\": [\"STALE: this face was priced on panel bar 2026-12-10"
+  },
+  {
+   "leg": "product: etf_book_liquidity_select (capacity and verdict re-derived)",
+   "subject": "capacity and verdict re-derived",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=3 |   - the panel is on bar 2026-12-11, this face priced 2026-12-10"
+  },
+  {
+   "leg": "product: etf_book_liquidity_era (eras partition the window, verdict re-derived)",
+   "subject": "eras partition the window, verdict re-derived",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=3 |   - the panel is on bar 2026-12-11, this face priced 2026-12-10"
+  },
+  {
+   "leg": "product: etf_book_supply_gate_decision (verdict re-derived from receipts)",
+   "subject": "verdict re-derived from receipts",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | [supply_gate_decision] STALE 9/10  moved=sources -- the receipts or the size fac"
+  },
+  {
+   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "subject": "permission and lot words re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE: results/etf_book_year_gate/WRAPPER-GATE.json moved (2babebff83b0b7b2 -> 0"
+  },
+  {
+   "leg": "product: etf_book_year_line_reach (verdict word re-derived from its own cells)",
+   "subject": "verdict word re-derived from its own cells",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE: source face moved to 2026-12-11, this page is priced on 2026-12-10"
+  },
+  {
+   "leg": "product: etf_book_live_size_provenance (figures re-derived)",
+   "subject": "figures re-derived",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=1 | check: 11/12"
+  },
+  {
+   "leg": "product: etf_book_derisk_rule (verdicts, phases, mechanism and ruler re-derived)",
+   "subject": "verdicts, phases, mechanism and ruler re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=2 | derisk rule: CHECK FAIL: the panel moved under this face -- stale: it priced 202"
+  },
+  {
+   "leg": "product: etf_book_premium_persistence (every verdict re-derives)",
+   "subject": "every verdict re-derives",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=2 | [persistence] CHECK_FAIL ticket_session 2026-12-10 vs the ticket's own 2026-12-1"
+  },
+  {
+   "leg": "product: etf_book_premium_forward (every bucket re-derives)",
+   "subject": "every bucket re-derives",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=1 | 9 failure(s)"
+  },
+  {
+   "leg": "product: etf_book_size_rulers_decision (desk sentence re-derived)",
+   "subject": "desk sentence re-derived",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=1 |   MISMATCH receipt priced 'TICKET-2026-12-10.json', newest ticket is 'TICKET-202"
+  },
+  {
+   "leg": "product: etf_book_rebalance_permission (permission re-derived)",
+   "subject": "permission re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | [check] 5/6 OK | FAILED: stale receipt"
+  },
+  {
+   "leg": "product: etf_book_cut_order_gap (gap and consumers re-derived)",
+   "subject": "gap and consumers re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | [check] 7/9 OK | FAILED: stale receipt; sizing provenance"
+  },
+  {
+   "leg": "product: etf_book_decision_line (row re-derived from the receipts)",
+   "subject": "row re-derived from the receipts",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=1 |   row.sentence: on 2026-12-09 the ticket orders k=0.402137 under a permission of"
+  },
+  {
+   "leg": "product: etf_book_permission_persistence (lifetime re-derived)",
+   "subject": "lifetime re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=2 | STALE: this face is priced on the panel bar 2026-12-10 while the panel now ends"
+  },
+  {
+   "leg": "product: etf_book_floor_ledger (verdict re-derived from the receipts)",
+   "subject": "verdict re-derived from the receipts",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=2 | STALE: the ledger is priced on TICKET-2026-12-10.json while the newest ticket is"
+  },
+  {
+   "leg": "product: etf_book_calendar_distance (published distances re-derived)",
+   "subject": "published distances re-derived",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=1 | CHECK_FAIL: all_classes_published.distance_pp published=9.46 now=9.56"
+  },
+  {
+   "leg": "product: etf_book_concentration_levers (published arms re-derived)",
+   "subject": "published arms re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | [check] DRIFT STALE the quoted receipt moved: published 11.43 -> 11.4200"
+  },
+  {
+   "leg": "product: etf_book_admit_cost_ladder (quoted rungs and verdict re-derived)",
+   "subject": "quoted rungs and verdict re-derived",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=3 | [check] PROBLEMS | verdict=PASS_IS_A_COST_ASSUMPTION | n_arms=4 survivors_20bp=["
+  },
+  {
+   "leg": "product: etf_book_rebal_adoption (published cells and arithmetic re-derived)",
+   "subject": "published cells and arithmetic re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | [check] STALE results/etf_nobond_vt.json is now priced on 2026-12-11 but this re"
+  },
+  {
+   "leg": "product: etf_book_premium_leak (published premium and rank re-derived)",
+   "subject": "published premium and rank re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 |   - STALE: snapshot panel is 33 files (sha 7d5fc4139dc454f0) but this face was w"
+  },
+  {
+   "leg": "product: etf_label_census (does the board's name survive the board's prices)",
+   "subject": "does the board's name survive the board's prices",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=1 | selftest 21/23 FAIL"
+  },
+  {
+   "leg": "product: etf_label_census (face re-derived from its own pair table, ruler cross-checked)",
+   "subject": "face re-derived from its own pair table, ruler cross-checked",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the panel moved under 305 priced pair(s) and t"
+  },
+  {
+   "leg": "product: etf_alias_census (published families re-checked: clique, money arithmetic)",
+   "subject": "published families re-checked: clique, money arithmetic",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE: face bar 2026-12-10 is behind the settled lan"
+  },
+  {
+   "leg": "product: etf_alias_stability (published rates re-derived from the published rows)",
+   "subject": "published rates re-derived from the published rows",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | {\"artifact\": \"etf_alias_stability\", \"ok\": false, \"problems\": [\"STALE: face bar 2"
+  },
+  {
+   "leg": "product: etf_book_capacity_ticket (rungs re-derived from the gate face)",
+   "subject": "rungs re-derived from the gate face",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE face: shortfall re-derives to -846697.61, face"
+  },
+  {
+   "leg": "product: etf_book_ticket_band (face re-derives from the two source faces)",
+   "subject": "face re-derives from the two source faces",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the ticket results/etf_book_order/TICKET-2026-"
+  },
+  {
+   "leg": "product: chain contract-word audit (live column still matches its scripts)",
+   "subject": "live column still matches its scripts",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the chain's leg table changed since this face"
+  },
+  {
+   "leg": "product: etf_book_grid_floor (face and page re-derived, constant vs grid)",
+   "subject": "face and page re-derived, constant vs grid",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=3 |   cagr_floor_pct: face=12.37 recomputed=12.36"
+  },
+  {
+   "leg": "product: etf_book_cost_year_split (face and page re-derived, year by year)",
+   "subject": "face and page re-derived, year by year",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=3 |   page block disagrees with the face (re-run `run` to render it)"
+  },
+  {
+   "leg": "product: the book re-levers off its own decision grid (every phase re-derives)",
+   "subject": "every phase re-derives",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=1 | [check] STALE face cutoff 2026-12-10 is behind the ledger's last bar 2026-12-11"
+  },
+  {
+   "leg": "product: the ticket behind the page states the same two days (link walk)",
+   "subject": "link walk",
+   "class": "SUBCHAIN_FAILED",
+   "empty_detail": false,
+   "detail": "exit=1 | Summary: 493/494 PASS -- 1 FAIL"
+  },
+  {
+   "leg": "product: the discount subset sits on the ledger's own line (r1528)",
+   "subject": "r1528",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE FACE: priced before swap_stack, swap_units was rewritten -- re-derive (aso"
+  },
+  {
+   "leg": "product: etf_book_positions (position ledger and base divergence re-derived)",
+   "subject": "position ledger and base divergence re-derived",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE FACE: priced before swap_stack, swap_units was rewritten -- re-derive (aso"
+  },
+  {
+   "leg": "product: etf_book_forward ledger (exit-code contract)",
+   "subject": "exit-code contract",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=1 | SELFTEST FAILED"
+  },
+  {
+   "leg": "product: the paper puts today-words on the page's own day",
+   "subject": "product: the paper puts today-words on the page's own day",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "DAY_WORD_ON_ANOTHER_DAY | page 2026-12-11 | 0/1 day-word sections on that day | printed 29 lines under 16 headings | dates 53 checked 22/22 unmapped 7 unverifiable 0 | offenders=capacity_edge@2026-12-10"
+  },
+  {
+   "leg": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "subject": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the named holes differ from the holes the archives actually have; the last completed session is not the one the calendar allows; covering count does not follow the named holes"
+  },
+  {
+   "leg": "product: data lane freshness board agrees with the lanes and the calendar",
+   "subject": "product: data lane freshness board agrees with the lanes and the calendar",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "heat=2026-12-10==2026-12-11 heat_copy_on=bm-c heat_offhost=False zt=2026-12-10==2026-12-11 face_computed_on=bm-c here=bm-c expected=2026-12-10==2026-12-10 verdict=all_fresh counts={'retired': 1, 'in_sync': 15} auditable=15/16"
+  },
+  {
+   "leg": "product: the two adjudications on the sheet read the same panel",
+   "subject": "product: the two adjudications on the sheet read the same panel",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "phase=2026-12-10 gate=2026-12-11 named_on_sheet=True"
+  },
+  {
+   "leg": "product: etf_book_forward ledger (exit-code contract)",
+   "subject": "exit-code contract",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=1 | SELFTEST FAILED"
+  },
+  {
+   "leg": "product: paper_equity_recheck (every reader face still equals the ledger)",
+   "subject": "every reader face still equals the ledger",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "exit=1 |   PROBLEM R3 VOLATILITY-CE-01 is older than the bar (2026-12-11T06:19:57 < cutof"
+  },
+  {
+   "leg": "product: capital_union_decision (published union re-derives from the three faces)",
+   "subject": "published union re-derives from the three faces",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE face drifted: union, etf_book, face_cutoffs -- rerun to republish"
+  },
+  {
+   "leg": "product: year_concentration_money (published money face re-derives from YEAR-GATE)",
+   "subject": "published money face re-derives from YEAR-GATE",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE face behind its source: evidence_cutoff moved: 2026-12-10 -> 2026-12-11; s"
+  },
+  {
+   "leg": "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
+   "subject": "published cutoff still matches the panel frontier",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE panel moved: face cutoff 2026-12-10, panel reaches 2026-12-11 (sample 40 f"
+  },
+  {
+   "leg": "product: book_mix_resid_etf (published mix still equals its own grid and inputs)",
+   "subject": "published mix still equals its own grid and inputs",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | STALE: etf book moved 2026-12-10 -> 2026-12-11"
+  },
+  {
+   "leg": "product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
+   "subject": "published placebo re-derives, upstream unmoved",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=3 | check STALE: the resid series moved under the same cutoffs (n 74 -> 74, 2020-11-"
+  },
+  {
+   "leg": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
+   "subject": "published arms re-derive on the same engine",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "exit=1 | CHECK_FAILED: re-derivation differs on evidence_cutoff,universe"
+  },
+  {
+   "leg": "product: etf_book_capacity_slot_vs_sum (verdict and ledger re-derive)",
+   "subject": "verdict and ledger re-derive",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=2 | STALE: receipts moved under the face (sum_over_slot, rulers.sum, rulers.slot) --"
+  },
+  {
+   "leg": "product: etf_book_premium_swap (verdicts still re-derive from the ticket)",
+   "subject": "verdicts still re-derive from the ticket",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=2 | {\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-11 (this face was"
+  },
+  {
+   "leg": "product: etf_book_premium_choice (road arithmetic still re-derives)",
+   "subject": "road arithmetic still re-derives",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "exit=2 | {\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-11 (this face was"
+  },
+  {
+   "leg": "product: toll-ladder verdict is recomputable from the arm faces",
+   "subject": "product: toll-ladder verdict is recomputable from the arm faces",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "verdict=ORDERING_NEVER_CLEARS_ITS_BAND break_even=None rungs=5 spread@8bp=5.103 band=6.73"
+  },
+  {
+   "leg": "product: futures TSMOM face is current, capped and not an order",
+   "subject": "product: futures TSMOM face is current, capped and not an order",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "bar=2026-12-10 complete=2026-12-11 newest=2026-12-11 gross=3.0 stale=False lagging=[]"
+  },
+  {
+   "leg": "product: the adopted flip damper reaches the live shadow book",
+   "subject": "product: the adopted flip damper reaches the live shadow book",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the face was computed on ANOTHER panel (face 0d0b4698c767c16e vs panel 663af1651d38d1bd, same bar date -- rerun futures_tsmom_signal)"
+  },
+  {
+   "leg": "product: the carry split reproduces the ticket and stays ordered",
+   "subject": "product: the carry split reproduces the ticket and stays ordered",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the artifact itself records a failed identity check"
+  },
+  {
+   "leg": "product: three faces of one book price one panel, and the digest can move",
+   "subject": "product: three faces of one book price one panel, and the digest can move",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "three faces, 2 panels: ['419f29d59a95d613', '7931fad27ea84129']"
+  },
+  {
+   "leg": "product: the dashboard says which bar the three papers were priced on",
+   "subject": "product: the dashboard says which bar the three papers were priced on",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "verdict 'SAME_DAY' != reader 'DIFFERENT_DAYS'; ticket day '2026-12-10' != reader '2026-12-11'; page day '2026-12-10' != reader '2026-12-11'"
+  },
+  {
+   "leg": "product: the sleeve-gate answer survives a moved decision grid",
+   "subject": "product: the sleeve-gate answer survives a moved decision grid",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "judgements do not recompute from the published rows"
+  },
+  {
+   "leg": "product: the CEO page's sections each name the bar they were priced on",
+   "subject": "product: the CEO page's sections each name the bar they were priced on",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "section 'backtest_band' is behind the page and no chain leg re-runs it"
+  },
+  {
+   "leg": "product: a de-levered book is told apart from a well-timed one",
+   "subject": "product: a de-levered book is told apart from a well-timed one",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the verdict does not recompute from the published rows"
+  },
+  {
+   "leg": "product: a fixed fraction is only an adoption if it survives out of sample",
+   "subject": "product: a fixed fraction is only an adoption if it survives out of sample",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the verdict does not recompute from the published rows"
+  },
+  {
+   "leg": "product: the vol window is judged on more than one decision calendar",
+   "subject": "product: the vol window is judged on more than one decision calendar",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the verdict does not recompute from the published rows"
+  },
+  {
+   "leg": "product: the window grid's floor is the engine's, measured not assumed",
+   "subject": "product: the window grid's floor is the engine's, measured not assumed",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the verdict/position do not recompute from the published rows"
+  },
+  {
+   "leg": "product: the operator page prices the cash half on the sheet's own three rates",
+   "subject": "product: the operator page prices the cash half on the sheet's own three rates",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the page priced world 419f29d59a95d613, the sheet world 7931fad27ea84129, and the page does not say its faces span two panels"
+  },
+  {
+   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "subject": "product: the expectation table's rows name the ruler that priced each one",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "the stored verdict no longer recomputes"
+  },
+  {
+   "leg": "product: the row the operator reads has a full-window number in its full window column",
+   "subject": "product: the row the operator reads has a full-window number in its full window column",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "the stored verdict no longer recomputes"
+  },
+  {
+   "leg": "product: a gate that flips on the decision phase is not a gate",
+   "subject": "product: a gate that flips on the decision phase is not a gate",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "floor=0 top-2 drifted from the published verdict"
+  },
+  {
+   "leg": "product: the executable sheet is sized from the account it will trade, and every published face carries that same k",
+   "subject": "product: the executable sheet is sized from the account it will trade, and every published face carries that same k",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "the cut face does not name the book it sized off (face='rule_same_bar_outcome' ticket='rule'); the cut face sizes off k=0.402137 while the executed account book is k=0.401694"
+  },
+  {
+   "leg": "product: the page names the board session the premium section never captured",
+   "subject": "product: the page names the board session the premium section never captured",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "page does not date the next capture (2026-12-14)"
+  },
+  {
+   "leg": "product: what carrying the sibling costs per year is on the sheet",
+   "subject": "product: what carrying the sibling costs per year is on the sheet",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "nothing was swapped and the carry face does not say why its table is empty"
+  },
+  {
+   "leg": "product: the wallet's ladder and knob answer their contracts and print their verdicts",
+   "subject": "product: the wallet's ladder and knob answer their contracts and print their verdicts",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "ladder 18/18, knob 253/253, both pages print the verdict they derive"
+  },
+  {
+   "leg": "product: the 12-name ledger has its own whole-lot sheet",
+   "subject": "product: the 12-name ledger has its own whole-lot sheet",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "CHECK STALE: the ledger moved since this sheet was written"
+  },
+  {
+   "leg": "product: the rebal=10 arm is bought or refused at both capitals",
+   "subject": "product: the rebal=10 arm is bought or refused at both capitals",
+   "class": "STALE_OR_MISSING",
+   "empty_detail": false,
+   "detail": "STALE: face cutoff 2026-12-10, panel 2026-12-11"
+  },
+  {
+   "leg": "product: the year gate's verdict survives removing the calendar truncation",
+   "subject": "product: the year gate's verdict survives removing the calendar truncation",
+   "class": "CONTRADICTION",
+   "empty_detail": false,
+   "detail": "CHECK FAILED: repro gate failed ({'tolerance': 5e-05, 'max_abs_drift': 0.006344, 'passed': False})"
+  },
+  {
+   "leg": "product: the dropped legs' forward hold rate is on the page",
+   "subject": "product: the dropped legs' forward hold rate is on the page",
+   "class": "UNCLASSIFIED",
+   "empty_detail": false,
+   "detail": "CHECK FAILED: 159758 前向实持重算不等：面 1 vs 盘 2"
+  }
+ ],
+ "fix_order": [
+  {
+   "class": "SUBCHAIN_FAILED",
+   "leg": "product: the ticket behind the page states the same two days (link walk)",
+   "detail": "exit=1 | Summary: 493/494 PASS -- 1 FAIL"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: etf_book_premium_persistence (every verdict re-derives)",
+   "detail": "exit=2 | [persistence] CHECK_FAIL ticket_session 2026-12-10 vs the ticket's own 2026-12-1"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: etf_book_size_rulers_decision (desk sentence re-derived)",
+   "detail": "exit=1 |   MISMATCH receipt priced 'TICKET-2026-12-10.json', newest ticket is 'TICKET-202"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: etf_book_calendar_distance (published distances re-derived)",
+   "detail": "exit=1 | CHECK_FAIL: all_classes_published.distance_pp published=9.46 now=9.56"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: etf_book_admit_cost_ladder (quoted rungs and verdict re-derived)",
+   "detail": "exit=3 | [check] PROBLEMS | verdict=PASS_IS_A_COST_ASSUMPTION | n_arms=4 survivors_20bp=["
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: etf_book_cost_year_split (face and page re-derived, year by year)",
+   "detail": "exit=3 |   page block disagrees with the face (re-run `run` to render it)"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
+   "detail": "exit=1 | CHECK_FAILED: re-derivation differs on evidence_cutoff,universe"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: the expectation table's rows name the ruler that priced each one",
+   "detail": "the stored verdict no longer recomputes"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: the row the operator reads has a full-window number in its full window column",
+   "detail": "the stored verdict no longer recomputes"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: a gate that flips on the decision phase is not a gate",
+   "detail": "floor=0 top-2 drifted from the published verdict"
+  },
+  {
+   "class": "CONTRADICTION",
+   "leg": "product: the year gate's verdict survives removing the calendar truncation",
+   "detail": "CHECK FAILED: repro gate failed ({'tolerance': 5e-05, 'max_abs_drift': 0.006344, 'passed': False})"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: carry roll-step reversal (is the roll-day step paid later)",
+   "detail": "exit=3 | STALE: panel moved (2026-12-10 -> 2026-12-11) -- rebuild this face"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_year_caliber (published reading re-derived, nothing renamed)",
+   "detail": "exit=3 | CHECK_STALE"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_holder_patience (every rule and window re-derived)",
+   "detail": "exit=3 |   - upstream nobond_vt08 cagr 0.1142 != face-recorded 0.1143 (STALE)"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_holder_patience_pre2020 (both windows re-derived)",
+   "detail": "exit=3 | STALE (1 problem(s))"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_era_capacity (ceilings and the latest bar re-derived)",
+   "detail": "exit=3 | {\"ok\": false, \"problems\": [\"STALE: this face was priced on panel bar 2026-12-10"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_supply_gate_decision (verdict re-derived from receipts)",
+   "detail": "exit=1 | [supply_gate_decision] STALE 9/10  moved=sources -- the receipts or the size fac"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "detail": "exit=3 | STALE: results/etf_book_year_gate/WRAPPER-GATE.json moved (2babebff83b0b7b2 -> 0"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_year_line_reach (verdict word re-derived from its own cells)",
+   "detail": "exit=3 | STALE: source face moved to 2026-12-11, this page is priced on 2026-12-10"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_derisk_rule (verdicts, phases, mechanism and ruler re-derived)",
+   "detail": "exit=2 | derisk rule: CHECK FAIL: the panel moved under this face -- stale: it priced 202"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_rebalance_permission (permission re-derived)",
+   "detail": "exit=1 | [check] 5/6 OK | FAILED: stale receipt"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_cut_order_gap (gap and consumers re-derived)",
+   "detail": "exit=1 | [check] 7/9 OK | FAILED: stale receipt; sizing provenance"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_permission_persistence (lifetime re-derived)",
+   "detail": "exit=2 | STALE: this face is priced on the panel bar 2026-12-10 while the panel now ends"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_floor_ledger (verdict re-derived from the receipts)",
+   "detail": "exit=2 | STALE: the ledger is priced on TICKET-2026-12-10.json while the newest ticket is"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_concentration_levers (published arms re-derived)",
+   "detail": "exit=1 | [check] DRIFT STALE the quoted receipt moved: published 11.43 -> 11.4200"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_rebal_adoption (published cells and arithmetic re-derived)",
+   "detail": "exit=3 | [check] STALE results/etf_nobond_vt.json is now priced on 2026-12-11 but this re"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_premium_leak (published premium and rank re-derived)",
+   "detail": "exit=1 |   - STALE: snapshot panel is 33 files (sha 7d5fc4139dc454f0) but this face was w"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_label_census (face re-derived from its own pair table, ruler cross-checked)",
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the panel moved under 305 priced pair(s) and t"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_alias_census (published families re-checked: clique, money arithmetic)",
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE: face bar 2026-12-10 is behind the settled lan"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_alias_stability (published rates re-derived from the published rows)",
+   "detail": "exit=1 | {\"artifact\": \"etf_alias_stability\", \"ok\": false, \"problems\": [\"STALE: face bar 2"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_capacity_ticket (rungs re-derived from the gate face)",
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE face: shortfall re-derives to -846697.61, face"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_ticket_band (face re-derives from the two source faces)",
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the ticket results/etf_book_order/TICKET-2026-"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: chain contract-word audit (live column still matches its scripts)",
+   "detail": "exit=1 | {\"ok\": false, \"problems\": [\"STALE the chain's leg table changed since this face"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: the book re-levers off its own decision grid (every phase re-derives)",
+   "detail": "exit=1 | [check] STALE face cutoff 2026-12-10 is behind the ledger's last bar 2026-12-11"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: the discount subset sits on the ledger's own line (r1528)",
+   "detail": "exit=3 | STALE FACE: priced before swap_stack, swap_units was rewritten -- re-derive (aso"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_positions (position ledger and base divergence re-derived)",
+   "detail": "exit=3 | STALE FACE: priced before swap_stack, swap_units was rewritten -- re-derive (aso"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: capital_union_decision (published union re-derives from the three faces)",
+   "detail": "exit=3 | STALE face drifted: union, etf_book, face_cutoffs -- rerun to republish"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: year_concentration_money (published money face re-derives from YEAR-GATE)",
+   "detail": "exit=3 | STALE face behind its source: evidence_cutoff moved: 2026-12-10 -> 2026-12-11; s"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
+   "detail": "exit=3 | STALE panel moved: face cutoff 2026-12-10, panel reaches 2026-12-11 (sample 40 f"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: book_mix_resid_etf (published mix still equals its own grid and inputs)",
+   "detail": "exit=3 | STALE: etf book moved 2026-12-10 -> 2026-12-11"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
+   "detail": "exit=3 | check STALE: the resid series moved under the same cutoffs (n 74 -> 74, 2020-11-"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_capacity_slot_vs_sum (verdict and ledger re-derive)",
+   "detail": "exit=2 | STALE: receipts moved under the face (sum_over_slot, rulers.sum, rulers.slot) --"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_premium_swap (verdicts still re-derive from the ticket)",
+   "detail": "exit=2 | {\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-11 (this face was"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: etf_book_premium_choice (road arithmetic still re-derives)",
+   "detail": "exit=2 | {\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-11 (this face was"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: futures TSMOM face is current, capped and not an order",
+   "detail": "bar=2026-12-10 complete=2026-12-11 newest=2026-12-11 gross=3.0 stale=False lagging=[]"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: the 12-name ledger has its own whole-lot sheet",
+   "detail": "CHECK STALE: the ledger moved since this sheet was written"
+  },
+  {
+   "class": "STALE_OR_MISSING",
+   "leg": "product: the rebal=10 arm is bought or refused at both capitals",
+   "detail": "STALE: face cutoff 2026-12-10, panel 2026-12-11"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: every index panel reaches the futures panel's last bar",
+   "detail": "index tails={'sh000016': '2026-12-10', 'sh000300': '2026-12-11', 'sh000852': '2026-12-11', 'sh000905': '2026-12-11'} futures tail=2026-12-11 behind={'sh000016': '2026-12-10'} vendor tails={'sh000300': '2026-12-11', 'sh000852': '2026-12-11', 'sh000905': '2026-12-11'}(observed 2026-12-11)"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_phase_admission (verdicts re-derived from its rows)",
+   "detail": "exit=3 | }"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_start_grid (refusals and steps re-derived from its rows)",
+   "detail": "exit=3 | }"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_liquidity_select (capacity and verdict re-derived)",
+   "detail": "exit=3 |   - the panel is on bar 2026-12-11, this face priced 2026-12-10"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_liquidity_era (eras partition the window, verdict re-derived)",
+   "detail": "exit=3 |   - the panel is on bar 2026-12-11, this face priced 2026-12-10"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_live_size_provenance (figures re-derived)",
+   "detail": "exit=1 | check: 11/12"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_premium_forward (every bucket re-derives)",
+   "detail": "exit=1 | 9 failure(s)"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_decision_line (row re-derived from the receipts)",
+   "detail": "exit=1 |   row.sentence: on 2026-12-09 the ticket orders k=0.402137 under a permission of"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_label_census (does the board's name survive the board's prices)",
+   "detail": "exit=1 | selftest 21/23 FAIL"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_grid_floor (face and page re-derived, constant vs grid)",
+   "detail": "exit=3 |   cagr_floor_pct: face=12.37 recomputed=12.36"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_forward ledger (exit-code contract)",
+   "detail": "exit=1 | SELFTEST FAILED"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the paper puts today-words on the page's own day",
+   "detail": "DAY_WORD_ON_ANOTHER_DAY | page 2026-12-11 | 0/1 day-word sections on that day | printed 29 lines under 16 headings | dates 53 checked 22/22 unmapped 7 unverifiable 0 | offenders=capacity_edge@2026-12-10"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "detail": "the named holes differ from the holes the archives actually have; the last completed session is not the one the calendar allows; covering count does not follow the named holes"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: data lane freshness board agrees with the lanes and the calendar",
+   "detail": "heat=2026-12-10==2026-12-11 heat_copy_on=bm-c heat_offhost=False zt=2026-12-10==2026-12-11 face_computed_on=bm-c here=bm-c expected=2026-12-10==2026-12-10 verdict=all_fresh counts={'retired': 1, 'in_sync': 15} auditable=15/16"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the two adjudications on the sheet read the same panel",
+   "detail": "phase=2026-12-10 gate=2026-12-11 named_on_sheet=True"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: etf_book_forward ledger (exit-code contract)",
+   "detail": "exit=1 | SELFTEST FAILED"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: paper_equity_recheck (every reader face still equals the ledger)",
+   "detail": "exit=1 |   PROBLEM R3 VOLATILITY-CE-01 is older than the bar (2026-12-11T06:19:57 < cutof"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: toll-ladder verdict is recomputable from the arm faces",
+   "detail": "verdict=ORDERING_NEVER_CLEARS_ITS_BAND break_even=None rungs=5 spread@8bp=5.103 band=6.73"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the adopted flip damper reaches the live shadow book",
+   "detail": "the face was computed on ANOTHER panel (face 0d0b4698c767c16e vs panel 663af1651d38d1bd, same bar date -- rerun futures_tsmom_signal)"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the carry split reproduces the ticket and stays ordered",
+   "detail": "the artifact itself records a failed identity check"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: three faces of one book price one panel, and the digest can move",
+   "detail": "three faces, 2 panels: ['419f29d59a95d613', '7931fad27ea84129']"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the dashboard says which bar the three papers were priced on",
+   "detail": "verdict 'SAME_DAY' != reader 'DIFFERENT_DAYS'; ticket day '2026-12-10' != reader '2026-12-11'; page day '2026-12-10' != reader '2026-12-11'"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the sleeve-gate answer survives a moved decision grid",
+   "detail": "judgements do not recompute from the published rows"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the CEO page's sections each name the bar they were priced on",
+   "detail": "section 'backtest_band' is behind the page and no chain leg re-runs it"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: a de-levered book is told apart from a well-timed one",
+   "detail": "the verdict does not recompute from the published rows"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: a fixed fraction is only an adoption if it survives out of sample",
+   "detail": "the verdict does not recompute from the published rows"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the vol window is judged on more than one decision calendar",
+   "detail": "the verdict does not recompute from the published rows"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the window grid's floor is the engine's, measured not assumed",
+   "detail": "the verdict/position do not recompute from the published rows"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the operator page prices the cash half on the sheet's own three rates",
+   "detail": "the page priced world 419f29d59a95d613, the sheet world 7931fad27ea84129, and the page does not say its faces span two panels"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the executable sheet is sized from the account it will trade, and every published face carries that same k",
+   "detail": "the cut face does not name the book it sized off (face='rule_same_bar_outcome' ticket='rule'); the cut face sizes off k=0.402137 while the executed account book is k=0.401694"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the page names the board session the premium section never captured",
+   "detail": "page does not date the next capture (2026-12-14)"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: what carrying the sibling costs per year is on the sheet",
+   "detail": "nothing was swapped and the carry face does not say why its table is empty"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the wallet's ladder and knob answer their contracts and print their verdicts",
+   "detail": "ladder 18/18, knob 253/253, both pages print the verdict they derive"
+  },
+  {
+   "class": "UNCLASSIFIED",
+   "leg": "product: the dropped legs' forward hold rate is on the page",
+   "detail": "CHECK FAILED: 159758 前向实持重算不等：面 1 vs 盘 2"
+  }
+ ],
+ "legs_face": "logs/smoke_legs.json"
+}

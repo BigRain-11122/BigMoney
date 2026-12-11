@@ -1,0 +1,1150 @@
+{
+ "schema": "smoke-red-chain-eta/v1",
+ "machine": "bm-c",
+ "generated": "2026-12-12T01:04:02+0800",
+ "verdict": "SOME_NEED_A_LOOK",
+ "smoke": {
+  "path": "results/_smoke_r2777.out.txt",
+  "mtime": "2026-12-12T00:06:36",
+  "fail_rows": 81
+ },
+ "chain": {
+  "round": "2778",
+  "done": 104,
+  "n": 113,
+  "last_ts": "2026-12-12T01:02:15",
+  "mean_sec": 26.85,
+  "quiet_sec": 107.4,
+  "running": true,
+  "eta_finish_min": 4.0
+ },
+ "counts": {
+  "UNMAPPED": 41,
+  "WAITING_ON_CHAIN": 18,
+  "WRITER_RAN_AFTER_SMOKE": 22
+ },
+ "rows": [
+  {
+   "red": "product: carry roll-step reversal (is the roll-day step paid later)",
+   "exit": "3",
+   "detail": "STALE: panel moved (2026-12-10 -> 2026-12-11) -- rebuild this face",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: every index panel reaches the futures panel's last bar",
+   "exit": "",
+   "detail": "index tails={'sh000016': '2026-12-10', 'sh000300': '2026-12-11', 'sh000852': '2026-12-11', 'sh000905': '2026-12-11'} futures tail=2026-12-11 behind={'sh000016': '2026-12-10'} vendor tails={'sh000300': '2026-12-11', 'sh000852': '2026-12-11', 'sh000905': '2026-12-11'}(observed 2026-12-11)",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_year_caliber (published reading re-derived, nothing renamed)",
+   "exit": "3",
+   "detail": "CHECK_STALE",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "year_caliber",
+     "order": 355,
+     "status": "done",
+     "done_ts": "2026-12-12T00:41:12",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_holder_patience (every rule and window re-derived)",
+   "exit": "3",
+   "detail": "- upstream nobond_vt08 cagr 0.1142 != face-recorded 0.1143 (STALE)",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "holder_patience",
+     "order": 449,
+     "status": "done",
+     "done_ts": "2026-12-12T00:51:56",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_holder_patience_pre2020 (both windows re-derived)",
+   "exit": "3",
+   "detail": "STALE (1 problem(s))",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "holder_patience_pre2020",
+     "order": 450,
+     "status": "done",
+     "done_ts": "2026-12-12T00:52:38",
+     "rc": 0,
+     "eta_min": 0.0
+    },
+    {
+     "leg": "holder_patience",
+     "order": 449,
+     "status": "done",
+     "done_ts": "2026-12-12T00:51:56",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_phase_admission (verdicts re-derived from its rows)",
+   "exit": "3",
+   "detail": "}",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_start_grid (refusals and steps re-derived from its rows)",
+   "exit": "3",
+   "detail": "}",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_era_capacity (ceilings and the latest bar re-derived)",
+   "exit": "3",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE: this face was priced on panel bar 2026-12-10",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_liquidity_select (capacity and verdict re-derived)",
+   "exit": "3",
+   "detail": "- the panel is on bar 2026-12-11, this face priced 2026-12-10",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_liquidity_era (eras partition the window, verdict re-derived)",
+   "exit": "3",
+   "detail": "- the panel is on bar 2026-12-11, this face priced 2026-12-10",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_supply_gate_decision (verdict re-derived from receipts)",
+   "exit": "1",
+   "detail": "[supply_gate_decision] STALE 9/10  moved=sources -- the receipts or the size fac",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "supply_gate_decision",
+     "order": 399,
+     "status": "done",
+     "done_ts": "2026-12-12T00:45:52",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_permission_vs_size (permission and lot words re-derived)",
+   "exit": "3",
+   "detail": "STALE: results/etf_book_year_gate/WRAPPER-GATE.json moved (2babebff83b0b7b2 -> 0",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "permission_vs_size",
+     "order": 401,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 132.9
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 132.9
+  },
+  {
+   "red": "product: etf_book_year_line_reach (verdict word re-derived from its own cells)",
+   "exit": "3",
+   "detail": "STALE: source face moved to 2026-12-11, this page is priced on 2026-12-10",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "year_line_reach",
+     "order": 403,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 133.8
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 133.8
+  },
+  {
+   "red": "product: etf_book_live_size_provenance (figures re-derived)",
+   "exit": "1",
+   "detail": "check: 11/12",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "live_size_provenance",
+     "order": 405,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 134.7
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 134.7
+  },
+  {
+   "red": "product: etf_book_derisk_rule (verdicts, phases, mechanism and ruler re-derived)",
+   "exit": "2",
+   "detail": "derisk rule: CHECK FAIL: the panel moved under this face -- stale: it priced 202",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "derisk_rule",
+     "order": 410,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 136.9
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 136.9
+  },
+  {
+   "red": "product: etf_book_premium_persistence (every verdict re-derives)",
+   "exit": "2",
+   "detail": "[persistence] CHECK_FAIL ticket_session 2026-12-10 vs the ticket's own 2026-12-1",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "premium_persistence",
+     "order": 438,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 149.5
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 149.5
+  },
+  {
+   "red": "product: etf_book_premium_forward (every bucket re-derives)",
+   "exit": "1",
+   "detail": "9 failure(s)",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "premium_forward",
+     "order": 440,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 150.4
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 150.4
+  },
+  {
+   "red": "product: etf_book_size_rulers_decision (desk sentence re-derived)",
+   "exit": "1",
+   "detail": "MISMATCH receipt priced 'TICKET-2026-12-10.json', newest ticket is 'TICKET-202",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "etf_book_size_rulers",
+     "order": 285,
+     "status": "done",
+     "done_ts": "2026-12-12T00:35:25",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_rebalance_permission (permission re-derived)",
+   "exit": "1",
+   "detail": "[check] 5/6 OK",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "rebalance_permission",
+     "order": 287,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 81.9
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 81.9
+  },
+  {
+   "red": "product: etf_book_cut_order_gap (gap and consumers re-derived)",
+   "exit": "1",
+   "detail": "[check] 7/9 OK",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "cut_order_gap",
+     "order": 291,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 83.7
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 83.7
+  },
+  {
+   "red": "product: etf_book_decision_line (row re-derived from the receipts)",
+   "exit": "1",
+   "detail": "row.sentence: on 2026-12-09 the ticket orders k=0.402137 under a permission of",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "decision_line",
+     "order": 298,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 86.8
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 86.8
+  },
+  {
+   "red": "product: etf_book_permission_persistence (lifetime re-derived)",
+   "exit": "2",
+   "detail": "STALE: this face is priced on the panel bar 2026-12-10 while the panel now ends",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "permission_persistence",
+     "order": 301,
+     "status": "done",
+     "done_ts": "2026-12-12T00:39:32",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_floor_ledger (verdict re-derived from the receipts)",
+   "exit": "2",
+   "detail": "STALE: the ledger is priced on TICKET-2026-12-10.json while the newest ticket is",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "floor_ledger",
+     "order": 302,
+     "status": "done",
+     "done_ts": "2026-12-12T00:39:33",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_calendar_distance (published distances re-derived)",
+   "exit": "1",
+   "detail": "CHECK_FAIL: all_classes_published.distance_pp published=9.46 now=9.56",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "calendar_distance",
+     "order": 361,
+     "status": "done",
+     "done_ts": "2026-12-12T00:41:13",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_concentration_levers (published arms re-derived)",
+   "exit": "1",
+   "detail": "[check] DRIFT STALE the quoted receipt moved: published 11.43 -> 11.4200",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "etf_book_concentration",
+     "order": 160,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 25.1
+    },
+    {
+     "leg": "concentration_levers",
+     "order": 363,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 115.9
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 115.9
+  },
+  {
+   "red": "product: etf_book_admit_cost_ladder (quoted rungs and verdict re-derived)",
+   "exit": "3",
+   "detail": "[check] PROBLEMS",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "admit_cost_ladder",
+     "order": 365,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 116.8
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 116.8
+  },
+  {
+   "red": "product: etf_book_rebal_adoption (published cells and arithmetic re-derived)",
+   "exit": "3",
+   "detail": "[check] STALE results/etf_nobond_vt.json is now priced on 2026-12-11 but this re",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "rebal_adoption",
+     "order": 454,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 156.6
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 156.6
+  },
+  {
+   "red": "product: etf_book_premium_leak (published premium and rank re-derived)",
+   "exit": "1",
+   "detail": "- STALE: snapshot panel is 33 files (sha 7d5fc4139dc454f0) but this face was w",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "premium_leak",
+     "order": 366,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 117.2
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 117.2
+  },
+  {
+   "red": "product: etf_label_census (does the board's name survive the board's prices)",
+   "exit": "1",
+   "detail": "selftest 21/23 FAIL",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "label_census",
+     "order": 252,
+     "status": "done",
+     "done_ts": "2026-12-12T00:32:56",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_label_census (face re-derived from its own pair table, ruler cross-checked)",
+   "exit": "1",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE the panel moved under 305 priced pair(s) and t",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "label_census",
+     "order": 252,
+     "status": "done",
+     "done_ts": "2026-12-12T00:32:56",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_alias_census (published families re-checked: clique, money arithmetic)",
+   "exit": "1",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE: face bar 2026-12-10 is behind the settled lan",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "alias_census",
+     "order": 253,
+     "status": "done",
+     "done_ts": "2026-12-12T00:33:14",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_alias_stability (published rates re-derived from the published rows)",
+   "exit": "1",
+   "detail": "{\"artifact\": \"etf_alias_stability\", \"ok\": false, \"problems\": [\"STALE: face bar 2",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "alias_stability",
+     "order": 255,
+     "status": "done",
+     "done_ts": "2026-12-12T00:33:17",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_capacity_ticket (rungs re-derived from the gate face)",
+   "exit": "1",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE face: shortfall re-derives to -846697.61, face",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "capacity_ticket",
+     "order": 260,
+     "status": "done",
+     "done_ts": "2026-12-12T00:34:41",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_ticket_band (face re-derives from the two source faces)",
+   "exit": "1",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE the ticket results/etf_book_order/TICKET-2026-",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "ticket_band",
+     "order": 261,
+     "status": "done",
+     "done_ts": "2026-12-12T00:34:44",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: chain contract-word audit (live column still matches its scripts)",
+   "exit": "1",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE the chain's leg table changed since this face",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_grid_floor (face and page re-derived, constant vs grid)",
+   "exit": "3",
+   "detail": "cagr_floor_pct: face=12.37 recomputed=12.36",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "etf_book_grid_floor",
+     "order": 511,
+     "status": "done",
+     "done_ts": "2026-12-12T00:59:02",
+     "rc": 0,
+     "eta_min": 0.0
+    },
+    {
+     "leg": "k_grid",
+     "order": 374,
+     "status": "done",
+     "done_ts": "2026-12-12T00:44:47",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_cost_year_split (face and page re-derived, year by year)",
+   "exit": "3",
+   "detail": "page block disagrees with the face (re-run `run` to render it)",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the book re-levers off its own decision grid (every phase re-derives)",
+   "exit": "1",
+   "detail": "[check] STALE face cutoff 2026-12-10 is behind the ledger's last bar 2026-12-11",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the ticket behind the page states the same two days (link walk)",
+   "exit": "1",
+   "detail": "Summary: 493/494 PASS -- 1 FAIL",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the discount subset sits on the ledger's own line (r1528)",
+   "exit": "3",
+   "detail": "STALE FACE: priced before swap_stack, swap_units was rewritten -- re-derive (aso",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_positions (position ledger and base divergence re-derived)",
+   "exit": "3",
+   "detail": "STALE FACE: priced before swap_stack, swap_units was rewritten -- re-derive (aso",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_forward ledger (exit-code contract)",
+   "exit": "1",
+   "detail": "SELFTEST FAILED",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "etf_book_forward",
+     "order": 127,
+     "status": "done",
+     "done_ts": "2026-12-12T00:19:31",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: the paper puts today-words on the page's own day",
+   "exit": "",
+   "detail": "DAY_WORD_ON_ANOTHER_DAY",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "fleet: a lane that appended nothing still says whether it reaches the last session",
+   "exit": "",
+   "detail": "the named holes differ from the holes the archives actually have; the last completed session is not the one the calendar allows; covering count does not follow the named holes",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: data lane freshness board agrees with the lanes and the calendar",
+   "exit": "",
+   "detail": "heat=2026-12-10==2026-12-11 heat_copy_on=bm-c heat_offhost=False zt=2026-12-10==2026-12-11 face_computed_on=bm-c here=bm-c expected=2026-12-10==2026-12-10 verdict=all_fresh counts={'retired': 1, 'in_sync': 15} auditable=15/16",
+   "why": "the board is re-derived at the close leg, after the lane update legs have run",
+   "writers": [
+    {
+     "leg": "data_lane_freshness_close",
+     "order": 328,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 100.2
+    },
+    {
+     "leg": "data_lane_freshness",
+     "order": 11,
+     "status": "done",
+     "done_ts": "2026-12-12T00:14:49",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 100.2
+  },
+  {
+   "red": "product: the two adjudications on the sheet read the same panel",
+   "exit": "",
+   "detail": "phase=2026-12-10 gate=2026-12-11 named_on_sheet=True",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_forward ledger (exit-code contract)",
+   "exit": "1",
+   "detail": "SELFTEST FAILED",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "etf_book_forward",
+     "order": 127,
+     "status": "done",
+     "done_ts": "2026-12-12T00:19:31",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: paper_equity_recheck (every reader face still equals the ledger)",
+   "exit": "1",
+   "detail": "PROBLEM R3 VOLATILITY-CE-01 is older than the bar (2026-12-11T06:19:57 < cutof",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "paper_equity_recheck",
+     "order": 327,
+     "status": "done",
+     "done_ts": "2026-12-12T00:40:14",
+     "rc": 1,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: capital_union_decision (published union re-derives from the three faces)",
+   "exit": "3",
+   "detail": "STALE face drifted: union, etf_book, face_cutoffs -- rerun to republish",
+   "why": "the face's own leg checks, then republishes when the union moved",
+   "writers": [
+    {
+     "leg": "capital_union_decision",
+     "order": 264,
+     "status": "done",
+     "done_ts": "2026-12-12T00:34:45",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: year_concentration_money (published money face re-derives from YEAR-GATE)",
+   "exit": "3",
+   "detail": "STALE face behind its source: evidence_cutoff moved: 2026-12-10 -> 2026-12-11; s",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "year_concentration_money",
+     "order": 162,
+     "status": "done",
+     "done_ts": "2026-12-12T00:19:54",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: astock_resid_veto_layer (published cutoff still matches the panel frontier)",
+   "exit": "3",
+   "detail": "STALE panel moved: face cutoff 2026-12-10, panel reaches 2026-12-11 (sample 40 f",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "astock_resid_veto_layer",
+     "order": 114,
+     "status": "done",
+     "done_ts": "2026-12-12T00:18:43",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: book_mix_resid_etf (published mix still equals its own grid and inputs)",
+   "exit": "3",
+   "detail": "STALE: etf book moved 2026-12-10 -> 2026-12-11",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "book_mix_resid_etf",
+     "order": 526,
+     "status": "done",
+     "done_ts": "2026-12-12T01:02:15",
+     "rc": 0,
+     "eta_min": 0.0
+    }
+   ],
+   "verdict": "WRITER_RAN_AFTER_SMOKE",
+   "eta_min": null
+  },
+  {
+   "red": "product: book_mix_resid_placebo (published placebo re-derives, upstream unmoved)",
+   "exit": "3",
+   "detail": "check STALE: the resid series moved under the same cutoffs (n 74 -> 74, 2020-11-",
+   "why": "the published placebo is re-derived by its own leg",
+   "writers": [
+    {
+     "leg": "book_mix_resid_placebo",
+     "order": 527,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 189.3
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 189.3
+  },
+  {
+   "red": "product: etf_book_brake_sensitivity (published arms re-derive on the same engine)",
+   "exit": "1",
+   "detail": "CHECK_FAILED: re-derivation differs on evidence_cutoff,universe",
+   "why": "the arms are re-derived by their own leg",
+   "writers": [
+    {
+     "leg": "etf_book_brake_sensitivity",
+     "order": 534,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 192.4
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 192.4
+  },
+  {
+   "red": "product: etf_book_capacity_slot_vs_sum (verdict and ledger re-derive)",
+   "exit": "2",
+   "detail": "STALE: receipts moved under the face (sum_over_slot, rulers.sum, rulers.slot) --",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "etf_book_capacity_slot_vs_sum",
+     "order": 546,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 197.8
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 197.8
+  },
+  {
+   "red": "product: etf_book_premium_swap (verdicts still re-derive from the ticket)",
+   "exit": "2",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-11 (this face was",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: etf_book_premium_choice (road arithmetic still re-derives)",
+   "exit": "2",
+   "detail": "{\"ok\": false, \"problems\": [\"STALE the ticket moved to 2026-12-11 (this face was",
+   "why": "name-match",
+   "writers": [
+    {
+     "leg": "premium_choice",
+     "order": 370,
+     "status": "pending",
+     "done_ts": null,
+     "rc": null,
+     "eta_min": 119.0
+    }
+   ],
+   "verdict": "WAITING_ON_CHAIN",
+   "eta_min": 119.0
+  },
+  {
+   "red": "product: toll-ladder verdict is recomputable from the arm faces",
+   "exit": "",
+   "detail": "verdict=ORDERING_NEVER_CLEARS_ITS_BAND break_even=None rungs=5 spread@8bp=5.103 band=6.73",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: futures TSMOM face is current, capped and not an order",
+   "exit": "",
+   "detail": "bar=2026-12-10 complete=2026-12-11 newest=2026-12-11 gross=3.0 stale=False lagging=[]",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the adopted flip damper reaches the live shadow book",
+   "exit": "",
+   "detail": "the face was computed on ANOTHER panel (face 0d0b4698c767c16e vs panel 663af1651d38d1bd, same bar date -- rerun futures_tsmom_signal)",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the carry split reproduces the ticket and stays ordered",
+   "exit": "",
+   "detail": "the artifact itself records a failed identity check",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: three faces of one book price one panel, and the digest can move",
+   "exit": "",
+   "detail": "three faces, 2 panels: ['419f29d59a95d613', '7931fad27ea84129']",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the dashboard says which bar the three papers were priced on",
+   "exit": "",
+   "detail": "verdict 'SAME_DAY' != reader 'DIFFERENT_DAYS'; ticket day '2026-12-10' != reader '2026-12-11'; page day '2026-12-10' != reader '2026-12-11'",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the sleeve-gate answer survives a moved decision grid",
+   "exit": "",
+   "detail": "judgements do not recompute from the published rows",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the CEO page's sections each name the bar they were priced on",
+   "exit": "",
+   "detail": "section 'backtest_band' is behind the page and no chain leg re-runs it",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: a de-levered book is told apart from a well-timed one",
+   "exit": "",
+   "detail": "the verdict does not recompute from the published rows",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: a fixed fraction is only an adoption if it survives out of sample",
+   "exit": "",
+   "detail": "the verdict does not recompute from the published rows",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the vol window is judged on more than one decision calendar",
+   "exit": "",
+   "detail": "the verdict does not recompute from the published rows",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the window grid's floor is the engine's, measured not assumed",
+   "exit": "",
+   "detail": "the verdict/position do not recompute from the published rows",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the operator page prices the cash half on the sheet's own three rates",
+   "exit": "",
+   "detail": "the page priced world 419f29d59a95d613, the sheet world 7931fad27ea84129, and the page does not say its faces span two panels",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the expectation table's rows name the ruler that priced each one",
+   "exit": "",
+   "detail": "the stored verdict no longer recomputes",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the row the operator reads has a full-window number in its full window column",
+   "exit": "",
+   "detail": "the stored verdict no longer recomputes",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: a gate that flips on the decision phase is not a gate",
+   "exit": "",
+   "detail": "floor=0 top-2 drifted from the published verdict",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the executable sheet is sized from the account it will trade, and every published face carries that same k",
+   "exit": "",
+   "detail": "the cut face does not name the book it sized off (face='rule_same_bar_outcome' ticket='rule'); the cut face sizes off k=0.402137 while the executed account book is k=0.401694",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the page names the board session the premium section never captured",
+   "exit": "",
+   "detail": "page does not date the next capture (2026-12-14)",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: what carrying the sibling costs per year is on the sheet",
+   "exit": "",
+   "detail": "nothing was swapped and the carry face does not say why its table is empty",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the wallet's ladder and knob answer their contracts and print their verdicts",
+   "exit": "",
+   "detail": "ladder 18/18, knob 253/253, both pages print the verdict they derive",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the 12-name ledger has its own whole-lot sheet",
+   "exit": "",
+   "detail": "CHECK STALE: the ledger moved since this sheet was written",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the rebal=10 arm is bought or refused at both capitals",
+   "exit": "",
+   "detail": "STALE: face cutoff 2026-12-10, panel 2026-12-11",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the year gate's verdict survives removing the calendar truncation",
+   "exit": "",
+   "detail": "CHECK FAILED: repro gate failed ({'tolerance': 5e-05, 'max_abs_drift': 0.006344, 'passed': False})",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  },
+  {
+   "red": "product: the dropped legs' forward hold rate is on the page",
+   "exit": "",
+   "detail": "CHECK FAILED: 159758 前向实持重算不等：面 1 vs 盘 2",
+   "why": "no rule, no name match",
+   "writers": [],
+   "verdict": "UNMAPPED",
+   "eta_min": null
+  }
+ ],
+ "note": "位置取自链自己的 progress.jsonl（i=N+1 完成序）与 LEGS 表（AST·同一解析器）；ETA=剩余腿数×最近 60 腿均值，墙钟会漂；WAITING_ON_CHAIN 不是缺陷，是还没轮到"
+}
