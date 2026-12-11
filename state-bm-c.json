@@ -2248,7 +2248,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2766,
+  "round_no": 2767,
   "delivery_r2762": "commit 0364bdee68 (16 files, +747/-99) pushed origin/main 04396c02db..0364bdee68; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN",
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
@@ -4310,5 +4310,20 @@
     "s6": "attrition CLEAN (4 ledgers, 3 historical shrinks healed); pool_dualrun ZERO-DRIFT streak 51 (751 entries); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar debt, existing); py_watermark py_low_board_clear",
     "not_done": "(a) the CEO page was not given this sentence -- its 6,944,444 full-decision minimum belongs to the 12-name card book, not this 5-slot book; (b) full 500+ leg chain not run; (c) the 918-leg smoke was reused (06:10), the new legs live inside --selftest only; (d) card render still warns \"card lot recount mismatches: 3\" (pre-existing, untouched)",
     "next": "(a) carry the thin-day capacity caliber into the next prereg capacity line (ticket 1.61% ADV vs 1.00%); (b) behavior_guardrails chain leg vs freeze note, pick one (<=48h)"
-  }
+  },
+  "r2767": {
+    "watermark": "GREEN (red=false lane=healthy, 19:58 face; pool_batch 0 / board_open 0 / local_batch 1)",
+    "s0": "machine_id=bm-c; HEAD==origin 0/0 on entry; orphan_face_probe orphans=0 py_faces=5 resident=1; repo_write_contention rc=0 PEER_IDLE_ALIVE (3 hosts, both interactive peers idle, 0 repo writers, 0 writes inside overlap) -> shared faces writable",
+    "s1_smoke": "smoke_reuse_probe SMOKE_FINISHED 918 legs / 918 pass / 0 fail (2026-12-11T06:10:06) -- adopted, no second suite started",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group decisions origin blob sha16 1915b1bb5e78460c (256,527B) == watermark; group orders c6db87dd324b78d9 (132,944B) == watermark -> zero action; inbox 0",
+    "product": "scripts/work_bank_supply_truth.py reader fix + research/WORK-BANK.json card 33 -> results/work_bank_supply_truth.json + research/WORK-BANK-SUPPLY.md + results/quant_block_board.json",
+    "product_read": "the bank moved to a structured answer block at r2735, but the supply reader still read only answered_by/answer_pointer/evidence -- and answered_by now holds the signature ('bm-c'), not a path. Three finished cards (rebal10 / card12 / dca_money) read ANSWERED_UNPROVEN and the DCA day-offset card read IN_FLIGHT because a blocked generic cell outlived its own answer. After the fix: bank 33 cards / 31 answered / 0 in flight / 1 open / 1 blocked; block board red 2 -> 1 (only G6_ingest, peer silence), green 23 -> 24.",
+    "verify": "selftest 32/32 (6 new legs: structured answer block proves itself, signature is not evidence, blocked cell does not hide a proven answer, dead cell still named, running cell still wins, missing face still unproven); --verify rc0 OK; chain leg work_bank_supply_truth 0.1s CHECK OK; WORK-BANK.json json.loads self-proof, CRLF kept (1507 lines), items 33",
+    "new_card": "execution_line_1pct_vs_5pct -- the two participation rulers differ 5x (CAP_BASE 1% vs max_share_of_adv 5%); at the 1% line today's 2,471,448 ticket needs 1.61% ADV and must split over days. Criteria H1 <=0.5pp annual loss at T+2 (half the 1.0pp target edge), H2 worst leg <=3 days, H3 repro 0.05pp; exit axis = rebalance schedule, no stop",
+    "not_done": "(a) fund premium snapshot still returns NAV date 2026-12-10 at 20:01 -- the 2026-12-11 snap does not exist yet, so the 10 swap faces stay one session behind and the ticket keeps its STALE disclosure (source lag, not local work); (b) smoke leg for work_bank_supply_truth not registered (918 -> 919) -- next clean window; (c) full 500+ leg chain not re-driven",
+    "s7": "state round_no 2766->2767 (2-space indent, LF kept, json.loads self-proof); heartbeat merge-only (epoch int, clock_read T-separated)",
+    "next": "(a) smoke leg for work_bank_supply_truth; (b) when the premium source publishes 12-11 the swap freshness run pays 10 producers and the ticket's swap section goes current; (c) card 33 needs an executor: split-day execution replay on the nobond_vt08 book (engine job, belongs in the pool)"
+  },
+  "last_product_r2767": "research/WORK-BANK-SUPPLY.md (bank 33 / answered 31 / open 1) + results/quant_block_board.json (red 1)",
+  "last_generated_r2767": "2026-12-11T20:06:00+08:00"
 }
