@@ -1,0 +1,164 @@
+{
+  "schema": "etf-book-liquidity-gate-width/v1",
+  "evidence_cutoff": "2026-12-11",
+  "question": "六面打分已定稿（r2774）。下一个来源是宇宙：把流动性闸从 20 日均额 2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
+  "criteria_frozen": {
+    "REPRO_pp": 0.01,
+    "H1_min_gain_pp": 0.5,
+    "H3_tolerance_pp": 1.0,
+    "OOS_start": "2024-01-01",
+    "H5": "arm fails -> the gate width is not the source; close the universe axis and leave only cost / execution / asset class"
+  },
+  "caliber": {
+    "rebal": 20,
+    "n_hold": 5,
+    "cost_bp_side": 10.0,
+    "vol_target": 0.08,
+    "entry_lag": 1,
+    "universe": "bond-free (equity/commodity/convertible)"
+  },
+  "gates_cny": {
+    "base": 20000000.0,
+    "arm": 5000000.0
+  },
+  "universe": 1550,
+  "flips_repaired": 169,
+  "published": {
+    "face": "results/etf_nobond_vt.json",
+    "arm": "nobond_vt08",
+    "entry_lag1_cagr": 0.1035,
+    "evidence_cutoff": "2026-12-11"
+  },
+  "repro_gap_pp": 0.0,
+  "base": {
+    "label": "gate_20m",
+    "cagr": 0.1035,
+    "sharpe": 1.019,
+    "maxdd": -0.0986,
+    "oos_cagr": 0.1875,
+    "oos_sharpe": 1.699,
+    "years": {
+      "2020": 0.063887,
+      "2021": 0.058662,
+      "2022": 0.03152,
+      "2023": 0.027792,
+      "2024": 0.128947,
+      "2025": 0.424239,
+      "2026": 0.03116
+    },
+    "bars": 1682,
+    "first": "2020-01-03",
+    "last": "2026-12-11",
+    "worst_year": 0.027792,
+    "turnover": 1.0712,
+    "gate_cny": 20000000.0
+  },
+  "arm": {
+    "label": "gate_5m",
+    "cagr": 0.0979,
+    "sharpe": 0.958,
+    "maxdd": -0.1141,
+    "oos_cagr": 0.165,
+    "oos_sharpe": 1.519,
+    "years": {
+      "2020": 0.073591,
+      "2021": 0.078837,
+      "2022": 0.010823,
+      "2023": 0.042686,
+      "2024": 0.112166,
+      "2025": 0.404263,
+      "2026": 0.002539
+    },
+    "bars": 1682,
+    "first": "2020-01-03",
+    "last": "2026-12-11",
+    "worst_year": 0.002539,
+    "turnover": 1.1214,
+    "gate_cny": 5000000.0
+  },
+  "width": {
+    "eligible_names": {
+      "base": 969,
+      "arm": 1333
+    },
+    "cells": {
+      "base": 523093,
+      "arm": 844108
+    },
+    "candidates_per_decision": {
+      "base": {
+        "median": 244.0,
+        "min": 43,
+        "max": 605,
+        "n": 85
+      },
+      "arm": {
+        "median": 410.0,
+        "min": 58,
+        "max": 894,
+        "n": 85
+      }
+    },
+    "arm_only_names": {
+      "count_admitted_any_day": 364,
+      "count_ever_held": 14,
+      "held_decisions": {
+        "510600": 1,
+        "515530": 2,
+        "512730": 2,
+        "516550": 1,
+        "515110": 2,
+        "516210": 4,
+        "159555": 1,
+        "561950": 1,
+        "561280": 1,
+        "512530": 1,
+        "515130": 1,
+        "562810": 1,
+        "563180": 1,
+        "562320": 1
+      },
+      "adv20_median_cny": 4355399.0,
+      "adv20_min_cny": 10688.0,
+      "held_adv20_median_cny": 6692469.0,
+      "held_adv20_min_cny": 1025198.0
+    },
+    "names_dropped_by_wide_gate": [],
+    "held_names": {
+      "base": 124,
+      "arm": 142,
+      "shared": 101
+    },
+    "note": "candidates_per_decision 只数每期可选名字，不是证据个数（r2605）；arm_only_names 回答「宽档多出来的名字是什么、有没有真被买过」。"
+  },
+  "checks": {
+    "REPRO": {
+      "pass": true,
+      "reading": 0.0
+    },
+    "H1_cagr_gain_pp": {
+      "pass": false,
+      "reading": -0.56
+    },
+    "H2_sharpe_not_lower": {
+      "pass": false,
+      "reading": -0.061
+    },
+    "H3_worst_year_pp": {
+      "pass": false,
+      "reading": -2.5253
+    },
+    "H4_oos_cagr_not_lower": {
+      "pass": false,
+      "reading": -0.0225
+    }
+  },
+  "verdict": "GATE_WIDTH_IS_NOT_THE_SOURCE",
+  "lift": {
+    "cagr_pp": -0.56,
+    "sharpe": -0.061,
+    "worst_year_pp": -2.5253,
+    "oos_cagr": -0.0225
+  },
+  "line_state": "universe axis closed: a wider gate is not the source"
+}
