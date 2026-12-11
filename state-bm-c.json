@@ -1,4 +1,16 @@
 {
+  "r2740": {
+    "watermark": "GREEN (red=false lane=healthy; not re-probed this round)",
+    "s0": "machine_id=bm-c; fetch 0 ahead / 0 behind; orphan_face_probe orphans=0 py_faces=3 resident=1; repo_write_contention rc=3 CONTENTION (3 shared faces written inside the overlap = the r2736 chain's own final flush; both interactive peers idle) -> new-file faces only, S6 chain NOT re-driven",
+    "chain_r2736": "closed: 540 legs, 9 nonzero; re-checked 5 of 9 by hand -- etf_book_held_leg_forward_watch is now CHECK OK legs=6 (the chain had run it before the r2736 fix); regime_cap_binding_days is a real find: published verdict THE_ONE_COMPLIANT_DAY_IS_OUTSIDE_THE_BEAR vs fresh FACES_ARE_ONE_GENERATION_APART with the same evidence_cutoff, because the cap face advanced to 12-10 while the paper exports stop at 12-09 and the check's STALE ruler only tracks the export cutoff",
+    "s6_note": "update_repo rc2 and fundamental rc2 are source failures; atlas_family/phase_atlas need an engine re-price of 5 arm faces (~845s, belongs in the pool); lane_source_truth rc3 is the honest moneyflow SOURCE_DOWN",
+    "product": "scripts/etf_book_cash_carry.py -> results/etf_book_cash_carry.json + research/ETF_BOOK_CASH_CARRY.md + qa/cash-carry-r2740.md",
+    "product_read": "the published replay never pays the un-invested slice: port = sum(w*r) with sum(w)=scale. Sweeping that cash into GC001 (close, annualised, /365) on the same decisions/entry_lag=1/10bp: 10.35% -> 10.79% CAGR, vol unchanged 10.60%, Sharpe 1.020 -> 1.058, maxdd -9.86% -> -9.75%; carry +0.44pp/yr = 88,000 CNY at 20M, positive in all 7 years (2020 +0.88 / 2025 +0.53 / 2023 +0.21). Verdict CASH_CARRY_IS_UNPRICED_MONEY",
+    "verify": "selftest 8/8 PASS; run rc0; check rc0 CHECK OK; cash=False arm is bit-identical to etf_book_rebalance_cost_price.replay(mode='engine') (rel gap 0.0e+00) and its net CAGR 10.35% equals the published face; two gross rulers reconciled: bar-mean 0.641 vs decision-mean 0.696 (=r2739)",
+    "self_caught": "(a) L2 assumed the first bar is already invested -- it is 100% cash, so the exact product is (1+r)(1+0.5r)^39; (b) L4 compared levels, not ratios, and the coupon compounds into every later bar; (c) align_repo counted holes after ffill so it always found zero; (d) three prints labelled 1-cash_share as the cash share",
+    "s7": "state round_no 2739->2740 (value patch + single record, indent/newline preserved, json.loads self-proof); heartbeat merge-only",
+    "next": "(a) fix regime_cap_binding_days' STALE ruler in a CLEAN window (cap-face generation must be compared, not just evidence_cutoff) and re-derive the face; (b) the atlas family's 5 stale arm faces need an engine re-price -> runnable pool; (c) register etf_book_cash_carry as a chain + smoke leg when contention clears"
+  },
   "?λ": "healthy",
   "CEO 三行": "当前活=把数据供给面追平：LHB 车道接管补 12-10（+75 行），THS 面板 12-10 在盘；车道板 15/15 全绿｜最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-11.md（⓪b 供给面：15 条追平 / 0 条落后，参照日 2026-12-10）｜下个里程碑=等在飞 S6 链（406/540）收尾后跑全量冒烟复核，把 stale 族清零（≤48h）",
   "artifacts_r2694": {
@@ -642,7 +654,7 @@
   "last_round_summary": "r2579 year-gate length policy: three declared window policies (single cell / h=4 majority / all-cell majority) over the same 270 cells; no book admits under either majority (best 25.56% of cells, so the line would have to drop below 26%); the only single-cell ADMIT is floor_050, the book whose every phase sits below the line",
   "last_round_summary_at": "2026-11-24T11:14:31+08:00",
   "last_round_tag": "r1586",
-  "last_round_ts": "2026-12-11T01:59:35+08:00",
+  "last_round_ts": "2026-12-11T09:05:00+08:00",
   "last_round_utc": "2026-12-06T03:59:02+08:00",
   "last_run": "2026-11-24 10:41:49",
   "last_run_at": "2026-10-26T21:20:55+08:00",
@@ -2233,7 +2245,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2739,
+  "round_no": 2740,
   "round_no_bm_c": 2330,
   "round_no_label": "r2397",
   "round_no_landed": 2028,

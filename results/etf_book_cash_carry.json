@@ -1,0 +1,86 @@
+{
+ "schema": "etf-book-cash-carry/v1",
+ "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-11T08:52:36",
+ "config": {
+  "rebal": 20,
+  "n_hold": 5,
+  "vol_target": 0.08,
+  "entry_lag": 1,
+  "cost_per_side": 0.001,
+  "capital_cny": 20000000.0,
+  "members": 1549,
+  "flips_repaired": 169,
+  "decisions": 85,
+  "years": 6.935,
+  "repo_source": "data/repo_daily/GC001.csv",
+  "repo_basis_days": 365.0,
+  "repo_hole_share": 0.0,
+  "repo_days_before_panel": 0
+ },
+ "arms": {
+  "no_cash": {
+   "net": {
+    "label": "no_cash",
+    "years": 6.93,
+    "start_level": 0.9993,
+    "cagr": 0.1035,
+    "vol": 0.106,
+    "sharpe": 1.02,
+    "maxdd": -0.0986,
+    "worst_year": 0.0238,
+    "neg_years": 0,
+    "worst_month": -0.0338,
+    "pos_months_pct": 0.614
+   },
+   "trades": 85,
+   "turnover_per_year": 13.1295
+  },
+  "with_cash": {
+   "net": {
+    "label": "with_cash",
+    "years": 6.93,
+    "start_level": 0.9993,
+    "cagr": 0.1079,
+    "vol": 0.106,
+    "sharpe": 1.058,
+    "maxdd": -0.0975,
+    "worst_year": 0.026,
+    "neg_years": 0,
+    "worst_month": -0.0335,
+    "pos_months_pct": 0.614
+   },
+   "trades": 85,
+   "turnover_per_year": 13.1295
+  }
+ },
+ "carry_pp_per_year": 0.44,
+ "carry_cny_per_year_at_capital": 88000.0,
+ "cash_share_mean": 0.3593,
+ "gross_exposure_bar_mean": 0.6407,
+ "gross_exposure_decision_mean": 0.6964,
+ "repo_rate_mean_pct": 1.928,
+ "carry_pp_per_year_by_year": {
+  "2020": 0.8819,
+  "2021": 0.4771,
+  "2022": 0.2522,
+  "2023": 0.2149,
+  "2024": 0.3803,
+  "2025": 0.5346,
+  "2026": 0.2611
+ },
+ "verdict": "CASH_CARRY_IS_UNPRICED_MONEY",
+ "replay_engine_max_rel_gap": 0.0,
+ "thresholds_pp": {
+  "noise_below": 0.05,
+  "money_from": 0.25,
+  "repo_hole_share_max": 0.1
+ },
+ "read": "Same decisions, same open-to-open channel, same 10bp per side; the only difference is that the un-invested slice accrues GC001's close. The published curve never paid this coupon, so a holder who sweeps the cash earns strictly more than the face shows. Read the number as a coupon on the book, not as alpha: it costs no market risk and no extra turnover.",
+ "frictions_not_modelled": [
+  "100,000 CNY minimum contract size on the exchange repo",
+  "T+1 availability: cash freed today is swept tomorrow",
+  "GC001 vs GC007 spread (a 7-day contract pays a different rate)",
+  "counterparty/clearing exposure, and the brokerage's own cash sweep may pay less"
+ ]
+}
