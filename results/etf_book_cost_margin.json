@@ -1,0 +1,994 @@
+{
+ "schema": "etf_book_cost_margin/v1",
+ "script": "scripts/etf_book_cost_margin.py",
+ "face": "results/etf_book_cost_margin.json",
+ "evidence_cutoff": "2026-12-10",
+ "question": "the card charges 10 bp/side -- at what per-side cost does the production book (N12/R20/vt08, lag1) stop beating its own zero-cost equal-weight alternative, and how many times the measured tape is that?",
+ "caliber": "entry_lag=1 (decide at close t, own from open t+1)",
+ "criteria": {
+  "rulers": {
+   "ew_zero_cost": "same-universe equal weight, daily rebalanced, pays nothing (the hard ruler: a real EW would also trade)",
+   "zero_cagr": "net CAGR = 0 (the slack ruler)",
+   "worst_year_floor": "worst calendar year = WORST_YEAR_FLOOR_PP imported from the year-gate face (not invented here)"
+  },
+  "arms_bp": [
+   0.0,
+   5.0,
+   10.0,
+   20.0,
+   30.0,
+   40.0,
+   60.0,
+   80.0,
+   100.0,
+   150.0,
+   200.0
+  ],
+  "tape_multiples": [
+   0.0,
+   0.5,
+   1.0,
+   2.0,
+   3.0,
+   5.0,
+   8.0
+  ],
+  "coverage_floor": 0.6,
+  "fallback_charge_bp": 10.0,
+  "capitals_cny": {
+   "dial_card": 20000000.0,
+   "capacity": 5700000.0
+  },
+  "wide_multiple_of_tape": 3.0,
+  "thin_multiple_of_tape": 1.0,
+  "repro_tolerance_pp": 0.5,
+  "search_band_bp": [
+   0.0,
+   500.0
+  ],
+  "control_bp": [
+   10.0,
+   30.0
+  ],
+  "control_tolerance_rel": 1e-10
+ },
+ "panel": {
+  "symbols": 1550,
+  "bars": 5300,
+  "flip_prints_repaired": 169,
+  "tape_symbols": 1538,
+  "digest": "6ff63f26e825bf3a",
+  "first_bar": "2020-01-03",
+  "last_bar": "2026-12-10",
+  "window_end_note": "cut at the EW ruler's last bar"
+ },
+ "engines": {
+  "production": "etf_book_production.prep_panel",
+  "book": "etf_robust_pf.open_to_open_equity (N12/R20/vt0.08/entry_lag=1 (decide at close t, own from open t+1))",
+  "tape": "etf_book_cost_tape.tape_spreads (Corwin-Schultz 20d median)"
+ },
+ "decisions": {
+  "fills": 85,
+  "turnover_mean": 0.932135,
+  "tape_priced": 85,
+  "tape_fallback": 0,
+  "concentration_top10pct_share": 0.1609
+ },
+ "controls": {
+  "overlay_vs_engine": [
+   {
+    "bp": 10.0,
+    "max_rel_diff": 2.6645352591003757e-15,
+    "passes": true
+   },
+   {
+    "bp": 30.0,
+    "max_rel_diff": 1.7763568394002505e-15,
+    "passes": true
+   }
+  ],
+  "turnover_reconstruction": true,
+  "repro_vs_published_card": {
+   "cell": "n12_vt08_declared",
+   "published_cagr": 0.0823,
+   "recomputed_cagr": 0.086127,
+   "as_coded_cell_cagr": 0.0954,
+   "deviation_pp": 0.3827,
+   "tolerance_pp": 0.5,
+   "passes": true,
+   "published_cutoff": "2026-12-11",
+   "note": "same engine and declared caliber; a non-zero deviation is the panel moving under the face (the card was priced on an earlier bar), not a second book"
+  }
+ },
+ "tape": {
+  "equivalent_bp_priced": 5.882,
+  "equivalent_bp_billed": 5.882,
+  "fallback_charge_bp": 10.0,
+  "coverage_floor": 0.6
+ },
+ "bench": {
+  "ew_zero_cost": 0.033416,
+  "hs300_zero_cost": -0.00161
+ },
+ "ruler_caveats": [
+  "the EW ruler rebalances daily at zero cost: a real equal-weight alternative would pay its own turnover, so this ruler is the HARD version of 'no skill' (a matched-cadence EW that pays the same bp is the next reading)",
+  "the card prints two production cells: n12_vt08 (as-coded lag0, 9.54%) and n12_vt08_declared (lag1, 8.23%). This face prices the declared caliber; the printed cell is the upper bound the desk cannot trade (the card says so too)",
+  "the break-even is a full-window reading; the IS/OOS lines are printed beside it because the headline is one grid's draw (r2787)",
+  "cost is linear in turnover by construction (validated against the engine on the whole curve at two levels), so the line is not a simulation artifact -- what this face cannot price is market impact at size (the capacity faces own that)"
+ ],
+ "money": {
+  "gross_cagr": 0.098494,
+  "net_cagr_at_card": 0.086127,
+  "cost_drag_pp_per_year": 1.2367,
+  "cost_bill_cny_per_year": {
+   "dial_card": 247334.58,
+   "capacity": 70490.35
+  },
+  "turnover_total": 79.2315,
+  "turnover_per_year": 11.4249,
+  "excess_vs_ew_cny_per_year_at_card": {
+   "dial_card": 1054222.75,
+   "capacity": 300453.48
+  },
+  "headroom_bp": 43.814,
+  "years": 6.935,
+  "headroom_pp_per_year": 5.0057,
+  "headroom_cny_per_year": {
+   "dial_card": 1001140.0,
+   "capacity": 285324.9
+  }
+ },
+ "arms": [
+  {
+   "bp": 0.0,
+   "cagr": 0.098494,
+   "sharpe": 1.009,
+   "maxdd": -0.1183,
+   "vol": 0.102,
+   "worst_year": -0.014583,
+   "neg_years": 1,
+   "cost_pp_per_year": 0.0
+  },
+  {
+   "bp": 5.0,
+   "cagr": 0.092295,
+   "sharpe": 0.951,
+   "maxdd": -0.123,
+   "vol": 0.102,
+   "worst_year": -0.018844,
+   "neg_years": 1,
+   "cost_pp_per_year": 0.6199
+  },
+  {
+   "bp": 10.0,
+   "cagr": 0.086127,
+   "sharpe": 0.893,
+   "maxdd": -0.1276,
+   "vol": 0.1021,
+   "worst_year": -0.023088,
+   "neg_years": 1,
+   "cost_pp_per_year": 1.2367
+  },
+  {
+   "bp": 20.0,
+   "cagr": 0.073887,
+   "sharpe": 0.777,
+   "maxdd": -0.1368,
+   "vol": 0.1022,
+   "worst_year": -0.031526,
+   "neg_years": 1,
+   "cost_pp_per_year": 2.4607
+  },
+  {
+   "bp": 30.0,
+   "cagr": 0.061771,
+   "sharpe": 0.66,
+   "maxdd": -0.1459,
+   "vol": 0.1025,
+   "worst_year": -0.039897,
+   "neg_years": 2,
+   "cost_pp_per_year": 3.6723
+  },
+  {
+   "bp": 40.0,
+   "cagr": 0.04978,
+   "sharpe": 0.543,
+   "maxdd": -0.1549,
+   "vol": 0.1029,
+   "worst_year": -0.048203,
+   "neg_years": 3,
+   "cost_pp_per_year": 4.8714
+  },
+  {
+   "bp": 60.0,
+   "cagr": 0.026164,
+   "sharpe": 0.31,
+   "maxdd": -0.1803,
+   "vol": 0.104,
+   "worst_year": -0.064618,
+   "neg_years": 4,
+   "cost_pp_per_year": 7.233
+  },
+  {
+   "bp": 80.0,
+   "cagr": 0.00303,
+   "sharpe": 0.083,
+   "maxdd": -0.2433,
+   "vol": 0.1056,
+   "worst_year": -0.080775,
+   "neg_years": 5,
+   "cost_pp_per_year": 9.5464
+  },
+  {
+   "bp": 100.0,
+   "cagr": -0.019631,
+   "sharpe": -0.138,
+   "maxdd": -0.3054,
+   "vol": 0.1076,
+   "worst_year": -0.096677,
+   "neg_years": 6,
+   "cost_pp_per_year": 11.8125
+  },
+  {
+   "bp": 150.0,
+   "cagr": -0.07427,
+   "sharpe": -0.645,
+   "maxdd": -0.4422,
+   "vol": 0.1143,
+   "worst_year": -0.153743,
+   "neg_years": 6,
+   "cost_pp_per_year": 17.2764
+  },
+  {
+   "bp": 200.0,
+   "cagr": -0.126138,
+   "sharpe": -1.077,
+   "maxdd": -0.6114,
+   "vol": 0.1232,
+   "worst_year": -0.209292,
+   "neg_years": 6,
+   "cost_pp_per_year": 22.4632
+  }
+ ],
+ "tape_arms": [
+  {
+   "multiple": 0.0,
+   "cagr": 0.098494,
+   "worst_year": -0.014583,
+   "neg_years": 1
+  },
+  {
+   "multiple": 0.5,
+   "cagr": 0.09481,
+   "worst_year": -0.017476,
+   "neg_years": 1
+  },
+  {
+   "multiple": 1.0,
+   "cagr": 0.091137,
+   "worst_year": -0.020361,
+   "neg_years": 1
+  },
+  {
+   "multiple": 2.0,
+   "cagr": 0.083823,
+   "worst_year": -0.026109,
+   "neg_years": 1
+  },
+  {
+   "multiple": 3.0,
+   "cagr": 0.076552,
+   "worst_year": -0.031828,
+   "neg_years": 1
+  },
+  {
+   "multiple": 5.0,
+   "cagr": 0.062138,
+   "worst_year": -0.043177,
+   "neg_years": 2
+  },
+  {
+   "multiple": 8.0,
+   "cagr": 0.040833,
+   "worst_year": -0.059983,
+   "neg_years": 3
+  }
+ ],
+ "breakevens": {
+  "ew_zero_cost": {
+   "breakeven_bp": 53.814,
+   "excess_at_zero_pp": 6.5078,
+   "excess_at_ceiling_pp": -41.9314,
+   "bracketed": true
+  },
+  "hs300_zero_cost": {
+   "breakeven_bp": 84.061,
+   "excess_at_zero_pp": 10.0104,
+   "excess_at_ceiling_pp": -38.4287,
+   "bracketed": true
+  },
+  "ew_zero_cost_tape_multiple": {
+   "breakeven_multiple": 9.0571,
+   "excess_at_zero_pp": 6.5078,
+   "excess_at_ceiling_pp": -7.4113,
+   "bracketed": true
+  },
+  "is_2020_2023": {
+   "breakeven_bp": 40.304,
+   "excess_at_zero_pp": 4.0178,
+   "bracketed": true
+  },
+  "oos_2024_plus": {
+   "breakeven_bp": 65.85,
+   "excess_at_zero_pp": 10.0919,
+   "bracketed": true
+  },
+  "worst_year_floor": {
+   "breakeven_bp": 146.739,
+   "worst_year_at_zero_pp": -1.4583,
+   "floor_pp": -15.0,
+   "floor_source": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_year_gate_nfree_ruler.json",
+   "bracketed": true
+  }
+ },
+ "yearly": [
+  {
+   "year": 2020,
+   "book_gross_pct": 6.3622,
+   "book_net_pct": 5.6332,
+   "cost_drag_pp": 0.729,
+   "ew_pct": 34.6567,
+   "excess_pp": -29.0235
+  },
+  {
+   "year": 2021,
+   "book_gross_pct": 6.0126,
+   "book_net_pct": 4.9484,
+   "cost_drag_pp": 1.0642,
+   "ew_pct": 0.2144,
+   "excess_pp": 4.734
+  },
+  {
+   "year": 2022,
+   "book_gross_pct": -1.4583,
+   "book_net_pct": -2.3088,
+   "cost_drag_pp": 0.8505,
+   "ew_pct": -16.339,
+   "excess_pp": 14.0302
+  },
+  {
+   "year": 2023,
+   "book_gross_pct": 3.4898,
+   "book_net_pct": 2.1221,
+   "cost_drag_pp": 1.3677,
+   "ew_pct": -11.498,
+   "excess_pp": 13.6202
+  },
+  {
+   "year": 2024,
+   "book_gross_pct": 8.9446,
+   "book_net_pct": 7.5408,
+   "cost_drag_pp": 1.4038,
+   "ew_pct": 10.3512,
+   "excess_pp": -2.8104
+  },
+  {
+   "year": 2025,
+   "book_gross_pct": 44.2834,
+   "book_net_pct": 42.4321,
+   "cost_drag_pp": 1.8513,
+   "ew_pct": 37.9696,
+   "excess_pp": 4.4625
+  },
+  {
+   "year": 2026,
+   "book_gross_pct": 4.453,
+   "book_net_pct": 3.0323,
+   "cost_drag_pp": 1.4207,
+   "ew_pct": -16.8888,
+   "excess_pp": 19.9211
+  }
+ ],
+ "verdict": "COST_MARGIN_IS_WIDE",
+ "sentence": "the production book clears its zero-cost equal-weight ruler up to 53.8 bp/side (9.06x the measured tape (5.88 bp)); the card charges 10 bp, so the cost headroom is 43.8 bp = 5.01 pp/year",
+ "fills": [
+  {
+   "date": "2020-01-03",
+   "turn": 0.7574784926,
+   "tape_charge": 2.09983e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-02-10",
+   "turn": 0.823835968,
+   "tape_charge": 0.0004619381,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-03-09",
+   "turn": 0.4101090079,
+   "tape_charge": 0.0002990878,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-04-07",
+   "turn": 0.3083941902,
+   "tape_charge": 0.000196684,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-05-08",
+   "turn": 0.3163518399,
+   "tape_charge": 8.09801e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-06-05",
+   "turn": 0.4948853151,
+   "tape_charge": 0.0002399986,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-07-07",
+   "turn": 0.5600216721,
+   "tape_charge": 0.0004863337,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-08-04",
+   "turn": 0.7585140977,
+   "tape_charge": 0.000484316,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-09-01",
+   "turn": 0.6528632494,
+   "tape_charge": 0.000338995,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-09-29",
+   "turn": 0.6880857811,
+   "tape_charge": 0.0006345758,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-11-04",
+   "turn": 0.5522209395,
+   "tape_charge": 0.0004067069,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-12-02",
+   "turn": 0.7006696791,
+   "tape_charge": 0.0005892398,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2020-12-30",
+   "turn": 0.6098362508,
+   "tape_charge": 0.0009234126,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-01-28",
+   "turn": 0.6562678732,
+   "tape_charge": 0.0003386617,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-03-04",
+   "turn": 1.0268834909,
+   "tape_charge": 0.0001640018,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-04-01",
+   "turn": 0.2429907243,
+   "tape_charge": 0.0003419001,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-04-30",
+   "turn": 0.2093734741,
+   "tape_charge": 9.83605e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-06-02",
+   "turn": 0.8726003174,
+   "tape_charge": 0.0005981731,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-07-01",
+   "turn": 1.2948033281,
+   "tape_charge": 0.0013008124,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-07-29",
+   "turn": 1.0749908751,
+   "tape_charge": 0.0001718933,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-08-26",
+   "turn": 1.2192047256,
+   "tape_charge": 0.0009830526,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-09-27",
+   "turn": 0.4798258113,
+   "tape_charge": 0.0003997514,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-11-01",
+   "turn": 1.0573653556,
+   "tape_charge": 0.0010581131,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-11-29",
+   "turn": 0.8139189495,
+   "tape_charge": 0.0008749335,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2021-12-27",
+   "turn": 1.1356531583,
+   "tape_charge": 0.0002326825,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-01-25",
+   "turn": 0.6666666667,
+   "tape_charge": 0.0001427987,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-03-01",
+   "turn": 0.8333333333,
+   "tape_charge": 0.0002129598,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-03-29",
+   "turn": 1.0,
+   "tape_charge": 0.0003924224,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-04-28",
+   "turn": 0.5308074869,
+   "tape_charge": 0.0004864574,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-05-31",
+   "turn": 0.4168540129,
+   "tape_charge": 3.84921e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-06-29",
+   "turn": 0.7012182646,
+   "tape_charge": 0.0010748786,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-07-27",
+   "turn": 1.1219431498,
+   "tape_charge": 0.0008972643,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-08-24",
+   "turn": 0.4981505784,
+   "tape_charge": 0.0003895585,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-09-22",
+   "turn": 0.672914322,
+   "tape_charge": 0.0006567219,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-10-27",
+   "turn": 0.6666666667,
+   "tape_charge": 0.0003178839,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-11-24",
+   "turn": 0.7219325204,
+   "tape_charge": 0.0001659034,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2022-12-22",
+   "turn": 0.8342024387,
+   "tape_charge": 0.0011030117,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-01-20",
+   "turn": 1.0358755629,
+   "tape_charge": 0.0004160317,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-02-24",
+   "turn": 0.9111395937,
+   "tape_charge": 0.0006247826,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-03-24",
+   "turn": 0.7400981383,
+   "tape_charge": 0.0004251889,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-04-24",
+   "turn": 1.4476436159,
+   "tape_charge": 0.0011650902,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-05-25",
+   "turn": 1.8354407819,
+   "tape_charge": 0.0010840868,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-06-26",
+   "turn": 1.3333333333,
+   "tape_charge": 0.0003938275,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-07-24",
+   "turn": 0.8333333333,
+   "tape_charge": 0.0004074958,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-08-21",
+   "turn": 1.1666666667,
+   "tape_charge": 0.0001929207,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-09-18",
+   "turn": 1.0,
+   "tape_charge": 0.000173369,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-10-24",
+   "turn": 0.8151176403,
+   "tape_charge": 3.49957e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-11-21",
+   "turn": 1.2239809094,
+   "tape_charge": 0.0002883607,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2023-12-19",
+   "turn": 0.9528737517,
+   "tape_charge": 0.00042847,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-01-17",
+   "turn": 1.158812292,
+   "tape_charge": 0.0002367212,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-02-22",
+   "turn": 1.1257384547,
+   "tape_charge": 0.0004984966,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-03-21",
+   "turn": 1.6286922737,
+   "tape_charge": 0.001519464,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-04-22",
+   "turn": 1.1434916833,
+   "tape_charge": 0.0008978305,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-05-23",
+   "turn": 1.6005056867,
+   "tape_charge": 0.0005330256,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-06-21",
+   "turn": 0.6345125135,
+   "tape_charge": 0.0004134843,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-07-19",
+   "turn": 1.5996127991,
+   "tape_charge": 0.0008187246,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-08-16",
+   "turn": 0.9059913297,
+   "tape_charge": 0.0008418427,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-09-13",
+   "turn": 1.2422726501,
+   "tape_charge": 0.0004887689,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-10-22",
+   "turn": 0.7427476057,
+   "tape_charge": 5.10136e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-11-19",
+   "turn": 0.7939482247,
+   "tape_charge": 0.0003090785,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2024-12-17",
+   "turn": 0.3848152527,
+   "tape_charge": 9.02038e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-01-15",
+   "turn": 1.3137228037,
+   "tape_charge": 0.0003154867,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-02-20",
+   "turn": 0.6659448354,
+   "tape_charge": 0.0004080788,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-03-20",
+   "turn": 0.6167498389,
+   "tape_charge": 0.0001511911,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-04-18",
+   "turn": 1.0108928008,
+   "tape_charge": 0.0005139875,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-05-21",
+   "turn": 1.024834027,
+   "tape_charge": 0.0002054106,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-06-19",
+   "turn": 0.8949637091,
+   "tape_charge": 0.0012002087,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-07-17",
+   "turn": 1.4147898722,
+   "tape_charge": 0.0012320533,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-08-14",
+   "turn": 0.9897386237,
+   "tape_charge": 0.0005322193,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-09-11",
+   "turn": 1.6943116633,
+   "tape_charge": 0.0021845979,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-10-17",
+   "turn": 0.7732661972,
+   "tape_charge": 0.0002721913,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-11-14",
+   "turn": 1.2986513475,
+   "tape_charge": 0.0005197232,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2025-12-12",
+   "turn": 1.2087410832,
+   "tape_charge": 0.0002468228,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-01-13",
+   "turn": 0.9760088602,
+   "tape_charge": 0.0002656661,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-02-10",
+   "turn": 0.750198877,
+   "tape_charge": 0.0012709498,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-03-18",
+   "turn": 1.5251373221,
+   "tape_charge": 0.0007733907,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-04-16",
+   "turn": 1.3439563199,
+   "tape_charge": 0.0009265878,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-05-19",
+   "turn": 0.661637549,
+   "tape_charge": 0.0003907606,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-06-16",
+   "turn": 0.955206304,
+   "tape_charge": 0.0005686936,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-07-15",
+   "turn": 1.3424279712,
+   "tape_charge": 0.0007345988,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-08-12",
+   "turn": 1.3374099453,
+   "tape_charge": 9.65348e-05,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-09-09",
+   "turn": 1.2769980114,
+   "tape_charge": 0.0010619832,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-10-15",
+   "turn": 1.0673638101,
+   "tape_charge": 0.0008451472,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-11-12",
+   "turn": 1.2597717037,
+   "tape_charge": 0.000652938,
+   "coverage": 1.0,
+   "fallback": false
+  },
+  {
+   "date": "2026-12-10",
+   "turn": 1.1903123616,
+   "tape_charge": 0.0012971792,
+   "coverage": 1.0,
+   "fallback": false
+  }
+ ],
+ "gross_total_growth": 1.918363480563,
+ "gross_years": 6.93497604,
+ "generated": "2026-12-12T05:36:24"
+}
