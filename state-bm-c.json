@@ -1,4 +1,18 @@
 {
+  "r2769": {
+    "watermark": "GREEN (red=false lane=healthy; face 19:00, not re-probed)",
+    "s0": "machine_id=bm-c; HEAD 082007a86a (r2768) on entry; orphan_face_probe orphans=0 py_faces=3; repo_write_contention rc0 PEER_IDLE_ALIVE (peers idle, 0 writers in the 45-min overlap; the arbiter/bench machinery writes its own excluded faces)",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 918/918 pass @2026-12-11T06:10:06 -> adopted, no re-run",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group decisions blob unchanged (canonical path subsidiaries/cph4/docs/*.md confirmed on origin); inbox 0",
+    "product": "scripts/etf_book_split_fill.py -> results/etf_book_split_fill.json + research/ETF_BOOK_SPLIT_FILL.md + qa/split-fill-r2769.md; bank card 33 (execution_line_1pct_vs_5pct) flipped to answered",
+    "product_read": "replaying the nobond_vt08 book (2,471,448 CNY, 5 names, 20d, 10bp/side, 8% vol target) with split fills: same-day uncapped 10.35% (reproduces the published lag-1 CAGR to 0.000pp); 1-day capped 10.51% (+0.16pp, timing luck); 2-day split 10.06% (-0.29pp, H1 0.5pp passes); 3-day 10.06%. Leg days: median 2, p90 2, but the worst leg needs 5 days and 0.96% of legs exceed 3 days -> verdict WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS (H2 fails). k unchanged across arms (mean 0.6964), mean cash 30.3%.",
+    "verify": "selftest 11/11 (split=1 uncapped == published engine, max gap 0.00e+00; cap binds; rollover; 2-day split lands on day 2; fill bar's own turnover never used); run rc0; check CHECK OK verdict=WORST_LEG_NEEDS_MORE_THAN_THREE_DAYS loss_2d=0.29pp worst_leg=5 repro=0.000pp; work_bank_supply_truth rebuilt and --verify rc0 (bank 33 / answered 32 / in_flight 0 / untaken 0 / blocked 1)",
+    "self_caught": "(a) %-format hit a literal '1%' and crashed after the four arms were computed; (b) float-residue deltas (|dw|<1e-9) were counted as one-day legs, making the 3-day arm's median read 1 -- MATERIAL=1e-6 filter fixed it to 3; (c) selftest L2 measured the whole order instead of the busiest day; (d) selftest L6 compared whole orders although the spike legitimately enters later days' ADV",
+    "guards": "attrition CLEAN (4 ledgers, 3 historical shrinks healed); pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); py_watermark insufficient_history (n=1, py_cpu 0.2%, pool 0); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar debt, named)",
+    "s6_note": "full 500+ leg chain NOT re-driven (the bench/arbiter machinery was writing its own faces through the round); one derived face rebuilt instead: work_bank_supply_truth",
+    "s7": "state round_no 2768->2769 (byte-level value patch, LF kept, json.loads self-proof); heartbeat via heartbeat_write apply (merge-only)",
+    "next": "(a) put the 0.29pp / 5-day-tail sentence on the LIVE page's capacity line once the ticket faces are free; (b) the order ticket still quotes a same-day amount -- print the split schedule; (c) wire this face as an S6 chain leg when the machinery window closes"
+  },
   "delivery_r2740": "commit 1da8b7f5a3 pushed origin/main (77dcefc512..1da8b7f5a3), then the close re-probe returned rc0 PEER_IDLE_ALIVE (both peers idle, 0 repo writers) so the registration debt was paid in the same round: cash_carry wired as an S6 chain leg (Tools/s6_chain_bmc.py, 542 -> 543 legs, --selftest 20/20 PASS) and as a smoke leg (smoke_test.py, 918 -> 919); py_compile green on both shared faces; second commit carries 2 files +14 lines",
   "r2740": {
     "watermark": "GREEN (red=false lane=healthy; not re-probed this round)",
@@ -2245,7 +2259,7 @@
   "round_drift_note": "state said round_no=1937 while commit 6a3f33e30e already said round 1938 -> counters healed to 1939",
   "round_heal": "r2301: state 2297 -> 2301 to match the report series (peer ran 2298-2300 without touching state) | r2601: 撞号让路：他窗 2026-12-08T10:14:26 已用 round 2600（commit 88d4b2d0a6），本窗后到让号取 2601",
   "round_label": "r2601 cb_gate_floor_occupancy",
-  "round_no": 2768,
+  "round_no": 2769,
   "delivery_r2762": "commit 0364bdee68 (16 files, +747/-99) pushed origin/main 04396c02db..0364bdee68; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN",
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
   "round_no_bm_c": 2330,
