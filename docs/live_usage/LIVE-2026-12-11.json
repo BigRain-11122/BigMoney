@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-11",
- "generated": "2026-12-11T14:25:08",
+ "generated": "2026-12-11T15:34:12",
  "market": {
   "state": "RED",
   "asof": "2026-12-10",
@@ -132,12 +132,15 @@
   "kill_day": false,
   "kill_day_unavailable": null,
   "freshness": {
-   "status": "current",
-   "expected_last_bar_day": "2026-12-10",
-   "behind_days": 0,
-   "behind": [],
+   "status": "stale",
+   "expected_last_bar_day": "2026-12-11",
+   "behind_days": 1,
+   "behind": [
+    "2026-12-11"
+   ],
    "lane_owner": "bm-c",
-   "read_on": "bm-c"
+   "read_on": "bm-c",
+   "note": "读到的是 2026-12-10 的副本：最后采集日 2026-12-10，比应有最新 bar 日 2026-12-11 落后 1 个交易日（车道宿主 bm-c）"
   }
  },
  "ladder": {
@@ -642,7 +645,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 93903.4
+    "last_append_age_min": 93972.4
    },
    {
     "family": "FUND-VALUE-P1",
@@ -650,7 +653,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 94747.8
+    "last_append_age_min": 94816.9
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -658,7 +661,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 91541.1
+    "last_append_age_min": 91610.2
    }
   ]
  },
@@ -1666,6 +1669,44 @@
   "recent_every_day_cny": 3705784.0,
   "recent_first_day": "2025-12-01",
   "recent_n_days": 250
+ },
+ "etf_dca": {
+  "present": true,
+  "file": "results/etf_book_dca_money_weighted.json",
+  "generated": "2026-12-11T14:43:45",
+  "evidence_cutoff": "2026-12-10",
+  "verdict": "DCA_INTO_THE_BOOK_BEATS_DCA_INTO_THE_INDEX",
+  "n_starts": 58,
+  "book_irr_pct": 15.2179,
+  "index_irr_pct": -0.1109,
+  "lump_irr_pct": 13.9086,
+  "edge_pp": 14.5752,
+  "win_share": 1.0,
+  "dca_vs_lump_ratio": 0.931917,
+  "dca_drag_share": 0.6379,
+  "book_terminal_cny": 2003656.29,
+  "index_terminal_cny": 1195732.35,
+  "total_cny": 1200000.0,
+  "day_offset": {
+   "present": true,
+   "file": "results/etf_book_dca_day_offset.json",
+   "generated": "2026-12-11T15:08:03",
+   "evidence_cutoff": "2026-12-10",
+   "verdict": "DAY_OF_MONTH_DOES_NOT_MOVE_THE_ANSWER",
+   "spread_pp": 0.0569,
+   "line_pp": 1.0,
+   "n_starts": 57,
+   "gap_share": 0.0,
+   "median_gap_pp": 0.1823,
+   "max_gap_pp": 0.7373,
+   "repro_pp": 0.0,
+   "cash_path": {
+    "median_scale": 0.7329,
+    "median_cash_weight": 0.2671,
+    "share_contributions_into_delevered_book": 0.7826,
+    "n_contribution_dates": 6840
+   }
+  }
  },
  "etf_card_capital": {
   "verdict": "FLOOR_BEYOND_THE_CARDS_OWN_RULER",
@@ -3830,28 +3871,28 @@
   "status": "ok",
   "source": "exchange_calendar_audit.load_calendar/expected_last_day",
   "calendar_last": "2026-12-31",
-  "expected_bar": "2026-12-10",
+  "expected_bar": "2026-12-11",
   "rows": [
    {
     "face": "etf_book",
     "label": "⑥ ETF 复合书",
     "cutoff": "2026-12-10",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    },
    {
     "face": "risk_tape",
     "label": "③ 风险带（zt 四面板）",
     "cutoff": "2026-12-10",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    },
    {
     "face": "market",
     "label": "① 市场政体态",
     "cutoff": "2026-12-10",
-    "owed_sessions": 0,
-    "state": "current"
+    "owed_sessions": 1,
+    "state": "behind"
    }
   ],
   "monthly": [
@@ -3864,8 +3905,8 @@
     "state": "current"
    }
   ],
-  "worst_face": null,
-  "worst_owed_sessions": 0,
+  "worst_face": "⑥ ETF 复合书",
+  "worst_owed_sessions": 1,
   "unreadable": [],
   "book_panel_last_bar": "2026-12-10"
  },

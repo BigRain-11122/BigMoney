@@ -235,6 +235,17 @@ ETF_CAPACITY_SIZE_REL = "results/etf_book_capacity_at_size.json"
 ETF_LIVE5_CAP_DAYS_JSON = os.path.join(ROOT, "results",
                                        "etf_book_live5_capacity_quantiles.json")
 ETF_LIVE5_CAP_DAYS_REL = "results/etf_book_live5_capacity_quantiles.json"
+# r2759: the guardrail that tells a reader to fund the book every month, and every
+# return number this repo publishes, are not the same quantity -- one is a lump sum on
+# a day, the other money arriving over 24 months.  r2757 solved both arms' IRR
+# (results/etf_book_dca_money_weighted.json); r2758 pinned the weak link in that
+# sentence (which day of the month, results/etf_book_dca_day_offset.json).  Neither
+# reached the page the CEO opens.  Read-only: two published faces, quoted, never
+# re-derived; each travels with its own cutoff and its own caveats.
+ETF_DCA_MW_JSON = os.path.join(ROOT, "results", "etf_book_dca_money_weighted.json")
+ETF_DCA_MW_REL = "results/etf_book_dca_money_weighted.json"
+ETF_DCA_DAY_JSON = os.path.join(ROOT, "results", "etf_book_dca_day_offset.json")
+ETF_DCA_DAY_REL = "results/etf_book_dca_day_offset.json"
 # r1828: the sheet says what to do today but never whether today is the cheap day.
 # results/etf_book_do_or_wait.json has priced that question on the panel (k-bar
 # ladder vs the ticket's own permission); the page quotes it, never recomputes it.
@@ -2764,6 +2775,81 @@ def _etf_live5_capacity_days_face():
     }
 
 
+def _etf_dca_face():
+    """r2759: if the money arrives monthly, what does this book do with it.
+
+    Every return number this page prints is a lump sum on a day.  The guardrail that
+    tells a reader to fund the book monthly is a different quantity: 24 contributions
+    of 50,000 CNY, each IRR'd on its own.  r2757 answered it (58 start months, three
+    arms: DCA into the book / DCA into 510300 / lump sum into the book) and r2758
+    pinned the weak link ("which day of the month"), but neither reached this page.
+    Two published faces, quoted with their own cutoffs; when the two faces sit on
+    different bars they are not printed side by side (r1830: a number travels with
+    its ruler).  A missing face prints a reason, never a zero.
+    """
+    try:
+        mw = _read_json(ETF_DCA_MW_JSON)
+    except (OSError, ValueError):
+        mw = None
+    if not mw:
+        return {"present": False,
+                "note": "定投资金加权面未产出（缺面不读 0；缺面不等于「定投不赚」）"}
+    if mw.get("median_book_irr_pct") is None:
+        return {"present": False, "note": "定投面没有 IRR 读数（不印半张尺子）"}
+    out = {
+        "present": True,
+        "file": ETF_DCA_MW_REL,
+        "generated": mw.get("generated"),
+        "evidence_cutoff": mw.get("evidence_cutoff"),
+        "verdict": mw.get("verdict"),
+        "n_starts": mw.get("n_starts"),
+        "book_irr_pct": mw.get("median_book_irr_pct"),
+        "index_irr_pct": mw.get("median_index_irr_pct"),
+        "lump_irr_pct": mw.get("median_lump_irr_pct"),
+        "edge_pp": mw.get("median_irr_edge_pp"),
+        "win_share": mw.get("share_starts_book_wins"),
+        "dca_vs_lump_ratio": mw.get("median_dca_vs_lump_ratio"),
+        "dca_drag_share": mw.get("share_starts_dca_drag_gt_5pct"),
+        "book_terminal_cny": mw.get("median_book_terminal_cny"),
+        "index_terminal_cny": mw.get("median_index_terminal_cny"),
+        "total_cny": mw.get("median_total_cny"),
+    }
+    try:
+        do = _read_json(ETF_DCA_DAY_JSON)
+    except (OSError, ValueError):
+        do = None
+    if not do or do.get("median_irr_spread_pp") is None:
+        out["day_offset"] = {"present": False,
+                             "note": "注资日敏感度面未产出（缺面不读 0）"}
+    elif (str(do.get("evidence_cutoff") or "")[:10]
+          != str(mw.get("evidence_cutoff") or "")[:10]):
+        # The two sentences are one argument ("the money-weighted answer, and its
+        # weakest link").  On two different bars they are not one argument.
+        out["day_offset"] = {
+            "present": False,
+            "note": "注资日敏感度面量的是 {} 的日子，与定投面的 {} 不是同一天"
+                    "——今天不把两句话并排印".format(
+                        str(do.get("evidence_cutoff") or "未标")[:10],
+                        str(mw.get("evidence_cutoff") or "未标")[:10])}
+    else:
+        out["day_offset"] = {
+            "present": True,
+            "file": ETF_DCA_DAY_REL,
+            "generated": do.get("generated"),
+            "evidence_cutoff": do.get("evidence_cutoff"),
+            "verdict": do.get("verdict"),
+            "spread_pp": do.get("median_irr_spread_pp"),
+            "line_pp": (do.get("criteria") or {}).get("H1_median_irr_spread_pp_max"),
+            "n_starts": do.get("n_starts"),
+            "gap_share": do.get("share_starts_gap_gt_2pp"),
+            "median_gap_pp": do.get("median_gap_pp"),
+            "max_gap_pp": do.get("max_gap_pp"),
+            "repro_pp": do.get("repro_vs_card31_pp"),
+            "cash_path": do.get("cash_path") or {},
+        }
+    return out
+
+
 def _two_legs_face():
     """r2753: where a given capital goes, on the two legs that are already verified.
 
@@ -4245,6 +4331,10 @@ def build_payload(day: str) -> dict:
         # r2756: the ticket's printed capacity is a median-day reading of the year
         # gate's ruler; this face carries the share of days it is executable on.
         "etf_live5_capacity_days": _etf_live5_capacity_days_face(),
+        # r2759: every return number above is "one lump sum on one day".  The guardrail
+        # tells a reader to fund monthly; this face answers what that actually earns,
+        # and pins the weakest link in the sentence (which day of the month).
+        "etf_dca": _etf_dca_face(),
         # r2749: the card's own book, on the card's own all-decision ruler.  The two
         # faces above price THIS ticket's five names at THIS size; the floor the desk
         # is quoted (20,000,000) is priced by this one, and only this one.
@@ -7312,6 +7402,91 @@ def render_md(p: dict) -> str:
         L.append(f"- 出处：`{hp.get('path')}`｜cutoff {hp.get('cutoff')}"
                  f"｜generated {hp.get('generated')}")
     L.append("")
+    L.append("## ⑩e 如果钱是每月进来的：定投这本书 vs 定投指数（纯读出）")
+    L.append("")
+    # ---- r2759: every return number above is "one lump sum on one day".  The
+    # guardrail says fund monthly; r2757 answered what that earns (three arms, 58
+    # start months) and r2758 pinned the weak link (which day of the month).  Two
+    # published faces, quoted with their own cutoffs; the day-offset half is only
+    # printed beside the money-weighted half on the same bar.
+    _dc = p.get("etf_dca") or {}
+    if not _dc.get("present"):
+        L.append(f"- {_dc.get('note') or '定投入场面未产出（缺面不读 0）'}"
+                 "——**今天读不到「每月投钱会怎样」；缺面不等于「定投不赚」**")
+    else:
+        _dn = _dc.get("n_starts")
+        _bk, _ix = _dc.get("book_irr_pct"), _dc.get("index_irr_pct")
+        if _bk is not None and _ix is not None:
+            _dln = ("- **一句话**：{} 个月 × 5 万（合计 {} 元）投进这本书，"
+                    "中位 IRR **{:+.2f}%**（终端约 {} 元）；同一日历投 510300，"
+                    "中位 **{:+.2f}%**（终端约 {} 元）".format(
+                        _dn if _dn is not None else "?",
+                        _fmt_cny(_dc.get("total_cny"))
+                        if _dc.get("total_cny") is not None else "?",
+                        float(_bk),
+                        _fmt_cny(_dc.get("book_terminal_cny"))
+                        if _dc.get("book_terminal_cny") is not None else "?",
+                        float(_ix),
+                        _fmt_cny(_dc.get("index_terminal_cny"))
+                        if _dc.get("index_terminal_cny") is not None else "?"))
+            if _dc.get("edge_pp") is not None and _dc.get("win_share") is not None:
+                _dln += " → 中位边际 **{:+.2f}pp**、赢面 **{}/{}**".format(
+                    float(_dc["edge_pp"]),
+                    int(round(float(_dc["win_share"]) * int(_dn or 0))),
+                    _dn if _dn is not None else "?")
+            L.append(_dln)
+        if _dc.get("lump_irr_pct") is not None:
+            L.append(
+                "  - **日历买的是「不在最坏那天全押」，不是收益增强**："
+                "一次性投这本书中位 IRR **{:+.2f}%**；定投的终端只有一次性的 "
+                "**{:.1f}%**，**{:.1f}%** 的起点落进「不到 95%」——先问自己是"
+                "「现在有一笔钱」还是「每月有这笔钱」，两条路不是同一个问题".format(
+                    float(_dc["lump_irr_pct"]),
+                    100.0 * float(_dc.get("dca_vs_lump_ratio") or 0.0),
+                    100.0 * float(_dc.get("dca_drag_share") or 0.0)))
+        _dod = _dc.get("day_offset") or {}
+        if not _dod.get("present"):
+            L.append("  - 注资日是哪天：{}——今天不印这个数".format(
+                _dod.get("note") or "注资日敏感度面未产出（缺面不读 0）"))
+        else:
+            _dok = _dod.get("n_starts")
+            _doline = (
+                "  - **哪一天注资都行**：月内第 1/5/10/15/20 个交易日，中位 IRR "
+                "跨度 **{:.3f}pp**（面自己的线 {:.1f}pp）；{} 个起投月里 **{}** 个"
+                "出现 >2pp 的最好−最差，逐起点中位差 {:.2f}pp、最大 {:.2f}pp"
+                .format(
+                    float(_dod["spread_pp"]),
+                    float(_dod.get("line_pp") or 0.0),
+                    _dok if _dok is not None else "?",
+                    int(round(float(_dod.get("gap_share") or 0.0) * int(_dok or 0))),
+                    float(_dod.get("median_gap_pp") or 0.0),
+                    float(_dod.get("max_gap_pp") or 0.0)))
+            if _dod.get("repro_pp") is not None:
+                _doline += "；偏移 1 在上一张卡自己的起投集上逐位复现（差 {:.2f}pp）".format(
+                    float(_dod["repro_pp"]))
+            L.append(_doline)
+            _dcp = _dod.get("cash_path") or {}
+            if _dcp.get("median_scale") is not None:
+                L.append(
+                    "    - **现金腿照实印**：注资当天只有 **{:.1f}%** 的钱投进书里"
+                    "（现金权重 {:.1f}%），**{:.1f}%** 的注资落在降杠杆的书里"
+                    "（样本 {} 个注资日）——这条路径不是满仓".format(
+                        100.0 * float(_dcp["median_scale"]),
+                        100.0 * float(_dcp.get("median_cash_weight") or 0.0),
+                        100.0 * float(
+                            _dcp.get("share_contributions_into_delevered_book") or 0.0),
+                        int(_dcp.get("n_contribution_dates") or 0)))
+        L.append("  - **是哪本书**：与 ⑩d 同一条路径（bond-free·5 名持仓·20 日调仓·"
+                 "8% 波动目标·10bp/边·次日开盘成交）——**不是 ⑥ 那本 12 名账本**，"
+                 "两个数不可横比")
+        _dc_tail = ("  - 出处：`{}`（generated {}·cutoff {}·判词 `{}`）".format(
+            _dc.get("file"), _dc.get("generated") or "未标",
+            _dc.get("evidence_cutoff") or "未标", _dc.get("verdict") or "未标"))
+        if _dod.get("present"):
+            _dc_tail += "｜`{}`（判词 `{}`）".format(
+                _dod.get("file"), _dod.get("verdict") or "未标")
+        L.append(_dc_tail)
+    L.append("")
     L.append("## ⑪ 哪条结论能下单、卡在哪（答案簿·纯读出）")
     L.append("")
     ab = p.get("answer_book") or {}
@@ -8766,6 +8941,89 @@ def selftest() -> int:
                 check("a day-quantile face on another bar is refused, not re-based (r2756)",
                       "不是同一天" in _l5_line(_mdbarl5)
                       and _fmt_cny(_l5p1.get("printed_cny")) not in _l5_line(_mdbarl5))
+            # ---- r2759: the money-weighted answer (and its weakest link) on the page
+            # the CEO opens.  Every assertion is scoped to the ⑩e section (r2082: a
+            # number elsewhere on the page is not evidence about this block).
+            _dcp1 = p1.get("etf_dca") or {}
+            if not _dcp1.get("present"):
+                print("  [SKIP] DCA money-weighted: the face is absent")
+            else:
+                def _dc_block(md):
+                    """The ⑩e section only, from its heading up to the next ## heading."""
+                    out, on = [], False
+                    for _ln in md.splitlines():
+                        if "如果钱是每月进来的" in _ln:
+                            on = True
+                            continue
+                        if on and _ln.startswith("## "):
+                            break
+                        if on:
+                            out.append(_ln)
+                    return "\n".join(out)
+
+                _dcb = _dc_block(md1)
+                _dc_n = int(_dcp1.get("n_starts") or 0)
+                check("the money-weighted answer reaches the page with its arms (r2759)",
+                      "{:+.2f}%".format(float(_dcp1["book_irr_pct"])) in _dcb
+                      and "{:+.2f}%".format(float(_dcp1["index_irr_pct"])) in _dcb
+                      and _fmt_cny(_dcp1.get("book_terminal_cny")) in _dcb
+                      and _fmt_cny(_dcp1.get("index_terminal_cny")) in _dcb)
+                check("the win share is printed with its denominator (r2759)",
+                      "{}/{}".format(
+                          int(round(float(_dcp1["win_share"]) * _dc_n)), _dc_n) in _dcb)
+                check("the calendar is named as a guardrail, not an enhancement (r2759)",
+                      "不在最坏那天全押" in _dcb
+                      and "{:+.2f}%".format(float(_dcp1["lump_irr_pct"])) in _dcb
+                      and "{:.1f}%".format(
+                          100.0 * float(_dcp1["dca_vs_lump_ratio"])) in _dcb
+                      and "{:.1f}%".format(
+                          100.0 * float(_dcp1["dca_drag_share"])) in _dcb)
+                check("the DCA book is named as not the 12-name ledger (r2759)",
+                      "不是 ⑥ 那本 12 名账本" in _dcb)
+                _dod1 = _dcp1.get("day_offset") or {}
+                if _dod1.get("present"):
+                    _dod_n = int(_dod1.get("n_starts") or 0)
+                    check("the day-of-month half is printed beside the money-weighted "
+                          "half (r2759)",
+                          "哪一天注资都行" in _dcb
+                          and "{:.3f}pp".format(float(_dod1["spread_pp"])) in _dcb
+                          and "{:.1f}pp".format(
+                              float(_dod1.get("line_pp") or 0.0)) in _dcb)
+                    check("the day-of-month reading carries its own count (r2759)",
+                          "{} 个起投月里 **{}** 个".format(
+                              _dod_n,
+                              int(round(float(_dod1.get("gap_share") or 0.0)
+                                        * _dod_n))) in _dcb)
+                    _dccp = _dod1.get("cash_path") or {}
+                    if _dccp.get("median_scale") is not None:
+                        check("the cash leg is printed with its share (r2759)",
+                              "{:.1f}%".format(
+                                  100.0 * float(_dccp["median_scale"])) in _dcb
+                              and "{:.1f}%".format(
+                                  100.0 * float(_dccp.get(
+                                      "share_contributions_into_delevered_book")
+                                      or 0.0)) in _dcb)
+                _degdc = json.loads(json.dumps(p1))
+                _degdc["etf_dca"] = {"present": False,
+                                     "note": "定投入场面未产出（缺面不读 0）"}
+                _dcbref = _dc_block(render_md(_degdc))
+                check("a missing DCA face prints a refusal, never an IRR (r2759)",
+                      "缺面不读 0" in _dcbref
+                      and "{:+.2f}%".format(
+                          float(_dcp1["book_irr_pct"])) not in _dcbref)
+                if _dod1.get("present"):
+                    _degd2 = json.loads(json.dumps(p1))
+                    _dd2 = dict(_degd2.get("etf_dca") or {})
+                    _dd2["day_offset"] = {
+                        "present": False,
+                        "note": "注资日敏感度面量的是 1999-01-01 的日子，与定投面的 "
+                                "不是同一天——今天不把两句话并排印"}
+                    _degd2["etf_dca"] = _dd2
+                    _dcb2 = _dc_block(render_md(_degd2))
+                    check("a day-offset face on another bar is refused, not printed "
+                          "beside (r2759)",
+                          "不是同一天" in _dcb2
+                          and "哪一天注资都行" not in _dcb2)
             # ---- r1828: the timing half.  A reader holding the action lines must be
             # able to read "today or tomorrow" on the same page, and must not be able to
             # read a cost that was measured on another bar.
