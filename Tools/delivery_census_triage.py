@@ -102,6 +102,8 @@ def classify(path: str, producers: set[str], size: int, templates: set[str] | No
         return "REGENERABLE_DERIVED"
     if templates and template_prefix(path) in templates:
         return "REGENERABLE_DERIVED"
+    if _is_dated_page(path):
+        return "REGENERABLE_DERIVED"
     if root in CANON_ROOTS:
         return "CANON_CANDIDATE"
     return "UNCLASSIFIED"
@@ -123,6 +125,24 @@ def template_prefix(path: str) -> str:
     if len(stem) < 5:
         return ""
     return stem.upper()
+
+
+# A page the chain rebuilds from panels every round, named with a date the writer
+# formats at runtime: `LIVE-2026-12-12.md` never appears literally in any .py and
+# its stem ("LIVE") is too short for template_prefix, so it fell through to
+# CANON_CANDIDATE on every census -- the same two faces demanding a human every
+# round forever (r1850 family).  It is not a decision: Tools/ceo_live_usage.py and
+# the live-book leg own it, and their own check is what says whether origin's copy
+# is current (r2766 puts the page leg after its producers).  Kept narrow on
+# purpose: dated twins only, directly under docs/, exact suffix -- anything else
+# still has to earn its bucket.  Two date shapes are in use, so both are spelled
+# out (live_usage writes ISO dashes, live_book writes compact digits); the first
+# draft of this pattern guessed one and the selftest leg below caught it.
+DATED_PAGE = re.compile(r"^LIVE(-BOOK)?-(\d{8}|\d{4}-\d{2}-\d{2})\.(md|json)$")
+
+
+def _is_dated_page(path: str) -> bool:
+    return _root(path) == "docs" and bool(DATED_PAGE.match(_basename(path)))
 
 
 def collect_producers(root: str) -> tuple[set[str], set[str]]:
@@ -395,6 +415,24 @@ def cmd_selftest() -> int:
     leg(
         "stem never overrides an iron rule",
         classify("Money02/data/X-2026-12-11.json", set(), 10, {"X"}) == "NEVER_SHIP",
+    )
+
+    # L16g-L16j: a dated page twin is rebuilt by the chain, not decided by a human
+    leg(
+        "dated page is regenerated",
+        classify("docs/live_usage/LIVE-2026-12-12.md", set(), 1000) == "REGENERABLE_DERIVED",
+    )
+    leg(
+        "dated live-book page is regenerated",
+        classify("docs/live_book/LIVE-BOOK-20261211.json", set(), 1000) == "REGENERABLE_DERIVED",
+    )
+    leg(
+        "near-miss page still asks a human",
+        classify("docs/live_usage/LIVE-2026-12-12-EXTRA.md", set(), 1000) == "CANON_CANDIDATE",
+    )
+    leg(
+        "dated page outside docs/ still asks a human",
+        classify("research/LIVE-2026-12-12.md", set(), 1000) == "CANON_CANDIDATE",
     )
 
     # L17: bucket sums conserve
