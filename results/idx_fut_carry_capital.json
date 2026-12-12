@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-11T06:20:58",
- "evidence_cutoff": "2026-12-10",
+ "generated": "2026-12-12T15:25:50",
+ "evidence_cutoff": "2026-12-11",
  "inputs": {
   "parent_face": "results/idx_fut_basis.json",
-  "parent_generated": "2026-12-11T06:20:08",
-  "cash_rate_pct": 1.321,
+  "parent_generated": "2026-12-12T15:24:59",
+  "cash_rate_pct": 1.319,
   "cash_rate_year": "2026",
   "cash_rate_source": "data/repo_daily/GC001.csv yearly mean close",
   "margin_rate": 0.15,
@@ -42,426 +42,426 @@
   "IF": {
    "index": "sh000300",
    "index_name": "CSI300",
-   "price_date": "2026-12-10",
-   "price": 4006.6,
+   "price_date": "2026-12-11",
+   "price": 3981.4,
    "multiplier": 300,
-   "contract_value_cny": 1201980,
+   "contract_value_cny": 1194420,
    "index_vol_pct": 17.6,
-   "carry_net_ann_pct": 0.725,
+   "carry_net_ann_pct": 0.704,
    "carry_net_source": "parent verdict.carries[IF].net_carry_pct",
    "carry_net_by_reading": {
-    "median_ann_pct": 0.725,
-    "trimmed_mean_ann_pct": 0.716,
-    "mean_ann_pct": 0.028
+    "median_ann_pct": 0.704,
+    "trimmed_mean_ann_pct": 0.695,
+    "mean_ann_pct": 0.008
    },
    "carry_net_by_mask": {
     "published": {
-     "median_ann_pct": 0.725,
-     "trimmed_mean_ann_pct": 0.716,
-     "mean_ann_pct": 0.028
+     "median_ann_pct": 0.704,
+     "trimmed_mean_ann_pct": 0.695,
+     "mean_ann_pct": 0.008
     },
     "calendar": {
-     "median_ann_pct": 3.668,
-     "trimmed_mean_ann_pct": 4.475,
-     "mean_ann_pct": 4.17
+     "median_ann_pct": 3.695,
+     "trimmed_mean_ann_pct": 4.453,
+     "mean_ann_pct": 4.148
     },
     "strictest": {
-     "median_ann_pct": 3.72,
-     "trimmed_mean_ann_pct": 4.497,
-     "mean_ann_pct": 4.695
+     "median_ann_pct": 3.746,
+     "trimmed_mean_ann_pct": 4.474,
+     "mean_ann_pct": 4.672
     }
    },
-   "carry_per_unit_vol": 0.041,
+   "carry_per_unit_vol": 0.04,
    "index_max_drawdown_pct": -45.603,
-   "parent_last_2y_median_ann_pct": 4.905,
+   "parent_last_2y_median_ann_pct": 4.921,
    "tiers": [
     {
      "capital_cny": 1000000,
      "lots": 0,
      "lots_by_risk": 0,
      "lots_by_margin": 3,
-     "one_lot_capital_needed_cny": 2644435
+     "one_lot_capital_needed_cny": 2627286
     },
     {
      "capital_cny": 3000000,
      "lots": 1,
      "lots_by_risk": 1,
-     "lots_by_margin": 9,
-     "one_lot_capital_needed_cny": 2644435,
-     "notional_cny": 1201980,
+     "lots_by_margin": 10,
+     "one_lot_capital_needed_cny": 2627286,
+     "notional_cny": 1194420,
      "notional_x_capital": 0.4,
-     "margin_cny": 180297,
+     "margin_cny": 179163,
      "margin_pct_of_capital": 6.0,
-     "carry_cny": 8714,
+     "carry_cny": 8409,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 4808,
-      "25": 12020,
-      "50": 24040
+      "10": 4778,
+      "25": 11944,
+      "50": 23888
      },
-     "cash_cny": 37236,
+     "cash_cny": 37220,
      "net_pct_of_capital": {
-      "0": 1.53,
-      "10": 1.37,
-      "25": 1.13,
-      "50": 0.73
+      "0": 1.52,
+      "10": 1.36,
+      "25": 1.12,
+      "50": 0.72
      },
      "net_pct_of_capital_by_reading": {
-      "median_ann_pct": 1.37,
-      "trimmed_mean_ann_pct": 1.37,
-      "mean_ann_pct": 1.09
+      "median_ann_pct": 1.36,
+      "trimmed_mean_ann_pct": 1.36,
+      "mean_ann_pct": 1.08
      },
      "net_pct_of_capital_by_mask": {
       "published": {
-       "median_ann_pct": 1.37,
-       "trimmed_mean_ann_pct": 1.37,
-       "mean_ann_pct": 1.09
+       "median_ann_pct": 1.36,
+       "trimmed_mean_ann_pct": 1.36,
+       "mean_ann_pct": 1.08
       },
       "calendar": {
        "median_ann_pct": 2.55,
-       "trimmed_mean_ann_pct": 2.87,
-       "mean_ann_pct": 2.75
+       "trimmed_mean_ann_pct": 2.85,
+       "mean_ann_pct": 2.73
       },
       "strictest": {
        "median_ann_pct": 2.57,
-       "trimmed_mean_ann_pct": 2.88,
-       "mean_ann_pct": 2.96
+       "trimmed_mean_ann_pct": 2.86,
+       "mean_ann_pct": 2.94
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 40% of capital: no single index fall wipes it",
-     "vol_contrib_pct": 7.1,
-     "stress_loss_pct_of_capital": 18.3
+     "vol_contrib_pct": 7.0,
+     "stress_loss_pct_of_capital": 18.2
     },
     {
      "capital_cny": 5000000,
      "lots": 1,
      "lots_by_risk": 1,
      "lots_by_margin": 16,
-     "one_lot_capital_needed_cny": 2644435,
-     "notional_cny": 1201980,
+     "one_lot_capital_needed_cny": 2627286,
+     "notional_cny": 1194420,
      "notional_x_capital": 0.24,
-     "margin_cny": 180297,
+     "margin_cny": 179163,
      "margin_pct_of_capital": 3.6,
-     "carry_cny": 8714,
+     "carry_cny": 8409,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 4808,
-      "25": 12020,
-      "50": 24040
+      "10": 4778,
+      "25": 11944,
+      "50": 23888
      },
-     "cash_cny": 63647,
+     "cash_cny": 63610,
      "net_pct_of_capital": {
-      "0": 1.45,
-      "10": 1.35,
-      "25": 1.21,
-      "50": 0.97
+      "0": 1.44,
+      "10": 1.34,
+      "25": 1.2,
+      "50": 0.96
      },
      "net_pct_of_capital_by_reading": {
-      "median_ann_pct": 1.35,
-      "trimmed_mean_ann_pct": 1.35,
+      "median_ann_pct": 1.34,
+      "trimmed_mean_ann_pct": 1.34,
       "mean_ann_pct": 1.18
      },
      "net_pct_of_capital_by_mask": {
       "published": {
-       "median_ann_pct": 1.35,
-       "trimmed_mean_ann_pct": 1.35,
+       "median_ann_pct": 1.34,
+       "trimmed_mean_ann_pct": 1.34,
        "mean_ann_pct": 1.18
       },
       "calendar": {
        "median_ann_pct": 2.06,
-       "trimmed_mean_ann_pct": 2.25,
-       "mean_ann_pct": 2.18
+       "trimmed_mean_ann_pct": 2.24,
+       "mean_ann_pct": 2.17
       },
       "strictest": {
        "median_ann_pct": 2.07,
-       "trimmed_mean_ann_pct": 2.26,
-       "mean_ann_pct": 2.31
+       "trimmed_mean_ann_pct": 2.25,
+       "mean_ann_pct": 2.29
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 24% of capital: no single index fall wipes it",
      "vol_contrib_pct": 4.2,
-     "stress_loss_pct_of_capital": 11.0
+     "stress_loss_pct_of_capital": 10.9
     },
     {
      "capital_cny": 10000000,
      "lots": 3,
      "lots_by_risk": 3,
      "lots_by_margin": 33,
-     "one_lot_capital_needed_cny": 2644435,
-     "notional_cny": 3605940,
+     "one_lot_capital_needed_cny": 2627286,
+     "notional_cny": 3583260,
      "notional_x_capital": 0.36,
-     "margin_cny": 540891,
+     "margin_cny": 537489,
      "margin_pct_of_capital": 5.4,
-     "carry_cny": 26143,
+     "carry_cny": 25226,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 14424,
-      "25": 36059,
-      "50": 72119
+      "10": 14333,
+      "25": 35833,
+      "50": 71665
      },
-     "cash_cny": 124912,
+     "cash_cny": 124855,
      "net_pct_of_capital": {
-      "0": 1.51,
-      "10": 1.37,
-      "25": 1.15,
-      "50": 0.79
+      "0": 1.5,
+      "10": 1.36,
+      "25": 1.14,
+      "50": 0.78
      },
      "net_pct_of_capital_by_reading": {
-      "median_ann_pct": 1.37,
-      "trimmed_mean_ann_pct": 1.36,
+      "median_ann_pct": 1.36,
+      "trimmed_mean_ann_pct": 1.35,
       "mean_ann_pct": 1.11
      },
      "net_pct_of_capital_by_mask": {
       "published": {
-       "median_ann_pct": 1.37,
-       "trimmed_mean_ann_pct": 1.36,
+       "median_ann_pct": 1.36,
+       "trimmed_mean_ann_pct": 1.35,
        "mean_ann_pct": 1.11
       },
       "calendar": {
        "median_ann_pct": 2.43,
-       "trimmed_mean_ann_pct": 2.72,
-       "mean_ann_pct": 2.61
+       "trimmed_mean_ann_pct": 2.7,
+       "mean_ann_pct": 2.59
       },
       "strictest": {
        "median_ann_pct": 2.45,
-       "trimmed_mean_ann_pct": 2.73,
-       "mean_ann_pct": 2.8
+       "trimmed_mean_ann_pct": 2.71,
+       "mean_ann_pct": 2.78
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 36% of capital: no single index fall wipes it",
      "vol_contrib_pct": 6.3,
-     "stress_loss_pct_of_capital": 16.4
+     "stress_loss_pct_of_capital": 16.3
     }
    ]
   },
   "IC": {
    "index": "sh000905",
    "index_name": "CSI500",
-   "price_date": "2026-12-10",
-   "price": 6541.0,
+   "price_date": "2026-12-11",
+   "price": 6487.8,
    "multiplier": 200,
-   "contract_value_cny": 1308200,
+   "contract_value_cny": 1297560,
    "index_vol_pct": 22.94,
-   "carry_net_ann_pct": 4.148,
+   "carry_net_ann_pct": 4.151,
    "carry_net_source": "parent verdict.carries[IC].net_carry_pct",
    "carry_net_by_reading": {
-    "median_ann_pct": 4.148,
-    "trimmed_mean_ann_pct": 3.09,
-    "mean_ann_pct": 2.101
+    "median_ann_pct": 4.151,
+    "trimmed_mean_ann_pct": 3.129,
+    "mean_ann_pct": 2.127
    },
    "carry_net_by_mask": {
     "published": {
-     "median_ann_pct": 4.148,
-     "trimmed_mean_ann_pct": 3.09,
-     "mean_ann_pct": 2.101
+     "median_ann_pct": 4.151,
+     "trimmed_mean_ann_pct": 3.129,
+     "mean_ann_pct": 2.127
     },
     "calendar": {
-     "median_ann_pct": 7.637,
-     "trimmed_mean_ann_pct": 8.517,
-     "mean_ann_pct": 9.023
+     "median_ann_pct": 7.633,
+     "trimmed_mean_ann_pct": 8.546,
+     "mean_ann_pct": 9.048
     },
     "strictest": {
-     "median_ann_pct": 7.637,
-     "trimmed_mean_ann_pct": 8.516,
-     "mean_ann_pct": 9.066
+     "median_ann_pct": 7.633,
+     "trimmed_mean_ann_pct": 8.545,
+     "mean_ann_pct": 9.091
     }
    },
    "carry_per_unit_vol": 0.181,
    "index_max_drawdown_pct": -41.808,
-   "parent_last_2y_median_ann_pct": 10.497,
+   "parent_last_2y_median_ann_pct": 10.651,
    "tiers": [
     {
      "capital_cny": 1000000,
      "lots": 0,
      "lots_by_risk": 0,
      "lots_by_margin": 3,
-     "one_lot_capital_needed_cny": 3750715
+     "one_lot_capital_needed_cny": 3720310
     },
     {
      "capital_cny": 3000000,
      "lots": 0,
      "lots_by_risk": 0,
      "lots_by_margin": 9,
-     "one_lot_capital_needed_cny": 3750715
+     "one_lot_capital_needed_cny": 3720310
     },
     {
      "capital_cny": 5000000,
      "lots": 1,
      "lots_by_risk": 1,
      "lots_by_margin": 15,
-     "one_lot_capital_needed_cny": 3750715,
-     "notional_cny": 1308200,
+     "one_lot_capital_needed_cny": 3720310,
+     "notional_cny": 1297560,
      "notional_x_capital": 0.26,
-     "margin_cny": 196230,
+     "margin_cny": 194634,
      "margin_pct_of_capital": 3.9,
-     "carry_cny": 54264,
+     "carry_cny": 53862,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 5233,
-      "25": 13082,
-      "50": 26164
+      "10": 5190,
+      "25": 12976,
+      "50": 25951
      },
-     "cash_cny": 63436,
+     "cash_cny": 63406,
      "net_pct_of_capital": {
       "0": 2.35,
-      "10": 2.25,
+      "10": 2.24,
       "25": 2.09,
       "50": 1.83
      },
      "net_pct_of_capital_by_reading": {
-      "median_ann_pct": 2.25,
-      "trimmed_mean_ann_pct": 1.97,
-      "mean_ann_pct": 1.71
+      "median_ann_pct": 2.24,
+      "trimmed_mean_ann_pct": 1.98,
+      "mean_ann_pct": 1.72
      },
      "net_pct_of_capital_by_mask": {
       "published": {
-       "median_ann_pct": 2.25,
-       "trimmed_mean_ann_pct": 1.97,
-       "mean_ann_pct": 1.71
+       "median_ann_pct": 2.24,
+       "trimmed_mean_ann_pct": 1.98,
+       "mean_ann_pct": 1.72
       },
       "calendar": {
-       "median_ann_pct": 3.16,
-       "trimmed_mean_ann_pct": 3.39,
-       "mean_ann_pct": 3.52
+       "median_ann_pct": 3.15,
+       "trimmed_mean_ann_pct": 3.38,
+       "mean_ann_pct": 3.51
       },
       "strictest": {
-       "median_ann_pct": 3.16,
-       "trimmed_mean_ann_pct": 3.39,
-       "mean_ann_pct": 3.54
+       "median_ann_pct": 3.15,
+       "trimmed_mean_ann_pct": 3.38,
+       "mean_ann_pct": 3.52
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 26% of capital: no single index fall wipes it",
      "vol_contrib_pct": 6.0,
-     "stress_loss_pct_of_capital": 10.9
+     "stress_loss_pct_of_capital": 10.8
     },
     {
      "capital_cny": 10000000,
      "lots": 2,
      "lots_by_risk": 2,
      "lots_by_margin": 30,
-     "one_lot_capital_needed_cny": 3750715,
-     "notional_cny": 2616400,
+     "one_lot_capital_needed_cny": 3720310,
+     "notional_cny": 2595120,
      "notional_x_capital": 0.26,
-     "margin_cny": 392460,
+     "margin_cny": 389268,
      "margin_pct_of_capital": 3.9,
-     "carry_cny": 108528,
+     "carry_cny": 107723,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 10466,
-      "25": 26164,
-      "50": 52328
+      "10": 10380,
+      "25": 25951,
+      "50": 51902
      },
-     "cash_cny": 126872,
+     "cash_cny": 126811,
      "net_pct_of_capital": {
       "0": 2.35,
-      "10": 2.25,
+      "10": 2.24,
       "25": 2.09,
       "50": 1.83
      },
      "net_pct_of_capital_by_reading": {
-      "median_ann_pct": 2.25,
-      "trimmed_mean_ann_pct": 1.97,
-      "mean_ann_pct": 1.71
+      "median_ann_pct": 2.24,
+      "trimmed_mean_ann_pct": 1.98,
+      "mean_ann_pct": 1.72
      },
      "net_pct_of_capital_by_mask": {
       "published": {
-       "median_ann_pct": 2.25,
-       "trimmed_mean_ann_pct": 1.97,
-       "mean_ann_pct": 1.71
+       "median_ann_pct": 2.24,
+       "trimmed_mean_ann_pct": 1.98,
+       "mean_ann_pct": 1.72
       },
       "calendar": {
-       "median_ann_pct": 3.16,
-       "trimmed_mean_ann_pct": 3.39,
-       "mean_ann_pct": 3.52
+       "median_ann_pct": 3.15,
+       "trimmed_mean_ann_pct": 3.38,
+       "mean_ann_pct": 3.51
       },
       "strictest": {
-       "median_ann_pct": 3.16,
-       "trimmed_mean_ann_pct": 3.39,
-       "mean_ann_pct": 3.54
+       "median_ann_pct": 3.15,
+       "trimmed_mean_ann_pct": 3.38,
+       "mean_ann_pct": 3.52
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 26% of capital: no single index fall wipes it",
      "vol_contrib_pct": 6.0,
-     "stress_loss_pct_of_capital": 10.9
+     "stress_loss_pct_of_capital": 10.8
     }
    ]
   },
   "IH": {
    "index": "sh000016",
    "index_name": "SSE50",
-   "price_date": "2026-12-10",
-   "price": 2814.6,
+   "price_date": "2026-12-11",
+   "price": 2793.0,
    "multiplier": 300,
-   "contract_value_cny": 844380,
-   "index_vol_pct": 16.38,
-   "carry_net_ann_pct": 1.745,
+   "contract_value_cny": 837900,
+   "index_vol_pct": 16.37,
+   "carry_net_ann_pct": 1.759,
    "carry_net_source": "parent verdict.carries[IH].net_carry_pct",
    "carry_net_by_reading": {
-    "median_ann_pct": 1.745,
-    "trimmed_mean_ann_pct": 1.692,
-    "mean_ann_pct": 1.383
+    "median_ann_pct": 1.759,
+    "trimmed_mean_ann_pct": 1.697,
+    "mean_ann_pct": 1.389
    },
    "carry_net_by_mask": {
     "published": {
-     "median_ann_pct": 1.745,
-     "trimmed_mean_ann_pct": 1.692,
-     "mean_ann_pct": 1.383
+     "median_ann_pct": 1.759,
+     "trimmed_mean_ann_pct": 1.697,
+     "mean_ann_pct": 1.389
     },
     "calendar": {
-     "median_ann_pct": 3.949,
-     "trimmed_mean_ann_pct": 4.889,
-     "mean_ann_pct": 5.504
+     "median_ann_pct": 3.97,
+     "trimmed_mean_ann_pct": 4.893,
+     "mean_ann_pct": 5.508
     },
     "strictest": {
-     "median_ann_pct": 3.893,
-     "trimmed_mean_ann_pct": 4.63,
-     "mean_ann_pct": 5.021
+     "median_ann_pct": 3.901,
+     "trimmed_mean_ann_pct": 4.632,
+     "mean_ann_pct": 5.025
     }
    },
    "carry_per_unit_vol": 0.107,
    "index_max_drawdown_pct": -45.408,
-   "parent_last_2y_median_ann_pct": 2.099,
+   "parent_last_2y_median_ann_pct": 2.131,
    "tiers": [
     {
      "capital_cny": 1000000,
      "lots": 0,
      "lots_by_risk": 0,
      "lots_by_margin": 4,
-     "one_lot_capital_needed_cny": 1728582
+     "one_lot_capital_needed_cny": 1714842
     },
     {
      "capital_cny": 3000000,
      "lots": 1,
      "lots_by_risk": 1,
      "lots_by_margin": 14,
-     "one_lot_capital_needed_cny": 1728582,
-     "notional_cny": 844380,
+     "one_lot_capital_needed_cny": 1714842,
+     "notional_cny": 837900,
      "notional_x_capital": 0.28,
-     "margin_cny": 126657,
+     "margin_cny": 125685,
      "margin_pct_of_capital": 4.2,
-     "carry_cny": 14734,
+     "carry_cny": 14739,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 3378,
-      "25": 8444,
-      "50": 16888
+      "10": 3352,
+      "25": 8379,
+      "50": 16758
      },
-     "cash_cny": 37944,
+     "cash_cny": 37926,
      "net_pct_of_capital": {
       "0": 1.76,
       "10": 1.64,
-      "25": 1.47,
-      "50": 1.19
+      "25": 1.48,
+      "50": 1.2
      },
      "net_pct_of_capital_by_reading": {
       "median_ann_pct": 1.64,
@@ -476,39 +476,39 @@
       },
       "calendar": {
        "median_ann_pct": 2.26,
-       "trimmed_mean_ann_pct": 2.53,
-       "mean_ann_pct": 2.7
+       "trimmed_mean_ann_pct": 2.52,
+       "mean_ann_pct": 2.69
       },
       "strictest": {
-       "median_ann_pct": 2.25,
-       "trimmed_mean_ann_pct": 2.46,
-       "mean_ann_pct": 2.57
+       "median_ann_pct": 2.24,
+       "trimmed_mean_ann_pct": 2.45,
+       "mean_ann_pct": 2.56
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 28% of capital: no single index fall wipes it",
      "vol_contrib_pct": 4.6,
-     "stress_loss_pct_of_capital": 12.8
+     "stress_loss_pct_of_capital": 12.7
     },
     {
      "capital_cny": 5000000,
      "lots": 2,
      "lots_by_risk": 2,
      "lots_by_margin": 23,
-     "one_lot_capital_needed_cny": 1728582,
-     "notional_cny": 1688760,
+     "one_lot_capital_needed_cny": 1714842,
+     "notional_cny": 1675800,
      "notional_x_capital": 0.34,
-     "margin_cny": 253314,
-     "margin_pct_of_capital": 5.1,
-     "carry_cny": 29469,
+     "margin_cny": 251370,
+     "margin_pct_of_capital": 5.0,
+     "carry_cny": 29477,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 6755,
-      "25": 16888,
-      "50": 33775
+      "10": 6703,
+      "25": 16758,
+      "50": 33516
      },
-     "cash_cny": 62682,
+     "cash_cny": 62657,
      "net_pct_of_capital": {
       "0": 1.84,
       "10": 1.71,
@@ -518,153 +518,153 @@
      "net_pct_of_capital_by_reading": {
       "median_ann_pct": 1.71,
       "trimmed_mean_ann_pct": 1.69,
-      "mean_ann_pct": 1.59
+      "mean_ann_pct": 1.58
      },
      "net_pct_of_capital_by_mask": {
       "published": {
        "median_ann_pct": 1.71,
        "trimmed_mean_ann_pct": 1.69,
-       "mean_ann_pct": 1.59
+       "mean_ann_pct": 1.58
       },
       "calendar": {
        "median_ann_pct": 2.45,
-       "trimmed_mean_ann_pct": 2.77,
-       "mean_ann_pct": 2.98
+       "trimmed_mean_ann_pct": 2.76,
+       "mean_ann_pct": 2.97
       },
       "strictest": {
        "median_ann_pct": 2.43,
-       "trimmed_mean_ann_pct": 2.68,
-       "mean_ann_pct": 2.81
+       "trimmed_mean_ann_pct": 2.67,
+       "mean_ann_pct": 2.8
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 34% of capital: no single index fall wipes it",
      "vol_contrib_pct": 5.5,
-     "stress_loss_pct_of_capital": 15.3
+     "stress_loss_pct_of_capital": 15.2
     },
     {
      "capital_cny": 10000000,
      "lots": 5,
      "lots_by_risk": 5,
      "lots_by_margin": 47,
-     "one_lot_capital_needed_cny": 1728582,
-     "notional_cny": 4221900,
+     "one_lot_capital_needed_cny": 1714842,
+     "notional_cny": 4189500,
      "notional_x_capital": 0.42,
-     "margin_cny": 633285,
+     "margin_cny": 628425,
      "margin_pct_of_capital": 6.3,
-     "carry_cny": 73672,
+     "carry_cny": 73693,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 16888,
-      "25": 42219,
-      "50": 84438
+      "10": 16758,
+      "25": 41895,
+      "50": 83790
      },
-     "cash_cny": 123692,
+     "cash_cny": 123655,
      "net_pct_of_capital": {
       "0": 1.97,
-      "10": 1.8,
+      "10": 1.81,
       "25": 1.55,
-      "50": 1.13
+      "50": 1.14
      },
      "net_pct_of_capital_by_reading": {
-      "median_ann_pct": 1.8,
+      "median_ann_pct": 1.81,
       "trimmed_mean_ann_pct": 1.78,
       "mean_ann_pct": 1.65
      },
      "net_pct_of_capital_by_mask": {
       "published": {
-       "median_ann_pct": 1.8,
+       "median_ann_pct": 1.81,
        "trimmed_mean_ann_pct": 1.78,
        "mean_ann_pct": 1.65
       },
       "calendar": {
-       "median_ann_pct": 2.74,
-       "trimmed_mean_ann_pct": 3.13,
-       "mean_ann_pct": 3.39
+       "median_ann_pct": 2.73,
+       "trimmed_mean_ann_pct": 3.12,
+       "mean_ann_pct": 3.38
       },
       "strictest": {
-       "median_ann_pct": 2.71,
-       "trimmed_mean_ann_pct": 3.02,
-       "mean_ann_pct": 3.19
+       "median_ann_pct": 2.7,
+       "trimmed_mean_ann_pct": 3.01,
+       "mean_ann_pct": 3.17
       }
      },
      "margin_call_fall_pct": 15.0,
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 42% of capital: no single index fall wipes it",
      "vol_contrib_pct": 6.9,
-     "stress_loss_pct_of_capital": 19.2
+     "stress_loss_pct_of_capital": 19.0
     }
    ]
   },
   "IM": {
    "index": "sh000852",
    "index_name": "CSI1000",
-   "price_date": "2026-12-10",
-   "price": 6171.0,
+   "price_date": "2026-12-11",
+   "price": 6142.6,
    "multiplier": 200,
-   "contract_value_cny": 1234200,
-   "index_vol_pct": 25.72,
-   "carry_net_ann_pct": 5.982,
+   "contract_value_cny": 1228520,
+   "index_vol_pct": 25.71,
+   "carry_net_ann_pct": 6.005,
    "carry_net_source": "parent verdict.carries[IM].net_carry_pct",
    "carry_net_by_reading": {
-    "median_ann_pct": 5.982,
-    "trimmed_mean_ann_pct": 3.937,
-    "mean_ann_pct": 3.106
+    "median_ann_pct": 6.005,
+    "trimmed_mean_ann_pct": 3.991,
+    "mean_ann_pct": 3.152
    },
    "carry_net_by_mask": {
     "published": {
-     "median_ann_pct": 5.982,
-     "trimmed_mean_ann_pct": 3.937,
-     "mean_ann_pct": 3.106
+     "median_ann_pct": 6.005,
+     "trimmed_mean_ann_pct": 3.991,
+     "mean_ann_pct": 3.152
     },
     "calendar": {
-     "median_ann_pct": 9.333,
-     "trimmed_mean_ann_pct": 8.659,
-     "mean_ann_pct": 9.279
+     "median_ann_pct": 9.296,
+     "trimmed_mean_ann_pct": 8.711,
+     "mean_ann_pct": 9.321
     },
     "strictest": {
-     "median_ann_pct": 9.332,
-     "trimmed_mean_ann_pct": 8.478,
-     "mean_ann_pct": 8.897
+     "median_ann_pct": 9.295,
+     "trimmed_mean_ann_pct": 8.53,
+     "mean_ann_pct": 8.94
     }
    },
-   "carry_per_unit_vol": 0.233,
+   "carry_per_unit_vol": 0.234,
    "index_max_drawdown_pct": -41.602,
-   "parent_last_2y_median_ann_pct": 13.219,
+   "parent_last_2y_median_ann_pct": 13.4,
    "tiers": [
     {
      "capital_cny": 1000000,
      "lots": 0,
      "lots_by_risk": 0,
      "lots_by_margin": 3,
-     "one_lot_capital_needed_cny": 3967357
+     "one_lot_capital_needed_cny": 3948716
     },
     {
      "capital_cny": 3000000,
      "lots": 0,
      "lots_by_risk": 0,
      "lots_by_margin": 9,
-     "one_lot_capital_needed_cny": 3967357
+     "one_lot_capital_needed_cny": 3948716
     },
     {
      "capital_cny": 5000000,
      "lots": 1,
      "lots_by_risk": 1,
      "lots_by_margin": 16,
-     "one_lot_capital_needed_cny": 3967357,
-     "notional_cny": 1234200,
+     "one_lot_capital_needed_cny": 3948716,
+     "notional_cny": 1228520,
      "notional_x_capital": 0.25,
-     "margin_cny": 185130,
+     "margin_cny": 184278,
      "margin_pct_of_capital": 3.7,
-     "carry_cny": 73830,
+     "carry_cny": 73773,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 4937,
-      "25": 12342,
-      "50": 24684
+      "10": 4914,
+      "25": 12285,
+      "50": 24570
      },
-     "cash_cny": 63583,
+     "cash_cny": 63542,
      "net_pct_of_capital": {
       "0": 2.75,
       "10": 2.65,
@@ -673,22 +673,22 @@
      },
      "net_pct_of_capital_by_reading": {
       "median_ann_pct": 2.65,
-      "trimmed_mean_ann_pct": 2.14,
-      "mean_ann_pct": 1.94
+      "trimmed_mean_ann_pct": 2.15,
+      "mean_ann_pct": 1.95
      },
      "net_pct_of_capital_by_mask": {
       "published": {
        "median_ann_pct": 2.65,
-       "trimmed_mean_ann_pct": 2.14,
-       "mean_ann_pct": 1.94
+       "trimmed_mean_ann_pct": 2.15,
+       "mean_ann_pct": 1.95
       },
       "calendar": {
-       "median_ann_pct": 3.48,
+       "median_ann_pct": 3.46,
        "trimmed_mean_ann_pct": 3.31,
        "mean_ann_pct": 3.46
       },
       "strictest": {
-       "median_ann_pct": 3.48,
+       "median_ann_pct": 3.46,
        "trimmed_mean_ann_pct": 3.27,
        "mean_ann_pct": 3.37
       }
@@ -697,26 +697,26 @@
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 25% of capital: no single index fall wipes it",
      "vol_contrib_pct": 6.3,
-     "stress_loss_pct_of_capital": 10.3
+     "stress_loss_pct_of_capital": 10.2
     },
     {
      "capital_cny": 10000000,
      "lots": 2,
      "lots_by_risk": 2,
      "lots_by_margin": 32,
-     "one_lot_capital_needed_cny": 3967357,
-     "notional_cny": 2468400,
+     "one_lot_capital_needed_cny": 3948716,
+     "notional_cny": 2457040,
      "notional_x_capital": 0.25,
-     "margin_cny": 370260,
+     "margin_cny": 368556,
      "margin_pct_of_capital": 3.7,
-     "carry_cny": 147660,
+     "carry_cny": 147545,
      "roll_cost_cny_by_bps": {
       "0": 0,
-      "10": 9874,
-      "25": 24684,
-      "50": 49368
+      "10": 9828,
+      "25": 24570,
+      "50": 49141
      },
-     "cash_cny": 127166,
+     "cash_cny": 127084,
      "net_pct_of_capital": {
       "0": 2.75,
       "10": 2.65,
@@ -725,22 +725,22 @@
      },
      "net_pct_of_capital_by_reading": {
       "median_ann_pct": 2.65,
-      "trimmed_mean_ann_pct": 2.14,
-      "mean_ann_pct": 1.94
+      "trimmed_mean_ann_pct": 2.15,
+      "mean_ann_pct": 1.95
      },
      "net_pct_of_capital_by_mask": {
       "published": {
        "median_ann_pct": 2.65,
-       "trimmed_mean_ann_pct": 2.14,
-       "mean_ann_pct": 1.94
+       "trimmed_mean_ann_pct": 2.15,
+       "mean_ann_pct": 1.95
       },
       "calendar": {
-       "median_ann_pct": 3.48,
+       "median_ann_pct": 3.46,
        "trimmed_mean_ann_pct": 3.31,
        "mean_ann_pct": 3.46
       },
       "strictest": {
-       "median_ann_pct": 3.48,
+       "median_ann_pct": 3.46,
        "trimmed_mean_ann_pct": 3.27,
        "mean_ann_pct": 3.37
       }
@@ -749,7 +749,7 @@
      "account_wipe_fall_pct": null,
      "account_wipe_note": "notional is 25% of capital: no single index fall wipes it",
      "vol_contrib_pct": 6.3,
-     "stress_loss_pct_of_capital": 10.3
+     "stress_loss_pct_of_capital": 10.2
     }
    ]
   }
@@ -757,136 +757,136 @@
  "roll_mask": {
   "face": "idx_fut_roll_gap",
   "available": true,
-  "generated": "2026-12-11T06:20:12",
-  "evidence_cutoff": "2026-12-10",
+  "generated": "2026-12-12T15:25:03",
+  "evidence_cutoff": "2026-12-11",
   "verdict": "ROLL_MASK_INCOMPLETE",
   "published_rule": "single-leg basis step > 8x the median step and > 0.5%",
   "carry_pct": {
    "IC": {
-    "published": 2.987,
-    "calendar": 9.909,
+    "published": 3.018,
+    "calendar": 9.939,
     "missed_share_pct": 81.4,
     "published_stats": {
      "hit_rate_pct": 53.3,
-     "mean_ann_pct": 2.987,
-     "median_ann_pct": 5.034,
-     "n": 2379,
-     "trimmed_mean_ann_pct": 3.976
+     "mean_ann_pct": 3.018,
+     "median_ann_pct": 5.042,
+     "n": 2380,
+     "trimmed_mean_ann_pct": 4.02
     },
     "calendar_stats": {
      "hit_rate_pct": 55.7,
-     "mean_ann_pct": 9.909,
-     "median_ann_pct": 8.523,
-     "n": 2283,
-     "trimmed_mean_ann_pct": 9.403
+     "mean_ann_pct": 9.939,
+     "median_ann_pct": 8.524,
+     "n": 2284,
+     "trimmed_mean_ann_pct": 9.437
     },
-    "strictest": 9.952,
+    "strictest": 9.982,
     "strictest_stats": {
      "hit_rate_pct": 55.7,
-     "mean_ann_pct": 9.952,
-     "median_ann_pct": 8.523,
-     "n": 2273,
-     "trimmed_mean_ann_pct": 9.402
+     "mean_ann_pct": 9.982,
+     "median_ann_pct": 8.524,
+     "n": 2274,
+     "trimmed_mean_ann_pct": 9.436
     }
    },
    "IF": {
-    "published": 1.825,
-    "calendar": 5.967,
+    "published": 1.83,
+    "calendar": 5.97,
     "missed_share_pct": 75.4,
     "published_stats": {
      "hit_rate_pct": 52.1,
-     "mean_ann_pct": 1.825,
-     "median_ann_pct": 2.522,
-     "n": 2372,
-     "trimmed_mean_ann_pct": 2.513
+     "mean_ann_pct": 1.83,
+     "median_ann_pct": 2.526,
+     "n": 2373,
+     "trimmed_mean_ann_pct": 2.517
     },
     "calendar_stats": {
-     "hit_rate_pct": 54.5,
-     "mean_ann_pct": 5.967,
-     "median_ann_pct": 5.465,
-     "n": 2283,
-     "trimmed_mean_ann_pct": 6.272
+     "hit_rate_pct": 54.6,
+     "mean_ann_pct": 5.97,
+     "median_ann_pct": 5.517,
+     "n": 2284,
+     "trimmed_mean_ann_pct": 6.275
     },
-    "strictest": 6.492,
+    "strictest": 6.494,
     "strictest_stats": {
      "hit_rate_pct": 54.6,
-     "mean_ann_pct": 6.492,
-     "median_ann_pct": 5.517,
-     "n": 2262,
-     "trimmed_mean_ann_pct": 6.294
+     "mean_ann_pct": 6.494,
+     "median_ann_pct": 5.568,
+     "n": 2263,
+     "trimmed_mean_ann_pct": 6.296
     }
    },
    "IH": {
-    "published": 1.383,
-    "calendar": 5.504,
+    "published": 1.389,
+    "calendar": 5.508,
     "missed_share_pct": 69.5,
     "published_stats": {
      "hit_rate_pct": 51.8,
-     "mean_ann_pct": 1.383,
-     "median_ann_pct": 1.745,
-     "n": 2365,
-     "trimmed_mean_ann_pct": 1.692
+     "mean_ann_pct": 1.389,
+     "median_ann_pct": 1.759,
+     "n": 2366,
+     "trimmed_mean_ann_pct": 1.697
     },
     "calendar_stats": {
      "hit_rate_pct": 54.3,
-     "mean_ann_pct": 5.504,
-     "median_ann_pct": 3.949,
-     "n": 2283,
-     "trimmed_mean_ann_pct": 4.889
+     "mean_ann_pct": 5.508,
+     "median_ann_pct": 3.97,
+     "n": 2284,
+     "trimmed_mean_ann_pct": 4.893
     },
-    "strictest": 5.021,
+    "strictest": 5.025,
     "strictest_stats": {
      "hit_rate_pct": 54.2,
-     "mean_ann_pct": 5.021,
-     "median_ann_pct": 3.893,
-     "n": 2259,
-     "trimmed_mean_ann_pct": 4.63
+     "mean_ann_pct": 5.025,
+     "median_ann_pct": 3.901,
+     "n": 2260,
+     "trimmed_mean_ann_pct": 4.632
     }
    },
    "IM": {
-    "published": 6.031,
-    "calendar": 12.204,
+    "published": 6.115,
+    "calendar": 12.284,
     "missed_share_pct": 64.7,
     "published_stats": {
      "hit_rate_pct": 55.9,
-     "mean_ann_pct": 6.031,
-     "median_ann_pct": 8.907,
-     "n": 1045,
-     "trimmed_mean_ann_pct": 6.862
+     "mean_ann_pct": 6.115,
+     "median_ann_pct": 8.968,
+     "n": 1046,
+     "trimmed_mean_ann_pct": 6.954
     },
     "calendar_stats": {
      "hit_rate_pct": 58.2,
-     "mean_ann_pct": 12.204,
-     "median_ann_pct": 12.258,
-     "n": 1012,
-     "trimmed_mean_ann_pct": 11.584
+     "mean_ann_pct": 12.284,
+     "median_ann_pct": 12.259,
+     "n": 1013,
+     "trimmed_mean_ann_pct": 11.674
     },
-    "strictest": 11.822,
+    "strictest": 11.903,
     "strictest_stats": {
-     "hit_rate_pct": 58.2,
-     "mean_ann_pct": 11.822,
-     "median_ann_pct": 12.257,
-     "n": 1003,
-     "trimmed_mean_ann_pct": 11.403
+     "hit_rate_pct": 58.3,
+     "mean_ann_pct": 11.903,
+     "median_ann_pct": 12.258,
+     "n": 1004,
+     "trimmed_mean_ann_pct": 11.493
     }
    }
   },
   "arms_gap_pp": {
    "IC": {
-    "calendar": -2.122,
-    "published": -0.156
+    "calendar": -2.091,
+    "published": -0.126
    },
    "IF": {
-    "calendar": -0.235,
-    "published": 1.189
+    "calendar": -0.208,
+    "published": 1.217
    },
    "IH": {
-    "calendar": 0.241,
-    "published": 1.17
+    "calendar": 0.276,
+    "published": 1.205
    },
    "IM": {
-    "calendar": -2.85,
-    "published": -1.935
+    "calendar": -2.815,
+    "published": -1.899
    }
   }
  },
@@ -907,7 +907,7 @@
     "trimmed_mean_ann_pct": false,
     "mean_ann_pct": false
    },
-   "net_declared_pct": 1.37,
+   "net_declared_pct": 1.36,
    "ruler_stable": true,
    "ADMIT_every_reading": false,
    "first_affordable_tier_cny": 3000000,
@@ -929,7 +929,7 @@
     "trimmed_mean_ann_pct": false,
     "mean_ann_pct": false
    },
-   "net_declared_pct": 2.25,
+   "net_declared_pct": 2.24,
    "ruler_stable": true,
    "ADMIT_every_reading": false,
    "first_affordable_tier_cny": 5000000,
@@ -998,7 +998,7 @@
      "trimmed_mean_ann_pct": false,
      "mean_ann_pct": false
     },
-    "net_declared_pct": 1.37,
+    "net_declared_pct": 1.36,
     "ruler_stable": true,
     "ADMIT_every_reading": false,
     "first_affordable_tier_cny": 3000000,
@@ -1020,7 +1020,7 @@
      "trimmed_mean_ann_pct": false,
      "mean_ann_pct": false
     },
-    "net_declared_pct": 2.25,
+    "net_declared_pct": 2.24,
     "ruler_stable": true,
     "ADMIT_every_reading": false,
     "first_affordable_tier_cny": 5000000,
@@ -1110,7 +1110,7 @@
      "trimmed_mean_ann_pct": true,
      "mean_ann_pct": true
     },
-    "net_declared_pct": 3.16,
+    "net_declared_pct": 3.15,
     "ruler_stable": true,
     "ADMIT_every_reading": true,
     "first_affordable_tier_cny": 5000000,
@@ -1154,7 +1154,7 @@
      "trimmed_mean_ann_pct": true,
      "mean_ann_pct": true
     },
-    "net_declared_pct": 3.48,
+    "net_declared_pct": 3.46,
     "ruler_stable": true,
     "ADMIT_every_reading": true,
     "first_affordable_tier_cny": 5000000,
@@ -1200,7 +1200,7 @@
      "trimmed_mean_ann_pct": true,
      "mean_ann_pct": true
     },
-    "net_declared_pct": 3.16,
+    "net_declared_pct": 3.15,
     "ruler_stable": true,
     "ADMIT_every_reading": true,
     "first_affordable_tier_cny": 5000000,
@@ -1222,7 +1222,7 @@
      "trimmed_mean_ann_pct": false,
      "mean_ann_pct": false
     },
-    "net_declared_pct": 2.25,
+    "net_declared_pct": 2.24,
     "ruler_stable": true,
     "ADMIT_every_reading": false,
     "first_affordable_tier_cny": 3000000,
@@ -1244,7 +1244,7 @@
      "trimmed_mean_ann_pct": true,
      "mean_ann_pct": true
     },
-    "net_declared_pct": 3.48,
+    "net_declared_pct": 3.46,
     "ruler_stable": true,
     "ADMIT_every_reading": true,
     "first_affordable_tier_cny": 5000000,

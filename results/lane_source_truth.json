@@ -2,18 +2,18 @@
   "rows": [
     {
       "verdict": "PASS",
-      "why": "panel tail 2026-12-10 == expected 2026-12-10 read from sample 40/5221; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify`",
+      "why": "panel tail 2026-12-11 == expected 2026-12-11 read from sample 40/5221; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify`",
       "claims": {
         "status_cutoff": null,
-        "status_no_op_reason": "refresh in progress (todo=5206/5228, quarantined=97, settled=0)"
+        "status_no_op_reason": "refresh incomplete (checkpoint preserved)"
       },
       "scope": "sample 40/5221",
       "lane": "astock_daily",
       "panel": {
         "files": 5221,
         "read": 40,
-        "tail": "2026-12-10",
-        "oldest_tail": "2026-12-08"
+        "tail": "2026-12-11",
+        "oldest_tail": "2026-12-11"
       },
       "log": {
         "present": false,
@@ -22,22 +22,22 @@
         "last_line": null,
         "ok_verbs": 0
       },
-      "expected": "2026-12-10"
+      "expected": "2026-12-11"
     },
     {
       "verdict": "PASS",
-      "why": "panel tail 2026-12-10 == expected 2026-12-10 read from sample 40/936; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify`",
+      "why": "panel tail 2026-12-11 == expected 2026-12-11 read from sample 40/936; a sample cannot speak for symbols it never opened -- the whole-panel ruler is `data_lane_freshness.py certify`",
       "claims": {
         "status_cutoff": null,
-        "status_no_op_reason": "panel cutoff 2026-12-10 covers expected complete-bar date 2026-12-10"
+        "status_no_op_reason": "panel cutoff 2026-12-11 covers expected complete-bar date 2026-12-11"
       },
       "scope": "sample 40/936",
       "lane": "etf_panel",
       "panel": {
         "files": 936,
         "read": 40,
-        "tail": "2026-12-10",
-        "oldest_tail": "2026-12-10"
+        "tail": "2026-12-11",
+        "oldest_tail": "2026-12-11"
       },
       "log": {
         "present": false,
@@ -46,14 +46,14 @@
         "last_line": null,
         "ok_verbs": 0
       },
-      "expected": "2026-12-10"
+      "expected": "2026-12-11"
     },
     {
       "verdict": "SOURCE_DOWN",
-      "why": "panel tail 2026-11-20 < expected 2026-12-10 and 40 of 40 logged lines are source-failure verbs",
+      "why": "panel tail 2026-11-20 < expected 2026-12-11 and 37 of 40 logged lines are source-failure verbs",
       "claims": {
         "status_cutoff": null,
-        "status_no_op_reason": "panel cutoff 2026-11-20 is 13 trading days behind 2026-12-09 -- carried inside the 20td backfill window, NOT gapless"
+        "status_no_op_reason": "panel cutoff 2026-11-20 is 15 trading days behind 2026-12-11 -- carried inside the 20td backfill window, NOT gapless"
       },
       "lane": "moneyflow",
       "panel": {
@@ -65,12 +65,12 @@
       "log": {
         "present": true,
         "lines": 40,
-        "fail_verbs": 40,
-        "last_line": "rank pass failed: page 1: RemoteDisconnected: Remote end closed connection without response -> exit 2 (nothing written)",
+        "fail_verbs": 37,
+        "last_line": "rank pass failed: page 1: HTTPError: HTTP Error 502: Bad Gateway -> exit 2 (nothing written)",
         "ok_verbs": 0
       },
-      "expected": "2026-12-10"
+      "expected": "2026-12-11"
     }
   ],
-  "expected": "2026-12-10"
+  "expected": "2026-12-11"
 }

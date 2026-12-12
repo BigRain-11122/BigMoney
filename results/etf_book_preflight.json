@@ -1,24 +1,23 @@
 {
  "schema": "etf-book-preflight/v1",
- "generated": "2026-12-11T22:11:08+08:00",
+ "generated": "2026-12-12T15:13:24+08:00",
  "overall": "WARN_PASS",
  "rc": 0,
  "checks": [
   {
    "id": "order_base",
    "question": "Is the ticket priced off a live base?",
-   "state": "UNMEASURED",
+   "state": "PASS",
    "reading": {
-    "base_status": "stale",
-    "base_bar": null,
+    "base_status": "ok",
+    "base_bar": "2026-12-11",
     "k_now": 0.402137,
     "k_rule": 0.45663,
-    "sizing_reason": "no executed account to size from (base stale)",
+    "sizing_reason": "the executed account for 2026-12-11 was written by this bar's own sheet, so it is this ticket's outcome and cannot size it",
     "ticket": "TICKET-2026-12-11.json",
-    "as_of": "2026-12-11",
-    "sizing_source": "rule"
+    "as_of": "2026-12-11"
    },
-   "why": "no executed account exists yet: k is the rule value, so there is no base to drift from",
+   "why": "base not declared stale",
    "source": "results/etf_book_order/latest.json"
   },
   {
@@ -91,7 +90,7 @@
    "state": "WARN",
    "reading": {
     "verdict": "IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT",
-    "evidence_cutoff": "2026-12-10",
+    "evidence_cutoff": "2026-12-11",
     "reading": {
      "iron_line": -0.08,
      "iron_fires": 0,
@@ -175,7 +174,7 @@
      {
       "face": "brake",
       "field": "evidence_cutoff",
-      "date": "2026-12-10"
+      "date": "2026-12-11"
      },
      {
       "face": "do_or_wait",
@@ -197,7 +196,7 @@
   "order": {
    "path": "results/etf_book_order/latest.json",
    "state": "read",
-   "sha16": "6b0811c43351f84c"
+   "sha16": "7e303452bcb4ab13"
   },
   "year_gate": {
    "path": "results/etf_book_year_gate/YEAR-GATE.json",
@@ -207,7 +206,7 @@
   "admission_gap": {
    "path": "results/etf_book_admission_gap.json",
    "state": "read",
-   "sha16": "54e1e969141f2b73"
+   "sha16": "ab819646f469894f"
   },
   "capital": {
    "path": "results/etf_book_capital_confirmation.json",
@@ -217,12 +216,12 @@
   "brake": {
    "path": "results/etf_book_brake_sensitivity.json",
    "state": "read",
-   "sha16": "979553fdcb1d7536"
+   "sha16": "2f58dbce47f686ec"
   },
   "do_or_wait": {
    "path": "results/etf_book_do_or_wait.json",
    "state": "read",
-   "sha16": "64b6427cb690431a"
+   "sha16": "b98f3af46fd5b1e4"
   },
   "delivery": {
    "path": "results/etf_book_delivery_arm_excess.json",

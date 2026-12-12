@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T22:13:10",
+ "generated": "2026-12-12T15:10:37",
  "machine": "bm-c",
  "verdict": "EGRESS_LEVEL_BLOCK",
  "why": "every cell on 1 egress(es) (direct) refused: no local retry pays",
@@ -14,43 +14,43 @@
  },
  "panel": {
   "tail": "2026-11-20",
-  "expected": "2026-12-10",
-  "why": "panel tail 2026-11-20 < expected 2026-12-10 and 40 of 40 logged lines are source-failure verbs"
+  "expected": "2026-12-11",
+  "why": "panel tail 2026-11-20 < expected 2026-12-11 and 37 of 40 logged lines are source-failure verbs"
  },
  "matrix": {
   "clist_rank|push2|direct": {
    "ok": false,
-   "ms": 7610.7,
+   "ms": 517.2,
    "bytes": 0,
-   "verb": "RemoteDisconnected: Remote end closed connection without response"
+   "verb": "HTTPError: HTTP Error 502: Bad Gateway"
   },
   "fflow_daykline|push2|direct": {
    "ok": false,
-   "ms": 50.9,
+   "ms": 362.5,
    "bytes": 0,
-   "verb": "RemoteDisconnected: Remote end closed connection without response"
+   "verb": "HTTPError: HTTP Error 502: Bad Gateway"
   },
   "stock_get|push2|direct": {
    "ok": false,
-   "ms": 71.6,
+   "ms": 349.1,
    "bytes": 0,
-   "verb": "RemoteDisconnected: Remote end closed connection without response"
+   "verb": "HTTPError: HTTP Error 502: Bad Gateway"
   },
   "clist_rank|push2his|direct": {
    "ok": false,
-   "ms": 671.7,
+   "ms": 114.2,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "fflow_daykline|push2his|direct": {
    "ok": false,
-   "ms": 217.8,
+   "ms": 51.4,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   },
   "stock_get|push2his|direct": {
    "ok": false,
-   "ms": 720.7,
+   "ms": 56.9,
    "bytes": 0,
    "verb": "RemoteDisconnected: Remote end closed connection without response"
   }
