@@ -18497,6 +18497,17 @@ def _finish() -> int:
             # repo quote goes red here instead of silently moving the yield curve.
             ("the capital yield face prices what a yuan earns at every wallet size",
              [sys.executable, "scripts/etf_book_capital_yield.py", "check"]),
+            # r2808: the ceiling legs above all print the same number and none of them says
+            # which print it sits on. This leg re-derives the per-name floors and the
+            # leave-one-out move off the ticket + tape, so a drifted panel (or a verdict that
+            # stops following the shelf) goes red here; a moved priced bar is STALE.
+            ("the ceiling face says which print the wallet limit sits on",
+             [sys.executable, "scripts/etf_book_ceiling_print_fragility.py", "check"]),
+            # r2809: a shelf has a date. This leg rebuilds the flip ladder (sessions, not
+            # dates) and the tail-60/250 ruler sweep; a published cutoff that no longer
+            # matches the live bar is STALE, a ladder that stops re-deriving is red.
+            ("the ceiling flip calendar dates the wallet limit",
+             [sys.executable, "scripts/etf_book_ceiling_flip_calendar.py", "check"]),
             # r2699: the 12-name ledger is the only config with a forward record, and until
             # now it had no executable sheet -- the page printed a 5-name ticket for a book
             # it does not own. This face turns the ledger's own pending_fill into lots and

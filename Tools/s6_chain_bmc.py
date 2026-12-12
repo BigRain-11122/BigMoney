@@ -205,6 +205,22 @@ LEGS = [
     ("etf_book_capital_yield",
      ["python", "scripts/etf_book_capital_yield.py", "check"],
      ["python", "scripts/etf_book_capital_yield.py", "run"]),
+    # r2808: every face above prints one ceiling number and none of them said where it comes
+    # from. This leg re-derives each per-name ceiling from the ticket + tape and prices the
+    # leave-one-out move, so the reader learns the ceiling sits on a shelf (159758@2026-08-17)
+    # rather than on a consensus. Its check re-derives the per-name floors and the LOO move
+    # from the same bar (drift = red) and calls a moved priced bar STALE (self-heal).
+    ("etf_book_ceiling_print_fragility",
+     ["python", "scripts/etf_book_ceiling_print_fragility.py", "check"],
+     ["python", "scripts/etf_book_ceiling_print_fragility.py", "run"]),
+    # r2809: a ceiling that is a shelf also has a *date* -- the session the binding print
+    # rolls out of the 120-day window. This leg rebuilds the flip ladder (sessions, not
+    # dates) plus the tail-60/250 ruler sweep, so a moved panel or a published cutoff that
+    # no longer matches the live bar goes STALE here instead of leaving a dated ladder on a
+    # page nobody re-derives.
+    ("etf_book_ceiling_flip_calendar",
+     ["python", "scripts/etf_book_ceiling_flip_calendar.py", "check"],
+     ["python", "scripts/etf_book_ceiling_flip_calendar.py", "run"]),
     # r2699: the page has been printing two different books side by side -- the 12-name
     # ledger (34 forward bars, the only real track record) and a 5-name ticket it does not
     # own. This face converts the ledger's own `pending_fill` into lots (target sheet) and
