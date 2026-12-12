@@ -8544,6 +8544,27 @@ def main() -> int:
              "scripts/cb_dual_low_credit_proxy_floor.py", ["selftest"]),
             ("product: cb_dual_low_credit_proxy_floor (verdict is on the panel's own bar)",
              "scripts/cb_dual_low_credit_proxy_floor.py", ["check"]),
+            # r2797: the young sleeve shipped four faces in four rounds without a smoke leg,
+            # which is the shape r1282 names: a face nobody re-derives is a face that can drift
+            # while its page keeps printing. Each face gets its own selftest leg (pure arithmetic
+            # on synthetic rows) and its own check leg (published numbers re-derived from the
+            # face on disk, STALE when the panel moved under it).
+            ("product: cb_dual_low_young_sleeve_ladder (arm ladder and c* re-derive)",
+             "scripts/cb_dual_low_young_sleeve_ladder.py", ["selftest"]),
+            ("product: cb_dual_low_young_sleeve_ladder (verdict is on the panel's own bar)",
+             "scripts/cb_dual_low_young_sleeve_ladder.py", ["check"]),
+            ("product: cb_dual_low_young_sleeve_mix (placebo and blend arithmetic)",
+             "scripts/cb_dual_low_young_sleeve_mix.py", ["selftest"]),
+            ("product: cb_dual_low_young_sleeve_mix (gain and verdict re-derive)",
+             "scripts/cb_dual_low_young_sleeve_mix.py", ["check"]),
+            ("product: cb_dual_low_young_sleeve_risk (death census and cap arithmetic)",
+             "scripts/cb_dual_low_young_sleeve_risk.py", ["selftest"]),
+            ("product: cb_dual_low_young_sleeve_risk (verdict is on the panel's own bar)",
+             "scripts/cb_dual_low_young_sleeve_risk.py", ["check"]),
+            ("product: cb_dual_low_young_sleeve_sheet (lot floor and wallet band)",
+             "scripts/cb_dual_low_young_sleeve_sheet.py", ["selftest"]),
+            ("product: cb_dual_low_young_sleeve_sheet (today's picks and band re-derive)",
+             "scripts/cb_dual_low_young_sleeve_sheet.py", ["check"]),
             # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
             # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
             # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of

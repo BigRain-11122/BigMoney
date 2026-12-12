@@ -416,6 +416,26 @@ LEGS = [
     ("cb_dual_low_credit_proxy_floor",
      ["python", "scripts/cb_dual_low_credit_proxy_floor.py", "check"],
      ["python", "scripts/cb_dual_low_credit_proxy_floor.py", "run"]),
+    # r2797: the young sleeve (bond age < 60 sessions) went from capacity (r2793) to mix value
+    # (r2794) to risk terms (r2795) to a ready-to-order sheet (r2796) in four rounds, and none of
+    # the four faces was on any driver. A green face nobody re-derives is a face that drifts while
+    # its card keeps printing (r1282/r2480), so all four get a leg here. Order matters: the ladder
+    # prices the sleeve, mix reads the book against it, risk reads the ladder's arms, and the sheet
+    # reads the ladder's ceiling -- so they sit in that order, right after the book they slice.
+    # Every check is a bar-day comparison first (r1934/r2475): on a settled day the chain pays
+    # 2-5s per leg and nothing is refetched; the refresh commands are the faces' own `run`.
+    ("cb_dual_low_young_sleeve_ladder",
+     ["python", "scripts/cb_dual_low_young_sleeve_ladder.py", "check"],
+     ["python", "scripts/cb_dual_low_young_sleeve_ladder.py", "run"]),
+    ("cb_dual_low_young_sleeve_mix",
+     ["python", "scripts/cb_dual_low_young_sleeve_mix.py", "check"],
+     ["python", "scripts/cb_dual_low_young_sleeve_mix.py", "run"]),
+    ("cb_dual_low_young_sleeve_risk",
+     ["python", "scripts/cb_dual_low_young_sleeve_risk.py", "check"],
+     ["python", "scripts/cb_dual_low_young_sleeve_risk.py", "run"]),
+    ("cb_dual_low_young_sleeve_sheet",
+     ["python", "scripts/cb_dual_low_young_sleeve_sheet.py", "check"],
+     ["python", "scripts/cb_dual_low_young_sleeve_sheet.py", "run"]),
     # r2172: the dual-low book could be followed, but nobody had printed whether the
     # twenty names it names can actually be held at a given capital -- one board lot is
     # `close*10` CNY, so the dearest name (lot 1,293) needs a 25,850 CNY book before it
