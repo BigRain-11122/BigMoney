@@ -4,14 +4,40 @@
   "evidence_cutoff": "2026-12-11",
   "question": "同一个 bar、同一本书、同一个口径上，几张面各自印的那几个钱字段，是同一个数吗？",
   "criterion": "绝对额先舍到整元再比（半个元=同一个钱包，CEILING_EPS=0.5）；比率比 1e-6；日期/席位号逐字。同名键跨书/跨口径禁比（r2713）。",
-  "n_faces_scanned": 395,
+  "n_faces_scanned": 398,
   "n_faces_bad": 0,
   "bad_faces": [],
-  "n_groups": 4,
+  "n_groups": 3,
   "n_fields_witnessed": 4,
-  "n_fields_sole": 5,
+  "n_fields_sole": 2,
+  "n_signed_unwitnessed": 2,
+  "unwitnessed_signed": [
+    {
+      "bar": "2026-12-11",
+      "field": "signed_capital_cny",
+      "book": "-",
+      "caliber": "-",
+      "wallet": "-",
+      "value": 1000000,
+      "sole_printer": "etf_book_ticket_band.json"
+    },
+    {
+      "bar": "2026-12-11",
+      "field": "invested_notional_cap_cny",
+      "book": "n_hold=5",
+      "caliber": "tail_sessions=120|pct=0.05",
+      "wallet": "wallet1000000",
+      "value": 5582325,
+      "sole_printer": "etf_book_capital_confirmation.json"
+    }
+  ],
+  "sole_printers": [
+    "etf_book_capital_confirmation.json",
+    "etf_book_ticket_band.json"
+  ],
   "not_comparable_seen": {
     "capital_cny": [
+      "etf_book_ceiling_flip_calendar.json",
       "etf_book_do_or_wait.json",
       "etf_book_late_sheet_price.json",
       "etf_book_punctuality.json",
@@ -37,72 +63,6 @@
     "shortfall_to_typical_cny": "派生量，随各自会话变"
   },
   "rows": [
-    {
-      "bar": "2026-12-09",
-      "book": "n_hold=5",
-      "caliber": "tail_sessions=120|pct=0.05",
-      "wallet": "-",
-      "field": "strict_ceiling_binding",
-      "faces": [
-        "etf_book_capital_confirmation.json",
-        "etf_book_order_capacity_gate.json"
-      ],
-      "values": [
-        "159758",
-        "159758"
-      ],
-      "max_gap": 0.0,
-      "status": "AGREE"
-    },
-    {
-      "bar": "2026-12-09",
-      "book": "n_hold=5",
-      "caliber": "tail_sessions=120|pct=0.05",
-      "wallet": "-",
-      "field": "strict_ceiling_cny",
-      "faces": [
-        "etf_book_capital_confirmation.json",
-        "etf_book_order_capacity_gate.json"
-      ],
-      "values": [
-        13881650,
-        13881650
-      ],
-      "max_gap": 0.0,
-      "status": "AGREE"
-    },
-    {
-      "bar": "2026-12-09",
-      "book": "n_hold=5",
-      "caliber": "tail_sessions=120|pct=0.05",
-      "wallet": "-",
-      "field": "strict_ceiling_day",
-      "faces": [
-        "etf_book_capital_confirmation.json",
-        "etf_book_order_capacity_gate.json"
-      ],
-      "values": [
-        "2026-08-17",
-        "2026-08-17"
-      ],
-      "max_gap": 0.0,
-      "status": "AGREE"
-    },
-    {
-      "bar": "2026-12-09",
-      "book": "n_hold=5",
-      "caliber": "tail_sessions=120|pct=0.05",
-      "wallet": "wallet1000000",
-      "field": "invested_notional_cap_cny",
-      "faces": [
-        "etf_book_capital_confirmation.json"
-      ],
-      "values": [
-        5582325
-      ],
-      "max_gap": 0.0,
-      "status": "SOLE"
-    },
     {
       "bar": "2026-12-11",
       "book": "-",
@@ -142,13 +102,17 @@
       "wallet": "-",
       "field": "strict_ceiling_binding",
       "faces": [
+        "etf_book_capital_confirmation.json",
+        "etf_book_order_capacity_gate.json",
         "etf_book_thin_day_census.json"
       ],
       "values": [
+        "159758",
+        "159758",
         "159758"
       ],
       "max_gap": 0.0,
-      "status": "SOLE"
+      "status": "AGREE"
     },
     {
       "bar": "2026-12-11",
@@ -157,13 +121,17 @@
       "wallet": "-",
       "field": "strict_ceiling_cny",
       "faces": [
+        "etf_book_capital_confirmation.json",
+        "etf_book_order_capacity_gate.json",
         "etf_book_thin_day_census.json"
       ],
       "values": [
+        13881650,
+        13881650,
         13881650
       ],
       "max_gap": 0.0,
-      "status": "SOLE"
+      "status": "AGREE"
     },
     {
       "bar": "2026-12-11",
@@ -172,16 +140,35 @@
       "wallet": "-",
       "field": "strict_ceiling_day",
       "faces": [
+        "etf_book_capital_confirmation.json",
+        "etf_book_order_capacity_gate.json",
         "etf_book_thin_day_census.json"
       ],
       "values": [
+        "2026-08-17",
+        "2026-08-17",
         "2026-08-17"
+      ],
+      "max_gap": 0.0,
+      "status": "AGREE"
+    },
+    {
+      "bar": "2026-12-11",
+      "book": "n_hold=5",
+      "caliber": "tail_sessions=120|pct=0.05",
+      "wallet": "wallet1000000",
+      "field": "invested_notional_cap_cny",
+      "faces": [
+        "etf_book_capital_confirmation.json"
+      ],
+      "values": [
+        5582325
       ],
       "max_gap": 0.0,
       "status": "SOLE"
     }
   ],
   "divergences": [],
-  "verdict": "SAME_BAR_MONEY_FIELDS_AGREE",
-  "sentence": "同 bar 同书同口径上 4 个钱字段全部逐字/发布精度一致（另有 5 个只有一张面印，记单面不作证）。"
+  "verdict": "SIGNED_MONEY_FIELD_UNWITNESSED",
+  "sentence": "2026-12-11 这根最新 bar 上，2 个签字钱字段没有第二个声音：signed_capital_cny=1000000（只有 etf_book_ticket_band.json 在印）；invested_notional_cap_cny=5582325（只有 etf_book_capital_confirmation.json 在印） —— 读者要签的就是这几个数，而除它自己以外没人复读过。"
 }

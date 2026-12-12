@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2824,
+  "round_no": 2825,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4734,5 +4734,20 @@
       "qa/three-book-units-disclosure-r2824.md"
     ],
     "evidence": "tape selftest 14/14; chain --only=three_book_size_units 54.0s CHECK OK"
+  },
+  "r2825": {
+    "ts": "2026-12-12T19:16:37+08:00",
+    "watermark": "GREEN (red=false lane=healthy; watermark_red.json written 18:33 by the scheduler probe)",
+    "s0": "machine_id=bm-c; HEAD 1c51f4bda0 (round 2824 delivery), 0/0 vs origin; orphan_face_probe orphans=0 py_faces=5 resident_servers=1 (ComfyUI exempt); repo_write_contention rc0 CLEAN (single codely host, 11 write patterns excluded)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[] / 124 historical stale notes); group decisions/orders read from the post-move path subsidiaries/cph4/docs/; fetch ran, no new rows scanned this round",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED (959 legs / 959 pass / 0 fail @2026-12-12T18:08:30) -> adopted, no second suite started",
+    "product": "scripts/etf_book_money_face_witness.py: new verdict SIGNED_MONEY_FIELD_UNWITNESSED (a signed money field printed by only ONE face on the newest bar is a red, check rc4), STALE gate on newer input faces, and a chain leg registered before ceo_live_usage",
+    "product_read": "2026-12-11, 398 faces: the ceiling 13,881,650 / binding 159758 / binding day 2026-08-17 are co-witnessed by THREE faces (r2807 saw only one; later refreshes filled it in) and the one-lot floor 4,103 by two. But signed_capital_cny 1,000,000 is printed only by etf_book_ticket_band and invested_notional_cap_cny 5,582,325 only by etf_book_capital_confirmation -- the two numbers a reader needs to size a position, each with one voice and no second reader.",
+    "verify": "selftest 22/22 (L17 two faces no red / L18 sole on an OLD bar no red / L19 non-signed sole no red / L20 names the sole printer and decide() re-derives / L21 red AND divergence must exit non-zero / L22 newer input = STALE with 'stale' in the text); chain --selftest 20/20; live leg --only=etf_book_money_face_witness: STALE -> refresh rc0 -> still red rc4",
+    "self_caught": "two blindness bugs of my own: (a) decide() crashed with KeyError 'bar' on rows without a bar key (selftest L11 shape) -- fixed by .get('bar'); (b) the first patch was applied through a PowerShell -c inline string that ate backslashes, the r2823 trap again -- redone from a file",
+    "s6_note": "the r2822 full chain (pythonw pid 36344) is still in flight and loaded the OLD LEGS, so the new leg has not fired inside a full chain record yet; it fired once via --only",
+    "guards": "attrition_ledger_guard scan run; no scheduled task touched; no GPU/cloud call",
+    "not_done": "(a) the two single-voice wallet numbers still have one voice -- giving them a second printer is a change on those faces' writers, not this one; (b) no smoke leg; (c) the new leg has no full-chain record",
+    "next": "first: when the r2822 chain closes, confirm the new leg appears in its record; then give invested_notional_cap_cny a second printer (order_capacity_gate already computes the cap for its own question) so the red can actually clear (<=48h)"
   }
 }

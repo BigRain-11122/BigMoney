@@ -23,9 +23,15 @@
   比率（k_allow 一类）比 1e-6；日期/绑定席位号（tag 类）逐字比。
 
 冻结判词（跑之前写死，看结果不改线）：
-  SAME_BAR_MONEY_FIELDS_AGREE    所有组内可比的同名钱字段全一致
-  SAME_BAR_MONEY_FIELD_DIVERGES  任一组越线（列字段名+两张面的值+差）
-  ONLY_ONE_FACE_PER_BAR          每一组都只有一张面印了该字段 → 没有人能作证
+  SAME_BAR_MONEY_FIELDS_AGREE        所有组内可比的同名钱字段全一致
+  SAME_BAR_MONEY_FIELD_DIVERGES      任一组越线（列字段名+两张面的值+差）
+  SIGNED_MONEY_FIELD_UNWITNESSED     **最新 bar** 上有一个「签字钱字段」只有一张面在印
+                                     （r2807/r2810 遗留：绿面把单声印成「一致」，
+                                      CEO 签字所依的数字没有第二个声音）
+  ONLY_ONE_FACE_PER_BAR              每一组都只有一张面印了该字段 → 没有人能作证
+
+只追最新 bar（r2594 族：历史 bar 上的单声已经是归档事实，每天重报一遍不产生新信息）；
+旧 bar 上的单面 count 仍照常出现在 rows/sentence 里，但不把面变红。
 
 退出码：run/check 0=正常、2=机制故障、3=面不自洽（判词与读数对不上，禁采用）。
 """
@@ -50,6 +56,16 @@ MONEY_KEYS = {
     "strict_ceiling_day": "tag",
     "k_allow": "ratio",
 }
+
+# 签字钱字段：CEO 签名时眼睛落在这几个数上——钱包上限、一手地板、可投额度、签约资本。
+# 它们只被一张面印着 = 没有第二个声音替它作证，读者的签字没有护栏（r2807/r2810）。
+# 不进 WALLET_KEYS：上限/地板是这本书自己的属性，跨钱包必须相等（L15）。
+SIGNED_MONEY_KEYS = (
+    "strict_ceiling_cny",
+    "one_lot_floor_cny",
+    "invested_notional_cap_cny",
+    "signed_capital_cny",
+)
 
 # 钱包依赖键：这些字段随「问句里签名多少钱」变（r2713：同一个键在两个钱包上是两个数），
 # 只能在同一钱包内比；其余钱字段是这本书自己的属性，跨钱包照样必须相等。
@@ -147,6 +163,30 @@ def collect(faces):
     return groups, seen_nc
 
 
+def newest_bar(rows):
+    return max((r.get("bar", "-") for r in rows), default="-")
+
+
+def signed_unwitnessed(rows):
+    """最新 bar 上「签字钱字段」中只有一张面在印的那些行（= 没有第二个声音）。"""
+    newest = newest_bar(rows)
+    return [r for r in rows
+            if r.get("bar") == newest
+            and r.get("field") in SIGNED_MONEY_KEYS
+            and r.get("status") == "SOLE"]
+
+
+def verdict_of(rows, divergences, witnessed):
+    """判词只从 rows 推出来（r1850：check 才能不重算就重推同一句话）。"""
+    if divergences:
+        return "SAME_BAR_MONEY_FIELD_DIVERGES"
+    if signed_unwitnessed(rows):
+        return "SIGNED_MONEY_FIELD_UNWITNESSED"
+    if witnessed == 0:
+        return "ONLY_ONE_FACE_PER_BAR"
+    return "SAME_BAR_MONEY_FIELDS_AGREE"
+
+
 def witness(groups):
     """逐组逐字段对账 -> (verdict, rows, divergences, witnessed, sole)。"""
     rows, divergences, sole, witnessed = [], [], 0, 0
@@ -176,12 +216,7 @@ def witness(groups):
                 divergences.append({"bar": bar, "book": book, "field": key,
                                     "faces": [v[0] for v in vals],
                                     "values": [_fmt(v[1], kind) for v in vals], "max_gap": worst})
-    if divergences:
-        verdict = "SAME_BAR_MONEY_FIELD_DIVERGES"
-    elif witnessed == 0:
-        verdict = "ONLY_ONE_FACE_PER_BAR"
-    else:
-        verdict = "SAME_BAR_MONEY_FIELDS_AGREE"
+    verdict = verdict_of(rows, divergences, witnessed)
     return verdict, rows, divergences, witnessed, sole
 
 
@@ -197,6 +232,7 @@ def build(paths=None):
     groups, seen_nc = collect(faces)
     verdict, rows, divs, witnessed, sole = witness(groups)
     cutoffs = sorted({r["bar"] for r in rows})
+    unw = signed_unwitnessed(rows)
     return {
         "face": "etf_book_money_face_witness",
         "script": "scripts/etf_book_money_face_witness.py",
@@ -210,6 +246,12 @@ def build(paths=None):
         "n_groups": len(groups),
         "n_fields_witnessed": witnessed,
         "n_fields_sole": sole,
+        "n_signed_unwitnessed": len(unw),
+        "unwitnessed_signed": [{"bar": r["bar"], "field": r["field"],
+                                 "book": r["book"], "caliber": r["caliber"],
+                                 "wallet": r["wallet"], "value": r["values"][0],
+                                 "sole_printer": r["faces"][0]} for r in unw],
+        "sole_printers": sorted({r["faces"][0] for r in unw}),
         "not_comparable_seen": {k: sorted(set(v)) for k, v in sorted(seen_nc.items())},
         "not_comparable_reason": NOT_COMPARABLE,
         "rows": rows,
@@ -224,6 +266,13 @@ def _sentence(verdict, rows, divs, witnessed, sole):
         d = divs[0]
         return ("钱字段对不上：%s 在 %s 上，%s 印 %s —— 读者看见两个数，机器必须说话。"
                 % (d["field"], d["bar"], " / ".join(d["faces"]), " vs ".join(repr(v) for v in d["values"])))
+    if verdict == "SIGNED_MONEY_FIELD_UNWITNESSED":
+        newest = newest_bar(rows)
+        unw = signed_unwitnessed(rows)
+        parts = ["%s=%s（只有 %s 在印）" % (r["field"], r["values"][0], r["faces"][0]) for r in unw]
+        return ("%s 这根最新 bar 上，%d 个签字钱字段没有第二个声音：%s —— "
+                "读者要签的就是这几个数，而除它自己以外没人复读过。"
+                % (newest, len(unw), "；".join(parts)))
     if verdict == "ONLY_ONE_FACE_PER_BAR":
         return ("没有一个钱字段被两张面在同一 bar/同一本书上同时印过（可比字段 0、单面 %d）——"
                 "不是「一致」，是没人能作证。" % sole)
@@ -237,9 +286,10 @@ def cmd_run():
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
-    print("verdict=%s witnessed=%d sole=%d faces=%d -> %s"
+    print("verdict=%s witnessed=%d sole=%d signed_unwitnessed=%d faces=%d -> %s"
           % (payload["verdict"], payload["n_fields_witnessed"], payload["n_fields_sole"],
-             payload["n_faces_scanned"], os.path.relpath(OUT, ROOT)))
+             payload["n_signed_unwitnessed"], payload["n_faces_scanned"],
+             os.path.relpath(OUT, ROOT)))
     print(payload["sentence"])
     for r in payload["rows"]:
         print("  [%s] %s %s %s wallet=%s | %s = %s (gap %g)"
@@ -254,6 +304,8 @@ def decide(face):
     divs = [r for r in rows if r.get("status") == "DIVERGE"]
     if divs:
         return "SAME_BAR_MONEY_FIELD_DIVERGES"
+    if signed_unwitnessed(rows):
+        return "SIGNED_MONEY_FIELD_UNWITNESSED"
     if not any(r.get("status") == "AGREE" for r in rows):
         return "ONLY_ONE_FACE_PER_BAR"
     return "SAME_BAR_MONEY_FIELDS_AGREE"
@@ -262,6 +314,17 @@ def decide(face):
 def cmd_check():
     if not os.path.exists(OUT):
         print("FATAL no face at %s" % OUT)
+        return 2
+    # r2522/r2822: a witness that only re-derives itself goes green on an old bar forever.
+    # If any input face was written after this one, say STALE (rc2) so run_leg pays the
+    # rebuild -- the text must contain "stale" or the chain will not repair it.
+    out_m = os.path.getmtime(OUT)
+    newer = [p for p in glob.glob(FACE_GLOB)
+             if os.path.abspath(p) != os.path.abspath(OUT) and os.path.getmtime(p) > out_m + 1.0]
+    if newer:
+        newest_in = max(newer, key=os.path.getmtime)
+        print("STALE: %d input face(s) written after this one (newest=%s)"
+              % (len(newer), os.path.basename(newest_in)))
         return 2
     with open(OUT, encoding="utf-8") as fh:
         face = json.load(fh)
@@ -274,6 +337,14 @@ def cmd_check():
         print("CHECK FAILED: published verdict=%r re-derived=%r divergences=%d bad_rows=%d"
               % (got, want, n_div, len(bad_rows)))
         return 3
+    if got in ("SAME_BAR_MONEY_FIELD_DIVERGES", "SIGNED_MONEY_FIELD_UNWITNESSED"):
+        # r2766 族：面上一句话说「钱对不上 / 没人体检」，退出码却给 0 —— 链永远不会修它。
+        # 这里刻意不带 "stale" 字样：这不是「比输入旧」，是「判词是红」，重建不改变它
+        # （run_leg 的 _repairable 只认 stale/face missing，所以它记账而不会无限重跑）。
+        unw = len(face.get("unwitnessed_signed") or [])
+        print("CHECK RED: %s (rows=%d divergences=%d signed_unwitnessed=%d sole_printers=%s)"
+              % (got, len(rows), n_div, unw, ",".join(face.get("sole_printers") or []) or "-"))
+        return 4
     print("CHECK OK verdict=%s rows=%d divergences=%d witnessed=%d sole=%d"
           % (got, len(rows), n_div, face.get("n_fields_witnessed"), face.get("n_fields_sole")))
     return 0
@@ -308,13 +379,14 @@ def cmd_selftest():
     g, _ = collect([("a.json", _face(book="nobond_vt08", strict_ceiling_cny=13881650.0)),
                     ("b.json", _face(book="all_classes_published", strict_ceiling_cny=20000000.0))])
     v, rows, divs, w, s = witness(g)
-    leg("L3 跨书不比", v == "ONLY_ONE_FACE_PER_BAR" and not divs and s == 2)
+    # r2825：两本书各自 sole 的 ceiling 现在落在「签字字段单声」这条红上；分组正确性仍由 s==2 与 divs==[] 承载
+    leg("L3 跨书不比", v == "SIGNED_MONEY_FIELD_UNWITNESSED" and not divs and s == 2)
 
     # L4 不同 bar 不比
     g, _ = collect([("a.json", _face(evidence_cutoff="2026-12-09", strict_ceiling_cny=1.0)),
                     ("b.json", _face(evidence_cutoff="2026-12-11", strict_ceiling_cny=2.0))])
     v, rows, divs, w, s = witness(g)
-    leg("L4 跨 bar 不比", v == "ONLY_ONE_FACE_PER_BAR" and not divs)
+    leg("L4 跨 bar 不比", v == "SIGNED_MONEY_FIELD_UNWITNESSED" and not divs and s == 2)
 
     # L5 口径不同不比
     g, _ = collect([("a.json", _face(caliber="lag0", k_allow=0.2791)),
@@ -326,7 +398,7 @@ def cmd_selftest():
     g, _ = collect([("a.json", _face(strict_ceiling_cny=None)),
                     ("b.json", _face(strict_ceiling_cny=13881650.0))])
     v, rows, divs, w, s = witness(g)
-    leg("L6 None 不进对账", v == "ONLY_ONE_FACE_PER_BAR" and w == 0 and s == 1)
+    leg("L6 None 不进对账", w == 0 and s == 1 and v == "SIGNED_MONEY_FIELD_UNWITNESSED")
 
     # L7 比率口径：1e-6 内一致，越线分歧
     g, _ = collect([("a.json", _face(k_allow=0.2791)), ("b.json", _face(k_allow=0.2791000009))])
@@ -385,7 +457,7 @@ def cmd_selftest():
                     ("b.json", _face(book={"n_hold": 5, "signed_nav_cny": 20000000.0},
                                      invested_notional_cap_cny=13881650.0))])
     v, rows, divs, w, s = witness(g)
-    leg("L14 钱包依赖键分组", v == "ONLY_ONE_FACE_PER_BAR" and not divs and s == 2)
+    leg("L14 钱包依赖键分组", v == "SIGNED_MONEY_FIELD_UNWITNESSED" and not divs and s == 2)
 
     # L15 书属性键跨钱包仍必须相等：同一本书的上限不因问句签名多少而变
     g, _ = collect([("a.json", _face(book={"n_hold": 5, "signed_nav_cny": 1000000.0},
@@ -402,6 +474,87 @@ def cmd_selftest():
                                              "rules": ["k is the invested fraction"]},
                                      strict_ceiling_cny=13881650.0))])
     leg("L16 caliber 参数不当身份", witness(g)[0] == "SAME_BAR_MONEY_FIELDS_AGREE")
+
+    # L17 最新 bar 上签字字段被两张面同时印 -> 不红（红只针对「没人复读」）
+    g, _ = collect([("a.json", _face(strict_ceiling_cny=13881650.0)),
+                    ("b.json", _face(strict_ceiling_cny=13881650.0))])
+    leg("L17 双面见证不红", witness(g)[0] == "SAME_BAR_MONEY_FIELDS_AGREE")
+
+    # L18 只追最新 bar：旧 bar 上的单声不把面变红（历史归档事实，每天重报不产生新信息）
+    g, _ = collect([("old.json", _face(evidence_cutoff="2026-12-09", strict_ceiling_cny=1.0)),
+                    ("a.json", _face(evidence_cutoff="2026-12-11", one_lot_floor_cny=4103.0)),
+                    ("b.json", _face(evidence_cutoff="2026-12-11", one_lot_floor_cny=4103.0))])
+    v, rows, divs, w, s = witness(g)
+    leg("L18 旧 bar 单声不红", v == "SAME_BAR_MONEY_FIELDS_AGREE" and s == 1)
+
+    # L19 非签字钱字段单面不算红（k_allow 是仓位比率，不是 CEO 签的字）
+    g, _ = collect([("a.json", _face(k_allow=0.2791))])
+    leg("L19 非签字字段单面不红", witness(g)[0] == "ONLY_ONE_FACE_PER_BAR")
+
+    # L20 面里必须点名「谁是目前唯一的声音」，且 decide() 能从未发布面重推同一句话
+    g, _ = collect([("a.json", _face(book={"n_hold": 5, "signed_nav_cny": 1000000.0},
+                                     invested_notional_cap_cny=5582325.0))])
+    v, rows, divs, w, s = witness(g)
+    unw = signed_unwitnessed(rows)
+    published = {"rows": rows, "divergences": divs}
+    leg("L20 点名唯一声音", v == "SIGNED_MONEY_FIELD_UNWITNESSED" and len(unw) == 1
+        and unw[0]["faces"] == ["a.json"] and decide(published) == v)
+
+    # L21 check 的红必须带非零退出（r2766 族：印了红却 return 0 = 链永远治不好它）
+    import tempfile
+    tmp = tempfile.mkdtemp()
+    red = os.path.join(tmp, "red.json")
+    payload = {"rows": rows, "divergences": divs, "verdict": v}
+    with open(red, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh)
+    global OUT
+    saved, OUT = OUT, red
+    import contextlib
+    import io as _io
+    try:
+        with contextlib.redirect_stdout(_io.StringIO()):
+            rc_red = cmd_check()
+    finally:
+        OUT = saved
+    r2 = os.path.join(tmp, "div.json")
+    with open(r2, "w", encoding="utf-8") as fh:
+        json.dump({"rows": [{"bar": "2026-12-11", "book": "x", "caliber": "-", "wallet": "-",
+                             "field": "strict_ceiling_cny", "faces": ["a", "b"],
+                             "values": [1, 2], "max_gap": 1.0, "status": "DIVERGE"}],
+                   "divergences": [{"field": "strict_ceiling_cny"}],
+                   "verdict": "SAME_BAR_MONEY_FIELD_DIVERGES"}, fh)
+    saved, OUT = OUT, r2
+    try:
+        with contextlib.redirect_stdout(_io.StringIO()):
+            rc_div = cmd_check()
+    finally:
+        OUT = saved
+    leg("L21 红必非零退出", rc_red == 4 and rc_div == 4)
+
+    # L22 输入面比脸新 -> STALE rc2（且文本必须含 stale，否则 run_leg 不付重建）
+    tmp2 = tempfile.mkdtemp()
+    glob_saved = glob.glob
+    out_saved = OUT
+    mine = os.path.join(tmp2, "mine.json")
+    with open(mine, "w", encoding="utf-8") as fh:
+        json.dump({"rows": [], "divergences": [], "verdict": "ONLY_ONE_FACE_PER_BAR"}, fh)
+    older = os.path.join(tmp2, "older_input.json")
+    with open(older, "w", encoding="utf-8") as fh:
+        json.dump({"x": 1}, fh)
+    os.utime(mine, (1_700_000_000, 1_700_000_000))
+    os.utime(older, (1_700_000_100, 1_700_000_100))
+    glob.glob = lambda pat, **kw: [mine, older]
+    OUT = mine
+    import contextlib
+    import io as _io2
+    buf = _io2.StringIO()
+    try:
+        with contextlib.redirect_stdout(buf):
+            rc_stale = cmd_check()
+    finally:
+        OUT = out_saved
+        glob.glob = glob_saved
+    leg("L22 输入新于脸=STALE", rc_stale == 2 and "stale" in buf.getvalue().lower())
 
     ok = sum(1 for _, c in legs if c)
     for name, c in legs:
