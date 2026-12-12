@@ -5726,9 +5726,17 @@ def main() -> int:
         check("product: staggered book states when each sleeve next turns", False, str(e))
     try:
         _la = json.load(open("results/data_lag_audit.json", encoding="utf-8"))
+        _v_la = _la.get("verdict")
+        # r2818: past the calendar's last published day the face answers
+        # calendar_too_short with expected=None. That is a published, honest face,
+        # not a red -- but the other three words must still carry a due bar.
         _ok_la = (_la.get("schema") == "data-lag-audit/v1"
-                  and _la.get("verdict") in {"in_sync", "source_lag", "panel_gap"}
-                  and bool(_la.get("expected_last_official_day")))
+                  and ((_v_la in {"in_sync", "source_lag", "panel_gap"}
+                        and bool(_la.get("expected_last_official_day")))
+                       or (_v_la == "calendar_too_short"
+                           and _la.get("expected_last_official_day") is None
+                           and bool((_la.get("calendar_shortfall") or {})
+                                    .get("last_published_day")))))
         check("product: data lag audit face published", _ok_la,
               f"verdict={_la.get('verdict')} expected="
               f"{_la.get('expected_last_official_day')} as_of={_la.get('as_of')}")
@@ -18497,6 +18505,21 @@ def _finish() -> int:
             # repo quote goes red here instead of silently moving the yield curve.
             ("the capital yield face prices what a yuan earns at every wallet size",
              [sys.executable, "scripts/etf_book_capital_yield.py", "check"]),
+            # r2828: r2826 found the ceiling had four mouths and one voice; r2827 gave it a
+            # second ruler that never reads the first one's face. Nothing in this suite ran
+            # that ruler, so "the two disagree" could only be caught by whoever remembered to
+            # look. Its check recomputes the ceiling from the raw ticket and the daily `amount`
+            # column (standard library only, two traversals) and refuses to publish (rc3) when
+            # the traversals disagree -- a face that cannot re-derive itself is not evidence.
+            ("the ceiling gets a second ruler that never reads the first one",
+             [sys.executable, "scripts/etf_book_ceiling_independent_ruler.py", "check"]),
+            # r2828: one face printing a money field is not a second opinion; this is the face
+            # that says how many independent voices a field actually has. It went stale after
+            # six upstream writes with no leg asking it to speak, so the signature chain could
+            # drift one write at a time. Now a witness that stops matching its producers on the
+            # same bar goes red here.
+            ("the witness counts the independent voices behind one money field",
+             [sys.executable, "scripts/etf_book_money_face_witness.py", "check"]),
             # r2813: the check above can only speak when its inputs are the ones it was
             # priced on. It used to compare the numbers first, so a face rebuilt by another
             # round printed INPUT_DRIFT (CHECK FAILED) instead of STALE -- and the chain's
