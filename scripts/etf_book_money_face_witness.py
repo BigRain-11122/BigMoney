@@ -28,6 +28,11 @@
   SIGNED_MONEY_FIELD_UNWITNESSED     **最新 bar** 上有一个「签字钱字段」只有一张面在印
                                      （r2807/r2810 遗留：绿面把单声印成「一致」，
                                       CEO 签字所依的数字没有第二个声音）
+  SIGNED_MONEY_FIELD_SHARED_RULER    **最新 bar** 上有一个「签字钱字段」有多张嘴，但**只有一把尺子**：
+                                     印它的几张面里，除根那一张以外全都 import / 读根那张面的产物
+                                     （r2826：上限 13,881,650 由 thin_day_census 算一次，
+                                      order_capacity_gate 与 capital_confirmation 各自 import 它 ——
+                                      「三面共证」是一个声音传了三张嘴，不是三次独立计算）
   ONLY_ONE_FACE_PER_BAR              每一组都只有一张面印了该字段 → 没有人能作证
 
 只追最新 bar（r2594 族：历史 bar 上的单声已经是归档事实，每天重报一遍不产生新信息）；
@@ -40,6 +45,7 @@ from __future__ import annotations
 import glob
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -87,6 +93,100 @@ NOT_COMPARABLE = {
 
 FACE_GLOB = os.path.join(ROOT, "results", "etf_book_*.json")
 OUT = os.path.join(ROOT, "results", "etf_book_money_face_witness.json")
+
+# 「书级」容器：号码写在这些容器里的钱字段仍然是这本书自己的一个属性（不是某一员/某一档的）。
+# 语义来源=r2713：同名键在不同对象上是两个数。per-name / per-rung 的路径（带数字下标）是
+# **别的对象**，既不参与对账、也不参与声音计数——否则 names.0.strict_ceiling_cny 会冒充书的上限。
+BOOK_LEVEL_CONTAINERS = {"book", "capacity", "signed_proposal", "summary", "scale", "inputs"}
+
+
+def _is_book_level(path):
+    return all(p in BOOK_LEVEL_CONTAINERS for p in path.split(".")[:-1])
+
+
+def _shape(path):
+    """带下标路径的形状：names.0.strict_ceiling_cny -> names.*.strict_ceiling_cny。"""
+    return ".".join("*" if p.isdigit() else p for p in path.split("."))
+
+
+def _scan_money(d):
+    """递归扫钱字段 -> [(path, key, value)]；None / 容器值不算「印了这个数」。"""
+    out = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if k in MONEY_KEYS and not isinstance(v, (dict, list)) and v is not None:
+                    out.append((".".join(path + [str(k)]), k, v))
+                walk(v, path + [str(k)])
+        elif isinstance(o, list):
+            for i, v in enumerate(o):
+                walk(v, path + [str(i)])
+
+    walk(d, [])
+    return out
+
+
+def _import_stems(script_path):
+    """生产者脚本里对**别的面**的代码级引用 -> (stems, known)。
+
+    只认三种写法（docstring 里提个名字不算读数，r2826）：`from scripts import X`、
+    `import X`、字符串字面量 `"X.json"`。
+    """
+    if not os.path.exists(script_path):
+        return set(), False
+    try:
+        with open(script_path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except Exception:                                  # noqa: BLE001
+        return set(), False
+    stems = {m.rsplit(".json", 1)[0] for m in re.findall(r"etf_book_[a-z0-9_]+\.json", text)}
+    stems |= set(re.findall(r"\bimport\s+(etf_book_[a-z0-9_]+)", text))
+    for line in re.findall(r"from\s+scripts\s+import\s+[^\n]+", text):
+        stems |= set(re.findall(r"etf_book_[a-z0-9_]+", line))
+    return {s for s in stems if s.startswith("etf_book_")}, True
+
+
+def producer_reads(faces):
+    """{face_basename: (stems, known)} — 每张面的生产者脚本读了哪些别的面。"""
+    out = {}
+    for path, d in faces:
+        base = os.path.basename(path)
+        script = d.get("script") or ("scripts/%s.py" % base[:-5])
+        out[base] = _import_stems(os.path.join(ROOT, script.replace("/", os.sep)))
+    return out
+
+
+def voice_map(faces, reads):
+    """(bar, key) -> {printers, edges, roots, unknown}。
+
+    嘴数（printers）= 这个 bar 上在**书级路径**印了这个字段的面数；
+    独立声音（roots）= 其中不 import / 不读其他印者产物的那些面。
+    生产者脚本找不到 = 该面计入 unknown（无法证明它独立，也不许它冒充独立声音）。
+    """
+    by_bar = {}
+    for path, d in faces:
+        base = os.path.basename(path)
+        bar = str(d.get("evidence_cutoff") or "-")
+        for fpath, key, _val in _scan_money(d):
+            if _is_book_level(fpath):
+                by_bar.setdefault((bar, key), set()).add(base)
+    out = {}
+    for ident, printers in sorted(by_bar.items()):
+        printers = sorted(printers)
+        edges, roots, unknown = [], [], []
+        for f in printers:
+            stems, known = reads.get(f, (set(), False))
+            if not known:
+                unknown.append(f)
+                continue
+            feeds = [g for g in printers if g != f and g[:-5] in stems]
+            if feeds:
+                edges.extend([[f, g] for g in feeds])
+            else:
+                roots.append(f)
+        out[ident] = {"printers": printers, "edges": edges, "roots": roots, "unknown": unknown}
+    return out
 
 
 def _book_key(d):
@@ -146,34 +246,82 @@ def _gap(a, b, kind):
 def collect(faces):
     """faces: [(path, dict)] -> (groups, not_comparable_seen)。
 
-    groups[(bar,book,caliber,wallet)][key] = [(face_basename, value), ...]
+    groups[(bar,book,caliber,wallet)][key] = [(face_basename, value, [paths]), ...]
     wallet 位只对钱包依赖键填真钱包，其余键恒为 '-'（同一本书的自身属性跨钱包必须相等）。
+
+    r2826：递归扫（不只顶层）——`capacity.invested_notional_cap_cny` /
+    `book.signed_capital_cny` 这类书级容器里的数本来就该参与对账；只扫顶层时它们
+    整类隐形，见证面会把「有一张面抄了它」误判成「只有一张面在印」。
     """
     groups, seen_nc = {}, {}
     for path, d in faces:
         base = os.path.basename(path)
         ident = _ident(d)
-        for key in MONEY_KEYS:
-            if key in d and d[key] is not None:
-                wallet = _wallet(d) if key in WALLET_KEYS else "-"
-                groups.setdefault(ident + (wallet,), {}).setdefault(key, []).append((base, d[key]))
+        per_field = {}
+        for fpath, key, val in _scan_money(d):
+            if _is_book_level(fpath):
+                per_field.setdefault(key, [val, []])[1].append(fpath)
+        for key, (val, paths) in per_field.items():
+            wallet = _wallet(d) if key in WALLET_KEYS else "-"
+            groups.setdefault(ident + (wallet,), {}).setdefault(key, []).append((base, val, paths))
         for key in NOT_COMPARABLE:
             if key in d and d[key] is not None:
                 seen_nc.setdefault(key, []).append(base)
     return groups, seen_nc
 
 
+def sub_object_map(faces):
+    """(shape, key) -> [face...]：per-name/per-rung 的同类字段——只披露，不参与任何判词（r2713）。"""
+    out = {}
+    for path, d in faces:
+        base = os.path.basename(path)
+        for fpath, key, _val in _scan_money(d):
+            if not _is_book_level(fpath):
+                out.setdefault((_shape(fpath), key), set()).add(base)
+    return {k: sorted(v) for k, v in sorted(out.items())}
+
+
+
 def newest_bar(rows):
     return max((r.get("bar", "-") for r in rows), default="-")
 
 
-def signed_unwitnessed(rows):
-    """最新 bar 上「签字钱字段」中只有一张面在印的那些行（= 没有第二个声音）。"""
+def _newest_signed_rows(rows):
+    """最新 bar 上的签字钱字段行，按字段去重（同一字段可能落在多个 caliber/钱包分组里）。"""
     newest = newest_bar(rows)
-    return [r for r in rows
-            if r.get("bar") == newest
-            and r.get("field") in SIGNED_MONEY_KEYS
-            and r.get("status") == "SOLE"]
+    seen = {}
+    for r in rows:
+        if r.get("bar") != newest or r.get("field") not in SIGNED_MONEY_KEYS:
+            continue
+        seen.setdefault(r["field"], r)
+    return list(seen.values())
+
+
+def signed_unwitnessed(rows):
+    """最新 bar 上「签字钱字段」只有一张面在印的（= 没有第二个声音）。
+
+    有 voice 读数时按**嘴数**判（r2826：分组内的 SOLE 不等于 bar 上只有一张嘴——
+    两张面各说各的口径时两边都是组内 SOLE，但 bar 上有两个声音）。
+    """
+    out = []
+    for r in _newest_signed_rows(rows):
+        v = r.get("voice")
+        if v is not None:
+            if v.get("n_printers") == 1:
+                out.append(r)
+        elif r.get("status") == "SOLE":
+            out.append(r)
+    return out
+
+
+def signed_shared_ruler(rows):
+    """最新 bar 上「签字钱字段」有多张嘴、但独立声音 ≤1 的（= 一个声音传了几张嘴）。"""
+    out = []
+    for r in _newest_signed_rows(rows):
+        v = r.get("voice") or {}
+        if v.get("n_printers", 0) >= 2 and v.get("n_independent", 0) <= 1:
+            out.append(r)
+    return out
 
 
 def verdict_of(rows, divergences, witnessed):
@@ -182,12 +330,28 @@ def verdict_of(rows, divergences, witnessed):
         return "SAME_BAR_MONEY_FIELD_DIVERGES"
     if signed_unwitnessed(rows):
         return "SIGNED_MONEY_FIELD_UNWITNESSED"
+    if signed_shared_ruler(rows):
+        return "SIGNED_MONEY_FIELD_SHARED_RULER"
     if witnessed == 0:
         return "ONLY_ONE_FACE_PER_BAR"
     return "SAME_BAR_MONEY_FIELDS_AGREE"
 
 
-def witness(groups):
+def _attach_voice(row, voices):
+    """把「这个 bar 上这个字段有几张嘴/几个独立声音」贴到行上（decide() 才能不读文件重推）。"""
+    if not voices:
+        return row
+    v = voices.get((row.get("bar"), row.get("field")))
+    if v:
+        row["voice"] = {"n_printers": len(v["printers"]),
+                        "n_independent": len(v["roots"]),
+                        "roots": list(v["roots"]),
+                        "feeds": [list(e) for e in v["edges"]],
+                        "unknown": list(v["unknown"])}
+    return row
+
+
+def witness(groups, voices=None):
     """逐组逐字段对账 -> (verdict, rows, divergences, witnessed, sole)。"""
     rows, divergences, sole, witnessed = [], [], 0, 0
     for ident in sorted(groups):
@@ -195,12 +359,13 @@ def witness(groups):
         for key in sorted(groups[ident]):
             kind = MONEY_KEYS[key]
             vals = groups[ident][key]
-            row = {"bar": bar, "book": book, "caliber": caliber, "wallet": wallet, "field": key}
+            row = {"bar": bar, "book": book, "caliber": caliber, "wallet": wallet, "field": key,
+                   "paths": sorted({p for v in vals for p in v[2]})}
             if len(vals) == 1:
                 sole += 1
                 row.update({"faces": [vals[0][0]], "values": [_fmt(vals[0][1], kind)],
                             "max_gap": 0.0, "status": "SOLE"})
-                rows.append(row)
+                rows.append(_attach_voice(row, voices))
                 continue
             witnessed += 1
             worst = 0.0
@@ -211,7 +376,7 @@ def witness(groups):
             ok = worst <= line
             row.update({"faces": [v[0] for v in vals], "values": [_fmt(v[1], kind) for v in vals],
                         "max_gap": worst, "status": "AGREE" if ok else "DIVERGE"})
-            rows.append(row)
+            rows.append(_attach_voice(row, voices))
             if not ok:
                 divergences.append({"bar": bar, "book": book, "field": key,
                                     "faces": [v[0] for v in vals],
@@ -230,16 +395,34 @@ def build(paths=None):
         except Exception as exc:                       # noqa: BLE001 —— 坏件如实列出，不静默丢
             bad.append({"path": os.path.basename(p), "error": str(exc)[:120]})
     groups, seen_nc = collect(faces)
-    verdict, rows, divs, witnessed, sole = witness(groups)
+    reads = producer_reads(faces)
+    voices = voice_map(faces, reads)
+    subs = sub_object_map(faces)
+    verdict, rows, divs, witnessed, sole = witness(groups, voices)
     cutoffs = sorted({r["bar"] for r in rows})
     unw = signed_unwitnessed(rows)
+    shared = signed_shared_ruler(rows)
+    newest = newest_bar(rows)
+    voice_table = []
+    for (bar, key), v in sorted(voices.items()):
+        if bar != newest or key not in SIGNED_MONEY_KEYS:
+            continue
+        voice_table.append({"bar": bar, "field": key,
+                            "n_printers": len(v["printers"]),
+                            "n_independent": len(v["roots"]),
+                            "printers": v["printers"], "roots": v["roots"],
+                            "feeds": [list(e) for e in v["edges"]],
+                            "unknown": v["unknown"]})
     return {
         "face": "etf_book_money_face_witness",
         "script": "scripts/etf_book_money_face_witness.py",
         "evidence_cutoff": cutoffs[-1] if cutoffs else None,
-        "question": "同一个 bar、同一本书、同一个口径上，几张面各自印的那几个钱字段，是同一个数吗？",
+        "question": ("同一个 bar、同一本书、同一个口径上，几张面各自印的那几个钱字段，是同一个数吗？"
+                     "—— 以及：这些「几张面」里有几个是**各算各的**（r2826 第二问）。"),
         "criterion": ("绝对额先舍到整元再比（半个元=同一个钱包，CEILING_EPS=0.5）；"
-                      "比率比 1e-6；日期/席位号逐字。同名键跨书/跨口径禁比（r2713）。"),
+                      "比率比 1e-6；日期/席位号逐字。同名键跨书/跨口径禁比（r2713）。"
+                      "声音读数=书级路径上的印者数 vs 其中不 import/不读其他印者产物的根数；"
+                      "per-name/per-rung 路径只披露不判（r2713）。"),
         "n_faces_scanned": len(faces),
         "n_faces_bad": len(bad),
         "bad_faces": bad,
@@ -252,6 +435,15 @@ def build(paths=None):
                                  "wallet": r["wallet"], "value": r["values"][0],
                                  "sole_printer": r["faces"][0]} for r in unw],
         "sole_printers": sorted({r["faces"][0] for r in unw}),
+        "n_signed_shared_ruler": len(shared),
+        "shared_ruler_signed": [{"bar": r["bar"], "field": r["field"], "value": r["values"][0],
+                                  "n_printers": r["voice"]["n_printers"],
+                                  "n_independent": r["voice"]["n_independent"],
+                                  "roots": r["voice"]["roots"], "feeds": r["voice"]["feeds"],
+                                  "unknown": r["voice"]["unknown"]} for r in shared],
+        "voices": voice_table,
+        "n_sub_object_shapes": len(subs),
+        "sub_object_printers": {"%s|%s" % k: v for k, v in subs.items()},
         "not_comparable_seen": {k: sorted(set(v)) for k, v in sorted(seen_nc.items())},
         "not_comparable_reason": NOT_COMPARABLE,
         "rows": rows,
@@ -273,6 +465,18 @@ def _sentence(verdict, rows, divs, witnessed, sole):
         return ("%s 这根最新 bar 上，%d 个签字钱字段没有第二个声音：%s —— "
                 "读者要签的就是这几个数，而除它自己以外没人复读过。"
                 % (newest, len(unw), "；".join(parts)))
+    if verdict == "SIGNED_MONEY_FIELD_SHARED_RULER":
+        newest = newest_bar(rows)
+        sh = signed_shared_ruler(rows)
+        parts = []
+        for r in sh:
+            v = r["voice"]
+            parts.append("%s=%s（%d 张嘴，独立声音 %d：根=%s）"
+                         % (r["field"], r["values"][0], v["n_printers"],
+                            v["n_independent"], ",".join(v["roots"]) or "-"))
+        return ("%s 这根最新 bar 上，%d 个签字钱字段看着有好几张面在印，其实只有一把尺子：%s —— "
+                "下游面 import 了根那张面，读者看到的是同一个声音传了几张嘴，不是几次独立计算。"
+                % (newest, len(sh), "；".join(parts)))
     if verdict == "ONLY_ONE_FACE_PER_BAR":
         return ("没有一个钱字段被两张面在同一 bar/同一本书上同时印过（可比字段 0、单面 %d）——"
                 "不是「一致」，是没人能作证。" % sole)
@@ -306,6 +510,8 @@ def decide(face):
         return "SAME_BAR_MONEY_FIELD_DIVERGES"
     if signed_unwitnessed(rows):
         return "SIGNED_MONEY_FIELD_UNWITNESSED"
+    if signed_shared_ruler(rows):
+        return "SIGNED_MONEY_FIELD_SHARED_RULER"
     if not any(r.get("status") == "AGREE" for r in rows):
         return "ONLY_ONE_FACE_PER_BAR"
     return "SAME_BAR_MONEY_FIELDS_AGREE"
@@ -337,13 +543,16 @@ def cmd_check():
         print("CHECK FAILED: published verdict=%r re-derived=%r divergences=%d bad_rows=%d"
               % (got, want, n_div, len(bad_rows)))
         return 3
-    if got in ("SAME_BAR_MONEY_FIELD_DIVERGES", "SIGNED_MONEY_FIELD_UNWITNESSED"):
-        # r2766 族：面上一句话说「钱对不上 / 没人体检」，退出码却给 0 —— 链永远不会修它。
+    if got in ("SAME_BAR_MONEY_FIELD_DIVERGES", "SIGNED_MONEY_FIELD_UNWITNESSED",
+               "SIGNED_MONEY_FIELD_SHARED_RULER"):
+        # r2766 族：面上一句话说「钱对不上 / 没人体检 / 只有一把尺子」，退出码却给 0 —— 链永远不会修它。
         # 这里刻意不带 "stale" 字样：这不是「比输入旧」，是「判词是红」，重建不改变它
         # （run_leg 的 _repairable 只认 stale/face missing，所以它记账而不会无限重跑）。
         unw = len(face.get("unwitnessed_signed") or [])
-        print("CHECK RED: %s (rows=%d divergences=%d signed_unwitnessed=%d sole_printers=%s)"
-              % (got, len(rows), n_div, unw, ",".join(face.get("sole_printers") or []) or "-"))
+        sh = len(face.get("shared_ruler_signed") or [])
+        print("CHECK RED: %s (rows=%d divergences=%d signed_unwitnessed=%d shared_ruler=%d sole_printers=%s)"
+              % (got, len(rows), n_div, unw, sh,
+                 ",".join(face.get("sole_printers") or []) or "-"))
         return 4
     print("CHECK OK verdict=%s rows=%d divergences=%d witnessed=%d sole=%d"
           % (got, len(rows), n_div, face.get("n_fields_witnessed"), face.get("n_fields_sole")))
@@ -555,6 +764,41 @@ def cmd_selftest():
         OUT = out_saved
         glob.glob = glob_saved
     leg("L22 输入新于脸=STALE", rc_stale == 2 and "stale" in buf.getvalue().lower())
+
+    # L23 书级容器里的钱字段也要参与对账（r2826 本窗实弹：只扫顶层时 capacity/book 里的印者整类隐形，
+    #     见证面把「有一张面抄了它」误判成「只有一张面在印」，于是凭空造出一条要人再找一个印者的红）
+    g, _ = collect([("a.json", _face(invested_notional_cap_cny=5582325.0)),
+                    ("b.json", _face(capacity={"invested_notional_cap_cny": 5582325.0}))])
+    leg("L23 书级容器递归可比", witness(g)[0] == "SAME_BAR_MONEY_FIELDS_AGREE")
+
+    # L24 per-name / per-rung 的上限是**另一个对象**（r2713）：不进对账、只进披露
+    faces24 = [("a.json", _face(strict_ceiling_cny=13881650.0)),
+               ("b.json", _face(names=[{"strict_ceiling_cny": 65573741.0}]))]
+    subs24 = sub_object_map(faces24)
+    leg("L24 per-name 不冒充书级", witness(collect(faces24)[0])[0] == "SIGNED_MONEY_FIELD_UNWITNESSED"
+        and ("names.*.strict_ceiling_cny", "strict_ceiling_cny") in subs24)
+
+    # L25 两张面、一张 import 另一张 -> 一个声音两张嘴（r2826 正题：上限「三面共证」实为一根尺子）
+    faces25 = [("root.json", _face(strict_ceiling_cny=13881650.0)),
+               ("copy.json", _face(strict_ceiling_cny=13881650.0))]
+    reads25 = {"root.json": (set(), True), "copy.json": ({"root"}, True)}
+    v25, rows25, d25, _, _ = witness(collect(faces25)[0], voice_map(faces25, reads25))
+    leg("L25 同一把尺子=红", v25 == "SIGNED_MONEY_FIELD_SHARED_RULER" and not d25
+        and rows25[0]["voice"]["n_independent"] == 1 and rows25[0]["voice"]["feeds"] == [["copy.json", "root.json"]])
+
+    # L26 两张面互不依赖 -> 真的两票，不许报红
+    reads26 = {"root.json": (set(), True), "copy.json": (set(), True)}
+    leg("L26 两个独立声音不红", witness(collect(faces25)[0], voice_map(faces25, reads26))[0]
+        == "SAME_BAR_MONEY_FIELDS_AGREE")
+
+    # L27 生产者脚本找不到 = 无法证明它独立，不许它冒充一个独立声音
+    reads27 = {"root.json": (set(), True), "copy.json": (set(), False)}
+    v27, rows27 = witness(collect(faces25)[0], voice_map(faces25, reads27))[:2]
+    leg("L27 无脚本不算独立", v27 == "SIGNED_MONEY_FIELD_SHARED_RULER"
+        and rows27[0]["voice"]["unknown"] == ["copy.json"])
+
+    # L28 decide() 只从已发布行重推 SHARED_RULER（不读文件、不重算）
+    leg("L28 decide 重推共享尺子", decide({"rows": rows25}) == "SIGNED_MONEY_FIELD_SHARED_RULER")
 
     ok = sum(1 for _, c in legs if c)
     for name, c in legs:

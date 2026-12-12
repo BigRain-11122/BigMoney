@@ -64,3 +64,48 @@ un_leg 记账而不会无限重跑；面比输入旧才说 STALE（rc2）→
 - 2026-12-11 实测：上限 13,881,650 / 绑定 159758 / 绑定日 2026-08-17 三面逐字对上（r2807 时
   只有一个声音，后来被刷新补齐）；一手地板 4,103 两面；**signed_capital_cny 1,000,000 与
   invested_notional_cap_cny 5,582,325 仍各只有一个声音**。
+
+
+## r2826 追加：一个尺子几张嘴（判词升级为 SIGNED_MONEY_FIELD_SHARED_RULER）
+
+r2825 把「签字钱字段只有一个印者」变成红，然后给下一轮留的活是「再给 invested_notional_cap_cny
+找一个印者」。本轮去干这件活的第一个动作是**查有没有现成的第二印者**，结果两头都翻案：
+
+1. **扫描器有盲区**：只扫顶层键。`capacity.invested_notional_cap_cny`（capital_yield）和
+   `book.signed_capital_cny`（两张 ceiling 面）这类**书级容器里**的印者整类隐形，于是
+   「有一张面抄了它」被印成「只有一张面在印」——r2825 那条红是扫描器造出来的。递归扫描后
+   ``invested_notional_cap_cny`` 有 2 张嘴、``strict_ceiling_cny`` 有 4 张嘴。
+   （per-name / per-rung 路径带数字下标，是**别的对象**，只披露不参与判词——r2713。）
+2. **「多张嘴」不等于「多个人作证」**：新读数是**嘴数 vs 独立声音数**。独立声音=印者里
+   不 import / 不读其他印者产物的那些面（生产者脚本的代码级引用：``from scripts import X`` /
+   ``import X`` / ``"X.json"``；docstring 里提个名字不算）。
+
+本窗读数（2026-12-11 最新 bar，398 张面扫完）：
+
+| 签字钱字段 | 值 | 嘴数 | 独立声音 | 根 |
+|---|---|---|---|---|
+| ``strict_ceiling_cny`` | 13,881,650 | **4** | **1** | ``etf_book_thin_day_census`` |
+| ``invested_notional_cap_cny`` | 5,582,325 | **2** | **1** | ``etf_book_capital_confirmation`` |
+| ``one_lot_floor_cny`` | 4,103 | 2 | 2 | capacity_ticket ＋ ticket_band（真两票） |
+| ``signed_capital_cny`` | 1,000,000 | 3 | 2 | ticket_band ＋ ceiling_print_fragility |
+
+铁证（不是靠 import 猜的）：
+
+- ``scripts/etf_book_order_capacity_gate.py:180``：``sc, sc_sym, sc_day = TDC.strict_ceiling(rows, pct=PCT)``
+- ``scripts/etf_book_capital_confirmation.py:189``：``sc, sc_sym, sc_day = TDC.strict_ceiling(rows, pct=TDC.PCT)``
+- 两张面印的**就是同一个函数在同一天算出来的同一个数**；``etf_book_capital_yield`` 更直接，
+  ``inputs.capital_face.sha16`` 钉着 capital_confirmation 的面，把它的 capacity 块整块抄走。
+
+所以 r2810/r2825 那句「上限由三张面共同作证」是**假绿灯**：三张嘴，一根尺子。读者看到三个
+一样的数会以为有三次独立计算，实际只有一次。判词因此升到第五个：
+
+- **``SIGNED_MONEY_FIELD_SHARED_RULER``**＝最新 bar 上某个签字钱字段有 ≥2 张嘴，但独立声音 ≤1。
+  check 退出 4（r2766：印了红必须非零退出，否则链永远治不好它）。
+- 优先级：DIVERGES > UNWITNESSED > SHARED_RULER > ONLY_ONE_FACE_PER_BAR > AGREE。
+- 生产者脚本找不到 = 该面进 ``unknown``，不许它冒充一个独立声音（保守方向：宁可红）。
+
+改完之后面自己的自检 28/28（新增 L23 递归可比 / L24 per-name 不冒充书级 / L25 共享尺子=红 /
+L26 两个独立声音不红 / L27 无脚本不算独立 / L28 decide 从已发布行重推）。
+
+**本轮没有做的事**：没有去给任何字段补一个真正的第二印者——那要改别人的面的写手；本轮只把
+「看起来有三票、实际只有一票」这件事变成链看得见的红。

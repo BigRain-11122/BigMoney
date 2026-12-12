@@ -2,39 +2,223 @@
   "face": "etf_book_money_face_witness",
   "script": "scripts/etf_book_money_face_witness.py",
   "evidence_cutoff": "2026-12-11",
-  "question": "同一个 bar、同一本书、同一个口径上，几张面各自印的那几个钱字段，是同一个数吗？",
-  "criterion": "绝对额先舍到整元再比（半个元=同一个钱包，CEILING_EPS=0.5）；比率比 1e-6；日期/席位号逐字。同名键跨书/跨口径禁比（r2713）。",
+  "question": "同一个 bar、同一本书、同一个口径上，几张面各自印的那几个钱字段，是同一个数吗？—— 以及：这些「几张面」里有几个是**各算各的**（r2826 第二问）。",
+  "criterion": "绝对额先舍到整元再比（半个元=同一个钱包，CEILING_EPS=0.5）；比率比 1e-6；日期/席位号逐字。同名键跨书/跨口径禁比（r2713）。声音读数=书级路径上的印者数 vs 其中不 import/不读其他印者产物的根数；per-name/per-rung 路径只披露不判（r2713）。",
   "n_faces_scanned": 398,
   "n_faces_bad": 0,
   "bad_faces": [],
-  "n_groups": 3,
+  "n_groups": 6,
   "n_fields_witnessed": 4,
-  "n_fields_sole": 2,
-  "n_signed_unwitnessed": 2,
-  "unwitnessed_signed": [
+  "n_fields_sole": 7,
+  "n_signed_unwitnessed": 0,
+  "unwitnessed_signed": [],
+  "sole_printers": [],
+  "n_signed_shared_ruler": 2,
+  "shared_ruler_signed": [
     {
       "bar": "2026-12-11",
-      "field": "signed_capital_cny",
-      "book": "-",
-      "caliber": "-",
-      "wallet": "-",
-      "value": 1000000,
-      "sole_printer": "etf_book_ticket_band.json"
+      "field": "strict_ceiling_cny",
+      "value": 13881650,
+      "n_printers": 4,
+      "n_independent": 1,
+      "roots": [
+        "etf_book_thin_day_census.json"
+      ],
+      "feeds": [
+        [
+          "etf_book_capital_confirmation.json",
+          "etf_book_order_capacity_gate.json"
+        ],
+        [
+          "etf_book_capital_confirmation.json",
+          "etf_book_thin_day_census.json"
+        ],
+        [
+          "etf_book_capital_yield.json",
+          "etf_book_capital_confirmation.json"
+        ],
+        [
+          "etf_book_order_capacity_gate.json",
+          "etf_book_thin_day_census.json"
+        ]
+      ],
+      "unknown": []
     },
     {
       "bar": "2026-12-11",
       "field": "invested_notional_cap_cny",
-      "book": "n_hold=5",
-      "caliber": "tail_sessions=120|pct=0.05",
-      "wallet": "wallet1000000",
       "value": 5582325,
-      "sole_printer": "etf_book_capital_confirmation.json"
+      "n_printers": 2,
+      "n_independent": 1,
+      "roots": [
+        "etf_book_capital_confirmation.json"
+      ],
+      "feeds": [
+        [
+          "etf_book_capital_yield.json",
+          "etf_book_capital_confirmation.json"
+        ]
+      ],
+      "unknown": []
     }
   ],
-  "sole_printers": [
-    "etf_book_capital_confirmation.json",
-    "etf_book_ticket_band.json"
+  "voices": [
+    {
+      "bar": "2026-12-11",
+      "field": "invested_notional_cap_cny",
+      "n_printers": 2,
+      "n_independent": 1,
+      "printers": [
+        "etf_book_capital_confirmation.json",
+        "etf_book_capital_yield.json"
+      ],
+      "roots": [
+        "etf_book_capital_confirmation.json"
+      ],
+      "feeds": [
+        [
+          "etf_book_capital_yield.json",
+          "etf_book_capital_confirmation.json"
+        ]
+      ],
+      "unknown": []
+    },
+    {
+      "bar": "2026-12-11",
+      "field": "one_lot_floor_cny",
+      "n_printers": 2,
+      "n_independent": 2,
+      "printers": [
+        "etf_book_capacity_ticket.json",
+        "etf_book_ticket_band.json"
+      ],
+      "roots": [
+        "etf_book_capacity_ticket.json",
+        "etf_book_ticket_band.json"
+      ],
+      "feeds": [],
+      "unknown": []
+    },
+    {
+      "bar": "2026-12-11",
+      "field": "signed_capital_cny",
+      "n_printers": 3,
+      "n_independent": 2,
+      "printers": [
+        "etf_book_ceiling_binding_quality.json",
+        "etf_book_ceiling_print_fragility.json",
+        "etf_book_ticket_band.json"
+      ],
+      "roots": [
+        "etf_book_ceiling_print_fragility.json",
+        "etf_book_ticket_band.json"
+      ],
+      "feeds": [
+        [
+          "etf_book_ceiling_binding_quality.json",
+          "etf_book_ceiling_print_fragility.json"
+        ]
+      ],
+      "unknown": []
+    },
+    {
+      "bar": "2026-12-11",
+      "field": "strict_ceiling_cny",
+      "n_printers": 4,
+      "n_independent": 1,
+      "printers": [
+        "etf_book_capital_confirmation.json",
+        "etf_book_capital_yield.json",
+        "etf_book_order_capacity_gate.json",
+        "etf_book_thin_day_census.json"
+      ],
+      "roots": [
+        "etf_book_thin_day_census.json"
+      ],
+      "feeds": [
+        [
+          "etf_book_capital_confirmation.json",
+          "etf_book_order_capacity_gate.json"
+        ],
+        [
+          "etf_book_capital_confirmation.json",
+          "etf_book_thin_day_census.json"
+        ],
+        [
+          "etf_book_capital_yield.json",
+          "etf_book_capital_confirmation.json"
+        ],
+        [
+          "etf_book_order_capacity_gate.json",
+          "etf_book_thin_day_census.json"
+        ]
+      ],
+      "unknown": []
+    }
   ],
+  "n_sub_object_shapes": 18,
+  "sub_object_printers": {
+    "baseline.names.*.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "baseline.strict_ceiling_binding|strict_ceiling_binding": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "baseline.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "baseline.strict_ceiling_day|strict_ceiling_day": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "checks.*.reading.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_preflight.json"
+    ],
+    "excluded.names.*.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "excluded.strict_ceiling_binding|strict_ceiling_binding": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "excluded.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "excluded.strict_ceiling_day|strict_ceiling_day": [
+      "etf_book_binding_leg_swap.json"
+    ],
+    "expansion.*.k_allow|k_allow": [
+      "etf_book_order_capacity_gate.json"
+    ],
+    "ladder.*.k_allow|k_allow": [
+      "etf_book_capital_confirmation.json"
+    ],
+    "names.*.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_order_capacity_gate.json",
+      "etf_book_thin_day_census.json"
+    ],
+    "peer.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_forward_capacity.json"
+    ],
+    "rungs.*.names.*.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_capacity_ladder.json",
+      "etf_book_ladder_year_axis.json"
+    ],
+    "rungs.*.strict_ceiling_binding|strict_ceiling_binding": [
+      "etf_book_capacity_ladder.json",
+      "etf_book_ladder_year_axis.json"
+    ],
+    "rungs.*.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_capacity_ladder.json",
+      "etf_book_ladder_benchmark_ruler.json",
+      "etf_book_ladder_year_axis.json"
+    ],
+    "rungs.*.strict_ceiling_day|strict_ceiling_day": [
+      "etf_book_capacity_ladder.json",
+      "etf_book_ladder_year_axis.json"
+    ],
+    "rungs_prefix.*.strict_ceiling_cny|strict_ceiling_cny": [
+      "etf_book_ladder_ticket_impact.json"
+    ]
+  },
   "not_comparable_seen": {
     "capital_cny": [
       "etf_book_ceiling_flip_calendar.json",
@@ -69,6 +253,9 @@
       "caliber": "-",
       "wallet": "-",
       "field": "one_lot_floor_cny",
+      "paths": [
+        "one_lot_floor_cny"
+      ],
       "faces": [
         "etf_book_capacity_ticket.json",
         "etf_book_ticket_band.json"
@@ -78,7 +265,17 @@
         4103
       ],
       "max_gap": 0.0,
-      "status": "AGREE"
+      "status": "AGREE",
+      "voice": {
+        "n_printers": 2,
+        "n_independent": 2,
+        "roots": [
+          "etf_book_capacity_ticket.json",
+          "etf_book_ticket_band.json"
+        ],
+        "feeds": [],
+        "unknown": []
+      }
     },
     {
       "bar": "2026-12-11",
@@ -86,6 +283,9 @@
       "caliber": "-",
       "wallet": "-",
       "field": "signed_capital_cny",
+      "paths": [
+        "signed_capital_cny"
+      ],
       "faces": [
         "etf_book_ticket_band.json"
       ],
@@ -93,7 +293,164 @@
         1000000
       ],
       "max_gap": 0.0,
-      "status": "SOLE"
+      "status": "SOLE",
+      "voice": {
+        "n_printers": 3,
+        "n_independent": 2,
+        "roots": [
+          "etf_book_ceiling_print_fragility.json",
+          "etf_book_ticket_band.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_ceiling_binding_quality.json",
+            "etf_book_ceiling_print_fragility.json"
+          ]
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "bar": "2026-12-11",
+      "book": "book-keys:cash_panel_close_pct,cash_panel_date,cash_yield,equity_maxdd,equity_turnover,equity_yield,equity_yield_lag0,k_now,signed_nav_cny",
+      "caliber": "-",
+      "wallet": "-",
+      "field": "strict_ceiling_cny",
+      "paths": [
+        "capacity.strict_ceiling_cny"
+      ],
+      "faces": [
+        "etf_book_capital_yield.json"
+      ],
+      "values": [
+        13881650
+      ],
+      "max_gap": 0.0,
+      "status": "SOLE",
+      "voice": {
+        "n_printers": 4,
+        "n_independent": 1,
+        "roots": [
+          "etf_book_thin_day_census.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_order_capacity_gate.json"
+          ],
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_thin_day_census.json"
+          ],
+          [
+            "etf_book_capital_yield.json",
+            "etf_book_capital_confirmation.json"
+          ],
+          [
+            "etf_book_order_capacity_gate.json",
+            "etf_book_thin_day_census.json"
+          ]
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "bar": "2026-12-11",
+      "book": "book-keys:cash_panel_close_pct,cash_panel_date,cash_yield,equity_maxdd,equity_turnover,equity_yield,equity_yield_lag0,k_now,signed_nav_cny",
+      "caliber": "-",
+      "wallet": "wallet1000000",
+      "field": "invested_notional_cap_cny",
+      "paths": [
+        "capacity.invested_notional_cap_cny"
+      ],
+      "faces": [
+        "etf_book_capital_yield.json"
+      ],
+      "values": [
+        5582325
+      ],
+      "max_gap": 0.0,
+      "status": "SOLE",
+      "voice": {
+        "n_printers": 2,
+        "n_independent": 1,
+        "roots": [
+          "etf_book_capital_confirmation.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_capital_yield.json",
+            "etf_book_capital_confirmation.json"
+          ]
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "bar": "2026-12-11",
+      "book": "n_hold=5",
+      "caliber": "pct=0.05",
+      "wallet": "-",
+      "field": "signed_capital_cny",
+      "paths": [
+        "book.signed_capital_cny"
+      ],
+      "faces": [
+        "etf_book_ceiling_binding_quality.json"
+      ],
+      "values": [
+        1000000
+      ],
+      "max_gap": 0.0,
+      "status": "SOLE",
+      "voice": {
+        "n_printers": 3,
+        "n_independent": 2,
+        "roots": [
+          "etf_book_ceiling_print_fragility.json",
+          "etf_book_ticket_band.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_ceiling_binding_quality.json",
+            "etf_book_ceiling_print_fragility.json"
+          ]
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "bar": "2026-12-11",
+      "book": "n_hold=5",
+      "caliber": "tail_sessions=120|pct=0.05",
+      "wallet": "-",
+      "field": "signed_capital_cny",
+      "paths": [
+        "book.signed_capital_cny"
+      ],
+      "faces": [
+        "etf_book_ceiling_print_fragility.json"
+      ],
+      "values": [
+        1000000
+      ],
+      "max_gap": 0.0,
+      "status": "SOLE",
+      "voice": {
+        "n_printers": 3,
+        "n_independent": 2,
+        "roots": [
+          "etf_book_ceiling_print_fragility.json",
+          "etf_book_ticket_band.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_ceiling_binding_quality.json",
+            "etf_book_ceiling_print_fragility.json"
+          ]
+        ],
+        "unknown": []
+      }
     },
     {
       "bar": "2026-12-11",
@@ -101,6 +458,9 @@
       "caliber": "tail_sessions=120|pct=0.05",
       "wallet": "-",
       "field": "strict_ceiling_binding",
+      "paths": [
+        "strict_ceiling_binding"
+      ],
       "faces": [
         "etf_book_capital_confirmation.json",
         "etf_book_order_capacity_gate.json",
@@ -112,7 +472,29 @@
         "159758"
       ],
       "max_gap": 0.0,
-      "status": "AGREE"
+      "status": "AGREE",
+      "voice": {
+        "n_printers": 3,
+        "n_independent": 1,
+        "roots": [
+          "etf_book_thin_day_census.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_order_capacity_gate.json"
+          ],
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_thin_day_census.json"
+          ],
+          [
+            "etf_book_order_capacity_gate.json",
+            "etf_book_thin_day_census.json"
+          ]
+        ],
+        "unknown": []
+      }
     },
     {
       "bar": "2026-12-11",
@@ -120,6 +502,9 @@
       "caliber": "tail_sessions=120|pct=0.05",
       "wallet": "-",
       "field": "strict_ceiling_cny",
+      "paths": [
+        "strict_ceiling_cny"
+      ],
       "faces": [
         "etf_book_capital_confirmation.json",
         "etf_book_order_capacity_gate.json",
@@ -131,7 +516,33 @@
         13881650
       ],
       "max_gap": 0.0,
-      "status": "AGREE"
+      "status": "AGREE",
+      "voice": {
+        "n_printers": 4,
+        "n_independent": 1,
+        "roots": [
+          "etf_book_thin_day_census.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_order_capacity_gate.json"
+          ],
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_thin_day_census.json"
+          ],
+          [
+            "etf_book_capital_yield.json",
+            "etf_book_capital_confirmation.json"
+          ],
+          [
+            "etf_book_order_capacity_gate.json",
+            "etf_book_thin_day_census.json"
+          ]
+        ],
+        "unknown": []
+      }
     },
     {
       "bar": "2026-12-11",
@@ -139,6 +550,9 @@
       "caliber": "tail_sessions=120|pct=0.05",
       "wallet": "-",
       "field": "strict_ceiling_day",
+      "paths": [
+        "strict_ceiling_day"
+      ],
       "faces": [
         "etf_book_capital_confirmation.json",
         "etf_book_order_capacity_gate.json",
@@ -150,7 +564,29 @@
         "2026-08-17"
       ],
       "max_gap": 0.0,
-      "status": "AGREE"
+      "status": "AGREE",
+      "voice": {
+        "n_printers": 3,
+        "n_independent": 1,
+        "roots": [
+          "etf_book_thin_day_census.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_order_capacity_gate.json"
+          ],
+          [
+            "etf_book_capital_confirmation.json",
+            "etf_book_thin_day_census.json"
+          ],
+          [
+            "etf_book_order_capacity_gate.json",
+            "etf_book_thin_day_census.json"
+          ]
+        ],
+        "unknown": []
+      }
     },
     {
       "bar": "2026-12-11",
@@ -158,6 +594,9 @@
       "caliber": "tail_sessions=120|pct=0.05",
       "wallet": "wallet1000000",
       "field": "invested_notional_cap_cny",
+      "paths": [
+        "invested_notional_cap_cny"
+      ],
       "faces": [
         "etf_book_capital_confirmation.json"
       ],
@@ -165,10 +604,51 @@
         5582325
       ],
       "max_gap": 0.0,
-      "status": "SOLE"
+      "status": "SOLE",
+      "voice": {
+        "n_printers": 2,
+        "n_independent": 1,
+        "roots": [
+          "etf_book_capital_confirmation.json"
+        ],
+        "feeds": [
+          [
+            "etf_book_capital_yield.json",
+            "etf_book_capital_confirmation.json"
+          ]
+        ],
+        "unknown": []
+      }
+    },
+    {
+      "bar": "2026-12-11",
+      "book": "n_hold=5",
+      "caliber": "tail_sessions=120|pct=0.05",
+      "wallet": "wallet1000000",
+      "field": "k_allow",
+      "paths": [
+        "signed_proposal.k_allow"
+      ],
+      "faces": [
+        "etf_book_capital_confirmation.json"
+      ],
+      "values": [
+        5.582325
+      ],
+      "max_gap": 0.0,
+      "status": "SOLE",
+      "voice": {
+        "n_printers": 1,
+        "n_independent": 1,
+        "roots": [
+          "etf_book_capital_confirmation.json"
+        ],
+        "feeds": [],
+        "unknown": []
+      }
     }
   ],
   "divergences": [],
-  "verdict": "SIGNED_MONEY_FIELD_UNWITNESSED",
-  "sentence": "2026-12-11 这根最新 bar 上，2 个签字钱字段没有第二个声音：signed_capital_cny=1000000（只有 etf_book_ticket_band.json 在印）；invested_notional_cap_cny=5582325（只有 etf_book_capital_confirmation.json 在印） —— 读者要签的就是这几个数，而除它自己以外没人复读过。"
+  "verdict": "SIGNED_MONEY_FIELD_SHARED_RULER",
+  "sentence": "2026-12-11 这根最新 bar 上，2 个签字钱字段看着有好几张面在印，其实只有一把尺子：strict_ceiling_cny=13881650（4 张嘴，独立声音 1：根=etf_book_thin_day_census.json）；invested_notional_cap_cny=5582325（2 张嘴，独立声音 1：根=etf_book_capital_confirmation.json） —— 下游面 import 了根那张面，读者看到的是同一个声音传了几张嘴，不是几次独立计算。"
 }

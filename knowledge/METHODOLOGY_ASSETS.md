@@ -18936,3 +18936,18 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
   面停在旧 bar 而链看不见。口径律：**只追最新 bar**——旧 bar 的单声是归档事实，每天重报不产生新信息。
   How：写任何判定面，先问三句——绿判词里有没有「没人作证」被算成一致？红分支退出码是不是 0？
   它会不会在面子变旧时自己说 STALE？正身=qa/money-face-signed-unwitnessed-r2825.md。
+
+- 增量（2026-12-12 r2826 bm-c · 本族第六发 · 声音侧）：r2825 把「签字钱字段只有一张面在印」变成红，并留下 next
+  「给 `invested_notional_cap_cny` 找第二个印者」。本轮去干这件活之前先查有没有现成的第二印者，结果两头都翻：
+  ①**扫描器只扫顶层键**，`capacity.invested_notional_cap_cny` / `book.signed_capital_cny` 这类书级容器里的印者
+  整类隐形 →「有面抄了它」被印成「只有一张面在印」，**那条红是仪器造的**（r1850 的镜像：自检只重算自己，
+  扫描器只看见自己看得见的那一层）；②递归之后嘴数对了，但**多张嘴 ≠ 多个证人**——上限 13,881,650 有 4 张嘴，
+  独立声音只有 1（`order_capacity_gate:180` 与 `capital_confirmation:189` 都直接调 `TDC.strict_ceiling(rows,pct=...)`，
+  `capital_yield` 还钉着 sha16 整块抄 capacity），r2810/r2825 的「三面共证」是假绿灯。
+  正法三条：①递归扫 + 书级容器白名单（`book/capacity/...`）与带下标的子对象（`names.*`/`rungs.*`）分开，
+  子对象只披露不判（r2713：同名键在不同对象上是两个数）；②**独立声音=生产者代码里不引用其他印者的那些面**
+  （只认 `from scripts import X`/`import X`/`"X.json"`，docstring 提名字不算），新判词 `SHARED_RULER` + rc4；
+  ③生产者脚本找不到 = 进 `unknown` 桶、不许冒充独立声音（宁可红）。
+  **更快判据**：看到「N 张面都说同一个数」，先问这 N 张面里有没有一张 import 了另一张；没有代码依赖图，
+  「一致」只说明它们读的是同一份上游。How：任何「多路口径一致」的结论，先把印者换成声音，再谈一致。
+  正身=qa/money-face-shared-ruler-r2826.md。
