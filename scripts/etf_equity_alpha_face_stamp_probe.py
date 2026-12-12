@@ -62,8 +62,34 @@ def verdict(face: dict, cap: dict | None) -> dict:
 
     if not stamps:
         word = "FACE_HAS_NO_STAMP"
+        why = (
+            "the equity-alpha face publishes no evidence_cutoff/generated field, "
+            "so scripts/etf_book_capital_yield.py cross_check() cannot tell "
+            "'panel advanced one bar' from 'the arithmetic regressed'; it "
+            "compares the two numbers first and prints INPUT_DRIFT (CHECK FAILED). "
+            "r1934: a moved cutoff must shout CUTOFF_DIFFERS; r2605: a publisher "
+            "with no cutoff field must read STALE_PANEL, never CHECK FAILED."
+        )
+        prescription = [
+            "etf_equity_alpha.py: stamp the written face with its panel session",
+            "etf_book_capital_yield.py check(): test the input fingerprints BEFORE "
+            "the numeric drifts, so a rebuilt input reads STALE and the chain pays "
+            "its own 0.1s rebuild",
+        ]
     else:
         word = "FACE_IS_STAMPED"
+        # r2813: the stamp exists; what the reader now needs is whether the two faces
+        # agree on the number, so the evidence file never repeats a fix that is already in.
+        why = (
+            "the face is stamped with the session it ends on; the downstream check can "
+            "now name a moved bar (STALE) instead of printing INPUT_DRIFT. The drift "
+            "printed above is the live gap between the rebuilt equity arm and the "
+            "published capital-yield face -- 0.0 means the rebuild already caught up."
+        )
+        prescription = [
+            "none: keep the stamp deterministic (no wall-clock field, or every "
+            "downstream copy would read stale without a bar moving)",
+        ]
     return {
         "verdict": word,
         "stamp_fields_present": stamps,
@@ -71,20 +97,8 @@ def verdict(face: dict, cap: dict | None) -> dict:
         "capital_yield_published_equity_yield": published,
         "drift_lag1_minus_published": drift,
         "capital_yield_evidence_cutoff": cap_cutoff,
-        "why": (
-            "the equity-alpha face publishes no evidence_cutoff/generated field, "
-            "so scripts/etf_book_capital_yield.py cross_check() cannot tell "
-            "'panel advanced one bar' from 'the arithmetic regressed'; it "
-            "compares the two numbers first and prints INPUT_DRIFT (CHECK FAILED). "
-            "r1934: a moved cutoff must shout CUTOFF_DIFFERS; r2605: a publisher "
-            "with no cutoff field must read STALE_PANEL, never CHECK FAILED."
-        ),
-        "prescription": [
-            "etf_equity_alpha.py: add evidence_cutoff + generated to the written face",
-            "etf_book_capital_yield.py cross_check(): test the cutoff pair BEFORE "
-            "the numeric drifts, and when the input face has no cutoff field "
-            "return STALE_PANEL instead of INPUT_DRIFT",
-        ],
+        "why": why,
+        "prescription": prescription,
     }
 
 

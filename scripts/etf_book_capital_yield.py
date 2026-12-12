@@ -190,6 +190,7 @@ def load_equity(path=EQ_FACE):
         return None, "EQUITY_ARM_HAS_NO_CAGR"
     return {"cagr_lag1": lag1, "cagr_lag0": lag0,
             "turnover": run.get("turnover"), "maxdd": run.get("maxdd"),
+            "evidence_cutoff": d.get("evidence_cutoff"),
             "label": run.get("label")}, None
 
 
@@ -346,6 +347,15 @@ def cross_check(out, cap=None, eq=None, cash=None):
     if cap is None or eq is None or cash is None:
         return "INPUT_MISSING", {}
 
+    # r2813 (r1934/r2605): judge the bar before the numbers. When the ceiling's panel
+    # advances one bar the ladder is expected to move with it; printing INPUT_DRIFT
+    # (CHECK FAILED) here hid the staleness from the chain's repair rule, which only
+    # pays a rebuild when the probe says STALE -- so this leg stayed red across rounds
+    # while its own 0.1s rebuild would have healed it.
+    if cap.get("evidence_cutoff") != out.get("evidence_cutoff"):
+        return "CUTOFF_DIFFERS", {"face": out.get("evidence_cutoff"),
+                                  "input": cap.get("evidence_cutoff")}
+
     ceiling = float(cap["strict_ceiling_cny"])
     k_now = float((cap.get("book") or {})["k_now"])
     if abs(ceiling - float(out["capacity"]["strict_ceiling_cny"])) > DRIFT_ABS_CNY:
@@ -365,9 +375,6 @@ def cross_check(out, cap=None, eq=None, cash=None):
         return "INPUT_DRIFT", {"field": "cash_yield",
                                "published": out["book"]["cash_yield"],
                                "recomputed": float(cash["close_frac"])}
-    if cap.get("evidence_cutoff") != out.get("evidence_cutoff"):
-        return "CUTOFF_DIFFERS", {"face": out.get("evidence_cutoff"),
-                                  "input": cap.get("evidence_cutoff")}
 
     # every rung must re-derive from the identity, not from the published table
     cash_y = float(cash["close_frac"])
@@ -535,11 +542,10 @@ def check():
     cap, _ = load_cap()
     eq, _ = load_equity()
     cash, _ = load_cash()
-    st, detail = cross_check(out, cap, eq, cash)
-    if st != "MATCH":
-        print("CHECK FAILED: %s %s" % (st, json.dumps(detail, ensure_ascii=False)), flush=True)
-        return 1
-    # input fingerprints: a face whose inputs moved is stale, not wrong
+    # r2813 (r2766 family): fingerprints BEFORE the arithmetic. A face whose inputs were
+    # rebuilt by another round is stale, not wrong -- and the chain pays the rebuild only
+    # when the probe says STALE (run_leg greps for the word), so judging the numbers first
+    # kept this leg red across rounds while its own 0.1s rebuild would have healed it.
     stale = []
     for key, path in (("capital_face", CAP_FACE), ("equity_face", EQ_FACE), ("cash_panel", CASH_PANEL)):
         rec = (out.get("inputs") or {}).get(key) or {}
@@ -547,6 +553,10 @@ def check():
             stale.append(key)
     if stale:
         print("CHECK STALE: inputs moved -> %s" % ",".join(stale), flush=True)
+        return 1
+    st, detail = cross_check(out, cap, eq, cash)
+    if st != "MATCH":
+        print("CHECK FAILED: %s %s" % (st, json.dumps(detail, ensure_ascii=False)), flush=True)
         return 1
     print("CHECK OK (MATCH)  verdict=%s  rungs=%d" % (out.get("verdict"), len(out.get("ladder") or [])), flush=True)
     return 0
@@ -664,6 +674,32 @@ def selftest():
     cap3 = json.loads(json.dumps(cap))
     cap3["evidence_cutoff"] = "d2"
     leg("L13 stale bar", cross_check(o, cap3, eq, csh)[0] == "CUTOFF_DIFFERS")
+    # r2813: a face that is BOTH on another bar and numerically different must read
+    # CUTOFF_DIFFERS. Judging the numbers first is what printed INPUT_DRIFT (CHECK FAILED)
+    # and kept the chain's repair rule from ever paying the rebuild.
+    cap4 = json.loads(json.dumps(cap))
+    cap4["evidence_cutoff"] = "d2"
+    cap4["strict_ceiling_cny"] = sc + 5.0
+    leg("L13 stale bar wins over drift", cross_check(o, cap4, eq, csh)[0] == "CUTOFF_DIFFERS")
+    # and the equity reader must carry the session the face was cut at, or the consumer
+    # cannot tell a moved bar from a moved number (r2605).  Pinned on a synth face so the
+    # leg does not depend on whether the live producer has stamped yet.
+    import tempfile
+    _td = tempfile.mkdtemp()
+    try:
+        _p = os.path.join(_td, "eq.json")
+        with open(_p, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"evidence_cutoff": "2026-12-11",
+                       "runs": [{"label": "equity_only", "cagr": 0.12,
+                                 "caliber": {"entry_lag1_cagr": 0.11}}]}, fh)
+        _got, _ = load_equity(_p)
+        leg("L13 equity reader carries its bar", (_got or {}).get("evidence_cutoff") == "2026-12-11")
+    finally:
+        try:
+            os.remove(os.path.join(_td, "eq.json"))
+            os.rmdir(_td)
+        except Exception:
+            pass
 
     # L14 a ladder rung that does not re-derive is caught
     o2 = json.loads(json.dumps(o))

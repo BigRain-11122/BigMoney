@@ -18497,6 +18497,15 @@ def _finish() -> int:
             # repo quote goes red here instead of silently moving the yield curve.
             ("the capital yield face prices what a yuan earns at every wallet size",
              [sys.executable, "scripts/etf_book_capital_yield.py", "check"]),
+            # r2813: the check above can only speak when its inputs are the ones it was
+            # priced on. It used to compare the numbers first, so a face rebuilt by another
+            # round printed INPUT_DRIFT (CHECK FAILED) instead of STALE -- and the chain's
+            # repair rule (which greps for "stale") never paid the 0.1s rebuild, leaving
+            # the red on the board across rounds (r2766 family). This leg pins the two
+            # ordering contracts: fingerprints before arithmetic, and a moved bar judged
+            # before the numbers it moved.
+            ("the capital yield check calls a moved input stale, not a regression",
+             [sys.executable, "scripts/etf_book_capital_yield.py", "selftest"]),
             # r2808: the ceiling legs above all print the same number and none of them says
             # which print it sits on. This leg re-derives the per-name floors and the
             # leave-one-out move off the ticket + tape, so a drifted panel (or a verdict that

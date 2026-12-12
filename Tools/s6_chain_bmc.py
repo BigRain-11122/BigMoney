@@ -186,6 +186,16 @@ LEGS = [
      ["python", "scripts/etf_book_order_capacity_gate.py", "check"],
      ["python", "scripts/etf_book_order_capacity_gate.py", "run"]),
     # r2697: the expansion table answers "what fraction of the book", not "how many yuan".
+    # r1797: the equity/bond sleeve split face quotes the 9% headline every downstream
+    # reader (CEO page, order card) starts from, and it is the second copy of the same
+    # leg chain -- so it carried the same one-day bulge unread. This leg re-prices all
+    # four decision arms on both calibers; printed keys stay on the lag0 arm.
+    # r2813 (r2766): this producer sat 3,300 lines AFTER its consumers (capital_confirmation,
+    # capital_yield), so inside every single chain run the consumer judged yesterday's
+    # equity face and printed INPUT_DRIFT; the repair rule only pays a rebuild on STALE, so
+    # the red outlived every round. The producer now runs before the legs that read it.
+    # Cost: ~309s, unchanged -- the same work just happens at the right position.
+    ("etf_equity_alpha", ["python", "scripts/etf_equity_alpha.py", "run"]),
     # This gate is the pre-trade confirmation: signed capital vs the strict ceiling, the
     # invested-notional cap (ceiling x k_now) that no wallet size can exceed, the cash that
     # every yuan above the ceiling becomes, and the whole-lot executable grid at the weight
@@ -3492,11 +3502,6 @@ LEGS = [
      ["python", "scripts/etf_book_rebal_adoption.py", "refresh"]),
     ("rebal_adoption",
      ["python", "scripts/etf_book_rebal_adoption.py", "check"]),
-    # r1797: the equity/bond sleeve split face quotes the 9% headline every downstream
-    # reader (CEO page, order card) starts from, and it is the second copy of the same
-    # leg chain -- so it carried the same one-day bulge unread. This leg re-prices all
-    # four decision arms on both calibers; printed keys stay on the lag0 arm.
-    ("etf_equity_alpha", ["python", "scripts/etf_equity_alpha.py", "run"]),
     # r1841: the vote face answered "would the advisory rule admit seven readings?" and
     # the seven were then read as seven things. Five of them live inside ONE knob face
     # and one pair is the same two numbers under two different names, so a supply list

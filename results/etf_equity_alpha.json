@@ -1,8 +1,9 @@
 {
  "cell": "N5_R20_10bp",
  "execution": "decision at close t, execute at open t+1, hold to next open",
+ "evidence_cutoff": "2026-12-11",
  "universe_class_counts": {
-  "equity": 1505,
+  "equity": 1506,
   "money": 59,
   "bond": 50,
   "commodity": 42,
@@ -11,7 +12,7 @@
  "runs": [
   {
    "label": "all_classes",
-   "years": 6.93,
+   "years": 6.94,
    "start_level": 1.0106,
    "cagr": 0.0853,
    "vol": 0.1024,
@@ -20,12 +21,12 @@
    "worst_year": -0.0117,
    "neg_years": 1,
    "worst_month": -0.0496,
-   "pos_months_pct": 0.651,
+   "pos_months_pct": 0.663,
    "cagr_is": 0.045,
    "sharpe_is": 0.486,
    "maxdd_is": -0.1254,
-   "cagr_oos": 0.1432,
-   "sharpe_oos": 1.471,
+   "cagr_oos": 0.1431,
+   "sharpe_oos": 1.47,
    "maxdd_oos": -0.0913,
    "turnover": 1.25,
    "caliber": {
@@ -39,9 +40,9 @@
   },
   {
    "label": "equity_only",
-   "years": 6.93,
+   "years": 6.94,
    "start_level": 1.0108,
-   "cagr": 0.1286,
+   "cagr": 0.1285,
    "vol": 0.176,
    "sharpe": 0.803,
    "maxdd": -0.2715,
@@ -52,15 +53,15 @@
    "cagr_is": 0.1072,
    "sharpe_is": 0.658,
    "maxdd_is": -0.2715,
-   "cagr_oos": 0.1595,
-   "sharpe_oos": 1.046,
+   "cagr_oos": 0.1592,
+   "sharpe_oos": 1.045,
    "maxdd_oos": -0.174,
    "turnover": 1.56,
-   "n_cols": 1505,
+   "n_cols": 1506,
    "caliber": {
-    "entry_lag0_cagr": 0.1286,
-    "entry_lag1_cagr": 0.1234,
-    "entry_lag1_sharpe": 0.772,
+    "entry_lag0_cagr": 0.1285,
+    "entry_lag1_cagr": 0.1233,
+    "entry_lag1_sharpe": 0.771,
     "entry_lag1_maxdd": -0.2864,
     "cagr_penalty_pp": 0.52,
     "turnover_lag1": 1.56
@@ -68,11 +69,11 @@
   },
   {
    "label": "equity_only_ew_bench",
-   "years": 6.93,
+   "years": 6.94,
    "start_level": 0.9999,
-   "cagr": 0.0331,
+   "cagr": 0.0312,
    "vol": 0.2095,
-   "sharpe": 0.267,
+   "sharpe": 0.257,
    "maxdd": -0.4122,
    "worst_year": -0.1759,
    "neg_years": 3,
@@ -81,17 +82,17 @@
    "cagr_is": -0.0038,
    "sharpe_is": 0.08,
    "maxdd_is": -0.3333,
-   "cagr_oos": 0.0879,
-   "sharpe_oos": 0.505,
+   "cagr_oos": 0.0831,
+   "sharpe_oos": 0.484,
    "maxdd_oos": -0.2695
   },
   {
    "label": "bond_money_only",
-   "years": 6.93,
+   "years": 6.94,
    "start_level": 0.9991,
-   "cagr": 0.0006,
+   "cagr": 0.0007,
    "vol": 0.0116,
-   "sharpe": 0.064,
+   "sharpe": 0.07,
    "maxdd": -0.0165,
    "worst_year": -0.0103,
    "neg_years": 3,
@@ -100,46 +101,46 @@
    "cagr_is": -0.0005,
    "sharpe_is": -0.092,
    "maxdd_is": -0.0107,
-   "cagr_oos": 0.0021,
-   "sharpe_oos": 0.14,
+   "cagr_oos": 0.0022,
+   "sharpe_oos": 0.15,
    "maxdd_oos": -0.0165,
    "turnover": 0.8,
    "n_cols": 109,
    "caliber": {
-    "entry_lag0_cagr": 0.0006,
+    "entry_lag0_cagr": 0.0007,
     "entry_lag1_cagr": 0.0006,
-    "entry_lag1_sharpe": 0.057,
+    "entry_lag1_sharpe": 0.063,
     "entry_lag1_maxdd": -0.0178,
-    "cagr_penalty_pp": 0.0,
+    "cagr_penalty_pp": 0.01,
     "turnover_lag1": 0.8
    }
   },
   {
    "label": "bond_money_only_ew_bench",
-   "years": 6.93,
+   "years": 6.94,
    "start_level": 0.9999,
-   "cagr": 0.0119,
+   "cagr": 0.0118,
    "vol": 0.0145,
-   "sharpe": 0.855,
+   "sharpe": 0.85,
    "maxdd": -0.0386,
-   "worst_year": -0.0032,
+   "worst_year": -0.0037,
    "neg_years": 2,
    "worst_month": -0.0183,
    "pos_months_pct": 0.614,
    "cagr_is": 0.0082,
    "sharpe_is": 1.389,
    "maxdd_is": -0.0119,
-   "cagr_oos": 0.0171,
-   "sharpe_oos": 0.847,
+   "cagr_oos": 0.0169,
+   "sharpe_oos": 0.838,
    "maxdd_oos": -0.0386
   },
   {
    "label": "no_bond_equity_mix",
-   "years": 6.93,
+   "years": 6.94,
    "start_level": 1.0108,
-   "cagr": 0.1575,
-   "vol": 0.1635,
-   "sharpe": 1.013,
+   "cagr": 0.1574,
+   "vol": 0.1634,
+   "sharpe": 1.012,
    "maxdd": -0.1577,
    "worst_year": 0.0233,
    "neg_years": 0,
@@ -148,44 +149,44 @@
    "cagr_is": 0.1112,
    "sharpe_is": 0.735,
    "maxdd_is": -0.1418,
-   "cagr_oos": 0.2239,
-   "sharpe_oos": 1.421,
+   "cagr_oos": 0.2235,
+   "sharpe_oos": 1.419,
    "maxdd_oos": -0.1577,
    "turnover": 1.51,
-   "n_cols": 1549,
+   "n_cols": 1550,
    "caliber": {
-    "entry_lag0_cagr": 0.1575,
-    "entry_lag1_cagr": 0.1534,
-    "entry_lag1_sharpe": 0.982,
+    "entry_lag0_cagr": 0.1574,
+    "entry_lag1_cagr": 0.1532,
+    "entry_lag1_sharpe": 0.981,
     "entry_lag1_maxdd": -0.1623,
-    "cagr_penalty_pp": 0.41,
+    "cagr_penalty_pp": 0.42,
     "turnover_lag1": 1.51
    }
   },
   {
    "label": "no_bond_equity_mix_ew_bench",
-   "years": 6.93,
+   "years": 6.94,
    "start_level": 1.0011,
-   "cagr": 0.0356,
+   "cagr": 0.0336,
    "vol": 0.2029,
-   "sharpe": 0.281,
+   "sharpe": 0.271,
    "maxdd": -0.3951,
-   "worst_year": -0.1634,
+   "worst_year": -0.1689,
    "neg_years": 3,
    "worst_month": -0.1118,
    "pos_months_pct": 0.506,
    "cagr_is": -0.0005,
    "sharpe_is": 0.093,
    "maxdd_is": -0.316,
-   "cagr_oos": 0.089,
-   "sharpe_oos": 0.514,
+   "cagr_oos": 0.0841,
+   "sharpe_oos": 0.492,
    "maxdd_oos": -0.2708
   }
  ],
  "attribution": {
   "gross_cum_log_by_class": {
    "equity": 0.4161,
-   "bond": 0.0642,
+   "bond": 0.0644,
    "money": 0.0145,
    "commodity": 0.2241,
    "convertible": 0.0017,
@@ -200,7 +201,7 @@
    "unclassified": 0.0
   },
   "cost_drag_cum": 0.1066,
-  "bars": 1681
+  "bars": 1682
  },
  "mixes_note": "weight by class at each rebalance",
  "book_shape": {
@@ -217,7 +218,7 @@
   "2023": 0.0273,
   "2024": 0.0792,
   "2025": 0.3634,
-  "2026": 0.0064
+  "2026": 0.0066
  },
  "yearly_gross_by_class": {
   "2020": {
@@ -270,7 +271,7 @@
   },
   "2026": {
    "equity": 0.0066,
-   "bond": 0.0142,
+   "bond": 0.0143,
    "money": 0.0029,
    "commodity": 0.0,
    "convertible": 0.0,
@@ -287,10 +288,10 @@
   "penalty_pp_by_arm": {
    "all_classes": 1.53,
    "equity_only": 0.52,
-   "bond_money_only": 0.0,
-   "no_bond_equity_mix": 0.41
+   "bond_money_only": 0.01,
+   "no_bond_equity_mix": 0.42
   },
-  "sign_stable": false,
-  "verdict": "PENALTY_NOT_SIGN_STABLE"
+  "sign_stable": true,
+  "verdict": "CALIBER_COSTS_MONEY"
  }
 }

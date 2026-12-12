@@ -394,6 +394,12 @@ def main():
     score_all = E.build_score(close, amt, feats)
     out = {"cell": "N%d_R%d_%dbp" % (N_HOLD, REBAL, COST * 1e4),
            "execution": "decision at close t, execute at open t+1, hold to next open",
+           # r2813 (r1934/r2605): the session this face ends on. A reader re-deriving from
+           # this face needs to tell "the panel advanced one bar" from "the arithmetic
+           # moved"; without a stamp all it can see is that the bytes changed. Deliberately
+           # no wall-clock `generated`: that would move the sha16 fingerprint on every
+           # re-run and mark every downstream copy stale without a single bar advancing.
+           "evidence_cutoff": str(pd.Timestamp(close.index.max()).date()),
            "universe_class_counts": {k: int(v) for k, v in cls.value_counts().items()},
            "runs": [], "attribution": {}, "mixes_note": "weight by class at each rebalance"}
 
