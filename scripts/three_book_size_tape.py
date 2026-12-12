@@ -450,9 +450,12 @@ def check(quiet: bool = False) -> int:
         print("CHECK FAILED: cannot re-derive (%s)" % exc)
         return 2
     if old.get("evidence_cutoff") != live.get("evidence_cutoff"):
+        # r2822: this used to print STALE_PANEL and exit 0, so no chain leg could ever
+        # pay it -- run_leg's contract is the word AND a non-zero exit (r2766), and the
+        # face sat three bars behind (12-07 vs 12-11) while the smoke read rc0 as a pass.
         print("STALE_PANEL: face cutoff %s, live cutoff %s (chain will refresh)"
               % (old.get("evidence_cutoff"), live.get("evidence_cutoff")))
-        return 0
+        return 2
     bad = []
     if old.get("verdict", {}).get("word") != live["verdict"]["word"]:
         bad.append("verdict %r != %r" % (old.get("verdict", {}).get("word"), live["verdict"]["word"]))
@@ -605,6 +608,19 @@ def selftest() -> int:
     # 10 滚动臂暖机不参与比较（common < 全窗）
     leg("滚动臂暖机丢弃 ≥60 bar", snap["window"]["warmup_dropped"] >= WIN,
         "dropped=%d" % snap["window"]["warmup_dropped"])
+
+    # 11 r2822: STALE 必须是「词 + 非零退出」两件套（r2766）。旧版 return 0，链的
+    # run_leg 只认 stale 字样 + rc!=0，于是这面三根 bar 没有任何腿付得起刷新。
+    # 用一个假的 derive 只动 cutoff，把那条分支钉死，不重算 54s 的整个面。
+    _real_derive = globals()["derive"]
+    _face_on_disk = os.path.exists(FACE)
+    try:
+        globals()["derive"] = lambda: {"evidence_cutoff": "1999-01-01"}
+        _rc_stale = check(quiet=True)
+    finally:
+        globals()["derive"] = _real_derive
+    leg("面板推进时 check 以非零退出（链才付得起刷新）",
+        _face_on_disk and _rc_stale == 2, "face=%s rc=%r" % (_face_on_disk, _rc_stale))
 
     bad = [n for n, ok, _ in legs if not ok]
     for name, ok, detail in legs:

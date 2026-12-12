@@ -18914,3 +18914,12 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
 - 两枚自捕值得抄走：(a) **`main(argv)` 有两种约定会互相冒充**——`argparse` 收「不含程序名」，而手写 `main(argv)` 里 `argv[1:]` 收「含程序名」。自检腿少写一个程序名，就从「返回 0 的读腿」变成「起全链的写腿」（本轮自检挂满 5 分钟正是这么来的，腿里现在显式传 `s6_chain_bma.py`）。(b) 锁腿的判据不能写「锁文件不存在」——任何一次被杀都会让它永久红（r1850 族），要写「锁**字节**没变」：死会话留下的锁是**接管场景**，不是这条腿的事。
 - 为什么这次值得升成资产：同一族在本仓已三发（`etf_book_underwater` r2782、`supply_candidate_face`、本轮 `etf_book_day_delta`），全队第三发（`s6_chain_bma`）。一条可复用的检查：**任何「读/查/看」的词，先用前后哈希证明它没写盘；任何「未知词」，先证明它 rc2 而不是掉进默认分支。**
 - 证据：scripts/etf_book_day_delta.py（selftest 51/51·L23/L23b/L23c）+ Tools/s6_chain_bma.py（selftest 15/15）+ 实弹 `... check` rc0 且 json/md 双哈希不变 + 链 `--only=etf_book_day_delta_write,etf_book_day_delta` 2/2 rc0 + qa/day-delta-cli-guard-r2821.md。
+
+## E-20261212-r2822 「冒烟绿」不等于「有人刷新」：没有链腿的面，check 说 STALE 也没人付钱
+
+- 症状两枚：`idx_fut_proxy_noise` 连续两张冒烟 UNVERIFIED（r2736/r2821，都写着「它比较的面在跑的过程中被重写」）；`three_book_size_tape` 的面停在 2026-12-07 而账面 bar 到 12-11，冒烟腿还印着 `(chain will refresh)` 判 PASS。
+- 根因两件套：①**链上无腿**——冒烟覆盖不产生生产者（r1322/r1282 族）；②**check 的 STALE 分支 `return 0`**——`run_leg` 只认「stale 字样 + 非零退出」（r2766 反面），于是就算声明了刷新也永远付不起。
+- 正法：先修出生站（`return 2` + 自检腿：假 `derive` 只动 cutoff，**不写盘**），再补链腿（check + refresh 两件套），腿位必须在本面输入面板的生产者之后。
+- 可复用量测：`smoke product 表 × chain LEGS 脚本名差集` = 「冒烟独有面」清单（本仓 280 中 **70**，补完两腿后 **68**，逐条带 `face_on_disk`；探针=`Tools/smoke_chain_gap_probe.py`，selftest 5/5）。它是 triage 名单不是判决：多数是工具与静态探针，但其中真会被面板推进甩下的面会一直绿着旧。
+- How：任何「冒烟绿」的面，先问两句——**它的 check 在面板推进时会不会自己说 STALE？说了之后，链上有没有一条腿付得起？**
+- 附带坑（本窗实弹）：`python -c "<含反引号的文本>"` 在 PowerShell 里会把 `` ` `` 当转义符——`` `r `` 变回车、`` `t `` 变制表，长段落会被静默改写成断行乱码。**任何含反引号/反斜杠的文本落盘，一律先 write_file 成件再由 python 读件拼接，禁塞进 shell 内联字符串。**

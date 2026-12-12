@@ -759,6 +759,17 @@ LEGS = [
     # completeness gate, zero-network no-op when current, bm-c lane (R31). It changes no
     # reader -- it stops the cache from freezing. ~30s when stale, instant no-op after.
     ("update_index_daily", ["python", "scripts/update_index_daily.py"]),
+    # r2822: the r2821 smoke left idx_fut_proxy_noise UNVERIFIED for the second round
+    # running (r2736 the first) -- its reading (can the ETF close stand in for the basis?)
+    # is priced off the futures/index/ETF panels, and no leg owned the re-derive, so every
+    # bar the panels add left it a generation behind until a session remembered (r1322 on
+    # a face whose own verdict is about substituting one ruler for another). Check
+    # re-derives both arms and says STALE in the chain's word (rc2) when they moved; the
+    # writer is the bare call (~0.6s, local only) and sits right where its three input
+    # panels were refreshed above.
+    ("idx_fut_proxy_noise",
+     ["python", "scripts/idx_fut_proxy_noise.py", "--check"],
+     ["python", "scripts/idx_fut_proxy_noise.py"]),
     # r1701: the carry family had a judgement but nothing a desk could act on -- no contract
     # name, no lot count, no margin, no next-roll answer, and the IM/IH gap was refused
     # without saying why. This leg publishes the morning sheet off the panels the legs above
@@ -3607,6 +3618,15 @@ LEGS = [
     ("three_book_wallet_holdout",
      ["python", "scripts/three_book_wallet_holdout.py", "check"],
      ["python", "scripts/three_book_wallet_holdout.py"]),
+    # r2822: the r2613 tape face fell into the very hole r2202 describes -- published,
+    # smoke-covered, and with no leg anywhere. Its check printed STALE_PANEL and exited 0,
+    # so even a declared refresh would never be paid (r2766): measured this round, the
+    # face was priced on 2026-12-07 while the books ran to 12-11. The exit code is fixed
+    # at the birth station (STALE now rc2, pinned by selftest leg 11); this leg is the
+    # payer -- check ~54s (it re-derives the books), run ~54s, both local.
+    ("three_book_size_tape",
+     ["python", "scripts/three_book_size_tape.py", "check"],
+     ["python", "scripts/three_book_size_tape.py", "run"]),
     # r2202 (same family, second half): the ladder and the knob had legs neither -- they
     # were committed but reachable only by a person who already knew their names. Both
     # checks speak STALE for a moved parent; the knob's did not until this round (its

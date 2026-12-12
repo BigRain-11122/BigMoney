@@ -1,14 +1,14 @@
 {
  "schema": "three-book-size-tape/v1",
  "face": "results/three_book_size_tape.json",
- "generated": "2026-12-08T15:25:47+08:00",
- "evidence_cutoff": "2026-12-07",
+ "generated": "2026-12-12T18:16:02+08:00",
+ "evidence_cutoff": "2026-12-11",
  "question": "今天收盘，三本书各配几个点、多少钱",
  "window": {
-  "bars": 1677,
-  "common_bars": 1617,
+  "bars": 1681,
+  "common_bars": 1621,
   "first": "2020-01-06",
-  "last": "2026-12-07",
+  "last": "2026-12-11",
   "warmup_dropped": 60
  },
  "ruler": {
@@ -19,141 +19,141 @@
   "formula": "s=T*3/sqrt(1'Σ1); w_i=s/(3*v_i); 组合波动=(s/3)*sqrt(1'Σ1)=T"
  },
  "arm_constant": {
-  "root_sum": 1.726381,
-  "per_book_vol_pct": 13.9019,
+  "root_sum": 1.726389,
+  "per_book_vol_pct": 13.9018,
   "weights": {
-   "etf": 0.443893,
-   "cb": 0.359912,
+   "etf": 0.44421,
+   "cb": 0.360339,
    "carry": 0.000131
   },
   "cny": {
-   "etf": 443892.52,
-   "cb": 359912.32,
-   "carry": 130.5
+   "etf": 444209.7,
+   "cb": 360339.33,
+   "carry": 130.63
   }
  },
  "arm_rolling": {
-  "root_sum_today": 1.727766,
-  "per_book_vol_today_pct": 13.8908,
+  "root_sum_today": 1.713786,
+  "per_book_vol_today_pct": 14.0041,
   "corr_today": {
-   "etf_cb": 0.057,
-   "etf_carry": -0.1421,
-   "cb_carry": 0.0777
+   "etf_cb": 0.0495,
+   "etf_carry": -0.1608,
+   "cb_carry": 0.0799
   }
  },
  "today": {
-  "bar": "2026-12-07",
+  "bar": "2026-12-11",
   "books": {
    "etf": {
-    "trailing_vol_pct": 9.0812,
-    "full_window_vol_pct": 10.4394,
-    "weight_rolling": 0.509873,
-    "weight_constant": 0.443893,
-    "cny_rolling": 509873.25,
-    "cny_constant": 443892.52,
-    "target_risk_cny": 46302.59
+    "trailing_vol_pct": 9.3709,
+    "full_window_vol_pct": 10.4319,
+    "weight_rolling": 0.498143,
+    "weight_constant": 0.44421,
+    "cny_rolling": 498142.96,
+    "cny_constant": 444209.7,
+    "target_risk_cny": 46680.48
    },
    "cb": {
-    "trailing_vol_pct": 6.5504,
-    "full_window_vol_pct": 12.8753,
-    "weight_rolling": 0.706868,
-    "weight_constant": 0.359912,
-    "cny_rolling": 706868.0,
-    "cny_constant": 359912.32,
-    "target_risk_cny": 46302.68
+    "trailing_vol_pct": 6.5511,
+    "full_window_vol_pct": 12.86,
+    "weight_rolling": 0.712555,
+    "weight_constant": 0.360339,
+    "cny_rolling": 712555.19,
+    "cny_constant": 360339.33,
+    "target_risk_cny": 46680.19
    },
    "carry": {
-    "trailing_vol_pct": 41091.3071,
-    "full_window_vol_pct": 35508.6857,
+    "trailing_vol_pct": 41371.602,
+    "full_window_vol_pct": 35474.4076,
     "weight_rolling": 0.000113,
     "weight_constant": 0.000131,
-    "cny_rolling": 112.68,
-    "cny_constant": 130.5,
-    "target_risk_cny": 46433.18,
-    "lots_at_per_lot_risk": 0.5101
+    "cny_rolling": 112.83,
+    "cny_constant": 130.63,
+    "target_risk_cny": 46749.91,
+    "lots_at_per_lot_risk": 0.5136
    }
   }
  },
  "full_window": {
   "constant": {
-   "bars": 1677,
+   "bars": 1681,
    "vol": 0.08,
-   "cagr": 0.14630167077460743,
-   "sharpe": 1.7472925298204136,
-   "maxdd": -0.07583399953179726,
+   "cagr": 0.14697527355469342,
+   "sharpe": 1.7546400167800535,
+   "maxdd": -0.07590214894683989,
    "turnover_per_bar": 0.0,
    "cost_pa": 0.0,
-   "leverage_mean": 0.8039353382917885,
-   "worst_day": -0.054438798575678474
+   "leverage_mean": 0.8046796582864276,
+   "worst_day": -0.05448663139873998
   },
   "rolling": {
-   "bars": 1617,
-   "vol": 0.0916580652126127,
-   "cagr": 0.16508938475435753,
-   "sharpe": 1.713366088812534,
-   "maxdd": -0.1475592704148223,
-   "turnover_per_bar": 0.020366586510195277,
-   "cost_pa": 0.002484723554243824,
-   "leverage_mean": 1.0144631432966023,
-   "worst_day": -0.04436738355446219
+   "bars": 1621,
+   "vol": 0.09156363978464302,
+   "cagr": 0.16556627782100253,
+   "sharpe": 1.7195109322126008,
+   "maxdd": -0.14755927041482297,
+   "turnover_per_bar": 0.020331651732994897,
+   "cost_pa": 0.002480461511425377,
+   "leverage_mean": 1.0149580660240425,
+   "worst_day": -0.04436738355446217
   }
  },
  "common_window": {
   "constant": {
-   "bars": 1617,
-   "vol": 0.0752266362175716,
-   "cagr": 0.14968637121002382,
-   "sharpe": 1.8923500595420792,
-   "maxdd": -0.062109465426604005,
+   "bars": 1621,
+   "vol": 0.07522640427027238,
+   "cagr": 0.15037533629365218,
+   "sharpe": 1.9003240712375686,
+   "maxdd": -0.06217724597276686,
    "turnover_per_bar": 0.0,
    "cost_pa": 0.0,
-   "leverage_mean": 0.8039353382917886,
-   "worst_day": -0.030780578194935376
+   "leverage_mean": 0.8046796582864275,
+   "worst_day": -0.030809649717928968
   },
   "rolling": {
-   "bars": 1617,
-   "vol": 0.0916580652126127,
-   "cagr": 0.16508938475435753,
-   "sharpe": 1.713366088812534,
-   "maxdd": -0.1475592704148223,
-   "turnover_per_bar": 0.020366586510195277,
-   "cost_pa": 0.002484723554243824,
-   "leverage_mean": 1.0144631432966023,
-   "worst_day": -0.04436738355446219
+   "bars": 1621,
+   "vol": 0.09156363978464302,
+   "cagr": 0.16556627782100253,
+   "sharpe": 1.7195109322126008,
+   "maxdd": -0.14755927041482297,
+   "turnover_per_bar": 0.020331651732994897,
+   "cost_pa": 0.002480461511425377,
+   "leverage_mean": 1.0149580660240425,
+   "worst_day": -0.04436738355446217
   }
  },
  "stress": {
   "q": 0.05,
   "rule": "ETF daily return <= its 5% quantile",
   "constant": {
-   "n_days": 77,
-   "vol_pct": 8.574,
-   "mean_daily_pct": -0.5658,
-   "worst_day_pct": -3.0781,
-   "mean_leverage": 0.803935,
-   "mean_weight_sum": 0.803935
+   "n_days": 78,
+   "vol_pct": 8.5272,
+   "mean_daily_pct": -0.5656,
+   "worst_day_pct": -3.081,
+   "mean_leverage": 0.80468,
+   "mean_weight_sum": 0.80468
   },
   "rolling": {
-   "n_days": 77,
-   "vol_pct": 11.0002,
-   "mean_daily_pct": -0.6646,
+   "n_days": 78,
+   "vol_pct": 10.9304,
+   "mean_daily_pct": -0.6661,
    "worst_day_pct": -4.4345,
-   "mean_leverage": 0.990061,
-   "mean_weight_sum": 0.990061
+   "mean_leverage": 0.995082,
+   "mean_weight_sum": 0.995082
   }
  },
  "verdict": {
   "word": "ROLLING_RULER_ADDS_LEVERAGE_IN_STRESS",
-  "stress_leverage_gap": 0.186126,
-  "sharpe_gap": -0.179,
-  "cagr_gap_pp": 1.5403,
-  "vol_gap_pp": 1.6431,
-  "maxdd_gap_pp": -8.545,
+  "stress_leverage_gap": 0.190402,
+  "sharpe_gap": -0.1808,
+  "cagr_gap_pp": 1.5191,
+  "vol_gap_pp": 1.6337,
+  "maxdd_gap_pp": -8.5382,
   "turnover_ratio": null,
-  "constant_per_book_vol_pct": 13.9019,
-  "rolling_per_book_vol_today_pct": 13.8908
+  "constant_per_book_vol_pct": 13.9018,
+  "rolling_per_book_vol_today_pct": 14.0041
  },
- "sentence": "常数尺把 8% 的组合波动翻成单书 13.90%，一年动 0 次仓；滚动尺今天翻成单书 13.89%（按期日相关矩阵），一年动 49 次。在 ETF 最差 77 天里，常数尺平均杠杆 0.8039、组合跑到 8.57%；滚动尺平均杠杆 0.9901、跑到 11.00%。全窗（共同 1617 bar）常数尺 CAGR 14.97% / 夏普 1.892 / 最深回撤 -6.21%，滚动尺 16.51% / 1.713 / -14.76%（差 +1.54pp 年化、-8.54pp 回撤）。两个口径的单书风险目标今天几乎一样（13.90% vs 13.89%），但金额差了 51%：风险目标一样不等于下一样多的钱，钱是按各自的波动倒推算出来的。",
+ "sentence": "常数尺把 8% 的组合波动翻成单书 13.90%，一年动 0 次仓；滚动尺今天翻成单书 14.00%（按期日相关矩阵），一年动 49 次。在 ETF 最差 78 天里，常数尺平均杠杆 0.8047、组合跑到 8.53%；滚动尺平均杠杆 0.9951、跑到 10.93%。全窗（共同 1621 bar）常数尺 CAGR 15.04% / 夏普 1.900 / 最深回撤 -6.22%，滚动尺 16.56% / 1.720 / -14.76%（差 +1.52pp 年化、-8.54pp 回撤）。两个口径的单书风险目标今天几乎一样（13.90% vs 14.00%），但金额差了 50%：风险目标一样不等于下一样多的钱，钱是按各自的波动倒推算出来的。",
  "provenance": {
   "parents": [
    "results/three_book_wallet.json",
