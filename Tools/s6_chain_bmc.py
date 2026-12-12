@@ -3715,6 +3715,18 @@ LEGS = [
     # The fix is not a reorder (the book reads 33 result faces written all over the chain);
     # it is the r1907 shape: a probe that compares only mtimes, and pays a ~1.2s redraw
     # only when the book is newer than the page.  Absent book = "face missing" = repairable.
+    # r2798: three research faces (r2787 / r2790 / r2792) went green without a
+    # driver.  They sit before the page leg because the page now quotes the phase
+    # band (r2766: a reader face must be positioned after its producer).
+    ('etf_book_headline_phase_band',
+     ['python', 'scripts/etf_book_headline_phase_band.py', 'check'],
+     ['python', 'scripts/etf_book_headline_phase_band.py', 'run']),
+    ('cb_dual_low_seasoning',
+     ['python', 'scripts/cb_dual_low_seasoning.py', 'check'],
+     ['python', 'scripts/cb_dual_low_seasoning.py', 'run']),
+    ('etf_book_no_trade_band',
+     ['python', 'scripts/etf_book_no_trade_band.py', 'check'],
+     ['python', 'scripts/etf_book_no_trade_band.py', 'run']),
     ("ceo_page_answer_book",
      ["python", "scripts/ceo_live_usage.py", "check"],
      ["python", "scripts/ceo_live_usage.py"]),

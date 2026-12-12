@@ -8565,6 +8565,21 @@ def main() -> int:
              "scripts/cb_dual_low_young_sleeve_sheet.py", ["selftest"]),
             ("product: cb_dual_low_young_sleeve_sheet (today's picks and band re-derive)",
              "scripts/cb_dual_low_young_sleeve_sheet.py", ["check"]),
+            # r2798: three research faces (r2787 / r2790 / r2792) went green without a
+            # smoke leg -- the r1282 shape. Selftest = arithmetic on synthetic rows;
+            # check = published numbers re-derived from the face on disk.
+            ("product: etf_book_headline_phase_band (bands, ranks and words re-derive)",
+             "scripts/etf_book_headline_phase_band.py", ["selftest"]),
+            ("product: etf_book_headline_phase_band (published point re-derived)",
+             "scripts/etf_book_headline_phase_band.py", ["check"]),
+            ("product: cb_dual_low_seasoning (age gate arithmetic and complement)",
+             "scripts/cb_dual_low_seasoning.py", ["selftest"]),
+            ("product: cb_dual_low_seasoning (verdict is on the panel's own bar)",
+             "scripts/cb_dual_low_seasoning.py", ["check"]),
+            ("product: etf_book_no_trade_band (slack contract and cut linearity)",
+             "scripts/etf_book_no_trade_band.py", ["selftest"]),
+            ("product: etf_book_no_trade_band (six arms re-derived)",
+             "scripts/etf_book_no_trade_band.py", ["check"]),
             # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
             # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
             # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of

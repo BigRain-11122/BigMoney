@@ -6739,6 +6739,45 @@ def render_md(p: dict) -> str:
         L.append("    - 出处：`{}`｜generated {}｜cutoff {}".format(
             _ic.get("path"), _ic.get("source_generated") or "面未自带",
             _ic.get("evidence_cutoff") or "?"))
+    # r2798: the cash block above quotes published CAGR/sharpe/drawdown.  r2787
+    # proved those three are ONE draw of twenty starts inside one rebalance cycle
+    # (the -10.21% drawdown is the 3rd shallowest of the twenty).  A point printed
+    # without its band reads as a measurement; print the band beside it.
+    _pbp = os.path.join(ROOT, "results", "etf_book_headline_phase_band.json")
+    try:
+        with open(_pbp, "r", encoding="utf-8") as _fh:
+            _pb = json.load(_fh)
+        _pa = [a for a in (_pb.get("arms") or [])
+               if a.get("arm") == "nobond_vt08"][0]
+        _dc = _pa["dists"]["cagr"]
+        _dm = _pa["dists"]["maxdd"]
+        _dr = _pa["published_rank"]
+        _pub = _pa["published"]
+        _rw = _pa.get("rows") or []
+        _n = _dc["n"]
+        _neg = sum(1 for _r in _rw
+                   if _r.get("worst_year") is not None and _r["worst_year"] < 0)
+        _pos = sum(1 for _r in _rw
+                   if _r.get("cagr") is not None and _r["cagr"] > 0)
+        _shallow = 1 + sum(1 for _r in _rw
+                           if _r.get("maxdd") is not None
+                           and _r["maxdd"] > _pub["maxdd"])
+        L.append(
+            "    - **但上面这三个数是 {} 个起点里的一格**：同一本书只把起点往后挪"
+            " 0~19 根 bar（一个调仓周期），年化 {:.2f}%~{:.2f}%（中位 {:.2f}%，"
+            "印出的 {:.2f}% 只比 {:.0f}% 的起点高）、回撤 {:.2f}%~{:.2f}%"
+            "（印出的 {:.2f}% 比 {:.0f}% 的起点都浅＝第 {} 浅）、{} 个起点的最差年"
+            "是负的 → **方向稳（{}/{} 个起点年化 >0）不等于幅度稳**。"
+            "出处 `results/etf_book_headline_phase_band.json`（r2787）".format(
+                _n, _dc["min"] * 100, _dc["max"] * 100, _dc["median"] * 100,
+                _pub["cagr"] * 100, _dr["cagr"] * 100,
+                _dm["min"] * 100, _dm["max"] * 100,
+                _pub["maxdd"] * 100, _dr["maxdd"] * 100, _shallow,
+                _neg, _pos, _n))
+    except Exception:
+        L.append(
+            "    - **这几个数只代表一个起点**：相位带面未产出或未读通"
+            "（`results/etf_book_headline_phase_band.json`），今天不印带。")
     L.append("")
     L.append("## ⑥b 2026 年这本书到底跑成什么样（纯读出·年历）")
     L.append("")
