@@ -18965,3 +18965,16 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
   姊妹坑：新算法第一版漏了 `weight<=0` 守卫，自检当场 `ZeroDivisionError`——两条实现的口径守卫必须一致，
   这正是交叉检查存在的理由，别把自检失败当成测试写错。
   正身=qa/independent-ruler-r2827.md + scripts/etf_book_ceiling_independent_ruler.py。
+
+### E-20261212-r2829 独立性声明的措辞会被引用图读成引用
+  r2829 给 `k_allow` 造第二条路（A 先造书级上限再缩放 vs B 逐名直算上限取最小，实测 rel_diff 0.0、
+  与票面 5.582325 差 1.3e-08），见证面 `k_allow` 由 1 嘴/1 根变为 2 嘴/**2 根**、`n_fields_witnessed` 5→6。
+  **坑**：首版脚本 docstring 写了 `capital_confirmation` 的面文件名（带 .json 后缀）来声明「我不读它」，
+  而声音图用正则在生产者源码里找 `etf_book_<stem>.json` 字样——**那句自我保护的声明本身就是一条假边**，
+  新面被判成 feeds → capital_confirmation，n_independent 停在 1。
+  正法不是放宽判据，是把声明写成不带 .json 后缀的说法（改名而非改尺）。
+  **更快判据**：任何「我不读 X / 我不 import Y」的元数据，只要检查器用字面量识别 X、Y，就必须先跑一次扫描器，
+  看它怎么读你。姊妹面：r2827 的 docstring 只写了 stem 与通配 `etf_book_*.json`，所以逃过一劫——
+  同一族两条路一个中招一个没中，差别只在措辞。
+  正身=qa/kallow-second-path-r2829.md + scripts/etf_book_kallow_independent_ruler.py。
+

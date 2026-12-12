@@ -1,0 +1,115 @@
+{
+ "schema": "etf-book-kallow-independent-ruler/v1",
+ "evidence_cutoff": "2026-12-11",
+ "source_face": {
+  "path": "docs/live_book/LIVE-BOOK-20261211.json",
+  "priced_bar": "2026-12-11"
+ },
+ "caliber": {
+  "tail_sessions": 120,
+  "pct": 0.05,
+  "rules": [
+   "one-shot build, not a rebalance: this is a capital cap, not a rebalance size",
+   "traded value (amount column), pct participation, trailing sessions per name",
+   "no future bars: rows after priced_bar are dropped before anything else",
+   "the cash leg does not trade and is excluded by weight > 0",
+   "a name that did not trade does not constrain that session (suspensions make this reading optimistic; printed, not hidden)",
+   "k_allow scales the whole book weight; exact only for an unchanged name set"
+  ]
+ },
+ "book": {
+  "n_hold": 5,
+  "k_now": 0.402137,
+  "weights_sum": 0.402135,
+  "capital_cny": 1000000.0,
+  "signed_nav_cny": 1000000.0
+ },
+ "signed_proposal": {
+  "capital_cny": 1000000.0,
+  "k_allow": 5.582325013,
+  "k_used": 0.402137,
+  "investable_cny": 402137.0,
+  "cash_cny": 597863.0,
+  "verdict": "FITS_AT_CURRENT_WEIGHT"
+ },
+ "strict_ceiling_cny": 13881650,
+ "strict_ceiling_binding": "159758",
+ "strict_ceiling_day": "2026-08-17",
+ "paths": {
+  "ceiling_first": {
+   "k_allow": 5.582325013,
+   "binding": "159758",
+   "day": "2026-08-17",
+   "ceiling_cny": 13881649.82
+  },
+  "name_direct": {
+   "k_allow": 5.582325013,
+   "binding": "159758",
+   "day": "2026-08-17",
+   "implied_ceiling_cny": 13881649.82
+  },
+  "agree": true,
+  "rel_diff": 0.0
+ },
+ "missing": [],
+ "verdict": "K_ALLOW_TWO_PATHS_AGREE",
+ "independence": {
+  "what": "second path for k_allow: per-name caps taken directly, never building a book-level ceiling; raw ticket + raw panel amounts, standard library only",
+  "does_not_import": [
+   "scripts/etf_book_capital_confirmation.py",
+   "scripts/etf_book_order_capacity_gate.py",
+   "scripts/etf_book_thin_day_census.py"
+  ],
+  "does_not_read": [
+   "results/etf_book_*.json"
+  ],
+  "why_it_matters": "r2826: a field printed by one face is one voice; r2828 left k_allow as the last sole money field on the signature chain"
+ },
+ "unverified": [
+  "ADV is daily traded value, not an intraday depth model; the opening auction is assumed to carry the day's pace",
+  "one-shot build: no prior position to sell, so this is not a rebalance cap",
+  "the cash leg is excluded by weight > 0; a negative (short) weight would be dropped with it — this book does not take shorts on the invested legs",
+  "k_now is consumed from the live-book ticket (the design weight); the same ticket prints weights_sum within one rounding step, and that gap is disclosed not judged"
+ ],
+ "generated": "2026-12-12T20:29:20+08:00",
+ "inputs": {
+  "live_book": {
+   "path": "docs/live_book/LIVE-BOOK-20261211.json",
+   "sha256": "3b8c0342030d8b1aa93f92eb752526e1f729524f4bb04c7cd720d6c25f46f6e2",
+   "evidence_cutoff": "2026-12-11",
+   "priced_bar": "2026-12-11"
+  },
+  "panels": [
+   {
+    "symbol": "512040",
+    "panel": "sh512040.csv",
+    "rows": 120,
+    "last_day": "2026-12-11"
+   },
+   {
+    "symbol": "159209",
+    "panel": "sz159209.csv",
+    "rows": 120,
+    "last_day": "2026-12-11"
+   },
+   {
+    "symbol": "510100",
+    "panel": "sh510100.csv",
+    "rows": 120,
+    "last_day": "2026-12-11"
+   },
+   {
+    "symbol": "159207",
+    "panel": "sz159207.csv",
+    "rows": 120,
+    "last_day": "2026-12-11"
+   },
+   {
+    "symbol": "159758",
+    "panel": "sz159758.csv",
+    "rows": 120,
+    "last_day": "2026-12-11"
+   }
+  ]
+ }
+}

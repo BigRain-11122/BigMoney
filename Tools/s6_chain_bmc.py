@@ -181,6 +181,17 @@ LEGS = [
     ("etf_book_ceiling_independent_ruler",
      ["python", "scripts/etf_book_ceiling_independent_ruler.py", "check"],
      ["python", "scripts/etf_book_ceiling_independent_ruler.py", "run"]),
+    # r2829 (r2828's next-pointer): the ceiling got a second ruler in r2827, but `k_allow`
+    # -- the weight the signature actually sizes the book by -- was still printed by one
+    # face (the witness reported it SOLE). This leg is its second path and is shaped so the
+    # two cannot share a bug: A builds the book-level ceiling first and scales it; B asks
+    # each name its own k cap and takes the minimum, never building a ceiling at all. Same
+    # inputs (raw live-book ticket + raw daily amounts, standard library only), no import of
+    # the first face, no read of any results/etf_book_*.json. It sits next to the ceiling
+    # ruler and BEFORE the witness, which counts voices after both have printed.
+    ("etf_book_kallow_independent_ruler",
+     ["python", "scripts/etf_book_kallow_independent_ruler.py", "check"],
+     ["python", "scripts/etf_book_kallow_independent_ruler.py", "run"]),
     ("etf_book_thin_day_census",
      ["python", "scripts/etf_book_thin_day_census.py", "check"],
      ["python", "scripts/etf_book_thin_day_census.py", "run"]),

@@ -4,12 +4,12 @@
   "evidence_cutoff": "2026-12-11",
   "question": "同一个 bar、同一本书、同一个口径上，几张面各自印的那几个钱字段，是同一个数吗？—— 以及：这些「几张面」里有几个是**各算各的**（r2826 第二问）。",
   "criterion": "绝对额先舍到整元再比（半个元=同一个钱包，CEILING_EPS=0.5）；比率比 1e-6；日期/席位号逐字。同名键跨书/跨口径禁比（r2713）。声音读数=书级路径上的印者数 vs 其中不 import/不读其他印者产物的根数；per-name/per-rung 路径只披露不判（r2713）。",
-  "n_faces_scanned": 399,
+  "n_faces_scanned": 400,
   "n_faces_bad": 0,
   "bad_faces": [],
   "n_groups": 6,
-  "n_fields_witnessed": 5,
-  "n_fields_sole": 6,
+  "n_fields_witnessed": 6,
+  "n_fields_sole": 5,
   "n_signed_unwitnessed": 0,
   "unwitnessed_signed": [],
   "sole_printers": [],
@@ -79,17 +79,19 @@
     {
       "bar": "2026-12-11",
       "field": "strict_ceiling_cny",
-      "n_printers": 5,
-      "n_independent": 2,
+      "n_printers": 6,
+      "n_independent": 3,
       "printers": [
         "etf_book_capital_confirmation.json",
         "etf_book_capital_yield.json",
         "etf_book_ceiling_independent_ruler.json",
+        "etf_book_kallow_independent_ruler.json",
         "etf_book_order_capacity_gate.json",
         "etf_book_thin_day_census.json"
       ],
       "roots": [
         "etf_book_ceiling_independent_ruler.json",
+        "etf_book_kallow_independent_ruler.json",
         "etf_book_thin_day_census.json"
       ],
       "feeds": [
@@ -113,7 +115,7 @@
       "unknown": []
     }
   ],
-  "n_sub_object_shapes": 18,
+  "n_sub_object_shapes": 20,
   "sub_object_printers": {
     "baseline.names.*.strict_ceiling_cny|strict_ceiling_cny": [
       "etf_book_binding_leg_swap.json"
@@ -151,6 +153,12 @@
     "names.*.strict_ceiling_cny|strict_ceiling_cny": [
       "etf_book_order_capacity_gate.json",
       "etf_book_thin_day_census.json"
+    ],
+    "paths.ceiling_first.k_allow|k_allow": [
+      "etf_book_kallow_independent_ruler.json"
+    ],
+    "paths.name_direct.k_allow|k_allow": [
+      "etf_book_kallow_independent_ruler.json"
     ],
     "peer.strict_ceiling_cny|strict_ceiling_cny": [
       "etf_book_forward_capacity.json"
@@ -285,10 +293,11 @@
       "max_gap": 0.0,
       "status": "SOLE",
       "voice": {
-        "n_printers": 5,
-        "n_independent": 2,
+        "n_printers": 6,
+        "n_independent": 3,
         "roots": [
           "etf_book_ceiling_independent_ruler.json",
+          "etf_book_kallow_independent_ruler.json",
           "etf_book_thin_day_census.json"
         ],
         "feeds": [
@@ -423,10 +432,12 @@
       "faces": [
         "etf_book_capital_confirmation.json",
         "etf_book_ceiling_independent_ruler.json",
+        "etf_book_kallow_independent_ruler.json",
         "etf_book_order_capacity_gate.json",
         "etf_book_thin_day_census.json"
       ],
       "values": [
+        "159758",
         "159758",
         "159758",
         "159758",
@@ -435,10 +446,11 @@
       "max_gap": 0.0,
       "status": "AGREE",
       "voice": {
-        "n_printers": 4,
-        "n_independent": 2,
+        "n_printers": 5,
+        "n_independent": 3,
         "roots": [
           "etf_book_ceiling_independent_ruler.json",
+          "etf_book_kallow_independent_ruler.json",
           "etf_book_thin_day_census.json"
         ],
         "feeds": [
@@ -470,10 +482,12 @@
       "faces": [
         "etf_book_capital_confirmation.json",
         "etf_book_ceiling_independent_ruler.json",
+        "etf_book_kallow_independent_ruler.json",
         "etf_book_order_capacity_gate.json",
         "etf_book_thin_day_census.json"
       ],
       "values": [
+        13881650,
         13881650,
         13881650,
         13881650,
@@ -482,10 +496,11 @@
       "max_gap": 0.0,
       "status": "AGREE",
       "voice": {
-        "n_printers": 5,
-        "n_independent": 2,
+        "n_printers": 6,
+        "n_independent": 3,
         "roots": [
           "etf_book_ceiling_independent_ruler.json",
+          "etf_book_kallow_independent_ruler.json",
           "etf_book_thin_day_census.json"
         ],
         "feeds": [
@@ -521,10 +536,12 @@
       "faces": [
         "etf_book_capital_confirmation.json",
         "etf_book_ceiling_independent_ruler.json",
+        "etf_book_kallow_independent_ruler.json",
         "etf_book_order_capacity_gate.json",
         "etf_book_thin_day_census.json"
       ],
       "values": [
+        "2026-08-17",
         "2026-08-17",
         "2026-08-17",
         "2026-08-17",
@@ -533,10 +550,11 @@
       "max_gap": 0.0,
       "status": "AGREE",
       "voice": {
-        "n_printers": 4,
-        "n_independent": 2,
+        "n_printers": 5,
+        "n_independent": 3,
         "roots": [
           "etf_book_ceiling_independent_ruler.json",
+          "etf_book_kallow_independent_ruler.json",
           "etf_book_thin_day_census.json"
         ],
         "feeds": [
@@ -601,18 +619,21 @@
         "signed_proposal.k_allow"
       ],
       "faces": [
-        "etf_book_capital_confirmation.json"
+        "etf_book_capital_confirmation.json",
+        "etf_book_kallow_independent_ruler.json"
       ],
       "values": [
-        5.582325
+        5.582325,
+        5.582325013
       ],
-      "max_gap": 0.0,
-      "status": "SOLE",
+      "max_gap": 1.3000000187446403e-08,
+      "status": "AGREE",
       "voice": {
-        "n_printers": 1,
-        "n_independent": 1,
+        "n_printers": 2,
+        "n_independent": 2,
         "roots": [
-          "etf_book_capital_confirmation.json"
+          "etf_book_capital_confirmation.json",
+          "etf_book_kallow_independent_ruler.json"
         ],
         "feeds": [],
         "unknown": []
@@ -621,5 +642,5 @@
   ],
   "divergences": [],
   "verdict": "SAME_BAR_MONEY_FIELDS_AGREE",
-  "sentence": "同 bar 同书同口径上 5 个钱字段全部逐字/发布精度一致（另有 6 个只有一张面印，记单面不作证）。"
+  "sentence": "同 bar 同书同口径上 6 个钱字段全部逐字/发布精度一致（另有 5 个只有一张面印，记单面不作证）。"
 }

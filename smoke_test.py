@@ -18513,6 +18513,14 @@ def _finish() -> int:
             # the traversals disagree -- a face that cannot re-derive itself is not evidence.
             ("the ceiling gets a second ruler that never reads the first one",
              [sys.executable, "scripts/etf_book_ceiling_independent_ruler.py", "check"]),
+            # r2829 (r2828's next-pointer): the ceiling had two rulers, but `k_allow` -- the
+            # weight the signature sizes the book by -- still had one path. This face is the
+            # second: A builds the book-level ceiling and scales it, B asks each name its own
+            # k cap and takes the minimum without ever building a ceiling. Its check refuses
+            # (rc3) when the two paths diverge, so "same arithmetic, different shape" cannot
+            # quietly become "one of them is wrong and nobody looked".
+            ("k_allow gets a second path that never builds the ceiling",
+             [sys.executable, "scripts/etf_book_kallow_independent_ruler.py", "check"]),
             # r2828: one face printing a money field is not a second opinion; this is the face
             # that says how many independent voices a field actually has. It went stale after
             # six upstream writes with no leg asking it to speak, so the signature chain could
