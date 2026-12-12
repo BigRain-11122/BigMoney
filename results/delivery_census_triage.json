@@ -1,0 +1,4923 @@
+{
+ "tool": "Tools/delivery_census_triage.py",
+ "verdict": "ACTIONABLE_FACES_PRESENT",
+ "basis": {
+  "census_generated_at": "2026-12-12T10:39:22+0800",
+  "census_head_sha": "c032d3e9738d681f35cec22b52a68b2ccf979ee2",
+  "census_verdict": "UNSHIPPED_FACES_PRESENT",
+  "producer_references": 6621,
+  "producer_stems": 20926
+ },
+ "counts": {
+  "faces_in": 800,
+  "faces_out": 800,
+  "total_bytes": 91092614
+ },
+ "buckets": {
+  "NEVER_SHIP": {
+   "files": 2,
+   "bytes": 31511881,
+   "large": 1
+  },
+  "SHARED_CODE": {
+   "files": 3,
+   "bytes": 1724802,
+   "large": 0
+  },
+  "REGENERABLE_PANEL": {
+   "files": 15,
+   "bytes": 2645223,
+   "large": 0
+  },
+  "LEDGER": {
+   "files": 51,
+   "bytes": 38343932,
+   "large": 1
+  },
+  "REGENERABLE_DERIVED": {
+   "files": 634,
+   "bytes": 16218863,
+   "large": 0
+  },
+  "CANON_CANDIDATE": {
+   "files": 38,
+   "bytes": 286824,
+   "large": 0
+  },
+  "UNCLASSIFIED": {
+   "files": 57,
+   "bytes": 361089,
+   "large": 0
+  }
+ },
+ "actionable_files": 95,
+ "actionable_bytes": 647913,
+ "large_files": 2,
+ "large_bytes": 55163067,
+ "top_actionable": [
+  {
+   "path": "docs/live_usage/LIVE-2026-12-12.json",
+   "bytes": 132077,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/dashboard_status.js",
+   "bytes": 111933,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "docs/live_usage/LIVE-2026-12-12.md",
+   "bytes": 76301,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_beta_menu/MENU-2026-12-11.json",
+   "bytes": 11834,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-511010_paper.json",
+   "bytes": 7500,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-512880_paper.json",
+   "bytes": 7348,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-518880_paper.json",
+   "bytes": 7301,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-510300_paper.json",
+   "bytes": 7246,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-159915_paper.json",
+   "bytes": 7233,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-REG3_paper.json",
+   "bytes": 6615,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  }
+ ],
+ "never_ship_bytes": 31511881,
+ "rows": [
+  {
+   "path": "research/BENCH-ASTOCK-LOWVOL.md",
+   "bytes": 1170,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-BASIS-CAPACITY.md",
+   "bytes": 1173,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-BASIS-TIMING-PERM.md",
+   "bytes": 627,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-BASIS-TIMING-SIZE.md",
+   "bytes": 1307,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-BOND-CURVE.md",
+   "bytes": 1337,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-BOND-DEFENSIVE.md",
+   "bytes": 812,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-FUT-TREND.md",
+   "bytes": 3270,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-POWER.md",
+   "bytes": 2142,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/PAPER-BASIS-TIMING.md",
+   "bytes": 619,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench/HUB-STATE.json",
+   "bytes": 121,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_astock_lowvol.json",
+   "bytes": 3581,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_basis_capacity.json",
+   "bytes": 2144,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_basis_timing_perm.json",
+   "bytes": 1195,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_basis_timing_size.json",
+   "bytes": 2167,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_bond_curve.json",
+   "bytes": 9434,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_bond_defensive.json",
+   "bytes": 1976,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_fut_trend.json",
+   "bytes": 17195,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_power.json",
+   "bytes": 5158,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_revalidate.json",
+   "bytes": 10778,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper_basis_timing/LEDGER.json",
+   "bytes": 449059,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/paper_basis_timing/STATE.json",
+   "bytes": 826,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/runnable_pool.bm-c.json",
+   "bytes": 1589143,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper/marks/marks-20261211.jsonl",
+   "bytes": 91018,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/queue_head_collision_probe.json",
+   "bytes": 740,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "firm/traders/COMPOSITE-CE-01.json",
+   "bytes": 3107,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "firm/traders/COMPOSITE-CE-02.json",
+   "bytes": 3284,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/DROUGHT-CE-01.json",
+   "bytes": 2698,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/ENGULF-CE-01.json",
+   "bytes": 3746,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/NEEDLE-DE-01.json",
+   "bytes": 2813,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/VOLATILITY-CE-01.json",
+   "bytes": 2322,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper/COMPOSITE-CE-01_paper.json",
+   "bytes": 6253,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper/COMPOSITE-CE-02_paper.json",
+   "bytes": 7179,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper/DROUGHT-CE-01_paper.json",
+   "bytes": 4946,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper/ENGULF-CE-01_paper.json",
+   "bytes": 5365,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper/NEEDLE-DE-01_paper.json",
+   "bytes": 4902,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper/VOLATILITY-CE-01_paper.json",
+   "bytes": 6259,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/quote_topup_ledger.jsonl",
+   "bytes": 11566,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/x2_watch_log.jsonl",
+   "bytes": 615200,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "Money02/data/lhb/chunks/2026Q4.parquet",
+   "bytes": 525633,
+   "disposition": "NEVER_SHIP",
+   "large": false
+  },
+  {
+   "path": "Money02/data/lhb/lhb_detail.parquet",
+   "bytes": 30986248,
+   "disposition": "NEVER_SHIP",
+   "large": true
+  },
+  {
+   "path": "docs/daily_report/REPORT-2026-12-11.json",
+   "bytes": 65086,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/daily_report/REPORT-2026-12-11.md",
+   "bytes": 25718,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_production/PRODUCTION-2026-12-10.json",
+   "bytes": 42811,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/live_book/latest.json",
+   "bytes": 140,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/post_review/REPORT-20261211.md",
+   "bytes": 7333,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_convergence.json",
+   "bytes": 1712,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_convergence.md",
+   "bytes": 416,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_effect.json",
+   "bytes": 1714,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_effect.md",
+   "bytes": 338,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_stack.json",
+   "bytes": 2085,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_stack.md",
+   "bytes": 1798,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_track.json",
+   "bytes": 2108,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_track.md",
+   "bytes": 940,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_units.json",
+   "bytes": 2287,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_units.md",
+   "bytes": 368,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_toll_scope.json",
+   "bytes": 1590,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/cells/factor_family_saturation.json",
+   "bytes": 1936,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "research/cells/universe_liquidity_gate_width.json",
+   "bytes": 1732,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_closed_axes.json",
+   "bytes": 2972,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/cells/k_rule_vs_ticket_gap_money.json",
+   "bytes": 1969,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/arbiter/PROPOSALS.json",
+   "bytes": 119,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/zh_page_prose_census.json",
+   "bytes": 1758,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/post_review.jsonl",
+   "bytes": 24176819,
+   "disposition": "LEDGER",
+   "large": true
+  },
+  {
+   "path": "results/post_review/REPORT-20261212.md",
+   "bytes": 7333,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "data/index_daily/sh000016.csv",
+   "bytes": 116003,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_HELD_LEG_FORWARD_WATCH.md",
+   "bytes": 3986,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_REBAL10_CAPACITY.md",
+   "bytes": 1558,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_held_leg_forward_watch.json",
+   "bytes": 5852,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_rebal10_capacity.json",
+   "bytes": 5326,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/cells/floor_refresh_cadence.json",
+   "bytes": 2236,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_FIRST_YEAR.md",
+   "bytes": 6272,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_YEAR_CONCENTRATION_MONEY.md",
+   "bytes": 4696,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_admission.json",
+   "bytes": 6161,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_first_year.json",
+   "bytes": 38348,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_gate.json",
+   "bytes": 22152,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_year_concentration_money.json",
+   "bytes": 13863,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_era_capacity.json",
+   "bytes": 10034,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_era_capacity.md",
+   "bytes": 2723,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_era_grid.json",
+   "bytes": 11918,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_liquidity_era.json",
+   "bytes": 41701,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_liquidity_era.md",
+   "bytes": 2963,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_liquidity_select.json",
+   "bytes": 27043,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_liquidity_select.md",
+   "bytes": 1841,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_start_grid.json",
+   "bytes": 17315,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "scripts/etf_book_forward.py",
+   "bytes": 168460,
+   "disposition": "SHARED_CODE",
+   "large": false
+  },
+  {
+   "path": "results/etf_alias_census.json",
+   "bytes": 333186,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_alias_census.md",
+   "bytes": 10835,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_alias_stability.json",
+   "bytes": 14167,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_alias_stability.md",
+   "bytes": 3743,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cut_gate_pass/CUT-GATE-PASS.json",
+   "bytes": 9436,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_month_concentration.json",
+   "bytes": 3034,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_year_boundary.json",
+   "bytes": 21809,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_label_census.json",
+   "bytes": 118139,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_label_census.md",
+   "bytes": 4702,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PERMISSION_PERSISTENCE.md",
+   "bytes": 2497,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_concentration_levers.json",
+   "bytes": 14334,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_floor_ledger.json",
+   "bytes": 6298,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_permission_persistence.json",
+   "bytes": 4599,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_scale_floor.json",
+   "bytes": 17597,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_year_caliber.json",
+   "bytes": 37954,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FLOOR_PROVENANCE.md",
+   "bytes": 2827,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_K_GRID.md",
+   "bytes": 1763,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_admit_cost_ladder.json",
+   "bytes": 15708,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_floor_provenance.json",
+   "bytes": 4059,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_k_grid.json",
+   "bytes": 15602,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_HOLDER_PATIENCE.md",
+   "bytes": 7072,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_HOLDER_PATIENCE_PRE2020.md",
+   "bytes": 5698,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_REBAL_ADOPTION.md",
+   "bytes": 3316,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_holder_patience.json",
+   "bytes": 65164,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_holder_patience_pre2020.json",
+   "bytes": 22382,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_rebal_adoption.json",
+   "bytes": 35702,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CONTENTION_WINDOW.md",
+   "bytes": 1314,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF-BOOK-COST-DEPTH-YEAR.md",
+   "bytes": 2236,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_ELECTED_RULER_PHASES.md",
+   "bytes": 4719,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/contention_window.json",
+   "bytes": 774,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cost_depth_year.json",
+   "bytes": 7524,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_elected_ruler_phases.json",
+   "bytes": 10259,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/smoke_red_recheck.bm-c.json",
+   "bytes": 44246,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/cells/permit_value_clock_identifiability.json",
+   "bytes": 2092,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-2026-12-11.json",
+   "bytes": 9640,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-2026-12-11.md",
+   "bytes": 4968,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/WORK-BANK.json",
+   "bytes": 93301,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench/REFILL-STATE.json",
+   "bytes": 43,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/moneyflow_egress_truth.json",
+   "bytes": 1765,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/cells/premium_universe_restore_check.json",
+   "bytes": 984,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CAPACITY_LADDER.md",
+   "bytes": 3368,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LADDER_R6_ENTRY_TICKET.md",
+   "bytes": 2355,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LADDER_TICKET_IMPACT.md",
+   "bytes": 3330,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_capacity_ladder.json",
+   "bytes": 33370,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_ladder_r6_entry_ticket.json",
+   "bytes": 5849,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_ladder_ticket_impact.json",
+   "bytes": 9119,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CB-DUAL-LOW-CREDIT-PROXY-FLOOR.md",
+   "bytes": 3086,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LADDER_R6_HOLDING_TOLL.md",
+   "bytes": 2259,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_blend.json",
+   "bytes": 13515,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_blend.md",
+   "bytes": 3698,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cb_book_ticket_floor.json",
+   "bytes": 8328,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cb_dual_low.json",
+   "bytes": 18878,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cb_dual_low.md",
+   "bytes": 3588,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cb_dual_low_credit_proxy_floor.json",
+   "bytes": 15581,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cb_dual_low_update_status.json",
+   "bytes": 309,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_ladder_r6_holding_toll.json",
+   "bytes": 4180,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BOOK_PAIR_CUSHION_REGIME.md",
+   "bytes": 2818,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BOOK_PAIR_SLEEVE_PREMIUM.md",
+   "bytes": 3818,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_cushion_regime.json",
+   "bytes": 8343,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_cushion_regime.md",
+   "bytes": 3891,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_rebalance.json",
+   "bytes": 13871,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_rebalance.md",
+   "bytes": 4222,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_sleeve_premium.json",
+   "bytes": 15646,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_sleeve_premium.md",
+   "bytes": 3963,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_split_ci.json",
+   "bytes": 11430,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_split_ci.md",
+   "bytes": 3430,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_weight_rule.json",
+   "bytes": 18769,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_weight_rule.md",
+   "bytes": 4723,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_worst_windows.json",
+   "bytes": 7948,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_worst_windows.md",
+   "bytes": 1670,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_years.json",
+   "bytes": 11455,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_years.md",
+   "bytes": 3810,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-QUEUE.json",
+   "bytes": 43903,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-STATUS.md",
+   "bytes": 9245,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_ALWAYS_ON_PRICE.md",
+   "bytes": 3714,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_ROLL_TENOR.md",
+   "bytes": 6404,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/TREASURY_CURVE_VERDICT.md",
+   "bytes": 4905,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/arbiter/LEASES.json",
+   "bytes": 63,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/arbiter/LEDGER.jsonl",
+   "bytes": 320693,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/bench/LEDGER.jsonl",
+   "bytes": 15473,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_sleeve_turnover.json",
+   "bytes": 25352,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_pair_sleeve_turnover.md",
+   "bytes": 2577,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/event_exec_gate.json",
+   "bytes": 6249,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_always_on_price.json",
+   "bytes": 5308,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_roll_tenor.json",
+   "bytes": 30592,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "data/daily/sz159336.csv",
+   "bytes": 24711,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/GC001.csv",
+   "bytes": 153990,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/GC007.csv",
+   "bytes": 150021,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/GC014.csv",
+   "bytes": 146575,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/GC028.csv",
+   "bytes": 143840,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/GC091.csv",
+   "bytes": 136115,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/GC182.csv",
+   "bytes": 123050,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/R-001.csv",
+   "bytes": 131211,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/R-003.csv",
+   "bytes": 123998,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "data/repo_daily/R-007.csv",
+   "bytes": 129360,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "results/astock_veto_coverage_noise.json",
+   "bytes": 1752,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/moneyflow_dc_update_status.json",
+   "bytes": 937,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CASH_SHELF_BUILD_OUT_PLAN.md",
+   "bytes": 7966,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CASH_SHELF_CATCHUP_ROTATION.md",
+   "bytes": 8649,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CASH_SHELF_INFLIGHT_CARRY.md",
+   "bytes": 7361,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_DIVIDEND_CREDIT.md",
+   "bytes": 4138,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cash_shelf_build_out_plan.json",
+   "bytes": 20068,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cash_shelf_catchup_rotation.json",
+   "bytes": 25521,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cash_shelf_inflight_carry.json",
+   "bytes": 30905,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_dividend_credit.json",
+   "bytes": 17403,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_nav/SOURCE-DATING.md",
+   "bytes": 4188,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "data/fundamental/eligibility.csv",
+   "bytes": 954986,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-ANTS-01.json",
+   "bytes": 1786,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-ANTS-CE-01.json",
+   "bytes": 1933,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-BBS-01.json",
+   "bytes": 1814,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-BBS-CE-01.json",
+   "bytes": 1967,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-DOJI-01.json",
+   "bytes": 1801,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-DOJI-CE-01.json",
+   "bytes": 1944,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-DUCK-01.json",
+   "bytes": 1794,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-DUCK-CE-01.json",
+   "bytes": 1942,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-HAM-01.json",
+   "bytes": 1871,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-HAM-CE-01.json",
+   "bytes": 2018,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-IBB-01.json",
+   "bytes": 1822,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-IBB-CE-01.json",
+   "bytes": 1971,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-IMM-01.json",
+   "bytes": 1813,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-IMM-CE-01.json",
+   "bytes": 1958,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-MCB-01.json",
+   "bytes": 1822,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_UNIVERSE_LOCK.md",
+   "bytes": 3780,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_universe_lock.json",
+   "bytes": 5156,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/fundamental_status.bm-c.json",
+   "bytes": 1153,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/fundamental_status.json",
+   "bytes": 1221,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-ANTS-01.json",
+   "bytes": 2713,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-ANTS-CE-01.json",
+   "bytes": 2714,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-BBS-01.json",
+   "bytes": 2721,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-BBS-CE-01.json",
+   "bytes": 2728,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-DOJI-01.json",
+   "bytes": 2734,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-DOJI-CE-01.json",
+   "bytes": 2731,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-DUCK-01.json",
+   "bytes": 2729,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-DUCK-CE-01.json",
+   "bytes": 2734,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-HAM-01.json",
+   "bytes": 2731,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-HAM-CE-01.json",
+   "bytes": 2735,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-IBB-01.json",
+   "bytes": 2732,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-IBB-CE-01.json",
+   "bytes": 2735,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-IMM-01.json",
+   "bytes": 2736,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-IMM-CE-01.json",
+   "bytes": 2737,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-MCB-01.json",
+   "bytes": 2735,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-MCB-CE-01.json",
+   "bytes": 1968,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-OVB-01.json",
+   "bytes": 1864,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-OVB-CE-01.json",
+   "bytes": 2011,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-RSRS-CE-01.json",
+   "bytes": 2000,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-TMU-01.json",
+   "bytes": 1803,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-TMU-CE-01.json",
+   "bytes": 1952,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "firm/traders/PROS-VOB-CE-01.json",
+   "bytes": 2025,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "research/ETF_SIGN_PRIOR.md",
+   "bytes": 3281,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-BARBELL_paper.json",
+   "bytes": 6543,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-CONC-TOP2_paper.json",
+   "bytes": 6186,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-FULLCE-C80_paper.json",
+   "bytes": 6548,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-FULLCE_paper.json",
+   "bytes": 6541,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-GREEN-MAX_paper.json",
+   "bytes": 6594,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-GREEN-TOP2_paper.json",
+   "bytes": 6594,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-MOM_paper.json",
+   "bytes": 6187,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-NOCASH_paper.json",
+   "bytes": 6113,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-OFFENSE-FULL_paper.json",
+   "bytes": 6559,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-OFFENSE_paper.json",
+   "bytes": 6198,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-REG3_paper.json",
+   "bytes": 6615,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-REGIME_paper.json",
+   "bytes": 6253,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP2-60_paper.json",
+   "bytes": 6545,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP2-80_paper.json",
+   "bytes": 6547,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP2-C80_paper.json",
+   "bytes": 6549,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP2-C95_paper.json",
+   "bytes": 6550,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP2-MON_paper.json",
+   "bytes": 6404,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP2-WK_paper.json",
+   "bytes": 6348,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP3-GRAD_paper.json",
+   "bytes": 6538,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/aggr_paper/AGGR-TOP3_paper.json",
+   "bytes": 6542,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/etf_sign_prior.json",
+   "bytes": 13182,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-159915_paper.json",
+   "bytes": 7233,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-510300_paper.json",
+   "bytes": 7246,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-511010_paper.json",
+   "bytes": 7500,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-512880_paper.json",
+   "bytes": 7348,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/grid_paper/GRID-518880_paper.json",
+   "bytes": 7301,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/live_usage_day_words.json",
+   "bytes": 155854,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-MCB-CE-01.json",
+   "bytes": 2734,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-OVB-01.json",
+   "bytes": 2722,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-OVB-CE-01.json",
+   "bytes": 2723,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-RSRS-CE-01.json",
+   "bytes": 2737,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-TMU-01.json",
+   "bytes": 2686,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-TMU-CE-01.json",
+   "bytes": 2689,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/prospect_paper/PROS-VOB-CE-01.json",
+   "bytes": 2733,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/t24_prospect_paper_cells.jsonl",
+   "bytes": 104335,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/t35_evidence_history.jsonl",
+   "bytes": 7045,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LOOKAHEAD_AUDIT.md",
+   "bytes": 10116,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_lookahead_audit.json",
+   "bytes": 13229,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CASH_CARRY_R2740.md",
+   "bytes": 2212,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cash_carry.json",
+   "bytes": 2376,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CAPITAL-TWO-LEGS-RISK.md",
+   "bytes": 3575,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_DEPTH.md",
+   "bytes": 3105,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/capital_two_legs_risk.json",
+   "bytes": 4355,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_depth.json",
+   "bytes": 38243,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_STUB.md",
+   "bytes": 4696,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_Y4_DENOMINATOR.md",
+   "bytes": 4381,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_entry_price.json",
+   "bytes": 6142,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_entry_price.md",
+   "bytes": 3280,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_live_net_track.json",
+   "bytes": 19049,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_live_track.json",
+   "bytes": 8174,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_stub.json",
+   "bytes": 45002,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_sibling_entry.json",
+   "bytes": 4588,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_sibling_entry.md",
+   "bytes": 3144,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_sibling_gap.json",
+   "bytes": 5404,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_sibling_gap.md",
+   "bytes": 3430,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_freshness.json",
+   "bytes": 4255,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_freshness.md",
+   "bytes": 2238,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_trigger.json",
+   "bytes": 3731,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_trigger.md",
+   "bytes": 3032,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_y4_denominator.json",
+   "bytes": 54200,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_BUFFER_ADOPTION.md",
+   "bytes": 4027,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_buffer_adoption.json",
+   "bytes": 36751,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cagr_reconcile.json",
+   "bytes": 9287,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_hysteresis.json",
+   "bytes": 23317,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_hysteresis.md",
+   "bytes": 1783,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/futures_sleeve_economics.json",
+   "bytes": 13599,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_SLEEVE_GATE.md",
+   "bytes": 2198,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_SLEEVE_PATHS.md",
+   "bytes": 2674,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_sleeve_gate.json",
+   "bytes": 12006,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_sleeve_paths.json",
+   "bytes": 30332,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_EXPOSURE_TIMING.md",
+   "bytes": 1971,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_exposure_timing.json",
+   "bytes": 10291,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_EXPOSURE_LADDER.md",
+   "bytes": 4357,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_exposure_ladder.json",
+   "bytes": 14417,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_TAIL_DEPENDENCE.md",
+   "bytes": 2045,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_VOL_WINDOW_EDGE.md",
+   "bytes": 3508,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_VOL_WINDOW_PHASE.md",
+   "bytes": 3994,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/latest.json",
+   "bytes": 3188,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_series/latest.json",
+   "bytes": 1203,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_tail_dependence.json",
+   "bytes": 91465,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_vol_window_edge.json",
+   "bytes": 35107,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_vol_window_phase.json",
+   "bytes": 14388,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11-b1.json",
+   "bytes": 255043,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11-b10.json",
+   "bytes": 255022,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11-b120.json",
+   "bytes": 255152,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11-b250.json",
+   "bytes": 255111,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11-b40.json",
+   "bytes": 255101,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11-b5.json",
+   "bytes": 255009,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11-b60.json",
+   "bytes": 255059,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/ENVELOPE-2026-12-11.json",
+   "bytes": 255059,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_series/NAV-2026-12-11.json",
+   "bytes": 51465,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_ATLAS_VARIANT.md",
+   "bytes": 2822,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_atlas.json",
+   "bytes": 101571,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_ATLAS_BUFFER_K02.md",
+   "bytes": 2824,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_atlas_buffer_k02.json",
+   "bytes": 101555,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_ATLAS_BUFFER_K05.md",
+   "bytes": 2824,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_WIDTH_RESOLUTION_FLOOR.md",
+   "bytes": 2359,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_atlas_buffer_k05.json",
+   "bytes": 101545,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_width_resolution_floor.json",
+   "bytes": 4644,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_COST_TAPE.md",
+   "bytes": 1855,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cost_tape.json",
+   "bytes": 3914,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_legs/latest.json",
+   "bytes": 3413,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_legs/LEGS-2026-12-11.json",
+   "bytes": 3413,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "research/CAPITAL_UNION.md",
+   "bytes": 1894,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_TICKET_FLOOR.md",
+   "bytes": 3496,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_WINDOW_LABEL.md",
+   "bytes": 1684,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/capacity_caveat_drift_audit.json",
+   "bytes": 2900,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/capital_union_decision.json",
+   "bytes": 2264,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_ticket_floor.json",
+   "bytes": 6069,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_window_label.json",
+   "bytes": 3230,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cohort_age.json",
+   "bytes": 4306,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_universe_birth.json",
+   "bytes": 3290,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_width_return.json",
+   "bytes": 5583,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_stress/STRESS-20261211.json",
+   "bytes": 1512,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_beta_holding_ruler.json",
+   "bytes": 5079,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_beta_menu/latest.json",
+   "bytes": 154,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cash_roll_today.json",
+   "bytes": 6444,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_beta_menu/MENU-2026-12-11.json",
+   "bytes": 11834,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_beta_menu/stress/STRESS-20261211-1000000-1_5_20.json",
+   "bytes": 1774,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CAP-COMPLIANCE-COST.md",
+   "bytes": 4628,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/REGIME-CAP-BINDING-DAYS.md",
+   "bytes": 5883,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/REGIME-CAP-BREACH-TIMELINE.md",
+   "bytes": 6726,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/REGIME-CAP-ENFORCED-COUNTERFACTUAL.md",
+   "bytes": 7688,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/REGIME-CAP-MEASURE.md",
+   "bytes": 3303,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/regime_cap_binding_days.json",
+   "bytes": 15520,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/regime_cap_breach_timeline.json",
+   "bytes": 26508,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/regime_cap_compliance_cost.json",
+   "bytes": 7753,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/regime_cap_enforced_counterfactual.json",
+   "bytes": 151285,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/regime_cap_measure_sizes.json",
+   "bytes": 10112,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PREMIUM_PHASES.md",
+   "bytes": 1632,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_2025_repro.json",
+   "bytes": 8837,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_premium_phases.json",
+   "bytes": 4993,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_toll.json",
+   "bytes": 1395,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_swap_toll.md",
+   "bytes": 357,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_class_beta_split.json",
+   "bytes": 5738,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_late_sheet_price.json",
+   "bytes": 9106,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_vt_ladder/VT-LADDER.json",
+   "bytes": 13513,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_VOL_TARGET_GATE.md",
+   "bytes": 3102,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_WEIGHT_PROVENANCE.md",
+   "bytes": 5840,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_vol_target_gate.json",
+   "bytes": 33129,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_vt_phases/VT-PHASES.json",
+   "bytes": 40182,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_weight_provenance/PROVENANCE.json",
+   "bytes": 12049,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_BETA_PATHS.md",
+   "bytes": 2356,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_SIZING_PREREG.md",
+   "bytes": 4101,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_beta_paths.json",
+   "bytes": 7141,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_sizing_prereg.json",
+   "bytes": 4934,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_NOBOND_TICKET.md",
+   "bytes": 5285,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_nobond_ticket.json",
+   "bytes": 9258,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paired_book_ticket.json",
+   "bytes": 7376,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paired_book_ticket.md",
+   "bytes": 2312,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH_CASH_YARDSTICK.md",
+   "bytes": 3253,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_DEFENSE_SPELLS.md",
+   "bytes": 3504,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_RENT_BY_COMPONENT.md",
+   "bytes": 3921,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_cash_yardstick.json",
+   "bytes": 18537,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cadence_cell_independence.json",
+   "bytes": 37811,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cadence_regime_split.json",
+   "bytes": 55567,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_defense_spells.json",
+   "bytes": 11768,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_rent_by_component.json",
+   "bytes": 10997,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/THREE_BOOK_WALLET_TARGET_KNOB.md",
+   "bytes": 3894,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cadence_start_dates.json",
+   "bytes": 52342,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/three_book_wallet_target_knob.json",
+   "bytes": 13809,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-CMDTY-CAPACITY.md",
+   "bytes": 1458,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-CMDTY-IMPACT-FUNDING.md",
+   "bytes": 3902,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-CMDTY-OPEN-CAPITAL.md",
+   "bytes": 2884,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/DIVLOWVOL-REBALANCE-GAP.md",
+   "bytes": 2227,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_RECOVERY_WAIT.md",
+   "bytes": 6138,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/WORK-BANK-SUPPLY.md",
+   "bytes": 6449,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_cmdty_capacity.json",
+   "bytes": 3430,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_cmdty_impact_funding.json",
+   "bytes": 8991,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_cmdty_open_capital.json",
+   "bytes": 6502,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/divlowvol_rebalance_gap.json",
+   "bytes": 3341,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_recovery_wait.json",
+   "bytes": 6134,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/work_bank_supply_truth.json",
+   "bytes": 27498,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/FACE-INPUT-PIN-CENSUS.md",
+   "bytes": 6683,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/LIMITUP_BROKEN_BOARD_T1_LEGAL.md",
+   "bytes": 6352,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/LIMITUP_BROKEN_BOARD_W2_SELLABILITY.md",
+   "bytes": 3668,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/LIMITUP_BROKEN_BOARD_W2_TRADABLE.md",
+   "bytes": 3643,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/face_input_pin_census.json",
+   "bytes": 1948304,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/limitup_broken_board_t1_legal.json",
+   "bytes": 14456,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/limitup_broken_board_w2_sellability.json",
+   "bytes": 6754,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/limitup_broken_board_w2_tradable.json",
+   "bytes": 5076,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BASIS-TIMING-BASKET.md",
+   "bytes": 4639,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BASIS-TIMING-CASH.md",
+   "bytes": 3118,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BASIS-TIMING-CONTROL.md",
+   "bytes": 1650,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BASIS-TIMING-FRAMES.md",
+   "bytes": 3656,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF-BOOK-CURVE-PUBLISHED.md",
+   "bytes": 2605,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF-BOOK-GRID-FLOOR.md",
+   "bytes": 2677,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/SAWTOOTH-ORDERABLE.md",
+   "bytes": 2022,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/basis_timing_basket/BASKET.json",
+   "bytes": 6272,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/basis_timing_cash/CASH.json",
+   "bytes": 8835,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/basis_timing_control/CONTROL.json",
+   "bytes": 4066,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/basis_timing_frames/FRAMES.json",
+   "bytes": 3986,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_grid_floor.json",
+   "bytes": 25205,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_nobond_vt08_curve.json",
+   "bytes": 116783,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_spread_calibration.json",
+   "bytes": 8469,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_top200_grid_rule.json",
+   "bytes": 45292,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_top200_overnight_cell.json",
+   "bytes": 2427,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_top200_overnight_cost_leg.json",
+   "bytes": 2816,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_top200_tick_floor.json",
+   "bytes": 42935,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_weekday_overnight.json",
+   "bytes": 3779,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_sawtooth_basis_attribution.json",
+   "bytes": 13923,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_sawtooth_orderable.json",
+   "bytes": 8951,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF-BOOK-GRID-LADDER.md",
+   "bytes": 2248,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_BENCHMARK_CALIBER.md",
+   "bytes": 2603,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FREE_DAY_LEVERAGE.md",
+   "bytes": 4768,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LAG_YEARBOOK.md",
+   "bytes": 2317,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_ahead_day_weight.json",
+   "bytes": 1258,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_benchmark_caliber.json",
+   "bytes": 10014,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_free_day_leverage.json",
+   "bytes": 48032,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_grid_ladder.json",
+   "bytes": 16100,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_lag_yearbook.json",
+   "bytes": 3543,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_book_risk.json",
+   "bytes": 4554,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_ic_year.json",
+   "bytes": 3829,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_risk_cap.json",
+   "bytes": 13662,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_roll.json",
+   "bytes": 15128,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_size_dense.json",
+   "bytes": 4128,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_size_era.json",
+   "bytes": 7880,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_size_split.json",
+   "bytes": 3214,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_year_cost.json",
+   "bytes": 3699,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/book_mix_resid_etf.json",
+   "bytes": 11744,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF-BOOK-BRAKE-SENSITIVITY.md",
+   "bytes": 3173,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_admission_gap.json",
+   "bytes": 12891,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_brake_sensitivity.json",
+   "bytes": 6398,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_preflight.json",
+   "bytes": 7202,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_premium_line_class.json",
+   "bytes": 6214,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "data/exchange_calendar._fetch.json",
+   "bytes": 168,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "docs/data_lanes/TAIL_CERTIFICATION.md",
+   "bytes": 1634,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/lane_ownership/DECLARATION-latest.json",
+   "bytes": 7612,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FORWARD_CAPACITY.md",
+   "bytes": 974,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FORWARD_TICKET.md",
+   "bytes": 879,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/compute_audit.bm-c.json",
+   "bytes": 2762159,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/compute_audit.json",
+   "bytes": 2697569,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/data_lag_audit.json",
+   "bytes": 2828,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/data_lane_tail_certification.json",
+   "bytes": 3945,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_forward_capacity.json",
+   "bytes": 1992,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_forward_ticket.json",
+   "bytes": 1232,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/fill_ladder_face.json",
+   "bytes": 5401,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/lane_silence.bm-c.json",
+   "bytes": 2166,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/lane_source_truth.json",
+   "bytes": 2445,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/pool_dualrun.bm-c.jsonl",
+   "bytes": 15858,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/regime_state.bm-c.json",
+   "bytes": 10938,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/regime_state.json",
+   "bytes": 10911,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/scorecard_v1.json",
+   "bytes": 27765,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/supply_candidates.json",
+   "bytes": 5982,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/supply_candidates.md",
+   "bytes": 4705,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/update_status.bm-c.json",
+   "bytes": 7176,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/update_status.json",
+   "bytes": 8104,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CAPITAL_SUBSTITUTION.md",
+   "bytes": 2273,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FUTURES_FLIPRATE.md",
+   "bytes": 3358,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_IH_HEDGE.md",
+   "bytes": 1472,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_IH_TAIL_CI.md",
+   "bytes": 873,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LOT_FLOOR.md",
+   "bytes": 4524,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/EVENT_EXEC_GATE.md",
+   "bytes": 6379,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/FUTURES_BOOK_MARKS.md",
+   "bytes": 1831,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/FUTURES_OVERLAY_FLIPRATE_PATHS.md",
+   "bytes": 4853,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_BASIS_VERDICT.md",
+   "bytes": 11257,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_CAPACITY_LOTS.md",
+   "bytes": 4598,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_CAPITAL_LADDER.md",
+   "bytes": 5229,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_DECISION_FACE.md",
+   "bytes": 3375,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_MARGIN.md",
+   "bytes": 4125,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_OPEN_CAPITAL.md",
+   "bytes": 3217,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_PAPER.md",
+   "bytes": 7963,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_RISK.md",
+   "bytes": 10871,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_SIZING_SPEC.md",
+   "bytes": 3453,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CONTRACT_ROLL.md",
+   "bytes": 3850,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_DESK_SHEET.md",
+   "bytes": 11065,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_REAL_NAV.md",
+   "bytes": 3403,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_ROLL_COST.md",
+   "bytes": 6742,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_ROLL_GAP.md",
+   "bytes": 4252,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/TREASURY_CURVE_MASK_AUDIT.md",
+   "bytes": 3364,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/capital_substitution.json",
+   "bytes": 2782,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/count_only_claims.json",
+   "bytes": 8602,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/divlowvol_live/track_latest.json",
+   "bytes": 6315,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cash_caliber_band.json",
+   "bytes": 3240,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_idle_cash.json",
+   "bytes": 8519,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_ih_hedge.json",
+   "bytes": 8331,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_ih_tail_ci.json",
+   "bytes": 3323,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_lot_floor.json",
+   "bytes": 12061,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/event_exec_gate_audit.json",
+   "bytes": 122847,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/futures_book_marks.json",
+   "bytes": 1180,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/futures_contracts_refresh.json",
+   "bytes": 934,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_overlay_fliprate.json",
+   "bytes": 19720,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_overlay_fliprate_paths.json",
+   "bytes": 18231,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_overlay_sweep.json",
+   "bytes": 70003,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_panel_gaps.json",
+   "bytes": 6957,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_panel_provenance.json",
+   "bytes": 2288,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_tsmom_signal.json",
+   "bytes": 4276,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_update_status.bm-c.json",
+   "bytes": 3759,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/futures_update_status.json",
+   "bytes": 3986,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/heat_update_status.bm-c.json",
+   "bytes": 577,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/heat_update_status.json",
+   "bytes": 575,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_basis.json",
+   "bytes": 9576,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_basis_timing.json",
+   "bytes": 10724,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_basis_wait.json",
+   "bytes": 12704,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_capacity_lots.json",
+   "bytes": 6318,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_capital.json",
+   "bytes": 32119,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_capital_ladder.json",
+   "bytes": 10798,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_decision_face.json",
+   "bytes": 5818,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_margin.json",
+   "bytes": 7165,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_open_capital.json",
+   "bytes": 4944,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_paper/LEDGER.json",
+   "bytes": 17705,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_paper/SIZING.json",
+   "bytes": 2876,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_paper/latest.json",
+   "bytes": 4465,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_risk.json",
+   "bytes": 25254,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_sizing_spec.json",
+   "bytes": 4409,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_contract_roll.json",
+   "bytes": 80865,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_desk_sheet.json",
+   "bytes": 15982,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_leverage_washout.json",
+   "bytes": 9196,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_real_nav.json",
+   "bytes": 14210,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_roll_cost.json",
+   "bytes": 12347,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_roll_gap.json",
+   "bytes": 27110,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/index_daily_update_status.bm-c.json",
+   "bytes": 573,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/index_daily_update_status.json",
+   "bytes": 547,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/lhb_inst_update_status.json",
+   "bytes": 268,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/lhb_update_status.bm-c.json",
+   "bytes": 513,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/lhb_update_status.json",
+   "bytes": 509,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/market_clock/call_latest.bm-c.json",
+   "bytes": 2500,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/market_clock/call_latest.json",
+   "bytes": 2351,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/moneyflow_update_status.json",
+   "bytes": 1776,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/repo_update_status.json",
+   "bytes": 6597,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/smoke_red_triage.json",
+   "bytes": 44317,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/strategy_scorecard.json",
+   "bytes": 240519,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/treasury_curve_mask_audit.json",
+   "bytes": 10764,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/treasury_curve_spread.json",
+   "bytes": 5931,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/zt_pool_update_status.bm-c.json",
+   "bytes": 766,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/zt_pool_update_status.json",
+   "bytes": 801,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/divlowvol_live/tracks/TRACK-2026-12-11.json",
+   "bytes": 6315,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/market_clock/CALL-2026-12-11.md",
+   "bytes": 1789,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "research/CAPITAL_MARGINAL_ROAD.md",
+   "bytes": 2804,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CAP_BETA_POWER.md",
+   "bytes": 5311,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/FACE-ORPHAN-CENSUS.md",
+   "bytes": 3182,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/LIMITUP_GAPDOWN_T1.md",
+   "bytes": 5629,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_daily_update_status.json",
+   "bytes": 3529,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/astock_resid_veto_layer.json",
+   "bytes": 12821,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/capital_marginal_road.json",
+   "bytes": 4459,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/chain_writer_audit.json",
+   "bytes": 4111,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cap_beta_power.json",
+   "bytes": 2336,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cap_trim_toll.json",
+   "bytes": 3094,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_forward/LEDGER.json",
+   "bytes": 67105,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_forward_settle_audit.json",
+   "bytes": 20619,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_spanning.json",
+   "bytes": 7874,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_daily_pull_status.json",
+   "bytes": 2619,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_wide_update_status.json",
+   "bytes": 748,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/face_orphan_census.json",
+   "bytes": 919,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/limitup_gapdown_t1_rule.json",
+   "bytes": 11662,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/sina_mf_update_status.json",
+   "bytes": 1068,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_pre2020.json",
+   "bytes": 16356,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_sign_enum.json",
+   "bytes": 28932,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_sign_pit.json",
+   "bytes": 12428,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_lowvol_book.json",
+   "bytes": 17675,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_sign_cells.json",
+   "bytes": 90763,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_sign_pit_combo.json",
+   "bytes": 61340,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_sign_stability.json",
+   "bytes": 119900,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bootstrap/BLOCKS-2026-12-11.json",
+   "bytes": 13524,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CAUSAL_HEADLINE.md",
+   "bytes": 2607,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CAUSAL_REBUILD.md",
+   "bytes": 2651,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_EXIT_LIQUIDITY.md",
+   "bytes": 3132,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_OPEN_SLICING.md",
+   "bytes": 2587,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_OVERNIGHT_GAP.md",
+   "bytes": 2468,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_causal_headline.json",
+   "bytes": 5777,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_causal_rebuild.json",
+   "bytes": 11228,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_exit_liquidity.json",
+   "bytes": 2961,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_open_slicing.json",
+   "bytes": 9033,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_overnight_gap.json",
+   "bytes": 10608,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FORCED_HOLD.md",
+   "bytes": 3226,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_forced_hold.json",
+   "bytes": 48535,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_min_capital.json",
+   "bytes": 25386,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_ENTRY_GATE.md",
+   "bytes": 1714,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_bets_face.json",
+   "bytes": 3730,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_concentration.json",
+   "bytes": 8988,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_entry_gate.json",
+   "bytes": 3587,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_return_regime.json",
+   "bytes": 6942,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_underwater.json",
+   "bytes": 3397,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/stock_industry_neutral_reversal.json",
+   "bytes": 32819,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/CHAIN_CONTRACT_WORD_AUDIT.md",
+   "bytes": 7108,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CARD12_CAPACITY_TOLL.md",
+   "bytes": 2917,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FLIP_CONTAMINATION.md",
+   "bytes": 2628,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LIVE_WIDTH_RULER.md",
+   "bytes": 3543,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_SIZE_RULERS.md",
+   "bytes": 1917,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_card12_capacity_toll.json",
+   "bytes": 9723,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_exec_delta.json",
+   "bytes": 4110,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_exec_delta.md",
+   "bytes": 2853,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_flip_contamination.json",
+   "bytes": 3729,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_live_width_ruler.json",
+   "bytes": 5211,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_positions.json",
+   "bytes": 7102,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_positions.md",
+   "bytes": 4224,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_positions/LEDGER.json",
+   "bytes": 59232,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_size_rulers_decision.json",
+   "bytes": 4783,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-PERCENTILE.json",
+   "bytes": 9004,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/premium_history.csv",
+   "bytes": 358227,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium_universe_audit.json",
+   "bytes": 10175,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/CAPITAL_PLACEMENT.md",
+   "bytes": 4871,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CAPACITY_FLOOR_GAP.md",
+   "bytes": 1662,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_SHOCK_DAY.md",
+   "bytes": 2351,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/capital_placement.json",
+   "bytes": 23296,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_capacity_floor_gap.json",
+   "bytes": 2859,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_capacity_rule.json",
+   "bytes": 18734,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_card_track.json",
+   "bytes": 7214,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_shock_day.json",
+   "bytes": 4317,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_volgate/latest.json",
+   "bytes": 6363,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_width_audit.json",
+   "bytes": 4402,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_volgate/VOLGATE-2026-12-11.json",
+   "bytes": 6363,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_ATLAS_BUFFER_K10.md",
+   "bytes": 2824,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_atlas_buffer_k10.json",
+   "bytes": 101582,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_ATLAS_BUFFER_K20.md",
+   "bytes": 2824,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_atlas_buffer_k20.json",
+   "bytes": 101592,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_BAND_RULER.md",
+   "bytes": 4845,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_BUFFER_FLOOR_READBACK.md",
+   "bytes": 1739,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_BUFFER_RESOLUTION_FLOOR.md",
+   "bytes": 1583,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_ATLAS_ARMS.md",
+   "bytes": 13543,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PHASE_ATLAS_BUFFER_K40.md",
+   "bytes": 2823,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_arms_signflip.json",
+   "bytes": 7541,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_atlas_arms_rebuild.json",
+   "bytes": 1467,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_atlas_toll_ladder.json",
+   "bytes": 7645,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_atlas_toll_ladder.md",
+   "bytes": 2510,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_band_ruler.json",
+   "bytes": 12439,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_buffer_floor_readback.json",
+   "bytes": 2833,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_buffer_resolution_floor.json",
+   "bytes": 2708,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_order/ORDER-2026-12-11-card.md",
+   "bytes": 24800,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_order/ORDER-2026-12-11.md",
+   "bytes": 58218,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_order/TICKET-2026-12-11-card.json",
+   "bytes": 27816,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_order/TICKET-2026-12-11.json",
+   "bytes": 95012,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_order/WIDTH-ESCAPE-2026-12-11.json",
+   "bytes": 5686,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_order/latest.json",
+   "bytes": 481,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_order/reinstatements.json",
+   "bytes": 715,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_atlas_arms.json",
+   "bytes": 50433,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_phase_atlas_buffer_k40.json",
+   "bytes": 101586,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_production/CARD.md",
+   "bytes": 21076,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_production/latest.json",
+   "bytes": 43096,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_rule_null.json",
+   "bytes": 3689,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_production/PRODUCTION-2026-12-11.json",
+   "bytes": 43096,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_CUT_ORDER_GAP.md",
+   "bytes": 1743,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_DAY_DELTA.md",
+   "bytes": 926328,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_REBALANCE_PERMISSION.md",
+   "bytes": 2001,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_capacity_at_size.json",
+   "bytes": 4299,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cut_order_gap.json",
+   "bytes": 3056,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_day_delta.json",
+   "bytes": 1770180,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_decision_line.json",
+   "bytes": 4074,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_k_gap.json",
+   "bytes": 1728,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_k_gap.md",
+   "bytes": 1072,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_open_gap.json",
+   "bytes": 6755,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_rebalance_permission.json",
+   "bytes": 3301,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_width_null_production.json",
+   "bytes": 3433,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_width_null_production.md",
+   "bytes": 1252,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_width_positive_control.json",
+   "bytes": 5112,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_width_positive_control.md",
+   "bytes": 1519,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_paper/ledger.jsonl",
+   "bytes": 56015,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_swap_harvest_census.json",
+   "bytes": 508921,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_swap_harvest_census.md",
+   "bytes": 6339,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/lane_roster_disk_audit.json",
+   "bytes": 7823,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "data/fundamental/b_layer_mask.csv",
+   "bytes": 234117,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "docs/daily_report/REPORT-2026-12-12.json",
+   "bytes": 64277,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/daily_report/REPORT-2026-12-12.md",
+   "bytes": 25861,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/data_lanes/FRESHNESS.md",
+   "bytes": 7076,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "fleet/machine-health.json",
+   "bytes": 806,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/ah_panel_status.json",
+   "bytes": 2485,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/daily_scorecard.html",
+   "bytes": 36682,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/daily_scorecard.json",
+   "bytes": 85199,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/dashboard_status.js",
+   "bytes": 111933,
+   "disposition": "UNCLASSIFIED",
+   "large": false
+  },
+  {
+   "path": "results/dashboard_status.json",
+   "bytes": 155614,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/data_lane_freshness.json",
+   "bytes": 20917,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_floor_toll/FLOOR-TOLL.json",
+   "bytes": 3021,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_registry.json",
+   "bytes": 4967,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_pool_survival.json",
+   "bytes": 55386,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/face_input_staleness.json",
+   "bytes": 2160,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/fund_premium_status.json",
+   "bytes": 1124,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/fund_statement_update_status.json",
+   "bytes": 498,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/fundamental_b_layer_filter.json",
+   "bytes": 1704,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/group_root_dialect_census.json",
+   "bytes": 4291,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/group_root_sweep.json",
+   "bytes": 128357,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/marks_coverage.json",
+   "bytes": 8205,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/paper_cash_value.json",
+   "bytes": 2861,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper_equity_recheck.json",
+   "bytes": 3977,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper_export/latest.json",
+   "bytes": 11108,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/regime_cap_vs_book.json",
+   "bytes": 6042,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/repo_quote_arrival.json",
+   "bytes": 490471,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/t35_open_fill_verify.json",
+   "bytes": 970,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/token_usage.bm-c.json",
+   "bytes": 1954,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/token_usage.json",
+   "bytes": 2082,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/paper_export/export-2026-12-11.json",
+   "bytes": 11108,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_FLOOR_MEMORY.md",
+   "bytes": 3017,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_YEAR_LINE_REACH.md",
+   "bytes": 3397,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_calendar_distance.json",
+   "bytes": 7219,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_calendar_distance.md",
+   "bytes": 1248,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_execution_admission_gap.json",
+   "bytes": 2845,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_floor_memory.json",
+   "bytes": 31884,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_half_year_provenance.json",
+   "bytes": 32664,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_live_size_provenance/SIZE-PROVENANCE.json",
+   "bytes": 3222,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_partial_year_caliber/CALIBER.json",
+   "bytes": 62272,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_permission_vs_size.json",
+   "bytes": 9224,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_premium_choice.json",
+   "bytes": 6766,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_supply_gate_decision/DECISION.json",
+   "bytes": 14108,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_year_line_reach.json",
+   "bytes": 13101,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-SESSION-DELTA.json",
+   "bytes": 3229,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-SESSION-DELTA.md",
+   "bytes": 2235,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/reader_text_audit.json",
+   "bytes": 16421,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/section_artifact_age.json",
+   "bytes": 3164,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/supply_calendar.json",
+   "bytes": 12290,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/supply_calendar.md",
+   "bytes": 4710,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_supply_gate_decision/DECISION-20261211.md",
+   "bytes": 1696,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_PREMIUM_PERSISTENCE.md",
+   "bytes": 1454,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_admission_eta.json",
+   "bytes": 158601,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_admission_refusal_caliber_adoption.json",
+   "bytes": 14447,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_admission_ruler_election.json",
+   "bytes": 14960,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cash_vehicle.json",
+   "bytes": 4477,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_derisk_rule/DERISK-RULE.json",
+   "bytes": 24590,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_do_or_wait.json",
+   "bytes": 11556,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-PERSISTENCE.json",
+   "bytes": 4709,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/reviewwindow_cross/REVIEWWINDOWCROSS-20261211.json",
+   "bytes": 7495,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/reviewwindow_floor/REVIEWWINDOWFLOOR-20261211.json",
+   "bytes": 6341,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "data/etf_premium/hk_index_HSI.csv",
+   "bytes": 77078,
+   "disposition": "REGENERABLE_PANEL",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_ENTRY_LAG.md",
+   "bytes": 5570,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LOT_LADDER.md",
+   "bytes": 3431,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/FACE_CONSUMER_CENSUS.md",
+   "bytes": 6871,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_entry_lag.json",
+   "bytes": 13069,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_lot_ladder.json",
+   "bytes": 4391,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_nobond_vt.json",
+   "bytes": 3423,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-FORWARD.json",
+   "bytes": 34875,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-SUBSCRIPTION.json",
+   "bytes": 27493,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_premium/PREMIUM-SUBSCRIPTION.md",
+   "bytes": 12880,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/face_consumer_census.json",
+   "bytes": 3301330,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/BENCH_CENSUS_ARM_CONTRADICTION.md",
+   "bytes": 1530,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "research/CARRY_RISK_DIAL_VS_BOOK.md",
+   "bytes": 4098,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IDX_FUT_CARRY_REBUDGET_FLOOR.md",
+   "bytes": 4674,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/QUANT-BLOCK-BOARD.md",
+   "bytes": 5623,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_census_arm_contradiction.json",
+   "bytes": 7643,
+   "disposition": "LEDGER",
+   "large": false
+  },
+  {
+   "path": "results/carry_risk_dial_vs_book.json",
+   "bytes": 5021,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_cadence_comparable.json",
+   "bytes": 42264,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_equity_alpha.json",
+   "bytes": 6687,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/idx_fut_carry_rebudget_floor.json",
+   "bytes": 7706,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/quant_block_board.json",
+   "bytes": 11584,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/THREE_BOOK_WALLET.md",
+   "bytes": 5052,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/THREE_BOOK_WALLET_HOLDOUT.md",
+   "bytes": 4907,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/THREE_BOOK_WALLET_LADDER.md",
+   "bytes": 8977,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/THREE_BOOK_WALLET_RIDE.md",
+   "bytes": 5208,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/three_book_wallet.json",
+   "bytes": 69444,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/three_book_wallet.md",
+   "bytes": 5052,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/three_book_wallet_holdout.json",
+   "bytes": 10162,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/three_book_wallet_ladder.json",
+   "bytes": 25182,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/three_book_wallet_ladder.md",
+   "bytes": 8977,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/three_book_wallet_ride.json",
+   "bytes": 12835,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "fleet/machines/bm-c.json",
+   "bytes": 94502,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ARBITER-BOARD.md",
+   "bytes": 1552,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-FACE-VERDICT-COST.md",
+   "bytes": 8826,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/BENCH-VERDICT-BOOK.md",
+   "bytes": 35625,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/ETF_BOOK_LEVERAGE_BUDGET.md",
+   "bytes": 4412,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "research/IMPORT_GIT_COVERAGE.md",
+   "bytes": 812,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/arbiter/STATE.json",
+   "bytes": 1216,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_face_verdict_cost.json",
+   "bytes": 31388,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/bench_verdict_book.json",
+   "bytes": 96397,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/etf_book_leverage_budget.json",
+   "bytes": 8630,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/import_git_coverage.json",
+   "bytes": 911,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/panel_consumer_staleness.json",
+   "bytes": 15588,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/panel_consumer_staleness.md",
+   "bytes": 6181,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "Tools/s6_chain_bmc.py",
+   "bytes": 363037,
+   "disposition": "SHARED_CODE",
+   "large": false
+  },
+  {
+   "path": "docs/live_book/LIVE-BOOK-20261211.json",
+   "bytes": 825367,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/live_book/LIVE-BOOK-20261211.md",
+   "bytes": 135171,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/live_usage/LIVE-2026-12-12.json",
+   "bytes": 132077,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "docs/live_usage/LIVE-2026-12-12.md",
+   "bytes": 76301,
+   "disposition": "CANON_CANDIDATE",
+   "large": false
+  },
+  {
+   "path": "docs/live_usage/LIVE-latest.json",
+   "bytes": 132077,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "docs/live_usage/LIVE-latest.md",
+   "bytes": 76301,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/cpu_fill/STATE.json",
+   "bytes": 665,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/divlowvol_panel_freshness.json",
+   "bytes": 574,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/live_book_section_bars.json",
+   "bytes": 8726,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "results/live_book_section_bars.md",
+   "bytes": 4397,
+   "disposition": "REGENERABLE_DERIVED",
+   "large": false
+  },
+  {
+   "path": "smoke_test.py",
+   "bytes": 1193305,
+   "disposition": "SHARED_CODE",
+   "large": false
+  }
+ ],
+ "method": "one rule per bucket, ordered NEVER_SHIP>SHARED_CODE>REGENERABLE_PANEL>LEDGER>REGENERABLE_DERIVED>CANON_CANDIDATE>UNCLASSIFIED; producer test = literal filename reference in any .py under scripts/, Tools/, firm/ (<=3MB files); a producer that assembles its path from variables is missed and the face lands in UNCLASSIFIED, never in CANON_CANDIDATE"
+}
