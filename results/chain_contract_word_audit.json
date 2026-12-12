@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-12T07:56:55+0800",
+ "generated": "2026-12-12T09:13:48+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "936a12ecc1840dfea8ed479bec25fe85ca4689796a722253807425aa691c217f",
- "n_legs": 564,
- "n_writer_legs": 302,
- "n_candidates": 29,
- "n_probed": 29,
+ "chain_sha256": "a3e29c9a96115616d1d6790a378961b452cb488082411f875ae23903d6f2ce23",
+ "n_legs": 567,
+ "n_writer_legs": 305,
+ "n_candidates": 31,
+ "n_probed": 31,
  "deep": false,
  "n_permanent_red": 1,
  "verdict": "PERMANENT_REDS_PRESENT",
- "elapsed_sec": 24.9,
+ "elapsed_sec": 26.3,
  "rows": [
   {
    "leg": "etf_book_ladder_year_axis",
@@ -281,6 +281,37 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "check ok: 4 arms, base 8.95% -> flat 7.72%, gate 0.0"
+  },
+  {
+   "leg": "cb_dual_low_seasoning",
+   "script": "scripts/cb_dual_low_seasoning.py",
+   "check_cmd": [
+    "python",
+    "scripts/cb_dual_low_seasoning.py",
+    "check"
+   ],
+   "script_sha256": "97a8f1577a6dd2ded8cd9e84916c0626f3bd59e46a515cce4f0e7683eccfff6c",
+   "drift_words": [],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "[check] CHECK OK verdict=SEASONING_NEITHER_HELPS_NOR_HURTS best=excl_lt_60 +0.18pp cutoff=2026-12-11"
+  },
+  {
+   "leg": "etf_book_no_trade_band",
+   "script": "scripts/etf_book_no_trade_band.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_no_trade_band.py",
+    "check"
+   ],
+   "script_sha256": "f0093eff44733a5d220ddeba173c4ef8d9f9e02f01ed6dbabcb0a176d98d3f8b",
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "CHECK OK arms=6 verdict=NO_TRADE_BAND_DOES_NOT_PAY cutoff=2026-12-11"
   },
   {
    "leg": "etf_book_width_vol_tradeoff",
