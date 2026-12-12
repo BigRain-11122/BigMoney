@@ -1,9 +1,9 @@
 {
- "ts": "2026-12-07T14:50:11",
- "evidence_cutoff": "2026-12-04",
+ "ts": "2026-12-12T20:49:42",
+ "evidence_cutoff": "2026-12-11",
  "panel_cutoff": "2026-11-20",
- "expected_latest_bar": "2026-12-04",
- "missing_trading_days": 10,
+ "expected_latest_bar": "2026-12-11",
+ "missing_trading_days": 15,
  "missing_days": [
   "2026-11-23",
   "2026-11-24",
@@ -14,32 +14,37 @@
   "2026-12-01",
   "2026-12-02",
   "2026-12-03",
-  "2026-12-04"
+  "2026-12-04",
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
  ],
  "hosts": [
   {
    "host": "push2his.eastmoney.com",
-   "status": 200,
-   "klines": 120,
-   "last_day": "2026-12-04",
-   "verdict": "SERVES_ROWS",
-   "error": null
+   "status": "ERR",
+   "klines": 0,
+   "last_day": null,
+   "verdict": "REFUSED",
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
   },
   {
    "host": "1.push2his.eastmoney.com",
-   "status": 200,
-   "klines": 120,
-   "last_day": "2026-12-04",
-   "verdict": "SERVES_ROWS",
-   "error": null
+   "status": "ERR",
+   "klines": 0,
+   "last_day": null,
+   "verdict": "REFUSED",
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
   },
   {
    "host": "7.push2his.eastmoney.com",
-   "status": 200,
-   "klines": 120,
-   "last_day": "2026-12-04",
-   "verdict": "SERVES_ROWS",
-   "error": null
+   "status": "ERR",
+   "klines": 0,
+   "last_day": null,
+   "verdict": "REFUSED",
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
   },
   {
    "host": "83.push2his.eastmoney.com",
@@ -51,59 +56,51 @@
   },
   {
    "host": "push2.eastmoney.com",
-   "status": 200,
+   "status": "ERR",
    "klines": 0,
    "last_day": null,
-   "verdict": "NO_KLINES",
-   "error": null
+   "verdict": "ERROR_OTHER",
+   "error": "<HTTPError 502: 'Bad Gateway'>"
   },
   {
    "host": "82.push2.eastmoney.com",
-   "status": 200,
+   "status": "ERR",
    "klines": 0,
    "last_day": null,
-   "verdict": "NO_KLINES",
-   "error": null
+   "verdict": "REFUSED",
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
   }
  ],
- "reachable_hosts": [
-  "push2his.eastmoney.com",
-  "1.push2his.eastmoney.com",
-  "7.push2his.eastmoney.com"
- ],
- "hosts_serving_the_gap": [
-  "push2his.eastmoney.com",
-  "1.push2his.eastmoney.com",
-  "7.push2his.eastmoney.com"
- ],
+ "reachable_hosts": [],
+ "hosts_serving_the_gap": [],
  "flake_attempts": 12,
- "flake_ok": 5,
- "flake_ok_share": 0.417,
+ "flake_ok": 0,
+ "flake_ok_share": 0.0,
  "flake_detail": [
   {
-   "status": 200,
-   "klines": 120,
-   "verdict": "SERVES_ROWS"
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
   },
   {
-   "status": 200,
-   "klines": 120,
-   "verdict": "SERVES_ROWS"
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
   },
   {
-   "status": 200,
-   "klines": 120,
-   "verdict": "SERVES_ROWS"
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
   },
   {
-   "status": 200,
-   "klines": 120,
-   "verdict": "SERVES_ROWS"
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
   },
   {
-   "status": 200,
-   "klines": 120,
-   "verdict": "SERVES_ROWS"
+   "status": "ERR",
+   "klines": 0,
+   "verdict": "REFUSED"
   },
   {
    "status": "ERR",
@@ -169,57 +166,37 @@
   {
    "code": "000021",
    "market": "sz",
-   "n_rows": 120,
-   "covered": 10,
-   "gap_days": 10,
-   "first_gap_day_covered": true,
-   "max_date": "2026-12-04",
-   "missing": [],
-   "ok": true
+   "ok": false,
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
   },
   {
    "code": "000025",
    "market": "sz",
-   "n_rows": 120,
-   "covered": 10,
-   "gap_days": 10,
-   "first_gap_day_covered": true,
-   "max_date": "2026-12-04",
-   "missing": [],
-   "ok": true
+   "ok": false,
+   "error": "RemoteDisconnected('Remote end closed connection without response')"
   }
  ],
- "collector_samples_complete": 2,
+ "collector_samples_complete": 0,
  "collector_samples_n": 6,
- "collector_ok_share": 0.333,
+ "collector_ok_share": 0.0,
  "collector_retry": {
   "code": "600000",
   "attempts": 10,
-  "ok": 2,
-  "ok_share": 0.2,
-  "gap_complete": 2,
+  "ok": 0,
+  "ok_share": 0.0,
+  "gap_complete": 0,
   "detail": [
    {
     "ok": false,
     "error": "RemoteDisconnected('Remote end closed connection without response')"
    },
    {
-    "ok": true,
-    "n_rows": 120,
-    "covered": 10,
-    "gap_days": 10,
-    "first_gap_day_covered": true,
-    "max_date": "2026-12-04",
-    "missing": []
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
    },
    {
-    "ok": true,
-    "n_rows": 120,
-    "covered": 10,
-    "gap_days": 10,
-    "first_gap_day_covered": true,
-    "max_date": "2026-12-04",
-    "missing": []
+    "ok": false,
+    "error": "RemoteDisconnected('Remote end closed connection without response')"
    },
    {
     "ok": false,
@@ -251,5 +228,5 @@
    }
   ]
  },
- "verdict": "PUSH2HIS_FLAKY_BUT_REACHABLE"
+ "verdict": "PUSH2_FAMILY_REFUSES_EVERY_HOST"
 }

@@ -9005,7 +9005,14 @@ def main() -> int:
             # not a discount), and the honest empty case (an era with no against-months is
             # published as such, not as a pass with a missing ratio).
             ("product: census selftest incl. the E187 churn-tie legs",
-             "scripts/e39_panel_census.py", ["selftest"])):
+             "scripts/e39_panel_census.py", ["selftest"]),
+            # r2830: the face that decides whether the money-flow lane is recoverable
+            # spelled a negative fact ("it does NOT cover the gap") as a capability
+            # ("it gaps the missing days"), and that word sat above the ruler question --
+            # so a face written when 1 of 4 probed days answered never said whether the
+            # report's money numbers agree with the panel at all.
+            ("product: moneyflow datacenter probe (a verdict never promises unmeasured fill)",
+             "scripts/moneyflow_datacenter_probe.py", ["--selftest"])):
         try:
             _r = _selftest_run(_script, _args, 300)
             _tail = ((_r.stdout or _r.stderr).strip().splitlines() or ["no output"])[-1]

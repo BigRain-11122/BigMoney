@@ -31,9 +31,20 @@ r2574 的读数把原因归到端点层：`push2 / 82.push2 / push2delay` 三域
 （`RPT_MFCFLOW_HISTORY` / `RPT_MFCFLOW_STOCK_HISTORY` / `RPT_MULTI_FUNDFLOW_ALL` /
 `RPT_DMSK_TS_STOCKHISTORY`）全部 `报表配置不存在`。
 
-判词 **`DATACENTER_GAPS_THE_MISSING_DAYS`**：它能把**今天**这一根 bar 供上去（5210 行、
+判词 **`DATACENTER_GAPS_THE_MISSING_DAYS`**（**r2830 已退役，见下**）：它能把**今天**这一根 bar 供上去（5210 行、
 字段含 `PRIME_INFLOW` / 超大单与大单的流入流出 / `RATIO` / 收盘价 / 涨跌幅），
 但 r2574 要的「补上十个交易日」它做不到——**它不是历史表**。
+
+> **r2830 勘正（退役该词）**：这个词把**否定事实**（它*不*覆盖全部缺口日）写成了**能力口吻**
+> （它「gaps the missing days」），而且判词梯把它排在「尺子对不对得上」之前——于是 2026-12-12
+> 那张面（4 个探针日里只有 1 天有全截面、重叠日两天空转、`field_verdicts` 全 `UNMEASURED`）
+> 读起来像「这条车道可恢复」。现判词按读者提问顺序重排：
+> `SERVES_NONE_OF_THE_PROBED_GAP` → `UNVERIFIED_AGAINST_PANEL`（尺子没被量过，禁付任何 fill 词）
+> → `IS_A_DIFFERENT_RULER` → `COVERS_PART_OF_THE_PROBED_GAP` → `CAN_FILL_PART/PART_OF_THE_ROW`；
+> 面里新增 `ruler_scored` / `overlap_rows_total` / `servable_days_now` / `probed_days` 与
+> 三句 `verdict_facts`（数字全部来自被量的 dict）。自检 19→23 腿，含「未评分的尺子永不出 fill 词」
+> 与「退役词不许回潮」两条。当日实测读数见 `results/moneyflow_datacenter_probe.json` 与
+> `results/moneyflow_endpoint_matrix.json`（20:50 · 6 主机全 `REFUSED` · flake 0/12）。
 
 顺带把「同尺子」这件事也量了，而不是假设：这张表 12 个值列里能对上 6 个
 （收盘价、涨跌幅、主力净额、主力净占比、超大单净额净值 `INFLOW-OUTFLOW`、大单净额净值），

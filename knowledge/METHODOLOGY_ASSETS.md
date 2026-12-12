@@ -18978,3 +18978,15 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
   同一族两条路一个中招一个没中，差别只在措辞。
   正身=qa/kallow-second-path-r2829.md + scripts/etf_book_kallow_independent_ruler.py。
 
+
+### E-20261212-r2830 判词只能许诺它量过的东西，且要按读者的提问顺序排
+  r2830 修 moneyflow 探针：旧词 DATACENTER_GAPS_THE_MISSING_DAYS 是**否定事实**（它*不*覆盖全部缺口日）
+  写成了**能力口吻**，而且判词梯把它排在「尺子对不对得上」**之前**——于是 1/4 探针日可服务、重叠日零行、
+  ield_verdicts 全 UNMEASURED 的一张面，读起来像「这条车道可恢复」。
+  正法三步：①先答「供得上吗」→「是同一把尺子吗」→「能补多少」，**越往后越不许下结论**；
+  ②尺子没评分（重叠日零行）= 独立判词 UNVERIFIED_AGAINST_PANEL，此时任何 CAN_FILL/COVERS 词都是违约；
+  ③句子层给三句 erdict_facts，数字全部从被量的 dict 生成（零重叠时逐字印 NEVER been compared）。
+  **更快判据**：任何 face 的 verdict，先问两句——这个词的主语（能力还是缺陷）与它下面那一行的读数一致吗？
+  这一梯的步骤顺序，与读者真正会问的顺序一致吗？不一致就是「一档判词装不下两种事实」的下一层。
+  自检 4 腿钉死：网格 4×3×2×2×2 输入都不许产出退役词、未评分尺子永不出 fill 词、句子带数、面不许许诺。
+  正身=qa/moneyflow-probe-verdict-r2830.md + scripts/moneyflow_datacenter_probe.py。

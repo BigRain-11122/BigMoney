@@ -316,6 +316,59 @@ def missing_days(cutoff: str | None, expected: str, dates: list[str]) -> list[st
     return [d for d in dates if (cutoff is None or d > cutoff) and d <= expected]
 
 
+def verdict_for(availability: list[dict], ruler_scored: bool, core_agrees: bool,
+                columns_covered: int, columns_total: int) -> str:
+    """Five facts, five words -- and no word that promises more than was measured.
+
+    r2830: the retired word `DATACENTER_GAPS_THE_MISSING_DAYS` was a negative fact
+    ("it does NOT cover all gap days") spelled like a capability ("it gaps the missing
+    days"), and it sat ABOVE the ruler question, so a face written when 1 of 4 probed
+    days answered never said whether the report's money numbers even agree with the
+    panel. A reader -- or the next round's agent -- reads that as "the lane is
+    recoverable". Order below answers the questions in the order a reader asks them:
+    can it serve / is it the same ruler / does it cover the probed gap / how much of a row.
+    """
+    availability = availability or []
+    probed = len(availability)
+    servable = sum(1 for a in availability if a.get("full_cross_section"))
+    if probed == 0:
+        return "NOTHING_TO_BACKFILL"
+    if servable == 0:
+        return "DATACENTER_SERVES_NONE_OF_THE_PROBED_GAP"
+    if not ruler_scored:
+        # Rows exist for a gap day but no overlap day produced any: the report's numbers
+        # have never been compared with the panel, so no fill claim is payable.
+        return "DATACENTER_UNVERIFIED_AGAINST_PANEL"
+    if not core_agrees:
+        return "DATACENTER_IS_A_DIFFERENT_RULER"
+    if servable < probed:
+        return "DATACENTER_COVERS_PART_OF_THE_PROBED_GAP"
+    if columns_covered < columns_total:
+        return "DATACENTER_CAN_FILL_PART_OF_THE_ROW"
+    return "DATACENTER_CAN_FILL_THE_ROW"
+
+
+def verdict_facts(availability: list[dict], ruler_scored: bool, overlap_rows: int,
+                  missing: int, probed: int) -> list[str]:
+    """The same reading as the verdict, in sentences that cannot be read as its opposite.
+
+    Every sentence is derived from the measured dicts; none is handwritten per run.
+    """
+    availability = availability or []
+    servable = [a.get("day") for a in availability if a.get("full_cross_section")]
+    return [
+        "the report served %d of %d probed gap day(s) with a full cross-section%s"
+        % (len(servable), len(availability),
+           (" (" + ", ".join(str(d) for d in servable) + ")") if servable else ""),
+        "the gap is %d trading day(s) wide and the probe asked %d of them -- a probe "
+        "cannot speak for the days it never requested" % (missing, probed),
+        ("the report's numbers were compared with the panel on %d overlap row(s)"
+         % overlap_rows) if ruler_scored else
+        "no overlap day returned any row: the report's numbers have NEVER been compared "
+        "with the panel, so 'the gap is fillable' is not a measured claim",
+    ]
+
+
 # ------------------------------------------------------------------------ probe
 
 
@@ -397,23 +450,17 @@ def probe(sample_overlap_days: int = 2) -> dict:
     }
     ratio = ratio_hypothesis(ratio_pairs)
 
-    all_gap_days_available = all(a["full_cross_section"] for a in availability) and bool(availability)
     core_agrees = all(
         field_verdicts[c]["verdict"] == "AGREES" for c in AMOUNT_FIELDS + PRICE_FIELDS
     )
     columns_covered = len(COVERED)
     columns_total = len(PANEL_COLS) - 1
-
-    if not availability:
-        verdict = "NOTHING_TO_BACKFILL"
-    elif not all_gap_days_available:
-        verdict = "DATACENTER_GAPS_THE_MISSING_DAYS"
-    elif not core_agrees:
-        verdict = "DATACENTER_IS_A_DIFFERENT_RULER"
-    elif columns_covered < columns_total:
-        verdict = "DATACENTER_CAN_FILL_PART_OF_THE_ROW"
-    else:
-        verdict = "DATACENTER_CAN_FILL_THE_ROW"
+    overlap_rows_total = sum(int(d.get("rows") or 0) for d in overlap_detail)
+    ruler_scored = overlap_rows_total > 0 and any(
+        tally[c]["MATCH"] + tally[c]["MISMATCH"] > 0 for c in PRICE_FIELDS + AMOUNT_FIELDS
+    )
+    verdict = verdict_for(availability, ruler_scored, core_agrees,
+                          columns_covered, columns_total)
 
     return {
         "ts": now.strftime("%Y-%m-%dT%H:%M:%S"),
@@ -428,6 +475,10 @@ def probe(sample_overlap_days: int = 2) -> dict:
         "min_rows_for_cross_section": MIN_ROWS,
         "overlap_days": overlap_req,
         "overlap_detail": overlap_detail,
+        "overlap_rows_total": overlap_rows_total,
+        "ruler_scored": ruler_scored,
+        "probed_days": len(availability),
+        "servable_days_now": [a["day"] for a in availability if a.get("full_cross_section")],
         "field_verdicts": field_verdicts,
         "ratio_unit": ratio,
         "columns_covered": columns_covered,
@@ -436,6 +487,8 @@ def probe(sample_overlap_days: int = 2) -> dict:
         "absent_columns": ABSENT,
         "mismatch_head": mismatch_head,
         "universe_n": len(universe),
+        "verdict_facts": verdict_facts(availability, ruler_scored, overlap_rows_total,
+                                       len(gap_days), len(gap_days_probe)),
         "verdict": verdict,
     }
 
@@ -712,6 +765,21 @@ def check(payload: dict | None = None) -> tuple[int, dict]:
         problems.append("covered_columns disagrees with the mapping")
     if payload.get("verdict") == "DATACENTER_CAN_FILL_THE_ROW" and ABSENT:
         problems.append("verdict claims a full row while columns are absent")
+    # r2830: a fill claim is only payable on a scored ruler, and the retired word must
+    # never come back through a stale or hand-edited face.
+    probed = payload.get("probed_days")
+    servable = payload.get("servable_days_now") or []
+    if payload.get("verdict") == "DATACENTER_GAPS_THE_MISSING_DAYS":
+        problems.append("retired verdict: that word spelled a negative fact as a capability")
+    if isinstance(probed, int) and len(servable) > probed:
+        problems.append("servable_days_now names more days than the probe asked")
+    if payload.get("ruler_scored") and int(payload.get("overlap_rows_total") or 0) <= 0:
+        problems.append("face says the ruler was scored on zero overlap rows")
+    if payload.get("verdict") in ("DATACENTER_CAN_FILL_PART_OF_THE_ROW",
+                                  "DATACENTER_CAN_FILL_THE_ROW",
+                                  "DATACENTER_COVERS_PART_OF_THE_PROBED_GAP"):
+        if not payload.get("ruler_scored"):
+            problems.append("verdict promises coverage while the ruler was never scored")
     return (0 if not problems else 3), {"ok": not problems, "problems": problems}
 
 
@@ -879,6 +947,85 @@ def selftest() -> int:
             assert rc == 3 and any("STALE" in p for p in rep["problems"]), rep
 
     leg("L14 a face written on an older panel says STALE instead of looking fresh", t_check_stale)
+
+    def _avail(n_full, n_partial=0):
+        out = [{"day": "2026-12-%02d" % (i + 1), "success": True, "count": 5212,
+                "pages": 11, "full_cross_section": True} for i in range(n_full)]
+        out += [{"day": "2026-12-%02d" % (i + 20), "success": False, "count": 0,
+                 "pages": 0, "full_cross_section": False} for i in range(n_partial)]
+        return out
+
+    def t_verdict_ladder():
+        # nothing asked / nothing served / served but unscored / served and different /
+        # served and agreeing but partial / full row
+        assert verdict_for([], True, True, 6, 12) == "NOTHING_TO_BACKFILL"
+        assert verdict_for(_avail(0, 4), True, True, 6, 12) == \
+            "DATACENTER_SERVES_NONE_OF_THE_PROBED_GAP"
+        assert verdict_for(_avail(1, 3), False, True, 6, 12) == \
+            "DATACENTER_UNVERIFIED_AGAINST_PANEL"
+        assert verdict_for(_avail(4), True, False, 6, 12) == "DATACENTER_IS_A_DIFFERENT_RULER"
+        assert verdict_for(_avail(1, 3), True, True, 6, 12) == \
+            "DATACENTER_COVERS_PART_OF_THE_PROBED_GAP"
+        assert verdict_for(_avail(4), True, True, 6, 12) == \
+            "DATACENTER_CAN_FILL_PART_OF_THE_ROW"
+        assert verdict_for(_avail(4), True, True, 12, 12) == "DATACENTER_CAN_FILL_THE_ROW"
+
+    leg("L20 the verdict answers served-first, ruler-second, never in between", t_verdict_ladder)
+
+    def t_retired_word():
+        # r2830: the word that read as a capability for a negative fact is gone for good.
+        grid = []
+        for n_full in (0, 1, 3, 4):
+            for n_part in (0, 1, 3):
+                for scored in (True, False):
+                    for agrees in (True, False):
+                        for cov in (6, 12):
+                            grid.append(verdict_for(_avail(n_full, n_part), scored, agrees,
+                                                    cov, 12))
+        assert "DATACENTER_GAPS_THE_MISSING_DAYS" not in grid, grid
+        # and no fill word may appear while the ruler was never scored
+        unscored = [verdict_for(_avail(n, 4 - n), False, True, 6, 12) for n in (1, 2, 3)]
+        assert not any("CAN_FILL" in v or "COVERS" in v for v in unscored), unscored
+
+    leg("L21 an unscored ruler can never produce a fill word", t_retired_word)
+
+    def t_facts_read_as_measured():
+        facts = verdict_facts(_avail(1, 3), False, 0, 15, 4)
+        assert "served 1 of 4" in facts[0], facts
+        assert "asked 4" in facts[1] and "15 trading day(s)" in facts[1], facts
+        assert "NEVER been compared" in facts[2], facts
+        scored = verdict_facts(_avail(1, 3), True, 250, 15, 4)
+        assert "250 overlap row(s)" in scored[2], scored
+
+    leg("L22 the sentences carry the numbers they were measured with", t_facts_read_as_measured)
+
+    def t_check_promises():
+        base = {
+            "panel_cutoff": "2026-11-20", "expected_latest_bar": "2026-11-20",
+            "missing_trading_days": 0, "columns_total": len(PANEL_COLS) - 1,
+            "absent_columns": ABSENT, "covered_columns": sorted(COVERED),
+            "probed_days": 4, "servable_days_now": ["2026-12-11"],
+            "overlap_rows_total": 0, "ruler_scored": False,
+            "verdict": "DATACENTER_COVERS_PART_OF_THE_PROBED_GAP",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            _mk_panel(tmp, "000001", [{"date": "2026-11-20"}])
+            old = globals()["PANEL_DIR"]
+            globals()["PANEL_DIR"] = tmp
+            try:
+                rc, rep = check(dict(base))
+                assert rc == 3 and any("ruler was never scored" in p for p in rep["problems"]), rep
+                rc2, rep2 = check(dict(base, verdict="DATACENTER_GAPS_THE_MISSING_DAYS"))
+                assert rc2 == 3 and any("retired verdict" in p for p in rep2["problems"]), rep2
+                rc3, rep3 = check(dict(base, verdict="DATACENTER_UNVERIFIED_AGAINST_PANEL",
+                                       servable_days_now=["2026-12-11", "2026-12-12"],
+                                       probed_days=1))
+                assert rc3 == 3 and any("more days than the probe asked" in p
+                                        for p in rep3["problems"]), rep3
+            finally:
+                globals()["PANEL_DIR"] = old
+
+    leg("L23 a published face cannot promise what it never measured", t_check_promises)
 
     def t_classify():
         assert classify_probe("ERR", 0, "RemoteDisconnected('...')") == "REFUSED"

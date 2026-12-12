@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-12T09:13:48+0800",
+ "generated": "2026-12-12T20:42:49+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "a3e29c9a96115616d1d6790a378961b452cb488082411f875ae23903d6f2ce23",
- "n_legs": 567,
- "n_writer_legs": 305,
- "n_candidates": 31,
- "n_probed": 31,
+ "chain_sha256": "79a413b0df85cd00aa2b2fadf8053620bf7e9128dc954d0ed26ca77b6718929d",
+ "n_legs": 577,
+ "n_writer_legs": 315,
+ "n_candidates": 32,
+ "n_probed": 32,
  "deep": false,
  "n_permanent_red": 1,
  "verdict": "PERMANENT_REDS_PRESENT",
- "elapsed_sec": 26.3,
+ "elapsed_sec": 19.8,
  "rows": [
   {
    "leg": "etf_book_ladder_year_axis",
@@ -535,6 +535,23 @@
    "state": "PERMANENT_RED",
    "rc": 1,
    "first_line": "CHECK FAILED upstream face cutoff 2026-12-11 != this face 2026-12-10"
+  },
+  {
+   "leg": "etf_book_factor_survival",
+   "script": "scripts/etf_book_factor_survival.py",
+   "check_cmd": [
+    "python",
+    "scripts/etf_book_factor_survival.py",
+    "check"
+   ],
+   "script_sha256": "b4b3213ed999ad252b04251168ad1e38864357c2fd4197306d538ce5211bd436",
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "state": "CURRENT",
+   "rc": 0,
+   "first_line": "check OK: verdict=SURVIVORS_EARN_LESS cutoff=2026-12-11 factors=6 survivors=5 source_check=SOURCE_DOES_NOT_MATCH_TODAY"
   }
  ]
 }
