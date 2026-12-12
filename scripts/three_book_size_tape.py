@@ -48,6 +48,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FACE = os.path.join(ROOT, "results", "three_book_size_tape.json")
 RESMD = os.path.join(ROOT, "results", "three_book_size_tape.md")
 DOC = os.path.join(ROOT, "research", "THREE-BOOK-SIZE-TAPE.md")
+UNITS_FACE = os.path.join(ROOT, "results", "three_book_size_units.json")
 SCHEMA = "three-book-size-tape/v1"
 TZ = timezone(timedelta(hours=8))
 ORDER = ["etf", "cb", "carry"]
@@ -78,6 +79,33 @@ def _plain(o):
 
 
 # ------------------------------------------------------------------ 尺子
+def units_disclosure() -> dict:
+    """carry 这一列在本面以基差点位计；同一列折成收益率后值多少钱，由单位面回答。
+
+    本面不改自己的两臂算术：换口径会让每个权重、每个杠杆读数一起换尺，那是另一张
+    预注册的事。这里只把「这张单上的 carry 金额是按点数算的」和单位面的对照读数并排
+    摆出来，读者不会只看到那一个 ¥130。
+    """
+    try:
+        with open(UNITS_FACE, encoding="utf-8") as fh:
+            u = json.load(fh)
+    except Exception:  # noqa: BLE001
+        return {"status": "absent", "pointer": "results/three_book_size_units.json",
+                "note": "单位面缺失：carry 金额仍按点数列计算，未经对照"}
+    ticket = u.get("ticket") or {}
+    pub = (ticket.get("published") or {}).get("carry") or {}
+    cor = (ticket.get("corrected") or {}).get("carry") or {}
+    return {
+        "status": "wired",
+        "source": "results/three_book_size_units.json",
+        "source_cutoff": u.get("evidence_cutoff"),
+        "carry_ticket_published_cny": pub.get("cny"),
+        "carry_ticket_corrected_cny": cor.get("cny"),
+        "unit_factor_points_over_returns": (u.get("units") or {}).get("unit_factor_points_over_returns"),
+        "read": "carry 的金额占比按点数列算出；按每手名义额折成收益率后同一批数据给出对照数",
+    }
+
+
 def _roll_mean(s: pd.Series, win: int) -> pd.Series:
     return s.rolling(win, min_periods=win).mean()
 
@@ -328,6 +356,7 @@ def derive() -> dict:
             "corr_today": corr_today,
         },
         "today": {"bar": cutoff, "books": today},
+        "units_disclosure": units_disclosure(),
         "full_window": {"constant": stA_all, "rolling": stB_all},
         "common_window": {"constant": stA, "rolling": stB},
         "stress": {
@@ -387,6 +416,19 @@ def render_md(o: dict) -> str:
     L.append("> 金额占比不是跨书可比的量：carry 的序列以基差点位计（1 手日收益波动 = %s 元/年），"
              "所以它的金额占比看起来极小、目标风险却和另外两本同量级。要一起读的是「目标风险」那一列。" %
              format(W.CARRY_PER_LOT_VOL_CNY, ",.0f"))
+    u = o.get("units_disclosure") or {}
+    if u.get("status") == "wired":
+        L.append("")
+        L.append("> carry 的金额是按**基差点位**算出来的，本页两臂的权重算术都沿用这个口径。"
+                 "把同一列按每手名义额折成收益率（点数/收益率 ≈ %s 倍）后，同一份钱包给它的票是 %s 元，"
+                 "不是 %s 元（对照面 %s，%s 收盘）。换口径会让每个权重一起换尺，所以本面不改判据，只把两个数并排。" %
+                 (format(u.get("unit_factor_points_over_returns") or 0.0, ",.0f"),
+                  format(u.get("carry_ticket_corrected_cny") or 0.0, ",.0f"),
+                  format(u.get("carry_ticket_published_cny") or 0.0, ",.0f"),
+                  u.get("source"), u.get("source_cutoff")))
+    else:
+        L.append("")
+        L.append("> 单位面（results/three_book_size_units.json）缺失：carry 的金额仍按点数列计算，未经对照。")
     L.append("")
     L.append("今天 sqrt(1'Σ1)=%.4f（滚动相关：%s），单书风险 %.2f%%。" % (
         o["arm_rolling"]["root_sum_today"],
@@ -621,6 +663,28 @@ def selftest() -> int:
         globals()["derive"] = _real_derive
     leg("面板推进时 check 以非零退出（链才付得起刷新）",
         _face_on_disk and _rc_stale == 2, "face=%s rc=%r" % (_face_on_disk, _rc_stale))
+
+    # 12 r2824: 单位面缺失时 disclosure 不许炸（面可以缺席，读者不能被静默留给错误数）
+    _real_units = globals()["UNITS_FACE"]
+    try:
+        globals()["UNITS_FACE"] = os.path.join(ROOT, "results", "_no_such_units_face.json")
+        miss = units_disclosure()
+    finally:
+        globals()["UNITS_FACE"] = _real_units
+    leg("单位面缺失时 disclosure 诚实缺席（不炸）", miss.get("status") == "absent",
+        "status=%r" % miss.get("status"))
+
+    # 13 单位面在位时两个 carry 票据都带出来；对照数必须大于本页数（这就是单位面的全部意义）
+    live_units = units_disclosure()
+    ok13 = live_units.get("status") in ("wired", "absent")
+    if live_units.get("status") == "wired":
+        ok13 = (live_units.get("carry_ticket_published_cny") is not None
+                and live_units.get("carry_ticket_corrected_cny") is not None
+                and live_units["carry_ticket_corrected_cny"] > live_units["carry_ticket_published_cny"])
+    leg("单位面在位时两个 carry 票据都带出", ok13,
+        "status=%r pub=%s cor=%s" % (live_units.get("status"),
+                                     live_units.get("carry_ticket_published_cny"),
+                                     live_units.get("carry_ticket_corrected_cny")))
 
     bad = [n for n, ok, _ in legs if not ok]
     for name, ok, detail in legs:

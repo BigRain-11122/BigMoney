@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2823,
+  "round_no": 2824,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4723,5 +4723,16 @@
     "next": "first: adopt the r2822+r2823 chain record when the in-flight run closes (or run --only=three_book_size_tape,three_book_size_units in a quiet window to light the new leg) and surface every rc!=0 leg verbatim; then decide whether the tape face should print the corrected carry ticket (6047x) so the wrong number stops being the one on the page (<=48h)",
     "CEO 三行": "当前活=把 tape 的消费者（three_book_size_units）接上链并修掉它「说 STALE 却退出 0」的出生站缺陷，同时把面从 12-08 追到 12-11 | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\three_book_size_units.json（2026-12-12T18:4x·判词 THE_UNIT_SLIP_IS_A_LEVERAGE_SLIP·carry 票据 ¥131→¥789,969＝6047×·杠杆 +0.79）＋qa/three-book-size-units-leg-r2823.md | 下个里程碑=新链腿在真实链跑里点一次火并采信全链判决（≤48h）",
     "delivery": "pending commit of this round"
+  },
+  "r2824": {
+    "ts": "2026-12-12T19:03:28+08:00",
+    "what": "r2824: wired the units face into the tape page as a disclosure block (carry ticket 130.63 -> 789,969 shown side by side) and fired the new three_book_size_units chain leg for the first time",
+    "artifacts": [
+      "results/three_book_size_tape.json",
+      "research/THREE-BOOK-SIZE-TAPE.md",
+      "scripts/three_book_size_tape.py",
+      "qa/three-book-units-disclosure-r2824.md"
+    ],
+    "evidence": "tape selftest 14/14; chain --only=three_book_size_units 54.0s CHECK OK"
   }
 }
