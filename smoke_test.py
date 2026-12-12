@@ -18535,6 +18535,14 @@ def _finish() -> int:
             # same bar goes red here.
             ("the witness counts the independent voices behind one money field",
              [sys.executable, "scripts/etf_book_money_face_witness.py", "check"]),
+            # r2833 (r2832's next-pointer): the witness asked for a second independent face for
+            # `signed_capital_cny`, but that wallet is never computed -- it is a literal typed
+            # into seven modules and three spots of every ticket card. A second "ruler" would
+            # only reprint it. This leg asks the question that can actually fail: do all the
+            # declarations and all the printing faces still carry one number? A split literal
+            # would leave every face self-consistent while the signed wallet quietly changed.
+            ("the signed wallet is counted at its declarations, not re-computed",
+             [sys.executable, "scripts/etf_book_signed_capital_origin.py", "check"]),
             # r2813: the check above can only speak when its inputs are the ones it was
             # priced on. It used to compare the numbers first, so a face rebuilt by another
             # round printed INPUT_DRIFT (CHECK FAILED) instead of STALE -- and the chain's

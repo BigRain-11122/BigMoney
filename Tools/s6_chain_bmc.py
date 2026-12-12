@@ -4397,6 +4397,16 @@ LEGS = [
     ("etf_book_money_face_witness",
      ["python", "scripts/etf_book_money_face_witness.py", "check"],
      ["python", "scripts/etf_book_money_face_witness.py", "run"]),
+    # r2833 (r2832's next-pointer): the witness reports `signed_capital_cny` as SOLE on three
+    # rows and asked for a second independent face. That request was the wrong shape: the
+    # signed ¥ is not computed anywhere, it is declared -- seven module literals plus three
+    # spots inside every ticket card. A "second ruler" could only reprint the same literal.
+    # This census measures independence where it actually lives: do all the declarations and
+    # all the printing faces carry one number? It sits after the faces it reads and before the
+    # page, so one run leaves it current against both.
+    ("etf_book_signed_capital_origin",
+     ["python", "scripts/etf_book_signed_capital_origin.py", "check"],
+     ["python", "scripts/etf_book_signed_capital_origin.py", "run"]),
     # r2766: the CEO page is the last consumer in this table (see the note at `daily_report`).
     # Its inputs include the ticket, the fill-window pair, the year-gate family, punctuality,
     # late_sheet_price, do_or_wait and the capacity faces -- every one of them is refreshed

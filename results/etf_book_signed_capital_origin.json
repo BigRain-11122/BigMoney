@@ -1,0 +1,68 @@
+{
+ "face": "results/etf_book_signed_capital_origin.json",
+ "script": "scripts/etf_book_signed_capital_origin.py",
+ "evidence_cutoff": "2026-12-11",
+ "question": "CEO 签字的那笔本金，是不是全世界只有一处在声明、其余都是忠实复述？",
+ "criterion": "本金不是算出来的，是声明的。所以它的独立性在**声明处**计量，不在计算处：一张票卡里的每一个位置、每一处模块字面量、每一张印它的面，必须都是同一个数。对它要求「两条独立算法给出同一答案」是范畴错误——那只会得到同一个字面量被抄两遍。",
+ "why_sole_is_not_a_defect": "见证面把 signed_capital_cny 的三行标成 SOLE（同一 bar 上只有一个印者）。对派生量那是缺陷；对声明量那不是——它的独立性由本面在源码与票卡层计量。",
+ "origin": {
+  "path": "results/etf_book_order/TICKET-2026-12-11-card.json",
+  "bar": "2026-12-11",
+  "value": 1000000.0
+ },
+ "card_arms": [
+  {
+   "arm": "capital_cny",
+   "value": 1000000.0
+  },
+  {
+   "arm": "card_capital_cny",
+   "value": 1000000.0
+  },
+  {
+   "arm": "config.capital_cny",
+   "value": 1000000.0
+  }
+ ],
+ "n_card_arms": 3,
+ "literals": {
+  "n_declarations": 8,
+  "distinct_values": [
+   1000000.0
+  ],
+  "modules": [
+   "scripts/astock_veto_holdable_width.py",
+   "scripts/cb_gate_floor_terminal.py",
+   "scripts/defensive_ruler_decision_impact.py",
+   "scripts/etf_book_do_or_wait.py",
+   "scripts/etf_book_late_sheet_price.py",
+   "scripts/etf_book_punctuality.py",
+   "scripts/etf_book_year_concentration_money.py",
+   "scripts/idx_fut_carry_paper.py"
+  ]
+ },
+ "faces": {
+  "n_printers": 3,
+  "n_agreeing": 3,
+  "disagreeing": [],
+  "rows": [
+   {
+    "face": "results/etf_book_ceiling_binding_quality.json",
+    "path": "book.signed_capital_cny",
+    "value": 1000000.0
+   },
+   {
+    "face": "results/etf_book_ceiling_print_fragility.json",
+    "path": "book.signed_capital_cny",
+    "value": 1000000.0
+   },
+   {
+    "face": "results/etf_book_ticket_band.json",
+    "path": "signed_capital_cny",
+    "value": 1000000.0
+   }
+  ]
+ },
+ "n_independent_declaration_sites": 11,
+ "verdict": "SIGNED_CAPITAL_ONE_ORIGIN_N_REPRINTS"
+}

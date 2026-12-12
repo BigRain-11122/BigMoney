@@ -18990,3 +18990,22 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
   这一梯的步骤顺序，与读者真正会问的顺序一致吗？不一致就是「一档判词装不下两种事实」的下一层。
   自检 4 腿钉死：网格 4×3×2×2×2 输入都不许产出退役词、未评分尺子永不出 fill 词、句子带数、面不许许诺。
   正身=qa/moneyflow-probe-verdict-r2830.md + scripts/moneyflow_datacenter_probe.py。
+
+
+### E-20261212-r2833 声明量的独立性在**声明处**计量，不在计算处
+  r2832 的指针是「给 `signed_capital_cny` 剩下三行单嘴各配第二张独立面」。照做会得到一盏假绿灯：
+  那个数**从来没有被算过**，它是手打字面量——票卡里三处（`capital_cny` / `card_capital_cny` /
+  `config.capital_cny`）+ 8 个模块 `CAPITAL_CNY = 1_000_000.0`，共 **11 个声明点**。
+  「再要一条独立算法」在这个对象上只会把同一个字面量抄第二遍，正是 r2826 记的
+  `SIGNED_MONEY_FIELD_SHARED_RULER`（不同名字调同一个函数）在声明层的翻版。
+  真正的风险是**声明劈叉**：某处被改，下游每张面仍各自自洽，而 CEO 签字所依的钱包悄悄变了。
+  **更快判据**：看到「这个字段只有一个声音 → 给它造第二个」时，先问**这个量是派生的还是声明的**。
+  派生（上限/k_allow/收益率）→ 造形状不同的第二算法（r2827/r2829 范式）；
+  声明（本金/费率/参数）→ 第二声音必须来自**声明层**（源码字面量 + 票卡内多处），
+  并给出「声明的 N 个点是不是同一个数」的普查；对它要求两条独立算法是范畴错误。
+  落地：判词梯 `NO_ORIGIN`(rc2) / `CARD_INTERNALLY_SPLIT` / `LITERAL_SPLIT` / `FACE_DISAGREES` /
+  `NO_REPRINTS`(全 rc3) / `ONE_ORIGIN_N_REPRINTS`(rc0)；缺一处也算劈叉（缺失≠一致）；
+  check 只按内容比、不看 mtime（cutoff 动了喊 STALE，同 cutoff 数字不等才 CHECK FAILED）。
+  **坑**：一次性摸底探针用严格正则 `^\s*CAPITAL_CNY\s*=\s*[0-9_.]+\s*$` 只数出 7 个模块，
+  漏掉行尾带注释的那一个；面内正则容许行尾注释才数对 8。凡「数声明处」必须容许行尾注释。
+  正身=qa/signed-capital-origin-r2833.md + scripts/etf_book_signed_capital_origin.py。
