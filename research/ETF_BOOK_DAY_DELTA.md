@@ -39,7 +39,7 @@
 | `/admission/reads/oos_sharpe` | 1.7384 | 1.736 | DATA_ADVANCED |  |
 | `/admission/top2_share` | 0.7081 | 0.7084 | DATA_ADVANCED |  |
 | `/admission/worst` | 1.0057 | 0.9726 | DATA_ADVANCED |  |
-| `/ahead_day_weight/one_book_day/n_shared_leaves` | 24199 | 26291 | DATA_ADVANCED |  |
+| `/ahead_day_weight/one_book_day/n_shared_leaves` | 24199 | 26274 | DATA_ADVANCED |  |
 | `/alias_census/across/n_families` | 23 | 25 | DATA_ADVANCED |  |
 | `/alias_census/across/n_members` | 50 | 55 | DATA_ADVANCED |  |
 | `/alias_census/board/n_cross_name_pairs` | 1295 | 1292 | DATA_ADVANCED |  |
@@ -319,7 +319,7 @@
 | `/alias_stability/stability/refused_by_gate/DAYS_APART` | 18 | 16 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_by_gate/WALKS_APART` | 303 | 292 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_total` | 306 | 296 | DATA_ADVANCED |  |
-| `/authority/owner_silent_h` | 540.5 | 569.6 | CLOCK |  |
+| `/authority/owner_silent_h` | 540.5 | 573.0 | CLOCK |  |
 | `/backtest_band/12 名·8% 波动目标（生产卡片口径）/full/cagr_pct` | 9.57 | 9.54 | DATA_ADVANCED |  |
 | `/backtest_band/12 名·8% 波动目标（生产卡片口径）/full/sharpe` | 0.99 | 0.98 | DATA_ADVANCED |  |
 | `/backtest_band/12 名·8% 波动目标（生产卡片口径）/oos/cagr_pct` | 17.41 | 17.33 | DATA_ADVANCED |  |
@@ -1023,9 +1023,9 @@
 | `/family_coherence/panels_detail/1/columns` | 1657 | 1658 | DATA_ADVANCED |  |
 | `/family_coherence/receipt/elapsed_sec` | 845.1 | 891.3 | CLOCK |  |
 | `/family_coherence/signflip/arms/3/sign_cells` | 12 | 11 | DATA_ADVANCED |  |
-| `/fleet/rows/0/age_h` | 539.88 | 568.96 | CLOCK |  |
-| `/fleet/rows/1/age_h` | 1003.05 | 1032.13 | CLOCK |  |
-| `/fleet/rows/2/age_h` | 1.45 | 0.12 | CLOCK |  |
+| `/fleet/rows/0/age_h` | 539.88 | 571.4 | CLOCK |  |
+| `/fleet/rows/1/age_h` | 1003.05 | 1034.56 | CLOCK |  |
+| `/fleet/rows/2/age_h` | 1.45 | 0.47 | CLOCK |  |
 | `/floor_provenance/grid/full|all/bars` | 1682 | 1683 | DATA_ADVANCED |  |
 | `/floor_provenance/grid/full|graded/bars` | 1682 | 1683 | DATA_ADVANCED |  |
 | `/forward/bars` | 35 | 36 | DATA_ADVANCED |  |

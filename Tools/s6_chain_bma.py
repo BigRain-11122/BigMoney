@@ -273,14 +273,38 @@ def _selftest():
     want("a dead pid is taken over", ok4 is True)
     _lock_release(lp)
 
+    # r2821: the words are answered before the lock and before any leg. `--help` used to
+    # fall through and start the 567-leg list; an unknown flag must fail closed instead.
+    # The assertion is "neither word touched the lock", not "no lock file exists" -- a dead
+    # session can leave one behind, and that is the takeover case, not this leg's business.
+    def _lock_bytes():
+        try:
+            with open(_lock_path_default(), "rb") as fh:
+                return fh.read()
+        except OSError:
+            return None
+
+    lock_before = _lock_bytes()
+    quiet = sys.stdout
+    try:
+        with open(os.devnull, "w", encoding="utf-8") as dn:
+            sys.stdout = dn
+            rc_help = main(["s6_chain_bma.py", "--help"])
+            rc_bad = main(["s6_chain_bma.py", "--nonsense"])
+    finally:
+        sys.stdout = quiet
+    want("--help answers without running a leg", rc_help == 0)
+    want("an unknown flag fails closed (rc2)", rc_bad == 2)
+    want("neither word touched the lock", _lock_bytes() == lock_before)
+
     import shutil
     shutil.rmtree(tmp, ignore_errors=True)
     if fails:
         print("selftest FAIL: " + "; ".join(fails))
         return 1
-    print("selftest 12/12 PASS (progress evidence: header, per-leg rc, missing=127, "
+    print("selftest 15/15 PASS (progress evidence: header, per-leg rc, missing=127, "
           "timestamp, append-safe; lock: live pid wins, dead pid taken over, release "
-          "is owner-only; no shared face touched)")
+          "is owner-only; CLI: --help runs nothing, unknown flag rc2; no shared face touched)")
     return 0
 
 
@@ -301,6 +325,15 @@ def main(argv):
         elif a == "--selftest":
             selftest = True
             args.remove(a)
+        elif a in ("--help", "-h"):
+            # r2821: `--help` used to fall through to the runner, so asking what the tool
+            # does started the whole leg list (r2445 family, third live fire fleet-wide).
+            print(__doc__)
+            return 0
+        elif a.startswith("-"):
+            print(f"unknown option {a!r} (expected --only=<legs>, --list, --selftest, "
+                  f"--help) -- refusing to guess; no leg was run")
+            return 2
     round_no = args[0] if args else "0"
 
     if selftest:

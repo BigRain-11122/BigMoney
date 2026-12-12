@@ -18905,3 +18905,12 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
 - 坑：首版只在「绑定日」上跑面板尺度却拿它**逐印剔薄**——非绑定日尺度是 None，永远剔不掉，「剔薄印后上限」系统性偏高。正法 = 一次量完 8 个窗口的候选日并集（500 天）。
 - How：任何「一个数被一根印定住」的结论，先并排印两根尺子（自己的邻域 + 独立面板的当日尺度），再把名级薄分常态/一次性；只有两根都正常才准说「真的装不下」。
 - **M-20261212-r2813 「一条 check 的红被自己的比较顺序挡住：链只认 STALE 这个词」**（proven）：`etf_book_capital_yield` 的冒烟红跨了两轮，读起来像算术回归（`INPUT_DRIFT equity_yield 0.1234 vs 0.1233`），实际是**另一轮重建了它的输入面**。三个错叠在一起：①`check()` 先比数值、最后才扫输入指纹，于是「输入被重建」被印成 `CHECK FAILED`；②链的修复规则是 `"stale" in text.lower()`，`CHECK FAILED` 永远不触发重建，而它自己的重建只要 0.1s；③生产者 `etf_equity_alpha`（~309s）排在消费者之后 3,300 行，同一次链跑里消费者只能判上一代面，于是**每轮必然再红一次**。可复用四条：①**修复路径不能藏在自己的判词后面**——先问「这条红是算错了，还是我的输入换了一代」；指纹比对必须排在数值比对之前，判词要用链能认的词（STALE）；②**生产者必须排在消费者之前**（r2766 同族），否则每次链跑都差一代，红是结构性的不是偶发的；③**给面补戳要补确定性的**：`evidence_cutoff`（面板最后一根 bar）只有换 bar 才变，而墙钟 `generated` 会让每次重跑都改字节，把每个下游面永久标成 stale；④补戳之后探针的 `why` 也要跟着判词分支，否则一张 `FACE_IS_STAMPED` 的证据面还在复述「它没有戳」。证据：scripts/etf_book_capital_yield.py（selftest 39/39）+ scripts/etf_equity_alpha.py（selftest 6/6·check ok 4 臂）+ Tools/s6_chain_bmc.py（selftest 20/20·571 腿唯一）+ 链实弹 `--only=etf_equity_alpha,etf_book_capital_yield` 225.4s→0.5s `CHECK OK ... +refresh(rc=0,0.1s)` + qa/capital-yield-stale-order-r2813.md。
+
+## E-20261212-r2821 一个词分派错，读腿就成了写腿：`check` / `--help` 两枚工具面的第三发实弹
+
+- 症状长得不像同一个病：`python scripts/etf_book_day_delta.py check` **把面重写了一遍**（还 rc=0，看着像通过）；`python Tools/s6_chain_bma.py --help` **起了 567 腿的链**，被 5 分钟静默看门狗砍掉、留下死 pid 锁。两个都是「问一句」被当成「做一遍」。
+- 根因同一个：`main()` 只看**旗标**（`--check`/`--selftest`），其它任何词（包括看着最像的裸词 `check`、`--help`）都掉进「默认 = 写手」。分派是**黑名单**不是白名单，而默认动作恰好是最贵的那一个。
+- 正法三条：①`CMDS = ("run", "check", "selftest")` **白名单**，未知词**先于任何写盘** `rc 2`；②`--help`/`-h` 在**取锁之前**打印 docstring 并 `rc 0`（问工具干什么不该跑它）；③判据要**用哈希证明**——「`check` 前后目标文件 sha256 相等」，不是「我写了 check 分支」（r2782 的第一版就是这样自证成功却仍在写）。
+- 两枚自捕值得抄走：(a) **`main(argv)` 有两种约定会互相冒充**——`argparse` 收「不含程序名」，而手写 `main(argv)` 里 `argv[1:]` 收「含程序名」。自检腿少写一个程序名，就从「返回 0 的读腿」变成「起全链的写腿」（本轮自检挂满 5 分钟正是这么来的，腿里现在显式传 `s6_chain_bma.py`）。(b) 锁腿的判据不能写「锁文件不存在」——任何一次被杀都会让它永久红（r1850 族），要写「锁**字节**没变」：死会话留下的锁是**接管场景**，不是这条腿的事。
+- 为什么这次值得升成资产：同一族在本仓已三发（`etf_book_underwater` r2782、`supply_candidate_face`、本轮 `etf_book_day_delta`），全队第三发（`s6_chain_bma`）。一条可复用的检查：**任何「读/查/看」的词，先用前后哈希证明它没写盘；任何「未知词」，先证明它 rc2 而不是掉进默认分支。**
+- 证据：scripts/etf_book_day_delta.py（selftest 51/51·L23/L23b/L23c）+ Tools/s6_chain_bma.py（selftest 15/15）+ 实弹 `... check` rc0 且 json/md 双哈希不变 + 链 `--only=etf_book_day_delta_write,etf_book_day_delta` 2/2 rc0 + qa/day-delta-cli-guard-r2821.md。

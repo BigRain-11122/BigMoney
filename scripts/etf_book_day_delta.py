@@ -35,6 +35,7 @@ Usage:
   python scripts/etf_book_day_delta.py --check
   python scripts/etf_book_day_delta.py --md
 """
+import argparse
 import hashlib
 import json
 import os
@@ -52,6 +53,10 @@ OUT_JSON = os.path.join(ROOT, "results", "etf_book_day_delta.json")
 OUT_MD = os.path.join(ROOT, "research", "ETF_BOOK_DAY_DELTA.md")
 
 SCHEMA = "etf_book_day_delta/v1"
+# r2821: the CLI words are declared, never inferred from whatever falls through. The writer is
+# the default action, so a free-form word used to republish the face -- `... check` looked like
+# a pass and was in fact a rebuild (r2782 family, third live fire).
+CMDS = ("run", "check", "selftest")
 # Faces that are *about* the clock: they are supposed to move overnight at an unchanged cut.
 # Frozen here, never inferred from the data (a wildcard would swallow the money buckets too).
 CLOCK_TOKENS = ("age_h", "age_days", "silent_h", "silence_h", "owner_silent", "lag_days",
@@ -889,6 +894,35 @@ def selftest():
         check("L22d an edited CRLF page is still stale",
               rc == 1 and "STALE" in out[0], (rc, out[-1:]))
 
+    # L23 r2821: asking "is the face current?" must not republish the face. The bare word
+    # `check` used to fall through to the writer, so every question was silently an answer --
+    # the face was rewritten by the leg that was supposed to only read it.
+    with tempfile.TemporaryDirectory() as tdc:
+        p_prev = os.path.join(tdc, "LIVE-BOOK-20261113.json")
+        p_today = os.path.join(tdc, "LIVE-BOOK-20261114.json")
+        face = os.path.join(tdc, "face.json")
+        _dump_page(p_prev, _page("2026-11-13", 50.81, "rate only", 40.5))
+        _dump_page(p_today, _page("2026-11-13", 50.81, "rate only", 40.5))
+        _dump_page(face, run(pages_dir=tdc))
+        with open(face, "rb") as fh:
+            before = hashlib.sha256(fh.read()).hexdigest()
+        quiet = sys.stdout
+        try:
+            with open(os.devnull, "w", encoding="utf-8") as dn:
+                sys.stdout = dn
+                rc_word = main(["check", "--out", face, "--pages", tdc])
+                rc_bad = main(["chek", "--out", face, "--pages", tdc])
+        finally:
+            sys.stdout = quiet
+        with open(face, "rb") as fh:
+            after = hashlib.sha256(fh.read()).hexdigest()
+        check("L23 the word `check` reads the face and never rewrites it",
+              rc_word == 0 and before == after, (rc_word, before[:8], after[:8]))
+        check("L23b an unknown word fails closed (rc2) and writes nothing",
+              rc_bad == 2 and before == after, (rc_bad, before[:8], after[:8]))
+        check("L23c no argument resolves to the writer, not to a reader",
+              _parser().parse_args([]).cmd == "run", _parser().parse_args([]).cmd)
+
     print("selftest %d/%d %s" % (total[0] - fails[0], total[0], "PASS" if not fails[0] else "FAIL"))
     return 0 if not fails[0] else 1
 
@@ -965,11 +999,32 @@ def check_published(pages_dir=None, out_json=None, say=print):
     return 0
 
 
-def main(argv):
-    if "--selftest" in argv:
+def _parser():
+    ap = argparse.ArgumentParser(description="what moved overnight on the money page")
+    ap.add_argument("cmd", nargs="?", default="run")
+    ap.add_argument("--out", default=OUT_JSON)
+    ap.add_argument("--pages", default=None)
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--md", action="store_true")
+    return ap
+
+
+def main(argv=None):
+    a = _parser().parse_args(argv)
+    # r2821 (r2782 family): only the three declared words are accepted. Anything else fails
+    # closed with rc2 *before* any write -- an unknown word must never reach the writer.
+    if a.cmd not in CMDS:
+        print("etf_book_day_delta: unknown command %r (expected one of %s) -- refusing to "
+              "guess; nothing was written" % (a.cmd, "/".join(CMDS)))
+        return 2
+    if a.selftest or a.cmd == "selftest":
         return selftest()
-    if "--check" in argv:
-        return check_published()
+    if a.check or a.cmd == "check":
+        return check_published(pages_dir=a.pages, out_json=a.out)
+    if a.md:
+        write_md(_load(a.out))
+        return 0
     payload = run()
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(payload, fh, ensure_ascii=False, indent=1)
