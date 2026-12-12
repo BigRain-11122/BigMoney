@@ -1,0 +1,356 @@
+{
+ "schema": "exchange-calendar-cliff/v1",
+ "face": "exchange_calendar_cliff",
+ "question": "When the official trading calendar ends, can the gates that check whether the panel is alive still see a new session -- and can they say they cannot?",
+ "evidence_cutoff": "2026-12-31",
+ "as_of": "2026-12-12",
+ "sources": {
+  "calendar": "data/exchange_calendar.csv",
+  "fetch_stamp": "data/exchange_calendar._fetch.json",
+  "next_decision": "results/etf_book_next_decision.json",
+  "probes_use": "scripts/exchange_calendar_audit.py + scripts/marks_coverage.py"
+ },
+ "coverage": {
+  "calendar_first": "1990-12-19",
+  "calendar_last": "2026-12-31",
+  "rows": 8797,
+  "as_of": "2026-12-12",
+  "sessions_after_as_of": 14,
+  "last_row_is_behind_now": false,
+  "fetch_stamp": {
+   "ts": "2026-12-12T15:16:45",
+   "source": "akshare.tool_trade_date_hist_sina",
+   "rows": 8797,
+   "sha256": "e393f45ff7137bddbfc670c178676df40eaf34bb494b29e44049d81a4b9305f3"
+  },
+  "fetch_rows_match_artifact": true,
+  "next_decision_bar": null,
+  "next_decision_projected": "2027-01-07",
+  "next_decision_needed_sessions": 18,
+  "next_decision_covered_sessions": 14,
+  "next_decision_missing_sessions": 4,
+  "next_decision_sits_outside_calendar": true
+ },
+ "readers": {
+  "n_files": 38,
+  "counts": {
+   "membership": 28,
+   "last_row": 20,
+   "position": 2,
+   "other": 4
+  },
+  "files": {
+   "cb_dual_low.py": {
+    "shape": [
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "ceo_live_usage.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "daily_report.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "data_lane_freshness.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "etf_book_calendar_book.py": {
+    "shape": [
+     "membership",
+     "position"
+    ],
+    "degrades_silently": false
+   },
+   "etf_book_ceo_page.py": {
+    "shape": [
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "etf_book_floor_refresh_cadence.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "etf_book_forward.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "etf_book_live_quote.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "etf_book_next_decision.py": {
+    "shape": [
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "etf_book_order.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "etf_book_permit_value_clock.py": {
+    "shape": [
+     "other"
+    ],
+    "degrades_silently": false
+   },
+   "etf_book_production.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "etf_book_swap_freshness.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "etf_book_swap_units.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "etf_book_year_gate.py": {
+    "shape": [
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "etf_paper_signal.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "etf_premium_face.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "etf_share_conversion.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "exchange_calendar_audit.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "exchange_calendar_cliff.py": {
+    "shape": [
+     "membership",
+     "last_row",
+     "position"
+    ],
+    "degrades_silently": true
+   },
+   "futures_book_marks.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "futures_tail_divergence.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "futures_tsmom_signal.py": {
+    "shape": [
+     "other"
+    ],
+    "degrades_silently": false
+   },
+   "lane_lag_unit_guard.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "live_book_section_bars.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "marks_coverage.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "moneyflow_ic_reference.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "moneyflow_splice_map.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "supply_alignment.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "update_etf_wide.py": {
+    "shape": [
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "update_futures.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "update_heat.py": {
+    "shape": [
+     "membership"
+    ],
+    "degrades_silently": false
+   },
+   "update_lhb_inst.py": {
+    "shape": [
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "update_repo.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "update_zt_pool.py": {
+    "shape": [
+     "membership",
+     "last_row"
+    ],
+    "degrades_silently": true
+   },
+   "s6_chain_bmb.py": {
+    "shape": [
+     "other"
+    ],
+    "degrades_silently": false
+   },
+   "s6_chain_bmc.py": {
+    "shape": [
+     "other"
+    ],
+    "degrades_silently": false
+   }
+  },
+  "note": "text scan over scripts/ and Tools/: a file that merely mentions the calendar in a docstring classifies the same as one that uses it, and the count includes the auditor itself and this face"
+ },
+ "probes": [
+  {
+   "as_of": "2026-12-31",
+   "expected_last_day": "2026-12-31",
+   "expected_saturates_at_last_row": true,
+   "alive_panel": {
+    "tail": "2026-12-31",
+    "verdict": "in_sync",
+    "missing": []
+   },
+   "dead_panel": {
+    "tail": "2026-12-31",
+    "verdict": "in_sync",
+    "missing": []
+   },
+   "alive_and_dead_indistinguishable": true,
+   "marks_rows_n": 2,
+   "marks_last_trading_day_seen": "2026-12-31",
+   "marks_has_a_row_for_a_2027_session": false
+  },
+  {
+   "as_of": "2027-01-04",
+   "expected_last_day": "2026-12-31",
+   "expected_saturates_at_last_row": true,
+   "alive_panel": {
+    "tail": "2027-01-04",
+    "verdict": "in_sync",
+    "missing": []
+   },
+   "dead_panel": {
+    "tail": "2026-12-31",
+    "verdict": "in_sync",
+    "missing": []
+   },
+   "alive_and_dead_indistinguishable": true,
+   "marks_rows_n": 2,
+   "marks_last_trading_day_seen": "2026-12-31",
+   "marks_has_a_row_for_a_2027_session": false
+  },
+  {
+   "as_of": "2027-01-05",
+   "expected_last_day": "2026-12-31",
+   "expected_saturates_at_last_row": true,
+   "alive_panel": {
+    "tail": "2027-01-05",
+    "verdict": "in_sync",
+    "missing": []
+   },
+   "dead_panel": {
+    "tail": "2026-12-31",
+    "verdict": "in_sync",
+    "missing": []
+   },
+   "alive_and_dead_indistinguishable": true,
+   "marks_rows_n": 2,
+   "marks_last_trading_day_seen": "2026-12-31",
+   "marks_has_a_row_for_a_2027_session": false
+  }
+ ],
+ "verdict": "SILENT_BLINDNESS",
+ "answer_sentence": "The official calendar stops at 2026-12-31, and the function every freshness gate uses (exchange_calendar_audit.expected_last_day) has no out-of-range branch: asked on 2027-01-04 it still answers 2026-12-31. The probe shows what that costs -- a panel that is perfectly up to date (tail 2027-01-04) and a panel that died on 2026-12-31 both read `in_sync` with missing=none. So from the first session after 2026-12-31 the gate that is supposed to notice a dead feed cannot tell it from a live one, and it cannot say so: 20 of 38 calendar readers take the last row.",
+ "not_measured": [
+  "whether the upstream (akshare.tool_trade_date_hist_sina) has already published 2027 -- this face runs offline and only reads the local artifact and its fetch stamp",
+  "the reader inventory is a text scan, not a proof: a file that mentions the calendar in a docstring is counted the same way as one that uses it",
+  "nothing here is a forecast of the 2027 sessions; the projection in next_decision is weekday arithmetic minus published holidays and is quoted, not recomputed"
+ ]
+}
