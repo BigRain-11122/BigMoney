@@ -4578,7 +4578,7 @@
   "r2798": {
     "watermark": "GREEN (red=false lane=healthy; not re-probed this round)",
     "s0": "machine_id=bm-c; HEAD dd8b4439f5, 0/0 vs origin; orphan_face_probe orphans=0 py_faces=6; repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, two interactive peers idle since 12-07/12-08, 146 face writes predate the round, 0 inside the overlap) -> shared faces writable",
-    "s05": "orders_ack_scan not re-run this round (no new order lines seen at round start); earlier rounds read 119 orders / 380 acks / unacked=[]",
+    "s05": "orders_ack_scan CLEAN at the S7 close: 119 orders / 380 acks / unacked=[] (124 stale notes are historical other-machine orders); fleet/inbox unread 0",
     "s1": "smoke_reuse_probe SMOKE_FINISHED 935 legs / 854 pass / 81 fail @2026-12-12T00:06:35 (r2412, no second suite)",
     "product": "the CEO page no longer prints the book headline as if it were a measurement: scripts/ceo_live_usage.py now quotes results/etf_book_headline_phase_band.json beside the 11.42% / -10.21% line (20 starts inside one rebalance cycle: CAGR 4.12-12.68%, median 9.14%, published rank 0.65; MDD -21.63..-8.60%, published -10.21% is the 3rd shallowest; 16/20 starts print a negative worst year)",
     "files": "scripts/ceo_live_usage.py + docs/live_usage/LIVE-2026-12-12.{md,json} + LIVE-latest twins + Tools/s6_chain_bmc.py (3 new legs) + smoke_test.py (6 new legs) + qa/headline-band-on-page-r2798.md",
