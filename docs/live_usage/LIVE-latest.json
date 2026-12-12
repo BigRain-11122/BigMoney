@@ -2,7 +2,7 @@
  "schema": "ceo_live_usage_v1_9",
  "ticket": "T-202609-28-105",
  "day": "2026-12-12",
- "generated": "2026-12-12T08:42:04",
+ "generated": "2026-12-12T09:48:28",
  "market": {
   "state": "RED",
   "asof": "2026-12-11",
@@ -634,7 +634,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 95000.3
+    "last_append_age_min": 95066.7
    },
    {
     "family": "FUND-VALUE-P1",
@@ -642,7 +642,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 95844.8
+    "last_append_age_min": 95911.1
    },
    {
     "family": "FUND-DIVLOWVOL-P1",
@@ -650,7 +650,7 @@
     "have": 2000,
     "target": 2000,
     "dup_k": 0,
-    "last_append_age_min": 92638.1
+    "last_append_age_min": 92704.5
    }
   ]
  },
@@ -757,7 +757,7 @@
  "etf_permission": {
   "present": true,
   "path": "results/etf_book_permission_vs_size.json",
-  "generated": "2026-12-12T06:16:52",
+  "generated": "2026-12-12T09:46:52",
   "cutoff": "2026-12-11",
   "verdict": "SIZE_IS_THE_ONLY_KNOB",
   "permission": "ADMIT",
@@ -812,12 +812,20 @@
     "word": "CAPACITY_LIMITED"
    }
   ],
+  "ticket_book": {
+   "book": "ticket_construction_plain_plus_overlay",
+   "word": "ADMIT",
+   "top2_share_pct_with_partial_year": 66.72,
+   "top2_share_pct_full_years_only": 77.59,
+   "line_pct": 70.0,
+   "source": "results/etf_book_year_gate/WRAPPER-GATE.json"
+  },
   "sentences": [
    "在 2026-12-11 这一档，同一张 ¥1,000,000 的单上挂着 3 个词，别把它们读成一件事：整手面在 2026-12-11 读 **TRADABLE_AT_1000000**（5 名各至少 1 手、残差 0.0920% NAV）——它数的是 100 份一手，不是许可；许可词见下一条，两本不同的书各说各的。",
    "许可词有两个，各属一本不同的书：这张票实际记的构造 **ticket_construction_plain_plus_overlay** 读 **ADMIT**（五项全过：Y1_positive_years_share、Y2_median_positive、Y3_worst_year、Y4_top2_share、C1_capacity）；被判的那本书 **nobond_vt08_adopted** 读 **UNADJUDICABLE_PHASE**，没过的是 Y4_top2_share、C1_capacity（两年集中度 70.84% vs 线 70.00%）——两个词不是同一个测量的两种读法，票的词说「这张票能记」，书的词说「这本书的年份形状过不过线」。",
    "本条要回答的是「改尺寸能不能换来许可」：从 250,000 到 4,000,000，两年份额恒为 70.84%（线 70.00%），到线的距离恒为 -2.30pp——换成本金只是同一段距离值不同的钱（-8,256 → -132,099），所以**缩放这张单不会让判词翻面**。",
    "要翻面，改的是**年形状**不是本金：2025 那一年少 2.30pp，换成当时 100 万本金上就是 -33,025 元，top-2 才回到线下——这与「等几年再说」是两件事，也与「买小一点」是两件事。",
-   "哪张回执说话：**etf_book_wrapper_year_gate**（cutoff 2026-12-11），因为它读的是这张单所在的那一档；etf_book_partial_year_caliber 也留着，但它回答的是另一个问题（换口径会不会换词）——在三种口径下这本书都读 ADMIT，所以它没有资格把词改回 ADMIT。"
+   "哪张回执说话：**etf_book_wrapper_year_gate**（cutoff 2026-12-11），因为它读的是这张单所在的那一档；etf_book_partial_year_caliber 也留着，但它回答的是另一个问题（换口径会不会换词）。这里有两个对象，别说成一本：①被判的那本书 `nobond_vt08_adopted` 的年门词在三种口径下不变（A=CAPACITY_LIMITED、B=CAPACITY_LIMITED、P=CAPACITY_LIMITED）——它的词不随口径动，所以那张更旧的回执没有资格把词改回 ADMIT；②这张票实际记的构造 `ticket_construction_plain_plus_overlay` 的 **ADMIT** 是在含部分年的口径下读出来的：同一系列只算完整年时 top-2 份额是 **77.59%**（含部分年 66.72%，线 70.00%，差 10.87pp）——口径一换，这个数就跨过线。所以这张票的许可词是**口径事实**，不是这本书的稳健属性；读到它时要把口径一起读。"
   ]
  },
  "etf_order": {
@@ -825,7 +833,7 @@
   "file": "TICKET-2026-12-11.json",
   "bar": "2026-12-11",
   "decision_bar": "2026-12-11",
-  "generated": "2026-12-12T05:34:54+08:00",
+  "generated": "2026-12-12T09:44:32+08:00",
   "rows": [
    {
     "symbol": "512040",
@@ -1925,7 +1933,7 @@
   "published_cny": 9123940.0,
   "untargeted_every_day_cny": 6024096.39,
   "evidence_cutoff": "2026-12-11",
-  "generated": "2026-12-12T04:31:55+08:00",
+  "generated": "2026-12-12T09:13:19+08:00",
   "path": "results/etf_book_card12_capacity_toll.json",
   "present": true
  },

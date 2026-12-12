@@ -320,6 +320,22 @@ def build():
     else:
         line_pct = round(float(line_frac) * 100.0, 2)
 
+    # the ticket's own construction is a third arm in the same table: its word was read on
+    # the partial-year series, and the same series on full years only is a different number.
+    # Both are the producer's own fields -- nothing is re-judged here (r2790).
+    def _pct(x):
+        return round(float(x) * 100.0, 2) if x is not None else None
+
+    _ym = (ex or {}).get("year_metrics") or {}
+    ticket_book = {
+        "book": EXECUTED,
+        "word": permission,
+        "top2_share_pct_with_partial_year": _pct(_ym.get("top2_share")),
+        "top2_share_pct_full_years_only": _pct(_ym.get("top2_share_full_only")),
+        "line_pct": line_pct,
+        "source": "results/etf_book_year_gate/WRAPPER-GATE.json",
+    }
+
     sentences = []
     line_txt = ("%.2f%%" % line_pct) if line_pct is not None else "线未读到"
     res_txt = ("%.4f" % lot["residual_pct_nav"]) if lot.get("residual_pct_nav") is not None else "—"
@@ -349,13 +365,30 @@ def build():
                 by=gap.get("best_year"), dpp=abs(gap["delta_pp"]), dc=_cny(gap["delta_cny"])))
     if authority.get("chosen"):
         ch = authority["chosen"]
+        _tbw = ticket_book["top2_share_pct_with_partial_year"]
+        _tbf = ticket_book["top2_share_pct_full_years_only"]
+        _jt = ticket_book["line_pct"]
+        _jcal = judged.get("words_by_caliber") or {}
+        _jcal_txt = "、".join("%s=%s" % (k, v) for k, v in sorted(_jcal.items())) or "未公布"
+        _calibers_differ = (_tbw is not None and _tbf is not None
+                            and abs(_tbf - _tbw) > 0.005)
         sentences.append(
             "哪张回执说话：**{n}**（cutoff {c}），因为它读的是这张单所在的那一档；"
-            "{rej} 也留着，但它回答的是另一个问题（换口径会不会换词）——在三种口径下这本书都读 "
-            "{w}，所以它没有资格把词改回 ADMIT。".format(
+            "{rej} 也留着，但它回答的是另一个问题（换口径会不会换词）。"
+            "这里有两个对象，别说成一本：①被判的那本书 `{jb}` 的年门词在三种口径下不变"
+            "（{jcal}）——它的词不随口径动，所以那张更旧的回执没有资格把词改回 ADMIT；"
+            "②这张票实际记的构造 `{tb}` 的 **{ww}** 是在含部分年的口径下读出来的："
+            "同一系列只算完整年时 top-2 份额是 **{tbf}%**（含部分年 {tbw}%，线 {line}，"
+            "差 {dpp:.2f}pp）——口径一换，这个数就跨过线。所以这张票的许可词是**口径事实**，"
+            "不是这本书的稳健属性；读到它时要把口径一起读。".format(
                 n=ch["name"], c=ch["evidence_cutoff"],
                 rej="、".join(r["name"] for r in authority.get("rejected") or []) or "（无更旧回执）",
-                w=permission))
+                jb=judged.get("book") or "（缺面）", jcal=_jcal_txt,
+                tb=EXECUTED, ww=permission or "（无词）",
+                tbf=("%.2f" % _tbf) if _tbf is not None else "—",
+                tbw=("%.2f" % _tbw) if _tbw is not None else "—",
+                line=line_txt,
+                dpp=((_tbf - _tbw) if _calibers_differ else 0.0)))
 
     honest = [
         "本面不动任何判词：许可词以 WRAPPER-GATE 为正身，整手词以 etf_book_ticket_floor 为正身，"
@@ -366,6 +399,8 @@ def build():
         "表里 5 档都是现算的（build(capital=…)），不是把 1 档乘出来。",
         "整手面随本金会换词（表二），这正说明「尺寸」只对整手摩擦有话语权：把它当成许可旋钮就会读出一个假的通过。",
         "年集口径含部分年（本批 2026），已由源面逐行标注；本面不改口径。",
+        "票面构造的词只在含部分年的口径下取 ADMIT；同一系列只算完整年时 top-2 份额更高"
+        "（两个读数并排印在 ticket_book 里）——本面不改词，也不替它判。",
         "本面口径截止 = 源面截止：{c}。若源面推进而本面未重跑，本面的 cutoff 会落后——check 会先说 STALE。".format(
             c=wrapper.get("evidence_cutoff")),
     ]
@@ -407,6 +442,7 @@ def build():
             "slot_word": tp.get("permission_word"),
         },
         "judged_book": judged,
+        "ticket_book": ticket_book,
         "words_on_the_ticket": n_words,
         "authority": authority,
         "lot_word": lot,
@@ -614,6 +650,21 @@ def selftest():
         leg("published face's chosen authority is the wrapper",
             ((o.get("authority") or {}).get("chosen") or {}).get("name")
             == "etf_book_wrapper_year_gate")
+        # r2790: the ticket's own construction and the judged book are two objects.  A
+        # sentence that says "in all three calibers this book reads ADMIT" names neither.
+        _tb = o.get("ticket_book") or {}
+        leg("ticket construction prints both calibers side by side",
+            _tb.get("top2_share_pct_with_partial_year") is not None
+            and _tb.get("top2_share_pct_full_years_only") is not None
+            and _tb["top2_share_pct_full_years_only"]
+            > _tb["top2_share_pct_with_partial_year"])
+        leg("the judged book's caliber words agree (so that receipt cannot move it)",
+            len(set(((o.get("judged_book") or {}).get("words_by_caliber") or {}).values())) <= 1)
+        leg("no sentence merges the two objects under one 'this book'",
+            all("这三种口径下这本书都读" not in s and "三种口径下这本书都读" not in s
+                for s in (o.get("sentences") or [])))
+        leg("the ticket's word travels with the caliber it was read on",
+            any("口径事实" in s for s in (o.get("sentences") or [])))
 
     # 5 (r2226) a sentence that says ADMIT may not also say "the only thing that did
     # not pass is <nothing>" -- the gate's own check names, or a plain "all passed"

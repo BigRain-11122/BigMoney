@@ -1341,6 +1341,7 @@ def _etf_permission_face():
         "authority_cutoff": (authority.get("chosen") or {}).get("evidence_cutoff"),
         "rejected": [{"name": r.get("name"), "cutoff": r.get("evidence_cutoff"),
                       "word": r.get("word")} for r in (authority.get("rejected") or [])],
+        "ticket_book": d.get("ticket_book") or {},
         "sentences": d.get("sentences") or [],
     }
 
@@ -5401,8 +5402,17 @@ def render_md(p: dict) -> str:
         L.append(
             f"  - 哪张回执说话：**{_ep.get('authority_name')}**"
             f"（cutoff {_ep.get('authority_cutoff')}），因为它读的是这张单所在的那一档；"
-            f"{_rej}——那张回答的是另一个问题（换口径会不会换词），三种口径下这本书都读同一个词，"
-            "所以它没有资格把词改回 ADMIT。")
+            f"{_rej}——那张回答的是另一个问题（换口径会不会换词），所以它不能把词改回 ADMIT。")
+        _tb = _ep.get("ticket_book") or {}
+        if (_tb.get("top2_share_pct_full_years_only") is not None
+                and _tb.get("top2_share_pct_with_partial_year") is not None):
+            L.append(
+                f"  - **这张票的词是口径事实，不是这本书的稳健属性**：`{_tb.get('book')}` 的 "
+                f"{_tb.get('word')} 读在「部分年算一年」的口径上——同一系列只算完整年时 top-2 是 "
+                f"**{_tb['top2_share_pct_full_years_only']:.2f}%**（含部分年 "
+                f"{_tb['top2_share_pct_with_partial_year']:.2f}%，线 "
+                f"{(_tb.get('line_pct') if _tb.get('line_pct') is not None else float('nan')):.2f}%），"
+                "口径一换这个数就跨过线。读到这个词时要把口径一起读。")
         L.append(f"  - 出处：`{_ep['path']}`（generated {_ep.get('generated')}"
                  f"·cutoff {_ep.get('cutoff')}·判词 {_ep.get('verdict')}）")
     eo = p.get("etf_order") or {}
@@ -9568,10 +9578,17 @@ def selftest() -> int:
                       and "{} 个量不了".format(_pfc.get("UNMEASURED", 0)) in _pfb)
                 check("an UNMEASURED check is printed as 量不了, never folded into 过 "
                       "(r2772/r1850)",
-                      ("量不了" in _pfb) == (int(_pfc.get("UNMEASURED") or 0) > 0)
-                      and all(not (c.get("state") == "UNMEASURED"
-                                   and ("**过**·" + str(c.get("name_zh") or "")) in _pfb)
-                              for c in (_pfp1.get("checks") or [])))
+                      # the count line always carries the substring 「量不了」 -- even when it
+                      # reads 「0 个量不了」 -- so testing for the substring made this leg and
+                      # the count leg above mutually exclusive at UNMEASURED=0 (r2790).  Bind
+                      # it to the per-check marker: each UNMEASURED check must have its own
+                      # 「**量不了**·<name>」 line, and none may read 「**过**·<name>」.
+                      all(not (c.get("state") == "UNMEASURED"
+                               and ("**过**·" + str(c.get("name_zh") or c.get("id") or "")) in _pfb)
+                          for c in (_pfp1.get("checks") or []))
+                      and all(("**量不了**·" + str(c.get("name_zh") or c.get("id") or "")) in _pfb
+                              for c in (_pfp1.get("checks") or [])
+                              if c.get("state") == "UNMEASURED"))
                 # the producer's English why sentence must not appear verbatim
                 _pf_why = next((str(c.get("why")) for c in (_pfp1.get("checks") or [])
                                 if c.get("why") and len(str(c.get("why"))) > 24), "")
