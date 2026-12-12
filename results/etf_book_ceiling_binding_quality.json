@@ -1,0 +1,409 @@
+{
+ "face": "etf_book_ceiling_binding_quality",
+ "script": "scripts/etf_book_ceiling_binding_quality.py",
+ "evidence_cutoff": "2026-12-11",
+ "source_face": {
+  "path": "docs/live_book/LIVE-BOOK-20261211.json",
+  "priced_bar": "2026-12-11"
+ },
+ "question": "钱包上限底下那根印，是「那天全市场没人交易」还是「这只名自己塌了」还是「真的装不下」？",
+ "criterion": "名级薄印 = 邻域比值 < 0.80；市场级薄日 = 全场面板尺度 < 0.70（冻结，看结果不改线）",
+ "caliber": {
+  "tails": [
+   20,
+   40,
+   60,
+   80,
+   120,
+   180,
+   250,
+   500
+  ],
+  "pct": 0.05,
+  "neighbor_k": 5,
+  "name_thin_ratio": 0.8,
+  "market_thin_ratio": 0.7,
+  "panel_span": 10,
+  "panel_min_sessions": 60,
+  "rules": [
+   "一根印 = 一个名 × 一个会话；会话是各名自己的交易日",
+   "成交额 = data/daily 的 amount 列（元），不是成交量",
+   "面板尺子 = 全 data/daily 每只名当日额 ÷ 自己前后各 10 根中位，再取中位；本书成员也在面板里",
+   "剔薄印后的上限是上界：剔掉一根，下一根顶上，真上限只会更高",
+   "不做成本/滑点修正：容量面，不是收益面",
+   "未来 bar 先丢：date <= priced_bar"
+  ]
+ },
+ "book": {
+  "n_hold": 5,
+  "weights": [
+   0.080427
+  ],
+  "signed_capital_cny": 1000000.0
+ },
+ "tails": [
+  {
+   "tail": 20,
+   "n_names": 5,
+   "n_candidate_prints": 100,
+   "missing": [],
+   "ceiling_cny": 15031682.77,
+   "binding": {
+    "symbol": "159758",
+    "day": "2026-12-02",
+    "amount_cny": 24179063.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.479019,
+    "rank_in_name": 1,
+    "name_sessions": 20,
+    "amount_vs_name_median": 0.484874,
+    "name_thin_profile": {
+     "sessions_with_ratio": 20,
+     "thin_sessions": 7,
+     "thin_share": 0.35,
+     "thin_share_pct": 35.0,
+     "pattern": "RECURRING"
+    }
+   },
+   "binding_market": {
+    "day": "2026-12-02",
+    "scale": 0.958063,
+    "n_names": 1699,
+    "thin_share": 20.0706,
+    "n_thin": 341
+   },
+   "class": "NAME_THIN_RECURRING",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "RECURRING",
+   "n_prints_dropped": 20,
+   "ceiling_ex_thin_cny": 26875524.39,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159758",
+    "day": "2026-11-25",
+    "amount_cny": 43230356.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 78.7925
+  },
+  {
+   "tail": 40,
+   "n_names": 5,
+   "n_candidate_prints": 200,
+   "missing": [],
+   "ceiling_cny": 15031682.77,
+   "binding": {
+    "symbol": "159758",
+    "day": "2026-12-02",
+    "amount_cny": 24179063.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.479019,
+    "rank_in_name": 1,
+    "name_sessions": 40,
+    "amount_vs_name_median": 0.484874,
+    "name_thin_profile": {
+     "sessions_with_ratio": 40,
+     "thin_sessions": 14,
+     "thin_share": 0.35,
+     "thin_share_pct": 35.0,
+     "pattern": "RECURRING"
+    }
+   },
+   "binding_market": {
+    "day": "2026-12-02",
+    "scale": 0.958063,
+    "n_names": 1699,
+    "thin_share": 20.0706,
+    "n_thin": 341
+   },
+   "class": "NAME_THIN_RECURRING",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "RECURRING",
+   "n_prints_dropped": 46,
+   "ceiling_ex_thin_cny": 25998524.75,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159758",
+    "day": "2026-11-12",
+    "amount_cny": 41819667.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 72.9582
+  },
+  {
+   "tail": 60,
+   "n_names": 5,
+   "n_candidate_prints": 300,
+   "missing": [],
+   "ceiling_cny": 15031682.77,
+   "binding": {
+    "symbol": "159758",
+    "day": "2026-12-02",
+    "amount_cny": 24179063.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.479019,
+    "rank_in_name": 1,
+    "name_sessions": 60,
+    "amount_vs_name_median": 0.510371,
+    "name_thin_profile": {
+     "sessions_with_ratio": 60,
+     "thin_sessions": 20,
+     "thin_share": 0.333333,
+     "thin_share_pct": 33.3333,
+     "pattern": "RECURRING"
+    }
+   },
+   "binding_market": {
+    "day": "2026-12-02",
+    "scale": 0.958063,
+    "n_names": 1699,
+    "thin_share": 20.0706,
+    "n_thin": 341
+   },
+   "class": "NAME_THIN_RECURRING",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "RECURRING",
+   "n_prints_dropped": 66,
+   "ceiling_ex_thin_cny": 23253051.84,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159758",
+    "day": "2026-09-29",
+    "amount_cny": 37403464.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 54.6936
+  },
+  {
+   "tail": 80,
+   "n_names": 5,
+   "n_candidate_prints": 400,
+   "missing": [],
+   "ceiling_cny": 13881649.82,
+   "binding": {
+    "symbol": "159758",
+    "day": "2026-08-17",
+    "amount_cny": 22329189.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.481323,
+    "rank_in_name": 1,
+    "name_sessions": 80,
+    "amount_vs_name_median": 0.487679,
+    "name_thin_profile": {
+     "sessions_with_ratio": 80,
+     "thin_sessions": 28,
+     "thin_share": 0.35,
+     "thin_share_pct": 35.0,
+     "pattern": "RECURRING"
+    }
+   },
+   "binding_market": {
+    "day": "2026-08-17",
+    "scale": 0.987386,
+    "n_names": 1676,
+    "thin_share": 15.2148,
+    "n_thin": 255
+   },
+   "class": "NAME_THIN_RECURRING",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "RECURRING",
+   "n_prints_dropped": 92,
+   "ceiling_ex_thin_cny": 20434064.43,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159758",
+    "day": "2026-09-03",
+    "amount_cny": 32869010.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 47.202
+  },
+  {
+   "tail": 120,
+   "n_names": 5,
+   "n_candidate_prints": 600,
+   "missing": [],
+   "ceiling_cny": 13881649.82,
+   "binding": {
+    "symbol": "159758",
+    "day": "2026-08-17",
+    "amount_cny": 22329189.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.60048,
+    "rank_in_name": 1,
+    "name_sessions": 120,
+    "amount_vs_name_median": 0.457017,
+    "name_thin_profile": {
+     "sessions_with_ratio": 120,
+     "thin_sessions": 38,
+     "thin_share": 0.316667,
+     "thin_share_pct": 31.6667,
+     "pattern": "RECURRING"
+    }
+   },
+   "binding_market": {
+    "day": "2026-08-17",
+    "scale": 0.987386,
+    "n_names": 1676,
+    "thin_share": 15.2148,
+    "n_thin": 255
+   },
+   "class": "NAME_THIN_RECURRING",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "RECURRING",
+   "n_prints_dropped": 139,
+   "ceiling_ex_thin_cny": 19412273.86,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159758",
+    "day": "2026-08-12",
+    "amount_cny": 31225419.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 39.8413
+  },
+  {
+   "tail": 180,
+   "n_names": 5,
+   "n_candidate_prints": 900,
+   "missing": [],
+   "ceiling_cny": 13072474.42,
+   "binding": {
+    "symbol": "159207",
+    "day": "2026-03-30",
+    "amount_cny": 21027598.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.498361,
+    "rank_in_name": 1,
+    "name_sessions": 180,
+    "amount_vs_name_median": 0.19808,
+    "name_thin_profile": {
+     "sessions_with_ratio": 180,
+     "thin_sessions": 50,
+     "thin_share": 0.277778,
+     "thin_share_pct": 27.7778,
+     "pattern": "RECURRING"
+    }
+   },
+   "binding_market": {
+    "day": "2026-03-30",
+    "scale": 0.94065,
+    "n_names": 1508,
+    "thin_share": 22.679,
+    "n_thin": 342
+   },
+   "class": "NAME_THIN_RECURRING",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "RECURRING",
+   "n_prints_dropped": 202,
+   "ceiling_ex_thin_cny": 19233947.55,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159207",
+    "day": "2026-04-03",
+    "amount_cny": 30938574.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 47.1332
+  },
+  {
+   "tail": 250,
+   "n_names": 5,
+   "n_candidate_prints": 1250,
+   "missing": [],
+   "ceiling_cny": 4637280.39,
+   "binding": {
+    "symbol": "159209",
+    "day": "2025-12-10",
+    "amount_cny": 7459251.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.343887,
+    "rank_in_name": 1,
+    "name_sessions": 250,
+    "amount_vs_name_median": 0.081566,
+    "name_thin_profile": {
+     "sessions_with_ratio": 250,
+     "thin_sessions": 53,
+     "thin_share": 0.212,
+     "thin_share_pct": 21.2,
+     "pattern": "ONE_OFF"
+    }
+   },
+   "binding_market": {
+    "day": "2025-12-10",
+    "scale": 0.993326,
+    "n_names": 1410,
+    "thin_share": 16.2411,
+    "n_thin": 229
+   },
+   "class": "NAME_THIN_ONE_OFF",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "ONE_OFF",
+   "n_prints_dropped": 276,
+   "ceiling_ex_thin_cny": 8241713.6,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159207",
+    "day": "2025-12-29",
+    "amount_cny": 13257126.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 77.7273
+  },
+  {
+   "tail": 500,
+   "n_names": 3,
+   "n_candidate_prints": 1500,
+   "missing": [
+    "159209",
+    "159207"
+   ],
+   "ceiling_cny": 1714631.9,
+   "binding": {
+    "symbol": "159758",
+    "day": "2025-06-04",
+    "amount_cny": 2758054.0,
+    "weight": 0.080427,
+    "neighbor_ratio": 0.399335,
+    "rank_in_name": 1,
+    "name_sessions": 500,
+    "amount_vs_name_median": 0.082511,
+    "name_thin_profile": {
+     "sessions_with_ratio": 500,
+     "thin_sessions": 129,
+     "thin_share": 0.258,
+     "thin_share_pct": 25.8,
+     "pattern": "RECURRING"
+    }
+   },
+   "binding_market": {
+    "day": "2025-06-04",
+    "scale": 0.893307,
+    "n_names": 1218,
+    "thin_share": 26.4368,
+    "n_thin": 322
+   },
+   "class": "NAME_THIN_RECURRING",
+   "name_thin": true,
+   "market_thin": false,
+   "name_pattern": "RECURRING",
+   "n_prints_dropped": 357,
+   "ceiling_ex_thin_cny": 3371756.38,
+   "ceiling_ex_thin_binding": {
+    "symbol": "159758",
+    "day": "2025-04-18",
+    "amount_cny": 5423605.0,
+    "weight": 0.080427
+   },
+   "ceiling_ex_thin_move_pct": 96.6461
+  }
+ ],
+ "panel_baseline": {
+  "n_days": 500,
+  "median_scale": 0.979366,
+  "median_thin_share_pct": 17.4726,
+  "note": "全部候选日的基线；绑定日落在基线上=那天不是例外"
+ },
+ "drops_total": 482,
+ "verdict": "CEILING_SITS_ON_A_RECURRING_DRY_NAME"
+}
