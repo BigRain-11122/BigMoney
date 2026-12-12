@@ -16,7 +16,6 @@
     "delivery": "commit 4bdd1c44b7 (11 files, +375/-133) pushed origin/main 53149b7189..4bdd1c44b7; rev-list origin/main...HEAD = 0/0; local-commits-not-on-origin = 0",
     "s6_live_at_close": "full chain in flight (pythonw pid 36344, results/_s6_r2822.log) at 20/573 legs; two non-zero legs reported verbatim: update_daily rc=2 (['510300'] failure, data_cutoff 2026-12-11, 0 new rows) and lane_source_truth rc=3 (moneyflow SOURCE_DOWN: panel tail 2026-11-20 vs expected 2026-12-11, 37/40 failure verbs). The other 18 legs rc0"
   },
-
   "r2821": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 face written by the scheduler probe, not re-probed this round)",
     "s0": "machine_id=bm-c; HEAD da178e72df (round 2819 delivery), 0/0 with origin; orphan_face_probe orphans=0 py_faces=4 resident_servers=0; repo_write_contention rc0 CLEAN (single codely host on this tree, 15 write patterns excluded)",
@@ -33,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2822,
+  "round_no": 2823,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4708,5 +4707,21 @@
     "guards": "attrition_ledger_guard scan CLEAN (4 ledgers, 历史缩行 healed 照录)；本轮零删除零归档，treasure_guard 未触发；pre-commit / pre-push 未拦",
     "not_done": "①上游是否已公布 2027 未测（本面全程离线）；②未修 exchange_calendar_audit 本体（共享代码面，CONTENTION）；③未进 S6 链/冒烟腿；④未向 WORK-BANK 登记（共享面）；⑤读者清单为文本扫描非证明",
     "next": "修 expected_last_day 越界分支（返回 None + CALENDAR_TOO_SHORT）+ 抓取侧拒收未越过今天+30 天的列表，验收物=本面判词从 SILENT_BLINDNESS 退回 LOUD_STOP"
+  },
+  "r2823": {
+    "watermark": "GREEN (red=false lane=healthy, written 18:33:03 by the scheduler probe; next_pick is the moneyflow IC batch, still claimed and blocked on the source)",
+    "s0": "machine_id=bm-c; HEAD b02d02a771 (round 2822 delivery), 0/0 vs origin; orphan_face_probe orphans=0 py_faces=6 resident_servers=1; repo_write_contention rc0 CLEAN (single codely host on this tree, 14 write patterns excluded)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are historical other-machine orders); group decisions read from origin blob at its post-move path subsidiaries/cph4/docs/decisions.md, 256,527B sha16 1915b1bb5e78460c == self watermark, last batch is 78 (2026-11-19), zero D-202612 rows -> zero new decision rows; group orders subsidiaries/cph4/docs/orders.md 132,944B sha16 c6db87dd324b78d9 unchanged -> zero new orders; fleet inbox unread 0",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED (959 legs, 959 PASS, 0 FAIL, 2026-12-12T18:08:30) -> adopted, no second suite started (r2412). r2820's two reds stay cured",
+    "product": "(a) scripts/three_book_size_units.py: the STALE branch of check() returned 0, so no chain leg could ever pay it (r2766) -- now rc2, pinned by selftest leg 13 (fake derive moves only the cutoff, the real face is never touched); selftest 16/16. (b) Tools/s6_chain_bmc.py: registered the tailor-made leg ('three_book_size_units', [check], [run]) right after three_book_size_tape, because it imports that module's weights/tape_stats -- chain --selftest 20/20 with n_refresh=312. (c) refreshed the face 2026-12-08 -> 2026-12-11 and republished json/md/doc.",
+    "product_read": "The tape's own consumer had the identical disease one day later: the face was priced on 12-08 while the books ran to 12-11, check printed STALE_PANEL and exited 0 (measured rc=0 in 59.9s), and there was no leg anywhere -- so the smoke's own `check` leg printed PASS across three bars on a face that had stopped moving. Fresh reading (cutoff 2026-12-11): verdict THE_UNIT_SLIP_IS_A_LEVERAGE_SLIP, carry ticket 131 -> 789,969 CNY (6047x), integer lots 0 on both arms, performance cost -0.05pp CAGR / -0.0052 Sharpe, leverage +0.79 (0.8047 -> 1.5918). The unit slip is a rounding error in performance and roughly a doubling in position.",
+    "verify": "units selftest 16/16 PASS (new leg: fake-derive STALE -> rc=2, face=True) in 55.9s; units run rc0 writing three files; units check rc0 CHECK OK (re-derives 60s and matches); chain --selftest 20/20 PASS; run_leg contract re-read: _repairable = 'stale' in text.lower() or 'face missing', so STALE_PANEL + rc2 buys the refresh; DEFAULT_LEG_TIMEOUT 900s vs ~60s/leg",
+    "self_caught": "one. The methodology increment line I appended landed mangled (PowerShell/python inline string ate the backslashes: \\three became TAB+'hree', \\$? became \\True) -- the exact trap E-20261212-r2822 recorded a day ago. Fixed by writing the text to a file first and letting python read it (results/_r2823_meth_line.txt), then asserting no TAB in the line.",
+    "s6_note": "The r2822 full chain is STILL IN FLIGHT (pythonw pid 36344, results/_s6_r2822.log, 114/573 legs at 18:32, grew to the futures legs) -- r1687 one writer per face, so this round did not start a second chain. The new leg therefore has NO live-fire record yet; the next chain run (which reloads LEGS) pays it.",
+    "guards": "attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed); no scheduled task registered or touched (CEO 2026-10-17 clean-machine order standing); no GPU or cloud call; pre-commit/pre-push untouched",
+    "not_done": "(a) the new leg has not fired in a real chain run; (b) the tape's cheapest-guard idea (54s check) is still not built -- two legs now cost ~2 min of chain time per round; (c) 68 smoke-only scripts still untriaged; (d) the units face's own advice (publish the tape's carry ticket in corrected units rather than the wrong one) is not wired into the tape face",
+    "next": "first: adopt the r2822+r2823 chain record when the in-flight run closes (or run --only=three_book_size_tape,three_book_size_units in a quiet window to light the new leg) and surface every rc!=0 leg verbatim; then decide whether the tape face should print the corrected carry ticket (6047x) so the wrong number stops being the one on the page (<=48h)",
+    "CEO 三行": "当前活=把 tape 的消费者（three_book_size_units）接上链并修掉它「说 STALE 却退出 0」的出生站缺陷，同时把面从 12-08 追到 12-11 | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\three_book_size_units.json（2026-12-12T18:4x·判词 THE_UNIT_SLIP_IS_A_LEVERAGE_SLIP·carry 票据 ¥131→¥789,969＝6047×·杠杆 +0.79）＋qa/three-book-size-units-leg-r2823.md | 下个里程碑=新链腿在真实链跑里点一次火并采信全链判决（≤48h）",
+    "delivery": "pending commit of this round"
   }
 }

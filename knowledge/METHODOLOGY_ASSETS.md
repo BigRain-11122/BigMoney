@@ -18923,3 +18923,4 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
 - 可复用量测：`smoke product 表 × chain LEGS 脚本名差集` = 「冒烟独有面」清单（本仓 280 中 **70**，补完两腿后 **68**，逐条带 `face_on_disk`；探针=`Tools/smoke_chain_gap_probe.py`，selftest 5/5）。它是 triage 名单不是判决：多数是工具与静态探针，但其中真会被面板推进甩下的面会一直绿着旧。
 - How：任何「冒烟绿」的面，先问两句——**它的 check 在面板推进时会不会自己说 STALE？说了之后，链上有没有一条腿付得起？**
 - 附带坑（本窗实弹）：`python -c "<含反引号的文本>"` 在 PowerShell 里会把 `` ` `` 当转义符——`` `r `` 变回车、`` `t `` 变制表，长段落会被静默改写成断行乱码。**任何含反引号/反斜杠的文本落盘，一律先 write_file 成件再由 python 读件拼接，禁塞进 shell 内联字符串。**
+- 增量（2026-12-12 r2823 bm-c · 本族第三发 · 同族第二面）：`three_book_size_units` 是 r2822 修好的 tape 的消费者，一天后原样复现——面停 2026-12-08 而 bar 到 12-11，`check` 印 `STALE_PANEL` 却 **rc=0（实测 59.9s）**，且链上无腿，于是冒烟那条 `check` 腿三根 bar 一直印 PASS。修法照抄出生站（STALE→rc2 + 假 derive 自检腿 13），补链腿（排在 tape 之后，它 import 那把尺子）。**更快判据**：凡「面里有 cutoff 字段 + check 会印 STALE」的组合，一条 `python scripts/X.py check` 看退出码就能同时回答「面落后没有」与「链付不付得起」——rc0 + 落后 = 这张面在系统里是隐形的。正身=qa/three-book-size-units-leg-r2823.md。

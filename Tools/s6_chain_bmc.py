@@ -3627,6 +3627,15 @@ LEGS = [
     ("three_book_size_tape",
      ["python", "scripts/three_book_size_tape.py", "check"],
      ["python", "scripts/three_book_size_tape.py", "run"]),
+    # r2823: the tape's consumer had the identical hole one day later -- smoke-covered, no
+    # leg anywhere, and its check printed STALE_PANEL and exited 0 (measured this round:
+    # face 2026-12-08 vs live 2026-12-11, rc=0 in 59.9s), so nothing could pay it. Exit
+    # code fixed at the birth station (STALE now rc2, pinned by selftest leg 13); this leg
+    # is the payer. It calls three_book_size_tape's own weights/tape_stats (no second
+    # implementation of the ruler), so it must sit after the tape. check ~60s, run ~60s.
+    ("three_book_size_units",
+     ["python", "scripts/three_book_size_units.py", "check"],
+     ["python", "scripts/three_book_size_units.py", "run"]),
     # r2202 (same family, second half): the ladder and the knob had legs neither -- they
     # were committed but reachable only by a person who already knew their names. Both
     # checks speak STALE for a moved parent; the knob's did not until this round (its
