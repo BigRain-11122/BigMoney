@@ -1,0 +1,14 @@
+{
+ "verdict": "FACE_HAS_NO_STAMP",
+ "stamp_fields_present": {},
+ "equity_only_entry_lag1_cagr": 0.1233,
+ "capital_yield_published_equity_yield": 0.1234,
+ "drift_lag1_minus_published": -0.0001,
+ "capital_yield_evidence_cutoff": "2026-12-09",
+ "why": "the equity-alpha face publishes no evidence_cutoff/generated field, so scripts/etf_book_capital_yield.py cross_check() cannot tell 'panel advanced one bar' from 'the arithmetic regressed'; it compares the two numbers first and prints INPUT_DRIFT (CHECK FAILED). r1934: a moved cutoff must shout CUTOFF_DIFFERS; r2605: a publisher with no cutoff field must read STALE_PANEL, never CHECK FAILED.",
+ "prescription": [
+  "etf_equity_alpha.py: add evidence_cutoff + generated to the written face",
+  "etf_book_capital_yield.py cross_check(): test the cutoff pair BEFORE the numeric drifts, and when the input face has no cutoff field return STALE_PANEL instead of INPUT_DRIFT"
+ ],
+ "generated_by": "scripts/etf_equity_alpha_face_stamp_probe.py"
+}
