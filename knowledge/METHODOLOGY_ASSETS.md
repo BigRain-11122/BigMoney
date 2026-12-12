@@ -18926,3 +18926,13 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
 - 增量（2026-12-12 r2823 bm-c · 本族第三发 · 同族第二面）：`three_book_size_units` 是 r2822 修好的 tape 的消费者，一天后原样复现——面停 2026-12-08 而 bar 到 12-11，`check` 印 `STALE_PANEL` 却 **rc=0（实测 59.9s）**，且链上无腿，于是冒烟那条 `check` 腿三根 bar 一直印 PASS。修法照抄出生站（STALE→rc2 + 假 derive 自检腿 13），补链腿（排在 tape 之后，它 import 那把尺子）。**更快判据**：凡「面里有 cutoff 字段 + check 会印 STALE」的组合，一条 `python scripts/X.py check` 看退出码就能同时回答「面落后没有」与「链付不付得起」——rc0 + 落后 = 这张面在系统里是隐形的。正身=qa/three-book-size-units-leg-r2823.md。
 
 - 增量（2026-12-12 r2824 bm-c · 本族第四发 · 页面侧）：r2823 已把对照数落在单位面，但**读者面（tape 页）仍只印那个 ¥130**——「真相在另一个文件里」不算披露。正法=消费者读生产者的面并把**对照面自己的 cutoff** 一起印（`units_disclosure()` 两态 wired/absent，自检两腿：缺面诚实 absent 不炸、在位两数带出且 corrected>published）。**边界**：只披露不换尺——换口径会同时改每个权重与杠杆读数（本例杠杆 +0.79 倍），属另一张预注册。How：任何「这张页印的数我知道是错单位」的场面，先并排印两个数与对照面 cutoff，再谈改算术。正身=qa/three-book-units-disclosure-r2824.md。
+
+- 增量（2026-12-12 r2825 bm-c · 本族第五发 · 判词侧）：`etf_book_money_face_witness` 把「钱字段只在
+  一张面上」记成 `SOLE` 并照旧印绿判词 `SAME_BAR_MONEY_FIELDS_AGREE`——6 个可比字段里 2 个只有一个
+  印者，读者签名时看到的是「一致」。同一面还有本族老病：`check` 对 `DIVERGES` 分支 `return 0`。
+  修法三条：①新判词 `SIGNED_MONEY_FIELD_UNWITNESSED`（上限/一手地板/可投额度/签约资本在**最新 bar**
+  上单印即 rc4）；②红与分歧一律非零退出，且**文本不带 stale**（`run_leg` 只认 stale/face missing，
+  重建改不了判词 → 记账不重跑，r1345 陷阱的反面）；③补 `STALE`（输入面 mtime 新于脸 → rc2），否则
+  面停在旧 bar 而链看不见。口径律：**只追最新 bar**——旧 bar 的单声是归档事实，每天重报不产生新信息。
+  How：写任何判定面，先问三句——绿判词里有没有「没人作证」被算成一致？红分支退出码是不是 0？
+  它会不会在面子变旧时自己说 STALE？正身=qa/money-face-signed-unwitnessed-r2825.md。

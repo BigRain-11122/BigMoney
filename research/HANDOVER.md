@@ -1234,3 +1234,16 @@ Open (honest):
 | r2800 冒烟 81 红按今天的树重判：30 条 HEALED_SINCE、1 条真红（book_mix_resid_placebo，残差序列同 cutoff 重算 → 走链 refresh 236s，p=0.8904）、50 条全是「面 priced 在 12-10、面板已到 12-11」的刷新债；同轮把订单票面重定价到 12-11（decision_bar 12-10→12-11、account_base_gap 54,936.4→54,711.2）；`qa/r2800-smoke-reds-weekend-repair.md` | 已发布 |
 | 12-11 面板全链一致性：ticket/ORDER/WIDTH-ESCAPE/latest/reinstatements 五面已按 12-11 bar 重算并上链；`results/chain_contract_word_audit.json` n_current=30 | 已发布 |
 | 遗留未做：全链 567 腿整跑（本轮只跑 17+1 腿）；冒烟 941 腿整跑；triage 判的 UNKNOWN 30 + SKIPPED_KIND 20 里的刷新债要等整链跑一次才还；`results/_smoke_red_triage.bm-c.json` 命中 `results/_smoke_*` 忽略规则不入 git，证据只在本轮 QA 卡里 | 未完成·如实记 |
+
+## 5x 幂等快照 · r2825（2026-12-12 19:3x · bm-c）
+> 覆盖 r2801→r2825（上一条 5x 快照停在 r2800）。只列本机能核实到证据的项；未逐轮枚举=如实限定。
+
+| 产物 | 状态 |
+|---|---|
+| r2807/r2810 `scripts/etf_book_money_face_witness.py`：同名钱字段跨面对账（395→398 张 `results/etf_book_*.json`），分组键=(bar, book, caliber, 钱包)，绝对额按整元发布精度比 | 已发布 |
+| r2817 `scripts/exchange_calendar_cliff.py`：官方日历止于 2026-12-31，活面板与死面板在 2027 读同一个 `in_sync`（SILENT_BLINDNESS），38 个读者面按取末行形状点名 | 已发布 |
+| r2818 修出生站：`exchange_calendar_audit` 的 `expected_last_day` 越界改返 None + `calendar_too_short`（rc1）+ 抓取侧 TTL 覆盖覆盖率告警 + `update_zt_pool` 不再回落到自己的输入 | 已发布 |
+| r2822/r2823 `three_book_size_units`：tape 消费者停 12-08 而 bar 到 12-11、`STALE_PANEL` 却 rc0、链上无腿——修出生站（STALE→rc2 + 自检腿 13）+ 补链腿；同轮把面推到 12-11 | 已发布 |
+| r2824 units 面接进 tape 页面为披露块（¥130.63 → ¥789,969 并排 + 对照面 cutoff），首次点火 units 链腿（54.0s CHECK OK） | 已发布 |
+| r2825 签字钱字段单声=红：新增 `SIGNED_MONEY_FIELD_UNWITNESSED`（最新 bar 上四个签字字段单印即 check rc4）+ `DIVERGES` 也改 rc4 + 输入新于脸即 `STALE` rc2 + 链腿注册于 `ceo_live_usage` 之前；2026-12-11 实测上限/绑定/绑定日三面一致、一手地板两面一致，`signed_capital_cny` 1,000,000 与 `invested_notional_cap_cny` 5,582,325 各只一个声音 | 已发布 |
+| 遗留未做：r2822 全链（pid 36344）仍在飞、新腿尚无整链记录；冒烟腿未注册；两个单声钱包数字仍缺第二个印者；`research/HANDOVER` 未逐轮枚举 | 未完成·如实记 |
