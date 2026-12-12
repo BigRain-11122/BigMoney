@@ -172,6 +172,15 @@ LEGS = [
     # breach 5% on, and prints the every-session ceiling. Its check requires the recomputed
     # p10 to still repeat the upstream face (drift = red) and the bar to be current (stale
     # = self-heal).
+    # r2827: r2826 showed the ceiling had four mouths and one voice -- thin_day_census
+    # computed it once and the other three faces imported or copied it. This leg is the
+    # second voice: raw ticket + raw daily amounts, standard library only, no import of the
+    # first ruler and no read of any results/etf_book_*.json, cross-checked by two traversals
+    # (name-major vs day-major). It sits BEFORE the census because both price the same
+    # inputs; the witness leg (which counts voices) runs after both.
+    ("etf_book_ceiling_independent_ruler",
+     ["python", "scripts/etf_book_ceiling_independent_ruler.py", "check"],
+     ["python", "scripts/etf_book_ceiling_independent_ruler.py", "run"]),
     ("etf_book_thin_day_census",
      ["python", "scripts/etf_book_thin_day_census.py", "check"],
      ["python", "scripts/etf_book_thin_day_census.py", "run"]),

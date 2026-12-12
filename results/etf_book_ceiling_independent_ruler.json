@@ -1,0 +1,110 @@
+{
+ "schema": "etf-book-ceiling-independent-ruler/v1",
+ "evidence_cutoff": "2026-12-11",
+ "source_face": {
+  "path": "docs/live_book/LIVE-BOOK-20261211.json",
+  "priced_bar": "2026-12-11"
+ },
+ "caliber": {
+  "tail_sessions": 120,
+  "pct": 0.05,
+  "rules": [
+   "one-shot build, not a rebalance: this is a capital cap, not a rebalance size",
+   "traded value (amount column), 5% participation, trailing sessions per name",
+   "no future bars: rows after priced_bar are dropped before anything else",
+   "the cash leg does not trade and is excluded by weight > 0",
+   "a name that did not trade does not constrain that session (suspensions make this reading optimistic; printed, not hidden)"
+  ]
+ },
+ "book": {
+  "n_hold": 5,
+  "capital_cny": 1000000.0,
+  "k_now": 0.402137
+ },
+ "strict_ceiling_cny": 13881650,
+ "strict_ceiling_binding": "159758",
+ "strict_ceiling_day": "2026-08-17",
+ "invested_notional_cap_cny": 5582325,
+ "paths": {
+  "name_major": {
+   "ceiling_cny": 13881649.82,
+   "binding": "159758",
+   "day": "2026-08-17",
+   "min_amount_cny": 22329189.0
+  },
+  "day_major": {
+   "ceiling_cny": 13881649.82,
+   "binding": "159758",
+   "day": "2026-08-17",
+   "min_amount_cny": 22329189.0
+  },
+  "agree": true,
+  "diff_cny": 0.0
+ },
+ "missing": [],
+ "verdict": "INDEPENDENT_RULER_ARITHMETIC_HOLDS",
+ "independence": {
+  "what": "second ruler for the signed ceiling: raw ticket + raw panel amounts, standard library only",
+  "does_not_import": [
+   "scripts/etf_book_thin_day_census.py"
+  ],
+  "does_not_read": [
+   "results/etf_book_*.json"
+  ],
+  "why_it_matters": "r2826: four faces printing one number is one voice with four mouths unless a second one computes it without reading the first"
+ },
+ "unverified": [
+  "ADV is daily traded value, not an intraday depth model; the opening auction is assumed to carry the day's pace",
+  "one-shot build: no prior position to sell, so this is not a rebalance cap",
+  "sessions are the union of names' sessions"
+ ],
+ "generated": "2026-12-12T19:53:47+08:00",
+ "inputs": {
+  "live_book": {
+   "path": "docs/live_book/LIVE-BOOK-20261211.json",
+   "sha256": "48f4ee00caacbab4b157a3bdc83eb96125b035a7a936c9c7eebb181bf913ea29"
+  },
+  "panel": [
+   {
+    "symbol": "512040",
+    "rows": 120,
+    "first": "2026-06-18",
+    "last": "2026-12-11",
+    "tail_sha16": "61cbfde41e8fb128",
+    "csv": "sh512040.csv"
+   },
+   {
+    "symbol": "159209",
+    "rows": 120,
+    "first": "2026-06-18",
+    "last": "2026-12-11",
+    "tail_sha16": "7da6ebf1a31bb675",
+    "csv": "sz159209.csv"
+   },
+   {
+    "symbol": "510100",
+    "rows": 120,
+    "first": "2026-06-18",
+    "last": "2026-12-11",
+    "tail_sha16": "af022c7120431e80",
+    "csv": "sh510100.csv"
+   },
+   {
+    "symbol": "159207",
+    "rows": 120,
+    "first": "2026-06-18",
+    "last": "2026-12-11",
+    "tail_sha16": "491029bed3184290",
+    "csv": "sz159207.csv"
+   },
+   {
+    "symbol": "159758",
+    "rows": 120,
+    "first": "2026-06-18",
+    "last": "2026-12-11",
+    "tail_sha16": "f228d5e22a7dd705",
+    "csv": "sz159758.csv"
+   }
+  ]
+ }
+}
