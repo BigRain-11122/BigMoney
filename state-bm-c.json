@@ -10,7 +10,7 @@
     "self_caught": "(a) the first --only attempt used premium_leak_write and died with unknown leg(s); the real names are etf_book_premium_leak_write / premium_choice_write -- recorded because guessing inside a 560-leg list is what burns a window. (b) the insertion script refuses unless each anchor appears exactly once, backs up to %TEMP% and rolls back on a compile failure; both anchors were unique and both files compile.",
     "not_done": "(a) full 560-leg chain not run (20-30 min window); (b) full 935-leg smoke not re-run; (c) the other ~74 smoke reds were not chased; (d) no research face produced this round",
     "delivery": "commit 2c9a95e6d9 (10 files) pushed c112123783..2c9a95e6d9; HEAD...origin/main 0/0; three faces on the remote; hooks MATCH; attrition CLEAN",
-        "next": "next clean window: run the chain in three named batches and watch the four new legs ride along (they should stay rc0 for weeks -- if one goes STALE it means the sleeve's own face is behind, which is the point of registering them) -- <=48h",
+    "next": "next clean window: run the chain in three named batches and watch the four new legs ride along (they should stay rc0 for weeks -- if one goes STALE it means the sleeve's own face is behind, which is the point of registering them) -- <=48h",
     "CEO 三行": "当前活=给次新袖套四面装上「每天自己检查自己」的腿（原来四面全不在任何驱动器上） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\r2797-leg-registration.md（4 条链腿 + 8 条冒烟腿，实弹 4/4 绿 14.5 秒，顺手把 6 面旧红刷成绿） | 下个里程碑=跑一次全链让新腿跟着走一遍（≤48h）"
   },
   "r2795": {
@@ -739,7 +739,7 @@
   "last_round_face": "results/_repo_write_contention.bm-c.json",
   "last_round_heal": "round_no/activity_now_round/did_round were 1707/1702/1705 -> set to 1710 (one number, one round)",
   "last_round_label": "r2242 paper_guard_mode_drift",
-  "last_round_no": 2754,
+  "last_round_no": 2799,
   "last_round_note": "r2663 cap-axis disclosure wired into regime_cap_breach_timeline (clock_axis + axis_verdict, selftest 34/34, check rc0)",
   "last_round_note_r2531": "book_mix_resid_etf committed (green on disk, absent from git); card prefix repair via card_text_hygiene; five red legs healed; chain 82/488; lane_source_truth source-down red owned by bm-a",
   "last_round_product": "Tools/repo_write_contention.py + results/_repo_write_contention.bm-c.json + qa/contention-peer-idle-r2307.md",
@@ -2353,15 +2353,15 @@
     "not_done": "(a) the ~554 chain legs still await a clean window; (b) the four-family scan is a card, not a run -- it belongs to the next round or the pool; (c) the ticket's 'card lot recount mismatches: 3' note is pre-existing and untouched",
     "next": "run factor_family_saturation (four families, one arm each) and decide whether the score is final at six faces; if every family fails, print the closure on the bank card and stop adding faces (<=48h)"
   },
-  "round_no": 2798,
+  "round_no": 2799,
   "delivery_r2773": "**送达自证**：commit **5c7211a724**（fleet/machines/bm-c.json             |  30 +--\n qa/seventh-factor-skew-r2773.md      |  68 ++++++\n research/ETF_SKEW_SEVENTH_FACTOR.md  |  48 ++++\n research/WORK-BANK-SUPPLY.md         |  10 +-\n research/WORK-BANK.json              | 116 ++++++++++\n results/etf_book_preflight.json      |   2 +-\n results/etf_skew_seventh_factor.json | 119 ++++++++++\n results/quant_block_board.json       |  38 ++--\n results/work_bank_supply_truth.json  |  41 +++-\n round_reports-bm-c.md                |   1 +\n scripts/etf_skew_seventh_factor.py   | 425 +++++++++++++++++++++++++++++++++++\n smoke_test.py                        |  12 +-\n state-bm-c.json                      |  19 +-\n 13 件, 880 增, 49 删\n 13 件, 880 增, 49 删）已推 origin/main；fetch 后 `git rev-list --left-right --count HEAD...origin/main` = **0 / 0**；`git ls-tree -r --name-only origin/main` 六面命中 6/6（etf_skew_seventh_factor.py, etf_skew_seventh_factor.json, ETF_SKEW_SEVENTH_FACTOR.md, seventh-factor-skew-r2773.md, WORK-BANK.json, smoke_test.py）→ **本地未达 origin commit 数=0**。定向 pathspec 暂存 13 面，未吞他车道活面（轮首树脏 128 件全部是他车道机器面：Money02 lhb parquet、daily_report、firm/traders+paper marks、research/BENCH-*、results/bench_*、ARBITER 族、market_clock、live_book 派生面、astock 状态面均未入暂存）。state 18/1（新增 r2773 块 + round_no 行，2 空格缩进保形）、心跳 15/15（merge-only，epoch int、clock_read 带 T）。WORK-BANK 116/0 纯增，两卡各带判据与读数。attrition **CLEAN**（4 账本·3 处历史缩行 healed）；pool_dualrun **ZERO-DRIFT**（751 条·streak 51）；compute_audit rc0 FLAG:pool_starvation,supply_floor（既有日历债）；py_watermark py_low_board_clear。钩子 pre-commit/pre-push 与源 CR 归一后 **MATCH**；fleet/inbox 未读 0；收尾复扫 orders ack 差集仍 **0**。计划任务腿按 CEO 2026-10-17 清理令保持停用、未新建。孤儿面=0。",
   "delivery_r2762": "commit 0364bdee68 (16 files, +747/-99) pushed origin/main 04396c02db..0364bdee68; rev-list 0/0; six faces on origin; no bench-lane files swept; attrition CLEAN",
   "delivery_r2741": "commit ad44e35a20 pushed origin/main (429903800d..ad44e35a20); rev-list origin/main...HEAD = 0/0; 12 files path-limited (scripts/regime_cap_binding_days.py, results/regime_cap_binding_days.json, research/REGIME-CAP-BINDING-DAYS.md, qa/regime-cap-binding-days-r2741.md, results/runnable_pool.json 751 entries + ATLAS-ARMS-ONEWORLD-20261211-R2741 open, round_reports-bm-c.md, state-bm-c.json, fleet/machines/bm-c.json, three probe faces, update_status.json); the 570 pre-staged data faces were left alone (round started dirty)",
-  "round_no_bm_c": 2330,
+  "round_no_bm_c": 2799,
   "round_no_label": "r2397",
   "round_no_landed": 2028,
   "round_no_note": "r2424 report landed but its window never incremented round_no (left at 2424); this window ran as r2425 and writes 2426 so the next window cannot collide on a used label",
-  "round_no_prev": 2753,
+  "round_no_prev": 2798,
   "round_note": "state 停在 2345 而提交已到 2346；对端窗 03:4x-04:11 已在用 r2347（results/_r2347_*），按后到让号本窗取 2348；r2347 遗留的未提交页面/护栏改动由本窗收口并署名 r2348",
   "round_note_r2123": "amended the 2026-11-23 zt day slice (late-completion superset, 143->146 rows) so the pool collector's overlap gate passes again; published the generation r2115-r2122 left uncommitted (470 faces)",
   "round_note_r2220": "verdict book published + chain leg; red-block triage now asks the bank whether the card was paid for (W1 REAL: 18/18 answered); C4 drawdown face rebuilt",
@@ -3214,11 +3214,11 @@
   },
   "timestamp": "2026-12-06T05:29:52+0800",
   "total_ram_gb": 55.9,
-  "ts": "2026-12-11T06:19:16+08:00",
+  "ts": "2026-12-12T09:04:47+08:00",
   "ts_epoch": 1794812499,
   "unverified": "full smoke not run this round; chain tail 274 legs pending",
   "update_daily": "rc0 0 new rows, cutoff 2026-11-13 (Sunday, no new bar)",
-  "updated": "2026-12-11T10:29",
+  "updated": "2026-12-12T09:04:47+08:00",
   "updated_at": "2026-12-10T04:19:18+08:00",
   "updated_by": "session r2330 (product, contention window)",
   "vcpu": 32,
@@ -4573,8 +4573,7 @@
     "not_done": "(a) chain leg + smoke leg for the new face not registered; (b) bank card untouched; (c) 560-leg chain and 935-leg smoke not re-run; (d) the band was not tested on the CB dual-low book (peer is writing in that family today)",
     "next": "first rc0 window: register the chain + smoke legs for this face and carry the verdict into the production candidate's docstring so the next reader does not re-derive it -- <=48h",
     "CEO 三行": "当前活=问 ETF 书「加一条不交易带（旧仓只要没掉太远就不换）能不能把 1.35pp/年的成本省回来」 | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\ETF_BOOK_NO_TRADE_BAND.md（6 档带宽全试过：最温和那档只省 0.06pp 成本却丢 0.87pp 样本外收益；最激进那档省 0.32pp 丢 1.06pp；带宽拉到「旧仓排到第 13 名也留」也只减 23.8% 换手 → 这本书的成本不在名次边界上）＋ K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_no_trade_band.json | 下个里程碑=把这条结论焊进生产候选的文档并登记链腿/冒烟腿（首个无竞争窗，≤48h）"
-  }
-,
+  },
   "r2798": {
     "watermark": "GREEN (red=false lane=healthy; not re-probed this round)",
     "s0": "machine_id=bm-c; HEAD dd8b4439f5, 0/0 vs origin; orphan_face_probe orphans=0 py_faces=6; repo_write_contention rc0 PEER_IDLE_ALIVE (3 hosts, two interactive peers idle since 12-07/12-08, 146 face writes predate the round, 0 inside the overlap) -> shared faces writable",
@@ -4588,5 +4587,19 @@
     "not_done": "the 935-leg smoke suite was not re-run; the 6 new smoke legs are not yet inside it; the other ~74 reds untouched",
     "next": "first long window: run the full 567-leg chain (137.9 min on r2736) and a detached 941-leg smoke, so the nine legs registered in r2797/r2798 get their first full pass -- <=48h",
     "CEO 三行": "当前活=把 CEO 页上那个只对一个起点的年化/回撤数字说成一条带子 (少报不如实报) | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\docs\\live_usage\\LIVE-2026-12-12.md（年化 4.12%~12.68%、中位 9.14%、印出的 11.42% 只比 65% 的起点高；回撤 -21.63%~-8.60%、印出的 -10.21% 是第 3 浅；16/20 个起点最差年为负）＋ K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_headline_phase_band.json | 下个里程碑=跑一次全链 567 腿 + 941 腿冒烟，让 9 条新腿首次全路径走完（≤48h）"
+  },
+  "r2799": {
+    "watermark": "GREEN (red=false lane=healthy; not re-probed this round)",
+    "s0": "machine_id=bm-c; entry HEAD f4e38f0a87, 0 ahead / 0 behind (first fetch failed on DNS for ssh.github.com, retry ok); orphan_face_probe orphans=0 py_faces=7 resident_servers=1; repo_write_contention rc3 CONTENTION (3 hosts alive, 158 shared faces written before the round, 0 inside the overlap; peers pid 8656/4568 interactive idle, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no bank flip",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); group decisions.md origin blob 256,527B sha16 1915b1bb5e78460c == held watermark -> zero new decisions; group docs/orders.md reads 0 bytes at that path (moved to subsidiaries/cph4/docs/) -> zero new order lines read; fleet inbox unread 0",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 935 legs / 854 pass / 81 fail @2026-12-12T00:06:35 -> adopted per r2412, no second suite started under contention",
+    "product": "Tools/delivery_census.py + results/delivery_census.json + research/DELIVERY_CENSUS.md + qa/delivery-census-r2799.md",
+    "product_read": "VERDICT UNSHIPPED_FACES_PRESENT. New instrument answers a question no face could: of everything this machine computes, what has origin never seen? First reading: 793 changed faces / 86.5 MB not on origin, 0 twins (nothing already landed elsewhere), 12 scratch excluded, oldest research/BENCH-ASTOCK-LOWVOL.md at 20.4h. Buckets: results/ 415 (45.2 MB), research/ 168 (0.81 MB), firm/traders 28, results/prospect_paper 22, results/aggr_paper 20, results/etf_book_bootstrap 10 (2.06 MB), results/etf_premium 10 (0.47 MB), data/repo_daily 9 (1.24 MB). CEO-visible consequence: the newest daily report on GitHub was 12-11 while REPORT-2026-12-12 (06:02), LIVE-BOOK-20261211 (809 KB), TICKET-MENU-2026-12-11, DECLARATION-2026-12-12, the divlowvol/futures lane records and the 12-11 premium snapshot were all untracked -- a full day between computed and visible.",
+    "ship": "the eight CEO-visible faces above landed in the same round (targeted add, 14 pathspecs, +53,291 lines); commit c4799a31f3 pushed f4e38f0a87..c4799a31f3; post-ship census re-run: 781 unshipped (-12), head c4799a31f3",
+    "verify": "selftest 15/15; run rc0 in 7.6s (one git cat-file --batch, zero network); check rc0 re-deriving the verdict from the face; delivery attested by git ls-tree origin/main showing REPORT-2026-12-12.{md,json}, LIVE-BOOK-20261211.{md,json}, TICKET-MENU-2026-12-11.md, DELIVERY_CENSUS.md, qa/delivery-census-r2799.md, Tools/delivery_census.py",
+    "self_caught": "(a) the first batch reader wrote 1,600 specs into a 64 KB pipe and then read -- deadlock, 332s of nothing; fixed with subprocess.run(input=...), now 7.6s. (b) the first classifier let repo-root _dec_now.txt own the 'oldest unshipped' slot; underscore basenames are scratch now. (c) the first check compared head_sha for equality, so the face went red the moment it was committed (r2476 family); staleness is now reachability (merge-base --is-ancestor).",
+    "not_done": "(a) no chain leg and no smoke leg for the new instrument (shared faces, rc3); (b) the S6 chain and the 935-leg smoke were not re-run; (c) the 45 MB results bucket was not triaged into commit/archive/never; (d) the 81 pre-existing smoke reds untouched",
+    "next": "first rc0 window: register the chain + smoke legs for delivery_census, then triage results/ 45.2 MB by 'is this a decision face or a machine panel' -- <=48h",
+    "CEO 三行": "当前活=量「机器上算出来的东西，GitHub 上到底看不见几件」 | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\research\\DELIVERY_CENSUS.md（793 件 / 86.5 MB 只在磁盘上；今天 06:02 的日报、809KB 的持仓票、车道记录全是 untracked，GitHub 上最新日报还停在 12-11；本轮已把这 8 件补齐上链）＋ K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\delivery_census.json | 下个里程碑=给这件仪器装链腿/冒烟腿，并把 results/ 那 45 MB 按「决策面还是机器面板」分档（≤48h）"
   }
 }
