@@ -94,12 +94,20 @@ def page_identity(path):
     the rewrite prints a dozen `counts.*` mismatches -- the same output it prints for a face
     that genuinely does not reproduce. r1311 family: the judgement has to be "are the bytes
     still the bytes this face read", not "did I happen to touch this file".
+
+    r2815: line endings are transport, not content. This machine checks out with
+    `core.autocrlf=true`, so a fresh clone smudges every page LF -> CRLF (825,230 -> 863,972
+    bytes on the 12-11 page) and a raw-byte ruler calls the same page "moved". Both identities
+    are recorded; the check treats a pair that agrees after CRLF->LF normalisation as the same
+    page.
     """
     with open(path, "rb") as fh:
         raw = fh.read()
+    norm = raw.replace(b"\r\n", b"\n")
     return {"day": os.path.basename(path)[len("LIVE-BOOK-"):-len(".json")],
             "file": os.path.basename(path), "bytes": len(raw),
-            "sha256": hashlib.sha256(raw).hexdigest()}
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "norm_bytes": len(norm), "norm_sha256": hashlib.sha256(norm).hexdigest()}
 
 
 # ----------------------------------------------------------------------------- leaf walking
@@ -531,6 +539,10 @@ def write_md(p):
               "日页在写完面之后被重写过（CEO 页有同链生成腿，这是常态）→ 报 `STALE` 并点名是哪张页、"
               "指纹从哪个前缀换到哪个前缀；最新两张日页已经换了一对 → 同样 `STALE`；"
               "**面里没有指纹**（早于本版写的面）→ 也报 `STALE`，不当作通过。",
+              "- 换行符不算内容（r2815）：本机 `core.autocrlf=true`，全新检出会把日页 LF→CRLF"
+              "（12-11 页 825,230→863,972 字节），同一张页会被裸字节尺判成「动过」。指纹因此"
+              "同时记 `norm_bytes`／`norm_sha256`（CRLF→LF 归一后）；归一后一致=同一张页，"
+              "旧面（只记 `sha256`）也一样按归一后比，不必重写。",
               "- 只有字节仍然对得上、数字却对不上，才是 `FACE_DOES_NOT_REPRODUCE`——那才是本面算错了。",
               "- 为什么要分开：两种失败以前都印成一串 `counts.*`，读的人分不清「页动过」和「面坏了」，"
               "而链上的修复规则只对写着 stale 的那种付重算（别的重算=把闸变成抹红机器）。"]
@@ -829,6 +841,54 @@ def selftest():
         check("L21f a new day page makes the priced pair stale",
               rc == 1 and "STALE" in out[0], (rc, out[-1:]))
 
+    # L22 r2815: line endings are transport, not content. A clone with core.autocrlf=true
+    # smudges every page LF -> CRLF (the 12-11 page goes 825,230 -> 863,972 bytes), which used
+    # to read as "the page moved" on a page nobody edited. The same failure that hid a face
+    # whose input was never committed (round 2814) would otherwise be indistinguishable from it.
+    with tempfile.TemporaryDirectory() as td2:
+        p_prev2 = os.path.join(td2, "LIVE-BOOK-20261113.json")
+        p_today2 = os.path.join(td2, "LIVE-BOOK-20261114.json")
+        face2 = os.path.join(td2, "face.json")
+        body = json.dumps(_page("2026-11-13", 50.81, "rate only", 40.5), ensure_ascii=False)
+
+        def _write_page(path, text, eol):
+            with open(path, "wb") as fh:
+                fh.write(text.replace("\n", eol).encode("utf-8"))
+
+        _write_page(p_prev2, body, "\n")
+        _write_page(p_today2, body, "\n")
+        _dump_page(face2, run(pages_dir=td2))
+        out = []
+        rc = check_published(pages_dir=td2, out_json=face2, say=out.append)
+        check("L22 an LF page pair passes", rc == 0 and "check OK" in out[0], (rc, out[-1:]))
+
+        _write_page(p_prev2, body, "\r\n")
+        _write_page(p_today2, body, "\r\n")
+        out = []
+        rc = check_published(pages_dir=td2, out_json=face2, say=out.append)
+        check("L22b a CRLF smudge is not a moved page",
+              rc == 0 and "check OK" in out[0], (rc, out[-1:]))
+
+        # a face written before the normalised identity existed (raw sha only) is lifted too
+        legacy2 = _load(face2)
+        for side in ("today", "prev"):
+            legacy2["inputs"][side].pop("norm_sha256", None)
+            legacy2["inputs"][side].pop("norm_bytes", None)
+        _dump_page(face2, legacy2)
+        out = []
+        rc = check_published(pages_dir=td2, out_json=face2, say=out.append)
+        check("L22c a legacy raw-only identity survives the smudge",
+              rc == 0 and "check OK" in out[0], (rc, out[-1:]))
+
+        # ...and the normalisation is not a blanket pass: a real edit under CRLF is still stale
+        _dump_page(face2, run(pages_dir=td2))
+        _write_page(p_today2, json.dumps(_page("2026-11-13", 61.0, "rate only", 40.5),
+                                         ensure_ascii=False), "\r\n")
+        out = []
+        rc = check_published(pages_dir=td2, out_json=face2, say=out.append)
+        check("L22d an edited CRLF page is still stale",
+              rc == 1 and "STALE" in out[0], (rc, out[-1:]))
+
     print("selftest %d/%d %s" % (total[0] - fails[0], total[0], "PASS" if not fails[0] else "FAIL"))
     return 0 if not fails[0] else 1
 
@@ -875,10 +935,18 @@ def check_published(pages_dir=None, out_json=None, say=print):
             return 1
         got = page_identity(on_disk)
         if got["sha256"] != r["sha256"]:
-            say("check STALE: %s moved since this face priced it (%s: %s -> %s, %d -> %d bytes)"
-                % (r["file"], r["day"], str(r["sha256"])[:8], got["sha256"][:8],
-                   int(r.get("bytes") or 0), got["bytes"]))
-            return 1
+            # r2815: a page that only changed line endings is the same page. Two ways to say
+            # it -- the recorded identity carries its own normalised digest (faces written from
+            # this version on), or the raw digest recorded earlier already equals this file's
+            # normalised digest (faces written before it existed, still valid after a smudge).
+            same_content = (
+                (r.get("norm_sha256") and got["norm_sha256"] == r["norm_sha256"])
+                or got["norm_sha256"] == r["sha256"])
+            if not same_content:
+                say("check STALE: %s moved since this face priced it (%s: %s -> %s, %d -> %d bytes)"
+                    % (r["file"], r["day"], str(r["sha256"])[:8], got["sha256"][:8],
+                       int(r.get("bytes") or 0), got["bytes"]))
+                return 1
     fresh = run(pages_dir)
     bad = []
     for k in ("verdict", "same_cut"):
