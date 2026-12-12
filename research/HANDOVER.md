@@ -1221,3 +1221,16 @@ Open (honest):
 | 12-10 面板落地：`data/daily` 带 2026-12-10 bar（510300 收 4.0930）；r2721 落地 19:xx 死波 2,566 面；S6 全链 r2722 在飞重 derive 全链面（152/538） | 在飞·可续 |
 | ETF 复合书 12-10 最新读数：nav 0.9968（-0.32%，现金 15.7%，12 只持仓）；book_pair_blend DIVERSIFICATION_PAYS（夏普 1.120）；etf_book_dividend_credit DIVIDENDS_ARE_NOISE | 已发布 |
 | 遗留未做：r2724 冒烟终态面修复未端到端整跑验证（r2725 冒烟在跑，归下轮采信）；S6 链 152/538 未跑完，73 红未清零；执行面六维 cutoff 不统一（11-06~12-10）旧面未重算 | 未完成·如实记 |
+
+## 5x 幂等快照 · r2800（2026-12-12 09:3x · bm-c）
+> 覆盖 r2726→r2800（上一条 5x 快照停在 r2725）。本节只列本机能核实到证据的项；未逐轮枚举=如实限定。
+
+| 产物 | 状态 |
+|---|---|
+| r2793–r2796 次新袖套（券龄<60）四面：容量 `results/cb_dual_low_young_sleeve_ladder.json` / 混合价值 `cb_dual_low_young_sleeve_mix.json`（判词 MIX_GAIN_IS_ARITHMETIC，4,138 次循环平移 p=1.000）/ 风控 `cb_dual_low_young_sleeve_risk.json`（CREDIT_TAIL_OUT_OF_REACH_DRAWDOWN_BINDS_BEFORE_DEFAULTS：恶化结局 0.448/100 券年但券龄中位 1,018 bar，15 起坏结局 0 起落在袖套能持有的 60 bar 窗内）/ 就绪单 `cb_dual_low_young_sleeve_sheet.json`（k=16、可执行钱包带 11,305~143,746,086 元） | 已发布 |
+| r2797 四条新链腿登记（ladder→mix→risk→sheet 依赖序）+ 8 条冒烟腿；同轮修红 6 面（premium_leak / capacity_ticket / ticket_band / premium_choice / chain_contract_word_audit 等） | 已发布 |
+| r2798 `scripts/ceo_live_usage.py` 头条带子：把「11.42% / -10.21%」这个单点起点读数并排印成一条带（年化 4.12~12.68%、中位 9.14%；回撤 -21.63~-8.60%，印出的 -10.21% 是 20 个起点里第 3 浅）——数字渲染时从 `results/etf_book_headline_phase_band.json` 现读，缺面则明说今天不印带 | 已发布 |
+| r2799 `Tools/delivery_census.py`：量「机器上算出来的东西 GitHub 上看不见几件」→ 793 件 / 86.5 MB 只在磁盘（results 415、research 168、firm/traders 28）；同轮按 ADD-ONLY 把 8 件今日 CEO 面落链 | 已发布 |
+| r2800 冒烟 81 红按今天的树重判：30 条 HEALED_SINCE、1 条真红（book_mix_resid_placebo，残差序列同 cutoff 重算 → 走链 refresh 236s，p=0.8904）、50 条全是「面 priced 在 12-10、面板已到 12-11」的刷新债；同轮把订单票面重定价到 12-11（decision_bar 12-10→12-11、account_base_gap 54,936.4→54,711.2）；`qa/r2800-smoke-reds-weekend-repair.md` | 已发布 |
+| 12-11 面板全链一致性：ticket/ORDER/WIDTH-ESCAPE/latest/reinstatements 五面已按 12-11 bar 重算并上链；`results/chain_contract_word_audit.json` n_current=30 | 已发布 |
+| 遗留未做：全链 567 腿整跑（本轮只跑 17+1 腿）；冒烟 941 腿整跑；triage 判的 UNKNOWN 30 + SKIPPED_KIND 20 里的刷新债要等整链跑一次才还；`results/_smoke_red_triage.bm-c.json` 命中 `results/_smoke_*` 忽略规则不入 git，证据只在本轮 QA 卡里 | 未完成·如实记 |
