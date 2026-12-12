@@ -59,7 +59,7 @@
     "pct": 1.7646,
     "annual_cny": 10554.0,
     "source": "etf_book_idle_cash.json",
-    "asof": "2026-12-12T03:17:27",
+    "asof": "2026-12-12T11:31:22",
     "book_cagr_without_pct": 11.42,
     "book_cagr_with_pct": 12.0,
     "basis": "as_coded",
@@ -540,7 +540,7 @@
    },
    "years_for_80pct_power": {
     "pre-2020 measured alpha (single arm)": 133.6,
-    "in-window measured alpha (single arm)": 15.1
+    "in-window measured alpha (single arm)": 14.6
    },
    "candidate_sources": {
     "pre-2020 measured alpha (single arm)": {
@@ -551,7 +551,7 @@
     "in-window measured alpha (single arm)": {
      "file": "results/etf_book_spanning.json",
      "field": "arms.book.full.alpha_annual",
-     "edge_pp_per_year": 6.04
+     "edge_pp_per_year": 6.15
     }
    }
   }
@@ -1054,9 +1054,9 @@
  "derisk": {
   "status": "ok",
   "readable": true,
-  "n_phases": null,
+  "n_phases": 5,
   "evidence_cutoff": "2026-12-11",
-  "asof": "2026-12-12T06:20:22+0800",
+  "asof": "2026-12-12T13:02:48+0800",
   "line": 0.7,
   "frozen": {
    "dd_soft_pct": 8.0,
@@ -1074,7 +1074,11 @@
   "closest_fails": [
    "Y4_top2_share"
   ],
-  "phase_dependent": [],
+  "phase_dependent": [
+   "vt08",
+   "loss_cond_vt",
+   "trend_brake"
+  ],
   "phase_stable_pass": [],
   "mechanism": [
    {
@@ -1121,8 +1125,37 @@
    "loss_cond_vt": "CONDITIONAL",
    "trend_brake": "CONDITIONAL"
   },
-  "instrument": {},
-  "control_straddles": null,
+  "instrument": {
+   "vt08": {
+    "top2_min": 0.6876,
+    "top2_max": 0.754,
+    "spread_pp": 6.64,
+    "straddles_line": true,
+    "distance_to_line_pp": 1.24
+   },
+   "dd_brake": {
+    "top2_min": 0.754,
+    "top2_max": 1.0364,
+    "spread_pp": 28.24,
+    "straddles_line": false,
+    "distance_to_line_pp": 5.4
+   },
+   "loss_cond_vt": {
+    "top2_min": 0.6956,
+    "top2_max": 0.8881,
+    "spread_pp": 19.25,
+    "straddles_line": true,
+    "distance_to_line_pp": 0.44
+   },
+   "trend_brake": {
+    "top2_min": 0.6943,
+    "top2_max": 0.8786,
+    "spread_pp": 18.43,
+    "straddles_line": true,
+    "distance_to_line_pp": 0.57
+   }
+  },
+  "control_straddles": false,
   "path": "results\\etf_book_derisk_rule\\DERISK-RULE.json"
  },
  "futures_sleeve": {
@@ -1320,7 +1353,7 @@
   "declared": {
    "vol_target": 0.08,
    "margin_rate": 0.15,
-   "cash_rate_pct": 1.321,
+   "cash_rate_pct": 1.319,
    "cash_rate_source": "data/repo_daily/GC001.csv yearly mean close"
   },
   "smallest_affordable_tier_cny": 3000000.0,
@@ -1415,37 +1448,37 @@
  "futures_hedge": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-10",
-  "beta": 0.07461983029377048,
-  "corr": 0.14204371262568827,
-  "variance_removable_pct": 2.0176416296489115,
+  "evidence_cutoff": "2026-12-11",
+  "beta": 0.07466848776863505,
+  "corr": 0.14214990272517766,
+  "variance_removable_pct": 2.020659484477747,
   "min_unit_notional": 837900.0,
   "splice_days_dropped": 85,
   "verdict": "UNEXECUTABLE_AT_THIS_SIZE",
-  "sentence": "One IH lot is 11.23x the short beta asks for at 1,000,000 CNY, so the only tradeable version of this hedge is an oversized short, not a hedge.",
+  "sentence": "One IH lot is 11.22x the short beta asks for at 1,000,000 CNY, so the only tradeable version of this hedge is an oversized short, not a hedge.",
   "at_capital": 1000000.0,
-  "unit_over_target": 11.228918595784462,
-  "capital_for_one_lot": 11228918.595784461,
-  "vol_delta_pp": -0.10155890676432078,
-  "sharpe_delta": -0.02372263739345848,
-  "maxdd_delta_pp": -0.050082442457322074,
+  "unit_over_target": 11.22160130785406,
+  "capital_for_one_lot": 11221601.30785406,
+  "vol_delta_pp": -0.1016832452326491,
+  "sharpe_delta": -0.022876868030243913,
+  "maxdd_delta_pp": -0.05085964251758668,
   "path": "results\\etf_book_ih_hedge.json"
  },
  "futures_hedge_tail": {
   "status": "ok",
   "readable": true,
-  "evidence_cutoff": "2026-12-10",
+  "evidence_cutoff": "2026-12-11",
   "slice": "ih_le_-2",
   "cuts_pct": -0.02,
   "tail_n": 52,
   "tail_beta": 0.6034608195118037,
-  "tail_ci_lo": 0.11243803987586161,
-  "tail_ci_hi": 0.8272943952335428,
-  "share_above_uncond": 0.9675,
-  "uncond_beta": 0.07461983029377048,
-  "dsharpe": -0.02372263739345848,
-  "dsharpe_lo": -0.0990368128293824,
-  "dsharpe_hi": 0.06448368180430374,
+  "tail_ci_lo": 0.10570537258402771,
+  "tail_ci_hi": 0.8199637004840485,
+  "share_above_uncond": 0.963,
+  "uncond_beta": 0.07466848776863505,
+  "dsharpe": -0.022876868030243913,
+  "dsharpe_lo": -0.10066789732971858,
+  "dsharpe_hi": 0.06838564432552206,
   "tail_verdict": "TAIL_BETA_IS_REAL",
   "hedge_verdict": "HEDGE_NOT_MEASURABLE",
   "resamples": 2000,
@@ -1570,18 +1603,7 @@
      "threshold": null,
      "quarantined": [
       "00038",
-      "02384",
-      "02636",
-      "03757",
-      "06727"
-     ],
-     "pending": [],
-     "unexplained": [
-      "00187",
-      "00553",
       "00568",
-      "00719",
-      "00956",
       "01057",
       "01108",
       "01330",
@@ -1589,11 +1611,22 @@
       "01456",
       "02218",
       "02245",
-      "03228",
+      "02384",
+      "02636",
       "03678",
-      "03993",
-      "06066",
+      "03757",
+      "06727",
       "09607"
+     ],
+     "pending": [],
+     "unexplained": [
+      "00187",
+      "00553",
+      "00719",
+      "00956",
+      "03228",
+      "03993",
+      "06066"
      ]
     }
    },
@@ -1644,14 +1677,13 @@
       "001381",
       "301639",
       "301661",
+      "688815",
       "688827",
       "688845",
       "689009"
      ],
      "pending": [],
-     "unexplained": [
-      "688815"
-     ]
+     "unexplained": []
     },
     "missing_disposition_note": null,
     "declared_n": 5227,
@@ -1815,7 +1847,13 @@
     "faces": [
      "baseline",
      "buffer_k02",
-     "buffer_k05"
+     "buffer_k05",
+     "buffer_k10",
+     "buffer_k20",
+     "buffer_k40",
+     "cost0",
+     "cost05",
+     "cost20"
     ],
     "last": "2026-12-11",
     "bars": 5300,
@@ -1826,12 +1864,6 @@
     "digest": "419f29d59a95d613",
     "faces": [
      "buffer_k05_cost20",
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
-     "cost0",
-     "cost05",
-     "cost20",
      "cost40"
     ],
     "last": "2026-12-10",
@@ -1843,28 +1875,22 @@
   "priced_same_panel": false,
   "comparable": [
    "buffer_k02",
-   "buffer_k05"
-  ],
-  "withheld": [
-   "buffer_k05_cost20",
+   "buffer_k05",
    "buffer_k10",
    "buffer_k20",
    "buffer_k40",
    "cost0",
    "cost05",
-   "cost20",
+   "cost20"
+  ],
+  "withheld": [
+   "buffer_k05_cost20",
    "cost40"
   ],
   "cost_axis": {
    "readable": false,
    "withheld": [
     "buffer_k05_cost20",
-    "buffer_k10",
-    "buffer_k20",
-    "buffer_k40",
-    "cost0",
-    "cost05",
-    "cost20",
     "cost40"
    ],
    "arms": [
@@ -1888,38 +1914,38 @@
     },
     {
      "arm": "buffer_k10",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.10 on every cell (the middle of the family r1325 named as a cost knob; declared in the pool at r1351 before this face existed)"
     },
     {
      "arm": "buffer_k20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.20 on every cell (the strongest arm -- if even this stays inside every cell's band, the buffer family is unmeasurable on this design, not negative)"
     },
     {
      "arm": "buffer_k40",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "buffer k=0.40 on every cell (8x the r1325 arm -- the far end, where a real buffer finally has to hurt)"
     },
     {
      "arm": "cost0",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "0bp/side on the whole grid (no toll at all) -- if the ordering only appears here, the ordering is bought with the toll and the 10bp reading stands"
     },
     {
      "arm": "cost05",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "NOT-SEPARABLE",
+     "readable": true,
      "description": "5bp/side on the whole grid (half the production toll)"
     },
     {
      "arm": "cost20",
-     "verdict": "WORLDS_NOT_COMPARABLE",
-     "readable": false,
+     "verdict": "REJECT",
+     "readable": true,
      "description": "20bp/side on the whole grid (double the production toll)"
     },
     {
@@ -1992,15 +2018,15 @@
      "arm": "buffer_k10",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "NOT-SEPARABLE",
-     "sign_cells": 12,
+     "sign_cells": 11,
      "cells_positive": 9
     },
     {
      "arm": "buffer_k20",
      "frozen_label": "NOT-SEPARABLE",
      "verdict": "SPLIT",
-     "sign_cells": 11,
-     "cells_positive": 9
+     "sign_cells": 12,
+     "cells_positive": 10
     },
     {
      "arm": "buffer_k40",
@@ -2054,12 +2080,6 @@
    "covers_family": true,
    "family": {
     "stale_arms": [
-     "buffer_k10",
-     "buffer_k20",
-     "buffer_k40",
-     "cost0",
-     "cost05",
-     "cost20",
      "cost40",
      "buffer_k05_cost20"
     ],
@@ -2067,24 +2087,24 @@
    },
    "detail": "the run itself left 2 panels across its own faces (419f29d5, 6ff63f26)",
    "artifact": "results/etf_book_atlas_arms_rebuild.json",
-   "generated": "2026-12-12T05:32:42+0800",
-   "elapsed_sec": 882.9,
+   "generated": "2026-12-12T12:37:41+0800",
+   "elapsed_sec": 891.3,
    "rebuilt": [
-    "base",
-    "buffer_k02",
-    "buffer_k05"
+    "cost0",
+    "cost05",
+    "cost20"
    ]
   },
   "floor_extrapolation": {
    "artifact": "results/etf_book_buffer_floor_readback.json",
    "present": true,
-   "detail": "the fit says +0.376pp at k=0.30 (slope +1.367, intercept -0.034); the harvested arm's own 12 cells say +0.677pp (median); gap +0.302pp against tolerance 0.223pp = 3.0x the fit's largest in-sample residual (0.074pp, floored at 0.05); cell spread of the same arm: -0.695 .. +1.490pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
+   "detail": "the fit says +0.349pp at k=0.30 (slope +1.242, intercept -0.024); the harvested arm's own 12 cells say +0.677pp (median); gap +0.329pp against tolerance 0.148pp = 3.0x the fit's largest in-sample residual (0.049pp, floored at 0.05); cell spread of the same arm: -0.695 .. +1.490pp (12 cells), i.e. the median is not the book; the line misses the point it never saw by more than its own residual band:",
    "verdict": "REFUTED",
    "buffer_k": 0.3,
-   "predicted_pp": 0.376,
+   "predicted_pp": 0.349,
    "observed_pp": 0.677,
-   "gap_pp": 0.301,
-   "tolerance_pp": 0.223,
+   "gap_pp": 0.328,
+   "tolerance_pp": 0.148,
    "evidence_cutoff": "2026-10-29"
   }
  },
@@ -2288,15 +2308,15 @@
   "bars": 1682,
   "median_abs_bp": 33.128,
   "band_50_bp": 33.128,
-  "band_90_bp": 90.602,
+  "band_90_bp": 90.628,
   "window_net_pct": 1.7646,
   "window_gross_pct": 2.0113,
-  "quote_pct": 1.305,
+  "quote_pct": 1.075,
   "quote_date": "2026-12-11",
   "commission_bp": 24.669,
-  "rate_diff_bp": -70.628,
-  "total_bp": -45.959,
-  "commission_share_pct": 53.67,
+  "rate_diff_bp": -93.628,
+  "total_bp": -68.959,
+  "commission_share_pct": 35.77,
   "split_readable": true,
   "control_error_bp": 0.0009,
   "window": {
@@ -4527,14 +4547,14 @@
  },
  "ahead_day_weight": {
   "schema": "etf_book_ahead_day_weight/v1",
-  "evidence_cutoff": "2026-12-10",
-  "headline_bar": "2026-12-10",
+  "evidence_cutoff": "2026-12-11",
+  "headline_bar": "2026-12-11",
   "one_book_day": {
-   "from": "2026-12-09",
-   "to": "2026-12-10",
-   "from_page": "docs/live_book/LIVE-BOOK-20261209.json",
-   "to_page": "docs/live_book/LIVE-BOOK-20261210.json",
-   "n_shared_leaves": 24154
+   "from": "2026-12-10",
+   "to": "2026-12-11",
+   "from_page": "docs/live_book/LIVE-BOOK-20261210.json",
+   "to_page": "docs/live_book/LIVE-BOOK-20261211.json",
+   "n_shared_leaves": 26291
   },
   "verdict": "AHEAD_DAY_IS_FLAT",
   "n_ahead": 1,
@@ -4546,7 +4566,7 @@
   "rows": [
    {
     "key": "supply_capacity",
-    "bar": "2026-12-11",
+    "bar": "2026-12-12",
     "state": "ALL_IDENTICAL",
     "n_shared": 22,
     "n_identical": 21,
@@ -4559,9 +4579,9 @@
   ],
   "reading": "每节读的是比页头更新的一根 bar；这里量的是**同一批字段一个账面日动多少**（12-02→12-03 两页逐叶比较），给读者一个量级；**不是** 12-03→12-04 的实际差额——那一根没有票面，本面不估它。ALL_IDENTICAL＝那天该节每个叶子都相等（量到的零），NOT_COMPARABLE＝两天没有共同的叶子（量不了，不是零）。",
   "inputs": {
-   "audit": "734f1491845c1923",
-   "prev_page": "abc9eb6760729c26",
-   "today_page": "b4b815f973cc97cf"
+   "audit": "be645b1d155fb3c6",
+   "prev_page": "b4b815f973cc97cf",
+   "today_page": "b263c2fe21d9927d"
   }
  },
  "lookahead": {
@@ -4824,7 +4844,7 @@
    "turnover_arm": 0.9355,
    "turnover_declared": 0.9482
   },
-  "elapsed_sec": 99.7,
+  "elapsed_sec": 90.8,
   "evidence_cutoff": "2026-12-11",
   "gross_rows": [
    {
@@ -5201,7 +5221,7 @@
    }
   ],
   "script": "scripts\\etf_book_causal_rebuild.py",
-  "ts": "2026-12-12T04:03:34+0800",
+  "ts": "2026-12-12T11:52:25+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -5520,23 +5540,23 @@
    "n_iter": 200,
    "universe": 223,
    "cost_bp": null,
-   "cutoff": "2026-12-10"
+   "cutoff": "2026-12-11"
   },
   "grid_post": {
    "primary": "N5_R20",
    "start": "2020-01-01",
-   "end": "2026-12-10",
+   "end": "2026-12-11",
    "book_cagr": 0.0662,
-   "ew_cagr": 0.0335,
-   "excess_pp": 3.27,
-   "p_value": 0.055,
+   "ew_cagr": 0.0321,
+   "excess_pp": 3.41,
+   "p_value": 0.105,
    "n_iter": 200,
    "universe": 223,
    "cost_bp": null
   },
   "page_window": [
    "2020-01-01",
-   "2026-12-10"
+   "2026-12-11"
   ],
   "caveats": [
    "one window, one universe: U_pre is itself survival-filtered (dead funds are absent from the panel), so a pass here is weaker evidence than it looks and a failure is stronger",
@@ -5545,7 +5565,7 @@
    "span arms carry the same flip repair as the book's panel",
    "exploratory: no preregistration, no verdict booking, no member file touched"
   ],
-  "evidence_cutoff": "2026-12-10"
+  "evidence_cutoff": "2026-12-11"
  },
  "universe_lock": {
   "status": "ok",
@@ -6182,7 +6202,7 @@
    "up_quantile": 0.8,
    "verdict_rule": "ADOPT_GAP iff some gap arm beats `declared` on CAGR by >= gap_min_pp AND its Sharpe is >= this run's `declared` Sharpe AND its max drawdown is no deeper than declared - dd_tol_pp AND it beats declared on CAGR in >= phase_share_min of the phases; MIXED_ACROSS_PHASES if the return line is cleared but the phase share is not (or the reverse); NO_GAP_EDGE otherwise -- the gap stays information"
   },
-  "elapsed_sec": 91.6,
+  "elapsed_sec": 78.5,
   "evidence_cutoff": "2026-12-11",
   "gap_stats": {
    "entry_bars": 85,
@@ -6541,7 +6561,7 @@
    }
   ],
   "script": "scripts\\etf_book_overnight_gap.py",
-  "ts": "2026-12-12T04:05:07+0800",
+  "ts": "2026-12-12T11:53:45+0800",
   "verdict": {
    "admissible_arms": [],
    "arms": [
@@ -6655,8 +6675,8 @@
   "k_schedule_last": 0.45663,
   "consistency": {
    "generated": {
-    "permission": "2026-12-12T05:58:11+0800",
-    "gap": "2026-12-12T05:58:17+0800",
+    "permission": "2026-12-12T12:47:34+0800",
+    "gap": "2026-12-12T12:47:39+0800",
     "ledger": "2026-12-12T00:39:33+0800"
    },
    "permission_vs_gap": true,
@@ -37205,7 +37225,7 @@
   "inputs": {
    "cut_order_gap": {
     "cutoff": "2026-12-11",
-    "digest": "0e282aa1e747e7d3"
+    "digest": "99d47b884f0e7d25"
    },
    "late_sheet_price": {
     "cutoff": "2026-12-11",
@@ -37229,7 +37249,7 @@
   "receipt": "results/etf_book_capacity_floor_gap.json",
   "floor_owner": "scripts/candidate_year_gate.py::CAPACITY_FLOOR_CNY",
   "floor_matches_owner": true,
-  "generated": "2026-12-12T04:48:30+0800",
+  "generated": "2026-12-12T12:17:33+0800",
   "widen_measured": {
    "best_cell": null,
    "crossings": [
@@ -37624,24 +37644,24 @@
    }
   },
   "identity": {
-   "ticket 2024+ (page prints 12.03%) reproduced on its own ruler": {
+   "ticket 2024+ (page prints 11.99%) reproduced on its own ruler": {
     "measured_pp": 11.99,
-    "published_pp": 12.03,
-    "delta_pp": -0.04,
+    "published_pp": 11.99,
+    "delta_pp": 0.0,
     "pass": true,
     "priced_bar": "2026-12-11"
    },
-   "card full window (page prints 9.57%) reproduced on its own ruler": {
+   "card full window (page prints 9.54%) reproduced on its own ruler": {
     "measured_pp": 9.54,
-    "published_pp": 9.57,
-    "delta_pp": -0.03,
+    "published_pp": 9.54,
+    "delta_pp": 0.0,
     "pass": true,
     "priced_bar": "2026-12-11"
    },
-   "card 2024+ (page prints 17.41%) reproduced on its own ruler": {
+   "card 2024+ (page prints 17.33%) reproduced on its own ruler": {
     "measured_pp": 17.33,
-    "published_pp": 17.41,
-    "delta_pp": -0.08,
+    "published_pp": 17.33,
+    "delta_pp": 0.0,
     "pass": true,
     "priced_bar": "2026-12-11"
    }
@@ -37684,27 +37704,27 @@
    "rows": [
     {
      "label": "5 名·可执行单口径（本单这份账）",
-     "full": 7.57,
+     "full": 7.55,
      "is": 3.9,
-     "oos": 12.03
+     "oos": 11.99
     },
     {
      "label": "5 名·beta 覆盖",
-     "full": 15.75,
+     "full": 15.74,
      "is": 11.12,
-     "oos": 22.39
+     "oos": 22.35
     },
     {
      "label": "12 名·8% 波动目标（生产卡片口径）",
-     "full": 9.57,
+     "full": 9.54,
      "is": 4.17,
-     "oos": 17.41
+     "oos": 17.33
     }
    ],
-   "ticket": 7.57,
-   "ticket_oos": 12.03,
-   "card_full": 9.57,
-   "card_oos": 17.41,
+   "ticket": 7.55,
+   "ticket_oos": 11.99,
+   "card_full": 9.54,
+   "card_oos": 17.33,
    "row_labels": [
     "5 名·可执行单口径（本单这份账）",
     "5 名·beta 覆盖",
@@ -37713,9 +37733,755 @@
   }
  },
  "grid_ladder": {
-  "status": "drifted",
   "artifact": "results/etf_book_grid_ladder.json",
-  "detail": "STALE 日线在面生成之后有新 bar（需重跑 run）"
+  "machine": "bm-c",
+  "generated": "2026-12-12T10:45:00",
+  "evidence_cutoff": "2026-12-11",
+  "prereg": {
+   "path": "K:/Fluxgroup/FluxGroup/quant/bigmoney/research/PREREG-20261204-ETF-BOOK-GRID-LADDER.md",
+   "sha256": "2bb95945dd89bc39428290063722d96a48144e036a944f2b1dab9d9d1308630e",
+   "mtime": "2026-12-04T13:38:33"
+  },
+  "parents": [
+   {
+    "path": "results/etf_book_grid_floor.json",
+    "note": "one-grid floor, k=1 rule inherited"
+   },
+   {
+    "path": "results/etf_nobond_vt.json",
+    "note": "production arm nobond_vt08, cost 10 bp/side"
+   }
+  ],
+  "universe": {
+   "classes": [
+    "equity",
+    "commodity",
+    "convertible"
+   ],
+   "symbols": 1550,
+   "flips_repaired": 169,
+   "sessions": 5300,
+   "n_hold": 5,
+   "rebal": 20,
+   "vol_target": 0.08,
+   "start": "2020-01-01",
+   "tick_window": 250
+  },
+  "aggregate": {
+   "n_rebal": 85,
+   "n_priced_names": 124,
+   "priced_notional_share": 1.0,
+   "unpriced_trades": 0,
+   "turnover_per_year": 13.4973,
+   "cost_assumed_bp": 10.0,
+   "cost_assumed_pp": 1.3124,
+   "cagr_free_pct": 12.88,
+   "sharpe_free": 1.254,
+   "maxdd_free_pct": -10.03,
+   "cagr_const_pct": 11.42,
+   "sharpe_const": 1.125,
+   "maxdd_const_pct": -10.21,
+   "rungs": [
+    {
+     "k": 1,
+     "cost_side_bp": 3.5494,
+     "cost_pp": 0.4658,
+     "cagr_pct": 12.36,
+     "sharpe": 1.208,
+     "maxdd_pct": -10.12,
+     "n_trades": 737,
+     "n_rebal": 85,
+     "unpriced_trades": 0
+    },
+    {
+     "k": 2,
+     "cost_side_bp": 8.6481,
+     "cost_pp": 1.135,
+     "cagr_pct": 11.61,
+     "sharpe": 1.143,
+     "maxdd_pct": -10.26,
+     "n_trades": 737,
+     "n_rebal": 85,
+     "unpriced_trades": 0
+    },
+    {
+     "k": 3,
+     "cost_side_bp": 13.7468,
+     "cost_pp": 1.8042,
+     "cagr_pct": 10.88,
+     "sharpe": 1.076,
+     "maxdd_pct": -10.39,
+     "n_trades": 737,
+     "n_rebal": 85,
+     "unpriced_trades": 0
+    }
+   ],
+   "years": 6.94,
+   "sessions": 1682,
+   "k_breakeven": {
+    "rel": ">3",
+    "k": 3
+   },
+   "constant_equals_depth_k": 2.265,
+   "cost_bp_per_grid": 5.0987,
+   "share_notional_k1_dearer_than_const": 0.0
+  },
+  "control": {
+   "hook_vs_scalar_max_abs_gap": 0.0,
+   "published_nobond_vt08_cagr_pct": 11.42,
+   "my_const_minus_published_pp": 0.0,
+   "floor_face_cost_floor_bp": 3.5494,
+   "k1_minus_floor_face_bp": 0.0,
+   "floor_face_cagr_pct": 12.36,
+   "k1_minus_floor_face_cagr_pp": 0.0,
+   "note": "three pins on 'this is the same book': the cost_fn hook reproduces the scalar run bit for bit, my constant stream reproduces the published nobond_vt08 CAGR, and my k=1 rung reproduces the floor face's one-grid cost"
+  },
+  "per_name": [
+   {
+    "symbol": "518880",
+    "traded_notional": 5.896125,
+    "notional_share": 0.064755
+   },
+   {
+    "symbol": "518800",
+    "traded_notional": 4.630915,
+    "notional_share": 0.05086
+   },
+   {
+    "symbol": "159937",
+    "traded_notional": 4.048525,
+    "notional_share": 0.044463
+   },
+   {
+    "symbol": "159934",
+    "traded_notional": 4.036083,
+    "notional_share": 0.044327
+   },
+   {
+    "symbol": "513500",
+    "traded_notional": 3.751515,
+    "notional_share": 0.041201
+   },
+   {
+    "symbol": "511380",
+    "traded_notional": 3.60212,
+    "notional_share": 0.039561
+   },
+   {
+    "symbol": "511180",
+    "traded_notional": 3.398896,
+    "notional_share": 0.037329
+   },
+   {
+    "symbol": "510760",
+    "traded_notional": 3.062398,
+    "notional_share": 0.033633
+   },
+   {
+    "symbol": "159980",
+    "traded_notional": 2.807345,
+    "notional_share": 0.030832
+   },
+   {
+    "symbol": "513100",
+    "traded_notional": 2.486569,
+    "notional_share": 0.027309
+   },
+   {
+    "symbol": "510210",
+    "traded_notional": 2.454961,
+    "notional_share": 0.026962
+   },
+   {
+    "symbol": "510880",
+    "traded_notional": 1.583566,
+    "notional_share": 0.017392
+   },
+   {
+    "symbol": "515450",
+    "traded_notional": 1.582712,
+    "notional_share": 0.017382
+   },
+   {
+    "symbol": "159612",
+    "traded_notional": 1.464206,
+    "notional_share": 0.016081
+   },
+   {
+    "symbol": "515180",
+    "traded_notional": 1.44156,
+    "notional_share": 0.015832
+   },
+   {
+    "symbol": "518680",
+    "traded_notional": 1.42147,
+    "notional_share": 0.015611
+   },
+   {
+    "symbol": "159941",
+    "traded_notional": 1.288309,
+    "notional_share": 0.014149
+   },
+   {
+    "symbol": "512040",
+    "traded_notional": 1.277366,
+    "notional_share": 0.014029
+   },
+   {
+    "symbol": "510580",
+    "traded_notional": 1.083341,
+    "notional_share": 0.011898
+   },
+   {
+    "symbol": "510100",
+    "traded_notional": 1.050862,
+    "notional_share": 0.011541
+   },
+   {
+    "symbol": "510980",
+    "traded_notional": 1.01623,
+    "notional_share": 0.011161
+   },
+   {
+    "symbol": "515100",
+    "traded_notional": 0.976514,
+    "notional_share": 0.010725
+   },
+   {
+    "symbol": "512090",
+    "traded_notional": 0.96022,
+    "notional_share": 0.010546
+   },
+   {
+    "symbol": "512890",
+    "traded_notional": 0.948328,
+    "notional_share": 0.010415
+   },
+   {
+    "symbol": "159519",
+    "traded_notional": 0.864312,
+    "notional_share": 0.009492
+   },
+   {
+    "symbol": "512100",
+    "traded_notional": 0.822984,
+    "notional_share": 0.009039
+   },
+   {
+    "symbol": "513630",
+    "traded_notional": 0.800976,
+    "notional_share": 0.008797
+   },
+   {
+    "symbol": "512160",
+    "traded_notional": 0.733886,
+    "notional_share": 0.00806
+   },
+   {
+    "symbol": "159830",
+    "traded_notional": 0.723154,
+    "notional_share": 0.007942
+   },
+   {
+    "symbol": "159887",
+    "traded_notional": 0.638926,
+    "notional_share": 0.007017
+   },
+   {
+    "symbol": "515300",
+    "traded_notional": 0.622986,
+    "notional_share": 0.006842
+   },
+   {
+    "symbol": "518600",
+    "traded_notional": 0.62147,
+    "notional_share": 0.006825
+   },
+   {
+    "symbol": "518660",
+    "traded_notional": 0.62147,
+    "notional_share": 0.006825
+   },
+   {
+    "symbol": "513030",
+    "traded_notional": 0.620538,
+    "notional_share": 0.006815
+   },
+   {
+    "symbol": "159632",
+    "traded_notional": 0.60501,
+    "notional_share": 0.006645
+   },
+   {
+    "symbol": "513300",
+    "traded_notional": 0.604422,
+    "notional_share": 0.006638
+   },
+   {
+    "symbol": "513650",
+    "traded_notional": 0.599974,
+    "notional_share": 0.006589
+   },
+   {
+    "symbol": "515290",
+    "traded_notional": 0.558286,
+    "notional_share": 0.006131
+   },
+   {
+    "symbol": "159655",
+    "traded_notional": 0.547036,
+    "notional_share": 0.006008
+   },
+   {
+    "symbol": "159545",
+    "traded_notional": 0.546944,
+    "notional_share": 0.006007
+   },
+   {
+    "symbol": "515080",
+    "traded_notional": 0.534756,
+    "notional_share": 0.005873
+   },
+   {
+    "symbol": "159525",
+    "traded_notional": 0.524368,
+    "notional_share": 0.005759
+   },
+   {
+    "symbol": "512800",
+    "traded_notional": 0.51822,
+    "notional_share": 0.005691
+   },
+   {
+    "symbol": "510310",
+    "traded_notional": 0.515998,
+    "notional_share": 0.005667
+   },
+   {
+    "symbol": "159501",
+    "traded_notional": 0.509942,
+    "notional_share": 0.0056
+   },
+   {
+    "symbol": "512380",
+    "traded_notional": 0.508006,
+    "notional_share": 0.005579
+   },
+   {
+    "symbol": "159577",
+    "traded_notional": 0.480442,
+    "notional_share": 0.005277
+   },
+   {
+    "symbol": "159561",
+    "traded_notional": 0.460116,
+    "notional_share": 0.005053
+   },
+   {
+    "symbol": "513530",
+    "traded_notional": 0.447078,
+    "notional_share": 0.00491
+   },
+   {
+    "symbol": "159905",
+    "traded_notional": 0.441706,
+    "notional_share": 0.004851
+   },
+   {
+    "symbol": "513140",
+    "traded_notional": 0.431948,
+    "notional_share": 0.004744
+   },
+   {
+    "symbol": "512990",
+    "traded_notional": 0.416128,
+    "notional_share": 0.00457
+   },
+   {
+    "symbol": "513850",
+    "traded_notional": 0.411956,
+    "notional_share": 0.004524
+   },
+   {
+    "symbol": "159985",
+    "traded_notional": 0.4,
+    "notional_share": 0.004393
+   },
+   {
+    "symbol": "516300",
+    "traded_notional": 0.4,
+    "notional_share": 0.004393
+   },
+   {
+    "symbol": "517180",
+    "traded_notional": 0.4,
+    "notional_share": 0.004393
+   },
+   {
+    "symbol": "518850",
+    "traded_notional": 0.396634,
+    "notional_share": 0.004356
+   },
+   {
+    "symbol": "159659",
+    "traded_notional": 0.389973,
+    "notional_share": 0.004283
+   },
+   {
+    "symbol": "159834",
+    "traded_notional": 0.374992,
+    "notional_share": 0.004118
+   },
+   {
+    "symbol": "518890",
+    "traded_notional": 0.374992,
+    "notional_share": 0.004118
+   },
+   {
+    "symbol": "588080",
+    "traded_notional": 0.361642,
+    "notional_share": 0.003972
+   },
+   {
+    "symbol": "560880",
+    "traded_notional": 0.361641,
+    "notional_share": 0.003972
+   },
+   {
+    "symbol": "159982",
+    "traded_notional": 0.340812,
+    "notional_share": 0.003743
+   },
+   {
+    "symbol": "159968",
+    "traded_notional": 0.340812,
+    "notional_share": 0.003743
+   },
+   {
+    "symbol": "159680",
+    "traded_notional": 0.338874,
+    "notional_share": 0.003722
+   },
+   {
+    "symbol": "513690",
+    "traded_notional": 0.337034,
+    "notional_share": 0.003702
+   },
+   {
+    "symbol": "159547",
+    "traded_notional": 0.329992,
+    "notional_share": 0.003624
+   },
+   {
+    "symbol": "562060",
+    "traded_notional": 0.329992,
+    "notional_share": 0.003624
+   },
+   {
+    "symbol": "561350",
+    "traded_notional": 0.3217,
+    "notional_share": 0.003533
+   },
+   {
+    "symbol": "520550",
+    "traded_notional": 0.309372,
+    "notional_share": 0.003398
+   },
+   {
+    "symbol": "520890",
+    "traded_notional": 0.309372,
+    "notional_share": 0.003398
+   },
+   {
+    "symbol": "159866",
+    "traded_notional": 0.302026,
+    "notional_share": 0.003317
+   },
+   {
+    "symbol": "159981",
+    "traded_notional": 0.295352,
+    "notional_share": 0.003244
+   },
+   {
+    "symbol": "561550",
+    "traded_notional": 0.293144,
+    "notional_share": 0.003219
+   },
+   {
+    "symbol": "513400",
+    "traded_notional": 0.289706,
+    "notional_share": 0.003182
+   },
+   {
+    "symbol": "515770",
+    "traded_notional": 0.28915,
+    "notional_share": 0.003176
+   },
+   {
+    "symbol": "563330",
+    "traded_notional": 0.287578,
+    "notional_share": 0.003158
+   },
+   {
+    "symbol": "159915",
+    "traded_notional": 0.286596,
+    "notional_share": 0.003148
+   },
+   {
+    "symbol": "159952",
+    "traded_notional": 0.286596,
+    "notional_share": 0.003148
+   },
+   {
+    "symbol": "159611",
+    "traded_notional": 0.28352,
+    "notional_share": 0.003114
+   },
+   {
+    "symbol": "510230",
+    "traded_notional": 0.279294,
+    "notional_share": 0.003067
+   },
+   {
+    "symbol": "516310",
+    "traded_notional": 0.279294,
+    "notional_share": 0.003067
+   },
+   {
+    "symbol": "512820",
+    "traded_notional": 0.278992,
+    "notional_share": 0.003064
+   },
+   {
+    "symbol": "561580",
+    "traded_notional": 0.278992,
+    "notional_share": 0.003064
+   },
+   {
+    "symbol": "159263",
+    "traded_notional": 0.278488,
+    "notional_share": 0.003059
+   },
+   {
+    "symbol": "159901",
+    "traded_notional": 0.26355,
+    "notional_share": 0.002894
+   },
+   {
+    "symbol": "513050",
+    "traded_notional": 0.26355,
+    "notional_share": 0.002894
+   },
+   {
+    "symbol": "159633",
+    "traded_notional": 0.26112,
+    "notional_share": 0.002868
+   },
+   {
+    "symbol": "510650",
+    "traded_notional": 0.251958,
+    "notional_share": 0.002767
+   },
+   {
+    "symbol": "159930",
+    "traded_notional": 0.249194,
+    "notional_share": 0.002737
+   },
+   {
+    "symbol": "517090",
+    "traded_notional": 0.249194,
+    "notional_share": 0.002737
+   },
+   {
+    "symbol": "513800",
+    "traded_notional": 0.238926,
+    "notional_share": 0.002624
+   },
+   {
+    "symbol": "159333",
+    "traded_notional": 0.237572,
+    "notional_share": 0.002609
+   },
+   {
+    "symbol": "513910",
+    "traded_notional": 0.237572,
+    "notional_share": 0.002609
+   },
+   {
+    "symbol": "513110",
+    "traded_notional": 0.231454,
+    "notional_share": 0.002542
+   },
+   {
+    "symbol": "510150",
+    "traded_notional": 0.225918,
+    "notional_share": 0.002481
+   },
+   {
+    "symbol": "159928",
+    "traded_notional": 0.210826,
+    "notional_share": 0.002315
+   },
+   {
+    "symbol": "512910",
+    "traded_notional": 0.210826,
+    "notional_share": 0.002315
+   },
+   {
+    "symbol": "515650",
+    "traded_notional": 0.210826,
+    "notional_share": 0.002315
+   },
+   {
+    "symbol": "513730",
+    "traded_notional": 0.210002,
+    "notional_share": 0.002306
+   },
+   {
+    "symbol": "159696",
+    "traded_notional": 0.201954,
+    "notional_share": 0.002218
+   },
+   {
+    "symbol": "159825",
+    "traded_notional": 0.196536,
+    "notional_share": 0.002158
+   },
+   {
+    "symbol": "510180",
+    "traded_notional": 0.196536,
+    "notional_share": 0.002158
+   },
+   {
+    "symbol": "159552",
+    "traded_notional": 0.194472,
+    "notional_share": 0.002136
+   },
+   {
+    "symbol": "510360",
+    "traded_notional": 0.194472,
+    "notional_share": 0.002136
+   },
+   {
+    "symbol": "562660",
+    "traded_notional": 0.194472,
+    "notional_share": 0.002136
+   },
+   {
+    "symbol": "159281",
+    "traded_notional": 0.194376,
+    "notional_share": 0.002135
+   },
+   {
+    "symbol": "517900",
+    "traded_notional": 0.194376,
+    "notional_share": 0.002135
+   },
+   {
+    "symbol": "515350",
+    "traded_notional": 0.191446,
+    "notional_share": 0.002103
+   },
+   {
+    "symbol": "513950",
+    "traded_notional": 0.178974,
+    "notional_share": 0.001966
+   },
+   {
+    "symbol": "159922",
+    "traded_notional": 0.173474,
+    "notional_share": 0.001905
+   },
+   {
+    "symbol": "159831",
+    "traded_notional": 0.172398,
+    "notional_share": 0.001893
+   },
+   {
+    "symbol": "518860",
+    "traded_notional": 0.172398,
+    "notional_share": 0.001893
+   },
+   {
+    "symbol": "513190",
+    "traded_notional": 0.163558,
+    "notional_share": 0.001796
+   },
+   {
+    "symbol": "159902",
+    "traded_notional": 0.162912,
+    "notional_share": 0.001789
+   },
+   {
+    "symbol": "159948",
+    "traded_notional": 0.153694,
+    "notional_share": 0.001688
+   },
+   {
+    "symbol": "159949",
+    "traded_notional": 0.153694,
+    "notional_share": 0.001688
+   },
+   {
+    "symbol": "510630",
+    "traded_notional": 0.153516,
+    "notional_share": 0.001686
+   },
+   {
+    "symbol": "512690",
+    "traded_notional": 0.144564,
+    "notional_share": 0.001588
+   },
+   {
+    "symbol": "510710",
+    "traded_notional": 0.142366,
+    "notional_share": 0.001564
+   },
+   {
+    "symbol": "512010",
+    "traded_notional": 0.137782,
+    "notional_share": 0.001513
+   },
+   {
+    "symbol": "159207",
+    "traded_notional": 0.134294,
+    "notional_share": 0.001475
+   },
+   {
+    "symbol": "159209",
+    "traded_notional": 0.134294,
+    "notional_share": 0.001475
+   },
+   {
+    "symbol": "159758",
+    "traded_notional": 0.134294,
+    "notional_share": 0.001475
+   }
+  ],
+  "criteria": {
+   "impact_bp_side": 1.0,
+   "assumed_side_bp": 10.0,
+   "ladder_k": [
+    1,
+    2,
+    3
+   ],
+   "min_names": 30,
+   "min_rebal": 8,
+   "min_priced_share": 0.5,
+   "min_cagr_keep_pct": 2.0
+  },
+  "verdict": "LADDER_ROBUST_TO_THREE_GRIDS",
+  "verdict_note": "one grid costs 3.55 bp/side (0.47 pp/yr), two 8.65 (1.14), three 13.75 (1.80) -- CAGR +12.36% / +11.61% / +10.88% vs the +2.00% keep line; even a three-level walk keeps the book above the keep line; break-even depth >3 3",
+  "claim": "the same per-name quotation grid used for the one-step floor is stacked to 1/2/3 levels of walk on the production engine's exact path, yielding the break-even depth at the frozen +2.0%/yr keep line",
+  "caveats": [
+   "depth is charged in whole levels per fill, not from each order's measured size.",
+   "impact stays the repo's 1.0 bp/side constant and does not grow with k.",
+   "a name's grid is read from 250 closes up to the decision bar; split/merge repricing is not audited per name.",
+   "cost is charged to the equity curve but never fed back into which names get picked.",
+   "k=1 reproducing the floor face is a consistency pin on one path, not a second opinion."
+  ],
+  "status": "ok"
  },
  "window_label": {
   "status": "ok",
@@ -37910,20 +38676,20 @@
  "authority": {
   "writer": "bm-c",
   "owner": "bm-a",
-  "owner_silent_h": 563.2,
+  "owner_silent_h": 569.6,
   "gate_h": 6.0,
   "took_over": true,
-  "why": "bm-a has not written its own heartbeat for 563.2 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
+  "why": "bm-a has not written its own heartbeat for 569.6 h (> 6 h): this host takes the pen for the page only -- a stopped heartbeat is not a dead machine",
   "no_bar_reason": "human_ages"
  },
  "fleet": {
-  "board_ts": "2026-12-12T06:02:20",
+  "board_ts": "2026-12-12T12:50:53",
   "verdict": "attention",
   "rows": [
    {
     "host": "bm-a",
     "last_seen": "2026-11-18T19:53:03+08:00",
-    "age_h": 562.15,
+    "age_h": 568.96,
     "alive": false,
     "lanes": [
      "futures",
@@ -37941,7 +38707,7 @@
    {
     "host": "bm-b",
     "last_seen": "2026-10-30T12:43:06+08:00",
-    "age_h": 1025.32,
+    "age_h": 1032.13,
     "alive": false,
     "lanes": [
      "astock_daily",
@@ -37954,8 +38720,8 @@
    },
    {
     "host": "bm-c",
-    "last_seen": "2026-12-12T05:54:46+08:00",
-    "age_h": 0.13,
+    "last_seen": "2026-12-12T12:43:39+08:00",
+    "age_h": 0.12,
     "alive": true,
     "lanes": [
      "moneyflow",
