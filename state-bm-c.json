@@ -209,8 +209,8 @@
   "next_r2706": "price the annual impact toll at the rung's own 22.9M (same book replayed at k=5/10/20), then put the three routes to 20M on one ruler (width N35_R20 / rung 6 / rung 3); window <=48h, due 2026-12-12",
   "active_lane": "dept:研究 / stock cross-section",
   "activity": "round 2777",
-  "activity_now": "r2777: the 5.45pp k_rule-vs-k_now gap is a ruler, not noise -- 25 tickets sit on 6 levels with a median run of 3.5 sessions, and 54% of the latest gap is one cell switch (universe 0.431646 -> window_x_universe 0.402137 on 12-09). At the book's own 10.35% that unspent 54,493 CNY is 5,640 CNY/year, of which 3,054 is the switch.",
-  "activity_now_round": 2777,
+  "activity_now": "r2825: 签字钱字段单声=红 + witness 接链",
+  "activity_now_round": 2825,
   "agenda_starved": false,
   "ah_note": "r1680 LANDED: refresh closed itself at 21:17 -- cutoff 2026-11-12 -> 2026-11-13, complete=True, exit 0, pulled_rows 46; data_lane_freshness in_sync 13 / behind_1d 1 (worst now marks, intraday-only, not rebuildable). Fix that made it possible: stall watchdog over every network leg (300s, names stage/pair, exit 2, checkpoint kept) + save_progress stamps write time + -u on the detached spawn + progress line every 10 pairs. NOT yet proven: the 300s stall path has never fired on a real hang (this round the suspected freeze finished by itself).",
   "ahead_origin": 0,
@@ -4748,6 +4748,7 @@
     "s6_note": "the r2822 full chain (pythonw pid 36344) is still in flight and loaded the OLD LEGS, so the new leg has not fired inside a full chain record yet; it fired once via --only",
     "guards": "attrition_ledger_guard scan run; no scheduled task touched; no GPU/cloud call",
     "not_done": "(a) the two single-voice wallet numbers still have one voice -- giving them a second printer is a change on those faces' writers, not this one; (b) no smoke leg; (c) the new leg has no full-chain record",
-    "next": "first: when the r2822 chain closes, confirm the new leg appears in its record; then give invested_notional_cap_cny a second printer (order_capacity_gate already computes the cap for its own question) so the red can actually clear (<=48h)"
+    "next": "first: when the r2822 chain closes, confirm the new leg appears in its record; then give invested_notional_cap_cny a second printer (order_capacity_gate already computes the cap for its own question) so the red can actually clear (<=48h)",
+    "CEO 三行": "当前活=把「钱包上限只有一张嘴在说」变成链看得见的红（签字钱字段单印=rc4） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\money-face-signed-unwitnessed-r2825.md（398 张面；2026-12-11：上限 13,881,650 / 绑定 159758 / 绑定日 2026-08-17 三面逐字对上，一手地板 4,103 两面；但「签约资本 100 万」只由 etf_book_ticket_band 印、「100 万钱包可投 558 万」只由 etf_book_capital_confirmation 印） ＋ K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\etf_book_money_face_witness.json | 下个里程碑=给 invested_notional_cap_cny 找第二个印者，让这条红真能转绿（≤48h）"
   }
 }
