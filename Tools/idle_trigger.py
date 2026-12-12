@@ -204,7 +204,13 @@ def chain_cmdline_match(cmdline, mid):
     if not cmdline:
         return False
     cl = ' '.join(cmdline) if isinstance(cmdline, (list, tuple)) else str(cmdline)
-    return ('s6_chain_' + mid.replace('-', '')) in cl.replace('\\', '/')
+    cl = cl.replace('\\', '/')
+    if ('s6_chain_' + mid.replace('-', '')) not in cl:
+        return False
+    # r2815: the smoke suite runs this driver's `--selftest` leg every round. A selftest writes
+    # no shared face and holds no chain, but the bare name match read it as "chain running" and
+    # pinned green_idle false for the whole smoke window.
+    return '--selftest' not in cl
 
 
 def line_excluded(line, mid):
@@ -642,6 +648,22 @@ def selftest():
         if got != expect:
             ok = False
         print('[%s] ts parse %r -> %s' % (flag, raw, got))
+    # r2815: the smoke suite runs `s6_chain_<mid>.py --selftest` as one of its 959 legs every
+    # round. That selftest writes no shared face and drives no chain, but the driver-name match
+    # read it as "chain running" and held green_idle false for the whole ~25-minute smoke
+    # window -- an idle machine's claim gate sat shut for the ordinary case.
+    for cmdline, want, name in [
+            (['python', 'Tools/s6_chain_bmc.py', '2815'], True, 'driver run'),
+            (['python', 'Tools/s6_chain_bmc.py', '--selftest'], False, 'driver selftest'),
+            (['python', 'Tools/s6_chain_bmc.py'], True, 'driver bare'),
+            (['python', 'Tools/s6_chain_bma.py', '--selftest'], False, 'other machine'),
+            ([], False, 'empty'),
+    ]:
+        got = chain_cmdline_match(cmdline, 'bm-c')
+        flag = 'PASS' if got == want else 'FAIL'
+        if got != want:
+            ok = False
+        print('[%s] chain-match %s -> %s' % (flag, name, got))
     # T6 (r812) bookkeeping-path classifier fixtures
     path_cases = [
         ('CODELY.md', True), ('state-bm-c.json', True), ('state.json', True),
