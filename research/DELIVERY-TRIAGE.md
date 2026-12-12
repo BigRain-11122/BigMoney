@@ -68,3 +68,34 @@ r2804 的下一步①已完成：38 件 CANON 全部定向交付（`283305ef81`�
 为什么它不该算「待人决定」：页面内容 100% 由面板派生，写手是已登记的链腿，页面是否落后由**腿自己的 check** 回答（r2766 要求页面腿排在生产它的腿之后）。分诊要回答的是「哪张面缺人做决定」，不是「哪张面比底册旧」。
 
 效果（同窗实测）：普查 765 件 / 85.6 MB，`CANON_CANDIDATE` 仍 **0**，actionable 仍 **57 / 0.3 MB**——交付完之后重新生成页面，不会再凭空长出 2 件待决。自检 32 → **36 腿**。
+
+## 八、r2806 追加：57 件「说不清」里 54 件有写手，只是路径是拼出来的
+
+r2804 的下一步②已完成。上一轮把 57 件留在 `UNCLASSIFIED` 的理由是「写手用变量拼路径，字面扫描看不见」，而短词干（`AGGR`/`PROS`/`LEGS`）又被 `template_prefix` 的「≥5 字符」门槛拒掉。这一轮给分诊器加了三层**带证据指针**的形状判据，全部只认「能量到写手」的证据：
+
+| 档位 | 判据 | 本轮命中 | 例子 |
+|---|---|---|---|
+| `full_path` | 屏蔽后的全路径出现在写手行里 | 219 | `results/grid_paper/GRID-<code>_paper.json`（docstring 全路径） |
+| `basename` | 屏蔽后的文件名出现在写手行里（且不落在更长单词内） | 446 | `LEGS-*.json` ← `os.path.join(OUT_DIR, "LEGS-%s.json" % ...)` |
+| `owning_dir` | `results/<dir>` 的目录名出现在一个**也在写数据**的 .py 里 | 51 | `aggr_paper` ← `AGGR_DIR = os.path.join(PATHS.results_dir, "aggr_paper")` |
+| `twin_of` | 去掉 `.<机器/变体>` 段后的主面有写手 | 10 | `heat_update_status.bm-c.json` ← `update_heat.py:42` |
+
+屏蔽规则（`mask_shape`）：`{...}` / `%s` / `<...>` / `[A-Z]{2,}\d+` / 数字段 → `*`，分隔符相连的多个 `*` 折叠成一个。三处是自检当场抓到的错，不是想出来的：
+
+1. **折叠不能只合并相邻 `*`**：`LEGS-2026-12-11.json` 屏蔽成 `LEGS-*-*-*.json`，只合并 `**` 时它永远不会等于写手行里的 `LEGS-*.json`——第一版就是这样，自检量到 `LEGS-*-*-*.json` 才暴露；
+2. **`≥4 字母` 不能在整串上量**：`.json` 后缀本身就有四个字母，`NAV-2026-12-11.json` 会因此过门；改成只看 stem（`NAV-*` → 拒），短词干仍然被拒而不是猜；
+3. **读手会冒充写手**：`scripts/month_exam_readiness.py` 里有一行 `("AGGR", ..., "AGGR-*_paper.json")`，如果只看「文件里出现过 json.dump」就把它当写手，AGGR 全族的证据会指向一个只读的检查器。行级收紧为「含 `=` 或 `return` 或写调用」，并且当形状落在更长单词内部（`TILT3LEGS-%s.json` → `*LEGS-*.json`）时让位给真正的 `LEGS-%s.json` 行。另有一处自指：分诊器自己的自检夹具里引用了 `AGGR-..._paper.json`，不跳过本文件就会「自己给自己作证」。
+
+效果（同窗实测，`check` 从 rows 重算零差异）：actionable **57 → 3 件 / 0.01 MB**，`UNCLASSIFIED` 7 → **3**，自检 **36 → 42 腿**。
+
+剩下的 3 件是真正需要人看一眼的，而且各自只有 1.8–2.5 KB：
+
+- `results/etf_book_hysteresis.md` / `results/etf_book_atlas_toll_ladder.md`：同名写手只写了 `.json`，`.md` 孪生没有找到写手行（不是「写手不存在」，是「这条路径没有一处被写成字符串」）；
+- `results/lane_silence.bm-c.json`：写手写的是 `lane_silence.%s.json % mid`，屏蔽后是 `lane_silence.*.json`，与面名 `lane_silence.bm-c.json` 仍差一段机器名——这是「机器段屏蔽」的候选，留给下一轮，本轮不猜。
+
+## 九、判据口径补充（r2806 起）
+
+- 写手扫描只读 `scripts/`、`Tools/`、`firm/` 下 ≤3 MB 的 .py，且文件内必须至少有一处写调用（`json.dump` / `write_text` / `.write(` / `open(..., "w")`）；
+- 分诊器自身文件永远不参与写手扫描（自指污染）；
+- 每一条 `shell_evidence` 都带 `file:line`，下一轮抽检只需抽 1 个族成员，不必逐件看；
+- `check` 仍然只从 `rows` 重算桶与判词，证据字段是附加面，不参与判词。

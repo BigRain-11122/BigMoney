@@ -87,7 +87,8 @@ def _is_ledger(path: str) -> bool:
     return any(m in stem for m in LEDGER_MARKERS)
 
 
-def classify(path: str, producers: set[str], size: int, templates: set[str] | None = None) -> str:
+def classify(path: str, producers: set[str], size: int, templates: set[str] | None = None,
+             shapes: dict | None = None) -> str:
     """One rule per bucket, ordered so the iron rule wins over every other face."""
     if path.startswith("Money02/"):
         return "NEVER_SHIP"
@@ -103,6 +104,8 @@ def classify(path: str, producers: set[str], size: int, templates: set[str] | No
     if templates and template_prefix(path) in templates:
         return "REGENERABLE_DERIVED"
     if _is_dated_page(path):
+        return "REGENERABLE_DERIVED"
+    if shapes and shell_writer(path, shapes):
         return "REGENERABLE_DERIVED"
     if root in CANON_ROOTS:
         return "CANON_CANDIDATE"
@@ -143,6 +146,127 @@ DATED_PAGE = re.compile(r"^LIVE(-BOOK)?-(\d{8}|\d{4}-\d{2}-\d{2})\.(md|json)$")
 
 def _is_dated_page(path: str) -> bool:
     return _root(path) == "docs" and bool(DATED_PAGE.match(_basename(path)))
+
+
+# r2806: a writer that assembles its path from variables leaves no literal
+# filename for collect_producers, so its faces stayed UNCLASSIFIED and every
+# census asked the same question again (r1850 family).  Two weaker shapes are
+# still checkable, and both carry the file:line that proves them:
+#   1. masked basename -- every f-string hole / %s / <...> / digit run becomes
+#      '*', so 'GRID-511010_paper.json' matches f"GRID-{code}_paper.json";
+#   2. owning directory -- 'OUT_DIR = os.path.join(..., "aggr_paper")' in a file
+#      that also writes data means every face under results/aggr_paper/ is that
+#      writer's product.  A short or structureless stem is still refused, and a
+#      shape that masks down to '*.json' is refused too: the point is to name a
+#      writer, not to excuse every file in the tree.
+MASK_FIELDS = re.compile(r"\{[^{}\n]{0,60}\}")
+MASK_PRINTF = re.compile(r"%[sdif]")
+MASK_ANGLE = re.compile(r"<[^<>\n]{1,24}>")
+MASK_IDSEG = re.compile(r"[A-Z]{2,}\d+")
+MASK_DIGITS = re.compile(r"\d+")
+MASK_PURE_WILDCARD = re.compile(r"^\*\.[a-z]+$")
+EVIDENCE_EXT = (".json", ".jsonl", ".md", ".csv", ".parquet", ".html", ".txt", ".js")
+WRITE_CALL = re.compile(r"(json\.dump|write_text|\.write\(|open\([^)]*[\"']w)")
+OUTDIR_LITERAL = re.compile(r"[\"']([a-z][a-z0-9_]{5,})[\"']\s*\)")
+
+
+def mask_shape(text: str) -> str:
+    out = MASK_FIELDS.sub("*", text)
+    out = MASK_PRINTF.sub("*", out)
+    out = MASK_ANGLE.sub("*", out)
+    out = MASK_IDSEG.sub("*", out)
+    out = MASK_DIGITS.sub("*", out)
+    # a dated stem masks to 'LEGS-*-*-*': the holes are joined by separators, so
+    # collapsing only runs of '*'' would leave the shape unmatched (r2784 -- the
+    # first draft did exactly that and the selftest measured 'LEGS-*-*-*.json').
+    out = re.sub(r"\*(?:[-_.]*\*)+", "*", out)
+    return re.sub(r"\*{2,}", "*", out)
+
+
+def collect_writer_shapes(root: str) -> dict:
+    """Masked producer lines + owning directories, each with a file:line pointer."""
+    lines: dict[str, str] = {}
+    dirs: dict[str, str] = {}
+    mine = os.path.abspath(__file__)
+    for sub in PRODUCER_DIRS:
+        base = os.path.join(root, sub)
+        if not os.path.isdir(base):
+            continue
+        for dirpath, _dirnames, filenames in os.walk(base):
+            for fn in filenames:
+                if not fn.endswith(".py"):
+                    continue
+                full = os.path.join(dirpath, fn)
+                # the triage tool quotes face names in its own fixtures; counting
+                # them would let it name itself as every writer (r2605 family).
+                if os.path.abspath(full) == mine:
+                    continue
+                try:
+                    if os.path.getsize(full) > PRODUCER_SKIP_OVER:
+                        continue
+                    with open(full, "r", encoding="utf-8", errors="replace") as fh:
+                        text = fh.read()
+                except OSError:
+                    continue
+                if not WRITE_CALL.search(text):
+                    continue
+                rel = os.path.relpath(full, root).replace("\\", "/")
+                for no, line in enumerate(text.splitlines(), 1):
+                    # the directory literal lives on a line like
+                    # AGGR_DIR = os.path.join(..., "aggr_paper") that never carries
+                    # an extension, so it is read before the extension filter.
+                    if "=" in line:
+                        for m in OUTDIR_LITERAL.finditer(line):
+                            dirs.setdefault(m.group(1), "%s:%d" % (rel, no))
+                    if not any(e in line for e in EVIDENCE_EXT):
+                        continue
+                    # A reader that globs 'PROS-*.json' names the same shape as its
+                    # writer; only a line that assigns, returns or writes is taken.
+                    if "=" not in line and "return" not in line and not WRITE_CALL.search(line):
+                        continue
+                    lines.setdefault(mask_shape(line.strip()), "%s:%d" % (rel, no))
+    return {"lines": lines, "dirs": dirs}
+
+
+def shell_writer(path: str, shapes: dict) -> dict | None:
+    """Evidence that a producer rebuilds this face, or None.  Never guessed."""
+    base = _basename(path)
+    mbase = mask_shape(base)
+    mfull = mask_shape(path)
+    # the constant has to live in the stem: the '.json' suffix alone is four
+    # letters and would let 'NAV-2026-12-11.json' pass a >=4 check (r2784: write
+    # the rule against the real string, not the shape you imagined).
+    stem = mbase.rsplit(".", 1)[0]
+    if not re.search(r"[A-Za-z_]{4,}", stem) or MASK_PURE_WILDCARD.match(mbase):
+        return None
+    for key, where in shapes["lines"].items():
+        if mfull in key:
+            return {"tier": "full_path", "where": where}
+    # a line that opens with '*' matched a longer word ('TILT3LEGS-%s.json' masks
+    # to '*LEGS-*.json'): right shape family, wrong writer.  Prefer an occurrence
+    # that does not sit inside a longer masked word.
+    loose = re.compile(r"(?<!\*)" + re.escape(mbase))
+    for key, where in shapes["lines"].items():
+        if loose.search(key):
+            return {"tier": "basename", "where": where}
+    for key, where in shapes["lines"].items():
+        if mbase in key:
+            return {"tier": "basename", "where": where}
+    parts = path.split("/")
+    if len(parts) >= 3 and parts[0] == "results":
+        where = shapes["dirs"].get(parts[1])
+        if where:
+            return {"tier": "owning_dir", "where": where}
+    # '<face>.<machine-or-variant>.json' is a second name for '<face>.json'
+    # (results/heat_update_status.bm-c.json vs results/heat_update_status.json):
+    # if the plain face has a writer, the suffixed twin is that writer's copy.
+    alt = re.sub(r"\.[a-z][a-z0-9-]{1,12}\.(json|md)$", r".\1", base)
+    if alt != base:
+        malt = mask_shape(alt)
+        for key, where in shapes["lines"].items():
+            if malt in key:
+                return {"tier": "twin_of", "where": where}
+    return None
 
 
 def collect_producers(root: str) -> tuple[set[str], set[str]]:
@@ -214,20 +338,37 @@ def cmd_run() -> int:
         return 2
 
     producers, templates = collect_producers(ROOT)
+    shapes = collect_writer_shapes(ROOT)
     rows = []
     for r in rows_in:
         path = r["path"]
         size = int(r.get("bytes", 0))
+        ev = shell_writer(path, shapes) if shapes else None
         rows.append(
             {
                 "path": path,
                 "bytes": size,
-                "disposition": classify(path, producers, size, templates),
+                "disposition": classify(path, producers, size, templates, shapes),
                 "large": size > LARGE_BYTES,
+                **({"shell_evidence": ev} if ev else {}),
             }
         )
 
     s = summarise(rows)
+    shell_tiers: dict[str, int] = {}
+    families: dict[str, dict] = {}
+    for r in rows:
+        ev = r.get("shell_evidence")
+        if ev:
+            shell_tiers[ev["tier"]] = shell_tiers.get(ev["tier"], 0) + 1
+        if r["disposition"] != "UNCLASSIFIED":
+            continue
+        key = "%s/%s" % (r["path"].rsplit("/", 1)[0], mask_shape(_basename(r["path"])))
+        fam = families.setdefault(key, {"files": 0, "bytes": 0, "examples": []})
+        fam["files"] += 1
+        fam["bytes"] += r["bytes"]
+        if len(fam["examples"]) < 3:
+            fam["examples"].append(r["path"])
     face = {
         "tool": "Tools/delivery_census_triage.py",
         "verdict": verdict_of(s),
@@ -237,6 +378,8 @@ def cmd_run() -> int:
             "census_verdict": census.get("verdict"),
             "producer_references": len(producers),
             "producer_stems": len(templates),
+            "writer_shapes": len(shapes.get("lines") or {}),
+            "writer_dirs": len(shapes.get("dirs") or {}),
         },
         "counts": {
             "faces_in": len(rows_in),
@@ -244,13 +387,19 @@ def cmd_run() -> int:
             "total_bytes": sum(r["bytes"] for r in rows),
         },
         **s,
+        "shell_evidence_tiers": shell_tiers,
+        "unclassified_families": families,
         "rows": rows,
         "method": (
             "one rule per bucket, ordered NEVER_SHIP>SHARED_CODE>REGENERABLE_PANEL>"
             "LEDGER>REGENERABLE_DERIVED>CANON_CANDIDATE>UNCLASSIFIED; producer test = "
             "literal filename reference in any .py under scripts/, Tools/, firm/ "
-            "(<=3MB files); a producer that assembles its path from variables is "
-            "missed and the face lands in UNCLASSIFIED, never in CANON_CANDIDATE"
+            "(<=3MB files); a writer that assembles its path from variables is found by "
+            "two weaker shapes, each carrying a file:line -- masked basename "
+            "(f-string/%s/<...>/digit runs -> '*', pure '*.ext' refused) and owning "
+            "directory ('results/<dir>' named in a file that also writes data); what "
+            "neither shape catches stays UNCLASSIFIED and is grouped into families so "
+            "a human spot-checks one member instead of every file"
         ),
     }
     with open(FACE, "w", encoding="utf-8") as fh:
@@ -491,6 +640,50 @@ def cmd_selftest() -> int:
 
     # L23: unknown subcommand is refused before any write
     leg("cmds whitelist", set(CMDS) == {"run", "check", "selftest"})
+
+    # L24-L28 (r2806): the masked-shape writer scan names a writer or stays quiet.
+    shapes = {
+        "lines": {
+            'return os.path.join(PAPER_DIR, f"GRID-*_paper.json")': "scripts/grid_paper.py:1",
+            "results/prospect_paper/* (PROS-* marks + _summary)": "scripts/t24_prospect_paper.py:2",
+            "*.json": "scripts/anything.py:3",
+        },
+        "dirs": {"aggr_paper": "scripts/aggressive_lab.py:76"},
+    }
+    leg("mask folds a digit run", mask_shape("GRID-511010_paper.json") == "GRID-*_paper.json")
+    leg(
+        "shape names a writer (basename tier)",
+        (shell_writer("results/grid_paper/GRID-511010_paper.json", shapes) or {}).get("tier") == "basename",
+    )
+    leg(
+        "owning dir names a writer",
+        (shell_writer("results/aggr_paper/AGGR-NOCASH_paper.json", shapes) or {}).get("where")
+        == "scripts/aggressive_lab.py:76",
+    )
+    leg(
+        "short stem is refused, not guessed",
+        shell_writer("results/etf_book_series/NAV-2026-12-11.json", shapes) is None,
+    )
+    leg(
+        "a shape that masks to '*.json' rescues nothing",
+        shell_writer("results/2026-12-11.json", shapes) is None,
+    )
+    leg(
+        "a suffixed twin follows its plain writer",
+        (
+            shell_writer(
+                "results/heat_update_status.bm-c.json",
+                {
+                    "lines": {
+                        'STATUS = os.path.join(ROOT, "results", "heat_update_status.json")': "scripts/update_heat.py:42"
+                    },
+                    "dirs": {},
+                },
+            )
+            or {}
+        ).get("tier")
+        == "twin_of",
+    )
 
     if fails:
         print("SELFTEST FAILED %d/%d: %s" % (len(fails), legs, "; ".join(fails[:6])), file=sys.stderr)
