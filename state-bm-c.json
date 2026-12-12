@@ -13,7 +13,8 @@
     "not_done": "(a) full-chain record not in hand at close; (b) 68 other smoke-only scripts not triaged -- only the two measured stale ones are fixed; (c) three_book_size_units (the tape's consumer, also smoke-only) untouched -- it reads the tape face and will go stale on the next bar; (d) the tape's check costs 54s because it re-derives the books; no cheap panel-stamp guard yet",
     "next": "first: adopt the full-chain record and surface any rc!=0 leg verbatim; then triage the smoke-only faces with results/_r2822_smoke_only_faces.py, starting with three_book_size_units, and give the tape's check a cheap stamp guard so the chain does not pay 54s when nothing moved (<=48h)",
     "CEO 三行": "当前活=把「冒烟是绿的但没人刷新」的面交给链（两枚新腿+一枚退出码修复） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\results\\three_book_size_tape.json（2026-12-12T18:2x·面从 12-07 追到 12-11·判词 ROLLING_RULER_ADDS_LEVERAGE_IN_STRESS）＋冒烟 959/959 全绿（18:08:30） | 下个里程碑=全链 573 腿收口并 triage 68 个冒烟独有面（≤48h）",
-    "delivery": "pending commit of this round"
+    "delivery": "commit 4bdd1c44b7 (11 files, +375/-133) pushed origin/main 53149b7189..4bdd1c44b7; rev-list origin/main...HEAD = 0/0; local-commits-not-on-origin = 0",
+    "s6_live_at_close": "full chain in flight (pythonw pid 36344, results/_s6_r2822.log) at 20/573 legs; two non-zero legs reported verbatim: update_daily rc=2 (['510300'] failure, data_cutoff 2026-12-11, 0 new rows) and lane_source_truth rc=3 (moneyflow SOURCE_DOWN: panel tail 2026-11-20 vs expected 2026-12-11, 37/40 failure verbs). The other 18 legs rc0"
   },
 
   "r2821": {
