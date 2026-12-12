@@ -3,38 +3,24 @@
  "target": "knowledge/METHODOLOGY_ASSETS.md",
  "sites": [
   {
-   "line": 18125,
-   "damaged": "与父面 \best_inside_gate 逐位相同",
-   "restored": "与父面 best_inside_gate 逐位相同",
-   "proof": "scripts/three_book_wallet.py / _ladder / _ride / _holdout all define best_inside_gate (4-7 occurrences each)"
+   "line": 18985,
+   "damaged": "  \field_verdicts 全 UNMEASURED",
+   "restored": "  field_verdicts 全 UNMEASURED",
+   "proof": "scripts/moneyflow_datacenter_probe.py:442 defines field_verdicts"
   },
   {
-   "line": 18208,
-   "damaged": "sina \\\fu_<code>\\ 在第 7 字段自己印日期",
-   "restored": "sina \\fu_<code>\\ 在第 7 字段自己印日期",
-   "proof": "scripts/etf_nav_source_dating.py::fetch_nav sweeps 'fu_' + code; sina's field 7 is where parse_fu reads the date"
-  },
-  {
-   "line": 18219,
-   "damaged": "接进 \\\u001btf_premium_face\\ 与链腿",
-   "restored": "接进 \\etf_premium_face\\ 与链腿",
-   "proof": "scripts/etf_premium_face.py exists and is the face the card describes"
-  },
-  {
-   "line": 18218,
-   "damaged": "esults/etf_nav/TWO-SOURCE.md",
-   "restored": "results/etf_nav/TWO-SOURCE.md",
-   "proof": "restored path exists"
+   "line": 18988,
+   "damaged": "三句 \u000berdict_facts",
+   "restored": "三句 verdict_facts",
+   "proof": "scripts/moneyflow_datacenter_probe.py:351 defines verdict_facts"
   }
  ],
  "lines_touched": [
-  18125,
-  18208,
-  18218,
-  18219
+  18985,
+  18988
  ],
- "before_bytes": 1877557,
- "after_bytes": 1877558,
+ "before_bytes": 2022296,
+ "after_bytes": 2022296,
  "guard_note": "treasure_guard prescan rejects this file by design (registry hit, rc3); the permitted path is a line-level union with a receipt, which is what this is -- every other byte is asserted unchanged",
  "files": [],
  "applied": true,
@@ -145,6 +131,25 @@
    "files": [],
    "before_bytes": 1877557,
    "after_bytes": 1877558
+  },
+  {
+   "sites": [
+    {
+     "line": 18985,
+     "damaged": "  \field_verdicts 全 UNMEASURED",
+     "restored": "  field_verdicts 全 UNMEASURED",
+     "proof": "scripts/moneyflow_datacenter_probe.py:442 defines field_verdicts"
+    },
+    {
+     "line": 18988,
+     "damaged": "三句 \u000berdict_facts",
+     "restored": "三句 verdict_facts",
+     "proof": "scripts/moneyflow_datacenter_probe.py:351 defines verdict_facts"
+    }
+   ],
+   "files": [],
+   "before_bytes": 2022296,
+   "after_bytes": 2022296
   }
  ]
 }

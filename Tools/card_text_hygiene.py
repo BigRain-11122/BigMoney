@@ -186,6 +186,19 @@ REPAIRS = [
         "restored": "接进 \\etf_premium_face\\ 与链腿",
         "proof": "scripts/etf_premium_face.py exists and is the face the card describes",
     },
+    # r2831: the r2829/r2830 moneyflow probe cards took the same escape path a fifth time --
+    # `\f` -> 0x0c and `\v` -> 0x0b, each eating the first letter of a token the paragraph
+    # was about. Found by the r1383 smoke leg at 21:12, hours after the cards were green.
+    {
+        "damaged": "  \x0cield_verdicts 全 UNMEASURED",
+        "restored": "  field_verdicts 全 UNMEASURED",
+        "proof": "scripts/moneyflow_datacenter_probe.py:442 defines field_verdicts",
+    },
+    {
+        "damaged": "三句 \x0berdict_facts",
+        "restored": "三句 verdict_facts",
+        "proof": "scripts/moneyflow_datacenter_probe.py:351 defines verdict_facts",
+    },
 ]
 
 RECEIPT = os.path.join("results", "card_text_hygiene.json")
