@@ -1,0 +1,31 @@
+{
+ "id": "permit_value_clock_identifiability",
+ "type": "operational_measurement",
+ "rule": "permit_value_clock",
+ "products": [
+  "results/etf_book_floor_ledger.json（14 行签发台账，含 issued_at / decision_date / permitted_k）",
+  "results/etf_book_order/TICKET-*.json（逐票 floor_source.floor）",
+  "results/etf_book_rebalance_permission.json（当前时刻对象）"
+ ],
+ "params": {
+  "book": "nobond_vt08 adopted (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, 10bp/side)",
+  "base": "ledger issued_at set vs the trading calendar; permitted_k level runs vs ticket bars",
+  "note": "只读：不重跑权限面、不改地板。这道题问的是「这根时钟能不能被识别」，不是再选一次 k（r1852/r2594）"
+ },
+ "cost_bp_side": 10.0,
+ "target_vol": 0.08,
+ "crit": {
+  "C1_issue_dates": "台账 issued_at 逐行落到交易日，给出观测日程表",
+  "C2_value_switch_dates": "permitted_k 换档日逐日给出，并与 C1 求交",
+  "C3_identifiability": "CLOCK_IDENTIFIABLE（换档日落在观测日程之外，说明值有自己的重算节律）/ CLOCK_IS_THE_OBSERVATION（每次换档都恰好是台账写行的日子，两根时钟不可分——合法答案）/ UNMEASURED（台账行不足）",
+  "C4_what_would_separate_them": "若要分开，生产者必须在签发时自报「这次是重算还是复述」；给出最小字段建议"
+ },
+ "target_edge_pp": null,
+ "exit_axis": "none -- read-only face over published ledger rows and tickets",
+ "data_ready": "results/etf_book_floor_ledger.json 14 行（2026-11-06..2026-12-11）+ 35 张日票 + data/exchange_calendar.csv",
+ "raised_by": "r2779 的副产物：值换档日与台账写行日完全重合，无法从已发布面分开",
+ "proposed_by": "bm-c",
+ "round": "r2779",
+ "queued_at": "2026-12-12T01:4x+08:00",
+ "power_note": "记账式读数，目标边际为零；判据是「这根时钟能不能被识别」。CLOCK_IS_THE_OBSERVATION 是合法答案，禁把观测日程读成重算节律（r2594：看起来有节律不是有节律）。"
+}

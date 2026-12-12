@@ -1,0 +1,29 @@
+{
+ "id": "k_rule_vs_ticket_gap_money",
+ "type": "operational_measurement",
+ "rule": "k_gap_to_money",
+ "products": [
+  "results/etf_book_order/TICKET-*.json（31 张票面）+ results/etf_book_preflight.json"
+ ],
+ "params": {
+  "book": "nobond_vt08 adopted (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, 10bp/side)",
+  "base": "ticket permission block: k_rule / k_now / path_floor / path_cells / rulers_floor / floor_source",
+  "note": "只读票面，不重跑引擎：这道题量的是口径差与它折成的钱，不是再选一次股（r1852：生产者已声明的事读者别再判一遍）"
+ },
+ "cost_bp_side": 10.0,
+ "target_vol": 0.08,
+ "crit": {
+  "M1_gap_definition": "k_gap_pp = (k_rule - k_now) * 100，逐票一行",
+  "M2_gap_is_caliber_not_noise": "31 张票上 k_now 的符号与来源（floor_source）必须逐张可溯；若来源逐日漂移则改记 STABLE=False 并给出漂移幅度",
+  "M3_money_per_gap_pp": "按票面 NAV 与这本书自己的年化给出「每 1pp k 差 = 多少元/年」，禁把杠杆倍率当预期收益",
+  "M4_verdict": "GAP_IS_CALIBER（差来自尺子选择，可命名）/ GAP_IS_NOISE（逐日变动，不可当读数）/ UNMEASURED（票面字段不足以定基，须诚实印 UNMEASURED）"
+ },
+ "target_edge_pp": null,
+ "exit_axis": "none -- read-only face over published tickets; no positions are changed",
+ "data_ready": "results/etf_book_order/TICKET-*.json 31 张（2026-10-23..2026-12-11）+ results/etf_book_preflight.json 的 order_base 块",
+ "raised_by": "r2772 preflight 的 order_base=UNMEASURED 与 r2776 复核（k_rule 0.45663 vs k_now 0.402137，5.45pp）",
+ "proposed_by": "bm-c",
+ "round": "r2776",
+ "queued_at": "2026-12-11T23:2x:00+08:00",
+ "power_note": "这是记账式读数，不是寻利实验：目标边际为零，判据是「能不能定基」而不是「赚多少」。M4 的 UNMEASURED 是合法答案，禁为了有答案而编基数。"
+}

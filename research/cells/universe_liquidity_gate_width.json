@@ -1,0 +1,34 @@
+{
+ "id": "universe_liquidity_gate_width",
+ "type": "universe_arm",
+ "rule": "composite_score_universe_scan",
+ "products": [
+  "ETF 日线面板（D3 绿）"
+ ],
+ "params": {
+  "book": "nobond_vt08 (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, cost 10bp/side)",
+  "engine": "scripts/etf_composite_pf.py::build_score + scripts/etf_robust_pf.py::open_to_open_equity",
+  "gates_cny": {
+   "base": 20000000,
+   "arm": 5000000
+  },
+  "note": "引擎在 etf_robust_pf / etf_equity_alpha 内部直接读 E.MIN_AMT，所以臂必须用与 SIGNS 同一套 swap-restore 手法换常量并在 finally 复原；selftest 必须钉住「换完复原」与「闸真的松了」（两档下的票池大小不同）。"
+ },
+ "cost_bp_side": 10.0,
+ "target_vol": 0.08,
+ "crit": {
+  "REPRO_pp_max": 0.01,
+  "H1_gain_pp_min": 0.5,
+  "H2_sharpe_not_lower": true,
+  "H3_worst_year_loss_pp_max": 1.0,
+  "H4_oos_cagr_not_lower": true,
+  "H5_arm_fails": "闸宽不是来源；书记载并把「宇宙」这一轴也关掉，只剩成本/执行/资产类别"
+ },
+ "target_edge_pp": 0.5,
+ "exit_axis": "rebalance schedule (rebal=20); no stop -- the arm changes the eligible set, not the exit",
+ "data_ready": "ETF 日线面板 + results/etf_nobond_vt.json 基线臂 + r2774 的臂机制（同脚本可扩参数轴）",
+ "raised_by": "r2774 四族全败：打分面定稿后，改进只能来自宇宙/成本/执行/资产类别（该卡 decides 原文）",
+ "proposed_by": "bm-c",
+ "round": "r2774",
+ "power_note": "0.5pp 线沿用 r2773 的口径（目标边际 1.0pp 的一半）；闸宽会同时抬高换手与冲击，所以 H2/H3 是这条臂的真门——收益涨但回撤跟着涨的闸宽不算改进。"
+}

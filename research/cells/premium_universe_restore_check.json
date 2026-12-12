@@ -1,0 +1,21 @@
+{
+ "id": "premium_universe_restore_check",
+ "type": "operational_measurement",
+ "rule": "universe_restore",
+ "products": [
+  "data/etf_premium/snap/2026-12-14.csv（下一场板子）",
+  "results/etf_premium_universe_probe_all.json（160/161 仍打印的收据，asof 2026-12-12）",
+  "results/etf_premium_universe_audit.json（per-session 行数）"
+ ],
+ "params": {
+  "baseline": "max_n=1670 @ 2026-11-20; latest_n=1509 @ 2026-12-11",
+  "expected": "下一场 latest_n 应显著高于 1509；160 为源仍打印的上限",
+  "note": "只读下一场快照与探针收据；不重写历史、不重定价"
+ },
+ "crit": {
+  "C1_restore_share": "下一场 n 相对 160 可回补名的恢复份额",
+  "C2_unrestored_attribution": "未回补逐名归因（batch_failed / not_printed_now / no_panel）",
+  "C3_two_strikes": "连续两场未回补=修复判负，需第二刀（按批次核对 requested/answered）"
+ },
+ "queued_at": "2026-12-12T02:36:22+08:00"
+}

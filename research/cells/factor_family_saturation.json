@@ -1,0 +1,37 @@
+{
+ "id": "factor_family_saturation",
+ "type": "factor_arm",
+ "rule": "composite_score_family_scan",
+ "products": [
+  "bond-free ETF universe (equity + commodity + convertible)"
+ ],
+ "params": {
+  "book": "nobond_vt08 (lag1 next-open, vol_target 0.08, n_hold 5, rebal 20, cost 10bp/side)",
+  "engine": "scripts/etf_composite_pf.py::build_score (same function, swapped table)",
+  "families": {
+   "path": "ma_bias_20 (+0.0300 IC h10)",
+   "volume": "up_day_ratio_20 (+0.0282 IC h20)",
+   "extreme": "extreme_freq_20 (-0.0381 IC h20)",
+   "relative_strength": "rs_20_csi300 (+0.0287 IC h10)"
+  },
+  "note": "每族单独加（一次一族），不与彼此组合——组合后再判会重犯 r2605『格子的个数不是证据的个数』"
+ },
+ "cost_bp_side": 10.0,
+ "target_vol": 0.08,
+ "crit": {
+  "REPRO_pp_max": 0.01,
+  "H1_at_least_one_family_cagr_gain_pp_min": 0.5,
+  "H2_that_family_sharpe_not_lower": true,
+  "H3_that_family_worst_year_loss_pp_max": 1.0,
+  "H4_oos_cagr_not_lower": true,
+  "H5_all_families_fail": "书记载『六因子已饱和』并关闭这条线，不再往打分里加面"
+ },
+ "target_edge_pp": 0.5,
+ "exit_axis": "rebalance schedule (rebal=20); no stop -- the arm changes the score, not the exit",
+ "data_ready": "ETF 日线面板（D3 绿）+ results/factor_ic.json（四族 IC 均已测）+ results/etf_skew_seventh_factor.json 的臂机制（同脚本可扩族）",
+ "raised_by": "r2773 第七因子负结论直接推出：风险族饱和之后，剩下的族必须一次一族的量，不能继续凭 IC 表往里塞",
+ "queued_at": "2026-12-11T22:30:00+08:00",
+ "proposed_by": "bm-c",
+ "round": "r2773",
+ "power_note": "决策卡不是寻利卡：它决定这本书的最终形态。0.5pp 线取目标边际 1.0pp 的一半——低于半条线的增益不足以让一张已经上线的书换打分表。四族共用同一条复现门与同一批决策日。"
+}
