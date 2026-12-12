@@ -1,8 +1,8 @@
 {
- "ts": "2026-12-12T07:50:30",
+ "ts": "2026-12-12T09:55:23",
  "mode": "probe",
- "py_faces_seen": 4,
- "orphans": 0,
+ "py_faces_seen": 8,
+ "orphans": 1,
  "orphans_cleared": 0,
  "killed": [],
  "idle_servers_exempt": 0,
@@ -12,52 +12,26 @@
    "pid": 14972,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory",
-   "age_min": 7206.5,
-   "cpu_delta_20s": 0.094,
+   "age_min": 7331.5,
+   "cpu_delta_20s": 0.078,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
    ],
-   "confirm_cpu_20s": 0.047,
+   "confirm_cpu_20s": 0.078,
    "confirm_new_children": 0,
    "listen_ports": [
     8188
    ]
   },
   {
-   "pid": 35608,
-   "name": "pythonw.exe",
-   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\pythonw.exe K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\updat",
-   "age_min": 267.6,
-   "cpu_delta_20s": 5.188,
-   "face1_parent_dead": true,
-   "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": false,
-   "ancestor_chain": [
-    "DEAD"
-   ]
-  },
-  {
-   "pid": 35712,
-   "name": "pythonw.exe",
-   "cmd": "",
-   "age_min": 2.6,
-   "cpu_delta_20s": 0.047,
-   "face1_parent_dead": true,
-   "face2_no_hidden_host_ancestor": true,
-   "face3_cpu_stalled": false,
-   "ancestor_chain": [
-    "DEAD"
-   ]
-  },
-  {
-   "pid": 35916,
+   "pid": 35764,
    "name": "python.exe",
    "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe Tools\\orphan_face_probe.py",
    "age_min": 0.4,
-   "cpu_delta_20s": 0.094,
+   "cpu_delta_20s": 0.109,
    "face1_parent_dead": false,
    "face2_no_hidden_host_ancestor": false,
    "face3_cpu_stalled": false,
@@ -67,9 +41,113 @@
     "powershell.exe",
     "wscript.exe"
    ]
+  },
+  {
+   "pid": 35808,
+   "name": "pythonw.exe",
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\pythonw.exe Tools\\s6_chain_bmc.py --round 2798 --all",
+   "age_min": 108.0,
+   "cpu_delta_20s": 0.031,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": true,
+   "ancestor_chain": [
+    "msedgewebview2.exe",
+    "msedgewebview2.exe",
+    "searchhost.exe",
+    "svchost.exe",
+    "services.exe",
+    "wininit.exe"
+   ]
+  },
+  {
+   "pid": 36128,
+   "name": "pythonw.exe",
+   "cmd": "pythonw.exe K:\\Fluxgroup\\FluxGroup\\Tools\\fleet\\bmc_orchestrator.py --tick --quiet",
+   "age_min": 0.0,
+   "cpu_delta_20s": 999.0,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "svchost.exe",
+    "services.exe",
+    "wininit.exe",
+    "DEAD"
+   ]
+  },
+  {
+   "pid": 37472,
+   "name": "python.exe",
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -u K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\ah_",
+   "age_min": 0.4,
+   "cpu_delta_20s": 999.0,
+   "face1_parent_dead": true,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "DEAD"
+   ]
+  },
+  {
+   "pid": 39532,
+   "name": "python.exe",
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\update",
+   "age_min": 97.5,
+   "cpu_delta_20s": 0.0,
+   "face1_parent_dead": true,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": true,
+   "ancestor_chain": [
+    "DEAD"
+   ],
+   "confirm_cpu_20s": 0.0,
+   "confirm_new_children": 0
+  },
+  {
+   "pid": 40076,
+   "name": "pythonw.exe",
+   "cmd": "",
+   "age_min": 0.5,
+   "cpu_delta_20s": 0.0,
+   "face1_parent_dead": true,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "DEAD"
+   ]
+  },
+  {
+   "pid": 42008,
+   "name": "python.exe",
+   "cmd": "python scripts/aggressive_lab.py paper",
+   "age_min": 0.3,
+   "cpu_delta_20s": 999.0,
+   "face1_parent_dead": false,
+   "face2_no_hidden_host_ancestor": false,
+   "face3_cpu_stalled": false,
+   "ancestor_chain": [
+    "pythonw.exe"
+   ]
   }
  ],
- "orphan_details": [],
+ "orphan_details": [
+  {
+   "pid": 39532,
+   "name": "python.exe",
+   "cmd": "C:\\Users\\Dasheng\\AppData\\Local\\Programs\\Python\\Python313\\python.exe K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\scripts\\update",
+   "age_min": 97.5,
+   "cpu_delta_20s": 0.0,
+   "face1_parent_dead": true,
+   "face2_no_hidden_host_ancestor": true,
+   "face3_cpu_stalled": true,
+   "ancestor_chain": [
+    "DEAD"
+   ],
+   "confirm_cpu_20s": 0.0,
+   "confirm_new_children": 0
+  }
+ ],
  "orphan_cleared_details": [],
  "idle_server_details": [],
  "resident_server_details": [
@@ -77,15 +155,15 @@
    "pid": 14972,
    "name": "python.exe",
    "cmd": "D:\\ComfyUI\\python_embeded\\python.exe -s D:\\ComfyUI\\ComfyUI\\main.py --listen 127.0.0.1 --port 8188 --disable-smart-memory",
-   "age_min": 7206.5,
-   "cpu_delta_20s": 0.094,
+   "age_min": 7331.5,
+   "cpu_delta_20s": 0.078,
    "face1_parent_dead": true,
    "face2_no_hidden_host_ancestor": true,
    "face3_cpu_stalled": true,
    "ancestor_chain": [
     "DEAD"
    ],
-   "confirm_cpu_20s": 0.047,
+   "confirm_cpu_20s": 0.078,
    "confirm_new_children": 0,
    "listen_ports": [
     8188

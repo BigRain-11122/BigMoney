@@ -1,0 +1,342 @@
+{
+ "face": "etf_book_factor_survival",
+ "script": "scripts/etf_book_factor_survival.py",
+ "generated": "2026-12-12T10:27:31",
+ "evidence_cutoff": "2026-12-11",
+ "question": "do the book's six faces still carry rank after 2024-01-01, and does keeping only the ones that do earn more out of sample?",
+ "spec": {
+  "forward": 5,
+  "repro_tol": 0.002,
+  "is": [
+   "2020-01-01",
+   "2023-12-31"
+  ],
+  "oos_start": "2024-01-01",
+  "alive_ic": 0.02,
+  "alive_t": 1.64,
+  "is_t": 1.64,
+  "fade_t": 1.0,
+  "rebal_bars": 20,
+  "null_n": 30,
+  "null_seed": 20261212,
+  "frozen_before_run": true
+ },
+ "panel": {
+  "book_names": 1659,
+  "book_bars": 5300,
+  "ref_names": 1708,
+  "first_bar": "2005-02-23"
+ },
+ "pools": {
+  "ref": "scripts/factor_ic.py pool: raw stems, ffill, no hollow-tail refusal",
+  "book": "etf_composite_pf pool: de-duped stems, hollow tail dropped",
+  "same_object": false
+ },
+ "pool_shift": {
+  "mom_12_1": {
+   "ref_ic": 0.04886,
+   "book_ic": 0.04779,
+   "shift": -0.00107
+  },
+  "price_position": {
+   "ref_ic": 0.02991,
+   "book_ic": 0.03058,
+   "shift": 0.00067
+  },
+  "drawdown_60": {
+   "ref_ic": 0.03198,
+   "book_ic": 0.03185,
+   "shift": -0.00013
+  },
+  "adx_14": {
+   "ref_ic": 0.02597,
+   "book_ic": 0.02678,
+   "shift": 0.00081
+  },
+  "vol_60": {
+   "ref_ic": -0.02221,
+   "book_ic": -0.02162,
+   "shift": 0.00059
+  },
+  "intraday_range": {
+   "ref_ic": -0.01825,
+   "book_ic": -0.01756,
+   "shift": 0.00069
+  }
+ },
+ "factors": {
+  "mom_12_1": {
+   "book_full_ic": 0.04779,
+   "ref_full_ic": 0.04886,
+   "published_full_ic": 0.0495,
+   "is": {
+    "n": 970,
+    "ic": 0.04104,
+    "t": 3.727,
+    "pos": 0.563
+   },
+   "oos": {
+    "n": 708,
+    "ic": 0.05703,
+    "t": 3.907,
+    "pos": 0.562
+   },
+   "word": "ALIVE"
+  },
+  "price_position": {
+   "book_full_ic": 0.03058,
+   "ref_full_ic": 0.02991,
+   "published_full_ic": 0.033,
+   "is": {
+    "n": 970,
+    "ic": 0.03046,
+    "t": 3.556,
+    "pos": 0.558
+   },
+   "oos": {
+    "n": 708,
+    "ic": 0.03074,
+    "t": 2.707,
+    "pos": 0.556
+   },
+   "word": "ALIVE"
+  },
+  "drawdown_60": {
+   "book_full_ic": 0.03185,
+   "ref_full_ic": 0.03198,
+   "published_full_ic": 0.0296,
+   "is": {
+    "n": 970,
+    "ic": 0.02523,
+    "t": 2.317,
+    "pos": 0.57
+   },
+   "oos": {
+    "n": 708,
+    "ic": 0.04092,
+    "t": 2.869,
+    "pos": 0.571
+   },
+   "word": "ALIVE"
+  },
+  "adx_14": {
+   "book_full_ic": 0.02678,
+   "ref_full_ic": 0.02597,
+   "published_full_ic": 0.0275,
+   "is": {
+    "n": 970,
+    "ic": 0.01148,
+    "t": 1.644,
+    "pos": 0.513
+   },
+   "oos": {
+    "n": 708,
+    "ic": 0.04774,
+    "t": 5.064,
+    "pos": 0.561
+   },
+   "word": "ALIVE"
+  },
+  "vol_60": {
+   "book_full_ic": -0.02162,
+   "ref_full_ic": -0.02221,
+   "published_full_ic": -0.03,
+   "is": {
+    "n": 970,
+    "ic": -0.01348,
+    "t": -1.157,
+    "pos": 0.481
+   },
+   "oos": {
+    "n": 708,
+    "ic": -0.03277,
+    "t": -1.881,
+    "pos": 0.475
+   },
+   "word": "ALIVE"
+  },
+  "intraday_range": {
+   "book_full_ic": -0.01756,
+   "ref_full_ic": -0.01825,
+   "published_full_ic": -0.0231,
+   "is": {
+    "n": 970,
+    "ic": -0.01977,
+    "t": -1.912,
+    "pos": 0.471
+   },
+   "oos": {
+    "n": 708,
+    "ic": -0.01454,
+    "t": -0.99,
+    "pos": 0.489
+   },
+   "word": "FADED"
+  }
+ },
+ "source_check": "SOURCE_DOES_NOT_MATCH_TODAY",
+ "source_note": "results/factor_ic.json carries no evidence_cutoff, so its readings were taken at an unknown bar. Re-computing the same six factors on that face's own pool today lands 0.238..0.779 pp away on four of six -- state factors (price_position/drawdown_60/vol_60/intraday_range) drift with the panel, while mom_12_1 and adx_14 still reproduce. A cross-vintage mismatch is NOT a ruler error: the source simply does not say what bar it was read on (r1934/r2579). The survival words below are read on the BOOK's own pool and do not depend on the source face.",
+ "repro_diffs": [
+  {
+   "factor": "price_position",
+   "reproduced_on_ref_pool": 0.02991,
+   "published": 0.033,
+   "diff": -0.00309
+  },
+  {
+   "factor": "drawdown_60",
+   "reproduced_on_ref_pool": 0.03198,
+   "published": 0.0296,
+   "diff": 0.00238
+  },
+  {
+   "factor": "vol_60",
+   "reproduced_on_ref_pool": -0.02221,
+   "published": -0.03,
+   "diff": 0.00779
+  },
+  {
+   "factor": "intraday_range",
+   "reproduced_on_ref_pool": -0.01825,
+   "published": -0.0231,
+   "diff": 0.00485
+  }
+ ],
+ "repro": {
+  "full": {
+   "label": "A_full6_full",
+   "bars": 1683,
+   "years": 6.94,
+   "start_level": 1.0,
+   "total_ret": 0.6179,
+   "cagr": 0.0718,
+   "vol": 0.1016,
+   "sharpe": 0.761,
+   "maxdd": -0.1309,
+   "turnover": 1.254,
+   "open_gapfill": 1
+  },
+  "published": {
+   "label": "nextopen_rebal20_full",
+   "cagr": 0.0762,
+   "sharpe": 0.792,
+   "maxdd": -0.1309,
+   "cutoff": "2026-10-23"
+  },
+  "cagr_diff_pp": -0.44,
+  "guard_pp": 3.0,
+  "verdict": "REPRODUCES"
+ },
+ "counts": {
+  "ALIVE": 5,
+  "FADED": 1
+ },
+ "survivors": [
+  "mom_12_1",
+  "price_position",
+  "drawdown_60",
+  "adx_14",
+  "vol_60"
+ ],
+ "arms": {
+  "A_full6": {
+   "label": "A_full6",
+   "full": {
+    "label": "A_full6_full",
+    "bars": 1683,
+    "years": 6.94,
+    "start_level": 1.0,
+    "total_ret": 0.6179,
+    "cagr": 0.0718,
+    "vol": 0.1016,
+    "sharpe": 0.761,
+    "maxdd": -0.1309,
+    "turnover": 1.254,
+    "open_gapfill": 1
+   },
+   "oos_slice": {
+    "label": "A_full6_oos_slice",
+    "bars": 713,
+    "years": 2.94,
+    "start_level": 1.14,
+    "total_ret": 0.4192,
+    "cagr": 0.1264,
+    "vol": 0.0968,
+    "sharpe": 1.328,
+    "maxdd": -0.1019
+   },
+   "oos_restart": {
+    "label": "A_full6_oos_restart",
+    "bars": 713,
+    "years": 2.94,
+    "start_level": 1.0,
+    "total_ret": 0.1002,
+    "cagr": 0.033,
+    "vol": 0.1056,
+    "sharpe": 0.373,
+    "maxdd": -0.1571
+   },
+   "phase_gap_pp": -9.34,
+   "restart_turnover": 1.339
+  },
+  "B_survivors": {
+   "label": "B_survivors",
+   "full": {
+    "label": "B_survivors_full",
+    "bars": 1683,
+    "years": 6.94,
+    "start_level": 1.0,
+    "total_ret": 0.3359,
+    "cagr": 0.0426,
+    "vol": 0.1416,
+    "sharpe": 0.378,
+    "maxdd": -0.1516,
+    "turnover": 1.442,
+    "open_gapfill": 1
+   },
+   "oos_slice": {
+    "label": "B_survivors_oos_slice",
+    "bars": 713,
+    "years": 2.94,
+    "start_level": 1.1481,
+    "total_ret": 0.1636,
+    "cagr": 0.0529,
+    "vol": 0.1453,
+    "sharpe": 0.443,
+    "maxdd": -0.1293
+   },
+   "oos_restart": {
+    "label": "B_survivors_oos_restart",
+    "bars": 713,
+    "years": 2.94,
+    "start_level": 1.0,
+    "total_ret": -0.3606,
+    "cagr": -0.1411,
+    "vol": 0.2409,
+    "sharpe": -0.531,
+    "maxdd": -0.554
+   },
+   "phase_gap_pp": -19.4,
+   "restart_turnover": 1.606,
+   "factors": [
+    "mom_12_1",
+    "price_position",
+    "drawdown_60",
+    "adx_14",
+    "vol_60"
+   ]
+  },
+  "C_random": {
+   "label": "C_random",
+   "n": 30,
+   "caliber": "oos_slice",
+   "cagr_mean": 0.0346,
+   "cagr_p50": 0.033,
+   "cagr_p95": 0.1231,
+   "cagr_max": 0.2215,
+   "a_full6_rank": 0.933
+  }
+ },
+ "verdict": "SURVIVORS_EARN_LESS",
+ "why": "dropping the dead faces costs -7.35pp"
+}
