@@ -1,7 +1,7 @@
 # 交易日历悬崖：官方日历走到最后一根之后，验活的门还能看见什么
 
 面：`results/exchange_calendar_cliff.json`（脚本 `scripts/exchange_calendar_cliff.py`，r2817 bm-c）
-判词：**SILENT_BLINDNESS**
+判词：**SILENT_BLINDNESS**（r2817 修前读数）→ **LOUD_STOP**（r2818 修复后，见末节「修复回执」）
 证据日：2026-12-12 · 日历 1990-12-19..**2026-12-31**（8,797 行）· 抓取戳 2026-12-12T15:16:45（上游 8,797 行，与产物行数一致）
 
 ## 一句话
@@ -82,3 +82,57 @@
    写 `short: true`。
 3. 上面两条落地后，本面的判词应从 `SILENT_BLINDNESS` 退回 `LOUD_STOP`——**判词变好本身
    就是验收物**。
+
+## 修复回执（r2818 bm-c · 判词已翻转）
+
+### 改了什么
+
+`scripts/exchange_calendar_audit.py`：
+
+- `calendar_shortfall(days, now)`（新，纯函数）：日历末行之后到今天的**工作日**数。周末不算短
+  （否则每周一早上都会误报一次），未公布的假日算「不知道」——这正是诚实的那一侧。
+- `expected_last_day`：shortfall>0 时返回 **None**（原来返回末行，把时间冻住）。全仓 10 个
+  调用面逐个读过，**都已有 None 分支**（unknown / cannot judge），所以这是兼容的诚实解。
+- `audit()`：shortfall>0 → 判词 **`calendar_too_short`**。原来落进 `in_sync` 的空面分支——
+  沉默的洞就在那一行。
+- `ticket_feed_status`：`calendar_too_short` → status **`unjudgeable`**，不再冒充 `current`。
+- 抓取侧：`assert_calendar_covers` 拒收「到不了 today+30 天」的列表（`ShortCalendarError`
+  带 `last_day` / `needed_day`）；`refresh` 把 `short: true` 写进抓取戳；`needs_fetch` 认这个戳
+  （TTL 6h）——否则一年一公布的上游会在 12 月变成每 10 分钟一次的联网循环。
+- `main()`：`calendar_too_short` → **rc1**（与 `panel_gap` 同级，禁静默）。
+
+`scripts/update_zt_pool.py`（读者面）：官方日历存在但 `expected` 为 None 时返回 `[]`，不再回落到
+本机 bar 副本（`get_dates` 的二次回落同修）——那是 r1279 的 E136 缺陷换了一顶帽子。
+
+### 判词翻转（验收物）
+
+| 版本 | 2027-01-04 活面板 | 死面板 | 面判词 |
+|---|---|---|---|
+| r2817 | in_sync | in_sync | SILENT_BLINDNESS |
+| **r2818** | **calendar_too_short** | **calendar_too_short** | **LOUD_STOP** |
+
+两个面板仍然读同一个词——但那个词现在是「我不能判」，不是「没事」。门没有变聪明，它只是不再撒谎。
+
+### 自检
+
+- `exchange_calendar_audit selftest` **18/18 PASS**（新增 L14 界内不变 / L15 越界双面同读
+  `calendar_too_short` 且句子含 "not `in_sync`" / L16 周末不算短 / L17 短列表拒收带 needed_day /
+  L18 票据词 unjudgeable）
+- `exchange_calendar_cliff selftest` **13/13 PASS**（L9 改钉越界返 None + 判词 calendar_too_short；
+  新增 L13 修后句子必须含「I cannot judge」）
+- `exchange_calendar_cliff run` → **LOUD_STOP** · `check` → **CHECK OK**
+- `data_lane_freshness` 48/48 · `lane_lag_unit_guard` 28/28 · `cb_dual_low` 13/13 ·
+  `etf_book_swap_freshness` 34/34
+- 今日实跑 `exchange_calendar_audit run` = `in_sync`（日历覆盖到今天，零行为变化）
+
+### 同窗修红（不是本改动引入）
+
+`lane_lag_unit_guard` 的 D6 两腿原断言要求「盘中面板必须落后」（`calendar_lag_days >
+trading_days_missing`）——repo 车道在 2026-12-11 追平那天 0>0 必红。改钉不变量：weekday lag ≥
+官方会话 lag，且分类必须由行内自己的数字重算得出。
+
+### 仍未做
+
+1. 日历本体没有延长（上游未公布 2027 是事实，不是本的活）；门现在会在 2027-01-04 rc1 喊。
+2. 未进 S6 链腿、未向 WORK-BANK 登记（下一轮接线）。
+

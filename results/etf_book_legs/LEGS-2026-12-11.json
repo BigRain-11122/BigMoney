@@ -1,0 +1,139 @@
+{
+ "evidence_cutoff": "2026-12-11",
+ "generated_ts": "2026-12-12T05:37:02+0800",
+ "config": {
+  "n_hold": 12,
+  "rebal": 20,
+  "cost_per_side": 0.001,
+  "vol_target": 0.08,
+  "execution": "decide at close of bar d -> fill at open of bar d+1 -> hold to the next fill",
+  "bars_per_year": 244.0,
+  "buckets": [
+   "overnight",
+   "toll",
+   "intraday",
+   "plain"
+  ],
+  "attribution": "each factor the nav machine multiplies is booked as its log, so the four buckets sum to log(nav_final) exactly and pp/yr add up",
+  "carry": "off (cash earns nothing here) -- the card's carry split is a different face and is not re-priced by this one",
+  "note": "pp/yr is log-return attribution; cagr_pct is the geometric reading of the same curve. They differ only by the compounding term."
+ },
+ "panel": {
+  "first_bar": "2020-01-02",
+  "last_bar": "2026-12-11",
+  "symbols": 1550,
+  "digest": {
+   "digest": "6ff63f26e825bf3a",
+   "dates": 5300,
+   "columns": 1659,
+   "first": "2005-02-23",
+   "last": "2026-12-11",
+   "blocks": [
+    "close",
+    "open",
+    "amount"
+   ],
+   "amount_columns": 1659
+  }
+ },
+ "arms": {
+  "production": {
+   "buckets_pp_per_year": {
+    "overnight": 0.201,
+    "toll": -1.149,
+    "intraday": -0.686,
+    "plain": 9.858
+   },
+   "buckets_sum_pp": 8.224,
+   "total_log_pp": 8.224,
+   "cagr_pct": 8.52,
+   "sharpe": 0.898,
+   "maxdd_pct": -12.9,
+   "bars": 1683,
+   "years": 6.898,
+   "fill_bars": 85,
+   "plain_bars": 1597,
+   "seed_bars": 1,
+   "per_bar_bp": {
+    "overnight": 1.63,
+    "toll": -9.326,
+    "intraday": -5.566,
+    "plain": 4.258
+   },
+   "fill_bar_net_bp": -13.262,
+   "fill_bar_drag_pp_per_year": -1.634,
+   "plain_carry_pp_per_year": 9.859,
+   "decisions": 85,
+   "turnover_per_decision": 0.932135,
+   "nav_final": 1.76337283
+  },
+  "base_book": {
+   "buckets_pp_per_year": {
+    "overnight": 0.521,
+    "toll": -1.557,
+    "intraday": -0.591,
+    "plain": 14.217
+   },
+   "buckets_sum_pp": 12.59,
+   "total_log_pp": 12.59,
+   "cagr_pct": 13.33,
+   "sharpe": 0.932,
+   "maxdd_pct": -15.62,
+   "bars": 1683,
+   "years": 6.898,
+   "fill_bars": 85,
+   "plain_bars": 1597,
+   "seed_bars": 1,
+   "per_bar_bp": {
+    "overnight": 4.226,
+    "toll": -12.637,
+    "intraday": -4.792,
+    "plain": 6.14
+   },
+   "fill_bar_net_bp": -13.203,
+   "fill_bar_drag_pp_per_year": -1.627,
+   "plain_carry_pp_per_year": 14.216,
+   "decisions": 85,
+   "turnover_per_decision": 1.262745,
+   "nav_final": 2.38305837
+  },
+  "control_ew": {
+   "buckets_pp_per_year": {
+    "overnight": -0.117,
+    "toll": -0.074,
+    "intraday": -2.053,
+    "plain": 6.293
+   },
+   "buckets_sum_pp": 4.049,
+   "total_log_pp": 4.05,
+   "cagr_pct": 4.11,
+   "sharpe": 0.312,
+   "maxdd_pct": -37.28,
+   "bars": 1683,
+   "years": 6.898,
+   "fill_bars": 85,
+   "plain_bars": 1597,
+   "seed_bars": 1,
+   "per_bar_bp": {
+    "overnight": -0.952,
+    "toll": -0.599,
+    "intraday": -16.657,
+    "plain": 2.718
+   },
+   "fill_bar_net_bp": -18.208,
+   "fill_bar_drag_pp_per_year": -2.244,
+   "plain_carry_pp_per_year": 6.293,
+   "decisions": 85,
+   "turnover_per_decision": 0.059877,
+   "nav_final": 1.32223468
+  }
+ },
+ "engine_identity_max_abs_diff": 0.0,
+ "selection_wedge_pp": {
+  "overnight": 0.638,
+  "toll": -1.483,
+  "intraday": 1.462,
+  "plain": 7.924,
+  "total": 8.54
+ }
+}

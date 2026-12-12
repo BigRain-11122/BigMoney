@@ -28,9 +28,14 @@ Verdicts (parsed by the round report, not by a hidden heuristic):
               i.e. the market closed and the feed has not published yet
   panel_gap   an older official day is missing -> the panel is behind the market,
               not merely behind today's publication
+  calendar_too_short  the calendar's last published day is behind today, so no bar
+              can be called due and the panel cannot be judged (r2818: before this
+              verdict existed, that state read `in_sync` -- a dead panel and a live
+              one were the same word from the first session of the new year)
 
-Exit codes: run 0 = in_sync/source_lag, 1 = panel_gap (needs attention, never
-silenced), 2 = mechanism failure (no calendar at all, unreadable panel).
+Exit codes: run 0 = in_sync/source_lag, 1 = panel_gap or calendar_too_short (needs
+attention, never silenced), 2 = mechanism failure (no calendar at all, unreadable
+panel).
 selftest 0 = pass / 1 = fail (hermetic tmp sandbox, zero network).
 
 Usage:
@@ -111,7 +116,35 @@ def write_calendar(days, path=CAL_PATH):
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
 
 
-def fetch_official():
+class ShortCalendarError(ValueError):
+    """The source returned a calendar that does not reach the audit window.
+
+    r2818: the source publishes a year at a time, so in the last month of the year
+    the list legitimately ends before `today + COVERAGE_MIN_DAYS`. Merging it
+    silently kept the last row as the answer for every later day; rejecting it
+    silently would poll the source every round. So the fetch records the short
+    answer in its stamp (`short: true` + the day it needed) and the gate reads the
+    stamp to say WHY it cannot judge -- and the TTL stops the network loop.
+    """
+
+    def __init__(self, last_day, needed_day, rows):
+        self.last_day = last_day
+        self.needed_day = needed_day
+        self.rows = rows
+        super().__init__("calendar ends %s, needs to reach %s (%d rows)"
+                         % (last_day, needed_day, rows))
+
+
+def assert_calendar_covers(days, now):
+    """Raise ShortCalendarError when `days` cannot judge the panel a month out (pure)."""
+    needed = (now.date() + dt.timedelta(days=COVERAGE_MIN_DAYS)).isoformat()
+    last = days[-1] if days else None
+    if last is None or last < needed:
+        raise ShortCalendarError(last, needed, len(days))
+    return True
+
+
+def fetch_official(now=None):
     """Official SSE/SZSE trading days via sina (akshare wrapper, one request).
 
     Sina is the source this lane can reach; the EM endpoints are dead on this
@@ -122,7 +155,9 @@ def fetch_official():
     df = ak.tool_trade_date_hist_sina()
     col = "trade_date" if "trade_date" in df.columns else df.columns[0]
     days = pd.to_datetime(df[col]).dt.strftime("%Y-%m-%d").tolist()
-    return parse_calendar_text("\n".join(days))
+    days = parse_calendar_text("\n".join(days))
+    assert_calendar_covers(days, now or dt.datetime.now())
+    return days
 
 
 def fetch_stamp():
@@ -133,20 +168,31 @@ def fetch_stamp():
         return {}
 
 
+def _write_stamp(now, doc):
+    os.makedirs(os.path.dirname(FETCH_STAMP), exist_ok=True)
+    with io.open(FETCH_STAMP, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False)
+
+
 def needs_fetch(days, now):
+    stamp = fetch_stamp()
+    age_h = None
+    if stamp.get("ts"):
+        try:
+            age_h = (now - dt.datetime.fromisoformat(stamp["ts"])).total_seconds() / 3600.0
+        except Exception:
+            age_h = None
+    # r2818: the TTL covers the coverage alarm too. A source that has already
+    # said "this is all I have published" must not be polled every round, or a
+    # year-at-a-time feed turns into a 10-minute network loop in December.
+    if stamp.get("short") and age_h is not None and age_h < FETCH_TTL_H:
+        return False
     if not days:
         return True
     last = dt.date.fromisoformat(days[-1])
     if (last - now.date()).days < COVERAGE_MIN_DAYS:
         return True
-    ts = fetch_stamp().get("ts")
-    if not ts:
-        return True
-    try:
-        age_h = (now - dt.datetime.fromisoformat(ts)).total_seconds() / 3600.0
-    except Exception:
-        return True
-    return age_h >= FETCH_TTL_H
+    return age_h is None or age_h >= FETCH_TTL_H
 
 
 def refresh(now, allow_network=True):
@@ -154,13 +200,30 @@ def refresh(now, allow_network=True):
     days = load_calendar()
     info = {"fetched": False, "reason": None, "error": None}
     if not needs_fetch(days, now):
-        info["reason"] = "coverage_and_ttl_ok"
+        stamp = fetch_stamp()
+        if stamp.get("short"):
+            info.update(reason="source_known_short_recently_probed", short=True,
+                        last_day=stamp.get("last_day"),
+                        needed_day=stamp.get("needed_day"))
+        else:
+            info["reason"] = "coverage_and_ttl_ok"
         return days, info
     if not allow_network:
         info["reason"] = "network_disabled"
         return days, info
     try:
-        fresh = fetch_official()
+        fresh = fetch_official(now)
+    except ShortCalendarError as e:
+        # r2818: keep the local artefact (history never shrinks) and record that
+        # the source answered short. The face then reads calendar_too_short with
+        # this stamp as its evidence instead of pretending coverage.
+        info.update(reason="fetched_but_short", short=True, fetched_rows=e.rows,
+                    last_day=e.last_day, needed_day=e.needed_day)
+        _write_stamp(now, {"ts": now.isoformat(timespec="seconds"),
+                           "source": "akshare.tool_trade_date_hist_sina",
+                           "rows": len(days), "short": True,
+                           "last_day": e.last_day, "needed_day": e.needed_day})
+        return days, info
     except Exception as e:                                  # noqa: BLE001
         info["error"] = f"{type(e).__name__}: {e}"
         info["reason"] = "fetch_failed_local_only"
@@ -169,11 +232,9 @@ def refresh(now, allow_network=True):
     sha = write_calendar(merged)
     info.update(fetched=True, reason="refreshed", rows_before=len(days),
                 rows_after=len(merged), sha256=sha)
-    os.makedirs(os.path.dirname(FETCH_STAMP), exist_ok=True)
-    with io.open(FETCH_STAMP, "w", encoding="utf-8") as f:
-        json.dump({"ts": now.isoformat(timespec="seconds"),
-                   "source": "akshare.tool_trade_date_hist_sina",
-                   "rows": len(merged), "sha256": sha}, f, ensure_ascii=False)
+    _write_stamp(now, {"ts": now.isoformat(timespec="seconds"),
+                       "source": "akshare.tool_trade_date_hist_sina",
+                       "rows": len(merged), "sha256": sha})
     return merged, info
 
 
@@ -295,13 +356,46 @@ def _stale_note(cohort, unexplained):
     return note
 
 
+def calendar_shortfall(days, now):
+    """Weekdays the calendar is missing between its last row and `now` (0 = covers today).
+
+    r2818: the calendar is a published artefact and it ends where the exchange has
+    announced its holidays. `expected_last_day` used to answer "the last row" for
+    every date past it, so a panel that died on the last row and a panel refreshed
+    every session read the SAME word (`in_sync`) from the first session of the new
+    year -- the gate that exists to notice a dead feed could not say "I don't know".
+    Weekdays are the only notion available past the last published day, so an
+    unannounced holiday counts as "cannot answer", which is the honest reading: the
+    calendar cannot tell a holiday from a feed that stopped.
+    """
+    if not days or now is None:
+        return 0
+    last = dt.date.fromisoformat(days[-1])
+    d = last + dt.timedelta(days=1)
+    n = 0
+    while d <= now.date():
+        if d.weekday() < 5:
+            n += 1
+        d += dt.timedelta(days=1)
+    return n
+
+
 def expected_last_day(days, now):
-    """Last official day whose bar must exist by `now`.
+    """Last official day whose bar must exist by `now`; None when the calendar cannot answer.
 
     Before the 15:30 accept time today's bar is not expected yet -- the exact
     boundary update_daily uses. Getting this wrong produces a false 'lag' alert
     every morning, so it is pinned by a selftest leg.
+
+    r2818: a calendar whose last row is already behind `now` cannot name the bar
+    that must exist, and it now says so (None) instead of freezing time on its last
+    row. Every consumer in this repo already prints unknown / "cannot judge" on
+    None, so the honest answer is also the compatible one.
     """
+    if not days or now is None:
+        return None, []
+    if calendar_shortfall(days, now) > 0:
+        return None, [d for d in days if d < now.date().isoformat()]
     today = now.date().isoformat()
     past = [d for d in days if d < today]
     if now.time() >= CLOSE_ACCEPT_TIME:
@@ -345,6 +439,29 @@ def audit(days, tails, now, missing_window=MISSING_WINDOW,
     frozen cohort is disclosed, never silently averaged in.
     """
     exp, _past = expected_last_day(days, now)
+    short = calendar_shortfall(days, now)
+    if short > 0:
+        # r2818: the calendar ends before today, so no bar can be called due and
+        # the panel cannot be judged. Answering in_sync here was the silent hole:
+        # the one independent reference in the repo rubber-stamped exactly the
+        # outage it exists to catch. "Cannot answer" is now a verdict of its own.
+        return {
+            "expected_last_official_day": None,
+            "calendar_shortfall": {"last_published_day": days[-1],
+                                   "weekdays_missing": short},
+            "panel": {"n_symbols": len(tails),
+                      "cutoff_min": min(tails.values()) if tails else None,
+                      "cutoff_max": max(tails.values()) if tails else None,
+                      "n_active": 0, "n_stale_cohort": 0,
+                      "stale_cohort_names": [], "stale_cohort_truncated": False,
+                      "stale_cohort_unexplained": []},
+            "missing_official_days": [],
+            "verdict": "calendar_too_short",
+            "detail": ("the official calendar ends %s and has not been published for "
+                       "%d weekday(s) since -- no bar can be called due, so the panel "
+                       "cannot be judged (this is not `in_sync`: 'cannot answer' is "
+                       "not 'all good')" % (days[-1], short)),
+        }
     if not tails or not days or not exp:
         return {
             "expected_last_official_day": exp,
@@ -441,8 +558,17 @@ def ticket_feed_status(days, ticket_bar, expected_bar, verdict):
     out = {"ticket_bar": tb, "expected_bar": eb, "lag_days": None,
            "status": "unknown", "detail": ""}
     if eb is None or tb is None:
-        out["detail"] = ("no official calendar loaded -- freshness cannot be judged; "
-                         "do not read this ticket as current")
+        if verdict == "calendar_too_short":
+            # r2818: the calendar is on disk but stops before today. That is not
+            # "no calendar", and it is not "current" either -- it is a gate that
+            # cannot judge, so the ticket must carry that word.
+            out["status"] = "unjudgeable"
+            out["detail"] = ("the official calendar ends before today, so no bar is due "
+                             "-- freshness cannot be judged; do not read this ticket "
+                             "as current")
+        else:
+            out["detail"] = ("no official calendar loaded -- freshness cannot be judged; "
+                             "do not read this ticket as current")
         return out
     lag = sum(1 for d in days if tb < str(d)[:10] <= eb)
     out["lag_days"] = int(lag)
@@ -539,11 +665,11 @@ def run(now=None, allow_network=True, cal_path=CAL_PATH, daily_dir=DAILY_DIR,
         os.replace(tmp, out_path)
     print(f"data_lag_audit: {face['verdict']} | calendar {days[0]}..{days[-1]} "
           f"({len(days)}d) | expected {face['expected_last_official_day']} | "
-          f"active {face['panel']['n_active']}/{face['panel']['n_symbols']} syms "
-          f"effective {face['panel']['effective_cutoff']} | missing "
+          f"active {face['panel'].get('n_active')}/{face['panel'].get('n_symbols')} syms "
+          f"effective {face['panel'].get('effective_cutoff')} | missing "
           f"{face['missing_official_days'] or 'none'} | stale cohort "
-          f"{face['panel']['n_stale_cohort']} "
-          f"(undeclared {len(face['panel']['stale_cohort_unexplained'])})")
+          f"{face['panel'].get('n_stale_cohort')} "
+          f"(undeclared {len(face['panel'].get('stale_cohort_unexplained') or [])})")
     return face
 
 
@@ -685,7 +811,62 @@ def selftest():
     print(f"  [{'PASS' if l13 else 'FAIL'}] L13 roster unread, reason precedence: {s13}")
     ok &= l13
 
-    print(f"selftest: {'PASS' if ok else 'FAIL'} (13 legs)")
+    # L14 r2818: INSIDE the calendar the yardstick is unchanged -- the out-of-range
+    # branch must not move the answer it was added to protect.
+    exp14, _ = expected_last_day(days, mon_close)
+    l14 = exp14 == "2026-10-26" and calendar_shortfall(days, mon_close) == 0
+    print(f"  [{'PASS' if l14 else 'FAIL'}] L14 inside the calendar: {exp14} "
+          f"(shortfall={calendar_shortfall(days, mon_close)})")
+    ok &= l14
+
+    # L15 r2818: past the last published day the gate must say it cannot answer --
+    # a live panel (tail = probe day) and a dead panel (tail = calendar end) both
+    # read `calendar_too_short`, and neither reads `in_sync`. That convergence is
+    # the point: the two are indistinguishable, and now the word says so.
+    after = dt.datetime(2027, 1, 4, 16, 0)
+    exp15, _ = expected_last_day(days, after)
+    live15 = audit(days, {"sh510300": "2027-01-04", "sh510050": "2027-01-04"}, after)
+    dead15 = audit(days, {"sh510300": "2026-10-27", "sh510050": "2026-10-27"}, after)
+    l15 = (exp15 is None
+           and live15["verdict"] == dead15["verdict"] == "calendar_too_short"
+           and "not `in_sync`" in live15["detail"]
+           and live15["calendar_shortfall"]["last_published_day"] == "2026-10-27")
+    print(f"  [{'PASS' if l15 else 'FAIL'}] L15 past the end: expected={exp15} "
+          f"live={live15['verdict']} dead={dead15['verdict']}")
+    ok &= l15
+
+    # L16 a calendar that ends on a Friday is not short on the weekend (the false
+    # alarm that would make the new branch noisy enough to be switched off)
+    fri = ["2026-12-24", "2026-12-25"]
+    sat = dt.datetime(2026, 12, 26, 16, 0)
+    l16 = (calendar_shortfall(fri, sat) == 0
+           and expected_last_day(fri, sat)[0] == "2026-12-25")
+    print(f"  [{'PASS' if l16 else 'FAIL'}] L16 weekend is not a shortfall "
+          f"(sat shortfall={calendar_shortfall(fri, sat)})")
+    ok &= l16
+
+    # L17 the fetch side rejects a list that cannot judge the audit window, and the
+    # rejection carries the day it needed -- pure, no network
+    l17 = False
+    try:
+        assert_calendar_covers(["2026-12-30", "2026-12-31"],
+                               dt.datetime(2026, 12, 12, 16, 0))
+    except ShortCalendarError as e:
+        l17 = (e.last_day == "2026-12-31" and e.needed_day == "2027-01-11")
+    try:
+        l17 = l17 and assert_calendar_covers(["2027-01-11"], dt.datetime(2026, 12, 12, 16, 0))
+    except ShortCalendarError:
+        l17 = False
+    print(f"  [{'PASS' if l17 else 'FAIL'}] L17 short fetch rejected with its needed day")
+    ok &= l17
+
+    # L18 the ticket carries the word through instead of inventing "current"
+    t18 = ticket_feed_status(days, "2026-10-27", None, "calendar_too_short")
+    l18 = t18["status"] == "unjudgeable" and "cannot be judged" in t18["detail"]
+    print(f"  [{'PASS' if l18 else 'FAIL'}] L18 ticket word: {t18['status']}")
+    ok &= l18
+
+    print(f"selftest: {'PASS' if ok else 'FAIL'} (18 legs)")
     return 0 if ok else 1
 
 
@@ -699,7 +880,9 @@ def main():
     face = run(allow_network=not a.no_network)
     if face.get("verdict") == "mechanism_failure":
         return 2
-    return 1 if face.get("verdict") == "panel_gap" else 0
+    if face.get("verdict") in ("panel_gap", "calendar_too_short"):
+        return 1
+    return 0
 
 
 if __name__ == "__main__":

@@ -309,16 +309,16 @@
   },
   {
    "as_of": "2027-01-04",
-   "expected_last_day": "2026-12-31",
-   "expected_saturates_at_last_row": true,
+   "expected_last_day": null,
+   "expected_saturates_at_last_row": false,
    "alive_panel": {
     "tail": "2027-01-04",
-    "verdict": "in_sync",
+    "verdict": "calendar_too_short",
     "missing": []
    },
    "dead_panel": {
     "tail": "2026-12-31",
-    "verdict": "in_sync",
+    "verdict": "calendar_too_short",
     "missing": []
    },
    "alive_and_dead_indistinguishable": true,
@@ -328,16 +328,16 @@
   },
   {
    "as_of": "2027-01-05",
-   "expected_last_day": "2026-12-31",
-   "expected_saturates_at_last_row": true,
+   "expected_last_day": null,
+   "expected_saturates_at_last_row": false,
    "alive_panel": {
     "tail": "2027-01-05",
-    "verdict": "in_sync",
+    "verdict": "calendar_too_short",
     "missing": []
    },
    "dead_panel": {
     "tail": "2026-12-31",
-    "verdict": "in_sync",
+    "verdict": "calendar_too_short",
     "missing": []
    },
    "alive_and_dead_indistinguishable": true,
@@ -346,8 +346,8 @@
    "marks_has_a_row_for_a_2027_session": false
   }
  ],
- "verdict": "SILENT_BLINDNESS",
- "answer_sentence": "The official calendar stops at 2026-12-31, and the function every freshness gate uses (exchange_calendar_audit.expected_last_day) has no out-of-range branch: asked on 2027-01-04 it still answers 2026-12-31. The probe shows what that costs -- a panel that is perfectly up to date (tail 2027-01-04) and a panel that died on 2026-12-31 both read `in_sync` with missing=none. So from the first session after 2026-12-31 the gate that is supposed to notice a dead feed cannot tell it from a live one, and it cannot say so: 20 of 38 calendar readers take the last row.",
+ "verdict": "LOUD_STOP",
+ "answer_sentence": "The official calendar stops at 2026-12-31 and the out-of-range branch now exists: past its last published day expected_last_day answers None and every freshness gate prints `calendar_too_short`. A live panel and a dead one still read the same word from 2027-01-04 -- but that word is now `I cannot judge`, not `all good`, so the outage can no longer hide behind a green. The remaining work is to extend the calendar (the fetch side rejects a list that does not reach today + 30 days and records why), and it is now a loud task instead of a silent one.",
  "not_measured": [
   "whether the upstream (akshare.tool_trade_date_hist_sina) has already published 2027 -- this face runs offline and only reads the local artifact and its fetch stamp",
   "the reader inventory is a text scan, not a proof: a file that mentions the calendar in a docstring is counted the same way as one that uses it",

@@ -277,6 +277,25 @@ def answer_sentence(verdict, cov, probes, readers):
         return ("The calendar ends at %s with only %d sessions left after today -- inside the "
                 "near-the-edge band, before the first 2027 session makes the blindness visible."
                 % (last, cov.get("sessions_after_as_of")))
+    if verdict == "LOUD_STOP" and beyond and all(
+            p["expected_last_day"] is None
+            and p["alive_panel"]["verdict"] == p["dead_panel"]["verdict"] == "calendar_too_short"
+            for p in beyond):
+        try:
+            sys.path.insert(0, SCRIPTS)
+            import exchange_calendar_audit as E   # noqa: E402
+            headroom = E.COVERAGE_MIN_DAYS
+        except Exception:                                    # noqa: BLE001
+            headroom = 30
+        return (
+            "The official calendar stops at %s and the out-of-range branch now exists: past "
+            "its last published day expected_last_day answers None and every freshness gate "
+            "prints `calendar_too_short`. A live panel and a dead one still read the same "
+            "word from %s -- but that word is now `I cannot judge`, not `all good`, so the "
+            "outage can no longer hide behind a green. The remaining work is to extend the "
+            "calendar (the fetch side rejects a list that does not reach today + %d days and "
+            "records why), and it is now a loud task instead of a silent one."
+            % (last, beyond[0]["as_of"], headroom))
     return ("Out-of-range reads: %s." % ("; ".join(
         "%s -> expected %s, alive %s / dead %s" % (p["as_of"], p["expected_last_day"],
                                                    p["alive_panel"]["verdict"],
@@ -425,15 +444,19 @@ def cmd_selftest():
     leg("L8 future counted", c2["sessions_after_as_of"] == 1
         and c2["last_row_is_behind_now"] is False, repr(c2))
 
-    # L9 真函数饱和断言：用真 expected_last_day 钉死「越界后仍返末行」
+    # L9 真函数越界断言（r2818 修后）：越界后 expected_last_day 必须返 None，
+    # 且 audit 的判词必须是 calendar_too_short —— 这条腿就是「门会说自己不知道」的锚。
     try:
         sys.path.insert(0, SCRIPTS)
         import exchange_calendar_audit as E
         got, _past = E.expected_last_day(["2026-12-30", "2026-12-31"],
                                          dt.datetime(2027, 1, 5, 16, 0))
-        leg("L9 real function saturates", got == "2026-12-31", repr(got))
+        word = E.audit(["2026-12-30", "2026-12-31"],
+                       {"sh510300": "2026-12-31"}, dt.datetime(2027, 1, 5, 16, 0))["verdict"]
+        leg("L9 real function stops", got is None and word == "calendar_too_short",
+            "expected=%r verdict=%s" % (got, word))
     except Exception as exc:                                  # noqa: BLE001
-        leg("L9 real function saturates", False, "%s: %s" % (type(exc).__name__, exc))
+        leg("L9 real function stops", False, "%s: %s" % (type(exc).__name__, exc))
 
     # L10 沙箱探针不写共享面：跑完日历行数不变
     before = len(load_calendar())
@@ -447,6 +470,21 @@ def cmd_selftest():
 
     # L12 unknown subcommand -> rc2（main 里分派，这里只钉住白名单）
     leg("L12 command whitelist", set(COMMANDS) == {"run", "check", "selftest"})
+
+    # L13 r2818 修后判词形状：越界两面同读 calendar_too_short + expected 为 None
+    # 时，判词必须是 LOUD_STOP，且句子要把「我不能判」写出来（不许退回沉默）。
+    cov13 = {"calendar_last": "2026-12-31", "sessions_after_as_of": 0}
+    probe13 = [{"as_of": "2027-01-04", "expected_last_day": None,
+                "expected_saturates_at_last_row": False,
+                "alive_panel": {"tail": "2027-01-04", "verdict": "calendar_too_short",
+                                "missing": []},
+                "dead_panel": {"tail": "2026-12-31", "verdict": "calendar_too_short",
+                               "missing": []},
+                "alive_and_dead_indistinguishable": True}]
+    v13 = judge(cov13, probe13)
+    s13 = answer_sentence(v13, cov13, probe13, {"counts": {}, "n_files": 0})
+    leg("L13 loud stop after the fix", v13 == "LOUD_STOP" and "I cannot judge" in s13,
+        "%s | %s" % (v13, s13[:120]))
 
     fails = [l for l in legs if not l[1]]
     for name, ok, detail in legs:
