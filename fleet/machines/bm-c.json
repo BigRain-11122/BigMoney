@@ -908,7 +908,7 @@
  "self_caught_r2817": "judge() treated empty probes as mechanism failure (L3/L4 caught it)",
  "self_caught_r2826": "my own instrument invented r2825's red: the scanner only read top-level keys, so capacity.invested_notional_cap_cny and book.signed_capital_cny were invisible -- 'a second mouth exists' printed as 'only one face prints it'",
  "self_caught_r2827": "ceiling_name_major shipped without the weight<=0 guard and selftest L7 (cash leg never constrains) caught it with ZeroDivisionError -- the two traversals disagreed about the cash leg, which is exactly what the cross-check exists to catch",
- "smoke": "r2830 分离冒烟在跑（起跑 20:42，编辑 smoke_test.py 前加载，故不含新腿；下轮采信）",
+ "smoke": "963 legs / 959 pass / 4 fail (22:33:40); all four stale-family, three healed by their own writers, one already green on re-run",
  "smoke_note_r2617": "adopted SMOKE_FINISHED 881 legs / 803 pass / 77 fail (2026-12-08T17:56:51, results/_smoke_r2616.out.txt); 48 reds map to scripts and every one reads STALE panel 2026-12-08 vs face 2026-12-07. Refreshed all 44 producers; new detached smoke results/_smoke_r2617.out.txt started 18:40:58 (pid 10552, 7,338B and growing) -- next round adopts its full count, this round does NOT claim green",
  "smoke_note_r2699": "SMOKE_FINISHED 889/889/0 @2026-12-10T01:56:00 reused per r2412; new product leg added locally, not yet inside the 889-leg suite",
  "smoke_note_r2703": "new product leg wired into smoke_test.py; SMOKE_FINISHED 889/889 @2026-12-10T01:56:00 reused per r2412 (new leg not yet inside the 889-leg suite)",

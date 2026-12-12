@@ -5,9 +5,9 @@
 - 判决：**DATA_ADVANCED**
 
 ## 一句话
-两天**不是同一根 bar**（2026-12-10 → 2026-12-11），数据推进了，先分不清“数据动”和“口径动”；这一面在数据日推进的隔夜不给任何指控，只记录 **11117** 个位移与 **427** 个新增叶子。
+两天**不是同一根 bar**（2026-12-10 → 2026-12-11），数据推进了，先分不清“数据动”和“口径动”；这一面在数据日推进的隔夜不给任何指控，只记录 **11114** 个位移与 **427** 个新增叶子。
 
-## 动的数（全部 11117 个）
+## 动的数（全部 11114 个）
 
 | 数字 | 昨天 | 今天 | 判读 | 依据 |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@
 | `/admission/reads/oos_sharpe` | 1.7384 | 1.736 | DATA_ADVANCED |  |
 | `/admission/top2_share` | 0.7081 | 0.7084 | DATA_ADVANCED |  |
 | `/admission/worst` | 1.0057 | 0.9726 | DATA_ADVANCED |  |
-| `/ahead_day_weight/one_book_day/n_shared_leaves` | 24199 | 26274 | DATA_ADVANCED |  |
+| `/ahead_day_weight/one_book_day/n_shared_leaves` | 24199 | 26254 | DATA_ADVANCED |  |
 | `/alias_census/across/n_families` | 23 | 25 | DATA_ADVANCED |  |
 | `/alias_census/across/n_members` | 50 | 55 | DATA_ADVANCED |  |
 | `/alias_census/board/n_cross_name_pairs` | 1295 | 1292 | DATA_ADVANCED |  |
@@ -319,7 +319,7 @@
 | `/alias_stability/stability/refused_by_gate/DAYS_APART` | 18 | 16 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_by_gate/WALKS_APART` | 303 | 292 | DATA_ADVANCED |  |
 | `/alias_stability/stability/refused_total` | 306 | 296 | DATA_ADVANCED |  |
-| `/authority/owner_silent_h` | 540.5 | 573.0 | CLOCK |  |
+| `/authority/owner_silent_h` | 540.5 | 578.4 | CLOCK |  |
 | `/backtest_band/12 名·8% 波动目标（生产卡片口径）/full/cagr_pct` | 9.57 | 9.54 | DATA_ADVANCED |  |
 | `/backtest_band/12 名·8% 波动目标（生产卡片口径）/full/sharpe` | 0.99 | 0.98 | DATA_ADVANCED |  |
 | `/backtest_band/12 名·8% 波动目标（生产卡片口径）/oos/cagr_pct` | 17.41 | 17.33 | DATA_ADVANCED |  |
@@ -737,7 +737,7 @@
 | `/causal_rebuild/controls/0/published_cagr` | 0.0957 | 0.0954 | DATA_ADVANCED |  |
 | `/causal_rebuild/controls/1/got_cagr` | 0.0821 | 0.0823 | DATA_ADVANCED |  |
 | `/causal_rebuild/controls/1/published_cagr` | 0.0821 | 0.0823 | DATA_ADVANCED |  |
-| `/causal_rebuild/elapsed_sec` | 87.3 | 90.8 | CLOCK |  |
+| `/causal_rebuild/elapsed_sec` | 87.3 | 88.0 | CLOCK |  |
 | `/causal_rebuild/gross_rows/0/bars` | 1681 | 1682 | DATA_ADVANCED |  |
 | `/causal_rebuild/gross_rows/0/cagr` | 0.0947 | 0.0949 | DATA_ADVANCED |  |
 | `/causal_rebuild/gross_rows/0/oos_cagr` | 0.1815 | 0.182 | DATA_ADVANCED |  |
@@ -1018,14 +1018,11 @@
 | `/family_coherence/floor_extrapolation/tolerance_pp` | 0.223 | 0.148 | DATA_ADVANCED |  |
 | `/family_coherence/panels_detail/0/bars` | 5299 | 5300 | DATA_ADVANCED |  |
 | `/family_coherence/panels_detail/0/columns` | 1658 | 1659 | DATA_ADVANCED |  |
-| `/family_coherence/panels_detail/1/bars` | 5297 | 5299 | DATA_ADVANCED |  |
-| `/family_coherence/panels_detail/1/bars_fewer_than_newest` | 2 | 1 | DATA_ADVANCED |  |
-| `/family_coherence/panels_detail/1/columns` | 1657 | 1658 | DATA_ADVANCED |  |
-| `/family_coherence/receipt/elapsed_sec` | 845.1 | 891.3 | CLOCK |  |
+| `/family_coherence/receipt/elapsed_sec` | 845.1 | 505.4 | CLOCK |  |
 | `/family_coherence/signflip/arms/3/sign_cells` | 12 | 11 | DATA_ADVANCED |  |
-| `/fleet/rows/0/age_h` | 539.88 | 571.4 | CLOCK |  |
-| `/fleet/rows/1/age_h` | 1003.05 | 1034.56 | CLOCK |  |
-| `/fleet/rows/2/age_h` | 1.45 | 0.47 | CLOCK |  |
+| `/fleet/rows/0/age_h` | 539.88 | 577.93 | CLOCK |  |
+| `/fleet/rows/1/age_h` | 1003.05 | 1041.09 | CLOCK |  |
+| `/fleet/rows/2/age_h` | 1.45 | 0.0 | CLOCK |  |
 | `/floor_provenance/grid/full|all/bars` | 1682 | 1683 | DATA_ADVANCED |  |
 | `/floor_provenance/grid/full|graded/bars` | 1682 | 1683 | DATA_ADVANCED |  |
 | `/forward/bars` | 35 | 36 | DATA_ADVANCED |  |
@@ -1116,7 +1113,7 @@
 | `/futures_sleeve/rows/3/notional_per_lot_cny` | 1234200.0 | 1228520.0 | DATA_ADVANCED |  |
 | `/gap/controls/0/got_cagr` | 0.0821 | 0.0823 | DATA_ADVANCED |  |
 | `/gap/controls/0/published_cagr` | 0.0821 | 0.0823 | DATA_ADVANCED |  |
-| `/gap/elapsed_sec` | 101.6 | 78.5 | CLOCK |  |
+| `/gap/elapsed_sec` | 101.6 | 95.9 | CLOCK |  |
 | `/gap/gap_stats/excluded_names_per_decision/excl_upgap_q80` | 147.1 | 147.8 | DATA_ADVANCED |  |
 | `/gap/gap_stats/mean_abs_gap_bp` | 41.95 | 41.96 | DATA_ADVANCED |  |
 | `/gap/gap_stats/p90_abs_gap_bp` | 98.17 | 98.18 | DATA_ADVANCED |  |
@@ -11129,7 +11126,7 @@
 | `/window_label/table_row/short_window_bars` | 712 | 713 | DATA_ADVANCED |  |
 | `/window_label/verdict/gap_pp` | 4.46 | 4.44 | DATA_ADVANCED |  |
 
-## 今天没有了的数（614 个，列前 40）
+## 今天没有了的数（617 个，列前 40）
 
 - `/alias_census/families/16/money/cheapest_premium_pp`
 - `/alias_census/families/16/money/cost_cny`
