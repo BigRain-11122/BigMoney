@@ -4302,6 +4302,13 @@ LEGS = [
     # against itself. rc!=0 is recorded, never fatal -- a red door must be reported by
     # the page it feeds, not hidden by a chain that aborts.
     ("etf_book_preflight", ["python", "scripts/etf_book_preflight.py"]),
+    # r2803: the factor-survival face (r2802) went green with no driver -- the r1282
+    # shape, and the same debt every research face paid this week. check re-reads the
+    # face on disk (0.2s); run re-prices six-factor arms (20 engine calls, ~55s), so
+    # it rides behind the check. No consumer yet: the CEO page does not quote it.
+    ("etf_book_factor_survival",
+     ["python", "scripts/etf_book_factor_survival.py", "check"],
+     ["python", "scripts/etf_book_factor_survival.py", "run"]),
     # r2774: the four-family scan closes the score at six faces. It sits after
     # `etf_nobond_vt` (the ruler it replays) and before the CEO page. check is a read of
     # the stored readings plus a comparison of the published baseline it replayed, so it
@@ -4320,6 +4327,14 @@ LEGS = [
     ("live_usage_day_words",
      ["python", "scripts/live_usage_day_words.py", "check"],
      ["python", "scripts/live_usage_day_words.py", "run"]),
+    # r2803: delivery census (r2799) went green with no driver. It belongs at the very
+    # end of the table: its whole reading is "what has origin never seen", so it must
+    # observe the tree AFTER every other leg has written its face. It is not a consumer
+    # of the page -- it never reads page content -- so it does not break r2766's rule
+    # that the page is the last consumer. run = 7.6s (one git cat-file --batch).
+    ("delivery_census",
+     ["python", "Tools/delivery_census.py", "check"],
+     ["python", "Tools/delivery_census.py", "run"]),
 ]
 
 

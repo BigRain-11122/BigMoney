@@ -8580,6 +8580,15 @@ def main() -> int:
              "scripts/etf_book_no_trade_band.py", ["selftest"]),
             ("product: etf_book_no_trade_band (six arms re-derived)",
              "scripts/etf_book_no_trade_band.py", ["check"]),
+            # r2803: two faces that went green without a smoke leg (r1282 shape).
+            ("product: etf_book_factor_survival (IC decay, arm roles and two OOS calibers)",
+             "scripts/etf_book_factor_survival.py", ["selftest"]),
+            ("product: etf_book_factor_survival (verdict and phase gap re-derived)",
+             "scripts/etf_book_factor_survival.py", ["check"]),
+            ("product: delivery_census (scratch/twin classification and bucket math)",
+             "Tools/delivery_census.py", ["selftest"]),
+            ("product: delivery_census (verdict re-derived from the face on disk)",
+             "Tools/delivery_census.py", ["check"]),
             # r2570: the swap rule's 3.0pp stretch line is one number for every asset class, and
             # it was read off domestic equity funds (equity p95 2.93pp). Measured on the premium
             # panel it is ~80th percentile for crossborder (p95 7.64pp, fires on 21.4% of
