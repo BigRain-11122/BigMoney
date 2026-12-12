@@ -3,7 +3,7 @@
 **一句话**：上限 13,881,650 元以内，这本书按 40.214% 的仓位每年赚 5.601%；过了上限，每一元只赚 1.075% 的现金利率——签 1 亿时年化被稀释到 1.703%
 
 生成器：`scripts/etf_book_capital_yield.py` · 结果面：`results/etf_book_capital_yield.json`
-证据切点：`2026-12-09` · 判词：`YIELD_FLAT_TO_CEILING_THEN_DECAYS_TO_CASH`
+证据切点：`2026-12-11` · 判词：`YIELD_FLAT_TO_CEILING_THEN_DECAYS_TO_CASH`
 
 ## 为什么有这个面
 

@@ -4,7 +4,7 @@
  "script": "scripts/etf_book_capital_yield.py",
  "face": "results/etf_book_capital_yield.json",
  "page": "research/ETF_BOOK_CAPITAL_YIELD.md",
- "evidence_cutoff": "2026-12-09",
+ "evidence_cutoff": "2026-12-11",
  "book": {
   "signed_nav_cny": 1000000.0,
   "k_now": 0.402137,
@@ -14,7 +14,8 @@
   "equity_maxdd": -0.2715,
   "cash_yield": 0.01075,
   "cash_panel_date": "2026-12-11",
-  "cash_panel_close_pct": 1.075
+  "cash_panel_close_pct": 1.075,
+  "n_hold": 5
  },
  "capacity": {
   "strict_ceiling_cny": 13881650.0,
@@ -178,12 +179,14 @@
    "repo lot floor (100k SH / 1k SZ)",
    "slippage",
    "tax"
-  ]
+  ],
+  "tail_sessions": 120,
+  "pct": 0.05
  },
  "inputs": {
   "capital_face": {
    "path": "results/etf_book_capital_confirmation.json",
-   "sha16": "c942601dd9af41cf"
+   "sha16": "ca1f2cbb0e3452de"
   },
   "equity_face": {
    "path": "results/etf_equity_alpha.json",
@@ -210,5 +213,5 @@
    "cash_yield": 0.01075
   }
  },
- "generated": "2026-12-12T13:42:02+08:00"
+ "generated": "2026-12-12T22:01:23+08:00"
 }

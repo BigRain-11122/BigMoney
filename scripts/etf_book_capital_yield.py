@@ -268,6 +268,33 @@ def build(cap=None, eq=None, cash=None):
         targets.append(row)
 
     signed = (cap.get("book") or {}).get("signed_nav_cny")
+    # r2832: this face does not own a book -- it re-prices the book its capital face
+    # declares, so it must carry that book's *identity* (n_hold and the ceiling's own two
+    # caliber numbers).  Without them the witness groups this face by its metadata key set
+    # and every capacity number it repeats reads as a SOLE print: a phantom row claiming
+    # "only one face says 13,881,650" while six faces say it on the same bar.
+    cap_book = cap.get("book") or {}
+    book_out = {"signed_nav_cny": signed, "k_now": k_now,
+                "equity_yield": round(eq_y, 9), "equity_yield_lag0": eq.get("cagr_lag0"),
+                "equity_turnover": eq.get("turnover"), "equity_maxdd": eq.get("maxdd"),
+                "cash_yield": round(cash_y, 9), "cash_panel_date": cash["date"],
+                "cash_panel_close_pct": cash["close_pct"]}
+    if cap_book.get("n_hold") is not None:
+        book_out["n_hold"] = cap_book["n_hold"]
+    cal_out = {
+        "identity": "yield(X) = k_used(X)*equity_yield + (1-k_used(X))*cash_yield",
+        "k_used": "min(k_now, ceiling*k_now/X) -- r2697 ladder in closed form",
+        "equity_yield": "equity_only arm, entry_lag1_cagr (decide at close t, own from open t+1)",
+        "cash_yield": "GC001 last close on the panel, annualised percent / 100",
+        "frozen_weights": ("today's book weights held forever; NOT the book's own long-run "
+                           "CAGR, which rebalances between asset classes"),
+        "not_modelled": ["cash drag on rebalancing", "repo lot floor (100k SH / 1k SZ)",
+                         "slippage", "tax"],
+    }
+    cap_cal = cap.get("caliber") or {}
+    for _ck in ("tail_sessions", "pct"):
+        if cap_cal.get(_ck) is not None:
+            cal_out[_ck] = cap_cal[_ck]
     out = {
         "schema": "etf_book_capital_yield/1",
         "artifact": "etf_book_capital_yield",
@@ -275,11 +302,7 @@ def build(cap=None, eq=None, cash=None):
         "face": "results/etf_book_capital_yield.json",
         "page": "research/ETF_BOOK_CAPITAL_YIELD.md",
         "evidence_cutoff": cap.get("evidence_cutoff"),
-        "book": {"signed_nav_cny": signed, "k_now": k_now,
-                 "equity_yield": round(eq_y, 9), "equity_yield_lag0": eq.get("cagr_lag0"),
-                 "equity_turnover": eq.get("turnover"), "equity_maxdd": eq.get("maxdd"),
-                 "cash_yield": round(cash_y, 9), "cash_panel_date": cash["date"],
-                 "cash_panel_close_pct": cash["close_pct"]},
+        "book": book_out,
         "capacity": {"strict_ceiling_cny": ceiling,
                      "binding_symbol": cap.get("strict_ceiling_binding"),
                      "binding_day": cap.get("strict_ceiling_day"),
@@ -291,16 +314,7 @@ def build(cap=None, eq=None, cash=None):
         "targets": targets,
         "verdict": None,
         "sentence": None,
-        "caliber": {
-            "identity": "yield(X) = k_used(X)*equity_yield + (1-k_used(X))*cash_yield",
-            "k_used": "min(k_now, ceiling*k_now/X) -- r2697 ladder in closed form",
-            "equity_yield": "equity_only arm, entry_lag1_cagr (decide at close t, own from open t+1)",
-            "cash_yield": "GC001 last close on the panel, annualised percent / 100",
-            "frozen_weights": ("today's book weights held forever; NOT the book's own long-run "
-                               "CAGR, which rebalances between asset classes"),
-            "not_modelled": ["cash drag on rebalancing", "repo lot floor (100k SH / 1k SZ)",
-                             "slippage", "tax"],
-        },
+        "caliber": cal_out,
         "inputs": {
             "capital_face": {"path": os.path.relpath(CAP_FACE, ROOT).replace("\\", "/"),
                              "sha16": _sha16(CAP_FACE) if os.path.exists(CAP_FACE) else None},
@@ -724,6 +738,20 @@ def selftest():
             os.rmdir(tmpd)
         except Exception:
             pass
+
+    # L16 (r2832) the face carries the identity of the book it prices -- and never a
+    # placeholder.  "n_hold": None would be worse than silence: the witness would group
+    # this face with every other face that also wrote None.
+    cap_i = json.loads(json.dumps(cap))
+    cap_i["book"]["n_hold"] = 5
+    cap_i["caliber"] = {"tail_sessions": 120, "pct": 0.05, "lot_shares": 100}
+    o_i, _ = build(cap_i, eq, csh)
+    leg("L16 inherits n_hold", o_i["book"].get("n_hold") == 5)
+    leg("L16 inherits tail", o_i["caliber"].get("tail_sessions") == 120)
+    leg("L16 inherits pct", abs(o_i["caliber"].get("pct") - 0.05) < 1e-15)
+    leg("L16 no book placeholder", "n_hold" not in o["book"])
+    leg("L16 no caliber placeholder", "tail_sessions" not in o["caliber"])
+    leg("L16 identity moves no number", o_i["capacity"] == o["capacity"])
 
     print("selftest %d/%d PASS" % (ok, ok + fail), flush=True)
     return 0 if fail == 0 else 1
