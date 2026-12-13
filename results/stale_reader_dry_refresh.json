@@ -1,0 +1,129 @@
+{
+ "schema": "stale-reader-dry-refresh/v1",
+ "generated": "2026-12-13T21:32:20+0800",
+ "question": "among the 5 faces r2850 found really consumed, which would change their numbers if rebuilt on today's panel (harm) and which are only labelled stale (label)?",
+ "verdict": "HARM",
+ "n_faces": 5,
+ "n_drift": 3,
+ "n_no_drift": 1,
+ "n_build_error": 0,
+ "n_no_build_entry": 1,
+ "harm_faces": [
+  "etf_book_width_gate_headroom",
+  "etf_book_ladder_year_axis",
+  "etf_book_voltarget_dial"
+ ],
+ "rows": [
+  {
+   "face": "etf_book_width_gate_headroom",
+   "script": "scripts/etf_book_width_gate_headroom.py",
+   "reads": 0,
+   "readers": 2,
+   "reader_kind": "scripts/cb_gate_transfer_audit.py + qa card",
+   "face_sha16": "34e3c95bd0dad418",
+   "cutoff_published": "2026-12-09",
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "baseline",
+    "cash_leg",
+    "evidence_cutoff",
+    "production_line_cagr",
+    "repro",
+    "scan",
+    "verdict",
+    "w_star_cagr",
+    "why"
+   ],
+   "n_changed_keys": 9,
+   "cutoff_fresh": "2026-12-11",
+   "secs": 54.7
+  },
+  {
+   "face": "etf_book_capacity_worst_day",
+   "script": "scripts/etf_book_capacity_worst_day.py",
+   "reads": 0,
+   "readers": 6,
+   "reader_kind": "capacity floor book / impact pricing / qa card",
+   "face_sha16": "72f4933c4ea6f394",
+   "cutoff_published": "2026-12-04",
+   "verdict": "NO_BUILD_ENTRY",
+   "changed_keys": [],
+   "n_changed_keys": 0,
+   "note": "producer has no build(); payload assembled inline in main()",
+   "secs": 0.7
+  },
+  {
+   "face": "etf_book_ladder_year_axis",
+   "script": "scripts/etf_book_ladder_year_axis.py",
+   "reads": 0,
+   "readers": 3,
+   "reader_kind": "binding leg swap / capacity ladder / benchmark ruler",
+   "face_sha16": "4ece894cd4796354",
+   "cutoff_published": "2026-12-09",
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "evidence_cutoff",
+    "history",
+    "join",
+    "rungs",
+    "sentence",
+    "sentences",
+    "source",
+    "target_rung",
+    "year_shift_vs_base"
+   ],
+   "n_changed_keys": 9,
+   "cutoff_fresh": "2026-12-11",
+   "secs": 57.3
+  },
+  {
+   "face": "etf_book_voltarget_dial",
+   "script": "scripts/etf_book_voltarget_dial.py",
+   "reads": 0,
+   "readers": 1,
+   "reader_kind": "etf_book_delivery_arm_excess",
+   "face_sha16": "54b76dcdeb75546d",
+   "cutoff_published": "2026-12-09",
+   "verdict": "DRIFT",
+   "changed_keys": [
+    "arms",
+    "binding",
+    "evidence_cutoff",
+    "join",
+    "money",
+    "sentence",
+    "sentences",
+    "universe"
+   ],
+   "n_changed_keys": 8,
+   "cutoff_fresh": "2026-12-11",
+   "secs": 45.1
+  },
+  {
+   "face": "trial_labor_direction_audit",
+   "script": "scripts/trial_labor_direction_audit.py",
+   "reads": 0,
+   "readers": 2,
+   "reader_kind": "trial_labor_w20 intake + reform face",
+   "face_sha16": "56a84a85df6ab822",
+   "cutoff_published": "2026-09-22",
+   "verdict": "NO_DRIFT",
+   "changed_keys": [],
+   "n_changed_keys": 0,
+   "cutoff_fresh": "2026-09-22",
+   "secs": 0.0
+  }
+ ],
+ "inputs": {
+  "scripts/etf_book_width_gate_headroom.py": "c077663aaab902b7",
+  "results/etf_book_width_gate_headroom.json": "34e3c95bd0dad418",
+  "scripts/etf_book_capacity_worst_day.py": "506ffa75b0410c88",
+  "results/etf_book_capacity_worst_day.json": "72f4933c4ea6f394",
+  "scripts/etf_book_ladder_year_axis.py": "65b2464af615ddba",
+  "results/etf_book_ladder_year_axis.json": "4ece894cd4796354",
+  "scripts/etf_book_voltarget_dial.py": "ae17d24f66429f28",
+  "results/etf_book_voltarget_dial.json": "54b76dcdeb75546d",
+  "scripts/trial_labor_direction_audit.py": "dca4ca7b9f0514be",
+  "results/trial_labor_direction_audit.json": "56a84a85df6ab822"
+ }
+}
