@@ -242,16 +242,22 @@ def run(path=None):
     return 0
 
 
-def check(path=None):
-    tp = _ticket_path(path if isinstance(path, str) else None)
-    if not tp:
-        print("CHECK_FAIL no ticket")
-        return 2
-    fresh = compute(_load(tp))
-    if not os.path.exists(OUT_JSON):
-        print("CHECK_FAIL no face on disk")
-        return 2
-    old = _load(OUT_JSON)
+NO_FACE_WORD = "STALE face missing: no face on disk for this ticket"
+
+
+def _compare(fresh, old):
+    """Which kind of difference is this: a moved input or a face disagreeing with itself?
+
+    r1934/r2766: when the ticket has moved to a new bar every row differs, and that is the
+    input changing -- the chain (s6 run_leg) repairs the word STALE, and stays red on
+    CHECK_FAIL because paying a rebuild there would turn the gate into a machine for making
+    red go away (r1345's trap).  The twin defect is the opposite: this leg used to print
+    CHECK_FAIL for both, so a moved ticket left it permanently red on inherited state
+    instead of asking for the rebuild it needed.
+    """
+    if fresh.get("bar") != old.get("bar"):
+        return "STALE", ("face is priced on bar %r but the ticket is on %r"
+                         % (old.get("bar"), fresh.get("bar")))
     bad = []
     for k in ("k_now", "k_rule", "dk_pp", "short_total_cny", "verdict"):
         if fresh.get(k) != old.get(k):
@@ -259,7 +265,23 @@ def check(path=None):
     if (fresh.get("rows") or []) != (old.get("rows") or []):
         bad.append("rows differ")
     if bad:
-        print("CHECK_FAIL " + "; ".join(bad))
+        return "CHECK_FAIL", "; ".join(bad)
+    return None, ""
+
+
+def check(path=None):
+    tp = _ticket_path(path if isinstance(path, str) else None)
+    if not tp:
+        print("CHECK_FAIL no ticket")
+        return 2
+    fresh = compute(_load(tp))
+    if not os.path.exists(OUT_JSON):
+        # "face missing" is one of the two words the chain pays a rebuild for (r1581).
+        print(NO_FACE_WORD)
+        return 3
+    word, msg = _compare(fresh, _load(OUT_JSON))
+    if word:
+        print("%s %s" % (word, msg))
         return 3
     print("CHECK_OK rows=%d total=%.2f" % (len(fresh["rows"]), fresh["short_total_cny"]))
     return 0
@@ -342,6 +364,21 @@ def selftest():
     leg("L17 verify refuses another bar's table, and does not confuse it with a broken one",
         verify(f, bar="2026-01-02")[0] == []
         and any("这一张是 2026-01-02 的" in m for m in verify(f, bar="2026-01-02")[1]))
+    # r2847: the chain only pays the rebuild for the word STALE (s6_chain_bmc.run_leg), so a
+    # check that says CHECK_FAIL when the ticket merely moved is permanently red on inherited
+    # state.  Both directions are pinned here: same bar + different numbers stays red, a newer
+    # ticket asks for the rebuild, and the words the chain looks for are printed verbatim.
+    _same = compute(_fixture_consistent())
+    _moved = json.loads(json.dumps(_same))
+    _moved["bar"] = "2026-01-02"
+    leg("L18 same bar with different numbers is CHECK_FAIL, not STALE (self-disagreement stays red)",
+        _compare(dict(_same, k_now=0.41), _same)[0] == "CHECK_FAIL"
+        and _compare(_same, _same)[0] is None)
+    leg("L19 a ticket on a newer bar is STALE (the input moved, not the face)",
+        _compare(_moved, _same)[0] == "STALE"
+        and str(_same.get("bar")) in (_compare(_moved, _same)[1] or ""))
+    leg("L20 the missing-face branch carries both words the chain repairs on",
+        "stale" in NO_FACE_WORD.lower() and "face missing" in NO_FACE_WORD.lower())
     bad = [n for n, v in ok if not v]
     for n, v in ok:
         print("%s %s" % ("[ok]" if v else "[FAIL]", n))

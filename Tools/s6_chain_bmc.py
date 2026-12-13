@@ -1101,6 +1101,17 @@ LEGS = [
     ("chain_contract_word_audit",
      ["python", "scripts/chain_contract_word_audit.py", "--check"],
      ["python", "scripts/chain_contract_word_audit.py"]),
+    # r2842: the other half of the same table. The writer audit prices the 317 legs that
+    # have a writer to buy; the remaining 262 have none, so a red there can never be paid
+    # and nothing has ever asked which of them are red. The sweep is 10-20 minutes, so the
+    # refresh is a detached single-flight launcher (r2194/r2679: a foreground sweep dies
+    # with the caller, and a chain refresh that times out pays nothing). `--check` is static
+    # (~0.3s) and says STALE on a moved table, a moved script digest, or an INCOMPLETE
+    # sweep -- the last one keeps the chain paying the next slice instead of reading a
+    # half-priced red list.
+    ("chain_contract_checkonly_audit",
+     ["python", "scripts/chain_contract_checkonly_audit.py", "--check"],
+     ["python", "Tools/run_checkonly_sweep_detached.py"]),
     # r1992: the other half of the same question. chain_writer_audit asks "does anything
     # regenerate this face"; face_orphan_census asks "can a fresh clone open the face a
     # committed reader names" -- r1783's defect, which r1990 published as a face and left
@@ -2208,10 +2219,15 @@ LEGS = [
     # behind the order sheet while the page printed its numbers beside today's (r1282/r1322
     # class: a face a human last ran).  It sits BEFORE the page leg because the page prints
     # this section: a writer after its reader is one pass behind every round (r1781).
-    # The script re-derives from the ticket in ~1s and has no separate check mode, so check
-    # and run are the same command.
+    # The script re-derives from the ticket in ~1s. r2847: it used to have no separate
+    # check mode, so "check" here was the writer itself -- a leg that can only answer by
+    # rewriting, which is exactly the shape the word audit calls a candidate (it can never
+    # say the face is behind).  It now has a real check: a moved ticket prints STALE (the
+    # chain pays the ~1s rebuild), same bar with different numbers prints CHECK_FAIL and
+    # stays red (r1934's two-sided rule), and a missing face prints the "face missing" word
+    # the chain repairs on (r1581).
     ("etf_book_k_gap",
-     ["python", "scripts/etf_book_k_gap.py"],
+     ["python", "scripts/etf_book_k_gap.py", "check"],
      ["python", "scripts/etf_book_k_gap.py"]),
     # r2777: k_gap prices ONE sheet; the operator's three questions (which ruler pressed the
     # difference, what it is worth a year in the book's own return, and whether it is a

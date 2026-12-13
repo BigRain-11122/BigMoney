@@ -150,6 +150,20 @@ def drift_words(script_text):
     return [w for w in DRIFT_WORDS if w in low]
 
 
+def check_shaped(cmd):
+    """Does this leg's "check" command actually ask for a check? (r2847)
+
+    `etf_book_k_gap` listed its writer as its own check (`python scripts/etf_book_k_gap.py`),
+    so the chain never had a probe at all: the leg could only answer by rewriting, and the
+    words its `check()` branch prints were unreachable from the chain.  A text-level word
+    scan catches that leg today, but the same blind spot would hide behind any `stale`
+    string that lives on a branch the chain never calls -- so the predicate is named here
+    and unshaped legs are always candidates, whatever their source says.
+    """
+    argv = [str(a).lower() for a in (cmd or [])[1:]]
+    return any(("check" in a) or ("verify" in a) for a in argv)
+
+
 def scan(root=ROOT, chain=CHAIN):
     """Every writer leg whose check source cannot say the word the chain pays on."""
     path = os.path.join(root, chain)
@@ -165,24 +179,28 @@ def scan(root=ROOT, chain=CHAIN):
             continue                       # check-only legs have no writer to buy
         n_writer += 1
         writers.append([name, chk, run_cmd])
+        shaped = check_shaped(chk)
         rel = script_of(chk)
         if not rel:
             rows.append({"leg": name, "script": None, "why": "no script in the check command",
-                         "check_cmd": chk})
+                         "check_cmd": chk, "check_shaped": shaped})
             continue
         full = os.path.join(root, rel)
         if not os.path.exists(full):
             rows.append({"leg": name, "script": rel, "why": "script not on disk",
-                         "check_cmd": chk})
+                         "check_cmd": chk, "check_shaped": shaped})
             continue
         text = _read(full)
-        if speaks_contract(text):
+        # r2847: an unshaped check command is a candidate even when the script carries the
+        # word -- the chain calls the writer, not the branch that prints it.
+        if speaks_contract(text) and shaped:
             continue
         rows.append({"leg": name, "script": rel, "check_cmd": chk,
-                     "script_sha256": _digest(full),
+                     "script_sha256": _digest(full), "check_shaped": shaped,
                      "drift_words": drift_words(text)})
     return {"ok": True, "n_legs": len(legs), "n_writer_legs": n_writer,
-            "chain_sha256": _digest(path), "candidates": rows, "writer_legs": writers}
+            "chain_sha256": _digest(path), "candidates": rows, "writer_legs": writers,
+            "n_check_unshaped": len([r for r in rows if r.get("check_shaped") is False])}
 
 
 def probe(cmd, timeout=CHECK_TIMEOUT, cwd=None):
@@ -415,6 +433,7 @@ def run(root=ROOT, chain=CHAIN, deep=False, budget_sec=None, progress=None):
         "n_legs": s["n_legs"],
         "n_writer_legs": s["n_writer_legs"],
         "n_candidates": len([r for r in rows if r.get("script_sha256")]),
+        "n_check_unshaped": s.get("n_check_unshaped", 0),
         "n_probed": len([r for r in rows if r.get("state")]),
         "deep": bool(deep),
         "resumed": resumed,
@@ -459,6 +478,10 @@ def render_md(out):
     L.append("读数：**%d 条带写者的腿里 %d 条不会说那个词，其中今天红着、且无法自愈的 %d 条**。"
              "判词 **%s**。\n" % (out.get("n_writer_legs"), out.get("n_candidates"),
                                  out.get("n_permanent_red"), out.get("verdict")))
+    if out.get("n_check_unshaped"):
+        L.append("结构面：其中 **%d** 条腿的 check 命令根本不带 check/verify 子词——它只能靠重写"
+                 "回答，脚本里写好的 STALE 词在链上永远执行不到（r2847，`etf_book_k_gap` 首例）。"
+                 "这类腿即使词面看着齐全，也必须算候选。\n" % out.get("n_check_unshaped"))
     L.append("## 逐腿\n")
     L.extend(_rows_md(out.get("rows") or []))
     L.append("")
@@ -768,6 +791,42 @@ def selftest():
         assert "state" not in rows[1], rows[1]
         assert verdict_of(rows)[0] == "STRUCTURAL_RISK_ONLY"
 
+    def l13():
+        """r2847: a leg whose "check" is the writer itself is a candidate even with the word.
+
+        `etf_book_k_gap` listed `python scripts/etf_book_k_gap.py` as both check and run, so
+        the STALE word inside its check() branch was unreachable from the chain.  A text-only
+        scan calls that leg fixed the moment the word appears in the file; the shape check
+        must keep it a candidate.
+        """
+        assert check_shaped(["python", "scripts/x.py", "check"]) is True
+        assert check_shaped(["python", "scripts/x.py", "--check"]) is True
+        assert check_shaped(["python", "x.py", "verify"]) is True
+        assert check_shaped(["python", "scripts/x.py"]) is False
+        assert check_shaped(["python", "scripts/x.py", "run"]) is False
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "scripts"), exist_ok=True)
+            with open(os.path.join(d, "chain.py"), "w", encoding="utf-8") as fh:
+                fh.write('LEGS = [\n'
+                         '    ("unshaped", ["python", "scripts/u.py"],\n'
+                         '     ["python", "scripts/u.py"]),\n'
+                         '    ("shaped_ok", ["python", "scripts/s.py", "check"],\n'
+                         '     ["python", "scripts/s.py", "run"]),\n'
+                         '    ("shaped_candidate", ["python", "scripts/c.py", "check"],\n'
+                         '     ["python", "scripts/c.py", "run"]),\n'
+                         ']\n')
+            for nm, body in (("u", "print('STALE the panel moved')\n"),
+                             ("s", "print('STALE the panel moved')\n"),
+                             ("c", "print('CHECK_OK')\n")):
+                with open(os.path.join(d, "scripts", nm + ".py"), "w",
+                          encoding="utf-8") as fh:
+                    fh.write(body)
+            s = scan(root=d, chain="chain.py")
+        names = [r["leg"] for r in s["candidates"]]
+        assert names == ["unshaped", "shaped_candidate"], names
+        assert s["n_check_unshaped"] == 1, s["n_check_unshaped"]
+
     for name, fn in (("the LEGS table is read as data", l1),
                      ("the contract word is a literal, not a description", l2),
                      ("a red leg without the word is a permanent red", l3),
@@ -781,7 +840,8 @@ def selftest():
                      ("a candidate leaving the list is a fix, not a defect", l9),
                      ("a sweep that runs out of budget keeps its readings", l10),
                      ("a resumed sweep pays only for what is missing", l11),
-                     ("the audit does not grade its own leg mid-sweep", l12)):
+                     ("the audit does not grade its own leg mid-sweep", l12),
+                     ("a check that is the writer itself stays a candidate", l13)):
         leg(name, fn)
     npass = sum(1 for x in legs if x["pass"])
     for x in legs:
