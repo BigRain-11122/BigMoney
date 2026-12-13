@@ -1,0 +1,552 @@
+{
+ "artifact": "results/chain_contract_candidate_triage.json",
+ "script": "scripts/chain_contract_candidate_triage.py",
+ "evidence_cutoff": "23a165d232ebc31e",
+ "verdict": "TRIAGE_LADDER_READY",
+ "chain_sha256": "9719b93fe9c4f65bebd8bc08d4e384ba81d0961e9548eb9d719d294860b49bc3",
+ "n_legs": 580,
+ "n_writer_legs": 318,
+ "n_candidates": 29,
+ "n_check_unshaped": 0,
+ "counts": {
+  "SILENT_STALE_RISK": 16,
+  "FACE_NO_READER": 13,
+  "NO_FACE": 0
+ },
+ "secs_per_pass_candidates": 24.4,
+ "n_measured": 29,
+ "ranking": "class (silent stale > dead face > no face), then seconds per pass desc",
+ "rows": [
+  {
+   "leg": "etf_book_capacity_ruler_matrix",
+   "script": "scripts/etf_book_capacity_ruler_matrix.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_capacity_ruler_matrix.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_capacity_production_fills.py"
+   ],
+   "n_readers": 1,
+   "secs": 1.1,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_voltarget_phase",
+   "script": "scripts/etf_book_voltarget_phase.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_voltarget_phase.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_vol_window_phase.py"
+   ],
+   "n_readers": 1,
+   "secs": 1.1,
+   "check_shaped": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_capacity_production_fills",
+   "script": "scripts/etf_book_capacity_production_fills.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_capacity_production_fills.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_capacity_slot_vs_sum.py"
+   ],
+   "n_readers": 1,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_class_weight_by_width",
+   "script": "scripts/etf_book_class_weight_by_width.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_class_weight_by_width.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "n_readers": 1,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_commodity_floor_attribution",
+   "script": "scripts/etf_book_commodity_floor_attribution.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_commodity_floor_attribution.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_rank_ladder_width.py"
+   ],
+   "n_readers": 1,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_no_trade_band",
+   "script": "scripts/etf_book_no_trade_band.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_no_trade_band.json",
+   "face_source": "named",
+   "readers": [
+    "Tools/delivery_census.py"
+   ],
+   "n_readers": 1,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_resid_repair",
+   "script": "scripts/etf_book_resid_repair.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_resid_repair.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_top5_pricing.py"
+   ],
+   "n_readers": 1,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_seat_mde",
+   "script": "scripts/etf_book_seat_mde.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_seat_mde.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_closed_axes.py",
+    "scripts/etf_book_deploy_price.py",
+    "scripts/etf_book_target_price.py"
+   ],
+   "n_readers": 4,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "advanced",
+    "drift",
+    "changed"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_width_vol_tradeoff",
+   "script": "scripts/etf_book_width_vol_tradeoff.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_width_vol_tradeoff.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_admission_gap.py",
+    "scripts/etf_book_brake_sensitivity.py",
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "n_readers": 3,
+   "secs": 0.9,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "sibling_entry",
+   "script": "scripts/etf_book_sibling_entry.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_sibling_entry.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_alias_census.py",
+    "scripts/etf_alias_stability.py",
+    "scripts/etf_book_sibling_gap.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_label_census.py"
+   ],
+   "n_readers": 5,
+   "secs": 0.2,
+   "check_shaped": true,
+   "drift_words": [
+    "moved"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "swap_convergence",
+   "script": "scripts/etf_book_swap_convergence.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_swap_convergence.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_swap_effect.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_toll_scope.py"
+   ],
+   "n_readers": 3,
+   "secs": 0.2,
+   "check_shaped": true,
+   "drift_words": [
+    "behind",
+    "moved",
+    "changed"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "swap_effect",
+   "script": "scripts/etf_book_swap_effect.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_swap_effect.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_swap_units.py"
+   ],
+   "n_readers": 2,
+   "secs": 0.2,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "swap_units",
+   "script": "scripts/etf_book_swap_units.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_swap_units.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_next_decision.py",
+    "scripts/etf_book_positions.py",
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "n_readers": 3,
+   "secs": 0.2,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "toll_scope",
+   "script": "scripts/etf_book_toll_scope.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_toll_scope.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "n_readers": 1,
+   "secs": 0.2,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "cb_dual_low_seasoning",
+   "script": "scripts/cb_dual_low_seasoning.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/cb_dual_low_seasoning.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/cb_dual_low_age_band.py"
+   ],
+   "n_readers": 1,
+   "secs": 0.1,
+   "check_shaped": true,
+   "drift_words": [],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_width_neighbors",
+   "script": "scripts/etf_book_width_neighbors.py",
+   "class": "SILENT_STALE_RISK",
+   "face": "results/etf_book_width_neighbors.json",
+   "face_source": "named",
+   "readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "n_readers": 1,
+   "secs": 0.1,
+   "check_shaped": true,
+   "drift_words": [
+    "behind"
+   ],
+   "harm": "chain never refreshes this face; readers see the last manual write",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_factor_survival",
+   "script": "scripts/etf_book_factor_survival.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_factor_survival.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 2.2,
+   "check_shaped": true,
+   "drift_words": [
+    "drift",
+    "changed"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_ladder_year_axis",
+   "script": "scripts/etf_book_ladder_year_axis.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_ladder_year_axis.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.4,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_fill_venue",
+   "script": "scripts/etf_book_fill_venue.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_fill_venue.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.1,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_rank_ladder_width",
+   "script": "scripts/etf_book_rank_ladder_width.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_rank_ladder_width.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.1,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_veto_window_sweep",
+   "script": "scripts/etf_book_veto_window_sweep.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_veto_window_sweep.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.1,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_bond_bear_stress",
+   "script": "scripts/etf_book_bond_bear_stress.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_bond_bear_stress.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_capacity_partial_fill",
+   "script": "scripts/etf_book_capacity_partial_fill.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_capacity_partial_fill.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_capacity_worst_day",
+   "script": "scripts/etf_book_capacity_worst_day.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_capacity_worst_day.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift",
+    "changed"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_class_cap_year_axis",
+   "script": "scripts/etf_book_class_cap_year_axis.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_class_cap_year_axis.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_industry_neutral_year_axis",
+   "script": "scripts/etf_book_industry_neutral_year_axis.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_industry_neutral_year_axis.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_voltarget_dial",
+   "script": "scripts/etf_book_voltarget_dial.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_voltarget_dial.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "moved",
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_width_gate_headroom",
+   "script": "scripts/etf_book_width_gate_headroom.py",
+   "class": "FACE_NO_READER",
+   "face": "results/etf_book_width_gate_headroom.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 1.0,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  },
+  {
+   "leg": "trial_labor_direction_audit",
+   "script": "scripts/trial_labor_direction_audit.py",
+   "class": "FACE_NO_READER",
+   "face": "results/trial_labor_direction_audit.json",
+   "face_source": "named",
+   "readers": [],
+   "n_readers": 0,
+   "secs": 0.2,
+   "check_shaped": true,
+   "drift_words": [
+    "drift"
+   ],
+   "harm": "no consumer can be served a stale number (face unread or absent)",
+   "repair": "add stale branch to the existing check"
+  }
+ ]
+}

@@ -1,4 +1,11 @@
 {
+  "r2848": {
+    "dept": "工程/研究",
+    "finding": "29 条『永不说 STALE』的候选腿不是一种缺陷：16 条写出的面真有读者（链永远付不了刷新=读者拿上一次手工跑的数）、13 条面无人读（修复方向是退役不是补 stale）、0 条无面。之前把它们当一条队列排。",
+    "product": "scripts/chain_contract_candidate_triage.py + results/chain_contract_candidate_triage.json + qa/r2848-candidate-leg-triage.md",
+    "verify": "selftest 14/14; run 2.97s fp=23a165d232ebc31e; check rc0; 负控 面缺失/指纹改=STALE rc3; 未知子命令 rc2; 读者排除活证 17->16",
+    "contention": "repo_write_contention rc3（两交互宿主在动共享面）→ 本轮只落新增文件面，未接链、未跑 S6"
+  },
   "r2847": {
     "dept": "工程/研究",
     "finding": "链上 318 条写手腿里唯一一条 check 命令就是它自己的写者（etf_book_k_gap，check==run）：只能靠重写回答，脚本里写好的 STALE 词链上永远执行不到；其 check 还把「票换日子」与「面自相矛盾」印成同一个词，无面分支说的是 no face on disk（链只认 stale / face missing）",
@@ -40,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2847,
+  "round_no": 2848,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
