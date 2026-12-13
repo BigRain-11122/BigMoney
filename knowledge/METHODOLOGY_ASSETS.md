@@ -19093,3 +19093,11 @@ ETF 去债 + 8% 波动目标书（逐日 open-to-open）**折成同一批 20 日
 那句「探不到」描述的是读者（r2381），不是脚本，也不是缺陷。
 正身=`qa/checkonly-ladder-r2845.md` + `scripts/chain_contract_word_audit.py::ladder_budget` +
 `results/checkonly_probe_costs.json`。
+
+**④ 缓存条目要能证明自己是在现行尺子下量的——没有 budget 字段的旧读数，只能重付。**
+深扫（`chain_contract_word_audit run --deep`）的进度检查点复用门要求缓存条目自带 `budget`；
+r2845 梯子改造前写下的 214 条旧读数没有这个字段，于是本轮真扫付了 108 条腿的钱（resumed=210 / 318），
+一次跑完 13 分钟、318/318 探完。正法：凡是「贵扫描 + 检查点」的工具，检查点里除了「量了什么」
+还要存「用什么尺子量的」（预算/超时/分类器指纹）；缺尺字段的旧条目不是可复用证据，而是待重量的样本。
+**更快判据**：升级任何扫描的判据/预算后，先数一遍缓存里有多少条目缺新尺字段——那个数就是这次要重付的钱。
+正身=`Tools/run_word_audit_detached.py` + `qa/word-audit-deep-r2846.md` + `results/chain_contract_word_audit.json`。
