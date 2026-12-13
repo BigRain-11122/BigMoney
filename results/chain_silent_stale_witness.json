@@ -1,0 +1,732 @@
+{
+ "artifact": "chain_silent_stale_witness",
+ "face": "results/chain_silent_stale_witness.json",
+ "script": "scripts/chain_silent_stale_witness.py",
+ "what": "how many trading days each never-says-STALE candidate face is behind, and whether its readers read it as current or as history",
+ "inputs": {
+  "triage": "results/chain_contract_candidate_triage.json",
+  "triage_sha256": "a4a7c9ed9d04973a4e8ad59962b546be74b1bc3c7bcc201918213273654d0217",
+  "panel": "data/daily/sh510300.csv",
+  "panel_last_bar": "2026-12-11",
+  "panel_n_bars": 3535
+ },
+ "n_rows": 29,
+ "counts": {
+  "LAGGING_WITH_LIVE_READER": 7,
+  "NO_CUTOFF_FIELD": 2,
+  "CURRENT_BUT_UNGUARDED": 6,
+  "LAGGING_REFERENCED_AS_HISTORY": 1,
+  "STALE_UNREAD": 12,
+  "CURRENT_UNREAD": 1
+ },
+ "n_stale": 20,
+ "n_harm_candidates": 7,
+ "stale_lag_td_max": 52,
+ "stated_limits": [
+  "lag is counted on the panel's own bar sequence (not calendar days, not another panel)",
+  "lagging does not prove a defect: whether a face should advance is a spec question (spec_says_frozen=unknown)",
+  "only top-level cutoff keys are read; a nested cutoff belongs to a sub-panel",
+  "a reader is classified by the context of its naming line; no naming line -> unresolved, not live"
+ ],
+ "rows": [
+  {
+   "leg": "etf_book_seat_mde",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_seat_mde.py",
+   "face": "results/etf_book_seat_mde.json",
+   "readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_closed_axes.py",
+    "scripts/etf_book_deploy_price.py",
+    "scripts/etf_book_target_price.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_ceo_page.py": "live",
+    "scripts/etf_book_closed_axes.py": "live",
+    "scripts/etf_book_deploy_price.py": "live",
+    "scripts/etf_book_target_price.py": "live"
+   },
+   "n_readers": 4,
+   "n_live_readers": 4,
+   "face_cutoff": "2026-12-02",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 7,
+   "face_mtime_age_days": 10.76,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_WITH_LIVE_READER",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_class_weight_by_width",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_class_weight_by_width.py",
+   "face": "results/etf_book_class_weight_by_width.json",
+   "readers": [
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_commodity_floor_attribution.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.6,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_WITH_LIVE_READER",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_commodity_floor_attribution",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_commodity_floor_attribution.py",
+   "face": "results/etf_book_commodity_floor_attribution.json",
+   "readers": [
+    "scripts/etf_book_rank_ladder_width.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_rank_ladder_width.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.51,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_WITH_LIVE_READER",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_resid_repair",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_resid_repair.py",
+   "face": "results/etf_book_resid_repair.json",
+   "readers": [
+    "scripts/etf_book_top5_pricing.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_top5_pricing.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.55,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_WITH_LIVE_READER",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_width_vol_tradeoff",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_width_vol_tradeoff.py",
+   "face": "results/etf_book_width_vol_tradeoff.json",
+   "readers": [
+    "scripts/etf_book_admission_gap.py",
+    "scripts/etf_book_brake_sensitivity.py",
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_admission_gap.py": "live",
+    "scripts/etf_book_brake_sensitivity.py": "live",
+    "scripts/etf_book_commodity_floor_attribution.py": "live"
+   },
+   "n_readers": 3,
+   "n_live_readers": 3,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.65,
+   "refresh_secs": 0.9,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_WITH_LIVE_READER",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_capacity_ruler_matrix",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_capacity_ruler_matrix.py",
+   "face": "results/etf_book_capacity_ruler_matrix.json",
+   "readers": [
+    "scripts/etf_book_capacity_production_fills.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_capacity_production_fills.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-08",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 3,
+   "face_mtime_age_days": 4.58,
+   "refresh_secs": 1.1,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_WITH_LIVE_READER",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_capacity_production_fills",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_capacity_production_fills.py",
+   "face": "results/etf_book_capacity_production_fills.json",
+   "readers": [
+    "scripts/etf_book_capacity_slot_vs_sum.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_capacity_slot_vs_sum.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-08",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 3,
+   "face_mtime_age_days": 4.57,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_WITH_LIVE_READER",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "sibling_entry",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_sibling_entry.py",
+   "face": "results/etf_book_sibling_entry.json",
+   "readers": [
+    "scripts/etf_alias_census.py",
+    "scripts/etf_alias_stability.py",
+    "scripts/etf_book_sibling_gap.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_label_census.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_alias_census.py": "live",
+    "scripts/etf_alias_stability.py": "live",
+    "scripts/etf_book_sibling_gap.py": "live",
+    "scripts/etf_book_swap_freshness.py": "live",
+    "scripts/etf_label_census.py": "live"
+   },
+   "n_readers": 5,
+   "n_live_readers": 5,
+   "face_cutoff": null,
+   "cutoff_keys_seen": [],
+   "lag_td": null,
+   "face_mtime_age_days": 1.67,
+   "refresh_secs": 0.2,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "NO_CUTOFF_FIELD",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_width_neighbors",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_width_neighbors.py",
+   "face": "results/etf_book_width_neighbors.json",
+   "readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_ceo_page.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": null,
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": null,
+   "face_mtime_age_days": 25.35,
+   "refresh_secs": 0.1,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "NO_CUTOFF_FIELD",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_no_trade_band",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_no_trade_band.py",
+   "face": "results/etf_book_no_trade_band.json",
+   "readers": [
+    "Tools/delivery_census.py"
+   ],
+   "reader_kinds": {
+    "Tools/delivery_census.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-11",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 0,
+   "face_mtime_age_days": 1.59,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "CURRENT_BUT_UNGUARDED",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "swap_convergence",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_swap_convergence.py",
+   "face": "results/etf_book_swap_convergence.json",
+   "readers": [
+    "scripts/etf_book_swap_effect.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_toll_scope.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_swap_effect.py": "live",
+    "scripts/etf_book_swap_freshness.py": "live",
+    "scripts/etf_book_toll_scope.py": "live"
+   },
+   "n_readers": 3,
+   "n_live_readers": 3,
+   "face_cutoff": "2026-12-11",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 0,
+   "face_mtime_age_days": 1.99,
+   "refresh_secs": 0.2,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "CURRENT_BUT_UNGUARDED",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "swap_effect",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_swap_effect.py",
+   "face": "results/etf_book_swap_effect.json",
+   "readers": [
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_book_swap_units.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_swap_freshness.py": "live",
+    "scripts/etf_book_swap_units.py": "live"
+   },
+   "n_readers": 2,
+   "n_live_readers": 2,
+   "face_cutoff": "2026-12-11",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 0,
+   "face_mtime_age_days": 1.99,
+   "refresh_secs": 0.2,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "CURRENT_BUT_UNGUARDED",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "swap_units",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_swap_units.py",
+   "face": "results/etf_book_swap_units.json",
+   "readers": [
+    "scripts/etf_book_next_decision.py",
+    "scripts/etf_book_positions.py",
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_next_decision.py": "live",
+    "scripts/etf_book_positions.py": "live",
+    "scripts/etf_book_swap_freshness.py": "live"
+   },
+   "n_readers": 3,
+   "n_live_readers": 3,
+   "face_cutoff": "2026-12-11",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 0,
+   "face_mtime_age_days": 1.99,
+   "refresh_secs": 0.2,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "CURRENT_BUT_UNGUARDED",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "toll_scope",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_toll_scope.py",
+   "face": "results/etf_book_toll_scope.json",
+   "readers": [
+    "scripts/etf_book_swap_freshness.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_swap_freshness.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-11",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 0,
+   "face_mtime_age_days": 1.99,
+   "refresh_secs": 0.2,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "CURRENT_BUT_UNGUARDED",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "cb_dual_low_seasoning",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/cb_dual_low_seasoning.py",
+   "face": "results/cb_dual_low_seasoning.json",
+   "readers": [
+    "scripts/cb_dual_low_age_band.py"
+   ],
+   "reader_kinds": {
+    "scripts/cb_dual_low_age_band.py": "live"
+   },
+   "n_readers": 1,
+   "n_live_readers": 1,
+   "face_cutoff": "2026-12-11",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 0,
+   "face_mtime_age_days": 1.61,
+   "refresh_secs": 0.1,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "CURRENT_BUT_UNGUARDED",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "etf_book_voltarget_phase",
+   "class": "SILENT_STALE_RISK",
+   "script": "scripts/etf_book_voltarget_phase.py",
+   "face": "results/etf_book_voltarget_phase.json",
+   "readers": [
+    "scripts/etf_book_vol_window_phase.py"
+   ],
+   "reader_kinds": {
+    "scripts/etf_book_vol_window_phase.py": "history"
+   },
+   "n_readers": 1,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-10-28",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 32,
+   "face_mtime_age_days": 45.85,
+   "refresh_secs": 1.1,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "LAGGING_REFERENCED_AS_HISTORY",
+   "next_action": "add stale branch to the existing check"
+  },
+  {
+   "leg": "trial_labor_direction_audit",
+   "class": "FACE_NO_READER",
+   "script": "scripts/trial_labor_direction_audit.py",
+   "face": "results/trial_labor_direction_audit.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-09-22",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 52,
+   "face_mtime_age_days": 20.21,
+   "refresh_secs": 0.2,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_fill_venue",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_fill_venue.py",
+   "face": "results/etf_book_fill_venue.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-10-30",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 30,
+   "face_mtime_age_days": 42.05,
+   "refresh_secs": 1.1,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_bond_bear_stress",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_bond_bear_stress.py",
+   "face": "results/etf_book_bond_bear_stress.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-11-27",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 10,
+   "face_mtime_age_days": 15.8,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_rank_ladder_width",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_rank_ladder_width.py",
+   "face": "results/etf_book_rank_ladder_width.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.5,
+   "refresh_secs": 1.1,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_veto_window_sweep",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_veto_window_sweep.py",
+   "face": "results/etf_book_veto_window_sweep.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.45,
+   "refresh_secs": 1.1,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_capacity_partial_fill",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_capacity_partial_fill.py",
+   "face": "results/etf_book_capacity_partial_fill.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.3,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_capacity_worst_day",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_capacity_worst_day.py",
+   "face": "results/etf_book_capacity_worst_day.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-04",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 5,
+   "face_mtime_age_days": 6.39,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_ladder_year_axis",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_ladder_year_axis.py",
+   "face": "results/etf_book_ladder_year_axis.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-09",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 2,
+   "face_mtime_age_days": 3.29,
+   "refresh_secs": 1.4,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_class_cap_year_axis",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_class_cap_year_axis.py",
+   "face": "results/etf_book_class_cap_year_axis.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-09",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 2,
+   "face_mtime_age_days": 3.17,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_industry_neutral_year_axis",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_industry_neutral_year_axis.py",
+   "face": "results/etf_book_industry_neutral_year_axis.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-09",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 2,
+   "face_mtime_age_days": 3.15,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_voltarget_dial",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_voltarget_dial.py",
+   "face": "results/etf_book_voltarget_dial.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-09",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 2,
+   "face_mtime_age_days": 3.06,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_width_gate_headroom",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_width_gate_headroom.py",
+   "face": "results/etf_book_width_gate_headroom.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-09",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 2,
+   "face_mtime_age_days": 3.19,
+   "refresh_secs": 1.0,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "STALE_UNREAD",
+   "next_action": "demote face (no reader)"
+  },
+  {
+   "leg": "etf_book_factor_survival",
+   "class": "FACE_NO_READER",
+   "script": "scripts/etf_book_factor_survival.py",
+   "face": "results/etf_book_factor_survival.json",
+   "readers": [],
+   "reader_kinds": {},
+   "n_readers": 0,
+   "n_live_readers": 0,
+   "face_cutoff": "2026-12-11",
+   "cutoff_keys_seen": [
+    "evidence_cutoff"
+   ],
+   "lag_td": 0,
+   "face_mtime_age_days": 1.43,
+   "refresh_secs": 2.2,
+   "check_shaped": true,
+   "spec_says_frozen": "unknown",
+   "verdict": "CURRENT_UNREAD",
+   "next_action": "demote face (no reader)"
+  }
+ ]
+}

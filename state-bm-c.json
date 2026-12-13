@@ -47,7 +47,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2848,
+  "round_no": 2849,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4979,5 +4979,25 @@
     },
     "delivery": "commit a911b1466e pushed 330b01120e..a911b1466e; 0/0 after fetch; 8 faces verified on origin; local_not_on_origin=0"
   },
-  "本轮小时": "2026-12-13T20:17"
+  "本轮小时": "2026-12-13T20:49",
+  "r2849": {
+    "ts": "2026-12-13T20:49:03+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 20:41 face)",
+    "s0": "machine_id=bm-c; HEAD 7c7b7d3030; fetch ok but pull --rebase BLOCKED by another lane's unstaged Money02 lhb chunk -> no stash, no pull (r1907 same-tree rule); orphan_face_probe orphans=0 py_faces=7 resident=1; repo_write_contention rc3 CONTENTION (peer codely pid 192136 interactive, 14 kids, recent_writes=4) -> new-file surface only, shared faces untouched, S6 chain not re-run",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]); fleet inbox empty; group decisions watermark not re-read (triage+orders unchanged this round)",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "Priced the lag of the 29 never-says-STALE chain legs, and killed my own first over-claim. New script scripts/chain_silent_stale_witness.py (selftest 23/23) counts, for each candidate, how many PANEL trading days its declared cutoff is behind, and classifies every static reader by the context of its naming line (history citation vs live read vs unresolved).",
+    "product_read": "29 rows: n_stale=20, max lag 52 td, n_harm_candidates=7. Top: etf_book_seat_mde lag 7 td with 4/4 live readers incl scripts/etf_book_ceo_page.py; then class_weight_by_width / commodity_floor_attribution / resid_repair / width_vol_tradeoff at lag 5; capacity_ruler_matrix / production_fills at lag 3. Two faces have NO cutoff field at all yet are read live: sibling_entry (5 readers), etf_book_width_neighbors (CEO page). 12 are STALE_UNREAD (demote, not guard), 6 CURRENT_BUT_UNGUARDED, 1 CURRENT_UNREAD.",
+    "self_caught": "First run printed STALE_SERVED_SILENTLY for 8 legs including etf_book_voltarget_phase at 32 trading days. Reading its one reader showed OLDER_JSON and 'The older face on this axis' -- a historical anchor, not a live input. A static reader list counts mentions, not consumption (r2433 inverted). Added reader_flavour() + HISTORY_MARKER legs; that row is now LAGGING_REFERENCED_AS_HISTORY and n_harm dropped 8 -> 7. Reporting the 32-day bug would have been false.",
+    "verify": "witness selftest 23/23 rc0 | run --force rc0 (29 rows / n_stale 20 / n_harm 7) | check rc0 CHECK_OK (triage sha a4a7c9ed9d04 + panel bar 2026-12-11) | body has no wall clock, two builds byte-identical (L15) | saturation_engine status rc0 idle | attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed) | py_watermark insufficient_history n=1 (cpu 15%, py 0.1%, 0 open tickets, 0 in-flight)",
+    "not_done": "(a) none of the 7 harm candidates was actually repaired -- this round only priced them (CONTENTION forbids editing shared script faces); (b) 'live read' means the naming line carries no history marker, not that the reader claims the number is current -- confirming real harm needs a per-reader read of its claim; (c) S6 chain not run this round (CONTENTION), so no leg of the 580 was refreshed; (d) no knowledge/METHODOLOGY_ASSETS.md append (shared face, contention)",
+    "next": "first: repair etf_book_seat_mde's check (the only harm candidate whose reader is the CEO page) by giving it a real STALE branch; then give sibling_entry and etf_book_width_neighbors a cutoff field before any stale branch can exist (<=48h)",
+    "CEO 三行": {
+      "当前活": "把「29 条永远不会喊过期的链腿」真正量出落后几天，并顺手否掉我自己一次误报（那条 32 天不是 bug，是对照用的老面）",
+      "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\silent-stale-witness-r2849.md + scripts\\chain_silent_stale_witness.py（自检 23/23）+ results\\chain_silent_stale_witness.json（29 行·20 条陈旧·7 条真害候选·最大落后 52 交易日）",
+      "下个里程碑": "先修 etf_book_seat_mde——它落后 7 个交易日、4 个读者全在活读、其中一个就是 CEO 页；再给两张没有 cutoff 字段的面补上（≤48h）"
+    },
+    "delivery": "state heartbeat + round report + qa card; targeted commit only (tree dirty from other lanes)"
+  }
 }
