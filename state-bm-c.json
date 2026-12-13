@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2836,
+  "round_no": 2837,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4845,6 +4845,25 @@
     "s6": "s6_chain_bma.py 2834 --only=etf_book_day_delta,etf_book_admission_gap,etf_book_kallow_independent_ruler,etf_book_money_face_witness -> 4/4 rc0 (chain record results/_r2834bma_s6_chain.only-*.json); full chain deferred to a detached run next round; pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed)",
     "verdict": "round product = four stale faces rebuilt by their own writers and re-verified on the chain (4/4 rc0); the detached full suite is in flight and unadopted"
   },
-  "当前活_round": 2836,
-  "watermark_r2836": "GREEN (red=false lane=healthy; not re-probed); guards: attrition CLEAN (4 ledgers, 3 historical shrinks healed) / orders_ack CLEAN (119 orders, 380 acks, unacked=[]) / decisions sha16 1915b1bb5e78460c == water level (zero new) / block_board selftest 33/33 + live --fix-safe 1s procs=0 / 13:21 live-fire: task fired, board regenerated once, fixes_applied=[], 0 procs"
+  "当前活_round": 2837,
+  "watermark_r2836": "GREEN (red=false lane=healthy; not re-probed); guards: attrition CLEAN (4 ledgers, 3 historical shrinks healed) / orders_ack CLEAN (119 orders, 380 acks, unacked=[]) / decisions sha16 1915b1bb5e78460c == water level (zero new) / block_board selftest 33/33 + live --fix-safe 1s procs=0 / 13:21 live-fire: task fired, board regenerated once, fixes_applied=[], 0 procs",
+  "r2837": {
+    "watermark": "GREEN (red=false lane=healthy; 11:48 face, not re-probed)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 47d6029de1 (round 2836 delivery) 0/0 vs origin; orphan_face_probe orphans=0 py_faces=3 resident_servers=0; repo_write_contention rc0 CLEAN (single codely host pid=54696, 12 write patterns excluded)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are other-machine historical orders); fleet inbox unread 0; decisions watermark untouched (not re-read this round)",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED adopted (r2833b: 964 legs / 961 pass / 3 fail @2026-12-13T12:20:15). All three reds healed by their own writers, no threshold moved (r2522).",
+    "product": "Two things. (1) Three stale reds re-derived: chain_contract_word_audit run->check ok(problems=[], n_current 32), etf_book_brake_sensitivity ->check rc0 IRON_MONTH_BRAKE_NEVER_FIRES_AND_TIGHTER_LINES_DEEPEN_IT arms=6 iron_fires=0, etf_book_money_face_witness run->check CHECK OK rows=9 divergences=0 witnessed=6 sole=3. (2) The audit's PERMANENT_RED row was a real defect: scripts/etf_book_capacity_at_question.py had NO drift vocabulary at all, so when its upstream face advanced from 2026-12-10 to 2026-12-11 it printed 'CHECK FAILED upstream face cutoff ...' -- a defect claim -- instead of STALE. Split the judgement: _upstream_state() pure function, moved input -> STALE rc3, same cutoff with numbers that do not reproduce -> CHECK FAILED rc1, absent upstream -> not stale. Three selftest legs added (L14-L16).",
+    "product_read": "chain_contract_word_audit now reports n_permanent_red 1->0 and n_candidates 32->31, verdict PERMANENT_REDS_PRESENT -> STRUCTURAL_RISK_ONLY: every leg in the chain can now say why it is red. etf_book_capacity_at_question check: CHECK OK verdict=PARTICIPATION_CAP_BINDS_FIRST required_cap=1.6112% headroom=80.9x (breakeven 200M vs NAV 2,471,448 -> the participation ruler, not economics, is what binds).",
+    "verify": "selftest 16/16 PASS; check rc0; chain_contract_word_audit run rc0 n_permanent_red=0; check ok=true problems=[] moved_inputs=[]; chain --only four legs 4/4 rc0 (1.2s/67.9s/0.9s/0.3s); pool_dualrun ZERO-DRIFT 751 entries streak 51; compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar, named); py_watermark insufficient_history n=1",
+    "self_caught": "The audit face itself was the thing that went stale first (it was written before the leg table grew to 579 and before the upstream moved). Refreshing it turned the 'permanent red' into an ordinary one, which is what let me see the real defect underneath. A red that names itself as permanent must be re-derived before it is believed.",
+    "not_done": "(a) The full 964-leg suite was NOT re-run after this edit; the record predates it, so the new L14-L16 legs and the STALE branch have never run inside a full suite. (b) 575 other chain legs were not run this round (only the four touched faces). (c) Whether any OTHER leg also lacks drift vocabulary was not swept -- the audit says permanent_red=0 now, which is the measurement, but the audit only probes 31 candidates out of 317 writer legs.",
+    "next": "run the full 964+ leg suite detached and adopt its verdict (the new STALE branch must not introduce a second red); then price whether chain_contract_word_audit should probe all 317 writer legs instead of 31 candidates (<=48h).",
+    "CEO 三行": {
+      "当前活": "冒烟三条红全部由各自写手治回；并修掉一条「从不说 STALE」的腿——它的输入换了日子却喊「数错了」",
+      "最近实物": "qa/capacity-at-question-stale-r2837.md + scripts/etf_book_capacity_at_question.py（自检 16/16·链四腿 4/4 rc0）+ results/chain_contract_word_audit.json（永久红 1→0）",
+      "下个里程碑": "分离跑全量冒烟并采信（新 STALE 分支不得引入第二条红）；再给审计面定价「31 个候选 vs 317 条写手腿」（≤48h）"
+    },
+    "delivery": "state heartbeat + round report + qa card; commit under round 2837"
+  },
+  "watermark_r2837": "GREEN (red=false lane=healthy; 11:48 face, not re-probed); guards: pool_dualrun ZERO-DRIFT 751/streak 51 / compute_audit FLAG:pool_starvation,supply_floor (calendar, named) / py_watermark insufficient_history n=1"
 }

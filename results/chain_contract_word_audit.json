@@ -2,21 +2,21 @@
  "artifact": "chain_contract_word_audit",
  "face": "results/chain_contract_word_audit.json",
  "script": "scripts/chain_contract_word_audit.py",
- "generated": "2026-12-13T12:05:41+0800",
+ "generated": "2026-12-13T13:33:59+0800",
  "contract": {
   "word": "stale / face missing",
   "source": "Tools/s6_chain_bmc.py::run_leg::_repairable"
  },
  "chain": "Tools\\s6_chain_bmc.py",
- "chain_sha256": "4e3f308a2523f6542c35257f68bd5093f0bc8120623e287d7d3cae817dafc2a2",
- "n_legs": 578,
- "n_writer_legs": 316,
- "n_candidates": 32,
- "n_probed": 32,
+ "chain_sha256": "efe5b8e45472560708cf5faf8e95476f327a76ab4071ad87e5707258739bb57f",
+ "n_legs": 579,
+ "n_writer_legs": 317,
+ "n_candidates": 31,
+ "n_probed": 31,
  "deep": false,
- "n_permanent_red": 1,
- "verdict": "PERMANENT_REDS_PRESENT",
- "elapsed_sec": 25.8,
+ "n_permanent_red": 0,
+ "verdict": "STRUCTURAL_RISK_ONLY",
+ "elapsed_sec": 21.3,
  "rows": [
   {
    "leg": "etf_book_ladder_year_axis",
@@ -521,20 +521,6 @@
    "state": "CURRENT",
    "rc": 0,
    "first_line": "check OK: verdict=EIGHT_IS_A_BUDGET_TWELVE_IS_A_LABEL joint=3/3 vt08_bind=0.845238 vt12_bind=0.440476"
-  },
-  {
-   "leg": "etf_book_capacity_at_question",
-   "script": "scripts/etf_book_capacity_at_question.py",
-   "check_cmd": [
-    "python",
-    "scripts/etf_book_capacity_at_question.py",
-    "check"
-   ],
-   "script_sha256": "26cdc00825db8cd1477bfbcf7f9a0aeea6be5560e80e1b55475ce1d5e0a606f7",
-   "drift_words": [],
-   "state": "PERMANENT_RED",
-   "rc": 1,
-   "first_line": "CHECK FAILED upstream face cutoff 2026-12-11 != this face 2026-12-10"
   },
   {
    "leg": "etf_book_factor_survival",

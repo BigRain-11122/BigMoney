@@ -245,6 +245,17 @@ def run(nav=None):
     return out
 
 
+def _upstream_state(face_cutoff, facts_cutoff):
+    """A moved input is STALE (re-run), never a defect in this face (r2475/r2766).
+
+    None means both rulers name the same bar; only then may the numeric
+    readings be judged.
+    """
+    if facts_cutoff is None or face_cutoff == facts_cutoff:
+        return None
+    return "upstream face cutoff %s != this face %s" % (facts_cutoff, face_cutoff)
+
+
 def check():
     """Re-read the published face and re-derive every number this face prints."""
     if not os.path.exists(OUT):
@@ -253,6 +264,7 @@ def check():
     with open(OUT, encoding="utf-8") as fh:
         d = json.load(fh)
     problems = []
+    stale = []
     req = (d.get("rulers", {}).get("participation", {})
            .get("required_cap_pct_at_question_nav"))
     be = d.get("rulers", {}).get("money", {}).get("breakeven_nav_vs_ew_cny")
@@ -268,9 +280,13 @@ def check():
         if os.path.exists(FACTS):
             with open(FACTS, encoding="utf-8") as fh:
                 facts = json.load(fh)
-            if facts.get("evidence_cutoff") != d.get("evidence_cutoff"):
-                problems.append("upstream face cutoff %s != this face %s"
-                                % (facts.get("evidence_cutoff"), d.get("evidence_cutoff")))
+            moved = _upstream_state(d.get("evidence_cutoff"),
+                                    facts.get("evidence_cutoff"))
+            if moved:
+                stale.append(moved)
+    if stale:
+        print("STALE " + " | ".join(stale) + " -- re-run")
+        return 3
     if problems:
         print("CHECK FAILED " + " | ".join(problems))
         return 1
@@ -312,6 +328,13 @@ def selftest():
     leg("L13 dollars follow the rate",
         _dollars(1000000.0, 0.10, 0.08)["annual_profit_cny"] == 100000.0
         and _dollars(1000000.0, 0.10, 0.08)["annual_profit_vs_own_8bp_cny"] == 20000.0)
+    # L14-L16: a moved input is STALE (re-run), not a defect in this face.
+    leg("L14 moved upstream bar -> STALE, not CHECK FAILED",
+        _upstream_state("2026-12-10", "2026-12-11") is not None)
+    leg("L15 same bar -> nothing to complain about",
+        _upstream_state("2026-12-11", "2026-12-11") is None)
+    leg("L16 no upstream reading -> never called stale",
+        _upstream_state("2026-12-11", None) is None)
     bad = [n for n, ok in legs if not ok]
     for n, ok in legs:
         print("  %s %s" % ("PASS" if ok else "FAIL", n))
