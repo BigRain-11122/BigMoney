@@ -32,7 +32,7 @@
     "CEO 三行": "当前活=把两枚「问一句就写盘」的工具面焊死（冒烟两个红其实是同一个病：读腿在写面） | 最近实物=K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\day-delta-cli-guard-r2821.md（2026-12-12T17:5x）＋ scripts\\etf_book_day_delta.py（51/51）＋ Tools\\s6_chain_bma.py（15/15） | 下个里程碑=采信 r2821 冒烟判决并给 idx_fut_proxy_noise 补一条链腿（≤48h）",
     "delivery": "pending commit of this round"
   },
-  "round_no": 2841,
+  "round_no": 2842,
   "r2808": {
     "watermark": "GREEN (red=false lane=healthy; 11:56 面由调度探针写 watermark_red.json，本轮未重探)",
     "s0": "machine_id=bm-c; HEAD d0d4eb4980; orphan_face_probe orphans=0 py_faces=7 resident_servers=1 (1 face cleared by the probe, read-only); repo_write_contention rc3 CONTENTION (3 hosts alive, 166 shared faces written before the round, 4 inside the overlap; peers pid 8656/4568 interactive since 12-07/12-08, repo_writers 0) -> ADD-ONLY round: new files only, no shared-face writes, no S6 chain, no smoke restart, no chain/smoke leg registration; the peer chain run r2806 finished at 11:44:09 writing results/_s6chain_r2806.out.txt (567 legs) so the chain has a fresh result I did not write",
@@ -4890,5 +4890,25 @@
     "not_done": "(a) full 579-leg chain not run this round (only 2 targeted legs); (b) chain_contract_word_audit --deep not re-run after the leg commit (317 legs re-probe takes ~28min, belongs to a detached window); (c) the 4 UNPROBED_TIMEOUT legs keep their doubled budgets only on their next chain turn -- unobserved",
     "next": "first: adopt the next detached --deep run and confirm the 4 UNPROBED_TIMEOUT legs either clear or keep honest words; then audit the remaining 262 non-writer legs against the same word contract (current coverage is the 317 writer legs only)",
     "CEO 三行": "当前活=把上一轮死在交付门前的绿面（317 写手腿契约词深审）认领上链，并补掉 r2836 漏掉的产能面链腿；最近实物=K:\\\\Fluxgroup\\\\FluxGroup\\\\quant\\\\bigmoney\\\\qa\\\\chain-contract-ruler-r2841.md（永久红 8→0：1 条写手已治愈的旧读数+7 条探针 60s 自罚+1 条审计给自己打分）+ results/chain_contract_word_audit.json（n_probed 317/317 · n_permanent_red 0）；下个里程碑=下一次分离深审采信（4 条 UNPROBED_TIMEOUT 腿按双倍预算复探）并把余下 262 条非写手腿过同一词契约（≤48h）"
+  },
+  "r2842": {
+    "ts": "2026-12-13T16:4x+08:00",
+    "dept": "工程/研究",
+    "watermark": "GREEN (red=false lane=healthy; 16:26 face, re-probed this round)",
+    "s0": "machine_id=bm-c (fleet/machine.json); HEAD 9fbb511edd (round 2841 delivery) fetch 后 0/0; orphan_face_probe orphans=0 py_faces=6 resident_servers=1 killed=[]; repo_write_contention --lookback-min 45 rc0 CLEAN (single codely host pid 159400, 12 write patterns excluded); tree dirty 764 faces (Money02 lhb / repo_daily / ETF snapshots / docs chain live faces, other lanes, none staged); NOTE: a detached checkonly sweep (pid 87672, started 16:11, budget 1800s) is writing results/ faces -- shared faces untouched except the two files this round owns (r1907 same-tree multi-host rule)",
+    "s05": "orders_ack_scan CLEAN (119 orders / 380 acks / unacked=[]; 124 stale notes are other-machine history); fleet inbox unread 0; group decisions watermark not re-read this round (unchanged sha16 1915b1bb5e78460c per r2841)",
+    "s1": "smoke_reuse_probe SMOKE_FINISHED 965 legs / 965 pass / 0 fail (2026-12-13T14:09:13) -> adopted, not re-run",
+    "product": "Two repairs, one law family (r2766 'readers must sit behind their producers' + r1850 'a self-check only re-derives itself'). (1) scripts/etf_sign_cells.py ran 192 in-sample backtests (3 cells x 64 arms) on EVERY chain pass even when the face was already priced on the panel's last bar, which is why the checkonly audit recorded it as UNPROBED_TIMEOUT at its 75s budget. Added three independent idempotence facts -- face readable, face on the panel's current bar (cheap panel_bar() off one daily csv, never the 1,659-symbol panel), face priced by this script digest -- plus a real STALE branch in check() (rc3, r2576: the chain only pays a refresh on the word + non-zero exit) and a --force escape. (2) scripts/chain_contract_checkonly_audit.py had only two red vocabularies (stale/face missing and behind/moved/advanced/drift), so lane_source_truth --check printing 'SOURCE_DOWN ... 33 of 40 logged lines are source-failure verbs' fell into UNEXPLAINED_RED -- a red nobody can name. It has a name. Added SOURCE_WORDS / SOURCE_BLOCKED / CHECKONLY_SOURCE_BLOCKED, with STALE_UNPAYABLE winning when a leg names both (a rebuild we owe comes first).",
+    "product_read": "etf_sign_cells --check rc0 1.57s verdict=sign_order_cell_dependent stable=3/6; etf_sign_cells run rc0 1.41s 'no-op: face already priced on panel bar 2026-12-11' (was 75s+ rc124 timeout => ~50x). Live classifier: lane_source_truth --check rc3 -> SOURCE_BLOCKED / CHECKONLY_SOURCE_BLOCKED (was UNEXPLAINED_RED). Source outage is real, not our bug (r2594 due diligence): results/moneyflow_egress_truth.json = EGRESS_LEVEL_BLOCK, 6/6 endpoints refused (3x HTTP 502 Bad Gateway + 3x RemoteDisconnected), alive_families=[].",
+    "verify": "etf_sign_cells --selftest 17/17 rc0 (new L6/L7/L7b/L7c/L8/L8b); chain_contract_checkonly_audit --selftest 23/23 rc0 (new 4 legs incl. the verbatim real lane_source_truth line); pool_dualrun ZERO-DRIFT (751 entries, streak 51, cutoff 2026-12-11T10:45); attrition_ledger_guard scan CLEAN (4 ledgers, 3 historical shrinks healed); compute_audit rc0 FLAG:pool_starvation,supply_floor (calendar: 4 candidates refused/undecidable, not missing topics); py_watermark py_low_with_work_cands (local_batch=1 = the in-flight sweep)",
+    "self_caught": "The first Read of scripts/etf_sign_cells.py returned empty through Get-Content while the file was 21,799 bytes -- the read_file tool showed it fine. Shell text pipes on this host can drop content; the file tool is the ruler, not the shell.",
+    "not_done": "(a) the other three 192-arm legs (etf_sign_pit_combo, etf_equity_alpha, etf_book_causal_rebuild) have NOT been given the same idempotence gate -- this round fixes one as the pattern; (b) the in-flight full checkonly sweep loaded the PRE-edit module, so its rows still carry the old classification -- the new word's live face record belongs to the next sweep; (c) only 2 targeted chain legs ran this round out of 579",
+    "next": "first: adopt the next detached sweep and confirm SOURCE_BLOCKED appears on the live face; then port the idempotence gate to the other three 192-arm legs so the chain stops paying 75s+ per pass (<=48h)",
+    "CEO 三行": {
+      "当前活": "让「每次都要重算 192 条回测」的腿学会自己说『我已经算过了』，并给『源关了』这条红补上名字（原来它被算成『没人能命名的红』）",
+      "最近实物": "K:\\Fluxgroup\\FluxGroup\\quant\\bigmoney\\qa\\idempotent-arms-r2842.md + scripts/etf_sign_cells.py（自检 17/17·run 75s 超时→1.41s no-op·check 首度喊 STALE 并 rc3）+ scripts/chain_contract_checkonly_audit.py（自检 23/23·新增 SOURCE_BLOCKED 判词）",
+      "下个里程碑": "下一次分离扫采信（活面出现 SOURCE_BLOCKED 而非 UNEXPLAINED_RED）＋把同一道幂等门移植到另外三条 192 臂腿（≤48h）"
+    },
+    "delivery": "state heartbeat + round report + qa card; commit under round 2842"
   }
 }

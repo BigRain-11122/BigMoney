@@ -35,8 +35,13 @@ Verdict rule (frozen before the first run, recomputed by the gate from the per-c
     otherwise                       -> sign_order_cell_dependent
 
   python scripts/etf_sign_cells.py run        # 3 cells x 64 arms -> results/etf_sign_cells.json
-  python scripts/etf_sign_cells.py --check    # re-derive the verdict from the payload
+  python scripts/etf_sign_cells.py run --force  # reprice even if the face is already current
+  python scripts/etf_sign_cells.py --check    # STALE (rc3) / verdict re-derived (rc1) / OK (rc0)
   python scripts/etf_sign_cells.py --selftest # offline invariants, zero network
+
+`run` is idempotent: 192 in-sample backtests are only repriced when the panel's own last
+bar moved past the face's `evidence_cutoff`, or when this script's digest changed.  That
+is what turns the chain's per-pass 75s+ timeout into a sub-second no-op (r2766 family).
 """
 from __future__ import annotations
 
@@ -86,6 +91,75 @@ DECLARED = {
     "signs": SIGNS,
     "primary_cell": CELLS[0][0],
 }
+
+# The panel's own last bar, read off one daily csv instead of rebuilding 1,659 of them.
+# A one-sided ruler: a file that cannot be read is None (unknown), never a date -- a check
+# that cannot read its ruler does not read clean (r1850 / r2762 kinship).
+PANEL_PROBE = ROOT / "data" / "daily" / "sh510300.csv"
+
+
+def panel_bar(path=None):
+    try:
+        with open(path or PANEL_PROBE, "r", encoding="utf-8") as fh:
+            last = fh.read().strip().splitlines()[-1]
+        return last.split(",")[0][:10]
+    except (OSError, IndexError):
+        return None
+
+
+def staleness_note(face_cutoff, panel_cutoff):
+    """A face priced before the panel's own last bar is STALE, not wrong (r1850/r2576).
+
+    Equal bars, or an unknown on either side, are not stale.  The word matters: the
+    chain pays a declared refresh only when the probe says STALE.
+    """
+    if not face_cutoff or not panel_cutoff:
+        return None
+    if str(panel_cutoff) > str(face_cutoff):
+        return ("STALE face cutoff %s is older than the panel's last bar %s -- the 192 "
+                "arms have to be repriced on the new bar" % (face_cutoff, panel_cutoff))
+    return None
+
+
+def script_digest():
+    """sha256 of this file: a re-specified 192-arm run must not be skipped as a no-op."""
+    import hashlib
+    try:
+        return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:16]
+    except OSError:
+        return None
+
+
+def _face_state():
+    """(payload, None) when a readable face is on disk, (None, reason) otherwise."""
+    if not OUT_JSON.exists():
+        return None, "MISSING %s" % OUT_JSON
+    try:
+        return json.loads(OUT_JSON.read_text(encoding="utf-8")), None
+    except (OSError, ValueError) as exc:
+        return None, "UNREADABLE %s (%s)" % (OUT_JSON, exc)
+
+
+def current_noop_reason(force=False):
+    """Why this pass can be a no-op, or None when the arms must be repriced.
+
+    Three independent facts, all of which must agree before 192 in-sample backtests may
+    be skipped: the face is readable, it was priced on the panel's current bar, and it
+    was priced by this exact script.  Any change on any of them = recompute.
+    """
+    if force:
+        return None
+    payload, why = _face_state()
+    if payload is None:
+        return None
+    panel = panel_bar()
+    if staleness_note(payload.get("evidence_cutoff"), panel):
+        return None
+    stored = payload.get("script_digest")
+    if stored and stored != script_digest():
+        return None
+    return ("no-op: face already priced on panel bar %s by this script (r%s)"
+            % (payload.get("evidence_cutoff"), stored or "?"))
 
 
 # --- cell arithmetic -----------------------------------------------------------------
@@ -245,8 +319,13 @@ def gate(payload: dict) -> dict:
 
 
 # --- run ------------------------------------------------------------------------------
-def run() -> dict:
+def run(force: bool = False) -> dict:
     t0 = time.time()
+    why = current_noop_reason(force)
+    if why:
+        payload, _ = _face_state()
+        print(why, flush=True)
+        return payload
     close, openp, amt, feats = P.load_panel()
     elig = P.eligibility(close, amt)
     zs = E.z_mats(close, feats)
@@ -273,6 +352,8 @@ def run() -> dict:
     cc = cross_cell(cells)
     payload = {
         "evidence_cutoff": str(pd.Timestamp(close.index[-1]).date()),
+        "panel_bar": panel_bar(),
+        "script_digest": script_digest(),
         "universe": int(close.shape[1]),
         "question": "the sign ordering behind the published headline was measured at ONE "
                     "(rebal, n_hold) cell that was itself chosen on the sample -- does the "
@@ -318,10 +399,16 @@ def run() -> dict:
 
 
 def check() -> int:
-    if not OUT_JSON.exists():
-        print("MISSING %s" % OUT_JSON)
+    payload, why = _face_state()
+    if payload is None:
+        print(why)
         return 2
-    payload = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    # STALE must be its own word with its own exit code, or the chain never pays the
+    # refresh and the face silently follows the panel from behind (r1850/r2576).
+    stale = staleness_note(payload.get("evidence_cutoff"), panel_bar())
+    if stale:
+        print(stale)
+        return 3
     g = gate(payload)
     print("verdict=%s stored=%s all_ok=%s active=%s stable=%s/%s"
           % (g["verdict"], payload.get("verdict"), g["all_ok"], g["active_cells"],
@@ -434,6 +521,47 @@ def selftest() -> int:
         all(len((c.get("main_effect_pp") or {})) == len(FACTOR_KEYS)
             for c in strict["cells"].values()))
 
+    # --- the ruler (r1850/r2576: STALE is a word, not a rounding of CHECK FAILED) ---
+    leg("L6 a panel bar ahead of the face is STALE; equal or unknown is not",
+        bool(staleness_note("2026-12-10", "2026-12-11"))
+        and staleness_note("2026-12-11", "2026-12-11") is None
+        and staleness_note(None, "2026-12-11") is None
+        and staleness_note("2026-12-11", None) is None,
+        "2026-12-10 vs 2026-12-11 -> %r" % (staleness_note("2026-12-10", "2026-12-11"),))
+
+    import tempfile  # noqa: E402  (hermetic: every leg writes only into a temp dir)
+    saved = globals()["OUT_JSON"], globals()["PANEL_PROBE"]
+    tmp = Path(tempfile.mkdtemp(prefix="sign_cells_selftest_"))
+    try:
+        probe = tmp / "probe.csv"
+        probe.write_text("date,open,high,low,close,volume,amount\n2026-12-11,1,1,1,1,1,1\n",
+                         encoding="utf-8")
+        globals()["PANEL_PROBE"] = probe
+        globals()["OUT_JSON"] = tmp / "face.json"
+        leg("L7 a missing face is never a no-op", current_noop_reason() is None)
+
+        face = {"evidence_cutoff": "2026-12-11", "script_digest": script_digest()}
+        globals()["OUT_JSON"].write_text(json.dumps(face), encoding="utf-8")
+        leg("L7b a face on the panel bar by this script is a no-op",
+            bool(current_noop_reason()), str(current_noop_reason()))
+        leg("L7c --force overrides the no-op", current_noop_reason(force=True) is None)
+
+        globals()["OUT_JSON"].write_text(
+            json.dumps({"evidence_cutoff": "2026-12-10", "script_digest": script_digest()}),
+            encoding="utf-8")
+        leg("L8 a face behind the panel bar must reprice (no no-op)",
+            current_noop_reason() is None)
+
+        globals()["OUT_JSON"].write_text(
+            json.dumps({"evidence_cutoff": "2026-12-11", "script_digest": "0000000000000000"}),
+            encoding="utf-8")
+        leg("L8b a re-specified script must reprice even on the same bar",
+            current_noop_reason() is None)
+    finally:
+        globals()["OUT_JSON"], globals()["PANEL_PROBE"] = saved
+        import shutil
+        shutil.rmtree(tmp, ignore_errors=True)
+
     bad_n = 0
     for name, ok, extra in legs:
         print("[%s] %s%s" % ("PASS" if ok else "FAIL", name, (" | " + extra) if extra else ""))
@@ -447,12 +575,14 @@ def main(argv=None) -> int:
     ap.add_argument("mode", nargs="?", default="run", choices=["run", "check"])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="reprice all 192 arms even when the face is already on the panel bar")
     a = ap.parse_args(argv)
     if a.selftest:
         return selftest()
     if a.check or a.mode == "check":
         return check()
-    run()
+    run(force=a.force)
     return 0
 
 
