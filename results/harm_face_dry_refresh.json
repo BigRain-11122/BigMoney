@@ -1,0 +1,214 @@
+{
+ "schema": "harm-face-dry-refresh/v1",
+ "artifact": "results/harm_face_dry_refresh.json",
+ "script": "scripts/harm_face_dry_refresh.py",
+ "generated": "2026-12-13T22:24:25+0800",
+ "question": "among the 9 faces r2849 found lagging behind the panel while read by live code, which would print different numbers if rebuilt today?",
+ "ruler": "rebuild producer in memory (build()) and diff top-level readings vs disk; no published face is written",
+ "verdict": "DRIFT",
+ "n_faces": 9,
+ "n_drift": 1,
+ "n_no_drift": 0,
+ "n_build_error": 0,
+ "n_no_build_entry": 7,
+ "n_build_needs_args": 1,
+ "drift_faces": [
+  "etf_book_width_neighbors"
+ ],
+ "rows": [
+  {
+   "leg": "etf_book_seat_mde",
+   "face": "results/etf_book_seat_mde.json",
+   "script": "scripts/etf_book_seat_mde.py",
+   "verdict_in": "LAGGING_WITH_LIVE_READER",
+   "lag_td": 7,
+   "n_live_readers": 4,
+   "readers": [
+    "scripts/etf_book_ceo_page.py",
+    "scripts/etf_book_closed_axes.py",
+    "scripts/etf_book_deploy_price.py",
+    "scripts/etf_book_target_price.py"
+   ],
+   "face_cutoff": "2026-12-02",
+   "refresh_secs": 1.0,
+   "face_sha16": "deea8ebe4c6b82d5",
+   "cutoff_on_disk": "2026-12-02",
+   "verdict": "NO_BUILD_ENTRY",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "note": "payload assembled inline in main(); no in-memory re-derive entry",
+   "secs": 0.91
+  },
+  {
+   "leg": "etf_book_class_weight_by_width",
+   "face": "results/etf_book_class_weight_by_width.json",
+   "script": "scripts/etf_book_class_weight_by_width.py",
+   "verdict_in": "LAGGING_WITH_LIVE_READER",
+   "lag_td": 5,
+   "n_live_readers": 1,
+   "readers": [
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "face_cutoff": "2026-12-04",
+   "refresh_secs": 1.0,
+   "face_sha16": "b5e87b5678e47353",
+   "cutoff_on_disk": "2026-12-04",
+   "verdict": "NO_BUILD_ENTRY",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "note": "payload assembled inline in main(); no in-memory re-derive entry",
+   "secs": 0.0
+  },
+  {
+   "leg": "etf_book_commodity_floor_attribution",
+   "face": "results/etf_book_commodity_floor_attribution.json",
+   "script": "scripts/etf_book_commodity_floor_attribution.py",
+   "verdict_in": "LAGGING_WITH_LIVE_READER",
+   "lag_td": 5,
+   "n_live_readers": 1,
+   "readers": [
+    "scripts/etf_book_rank_ladder_width.py"
+   ],
+   "face_cutoff": "2026-12-04",
+   "refresh_secs": 1.0,
+   "face_sha16": "2625262f5ddaabe1",
+   "cutoff_on_disk": "2026-12-04",
+   "verdict": "NO_BUILD_ENTRY",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "note": "payload assembled inline in main(); no in-memory re-derive entry",
+   "secs": 0.0
+  },
+  {
+   "leg": "etf_book_resid_repair",
+   "face": "results/etf_book_resid_repair.json",
+   "script": "scripts/etf_book_resid_repair.py",
+   "verdict_in": "LAGGING_WITH_LIVE_READER",
+   "lag_td": 5,
+   "n_live_readers": 1,
+   "readers": [
+    "scripts/etf_book_top5_pricing.py"
+   ],
+   "face_cutoff": "2026-12-04",
+   "refresh_secs": 1.0,
+   "face_sha16": "241fafc32ee9b103",
+   "cutoff_on_disk": "2026-12-04",
+   "verdict": "NO_BUILD_ENTRY",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "note": "payload assembled inline in main(); no in-memory re-derive entry",
+   "secs": 0.0
+  },
+  {
+   "leg": "etf_book_width_vol_tradeoff",
+   "face": "results/etf_book_width_vol_tradeoff.json",
+   "script": "scripts/etf_book_width_vol_tradeoff.py",
+   "verdict_in": "LAGGING_WITH_LIVE_READER",
+   "lag_td": 5,
+   "n_live_readers": 3,
+   "readers": [
+    "scripts/etf_book_admission_gap.py",
+    "scripts/etf_book_brake_sensitivity.py",
+    "scripts/etf_book_commodity_floor_attribution.py"
+   ],
+   "face_cutoff": "2026-12-04",
+   "refresh_secs": 0.9,
+   "face_sha16": "942e3c1097d14f9a",
+   "cutoff_on_disk": "2026-12-04",
+   "verdict": "NO_BUILD_ENTRY",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "note": "payload assembled inline in main(); no in-memory re-derive entry",
+   "secs": 0.0
+  },
+  {
+   "leg": "etf_book_capacity_ruler_matrix",
+   "face": "results/etf_book_capacity_ruler_matrix.json",
+   "script": "scripts/etf_book_capacity_ruler_matrix.py",
+   "verdict_in": "LAGGING_WITH_LIVE_READER",
+   "lag_td": 3,
+   "n_live_readers": 1,
+   "readers": [
+    "scripts/etf_book_capacity_production_fills.py"
+   ],
+   "face_cutoff": "2026-12-08",
+   "refresh_secs": 1.1,
+   "face_sha16": "4306b2ecb2bce4fd",
+   "cutoff_on_disk": "2026-12-08",
+   "verdict": "NO_BUILD_ENTRY",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "note": "payload assembled inline in main(); no in-memory re-derive entry",
+   "secs": 0.05
+  },
+  {
+   "leg": "etf_book_capacity_production_fills",
+   "face": "results/etf_book_capacity_production_fills.json",
+   "script": "scripts/etf_book_capacity_production_fills.py",
+   "verdict_in": "LAGGING_WITH_LIVE_READER",
+   "lag_td": 3,
+   "n_live_readers": 1,
+   "readers": [
+    "scripts/etf_book_capacity_slot_vs_sum.py"
+   ],
+   "face_cutoff": "2026-12-08",
+   "refresh_secs": 1.0,
+   "face_sha16": "32d87103717add25",
+   "cutoff_on_disk": "2026-12-08",
+   "verdict": "NO_BUILD_ENTRY",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "note": "payload assembled inline in main(); no in-memory re-derive entry",
+   "secs": 0.01
+  },
+  {
+   "leg": "sibling_entry",
+   "face": "results/etf_book_sibling_entry.json",
+   "script": "scripts/etf_book_sibling_entry.py",
+   "verdict_in": "NO_CUTOFF_FIELD",
+   "lag_td": null,
+   "n_live_readers": 5,
+   "readers": [
+    "scripts/etf_alias_census.py",
+    "scripts/etf_alias_stability.py",
+    "scripts/etf_book_sibling_gap.py",
+    "scripts/etf_book_swap_freshness.py",
+    "scripts/etf_label_census.py"
+   ],
+   "face_cutoff": null,
+   "refresh_secs": 0.2,
+   "face_sha16": "9ebc7151319a9f89",
+   "cutoff_on_disk": null,
+   "build_signature": "build() missing 2 required positional arguments: 'ticket_path' and 'snap_path'",
+   "verdict": "BUILD_NEEDS_ARGS",
+   "n_changed_keys": 0,
+   "changed_keys": [],
+   "secs": 0.0
+  },
+  {
+   "leg": "etf_book_width_neighbors",
+   "face": "results/etf_book_width_neighbors.json",
+   "script": "scripts/etf_book_width_neighbors.py",
+   "verdict_in": "NO_CUTOFF_FIELD",
+   "lag_td": null,
+   "n_live_readers": 1,
+   "readers": [
+    "scripts/etf_book_ceo_page.py"
+   ],
+   "face_cutoff": null,
+   "refresh_secs": 0.1,
+   "face_sha16": "bf9c1077fd9fe5d3",
+   "cutoff_on_disk": null,
+   "cutoff_fresh": null,
+   "verdict": "DRIFT",
+   "n_changed_keys": 4,
+   "changed_keys": [
+    "cells",
+    "judgement",
+    "reproduction",
+    "sentence"
+   ],
+   "secs": 61.07
+  }
+ ]
+}
