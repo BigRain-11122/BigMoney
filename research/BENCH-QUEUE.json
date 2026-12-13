@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T12:22:39+08:00",
+ "updated": "2026-12-13T13:51:23+08:00",
  "note": "策略试验场队列。一格=一个能改变下不下注/下多大的问题；判据写在脚本顶部、跑前冻结。status: pending=待跑 / done=有判决 / failed=失败待重试 / blocked=两次失败已停。",
  "cells": [
   {
@@ -136,14 +136,14 @@
    "status": "done",
    "recurring": true,
    "recur_hours": 12,
-   "runs": 17,
+   "runs": 20,
    "verdict": "ALL_HOLD",
    "notes": "这是「24 小时科学测试」的常态腿：不造新假设，只把旧结论拿到新样本上重跑；判决变了才出声。",
-   "last_run": "2026-12-10T12:22:39+08:00",
-   "last_seconds": 88.0,
-   "finished": "2026-12-10T12:22:39+08:00",
+   "last_run": "2026-12-13T13:51:22+08:00",
+   "last_seconds": 82.6,
+   "finished": "2026-12-13T13:51:22+08:00",
    "attempts": 0,
-   "next_due": "2026-12-11T00:22:39+08:00"
+   "next_due": "2026-12-14T01:51:23+08:00"
   },
   {
    "id": "idx_fut_basis_reuse",
@@ -822,7 +822,8 @@
    "result": "results/minute_intraday_reversal_judgment.json",
    "verdict": "NO_EDGE_AFTER_COST",
    "settled_at": "2026-12-03T22:25:28+08:00",
-   "settled_note": "按冻结网格四块长(15/30/60/120分)x三门槛全跑，全部不过门；镜像对账与已发布动量面42格逐格相等"
+   "settled_note": "按冻结网格四块长(15/30/60/120分)x三门槛全跑，全部不过门；镜像对账与已发布动量面42格逐格相等",
+   "script": "scripts/minute_intraday_reversal_judgment.py"
   },
   {
    "id": "fut_trend_volfilter",
@@ -842,6 +843,206 @@
    "notes": "A(无闸) 9.05%/SR0.754/-26.21%/vol12.52%/年换手11.15；B(波动闸) 8.36%/SR0.79/-23.18%/vol10.93%/年换手21.50。把B按1.1455x拉回A的波动后年化9.48% -> 同风险差+0.43pp（预钉线1.00pp、B自身MDE4.93pp，两者都没到），回撤只削11.6%（预钉线20%）。三级判词落FILTER_NO_EFFECT：闸不是不生效（恒关负控B=0），是买不到钱且换手翻倍。负控两腿=恒开掩码B与A逐位相等(9.05/0.754/-26.21/4.7/11.15)、恒关掩码B=0.00且live=0。",
    "finished": "2026-12-09T04:35:20+08:00",
    "attempts": 0
+  },
+  {
+   "id": "dca_calendar_day_sensitivity",
+   "title": "dca_calendar_day_sensitivity",
+   "question": "护栏一规定注资在「每月首个交易日」。读者实际发薪日不一定是那天：把同一笔月度注资改到月内第 5/10/15/20 个交易日，58 个起投月的资金加权年化（IRR）中位差是否 <=1.0pp？若超过，护栏条文要不要改成固定日历日之外的口径？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/dca_calendar_day_sensitivity.json"
+   ],
+   "result": "results/bench_dca_calendar_day_sensitivity.json",
+   "page": "research/BENCH-DCA_CALENDAR_DAY_SENSITIVITY.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "(a) 护栏一要不要为「发薪日不定」的读者写出可替代的注资日；(b) 若日期差 >1pp，读者面上必须印「哪一天注资」的实际量级，否则等于把一个月内的小小择时塞回给读者",
+   "target_edge_pp": 1.0,
+   "runs": 2,
+   "last_run": "2026-12-11T15:14:11+08:00",
+   "last_seconds": 0.7,
+   "last_error": ""
+  },
+  {
+   "id": "execution_line_1pct_vs_5pct",
+   "title": "execution_line_1pct_vs_5pct",
+   "question": "两把参与率尺子同时挂在墙上：容量前沿按 1% ADV 记（CAP_BASE=0.01），交付卡与银行容量卡按 5% ADV 判（max_share_of_adv=0.05），同一笔钱在两者之间差 5 倍。今天这张单 2,471,448 元、5 名等权，在 1% 硬门下当日一次成交装不下（实测需要 1.61% ADV）：把同一决策拆成 T+2（两日等权切单）与 T+3 执行，相对当日一次成交，年度净收益损失多少 pp？最坏那一腿要几天才能装完？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/execution_line_1pct_vs_5pct.json"
+   ],
+   "result": "results/bench_execution_line_1pct_vs_5pct.json",
+   "page": "research/BENCH-EXECUTION_LINE_1PCT_VS_5PCT.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "(a) 实盘执行闸写 1% 还是 5%；(b) 若 1% 下必须分批，订单票要不要直接印「分 N 天、每天多少手」而不是一个当日金额；(c) 分批的额外成本要不要单独印在 LIVE 页容量行",
+   "target_edge_pp": 0.5,
+   "runs": 2,
+   "last_run": "2026-12-11T20:34:10+08:00",
+   "last_seconds": 0.6,
+   "last_error": ""
+  },
+  {
+   "id": "factor_family_saturation",
+   "title": "factor_family_saturation",
+   "question": "r2773 证明风险/分布族已经饱和（加 return_skew 反而 -2.33pp、最差年 -14.1pp）。同一个办法逐族重测：路径族（ma_bias_20）、量能族（up_day_ratio_20）、极值族（extreme_freq_20）、相对强度族（rs_20_csi300），每一族各加一个代表面到现有六因子里，在唯一可执行口径（次日开盘、8% 波动目标）下有没有哪一族能把全窗年化抬 ≥0.5pp 且夏普不降、最差年不劣化超过 1pp？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/factor_family_saturation.json"
+   ],
+   "result": "results/bench_factor_family_saturation.json",
+   "page": "research/BENCH-FACTOR_FAMILY_SATURATION.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "书的打分面是否就此定稿为六面；若全族都不过，则后续改进只能来自宇宙、成本、执行或资产类别，而不是更多因子",
+   "target_edge_pp": 0.5,
+   "runs": 2,
+   "last_run": "2026-12-11T22:34:10+08:00",
+   "last_seconds": 0.6,
+   "last_error": ""
+  },
+  {
+   "id": "universe_liquidity_gate_width",
+   "title": "universe_liquidity_gate_width",
+   "question": "打分面已定稿（r2774：四族全败，六面终稿）。下一个来源是宇宙宽度：把流动性闸从 20 日均额 ≥2,000 万降到 500 万，这本书在唯一可执行口径（次日开盘、8% 波动目标、持 5 名、20 日调仓、10bp/边）下会不会变好？还是说更宽的池子只是把不可交易的名字塞进候选、把容量做小？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/universe_liquidity_gate_width.json"
+   ],
+   "result": "results/bench_universe_liquidity_gate_width.json",
+   "page": "research/BENCH-UNIVERSE_LIQUIDITY_GATE_WIDTH.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "这本书的收益下一个来源是不是宇宙；若闸宽也不给钱，则只剩成本、执行与资产类别三条路，而这三条都要先算容量账（不是打分账）",
+   "target_edge_pp": 0.5,
+   "runs": 2,
+   "last_run": "2026-12-11T23:14:10+08:00",
+   "last_seconds": 0.6,
+   "last_error": ""
+  },
+  {
+   "id": "k_rule_vs_ticket_gap_money",
+   "title": "k_rule_vs_ticket_gap_money",
+   "question": "开盘前七问门的 order_base 一项到今天仍写 UNMEASURED：没有已执行账户可定基，仓位从规则值来。可票面上两个数并排放着——规则值 k_rule=0.45663、票面可执行值 k_now=0.402137，差 5.45pp。这 5.45pp 是几条尺子（universe / window / window_x_universe / rulers_floor=0.291915）里哪一条压出来的？压出来的这一档，在今天这张票上让这本书少投了多少钱、按这本书自己的期望收益算一年少赚多少？以及：这个差在过去 31 张票面上是稳定的（口径）还是每天变动（噪声）？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/k_rule_vs_ticket_gap_money.json"
+   ],
+   "result": "results/bench_k_rule_vs_ticket_gap_money.json",
+   "page": "research/BENCH-K_RULE_VS_TICKET_GAP_MONEY.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "打开前七问门里唯一还写着 UNMEASURED 的那一格，是能变成可测的钱，还是必须继续印 UNMEASURED（以及为什么）",
+   "target_edge_pp": null,
+   "runs": 2,
+   "last_run": "2026-12-11T23:54:10+08:00",
+   "last_seconds": 0.6,
+   "last_error": ""
+  },
+  {
+   "id": "floor_refresh_cadence",
+   "title": "floor_refresh_cadence",
+   "question": "r2777 读 25 张票面时看到一件事：`k_now` 的 `floor_source.decision_date` 只有两个值——2026-11-11 与 2026-12-09。也就是说 11-12 到 12-08 这 21 个交易日里，权限地板一次都没有重测，而这期间规则值 `k_rule` 变了两次（0.460253→0.458463→0.45663）。这 21 天账面持有的是 12-09 那一次的决定：是节律本来如此（地板按周/月重测，不是按日），还是刷新腿断了、票面在用一个陈旧的授权？如果是后者，这一个月少投的本金按书本 10.35% 算是多少？以及：地板一旦冻结，是持续少投（可量化），还是会在下一次重测时一次性补回（不可量化）？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/floor_refresh_cadence.json"
+   ],
+   "result": "results/bench_floor_refresh_cadence.json",
+   "page": "research/BENCH-FLOOR_REFRESH_CADENCE.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "权限地板到底多久重测一次；如果它断过，账面在一个月里少投的钱是能算的还是不能算的。这条决定了「开盘前七问门」里那一格该写一个数还是继续写 UNMEASURED",
+   "target_edge_pp": null,
+   "runs": 2,
+   "last_run": "2026-12-12T00:34:10+08:00",
+   "last_seconds": 0.6,
+   "last_error": ""
+  },
+  {
+   "id": "permit_value_clock_identifiability",
+   "title": "permit_value_clock_identifiability",
+   "question": "r2779 把标签那一层解掉之后，还剩第三根时钟没定性：permitted_k 这根值自己在 25 个交易日里换过 4 档（0.393073 → 0.432195 → 0.435003 → 0.431646 → 0.402137），换档日 11-11 / 11-20 / 11-30 / 12-09 正好都是地板台账写过行的日子（间隔 7/6/7 个交易日）。问题是：这说明许可值有一条自己的重算节律，还是说它只是在「观察它的那只眼睛睁开时」才被记下来——即值的变化与台账的观测日程不可分？如果是后者，那么「许可在两档之间冻结」这句话是事实还是观测假象？以及：能不能从已发布面里把这两根时钟分开，还是必须让生产者在签发时自报重算 bar？",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/permit_value_clock_identifiability.json"
+   ],
+   "result": "results/bench_permit_value_clock_identifiability.json",
+   "page": "research/BENCH-PERMIT_VALUE_CLOCK_IDENTIFIABILITY.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "「许可在两档之间冻结」是事实还是观测假象；以及地板生产者是否需要一个自报重算 bar 的字段",
+   "target_edge_pp": null,
+   "runs": 2,
+   "last_run": "2026-12-12T01:54:12+08:00",
+   "last_seconds": 2.9,
+   "last_error": ""
+  },
+  {
+   "id": "premium_universe_restore_check",
+   "title": "premium_universe_restore_check",
+   "question": "并集宇宙上线后的第一场取数（2026-12-14，周一），160 个可回补名真正回到板子上的有几个？如果少了，逐名归因是「批次又失败」「新一场不再打印」还是「无本地面板」——并集是否足以让这条面不再靠运气，需要这一场来回答。",
+   "script": "scripts/bench_generic.py",
+   "args": [
+    "--config",
+    "research/cells/premium_universe_restore_check.json"
+   ],
+   "result": "results/bench_premium_universe_restore_check.json",
+   "page": "research/BENCH-PREMIUM_UNIVERSE_RESTORE_CHECK.md",
+   "lane": "futures",
+   "max_bar_age_days": 8,
+   "threads": 3,
+   "status": "blocked",
+   "attempts": 2,
+   "recurring": false,
+   "recur_hours": 24,
+   "decides": "宇宙修复是否收口；要不要把「批次 answered/requested」做成持久账本",
+   "target_edge_pp": null,
+   "runs": 2,
+   "last_run": "2026-12-12T03:14:10+08:00",
+   "last_seconds": 0.6,
+   "last_error": ""
   }
  ]
 }

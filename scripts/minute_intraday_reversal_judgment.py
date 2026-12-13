@@ -212,13 +212,14 @@ def run(permutations, cost_bp):
         print("no minute feed on disk", flush=True)
         return 2
     round_trip = 2.0 * cost_bp
-    grid, feasibility, symbols = {}, {}, []
+    grid, feasibility, symbols, days_of = {}, {}, [], {}
     t0 = time.time()
     for path in files:
         sym = os.path.basename(path).split(".")[0]
         symbols.append(sym)
         for block in BLOCKS:
             days = symbol_days(path, block)
+            days_of[(sym, block)] = days
             sigmas = sigma_ladder(days)
             mus = drift_ladder(days)
             for threshold in THRESHOLDS:
@@ -242,7 +243,7 @@ def run(permutations, cost_bp):
     else:
         verdict = "NO_EDGE_ON_MEASURABLE_BLOCKS"
 
-    mirror = mirror_check_by_block(by_block)
+    mirror = mirror_check_by_block(by_block, days_of, round_trip)
     t1_only = all(feasibility[s]["t_plus_one"] for s in symbols if s.startswith(("51", "58", "512")))
     payload = {
         "schema": SCHEMA,
@@ -288,27 +289,57 @@ def run(permutations, cost_bp):
     return 0
 
 
-def mirror_check_by_block(by_block):
-    worst, n_pairs, missing = 0.0, 0, 0
+MIRROR_TOL_BP = 0.02
+
+
+def mirror_check_by_block(by_block, days_of=None, round_trip_bp=ROUND_TRIP_BP):
+    """Anti-fork: my reversal arm must be the negative of the published momentum cell.
+
+    r2838: the sibling face is frozen at its own `evidence_cutoff`, while the minute feed
+    keeps accumulating.  Comparing a full-sample recompute against a frozen cell measures
+    the extra bars, not the arithmetic -- the gap grew to 0.070 bp (tolerance 0.02) purely
+    because three more sessions landed.  So when `days_of` is given we re-derive each cell
+    on the published sample (days <= the sibling's cutoff); that is the only honest mirror.
+    """
+    worst, n_pairs, missing, skipped = 0.0, 0, 0, 0
     try:
         with io.open(MOM_FACE, "r", encoding="utf-8") as fh:
             mom = json.load(fh)
     except FileNotFoundError:
         return {"ok": False, "reason": "sibling momentum face absent",
                 "source": os.path.relpath(MOM_FACE, ROOT)}
+    cutoff = mom.get("evidence_cutoff")
     for bkey, arms in by_block.items():
         for sym, cells in arms.items():
             for key, arm in cells.items():
-                mine = arm.get("reversal_gross_bp_per_block")
                 other = (((mom.get("grid") or {}).get(bkey) or {}).get(sym) or {}).get(key, {}).get(
                     "gross_bp_per_block")
-                if mine is None or other is None:
+                if other is None:
+                    missing += 1
+                    continue
+                mine = arm.get("reversal_gross_bp_per_block")
+                if days_of is not None:
+                    days = days_of.get((sym, int(bkey)))
+                    if days is None:
+                        skipped += 1
+                        continue
+                    if cutoff:
+                        days = [d for d in days if d[0] <= cutoff]
+                    if not days:
+                        skipped += 1
+                        continue
+                    mine = rev_arm_stats(days, sigma_ladder(days), drift_ladder(days),
+                                         float(key), round_trip_bp
+                                         )["reversal_gross_bp_per_block"]
+                if mine is None:
                     missing += 1
                     continue
                 worst = max(worst, abs(mine + other))
                 n_pairs += 1
-    return {"pairs": n_pairs, "missing": missing, "max_abs_gap_bp": round(worst, 4),
-            "ok": bool(n_pairs > 0 and worst <= 0.02),
+    return {"pairs": n_pairs, "missing": missing, "skipped": skipped,
+            "sample_cutoff": cutoff,
+            "max_abs_gap_bp": round(worst, 4),
+            "ok": bool(n_pairs > 0 and worst <= MIRROR_TOL_BP),
             "source": os.path.relpath(MOM_FACE, ROOT)}
 
 
@@ -404,17 +435,24 @@ def selftest():
     leg(abs(alt_arm["reversal_net_bp_per_block"] - (10.0 - ROUND_TRIP_BP)) <= 0.01,
         "behaviour: the same series nets +10bp minus the round trip")
     # integration: my reversal arm on a real cell must be the negative of the published
-    # momentum cell (same loader, same demeaning) -- this is the anti-fork guard
+    # momentum cell (same loader, same demeaning) -- this is the anti-fork guard.
+    # r2838: the published cell is frozen at its own cutoff, so the recompute is truncated
+    # to that sample; a full-feed recompute measures how many bars landed since, not a fork.
     try:
         feed = os.path.join(FEED_DIR, "510300.csv")
         days_r = symbol_days(feed, 30)
+        with io.open(MOM_FACE, "r", encoding="utf-8") as fh:
+            face = json.load(fh)
+        pub = face["grid"]["30"]["510300"]["0.0"]["gross_bp_per_block"]
+        cutoff = face.get("evidence_cutoff")
+        if cutoff:
+            days_r = [d for d in days_r if d[0] <= cutoff]
         arm_r = rev_arm_stats(days_r, sigma_ladder(days_r), drift_ladder(days_r),
                               0.0, ROUND_TRIP_BP)
-        with io.open(MOM_FACE, "r", encoding="utf-8") as fh:
-            pub = json.load(fh)["grid"]["30"]["510300"]["0.0"]["gross_bp_per_block"]
         gap = abs(arm_r["reversal_gross_bp_per_block"] + pub)
-        leg(gap <= 0.02, "integration: 510300/30min reversal arm == -published momentum cell "
-                         "(gap %.3f bp)" % gap)
+        leg(gap <= MIRROR_TOL_BP, "integration: 510300/30min reversal arm == -published "
+                                  "momentum cell on the published sample %s (gap %.3f bp)"
+                                  % (cutoff, gap))
     except (OSError, KeyError, ValueError) as exc:
         leg(False, "integration: cannot verify against the published momentum face (%s)" % exc)
     # gate reduces the sample and never increases n

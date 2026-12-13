@@ -301,6 +301,45 @@ def attach_power(cell):
     return summary
 
 
+def write_state(state, path=None):
+    """The state face is what the board's freshness probe reads (r2838).
+
+    It must advance on every tick, including the idle ones: `R2_bench_executor`
+    asks "did the executor tick in the last 24h", not "did a cell happen to run".
+    Before r2838 an empty queue returned without writing, so a healthy hub went
+    red exactly 24h after the last cell finished -- and stayed red until a human
+    ran the writer by hand.
+    """
+    path = path or STATE
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, indent=1)
+    return path
+
+
+def idle_tick(reason, refill=None, path=None, log_ledger=True):
+    """Stamp an idle tick: nothing to run is a legal outcome, not a missing tick."""
+    prev = {}
+    try:
+        with open(path or STATE, "r", encoding="utf-8") as f:
+            prev = json.load(f) or {}
+    except Exception:
+        prev = {}
+    stamp = now().isoformat(timespec="seconds")
+    state = {"tick": stamp, "cell": None, "rc": 0, "verdict": "IDLE",
+             "reason": reason, "idle": True,
+             "idle_ticks": int(prev.get("idle_ticks", 0)) + 1,
+             "last_cell": prev.get("cell") or prev.get("last_cell"),
+             "seconds": 0.0}
+    if refill is not None:
+        state["refill"] = refill
+    write_state(state, path)
+    if log_ledger:
+        ledger_append({"ts": stamp, "cell": None, "rc": 0, "verdict": "IDLE",
+                       "reason": reason, "idle": True})
+    return state
+
+
 def refill_queue(limit=1):
     """An empty queue must pull the next pre-registered question, not idle."""
     script = os.path.join(ROOT, "scripts", "bench_refill.py")
@@ -339,6 +378,7 @@ def run_parallel(n=4):
                        and int(c.get("attempts", 0)) < MAX_ATTEMPTS
                        and os.path.exists(os.path.join(ROOT, c.get("script", "")))]
             if not pending:
+                idle_tick("NO_PENDING", got)
                 print(json.dumps({"ok": True, "skipped": "NO_PENDING", "refill": got},
                                  ensure_ascii=False))
                 return 0
@@ -414,6 +454,7 @@ def run_one(cell_id=None):
                     q = load_queue()
                     cell = pick_next(q)
                 if cell is None:
+                    idle_tick("NO_PENDING", got)
                     print(json.dumps({"ok": True, "skipped": "NO_PENDING",
                                       "refill": got}, ensure_ascii=False))
                     return 0
@@ -500,6 +541,22 @@ def selftest():
                if c.get("status") in ("pending", "failed")
                and not os.path.exists(os.path.join(ROOT, c.get("script", "")))]
     checks.append(("pending cells have scripts", not missing))
+    # r2838: an idle tick must still advance the state face the board's R2 probe reads.
+    # Written to a scratch path so the test never touches the live face or ledger.
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        tmp = os.path.join(td, "HUB-STATE.json")
+        idle_tick("SELFTEST", {"ok": True, "state": "NO_REFILLER"},
+                  path=tmp, log_ledger=False)
+        second = idle_tick("SELFTEST", None, path=tmp, log_ledger=False)
+        with open(tmp, encoding="utf-8") as f:
+            written = json.load(f)
+    checks.append(("idle tick writes the state face", bool(written.get("tick"))))
+    checks.append(("idle tick is not a cell run", written.get("verdict") == "IDLE"
+                   and written.get("cell") is None and written.get("idle") is True))
+    checks.append(("idle ticks accumulate", second.get("idle_ticks") == 2
+                   and written.get("idle_ticks") == 2))
+    checks.append(("idle tick keeps the board's rc contract", written.get("rc") == 0))
     for name, ok in checks:
         print(("PASS " if ok else "FAIL ") + name)
     if missing:
